@@ -1,5 +1,8 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565265.svg)](https://doi.org/10.5281/zenodo.25565265)
+
+
 **From Hypothesis to Quantitative Theory**
 
 For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark model of costly information. Grossman and Stiglitz (1980), Kyle (1985, 1989), and Garleanu and Pedersen (2018) derived foundational closed-form pricing and error formulas inside specific Gaussian equilibrium models. What remained open was a unified, model-free and dynamic quantitative boundary across arbitrary cancelling contracts, strategic timing and entry limits, capacity-cost collapse cliffs, and off-equilibrium order-flow stealth.

@@ -11,6 +11,7 @@ version: "v32.0"
 date-released: "2026-12-23"
 repository-code: "https://github.com/sebthedoc/the-price-of-being-right"
 url: "https://github.com/sebthedoc/the-price-of-being-right"
+doi: "10.5281/zenodo.25565265"
 license: Apache-2.0
 keywords:
   - market efficiency
