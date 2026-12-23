@@ -10,14 +10,13 @@
 <header class="site-header"><div class="header-inner"><a class="brand" href="index.html">The Price of Being Right</a><nav class="nav"><a href="index.html">Overview</a><a href="results.html">Results</a><a href="results-lean.html" class="active">Lean 4</a><a href="method.html">Reproducibility</a></nav></div></header>
 <main>
 <h1>Lean 4 formalization</h1>
-<p>125 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file), 68,553 lines and 3,860 theorem and lemma declarations. One lake build of all of them passed (18,502 jobs, Mathlib reused) with no sorry, admit, native_decide or declared axiom.</p>
+<p>125 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file), 68,553 lines and 3,860 theorem and lemma declarations. One lake build of all of them passed (18,502 jobs, Mathlib reused) with no sorry, admit, native_decide or declared axiom. A transitive audit of all 9,744 compiled constants reaches only propext, Classical.choice and Quot.sound.</p>
 <p>The formal development checks algebraic and finite-state cores under the stochastic hypotheses stated with each theorem. It does not certify the continuous-time theorems as a whole.</p>
 <pre class="mono-block">cd lean
 lake exe cache get
 lake build</pre>
 <p>Toolchain <code>leanprover/lean4:v4.36.0</code>. Module layout: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/README.md">lean/README.md</a>.</p>
-<div class="notice">The PDF was compiled before the last repository checks. It reports one joint build of 120 Lean modules with five further files compiled one by one; all 125 now build together. It lists the Chapter 3 enclosure programs as not distributed; the repository now includes three of them.</div>
 </main>
-<footer class="site-footer"><div class="footer-inner"><span>Sebastian Sonntag, Tampere University. Edition v35.2.</span><span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span></div></footer>
+<footer class="site-footer"><div class="footer-inner"><span>Sebastian Sonntag, Tampere University. Edition v35.3.</span><span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span></div></footer>
 </body>
 </html>

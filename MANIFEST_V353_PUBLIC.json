@@ -1,17 +1,17 @@
 {
-  "edition": "v35.2",
+  "edition": "v35.3",
   "date": "2026-12-23",
-  "pages": 570,
+  "pages": 584,
   "pdf": [
     {
-      "path": "monograph/the-price-of-being-right-v35.2.pdf",
-      "bytes": 3781213,
-      "sha256": "44623183e033d21156c5a0a6345f6a20541ef3418bbbb0f4e42c633e1646f616"
+      "path": "monograph/the-price-of-being-right-v35.3.pdf",
+      "bytes": 3851606,
+      "sha256": "91d62a5440f880c068662c15caec4be844ee79cbbfe7fde9f0bcf416851475f5"
     },
     {
-      "path": "docs/the-price-of-being-right-v35.2.pdf",
-      "bytes": 3781213,
-      "sha256": "44623183e033d21156c5a0a6345f6a20541ef3418bbbb0f4e42c633e1646f616"
+      "path": "docs/the-price-of-being-right-v35.3.pdf",
+      "bytes": 3851606,
+      "sha256": "91d62a5440f880c068662c15caec4be844ee79cbbfe7fde9f0bcf416851475f5"
     }
   ],
   "bundles": [
@@ -23,9 +23,9 @@
     },
     {
       "path": "verification/generators",
-      "files": 41,
-      "bytes": 903307,
-      "sha256_of_sorted_sha256sum_listing": "bed3a8a57a243089abc3434792e23abc4aff76da691cb06e0fc24ebfc262ce21"
+      "files": 43,
+      "bytes": 923819,
+      "sha256_of_sorted_sha256sum_listing": "46391a651f82a8eb310e1986b9cec21ed5c1f1b6a99cdc6d1aff8849a35371bd"
     }
   ],
   "files": [
@@ -55,6 +55,20 @@
     "lines": 68553,
     "theorem_and_lemma_declarations": 3860,
     "lake_build_jobs": 18502,
-    "sorry": 0
+    "sorry": 0,
+    "compiled_constants": 9744
+  },
+  "references": {
+    "cited_keys": 151,
+    "bibliography_entries": 151
+  },
+  "certificates": {
+    "R5_single_bond_bracket": {
+      "lower": 0.0073977,
+      "upper": 0.0109828,
+      "ratio": 1.485,
+      "conditional_on": "Theorem F.49"
+    },
+    "certificate_5_25_tiles_regenerated": "35/800"
   }
 }

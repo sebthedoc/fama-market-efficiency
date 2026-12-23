@@ -1,0 +1,56 @@
+cert_ob_0073977: interval certificate for the two-account bond bound
+python 3.14.6, mpmath 1.4.1, iv precision 136 bits
+erf/erfc self test passed (width < 1e-28)
+
+[0] calibration roots
+  v0 in [0.160384346142428825, 0.160384346142428826]
+  T (root and printed literal) in [7.506678664573357212, 7.506678664573360001]
+  w in [0.436726246586028832, 0.436726246588029011]
+  J(w) in [0.371163821582, 0.371163821584]
+  Assumption 5.4 holds on all of I (v_low=0.10): ordering, b_v<T, J(v)>f
+
+[1] gain bound  sup_w |k(iw) (a+iw)/(kappa_w+iw)| <= 0.4805  (exact Sturm)
+  kappa_w in [1.989763914609227291, 1.989763914619714261]
+  rational lower bound used (modulus is decreasing in kappa_w): 1.989763914609227291
+  degree 4 in w^2, p(0)>0, leading coefficient>0, positive roots: 0
+  negative control: lambda=0.4804 is rejected, as it must be
+
+[2] residual variances and monotonicity in v
+  d v(v)/dv >= 0.819626 > 0 on 400 panels covering I
+  v(w) in [0.393035548039, 0.393035548045]
+  v(0.22)+tau^2 in [0.161043510626, 0.161043510627]
+  max_I C E psi_tau(Z_v) in [0.008905642319379, 0.008905642319380]
+
+[3] flow entry
+  kappa0(0.18) in [0.003066524, 0.003066525]
+  kappa0(0.22) in [0.002243623, 0.002243624]
+  max_I kappa0 <= 0.003121797  (400 panels)
+  C - kappa0 >= 0.046878203
+
+[4] infimal convolution and outer integral
+  C psi_tau tabulated at 5000/30000 nodes (117 s)
+  C psi_tau tabulated at 10000/30000 nodes (147 s)
+  C psi_tau tabulated at 15000/30000 nodes (181 s)
+  C psi_tau tabulated at 20000/30000 nodes (186 s)
+  C psi_tau tabulated at 25000/30000 nodes (187 s)
+  C psi_tau tabulated at 30000/30000 nodes (187 s)
+  curvature bound K in [2.996693397, 2.996693398]
+  cell correction K h^2/8 <= 0.000000003746
+  M enclosed at 30001 nodes, window 4166 cells (195 s)
+  Gaussian tails at 5000/30000 nodes (198 s)
+  Gaussian tails at 10000/30000 nodes (201 s)
+  Gaussian tails at 15000/30000 nodes (205 s)
+  Gaussian tails at 20000/30000 nodes (211 s)
+  Gaussian tails at 25000/30000 nodes (217 s)
+  Gaussian tails at 30000/30000 nodes (224 s)
+  E M_lambda(Z_w) in [0.016305266446, 0.016309010712]
+
+[5] conclusion
+  min(E M, C - kappa0) >= 0.016305266446
+  C E psi_tau(Z_v)     <= 0.008905642320
+  LB                   >= 0.007399624127
+  margin LB - 0.0073977 >= 0.000001924127
+  ratio to the imported upper endpoint 0.0109828038513763: 1.484625 (with 0.0073977)
+
+CERTIFIED: lim_H inf_[0.18,0.22] D_H(v,0.05) >= 0.0073977
+total time 224 s

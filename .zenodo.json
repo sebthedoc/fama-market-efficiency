@@ -1,8 +1,8 @@
 {
-  "title": "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency (Edition v35.2)",
+  "title": "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency (Edition v35.3)",
   "upload_type": "publication",
   "publication_type": "workingpaper",
-  "description": "Open working monograph, edition v35.2 (570 pp.). If prices cannot be fully informative when information is costly, how inefficient must they be? This monograph gives lower bounds that hold in every equilibrium of a stated class of economy. The remaining inefficiency is a budget: price error must stay large enough to pay for the information, the trading capacity and the verification that limit it. Includes 125 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file), 68,553 lines and 3,860 theorem and lemma declarations. One lake build of all of them passed (18,502 jobs, Mathlib reused) with no sorry, admit, native_decide or declared axiom. No external human peer-referee reports to date.",
+  "description": "Open working monograph, edition v35.3 (584 pp.). If prices cannot be fully informative when information is costly, how inefficient must they be? This monograph gives lower bounds that hold in every equilibrium of a stated class of economy. The remaining inefficiency is a budget: price error must stay large enough to pay for the information, the trading capacity and the verification that limit it. Includes 125 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file), 68,553 lines and 3,860 theorem and lemma declarations. One lake build of all of them passed (18,502 jobs, Mathlib reused) with no sorry, admit, native_decide or declared axiom. A transitive audit of all 9,744 compiled constants reaches only propext, Classical.choice and Quot.sound. No external human peer-referee reports to date.",
   "creators": [
     {
       "name": "Sonntag, Sebastian",
