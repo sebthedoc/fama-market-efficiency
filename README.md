@@ -9,12 +9,23 @@ For more than fifty years, financial economics has rested on two foundational pi
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Edition:** `v31.5` (570 pp., 23 December 2026)
 - **Download:** [`monograph/umbrella-astra-v315-2026-12-23.pdf`](monograph/umbrella-astra-v315-2026-12-23.pdf) (also bundled at [`docs/monograph-v315.pdf`](docs/monograph-v315.pdf))
-- **Companion site:** [`docs/index.html`](docs/index.html) (17 HTML pages, tracker-free; also [`docs/README.md`](docs/README.md))
-- **Human peer review:** Zero external human peer review (`[human-ref] = 0`). The tag `[human-ref]` denotes independent external human peer-referee reports, as distinct from automated Lean 4 checks, numerical certificates, and AI-assisted adversarial audits.
+- **Companion site:** [`docs/index.html`](docs/index.html) (17 HTML pages, tracker-free)
 
-> **Call for Community Review:** Mathematicians, financial economists, econometricians, and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/fama-market-efficiency/issues) or at `sebastian.sonntag@tuni.fi`.
+> **Call for Community Review:** This is an open research project with **zero external human peer-referee reports so far** (`[human-ref] = 0`: independent external human peer-referee reports, distinct from Lean 4 checks, numerical certificates, and AI-assisted audits). Mathematicians, financial economists, econometricians, and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/fama-market-efficiency/issues) or at `sebastian.sonntag@tuni.fi`.
 
-## Seven sharp counterintuitive implications
+| **570 pp.** | **31,894 lines** | **1,920 proofs** | **3 markets** |
+| :---: | :---: | :---: | :---: |
+| 1-page cover, 183-page Part I, 386-page addendum | Lean 4 code (53 modules / 52 active, 0 `sorry`) | Theorems & lemmas, 100% axiom-audited | Kalshi, Polymarket, and SEC mutual-fund filings |
+
+## From a famous paradox to quantitative laws
+
+Starting from Fama's (1970) Efficient Market Hypothesis, Grossman and Stiglitz (1980) identified a classic paradox: if market prices reflected all information instantaneously, nobody could earn back the cost of doing research, so nobody would do it. Their insight established that *perfect* efficiency cannot exist when information is costly.
+
+What remained open for decades were the **quantitative limits**. How much error must persist? Why doesn't adding more competing traders eliminate it? When does information production collapse discontinuously rather than fade smoothly? And how much of strategic behavior is mathematically invisible inside public price data?
+
+> **What remains of the Efficient Market Hypothesis?** The dogma of free, instant perfection does not survive. Its deeper core, that remaining inefficiency reflects real costs of information, capacity, noise, and verification, becomes stronger and sharper. Markets are not magically right; they are *at most* as accurate as the resources and incentives sustaining information production allow.
+
+## Seven sharp counterintuitive implications (at a glance)
 
 1. **Faster trading can lock in a 1/3 error:** non-commuting limits leave 1/3 of prior uncertainty (vs. 0 in the opposite order).
 2. **Better public disclosure can worsen accuracy:** Disclosure Reversal raises forecast error by up to +2/3 of variance near entry thresholds.
@@ -24,35 +35,74 @@ For more than fifty years, financial economics has rested on two foundational pi
 6. **Two-sided tail safety reverses in real time:** 87.2% future info at Witness 5 shifts the critical index from `3.0002` to `5.2247` (crossing equity tails $\alpha \approx 3\text{--}4$).
 7. **SEC XML benchmark ceiling:** `0/296 othInd` in `N-PORT-P` / index-only `N-CEN Item C.3(b)` caps zero-heuristic linkage at `~90.3%` (`90.32%`).
 
-## Repository Layout
+Read more: [`docs/implications.html`](docs/implications.html).
+
+## Five core findings: what was assumed vs. what is now shown
+
+### 1. More strategic competitors do not drive prices to perfection
+- **Previously assumed:** Adding more informed traders steadily intensifies competition, reduces pricing error, and pushes the market closer to full efficiency.
+- **Now shown:** In strategic timing games, entry of additional informed desks strictly reduces individual profits and hits a uniform ceiling on total informativeness, regardless of how many traders enter. Both the strict descent and the ceiling are formally verified in Lean 4. ([Full explanation](docs/finding-1-competition.html))
+
+### 2. Public order flow alone can be mathematically blind (building on Back, 1992)
+- **Common intuition (prior result: Back, 1992):** A common intuition holds that enough order-flow data reveals strategic trading. In continuous-time equilibrium, however, Kyle (1985) and Back (1992) already proved that informed equilibrium order flow is a Brownian motion ("inconspicuous trading").
+- **What Theorem A adds:** Building directly on Kyle (1985) and Back (1992), Theorem A characterizes the off-equilibrium deviation fiber under fixed capacity with positive rent where public order flow stays *statistically indistinguishable* from background noise (exact zero KL divergence and zero total-variation distance), and proves that delayed mark-based verification decays exponentially with lag. ([Full explanation](docs/finding-2-invisibility.html))
+
+### 3. Information production hits a sharp collapse cliff
+- **Previously assumed:** Small increases in research costs, capital frictions, or uncertainty cause market efficiency to erode gradually and smoothly.
+- **Now shown:** Under capacity costs, monopoly error follows an exact cubic scaling law relative to competitive error. Beyond a sharp critical cost threshold, informed trading does not fade gently; it collapses discontinuously into an uninformative regime. ([Full explanation](docs/finding-3-collapse.html))
+
+### 4. Simple models fail twice: subtle stealth persists, and tail risk depends on what you see
+- **Previously assumed:** Testing one simple deviation gives a reliable rule of thumb for robustness, and a single heavy-tail cutoff applies across markets.
+- **Now shown:** Richer strategies that blend into normal order flow leave an irreducible higher-order gap even when first-order leaks are cancelled through the 9th mode, and heavy-tail breaking points shift dramatically with the observation channel (from **6.13** in the coarsened 2D model to **3.00** two-sided / **5.22** causal in the physical continuous-time model). ([Full explanation](docs/finding-4-tails-and-stealth.html))
+
+### 5. Large-scale economic theory can be machine-checked and self-correcting
+- **Previously assumed:** Hundreds of pages of technical proofs must be trusted on manual reading, making hidden gaps or fragile assumptions almost inevitable.
+- **Now shown:** Core algebraic, spectral, and logical arguments are formalized in Lean 4 and verified by the computer kernel with declarations audited for axiom dependencies (zero `sorry`). Flawed intermediate claims discovered along the way were publicly retracted rather than glossed over. ([Full explanation](docs/finding-5-verification.html))
+
+## How the results are verified (in short)
+
+- **Machine-checked proofs:** **53 Lean 4 modules** (52 active), **31,894 lines** (`1,516,054` bytes, patched `#43-#45`), **1,920 theorems and lemmas**, **100% axiom audit** (zero `sorry`), and **196/196 mutation tests** caught. Lean #53 proves checker soundness and discharges tile 217 & neighbors; the Python mirror checks 800/800 G3 tiles.
+- **Certified numerics:** Key inequalities, constants, and phase-transition brackets checked with **50 to 90 digit outward-rounded interval arithmetic** (`mpmath.iv`).
+- **Real-world data checks:** **3 market settings** (1,521 Kalshi events, 321 matched Polymarket events, and 205 SEC mutual-fund trusts) with confounds reported and corrected openly.
+- **Adversarial self-audit:** Cross-checked across multiple AI model families with an explicit ledger of retracted intermediate claims. *Still missing: independent human peer review (`[human-ref] = 0`).*
+
+## Quick verification
+
+```sh
+cd reviews/prompts && shasum -a 256 -c REFEREE_PROMPT_V315.sha256
+python3 -B lean/check_g3_800_lean.py
+python3 -B verification/validate_claims_registry.py
+python3 -B verification/verify_g5_loc_band_repaired.py --no-write
+```
+
+## What is in this repository
 
 | Directory | Contents |
 |---|---|
-| [`monograph/`](monograph/) | Compiled `v31.5` PDFs (`umbrella-astra-v315-2026-12-23.pdf`, 570 pp.; `umbrella-astra-v315-part2-standalone.pdf`, 386 pp.; `umbrella-arxiv-clean-v315-2026-12-23.pdf`, Part I, 183 pp.), Part I LaTeX source archive (`arxiv-clean-src.tar.gz`; Part II source is not yet included), and build provenance manifest (`MANIFEST_V315_PUBLIC.json`). |
-| [`lean/`](lean/) | All 53 standalone Lean 4 modules (`#1-#53`) under `lean/modules/` (`1,516,054` bytes, patched `#43-#45`), `lakefile.toml`, `lake-manifest.json`, pinned `lean-toolchain` (`leanprover/lean4:v4.36.0`), exact rational partition checker (`check_g3_800_lean.py`), and module #53 audit ledger (`audit_w130_lean53.json`). No `.lake/` build caches are committed. |
-| [`verification/`](verification/) | Canonical machine-checkable numerical certificates and claims registry: the 800-tile `T4P-G3` partition (`g3_800_canonical_tiles.jsonl`, `w121_g3_800_summary.json`), `G2` quadrature reproducibility ledger (`w120_repro_g2_quadfix.json`), `G1` ledger (`g1_ledger_v32.json`), repaired `T4PP-G5` localization-band verifier and output (`verify_g5_loc_band_repaired.py`, `w143_g5_loc_band_repaired.json`, plus `upstream/`), `w133_ncen_probe.json`, and `v3.2` claims registry with validator (`claims_registry_v32.json`, `validate_claims_registry.py`). |
-| [`reviews/`](reviews/) | Canonical `v31.5` referee prompt (`prompts/REFEREE_PROMPT_V315.md`, SHA-256 `f8791331d3508bfaa4e8249d788ee402a555c00b79ba7d02769f2bc35e9a838e`, block SHA-256 `0be8f107b9a1af06be572d1462fc3b5257df56206b992744d60a118f49eddaef`), archived pre-canonical audits (`precanonical-audits-v313-v314/`), and the three `v31.5` referee reports (`v315-canonical-round/`). |
-| [`docs/`](docs/) | Static public companion site (17 HTML pages, `.nojekyll`, CSS, Markdown guides, and bundled `docs/monograph-v315.pdf`). |
+| [`monograph/`](monograph/) | Compiled `v31.5` PDFs (`umbrella-astra-v315-2026-12-23.pdf`, 570 pp.; `umbrella-astra-v315-part2-standalone.pdf`, 386 pp.; `umbrella-arxiv-clean-v315-2026-12-23.pdf`, Part I, 183 pp.), Part I LaTeX source archive (`arxiv-clean-src.tar.gz`; Part II source is not yet included), and release manifest (`MANIFEST_V315_PUBLIC.json`). |
+| [`lean/`](lean/) | All 53 standalone Lean 4 modules (`#1-#53`) under `lean/modules/`, `lakefile.toml`, `lake-manifest.json`, pinned `lean-toolchain` (`leanprover/lean4:v4.36.0`), exact rational partition checker (`check_g3_800_lean.py`), and module #53 audit ledger (`audit_w130_lean53.json`). No `.lake/` build caches are committed. |
+| [`verification/`](verification/) | Shipped JSON/JSONL certificates and checkers (`claims_registry_v32.json`, `validate_claims_registry.py`, `g3_800_canonical_tiles.jsonl`, `w121_g3_800_summary.json`, `g1_ledger_v32.json`, `w120_repro_g2_quadfix.json`, `verify_g5_loc_band_repaired.py`, `w143_g5_loc_band_repaired.json`, `upstream/`, `w133_ncen_probe.json`). Empirical raw-data pipelines are not yet included in the public snapshot. |
+| [`reviews/`](reviews/) | Canonical `v31.5` referee prompt (`prompts/REFEREE_PROMPT_V315.md` with `.sha256`), archived pre-canonical audits (`precanonical-audits-v313-v314/`), and all three `v31.5` referee reports (`v315-canonical-round/`). |
+| [`docs/`](docs/) | Static, tracker-free companion site (17 HTML pages, `.nojekyll`, CSS, Markdown guides, and bundled `docs/monograph-v315.pdf`). |
 
-## Quick Verification
+## How this was done
 
-- Check the canonical referee prompt digest:
-  ```sh
-  cd reviews/prompts && shasum -a 256 -c REFEREE_PROMPT_V315.sha256
-  ```
-- Run the exact-Fraction `T4P-G3` 800-tile partition checker:
-  ```sh
-  python3 -B lean/check_g3_800_lean.py
-  ```
-- Run the `v3.2` claims registry validator:
-  ```sh
-  python3 -B verification/validate_claims_registry.py
-  ```
-- Re-run the repaired `T4PP-G5` localization-band verifier (without overwriting the shipped certificate):
-  ```sh
-  python3 -B verification/verify_g5_loc_band_repaired.py --no-write
-  ```
+Following an initial draft in October 2026, the core research, proof checking, and empirical verification took place during an intensive, around-the-clock sprint on **14 to 22 December 2026**. The project ran as a **multi-layer swarm** on a **custom-built orchestration harness**: dozens of concurrent research leads coordinated specialized sub-swarms searching for proofs, constructing counterexamples, running high-precision numerics, formalizing results in Lean 4, surveying the empirical and theoretical literature (120 verified studies mapped with DOIs), and adversarially refereeing one another.
 
-## Branch History
+Just like human research, the vast majority of the effort was invisible scaffolding: the swarm explored **many dead-end branches, failed proof attempts, and rejected conjectures** that never entered the final monograph, catching flawed shortcuts, confounds, and brittle assumptions before they could survive into print.
 
-`main` starts from a single consolidated public commit chain. Prior development history, internal working files, and earlier draft reports are preserved in a private archive and are not part of the public repository.
+**Models used:** Frontier models, including **Astra 6.2**, **Astra 6.3**, **Carbon**, and **Fable 5.2**, worked alongside smaller specialist models across the **Gemini**, **Claude**, and **Codex** families to cross-check derivations and reduce single-model blind spots.
+
+| **11,400+ hrs** | **Multi-layer** | **Lean 4** | **9-day sprint** |
+| :---: | :---: | :---: | :---: |
+| Running lower bound; current full-swarm hours still accruing | Dozens of research leads coordinating specialist sub-swarms | 53 modules (52 active), 31,894 lines, 1,920 proofs, 0 `sorry` | Continuous Dec 14 to 22 push (4,769+ git commits) |
+
+## About the author
+
+**Sebastian Sonntag**, Post-doctoral researcher / research fellow in AI, **Tampere University**
+
+Alongside his research in artificial intelligence, Sebastian has a long-standing interest in financial markets and quantitative economics. He has long been fascinated by the Efficient Market Hypothesis, the tension between how fast markets absorb information and what remains fundamentally hard or costly to price, which motivated turning this project into a unified, machine-verified theory.
+
+Contact: `sebastian.sonntag@tuni.fi` · Repository: [sebthedoc/fama-market-efficiency](https://github.com/sebthedoc/fama-market-efficiency)
+
+*`main` starts from a single consolidated public commit chain. Prior development history, internal working files, and earlier draft reports are preserved in a private archive and are not part of the public repository.*
