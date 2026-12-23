@@ -4,7 +4,7 @@
 
 For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark theorem on the paradox of costly information. Together, they established both *why* markets tend toward efficiency and *why* perfection is fundamentally impossible. Yet neither gave a quantitative theory of where the boundary actually lies.
 
-*The Price of Being Right* builds directly on both foundations to develop a **unified, quantitative theory** of the limits of market efficiency, presented as an open **570-page monograph** (154 unique references), backed by **53 Lean 4 modules** (31,894 historical lines, 1,920 machine-checked theorems & lemmas, zero `sorry`), outward-rounded interval arithmetic, and evidence from three real-world market settings alongside 120 verified empirical and foundational studies.
+*The Price of Being Right* builds directly on both foundations to develop a **unified, quantitative theory** of the limits of market efficiency, presented as an open **570-page monograph** (154 unique references), backed by **53 Lean 4 modules** (31,894 historical lines, 1,920 audited declarations, zero `sorry`), outward-rounded interval arithmetic, and evidence from three real-world market settings alongside 120 verified empirical and foundational studies.
 
 > **Download Monograph PDF (v31.5, 570 pp.):** [`./the-price-of-being-right-v31.5.pdf`](./the-price-of-being-right-v31.5.pdf)
 >
