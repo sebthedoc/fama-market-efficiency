@@ -6,6 +6,8 @@ For more than fifty years, financial economics has rested on two foundational pi
 
 *The Price of Being Right* builds directly on both foundations to develop a **unified, quantitative theory** of the limits of market efficiency, presented as an open **570-page monograph** (154 unique references), backed by **31,894 historical lines of Lean 4 code** (**1,920 machine-checked theorems & lemmas**, declarations audited for axiom dependencies, zero `sorry`), outward-rounded interval arithmetic, and evidence from three real-world market settings alongside 120 verified empirical and foundational studies.
 
+This theory shows that while perfectly efficient markets cannot exist in reality, Fama's deeper insight survives in a sharper form: remaining inefficiency is not merely a temporary friction waiting to be traded away, but the measurable price of sustaining information production itself. Because information is costly, capacity is bounded, noise is persistent, and verification takes time, real markets face hard, calculable limits on how informative prices can become, when active pricing collapses abruptly, and how much strategic behavior stays invisible inside public order flow. In short, markets are not magically right; they are at most as accurate as the incentives, capacity, and verification behind them allow.
+
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Edition:** `v31.5` (570 pp., 23 December 2026)
 - **Download:** [`monograph/umbrella-astra-v315-2026-12-23.pdf`](monograph/umbrella-astra-v315-2026-12-23.pdf) (also bundled at [`docs/monograph-v315.pdf`](docs/monograph-v315.pdf))
