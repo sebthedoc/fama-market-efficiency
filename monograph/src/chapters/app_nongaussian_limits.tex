@@ -1,0 +1,1604 @@
+\chapter[Non-Gaussian fundamentals at a positive interval]{Non-Gaussian fundamentals at a positive auction interval}\label{app:nongaussian_limits}
+
+\noindent
+Chapter~\ref{ch:nongaussian} solves the one-insider game with a
+non-Gaussian fundamental in continuous time and the binary game with
+several insiders numerically. This appendix contains what is known about
+the discrete game at a positive auction interval \(\Delta\). It has five
+sections of different logical status.
+Section~\ref{mod:n1} is a theorem for one insider and every law with
+finite variance: an explicit profile with exact Bayesian pricing is an
+\(\varepsilon\)-equilibrium with \(\varepsilon\) of order \(\Delta\), and
+its rent and error converge to the continuous-time values
+\(\kappa G_{\max}\) and \(\phi^*\). Section~\ref{mod:br} proves
+inequalities for the binary game with \(n\) insiders: an unconditional
+bound of the rent by the price error, and a conditional bound
+\(\pi_2=O(\Delta^{1/10})\) for the duopoly under two structural
+hypotheses on the equilibrium. Section~\ref{mod:ba} is a formal matched
+expansion, not a proof, which gives the duopoly rent the order
+\(\Delta^{1/3}\). Section~\ref{bd:sec:d4} improves the conditional bound
+to \(\pi_2=O(\Delta^{1/6})\) under one-sided hypotheses, and proves the
+fourth-order balance of the expansion, with an explicit remainder, for
+profiles with a constant signal size; the passage from such profiles to
+an equilibrium is reduced to one inequality, which is verified
+numerically and not proved. Section~\ref{be:sec:exact} returns to one
+insider with a binary value at fixed \(\Delta>0\): it proves that the
+last auction has a unique pure equilibrium in closed form at every
+public belief, that the two-auction game with a position limit in the
+first auction has an exact equilibrium, and that approximate equilibria
+are stable at fixed \(\Delta\) (rate \(\sqrt\varepsilon\) in the last
+auction), while isolating the two obstructions that keep three or more
+auctions and the infinite horizon open. Outside one auction
+(Proposition~\ref{bl:prop:binary} at the symmetric prior,
+Theorem~\ref{be:thm:last} at every belief for \(n=1\)) and two binary
+one-insider auctions with a first-auction position limit
+(Theorem~\ref{be:thm:two}), existence of an exact equilibrium of the
+discrete game with Gaussian noise trade remains open. For
+finitely many auctions with finitely supported value and noise trade,
+existence in mixed strategies is proved by \citet{kuhnlorenz2025}; the
+noise trade of this appendix is Gaussian and that case is not covered
+there.
+\par\medskip
+
+% ===== module n1 =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\cH}{}\renewcommand{\cH}{\mathcal H}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+\providecommand{\Agg}{}\renewcommand{\Agg}{\mathrm{Agg}}
+\providecommand{\rme}{}\renewcommand{\rme}{\mathrm e}
+\providecommand{\tW}{}\renewcommand{\tW}{\widetilde W}
+\section{One insider: exact-pricing approximate equilibria at every auction interval}\label{mod:n1}
+
+
+
+
+\noindent
+Theorem~\ref{ng:thm:ct} and Corollary~\ref{ng:cor:extremal} give the
+continuous-time one-insider rent \(\kappa(F)\,G_{\max}\) and the
+lifetime-weighted error \(\phi^*(F)\ge\tfrac13\). Outside the normal law
+the discrete game has no closed form and no existence theorem, so these
+numbers are not known to be limits of discrete equilibria. This section
+proves the following substitute. For every law \(F\) with finite variance
+and every auction interval \(\Delta>0\) there is an explicit strategy and
+price rule, the Gaussianized profile, such that
+(i) the price is the exact conditional expectation of the value given the
+order flow;
+(ii) no admissible strategy of the insider (randomized, history
+dependent, of any size) raises her expected profit by more than
+\(4\nu\Delta\cdot\kappa G_{\max}\);
+(iii) the rent lies in \([(1-4\nu\Delta)\kappa G_{\max},\,\kappa G_{\max})\),
+and the lifetime-weighted error exceeds \(\phi^*\) by at most
+\(5\nu\Delta\) when \(\nu\Delta\le\tfrac1{10}\).
+The proof constructs a supersolution of the insider's Bellman equation
+from the gap in the Fenchel--Young inequality for a Gaussian-smoothed
+potential. The same construction gives the continuous-time value function
+of Theorem~\ref{ng:thm:ct} in closed form (Remark~\ref{n1:rem:ct}).
+Existence of exact discrete equilibria on general horizons and
+convergence of exact equilibria as \(\Delta\downarrow0\) are not proved;
+Sections~\ref{n1:sec:exact} and~\ref{be:sec:exact} state what is proved
+for one and two binary auctions and what blocks longer horizons.
+
+\emph{Notation.} In this section \(k\in(0,\tfrac12)\) is the one-step
+contraction of the posterior variance (the root of \eqref{n1:eq:root}),
+not an entry cost; \(P_\tau\) is a Gaussian smoothing of \(h\), so that
+the function \(H(t,\cdot)\) of Theorem~\ref{ng:thm:ct} is \(P_{S_t}\);
+and \(\Gamma_\tau\) is the Fenchel--Young gap. The letters
+\(D=\nu\Delta\), \(q\), \(s\), \(h\), \(c_j\), \(w_j\), \(\kappa\),
+\(\phi^*\) and \(G_{\max}\) are those of Chapter~\ref{ch:nongaussian}.
+
+\subsection{The mechanism}
+
+In continuous time the insider of Theorem~\ref{ng:thm:ct} is indifferent
+between all trading rates. This indifference permits the Gaussianization
+\(v=h(\xi)\): she may trade as if her information were the normal variable
+\(\xi\), which makes the filter Gaussian for every law of \(v\). In
+discrete time the indifference is lost. Each order moves the price
+against itself and the stage problem is strictly concave, so that for a
+law with atoms a best response does not use the auxiliary variable
+\(\xi\). The Gaussianized profile is therefore not expected to be an
+equilibrium of the discrete game (numerically it is not, Numerical
+result~\ref{n1:num:dp}).
+
+The loss of indifference can be bounded for every law at once. The
+insider's value against the Gaussianized price rule admits an explicit
+supersolution, the Fenchel--Young gap of the Gaussian-smoothed potential
+of \(h\). One step of the Bellman operator maps this gap below itself,
+and the only property of the price used is that it is nondecreasing in
+the state. The supersolution exceeds what the Gaussianized strategy earns
+by the factor \((1-k)^{-2}\), where \(k\le2\nu\Delta\). Hence the
+Gaussianized profile is an \(\varepsilon\)-equilibrium with exact Bayesian
+pricing and relative \(\varepsilon\) of order \(\Delta\), and its rent and
+error are explicit (Theorem~\ref{n1:thm:main}).
+
+\subsection{The discrete game}\label{n1:sec:game}
+
+\paragraph{Primitives.} The value \(v\) has law \(F\) with mean zero and
+variance \(\Sigma_0\in(0,\infty)\). Let \(\xi\sim N(0,1)\) and
+\(h=F^{-1}\circ\Phi\), nondecreasing, so that \(h(\xi)\sim F\); when \(F\)
+has atoms, \(\xi\) is drawn from \(N(0,1)\) conditional on \(h(\xi)=v\).
+Put
+\[
+ c_1=\E[\xi\,h(\xi)]>0,\qquad \kappa=\frac{c_1}{\sqrt{\Sigma_0}}\in(0,1],\qquad
+ \cH(x)=\int_0^xh(u)\,du .
+\]
+\(\cH\) is convex and \(h\) is one of its subgradients. The value is
+announced at \(L\sim\mathrm{Exp}(\nu)\). Auctions take place at
+\(\Delta,2\Delta,\dots\); auction \(t\) takes place if \(L>t\Delta\), with
+probability \(q^t\), \(q=\rme^{-D}\), \(D=\nu\Delta\). Noise orders are
+\(u_t\sim N(0,s^2)\), \(s=\sigma\sqrt\Delta\), independent of everything
+else. The insider submits \(x_t\); the flow is \(y_t=x_t+u_t\); the price
+is \(p_t\). We write \(G_{\max}=\sigma\sqrt{\Sigma_0/(2\nu)}\), so that
+\(\kappa G_{\max}=c_1\sigma/\sqrt{2\nu}\).
+
+\paragraph{Strategies and payoffs.} A \emph{price rule} is a sequence of
+measurable maps \(\mathfrak p_t:\R^t\to\R\), \(p_t=\mathfrak p_t(y_1,\dots,y_t)\).
+An insider \emph{strategy} \(X\) is a sequence of measurable maps
+\(x_t=X_t(v,\omega,y_1,\dots,y_{t-1})\), where \(\omega\) is any private
+randomization drawn at time \(0\) (it includes \(\xi\)). Since she knows
+her own orders she knows \(u_1,\dots,u_{t-1}\). A strategy is
+\emph{admissible} against \(\mathfrak p\) if \(\E|x_t(v-p_t)|<\infty\) for
+every \(t\) (integrable gains in every auction; orders need not be
+bounded). Conditional on the first auction taking place, the payoff is
+\[
+ U(X;\mathfrak p)=\limsup_{T\to\infty}\sum_{t=1}^Tq^{t-1}\,\E\bigl[x_t\,(v-p_t)\bigr],
+\]
+and the ex ante rent is \(\Agg=q\,U\). The normalized lifetime-weighted
+error is \(f=(1-q)\allowbreak\sum_{t\ge0}q^t\,\E[(v-p_t)^2]/\Sigma_0\), \(p_0=0\).
+
+\begin{definition}[exact-pricing \(\varepsilon\)-equilibrium]\label{n1:def:eps}
+A pair \((X,\mathfrak p)\) with \(X\) admissible is an \emph{exact-pricing
+\(\varepsilon\)-equilibrium} if
+\begin{enumerate}
+\item[(a)] \(\mathfrak p_t(y_1,\dots,y_t)=\E[v\mid y_1,\dots,y_t]\) almost
+surely for every \(t\), under the flow law generated by \(X\); and
+\item[(b)] \(q\,U(X';\mathfrak p)\le q\,U(X;\mathfrak p)+\varepsilon\) for
+every strategy \(X'\) admissible against \(\mathfrak p\).
+\end{enumerate}
+For \(\varepsilon=0\) this is an equilibrium of the one-insider game of
+Section~\ref{ng:sec:setting}, with private randomization allowed and
+deviations restricted to admissible strategies.
+\end{definition}
+
+The market maker's condition is imposed exactly. Only the insider's
+optimality is relaxed, and it is relaxed against all deviations:
+randomized, history-dependent, of any size. Because the noise has full
+support, no flow history is off the equilibrium path and (a) defines
+\(\mathfrak p_t\) everywhere up to null sets.
+
+\subsection{The Gaussian skeleton}
+
+\begin{lemma}[root and constants]\label{n1:lem:root}
+For every \(q\in(0,1)\) the equation
+\begin{equation}\label{n1:eq:root}
+ q=\frac{1-2k}{(1-k)^{3/2}}
+\end{equation}
+has exactly one root \(k\in(0,\tfrac12)\), and \(k\le2D\). Put \(r=1-k\) and,
+for \(t\ge1\),
+\[
+ S_t=r^t,\qquad \lambda_t=\frac{\sqrt{k(1-k)S_{t-1}}}{s},\qquad
+ \beta_t=\frac{k}{\lambda_t},\qquad T_t=(1-k^2)\,S_{t-1},\qquad
+ a=\frac{q}{\sqrt r}=\frac{1-2k}{(1-k)^2}.
+\]
+Then \(S_t<T_t<S_{t-1}\), \(\lambda_t^2s^2=T_t-S_t\),
+\(\lambda_{t+1}=\sqrt r\,\lambda_t\), \(q\lambda_t/\lambda_{t+1}=a\in(0,1)\),
+and \(\lambda_t=\beta_tS_{t-1}/(\beta_t^2S_{t-1}+s^2)\).
+\end{lemma}
+\begin{proof}
+The right side of \eqref{n1:eq:root} decreases strictly from \(1\) to \(0\) on
+\([0,\tfrac12]\), since its logarithmic derivative is
+\(-\tfrac2{1-2k}+\tfrac3{2(1-k)}<0\). Along the root, \(D=-\ln q=\tfrac32\ln(1-k)-\ln(1-2k)\) is a function of
+\(k\) with \(D(0)=0\) and
+\(D'(k)=\tfrac2{1-2k}-\tfrac3{2(1-k)}\ge\tfrac12\), because
+\(D'(0)=\tfrac12\) and \(D''>0\); hence \(D\ge k/2\). The identities are
+direct: \(\beta_t^2S_{t-1}=ks^2/(1-k)\), so
+\(\beta_t^2S_{t-1}+s^2=s^2/(1-k)\) and
+\(\beta_tS_{t-1}(1-k)/s^2=k(1-k)S_{t-1}/(\lambda_ts^2)=\lambda_t\); and
+\(T_t-S_t=S_{t-1}\bigl((1-k^2)-(1-k)\bigr)=k(1-k)S_{t-1}\). Finally
+\(a=1-k^2/(1-k)^2\in(0,1)\).
+\end{proof}
+
+For the normal law, \eqref{n1:eq:root} is the root equation of the linear
+equilibrium with \(n=1\) (Theorem~U of Chapter~\ref{sec:strategic}), in the variable
+\(k=1-r_1^*\); as \(\Delta\downarrow0\), \(k=2D+O(D^2)\).
+
+For \(\tau\in[0,1]\) define the Gaussian smoothings
+\[
+ \cP_\tau(w)=\E\,\cH\bigl(w+\sqrt\tau\,\zeta\bigr),\qquad
+ P_\tau(w)=\E\,h\bigl(w+\sqrt\tau\,\zeta\bigr),\qquad\zeta\sim N(0,1).
+\]
+
+\begin{lemma}[smoothings]\label{n1:lem:smooth}
+Let \(\E[h(\xi)^2]<\infty\). For every \(\tau\in[0,1]\) and \(w\in\R\),
+\(\cP_\tau(w)\) and \(P_\tau(w)\) are finite; \(\cP_\tau\) is convex,
+\(P_\tau\) is nondecreasing, and \(\cP_\tau(z)-\cP_\tau(w)=\int_w^zP_\tau(u)\,du\).
+For \(0\le S\le T\le1\),
+\begin{equation}\label{n1:eq:semi}
+ \cP_T(w)=\E\,\cP_S\bigl(w+\sqrt{T-S}\,\zeta\bigr)\ \ge\ \cP_S(w),\qquad
+ P_T(w)=\E\,P_S\bigl(w+\sqrt{T-S}\,\zeta\bigr).
+\end{equation}
+For \(\tau>0\), \(P_\tau\) is smooth, and
+\(\E\bigl[P_\tau'(\sqrt{1-\tau}\,\zeta)\bigr]=c_1\) for \(\tau\in(0,1)\).
+\end{lemma}
+\begin{proof}
+\(|\cH(x)|\le|x|\,(|h(x)|+|h(0)|)\) by monotonicity. The function
+\(g(x)=h(x)\rme^{-x^2/4}\) lies in \(L^2(dx)\), and for \(\tau\le1\) the
+density of \(w+\sqrt\tau\zeta\) is at most
+\(C_{w,\tau}\,\rme^{-(x-w)^2/2}\). Hence
+\(\E|x\,h(x)|_{x=w+\sqrt\tau\zeta}\le C\int|g(x)|\,|x|\,\rme^{-x^2/4+xw}\,dx<\infty\)
+by Cauchy--Schwarz, and likewise for \(|h|\). Convexity, monotonicity and
+the integral relation pass from \(\cH,h\) to their averages (Fubini). The
+semigroup identities are the convolution rule for normal laws; the
+inequality is Jensen. Smoothness for \(\tau>0\) is differentiation of the
+Gaussian kernel. For the last claim, \(\sqrt{1-\tau}\zeta+\sqrt\tau\zeta'\sim N(0,1)\),
+so \(\E[P_\tau(w+\sqrt{1-\tau}\zeta)]=\E[h(w+\xi)]=P_1(w)\), whose derivative at
+\(w=0\) is \(\E[\xi h(\xi)]\) by differentiating the normal density under
+the integral sign; this is justified by dominated convergence, because
+for \(|w|\le1\) the \(w\)-derivative of the density of \(w+\xi\) is at
+most \(C(1+|x|)\rme^{-x^2/2+|x|}\) and \(g\in L^2(dx)\). On the left
+side, \(P_\tau'\ge0\), so by Tonelli's theorem
+\(P_1(z)-P_1(w)=\int_w^z\E[P_\tau'(u+\sqrt{1-\tau}\zeta)]\,du\), and the
+integrand is finite for almost every \(u\) and then continuous in \(u\),
+since for \(u\) between \(u_1\) and \(u_2\) the density of
+\(u+\sqrt{1-\tau}\zeta\) is at most a constant times the sum of the
+densities at \(u_1\) and \(u_2\). Hence
+\(P_1'(0)=\E[P_\tau'(\sqrt{1-\tau}\zeta)]\).
+\end{proof}
+
+\begin{definition}[Gaussianized profile]\label{n1:def:profile}
+Fix \(\Delta>0\) and the constants of Lemma~\ref{n1:lem:root}. The
+\emph{Gaussianized profile} \((X^G,\mathfrak p^G)\) is
+\[
+ x_t=\beta_t\,(\xi-m_{t-1}),\qquad m_t=m_{t-1}+\lambda_t\,y_t,\quad m_0=0,\qquad
+ p_t=P_{S_t}(m_t).
+\]
+The state \(m_t=\sum_{j\le t}\lambda_jy_j\) is a linear function of the
+flow history, so \(\mathfrak p^G_t(y_1,\dots,y_t)=P_{S_t}\bigl(\sum_{j\le t}\lambda_jy_j\bigr)\)
+is a price rule, defined for every history.
+\end{definition}
+
+\begin{lemma}[exact pricing]\label{n1:lem:bayes}
+Under \(X^G\), for every \(t\ge0\): \(\xi\mid(y_1,\dots,y_t)\sim N(m_t,S_t)\),
+\(m_t\sim N(0,1-S_t)\), and
+\(\E[v\mid y_1,\dots,y_t]=P_{S_t}(m_t)\). Condition (a) of
+Definition~\ref{n1:def:eps} holds.
+\end{lemma}
+\begin{proof}
+Induction on \(t\). Given \(\xi\mid y_{1:t-1}\sim N(m_{t-1},S_{t-1})\), the
+observation \(y_t=\beta_t(\xi-m_{t-1})+u_t\) is jointly normal with \(\xi\);
+the posterior mean is \(m_{t-1}+\lambda_ty_t\) with
+\(\lambda_t=\beta_tS_{t-1}/(\beta_t^2S_{t-1}+s^2)\) (Lemma~\ref{n1:lem:root}) and
+the posterior variance is \(S_{t-1}(1-\lambda_t\beta_t)=S_t\). The flows depend
+on \((v,\omega)\) only through \(\xi\), and \(v=h(\xi)\), so
+\(\E[v\mid y_{1:t}]=\E[h(\xi)\mid y_{1:t}]=P_{S_t}(m_t)\). The law of \(m_t\)
+follows from \(\Var(\xi)=1\).
+\end{proof}
+
+\subsection{Rent and error of the Gaussianized profile}
+
+Let \(h=\sum_{j\ge0}c_j\,\mathrm{He}_j/\sqrt{j!}\) be the Hermite
+expansion, \(w_j=c_j^2/\Sigma_0\), and
+\[
+ \eta(\tau)=\sum_{j\ge1}w_j\bigl(1-(1-\tau)^j\bigr),\qquad
+ \phi^*=\int_0^1\eta(u^2)\,du=\sum_{j\ge1}w_j\,(1-a_j),\quad a_j=\frac{(2j)!!}{(2j+1)!!},
+\]
+as in Corollary~\ref{ng:cor:extremal} (there \(\phi^*\ge\tfrac13\) with equality
+only for the normal law).
+
+\begin{theorem}[rent and error at every \(\Delta\)]\label{n1:thm:profile}
+Let \(0<\Sigma_0<\infty\) and \(\Delta>0\). Under the Gaussianized profile:
+\begin{enumerate}
+\item \(\E[x_t(v-p_t)]=c_1s^2\lambda_t\) for every \(t\), \(X^G\) is admissible, and
+\[
+ U(X^G;\mathfrak p^G)=\frac{c_1(1-k)^2}{\lambda_1},\qquad
+ \Agg_\Delta=c_1\,\sigma\sqrt\Delta\;\frac{1-2k}{\sqrt k},
+\]
+\[
+ 1-2k\le\frac{\Agg_\Delta}{\kappa\,G_{\max}}=(1-2k)\sqrt{\frac{2D}{k}}<1 .
+\]
+\item \(\E[(v-p_t)^2]/\Sigma_0=\eta(S_t)\), and
+\[
+ f_\Delta=(1-q)\sum_{t\ge0}q^t\,\eta(r^t),\qquad
+ 0\le f_\Delta-\phi^*\le k\Bigl(1+\frac{2}{\rme\,(1-k)^2}\Bigr).
+\]
+\end{enumerate}
+In particular \(\Agg_\Delta\to\kappa G_{\max}\) and \(f_\Delta\to\phi^*\)
+as \(\Delta\downarrow0\), with errors \(O(\Delta)\) uniformly over all laws
+of variance \(\Sigma_0\).
+\end{theorem}
+\begin{proof}
+(1) \(y_t\) is measurable with respect to the market maker's information
+and \(p_t\) is the conditional mean (Lemma~\ref{n1:lem:bayes}), so
+\(\E[y_t(v-p_t)]=0\) and \(\E[x_t(v-p_t)]=\E[u_tp_t]\), using that \(u_t\) is
+independent of \(v\). Conditional on \((\xi,m_{t-1})\),
+\(p_t=P_{S_t}(m_{t-1}+\lambda_tx_t+\lambda_tu_t)\) and Stein's lemma gives
+\(\E[u_tp_t]=s^2\lambda_t\,\E[P_{S_t}'(m_t)]=s^2\lambda_tc_1\) by
+Lemma~\ref{n1:lem:smooth} and \(m_t\sim N(0,1-S_t)\). Integrability:
+\(x_t\) is normal and \(v-p_t\) is square integrable. Summing,
+\(U=c_1s^2\lambda_1\sum_{t\ge1}(q\sqrt r)^{t-1}=c_1s^2\lambda_1/(1-q\sqrt r)\);
+by \eqref{n1:eq:root} \(1-q\sqrt r=k/(1-k)\), and \(s^2\lambda_1=k(1-k)/\lambda_1\).
+Then \(qU=c_1s\,q(1-k)^{3/2}/\sqrt k=c_1s(1-2k)/\sqrt k\). Dividing by
+\(\kappa G_{\max}=c_1s/\sqrt{2D}\) gives the ratio, and \(2D\ge k\) gives the
+lower bound. For the upper bound, Cauchy--Schwarz and
+\(\sum_t\lambda_t^2s^2=\sum_tk(1-k)r^{t-1}=1-k\) give
+\(s^2\sum_tq^{t-1}\lambda_t\le s\sqrt{(1-k)/(1-q^2)}\), so
+\(qU<c_1s\,q/\sqrt{1-q^2}<c_1s/\sqrt{2D}\) because
+\(q^2/(1-q^2)=1/(\rme^{2D}-1)<1/(2D)\).
+
+(2) \(p_t=\E[h(\xi)\mid m_t]\). Two copies of \(\xi\) that are conditionally
+independent given \(m_t\) are standard normal with correlation
+\(\Var(m_t)=1-S_t\), and Mehler's formula gives
+\(\E[p_t^2]=\sum_{j\ge1}c_j^2(1-S_t)^j\). Hence the formula for \(f_\Delta\).
+Let \(\mu_\Delta\) put mass \((1-q)q^t\) at \(\tau=r^t\), \(t\ge0\), and let
+\(\mu\) be the law of \(U^2\), \(U\) uniform on \([0,1]\); then
+\(f_\Delta=\int\eta\,d\mu_\Delta\) and \(\phi^*=\int\eta\,d\mu\). Since
+\(\eta\) is nondecreasing from \(\eta(0)=0\) to \(\eta(1)=1\),
+\(\int\eta\,d\mu_\Delta-\int\eta\,d\mu=\int_0^1\bigl[\mu_\Delta(\eta>y)-\mu(\eta>y)\bigr]dy\),
+which lies between the extreme values of \(M(x)-M_\Delta(x)\) over
+\(x\in[0,1)\), where \(M(x)=\sqrt x\) and \(M_\Delta\) are the distribution
+functions. For \(r^t\le x<r^{t-1}\) with \(t\ge1\), \(M_\Delta(x)=q^t=a^t r^{t/2}\le r^{t/2}\le\sqrt x\),
+so the difference is nonnegative, and
+\[
+ \sqrt x-q^t<r^{(t-1)/2}(1-\sqrt r)+r^{t/2}(1-a^t)\le k+(1-a)\,t\,r^{t/2}
+ \le k+\frac{k^2}{(1-k)^2}\cdot\frac{2}{\rme\,|\ln r|}\le k+\frac{2k}{\rme(1-k)^2},
+\]
+using \(1-\sqrt{1-k}\le k\), \(\sup_tt\,\rme^{-ct}=1/(\rme c)\) and \(|\ln(1-k)|\ge k\).
+\end{proof}
+
+\begin{remark}
+The rent of the profile is exactly \(\kappa\) times the Gaussian discrete
+rent at the same variance, for every \(\Delta\), and \(f_\Delta\ge\phi^*\):
+the discrete error lies above its limit. The proof shows
+\(\Agg_\Delta<\kappa\,G_\Delta\), with \(G_\Delta\) the model-free ceiling
+of Proposition~\ref{ng:prop:universal}.
+\end{remark}
+
+\subsection{The insider's best response: a Fenchel--Young supersolution}
+
+For \(\tau\in[0,1]\) and \(v\in\R\) let
+\[
+ \Lambda(\tau;v)=\cP_\tau^*(v)=\sup_{c\in\R}\bigl\{vc-\cP_\tau(c)\bigr\},\qquad
+ \Gamma_\tau(w;v)=\cP_\tau(w)+\Lambda(\tau;v)-vw .
+\]
+\(\Gamma_\tau\ge0\) is the gap in the Fenchel--Young inequality for the pair
+\((\cP_\tau,\cP_\tau^*)\).
+
+\begin{lemma}[properties of the gap]\label{n1:lem:gap}
+Let \(v\) be such that \(\cH^*(v)<\infty\). This holds for \(F\)-almost every
+\(v\): \(\cH^*(h(x))=x\,h(x)-\cH(x)\) for every \(x\). Then for
+\(\tau\in[0,1]\) and \(0\le S\le T\le1\):
+\begin{enumerate}
+\item \(-\cP_\tau(0)\le\Lambda(\tau;v)\le\cH^*(v)\) and
+\(\Lambda(T;v)\le\Lambda(S;v)\).
+\item \(\Gamma_\tau(w;v)-\Gamma_\tau(z;v)=\int_w^z\bigl(v-P_\tau(u)\bigr)\,du\) for all
+\(w,z\in\R\).
+\item \(\E\,\Gamma_S\bigl(z+\sqrt{T-S}\,\zeta;v\bigr)=\Gamma_T(z;v)+\Lambda(S;v)-\Lambda(T;v)\).
+\item \(\Gamma_S(w;v)\le \Gamma_T(w;v)+\Lambda(S;v)-\Lambda(T;v)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\(h(x)\) is a subgradient of \(\cH\) at \(x\), which is the equality case of
+Fenchel--Young. (1) The lower bound is \(c=0\) in the supremum. By
+\eqref{n1:eq:semi}, \(\cP_T\ge\cP_S\ge\cP_0=\cH\) pointwise, and conjugation
+reverses order. (2) \(\Gamma_\tau(w)-\Gamma_\tau(z)=\cP_\tau(w)-\cP_\tau(z)-v(w-z)\) and
+Lemma~\ref{n1:lem:smooth}. (3) Take expectations in the definition of \(\Gamma_S\)
+and use \eqref{n1:eq:semi}: the left side is
+\(\cP_T(z)+\Lambda(S;v)-vz\). (4) \(\Gamma_S(w)-\Gamma_T(w)=\cP_S(w)-\cP_T(w)+\Lambda(S;v)-\Lambda(T;v)\)
+and \(\cP_S\le\cP_T\).
+\end{proof}
+
+Fix \(v\) with \(\cH^*(v)<\infty\) and define, for \(t\ge1\) and \(m\in\R\),
+\begin{equation}\label{n1:eq:super}
+ \tW_t(m;v)=\frac{1}{\lambda_t}\,\Gamma_{S_{t-1}}(m;v)+C_t(v),\qquad
+ C_t=\sum_{j\ge t}q^{\,j-t}e_j,
+\end{equation}
+\[
+ e_j=\frac{q}{\lambda_{j+1}}\bigl[\Lambda(S_j)-\Lambda(T_j)\bigr]+\frac1{\lambda_j}\bigl[\Lambda(T_j)-\Lambda(S_{j-1})\bigr].
+\]
+By Lemma~\ref{n1:lem:gap}(1) and \(S_j<T_j<S_{j-1}\), every \(e_j\ge0\). By
+Lemma~\ref{n1:lem:root}, \(q^{\,j-t}/\lambda_j=a^{\,j-t}/\lambda_t\) and
+\(q^{\,j-t}q/\lambda_{j+1}=a^{\,j-t+1}/\lambda_t\), both at most
+\(1/\lambda_t\), so the series telescopes under a common bound:
+\begin{equation}\label{n1:eq:Cbound}
+ 0\le C_t(v)\le\frac1{\lambda_t}\sum_{j\ge t}\bigl[\Lambda(S_j)-\Lambda(S_{j-1})\bigr]
+ \le\frac1{\lambda_t}\bigl[\cH^*(v)-\Lambda(S_{t-1};v)\bigr]<\infty .
+\end{equation}
+Thus \(\tW_t\ge0\) is finite and \(C_t=e_t+q\,C_{t+1}\).
+
+\begin{lemma}[one step]\label{n1:lem:step}
+For every \(t\ge1\), \(m,z\in\R\) and \(x=(z-m)/\lambda_t\),
+\[
+ x\,\bigl(v-P_{T_t}(z)\bigr)+q\,\E\,\tW_{t+1}\bigl(z+\lambda_tu_t;v\bigr)\ \le\ \tW_t(m;v).
+\]
+\end{lemma}
+\begin{proof}
+Write \(\psi(w)=v-P_{T_t}(w)\), a nonincreasing function. Since
+\(\lambda_t^2s^2=T_t-S_t\), Lemma~\ref{n1:lem:gap}(3) gives
+\(\E\,\Gamma_{S_t}(z+\lambda_tu_t)=\Gamma_{T_t}(z)+\Lambda(S_t)-\Lambda(T_t)\). With
+\(q/\lambda_{t+1}=a/\lambda_t\) the left side equals
+\[
+ \frac1{\lambda_t}\Bigl[(z-m)\psi(z)+a\,\Gamma_{T_t}(z)\Bigr]
+ +\frac{q}{\lambda_{t+1}}\bigl[\Lambda(S_t)-\Lambda(T_t)\bigr]+q\,C_{t+1}.
+\]
+Because \(\psi\) is nonincreasing, \((z-m)\psi(z)\le\int_m^z\psi(w)\,dw\) whether
+\(z\ge m\) or \(z<m\), and the integral is \(\Gamma_{T_t}(m)-\Gamma_{T_t}(z)\) by
+Lemma~\ref{n1:lem:gap}(2). So the bracket is at most
+\(\Gamma_{T_t}(m)-(1-a)\Gamma_{T_t}(z)\le \Gamma_{T_t}(m)\), using \(a\le1\) and
+\(\Gamma\ge0\). By Lemma~\ref{n1:lem:gap}(4) with \(S=T_t\), \(T=S_{t-1}\),
+\(\Gamma_{T_t}(m)\le \Gamma_{S_{t-1}}(m)+\Lambda(T_t)-\Lambda(S_{t-1})\). Collecting
+terms gives \(\lambda_t^{-1}\Gamma_{S_{t-1}}(m)+e_t+qC_{t+1}=\tW_t(m)\).
+\end{proof}
+
+The proof uses two inequalities. The first,
+\((z-m)\psi(z)\le\int_m^z\psi\), is the price impact of the order on
+itself: the whole order trades at the post-trade expected price instead
+of along the curve. The second, \(a\le1\), bounds the discounted
+continuation gap by the current gap. In continuous time both hold with
+equality, which is the insider's indifference.
+
+\begin{theorem}[best-response bound]\label{n1:thm:br}
+Let \(0<\Sigma_0<\infty\) and \(\Delta>0\), and let the price rule be
+\(\mathfrak p^G\). For \(F\)-almost every \(v\) and every admissible
+strategy \(X'\), the payoff conditional on \(v\) satisfies
+\begin{equation}\label{n1:eq:brbound}
+ U(X';\mathfrak p^G\mid v)\ \le\ \tW_1(0;v)\ \le\ \frac{1}{\lambda_1}\Bigl[\E\,\cH(\zeta)+\cH^*(v)\Bigr],
+\end{equation}
+and therefore
+\[
+ \sup_{X'}U(X';\mathfrak p^G)\ \le\ \frac{c_1}{\lambda_1}.
+\]
+\end{theorem}
+\begin{proof}
+Let \(\mathcal G_{t-1}\) be generated by \((v,\omega,u_1,\dots,u_{t-1})\);
+\(x_t\) and \(m_{t-1}\) are \(\mathcal G_{t-1}\)-measurable and \(u_t\) is
+independent of \(\mathcal G_{t-1}\). With \(z_t=m_{t-1}+\lambda_tx_t\),
+\(p_t=P_{S_t}(z_t+\lambda_tu_t)\) and, by \eqref{n1:eq:semi},
+\(\E[x_t(v-p_t)\mid\mathcal G_{t-1}]=x_t\bigl(v-P_{T_t}(z_t)\bigr)\).
+Lemma~\ref{n1:lem:step} then reads
+\[
+ \E\bigl[x_t(v-p_t)\mid\mathcal G_{t-1}\bigr]+q\,\E\bigl[\tW_{t+1}(m_t;v)\mid\mathcal G_{t-1}\bigr]\le\tW_t(m_{t-1};v).
+\]
+All terms are well defined. By Lemma~\ref{n1:lem:smooth},
+\(\E[\,|p_t|\mid\mathcal G_{t-1}]<\infty\) for every value of \(z_t\), so
+the conditional expectation of \(x_t(v-p_t)\), which exists by
+admissibility, equals \(x_t(v-P_{T_t}(z_t))\); and \(\tW\ge0\). By
+admissibility, \(\E[\,|x_t(v-p_t)|\mid v]<\infty\) for every \(t\) and
+\(F\)-almost every \(v\). Fix such a \(v\) with \(\cH^*(v)<\infty\). Taking
+expectations conditional on \(v\) and iterating from \(t=1\) (each
+\(\E[\tW_{t+1}(m_t)\mid v]\) is finite by the previous step, since
+\(\tW_1(0;v)<\infty\)),
+\[
+ \sum_{t=1}^Tq^{t-1}\E\bigl[x_t(v-p_t)\mid v\bigr]\le\tW_1(0;v)-q^T\E\bigl[\tW_{T+1}(m_T;v)\mid v\bigr]\le\tW_1(0;v)
+\]
+for every \(T\), which is the first inequality. No transversality
+condition is needed because \(\tW\ge0\), and the bound on the
+unconditional payoff follows by integrating the bound on each partial sum
+over \(v\). For the second,
+\(\Gamma_1(0;v)=\cP_1(0)+\Lambda(1;v)\), and \eqref{n1:eq:Cbound} with \(t=1\),
+\(S_0=1\), gives
+\(\tW_1(0;v)\le\lambda_1^{-1}[\cP_1(0)+\Lambda(1;v)+\cH^*(v)-\Lambda(1;v)]\),
+with \(\cP_1(0)=\E\cH(\zeta)\). Finally, with \(v=h(\xi)\),
+\(\E\,\cH^*(h(\xi))=\E[\xi h(\xi)]-\E\,\cH(\xi)\), so the mean of the right
+side of \eqref{n1:eq:brbound} is \(c_1/\lambda_1\). (All three expectations are
+finite because \(|\cH(x)|\le|x|(|h(x)|+|h(0)|)\).)
+\end{proof}
+
+\begin{remark}[the continuous-time value in closed form]\label{n1:rem:ct}
+Let \(\Delta\downarrow0\) in \eqref{n1:eq:super}: \(a\to1\), the weights in
+\(C_t\) all tend to \(1/\lambda_t\), and
+\(\Lambda(0{+};v)=\sup_{\tau>0}\sup_c\{vc-\cP_\tau(c)\}=\cH^*(v)\),
+because \(\cP_\tau\downarrow\cH\) as \(\tau\downarrow0\). The formal limit
+is
+\[
+ J(t,y;v)=\frac{1}{\lambda_t}\Bigl[\cP_{S_t}(y)+\cH^*(v)-v\,y\Bigr],\qquad
+ \lambda_t=\lambda_0\rme^{-\nu t},\quad S_t=\rme^{-2\nu t},
+\]
+which is the function \(J\) of Theorem~\ref{ng:thm:ct}. That it solves
+the continuous-time Bellman system is verified directly in the proof of
+that theorem and does not depend on the limit taken here. In terms of
+the Fenchel--Young gap,
+\[
+ J(t,y;v)=\frac1{\lambda_t}\,\Gamma_{S_t}(y;v)+\frac1{\lambda_t}\bigl[\cH^*(v)-\Lambda(S_t;v)\bigr].
+\]
+When the equation \(P_{S_t}(y^*)=v\) has a solution \(y^*(t)\), the first
+term is \(\lambda_t^{-1}\int_y^{y^*(t)}(v-P_{S_t}(u))\,du\), the gain from
+moving the state to the point at which the price equals the value, and
+the second term is the value of future noise,
+\(\int_t^\infty\rme^{-\nu(s-t)}\tfrac12\sigma^2\lambda_s\,P_{S_s}'(y^*(s))\,ds\)
+(differentiate \(\Lambda(S_t;v)\) in \(t\) by the envelope theorem and use
+\(\Lambda(0{+};v)=\cH^*(v)\)). The closed form needs neither \(y^*(t)\)
+nor the time integral, and atoms at the endpoints of the support need no
+special case. For the normal law, \(J=\lambda_t^{-1}[(v-y)^2+S_t]/2\). A
+numerical check in the companion repository confirms the agreement of
+the two expressions for the uniform law. The bound \eqref{n1:eq:brbound}
+says that the discrete optimal value is at most
+\((\lambda_0/\lambda_1)\,J(0,0;v)\) type by type, with
+\(\lambda_0/\lambda_1=\sqrt{2D/(k(1-k))}\to1\).
+\end{remark}
+
+\subsection{Main theorem}
+
+\begin{theorem}[exact-pricing approximate equilibria and their limit]\label{n1:thm:main}
+Let \(F\) be any law with mean zero and variance \(\Sigma_0\in(0,\infty)\).
+For every \(\Delta>0\) the Gaussianized profile is an exact-pricing
+\(\varepsilon_\Delta\)-equilibrium of the discrete one-insider game with
+\[
+ \varepsilon_\Delta=\frac{q\,c_1\,k(2-k)}{\lambda_1}\ \le\ 4\nu\Delta\cdot\kappa\,G_{\max},
+ \qquad\frac{\varepsilon_\Delta}{\Agg_\Delta}=\frac{k(2-k)}{(1-k)^2}.
+\]
+Its rent and lifetime-weighted error satisfy
+\[
+ 1-4\nu\Delta\le\frac{\Agg_\Delta}{\kappa\,G_{\max}}<1,\qquad
+ 0\le f_\Delta-\phi^*\le k\Bigl(1+\frac{2}{\rme(1-k)^2}\Bigr),\qquad k\le2\nu\Delta .
+\]
+In particular \(f_\Delta-\phi^*\le5\nu\Delta\) when
+\(\nu\Delta\le\tfrac1{10}\). Consequently, as \(\Delta\downarrow0\),
+\[
+ \Agg_\Delta\to\kappa(F)\,G_{\max},\qquad f_\Delta\to\phi^*(F)\ge\tfrac13,\qquad
+ \frac{\varepsilon_\Delta}{\Agg_\Delta}\to0,
+\]
+all at rate \(O(\Delta)\), uniformly over laws of given variance. The
+class contains every two-point law, every law with bounded support, every
+log-concave law and every heavy-tailed law with finite variance. The
+theorem does not assert that an exact equilibrium
+(\(\varepsilon=0\)) exists, nor that exact equilibria converge.
+\end{theorem}
+\begin{proof}
+Condition (a) is Lemma~\ref{n1:lem:bayes}. For (b),
+Theorems~\ref{n1:thm:profile} and~\ref{n1:thm:br} give
+\(qU(X')-qU(X^G)\le qc_1[1-(1-k)^2]/\lambda_1\). With
+\(\lambda_1=\sqrt{k(1-k)}/s\) and \(q/\sqrt{1-k}=a\),
+\(\varepsilon_\Delta=c_1s\sqrt k\,a(2-k)<2c_1s\sqrt{2D}=4D\cdot c_1s/\sqrt{2D}\),
+using \(k\le2D\) and \(a<1\); and \(c_1s/\sqrt{2D}=\kappa G_{\max}\). The
+ratio \(\varepsilon_\Delta/\Agg_\Delta\) is
+\([1-(1-k)^2]/(1-k)^2\). The rest is Theorem~\ref{n1:thm:profile} with
+\(k\le2D\); for \(D\le\tfrac1{10}\), \(k\le\tfrac15\) and
+\(k(1+2/(\rme(1-k)^2))\le2.15\,k\le4.3\,D\).
+\end{proof}
+
+\begin{corollary}[posted Gaussianized pricing]\label{n1:cor:posted}
+If the market maker commits to the rule \(\mathfrak p^G\), the insider's
+optimal ex ante rent \(V_\Delta=q\sup_{X'}U(X';\mathfrak p^G)\) satisfies
+\[
+ (1-2k)\sqrt{\frac{2D}{k}}\ \le\ \frac{V_\Delta}{\kappa\,G_{\max}}\ \le\ \frac{(1-2k)}{(1-k)^2}\sqrt{\frac{2D}{k}},
+\]
+so \(V_\Delta\to\kappa G_{\max}\). The interim loss
+\(g(v)=\tW_1(0;v)-U(X^G\mid v)\ge0\), which bounds the gain of type \(v\)
+from any admissible deviation, has mean at most
+\(\varepsilon_\Delta/q\), so by Markov's inequality the set of types that
+can gain more than \(\sqrt{\nu\Delta}\,\kappa G_{\max}\) has probability
+at most \(4\sqrt{\nu\Delta}/q\).
+\end{corollary}
+\begin{proof}
+The lower bound is the payoff of \(X^G\) (Theorem~\ref{n1:thm:profile})
+and the upper bound is Theorem~\ref{n1:thm:br} with
+\(qc_1/\lambda_1=\Agg_\Delta/(1-k)^2\). For the interim statement,
+\(\E\,g(v)\le c_1/\lambda_1-c_1(1-k)^2/\lambda_1=\varepsilon_\Delta/q\) and
+\(\varepsilon_\Delta\le4\nu\Delta\,\kappa G_{\max}\).
+\end{proof}
+
+\begin{remark}[tightness]
+For the normal law the profile is the exact equilibrium, the deviation
+gain is zero and the profile earns \((1-k)^2c_1/\lambda_1\), so the bound
+\(c_1/\lambda_1\) of Theorem~\ref{n1:thm:br} is not attained: its slack is
+the sum of the two inequalities of Lemma~\ref{n1:lem:step}. Numerically
+(Section~\ref{n1:sec:num}) the computed relative gain, a lower estimate
+of the true one, is between \(0.5\,k\) and \(0.7\,k\) for the binary law
+and below \(0.04\,k\) for the uniform and Laplace laws, against the proved
+bound \(k(2-k)/(1-k)^2\approx2k\).
+\end{remark}
+
+\subsection{Exact equilibria: what is open}\label{n1:sec:exact}
+
+Theorem~\ref{n1:thm:main} makes \(\kappa G_{\max}\) and \(\phi^*\) the limit of
+the discrete game along profiles in which the price is exactly Bayesian
+and the insider's loss vanishes at rate \(\Delta\). It does not prove that
+an exact equilibrium (\(\varepsilon=0\)) exists for \(\Delta>0\), nor that
+every exact equilibrium converges. Two separate obstructions remain, and
+the argument above addresses neither.
+
+\paragraph{Existence at fixed \(\Delta\).} In an exact
+equilibrium the price must be Bayesian against the insider's best
+response. Numerically, the best response to \(\mathfrak p^G\) is not
+\(X^G\) (Numerical result~\ref{n1:num:dp}: the gain is clearly positive
+for the binary law at every \(k\) computed, and for the uniform and
+Laplace laws at \(k\ge0.1\)); this is not proved. Under any strategy that
+is not linear in a Gaussian signal the posterior of \(\xi\) leaves the
+normal family after one auction. The equilibrium state is then the whole
+posterior law of \(v\) (the log-likelihood ratio for the binary law), the
+game has no scale invariance, and the equilibrium is a fixed point of the
+map (price functional) \(\mapsto\) (best response) \(\mapsto\) (Bayes
+rule) on a space of functions of the flow history. The supersolution of
+Lemma~\ref{n1:lem:step} uses the Gaussian semigroup \eqref{n1:eq:semi} at
+every step and gives no compactness for that map. For the binary law the
+fixed point is computed numerically in Chapter~\ref{ch:nongaussian};
+Section~\ref{be:sec:exact} proves existence and uniqueness of the pure
+equilibrium in the last auction at every public belief
+(Theorem~\ref{be:thm:last}) and existence of an exact equilibrium for two
+auctions with a position limit in the first auction
+(Theorem~\ref{be:thm:two}), while showing that weak discontinuity of the
+Bayesian price map and the lack of a uniform selection threshold near
+pooling leave \(T\ge3\), the infinite horizon and uncapped \(T=2\) open
+(Propositions~\ref{be:prop:weak} and~\ref{be:prop:meas},
+Remark~\ref{be:rem:obst}). For general non-Gaussian laws dynamic
+existence is open. For a
+Gaussian value on a fixed horizon, existence of discrete equilibria and
+their convergence are proved by \citet{choilarsen2026}. \citet{kuhnlorenz2025} prove
+existence of a sequential equilibrium, in general in mixed strategies
+only, for finitely many auctions when the value, the noise trade and
+the admissible orders take finitely many values, and existence for one
+auction when the value and the noise trade have compact support.
+Neither result covers a Gaussian noise trade over several auctions, and
+neither gives a rate in \(\Delta\).
+
+\paragraph{Identification of the limit.} If exact
+equilibria exist, the supersolution does not apply to them, because their
+price rule is not \(\mathfrak p^G\). Convergence of their rents to
+\(\kappa G_{\max}\) needs either a stability estimate (an exact
+equilibrium is close to the Gaussianized profile when \(\Delta\) is
+small) or uniqueness of the continuous-time equilibrium in a class large
+enough to contain all limits of discrete equilibria. Neither is available
+here. The model-free ceiling gives only \(\Agg\le G_\Delta<G_{\max}\) for
+exact equilibria (Proposition~\ref{ng:prop:universal}), which does not
+involve \(\kappa\).
+
+\paragraph{What is established.} The statement proved replaces
+``equilibrium'' by ``exact-pricing \(\varepsilon_\Delta\)-equilibrium with
+\(\varepsilon_\Delta\le4\nu\Delta\,\kappa G_{\max}\)''. For that notion
+existence, the limits and the rates hold on the largest class on which
+\(\kappa\) and \(\phi^*\) are defined (finite variance). The
+\(\varepsilon\)-equilibrium is ex ante; type by type the deviation gain is
+controlled only in mean (Corollary~\ref{n1:cor:posted}). The discrete
+binary equilibrium computed in Chapter~\ref{ch:nongaussian} is consistent
+with the bracket: at \(q=0.99\) its rent ratio is \(0.7894\), between the
+profile's \(0.7861\) and the limit \(0.7979\).
+
+\paragraph{Relation to the literature.} In continuous time the
+one-insider equilibrium for a general value law is due to
+\citet{back1992} on a fixed horizon and to \citet{cetin2018} and
+\citet{cetindanilova2018} for a random horizon; \citet{kramkovxu2022}
+relate the problem for general laws to optimal transport with backward
+martingale constraints, and \citet{boseekren2020} treat a risk-averse
+insider with non-Gaussian beliefs. In discrete time
+\citet{kuhnlorenz2025} prove the existence results quoted above. None
+of these works constructs an explicit profile with exact Bayesian
+pricing at a positive interval or bounds its deviation gain. A targeted
+literature search found no earlier statement of the Fenchel--Young
+supersolution, of the \(O(\Delta)\) approximate-equilibrium bound, or
+of the closed form of Remark~\ref{n1:rem:ct}. To our knowledge they are
+new.
+
+\subsection{Numerical verification}\label{n1:sec:num}
+
+The displays above were checked numerically (units \(s=1\); the
+computation is in the companion repository).
+
+\begin{numresult}[identities and bounds]\label{n1:num:id}
+(A) The root \(k(q)\) of \eqref{n1:eq:root} reproduces the Gaussian
+\(\Theta_1(q)=(1-2k)/\sqrt k\) of Table~\ref{ng:tab:dyn} to four decimals at all seven
+values of \(q\), and \(k\le2D\). (B) \(\kappa\) and \(\phi^*\) by
+quadrature: binary \(0.79789,\ 0.47261\); uniform \(0.97721,\ 0.34329\);
+Laplace \(0.98134,\ 0.34127\); the three-point law on
+\(\{-\sqrt2,0,\sqrt2\}\) with masses \((\tfrac14,\tfrac12,\tfrac14)\)
+\(0.89881,\ 0.41996\). For \(q\) from \(0.6\) to \(0.9999\) the gap
+\(f_\Delta-\phi^*\) is positive and below the bound of
+Theorem~\ref{n1:thm:profile} (at \(q=0.99\): \(0.0120\) against \(0.0338\)), and
+\(f_\Delta\) for the normal law equals the closed form of Table~\ref{ng:tab:dyn}. (C)
+Monte Carlo of the profile with \(2\times10^5\) paths for the binary,
+uniform, three-point and Laplace laws at \(k=0.3\) and \(k=0.05\): rent and
+error agree with Theorem~\ref{n1:thm:profile} within four standard errors,
+and \(\E[(v-p_t)g(m_t)]\) is zero within sampling error for four test
+functions \(g\). (D) The inequality of Lemma~\ref{n1:lem:step}, with
+\(\Lambda\) computed as a numerical conjugate, holds at \(400\) random
+\((k,t,m,z,v)\) per law (largest violation \(2\times10^{-14}\)), and the
+identity of Lemma~\ref{n1:lem:gap}(3) holds to \(10^{-7}\).
+\end{numresult}
+
+\begin{numresult}[best response by dynamic programming]\label{n1:num:dp}
+The insider's Bellman equation against \(\mathfrak p^G\) is solved on a
+grid in the scaled state \((m-\xi_v)/\sqrt{S_{t-1}}\), type by type, with
+zero continuation value outside the grid and after the horizon (a lower
+estimate of the optimal value). In units of \(c_1/\lambda_1\), where the
+profile earns \((1-k)^2\) and Theorem~\ref{n1:thm:br} gives the bound \(1\):
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+\(k\) & \((1-k)^2\) & binary & uniform & Laplace\\
+\midrule
+0.30 & 0.4900 & 0.5934 & 0.4950 & 0.4928\\
+0.10 & 0.8100 & 0.8558 & 0.8123 & 0.8114\\
+0.03 & 0.9409 & 0.9560 & 0.9419 & 0.9417\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The same computation for the normal law returns \((1-k)^2\) to
+\(3\times10^{-4}\), which is the grid error. The pointwise bound
+\eqref{n1:eq:brbound} holds for every type computed. The relative gain over
+the profile is \(21\%\), \(5.7\%\), \(1.6\%\) for the binary law and at
+most \(1\%\) for the other two, against the proved bounds \(104\%\),
+\(23\%\), \(6.3\%\). The gains for the uniform and Laplace laws at
+\(k=0.03\) (\(0.11\%\), \(0.08\%\)) are only a few times the grid error.
+\end{numresult}
+\par\endgroup
+
+% ===== module br =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\mmse}{}\renewcommand{\mmse}{\mathrm{mmse}}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+\providecommand{\Hb}{}\renewcommand{\Hb}{\overline{H}}
+\section{The binary dynamic game: rent bounds without an expansion}\label{mod:br}
+
+\noindent
+With a two-point fundamental and exact Bayesian pricing, the rent of a
+second identically informed insider is known through numerical solutions
+(Table~\ref{ng:tab:dyn}, Table~\ref{bl:tab:binary}) and through the formal
+expansion of Section~\ref{mod:ba}, which gives
+\(\Theta_2(q)\simeq0.88009\,(1-q)^{-1/6}\) and presupposes an equilibrium
+whose signal size varies slowly in the public belief. This section asks
+how much of the conclusion \(\pi_2(\Delta)\to0\) can be proved without the
+expansion. Three statements are proved.
+\begin{enumerate}
+\item For every number of insiders and every profile in which informed
+orders depend on the type and the public history, informed rent is
+bounded by the square root of the lifetime-weighted price error:
+\(\pi_n\le(\sigma/n)\sqrt{2\ln2\,f_n/\nu}\) (Theorem~\ref{br:thm:ceil},
+Corollary~\ref{br:cor:pif}). The bound uses only that the fundamental
+carries \(\ln2\) nats. On the computed duopoly branch it exceeds the rent
+by \(0.2\%\) at \(1-q=10^{-7}\).
+\item In every symmetric Markov equilibrium an insider can sell his
+information along the demand curve, so his value is at least
+\((1-\delta)\,2\ln2/d\) when orders are bounded below and the signal size
+is at most \(d\) on a window of beliefs (Lemma~\ref{br:lem:sell}), while
+the information budget caps the joint value of two insiders at
+\(4\ln2/d\) minus a discount term (Theorem~\ref{br:thm:win}). The two
+bounds meet at leading order, and the discount term then forces learning
+to be fast.
+\item Consequently, if informed orders are bounded below (hypothesis B)
+and the signal size is flat on a window up to a factor \(1+\omega\)
+(hypothesis F), then
+\(\Theta_2\sqrt{1-q}\le\max\{2\sqrt{\ln2\,(\delta+4e^{-L}+\omega)},\allowbreak 2.36\,e^{-L/6}\}\)
+(Theorem~\ref{br:thm:main}), and under an explicit flatness rate
+\(\Theta_2\le C(1-q)^{-2/5}\), that is \(\pi_2=O(\Delta^{1/10})\)
+(Corollary~\ref{br:cor:rate}).
+\end{enumerate}
+Existence of the equilibrium is not proved, and hypotheses (B) and (F)
+are not derived for an arbitrary equilibrium; Section~\ref{br:sec:open}
+states where the argument stops. Section~\ref{bd:sec:d4} sharpens the
+sell-out lemma and improves the exponent \(2/5\) to \(1/3\), that is
+\(\pi_2=O(\Delta^{1/6})\), under one-sided hypotheses of a different
+form (Corollary~\ref{bd:cor:A}).
+
+\emph{Notation.} This section uses the notation of the literature on
+binary channels and differs from Chapter~\ref{ch:nongaussian} as follows.
+Auctions are indexed \(t=0,1,2,\dots\); the price set after auction \(t\)
+is \(P_{t+1}\) (the \(p_{t+1}\) of Chapter~\ref{ch:nongaussian} up to the
+shift of index), and \(p(\ell)\) denotes the mispricing
+\(1-\tanh(\ell/2)\). The logistic function is \(\varsigma\), and
+\(\sigma\) remains the noise volatility. \(H(\ell)\) is the entropy of the
+public belief, \(\mathcal G_t\) the heat semigroup, \(\varepsilon=1-q\),
+\(L\) the half-width of a window of beliefs, \(a(\ell)\) the order of a
+type-\(+1\) insider in units of \(s\) (the \(a_H(\ell)\) of
+Chapter~\ref{ch:nongaussian}), and \(m_t\) a conditional mean-square
+error. The fundamental has \(\Sigma_0=1\).
+
+\subsection{Mechanism}
+
+Let \(d(\ell)\) be the signal size per auction at public log-likelihood
+ratio \(\ell\) (Section~\ref{br:sec:setting}). Each auction is a Gaussian
+channel for the fundamental with signal-to-noise ratio \(d^2/4\), and
+aggregate informed profit in the auction equals \(\tfrac d2\) times the
+posterior mean-square error. Since the fundamental has entropy \(\ln2\),
+slow trading (small \(d\)) is necessary for a large rent, and a large rent
+in turn requires the price error to stay large for a time of order
+\((1-q)^{-1}\) auctions (Theorem~\ref{br:thm:ceil}). On the other side, an
+insider facing signal size at most \(d\) can move the price along the
+demand curve at a cost proportional to \(1/d\) per unit of log-likelihood,
+which gives him at least \((1-\delta)2\ln2/d\) (Lemma~\ref{br:lem:sell}).
+With two insiders the sum of these lower bounds is the whole information
+budget \(4\ln2/d\), so nothing is left to pay for the time during which
+the price is wrong, and the lifetime-weighted error must be small
+(Theorem~\ref{br:thm:main}). With one insider half of the budget is free
+and no contradiction arises, in agreement with the positive limit of the
+monopoly rent.
+
+\paragraph{Status of the statements.}
+Theorems~\ref{br:thm:ceil} and~\ref{br:thm:win} hold for arbitrary
+profiles in the sense of Section~\ref{br:sec:setting}.
+Propositions~\ref{br:prop:apriori} and~\ref{br:prop:heat} and Lemma~\ref{br:lem:sell}
+hold for every symmetric Markov equilibrium in the sense of
+Definition~\ref{br:def:eq}. Theorem~\ref{br:thm:main} and its corollaries hold
+for every such equilibrium that satisfies the two hypotheses on a window
+of beliefs; both are checked on the numerically computed branch
+(Section~\ref{br:sec:num}). Section~\ref{br:sec:open} explains why the
+hypotheses cannot be derived from the local optimality conditions used
+here.
+
+\subsection{Setting}\label{br:sec:setting}
+
+The fundamental is \(v=\pm1\) with equal probability. There are \(n\ge1\)
+insiders who know \(v\). In auction \(t=0,1,2,\dots\) the market maker
+observes the order flow \(y_t=x_t+sZ_t\), where \(x_t\) is the aggregate
+informed order and \(Z_t\) are independent standard normal variables, and
+sets the price \(P_{t+1}=\E[v\mid y_0,\dots,y_t]\). Payoffs are discounted
+by \(q\in(0,1)\) per auction; with auction interval \(\Delta\),
+\(q=e^{-\nu\Delta}\) and \(s=\sigma\sqrt\Delta\). Write
+\(\varepsilon=1-q\).
+
+The public state is the log-likelihood ratio
+\(\ell_t=\ln\frac{\Pr(v=+1\mid y_0,\dots,y_{t-1})}{\Pr(v=-1\mid y_0,\dots,y_{t-1})}\),
+\(\ell_0=0\), so \(P_t=\tanh(\ell_t/2)\). Let
+\(\varsigma(\ell)=1/(1+e^{-\ell})\), \(\bar\varsigma=1-\varsigma\),
+\[
+p(\ell)=1-\tanh(\ell/2)=2\bar\varsigma(\ell),\qquad
+H(\ell)=-\varsigma\ln\varsigma-\bar\varsigma\ln\bar\varsigma,\qquad
+\Pi(\ell)=\int_\ell^\infty p=2\ln(1+e^{-\ell}).
+\]
+\(p(\ell)\) is the mispricing seen by a type-\(+1\) insider, \(H\) the
+entropy of the public belief, and \(\Pi(\ell)\) the area under the demand
+curve to the right of \(\ell\). Note \(\Pi(0)=2\ln2\), \(\Pi'=-p\),
+\((\ln p)'=-\varsigma\in(-1,0)\), \(\sech^2(\ell/2)=4\varsigma\bar\varsigma\).
+
+\paragraph{Profiles.} A \textit{profile} specifies, for each auction and
+each public history, the aggregate informed order \(s\mu_t^{+}\) of type
+\(+1\) and \(s\mu_t^{-}\) of type \(-1\). Informed orders are thus
+functions of the type and of the public history \((y_0,\dots,y_{t-1})\);
+orders that depend on private randomization, or on past noise beyond what
+the public history reveals, are outside this class, and the statements
+below for ``any profile'' refer to this class. The \textit{signal size} is
+\(d_t=\mu_t^+-\mu_t^-\). Given the profile, Bayes' rule is
+\begin{equation}\label{br:eq:bayes}
+\ell_{t+1}=\ell_t+d_t\Bigl(\frac{y_t}{s}-\frac{\mu_t^++\mu_t^-}{2}\Bigr),
+\qquad\text{so that under }v=\pm1:\quad \ell_{t+1}=\ell_t\pm\frac{d_t^2}{2}+d_tZ_t .
+\end{equation}
+Put \(m_t=\E[(v-P_{t+1})^2\mid y_0,\dots,y_t]=\sech^2(\ell_{t+1}/2)\). The
+normalized aggregate rent and the lifetime-weighted error are
+\[
+\Theta=\frac qs\sum_{t\ge0}q^t\,\E\bigl[x_t(v-P_{t+1})\bigr],\qquad
+f=(1-q)\sum_{t\ge0}q^t\,\E\bigl[(v-P_t)^2\bigr],\qquad P_0=0,
+\]
+and the per-insider rent in a symmetric profile is \(\pi_n=s\Theta/n\).
+
+\begin{definition}[symmetric Markov equilibrium]\label{br:def:eq}
+A measurable \(a:\R\to\R\) is a symmetric Markov equilibrium for \(n\)
+insiders if, when each type-\(+1\) insider orders \(s\,a(\ell)\) and each
+type-\(-1\) insider orders \(-s\,a(-\ell)\) at public state \(\ell\), and the
+market maker updates by \eqref{br:eq:bayes} with
+\(d(\ell)=n\,(a(\ell)+a(-\ell))\), no insider can raise his expected
+discounted profit from any state by any strategy adapted to \(v\) and the
+public history, and that profit is finite. Its value for a type-\(+1\)
+insider at state \(\ell\) is written \(sW(\ell)\); by symmetry the value of a
+type-\(-1\) insider is \(sW(-\ell)\), and \(\Theta_n=nqW(0)\).
+\end{definition}
+
+Two consequences of the definition are used. Since never trading is
+feasible, \(W\ge0\). Since a one-auction deviation followed by equilibrium
+play is feasible, for every \(\ell\) and every order \(sY\),
+\begin{equation}\label{br:eq:oneshot}
+W(\ell)\ \ge\ Y\,\E\,p(\ell^+)+q\,\E\,W(\ell^+),\qquad
+\ell^+=\ell+d(\ell)\bigl(Y-a(\ell)\bigr)+\tfrac12d(\ell)^2+d(\ell)Z,
+\end{equation}
+with equality at \(Y=a(\ell)\). Here \eqref{br:eq:bayes} was used with
+\(v=+1\): the deviator shifts the flow by \(s(Y-a)\), and the other
+insiders and the market maker follow the profile.
+
+\subsection{Information inequalities for arbitrary profiles}
+
+\begin{lemma}[flow identity and information]\label{br:lem:flow}
+For any profile and any \(t\), conditionally on the public history,
+\[
+\frac1s\,\E\bigl[x_t(v-P_{t+1})\bigr]=\frac{d_t}{2}\,\E[m_t],\qquad
+I_t:=H(\ell_t)-\E\,H(\ell_{t+1})\ \ge\ \frac{d_t^2}{8}\,\E[m_t],
+\]
+and \(\sum_{t\ge0}\E\,I_t\le\ln2\).
+\end{lemma}
+\begin{proof}
+Write \(x_t/s=c_t+\tfrac{d_t}2v\) with \(c_t=(\mu_t^++\mu_t^-)/2\) known
+publicly. Since \(P_{t+1}\) is the conditional mean of \(v\) given
+information that contains \(c_t\) and \(d_t\),
+\(\E[c_t(v-P_{t+1})]=0\) and \(\E[v(v-P_{t+1})]=\E[(v-P_{t+1})^2]\). This
+is the identity. Conditionally on the history, \(y_t/s-c_t=\tfrac{d_t}2v+Z_t\)
+is a Gaussian channel with input \(v\) of unit power and signal-to-noise
+ratio \(\gamma=d_t^2/4\), and \(I_t\) is its mutual information. By the
+identity of \citet{guoshamaiverdu2005},
+\(I(\gamma)=\tfrac12\int_0^\gamma\mmse(u)\,du\), valid for every input law
+of finite variance, where \(\mmse(u)\) is the minimum mean-square error of
+the input at signal-to-noise ratio \(u\) (here for the two-point input
+with the current public belief as prior);
+\(\mmse\) is nonincreasing, so \(I(\gamma)\ge\tfrac\gamma2\mmse(\gamma)\).
+The sum telescopes: \(\sum_{t<T}\E I_t=\ln2-\E H(\ell_T)\le\ln2\).
+\end{proof}
+
+\begin{theorem}[entropy and error ceiling]\label{br:thm:ceil}
+For any \(n\), any profile and any \(q\in(0,1)\),
+\[
+\Theta\ \le\ q\,\sqrt{2\ln2\ \sum_{t\ge0}q^{2t}\,\E[m_t]}
+\ \le\ \sqrt{2\ln2\;\frac{q\,(f-(1-q))}{1-q}} .
+\]
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{br:lem:flow} and the Cauchy--Schwarz inequality,
+\[
+\frac\Theta q=\sum_tq^t\,\E\Bigl[\frac{d_t}{2}m_t\Bigr]
+=\sum_t\E\Bigl[\frac{d_t\sqrt{m_t}}{2\sqrt2}\cdot q^t\sqrt{2m_t}\Bigr]
+\le\Bigl(\sum_t\E\frac{d_t^2m_t}{8}\Bigr)^{1/2}\Bigl(2\sum_tq^{2t}\E m_t\Bigr)^{1/2},
+\]
+and the first factor is at most \(\sqrt{\ln2}\). For the second
+inequality, \(m_t\) has the same expectation as \((v-P_{t+1})^2\) and
+\(q^{2t}\le q^t\), so
+\(\sum_{t\ge0}q^{2t}\E m_t\le q^{-1}\sum_{t\ge1}q^t\E(v-P_t)^2=(f/(1-q)-1)/q\).
+\end{proof}
+
+\begin{corollary}[rent is controlled by the price error]\label{br:cor:pif}
+For every \(n\), every \(\Delta>0\) and every profile in which the \(n\)
+insiders share the aggregate rent equally,
+\[
+\pi_n\ \le\ \frac{\sigma}{n}\sqrt{\frac{2\ln2\,f_n}{\nu}} .
+\]
+In particular \(\pi_n\to0\) along any family of profiles, equilibrium or
+not, whose lifetime-weighted error tends to zero.
+\end{corollary}
+\begin{proof}
+\(\pi_n=s\Theta/n\), \(s^2=\sigma^2\Delta\), and
+\(q\Delta/(1-q)=\Delta/(e^{\nu\Delta}-1)\le1/\nu\).
+\end{proof}
+
+The model-free ceiling \(\Theta\le q/\sqrt{1-q^2}\) does not involve
+\(f\). Theorem~\ref{br:thm:ceil} is specific to a fundamental of finite
+entropy. For the duopoly it reduces the question \(\pi_2\to0\) to the
+question whether prices become accurate in calendar time \(o(1)\).
+
+\begin{theorem}[windowed information bound]\label{br:thm:win}
+Let \(L>0\) and suppose that in some profile \(d_t\ge d_->0\) whenever
+\(|\ell_t|\le L\). Let \(R=\Theta/q\) and
+\(\Hb=\sum_{t\ge0}q^t\,\E\,H(\ell_{t+1})\). Then
+\[
+R\ \le\ \frac{4}{d_-}\bigl(\ln2-(1-q)\,\Hb\bigr)+2e^{-L/2}\sqrt{\frac{2\ln2}{1-q^2}},
+\qquad R^2\le2\,\Hb .
+\]
+\end{theorem}
+\begin{proof}
+Split \(R=\sum_tq^t\E[\tfrac{d_t}2m_t]\) according to whether
+\(|\ell_t|\le L\). On the window, \(\tfrac{d_t}2\E m_t\le\tfrac4{d_-}\cdot\tfrac{d_t^2}{8}\E m_t\le\tfrac4{d_-}I_t\),
+and \(I_t\ge0\) off the window, so the window part is at most
+\(\tfrac4{d_-}\sum_tq^t\E I_t\). Summation by parts gives
+\(\sum_tq^t\E I_t=H(\ell_0)-(1-q)\sum_{t\ge0}q^t\E H(\ell_{t+1})=\ln2-(1-q)\Hb\).
+Off the window, Lemma~\ref{br:lem:flow} gives
+\(\tfrac{d_t}2\E m_t\le\sqrt{2I_t\,\E m_t}\) and
+\(\E[m_t\mid\ell_t]\le\sech^2(\ell_t/2)\le4e^{-L}\), because the
+mean-square error is a supermartingale. By Cauchy--Schwarz the remaining
+part is at most
+\((2\sum_t\E I_t)^{1/2}(4e^{-L}\sum_tq^{2t})^{1/2}\). Finally
+\(\sech^2(\ell/2)=4\varsigma\bar\varsigma\le H(\ell)/\ln2\), so
+\(\sum_tq^{2t}\E m_t\le\Hb/\ln2\) and Theorem~\ref{br:thm:ceil} gives
+\(R^2\le2\Hb\).
+\end{proof}
+
+Dropping the discount term and letting \(L\to\infty\) gives
+\(\Theta\le4q\ln2/\inf d\) (Corollary~\ref{ba:thm:bound}). The term
+\(-(1-q)\Hb\) is the one used in the proof of Theorem~\ref{br:thm:main}.
+
+\subsection{Structure of a symmetric Markov equilibrium}
+
+\begin{proposition}[a priori facts]\label{br:prop:apriori}
+In every symmetric Markov equilibrium with \(n\) insiders:
+\textup{(a)} \(d(\ell)>0\) for every \(\ell\);
+\textup{(b)} \(a(0)=d(0)/(2n)>0\);
+\textup{(c)} if \(d(0)\le1\), then
+\(W(0)\,d(0)\ge p(1)\,(1-0.4\,d(0))(1-\tfrac12d(0)^2)\ge0.16\), and
+consequently \(d(0)\ge\min\{1,\;0.13\,n\sqrt{q(1-q)}\}\).
+\end{proposition}
+\begin{proof}
+(a) If \(d(\ell)=0\), the state does not move in \eqref{br:eq:oneshot} and
+the right side is at least \(Y\,p(\ell)\), unbounded in \(Y\). If
+\(d(\ell)<0\), let \(Y\to+\infty\): then \(\ell^+\to-\infty\) in
+probability, \(\E p(\ell^+)\to2\) and the right side is again unbounded,
+since \(W\ge0\). Both contradict the finiteness of \(W\). (b) is the
+definition of \(d\) at \(\ell=0\). (c) Choose \(Y\) in
+\eqref{br:eq:oneshot} with \(d(Y-a(0))+\tfrac12d^2=1\), \(d=d(0)\). Then
+\(Y\ge(1-\tfrac12d^2)/d\) by (b), and
+\(\E p(1+dZ)\ge p(1)\,\E e^{-dZ^+}\ge p(1)(1-d/\sqrt{2\pi})\) because
+\(p(u+x)\ge p(u)e^{-x^+}\). Drop the continuation value, which is
+nonnegative. The last claim follows from
+\(nqW(0)=\Theta_n\le\sqrt{2\ln2\,q/(1-q)}\), which is
+Theorem~\ref{br:thm:ceil} with \(f\le1\).
+\end{proof}
+
+Part (c) says that the signal size at the prior is never below the
+monopoly scale \(\sqrt{1-q}\). The duopoly question is whether it is of a
+larger order.
+
+\paragraph{Heat form.} Let \(\mathcal G_t\) be the heat semigroup,
+\(\mathcal G_tg(x)=\E\,g(x+\sqrt tZ)\), and put
+\[
+V(\ell)=e^{\ell/2}W(\ell),\qquad c(\ell)=e^{\ell/2}p(\ell)=\sech(\ell/2),
+\]
+\[
+V_e(\ell)=V(\ell)+V(-\ell),\qquad V_o(\ell)=V(\ell)-V(-\ell).
+\]
+By the Cameron--Martin formula,
+\(\E\,g(\ell+\tfrac t2+\sqrt tZ)=e^{-t/8}e^{-\ell/2}\mathcal G_t(e^{\cdot/2}g)(\ell)\).
+The aggregate ex ante value at belief \(\ell\) is
+\(n[\varsigma(\ell)W(\ell)+\bar\varsigma(\ell)W(-\ell)]=\tfrac n2\,c(\ell)V_e(\ell)\).
+
+\begin{proposition}[uninformed deviations]\label{br:prop:heat}
+Let \(n=2\), fix \(\ell\), and write \(d=d(\ell)\), \(t=d^2\) and
+\(\Psi_\ell(x)=\tfrac d2\mathcal G_tc(x)+q\,\mathcal G_tV_e(x)\). In every symmetric Markov
+equilibrium, for all \(x\in\R\),
+\begin{equation}\label{br:eq:D2}
+\Psi_\ell(x)\ \le\ e^{t/8}\Bigl[\cosh\frac{x-\ell}{2}\,V_e(\ell)+\sinh\frac{x-\ell}{2}\,V_o(\ell)\Bigr],
+\end{equation}
+with equality at \(x=\ell\). Hence
+\begin{equation}\label{br:eq:E}
+\Psi_\ell(\ell)=e^{t/8}V_e(\ell),\qquad
+\Psi_\ell'(\ell)=\tfrac12e^{t/8}V_o(\ell),\qquad
+\Psi_\ell''(\ell)\le\tfrac14\Psi_\ell(\ell).
+\end{equation}
+None of these relations contains the individual orders \(a(\pm\ell)\).
+\end{proposition}
+\begin{proof}
+In heat form \eqref{br:eq:oneshot} with \(y=d(Y-a)\) reads
+\(e^{t/8}e^{y/2}V(\ell)\ge(a(\ell)+\tfrac yd)\mathcal G_tc(\ell+y)+q\mathcal G_tV(\ell+y)\).
+The same inequality at state \(-\ell\) with shift \(-y\), reflected, is
+\(e^{t/8}e^{-y/2}V(-\ell)\ge(a(-\ell)-\tfrac yd)\mathcal G_tc(\ell+y)+q\mathcal G_t[V(-\,\cdot)](\ell+y)\),
+because \(d\) and \(c\) are even. Add the two and use
+\(a(\ell)+a(-\ell)=d/2\). Equality holds at \(y=0\), where each inequality
+is the value equation. The relations \eqref{br:eq:E} are the conditions of
+order zero, one and two for the difference of the two sides of
+\eqref{br:eq:D2} to have a minimum at \(x=\ell\); the right side of
+\eqref{br:eq:D2} solves \(u''=u/4\).
+\end{proof}
+
+The sum of the two inequalities is the statement that an extra order which
+does not depend on the type (an uninformed order \(sy/d\)) does not raise
+the ex ante payoff. The curvature bound in \eqref{br:eq:E} says that the
+joint value, smoothed at the local signal scale, is concave relative to
+the solutions of \(u''=u/4\). What \eqref{br:eq:D2} does not give is the
+first-order equation of the informed order, which in the same notation
+involves the odd part \(a(\ell)-a(-\ell)\); see Section~\ref{br:sec:open}.
+
+\subsection{Selling out along the demand curve}
+
+\begin{lemma}[sell-out bound]\label{br:lem:sell}
+Let \(n\ge1\), \(L\ge1\), \(A\ge0\) and \(0<d_+\le1\). Suppose that a
+symmetric Markov equilibrium satisfies, for all \(u\in[-L,L-1)\),
+\[
+a(u)\ge-A\qquad\text{and}\qquad d(u)\le d_+ .
+\]
+For \(\eta\in(0,1]\) let \(r=\eta/d_+\),
+\(T=(L+\tfrac32)\max\{e^{-r^2/2},\,e^{L-L^2/(2d_+^2)}\}\) and
+\[
+\delta=\frac{A\,d_++\tfrac12d_+^2}{\eta}+\eta+0.4\,d_++\frac{T+(1-q)(2L+2)}{\eta}.
+\]
+If \(\delta<1\), then
+\[
+W(u)\ \ge\ \frac{1-\delta}{d_+}\,\bigl(\Pi(u)-\Pi(L-1)\bigr)\qquad\text{for all }u\in[-L,L-1],
+\]
+and in particular \(W(0)\ge(1-\delta-4e^{-L})\,2\ln2/d_+\).
+\end{lemma}
+\begin{proof}
+Let \(b=(1-\delta)/d_+\), \(\Pi_L=\Pi(L-1)\), and
+\(G(x)=(\Pi(x)-\Pi_L)^+\) for \(x\ge-L\), \(G(x)=0\) for \(x<-L\). Call
+\([-L,L-1)\) the action region; \(G=0\) to the right of it.
+
+\textit{Step 1: a one-step inequality.} Fix \(u\) in the action region,
+\(d=d(u)\), and choose in \eqref{br:eq:oneshot} the order
+\(Y=a(u)+(\eta-\tfrac12d^2)/d\), so that \(u^+=u+\eta+dZ\). Then
+\(Y\ge\eta/d_+-A-d_+/2=(\eta/d_+)(1-\beta)\) with
+\(\beta=(Ad_++\tfrac12d_+^2)/\eta\le\delta<1\). Since
+\(p(u+x)\ge p(u)e^{-x^+}\) and \((\eta+dZ)^+\le\eta+dZ^+\),
+\[
+\E\,p(u^+)\ge p(u)\,e^{-\eta}\,\E e^{-dZ^+}\ge p(u)\,e^{-\eta}(1-0.4\,d_+).
+\]
+Next, \(G(x)\ge\Pi(x)-\Pi_L-\Pi(x)\mathbf 1\{x<-L\}\). By convexity of
+\(\Pi\), \(\E\,\Pi(u^+)\ge\Pi(u+\eta)\ge\Pi(u)-\eta\,p(u)\). On
+\(\{u^+<-L\}\) one has \(Z<-z_0\) with \(z_0=(u+L+\eta)/d\), and
+\(\Pi(u^+)\le2\ln2+2L+2d|Z|\), so
+\(\E[\Pi(u^+);u^+<-L]\le(L+\tfrac32)e^{-z_0^2/2}\). If \(u\le0\) then
+\(z_0\ge r\) and \(p(u)\ge1\); if \(u>0\) then \(z_0\ge L/d_+\) and
+\(p(u)\ge e^{-L}\). In both cases the tail is at most \(T\,p(u)\). Hence
+\(\E\,G(u^+)\ge G(u)-(\eta+T)\,p(u)\), where \(G(u)=\Pi(u)-\Pi_L>0\), and
+therefore \(q\,\E\,G(u^+)\ge G(u)-(\eta+T)\,p(u)-(1-q)\,G(u)\).
+Finally \(G\le\Pi\le(2L+2)\,p\) on \([-L,\infty)\). Collecting terms,
+\begin{align*}
+&Y\,\E p(u^+)+qb\,\E G(u^+)-b\,G(u)\\
+&\qquad\ge p(u)\Bigl[\frac{\eta}{d_+}(1-\beta)e^{-\eta}(1-0.4d_+)-b(\eta+T)-b(1-q)(2L+2)\Bigr]\\
+&\qquad\ge\frac{\eta\,p(u)}{d_+}\Bigl[1-\beta-\eta-0.4d_+-(1-\delta)\Bigl(1+\frac{T+(1-q)(2L+2)}{\eta}\Bigr)\Bigr]\ \ge0
+\end{align*}
+by the choice of \(\delta\).
+
+\textit{Step 2: comparison.} Let \(\chi=W-b\,G\). By Step 1 and
+\eqref{br:eq:oneshot}, \(\chi(u)\ge q\,\E\,\chi(u^+)\) in the action region.
+Outside it \(G=0\) and \(W\ge0\), so \(\chi\ge0\). Everywhere
+\(\chi\ge-b\,\Pi(-L)\), because \(W\ge0\) and \(G\le\Pi(-L)\). Let \((u_k)\) be the chain \(u_{k+1}=u_k+\eta+d(u_k)Z_k\)
+stopped at its exit time \(\tau\) from the action region. Iterating,
+\(\chi(u)\ge\E[q^{k\wedge\tau}\chi(u_{k\wedge\tau})]\ge-q^kb\,\Pi(-L)\) for every
+\(k\), and \(k\to\infty\) gives \(\chi\ge0\). At \(u=0\) use
+\(\Pi(0)=2\ln2\) and \(\Pi(L-1)\le2e^{1-L}\).
+\end{proof}
+
+The lemma does not use the number of insiders, and it does not use the
+regularity of \(d\): the deviator is charged the worst signal size on the
+window. For a monopolist it is consistent with the leading-order value
+\(W=\int_\ell^\infty p/d\) of \eqref{ba:eq:lead}. Hypothesis
+\(a\ge-A\) is needed because a type-\(+1\) insider whose equilibrium order
+is a large sale cannot avoid moving the state when he deviates.
+
+\subsection{The duopoly bound}
+
+\begin{theorem}[conditional duopoly bound]\label{br:thm:main}
+Let \(n=2\), \(L\ge3\), \(A\ge0\), and consider a symmetric Markov
+equilibrium with discount \(q=1-\varepsilon\) such that, for
+\(|\ell|\le L\),
+\[
+\textup{(B)}\quad a(\ell)\ge-A,\qquad\qquad
+\textup{(F)}\quad d_-\le d(\ell)\le d_+=(1+\omega)\,d_-,\quad d_+\le1 .
+\]
+Let \(\delta\) be as in Lemma~\ref{br:lem:sell} for some \(\eta\in(0,1]\).
+Then \(x:=\Theta_2\sqrt\varepsilon\) satisfies
+\begin{align*}
+\textup{(i)}\quad& x\le\frac{4\ln2\,\sqrt\varepsilon}{d_-}+2.36\,e^{-L/2},\\
+\textup{(ii)}\quad& x\le\max\Bigl\{2\sqrt{\ln2\,(\delta+4e^{-L}+\omega)},\ 2.36\,e^{-L/6}\Bigr\}.
+\end{align*}
+Bound \textup{(i)} holds for every \(n\) and needs only \(d\ge d_-\) on the
+window.
+\end{theorem}
+\begin{proof}
+Let \(R=2W(0)=\Theta_2/q\) and \(F=2e^{-L/2}\sqrt{2\ln2/(1-q^2)}\), so
+\(F\sqrt\varepsilon\le2\sqrt{2\ln2}\,e^{-L/2}=:\varrho\le2.36\,e^{-L/2}\).
+(i) is Theorem~\ref{br:thm:win} without the discount term. For (ii) we may
+assume \(\delta':=\delta+4e^{-L}<1\), since otherwise the right side
+exceeds \(\sqrt{2\ln2}\), which bounds \(x\) by Theorem~\ref{br:thm:ceil}. Lemma~\ref{br:lem:sell} gives
+\(R\ge(4\ln2/d_+)(1-\delta')\) and Theorem~\ref{br:thm:win} gives
+\(R\le(4/d_-)(\ln2-\varepsilon\Hb)+F\). Therefore
+\[
+\varepsilon\,\Hb\ \le\ \ln2\Bigl(1-\frac{1-\delta'}{1+\omega}\Bigr)+\frac{F\,d_-}{4}
+\ \le\ \ln2\,(\delta'+\omega)+\frac{F\,d_-}{4}.
+\]
+By Theorem~\ref{br:thm:win} again, \(R^2\le2\Hb\) and, if \(R>F\),
+\(d_-\le4\ln2/(R-F)\). Put \(x_R=R\sqrt\varepsilon\ge x\). If
+\(x_R\le2\varrho\) then \(x\le4.72\,e^{-L/2}\le2.36\,e^{-L/6}\) for
+\(L\ge3\). Otherwise \(R-F\ge R/2\) and
+\[
+x_R^2\le2\varepsilon\Hb\le2\ln2\,(\delta'+\omega)+\frac{4\ln2\,\varrho}{x_R},
+\]
+so either \(x_R^2\le4\ln2\,(\delta'+\omega)\) or
+\(x_R^3\le8\ln2\,\varrho\le13.1\,e^{-L/2}\).
+\end{proof}
+
+Bound (i) is useful when \(d_-\gg\sqrt\varepsilon\) is known, as it is
+numerically. Bound (ii) needs no lower bound on the signal size: it says
+that a small signal size defeats itself. Together they give an a priori
+statement.
+
+\begin{corollary}[the one-insider window opens]\label{br:cor:window}
+Let \(q_k\uparrow1\) and let \(a_k\) be symmetric Markov duopoly
+equilibria at discount \(q_k\). Suppose \(\inf_k\inf_\ell a_k(\ell)>-\infty\) and, for every
+fixed \(L\),
+\(\sup_{|\ell|\le L}d_k(\ell)\big/\allowbreak\inf_{|\ell|\le L}d_k(\ell)\to1\). Then
+\(\Theta_2(q_k)\sqrt{1-q_k}\to0\). With \(q=e^{-\nu\Delta}\) this is
+\(\pi_2(\Delta_k)\to0\). The interval
+\((\pi_2(\Delta_k),\pi_1(\Delta_k))\) of entry costs at which exactly one
+insider enters then opens to \((0,\lim\pi_1)\) whenever the monopoly rent
+has a positive limit (for the continuous-time value \(\kappa G_{\max}\)
+and its discrete counterpart see Section~\ref{mod:n1}).
+\end{corollary}
+\begin{proof}
+Fix \(L\ge3\) and \(\theta\in(0,\tfrac12)\). Along the subsequence with
+\(d_{-}\ge\theta\), (i) gives
+\(\limsup x\le2.36\,e^{-L/2}\). Along the subsequence with \(d_-<\theta\),
+eventually \(d_+\le2\theta\), and (ii) with \(\eta=\sqrt\theta\) gives
+\(\limsup x\le\max\{2\sqrt{\ln2\,(\delta_\theta+4e^{-L})},\allowbreak 2.36e^{-L/6}\}\),
+where
+\[
+\delta_\theta=\frac{2A\theta+2\theta^2}{\sqrt\theta}+\sqrt\theta+0.8\,\theta
++\frac{L+\tfrac32}{\sqrt\theta}\max\bigl\{e^{-1/(8\theta)},\,e^{L-L^2/(8\theta^2)}\bigr\}
+\]
+(the term \((1-q_k)(2L+2)/\eta\) vanishes in the limit). Let
+\(\theta\downarrow0\) and then \(L\to\infty\).
+\end{proof}
+
+\begin{corollary}[a power bound]\label{br:cor:rate}
+Let \(A\ge1\) and \(\varepsilon=1-q\le10^{-6}\). If a symmetric Markov
+duopoly equilibrium satisfies \textup{(B)} and \textup{(F)} on the window
+\(L=0.6\ln(1/\varepsilon)+12\) with \(\omega\le\varepsilon^{1/5}\), then
+\[
+\Theta_2\ \le\ 2\sqrt{(2A+4)\ln2}\;\varepsilon^{-2/5},
+\qquad\text{that is}\qquad \pi_2=O(\Delta^{1/10}) .
+\]
+\end{corollary}
+\begin{proof}
+If \(d_-\ge\varepsilon^{2/5}\), (i) gives
+\(x\le(4\ln2+2.36e^{-6})\varepsilon^{1/10}\le2.8\,\varepsilon^{1/10}\). If
+\(d_-<\varepsilon^{2/5}\), then \(d_+\le2\varepsilon^{2/5}\); take
+\(\eta=\varepsilon^{1/5}\). Then \(r\ge\tfrac12\varepsilon^{-1/5}\ge7.9\),
+and
+\[
+\delta\le2A\varepsilon^{1/5}+2\varepsilon^{3/5}+\varepsilon^{1/5}+0.8\,\varepsilon^{2/5}
++\bigl(T+\varepsilon(2L+2)\bigr)\varepsilon^{-1/5}\le(2A+2)\,\varepsilon^{1/5},
+\]
+the last step because
+\(2\varepsilon^{2/5}+0.8\varepsilon^{1/5}+(T+\varepsilon(2L+2))\varepsilon^{-2/5}\le1\)
+for \(\varepsilon\le10^{-6}\).
+With \(4e^{-L}\le\varepsilon^{1/5}\) and \(\omega\le\varepsilon^{1/5}\),
+(ii) gives \(x\le\max\{2\sqrt{\ln2\,(2A+4)},\allowbreak 2.36e^{-2}\}\,\varepsilon^{1/10}\).
+\end{proof}
+
+The exponent \(2/5\) is not sharp. Corollary~\ref{bd:cor:A} improves it
+to \(1/3\) under one-sided hypotheses that are not comparable with
+\textup{(B)} and \textup{(F)}. The formal expansion of
+Section~\ref{mod:ba} gives \(1/6\), and on the computed branch
+\(\Theta_2(1-q)^{1/6}\) is constant to three digits for
+\(1-q\le10^{-6}\).
+The loss has two sources: with a constant \(A\) the lemma charges the
+deviator a relative friction of order \(\sqrt{A\,d}\), and no use is
+made of the first-order condition of the informed order. In the
+expansion the balance is at relative order \(d^4\), and it appears only
+in the sum of the first-order conditions of the two types
+(Theorem~\ref{bd:thm:B}, Remark~\ref{bd:rem:stop}). What the corollary
+establishes is that the exponent is strictly below \(1/2\) without any
+expansion.
+
+\begin{remark}[why two insiders]
+For \(n\) insiders the same two bounds read
+\(nW(0)\ge(1-\delta')\allowbreak\cdot 2n\ln2/d_+\) and
+\(nW(0)\le(4/d_-)(\ln2-\varepsilon\Hb)+F\). For \(n=1\) half of the budget
+is free, \(\varepsilon\Hb\) can be of order one, and the price error can
+persist for a time of order \(1/\varepsilon\). For \(n=2\) the budget is
+exhausted at leading order. For \(n\ge3\) the two bounds give
+\(2n(1-\delta')/(1+\omega)\le4+F\,d_-/\ln2\), which fails once
+\(\delta'\), \(\omega\) and \(F\,d_-\) are small: under \textup{(B)} and
+\textup{(F)} no equilibrium with such a signal size exists, in agreement
+with the bounded \(\Theta_3,\Theta_4\) found numerically.
+\end{remark}
+
+\subsection{Numerical verification}\label{br:sec:num}
+
+A numerical check in the companion repository tests every inequality of
+this section: the elementary inequalities used in the proofs;
+the one-step inequality of Lemma~\ref{br:lem:sell} for 4000 random parameter
+draws; Lemma~\ref{br:lem:flow} and Theorems~\ref{br:thm:ceil} and~\ref{br:thm:win}
+for random signal-size functions that are not equilibria; and, on the
+symmetric equilibrium computed by Newton iteration and continuation from
+\(q=0\) (grid \(|\ell|\le32\), spacing \(0.1\)), Proposition~\ref{br:prop:apriori},
+relations \eqref{br:eq:D2} and \eqref{br:eq:E}, Lemma~\ref{br:lem:sell} and
+Theorem~\ref{br:thm:main}. Table~\ref{br:tab:num} reports the window \(L=10\).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\(1-q\) & \(\Theta_2\) & \(x\) & \(f_2\) & \(d(0)\) & \(A\) & \(\omega\) & bound (i) & Thm.~\ref{br:thm:ceil}\\
+\midrule
+\(10^{-1}\) & 0.7937 & 0.25098 & \(1.81\cdot10^{-1}\) & 1.9293 & 0.0000 & 0.625 & 0.4704 & 0.30365\\
+\(10^{-2}\) & 1.6445 & 0.16445 & \(3.40\cdot10^{-2}\) & 1.3328 & 0.0400 & 0.571 & 0.2239 & 0.17920\\
+\(10^{-3}\) & 2.6618 & 0.08417 & \(6.59\cdot10^{-3}\) & 0.9325 & 0.0206 & 0.386 & 0.1099 & 0.08770\\
+\(10^{-4}\) & 4.0374 & 0.04037 & \(1.32\cdot10^{-3}\) & 0.6507 & 0.0093 & 0.229 & 0.0585 & 0.04117\\
+\(10^{-5}\) & 5.9878 & 0.01894 & \(2.74\cdot10^{-4}\) & 0.4511 & 0.0038 & 0.125 & 0.0353 & 0.01911\\
+\(10^{-6}\) & 8.8100 & 0.00881 & \(5.75\cdot10^{-5}\) & 0.3108 & 0.0014 & 0.065 & 0.0248 & 0.00885\\
+\(10^{-7}\) & 12.932 & 0.00409 & \(1.22\cdot10^{-5}\) & 0.2131 & 0.0005 & 0.032 & 0.0200 & 0.00410\\
+\bottomrule
+\end{tabular}
+\caption{Computed duopoly branch. \(x=\Theta_2\sqrt{1-q}\); \(A=\max(0,-\min a)\) and
+\(\omega=d_+/d_--1\) on \(|\ell|\le10\); bound (i) of Theorem~\ref{br:thm:main}; the
+last column is \(q\sqrt{2\ln2\sum q^{2t}\E m_t}\,\sqrt{1-q}\).}\label{br:tab:num}
+\end{table}
+
+The hypotheses hold with room on the branch: the
+informed never sell more than \(0.04\,s\), and \(\omega\) halves with each
+decade of \(1-q\), close to the rate \((1-q)^{1/3}\) predicted by the
+expansion. The ceiling of
+Theorem~\ref{br:thm:ceil} is nearly attained: the ratio of bound to value
+falls from \(1.21\) at \(q=0.9\) to \(1.002\) at \(1-q=10^{-7}\), so the
+duopoly rent equals \(\sqrt{2\ln2\,f_2/(1-q)}\) to leading order. Bound
+(ii) is weak at accessible discounts (\(1.62\) at \(1-q=10^{-7}\), above
+the model-free ceiling \(q/\sqrt{1-q^2}\cdot\sqrt{1-q}\le0.7071\)). The a
+priori bound obtained by taking the worse of (i) and (ii) over all
+admissible signal sizes, with \(A=1\) and \(\omega=(1-q)^{1/5}\), falls
+below \(0.7071\) only for \(1-q\) below about \(10^{-6}\) and then decays
+with exponent \(0.100\): \(0.288\), \(0.091\), \(0.029\) at
+\(1-q=10^{-10},10^{-15},10^{-20}\). Theorem~\ref{br:thm:main}(ii) is thus informative only in the limit; at
+the values of \(q\) that can be computed, bound (i) is the quantitative
+one.
+
+\subsection{What is not proved}\label{br:sec:open}
+
+\textit{Existence.} No existence theorem for the symmetric Markov
+equilibrium is given, for any \(q>0\). All statements here are of the form
+``every equilibrium satisfies''.
+
+\textit{The two hypotheses.} \textup{(B)} and \textup{(F)} are verified
+numerically on one branch and are consistent with the expansion, but they
+are not derived. The obstruction is specific. The relations that do not
+involve individual orders, \eqref{br:eq:D2} and \eqref{br:eq:E}, control the
+even part of the value only up to second order. The equation that fixes
+the signal size comes from the informed first-order condition, which
+contains the odd part \(a(\ell)-a(-\ell)\) of the order. In a slowly
+varying equilibrium this odd part is \(-\tfrac d2\tanh(\ell/2)-d'\) to
+leading order and is small. In general it need not be. A formal
+computation in the small-signal limit shows that the two second-order
+conditions, for the two types at the same belief, bound \(a'(\ell)\) from
+above and \((a(-\cdot))'(\ell)\) from below, and therefore leave
+\(d'=2(a'+(a(-\cdot))')\) unrestricted: a profile in which large purchases of one type are offset
+by large sales of the other, varying on the scale of \(d\) itself, is not
+excluded by any local condition used here. Excluding it requires a
+regularity theorem for the fixed point, which we do not have.
+
+\textit{The sharp exponent.} The value \(1/6\) and the constant
+\(0.88009\) remain formal for equilibria. Section~\ref{bd:sec:d4} proves
+the conditional exponent \(1/3\) (Corollary~\ref{bd:cor:A}), and it
+proves the first two orders of the expansion with a remainder for the
+profile with a constant signal size (Theorem~\ref{bd:thm:B}), for which
+\(0.88009\) is the constant of a power law
+(Corollary~\ref{bd:cor:frozenlaw}). The step from that profile to an
+equilibrium is a linear-response estimate
+(Proposition~\ref{bd:prop:reduction}), which is open. A sharper sell-out
+friction does not appear to be a route to \(1/6\)
+(Remark~\ref{bd:rem:stop}).
+
+\textit{Uniqueness and other branches.} Nothing is claimed.
+
+\textit{Relation to the literature.} Theorem~\ref{br:thm:ceil} combines
+the identity of \citet{guoshamaiverdu2005} with the profit identity of
+Lemma~\ref{br:lem:flow}. We know of no earlier statement of it for insider
+trading with a discrete fundamental, and a targeted literature search
+found none, either for it or for the bounds of Theorem~\ref{br:thm:main}
+and Corollary~\ref{br:cor:rate}. To our knowledge they are new.
+\par\endgroup
+
+% ===== module ba =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\mmse}{}\renewcommand{\mmse}{\mathrm{mmse}}
+\providecommand{\Agg}{}\renewcommand{\Agg}{\mathrm{Agg}}
+\section{The binary duopoly at small auction intervals: a formal matched expansion}\label{mod:ba}
+
+\noindent
+Table~\ref{ng:tab:dyn} leaves open how the binary duopoly rent
+\(\Theta_2(q)=\Agg_2/(\sigma\sqrt{\Sigma_0\Delta})\) behaves as
+\(q\uparrow1\): on \(q\le0.99\) it rises by about \(0.37\) per unit of
+\(\ln\frac1{1-q}\). This section derives, by a matched expansion in the
+per-auction signal size, the power law
+\[
+\Theta_2(q)\simeq K\,(1-q)^{-1/6},\qquad K=4\ln2\,\lambda^{1/6}=0.88009\ldots,
+\]
+with \(\lambda\) an explicit ratio of integrals (Formal
+result~\ref{ba:res:main}). The duopoly rent is then of order
+\(\Delta^{1/3}\): it vanishes as \(\Delta\downarrow0\), more slowly than
+the Gaussian \(\Delta^{1/2}\), and it is not of the form
+\(\sqrt\Delta\,\ln(1/\Delta)\). Numerical solutions down to
+\(1-q=10^{-10}\) agree with the constant to \(0.3\%\). The negative
+orders at extreme correct beliefs reported in Numerical
+result~\ref{ng:find:duo} are the term \(-d'/2\) of the leading-order
+policy.
+
+\emph{Status.} The expansion is formal. It assumes that a symmetric
+Markov equilibrium exists and that its signal size varies slowly in the
+public belief, and it has no remainder estimate for an equilibrium. It
+is not a proof of existence, of convergence, or of the exponent. The
+only proved statement in this section is Corollary~\ref{ba:thm:bound}.
+The rigorous counterparts are in Sections~\ref{mod:br}
+and~\ref{bd:sec:d4}. Two parts of the expansion are theorems there, for
+the profile with a constant signal size: the cancellation at orders
+\(1\) and \(\bar d^{\,2}\) and the two source terms \(S_2\) and \(S_e\)
+of \eqref{ba:eq:solv}, with an explicit remainder
+(Theorem~\ref{bd:thm:B}); and the constants \(\lambda\) and \(K\), as
+the constants of the power law of that family of profiles
+(Corollary~\ref{bd:cor:frozenlaw}). The operator \(M\) of
+\eqref{ba:eq:solv}, the solvability argument, and every statement of
+Formal result~\ref{ba:res:main} about an equilibrium remain formal; an
+upper bound with the exponent \(1/3\) in place of \(1/6\) is proved
+under hypotheses on the equilibrium (Corollary~\ref{bd:cor:A}).
+
+\emph{Notation.} As in Section~\ref{mod:br}: \(\varsigma\) is the logistic
+function, \(\varepsilon=1-q\), \(a(\ell)\) the order of a type-\(+1\)
+insider in units of \(s\), \(d\) the signal size. In this section
+\(\lambda\) denotes the solvability constant of
+Formal result~\ref{ba:res:main} (not a price impact), \(\bar d\) the
+leading-order signal size, \(w=\varsigma(\ell)\) the public probability
+of \(v=+1\), and \(\mathcal T_t\) the semigroup defined below.
+
+\subsection{Setting}
+\(v=\pm1\) with equal probability, \(n\) insiders, noise \(sZ\) per auction,
+Bayesian price \(\tanh(\ell/2)\), discount \(q=1-\varepsilon\). A type-\(+1\)
+insider orders \(s\,a(\ell)\), a type-\(-1\) insider \(-s\,a(-\ell)\). Put
+\(d(\ell)=n\,(a(\ell)+a(-\ell))\), \(t=d^2\),
+\(p(\ell)=1-\tanh(\ell/2)=2\varsigma(-\ell)\).
+Under \(v=+1\), \(\ell'=\ell+t/2+dZ\), so \(\E f(\ell')=(\mathcal T_tf)(\ell)\) with
+\(\mathcal T_t=e^{t\mathcal A}\), \(\mathcal A=\tfrac12(\partial^2+\partial)\). For a
+symmetric Markov equilibrium (Definition~\ref{br:def:eq}) with a
+differentiable value \(sW\), the value equation and the first-order
+condition of \eqref{br:eq:oneshot} are
+\begin{equation}\label{ba:eq:sys}
+W=a\,\mathcal T_tp+q\,\mathcal T_tW,\qquad \mathcal T_tp+a\,d\,\mathcal T_tp'+q\,d\,\mathcal T_tW'=0,
+\end{equation}
+where \(\mathcal T_t\) is applied at fixed \(t\) and then evaluated at \(t=d(\ell)^2\),
+and \(\Theta_n=nqW(0)\).
+
+\subsection{An identity and a bound}
+\begin{corollary}[information bound]\label{ba:thm:bound}
+In any profile of the binary game with \(n\) insiders
+(Section~\ref{br:sec:setting}) in which the signal size satisfies
+\(d_t\ge d_*>0\) in every auction, the expected aggregate profit in
+auction \(t\) is \(s\,\E[\tfrac{d_t}{2}m_t]\), where
+\(m_t=\E[(v-P_{t+1})^2\mid y_0,\dots,y_t]\), and
+\[
+\Theta\ \le\ \frac{4q\ln2}{d_*}.
+\]
+\end{corollary}
+\begin{proof}
+The identity is Lemma~\ref{br:lem:flow}. By the same lemma
+\(\tfrac{d_t}2\E m_t\le(4/d_t)\,\E I_t\le(4/d_*)\,\E I_t\) and
+\(\sum_t\E I_t\le\ln2\), so
+\(\Theta/q=\sum_tq^t\,\E[\tfrac{d_t}2m_t]\le4\ln2/d_*\).
+\end{proof}
+Consequently \(\Theta\) can be unbounded along a family of equilibria only if
+the signal size per auction tends to zero somewhere along the path.
+
+\subsection{Small signal size}
+The rest of the section is formal. Let \(d\to0\). Then \(a=O(d)\) and
+the leading terms of \eqref{ba:eq:sys} are
+\(p+dW'=0\) and \(a\,p=-d^2\mathcal AW+\varepsilon W\), so
+\begin{equation}\label{ba:eq:lead}
+W(\ell)=\int_\ell^\infty\frac{p}{d},\qquad
+a(\ell)=\frac{d(\ell)\,\varsigma(-\ell)}2-\frac{d'(\ell)}2+\varepsilon\frac{W(\ell)}{p(\ell)} .
+\end{equation}
+Inserting \(a\) into \(d=n(a(\ell)+a(-\ell))\), and using that \(d\) is even,
+\begin{equation}\label{ba:eq:tri}
+\Bigl(\frac1n-\frac12\Bigr)d(\ell)=\varepsilon\Bigl[\frac{W(\ell)}{p(\ell)}+\frac{W(-\ell)}{p(-\ell)}\Bigr].
+\end{equation}
+The right side is positive. This separates three cases at leading order.
+\begin{itemize}
+\item \(n=1\): \eqref{ba:eq:tri} is solved by
+\(d=\sqrt{2\varepsilon}\,\varphi(\Phi^{-1}(w))/(w(1-w))\), and then
+\(\Theta_1=W(0)=(\pi\varepsilon)^{-1/2}\), where \(\pi=3.14159\ldots\) This
+is the continuous-time monopoly value of \citet{backbaruch2004}, that is
+\(\kappa=\sqrt{2/\pi}\) in Corollary~\ref{ng:cor:binary}, recovered from the
+discrete system.
+\item \(n\ge3\): the left side is negative. There is no small-\(d\) solution;
+\(d\) stays of order one and \(\Theta_n\) stays bounded (numerically
+\(\Theta_3\to0.42903\), \(\Theta_4\to0.20408\)).
+\item \(n=2\): the left side is zero. Every even \(d\) solves the leading
+order, and the size of \(d\) is fixed only by a solvability condition two
+orders higher. This is the source of the exponent \(1/6\).
+\end{itemize}
+
+\subsubsection{The duopoly solvability condition}
+Write \(d=\bar d\,(1+\bar d^{\,2}\eta+\dots)\) with \(\bar d\) constant and
+\(\eta\) even, expand \eqref{ba:eq:sys} in \(\bar d^{\,2}\), and set
+\(\varepsilon=\lambda\,\bar d^{\,6}\). Solve the
+two equations of \eqref{ba:eq:sys} order by order for \(W'\) and \(a\); the
+requirement is \(a(\ell)+a(-\ell)=d/2\). With \(w=\varsigma(\ell)\) and
+\(m=w(1-w)\), the result, obtained in exact rational arithmetic, is that
+the requirement is an identity at orders \(1\) and
+\(\bar d^{\,2}\) for every even \(\eta\), and at order \(\bar d^{\,4}\) it reads
+\begin{equation}\label{ba:eq:solv}
+\underbrace{-\tfrac38\eta''+\tfrac18\tanh(\ell/2)\,\eta'}_{M\eta}
+=\underbrace{\frac{m(1-12m)}{24}}_{S_2}+\lambda\,S_e,
+\end{equation}
+\[
+S_e(\ell)=(1+e^{\ell})\ln(1+e^{-\ell})+(1+e^{-\ell})\ln(1+e^{\ell}).
+\]
+With \(g=\eta'\) (odd) and \(h=\cosh^{-2/3}(\ell/2)\), \eqref{ba:eq:solv} is
+\((hg)'=-\tfrac83h\,(S_2+\lambda S_e)\). Because \(g(0)=0\), \(g\) grows like
+\(e^{\ell/3}\), which is incompatible with a slowly varying solution, unless
+\(\int_0^\infty h\,(S_2+\lambda S_e)=0\). Now
+\(\int_0^\infty hS_2=-\tfrac{13}{1056}B(\tfrac43,\tfrac12)\). (In this
+subsection \(h\), \(g\) and \(m\) are the local functions just defined.)
+
+\begin{result}[duopoly exponent and constant]\label{ba:res:main}
+Under the assumptions stated at the head of this section (existence, a
+slowly varying signal size, validity of the expansion to order
+\(\bar d^{\,4}\)),
+\[
+\lambda=\frac{\frac{13}{1056}B(\frac43,\frac12)}{\int_0^\infty\cosh^{-2/3}(\ell/2)\,S_e(\ell)\,d\ell}
+=1.022943\ldots\times10^{-3},
+\]
+\[
+d\simeq\Bigl(\frac{1-q}{\lambda}\Bigr)^{1/6}=3.1503\,(1-q)^{1/6},\qquad
+\Theta_2(q)\simeq\frac{4\ln2}{d}=0.88009\,(1-q)^{-1/6}.
+\]
+\end{result}
+Here \(W=\frac2d\ln(1+e^{-\ell})\): the continuation value is \(2/d\) times the
+surprisal \(-\ln\varsigma(\ell)\) of the truth, and \(\Theta_2=2W(0)=4\ln2/d\)
+attains the bound of Corollary~\ref{ba:thm:bound} at leading order. With
+\(q=e^{-\nu\Delta}\), the aggregate duopoly rent
+\(\Agg_2=\sigma\sqrt\Delta\,\Theta_2\) is of order \(\Delta^{1/3}\). The
+signal-to-noise ratio per auction is of order \(\Delta^{1/3}\), so
+learning takes calendar time of order \(\Delta^{2/3}\).
+
+\paragraph{Optimality at leading order.} A deviation that moves the next state
+to \(x\) instead of \(\ell\) costs an order of \((x-\ell)/d\) and earns
+\(u(x)=\frac{x-\ell}{d}p(x)+W(x)\). Since \(W'=-p/d\),
+\(u'(x)=(x-\ell)p'(x)/d\), which is positive for \(x<\ell\) and negative for
+\(x>\ell\). So the stationary point is the global maximum at leading order.
+
+\subsubsection{Negative orders at extreme correct beliefs}
+By \eqref{ba:eq:lead}, \(a\simeq\frac d2\varsigma(-\ell)-\frac{d'}2\) (up to the
+discount term). The first part is exponentially small in \(\ell\), while \(d\)
+increases with \(|\ell|\), so \(a<0\) far out. The value of the insider is
+proportional to \(1/d\); where the market's learning speed rises with
+\(\ell\), a purchase moves the belief to a region in which the remaining
+information is revealed faster, and the insider sells a little to avoid
+it. For \(n=2\),
+\(a\simeq\frac{\bar d}2\varsigma(-\ell)-\frac{\bar d^{\,3}}2g(\ell)\) with
+\[
+g(\ell)=\frac{8}{3h(\ell)}\int_\ell^\infty h\,(S_2+\lambda S_e)\ \sim\ 8\lambda(\ell+4).
+\]
+The sign changes near \(e^{-\ell^*}=8\lambda\,\bar d^{\,2}(\ell^*+4)\), that is
+\(\ell^*=\tfrac13\ln\frac1{1-q}+O(\ln\ln\frac1{1-q})\). The expansion is
+uniform only while \(\bar d^{\,2}\eta\) is small, \(\ell\ll\bar d^{\,-1}\).
+
+\subsection{Numerical comparison}
+The system \eqref{ba:eq:sys} is solved by Newton iteration with analytic
+Jacobian, unknowns \(a(\ell)\) and \(W(\ell)/p(\ell)\), 8-point
+interpolation, and continuation from \(q=0\); for \(1-q\le10^{-5}\) it is
+also started directly from \eqref{ba:eq:lead}. The values for
+\(q\le0.99\) agree with Table~\ref{ng:tab:dyn}.
+
+\begin{numresult}[duopoly branch down to \(1-q=10^{-10}\)]\label{ba:num:branch}
+\mbox{}
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+\(1-q\) & \(\Theta_2\) & \(d(0)\) & \(\Theta_2(1-q)^{1/6}\) & \(\Theta_2 d(0)/4\ln2\)\\
+\midrule
+\(10^{-2}\) & 1.6445 & 1.3328 & 0.7633 & 0.7906\\
+\(5\cdot10^{-3}\) & 1.9245 & 1.1965 & 0.7958 & 0.8306\\
+\(2\cdot10^{-3}\) & 2.3267 & 1.0382 & 0.8259 & 0.8713\\
+\(10^{-3}\) & 2.6619 & 0.9325 & 0.8418 & 0.8953\\
+\(10^{-4}\) & 4.0377 & 0.6506 & 0.8699 & 0.9475\\
+\(10^{-5}\) & 5.989 & 0.4510 & 0.8791 & 0.9742\\
+\(10^{-6}\) & 8.81 & 0.3107 & 0.881 & 0.9876\\
+\(10^{-7}\) & 12.93 & 0.2130 & 0.881 & 0.9941\\
+\(10^{-8}\) & 18.97 & 0.1456 & 0.881 & 0.9972\\
+\(10^{-9}\) & 27.85 & 0.0993 & 0.881 & 0.9987\\
+\(10^{-10}\) & 40.9 & 0.0676 & 0.882 & 0.9994\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns are computed from the unrounded \(\Theta_2\) and
+\(d(0)\); at \(1-q=10^{-10}\) the rounded entries of the row do not
+reproduce them to the digits shown.
+The product \(\Theta_2(1-q)^{1/6}\) lies between \(0.8806\) and \(0.8820\)
+for \(1-q=10^{-7},\dots,10^{-10}\), against \(K=0.88009\). The gap
+\(1-\Theta_2d(0)/4\ln2\) scales as \((1-q)^{1/3}\), and
+\(d(0)(1-q)^{-1/6}\), extrapolated in \((1-q)^{1/3}\), gives \(3.1488\)
+against \(3.1503\). At \(1-q=10^{-10}\) the computed \(d(\ell)-d(0)\) and
+\(a(\ell)\), including the negative values, match the formulae above
+within \(3\%\) for \(5\le\ell\le20\). For \(n=1\) the computed
+\(\Theta_1\sqrt{\pi\varepsilon}\) is \(0.99987\), and for \(n=3,4\) the
+computed \(\Theta_n\) and \(d(0)\) stay bounded. The binary \(\Theta_2\)
+exceeds the Gaussian duopoly value for \(q>0.99270\), and therefore
+passes the Gaussian supremum \(C_2=1.8366\). No profitable one-shot
+deviation was found for \(|\ell|\le10\) (checked up to \(1-q=10^{-7}\)).
+\end{numresult}
+
+Truncation and grid effects reach about \(10^{-3}\) in relative terms in
+\(\Theta_2\) below \(1-q=10^{-7}\); at \(10^{-11}\) double precision is no
+longer enough. The local slope \(d\Theta_2/d\ln\frac1{1-q}\) is
+\(\Theta_2/6\) asymptotically; the value \(0.36\)--\(0.38\) seen on
+\(q\in[0.9,0.99]\) in Numerical result~\ref{ng:find:duo} is a transient of
+the power law and not a logarithmic rate.
+
+\subsection{What is not established}
+Existence and uniqueness of the equilibrium; a remainder estimate for the
+expansion around an equilibrium (for the profile with a constant signal
+size it is Theorem~\ref{bd:thm:B}, and the missing step is the
+linear-response estimate of Proposition~\ref{bd:prop:reduction}); the
+exclusion of solutions that are not slowly varying (the
+condition used for \eqref{ba:eq:solv}); the far field
+\(\ell\gtrsim\bar d^{\,-1}\); other equilibrium branches than the one
+continued from \(q=0\). Corollary~\ref{ba:thm:bound} is rigorous, but it
+needs a lower bound on \(d\), which is available only numerically. The
+\(n=1\) and \(n\ge3\) statements after \eqref{ba:eq:tri} are formal in the
+same sense. A targeted literature search found no earlier statement of the rate
+\(\Delta^{1/3}\) for a binary value. The literature on continuous-time
+limits of Kyle models with several identically informed insiders
+\citep{holdensubrahmanyam1992,backcaowillard2000} treats a Gaussian
+value, for which the rate is \(\Delta^{1/2}\).
+\par\endgroup

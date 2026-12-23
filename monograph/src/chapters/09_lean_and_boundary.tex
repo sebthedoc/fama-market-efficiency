@@ -1,0 +1,980 @@
+\chapter{Lean 4 and the scope of formal proofs}
+\label{ch:lean-boundary}
+
+\section{Scope of the build distributed with this edition}
+\label{lean:sec:build}
+
+A formal implication has two uses here. It identifies exactly which inputs
+suffice for an inequality, and it isolates the step at which a model must
+supply them. For example, an inequality for a stationary second moment
+can be a theorem over the reals even when identifying that moment with a
+filtering error requires a stochastic integral.
+
+The build distributed with this edition uses Lean 4.36.0 and Mathlib
+v4.36.0 at revision\par
+\noindent\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.\par
+It has 125 modules in three Lake libraries.
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+Library & Modules & Lines & Bytes & Declarations\\
+\hline
+\texttt{Fama} (core) & 71 & 43,682 & 2,049,352 & 2,510\\
+\texttt{FamaCited} (cited, single file) & 18 & 10,651 & 499,968 & 537\\
+\texttt{FamaMultifile} (cited, multi-file) & 36 & 14,220 & 704,988 & 813\\
+\hline
+Built & 125 & 68,553 & 3,254,308 & 3,860\\
+\hline
+\end{tabular}
+\end{center}
+Lines are newline counts. The last column counts the source declarations
+that begin with the keyword \texttt{theorem} or \texttt{lemma} (3,002
+\texttt{theorem} and 858 \texttt{lemma} declarations in all; 2,085 and
+425 in \texttt{Fama}, 462 and 75 in \texttt{FamaCited}, 455 and 358 in
+\texttt{FamaMultifile}), private
+ones included, after comments have been removed. It was recomputed from
+the distributed source files for this edition. A declaration in this
+sense need not correspond to a separate economic proposition: the count
+includes helper lemmas and numerical instances (the compiled environment
+contains 7,540 theorem constants from these modules, including
+compiler-generated auxiliary theorems, among 9,744 constants in all).
+
+The core library consists of the 53 modules of the earlier build
+(31,858 lines, 1,920 declarations), 13 modules that were previously
+distributed as separate files (9,558 lines, 512 declarations;
+Section~\ref{lean:sec:standalone}), and five modules that start from
+discrete-time random variables or finite probability spaces (2,266
+lines, 78 declarations; Section~\ref{lean:sec:process}). Each core
+module other than \texttt{LawIVBridge} (which imports
+\texttt{LawIVPriceProcess} and \texttt{LawIVGameLink}) and each
+module of \texttt{FamaCited} imports only Mathlib. The multi-file library
+consists of 8 cited targets (4,234 lines, 247 declarations) and the 28
+modules they import (9,986 lines). One of the 28, \texttt{Base}, contains
+definitions only. In the earlier build the 8 targets were distributed as
+source that did not compile on its own, because the 28 dependencies were
+missing. They are now part of the build.
+
+From the \texttt{lean} directory, \texttt{lake exe cache get} retrieves
+the matching Mathlib objects and \texttt{lake build} builds the three
+libraries. One such build of all 125 modules from an empty build
+directory completes with no error (18,502 jobs, reusing the 18,249
+Mathlib targets). Its log contains 148 compiler messages
+with a source position (unused variables and \texttt{simp} arguments,
+deprecated names, proof simplification hints), none of them in the 13
+modules of Section~\ref{lean:sec:standalone} and one in the five modules
+of Section~\ref{lean:sec:process} (an unused section variable
+\texttt{IsProbabilityMeasure P} in \texttt{LawIIIPriceProcess},
+line~611), together with Lake's advisory hints about the Mathlib module
+system. All 125 modules can be imported into one environment, so no two
+of them declare the same name, and there are no module-name collisions.
+
+A scan of the 125 source files with comments and string literals removed
+finds no \texttt{sorry}, \texttt{admit}, \texttt{sorryAx},
+\texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by},
+\texttt{extern} or \texttt{opaque}, and no declaration of an
+\texttt{axiom}. A transitive environment audit over every one of the
+9,744 constants of the 125 compiled modules finds zero user axiom
+declarations and reaches only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. All 955
+\texttt{\#print axioms} lines in the build log likewise report subsets
+of those three axioms (954 use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}; one uses no axiom).
+
+\begingroup
+\renewcommand{\_}{\textunderscore\allowbreak}
+\sloppy
+\section{The thirteen modules added to the core library}
+\label{lean:sec:standalone}
+
+Thirteen modules that were formerly separate files are core modules of
+the build. Table~\ref{lean:tab:new13} gives their sizes. The list below
+states, for each, the main theorems by name, the model inputs that enter
+as definitions or hypotheses, and the statement of this monograph whose
+proof the module supports. In every case the module checks a
+deterministic or finite-state core. No module constructs a
+continuous-time process, a filter or a stochastic integral, and none
+formalizes the passage from the model to the formulas it starts from.
+Section~\ref{lean:sec:process} describes five further files that
+derive part of that passage from random variables.
+
+\begin{table}[ht]
+\centering
+\caption{The 13 modules added to the core library. Declarations:
+\texttt{theorem} and \texttt{lemma} declarations, private ones in
+parentheses.}\label{lean:tab:new13}
+\small
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\hline
+Module & Lines & Decl. & Module & Lines & Decl.\\
+\hline
+\texttt{JointBudgetCore} & 359 & 24 & \texttt{BeyondLinearCore} & 531 & 34\\
+\texttt{DR6RationalCore} & 267 & 27 & \texttt{UniformScalingCore} & 886 & 40\\
+\texttt{LawIBundleLink} & 903 & 56 (1) & \texttt{IdentificationCore} & 2,001 & 55 (14)\\
+\texttt{LawIIIGameLink} & 592 & 35 & \texttt{DeltaComparativeCore} & 1,050 & 54\\
+\texttt{LawIVGameLink} & 1,334 & 58 & \texttt{JointFourLawsCore} & 326 & 36\\
+\texttt{LawIIJumpCore} & 593 & 40 & \texttt{HiddenEntryFrontierCore} & 351 & 22\\
+\texttt{PhiStarLowerBound} & 365 & 31 (3) & & & \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{description}[font=\normalfont\ttfamily, style=nextline, leftmargin=1.2em, itemsep=3pt]
+\item[LawIBundleLink]
+Finite state space with full support and partition conditional
+expectations. Proved: the forecast projection and the quadratic value of
+information (\texttt{projection}, \texttt{quadratic\_value}); Law~I for
+separable purchases, also with a conditional fee and with public
+tolerance (\texttt{datewise}, \texttt{datewise\_condFee},
+\texttt{public\_tolerance}); the bundled bound under ex ante
+participation, on every remaining horizon, and for optimal irreversible
+exit plans (\texttt{bundled\_ex\_ante}, \texttt{bundled\_tail},
+\texttt{exists\_optimal}, \texttt{bundled\_of\_optimal\_exit}); the
+equality case (\texttt{bundled\_eq\_iff}); and a counterexample with four
+states and two dates in which the date-by-date bound fails and the bundled
+bound holds (\texttt{datewise\_fails}, \texttt{bundled\_holds}).
+Inputs: the value bound and the financing condition of Theorem~M are
+hypotheses (\texttt{ValueBound}, \texttt{Financing}). Supports Theorem~M
+and the bundled form \eqref{eq:lawone-bundle} in
+Chapter~\ref{sec:law}, in finite state spaces only.
+
+\item[LawIIIGameLink]
+Proved: the impact identity of the Gaussian projection
+(\texttt{proj\_impact}); the expansion of the one-auction deviation
+objective and the uniqueness of the optimal order
+(\texttt{J\_expand}, \texttt{best\_response\_unique},
+\texttt{A\_lt\_one\_of\_best\_response}); the matching of Bellman
+coefficients (\texttt{bellman\_coefficients}); the recursion
+\(F(r_t)=qB(r_{t+1})\) (\texttt{game\_recursion}); the root equation
+\eqref{eq:law3-root} (\texttt{game\_root\_equation}); the profit series
+and its agreement with the value function (\texttt{profit\_tsum},
+\texttt{value\_eq\_piN}).
+Inputs: the projection formulas for the price impact and the variance
+ratio and the quadratic objective are definitions; strategies are linear
+by construction; \texttt{game\_root\_equation} assumes that the variance
+ratio is the same at two consecutive auctions and does not derive
+stationarity. Supports the step from the optimality conditions to the
+root equation in Theorem~U (Section~\ref{sec:law3-model}).
+The file \texttt{LawIIIPriceProcess} of
+Section~\ref{lean:sec:process} derives the projection formula and the
+continuation value that are inputs here.
+
+\item[DR6RationalCore]
+Proved: monotonicity of the monopoly root parametrization and of the loss
+factor (\texttt{qT\_strictMono}, \texttt{phi1\_strictAnti}); exact
+rational values at the cut \(t_0=13/16\), both below \(2/3\)
+(\texttt{cut\_q\_lt}, \texttt{cut\_f\_lt}); the bound \(R<2/3\) in three
+cases (\texttt{R\_lt\_two\_thirds}); and that \(2/3\) is the least upper
+bound and is not attained (\texttt{exit\_isLUB},
+\texttt{exit\_not\_attained}).
+Inputs: the monopoly root equation \(2t^2-1=qt^3\) and the formula for
+\(f_1\) are definitions; which values of \((\rho,f_j,f_i)\) can occur at
+an exit step is the case hypothesis of \texttt{R\_lt\_two\_thirds}.
+Supports Theorem~DR6 (Section~\ref{sec:dr6}).
+
+\item[UniformScalingCore]
+Proved: for a root of the equation of Theorem~U with \(n\ge2\) and
+\(0<q<1\), the bounds
+\(\tfrac23 Aqn^{-3/2}<\pi_n<\sqrt2\,C_2Aqn^{-3/2}\)
+(\texttt{rent\_sandwich}, from \texttt{lt\_R} and \texttt{R\_lt}); the
+enclosure \(2.597<\sqrt2\,C_2<2.598\) (\texttt{rho\_s2\_bounds}); that
+both constants are approached at \(n=2\) (\texttt{constants\_sharp}); the
+rate \texttt{R\_rate}; and the non-asymptotic bounds on the count and on
+the error (\texttt{count\_sandwich}, \texttt{V\_sandwich},
+\texttt{joint\_scaling}).
+Inputs: the root equation and the rent formula are definitions, and a
+root for every \(n\ge2\) is supplied as a hypothesis in the count
+theorems. The count is defined as the largest \(n\ge2\) with
+\(\pi_n\ge k\). That this is the free-entry count uses rent descent,
+which this module does not contain. Supports
+Theorems~\ref{uj:main} and \ref{uj:six}.
+
+\item[LawIVGameLink]
+Proved: the best-response identity against a frozen linear price rule and
+optimality from the first-order condition (\texttt{br\_identity},
+\texttt{br\_of\_foc}); that equilibria of \(N\) insiders are exactly the
+symmetric profiles solving one scalar equation (\texttt{equil\_iff});
+existence, uniqueness and strict decrease of \(V_N\), with
+\(V_N\to2k\) (\texttt{existsUnique\_VN}, \texttt{VN\_strictAnti},
+\texttt{VN\_tendsto}); profit \(\Phi(V_N)/N\) (\texttt{profit\_eq});
+the envelope for arbitrary rented capacities
+(\texttt{rented\_envelope}); the monopoly cubic, the peak \(F_c\) and the
+jump of the least solvent variance (\texttt{V1\_cubed},
+\texttt{Phi\_lt\_Fc}, \texttt{collapse}); the entry staircase
+(\texttt{staircase}); existence and uniqueness of the equilibrium
+(\texttt{existsUnique\_equil}); and non-existence for a Brownian monopoly
+(\texttt{no\_equil\_brownian\_monopoly}).
+Inputs: the stationary payoff of a linear profile is a definition, so the
+Kalman--Bucy step is not checked; an equilibrium is a stable stationary
+linear profile; in \texttt{rented\_envelope} the filtering identity
+\((\sum_i b_i)V=c(V)\) is a hypothesis; uniqueness at \(a=0\) requires
+\(N\ge2\). Supports Theorem~CAP in Chapter~\ref{sec:cap}, within
+stationary linear profiles.
+The files \texttt{LawIVPriceProcess} and \texttt{LawIVBridge} of
+Section~\ref{lean:sec:process} derive this equilibrium definition from a
+discrete-time price process, in the limit of a vanishing period.
+
+\item[JointBudgetCore]
+Proved: the pooling inequalities (\texttt{titu\_two},
+\texttt{titu\_sum}); the capacity identity (\texttt{capacity\_slack},
+\texttt{capacity\_amgm}); the budget identity with five slack terms
+(\texttt{budget\_identity}); the implication from solvency to \(r<1\),
+\(2k<G\) and \(F+\chi R\le c(1-r)\) (\texttt{joint\_bound}); the
+stationary roots (\texttt{riccati\_root}, \texttt{lq\_root}); the regime
+boundary and strict superadditivity in the closed-form case
+(\texttt{cf\_regime}, \texttt{cf\_superadd}).
+Inputs: the revenue cap, the cost bound and the stationary filtering
+relations are hypotheses over the reals. The theorem
+\texttt{superadditive\_floor} is only the order fact that lower bounds on
+two summands add; it proves neither floor. Supports the algebraic steps
+of Theorem~\ref{jt:thm:joint}.
+The file \texttt{JointBudgetProcess} of
+Section~\ref{lean:sec:process} derives a one-period discrete form of the
+revenue cap and the joint floor.
+
+\item[JointFourLawsCore]
+Proved, in units \(V_{\mathrm I}=1\): the parametrization
+\((y-1/y)^3=4\beta\) has exactly one solution \(y>1\)
+(\texttt{existsUnique\_y}); the gap formula (\texttt{gap\_eq}); strict
+superadditivity (\texttt{one\_add\_beta\_lt\_VJ}); the sharp upper bound
+with \(y_\star\) the root in \((1,\infty)\) of \(y^3=(y^2-1)^2\), and its
+equality case (\texttt{ystar\_unique}, \texttt{VJ\_le\_ystar},
+\texttt{VJ\_eq\_ystar\_iff}, \texttt{attained}); that the rounded
+constant \(1.905\) fails (\texttt{not\_VJ\_le\_1905}) while \(1.90517\)
+holds (\texttt{universal\_superadditivity}); and the crossover at
+\(\beta=16/(5\sqrt5)\) (\texttt{crossover},
+\texttt{information\_wedge\_larger\_iff}).
+Inputs: the closed form \(V_{\mathrm J}=y(y^2+3)/4\) is a definition, so
+part (C1) of Theorem~\ref{fl:thm:C} is not checked; the asymptotics (C3)
+are not formalized. Supports parts (C2), (C4) and (C5) of
+Theorem~\ref{fl:thm:C} in Section~\ref{mod:fl}.
+
+\item[BeyondLinearCore]
+Proved: the spectrum bound \(\mu_k\le n/(n+1)<1\)
+(\texttt{rigidity\_spectrum}) and its derivation from the linear
+equilibrium coefficients (\texttt{mu\_from\_price\_response}); that an
+operator on polynomials with these leading coefficients has no nonzero
+fixed point (\texttt{rigidity\_no\_deformation}); the one-insider error
+with correlated signals and its limit \(1-2\rho/3\)
+(\texttt{correlated\_one\_insider}, \texttt{one\_insider\_limit}); for
+the binary one-shot auction the identity
+\(\mathbb E\tanh\ell=\mathbb E\tanh^2\ell\), the derivative of the
+expected margin, the unique positive solution \(a^\ast=s/\sqrt n\) of the
+symmetric first-order condition and strict descent of profit
+(\texttt{integral\_tanh\_eq\_sq}, \texttt{hasDerivAt\_G},
+\texttt{symmetric\_equilibrium}, \texttt{binary\_one\_shot}).
+Inputs: that the linearized equilibrium operator does not raise the
+degree and acts on leading coefficients by \(\mu_k\) is a hypothesis of
+\texttt{rigidity\_no\_deformation}; strict monotonicity of the binary
+minimum mean-square error is a hypothesis of \texttt{binary\_one\_shot};
+the binary result characterizes the first-order condition and does not
+verify a global best response. Supports
+Theorem~\ref{bl:thm:rigid}, Proposition~\ref{bl:prop:binary} and the
+one-insider statement in Corollary~\ref{bl:cor:law}.
+
+\item[PhiStarLowerBound]
+Proved: \(\int_0^1\arcsin(1-u^2)\,du=2\sqrt2-2\)
+(\texttt{integral\_arcsin\_one\_sub\_sq}); the binary constants
+\(0.472<\phi_{\mathrm{bin}}<0.473\) and \(0.797<\kappa_{\mathrm{bin}}<0.798\)
+(\texttt{phiBinary\_bounds}, \texttt{kappaBinary\_bounds}); for weights
+\(w_j\ge0\) with \(w_0=0\) and \(\sum_jw_j=1\), the bounds
+\(\tfrac13+\tfrac2{15}(1-w_1)\le\phi^\ast\le1-\tfrac23w_1\)
+(\texttt{Weights.lower}, \texttt{Weights.upper}); \(\kappa\le1\)
+(\texttt{kappa\_le\_one}); and that \(\phi^\ast=\tfrac13\) forces the
+Gaussian law (\texttt{gaussian\_of\_phiStar\_eq\_third}).
+Inputs: the equilibrium theorem, Mehler's formula and the Hermite
+expansion are assumed; \(\phi^\ast\) is defined as the series
+\(\sum_jw_j(1-a_j)\), and \(w_1=\kappa^2\) is a hypothesis. Supports
+Corollaries~\ref{ng:cor:extremal} and \ref{ng:cor:binary}.
+
+\item[LawIIJumpCore]
+Proved: bounds, monotonicity and the limit at zero of the jump premium
+(\texttt{Phi\_le}, \texttt{Phi\_strictMonoOn},
+\texttt{Phi\_tendsto\_zero\_nhdsGT}); convexity of the logarithmic term
+(\texttt{convexOn\_log\_term}); existence and uniqueness of the positive
+root \(v_J\) (\texttt{existsUnique\_root}); that the floor inequality
+holds exactly when \(v_J\le v\) (\texttt{floor\_iff}); \(w<v_J\) when
+jumps are present (\texttt{w\_lt\_vJ}); comparative statics and the
+vanishing-jump limit (\texttt{vJ\_mono}, \texttt{vJ\_tendsto\_w}); and a
+lower limit under a vanishing remainder
+(\texttt{eventually\_gt\_of\_approx\_floor}).
+Inputs: the floor inequality itself, with its entropy remainder tending
+to zero, is a hypothesis. No jump process and no entropy power inequality
+is formalized. Supports the deterministic part of
+Theorem~\ref{jn:thm:epi}.
+The file \texttt{JumpFloorFinite} of
+Section~\ref{lean:sec:process} assembles the floor inequality from
+hypotheses closer to the primitives.
+
+\item[IdentificationCore]
+Proved: the public moments determine \((a,\sigma_z,\lambda)\)
+(\texttt{public\_moments\_invert}); the characterization of stationary
+linear equilibria with a common report
+(\texttt{StationaryEquil.characterize}); observational equivalence and
+explicit pairs of equilibria with the same public law and different
+\((k,V,N)\) (\texttt{observational\_equivalence},
+\texttt{non\_identifiability\_witness}, also for the Law~IV economy); the
+sharp solvency set (\texttt{solvency\_identified\_set\_sharp}); point
+identification from one activity variable
+(\texttt{point\_identification\_from\_activity}); the inversion of the
+one-lot economy (\texttt{batch\_count\_inversion},
+\texttt{batch\_full\_observable\_inversion},
+\texttt{effective\_spread\_redundant}); existence and uniqueness of the
+root and strict descent of profit (\texttt{lawIII\_root\_existsUnique},
+\texttt{lawIII\_pi\_strict\_anti}); the entry count and the sharp set of
+entry costs (\texttt{entry\_nash\_count\_iff},
+\texttt{k\_identified\_set\_sharp}); the dimensionless coordinate
+(\texttt{dimensionless\_z\_bracket}); and the moment inversion under
+symmetric mixing (\texttt{mixed\_entry\_moment\_inversion}).
+Inputs: the public moments are defined by their closed forms in
+\((a,\sigma_z,\lambda)\) and are not derived from a price process; an
+equilibrium is defined through the reduced stationary payoff. One
+statement is weaker than its name: in
+\texttt{batch\_unidentified\_without\_dates} the clause on equal
+price-change variances is an instance of reflexivity. Its content is that
+\(r=13/25\) solves the root equation for \(n=1\) and for \(n=2\) at two
+values of \(q\) in \((0,1)\). Supports Theorems~\ref{id:thm:lot},
+\ref{id:thm:equiv} and \ref{id:thm:point},
+Propositions~\ref{id:prop:spread}, \ref{id:prop:mixed} and
+\ref{id:prop:public}, and Corollaries~\ref{id:cor:kbounds},
+\ref{id:cor:z}, \ref{id:cor:solv} and \ref{id:cor:lawfour}.
+
+\item[DeltaComparativeCore]
+Proved: existence and uniqueness of the root with explicit upper bounds
+and the derivative of the root in \(q\) (\texttt{exists\_root},
+\texttt{root\_unique}, \texttt{hasDerivAt\_rstar}); strict decrease of
+the normalized monopoly rent in \(\nu\Delta\)
+(\texttt{monopoly\_logDeriv\_neg}, \texttt{strictAntiOn\_pihat\_one});
+the reciprocal-root parametrization of the profit factor
+(\texttt{Theta\_param}, \texttt{H\_partial\_fraction}); the slope
+inequality at every equilibrium point for \(n\ge2\)
+(\texttt{duopoly\_slope\_gap}, \texttt{slope\_gap}); and monotonicity of
+the fixed-count error in \(q\) and in the interval
+(\texttt{strictAntiOn\_f}, \texttt{strictMonoOn\_f\_clock}).
+Inputs: the root function and the profit factor are definitions. For
+\(n\ge2\) the module proves the slope inequality that the proof of
+unimodality uses and does not state unimodality itself. The phase
+portrait and the identification theorems of the appendix are not
+formalized. Supports Lemma~\ref{cs:lem:param}, the monopoly part and the
+key inequality of Theorem~\ref{cs:thm:rent-shape}, and
+Lemma~\ref{cs:lem:fn-mono} in Appendix~\ref{app:delta_cs}.
+
+\item[HiddenEntryFrontierCore]
+With \(\Phi(U)=\inf_{c>-1}\sqrt{2I_0(c)(1+cU)}\) and
+\(I_0(c)=\int_0^1x/(1+cx)\,dx\), proved: \(\Phi(2/3)=1\) and
+\(\Phi(U)<1\) elsewhere on \([0,1]\), so \(\Phi(1-V)\le1\) with equality
+only at \(V=1/3\) (\texttt{frontier\_peak}); \(V_{\min}(z)>0\) for every
+\(z>0\), and \(V_{\min}(z)\le V\) for every \(V\) compatible with
+\(z(1-V)\le\Phi(1-V)\) (\texttt{Vmin\_pos}, \texttt{Vmin\_le}); and that
+the Poisson inequality excludes all \(V\le1/3\) exactly when
+\(z>1/\ln3\) (\texttt{poisson\_threshold\_iff},
+\texttt{poisson\_floor}).
+Inputs: the frontier inequality \(\Pi/G_{\max}\le\Phi(1-\bar V)\), the
+absence floor and the entry condition are hypotheses. Monotonicity of
+\(V_{\min}\) and the bound \(V_{\min}(z)\ge1-2/z^2\) are not formalized.
+Supports the peak of \(\Phi\) in Theorem~\ref{he:thm:frontier}, the
+positivity \(V_{\min}(z)>0\) in Theorem~\ref{he:thm:floor} and the
+threshold \(1/\ln3\) in Corollary~\ref{he:cor:third} of
+Appendix~\ref{app:hidden_entry}.
+\end{description}
+
+\section{Five modules that start from random variables}
+\label{lean:sec:process}
+
+The modules of Section~\ref{lean:sec:standalone} take projection
+formulas, filtering relations or floor inequalities as inputs. The five
+core modules of Table~\ref{lean:tab:process} derive some of these inputs,
+in discrete time or on finite probability spaces, and are built as part
+of the \texttt{Fama} library in Section~\ref{lean:sec:build}.
+\texttt{LawIVBridge} imports \texttt{LawIVPriceProcess} and the core
+module \texttt{LawIVGameLink}; each of the other four imports only
+Mathlib. All five compile with no error in the 125-module
+\texttt{lake build}. Their build output contains one linter warning (an
+unused section variable \texttt{IsProbabilityMeasure P} in
+\texttt{LawIIIPriceProcess}, line~611). They contain no \texttt{sorry},
+\texttt{admit} or \texttt{native\_decide} and declare no axiom, and the
+transitive environment audit and the 34 \texttt{\#print axioms} checks
+printed by these modules show only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{table}[ht]
+\centering
+\caption{The five price-process and finite-probability modules in
+\texttt{Fama}. Declarations: \texttt{theorem} and
+\texttt{lemma} declarations (37 \texttt{theorem} and 41 \texttt{lemma}
+in all).}\label{lean:tab:process}
+\small
+\begin{tabular}{@{}lrr@{}}
+\hline
+Module & Lines & Decl.\\
+\hline
+\texttt{LawIIIPriceProcess} & 754 & 33\\
+\texttt{LawIVPriceProcess} & 529 & 10\\
+\texttt{LawIVBridge} & 105 & 2\\
+\texttt{JointBudgetProcess} & 676 & 27\\
+\texttt{JumpFloorFinite} & 202 & 6\\
+\hline
+Total & 2,266 & 78\\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Law III (\texttt{LawIIIPriceProcess}).}
+The price rule is the conditional expectation of the gap given the order
+flow of the current auction. It forces the projection coefficient
+(\texttt{lambda\_of\_zeroProfit}), and independent Gaussian gap and noise
+satisfy it (\texttt{zeroProfit\_of\_gaussian}). The continuation value is
+the discounted series of expected profits, and its quadratic form and
+Bellman equation are proved (\texttt{V\_hasSum}, \texttt{bellman}). No
+one-shot deviation is profitable exactly when
+\((n+1)r-1=qr^{3/2}(1+(n-1)r)\) (\texttt{oneShot\_iff\_root}), a root
+exists in \((1/(n+1),1)\) (\texttt{exists\_root}), and at a root no
+adapted square-integrable deviation earns more than the value of the
+profile over any finite horizon (\texttt{all\_deviations\_le}).
+
+Limits. A symmetric linear profile and a constant variance ratio \(r\)
+are part of the definition of equilibrium. Stationarity is not derived,
+and non-stationary equilibria are not excluded. The price rule conditions
+on the current flow with the gap as state, not on the whole flow history.
+The deviation bound concerns finite partial sums, with the first auction
+weighted by one.
+
+\paragraph{Law IV (\texttt{LawIVPriceProcess}, \texttt{LawIVBridge}).}
+In a model with period \(h\), the conditional-expectation price rule
+gives the discrete impact coefficient (\texttt{lambda\_of\_zeroProfit}).
+Along any convergent sequence of stationary discrete filters with
+\(h\to0\), \(S-2aV=B^2V^2/\sigma_z^2\) and the impact tends to
+\(BV/\sigma_z^2\) (\texttt{filter\_limit}). The variance recursion of the
+gap after a deviation is derived from the process, and its limit and the
+limit of the payoff are proved (\texttt{Urec\_of\_process},
+\texttt{Ustar\_limit}, \texttt{payh\_limit}). A symmetric best response in
+slope and capacity implies \(V>2k\), the scalar first-order equation and
+the formulas for slope, capacity and profit
+(\texttt{equil\_conditions}). For symmetric trading profiles this
+equilibrium is equivalent to the one defined in \texttt{LawIVGameLink}
+(\texttt{isEquil\_iff}), and it exists if \(S>4ak\), with \(N\ge2\) when
+\(a=0\) (\texttt{exists\_priceProcess\_equil}).
+
+Limits. The equilibrium is defined on the limit game. It is not proved
+that equilibria of the games with period \(h\) converge to it, and
+\texttt{filter\_limit} assumes a convergent sequence. The stationary
+variance equation is the textbook update written with the derived impact
+coefficient; unlike the deviation recursion, it is not derived from
+random variables. Deviations are linear, with nonnegative slope, against
+a frozen price rule. No continuous-time filter is constructed.
+
+\paragraph{Joint budget (\texttt{JointBudgetProcess}).}
+This is a one-period discrete version of part A of
+Theorem~\ref{jt:thm:joint} on a finite probability space. The information
+bound follows from nested partitions (\texttt{insider\_bound}), the
+revenue cap from the order flow and the state recursion
+(\texttt{revenue\_cap}), and the joint floor from solvency
+(\texttt{joint\_floor}). Neither a Gaussian law nor linear strategies are
+used, and a two-state economy satisfies the hypotheses
+(\texttt{Example.nonvacuous}).
+
+Limits. The pricing error is assumed not to fall over the period.
+Independence of the noise and the fundamental shock holds by construction
+of the product space. Capacity, fixed charges and research cost enter
+through the definition of surplus, and the research cost is not linked to
+the research precision through a Riccati equation. The joint floor
+assumes \(F+\chi R>0\). The limit \(h\to0\) is taken in the revenue-cap
+inequality (\texttt{revenue\_cap\_limit}), not in a sequence of economies.
+Parts B to E of the theorem are not covered by this file.
+
+\paragraph{Jump floor (\texttt{JumpFloorFinite}).}
+On a finite space of histories and dates, the mean posterior variance and
+the mean Fisher information are defined from the conditional laws. Two
+Cauchy--Schwarz steps and a tangent-line Jensen step give the floor
+inequality (\texttt{pairing\_bound}, \texttt{floor\_inequality}), and a
+violation of it at a level \(w\) forces \(V>w\)
+(\texttt{floor\_of\_violation}).
+
+Limits. The score pairing, the entropy-power bound on the jump term, the
+flow bound and the integrated entropy balance remain hypotheses. No jump
+process and no entropy power inequality is formalized, so the input of
+\texttt{LawIIJumpCore} is narrowed and not removed.
+
+\section{What the remaining modules prove}
+\label{lean:sec:index}
+
+Tables~\ref{lean:tab:index} and \ref{lean:tab:multi} give one line for
+every module of the two earlier libraries that the comparison in
+Section~\ref{lean:sec:scope} does not name, and for the eight multi-file
+targets. The lines are taken from the header of each source file and from
+its main theorems. Many modules end with numerical instances at the
+benchmark calibration of Chapter~\ref{sec:timing}; these are arithmetic
+facts about stated rational or real numbers. Several modules formalize
+intermediate steps of the analysis behind Chapters~\ref{sec:timing} and
+\ref{ch:mechanism-fragility} whose prose derivation is not reproduced in
+this monograph. For those, the table records what the kernel has checked
+and makes no claim that a statement of the text depends on it.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.65\linewidth}@{}}
+\caption{Core and cited single-file modules not named in
+Section~\ref{lean:sec:scope}: content in one line.}\label{lean:tab:index}\\
+\hline
+Module & Content\\
+\hline
+\endfirsthead
+\hline
+Module & Content\\
+\hline
+\endhead
+\hline
+\endfoot
+\multicolumn{2}{@{}l}{\emph{Core library}}\\
+\texttt{BenchmarkMismatchBias} & Exact decomposition of an excess return measured against a mismatched benchmark; conditions for a sign reversal; contamination bound.\\
+\texttt{BiExpContract} & Variance cancellation identity and two-parameter sufficiency for bi-exponential contracts in a real inner product space.\\
+\texttt{CoerciveEnergyBall} & A four-point example in which distinct strategy mixtures have the same observables; \(L^2\) energy bounds linear in the horizon; a geometric series bound.\\
+\texttt{CondCrossCov} & Finite example: unconditional orthogonality does not imply conditional orthogonality; a hinge bound that keeps the cross-covariance term.\\
+\texttt{ConverseEnvelopeCore} & Square completion and quadratic maximization behind the converse envelope, with the equality cases.\\
+\texttt{DgpMatchingGap} & Cauchy--Schwarz lower bounds on a bounded contract budget in terms of Fisher information; Student-\(t\) information ratios.\\
+\texttt{DiscreteVilleThermo} & Finite entropy, relative entropy and mutual information identities; the Doob--Ville maximal inequality for nonnegative discrete supermartingales.\\
+\texttt{DuncanKailathCausal} & Stationary Lyapunov solution for a diagonal drift and the resulting information rate; uniqueness of the positive root of a quartic.\\
+\texttt{EndToEndDiscreteMarket} & A binary fundamental with one binary signal on a four-point probability space: the Bayes price as a conditional expectation and a positive pricing-error floor.\\
+\texttt{FiniteHorizonH2} & Algebra of an exponential boundary-layer margin in the horizon: monotonicity, sufficiency equivalences, arithmetic instances.\\
+\texttt{FiniteHorizonZeroShift} & Negativity on a region from a uniform bound on a symmetric \(2\times2\) Hessian (Sylvester criterion) and a radial second-derivative bound; the Hessian bounds are hypotheses.\\
+\texttt{FullADichotomy} & Deterrence margin duality and a two-branch dichotomy on finite spaces with nonnegative likelihood ratios; a curvature sign change.\\
+\texttt{FullChaosJensen} & The hinge bound \(\mathbb E(A+B)_+\le(A+\sqrt{A^2+v})/2\) for centred \(B\) with variance \(v\), with sharpness; subadditivity over orthogonal components.\\
+\texttt{G24LegendreCore} & \(G^2\le D(1-D)\) from two covariance projections; the Legendre transform \(g^\ast(\lambda)=(\sqrt{1+\lambda^2}-\lambda)/2\). Used for the duopoly entry bound of Chapter~\ref{sec:strategic}.\\
+\texttt{GlobalPhaseBoundary} & Monotonicity, convexity, Lipschitz bound and switching point of the envelope \(\max(G_{\mathrm{vis}}-CK,\,G_{\mathrm{inv}})\); a partition of \(C\ge0\) into regimes.\\
+\texttt{H2EllipticalReversal} & Eigenvalue signs of a \(2\times2\) form for \(\beta>0\); an elliptical Student-\(t\) floor formula and numerical comparisons.\\
+\texttt{H2GlobalMinimax} & A lower frontier \(\beta_{\min}(\alpha)\) and a bound valid for all real \(\alpha\); bounds for an odd Gaussian test function.\\
+\texttt{HeatNonCommute} & For variance-matched Student-\(t\) scores, the additive-Gaussian limit and the scale limit differ; closed-form maximum of the former.\\
+\texttt{HockeyStickPhase} & Properties of the hockey-stick divergence on finite spaces and the duality with bounded contracts. Its numerical instances are superseded (Remark~\ref{lean:rem:superseded}).\\
+\texttt{KalmanGirsanovQuadBridge} & Rational interval arithmetic with soundness theorems; a Taylor enclosure of the exponential; a shift identity for a discrete Kalman log-likelihood.\\
+\texttt{KernelContinuityCore} & Stationary filtering and smoothing identities; exponential Lipschitz bounds; conversion from relative entropy to total variation.\\
+\texttt{Lemma34Measure} & A conditional-expectation inequality that separates a profitable zone from a dead zone, over a general finite measure.\\
+\texttt{LocalFisherDeterrence} & Dominance of local shading under a rebated penalty; weak duality and threshold attainment on finite spaces.\\
+\texttt{MandateSignReversal} & Sign reversal of a mixture of two mandate alphas at an explicit share; pooled fee-slope bias; deflation of a \(t\)-statistic by a design effect.\\
+\texttt{MurphyDecomposition} & Algebraic identities of the Murphy decomposition of the Brier score and of the slack \(\mathbb E[(y-q)(1-2q)]\).\\
+\texttt{NarrowCBand} & The effective horizon \(T\sigma_z^2/(\sigma_z^2+CT)\): monotonicity and a cost-shift identity; local dominance of a linear term.\\
+\texttt{NonGaussianOrderParam} & A feasibility floor for product experiments and its monotonicity. The comparison of floors by kurtosis and the other numerical instances are superseded (Remark~\ref{lean:rem:superseded}).\\
+\texttt{NovikovTailBound} & Geometric-tail majorization of a score-variance series; factorial and binomial identities.\\
+\texttt{OddMinimaxCeiling} & Even and odd parts of a contract on a symmetric two-point space; optimality of a threshold contract; arithmetic for a bracket.\\
+\texttt{OuterRigidityCore} & The perspective tangent deficit identity and the coercivity inequality used in Section~\ref{sec:timing:rigidity}.\\
+\texttt{PathGatedDichotomy} & Monotonicity in the dimension and a ceiling for an elliptical bound; decay of a tail term.\\
+\texttt{PathGatedFinite} & A shifted Student-\(t\) likelihood ratio is bounded for bounded shifts; the Gaussian one is unbounded.\\
+\texttt{PortableKernelInvariance} & A duality lower bound on the expected budget derived from a positive normalized linear functional; a Cauchy--Schwarz equivalence in the horizon.\\
+\texttt{PublicChargeCore} & Coefficient identities, square completion and the pathwise cap behind the public charge identity of Section~\ref{sec:timing:charge}.\\
+\texttt{PurePDClawback} & Global coercivity of a positive definite quadratic form on \(\mathbb R^2\) with an explicit eigenvalue floor; a quadratic contract that is not coercive.\\
+\texttt{SecondOrderPocket} & Second-order expansion of the deviation margin under an exponential tilt on a finite probability space.\\
+\texttt{SeriesConsistentCancel} & Demeaning within a series removes a common benchmark exactly, pointwise and in panel regression residuals.\\
+\texttt{SingleBondBoundCore} & Residual inequalities, polynomial positivity and a transfer-norm bound that give the lower bound \(0.00352\) for the single-bond problem of Chapter~\ref{sec:timing}, with the enclosures as hypotheses.\\
+\texttt{SingleBondBoundSharpCore} & Tightened positivity, transfer-norm and exponential bounds that give the lower bound \(0.00411\) for the same problem, with the enclosures as hypotheses.\\
+\texttt{SingleBondBracketCore} & Maximization of the clipping slack, properties of a smooth detector and certified arithmetic for a bracket from \(0.00436\) to \(0.0114\), the upper end under a supplied bound. The three single-bond modules precede the bound of Certificate~5.22, which is not formalized.\\
+\texttt{TerminalSpliceCore} & Exponential decay of variance and mean differences; a relative entropy and total variation bound for a terminal splice.\\
+\texttt{TightFiniteZCore} & Pathwise domination by a clipped forfeiture and the algebra of a converse bound for finite penalties.\\
+\texttt{TripleCrossCov} & Determinant criterion for a \(3\times3\) correlation matrix; a hinge bound that is strictly increasing in the conditional variance.\\
+\texttt{VisibleHJBCoercive} & Riccati balance and completed-square identity for a visible control; an energy bound; a numerical ordering of two payoffs.\\
+\texttt{WhittleKailathChernoff} & A closed-form Chernoff rate for two decay rates and two-sided bounds on an effective sample size.\\
+\texttt{WindowCouplingCore}, \texttt{WindowCouplingV2} & Coupling energy bound, kernel \(L^1\) bounds, a Lipschitz ramp and a two-sided limit statement; the second file supersedes the first.\\
+\texttt{ZakaiTheoremCBridge} & A trace identity for stationary Lyapunov equations in finite dimension; optimality of the conditional expectation in mean square (scalar case).\\
+\multicolumn{2}{@{}l}{\emph{Cited single-file library}}\\
+\texttt{F11ZeroCashTrap} & Ordering of two critical variances from monotonicity of the envelope; a discrete Gr\"onwall lemma and a zero-cash inequality.\\
+\texttt{G24SymmetricBound} & A profit bound for two symmetric insiders with flexible capacity, and the entry deterrence it implies at stated parameters.\\
+\texttt{G25AffineDensity} & Weighted Cauchy--Schwarz on finite sums; a Bayesian profit ceiling with its equality case.\\
+\texttt{LawIIICeilingLimit} & The duopoly rent ratio tends to one as \(\Delta\downarrow0\) given a remainder bound; monotone orbit and unique limit root for \(n=2\).\\
+\texttt{LawIIIGeneralN} & The symmetric mixed equilibrium with observed entry for \(N\ge2\) and its normalized expected posterior variance.\\
+\texttt{LawIIIMixedLimit} & The same for \(N=2\), with monotonicity and limits in the entry cost.\\
+\texttt{LawIIIMonotonicity} & Strict descent \(\pi_{n+1}<\pi_n\) for all \(n\ge1\) and \(q\in(0,1)\), given the root equation; the oligopoly ceiling.\\
+\texttt{LawIIIPoisson} & The large-pool limit \(z(1-\tfrac13\ln z)\) of the normalized variance and a unique crossing in \((0.221,0.222)\).\\
+\texttt{LawIIISPE} & Sequential entry against simultaneous pure and symmetric mixed entry; existence and uniqueness of the symmetric mixed equilibrium.\\
+\end{longtable}
+\endgroup
+
+\begin{table}[ht]
+\centering
+\caption{The eight multi-file targets.}\label{lean:tab:multi}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.69\linewidth}@{}}
+\hline
+Target & Content\\
+\hline
+\texttt{Cap} & The six parts of Theorem~CAP as one statement (\texttt{capstone}), each under its explicit parameter hypotheses, assembled from the dependency files.\\
+\texttt{KyleEquilibrium} & The \(N\)-step Kyle model: filter step, backward recursion and existence of the linear equilibrium.\\
+\texttt{KyleLimit} & The equal-step equilibrium as \(N\to\infty\) and uniqueness of the linear equilibrium.\\
+\texttt{Theorem2} & Comparative statics of a closed-form gap function of the scale of noise demand; the Gaussian computation of the closed form is a hypothesis.\\
+\texttt{BandThmAKalmanFam} & A parametric family of Gaussian Kalman instances of a discrete profit bound, with the equality case and the limit of vanishing step.\\
+\texttt{SpectralGap} & If a convolution identity holds against one law with a first moment, the function is affine; proved with commuting convolutions.\\
+\texttt{G2TopoFree}, \texttt{G2TopoSharp} & Fixed-point formulation of a hedging equilibrium: regions on a sphere, a sharp threshold, and the equivalence with a fixed-point premise on a box.\\
+\hline
+\end{tabular}
+\end{table}
+
+{\raggedright
+The 28 dependency modules are: covariance algebra and its probabilistic
+form (\texttt{Algebra}, \texttt{Probability}, \texttt{Gap}); the
+discrete profit bound behind \texttt{BandThmAKalmanFam}
+(\texttt{BandThmA}, \texttt{BandThmAStoch}, \texttt{BandThmAKalman},
+\texttt{BandThmAKalman2}, \texttt{BandThmALimit}); convolution lemmas
+(\texttt{ThmQ}, \texttt{ThmQ0}, \texttt{ThmQFull}, \texttt{ThmQpp}); the
+hedging fixed-point chain (\texttt{G2Sandwich}, \texttt{G2Branch},
+\texttt{G2Branch2}, \texttt{G2Topo}, \texttt{G2TopoEq}, \texttt{G2TopoN},
+\texttt{G2TopoSphere}); the Law~IV chain behind \texttt{Cap}
+(\texttt{Base}, \texttt{Phi}, \texttt{Equilibrium}, \texttt{Limit},
+\texttt{Lemma3}, \texttt{Staircase}, \texttt{Mandate},
+\texttt{MandateUniq}); and the insider's optimality against a linear
+price rule in the \(N\)-step Kyle model (\texttt{BackOptimality}).
+Two limits apply. Mathlib contains no Brouwer fixed-point theorem, so in
+the hedging chain the fixed-point property of a box is a named premise
+(\texttt{BrouwerBox}) wherever a general continuous load is treated. The
+band and convolution files take their stochastic steps as hypotheses,
+except where a concrete Gaussian instance is constructed.\par}
+
+\begin{remark}[superseded numerical instances]\label{lean:rem:superseded}
+\sloppy
+\texttt{HockeyStickPhase} and \texttt{NonGaussianOrderParam} compile, and
+their general theorems are valid as stated. The numerical instances at
+the end of both files are superseded. In \texttt{HockeyStickPhase} these
+are the transition boundary \texttt{C\_trans} as applied with the
+divergence value \(1/8\) and the theorems
+\texttt{laplace\_witness\_infeasible},
+\texttt{laplace\_witness5\_budget\_above\_floor} and
+\texttt{w5\_regime\_I\_point} to \texttt{w5\_regime\_III\_point}. In
+\texttt{NonGaussianOrderParam} they are the theorems that use the
+constant \texttt{mu\_max\_lap}:
+\texttt{laplace\_B\_feas\_gt\_00669},
+\texttt{kurtosis\_not\_order\_param\_floor},
+\texttt{kurtosis\_not\_order\_param\_witness} and
+\texttt{laplace\_terminal\_D0\_infeasible}. They instantiate a
+likelihood-ratio bound for a homoscedastic Laplace model that was later
+withdrawn. As conditional arithmetic they remain true. They do not
+describe the model of this monograph, and no statement in the text cites
+either module.
+\end{remark}
+\endgroup
+
+\section{What is machine-checked and what remains analytic}
+\label{lean:sec:scope}
+
+The middle column specifies the scope of each machine check.
+The right column records the remaining mathematical obligation.
+An analytic argument applies under the hypotheses of its corresponding
+theorem. An open extension carries no such conclusion. The 13 modules of
+Section~\ref{lean:sec:standalone} and the five files of
+Section~\ref{lean:sec:process} are described there and are cited below
+only where they bear on a row.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}@{}}
+\hline
+Result & Machine-checked statement or certificate & Analytic proof or limitation\\
+\hline
+\endhead
+\hline
+\endfoot
+Law I, M &
+Lean, \texttt{LawICore}. The 37 theorems cover finite-state utility
+maximization and the CARA--Gaussian gain bound. &
+The filtration, admissible portfolios, integrability and the right to
+refuse a purchase at each date justify the conditional application.\\
+Law II, MU &
+Lean, \texttt{Law2Six}. Water filling, the sum bound, trace equality
+and interior isotropy follow from the stated equilibrium and matrix
+inequalities. &
+The Gaussian innovation representation and continuous-time entropy
+argument supply the matrix inputs for the sharp constant
+\((\operatorname{tr}\Sigma^{1/2})^2\).\\
+MU, flow bridge &
+Lean, \texttt{LawIIFlowBridge}. The 31 public theorems include the
+quadratic capacity step under a supplied bound \(\bar Q\). &
+Flow clearing and the strategy restrictions justify the input. Stock
+clearing alone gives no such implication.\\
+Law III, E &
+Lean, the Law III modules of the cited library cover profit
+monotonicity, entry counts, symmetric mixing, subgame perfection,
+Poisson and ceiling limits (Table~\ref{lean:tab:index}). &
+Observable entry, the Gaussian continuation game and uniqueness in the
+affine Markov class require separate arguments. The Kyle
+equilibrium and limit files belong to the multi-file library
+(Table~\ref{lean:tab:multi}); see also \texttt{LawIIIGameLink} in
+Section~\ref{lean:sec:standalone}. \texttt{LawIIIPriceProcess}
+(Section~\ref{lean:sec:process}) derives the root equation from a price
+process for stationary symmetric linear profiles.\\
+Law II, flow bound &
+Lean, \texttt{Lemma10Star}. Minkowski and
+Cauchy--Schwarz bound aggregate flow in a Hilbert space. The finite
+conditional expectation satisfies the tower law. &
+The economic application must identify the informed flows and
+justify the conditioning structure.\\
+Law IV, envelope &
+Lean, \texttt{LawIVCapCore}. The five-slack identity gives the cost bound. For \(V>0\) and \(0<F\le\Phi(V)\), \(V>2k\). &
+The innovation theorem and localized It\^o formula give
+\(\mathbb E[c_t^2]=\sigma_z^2(\Sigma-2aV)\) in stationarity.\\
+Law IV, fold and game &
+Lean checks the peak of \(\Phi\), uniqueness of the scalar root,
+symmetry, profit \(\Phi/N\), monopoly, free-entry attainment and
+\(V_N\downarrow 2k\) (see also \texttt{LawIVGameLink} in
+Section~\ref{lean:sec:standalone}). \texttt{LawIVPriceProcess} and
+\texttt{LawIVBridge} derive the static equilibrium conditions from a
+discrete-time price process (Section~\ref{lean:sec:process}). &
+Kalman--Bucy filtering and It\^o square completion verify best-response
+optimality over locally square-integrable adapted controls; equilibrium
+uniqueness is within stationary linear profiles.\\
+Law IV, general profiles &
+The deterministic envelope bounds apply to any profile satisfying
+their premises. The multi-file target \texttt{Cap} is part of the
+build (Table~\ref{lean:tab:multi}). &
+Nonlinear deviations are handled by an analytic verification argument
+outside Lean (Appendix~\ref{app:law4}); price feedback and
+enforceability require control and observation arguments. Scalar uniqueness alone cannot
+give uniqueness among arbitrary strategies.\\
+Joint budget, part A &
+\texttt{JointBudgetCore} checks the algebra.
+\texttt{JointBudgetProcess} derives a one-period discrete revenue cap and
+joint floor (Section~\ref{lean:sec:process}). &
+Stationarity, the link between research cost and precision and the
+continuous-time model are not derived in Lean.\\
+Jump floor &
+\texttt{LawIIJumpCore} checks the deterministic consequences.
+\texttt{JumpFloorFinite} assembles the floor inequality on a finite
+history space (Section~\ref{lean:sec:process}). &
+The score pairing, the entropy-power bound, the flow bound and the
+entropy balance are analytic inputs.\\
+Order-flow stealth, A &
+Lean, \texttt{InvisibleRentCore}. The square deficit, strict
+lower-branch improvement and stability identity hold for the
+reduced objective. &
+The Ornstein--Uhlenbeck filter, admissibility and weak convergence
+of controls justify the reduction.\\
+Evidence decay and small bonds &
+Lean, \texttt{EvidenceDecayCore} and \texttt{SmallBondRegret}.
+Relative entropy bounds imply bounds on total variation, required
+bonds and regret. &
+Girsanov's theorem identifies the likelihood ratio. Martingale
+integrability and ergodic averaging justify the divergence bound.\\
+Public charge and outer rigidity &
+Lean checks the square completion, pathwise cap, expected residual
+inequality and perspective tangent deficit. &
+It\^o's formula supplies the stochastic identity. Moment bounds
+justify taking expectations of its martingale term.\\
+Kernel continuity and converse &
+Lean checks the conditional inequalities for the observation kernel,
+the converse envelope and window coupling (split-budget modules in
+\texttt{Fama}, whose prose derivation is omitted here). &
+The application requires a predictable kernel, a valid change of
+measure and control of the terminal window in the stated limit order.\\
+Finite timing and blind spots &
+Lean, \texttt{FiniteTimingSeparation}, \texttt{FiniteTimingValue} and
+\texttt{BlindSpotMinimax} (auxiliary finite-game modules in
+\texttt{Fama}). Finite games admit exact payoff comparisons
+and minimax values. &
+A continuous-time limit would require a separate approximation and
+attainment argument.\\
+Discrete evidence and visible control &
+Lean checks discrete Doob--Ville bounds and the visible HJB
+coefficient and energy inequalities. &
+Continuous-time supermartingale construction, admissibility of
+feedback controls and HJB verification remain analytic obligations.\\
+Disclosure reversal &
+Lean, \texttt{ReversalBasic} and \texttt{FV1993}. The checks include
+the \(f_1\) core and the one-period bound
+\texttt{R\_FV\_case3\_le}. &
+Entry at indifference requires a tie convention. A limit of finite
+pools need not describe the game with infinitely many potential entrants.\\
+Certificate 5.25, interval tiling &
+Lean (\texttt{RationalPartitionG3}) proves the rational partition
+criterion. The 800 tile records, the exact Python checker and the
+outward-rounded interval generator are distributed. From the
+distributed generator 35 of the 800 tiles have been regenerated and
+are identical to the record. &
+The per-tile enclosure premise must hold on each entire tile.
+A sign check on stored endpoints cannot establish that premise, and
+765 tiles have not been regenerated
+(Section~\ref{lean:sec:intervals}).\\
+Certificate 5.24, finite horizon &
+The distributed numerical certificate records \(H=160\) as the first
+certified integer horizon for the stated bound. The check at
+\(H=159\) and \(H=160\) has been rerun from the distributed generator. &
+The outer upper bound at \(159\) is positive. The test leaves the
+sign of the underlying objective there undecided. The inner-region and
+tangency items rest on recorded runs.\\
+Certificate 5.23, nonlinear localization &
+The distributed outward-rounded calculation includes the localization
+verifier and its inputs, and has been rerun (20 of 20 boxes pass). &
+The filtering estimates justify the remainder majorant. The
+certificate applies only within its specified amplitude band.\\
+\end{longtable}
+\endgroup
+
+\paragraph{Results without a formal counterpart.}
+The following results of this edition are proved in prose only and have
+no Lean module: the closed form of the rent in incomplete gamma
+functions and the rent-descent theorem with dispersed signals
+(Theorems~\ref{rd:thm:closed} and~\ref{rd:thm:descent}); parts (C1)
+and (C3) of Theorem~\ref{fl:thm:C}; the Hermite form of the linearized
+equilibrium operator, the bound on its resolvent and the local
+uniqueness theorem (Theorems~\ref{nu:thm:hermite-bidiag},
+\ref{nu:thm:upsilon} and~\ref{nu:thm:main}); unimodality of the
+oligopoly rents, the phase portrait and the identification theorems of
+Appendix~\ref{app:delta_cs} (Remark~\ref{cs:rem:lean}); the results of
+Appendix~\ref{app:nongaussian_limits} and the bounds of
+Section~\ref{mod:md}; the existence theorem and the entry bounds of
+Appendix~\ref{app:hidden_entry} beyond the algebra of
+\texttt{HiddenEntryFrontierCore}; and
+Appendices~\ref{app:law4}, \ref{app:secret_audit}
+and~\ref{app:filter_reg}. No continuous-time object is formalized.
+
+\section{Conditions for applying the formal implications}
+
+\paragraph{Participation and information.}
+Put \(\mathcal P_t=\mathcal F_t^{\mathrm{pub}}\).
+With date-by-date purchases and the funding and valuation hypotheses
+of M, the conditional conclusion is
+\[
+ \mathbb E[T_t^I|\delta_t|^2\mid\mathcal P_t]
+ \ge 2\mathbb E[C_t\mid\mathcal P_t].
+\]
+Public tolerance permits factoring \(T_t^I\) out on the left.
+Replacing the conditional cost by \(C_t\) also requires public cost.
+With irreversible exit the available implication is instead
+\[
+ \mathbb E\int_0^H T_t^I|\delta_t|^2\,dt
+ \ge 2\mathbb E\int_0^H C_t\,dt .
+\]
+For example, gains of \(1/2\) and \(2\) on successive unit intervals
+cover a fee of \(1\) per unit time over the contract. The first interval
+alone loses \(1/2\). A buyer who forfeits the second interval by
+quitting can rationally accept that loss.
+
+\paragraph{Quadratic capacity and limits.}
+The step \(\mathbb E[T^2|\delta|^2]\le\bar Q\mathbb E|\delta|^2\)
+allows \(\bar Q=\mathbb E T^2\) precisely when
+\(\operatorname{Cov}(T^2,|\delta|^2)\le0\), given finite moments.
+In two equally likely states with \(T=(1,3)\) and
+\(|\delta|=(1,2)\), the two sides under this substitution are
+\(18.5\) and \(12.5\). The uniform choice \(\bar Q=9\) works.
+For a lower limit in horizon, apply both finite-horizon inequalities
+along the same sequence realizing the lower limit of pricing error
+and bound the endpoint term there. Separate upper limits cannot
+supply that conclusion.
+
+\paragraph{Equality and uniqueness.}
+For positive active capacities the capacity-cost decomposition in
+Theorem~CAP has deficit
+\[
+ \sum_i\frac{\lambda_i^2}{T_i}
+ -\frac{(\sum_i\lambda_i)^2}{\sum_iT_i}
+ =\sum_i T_i\left(\frac{\lambda_i}{T_i}
+      -\frac{\sum_j\lambda_j}{\sum_jT_j}\right)^2 .
+\]
+Equality fixes a common ratio. Thus \(T=(1,2)\) and
+\(\lambda=(1,2)\) attain equality. Uniqueness of a scalar root
+identifies an equilibrium only after every equilibrium in the
+specified class has been shown to satisfy the scalar equation and
+the reconstruction has been shown to be unique.
+
+\section{Interval certificates and reproducibility}
+\label{lean:sec:intervals}
+
+For Certificate~5.25 let \(I_j=[a_j,b_j]\) and let \(u_j\) be the stored
+upper
+endpoint. The module \texttt{RationalPartitionG3} contains the theorem
+\begin{center}
+\texttt{checkChain\_enclosure\_neg\_real},
+\end{center}
+which separates two implications. Ordered
+contiguous tiles with the prescribed endpoints cover
+\([9/50,11/50]\). Given the enclosure hypothesis
+\[
+  \forall j\ \forall x\in I_j,\qquad D(x)\le u_j ,
+\]
+the strict inequalities \(u_j<0\) give \(D(x)<0\) on the union.
+The exact rational checker in the \texttt{lean} directory, run from the
+repository root, checks the rational data in
+\texttt{verification/\allowbreak g3\_800\_canonical\_tiles.jsonl}.
+
+The programs that compute the enclosures in \texttt{mpmath.iv} are
+distributed with this edition for the continuum bound of
+Section~\ref{sec:cap-continuum}, Certificates~5.22 to~5.25,
+Certificate~\ref{ob:num:bench}, and three of the interval checks of
+Chapter~\ref{sec:strategic} (Table~\ref{tab:vt:shipped}); no program is
+distributed for the sixteen-interval rational bisection of
+\(\pi_1/\pi_2\) in Section~\ref{sec:law3-boundary}, the six constant
+orderings of Remark~\ref{cs:rem:constants}, or the ball-arithmetic count
+certificates of Appendix~\ref{app:complements}. Their
+status differs by certificate.
+\begin{itemize}
+\item \emph{Section~\ref{sec:cap-continuum}, Certificates~5.22 and 5.23,
+  Certificate~\ref{ob:num:bench}, and three checks of
+  Chapter~\ref{sec:strategic}.} The generators
+  were rerun from the distributed copies and reproduce the recorded
+  values: the continuum bound with no undecided cell, the three
+  constants of Certificate~5.22, the two-account lower bound
+  \(0.0073977\) of Certificate~\ref{ob:num:bench} (computed lower
+  endpoint \(0.007399624127\), \(224\)\,s, taking
+  Theorem~\ref{ob:thm:main} as given and using a positive-term series
+  with explicit geometric remainder for \(\operatorname{erf}\)), all 20
+  boxes of Certificate~5.23, and the ratio bound on 16 intervals, the
+  Poisson separation on 1,387 cells and the \(i\le40\) enclosure of
+  Section~\ref{sec:dr6}. The proportional-cost one-shot bracket of
+  Chapter~\ref{sec:strategic} belongs to the distributed generator in
+  \texttt{verification/\allowbreak generators/\allowbreak sec4\_4\_scope\_constants}
+  and is reported from its recorded run.
+\item \emph{Certificate~5.24.} The check at \(H=159\) and \(H=160\)
+  (items 1 and 4) was rerun and agrees with the record in all 11
+  compared fields. The margin that this check takes as input, and items
+  2 and 3 (the Hessian bound over 8,347 boxes and the tangency), rest on
+  recorded runs of the original generator and were not rerun from the
+  distributed copies.
+\item \emph{Certificate~5.25.} The tile reproduction driver in the
+  directory
+  \texttt{verification/\allowbreak generators/\allowbreak cert5\_25}
+  recomputes tiles. In all, 35 distinct tiles have been regenerated
+  from the distributed copy and agree with the record field by field,
+  apart from the elapsed time: 11 in an earlier sample and 24 in a
+  later sample, 12 below tile 438 and 12 above it. The other 765 tiles
+  have not been regenerated. The record was produced in two batches
+  with different quadrature exponents of the generator. Tiles 0 to 437
+  are reproduced with \texttt{te\_comp}\({}=3\) and
+  \texttt{te\_hess}\({}=4\), tiles 438 to 799 with
+  \texttt{te\_comp}\({}=6\) and \texttt{te\_hess}\({}=8\), and the
+  distributed driver now defaults automatically to these per-batch
+  exponents (recording \texttt{te\_hess} per tile; rerunning tiles 217,
+  575 and 750 under this default matches every non-timing field of the
+  record). With
+  \texttt{te\_hess}\({}=4\) in the later batch, 22 of the 24 later
+  sampled tiles are identical to the record and two (tiles 575 and
+  750) differ from it in the last printed digits of one field, the
+  smallest Hessian determinant; both pass the test at either value,
+  and at the printed precision the values 5, 6 and 8 cannot be told
+  apart on these two tiles. The settings of the later batch are
+  therefore inferred from the sampled matches and from the defaults of
+  the original program: part of the record comes from parallel runs of
+  which only the output is preserved. The eight tiles of the earlier
+  sample that lie in the later batch were compared at
+  \texttt{te\_hess}\({}=8\) on the fields of the Hessian step only. A
+  full regeneration with these settings is estimated at about 38.9
+  processor hours, by interpolation of the sampled per-tile times on
+  one machine, with an uncertainty of perhaps 15 per cent; the elapsed
+  times stored in the record sum to 63.0 hours.
+\end{itemize}
+The reproduction programs reuse the numerical routines of
+the original generators under new drivers. They are a second run of the
+same method and are not an independent implementation. The programs
+certify numerical enclosures. The analytic steps from an enclosure to
+the object of a definition are implemented in the programs and are not
+proved by them, and no party independent of the author has rerun them.
+
+For Certificate~5.24 the upper endpoint at \(H=159\) is
+\(1.03010751307057\times10^{-9}\). For Certificate~5.23 the 20 boxes
+cover
+\([1.5,2.5]\times10^{-13}\). At the central amplitude the reported
+outward bound is
+\[
+ \begin{aligned}\mathrm{UB}(2\times10^{-13})
+ &\le 0.0109828038513762880167850
+ \\ &< 0.0109828038513763 .\end{aligned}
+\]
+The distributed localization verifier evaluates the numerical bound. Its
+output and
+the Lean inequalities for supplied constants have distinct premises.
+Neither extends the localization estimate to arbitrary amplitudes.

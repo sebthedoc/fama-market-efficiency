@@ -1,0 +1,316 @@
+name: Verify Repository
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_slow_certs:
+        description: "Run tractable interval certificates (~6 to 10 min; excludes 800-tile Cert 5.25)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Fast Python verification: claims registry, G3 exact-rational check, G5 band, DR6.
+  # Expected runtime: ~15 to 45 s including Python setup and mpmath install.
+  verify-fast:
+    name: Fast Python Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: verification/requirements.txt
+
+      - name: Install Python verification dependencies
+        run: python3 -m pip install -r verification/requirements.txt
+
+      - name: Validate claims registry and negative controls (~0.1 s)
+        run: python3 -B verification/validate_claims_registry.py
+
+      - name: Validate v36.0 claims register against source and Lean tree (~1 s)
+        run: python3 -B verification/validate_claims_v360.py
+
+      - name: Check G3 800-tile exact-rational partition and mutations (~0.1 s)
+        run: python3 -B lean/check_g3_800_lean.py
+
+      - name: Run G5 localization band check without overwriting record (~0.1 s)
+        run: python3 -B verification/verify_g5_loc_band_repaired.py --no-write
+
+      - name: Run DR6 interval check (~1.2 s)
+        run: python3 -B verification/generators/ch3_dr6/verify_dr6_iv.py
+
+  # Static HTML relative-link checker for docs/ and basic local-path leak scan.
+  # Expected runtime: ~5 to 15 s.
+  verify-docs:
+    name: Docs Links & Hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify docs/ HTML relative links and basic structure
+        run: |
+          python3 -B - <<'EOF'
+          import pathlib
+          import re
+          import sys
+          from html.parser import HTMLParser
+
+          docs = pathlib.Path("docs")
+          htmls = sorted(docs.glob("*.html"))
+          if not htmls:
+              print("ERROR: no HTML files found in docs/")
+              sys.exit(1)
+
+          class TagCheck(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.has_title = False
+                  self.has_body = False
+              def handle_starttag(self, tag, attrs):
+                  if tag == "title":
+                      self.has_title = True
+                  if tag == "body":
+                      self.has_body = True
+
+          broken = []
+          missing_structure = []
+          for p in htmls:
+              txt = p.read_text(encoding="utf-8", errors="strict")
+              parser = TagCheck()
+              parser.feed(txt)
+              if not (parser.has_title and parser.has_body):
+                  missing_structure.append(p.name)
+              for m in re.finditer(r'(?:href|src)="([^"]+)"', txt):
+                  u = m.group(1)
+                  if u.startswith(("http://", "https://", "mailto:", "#", "data:", "javascript:")):
+                      continue
+                  target = u.split("#", 1)[0].split("?", 1)[0]
+                  if not target:
+                      continue
+                  if not (p.parent / target).exists():
+                      broken.append((p.name, u))
+
+          print(f"Checked {len(htmls)} HTML files in docs/.")
+          if missing_structure:
+              print("ERROR: missing <title> or <body>:", missing_structure)
+              sys.exit(1)
+          if broken:
+              print("ERROR: broken relative links:")
+              for page, link in broken:
+                  print(f"  {page}: {link}")
+              sys.exit(1)
+          print("OK: all relative links resolve and HTML structure looks valid.")
+          EOF
+
+      - name: Check for accidental local home-directory path leaks
+        run: |
+          python3 -B - <<'EOF'
+          import pathlib
+          import sys
+
+          needles = ["/" + "Users" + "/", "/" + "home" + "/" + "sebastian"]
+          roots = [pathlib.Path("docs"), pathlib.Path("README.md"), pathlib.Path("CITATION.cff"), pathlib.Path(".zenodo.json")]
+          for extra in ("llms.txt", "Makefile", "MANIFEST_V360_PUBLIC.json", "claims_v360.json", "LEAN_PROSE_BRIDGE.md", "reviews", "monograph/src"):
+              p = pathlib.Path(extra)
+              if p.exists():
+                  roots.append(p)
+
+          hits = []
+          for r in roots:
+              paths = [r] if r.is_file() else sorted(r.rglob("*"))
+              for p in paths:
+                  if not p.is_file() or p.suffix.lower() in {".pdf", ".png", ".jpg", ".jpeg", ".gif", ".zip"}:
+                      continue
+                  txt = p.read_text(encoding="utf-8", errors="ignore")
+                  for i, line in enumerate(txt.splitlines(), 1):
+                      if any(n in line for n in needles):
+                          hits.append((str(p), i))
+
+          if hits:
+              print("ERROR: local path leak(s) detected:")
+              for path, line in hits[:20]:
+                  print(f"  {path}:{line}")
+              sys.exit(1)
+          print("OK: zero local path leaks found in scanned public files.")
+          EOF
+
+  # Comment-aware static audit across all 125 Lean 4 files.
+  # Expected runtime: ~5 to 15 s.
+  lean-scan:
+    name: Lean Sorry & Axiom Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Scan Lean 4 sources for sorry, admit, axiom, native_decide
+        run: |
+          python3 -B - <<'EOF'
+          import pathlib
+          import re
+          import sys
+
+          def strip_lean_comments(src: str) -> str:
+              out = []
+              i = 0
+              n = len(src)
+              depth = 0
+              in_line = False
+              while i < n:
+                  ch = src[i]
+                  nxt = src[i + 1] if i + 1 < n else ""
+                  if in_line:
+                      if ch == "\n":
+                          in_line = False
+                          out.append("\n")
+                      i += 1
+                      continue
+                  if depth > 0:
+                      if ch == "/" and nxt == "-":
+                          depth += 1
+                          i += 2
+                      elif ch == "-" and nxt == "/":
+                          depth -= 1
+                          i += 2
+                      else:
+                          if ch == "\n":
+                              out.append("\n")
+                          i += 1
+                      continue
+                  if ch == "/" and nxt == "-":
+                      depth = 1
+                      i += 2
+                  elif ch == "-" and nxt == "-":
+                      in_line = True
+                      i += 2
+                  else:
+                      out.append(ch)
+                      i += 1
+              return "".join(out)
+
+          lean_root = pathlib.Path("lean")
+          core = sorted((lean_root / "modules").glob("*.lean"))
+          standalone = sorted((lean_root / "cited" / "standalone").glob("*.lean"))
+          multifile = sorted((lean_root / "cited" / "multifile").rglob("*.lean"))
+          all_files = core + standalone + multifile
+
+          print(f"Lean files found: {len(all_files)} (core={len(core)}, standalone={len(standalone)}, multifile={len(multifile)})")
+          if len(all_files) != 125:
+              print(f"WARNING: expected 125 Lean files (update this check if modules were intentionally added or removed).")
+
+          pat = re.compile(r"\b(sorry|admit|axiom|native_decide)\b")
+          hits = []
+          for f in all_files:
+              cleaned = strip_lean_comments(f.read_text(encoding="utf-8", errors="strict"))
+              for lineno, line in enumerate(cleaned.splitlines(), 1):
+                  if pat.search(line):
+                      hits.append((str(f), lineno, line.strip()))
+
+          if hits:
+              print("ERROR: forbidden Lean token(s) found outside comments:")
+              for path, lineno, line in hits[:30]:
+                  print(f"  {path}:{lineno}: {line}")
+              sys.exit(1)
+          print("OK: zero sorry/admit/axiom/native_decide hits outside comments.")
+          EOF
+
+  # Full Lean 4 lake build with Mathlib cache.
+  # Honest runtime note: ~5 to 15 min cold on ubuntu-latest (Mathlib olean cache download
+  # plus compiling 125 project modules); ~2 to 5 min when .lake cache hits.
+  lean-build:
+    name: Lean 4 Lake Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: lean-scan
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache elan and Lean build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            lean/.lake/build
+          key: lean-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.lean') }}-${{ hashFiles('lean/modules/**/*.lean', 'lean/cited/**/*.lean') }}
+          restore-keys: |
+            lean-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.lean') }}-
+
+      - name: Install elan and Lean toolchain
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch prebuilt Mathlib cache and build all 3 libraries
+        working-directory: lean
+        run: |
+          elan show
+          lake exe cache get
+          lake build
+
+  # Optional slow interval-certificate job (manual dispatch only).
+  # Honest runtime note: ~6 to 10 min total:
+  #   - ob_bond/cert_ob_0073977.py: ~224 s recorded
+  #   - ch3_poisson_separation/verify_poisson_separation.py: ~124 s recorded
+  #   - ch3_ratio_bound/verify_ratio_bound.py: fast
+  # Certificate 5.25 full 800-tile regeneration is NOT run in CI (only 35/800
+  # tiles have been regenerated; single tiles took ~185 to 344 s each).
+  verify-certs-slow:
+    name: Slow Interval Certificates
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: github.event_name == 'workflow_dispatch' && inputs.run_slow_certs == true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: verification/requirements.txt
+
+      - name: Install Python verification dependencies
+        run: python3 -m pip install -r verification/requirements.txt
+
+      - name: Certificate F.56 single-bond lower bound (~4 min)
+        run: python3 -B verification/generators/ob_bond/cert_ob_0073977.py
+
+      - name: Chapter 3 ratio bound
+        run: python3 -B verification/generators/ch3_ratio_bound/verify_ratio_bound.py
+
+      - name: Chapter 3 Poisson separation (~2 min)
+        run: python3 -B verification/generators/ch3_poisson_separation/verify_poisson_separation.py

@@ -1,0 +1,651 @@
+% ===== module tk: sharp finite-to-infinite horizon transfer for the single bond =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\providecommand{\fD}{}\renewcommand{\fD}{\mathfrak D}
+\providecommand{\Rsb}{}\renewcommand{\Rsb}{R^{\mathrm{sb}}}
+\providecommand{\cG}{}\renewcommand{\cG}{\mathcal G}
+\section{A transfer constant of order one for the single bond}\label{tk:sec}
+
+Theorem~\ref{ml:thm:block} gives
+$\Rsb_\infty\le\Rsb_h+\mathsf K/h$ with a constant $\mathsf K$ between
+$1.4\times10^4$ and $3.3\times10^4$ at the benchmark, which is too
+large to carry any finite-horizon information to the limit
+(Remark~\ref{ml:rem:read}). The question of this section is how small
+the constant can be made. Two estimates in the gluing proof are
+replaced by exact identities: the cost of copying a control to a fresh
+start is a cross moment of the control with the mispricing at the block
+start, and the sum of these cross moments over all block starts is a
+single time integral (Lemma~\ref{tk:lem:copy}). The worst case of that
+integral over all admissible strategies is a linear quadratic problem
+with two states, solved by a $2\times2$ matrix inequality of Riccati
+type (Lemma~\ref{tk:lem:lq}). The result is
+Theorem~\ref{tk:thm:main}: for every block length $h$,
+$\Rsb_\infty\le\Rsb_h+\mathsf K_{\mathrm{tr}}/h$ with an explicit
+$\mathsf K_{\mathrm{tr}}$ that evaluates to about $1.1$ at the
+benchmark (Numerical result~\ref{tk:num:K}). Theorem~\ref{tk:thm:storage}
+is a second block inequality that passes to the limit with no error
+term, for bonds whose best response is bounded uniformly in the initial
+mispricing.
+
+Three things stay open. The transfer is one sided: no inequality
+$\Rsb_\infty\ge\Rsb_h-\mathsf K'/h$ is proved for $C>0$. The theorem
+turns a lower bound for $\fD_h$ into a lower bound for $\fD_\infty$.
+The only lower bounds for $\fD_h$ available at a finite $h$ are the
+analytic ones of Section~\ref{sa:sec:bonds}, which pass to the limit
+directly, so no new number for $\fD_\infty$ follows
+(Remark~\ref{tk:rem:scope}). The benchmark values of the
+constant are evaluations in ordinary floating point and not interval
+certificates.
+
+The notation is that of Section~\ref{ml:sec:set}, with
+Assumption~5.4 and Convention~\ref{sa:conv:rand} in force, $C\ge0$
+fixed, and $c_1$, $K_{\TV}$ (with $\underline u=v_0$), $K_v$, $P_-$ and
+$\mathsf r$ as in Section~\ref{mod:ml}. In terms of the order rate the
+mispricing equation \eqref{ml:eq:d} reads
+\begin{equation}\label{tk:eq:d}
+ dd_t=-(a\,d_t+l\,x_t)\,dt+dB_t,\qquad\langle B\rangle_t=s^2t .
+\end{equation}
+Put $P^+=P_-+q$. The identity \eqref{ml:eq:zeroid} is proved by
+It\^o's formula on $[0,H]$, and the same computation on a segment
+$[t_0,t_1]$ with an arbitrary square-integrable $d_{t_0}$ gives
+\begin{equation}\label{tk:eq:zero}
+ \Pi_{[t_0,t_1]}(x)\le(s^2P^+-kT)(t_1-t_0)
+ +P^+\,\E\bigl(d_{t_0}^2-d_{t_1}^2\bigr).
+\end{equation}
+In this section $\lambda$ and $\lambda'$ are positive multipliers and
+$\theta$ is a mixing weight; none is a price-impact coefficient or a
+test threshold.
+
+\subsection{The copying cost as a cross moment}\label{tk:sec:copy}
+
+Fix a block length $h\le H$ and an offset $\vartheta\in[0,h)$, and let
+$t_k=\vartheta+kh$ for all $k\ge0$ with $t_k<H$. Unlike in the proof of
+Theorem~\ref{ml:thm:block}, the last block is kept even when
+$t_k+h>H$. For an admissible $x$ let $\tilde x$ equal $x$ on $[0,H]$
+and $0$ on $(H,H+h]$, with the market continued on $(H,H+h]$ by
+independent Brownian increments; $d$ and $Q$ denote the continued
+processes as well. Let $\varphi$ be a $[0,C]$-valued measurable
+function of $(Q_{[0,h]},S,r)$ and $Q^{(k)}_s=Q_{t_k+s}-Q_{t_k}$. The
+long bond $F^\vartheta$ is $0$ if $S<\vartheta$, and for
+$S\in[t_k,t_k+h)$ it is $H$ times the conditional expectation of
+$\varphi(Q^{(k)},S-t_k,d_S+\tau\zeta)$ given the audit record, the
+increments of $Q$ after $H$ being those of $\sigma$ times an
+independent Brownian motion. For a block inside $[0,H]$ nothing is
+integrated out. As in the proof of Theorem~\ref{ml:thm:block},
+$F=h^{-1}\int_0^hF^\vartheta\,d\vartheta$ is a measurable function of
+the record with $0\le F\le HC$. With
+\[
+ m_k(\tilde x)=\int_0^h\E\varphi\bigl(Q^{(k)},s,d_{t_k+s}+\tau\zeta\bigr)ds
+ \in[0,hC],
+\]
+the tower property gives
+\begin{equation}\label{tk:eq:charge}
+ \sum_{t_k<H}m_k(\tilde x)-hC\le\E_xF^\vartheta\le\sum_{t_k<H}m_k(\tilde x),
+\end{equation}
+because only the part of the last block after $H$ is missing from
+$\E_xF^\vartheta$.
+
+\begin{lemma}[copying and summation]\label{tk:lem:copy}
+Let $x$ be an admissible strategy for horizon $H$, and define
+$\eta_t=\int_0^te^{-a(t-r)}d_r\,dr$ for $t\ge0$ and $\eta_t=0$ for
+$t<0$.
+\begin{enumerate}
+\item Fix a block start $t_k$, put $z=d_{t_k}$ and let $z'$ be a
+ centred square-integrable random variable independent of everything
+ else. Let $\Pi'_h$ be the payoff on $[0,h]$ of the control process
+ $\tilde x_{t_k+\cdot}$ run from the initial mispricing $z'$ with the
+ same noises. Then the order flow is $Q^{(k)}$ in both cases and
+ \begin{equation}\label{tk:eq:copy}
+ \Pi_{[t_k,t_k+h]}(\tilde x)=\Pi'_h
+ +\E\Bigl[d_{t_k}\int_0^h\tilde x_{t_k+r}e^{-ar}\,dr\Bigr].
+ \end{equation}
+\item Averaged over the offset, the cross moments add up to
+ \begin{equation}\label{tk:eq:sum}
+ \frac1h\int_0^h\sum_{t_k<H}\E\Bigl[d_{t_k}\int_0^h
+ \tilde x_{t_k+r}e^{-ar}dr\Bigr]d\vartheta
+ =\frac1h\,\E\int_0^Hx_t\bigl(\eta_t-e^{-ah}\eta_{t-h}\bigr)\,dt .
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By Lemma~\ref{ml:lem:copy}, with the control held fixed as a
+process the two payoffs differ by
+$\E[(z-z')\int_0^h\tilde x_{t_k+r}e^{-ar}dr]$. The control does not
+depend on $z'$, and $z'$ is centred, so the term with $z'$ vanishes.
+(2) As $\vartheta$ runs over $[0,h)$ and $k$ over the indices with
+$t_k<H$, the block start $t_k$ runs over $[0,H)$ exactly once, so
+$h^{-1}\int_0^h\sum_{t_k<H}f(t_k)\,d\vartheta=h^{-1}\int_0^Hf(t)\,dt$
+for integrable $f$. Since $\tilde x=0$ after $H$, the left side of
+\eqref{tk:eq:sum} is
+$h^{-1}\int_0^H\E[d_t\int_0^{\min\{h,H-t\}}x_{t+r}e^{-ar}dr]\,dt$.
+Substituting $u=t+r$ and exchanging the integrals, which is allowed
+because $\E\int_0^H(x^2+d^2)\,dt<\infty$, gives
+$h^{-1}\E\int_0^Hx_u\int_{\max\{0,u-h\}}^ue^{-a(u-t)}d_t\,dt\,du$,
+and the inner integral is $\eta_u-e^{-ah}\eta_{u-h}$.
+\end{proof}
+
+No inequality is used. The copying cost does not involve the fresh
+start $z'$, and the incomplete block at the end of the horizon leaves
+no remainder in \eqref{tk:eq:sum}.
+
+\subsection{Two a priori moments and the worst cross
+moment}\label{tk:sec:lq}
+
+Let $\lambda_{\max}=\mathsf r^2/(2Tl^2)$ and, for
+$0<\lambda'\le\lambda_{\max}$, let $P_{\lambda'}$ be the smaller root of
+$2Tl^2P^2-2\kappa P+J'(v)+\lambda'=0$; the roots are real because
+$\kappa^2-2Tl^2J'(v)=\mathsf r^2$, and $P_{\lambda'}>0$. Define
+\begin{equation}\label{tk:eq:nustar}
+ \nu_*=\min_{0<\lambda'\le\lambda_{\max}}
+ \frac{s^2(P_{\lambda'}+q)-kT-J(v)+C}{\lambda'},\qquad
+ X_*=2b^2\nu_*+4T\bigl(J'(v)(\nu_*-v)+C\bigr).
+\end{equation}
+The minimum exists because the quotient is continuous and tends to
+infinity as $\lambda'\downarrow0$: its numerator tends to
+$\Rsb_\infty(v,0)+C>0$ (Theorem~\ref{ml:thm:zero}).
+
+\begin{lemma}[a priori moments]\label{tk:lem:apriori}
+Let $x$ be admissible for horizon $H$ with $g_H(x)\ge-C$, and
+$\nu=H^{-1}\E\int_0^Hd_t^2\,dt$. Then, with constants $c',c''$ that
+depend only on the parameters,
+\[
+ \nu\le\nu_*+\frac{c'}H,\qquad
+ \frac1H\,\E\int_0^Hx_t^2\,dt\le X_*+\frac{c''}H .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $\lambda'\in(0,\lambda_{\max}]$ and write $P=P_{\lambda'}$. The
+first display in the proof of Lemma~\ref{ml:lem:diss} and It\^o's
+formula for $Pd^2$ along \eqref{ml:eq:d} give
+\begin{multline*}
+ \Pi_H(x)+\lambda'\,\E\int_0^Hd^2dt=H\bigl(s^2(P+q)-kT\bigr)
+ -\frac1{2T}\E\int_0^H(e_t+2TPl\,d_t)^2dt\\
+ +\bigl(2Tl^2P^2-2\kappa P+J'(v)+\lambda'\bigr)\E\int_0^Hd^2dt
+ -(P+q)\,\E\bigl(d_H^2-d_0^2\bigr),
+\end{multline*}
+and the third term vanishes. With $\Pi_H(x^0)\ge HJ(v)-K_v$ and
+$g_H(x)\ge-C$ this yields
+$\lambda'\nu\le s^2(P+q)-kT-J(v)+C+((P+q)v_0+K_v)/H$. Take
+for $\lambda'$ a minimiser in \eqref{tk:eq:nustar}. For the second
+bound, the first display in the proof of Lemma~\ref{ml:lem:diss} and
+$J(v)=J'(v)v+qs^2-kT$ give
+\[
+ g_H(x)\le J'(v)(\nu-v)-\frac1{2TH}\E\int_0^He_t^2\,dt
+ +\frac{qv_0+K_v}H ,
+\]
+so $H^{-1}\E\int_0^He^2\le2T(J'(v)(\nu-v)+C)+O(1/H)$. Now use
+$x^2\le2e^2+2b^2d^2$, the first bound and $J'(v)>0$.
+\end{proof}
+
+Let
+\[
+ \mathsf A=\begin{pmatrix}-a&0\\1&-a\end{pmatrix},\qquad
+ \mathsf u=\begin{pmatrix}-l\\0\end{pmatrix},\qquad
+ \mathsf c_\lambda=\begin{pmatrix}1\\ \lambda\end{pmatrix},\qquad
+ e_1=\begin{pmatrix}1\\0\end{pmatrix}.
+\]
+
+\begin{lemma}[the worst cross moment]\label{tk:lem:lq}
+Let $\lambda>0$ and $\omega\ge0$, and let $N$ be a symmetric positive
+semidefinite $2\times2$ matrix with
+\begin{equation}\label{tk:eq:ric}
+ \lambda\omega\,e_1e_1^\top+N\mathsf A+\mathsf A^\top N
+ +\frac T2\,(\mathsf c_\lambda+2N\mathsf u)
+ (\mathsf c_\lambda+2N\mathsf u)^\top\preceq0 .
+\end{equation}
+Put $\mathsf V=s^2N_{11}-kT-J(v)$. Then for every $H>0$ and every $x$
+admissible for horizon $H$,
+\begin{equation}\label{tk:eq:lq}
+ g_H(x)+\frac\lambda H\,\E\int_0^H\bigl(x_t\eta_t+\omega\,d_t^2\bigr)dt
+ \le\mathsf V+\frac{N_{11}v_0+K_v}H .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The pair $y=(d,\eta)^\top$ satisfies
+$dy=(\mathsf Ay+\mathsf ux)\,dt+e_1\,dB$ by \eqref{tk:eq:d}, with
+$y_0=(d_0,0)^\top$. Write $\mathsf g=\mathsf c_\lambda+2N\mathsf u$ and
+let $\mathsf R$ be the left side of \eqref{tk:eq:ric}. The drift of
+$y^\top Ny$ is $2y^\top N(\mathsf Ay+\mathsf ux)+s^2N_{11}$, and
+completing the square in $x$ gives the pointwise identity
+\[
+ x(d+\lambda\eta)-\frac{x^2}{2T}+\lambda\omega\,d^2
+ +2y^\top N(\mathsf Ay+\mathsf ux)
+ =y^\top\mathsf Ry-\frac1{2T}\bigl(x-T\mathsf g^\top y\bigr)^2
+ \le0 .
+\]
+Since $\E\int_0^H(x^2+|y|^2)\,dt<\infty$, the stochastic integral in
+It\^o's formula for $y^\top Ny$ is a martingale. Taking expectations,
+\[
+ \Pi_H(x)+\lambda\,\E\int_0^H\bigl(x\eta+\omega d^2\bigr)dt
+ \le H(s^2N_{11}-kT)+N_{11}v_0-\E\bigl[y_H^\top Ny_H\bigr],
+\]
+and the last term is nonpositive. Subtract
+$\Pi_H(x^0)\ge HJ(v)-K_v$ (Corollary~5.10) and divide by $H$.
+\end{proof}
+
+Equality in \eqref{tk:eq:ric} is the stationary Riccati equation of the
+problem of maximising the long-run average of
+$x(d+\lambda\eta)-x^2/(2T)+\lambda\omega d^2$, and its stabilising
+solution gives the smallest $\mathsf V$. The lemma is stated with an
+inequality because that is all the proof uses: for a given matrix $N$,
+condition \eqref{tk:eq:ric} and $N\succeq0$ are sign conditions on
+diagonal entries and determinants of $2\times2$ matrices, and no
+equation has to be solved exactly. For $\lambda=0$ and
+$N=P^+e_1e_1^\top$ the left side of \eqref{tk:eq:ric} vanishes, since
+$P^+$ is a root of $2Tl^2P^2-2(a+Tl)P+T/2=0$; then
+$\mathsf V=\Rsb_\infty(v,0)$ (Theorem~\ref{ml:thm:zero}) and
+\eqref{tk:eq:lq} is \eqref{tk:eq:zero} on $[0,H]$.
+
+\begin{lemma}[sign of the value]\label{tk:lem:sign}
+In Lemma~\ref{tk:lem:lq}, $\mathsf V\ge0$.
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{tk:eq:lq} to $x=x^0$, for which $g_H=0$. Under $x^0$ the
+mispricing solves $dd_t=-(a+l\alpha_t)d_t\,dt+dB_t$ with
+$\alpha_t=\sigma^2l/V_t>0$ and $x^0_t=\alpha_td_t$, so
+$\E[d_td_r]\ge0$ for $r\le t$ and $\E[x^0_t\eta_t]\ge0$. Hence
+$0\le\mathsf V+(N_{11}v_0+K_v)/H$ for every $H$.
+\end{proof}
+
+\subsection{The transfer theorem}\label{tk:sec:main}
+
+Define, for $u\ge0$ and $\nu\ge0$,
+\[
+ \mathsf f(u)=\begin{cases}u,&u\le1,\\1+\log u,&u>1,\end{cases}
+ \qquad
+ \mathsf B(\nu)=\frac Ca\,\mathsf f\Bigl(\frac{\sqrt{\nu+v_0}}
+ {\tau\sqrt{2\pi}}\Bigr),\qquad
+ \epsilon_h=\frac{e^{-ah}}a\sqrt{\nu_*X_*}.
+\]
+The function $\mathsf f$ is continuously differentiable, concave,
+nondecreasing and nonnegative, and
+$\int_0^\infty\min\{1,ue^{-ar}\}\,dr=\mathsf f(u)/a$. Hence
+$\mathsf B$ is continuously differentiable, concave, nondecreasing and
+nonnegative on $[0,\infty)$.
+
+\begin{theorem}[finite-to-infinite transfer]\label{tk:thm:main}
+Let Assumption~5.4 hold and $C\ge0$. Let $h>0$, $\lambda>0$,
+$\hat\nu\ge0$ and $\omega=\mathsf B'(\hat\nu)$, and let $N$ and
+$\mathsf V$ be as in Lemma~\ref{tk:lem:lq} for this $\lambda$ and
+$\omega$. Put
+\[
+ \mathsf a_h=c_1+\epsilon_h+\mathsf B(\hat\nu)-\omega\hat\nu,\qquad
+ \mathsf K_{\mathrm{tr}}=\mathsf a_h+\frac{C+\mathsf V-\Rsb_h}{\lambda}.
+\]
+Then
+\begin{equation}\label{tk:eq:main}
+ \Rsb_\infty\le\frac{\lambda h\,(\Rsb_h+\mathsf a_h/h)+C+\mathsf V}
+ {1+\lambda h}
+ =\Rsb_h+\frac{\lambda\,\mathsf K_{\mathrm{tr}}}{1+\lambda h}.
+\end{equation}
+In particular, if $\mathsf K_{\mathrm{tr}}\ge0$ then
+$\Rsb_\infty\le\Rsb_h+\mathsf K_{\mathrm{tr}}/h$, that is,
+$\fD_\infty\ge\fD_h-\mathsf K_{\mathrm{tr}}/h$. The middle term of
+\eqref{tk:eq:main} is nondecreasing in $\Rsb_h$, so the inequality
+remains true when $\Rsb_h$ is replaced by any upper bound for it.
+\end{theorem}
+
+\begin{proof}
+The equality in \eqref{tk:eq:main} is algebra. Fix $\varepsilon>0$ and
+a block bond $F_h=h\varphi$ for horizon $h$ with
+$\Phi_h(F_h)\le\Rsb_h+\varepsilon$, so that \eqref{ml:eq:U} holds, and
+let $F$ be the long bond of Section~\ref{tk:sec:copy}. Let $x$ be
+admissible for horizon $H\ge h$ and
+\[
+ \mathsf L=g_H(x)-\frac{\E_xF-\E_0F}H .
+\]
+Since $0\le F\le HC$, $\mathsf L\le g_H(x)+C$. If $g_H(x)<-C$ then
+$\mathsf L<0$, and the right side of \eqref{tk:eq:main} is nonnegative
+by Lemma~\ref{tk:lem:sign}; so assume $g_H(x)\ge-C$. Terms written $o(1)$ tend to $0$ as $H\to\infty$,
+uniformly in $x$, for fixed $h$ and $\varepsilon$.
+
+\emph{One block against a deviator.} Fix $\vartheta$ and a block start
+$t_k<H$, and draw $z'\sim N(0,v_0)$ independent of everything. As in
+the proof of Theorem~\ref{ml:thm:block}, the process
+$\tilde x_{t_k+\cdot}$ started from $z'$, with the past of the long
+problem as randomisation, is admissible for horizon $h$; this includes
+the last block, on which $\tilde x$ vanishes after $H$. Its mispricing
+is $d_{t_k+r}-e^{-ar}(z-z')$ with $z=d_{t_k}$. By \eqref{ml:eq:U} and
+$\Pi_h(x^0)\le hJ(v)$, its payoff $\Pi'_h$ and charge $m'_k$ satisfy
+$\Pi'_h-m'_k\le h(\Rsb_h+\varepsilon+J(v))-\E_0F_h$. The total
+variation between $N(\Delta,\tau^2)$ and $N(0,\tau^2)$ is at most
+$\min\{1,|\Delta|/(\tau\sqrt{2\pi})\}$, so, conditioning on everything
+except $\zeta$ and integrating over the mark date,
+\[
+ m'_k\le m_k(\tilde x)+\frac Ca\,
+ \E\,\mathsf f\Bigl(\frac{|z'-z|}{\tau\sqrt{2\pi}}\Bigr)
+ \le m_k(\tilde x)+\mathsf B\bigl(\E d_{t_k}^2\bigr),
+\]
+by Jensen's inequality for the concave nondecreasing $\mathsf f$ and
+$\E(z'-z)^2=v_0+\E d_{t_k}^2$. With \eqref{tk:eq:copy},
+\begin{equation}\label{tk:eq:oneblock}
+\begin{aligned}
+ \Pi_{[t_k,t_k+h]}(\tilde x)-m_k(\tilde x)\le{}&
+ h\bigl(\Rsb_h+\varepsilon+J(v)\bigr)-\E_0F_h
+ +\mathsf B\bigl(\E d_{t_k}^2\bigr)\\
+ &+\E\Bigl[d_{t_k}\int_0^h\tilde x_{t_k+r}e^{-ar}dr\Bigr].
+\end{aligned}
+\end{equation}
+
+\emph{The recommended strategy.} Under the long $x^0$, a block inside
+$[0,H]$ is the closed loop started from $N(0,V_{t_k})$ with
+$V_{t_k}\in[v_0,v]$, and its charge is at most $\E_0F_h+c_1$ by
+Lemma~\ref{ml:lem:var}. There are at most $H/h$ such blocks, and the
+last block is charged at most $hC$. Hence
+$\E_0F^\vartheta\le n_\vartheta\E_0F_h+Hc_1/h+hC$, where $n_\vartheta$
+is the number of blocks inside $[0,H]$.
+
+\emph{Assembly.} The payoff splits as
+\[
+ \Pi_H(x)=\Pi_{[0,\vartheta]}(x)
+ +\sum_{t_k<H}\Pi_{[t_k,t_k+h]}(\tilde x)+kT\,(t_{\max}+h-H),
+\]
+where $t_{\max}$ is the last block start, because $\tilde x=0$ earns
+$-kT$ per unit time after $H$. The first term is at most
+$s^2P^+h+P^+v_0$ by \eqref{tk:eq:zero} and the last is at most $kTh$.
+Sum \eqref{tk:eq:oneblock} over $k$ and use \eqref{tk:eq:charge}. The
+number of blocks is at least $n_\vartheta$ and at most $H/h+1$, the
+bracket $\Rsb_h+\varepsilon+J(v)$ is positive and $\E_0F_h\ge0$, so
+the terms $-\E_0F_h$ absorb the term $n_\vartheta\E_0F_h$ in the bound
+for $\E_0F^\vartheta$. Average over $\vartheta$. By
+the counting identity in the proof of Lemma~\ref{tk:lem:copy} and
+Jensen's inequality for the concave $\mathsf B$,
+\[
+ \frac1h\int_0^h\sum_{t_k<H}\mathsf B\bigl(\E d_{t_k}^2\bigr)d\vartheta
+ =\frac1h\int_0^H\mathsf B\bigl(\E d_t^2\bigr)dt
+ \le\frac Hh\,\mathsf B(\nu),
+\]
+and the cross moments are given by \eqref{tk:eq:sum}. Put
+$\Xi_H=H^{-1}\E\int_0^Hx_t\eta_t\,dt$. By the Cauchy--Schwarz
+inequality, Young's inequality
+$\int_0^H\eta^2\le a^{-2}\int_0^Hd^2$ and Lemma~\ref{tk:lem:apriori},
+\[
+ \frac1H\Bigl|\E\int_0^Hx_te^{-ah}\eta_{t-h}\,dt\Bigr|
+ \le\frac{e^{-ah}}a\Bigl(\frac1H\E\int_0^Hx^2\Bigr)^{1/2}\nu^{1/2}
+ \le\epsilon_h+o(1).
+\]
+Subtracting $\Pi_H(x^0)\ge HJ(v)-K_v$ and dividing by $H$,
+\begin{equation}\label{tk:eq:first}
+ \mathsf L\le\Rsb_h+\varepsilon
+ +\frac{c_1+\mathsf B(\nu)+\Xi_H+\epsilon_h}h+o(1).
+\end{equation}
+
+\emph{Mixing.} By concavity,
+$\mathsf B(\nu)\le\mathsf B(\hat\nu)+\omega(\nu-\hat\nu)$. Let
+$\theta=1/(1+\lambda h)$, so that $(1-\theta)/h=\theta\lambda$, and
+combine \eqref{tk:eq:first} with weight $1-\theta$ and
+$\mathsf L\le g_H(x)+C$ with weight $\theta$:
+\[
+ \mathsf L\le(1-\theta)\Bigl(\Rsb_h+\varepsilon+\frac{\mathsf a_h}h\Bigr)
+ +\theta C+\theta\bigl[g_H(x)+\lambda(\Xi_H+\omega\nu)\bigr]+o(1).
+\]
+By Lemma~\ref{tk:lem:lq} the bracket is at most $\mathsf V+o(1)$.
+Taking the supremum over $x$ bounds $\Rsb_H\le\Phi_H(F)$. Let
+$H\to\infty$ and then $\varepsilon\downarrow0$.
+\end{proof}
+
+\begin{corollary}[a constant that does not involve the block
+value]\label{tk:cor:fekete}
+Under the hypotheses of Theorem~\ref{tk:thm:main} put
+$\bar{\mathsf K}_h=\mathsf a_h+(C+\mathsf V)/\lambda$. Then
+$\bar{\mathsf K}_h\ge0$, $h\mapsto\bar{\mathsf K}_h$ is nonincreasing,
+and for every $h_0>0$
+\[
+ \Rsb_\infty=\inf_{h\ge h_0}\Bigl(\Rsb_h+\frac{\bar{\mathsf K}_{h_0}}h\Bigr),
+ \qquad\text{so that}\qquad
+ \fD_h\le\fD_\infty+\frac{\bar{\mathsf K}_{h_0}}h\quad(h\ge h_0).
+\]
+\end{corollary}
+
+\begin{proof}
+$\mathsf V\ge0$ by Lemma~\ref{tk:lem:sign}, and
+$\mathsf B(\hat\nu)-\omega\hat\nu\ge\mathsf B(0)\ge0$ by concavity, so
+$\bar{\mathsf K}_h\ge0$. Only $\epsilon_h$ depends on $h$, and it
+decreases. Since $\Rsb_h\ge0$ (Proposition~5.19(1)),
+$\mathsf K_{\mathrm{tr}}\le\bar{\mathsf K}_h\le\bar{\mathsf K}_{h_0}$
+for $h\ge h_0$, and \eqref{tk:eq:main} gives
+$\Rsb_\infty\le\Rsb_h+\bar{\mathsf K}_{h_0}/h$. The infimum is attained
+in the limit $h\to\infty$ by Theorem~\ref{ml:thm:limit}.
+\end{proof}
+
+\begin{remark}[where the factor $10^4$ was lost]\label{tk:rem:why}
+The proof of Theorem~\ref{ml:thm:block} bounds the copying cost by
+$\E[|z'-z|A_k]$, splits it by Young's inequality into
+$a^{-1}\int_0^he^{-as}x^2ds$ and second moments, bounds $x^2$ by
+$\mathsf m(d^2+e^2)$, and controls these by the dissipation constant
+$\delta\approx0.01$ of Lemma~\ref{ml:lem:diss}. The factor
+$\mathsf m/(a^2\delta)$ accounts for almost all of
+$\mathsf K\approx2\times10^4$. In \eqref{tk:eq:copy} the cost is a
+cross moment with the block start and has no term in $z'$; in
+\eqref{tk:eq:sum} the end blocks leave no remainder; and in
+Lemma~\ref{tk:lem:lq} the worst case of the cross moment is computed
+jointly with the payoff, so that no dissipation constant enters. The
+bond-replacement term $c_0\,\E|z'-z|$ of Lemma~\ref{ml:lem:copy}, which
+is linear in the shift, is replaced by the logarithmic
+$\mathsf B$, which uses that a total variation is at most $1$. The
+ingredients (block gluing, a verification argument for a linear
+quadratic problem, mixing with a trivial bound) are standard; no claim
+of novelty is made for the method.
+\end{remark}
+
+\subsection{A block inequality with no transfer error}
+\label{tk:sec:storage}
+
+Theorem~\ref{tk:thm:main} compares the limit with the block problem
+started from the prior $N(0,v_0)$, and the error $\mathsf
+K_{\mathrm{tr}}/h$ pays for the wrong start. A block problem that
+controls every start needs no such payment. Consider the market on
+$[0,h]$ with a $\sigma$-field $\cG_0$ independent of the Brownian
+motions, a $\cG_0$-measurable square-integrable initial mispricing
+$z$, and a control $x$ that is progressively measurable for the
+filtration generated by $\cG_0$ and the noises, with
+$\E\int_0^hx^2dt<\infty$; $d$ solves \eqref{tk:eq:d} from $d_0=z$. For
+a $[0,C]$-valued measurable $\varphi$ of $(Q_{[0,h]},S,r)$ put
+\begin{align*}
+ \mathsf S_h(\varphi)&=\sup_{\cG_0,z,x}\frac1h\Bigl\{
+ \E\int_0^h\Bigl[x_td_t-\frac{x_t^2}{2T}-kT
+ -\varphi\bigl(Q,t,d_t+\tau\zeta\bigr)\Bigr]dt
+ +P^+\,\E\bigl(d_h^2-z^2\bigr)\Bigr\},\\
+ \mathsf c_h(\varphi)&=\frac1h\int_0^h
+ \E^v_0\,\varphi\bigl(Q,t,d_t+\tau\zeta\bigr)\,dt ,
+\end{align*}
+where $\E^v_0$ refers to the recommended closed loop started from
+$d_0\sim N(0,v)$, for which $x^0=b\,d$. By \eqref{tk:eq:zero},
+$\mathsf S_h(\varphi)\le s^2P^+-kT$.
+
+\begin{theorem}[storage inequality]\label{tk:thm:storage}
+Let Assumption~5.4 hold and $C\ge0$. For every $h>0$ and every
+$[0,C]$-valued measurable $\varphi$,
+\[
+ \Rsb_\infty(v,C)\le\mathsf S_h(\varphi)+\mathsf c_h(\varphi)-J(v).
+\]
+\end{theorem}
+
+\begin{proof}
+Use the long bond of Section~\ref{tk:sec:copy} built from $\varphi$,
+and let $x$ be admissible for horizon $H$. For a block start $t_k<H$
+take $\cG_0=\cG_{t_k}$ and $z=d_{t_k}$. The definition of
+$\mathsf S_h$ gives, without a copy,
+\[
+ \Pi_{[t_k,t_k+h]}(\tilde x)-m_k(\tilde x)\le h\,\mathsf S_h(\varphi)
+ +P^+\,\E\bigl(d_{t_k}^2-d_{t_k+h}^2\bigr).
+\]
+By \eqref{tk:eq:zero},
+$\Pi_{[0,\vartheta]}(x)\le(s^2P^+-kT)\vartheta+P^+(v_0-\E d_\vartheta^2)$.
+In the sum over the initial piece and all blocks the terms
+$\E d_{t_k}^2$ cancel, and what is left is at most
+$P^+v_0+s^2P^+h$. With \eqref{tk:eq:charge} and the payoff
+decomposition in the proof of Theorem~\ref{tk:thm:main},
+\[
+ \Pi_H(x)-\E_xF^\vartheta\le n'_\vartheta h\,\mathsf S_h(\varphi)
+ +P^+v_0+(s^2P^++kT+C)h,
+\]
+where $n'_\vartheta$ is the number of block starts in $[0,H)$. Under
+the long $x^0$, a block inside $[0,H]$ starts from the variance
+$V_{t_k}$ with $v-V_{t_k}=(v-v_0)e^{-2at_k}$. The proof of
+Lemma~\ref{ml:lem:var} uses the bound
+$|V^u_t-V^{u'}_t|\le(v-\underline u)e^{-2at}$ where
+$|u-u'|e^{-2at}$ is available, and with $u=V_{t_k}$, $u'=v$ and
+$\underline u=v_0$ it shows that the charge of the block differs from
+$h\,\mathsf c_h(\varphi)$ by at most $c_1e^{-2at_k}$. These errors are
+summable in $k$, and the last block is charged at most $hC$. Hence
+$\E_0F^\vartheta\le n'_\vartheta h\,\mathsf c_h(\varphi)
++c_1/(1-e^{-2ah})+hC$. Subtract $\Pi_H(x^0)\ge HJ(v)-K_v$, divide by
+$H$, average over $\vartheta$, and use $n'_\vartheta h/H\to1$. The
+bound is uniform in $x$, so it bounds $\Rsb_H\le\Phi_H(F)$ in the limit.
+\end{proof}
+
+For $\varphi=0$ the inequality is an equality: it reads
+$\Rsb_\infty(v,0)\le s^2P^+-kT-J(v)$, which is the value in
+Theorem~\ref{ml:thm:zero}. A finite-horizon computation that bounds
+the best response to an explicit bond, uniformly in the initial
+mispricing and with the terminal weight $P^+d_h^2$, therefore
+transfers to the infinite horizon as it stands. Whether
+$\inf_\varphi[\mathsf S_h(\varphi)+\mathsf c_h(\varphi)]-J(v)$
+converges to $\Rsb_\infty(v,C)$ as $h\to\infty$ is not decided.
+
+\subsection{Benchmark evaluation and scope}\label{tk:sec:num}
+
+\begin{numresult}[the transfer constant at the benchmark]
+\label{tk:num:K}
+At the benchmark of Remark~5.17 with $\tau=0.10$ and $C=0.05$,
+evaluated in floating point at $v\in\{0.18,0.20,0.22\}$ and $h=160$:
+\begin{enumerate}
+\item $\nu_*=1.323$, $1.207$, $1.115$ and $X_*=134.0$, $95.3$, $69.8$,
+ so $\epsilon_{160}<10^{-19}$, and $c_1=0.0122$, $0.0256$, $0.0400$.
+\item For $\lambda=0.285$ and $\hat\nu=0.8$ equation
+ \eqref{tk:eq:ric} has a positive definite solution with equality,
+ with smallest eigenvalue about $0.0105$, and
+ $\mathsf V=0.2844$, $0.2535$, $0.2295$,
+ $\mathsf a_{160}=0.3367$, $0.3501$, $0.3645$. With these values
+ \eqref{tk:eq:main} reads
+ \[
+ \fD_\infty\ge0.9785\,\fD_{160}-\mathsf d,\qquad
+ \mathsf d=0.00640,\ 0.00648,\ 0.00657,
+ \]
+ for every value of $\fD_{160}\ge0$. The right side is positive when
+ $\fD_{160}>0.0068$.
+\item Minimised over $(\lambda,\hat\nu)$, the constant
+ $\mathsf K_{\mathrm{tr}}$ takes the values of
+ Table~\ref{tk:tab:K}. If $\fD_{160}\le0.011$ then
+ $\mathsf K_{\mathrm{tr}}/160\le0.0070$ at all three values of $v$,
+ that is, $\fD_\infty\ge\fD_{160}-0.0070$.
+\end{enumerate}
+\end{numresult}
+
+\begin{table}[ht]
+\centering
+\caption{Transfer constants at the benchmark calibration with
+$\tau=0.10$, $C=0.05$ and $h=160$, evaluated in ordinary floating
+point. The values of $\fD_{160}$ in the second and third rows are
+assumed for illustration; none has been computed.}
+\label{tk:tab:K}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $v=0.18$ & $v=0.20$ & $v=0.22$\\
+\midrule
+gluing constant $\mathsf K$ of Theorem~\ref{ml:thm:block}
+ & $3.3\times10^4$ & $2.1\times10^4$ & $1.4\times10^4$\\
+$\mathsf K_{\mathrm{tr}}$ if $\fD_{160}=0.008$ & $1.074$ & $1.087$ & $1.101$\\
+$\mathsf K_{\mathrm{tr}}$ if $\fD_{160}=0.011$ & $1.085$ & $1.098$ & $1.111$\\
+$\bar{\mathsf K}_{160}$ of Corollary~\ref{tk:cor:fekete}
+ & $1.450$ & $1.377$ & $1.322$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The minimisers are $\lambda\approx0.282$ to $0.287$ and
+$\hat\nu\approx0.77$ to $0.79$ in the second and third rows of
+Table~\ref{tk:tab:K}, and $\lambda\approx0.34$ to $0.36$,
+$\hat\nu\approx1.00$ to $1.17$ in the last row. The fixed choice
+$(\lambda,\hat\nu)=(0.285,0.8)$ of item~(2) is within $10^{-4}$ of the
+minimum in the second and third rows and is not close to optimal for
+the last row, where it gives $1.510$, $1.415$ and $1.345$. Every
+admissible pair gives a valid bound, so the optimisation need not be
+exact. The Riccati equation was solved by Newton's method at 40 digits
+with residual below $10^{-40}$, and independently from the stable
+invariant subspace of the Hamiltonian matrix in double precision; the inputs $T$ and $v_0$ of the calibration are
+themselves rounded, the infimum in \eqref{tk:eq:nustar} is located by
+a numerical search, and no step is enclosed in interval arithmetic.
+The constant is not claimed to be optimal. At $C=0$, where
+$\Rsb_h(v,0)$ is the solution of a scalar Riccati differential equation
+and $\Rsb_\infty(v,0)$ is given by Theorem~\ref{ml:thm:zero}, the true
+difference $h(\Rsb_\infty-\Rsb_h)$ is negative, about $-0.055$ at
+$v=0.20$ for $h$ between $40$ and $160$, while the bound of
+Theorem~\ref{tk:thm:main} at $\lambda=0.25$ exceeds $\Rsb_\infty$ by
+between $0.45/h$ and $0.49/h$.
+
+\begin{remark}[what the transfer delivers and what it does not]
+\label{tk:rem:scope}
+The certificates referred to are those of Section~\ref{sec:timing:cert}.
+\begin{enumerate}
+\item \emph{Status.} The transfer inequality and the storage
+ inequality are proved for all parameters under Assumption~5.4
+ (Theorems~\ref{tk:thm:main} and~\ref{tk:thm:storage},
+ Corollary~\ref{tk:cor:fekete}); the transfer inequality presupposes
+ a matrix $N$ as in Lemma~\ref{tk:lem:lq}. The benchmark values in
+ Numerical result~\ref{tk:num:K} are floating-point evaluations. An
+ interval certificate would need enclosures of $\nu_*$, $X_*$ and
+ $c_1$ and the sign checks that verify \eqref{tk:eq:ric} for a fixed
+ rational $N$; this has not been carried out.
+\item \emph{The transfer is conditional.} The inequality
+ $\fD_\infty\ge\fD_{160}-0.0070$ bounds the limit from below by the
+ deterrence gain of the single-bond problem of Definition~5.18 at
+ horizon $160$, whose definition involves an infimum over all bonds
+ of a supremum over all admissible strategies. No value of $\fD_h$
+ has been computed at any finite $h$, neither as a certificate nor in
+ floating point. The lower bounds for $\fD_h$ that are proved at
+ finite $h$ are those of Section~\ref{sa:sec:bonds}, for instance
+ \eqref{sa:eq:small}; that bound lies below its own limit as
+ $h\to\infty$, which is the analytic lower bound of
+ Theorem~\ref{sa:thm:small}, so transferring it gains nothing. The
+ inequality therefore yields no new lower bound for $\fD_\infty$ at
+ present. The lower bound of Theorem~\ref{ob:thm:main} is a statement
+ about the limit only and gives no bound for $\fD_h$ at a finite $h$.
+\item \emph{Certificate~5.24 is a different object.} The test at
+ $H=160$ in Certificate~5.24 concerns one explicit sanction at
+ $v=0.20$ and deviations in the Hardy class of causal linear
+ strategies. It certifies that the net gain of every such deviation
+ away from the recommended strategy is negative. It is not an
+ enclosure of $\fD_{160}$: it does not range over bonds, and it says
+ nothing about nonlinear deviations (Remark~5.26(3)). Theorem~\ref{tk:thm:main}
+ cannot be applied to it, and the coincidence of the two horizons has
+ no significance.
+\item \emph{Comparison with the certified bracket.} The certified
+ positive lower bounds for the limit at the benchmark are the earlier
+ three-pole bound $0.00484$ of Certificate~5.22 and the two-account
+ bound $0.0073977$ of Certificate~\ref{ob:num:bench} (which encloses
+ the right-hand side of Theorem~\ref{ob:thm:main}, taking that theorem
+ as given); both are obtained in the stationary limit and not by
+ transfer from a finite horizon, with the qualifications of
+ Remark~5.26(1) and Remark~\ref{ob:rem:status}. The upper endpoint is
+ $0.01098$. If
+ a bound $\fD_h\ge D$ over all admissible strategies were certified
+ for an explicit bond at a finite $h$, the transfer with
+ $(\lambda,\hat\nu)=(0.285,0.8)$ would exceed the analytic lower
+ bounds of Table~\ref{ml:tab:bench} for $h>185$ if $D=0.008$, and it
+ would exceed $0.00484$ for $h\ge345$ if $D=0.008$ and for $h\ge177$
+ if $D=0.011$, at all three values of $v$. To exceed the certified
+ two-account value $0.0073977$ it would need $h\ge1825$ if $D=0.008$
+ and $h\ge306$ if $D=0.011$. With the constant of
+ Theorem~\ref{ml:thm:block} the corresponding horizons are above
+ $10^6$.
+\item \emph{Open.} A reverse inequality
+ $\Rsb_\infty\ge\Rsb_h-\mathsf K'/h$ for $C>0$: block deviations
+ cannot simply be concatenated, because a long order-flow record can
+ reveal what a short one does not. A certified lower bound for
+ $\fD_h$, or for the right side of Theorem~\ref{tk:thm:storage}, with
+ an explicit bond at some $h$ of a few hundred. The dependence of the
+ optimal constant on $\tau$: $\mathsf B$ is of order $\log(1/\tau)$
+ as $\tau\downarrow0$, against the order $1/\tau^2$ of $c_0^2$ in
+ Theorem~\ref{ml:thm:block}, and the case $\tau=0$ remains excluded.
+\end{enumerate}
+\end{remark}
+\par\endgroup

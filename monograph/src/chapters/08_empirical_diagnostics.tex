@@ -1,0 +1,354 @@
+% Empirical diagnostics
+% Requires: amsmath, booktabs.
+
+\chapter{Empirical diagnostics}
+\label{ch:empirical}
+
+The theory in this monograph makes statements about how far prices sit from fundamentals and about who bears the cost of closing that distance. None of the three data sets in this chapter can test those statements causally. Nothing in them varies research cost, capacity, or fundamental variance exogenously, and none identifies a structural parameter of the model. What they can do is narrower: show how large pricing errors are in markets where the terminal payoff is observed exactly, and check whether disclosed fund fees pass through to net returns one for one. The chapter reports those measurements as calibration and accounting diagnostics, with their failures stated alongside their successes.
+
+Three settings are covered. Section~\ref{sec:emp-kalshi} and Section~\ref{sec:emp-poly} use binary event contracts on Kalshi and Polymarket, where the payoff $y\in\{0,1\}$ is known at resolution and the pricing error needs no asset-pricing model. Section~\ref{sec:emp-ncsr} uses fee and return disclosures of 205 U.S.\ registered fund trusts filed with the SEC on Form N-CSR. Section~\ref{sec:emp-interpretation} states what the diagnostics do and do not show, and Section~\ref{sec:emp-repro} lists which data and code are absent from the public repository.
+
+\section{Conventions}
+\label{sec:emp-conventions}
+
+For a binary contract $i$ with pre-resolution price $q_i\in[0,1]$ and outcome $y_i\in\{0,1\}$, the squared error is $(y_i-q_i)^2$ and the Brier score of a cohort is its mean. The identity
+\begin{equation}
+(y-q)^2 \;=\; q(1-q) + (y-q)(1-2q)
+\label{eq:emp-brier-identity}
+\end{equation}
+separates the error a calibrated price would carry, $q(1-q)$, from a term with mean zero under calibration. The \citet{murphy1973} decomposition over ten price bins writes the binned Brier score as $\mathrm{REL}-\mathrm{RES}+\mathrm{UNC}$, where reliability $\mathrm{REL}$ measures miscalibration, resolution $\mathrm{RES}$ measures how much prices discriminate between outcomes, and $\mathrm{UNC}=\bar y(1-\bar y)$.
+
+The cost-adjusted error is
+\begin{equation}
+D_M \;=\; \frac{1}{n}\sum_{i=1}^{n}\bigl[(y_i-q_i)^2 - 2c_i\bigr],
+\label{eq:emp-dm}
+\end{equation}
+where $c_i$ is a half-spread proxy for the cost of trading against the price. On Kalshi $c_i=0.010$ (one cent) unless stated otherwise. On Polymarket $c_i=\max(0.0005,\ \tfrac12\,\mathrm{spread}_i)$. $D_M$ is a descriptive margin between realized squared error and a round-trip cost allowance. It is not an estimate of an arbitrage profit, and its sign depends on the cost proxy, as Table~\ref{tab:emp-kalshi-cost} shows.
+
+Contracts on the same event are not independent. All standard errors in the prediction-market sections are Liang--Zeger CR1 cluster-robust by event, with $G/(G-1)$ scaling and $G-1$ degrees of freedom, where $G$ is the number of events. All standard errors in the fund section are CR1 clustered by trust (SEC CIK). The design effect $\mathrm{DEFF}$ is the ratio of the clustered to the independent-sampling variance. Fund returns are average annual total returns in percent, as disclosed, and active return is fund return minus the disclosed benchmark return in percentage points.
+
+\section{Kalshi event contracts}
+\label{sec:emp-kalshi}
+
+\subsection{Sample}
+
+The sample contains settled Kalshi event contracts retrieved from the exchange's public read-only API in December 2026. Multi-leg combination contracts are excluded, as are 14{,}271 contracts with a lifetime under one day. The result is 12{,}841 contracts in 1{,}521 events. A subsample with one contract per event (1{,}521 contracts) removes within-event dependence.
+
+Three features of this definition limit what the sample can show. First, for 12{,}779 of the 12{,}841 contracts (99.5\%) the price $q_i$ is the exchange's reported previous price, not a quote sampled at a fixed time before resolution. The time at which that field was last updated relative to the resolution of the outcome is not recorded, so it may postdate information that settled the contract. This is a look-ahead risk: to the extent it is present, squared errors are biased toward zero. Second, the forecast horizon differs across contracts and is not controlled, so every statistic below averages over an unknown mixture of horizons. Third, the 14{,}271 excluded short-lived contracts outnumber the retained ones, and nothing reported here describes their pricing errors.
+
+\subsection{Calibration}
+
+Table~\ref{tab:emp-kalshi} reports the diagnostics. Across all contracts the Brier score is $0.02892$ against a calibrated-price benchmark $\overline{q(1-q)}=0.04584$: a ratio of $0.631$ and a gap of $-0.01692$. The realized squared error is thus 36.9\% below the level calibrated prices would carry, a shortfall in the direction that the look-ahead risk of the previous-price field would produce, and the data cannot separate the two readings. Reliability error is $0.0027$ against resolution $0.2209$: prices discriminate between outcomes far more than they are miscalibrated. At the one-cent cost proxy $D_M=+0.00892$ with clustered standard error $0.00159$ (one-sided 95\% lower bound $+0.00630$). In the one-per-event subsample the Brier score is $0.05002$ against $\overline{q(1-q)}=0.05321$ (ratio $0.940$, gap $-0.00319$), and $D_M=+0.03002$ (standard error $0.00411$). Dropping any single event leaves the sign of $D_M$ unchanged in both cohorts (0 of 1{,}521 sign changes). No share of squared error held by the largest contracts is reported, because contract-level concentration shares cannot be independently checked without the raw contract rows, which are absent from the public repository.
+
+\begin{table}[t]
+\centering
+\caption{Kalshi calibration diagnostics. $n$ contracts, $G$ events, cost proxy $c=0.010$, CR1 event-clustered standard errors. ``Macro, finance, weather'' also includes 1{,}241 commodities and crypto contracts across 50 events not listed as separate sub-rows.}
+\label{tab:emp-kalshi}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Cohort & $n$ & $G$ & Brier & $\overline{q(1-q)}$ & $D_M$ & SE & DEFF & REL & RES \\
+\midrule
+All contracts          & 12{,}841 & 1{,}521 & 0.02892 & 0.04584 & $+0.00892$ & 0.00159 & 2.61 & 0.0027 & 0.2209 \\
+One per event          & 1{,}521  & 1{,}521 & 0.05002 & 0.05321 & $+0.03002$ & 0.00411 & 1.00 & 0.0051 & 0.2038 \\
+Macro, finance, weather & 6{,}298 & 406     & 0.01066 & 0.03000 & $-0.00934$ & 0.00164 & 4.00 & 0.0013 & 0.2357 \\
+\quad Economics        & 175      & 18      & 0.08170 & 0.05585 & $+0.06170$ & 0.03853 & 6.33 & 0.0230 & 0.1781 \\
+\quad Financials       & 3{,}573  & 119     & 0.01407 & 0.04035 & $-0.00593$ & 0.00175 & 2.21 & 0.0027 & 0.2389 \\
+\quad Climate and weather & 1{,}309 & 219   & 0.00016 & 0.01030 & $-0.01984$ & 0.00005 & 1.01 & 0.0002 & 0.1388 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sensitivity to the cost proxy}
+
+In the macroeconomic, financial, and weather categories the sign of $D_M$ is negative at the one-cent proxy and is set by the proxy, not by the data alone (Table~\ref{tab:emp-kalshi-cost}). Daily temperature contracts settle with squared error $0.00016$, below any positive cost allowance considered, so $D_M<0$ there at every proxy. Financial contracts change sign between $c=0.010$ and $c=0.005$. The Economics category has 175 contracts in 18 events and a standard error of $0.0385$; it supports no conclusion. $D_M$ on Kalshi should accordingly be read as a statement about the chosen cost allowance as much as about prices.
+
+\begin{table}[t]
+\centering
+\caption{Kalshi $D_M$ under three half-spread proxies. One-sided $p$-values for $H_0\colon D_M\ge 0$ in parentheses.}
+\label{tab:emp-kalshi-cost}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Slice & $n$ & $G$ & $c=0.010$ & $c=0.005$ & $c=0.001$ \\
+\midrule
+Macro, finance, weather & 6{,}298 & 406 & $-0.00934$ (0.0000) & $+0.00066$ (0.6549) & $+0.00866$ (1.0000) \\
+Economics               & 175     & 18  & $+0.06170$ (0.9361) & $+0.07170$ (0.9599) & $+0.07970$ (0.9729) \\
+Financials              & 3{,}573 & 119 & $-0.00593$ (0.0005) & $+0.00407$ (0.9890) & $+0.01207$ (1.0000) \\
+Climate and weather     & 1{,}309 & 219 & $-0.01984$ (0.0000) & $-0.00984$ (0.0000) & $-0.00184$ (0.0000) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limits}
+
+The Kalshi panel has no quote snapshots at matched horizons before resolution. It cannot show how error changes as resolution approaches, and the mixture of horizons behind $q_i$ is unknown. The cost proxy is a constant, not an observed spread. The sample is the set of events the public API returned as settled at retrieval time.
+
+\section{Polymarket}
+\label{sec:emp-poly}
+
+\subsection{Horizon calibration}
+
+The universe is 8{,}326 resolved binary markets in 400 events. For each market the price of the YES token is taken from Polymarket's public price-history endpoint at 24 hours and at 168 hours before resolution. No market is excluded on the basis of information observed after resolution. Prices are available for 6{,}953 markets in 398 events at $T-24\mathrm{h}$ and for 4{,}374 markets in 321 events at $T-168\mathrm{h}$.
+
+\begin{table}[t]
+\centering
+\caption{Polymarket calibration at two horizons before resolution. $\bar y$ is the share of markets resolving YES. CR1 event-clustered standard errors.}
+\label{tab:emp-poly}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Cohort & $n$ & $G$ & $\bar y$ & Brier & $\overline{q(1-q)}$ & $D_M$ & SE & REL & RES \\
+\midrule
+$T-24\mathrm{h}$, all markets   & 6{,}953 & 398 & 0.190 & 0.06923 & 0.07146 & $+0.06573$ & 0.00617 & 0.0003 & 0.0842 \\
+$T-24\mathrm{h}$, one per event & 398     & 398 & 0.302 & 0.09555 & 0.08864 & $+0.09307$ & 0.00856 & 0.0021 & 0.1165 \\
+$T-168\mathrm{h}$, all markets  & 4{,}374 & 321 & 0.134 & 0.05082 & 0.04997 & $+0.04856$ & 0.00522 & 0.0007 & 0.0643 \\
+$T-168\mathrm{h}$, one per event & 321    & 321 & 0.268 & 0.11700 & 0.08775 & $+0.11424$ & 0.01233 & 0.0050 & 0.0803 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:emp-poly} reports the cohorts. Reliability error is small at both horizons ($0.0003$ and $0.0007$ across all markets), and the Brier score is within a few percent of $\overline{q(1-q)}$: the squared error is close to what a calibrated price would carry. The design effects are large ($10.91$ at $T-24\mathrm{h}$ and $5.18$ at $T-168\mathrm{h}$), so the event count, not the market count, governs precision.
+
+The two unmatched cohorts differ in composition, and the $T-24\mathrm{h}$ cohort has the higher Brier score ($0.06923$ against $0.05082$) because it contains 2{,}579 markets with no price one week out. The comparison that holds composition fixed uses the 4{,}374 markets in 321 events observed at both horizons. On that matched panel the Brier score falls from $0.05082$ at $T-168\mathrm{h}$ to $0.03525$ at $T-24\mathrm{h}$, a paired difference of $-0.01557$ (clustered standard error $0.00317$, $t=-4.905$, $p=1.49\times10^{-6}$), or 30.6\% of the week-ahead level. At the event level the mean change is $-0.03516$ ($t=-4.765$, $p=2.87\times10^{-6}$), the median change is $-0.00036$, and the error falls in 228 events, rises in 76, and is unchanged in 17. The mean improvement is thus concentrated in a minority of events with large week-ahead errors; for the typical event the change is close to zero.
+
+\subsection{Trading volume and error}
+
+At $T-24\mathrm{h}$ the lowest volume quartile has roughly twice the squared error of the other three (Table~\ref{tab:emp-poly-vol}). Across markets the rank correlation between volume and squared error is $\rho=-0.2669$ and between volume and quoted spread $\rho=-0.1096$. The relation is not monotone across the upper three quartiles, and volume is not randomly assigned: thinly traded markets differ from heavily traded ones in topic, horizon, and outcome base rate. The association is cross-sectional and descriptive.
+
+\begin{table}[t]
+\centering
+\caption{Polymarket error at $T-24\mathrm{h}$ by trading-volume quartile.}
+\label{tab:emp-poly-vol}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Quartile & Median volume (USD) & $n$ & $G$ & Brier & $D_M$ & SE \\
+\midrule
+Q1 (lowest)  & 15{,}601      & 1{,}739 & 113 & 0.11407 & $+0.10592$ & 0.01145 \\
+Q2           & 385{,}642     & 1{,}738 & 196 & 0.04928 & $+0.04755$ & 0.00734 \\
+Q3           & 1{,}602{,}495 & 1{,}738 & 260 & 0.06028 & $+0.05723$ & 0.00652 \\
+Q4 (highest) & 9{,}291{,}861 & 1{,}738 & 379 & 0.05327 & $+0.05218$ & 0.00499 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Order-book spreads, horizon, and tick size}
+\label{sec:emp-poly-depth}
+
+A square-root relation between quoted spread and remaining time to resolution, $\mathrm{spread}\propto\sqrt{T-t}$, is a natural candidate regularity. The order-book data do not support it. Two snapshots of live two-sided order books are used: a reference sample of 75 books in 75 events (from an 80-book pull) with remaining horizons from 9.8 to 1{,}105.8 days, and a horizon-stratified sample of 292 books in 207 events (the two-sided books from a separate 310-book pull, 18 one-sided or empty books excluded) with horizons from 0.09 to 1{,}105.8 days.
+
+On the reference sample a univariate regression of log spread on log remaining horizon has slope $+0.4997$ (standard error $0.0735$, $R^2=0.386$), which by itself looks like the square-root law. The same regression with log tick size as the dependent variable has slope $+0.4041$ (standard error $0.0543$, $R^2=0.405$). Polymarket switches a market's tick (reported on each order-book response) from $0.01$ to $0.001$ once its price enters the tails below $0.04$ or above $0.96$ (often retaining $0.001$ if the price moves back inward), and the short-horizon books in this sample are concentrated in those tails. Once $\log\bigl(p(1-p)\bigr)$ and log tick size enter the regression, the horizon slope is $+0.1362$ (standard error $0.0701$, $p=0.056$ against zero, $p=1.79\times10^{-6}$ against $0.5$) and $R^2$ rises to $0.715$. The univariate slope is mostly an artifact of the discrete tick rule.
+
+The stratified sample, in which tick size is unrelated to horizon (slope $-0.0439$, $p=0.085$), gives the same answer directly (Table~\ref{tab:emp-poly-depth}). The horizon elasticity of the spread is $+0.068$ and that of the price impact of a \$1{,}000 order is $+0.107$; a value of $0.5$ is rejected in every specification. What the spread does scale with is the square root of the binary outcome variance: its elasticity with respect to $p(1-p)$ is $+0.515$ (standard error $0.040$), not distinguishable from $0.5$ ($p=0.71$). For \$1{,}000 price impact the corresponding elasticity is $+0.375$ without category fixed effects and $+0.533$ with them.
+
+\begin{table}[t]
+\centering
+\caption{Polymarket order-book regressions (log--log, CR1 event-clustered standard errors in parentheses). $\hat\lambda_{1000}$ is the average slippage per dollar of a \$1{,}000 order walked through both sides of the book.}
+\label{tab:emp-poly-depth}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Sample & Dependent variable & $n$ & $G$ & $\hat\beta_{\log(T-t)}$ & $\hat\beta_{\log p(1-p)}$ & $R^2$ \\
+\midrule
+Reference  & Spread                       & 75  & 75  & $+0.4997$ (0.0735) & n/a                & 0.386 \\
+Reference  & Tick size                    & 75  & 75  & $+0.4041$ (0.0543) & n/a                & 0.405 \\
+Reference  & Spread, with tick control    & 75  & 75  & $+0.1362$ (0.0701) & $+0.4924$ (0.1008) & 0.715 \\
+Stratified & Spread                       & 292 & 207 & $+0.0682$ (0.0238) & $+0.5149$ (0.0401) & 0.290 \\
+Stratified & $\hat\lambda_{1000}$         & 236 & 155 & $+0.1072$ (0.0359) & $+0.3749$ (0.0724) & 0.156 \\
+Stratified & $\hat\lambda_{1000}$, category effects & 236 & 155 & $+0.0512$ (0.0394) & $+0.5329$ (0.0715) & 0.307 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Execution cost differs more across market categories than across horizons. The round-trip cost of a \$1{,}000 order, in probability points, is $0.0179$ in sports, $0.0232$ in macro and finance, $0.0329$ in politics and elections, $0.0339$ in popular culture, $0.0380$ in crypto, and $0.0693$ in science and technology (8 events only).
+
+\subsection{Limits}
+
+The order-book data are single cross-sectional snapshots, not panels that follow a contract toward resolution, so the horizon elasticities compare different contracts. Of the 292 stratified books, 56 cannot fill \$1{,}000 on at least one side and drop out of the price-impact regressions; these are mostly contracts priced near zero. The calibration panel covers resolved markets in a fixed set of 400 events and two horizons only.
+
+\section{SEC EDGAR N-CSR fee accounting across 205 trusts}
+\label{sec:emp-ncsr}
+
+\subsection{Sample}
+
+Form N-CSR shareholder reports tag, for each share class, the average annual total return over one, five, and ten years, the same returns for a regulatory broad-based index, optionally the returns of an additional index closer to the fund's style, and the expense ratio of the latest fiscal year. The sample parses 217 filings and obtains matched data for 205 trusts: 11{,}688 share-class by horizon rows with a broad-index return, of which 8{,}731 rows in 155 trusts also carry an additional index. Filing dates run from 29 August 2024 to 7 December 2026 and fiscal year-ends from 30 June 2024 to 30 September 2026. By mandate, 7{,}307 rows (132 trusts) are equity funds and 2{,}351 rows (67 trusts) are bond funds; 1{,}977 rows are unclassified and 53 are balanced. Restricting to the standard one-, five-, and ten-year horizons and deduplicating repeated `(trust, class, period-end)` records (every retained row carries an expense ratio in $[0,5\%]$) yields 9{,}190 broad-index rows across the three horizons, including the 5{,}914 equity and 1{,}849 bond rows ($n_{\mathrm{full}}$, retaining unlinked rows paired by filing order) in Tables~\ref{tab:emp-active} and~\ref{tab:emp-fe}; Table~\ref{tab:emp-fe} then estimates within-fund slopes on uniquely linked multi-class funds ($n_{\mathrm{link}}$ and $n_{\mathrm{ns}}$). The sample has no CRSP link, no monthly returns, and no funds that were liquidated or merged before the filing date.
+
+\subsection{Active returns and the choice of benchmark}
+
+Table~\ref{tab:emp-active} reports mean active returns. Against the broad index, equity funds trail by $4.87$, $4.53$, and $3.07$ percentage points per year at one, five, and ten years, and bond funds lead by $0.92$, $1.95$, and $1.45$. Against the additional style index, equity funds trail by $2.75$, $1.71$, and $0.62$, and bond funds trail by $1.19$, $0.89$, and $0.53$.
+These style-index means use all rows, including the 2{,}038 style rows
+(23.34\%) that are not uniquely linked to an index and are paired by
+filing order (Section~\ref{sec:emp-linkage}); they have not been
+recomputed on the 6{,}693 uniquely linked rows. On a separate sample of
+110 filings with strict matching, none of the six style-index means
+differs significantly from zero (Table~\ref{ha:tab:strict} in
+Appendix~\ref{app:supplement}). The negative style-index means are
+therefore not established as robust to the linkage rule.
+
+\begin{table}[t]
+\centering
+\caption{Mean net active return (percentage points per year) against the broad index and against the additional style index. $n$ rows, $G$ trusts, CR1 trust-clustered $t$-statistics. Gross adds back the latest-year expense ratio.}
+\label{tab:emp-active}
+\small
+\begin{tabular}{lllrrrrrr}
+\toprule
+Mandate & Benchmark & Horizon & $n$ & $G$ & Net active & $t$ & Share beating & Gross active \\
+\midrule
+Equity & Broad & 1Y  & 2{,}122 & 132 & $-4.8694$ & $-6.90$  & 0.246 & $-3.9028$ \\
+Equity & Broad & 5Y  & 2{,}026 & 131 & $-4.5344$ & $-11.94$ & 0.119 & $-3.5678$ \\
+Equity & Broad & 10Y & 1{,}766 & 128 & $-3.0702$ & $-15.08$ & 0.149 & $-2.0779$ \\
+Equity & Style & 1Y  & 1{,}578 & 101 & $-2.7528$ & $-3.82$  & 0.305 & $-1.7633$ \\
+Equity & Style & 5Y  & 1{,}494 & 100 & $-1.7083$ & $-5.05$  & 0.278 & $-0.7175$ \\
+Equity & Style & 10Y & 1{,}301 & 97  & $-0.6226$ & $-3.20$  & 0.333 & $+0.3832$ \\
+Bond   & Broad & 1Y  & 670     & 67  & $+0.9211$ & $+2.22$  & 0.557 & $+1.6547$ \\
+Bond   & Broad & 5Y  & 632     & 64  & $+1.9509$ & $+7.32$  & 0.698 & $+2.6872$ \\
+Bond   & Broad & 10Y & 547     & 62  & $+1.4473$ & $+5.65$  & 0.678 & $+2.2060$ \\
+Bond   & Style & 1Y  & 497     & 53  & $-1.1874$ & $-3.42$  & 0.423 & $-0.4425$ \\
+Bond   & Style & 5Y  & 458     & 50  & $-0.8878$ & $-4.46$  & 0.341 & $-0.1373$ \\
+Bond   & Style & 10Y & 394     & 49  & $-0.5307$ & $-3.19$  & 0.350 & $+0.2371$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sign of the bond result is a property of the benchmark, not of the funds. On the identical bond share classes that report both indices, moving from the broad to the style index lowers mean active return by $1.97$, $3.15$, and $2.08$ percentage points at the three horizons ($t=-3.72$, $-9.30$, $-6.74$). The broad index for most bond funds is an aggregate investment-grade index, which is a poor match for credit, high-yield, or short-duration mandates. The positive broad-index figure is therefore a benchmark mismatch and carries no evidence of skill. The same effect runs the other way for equity funds, where the style index raises mean active return by $2.18$, $3.28$, and $2.71$ points.
+
+Adding the latest-year expense ratio back to net returns gives implied gross active returns against the style index of $+0.38$ (equity, $t=1.94$, $p=0.055$) and $+0.24$ (bond, $t=1.40$, $p=0.169$) at ten years: not distinguishable from zero. This matches the pattern in \citet{famafrench2010} qualitatively. It is not a replication, because the expense ratio is the latest year's only, the returns are not risk-adjusted, and the sample excludes dead funds.
+
+A pooled regression of net style-matched active return on the expense ratio across funds gives slopes of $-2.94$, $-1.74$, and $-1.08$ for equity funds at one, five, and ten years (trust-clustered standard errors $0.66$, $0.72$, $0.33$), and $-1.32$, $-0.15$, and $+0.13$ for bond funds (standard errors $0.90$, $0.28$, $0.41$), with $R^2$ below $0.05$ throughout. These pooled slopes mix the fee itself with whatever differs between cheap and expensive portfolios and are imprecise; they are reported for completeness. The one-, five-, and ten-year returns are nested windows ending on the same date, so the high cross-horizon correlations of active return in the data (rank correlations between $0.50$ and $0.87$) describe overlap and say nothing about persistence out of sample.
+
+\subsection{Linking each share class to its benchmark}
+\label{sec:emp-linkage}
+
+Every regression in this section depends on pairing a share-class return with the correct index return inside a filing that often reports several funds and several indices. A row counts as linked when the filing's own structure (the presentation and label linkbases, or the inline XBRL table that contains the fact) identifies exactly one index for that share class without any heuristic and without using document order to break ties. Table~\ref{tab:emp-linkage} gives the coverage.
+
+\begin{table}[t]
+\centering
+\caption{Benchmark linkage coverage in the 205-trust panel.}
+\label{tab:emp-linkage}
+\footnotesize
+\begin{tabular}{lrrl}
+\toprule
+Quantity & Count & Share & Note \\
+\midrule
+Linkbases retrieved and hash-verified & 205 / 205 & 100.0\% & 183 embedded schema, 22 standalone \\
+Trusts parsed from inline XBRL tables & 139 / 139 & 100.0\% & \\
+Broad-index alias members mapped & 1{,}141 / 1{,}141 & 100.0\% & \\
+Broad rows uniquely linked & 10{,}557 / 11{,}688 & 90.32\% & target 95\%; 1{,}131 unlinked \\
+Style rows uniquely linked & 6{,}693 / 8{,}731 & 76.66\% & target 90\%; 2{,}038 unlinked \\
+Ceiling under a single-index rule, broad & 10{,}689 / 11{,}688 & 91.45\% & \\
+Ceiling under a single-index rule, style & 7{,}647 / 8{,}731 & 87.58\% & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Neither coverage target is met. Of the 1{,}131 unlinked broad rows, 999 sit in tables that report two to five broad indices for one fund and 132 have no broad-index fact in the table. Of the 2{,}038 unlinked style rows, 1{,}084 sit in tables with several additional indices, 850 have no additional-index fact in the table, 59 lack an HTML table, and 45 show a linkbase mismatch. Because some of these rows have no single correct index at all, the highest coverage attainable under a one-index-per-class rule is 91.45\% (broad) and 87.58\% (style), both below the targets. Among the 155 trusts with a style index, 81 are fully linked, 64 partly, and 10 not at all.
+
+\subsection{Within-fund fee slopes}
+\label{sec:emp-fe}
+
+Share classes of one fund hold the same portfolio and differ in fees. With a fixed effect for each fund (trust and fund name), the regression
+\begin{equation}
+\text{active}_{ij} \;=\; \alpha_j + \beta\,\text{fee}_{ij} + \varepsilon_{ij}
+\label{eq:emp-fe}
+\end{equation}
+for class $i$ of fund $j$ compares classes of the same portfolio against the same index. If the disclosed expense ratio is the only difference between classes, then $\beta=-1$ to first order. This is an accounting identity about fee subtraction within a portfolio, and it is exact only when the fee is subtracted from the return. Fees accrue on net assets, so over a period with gross return $r$ and a constant fee $f$ the net return is $(1+r)(1-f)-1$ up to terms of second order in $f$, and the within-portfolio slope is $-(1+r)$ to the same order: where gross returns are positive, fee accounting by itself implies a slope steeper than $-1$ by about the gross return. The test of $\beta=-1$ below is a test of the first-order version. The identity is silent on whether managers have skill, on whether fees are set competitively, and on any structural quantity in the theory. Benchmark error common to all classes of a fund is absorbed by $\alpha_j$, so a slope near $-1$ does not validate the benchmark assignment either. The slope is associational.
+
+Table~\ref{tab:emp-fe} reports $\hat\beta$ on the uniquely linked rows, estimated by exact within-fund demeaning on funds with at least two classes. At five and ten years the estimates lie between $-1.08$ and $-0.98$ with trust-clustered standard errors between $0.009$ and $0.019$, and within $R^2$ between $0.67$ and $0.93$. The identity does not hold exactly everywhere. All four one-year slopes are steeper than $-1$ ($-1.28$ to $-1.45$) and reject $\beta=-1$. So do four of the eight longer-horizon cells: broad equity at five years ($-1.059$, $p=3.1\times10^{-5}$), style equity at five years ($-1.080$, $p=1.2\times10^{-6}$), style bond at five years ($-1.024$, $p=0.0099$), and style equity at ten years ($-1.039$, $p=0.042$). The expense ratio is the latest fiscal year's and is applied to all three horizons, which is exact only for one year; the one-year window is also a single fiscal year with wide dispersion of active returns. Compounding of the kind described above moves the slope by about the gross return of the window and has not been separated from these two sources, so the reason for the one-year excess is not established and the rejections at five and ten years are not evidence against one-for-one fee accounting.
+
+\begin{table}[t]
+\centering
+\caption{Within-fund fixed-effects fee slope $\hat\beta$ on uniquely linked rows. $n_{\mathrm{full}}$ all rows, $n_{\mathrm{link}}$ uniquely linked rows, $n_{\mathrm{ns}}$ linked rows in funds with at least two classes, $G$ trusts among them. CR1 trust-clustered standard errors. $p_{-1}$ tests $\beta=-1$.}
+\label{tab:emp-fe}
+\small
+\begin{tabular}{lllrrrrrrrr}
+\toprule
+Bench. & Mandate & Hor. & $n_{\mathrm{full}}$ & $n_{\mathrm{link}}$ & $n_{\mathrm{ns}}$ & $G$ & $\hat\beta$ & SE & $p_{-1}$ & Within $R^2$ \\
+\midrule
+Broad & Bond   & 1Y  & 670     & 599     & 526     & 54  & $-1.2892$ & 0.0782 & 0.0005 & 0.211 \\
+Broad & Bond   & 5Y  & 632     & 561     & 492     & 52  & $-1.0092$ & 0.0113 & 0.4163 & 0.803 \\
+Broad & Bond   & 10Y & 547     & 484     & 419     & 50  & $-0.9803$ & 0.0164 & 0.2334 & 0.919 \\
+Broad & Equity & 1Y  & 2{,}122 & 1{,}886 & 1{,}756 & 109 & $-1.3533$ & 0.0823 & $<0.0001$ & 0.108 \\
+Broad & Equity & 5Y  & 2{,}026 & 1{,}792 & 1{,}679 & 108 & $-1.0588$ & 0.0135 & $<0.0001$ & 0.669 \\
+Broad & Equity & 10Y & 1{,}766 & 1{,}554 & 1{,}455 & 105 & $-1.0279$ & 0.0182 & 0.1293 & 0.846 \\
+Style & Bond   & 1Y  & 497     & 384     & 337     & 39  & $-1.2838$ & 0.0886 & 0.0027 & 0.230 \\
+Style & Bond   & 5Y  & 458     & 357     & 309     & 38  & $-1.0242$ & 0.0089 & 0.0099 & 0.816 \\
+Style & Bond   & 10Y & 394     & 313     & 269     & 38  & $-0.9881$ & 0.0170 & 0.4900 & 0.931 \\
+Style & Equity & 1Y  & 1{,}578 & 1{,}101 & 1{,}038 & 77  & $-1.4533$ & 0.0997 & $<0.0001$ & 0.124 \\
+Style & Equity & 5Y  & 1{,}494 & 1{,}057 & 1{,}000 & 77  & $-1.0798$ & 0.0151 & $<0.0001$ & 0.677 \\
+Style & Equity & 10Y & 1{,}301 & 927     & 876     & 75  & $-1.0395$ & 0.0190 & 0.0415 & 0.855 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pooling all 205 trusts gives linked slopes of $-1.4830$, $-1.0749$, and $-1.0090$ against the broad index at one, five, and ten years, and $-1.5695$, $-1.0837$, and $-1.0127$ against the style index.
+
+The estimates depend on restricting to linked rows. On all rows, with unlinked rows paired by their position in the filing, the broad bond slope is $-0.890$ (standard error $0.090$) at five years and $-0.834$ (standard error $0.110$) at ten years, with a within $R^2$ of $0.293$ at ten years against $0.919$ on linked rows. The precision of the linked estimates is conditional on linkage being correct and on the unlinked rows being ignorable, and the next subsection asks what follows when the second condition is dropped.
+
+\subsection{Worst-case bounds for the unlinked rows}
+\label{sec:emp-manski}
+
+Between 10\% and 29\% of the rows in funds with at least two classes are unlinked, depending on the cell. Manski-type worst-case bounds \citep{manski1990} make no assumption about them. The linked rows are held at their observed active returns, each unlinked row is allowed to take any value in a stated support, and the smallest and largest attainable values of $\hat\beta$ in~\eqref{eq:emp-fe} are computed exactly by linear programming. Three supports are used: the full observed range of active returns in the cell, its 5th to 95th percentile range, and its 10th to 90th percentile range. The pre-specified check is whether the 5th to 95th percentile interval lies strictly below zero in each of eight cells (two benchmarks, two mandates, five and ten years), together with the two linkage coverage targets of Section~\ref{sec:emp-linkage}.
+
+\begin{table}[t]
+\centering
+\caption{Worst-case bounds on the within-fund fee slope when unlinked rows range freely over the stated support. Share excl.\ is the fraction of multi-class rows that are unlinked. The final column records whether the $[P_5,P_{95}]$ interval lies strictly below zero.}
+\label{tab:emp-manski}
+\small
+\begin{tabular}{lllrrccc}
+\toprule
+Bench. & Mandate & Hor. & $\hat\beta$ linked & Share excl. & Full range & $[P_5,P_{95}]$ & $<0$ \\
+\midrule
+Broad & Bond   & 5Y  & $-1.0092$ & 0.121 & $[-2.8577,\ +1.2250]$  & $[-1.7504,\ +0.0626]$ & No \\
+Broad & Bond   & 10Y & $-0.9803$ & 0.123 & $[-1.9302,\ +0.2518]$  & $[-1.6311,\ -0.0595]$ & Yes \\
+Broad & Equity & 5Y  & $-1.0588$ & 0.120 & $[-6.6553,\ +4.7896]$  & $[-2.8489,\ +0.8492]$ & No \\
+Broad & Equity & 10Y & $-1.0279$ & 0.124 & $[-3.8292,\ +1.9550]$  & $[-2.2047,\ +0.3305]$ & No \\
+Style & Bond   & 5Y  & $-1.0242$ & 0.218 & $[-4.8237,\ +3.2034]$  & $[-2.4798,\ +0.8595]$ & No \\
+Style & Bond   & 10Y & $-0.9881$ & 0.195 & $[-3.4070,\ +1.7787]$  & $[-1.8963,\ +0.2680]$ & No \\
+Style & Equity & 5Y  & $-1.0798$ & 0.283 & $[-10.6017,\ +8.9911]$ & $[-5.5885,\ +3.9790]$ & No \\
+Style & Equity & 10Y & $-1.0395$ & 0.276 & $[-8.5805,\ +7.0025]$  & $[-3.7531,\ +2.2017]$ & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The check fails. One of the eight $[P_5,P_{95}]$ intervals lies strictly below zero: broad-index bond funds at ten years, $[-1.6311,\ -0.0595]$. The other seven contain zero, and with the full-range support all eight do, including the ten-year bond cell ($[-1.9302,\ +0.2518]$). The one-year cells, which are outside the eight, are wider still: $[-2.5626,\ +0.3715]$ for broad bond and $[-10.0723,\ +7.8817]$ for style equity. With the narrower 10th to 90th percentile support, four bond cells are negative (broad at five and ten years, $[-1.6163,\ -0.0837]$ and $[-1.4690,\ -0.2520]$; broad at one year; style at ten years) and no equity cell is.
+
+The conclusion is that, without an assumption about the unlinked rows, the data do not sign the within-fund fee slope in seven of eight cells, and in no cell do they pin it near $-1$. The tight estimates of Table~\ref{tab:emp-fe} are informative only under the assumption that unlinked rows resemble linked ones. An intermediate assumption shows how much it buys: if each unlinked row's implied gross return may differ from its fund's linked classes by at most $0.25$ percentage points, the ten-year broad bond slope is bounded in $[-1.0545,\ -0.9104]$ and the five-year one in $[-1.0789,\ -0.9374]$. That restriction is plausible for classes of one portfolio, but it is an assumption, and it presumes the linked classes of the same fund are correctly benchmarked.
+
+\subsection{Limits}
+
+The fund panel is a cross-section of the latest filings. It has no time series of expense ratios, so five- and ten-year results assume the latest fee applied throughout. It has no dead funds, so levels of active return are subject to survivorship. Its horizons are nested, so it cannot measure persistence. Linkage coverage is below both targets and cannot reach them under a one-index rule. The pooled sample contains 1{,}977 broad rows with an unclassified mandate that enter the all-trust figures only.
+
+\section{What the diagnostics show}
+\label{sec:emp-interpretation}
+
+Read together, the measurements support four descriptive statements and no causal one.
+
+First, on both prediction venues binned reliability error is small: at most $0.0051$ in every cohort with more than 300 events. On Polymarket, across all markets, squared error is within 3.2\% of the level $q(1-q)$ that a calibrated price implies at both horizons (ratios $0.969$ and $1.017$). On Kalshi it is not: the ratio of the Brier score to $\overline{q(1-q)}$ is $0.631$ across all contracts and $0.940$ with one contract per event, and the look-ahead risk of the previous-price field, the uncontrolled horizons, and the 14{,}271 excluded short-lived contracts all qualify that comparison. This is a statement about average calibration in the sampled contracts. It is not evidence that any individual price equals a mean belief, and it does not bound profits net of realistic costs, since $D_M$ changes sign with the cost proxy on Kalshi.
+
+Second, on a fixed set of Polymarket contracts mean squared error is 30.6\% lower one day before resolution than one week before. The fall is statistically clear on the matched panel and is driven by a minority of events. It is what the arrival of information over the final week would produce. The panel does not identify the cause, and it cannot separate information arrival from changes in who trades.
+
+Third, the appearance of a square-root horizon law in order-book spreads is produced by Polymarket's tick rule. Spreads and price impact scale with the outcome standard deviation $\sqrt{p(1-p)}$, with a horizon elasticity near $0.05$ to $0.11$. These are cross-sectional regularities of quoted liquidity. No specification here tests a model of how liquidity is supplied.
+
+Fourth, within a fund, disclosed fees come out of net returns close to one for one at five and ten years on the rows where the benchmark is unambiguous, and the result does not survive worst-case treatment of the remaining rows in seven of eight cells. Positive active returns of bond funds against the regulatory broad index disappear against style indices. Neither finding is a test of the theory's equilibrium predictions about fees or skill: the first is fee accounting within a portfolio, the second a property of benchmark choice.
+
+Evidence that would bear on the theory causally is absent: laboratory or field markets in which fundamental variance, research cost, or capacity is varied by design; longitudinal order-book panels following the same contract to resolution; matched-horizon quotes on Kalshi; and a survivorship-free fund panel with time-varying fees and non-overlapping return windows.
+
+\section{Reproducibility and data availability}
+\label{sec:emp-repro}
+
+All three data sets derive from public sources: the Kalshi public API, Polymarket's public market, price-history, and order-book endpoints, and SEC EDGAR. No proprietary or licensed data are used.
+
+One empirical artifact is in the public repository: \texttt{verification/w99\_ncsr\_205\_merged.json}. It holds the linkage summary of Table~\ref{tab:emp-linkage}, the regression and bound results behind Tables~\ref{tab:emp-fe} and~\ref{tab:emp-manski} for every benchmark, mandate, and horizon, the summary gate-status record, the lists of rows that remain unlinked, and SHA-256 digests of the four upstream result files it was built from.
+
+The following are absent from the public repository.
+\begin{itemize}
+\item Fund data: the retrieved N-CSR inline XBRL instance documents and their schema, presentation, and label linkbases; the retrieval manifest; the row-level panel of 11{,}688 share-class by horizon observations; and the four upstream result files whose digests the artifact records.
+\item Fund pipelines: the XBRL and inline-table parsers, the benchmark linkage code, the fixed-effects regression code, and the linear programs that compute the worst-case bounds. The numbers in Table~\ref{tab:emp-active} and in the pooled fee regressions come from this pipeline's output, which is also absent.
+\item Kalshi: the 139 hashed API responses, their manifest, and the filtering and analysis scripts behind Tables~\ref{tab:emp-kalshi} and~\ref{tab:emp-kalshi-cost}.
+\item Polymarket: the market metadata for the 8{,}326 markets, the price-history responses, the 80 reference and 310 stratified order-book snapshots with their manifests, and the scripts behind Tables~\ref{tab:emp-poly} to~\ref{tab:emp-poly-depth}.
+\end{itemize}
+
+It follows that a reader of the public repository can inspect the aggregate fund results in the artifact but cannot regenerate them, and can neither inspect nor regenerate the prediction-market results. The fund filings can be retrieved again from EDGAR by trust identifier and filing period, although later amendments may alter them. The exchange data are snapshots of live services taken in December 2026: order books cannot be retrieved again as they were, and the availability of historical prices depends on the venues' endpoints. Until the raw snapshots and pipelines are deposited, every number in Sections~\ref{sec:emp-kalshi} to~\ref{sec:emp-ncsr} other than those in the artifact should be treated as reported by the authors and not independently reproducible.

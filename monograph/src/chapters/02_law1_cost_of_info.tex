@@ -1,0 +1,344 @@
+\chapter{Law I. The cost of information}\label{sec:law}
+
+A trader can pay for a forecast out of the improvement it makes to a
+portfolio. The size of that improvement depends on how much risk the
+trader can bear. The purchase decision also specifies the interval over
+which the improvement must cover the fee.
+
+\section{The value of a report}
+
+\paragraph{Definition (forecast increments).}
+Let \(m\) be a square-integrable vector of excess drifts
+in units of identity return covariance. Write \(\mathcal F=\mathcal
+F_t^{\mathrm{pub}}\) for public information, including observed prices,
+and \(\mathcal G^u\supseteq\mathcal F\) for the information available to
+unit \(u\) with its report. All expectations use the true law. Set
+\[
+ m^0=\mathbb E[m\mid\mathcal F],\qquad
+ \delta=m-m^0,\qquad
+ \delta^u=\mathbb E[\delta\mid\mathcal G^u],\qquad
+ V=\mathbb E[|\delta|^2\mid\mathcal F].
+\]
+A report is complete for the decision if \(\delta^u=\delta\) on
+participation. Let \(b_u\) be the purchase indicator and
+\(w_u=b_u\tau_u\), where risk tolerance \(\tau_u>0\) and \(b_u\) are
+\(\mathcal G^u\)-measurable. Write \(T^I=\sum_u w_u\). Payments \(p^u\)
+and gains \(g^u\) include the indicator. Assume
+\(\mathbb E[w_u|\delta|^2]<\infty\), \(\mathbb E|p^u|<\infty\),
+\(\mathbb E|g^u|<\infty\), \(\mathbb E|R|<\infty\) and
+\(\mathbb E|C|<\infty\) for each unit, and (when the set of units is
+infinite) absolute integrability of the sums and integrals below.
+
+\paragraph{Assumption (instrumental value and financing).}
+Assume that the monetary gain satisfies
+\(g^u\le w_u|\delta^u|^2/2\). Buyers value the report under the true
+law and finance production through receipts \(R\) satisfying
+\(\sum_u p^u\ge R\ge C\ge0\). The value bound restricts preferences,
+trading opportunities and the outside option. In particular a separate
+hedging benefit can invalidate it. Section~\ref{lp:sec} derives the
+bound from preferences and information structures, states the classes
+in which it is a theorem, and gives the exact excess where it fails:
+Law~I is a conditional bound, exact in the quadratic class. Outside it
+the constant \(\tfrac12\) can fail: by a factor of \(2.20\) in an
+example with exponential utility, and for logarithmic utility by a
+factor of up to \(2\) against public risk and without bound against
+informed risk.
+
+\paragraph{Lemma (quadratic value and projection).}
+For a price taker with no hedging demand, objective
+\(q(\theta,z)=\theta\cdot z-|\theta|^2/(2\tau_u)\) and feasible
+outside portfolio \(\tau_um^0\), the value bound binds at the informed
+optimum. For every report,
+\[
+ \mathbb E[w_u|\delta|^2\mid\mathcal F]
+ =\mathbb E[w_u|\delta^u|^2+w_u|\delta-\delta^u|^2\mid\mathcal F].
+\]
+\paragraph{Proof.}
+Completing the square gives
+\(q(\theta,z)=\tau_u|z|^2/2-|\theta-\tau_uz|^2/(2\tau_u)\).
+Set \(z=m^0+\delta^u\) and evaluate the loss at the outside portfolio.
+For the second identity condition the cross term on \(\mathcal G^u\).
+Its coefficient \(w_u\delta^u\) is measurable there and the residual
+has conditional mean zero.
+
+
+\section{Participation and public prices}
+
+\paragraph{Theorem M (Law I).}
+Assume instrumental value and financing. For a separable purchase at
+each date, refusal leaves all future rights intact. Suppose participation
+implies \(p^u\le g^u\) in the buyer's information, with both flows
+measurable there. Then almost surely at each such date
+\begin{equation}\label{eq:lawone-public}
+ 2C\le\sum_u w_u|\delta^u|^2,\qquad
+ 2\mathbb E[C\mid\mathcal F]\le
+ \mathbb E[T^I|\delta|^2\mid\mathcal F].
+\end{equation}
+The conditional conclusion also holds for realized fees satisfying
+\(\mathbb E[p^u\mid\mathcal G^u]\le g^u\) with measurable gains.
+If instead a buyer purchases access over \([0,H]\) with irreversible
+exit, assume additive undiscounted values and individual rationality
+\(\mathbb E\int_0^H p_t^u\,dt\le\mathbb E\int_0^H g_t^u\,dt\).
+Then
+\begin{equation}\label{eq:lawone-bundle}
+ 2\mathbb E\int_0^H C_t\,dt
+ \le\mathbb E\int_0^H T_t^I|\delta_t|^2\,dt .
+\end{equation}
+The same statement holds for a sum over trading dates.
+
+\paragraph{Proof.}
+The first inequality sums the payment and value bounds. The conditional slack in \eqref{eq:lawone-public} decomposes as follows.
+\[
+\begin{aligned}
+ &\mathbb E[T^I|\delta|^2-2C\mid\mathcal F]\\
+ &=\mathbb E\bigg[\sum_u\big\{
+ w_u|\delta-\delta^u|^2+(w_u|\delta^u|^2-2g^u)
+ +2(g^u-p^u)\big\}\\
+ &\hspace{35mm} +2\Big(\sum_u p^u-R\Big)+2(R-C)
+ \,\bigg|\,\mathcal F\bigg].
+\end{aligned}
+\]
+The lemma gives the identity. Each term has nonnegative conditional
+expectation by the hypotheses and the tower property. Thus equality
+requires and suffices for complete active reports, exact instrumental
+value, binding participation in the stated information,
+\(\sum_u p^u=R\) and \(R=C\), almost surely. For bundled access take
+expectations and integrate the identity before applying participation.
+
+
+\paragraph{Remark (the cost of exit).}
+On successive unit intervals take independent symmetric private signs
+with magnitudes \(1,2\), public mean zero, unit tolerance and complete
+reports. Quadratic gains are \(1/2,2\), with fee, receipts and cost all
+one per unit time. Remaining surplus is \(1-(1-t)/2\) for \(0\le t\le1\)
+and \(2-t\) for \(1\le t\le2\). A buyer who loses subsequent access on
+exit stays throughout. On the first interval the proposed datewise
+comparison would be \(1\ge2\). Over the contract it is \(5\ge4\).
+
+\paragraph{Corollary (public acquisition).}
+For public \(T^I\), the right side of \eqref{eq:lawone-public}'s
+conditional comparison is \(T^I V\). If \(C\) is also public this gives
+\(T^I V\ge2C\). In particular when \(m=p-\mu\) with public price \(p\),
+\(\delta=\mathbb E[\mu\mid\mathcal F]-\mu\) regardless of whether the
+price map is invertible.
+\paragraph{Proof.}
+Pull each measurable factor out of its conditional expectation.
+For the price identity subtract \(p-\mathbb E[\mu\mid\mathcal F]\)
+from \(p-\mu\).
+
+For instance, take \(T^I=1\), trivial public information, equiprobable
+increments \(-2,-1,1,2\) and \(C=\delta^2/2\). The conditional bound
+binds at \(V=5/2\), while \(2C=4\) on half the states.
+
+\section{Averages and alternative contracts}
+
+\paragraph{Corollary (capacity averages).}
+Assume datewise participation and \(T^I>0\) almost surely. For public
+\(T^I\), or for complete reports with realized payment bounds, and
+\(T^I\le\bar T\) almost surely,
+\[
+ \mathbb E|\delta|^2\ge 2\mathbb E[C/T^I]\ge 2\mathbb E C/\bar T .
+\]
+The first comparison needs no upper cap. With common relative risk
+aversion \(\gamma\) and \(T^I=W^I/\gamma\) it yields
+\(2\gamma\mathbb E[C/W^I]\) under the same value and division hypotheses.
+For conjugate exponents \(q,q'\), even with private tolerance,
+\[
+ 2\mathbb E C\le\|T^I\|_{q'}\||\delta|^2\|_q,\qquad
+ \mathbb E|m|^2=\mathbb E|m^0|^2+\mathbb E|\delta|^2 .
+\]
+\paragraph{Proof.}
+Divide the conditional comparison by public tolerance or the realized
+comparison by tolerance under completeness. Take expectations.
+Hölder's inequality applies directly to the undivided product, and
+orthogonality to public forecasts gives the last identity.
+
+
+\paragraph{Proposition (ex ante fees).}
+For a fixed contracting pool let \(A_u=1/\tau_u\) and assume
+\(2\mathbb E[A_up^u]\le\mathbb E|\delta^u|^2\) for each unit.
+This is participation in growth units for the quadratic log-growth
+problem. For other preferences it is a separate hypothesis.
+With nonnegative fees and finite
+\(\bar T_{\mathrm{sum}}=\sum_u\|\tau_u\|_\infty\),
+\[
+ 2\mathbb E C\le\bar T_{\mathrm{sum}}\mathbb E|\delta|^2.
+\]
+If \(\mathbb E\tau_u<\infty\) and
+\(\operatorname{Cov}(\tau_u,A_up^u)\le0\) for each unit and every
+unit of the pool contracts, so that \(T^I=\sum_u\tau_u\), the
+coefficient can instead be \(\mathbb E T^I\).
+\paragraph{Proof.}
+For each buyer, bound the expected fee \(\mathbb E[\tau_u A_up^u]\) by
+\(\|\tau_u\|_\infty\mathbb E[A_up^u]\) in the first case and by
+\(\mathbb E[\tau_u]\mathbb E[A_up^u]\) in the second. Apply participation
+and the projection lemma with unit weight, then sum. The first argument
+takes each supremum before summation because each constraint is ex ante.
+
+
+\paragraph{Proposition (sunk purchases and ancillary benefits).}
+For an unbundled lot \(n\) bought by a log-utility investor with
+initial wealth \(T_0\), fee
+\(0\le K_n<T_0\), and additive expected log-growth improvement
+\(\mathbb E\int_0^L|\delta_n|^2dt/2\), participation implies
+\[
+ \mathbb E\int_0^L|\delta_n|^2dt\ge-2\log(1-K_n/T_0)\ge 2K_n/T_0 .
+\]
+For datewise gains bounded by
+\(w_u(|\delta^u|+\eta_u)^2/2+\psi_u\), with nonnegative allowances
+and \(\Psi=\sum_u\psi_u\), one has
+\[
+ \sqrt{\mathbb E[T^I|\delta|^2]}
+ \ge\sqrt{2(\mathbb E[C-\Psi])_+}
+      -\sqrt{\mathbb E\sum_u w_u\eta_u^2}.
+\]
+\paragraph{Proof.}
+The fee lowers the logarithm of initial wealth by \(-\log(1-K_n/T_0)\).
+A bundled fee imposes this comparison only on aggregate improvement.
+For the second claim subtract the ancillary payments, sum, and apply
+the triangle inequality in \(L^2\) over states and units with weights
+\(w_u\). Projection bounds the norm of the reported increments.
+
+
+\section{Pricing risk and the choice of utility}
+
+\paragraph{Proposition (a single execution price).}
+Suppose a strategic trader's realized conditional objective against
+outside option zero is \(q(\theta_i,z_i)\) with tolerance
+\(\tilde\tau_i\), \(z_i=\mathbb E[m\mid\mathcal G_i]\), and a common
+clearing price in the excess payoff \(m\). With measurable tolerances,
+no hedging demand and expected gains covering costs,
+\[
+ 2\mathbb E C\le \mathbb E\sum_i\tilde\tau_i|z_i|^2
+ \le\mathbb E\big[(\textstyle\sum_i\tilde\tau_i)|m|^2\big].
+\]
+\paragraph{Proof.}
+Complete the square at the realized price, irrespective of how the
+order affects it, and condition on each trader's information. The
+outside option zero gives an oracle comparison. Subtracting the public
+portfolio requires that portfolio to be available on the same terms.
+For one-sided fills with volume shares \(a_k\) and prices \(p_k\),
+cash expenditure uses \(\bar p=\sum_k a_kp_k\). For any common forecast
+\(z\), convexity gives \(|z-\bar p|^2\le\sum_k a_k|z-p_k|^2\).
+
+
+\paragraph{Corollary (risk and liquidity).}
+Let \(\Pi>0\) cover a lot's cost, let \(J=\mathbb E\int_0^L m_t^2dt\),
+and suppose, as hypotheses, the risk and liquidity estimates
+\(2\Pi\le\bar T_{\mathrm{sum}}J\) and
+\(\Pi^2\le\sigma_z^2\Sigma_0\mathbb E[L]J\) both hold, with positive
+denominators. Then
+\[
+ J\ge\frac{2\Pi}{\min\{\bar T_{\mathrm{sum}},
+                       2\sigma_z^2\Sigma_0\mathbb E[L]/\Pi\}} .
+\]
+The risk estimate binds when
+\(\Pi\le2\sigma_z^2\Sigma_0\mathbb E[L]/\bar T_{\mathrm{sum}}\).
+The conclusion is the larger of the two assumed lower bounds on \(J\).
+The corollary does not derive either estimate.
+
+\paragraph{Proposition (Gaussian information purchases).}
+In the scalar CARA-normal experiment with tolerance \(T\), let
+\(V_U,V_I>0\) be constant public and informed conditional payoff
+variances, and let the informed mean conditional on public information
+be Gaussian with variance \(V_U-V_I\). For a sure cost \(C\),
+\[
+ \rho_{\mathrm{info}}=V_U/V_I-1\ge e^{2C/T}-1\ge2C/T .
+\]
+\paragraph{Proof.}
+With conditional excess mean \(z\) and variance \(V\), optimal expected
+negative exponential utility at zero wealth is \(-e^{-z^2/(2V)}\).
+Integrating the informed expression over the normal mean multiplies
+the public expression by \(\sqrt{V_I/V_U}\). A sure fee multiplies it
+again by \(e^{C/T}\). Participation requires their product to be at most
+one. Exponential convexity gives the second comparison.
+
+This is the information price in \citet[September 2016 working paper, Proposition~1 and equation~(16)]{garleanupedersen2018}.
+\citet{grossmanstiglitz1980} attain the exponential equality at
+indifference with zero public excess mean. At positive cost the linear
+inequality is strict.
+
+\paragraph{Lemma (jump risk).}
+For exponential utility with tolerance \(\tau\), independent Brownian
+volatility \(\sigma\) and compound Poisson intensity measure \(\Lambda\),
+put
+\[
+ \psi(\phi)=\tfrac12\sigma^2\phi^2+\int(e^{\phi j}-1)\Lambda(dj),
+ \qquad \Lambda_\phi(dj)=e^{\phi j}\Lambda(dj).
+\]
+Assume that \(\Lambda\) is finite, that \(\psi\) is finite and strictly
+convex on an open interval, and that this interval contains optima
+\(\psi'(\phi_i)=-\mu_i\) for public and informed drifts \(i=0,s\).
+With \(D_f(x,y)=f(x)-f(y)-f'(y)(x-y)\), the gain is
+\[
+ \frac g\tau=D_{\psi^*}(-\mu_s,-\mu_0)=D_\psi(\phi_0,\phi_s)
+ =D_{\rm KL}(\Lambda_{\phi_s}\Vert\Lambda_{\phi_0})
+ +\tfrac12\sigma^2(\phi_s-\phi_0)^2 .
+\]
+\paragraph{Proof.}
+For a holding of \(-\tau\phi\), the certainty equivalent per unit of tolerance
+is \(-\mu_s\phi-\psi(\phi)\). Subtract its value at \(\phi_0\) from
+the optimum and use Legendre duality. Expanding the jump integral
+gives the finite-measure divergence
+\(\int(r\log r-r+1)d\Lambda_{\phi_0}\) with
+\(r=e^{(\phi_s-\phi_0)j}\).
+
+
+\paragraph{Proposition (power utility in incomplete markets).}
+On a finite payoff space let \(P_s\ll P_0\) be a posterior and let
+\(Z_i=1+\theta_i\cdot X>0\) denote interior optimal gross wealth under
+\(P_i\) for relative risk aversion \(\gamma>0,\ \gamma\ne1\).
+Set \(\alpha=1/\gamma\), \(dH_i=Z_0^{1-\gamma}dP_i/
+\mathbb E_i Z_0^{1-\gamma}\), and
+\(\mathcal M=\{Q\ll P_0:\mathbb E_Q X=0\}\) over probabilities.
+For Rényi divergence \(D_\alpha(P\Vert Q)=
+(\alpha-1)^{-1}\log\sum_x P(x)^\alpha Q(x)^{1-\alpha}\)
+with the usual support conventions,
+\[
+ \frac{1}{1-\gamma}\log
+ \frac{\mathbb E_s Z_s^{1-\gamma}}{\mathbb E_s Z_0^{1-\gamma}}
+ =\min_{Q\in\mathcal M}D_\alpha(H_s\Vert Z_0Q)
+ \le D_\alpha(H_s\Vert H_0).
+\]
+\paragraph{Proof.}
+Write \(Y=Z_s/Z_0\). Every \(B=Z_0Q\) satisfies \(\mathbb E_B Y=1\).
+The first-order condition \(\mathbb E_s[X Z_s^{-\gamma}]=0\)
+gives a feasible \(B_*\) proportional to \(Y^{-\gamma}H_s\).
+On the posterior support the derivative of
+\(\sum H_s^\alpha B^{1-\alpha}\) at \(B_*\) is proportional to
+\((1-\alpha)Y\) with positive proportionality factor. The tangent
+inequality for convex powers when \(\alpha>1\) and concave powers
+when \(\alpha<1\), using \(\sum_{H_s>0}YB\le1\), gives the minimum
+after division by \(\alpha-1\) in the logarithmic expression.
+Since \(\mathbb E_{H_s}Y^{-\gamma}=\mathbb E_{H_s}Y^{1-\gamma}\),
+substitution yields the stated gain. The public first-order condition
+makes \(H_0\) feasible.
+
+
+\paragraph{Remark (ex ante power utility).}
+With \(Z_0=1\), averaging the conditional power moments gives
+\[
+ \log\mathrm{CE}_{\rm ante}
+ \le\frac{1}{1-\gamma}\log\mathbb E_S
+ \exp\{(1-\gamma)D_\alpha(P_S\Vert P_0)\}
+ = I_\alpha^{\rm Sib}(X;S).
+\]
+Here wealth is in units of initial wealth. The equality follows by
+inserting Bayes' formula in the finite sum defining Sibson information.
+A complete market has a unique martingale probability and attains
+the bound. For \(\gamma>1\), monotonicity in the order bounds the
+right side by Shannon information. For \(0<\gamma<1\), the exponential
+average can give rare large gains substantial weight.
+
+The last two statements are not claimed as new. Convex duality between
+power utility in incomplete markets and divergences over martingale
+measures is developed by \citet{gollruschendorf2001}, and the value of
+initial information for such investors by
+\citet{amendingerbechererschweizer2003}. The horse-race versions go back
+to \citet{kelly1956} and \citet{erkipcover1998}; Sibson information is
+due to \citet{sibson1969} (see also \citet{csiszar1995}), and its
+connection with isoelastic betting is in
+\citet{bleulerlapidothpfister2020}. \citet{cabralesgossnerserrano2013}
+give the related entropy ordering of information for ruin-averse
+investors. They are included to show what replaces the quadratic gain when
+relative risk aversion differs from one.

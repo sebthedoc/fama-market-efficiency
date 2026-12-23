@@ -1,0 +1,839 @@
+% ===== module la: Law IV with capacity on demand (sections of the chapter on variable capacity) =====
+% Bibliography entry used here: haussmannpardoux1986.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\section{Capacity on demand}\label{la:sec:od}
+
+Law IV assumes that trading capacity is rented before the pricing error
+is known. A trader who can rent after seeing the error
+$e_t=\mu_t-p_t$ pays for capacity only when it is used, and the
+question is which parts of the law depend on the commitment. The answer
+has three parts. First, the cost of trading becomes linear in the order
+rate, the optimal order is no longer proportional to the error, and the
+exact best reply to a linear price rule is a barrier policy: no trade
+inside a band $|e|<L^*$ and reflection at its edge
+(Theorem~\ref{la:thm:br}). Second, the discontinuous collapse at a
+maximal sustainable fixed charge does not depend on the capacity
+technology at all. It follows from the innovations identity alone, with
+a jump in the pricing-error variance of at least $V_0(F/\cz)^2$
+(Theorem~\ref{la:thm:univ}). In every class of profiles solved below
+the surplus has an interior maximum in the variance and the fold of
+Law IV persists, with the threshold moved up
+(Theorems~\ref{la:thm:score}, \ref{la:thm:env} and~\ref{la:thm:gauss}).
+Third, the constant $2k$ is a property of commitment. Under exact
+Bayesian pricing and a Brownian fundamental there is an explicit family
+of non-Gaussian stationary profiles whose static floor is $2k/3$, below
+the $4k/\pi$ of the linear rule with contingent capacity
+(Theorem~\ref{la:thm:env}). Whether some positive floor holds for all
+privately adapted strategies with a Gaussian fundamental is not
+decided here, and Proposition~\ref{la:prop:novar} explains why no
+argument based on the posterior variance can decide it.
+
+Throughout, $k>0$, $\vk=\sqrt{2k}$, $\cz=\sz\sqrt\Sigma$,
+$A(V)=\Sigma-2aV$, $c(V)=\sz\sqrt{A(V)}$ and $V_0=\Sigma/(2a)$, as in
+Chapter~\ref{sec:cap}. Whenever $a>0$ the standing regime of that
+chapter is in force: $\Sigma>4ak$, that is $2k<V_0$. For a rent
+constant $0<k'\le k$ write
+\[
+ \Phi_{k'}(V)=c(V)\bigl(1-\sqrt{2k'/V}\bigr),\qquad
+ V_1(k')=(2k'V_0^2)^{1/3},\qquad
+ F_c(k')=\cz\bigl(1-V_1(k')/V_0\bigr)^{3/2},
+\]
+so that $\Phi_k$, $V_1(k)$ and $F_c(k)$ are the envelope, the peak
+variance and the threshold of Chapter~\ref{sec:cap}. In the standing
+regime $2k'\le2k<V_0$, hence $V_1(k')<V_0$ and $F_c(k')$ is well
+defined and positive; the constants used below are $k'=k$, $2k/\pi$
+and $k/3$. Further
+$F_c(2k/\pi)$ is the threshold $F_c^{\rm sc}$ of
+Theorem~\ref{dy:thm:sc}.
+
+\subsection{The cost of capacity on demand}
+
+\begin{definition}[capacity on demand]\label{la:def:od}
+The insider observes $\mu$ and $Q$, hence the pricing error $e$. A
+\emph{capacity on demand} is a nonnegative process $K$ adapted to the
+insider's information, with cost flow $x_t^2/(2K_t)+kK_t$ and the
+convention that $K_t=0$ forces $x_t=0$ at zero cost. Nothing is
+committed at time zero.
+\end{definition}
+
+\begin{lemma}[reduction]\label{la:lem:red}
+For every order rate $x$ and every capacity on demand $K$,
+$x_t^2/(2K_t)+kK_t\ge\vk|x_t|$, with equality if and only if
+$K_t=|x_t|/\vk$. The order flow, the price and the pricing error do not
+depend on $K$. Hence the surplus of a profile with capacity on demand is
+\[
+ \Pi=\bigl\langle xe-\vk|x|\bigr\rangle ,
+\]
+and optimal capacity is zero whenever the insider does not trade.
+\end{lemma}
+
+\begin{proof}
+For $s\ge0$, $\min_{K>0}\{s/(2K)+kK\}=\sqrt{2ks}$, attained only at
+$K=\sqrt{s/(2k)}$ when $s>0$. When $s=0$ the convention of
+Definition~\ref{la:def:od} gives zero cost at $K=0$, against $kK>0$ for
+every $K>0$. Capacity enters neither the order flow nor the filter.
+\end{proof}
+
+This is the cost of Proposition~\ref{ad:prop:reactive} and of the
+comparison with \citet{cetin2025} in Section~\ref{sec-cap-cetin}. Since
+it is linear in $|x|$, it extends to order processes of bounded
+variation, for which $\int\vk\,|dX_t|$ is finite. Such processes are
+not order rates. They appear below only as limits of order rates, and
+every supremum is taken over order rates.
+
+\subsection{The best reply to a linear price rule}\label{la:sec:br}
+
+Take the frozen environment of Definition~\ref{ad:def:state} in the
+Gaussian market: the price rule is $dp=-ap\,dt+\lambda\,dQ$, rivals
+submit $b_je$, and with $\eta=a+\lambda\sum_{j\ne i}b_j$ and
+$D=\Sigma+\lambda^2\sz^2$ the pricing error faced by insider $i$ solves
+\begin{equation}\label{la:eq:state}
+ de_t=-(\eta e_t+\lambda x_t)\,dt+\sqrt D\,dB^\circ_t ,
+\end{equation}
+with a Brownian motion $B^\circ$. Order rates are those of
+Definition~\ref{ad:def:state}. With capacity on demand the payoff is
+\[
+ \mathcal J^{\rm od}(x)=\limsup_{H\to\infty}\frac1H\,
+ \E\int_0^H\bigl(x_te_t-\vk|x_t|\bigr)\,dt .
+\]
+
+\paragraph{The Hamilton--Jacobi--Bellman equation.}
+For a value $\Gamma$ and a potential $w$ the ergodic equation of this
+problem reads
+\[
+ \Gamma=\sup_{x\in\mathbb R}\bigl\{x\,(e-\lambda w'(e))-\vk|x|\bigr\}
+ -\eta e\,w'(e)+\tfrac D2\,w''(e).
+\]
+The supremum is $0$ if $|e-\lambda w'(e)|\le\vk$ and $+\infty$
+otherwise. The equation is therefore the variational inequality
+\begin{equation}\label{la:eq:vi}
+ \max\Bigl\{\tfrac D2w''-\eta e\,w'-\Gamma,\ \
+ |e-\lambda w'|-\vk\Bigr\}=0 .
+\end{equation}
+Its solution is a band $|e|<L$ on which the first term vanishes and
+no order is sent, and an exterior on which $e-\lambda w'=\vk\,
+\mathrm{sign}(e)$. At the edge the two first-order conditions are value
+matching and smooth fit,
+\begin{equation}\label{la:eq:fit}
+ L-\lambda w'(L)=\vk,\qquad \lambda w''(L)=1 .
+\end{equation}
+
+\begin{lemma}[free boundary]\label{la:lem:fb}
+Let $\lambda>0$, $\eta>0$, and put
+$\mathcal E(L)=e^{\eta L^2/D}\int_0^Le^{-\eta s^2/D}\,ds$ and
+$L_1=\tfrac12\bigl(\vk+\sqrt{\vk^2+2D/\eta}\bigr)$. The equation
+\begin{equation}\label{la:eq:root}
+ (L-\vk)\,D=\bigl(D-2\eta L(L-\vk)\bigr)\,\mathcal E(L)
+\end{equation}
+has exactly one root $L^*$ in $(\vk,\infty)$, and $L^*<L_1$. Put
+\begin{equation}\label{la:eq:gamma}
+ \Gamma^{\rm od}=\frac{D-2\eta L^*(L^*-\vk)}{2\lambda}
+ =\frac{D\,(L^*-\vk)}{2\lambda\,\mathcal E(L^*)}
+ =\max_{L>\vk}\frac{D\,(L-\vk)}{2\lambda\,\mathcal E(L)} .
+\end{equation}
+Then $0<\Gamma^{\rm od}<D/(2\lambda)$. Let $w$ be the even function with
+$w(0)=0$ and
+\[
+ w'(e)=\frac{2\Gamma^{\rm od}}{D}\,\mathcal E(e)\quad(0\le e\le L^*),
+ \qquad w'(e)=\frac{e-\vk}{\lambda}\quad(e\ge L^*).
+\]
+Then $w\in C^2(\mathbb R)$, $0\le w(e)\le e^2/(2\lambda)$, and $w$
+solves \eqref{la:eq:vi} and \eqref{la:eq:fit} with
+$\Gamma=\Gamma^{\rm od}$, $L=L^*$.
+\end{lemma}
+
+\begin{proof}
+Let $\psi(L)$ be the left side of \eqref{la:eq:root} minus the right
+side. With $\mathcal E'=1+2\eta L\mathcal E/D$,
+\[
+ \psi'(L)=2\eta(L-\vk)\mathcal E+2\eta L(L-\vk)
+ +\frac{4\eta^2L^2(L-\vk)}{D}\,\mathcal E>0\qquad(L>\vk).
+\]
+Further $\psi(\vk)=-D\mathcal E(\vk)<0$, and at $L_1$, where
+$D=2\eta L_1(L_1-\vk)$, $\psi(L_1)=(L_1-\vk)D>0$. This gives the root
+and $D-2\eta L^*(L^*-\vk)>0$. The second expression in
+\eqref{la:eq:gamma} is \eqref{la:eq:root}. For the third,
+$\frac{d}{dL}\frac{L-\vk}{\mathcal E}=
+\frac{\mathcal E-(L-\vk)\mathcal E'}{\mathcal E^2}=-\psi(L)/(D\mathcal E^2)$,
+which is positive below $L^*$ and negative above.
+
+On $[0,L^*]$ the function $w'$ solves $\tfrac D2w''-\eta ew'=
+\Gamma^{\rm od}$ with $w'(0)=0$. By \eqref{la:eq:gamma},
+$w'(L^*)=(L^*-\vk)/\lambda$, so $w'$ is continuous, and
+$w''(L^*-)=2\Gamma^{\rm od}/D+2\eta L^*(L^*-\vk)/(\lambda D)=1/\lambda
+=w''(L^*+)$. Hence $w\in C^2$ and \eqref{la:eq:fit} holds. On
+$(0,L^*)$, $w'>0$ and $w''>0$, and
+$w'''=(2\eta/D)(w'+ew'')>0$, so $w''\le w''(L^*)=1/\lambda$ on the band
+and $w''=1/\lambda$ outside. Thus $u(e):=e-\lambda w'(e)$ is
+nondecreasing on $[0,L^*]$ from $0$ to $\vk$ and equals $\vk$ beyond,
+which is the second constraint in \eqref{la:eq:vi}. For $e\ge L^*$,
+\[
+ \tfrac D2w''-\eta ew'-\Gamma^{\rm od}
+ =-\frac\eta\lambda\bigl(e(e-\vk)-L^*(L^*-\vk)\bigr)\le0,
+\]
+because $e\mapsto e(e-\vk)$ increases on $[\vk/2,\infty)$. The bounds on
+$w$ follow from $w'(0)=0$ and $0\le w''\le1/\lambda$.
+\end{proof}
+
+\begin{theorem}[best reply with capacity on demand]\label{la:thm:br}
+Let $\lambda>0$ and $\eta>0$ in the Gaussian market.
+\begin{enumerate}
+\item[(a)] For every order rate $x$ and every $H>0$,
+\begin{equation}\label{la:eq:br}
+ \E\int_0^H\bigl(x_te_t-\vk|x_t|\bigr)dt
+ =\Gamma^{\rm od}H+\E w(e_0)-\E w(e_H)-\E\int_0^Hs(e_t,x_t)\,dt ,
+\end{equation}
+where
+$s(e,x)=\frac\eta\lambda\bigl(|e|-L^*\bigr)_+\bigl(|e|+L^*-\vk\bigr)
++|x|\,\bigl(\vk-\mathrm{sign}(x)\,u(e)\bigr)\ge0$.
+Consequently
+$\E\int_0^H(x_te_t-\vk|x_t|)\,dt\le\Gamma^{\rm od}H+\E e_0^2/(2\lambda)$
+and $\mathcal J^{\rm od}(x)\le\Gamma^{\rm od}$.
+\item[(b)] For $M>0$ let $x^M=M\,\mathrm{sign}(e)\,(|e|-L^*)_+$ and
+start \eqref{la:eq:state} from its stationary law. Then
+$\mathcal J^{\rm od}(x^M)\ge\Gamma^{\rm od}-C_1M^{-1}-C_2M^{-3/2}$ with
+$C_1=2\eta L^*D/(\lambda^2Z_0)$,
+$C_2=\sqrt\pi\,\eta D^{3/2}/(2\lambda^{5/2}Z_0)$ and
+$Z_0=\int_{-L^*}^{L^*}e^{-\eta e^2/D}de$. Hence
+$\sup_x\mathcal J^{\rm od}(x)=\Gamma^{\rm od}$.
+\item[(c)] $\Gamma^*<\Gamma^{\rm od}<D/(2\lambda)$, where $\Gamma^*$ is
+the best committed payoff of Theorems~\ref{ad:thm:A}
+and~\ref{ad:thm:B}, whenever $\Gamma^*>0$.
+\end{enumerate}
+The limit of the policies in (b) is reflection of the pricing error at
+$\pm L^*$: the insider is silent inside the band, rents no capacity
+there, and at the edge sends the least order flow that keeps
+$|e|\le L^*$. The payoff of reflection at a barrier $L$ is
+$D(L-\vk)/(2\lambda\mathcal E(L))$, and smooth fit in
+\eqref{la:eq:fit} is the first-order condition of its maximization over
+$L$.
+\end{theorem}
+
+\begin{proof}
+(a) By Lemma~\ref{la:lem:fb}, $w\in C^2$ with bounded second derivative.
+It\^o's formula along \eqref{la:eq:state} gives
+\[
+ w(e_H)-w(e_0)=\int_0^H\Bigl(\tfrac D2w''(e_t)-(\eta e_t+\lambda x_t)w'(e_t)
+ \Bigr)dt+\sqrt D\int_0^Hw'(e_t)\,dB^\circ_t .
+\]
+Since $|w'(e)|\le|e|/\lambda$ and $\E\int_0^He_t^2dt<\infty$
+(Lemma~\ref{ad:lem:moment}), the stochastic integral has mean zero, and
+$\E w(e_H)\le\E e_H^2/(2\lambda)<\infty$. Add
+$x_te_t-\vk|x_t|$ and regroup:
+\[
+ xe-\vk|x|+\tfrac D2w''-(\eta e+\lambda x)w'
+ =\Gamma^{\rm od}-\bigl[\Gamma^{\rm od}-\tfrac D2w''+\eta ew'\bigr]
+ -\bigl[\vk|x|-x\,u(e)\bigr].
+\]
+The first bracket vanishes on the band and equals
+$\frac\eta\lambda(|e|-L^*)(|e|+L^*-\vk)$ outside, by the last display of
+the preceding proof and evenness. The second is nonnegative because
+$|u|\le\vk$. Taking expectations gives \eqref{la:eq:br}, and
+$w\ge0$, $w(e_0)\le e_0^2/(2\lambda)$ give the bounds.
+
+(b) The closed loop $de=-(\eta e+\lambda M\mathrm{sign}(e)(|e|-L^*)_+)dt
++\sqrt D\,dB^\circ$ has Lipschitz drift and the stationary density
+$\rho_M(e)\propto\exp\{-(\eta e^2+\lambda M(|e|-L^*)_+^2)/D\}$. From the
+stationary law, $\E w(e_H)=\E w(e_0)$. Where $x^M\ne0$ one has
+$|e|>L^*$, $\mathrm{sign}(x^M)=\mathrm{sign}(e)$ and $u(e)=\vk\,
+\mathrm{sign}(e)$, so the second part of $s$ vanishes and
+\eqref{la:eq:br} gives
+$\mathcal J^{\rm od}(x^M)=\Gamma^{\rm od}-\frac\eta\lambda
+\int(|e|-L^*)_+(|e|+L^*-\vk)\rho_M(e)\,de$. The normalizing constant of
+$\rho_M$ is at least $Z_0$, and with $y=|e|-L^*$,
+\[
+ \int(|e|-L^*)_+(|e|+L^*-\vk)\rho_M
+ \le\frac2{Z_0}\int_0^\infty y\,(y+2L^*)\,e^{-\lambda My^2/D}dy
+ =\frac2{Z_0}\Bigl(\frac{L^*D}{\lambda M}
+ +\frac{\sqrt\pi}{4}\Bigl(\frac{D}{\lambda M}\Bigr)^{3/2}\Bigr).
+\]
+Multiplying by $\eta/\lambda$ gives the claim.
+
+(c) The upper inequality is \eqref{la:eq:gamma}. For the lower one let
+$(z^*e,T^*)$ be the committed optimum, with stationary Gaussian error of
+variance $U$. The same order rate with capacity on demand earns
+$z^*(U-\vk\sqrt{2U/\pi})>z^*(U-\vk\sqrt U)=\Gamma^*$
+(Proposition~\ref{ad:prop:reactive}), and by (a) it earns at most
+$\Gamma^{\rm od}$.
+\end{proof}
+
+\begin{remark}[the Euler conditions say that the order is never proportional]
+\label{la:rem:euler}
+In \eqref{la:eq:vi} the Hamiltonian is linear in $x$ on each half-line.
+An interior maximizer $x\ne0$ therefore requires the marginal value of
+an order to equal its marginal cost exactly, $e-\lambda w'(e)=\vk\,
+\mathrm{sign}(x)$, and this holds on the exterior of the band only,
+where the state spends no time in the limit. A linear rule $x=ze$ trades
+at every $e$, and on the band it pays $\vk$ for a marginal gain
+$u(e)<\vk$. The loss is the second part of $s$ in \eqref{la:eq:br},
+$z|e|(\vk-|u(e)|)$ per unit time. Commitment is what makes the linear
+rule optimal in Chapter~\ref{sec:cap}: with a constant capacity the cost
+is quadratic in the rate and the first-order condition is linear in
+$e$.
+\end{remark}
+
+\begin{remark}[numbers and limits]\label{la:rem:brnum}
+At $\sz=\Sigma=1$, $a=\tfrac14$, $k=\tfrac1{10}$ and the monopoly
+profile of Law IV ($\lambda=0.7320$, $\eta=a$, $D=1.5358$), the
+committed payoff is $F_c=0.3922$, the Law IV order rate with capacity on
+demand earns $0.4609$, the best linear rate with capacity on demand
+earns $0.4665$, and $L^*=1.4231$, $\Gamma^{\rm od}=0.5747$. As
+$\eta\downarrow0$, $L^*\to\infty$ and $\Gamma^{\rm od}\to D/(2\lambda)$,
+the unattained supremum of the Brownian monopoly
+(Proposition~\ref{ad:prop:eta0}). The linear profile of Law IV is
+therefore not an equilibrium once capacity may be rented on demand, for
+any $N$. An equilibrium would pair the barrier policy with the Bayesian
+price that it induces, which is not linear because the posterior of the
+error is then not Gaussian. That fixed point is not constructed here.
+The next section studies the profile problem, in which the price is the
+exact Bayesian price of the strategy in use.
+\end{remark}
+
+\subsection{Exact Bayesian pricing: what every profile obeys}
+\label{la:sec:univ}
+
+A \emph{profile with capacity on demand} is a profile of
+Chapter~\ref{sec:cap} (nonanticipating order rates, the price
+$p_t=\E[\mu_t\mid\mathcal Q_t]$, the innovations representation) whose
+capacities are capacities on demand. Its surplus is
+$\Pi=\langle xe\rangle-\vk\sum_i\langle|x_i|\rangle$ by
+Lemma~\ref{la:lem:red}, and it is solvent at the aggregate fixed charge
+$F$ if $\Pi\ge F$.
+
+\begin{theorem}[the collapse is independent of the capacity technology]
+\label{la:thm:univ}
+Let $a>0$. Every profile for which the limits $V$, $m=\langle xe\rangle$
+and $\Pi$ exist, with any rule for capacity (committed, scheduled or on
+demand) and any nonnegative cost of trading, satisfies
+\[
+ \Pi\le m\le c(V).
+\]
+If it is solvent at $F>0$ then $F\le\cz$ and
+\begin{equation}\label{la:eq:jump}
+ V\le V_0\Bigl(1-\frac{F^2}{\cz^2}\Bigr).
+\end{equation}
+Let $\mathfrak F$ be the supremum of $\Pi$ over a class of profiles
+that contains the profiles of Theorem~\ref{dy:thm:sc}. Then
+$F_c(2k/\pi)\le\mathfrak F\le\cz$. For $F>\mathfrak F$ only inactivity
+is solvent and the pricing-error variance is $V_0$. For every
+$F<\mathfrak F$ there are solvent active profiles, and all of them
+satisfy \eqref{la:eq:jump}. The least solvent variance therefore jumps
+by at least
+\[
+ V_0\,\frac{\mathfrak F^2}{\cz^2}\ \ge\ V_0\Bigl(1-\frac{V_1(2k/\pi)}{V_0}\Bigr)^3
+\]
+as the fixed charge crosses $\mathfrak F$.
+\end{theorem}
+
+\begin{proof}
+The first display of the proof of Theorem~CAP uses the innovations
+representation only: $\langle c^2\rangle_H=\sz^2(A(V_H)+(\E e_0^2-\E
+e_H^2)/H)$ and $m_H=\langle c\rangle_H\le\sqrt{\langle c^2\rangle_H}$.
+The boundary term vanishes in the limit: for $a>0$ the same identity in
+differential form gives $\frac{d}{dt}\E e_t^2\le\Sigma-2a\,\E e_t^2$, so
+$\E e_t^2\le\max\{\E e_0^2,V_0\}$ for all $t$ and $\E e_H^2/H\to0$.
+In the limit $m\le c(V)$, and $\Pi\le m$ because costs are nonnegative.
+Solvency gives $F^2\le\sz^2(\Sigma-2aV)$, which is \eqref{la:eq:jump}.
+The lower bound on $\mathfrak F$ is Theorem~\ref{dy:thm:sc}, and the
+last display uses $F_c(k')=\cz(1-V_1(k')/V_0)^{3/2}$.
+\end{proof}
+
+For committed capacity the bound \eqref{la:eq:jump} at $F=F_c$ reads
+$V_0-V\ge V_0(1-V_1/V_0)^3$, which is weaker than the exact jump
+$V_0-V_1$ of Chapter~\ref{sec:cap}. The value of the theorem is its
+scope. The collapse needs two facts only: fixed charges are paid out of
+trading revenue, and revenue is bounded by the rate at which the price
+can absorb information. Neither involves how capacity is rented.
+
+\subsubsection*{The filter in error coordinates}
+
+\begin{proposition}[filtering equation]\label{la:prop:ks}
+In the Gaussian market let one insider use $x_t=\varphi_t(e_t)$, where
+$\varphi_t$ may depend on the public history. Assume that the
+conditional law of $\mu_t$ given $\mathcal Q_t$ has a density that is a
+classical solution of the Kushner--Stratonovich equation
+\citep[Chapter~8]{liptsershiryaev2001}, with enough decay for the
+integrations by parts below. Then the conditional density $\rho_t$ of
+$e_t$ solves
+\begin{equation}\label{la:eq:ks}
+ d\rho=\Bigl[a\,(e\rho)'+\tfrac12\Bigl(\Sigma+\frac{c^2}{\sz^2}\Bigr)\rho''
+ +\frac{c}{\sz^2}\bigl(\rho\,(\varphi-\hat x)\bigr)'\Bigr]dt
+ +\frac1{\sz}\bigl[\rho\,(\varphi-\hat x)+c\,\rho'\bigr]\,dI_t ,
+\end{equation}
+where $\hat x=\int\varphi\rho$, $c=\int e\varphi\rho$, primes are
+derivatives in $e$ and $I$ is the innovation. The price does not appear.
+In particular $v_t=\int e^2\rho_t$ satisfies
+\begin{equation}\label{la:eq:v}
+ dv=\Bigl(A(v)-\frac{c^2}{\sz^2}\Bigr)dt
+ +\frac1{\sz}\Bigl(\int e^2(\varphi-\hat x)\rho\Bigr)dI_t .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The density $\pi_t$ of $\mu_t$ solves
+$d\pi=[a(\mu\pi)'+\tfrac12\Sigma\pi'']dt+\pi(x-\hat x)\sz^{-1}dI$ with
+$x=\varphi(\mu-p)$, and $dp=-ap\,dt+(c/\sz)\,dI$. Since
+$\rho_t(e)=\pi_t(e+p_t)$, the It\^o--Wentzell formula gives
+\[
+ d\rho=d\pi(e+p)+\pi'(e+p)\,dp+\tfrac12\pi''(e+p)\,d\langle p\rangle
+ +d\bigl\langle\pi'(e+\cdot),p\bigr\rangle .
+\]
+The four terms are
+$[a((e+p)\rho)'+\tfrac12\Sigma\rho'']dt+\rho(\varphi-\hat x)\sz^{-1}dI$,
+then $\rho'(-ap\,dt+(c/\sz)dI)$, then $\tfrac12\rho''c^2\sz^{-2}dt$,
+then $(\rho(\varphi-\hat x))'c\,\sz^{-2}dt$. The terms in $p$ cancel.
+For \eqref{la:eq:v} integrate \eqref{la:eq:ks} against $e^2$ and use
+$\int e\rho=0$.
+\end{proof}
+
+\paragraph{The control problem.}
+The profile problem is the control of the measure-valued state $\rho_t$
+through $\varphi_t$, with flow reward
+$r(\rho,\varphi)=\int(e\varphi-\vk|\varphi|)\rho$ and dynamics
+\eqref{la:eq:ks}. Written for a smooth functional $G$ of the density,
+with first and second variations $g=\delta G/\delta\rho$ and
+$\delta^2G/\delta\rho^2$, drift $\mathsf b_\varphi$ and noise coefficient
+$\mathsf n_\varphi=\rho(\varphi-\hat x)+c\rho'$ of \eqref{la:eq:ks}, the
+ergodic Hamilton--Jacobi--Bellman equation is
+\begin{equation}\label{la:eq:hjbm}
+ \Pi^*=\sup_\varphi\Bigl\{r(\rho,\varphi)
+ +\int g\,\mathsf b_\varphi\,de
+ +\frac1{2\sz^2}\iint\frac{\delta^2G}{\delta\rho^2}(e,e')\,
+ \mathsf n_\varphi(e)\,\mathsf n_\varphi(e')\,de\,de'\Bigr\}.
+\end{equation}
+This equation is formal: no existence or verification theorem for it is
+proved here. Two exact statements can be extracted from its structure.
+The first identifies the profiles for which the noise term is absent
+(Proposition~\ref{la:prop:score}). The second shows that the posterior
+variance is not a sufficient state.
+
+\begin{proposition}[variance-based certificates do not see the rent]
+\label{la:prop:novar}
+Let $\rho$ be a density with mean zero, finite variance and unbounded
+support, and let $c>0$. Then
+\[
+ \inf\Bigl\{\int|\varphi|\rho:\ \int e\varphi\rho=c\Bigr\}=0 .
+\]
+Hence, for every function $G$ of the variance alone, the supremum over
+$\varphi$ of $r(\rho,\varphi)+G'(v)(A(v)-c^2/\sz^2)$ at a given revenue
+$c$ equals its value at zero rent, and the certificate method of
+Theorem~\ref{dy:thm:hjb} applied with the state $v$ returns only the
+bound $\Pi\le c(V)$ of Theorem~\ref{la:thm:univ}.
+\end{proposition}
+
+\begin{proof}
+Suppose the support is unbounded above. For $R>0$ let
+$\varphi_R=c\,\mathbf 1_{\{e>R\}}/\int_R^\infty e\rho$. Then
+$\int e\varphi_R\rho=c$ and
+$\int|\varphi_R|\rho=c\int_R^\infty\rho/\int_R^\infty e\rho\le c/R$. If
+the support is unbounded below only, use
+$\varphi_R=-c\,\mathbf 1_{\{e<-R\}}/\int_{-\infty}^{-R}|e|\rho$ in the same
+way. The statement and the proof hold for $c<0$ with $-\varphi_R$ and
+$|c|$, and for $c=0$ with $\varphi=0$. The conclusion is not an artefact
+of an uncentred rule: with $\hat x_R=\int\varphi_R\rho$ the centred rule
+$\varphi_R-\hat x_R$ has the same revenue, because $\int e\rho=0$, and
+rent at most $2|c|/R$.
+\end{proof}
+
+A static account of rent at a given posterior therefore gives nothing:
+orders placed only on rare large errors earn their revenue at a
+vanishing rent. What limits such orders is the evolution of the shape
+of the posterior, which a variance equation cannot express. This is the
+reason why the floor under contingent capacity is open for the Gaussian
+fundamental (Remark~\ref{ca:rem:ouopen}), and why the results below are
+obtained in classes in which the shape is under control.
+
+\subsection{Profiles of deterministic shape}\label{la:sec:score}
+
+\begin{proposition}[score rule]\label{la:prop:score}
+In the setting of Proposition~\ref{la:prop:ks} with $\rho_t>0$, the
+noise coefficient of \eqref{la:eq:ks} vanishes if and only if
+\begin{equation}\label{la:eq:score}
+ \varphi_t(e)-\hat x_t=-c_t\,\partial_e\ln\rho_t(e).
+\end{equation}
+The posterior density of the error is then deterministic and solves
+\begin{equation}\label{la:eq:fp}
+ \partial_t\rho=a\,(e\rho)'+\tfrac12\Bigl(\Sigma-\frac{c_t^2}{\sz^2}\Bigr)\rho'' .
+\end{equation}
+Every rule \eqref{la:eq:score} is consistent: it gives
+$\int e(\varphi-\hat x)\rho=c$ whenever $e\rho\to0$ at infinity.
+\end{proposition}
+
+\begin{proof}
+The first claim is read off \eqref{la:eq:ks}. Under \eqref{la:eq:score},
+$(\rho(\varphi-\hat x))'=-c\rho''$, which gives \eqref{la:eq:fp}.
+Finally $-c\int e\rho'=c\int\rho=c$.
+\end{proof}
+
+A profile is \emph{of deterministic shape} if it satisfies
+\eqref{la:eq:score}, and \emph{centred} if $\hat x=0$. Centred profiles
+keep the order flow a Brownian motion, as in the stealth theorem of
+Chapter~\ref{sec:cap}. For a symmetric density the centred rule has the
+least rent among the rules \eqref{la:eq:score}, because
+$\hat x\mapsto\int|\hat x\rho-c\rho'|$ is convex and even. The linear
+Gaussian profiles are the case $\rho=N(0,v)$, where
+$-c\,\partial_e\ln\rho=(c/v)e$.
+
+\subsubsection*{Brownian fundamental: a family of exact non-Gaussian profiles}
+
+\begin{theorem}[score profiles]\label{la:thm:score}
+Let $a=0$ in the Gaussian market with one insider, and put
+$\lambda_0=\sqrt\Sigma/\sz$. Let $\rho=e^{-U}$ be a probability density
+with mean zero and finite variance, where $U\in C^1(\mathbb R)$ and $U'$
+is globally Lipschitz. Let $e_0$ have density $\rho$ and be independent
+of the Brownian motions $W$ (driving $\mu$) and $B$ (noise orders), let
+$\mu_0=p_0+e_0$ with a constant $p_0$, and let the insider submit
+\[
+ x_t=\cz\,U'(e_t),\qquad e_t=\mu_t-p_t,\qquad p_t=p_0+\lambda_0Q_t .
+\]
+Then, for every $t\ge0$:
+\begin{enumerate}
+\item[(i)] $Q/\sz$ is a Brownian motion on $[0,t]$ and $e_t$ is
+independent of $\FQ_t$ with density $\rho$;
+\item[(ii)] $p_t=\E[\mu_t\mid\FQ_t]$, so the linear rule is the exact
+Bayesian price, $\hat x_t=0$ and $c_t=\cz$;
+\item[(iii)] $\E x_t^2=\cz^2\int(U')^2\rho<\infty$, the pricing-error
+variance is $V=\int e^2\rho$, and the surplus with capacity on demand is
+\[
+ \Pi=\cz\Bigl(1-\vk\int|\rho'(e)|\,de\Bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Substituting the rule, $de=\sqrt\Sigma\,dW-\lambda_0(x\,dt+\sz\,dB)
+=-\Sigma U'(e)\,dt+\sqrt{2\Sigma}\,d\beta$ with
+$\beta=(W-B)/\sqrt2$. The drift is Lipschitz, so $e$ is the unique
+strong solution, and it is a stationary reversible diffusion with
+invariant density $\rho$. Put $\beta^\perp=(W+B)/\sqrt2$ and
+\[
+ \tilde\beta_s=\beta_s-\sqrt{2\Sigma}\int_0^sU'(e_r)\,dr .
+\]
+Since $B=(\beta^\perp-\beta)/\sqrt2$ and $x/\sz=\sqrt\Sigma\,U'(e)$,
+\begin{equation}\label{la:eq:qdecomp}
+ Q_s/\sz=(\beta^\perp_s-\tilde\beta_s)/\sqrt2 .
+\end{equation}
+Fix $t$ and let $\bar e_s=e_{t-s}$, $0\le s\le t$. By the time-reversal
+theorem of \citet{haussmannpardoux1986}, whose hypotheses
+hold because the coefficients are Lipschitz and $\rho\in C^1$, the
+process $\bar e$ is a diffusion in its own filtration with diffusion
+coefficient $2\Sigma$ and drift
+$\Sigma U'+2\Sigma\,\partial_e\ln\rho=-\Sigma U'$. Hence
+$N_s=\bar e_s-\bar e_0+\Sigma\int_0^sU'(\bar e_r)dr$ is a continuous
+local martingale in the filtration of $\bar e$ with bracket $2\Sigma s$,
+so $N/\sqrt{2\Sigma}$ is a Brownian motion in that filtration and is
+independent of $\bar e_0=e_t$. From the forward equation,
+$N_s=-\sqrt{2\Sigma}\,(\tilde\beta_t-\tilde\beta_{t-s})$. Therefore
+$(\tilde\beta_s)_{s\le t}$ is a Brownian motion independent of $e_t$.
+The Brownian motion $\beta^\perp$ is independent of $(e_0,\beta)$ and
+hence of $(\tilde\beta,e_t)$. By \eqref{la:eq:qdecomp}, $Q/\sz$ is a
+Brownian motion on $[0,t]$ independent of $e_t$. This is (i). Since
+$p_t$ is $\FQ_t$-measurable and $\E[e_t\mid\FQ_t]=\E e_t=0$, (ii)
+follows, with $\hat x_t=\cz\int U'\rho=-\cz\int\rho'=0$ and
+$c_t=\cz\int eU'\rho=-\cz\int e\rho'=\cz$. Here
+$|U'(e)|\le|U'(0)|+C|e|$ and the finite variance make $U'$ square
+integrable and $e\rho'$ integrable under $\rho$, so that $e\rho$ has
+limits at infinity, which are zero because $\rho$ is integrable.
+Finally $\E|x_t|=\cz\int|U'|\rho=\cz\int|\rho'|$.
+\end{proof}
+
+Part (i) is an output theorem of the kind known for reversible queues:
+the order flow that leaves the system is white noise and carries no
+information about its present state. It gives a non-Gaussian
+generalization of the stationary inconspicuous equilibrium path of
+\citet{kyle1985} and \citet{back1992}: for a Brownian fundamental every
+log-smooth error distribution is the exact Bayesian posterior of some
+stationary strategy, the price impact is the same constant $\lambda_0$
+for all of them, and the gross revenue is $\cz$ for all of them. They
+differ only in what they cost.
+
+\begin{theorem}[envelope of the centred score class]\label{la:thm:env}
+In the class of Theorem~\ref{la:thm:score},
+\[
+ \Pi<\cz\Bigl(1-\sqrt{\frac{2k}{3V}}\Bigr)=\Phi_{k/3}(V)\big|_{a=0},
+\]
+and the bound is the supremum of $\Pi$ at every variance $V>0$. It is
+approached by the densities
+$\rho_{L,M}(e)\propto\exp\{-M(|e|-L)_+^2/(2\cz)\}$, that is by the
+rates $x=M\,\mathrm{sign}(e)(|e|-L)_+$, as $M\to\infty$ with
+$L=L_M$ chosen so that the variance of $\rho_{L_M,M}$ equals $V$; then
+$L_M\to\sqrt{3V}$. The limit is a silent band, a uniform posterior on it, and reflection
+of the pricing error at $\pm\sqrt{3V}$. Consequently, in this class no
+profile with $V\le2k/3$ has positive surplus, and every $V>2k/3$ admits
+profiles with positive surplus.
+\end{theorem}
+
+\begin{proof}
+Let $f$ be a probability density that is absolutely continuous with
+$f'\in L^1$. Then $f(e)=\int_{-\infty}^ef'=-\int_e^\infty f'$, so
+$2\sup f\le\int|f'|$. Next, if $f\le\bar f$ and $r=1/(2\bar f)$, then
+with $f^*=\bar f\,\mathbf 1_{[-r,r]}$ one has $\int(f-f^*)=0$,
+$f-f^*\le0$ on $[-r,r]$ and $f-f^*\ge0$ outside, so
+$\int(e^2-r^2)(f-f^*)\ge0$ and
+$\int e^2f\ge\int e^2f^*=1/(12\bar f^2)$. Together,
+\begin{equation}\label{la:eq:tv}
+ \int|f'|\ \ge\ 2\sup f\ \ge\ \frac1{\sqrt{3\int e^2f}} ,
+\end{equation}
+and equality in the second step would force $f=f^*$, which is not
+continuous. With Theorem~\ref{la:thm:score}(iii) this is the strict
+bound. For $\rho_{L,M}$ the normalizing constant is
+$Z=2L+\sqrt{2\pi\cz/M}$, $U'=M\,\mathrm{sign}(e)(|e|-L)_+/\cz$ is
+Lipschitz, $\int|\rho'|=2/Z\to1/L$ and the variance tends to $L^2/3$
+as $M\to\infty$ at fixed $L$. Exactly, with
+$g_0=\sqrt{\pi\cz/(2M)}$ and $g_1=\cz/M$, the variance of $\rho_{L,M}$ is
+$(L^3/3+L^2g_0+2Lg_1+g_0g_1)/(L+g_0)$. It is continuous in $L$, equals
+$\cz/M$ at $L=0$ and is unbounded, so for $M>\cz/V$ there is $L_M$ with
+variance exactly $V$, and $L_M\to\sqrt{3V}$,
+$\int|\rho_{L_M,M}'|=1/(L_M+g_0)\to1/\sqrt{3V}$.
+\end{proof}
+
+The three static floors are now ordered: $2k$ for committed capacity,
+$4k/\pi$ for the linear rule with capacity on demand
+(Theorem~\ref{dy:thm:sc}), and $2k/3$ for the best centred profile of
+deterministic shape. Each is the variance at which the corresponding
+envelope $\Phi_{k'}$ vanishes, with $k'=k$, $2k/\pi$ and $k/3$. For
+$a=0$ no envelope has an interior maximum and the threshold is the
+unattained supremum $\cz$, as in Chapter~\ref{sec:cap}.
+
+\begin{remark}[time sharing]\label{la:rem:ray}
+The ray from the origin tangent to $\cz(1-\sqrt{2k/(3V)})$ touches at
+$V=3k/2$, where the surplus is $\cz/3$, and has slope $2\cz/(9k)$. If a
+barrier regime can be alternated with public bursts as in
+Theorem~\ref{ca:thm:clock}, the average variance at surplus $F$ becomes
+$\tfrac92kF/\cz$ to first order, against $27kF/(\pi\cz)$ there. This
+requires that the posterior return to the score shape after each burst.
+Equation \eqref{la:eq:fp} shows that no profile of deterministic shape
+can do this, since for $a=0$ it only convolves or deconvolves with a
+Gaussian. Under the fixed rule $x=M\,\mathrm{sign}(e)(|e|-L)_+$ started
+from a Gaussian posterior the shape is random, and its convergence to
+$\rho_{L,M}$ is a filter-stability statement that is not proved here.
+The constant $\tfrac92k$ is therefore a conjecture supported by the
+numerical experiment reported in Numerical
+result~\ref{la:num:filter}(c).
+\end{remark}
+
+\subsubsection*{Mean reversion: rigidity and the surviving fold}
+
+\begin{theorem}[deterministic shape with $a>0$]\label{la:thm:gauss}
+Let $a>0$ and consider centred profiles of deterministic shape with
+$v_0\le V_0$.
+\begin{enumerate}
+\item[(i)] A stationary one has a Gaussian posterior and a linear rule:
+it is a profile of Theorem~\ref{dy:thm:sc}, and its surplus is
+$\Phi_{2k/\pi}(V)$.
+\item[(ii)] Along every solution of \eqref{la:eq:fp},
+$\dot v=A(v)-c_t^2/\sz^2$ and the flow of surplus is at most
+$c_t\,(1-\sqrt{2k/(3v_t)})$. Hence
+$\limsup_H\Pi_H\le F_c(k/3)$.
+\item[(iii)] If the densities $\rho_t$ have finite moments of all
+orders, then $\limsup_H\Pi_H\le F_c(2k/\pi)$, and this value is attained by the
+stationary linear profile at $V_1(2k/\pi)$.
+\end{enumerate}
+In this class the fold of Law IV therefore survives exactly, with $k$
+replaced by $2k/\pi$: the peak variance obeys the cubic
+$V_1^3=(4k/\pi)V_0^2$, the threshold is
+$\cz(1-V_1/V_0)^{3/2}$, the two branches $V_\pm(F)$ merge with a
+square-root singularity, and the least solvent variance jumps by
+$V_0-V_1$.
+\end{theorem}
+
+\begin{proof}
+(i) A stationary solution of \eqref{la:eq:fp} has constant $c$ and
+satisfies $a e\rho+\tfrac12(\Sigma-c^2/\sz^2)\rho'=0$ after one
+integration, the constant being zero by integrability. Its solutions
+are the centred Gaussian densities with variance
+$(\Sigma-c^2/\sz^2)/(2a)$, and then \eqref{la:eq:score} is linear.
+
+(ii) The variance equation is \eqref{la:eq:v} without noise. The flow is
+$c_t-\vk|c_t|\int|\rho_t'|$, and \eqref{la:eq:tv} applies. If $c_t<0$
+the flow is negative. With $y=c^2/\sz^2$ the pair $(v,y)$ satisfies
+$\dot v=A(v)-y$ and the flow is at most
+$\sz\sqrt y\,(1-\sqrt{2k'/v})^+$ with $k'=k/3$, which are the two
+relations used in the proof of Theorem~\ref{dy:thm:hjb} for linear rent
+with constant $k'$. That proof gives
+$\Pi_H\le F_c(k')+\sz^2V_0/(2F_c(k')H)$.
+
+(iii) Let $\chi_t(\xi)=\int e^{i\xi e}\rho_t(e)\,de$. By
+\eqref{la:eq:fp}, $\partial_t\chi=-a\xi\,\partial_\xi\chi-\tfrac12
+(\Sigma-c_t^2/\sz^2)\xi^2\chi$, and integrating along the
+characteristics $\xi e^{at}$ gives
+\[
+ \chi_t(\xi)=\chi_0(\xi e^{-at})\,\exp\bigl(-\tfrac12s_t\xi^2\bigr),
+ \qquad s_t=\int_0^te^{-2a(t-r)}\Bigl(\Sigma-\frac{c_r^2}{\sz^2}\Bigr)dr .
+\]
+The formula does not depend on the sign of $\Sigma-c_r^2/\sz^2$; a
+profile of deterministic shape is by definition one for which the
+classical solution of \eqref{la:eq:fp} exists. Further $v_t\le V_0$
+for all $t$, because $v_0\le V_0$ and $\dot v\le2a(V_0-v)$. Hence the cumulants of order $n\ge3$ satisfy
+$\kappa_n(t)=e^{-nat}\kappa_n(0)$. If $v_t<2k/3$ for all large $t$,
+the flow of surplus is nonpositive from some time on by (ii) and
+$\limsup_H\Pi_H\le0<F_c(2k/\pi)$. Otherwise let $t_j\to\infty$ with
+$v_{t_j}\ge2k/3$. The standardized cumulants
+$\kappa_n(t_j)/v_{t_j}^{n/2}$ tend to zero for every $n\ge3$, so the
+moments of the standardized laws converge to those of $N(0,1)$, which is
+determined by its moments, and the standardized laws converge weakly to
+it. The functional $f\mapsto\int|f'|=\sup\{\int f\psi':\psi\in C_c^1,\
+|\psi|\le1\}$ is lower semicontinuous for weak convergence and scales as
+$v^{-1/2}$. Therefore, for every $\varepsilon>0$ there is $T_\varepsilon$
+such that $\sqrt{v_t}\int|\rho_t'|\ge\sqrt{2/\pi}-\varepsilon$ whenever
+$t\ge T_\varepsilon$ and $v_t\ge2k/3$. For such $t$ the flow is at most
+$c_t(1-\sqrt{2k_\varepsilon/v_t})^+$ with
+$k_\varepsilon=k(\sqrt{2/\pi}-\varepsilon)^2$, and for $v_t<2k/3$ it is
+nonpositive by (ii); this is consistent with the bound just stated,
+because $k_\varepsilon>k/3$ for small $\varepsilon$ and the positive part
+then vanishes for $v_t<2k/3$. The argument of (ii) on $[T_\varepsilon,H]$ gives
+$\limsup_H\Pi_H\le F_c(k_\varepsilon)$, the contribution of
+$[0,T_\varepsilon]$ being bounded because
+$\int_0^Tc_t^2dt=\sz^2(\int_0^TA(v_t)dt+v_0-v_T)$. Let
+$\varepsilon\downarrow0$. Attainment is Theorem~\ref{dy:thm:sc}.
+\end{proof}
+
+The mechanism is visible in the cumulant formula. A non-Gaussian shape,
+which is what lowers the rent from $4k/\pi$ towards $2k/3$, is a stock
+that mean reversion depreciates at rate $na$ in the $n$th cumulant, and
+a rule of deterministic shape cannot rebuild it. For $a=0$ the stock is
+conserved, which is why the profiles of Theorem~\ref{la:thm:score}
+exist. For $a>0$ the shape has to be rebuilt by orders that respond to
+the private error in a way the market maker cannot anticipate, and the
+posterior then fluctuates.
+
+\subsection{Threshold profiles with mean reversion}\label{la:sec:thr}
+
+\begin{proposition}[barrier accounting]\label{la:prop:barrier}
+Let a profile with capacity on demand satisfy $x_te_t\ge L|x_t|$ for
+some $L>\vk$, that is, orders are sent only when $|e|\ge L$ and in the
+direction of the error. Then
+\[
+ m\Bigl(1-\frac\vk L\Bigr)\le\Pi\le m\le c(V),
+\]
+and the pricing-error variance has the positive floor of
+Theorem~\ref{ca:thm:thr} with $\theta=L$, under the hypotheses stated
+there.
+\end{proposition}
+
+\begin{proof}
+$\vk|x|\le(\vk/L)\,xe$ pointwise. The upper bounds are
+Theorem~\ref{la:thm:univ}.
+\end{proof}
+
+Thus a threshold strategy with $L>\vk$ is profitable whenever it trades,
+and the loss relative to the universal envelope $c(V)$ has two sources:
+the factor $1-\vk/L$, and the gap between $m=\E c_t$ and
+$(\E c_t^2)^{1/2}=c(V)$ caused by fluctuations of the conditional
+revenue. For $a=0$ the second source is absent
+(Theorem~\ref{la:thm:score}). For $a>0$ it is not, and the surplus of
+threshold profiles is obtained by computation.
+
+\begin{numresult}[threshold profiles under the exact filter]
+\label{la:num:filter}
+Parameters $\sz=\Sigma=1$, $a=\tfrac14$, $k=\tfrac1{10}$, so that
+$V_0=2$, $\cz=1$, $F_c(k)=0.3922$, $F_c(2k/\pi)=0.4656$ and
+$F_c(k/3)=0.5585$. The insider uses
+$x=M\,\mathrm{sign}(e)(|e|-L)_+$ and the market maker's posterior is
+computed by a grid filter (step $10^{-3}$, mesh $0.02$); the programs
+are distributed with this edition in the directory
+\texttt{verification/generators/v360\_law4\_adaptive}. The filter
+reproduces the linear Gaussian profile ($V=0.7989$ against
+$V_1(2k/\pi)=0.7986$, surplus $0.4658$ against $0.4656$) and the closed
+forms of Theorem~\ref{la:thm:score} at $a=0$.
+\begin{enumerate}
+\item[(a)] At $M=20$, $L=1.1$ the surplus is $0.557$ at $V=0.60$.
+Eight runs at steps $10^{-3}$, $5\times10^{-4}$ and
+$2.5\times10^{-4}$ give values between $0.556$ and $0.562$. This
+exceeds the threshold $F_c(2k/\pi)=0.4656$ of all profiles of
+deterministic shape by about $0.09$.
+\item[(b)] At $M=20$ the surplus is single-peaked in the barrier $L$
+over $0.2\le L\le2.4$ with its maximum near $L=1.1$, and the variance
+increases with $L$. The fold is present in this class.
+\item[(c)] At $a=0$, starting from a Gaussian posterior with the
+variance of $\rho_{L,M}$ ($L=1$, $M=8$), the posterior returns to
+$\rho_{L,M}$: the total-variation distance falls from $0.134$ to at
+most $0.03$ within one time unit and stays there.
+\end{enumerate}
+In every run the time average of $\Sigma-2av_t-c_t^2/\sz^2$ vanishes
+within sampling error and a discretization allowance of $0.012$, and
+$\Pi\le\E c_t\le(\E c_t^2)^{1/2}$, $\Pi\le c(V)$.
+\end{numresult}
+
+The comparison of (a) with $F_c(k/3)=0.5585$ is not resolved by these
+runs, whose spread contains that value. No statement is made on whether
+threshold profiles exceed $F_c(k/3)$. The value of $\mathfrak F$ for
+$a>0$ is known to lie in $[F_c(2k/\pi),\cz]$ by proof and to exceed
+about $0.55$ at the benchmark by computation. The grid filter is
+validated for $M\le20$ only: at $a=0$ and $M=100$ it misses the closed
+form of Theorem~\ref{la:thm:score} by $0.02$ in the surplus, so sharper
+barriers are not reported for $a>0$.
+
+\subsection{What survives}\label{la:sec:sum}
+
+\begin{center}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+Law IV object & with capacity on demand, proved & open or computed only\\
+\midrule
+linear order rule &
+not a best reply: the best reply to a linear price is a barrier at
+$L^*$ with value $\Gamma^{\rm od}$ (Thm.~\ref{la:thm:br}) &
+equilibrium of the barrier policy with its own nonlinear Bayesian
+price\\[2pt]
+collapse at a maximal fixed charge &
+holds for every capacity technology, with a jump of at least
+$V_0(\mathfrak F/\cz)^2$ (Thm.~\ref{la:thm:univ}) &
+the value of $\mathfrak F$ in $[F_c(2k/\pi),\cz]$; computed
+$\mathfrak F\gtrsim0.55$ at the benchmark (Num.~\ref{la:num:filter})\\[2pt]
+fold and cubic law &
+exact in the class of deterministic shape, $a>0$:
+$V_1^3=(4k/\pi)V_0^2$ (Thm.~\ref{la:thm:gauss}) &
+single-peaked surplus of threshold profiles, by computation\\[2pt]
+floor $2k$ &
+replaced by $4k/\pi$ (linear rule) and by $2k/3$ (best score profile,
+$a=0$; Thm.~\ref{la:thm:env}); positive floor for threshold-supported
+strategies (Thm.~\ref{ca:thm:thr}) &
+a positive floor for all privately adapted strategies; no
+variance-based certificate can prove one
+(Prop.~\ref{la:prop:novar})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two halves of Law IV thus have different status. The threshold and
+the collapse rest on the innovations identity and on the existence of
+any positive cost, and they persist in every variant examined in this
+chapter. The floor is a number
+attached to a contract: it is $2k$ when capacity is committed, $4k/\pi$
+or $2k/3$ when it is rented on demand, and it is absent for the average
+variance when capacity can be scheduled in public bursts.
+
+\paragraph{Relation to the literature.}
+The comparison with \citet{cetin2025} is in Section~\ref{sec-cap-cetin}.
+Recent work on the continuous-time model of \citet{kyle1985} and
+\citet{back1992} moves in directions that are adjacent to this section
+and do not contain it. \citet{qiaozhang2025} obtain uniqueness of the
+insider equilibrium on a small horizon without a Markovian bridge
+ansatz, and their unique equilibrium can be non-Markovian; this is a
+reason not to expect the equilibrium that pairs the barrier policy of
+Theorem~\ref{la:thm:br} with its own Bayesian price to be found in a
+Markovian class. \citet{ekrennikitopoulosvy2026} treat multidimensional
+stochastic liquidity, where the depth is a matrix-valued process;
+\citet{dengluowang2026} a time-inconsistent mean-variance insider;
+\citet{nakamura2026} order flow observed through an additional noise
+channel; \citet{kellertseng2023} price discovery across derivatives.
+\citet{dengheluowang2026} show that back-running in continuous time
+destroys the linear Gaussian equilibrium and that quadratic trading
+costs restore it, as in \citet{armiliocampicetin2026}. In all of these
+the cost of trading, where there is one, is quadratic in the order
+rate. The cost here is linear in the absolute order rate, which is
+what produces a barrier policy and a non-Gaussian posterior. A targeted
+search found no earlier statement of the score-profile family of
+Theorem~\ref{la:thm:score}, of the barrier best reply or of the bound
+of Theorem~\ref{la:thm:univ}. The search was not exhaustive.
+Theorem~\ref{la:thm:score}(i) is close in structure to output theorems
+for reversible systems and to the inconspicuous-trade property of
+\citet{kyle1985} and \citet{back1992}, and no priority is claimed for
+it.
+\par\endgroup

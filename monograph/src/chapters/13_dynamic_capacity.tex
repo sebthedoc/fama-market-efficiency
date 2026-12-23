@@ -1,0 +1,737 @@
+\chapter{Law IV beyond constant capacity}\label{ch:dynamic-capacity}
+
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\avg}[1]{}\renewcommand{\avg}[1]{\langle #1\rangle_H}
+\providecommand{\Vb}{}\renewcommand{\Vb}{V_\flat}
+\noindent
+Law IV (Chapter~\ref{sec:cap}) prices trading capacity that is rented at a constant level and a linear
+rate. It delivers a competition floor $2k$ for the pricing-error variance, the
+cubic law $V_1^3=V_0^2V_\infty$ for the monopoly variance, and a fold at the
+maximal sustainable fixed charge $F_c$, beyond which activity collapses
+discontinuously. We let capacity $K(t)$ vary in time, with flow rent $kK(t)^p$
+($p\ge1$; $p=2$ is the quadratic case, $p=1$ the original law), and add
+adjustment or switching costs. Four statements result.
+(i) The fold is robust. For every publicly committed capacity schedule, with or
+without adjustment costs, the supremal long-run surplus equals the static
+$F_c$; the peak $V_1$, the square-root fold and the jump $V_0-V_1$ are
+unchanged. The proof is an ergodic Hamilton--Jacobi--Bellman certificate.
+(ii) The floor is not robust. Capacity bursts dispose of private information at
+vanishing cost, so the minimum solvent average variance becomes
+\emph{linear} in the fixed charge and tends to zero with it. Within the
+Gaussian linear class, constant capacity with an arbitrary deterministic
+time-varying trading intensity restores the static floor, and
+adjustment or switching costs put a positive price on every burst.
+(iii) The constants $2k$ and the exponent $3$ are artefacts of linear rent. For
+rent $kK^p$ the floor splits into a zero-profit and a marginal-cost variance,
+the peak obeys $V_1^{2p+1}=2pk\,c(V_1)^{p-1}V_0^{p+1}$, and the Nash variance
+tends to zero as the number of insiders grows. A per-insider entry charge $f$
+restores the original law exactly, with $2k$ replaced by a free-entry floor
+$V_e$ ($=4\sqrt{kf}$ for $p=2$).
+(iv) The static threshold does not extend to privately state-contingent
+capacity. An explicit linear Gaussian profile covers fixed charges strictly above
+$F_c$ and sustains variances strictly below the floor.
+\par\medskip
+
+\section{Setting}
+
+\begin{definition}[market]\label{dy:def:market}
+The fundamental and the public order flow satisfy
+\[
+ d\mu_t=-a\mu_t\,dt+dM_t,\qquad dQ_t=x_t\,dt+\sigma_z\,dW_t,\qquad
+ x_t=\sum_{i=1}^Nx_{i,t},
+\]
+with $a>0$, $\sigma_z>0$, $M$ a square-integrable martingale with predictable
+bracket $\Sigma t$, $\Sigma>0$, and $W$ a Brownian motion independent of $(\mu_0,M)$. With
+$\mathcal Q_t$ the augmented filtration of $Q$,
+\[
+ p_t=\E[\mu_t\mid\mathcal Q_t],\quad e_t=\mu_t-p_t,\quad
+ c_t=\E[x_te_t\mid\mathcal Q_t].
+\]
+Rates are progressive and locally square integrable, and the innovations
+representation of $p$ holds. Put
+\[
+ A(V)=\Sigma-2aV,\qquad c(V)=\sigma_z\sqrt{A(V)},\qquad V_0=\frac{\Sigma}{2a}.
+\]
+The \emph{Gaussian linear class} consists of the Gaussian market with informed
+observation of $\mu$ and rates $x_{i,t}=\beta_i(t)e_t$ with deterministic
+slopes; there $v_t=\E[e_t^2]$ is the posterior variance and solves
+$\dot v=A(v)-\beta^2v^2/\sigma_z^2$, $\beta=\sum_i\beta_i$.
+\end{definition}
+
+\begin{definition}[capacity technology]\label{dy:def:tech}
+Insider $i$ holds capacity $K_i(t)\ge0$, pays execution cost
+$x_{i,t}^2/(2K_i(t))$ and flow rent $\mathsf r(K_i(t))=kK_i(t)^p$ with $k>0$,
+$p\ge1$. (Zero capacity forces a zero rate.) Three classes of schedules are
+distinguished.
+\begin{itemize}
+\item[$\mathcal K_c$] \emph{Constant}: $K_i(t)\equiv K_i$. With $p=1$ this is
+Law IV, where capacity is written $T_i$.
+\item[$\mathcal K_d$] \emph{Deterministic}: $K_i$ is a nonnegative measurable
+function of time, in particular piecewise constant. Such a schedule is committed
+ex ante or, equivalently in the Gaussian linear class, is a feedback on the
+public state $v_t$.
+\item[$\mathcal K_s$] \emph{State contingent}: $K_i(t)$ is adapted to the
+insider's own information.
+\end{itemize}
+An \emph{adjustment cost} is a functional $\Gamma_H(K)\ge0$ on schedules over
+$[0,H]$ that vanishes on constant schedules; examples are
+$\frac{\gamma}{2}\int_0^H\dot K^2\,dt$ and $S$ times the number of switches of
+a piecewise-constant schedule. Averages are
+$\avg Z=H^{-1}\E\int_0^HZ_t\,dt$,
+\[
+ V_H=\avg{e^2},\qquad
+ \Pi_H=\avg{xe}-\sum_i\Bigl\langle\frac{x_i^2}{2K_i}+kK_i^p\Bigr\rangle_H
+ -\frac{\Gamma_H}{H},
+\]
+and $V,\Pi$ denote limits when they exist. A profile is solvent at aggregate
+fixed charge $F$ if $\Pi\ge F$. Throughout, $v_0=\E[e_0^2]\le V_0$, so that
+$v_t\le V_0$ for all $t$.
+\end{definition}
+
+The exponents and the constant
+\[
+ \omega=\frac{p}{p+1},\qquad\theta=2\omega=\frac{2p}{p+1}\in[1,2),\qquad
+ \chi=\frac{(p+1)\,k^{1/(p+1)}}{(2p)^{\omega}}
+\]
+recur. For $p=1$: $\omega=\frac12$, $\theta=1$, $\chi=\sqrt{2k}$. For $p=2$:
+$\omega=\frac23$, $\theta=\frac43$, $\chi=3k^{1/3}/2^{4/3}$, $\chi^3=27k/16$.
+Note $\chi^{p+1}\theta^{p+1}=2pk$.
+
+\section{The static law under convex rent}
+
+\begin{lemma}[reduced cost]\label{dy:lem:cost}
+For $s\ge0$,
+$\inf_{K>0}\{s/K+kK^p\}=(p+1)p^{-\omega}k^{1/(p+1)}s^{\omega}$, attained at
+$K^{p+1}=s/(pk)$ when $s>0$. Hence delivering covariance $m=\E[xe]$ at variance
+$v=\E[e^2]$ with a deterministic capacity costs at least
+\[
+ \inf_{K>0}\Bigl\{\frac{m^2}{2Kv}+kK^p\Bigr\}=\chi\,|m|^{\theta}v^{-\omega},
+ \qquad\text{so}\qquad
+ \text{surplus}\le\pi(v,m):=m-\chi\,|m|^{\theta}v^{-\omega}.
+\]
+For $N$ insiders with separate capacities and $\sum_im_i=m$,
+$\sum_i\chi|m_i|^\theta v^{-\omega}\ge N^{1-\theta}\chi|m|^\theta v^{-\omega}$,
+which is the single-insider cost at rent coefficient $k_N=kN^{1-p}$.
+\end{lemma}
+
+\begin{proof}
+The first-order condition is $s/K^2=pkK^{p-1}$, and at the minimizer the value
+is $(p+1)kK^p$. Cauchy--Schwarz gives $\E[x^2]\ge m^2/v$; put $s=m^2/(2v)$.
+The last claim is Jensen's inequality for $t\mapsto|t|^\theta$, and
+$N^{1-\theta}=(N^{1-p})^{1/(p+1)}$.
+\end{proof}
+
+\begin{theorem}[static envelope, two floors, peak law, fold]\label{dy:thm:static}
+Let $p\ge1$, and $\Sigma>4ak$ if $p=1$. A stationary single-insider profile
+($N=1$) of the Gaussian linear class with constant capacity and variance
+$V\in(0,V_0)$ earns at most
+\[
+ \Phi_p(V)=c(V)\bigl(1-u(V)\bigr),\qquad
+ u(V)=\chi\,c(V)^{\theta-1}V^{-\omega},
+\]
+with equality at $\beta=c(V)/V$ and
+$K^*(V)=\bigl(c(V)^2/(2pkV)\bigr)^{1/(p+1)}$. With $N$ insiders the same
+bound holds with $k$ replaced by $k_N=kN^{1-p}$ (Lemma~\ref{dy:lem:cost});
+for $p>1$ and $N\ge2$ this envelope is strictly larger than $\Phi_p$, so
+statements (a) to (d) below are then read at $k_N$. The cost share $u$ is
+strictly decreasing. Moreover:
+\begin{enumerate}
+\item[(a)] \emph{Zero-profit floor.} $\Phi_p(V)>0$ if and only if $V>\Vb$,
+where $\Vb$ is the unique root of
+$V^p=(p+1)^{p+1}(2p)^{-p}\,k\,c(V)^{p-1}$.
+\item[(b)] \emph{Marginal floor.} $\partial_m\pi(V,c(V))>0$ if and only if
+$V>V_m$, where $V_m$ is the unique root of $V^p=2pk\,c(V)^{p-1}$. One has
+$\Vb\le V_m$, with equality precisely when $p=1$, where both equal $2k$.
+\item[(c)] \emph{Peak.}
+\[
+ \Phi_p'(V)=\frac{c(V)\,[\theta u(V)V_0-V]}{2V(V_0-V)} .
+\]
+$\Phi_p$ has a unique maximizer $V_1\in(V_m,V_0)$, characterized by
+$u(V_1)=V_1/(\theta V_0)$, equivalently
+\[
+ V_1^{\,2p+1}=2pk\;c(V_1)^{\,p-1}\;V_0^{\,p+1},
+ \qquad K^*(V_1)=\frac{c(V_1)V_0}{V_1^2}.
+\]
+\item[(d)] \emph{Threshold and fold.}
+$F_c:=\Phi_p(V_1)=\sigma_z\sqrt\Sigma\,(1-V_1/V_0)^{1/2}
+\bigl(1-V_1/(\theta V_0)\bigr)$ and
+\[
+ \Phi_p''(V_1)=-\frac{c(V_1)}{2V_1(V_0-V_1)}
+ \Bigl[1+\omega+\frac{(\theta-1)V_1}{2(V_0-V_1)}\Bigr]<0 .
+\]
+For $0<F<F_c$ the stationary solvent variances form $[V_-(F),V_+(F)]$ with
+$V_\pm(F)=V_1\pm\sqrt{2(F_c-F)/(-\Phi_p''(V_1))}+O(F_c-F)$; at $F_c$ only $V_1$
+remains; for $F>F_c$ none. The minimum solvent variance jumps by $V_0-V_1$.
+\end{enumerate}
+For $p=1$ these are the statements of Law IV: $\Vb=V_m=V_\infty=2k$,
+$V_1^3=V_0^2V_\infty$, $F_c=\sigma_z\sqrt\Sigma(1-V_1/V_0)^{3/2}$. For $p=2$:
+$\Vb^2=\frac{27}{16}k\,c(\Vb)$, $V_m^2=4k\,c(V_m)$ and
+$V_1^5=4k\,c(V_1)\,V_0^3$.
+\end{theorem}
+
+\begin{proof}
+Stationarity gives $m=\beta V=c(V)$ from the filtering equation, and
+Lemma~\ref{dy:lem:cost} (whose Cauchy--Schwarz step is an equality for $x=\beta e$)
+gives the envelope and the optimal capacity. Since $c$ and $V^{-\omega}$
+decrease, so does $u$; $u(0+)=\infty$, and $u(V_0-)=0$ for $p>1$ while
+$u(V_0)=\sqrt{2k/V_0}<1$ for $p=1$. Thus $u=1$ and $\theta u=1$ have unique
+roots; raising to the power $p+1$ and using $\chi^{p+1}=(p+1)^{p+1}(2p)^{-p}k$,
+$\chi^{p+1}\theta^{p+1}=2pk$ gives (a) and (b), and
+$\partial_m\pi(V,c(V))=1-\theta u(V)$. For (c), $c'=-c/(2(V_0-V))$ and
+$u'/u=-(\theta-1)/(2(V_0-V))-\omega/V$, so
+\[
+ \Phi_p'=c'(1-\theta u)+\frac{\omega uc}{V}
+ =\frac{c}{2V(V_0-V)}\bigl[-V(1-\theta u)+2\omega u(V_0-V)\bigr]
+\]
+and $2\omega=\theta$ collapses the bracket to $\theta uV_0-V$, which is strictly
+decreasing, positive at $V_m$ (where $\theta u=1$) and negative near $V_0$.
+Raising $\theta u(V_1)V_0=V_1$ to the power $p+1$ gives the peak law. The
+capacity follows from $K^{*\,p+1}=c^2/(2pkV)$ and the peak law.
+Differentiating the bracket at its zero gives $\Phi_p''(V_1)$; the remaining
+claims follow from strict unimodality and Taylor's theorem.
+\end{proof}
+
+\begin{remark}[what the cubic law is]\label{dy:rem:cubic}
+Write $M(V)=2pk\,c(V)^{p-1}$. Then $V_m^p=M(V_m)$ and
+$V_1^{2p+1}=V_0^{p+1}M(V_1)$. For $p=1$ the function $M$ is the constant $2k$,
+which is why a single number is at once the zero-profit variance, the
+marginal-cost variance, the competitive limit and the factor in the cubic.
+Constant returns of the reduced cost ($\theta=1$) is the only source of the
+coincidence. For $p>1$ the floor depends on noise and fundamentals through
+$c$, exists for every $k$, and the exponent pair $(2,1)/3$ becomes
+$(p+1,p)/(2p+1)$ up to the factor $c(V_1)^{p-1}$.
+\end{remark}
+
+\begin{theorem}[competition under convex rent]\label{dy:thm:nash}
+Adopt the linear game of Law IV: insiders commit constant capacities and
+stationary slopes $x_i=b_ie$, each maximizing average profit against rivals'
+slopes and the price rule $dp=-ap\,dt+\lambda\,dQ$, with competitive pricing on
+the equilibrium path. Let $p\ge1$, with $\Sigma>4ak$ if $p=1$. Let $q(V)=A(V)/V$ and
+$u_N(V)=\chi\,(c(V)/N)^{\theta-1}V^{-\omega}$. For every $N\ge1$ the stable
+linear equilibrium is unique and symmetric. Its variance $V_N$ is the unique
+root of
+\[
+ \theta\,u_N(V)\,\bigl[Na+(N-\tfrac12)q(V)\bigr]=Na+(N-1)q(V),
+\]
+with $b_i=c(V_N)/(NV_N)$ and profit $\pi_N=(c(V_N)/N)(1-u_N(V_N))$ per insider.
+$V_1$ is the monopoly peak of Theorem~\ref{dy:thm:static}. As $N\to\infty$,
+\[
+ V_N^{\,p}\sim 2pk\Bigl(\frac{\sigma_z\sqrt\Sigma}{N}\Bigr)^{p-1},
+ \qquad N\pi_N\to\frac{p-1}{2p}\,\sigma_z\sqrt\Sigma .
+\]
+Thus $V_N\downarrow2k$ and $N\pi_N\to0$ when $p=1$, whereas for $p>1$ the
+competitive variance tends to zero and aggregate rents do not vanish.
+\end{theorem}
+
+\begin{proof}
+Let $d_i=a+\lambda\sum_{j\ne i}b_j$ and $D=\Sigma+\lambda^2\sigma_z^2$. A
+deviation to slope $z\ge0$ gives variance $U=D/(2(d_i+\lambda z))$, and by
+Lemma~\ref{dy:lem:cost} (with $m=zU$, $v=U$) optimized profit
+$zU-\chi z^\theta U^{\omega}$. Using $U'=-\lambda U/(d_i+\lambda z)$ its
+derivative is
+\[
+ \frac{U}{d_i+\lambda z}\Bigl[d_i-\theta\,\hat u(z)\,(d_i+\lambda z/2)\Bigr],
+ \qquad \hat u(z)=\chi z^{\theta-1}U^{\omega-1}.
+\]
+$\hat u$ is strictly increasing in $z$ because $\theta\ge1$, $U$ decreases
+strictly and $\omega<1$, so the
+bracket decreases strictly and an interior zero is the unique maximum. In
+equilibrium $\lambda\sum_ib_i=q(V)$ and $d_i=a+q-\lambda b_i$, so each $b_i$
+solves $G(b):=(a+q)(\theta\hat u-1)+\lambda b(1-\theta\hat u/2)=0$. A root needs
+$\theta\hat u<1$; on $\{\theta\hat u<2\}$, an interval containing $0$,
+$G'=\theta\hat u'(a+q-\lambda b/2)+\lambda(1-\theta\hat u/2)>0$ since
+$\lambda b\le q$. Hence the root is unique and all slopes coincide:
+$\lambda b=q/N$, $d=a+(N-1)q/N$, $\hat u=u_N(V)$, which is the displayed
+equation. Its left side over $Na+(N-\frac12)q$ is decreasing in $V$ from
+$+\infty$; the ratio $(Na+(N-1)q)/(Na+(N-\frac12)q)$ increases in $V$ to $1$
+at $V_0$, where $\theta u_N<1$. This gives existence and uniqueness. At $N=1$
+the equation reads $\theta u=a/(a+q/2)=V/V_0$. As $N\to\infty$ the ratio tends
+to $1$, so $\theta u_N(V_N)\to1$; for $p>1$ this forces $V_N\to0$,
+$c(V_N)\to\sigma_z\sqrt\Sigma$ and
+$V_N^p\sim\theta^{p+1}\chi^{p+1}(c/N)^{p-1}$, and
+$N\pi_N\to\sigma_z\sqrt\Sigma(1-1/\theta)$.
+\end{proof}
+
+\begin{proposition}[free entry restores Law IV]\label{dy:prop:entry}
+Let $p>1$ and let each active insider pay a fixed charge $f>0$. By
+Lemma~\ref{dy:lem:cost}, $N$ insiders have envelope $\Phi_{p,N}$, namely $\Phi_p$
+with $k$ replaced by $kN^{1-p}$. Treating $N>0$ as continuous,
+\[
+ \sup_{N>0}\bigl\{\Phi_{p,N}(V)-Nf\bigr\}
+ =c(V)\Bigl(1-\sqrt{V_e/V}\Bigr),\qquad
+ V_e^{\,p}=2pk\Bigl(\frac{2pf}{p-1}\Bigr)^{p-1},
+\]
+attained at per-insider scale $c(V)/N=\frac{2pf}{p-1}\sqrt{V/V_e}$. For
+$p=2$, $V_e=4\sqrt{kf}$. Consequently, when $V_e<V_0$, the variances at
+which some number of insiders (a continuum count) is solvent are
+exactly $[V_e,V_0)$, the net envelope is the Law IV
+envelope with $2k$ replaced by $V_e$, its peak satisfies the cubic law
+$V_1^3=V_0^2V_e$, and its maximum is
+$\sigma_z\sqrt\Sigma(1-V_1/V_0)^{3/2}$ (while for $V_e\ge V_0$ no active
+continuum count is solvent).
+For integer $N$ the left side is no larger, with equality when the optimal $N$
+is an integer. In the Nash equilibrium of Theorem~\ref{dy:thm:nash} with entry at
+indifference, $\pi_N=f$, one has $V_N=V_e(1+o(1))$ as $f\downarrow0$ along
+the values $f=\pi_N$.
+\end{proposition}
+
+\begin{proof}
+Per insider, with $m=c(V)/N$, average cost is
+$\alpha(m)=\chi m^{\theta-1}V^{-\omega}+f/m$ and total net surplus is
+$c(V)(1-\alpha(m))$. The minimizer satisfies
+$(\theta-1)\chi m^\theta V^{-\omega}=f$, so
+$\alpha_{\min}=\theta f/((\theta-1)m_e)$ with
+$m_e=(fV^\omega/((\theta-1)\chi))^{1/\theta}\propto V^{1/2}$ because
+$\omega/\theta=\frac12$. Hence $\alpha_{\min}=\sqrt{V_e/V}$, where $V_e$ is
+defined by $\alpha_{\min}=1$, i.e.\ $m_e=\theta f/(\theta-1)=2pf/(p-1)$ and
+$V_e^\omega=\chi\theta^\theta(\theta-1)^{1-\theta}f^{\theta-1}$; raising to the
+power $p+1$ gives the formula. The remaining claims are Law IV applied to the
+resulting envelope. For the Nash statement, Theorem~\ref{dy:thm:nash} gives
+$c/N\to2pf/(p-1)$ and $V_N^p\sim2pk(c/N)^{p-1}$.
+\end{proof}
+
+\section{Dynamic deterministic schedules}
+
+From now on $k$ stands for $k_N=kN^{1-p}$ when $N$ insiders are present
+(Lemma~\ref{dy:lem:cost}); $\Phi=\Phi_p$, and $V_m,V_1,F_c$ are those of
+Theorem~\ref{dy:thm:static}.
+
+\begin{lemma}[flow reduction]\label{dy:lem:flow}
+Let the schedules lie in $\mathcal K_d$. Put $v_t=\E[e_t^2]$,
+$y_t=\E[c_t^2]/\sigma_z^2$ and let $\varpi_t$ be the expected surplus flow
+before adjustment costs. Then $v$ is absolutely continuous and, for almost
+every $t$,
+\[
+ \dot v_t=A(v_t)-y_t,\qquad
+ \varpi_t\le h_{v_t}(y_t),\qquad
+ h_v(y):=\max_{0\le m\le\sigma_z\sqrt y}\pi(v,m)\quad(h_0:=0).
+\]
+For each $v>0$, $h_v$ is concave and nondecreasing in $y$. With
+$m^*(v)=\arg\max_{m\ge0}\pi(v,m)\in[0,\infty]$,
+$h_v(y)=\pi(v,\min\{\sigma_z\sqrt y,m^*(v)\})$. In the Gaussian linear class
+the first relation holds with $y=\beta^2v^2/\sigma_z^2$ and
+$\varpi\le\pi(v,\sigma_z\sqrt y)$, with equality for $N=1$ at the
+capacity of Lemma~\ref{dy:lem:cost}.
+\end{lemma}
+
+\begin{proof}
+The innovations representation gives
+$dp=-ap\,dt+(c_t/\sigma_z)\,dI_t$. Subtracting the second-moment equation of
+$p$ from that of $\mu$ and using $\E[e_tp_t]=0$ gives
+$v_t=v_0+\int_0^t(A(v_s)-y_s)\,ds$. Let $m_t=\E[x_te_t]=\E[c_t]$; then
+$m_t\le\sigma_z\sqrt{y_t}$. Since $K_i(t)$ is deterministic, Cauchy--Schwarz
+at fixed $t$ and Lemma~\ref{dy:lem:cost} give $\varpi_t\le\pi(v_t,m_t)$ if
+$m_t\ge0$ and $\varpi_t\le m_t<0\le h$ otherwise. If $v_t=0$ then $m_t=0$.
+The map $m\mapsto\pi(v,m)$ is concave on $[0,\infty)$ because $\theta\ge1$,
+hence nondecreasing on $[0,m^*(v)]$; composing with the concave
+$y\mapsto\sigma_z\sqrt y$ and truncating at $m^*$ gives the formula and
+concavity.
+\end{proof}
+
+The truncation at $m^*$ has a meaning: information released beyond the
+revenue-maximizing rate is released without revenue. Define the \emph{relaxed
+stationary value}
+\[
+ \mathcal H(V)=h_V(A(V))=\max_{0\le m\le c(V)}\pi(V,m)=
+ \begin{cases}\Phi(V),&V_m\le V<V_0,\\
+ \max_{m\ge0}\pi(V,m),&0<V<V_m.\end{cases}
+\]
+For $p=1$, $\mathcal H=\Phi^+$. For $p=2$ the lower branch is
+$\mathcal H(V)=V^2/(16k)$, attained at $m^*=V^2/(4k)$ with
+$K=\beta=V/(4k)$. In general the lower branch is increasing in $V$, so
+\begin{equation}\label{dy:eq:maxH}
+ \max_{0<V<V_0}\mathcal H(V)=\Phi(V_1)=F_c .
+\end{equation}
+
+\begin{theorem}[ergodic HJB certificate; the threshold survives]
+\label{dy:thm:hjb}
+For every profile with schedules in $\mathcal K_d$, Gaussian or not, and every
+horizon $H>0$,
+\[
+ \Pi_H\le F_c+\frac{\sigma_z^2V_0}{2F_cH},
+ \qquad\text{hence}\qquad\limsup_{H\to\infty}\Pi_H\le F_c .
+\]
+The bound is attained by the constant schedule $K\equiv K^*(V_1)$ with
+$\beta\equiv c(V_1)/V_1$. Time-varying committed capacity therefore neither
+raises the maximal sustainable fixed charge nor moves the peak variance.
+\end{theorem}
+
+\begin{proof}
+Let $q(v)=\partial_m\pi(v,c(v))\,\sigma_z^2/(2c(v))$ for $V_m<v<V_0$ and
+$q(v)=0$ for $0\le v\le V_m$. This is a supergradient of the concave function
+$h_v$ at $y=A(v)$, it is continuous and nonnegative, and
+$q(v)\le\sigma_z/(2\sqrt{A(v)})$. Concavity gives the stationary
+Hamilton--Jacobi--Bellman identity
+\[
+ \sup_{y\ge0}\bigl\{h_v(y)+q(v)\,(A(v)-y)\bigr\}=\mathcal H(v),\qquad0<v<V_0 .
+\]
+Let $q_n=\min\{q,n\}$ on $[0,V_0)$ and $q_n(V_0)=n$. Where $q(v)>n$ one has
+$A(v)<\sigma_z^2/(4n^2)$ and $h_v(y)-ny\le\sigma_z\sqrt y-ny\le
+\sigma_z^2/(4n)$, so for all $v\in[0,V_0]$ and $y\ge0$
+\[
+ h_v(y)+q_n(v)\,(A(v)-y)\le\max\{\mathcal H(v),\,\sigma_z^2/(2n)\}.
+\]
+Take $n=\sigma_z^2/(2F_c)$ and $G_n(v)=\int_0^vq_n$, a $C^1$ function with
+$0\le G_n\le nV_0$. By Lemma~\ref{dy:lem:flow} and \eqref{dy:eq:maxH},
+$\varpi_t\le F_c-\frac{d}{dt}G_n(v_t)$ for almost every $t$. Integrate over
+$[0,H]$ and discard $\Gamma_H\ge0$.
+\end{proof}
+
+\begin{lemma}[free disposal by capacity bursts]\label{dy:lem:burst}
+In the Gaussian linear class let $0<v'<v\le V_0$ and $\varepsilon>0$. For all
+sufficiently small $\tau>0$ there are constants $\beta,K$ on $[0,\tau]$ that
+carry the variance from $v$ to $v'$ with nonnegative revenue and total cost
+below $\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+For constant $\beta$ the Riccati flow is monotone and continuous in $\beta$,
+and reaches $v'$ at time $\tau$ for a unique $\beta$. Along it
+$\beta^2v_t=\sigma_z^2y_t/v_t\le\sigma_z^2y_t/v'$ and
+$\int_0^\tau y\,dt=v-v'+\int_0^\tau A\,dt\le v-v'+\Sigma\tau$. The cost is
+therefore at most
+$\sigma_z^2(v-v'+\Sigma\tau)/(2Kv')+kK^p\tau$, which tends to zero for
+$K=\tau^{-1/(2p)}$.
+\end{proof}
+
+\begin{theorem}[dynamic frontier; the floor fails]\label{dy:thm:frontier}
+Let
+\[
+ \ell_t=\max_{0<V<V_0}\frac{\mathcal H(V)}{V}=\frac{\Phi(V_t)}{V_t},
+ \qquad F_t=\Phi(V_t),
+\]
+where $V_t\in(V_m,V_1)$ is the unique solution of $V\Phi'(V)=\Phi(V)$, i.e.\ of
+$u(V)=(2-r)/(2(1+\omega-r))$ with $r=V/V_0$.
+\begin{enumerate}
+\item[(a)] Every profile with schedules in $\mathcal K_d$ and limits $(V,\Pi)$
+satisfies $\Pi\le\ell_tV$. If $\Phi$ is concave on $[V_t,V_1]$, in particular
+if $V_1\le(1+\omega)V_0/2$, then also $\Pi\le\Phi(V)$ for $V_t\le V\le V_1$.
+\item[(b)] For every $\bar V\in(0,V_t]$ and $\varepsilon>0$ there is a periodic
+profile of the Gaussian linear class with piecewise-constant slope and capacity
+such that $|V-\bar V|<\varepsilon$ and $\Pi>\ell_t\bar V-\varepsilon$.
+\item[(c)] Consequently the minimum solvent average variance under dynamic
+committed capacity is the infimum
+\[
+ v^*_{\rm dyn}(F)=\frac{F}{\ell_t}\qquad(0<F\le F_t),
+\]
+which is linear in $F$, strictly below the static $V_-(F)$ for $F<F_t$, and
+tends to $0$ as $F\downarrow0$, whereas $V_-(F)\downarrow\Vb>0$. Under the
+concavity hypothesis $v^*_{\rm dyn}(F)=V_-(F)$ for $F_t\le F\le F_c$.
+\end{enumerate}
+For $p=1$ and $a\downarrow0$: $V_t=9k/2$, $F_t=F_c/3$ and
+$v^*_{\rm dyn}(F)=\frac{27k}{2}\,F/F_c$, against the static
+$2k/(1-F/F_c)^2\ge2k$.
+\end{theorem}
+
+\begin{proof}
+\emph{Tangency.} $\mathcal H(V)/V$ vanishes at both ends and is increasing on
+$(0,V_m]$. At $V_m$, where $\theta u=1$,
+$\Phi'=\omega uc/V=c/(2V)>c(1-1/\theta)/V=\Phi/V$ since $\theta<2$. So the
+maximum lies in $(V_m,V_0)$, where stationarity of $\Phi/V$ reads
+$-\frac{V}{2(V_0-V)}(1-\theta u)+\omega u=1-u$, which rearranges to the stated
+equation. Its right side increases in $r$ while $u$ decreases, so the root is
+unique; at $V_1$, $u=r/\theta$ is below the right side because
+$(1-r)(\theta-r)>0$, whence $V_t<V_1$.
+
+\emph{(a).} Let $L(v)=d+\ell v$ with $\ell\ge0$, $d\ge0$ dominate $\mathcal H$
+on $(0,V_0)$. With $q_n,G_n$ as in the proof of Theorem~\ref{dy:thm:hjb},
+\[
+ \varpi_t-\ell v_t\le\max\{\mathcal H(v_t),\sigma_z^2/(2n)\}-\ell v_t
+ -\tfrac{d}{dt}G_n(v_t)\le d+\frac{\sigma_z^2}{2n}-\tfrac{d}{dt}G_n(v_t).
+\]
+Averaging, $\Pi_H-\ell V_H\le d+\sigma_z^2/(2n)+nV_0/H$; let $H\to\infty$ and
+then $n\to\infty$. The line $\ell_tv$ dominates by definition. If $\Phi$ is
+concave on $[V_t,V_1]$, its tangent at $V$ in that interval has slope in
+$[0,\ell_t]$, lies above $\Phi(V_t)-\ell_t(V_t-v)=\ell_tv\ge\mathcal H(v)$ for
+$v<V_t$, above $\Phi$ on $[V_t,V_1]$ and above $F_c$ to the right of $V_1$; its
+intercept is nonnegative. The sufficient condition follows from
+$c''<0$ and $\frac{d^2}{dV^2}(\Sigma/V-2a)^\omega\ge0$ for
+$V\le(1+\omega)V_0/2$.
+
+\emph{(b).} Fix $w=\bar V/V_t$ and small $\epsilon,\delta>0$. Hold $V_t$ with
+the static optimum for a time $T_1$, earning $\Phi(V_t)T_1$. Dump to $\epsilon$
+by Lemma~\ref{dy:lem:burst}. For a time $T_2=T_1(1-w)/w$ alternate free growth
+from $\epsilon$ to $2\epsilon$ (zero slope, zero capacity) with dumps back to
+$\epsilon$; there are at most $1+\Sigma T_2/\epsilon$ dumps, and
+Lemma~\ref{dy:lem:burst} makes their total cost less than $\delta$. Finally grow
+freely from $\epsilon$ to $V_t$, which takes a time $T_3$ bounded independently
+of $T_1$. Over the cycle the mean variance lies between
+$V_tT_1/(T_1+T_2+T_3)$ and $(V_t(T_1+T_3)+2\epsilon T_2)/(T_1+T_2+T_3)$ up to
+burst durations, and the mean profit is at least
+$(\Phi(V_t)T_1-2\delta)/(T_1+T_2+T_3)$. Let $T_1\to\infty$ and
+$\epsilon,\delta\to0$.
+
+\emph{(c)} combines (a) and (b); strictness holds because $\ell_tV>\Phi(V)$ for
+$V<V_t$.
+\end{proof}
+
+\begin{theorem}[constant capacity restores the static envelope]
+\label{dy:thm:const}
+In the Gaussian linear class let the capacities be constant, with arbitrary
+measurable deterministic slopes. If the limits exist and $0<V<V_0$, then
+$\Pi\le\Phi(V)$. In particular solvency at any $F\ge0$ requires $V\ge\Vb$:
+variation of trading intensity alone cannot breach the floor.
+\end{theorem}
+
+\begin{proof}
+By Cauchy--Schwarz across insiders and convexity of $\mathsf r$ it suffices to treat
+one insider with capacity $K$ and rent constant $\mathsf r$. The flow is
+$f(v,y)=\sigma_z\sqrt y-\sigma_z^2y/(2Kv)-\mathsf r$, concave in $y$, and
+\[
+ \Psi_K(v):=f(v,A(v))=c(v)-\frac{\sigma_z^2}{2K}\Bigl(\frac\Sigma v-2a\Bigr)
+ -\mathsf r
+\]
+is concave on $(0,V_0]$ with $\Psi_K\le\Phi$. Let $L$ be a supporting line of
+$\Psi_K$ at $V$, with slope $\ell$. With
+$q(v)=\partial_yf(v,A(v))=\sigma_z/(2\sqrt{A(v)})-\sigma_z^2/(2Kv)$, concavity
+in $y$ gives $f(v,y)+q(v)(A(v)-y)\le\Psi_K(v)\le L(v)$. Truncate
+$q_n=\max\{-n,\min\{q,n\}\}$. Where $q>n$, $A<\sigma_z^2/(4n^2)$ and the left
+side with $q_n$ is at most $\sigma_z^2/(2n)-\mathsf r\le
+\Psi_K(v)+\sigma_z^2/(2n)+\sigma_z^2A(v)/(2Kv)$, and
+$\sigma_z^2A(v)/(2Kv)<\sigma_z\sqrt{A(v)}/2<\sigma_z^2/(4n)$ there, because
+$q>n$ gives $\sigma_z^2/(2Kv)<\sigma_z/(2\sqrt{A(v)})$. Where $q<-n$, one has
+$v<\sigma_z^2/(2Kn)$ and, with $B=\sigma_z^2/(2Kv)-n>\sigma_z/(2\sqrt{A})$, the
+left side is at most $\sigma_z^2/(4B)-nA(v)-\mathsf r\le
+\sigma_z\sqrt\Sigma/2-nA(v)$, which lies below $\min_{[0,V_0]}L$ for large $n$.
+Hence $f(v,y)+q_n(v)(A(v)-y)\le L(v)+\varepsilon_n$ with $\varepsilon_n\to0$,
+uniformly on $(0,V_0]$. Since $G_n=\int q_n$ is $C^1$ and bounded on $[0,V_0]$,
+averaging $\varpi_t-\ell v_t\le L(0)+\varepsilon_n-\frac{d}{dt}G_n(v_t)$ gives
+$\Pi-\ell V\le L(0)$, that is, $\Pi\le\Psi_K(V)$.
+\end{proof}
+
+\begin{corollary}[the cliff under dynamic capacity]\label{dy:cor:cliff}
+With schedules in $\mathcal K_d$: for $F>F_c$ no profile is solvent; at $F_c$
+the static monopoly profile is solvent with $V=V_1$; hence the minimum solvent
+variance still jumps by $V_0-V_1$ at $F_c$. Under the concavity hypothesis of
+Theorem~\ref{dy:thm:frontier} the lower branch of the fold is the static $V_-(F)$
+for all $F\in[F_t,F_c]$, with the same square-root expansion. Without it the
+same holds on a left neighbourhood of $F_c$, because $\Phi''(V_1)<0$ and $V_1$
+is the strict global maximizer of $\mathcal H$. What changes is the low-charge
+end: on $(0,F_t)$ the lower branch is the ray $F/\ell_t$ through the origin.
+\end{corollary}
+
+\begin{remark}[relation to the capped bound of Law IV]
+For $p=1$ and a cap $K\le B$, Law IV bounds the average surplus by the common
+tangent $L_B$ of a branch below $2k$ and the static branch. That bound is
+proved at the benchmark parameters for $B\le9$ only. The common tangent itself
+is defined for every $B$. As $B\to\infty$ the
+lower contact point tends to $0$, the lower branch tends to zero, and $L_B$
+tends to the ray $\ell_tV$. Theorem~\ref{dy:thm:frontier} shows that in this limit
+the tangent is the exact frontier, and Theorem~\ref{dy:thm:hjb} that no dynamic
+schedule exceeds the static peak. The rate of approach is explicit for
+$p=1$: at a funded profit $wF_t$, $0<w<1$, the least average variance
+under the cap exceeds $wV_t$ by
+$(1-w)\sigma_z\sqrt{2\Sigma/(\ell_tB)}$ to leading order, and by a term of
+order $1/B$ in the boundary layer $1-w=O(B^{-1/2})$
+(Theorems~\ref{ca:thm:ceiling} and~\ref{ca:thm:layer}).
+\end{remark}
+
+\section{Adjustment and switching costs}
+
+\begin{theorem}[invariance of the threshold]\label{dy:thm:adj}
+Let $\Gamma_H\ge0$ be any adjustment cost. Then
+$\sup\limsup_H\Pi_H=F_c$ over $\mathcal K_d$, attained by the static monopoly
+profile; $V_1$, $F_c$, the fold and the jump $V_0-V_1$ are those of
+Theorem~\ref{dy:thm:static}. With switching cost $S$ and long-run switching rate
+$\nu$, every profile satisfies $\Pi\le\ell_tV-S\nu$, and $\nu=0$ with capacity
+eventually constant implies $\Pi\le\Phi(V)$ in the Gaussian linear class.
+\end{theorem}
+
+\begin{proof}
+$\Gamma_H\ge0$ and Theorem~\ref{dy:thm:hjb} give the upper bound; constant
+schedules pay no adjustment cost. The last sentence is
+Theorem~\ref{dy:thm:frontier}(a) and Theorem~\ref{dy:thm:const}.
+\end{proof}
+
+\begin{proposition}[Euler--Lagrange system and its golden rule]\label{dy:prop:EL}
+In the Gaussian linear class with $N=1$ and
+$\Gamma_H=\frac\gamma2\int_0^H\dot K^2\,dt$, $\gamma>0$, write $m=\beta v$. The
+problem is to maximize the long-run average of
+$m-m^2/(2Kv)-\mathsf r(K)-\frac\gamma2\dot K^2$ subject to
+$\dot v=A(v)-m^2/\sigma_z^2$. With costate $q$ for $v$, Pontryagin's conditions
+are
+\[
+ m=\Bigl(\frac1{Kv}+\frac{2q}{\sigma_z^2}\Bigr)^{-1},\qquad
+ \dot q=2aq-\frac{m^2}{2Kv^2},\qquad
+ \gamma\ddot K=\mathsf r'(K)-\frac{m^2}{2K^2v}.
+\]
+For every $\gamma>0$ this system has exactly one stationary point with $v<V_0$:
+\[
+ v=V_1,\qquad m=c(V_1),\qquad K=\frac{c(V_1)V_0}{V_1^2},\qquad
+ q=\frac{\sigma_z^2(V_0-V_1)}{2KV_1^2},\qquad\frac{m}{Kv}=\frac{V_1}{V_0}.
+\]
+It is the static monopoly of Theorem~\ref{dy:thm:static} and, by
+Theorem~\ref{dy:thm:adj}, an optimum of the average problem.
+\end{proposition}
+
+\begin{proof}
+The Hamiltonian is
+$m-m^2/(2Kv)-\mathsf r(K)-\frac\gamma2w^2+q(A(v)-m^2/\sigma_z^2)+\mu w$ with
+$w=\dot K$. Stationarity in $m$ and $w$ gives the first relation and
+$\mu=\gamma w$; $\dot q=-\partial_v$ and $\dot\mu=-\partial_K$ give the other
+two. At rest, $m=c(v)$, $q=m^2/(4aKv^2)$ and, since
+$c^2=2a\sigma_z^2(V_0-v)$, the first relation becomes
+$1=\frac{m}{Kv}\bigl(1+\frac{V_0-v}{v}\bigr)$, i.e.\ $K=cV_0/v^2$. The third
+gives $pkK^{p+1}=c^2/(2v)$. Eliminating $K$ yields
+$v^{2p+1}=2pk\,c(v)^{p-1}V_0^{p+1}$, whose unique root is $V_1$.
+\end{proof}
+
+\begin{proposition}[disposal is priced]\label{dy:prop:priced}
+In the Gaussian linear class, on any interval $[s,t]$,
+\[
+ \int_s^t\frac{x_r^2}{2K(r)}\,dr\;\text{(in expectation)}\;\ge\;
+ \frac{\sigma_z^2}{2\,\operatorname{ess\,sup}_{[s,t]}K}\,
+ \log\frac{v_s}{v_t}.
+\]
+With quadratic adjustment cost and $K(s)=K_0>0$, lowering the log-variance by
+$\Lambda>0$ within time $\tau$ costs at least
+\[
+ \min_{K_b\ge K_0}\Bigl\{\frac{\sigma_z^2\Lambda}{2K_b}
+ +\frac{\gamma(K_b-K_0)^2}{2\tau}\Bigr\}
+ \;\xrightarrow[\tau\downarrow0]{}\;\frac{\sigma_z^2\Lambda}{2K_0}>0
+\]
+(and diverges as $\tau\downarrow0$ when $K_0=0$).
+Thus the free impulsive disposal of Lemma~\ref{dy:lem:burst} is removed by any
+$\gamma>0$, and under a switching cost each capacity pulse costs $2S$.
+\end{proposition}
+
+\begin{proof}
+The expected execution flow is $\beta^2v/(2K)=\sigma_z^2y/(2Kv)$ and
+$y/v=(A(v)-\dot v)/v\ge-\dot v/v$ as $A\ge0$ on $[0,V_0]$. For the second
+claim let $K_b$ be the essential supremum; Cauchy--Schwarz gives
+$\int\dot K^2\ge(K_b-K_0)^2/\tau$.
+\end{proof}
+
+\begin{remark}
+Between the frictionless ray $\ell_tV$ and the static envelope the exact
+frontier for $0<\gamma<\infty$ or $0<S<\infty$ is the value of a two-state
+problem that we do not solve in closed form. Theorems~\ref{dy:thm:frontier},
+\ref{dy:thm:const} and \ref{dy:thm:adj} bracket it, and
+Proposition~\ref{dy:prop:priced} shows that the breach of the floor requires a
+positive switching rate or unbounded capacity excursions.
+\end{remark}
+
+\section{State-contingent capacity: a counterexample to the static threshold}
+
+\begin{theorem}[private contingent capacity moves the cliff]\label{dy:thm:sc}
+Let $N=1$ and let capacity be chosen in $\mathcal K_s$. In the Gaussian market
+take $x_t=\beta e_t$ with $\beta=c(V)/V$ and
+$K_t=(x_t^2/(2pk))^{1/(p+1)}$. The public order flow, the price and the
+stationary variance $V$ are those of the static profile, and the average
+surplus is
+\[
+ \Phi^{\rm sc}(V)=c(V)\bigl(1-\mu_p\,u(V)\bigr),\qquad
+ \mu_p=\E|Z|^{\theta}=\frac{2^{\omega}\,\Gamma(\omega+\frac12)}{\sqrt\pi}<1,
+ \quad Z\sim N(0,1).
+\]
+This is $\Phi_p$ with $k$ replaced by $\mu_p^{\,p+1}k$. Hence
+$F_c^{\rm sc}:=\max\Phi^{\rm sc}>F_c$: for every
+$F\in(F_c,F_c^{\rm sc}]$ a solvent active profile exists although no profile
+with committed capacity is solvent. Its zero-profit variance is strictly below
+$\Vb$. For $p=1$: $\mu_1=\sqrt{2/\pi}$, the floor falls from $2k$ to $4k/\pi$,
+and the peak moves from $V_1^3=2kV_0^2$ to $V_1^3=(4k/\pi)V_0^2$. For $p=2$:
+$\mu_2=2^{2/3}\Gamma(7/6)/\sqrt\pi\approx0.8309$ and
+$\mu_2^3\approx0.5736$.
+\end{theorem}
+
+\begin{proof}
+Capacity is neither observed nor priced, so the order flow and the filter
+depend on the rate only. Pathwise, Lemma~\ref{dy:lem:cost} with $s=x_t^2/2$ gives
+the cost $(p+1)p^{-\omega}k^{1/(p+1)}(x_t^2/2)^\omega$; with
+$x_t\sim N(0,c(V)^2/V)$ its expectation is $\mu_p\chi c^\theta V^{-\omega}$.
+Jensen's inequality for the strictly concave $t\mapsto t^{\omega}$ gives
+$\mu_p<(\E Z^2)^\omega=1$. Since $\Phi_p$ is strictly decreasing in $k$
+wherever $c>0$, its maximum strictly increases and its zero strictly decreases.
+The nonexistence statement is Theorem~\ref{dy:thm:hjb}.
+\end{proof}
+
+\begin{remark}[scope]
+$\Phi^{\rm sc}$ is a lower bound for the contingent-capacity envelope: nonlinear
+rates are not excluded. For $p>1$ the pathwise reduced cost is proportional to
+$|x|^{\theta}$ with $\theta>1$ and penalizes blocks; for $p=1$ it is linear in
+$|x|$, which is the instantaneous-rental cost of the comparison with
+\citet{cetin2025}, and unbounded rates are then not excluded by cost. For a
+two-state fundamental the question is settled: with privately adapted
+capacity and unrestricted order rates the least variance at net profit
+$F$ is $C_WF^2/\ln(1/F)$ to leading order, so there is no positive floor
+(Theorem~\ref{ca:thm:tele}); for the Gaussian fundamental only
+restricted floors and a public-clock profile of order $F$ are proved
+(Section~\ref{ca:sec:ou}). Within the
+linear class the fold persists, at the shifted threshold $F_c^{\rm sc}$. The
+order-flow stealth theorem is unaffected because the rate is unchanged.
+The same deviation is profitable for every insider at every $N$
+against the Law~IV equilibrium, and committed capacity is exactly the
+condition under which that equilibrium is robust to all adapted order
+rates (Proposition~\ref{ad:prop:reactive} and
+Theorems~\ref{ad:thm:A}, \ref{ad:thm:B}). A privately committed
+schedule against a frozen price rule does not raise an insider's
+payoff (Theorem~\ref{ad:thm:B}); this does not conflict with
+Theorem~\ref{dy:thm:frontier}, where the schedule is public and the
+price responds.
+\end{remark}
+
+\begin{remark}[relation to earlier work]
+\citet{cetin2025} solves the problem of one insider on a finite horizon with
+a static value and a fixed quadratic penalty on the trading rate.
+\citet{garleanupedersen2013} and \citet{banksonervoss2017} solve portfolio
+and tracking problems of a price taker with a constant quadratic cost,
+without Bayesian pricing and without a rental decision.
+\citet{pagnottaphilippon2018} model an investment in speed made once, not a
+capacity schedule in continuous time. Two general facts of optimal control
+are used in a special case: periodic or chattering controls can beat every
+steady state when the static relation between payoff and state is not
+concave, and a supergradient certificate for the ergodic
+Hamilton--Jacobi--Bellman equation bounds the long-run average by the
+global peak \citep{colonius1988,carlsonhaurieleizarowitz1991}.
+Theorem~\ref{dy:thm:frontier} and Theorem~\ref{dy:thm:hjb} are their
+instances on the variance flow of the filter; the explicit frontier, the
+invariance of $F_c$ and $V_1$, the convex-rent laws and the contingent
+profile of Theorem~\ref{dy:thm:sc} are, to our knowledge, new. A targeted
+search found no prior statement of them.
+\end{remark}
+
+\section{Summary}
+
+\begin{center}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}@{}}
+\toprule
+Law IV object & committed dynamic $K(t)$, with or without adjustment costs &
+changes that do alter it\\
+\midrule
+floor $2k$ &
+fails for the average variance: $v^*_{\rm dyn}(F)=F/\ell_t\to0$
+(Thm.~\ref{dy:thm:frontier}); restored by constant capacity (Thm.~\ref{dy:thm:const})
+and priced by adjustment costs (Prop.~\ref{dy:prop:priced}) &
+convex rent: two floors $\Vb<V_m$, Nash limit $0$ (Thms.~\ref{dy:thm:static},
+\ref{dy:thm:nash}); entry charge: floor $V_e$ (Prop.~\ref{dy:prop:entry});
+contingent capacity: $4k/\pi$ (Thm.~\ref{dy:thm:sc})\\[2pt]
+cubic $V_1^3=V_0^2V_\infty$ &
+$V_1$ unchanged (Thms.~\ref{dy:thm:hjb}, \ref{dy:thm:adj}; Prop.~\ref{dy:prop:EL}) &
+$V_1^{2p+1}=2pk\,c(V_1)^{p-1}V_0^{p+1}$; cubic again with $V_\infty\mapsto
+V_e$ under free entry\\[2pt]
+fold and collapse at $F_c$ &
+$F_c$, square-root fold and jump $V_0-V_1$ unchanged (Cor.~\ref{dy:cor:cliff}) &
+threshold rises to $F_c^{\rm sc}$ under contingent capacity; the fold itself
+persists\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{remark}[numerical verification]
+A numerical check at
+$\sigma_z=\Sigma=1$, $a=\frac14$, $k=\frac1{10}$ and $p\in\{1,2,3\}$ covers every
+closed form above; the best-response property of the Nash slope; the
+certificate inequality on a grid against the unconcavified flow; $12{,}000$
+random periodic schedules integrated with exact Riccati pieces; a burst
+sawtooth with average variance below $\Vb$ and positive surplus converging to
+$\ell_tV$; the saddle structure of the linearized system of
+Proposition~\ref{dy:prop:EL}; the contingent-capacity surplus; and a discrete-time
+Bellman iteration with piecewise-constant slope and capacity whose average
+value reproduces $F_c$. At the benchmark, for $p=1$:
+$\Vb=0.2$, $V_t=0.4159$, $V_1=0.9283$, $F_c=0.3922$, $F_c^{\rm sc}=0.4656$; for
+$p=2$: $\Vb=0.3892$, $V_m=0.5805$, $V_t=0.7355$, $V_1=1.1574$, $F_c=0.3674$,
+$F_c^{\rm sc}=0.4186$.
+\end{remark}
+
+\endgroup

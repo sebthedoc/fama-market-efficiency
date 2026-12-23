@@ -1,0 +1,861 @@
+\chapter[Filter regularity for nonlinear and linear order flow]{Filter regularity for bounded nonlinear and unbounded linear order flow}\label{app:filter_reg}
+
+% ===== module fr1 =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\F}{}\renewcommand{\F}{\mathcal F}
+\providecommand{\G}{}\renewcommand{\G}{\mathcal G}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\Q}{}\renewcommand{\Q}{\mathbb Q}
+\providecommand{\X}{}\renewcommand{\X}{\mathfrak X}
+\providecommand{\conc}{}\renewcommand{\conc}{\operatorname{conc}}
+\providecommand{\hb}{}\renewcommand{\hb}{\bar h}
+The pathwise second law of Chapter~\ref{ch:mechanism-fragility} rests
+on the regular filter assumption, whose clauses (R1) to (R7) are
+listed in Section~\ref{sec:filter-regularity}. That section verifies
+them when the observation is linear with a constant loading, and its
+closing Remark~\ref{fr:rem:scope} names nonlinear order flow and
+history-dependent loadings as the cases beyond its method. This
+appendix treats both for a scalar state. Its first part
+(Sections~\ref{mod:fr1} to~\ref{fr1:sec:proofs}) covers bounded
+nonlinear channels when the state has a Brownian component. Its second
+part (Sections~\ref{lf:sec:results} to~\ref{lf:sec:scope}) covers the
+unbounded linear response $\mathsf T_t(\mu_t-p_t)$ with a
+history-dependent loading, for a linear state whose diffusion
+coefficient may vanish.
+
+In the first part, for a scalar state with diffusion
+coefficient $S>0$ and an order-flow drift $h_t(\mu_t)$ that is
+bounded and smooth in the state and may depend on the public history
+through bounded predictable loadings and a continuous public feedback
+variable $p_t$, all seven clauses hold (Theorem~\ref{fr1:T:reg}), the
+entropy balance holds path by path, and under a moment condition it
+holds in expectation with a square-integrable martingale fluctuation
+term (Theorem~\ref{fr1:T:bal}). The proof removes the stochastic
+integral by a gauge transformation, bounds the resulting random
+parabolic equation by a Duhamel argument with Gaussian envelopes,
+obtains the lower envelope from Girsanov's theorem and Jensen's
+inequality, and bounds the Fisher information by the first variation
+of the flow.
+
+In the second part the filter is a Gaussian convolution whose
+variance solves a Riccati equation driven by the squared loading along
+the observed path (Theorem~\ref{lf:T:rep}). For loadings and intercepts
+that are square integrable in time on almost every path, with no bound
+and no moment condition, all seven clauses, the pathwise entropy
+balance and the Ville inequality hold (Theorem~\ref{lf:T:reg}), and
+the balance holds in expectation under an integrability condition that
+every bounded loading satisfies (Theorem~\ref{lf:T:exp},
+Corollaries~\ref{lf:C:gauss} and~\ref{lf:C:bdd}). The closed loop in
+which the price is the conditional mean exists for a bounded loading
+and a Gaussian prior (Proposition~\ref{lf:P:loop}).
+
+The theorems of both parts are statements about the filter of a given
+order-flow rule. They do not construct an equilibrium. The linear
+equilibrium rules of the earlier chapters are unbounded; with a
+constant loading they are covered by
+Section~\ref{sec:filter-regularity}, and with a history-dependent
+loading by the second part. Remark~\ref{fr1:R:strategic} states which
+strategic order flows the first part covers,
+Remark~\ref{fr1:R:scope6} lists what it leaves open, and
+Remark~\ref{lf:R:scope} gives the status after both parts. The sum of a
+linear and a bounded nonlinear channel is covered by neither part.
+
+\emph{Relation to earlier work.} The general theory is classical: the
+equation for the unnormalized conditional density and its regularity
+\citep{pardoux1979,rozovskylototsky2018}, the innovation representation
+\citep{fujisakikallianpurkunita1972}, Gaussian bounds for
+fundamental solutions of parabolic equations
+\citep{aronson1967,aronson1968}, conditionally Gaussian filtering
+\citep{liptsershiryaev2001,liptsershiryaev2001b}, and the
+Gaussian-convolution filtering representation with finite-dimensional
+sufficient statistics for linear systems with arbitrary non-Gaussian
+initial conditions \citep{makowski1986} (see also \citealp{benes1981}).
+Theorem~\ref{fr1:T:reg} does not add
+to that theory. It verifies clauses (R1) to (R7) for the model at hand,
+with an explicit adapted envelope constant, in the form that the
+entropy balance needs. In the second part, a targeted literature search
+found no earlier derivation combining an unbounded history-dependent
+loading with the pathwise Riccati variance and the entropy and
+Fisher-information clauses (R1) to (R7) in the form of
+Theorems~\ref{lf:T:rep}--\ref{lf:T:exp}. Likewise, no earlier statement
+of the envelope \eqref{fr1:eq:env} with its explicit constant, of
+Theorem~\ref{fr1:T:bal} or of Corollary~\ref{fr1:C:floor} was found;
+novelty is claimed, to our knowledge, for these model-specific
+statements only.
+
+\section{Setting, assumptions and results}\label{mod:fr1}
+
+\subsection{Model}
+Notation follows Section~\ref{sec:filter-regularity}:
+$\varphi_v(z)=(2\pi v)^{-1/2}e^{-z^2/(2v)}$, primes are derivatives in
+$x$, and $C_b^k$ is the space of bounded functions with bounded
+continuous derivatives up to order $k$. Throughout this appendix $T$ is
+a time horizon, as in the first section of
+Chapter~\ref{ch:mechanism-fragility}, and not a trading capacity; $x$
+is the state variable; $h$ is the observation drift; $A_t$ is the
+envelope process of Theorem~\ref{fr1:T:reg} and not the function
+$A(V)$ of Chapter~\ref{sec:cap}; and $\kappa(\cdot)$ is the modulus of
+clause (H3) below, while the constant called $\kappa$ in the stopped
+scalar noise floor of Chapter~\ref{ch:mechanism-fragility} appears
+here only as $\ell^2$.
+
+\begin{assumption}[state and initial law]\label{fr1:A:state}
+The state solves $d\mu_t=b(\mu_t)\,dt+\sqrt S\,dW_t$ with $S>0$,
+$b(x)=-ax+b_0(x)$, $a\in\R$ and $b_0\in C_b^2$. The law of $\mu_0$ has a
+density $f_0\in C^2$ and there are constants $k_0,K_0>0$ and
+$0<s_-,s_+<\infty$ such that, for all $x$ and $j=0,1,2$,
+\[
+ f_0(x)\ge k_0e^{-x^2/(2s_-)},\qquad
+ |f_0^{(j)}(x)|\le K_0e^{-x^2/(2s_+)},\qquad
+ |f_0'(x)|\le K_0(1+|x|)f_0(x).
+\]
+\end{assumption}
+Every $\Gamma_0*\varphi_{v_0}$ with $v_0>0$ and $\Gamma_0$ a compactly
+supported probability measure satisfies the three bounds; finite
+Gaussian mixtures with a common variance are the case of finite
+support.
+
+\begin{assumption}[observation]\label{fr1:A:obs}
+Let $(\Omega,\G,(\G_t),\Pp)$ satisfy the usual conditions and carry a
+$\G_0$-measurable $\mu_0$, two independent $(\G_t)$ Brownian motions
+$W$ and $B$, and a continuous $(\G_t)$ adapted process $Y$ with
+\[
+ dY_t=h_t(\mu_t)\,dt+dB_t,\qquad Y_0=0 .
+\]
+Let $(\F_t)\subseteq(\G_t)$ be the usual augmentation of the filtration
+of $Y$, and
+\[
+ h_t(x)=\sum_{j=1}^m\theta_t^j\psi_j(x)+h^\flat(x,p_t).
+\]
+Here $\theta^j$ are $(\F_t)$ predictable with $|\theta^j|\le1$, $p$ is a
+continuous $(\F_t)$ adapted process with values in $\R^n$, and:
+\begin{enumerate}[label=(H\arabic*)]
+\item $\psi_j\in C_b^3$, and $x\psi_j'$, $x\psi_j''$ are bounded if
+ $a\ne0$;
+\item $h^\flat$ is measurable, four times continuously differentiable
+ in $x$, and $|\partial_x^jh^\flat|\le\hb$ for $j\le3$;
+\item there is a nondecreasing $\kappa:[0,\infty)\to[0,\infty)$ with
+ $\|(1+|a||x|)\,\partial_x^jh^\flat(\cdot,p)\|_{L^2(\R)}\le\kappa(|p|)$
+ for $j=1,\dots,4$.
+\end{enumerate}
+Put $\hb$ also for a bound of $|h_t(x)|$ and $\ell$ for a bound of
+$|\partial_xh_t(x)|$.
+\end{assumption}
+The first summand is a finite number of bounded response shapes with
+bounded public, history dependent loadings; it needs no decay. The
+second is a general bounded response to the state and a public
+variable, for instance $h^\flat(x,p)=\varsigma(c_0(x-p))$ with
+$c_0>0$ and a sigmoid $\varsigma$ such as $\tanh$ or $\arctan$, for
+which (H3) holds with $\kappa(|p|)=C(1+|a||p|)$. With the order flow
+of Chapter~\ref{sec:cap}, $dQ_t=\mathsf x(\mu_t,p_t)\,dt
++\sigma_z\,dW^z_t$ for an informed order rate $\mathsf x$, one has
+$Y=Q/\sigma_z$ and $h=\mathsf x/\sigma_z$.
+
+\begin{remark}[feedback on the observation path]\label{fr1:R:weak}
+The loadings $\theta^j$ and the feedback variable $p$ may be arbitrary
+functionals of the past of $Y$, subject to predictability and
+continuity. The observation equation is then a stochastic functional
+equation for $Y$, and Assumption~\ref{fr1:A:obs} takes a solution as
+given, on some filtered space: $Y$ is required to be adapted to
+$(\G_t)$, and it is not required to be a functional of
+$(\mu_0,W,B)$. This is the weak formulation. It is the appropriate
+one, because an equation with a bounded drift that depends on the past
+of the solution need not have a strong solution. A weak solution
+always exists: on a space where $(W,Y)$ is a Brownian motion
+independent of $\mu_0$, with $\theta^j$ and $p$ prescribed
+nonanticipative functionals of $Y$, the exponential $\Lambda$ of
+Step~1 of the proof of Theorem~\ref{fr1:T:reg} is a martingale because
+$h$ is bounded, and under the measure with density $\Lambda_T$ the
+process $B=Y-\int_0^\cdot h_s(\mu_s)\,ds$ is a Brownian motion
+independent of $(\mu_0,W)$ by Girsanov's theorem. The proofs below use
+only the properties displayed in Assumption~\ref{fr1:A:obs}. The filter
+is computed with respect to the filtration of $Y$ itself, so no
+hypothesis that two observation histories coincide is needed, in
+contrast with the reduction to a linear channel in
+Remark~\ref{fr:rem:jumps}.
+\end{remark}
+
+\begin{definition}[gauge field]\label{fr1:D:gauge}
+$\displaystyle
+ \phi_t(x)=\int_0^th_s(x)\,dY_s-\tfrac12\int_0^th_s(x)^2\,ds$, and, for
+$T>0$,
+\[
+ \Phi_T=\sup_{t\le T}\Big(\sup_x\Big[\sum_{j=1}^3|\partial_x^j\phi_t(x)|
+ +|a|\,|x\,\partial_x\phi_t(x)|+|a|\,|x\,\partial_x^2\phi_t(x)|\Big]
+ +|\phi_t(0)|\Big).
+\]
+\end{definition}
+
+\begin{lemma}[regularity of the gauge field]\label{fr1:L:gauge}
+Under Assumption~\ref{fr1:A:obs} the field $\phi$ has a version such that
+$\partial_x^j\phi_t(x)$, $j\le3$, are jointly continuous in $(t,x)$
+and $(\F_t)$ adapted, $\Phi_T<\infty$ almost surely, and for every
+continuous $(\G_t)$ semimartingale $\xi$ whose martingale part has
+zero covariation with $Y$,
+\begin{equation}\label{fr1:eq:IV}
+ \phi_t(\xi_t)=\int_0^th_s(\xi_s)\,dY_s-\tfrac12\int_0^th_s(\xi_s)^2ds
+ +\int_0^t\partial_x\phi_s(\xi_s)\,d\xi_s
+ +\tfrac12\int_0^t\partial_x^2\phi_s(\xi_s)\,d\langle\xi\rangle_s .
+\end{equation}
+If moreover $\E\int_0^T\kappa(|p_s|)^8ds<\infty$, then
+$\E\Phi_T^8<\infty$.
+\end{lemma}
+\begin{proof}
+Write $dY=h_s(\mu_s)\,ds+dB$. The part of $\phi$ of bounded variation
+is $\int_0^th_s(x)[h_s(\mu_s)-\tfrac12h_s(x)]\,ds$; its derivatives up
+to order three are bounded by $C\hb^2T$, and its weighted derivatives
+by $C\hb\int_0^T(1+\kappa(|p_s|))ds$, because (H3) and the embedding
+$\|F\|_\infty\le\|F\|_{H^1(\R)}$ give
+$|x\,\partial_x^jh^\flat(x,p)|\le C\kappa(|p|)$ for $j=1,2$ when $a\ne0$.
+In this proof $C$ depends also on $m$, on
+$\max_j\|\psi_j\|_{C_b^3}$, on $\max_j\|x\psi_j'\|_\infty$ and
+$\max_j\|x\psi_j''\|_\infty$ when $a\ne0$, and on $\ell$, which enters
+through the term $x(\partial_xh_s)^2$ of the weighted second derivative.
+This part is a field of bounded variation in $t$ with a density that
+is three times continuously differentiable in $x$ with locally bounded
+derivatives, and formula \eqref{fr1:eq:IV} for it is the special case of
+the generalised It\^o formula cited below in which the field has no
+martingale part.
+
+\emph{Separable part.} With $\Theta_t^j=\int_0^t\theta^j_s\,dB_s$ the
+martingale part is $\sum_j\psi_j(x)\Theta_t^j$, whose derivatives are
+bounded by $\max_j\|\psi_j\|_{C^3}\sum_j\sup_{t\le T}|\Theta^j_t|$, and
+similarly with the weights. Formula \eqref{fr1:eq:IV} for this part is the
+product rule applied to $\psi_j(\xi_t)\Theta_t^j$ and to
+$\psi_j\psi_l(\xi_t)\int_0^t\theta^j\theta^l\,ds$; the covariation of
+$\psi_j(\xi)$ with $\Theta^j$ vanishes by hypothesis.
+
+\emph{Nonseparable part.} For $j=1,2,3$ the integrands
+$\partial_x^jh^\flat(\cdot,p_s)$, and
+$x\,\partial_x^jh^\flat(\cdot,p_s)$ for $j=1,2$ when $a\ne0$, are
+predictable with values in $H^1(\R)$ and norm at most
+$C\kappa(|p_s|)$, which is locally bounded in $s$. Their stochastic
+integrals $F^j_t=\int_0^t\partial_x^jh^\flat(\cdot,p_s)\,dB_s$ are
+continuous local martingales in $H^1(\R)$
+\citep[Chapter~4]{dapratozabczyk1992}, so
+$\sup_{t\le T}\|F_t^j\|_{H^1}<\infty$ almost surely, and
+$\partial_xF^j=F^{j+1}$ for $j=1,2$ since differentiation is bounded
+from $H^1$ to $L^2$. Put
+$N_t(x)=\int_0^th^\flat(0,p_s)\,dB_s+\int_0^xF_t^1(z)\,dz$. By the
+stochastic Fubini theorem $N_t(x)$ is a version of
+$\int_0^th^\flat(x,p_s)\,dB_s$, it is three times continuously
+differentiable in $x$ with $\partial_x^jN=F^j$, and the sup norms of
+$F^j$ and of the weighted fields are bounded by their $H^1$ norms.
+Formula \eqref{fr1:eq:IV} for $N$ is the generalised It\^o formula of
+\citet[Section~3.3]{kunita1990}: the local characteristic
+$h^\flat(x,p_s)h^\flat(y,p_s)$ of $N$ has bounded derivatives up to
+order three in each variable, and the cross covariation term of that
+formula vanishes by hypothesis.
+
+\emph{Adaptedness.} The decomposition $dY=h_s(\mu_s)\,ds+dB$ gives a
+jointly continuous version that is adapted to $(\G_t)$. At each fixed
+$(t,x)$ this version agrees almost surely with
+$\int_0^th_s(x)\,dY_s-\tfrac12\int_0^th_s(x)^2ds$, which is
+$\F_t$-measurable because the integrand is $(\F_t)$ predictable and
+$Y$ is an $(\F_t)$ semimartingale. Since $\F_t$ contains the null sets,
+$\phi_t(x)$ is $\F_t$-measurable, and so are its derivatives in $x$,
+which are limits of difference quotients.
+
+\emph{Moments.} $\sup_t|\Theta_t^j|$ has all moments, and by the
+Burkholder inequality in Hilbert space
+$\E\sup_{t\le T}\|F_t^j\|_{H^1}^8\le C\,\E(\int_0^T\kappa(|p_s|)^2ds)^4
+\le CT^3\E\int_0^T\kappa(|p_s|)^8ds$.
+\end{proof}
+
+\subsection{Results}
+For the conditional density $f_t$ of $\mu_t$ given $\F_t$ use the
+notation of Section~\ref{sec:filter-regularity}, with the linear
+response $c(x-m_t)$ of that section replaced by
+$u_t=h_t-\pi_th_t$, as in the general definition at the beginning of
+Chapter~\ref{ch:mechanism-fragility}:
+$\bar B_t=Y_t-\int_0^t\pi_sh_s\,ds$, $H_t=-\int f_t\log f_t$,
+$I_t=\tfrac12\pi_tu_t^2$, $g_t=-\int f_t\log f_t\,u_t$,
+$J_t=\int(f_t')^2/f_t$, $V_t=\pi_t(x-\pi_tx)^2$,
+$L^*f=-(bf)'+\tfrac S2f''$. Clauses (R1) to (R7) are those listed in
+Section~\ref{sec:filter-regularity}, read with this $u_t$ and with
+jump intensity zero, so that the clauses on the compensated jump
+integral and on the translated entropy term are void.
+
+\begin{theorem}[regular filter for bounded nonlinear channels]\label{fr1:T:reg}
+Let Assumptions~\ref{fr1:A:state} and~\ref{fr1:A:obs} hold and fix $T>0$.
+There is a version $f_t(x)$ of the conditional density, jointly
+continuous in $(t,x)$ together with $f'$ and $f''$, and a finite,
+adapted, continuous, nondecreasing process $A_t\ge1$ on $[0,T]$ such that, for all
+$s\le t\le T$, $x\in\R$ and $j=0,1,2$,
+\begin{equation}\label{fr1:eq:env}
+ A_t^{-1}e^{-A_tx^2}\le f_s(x),\qquad
+ |f_s^{(j)}(x)|\le A_te^{-x^2/A_t},\qquad J_s\le A_t .
+\end{equation}
+The filter satisfies \textup{(R1)--(R7)} on $[0,T]$ with the
+localisers $\tau_n=\inf\{t\le T:A_t>n\}$, $\inf\emptyset=\infty$. One
+may take
+\begin{equation}\label{fr1:eq:Aform}
+ \log A_T\le C_0\big(1+\Phi_T^4+\sup_{t\le T}|\log\varrho_t|\big),
+ \qquad \varrho_t=\exp\Big(\int_0^t\pi_sh_s\,dY_s
+ -\tfrac12\int_0^t(\pi_sh_s)^2ds\Big),
+\end{equation}
+with $C_0$ depending only on $a,S,T,\|b_0\|_{C^2}$ and the constants of
+Assumption~\ref{fr1:A:state}.
+\end{theorem}
+
+\begin{theorem}[entropy balance]\label{fr1:T:bal}
+Under the hypotheses of Theorem~\ref{fr1:T:reg}, simultaneously for
+$t\le T$,
+\[
+ H_t-H_0+\int_0^tI_r\,dr=\int_0^tP_r\,dr+M_t,\qquad
+ P_t=\pi_t(b')+\tfrac S2J_t,\qquad M_t=\int_0^tg_r\,d\bar B_r,
+\]
+with $I_t\le\min\{2\hb^2,\tfrac12\ell^2V_t\}$ and
+$P_t\ge-a-\|b_0'\|_\infty+\tfrac S2V_t^{-1}$, and the Ville inequality
+of Chapter~\ref{ch:mechanism-fragility} applies. If in addition
+$\E\int_0^T\kappa(|p_s|)^8ds<\infty$ (automatic when
+$h^\flat=0$ or $\kappa$ is bounded), then
+$\E\sup_{t\le T}H_t^2<\infty$, $M$ is a square-integrable martingale,
+$\E\int_0^TJ_t\,dt<\infty$ and
+\[
+ \E H_t-\E H_0+\int_0^t\E I_r\,dr
+ =\int_0^t\E\big[\pi_r(b')+\tfrac S2J_r\big]dr .
+\]
+\end{theorem}
+
+\begin{corollary}[noise floor for nonlinear order flow]\label{fr1:C:floor}
+Let $b_0=0$, $a\ge0$ and $\ell>0$. Then $2I_t\le\ell^2V_t$, so the
+stopped scalar noise floor of Chapter~\ref{ch:mechanism-fragility}
+holds with its constant $\kappa$ equal to $\ell^2$ and with $\bar K=0$:
+for a public stopping time $\tau$ with $0<\E\tau<\infty$ satisfying the
+hypotheses of that corollary,
+\[
+ \bar V\ge\frac{\sqrt{\mathsf A^2+\ell^2S}-\mathsf A}{\ell^2},\qquad
+ \mathsf A=a+\frac{\E(H_\tau-H_0)}{\E\tau}.
+\]
+Under the moment condition of Theorem~\ref{fr1:T:bal} every stopping
+time $\tau\le T$ with $\E\tau>0$ satisfies these hypotheses.
+\end{corollary}
+\begin{proof}
+For independent copies $X,X'$ with density $f_t$,
+$2I_t=\operatorname{Var}h_t(X)=\tfrac12\E(h_t(X)-h_t(X'))^2
+\le\tfrac12\ell^2\E(X-X')^2=\ell^2V_t$. Under the moment condition,
+$M$ is a square-integrable martingale on $[0,T]$ and
+$\E\sup_{t\le T}|H_t|<\infty$ by Theorem~\ref{fr1:T:bal}, the rates $I$
+and $\pi(b')$ are bounded, and $\E\int_0^TV_t\,dt<\infty$, which are
+the hypotheses of the expectation form of the Ville inequality and of
+the corollary for $\tau\le T$.
+\end{proof}
+
+\begin{remark}[strategic order flow: what is covered]\label{fr1:R:strategic}
+Theorems~\ref{fr1:T:reg} and~\ref{fr1:T:bal} apply to the order flow
+$dQ_t=\mathsf x_t\,dt+\sigma_z\,dW^z_t$ of an informed trader (here
+$\lambda$ is a price coefficient, as in Chapter~\ref{sec:cap}) whenever
+the rate has the form $\mathsf x_t=\sigma_zh_t(\mu_t)$ with $h$ as in
+Assumption~\ref{fr1:A:obs}: a bounded function of the current state
+whose shape may depend on the public history, in particular a bounded
+smooth Markov feedback $\mathsf x(\mu_t,p_t)$ on the state and a public
+price $p_t$ that is itself a continuous functional of the order-flow
+path. The rule may be an equilibrium rule or any other rule; the
+theorems take it as given. An example is a bounded sigmoid rate
+$\mathsf x=\sigma_z\varsigma(c_0(\mu_t-p_t))$ against the frozen linear
+price rule $dp_t=-ap_t\,dt+\lambda\,dQ_t$ of Section~\ref{mod:ad}:
+there $p$ is an explicit continuous functional of the order-flow
+path, $\kappa(|p|)\le C(1+|a||p|)$ and, for a deterministic initial
+value $p_0$ (or $\E|p_0|^8<\infty$), $\sup_{t\le T}\E|p_t|^8<\infty$,
+so the moment condition of Theorem~\ref{fr1:T:bal} holds. If the
+feedback variable is the Bayesian price $p_t=\pi_tx$, the drift
+depends on the filter that it generates, and the theorems apply to
+every solution of this closed loop in the sense of
+Assumption~\ref{fr1:A:obs}; the moment condition then holds because
+$\E|\pi_tx|^8\le\E|\mu_t|^8$. Existence of a solution of the closed
+loop is not proved here.
+
+Four cases are not covered by these two theorems. First, unbounded
+rates, among them the linear equilibrium rules $\mathsf x=b(\mu-p)$ of
+Chapter~\ref{sec:cap}. With constant $b$ these fall under
+Section~\ref{sec:filter-regularity}, and with a history-dependent
+loading $b_t$ and a linear state under Theorems~\ref{lf:T:rep}
+to~\ref{lf:T:exp}; an unbounded rate that is not affine in the state,
+and the sum of a linear and a bounded nonlinear rate, remain uncovered.
+Second, rates that depend on
+private information other than the current state, such as the
+trader's own past orders beyond what the public history reveals, a
+private randomization, or a second private signal: then $h_t(\cdot)$
+is not a public function. Third, a bounded nonlinear rate with a state
+without a Brownian component ($S=0$); for the linear rate $S=0$ is
+allowed in Theorem~\ref{lf:T:reg}. Fourth, existence of an equilibrium in bounded strategies is
+not addressed: no result of this monograph exhibits one, so the
+theorems cover bounded strategic order flow conditionally on its
+being specified.
+\end{remark}
+
+\begin{remark}[which conditions are essential]\label{fr1:R:essential}
+The conditions are sufficient. Their roles in the proof are as
+follows.
+\begin{enumerate}[label=(\roman*)]
+\item $S>0$ is used twice: the Gaussian kernel must smooth at rate
+ $(t-s)^{-1/2}$ in Lemma~\ref{fr1:L:frozen}(i), and the lower envelope
+ carries the relative entropy $\mathsf M^2T/(2S)$. The case $S=0$ is not
+ covered for nonlinear channels. For the linear channel of
+ Section~\ref{lf:sec:results} it is covered, because the Gaussian
+ factor of the initial law keeps the conditional variance positive.
+\item Boundedness of $h$ gives the reference measure without a
+ Novikov condition, $|u_t|\le2\hb$, a bounded information rate, and
+ the trivial form of (R6). Linear $h$ is unbounded and is covered by
+ the Gaussian convolution argument of
+ Section~\ref{sec:filter-regularity} for constant loadings and by
+ Theorem~\ref{lf:T:reg} for history-dependent loadings, where the
+ reference measure is built on stochastic intervals
+ (Lemma~\ref{lf:L:nov}). A channel
+ that is the sum of a linear and a bounded nonlinear part is covered
+ by neither proof: its gauge field has a derivative that is linear in
+ $x$ with a path dependent coefficient, and the Gaussian reference
+ kernel below would have to be replaced by the conditional Kalman
+ kernel, that is by the kernel of the Riccati flow of
+ Lemma~\ref{lf:L:fk}. Drifts of superlinear growth are outside the method.
+\item Three bounded derivatives of $h$ in $x$ bound the coefficients
+ of the gauged equation and their first derivatives. The $L^2$
+ conditions (H3) are used only to bound a stochastic integral field
+ uniformly in $x\in\R$; they are not needed for separable responses.
+ Without them the gauge derivatives still grow more slowly than every
+ power of $|x|$, but the argument would need kernels for drifts of
+ sublinear growth, which is not done here.
+\item The weights $|a||x|$ appear only when $a\ne0$. They come from
+ the term $ax\,\partial_x\phi$ in the potential of the gauged
+ equation. Any sigmoid response satisfies them.
+\item The $C^2$ regularity, the Gaussian envelopes and the linear
+ growth of the score of $f_0$ make the clauses hold on the closed
+ interval $[0,T]$. They are not expected to be needed on $[t_0,T]$ with
+ $t_0>0$: the gauged equation is uniformly parabolic in divergence
+ form with bounded lower-order coefficients, so the two-sided Gaussian
+ bounds of \citet{aronson1967,aronson1968} hold for its fundamental
+ solution and give the envelope \eqref{fr1:eq:env} for $j=0$ whenever
+ $f_0$ is bounded with Gaussian tails. The derivative clauses on
+ $[t_0,T]$ would follow from kernel derivative bounds; this variant is
+ not proved here. At $t=0$ some regularity of $f_0$ is needed for the
+ time integrability in (R5), because $\|f_t''\|$ is of order $t^{-1}$
+ for rough data.
+\item The scalar setting is for notation. In $\R^d$ with a constant
+ $\Sigma\succ0$, a bounded $C^2$ perturbation of a linear drift and
+ finitely many bounded channels, the same steps apply with the matrix
+ Ornstein--Uhlenbeck kernel and the matrix first variation. This
+ extension is not proved here.
+\end{enumerate}
+\end{remark}
+
+\section{The frozen parabolic problem}
+
+Fix $a\in\R$, $S>0$, $T>0$ and $\mathsf M\ge1$. Let
+$\beta,c:[0,T]\times\R\to\R$ be continuous, with
+$\beta,\partial_x\beta,\partial_x^2\beta,c,\partial_xc$ continuous and
+bounded by $\mathsf M$ in absolute value, and let $f_0$ be as in
+Assumption~\ref{fr1:A:state}. Let $w$ be a Brownian motion and $X_0$ an
+independent variable with density $f_0$, and
+\[
+ dX_s=(-aX_s+\beta(s,X_s))\,ds+\sqrt S\,dw_s,\qquad
+ G_t=\exp\int_0^tc(s,X_s)\,ds,\qquad m_t(\psi)=\E[\psi(X_t)G_t].
+\]
+Write $\sigma_\tau^2=S\int_0^\tau e^{-2as}ds$,
+$g_\tau(y,x)=\varphi_{\sigma_\tau^2}(x-e^{-a\tau}y)$ for the
+Ornstein--Uhlenbeck transition density (a function of two arguments,
+not to be confused with the coefficient $g_t$ of the entropy
+fluctuations),
+$P_\tau\psi(y)=\int\psi(x)g_\tau(y,x)\,dx$ and
+$P_\tau^*q(x)=\int q(y)g_\tau(y,x)\,dy$. Put
+\[
+ \omega_t=e^{2|a|t}(s_++2St),\qquad E_t(x)=\varphi_{\omega_t}(x),
+\]
+and let $\X$ be the space of continuous $q$ on $[0,T]\times\R$ with
+$\|q\|_t:=\sup_x|q_t(x)|/E_t(x)$ bounded in $t$. Constants $C$ depend
+only on $a,S,T,s_\pm,k_0,K_0$.
+
+\begin{lemma}[Gaussian kernel on Gaussian envelopes]\label{fr1:L:kernel}
+For $0\le s<t\le T$, $\tau=t-s$ and $x\in\R$:
+\begin{enumerate}[label=(\alph*)]
+\item $\int E_s(y)\,g_\tau(y,x)\,dy\le CE_t(x)$ and
+ $\int E_s(y)\,|\partial_xg_\tau(y,x)|\,dy\le C\tau^{-1/2}E_t(x)$;
+\item $\partial_yg_\tau(y,x)=-e^{-a\tau}\partial_xg_\tau(y,x)$, and
+ $\partial_xP_\tau^*q=e^{a\tau}P_\tau^*(q')$ for $q\in C^1$ with
+ $q,q'$ bounded by multiples of $E_s$;
+\item $\int|\partial_xg_\tau(y,x)|\,dx\le C\tau^{-1/2}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Because $\varphi_v(z)=\sqrt2\,e^{-z^2/(4v)}\varphi_{2v}(z)$ and, for every
+$v>0$, $\sup_z(|z|/v)\allowbreak e^{-z^2/(4v)}=\allowbreak\sqrt{2/(ev)}$, one has
+$g_\tau\le\sqrt2\,\varphi_{2\sigma_\tau^2}(x-e^{-a\tau}y)$ and
+$|\partial_xg_\tau|\le(2/\sqrt{e\sigma_\tau^2})\,
+\varphi_{2\sigma_\tau^2}(x-e^{-a\tau}y)$, with
+$\sigma_\tau^2\ge S\tau e^{-2|a|T}$. The integral
+$\int\varphi_{\omega_s}(y)\allowbreak\varphi_{2\sigma_\tau^2}(x-e^{-a\tau}y)\,dy$ is the
+density at $x$ of $e^{-a\tau}\xi+\zeta$ for independent centred
+Gaussians of variances $\omega_s$ and $2\sigma_\tau^2$, that is
+$\varphi_{v}(x)$ with $v=e^{-2a\tau}\omega_s+2\sigma_\tau^2$. By the choice
+of $\omega$,
+\[
+ e^{-2|a|T}s_+\le v\le e^{2|a|\tau}e^{2|a|s}(s_++2Ss)
+ +2S\tau e^{2|a|\tau}\le \omega_t ,
+\]
+and $\varphi_v\le\sqrt{\omega_t/v}\,\varphi_{\omega_t}$ for $v\le \omega_t$. This is
+(a). The first identity in (b) is the chain rule. The substitution
+$y=e^{a\tau}(x-z)$ gives
+$P_\tau^*q(x)=e^{a\tau}\int q(e^{a\tau}(x-z))\varphi_{\sigma_\tau^2}(z)\,dz$,
+which can be differentiated under the integral. (c) is
+$\int|z|\sigma^{-2}\varphi_{\sigma^2}(z)\,dz=\sqrt{2/(\pi\sigma^2)}$.
+\end{proof}
+
+\begin{lemma}[singular Gronwall inequality]\label{fr1:L:gronwall}
+If $N:[0,T]\to[0,\infty)$ is bounded and measurable and
+$N(t)\le A+D\int_0^t(t-s)^{-1/2}N(s)\,ds$ for $t\le T$, then
+$N(t)\le A(1+2D\sqrt T)e^{\pi D^2t}$.
+\end{lemma}
+\begin{proof}
+Substituting the inequality into itself and using
+$\int_u^t(t-s)^{-1/2}(s-u)^{-1/2}ds=\pi$ gives
+$N(t)\le A(1+2D\sqrt t)+\pi D^2\int_0^tN(u)\,du$, and the classical
+Gronwall inequality applies.
+\end{proof}
+
+\begin{lemma}[frozen equation]\label{fr1:L:frozen}
+In the setting above, for every $t\le T$ the measure $m_t$ has a
+density $r_t$, and:
+\begin{enumerate}[label=(\roman*)]
+\item $r,r',r''$ are jointly continuous on $[0,T]\times\R$ and
+ $|\partial_x^jr_t(x)|\le Ce^{C\mathsf M^2}E_t(x)$ for $j=0,1,2$;
+\item $r\in C^{1,2}([0,T]\times\R)$ and
+ $\partial_tr=\tfrac S2r''-((-ax+\beta)r)'+cr$, $r_0=f_0$;
+\item $r_t(x)\ge k_0\exp\{-(|a|+2\mathsf M)T-\mathsf M^2T/(2S)
+ -e^{2|a|T}(x^2+ST)/(2s_-)\}$;
+\item for $t\le T$ and $\varpi\in C^1(\R)$ with $|\varpi'|\le\ell_\varpi$,
+ \[
+  \int\frac{((e^{\varpi}r_t)')^2}{e^{\varpi}r_t}\,dx
+  \le\E\big[e^{\varpi(X_t)}G_t\,\mathcal H_t^2\big]
+  \le C\exp\{C(\mathsf M^2+\ell_\varpi^2)+|\varpi(0)|\},
+ \]
+ where
+ $\mathcal H_t=\Upsilon_t^{-1}\big[\tfrac{f_0'}{f_0}(X_0)
+ +\int_0^t(\partial_xc-\partial_x^2\beta)(s,X_s)\,\Upsilon_s\,ds\big]
+ +\varpi'(X_t)$ and
+ $\Upsilon_s=\exp\int_0^s(-a+\partial_x\beta(v,X_v))\,dv$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Density and mild equation.} By Girsanov's theorem with the
+bounded drift $\beta$, the law of $X_t$ is equivalent to that of the
+Ornstein--Uhlenbeck process started from $f_0$, which has a density.
+Since $G_t\le e^{\mathsf MT}$, $m_t$ has a density $r_t$ with
+$\|r_t\|_{L^1}\le e^{\mathsf MT}$. Fix $t$ and $\psi\in C_c^\infty$. The
+function $\Psi_s=P_{t-s}\psi$ solves
+$\partial_s\Psi_s+\tfrac S2\Psi_s''-ay\Psi_s'=0$, so It\^o's formula
+for $\Psi_s(X_s)G_s$ on $[0,t]$ gives, after taking expectations,
+\[
+ m_t(\psi)=m_0(P_t\psi)+\int_0^tm_s\big(\beta_s\,\partial_yP_{t-s}\psi
+ +c_sP_{t-s}\psi\big)\,ds .
+\]
+By Lemma~\ref{fr1:L:kernel}(b),(c) and Fubini's theorem this is, for
+almost every $x$,
+\begin{equation}\label{fr1:eq:mild}
+ r_t=P_t^*f_0+\int_0^t\Big(-e^{-a(t-s)}\partial_xP_{t-s}^*(\beta_sr_s)
+ +P_{t-s}^*(c_sr_s)\Big)ds .
+\end{equation}
+The right side defines a Volterra operator with kernel of order
+$\mathsf M(t-s)^{-1/2}$ both on $L^\infty(0,T;L^1)$, by
+Lemma~\ref{fr1:L:kernel}(c), and on $\X$, by Lemma~\ref{fr1:L:kernel}(a). By
+Lemma~\ref{fr1:L:gronwall} equation \eqref{fr1:eq:mild} has at most one
+solution in $L^\infty(0,T;L^1)$, and its Picard iterates started from
+$P^*f_0$ converge in $\X$. Hence $r$ has a version in $\X$.
+
+\emph{Derivatives.} Consider the system for $(r^0,r^1,r^2)\in\X^3$,
+\begin{align*}
+ r^0_t&=P_t^*f_0+\int_0^tP_{t-s}^*q^0_s\,ds,
+ &q^0&=(c-\partial_x\beta)r^0-\beta r^1,\\
+ r^1_t&=e^{at}P_t^*f_0'+\int_0^t\partial_xP_{t-s}^*q^0_s\,ds,\\
+ r^2_t&=e^{2at}P_t^*f_0''+\int_0^te^{a(t-s)}\partial_xP_{t-s}^*q^1_s\,ds,
+ &q^1&=\partial_x(c-\partial_x\beta)r^0+(c-2\partial_x\beta)r^1-\beta r^2 .
+\end{align*}
+By Assumption~\ref{fr1:A:state} and Lemma~\ref{fr1:L:kernel}(a) the three free
+terms are bounded by $CE_t$, and the integral terms have kernels of
+order $\mathsf M(t-s)^{-1/2}$ on $\X^3$. The Picard iterates therefore
+converge in $\X^3$, and Lemma~\ref{fr1:L:gronwall} gives
+$\max_j\|r^j\|_t\le Ce^{C\mathsf M^2}$. If an iterate satisfies
+$r^1=\partial_xr^0$ and $r^2=\partial_xr^1$, then $q^0\in C^1$ with
+$\partial_xq^0=q^1$, and Lemma~\ref{fr1:L:kernel}(b) shows that the next
+iterate has the same property: $\partial_x\int_0^tP^*_{t-s}q^0_s\,ds
+=\int_0^t\partial_xP^*_{t-s}q^0_s\,ds$ and
+$\partial_x\int_0^t\partial_xP^*_{t-s}q^0_s\,ds
+=\int_0^te^{a(t-s)}\partial_xP^*_{t-s}q^1_s\,ds$, the singularity being
+integrable. The initial iterate $(P^*f_0,\partial_xP^*f_0,
+\partial_x^2P^*f_0)$ has it. Uniform convergence of a sequence and of
+its derivatives gives $r^1=\partial_xr^0$, $r^2=\partial_x^2r^0$ in
+the limit, and for such a triple the first equation is
+\eqref{fr1:eq:mild} by Lemma~\ref{fr1:L:kernel}(b). Hence $r^0=r$. Joint
+continuity follows from the integral formulas by dominated
+convergence. This proves (i).
+
+\emph{Strong form.} It\^o's formula for $\psi(X_t)G_t$ gives
+$m_t(\psi)=m_0(\psi)+\int_0^tm_s(\tfrac S2\psi''+(-ax+\beta_s)\psi'
++c_s\psi)\,ds$ for $\psi\in C_c^\infty$. Integrating by parts with (i)
+and using continuity gives
+$r_t(x)=f_0(x)+\int_0^t[\tfrac S2r_s''-((-ax+\beta_s)r_s)'+c_sr_s](x)\,ds$
+for all $(t,x)$. The integrand is continuous in $(s,x)$, which is (ii).
+
+\emph{Lower envelope.} In nondivergence form
+$\partial_tr=\tfrac S2r''+(ax-\beta)r'+\tilde cr$ with
+$\tilde c=a-\partial_x\beta+c\ge-(|a|+2\mathsf M)$. Fix $(t,x)$ and let
+$dZ_v=(aZ_v-\beta(t-v,Z_v))\,dv+\sqrt S\,d\tilde w_v$, $Z_0=x$. By (ii)
+and It\^o's formula,
+$r_{t-v}(Z_v)\exp\int_0^v\tilde c(t-s,Z_s)\,ds$ is a bounded local
+martingale on $[0,t]$, hence
+\[
+ r_t(x)=\E\Big[f_0(Z_t)\exp\int_0^t\tilde c(t-s,Z_s)\,ds\Big]
+ \ge e^{-(|a|+2\mathsf M)T}\,\E f_0(Z_t).
+\]
+Let $Z^0$ solve $dZ^0=aZ^0dv+\sqrt S\,d\tilde w$, $Z^0_0=x$, and let
+$\mathcal D=\exp\{-\int_0^t\beta S^{-1/2}d\tilde w
+-\tfrac12\int_0^t\beta^2S^{-1}dv\}$, with $\beta$ evaluated along
+$Z^0$. By Girsanov's theorem and Jensen's inequality,
+\[
+ \E f_0(Z_t)=\E[\mathcal Df_0(Z^0_t)]
+ \ge\exp\big(\E\log\mathcal D+\E\log f_0(Z^0_t)\big)
+ \ge k_0\exp\Big(-\frac{\mathsf M^2T}{2S}-\frac{\E(Z_t^0)^2}{2s_-}\Big),
+\]
+and $\E(Z^0_t)^2=e^{2at}x^2+S\int_0^te^{2as}ds\le e^{2|a|T}(x^2+ST)$.
+This is (iii).
+
+\emph{Fisher information.} Let $X^{x_0}$ be the solution started at
+$x_0$, driven by $w$. The process $X^{x_0}-\sqrt Sw$ solves an
+ordinary differential equation with a $C^2$ right side, so
+$x_0\mapsto X^{x_0}_s$ is $C^2$ with derivative
+$\Upsilon_s\in[e^{-(|a|+\mathsf M)T},e^{(|a|+\mathsf M)T}]$; in particular
+$x_0\mapsto X_t^{x_0}$ is an increasing bijection of $\R$. For
+$\psi\in C_c^1$ put
+$\Psi(x_0)=\psi(X_t^{x_0})e^{\varpi(X_t^{x_0})}$. Then
+$\partial_{x_0}\Psi=(\psi'+\psi\varpi')(X_t)e^{\varpi(X_t)}\Upsilon_t$,
+so that $\psi'(X_t)e^{\varpi(X_t)}
+=\partial_{x_0}\Psi/\Upsilon_t-\psi(X_t)\varpi'(X_t)e^{\varpi(X_t)}$.
+The function $\Psi$ has compact support in $x_0$. Integration by parts
+in $x_0$ against the $C^1$ weight $f_0G_t/\Upsilon_t$, followed by the
+expectation over $w$, gives
+\[
+ \int\psi'e^{\varpi}r_t\,dx
+ =\E\big[\psi'(X_t)e^{\varpi(X_t)}G_t\big]
+ =-\E\big[\psi(X_t)e^{\varpi(X_t)}G_t\,\mathcal H_t\big],
+\]
+since $\partial_{x_0}\log(f_0G_t/\Upsilon_t)
+=f_0'/f_0+\int_0^t(\partial_xc-\partial_x^2\beta)\Upsilon_s\,ds$ and the
+weight carries the factor $\Upsilon_t^{-1}$. With
+$\rho=e^{\varpi}r_t$, which is continuously differentiable, this reads
+$\int\psi\rho'=\E[\psi(X_t)e^{\varpi(X_t)}G_t\mathcal H_t]$. Both sides
+are continuous under uniform convergence of $\psi$ with supports in a
+fixed compact set, so the identity holds for continuous $\psi$ with
+compact support, and
+\[
+ 2\int\psi\rho'-\int\psi^2\rho
+ =\E\big[e^{\varpi(X_t)}G_t(2\psi(X_t)\mathcal H_t-\psi(X_t)^2)\big]
+ \le\E\big[e^{\varpi(X_t)}G_t\mathcal H_t^2\big].
+\]
+Taking $\psi=\chi_n\rho'/\rho$, which is continuous with compact
+support, with cutoffs $0\le\chi_n\uparrow1$ in $C_c^1$, the left side is $\int\chi_n(2-\chi_n)(\rho')^2/\rho$, and
+monotone convergence gives the first inequality of (iv). For the
+second, $|\mathcal H_t|\le e^{(|a|+\mathsf M)T}[K_0(1+|X_0|)+2\mathsf MTe^{(|a|+\mathsf M)T}]+\ell_\varpi$,
+$e^{\varpi(X_t)}\le e^{|\varpi(0)|+\ell_\varpi|X_t|}$ and
+$|X_t|\le e^{|a|T}(|X_0|+\mathsf MT)+|\zeta_t|$ with $\zeta_t$ a centred
+Gaussian of variance at most $STe^{2|a|T}$ independent of $X_0$, whose
+density has the Gaussian upper envelope of Assumption~\ref{fr1:A:state}.
+\end{proof}
+
+\section{Proofs of the theorems for bounded channels}\label{fr1:sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{fr1:T:reg}]
+\emph{Step 1: reference measure.} Let $(\G_t)$ be the filtration of
+Assumption~\ref{fr1:A:obs} and
+$\Lambda_t=\exp\{\int_0^th_s(\mu_s)\,dY_s-\tfrac12\int_0^th_s(\mu_s)^2ds\}$.
+Since $|h|\le\hb$, $\Lambda^{-1}=\exp\{-\int h\,dB-\tfrac12\int h^2\}$
+is a $(\G_t)$ martingale under $\Pp$, and (since $\langle W,B\rangle=0$ by
+independence, so $(W,B)$ is a two-dimensional $(\G_t)$ Brownian motion
+under $\Pp$) under
+$d\Q=\Lambda_T^{-1}d\Pp$ the pair $(W,Y)$ is a two-dimensional
+$(\G_t)$ Brownian motion by Girsanov's theorem. It is therefore
+independent of $\G_0$ and of $\mu_0$, whose law is unchanged because
+$\Lambda_0=1$. The state $\mu$ is the strong solution of an equation
+with Lipschitz drift driven by $W$, hence a functional of $(\mu_0,W)$,
+and $(\mu_0,W)$ is independent of $Y$ under $\Q$. No statement is used
+about the filtration generated by $(\mu_0,W,B)$, to which $Y$ need not
+be adapted (Remark~\ref{fr1:R:weak}). By the formula of
+\citet{kallianpurstriebel1968},
+$\pi_t\psi=\rho_t(\psi)/\rho_t(1)$ with
+$\rho_t(\psi)=\E_\Q[\psi(\mu_t)\Lambda_t\mid\F_t]$.
+
+\emph{Step 2: gauge.} Under $\Q$ the state $\mu$ is a continuous
+$(\G_t)$ semimartingale driven by $W$, which is independent of $Y$.
+Formula \eqref{fr1:eq:IV} is an identity between stochastic integrals
+and holds under the equivalent measure $\Q$ as well. With $\xi=\mu$ it
+gives
+\[
+ \log\Lambda_t=\phi_t(\mu_t)
+ -\int_0^t\sqrt S\,\partial_x\phi_s(\mu_s)\,dW_s
+ -\tfrac12\int_0^tS(\partial_x\phi_s(\mu_s))^2ds
+ +\int_0^tc_s(\mu_s)\,ds,
+\]
+\begin{equation}\label{fr1:eq:coef}
+ c_s=\tfrac S2\big((\partial_x\phi_s)^2-\partial_x^2\phi_s\big)
+ -b\,\partial_x\phi_s,\qquad
+ \beta_s=b_0-S\,\partial_x\phi_s .
+\end{equation}
+This is the multiplicative transformation of robust filtering
+\citep{davis1980} with a time dependent random gauge.
+
+\emph{Step 3: freezing.} Under $\Q$, $(\mu_0,W)$ and $Y$ are
+independent, the field $\phi$ is a functional of $Y$, and stochastic
+integrals with respect to $W$ of integrands depending measurably on
+the parameter $Y$ have versions that are the integrals with the
+parameter frozen \citep{strickeryor1978}. Hence, for almost every path
+of $Y$ and all $t\le T$,
+\[
+ \rho_t(\psi)=\E^W\Big[\psi(\mu_t)e^{\phi_t(\mu_t)}
+ \mathcal E_t\exp\int_0^tc_s(\mu_s)\,ds\Big],
+\]
+\[
+ \mathcal E_t=\exp\Big\{-\int_0^t\sqrt S\,\partial_x\phi_s(\mu_s)\,dW_s
+ -\tfrac12\int_0^tS(\partial_x\phi_s(\mu_s))^2ds\Big\}.
+\]
+With the path frozen, $\partial_x\phi$ is bounded by $\Phi_T$, so
+$\mathcal E$ is a martingale and under the measure with density
+$\mathcal E_T$ the process $\mu$ solves
+$d\mu=(-a\mu+\beta_s(\mu))\,ds+\sqrt S\,dw$ with a Brownian motion $w$.
+By Definition~\ref{fr1:D:gauge} and Lemma~\ref{fr1:L:gauge}, the coefficients
+\eqref{fr1:eq:coef} satisfy the hypotheses of Lemma~\ref{fr1:L:frozen} with
+$\mathsf M=C(1+\Phi_T)^2$: indeed $\partial_x^2\beta=b_0''-S\partial_x^3\phi$
+and $\partial_xc=\tfrac S2(2\partial_x\phi\,\partial_x^2\phi
+-\partial_x^3\phi)+a(\partial_x\phi+x\partial_x^2\phi)
+-b_0'\partial_x\phi-b_0\partial_x^2\phi$. Therefore
+\[
+ \rho_t(dx)=\rho_t(x)\,dx,\qquad\rho_t(x)=e^{\phi_t(x)}r_t(x),
+\]
+with $r$ the density of Lemma~\ref{fr1:L:frozen} for the frozen
+coefficients. The field $r_t(x)=e^{-\phi_t(x)}\rho_t(x)$ is continuous
+in $(t,x)$ and $\F_t$ measurable, because the measure $\rho_t$ is.
+
+\emph{Step 4: the equation at each point.} A direct computation gives
+the gauge identity
+\[
+ e^{\phi}\Big[\tfrac S2(e^{-\phi}\rho)''
+ -\big((b-S\phi')e^{-\phi}\rho\big)'
+ +\big(\tfrac S2(\phi'^2-\phi'')-b\phi'\big)e^{-\phi}\rho\Big]
+ =\tfrac S2\rho''-(b\rho)'=L^*\rho .
+\]
+At fixed $x$, $t\mapsto r_t(x)$ is continuously differentiable by
+Lemma~\ref{fr1:L:frozen}(ii), and
+$d\,e^{\phi_t(x)}=e^{\phi_t(x)}h_t(x)\,dY_t$ by
+Definition~\ref{fr1:D:gauge}. The product rule and the gauge identity give
+the unnormalised equation
+$d\rho_t(x)=L^*\rho_t(x)\,dt+\rho_t(x)h_t(x)\,dY_t$ at every $x$.
+Integrating in $x$, with the envelope of Step~5 and the stochastic
+Fubini theorem, $d\rho_t(1)=\rho_t(1)\,\pi_th_t\,dY_t$, so
+$\rho_t(1)=\varrho_t$. It\^o's formula for $f=\rho/\varrho$ gives
+\[
+ df_t(x)=L^*f_t(x)\,dt+f_t(x)u_t(x)\,(dY_t-\pi_th_t\,dt).
+\]
+The innovation process $\bar B$ is an $(\F_t)$ Brownian motion because
+the drift is bounded \citep{fujisakikallianpurkunita1972}. This is
+(R1).
+
+\emph{Step 5: envelopes.} By Definition~\ref{fr1:D:gauge},
+$|\phi_t(x)|\le\Phi_T(1+|x|)$ and
+\[
+ \rho'=e^{\phi}(r'+\phi'r),\qquad
+ \rho''=e^{\phi}(r''+2\phi'r'+(\phi''+\phi'^2)r).
+\]
+Lemma~\ref{fr1:L:frozen}(i),(iii) and
+$e^{\Phi|x|}\varphi_{\omega}(x)\le e^{\Phi^2\omega}\sqrt2\,\varphi_{2\omega}(x)$ give
+\eqref{fr1:eq:env} for $\rho$ in place of $f$, and Lemma~\ref{fr1:L:frozen}(iv)
+with $\varpi=\phi_t$, $\ell_\varpi=\Phi_T$ bounds
+$\int(\rho_t')^2/\rho_t$. Dividing by $\varrho_t$ gives
+\eqref{fr1:eq:env}, since $J$ is homogeneous of degree one. For the
+bounds at times $s\le t$, Lemma~\ref{fr1:L:frozen} is applied on $[0,t]$
+with $\mathsf M_t=C(1+\Phi_t)^2$, its constants for the horizon $T$
+serving as upper bounds for every $t\le T$. All constants are therefore
+continuous nondecreasing functions of $\Phi_t$ and
+$\sup_{s\le t}|\log\varrho_s|$. These two processes are adapted,
+nondecreasing and continuous in $t$: the fields
+$\partial_x^j\phi_t$ and their weighted versions are continuous in $t$
+in the supremum norm by the proof of Lemma~\ref{fr1:L:gauge}, and
+$\varrho$ is continuous. Hence $A$ can be chosen adapted, nondecreasing
+and continuous, and it is of the form \eqref{fr1:eq:Aform} because
+$\mathsf M^2\le C(1+\Phi^4)$.
+
+\emph{Step 6: clauses.} If $n<A_0$ then $\tau_n=0$ and the integrals
+over $[0,T\wedge\tau_n]$ in (R5) and (R6) vanish. If $n\ge A_0$, then
+by the continuity of $A$ the bounds \eqref{fr1:eq:env} hold with
+$A\le n$ on the closed interval $[0,T\wedge\tau_n]$; write $C_n$ for
+constants depending on $n$.
+(R2): the second moment and $J$ are finite, $V_t>0$ for a density, and
+$f|\log f|\le C_n(1+x^2)e^{-x^2/n}$. (R3): Step~3 and
+Lemma~\ref{fr1:L:frozen}(i); $L^*f_t(x)$ is a measurable functional of
+the continuous adapted field, and $u_t=h_t-\pi_th_t$ is predictable
+because the loadings $\theta^j_t$ are predictable and $p_t$,
+$\int\psi_jf_t$ and $\int h^\flat(x,p_t)f_t(x)\,dx$ are continuous and
+adapted. (R4): the same integrable
+bound and dominated convergence. (R5): each of $|a|f$, $|a||x||f'|$,
+$|b_0'|f$, $|b_0||f'|$ and $\tfrac S2|f''|$, multiplied by
+$1+|\log f|$, is at most $C_n(1+|x|)^3e^{-x^2/n}$, and
+$\int fu^2\le4\hb^2$; there is no jump term. (R6): the integrand
+$[(1+|\log f|)f|u|]^2$ is at most the deterministic function
+$C_n(1+x^2)^2e^{-2x^2/n}$. (R7): $f$, $xf$, $bf\log f$, $f'$,
+$f'\log f$ and $f\log f$ are bounded by $C_n(1+|x|)^3e^{-x^2/n}$ and
+vanish at infinity; $\int|b||f'|$, $J$ and
+$\int|(f\log f)'|=\int|1+\log f||f'|$ are finite.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fr1:T:bal}]
+The pathwise balance is the entropy balance theorem of
+Chapter~\ref{ch:mechanism-fragility}, whose hypothesis is
+Theorem~\ref{fr1:T:reg}; $K=0$,
+$\operatorname{div}b=b'=-a+b_0'$, and $J\ge1/V$ is part of that
+theorem. $I_t\le2\hb^2$ since $|u|\le2\hb$, and
+$2I_t\le\ell^2V_t$ as in Corollary~\ref{fr1:C:floor}.
+
+Assume the moment condition. By Lemma~\ref{fr1:L:gauge},
+$\E\Phi_T^8<\infty$, and $\sup_{t\le T}|\log\varrho_t|$ has all moments
+because $|\pi h|\le\hb$. By \eqref{fr1:eq:env} and \eqref{fr1:eq:Aform},
+$\Xi:=\sup_{t\le T}\log^+\|f_t\|_\infty\le\log A_T$ is square
+integrable. Since $H_t\ge-\log\|f_t\|_\infty$ and
+$H_t\le\tfrac12\log(2\pi eV_t)$ with
+$V_t\le N_t:=\E[\sup_{s\le T}\mu_s^2\mid\F_t]$, and
+$(\log^+v)^2\le v^2$, Doob's inequality for the martingale $N$ gives
+$\E\sup_{t\le T}N_t^2\le4\,\E\sup_{s\le T}\mu_s^4<\infty$ and hence
+$\E\sup_{t\le T}H_t^2<\infty$. Next
+$\int f|\log f|=H+2\int f\log^+f\le H_t+2\Xi$, so
+$|g_t|\le2\hb(|H_t|+2\Xi)$ and $\E\int_0^Tg_t^2dt<\infty$. Thus $M$
+is a square-integrable martingale. Taking expectations in the balance,
+$\pi(b')$ and $I$ are bounded and $J\ge0$, so
+$\E\int_0^TJ<\infty$ and the identity in expectation holds.
+\end{proof}
+
+\begin{remark}[what this discharges and what remains]\label{fr1:R:scope6}
+Remark~\ref{fr:rem:scope} lists as assumptions filter regularity for
+strategic order flow with a nonlinear conditional mean and for history
+dependent loadings. For a scalar state with $S>0$, bounded responses
+and an initial density as in Assumption~\ref{fr1:A:state}, both are
+theorems: nonlinear responses $h^\flat(\mu_t,p_t)$ under (H2) and
+(H3), and public bounded predictable loadings of bounded response
+shapes under (H1). A history dependent loading of the linear response
+$\mathsf x=b_t(\mu-p)$, which is unbounded and outside
+Assumption~\ref{fr1:A:obs}, is treated in
+Sections~\ref{lf:sec:results} to~\ref{lf:sec:scope}: for a linear state
+with $S\ge0$ and an initial law with a Gaussian factor it is a theorem
+(Theorem~\ref{lf:T:reg}). The following remain assumptions for
+nonlinear channels: the mixed linear plus bounded channel of
+Remark~\ref{fr1:R:essential}(ii); drifts of superlinear growth; states
+with jumps, in particular infinite-activity jumps, combined with a
+nonlinear channel; a nonlinear channel with $S=0$; initial laws
+outside Assumption~\ref{fr1:A:state}; and the vector case, which is
+described in Remark~\ref{fr1:R:essential}(vi) and not proved.
+Remark~\ref{lf:R:scope} lists what remains open for the linear
+response. A
+numerical check in the companion repository integrates a feedback
+channel $h=1.2\tanh(1.5(x-\pi_tx))$ on a grid and reproduces the
+pathwise balance with a residual that decreases with the time step
+(from $3\times10^{-2}$ to about $10^{-3}$ over a sixteenfold
+refinement). It is a consistency check of the identities and not
+evidence for the analytic clauses.
+\end{remark}
+\par\endgroup

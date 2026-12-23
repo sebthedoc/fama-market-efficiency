@@ -1,0 +1,2381 @@
+\chapter{Hidden entry}\label{app:hidden_entry}
+
+Chapter~\ref{sec:strategic} solves the one-lot auction when the number of
+insiders is public before trading. Section~\ref{sec:law3-boundary} records
+three facts about the case in which entry is hidden: the one-insider
+window collapses in fast trading, a pool of two obeys two elementary
+bounds, and a continuous-time Poisson pool obeys outer bounds. It lists
+as open the existence of a hidden-entry equilibrium, the limit of its
+price error as the trading interval vanishes, and the comparison with
+observable mixed entry.
+
+This appendix proves the general statements behind those facts and
+adds two existence theorems. Section~\ref{mod:he} treats a pool of any
+size, including the Poisson pool, with unrestricted trading strategies.
+Its results are necessary conditions: a sharp inequality between the
+informed rent and the price error (Theorem~\ref{he:thm:frontier}), the
+exclusion of no-entry and, in the linear class and for small trading
+intervals, of every deterministic number of entrants
+(Theorem~\ref{he:thm:nopure}), bounds on the expected number of entrants
+that are uniform in the trading interval (Theorem~\ref{he:thm:entry}), and
+a positive lower bound on the price error that depends only on the
+normalized cost (Theorem~\ref{he:thm:floor}). Section~\ref{mod:dh2} treats
+two potential insiders. It writes the exact belief recursion and proves
+that an equilibrium exists, entry probability included, when orders and
+deviations are confined to a compact class of capped Lipschitz
+strategies (Theorem~\ref{dh2:thm:exist}). Section~\ref{hu:sec:one}
+removes the cap in one case: for one potential insider and a single
+auction a trading equilibrium in unrestricted order functions exists
+for every entry probability (Theorem~\ref{hu:thm:one}).
+Section~\ref{hu:sec:band} sharpens the frontier under hidden entry and
+with it the floor for symmetric pools: for two potential insiders the
+error is at least $\bigl((4z^2-1)/(4z^2+1)\bigr)^2$ at the normalized
+cost $z>\tfrac12$, and the full bound, evaluated numerically, exceeds
+$\tfrac13$ for $z\ge0.743$ (Corollary~\ref{hu:cor:floor},
+Theorem~\ref{hu:thm:band}). Existence in unrestricted strategies for
+two or more potential insiders or for more than one auction, the limit
+of the price error and the comparison with observable mixed entry
+remain open; Section~\ref{he:sec:status} states exactly which parts are
+closed. Section~\ref{hf:sec} removes the symmetry assumption from the
+floor: in every equilibrium in which the market maker does not observe
+entry, with any pool and any strategies, the error is at least a
+closed-form function $L_*(z)$ that exceeds the universal floor
+$V_{\min}(z)$ at every cost and exceeds $\tfrac13$ for $z\ge1.0449$
+(Theorem~\ref{hf:thm:floor}).
+
+Uncertainty about whether a trader is informed is studied by
+\citet{chakrabortyyilmaz2004jet}, \citet{backcrottyli2018} and
+\citet{rossitinn2021}, and unobservable information acquisition by
+\citet{banerjeebreondrish2020}; the Poisson pool is the device of
+\citet{myerson1998}. \citet{cetinlin2026} study a one-period limit
+order market in which the number of informed traders is random and its
+realization is not seen by the liquidity suppliers. We know of no earlier rent-error frontier or error
+floor for a random number of insiders, and a targeted literature search
+found no earlier statement of the single-auction uncapped optimality
+characterization of Section~\ref{hu:sec:one} or of the sharpened
+symmetric-pool floor and band of Section~\ref{hu:sec:band}.
+
+% ===== module he =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Prob}{}\renewcommand{\Prob}{\mathbb P}
+\providecommand{\Gmax}{}\renewcommand{\Gmax}{G_{\max}}
+\providecommand{\Vbar}{}\renewcommand{\Vbar}{\bar V}
+\section{Hidden costly entry in the random-deadline auction}\label{mod:he}
+
+Under observable entry and a cost inside the monopoly window, the
+fast-trading limit has exactly one insider and a lifetime-weighted
+price error of $\tfrac13$ of the prior variance (Theorem~E of
+Section~\ref{sec:law3-entry}). This section asks what becomes of that
+constant when entry is hidden. The answer has four parts. The value
+$\tfrac13$ is not an equilibrium constant: for every fixed cost below
+the profit ceiling and all small trading intervals the one-insider
+profile is not an equilibrium. The error does not vanish at a fixed
+cost. It can exceed $\tfrac13$. The value $\tfrac13$ remains the only
+error at which the informed can collect the whole profit ceiling, and
+the distance of the hidden-entry error from $\tfrac13$ is controlled by
+the share of the ceiling that entrants do not collect. The limit of the
+error itself is not determined.
+
+\subsection{Model and equilibrium}\label{he:sec:model}
+
+\paragraph{Primitives.}
+The model is that of Section~\ref{sec:law3-model}. A value
+$v\sim\mathcal N(0,\Sigma_0)$ is announced at a time
+$L\sim\mathrm{Exp}(\nu)$ independent of everything else. Batch auctions
+take place at $\Delta,2\Delta,\dots$; auction $t$ is reached with
+probability $q^t$, where
+\[
+ q=e^{-D},\qquad D:=\nu\Delta .
+\]
+Noise traders submit independent orders $u_t\sim\mathcal N(0,s^2)$,
+$s=\sigma\sqrt\Delta$. A pool of $N\ge1$ identical potential insiders
+decide simultaneously, at the birth of the lot, whether to pay $k>0$
+and learn $v$ exactly. The entry decisions are independent of $v$ and
+of the noise. The realized number of entrants is $n$. An entrant $i$
+submits a market order $x_{i,t}$ at every auction that is reached;
+$x_{i,t}$ is measurable with respect to $v$, the public history of
+aggregate order flows $y_j=\sum_i x_{i,j}+u_j$, $j<t$, the entrant's own
+past orders, and private randomization, and it is chosen before $u_t$
+is drawn. A competitive market maker observes the flows only and sets
+\[
+ p_t=\E[v\mid y_1,\dots,y_t],\qquad p_0=0 .
+\]
+All quantities indexed by $t$ are defined on the path on which the lot
+is still alive; the deadline is independent, so that the expected
+trading gain of entrant $i$ is $\sum_{t\ge1}q^t\,\E[x_{i,t}(v-p_t)]$.
+A profile is \emph{admissible} if orders are square integrable at each
+date and the survival-weighted expected absolute gains are summable.
+The letter $p$ without a time index is an entry probability; $p_t$ is a
+price.
+
+Entry is \emph{observable} if $n$ is public before the first auction
+and \emph{hidden} if the market maker and the other entrants never
+observe it. Under hidden entry the market maker knows the equilibrium
+entry probabilities and the equilibrium trading strategies and updates
+a joint posterior on $(v,n)$ by Bayes' rule.
+
+\paragraph{Scales.}
+With $\Gmax$ and $z$ as in Section~\ref{sec:law3-model} and $G_\Delta$
+as in Lemma~M there,
+\[
+ \Gmax:=\sigma\sqrt{\frac{\Sigma_0}{2\nu}},\qquad z:=\frac k{\Gmax},\qquad
+ s\sqrt{\Sigma_0}=\Gmax\sqrt{2D},\qquad
+ G_\Delta:=\Gmax\sqrt{\frac{2D}{e^{2D}-1}}<\Gmax .
+\]
+Write $\Sigma_t:=\E[(v-p_t)^2]$, $h_t:=\E[(p_t-p_{t-1})^2]$,
+$a_t:=h_t/\Sigma_0$, and define the \emph{lifetime-weighted price
+error} and its complement
+\[
+ \Vbar:=(1-q)\sum_{t\ge0}q^t\,\frac{\Sigma_t}{\Sigma_0},\qquad U:=1-\Vbar .
+\]
+Chapter~\ref{sec:strategic} writes $\bar V$ for the error before division
+by $\Sigma_0$; here $\Vbar$ is the normalized quantity throughout. $\Pi$
+denotes the total expected trading gain of all entrants and $W$ the
+expected trading gain of one entrant in a symmetric profile
+(Section~\ref{sec:law3-boundary} uses $W_{\mathrm{hid}}$ for a set of
+costs; that set is written out below).
+
+\paragraph{Known count.}
+For an integer $m\ge1$ let $r_m=r_m^*(q)\in(\tfrac1{m+1},1)$ be the root
+of \eqref{eq:law3-root}, that is of
+$(m+1)r-1=q\,r^{3/2}(1+(m-1)r)$. By Theorem~U of
+Section~\ref{sec:law3-model}, when the count $m$ is common knowledge
+the symmetric linear Markov equilibrium $x_{i,t}=\beta_t(v-p_{t-1})$ is
+unique in its class and has
+\begin{equation}\label{he:eq:known}
+ \frac{\Sigma_t}{\Sigma_0}=r_m^t,\qquad
+ \pi_m=\frac{s\sqrt{\Sigma_0}}{m}\,\frac{q\sqrt{r_m(1-r_m)}}{1-q\sqrt{r_m}},\qquad
+ \Vbar=f_m(q):=\frac{1-q}{1-q\,r_m},
+\end{equation}
+with $\lambda_t\beta_t=(1-r_m)/m$ and, for $m=1$, price impact
+$\lambda_t=s^{-1}\sqrt{(1-r_1)\Sigma_0}\;r_1^{t/2}$. The following facts
+are proved in Chapter~\ref{sec:strategic}
+(Sections~\ref{sec:law3-descent} to~\ref{sec:law3-boundary}):
+$\pi_1>\pi_2>\cdots>0$; as $D\downarrow0$,
+$r_1=1-2D+10D^2+O(D^3)$, $\pi_1=\Gmax(1-\tfrac32D+O(D^2))$ and
+$f_1=\tfrac13+\tfrac{11}9D+O(D^2)$, while for $m\ge2$,
+$r_m\to\bar r_m<1$, $\pi_m=O(\sqrt\Delta)$ and $f_m=O(\Delta)$; in
+particular $\pi_2/\Gmax=\tfrac{C_2}{2}\sqrt{2D}\,(1+O(D))$ with
+$C_2=1.8366090637847936\ldots$. Under observable entry and
+$\pi_2<k<\pi_1$, every pure and every sequential equilibrium has
+exactly one insider, and $\Vbar=f_1(q)\to\tfrac13$ as
+$\Delta\downarrow0$ for every fixed $z\in(0,1)$ (Theorem~E). A
+statement \emph{in the linear class} is a statement about profiles in
+which, whenever the number of entrants is commonly known to equal $m$,
+the entrants and the market maker play \eqref{he:eq:known}.
+
+\begin{definition}[hidden-entry equilibrium]\label{he:def:eq}
+A \emph{hidden-entry equilibrium} consists of entry probabilities
+$(p_i)_{i\le N}$, an admissible profile of trading strategies for
+entrants, and the price process above, such that no potential insider
+gains by changing the entry decision or the trading strategy, the
+rivals' strategies and the pricing rule being held fixed. It is
+\emph{symmetric} if $p_i\equiv p$ and all entrants use the same
+strategy. A profile of entry probabilities and admissible strategies
+with Bayesian prices is \emph{entry-rational} if every player who
+enters with positive probability has an expected trading gain of at
+least $k$; every hidden-entry equilibrium is entry-rational.
+
+In the \emph{Poisson pool} the number of entrants is Poisson with mean
+$\mu\ge0$, all entrants use the same strategy, and an entrant faces a
+number of rivals that is again Poisson with mean $\mu$. A
+\emph{Poisson-pool equilibrium} is such a profile in which the trading
+strategy is a best response and, when $\mu>0$, an entrant's value $W$
+equals $k$, while for $\mu=0$ no single entrant can gain more than
+$k$. It is the formal limit $N\to\infty$, $Np\to\mu$ of the symmetric
+finite pool; no convergence of finite-pool equilibria is asserted.
+\end{definition}
+
+Every flow history has positive density under every strategy profile,
+because the noise is Gaussian. Prices are therefore determined by
+Bayes' rule after every history, and no off-path beliefs need to be
+specified.
+
+\subsection{Three identities}
+
+The first lemma repeats Lemma~M of Section~\ref{sec:law3-model} in the
+form needed below, with the intermediate inequality that Lemma~M
+integrates out.
+
+\begin{lemma}[flow identity and ceiling]\label{he:lem:M}
+For any number of entrants, any admissible strategies and any
+observability of entry, with $X_t$ the total informed order,
+\[
+ \E[X_t(v-p_t)]=\E[u_t(p_t-p_{t-1})]\le s\sqrt{h_t},\qquad
+ \sum_{t\ge1}h_t\le\Sigma_0,\qquad
+ \Pi\le s\sum_{t\ge1}q^t\sqrt{h_t}\le G_\Delta .
+\]
+\end{lemma}
+\begin{proof}
+The flow $y_t=X_t+u_t$ is measurable with respect to the market maker's
+information at $t$, so $\E[(v-p_t)y_t]=0$ and
+$\E[X_t(v-p_t)]=-\E[u_t(v-p_t)]=\E[u_tp_t]=\E[u_t(p_t-p_{t-1})]$,
+because $u_t$ is centered and independent of $v$ and of the history
+before $t$. The Cauchy--Schwarz inequality gives the first bound. The
+prices form a square-integrable martingale with $p_0=0$ and
+$\E[p_t^2]\le\Sigma_0$, which gives the second. A second application
+of the Cauchy--Schwarz inequality gives
+$\sum q^t\sqrt{h_t}\le\sqrt{\Sigma_0}\,q/\sqrt{1-q^2}$, and
+$s\sqrt{\Sigma_0}\,q/\sqrt{1-q^2}=G_\Delta$.
+\end{proof}
+
+\begin{lemma}[error identity]\label{he:lem:U}
+$U=\sum_{t\ge1}q^t a_t$.
+\end{lemma}
+\begin{proof}
+$\Sigma_t=\Sigma_0-\sum_{j\le t}h_j$ and
+$(1-q)\sum_{t\ge j}q^t=q^j$.
+\end{proof}
+
+\begin{lemma}[absence floor]\label{he:lem:abs}
+If the entry decisions are independent of $(v,u)$ and entry is hidden,
+then $\Sigma_t\ge\Sigma_0\,\Prob(n=0)$ for every $t$, hence
+$U\le\Prob(n\ge1)\le\min\{1,\E[n]\}$ and $\Vbar\ge\Prob(n=0)$. In a
+symmetric profile $\Prob(n=0)=(1-p)^N$; in the Poisson pool
+$\Prob(n=0)=e^{-\mu}$.
+\end{lemma}
+\begin{proof}
+On $\{n=0\}$ the flows are noise, and $v$ is independent of the noise
+and of the entry decisions; therefore
+$\E[v\,p_t\mathbf 1_{n=0}]=0$ and
+$\E[p_t^2]=\E[v\,p_t]=\E[v\,p_t\mathbf 1_{n\ge1}]\le\sqrt{\Sigma_0\Prob(n\ge1)}\sqrt{\E[p_t^2]}$.
+Thus $\E[p_t^2]\le\Sigma_0\Prob(n\ge1)$, and
+$\Sigma_t=\Sigma_0-\E[p_t^2]$.
+\end{proof}
+
+For $N=2$ this is the proposition on uniform bounds of
+Section~\ref{sec:law3-boundary}.
+
+\paragraph{A finite number of auctions.}
+Lemmas~\ref{he:lem:M} to~\ref{he:lem:abs} use no property of the
+strategies beyond admissibility. They therefore hold when trading
+stops after $T$ auctions: such a profile is a profile of the present
+model in which all orders vanish after date $T$, so that $p_t=p_T$,
+$a_t=0$ for $t>T$ and
+$\Vbar=(1-q)\sum_{t<T}q^t\Sigma_t/\Sigma_0+q^T\Sigma_T/\Sigma_0$. The
+same remark applies to Theorem~\ref{he:thm:frontier} and to
+Theorem~\ref{he:thm:floor}(1), which are statements about admissible
+profiles and about entry-rational profiles.
+
+\subsection{The rent--error frontier}
+
+For $c>-1$ put
+\begin{align*}
+ I_0(c)&:=\int_0^1\frac{x\,dx}{1+cx}=\frac{c-\ln(1+c)}{c^2},\qquad
+ I_1(c):=\int_0^1\frac{x\,dx}{(1+cx)^2}=\frac{\ln(1+c)-\frac{c}{1+c}}{c^2},\\
+ I_2(c)&:=\int_0^1\frac{x^2\,dx}{(1+cx)^2}=\frac{c-2\ln(1+c)+\frac{c}{1+c}}{c^3},
+\end{align*}
+with $I_0(0)=I_1(0)=\tfrac12$, $I_2(0)=\tfrac13$, and define for
+$U\in[0,1]$
+\begin{equation}\label{he:eq:Phi}
+ \Phi(U):=\inf_{c>-1}\sqrt{2\,I_0(c)\,(1+cU)} .
+\end{equation}
+In this appendix $\Phi$ always denotes this function, not the normal
+distribution function.
+
+\begin{theorem}[rent--error frontier]\label{he:thm:frontier}
+For every $\Delta>0$, every number of informed traders, every
+admissible profile of strategies and every observability of entry,
+Bayesian prices imply
+\begin{equation}\label{he:eq:frontier}
+ \frac{\Pi}{\Gmax}\ \le\ \Phi(U)=\Phi(1-\Vbar).
+\end{equation}
+The function $\Phi$ has the following properties.
+\begin{enumerate}
+\item $\Phi^2$ is concave and continuous on $[0,1]$,
+ $\Phi(0)=\Phi(1)=0$, and $\Phi(U)\le\min\{1,\sqrt{2U}\}$.
+\item For $U\in(0,1)$ the infimum in \eqref{he:eq:Phi} is attained at the
+ unique $c$ with $U=I_2(c)/I_1(c)$, and
+ $\Phi(U)=\sqrt2\,I_0(c)/\sqrt{I_1(c)}$. The map $c\mapsto I_2/I_1$
+ decreases from $1$ to $0$ on $(-1,\infty)$.
+\item $\Phi(U)=1$ if and only if $U=\tfrac23$, that is
+ $\Vbar=\tfrac13$, and
+ $\Phi(U)=1-\tfrac94\bigl(U-\tfrac23\bigr)^2+O\bigl(|U-\tfrac23|^3\bigr)$.
+\item $U\mapsto\Phi(U)/U$ is nonincreasing on $(0,1]$, tends to
+ $\infty$ as $U\downarrow0$ and to $0$ as $U\uparrow1$.
+\item The bound is sharp in the fast-trading limit: for every
+ $U\in(0,1)$ there are admissible profiles with one informed trader
+ and Bayesian prices whose pairs $(U,\Pi/\Gmax)$ converge to
+ $(U,\Phi(U))$ as $\Delta\downarrow0$; at $U=\tfrac23$ the known-count
+ monopoly equilibrium \eqref{he:eq:known} is such a profile.
+\end{enumerate}
+\end{theorem}
+The peak $\Phi(2/3)=1$, the positivity $V_{\min}(z)>0$ and the
+threshold $1/\ln3$ of Corollary~\ref{he:cor:third} are formalized in the
+Lean module \texttt{HiddenEntryFrontierCore}, with the frontier
+inequality as a hypothesis (Section~\ref{lean:sec:standalone}).
+
+\begin{proof}
+By Lemmas \ref{he:lem:M} and \ref{he:lem:U},
+$\Pi/(s\sqrt{\Sigma_0})\le\sum_{j\ge1}q^j\sqrt{a_j}$ with $a_j\ge0$,
+$\sum a_j\le1$ and $\sum q^ja_j=U$. Let $\kappa_0\ge0$ and
+$\kappa_1>-\kappa_0$, and put $\kappa(x):=\kappa_0+\kappa_1x$, which is
+positive on $(0,1)$. From
+$x\sqrt a\le x^2/(4\kappa)+\kappa a$ with $x=q^j$, $\kappa=\kappa(q^j)$,
+\[
+ \sum_{j\ge1}q^j\sqrt{a_j}\le\sum_{j\ge1}\psi(q^j)+\kappa_0\sum_ja_j+\kappa_1\sum_jq^ja_j
+ \le\sum_{j\ge1}\psi(e^{-jD})+\kappa_0+\kappa_1U,\qquad
+ \psi(x):=\frac{x^2}{4\kappa(x)} .
+\]
+Since $\psi'(x)=x(2\kappa_0+\kappa_1x)/(4\kappa(x)^2)>0$ on $(0,1)$,
+the terms $\psi(e^{-jD})$ decrease in $j$ and
+\[
+ \sum_{j\ge1}\psi(e^{-jD})\le\int_0^\infty\psi(e^{-D\tau})\,d\tau
+ =\frac1D\int_0^1\frac{x\,dx}{4(\kappa_0+\kappa_1x)} .
+\]
+Substitute $(\kappa_0,\kappa_1)=(\kappa,c\kappa)/\sqrt D$ with
+$\kappa>0$, $c>-1$, and use
+$s\sqrt{\Sigma_0}/\sqrt D=\sqrt2\,\Gmax$:
+\[
+ \frac{\Pi}{\Gmax}\le\sqrt2\Bigl[\frac{I_0(c)}{4\kappa}+\kappa\,(1+cU)\Bigr].
+\]
+Minimizing over $\kappa$ gives $\sqrt{2I_0(c)(1+cU)}$, and the
+infimum over $c$ gives \eqref{he:eq:frontier}.
+
+(1) $\Phi^2$ is an infimum of affine functions of $U$, hence concave
+and upper semicontinuous; a concave function on $[0,1]$ is lower
+semicontinuous at the endpoints and continuous inside, so $\Phi^2$ is
+continuous. The choice $c=0$ gives $\Phi\le1$. Since
+$cI_0(c)=1-\ln(1+c)/c<1$ for $c>0$,
+$2I_0(c)(1+cU)<2U+2/c$, and $c\to\infty$ gives $\Phi^2\le2U$; in
+particular $\Phi(0)=0$. As $c\downarrow-1$,
+$I_0(c)(1+c)\to0$, so $\Phi(1)=0$.
+
+(2) Differentiation under the integral gives $I_0'=-I_2$ and the
+identities $I_0+cI_0'=I_1$, $I_1+cI_2=I_0$. The stationarity condition
+of $c\mapsto I_0(c)(1+cU)$ is $-I_2(1+cU)+I_0U=0$, that is
+$U=I_2/I_1$, and then $2I_0(1+cU)=2I_0(I_1+cI_2)/I_1=2I_0^2/I_1$. The
+ratio $I_2/I_1$ is the mean of $x$ under the probability density
+proportional to $x(1+cx)^{-2}$ on $[0,1]$; this family is decreasing
+in $c$ in the likelihood-ratio order, so the mean is strictly
+decreasing, with limits $1$ at $c\downarrow-1$ and $0$ at
+$c\to\infty$. Since $\ln[I_0(c)(1+cU)]$ has derivative
+$(I_0U-I_2(1+cU))/(I_0(1+cU))=I_1(U-I_2/I_1)/(I_0(1+cU))$, negative
+before the stationary point and positive after it, the stationary
+point is the global minimizer.
+
+(3) At $c=0$, $U=\tfrac23$ and $\Phi=1$; for $c\ne0$ the
+Cauchy--Schwarz inequality
+$I_0^2=(\int x(1+cx)^{-1}dx)^2<\int x\,dx\int x(1+cx)^{-2}dx=I_1/2$ is
+strict, so $\Phi<1$. The series
+$2I_0=1-\tfrac23c+\tfrac12c^2+O(c^3)$,
+$2I_1=1-\tfrac43c+\tfrac32c^2+O(c^3)$,
+$I_2=\tfrac13-\tfrac12c+O(c^2)$ give $U-\tfrac23=-\tfrac19c+O(c^2)$ and
+$\Phi=1-\tfrac1{36}c^2+O(c^3)$.
+
+(4) $\Phi=\sqrt{\Phi^2}$ is concave with $\Phi(0)=0$, so $\Phi(U)/U$ is
+nonincreasing. As $U\downarrow0$ the minimizing $c$ tends to infinity
+and $\Phi(U)^2/U=2I_0^2/(I_1U)=2I_0^2/I_2\to2$, so
+$\Phi(U)/U\sim\sqrt{2/U}\to\infty$; $\Phi(1)=0$ and continuity give the
+other limit.
+
+(5) Let a single informed trader commit to
+$x_t=\beta_t(v-p_{t-1})$ with deterministic $\beta_t\ge0$. Then all
+variables are jointly Gaussian, $p_t-p_{t-1}=\lambda_ty_t$, and
+$\E[x_t(v-p_t)]=\E[u_t(p_t-p_{t-1})]=\lambda_ts^2=s\sqrt{h_t}\,
+\sqrt{s^2/(\beta_t^2\Sigma_{t-1}+s^2)}$. Any sequence $a_j\ge0$ with
+$\sum_ja_j<1$ is generated by a suitable $(\beta_t)$, and
+$\beta_t^2\Sigma_{t-1}/s^2=h_t/\Sigma_t$. Fix $c>-1$ and take $a_j$
+proportional to the Riemann discretization
+$D\,x_j^2(1+cx_j)^{-2}$, $x_j=q^j$, of the extremal
+density, with total mass $1-\varepsilon$; then $a_j=O(D)$ uniformly
+and $\Sigma_t\ge\varepsilon\Sigma_0$, the last square root tends to one
+uniformly in $j$, and, letting $D\downarrow0$ and then
+$\varepsilon\downarrow0$, the Riemann sums of $U$ and of $\Pi/\Gmax$
+converge to $I_2/I_1$ and $\sqrt2I_0/\sqrt{I_1}$. For $c=0$ the
+extremal sequence is $a_j\propto q^{2j}$, which is the path of
+\eqref{he:eq:known} with $m=1$ to leading order, and
+$\pi_1/\Gmax\to1$, $f_1\to\tfrac13$.
+\end{proof}
+
+\begin{remark}\label{he:rem:band}
+Theorem \ref{he:thm:frontier} refines the ceiling $\Pi\le G_\Delta<\Gmax$
+of Lemma~M: the ceiling is approached only if the lifetime-weighted
+error is close to $\tfrac13$. For $e\in(0,1]$ the set
+$\{V\in[0,1]:\Phi(1-V)\ge e\}$ is a closed interval
+$[V_-(e),V_+(e)]\subset(0,1)$ containing $\tfrac13$, by the concavity of
+$\Phi^2$. If $\Pi/\Gmax\ge1-\delta$ then
+$\Vbar\in[V_-(1-\delta),V_+(1-\delta)]$, and
+$|V_\pm(1-\delta)-\tfrac13|=\tfrac23\sqrt\delta\,(1+O(\sqrt\delta))$ by
+property (3).
+\end{remark}
+
+\subsection{Hidden entry: what cannot be an equilibrium}
+
+The next proposition is the case of one incumbent of the propositions
+on the unanticipated second entrant and on the deviator's Riccati
+equation in Section~\ref{sec:law3-boundary}. The derivation is repeated
+because the theorem that follows uses its ingredients.
+
+\begin{proposition}[an unanticipated entrant against monopoly pricing]\label{he:prop:dev}
+Let the market maker and one incumbent play the known-count
+equilibrium \eqref{he:eq:known} with $m=1$, and write $r=r_1^*(q)$. The
+best response of an additional, unanticipated informed trader is
+linear in the gap, has scaled continuation curvature
+$A_d=\tfrac12\bigl(1-\sqrt{2(1-r)}\bigr)$, and earns
+\[
+ \frac{\pi_{\mathrm{dev}}}{\pi_1}=\frac{r}{1+\sqrt{2(1-r)}}
+ =1-2\sqrt D+2D+D^{3/2}+O(D^2)\qquad(D\downarrow0).
+\]
+The thresholds $\pi_{\mathrm{dev}}$ and $\pi_2$ cross exactly once, at
+$D^*=0.3383704133761107\ldots$, and
+$\pi_{\mathrm{dev}}>\pi_2$ for $D<D^*$.
+\end{proposition}
+\begin{proof}
+With $w=v-p_{t-1}$ and the deviator's order $y$, the gap after the
+auction is $rw-\lambda_ty-\lambda_tu_t$, because $1-\lambda_t\beta_t=r$.
+For a continuation value $H_{t+1}w^2+C_{t+1}$ and
+$A_t:=q\lambda_tH_{t+1}$ the deviator maximizes
+$y(rw-\lambda_ty)+(A_t/\lambda_t)\bigl[(rw-\lambda_ty)^2+\lambda_t^2s^2\bigr]$,
+which gives $\lambda_ty=rw(1-2A_t)/(2(1-A_t))$, a residual gap
+$rw/(2(1-A_t))$ and
+\[
+ \lambda_tH_t=\frac{r^2}{4(1-A_t)},\qquad
+ A_t=\frac{q\,r^{3/2}}{4(1-A_{t+1})},\qquad C_t=A_t\lambda_ts^2+qC_{t+1},
+\]
+because $\lambda_t/\lambda_{t+1}=r^{-1/2}$. The finite-horizon
+iteration from zero increases to the smaller root of
+$A(1-A)=q\,r^{3/2}/4$; the root equation $2r-1=q\,r^{3/2}$ gives
+$1-q\,r^{3/2}=2(1-r)$ and the stated $A_d$. The squared residual
+multiplier times $q/\sqrt r$ equals $A_d/(1-A_d)<1$, which gives
+admissibility and a vanishing terminal value, so the verification
+argument of Theorem~U applies. Summation gives
+\[
+ \pi_{\mathrm{dev}}=q\Bigl[\frac{r^2\Sigma_0}{4(1-A_d)\lambda_1}+\frac{A_d\lambda_1s^2}{1-q\sqrt r}\Bigr],
+\]
+and division by $\pi_1$ with $\lambda_1=s^{-1}\sqrt{(1-r)r\Sigma_0}$
+gives the ratio. The expansion follows from $r=1-2D+10D^2+O(D^3)$. The
+factor $r/(1+\sqrt{2(1-r)})$ increases with $r$, hence with $q$, and
+$\pi_1/\pi_2$ increases with $q$; the latter is proved in
+Section~\ref{sec:law3-boundary} by a rational interval evaluation of
+the logarithmic derivative on sixteen subintervals of $[0,1]$. Thus
+$\pi_{\mathrm{dev}}/\pi_2$ is strictly decreasing in $D$, from
+$+\infty$ at $D\downarrow0$ to $3/(4\sqrt2)<1$ at $D\to\infty$, which
+gives the unique crossing; its location is computed by bisection in
+30-digit arithmetic.
+\end{proof}
+
+\begin{theorem}[no-entry and deterministic counts]\label{he:thm:nopure}
+Let entry be hidden and $N\ge2$.
+\begin{enumerate}
+\item For every $k>0$ and every $\Delta>0$, the profile in which
+ nobody enters is not a hidden-entry equilibrium. This holds for all
+ continuation strategies, for $N=1$, and for the Poisson pool with
+ $\mu=0$.
+\item In the linear class, a profile in which a deterministic set of
+ $m\ge1$ players enters is an equilibrium only if $\pi_m\ge k$, and,
+ when $m=1$, if and only if $\pi_{\mathrm{dev}}\le k\le\pi_1$.
+\item Consequently, if
+ \begin{equation}\label{he:eq:mixregion}
+  \pi_2(\Delta)<k<\pi_{\mathrm{dev}}(\Delta)\qquad\text{or}\qquad k>\pi_1(\Delta),
+ \end{equation}
+ then no hidden-entry equilibrium in the linear class has a
+ deterministic number of entrants. For every fixed $z\in(0,1)$ the
+ first condition holds for all sufficiently small $\Delta$. To leading
+ order as $D\downarrow0$, its right-hand inequality reads
+ $D<(1-z)^2/4$ and its left-hand inequality reads $D<2z^2/C_2^2$;
+ exact values are given in Section \ref{he:sec:num}.
+\item The set of normalized costs at which the one-insider profile is
+ a hidden-entry equilibrium in the linear class is
+ $[\pi_{\mathrm{dev}}/\Gmax,\pi_1/\Gmax]$, of length
+ $2\sqrt D-2D+O(D^{3/2})$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) If nobody enters, the flows are noise and $p_t\equiv0$ after every
+history. A potential insider who enters and submits
+$x_1=a\,\mathrm{sign}(v)$ in the first auction only earns
+$q\,a\,\E|v|-k$, which is positive for large $a$.
+(2) If the count is deterministic and equal to $m$, the market maker's
+posterior on $n$ is degenerate after every history and the
+continuation is the known-count equilibrium, in which an entrant earns
+$\pi_m$; an entrant must not prefer to stay out. For $m=1$ and $N\ge2$
+a non-entrant who enters is the unanticipated trader of Proposition
+\ref{he:prop:dev} and earns $\pi_{\mathrm{dev}}-k$ at most, with
+equality for its best response; the incumbent's strategy is a best
+response to the pricing rule by Theorem~U. This gives both directions
+for $m=1$.
+(3) Since $\pi_m\le\pi_2$ for $m\ge2$, the first condition excludes
+all $m\ge1$, and the second condition excludes them because
+$\pi_m\le\pi_1$; (1) excludes $m=0$. The leading-order form follows
+from the expansions of $\pi_{\mathrm{dev}}$ and $\pi_2$. (4) is
+(2) with Proposition \ref{he:prop:dev} and
+$\pi_1/\Gmax=1-\tfrac32D+O(D^2)$.
+\end{proof}
+
+\begin{remark}\label{he:rem:nopure}
+Parts (2) to (4) concern the linear class only. Uniqueness of the
+known-count equilibrium is proved within the affine Markov class
+(Theorem~\ref{thm:law3-affine}), so a deterministic count supported by
+a known-count equilibrium outside that class is not excluded. Within
+the linear class the outcome with exactly one insider and error
+$f_1(q)\to\tfrac13$, which is the unique pure and sequential outcome
+under observable entry for every $z\in(0,1)$, is a hidden-entry
+equilibrium outcome only for $z\ge1-2\sqrt D+O(D)$, hence for no fixed
+$z<1$ once $\Delta$ is small. When $k>\pi_1$ nobody enters under
+observable entry and prices carry no information, whereas by part (1)
+every hidden-entry equilibrium has entry with positive probability at
+every cost. Part (1) uses unbounded orders; it fails when orders are
+capped (Remark~\ref{dh2:rem:regulated}).
+\end{remark}
+
+\subsection{Entry probability and the expected number of insiders}
+
+For a symmetric profile with entry probability $p\in(0,1)$ entry-stage
+optimality is $W=k$, and $W\ge k$ if $p=1$; by Theorem
+\ref{he:thm:nopure}, $p=0$ does not occur. Let
+$m_a:=(\E|\zeta|^a)^{1/a}$ for $\zeta\sim\mathcal N(0,1)$, and
+\[
+ x_N(p):=\frac{1-(1-p)^N}{1-p}\quad(N<\infty),\qquad x_\infty(\mu):=1-e^{-\mu}\quad(\text{Poisson pool}).
+\]
+The function $x_N$ increases from $0$ to $\infty$ on $[0,1)$; for $N=2$
+it is the quantity $p(2-p)/(1-p)$ of Section~\ref{sec:law3-boundary}.
+
+\begin{theorem}[bounds on entry]\label{he:thm:entry}
+Let entry be hidden.
+\begin{enumerate}
+\item \emph{Upper bound, every $\Delta$.} In every entry-rational
+ profile, in particular in every hidden-entry equilibrium, symmetric
+ or not, with any pool,
+ \[
+  \E[n]\,z\le\frac{\Pi}{\Gmax}\le\min\Bigl\{\Phi(1-\Vbar),\ \frac{G_\Delta}{\Gmax}\Bigr\}<1,\qquad
+  \E[n]\le\frac2{z^2} .
+ \]
+ In a symmetric equilibrium with $p<1$ and in a Poisson-pool
+ equilibrium the first inequality is the rent identity
+ $\Pi=\E[n]\,k$; in a symmetric equilibrium $p\le G_\Delta/(N\,k)$.
+\item \emph{Lower bound, every $\Delta$.} Let $(p,\cdot)$ be a symmetric
+ hidden-entry equilibrium with pool size $N\ge2$, arbitrary admissible
+ trading strategies, and $p<1$. For all $J\ge1$,
+ $\theta_1,\dots,\theta_J\ge0$ and $\rho>1$ with $\rho(\rho-1)B_J<1$,
+ where $B_j:=\sum_{i\le j}\theta_i^2$ and $\rho'=\rho/(\rho-1)$,
+ \begin{equation}\label{he:eq:holder}
+  z\ \ge\ \sqrt{2D}\,\sum_{j=1}^Jq^j\theta_j\Bigl[1-m_\rho m_{\rho'}\,x_N(p)^{1/\rho'}\bigl(1-\rho(\rho-1)B_j\bigr)^{-\frac{\rho+1}{2\rho}}\Bigr].
+ \end{equation}
+ In a Poisson-pool equilibrium the same holds with $x_\infty(\mu)$.
+\item \emph{Fast-trading limit at fixed cost.} Define
+ \[
+  F(x):=\sup_{\substack{b,\bar\tau>0,\ \rho>1\\ \rho(\rho-1)\bar\tau b^2<1}}
+  \sqrt2\,b\int_0^{\bar\tau}e^{-\tau}\Bigl[1-m_\rho m_{\rho'}\,x^{1/\rho'}\bigl(1-\rho(\rho-1)b^2\tau\bigr)^{-\frac{\rho+1}{2\rho}}\Bigr]d\tau ,
+ \]
+ which is nonnegative and nonincreasing with $F(0+)=\infty$, and
+ $x_{\min}(z):=\inf\{x>0:F(x)\le z\}>0$. Along any sequence of
+ symmetric equilibria with $p_\Delta<1$ and $\Delta\downarrow0$ at
+ fixed $k=z\,\Gmax$,
+ \[
+  \liminf x_N(p_\Delta)\ \ge\ x_{\min}(z) .
+ \]
+ Hence $\liminf p_\Delta\ge p_{\min}(z;N)>0$ along any sequence of
+ symmetric equilibria, where $x_N(p_{\min})=x_{\min}(z)$, and in the
+ Poisson pool
+ $\liminf\mu_\Delta\ge-\ln\bigl(1-x_{\min}(z)\bigr)$, while
+ $\mu_\Delta<1/z$ for every $\Delta$ by (1).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Every player who enters with positive probability $p_i$ earns
+$W_i\ge k$, and entry is independent of $(v,u)$, so
+$\Pi=\sum_ip_iW_i\ge k\,\E[n]$, with equality if $W_i=k$ for all such
+$i$. Lemma \ref{he:lem:M} and Theorem \ref{he:thm:frontier} give the
+bounds on $\Pi$. By Lemma \ref{he:lem:abs}, $U\le\E[n]$, and
+$\Phi(U)\le\sqrt{2U}$ gives $\E[n]z\le\sqrt{2\E[n]}$.
+
+(2) Let $\Prob^\circ$ be the law of the value, the rivals and the flows
+conditional on the absence of a fixed player; for nonnegative $f$,
+$\E^\circ[f]\le\E[f]/(1-p)$, and in the Poisson pool
+$\Prob^\circ=\Prob$. Write $\hat v=v/\sqrt{\Sigma_0}$,
+$\hat p_j=p_j/\sqrt{\Sigma_0}$ and $\zeta_j=u_j/s$. Let that player
+enter and submit $x_j=\theta_js\,\hat v$ for $j\le J$ and nothing
+afterwards. The rivals' orders are functions of the value, the public
+history, their own past orders and private randomization; hence the
+law $\Prob^{\mathrm{dev}}$ of the value, the rivals' randomization and
+the flows under the deviation is obtained from $\Prob^\circ$ by a
+shift of the Gaussian noise, with density
+$\mathcal L_j=\exp\bigl(\hat v\sum_{i\le j}\theta_i\zeta_i-\tfrac12\hat v^2B_j\bigr)$
+on the first $j$ auctions. The deviator's gain is
+\[
+ \sum_{j\le J}q^j\,\E^{\mathrm{dev}}[x_j(v-p_j)]
+ =s\sqrt{\Sigma_0}\sum_{j\le J}q^j\theta_j\bigl(1-\E^\circ[\hat v\mathcal L_j\hat p_j]\bigr).
+\]
+Conditionally on $\hat v$ and the rivals,
+$\sum_{i\le j}\theta_i\zeta_i\sim\mathcal N(0,B_j)$ under
+$\Prob^\circ$, so
+\[
+ \E^\circ\bigl[|\hat v|^\rho\mathcal L_j^\rho\bigr]=\E\bigl[|\hat v|^\rho e^{\rho(\rho-1)B_j\hat v^2/2}\bigr]
+ =m_\rho^\rho\bigl(1-\rho(\rho-1)B_j\bigr)^{-(\rho+1)/2} .
+\]
+As in the proof of
+Lemma \ref{he:lem:abs},
+$\hat p_j=\E[\hat v\mathbf 1_{n\ge1}\mid y_1,\dots,y_j]$, and Jensen's
+inequality gives
+$\E|\hat p_j|^{\rho'}\le m_{\rho'}^{\rho'}\Prob(n\ge1)$, hence
+$\E^\circ|\hat p_j|^{\rho'}\le m_{\rho'}^{\rho'}x_N(p)$. H\"older's
+inequality bounds $\E^\circ[\hat v\mathcal L_j\hat p_j]$ by the product
+of the two norms. The deviation cannot earn more than $k$, since the
+player is willing to stay out; with $s\sqrt{\Sigma_0}=\Gmax\sqrt{2D}$
+this is \eqref{he:eq:holder}.
+
+(3) Each test integral is at most its value at $x=0$ and tends to $0$
+as $\bar\tau\downarrow0$, so $F$ is nonnegative; it is nonincreasing
+because each test is. Take $\theta_j=b\sqrt D$ and
+$J=\lfloor\bar\tau/D\rfloor$ in \eqref{he:eq:holder}. For fixed
+$(b,\bar\tau,\rho)$ the right-hand side is a Riemann sum of a
+continuous function that converges, uniformly for $x$ in bounded sets,
+to the integral defining $F$. Hence every finite limit point $\bar x$
+of $x_N(p_\Delta)$ satisfies the limiting inequality for every test,
+that is $F(\bar x)\le z$. At $x=0$ the bracket equals one and $b$ is
+unrestricted as $\rho\downarrow1$, so the tests are unbounded at
+$x=0$; each test is continuous in $x$, which gives $F(0+)=\infty$,
+excludes the limit point $0$ and shows $x_{\min}(z)>0$. An equilibrium
+with $p_\Delta=1$ satisfies $p_\Delta\ge p_{\min}$ trivially.
+\end{proof}
+
+For $N=2$, parts (2) and (3) are the proposition on the integral lower
+bound on entry of Section~\ref{sec:law3-boundary}; the theorem extends
+it to every pool and to the Poisson pool, and part (1) replaces the
+bound $2z^2p^2\le U$ used there by the frontier.
+
+\begin{proposition}[existence at the entry stage, conditional]\label{he:prop:exist}
+Fix $\Delta$ and $N\ge2$. Suppose that for every $p\in(0,1]$ a
+continuation equilibrium of the trading game with commonly known entry
+probability $p$ is selected, that the selection at $p=1$ is the
+known-count equilibrium, and that the entrant's value $W(p)$ of the
+selection is continuous on $(0,1]$. Then $W(p)\to\infty$ as
+$p\downarrow0$, and:
+if $k\le\pi_N(\Delta)$, $p=1$ is a symmetric equilibrium; if
+$k>\pi_N(\Delta)$, there is $p^*\in(0,1)$ with $W(p^*)=k$, and every
+such root is a symmetric hidden-entry equilibrium. All such equilibria
+satisfy the bounds of Theorems \ref{he:thm:frontier}, \ref{he:thm:entry} and
+\ref{he:thm:floor}.
+\end{proposition}
+\begin{proof}
+An entrant's equilibrium strategy is a best response, so $W(p)$ is at
+least the value of the test strategy of Theorem \ref{he:thm:entry}(2),
+which at fixed $\Delta$ and $J=1$ equals at least
+$s\sqrt{\Sigma_0}\,q\,\theta_1[1-m_\rho m_{\rho'}x_N(p)^{1/\rho'}(1-\rho(\rho-1)\theta_1^2)^{-(\rho+1)/(2\rho)}]$;
+letting $p\downarrow0$, then $\rho\downarrow1$ and $\theta_1\to\infty$
+shows $W(p)\to\infty$. $W(1)=\pi_N$. The intermediate value theorem
+gives the root, and at a root entrants and non-entrants are
+indifferent.
+\end{proof}
+
+\begin{remark}\label{he:rem:exist}
+The hypothesis of Proposition \ref{he:prop:exist} is not verified for
+unrestricted strategies. For $p\in(0,1)$ the market maker's posterior
+is a mixture, the price is a nonlinear functional of the flow history,
+an entrant learns about the presence of rivals from the flows, and
+best responses are not linear. Existence and continuity of the
+continuation equilibrium in unrestricted strategies are not proved for
+$N\ge2$; for one potential insider and one auction existence at each
+$p$ is Theorem~\ref{hu:thm:one}, and continuity is not proved there
+either. The bounds of this section do not depend on them: they hold for every
+equilibrium that exists. In the compact strategy class of
+Section~\ref{mod:dh2} the hypothesis is not needed, because
+Theorem~\ref{dh2:thm:exist} obtains the entry probability and the
+trading strategies from one fixed point.
+\end{remark}
+
+\subsection{The price error under hidden entry}
+
+\begin{theorem}[universal floor]\label{he:thm:floor}
+For $z>0$ let $U_{\max}(z):=\sup\{U\in[0,1]:\Phi(U)\ge zU\}\in(0,1)$ and
+$V_{\min}(z):=1-U_{\max}(z)$.
+\begin{enumerate}
+\item In every entry-rational profile with hidden entry, in particular
+ in every hidden-entry equilibrium, symmetric or not, with any pool,
+ any $\Delta>0$, any admissible trading strategies and any restriction
+ on the strategies or on the number of auctions,
+ \[
+  \Vbar\ \ge\ V_{\min}(z)>0 .
+ \]
+ $V_{\min}$ is nondecreasing, $V_{\min}(z)\ge1-2/z^2$, and
+ $V_{\min}(z)\to0$ as $z\downarrow0$.
+\item In a symmetric entry-rational profile with pool $N$,
+ \[
+  \Vbar\ \ge\ \Bigl(1-\frac{\Phi(1-\Vbar)}{N z}\Bigr)_+^{N}\ \ge\ \Bigl(1-\frac1{Nz}\Bigr)_+^N ,
+ \]
+ and in the Poisson pool
+ $\Vbar\ge\exp\bigl(-\Phi(1-\Vbar)/z\bigr)\ge e^{-1/z}$. Each implicit
+ inequality holds trivially at $\Vbar=1$, because $\Phi(0)=0$; its
+ content is that $\Vbar$ is at least the infimum of the set of its
+ solutions in $[0,1]$, for the pool $N$ the number
+ $V^{\mathrm{pool}}_N(z):=\inf\{V\in[0,1]:V\ge(1-\Phi(1-V)/(Nz))_+^N\}$.
+ Corollary~\ref{hu:cor:floor} gives a larger floor $L_N(z)$.
+\item In every entry-rational profile with $\E[n]>0$,
+ $V_-(\E[n]z)\le\Vbar\le V_+(\E[n]z)$, with $V_\pm$ as in
+ Remark~\ref{he:rem:band}. In particular $\Vbar<1$, and
+ $\Vbar\to\tfrac13$ along any sequence of such profiles with
+ $\E[n]\,z\to1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) By Theorem~\ref{he:thm:entry}(1), $\E[n]\,z\le\Phi(U)$. If
+$\E[n]\ge1$ then $zU\le z\le\Phi(U)$. If $\E[n]<1$, Lemma
+\ref{he:lem:abs} gives $U\le\E[n]$ and again $zU\le\Phi(U)$. By Theorem
+\ref{he:thm:frontier}(4) the set $\{U:\Phi(U)\ge zU\}$ is an interval
+$[0,U_{\max}(z)]$ with $0<U_{\max}(z)<1$. It shrinks as $z$ grows. The
+bound $\Phi(U)\le\sqrt{2U}$ gives $U_{\max}\le2/z^2$, and
+$\Phi>0$ on $(0,1)$ gives $U_{\max}(z)\to1$ as $z\downarrow0$. The
+argument uses only Lemmas~\ref{he:lem:M} to~\ref{he:lem:abs} and entry
+rationality.
+(2) Combine Lemma \ref{he:lem:abs} with $Np\,z\le\Phi(U)\le1$, and in
+the Poisson pool with $\mu z\le\Phi(U)$.
+(3) is Theorem \ref{he:thm:entry}(1) and Remark \ref{he:rem:band}.
+\end{proof}
+
+\begin{proposition}[explicit ceiling on the error]\label{he:prop:ceil}
+In a symmetric hidden-entry equilibrium with $p<1$, for all $J\ge1$
+and $\theta_1,\dots,\theta_J\ge0$ with $2B_J<1$,
+$B_j=\sum_{i\le j}\theta_i^2$,
+\begin{equation}\label{he:eq:ceil}
+ z\ \ge\ \sqrt{2D}\,\Bigl[\sum_{j\le J}q^j\theta_j
+ -\Bigl(\frac{U}{(1-p)(1-q)}\Bigr)^{1/2}\Bigl(\sum_{j\le J}q^j\theta_j^2(1-2B_j)^{-3/2}\Bigr)^{1/2}\Bigr],
+\end{equation}
+and in a Poisson-pool equilibrium the same holds without the factor
+$1-p$. Consequently, with
+\[
+ u_*(z):=\sup_{\substack{b,\bar\tau>0\\2b^2\bar\tau<1}}
+ \frac{\bigl(1-e^{-\bar\tau}-z/(\sqrt2\,b)\bigr)_+^2}{\int_0^{\bar\tau}e^{-\tau}(1-2b^2\tau)^{-3/2}d\tau},
+\]
+which is positive if and only if
+$z<z_0:=\max_{\bar\tau>0}(1-e^{-\bar\tau})/\sqrt{\bar\tau}=0.6382\ldots$,
+every sequence of symmetric equilibria with $p_\Delta<1$ and
+$\Delta\downarrow0$ at fixed $z$ satisfies
+$\liminf U/(1-p_\Delta)\ge u_*(z)$; in the Poisson pool
+\[
+ \limsup_{\Delta\downarrow0}\Vbar\ \le\ 1-u_*(z).
+\]
+\end{proposition}
+\begin{proof}
+Repeat the proof of Theorem \ref{he:thm:entry}(2) with $\rho=\rho'=2$, but
+keep the price norm:
+$(\E^\circ[\hat v^2\mathcal L_j^2])^{1/2}=(1-2B_j)^{-3/4}$ and
+$\E^\circ[\hat p_j^2]\le\E[\hat p_j^2]/(1-p)=\bar a_j/(1-p)$ with
+$\bar a_j:=\sum_{i\le j}a_i$. By the Cauchy--Schwarz inequality over $j$
+with weights $q^j$,
+\[
+ \sum_{j\le J}q^j\theta_j(1-2B_j)^{-3/4}\sqrt{\bar a_j}
+ \le\Bigl(\sum_{j\ge1}q^j\bar a_j\Bigr)^{1/2}\Bigl(\sum_{j\le J}q^j\theta_j^2(1-2B_j)^{-3/2}\Bigr)^{1/2},
+\]
+and $\sum_{j\ge1}q^j\bar a_j=\sum_ia_iq^i/(1-q)=U/(1-q)$ by Lemma
+\ref{he:lem:U}. This is \eqref{he:eq:ceil}. With $\theta_j=b\sqrt D$ and
+$J=\lfloor\bar\tau/D\rfloor$ the sums are Riemann sums, $D/(1-q)\to1$,
+and the limit inequality is
+$z\ge\sqrt2\,b\,[1-e^{-\bar\tau}-\sqrt{\bar U}\,(\int_0^{\bar\tau}e^{-\tau}(1-2b^2\tau)^{-3/2}d\tau)^{1/2}]$
+for every limit point $\bar U$ of $U/(1-p_\Delta)$. The supremum of
+$\sqrt2\,b(1-e^{-\bar\tau})$ under $2b^2\bar\tau<1$ is $z_0$.
+\end{proof}
+
+\begin{corollary}[cheap information in the Poisson pool]\label{he:cor:cheap}
+$u_*(z)\to1$ as $z\downarrow0$. Hence, in the Poisson pool,
+\[
+ \lim_{z\downarrow0}\ \limsup_{\Delta\downarrow0}\ \sup\Vbar=0 ,
+\]
+the supremum being over all Poisson-pool equilibria at $(z,\Delta)$;
+with Theorem \ref{he:thm:floor},
+$V_{\min}(z)\le\liminf\Vbar\le\limsup\Vbar\le1-u_*(z)$ for
+$z<z_0$.
+\end{corollary}
+\begin{proof}
+Take $\bar\tau=1/(4b^2)$ and $b=\sqrt z$. Then $z/(\sqrt2b)\to0$,
+$1-e^{-\bar\tau}\to1$, and the integrand of the denominator is bounded
+by $2^{3/2}e^{-\tau}$ and converges pointwise to $e^{-\tau}$, so the
+denominator tends to $1$.
+\end{proof}
+
+\begin{corollary}[the constant one third under hidden entry]\label{he:cor:third}
+Fix $z=k/\Gmax$ and let $\Delta\downarrow0$ under hidden entry with a
+pool $N\ge2$.
+\begin{enumerate}
+\item \emph{No equilibrium constant.} For $z\in(0,1)$ and small
+ $\Delta$ the one-insider profile is not an equilibrium in the linear
+ class, no equilibrium in the linear class has a deterministic count,
+ and the limiting error of a symmetric equilibrium is confined to
+ \[
+  \max\Bigl\{V_{\min}(z),\ \bigl(1-\tfrac1{Nz}\bigr)_+^N\Bigr\}\ \le\ \liminf\Vbar\ \le\ \limsup\Vbar\ \le\ V_+\bigl(\bar e_N(z)\bigr)<1 ,
+ \]
+ with $\bar e_N(z):=\min\{1,\,z\,N\,p_{\min}(z;N)\}$, a band that
+ depends on $z$ and on $N$. Whenever a sequence of symmetric
+ equilibria exists, $z\,N\,p_{\min}(z;N)\le1$ and the minimum is not
+ needed; it keeps the argument inside the domain $(0,1]$ of $V_+$
+ otherwise. Theorem~\ref{hu:thm:band} narrows the band at both ends.
+\item \emph{No vanishing error.} $\Vbar\ge V_{\min}(z)>0$
+ uniformly in $\Delta$, in the pool and in the equilibrium. A
+ vanishing error in the fast-trading limit requires $k/\Gmax\to0$, as
+ under observable entry; in the Poisson pool this condition is also
+ sufficient (Corollary \ref{he:cor:cheap}), and there the error is
+ below $\tfrac13$ for all sufficiently small costs, for instance
+ $\limsup\Vbar\le0.2368$ at $z=0.02$.
+\item \emph{Errors above one third.} If $(1-\tfrac1{Nz})_+^N>\tfrac13$,
+ that is if $z>1/\bigl(N(1-3^{-1/N})\bigr)$, the error of every
+ symmetric equilibrium is strictly above $\tfrac13$ for every $\Delta$.
+ The threshold is below $1$ for $N\ge6$, it is $1/\ln3$ in the Poisson
+ pool, and it is at most $1.1831$ for every $N\ge2$. For small pools
+ Corollary~\ref{hu:cor:floor} lowers it: for $N=2$ to
+ $(1+\sqrt3)/(2\sqrt2)=0.9660$ in closed form and to $0.743$ by
+ numerical evaluation of the floor $L_2$, and for $N=3$ to $0.8876$
+ and $0.662$ (Section~\ref{hu:sec:bandnum}).
+\item \emph{The full-rent error.} $\tfrac13$ is the only value of
+ $\Vbar$ at which the informed can collect the whole ceiling $\Gmax$,
+ and
+ $|\Vbar-\tfrac13|\le\tfrac23\sqrt{\delta}\,(1+O(\sqrt\delta))$ with
+ $\delta=1-\E[n]\,z$ the share of the ceiling that is not collected by
+ entrants in a symmetric mixed equilibrium.
+\item \emph{Costs above the ceiling.} For $z\ge1$ observable entry
+ gives $n=0$ and $\Vbar=1$; every hidden-entry equilibrium has
+ $0<\E[n]\le\min\{1/z,2/z^2\}$ and $V_{\min}(z)\le\Vbar<1$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) is Theorem~\ref{he:thm:nopure}(3), Theorem~\ref{he:thm:floor} and
+Theorem~\ref{he:thm:entry}(3): $V_+$ is nonincreasing and continuous,
+and $\E[n]=Np_\Delta$ with $\liminf p_\Delta\ge p_{\min}$, while
+$z\,N\,p_\Delta\le1$ for every $\Delta$ by
+Theorem~\ref{he:thm:entry}(1). (2) is
+Theorem~\ref{he:thm:floor}(1) and Corollary~\ref{he:cor:cheap}; the
+value at $z=0.02$ is $1-u_*(0.02)$ from Section~\ref{he:sec:num}.
+(3) is Theorem~\ref{he:thm:floor}(2); the threshold decreases in $N$
+from $1/(2(1-3^{-1/2}))=1.18301\ldots$ at $N=2$ to $1/\ln3$, and equals
+$0.9961$ at $N=6$. (4) is Theorem~\ref{he:thm:frontier}(3) and
+Remark~\ref{he:rem:band}. (5) is Theorem~\ref{he:thm:nopure}(1),
+Theorem~\ref{he:thm:entry}(1) and Theorem~\ref{he:thm:floor}.
+\end{proof}
+
+\begin{remark}[order of limits]
+At fixed $\Delta$ and $k\le\pi_N(\Delta)$ full entry is a hidden-entry
+equilibrium in the linear class, because a count that is deterministic
+and maximal leaves nothing to hide; its error is $f_N(q)=O(\Delta)$
+for $N\ge2$. Hence
+$\lim_{\Delta\downarrow0}\lim_{k\downarrow0}\Vbar=0$ along this
+selection, while at every fixed $z>0$,
+$\liminf_{\Delta\downarrow0}\Vbar\ge V_{\min}(z)>0$. In the Poisson pool
+$\lim_{z\downarrow0}\limsup_{\Delta\downarrow0}\Vbar=0$ by Corollary
+\ref{he:cor:cheap}, so the two orders agree at zero cost and differ at
+every positive cost. For a finite pool Proposition \ref{he:prop:ceil}
+bounds $U/(1-p)$ only, and the same conclusion would require that $p$
+stay away from one; this is not proved.
+\end{remark}
+
+
+\subsection{Numerical illustration}\label{he:sec:num}
+
+All numbers in this subsection come from a numerical check in the
+companion repository. The values of $\Phi$, of the floors and of the
+thresholds are evaluations of the formulas above. The statements about
+computed profiles are numerical observations and are not theorems.
+
+\paragraph{Thresholds.}
+Table \ref{he:tab:thr} gives the known-count profits and the profit of the
+unanticipated entrant. Since $\max_D\pi_2/\Gmax=0.288314$ (attained at
+$D=0.1875$), for $z>0.2884$ the condition $\pi_2<k$ holds at every
+$\Delta$ and the region \eqref{he:eq:mixregion} is $D<D_{\mathrm{hid}}(z)$,
+where $\pi_{\mathrm{dev}}(D_{\mathrm{hid}})=k$:
+$D_{\mathrm{hid}}=0.096392,\,0.017841,\,0.002591$ at
+$z=0.5,\,0.75,\,0.9$ (the leading-order value $(1-z)^2/4$ is
+accurate only near $z=1$). At $z=0.25$ the upper condition holds for
+$D<0.384778$ and the lower condition $\pi_2<k$ must be checked
+separately.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$D$ & $\pi_1/\Gmax$ & $\pi_2/\Gmax$ & $\pi_{\mathrm{dev}}/\Gmax$ & window in $z$ & width$/(2\sqrt D)$\\
+\midrule
+$1/4$ & 0.732608 & 0.284566 & 0.326018 & $[0.3260,\,0.7326]$ & 0.4066\\
+$1/16$ & 0.916009 & 0.246569 & 0.574463 & $[0.5745,\,0.9160]$ & 0.6831\\
+$1/64$ & 0.977265 & 0.150256 & 0.764643 & $[0.7646,\,0.9773]$ & 0.8505\\
+$1/256$ & 0.994186 & 0.079559 & 0.877882 & $[0.8779,\,0.9942]$ & 0.9304\\
+$1/1024$ & 0.998538 & 0.040379 & 0.938108 & $[0.9381,\,0.9985]$ & 0.9669\\
+\bottomrule
+\end{tabular}
+\caption{Known-count profits and the set of normalized costs at which
+the one-insider profile is a hidden-entry equilibrium in the linear
+class.}\label{he:tab:thr}
+\end{table}
+
+\paragraph{Frontier and floors.}
+Table \ref{he:tab:phi} lists $\Phi$, the band $[V_-,V_+]$ and the floors
+of Theorem \ref{he:thm:floor}. The exact finite-$\Delta$ frontier
+$\Psi_q(U):=\sqrt{2D}\max\{\sum q^j\sqrt{a_j}:\sum a_j\le1,\sum q^ja_j=U\}$
+lies below $\Phi(U)$ in every case computed and approaches it as $D$
+falls (for instance $\Psi_q(\tfrac23)=0.85369,\,0.96786,\,0.99214$ at
+$D=\tfrac14,\tfrac1{16},\tfrac1{64}$), and
+$\max_U\Psi_q(U)=G_\Delta/\Gmax$. The floor of the pool $N$ exceeds
+$\tfrac13$ if and only if $z>1/\bigl(N(1-3^{-1/N})\bigr)$, that is
+$z>1.1830,\,1.0871,\,1.0139,\,0.9612$ for $N=2,3,5,10$, and
+$z>1/\ln3=0.9102$ for the Poisson pool.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rr@{\qquad}rrr@{\qquad}rrrrr}
+\toprule
+$U$ & $\Phi(U)$ & $e$ & $V_-(e)$ & $V_+(e)$ & $z$ & $V_{\min}(z)$ & $N=2$ & $N=5$ & Poisson\\
+\midrule
+0.05 & 0.316228 & 0.50 & 0.024258 & 0.874984 & 0.25 & 0.004249 & 0.01686 & 0.03920 & 0.06175\\
+0.20 & 0.631601 & 0.80 & 0.096861 & 0.671966 & 0.50 & 0.022818 & 0.07206 & 0.12339 & 0.16145\\
+0.50 & 0.946640 & 0.90 & 0.152304 & 0.566625 & 0.75 & 0.063467 & 0.15683 & 0.22441 & 0.26738\\
+$2/3$ & 1.000000 & 0.95 & 0.198745 & 0.494328 & 0.90 & 0.100835 & 0.21609 & 0.28674 & 0.32921\\
+0.80 & 0.951047 & 0.99 & 0.269442 & 0.402548 & 1.00 & 0.131352 & 0.25727 & 0.32771 & 0.36889\\
+0.90 & 0.807338 & 0.999 & 0.312522 & 0.354678 & 1.50 & 0.333333 & 0.45834 & 0.51232 & 0.54199\\
+0.99 & 0.353861 & & & & 2.00 & 0.539841 & 0.61815 & 0.65111 & 0.66936\\
+\bottomrule
+\end{tabular}
+\caption{The frontier $\Phi$; the band $V_\pm(e)$ with $e=\E[n]z$; the
+universal floor $V_{\min}$ and, in the last three columns, the pool
+floors of Theorem \ref{he:thm:floor}(2), obtained as the smallest
+solution of the implicit inequality, located by a scan upward from
+zero. The value $1$ always solves the inequality, and the iteration of
+its right-hand side started at $0$ returns this trivial solution in one
+step.}\label{he:tab:phi}
+\end{table}
+
+\paragraph{Entry bounds.}
+Table \ref{he:tab:pmin} gives the lower bounds of Theorem
+\ref{he:thm:entry}(3) together with the upper bound $1/z$ on $\E[n]$. The
+supremum defining $F$ is evaluated by numerical optimization, which can
+only underestimate $F$ and therefore $x_{\min}$, so the entries are
+valid lower bounds up to quadrature error. The lower bound is far from
+the upper bound for costs that are not small. For $N=2$ the column
+agrees with the table of Section~\ref{sec:law3-boundary}.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$z$ & $x_{\min}(z)$ & $p_{\min}$, $N=2$ & $N\,p_{\min}$, $N=10$ & $\mu_{\min}$, Poisson & $1/z$\\
+\midrule
+0.05 & 0.608549 & 0.259008 & 0.78927 & 0.93789 & 20\\
+0.10 & 0.432252 & 0.193038 & 0.51401 & 0.56608 & 10\\
+0.25 & 0.163123 & 0.078241 & 0.17319 & 0.17808 & 4\\
+0.50 & 0.025811 & 0.012822 & 0.026046 & 0.026149 & 2\\
+0.75 & 0.002519 & 0.001259 & 0.002521 & 0.002522 & 1.333\\
+1.00 & 0.000134 & 0.0000668 & 0.0001336 & 0.0001336 & 1\\
+\bottomrule
+\end{tabular}
+\caption{Bounds on the expected number of entrants in the fast-trading
+limit: lower bounds from Theorem \ref{he:thm:entry}(3), upper bound
+$1/z$ from Theorem \ref{he:thm:entry}(1).}\label{he:tab:pmin}
+\end{table}
+
+\paragraph{The explicit ceiling.}
+The function $u_*$ of Proposition \ref{he:prop:ceil} and the resulting
+interval for the limiting error in the Poisson pool (lower end from
+Theorem \ref{he:thm:floor}(2)) are
+\[
+\begin{array}{r|rrrrrrr}
+ z & 0.02 & 0.05 & 0.10 & 0.25 & 0.40 & 0.50 & 0.60\\\hline
+ u_*(z) & 0.7632 & 0.5894 & 0.4038 & 0.1306 & 0.0308 & 0.0070 & 0.0003\\
+ \text{lower end} & 0.0011 & 0.0050 & 0.0152 & 0.0618 & 0.1199 & 0.1615 & 0.2039\\
+ \text{upper end} & 0.2368 & 0.4106 & 0.5962 & 0.8694 & 0.9692 & 0.9930 & 0.9997\\
+ V_\infty(z) & 0.0461 & 0.0999 & 0.1768 & 0.3655 & 0.5222 & 0.6155 & 0.7022
+\end{array}
+\]
+and $u_*(10^{-3})=0.9660$, $u_*(10^{-4})=0.9926$. The last row is the
+observable-entry Poisson limit $V_\infty(z)=z(1-\tfrac13\ln z)$ of
+\eqref{eq:law3-VN}; it lies inside the interval in every column, so
+these bounds do not rank hidden against observable mixed entry. The
+finite-$\Delta$ inequality \eqref{he:eq:ceil} gives the lower bounds
+$0.2741$, $0.3674$, $0.3944$ on $U$ at $z=0.1$ and
+$D=\tfrac14,\tfrac1{16},\tfrac1{64}$ in the Poisson pool, against the
+limit $u_*(0.1)=0.4038$.
+
+\paragraph{Linear strategies with exact Bayesian pricing.}
+To see where an equilibrium may sit inside the bands we compute
+profiles in which entrants submit
+$x_{i,t}=\theta_t(v-p_{t-1})$ with
+$\ln\theta_t$ a polynomial of degree $K-1$ in $\nu t\Delta$; $K=2$ is
+the functional form of \eqref{he:eq:known}. The market maker's
+posterior on $(v,n)$ is then an exact Gaussian mixture with $N+1$
+components and the sufficient statistics
+$\sum\theta_j^2$, $\sum\theta_jy_j$, $\sum\theta_j^2p_{j-1}$,
+$\sum\theta_j^2p_{j-1}^2$, $\sum\theta_jy_jp_{j-1}$, and the price is
+its mean; no approximation of Bayes' rule is involved. The $K$
+coefficients are determined by the $K$ first-order conditions of an
+entrant who may choose other coefficients against the given profile and
+pricing rule. We call a solution a \emph{stationary profile}. At $p=1$
+it reproduces \eqref{he:eq:known} (for $N=2$, $D=\tfrac14$, $K=2$ the
+solver returns $(-0.9875,1.6227)$ against the exact
+$(-0.9870,1.6219)$), and the simulated known-count profits and errors
+agree with \eqref{he:eq:known} within Monte Carlo error. Table
+\ref{he:tab:lin} reports the entrant's value $W(p)$ and the error for
+$N=2$ and $K=2$. In every cell the identities of Lemmas
+\ref{he:lem:M} to \ref{he:lem:abs} and the inequality
+\eqref{he:eq:frontier} hold within Monte Carlo error.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{r@{\quad}rr@{\quad}rr@{\quad}rr@{\quad}rr}
+\toprule
+ & \multicolumn{2}{c}{$D=1/4$} & \multicolumn{2}{c}{$D=1/16$} & \multicolumn{2}{c}{$D=1/64$} & \multicolumn{2}{c}{$D=1/256$}\\
+$p$ & $W/\Gmax$ & $\Vbar$ & $W/\Gmax$ & $\Vbar$ & $W/\Gmax$ & $\Vbar$ & $W/\Gmax$ & $\Vbar$\\
+\midrule
+1.00 & 0.2852 & 0.3386 & 0.2468 & 0.1140 & 0.1508 & 0.0319 & 0.0796 & 0.0082\\
+0.90 & 0.3412 & 0.3811 & 0.3546 & 0.1606 & 0.2802 & 0.0657 & 0.2372 & 0.0370\\
+0.80 & 0.3963 & 0.4352 & 0.4568 & 0.2364 & 0.4418 & 0.1506 & 0.4162 & 0.1185\\
+0.70 & 0.4535 & 0.4970 & 0.5495 & 0.3272 & 0.5695 & 0.2588 & 0.5694 & 0.2360\\
+0.60 & 0.5157 & 0.5641 & 0.6385 & 0.4234 & 0.6757 & 0.3695 & 0.6840 & 0.3523\\
+0.50 & 0.5866 & 0.6347 & 0.7324 & 0.5212 & 0.7805 & 0.4791 & 0.7934 & 0.4663\\
+0.40 & 0.6710 & 0.7078 & 0.8394 & 0.6194 & 0.8962 & 0.5874 & 0.9123 & 0.5782\\
+0.30 & 0.7763 & 0.7823 & 0.9695 & 0.7174 & 1.0343 & 0.6945 & 1.0529 & 0.6883\\
+0.20 & 0.9166 & 0.8573 & 1.1390 & 0.8146 & 1.2118 & 0.8000 & 1.2328 & 0.7963\\
+0.10 & 1.1298 & 0.9312 & 1.3913 & 0.9100 & 1.4738 & 0.9029 & & \\
+0.05 & 1.3100 & 0.9668 & 1.6022 & 0.9563 & 1.6923 & 0.9526 & & \\
+\bottomrule
+\end{tabular}
+\caption{Stationary linear-strategy profiles under hidden entry,
+$N=2$, $K=2$, exact Bayesian pricing ($2\times10^5$ simulated lots per
+cell, $6.4\times10^4$ at $D=1/256$). Standard errors are at most
+$0.006$. The row $p=1$ at $D=1/256$ is the exact value
+\eqref{he:eq:known}; at $p=0.9$, $D=1/256$ the solver did not
+converge. Blank cells were not computed.}\label{he:tab:lin}
+\end{table}
+
+\paragraph{Properties of the computed profiles.}
+(a) $W(p)$ is decreasing in $p$, exceeds the ceiling $\Gmax$ for small
+$p$ (a rarely present insider faces a market maker who discounts the
+flow; the ceiling binds the total $\Pi=2pW$, not $W$), and equals
+$\pi_2$ at $p=1$, in line with Proposition
+\ref{he:prop:exist}; the entry condition $W(p^*)=k$ has a unique root in
+the tabulated range. (b) The values are insensitive to the degree of
+the family: at $D=\tfrac1{16}$ and $p=0.5$ the pair $(W/\Gmax,\Vbar)$
+is $(0.7324,0.5212)$ for $K=2$, $(0.7339,0.5191)$ for $K=3$ and
+$(0.7340,0.5185)$ for $K=4$; at $p=0.3$ it is $(0.9695,0.7174)$,
+$(0.9718,0.7163)$, $(0.9723,0.7160)$. (c) For $p\le0.6$ the columns settle as
+$D$ falls: the successive changes of $\Vbar$ at $p=0.5$ are
+$-0.114$, $-0.042$, $-0.013$. (d) For $0.3\le p\le0.9$ the collected
+share of the ceiling, $\E[n]z=2pW/\Gmax$, lies between $0.42$ and
+$0.83$, and it is smaller outside that range: in these profiles the
+rent is neither fully dissipated nor fully collected, and the error is
+correspondingly away from $\tfrac13$ on both sides.
+
+Reading the entry condition off the column $D=1/256$ gives, for
+example,
+\[
+\begin{array}{r|rrrrr}
+ z & 0.75 & 0.80 & 0.90 & 1.00 & 1.20\\\hline
+ p^* & 0.54 & 0.49 & 0.41 & 0.34 & 0.22\\
+ \E[n] & 1.08 & 0.99 & 0.82 & 0.67 & 0.43\\
+ \Vbar & 0.42 & 0.47 & 0.57 & 0.65 & 0.78
+\end{array}
+\]
+all inside the bands of Theorems \ref{he:thm:entry} and \ref{he:thm:floor}
+and above the floors, including the sharper floor $L_2$ of
+Corollary~\ref{hu:cor:floor} ($0.339$ at $z=0.75$ and $0.518$ at
+$z=1$). At $z=0.75$ the observable mixed value is
+$V_2(z)=0.6875$ and the observable pure value is $\tfrac13$; at $z\ge1$
+observable entry gives no insider and $\Vbar=1$. For $N=3$,
+$D=\tfrac1{16}$ and $p=0.1,0.2,\dots,0.6$ the stationary
+values of $W/\Gmax$ are $1.225$, $0.936$, $0.747$, $0.603$, $0.484$,
+$0.377$ and those of $\Vbar$ are $0.864$, $0.725$, $0.589$, $0.461$,
+$0.344$, $0.244$. For $N=3$ the stationary points with $p\ge0.4$ are
+saddle points of the entrant's problem within the family, and no
+further deviation tests were run.
+
+\paragraph{Distance of the computed profiles from equilibria.}
+Stationarity in $K$ parameters does not make a profile an equilibrium.
+We measure the gain of a deviating entrant in several directions: the
+best deviation found in the family with $K$ and with $K+1$
+coefficients, each coefficient restricted to a box of half-width $1$ or
+$4$ around the profile; an order scaled by
+$\exp(\varkappa(\chi_t-p))$, where $\chi_t$ is the entrant's exact
+posterior probability that the rival is present and $\varkappa$ is a
+free coefficient; and withholding trade
+in the first one, two or four auctions. Withholding loses for
+$D\ge\tfrac1{16}$ and gains at most $0.002\,\Gmax$ at $D=\tfrac1{64}$.
+Table \ref{he:tab:expl} gives the largest gain found over the other
+tests, in units of $\Gmax$. The optimizer can stop at local maxima, so
+all entries are lower bounds on the true gain from deviating.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+$D$ & $p$ & $W/\Gmax$ & largest gain, $K=2$ & largest gain, $K=3$\\
+\midrule
+$1/4$ & 0.3 & 0.776 & 0.0039 & 0.0004\\
+$1/4$ & 0.5 & 0.587 & 0.0058 & 0.0005\\
+$1/4$ & 0.8 & 0.396 & 0.014 & 0.0009\\
+$1/16$ & 0.3 & 0.970 & 0.013 & 0.0020\\
+$1/16$ & 0.5 & 0.732 & 0.045 & 0.0052\\
+$1/16$ & 0.6 & 0.639 & 0.075 & 0.017\\
+$1/16$ & 0.7 & 0.550 & 0.26 & 0.17\\
+$1/16$ & 0.8 & 0.457 & 7.1 & 4.1\\
+$1/64$ & 0.3 & 1.034 & 0.027 & 0.0072\\
+$1/64$ & 0.5 & 0.781 & 0.119 & 0.022\\
+$1/64$ & 0.7 & 0.570 & 5.0 & \\
+$1/256$ & 0.3 & 1.053 & 0.0070 & \\
+$1/256$ & 0.5 & 0.793 & 0.029 & \\
+$1/256$ & 0.6 & 0.684 & 0.10 & \\
+$1/256$ & 0.7 & 0.569 & 6.0 & \\
+$1/256$ & 0.8 & 0.416 & 196 & \\
+\bottomrule
+\end{tabular}
+\caption{Largest gain found for a deviating entrant, $N=2$, in units
+of $\Gmax$. At $D=1/256$ only the family with one more coefficient was
+tested. Blank cells were not computed.}\label{he:tab:expl}
+\end{table}
+
+The table separates two regimes. For $p\le0.5$ the stationary profiles
+with $K=3$ are approximate equilibria with respect to the tested
+deviations: the largest gain is below $3$ per cent of the entrant's
+value for $D\ge\tfrac1{64}$, and $W$ and $\Vbar$ do not move with $K$.
+The relative gain at $p=0.5$ nevertheless rises as $D$ falls
+($0.1$, $0.7$ and $2.8$ per cent at $D=\tfrac14,\tfrac1{16},\tfrac1{64}$), so
+uniformity in $\Delta$ is not established, and the profiles with $K=4$
+are less stable than those with $K=3$ (the solver finds critical points
+that are not maxima within their own family). With these
+reservations, for costs $z\gtrsim0.8$ the numbers of Table
+\ref{he:tab:lin} indicate an error strictly between the floor and one
+and above $\tfrac13$ (about $0.47$ at $z=0.8$ and $0.65$ at
+$z=1$). For $p\ge0.7$ the gains exceed the entrant's value as $D$
+falls, and they are not removed by enlarging the family: the profile is
+not close to an equilibrium, and the boundary of this regime moves to
+smaller $p$ as $D$ decreases ($p=0.8$ at $D=\tfrac1{16}$, $p=0.7$ at
+$D=\tfrac1{64}$ and $\tfrac1{256}$). The stability of $W$ and $\Vbar$ in
+$K$ holds in this regime as well and is therefore no evidence of
+equilibrium. The magnitudes of the
+large gains depend on the numerical cap on $\theta_t$ and on the
+horizon; their existence does not.
+
+\paragraph{A heuristic for the failure, and a conjecture.}
+Let the entrant abstain until auction
+$t_0$ and then submit the single order $\theta_{t_0}(v-p_{t_0-1})$.
+With probability $(1-p)^{N-1}$ no rival is present and the market
+maker has so far seen noise only; it then believes that either nobody
+entered or the value is close to the current price, with a precision
+that grows like $\sum_{j<t_0}\theta_j^2$. The late order shifts the
+belief to $n\ge1$, but for a geometric intensity with ratio
+$\theta_{t+1}/\theta_t=\varrho^{-1/2}$ the price moves only by about
+the fraction $(1-\varrho)/m$ of the gap under the hypothesis $n=m$,
+so that the deviation earns a positive multiple of $q^{t_0}\theta_{t_0}$.
+In the simulations the ratio of the gain to $q^{t_0}\theta_{t_0}$
+settles at $0.66$, $0.17$ and $0.07$ for $(D,p)=(\tfrac1{16},0.3)$,
+$(\tfrac1{16},0.8)$, $(\tfrac1{16},0.9)$, close to the heuristic value
+$(1-p)\bigl(1-(1-\varrho)\E[1/m]\bigr)$. On this heuristic the gain is
+unbounded in $t_0$ whenever $q^t\theta_t\to\infty$, that is whenever
+the intensity grows faster than $e^{\nu t\Delta}$. In Table
+\ref{he:tab:lin} this is the case exactly in the cells of the second
+regime (the fitted growth rate per unit of $\nu t\Delta$ at $D=1/256$
+is $0.84$, $1.06$, $1.52$, $3.09$ at $p=0.5,\,0.6,\,0.7,\,0.8$). With a
+known count the rival is always present and reveals the value, which
+is why \eqref{he:eq:known} with $m\ge2$ is immune although its
+intensity grows at the rate $-\ln r_m/(2D)$. The argument of this
+paragraph is not a proof. It suggests the following conjecture: for
+$p<1$, no symmetric hidden-entry equilibrium in which entrants trade
+$\theta_t(v-p_{t-1})$ with deterministic $\theta_t$ has
+$\limsup_tq^t\theta_t=\infty$. If the conjecture holds, equilibrium
+intensities under hidden entry are bounded by the monopoly growth
+rate. The cells of Table \ref{he:tab:lin} with
+$p\ge0.7$, and hence every value of $p^*$ and $\Vbar$ implied for
+$z\lesssim0.6$, should not be read as equilibrium values. Whether an
+equilibrium with such entry probabilities exists for small $\Delta$, or
+whether equilibrium entry stays below a critical probability as
+$\Delta\downarrow0$, is not settled by these computations.
+\par\endgroup
+
+% ===== module dh2 =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Prob}{}\renewcommand{\Prob}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\F}{}\renewcommand{\F}{\mathcal F}
+\providecommand{\Gmax}{}\renewcommand{\Gmax}{G_{\max}}
+\providecommand{\Vbar}{}\renewcommand{\Vbar}{\bar V}
+\section{Dynamic hidden entry with two potential insiders}\label{mod:dh2}
+
+Section~\ref{mod:he} gives necessary conditions for hidden-entry
+equilibria and does not prove their existence
+(Remark~\ref{he:rem:exist}). This section takes $N=2$. It writes the
+exact Bayesian recursion for the market maker's belief over the number
+of insiders and the value, and the insider's Bellman equation with its
+private belief about the rival. It proves that a symmetric equilibrium
+exists, including the entry probability, for every finite or infinite
+number of auctions, when orders and deviations are restricted to a
+compact class of bounded Lipschitz strategies with mixing. An example
+shows that the outcome is not continuous in the weak topology on
+randomized strategies, which is why the proof does not extend to
+unrestricted strategies as it stands. The floor of
+Theorem~\ref{he:thm:floor} applies to the equilibria so obtained.
+
+\subsection{Model}
+The model is that of Section~\ref{he:sec:model} with $N=2$ and two
+changes. First, there are $T$ auctions, $T\in\{1,2,\dots\}\cup\{\infty\}$;
+after auction $T$ there is no more trading and the price stays at
+$p_T$ until the announcement. In this section $T$ is a number of
+auctions and not a time. Second, an entrant's private randomization is
+drawn once, before trading: a pure strategy is a sequence of maps
+$x_{i,t}=\xi_t(v,y^{t-1})$, $y^{t-1}=(y_1,\dots,y_{t-1})$, and a mixed
+strategy is a probability measure on pure strategies. Each potential
+insider enters with probability $p$, independently of the other and of
+$(v,u)$. An entrant's gain is
+$W_i=\sum_{t\le T}q^t\E[x_{i,t}(v-p_t)]$. By the paragraph on a finite
+number of auctions in Section~\ref{mod:he},
+\[
+ \Vbar=(1-q)\sum_{t<T}q^t\frac{\Sigma_t}{\Sigma_0}+q^T\frac{\Sigma_T}{\Sigma_0},
+ \qquad U=1-\Vbar=\sum_{t\le T}q^ta_t ,
+\]
+where the term $q^T$ is absent for $T=\infty$, and
+Lemmas~\ref{he:lem:M} to~\ref{he:lem:abs} and
+Theorem~\ref{he:thm:frontier} hold for every $T$.
+
+\subsection{The belief-indexed recursion}
+Let the two potential insiders use the same pure strategy
+$x_t=\xi_t(v,y^{t-1})$. Write $\omega_0=(1-p)^2$, $\omega_1=2p(1-p)$,
+$\omega_2=p^2$ and $\varphi_s$ for the $\mathcal N(0,s^2)$ density.
+
+\begin{proposition}[exact filter]\label{dh2:prop:filter}
+The measures
+$\alpha^n_t(dv)=\Prob(n,\,v\in dv\mid y^t)$, $n=0,1,2$, satisfy
+\begin{equation}\label{dh2:eq:filter}
+ \alpha^n_t(dv)=\frac{\varphi_s\bigl(y_t-n\,\xi_t(v,y^{t-1})\bigr)\,\alpha^n_{t-1}(dv)}
+ {\sum_m\int\varphi_s\bigl(y_t-m\,\xi_t(w,y^{t-1})\bigr)\alpha^m_{t-1}(dw)},
+\qquad \alpha^n_0(dv)=\omega_n\,\mathcal N(0,\Sigma_0)(dv).
+\end{equation}
+Consequently $p_t=\sum_n\int v\,\alpha^n_t(dv)$, and the market maker's
+belief in two insiders
+$\gamma_t:=\Prob(n=2\mid y^t)=\alpha^2_t(\R)$ is a bounded martingale
+with $\gamma_0=p^2$. An entrant who knows $v$ and its own orders holds
+the belief $\chi_t=\Prob(\text{rival entered}\mid v,y^t)$, with
+$\chi_0=p$ and
+\begin{equation}\label{dh2:eq:chi}
+ \chi_t=\frac{\chi_{t-1}\varphi_s(y_t-x_t-\xi_t)}
+ {\chi_{t-1}\varphi_s(y_t-x_t-\xi_t)+(1-\chi_{t-1})\varphi_s(y_t-x_t)},
+ \qquad \xi_t=\xi_t(v,y^{t-1}),
+\end{equation}
+where $x_t$ is the order it actually sent, on or off the equilibrium path.
+When the rival mixes, $(\chi_t)$ is replaced by the joint posterior of
+the rival's presence and of its drawn pure strategy.
+\end{proposition}
+\begin{proof}
+Conditionally on $(n,v,y^{t-1})$ the flow $y_t$ has density
+$\varphi_s(y_t-n\xi_t)$; apply Bayes' rule. The equation for $\chi_t$ is Bayes'
+rule under the insider's information. Every flow history has positive density,
+so no off-path beliefs are needed.
+\end{proof}
+
+Given a price rule $P_t(y^t)$, the insider's state at date $t$ is
+$(v,y^{t-1},\chi_{t-1})$, together with the posterior over the rival's
+pure strategy if the rival mixes. With orders restricted to $[-M,M]$
+and $T<\infty$ its value function $\mathcal W_t$ satisfies, with
+$\mathcal W_{T+1}=0$,
+\begin{equation}\label{dh2:eq:bellman}
+ \mathcal W_t(v,y^{t-1},\chi)=\max_{|x|\le M}\ \E_{\chi}\Bigl[x\bigl(v-P_t(y^t)\bigr)
+ +q\,\mathcal W_{t+1}(v,y^t,\chi')\Bigr],
+\end{equation}
+where $y_t=x+\mathbf 1_{R}\,\xi_t+u_t$, $R$ is the event that the rival
+is present, $\Prob(R)=\chi$, and $\chi'$ is given by
+\eqref{dh2:eq:chi}; the entrant's value is $W=q\,\mathcal W_1$. The
+posterior $\chi'$ depends on the insider's own order: after a
+deviation the insider's belief about the flow differs from the market
+maker's. An equilibrium in pure strategies is a pair $(\xi,P)$ such
+that $P$ is the price generated by \eqref{dh2:eq:filter} and $\xi$
+attains the maximum in \eqref{dh2:eq:bellman}. The existence proof
+below does not use the recursion; it works with strategies in normal
+form.
+
+\subsection{Existence in a compact strategy class}
+Fix $M>0$ and constants $\Lambda_t>0$. Let $\mathcal X$ be the set of
+strategy sequences $\xi=(\xi_t)_{t\le T}$ with $\xi_t:\R^t\to[-M,M]$
+$\Lambda_t$-Lipschitz in $(v,y^{t-1})$, with the topology of locally
+uniform convergence at each date. Each coordinate set is closed and,
+by the Arzel\`a--Ascoli theorem, compact and metrizable; by Tychonoff's
+theorem for countable products $\mathcal X$ is compact and metrizable.
+Let $\mathcal P(\mathcal X)$ be the set of Borel probability measures
+on $\mathcal X$ with the weak topology; it is a compact convex
+metrizable subset of the locally convex space of finite signed
+measures on $\mathcal X$.
+
+\begin{definition}[capped game]\label{dh2:def:capped}
+In the \emph{capped game} with parameters $(M,(\Lambda_t),T)$ a pure
+trading strategy is an element of $\mathcal X$ and a mixed strategy is
+an element $\varsigma$ of $\mathcal P(\mathcal X)$, drawn privately
+before trading. Given a symmetric profile $(\varsigma,p)$, prices are
+$P_t=\E[v\mid y^t]$ under the law generated by $(\varsigma,p)$, and
+$W(\xi;\varsigma,p)$ is the expected trading gain of an entrant who
+uses $\xi\in\mathcal X$ against a rival who enters with probability $p$
+and draws from $\varsigma$. The profile $\varsigma$ is a
+\emph{symmetric trading equilibrium at $p$} if $\varsigma$ is carried
+by $\arg\max_{\xi\in\mathcal X}W(\xi;\varsigma,p)$. Deviations are
+restricted to $\mathcal X$ as well.
+\end{definition}
+
+\begin{theorem}[existence in the capped game, finite or infinite horizon]\label{dh2:thm:exist}
+For all $D>0$, $\sigma,\Sigma_0>0$, $M>0$, $(\Lambda_t)$ and
+$T\le\infty$:
+\begin{enumerate}
+\item for every $p\in[0,1]$ the capped game has a symmetric trading
+equilibrium at $p$;
+\item for every $k>0$ there are $p\in[0,1]$ and
+$\varsigma\in\mathcal P(\mathcal X)$ such that $\varsigma$ is a
+symmetric trading equilibrium at $p$ and, with
+$W^*=\max_{\xi\in\mathcal X}W(\xi;\varsigma,p)$: $W^*=k$ if $0<p<1$,
+$W^*\le k$ if $p=0$, $W^*\ge k$ if $p=1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Reference measure.} Let $\Prob_0$ make
+$v\sim\mathcal N(0,\Sigma_0)$ and $y_j$ independent
+$\mathcal N(0,s^2)$ variables, independent of $v$, and put
+$g(y,x)=\exp\bigl((yx-x^2/2)/s^2\bigr)$,
+$\mathcal L_t(x)=\prod_{j\le t}g(y_j,x_j)$. With
+$\varsigma^{\otimes n}$ the law of $n$ independent draws and
+$\E_v$ the integral over $v$ alone,
+\[
+ P_t(y^t)=\frac{\sum_n\omega_n\int\E_v\bigl[v\,\mathcal L_t(\xi^1+\dots+\xi^n)\bigr]\varsigma^{\otimes n}(d\xi)}
+ {\sum_n\omega_n\int\E_v\bigl[\mathcal L_t(\xi^1+\dots+\xi^n)\bigr]\varsigma^{\otimes n}(d\xi)},
+\]
+and the value of the pure strategy $\xi$ against $(\varsigma,p)$ is
+\[
+ W(\xi;\varsigma,p)=\sum_{t\le T}q^t\,\E_0\Bigl[\int\bigl\{(1-p)\mathcal L_t(\xi)+p\,\mathcal L_t(\xi+\xi')\bigr\}\varsigma(d\xi')\;
+ \xi_t\,(v-P_t)\Bigr],
+\]
+all strategies being evaluated at $(v,y^{j-1})$.
+
+\emph{Continuity of each term.} Since total orders are at most $2M$ in
+absolute value, $\mathcal L_t$ lies between
+$\prod_{j\le t}\allowbreak\exp\bigl(-(2M|y_j|+2M^2)/s^2\bigr)$ and
+$\prod_{j\le t}\allowbreak\exp\bigl(2M|y_j|/s^2\bigr)$, so that
+$|P_t(y^t)|\le\E|v|\allowbreak\prod_{j\le t}\exp\bigl((4M|y_j|+2M^2)/s^2\bigr)$.
+For fixed $(v,y^t)$ the likelihood is continuous in the strategies,
+and by dominated convergence so are the integrals over $v$, jointly in
+the strategies and $y^t$. A jointly continuous function on the product
+of a compact metric space and $\R^t$ is continuous in the second
+argument uniformly over the first on compact sets, and
+$\varsigma_m\to\varsigma$ weakly implies
+$\varsigma_m^{\otimes n}\to\varsigma^{\otimes n}$. Hence $P_t$ is
+continuous in $(\varsigma,p,y^t)$, the denominator being positive. The
+integrand of each term of $W$ then converges pointwise along any
+convergent sequence $(\xi_m,\varsigma_m,p_m)$ and is dominated by a
+$\Prob_0$-integrable function of $(v,y^t)$, so each term of $W$ is
+continuous in $(\xi,\varsigma,p)$.
+
+\emph{Uniform tail for $T=\infty$.} Fix $(\varsigma,p)$ and let
+$\Prob^\circ$ be the law generated by $(\varsigma,p)$ conditional on
+the focal player having entered if $p\ge\frac12$, and on its not having
+entered if $p<\frac12$. Since $P_t=\E[v\mid y^t]$ under the
+unconditional law and the conditioning event has probability at least
+$\frac12$, $\E^\circ|P_t|^r\le2\,\E|v|^r$ for all $r\ge1$. The law of
+the flows when the focal player enters and uses $\xi\in\mathcal X$
+arises from $\Prob^\circ$ by a shift of the noise that is predictable
+and bounded by $2M$. Hence its density $\mathcal L^{\mathrm{dev}}_t$ on
+the first $t$ auctions has
+$\E^\circ(\mathcal L^{\mathrm{dev}}_t)^{r'}\le\exp\bigl(r'(r'-1)\,2M^2t/s^2\bigr)$.
+With $1/r+1/r'=1$, H\"older's inequality gives
+\[
+ \E^{\mathrm{dev}}|P_t|\le(2\,\E|v|^r)^{1/r}\exp\bigl((r'-1)\,2M^2t/s^2\bigr).
+\]
+Choose $r'>1$ with $2(r'-1)M^2/s^2\le D/2$. Then
+$q^t\,\E^{\mathrm{dev}}|\xi_t(v-P_t)|\le Mq^t\bigl(\E|v|+C_re^{Dt/2}\bigr)$
+with $C_r=(2\,\E|v|^r)^{1/r}$, which is summable uniformly in
+$(\xi,\varsigma,p)$. So $W$ is a uniform limit of continuous partial
+sums and is jointly continuous on
+$\mathcal X\times\mathcal P(\mathcal X)\times[0,1]$.
+
+\emph{Fixed point.} By Berge's maximum theorem
+$W^*(\varsigma,p)=\max_{\mathcal X}W(\cdot;\varsigma,p)$ is continuous
+and $B(\varsigma,p):=\arg\max_{\mathcal X}W(\cdot;\varsigma,p)$ is
+nonempty, compact and upper hemicontinuous. On the compact convex set
+$\mathcal P(\mathcal X)\times[0,1]$ define the correspondence that
+sends $(\varsigma,p)$ to the set of pairs $(\varsigma',p')$ with
+$\varsigma'(B(\varsigma,p))=1$ and
+$p'\in\arg\max_{p''\in[0,1]}p''\,(W^*(\varsigma,p)-k)$. Its values are
+nonempty and convex: the measures carried by a fixed closed set form a
+convex set, and the second set is $\{0\}$, $\{1\}$ or $[0,1]$. Its
+graph is closed. Indeed, let
+$(\varsigma_m,p_m,\varsigma'_m,p'_m)\to(\varsigma,p,\varsigma',p')$ in
+the graph. For every open $G\supset B(\varsigma,p)$, upper
+hemicontinuity gives $B(\varsigma_m,p_m)\subset G$ for large $m$, so
+$\varsigma'(\bar G)\ge\limsup\varsigma'_m(\bar G)=1$; intersecting
+over a decreasing sequence of such $G$ with
+$\bigcap\bar G=B(\varsigma,p)$ gives $\varsigma'(B(\varsigma,p))=1$.
+The condition on $p'$ is closed by the continuity of $W^*$. The
+Kakutani--Fan--Glicksberg fixed-point theorem gives a fixed point
+$(\varsigma,p)$. By construction $\varsigma$ is a symmetric trading
+equilibrium at $p$ with consistent prices, and $p$ maximizes
+$p''(W^*-k)$, which is the statement on $W^*$. For part 1 fix $p$ and
+use the first coordinate only.
+\end{proof}
+
+\begin{remark}[what the theorem covers]\label{dh2:rem:regulated}
+(a) The entry probability is part of the fixed point: the theorem
+imposes entry-stage optimality and post-entry optimality jointly, and
+needs no continuity of an equilibrium selection in $p$, in contrast
+with Proposition~\ref{he:prop:exist}. (b) The theorem concerns a
+regulated game: orders and their sensitivity to the state are capped,
+and deviations are capped in the same way. It gives no bound that is
+uniform as $M,\Lambda_t\to\infty$ and therefore no equilibrium in
+unrestricted strategies. For one potential insider and one auction
+such a bound is available and the cap is removed in
+Section~\ref{hu:sec:one}. (c) The case $p=0$ can occur. At $p=0$ prices
+vanish and
+$W^*=W_0:=\max_{\xi\in\mathcal X}\sum_{t\le T}q^t\E[\xi_tv]\le M\,\E|v|\,q/(1-q)$.
+Hence $p=0$ satisfies part 2 if and only if $k\ge W_0$, and every
+equilibrium of part 2 has $p>0$ when $k<W_0$.
+Theorem~\ref{he:thm:nopure}(1) excludes $p=0$ only because orders are
+unbounded there. (d) The proof
+uses $N=2$ only through the weights $\omega_n$ and the bound $2M$ on
+the total order. For a pool of $N$ players with binomial weights and
+total orders bounded by $NM$ the same argument applies without change;
+the focal player's shift of the noise is still bounded by $2M$.
+(e) Every equilibrium of part 2 with $p>0$ is an entry-rational profile
+in the sense of Definition~\ref{he:def:eq}, since $W^*\ge k$. The lower
+bound on entry of Theorem~\ref{he:thm:entry}(2) does not apply, because
+its test orders are unbounded.
+\end{remark}
+
+\begin{proposition}[the outcome is not weakly continuous in randomized strategies]\label{dh2:prop:osc}
+Let $T=1$, $0<p<1$, $s=\Sigma_0=1$, and identify a randomized strategy
+with the joint law of $(v,x)$ whose first marginal is
+$\mathcal N(0,1)$. Let both insiders use the pure strategy
+$\xi_m(v)=\mathrm{sign}(\sin mv)$. As $m\to\infty$ these strategies
+converge weakly to the strategy $\varsigma_\infty$ that sends $\pm1$
+with probability $\frac12$ each, independently of $v$. The flow
+densities $f_m$ and the beliefs $\gamma_1$ under $(\xi_m,\xi_m)$ do not
+converge to those under $(\varsigma_\infty,\varsigma_\infty)$ with
+independent private randomization.
+\end{proposition}
+\begin{proof}
+For bounded continuous $f$ and any function $g$ on $\{-1,1\}$,
+$\E[f(v)g(\xi_m(v))]\to\E f(v)\cdot\tfrac12(g(1)+g(-1))$ by the
+Riemann--Lebesgue lemma, which is the weak convergence. Both entrants
+see the same $v$, so their orders are equal along the sequence, and
+with $\varphi=\varphi_1$
+\[
+ f_m(y)\to(1-p)^2\varphi(y)+2p(1-p)\,\tfrac{\varphi(y-1)+\varphi(y+1)}2
+ +p^2\,\tfrac{\varphi(y-2)+\varphi(y+2)}2 ,
+\]
+the density generated by a common coin. With independent coins the
+last term is
+$p^2\bigl[\tfrac14\varphi(y-2)+\tfrac12\varphi(y)+\tfrac14\varphi(y+2)\bigr]$.
+The difference
+$\tfrac{p^2}4\bigl[\varphi(y-2)+\varphi(y+2)-2\varphi(y)\bigr]$ is
+negative at $y=0$. The belief is $\gamma_1(y)=p^2\ell_2(y)/f(y)$ with
+$\ell_2$ the two-insider term divided by $p^2$ and
+$f=(1-p)^2\varphi+2p(1-p)\tfrac{\varphi(\cdot-1)+\varphi(\cdot+1)}2+p^2\ell_2$.
+The map $\ell\mapsto p^2\ell/(c+p^2\ell)$ is strictly increasing for
+$c>0$, and at $y=0$ the independent-coin value
+$\ell_2=\tfrac12(\varphi(2)+\varphi(0))$ exceeds the common-coin value
+$\varphi(2)$, so the beliefs have different limits at $y=0$.
+\end{proof}
+
+\begin{remark}[what the example does and does not show]\label{dh2:rem:osc}
+Proposition~\ref{dh2:prop:osc} is a statement about one topology. The
+natural route to existence without caps is to randomize strategies
+conditionally on the private information and to use weak convergence
+of the joint laws, which makes the strategy space compact without a
+Lipschitz bound. The example shows that the flow law, and with it the
+market maker's belief and each player's payoff, is not continuous in
+that topology, because the two insiders share the continuously
+distributed observation $(v,y^{t-1})$: correlated oscillations of both
+orders converge weakly to independent randomizations but generate the
+flow law of a common randomization. The hypotheses of the fixed-point
+theorem used in Theorem~\ref{dh2:thm:exist} are therefore not available
+on that space. This shows that one method of proof fails. It is not a
+non-existence result, and it does not show that the best-response
+correspondence has no fixed point. In the example the price itself has
+the same limit under both randomizations. With a base order that
+depends on the value, $x=\tfrac12\mathrm{sign}(v)+\tfrac12\mathrm{sign}(\sin mv)$
+and $p=\tfrac12$, a numerical check finds that the price function is
+at sup-distance $0.045$ ($m=20$) and $0.012$ ($m=80$) from the
+common-coin limit on $|y|\le4$ and stays at distance $0.046$ from the
+independent-coin price; this is a numerical observation.
+\end{remark}
+
+\subsection{The floor in the capped game and with finitely many auctions}
+
+\begin{corollary}[positive floor for two potential insiders]\label{dh2:thm:floor}
+Every symmetric entry-rational profile of two potential insiders with
+entry probability $p\in[0,1]$, in any strategy class, for any
+$T\le\infty$ and any $\Delta>0$, has
+\[
+ \Vbar\ \ge\ \max\bigl\{V_{\min}(z),\ (1-p)^2\bigr\},
+\]
+with $V_{\min}(z)>0$ as in Theorem~\ref{he:thm:floor}. This holds in
+particular for every equilibrium of Theorem~\ref{dh2:thm:exist}(2)
+and for every hidden-entry equilibrium in unrestricted strategies.
+Hence, for every $k>0$ and along any sequence of such profiles,
+$\liminf_{\Delta\downarrow0}\Vbar\ge V_{\min}(k/\Gmax)>0$.
+\end{corollary}
+\begin{proof}
+For $p>0$ this is Theorem~\ref{he:thm:floor}(1) and
+Lemma~\ref{he:lem:abs}, which hold for every $T$ and every strategy
+class by the paragraph on a finite number of auctions in
+Section~\ref{mod:he}. If $p=0$ then $U=0$ by Lemma~\ref{he:lem:abs}.
+\end{proof}
+
+The floor is not claimed to be sharp. The frontier is what makes it
+informative at and below the profit ceiling: the elementary bounds
+$\Phi\le1$ and $\Phi^2\le2U$ give $U\le\min\{1/z,2/z^2\}$, which is
+vacuous for $z\le1$.
+
+\begin{proposition}[a fixed number of auctions]\label{dh2:prop:fixedT}
+If $T<\infty$, every entry-rational profile has
+$\Vbar\ge1-\sqrt{2\nu\Delta T}/z$. Hence $\Vbar\to1$ as
+$\Delta\downarrow0$ with $T$ fixed.
+\end{proposition}
+\begin{proof}
+If $\E[n]>0$, then by Lemma~\ref{he:lem:abs}, entry rationality,
+Lemma~\ref{he:lem:M} and the Cauchy--Schwarz inequality
+$U\le\E[n]\le\Pi/k\le s\sqrt{\Sigma_0}\sum_{t\le T}q^t\sqrt{a_t}/k
+\le\Gmax\sqrt{2D\,T}/k$. If $\E[n]=0$, $U=0$.
+\end{proof}
+
+The fast-trading question with finitely many auctions is thus
+meaningful only if their number grows, for instance $T\Delta=H$ with a
+fixed horizon $H$. Corollary~\ref{dh2:thm:floor} covers that case
+uniformly in $H$. A sharper bound at given $(D,T)$ replaces
+$\Gmax\Phi(U)$ by
+\[
+ \Psi_{D,T}(U)\,\Gmax,\qquad
+ \Psi_{D,T}(U)=\sqrt{2D}\max\Bigl\{\sum_{t\le T}q^t\sqrt{a_t}:\ a_t\ge0,\ \sum a_t\le1,\ \sum q^ta_t=U\Bigr\},
+\]
+which is the bound of Lemmas~\ref{he:lem:M} and~\ref{he:lem:U} before
+the relaxation to $\Phi$.
+
+\subsection{Numerical illustration, \texorpdfstring{$T=2,3,4$}{T = 2, 3, 4}}
+The numbers below come from a numerical check in the companion
+repository with $\Sigma_0=\sigma=\nu=1$ and orders
+\[
+ x_t=s\,(v-p_{t-1})\bigl[\vartheta_{0,t}+\vartheta_{1,t}(\chi_{t-1}-p)+\vartheta_{2,t}(v-p_{t-1})^2\bigr].
+\]
+The market maker's belief follows \eqref{dh2:eq:filter} with quadrature in $v$;
+flows are simulated. The coefficients solve the first-order conditions of a
+deviating entrant within this family. These orders are not bounded or
+Lipschitz, so they are not elements of $\mathcal X$, and the computed points are
+numerical stationary profiles, not certified equilibria and not
+instances of Theorem~\ref{dh2:thm:exist}. To test them a
+deviator is then optimized over a family with three further terms and evaluated
+on an independent sample. At $p=1$ the computation returns the known-count
+finite-horizon duopoly coefficients. Each row of Table~\ref{dh2:tab:num}
+is read as an entry-rational profile for the cost $k=W$, $z=W/\Gmax$.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$D$&$T$&$p$&$z=W/\Gmax$&$\Vbar$&floor from $\Psi_{D,T}$&$V_{\min}(z)$&$(1-p)^2$&gain$/W$\\
+\midrule
+0.25&2&0.3&0.473&0.784&0.221&0.020&0.490&0.0003\\
+0.25&2&0.6&0.312&0.573&0.221&0.007&0.160&0.0003\\
+0.25&2&0.9&0.224&0.414&0.221&0.003&0.010&0.0001\\
+0.25&2&1&0.203&0.375&0.221&0.003&0.000&0.0000\\
+0.25&3&0.3&0.576&0.771&0.221&0.033&0.490&0.0013\\
+0.25&3&0.6&0.381&0.554&0.221&0.012&0.160&0.0001\\
+0.25&3&0.9&0.268&0.387&0.221&0.005&0.010&0.0000\\
+0.25&3&1&0.239&0.348&0.221&0.004&0.000&0.0000\\
+0.25&4&0.3&0.650&0.775&0.221&0.044&0.490&0.0015\\
+0.25&4&0.6&0.431&0.554&0.221&0.016&0.160&0.0001\\
+0.25&4&0.9&0.300&0.382&0.221&0.007&0.010&0.0000\\
+0.25&4&1&0.263&0.343&0.221&0.005&0.000&0.0000\\
+0.0625&2&0.3&0.308&0.724&0.061&0.007&0.490&0.0003\\
+0.0625&2&0.6&0.204&0.457&0.061&0.003&0.160&0.0004\\
+0.0625&2&0.9&0.146&0.258&0.061&0.001&0.010&0.0001\\
+0.0625&2&1&0.132&0.211&0.061&0.001&0.000&0.0000\\
+0.0625&3&0.3&0.403&0.695&0.062&0.013&0.490&0.0011\\
+0.0625&3&0.6&0.267&0.411&0.061&0.005&0.160&0.0002\\
+0.0625&3&0.9&0.187&0.199&0.061&0.002&0.010&0.0000\\
+0.0625&3&1&0.166&0.153&0.061&0.002&0.000&0.0000\\
+0.0625&4&0.3&0.485&0.689&0.067&0.021&0.490&0.0020\\
+0.0625&4&0.6&0.322&0.395&0.061&0.008&0.160&0.0001\\
+0.0625&4&0.9&0.223&0.177&0.061&0.003&0.010&0.0000\\
+0.0625&4&1&0.194&0.134&0.061&0.002&0.000&0.0000\\
+\bottomrule
+\end{tabular}
+\caption{Numerical stationary profiles of two potential insiders with
+$T$ auctions. The last column is the largest gain found for a deviating
+entrant, relative to $W$, with negative estimates set to
+zero.}\label{dh2:tab:num}
+\end{table}
+
+Every row satisfies the floor of Corollary~\ref{dh2:thm:floor}, the
+horizon-specific floor from $\Psi_{D,T}$ and the absence floor. The computed
+errors are far above $V_{\min}$, so the floor is loose in these examples
+and the examples do not test its sharpness. The
+horizon-specific column is essentially the trivial bound $1-q$ from the period
+before the first auction, which vanishes with $\Delta$. The largest deviation
+gain found is $0.2$ per cent of $W$; this is a lower bound on the true gain.
+At $p=1$, starting the solver at $0.7$ times the known-count coefficients
+returns those coefficients up to Monte Carlo error (largest gap $0.05$, on the
+last date of $T=4$).
+
+\section{One potential insider and one auction: existence without a cap}\label{hu:sec:one}
+
+Theorem~\ref{dh2:thm:exist} caps the orders and their Lipschitz
+constants, and it gives no bound that is uniform in the caps
+(Remark~\ref{dh2:rem:regulated}(b)). This section removes the cap in
+the smallest case, one potential insider and one auction ($N=1$,
+$T=1$). Entry is still hidden: the market maker does not know whether
+the potential insider has entered and prices the flow with a mixture.
+With one potential insider the expected payoff of a trading plan is
+affine in the value. This gives a nondecreasing best response and a
+bound on the order of each type that involves no cap
+(Theorem~\ref{hu:thm:env}). With these two facts a trading equilibrium
+in unrestricted order functions exists for every entry probability, as
+a limit of capped equilibria (Theorem~\ref{hu:thm:one}), and the entry
+probabilities of capped equilibria at a fixed cost stay away from zero
+as the cap is removed (Proposition~\ref{hu:prop:pmin}). Four things
+are not proved: an equilibrium at a prescribed cost, square
+integrability of the limit orders, the case of several auctions, and
+the case of two or more potential insiders.
+Section~\ref{hu:sec:missing} states what is missing in each case. The
+dynamic game with two potential insiders of Section~\ref{mod:dh2}
+remains capped.
+
+\subsection{An order bound for one potential insider}
+
+Let $N=1$ and $T\le\infty$, and let $P_t(y_1,\dots,y_t)$, $t\le T$, be
+arbitrary measurable price functions; they need not be Bayesian. An
+entrant knows $v$ and its own orders, hence the noise
+$u_1,\dots,u_{t-1}$. A \emph{plan} $\eta$ prescribes orders
+$x_t=\eta_t(u_1,\dots,u_{t-1},\omega)$, where $\omega$ is a private
+randomization independent of $(v,u)$, with $|x_t|\le M$ for a cap
+$M\in(0,\infty]$. Every strategy of an entrant of a given type $v$ is
+a plan, and every plan can be used by every type. There is no rival,
+so the law of the flows $y_t=\eta_t+u_t$ under a plan does not depend
+on $v$. For plans with
+\[
+ \E\sum_{t\le T}q^t|\eta_t|<\infty,\qquad \E\sum_{t\le T}q^t|\eta_tP_t|<\infty
+\]
+put
+\[
+ X(\eta):=\E\sum_{t\le T}q^t\eta_t,\qquad
+ C(\eta):=\E\sum_{t\le T}q^t\eta_tP_t,\qquad
+ w(v):=\sup_\eta\bigl\{v\,X(\eta)-C(\eta)\bigr\},
+\]
+the supremum being over these plans. The number $w(v)$ is the largest
+expected trading gain of an entrant of type $v$.
+
+\begin{theorem}[monotone position and order bound]\label{hu:thm:env}
+Let $N=1$, and suppose that $\E\,w(v)<\infty$ under
+$v\sim\mathcal N(0,\Sigma_0)$. Then $w$ is convex, finite and
+nonnegative. If a plan $\eta^{v_0}$ attains $w(v_0)$, the discounted
+expected position $X^*(v_0):=X(\eta^{v_0})$ is a subgradient of $w$ at
+$v_0$, and
+\begin{equation}\label{hu:eq:env}
+ |X^*(v_0)|\ \le\ \frac{\E\,w(v)}{\E\,(v-|v_0|)_+}.
+\end{equation}
+On the set of values at which the supremum is attained, $X^*$ is
+nondecreasing.
+\end{theorem}
+\begin{proof}
+$w$ is a supremum of affine functions of $v$, and the zero plan gives
+$w\ge0$. A convex function with finite mean under a Gaussian law is
+finite. By the definition of $w$,
+\[
+ w(v)\ \ge\ v\,X(\eta^{v_0})-C(\eta^{v_0})=w(v_0)+X^*(v_0)\,(v-v_0)
+\]
+for all $v$, which is the subgradient property; subgradients of a
+convex function are nondecreasing. Let $v_0\ge0$. If
+$X^*(v_0)\ge0$, the last display and $w\ge0$ give
+$w(v)\ge X^*(v_0)(v-v_0)_+$, and taking expectations gives
+\eqref{hu:eq:env}. If $X^*(v_0)<0$, then
+$w(v)\ge|X^*(v_0)|\,(v_0-v)_+$, and
+$\E(v_0-v)_+=\E(v-v_0)_++v_0\ge\E(v-v_0)_+$. The case $v_0<0$ follows
+by the symmetry of the prior.
+\end{proof}
+
+The bound contains neither the cap $M$ nor a Lipschitz constant. The
+expected trading gain of an entrant is $W=\E\,w(v)$. In an equilibrium
+with entry probability $p\in(0,1)$ one has $W=k$, so that
+\eqref{hu:eq:env} is uniform in all caps at a given cost. As
+$|v_0|\to\infty$ the right-hand side of \eqref{hu:eq:env} grows like
+$\E\,w(v)\,\sqrt{2\pi}\,\Sigma_0^{-3/2}\,v_0^2\,e^{v_0^2/(2\Sigma_0)}$.
+
+\subsection{One auction}\label{hu:sec:oneauction}
+
+Let $T=1$, and write $\varphi_s$ for the $\mathcal N(0,s^2)$ density.
+For a measurable, locally bounded order function $\xi:\R\to\R$ (every
+nondecreasing function is one) and an entry probability
+$p\in[0,1]$ put
+\begin{align*}
+ f(y)&:=(1-p)\,\varphi_s(y)+p\,\E\,\varphi_s\bigl(y-\xi(v)\bigr),\\
+ P(y)&:=\frac{p\,\E\bigl[v\,\varphi_s\bigl(y-\xi(v)\bigr)\bigr]}{f(y)},\qquad
+ Q(x):=\int P(y)\,\varphi_s(y-x)\,dy .
+\end{align*}
+Here $f$ is the density of the flow $y_1$ when the entrant submits
+$\xi(v)$, $P(y_1)=\E[v\mathbf 1_{n=1}\mid y_1]$ is the Bayesian price
+$p_1$, and $Q(x)$ is the expected price paid on an order $x$. An
+entrant of type $v$ who submits $x$ earns $q\,x\,(v-Q(x))$. Write
+\[
+ w(v):=\sup_{x\in\R}x\,\bigl(v-Q(x)\bigr),\qquad W:=q\,\E\,w(v).
+\]
+Randomizing over orders cannot raise the payoff of a type, so this
+$w$ is $1/q$ times the function $w$ of Theorem~\ref{hu:thm:env} with
+$T=1$ and $M=\infty$.
+
+\begin{lemma}[price estimates]\label{hu:lem:Q}
+Let $\xi$ be measurable and locally bounded, and $p\in[0,1]$.
+\begin{enumerate}
+\item For every $r\ge1$, $\int|P(y)|^rf(y)\,dy\le p\,\E|v|^r$.
+\item Let $|\xi(v)|\le B_1$ for $|v|\le\sqrt{\Sigma_0}$, and
+ $c_0:=\Prob(|v|\le\sqrt{\Sigma_0})$. Then
+ $f(y)\ge c_0\,\varphi_s(|y|+B_1)$ for all $y$, and for all $a\ge1$,
+ $x\in\R$ and $R>0$,
+ \[
+  \int|P(y)|^a\varphi_s(y-x)\,dy\le\bigl(p\,\E|v|^{2a}\bigr)^{1/2}C(x,B_1),
+  \qquad
+  \int_{-R}^{R}P(y)^2\,dy\le\frac{p\,\Sigma_0}{c_0\,\varphi_s(R+B_1)},
+ \]
+ where
+ $C(x,B_1):=\bigl(\int\varphi_s(y-x)^2/(c_0\varphi_s(|y|+B_1))\,dy\bigr)^{1/2}$
+ is finite and locally bounded in $x$. In particular $Q$ is finite
+ and continuous.
+\item Let $\xi_j\to\xi$ almost everywhere and $p_j\to p$, and let
+ $|\xi_j(v)|\le B_1$ for $|v|\le\sqrt{\Sigma_0}$ and all $j$. Then
+ $P_j\to P$ pointwise and $Q_j\to Q$ uniformly on compact sets.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $P(y)=\E[v\mathbf 1_{n=1}\mid y_1=y]$, so the conditional Jensen
+inequality gives
+$|P(y_1)|^r\le\E[|v|^r\mathbf 1_{n=1}\mid y_1]$; take expectations.
+(2) On $\{|v|\le\sqrt{\Sigma_0}\}$,
+$\varphi_s(y-\xi(v))\ge\varphi_s(|y|+B_1)$, and
+$\varphi_s(y)\ge\varphi_s(|y|+B_1)$, so
+$f(y)\ge(1-p+p\,c_0)\,\varphi_s(|y|+B_1)$. The first inequality is the
+Cauchy--Schwarz inequality for the factors $|P|^a\sqrt f$ and
+$\varphi_s(y-x)/\sqrt f$, with part~(1) for $r=2a$. The exponent of
+the integrand in $C(x,B_1)^2$ is $-y^2/(2s^2)$ plus terms that are
+linear in $|y|$, with coefficients continuous in $x$. The second
+inequality is part~(1) with $r=2$ and the lower bound on $f$ on
+$[-R,R]$. (3) The denominator converges by bounded convergence and the
+numerator by dominated convergence, with the dominating function
+$|v|\,\varphi_s(0)$; the limit of the denominator is positive. For
+$|x|\le R$,
+\[
+ \varphi_s(y-x)\le\psi_R(y):=\varphi_s(y-R)+\varphi_s(y+R)+\varphi_s(0)\,\mathbf 1_{|y|\le R}.
+\]
+By part~(2) with $a=2$ and $x=\pm R$, the integrals
+$\int P_j^2\,\psi_R\,dy$ are bounded in $j$. The functions $P_j$ are
+therefore uniformly integrable with respect to the finite measure
+$\psi_R(y)\,dy$, and Vitali's theorem gives
+$\sup_{|x|\le R}|Q_j(x)-Q(x)|\le\int|P_j-P|\,\psi_R\,dy\to0$. Continuity
+of $Q$ follows by dominated convergence with the dominating function
+$|P|\,\psi_R$.
+\end{proof}
+
+\begin{theorem}[existence in unrestricted order functions]\label{hu:thm:one}
+Let $N=1$, $T=1$ and $p\in(0,1]$. There is a nondecreasing function
+$\xi:\R\to\R$ such that, with $P$ and $Q$ generated by $(p,\xi)$, the
+order $\xi(v)$ maximizes $x\,(v-Q(x))$ over all real $x$, for every
+$v$. Moreover:
+\begin{enumerate}
+\item $|\xi(v)|\le b_p(v):=s\sqrt{\Sigma_0/p}\,\big/\,\E\,(v'-|v|)_+$
+ for every $v$, where $v'\sim\mathcal N(0,\Sigma_0)$;
+\item along a sequence of caps $M\to\infty$, $\xi$ is the pointwise
+ limit of order functions $\xi_M$ such that $(p,\xi_M)$ is a trading
+ equilibrium of the game with orders and deviations restricted to
+ $[-M,M]$;
+\item $0<W\le q\,s\sqrt{\Sigma_0/p}$.
+\end{enumerate}
+Consequently, at the cost $k=W$ if $p<1$, and at every cost $k\le W$
+if $p=1$, neither the entry decision nor the order of any type can be
+improved: $(p,\xi)$ with Bayesian prices satisfies the optimality
+conditions of Definition~\ref{he:def:eq} for $N=1$ and $T=1$, against
+all real orders.
+\end{theorem}
+
+Definition~\ref{he:def:eq} also asks that the profile be admissible,
+which for $T=1$ means $\E\,\xi(v)^2<\infty$. The theorem does not
+prove this (Section~\ref{hu:sec:missing}). For $p=1$ the linear order
+$\xi(v)=(s/\sqrt{\Sigma_0})\,v$ of the one-auction model of
+\citet{kyle1985} is nondecreasing and optimal against all real orders,
+with $W=q\,s\sqrt{\Sigma_0}/2$; whether it is the function obtained in
+the theorem is not examined.
+
+\begin{proof}
+\emph{Capped game.} Fix $M<\infty$ and let $\mathcal K_M$ be the set of
+nondecreasing functions $\R\to[-M,M]$, regarded as a subset of
+$L^1(\mathcal N(0,\Sigma_0))$. It is convex and closed, and by Helly's
+selection theorem and bounded convergence it is compact. For
+$\xi\in\mathcal K_M$ let
+\[
+ w^M_\xi(v):=\max_{|x|\le M}x\,\bigl(v-Q_\xi(x)\bigr),
+\]
+where $Q_\xi$ is generated by $(p,\xi)$ and depends only on the class
+of $\xi$. The function $w^M_\xi$ is convex, as a maximum of affine
+functions of $v$. Since $Q_\xi$ is continuous, the maximum is attained,
+and the subdifferential of $w^M_\xi$ at $v$ is the convex hull of the
+set of maximizers. Hence the right derivative
+$\mathcal T\xi:=(w^M_\xi)'_+$ is the largest maximizer at every $v$;
+it is nondecreasing with values in $[-M,M]$, so
+$\mathcal T:\mathcal K_M\to\mathcal K_M$. This map is continuous. It
+suffices to consider $\xi_j\to\xi$ almost everywhere in $\mathcal K_M$.
+By Lemma~\ref{hu:lem:Q}(3) with $B_1=M$, $Q_{\xi_j}\to Q_\xi$ uniformly
+on $[-M,M]$, so $w^M_{\xi_j}\to w^M_\xi$ pointwise. Pointwise
+convergence of convex functions implies convergence of their one-sided
+derivatives at every point at which the limit is differentiable, that
+is outside a countable set, and bounded convergence gives
+$\mathcal T\xi_j\to\mathcal T\xi$ in $L^1$. Schauder's fixed-point
+theorem gives $\xi_M\in\mathcal K_M$ with $\mathcal T\xi_M=\xi_M$
+almost everywhere. Replace $\xi_M$ by $\mathcal T\xi_M$; the prices do
+not change, and now $\xi_M(v)$ maximizes $x(v-Q_M(x))$ over
+$|x|\le M$ for every $v$, with $Q_M:=Q_{\xi_M}$. Write
+$w_M:=w^M_{\xi_M}$.
+
+\emph{Bounds that do not depend on the cap.} The profile $(p,\xi_M)$
+is admissible, and the total informed order is
+$\mathbf 1_{n=1}\xi_M(v)$. By Lemma~\ref{he:lem:M} and
+Lemma~\ref{hu:lem:Q}(1) with $r=2$,
+\[
+ p\,\E\,w_M(v)=\E\bigl[\mathbf 1_{n=1}\,\xi_M(v)\,(v-p_1)\bigr]=\E[u_1p_1]
+ \le s\sqrt{\E\,p_1^2}\le s\sqrt{p\,\Sigma_0}.
+\]
+Thus $\E\,w_M\le s\sqrt{\Sigma_0/p}$ for every $M$.
+Theorem~\ref{hu:thm:env}, applied with $T=1$ and the cap $M$ to the
+function $q\,w_M$ and the position $q\,\xi_M(v_0)$, gives
+$|\xi_M(v)|\le b_p(v)$ for every $v$ and every $M$.
+
+\emph{Removal of the cap.} The functions $\xi_M$ are nondecreasing and
+bounded by the locally bounded function $b_p$. By Helly's selection
+theorem and a diagonal argument, a sequence $M\to\infty$ exists along
+which $\xi_M$ converges at every point to a nondecreasing function
+$\xi$ with $|\xi|\le b_p$. Since $b_p$ is even and nondecreasing in
+$|v|$, Lemma~\ref{hu:lem:Q}(3) applies with
+$B_1=b_p(\sqrt{\Sigma_0})$ and gives $Q_M\to Q$ uniformly on compact
+sets, where $Q$ is generated by $(p,\xi)$. Fix $v$. For every real
+$x$ and all $M\ge|x|$, $w_M(v)\ge x\,(v-Q_M(x))$, so
+$\liminf_Mw_M(v)\ge x\,(v-Q(x))$. On the other hand
+\[
+ w_M(v)=\xi_M(v)\bigl(v-Q_M(\xi_M(v))\bigr)\ \longrightarrow\ \xi(v)\bigl(v-Q(\xi(v))\bigr),
+\]
+because $\xi_M(v)\to\xi(v)$, $Q$ is continuous and the convergence of
+$Q_M$ is locally uniform. Hence $\xi(v)$ attains
+$\sup_xx(v-Q(x))=w(v)$, and $w_M\to w$ pointwise. Fatou's lemma gives
+$\E\,w\le\liminf\E\,w_M\le s\sqrt{\Sigma_0/p}$. Since $Q$ is continuous,
+$w(v)>0$ for every $v\ne Q(0)$, so $W>0$. This proves the first
+statement and (1) to (3).
+
+\emph{Entry.} A potential insider who enters earns $W$ before the
+cost. For $p<1$ the cost $k=W$ makes entry indifferent, and for $p=1$
+entry is optimal when $k\le W$.
+\end{proof}
+
+\begin{proposition}[capped entry equilibria keep the insider]\label{hu:prop:pmin}
+Let $N=1$, $T=1$ and $k>0$.
+\begin{enumerate}
+\item For every $M>k/(q\,\E|v|)$ the game with orders and deviations
+ restricted to $[-M,M]$ has an equilibrium $(p_M,\xi_M)$ with
+ endogenous entry: $\xi_M\in\mathcal K_M$ is a best response at every
+ $v$, $p_M\in(0,1]$, and the entrant's gain $W_M$ satisfies $W_M=k$ if
+ $p_M<1$ and $W_M\ge k$ if $p_M=1$.
+\item For every such family, $\liminf_{M\to\infty}p_M>0$.
+\item Along a sequence $M\to\infty$, $p_M\to p^*\in(0,1]$ and
+ $\xi_M\to\xi$ pointwise, where $\xi$ is nondecreasing and $\xi(v)$
+ maximizes $x(v-Q(x))$ over all real $x$ for every $v$, with $Q$
+ generated by $(p^*,\xi)$; and
+ $W(p^*,\xi)\le\liminf_MW_M$. In particular $W(p^*,\xi)\le k$ if
+ $p^*<1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) For $(\xi,p)\in\mathcal K_M\times[0,1]$ let $w^M_{\xi,p}$ and
+$\mathcal T_p\xi$ be defined as in the proof of
+Theorem~\ref{hu:thm:one}, and apply the Kakutani--Fan--Glicksberg
+theorem to the correspondence
+\[
+ (\xi,p)\ \longmapsto\ \{\mathcal T_p\xi\}\times
+ \arg\max_{p'\in[0,1]}p'\bigl(q\,\E\,w^M_{\xi,p}(v)-k\bigr).
+\]
+By Lemma~\ref{hu:lem:Q}(3) with $B_1=M$, $Q_{\xi,p}$ is continuous in
+$(\xi,p)$, uniformly on $[-M,M]$; hence $\mathcal T_p\xi$ and, by
+dominated convergence, $\E\,w^M_{\xi,p}$ are continuous, and the
+correspondence has a closed graph and convex values. At a fixed point,
+$p=0$ would require $q\,\E\,w^M\le k$; but at $p=0$ prices vanish and
+$q\,\E\,w^M=q\,M\,\E|v|>k$. Hence $p_M>0$, and the conditions on $W_M$
+are the conditions for $p_M$ to maximize $p'(W_M-k)$. As in the proof
+of Theorem~\ref{hu:thm:one}, $\xi_M$ can be taken to be a maximizer at
+every $v$.
+(2) If $p_M<1$ then $W_M=k$, and if $p_M=1$ then
+$W_M\le q\,s\sqrt{\Sigma_0}$ by the flow identity. Thus
+$W_M\le\bar W:=\max\{k,\,q\,s\sqrt{\Sigma_0}\}$, and
+Theorem~\ref{hu:thm:env} gives
+$|\xi_M(v)|\le\bar W/\bigl(q\,\E(v'-|v|)_+\bigr)$, uniformly in $M$.
+Suppose $p_M\to0$ along a sequence. Lemma~\ref{hu:lem:Q}(2) with $a=1$
+and $B_1=\bar W/(q\,\E(v'-\sqrt{\Sigma_0})_+)$ gives
+$|Q_M(x)|\le(p_M\Sigma_0)^{1/2}C(x,B_1)\to0$ for every $x$. For
+$M\ge|x|$, $w_M(v)\ge x\,(v-Q_M(x))$, so $\liminf w_M(v)\ge xv$ for
+every real $x$, that is $w_M(v)\to\infty$ for $v\ne0$. By Fatou's
+lemma $\E\,w_M\to\infty$, which contradicts
+$q\,\E\,w_M=W_M\le\bar W$.
+(3) Pass to a sequence with $p_M\to p^*$, which is positive by (2),
+and repeat the third step of the proof of Theorem~\ref{hu:thm:one};
+Lemma~\ref{hu:lem:Q}(3) allows $p_M$ to vary. Fatou's lemma gives the
+inequality, and $p^*<1$ implies $p_M<1$ and $W_M=k$ for large $M$.
+\end{proof}
+
+\paragraph{Numerical illustration.}
+For $\Sigma_0=s=1$ and with the factor $q$ omitted, a damped
+best-response iteration on a grid (a numerical check in the companion
+repository) converges to nondecreasing order functions with
+$\E\,w=0.908,\ 0.678,\ 0.556$ at $p=0.2,\ 0.5,\ 0.8$, below the bound
+$1/\sqrt p$ of Theorem~\ref{hu:thm:one}(3), and with
+$\xi(1)=1.685,\ 1.345,\ 1.115$ (the grid step in $x$ is $0.005$). At
+$p=1$ it returns $\E\,w=0.4997$ and $\xi(1)=1.000$, against the exact
+values $\tfrac12$ and $1$ of the linear equilibrium. In each case the
+computed orders satisfy \eqref{hu:eq:env} on the grid $|v|\le4$, with
+a ratio of the two sides of at most $0.25$. These are numerical
+observations.
+
+\subsection{What is not proved}\label{hu:sec:missing}
+
+\paragraph{Entry at a prescribed cost.}
+Theorem~\ref{hu:thm:one} fixes the entry probability and reads off the
+cost $k=W$ at which the equilibrium it constructs is an equilibrium of
+the entry stage. It does not show that a given $k$ arises in this way:
+neither uniqueness of the trading equilibrium at $p$ nor continuity in
+$p$ of a selection is proved. Proposition~\ref{hu:prop:pmin} starts
+from a given $k$ and obtains $W(p^*,\xi)\le\liminf W_M$. Equality,
+which for $p^*<1$ is the entry condition $W(p^*,\xi)=k$, requires
+uniform integrability of the convex functions $w_M$ under the Gaussian
+prior. A bound on $\E\,w_M$ does not give it: the functions
+$c_M(|v|-R_M)_+$ with $R_M\to\infty$ and $c_M$ chosen to keep the mean
+fixed are convex, have a fixed mean and vanish pointwise in the limit.
+To exclude this one needs a lower bound on the price of very large
+flows, for instance $w_M(v)\le C\,e^{\theta v^2/(2\Sigma_0)}$ with
+$\theta<1$ and $C$ independent of $M$. No such bound is proved.
+
+\paragraph{Square integrability.}
+The order bound $b_p(v)$ grows like
+$v^2e^{v^2/(2\Sigma_0)}$, which does not give
+$\E\,\xi(v)^2<\infty$. The limit profile of Theorem~\ref{hu:thm:one} is
+therefore not shown to be admissible in the sense of
+Section~\ref{he:sec:model}, and the flow identity of
+Lemma~\ref{he:lem:M} is not shown to apply to it. The bounds
+$W\le q\,s\sqrt{\Sigma_0/p}$ and $\E\,p_1^2\le p\,\Sigma_0$ hold for it
+by Fatou's lemma and Lemma~\ref{hu:lem:Q}(1).
+
+\paragraph{Several auctions.}
+Theorem~\ref{hu:thm:env} holds for every $T$, but it controls only the
+discounted expected position $\E\sum_tq^tx_t$ and not the order at each
+date and history. It does not exclude large purchases followed by
+large sales.
+
+\paragraph{Two or more potential insiders.}
+With a rival the payoff of a plan is no longer affine in $v$, because
+the rival's order depends on $v$. Let $T=1$, let all entrants use the
+same pure order function $\xi$, let $P$ be the Bayesian price of this
+profile, write $Q(t)=\int P(y)\varphi_s(y-t)\,dy$, and let
+$\beta_m:=\binom{N-1}{m}p^m(1-p)^{N-1-m}$ be the probability that $m$
+of the $N-1$ rivals are present. An entrant of type $v$ who submits
+$x$ earns $q\,x\,\bigl(v-\sum_m\beta_mQ(x+m\,\xi(v))\bigr)$. If $x_i$
+is optimal at $v_i$ for $i=1,2$, adding the two optimality
+inequalities gives
+\begin{align*}
+ (x_2-x_1)(v_2-v_1)\ \ge\ \sum_{m=1}^{N-1}\beta_m\Bigl\{&x_2\bigl[Q\bigl(x_2+m\,\xi(v_2)\bigr)-Q\bigl(x_2+m\,\xi(v_1)\bigr)\bigr]\\
+ &-x_1\bigl[Q\bigl(x_1+m\,\xi(v_2)\bigr)-Q\bigl(x_1+m\,\xi(v_1)\bigr)\bigr]\Bigr\}.
+\end{align*}
+For $N=2$ the sum has the single term $m=1$ with $\beta_1=p$. For
+$N=1$ the right-hand side is zero, which is the monotonicity used
+above. For $N\ge2$ it has no known sign. This term blocks
+monotonicity of the best response, and with it both the compactness
+from Helly's theorem and the order bound. It is a limit of the method
+and not a counterexample: no equilibrium with non-monotone orders is
+known. For $T>1$ there is in addition the failure of weak continuity
+under oscillating orders of Proposition~\ref{dh2:prop:osc}.
+
+\section{A sharper floor and a narrower band for symmetric pools}\label{hu:sec:band}
+
+The frontier $\Pi/\Gmax\le\Phi(U)$ of Theorem~\ref{he:thm:frontier}
+holds for every observability of entry. Under hidden entry the price
+does not move when nobody has entered, and Lemma~\ref{he:lem:abs} bounds
+the total price variance by the probability that somebody has. Using
+this bound inside the proof of the frontier gives a stronger
+inequality (Proposition~\ref{hu:prop:front}). For symmetric pools it
+raises the floor of Theorem~\ref{he:thm:floor}, by a factor of about
+two for two and three potential insiders at costs between one half of
+the ceiling and the ceiling
+(Corollary~\ref{hu:cor:floor}). An exchangeability argument sharpens
+the lower bound on entry (Proposition~\ref{hu:prop:entry}), and the
+two together narrow the band of Corollary~\ref{he:cor:third}(1)
+(Theorem~\ref{hu:thm:band}). All statements concern profiles and
+equilibria that exist. They assert neither existence nor a limit of
+the error.
+
+Throughout, $A_N(p):=1-(1-p)^N$ is the probability that a symmetric
+pool has at least one entrant, and for $e\in(0,1]$
+\[
+ u_+(e):=1-V_-(e),\qquad u_-(e):=1-V_+(e)
+\]
+are the largest and the smallest solution of $\Phi(u)=e$, with
+$V_\pm$ as in Remark~\ref{he:rem:band}. Thus
+$0<u_-(e)\le\tfrac23\le u_+(e)<1$, $u_+$ is nonincreasing and $u_-$
+is nondecreasing and continuous.
+
+\subsection{The frontier with absence}
+
+\begin{proposition}[frontier with absence]\label{hu:prop:front}
+Let entry be hidden and independent of $(v,u)$, and let
+$A:=\Prob(n\ge1)>0$. For every $\Delta>0$, every pool and every
+admissible profile,
+\[
+ U\le A,\qquad
+ \frac{\Pi}{\Gmax}\ \le\ \sqrt A\;\Phi\Bigl(\frac UA\Bigr)\ \le\ \Phi(U).
+\]
+If $A=0$ then $\Pi=0$ and $U=0$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{he:lem:abs}, $\E[p_t^2]\le\Sigma_0A$ for every $t$, so
+$\sum_ja_j\le A$ and $U\le A$. In the proof of
+Theorem~\ref{he:thm:frontier} the term $\kappa_0\sum_ja_j$, with
+$\kappa_0\ge0$, is then at most $\kappa_0A$, and the same steps give
+\[
+ \frac{\Pi}{\Gmax}\le\sqrt2\Bigl[\frac{I_0(c)}{4\kappa}+\kappa\,(A+cU)\Bigr]
+ \qquad(\kappa>0,\ c>-1).
+\]
+Here $A+cU\ge A\,(1+\min\{c,0\})>0$. Minimizing over $\kappa$ and then
+over $c$ gives the bound
+\[
+ \inf_{c>-1}\sqrt{2\,I_0(c)\,A\,\bigl(1+c\,U/A\bigr)}=\sqrt A\,\Phi(U/A).
+\]
+Since
+$\Phi^2$ is concave and $\Phi(0)=0$,
+$A\,\Phi(U/A)^2\le\Phi(U)^2$. If $A=0$ nobody trades.
+\end{proof}
+
+The proposition holds for a finite number of auctions as well, by the
+paragraph on a finite number of auctions in Section~\ref{mod:he}.
+
+\begin{corollary}[sharper floor for symmetric pools]\label{hu:cor:floor}
+Let $N\ge2$ and $z>0$, and put
+$p_{\max}(z;N):=\sup\{p\in(0,1]:N\,p\,z\le\sqrt{A_N(p)}\}$. The set
+in this definition is the interval $(0,p_{\max}]$, and
+$p_{\max}=1$ if and only if $Nz\le1$. In every symmetric
+entry-rational profile with hidden entry and $p>0$, for every
+$\Delta>0$ and every restriction on the strategies or on the number of
+auctions,
+\begin{equation}\label{hu:eq:L}
+ p\le p_{\max}(z;N),\qquad
+ \Vbar\ \ge\ 1-A_N(p)\,u_+\Bigl(\frac{N\,p\,z}{\sqrt{A_N(p)}}\Bigr)\ \ge\ L_N(z),
+\end{equation}
+where
+\[
+ L_N(z):=\inf_{0<p\le p_{\max}(z;N)}\Bigl\{1-A_N(p)\,u_+\Bigl(\frac{N\,p\,z}{\sqrt{A_N(p)}}\Bigr)\Bigr\}.
+\]
+The function $L_N$ is nondecreasing in $z$, and
+\begin{equation}\label{hu:eq:Lorder}
+ L_N(z)\ \ge\ \max\Bigl\{V_{\min}(z),\ V^{\mathrm{pool}}_N(z),\ \bigl(1-p_{\max}(z;N)\bigr)^N\Bigr\},
+ \qquad
+ \bigl(1-p_{\max}\bigr)^N\ge\Bigl(1-\frac1{Nz}\Bigr)_+^N,
+\end{equation}
+where $V^{\mathrm{pool}}_N(z)$ is the floor of
+Theorem~\ref{he:thm:floor}(2). In closed form,
+\[
+ \bigl(1-p_{\max}(z;2)\bigr)^2=\Bigl(\frac{4z^2-1}{4z^2+1}\Bigr)^2\quad(z>\tfrac12),
+ \qquad
+ \bigl(1-p_{\max}(z;3)\bigr)^3=(1-p_3)^3\quad(z>\tfrac13),
+\]
+with $p_3:=\tfrac12\bigl(3+9z^2-\sqrt{(3+9z^2)^2-12}\,\bigr)$.
+\end{corollary}
+\begin{proof}
+The function $p\mapsto p^2/A_N(p)$ is increasing, because $A_N$ is
+concave with $A_N(0)=0$; this gives the interval, and
+$A_N(1)=1$ gives the statement on $p_{\max}=1$. Entry rationality gives
+$N\,p\,k\le\Pi$, and Proposition~\ref{hu:prop:front} with $A=A_N(p)$
+gives
+\[
+ e:=\frac{N\,p\,z}{\sqrt{A_N(p)}}\ \le\ \Phi\Bigl(\frac U{A_N(p)}\Bigr)\le1 .
+\]
+Hence $p\le p_{\max}$ and $U/A_N(p)\le u_+(e)$, which is
+\eqref{hu:eq:L}. For fixed $p$ the bound increases with $z$, since
+$u_+$ is nonincreasing, and the set of admitted $p$ shrinks; so $L_N$
+is nondecreasing.
+
+For \eqref{hu:eq:Lorder} fix $p\in(0,p_{\max}]$ and put
+$U':=A_N(p)\,u_+(e)$ and $V':=1-U'$. Then $\Phi(U'/A_N(p))=e$, so
+$N\,p\,z=\sqrt{A_N(p)}\,\Phi(U'/A_N(p))\le\Phi(U')$ by
+Proposition~\ref{hu:prop:front}. First,
+$V'\ge1-A_N(p)=(1-p)^N$ and $p\le\Phi(1-V')/(Nz)$, so $V'$ satisfies
+the inequality that defines $V^{\mathrm{pool}}_N$. Second, if $Np\ge1$
+then $zU'\le z\le N\,p\,z\le\Phi(U')$, and if $Np<1$ then
+$zU'\le z\,A_N(p)\le N\,p\,z\le\Phi(U')$; in both cases
+$U'\le U_{\max}(z)$, that is $V'\ge V_{\min}(z)$. Third,
+$V'\ge(1-p)^N\ge(1-p_{\max})^N$. Finally $N\,p\,z\le1$ on the admitted
+set, so $p_{\max}\le1/(Nz)$.
+
+For $N=2$ the condition $4p^2z^2\le2p-p^2$ reads $p\le2/(4z^2+1)$.
+For $N=3$ the condition $9p^2z^2\le3p-3p^2+p^3$ reads
+$p^2-(3+9z^2)\,p+3\ge0$; for $z>\tfrac13$ the polynomial is negative
+at $p=1$, so the admitted set is $p\le p_3$, the smaller root.
+\end{proof}
+
+For $N=2$ and $z>\tfrac12$,
+\[
+ \frac{4z^2-1}{4z^2+1}-\Bigl(1-\frac1{2z}\Bigr)=\frac{(2z-1)^2}{2z\,(4z^2+1)}>0,
+\]
+so the closed form is strictly above the elementary floor
+$(1-1/(2z))^2$ of Theorem~\ref{he:thm:floor}(2). The closed form
+exceeds $\tfrac13$ if and only if
+$z>(1+\sqrt3)/(2\sqrt2)=0.96593\ldots$ for $N=2$, and if and only if
+$z>0.88758\ldots$ for $N=3$; the elementary floor does so for
+$z>1.18301$ and $z>1.08706$ (Corollary~\ref{he:cor:third}(3)). The
+floor $L_N$ itself is evaluated numerically in
+Section~\ref{hu:sec:bandnum}.
+
+The argument applies to the Poisson pool with $A=1-e^{-\mu}$ and
+$\mu$ in place of $Np$; that case is not evaluated here.
+
+\subsection{A sharper lower bound on entry}
+
+\begin{proposition}[exchangeability factor]\label{hu:prop:entry}
+For $N\ge2$ and $r>1$ let
+\[
+ c_N(r):=\max_{0\le\pi\le1}\pi^{r-1}\Bigl(1-\frac\pi N\Bigr)
+ =\begin{cases}1-\dfrac1N,& r\ge\dfrac N{N-1},\\[2mm]
+ \dfrac1r\Bigl(\dfrac{N(r-1)}{r}\Bigr)^{r-1},&1<r<\dfrac N{N-1}.\end{cases}
+\]
+In a symmetric hidden-entry equilibrium with pool $N$ and $p<1$,
+inequality \eqref{he:eq:holder} holds with $x_N(p)$ replaced by
+$c_N(\rho')\,x_N(p)$. Consequently Theorem~\ref{he:thm:entry}(3) holds
+with $F$ replaced by the function $F_N\ge F$ obtained by writing
+$c_N(\rho')\,x$ for $x$ in the bracket: with
+$x'_{\min}(z;N):=\inf\{x>0:F_N(x)\le z\}\ge x_{\min}(z)$ and
+$x_N(p'_{\min})=x'_{\min}$,
+\[
+ \liminf_{\Delta\downarrow0}p_\Delta\ \ge\ p'_{\min}(z;N)\ \ge\ p_{\min}(z;N)>0
+\]
+along every sequence of symmetric equilibria at fixed $z$.
+\end{proposition}
+\begin{proof}
+The derivative of $\pi^{r-1}(1-\pi/N)$ is
+$\pi^{r-2}\bigl[(r-1)-r\pi/N\bigr]$, which gives the two cases. In the
+proof of Theorem~\ref{he:thm:entry}(2) the quantity to bound is
+$\E^\circ|\hat p_j|^{\rho'}$, where $\Prob^\circ$ conditions on the
+absence of the focal player. Write $y^j=(y_1,\dots,y_j)$,
+$\pi:=\Prob(n\ge1\mid y^j)$ and $r=\rho'$. The profile is symmetric,
+so given $y^j$ and $n=m$ the set of entrants is uniformly distributed
+over the sets of size $m$, and
+$\Prob(\text{focal player absent}\mid y^j)=1-\E[n\mid y^j]/N\le1-\pi/N$.
+Since $\hat p_j=\E[\hat v\mathbf 1_{n\ge1}\mid y^j]$, Jensen's
+inequality under the conditional law given $n\ge1$ gives
+$|\hat p_j|^r\le\pi^{r-1}\,\E[|\hat v|^r\mathbf 1_{n\ge1}\mid y^j]$.
+Hence
+\[
+ (1-p)\,\E^\circ|\hat p_j|^r=\E\bigl[|\hat p_j|^r\,\Prob(\text{absent}\mid y^j)\bigr]
+ \le c_N(r)\,\E\bigl[|\hat v|^r\mathbf 1_{n\ge1}\bigr]=c_N(r)\,m_r^r\,A_N(p),
+\]
+that is $\E^\circ|\hat p_j|^{\rho'}\le m_{\rho'}^{\rho'}\,c_N(\rho')\,x_N(p)$.
+The rest of the proof of Theorem~\ref{he:thm:entry}(2) and~(3) is
+unchanged; $F_N(0+)=\infty$ because $c_N\le1$.
+\end{proof}
+
+In the numerical evaluation the optimal $\rho'$ is large, so that
+$c_N(\rho')=1-1/N$, and $p'_{\min}/p_{\min}$ is close to $N/(N-1)$
+(Table~\ref{hu:tab:band}).
+
+\subsection{The band}\label{hu:sec:bandnum}
+
+\begin{theorem}[band for symmetric equilibria]\label{hu:thm:band}
+Let $N\ge2$ and $z>0$, and let $u_*(z)$ be the function of
+Proposition~\ref{he:prop:ceil}. Along every sequence of symmetric
+hidden-entry equilibria with $\Delta\downarrow0$ at fixed $z$,
+\[
+ L_N(z)\ \le\ \liminf\Vbar\ \le\ \limsup\Vbar\ \le\ H_N(z),
+\]
+\[
+ H_N(z):=\max_{p'_{\min}(z;N)\le p\le p_{\max}(z;N)}
+ \Bigl\{1-\max\Bigl[A_N(p)\,u_-\Bigl(\frac{N\,p\,z}{\sqrt{A_N(p)}}\Bigr),\ (1-p)\,u_*(z)\Bigr]\Bigr\}<1 .
+\]
+The band lies inside the band of Corollary~\ref{he:cor:third}(1):
+$L_N(z)\ge\max\{V_{\min}(z),(1-\tfrac1{Nz})_+^N\}$ and
+$H_N(z)\le V_+\bigl(z\,N\,p_{\min}(z;N)\bigr)$. If
+$p'_{\min}(z;N)>p_{\max}(z;N)$ the maximum is over the empty set and
+no such sequence exists; whenever no such sequence exists the statement
+is empty.
+\end{theorem}
+\begin{proof}
+The lower bound is Corollary~\ref{hu:cor:floor}, which holds for every
+$\Delta$. For the upper bound pass to a subsequence along which
+$\Vbar$ converges to its upper limit and $p_\Delta\to\bar p$. By
+Proposition~\ref{hu:prop:entry} and \eqref{hu:eq:L},
+$p'_{\min}\le\bar p\le p_{\max}$. For each $\Delta$,
+Proposition~\ref{hu:prop:front} and $N\,p\,z\le\Pi/\Gmax$ give
+$U\ge A_N(p)\,u_-\bigl(N\,p\,z/\sqrt{A_N(p)}\bigr)$, and the right-hand
+side is continuous in $p$ on $(0,p_{\max}]$. By
+Proposition~\ref{he:prop:ceil}, $\liminf U\ge(1-\bar p)\,u_*(z)$; this
+is trivial if $p_\Delta=1$ along the subsequence. Hence
+$\limsup\Vbar\le H_N(z)$. The function maximized is continuous on a
+compact interval that does not contain $0$, and
+$A_N(p)\,u_-(\cdot)>0$ there, so $H_N(z)<1$. The comparison of the
+lower ends is \eqref{hu:eq:Lorder}. For the upper ends, for
+$p\ge p'_{\min}\ge p_{\min}$,
+\[
+ 1-A_N(p)\,u_-\Bigl(\frac{N\,p\,z}{\sqrt{A_N(p)}}\Bigr)\le V_+(N\,p\,z)\le V_+(z\,N\,p_{\min}),
+\]
+the first inequality by the second inequality of
+Proposition~\ref{hu:prop:front} and the second because $V_+$ is
+nonincreasing.
+\end{proof}
+
+\paragraph{Numerical evaluation.}
+Table~\ref{hu:tab:band} evaluates both ends for $N=2$ and $N=3$. The
+values of $L_N$ are minima over $p\in(0,p_{\max}]$ of an explicit
+function of $\Phi$; they were computed by two independent
+implementations, which agree to the digits shown. The suprema that
+define $F_N$ and $u_*$ are evaluated by numerical optimization, which
+can only underestimate them, so that $p'_{\min}$ is a valid lower bound
+up to quadrature error. $H_N$ is a maximum over a grid in $p$ and is
+not certified. The floor $L_N$ exceeds the observable-entry value
+$\tfrac13$ for
+\[
+ z\ge0.743\quad(N=2),\qquad z\ge0.662\quad(N=3);
+\]
+the crossings are at $z=0.74279$ and $z=0.66142$, and $L_N$ is
+nondecreasing. The elementary thresholds of
+Corollary~\ref{he:cor:third}(3) are $1.1830$ and $1.0871$, and the
+closed forms of Corollary~\ref{hu:cor:floor} give $0.9660$ and
+$0.8876$. At $z=1$ the floor is $0.518$ for $N=2$ and $0.556$ for
+$N=3$, against $0.257$ and $0.298$ before. The stationary profiles of
+Section~\ref{he:sec:num} for $N=2$ and $D=\tfrac1{256}$ (error $0.42$
+at $z=0.75$ and $0.65$ at $z=1$) lie above the new floor ($0.339$
+and $0.518$); they are numerical profiles and not certified
+equilibria.
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{rr@{\quad}rrr@{\quad}rr@{\quad}rr}
+\toprule
+ & & \multicolumn{3}{c}{lower end} & \multicolumn{2}{c}{entry bound} & \multicolumn{2}{c}{one minus upper end}\\
+$N$ & $z$ & earlier & closed form & $L_N$ & $p_{\min}$ & $p'_{\min}$ & earlier & $1-H_N$\\
+\midrule
+2 & 0.10 & 0.0023 & 0 & 0.0025 & 0.1930 & 0.3428 & $7.5\cdot10^{-4}$ & $1.8\cdot10^{-2}$\\
+2 & 0.25 & 0.0169 & 0 & 0.0233 & 0.07824 & 0.1499 & $7.7\cdot10^{-4}$ & $4.9\cdot10^{-2}$\\
+2 & 0.40 & 0.0457 & 0 & 0.0787 & 0.02793 & 0.05505 & $2.5\cdot10^{-4}$ & $2.3\cdot10^{-2}$\\
+2 & 0.50 & 0.0721 & 0 & 0.1399 & 0.01282 & 0.02548 & $8.2\cdot10^{-5}$ & $6.2\cdot10^{-3}$\\
+2 & 0.60 & 0.1032 & 0.0325 & 0.2161 & 0.005422 & 0.01081 & $2.1\cdot10^{-5}$ & $2.5\cdot10^{-4}$\\
+2 & 0.75 & 0.1568 & 0.1479 & 0.3392 & 0.001259 & 0.002516 & $1.8\cdot10^{-6}$ & $7.1\cdot10^{-6}$\\
+2 & 0.90 & 0.2161 & 0.2791 & 0.4527 & 0.0002341 & 0.0004681 & $8.9\cdot10^{-8}$ & $3.6\cdot10^{-7}$\\
+2 & 1.00 & 0.2573 & 0.3600 & 0.5183 & 0.00006677 & 0.0001335 & $8.9\cdot10^{-9}$ & $3.6\cdot10^{-8}$\\
+2 & 1.50 & 0.4583 & 0.6400 & 0.7342 & $2.1\cdot10^{-8}$ & $4.3\cdot10^{-8}$ & $<10^{-13}$ & $<10^{-13}$\\
+\addlinespace
+3 & 0.10 & 0.0043 & 0 & 0.0059 & 0.1429 & 0.2121 & $9.2\cdot10^{-4}$ & $3.7\cdot10^{-2}$\\
+3 & 0.25 & 0.0275 & 0 & 0.0480 & 0.05432 & 0.08137 & $8.3\cdot10^{-4}$ & $6.7\cdot10^{-2}$\\
+3 & 0.40 & 0.0666 & 0.0048 & 0.1335 & 0.01888 & 0.02832 & $2.6\cdot10^{-4}$ & $2.5\cdot10^{-2}$\\
+3 & 0.50 & 0.0992 & 0.0420 & 0.2072 & 0.008603 & 0.01290 & $8.3\cdot10^{-5}$ & $6.4\cdot10^{-3}$\\
+3 & 0.60 & 0.1355 & 0.1072 & 0.2856 & 0.003624 & 0.005436 & $2.1\cdot10^{-5}$ & $2.5\cdot10^{-4}$\\
+3 & 0.75 & 0.1945 & 0.2258 & 0.3993 & 0.0008396 & 0.001259 & $1.8\cdot10^{-6}$ & $4.0\cdot10^{-6}$\\
+3 & 0.90 & 0.2562 & 0.3425 & 0.4990 & 0.0001561 & 0.0002341 & $8.9\cdot10^{-8}$ & $2.0\cdot10^{-7}$\\
+3 & 1.00 & 0.2976 & 0.4128 & 0.5562 & 0.00004452 & 0.00006678 & $8.9\cdot10^{-9}$ & $2.0\cdot10^{-8}$\\
+3 & 1.50 & 0.4899 & 0.6591 & 0.7475 & $1.4\cdot10^{-8}$ & $2.1\cdot10^{-8}$ & $<10^{-13}$ & $<10^{-13}$\\
+\bottomrule
+\end{tabular}
+\caption{The band of Theorem~\ref{hu:thm:band} against the band of
+Corollary~\ref{he:cor:third}(1). Lower end: the earlier value
+$\max\{V_{\min},V^{\mathrm{pool}}_N\}$, the closed form
+$(1-p_{\max})^N$ and $L_N$. Entry bound: $p_{\min}$ of
+Theorem~\ref{he:thm:entry}(3) and $p'_{\min}$ of
+Proposition~\ref{hu:prop:entry}. Upper end: distance from one of the
+earlier value $V_+(z\,N\,p_{\min})$ and of $H_N$. Numerical
+evaluation; the last digit is not certified.}\label{hu:tab:band}
+\end{table}
+
+The upper end improves mainly for $z<0.6$, where the explicit ceiling
+$u_*$ is positive. For $z\ge0.75$ it remains within $10^{-5}$ of one.
+The obstruction is that the only lower bound on entry available, from
+a deviation with orders linear in $v$, is very small at such costs.
+Closing the band from above needs a different deviation or
+information about the equilibrium itself.
+
+\section{Status of the hidden-entry problem}\label{he:sec:status}
+
+Section~\ref{sec:law3-boundary} poses three questions about the dynamic
+hidden-entry game with unobserved count and Bayesian mixture pricing.
+Their status after this appendix is as follows.
+
+\paragraph{Existence for $N\ge2$ and $\Delta>0$.}
+Open in unrestricted strategies, for every $T\ge1$ and every
+$p\in(0,1)$. The obstruction to the monotonicity argument of
+Section~\ref{hu:sec:one} is the explicit term of
+Section~\ref{hu:sec:missing}, whose sign is not known. Closed in the
+capped game: Theorem~\ref{dh2:thm:exist}
+gives a symmetric equilibrium with endogenous entry probability for
+$N=2$, every $\Delta>0$ and $T\le\infty$, and its proof applies to
+every finite pool (Remark~\ref{dh2:rem:regulated}). Two further facts
+hold in unrestricted strategies: no-entry is never an equilibrium, and
+in the linear class no deterministic number of entrants is an
+equilibrium when $\pi_2<k<\pi_{\mathrm{dev}}$ or $k>\pi_1$
+(Theorem~\ref{he:thm:nopure}), so that every equilibrium in that class
+has a random count there. Existence at the entry stage follows from
+existence and continuity of a continuation equilibrium
+(Proposition~\ref{he:prop:exist}), which are not proved. Not proved
+either: limits of the capped equilibria as $M,\Lambda_t\to\infty$,
+uniqueness in any class, and continuity of $W^*$ in $p$.
+
+\paragraph{Existence for $N=1$.}
+For one potential insider and one auction the cap is removed. For
+every entry probability $p\in(0,1]$ there is a nondecreasing order
+function that is optimal for every type against all real orders, with
+Bayesian mixture prices; it is a limit of capped equilibria, and it is
+an equilibrium of the entry stage at the cost $k=W$ that it generates
+(Theorem~\ref{hu:thm:one}). At a prescribed cost the capped
+equilibria with endogenous entry keep $\liminf_Mp_M>0$, and their
+limits are best responses in unrestricted orders with $W\le k$ when
+$p^*<1$ (Proposition~\ref{hu:prop:pmin}). Open for $N=1$: equality
+$W=k$ in that limit, that is an equilibrium at a prescribed cost;
+square integrability of the limit orders; and every $T\ge2$, where
+Theorem~\ref{hu:thm:env} bounds the discounted expected position but
+not the order at each date (Section~\ref{hu:sec:missing}). The theorem
+is a statement at a fixed trading interval and says nothing about
+$\Delta\downarrow0$.
+
+\paragraph{The limit of the hidden-entry error as $\Delta\downarrow0$.}
+Open: neither the existence of
+$\lim_{\Delta\downarrow0}\Vbar$ nor its value is known, for any pool,
+and the same holds for the limit of the entry probability. Proved, for
+every equilibrium that exists and uniformly in $\Delta$: the error is
+at least $V_{\min}(z)>0$, also in the capped game and with finitely
+many auctions (Theorem~\ref{he:thm:floor},
+Corollary~\ref{dh2:thm:floor}), and more sharply at least
+$L_*(z)>V_{\min}(z)$, without symmetry and whenever the market maker
+does not observe entry (Theorem~\ref{hf:thm:floor}; $L_*(1)=0.272$
+against $V_{\min}(1)=0.131$); for symmetric entry-rational profiles
+of a pool $N$ it is at least $L_N(z)\ge(1-p_{\max}(z;N))^N$, which for
+$N=2$ is $\bigl((4z^2-1)/(4z^2+1)\bigr)^2$ when $z>\tfrac12$
+(Corollary~\ref{hu:cor:floor}); for symmetric equilibria the limit
+points lie in the band $[L_N(z),H_N(z)]$ of Theorem~\ref{hu:thm:band},
+which is contained in the band of Corollary~\ref{he:cor:third}(1) and
+whose upper end is below one, but within $10^{-5}$ of one for
+$z\ge0.75$ and $N=2,3$;
+the expected number of entrants is below $1/z$ for every $\Delta$ and
+bounded away from zero as $\Delta\downarrow0$
+(Theorem~\ref{he:thm:entry}); in the Poisson pool
+$\limsup\Vbar\le1-u_*(z)$ for $z<0.6382$, and the error vanishes as
+$z\downarrow0$ (Corollary~\ref{he:cor:cheap}). For a finite pool it is
+not proved that the limiting error vanishes as $z\downarrow0$, and the
+joint limits $k,\Delta\downarrow0$ are open. The computations of
+Section~\ref{he:sec:num} suggest a limit above $\tfrac13$ for
+$z\gtrsim0.8$ and $N=2$ and give no reliable indication for smaller
+costs, where strategies linear in the gap are far from best responses.
+
+\paragraph{Hidden against observable mixed entry.}
+Open for every finite pool and for the Poisson pool on the interior of
+the cost range. Proved: for $z\ge1$, and at fixed $\Delta$ for
+$k>\pi_1(\Delta)$, observable entry has no insider and error one,
+while every hidden-entry equilibrium has error below one
+(Corollary~\ref{he:cor:third}(5)); for continuous-time Poisson-pool
+profiles the corollary on separation near the top in
+Section~\ref{sec:law3-boundary} gives a hidden-entry error below
+$V_\infty(z)$ for $z\in[0.97227,1]$. The bounds of this appendix do not
+rank the two regimes elsewhere: in the Poisson pool the observable
+value $V_\infty(z)$ lies inside the proved interval for the
+hidden-entry error at every cost tabulated in
+Section~\ref{he:sec:num}. Against observable pure or sequential entry,
+whose error tends to $\tfrac13$, the hidden-entry error of a symmetric
+equilibrium is above $\tfrac13$ when
+$z>1/\bigl(N(1-3^{-1/N})\bigr)$, for $N=2$ already when
+$z>(1+\sqrt3)/(2\sqrt2)=0.9660$ and, by numerical evaluation of
+$L_N$, when $z\ge0.743$ ($N=2$) and $z\ge0.662$ ($N=3$); in the Poisson
+pool it is below $\tfrac13$ for all sufficiently small $z$
+(Corollary~\ref{he:cor:third}, Corollary~\ref{hu:cor:floor} and
+Section~\ref{hu:sec:bandnum}).
+
+\paragraph{Further open points.}
+The conjecture of Section~\ref{he:sec:num} that for $p<1$ equilibrium
+intensities cannot grow faster than $e^{\nu t\Delta}$, and with it the
+question whether equilibrium entry stays below a critical probability
+as $\Delta\downarrow0$. Asymmetric equilibria in which some players
+enter with certainty and others mix: the frontier, the universal floor
+and Lemma~\ref{he:lem:abs} apply to them, and the rent identity becomes
+the inequality $\E[n]k\le\Pi$. Equilibria of the known-count game
+outside the affine Markov class, on which the exclusion of
+deterministic counts depends. Sharpness of the floor $L_N$, and an
+upper end of the band that stays away from one at costs
+$z\ge0.75$, which requires a lower bound on entry that does not come
+from a deviation with orders linear in the value.
+\par\endgroup

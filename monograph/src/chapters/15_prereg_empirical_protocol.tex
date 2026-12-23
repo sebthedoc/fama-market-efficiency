@@ -1,0 +1,470 @@
+\chapter[A pre-registered empirical test]{A pre-registered test of the disclosure and entry predictions}\label{ch:prereg}
+
+\begingroup\sloppy
+\providecommand{\tauM}{}\renewcommand{\tauM}{\tau_{M}}
+\providecommand{\tauN}{}\renewcommand{\tauN}{\tau_{N}}
+\noindent\emph{Analysis plan, version 1.2, dated 23 December 2026, not yet locked.}
+
+\section*{Status of this protocol}
+
+This is an analysis plan. It contains no empirical result. No market data were read in writing it, and every number in Section~\ref{pr:sec:power} comes from a Monte Carlo simulation whose data-generating process is a stated design assumption. The plan becomes binding when (i) the frozen treatment and stratum lists of Section~\ref{pr:sec:lock} are hashed and deposited and (ii) this protocol and the executable estimator and simulation code are deposited with their SHA-256 digests, both before any post-shock outcome is retrieved. The plan is not ready to be locked: Section~\ref{pr:sec:power} shows that arm~D as previously sized is underpowered, and it lists what has to be decided and recomputed first.
+
+The two arms of the plan do not stand in the same relation to the theory. Section~\ref{pr:sec:theory} states, for each arm, which part of the operationalised prediction is a theorem of Chapter~\ref{sec:strategic} or of Appendix~\ref{app:delta_cs}, and which part is a bridge or proxy assumption that no theorem supplies. Any change to that correspondence made before lock is recorded with the deposit.
+
+\section{The prediction under test}
+\label{pr:sec:theory}
+
+Chapter~\ref{ch:empirical} states that its data cannot test the theory causally, because nothing in them moves research cost, capacity, or fundamental variance exogenously. This plan specifies the test that would.
+
+\paragraph{Operationalised prediction.} Let a shock $Z$ lower the rent an informed trader earns from private information, with the trader's entry cost unchanged. Two kinds of shock are considered.
+\begin{itemize}
+\item[(D)] \emph{Disclosure.} The precision of a public forecast of the payoff rises. This is the comparative static of Theorem~DR1(a). With a common entry cost and observed pure or sequential entry, profits are $\pi_n=b_n\sqrt s$ in the variance $s$ that the public report leaves, the entry count is a step function of $s$, and a fall of $s$ across a threshold $s_i$ removes the $i$th buyer and raises the loss by $s_i(f_{i-1}-f_i)$. Between thresholds the loss $s f_n$ falls with $s$. Theorem~DR6 bounds the size of the rise.
+\item[(T)] \emph{Trading friction.} The minimum tick size rises, so that trading on a small informational edge costs more. A tick size is not a primitive of the model: the friction parameter of Law~III is the auction interval $\Delta$. The prediction of arm~T is derived below in three layers (a theorem, a bridge assumption, a proxy assumption), and only the first is proved.
+\end{itemize}
+In markets where informed entry was just profitable before the shock (the \emph{marginal stratum}, $M$), informed traders exit, and the pricing error \emph{rises}. In markets where entry was comfortably profitable or absent (the \emph{non-marginal stratum}, $N$), nobody exits, and under (D) the pricing error falls there.
+
+\paragraph{Arm T: what is theorem and what is assumption.}
+\emph{The theorem.} In $\Delta$ the theory has two entry margins of opposite sign. The rent of a sole insider, $\pi_1(\Delta)$, is strictly decreasing in $\Delta$, so a longer interval can remove the last insider and raise the error. The rent of each of two insiders, $\pi_2(\Delta)$, rises with $\Delta$ up to a peak at $\nu\Delta<\tfrac12$, so a longer interval can also bring in a second insider and lower the error (Theorem~DR5; Theorem~\ref{cs:thm:rent-shape}). Theorem~\ref{cs:thm:cs} classifies the sign of the change in the normalized error $V$ for every pair of intervals, and Theorem~\ref{cs:thm:ident} names a set of markets, defined from pre-shock population moments alone, on which duplication is excluded. The statement used here is Corollary~\ref{cs:cor:tick}. Let $V_0$ be the pre-shock normalized error, $n_0$ the pre-shock number of insiders and $D_0=\nu\Delta_0$, and let
+\[
+ \mathcal P=\bigl\{V_0\in[0.5226,\,1)\bigr\}\cup\bigl\{n_0=1\text{ and }D_0\ge D_2^{\max}=0.1875\bigr\}
+\]
+(constants rounded outward from Remark~\ref{cs:rem:constants}). Under observable pure or sequential entry at a common cost, every market in $\mathcal P$ has $\Delta V>0$ and a weakly lower number of insiders after any lengthening of the interval, whatever its size; after a proportional levy on trading profit it has $\Delta V\ge0$, with strict inequality exactly when an insider exits; and where the sole insider's rent falls below the entry cost, the error rises to its no-information level and participation falls under either change.
+
+\emph{The bridge.} The theorem speaks of the interval and of a levy on profit, and the experiment changes a tick.
+\begin{assumption}[tick bridge; not a theorem]\label{pr:ass:bridge}
+In the markets of the marginal stratum, a wider binding tick acts as a lengthening of the effective clearing interval with the other primitives unchanged (Assumption~\ref{cs:ass:clock}), or as a proportional levy on informed trading profit at an unchanged interval (Assumption~\ref{cs:ass:tax}), or as both together.
+\end{assumption}
+No result of this monograph derives Assumption~\ref{pr:ass:bridge} from a model with a discrete price grid; that model is an open problem (Section~\ref{cs:sec:open}). A cost proportional to the size of the order, of the kind studied for a one-shot economy in Section~\ref{sec:law3-boundary}, is a third possibility that the assumption excludes: it can deter trade on small price gaps, and so raise the error, even when nobody exits.
+
+\emph{The proxy.} The set $\mathcal P$ is defined by population moments of the model, and the frozen stratum of Section~\ref{pr:sec:lock} is defined by spread and volume.
+\begin{assumption}[stratum proxy; not a theorem]\label{pr:ass:proxy}
+The stocks of the marginal stratum $M$ of arm~T lie in $\mathcal P$: one informed trader is active before the pilot, and a slower clock does not attract a second.
+\end{assumption}
+Assumption~\ref{pr:ass:proxy} can fail in both directions that Appendix~\ref{app:delta_cs} describes (Section~\ref{cs:sec:armT}). A low-volume stock may have no informed trader, and then nothing changes. In a liquid universe even the lowest volume third may be thick enough for a second insider, and then under the clock bridge the error falls (Theorem~\ref{cs:thm:cs}(2c)).
+
+\emph{The prediction.} Under Assumptions~\ref{pr:ass:bridge} and~\ref{pr:ass:proxy} and the maintained hypotheses of the model, Corollary~\ref{cs:cor:tick} gives $\tauM\ge0$ in units of the model's error $V$, with $\tauM>0$ under the clock bridge or whenever an insider exits. This is the first leg of H1 in arm~T. The second leg of H1, $\tauM-\tau_{N,\mathrm{bind}}>0$, compares $M$ with the high-volume stocks on which the tick also binds. It is implied under the levy alone if no insider exits in $N_{\mathrm{bind}}$, and under the clock bridge if $N_{\mathrm{bind}}$ consists of inactive markets and of sole-insider markets that a second insider enters (Theorem~\ref{cs:thm:filter}(2a,2d)). It is not implied in general: in active markets whose count does not change, a longer interval raises the error as well (Lemma~\ref{cs:lem:fn-mono}(2)). The second leg is kept as a guard against effects of a binding tick that lie outside the model, and it is a restriction beyond the theorem.
+
+A direct change of the clearing interval (a batch-auction frequency, a delay imposed on all orders) would need no bridge, and Section~\ref{cs:sec:armT} gives the two-stratum design for it, with predictions of opposite sign on the exit and duplication strata. No such experiment is part of this plan. A latency shock is not part of arm~T either, because its sign depends on the direction and on the margin: in the fast-trading regime a shorter interval lowers $\pi_2(\Delta)$ and can remove the second insider, which raises the error, whereas a longer interval can bring a second insider in and lowers it.
+
+\paragraph{Scope of the theoretical prediction.} Theorem~DR1 concerns observed pure or sequential entry with a common cost. Under independent mixed entry the discrete jump is absent (Theorems~DR3 and~DR4), although with two buyers and fast trading the loss still rises as the report improves just below the threshold $s_2$ (Theorem~DR3(d)). The loss of the theory is the lifetime-weighted squared error of the last public price before the announcement, whereas the plan measures squared error at a fixed horizon before resolution. The marginal stratum of Section~\ref{pr:sec:lock} is an observable proxy for markets whose remaining variance lies just above an entry threshold. A \textsc{Refuted} verdict in arm~D therefore rejects the conjunction of the entry institution of Theorem~DR1, the horizon measure, and the stratum proxy. It does not by itself say which of the three failed.
+
+In arm~T the outcome is the squared normalised announcement return at a fixed lead time. Lemma~\ref{cs:lem:fn-mono}(1) equates the fixed-lead-time error with the lifetime-weighted error when the announcement time is exponential and independent of trading. Earnings dates are known in advance, so that identity is not available and the horizon measure is a further link. A \textsc{Refuted} verdict in arm~T rejects the conjunction of the model's maintained hypotheses (Gaussian one-lot economy, observable pure or sequential entry, common cost), Assumption~\ref{pr:ass:bridge}, Assumption~\ref{pr:ass:proxy} and the horizon measure. It does not refute Corollary~\ref{cs:cor:tick}, which is a mathematical statement.
+
+\paragraph{Why the sign is diagnostic.} In a benchmark with a fixed set of informed traders, a more precise public forecast weakly lowers pricing error in every market. The prediction above has the opposite sign in a set of markets named in advance. A rise in error that appears everywhere, or in markets not named in advance, does not count as support.
+
+\section{Hypothesis}
+\label{pr:sec:hyp}
+
+Let $L_i=\bigl((y_i-q_i)/s_i\bigr)^2$ be the loss of observation $i$, let $E_i$ be the primary measure of pricing error built on it (Section~\ref{pr:sec:outcome}: $E=L$ in arm~T, the calibrated-price component of $L$ in arm~D), and let $\tauM$ be the difference-in-differences effect of the shock on mean pricing error in the marginal stratum:
+\begin{equation}
+\begin{aligned}
+\tauM \;=\;& \bigl(\mathrm{E}[E\mid M,\text{treated},\text{post}]-\mathrm{E}[E\mid M,\text{treated},\text{pre}]\bigr)\\
+ &-\bigl(\mathrm{E}[E\mid M,\text{control},\text{post}]-\mathrm{E}[E\mid M,\text{control},\text{pre}]\bigr).
+\end{aligned}
+\label{pr:eq:tauM}
+\end{equation}
+\begin{description}
+\item[H1 (confirmatory, one per arm).] $\tauM>0$ in arm~D; $\tauM>0$ and $\tauM-\tau_{N,\mathrm{bind}}>0$ jointly in arm~T, where $\tau_{N,\mathrm{bind}}$ is the same contrast in the high-volume stocks on which the tick binds (Section~\ref{pr:sec:lock}).
+\item[H0.] $\tauM\le 0$ in arm~D (the benchmark with no exit implies $\tauM<0$); $\tauM\le 0$ or $\tauM\le\tau_{N,\mathrm{bind}}$ in arm~T (since a fixed set of traders can show $\tauM>0$ through the spread alone).
+\end{description}
+The confirmatory family has two members, H1 in arm~D (one-sided $p$-value $p_{+,D}=p_+(\hat\tau_M)$) and H1 in arm~T (intersection-union one-sided $p$-value $p_{+,T}=\max\{p_+(\hat\tau_M),\,p_+(\hat\tau_M-\hat\tau_{N,\mathrm{bind}})\}$). Each is tested at $\alpha=0.025$, and the Holm procedure is applied across $(p_{+,D},p_{+,T})$ when both arms are run ($0.0125$ for the smaller $p$-value, then $0.025$). A single-arm study uses $0.025$. The power figures in Section~\ref{pr:sec:power} are for $\alpha=0.025$.
+
+Secondary, directional, not part of the confirmatory family: (S1) participation falls in $M$ (exit); (S2) localisation, $\tauM-\tauN>0$ in arm~D; (S3) in arm~D the price's advantage over the public forecast, $(y-f)^2-(y-q)^2$, falls in $M$; (S4) the quoted half-spread rises in $M$.
+
+\section{Identification}
+\label{pr:sec:ident}
+
+\subsection{Design}
+
+Both arms use the same design: a dated shock that reaches a treated set of markets and not a control set, a stratum variable fixed before the shock, and a saturated two-by-two-by-two comparison (treated, post, marginal). The identifying assumption is parallel trends in mean loss between treated and control markets \emph{within the marginal stratum}. Level differences between treated and control markets, between strata, and common changes over time are all absorbed.
+
+\subsection{Arm T: the primary candidate}
+
+\emph{The U.S.\ SEC Tick Size Pilot} (October 2016 to September 2018). The pilot widened the quoting increment from \$0.01 to \$0.05 for three test groups of roughly 400 small-capitalisation stocks each, with roughly 1{,}200 stocks as controls, and assignment was by stratified random sampling. Randomisation makes parallel trends hold in expectation by design, which no other candidate below offers. The resolution events are quarterly earnings announcements: $q$ is the benchmark-adjusted log closing mid-quote two trading days before the announcement, $y$ the benchmark-adjusted log closing mid-quote one trading day after (mid-quotes keep bid--ask bounce from the wider spread out of the loss, \citealp{thomaszhangzhu2022}), and $s$ the stock's pre-pilot daily return volatility scaled to the three-day window. The loss is the squared normalised announcement return, a measure of how much of the announcement was \emph{not} in the price beforehand. Pre period: the eight announcements before October 2016. Post period: announcements during the pilot. The pilot's end in 2018 is a pre-specified replication with the sign reversed ($\tauM<0$ when the tick narrows again); it is reported separately and is not pooled.
+
+The group counts, dates, and eligibility rules quoted here (and whether \texttt{treated} pools all three test groups or restricts to the two quote-and-trade test groups) are approximate and must be fixed against the SEC order and the FINRA pilot lists before lock. The pilot is historical, and its effects on liquidity and on price discovery around earnings announcements have been studied in published work. Registration of this arm therefore protects against flexibility in the stratum, the outcome, and the estimator; it does not protect against prior knowledge of the pilot's aggregate effects, and the analyst records before lock which published pilot results were known. In particular, \citet{leewatts2021} report that around quarterly earnings announcements the wider tick slowed algorithmic trading, raised information acquisition before the announcement and improved price discovery ahead of it. That aggregate result has the sign opposite to H1. It is the sign that Theorem~\ref{cs:thm:cs}(2c) gives under the clock bridge for sole-insider markets with room for a second insider (the duplication margin of Theorem~DR5), and that the back-running mechanism of \citet{yangzhu2020} would produce; arm~T asks only whether the pre-named marginal stratum behaves differently. Related evidence on the pilot is in \citet{chungleerosch2020}, \citet{albuquerquesongyao2020} and \citet{wernerrindibutiwen2023}. Data: TAQ or equivalent quotes, CRSP or equivalent daily prices, announcement dates. These are licensed sources, unlike the public sources of Chapter~\ref{ch:empirical}.
+
+\subsection{Arm D: candidates in decreasing order of credibility}
+
+Arm~D uses binary event contracts, where the payoff $y\in\{0,1\}$ is observed exactly and no asset-pricing model is needed. It requires a dated, exogenous improvement in a public forecast $f$ that is observable contract by contract.
+\begin{enumerate}
+\item \emph{Weather contracts and upgrades of public numerical guidance.} Daily temperature contracts settle on an official observation, and the public forecast is archived. Operational upgrades of national weather guidance are scheduled by the forecasting agency without reference to the venue. Treated and control are station-by-lead-time cells with large and negligible verified skill gains from the upgrade, determined from the agency's own pre-implementation evaluation. No upgrade date is asserted here; the dates and the skill gains must be taken from the agency's service change notices before lock.
+\item \emph{Venue-level changes in a forecast displayed on the venue}, where the change is dated, applies to some contract series and not others, and improves public precision about payoff variation that a trader could also have learned privately. The treated and control series must be those the venue's dated notice names.
+\item \emph{Scheduled macroeconomic releases and public nowcasts} (a new or re-specified public nowcast of an inflation or output release). Exogenous to the venue, but with roughly a dozen events per series per year the event count is far below the requirement in Table~\ref{pr:tab:power}. This candidate is admissible only pooled across series and years, and only where a benchmark forecast $f$ that was archived in the pre period is superseded on the shock date; a forecast reconstructed after the fact does not qualify.
+\end{enumerate}
+Not admissible for confirmatory use: clarifications of contract resolution rules (they remove payoff uncertainty that no trader could learn, which leaves the insider's rent unchanged, lowers error without exit and comes with no numerical forecast $f$); re-displays of a forecast that was already public elsewhere; firm decisions to start or stop earnings guidance (chosen by the firm, so not exogenous); and Polymarket's rule that switches a market's tick from $0.01$ to $0.001$ once its price enters the tails below $0.04$ or above $0.96$ (Chapter~\ref{ch:empirical}), because the running variable is the price itself and the outcome is a function of it. The latter may be reported as exploratory.
+
+Chapter~\ref{ch:empirical} records two defects that disqualify the existing prediction-market panels for this test: Kalshi prices that are a last-traded field with unknown timing, and the absence of quotes at matched horizons. Arm~D therefore requires quotes sampled at a fixed horizon $h$ before resolution ($h=24$ hours, primary), collected prospectively or from a time-stamped archive.
+
+\subsection{The marginal stratum}
+\label{pr:sec:lock}
+
+The margin is the theory's own object, a market whose informed rent lies just above the entry cost, and the test is only as sharp as the observable proxy for it. The stratum is defined from pre-shock data only, at the level of the family (contract series in arm~D, stock in arm~T), and frozen:
+\begin{itemize}
+\item Arm D: families in which the price beat the public forecast in the pre period, $\bar V=\overline{(y-f)^2-(y-q)^2}>0$, and which lie in the bottom third of pre-period dollar volume among such families. Informed traders are present and their rent is thin.
+\item Arm T: stocks whose pre-pilot time-weighted quoted spread was below \$0.05 (the new tick binds) and which lie in the bottom third of pre-pilot dollar volume among such stocks.
+\end{itemize}
+All other eligible families form stratum $N$. In arm~T the subset $N_{\mathrm{bind}}$ of $N$ collects the stocks with a pre-pilot spread below \$0.05 in the upper two thirds of dollar volume: the new tick binds there, but entry is not expected to be marginal. The lists of treated families, marginal families, and (in arm~T) $N_{\mathrm{bind}}$ families and pre-pilot price levels $P_{i,\mathrm{pre}}$ are written to a file whose SHA-256 digest is deposited before any post-shock outcome is retrieved. After lock, the argument that a market ``was not really marginal'' is not available as a defence of the theory.
+
+The arm-T stratum is a proxy for the set $\mathcal P$ of Section~\ref{pr:sec:theory} (Assumption~\ref{pr:ass:proxy}). To make the quality of the proxy visible, the analyst reports before lock, from pre-pilot rows only and for each stratum, the distribution across stocks of an empirical counterpart of $V_0$: the ratio of the mean squared normalised announcement return to the mean squared normalised return over the whole interval between two announcements, announcement window included. The share of $M$ with a ratio in $[0.5226,1)$ is reported. This figure is descriptive. It is not a design check and does not enter the decision rule, because the identification of the denominator with the prior variance $\Sigma_0$ of the model is itself an assumption.
+
+\subsection{Threats and how each is handled}
+
+\begin{itemize}
+\item \emph{Differential trends.} Check G0b (placebo) below. A failed placebo voids the test; it does not count for or against the theory.
+\item \emph{The shock did not bite.} Check G0a (first stage).
+\item \emph{Composition.} In arm~D each contract resolves once, so the design is a repeated cross-section of events. Families are fixed, and the leave-one-family-out range of $\hat\tau_M$ is reported, so that a result carried by one family's changing weight is visible.
+\item \emph{Mechanical tick effects on measured error.} Both prices of the arm-T loss are subject to the tick. In dollar units, rounding errors that are uniform on the tick, uncorrelated with each other and with the pricing error add $2\times\text{tick}^2/12=\text{tick}^2/6$ to mean squared error, uncorrelated errors bounded by $\pm\text{tick}/2$ add at most $2\times(\text{tick}/2)^2=\text{tick}^2/2$ (the sensitivity figure), and the squared rounding error of the difference never exceeds $\text{tick}^2$. Converting dollar ticks to normalized log-price loss units via the frozen pre-pilot share price $P_{i,\mathrm{pre}}$ and volatility scale $s_i$ gives $\Delta R_{\mathrm{unif}}=((\text{tick}_{\mathrm{post}}^2-\text{tick}_{\mathrm{pre}}^2)/6)\,\overline{(P_{i,\mathrm{pre}}s_i)^{-2}}_{i\in M}$ and $\Delta R_{\mathrm{sens}}=((\text{tick}_{\mathrm{post}}^2-\text{tick}_{\mathrm{pre}}^2)/2)\,\overline{(P_{i,\mathrm{pre}}s_i)^{-2}}_{i\in M}$. In arm~T the analyst computes both figures from the frozen pre-period data and reports them next to $\hat\tau_M$; an estimate inside $\Delta R_{\mathrm{sens}}$ is not counted as support.
+\item \emph{Look-ahead.} Rows whose quote time is not strictly before resolution are rejected by the pipeline.
+\end{itemize}
+
+\section{Outcome, estimators, and data}
+\label{pr:sec:outcome}
+
+\subsection{Primary outcome}
+
+\emph{Arm T.} $E_i=L_i=\bigl((y_i-q_i)/s_i\bigr)^2$, capped at $25$ (a five-standard-deviation announcement return). The cap is fixed here and not tuned.
+
+\emph{Arm D.} With $s_i=1$, $L_i$ is the squared error whose cohort mean is the Brier score of Chapter~\ref{ch:empirical}. That chapter's identity $(y-q)^2=q(1-q)+(y-q)(1-2q)$ splits it into the error a calibrated price carries and a remainder with mean zero under calibration. The primary outcome is the first term,
+\[
+E_i \;=\; S_i \;=\; q_i(1-q_i).
+\]
+The reason is power, and it was found by simulation, not assumed. $L$ carries the Bernoulli noise of the payoff; $S$ does not. In the simulations of Section~\ref{pr:sec:power} the standard deviation of the estimate based on $S$ is $0.35$ to $0.41$ of that based on $L$, and the test on $L$ does not reach 80\% power at 25{,}600 events for any exit share. The price paid is an assumption: $S$ measures pricing error only if the remainder has no differential change, that is, if the shock does not change calibration differently in treated marginal markets. Two safeguards are therefore part of the rule in Section~\ref{pr:sec:gates}: a calibration check (G0d), and a requirement that the model-free estimate on $L$ point the same way. The estimate on $L$ is always reported next to the primary one.
+
+\subsection{Primary estimator}
+
+$\hat\tau_M$ is the sample analogue of~\eqref{pr:eq:tauM}: ordinary least squares of $E_i$ on eight cell indicators, with the contrast of the four marginal-stratum cell means. No covariates enter the primary specification. Standard errors are Liang--Zeger CR1, clustered by event in arm~D and by stock in arm~T, with $G/(G-1)$ scaling as in Chapter~\ref{ch:empirical}. The reference distribution is Student's $t$ with degrees of freedom equal to the number of clusters contributing to the contrast minus four.
+
+\subsection{Other estimators}
+
+All use the same saturated regression and clustering. First stage: the treated-post-share-weighted average over strata of the difference-in-differences in the sharpness of the public forecast, $f(1-f)$ (arm~D, predicted negative), or in quoted half-spread (arm~T, predicted positive). In arm~D the same contrast in the model-free public-forecast loss $(y-f)^2$ is reported beside it; it is too noisy to serve as the check (in the first simulation of this plan it passed in 10 to 23\% of runs at 800 to 1{,}600 events with a real shock), and the check on $f(1-f)$ presumes the public forecast is calibrated, which is to be shown from the forecaster's own verification record before lock. Exit: the marginal-stratum contrast in log participation. Descriptives per cell follow Chapter~\ref{ch:empirical}: mean loss, $\overline{q(1-q)}$, public-forecast loss, the cost-adjusted margin $D_M=\overline{L-2c}$ with $c=\max(0.0005,\text{half-spread})$, CR1 standard error, and design effect. Robustness, reported whatever the outcome: one observation per cluster and cell; the leave-one-family-out range and number of sign changes; and the whole pipeline re-run on files sampled at horizons of 6 and 168 hours.
+
+\subsection{Data schema}
+
+One row per contract (arm~D) or per stock-announcement (arm~T) at the pre-registered horizon. CSV or Parquet. The pipeline refuses a file that violates any rule and lists every violation; it drops no row silently.
+
+\begin{center}
+\small
+\begin{tabular}{llp{9.2cm}}
+\toprule
+Column & Type & Definition and rule \\
+\midrule
+\texttt{contract\_id} & string & Unique row key. \\
+\texttt{cluster\_id} & string & Inference cluster: event (D), stock (T). In arm~D an event lies in one design cell. \\
+\texttt{family\_id} & string & Unit on which \texttt{treated} and \texttt{marginal} are frozen. \\
+\texttt{treated} & 0/1 & Exposed to the shock. Constant within family. \\
+\texttt{post} & 0/1 & Resolves after the shock date. \\
+\texttt{marginal} & 0/1 & Member of the frozen marginal stratum. Constant within family. \\
+\texttt{n\_bind} & 0/1 & Arm T, required. Member of the frozen binding non-marginal stratum $N_{\mathrm{bind}}$. Constant within family. \\
+\texttt{pre\_price} & float & Arm T, required. Frozen pre-pilot share price $P_{i,\mathrm{pre}}>0$ (dollars). \\
+\texttt{rel\_period} & integer & Event-time bin; negative before the shock. \texttt{post} must equal \texttt{rel\_period}$\,\ge 0$. \\
+\texttt{y} & float & Resolved value: payoff in $\{0,1\}$ (D); adjusted log price after the announcement (T). \\
+\texttt{q} & float & Price at horizon $h$: mid quote in $[0,1]$ (D); adjusted log price (T). \\
+\texttt{participation} & float & Log count of distinct accounts trading in the window $[T-h-7\text{d},\,T-h]$ (D); log count of institutional-size trades in the same window, or the nearest available proxy fixed at lock (T). \\
+\texttt{f} & float & Arm D, required. Public forecast probability in $[0,1]$, time-stamped no later than the quote. \\
+\texttt{half\_spread} & float & Arm T, required; arm D, optional. Quoted half-spread at the quote time, $\ge 0$. \\
+\texttt{scale} & float & Arm T, required. Pre-period volatility $s_i>0$. \\
+\texttt{horizon\_hours} & float & Optional. Must be constant within a run. \\
+\texttt{snapshot\_ts}, \texttt{resolve\_ts} & ISO time & Optional. Quote time must be strictly before resolution. \\
+\texttt{volume\_usd} & float & Optional, descriptive. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Decision rule and design checks}
+\label{pr:sec:gates}
+
+Let $\bar E_0$ be the mean of the primary outcome in the marginal, control, pre-period cell. The smallest effect of interest is $\delta=0.10\,\bar E_0$: a rise in error below one tenth of its baseline level is treated as no reversal. Let $U$ be the upper end of the two-sided 95\% confidence interval for $\tauM$ and $p_+$ the one-sided $p$-value for $\tauM>0$.
+
+\paragraph{Design checks.} All must pass, or the verdict is \textsc{Uninformative}: the study neither supports nor refutes the theory.
+\begin{description}
+\item[G0a] The first-stage estimate has the predicted sign with one-sided $p<0.025$.
+\item[G0b] The placebo estimate of $\tauM$ on pre-period rows, with a fictitious shock at the midpoint of the pre period, has two-sided $p\ge 0.05$.
+\item[G0c] Each of the four marginal-stratum cells contains at least 30 clusters.
+\item[G0d] Arm D only. The marginal-stratum difference-in-differences of the remainder $L-S$ has two-sided $p\ge 0.05$.
+\end{description}
+G0b and G0d are tests that must \emph{not} reject, so each fails by chance in about 5\% of valid designs, and neither can establish that its assumption holds. Section~\ref{pr:sec:power} measures how little G0b detects.
+
+\paragraph{Verdicts, given that the design checks pass.}
+\begin{description}
+\item[\normalfont\textsc{Confirmed}] The confirmatory $p$-value ($p_{+,D}$ in arm~D, $p_{+,T}=\max\{p_+(\hat\tau_M),\,p_+(\hat\tau_M-\hat\tau_{N,\mathrm{bind}})\}$ in arm~T) is below $0.025$ (Holm-adjusted across $(p_{+,D},p_{+,T})$ when both arms are run), in arm~D the model-free estimate on $L$ is positive, and in arm~T $\hat\tau_M>\Delta R_{\mathrm{sens}}$.
+\item[\normalfont\textsc{Refuted}] In arm~D, $U<\delta$ and the model-free estimate on $L$ is below one tenth of the baseline mean of $L$; in arm~T, $\min\{U,\,U_{\mathrm{diff}}\}<\delta$, where $U_{\mathrm{diff}}$ is the upper end of the two-sided 95\% confidence interval for $\tauM-\tau_{N,\mathrm{bind}}$. The data exclude a rise in error (or, in arm~T, an excess rise over $N_{\mathrm{bind}}$) of even one tenth of baseline in the markets the theory named. The pipeline labels the refutation by the link that failed:
+  \begin{description}
+  \item[R-A] participation fell (one-sided $p<0.025$) and error did not rise: exit occurred and the reversal did not follow;
+  \item[R-B] the lower confidence bound on the participation effect is above $-0.10$ log points: no exit occurred in the stratum where the theory places the margin;
+  \item[R-C] error did not rise and the participation estimate is too imprecise to say which link failed.
+  \end{description}
+\item[\normalfont\textsc{Inconclusive}] neither of the above, including the case in which the primary and the model-free estimates disagree.
+\end{description}
+The rule is applied in that order. An interval that excludes zero from below and also lies under $\delta$ (a rise in error that is statistically clear and smaller than one tenth of baseline) is \textsc{Confirmed}, and the report states that the effect is below $\delta$.
+
+\paragraph{What refutes the theory, stated without the notation.} If the shock demonstrably happened, the pre-period shows no differential trend, and the 95\% interval for the change in pricing error in the pre-named marginal markets lies entirely below one tenth of the baseline error, then the sign prediction is false in that setting. Under arm~D this includes the most likely outcome under the standard benchmark: error falls in the marginal stratum as it does elsewhere. A \textsc{Refuted} verdict in an arm with a randomised shock (arm~T) is not rescued by a \textsc{Confirmed} verdict in an observational arm. What each verdict bears on follows Section~\ref{pr:sec:theory}: a verdict in arm~D bears on Theorem~DR1 jointly with the entry institution and the stratum proxy, and a verdict in arm~T bears on Corollary~\ref{cs:cor:tick} jointly with the bridge and proxy assumptions (Assumptions~\ref{pr:ass:bridge} and~\ref{pr:ass:proxy}), neither of which is a theorem.
+
+\paragraph{What does not count as support.} A positive $\hat\tau_M$ with $p_+\ge 0.025$; a positive effect in stratum $N$ or in a stratum defined after lock; a positive effect on spreads or on $D_M$ without one on the primary outcome; any result from a run in which a design check failed; in arm~T, an estimate within the mechanical sensitivity figure, or one not exceeding $\hat\tau_{N,\mathrm{bind}}$.
+
+\section{Power and minimum detectable effect}
+\label{pr:sec:power}
+
+A Monte Carlo simulation of both arms applies the estimator and decision rule above unchanged (seed 20261223). The arm-D cells were recomputed for this version of the plan with 2{,}000 replications per power cell and 4{,}000 per null cell, at six sample sizes from 800 to 25{,}600 events. The arm-T cells were recomputed with the comparison leg (4{,}000 replications per power cell and 20{,}000 per null cell) and are reported in Section~\ref{pr:sec:open-v12}. All figures below come from the simulation and describe the design, not any market.
+
+\paragraph{Arm D generator.} An event has a latent outcome $x=u_{\text{pub}}+u_{\text{priv}}+u_{\text{res}}$ with variance shares $0.50$, $0.25$, $0.25$, and a ladder of contracts paying $1\{x>k_j\}$ (mean 8 contracts per event). The public forecast is $f=\Pr(y=1\mid u_{\text{pub}})$. With a sole informed trader present the price is $\Pr(y=1\mid u_{\text{pub}},m)$, where $m$ is a signal that leaves a share $f_1=\tfrac13$ of the variance of $u_{\text{priv}}$ unrevealed; without informed traders it is $f$. Both are calibrated, in line with the small reliability error that Chapter~\ref{ch:empirical} reports for Polymarket. The shock moves $0.05$ of variance from each of $u_{\text{priv}}$ and $u_{\text{res}}$ into $u_{\text{pub}}$. Under the theory, informed traders leave a share $\pi$ of marginal treated post-shock events; $\pi=0$ is the standard benchmark. Half the events are treated, half are post-shock, one third are marginal. Prices carry noise of $0.01$ and are rounded to a $0.01$ tick. The generated baseline Brier score, $0.080$, is of the order of the Polymarket Brier scores in Chapter~\ref{ch:empirical} ($0.05$ to $0.12$), which is the only use made of those numbers. The baseline mean of the primary outcome $S$ is $0.0825$, so the smallest effect of interest of Section~\ref{pr:sec:gates} is $\delta\approx0.0083$.
+
+\paragraph{How the bound of Theorem~DR6 enters.} In the first version of this plan the simulated price revealed all of $u_{\text{priv}}$ when informed traders were present and none of it otherwise. No single entry threshold produces that jump: a sole insider leaves at least one third of the learnable variance unrevealed, and Theorem~DR6 caps the rise in error at exit at two thirds of it. The generator now enforces the cap at its most favourable value, $1-f_1=\tfrac23$. With the generator of the first version the reversal existed above an exit share of $0.28$ and reached $\tau_M=+0.0220$ at full exit. Under the cap the break-even exit share is $0.52$ and the effect at full exit is $\tau_M=+0.0092$ (closed form, before quote noise and rounding), so the earlier arm-D figures were optimistic by a factor of more than two in the effect. Four qualifications apply to the new figures.
+\begin{enumerate}
+\item The share $f_1=\tfrac13$ is the infimum of the sole insider's lifetime-weighted residual variance and is approached only in the fast-trading limit. The figures are therefore an upper bound on power for this shock. At $f_1=\tfrac12$ the break-even exit share is $0.76$ (Table~\ref{pr:tab:sens}).
+\item Theorem~DR6 bounds a lifetime-weighted loss. Applying its bound to a price sampled at a fixed horizon is an assumption of the generator.
+\item The shock is that of the first version (public variance gains $0.05$ from the private and $0.05$ from the residual component). A shock that moves only learnable variance gives different numbers (Table~\ref{pr:tab:sens}); which shock describes a candidate setting has to be settled before lock.
+\item The generator is not calibrated to any real setting.
+\end{enumerate}
+
+\paragraph{Arm T generator.} Announcement returns are Student-$t_5$ with stock-specific volatility, a persistent stock-level variance multiplier (log standard deviation $0.4$), and a $10\%$ error in the volatility scale. Eight pre and seven post announcements per stock, half the stocks treated, one third marginal. Under the theory, announcement variance in marginal treated stocks rises by a proportion $\kappa$. The recomputation of Section~\ref{pr:sec:open-v12} covers both legs of H1, with every simulated stock binding.
+
+\begin{table}[!htbp]
+\centering
+\caption{Simulated minimum detectable effect of the primary test, one-sided $\alpha=0.025$. In arm~D a sole insider leaves one third of the private variance unrevealed, the most favourable value Theorem~DR6 admits. $\tau(0)$ is the effect under the no-exit benchmark; the break-even is the exit share at which $\tau_M$ changes sign. MDE columns give the smallest effect index ($\pi$) reaching the stated power and the corresponding $\tau_M$; ``ach.'' is the power in fresh replications at that value. Power refers to the primary test, not to the \textsc{Confirmed} verdict. Arm~T is in Table~\ref{pr:tab:power-armT}. Simulated design figures, not empirical results.}
+\label{pr:tab:power}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+ & & & & \multicolumn{3}{c}{80\% power} & \multicolumn{3}{c}{90\% power} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Arm, outcome & Clusters & $\tau(0)$ & Break-even & MDE & $\tau_M$ & ach. & MDE & $\tau_M$ & ach. \\
+\midrule
+D, $S$ (primary) & 800 events & $-0.0100$ & 0.527 & \multicolumn{3}{c}{not reached} & \multicolumn{3}{c}{not reached} \\
+D, $S$ (primary) & 1{,}600 events & $-0.0096$ & 0.520 & \multicolumn{3}{c}{not reached} & \multicolumn{3}{c}{not reached} \\
+D, $S$ (primary) & 3{,}200 events & $-0.0096$ & 0.521 & \multicolumn{3}{c}{not reached} & \multicolumn{3}{c}{not reached} \\
+D, $S$ (primary) & 6{,}400 events & $-0.0097$ & 0.523 & \multicolumn{3}{c}{not reached} & \multicolumn{3}{c}{not reached} \\
+D, $S$ (primary) & 12{,}800 events & $-0.0096$ & 0.521 & 0.878 & $+0.0066$ & 0.798 & 0.945 & $+0.0078$ & 0.913 \\
+D, $S$ (primary) & 25{,}600 events & $-0.0096$ & 0.522 & 0.777 & $+0.0047$ & 0.791 & 0.818 & $+0.0055$ & 0.906 \\
+D, $L$ (model-free) & 800 to 25{,}600 ev. & $-0.0103$ to $-0.0098$ & 0.51 to 0.53 & \multicolumn{3}{c}{not reached} & \multicolumn{3}{c}{not reached} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Simulated error rates. ``Primary rejects'' is the rejection rate of the one-sided test of $\tau_M>0$; the last two columns are verdict frequencies under the full decision rule. Entries separated by slashes are for 800, 1{,}600, 3{,}200 (first line) and 6{,}400, 12{,}800, 25{,}600 (second line) events in arm~D (4{,}000 replications); arm~T is in Table~\ref{pr:tab:fpr-armT}. D-$L$ is arm~D run with the model-free outcome as primary. At the boundary null the exit share equals the break-even, so the shock bites and $\tau_M=0$.}
+\label{pr:tab:fpr}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}l>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.5cm}}
+\toprule
+Scenario & Arm & Primary rejects & \textsc{Confirmed} & \textsc{Refuted} \\
+\midrule
+Sharp null (nothing changes) & D-$S$ & .029/.019/.026/ .029/.022/.030 & .000/.000/.000/ .000/.000/.000 & .010/.014/.015/ .022/.017/.021 \\
+Sharp null & D-$L$ & .028/.028/.026/ .022/.024/.025 & .000/.000/.000/ .000/.001/.001 & .002/.004/.004/ .005/.011/.015 \\
+Boundary null & D-$S$ & .029/.025/.026/ .025/.025/.023 & .005/.009/.018/ .019/.019/.018 & .096/.178/.328/ .565/.807/.870 \\
+Boundary null & D-$L$ & .026/.028/.025/ .025/.025/.025 & .011/.022/.022/ .024/.024/.024 & .035/.065/.091/ .140/.245/.449 \\
+Sharp null, common post-period noise & D-$S$ & .017/.018/.015/ .010/.006/.003 & .000/.000/.000/ .000/.000/.000 & .011/.013/.016/ .022/.024/.023 \\
+No-exit benchmark, shock bites & D-$S$ & .002/.000/.000/ .000/.000/.000 & .001/.000/.000/ .000/.000/.000 & .315/.600/.835/ .901/.901/.907 \\
+Exit, private information worthless & D-$S$ & .000/.001/.000/ .000/.000/.000 & .000/.000/.000/ .000/.000/.000 & .373/.691/.863/ .906/.895/.901 \\
+Trend violation (design failure) & D-$S$ & .059/.089/.128/ .193/.352/.584 & .015/.049/.084/ .118/.156/.114 & .053/.081/.116/ .180/.230/.085 \\
+Trend violation (design failure) & D-$L$ & .053/.051/.070/ .103/.166/.280 & .024/.041/.065/ .097/.151/.254 & .026/.028/.035/ .039/.046/.070 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Arm~D, primary outcome $S$, generator under the bound of Theorem~DR6: frequency with which the primary test rejects and with which the full decision rule returns \textsc{Confirmed} and \textsc{Refuted}, by exit share $\pi$ and number of events (2{,}000 replications per cell). $\tau_M$ is the closed-form effect. The smallest effect of interest is $\delta\approx0.0083$.}
+\label{pr:tab:verdict}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+$\pi$ ($\tau_M$) & Rate of & 800 & 1{,}600 & 3{,}200 & 6{,}400 & 12{,}800 & 25{,}600 \\
+\midrule
+0.6 ($+0.0015$) & test rejects & 0.036 & 0.043 & 0.048 & 0.072 & 0.094 & 0.134 \\
+ & \textsc{Confirmed} & 0.004 & 0.021 & 0.034 & 0.053 & 0.074 & 0.105 \\
+ & \textsc{Refuted} & 0.073 & 0.134 & 0.253 & 0.418 & 0.676 & 0.760 \\
+0.8 ($+0.0053$) & test rejects & 0.096 & 0.122 & 0.196 & 0.341 & 0.591 & 0.868 \\
+ & \textsc{Confirmed} & 0.018 & 0.068 & 0.153 & 0.276 & 0.487 & 0.729 \\
+ & \textsc{Refuted} & 0.035 & 0.048 & 0.075 & 0.121 & 0.198 & 0.110 \\
+0.9 ($+0.0073$) & test rejects & 0.117 & 0.185 & 0.329 & 0.552 & 0.839 & 0.987 \\
+ & \textsc{Confirmed} & 0.034 & 0.093 & 0.259 & 0.456 & 0.702 & 0.860 \\
+ & \textsc{Refuted} & 0.022 & 0.031 & 0.036 & 0.043 & 0.067 & 0.012 \\
+1.0 ($+0.0092$) & test rejects & 0.158 & 0.267 & 0.484 & 0.763 & 0.965 & 0.999 \\
+ & \textsc{Confirmed} & 0.043 & 0.160 & 0.385 & 0.620 & 0.836 & 0.897 \\
+ & \textsc{Refuted} & 0.011 & 0.011 & 0.017 & 0.013 & 0.009 & 0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Sensitivity of arm~D to the generator (primary test on $S$). ``MDE80'' is the exit share reaching 80\% power at the stated number of events (n.r.: not reached). The last two columns are analytic extrapolations from the simulated standard deviation at 6{,}400 events, rounded to hundreds, not simulated cells. The last row is the generator of the first version, which violates the bound of Theorem~DR6 and is shown for comparison only.}
+\label{pr:tab:sens}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}rrrrrrrr}
+\toprule
+ & Break- & $\tau_M$ at & \multicolumn{4}{c}{MDE80 at events} & \multicolumn{2}{c}{Events for 80\%} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+Scenario & even & $\pi=1$ & 3{,}200 & 6{,}400 & 12{,}800 & 25{,}600 & $\pi=1$ & $\pi=0.8$ \\
+\midrule
+$f_1=\tfrac13$, shock of the first version (headline) & 0.52 & $+0.0092$ & n.r. & n.r. & 0.878 & 0.777 & 7{,}400 & 22{,}500 \\
+$f_1=\tfrac12$, same shock & 0.76 & $+0.0034$ & n.r. & n.r. & n.r. & n.r. & 51{,}900 & $>10^6$ \\
+$f_1=\tfrac13$, learnable-only shock, same public gain $0.10$ & 0.35 & $+0.0092$ & n.r. & n.r. & 0.834 & 0.696 & 7{,}400 & 14{,}000 \\
+$f_1=\tfrac13$, learnable-only shock, private share $0.05$ only & 0.13 & $+0.0157$ & 0.902 & 0.674 & 0.514 & 0.402 & 2{,}200 & 4{,}100 \\
+Step from two insiders to one (unrevealed share $0\to\tfrac13$), shock of the first version & 0.76 & $+0.0027$ & n.r. & n.r. & n.r. & n.r. & 83{,}600 & $>10^6$ \\
+Full to zero revelation (inadmissible) & 0.28 & $+0.0220$ & 0.738 & 0.596 & not run & not run & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading the tables.} The Monte Carlo standard error is $0.009$ for a rate near $0.80$ with 2{,}000 replications and $0.0025$ for a rate near $0.025$ with 4{,}000. In the headline arm-D scenario the analytic value $(z_{0.975}+z_{\text{power}})\,\mathrm{sd}(\hat\tau_M)$ agrees with every simulated MDE in Table~\ref{pr:tab:power} to within $0.0002$, the simulated mean of $\hat\tau_M$ differs from a closed-form value (no quote noise, no tick) by at most $0.0006$, and fresh replications at the fifteen interpolated MDE values of Tables~\ref{pr:tab:power} and~\ref{pr:tab:sens} give power of $0.79$ to $0.81$ for the 80\% target and $0.89$ to $0.94$ for the 90\% target. With the unrevealed share set to zero the new generator reproduces the 26 arm-D cells of the first version at 1{,}600 events exactly.
+
+\emph{Size.} Under the sharp null the primary test on $S$ rejects at $0.019$ to $0.030$ against a nominal $0.025$, and the rule never returned \textsc{Confirmed}, because the first-stage check fails when nothing changed. At the boundary of H0, where the shock bites and $\tau_M=0$, the test rejects at $0.023$ to $0.029$ and the rule returns \textsc{Confirmed} in $0.5\%$ to $2.0\%$ of runs. The size statement does not cover a violation of parallel trends (see below).
+
+\emph{Arm D is underpowered at the size previously planned.} The reversal needs an exit share above $0.52$ to exist at all: below it the public gain outweighs the private loss and $\tau_M<0$. At full exit $\tau_M=+0.0092$, barely above the smallest effect of interest $\delta\approx0.0083$. The previous version of this plan called arm~D worth running with at least 3{,}200 events. Under the bound of Theorem~DR6 that is not so: at 3{,}200 events and full exit the primary test rejects in 48\% of runs and the verdict is \textsc{Confirmed} in 39\%; at 6{,}400 events the figures are 76\% and 62\%. The primary test first reaches 80\% power in the simulated sizes at 12{,}800 events, and then only for an exit share of $0.88$ or more ($0.78$ at 25{,}600); the analytic extrapolation for full exit is about 7{,}400 events. The \textsc{Confirmed} verdict, which also requires the design checks, reaches 80\% only at an exit share of $0.97$ at 12{,}800 events and $0.84$ at 25{,}600. These two shares are interpolated on the simulation grid, whose step in the exit share is $0.05$ and which is finer than the rows of Table~\ref{pr:tab:verdict}: at 25{,}600 events the verdict frequency is $0.729$ at $0.80$ and $0.823$ at $0.85$. Chapter~\ref{ch:empirical}'s Kalshi sample has 1{,}521 events and its Polymarket sample 400, so an arm-D study of the size of the existing panels cannot detect the reversal: at 1{,}600 events and full exit the test rejects in 27\% of runs. The model-free outcome $L$ does not reach 80\% power at any simulated size (at most 57\%, at 25{,}600 events and full exit). Arm~D should not be run with fewer than 12{,}800 events spread over the eight cells, and at that size it detects only near-total exit. It refutes the no-exit benchmark well: under that benchmark the verdict is \textsc{Refuted} in 84\% of runs at 3{,}200 events and 90\% at 6{,}400.
+
+\emph{Arm T.} If all of about 2{,}400 pilot stocks have a binding spread, the test detects an excess rise in announcement variance of 31\% with 80\% power at $\alpha=0.025$ and 34\% at the first Holm step $0.0125$. With half of them binding the figures are 44\% and 49\%. These are simulated figures for the primary test; their limits, including a failure of size control under a proportional tick effect, are stated in Section~\ref{pr:sec:open-v12}.
+
+\emph{Ceiling.} The two must-not-reject checks cap the frequency of any verdict other than \textsc{Uninformative} at about $0.90$ in arm~D and $0.95$ in arm~T.
+
+\emph{The placebo check is weak, and arm D inherits that.} In the trend-violation scenario (price noise in treated marginal events that grows by $0.03$ per period, a magnitude chosen for illustration), the placebo still passes in 91\%, 90\%, 83\%, 74\%, 52\% and 24\% of runs at 800, 1{,}600, 3{,}200, 6{,}400, 12{,}800 and 25{,}600 events. With no true effect the decision rule returns \textsc{Confirmed} in up to 16\% of runs on $S$ (at 12{,}800 events) and up to 25\% on $L$ (at 25{,}600 events). Up to 12{,}800 events more data make this worse, not better. The consequence is written into the rule: a \textsc{Confirmed} verdict in arm~D is reported as \emph{supported conditional on parallel trends}, and counts as confirmation of Theorem~DR1 only when it is repeated in an arm-D setting with randomised or staggered exposure. A \textsc{Confirmed} verdict in arm~T cannot supply that confirmation, because arm~T concerns a different statement (Corollary~\ref{cs:cor:tick}, through the bridge and proxy assumptions of Section~\ref{pr:sec:theory}) and not Theorem~DR1. False refutations in the same scenario reach 23\% on $S$, and a downward differential trend would raise them, so a \textsc{Refuted} verdict in arm~D is also conditional on parallel trends.
+
+\emph{False refutation of a true theory.} Because $\delta$ is $90\%$ of the largest rise the bound admits in this generator, a real but partial reversal is often labelled \textsc{Refuted}, which under the rule of Section~\ref{pr:sec:gates} means that a rise of at least $\delta$ is excluded. At an exit share of $0.6$ ($\tau_M=+0.0015$) this happens in 25\%, 42\% and 76\% of runs at 3{,}200, 6{,}400 and 25{,}600 events; at $0.8$ ($+0.0053$) in up to 20\%; at full exit in at most 1.7\%. In arm~D a \textsc{Refuted} verdict therefore rejects a rise of at least $\delta$ and not every rise above zero. Whether to keep $\delta=0.10\,\bar E_0$ with this reading or to lower it is a change of the registered rule and has to be decided, and recorded, before lock. In arm~T, under the rule $U<\delta$ that was simulated, the false-refutation rate is at most $0.3\%$ for $\kappa\ge0.2$.
+
+\emph{What the simulation does not show.} The variance shares, the size and composition of the shock, the unrevealed share $f_1$, the contract ladder, and the tail and clustering parameters are assumptions. A real setting with a smaller public improvement, less private information, a larger unrevealed share, or stronger within-event dependence has a larger MDE. The sensitivity scenarios of Table~\ref{pr:tab:sens} were run for the outcome $S$ only.
+
+\paragraph{Before lock.} Four items are open and each changes a number or a rule of this plan: (i) the arm-T slots of Section~\ref{pr:sec:open-v12}; (ii) the choice of the arm-D shock design among the scenarios of Table~\ref{pr:tab:sens}, from the candidate setting's own pre-period data; (iii) the decision on $\delta$; (iv) a re-run of the whole power analysis with parameters estimated from the pre-period rows, with the result recorded. Until these are done the protocol is a draft.
+
+\providecommand{\preregslot}{}\renewcommand{\preregslot}[1]{\emph{[open: #1]}}
+\section{Open design decisions (version 1.2, not locked)}
+\label{pr:sec:open-v12}
+
+None of the choices below has been made, and the lock is pending. For each decision a draft default is stated. A draft default is the option this version of the plan would register if nothing else were learned; it is not registered, and it binds only when it is entered in the slot of the decision with a date. An open slot is printed as \emph{[open: \ldots]}.
+
+\paragraph{Decision 1: the smallest effect of interest in arm~D.}
+The registered rule of version~1.1 is $\delta=c_\delta\,\bar E_0$ with $c_\delta=0.10$. The same $c_\delta$ sets the threshold of the model-free condition in the \textsc{Refuted} verdict, and both move together below. In the simulation $\bar E_0\approx0.0825$.
+\begin{center}
+\small
+\begin{tabular}{llr>{\raggedright\arraybackslash}p{7.0cm}}
+\toprule
+Option & $c_\delta$ & $\delta$ (simulated) & Reading of \textsc{Refuted} \\
+\midrule
+A (version 1.1) & $0.10$ & $0.0083$ & a rise of at least a tenth of baseline is excluded \\
+B & $0.05$ & $0.0041$ & a rise of at least a twentieth of baseline is excluded \\
+C & $0.025$ & $0.0021$ & a rise of at least a fortieth of baseline is excluded \\
+D & $0$ & $0$ & every rise is excluded at the 95\% interval \\
+\bottomrule
+\end{tabular}
+\end{center}
+Draft default, not registered: option~B ($c_\delta=0.05$) if the candidate setting is shown to match design S1 or S2 of Decision~2, and option~A if it matches S3. Table~\ref{pr:tab:delta} gives the reason. Under S1 at 12{,}800 events, option~B lowers the frequency of a \textsc{Refuted} verdict at an exit share of $0.6$ from $0.676$ to $0.148$, while the frequency against the no-exit benchmark stays at $0.898$. Under S3 at the same size it would lower the frequency against the benchmark from $0.876$ to $0.655$. The simulation moves the threshold of the model-free condition together with $\delta$; registering the two separately requires another run. The choice changes a registered rule.
+
+\noindent Decision: \preregslot{A, B, C or D, with date and reason}
+
+\paragraph{Decision 2: the arm-D shock and sample.}
+The three designs are S1, the shock of Table~\ref{pr:tab:sens}, first row ($0.05$ of variance from the learnable and $0.05$ from the residual component); S2, learnable variance only with the same public gain of $0.10$; S3, learnable variance only with a gain of $0.05$. All three have $f_1=\tfrac13$. A shock in a real setting is not chosen by the analyst: the choice registered here is which design the candidate setting is shown to match, from the forecaster's verification record and pre-period rows.
+\begin{table}[!htbp]
+\centering
+\caption{Arm~D verdict frequencies under alternative $c_\delta$ (2{,}000 replications per cell, same seeds and draws as the version~1.1 power cells). ``No exit'' is the benchmark with $\pi=0$ and a shock that bites, where \textsc{Refuted} is the intended verdict. At $\pi=0.6$ and $0.8$ a \textsc{Refuted} verdict is returned although exit occurs; whether $\tau_M$ is positive there depends on the design. \textsc{Confirmed} does not depend on $c_\delta$. Simulated design figures, not empirical results.}
+\label{pr:tab:delta}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrlrrrrr}
+\toprule
+ & & & & \multicolumn{4}{c}{\textsc{Refuted} at $c_\delta$} \\
+\cmidrule(lr){5-8}
+Design & Events & Truth & \textsc{Confirmed} & $0.10$ & $0.05$ & $0.025$ & $0$ \\
+\midrule
+S1 & 3{,}200 & no exit & 0.000 & 0.852 & 0.715 & 0.593 & 0.452 \\
+S1 & 3{,}200 & $\pi=0.6$ & 0.034 & 0.253 & 0.062 & 0.030 & 0.007 \\
+S1 & 3{,}200 & $\pi=0.8$ & 0.153 & 0.075 & 0.012 & 0.003 & 0.000 \\
+S1 & 12{,}800 & no exit & 0.000 & 0.899 & 0.898 & 0.893 & 0.863 \\
+S1 & 12{,}800 & $\pi=0.6$ & 0.074 & 0.676 & 0.148 & 0.036 & 0.004 \\
+S1 & 12{,}800 & $\pi=0.8$ & 0.487 & 0.198 & 0.006 & 0.000 & 0.000 \\
+S2 & 3{,}200 & no exit & 0.002 & 0.645 & 0.376 & 0.245 & 0.133 \\
+S2 & 3{,}200 & $\pi=0.6$ & 0.081 & 0.135 & 0.029 & 0.013 & 0.006 \\
+S2 & 3{,}200 & $\pi=0.8$ & 0.203 & 0.037 & 0.006 & 0.004 & 0.002 \\
+S2 & 12{,}800 & no exit & 0.000 & 0.903 & 0.829 & 0.686 & 0.420 \\
+S2 & 12{,}800 & $\pi=0.6$ & 0.240 & 0.420 & 0.035 & 0.004 & 0.001 \\
+S2 & 12{,}800 & $\pi=0.8$ & 0.630 & 0.106 & 0.001 & 0.000 & 0.000 \\
+S3 & 3{,}200 & no exit & 0.002 & 0.362 & 0.177 & 0.112 & 0.056 \\
+S3 & 3{,}200 & $\pi=0.6$ & 0.138 & 0.020 & 0.004 & 0.003 & 0.002 \\
+S3 & 3{,}200 & $\pi=0.8$ & 0.280 & 0.004 & 0.001 & 0.001 & 0.000 \\
+S3 & 12{,}800 & no exit & 0.001 & 0.876 & 0.655 & 0.374 & 0.131 \\
+S3 & 12{,}800 & $\pi=0.6$ & 0.790 & 0.022 & 0.000 & 0.000 & 0.000 \\
+S3 & 12{,}800 & $\pi=0.8$ & 0.878 & 0.001 & 0.000 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Draft default, not registered: 12{,}800 events whichever design applies, and a setting in which the shock moves only privately learnable variance (S2 or S3), because the theorems under test concern variance that a trader could learn. At 3{,}200 events and full exit the verdict is \textsc{Confirmed} in $0.385$, $0.365$ and $0.428$ of runs under S1, S2 and S3; at 12{,}800 events the frequencies are $0.836$, $0.821$ and $0.892$. Under S3 at 3{,}200 events the primary test rejects in $0.90$ of runs at full exit, but the first-stage check passes in only $0.61$, so that $0.45$ of runs end \textsc{Uninformative}.
+
+\noindent Decision: \preregslot{S1, S2 or S3; number of events (3{,}200 or 12{,}800 or other)}
+
+\paragraph{Arm T: minimum detectable effect with the comparison leg.}
+The clusters are stocks with a binding pre-pilot spread, one third in $M$ and two thirds in $N_{\mathrm{bind}}$. The comparison leg multiplies the standard error by about $1.22$ (variance by about $1.5$).
+\begin{table}[!htbp]
+\centering
+\caption{Arm~T minimum detectable excess rise $\kappa$ in announcement variance under the intersection-union test, with no intensive-margin effect. ``ach.'' is power in fresh replications. Power refers to the primary test, not to the \textsc{Confirmed} verdict. Simulated design figures, not empirical results.}
+\label{pr:tab:power-armT}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+ & & & & \multicolumn{3}{c}{80\% power} & \multicolumn{3}{c}{90\% power} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Test & Binding stocks & $\tau(0)$ & Break-even & MDE & $\tau_M$ & ach. & MDE & $\tau_M$ & ach. \\
+\midrule
+T, IUT, $\alpha=0.025$ & 1{,}200 & $-0.0023$ & n/a & 0.444 & $+0.409$ & 0.796 & 0.517 & $+0.473$ & 0.903 \\
+T, IUT, $\alpha=0.025$ & 1{,}800 & $+0.0000$ & n/a & 0.351 & $+0.328$ & 0.782 & 0.418 & $+0.385$ & 0.902 \\
+T, IUT, $\alpha=0.025$ & 2{,}400 & $-0.0016$ & n/a & 0.309 & $+0.286$ & 0.807 & 0.356 & $+0.330$ & 0.900 \\
+T, IUT, $\alpha=0.0125$ & 1{,}200 & $-0.0023$ & n/a & 0.491 & $+0.450$ & 0.804 & 0.571 & $+0.521$ & 0.908 \\
+T, IUT, $\alpha=0.0125$ & 1{,}800 & $+0.0000$ & n/a & 0.394 & $+0.364$ & 0.807 & 0.455 & $+0.418$ & 0.899 \\
+T, IUT, $\alpha=0.0125$ & 2{,}400 & $-0.0016$ & n/a & 0.340 & $+0.316$ & 0.812 & 0.395 & $+0.363$ & 0.916 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Arm~T simulated error rates for 1{,}200/1{,}800/2{,}400 binding-spread stocks (20{,}000 replications each). $c$ is a proportional rise in announcement variance common to $M$ and $N_{\mathrm{bind}}$. ``$\tau_M$ only'' is the superseded test. \textsc{Confirmed} and \textsc{Refuted} are verdict frequencies under the amended rule at $\alpha=0.025$.}
+\label{pr:tab:fpr-armT}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{4.2cm}ccccc}
+\toprule
+ & $\tau_M$ only & \multicolumn{2}{c}{IUT rejects} & \multicolumn{2}{c}{Verdict (IUT)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Scenario & $\alpha=.025$ & $\alpha=.025$ & $\alpha=.0125$ & \textsc{Conf.} & \textsc{Ref.} \\
+\midrule
+Sharp null & .025/.024/.025 & .011/.011/.011 & .005/.005/.005 & .001/.000/.000 & .003/.005/.006 \\
+Shock bites, no effect ($c=0$) & .025/.025/.025 & .011/.012/.011 & .005/.005/.006 & .010/.011/.011 & .132/.181/.227 \\
+Boundary: $\tau_M=\tau_{N,\mathrm{bind}}>0$, $c=0.05$ & .059/.076/.087 & .017/.019/.020 & .009/.008/.009 & .016/.018/.019 & .062/.071/.086 \\
+Boundary: $\tau_M=\tau_{N,\mathrm{bind}}>0$, $c=0.10$ & .131/.173/.219 & .023/.023/.022 & .011/.011/.012 & .022/.022/.022 & .025/.025/.025 \\
+Boundary: $\tau_M=\tau_{N,\mathrm{bind}}>0$, $c=0.20$ & .368/.506/.624 & .024/.027/.024 & .012/.014/.012 & .023/.025/.022 & .002/.001/.001 \\
+Boundary: $\tau_M=\tau_{N,\mathrm{bind}}>0$, $c=0.30$ & .655/.822/.918 & .025/.025/.023 & .012/.012/.012 & .023/.023/.022 & .000/.000/.000 \\
+Boundary: $\tau_M=\tau_{N,\mathrm{bind}}>0$, $c=0.50$ & .966/.995/1.000 & .026/.024/.026 & .013/.011/.013 & .025/.023/.024 & .000/.000/.000 \\
+Boundary: $\tau_M=\tau_{N,\mathrm{bind}}>0$, $c=1.00$ & 1.000/1.000/1.000 & .024/.026/.025 & .012/.012/.013 & .023/.024/.024 & .000/.000/.000 \\
+Boundary: $\tau_M=0$, $\tau_{N,\mathrm{bind}}<0$ & .025/.024/.025 & .025/.024/.025 & .013/.011/.013 & .024/.023/.023 & .133/.178/.226 \\
+Violation: $M$ loss level $\times1.10$, $c=0.20$ & .380/.517/.642 & .033/.033/.034 & .016/.017/.017 & .031/.031/.032 & .002/.002/.001 \\
+Violation: $M$ loss level $\times1.25$, $c=0.20$ & .387/.532/.655 & .043/.050/.055 & .023/.027/.030 & .041/.048/.053 & .003/.001/.001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Proportional-loss stress test.}
+Size at the boundary $\tau_M=\tau_{N,\mathrm{bind}}>0$ holds when a common effect adds the same amount of loss in both strata. If the effect of the tick is proportional and the loss level of $M$ differs from that of $N_{\mathrm{bind}}$, the difference in differences is not zero without exit and the test does not control its size. With $M$ $25\%$ above, at $2{,}400$ binding stocks and $\alpha=0.025$, rejection is $0.055$ at $c=0.2$, $0.122$ at $c=0.5$ and $0.275$ at $c=1$; with $M$ $10\%$ above it is $0.034$, $0.054$ and $0.083$. Two remedies, neither of them simulated, are to state each stratum's effect relative to its own pre-period loss (or in logs), or to register a level-balance check.
+
+\paragraph{What the arm-T figures do not cover.}
+The simulated \textsc{Refuted} verdict uses $U<\delta$ only, whereas the registered rule of Section~\ref{pr:sec:gates} is $\min\{U,U_{\mathrm{diff}}\}<\delta$. The \textsc{Refuted} frequencies above are therefore not those of the registered rule; the registered rule refutes at least as often. The requirement $\hat\tau_M>\Delta R_{\mathrm{sens}}$ for \textsc{Confirmed} is not simulated. The placebo check is applied to $\tau_M$ only. No trend violation was simulated in arm~T. The deposited estimator code does not yet form $N_{\mathrm{bind}}$ or the two-leg $p$-value.
+
+\paragraph{Slots to fill before lock.}
+The draft default for arm~T is not to lock it until every slot below is filled.
+\begin{itemize}
+\item Number of binding-spread pilot stocks, from pre-pilot rows, and the matching row of Table~\ref{pr:tab:power-armT}: \preregslot{count}
+\item Remedy for the proportional-loss problem, with its own simulation: \preregslot{relative contrast, log contrast, balance check, or none with reason}
+\item Arm-T \textsc{Refuted} rule as registered, re-simulated: \preregslot{error rates under $\min\{U,U_{\mathrm{diff}}\}$}
+\item $c_\delta$ for arm~T (not simulated for any value other than $0.10$): \preregslot{value}
+\item SHA-256 of the estimator code that implements the two-leg rule: \preregslot{digest}
+\item Re-run with parameters estimated from pre-period rows: \preregslot{result file and digest}
+\end{itemize}
+
+
+\section{Deviations, blinding, and reporting}
+
+The analyst computes the frozen lists and the baseline $\bar E_0$ from pre-shock rows only; post-shock outcomes are retrieved after lock. The pipeline is run once on the full file, and its JSON output, with the SHA-256 digest of the input, is deposited unedited. Any departure from this plan is listed in a deviations table with its reason and with the result under the original plan next to the result under the departure. All verdicts are reported, including \textsc{Uninformative} and \textsc{Refuted}. In keeping with the reproducibility section of Chapter~\ref{ch:empirical}, the raw rows, manifests, and scripts are deposited with the result, so that a reader can regenerate every number.
+
+\endgroup

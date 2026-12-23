@@ -1,0 +1,1154 @@
+\chapter[A joint budget theorem]{A joint budget theorem for research, capacity and entry}\label{ch:joint}
+
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\av}[1]{}\renewcommand{\av}[1]{\langle #1\rangle}
+\providecommand{\cG}{}\renewcommand{\cG}{\mathcal{G}}
+\providecommand{\cQ}{}\renewcommand{\cQ}{\mathcal{Q}}
+\providecommand{\bG}{}\renewcommand{\bG}{\mathbb{G}}
+\providecommand{\bF}{}\renewcommand{\bF}{\mathbb{F}}
+\providecommand{\hmu}{}\renewcommand{\hmu}{\hat\mu}
+\providecommand{\VJ}{}\renewcommand{\VJ}{V_{\mathrm J}}
+\providecommand{\FcJ}{}\renewcommand{\FcJ}{F_{\mathrm c}}
+\noindent
+The cost-of-information bound of Chapter~\ref{sec:law} and the
+rented-capacity envelope of Chapter~\ref{sec:cap} were each proved with
+the other cost set to zero. In a market that faces both, three bills
+are paid before an informed order reaches the price: someone produces
+the information, someone holds the capacity to execute, and each trader
+covers the fixed cost of being present. All three are paid out of the
+rent that the remaining pricing error leaves to informed orders, and
+that rent is capped because the fundamental keeps moving and order flow
+is noisy. This chapter puts the three costs and the cap in one
+continuous-time economy. The dynamic results require a Gaussian
+Ornstein--Uhlenbeck fundamental, linear Gaussian research channels with
+a cost linear in precision, constant committed capacities and long-run
+average payoffs; the equilibrium part is restricted to stationary
+linear profiles.
+\par\medskip
+
+\section{The question}
+
+Models of informational efficiency usually charge the informed side of the
+market one cost at a time. The cost of information gives a bound of the
+\citet{grossmanstiglitz1980} type: the price must leave enough error for the
+buyer of a signal to recover its fee. A cost of trading capacity gives a
+different bound: a trader who rents the ability to execute cannot remove
+errors smaller than the rent. A fixed cost of presence determines how many
+traders share the rent, as in entry versions of \citet{kyle1985}. Finally, when the
+fundamental moves, noisy order flow can transmit information only at a finite
+rate, which caps the revenue available to pay any of these costs.
+
+Bounds proved in separate models cannot be added. Each is derived with the
+other costs set to zero, and it is not clear in advance whether a market that
+faces all of them is constrained by the largest of the separate bounds, by
+their sum, or by something else. The purpose of this chapter is to answer the
+question inside one economy. The answer is that the long-run pricing error
+\(V\) of every regular solvent profile satisfies
+\begin{equation}\label{jt:eq:intro}
+ V\;\ge\; s(R)+\frac{2k}{\bigl(1-(Nf+\chi R)/c(V)\bigr)^{2}},
+ \qquad c(V)=\sigma_z\sqrt{\Sigma-2aV},
+\end{equation}
+where \(R\) is the pooled precision rate of all research, \(s(R)\) the error
+of the best estimate that research permits, \(\chi\) the unit cost of
+precision, \(k\) the rental rate of capacity, \(f\) the fixed flow cost of each
+of the \(N\) entrants, and \(c(V)\) the largest revenue that order flow with
+noise intensity \(\sigma_z\) can pay at error \(V\) when the fundamental has
+diffusion \(\Sigma\) and mean reversion \(a\). The first term is what nobody
+knows. The second is what those who know cannot afford to trade away. The
+research bill \(\chi R\) appears inside the second term: better information
+lowers \(s(R)\) but raises the markup on the capacity wedge. Minimizing over
+\(R\) gives a floor \(\VJ\) that is strictly larger than the sum of the
+single-cost floors (Theorem~\ref{jt:thm:joint}, part~C). The bound comes
+from a budget identity in which the gap between the maximal rent at the
+realized error and the fixed bills is written as a sum of five slack
+terms; the content of part~A is that each of them is nonnegative. The
+bound is attained by an explicit profile (part~B), has a closed form
+when the fundamental is a Brownian motion (part~C), and separates
+regimes in which the market is inviable, collapsed, bounded by entry
+cost, or bounded by the financing of research (part~D). For a
+mean-reverting fundamental, part~E solves the strategic game with free
+entry and a jointly financed report within stationary linear profiles;
+there, research cost caps the number of insiders even when entry is
+free.
+
+Section~\ref{jt:sec:model} defines the economy. Section~\ref{jt:sec:theorem} states
+the theorem. Sections~\ref{jt:sec:proofA} to~\ref{jt:sec:proofE} prove it.
+Section~\ref{jt:sec:verification} reports the numerical and formal checks and
+Section~\ref{jt:sec:scope} lists what is not proved. Section~\ref{mod:fl}
+adds batch auctions and the announcement deadline of
+Chapter~\ref{sec:strategic} to the economy, and gives the sharp constant
+in the superadditivity statement C3 for a Brownian fundamental.
+
+\section{The economy}\label{jt:sec:model}
+
+\begin{definition}[Fundamental, order flow and price]\label{jt:def:market}
+Fix \(a\ge0\), \(\Sigma>0\), \(\sigma_z>0\). On a filtered probability space
+\((\Omega,\bF,P)\) carrying independent standard Brownian motions
+\(W^\mu\), \(W\) and \((B_j)_{j\in J}\), with \(J\) finite, the fundamental
+\(\mu\) and the cumulative order flow \(Q\) satisfy
+\[
+ d\mu_t=-a\mu_t\,dt+\sqrt{\Sigma}\,dW^\mu_t,\qquad
+ dQ_t=x_t\,dt+\sigma_z\,dW_t,\qquad Q_0=0,\qquad x_t=\sum_{i=1}^N x_{i,t}.
+\]
+Here \(x_i\) is the order rate of insider \(i\) and \(\sigma_zW\) is noise
+trading. The public filtration is \(\cQ_t=\cQ_0\vee\sigma(Q_u:u\le t)\). A
+competitive market maker sets
+\[
+ p_t=\E[\mu_t\mid\cQ_t],\qquad e_t=\mu_t-p_t .
+\]
+\end{definition}
+
+\begin{definition}[Research]\label{jt:def:research}
+An elementary research channel \(j\in J\) with precision rate \(\rho_j>0\) is
+the process
+\[
+ dY_{j,t}=\sqrt{\rho_j}\,\mu_t\,dt+dB_{j,t},\qquad Y_{j,0}=0 .
+\]
+A channel is non-rival: once produced it may be observed by any set of
+insiders. Producing channel \(j\) costs \(\chi\rho_j\) per unit time,
+\(\chi>0\). Insider \(i\) observes the channels in \(J_i\subseteq J\). The
+pooled rate is \(R=\sum_{j\in J}\rho_j\) and the aggregate research
+expenditure per unit time is a number \(C_R\ge\chi R\). The inequality allows
+duplication, fees above cost and waste.
+\end{definition}
+
+\begin{definition}[Information]\label{jt:def:info}
+Let \(\bG_0\) be a \(\sigma\)-field such that \((\bG_0,\mu_0)\) is
+independent of \((W^\mu,W,(B_j))\) and, conditionally on \(\bG_0\),
+\(\mu_0\) is Gaussian with deterministic
+variance \(\varsigma_0\in[0,\infty)\), and \(\E\mu_0^2<\infty\). Put
+\[
+ \bG_t=\bG_0\vee\sigma\bigl(Y_{j,u},W_u:\ j\in J,\ u\le t\bigr),
+ \qquad
+ \cG^i_t=\cG^i_0\vee\sigma\bigl(Y_{j,u},Q_u:\ j\in J_i,\ u\le t\bigr),
+\]
+with \(\cQ_0\subseteq\cG^i_0\subseteq\bG_0\). The filtration \(\bF\) is
+generated by \(\bG\) and \(\mu\).
+\end{definition}
+
+\begin{definition}[Capacity, entry, profiles]\label{jt:def:profile}
+Insider \(i\) rents a constant capacity \(T_i>0\) at rate \(kT_i\), \(k>0\),
+pays the execution cost \(x_{i,t}^2/(2T_i)\) per unit time, collects the gross
+trading gain \(x_{i,t}(\mu_t-p_t)\) per unit time, and pays a fixed flow
+charge \(f\ge0\) for being present. A \emph{profile} consists of the number
+\(N\ge1\) of entrants, the channels and their assignment, the capacities, and
+order rates \(x_1,\dots,x_N\) such that each \(x_i\) is progressively
+measurable with respect to \(\bG\), adapted to \(\cG^i\), and satisfies
+\(\E\int_0^H x_{i,t}^2\,dt<\infty\) for every \(H\). Write
+\(T=\sum_iT_i\), \(F=Nf\), and, for a process \(Z\),
+\(\av{Z}_H=H^{-1}\E\int_0^HZ_t\,dt\). A profile is \emph{regular} if the limits
+\[
+ V=\lim_{H\to\infty}\av{e^2}_H,\qquad
+ m_i=\lim_{H\to\infty}\av{x_ie}_H,\qquad
+ X_i=\lim_{H\to\infty}\av{x_i^2}_H
+\]
+exist and are finite and \(\E[e_H^2]/H\to0\). Put \(m=\sum_im_i\). The
+\emph{aggregate net surplus} of a regular profile is
+\[
+ \Pi=\sum_{i=1}^N\Bigl(m_i-\frac{X_i}{2T_i}-kT_i-f\Bigr)-C_R ,
+\]
+and the profile is \emph{solvent} if \(\Pi\ge0\).
+\end{definition}
+
+Solvency is the only equilibrium requirement used in parts A to D of the
+theorem. It is implied by any arrangement in which every insider's long-run
+average profit net of research fees is nonnegative and the fees cover the
+research expenditure. It does not presuppose optimal behaviour, linear
+strategies, or a particular allocation of the research bill. The quantity
+\(V\) is the long-run mean squared pricing error.
+
+\begin{remark}[Restrictions built into the definitions]\label{jt:rem:restrictions}
+(i) The fundamental is a Gaussian Ornstein--Uhlenbeck process, a Brownian
+motion when \(a=0\). (ii) Research is a finite family of linear Gaussian
+channels with independent noises, and its cost is linear in the precision
+rate. (iii) Capacities and research rates are constant over time. (iv) The
+execution cost is quadratic and insiders are risk neutral. (v) Payoffs are
+long-run averages, and the trading gain is the flow \(x(\mu-p)\). (vi) When
+\(a>0\) the condition \(\E[e_H^2]/H\to0\) holds automatically, because
+\(\E e_H^2\le\E\mu_H^2\le\max\{\E\mu_0^2,\Sigma/(2a)\}\).
+\end{remark}
+
+\paragraph{Notation.}
+Throughout, \(\kappa=2k\) and
+\[
+ A(v)=\Sigma-2av,\qquad c(v)=\sigma_z\sqrt{A(v)},\qquad
+ V_0=\frac{\Sigma}{2a}\ \ (V_0=\infty\text{ if }a=0),\qquad
+ \bar c=\sigma_z\sqrt{\Sigma}.
+\]
+For \(R>0\) let \(s(R)\) be the positive root of \(Rs^2+2as-\Sigma=0\), and
+put \(s(0)=V_0\):
+\[
+ s(R)=\frac{\Sigma}{a+\sqrt{a^2+R\Sigma}},\qquad
+ \rho(s)=\frac{A(s)}{s^2}\quad(0<s<V_0),
+\]
+so that \(\rho\) is the inverse of \(s\). The function \(\rho\) is strictly
+decreasing and strictly convex on \((0,V_0)\), since
+\(\rho'(s)=-2(\Sigma-as)/s^3<0\) and \(\rho''(s)=(6\Sigma-4as)/s^4>0\) there.
+On the domain
+\[
+ \mathcal D=\{(V,s):\ s>0,\ s+\kappa\le V<V_0\}
+\]
+define the \emph{joint surplus function} and its envelope
+\[
+ \Psi(V,s)=c(V)\Bigl(1-\sqrt{\frac{\kappa}{V-s}}\Bigr)-\chi\rho(s),
+ \qquad
+ \Phi^*(V)=\sup_{0<s\le V-\kappa}\Psi(V,s)\quad(\kappa<V<V_0),
+\]
+and for \(F\ge0\) the \emph{joint floor}
+\[
+ \VJ(F)=\inf\{V\in(\kappa,V_0):\ \Phi^*(V)\ge F\},\qquad\inf\emptyset=\infty .
+\]
+
+\section{The joint theorem}\label{jt:sec:theorem}
+
+\begin{theorem}[Joint budget theorem]\label{jt:thm:joint}
+Consider the economy of Definitions~\ref{jt:def:market} to~\ref{jt:def:profile}
+with \(a\ge0\), \(\Sigma,\sigma_z,\chi,k>0\) and \(f\ge0\).
+
+\smallskip\noindent\emph{A. Budget identity and bound.}
+Let a regular solvent profile have \(N\ge1\) entrants, pooled research rate
+\(R\), total capacity \(T\) and long-run pricing error \(V\). Put
+\(G=V-s(R)\) and \(r=\sqrt{\kappa/G}\). Then \(R>0\), \(G>\kappa\),
+\(0<m\le c(V)\), \(V<V_0\), and
+\begin{equation}\label{jt:eq:identity}
+\begin{aligned}
+ c(V)(1-r)-(F+\chi R)
+ ={}&\Pi+(C_R-\chi R)+\bigl(c(V)-m\bigr)(1-r)\\
+ &+\frac{(m-rGT)^2}{2TG}
+ +\Bigl(\sum_{i=1}^N\frac{X_i}{2T_i}-\frac{m^2}{2TG}\Bigr),
+\end{aligned}
+\end{equation}
+where each of the five terms on the right is nonnegative. Consequently
+\begin{equation}\label{jt:eq:J}
+ Nf+\chi R\;\le\;c(V)\Bigl(1-\sqrt{\frac{2k}{V-s(R)}}\Bigr),
+ \qquad\text{that is,}\qquad
+ V\ge s(R)+\frac{2k}{\bigl(1-(Nf+\chi R)/c(V)\bigr)^2},
+\end{equation}
+and \(2(Nf+C_R+kT)\le T\,(V-s(R))\). In particular
+\((V,s(R))\in\mathcal D\), \(\Psi(V,s(R))\ge Nf\) and \(V\ge\VJ(Nf)\ge\VJ(f)\).
+The strategies need not be linear and the conditional laws need not be
+Gaussian.
+
+\smallskip\noindent\emph{B. Sharpness.}
+Let \(s>0\) and \(s+\kappa<V<V_0\), let \(N\ge1\), and let the initial
+information be stationary in the sense of Definition~\ref{jt:def:stationary}.
+There is a regular profile in which \(N\) insiders share one channel of rate
+\(\rho(s)\) and trade linearly on their common estimate, whose long-run
+pricing error is \(V\), whose research expenditure is \(\chi\rho(s)\), and
+for which all terms on the right of \eqref{jt:eq:identity} other than \(\Pi\)
+vanish, so that \(\Pi=\Psi(V,s)-Nf\). Hence, when the initial
+information may be chosen stationary for the pair \((s,V-s)\) of the
+profile, the set of long-run pricing errors of regular solvent profiles
+with \(N\) entrants is exactly \(\{V\in(\kappa,V_0):\Phi^*(V)\ge Nf\}\);
+the inclusion in this set holds for every initial information by part~A.
+
+\smallskip\noindent\emph{C. The joint floor.}
+\begin{enumerate}
+\item[(C1)] For each \(V\), \(\Psi(V,\cdot)\) is strictly concave on
+\((0,V-\kappa]\). If \(\Phi^*(V)\ge0\), the supremum is attained at a unique
+interior point \(s^*(V)\), characterized by
+\begin{equation}\label{jt:eq:foc}
+ \frac{c(V)\sqrt{\kappa}}{2\,(V-s)^{3/2}}=\frac{2\chi(\Sigma-as)}{s^3}.
+\end{equation}
+\item[(C2)] If \(\{V:\Phi^*(V)\ge F\}\) is nonempty, then \(\VJ(F)\) is
+attained: there is a unique \(s_{\mathrm J}=s^*(\VJ(F))\) with
+\(\Psi(\VJ(F),s_{\mathrm J})=F\), and \(\VJ\) is strictly increasing in each
+of \(F\), \(\chi\) and \(k\) on the set where it is finite.
+\item[(C3)] (Superadditivity.) Let
+\(V_{\mathrm I}(F)=\min\{s\in(0,V_0):\chi\rho(s)+F\le c(s)\}\) be the floor
+with costly research and free capacity, and
+\(V_{\mathrm{IV}}(F)=\min\{g\in[\kappa,V_0):c(g)(1-\sqrt{\kappa/g})\ge F\}\)
+the floor with costly capacity and free research. Whenever \(\VJ(F)<\infty\),
+\[
+ \VJ(F)>V_{\mathrm I}(F)+V_{\mathrm{IV}}(F),
+ \qquad
+ \VJ(F)>s\Bigl(\frac{\bar c-F}{\chi}\Bigr)+\frac{2k}{(1-F/\bar c)^2}.
+\]
+The second bound is explicit in the primitives.
+\item[(C4)] (Closed form for a Brownian fundamental.) Let \(a=0\) and
+\(0\le F<\bar c\). Put \(\theta=\chi\Sigma/\bar c=\chi\sqrt\Sigma/\sigma_z\),
+\(\varphi=F/\bar c\) and \(\omega=(4\kappa\theta)^{1/3}\). Then
+\begin{equation}\label{jt:eq:closed}
+ \VJ(F)=s_{\mathrm J}+g_{\mathrm J},\qquad
+ s_{\mathrm J}=\frac{\omega+\sqrt{\omega^2+4(1-\varphi)\theta}}{2(1-\varphi)},
+ \qquad g_{\mathrm J}=\frac{\kappa\,s_{\mathrm J}^2}{\omega^2}.
+\end{equation}
+Here \(V_{\mathrm I}(F)=\sqrt{\theta/(1-\varphi)}\) and
+\(V_{\mathrm{IV}}(F)=\kappa/(1-\varphi)^2\).
+\end{enumerate}
+
+\smallskip\noindent\emph{D. Regime boundaries.}
+\begin{enumerate}
+\item[(D1)] (Viability and collapse, \(a>0\).) If \(\Sigma\le4ak\) no regular
+solvent profile exists. If \(\Sigma>4ak\) let
+\[
+ W_1(s)=\sigma_z\bigl(A(s)^{1/3}-(4ak)^{1/3}\bigr)^{3/2}-\chi\frac{A(s)}{s^2},
+ \qquad 0<s<V_0-\kappa,
+\]
+and \(\FcJ=\sup_sW_1(s)\), which is attained whenever \(\FcJ\ge0\). Then \(\sup_{\mathcal D}\Psi=\FcJ\), and a regular solvent profile with aggregate fixed charge
+\(F=Nf\) exists (for stationary initial information) if and only if
+\(F\le\FcJ\). Moreover \(\FcJ>0\) if and only if
+\[
+ \chi<\chi_{\mathrm c}:=\sigma_z\max_{0<s<V_0-\kappa}
+ \frac{s^2\bigl(A(s)^{1/3}-(4ak)^{1/3}\bigr)^{3/2}}{A(s)} .
+\]
+For \(F>\FcJ\) no solvent profile has an entrant, and without informed
+orders the pricing error converges to the unconditional variance \(V_0\);
+if \(\FcJ\ge0\), the smallest attainable error jumps at \(F=\FcJ\) from
+\(\VJ(\FcJ)<V_0\) to \(V_0\).
+\item[(D2)] (Viability, \(a=0\).) Here \(\sup_{\mathcal D}\Psi=\bar c\) is not
+attained, and a regular solvent profile exists if and only if \(F<\bar c\).
+\item[(D3)] (Which wedge dominates, \(a=0\).) In \eqref{jt:eq:closed} the
+information wedge exceeds the capacity wedge, \(s_{\mathrm J}>g_{\mathrm J}\),
+if and only if
+\[
+ \theta\,(1-\varphi)^3>\frac{125}{256}\,\kappa^2,
+ \qquad\text{that is,}\qquad
+ \frac{\chi\sqrt\Sigma}{\sigma_z}\Bigl(1-\frac{F}{\sigma_z\sqrt\Sigma}\Bigr)^3
+ >\frac{125}{64}\,k^2,
+\]
+with equality of the two wedges on the boundary.
+\item[(D4)] (Binding pattern.) Equality holds in \eqref{jt:eq:J} if and only if
+\(\Pi=0\), \(C_R=\chi R\), \(m=c(V)\), \(T=c(V)/\sqrt{\kappa G}\), and
+\(X_i=m_i^2/G\) with \(m_i/T_i\) independent of \(i\). On the floor
+\(V=\VJ(F)\) all of these hold together with \eqref{jt:eq:foc}.
+\end{enumerate}
+
+\smallskip\noindent\emph{E. Strategic entry with a jointly financed report
+(\(a>0\)).}
+In the game of Definitions~\ref{jt:def:trading} and~\ref{jt:def:club}:
+\begin{enumerate}
+\item[(E1)] For \(N\ge1\) insiders sharing a report with error \(s\), an
+active stationary linear equilibrium exists if and only if \(A(s)>4ak\). It is
+unique, symmetric, and optimal for each insider against all admissible
+order rates and all capacities. Its pricing error is \(V_N(s)=s+g_N(s)\),
+where \(g_N(s)\) is the unique root in \((\kappa,A(s)/(2a))\) of
+\begin{equation}\label{jt:eq:gap}
+ \sqrt{\frac{g}{\kappa}}-1=\frac{\hat q(g)}{2\bigl[Na+(N-1)\hat q(g)\bigr]},
+ \qquad \hat q(g)=\frac{A(s)-2ag}{g},
+\end{equation}
+and the aggregate operating profit is
+\(N\pi_N(s)=c(V_N)\bigl(1-\sqrt{\kappa/g_N}\bigr)\). Both \(g_N(s)\) and
+\(N\pi_N(s)\) are strictly decreasing in \(N\), \(g_N(s)\downarrow\kappa\),
+and \(g_1(s)^3=\kappa\,(A(s)/2a)^2\).
+\item[(E2)] Let \(u_N\) be the per-member value of the research club with
+\(N\) members. Then \(u_1=\max\{0,\FcJ\}\), \(u_N\) is strictly decreasing in
+\(N\) while positive, and \(u_N=0\) for all
+\[
+ N\ge\frac12\Bigl(1+\frac{\sigma_z\sqrt{\Sigma}\,(V_0-2k)^2}{4ak\,\chi}\Bigr).
+\]
+Hence \(\bar N=\max\{N:u_N>0\}\) is finite when \(\chi<\chi_{\mathrm c}\):
+research cost bounds the number of insiders even when entry is free.
+\item[(E3)] (Entry regimes.) Let \(\chi<\chi_{\mathrm c}\) and \(f>0\). If
+\(f>u_1\) nobody enters and the pricing error is \(V_0\). If
+\(u_{N+1}<f\le u_N\) for some \(1\le N\le\bar N\), exactly \(N\) insiders
+enter. In particular for every \(0<f\le u_{\bar N}\) exactly \(\bar N\)
+insiders enter and the outcome does not depend on \(f\).
+\item[(E4)] Every equilibrium outcome with \(N^*\ge1\) entrants, report error
+\(s^*\) and pricing error \(V^*=s^*+g_{N^*}(s^*)\) satisfies
+\(\Psi(V^*,s^*)=N^*u_{N^*}\) and
+\[
+ V^*\ \ge\ \VJ(N^*u_{N^*})\ \ge\ \VJ(N^*f)\ \ge\ \VJ(f).
+\]
+For \(N^*=1\) the pair \((V^*,s^*)\) is a maximizer of \(\Psi\) on
+\(\mathcal D\), and \(V^*=\VJ(\FcJ)\) if that maximizer is unique.
+\end{enumerate}
+\end{theorem}
+
+Three comments on the statement. First, \eqref{jt:eq:J} contains each
+single-cost bound as a limit. With free research (\(\chi\downarrow0\),
+\(R\to\infty\)) it becomes the rented-capacity bound
+\(F\le c(V)(1-\sqrt{2k/V})\) of Chapter~\ref{sec:cap}. With free capacity (\(k\downarrow0\)) it becomes
+the information-cost bound \(F+\chi\rho(s)\le c(V)\), \(V\ge s\). The
+inequality \(2(Nf+C_R+kT)\le T(V-s(R))\) is the cost-of-information bound in
+its original form, with capacity in the role of risk tolerance and with the
+insiders' informational advantage \(V-s(R)\) in the role of the forecast
+improvement. Second, part C3 says that the costs compound: the same rent must
+pay for knowing and for trading, so the floor exceeds the sum of the two
+floors computed with one cost at a time. For \(a=0\) the excess is
+computed in Theorem~\ref{fl:thm:C}: the ratio
+\(\VJ/(V_{\mathrm I}+V_{\mathrm{IV}})\) depends on the primitives only
+through \(V_{\mathrm{IV}}/V_{\mathrm I}\), and its maximum over all
+primitives is the root \(y_\star=1.9051661\ldots\) in \((1,\infty)\) of
+\(y^3=(y^2-1)^2\). Third, part E shows where a strategic
+market sits relative to the floor. It lies on the surface
+\(\Psi(V,s)=N^*u_{N^*}\), where four of the five slack terms vanish, but
+strategic insiders choose a point of that surface that is in general not the
+one with the smallest \(V\). The trading stage of part E is the linear game
+of Chapter~\ref{sec:cap} with the report's innovation rate \(A(s)\) in place
+of \(\Sigma\) and the trading gap \(g\) in place of the pricing error:
+\eqref{jt:eq:gap} is the equilibrium equation of that chapter after this
+substitution, and the first term of \(W_1\), evaluated at \(s=0\), is its
+threshold \(F_c\). What part E adds is the proof of optimality against all
+admissible order rates and the research choice of the club.
+
+\section{Proof of part A}\label{jt:sec:proofA}
+
+\begin{lemma}[Revenue cap from the moving fundamental]\label{jt:lem:cap}
+For every profile and every \(H>0\), with
+\(c_t=\E[x_te_t\mid\cQ_t]\),
+\[
+ \av{c^2}_H=\sigma_z^2\Bigl(A\bigl(\av{e^2}_H\bigr)
+ +\frac{\E e_0^2-\E e_H^2}{H}\Bigr),
+ \qquad
+ \sum_i\av{x_ie}_H=\av{c}_H\le\sqrt{\av{c^2}_H}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix \(H\). The process \(M_t=e^{at}\mu_t=\mu_0+\int_0^te^{au}\sqrt\Sigma\,
+dW^\mu_u\) is a square-integrable \(\bF\)-martingale on \([0,H]\) with
+\(\E M_t^2=\E\mu_0^2+\Sigma\int_0^te^{2au}du\). Put
+\(P_t=\E[M_t\mid\cQ_t]=e^{at}p_t\). For \(u<t\),
+\(\E[P_t\mid\cQ_u]=\E[\E[M_t\mid\bF_u]\mid\cQ_u]=P_u\), so \(P\) is a
+square-integrable \(\cQ\)-martingale. The observation \(Q\) has drift \(x\)
+with \(\E\int_0^Hx_t^2dt<\infty\), constant diffusion coefficient
+\(\sigma_z\), and noise \(W\) that is an \(\bF\)-Brownian motion independent
+of \(W^\mu\). The filtering theorem of Fujisaki, Kallianpur and Kunita
+\citep[Theorem~8.1]{liptsershiryaev2001} therefore applies to the signal
+\(M\) and gives
+\[
+ P_t=P_0+\int_0^t\frac{\E[M_ux_u\mid\cQ_u]-P_u\E[x_u\mid\cQ_u]}{\sigma_z}\,dI_u
+ =P_0+\int_0^t\frac{e^{au}c_u}{\sigma_z}\,dI_u ,
+\]
+where \(I\) is the innovation process, a \(\cQ\)-Brownian motion, and we used
+\(M_u-P_u=e^{au}e_u\). Since \(P\) is a square-integrable continuous
+martingale, \(\E P_t^2=\E P_0^2+\E\langle P\rangle_t
+=\E P_0^2+\sigma_z^{-2}\int_0^te^{2au}\E c_u^2\,du\). By orthogonality of the
+conditional expectation, \(e^{2at}\E e_t^2=\E M_t^2-\E P_t^2\). Hence
+\[
+ e^{2at}\E e_t^2=\E e_0^2+\int_0^te^{2au}\bigl(\Sigma-\sigma_z^{-2}\E c_u^2\bigr)du .
+\]
+Thus \(t\mapsto\E e_t^2\) is absolutely continuous with derivative
+\(-2a\E e_t^2+\Sigma-\sigma_z^{-2}\E c_t^2\) almost everywhere. Integrating
+over \([0,H]\) and dividing by \(H\) gives the identity. For the second
+claim, \(\E[x_te_t]=\E c_t\) by the tower property, and the Cauchy--Schwarz
+inequality on \([0,H]\times\Omega\) gives \(\av{c}_H\le\sqrt{\av{c^2}_H}\).
+\end{proof}
+
+\begin{lemma}[Information floor]\label{jt:lem:info}
+Let \(\varsigma\) solve \(\dot\varsigma=\Sigma-2a\varsigma-R\varsigma^2\),
+\(\varsigma(0)=\varsigma_0\). For every profile, every insider \(i\) and every
+\(t\), with \(\hat e_{i,t}=\E[e_t\mid\cG^i_t]\),
+\[
+ \E[x_{i,t}e_t]=\E[x_{i,t}\hat e_{i,t}],\qquad
+ \E\hat e_{i,t}^2\le\E e_t^2-\varsigma(t).
+\]
+If \(R>0\) or \(a>0\), then \(\varsigma(t)\to s(R)\) as \(t\to\infty\).
+\end{lemma}
+
+\begin{proof}
+The first identity holds because \(x_{i,t}\) is \(\cG^i_t\)-measurable. Since
+\(p_t\) is \(\cQ_t\)-measurable and \(\cQ_t\subseteq\cG^i_t\), we have
+\(\hat e_{i,t}=\E[\mu_t\mid\cG^i_t]-p_t\) and the orthogonal decomposition
+\(e_t=(\mu_t-\E[\mu_t\mid\cG^i_t])+\hat e_{i,t}\), so
+\(\E\hat e_{i,t}^2=\E e_t^2-\E(\mu_t-\E[\mu_t\mid\cG^i_t])^2\). Every \(x_l\)
+is \(\bG\)-progressive, hence \(Q\) is \(\bG\)-adapted and
+\(\cG^i_t\subseteq\bG_t\). Therefore
+\(\E(\mu_t-\E[\mu_t\mid\cG^i_t])^2\ge\E(\mu_t-\E[\mu_t\mid\bG_t])^2\). Because
+\(W\) is independent of \((\bG_0,W^\mu,(B_j))\), conditioning \(\mu_t\) on
+\(\bG_t\) is the same as conditioning on \(\bG_0\) and the channels up to
+\(t\). If \(R>0\), the process \(\bar Y=R^{-1/2}\sum_j\sqrt{\rho_j}\,Y_j\)
+satisfies \(d\bar Y=\sqrt R\,\mu\,dt+d\bar B\) with a Brownian motion
+\(\bar B\), and the combinations of the \(Y_j\) orthogonal to it are Brownian
+motions independent of \((\mu,\bar Y)\). The conditional law of \(\mu_t\) is
+then given by the Kalman--Bucy filter for one observation of rate \(R\)
+\citep[Chapter~10]{liptsershiryaev2001}: it is Gaussian with the
+deterministic variance \(\varsigma(t)\). If \(R=0\) there is no observation
+and the same formula holds. For the limit, when \(R>0\) the right side of the
+Riccati equation is a strictly concave quadratic that is positive on
+\([0,s(R))\) and negative on \((s(R),\infty)\), so every solution starting in
+\([0,\infty)\) converges monotonically to \(s(R)\). When \(R=0\) and \(a>0\)
+the equation is linear with limit \(\Sigma/(2a)=s(0)\).
+\end{proof}
+
+\begin{proof}[Proof of part A]
+\emph{Step 1: \(G\ge0\) and \(R>0\).}
+By Lemma~\ref{jt:lem:info}, \(0\le\av{\hat e_i^2}_H\le\av{e^2}_H-
+H^{-1}\int_0^H\varsigma\). Suppose \(R=0\). If \(a=0\) then
+\(\varsigma(t)=\varsigma_0+\Sigma t\) and the right side tends to
+\(-\infty\) because \(V\) is finite, which is impossible. If \(a>0\) the right
+side tends to \(V-V_0\), and \(V\le V_0\) because
+\(\E e_t^2\le\E(\mu_t-e^{-at}\E[\mu_0\mid\cQ_0])^2\le
+e^{-2at}\E\mu_0^2+\Sigma(1-e^{-2at})/(2a)\to V_0\). Hence
+\(\av{\hat e_i^2}_H\to0\) for every \(i\). By the Cauchy--Schwarz inequality
+\(\av{x_ie}_H^2=\av{x_i\hat e_i}_H^2\le\av{x_i^2}_H\av{\hat e_i^2}_H\), so
+\(m_i=0\) for all \(i\) and \(\Pi\le-kT<0\), contradicting solvency. Thus
+\(R>0\), \(\varsigma(t)\to s(R)\), and passing to the limit,
+\begin{equation}\label{jt:eq:proj}
+ G=V-s(R)\ge0,\qquad m_i^2\le X_iG\quad(i=1,\dots,N).
+\end{equation}
+
+\emph{Step 2: \(G>0\) and \(m>0\).} If \(G=0\) then \(m_i=0\) for all \(i\)
+and again \(\Pi\le-kT<0\). So \(G>0\) and \eqref{jt:eq:proj} gives
+\(X_i\ge m_i^2/G\). By the Cauchy--Schwarz inequality,
+\(m^2=(\sum_i\sqrt{T_i}\,m_i/\sqrt{T_i})^2\le T\sum_im_i^2/T_i\). Therefore
+\begin{equation}\label{jt:eq:titu}
+ \sum_i\frac{X_i}{2T_i}\ \ge\ \sum_i\frac{m_i^2}{2T_iG}\ \ge\ \frac{m^2}{2TG}.
+\end{equation}
+
+\emph{Step 3: the identity.} With \(r^2G=\kappa=2k\) one has the algebraic
+identity
+\begin{equation}\label{jt:eq:amgm}
+ \frac{m^2}{2TG}+kT-mr=\frac{(m-rGT)^2}{2TG}.
+\end{equation}
+Insert the definition of \(\Pi\) into the right side of \eqref{jt:eq:identity}
+and use \eqref{jt:eq:amgm}: all terms cancel except
+\(c(V)(1-r)-F-\chi R\). This proves \eqref{jt:eq:identity} as an identity
+between real numbers, valid as soon as \(G>0\) and \(A(V)\ge0\).
+
+\emph{Step 4: signs.} From \eqref{jt:eq:titu}, \eqref{jt:eq:amgm}, \(C_R\ge\chi R\)
+and \(\Pi\ge0\),
+\[
+ m(1-r)=\Pi+F+C_R+\frac{(m-rGT)^2}{2TG}
+ +\Bigl(\sum_i\frac{X_i}{2T_i}-\frac{m^2}{2TG}\Bigr)\ \ge\ F+\chi R>0 .
+\]
+Also \(0\le\Pi\le m-m^2/(2TG)-kT-F-\chi R<m\), so \(m>0\), hence \(r<1\),
+that is \(G>\kappa\). By Lemma~\ref{jt:lem:cap} and regularity,
+\(m=\lim\av{c}_H\le\lim\sqrt{\av{c^2}_H}=\sigma_z\sqrt{A(V)}\); in
+particular \(A(V)\ge m^2/\sigma_z^2>0\), so \(V<V_0\) and \(m\le c(V)\). All
+five terms on the right of \eqref{jt:eq:identity} are now nonnegative, which
+gives \eqref{jt:eq:J}; the second form follows by solving for \(V-s(R)\).
+Finally \(m-m^2/(2TG)\le TG/2\) gives
+\(0\le\Pi\le TG/2-kT-F-C_R\). The statements about \(\mathcal D\), \(\Psi\)
+and \(\VJ\) restate \eqref{jt:eq:J} with \(s=s(R)\), \(\chi R=\chi\rho(s)\), and
+use that \(\VJ\) is nondecreasing in \(F\).
+\end{proof}
+
+\section{Proof of part B}\label{jt:sec:proofB}
+
+\begin{definition}[Stationary initial information]\label{jt:def:stationary}
+Given \(s>0\) and \(g>0\), the initial information is \emph{stationary} if
+there are random variables \(p_0\), \(\hmu_0\) with
+\(\cQ_0=\sigma(p_0)\), \(\cG^i_0=\bG_0=\sigma(p_0,\hmu_0)\), such that
+\(\mu_0-\hmu_0\sim\mathcal N(0,s)\) is independent of \(\bG_0\) and
+\(\hmu_0-p_0\sim\mathcal N(0,g)\) is independent of \(p_0\).
+\end{definition}
+
+\begin{proof}[Proof of part B]
+Let \(g=V-s>\kappa\), \(\rho=\rho(s)\), so that \(\rho s^2=A(s)\) and
+\(\varsigma\equiv s\). Let one channel \(Y\) of rate \(\rho\) be observed by
+all insiders. By the Kalman--Bucy filter, \(\hmu_t=\E[\mu_t\mid\bG_t]\)
+satisfies
+\[
+ d\hmu_t=-a\hmu_t\,dt+\sqrt\rho\,s\,d\tilde I_t,\qquad
+ d\tilde I_t=dY_t-\sqrt\rho\,\hmu_t\,dt,
+\]
+where \(\tilde I\) is a Brownian motion, a functional of \((\mu,B)\) and
+\(\bG_0\), hence independent of \(W\). Put
+\[
+ \beta=\frac{c(V)}{g},\qquad\lambda=\frac{\beta g}{\sigma_z^2}=\frac{c(V)}{\sigma_z^2},
+ \qquad T^*=\frac{c(V)}{\sqrt{\kappa g}},
+\]
+choose \(T_i>0\) with \(\sum_iT_i=T^*\), define \(\tilde p\) by
+\(d\tilde p_t=-a\tilde p_t\,dt+\lambda\,dQ_t\), \(\tilde p_0=p_0\), and let
+\(x_{i,t}=(T_i/T^*)\beta(\hmu_t-\tilde p_t)\). The resulting linear system
+for \((\mu,\hmu,\tilde p,Q)\) has a unique strong solution, and the \(x_i\)
+are \(\cG^i\)-adapted.
+
+\emph{Bayes consistency: \(\tilde p=p\).} Let
+\(\tilde Q_t=Q_t+\beta\int_0^t\tilde p_u\,du\), so that
+\(d\tilde Q=\beta\hmu\,dt+\sigma_z\,dW\). Since \(\tilde p\) is the solution of
+a linear equation driven by \(Q\), and conversely \(Q\) and \(\tilde p\) solve
+a linear system driven by \(\tilde Q\), the processes \(Q\) and \(\tilde Q\)
+generate the same filtration, so \(\cQ_t=\sigma(p_0)\vee\sigma(\tilde Q_u:
+u\le t)\). The signal \(\hmu\) is an autonomous Gaussian diffusion driven by
+\(\tilde I\), observed through \(\tilde Q\) with independent noise. By the
+Kalman--Bucy filter, \(\nu_t=\E[\hmu_t\mid\cQ_t]\) and
+\(\gamma_t=\E(\hmu_t-\nu_t)^2\) satisfy
+\[
+ d\nu_t=-a\nu_t\,dt+\frac{\beta\gamma_t}{\sigma_z^2}(d\tilde Q_t-\beta\nu_t\,dt),
+ \qquad
+ \dot\gamma_t=-2a\gamma_t+\rho s^2-\frac{\beta^2\gamma_t^2}{\sigma_z^2},
+ \qquad \nu_0=p_0,\ \gamma_0=g.
+\]
+Because \(\beta^2g^2/\sigma_z^2=A(V)=A(s)-2ag=\rho s^2-2ag\), the constant
+\(\gamma\equiv g\) solves the Riccati equation. Then \(\nu\) and \(\tilde p\)
+solve the same linear equation with the same initial value, so
+\(\nu=\tilde p\). Finally
+\(p_t=\E[\mu_t\mid\cQ_t]=\E[\E[\mu_t\mid\bG_t]\mid\cQ_t]=\nu_t\).
+
+\emph{Moments.} The decomposition \(e=(\mu-\hmu)+(\hmu-p)\) is orthogonal, so
+\(\E e_t^2=s+g=V\) for all \(t\). With \(w=\hmu-p\), we have
+\(x_t=\beta w_t\), \(\E[x_te_t]=\beta\E w_t^2=\beta g=c(V)\),
+\(\E[x_{i,t}e_t]=(T_i/T^*)c(V)\) and
+\(\E x_{i,t}^2=(T_i/T^*)^2\beta^2g\). The profile is regular with
+\(m=c(V)\), \(X_i=m_i^2/g\), \(m_i/T_i\) constant, and
+\(m=c(V)=rgT^*\) for \(r=\sqrt{\kappa/g}\). Take \(C_R=\chi\rho(s)\). All
+terms on the right of \eqref{jt:eq:identity} except \(\Pi\) vanish and
+\(R=\rho(s)\), \(G=g\), so \(\Pi=c(V)(1-r)-Nf-\chi\rho(s)=\Psi(V,s)-Nf\).
+
+\emph{The set of errors.} If \(\Phi^*(V)\ge Nf\), part C1 below provides
+\(s\) with \(\Psi(V,s)\ge Nf\ge0\), necessarily with \(s<V-\kappa\), and the
+profile just constructed is solvent. Conversely part A shows that a regular
+solvent profile has \(\Psi(V,s(R))\ge Nf\).
+\end{proof}
+
+\section{Proof of parts C and D}\label{jt:sec:proofC}
+
+\begin{proof}[Proof of C1]
+On \((0,V)\), \(s\mapsto(V-s)^{-1/2}\) is strictly convex and \(\rho\) is
+strictly convex, so \(\Psi(V,\cdot)\) is strictly concave. It tends to
+\(-\infty\) as \(s\downarrow0\) and is continuous on \((0,V-\kappa]\), so the
+supremum is attained at a unique point. At \(s=V-\kappa\) the value is
+\(-\chi\rho(s)<0\). Hence if \(\Phi^*(V)\ge0\) the maximizer is interior, and
+it is the unique zero of \(\partial_s\Psi\), which is \eqref{jt:eq:foc}.
+\end{proof}
+
+\begin{proof}[Proof of C2]
+Let \(\{V:\Phi^*(V)\ge F\}\ne\emptyset\) and take \((V_n,s_n)\in\mathcal D\)
+with \(\Psi(V_n,s_n)\ge F\) and \(V_n\downarrow\VJ(F)\). Since
+\(\Psi\ge0\), \(\chi\rho(s_n)\le c(V_n)\le\bar c\), so
+\(s_n\ge s(\bar c/\chi)>0\). Since \(s_n<V_n\le V_1\) and \(\rho\) is
+decreasing, \(1-\sqrt{\kappa/(V_n-s_n)}\ge\chi\rho(V_1)/\bar c>0\), so
+\(V_n-s_n\) is bounded away from \(\kappa\). A subsequence converges to a
+point \((\bar V,\bar s)\) with \(\bar s>0\), \(\bar V-\bar s>\kappa\),
+\(\bar V=\VJ(F)\le V_1<V_0\), and \(\Psi(\bar V,\bar s)\ge F\) by continuity.
+So the infimum is attained. If \(\Psi(\bar V,\bar s)>F\), or if \(\bar s\)
+did not maximize \(\Psi(\bar V,\cdot)\), continuity would give a feasible
+point with a smaller \(V\). Hence \(\bar s=s^*(\bar V)\) and
+\(\Psi(\bar V,\bar s)=F\). For monotonicity, \(\Psi\) is strictly decreasing
+in \(\chi\) (as \(\rho>0\)) and in \(k\), and the constraint \(\Psi\ge F\)
+tightens strictly with \(F\); in each case the minimizer for the larger
+parameter is feasible with strict slack for the smaller one, and the previous
+argument yields a strictly smaller floor.
+\end{proof}
+
+\begin{proof}[Proof of C3]
+Write \(V=\VJ(F)\), \(s=s_{\mathrm J}\), \(g=V-s>\kappa\),
+\(r=\sqrt{\kappa/g}\in(0,1)\). From \(\Psi(V,s)=F\),
+\[
+ F+\chi\rho(s)=c(V)(1-r)<c(V)\le c(s),
+\]
+because \(c\) is nonincreasing and \(s<V\). So \(s\) belongs to the set
+defining \(V_{\mathrm I}(F)\), with strict inequality. That set is closed in
+\((0,V_0)\) and bounded away from \(0\), since \(\rho(s')\to\infty\) as
+\(s'\downarrow0\); at its minimum the inequality holds with equality by
+continuity. Hence \(s>V_{\mathrm I}(F)\). Similarly, since \(g<V\) and
+\(\chi\rho(s)>0\),
+\[
+ F<c(V)(1-r)\le c(g)\bigl(1-\sqrt{\kappa/g}\bigr),
+\]
+so \(g\) lies in the set defining \(V_{\mathrm{IV}}(F)\) with strict
+inequality. At the minimum of that set the inequality is an equality if
+\(F>0\), and the minimum is \(\kappa<g\) if \(F=0\). Hence
+\(g>V_{\mathrm{IV}}(F)\), and \(V=s+g>V_{\mathrm I}(F)+V_{\mathrm{IV}}(F)\).
+For the explicit bound, \(\chi\rho(s)<c(V)-F\le\bar c-F\) gives
+\(s>s((\bar c-F)/\chi)\) because \(s(\cdot)\) is decreasing, and
+\(1-r>F/c(V)\ge F/\bar c\) gives \(g>\kappa/(1-F/\bar c)^2\).
+\end{proof}
+
+\begin{proof}[Proof of C4 and D3]
+Let \(a=0\). Then \(c\equiv\bar c\), \(\rho(s)=\Sigma/s^2\), and
+\(\Psi(V,s)\ge F\) is equivalent to
+\[
+ u(s):=1-\varphi-\frac{\theta}{s^2}>0\quad\text{and}\quad
+ V\ge h(s):=s+\frac{\kappa}{u(s)^2}.
+\]
+Hence \(\VJ(F)=\inf\{h(s):s>s_{\mathrm I}\}\) with
+\(s_{\mathrm I}=\sqrt{\theta/(1-\varphi)}\). We have
+\(h'(s)=1-4\kappa\theta\,(s\,u(s))^{-3}\), and
+\(s\,u(s)=(1-\varphi)s-\theta/s\) increases strictly from \(0\) at
+\(s_{\mathrm I}\) to \(\infty\). So \(h'\) is negative and then positive, and
+the unique minimizer solves \(s\,u(s)=\omega\), that is
+\((1-\varphi)s^2-\omega s-\theta=0\), whose positive root is
+\(s_{\mathrm J}\) in \eqref{jt:eq:closed}. There \(u=\omega/s_{\mathrm J}\) and
+\(g_{\mathrm J}=\kappa/u^2=\kappa s_{\mathrm J}^2/\omega^2\). The two
+single-cost floors follow from their definitions:
+\(\chi\Sigma/s^2+F\le\bar c\) if and only if \(s\ge s_{\mathrm I}\), and
+\(\bar c(1-\sqrt{\kappa/g})\ge F\) if and only if
+\(g\ge\kappa/(1-\varphi)^2\).
+
+For D3, \(s_{\mathrm J}>g_{\mathrm J}\) if and only if
+\(s_{\mathrm J}<\omega^2/\kappa\). The quadratic
+\(Q(t)=(1-\varphi)t^2-\omega t-\theta\) is negative on \((0,s_{\mathrm J})\)
+and positive on \((s_{\mathrm J},\infty)\), so this holds if and only if
+\(Q(\omega^2/\kappa)>0\). Using \(\omega^3=4\kappa\theta\),
+\(Q(\omega^2/\kappa)=\theta\bigl(4(1-\varphi)\omega/\kappa-5\bigr)\), which is
+positive if and only if \(64(1-\varphi)^3\omega^3>125\kappa^3\), that is
+\(256\,\theta(1-\varphi)^3>125\,\kappa^2\). Equality of the wedges corresponds
+to equality here.
+\end{proof}
+
+\begin{proof}[Proof of D1, D2 and D4]
+Let \(a>0\). If \(\Sigma\le4ak\) then \(V_0\le\kappa\) and \(\mathcal D\) is
+empty, so part A excludes solvent profiles. Let \(\Sigma>4ak\) and fix
+\(s\in(0,V_0-\kappa)\), so \(\hat\Sigma:=A(s)>4ak\) and
+\(\hat g_0:=\hat\Sigma/(2a)>\kappa\). For \(g\in[\kappa,\hat g_0)\) put
+\(\hat\Phi(g)=c(s+g)(1-\sqrt{\kappa/g})
+=\sigma_z\sqrt{\hat\Sigma-2ag}\,(1-\sqrt{\kappa/g})\). Differentiation gives
+\begin{equation}\label{jt:eq:phihat}
+ \hat\Phi'(g)=\frac{\sigma_z}{2\sqrt{\hat\Sigma-2ag}}
+ \Bigl(\frac{\hat\Sigma\sqrt\kappa}{g^{3/2}}-2a\Bigr),
+\end{equation}
+so \(\hat\Phi\) increases strictly up to
+\(\hat g_1=(\kappa\hat g_0^2)^{1/3}\in(\kappa,\hat g_0)\) and decreases
+strictly afterwards. At \(\hat g_1\), \(\sqrt{\kappa/\hat g_1}=\hat g_1/\hat
+g_0=(4ak/\hat\Sigma)^{1/3}\), hence
+\[
+ \max_g\hat\Phi=\sigma_z\sqrt{\hat\Sigma}\Bigl(1-\frac{\hat g_1}{\hat g_0}\Bigr)^{3/2}
+ =\sigma_z\bigl(\hat\Sigma^{1/3}-(4ak)^{1/3}\bigr)^{3/2},
+\]
+and \(\max_g\Psi(s+g,s)=W_1(s)\). The function \(W_1\) is continuous on
+\((0,V_0-\kappa)\), tends to \(-\infty\) at \(0\) and to
+\(-\chi\rho(V_0-\kappa)<0\) at the right end, so its supremum \(\FcJ\) is
+attained whenever it is nonnegative. (The function \(W_1\) need not be
+concave and may have several critical points; a negative supremum can be
+approached at the right end without being attained.) Also
+\(\sup_{\mathcal D}\Psi=\sup_sW_1(s)\) because points of \(\mathcal D\)
+with \(s\ge V_0-\kappa\) do not exist. By parts A and B a regular solvent
+profile with charge \(F\) exists if and only if \(\Psi\ge F\) somewhere on
+\(\mathcal D\), that is \(F\le\FcJ\). Next, \(W_1(s)>0\) if and only if
+\(\chi<\sigma_zs^2(A(s)^{1/3}-(4ak)^{1/3})^{3/2}/A(s)\), and the right side
+is continuous, positive, and tends to \(0\) at both ends of the interval, so
+its maximum \(\chi_{\mathrm c}\) is attained; thus \(\FcJ>0\) if and only if
+\(\chi<\chi_{\mathrm c}\). If \(F>\FcJ\) no insider can be present in a
+solvent profile; then \(x\equiv0\), \(Q\) is noise, \(p_t=\E[\mu_t\mid\cQ_0]\)
+and \(\E e_t^2\to V_0\). If \(\FcJ\ge0\), then \(\VJ(\FcJ)=s+\hat g_1\) for a
+maximizer \(s\) of \(W_1\), and \(V_0-\VJ(\FcJ)=\hat g_0-\hat g_1>0\), so the
+smallest attainable error jumps at \(\FcJ\).
+
+Let \(a=0\). Then \(\Psi<\bar c\) on \(\mathcal D\), and
+\(\Psi(V,s)\to\bar c\) along \(s\to\infty\), \(V-s\to\infty\). So
+\(\Psi\ge F\) is solvable if and only if \(F<\bar c\), which is D2.
+
+D4 is the statement that a sum of nonnegative terms vanishes if and only if
+each term does: \((c(V)-m)(1-r)=0\) means \(m=c(V)\) because \(r<1\);
+\((m-rGT)^2=0\) means \(T=m/(rG)=c(V)/\sqrt{\kappa G}\); and equality in
+\eqref{jt:eq:titu} means \(X_i=m_i^2/G\) for all \(i\) and proportionality of
+\((m_i)\) and \((T_i)\). On the floor, C2 adds \eqref{jt:eq:foc}.
+\end{proof}
+
+\section{The strategic game and the proof of part E}\label{jt:sec:proofE}
+
+Throughout this section \(a>0\).
+
+\begin{definition}[Trading game with a common report]\label{jt:def:trading}
+Let \(N\ge1\) insiders share one channel of rate \(\rho\), with
+\(s=s(\rho)\in(0,V_0)\), common estimate \(\hmu\) as in the proof of part B,
+and stationary initial information. Write \(\hat\Sigma=\rho s^2=A(s)\). A
+\emph{stationary linear profile} is \((b_i,T_i)_{i\le N}\), \(\lambda\ge0\),
+\(g>0\) with \(b_i\ge0\), \(T_i>0\) if \(b_i>0\), such that prices and orders
+follow
+\[
+ dp_t=-ap_t\,dt+\lambda\,dQ_t,\qquad x_{i,t}=b_iw_t,\qquad w_t=\hmu_t-p_t ,
+\]
+an insider with \(b_i=0\) being inactive with zero capacity and zero payoff.
+It is \emph{Bayes consistent} if, with \(b=\sum_ib_i\),
+\begin{equation}\label{jt:eq:bayes}
+ \lambda=\frac{bg}{\sigma_z^2},\qquad 2(a+\lambda b)g=\hat\Sigma+\lambda^2\sigma_z^2 .
+\end{equation}
+Given the profile, a \emph{deviation} of insider \(i\) is a capacity \(T>0\)
+and an order rate \(x_i\) progressively measurable with respect to \(\bG\),
+adapted to \(\cG^i\), and satisfying
+\(\E\int_0^Hx_{i,t}^2dt<\infty\) for all \(H\), or inactivity. Under a
+deviation the price rule \(\lambda\) and the rivals' feedback rules
+\(x_l=b_lw\) stay fixed. Insider \(i\)'s payoff is
+\[
+ \mathcal J_i=\limsup_{H\to\infty}\Bigl\langle x_i(\mu-p)-\frac{x_i^2}{2T}\Bigr\rangle_H-kT ,
+\]
+and \(0\) under inactivity. A \emph{stationary linear equilibrium} is a Bayes
+consistent stationary linear profile from which no insider has a deviation
+with a strictly larger payoff. It is \emph{active} if \(b>0\).
+\end{definition}
+
+The first condition in \eqref{jt:eq:bayes} is the Kalman gain and the second is
+the stationary variance of \(w\). By the argument in the proof of part B,
+they are equivalent to \(p_t=\E[\mu_t\mid\cQ_t]\) with \(\E w_t^2=g\) on the
+path of the profile. Eliminating \(\lambda\),
+\begin{equation}\label{jt:eq:bg}
+ b^2g^2=\sigma_z^2(\hat\Sigma-2ag),\qquad
+ \lambda b=\hat q(g)=\frac{\hat\Sigma-2ag}{g}.
+\end{equation}
+Capacity deviations are private: the price rule does not respond to them.
+
+\begin{lemma}[Best response]\label{jt:lem:br}
+Fix \(\lambda>0\), rivals' slopes with \(\eta:=a+\lambda\sum_{l\ne i}b_l>0\), and
+let \(D=\hat\Sigma+\lambda^2\sigma_z^2\). For \(z\ge0\) put
+\(U(z)=D/(2(\eta+\lambda z))\).
+\begin{enumerate}
+\item[(i)] For a fixed capacity \(T>0\) let
+\[
+ h=\frac{(T\lambda+\eta)-\sqrt{\eta^2+2\eta T\lambda}}{2T\lambda^2}>0,\qquad
+ z_T=T(1-2\lambda h)=\frac{\sqrt{\eta^2+2\eta T\lambda}-\eta}{\lambda}>0 .
+\]
+Every admissible order rate gives
+\(\limsup_H\av{x_i(\mu-p)-x_i^2/(2T)}_H\le hD\), with equality for
+\(x_i=z_Tw\).
+\item[(ii)] The supremum of \(\mathcal J_i\) over all deviations equals
+\(\max\{0,\sup_{z\ge0}\psi(z)\}\) with
+\(\psi(z)=z\bigl(U(z)-\sqrt{\kappa U(z)}\bigr)\). If \(U(0)\le\kappa\) it
+equals \(0\), and no active deviation has a positive payoff. If
+\(U(0)>\kappa\), \(\psi\) has a unique maximizer \(z^*>0\), characterized by
+\begin{equation}\label{jt:eq:br}
+ \eta=\Bigl(\eta+\frac{\lambda z^*}{2}\Bigr)\sqrt{\frac{\kappa}{U(z^*)}},
+\end{equation}
+\(\psi(z^*)>0\), and the supremum is attained by \(x_i=z^*w\) with capacity
+\(T=z^*\sqrt{U(z^*)/\kappa}\), and by no other pair of a linear rule and a
+capacity.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Under any deviation, \(\cG^i_t\subseteq\sigma(\bG_0,Y_u,W_u:u\le t)\) and
+\(\E[\mu_t\mid\cG^i_t]=\hmu_t\), because \(\hmu_t\) is a functional of
+\(\bG_0\) and \(Y\), and \(W\) is independent of \((\mu,Y,\bG_0)\). Hence
+\(\E[x_{i,t}(\mu_t-p_t)]=\E[x_{i,t}w_t]\). From the dynamics of \(\hmu\) and
+\(p\),
+\[
+ dw_t=-(\eta\,w_t+\lambda x_{i,t})\,dt+dn_t,\qquad
+ n_t=\sqrt\rho\,s\,\tilde I_t-\lambda\sigma_zW_t,\qquad d\langle n\rangle_t=D\,dt .
+\]
+Square integrability of \(x_i\) and Gronwall's inequality give
+\(\sup_{t\le H}\E w_t^2<\infty\). The number \(h\) is the smaller root of
+\(2T\lambda^2h^2-2(T\lambda+\eta)h+T/2=0\), equivalently
+\(T(1-2\lambda h)^2=4h\eta\). By It\^o's formula and this relation,
+\begin{align*}
+ d(hw_t^2)&=\bigl(-2hw_t(\eta w_t+\lambda x_{i,t})+hD\bigr)dt+2hw_t\,dn_t,\\
+ x_iw-\frac{x_i^2}{2T}-2hw(\eta w+\lambda x_i)
+ &=-\frac{(x_i-z_Tw)^2}{2T},
+\end{align*}
+and the stochastic integral \(\int2hw\,dn\) is a martingale. Taking
+expectations and averaging,
+\[
+ \Bigl\langle x_iw-\frac{x_i^2}{2T}\Bigr\rangle_H
+ =hD-\frac{\av{(x_i-z_Tw)^2}_H}{2T}-\frac{h(\E w_H^2-\E w_0^2)}{H}
+ \le hD+\frac{h\,\E w_0^2}{H}.
+\]
+For \(x_i=z_Tw\) the process \(w\) is a stable Ornstein--Uhlenbeck process
+since \(\eta+\lambda z_T>0\), so \(\E w_H^2\) is bounded and the average
+converges to \(hD\).
+
+(ii) A linear rule \(x_i=zw\) with \(z\ge0\) gives stationary variance
+\(U(z)\) and average gain \(\phi_T(z)=zU(z)-z^2U(z)/(2T)\). By (i),
+\(hD=\max_{z\ge0}\phi_T(z)\). Therefore
+\[
+ \sup_{T>0}\bigl(hD-kT\bigr)=\sup_{z\ge0}\sup_{T>0}
+ \Bigl(zU(z)-\frac{z^2U(z)}{2T}-kT\Bigr)=\sup_{z\ge0}\psi(z),
+\]
+where the inner supremum is attained only at \(T=z\sqrt{U(z)/\kappa}\) when
+\(z>0\), and the value at \(z=0\) is approached as \(T\downarrow0\).
+Differentiating, with \(\varrho(z)=\sqrt{\kappa/U(z)}\) and
+\(U'=-\lambda U/(\eta+\lambda z)\),
+\[
+ \psi'(z)=\frac{U(z)}{\eta+\lambda z}\Bigl[\eta-\Bigl(\eta+\frac{\lambda z}{2}\Bigr)\varrho(z)\Bigr].
+\]
+The bracket is strictly decreasing in \(z\), because \(\varrho\) is strictly
+increasing, and tends to \(-\infty\). At \(z=0\) it equals
+\(\eta(1-\sqrt{\kappa/U(0)})\). If \(U(0)\le\kappa\) then \(\psi'<0\) on
+\((0,\infty)\) and \(\psi<\psi(0)=0\) there. If \(U(0)>\kappa\) the bracket
+has a unique zero \(z^*>0\), which is the unique maximizer, and
+\(\psi(z^*)>\psi(0)=0\).
+\end{proof}
+
+\begin{proposition}[Equilibrium of the trading game]\label{jt:prop:eq}
+Statement (E1) of Theorem~\ref{jt:thm:joint} holds. In the equilibrium,
+\(b_i=b/N\) with \(b=c(V_N)/g_N\), \(\lambda=c(V_N)/\sigma_z^2\) and
+\(T_i=b_i\sqrt{g_N/\kappa}\). If \(A(s)\le4ak\), the only stationary linear
+equilibrium is inactive.
+\end{proposition}
+
+\begin{proof}
+\emph{Necessity.} Let an active equilibrium be given. Then \(\lambda>0\) and
+\eqref{jt:eq:bg} gives \(\lambda b=\hat q(g)>0\), so \(g<\hat g_0=\hat\Sigma/(2a)\).
+For each \(i\), \(\eta_i=a+\lambda(b-b_i)\ge a>0\) and \(U_i(b_i)=D/(2(a+\lambda
+b))=g\) by \eqref{jt:eq:bayes}. Put \(r=\sqrt{\kappa/g}\) and \(y_i=\lambda b_i\).
+If \(b_i>0\), Lemma~\ref{jt:lem:br}(ii) requires \(U_i(0)>\kappa\) and
+\eqref{jt:eq:br} at \(z^*=b_i\): \(\eta_i=(\eta_i+y_i/2)r\). As \(\eta_i>0\) and \(y_i>0\)
+this forces \(r<1\), and with \(\eta_i=a+\hat q-y_i\),
+\begin{equation}\label{jt:eq:yi}
+ (a+\hat q-y_i)(1-r)=\frac{y_ir}{2},\qquad\text{so}\qquad
+ y_i=\frac{(a+\hat q)(1-r)}{1-r/2}.
+\end{equation}
+If some \(b_l=0\), then \(\eta_l=a+\lambda b\) and \(U_l(0)=g\); optimality of
+inactivity requires \(g\le\kappa\) by Lemma~\ref{jt:lem:br}(ii), contradicting
+\(r<1\). Hence all insiders are active, all \(y_i\) equal \(\hat q/N\), and
+substituting \(y_i=\hat q/N\) in \eqref{jt:eq:yi} and rearranging gives
+\eqref{jt:eq:gap} with \(g\in(\kappa,\hat g_0)\). In particular
+\(\hat\Sigma>2a\kappa=4ak\).
+
+\emph{The root.} The left side \(L(g)=\sqrt{g/\kappa}-1\) of \eqref{jt:eq:gap}
+is strictly increasing with \(L(\kappa)=0\). The map
+\(q\mapsto q/(2(Na+(N-1)q))\) is strictly increasing on \([0,\infty)\) and
+\(\hat q\) is strictly decreasing in \(g\), so the right side
+\(\mathcal R_N(g)\) is strictly decreasing, with \(\mathcal R_N(\kappa)>0\)
+if and only if \(\hat\Sigma>4ak\), and \(\mathcal R_N(\hat g_0)=0<L(\hat
+g_0)\). Thus \eqref{jt:eq:gap} has a root in \((\kappa,\hat g_0)\) if and only
+if \(\hat\Sigma>4ak\), and then exactly one, \(g_N\).
+
+\emph{Sufficiency.} Let \(\hat\Sigma>4ak\), \(g=g_N\), and define \(b\) by
+\eqref{jt:eq:bg}, \(b_i=b/N\), \(\lambda=bg/\sigma_z^2\),
+\(T_i=b_i\sqrt{g/\kappa}\). Then \eqref{jt:eq:bayes} holds. For each \(i\),
+\(\eta_i=a+(N-1)\hat q/N>0\), \(U_i(b_i)=g\) and \(U_i(0)>U_i(b_i)=g>\kappa\).
+Equation \eqref{jt:eq:gap} is \eqref{jt:eq:yi} with \(y_i=\hat q/N\), which is
+\eqref{jt:eq:br} at \(z^*=b_i\). By Lemma~\ref{jt:lem:br}(ii), \((b_i,T_i)\) attains
+the supremum of \(\mathcal J_i\) over all deviations. Uniqueness within
+stationary linear profiles follows from the necessity part and the
+uniqueness in Lemma~\ref{jt:lem:br}(ii).
+
+\emph{Inactive profiles.} If \(b=0\) then \(\lambda=0\), \(g=\hat g_0\) and a
+deviation to \(x_i=zw\) with capacity \(z\sqrt{\hat g_0/\kappa}\) earns
+\(z(\hat g_0-\sqrt{\kappa\hat g_0})\). This is unbounded in \(z\) if
+\(\hat g_0>\kappa\), so the inactive profile is not an equilibrium when
+\(\hat\Sigma>4ak\). If \(\hat g_0\le\kappa\), the inactive profile is an equilibrium: with
+\(\lambda=0\) the process \(w\) does not depend on the deviator's orders and
+\(\E w_t^2=\hat g_0\), so for any deviation the Cauchy--Schwarz inequality
+gives \(\av{x_iw}_H-\av{x_i^2}_H/(2T)\le\sup_{X\ge0}\{\sqrt{X\hat g_0}-X/(2T)\}
+=T\hat g_0/2\) and the payoff is at most \(T(\hat g_0-\kappa)/2\le0\). By the
+necessity part no active equilibrium exists in this case.
+
+\emph{Profit and monotonicity.} Each insider earns
+\(\psi_i(b_i)=b_i(g-\sqrt{\kappa g})\), so
+\(N\pi_N=bg(1-\sqrt{\kappa/g})=\sigma_z\sqrt{\hat\Sigma-2ag}\,(1-\sqrt{\kappa/g})
+=c(s+g)(1-\sqrt{\kappa/g})=\hat\Phi(g_N)\). For \(q>0\),
+\(\mathcal R_N\) is strictly decreasing in \(N\), so \(g_{N+1}<g_N\). For
+\(N\ge2\), \(\mathcal R_N\le1/(2(N-1))\), hence
+\begin{equation}\label{jt:eq:gNbound}
+ \sqrt{\frac{g_N}{\kappa}}\le1+\frac1{2(N-1)},\qquad
+ 1-\sqrt{\frac{\kappa}{g_N}}\le\frac1{2N-1},
+\end{equation}
+and \(g_N\downarrow\kappa\). For \(N=1\), \eqref{jt:eq:gap} reads
+\(\sqrt{g/\kappa}=\hat g_0/g\), so \(g_1=\hat g_1\). By \eqref{jt:eq:phihat},
+\(\hat\Phi\) is strictly increasing on \([\kappa,\hat g_1]\), which contains
+all \(g_N\); hence \(N\pi_N=\hat\Phi(g_N)\) is strictly decreasing in \(N\).
+\end{proof}
+
+\begin{definition}[Research club and free entry]\label{jt:def:club}
+There is an unbounded pool of identical potential insiders and \(f>0\).
+\emph{Stage 1.} A number \(N\) of insiders enter; \(N\) is publicly observed
+and each entrant pays \(f\) per unit time. \emph{Stage 2.} The entrants
+commission one common report, choosing its error \(s\in(0,V_0)\) or no report
+at all, and share the cost \(\chi\rho(s)\) equally. \emph{Stage 3.} They play
+the trading game of Definition~\ref{jt:def:trading}, and the active stationary
+linear equilibrium is played whenever it exists. Let
+\[
+ \mathcal W_N(s)=N\pi_N(s)-\chi\rho(s)\quad(0<s<V_0-\kappa),\qquad
+ u_N=\frac1N\max\Bigl\{0,\ \sup_{0<s<V_0-\kappa}\mathcal W_N(s)\Bigr\}.
+\]
+Since members are symmetric, the club chooses \(s\) to maximize
+\(\mathcal W_N\), and buys no report if the supremum is not positive. A
+\emph{club equilibrium} is a number \(N^*\ge0\) with
+\(u_{N^*}\ge f>u_{N^*+1}\) (with \(u_0=\infty\)) together with a maximizer
+\(s^*\) of \(\mathcal W_{N^*}\) if \(N^*\ge1\).
+\end{definition}
+
+For \(s\ge V_0-\kappa\) no active trading equilibrium exists
+(Proposition~\ref{jt:prop:eq}), so a report of that quality only costs money and
+the restriction of the supremum to \(s<V_0-\kappa\) is without loss.
+
+\begin{proof}[Proof of E2 to E4]
+By Proposition~\ref{jt:prop:eq} and \eqref{jt:eq:gap}, \(g_N(s)\) is the root of
+an equation that is continuous in \((g,s)\) and strictly monotone in \(g\),
+so \(s\mapsto g_N(s)\) and \(\mathcal W_N\) are continuous on
+\((0,V_0-\kappa)\). Moreover
+\(\mathcal W_N(s)=\hat\Phi(g_N(s))-\chi\rho(s)=\Psi(s+g_N(s),s)\).
+
+\emph{E2.} For \(N=1\), \(g_1=\hat g_1\) maximizes \(\hat\Phi\), so
+\(\mathcal W_1=W_1\) and \(u_1=\max\{0,\FcJ\}\). For each \(s\),
+\(N\pi_N(s)\) is strictly decreasing in \(N\), so
+\(\sup_s\mathcal W_{N+1}\le\sup_s\mathcal W_N\). As \(s\downarrow0\),
+\(\mathcal W_N\to-\infty\); as \(s\uparrow V_0-\kappa\), \(g_N(s)\in(\kappa,
+\hat g_0(s))\) with \(\hat g_0(s)\downarrow\kappa\), so
+\(\hat\Phi(g_N(s))\to0\) and \(\mathcal W_N(s)\to-\chi\rho(V_0-\kappa)<0\).
+Hence a positive supremum is attained. If \(u_{N+1}>0\), let \(s'\) attain
+\(\sup\mathcal W_{N+1}\); then \(\sup\mathcal W_N\ge\mathcal W_N(s')>
+\mathcal W_{N+1}(s')\), so \(Nu_N>(N+1)u_{N+1}\) and \(u_N>u_{N+1}\). By
+\eqref{jt:eq:gNbound}, \(\hat\Phi(g_N(s))\le\bar c/(2N-1)\) for all \(N\ge1\)
+and all \(s\), while \(\chi\rho(s)>\chi\rho(V_0-\kappa)=4ak\chi/(V_0-\kappa)^2\).
+So \(\sup\mathcal W_N\le0\) as soon as
+\(\bar c/(2N-1)\le4ak\chi/(V_0-\kappa)^2\), which is the stated bound.
+Finally \(u_1>0\) if and only if \(\chi<\chi_{\mathrm c}\) by D1.
+
+\emph{E3.} The sequence \((u_N)\) is strictly decreasing while positive and
+vanishes for \(N>\bar N\). So for \(f>0\) the condition
+\(u_{N^*}\ge f>u_{N^*+1}\) determines \(N^*\) uniquely:
+\(N^*=0\) if \(f>u_1\), and otherwise \(N^*=\max\{N:u_N\ge f\}\le\bar N\). If
+\(N^*=0\) there is no informed trading and the error is \(V_0\) as in D1. If
+\(f\le u_{\bar N}\) then \(N^*=\bar N\) and the continuation does not involve
+\(f\).
+
+\emph{E4.} At a club equilibrium with \(N^*\ge1\),
+\(\Psi(V^*,s^*)=\mathcal W_{N^*}(s^*)=N^*u_{N^*}\ge N^*f\), so
+\(\Phi^*(V^*)\ge N^*u_{N^*}\) and \(V^*\ge\VJ(N^*u_{N^*})\). The remaining
+inequalities hold because \(\VJ\) is nondecreasing. The equilibrium profile
+is also a regular solvent profile in the sense of part A, with
+\(C_R=\chi\rho(s^*)\) and \(\Pi=N^*(u_{N^*}-f)\). For \(N^*=1\),
+\(\Psi(V^*,s^*)=\FcJ=\max_{\mathcal D}\Psi\); if the maximizer is unique then
+\(\{V:\Phi^*(V)\ge\FcJ\}=\{V^*\}\) and \(V^*=\VJ(\FcJ)\).
+\end{proof}
+
+\begin{remark}[Why part E excludes \(a=0\)]
+For a Brownian fundamental \(A(s)=\Sigma\) for every \(s\): the diffusion of
+the report equals the diffusion of the fundamental whatever the quality of
+the report. The gap equation and the operating profit then do not depend on
+\(s\), and the club's payoff increases as the report gets worse and cheaper,
+without a maximizer. Parts A to D hold for \(a=0\); the research choice of
+the club is not well posed there.
+\end{remark}
+
+\section{Verification}\label{jt:sec:verification}
+
+
+\paragraph{Formal core.}
+The real-algebraic steps of the proofs are formalized in Lean~4 with Mathlib
+in the core module \texttt{JointBudgetCore.lean} (24 theorems, no
+\texttt{sorry}, axioms \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound} only). It contains the Cauchy--Schwarz step
+\eqref{jt:eq:titu} for finite sums, the capacity identity \eqref{jt:eq:amgm}, the
+budget identity \eqref{jt:eq:identity}, the implication from solvency and the
+three inequalities of Step~4 to \eqref{jt:eq:J} and to
+\(2(F+C_R+kT)\le TG\), the root \(s(R)\), the filter consistency relation
+\eqref{jt:eq:bg}, the completion of the square in Lemma~\ref{jt:lem:br}(i) and the
+properties of \(h\) and \(z_T\), the symmetric solution of \eqref{jt:eq:yi}, and
+the closed form \eqref{jt:eq:closed} with its first-order condition, the
+ordering of the roots, the regime boundary D3 and superadditivity for
+\(a=0\). The formal file takes the probabilistic inputs (solvency,
+\(m\le c(V)\), \(X_i\ge m_i^2/G\)) as hypotheses. It contains no filtering,
+no stochastic control and no existence statement. The algebra of the
+sharp superadditivity bound of Theorem~\ref{fl:thm:C} is formalized
+separately in \texttt{JointFourLawsCore.lean}
+(Remark~\ref{fl:rem:ystar}).
+
+\paragraph{Numerical checks.}
+A numerical suite (70 checks, all passing)
+verifies part B by solving the stationary Lyapunov equation of the linear
+system and, independently, the algebraic Riccati equation of the market
+maker's two-dimensional filter (residuals below \(2\cdot10^{-14}\) over 204
+parameter draws). It tests part A on 1200 random heterogeneous linear
+profiles with a common report and on 900 profiles in which two or three
+insiders hold independent private channels and the market maker runs the
+exact multi-dimensional filter; no violation of \eqref{jt:eq:J} occurs and the
+identity \eqref{jt:eq:identity} holds to \(10^{-15}\). It compares
+\eqref{jt:eq:closed} with direct minimization at 50 digits, tests D3 on both
+sides of the boundary, checks C1 to C3 and D1 for \(a>0\), verifies the best
+response of Proposition~\ref{jt:prop:eq} by brute-force optimization over slopes
+and capacities within the linear class, and confirms the stationary moments
+of one profile by Euler simulation. The verification of optimality against
+nonlinear deviations rests on the proof of Lemma~\ref{jt:lem:br} alone.
+
+\paragraph{A benchmark.}
+Let \(\Sigma=\sigma_z=1\), \(a=1/4\), \(k=1/10\), \(\chi=1/50\), so
+\(V_0=2\) and \(\kappa=0.2\). Then \(\FcJ=0.23817\), attained at
+\(s=0.5526\), \(g=0.7483\), and \(\chi_{\mathrm c}=0.61399\).
+Table~\ref{jt:tab:floor} gives the joint floor, the single-cost floors and the
+explicit bound of C3. Table~\ref{jt:tab:club} gives the club equilibrium for
+selected \(N\); here \(\bar N=67\), while the (loose) bound in E2 gives
+\(\bar N<810.5\).
+
+\begin{table}[!htbp]
+\centering
+\caption{Joint floor in the benchmark.}\label{jt:tab:floor}
+\begin{tabular}{cccccc}
+\toprule
+\(F\) & \(\VJ(F)\) & \(s_{\mathrm J}\) & \(g_{\mathrm J}\) &
+\(V_{\mathrm I}+V_{\mathrm{IV}}\) & explicit bound\\
+\midrule
+0 & 0.6311 & 0.3236 & 0.3075 & 0.3389 & 0.3365\\
+0.05 & 0.6851 & 0.3430 & 0.3421 & 0.3656 & 0.3615\\
+0.10 & 0.7530 & 0.3669 & 0.3861 & 0.3973 & 0.3905\\
+0.20 & 0.9838 & 0.4451 & 0.5387 & 0.4834 & 0.4645\\
+0.30 & \(\infty\) & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Club equilibrium in the benchmark. The last column is the floor at
+the binding aggregate charge \(Nu_N\).}\label{jt:tab:club}
+\begin{tabular}{ccccccc}
+\toprule
+\(N\) & \(\rho_N\) & \(s\) & \(g_N\) & \(V^*_N\) & \(u_N\) & \(\VJ(Nu_N)\)\\
+\midrule
+1 & 2.369 & 0.5526 & 0.7483 & 1.3009 & \(2.38\cdot10^{-1}\) & 1.3009\\
+2 & 1.604 & 0.6490 & 0.3713 & 1.0203 & \(7.71\cdot10^{-2}\) & 0.8531\\
+3 & 1.114 & 0.7491 & 0.2899 & 1.0390 & \(3.17\cdot10^{-2}\) & 0.7455\\
+4 & 0.869 & 0.8231 & 0.2600 & 1.0831 & \(1.65\cdot10^{-2}\) & 0.7048\\
+8 & 0.490 & 1.0070 & 0.2252 & 1.2322 & \(3.24\cdot10^{-3}\) & 0.6577\\
+25 & 0.195 & 1.3200 & 0.2068 & 1.5268 & \(1.69\cdot10^{-4}\) & 0.6352\\
+67 & 0.086 & 1.5729 & 0.2021 & 1.7750 & \(1.50\cdot10^{-7}\) & 0.6311\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Entry can raise the pricing error]\label{jt:rem:nonmonotone}
+In Table~\ref{jt:tab:club} the equilibrium error falls from \(N=1\) to \(N=2\)
+and rises thereafter, towards the unconditional variance \(V_0=2\) as \(N\)
+approaches \(\bar N\). Competition drives the trading gap \(g_N\) to its
+lower limit \(\kappa\), but it also erodes the rent that finances the
+report, and the club responds by buying less research. The same pattern
+appears for \(\chi=0.005\) (minimum at \(N=3\), \(\bar N=270\)) and
+\(\chi=0.05\) (minimum at \(N=2\), \(\bar N=26\)). This is a numerical
+observation in the club model, not a theorem. It shows that the inequality
+\(V^*\ge\VJ(N^*u_{N^*})\) of E4 is far from tight for \(N^*\ge2\): the joint
+floor falls with entry while the equilibrium error does not.
+\end{remark}
+
+\section{What is not proved}\label{jt:sec:scope}
+
+\begin{enumerate}
+\item The lower bound of part A uses the Gaussian Ornstein--Uhlenbeck law of
+the fundamental and the linear Gaussian form of the research channels in an
+essential way: Lemma~\ref{jt:lem:info} identifies the best possible estimate
+through the Kalman--Bucy filter. With a non-Gaussian fundamental,
+Lemma~\ref{jt:lem:cap} survives but the function \(s(R)\) does not.
+\item The research cost is linear in the precision rate, and the precision of
+independent channels adds. A convex or concave cost changes \(\rho(s)\) and
+the closed form \eqref{jt:eq:closed}; the identity \eqref{jt:eq:identity} holds
+with \(\chi R\) replaced by any lower bound on the expenditure.
+\item Capacities and research rates are constant. A capacity that reacts to
+the state is outside the theorem.
+\item Insiders are risk neutral and the gain is the flow \(x(\mu-p)\). No
+risk tolerance enters; capacity takes its place in the cost-of-information
+inequality.
+\item Part A bounds markets in which insiders hold different private
+channels, but no equilibrium with heterogeneous private information is
+solved. Part E assumes one common report.
+\item Part E characterizes equilibria within stationary linear profiles with
+a fixed linear price rule. Deviations are unrestricted, but equilibria
+outside this class are not excluded, and the market maker is Bayesian only on
+the equilibrium path.
+\item The research club is one institution among several. A vendor charging
+fees, or individually purchased copies of the report, lead to different entry
+thresholds. Any of them satisfies part A, because part A uses only aggregate
+solvency.
+\item Outside \(a=0\) the floor \(\VJ\) has no closed form, and the boundary
+between information-dominated and capacity-dominated floors is exact only for
+\(a=0\). The sharp upper bound \(\VJ\le y_\star(V_{\mathrm I}+V_{\mathrm{IV}})\)
+of Theorem~\ref{fl:thm:C} is likewise proved only for \(a=0\). We do not prove that \(\Phi^*\) is single peaked when \(a>0\).
+\item The filtering theorems of Fujisaki, Kallianpur and Kunita and of Kalman
+and Bucy are cited, not reproved. The formal development covers the algebra
+only.
+\item No public information channel other than order flow is present.
+\item The single-cost bounds have well-known relatives in the literature,
+starting with \citet{grossmanstiglitz1980} and \citet{kyle1985}. Information
+acquisition in dynamic models of informed trading is studied by
+\citet{banerjeebreondrish2020,banerjeebreondrish2022}, for a single trader
+and a static value, without a capacity cost. \citet{davilaparlatore2021}
+study trading costs and price informativeness in competitive
+CARA--normal markets. \citet{chauvayanos2008} solve the stationary
+monopoly with a moving fundamental and free information, where the price
+error vanishes as the trading interval does; \citet{garleanupedersen2013}
+treat quadratic trading costs for a price taker;
+\citet{kyleobizhaevawang2018} obtain smooth trading among several
+overconfident traders with given signal precision; and \citet{cetin2025}
+treats a quadratic penalty for one insider with a static value. Speed and
+fundamental research are studied with other information structures by
+\citet{biaisfoucaultmoinas2015}, \citet{foucaulthombertrosu2016},
+\citet{dugastfoucault2018}, \citet{baldaufmollner2020} and
+\citet{huangyueshen2021}. None of these states a budget identity over
+adapted strategies or the superadditive floor of this chapter.
+Markets for non-rival information are studied by
+\citet{admatipfleiderer1986,admatipfleiderer1988} and \citet{veldkamp2006}.
+In \citet{admatipfleiderer1988} a monopolistic seller of information to
+traders in a static Kyle market sells to a single buyer, because
+competition among buyers would dissipate the rent. None of these papers
+treats a research club in a continuous-time market with a moving
+fundamental and rented capacity, and the finite bound on the number of
+active members in part~E of Theorem~\ref{jt:thm:joint} is, to our
+knowledge, not in them. A targeted search found no prior statement of
+parts~A to~E.
+\end{enumerate}
+
+\endgroup

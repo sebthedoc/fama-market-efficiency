@@ -1,0 +1,393 @@
+
+% ===== module md =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\sign}{}\renewcommand{\sign}{\operatorname{sign}}
+\section{Sharp bounds on the monopoly rent factor and the residual error}\label{mod:md}
+
+\noindent
+Corollary~\ref{ng:cor:extremal} shows that in the continuous-time
+one-insider equilibrium the law \(F\) of the value enters the rent through
+the factor \(\kappa(F)\le1\) and the lifetime-weighted error through
+\(\phi^*(F)\ge\tfrac13\), and that
+\(\tfrac13+\tfrac2{15}(1-\kappa^2)\le\phi^*\le1-\tfrac23\kappa^2\) for every
+law. This section asks how far \(\kappa\) and \(\phi^*\) can move at given
+values of simple statistics of \(F\). It expresses both functionals
+directly in terms of \(F\) (Proposition~\ref{md:prop:functional}) and
+bounds them over symmetric laws with finite variance. In terms of
+\(\kappa\): \(\tfrac13+\tfrac{22}{105}(1-\kappa^2)\le\phi^*\le1-\tfrac23\kappa^2\),
+where the upper bound is a supremum for every \(\kappa\) and the lower
+bound is attained exactly when \(\kappa^2\ge3/5\)
+(Theorem~\ref{md:thm:kappa}). In terms of the first absolute moment
+\(m=\E|v|/\sqrt{\Sigma_0}\): \(\kappa\ge\sqrt{2/\pi}\,m\) and
+\(\phi^*\le1-\tfrac{4(\sqrt2-1)}{\pi}m^2\), both sharp, together with a
+sharp upper bound on \(\kappa\) (Theorems~\ref{md:thm:km}
+and~\ref{md:thm:phim}). In terms of the kurtosis \(K\in[1,3]\): the sharp
+upper envelope of \(\kappa\) (Theorem~\ref{md:thm:kurt}). For Student-\(t\)
+values with \(\nu_t\downarrow2\) degrees of freedom, \(\kappa^2\) vanishes
+linearly in \(\nu_t-2\) while \(1-\phi^*\sim\frac\pi2\sqrt{\nu_t-2}\)
+(Theorem~\ref{md:thm:tail}). The extreme point of the class at \(m=1\) is
+the two-point law, whose equilibrium and rent are due to
+\citet{backbaruch2004}. The exact infimum of \(\phi^*\) for
+\(\kappa^2<3/5\) and the exact infimum of \(\kappa\) at given kurtosis
+remain open.
+
+\subsection{Setting and the exact functionals}
+
+The value \(v\sim F\) has mean zero and variance \(\Sigma_0\in(0,\infty)\),
+and \(\xi\sim N(0,1)\). All statements of this section concern the
+equilibrium of Theorem~\ref{ng:thm:ct}, in which
+\(\xi\mid\mathcal F^Y_t\sim N(\hat\xi_t,e^{-2\nu t})\) and
+\(p_t=\E[v\mid\hat\xi_t]\); uniqueness of that equilibrium is not
+addressed, and for the discrete game see Section~\ref{mod:n1}.
+
+\emph{Notation.} In this section, and only here, \(h\) denotes the
+standardized quantile map \(h=F^{-1}\circ\Phi/\sqrt{\Sigma_0}\), that is
+the \(h\) of the preceding sections divided by \(\sqrt{\Sigma_0}\). It is
+nondecreasing with \(\E h(\xi)^2=1\), its Hermite coefficients satisfy
+\(c_j^2=w_j\), and \(\kappa=c_1=\E[\xi h(\xi)]\). The letter \(K\) denotes
+the kurtosis, \(m\) the standardized first absolute moment, \(\mu\) and
+\(\beta\) the two constants defined below, and \(\nu_t\) the degrees of
+freedom of a Student-\(t\) law (\(\nu\) remains the announcement rate).
+
+For \(\rho\in[0,1]\) let \((\xi,\xi')\) be standard normal with correlation
+\(\rho\) and \(R(\rho)=\E[h(\xi)h(\xi')]\). With
+\(\rho_t=1-e^{-2\nu t}=\operatorname{Var}\hat\xi_t\),
+Corollary~\ref{ng:cor:extremal} reads
+\begin{equation}\label{md:eq:path}
+ \frac{\E[(v-p_t)^2]}{\Sigma_0}=1-R(\rho_t),\qquad
+ \kappa=\E[\xi h(\xi)],
+\end{equation}
+\begin{equation}\label{md:eq:phi}
+ \phi^*=\nu\int_0^\infty e^{-\nu t}\,\frac{\E[(v-p_t)^2]}{\Sigma_0}\,dt=1-\int_0^1R(1-u^2)\,du .
+\end{equation}
+
+\begin{proposition}[functionals of \(F\)]\label{md:prop:functional}
+Put \(z_a=\Phi^{-1}(F(a))\), let \(\varphi\) be the normal density (zero at
+\(\pm\infty\)) and \(\Phi_2(\cdot,\cdot;\rho)\) the bivariate normal
+distribution function with correlation \(\rho\). Then
+\[
+ \kappa(F)=\frac1{\sqrt{\Sigma_0}}\int_{\mathbb R}\varphi(z_a)\,da,\qquad
+ R(\rho)=\frac1{\Sigma_0}\iint_{\mathbb R^2}\bigl[\Phi_2(z_a,z_b;\rho)-F(a)F(b)\bigr]\,da\,db,
+\]
+and with the Hermite weights \(w_j\) of Corollary~\ref{ng:cor:extremal},
+\(\kappa^2=w_1\) and
+\begin{equation}\label{md:eq:herm}
+ R(\rho)=\sum_{j\ge1}w_j\rho^{\,j},\qquad
+ \phi^*=\sum_{j\ge1}w_j(1-a_j),\qquad a_j=\int_0^1(1-u^2)^j\,du=\frac{(2j)!!}{(2j+1)!!}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The two displays are Hoeffding's covariance identity
+\(\operatorname{Cov}(X,Y)=\iint[P(X\le x,Y\le y)-P(X\le x)P(Y\le y)]\,dx\,dy\),
+applied to the pairs \((\xi,h(\xi))\) and \((h(\xi),h(\xi'))\), together
+with the identity of events
+\(\{h(\xi)\sqrt{\Sigma_0}\le a\}=\{\xi\le z_a\}\) and
+\(\int_{\mathbb R}[\Phi(\min(x,z))-\Phi(x)\Phi(z)]\,dx=\varphi(z)\).
+Mehler's formula \citep{mehler1866} gives \(R(\rho)=\sum_jw_j\rho^{\,j}\),
+and the formula for \(\phi^*\) follows from \eqref{md:eq:phi}.
+\end{proof}
+
+From here on \(F\) is symmetric, so \(h\) is odd and nondecreasing and
+\(w_j=0\) for even \(j\). Write \(U=|\xi|\), \(g=|h|\) (a nonnegative
+nondecreasing function of \(U\)), and
+\[
+ m=\E g(U)=\frac{\E|v|}{\sqrt{\Sigma_0}}\in(0,1],\quad K=\frac{\E v^4}{\Sigma_0^2}\in[1,\infty],\quad \mu=\E U=\sqrt{2/\pi},\quad \beta=\frac{4(\sqrt2-1)}{\pi}.
+\]
+
+\begin{lemma}[rare jumps]\label{md:lem:rare}
+Let \(h_0\in\{\xi,\sign\xi\}\) and \(b\in(0,1)\). For \(M>0\) let
+\(s_M=\sign(\xi)\mathbf 1\{|\xi|>M\}\), \(p_M=P(U>M)\), and
+\(h_M=b\,h_0+d_Ms_M\) with \(d_M>0\) fixed by \(\E h_M^2=1\). Each
+\(h_M\) is odd, nondecreasing and of unit variance, and as
+\(M\to\infty\)
+\begin{equation}\label{md:eq:rare}
+ \phi^*(h_M)\to 1-b^2\bigl(1-\phi^*(h_0)\bigr),\qquad \kappa(h_M)\to b\,\kappa(h_0),\qquad m(h_M)\to b\,m(h_0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\(\E[h_0s_M]=\E[|h_0|;U>M]\) equals \(2\varphi(M)\) or \(p_M\), in both
+cases \(o(\sqrt{p_M})\), so \(d_M^2p_M\to1-b^2\) and
+\(d_M\,\E[h_0s_M]\to0\). This gives the limits of \(\kappa\) (the
+contribution of the jump is \(d_M\E[U;U>M]\to0\)) and of \(m\) (the
+contribution is \(d_Mp_M\to0\)). For fixed \(\rho<1\), the cross terms of
+\(\E[h_M(\xi)h_M(\xi')]\) are
+\(b\,d_M\E[\E[h_0(\xi)\mid\xi']\,s_M(\xi')]\), bounded by
+\(b\,d_M\E[U;U>M]\) or \(b\,d_Mp_M\), and the jump term is at most
+\(d_M^2p_M\,P(|\xi'|>M\mid|\xi|>M)\to0\). Hence
+\(R_M(\rho)\to b^2R_0(\rho)\) on \([0,1)\), with \(0\le R_M\le1\), and
+\eqref{md:eq:phi} gives the first limit by dominated convergence.
+\end{proof}
+
+A share \(1-b^2\) of the variance placed in very rare, very large values
+carries no rent in the limit and is not learned before the announcement.
+In numerical examples the approach to the limit is slow, of order \(1/M\).
+
+\subsection{Bounds in the rent factor}
+
+\begin{theorem}[residual error at given rent factor]\label{md:thm:kappa}
+For every symmetric \(F\) and every \(t\),
+\[
+ 1-\kappa^2\rho_t-(1-\kappa^2)\rho_t^3\ \le\ \frac{\E[(v-p_t)^2]}{\Sigma_0}\ \le\ 1-\kappa^2\rho_t,
+\]
+and
+\[
+ \tfrac13+\tfrac{22}{105}(1-\kappa^2)\ \le\ \phi^*\ \le\ 1-\tfrac23\kappa^2 .
+\]
+The upper bound is the supremum of \(\phi^*\) at given \(\kappa\), for every
+\(\kappa\in(0,1]\); it is attained only at \(\kappa=1\). The lower bound is
+attained if and only if \(\kappa^2\ge3/5\). Hence \(\phi^*\ge1/3\), with
+equality only for the Gaussian law.
+\end{theorem}
+\begin{proof}
+\(R(\rho)=\kappa^2\rho+\sum_{j\ge3,\,j\text{ odd}}w_j\rho^{\,j}\) with
+\(\sum_{j\ge3}w_j=1-\kappa^2\); bound \(0\le\rho^{\,j}\le\rho^3\). In
+\eqref{md:eq:herm}, \(1-a_1=1/3\), \(1-a_j\) increases to \(1\), and
+\(1-a_3=19/35\). Sharpness above: Lemma~\ref{md:lem:rare} with
+\(h_0=\xi\) and \(b\to\kappa\) chosen so that \(\kappa(h_M)=\kappa\); the
+value \(1-\tfrac23\kappa^2\) itself would require \(w_j=0\) for
+\(1<j<\infty\) and is attained only if \(\kappa=1\). Equality below
+requires \(w_1+w_3=1\), that is
+\(h=\kappa\,\xi\pm\sqrt{1-\kappa^2}\,\mathrm{He}_3(\xi)/\sqrt6\).
+Monotonicity near infinity forces the plus sign, and then \(h'\ge0\)
+everywhere is equivalent to \(h'(0)\ge0\), which reads
+\(\kappa\ge3\sqrt{1-\kappa^2}/\sqrt6\), that is \(\kappa^2\ge3/5\).
+\end{proof}
+
+For \(\kappa^2<3/5\) the lower bound is valid but not sharp; the exact
+infimum there is open. For laws that are not symmetric the constant
+\(\tfrac{22}{105}\) must be replaced by the \(\tfrac2{15}\) of
+Corollary~\ref{ng:cor:extremal}.
+
+\subsection{Bounds in the first absolute moment}
+
+\begin{theorem}[rent factor]\label{md:thm:km}
+For \(\tau\in\mathbb R\) let \(g_\tau(U)=(U-\tau)_+\),
+\(m(\tau)=\E g_\tau/\sqrt{\E g_\tau^2}\) and
+\(\bar\kappa_1(m(\tau))=\E[Ug_\tau]/\sqrt{\E g_\tau^2}\). Then for every
+symmetric \(F\)
+\[
+ \mu\, m\ \le\ \kappa\ \le\ \bar\kappa_1(m) .
+\]
+The upper bound is attained by \(g=g_\tau/\sqrt{\E g_\tau^2}\). The lower
+bound is the infimum of \(\kappa\) at given \(m\); it is attained only at
+\(m=1\), by the two-point law. For \(m\ge\mu\) one has
+\(\bar\kappa_1(m)=\mu m+\sqrt{(1-\mu^2)(1-m^2)}\).
+\end{theorem}
+\begin{proof}
+Lower: \(\kappa=\E[Ug(U)]\), and \(g\) and \(U\) are both nondecreasing in
+\(U\), so \(\E[Ug]\ge\E U\,\E g\) (Chebyshev's association inequality),
+with equality only if \(g\) is constant. Sharpness:
+Lemma~\ref{md:lem:rare} with \(h_0=\sign\xi\), \(b=m\). Upper: for
+\(x\ge0\) the function \(y\mapsto(x-\tau)y-y^2/2\) is maximal on \(y\ge0\)
+at \(y=(x-\tau)_+\). Apply this at \(y=c\,g(x)\) with \(c^2=\E g_\tau^2\)
+and take expectations: the quadratic terms cancel because \(\E g^2=1\),
+and
+\(\kappa\le\E[Ug_\tau]/c-\tau\,\E g_\tau/c+\tau m\).
+The map \(m(\tau)\) is continuous with limits \(1\) and \(0\) as
+\(\tau\to\mp\infty\); choose \(\tau\) with \(m(\tau)=m\). Equality holds
+for \(g=g_\tau/c\), which also shows that \(\bar\kappa_1\) is well defined
+as a function of \(m\): two values of \(\tau\) with the same \(m(\tau)\)
+bound each other's extremal law. For \(\tau\le0\), \(g_\tau=U-\tau\) and
+the closed form follows.
+\end{proof}
+
+\begin{theorem}[residual error]\label{md:thm:phim}
+For every symmetric \(F\) and every \(t\),
+\[
+ \frac{\E[(v-p_t)^2]}{\Sigma_0}\le1-\frac{2m^2}{\pi}\arcsin\rho_t,\qquad\text{hence}\qquad
+ \phi^*\le1-\beta\,m^2 .
+\]
+The bound on \(\phi^*\) is the supremum at every \(m\in(0,1]\), and it is
+attained at \(m=1\) by the two-point law.
+\end{theorem}
+\begin{proof}
+Let \(U'=|\xi'|\). Conditionally on \((U,U')=(x,y)\) the product of signs
+has mean \(T(x,y)=\tanh\bigl(\rho xy/(1-\rho^2)\bigr)\), so
+\(R(\rho)=\E[g(U)g(U')T(U,U')]\). The density of \((U,U')\) is proportional
+to \(e^{-(x^2+y^2)/(2(1-\rho^2))}\cosh\bigl(\rho xy/(1-\rho^2)\bigr)\), whose
+logarithm has a nonnegative mixed derivative on \(x,y\ge0\). The pair is
+therefore multivariate totally positive of order two, hence associated
+\citep{karlinrinott1980,fortuinkasteleynginibre1971}. The functions
+\(g(x)g(y)\), \(g(x)\), \(g(y)\) and \(T\) are nondecreasing in each
+argument, the last because \(\rho\ge0\). Association gives
+\[
+ R(\rho)\ge\E[g(U)g(U')]\,\E T(U,U')\ge m^2\,\E T=m^2\,\tfrac2\pi\arcsin\rho .
+\]
+Integrate with \(\int_0^1\arcsin(1-u^2)\,du=2\sqrt2-2\). Sharpness:
+Lemma~\ref{md:lem:rare} with \(h_0=\sign\xi\), \(b=m\).
+\end{proof}
+
+\subsection{Bounds in the kurtosis}
+
+\begin{theorem}[upper envelope for \(1\le K\le3\)]\label{md:thm:kurt}
+For \(\tau\in\mathbb R\) and \(x>0\) let \(r_\tau(x)\) be the positive root
+of \(y^3+\tau y=x\), and put
+\[
+ K(\tau)=\frac{\E r_\tau(U)^4}{(\E r_\tau(U)^2)^2},\qquad \bar\kappa_4(K(\tau))=\frac{\E[U\,r_\tau(U)]}{\sqrt{\E r_\tau(U)^2}} .
+\]
+\(K(\tau)\) takes every value in \((1,3)\), with limits \(1\) as
+\(\tau\to-\infty\) and \(3\) as \(\tau\to\infty\), and every symmetric
+\(F\) with kurtosis at most \(K(\tau)\) has \(\kappa\le\bar\kappa_4(K(\tau))\),
+with equality for \(h=r_\tau(|\xi|)\sign(\xi)/\sqrt{\E r_\tau^2}\).
+\end{theorem}
+\begin{proof}
+For \(x>0\) the cubic \(y^3+\tau y-x\) has exactly one positive root, and
+on \(y\ge0\) the function \(xy-\tau y^2/2-y^4/4\) is maximal there. Apply
+this at \(y=c\,g(x)\) with \(c^2=\E r_\tau^2\) and take expectations. The
+quadratic terms cancel because \(\E g^2=1\), and
+\(c^4\E g^4\le c^4K(\tau)=\E r_\tau^4\), so the quartic terms leave a
+nonpositive remainder and \(c\,\kappa\le\E[Ur_\tau]\). The limits of
+\(K(\tau)\) follow from \(r_\tau\approx\sqrt{-\tau}\) and
+\(r_\tau\approx x/\tau\); continuity gives all intermediate values. The
+extremal \(h\) is odd and nondecreasing, so it is the standardized
+quantile map of a symmetric law.
+\end{proof}
+
+At \(\tau=0\) the extremal value is a multiple of
+\(\sign(\xi)|\xi|^{1/3}\) and the bound is H\"older's: \(K\approx1.2905\),
+\(\kappa\le(\E U^{4/3})^{3/4}K^{1/4}\).
+
+\begin{corollary}\label{md:cor:kurt}
+For every symmetric \(F\) with finite kurtosis \(K\):
+\[
+ \kappa\ge\sqrt{\frac{2}{\pi K}},\qquad\phi^*\le1-\frac\beta K;\qquad
+ \text{if }K\le3:\quad\phi^*\ge\tfrac13+\tfrac{22}{105}\bigl(1-\bar\kappa_4(K)^2\bigr).
+\]
+For \(K\ge3\) the kurtosis gives no upper bound on \(\kappa\) below \(1\)
+and no lower bound on \(\phi^*\) above \(\tfrac13\): \(\sup\kappa=1\) and
+\(\inf\phi^*=1/3\).
+\end{corollary}
+\begin{proof}
+H\"older's inequality gives \(\E v^2\le(\E|v|)^{2/3}(\E v^4)^{1/3}\), that
+is \(m\ge K^{-1/2}\); use Theorems~\ref{md:thm:km} and~\ref{md:thm:phim}.
+The third inequality combines Theorems~\ref{md:thm:kappa}
+and~\ref{md:thm:kurt}. For \(K=3\) take the Gaussian law; for \(K>3\) take
+\(h_M=b_M\xi+d_Ms_M\) as in Lemma~\ref{md:lem:rare} with \(b_M\uparrow1\)
+chosen so that the kurtosis \(3b_M^4+d_M^4p_M+o(1)\) equals \(K\); then
+\(\kappa(h_M)\to1\) and \(\phi^*(h_M)\le1-\tfrac23\kappa(h_M)^2\to\tfrac13\).
+\end{proof}
+
+The first two bounds of the corollary are sharp only at \(K=1\). The lower
+bound on \(\kappa\) does not have the right order for large \(K\): the
+three-point law with \(|v|\in\{0,\sqrt{K\Sigma_0}\}\) has
+\(\kappa=2\sqrt K\,\varphi\bigl(\Phi^{-1}(1-1/(2K))\bigr)\sim\sqrt{2\ln K/K}\).
+The exact infimum of \(\kappa\) at given \(K\) is open.
+
+\subsection{Tail index}
+
+Kurtosis is infinite for Student-\(t\) with \(\nu_t\le4\), while
+Theorems~\ref{md:thm:kappa}--\ref{md:thm:phim} still apply. The behaviour
+at the boundary of finite variance is explicit.
+
+\begin{theorem}[Student-\(t\) near infinite variance]\label{md:thm:tail}
+Let \(F\) be Student-\(t\) with \(\nu_t=2+\delta\) degrees of freedom (any
+scale), \(Q_2(p)=(2p-1)/\sqrt{2p(1-p)}\) the quantile function of
+\(t_2\), and \(c_2=\E[\xi\,Q_2(\Phi(\xi))]\approx2.2836\). As
+\(\delta\downarrow0\),
+\[
+ \kappa^2\sim\frac{c_2^2}{2}\,\delta,\qquad 1-\phi^*\sim\frac\pi2\sqrt\delta .
+\]
+\end{theorem}
+\begin{proof}
+Let \(q_\delta\) be the unstandardized quantile map, so
+\(h=\sqrt{\delta/\nu_t}\,q_\delta\). From
+\(P(T>q)=c(\nu_t)q^{-\nu_t}(1+O(q^{-2}))\) and Mills' ratio, uniformly in
+\(\nu_t\in[2,3]\),
+\begin{equation}\label{md:eq:tail}
+ q_\delta(x)=B(\nu_t)\,x^{1/\nu_t}e^{x^2/(2\nu_t)}(1+o(1)),\qquad x\to\infty,
+\end{equation}
+with \(B\) continuous and positive. Hence \(\xi q_\delta(\xi)\) has an
+integrable majorant and \(q_\delta\to q_0\) pointwise, which gives the
+first claim.
+
+For the second, \(R(\rho)=\int_0^\infty\mu_\delta(dx)\,r_\delta(x,\rho)\),
+where \(\mu_\delta(dx)=2h(x)^2\varphi(x)\,dx\) is a probability measure
+and \(r_\delta(x,\rho)=\E[h(\rho x+\varsigma Z)]/h(x)\),
+\(\varsigma^2=1-\rho^2\), \(Z\sim N(0,1)\). By \eqref{md:eq:tail} and the
+factor \(\delta\), \(\mu_\delta\) gives vanishing mass to bounded sets,
+and \(T=\delta x^2/4\) converges in law under \(\mu_\delta\) to
+\(\mathrm{Exp}(1)\). Put \(\rho=1-\delta w^2\) and \(x=2\sqrt{T/\delta}\).
+Then
+\(\rho x+\varsigma Z=x+\bigl(2\sqrt2\,w\sqrt T\,Z-4w^2T\bigr)/x+o(1/x)\),
+and \eqref{md:eq:tail} gives
+\[
+ r_\delta\to\E\exp\bigl(\sqrt2\,w\sqrt T\,Z-2w^2T\bigr)=e^{-w^2T},\qquad R(1-\delta w^2)\to\E e^{-w^2T}=\frac1{1+w^2}.
+\]
+\emph{Domination.} Put \(u^2=1-\rho\in(0,1]\). For large \(x\),
+\eqref{md:eq:tail} and a Gaussian integral
+(\(\varsigma^2\le1<\nu_t\)) give
+\(\E|h(\rho x+\varsigma Z)|\le C\,h(x)\,e^{-x^2u^2/9}\), because
+\(1/\nu_t-\rho^2/(\nu_t-\varsigma^2)=(\nu_t-1)(1-\rho^2)/(\nu_t(\nu_t-\varsigma^2))\ge\tfrac29u^2\)
+for \(\nu_t\in[2,3]\). Since \(x^{2/\nu_t}\le x\) for \(x\ge1\), the
+large-\(x\) part of \(R(1-u^2)\) is at most
+\(C\delta\int x\,e^{-x^2(\delta/(2\nu_t)+u^2/9)}dx\le C'\delta/(\delta+u^2)\),
+and the bounded part is \(O(\delta)\). With \(u=\sqrt\delta\,w\),
+\[
+ 1-\phi^*=\sqrt\delta\int_0^{1/\sqrt\delta}R(1-\delta w^2)\,dw\sim\sqrt\delta\int_0^\infty\frac{dw}{1+w^2}=\frac\pi2\sqrt\delta.\qedhere
+\]
+\end{proof}
+
+Thus \(1-\phi^*\) is of order \(\kappa\), not \(\kappa^2\), along this
+family: \(\phi^*\) stays well inside the upper bound of
+Theorem~\ref{md:thm:kappa}.
+
+\subsection{Examples}
+
+Exact cases. Gaussian: \(\kappa=1\), \(\phi^*=1/3\). Two-point:
+\(\kappa=\mu=\sqrt{2/\pi}\) and \(\phi^*=1-\beta\approx0.47261\); the
+equilibrium for this law and its rent are due to \citet{backbaruch2004},
+and \(\phi^*\) is the lifetime-weighted error of their equilibrium
+(Corollary~\ref{ng:cor:binary}). Uniform: \(\kappa=\sqrt{3/\pi}\),
+\(R(\rho)=\frac6\pi\arcsin\frac\rho2\), so
+\(\phi^*=1-\frac6\pi\int_0^1\arcsin\frac{1-u^2}2\,du\). The mixture in
+Table~\ref{md:tab:laws} is
+\(\tfrac12N(\pm\sqrt{\Sigma_0}\,\mu_x,\Sigma_0(1-\mu_x^2))\), with
+\(K=3-2\mu_x^4\). The other entries are computed by quadrature.
+
+\begin{table}[!htbp]\centering\small
+\begin{tabular}{lrrr|rr|rrr}
+\toprule
+law & \(K\) & \(m\) & \(\kappa\) & \(\mu m\) & \(\bar\kappa_1(m)\) & lower \(\phi^*(\kappa)\) & \(\phi^*\) & upper \(\phi^*\)\\
+\midrule
+Gaussian & 3 & .7979 & 1 & .6366 & 1 & .33333 & .33333 & .33333\\
+mixture \(\mu_x^2=.5\) & 2.5 & .8249 & .9979 & .6582 & .9989 & .33419 & .33428 & .33607\\
+logistic & 4.2 & .7643 & .9959 & .6098 & .9985 & .33504 & .33504 & .33877\\
+Student \(t_5\) & 9 & .7351 & .9834 & .5865 & .9946 & .34025 & .34043 & .35535\\
+Laplace & 6 & .7071 & .9813 & .5642 & .9888 & .34108 & .34127 & .35798\\
+uniform & 1.8 & .8660 & .9772 & .6910 & .9924 & .34278 & .34329 & .36338\\
+Student \(t_4\) & \(\infty\) & .7071 & .9671 & .5642 & .9888 & .34688 & .34752 & .37644\\
+mixture \(\mu_x^2=.9\) & 1.38 & .9489 & .9405 & .7571 & .9473 & .35754 & .37070 & .41035\\
+Student \(t_3\) & \(\infty\) & .6366 & .9098 & .5079 & .9649 & .36942 & .37366 & .44816\\
+two-point & 1 & 1 & .7979 & .7979 & .7979 & .40947 & .47261 & .47261\(^\dagger\)\\
+\bottomrule
+\end{tabular}
+\caption{Unit-variance symmetric laws: statistics, rent factor and residual error with the bounds of this section. Upper \(\phi^*\) is the smaller of the bounds of Theorems~\ref{md:thm:kappa} and~\ref{md:thm:phim} (\(\dagger\): from Theorem~\ref{md:thm:phim}).}\label{md:tab:laws}
+\end{table}
+
+\subsection{Scope}
+
+The bounds concern the continuous-time one-insider equilibrium of
+Theorem~\ref{ng:thm:ct} only; they say nothing about two or more insiders.
+For a positive auction interval they apply to the
+\(\varepsilon\)-equilibria of Theorem~\ref{n1:thm:main}, whose rent and
+error are within \(O(\Delta)\) of \(\kappa G_{\max}\) and \(\phi^*\).
+Symmetry is used in every bound;
+Proposition~\ref{md:prop:functional} does not need it. Open: the infimum
+of \(\phi^*\) for \(\kappa^2<3/5\), the infimum of \(\kappa\) at given
+kurtosis, and sharp bounds at joint values of two statistics. The
+ingredients (Mehler's formula, Hoeffding's identity, Chebyshev's
+inequality, association) are classical, \(R\) is the noise stability of
+\(h\) in the sense of Gaussian analysis, and \(\kappa^2\) is the
+population form of the Shapiro--Francia statistic for normality. The
+two-point constants are not new (\citealp{backbaruch2004}). For
+Theorems~\ref{md:thm:kappa}--\ref{md:thm:tail} as statements about this
+market a targeted literature search found no earlier source, and to our
+knowledge they are new. The search covered versions of the one-insider
+model with a non-Gaussian value and the Gaussian correlation identities
+behind the proofs (Mehler's formula; see also the theorem of
+\citealp{price1958}, on functions of correlated Gaussian inputs). As
+inequalities between Hermite weights and moments of a monotone function
+they may be known in a literature that the search did not reach, and no
+priority is claimed for them in that form.
+\par\endgroup

@@ -1,0 +1,243 @@
+% ===== module mt: loss saturation with n identical insiders (section of Appendix C) =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+\providecommand{\id}{}\renewcommand{\id}{\mathrm{id}}
+
+\section{Global uniqueness: the saturation argument with \texorpdfstring{\(n\)}{n} insiders}\label{mt:sec:mt}
+
+\citet{monteirotourky2026} prove that the one-period Gaussian model with one insider has a single equilibrium: equilibrium forces the noise traders' expected loss up to a universal bound that only an affine strategy attains. This section asks whether the same mechanism decides uniqueness among symmetric equilibria of \(n \ge 2\) identically informed insiders. It does not, and the failure can be located exactly. The universal bound is strict in every symmetric equilibrium with \(n \ge 2\) (Proposition~\ref{mt:prop:nosat}), revealed preference no longer orders the strategy (Proposition~\ref{mt:prop:rp}), and the envelope identity acquires a strategic term. A substitute for the envelope step exists: along every continuous symmetric equilibrium a power-weighted aggregate order obeys a conservation law, which gives a sharp inequality between the loss and the second moment of the aggregate order, with equality only at the linear equilibrium (Theorem~\ref{mt:thm:main}). For \(n = 1\) the inequality is the saturation step of \citet{monteirotourky2026}, under the additional assumption of continuity. For \(n \ge 2\) the second moment remains in the inequality, and Bayesian pricing alone admits no matching upper bound (Proposition~\ref{mt:prop:noclose}). Global uniqueness among symmetric equilibria is equivalent to one inequality between three moments (Corollary~\ref{mt:cor:equiv}). That inequality is not proved, and global uniqueness for \(n \ge 2\) remains open.
+
+\subsection{Setting}
+
+Normalized units are used: \(v \sim \gamma\) and \(u \sim \mathcal{N}(0, 1)\) are independent, \(\varphi\) is the standard normal density, and \(X\) is a Borel strategy used by each of the \(n \ge 1\) insiders. The \emph{aggregate order} is
+\[
+ \Psi := n X, \qquad y := \Psi(v) + u .
+\]
+Bayesian pricing depends on \(X\) only through \(\Psi\). With \(P := P_X\) and \(\mu_{X, y}\) as in Lemma~\ref{nu:lem:bayes-smooth}, put \(F(x) := \E_u[P(x + u)]\), let \(\hat{v} := P(y) = \E[v \mid y]\) be the price, and write
+\[
+ \Gamma := \E[u\,\hat{v}], \qquad m := \E[\hat{v}^2], \qquad D := \E[(v - \hat{v})^2] = 1 - m, \qquad q(v) := F'(\Psi(v)).
+\]
+\(\Gamma\) is the noise traders' expected loss, finite because \(u\) and \(\hat{v}\) are square integrable, and \(D\) is the residual variance of the value. A \emph{symmetric equilibrium strategy} is a symmetric pure-strategy equilibrium in the sense of Section~\ref{nu:sec:setting}; in the present notation, \(X(v)\) maximizes \(x \mapsto x\bigl(v - F(x + (n - 1) X(v))\bigr)\) for \(\gamma\)-almost every \(v\). \citet{monteirotourky2026} require the maximization for every \(v\) and treat \(n = 1\); their statements used below concern Borel strategies and are applied to \(\Psi\). The linear equilibrium is \(\Psi^*(v) = \sqrt{n}\,v\), with \(P^*(y) = \lambda y\), \(\Gamma^* = \lambda = \sqrt{n}/(n + 1)\) and \(D^* = 1/(n + 1)\). Throughout,
+\[
+ G_n(x) := F(x) + \frac{x}{n}\,F'(x), \qquad \theta_n := \frac{n - 1}{n + 1}, \qquad K_n := \frac{n^{2n/(n+1)}}{(n + 1)^2}.
+\]
+In this section \(\Gamma\), \(D\), \(R\), \(m\), \(q\), \(h\), \(G_n\) and \(\Lambda\) have the meanings given here.
+
+\subsection{What extends without change}
+
+The parts of the argument of \citet{monteirotourky2026} that concern Bayesian pricing only are statements about the map \(\Psi\) and hold for the aggregate order.
+
+\begin{lemma}[first-order condition]\label{mt:lem:foc}
+Let \(X\) be a symmetric equilibrium strategy.
+\begin{enumerate}
+\item \(F\) extends to an entire function, and so does \(G_n\).
+\item \(G_n(\Psi(v)) = v\), that is, \(v - F(\Psi(v)) = \tfrac{1}{n}\Psi(v)\,q(v)\), for \(\gamma\)-almost every \(v\), and for every \(v\) if \(X\) is continuous. In particular \(\Psi\) is injective on a set of full measure, and a continuous equilibrium strategy is injective.
+\item The profit of one insider of type \(v\) is \(\Pi(v) := X(v)\bigl(v - F(\Psi(v))\bigr) = X(v)^2 q(v) \ge 0\) for \(\gamma\)-almost every \(v\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By Lemma~\ref{nu:lem:bayes-smooth}(2), \(|P(y)| \le |y| + C\) for a constant \(C\). Hence \(F(z) = \int P(y)\varphi(y - z)\,dy\) converges locally uniformly for complex \(z\) and is entire. (2) This is \eqref{nu:eq:Eop-stein}, since \(\E_u[u\,P(x + u)] = F'(x)\). If \(\Psi(v_1) = \Psi(v_2)\) for two points at which the identity holds, then \(v_1 = G_n(\Psi(v_1)) = v_2\). (3) The first equality is the definition, the second is (2), and \(\Pi(v) \ge 0\) because \(x = 0\) is admissible.
+\end{proof}
+
+\begin{proposition}[universal relations]\label{mt:prop:universal}
+Let \(\Psi\) be any Borel function, and let \(v^{(0)} := v\) and \(v^{(1)}\) be conditionally independent and identically distributed given \(y\) \citep[Lemma~2.6]{monteirotourky2026}. Then
+\begin{align}
+ \Gamma &= \E[q(v)] = \tfrac{1}{2}\,\E\Bigl[\bigl(\Psi(v^{(0)}) - \Psi(v^{(1)})\bigr)\bigl(v^{(0)} - v^{(1)}\bigr)\Bigr], \label{mt:eq:gamma-rep}\\
+ \Gamma^2 &\le D\,(1 - D), \label{mt:eq:U1}\\
+ \Gamma^2 &\le D\,R, \qquad R := \tfrac{1}{2}\,\E\Bigl[\bigl(\Psi(v^{(0)}) - \Psi(v^{(1)})\bigr)^2\Bigr] = \E[\Var(u \mid y)] \le 1 . \label{mt:eq:U2}
+\end{align}
+If \(\Gamma \ne 0\), equality holds in \eqref{mt:eq:U1} if and only if \(\Psi\) is Lebesgue-almost everywhere affine, and the same is true of \eqref{mt:eq:U2}. Every affine \(\Psi(v) = b v + a\) has \(\Gamma = b/(1 + b^2)\), \(D = 1/(1 + b^2)\) and \(R = b^2/(1 + b^2)\). In particular \(|\Gamma| \le \tfrac{1}{2}\) for every Borel \(\Psi\), which is the bound of \citet[Proposition~4.1]{monteirotourky2026}.
+\end{proposition}
+
+\begin{proof}
+The identities \eqref{mt:eq:gamma-rep} are Lemma~3.1 and equation~(5.1) of \citet{monteirotourky2026}, which are proved there for Borel strategies without an equilibrium hypothesis.
+
+For \eqref{mt:eq:U1}, let \(a, c \in \mathbb{R}\). Since \(\E[\hat{v} v] = \E[\hat{v}^2] = m\), \(\E[\hat{v} u] = \Gamma\) and \(\E[u v] = 0\),
+\[
+ 0 \le \E\bigl[(a\hat{v} - v - c u)^2\bigr] = a^2 m - 2 a m + 1 + c^2 - 2 a c\,\Gamma .
+\]
+With \(c = a\Gamma\) this reads \(a^2(m - \Gamma^2) - 2 a m + 1 \ge 0\) for all \(a\), which holds if and only if \(m^2 \le m - \Gamma^2\). This is \eqref{mt:eq:U1}, and \(D(1 - D) \le \tfrac{1}{4}\) gives \(|\Gamma| \le \tfrac{1}{2}\). If equality holds and \(\Gamma \ne 0\), then \(0 < m < 1\) and the choice \(a = 1/m\), \(c = \Gamma/m\) gives \(\hat{v} = m v + \Gamma u\) almost surely, so that
+\[
+ P\bigl(\Psi(v) + u\bigr) - \Gamma\bigl(\Psi(v) + u\bigr) = m v - \Gamma\Psi(v) \qquad \text{for Lebesgue-almost every } (v, u).
+\]
+For almost every \(v\) the left-hand side is, for almost every \(u\), the value at \(\Psi(v) + u\) of the continuous function \(y \mapsto P(y) - \Gamma y\), which is therefore constant. Hence \(m v - \Gamma\Psi(v)\) is almost everywhere equal to that constant and \(\Psi\) is almost everywhere affine.
+
+For \eqref{mt:eq:U2}, \(\tfrac{1}{2}\E[(v^{(0)} - v^{(1)})^2] = \E[\Var(v \mid y)] = D\), and with \(u^{(i)} := y - \Psi(v^{(i)})\) we have \(\Psi(v^{(0)}) - \Psi(v^{(1)}) = u^{(1)} - u^{(0)}\), so \(R = \E[\Var(u \mid y)] \le 1\). The Cauchy-Schwarz inequality in \eqref{mt:eq:gamma-rep} gives \eqref{mt:eq:U2}. If equality holds with \(\Gamma \ne 0\), there is \(\kappa \ne 0\) with \(\Psi(v^{(0)}) - \Psi(v^{(1)}) = \kappa(v^{(0)} - v^{(1)})\) almost surely. The pair \((v^{(0)}, v^{(1)})\) has an everywhere positive density on \(\mathbb{R}^2\), so \(\Psi(v) - \kappa v\) is almost everywhere constant. The affine values follow from Gaussian regression, and they give equality in both inequalities.
+\end{proof}
+
+Neither of \eqref{mt:eq:U1} and \eqref{mt:eq:U2} implies the other: for \(\Psi = \tanh\) the first is sharper, for \(\Psi(v) = v + 2\operatorname{sgn}(v)\) the second (Section~\ref{mt:sec:numerics}). The bound \eqref{mt:eq:U1} is an elementary refinement of \(|\Gamma| \le \frac{1}{2}\) and is recorded for use below; no novelty is claimed for it.
+
+\begin{proposition}[accounting identity for the aggregate]\label{mt:prop:acc}
+If \(\Psi\) is nondecreasing and \(\Psi(v)\bigl(v - F(\Psi(v))\bigr) \ge 0\) almost surely, then \(\Gamma = \E\bigl[\Psi(v)\bigl(v - F(\Psi(v))\bigr)\bigr]\). In a symmetric equilibrium with nondecreasing \(\Psi\),
+\begin{equation}\label{mt:eq:acc}
+ \Gamma = n\,\E[\Pi(v)] = \frac{1}{n}\,\E\bigl[\Psi(v)^2 q(v)\bigr] = \E[q(v)] .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The first statement is \citet[Proposition~5.1]{monteirotourky2026} applied to the strategy \(\Psi\). In a symmetric equilibrium \(\Psi(v - F(\Psi)) = n\Pi \ge 0\) almost surely by Lemma~\ref{mt:lem:foc}(3), and \(n\Pi = \Psi^2 q/n\).
+\end{proof}
+
+\subsection{Where \texorpdfstring{\(n \ge 2\)}{n >= 2} diverges}
+
+\begin{proposition}[the universal bound is not attained]\label{mt:prop:nosat}
+Let \(n \ge 1\) and let \(X\) be a symmetric equilibrium strategy such that \(\Psi\) is Lebesgue-almost everywhere affine. Then \(\Psi(v) = \sqrt{n}\,v\) for almost every \(v\). Consequently, for \(n \ge 2\), every symmetric equilibrium has \(|\Gamma| < \tfrac{1}{2}\), and \(\Gamma^* = \sqrt{n}/(n + 1) < \tfrac{1}{2}\).
+\end{proposition}
+
+\begin{proof}
+Let \(\Psi(v) = b v + a\) almost everywhere. If \(b = 0\), then \(P \equiv 0\), \(F \equiv 0\), and Lemma~\ref{mt:lem:foc}(2) gives \(v = 0\) for almost every \(v\), which is absurd. So \(b \ne 0\), \(F(x) = \lambda_b(x - a)\) with \(\lambda_b = b/(1 + b^2)\), and Lemma~\ref{mt:lem:foc}(2) gives \(v = \lambda_b(\Psi(v) - a) + \lambda_b\Psi(v)/n\) for almost every \(v\). Comparing coefficients, \(\lambda_b b\,(n + 1)/n = 1\) and \(\lambda_b a/n = 0\), that is, \(b^2 = n\) and \(a = 0\). Lemma~\ref{mt:lem:foc}(3) requires \(F' = \lambda_b \ge 0\), so \(b = \sqrt{n}\). If \(|\Gamma| = \tfrac{1}{2}\), then \(D = \frac{1}{2}\) and equality holds in \eqref{mt:eq:U1}, so \(\Psi\) is almost everywhere affine with \(b^2 = 1\) by Proposition~\ref{mt:prop:universal}, which contradicts \(b^2 = n\) when \(n \ge 2\).
+\end{proof}
+
+The saturation statement of \citet[Proposition~6.1]{monteirotourky2026}, that equilibrium implies \(\Gamma = \tfrac{1}{2}\), is a statement for \(n = 1\); for the aggregate order with \(n \ge 2\) its conclusion fails. The relevant target is the curve \eqref{mt:eq:U1}, on which every affine strategy lies.
+
+\begin{corollary}[uniqueness as a moment inequality]\label{mt:cor:equiv}
+Let \(n \ge 1\). A symmetric equilibrium with \(\Gamma \ne 0\) is the linear equilibrium (up to a null set) if and only if
+\begin{equation}\label{mt:eq:target}
+ \bigl(\E[u\,\hat{v}]\bigr)^2 \ge \E\bigl[\hat{v}^2\bigr]\,\E\bigl[(v - \hat{v})^2\bigr],
+\end{equation}
+and if and only if \(\Gamma^2 \ge D R\). Hence the linear equilibrium is the only symmetric equilibrium with \(\Gamma \ne 0\) if and only if every such equilibrium satisfies \eqref{mt:eq:target}.
+\end{corollary}
+
+\begin{proof}
+Propositions~\ref{mt:prop:universal} and~\ref{mt:prop:nosat}.
+\end{proof}
+
+By \eqref{mt:eq:U1} the reverse of \eqref{mt:eq:target} holds for every Borel strategy, so \eqref{mt:eq:target} is an equality statement and no non-affine profile satisfies it; the corollary reformulates the uniqueness question and does not reduce it. For \(n = 1\), \(\Gamma \ge \tfrac{1}{2}\) implies \eqref{mt:eq:target} because \(D(1 - D) \le \tfrac{1}{4}\). For \(n \ge 2\) a lower bound on \(\Gamma\) alone cannot imply \eqref{mt:eq:target}, since the equilibrium value \(\lambda^2 = n/(n + 1)^2\) is below the maximum of \(D(1 - D)\).
+
+\begin{proposition}[two-type inequality]\label{mt:prop:rp}
+Let \(X\) be a symmetric equilibrium strategy. For all \(v_1, v_2\) in a set of full \(\gamma\)-measure, with \(\Psi_i := \Psi(v_i)\),
+\begin{equation}\label{mt:eq:rp}
+ (\Psi_2 - \Psi_1)\Bigl[n\,(v_2 - v_1) + (n - 1)\bigl(F(\Psi_2) - F(\Psi_1)\bigr)\Bigr] \ge 0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let \(v_1, v_2\) be points at which the maximization holds, and write \(x_i := X(v_i)\) and \(d := x_2 - x_1\). Type \(v_1\) can submit \(x_1 + n d\), which makes the aggregate order equal to \(\Psi_2\); type \(v_2\) can submit \(x_2 - n d\), which makes it \(\Psi_1\). By optimality,
+\[
+ x_1\bigl(v_1 - F(\Psi_1)\bigr) \ge (x_1 + n d)\bigl(v_1 - F(\Psi_2)\bigr), \qquad x_2\bigl(v_2 - F(\Psi_2)\bigr) \ge (x_2 - n d)\bigl(v_2 - F(\Psi_1)\bigr).
+\]
+Adding the two inequalities and collecting terms gives \(d\,[n(v_2 - v_1) + (n - 1)(F(\Psi_2) - F(\Psi_1))] \ge 0\).
+\end{proof}
+
+For \(n = 1\) inequality \eqref{mt:eq:rp} is \((\Psi_2 - \Psi_1)(v_2 - v_1) \ge 0\): the strategy is nondecreasing, which is the starting point of \citet[Lemma~2.4]{monteirotourky2026}. For \(n \ge 2\) it says only that \(\Psi\) is comonotone with \(v \mapsto n v + (n - 1) F(\Psi(v))\). An order reversal \(v_1 < v_2\), \(\Psi_1 > \Psi_2\) is compatible with \eqref{mt:eq:rp} whenever \(F(\Psi_1) - F(\Psi_2) \ge \tfrac{n}{n - 1}(v_2 - v_1)\). The reason is that an insider who imitates another type moves the aggregate order by \(n\) times the difference of individual orders while the orders \((n - 1) X(v)\) of the others stay at his own type; the single-crossing structure of \(x v - x F(x)\) is lost. Whether a Borel symmetric equilibrium strategy must be monotone is not decided here. Continuity restores monotonicity by a different route.
+
+\begin{lemma}[continuous equilibria]\label{mt:lem:cont}
+Let \(X\) be a continuous symmetric equilibrium strategy. Then:
+\begin{enumerate}
+\item \(\Psi\) is strictly increasing, \(P'(y) = \Cov_{X, y}(w, \Psi(w)) > 0\) for every \(y\), and \(F' > 0\) on \(\mathbb{R}\);
+\item \(\Psi(c) = 0\) for \(c := F(0)\);
+\item there is a closed discrete set \(S \subset \mathbb{R}\) such that \(\Psi\) is \(C^\infty\) on \(\mathbb{R} \setminus S\) with \(G_n'(\Psi(v))\,\Psi'(v) = 1\) there, and \(\Psi\) is locally absolutely continuous.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By Lemma~\ref{mt:lem:foc}(2), \(\Psi\) is continuous and injective, hence strictly monotone. The identity for \(P'\) is \eqref{nu:eq:PX-prime}. The covariance of two strictly monotone functions under a measure with positive density is nonzero, with the sign given by whether they are monotone in the same or in opposite directions. If \(\Psi\) were decreasing, then \(P' < 0\) and \(F'(x) = \E_u[P'(x + u)] < 0\), so Lemma~\ref{mt:lem:foc}(3) would force \(X = 0\) almost everywhere, hence everywhere, contradicting injectivity. Hence \(\Psi\) is increasing, \(P' > 0\), and \(F' > 0\); the identity \(F'(x) = \E_u[P'(x + u)]\) follows from \(F'(x) = \int P(y)(y - x)\varphi(y - x)\,dy\) by integration by parts on \([-\varrho_0, \varrho_0]\), the linear growth of \(P\), and monotone convergence as \(\varrho_0 \to \infty\).
+
+(2) If \(\Psi(c) > 0\), then \(c - F(\Psi(c)) = X(c)\,q(c) > 0\) by Lemma~\ref{mt:lem:foc}(2), so \(F(\Psi(c)) < F(0)\), contradicting \(F' > 0\). The case \(\Psi(c) < 0\) is symmetric.
+
+(3) The image \(I := \Psi(\mathbb{R})\) is an open interval and \(G_n\) is the inverse of \(\Psi\) on \(I\), so \(G_n\) is strictly increasing on \(I\) and \(G_n' \ge 0\) there. As \(G_n\) is entire and not constant, the zero set \(Z\) of \(G_n'\) in \(I\) is discrete in \(I\), and \(S := G_n(Z)\) is closed and discrete in \(\mathbb{R}\). On \(\mathbb{R} \setminus S\) the inverse function theorem applies. A compact interval \([a_0, b_0]\) contains only finitely many points of \(S\); between consecutive ones \(\Psi\) is \(C^1\), and by continuity and monotone convergence \(\Psi(b_0) - \Psi(a_0) = \int_{a_0}^{b_0} \Psi'\).
+\end{proof}
+
+For \(n = 1\), \citet{monteirotourky2026} use that the value \(W(v) = \max_x x(v - F(x))\) is convex with \(W' = X\) almost everywhere, which together with \(W = X^2 q\) yields \(\bigl(\sqrt{2W}\bigr)' = (2q)^{-1/2}\). For \(n \ge 2\) the value of one insider depends on \(v\) also through the orders of the others. On \(\mathbb{R} \setminus S\), by Lemma~\ref{mt:lem:foc}(2),
+\begin{equation}\label{mt:eq:env}
+ \frac{d}{dv}\Bigl[\Psi\bigl(v - F(\Psi)\bigr)\Bigr] = \Psi + \Psi'\bigl(v - F(\Psi) - \Psi q\bigr) = \Psi\Bigl(1 - \frac{n - 1}{n}\,q\,\Psi'\Bigr),
+\end{equation}
+so that the derivative of \(\sqrt{2\Psi^2 q/n}\) involves the unknown \(\Psi'\). The condition \(G_n(\Psi(v)) = v\) is the first-order condition of the fictitious single-agent problem \(\max_x\{x v - H(x)\}\) with \(H' = G_n\), that is, \(H(x) = \tfrac{1}{n} x F(x) + \tfrac{n - 1}{n}\int_0^x F\), whose value along \(\Psi\) is
+\[
+ \widetilde{W}(v) = \frac{\Psi(v)^2 q(v)}{n} + \frac{n - 1}{n}\int_0^{\Psi(v)} t\,F'(t)\,dt, \qquad \widetilde{W}' = \Psi \text{ on } \mathbb{R} \setminus S .
+\]
+For \(n \ge 2\) the nonlocal term \(\int_0^\Psi t F'\) is not a moment of the price, and the accounting identity \eqref{mt:eq:acc} does not evaluate it. In both forms the obstruction is the same: \(G_n\) is not the derivative of the aggregate revenue \(x F(x)\), because each insider internalizes only the fraction \(1/n\) of the price impact of the aggregate order.
+
+\subsection{A conservation law and a sharp inequality}
+
+\begin{theorem}[conservation law and sharp inequality]\label{mt:thm:main}
+Let \(n \ge 1\) and let \(X\) be a continuous symmetric equilibrium strategy, \(\Psi = n X\). Define
+\[
+ h(v) := \Psi(v)\,q(v)^{1/(n+1)} .
+\]
+\begin{enumerate}
+\item \(h\) is locally absolutely continuous, strictly increasing, \(h(F(0)) = 0\), and
+\begin{equation}\label{mt:eq:cons}
+ h'(v) = \frac{n}{n + 1}\,q(v)^{-n/(n+1)} \qquad \text{for } v \in \mathbb{R} \setminus S .
+\end{equation}
+\item \(\displaystyle \frac{n}{n + 1}\,\E\bigl[q(v)^{-n/(n+1)}\bigr] \le \Bigl(\E\bigl[\Psi(v)^2 q(v)^{2/(n+1)}\bigr]\Bigr)^{1/2}\).
+\item With \(\theta_n = \frac{n - 1}{n + 1}\) and \(K_n = n^{2n/(n+1)}/(n + 1)^2\),
+\begin{equation}\label{mt:eq:I}
+ \Gamma^2\,\bigl(\E[\Psi(v)^2]\bigr)^{\theta_n} \ge K_n ,
+\end{equation}
+where for \(n = 1\) the second factor is read as \(1\). Equality holds if and only if \(\Psi(v) = \sqrt{n}\,v\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Put \(\sigma := 1/(n + 1)\) and \(\Lambda(x) := x\,F'(x)^{\sigma}\), which is smooth on \(\mathbb{R}\) because \(F' > 0\) (Lemma~\ref{mt:lem:cont}). Since \(n\,G_n' = (n + 1) F' + x F''\),
+\[
+ \Lambda'(x) = F'(x)^{\sigma - 1}\bigl(F'(x) + \sigma\,x F''(x)\bigr) = \frac{n}{n + 1}\,F'(x)^{-n/(n+1)}\,G_n'(x).
+\]
+Now \(h = \Lambda \circ \Psi\) is locally absolutely continuous as the composition of a \(C^1\) function with a monotone locally absolutely continuous one, and on \(\mathbb{R} \setminus S\), \(h' = \Lambda'(\Psi)\Psi' = \frac{n}{n + 1} q^{-n/(n+1)}\) by Lemma~\ref{mt:lem:cont}(3). Hence \(h\) is strictly increasing, and \(h(F(0)) = 0\) by Lemma~\ref{mt:lem:cont}(2).
+
+(2) Let \(c = F(0)\), \(N > |c|\), \(T_N(v) := (-N) \vee (v \wedge N)\) and \(h_N := h \circ T_N\). On \([-N, N]\), \(q\) is bounded below by a positive constant, so \(h_N\) is bounded and Lipschitz, and Gaussian integration by parts gives \(\E[h'(v)\mathbf{1}_{\{|v| < N\}}] = \E[v\,h_N(v)] \le (\E[h_N(v)^2])^{1/2} \le (\E[h(v)^2])^{1/2}\); the last step uses that \(h\) is increasing with a zero in \((-N, N)\), so \(|h_N| \le |h|\). Let \(N \to \infty\).
+
+(3) By Lemma~\ref{mt:lem:cont} and Proposition~\ref{mt:prop:acc}, \(q > 0\), \(\E[q(v)] = \Gamma \in (0, \tfrac{1}{2}]\) and \(\E[\Psi(v)^2 q(v)] = n\Gamma\). Jensen's inequality for the convex function \(t \mapsto t^{-n/(n+1)}\) gives \(\E[q^{-n/(n+1)}] \ge \Gamma^{-n/(n+1)}\). For \(n \ge 2\), H\"older's inequality with exponents \(\frac{n + 1}{2}\) and \(\frac{n + 1}{n - 1}\) gives
+\[
+ \E\bigl[\Psi^2 q^{2/(n+1)}\bigr] = \E\bigl[(\Psi^2 q)^{2/(n+1)}\,(\Psi^2)^{(n-1)/(n+1)}\bigr] \le (n\Gamma)^{2/(n+1)}\,\bigl(\E\Psi^2\bigr)^{\theta_n};
+\]
+for \(n = 1\) the left-hand side equals \(\Gamma\). Inserting both into (2) and squaring, \(\frac{n^2}{(n + 1)^2}\Gamma^{-2n/(n+1)} \le (n\Gamma)^{2/(n+1)}(\E\Psi^2)^{\theta_n}\), which is \eqref{mt:eq:I}. If equality holds, then equality holds in Jensen's inequality for a strictly convex function, so \(q = \Gamma\) almost surely and, by continuity, everywhere. Then \(F' = \Gamma\) on the interval \(\Psi(\mathbb{R})\), hence on \(\mathbb{R}\) because \(F\) is entire, and Lemma~\ref{mt:lem:foc}(2) shows that \(\Psi\) is affine; Proposition~\ref{mt:prop:nosat} gives \(\Psi(v) = \sqrt{n}\,v\). Conversely the linear equilibrium has \(\Gamma^2(\E\Psi^2)^{\theta_n} = \frac{n}{(n + 1)^2} n^{\theta_n} = K_n\).
+\end{proof}
+
+\begin{remark}[the case \(n = 1\) and what is claimed]\label{mt:rem:n1}
+For \(n = 1\), \(h = \Psi\sqrt{q} = \pm\sqrt{W}\), \eqref{mt:eq:cons} is the identity for \(\sqrt{2W}\) recalled above up to the factor \(\sqrt{2}\), and \eqref{mt:eq:I} is \(\Gamma \ge \tfrac{1}{2}\), the saturation step of \citet[Proposition~6.1]{monteirotourky2026}, here under the additional assumption of continuity. Their proof needs no such assumption, because for \(n = 1\) monotonicity and the envelope identity come from revealed preference and convexity; at \(n = 1\) the theorem therefore proves less than they do. For \(n \ge 2\) we have not found the conservation law \eqref{mt:eq:cons} or the inequality \eqref{mt:eq:I} in the literature on the one-period model with several insiders; the search was targeted and not exhaustive.
+\end{remark}
+
+\begin{corollary}[where a nonlinear equilibrium would have to lie]\label{mt:cor:region}
+Let \(n \ge 2\). Every continuous symmetric equilibrium other than the linear one satisfies \(\Gamma^2(\E\Psi^2)^{\theta_n} > K_n\). In particular it has \(\E\Psi^2 > n\) or \(\Gamma > \sqrt{n}/(n + 1)\): the aggregate order has a larger second moment than in the linear equilibrium, or the insiders jointly earn strictly more. Moreover \(D(1 - D)\,(\E\Psi^2)^{\theta_n} > K_n\) and \(\E\Psi^2 > (4 K_n)^{1/\theta_n}\).
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{mt:thm:main}(3), \eqref{mt:eq:U1} and \(\Gamma < \tfrac{1}{2}\).
+\end{proof}
+
+The conservation law \eqref{mt:eq:cons} is the counterpart of the envelope step: among the products \(\Psi^a q^b\), the differentiated first-order condition \((n + 1) q\Psi' + \Psi q' = n\) eliminates \(\Psi'\) on the line \(a = b(n + 1)\), and \(a = 1\) forces \(b = 1/(n + 1)\). The accounting identity evaluates the moment with \(b = 1\). The two exponents agree if and only if \(n = 1\).
+
+\subsection{Why the chain does not close for \texorpdfstring{\(n \ge 2\)}{n >= 2}}
+
+For \(n = 1\) the equilibrium inequality \(\Gamma \ge \tfrac{1}{2}\) meets the universal inequality \(\Gamma \le \tfrac{1}{2}\). For \(n \ge 2\) the equilibrium inequality \eqref{mt:eq:I} would have to meet a universal upper bound on \(\Gamma^2(\E\Psi^2)^{\theta_n}\), or on the same expression with the variance of \(\Psi\). Among linear strategies \(\Psi = b v\) this expression equals \(b^{2 + 2\theta_n}/(1 + b^2)^2\) and is maximal exactly at \(b^2 = n\), with maximum \(K_n\). Over all strategies there is no bound.
+
+\begin{proposition}[no universal upper bound]\label{mt:prop:noclose}
+Let \(n \ge 2\).
+\begin{enumerate}
+\item For \(\Psi_a(v) = v + a\): \(\Gamma = \tfrac{1}{2}\) and \(\E\Psi_a^2 = 1 + a^2\), so \(\sup_\Psi \Gamma^2(\E\Psi^2)^{\theta_n} = \infty\).
+\item For the odd, strictly increasing strategies \(\Psi_A(v) = v + A\operatorname{sgn}(v)\), \(A \ge 0\): \(\Gamma \ge D \ge d_0\), where \(d_0 := \E[\Var(v \mid v + u, \operatorname{sgn} v)] > 0\) does not depend on \(A\), while \(\Var\Psi_A(v) = 1 + 2A\sqrt{2/\pi} + A^2\). Hence \(\sup_\Psi \Gamma^2\,\Var(\Psi(v))^{\theta_n} = \infty\) even among odd increasing strategies.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) is Proposition~\ref{mt:prop:universal}. (2) Since \(\Psi_A - \id\) is nondecreasing, \((\Psi_A(v_0) - \Psi_A(v_1))(v_0 - v_1) \ge (v_0 - v_1)^2\), and \eqref{mt:eq:gamma-rep} gives \(\Gamma \ge \tfrac{1}{2}\E[(v^{(0)} - v^{(1)})^2] = D\). The pair \((y, \operatorname{sgn} v)\) determines and is determined by \((v + u, \operatorname{sgn} v)\), and conditioning on more information does not increase the expected conditional variance, so \(D \ge d_0\). The value \(d_0\) is positive because the conditional law has a density.
+\end{proof}
+
+Numerically \(d_0 = 0.2597\), and \(\Gamma^2\Var(\Psi_A)^{\theta_n}/K_n\) exceeds one at \(A = 10\) for \(n = 2\), at \(A = 6\) for \(n = 3\) and at \(A = 3\) for \(n = 5\) (Section~\ref{mt:sec:numerics}). These strategies are not equilibria. They show that the three numbers \((\Gamma, D, \E\Psi^2)\) of a nonlinear equilibrium are not confined to a point by \eqref{mt:eq:U1}, \eqref{mt:eq:U2} and \eqref{mt:eq:I}: the set \(\{K_n(\E\Psi^2)^{-\theta_n} \le \Gamma^2 \le D(1 - D)\}\) has nonempty interior and contains the linear equilibrium on its boundary. To close the argument, optimality must be used once more, to bound the scale of the aggregate order from above.
+
+\begin{remark}[statement of the gap]\label{mt:rem:gap}
+By Corollary~\ref{mt:cor:equiv}, global uniqueness among continuous symmetric equilibria for \(n \ge 2\) is equivalent to each of the following, none of which is proved: (a) every such equilibrium satisfies \(\Gamma^2 \ge D(1 - D)\); (b) every such equilibrium satisfies \(\Gamma^2 \ge D R\). It would follow from (c): \(\E\Psi^2 \le n\) together with \(D \le 1/(n + 1)\). Indeed, the Gaussian channel bound \(D \ge 1/(1 + \Var\Psi(v))\) (the mutual information of \(v\) and \(y\) is at most \(\tfrac{1}{2}\ln(1 + \Var\Psi(v))\), and a Gaussian \(v\) cannot be estimated with mean square error below \(e^{-2 I}\) from information \(I\)) then holds with equality, which requires \(\Psi(v)\) to be Gaussian, and a continuous increasing map that carries one Gaussian law to another is affine. Two further identities hold in every continuous symmetric equilibrium and have not been exploited: \(\E[\Psi(v) q(v)] = 0\) and \(\E[v\,\Psi(v) q(v)] = n D\), obtained by integrating Lemma~\ref{mt:lem:foc}(2) against \(1\) and against \(v\), using \(\E[F(\Psi(v))] = \E[\hat{v}] = 0\) and \(\E[v F(\Psi(v))] = \E[v\hat{v}] = m\). In terms of the law \(\nu\) of the aggregate informed order \(\Psi(v)\) and the map \(G_n\), Lemma~\ref{mt:lem:foc} says that \(G_n\) pushes \(\nu\) forward to \(\gamma\), with \(F = T_\nu G_n\) for the Markov operator \(T_\nu f(a) := \E[\E[f(a') \mid a' + u'] \mid a]\) of the channel \(a \mapsto a + u\); the linear equilibrium is \(\nu = \mathcal{N}(0, n)\), \(G_n(a) = a/\sqrt{n}\). We have not found a monotonicity, transport or entropy argument that closes this system for \(n \ge 2\). For Borel strategies the monotonicity question after Proposition~\ref{mt:prop:rp} is open as well, and asymmetric and mixed equilibria are not addressed.
+\end{remark}
+
+\subsection{Numerical checks and numerical evidence}\label{mt:sec:numerics}
+
+The following evaluations use quadrature in double precision (two independent implementations in the companion repository). They check formulas and play no role in the proofs.
+\begin{enumerate}
+\item At the linear equilibrium for \(n \in \{1, 2, 3, 5, 10\}\): \(\Gamma = \sqrt{n}/(n + 1)\), \(D = 1/(n + 1)\), \(\Gamma^2 = D(1 - D) = D R\), the accounting identity and \(\Gamma^2(\E\Psi^2)^{\theta_n} = K_n\) hold to \(2\times 10^{-15}\).
+\item For eight non-equilibrium strategies (affine, bounded, cubic, discontinuous, even, non-monotone) the two expressions in \eqref{mt:eq:gamma-rep} agree to six digits, and \(D(1 - D) - \Gamma^2\), \(D R - \Gamma^2\) and \(D - 1/(1 + \Var\Psi)\) are nonnegative, vanishing to \(10^{-15}\) in the affine cases. For \(\tanh\) the slacks of \eqref{mt:eq:U1} and \eqref{mt:eq:U2} are \(0.0086\) and \(0.0195\); for \(v + 2\operatorname{sgn}(v)\) they are \(0.1182\) and \(0.0196\). In a second set of twenty profiles no violation of \eqref{mt:eq:U1} or \eqref{mt:eq:U2} occurs, and the sixteen non-affine profiles with \(\Gamma \ne 0\) have slack in \eqref{mt:eq:U1} between \(1.5\times 10^{-3}\) and \(0.125\).
+\item For \(\Psi_A\): \(d_0 = 0.259731\); at \(A = 10\), \(\Gamma = D = 0.259730\) and \(\Gamma^2\Var(\Psi_A)^{\theta_n}/K_n = 1.18,\ 2.25,\ 3.97\) for \(n = 2, 3, 5\).
+\item The conservation law \eqref{mt:eq:cons} and the envelope formula \eqref{mt:eq:env} are calculus identities for any smooth \(F\) with \(F' > 0\) and \(G_n' > 0\) and \(\Psi := G_n^{-1}\). For three such functions \(F\) and \(n \in \{1, 2, 3, 5, 10\}\), central differences reproduce both to \(3\times 10^{-9}\), and the inequality of Theorem~\ref{mt:thm:main}(2) holds with positive slack in all fifteen cases.
+\item The algebraic identity behind \eqref{mt:eq:rp} holds to \(10^{-13}\) on \(10^4\) random draws.
+\end{enumerate}
+
+\begin{numresult}[search for nonlinear symmetric equilibria]\label{mt:num:search}
+For \(n \in \{2, 3, 5\}\), the damped iteration \(\Psi_{j + 1} = \tfrac{1}{2}\Psi_j + \tfrac{1}{2} G_{n, j}^{-1}\), where \(G_{n, j}\) is the function \(G_n\) computed from \(\Psi_j\), was run for at most \(60\) steps from six nonlinear odd initial profiles (a cubic, a saturating \(\tanh\) profile, a smoothed step, a sinusoidal perturbation of the linear profile, a kinked piecewise linear profile and a flattened saturating profile). In all eighteen runs the iterates approach the linear equilibrium: the final \(L^2(\gamma)\) distance to \(\sqrt{n}\,v\) lies between \(6.9\times 10^{-7}\) and \(4.4\times 10^{-5}\), and the root mean square residual of the first-order condition between \(1.7\times 10^{-7}\) and \(7.2\times 10^{-6}\). No nonlinear symmetric equilibrium was found.
+\end{numresult}
+
+This is numerical evidence on eighteen runs of one iteration scheme among continuous odd profiles. It does not prove \eqref{mt:eq:target} for equilibria, and it says nothing about equilibria that are unstable under the iteration.
+\par\endgroup

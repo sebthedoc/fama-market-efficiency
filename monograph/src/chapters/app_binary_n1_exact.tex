@@ -1,0 +1,748 @@
+% ===== module be: exact discrete one-insider equilibria for a binary value =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+\providecommand{\lgs}{}\renewcommand{\lgs}{\varsigma}
+\providecommand{\cP}{}\renewcommand{\cP}{\mathcal P}
+
+\section[Exact discrete one-insider equilibria for a binary value]{Exact discrete one-insider equilibria for a binary value: one and two auctions, stability, and the backward-induction obstruction}\label{be:sec:exact}
+
+\noindent
+Section~\ref{mod:n1} constructs exact-pricing \(\varepsilon\)-equilibria
+with \(\varepsilon=O(\Delta)\) for one insider and every law of finite
+variance, while leaving exact (\(\varepsilon=0\)) discrete equilibria
+open beyond a single auction at the symmetric prior
+(Proposition~\ref{bl:prop:binary}). For a general non-Gaussian value the
+public state is an entire posterior distribution. For the binary value
+\(v\in\{-1,+1\}\) the public state is a single scalar, the posterior
+log-likelihood ratio \(\ell\), so backward induction can be analysed
+directly at fixed \(\Delta>0\). This section proves three results and
+isolates the two obstructions that halt the induction at three or more
+auctions. First, the last auction has a unique pure equilibrium at every
+public belief \(\ell\in\R\), characterized by one scalar root equation in
+heat-kernel form, and each type's order is globally optimal over all real
+orders (Theorem~\ref{be:thm:last}). Second, a stage game with a
+continuous continuation value of at most exponential growth and a finite
+position limit \(K\) has an equilibrium, possibly mixed
+(Theorem~\ref{be:thm:stage}); combined with Theorem~\ref{be:thm:last},
+this yields an exact equilibrium of the two-auction game with a position
+limit in the first auction only and unrestricted orders in the second
+(Theorem~\ref{be:thm:two}). Third, approximate equilibria with exact
+Bayesian pricing are closed in the stage game
+(Proposition~\ref{be:prop:closed}), converge to the unique pure
+equilibrium at the sharp rate \(\sqrt\varepsilon\) in the last auction
+(Proposition~\ref{be:prop:sqrt}), and remain closed in the \(T\)-auction
+game under locally uniform convergence of continuous pure Markov profiles
+(Proposition~\ref{be:prop:strong}). For three or more auctions and for
+the infinite horizon, existence is not proved: the Bayesian pricing map
+fails to be continuous in the weak topology on dynamic strategies
+(Proposition~\ref{be:prop:weak}), and backward induction requires a
+continuous selection of stage equilibria, which fails to be automatic
+near pooling profiles at extreme beliefs
+(Proposition~\ref{be:prop:meas}, Remark~\ref{be:rem:obst}).
+
+\subsection{Setting and stage game}\label{be:sec:setting}
+
+The value is \(v\in\{-1,+1\}\), known to one insider. Auctions are
+indexed by the number \(k\) of auctions remaining,
+\(k=T,T-1,\dots,1\). In each auction the insider submits an order, noise
+traders submit \(sZ\) with \(Z\sim N(0,1)\) independent of everything
+else, and the market maker observes the total flow. Orders and flows are
+measured in units of \(s\), so the flow is \(y=Y+Z\) when the insider
+orders \(Y\). The price set in each auction is the conditional
+expectation of \(v\) given all flows up to and including that auction.
+Payoffs of subsequent auctions are discounted by \(q\in(0,1]\) per
+auction; under an exponential deadline of rate \(\nu\) and auction
+interval \(\Delta\), \(q=e^{-\nu\Delta}\) and \(s=\sigma\sqrt\Delta\),
+with all profits in units of \(s\).
+
+The public state before an auction is the log-likelihood ratio
+\(\ell=\ln\frac{\Pr(v=+1\mid\text{past flows})}{\Pr(v=-1\mid\text{past flows})}\).
+Write
+\[
+\begin{gathered}
+\lgs(x)=\frac1{1+e^{-x}},\qquad \bar\lgs=1-\lgs,\qquad c(x)=\sech\frac x2,\\
+p(x)=1-\tanh\frac x2=2\bar\lgs(x),\qquad
+\tilde p(x)=1+\tanh\frac x2=2\lgs(x) .
+\end{gathered}
+\]
+At belief \(x\) the price is \(\tanh(x/2)\); \(p\) is the mispricing seen
+by type \(+1\) and \(\tilde p\) the mispricing seen by type \(-1\). Note
+\(p\tilde p=c^2\) and \(\sech^2(x/2)=4\lgs\bar\lgs\).
+
+\begin{definition}[stage game]\label{be:def:stage}
+Fix a belief \(\ell\), measurable continuation values
+\(w^+,w^-:\R\to[0,\infty)\) and a position limit \(K\in(0,\infty]\). A
+\emph{profile} is a pair \(\mu=(\mu^+,\mu^-)\) of probability measures on
+\([-K,K]\) (on \(\R\) with compact support if \(K=\infty\)): type \(\pm1\)
+draws her order from \(\mu^\pm\). With \(\varphi\) the standard normal
+density and \(f^\pm_\mu=\varphi*\mu^\pm\), Bayes' rule gives the belief
+after flow \(y\),
+\[
+L_\mu(y)=\ell+\ln\frac{f^+_\mu(y)}{f^-_\mu(y)} .
+\]
+The payoffs of an order \(Y\) against the profile \(\mu\) are
+\begin{align*}
+u^+(Y;\mu)&=Y\,\E\,p\bigl(L_\mu(Y+Z)\bigr)+\E\,w^+\bigl(L_\mu(Y+Z)\bigr),\\
+u^-(Y;\mu)&=-Y\,\E\,\tilde p\bigl(L_\mu(Y+Z)\bigr)+\E\,w^-\bigl(L_\mu(Y+Z)\bigr).
+\end{align*}
+The profile is an \emph{equilibrium} of the stage game
+\(\Gamma_K(\ell;w^+,w^-)\) if \(\mu^\pm\) is carried by the set of
+maximizers of \(u^\pm(\cdot\,;\mu)\) over \([-K,K]\), and an
+\(\varepsilon\)-equilibrium if \(\mu^\pm\) is carried by the set where
+\(u^\pm(\cdot\,;\mu)\ge\sup_{[-K,K]} u^\pm(\cdot\,;\mu)-\varepsilon\).
+\end{definition}
+
+The price is exactly Bayesian in every profile by construction; only the
+insider's optimality can fail. A profile is \emph{pure} if
+\(\mu^+=\delta_a\), \(\mu^-=\delta_b\). Then, with \(d=a-b\) and
+\(m=(a+b)/2\),
+\begin{equation}\label{be:eq:pureL}
+L_\mu(y)=\ell+d\,(y-m),\qquad\text{so under type }\pm1\text{ in equilibrium }\
+L=\ell\pm\tfrac{d^2}2+dZ .
+\end{equation}
+
+\begin{lemma}\label{be:lem:dpos}
+In a pure equilibrium with \(K=\infty\), \(d>0\).
+\end{lemma}
+\begin{proof}
+If \(d=0\) the belief does not move and \(u^+(Y)=Yp(\ell)+w^+(\ell)\) is
+unbounded. If \(d<0\), then \(L_\mu(Y+Z)\to-\infty\) in probability as
+\(Y\to\infty\), so \(\E p\to2\) and \(u^+(Y)\ge Y\,\E p\) is unbounded
+because \(w^+\ge0\).
+\end{proof}
+
+\subsection{The last auction at an arbitrary belief}\label{be:sec:last}
+
+Here \(w^\pm=0\) and \(K=\infty\). At the symmetric prior \(\ell=0\) this
+is the one-auction case of Proposition~\ref{bl:prop:binary} with
+\(a=-b=1\). For \(\ell\ne0\) the two types are asymmetric.
+
+Let \(u(t,x)=\E\,c(x+\sqrt t\,Z)\) be the solution of the heat equation
+\(u_t=\tfrac12u_{xx}\) with initial value \(c=\sech(\cdot/2)\), and put
+\[
+\rho(t,x)=-\frac{u_x(t,x)}{u(t,x)}
+=\frac12\,\frac{\E\bigl[c(X)\tanh(X/2)\bigr]}{\E\,c(X)},\qquad X=x+\sqrt t\,Z .
+\]
+
+\begin{lemma}[properties of \(\rho\)]\label{be:lem:rho}
+\textup{(a)} \(|\rho|<\tfrac12\), \(\rho(t,\cdot)\) is odd and
+nondecreasing, and \(\rho(0,x)=\tfrac12\tanh(x/2)\).
+\textup{(b)} For \(x>0\) the map \(t\mapsto\rho(t,x)\) is nonincreasing
+on \([0,\infty)\); hence \(|\rho(t,x)|\le\tfrac12\tanh(|x|/2)\) for all
+\(t\ge0\).
+\end{lemma}
+\begin{proof}
+(a) The second expression gives \(|\rho|<\tfrac12\) because
+\(|\tanh|<1\). Oddness follows from the evenness of \(c\). The function
+\(c\) is log-concave, \((\ln c)''=-\tfrac14\sech^2(x/2)\), and a Gaussian
+average of translates of a log-concave function is log-concave by
+Pr\'ekopa's theorem, so \(-\partial_x\ln u\) is nondecreasing.
+
+(b) For every integer \(j\ge0\), \(c^{(j)}(x)=P_j(\tanh(x/2))\,c(x)\) for
+a polynomial \(P_j\), so \(|c^{(j)}(x)|\le C_j c(x)\) uniformly on \(\R\).
+Differentiating under the expectation therefore gives
+\(|\partial_x^ju(t,x)|/u(t,x)\le C_j\) uniformly on \([0,\infty)\times\R\)
+for every \(j\), so \(\rho\), its spatial derivatives and
+\(z=\rho_t\) are bounded and continuous on \([0,\infty)\times\R\) up to
+\(t=0\). With \(\psi=\ln u\), \(\psi_t=\tfrac12(\psi_{xx}+\psi_x^2)\),
+hence
+\[
+\rho_t=\tfrac12\rho_{xx}-\rho\,\rho_x ,
+\]
+and \(z=\rho_t\) solves the linear parabolic equation
+\(z_t=\tfrac12z_{xx}-\rho\,z_x-\rho_x\,z\) with bounded smooth
+coefficients. On the half-line \(x\ge0\): \(z(t,0)=0\) because \(\rho\)
+is odd, and
+\(z(0,x)=\tfrac12\rho_0''-\rho_0\rho_0'=-\tfrac14\sech^2(x/2)\tanh(x/2)\le0\)
+for \(\rho_0=\tfrac12\tanh(\cdot/2)\). Because \(\rho_x\ge0\) by part~(a),
+the zero-order coefficient \(-\rho_x\le0\) is nonpositive, so the
+Feynman--Kac functional killed upon hitting \(x=0\) (where \(z=0\)) has
+discount factor \(\exp(-\int_0^{t\wedge\tau_0}\rho_x\,ds)\le1\) and is
+uniformly bounded. Since \(z(0,\cdot)\le0\) on \([0,\infty)\), the
+Feynman--Kac representation gives \(z(t,x)\le0\) for all \(t\ge0\) and
+\(x\ge0\).
+\end{proof}
+
+\begin{theorem}[the last auction]\label{be:thm:last}
+Fix \(\ell\in\R\).
+\begin{enumerate}
+\item[\textup{(i)}] The equation
+\begin{equation}\label{be:eq:tstar}
+t\,\bigl(1-4\rho(t,\ell)^2\bigr)=4
+\end{equation}
+has exactly one root \(t^*(\ell)>0\). It is even and smooth in \(\ell\),
+and \(4\le t^*(\ell)\le4\cosh^2(\ell/2)\), with \(t^*=4\) only at
+\(\ell=0\).
+\item[\textup{(ii)}] The last auction has exactly one pure equilibrium.
+With \(d=\sqrt{t^*(\ell)}\) and \(\rho=\rho(t^*(\ell),\ell)\),
+\begin{equation}\label{be:eq:ab}
+a(\ell)=\frac1{d\,(\tfrac12+\rho)}>0,\qquad
+b(\ell)=-\frac1{d\,(\tfrac12-\rho)}<0,\qquad a-b=d .
+\end{equation}
+Each type's order is her unique best response among all real orders.
+\item[\textup{(iii)}] The values are \(W^-(\ell)=W^+(-\ell)\) and
+\begin{equation}\label{be:eq:W}
+W^+(\ell)=\frac{e^{-\ell/2-t^*/8}\,u(t^*,\ell)}{d\,(\tfrac12+\rho)} ,
+\end{equation}
+continuous in \(\ell\), with \(0<W^\pm(\ell)\le2d\le4\cosh(\ell/2)\), and
+\(b(\ell)=-a(-\ell)\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Best responses.} Let \((a,b)\) be a pure profile with \(d>0\)
+(Lemma~\ref{be:lem:dpos}). By \eqref{be:eq:pureL} type \(+1\) earns
+\(Y\,G(Y)\) with \(G(Y)=\E\,p(\ell+d(Y-m)+dZ)\). The function
+\(p(x)=2/(1+e^x)\) is log-concave, so \(G\) is log-concave and positive,
+and \(\ln Y+\ln G(Y)\) is strictly concave on \(Y>0\). For \(Y\le0\) the
+payoff is nonpositive. Hence the best response is unique, positive, and
+characterized by \(G(Y)+YG'(Y)=0\). The same holds for type \(-1\) with
+payoff \(-Y\tilde G(Y)\), \(\tilde G(Y)=\E\,\tilde p(\ell+d(Y-m)+dZ)\),
+on \(Y<0\).
+
+\emph{The first-order system.} Let \(L^\pm=\ell\pm t/2+dZ\), \(t=d^2\).
+At \(Y=a\) and \(Y=b\) the conditions read
+\[
+a=\frac{2\,\E\,p(L^+)}{d\,\E\sech^2(L^+/2)}=\frac{\alpha}{d\,(\alpha-\beta)},\qquad
+b=-\frac{2\,\E\,\tilde p(L^-)}{d\,\E\sech^2(L^-/2)},
+\]
+where \(\alpha=\E\,\bar\lgs(L^+)\) and \(\beta=\E\,\bar\lgs(L^+)^2\);
+here \(p=2\bar\lgs\) and \(\sech^2(\cdot/2)=4\lgs\bar\lgs\) were used.
+By the change of measure
+\(\E\,g(L^-)=e^{\ell}\,\E[e^{-L^+}g(L^+)]\) and \(\lgs(x)e^{-x}=\bar\lgs(x)\),
+one has \(\E\lgs(L^-)=e^\ell\alpha\),
+\(\E[\lgs\bar\lgs(L^-)]=e^\ell\beta\) and \(b=-\alpha/(d\beta)\). With
+\(r=\beta/\alpha\in(0,1)\) the two conditions are \(a=1/(d(1-r))\),
+\(b=-1/(dr)\), and the consistency requirement \(a-b=d\) is
+\begin{equation}\label{be:eq:r}
+t\,r\,(1-r)=1 .
+\end{equation}
+
+\emph{Heat form.} By the Cameron--Martin formula
+\(\E[e^{-L^+/2}g(L^+)]=e^{-\ell/2-t/8}\,\E\,g(\ell+dZ)\). Since
+\(\bar\lgs(x)=\tfrac12e^{-x/2}c(x)\) and
+\(\bar\lgs(x)^2=\tfrac14e^{-x/2}c(x)(1-\tanh(x/2))\),
+\[
+\alpha=\tfrac12e^{-\ell/2-t/8}\,u(t,\ell),\qquad
+\beta=\tfrac14e^{-\ell/2-t/8}\,\bigl(u+2u_x\bigr)(t,\ell),\qquad
+r=\tfrac12-\rho(t,\ell),
+\]
+where \(\E[c(X)\tanh(X/2)]=-2u_x\) was used. So \eqref{be:eq:r} is
+\eqref{be:eq:tstar}, and \eqref{be:eq:ab} follows.
+
+\emph{Existence and uniqueness of the root.} Let
+\(g(t)=t(1-4\rho(t,\ell)^2)\). By Lemma~\ref{be:lem:rho}, \(\rho^2\) is
+nonincreasing in \(t\) and less than \(\tfrac14\), so \(g\) is continuous
+and strictly increasing with \(g'\ge1-4\rho^2>0\), \(g(0)=0\), and
+\(g(t)\ge t\,\sech^2(\ell/2)\). Hence there is exactly one root, it is at
+most \(4\cosh^2(\ell/2)\), it is at least \(4\) because \(g(t)\le t\),
+and it is smooth in \(\ell\) by the implicit function theorem. Equality
+\(t^*=4\) requires \(\rho=0\), that is \(\ell=0\). By the first two steps
+a pure profile is an equilibrium if and only if \(d>0\) and
+\eqref{be:eq:tstar}, \eqref{be:eq:ab} hold, which proves (i) and (ii).
+
+\emph{Values.} \(W^+=a\,\E\,p(L^+)=2a\alpha\), which is \eqref{be:eq:W};
+it is at most \(2a\). From \eqref{be:eq:r}, \(a=1/(d(1-r))=d\,r\le d\).
+The symmetry statements follow from the invariance of the game under
+\((v,\ell,Y)\mapsto(-v,-\ell,-Y)\) and uniqueness.
+\end{proof}
+
+\begin{remark}[shape]\label{be:rem:shape}
+At \(\ell=0\): \(d=2\), \(a=1\), \(W^\pm=e^{-1/2}\,\E\sech Z=0.4496\),
+matching the one-auction value at the symmetric prior. For \(\ell>0\) the
+market leans towards \(+1\); type \(+1\) trades less than \(1\) and type
+\(-1\), whose information is worth more, trades more. Numerically
+(Section~\ref{be:sec:num}) \(d\) grows like \(\sqrt{|\ell|}\): the ratio
+\(t^*/|\ell|\) is \(1.33,\ 1.42,\ 1.52,\ 1.62\) at
+\(|\ell|=20,40,80,160\), and the value of the mispriced type is \(1.7\)
+to \(1.9\) times \(d\) on that range. Continuation values in a longer
+game are therefore unbounded in the belief, which motivates the
+exponential growth condition below. Mixed equilibria of the last auction
+are not excluded by Theorem~\ref{be:thm:last}.
+\end{remark}
+
+\begin{proposition}[regularity]\label{be:prop:reg}
+Let \(\Psi(a,b)=(\Psi^+,\Psi^-)\) be the first-order residuals of the two
+types at their own conjectured orders,
+\(\Psi^+=\partial_Yu^+(a;\delta_a,\delta_b)\),
+\(\Psi^-=\partial_Yu^-(b;\delta_a,\delta_b)\). At the equilibrium of
+Theorem~\ref{be:thm:last},
+\[
+\det D\Psi\ \ge\ 2\,S\,\tilde S\ >0,\qquad
+S=\tfrac d2\,\E\sech^2(L^+/2),\quad\tilde S=\tfrac d2\,\E\sech^2(L^-/2).
+\]
+\end{proposition}
+\begin{proof}
+\(\Psi^+=A(d)-a\,S(d)\) and \(\Psi^-=-\tilde A(d)-b\,\tilde S(d)\), where
+\(A=\E p(L^+)\), \(\tilde A=\E\tilde p(L^-)\) and \(S,\tilde S\) depend
+on \((a,b)\) only through \(d\). A direct computation gives
+\(\det D\Psi=S\tilde S\,h'(d)\) at a zero of \(\Psi\), where
+\(h(d)=d-A/S-\tilde A/\tilde S\). By the proof of
+Theorem~\ref{be:thm:last},
+\(h(d)=d^{-1}\bigl(t-(\tfrac14-\rho(t,\ell)^2)^{-1}\bigr)\) with
+\(t=d^2\), and the bracket vanishes at \(t^*\) with \(t\)-derivative at
+least \(1\) because \(\rho^2\) is nonincreasing in \(t\). Hence
+\(h'(d)\ge d^{-1}\cdot2d=2\).
+\end{proof}
+
+\subsection{Stage games with continuation values and the two-auction game}\label{be:sec:stage}
+
+\begin{theorem}[stage equilibrium with a position limit]\label{be:thm:stage}
+Let \(K<\infty\), and let \(w^\pm\) be continuous with
+\(0\le w^\pm(x)\le Ce^{\kappa|x|}\) for some constants \(C,\kappa\). Then
+\(\Gamma_K(\ell;w^+,w^-)\) has an equilibrium for every \(\ell\). The
+equilibrium correspondence \(\ell\mapsto\mathcal E_K(\ell)\) has compact
+values and a closed graph.
+\end{theorem}
+\begin{proof}
+Let \(\cP=\cP([-K,K])\) with the weak topology; \(\cP^2\) is a compact
+convex metrizable subset of a locally convex space. For \(|x|\le K\),
+\((|y|-K)_+^2\le(y-x)^2\le(|y|+K)^2\), so
+\begin{equation}\label{be:eq:Lbound}
+|L_\mu(y)-\ell|\le2K|y|+2K^2\qquad\text{for all }\mu\in\cP^2,\ y\in\R .
+\end{equation}
+If \(\mu_j\to\mu\) and \(y_j\to y\), then
+\(f^\pm_{\mu_j}(y_j)\to f^\pm_\mu(y)>0\), so \((y,\mu)\mapsto L_\mu(y)\)
+is continuous. With \eqref{be:eq:Lbound} and the growth bound on
+\(w^\pm\), the integrands in Definition~\ref{be:def:stage} are dominated
+by a Gaussian-integrable function uniformly on \([-K,K]\times\cP^2\), so
+\(u^\pm\) is continuous on \([-K,K]\times\cP^2\) (and jointly in \(\ell\)).
+The best-response correspondence sending \(\mu\) to the set of pairs
+\((\nu^+,\nu^-)\) with \(\nu^\pm\) carried by
+\(\arg\max_{[-K,K]}u^\pm(\cdot\,;\mu)\) has nonempty convex values and,
+by the maximum theorem, a closed graph. The Fan--Glicksberg fixed-point
+theorem gives an equilibrium. The same continuity gives the closed graph
+in \(\ell\).
+\end{proof}
+
+\begin{theorem}[two auctions]\label{be:thm:two}
+Let \(T=2\), \(q\in(0,1]\), any prior belief \(\ell_0\), and let orders
+in the first auction be restricted to \([-K,K]\), \(K<\infty\); orders in
+the last auction are unrestricted. Then an exact equilibrium exists: the
+price in each auction is the conditional expectation of \(v\) given the
+flows, and no strategy of the insider, randomized or dependent on the
+history of flows and of her own orders in any measurable way, with
+integrable gains, earns more. In it the insider plays an equilibrium
+\(\mu\) of \(\Gamma_K(\ell_0;qW^+,qW^-)\) in the first auction and the
+orders \eqref{be:eq:ab} at belief \(\ell_1=L_\mu(y_1)\) in the last.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{be:thm:last}(iii), \(qW^\pm\) are continuous and bounded
+by \(4\cosh(x/2)\), so Theorem~\ref{be:thm:stage} applies.
+\emph{Pricing.} \(L_\mu(y_1)\) is the posterior log-likelihood ratio
+after the first flow. In the last auction the order is a function of
+\(v\) and \(\ell_1\) only, so by \eqref{be:eq:pureL} the posterior after
+\(y_2\) is \(\ell_1+d(\ell_1)(y_2-m(\ell_1))\), which is the price rule
+against which Theorem~\ref{be:thm:last} was proved. \emph{Optimality.}
+After any history, the last-auction price rule depends on the history
+only through \(\ell_1\), which the insider knows. By
+Theorem~\ref{be:thm:last}(ii) her unique optimal last order is
+\(a(\ell_1)\) or \(b(\ell_1)\) whatever she did before, and her
+continuation value is \(W^\pm(\ell_1)\). Her problem in the first auction
+is therefore the maximization of \(u^\pm(\cdot\,;\mu)\) over \([-K,K]\)
+with \(w^\pm=qW^\pm\), and \(\mu\) is an equilibrium of that stage game.
+Private randomization and dependence on her own past orders cannot raise
+the payoff, since the continuation problem is the same after every
+private history.
+\end{proof}
+
+\begin{remark}[what Theorem~\ref{be:thm:two} leaves open]\label{be:rem:cap}
+\textup{(a)} \emph{Purity.} The first-auction equilibrium may be mixed.
+Numerically a pure equilibrium exists for every \(q\) tested, and it is
+the only fixed point found in a scan of pure conjectures
+(Numerical result~\ref{be:num:scan}).
+\textup{(b)} \emph{The position limit.} An equilibrium of \(\Gamma_K\) is
+an equilibrium of \(\Gamma_\infty\) when no order outside \([-K,K]\) is
+profitable. For a pure equilibrium with \(d>0\) this concerns one
+explicit function of \(Y\) and holds on the computed range. For a general
+mixed profile it requires a priori control of \(\tanh(L_\mu/2)\) outside
+the support, which is open: nothing proved here excludes a capped
+equilibrium in which a type sits at the limit. One partial bound holds:
+if \(Y'>0\) lies in the support of \(\mu^-\), then
+\(u^-(Y')\ge u^-(0)\ge0\) gives
+\(Y'\,\E\tilde p(L_\mu(Y'+Z))\le M:=\sup_Y\E w^-(L_\mu(Y+Z))\), so flows
+near \(Y'\) are read as coming from type \(-1\), type \(+1\) can earn at
+least \(2Y'-(M+M^+)\) by ordering \(Y'\) (with
+\(M^+:=\sup_Y\E w^+(L_\mu(Y+Z))\)), and Bayes plausibility
+(\(\int\E p(L_\mu(Y+Z))\,\mu^+(dY)\le2\bar\lgs(\ell)\)) bounds \(Y'\) by
+\((M+M^+)/2+\bar\lgs(\ell)K\). This keeps type \(-1\) away from the upper
+cap when \(\ell>0\), but is not uniform in \(K\).
+\end{remark}
+
+\subsection{Stability of approximate equilibria}\label{be:sec:stab}
+
+\begin{proposition}[closedness in the stage game]\label{be:prop:closed}
+Under the hypotheses of Theorem~\ref{be:thm:stage}, let \(\mu_j\) be an
+\(\varepsilon_j\)-equilibrium of \(\Gamma_K(\ell;w^+,w^-)\) with
+\(\varepsilon_j\to0\). Then \((\mu_j)\) has weak limit points and every
+limit point is an equilibrium. Consequently, for every \(\eta>0\) there
+is \(\varepsilon(\eta)>0\) such that every \(\varepsilon(\eta)\)-equilibrium
+lies within \(\eta\) (in a metric of the weak topology) of the set of
+equilibria. The same holds for the two-auction game of
+Theorem~\ref{be:thm:two} among profiles that play \eqref{be:eq:ab} in the
+last auction.
+\end{proposition}
+\begin{proof}
+By compactness of \(\cP^2\) and joint continuity of \(u^\pm\): if
+\(\mu_j\to\mu\) and \(Y\) lies in the support of \(\mu^+\), there are
+\(Y_j\to Y\) in the support of \(\mu_j^+\), and
+\(u^+(Y;\mu)=\lim u^+(Y_j;\mu_j)\ge\lim(\max u^+(\cdot\,;\mu_j)-\varepsilon_j)
+=\max u^+(\cdot\,;\mu)\). The second claim follows by contradiction.
+\end{proof}
+
+\begin{proposition}[rate \(\sqrt\varepsilon\) at the last auction]\label{be:prop:sqrt}
+Fix \(\ell\) and a compact set \(\mathcal K\subset\{(a,b):a-b>0\}\)
+containing the equilibrium \((a^*,b^*)\) of Theorem~\ref{be:thm:last}.
+There is \(C=C(\ell,\mathcal K)\) such that every pure profile
+\((a,b)\in\mathcal K\) that is an \(\varepsilon\)-equilibrium of the last
+auction satisfies
+\[
+|a-a^*|+|b-b^*|\le C\sqrt\varepsilon .
+\]
+The exponent is sharp: the loss of the profile
+\((a^*+\delta\cos\theta,b^*+\delta\sin\theta)\) is of order \(\delta^2\).
+\end{proposition}
+\begin{proof}
+Let \(\Lambda(a,b)\) be the larger of the two types' losses,
+\(\max_Yu^\pm(Y;\delta_a,\delta_b)-u^\pm(\text{own order})\). It is
+continuous on \(\mathcal K\) and vanishes only at \((a^*,b^*)\), by
+uniqueness in Theorem~\ref{be:thm:last}. Near \((a^*,b^*)\) each payoff
+is \(C^2\) in \(Y\) with strictly negative second derivative at its
+maximizer (strict concavity of \(\ln Y+\ln G\)), so the loss of type
+\(+1\) is at least a positive multiple of the squared distance of \(a\)
+from her best response, which is at least a positive multiple of
+\(|\Psi^+(a,b)|^2\); likewise for type \(-1\). By
+Proposition~\ref{be:prop:reg}, \(|\Psi(a,b)|\) bounds the distance to
+\((a^*,b^*)\) from above up to a constant on a neighbourhood. Outside
+that neighbourhood \(\Lambda\) is bounded below on \(\mathcal K\). The
+order-\(\delta^2\) upper bound follows from Taylor's formula at a
+maximum.
+\end{proof}
+
+\begin{proposition}[closedness for continuous Markov profiles]\label{be:prop:strong}
+Let \(T<\infty\). Let \((a_{k,j},b_{k,j})_{k\le T}\) be pure Markov
+profiles, with exact Bayesian pricing, that are \(\varepsilon_j\)-optimal
+for both types at every stage and every belief, \(\varepsilon_j\to0\).
+Suppose they converge locally uniformly in \(\ell\) to continuous
+profiles \((a_k,b_k)\) with \(a_k-b_k>0\), and that their values are
+bounded by a common function \(Ce^{\kappa|\ell|}\). Then \((a_k,b_k)\) is
+an exact Markov equilibrium of the \(T\)-auction game.
+\end{proposition}
+\begin{proof}
+Induction on \(k\). Since the limit profiles \((a_k,b_k)\) are
+continuous, the limit value functions \(W_k^\pm\) defined recursively along
+them are continuous by dominated convergence. If the values
+\(W^\pm_{k-1,j}\) with \(k-1\) auctions left converge locally uniformly to
+the continuous functions \(W^\pm_{k-1}\), then for each fixed deviation
+\(Y\) and \(\ell_j\to\ell\) the updated beliefs
+\(L_{k,j}=\ell_j+d_{k,j}(\ell_j)(Y-m_{k,j}(\ell_j))+d_{k,j}(\ell_j)Z\)
+converge pointwise to \(L_k\), so
+\(W^\pm_{k-1,j}(L_{k,j})\to W^\pm_{k-1}(L_k)\) pointwise and the stage
+payoff \(u^\pm_j(Y)\) converges by dominated convergence under the
+common exponential majorant. Taking \(Y=a_{k,j}(\ell_j)\) and
+\(Y=b_{k,j}(\ell_j)\) gives local uniform convergence
+\(W^\pm_{k,j}\to W^\pm_k\) at stage \(k\). Passing to the limit in
+\(u^\pm_j(Y)\le W^\pm_{k,j}(\ell)+\varepsilon_j\) yields optimality of
+\((a_k,b_k)\) against every \(Y\in\R\).
+\end{proof}
+
+Proposition~\ref{be:prop:strong} shows that stability holds once
+equicontinuity in \(\ell\) is available. What is missing is compactness
+in a topology where the pricing map is continuous.
+
+\subsection{What blocks three auctions and the infinite horizon}\label{be:sec:obst}
+
+\subsubsection*{Discontinuity of the Bayes map in the weak topology}
+
+In a direct fixed-point attack on the \(T\)-auction game, the insider's
+randomized strategies are identified with joint laws of
+\((v,Z_1,\dots,Z_T,Y_1,\dots,Y_T)\) having the prescribed marginal on
+\((v,Z)\) and \((v,Z_{<k},Y_{\le k})\) independent of \((Z_k,\dots,Z_T)\)
+for every \(k\). Under bounded orders this set is convex and weakly
+compact, and the payoff against a fixed price rule is linear on it, but
+the map from a strategy to its Bayesian price rule is not weakly
+continuous.
+
+\begin{proposition}[loss of public information in the weak limit]\label{be:prop:weak}
+Let \(T=2\), \(\ell_0=0\), \(\kappa>0\) and \(j\in\mathbb N\). Let
+\(\pi_j\) be the strategy in which type \(-1\) orders \(-1\) and then
+\(0\), and type \(+1\) orders \(1\) and then
+\(\kappa\,\mathbf 1\{\sin(jZ_1)>0\}\). Then \(\pi_j\) converges weakly to
+the strategy \(\pi\) in which type \(+1\) orders \(1\) and then \(\kappa\)
+or \(0\) according to a private fair coin. The profit of type \(+1\) in
+the second auction, under the exact Bayesian price of the strategy
+played, satisfies
+\[
+\lim_{j\to\infty}U(\pi_j)=\frac\kappa2\,\E\,p\Bigl(2+2Z_1+\frac{\kappa^2}2+\kappa Z_2\Bigr),
+\qquad
+U(\pi)=\frac\kappa2\,\E\,p\Bigl(2+2Z_1+\ln\frac{1+e^{\kappa^2/2+\kappa Z_2}}2\Bigr),
+\]
+and the two numbers differ for every sufficiently small \(\kappa>0\) and
+for all \(\kappa>0\) outside a discrete set.
+\end{proposition}
+\begin{proof}
+After the first auction \(\ell_1=2y_1\) in both cases. Under \(\pi_j\)
+the market maker computes \(\sin(j(y_1-1))\) from the public flow, so he
+knows the second order that type \(+1\) would submit, and the posterior
+after \(y_2\) is \(\ell_1+\kappa y_2-\kappa^2/2\) when that order is
+\(\kappa\) and \(\ell_1\) when it is \(0\). Under \(\pi\) the coin is
+private, the flow density under type \(+1\) is the mixture
+\(\tfrac12\varphi(y)+\tfrac12\varphi(y-\kappa)\), and the posterior is
+\(\ell_1+\ln\tfrac12(1+e^{\kappa y_2-\kappa^2/2})\). Inserting
+\(y_1=1+Z_1\) and \(y_2=\kappa+Z_2\), the indicator becomes independent
+of \(Z_1\) in the limit by the Riemann--Lebesgue lemma.
+
+To verify that the two expectations differ, put \(A=2+2Z_1\),
+\(x=\kappa^2/2+\kappa Z_2\) and
+\(\lambda(x)=\ln\tfrac12(1+e^x)=\tfrac x2+\tfrac{x^2}8+O(x^3)\). Then
+\(\E[x-\lambda(x)]=\tfrac{\kappa^2}4-\tfrac{\kappa^2}8+O(\kappa^4)
+=\tfrac{\kappa^2}8+O(\kappa^4)\) and
+\(\tfrac12\E[x^2-\lambda(x)^2]=\tfrac38\kappa^2+O(\kappa^4)\). Since
+\(Z_2\) is independent of \(Z_1\) and \(p\) is smooth with bounded
+derivatives,
+\[
+\E\bigl[p(A+x)-p(A+\lambda(x))\bigr]
+=\kappa^2\Bigl(\frac18\,\E\,p'(2+2Z_1)+\frac38\,\E\,p''(2+2Z_1)\Bigr)+O(\kappa^3).
+\]
+Direct Gaussian quadrature of \(p'(u)=-2\lgs(u)\bar\lgs(u)\) and
+\(p''(u)=2\lgs(u)\bar\lgs(u)(2\lgs(u)-1)\) gives
+\(\tfrac18\E\,p'(2+2Z_1)+\tfrac38\E\,p''(2+2Z_1)
+=-0.028100+0.024946=-0.003154<0\), so the difference is strictly negative
+for all sufficiently small \(\kappa>0\). Both expectations extend to
+analytic functions of real \(\kappa\), so they can coincide only on a
+discrete set.
+\end{proof}
+
+Rapid oscillation of an order in the public history thus turns into
+private randomization in the weak limit, leaving the limit market maker
+less informed than those along the sequence and making the diagonal
+payoff \(\pi\mapsto U(\pi;\text{price of }\pi)\) weakly discontinuous.
+
+\subsubsection*{Backward induction and measurable continuation values}
+
+In backward induction from \(T\ge3\), Theorem~\ref{be:thm:stage} yields a
+closed equilibrium graph at stage \(2\), hence a measurable selection and
+measurable, locally bounded continuation values for stage \(3\), whereas
+Theorem~\ref{be:thm:stage} requires continuous continuation values. Away
+from pooling profiles, measurable continuation values remain continuous
+in the stage profile.
+
+\begin{lemma}\label{be:lem:tv}
+Let \(\mu_j\to\mu\) weakly in \(\cP([-K,K])^2\) with \(\mu^+\ne\mu^-\),
+and \(Y_j\to Y\). Then the law of \(L_{\mu_j}(Y_j+Z)\) converges in total
+variation to the law of \(L_\mu(Y+Z)\). Hence
+\((Y,\mu)\mapsto\E\,w(L_\mu(Y+Z))\) is continuous at every such \(\mu\)
+for bounded measurable \(w\).
+\end{lemma}
+\begin{proof}
+\(f^\pm_\mu\) are restrictions of positive entire functions, so
+\(L_\mu\) is real-analytic. It is nonconstant because
+\(f^+_\mu=e^cf^-_\mu\) forces \(c=0\) upon integrating and then
+\(\mu^+=\mu^-\) by injectivity of Gaussian convolution. Thus \(L_\mu'\)
+has finitely many zeros on any compact interval. Derivatives of
+\(f^\pm_{\mu_j}\) converge uniformly on compacts, so
+\(L_{\mu_j}\to L_\mu\) in \(C^1\) on compacts. Fix a compact interval
+carrying all but \(\eta\) of the mass of \(N(Y_j,1)\) for all \(j\), and
+excise open neighbourhoods of the zeros of \(L_\mu'\) of total mass at
+most \(\eta\). On each remaining subinterval \(L_\mu\) and, for large
+\(j\), \(L_{\mu_j}\) are diffeomorphisms with derivative bounded away
+from zero; their pushforward densities converge almost everywhere with
+converging masses, hence in \(L^1\) by Scheff\'e's lemma. Send
+\(\eta\downarrow0\).
+\end{proof}
+
+At a pooling profile \(\mu^+=\mu^-\), \(L_{\mu_j}(Y+Z)\) collapses to a
+point mass at \(\ell\) and \(\E\,w(L_{\mu_j}(Y+Z))\) depends on how \(w\)
+oscillates near \(\ell\). Controlling best responses near the pooling
+diagonal requires a belief-dependent cap threshold.
+
+\begin{proposition}[measurable continuation values]\label{be:prop:meas}
+Let \(w^\pm\) be measurable with \(0\le w^\pm\le M\), and
+\(K>M\cosh^2(\ell/2)\). Then \(\Gamma_K(\ell;w^+,w^-)\) has an
+equilibrium.
+\end{proposition}
+\begin{proof}
+Let \(\Pi_0=\{\mu^+=\mu^-\}\), \(c^+=M/p(\ell)\) and
+\(c^-=M/\tilde p(\ell)\). Define \(B(\mu)\) as the best-response set of
+Theorem~\ref{be:thm:stage} for \(\mu\notin\Pi_0\), and
+\(B(\mu)=\cP([K-c^+,K])\times\cP([-K,-K+c^-])\) for \(\mu\in\Pi_0\). Its
+values are nonempty and convex. Off the closed set \(\Pi_0\), \(B\) has a
+closed graph by Lemma~\ref{be:lem:tv} and the maximum theorem. If
+\(\mu_j\to\mu\in\Pi_0\) with \(\mu_j\notin\Pi_0\), then
+\(L_{\mu_j}\to\ell\) uniformly on compacts, so
+\(\E p(L_{\mu_j}(Y+Z))\to p(\ell)\) uniformly on \([-K,K]\) while the
+continuation term lies in \([0,M]\). Any maximizer \(Y_j\) of
+\(u^+(\cdot\,;\mu_j)\) satisfies
+\(Y_j\,p(\ell)+M\ge K\,p(\ell)-o(1)\), so \(Y_j\ge K-c^+-o(1)\), and
+similarly maximizers of \(u^-\) are at most \(-K+c^-+o(1)\); thus limits
+of best responses lie in \(B(\mu)\). By the Fan--Glicksberg theorem \(B\)
+has a fixed point \(\mu^*\). If \(\mu^*\in\Pi_0\), the common measure is
+supported on \([K-c^+,K]\cap[-K,-K+c^-]\), which is empty because
+\(2K>c^++c^-=2M/(p\tilde p)(\ell)=2M\cosh^2(\ell/2)\). Hence
+\(\mu^*\notin\Pi_0\) and \(\mu^*\) is an equilibrium.
+\end{proof}
+
+\begin{remark}[the exact backward-induction obstruction]\label{be:rem:obst}
+Proposition~\ref{be:prop:meas} does not close backward induction for
+\(T\ge3\) because \(M\cosh^2(\ell/2)\) grows like \(e^{|\ell|}\) and
+continuation values are unbounded (Remark~\ref{be:rem:shape}). At extreme
+beliefs the favoured type has current mispricing
+\(p(\ell)\approx2e^{-\ell}\) and trades almost entirely for continuation
+value; if that value is discontinuous near \(\ell\), best responses near
+pooling can place mass anywhere in \([-K,K]\). Existence for \(T\ge3\)
+therefore reduces to one of three open properties:
+\begin{enumerate}
+\item[\textup{(O1)}] a continuous selection of stage equilibria, for
+instance via uniqueness of the stage equilibrium for the continuation
+values generated by backward induction;
+\item[\textup{(O2)}] a modulus of continuity for the continuation value at
+extreme beliefs replacing the threshold of Proposition~\ref{be:prop:meas}
+by a uniform one;
+\item[\textup{(O3)}] for the infinite horizon, a compactness or
+contraction property of the stage-value operator on functions of at most
+exponential growth.
+\end{enumerate}
+\end{remark}
+
+\begin{proposition}[conditional backward induction]\label{be:prop:cond}
+Let \(T\ge2\). Suppose that for \(k=2,\dots,T-1\) the stage game
+\(\Gamma_\infty(\ell;qW^+_{k-1},qW^-_{k-1})\) has, for every \(\ell\), an
+equilibrium \(\mu_k(\ell)\) depending measurably on \(\ell\) such that
+the resulting values \(W^\pm_k\) are continuous and bounded by
+\(Ce^{\kappa|\ell|}\), where \(W^\pm_1\) are the values of
+Theorem~\ref{be:thm:last}. Then the \(T\)-auction game with a position
+limit in the first auction only has an exact equilibrium, Markov in the
+public belief from the second auction on.
+\end{proposition}
+\begin{proof}
+Measurability of \(\ell\mapsto\mu_k(\ell)\) makes the stage flow
+densities, the posterior updates \(L_{\mu_k(\ell)}(y)\) and the
+continuation strategies measurable functions of past public flows, and the
+inductive optimality argument of Theorem~\ref{be:thm:two} applies stage
+by stage because later play depends on history only through the public
+belief and is globally optimal over all real orders at stages
+\(k=T-1,\dots,1\).
+\end{proof}
+
+\subsection{Numerical verification and status}\label{be:sec:num}
+
+The following double-precision checks (trapezoidal quadrature over \(Z\)
+on \([-9,9]\) or \([-10,10]\) with step at most \(0.03\); programs in the
+companion repository) test the analytical formulas and probe
+\textup{(O1)}--\textup{(O3)}.
+
+\begin{numresult}[last auction]\label{be:num:last}
+On \(\ell\in(0,40]\), \(t\in[0.01,60]\) the function \(\rho(\cdot,\ell)\)
+is nonincreasing up to rounding (\(2\times10^{-16}\)) and
+\(t(1-4\rho^2)\) is nondecreasing. For
+\(\ell\in\{0,0.5,1,2,4,8,12,16,20,30\}\) the orders \eqref{be:eq:ab}
+agree with brute-force maximization over \(20{,}001\) orders in
+\([-25,25]\) to the grid spacing, and the closed form \eqref{be:eq:W}
+agrees with direct quadrature to \(10^{-9}\):
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+\(\ell\) & \(d\) & \(a\) & \(b\) & \(W^+\) & \(W^-\)\\
+\midrule
+0 & 2.00000 & 1.00000 & \(-1.00000\) & \(0.44960\) & 0.44960\\
+1 & 2.04051 & 0.81796 & \(-1.22256\) & \(0.20621\) & 0.83782\\
+2 & 2.15050 & 0.68008 & \(-1.47042\) & \(0.08373\) & 1.33771\\
+4 & 2.48504 & 0.50505 & \(-1.97999\) & \(0.01144\) & 2.44822\\
+8 & 3.24471 & 0.34484 & \(-2.89986\) & \(1.78\times10^{-4}\) & 4.46872\\
+16 & 4.58504 & 0.22960 & \(-4.35544\) & \(4.48\times10^{-8}\) & 7.55707\\
+30 & 6.43626 & 0.15931 & \(-6.27695\) & \(2.74\times10^{-14}\) & 11.51976\\
+\bottomrule
+\end{tabular}
+\end{center}
+Finite differences confirm Proposition~\ref{be:prop:reg}:
+\(\det D\Psi/(S\tilde S)=2.0000,\ 2.0832,\ 2.6431,\ 3.8913,\ 5.6149\) at
+\(\ell=0,1,3,6,10\).
+\end{numresult}
+
+\begin{numresult}[backward induction, pure Markov equilibria]\label{be:num:back}
+On \(|\ell|\le30\) with spacing \(0.1\) (cubic-spline interpolation of
+\(\ln W^\pm\) inside the grid and power-law continuation from
+Remark~\ref{be:rem:shape} outside), Newton's method solves the two
+first-order conditions for \((a,b)\) without imposing symmetry, and
+global optimality is checked on \(5{,}001\) orders in \([-25,25]\) at
+\(61\) beliefs in \([-15,15]\):
+\begin{center}\small
+\begin{tabular}{r|rrr|rrrr|r}
+\toprule
+ & \multicolumn{3}{c|}{\(a_T(0)\)} & \multicolumn{4}{c|}{\(q\,W_T(0)\)} & \\
+\(q\) & \(T=2\) & \(T=3\) & \(T=\infty\) & \(T=1\) & \(T=2\) & \(T=3\) & \(T=\infty\) & ratio\\
+\midrule
+0.3 & 0.90942 & 0.89196 & 0.88744 & 0.13488 & 0.16177 & 0.16734 & 0.16880 & 0.207\\
+0.6 & 0.82769 & 0.76432 & 0.71504 & 0.26976 & 0.38125 & 0.43126 & 0.47433 & 0.467\\
+0.8 & 0.77797 & 0.67493 & 0.52134 & 0.35968 & 0.56214 & 0.68890 & 0.94465 & 0.688\\
+0.9 & 0.75449 & 0.63069 &  & 0.40464 & 0.66342 & 0.84948 &  & 0.82\\
+1.0 & 0.73190 & 0.58749 &  & 0.44960 & 0.77210 & 1.03468 &  & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(T=\infty\) is the limit of the finite-horizon values (horizons up
+to \(25,50,90\) for \(q=0.3,0.6,0.8\)), and the last column is the ratio
+of successive sup-norm increments on \(|\ell|\le10\), strictly below \(q\)
+in each case. The limits \(0.16880,\ 0.47433,\ 0.94465\) match the
+stationary values \(\Theta_1(q)=0.1688,\ 0.4743,\ 0.9446\) of
+Table~\ref{ng:tab:dyn} computed by policy-and-value iteration. For
+\(q\le0.8\) at all computed stages and for \(q=1\), \(T\le6\), residuals
+are below \(2\times10^{-12}\), \(b(\ell)=-a(-\ell)\) holds to
+\(10^{-12}\), no tested deviation gains, the normalized Jacobian
+determinant on \(|\ell|\le15\) stays above \(0.41\) (\(q=0.8\)), \(0.61\)
+(\(q=0.6\)), \(0.73\) (\(q=0.3\)) and \(0.26\) (\(q=1\)), and halving the
+spacing or reducing the half-width to \(24\) shifts \(a_T(0)\) and
+\(W_T(0)\) by less than \(10^{-9}\) at \(q=0.6\), \(T\le3\). At
+\(q=0.9\) the same holds for \(T\le18\) (\(qW_{18}(0)=1.5184\), towards
+\(\Theta_1(0.9)=1.5532\) of Table~\ref{ng:tab:dyn}); from \(T=14\)
+Newton's method loses the root near the grid boundary (\(|\ell|\approx29\)),
+reaching \(|\ell|\approx16\) at \(T=19\), so the stationary limit at
+\(q=0.9\) is not reproduced by this grid.
+\end{numresult}
+
+\begin{numresult}[orders of the wrong sign, scan and weak limit]\label{be:num:scan}
+\textup{(a)} For \(q=0.9\) and \(q=1\) from \(T=3\) onward, the favoured
+type trades slightly against her value at extreme beliefs (minimum of
+\(a_3(\ell)\) on \(|\ell|\le15\) equal to \(-0.0085\) at \(q=0.9\) and
+\(-0.0151\) at \(q=1\), unchanged on \(|\ell|\le24\)), sacrificing
+negligible current mispricing to move future beliefs; no proof for
+\(T\ge3\) can rely on orders having the sign of \(v\).
+\textup{(b)} In a \(40\times40\) grid scan of pure conjectures
+\((a,b)\in(0,4]\times[-4,0)\) for the first of two auctions at
+\(\ell=0\), \(q\in\{0.6,1\}\), only the cells adjacent to the symmetric
+equilibrium (\(a=-b=0.828\) and \(0.732\)) lie within one grid step of
+their best response; mixed profiles are not scanned.
+\textup{(c)} At the last auction, the minimum loss over \(16\) directions
+at distance \(\delta\in[0.025,0.2]\) divided by \(\delta^2\) stabilizes at
+\(0.080\) (\(\ell=0\)), \(0.082\) (\(\ell=2\)) and \(0.045\) (\(\ell=6\)),
+confirming Proposition~\ref{be:prop:sqrt}. In the example of
+Proposition~\ref{be:prop:weak},
+\((\lim_jU(\pi_j),\,U(\pi))\) equals \((0.189079,\,0.190181)\) at
+\(\kappa=1\), \((0.231018,\,0.234768)\) at \(\kappa=2\) and
+\((0.160417,\,0.164409)\) at \(\kappa=3\).
+\end{numresult}
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}}
+\toprule
+Statement & Status\\
+\midrule
+Last auction, any belief \(\ell\in\R\): unique pure equilibrium, global best responses, closed form & proved (Theorem~\ref{be:thm:last}); regularity proved (Proposition~\ref{be:prop:reg})\\
+Stage game, continuous continuation of exponential growth, position limit \(K<\infty\) & proved (Theorem~\ref{be:thm:stage}); possibly mixed\\
+Two auctions, any \(q\in(0,1]\), any prior, position limit in first auction only & proved (Theorem~\ref{be:thm:two}); removal of cap and purity open\\
+\(\varepsilon\to0\) stability at fixed \(\Delta\) & proved for stage game, last auction (rate \(\sqrt\varepsilon\)) and continuous Markov profiles (Propositions~\ref{be:prop:closed}--\ref{be:prop:strong}); weak topology fails (Proposition~\ref{be:prop:weak})\\
+Three or more auctions, infinite horizon; \(\Delta\to0\) convergence of exact equilibria & open; reduced to \textup{(O1)}--\textup{(O3)} of Remark~\ref{be:rem:obst}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textit{Relation to the literature.} The symmetric one-auction binary
+equilibrium is Proposition~\ref{bl:prop:binary}, the continuous-time
+random-deadline binary equilibrium is \citet{backbaruch2004}, and mixed
+sequential equilibria for finitely supported values, noise trades and
+order grids are proved by \citet{kuhnlorenz2025}. No separate literature
+search was carried out for the asymmetric last-auction characterization,
+the two-auction theorem or the weak-continuity counterexample of this
+section, and no priority is claimed for them.
+\par\endgroup

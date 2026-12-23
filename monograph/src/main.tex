@@ -1,0 +1,104 @@
+% Edition v36.0
+\documentclass[11pt,oneside]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency (Edition v36.0)},
+  pdfauthor={Sebastian Sonntag}
+}
+
+\setlength{\emergencystretch}{3em}
+\makeatletter\renewcommand{\@pnumwidth}{2.2em}\makeatother
+
+% Theorem environments (used if any chapter invokes them)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{certificate}[theorem]{Certificate}
+\newtheorem{numresult}[theorem]{Numerical result}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{result}[theorem]{Formal result}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\begin{document}
+
+\frontmatter
+\input{chapters/00_front_and_intro.tex}
+\clearpage
+\tableofcontents
+
+\mainmatter
+\part*{The four laws}\addcontentsline{toc}{part}{The four laws}
+\input{chapters/02_law1_cost_of_info.tex}
+\input{chapters/sec_law1_primitives.tex}
+\input{chapters/03_law2_noise_floor.tex}
+\input{chapters/04_law3_strategic_and_disclosure.tex}
+\input{chapters/05_law4_capacity_and_cetin.tex}
+\input{chapters/06_verification_timing.tex}
+\input{chapters/07_mechanism_and_fragility.tex}
+\part*{Extensions}\addcontentsline{toc}{part}{Extensions}
+\input{chapters/11_joint_budget_theorem.tex}
+\input{chapters/sec_four_laws.tex}
+\input{chapters/sec_joint_budget_solved.tex}
+\input{chapters/12_beyond_linear_law3.tex}
+\input{chapters/sec_rent_descent.tex}
+\input{chapters/16_nongaussian_law3.tex}
+\input{chapters/sec_monopoly_laws.tex}
+\input{chapters/13_dynamic_capacity.tex}
+\input{chapters/sec_law4_adaptive.tex}
+\input{chapters/14_jump_noise_and_multimark.tex}
+\input{chapters/17_identification_map.tex}
+\part*{Companion: Empirical Diagnostics and Pre-Registration}\addcontentsline{toc}{part}{Companion: Empirical Diagnostics and Pre-Registration}
+\input{chapters/part_companion_note.tex}
+\input{chapters/08_empirical_diagnostics.tex}
+\input{chapters/15_prereg_empirical_protocol.tex}
+\part*{Formal verification, satellites and open problems}\addcontentsline{toc}{part}{Formal verification, satellites and open problems}
+\input{chapters/09_lean_and_boundary.tex}
+\input{chapters/10_open_problems_and_refs.tex}
+
+\appendix
+\part*{Appendices: complements and proofs}\addcontentsline{toc}{part}{Appendices: complements and proofs}
+\input{chapters/app_hidden_entry.tex}
+\input{chapters/sec_law3_hidden_floor.tex}
+\input{chapters/app_delta_cs.tex}
+\input{chapters/app_nonlinear_uniqueness.tex}
+\input{chapters/app_nu_macro.tex}
+\input{chapters/app_nu_mt.tex}
+\input{chapters/app_nu_dynamic.tex}
+\input{chapters/app_nongaussian_limits.tex}
+\input{chapters/app_binary_d4.tex}
+\input{chapters/app_binary_n1_exact.tex}
+\input{chapters/app_law4.tex}
+\input{chapters/app_secret_audit.tex}
+\input{chapters/app_audit_transfer.tex}
+\input{chapters/app_audit_bond.tex}
+\input{chapters/app_filter_reg.tex}
+\input{chapters/app_filter_linear.tex}
+\input{chapters/app_supplement.tex}
+\input{chapters/app_complements_a.tex}
+\input{chapters/app_complements_b.tex}
+
+\backmatter
+\input{main_v360.bbl}
+
+\end{document}

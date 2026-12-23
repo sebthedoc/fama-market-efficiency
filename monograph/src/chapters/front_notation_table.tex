@@ -1,0 +1,226 @@
+% front_notation_table.tex : global notation fragment (no preamble).
+% Place with \input after Table~\ref{front:tab:notation} in the front matter.
+% Needs longtable, array, booktabs and amsmath (all loaded by main.tex).
+% Chapter numbers come from \ref, so they follow the include order.
+\begingroup
+\providecommand{\GNc}[1]{}
+\renewcommand{\GNc}[1]{\textit{\ref{#1}}:}
+\providecommand{\GNa}{}\renewcommand{\GNa}{\GNc{sec:law}}
+\providecommand{\GNb}{}\renewcommand{\GNb}{\GNc{sec:mu}}
+\providecommand{\GNs}{}\renewcommand{\GNs}{\GNc{sec:strategic}}
+\providecommand{\GNcap}{}\renewcommand{\GNcap}{\GNc{sec:cap}}
+\providecommand{\GNt}{}\renewcommand{\GNt}{\GNc{sec:timing}}
+\providecommand{\GNm}{}\renewcommand{\GNm}{\GNc{ch:mechanism-fragility}}
+\providecommand{\GNj}{}\renewcommand{\GNj}{\GNc{ch:joint}}
+\providecommand{\GNbl}{}\renewcommand{\GNbl}{\GNc{ch:beyond-linear}}
+\providecommand{\GNng}{}\renewcommand{\GNng}{\GNc{ch:nongaussian}}
+\providecommand{\GNdc}{}\renewcommand{\GNdc}{\GNc{ch:dynamic-capacity}}
+\providecommand{\GNjm}{}\renewcommand{\GNjm}{\GNc{ch:jumps-marks}}
+\providecommand{\GNid}{}\renewcommand{\GNid}{\GNc{ch:identification}}
+\providecommand{\GNem}{}\renewcommand{\GNem}{\GNc{ch:empirical}}
+\providecommand{\GNpr}{}\renewcommand{\GNpr}{\GNc{ch:prereg}}
+\providecommand{\GNln}{}\renewcommand{\GNln}{\GNc{ch:lean-boundary}}
+\providecommand{\GNop}{}\renewcommand{\GNop}{\GNc{ch:open-problems}}
+
+\subsection*{Reused letters, chapter by chapter}\label{front:globalnotation}
+The italic number before each entry is the chapter. The appendices state their notation where it is used; in Chapter~\ref{ch:dynamic-capacity} the capacity rent function is written $\mathsf r(K)=kK^p$. Within a chapter the
+meaning stated in the local section governs. Purely local summation,
+sequence and dummy indices are mostly omitted.
+
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.89\linewidth}@{}}
+\toprule
+Letter & Meaning by chapter\\
+\midrule
+\endfirsthead
+\toprule
+Letter & Meaning by chapter (continued)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$k$ &
+\GNa\ index of fills ($a_k$, $p_k$).
+\GNb\ sequence index ($H_k$, $V_k$).
+\GNs\ research cost per lot.
+\GNcap\ capacity rent ($kT$).
+\GNt\ capacity rent.
+\GNm\ mixture label and index; capacity rent ($k_{\max}$ entry endpoint).
+\GNj\ capacity rent.
+\GNbl\ research cost; value-function constant $k_t$; moment index.
+\GNng\ research cost.
+\GNdc\ rent coefficient in $kK^p$.
+\GNid\ research cost (one-lot economy) and capacity rent (stationary economy).
+\GNln\ capacity rent ($V>2k$).
+\GNop\ flow research cost $k_n$; filter gains $k_i$, $k_b$, optimum $k^*$.
+\\\addlinespace
+$F$ &
+\GNa\ public filtration $\mathcal F_t$.
+\GNb\ public filtration; transition matrix in the filter recursion.
+\GNs\ auxiliary function $F(r)$ of the recursion; distribution function of a cost.
+\GNcap\ aggregate fixed charge $Nf$ (fold at $F_c$).
+\GNt\ fee functions $F_{\mathrm{flow}}$, $F_{\mathrm{mark}}$, $F=\varphi(\mathcal A)$.
+\GNm\ filtrations; forfeiture $F_H$; expansion functions $F_0$, $F_1$.
+\GNj\ filtration; aggregate fixed charge $Nf$.
+\GNbl\ public filtration.
+\GNng\ law of the fundamental.
+\GNdc\ aggregate fixed charge.
+\GNjm\ filtrations $\mathcal F$, $\mathcal F^Q$.
+\GNid\ fold threshold $F_c$.
+\GNop\ research-floor $F_n$; lot mark beside lifetime $L$.
+Front matter only: filtering leg of the error decomposition, and information spending.
+\\\addlinespace
+$S$ &
+\GNa\ signal variable in an information bound ($P_S$).
+\GNb\ observed stock signal $S_t$.
+\GNs\ prior variance of the fact (disclosure theorems); sum of gains $S_t=\sum_iA_{i,t}$; residual variance in the variational problem.
+\GNcap\ price $S_t$ in the \c{C}etin comparison.
+\GNt\ secret uniform audit time.
+\GNm\ noise or diffusion variance rate; count $S_N$ of errors; secret audit time.
+\GNbl\ posterior variance $S_t$, $S(\tau)$.
+\GNng\ posterior variance $S_t$ of the latent variable.
+\GNdc\ cost per capacity switch.
+\GNjm\ jump sizes; matrices $S=\Gamma+R$ and $S_x$.
+\GNpr\ outcome measure $S_i=q_i(1-q_i)$.
+\GNop\ excess pricing error $S_t$.
+Front matter only: selection leg of the error decomposition.
+\\\addlinespace
+$T$ &
+\GNa\ buyer tolerance $T^I$.
+\GNb\ aggregate tolerance $T^I_t$; capacity or constant trading loading.
+\GNs\ last date or time index $T>t$ (a time); the mean lot lifetime is written $\bar L$.
+\GNcap\ total capacity $\sum_iT_i$.
+\GNt\ capacity.
+\GNm\ time horizon in the first section; capacity from the second.
+\GNj\ total capacity $\sum_iT_i$.
+\GNbl\ recursion horizon (a time); monotone map $T\mu$.
+\GNdc\ capacity $T_i$; phase durations $T_1$, $T_2$, $T_3$ (times).
+\GNjm\ tolerance $T^I$; trading loading.
+\GNid\ total rented capacity.
+\GNem\ resolution date in $T-24\,$h.
+\GNpr\ labels of the trading-friction shock and arm.
+\GNln\ tolerance vector.
+\GNop\ interarrival time (a time); tolerance $\bar T_n$.
+\\\addlinespace
+$H$ &
+\GNa\ access horizon.
+\GNb\ averaging horizon.
+\GNs\ value-function coefficient $H_t$; dispersed cost variable of buyer B.
+\GNcap\ averaging horizon; the concave envelope functions are written $\mathsf H_B$, $\mathsf H_l$, $\mathsf H_i$.
+\GNt\ finite horizon.
+\GNm\ entropy $H_t$ (first section); horizon in later sections.
+\GNj\ averaging horizon.
+\GNbl\ labels of hypotheses (H1), (H2).
+\GNng\ pricing function $H(t,y)$.
+\GNdc\ horizon.
+\GNjm\ horizon.
+\GNid\ record length.
+\GNem\ null hypothesis $H_0$.
+\GNpr\ label of hypothesis H1.
+\GNln\ horizon.
+\\\addlinespace
+$V$ &
+\GNa\ comparison variances $V_U$, $V_I$.
+\GNb\ posterior or time-averaged error variance.
+\GNs\ equilibrium error $f_{n^*}(q)$; mixed-entry limit $V_m(z)$; scaled value $v/\sqrt{\Sigma_0}$.
+\GNcap\ error variance; $V_0$, $V_1$, $V_\infty$.
+\GNt\ posterior variance path $V_t$.
+\GNm\ posterior covariance or variance; variance of the silent-error recursion.
+\GNj\ total error variance; floor $V_J(F)$.
+\GNbl\ insider value function $V_t(z,d)$; mean error $\bar V$.
+\GNng\ mixed-entry limits $V_m(z)$, $V_\infty(z)$.
+\GNdc\ error variance.
+\GNjm\ time-averaged variance $V_H$.
+\GNid\ error variance $V=s+g$.
+\GNpr\ mean Brier difference $\bar V$.
+\GNop\ filtering variance $V_t$.
+\\\addlinespace
+$a$ &
+\GNa\ volume shares $a_k$.
+\GNb\ mean-reversion rate.
+\GNs\ recursion coefficients $a_t$, $a_j$; $a=\ln(1/z)$; endpoint of a uniform law.
+\GNcap\ mean-reversion rate.
+\GNt\ mean-reversion rate.
+\GNm\ mean-reversion rate.
+\GNj\ mean-reversion rate.
+\GNbl\ value-function coefficient $a_t$; exponent $a_n=4(n-1)/n$.
+\GNng\ order functions $a_H$, $a_L$.
+\GNdc\ mean-reversion rate.
+\GNjm\ mean-reversion rate or $\operatorname{tr}A$.
+\GNid\ mean-reversion rate.
+\GNop\ mean-reversion rate.
+\\\addlinespace
+$s$ &
+\GNa\ subscript of the informed drift.
+\GNb\ innovation volatility ($s^2$ variance rate).
+\GNs\ batch noise deviation $\sigma\sqrt{\Delta}$; post-report prior variance; $s_n=\sqrt{\bar r_n}$; number of mixers.
+\GNcap\ dummy execution flux.
+\GNt\ time variable; label of the switched design ($t_s$, $m^s$).
+\GNm\ entropy density $s_t=-\log f_t$; volatility scale; elapsed time.
+\GNj\ research error variance $s(R)$.
+\GNbl\ private signal $s_i$.
+\GNng\ batch noise deviation $\sigma\sqrt{\Delta}$.
+\GNdc\ reduced-cost argument.
+\GNjm\ innovation scale $\operatorname{tr}\Sigma^{1/2}$.
+\GNid\ research error variance.
+\GNpr\ report variance in $\pi_n=b_n\sqrt{s}$; volatility scale $s_i$.
+\GNop\ no-purchase variance $s_n$; lot age; arrival variance increment.
+\\\addlinespace
+$q$ &
+\GNa\ quadratic payoff $q(\theta,z)$; conjugate exponent.
+\GNs\ per-auction survival $e^{-\nu\Delta}$.
+\GNcap\ $q(V)=A(V)/V$; auxiliary slope in a quadratic bound.
+\GNm\ innovation observable $q_t$; test function; probability mass; transaction charge $q_t$.
+\GNj\ slope function $\hat q(g)$.
+\GNbl\ survival $e^{-\nu\Delta}$.
+\GNng\ survival $e^{-\nu\Delta}$.
+\GNdc\ $q(V)=A(V)/V$; also a marginal multiplier $q(v)$ and a costate $q$.
+\GNid\ survival $e^{-\nu\Delta}$; root $q_N$.
+\GNem\ pre-resolution price $q_i$.
+\GNpr\ pre-resolution price $q_i$.
+\\\addlinespace
+$\rho$ &
+\GNa\ information gain $\rho_{\mathrm{info}}$.
+\GNb\ public record capacity (precision).
+\GNs\ function $\rho(s)$ on $(0,1)$; geometric rates $\rho_1$, $\rho_2$; entry probabilities $\rho_j$; a constant exceeding one.
+\GNm\ record precision; clock correlation $\rho_c$.
+\GNj\ precision required for error $s$, $\rho(s)=A(s)/s^2$; channel precision $\rho_j$.
+\GNbl\ pairwise signal correlation.
+\GNng\ clock $\rho_t=1-e^{-2\nu t}$.
+\GNjm\ record precision; noise correlation in $[-1,1]$.
+\GNid\ precision function $\rho(s)$.
+\GNem\ rank correlation.
+\GNop\ Riccati rate.
+Front matter: public record capacity and signal correlation.
+\\\addlinespace
+$\lambda$ &
+\GNb\ diffusion eigenvalues.
+\GNs\ price impact $\lambda_t$; welfare penalty weight.
+\GNcap\ price impact; $\lambda_C$ (\c{C}etin).
+\GNt\ weights on a finite mixture of strategies.
+\GNm\ Ville boundary slope; jump intensity; scaling constants.
+\GNj\ price impact.
+\GNbl\ price impact.
+\GNng\ price impact.
+\GNdc\ price impact.
+\GNjm\ jump intensity.
+\GNid\ price impact.
+\GNem\ slippage coefficient $\hat\lambda_{1000}$.
+\GNln\ allocation vector.
+\GNop\ renewal arrival rate.
+\\\addlinespace
+$\Delta$ &
+\GNs\ auction spacing.
+\GNcap\ jump operator ($\Delta Y=\Delta X$).
+\GNt\ net deviation gain $\Delta_H$.
+\GNm\ mean difference $m^+-m^-$; observation delay; batch interval; entropy change $\Delta H$.
+\GNbl\ auction spacing.
+\GNng\ auction spacing.
+\GNjm\ time step.
+\GNid\ auction spacing.
+\GNpr\ trading interval of the theory.
+\\
+\end{longtable}
+\endgroup

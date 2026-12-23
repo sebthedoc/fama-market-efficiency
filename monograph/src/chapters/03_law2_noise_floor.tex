@@ -1,0 +1,482 @@
+\chapter{Law II. The noise floor}\label{sec:mu}
+
+Even at zero acquisition cost, a moving fundamental supplies fresh
+uncertainty. The rate at which orders can remove it depends on how
+strongly traders respond to their forecasts and on when they commit
+capital.
+
+\section{Public observations and uncertainty}
+
+\paragraph{Definition (two observation channels).}
+Let \(\mu_t\in\mathbb R^d\) and observe the record \(D\) and flow \(Q\)
+given by
+\[
+ d\mu_t=-A\mu_t\,dt+\Sigma^{1/2}dW_t,\qquad
+ dD_t=\sqrt\rho\,\mu_t\,dt+dB_t,\qquad
+ dQ_t=x_t\,dt+\sigma_z\,dB_t^z .
+\]
+The Brownian motions are independent, with identity covariance in
+their respective dimensions, and independent of the initial state.
+Assume \(\Sigma\succ0\), \(-A\) stable, \(\rho\ge0\), \(\sigma_z>0\),
+finite initial second moment and finite initial differential entropy.
+The adapted flow has uniformly bounded second moment. Let
+\(\mathcal F_t\) be the observation history. Public prices are measurable
+functions of that history. Write \(\hat z_t=\mathbb E[z_t\mid\mathcal F_t]\),
+\(\delta_t=\hat\mu_t-\mu_t\), and \(U_t=\mathbb E[|\delta_t|^2\mid
+\mathcal F_t]\). Define
+\[
+ \begin{gathered}
+ \langle Z\rangle_H=H^{-1}\int_0^H\mathbb E Z_t\,dt,\quad
+ V_H=\langle U\rangle_H,\\
+ J_H=\sigma_z^{-2}\langle|x-\hat x|^2\rangle_H,\quad
+ a=\operatorname{tr}A,\quad s=\operatorname{tr}\Sigma^{1/2}.
+ \end{gathered}
+\]
+Thus \(J_H\) measures the power in the unpredictable part of orders
+in units of noise variance. Any price estimate \(p_t\) has mean squared
+error \(\mathbb E U_t+\mathbb E|p_t-\hat\mu_t|^2\) by projection.
+
+\paragraph{Assumption (filter regularity).}
+Use a posterior density \(\pi_t\) satisfying the innovations equation
+with drift \(\mathcal L^*\pi_t\), the forward operator of the state,
+and observation coefficients
+\[
+ \pi_t(y)\sqrt\rho\,(y-\hat\mu_t),\qquad
+ \pi_t(y)\big(\mathbb E[x_t\mid\mu_t=y,\mathcal F_t]-\hat x_t\big)/\sigma_z .
+\]
+Assume the entropy Itô formula, integration by parts with vanishing
+boundary terms and expectation of the stochastic integrals with mean
+zero are justified, with finite endpoint entropies. These conditions
+allow a history-dependent strategy. They exclude an extra public
+signal about the state outside the observation equations.
+For a scalar state, an initial law $\Gamma_0*N(0,v_0)$ with $v_0>0$ and
+$\Gamma_0$ of Gaussian tails, and the linear rule
+$x_t=\mathsf T_t(\mu_t-p_t)$ whose loading and price are functionals of
+the public history with $\mathsf T$ bounded and $p$ continuous, the
+assumption is a theorem on every finite horizon
+(Theorem~\ref{lf:T:exp} and Corollary~\ref{lf:C:bdd} in
+Appendix~\ref{app:filter_reg}); for an unbounded loading it holds under
+the integrability condition \eqref{lf:eq:E}. Constant loadings,
+including states with compound Poisson jumps, are treated in
+Section~\ref{sec:filter-regularity}.
+
+\paragraph{Lemma (finite-horizon uncertainty relation).}
+For \(h_t=-\mathbb E\int\pi_t\log\pi_t\) one has
+\begin{equation}\label{eq:lawtwo-entropy}
+ s^2\le V_H\left(2a+\rho V_H+J_H+
+                     \frac{2(h_H-h_0)}{H}\right).
+\end{equation}
+Moreover \(\sup_{H>0}h_H<\infty\).
+
+\paragraph{Proof.}
+Put \(b_t=\nabla\log\pi_t(\mu_t)\) and
+\(I_t=\mathbb E[b_t^\top\Sigma b_t]\).
+The drift contribution to entropy is the divergence \(-a\) of the
+state drift plus \(I_t/2\) from diffusion. The second derivative
+of \(-z\log z\) is \(-1/z\), so the observation terms give, in the
+integrated form in which the entropy It\^o formula is assumed,
+\[
+ 2(h_H-h_0)=\int_0^H\Big(-2a+I_t-\rho\mathbb E U_t-
+ \sigma_z^{-2}\mathbb E\big|
+ \mathbb E[x_t\mid\mu_t,\mathcal F_t]-\hat x_t\big|^2\Big)dt .
+\]
+Conditional projection bounds the last squared norm in expectation by
+\(\mathbb E|x_t-\hat x_t|^2\). Integration by parts gives
+\(\mathbb E[\delta_t b_t^\top\mid\mathcal F_t]=I_d\).
+Hence \(s=\mathbb E[\delta_t^\top\Sigma^{1/2}b_t]\).
+Cauchy--Schwarz over time and states gives
+\(s^2\le V_H H^{-1}\int_0^H I_t\,dt\). Substitute the entropy
+identity. Stability bounds \(\sup_t\mathbb E|\mu_t|^2\) by the
+state convolution formula. Removing conditioning and maximizing
+entropy at fixed second moment gives
+\(h_t\le(d/2)\log(2\pi e\,\mathbb E|\mu_t|^2/d)\).
+
+
+\paragraph{Remark (filtering identity).}
+The information balance follows the Gaussian channel results of \citet{duncan1970} and \citet{kadotazakaiziv1971}, and the filtering identities
+of \citet{mayerwolfzakai1984}, \citet[equations~(20) and~(36)]{mitternewton2005} and \citet{goughamini2017}. The score pairing used below is a conditional
+form of the Bayesian information inequality of \citet{vantrees1968}.
+Lower bounds for nonlinear filtering built on it
+\citep{bobrovskyzakai1976,galdos1979,bobrovskymayerwolfzakai1987}
+require a differentiable state-dependent drift; the entropy balance here
+does not, so the informed flow may be any adapted strategy. For a scalar
+Ornstein--Uhlenbeck state the long-run relation holds without the
+filter-regularity assumption, for every order rate that is a causal
+functional of the state, of private signals and of the public record
+(Theorem~\ref{ca:thm:ent}). The trace constant comes
+from the score pairing. It cannot be raised to
+\(d\operatorname{tr}\Sigma\), which exceeds \(s^2\) whenever the
+diffusion eigenvalues \(\lambda_i\) differ. For \(A=\nu I_d\), diagonal
+\(\Sigma\) and coordinatewise unit response, the stationary variance is
+\(\sum_i w(\kappa,\nu,\lambda_i)\), which is asymptotic to
+\(s/\sqrt\kappa\) as \(\kappa\to\infty\). The raised constant would
+require at least \(\sqrt{d\operatorname{tr}\Sigma/\kappa}\) to leading
+order, which this example violates.
+
+\section{From orders to capacity}\label{sec:mu-bridge}
+
+\paragraph{Assumptions (B1 and B2).}
+Let \(T_t^I\ge0\) be public aggregate tolerance. The strategy restriction
+and the capacity restriction are, respectively,
+\begin{align}
+ \mathbb E[|x_t-\hat x_t|^2\mid\mathcal F_t]
+   &\le (T_t^I)^2 U_t ,\tag{B1}\\
+ \mathbb E[(T_t^I)^2|\delta_t|^2]
+   &\le\bar Q\,\mathbb E|\delta_t|^2 .\tag{B2}
+\end{align}
+Take a common finite \(\bar Q\) for almost every date. A sure cap
+\(T_t^I\le\bar T\) permits \(\bar Q=\bar T^2\). Nonpositive covariance
+of \((T_t^I)^2\) with \(|\delta_t|^2\) permits
+\(\bar Q=\sup_t\mathbb E[(T_t^I)^2]\) when finite. In a stationary
+population this latter expression reduces to \(\mathbb E[(T^I)^2]\)
+under the covariance condition.
+
+\paragraph{Lemma (flow bound).}
+Let \(\mathcal G_t^u\supseteq\mathcal F_t\) and let
+\(x_t=x_t^0+\sum_u\varphi_{u,t}(\mathbb E[\mu_t\mid\mathcal G_t^u]-g_t)\),
+where \(x_t^0,g_t\) and the maps are public, and the maps have public
+Lipschitz constants \(\tau_u(t)\) summing to \(T_t^I\).
+Then (B1) holds. Under (B1) and (B2),
+\begin{equation}\label{eq:lawtwo-flow}
+ J_H\le \sigma_z^{-2}\langle(T^I)^2|\delta|^2\rangle_H
+ \le \bar Q V_H/\sigma_z^2 .
+\end{equation}
+\paragraph{Proof.}
+Replace each private forecast by \(\hat\mu_t\) to obtain a public
+predictor of \(x_t\). Its conditional root mean squared error is at
+most \(\sum_u\tau_u(t)\sqrt{U_t}\) by the triangle inequality and
+conditional Jensen. The conditional mean does at least as well.
+Take expectations, use public measurability of tolerance, and integrate
+(B2). The linear choice \(\varphi_{u,t}(y)=\tau_u(t)y\) with \(g_t=p_t\)
+is price-taking quadratic demand.
+
+
+\paragraph{Remark (weighting by error).}
+Consider equally probable regimes with tolerance \(1,3\) and absolute
+error \(1,2\), respectively. Independent symmetric signs preserve zero
+conditional mean. Then
+\[
+ \mathbb E[(T^I)^2|\delta|^2]=18.5,\qquad
+ \mathbb E[(T^I)^2]\mathbb E|\delta|^2=12.5 .
+\]
+The smallest capacity coefficient is \(18.5/2.5=7.4\), and the sure
+bound \(9\) suffices. This calculation concerns the substitution in
+the flow estimate alone.
+
+\section{The master law}
+
+\paragraph{Theorem MU (flow clearing).}
+Under the observation and regularity assumptions and (B1)--(B2), put
+\[
+ \kappa=\rho+\bar Q/\sigma_z^2,\qquad
+ w(\kappa,a,s^2)=\frac{s^2}{a+\sqrt{a^2+\kappa s^2}} .
+\]
+Suppose also that the datewise hypotheses of Theorem M hold with
+\(m_t=p_t-\mu_t\) and positive public \(T_t^I\). Then
+\begin{equation}\label{eq:lawtwo-master}
+ \liminf_{H\to\infty} V_H\ge
+ \max\left\{2\liminf_{H\to\infty}\langle C/T^I\rangle_H,\,
+              w(\kappa,a,s^2)\right\}.
+\end{equation}
+The noise term holds without participation. For stationary joint laws
+the left side is \(\bar V=\mathbb E|\delta_t|^2\) and the cost term is
+\(2\mathbb E[C_t/T_t^I]\). For bundled participation on each horizon
+and a sure cap \(\bar T>0\), the cost term may instead be
+\(2\liminf_H\langle C\rangle_H/\bar T\).
+
+\paragraph{Proof.}
+Apply Theorem M at each date, divide by the public tolerance and take
+expectations. For bundles use \eqref{eq:lawone-bundle} before bounding
+tolerance. Choose \(H_k\to\infty\) such that
+\(V_{H_k}\to v=\liminf_H V_H\). If \(v=\infty\) the noise term of
+\eqref{eq:lawtwo-master} holds trivially, so let \(v<\infty\). At these
+very horizons substitute
+\eqref{eq:lawtwo-flow} in \eqref{eq:lawtwo-entropy} to obtain
+\[
+ s^2\le V_{H_k}
+ \left(2a+\kappa V_{H_k}+\frac{2(h_{H_k}-h_0)}{H_k}\right)
+ \le V_{H_k}\left(2a+\kappa V_{H_k}+\frac{2K}{H_k}\right),
+\]
+where \(K=\sup_{t\ge0}h_t-h_0<\infty\). The upper endpoint allowance
+vanishes because \(V_{H_k}\) is bounded. Hence
+\(2av+\kappa v^2\ge s^2\). Its nonnegative threshold is \(w\),
+including \(s^2/(2a)\) when \(\kappa=0\). The cost comparison on
+\(H_k\) dominates the global lower limit of the cost averages.
+
+
+\paragraph{Remark (upper limits).}
+Without either trading restriction, taking upper limits directly in
+\eqref{eq:lawtwo-entropy} gives
+\(M_{\rm lev}(2a+\rho M_{\rm lev}+M_{\rm flow})\ge s^2\),
+where \(M_{\rm lev}=\limsup_H V_H\) and
+\(M_{\rm flow}=\limsup_H J_H\). These two upper limits need not be
+attained together. The finite-horizon comparison supplies the lower
+limit in Theorem MU.
+
+\section{Stationary linear benchmarks}
+
+\paragraph{Proposition (Kalman--Bucy variance).}
+Let \(d=1\), \(A=\nu>0\), \(\Sigma=\sigma^2>0\), with Gaussian initial
+law. For fixed \(T>0\) and \(x_t=cT(\mu_t-\hat\mu_t)\), \(c>0\), the
+stationary posterior variance is
+\[
+ V_c=w(\rho+c^2T^2/\sigma_z^2,\nu,\sigma^2).
+\]
+For \(c=1\) the noise term with \(\bar Q=T^2\) is attained. For \(c>1\)
+adaptedness and finite power still hold but (B1) fails.
+
+\paragraph{Proof.}
+Adding the known drift \(cT\hat\mu_t\,dt\) to observed flow leaves
+innovations unchanged. The classical Kalman--Bucy \citeyearpar{kalmanbucy1961} covariance
+equation is
+\(\dot V=\sigma^2-2\nu V-(\rho+c^2T^2/\sigma_z^2)V^2\).
+Its unique positive stationary root attracts all nonnegative initial
+variances. Conditional order variance is \(c^2T^2V\), giving the
+claimed ratio and a strictly smaller root for \(c>1\).
+
+For unit response the expansion is
+\(V_1=\sigma\sigma_z/T-\nu\sigma_z^2/T^2+O(T^{-3})\).
+In particular \(TV_1/2<\sigma\sigma_z/2\), an upper limit on the
+flow cost financeable at this variance.
+
+\paragraph{Proposition (stock clearing).}
+Replace flow by observation of \(S_t=T\mu_t-z_t\) with
+\(dz_t=-\theta z_t\,dt+\sigma_z\,dB_t^z\), \(\theta>0\), and jointly
+Gaussian initial states. Put \(D_*=T^2\sigma^2+\sigma_z^2\).
+The stationary variance is \(w(\kappa_*,a_*,s_*^2)\), where
+\[
+ \kappa_*=\rho+\frac{T^2(\theta-\nu)^2}{D_*},\qquad
+ a_*=\nu+\frac{(\theta-\nu)T^2\sigma^2}{D_*},\qquad
+ s_*^2=\frac{\sigma^2\sigma_z^2}{D_*}.
+\]
+\paragraph{Proof.}
+The observable \(dS_t+\theta S_tdt\) has loading \(T(\theta-\nu)\),
+noise variance rate \(D_*\), and covariation rate \(T\sigma^2\) with
+the state. Projecting the state noise onto this observation noise
+gives the correlated-noise Riccati equation
+\[
+ \dot V=\sigma^2-2\nu V-\rho V^2-
+             \frac{(T(\theta-\nu)V+T\sigma^2)^2}{D_*}.
+\]
+Expansion gives the stated coefficients. As \(T\to\infty\),
+\(a_*\to\theta\), \(\kappa_*\) stays bounded and
+\(V\sim\sigma_z^2/(2\theta T^2)\).
+
+The static inverse-square dependence also appears in \citet{grossmanstiglitz1980} and \citet[working paper equation~(12)]{garleanupedersen2018}. The continuous stock calculation uses the shared
+state noise in \(dS_t\).
+
+\section{Pro-cyclical entry}
+
+\paragraph{Definition (entry rule).}
+Let \(T_t^I=g(U_t)\) for a nondecreasing nonnegative function \(g\).
+Then \(\mathbb E[(T_t^I)^2|\delta_t|^2]=\mathbb E[g(U_t)^2U_t]\).
+For an independent copy \(U'\) of \(U=U_t\),
+\[
+ 2\operatorname{Cov}(g(U)^2,U)=
+ \mathbb E[(g(U)^2-g(U')^2)(U-U')].
+\]
+The integrand is nonnegative and has positive expectation whenever
+\(g(U)\) varies with positive probability and the moments exist.
+Entry based on realized private error would require an independent
+justification of the first inequality in \eqref{eq:lawtwo-flow}.
+
+\paragraph{Lemma (dispersion and moment bounds).}
+Let \(X=(T_t^I)^2,\ Y=|\delta_t|^2\) have positive finite means and
+finite variances. Suppose uniformly in time that their coefficients
+of variation are bounded by \(k_T,k_\delta\), and that their correlation
+is at most \(r_+\) whenever defined. Then (B2) holds with
+\[
+ \bar Q=(1+\max\{r_+,0\}k_Tk_\delta)\sup_t\mathbb E[(T_t^I)^2]
+\]
+when finite. Alternatively for conjugate \(r,r'>1\) and \(\eta>0\),
+\[
+ \mathbb E[XY]\le \eta^r\mathbb E[X^r]/r+
+                         \eta^{-r'}\mathbb E[Y^{r'}]/r'.
+\]
+\paragraph{Proof.}
+Expand the covariance and bound each standard deviation by the mean
+times its coefficient of variation. A constant factor has zero
+covariance. The second bound is Young's inequality for
+\(\eta X,Y/\eta\). It supplies a capacity coefficient if its ratio to
+\(\mathbb E Y\) is uniformly bounded.
+
+
+\paragraph{Theorem (power-law entry).}
+Keep the observation assumptions and (B1). Let \(T_t^I=cU_t^p\),
+\(c>0,\ p\ge0\), with constant entry for \(p=0\). Assume along a
+minimizing sequence for \(V_H\) that
+\[
+ \limsup_{k\to\infty}
+ \frac{\langle U^{2p+1}\rangle_{H_k}}{V_{H_k}^{2p+1}}
+ \le\Lambda_p<\infty .
+\]
+In stationarity this is the single moment ratio
+\(\mathbb E U^{2p+1}/(\mathbb E U)^{2p+1}\).
+Then \(v=\liminf_H V_H\) is at least the unique positive root \(v_p\)
+of
+\[
+ \frac{c^2\Lambda_p}{\sigma_z^2}v_p^{2p+2}
+        +\rho v_p^2+2av_p=s^2 .
+\]
+At fixed \(p,\Lambda_p,a,\rho,s\), as \(c/\sigma_z\to\infty\),
+\[
+ v_p\sim\left(\frac{s\sigma_z}{c\sqrt{\Lambda_p}}\right)^{1/(p+1)} .
+\]
+\paragraph{Proof.}
+On \(H_k\) the flow bound gives
+\(J_{H_k}\le(c^2/\sigma_z^2)(\Lambda_p+o(1))V_{H_k}^{2p+1}\).
+Insert this into the entropy inequality with the same upper endpoint
+allowance \(2K/H_k\). The resulting limiting polynomial at \(v\)
+is at least \(s^2\). It increases strictly from zero to infinity.
+The root tends to zero, so its linear and quadratic terms vanish
+relative to \(s^2\), giving the equivalent.
+
+
+\paragraph{Remark (variation across dates and states).}
+The moment ratio \(\Lambda_p\) is a property of the equilibrium path.
+The primitives do not determine it, so the theorem is a bound
+conditional on \(\Lambda_p\), and the asymptotic rate requires
+\(\Lambda_p\) to stay bounded as \(c/\sigma_z\) grows.
+The exponents for \(p=0,1/2,1\) are \(1,2/3,1/2\).
+Jensen's inequality gives a lower bound on the moment ratio.
+An upper bound at each date alone leaves the variation of
+\(\mathbb E U_t\) across dates uncontrolled. Even in stationarity, if
+\(U=M\) with probability \(\varepsilon\) and zero otherwise, then for
+\(p>0\)
+\[
+ \frac{\mathbb E[g(U)^2U]}{\mathbb E[g(U)^2]\mathbb E U}
+ =\varepsilon^{-1},\qquad
+ \frac{\mathbb E U^{2p+1}}{(\mathbb E U)^{2p+1}}=\varepsilon^{-2p}.
+\]
+Both effects persist at fixed mean by setting \(M=\mathbb E U/\varepsilon\).
+
+\paragraph{Corollary (saturation).}
+For \(g(u)=T_{\max}u/(u+u_0)\), \(T_{\max},u_0>0\), the noise floor is
+at least \(w(\rho+T_{\max}^2/\sigma_z^2,a,s^2)\). With the third-moment
+ratio \(\Lambda_1\) above it is also at least the positive root of
+\[
+ \frac{T_{\max}^2\Lambda_1}{u_0^2\sigma_z^2}v^4+\rho v^2+2av=s^2.
+\]
+\paragraph{Proof.}
+Use \(g(u)^2u\le T_{\max}^2\min\{u,u^3/u_0^2\}\) and apply each
+estimate separately on the same horizons. The first estimate also
+holds uniformly for \(T_{\max}u^p/(u^p+u_0^p)\), \(p>0\), including
+its pointwise limit, which takes value \(T_{\max}/2\) at \(u_0\).
+
+
+\section{Matrix shape and discrete innovations}
+
+\paragraph{Proposition (attainability with finitely many channels).}
+For a stationary linear Gaussian filter augment the public record
+by \(N\) independent unit-noise measurements of loading matrix \(H\).
+For a trace budget \(D>0\), define
+\[
+ L_\rho(P)=\Sigma-AP-PA^\top-\rho P^2,\qquad
+ \psi_\rho(D)=
+ \min_{\substack{P\succ0,\ \operatorname{tr}P\le D\\L_\rho(P)\succeq0}}
+ \operatorname{tr}(\Sigma P^{-1}).
+\]
+Put \(B_*=\Sigma^{-1/2}A+A^\top\Sigma^{-1/2}\),
+\(b=\lambda_{\max}(B_*)\), and \(r=D/s\).
+Then
+\[
+ \psi_\rho(D)\ge s^2/D,\qquad
+ \psi_\rho(D)=s^2/D
+ \quad\Longleftrightarrow\quad
+ D\le D_c=\frac{2s}{b+\sqrt{b^2+4\rho}} .
+\]
+Attainment of this equality by \(N\) measurements additionally requires
+and suffices, given \(D\le D_c\), that
+\(\operatorname{rank}((1-\rho r^2)I_d-rB_*)\le N\).
+
+\paragraph{Proof.}
+A sufficiently small positive scalar matrix is feasible. The Schur
+complement represents feasibility by
+\[
+ \begin{pmatrix}
+ \Sigma-AP-PA^\top & \sqrt\rho P\\
+ \sqrt\rho P & I_d
+ \end{pmatrix}\succeq0 .
+\]
+The trace cap bounds the feasible set and the objective diverges at
+singular matrices. Strict convexity of the inverse trace objective
+for positive definite \(\Sigma\) gives uniqueness. Matrix
+Cauchy--Schwarz gives
+\(s^2\le\operatorname{tr}P\,\operatorname{tr}(\Sigma P^{-1})\),
+with equality at full budget only for \(P=r\Sigma^{1/2}\).
+Congruence of \(L_\rho(P)\) by \(\Sigma^{-1/2}\) then gives
+\((1-\rho r^2)I_d-rB_*\). Since
+\(\operatorname{tr}(\Sigma^{1/2}B_*)=2a>0\), \(b>0\).
+Solving \(1-\rho r^2-rb\ge0\) gives the threshold. The Riccati
+equation requires \(L_\rho(P)=PH^\top HP\). Factorization of
+\(P^{-1}L_\rho(P)P^{-1}\) gives precisely the rank test. Below
+the threshold all \(d\) directions are required.
+
+
+\paragraph{Lemma (sharp one-step entropy constant).}
+Let \(w\) have a density, finite second moment and finite differential
+entropy. For every independent \(X\) with the same regularity and
+positive definite covariance,
+\[
+ h(X+w)-h(X)\ge\frac d2\log\left(
+ 1+\frac{N_w}{(\det\operatorname{Cov}X)^{1/d}}\right),\qquad
+ N_w=\frac{e^{2h(w)/d}}{2\pi e}.
+\]
+The largest constant valid for all such \(X\) is \(N_w\).
+\paragraph{Proof.}
+The Shannon--Stam entropy-power inequality \citep{shannon1948,stam1959} gives
+\(N_{X+w}\ge N_X+N_w\), and Gaussian maximal entropy gives
+\(N_X\le(\det\operatorname{Cov}X)^{1/d}\). For sharpness take
+\(X=\sqrt\epsilon Z\) with standard Gaussian \(Z\). A candidate
+constant \(c\) must satisfy \(N_{w+\sqrt\epsilon Z}\ge\epsilon+c\).
+Gaussian smoothing increases entropy and upper semicontinuity under
+second-moment convergence bounds its upper limit by \(h(w)\).
+Thus \(c\le N_w\). In one dimension a non-Gaussian shock has
+\(N_w<\operatorname{Var}w\).
+
+
+\paragraph{Proposition (discrete Kalman and Fisher bounds).}
+Let \(\mu_{k+1}=F\mu_k+w_k\) and \(Y_k=H\mu_k+\epsilon_k\)
+with independent initial state, independent identically distributed
+innovations \(w_k\) and independent standard Gaussian measurement
+errors. Assume finite positive definite covariances, positive smooth
+state-prior and innovation densities, finite positive definite Fisher
+matrices and the integration by parts conditions for the Bayesian
+information inequality. Write \(J(Z)\) for location Fisher information,
+\(\Omega=H^\top H\), and define
+\[
+ P_0=L,\qquad V_k=(P_k^{-1}+\Omega)^{-1},\qquad
+ P_{k+1}=FV_kF^\top+Q .
+\]
+Denote this posterior recursion by \(V_k(L,Q)\). Then
+\[
+\begin{aligned}
+ V_k(J(\mu_0)^{-1},J(w)^{-1})
+ &\preceq\mathbb E\operatorname{Cov}(\mu_k\mid Y_{0:k})\\
+ &\preceq V_k(\operatorname{Cov}\mu_0,\operatorname{Cov}w).
+\end{aligned}
+\]
+\paragraph{Proof.}
+The linear least-squares estimator has the upper covariance by
+successive orthogonal projections. For the lower bound apply the
+Bayesian information inequality to the state trajectory. Each
+measurement adds \(\Omega\) to its diagonal information block.
+With \(J=J(w)\), a transition adds the block
+\(\left(\begin{smallmatrix}F^\top JF&-F^\top J\\-JF&J\end{smallmatrix}\right)\)
+by independence of the scores. Eliminating a current block of
+posterior information \(V^{-1}\) leaves prediction information
+\[
+ J-JF(V^{-1}+F^\top JF)^{-1}F^\top J
+ =(J^{-1}+FVF^\top)^{-1}.
+\]
+Starting from the prior information \(J(\mu_0)\) and including the
+date-zero observation yields the claimed last inverse block. For
+Gaussian priors and shocks both recursions coincide.
+
+The lower recursion is the linear-state case of the recursive posterior
+Cram\'er--Rao bound of \citet{bobrovskyzakai1975} and
+\citet[Proposition~1]{tichavskymuravchiknehorai1998}, built on the
+inequality of \citet{vantrees1968}. It is
+recorded here in the notation of the continuous-time comparison and is
+not a new bound.
+

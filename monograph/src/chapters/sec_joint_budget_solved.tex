@@ -1,0 +1,915 @@
+% ===== module jbs: a solved equilibrium on the joint budget surface =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\providecommand{\VJ}{}\renewcommand{\VJ}{V_{\mathrm J}}
+\providecommand{\VI}{}\renewcommand{\VI}{V_{\mathrm I}}
+\providecommand{\VIV}{}\renewcommand{\VIV}{V_{\mathrm{IV}}}
+\providecommand{\vr}{}\renewcommand{\vr}{\varrho}
+\section{A solved equilibrium with all costs at once}\label{mod:jbs}
+
+A solvency floor says what no market can beat. It does not say where a
+market ends up when every participant optimizes. The floors of
+Theorem~\ref{jt:thm:joint} and of Section~\ref{mod:fl} are of the first
+kind, and Section~\ref{fl:sec:scope} records that no equilibrium with all
+four costs is solved. This section solves one. The economy is the batch
+economy of Section~\ref{fl:sec:economy}: a moving fundamental, noisy
+batches of length \(\Delta\), an announcement rate \(\nu\), a research
+report that costs \(\chi\) per unit of precision rate, capacity rented at
+\(k\), and a fixed charge \(f\) with free entry. Research, capacity and
+entry are chosen by the agents who pay for them.
+
+Four things come out. First, the trading stage reduces to one scalar
+equation for the gap \(g\) between what insiders know and what the price
+knows (Proposition~\ref{jbs:prop:eq}); each insider's strategy is optimal
+against every admissible order and every capacity, not only against
+linear ones. Second, the equilibrium lies exactly on the budget surface
+of Theorem~\ref{fl:thm:A}: four of its slack terms vanish, so the whole
+distance between the equilibrium error and the floor is a movement along
+that surface (Proposition~\ref{jbs:prop:surface}). On a grid of 27
+parameter points the equilibrium error is between \(1.08\) and \(2.60\)
+times the joint floor, and in every case the excess is under-provision
+of research, not excess trading rent. Third, the deadline enters the
+equilibrium although it does not enter the seasoned floor: in the limit
+of frequent batches it acts on the insiders' first-order condition like
+an additional mean reversion \(\nu/2\) (Corollary~\ref{jbs:cor:limit}).
+Fourth, the deadline lot of Law~III is the transient of the same
+recursion whose fixed point is the seasoned equilibrium
+(Proposition~\ref{jbs:prop:path}), so all four laws can be read in one
+model; the embedding is exact for trading, capacity and entry, and it
+is limited for research and for sharpness in ways stated in
+Section~\ref{jbs:sec:embed}.
+
+\subsection{The game}\label{jbs:sec:game}
+
+Notation is that of Section~\ref{fl:sec:economy}, with \(a>0\),
+\(\alpha=e^{-a\Delta}\), \(q=e^{-\nu\Delta}\),
+\(Q=\Sigma(1-\alpha^2)/(2a)\), \(V_0=\Sigma/(2a)\), and
+\[
+ c_1=q\alpha^2,\qquad S=\sigma^2\Delta,\qquad
+ \iota(s)=Q-(1-\alpha^2)s,\qquad
+ \rho_\Delta(s)=\frac{\iota(s)}{\Delta\,s\,(\alpha^2s+Q)} .
+\]
+The fundamental is Gaussian. All \(N\) insiders observe one report: a
+Gaussian observation of \(\mu_t\) in each period with precision
+\(\rho_\Delta(s)\Delta\), started so that its error
+\(\E(\mu_t-\hat\mu_t)^2=s\in(0,V_0)\) is the same in every period. Then
+\(\hat\mu_t=\alpha\hat\mu_{t-1}+\xi_t\), where the innovations \(\xi_t\)
+are independent, Gaussian, of mean zero and variance \(\iota(s)\). The
+state of the trading game is the \emph{pre-trade gap}
+\[
+ w_t=\hat\mu_t-\alpha p_{t-1}.
+\]
+
+\begin{definition}[stationary linear profile]\label{jbs:def:profile}
+A \emph{symmetric stationary linear profile} is a triple \((b,\lambda,g)\)
+with \(b>0\), \(\lambda>0\), \(0<g<V_0-s\), and a capacity \(T>0\) per
+insider, such that
+\[
+ x_{i,t}=\frac bN\,w_t,\qquad p_t=\alpha p_{t-1}+\lambda\zeta_t,\qquad
+ \E(\hat\mu_0-p_0)^2=g .
+\]
+It is \emph{Bayes consistent} if, with \(\gamma=\alpha^2g+\iota(s)\),
+\begin{equation}\label{jbs:eq:bayes}
+ \lambda=\frac{b\gamma}{b^2\gamma+S},\qquad g=\frac{\gamma S}{b^2\gamma+S}.
+\end{equation}
+\end{definition}
+
+Under \eqref{jbs:eq:bayes} and the stationary Gaussian start of
+Theorem~\ref{fl:thm:B}(i), \(p_t=\E[\mu_t\mid\mathcal F_t]\), the
+pre-trade gap has variance \(\gamma\) and the post-trade gap
+\(\hat\mu_t-p_t\) has variance \(g\) in every period; this is the
+computation in the proof of that theorem. The market is seasoned:
+\(P_0=V=s+g\). Throughout,
+\[
+ \phi=\frac g\gamma,\qquad y=1-\phi=\lambda b,\qquad
+ \vr=\sqrt{\frac{k}{2\gamma}},\qquad
+ \gamma-g=\Delta H(V),
+\]
+where \(H(V)=(Q-(1-\alpha^2)V)/\Delta\) is the innovation rate of
+Section~\ref{mod:fl}.
+
+\begin{definition}[deviations and payoffs]\label{jbs:def:dev}
+Given a profile, a \emph{deviation} of insider \(i\) is a capacity
+\(T'>0\) and orders \(x_{i,t}\) that are square-integrable functions of
+\((\mathcal Y_t,u_{<t})\) with \(\av{x_i^2}<\infty\), or inactivity. The
+price rule \(\lambda\) and the rivals' rules stay fixed. With
+\(\tau=1/(2T'\Delta)\), the payoff per unit time is
+\[
+ \mathcal J_i=\frac1\Delta\,\av{x_{i,t}(\mu_t-p_t)-\tau x_{i,t}^2}-kT' ,
+\]
+with \(\av{\cdot}\) the survival-weighted average of
+Section~\ref{fl:sec:economy} (upper limit of Ces\`aro means if \(q=1\)),
+and \(0\) under inactivity. The fixed charge and the research fee are
+sunk at this stage. A \emph{stationary linear equilibrium} is a Bayes
+consistent profile from which no insider has a deviation with a
+strictly larger payoff.
+\end{definition}
+
+The research club and free entry are those of
+Definition~\ref{jt:def:club} with \(\rho_\Delta\) in place of \(\rho\):
+\(N\) entrants each pay \(f\) per unit time, commission one report of
+error \(s\) at the joint cost \(\chi\rho_\Delta(s)\), and play the
+trading equilibrium. With \(\pi_N(s)\) the operating profit of one
+insider,
+\[
+ \mathcal W_N(s)=N\pi_N(s)-\chi\rho_\Delta(s),\qquad
+ u_N=\frac1N\max\Bigl\{0,\sup_{0<s<V_0-2k}\mathcal W_N(s)\Bigr\},
+\]
+and \(N^*\) is an entry equilibrium if \(u_{N^*}\ge f>u_{N^*+1}\).
+
+\subsection{Best response}
+
+\begin{lemma}[best response in the batch market]\label{jbs:lem:br}
+Fix \(\lambda>0\), let the rivals submit \(b_{-i}w_t\) in total with
+\(\theta=1-\lambda b_{-i}\in(0,1]\) and \(c_1\theta^2<1\), and put
+\(n=\alpha^2\lambda^2S+\iota(s)\), \(\gamma_1=\E w_1^2\) and
+\(\Gamma=(1-q)\gamma_1+qn\).
+\begin{enumerate}
+\item[(i)] Fix \(\tau\ge0\). Let \(A\ge0\) and \(z\) satisfy
+\begin{equation}\label{jbs:eq:bellman}
+ A=\theta z-(\lambda+\tau)z^2+c_1A(\theta-\lambda z)^2,\qquad
+ 2\upsilon z=\theta(1-2c_1\lambda A),\qquad
+ \upsilon:=\lambda+\tau-c_1\lambda^2A>0 .
+\end{equation}
+Then every admissible order sequence has
+\(\av{x_{i,t}(\mu_t-p_t)-\tau x_{i,t}^2}\le A\Gamma\), with equality for
+\(x_{i,t}=zw_t\) if \(c_1(\theta-\lambda z)^2<1\). When \(q<1\) no other
+sequence attains the bound, and when \(q=1\) no other linear rule
+\(z'w_t\) does.
+\item[(ii)] A solution of \eqref{jbs:eq:bellman} with these properties
+exists and is given by
+\begin{equation}\label{jbs:eq:riccati}
+ A(\tau)=\frac{\theta^2}{2\bigl(\beta_\tau+\sqrt{\beta_\tau^2-c_1\lambda^2\theta^2}\bigr)},
+ \qquad \beta_\tau=\lambda+\tau(1-c_1\theta^2),
+\end{equation}
+the smaller root of
+\(4c_1\lambda^2A^2-4\beta_\tau A+\theta^2=0\). It has \(z>0\) and
+\(c_1(\theta-\lambda z)^2<1\).
+\item[(iii)] The value \(v(T')=A\bigl(1/(2T'\Delta)\bigr)\Gamma/\Delta-kT'\)
+of the best deviation with capacity \(T'\) is strictly concave in
+\(T'\) and tends to \(0\) as \(T'\downarrow0\). Hence a capacity
+\(T'>0\) is optimal if and only if
+\(\av{x_{i,t}^2}/\Delta^2=2kT'^2\) along the best response to \(T'\),
+and then \(v(T')\ge0\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since
+\(p_t=\alpha p_{t-1}+\lambda(x_{i,t}+b_{-i}w_t+u_t)\),
+\[
+ \mu_t-p_t=(\mu_t-\hat\mu_t)+\theta w_t-\lambda x_{i,t}-\lambda u_t,
+ \qquad
+ w_{t+1}=\alpha(\theta w_t-\lambda x_{i,t}-\lambda u_t)+\xi_{t+1}.
+\]
+The order \(x_{i,t}\) is a function of \((\mathcal Y_t,u_{<t})\), hence
+orthogonal to \(\mu_t-\hat\mu_t\) and to \(u_t\), and \(\xi_{t+1}\) and
+\(u_t\) are independent of each other and of \((w_t,x_{i,t})\). Writing
+\(\varpi_t=x_{i,t}(\mu_t-p_t)-\tau x_{i,t}^2\),
+\[
+ \E\varpi_t=\E\bigl[\theta w_tx_{i,t}-(\lambda+\tau)x_{i,t}^2\bigr],\qquad
+ \E w_{t+1}^2=\alpha^2\E(\theta w_t-\lambda x_{i,t})^2+n .
+\]
+For real \(x,w\), expanding in \(x\) and using the two equations in
+\eqref{jbs:eq:bellman},
+\[
+ \theta wx-(\lambda+\tau)x^2+c_1A(\theta w-\lambda x)^2
+ =-\upsilon x^2+2\upsilon z\,wx+c_1A\theta^2w^2
+ =Aw^2-\upsilon(x-zw)^2 ,
+\]
+because \(\upsilon z^2+c_1A\theta^2=A\) is the first equation rewritten
+with the second. Hence
+\(\E\varpi_t+qA\,\E w_{t+1}^2=A\,\E w_t^2-\upsilon\,\E(x_{i,t}-zw_t)^2+qAn\),
+and summing with weights \(q^{t-1}\),
+\[
+ \sum_{t=1}^Kq^{t-1}\E\varpi_t=A\gamma_1-q^KA\,\E w_{K+1}^2
+ +qAn\sum_{t=1}^Kq^{t-1}-\upsilon\sum_{t=1}^Kq^{t-1}\E(x_{i,t}-zw_t)^2 .
+\]
+As \(A\ge0\) and \(\upsilon>0\), the right side is at most
+\(A\gamma_1+qAn\sum_{t\le K}q^{t-1}\). Multiplying by \(1-q\) and
+letting \(K\to\infty\) when \(q<1\), or dividing by \(K\) when \(q=1\),
+gives the bound \(A\Gamma\). For \(x_{i,t}=zw_t\) the last sum vanishes
+and \(\E w_{t+1}^2=\alpha^2(\theta-\lambda z)^2\E w_t^2+n\); if
+\(c_1(\theta-\lambda z)^2<1\) then \(q^K\E w_{K+1}^2\to0\) for \(q<1\),
+and \(\E w_K^2\) is bounded for \(q=1\), so the bound is attained. For
+\(q<1\) equality forces \(\E(x_{i,t}-zw_t)^2=0\) for every \(t\). For
+\(q=1\) and a rule \(z'w_t\), \(\E(x_{i,t}-zw_t)^2=(z'-z)^2\E w_t^2\ge(z'-z)^2n\)
+for \(t\ge2\) with \(n>0\), so equality forces \(z'=z\).
+
+(ii) Inserting the second equation of \eqref{jbs:eq:bellman} in the
+first gives \(4A\upsilon=\theta^2(1+4c_1\tau A)\), which is the stated
+quadratic. Its discriminant is positive because
+\(\beta_\tau\ge\lambda>\sqrt{c_1}\,\lambda\theta\). For the smaller root,
+\(2c_1\lambda^2A=\beta_\tau-\sqrt{\beta_\tau^2-c_1\lambda^2\theta^2}\).
+This is at most \(\beta_\tau\le\lambda+\tau\), so
+\(\upsilon\ge(\lambda+\tau)/2>0\). It is strictly below \(\lambda\):
+with \(d=\beta_\tau-\lambda\ge0\) the claim is
+\(d<\sqrt{(\lambda+d)^2-c_1\lambda^2\theta^2}\), that is
+\(0<\lambda^2(1-c_1\theta^2)+2\lambda d\). Hence \(1-2c_1\lambda A>0\)
+and \(z>0\). Next,
+\(\theta-(\lambda+\tau)z=\theta\,(\lambda+\tau+2c_1\lambda\tau A)/(2\upsilon)>0\),
+so the first equation gives
+\(A\,(1-c_1(\theta-\lambda z)^2)=z(\theta-(\lambda+\tau)z)>0\), and
+\(A>0\) yields \(c_1(\theta-\lambda z)^2<1\).
+
+(iii) By (i) and (ii), \(A(\tau)\Gamma\) is the supremum over admissible
+orders of \(\av{\varpi_t}\). For a fixed realization of the noises the
+state \(w\) is affine in the order sequence, so
+\(\av{x_{i,t}(\mu_t-p_t)}\) is a quadratic functional of that sequence.
+Its homogeneous quadratic part is the same average in the system
+without noise and with \(w_1=0\), which is nonpositive by (i) applied
+with \(\tau=0\), \(n=0\), \(\gamma_1=0\). So the functional is concave.
+The map \((x,T')\mapsto-x^2/(2T'\Delta)\) is jointly concave on
+\(T'>0\). The supremum over order sequences of a jointly concave
+function is concave in \(T'\). The function
+\(T'\mapsto A(1/(2T'\Delta))\) is real-analytic on \((0,\infty)\),
+bounded by \(A(0)\) and not constant, hence not affine on any interval,
+so \(v\) is strictly concave. From \eqref{jbs:eq:riccati},
+\(A(\tau)\le\theta^2/(2\tau(1-c_1\theta^2))\to0\) as
+\(\tau\to\infty\). The derivative of the supremum with respect to \(T'\)
+is the partial derivative at the maximizer, which is
+\(\av{x_{i,t}^2}/(2T'^2\Delta^2)-k\). A strictly concave function with a
+stationary point attains its maximum there, and the maximum is at least
+the limit \(0\) at \(T'\downarrow0\).
+\end{proof}
+
+\subsection{The trading equilibrium}
+
+For \(0<g<V_0-s\) define the \emph{gap residual}
+\begin{equation}\label{jbs:eq:gap}
+ D_N(g;s)=\phi-\frac yN-2\vr
+ -\frac{2c_1\,\phi\,y\,(\phi-\vr)}{N\,(1-c_1\phi^2)},
+ \qquad \gamma=\alpha^2g+\iota(s),\ \ \phi=\frac g\gamma,\ \ y=1-\phi,\ \
+ \vr=\sqrt{\frac k{2\gamma}} .
+\end{equation}
+
+\begin{proposition}[equilibrium of the trading stage]\label{jbs:prop:eq}
+Let \(a>0\), \(k>0\), \(N\ge1\) and \(0<s<V_0\).
+\begin{enumerate}
+\item[(i)] If \(V_0-s\le2k\), there is no symmetric stationary linear
+equilibrium with \(b>0\).
+\item[(ii)] If \(V_0-s>2k\), the equation \(g^2=2k\gamma(g)\) has exactly
+one root \(g_\circ\) in \((0,V_0-s)\), and a triple \((b,\lambda,g)\)
+with capacity \(T\) is a symmetric stationary linear equilibrium if and
+only if \(g\in(g_\circ,V_0-s)\), \(D_N(g;s)=0\), and
+\begin{equation}\label{jbs:eq:objects}
+ b=\sqrt{\frac{S(\gamma-g)}{\gamma g}},\qquad\lambda=\frac yb,\qquad
+ T=\frac{b}{N\Delta}\sqrt{\frac{\gamma}{2k}} .
+\end{equation}
+At least one such root exists.
+\item[(iii)] In such an equilibrium each insider's orders and capacity
+are optimal against all deviations of Definition~\ref{jbs:def:dev}. The
+revenue rate is \(m=bg/\Delta=\sigma\sqrt{H(V)\,g/(g+\Delta H(V))}\), and
+the aggregate operating profit is
+\begin{equation}\label{jbs:eq:rent}
+ N\pi_N(s)=m\Bigl(1-\frac{\sqrt{2k\gamma}}{g}\Bigr)
+ =\sigma\sqrt{H(V)}\Bigl(\sqrt{\frac{g}{g+\Delta H(V)}}-\sqrt{\frac{2k}{g}}\Bigr)\ \ge0 .
+\end{equation}
+\item[(iv)] The residual \(D_N\) does not contain \(\sigma\), and it
+contains \(\nu\) only through \(c_1\). Hence the gap \(g\) and the error
+\(V=s+g\) of the trading stage do not depend on the noise intensity, and
+\(b\), \(m\), \(T\) and \(N\pi_N\) are proportional to \(\sigma\). The
+club's choice of \(s\) and the ratio \(u_N/\sigma\) depend on
+\((\chi,\sigma)\) only through \(\chi/\sigma\), so the entry outcome
+depends on \((\chi,f,\sigma)\) only through \(\chi/\sigma\) and
+\(f/\sigma\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Necessity.} Let an equilibrium with \(b>0\) be given. Then
+\(g<V_0-s\), because \(g=\gamma\) is the no-trade value
+\(\iota/(1-\alpha^2)=V_0-s\), and \eqref{jbs:eq:bayes} gives the
+formulas for \(b\) and \(\lambda\) in \eqref{jbs:eq:objects}. For each
+insider \(\theta=1-y(N-1)/N\in(0,1]\) and \(c_1\theta^2<1\), since
+\(c_1\le\alpha^2<1\). By Lemma~\ref{jbs:lem:br} the best response to
+\(\tau=1/(2T\Delta)\) is unique and linear, so
+\eqref{jbs:eq:bellman} holds with \(z=b/N\) and \(A=A(\tau)\), and
+\(\gamma_1=\gamma\). The capacity condition of
+Lemma~\ref{jbs:lem:br}(iii) reads \(z^2\gamma/\Delta^2=2kT^2\), which is
+the formula for \(T\) and is equivalent to \(\tau z=\vr\). With
+\(\theta-\lambda z=1-y=\phi\), the first equation of
+\eqref{jbs:eq:bellman} becomes
+\begin{equation}\label{jbs:eq:Aeq}
+ A\,(1-c_1\phi^2)=z\,(\theta-\lambda z-\tau z)=z\,(\phi-\vr),
+\end{equation}
+and the second, \(2(\lambda+\tau)z-\theta=2c_1\lambda A(\lambda z-\theta)\),
+becomes, with \(\lambda z=y/N\) and \(\theta=\phi+y/N\),
+\begin{equation}\label{jbs:eq:foc}
+ 2c_1\lambda A\,\phi=\phi-\frac yN-2\vr .
+\end{equation}
+Multiplying \eqref{jbs:eq:Aeq} by \(2c_1\lambda\phi/(1-c_1\phi^2)\) and
+using \(\lambda z=y/N\) gives \(D_N(g;s)=0\). The equilibrium payoff is
+\(A\gamma(1-c_1\phi^2)/\Delta-kT=z\gamma(\phi-2\vr)/\Delta\), because
+\(kT=z\gamma\vr/\Delta\); it is at least the payoff \(0\) of inactivity,
+and by the strict concavity in Lemma~\ref{jbs:lem:br}(iii) it is
+positive. So \(\phi>2\vr\), that is \(g^2>2k\gamma\). Since
+\(\gamma\ge g\), this forces \(g>2k\), which contradicts \(g<V_0-s\) when
+\(V_0-s\le2k\); this is (i).
+
+\emph{The interval.} Let \(V_0-s>2k\). The function
+\(\ell(g)=g-\sqrt{2k(\alpha^2g+\iota)}\) is convex,
+\(\ell(0)=-\sqrt{2k\iota}<0\), and
+\(\ell(V_0-s)=(V_0-s)-\sqrt{2k(V_0-s)}>0\). So \(\ell\) has exactly one
+zero \(g_\circ\) in \((0,V_0-s)\) and is positive to its right; the
+condition \(\phi>2\vr\) is \(g>g_\circ\).
+
+\emph{Sufficiency.} Let \(g\in(g_\circ,V_0-s)\) with \(D_N(g;s)=0\),
+define \(b,\lambda,T\) by \eqref{jbs:eq:objects}, \(z=b/N\),
+\(\tau=\vr/z\) and \(A\) by \eqref{jbs:eq:Aeq}. Then \(A>0\) because
+\(\phi>2\vr\), \eqref{jbs:eq:bayes} holds, and \(D_N=0\) is
+\eqref{jbs:eq:foc}. Equations \eqref{jbs:eq:Aeq} and \eqref{jbs:eq:foc}
+are the two equations of \eqref{jbs:eq:bellman}. Moreover
+\(1-2c_1\lambda A=(y/N+2\vr)/\phi>0\) by \eqref{jbs:eq:foc}, so
+\(\upsilon=\theta(1-2c_1\lambda A)/(2z)>0\), and
+\(c_1(\theta-\lambda z)^2=c_1\phi^2<1\). By
+Lemma~\ref{jbs:lem:br}(i) the rule \(zw_t\) is optimal for the capacity
+\(T\), and by (iii) of the lemma \(T\) is optimal, because
+\(\tau z=\vr\) is its first-order condition. This also proves (iii) of
+the proposition: \(m\) is \(\E[x_t(\mu_t-p_t)]/\Delta=b\gamma\phi/\Delta\),
+the two forms agree by \eqref{jbs:eq:objects} with
+\(\gamma-g=\Delta H(V)\), and
+\(N\pi_N=Nz\gamma(\phi-2\vr)/\Delta\).
+
+\emph{Existence.} \(D_N\) is continuous on \([g_\circ,V_0-s]\). At
+\(g_\circ\), \(\phi=2\vr\) and \(y>0\), so
+\(D_N=-y/N-2c_1\phi y\vr/(N(1-c_1\phi^2))<0\). At \(V_0-s\), \(\phi=1\),
+\(y=0\) and \(D_N=1-\sqrt{2k/(V_0-s)}>0\). (iv) is read off
+\eqref{jbs:eq:gap} and \eqref{jbs:eq:objects}; the club maximizes
+\(\sigma\,[N\pi_N/\sigma]-\chi\rho_\Delta(s)\), in which the bracket is
+free of \(\sigma\).
+\end{proof}
+
+\begin{numresult}[uniqueness]\label{jbs:num:unique}
+On 400 random economies, with \(a\in[0.02,2]\), \(\Delta\in[10^{-3},2]\),
+\(\nu\in\{0\}\cup[e^{-3},e^{2}]\), \(k\in[10^{-3},0.5]\,V_0\),
+\(N\le11\) and \(s\in[0.02,0.98]\,V_0\), the residual \(D_N(\cdot;s)\) is
+strictly increasing on \((g_\circ,V_0-s)\) on a grid of 4001 points and
+has one sign change there. We do not prove uniqueness of the root.
+Equilibria that are not symmetric, not stationary or not linear are not
+excluded.
+\end{numresult}
+
+\begin{corollary}[frequent batches]\label{jbs:cor:limit}
+Let \(A(s)=\Sigma-2as>4ak\), \(\kappa=2k\) and
+\(\hat q(g)=(A(s)-2ag)/g\). As \(\Delta\downarrow0\) with the other
+parameters fixed, \(D_N(g;s)\) converges, locally uniformly in
+\(g\in(0,V_0-s)\), to
+\[
+ D_N^0(g;s)=1-r-\frac{\hat q(g)\,(2-r)}{N\,(2a+\nu+2\hat q(g))},\qquad r=\sqrt{\frac\kappa g},
+\]
+whose unique zero in \((\kappa,A(s)/(2a))\) is the root of
+\begin{equation}\label{jbs:eq:gaplimit}
+ \sqrt{\frac g\kappa}-1=\frac{\hat q(g)}{2\bigl[N\bigl(a+\tfrac\nu2\bigr)+(N-1)\hat q(g)\bigr]} .
+\end{equation}
+For \(\nu=0\) this is the gap equation \eqref{jt:eq:gap} of
+Theorem~\ref{jt:thm:joint}. The root is strictly decreasing in \(\nu\) and
+in \(N\), and tends to \(\kappa\) as \(\nu\to\infty\).
+\end{corollary}
+
+\begin{proof}
+With \(g\) fixed, \(1-\alpha^2=2a\Delta+O(\Delta^2)\) and
+\(Q=\Sigma\Delta+O(\Delta^2)\), so
+\(\gamma=g+\Delta(A(s)-2ag)+O(\Delta^2)\),
+\(y=\Delta\hat q+O(\Delta^2)\), \(\phi=1-y\),
+\(1-c_1\phi^2=\Delta(\nu+2a+2\hat q)+O(\Delta^2)\) and
+\(\vr=r/2+O(\Delta)\). Inserting these in \eqref{jbs:eq:gap} gives
+\(D_N^0\). The equation \(D_N^0=0\) is
+\((1-r)N(2a+\nu+2\hat q)=\hat q\,(2-r)\); dividing by \(r\) and writing
+\(2/r-1=2(1/r-1)+1\) gives
+\((1/r-1)\,[N(2a+\nu)+2(N-1)\hat q]=\hat q\), which is
+\eqref{jbs:eq:gaplimit}. Its left side increases strictly from \(0\) at
+\(g=\kappa\); its right side decreases strictly in \(g\), is positive at
+\(\kappa\) if and only if \(A(s)>4ak\), and vanishes at \(A(s)/(2a)\).
+So the root is unique. The right side decreases strictly in \(\nu\) and
+in \(N\) for fixed \(g\) and tends to \(0\) as \(\nu\to\infty\), which
+gives the last claim.
+\end{proof}
+
+The corollary is a statement about the limit of the equilibrium
+equation of the batch game. No continuous-time game with a deadline is
+defined or solved here. In the batch game the convergence is of first
+order: at \(a=1/4\), \(\Sigma=1\), \(k=1/10\), \(\nu=1/2\), \(s=0.6\),
+\(N=3\) the difference between the discrete root and the root of
+\eqref{jbs:eq:gaplimit} is \(2.80\cdot10^{-2}\), \(1.48\cdot10^{-2}\),
+\(7.6\cdot10^{-3}\), \(3.9\cdot10^{-3}\) at
+\(\Delta=0.04,0.02,0.01,0.005\).
+
+\subsection{Where the equilibrium sits}
+
+For a seasoned market the solvency bound of Theorem~\ref{fl:thm:A} is,
+at research error \(s\) and gap \(g=V-s\),
+\(Nf+\chi\rho_\Delta(s)\le\Xi(g,H(V))\). Define the envelope and the
+floor that this bound implies without condition {\rm(M)},
+\[
+ \Phi_\Delta(V)=\sup_{0<s<V}\bigl[\Xi(V-s,H(V))-\chi\rho_\Delta(s)\bigr],
+ \qquad
+ \underline V(F)=\inf\{V:\Phi_\Delta(V)\ge F\}.
+\]
+By Theorem~\ref{fl:thm:A} and the monotonicity of \(\Xi\) in \(H\) used
+in the proof of Theorem~\ref{fl:thm:B}(ii), every solvent profile with
+\(P_0\le V\), stationary research error and aggregate fixed charge \(F\)
+has \(V\ge\underline V(F)\). Where {\rm(M)} holds, \(\Xi-\chi\rho_\Delta=\Psi_\Delta\) and
+\(\underline V=\VJ^\Delta\) (Theorem~\ref{fl:thm:B}). Write
+\(\underline V_{\mathrm I}\) for the same floor with \(k=0\) and
+\(\underline V_{\mathrm{IV}}\) for the floor with \(\chi=0\) and
+\(s=0\); they are the batch versions of the single-cost floors of
+part~C3 of Theorem~\ref{jt:thm:joint}.
+
+\begin{proposition}[the equilibrium is on the budget surface]\label{jbs:prop:surface}
+Let \(N^*\ge1\), \(s^*\) and \(V^*=s^*+g\) be an outcome of the game
+with club and entry. Then:
+\begin{enumerate}
+\item[(i)] In the identity \eqref{fl:eq:identity},
+\(C_R=\chi R\), \(m=c\), \(m=rG_eT\) and
+\(\sum_iX_i/(2T_i)=m^2/(2TG_e)\), with \(G_e=g^2/\gamma\) and
+\(r=\sqrt{2k/G_e}=\sqrt{2k\gamma}/g\). Hence
+\[
+ \Pi=N^*(u_{N^*}-f)=\Psi_\Delta(V^*,s^*)-N^*f ,
+\]
+whether or not {\rm(M)} holds.
+\item[(ii)] \(V^*\ge\underline V(N^*u_{N^*})\ge\underline V(N^*f)\).
+\item[(iii)] The announcement rate does not enter \(\Psi_\Delta\),
+\(\Phi_\Delta\) or \(\underline V\). It enters \(V^*\) through \(c_1\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The club pays \(\chi\rho_\Delta(s^*)\). By
+Proposition~\ref{jbs:prop:eq}, \(m=\sigma\sqrt{Hg/(g+\Delta H)}=c\). Each
+insider has \(X_i=z^2\gamma/\Delta^2\), \(m_i=zg/\Delta\) and
+\(T_i=z\sqrt{\gamma/(2k)}/\Delta\), so \(X_i=m_i^2/G_e\), the ratios
+\(m_i/T_i\) are equal, and \(rG_eT=\sqrt{2kG_e}\,T=m\). The four
+bracketed terms of \eqref{fl:eq:identity} vanish and
+\(\Pi=c(1-r)-\chi R-N^*f\). The proof of Theorem~\ref{fl:thm:B}(i)
+shows \(c(1-r)-\chi R=\Psi_\Delta\). Also \(\Pi=\mathcal W_{N^*}(s^*)-N^*f\)
+by definition. (ii) The profile is solvent with \(P_0=V^*\) and
+stationary research error, so
+\(\Xi(g,H(V^*))-\chi\rho_\Delta(s^*)\ge c(1-r)-\chi\rho_\Delta(s^*)=N^*u_{N^*}\),
+because \(\Xi\) is a maximum over \(M\le c\) that includes \(M=c\).
+Hence \(\Phi_\Delta(V^*)\ge N^*u_{N^*}\ge N^*f\). (iii) \(H(V)\),
+\(\rho_\Delta\) and \(\Xi\) do not contain \(q\).
+\end{proof}
+
+The proposition locates the whole distance between equilibrium and
+floor. Three of the five slack terms of Theorem~\ref{jt:thm:joint} are
+zero because insiders optimize: nobody wastes research money, capacity
+is sized to the orders, and execution is spread efficiently. The cap is
+reached because the market maker is Bayesian. What remains is the
+integer slack \(\Pi=N^*(u_{N^*}-f)\) and the choice of the point
+\((V,s)\) on the surface \(\Psi_\Delta=N^*u_{N^*}\): the insiders'
+gap is set by \(D_N=0\) and the club's report by
+\(\mathcal W_N'(s)=0\), and neither condition is the first-order
+condition \eqref{jt:eq:foc} of the floor.
+
+\subsection{The benchmark}\label{jbs:sec:benchmark}
+
+Let \(\Sigma=\sigma=1\), \(a=1/4\), \(k=1/10\), \(\chi=1/50\) as in
+Section~\ref{jt:sec:verification}, and \(\Delta=1/10\), \(\nu=1/2\),
+\(f=1/100\). Table~\ref{jbs:tab:club} lists the club equilibria. Entry
+stops at \(N^*=4\), since \(u_4=0.015537\ge f>u_5=0.009394\).
+
+\begin{table}[!htbp]
+\centering
+\caption{Club equilibria of the batch game in the benchmark
+(\(\Delta=0.1\), \(\nu=0.5\)).}\label{jbs:tab:club}
+\begin{tabular}{cccccc}
+\toprule
+\(N\) & \(s\) & \(g_N\) & \(V_N\) & \(u_N\) & entry at \(f=0.01\)\\
+\midrule
+1 & 0.5328 & 0.6400 & 1.1728 & \(2.165\cdot10^{-1}\) & \\
+2 & 0.6146 & 0.4023 & 1.0169 & \(6.703\cdot10^{-2}\) & \\
+3 & 0.6912 & 0.3342 & 1.0255 & \(2.910\cdot10^{-2}\) & \\
+4 & 0.7531 & 0.3040 & 1.0571 & \(1.554\cdot10^{-2}\) & \(N^*\)\\
+5 & 0.8048 & 0.2869 & 1.0917 & \(9.394\cdot10^{-3}\) & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{numresult}[the solved benchmark]\label{jbs:num:benchmark}
+At \(N^*=4\),
+\[
+\begin{gathered}
+ s^*=0.7531089059,\quad g=0.3040134182,\quad V^*=1.0571223241,\quad
+ \rho_\Delta(s^*)=0.9920798568,\\
+ b=0.2078870297,\quad\lambda=0.6320044650,\quad T_i=0.6875198655,\quad
+ m=0.6320044650,\\
+ N\pi_N=0.0819885726,\quad\chi\rho_\Delta(s^*)=0.0198415971,\quad
+ Nf=0.04,\quad\Pi=0.0221469754 .
+\end{gathered}
+\]
+In 50-digit arithmetic the residuals of the gap equation, of the two
+Bayes conditions \eqref{jbs:eq:bayes}, of the Riccati root
+\eqref{jbs:eq:riccati} against \eqref{jbs:eq:Aeq}, of the best-response
+slope, of the capacity condition \(v'(T)=0\), of the club's condition
+\(\mathcal W_4'(s^*)=0\) and of the identity
+\(\mathcal W_4(s^*)=\Psi_\Delta(V^*,s^*)\) are all below \(10^{-50}\), and
+\(\mathcal W_4''(s^*)=-0.284<0\). No linear deviation on a
+\(241\times241\) grid of slopes and capacities, and none of 20000
+random ones, improves on the equilibrium payoff; the deviation value is
+concave in capacity on a 2001-point grid; cubic perturbations of the
+order rule lower the simulated survival-weighted payoff; and a
+simulation of \(4\cdot10^6\) batches reproduces \(g\), \(m\) and the
+regression coefficient \(\lambda\) of the gap on order flow to within
+\(0.2\%\).
+\end{numresult}
+
+The floors of the same economy at the realized number of entrants are
+\[
+ \underline V(N^*f)=0.7088,\qquad\underline V(N^*u_{N^*})=0.7377,\qquad
+ \underline V_{\mathrm I}(N^*f)=0.1926,\qquad\underline V_{\mathrm{IV}}(N^*f)=0.2610 .
+\]
+The equilibrium error is \(1.491\) times the joint floor at the charge
+actually paid, \(1.433\) times the floor at the binding charge, and
+\(2.33\) times the sum of the two single-cost floors. The floor point at
+\(F=N^*f\) has report error \(s_{\mathrm J}=0.3114\) and gap
+\(g_{\mathrm J}=0.3974\). The equilibrium gap \(0.3040\) is smaller than
+\(g_{\mathrm J}\): four competing insiders trade the gap down further
+than the error-minimizing solvent profile would. The equilibrium report
+error \(0.7531\) is more than twice \(s_{\mathrm J}\). The excess of
+\(V^*\) over the floor is therefore
+\[
+ V^*-\underline V=(s^*-s_{\mathrm J})+(g-g_{\mathrm J})=0.4417-0.0934 ,
+\]
+research under-provision net of a trading gain. The club buys the
+report that maximizes its own rent, and competition among its members
+lowers the rent that finances the report.
+
+The deadline changes the outcome and not the floor.
+Table~\ref{jbs:tab:nu} varies \(\nu\) with all other parameters at
+their benchmark values. For fixed \(N=2\) and \(s=0.6\) the gap falls
+monotonically, \(0.4417\), \(0.4198\), \(0.4039\), \(0.3817\),
+\(0.3556\), \(0.3095\) at \(\nu=0,\tfrac14,\tfrac12,1,2,8\), while
+\(\underline V(0.02)=0.6850\) for every \(\nu\).
+
+\begin{table}[!htbp]
+\centering
+\caption{Entry outcome and floor as the announcement rate varies. The
+floor changes only through \(N^*\).}\label{jbs:tab:nu}
+\begin{tabular}{ccccccc}
+\toprule
+\(\nu\) & \(N^*\) & \(s^*\) & \(g\) & \(V^*\) & \(\underline V(N^*f)\) & \(V^*/\underline V\)\\
+\midrule
+0 & 5 & 0.8010 & 0.2942 & 1.0952 & 0.7215 & 1.518\\
+0.5 & 4 & 0.7531 & 0.3040 & 1.0571 & 0.7088 & 1.491\\
+2 & 4 & 0.7763 & 0.2865 & 1.0628 & 0.7088 & 1.499\\
+8 & 3 & 0.7832 & 0.2770 & 1.0601 & 0.6967 & 1.522\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tightness on a grid}\label{jbs:sec:grid}
+
+Table~\ref{jbs:tab:grid} solves the game with entry at 27 points
+\((\sigma,k,\chi)\), the other parameters at their benchmark values, and
+compares the equilibrium with the floors of the same economy.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Equilibrium against the floors. \(\underline V\) is
+\(\underline V(N^*f)\), \(\underline V^{\mathrm b}\) is
+\(\underline V(N^*u_{N^*})\), \(\underline V_{\Sigma}\) is
+\(\underline V_{\mathrm I}(N^*f)+\underline V_{\mathrm{IV}}(N^*f)\),
+\(s_{\mathrm J}\) is the report error at the floor point, and the last
+column is the operating rent \(N\pi_N\) divided by the bills
+\(N^*f+\chi\rho_\Delta(s^*)\).}\label{jbs:tab:grid}
+\begin{tabular}{ccc|cccc|ccc|cccc}
+\toprule
+\(\sigma\) & \(k\) & \(\chi\) & \(N^*\) & \(s^*\) & \(g\) & \(V^*\) &
+\(s_{\mathrm J}\) & \(\underline V\) & \(\underline V_\Sigma\) &
+\(\frac{V^*}{\underline V}\) & \(\frac{V^*}{\underline V^{\mathrm b}}\) &
+\(\frac{V^*}{\underline V_\Sigma}\) & \(\frac{\text{rent}}{\text{bills}}\)\\
+\midrule
+0.5 & 0.02 & 0.005 & 5 & 0.5866 & 0.1024 & 0.6890 & 0.1709 & 0.3392 & 0.2334 & 2.031 & 2.002 & 2.952 & 1.082 \\
+0.5 & 0.02 & 0.020 & 4 & 0.8528 & 0.1012 & 0.9541 & 0.3201 & 0.5106 & 0.3570 & 1.868 & 1.808 & 2.672 & 1.226 \\
+0.5 & 0.02 & 0.080 & 3 & 1.1778 & 0.0997 & 1.2775 & 0.5861 & 0.8003 & 0.5795 & 1.596 & 1.538 & 2.204 & 1.282 \\
+0.5 & 0.10 & 0.005 & 3 & 0.5541 & 0.3444 & 0.8985 & 0.2359 & 0.6297 & 0.4222 & 1.427 & 1.312 & 2.128 & 1.533 \\
+0.5 & 0.10 & 0.020 & 3 & 0.8534 & 0.3215 & 1.1749 & 0.4343 & 0.8720 & 0.5554 & 1.347 & 1.325 & 2.115 & 1.100 \\
+0.5 & 0.10 & 0.080 & 2 & 1.1402 & 0.3369 & 1.4771 & 0.7778 & 1.2429 & 0.7618 & 1.188 & 1.168 & 1.939 & 1.089 \\
+0.5 & 0.30 & 0.005 & 2 & 0.5310 & 0.8259 & 1.3570 & 0.3498 & 1.2272 & 0.8601 & 1.106 & 1.070 & 1.578 & 1.160 \\
+0.5 & 0.30 & 0.020 & 1 & 0.7506 & 0.8937 & 1.6443 & 0.6275 & 1.5235 & 0.9391 & 1.079 & 1.017 & 1.751 & 1.187 \\
+0.5 & 0.30 & 0.080 & 0 & \multicolumn{10}{c}{no entry; error \(V_0=2\)} \\
+1.0 & 0.02 & 0.005 & 7 & 0.5142 & 0.0955 & 0.6097 & 0.1192 & 0.2659 & 0.1741 & 2.293 & 2.242 & 3.502 & 1.181 \\
+1.0 & 0.02 & 0.020 & 6 & 0.7690 & 0.0919 & 0.8609 & 0.2272 & 0.3971 & 0.2673 & 2.168 & 2.117 & 3.221 & 1.227 \\
+1.0 & 0.02 & 0.080 & 5 & 1.1029 & 0.0854 & 1.1883 & 0.4255 & 0.6217 & 0.4381 & 1.911 & 1.884 & 2.713 & 1.153 \\
+1.0 & 0.10 & 0.005 & 5 & 0.5190 & 0.3024 & 0.8214 & 0.1705 & 0.5389 & 0.3687 & 1.524 & 1.477 & 2.228 & 1.270 \\
+1.0 & 0.10 & 0.020 & 4 & 0.7531 & 0.3040 & 1.0571 & 0.3114 & 0.7088 & 0.4537 & 1.491 & 1.433 & 2.330 & 1.370 \\
+1.0 & 0.10 & 0.080 & 3 & 1.0415 & 0.3055 & 1.3469 & 0.5624 & 0.9953 & 0.6149 & 1.353 & 1.311 & 2.190 & 1.276 \\
+1.0 & 0.30 & 0.005 & 3 & 0.4689 & 0.7728 & 1.2416 & 0.2518 & 1.0740 & 0.7950 & 1.156 & 1.113 & 1.562 & 1.304 \\
+1.0 & 0.30 & 0.020 & 2 & 0.6696 & 0.7973 & 1.4669 & 0.4512 & 1.3075 & 0.8647 & 1.122 & 1.075 & 1.697 & 1.282 \\
+1.0 & 0.30 & 0.080 & 0 & \multicolumn{10}{c}{no entry; error \(V_0=2\)} \\
+2.0 & 0.02 & 0.005 & 11 & 0.4671 & 0.0890 & 0.5562 & 0.0879 & 0.2140 & 0.1358 & 2.599 & 2.588 & 4.095 & 1.036 \\
+2.0 & 0.02 & 0.020 & 10 & 0.7155 & 0.0845 & 0.8000 & 0.1617 & 0.3160 & 0.2047 & 2.532 & 2.531 & 3.908 & 1.004 \\
+2.0 & 0.02 & 0.080 & 8 & 1.0233 & 0.0793 & 1.1026 & 0.3072 & 0.4856 & 0.3303 & 2.270 & 2.260 & 3.339 & 1.067 \\
+2.0 & 0.10 & 0.005 & 8 & 0.4804 & 0.2821 & 0.7626 & 0.1248 & 0.4688 & 0.3267 & 1.627 & 1.614 & 2.334 & 1.087 \\
+2.0 & 0.10 & 0.020 & 7 & 0.7207 & 0.2761 & 0.9968 & 0.2278 & 0.6020 & 0.3912 & 1.656 & 1.646 & 2.548 & 1.072 \\
+2.0 & 0.10 & 0.080 & 5 & 0.9855 & 0.2762 & 1.2618 & 0.4130 & 0.8194 & 0.5078 & 1.540 & 1.515 & 2.485 & 1.212 \\
+2.0 & 0.30 & 0.005 & 5 & 0.4343 & 0.7223 & 1.1566 & 0.1842 & 0.9731 & 0.7529 & 1.189 & 1.171 & 1.536 & 1.169 \\
+2.0 & 0.30 & 0.020 & 4 & 0.6429 & 0.7200 & 1.3629 & 0.3325 & 1.1579 & 0.8094 & 1.177 & 1.169 & 1.684 & 1.069 \\
+2.0 & 0.30 & 0.080 & 2 & 0.8413 & 0.7591 & 1.6004 & 0.6033 & 1.4663 & 0.9079 & 1.091 & 1.078 & 1.763 & 1.088 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{numresult}[tightness ratios]\label{jbs:num:grid}
+Over the 25 grid points with entry, with minimum, median and maximum in
+that order:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ratio & min & median & max\\
+\midrule
+\(V^*/\underline V(N^*f)\) (joint floor, charge paid) & 1.079 & 1.524 & 2.599\\
+\(V^*/\underline V(N^*u_{N^*})\) (joint floor, binding charge) & 1.017 & 1.477 & 2.588\\
+\(V^*/(\underline V_{\mathrm I}+\underline V_{\mathrm{IV}})\) & 1.536 & 2.228 & 4.095\\
+\(V^*/\underline V_{\mathrm I}\) (information cost alone) & 2.51 & 6.12 & 18.0\\
+\(V^*/\underline V_{\mathrm{IV}}\) (capacity alone) & 1.68 & 4.16 & 18.1\\
+\(V^*/s^*\) (knowledge floor at the realized report) & 1.077 & 1.377 & 2.663\\
+\(V^*/\bigl[s^*+2(N^*f+\chi R+kT)/T\bigr]\) (Law~I at the realized \(R,T\)) & 1.024 & 1.048 & 1.107\\
+rent \(/\) bills & 1.004 & 1.169 & 1.533\\
+rent \(/\) cap \(c(1-r)\) & 1 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+At every grid point \(s^*>s_{\mathrm J}\) and \(g<g_{\mathrm J}\), the
+joint floor exceeds the sum of the single-cost floors, and all
+inequalities of Theorem~\ref{fl:thm:A} hold. For a monopolist
+(\(N=1\)) without a deadline the rent \(u_1\) is
+\(0.99935\) to \(0.99941\) of \(\sup\Phi_\Delta\) at \(\Delta=0.1\) and
+within \(2\cdot10^{-5}\) of it at \(\Delta=0.001\), at three parameter
+points.
+\end{numresult}
+
+Four readings. First, the joint floor is the only one of the floors
+that is of the right order of magnitude: the single-cost floors are
+missed by factors of \(2.5\) to \(18\), their sum by \(1.5\) to \(4.1\),
+the joint floor by \(1.08\) to \(2.6\). Second, the joint floor is
+nearly attained where capacity is expensive and few insiders enter
+(ratio \(1.08\) to \(1.19\) at \(k=0.3\)), and it is loose where
+capacity is cheap and the market is liquid (ratio \(1.9\) to \(2.6\) at
+\(k=0.02\), \(\sigma\ge1\)). In those markets many insiders enter, each
+free-rides on a report that the club can barely finance, and the report
+error is \(2.6\) to \(5.3\) times \(s_{\mathrm J}\); this is the mechanism of
+Remark~\ref{jt:rem:nonmonotone}. Third, the cost-of-information
+inequality \(TG_e\ge2(Nf+C_R+kT)\), evaluated at the research and
+capacity that the equilibrium actually has, is within \(2\) to \(11\)
+per cent of equality. The looseness of the joint floor is therefore not
+a looseness of the budget argument; it is the difference between the
+research that minimizes the error and the research that insiders choose.
+Fourth, the rent exceeds the bills by \(0.4\) to \(53\) per cent, which
+is the integer slack of entry, and it equals the cap of
+Theorem~\ref{fl:thm:A} exactly.
+
+For a monopolist the two choices coincide with the floor in the limit
+of frequent batches without a deadline: this is part~E4 of
+Theorem~\ref{jt:thm:joint}, and in the batch game the shortfall of the rent from
+\(\sup\Phi_\Delta\) falls from about \(6\cdot10^{-4}\) at \(\Delta=0.1\) to
+about \(10^{-5}\) at \(\Delta=0.01\) in relative terms.
+
+\subsection{Law III in the same economy}\label{jbs:sec:embed}
+
+The lot of Chapter~\ref{sec:strategic} and of
+Theorem~\ref{fl:thm:E} differs from the seasoned market in one respect:
+the public prior error \(P_0\) exceeds the long-run error. Keep the game
+of Section~\ref{jbs:sec:game} and let \(g_0=P_0-s\) be arbitrary. A
+\emph{symmetric linear Markov profile} is a sequence
+\((b_t,\lambda_t,g_t)_{t\ge1}\) with orders \((b_t/N)w_t\) and prices
+\(p_t=\alpha p_{t-1}+\lambda_t\zeta_t\), and it is Bayes consistent if
+\eqref{jbs:eq:bayes} holds in every period with
+\(\gamma_t=\alpha^2g_{t-1}+\iota(s)\). Put \(z_t=b_t/N\),
+\(\phi_t=g_t/\gamma_t\), \(\theta_t=1-\lambda_tb_t(N-1)/N\).
+
+\begin{proposition}[one recursion]\label{jbs:prop:path}
+Let \(q<1\). Suppose that a Bayes consistent symmetric linear Markov
+profile, a number \(\tau>0\) and a bounded sequence \(A_t\ge0\) satisfy,
+for all \(t\ge1\),
+\begin{equation}\label{jbs:eq:path}
+\begin{aligned}
+ A_t&=\theta_tz_t-(\lambda_t+\tau)z_t^2+c_1A_{t+1}\phi_t^2,\\
+ 2\upsilon_tz_t&=\theta_t(1-2c_1\lambda_tA_{t+1}),\qquad
+ \upsilon_t:=\lambda_t+\tau-c_1\lambda_t^2A_{t+1}>0,
+\end{aligned}
+\end{equation}
+and that the capacity \(T=1/(2\tau\Delta)\) of each insider satisfies
+\(2kT^2=\av{z_t^2\gamma_t}/\Delta^2\). Then the profile is an
+equilibrium: each insider's orders and capacity are optimal against all
+deviations of Definition~\ref{jbs:def:dev}.
+\begin{enumerate}
+\item[(a)] If \(g_0\) is a root of \(D_N(\cdot;s)\) in
+\((g_\circ,V_0-s)\), the constant sequence of
+Proposition~\ref{jbs:prop:eq} solves \eqref{jbs:eq:path}.
+\item[(b)] If \(\Sigma=0\) and \(s=0\), then \(\iota=0\),
+\(\gamma_t=\alpha^2g_{t-1}\), the research bill is zero, and
+\eqref{jbs:eq:path} is the equilibrium system of \(N\) informed
+insiders with a capacity rent in a lot with prior variance
+\(g_0=\Sigma_0\) and survival probability \(q\) per batch.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The argument of Lemma~\ref{jbs:lem:br}(i) applies period by period:
+with \(n_t=\alpha^2\lambda_t^2S+\iota\),
+\[
+ \E\varpi_t+qA_{t+1}\E w_{t+1}^2
+ =A_t\,\E w_t^2-\upsilon_t\,\E(x_{i,t}-z_tw_t)^2+qA_{t+1}n_t ,
+\]
+by the same completion of the square, where
+\(\theta_t-\lambda_tz_t=\phi_t\) on the path is used only to write the
+first line of \eqref{jbs:eq:path}. Summing with weights \(q^{t-1}\) and
+discarding \(-q^KA_{K+1}\E w_{K+1}^2\le0\) bounds the payoff of any
+deviation with capacity \(T\) by
+\((1-q)\bigl(A_1\gamma_1+\sum_{t\ge1}q^tA_{t+1}n_t\bigr)\), which is
+finite because \(A\) is bounded, and the bound is attained by
+\(z_tw_t\) because then \(\E w_t^2=\gamma_t\) is bounded: for \(a>0\),
+\(\gamma_t\le\max\{g_0,V_0\}+\iota\); in the corner \(\Sigma=a=0\) of
+part (b), where \(V_0=\infty\), \(\iota=0\) and \(\alpha=1\), one has
+\(\gamma_t=g_{t-1}\le g_0\), because Bayesian updating does not raise
+the gap. The concavity argument of Lemma~\ref{jbs:lem:br}(iii) does not
+use stationarity, so the averaged first-order condition for \(T\) is
+sufficient. (a) and (b) are substitutions.
+\end{proof}
+
+So the seasoned equilibrium of Proposition~\ref{jbs:prop:eq} and the lot
+of Law~III are the fixed point and the transient of one system, with one
+payoff, one capacity technology and one deadline. The system has no
+closed form outside the fixed point. We solve it numerically: Newton's
+method on the block-tridiagonal equations in \((g_t,A_t)\),
+\(t\le K\), with \(q^K<10^{-15}\) and the closure \(A_{K+1}=A_K\), and
+an outer root in \(\tau\) for the capacity condition. This is a
+computation, not an existence theorem.
+
+\begin{numresult}[the lot corner]\label{jbs:num:lot}
+Let \(\Sigma=a=0\), \(s=0\), \(\Sigma_0=\sigma=\nu=1\), \(N=1\) and
+\(k=10^{-8}\). At \(\Delta=0.08,0.04,0.02,0.01,0.005\) the solved path
+has survival-weighted error \(V=0.36708\), \(0.35245\), \(0.34365\),
+\(0.33875\), \(0.33614\) and revenue per lot \(m/\nu=0.65907\),
+\(0.68123\), \(0.69361\), \(0.70020\), \(0.70361\), with first-order
+residuals below \(4\cdot10^{-13}\). Polynomial extrapolation to
+\(\Delta=0\) gives \(V=0.33343\) and \(m/\nu=0.707106\), against
+\(\Sigma_0/3\) and \(G_{\max}=\sigma\sqrt{\Sigma_0/(2\nu)}=0.707107\) of
+Theorem~\ref{fl:thm:E}(E2).
+\end{numresult}
+
+With a capacity rent and several insiders the same solver gives the
+first solved equilibria of the deadline game with a capacity rent, which
+Section~\ref{fl:sec:scope} lists as open. Table~\ref{jbs:tab:lot}
+compares them with the solvency envelope of
+Theorem~\ref{fl:thm:E}(E4).
+
+\begin{table}[!htbp]
+\centering
+\caption{Lot equilibria with a capacity rent (\(\Sigma=a=0\),
+\(\Sigma_0=\sigma=\nu=1\), \(\Delta=0.04\)). The envelope is
+\(\frac{e^{\nu\Delta}-1}{\Delta}\bar{\mathcal G}(V)(1-\sqrt{2k/V})\) at
+the equilibrium \(V\); the last column is \(m\) divided by
+\(\frac{e^{\nu\Delta}-1}{\Delta}\bar{\mathcal G}(V)\).}\label{jbs:tab:lot}
+\begin{tabular}{ccccccc}
+\toprule
+\(k\) & \(N\) & \(V\) & net rent & envelope & rent\(/\)envelope & revenue\(/\)cap\\
+\midrule
+0.002 & 1 & 0.3892 & 0.6022 & 0.6440 & 0.935 & 0.945 \\
+0.002 & 2 & 0.0741 & 0.3218 & 0.5538 & 0.581 & 0.641 \\
+0.002 & 3 & 0.0401 & 0.1940 & 0.4935 & 0.393 & 0.492 \\
+0.010 & 1 & 0.4363 & 0.5149 & 0.5548 & 0.928 & 0.944 \\
+0.010 & 2 & 0.1322 & 0.3130 & 0.4408 & 0.710 & 0.786 \\
+0.010 & 3 & 0.0811 & 0.1923 & 0.3633 & 0.529 & 0.665 \\
+0.050 & 1 & 0.5456 & 0.3486 & 0.3780 & 0.922 & 0.941 \\
+0.050 & 2 & 0.2904 & 0.2514 & 0.2981 & 0.843 & 0.914 \\
+0.050 & 3 & 0.2154 & 0.1698 & 0.2299 & 0.739 & 0.872 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A monopolist with a capacity rent stays within eight per cent of the
+envelope, and its error rises with the rent, from \(0.352\) at
+\(k=10^{-8}\) to \(0.389\), \(0.436\) and \(0.546\), as the shift of the
+peak in Theorem~\ref{fl:thm:E}(E4) indicates it should. Two or three
+insiders trade the error far below \(\Sigma_0/3\), and the envelope,
+which is flat below \(\Sigma_0/3\), is then far from tight for the rent.
+
+\paragraph{All four costs in one equilibrium.}
+Take the benchmark of Section~\ref{jbs:sec:benchmark} and let the public
+prior be uninformed, \(P_0=V_0=2\), with the report at its stationary
+error from the first batch. This economy has a moving fundamental, a
+research bill, a capacity rent, a fixed charge with free entry, batches
+and a deadline, and its prior error exceeds its long-run error, so
+none of the corner results applies. The club's report is found by
+maximizing \(N\) times the solved path value minus \(\chi\rho_\Delta(s)\).
+
+\begin{numresult}[an unseasoned market with all costs]\label{jbs:num:full}
+The entry values are \(u_N=0.3201\), \(0.1137\), \(0.0513\), \(0.0281\),
+\(0.0173\), \(0.0116\), \(0.0082\) for \(N=1,\dots,7\), so \(N^*=6\) at
+\(f=0.01\), against \(N^*=4\) in the seasoned market. At \(N^*=6\):
+\(s^*=0.75545\), \(V^*=1.07838\) (survival-weighted), total capacity
+\(T=3.4516\), revenue \(m=0.77955\) against the cap \(c=0.83049\) of
+Theorem~\ref{fl:thm:A}; the gap falls monotonically from \(g_0=1.2445\)
+to \(0.8471\) after the first batch and to \(0.2448\) in the long run.
+Path residuals are below \(10^{-13}\), \(A_t>0\) and \(\upsilon_t>0\)
+throughout, and the club's first-order condition holds to \(10^{-8}\).
+The budget identity \eqref{fl:eq:identity} holds to \(10^{-16}\) with
+\[
+ \Xi-(Nf+\chi R)=0.02222
+ =\underbrace{0.00954}_{\Pi}+\underbrace{0.00325}_{\Xi-m(1-r)}
+ +\underbrace{0.00006}_{\text{capacity mismatch}}
+ +\underbrace{0.00936}_{\text{execution dispersion}} .
+\]
+The floor implied by Theorem~\ref{fl:thm:A} with \(P_0=V_0\) and a
+stationary research error is \(0.7127\) at \(F=N^*f\) and \(0.7214\) at
+the binding charge, so \(V^*\) is \(1.513\) and \(1.495\) times the
+floor. In the seasoned benchmark the corresponding ratios are \(1.491\)
+and \(1.433\).
+\end{numresult}
+
+In the unseasoned market three slack terms that vanish in the seasoned
+equilibrium are positive. Revenue is below the cap because the cap uses
+only the averaged innovation rate (the second remark after
+Theorem~\ref{fl:thm:E}); a constant capacity cannot match orders that
+shrink as the lot ages; and for the same reason execution cost is not
+spread evenly over the life of the lot. Together they account for
+\(0.0127\) of the rent cap \(0.1019\), about one eighth.
+
+\paragraph{Verdict on the embedding.}
+The answer has a positive and a negative part.
+
+\emph{What embeds.} (1) Primitives: one economy with parameters
+\((a,\Sigma,\sigma,\Delta,\nu,P_0;\chi,k,f)\) contains the seasoned
+market (\(P_0=V\)) and the lot (\(\Sigma=a=0\), \(P_0=\Sigma_0\)).
+(2) Bounds: the budget identity of Theorem~\ref{fl:thm:A} holds at
+every point of this parameter space, and the solved equilibria satisfy
+it to rounding error. (3) Equilibrium: one recursion
+\eqref{jbs:eq:path} is solved by the seasoned equilibrium as its fixed
+point and by the Law~III lot as its transient, and its solutions are
+equilibria against all deviations. (4) The deadline has one role in both
+regimes: it discounts the insiders' continuation value. In the seasoned
+market this makes them less patient and lowers the error
+(Corollary~\ref{jbs:cor:limit}); in the lot it truncates the time
+available to trade the prior down.
+
+\emph{What does not.} (5) Research does not embed in the lot corner:
+for \(\Sigma=0\), \(\rho_\Delta(s)=0\) for every \(s>0\), so a constant
+value has no stationary research flow and Law~I is degenerate there. All
+four costs are simultaneously active only when \(\Sigma>0\) and
+\(P_0>V\), as in Numerical result~\ref{jbs:num:full}, and there only
+numerically. (6) The bound of Theorem~\ref{fl:thm:A} is not attained by
+the unseasoned equilibrium even on the budget surface, and the exact
+envelope \eqref{fl:eq:env} is available only for \(\Sigma=0\). An
+envelope that is exact for a moving fundamental with a prior above the
+long-run error remains open. (7) Law~III is of a different logical kind
+from the other three. Laws~I, II and~IV are solvency floors: they hold
+for every solvent profile. The error \(\Sigma_0/3\) of Law~III is the
+outcome of one insider's optimal patience and is undercut by two
+insiders (Table~\ref{jbs:tab:lot}). What Law~III contributes to a
+solvency statement is the revenue envelope \(\bar{\mathcal G}\), and
+that is what Theorem~\ref{fl:thm:E} uses.
+
+The four laws can therefore be stated for one model, the batch economy
+with prior \(P_0\), and one equilibrium system covers them. They are not
+four faces of one closed-form floor.
+
+\subsection{Scope}\label{jbs:sec:scope}
+
+\begin{enumerate}
+\item Lemma~\ref{jbs:lem:br}, Propositions~\ref{jbs:prop:eq},
+\ref{jbs:prop:surface} and~\ref{jbs:prop:path} and
+Corollary~\ref{jbs:cor:limit} are proved. Uniqueness of the root of
+\(D_N\), the club's maximizer, the entry outcome, all floors
+\(\underline V\) and every number in the tables are computed. The floors
+are found as the first crossing of \(\Phi_\Delta\) on a grid of 600
+values of \(V\) followed by a root search; a feasible interval shorter
+than the grid step below the reported floor would be missed.
+\item Equilibria are symmetric, linear and Markov in the pre-trade gap,
+with a price rule that is Bayesian on the equilibrium path. Deviations
+are unrestricted, but other equilibria are not excluded.
+\item The trading stage requires \(a>0\) only for a finite \(V_0\). For
+\(a=0\) and \(\nu>0\) the gap equation remains well posed, but the
+club's choice of report is not, for the reason given after
+Theorem~\ref{jt:thm:joint}: with a Brownian fundamental the operating
+profit does not depend on \(s\).
+\item The research club is one institution. The tightness ratios of
+Numerical result~\ref{jbs:num:grid} are properties of this institution
+on this grid, with \(a\), \(\Sigma\), \(\Delta\), \(\nu\) and \(f\) fixed.
+\item In the unseasoned economy the report is assumed to be at its
+stationary error from the first batch, and the transition path is
+truncated; no existence or uniqueness result is claimed for
+\eqref{jbs:eq:path}.
+\item Batch models with several informed traders go back to
+\citet{kyle1985}, \citet{holdensubrahmanyam1992} and
+\citet{fosterviswanathan1996}; a random deadline appears in
+\citet{backbaruch2004} and \citet{caldenteystacchetti2010}; a stationary
+market with a moving fundamental in \citet{chauvayanos2008}. The closest
+recent paper found by a targeted search is \citet{viswanathanxing2026},
+who place flexible information acquisition with an entropy cost before
+trading in the model of \citet{kyle1985} and show that a normal signal
+is without loss; there the research is chosen once, by one insider,
+with no capacity cost, no deadline and no entry. The search found no
+paper that solves the combination treated here (a common report with a
+flow cost, a rented quadratic-cost capacity, a deadline and free entry
+in one batch game). It was not exhaustive, and no claim of priority is
+made.
+\item The programs that produce the numbers of this section, with
+their output (55 checks), are distributed with this edition in the
+directory \texttt{verification/generators/v360\_joint\_budget}.
+\end{enumerate}
+\par\endgroup

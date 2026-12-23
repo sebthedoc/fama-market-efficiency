@@ -1,0 +1,890 @@
+% ===== module bd =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+\providecommand{\Hb}{}\renewcommand{\Hb}{\overline{H}}
+\providecommand{\cG}{}\renewcommand{\cG}{\mathcal G}
+\providecommand{\cK}{}\renewcommand{\cK}{\mathcal K}
+\providecommand{\cD}{}\renewcommand{\cD}{\mathcal D}
+\section[The binary duopoly at small signal size]{The binary duopoly at small signal size: exponent \texorpdfstring{\(1/3\)}{1/3} and the order-\texorpdfstring{\(d^4\)}{d4} incentive of the constant-signal profile}\label{bd:sec:d4}
+
+\noindent
+In the binary game with two identically informed insiders the rent per
+auction is governed by the signal size \(d\) per auction, and the formal
+expansion of Section~\ref{mod:ba} fixes the size of \(d\) only at the
+fourth relative order in \(d\): the first two orders cancel between the
+two types. Section~\ref{mod:br} proves \(\Theta_2\le C\varepsilon^{-2/5}\)
+under two hypotheses on the equilibrium, where \(\varepsilon=1-q\). This
+section asks how much of the gap between the exponents \(2/5\) and
+\(1/6\) can be closed by proof. Three things are established.
+\begin{enumerate}
+\item The sell-out argument is sharpened. A deviator who sells along the
+demand curve in steps of size \(\eta\) loses a relative amount of order
+\(A\,d/\eta+\eta\); the window tail of Lemma~\ref{br:lem:sell} disappears,
+and only a one-sided window and a weighted flatness defect are needed
+(Lemma~\ref{bd:lem:sell}). This gives
+\(\Theta_2\le C\varepsilon^{-1/3}\), that is \(\pi_2=O(\Delta^{1/6})\),
+for every symmetric Markov duopoly equilibrium that satisfies the two
+hypotheses of Definition~\ref{bd:def:hyp} (Theorem~\ref{bd:thm:A},
+Corollary~\ref{bd:cor:A}).
+\item For the profile with a constant signal size \(d\) all objects are
+explicit. The common marginal incentive of the two types to change the
+signal size is computed exactly and expanded: up to a remainder with
+explicit constants it equals \(d^{2}S_2(\ell)+\varepsilon d^{-4}S_e(\ell)\),
+where \(S_2\) and \(S_e\) are the two source terms of the formal
+solvability condition \eqref{ba:eq:solv} (Theorem~\ref{bd:thm:B}).
+Consequently no equilibrium has a constant signal size \(d\le0.2\)
+(Corollary~\ref{bd:cor:noflat}), and the family of constant-signal
+profiles obeys a power law with the constant \(0.88009\) of Formal
+result~\ref{ba:res:main} (Corollary~\ref{bd:cor:frozenlaw}).
+\item The step from the constant-signal profile to an equilibrium is
+reduced to one inequality, a linear-response estimate
+(Proposition~\ref{bd:prop:reduction}). The estimate holds on the
+numerically computed branch with an error of order \(d^2\). It is not
+proved.
+\end{enumerate}
+The exponent \(1/6\) for equilibria is therefore not proved, and
+existence of the equilibrium remains open. What changes against
+Sections~\ref{mod:br} and~\ref{mod:ba} is the proved conditional exponent
+(\(2/5\) becomes \(1/3\)), the form of the hypotheses (one-sided and
+weighted), and the status of the fourth-order term: its two coefficient
+functions are theorems for the constant-signal profile, with a remainder,
+and the gap to equilibria is one named inequality.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.60\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}}
+\toprule
+Statement & Status\\
+\midrule
+Sell-out bound with friction \(A d_+/\eta+\eta+0.4\,d_+\), one-sided window, no tail term (Lemma~\ref{bd:lem:sell}) & proved, every equilibrium\\
+\(\Theta_2\le C\varepsilon^{-1/3}\), \(\pi_2=O(\Delta^{1/6})\) (Theorem~\ref{bd:thm:A}, Corollary~\ref{bd:cor:A}) & proved for equilibria that satisfy \textup{(B\(_+\))} and weighted flatness\\
+Exact formulas for the constant-signal profile (Proposition~\ref{bd:prop:frozen}) & proved\\
+\(\cD=tS_2+\varepsilon t^{-2}S_e+\rho\) with an explicit bound on \(\rho\) (Theorem~\ref{bd:thm:B}) & proved\\
+No equilibrium with constant signal size \(d\le0.2\) (Corollary~\ref{bd:cor:noflat}) & proved\\
+Rent of every constant-signal profile, \(4\ln2/d-d/4+d^3/96\) (Proposition~\ref{bd:prop:rent}) & proved\\
+Frozen power law \(\Theta=K\varepsilon^{-1/6}(1+O(\varepsilon^{1/3}))\), \(K=0.88009\) (Corollary~\ref{bd:cor:frozenlaw}) & proved for the frozen family; constants use three integrals evaluated by quadrature\\
+Reduction of the equilibrium exponent \(1/6\) to a linear-response bound (Proposition~\ref{bd:prop:reduction}) & proved as an implication\\
+The linear-response bound itself & numerical only; open\\
+Existence of the equilibrium; \textup{(B\(_+\))} and weighted flatness for an arbitrary equilibrium & open\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Notation.} The setting and the notation are those of
+Section~\ref{br:sec:setting} with \(n=2\): \(p(\ell)=1-\tanh(\ell/2)\),
+\(\Pi(\ell)=2\ln(1+e^{-\ell})\), \(c(\ell)=\sech(\ell/2)\),
+\(\varepsilon=1-q\), \(a(\ell)\) is the order of a type-\(+1\) insider in
+units of \(s\), \(d(\ell)=2(a(\ell)+a(-\ell))\) the signal size,
+\(sW(\ell)\) the value, and \(\Theta_2=2qW(0)\). As in
+Section~\ref{mod:ba}, \(\lambda\) is the solvability constant, \(M\) the
+operator and \(S_2\), \(S_e\) the source terms of \eqref{ba:eq:solv}, and
+\(h=\cosh^{-2/3}(\ell/2)\). In this section \(t=d^2\) for a constant
+\(d\), \(\cD\) is the normalized defect of Definition~\ref{bd:def:frozen}
+(the letter \(\Delta\) keeps its meaning as the auction interval),
+\(\zeta\) is a Fourier variable, \(\vartheta\) is the weighted flatness
+defect, and \(\kappa_L\) is the linear-response error of
+Section~\ref{bd:sec:lr}, not a rent constant. Three facts from
+Section~\ref{mod:br} are used.
+\begin{itemize}
+\item[(O)] One-shot deviations: inequality \eqref{br:eq:oneshot} holds
+for every \(\ell\) and every real \(Y\), with equality at \(Y=a(\ell)\),
+and \(W\ge0\).
+\item[(I)] The windowed information bound (Theorem~\ref{br:thm:win}): if
+\(d\ge d_->0\) on \(|\ell|\le L\), then with \(R=\Theta_2/q\) and
+\(\Hb=\sum_tq^t\,\E H(\ell_{t+1})\),
+\[
+R\le\frac{4}{d_-}\bigl(\ln2-\varepsilon\Hb\bigr)+2e^{-L/2}\sqrt{\frac{2\ln2}{1-q^2}},\qquad R^2\le2\Hb .
+\]
+\item[(C)] The entropy ceiling \(\Theta_2\sqrt\varepsilon\le\sqrt{2\ln2}\)
+(Theorem~\ref{br:thm:ceil} with \(f\le1\)) and the flow identity
+(Lemma~\ref{br:lem:flow}): in any profile the aggregate rent is
+\(\Theta/q=\sum_tq^t\,\E[\tfrac{d_t}2m_t]\) with
+\(m_t=\sech^2(\ell_{t+1}/2)\).
+\end{itemize}
+
+\subsection{Selling out with linear friction}
+
+\begin{lemma}[sell-out bound with linear friction]\label{bd:lem:sell}
+Let \(L_1\ge1\), \(A\ge0\), \(0<d_+\le1\) and \(\eta>0\) with
+\(\theta:=2\eta/d_+^2\ge1\). Let \(D\) be a nondecreasing function on
+\([-1,L_1-1)\) with \(D\le d_+\), extended by \(D(x)=D(-1)\) for
+\(x<-1\). Suppose that a symmetric Markov equilibrium
+(Definition~\ref{br:def:eq}, with any number of insiders) satisfies, for
+all \(u\in[-1,L_1-1)\),
+\[
+a(u)\ge-A\qquad\text{and}\qquad 0<d(u)\le D(u).
+\]
+Put
+\[
+\delta=\frac{A\,d_++\tfrac12d_+^2}{\eta}+\eta+0.4\,d_++\frac{1.8\,\varepsilon}{\eta}.
+\]
+If \(\delta<1\), then for all \(u\in[-1,L_1-1]\)
+\[
+W(u)\ \ge\ (1-\delta)\Bigl[\int_u^{L_1-1}\frac{p}{D}-\frac{2.63\,e^{-\theta(u+1)}}{D(-1)}\Bigr].
+\]
+\end{lemma}
+\begin{proof}
+Let \(b=1-\delta\) and \(G(x)=\int_x^{L_1-1}p/D\) for \(x\le L_1-1\),
+\(G(x)=0\) for \(x\ge L_1-1\). Since \(p/D\) is positive and
+nonincreasing, \(G\) is convex and nonincreasing on \(\R\), and for
+\(u\ge-1\)
+\begin{equation}\label{bd:eq:Gp}
+G(u)\le\frac{\Pi(u)}{D(u)}\le\frac{1.8\,p(u)}{D(u)},
+\end{equation}
+because \(\Pi/p=(1+e^{\ell})\ln(1+e^{-\ell})\) is decreasing and equals
+\(1.7964\) at \(\ell=-1\).
+
+\textit{Step 1: a one-step inequality.} Fix \(u\in[-1,L_1-1)\), write
+\(d=d(u)\), and choose in \eqref{br:eq:oneshot} the order
+\(Y=a(u)+(\eta-\tfrac12d^2)/d\), so that \(u^+=u+\eta+dZ\). Then
+\(Y\ge\eta/D(u)-A-d_+/2\ge(\eta/D(u))(1-\beta)\) with
+\(\beta=(Ad_++\tfrac12d_+^2)/\eta\le\delta<1\). Since
+\((\ln p)'\in(-1,0)\), one has \(p(u+x)\ge p(u)e^{-x^+}\) for all \(x\);
+moreover \((\eta+dZ)^+\le\eta+dZ^+\). Hence
+\[
+\E\,p(u^+)\ge p(u)\,e^{-\eta}\,\E e^{-dZ^+}\ge p(u)\,e^{-\eta}(1-0.4\,d_+),
+\]
+the last step because \(\E Z^+=1/\sqrt{2\pi}<0.4\). By Jensen's
+inequality and convexity,
+\(\E\,G(u^+)\ge G(u+\eta)\ge G(u)-\eta\,p(u)/D(u)\). With
+\eqref{bd:eq:Gp},
+\(q\,\E\,G(u^+)\ge G(u)-\bigl(\eta+1.8\,\varepsilon\bigr)p(u)/D(u)\).
+Hence
+\begin{align*}
+&Y\,\E p(u^+)+qb\,\E G(u^+)-b\,G(u)\\
+&\qquad\ge\frac{\eta\,p(u)}{D(u)}\Bigl[(1-\beta)e^{-\eta}(1-0.4d_+)-(1-\delta)\Bigl(1+\frac{1.8\,\varepsilon}{\eta}\Bigr)\Bigr]\ \ge0,
+\end{align*}
+since the bracket is at least
+\(1-\beta-\eta-0.4d_+-1+\delta-1.8\varepsilon/\eta=0\).
+
+\textit{Step 2: comparison.} Let \(\chi=W-bG\). By Step 1 and
+\eqref{br:eq:oneshot}, \(\chi(u)\ge q\,\E\chi(u^+)\) on \([-1,L_1-1)\).
+Let \((u_k)\) be the chain \(u_{k+1}=u_k+\eta+d(u_k)Z_k\) started at
+\(u_0=u\) and stopped at its exit time \(\tau\) from \([-1,L_1-1)\). To
+the right of the interval \(G=0\) and \(\chi=W\ge0\). To the left,
+\(\chi(x)\ge-bG(x)\ge-b\,\Pi(x)/D(-1)\). Inside,
+\(\chi\ge-b\,\Pi(-1)/D(-1)\). Iterating,
+\(\chi(u)\ge\E[q^{k\wedge\tau}\chi(u_{k\wedge\tau})]\) for every \(k\);
+the contribution of \(\{\tau>k\}\) is at least \(-q^kb\,\Pi(-1)/D(-1)\),
+which tends to zero because \(q<1\), and therefore
+\[
+\chi(u)\ \ge\ -\frac{b}{D(-1)}\,\E\bigl[\Pi(u_\tau);\ \tau<\infty,\ u_\tau<-1\bigr].
+\]
+
+\textit{Step 3: the exit to the left.} For \(d\le d_+\),
+\(\E\,e^{-\theta(\eta+dZ)}=e^{-\theta\eta+\theta^2d^2/2}\le1\), so
+\(e^{-\theta u_{k\wedge\tau}}\) is a positive supermartingale and
+\(\E[e^{-\theta u_\tau};\tau<\infty]\le e^{-\theta u}\). Since
+\((\ln\Pi)'=-p/\Pi\in(-1,0)\), for \(x<-1\) one has
+\(\Pi(x)\le\Pi(-1)e^{-(x+1)}\le2.63\,e^{-\theta(x+1)}\), because
+\(\Pi(-1)=2.6266\) and \(\theta\ge1\). Therefore the expectation in
+Step 2 is at most \(2.63\,e^{-\theta(u+1)}\).
+\end{proof}
+
+The lemma differs from Lemma~\ref{br:lem:sell} in four respects. The
+hypotheses are needed on \([-1,L_1-1)\) only, so nothing is assumed
+about the orders of an insider at beliefs on the wrong side beyond
+\(-1\). The tail term \((L+\tfrac32)e^{-r^2/2}/\eta\) is replaced by a term of
+relative size \(1.9\,e^{-2\eta/d_+^2}\), which allows a step \(\eta\) of
+order \(d_+\).
+The discount term is \(1.8\,\varepsilon/\eta\) in place of
+\((2L+2)\varepsilon/\eta\). And the signal size is charged through a
+monotone majorant, not through its supremum.
+
+\begin{definition}[one-sided hypotheses]\label{bd:def:hyp}
+Let \(L\ge3\) and \(1\le L_1\le L+1\). For a symmetric Markov duopoly
+equilibrium put \(d_-=\inf_{|\ell|\le L}d\), let \(D\) be a nondecreasing
+majorant of \(d\) on \([-1,L_1-1)\) with \(\sup D=d_+\), and define the
+\emph{weighted flatness defect}
+\[
+\vartheta=1-\frac{d_-}{2\ln2}\int_0^{L_1-1}\frac{p}{D}\ \in(0,1].
+\]
+Hypothesis \textup{(B\(_+\))} with constant \(A\ge0\) is \(a(u)\ge-A\)
+for all \(u\in[-1,L_1-1)\).
+\end{definition}
+
+Since \(D\ge d\ge d_-\) on \([0,L_1-1)\subset[-L,L]\),
+\(\vartheta\ge\Pi(L_1-1)/(2\ln2)\ge e^{-L_1}\), with \(\vartheta=1\)
+exactly when \(L_1=1\). If \(D\equiv d_+=(1+\omega)d_-\), then
+\(\vartheta\le\omega+4e^{-L_1}\), so \(\vartheta\) is never worse than
+the flatness \(\omega\) of hypothesis \textup{(F)} in
+Theorem~\ref{br:thm:main}. It is better when \(d\) grows slowly in
+\(|\ell|\): the weight \(p\) decays like \(2e^{-\ell}\), so growth of the
+signal size at large beliefs is discounted.
+
+\begin{theorem}[duopoly bound under one-sided hypotheses]\label{bd:thm:A}
+In the situation of Definition~\ref{bd:def:hyp},
+\(x:=\Theta_2\sqrt\varepsilon\) satisfies \textup{(i)}. If in addition
+\textup{(B\(_+\))} holds with constant \(A\), \(d_+\le1\), and \(\eta>0\)
+is such that \(\theta=2\eta/d_+^2\ge1\), then, with \(\delta\) as in
+Lemma~\ref{bd:lem:sell}, \textup{(ii)} holds:
+\begin{align*}
+\textup{(i)}\quad& x\le\frac{4\ln2\,\sqrt\varepsilon}{d_-}+2.36\,e^{-L/2},\\
+\textup{(ii)}\quad& x\le\max\Bigl\{2\sqrt{\ln2\,\bigl(\delta+1.9\,e^{-\theta}+\vartheta\bigr)},\ 2.36\,e^{-L/6}\Bigr\}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+(i) is (I) without the discount term, as in Theorem~\ref{br:thm:main}.
+For (ii) assume \(\delta'':=\delta+1.9e^{-\theta}+\vartheta<1\);
+otherwise the right side exceeds \(\sqrt{2\ln2}\) and (C) applies. The
+equilibrium satisfies the hypotheses of Lemma~\ref{bd:lem:sell}, because
+\(d>0\) by Proposition~\ref{br:prop:apriori}(a). At \(u=0\) the lemma
+gives
+\[
+R=2W(0)\ge2(1-\delta)\Bigl[\frac{2\ln2}{d_-}(1-\vartheta)-\frac{2.63\,e^{-\theta}}{D(-1)}\Bigr]\ge\frac{4\ln2}{d_-}\bigl(1-\delta''\bigr),
+\]
+because \(D(-1)\ge d(-1)\ge d_-\) and \(2.63/(2\ln2)\le1.9\). With (I),
+\(\varepsilon\Hb\le\ln2\,\delta''+T_Ld_-/4\), where
+\(T_L=2e^{-L/2}\sqrt{2\ln2/(1-q^2)}\) and
+\(T_L\sqrt\varepsilon\le\varrho:=2.36\,e^{-L/2}\). Let
+\(x_R=R\sqrt\varepsilon\ge x\). If \(x_R\le2\varrho\), then
+\(x\le4.72\,e^{-L/2}\le2.36\,e^{-L/6}\) for \(L\ge3\). Otherwise
+\(R-T_L\ge R/2\), so \(d_-\le4\ln2/(R-T_L)\le8\ln2/R\) by (I), and
+\(x_R^2\le2\varepsilon\Hb\le2\ln2\,\delta''+4\ln2\,\varrho/x_R\). Hence
+either \(x_R^2\le4\ln2\,\delta''\) or
+\(x_R^3\le8\ln2\,\varrho\le13.1\,e^{-L/2}\), and \(13.1^{1/3}\le2.36\).
+\end{proof}
+
+\begin{corollary}[exponent \(1/3\)]\label{bd:cor:A}
+Let \(\varepsilon\le10^{-3}\), \(L=\ln(1/\varepsilon)+6\), \(A_1\ge0\) and
+\(\varpi\ge0\). Suppose that a symmetric Markov duopoly equilibrium
+satisfies, for some \(L_1\in[1,L+1]\) and some nondecreasing majorant
+\(D\) as in Definition~\ref{bd:def:hyp},
+\[
+a(u)\ge-A_1d_+\ \text{ on }[-1,L_1-1),\qquad d_+\le2d_-,\qquad\vartheta\le\varpi\,\varepsilon^{1/3}.
+\]
+Then
+\[
+\Theta_2\ \le\ 2\sqrt{\ln2\,(4A_1+4.11+\varpi)}\ \varepsilon^{-1/3},\qquad\text{that is}\qquad\pi_2=O(\Delta^{1/6}).
+\]
+\end{corollary}
+\begin{proof}
+If \(d_-\ge\varepsilon^{1/3}\), (i) gives
+\(x\le4\ln2\,\varepsilon^{1/6}+2.36e^{-3}\varepsilon^{1/2}\le2.8\,\varepsilon^{1/6}\),
+and \(2\sqrt{4.11\ln2}>3.3\). If \(d_-<\varepsilon^{1/3}\), then
+\(d_+\le2\varepsilon^{1/3}\le0.2\); take \(\eta=\varepsilon^{1/3}\), so
+\(\theta\ge\tfrac12\varepsilon^{-1/3}\ge5\). With \(A=A_1d_+\),
+\((A\,d_++\tfrac12d_+^2)/\eta\le(4A_1+2)\varepsilon^{1/3}\),
+\(0.4d_+\le0.8\varepsilon^{1/3}\),
+\(1.8\varepsilon/\eta\le0.18\varepsilon^{1/3}\) and
+\(1.9e^{-\theta}\le1.9\exp(-\tfrac12\varepsilon^{-1/3})\le0.13\varepsilon^{1/3}\),
+so
+\(\delta+1.9e^{-\theta}+\vartheta\le(4A_1+4.11+\varpi)\varepsilon^{1/3}\),
+and \(2.36e^{-L/6}\le0.87\varepsilon^{1/6}\). Apply (ii). Finally
+\(\pi_2=s\Theta_2/2\) with \(s=\sigma\sqrt\Delta\) and
+\(\varepsilon\ge\nu\Delta(1-\nu\Delta/2)\).
+\end{proof}
+
+The condition \(\vartheta\le\varpi\varepsilon^{1/3}\) forces
+\(L_1\ge\tfrac13\ln(1/\varepsilon)-\ln\varpi\), since
+\(\vartheta\ge e^{-L_1}\). Hypothesis \textup{(B\(_+\))} in the form
+\(a\ge-A_1d_+\) is stronger in scale than hypothesis \textup{(B)} of
+Theorem~\ref{br:thm:main}, where the bound is a constant, and weaker in
+extent: it concerns a one-sided window of length about
+\(\tfrac13\ln(1/\varepsilon)\). With a constant \(A\) in
+\textup{(B\(_+\))}, \(d_+\le2d_-\) and \(\vartheta=O(\varepsilon^{1/5})\),
+the same argument with \(\eta=\varepsilon^{1/5}\) returns
+\(\Theta_2=O(\varepsilon^{-2/5})\), the exponent of
+Corollary~\ref{br:cor:rate}, under the one-sided window and the weighted
+defect. Corollary~\ref{br:cor:rate} is therefore not superseded as a
+statement: its hypotheses and those of Corollary~\ref{bd:cor:A} are not
+comparable.
+
+\begin{remark}[why this method stops at \(1/3\)]\label{bd:rem:stop}
+The following is a heuristic account, not a theorem. Bound (ii) is
+\(x^2\lesssim\delta+\vartheta\), and \(x\) is of order
+\(\sqrt\varepsilon/d\) by the sell-out bound, so a friction
+\(\delta\asymp d^k\) gives \(d\gtrsim\varepsilon^{1/(2+k)}\). The
+friction of a single insider's sell-out has two parts that cannot be
+avoided when only a lower bound on his equilibrium order is known. To
+move the belief by \(\eta\) he trades \(a(u)+\eta/d\), and the unknown
+\(a(u)\ge-A_1d\) costs a relative amount \(A_1d^2/\eta\). He is paid the
+price after his trade, not the average price along the move, which costs
+a relative amount of order \(\eta\). With \(\eta<d\) the noise \(dZ\) per
+auction dominates the step, and a formal second-order computation
+indicates that \(\int p/D\) is then a subsolution only if \(a(u)\) is
+bounded below by the leading-order equilibrium order of
+\eqref{ba:eq:lead} itself. So \(k=1\), which is the exponent \(1/3\),
+appears to be the limit of arguments that use \textup{(B\(_+\))} and the
+deviations of one insider. The balance of the formal expansion is at
+\(k=4\), and it is visible only when both types are treated together:
+the terms of relative order \(1\) and \(d^2\) in the two first-order
+conditions cancel in the sum. Sections~\ref{bd:sec:frozen}
+and~\ref{bd:sec:lr} compute that sum.
+\end{remark}
+
+\subsection{The constant-signal profile}\label{bd:sec:frozen}
+
+Let \(\cG_s\) be the heat semigroup, \(\cG_sg(x)=\E g(x+\sqrt sZ)\), and
+\[
+\cK=\tfrac12\bigl(\partial_\ell^2-\tfrac14\bigr),\qquad
+F(s,\ell)=e^{-s/8}\,\cG_sc(\ell)=\int_{\R}\sech(\pi\zeta)\cos(\zeta\ell)\,e^{-s\gamma(\zeta)}\,d\zeta,\qquad
+\gamma(\zeta)=\frac{\zeta^2}{2}+\frac18 .
+\]
+The Fourier form holds because
+\(\int\sech(x/2)e^{-i\zeta x}dx=2\pi\sech(\pi\zeta)\). By the
+Cameron--Martin formula,
+\(F(s,\ell)=e^{\ell/2}\,\E\,p(\ell+\tfrac s2+\sqrt sZ)\).
+
+\begin{definition}[frozen profile and its defect]\label{bd:def:frozen}
+Fix a constant \(d>0\), \(t=d^2\), and \(\varepsilon\in[0,1)\),
+\(q=1-\varepsilon\). The \emph{frozen profile} is
+\[
+a_d(\ell)=\frac d4\Bigl(1+2\,\partial_\ell\ln F(t,\ell)\Bigr),
+\]
+and its \emph{normalized defect} is
+\begin{equation}\label{bd:eq:Delta}
+\cD(\ell)=\frac{1}{4c(\ell)}\Bigl[2\sum_{k\ge1}q^{k-1}F_s(kt,\ell)+\frac2t\,F(t,\ell)-F''(t,\ell)+\frac{F'(t,\ell)^2}{F(t,\ell)}\Bigr],
+\end{equation}
+where primes are derivatives in \(\ell\) and \(F_s=\partial_sF\). We
+write \(\cD(\ell;\varepsilon)\) when the dependence on the discount
+matters. In Fourier form the first three terms of the bracket are
+\[
+\int_{\R}\sech(\pi\zeta)\cos(\zeta\ell)\,\Bigl[-\frac{2\gamma}{e^{t\gamma}-q}+\Bigl(\frac2t+\zeta^2\Bigr)e^{-t\gamma}\Bigr]\,d\zeta .
+\]
+\end{definition}
+
+\begin{lemma}[properties of \(F\)]\label{bd:lem:F}
+\textup{(a)} \(\cK c^j=\tfrac18\bigl[(j^2-1)c^j-j(j+1)c^{j+2}\bigr]\), so
+\(P_k:=\cK^kc\) is a polynomial in \(c\):
+\begin{align*}
+P_1&=-\tfrac14c^3,\qquad P_2=-\tfrac14c^3+\tfrac38c^5,\qquad
+P_3=-\tfrac14c^3+\tfrac32c^5-\tfrac{45}{32}c^7,\\
+P_4&=-\tfrac14c^3+\tfrac{39}{8}c^5-\tfrac{225}{16}c^7+\tfrac{315}{32}c^9,\\
+P_5&=-\tfrac14c^3+15c^5-\tfrac{3285}{32}c^7+\tfrac{1575}{8}c^9-\tfrac{14175}{128}c^{11},
+\end{align*}
+and \(|P_k|\le\alpha_kc^3\) on \(0\le c\le1\) with
+\((\alpha_1,\dots,\alpha_5)=(\tfrac14,\tfrac14,\tfrac14,\tfrac{13}{32},\tfrac{227}{128})\).\\
+\textup{(b)} \(\partial_s^kF=e^{-s/8}\cG_s(P_k)\). In particular
+\(-F_s=\tfrac14e^{-s/8}\cG_s(c^3)>0\), \(F\) is decreasing in \(s\),
+\(0<F\le\min\{c,e^{-s/8}\}\), \(\int_0^\infty(-F_s)\,ds=c\), and for
+\(k\ge1\)
+\[
+|\partial_s^kF|\le4\alpha_k(-F_s)\le\alpha_kF\le\alpha_kc .
+\]
+\textup{(c)} \(|F'|\le\tfrac12F\), \(|F_s'|\le\tfrac38F\),
+\(|F_{ss}'|\le\tfrac9{16}F\).\\
+\textup{(d)} \(\int_0^\infty F\,ds=2c\,S_e\), and with
+\(Q(\ell):=c(\ell)^{-1}\int_0^\infty sF\,ds\):
+\(\int_0^\infty s(-F_s)\,ds=2cS_e\) and
+\(\int_0^\infty s^2(-F_s)\,ds=2cQ\). Moreover, with
+\(\Lambda=\ln(1/c)\le|\ell|/2\),
+\[
+S_e\le4\Lambda+4,\qquad Q\le32\Lambda^2+64\Lambda+64\le8\,(|\ell|+3)^2 .
+\]
+\end{lemma}
+\begin{proof}
+(a) From \(c'=-\tfrac12c\tanh(\ell/2)\) and \(\tanh^2=1-c^2\),
+\((c^j)''=\tfrac14c^j[j^2-j(j+1)c^2]\). The \(\alpha_k\) are the suprema
+of \(|P_k|/c^3\) on \([0,1]\), attained at \(c=0\) for \(k\le3\) and at
+\(c=1\) for \(k=4,5\). (b) \(\partial_sF=\cK F\) and \(\cK\) commutes
+with \(\cG_s\). The bounds follow from (a), from \(c^3\le c\le1\) and
+from positivity of \(\cG_s\). (c) \(|c'|\le\tfrac12c\),
+\(|P_1'|=\tfrac34c^2|c'|\le\tfrac38c^3\) and
+\(|P_2'|=|{-\tfrac34}+\tfrac{15}8c^2|\,c^2|c'|\le\tfrac9{16}c^3\). (d)
+\(u=\int_0^\infty F\,ds\) is the bounded solution of \(-\cK u=c\), that
+is \(u''-\tfrac14u=-2c\), and
+\(2cS_e=4e^{\ell/2}\ln(1+e^{-\ell})+4e^{-\ell/2}\ln(1+e^{\ell})\) is a
+bounded solution, by direct differentiation; the bounded solution is
+unique because the homogeneous solutions are \(e^{\pm\ell/2}\). The
+other two identities are integrations by parts; the boundary terms
+vanish because \(F\le e^{-s/8}\). For the bounds, split the integrals at
+\(s_0=8\Lambda\), where \(c=e^{-s_0/8}\), and use \(F\le c\) for
+\(s\le s_0\) and \(F\le e^{-s/8}\) for \(s\ge s_0\):
+\(\int_0^\infty F\le cs_0+8c\) and
+\(\int_0^\infty sF\le c\,(\tfrac12s_0^2+8s_0+64)\).
+\end{proof}
+
+\begin{proposition}[the frozen profile]\label{bd:prop:frozen}
+Let \(d>0\) be constant and \(t=d^2\).\\
+\textup{(a)} \(0\le a_d\le d/2\) and \(2(a_d(\ell)+a_d(-\ell))=d\): the
+frozen profile is a profile with constant signal size \(d\).\\
+\textup{(b)} If both insiders follow it, the value of a type-\(+1\)
+insider at belief \(\ell\) is \(sW_d(\ell)\) with
+\[
+W_d(\ell)=e^{-\ell/2}\Bigl(\tfrac12U+U'\Bigr)(\ell),\qquad
+U(\ell)=\frac d2\sum_{k\ge1}q^{k-1}F(kt,\ell)=\frac d2\int_{\R}\frac{\sech(\pi\zeta)\cos(\zeta\ell)}{e^{t\gamma(\zeta)}-q}\,d\zeta ,
+\]
+and \(U(\ell)=e^{\ell/2}W_d(\ell)+e^{-\ell/2}W_d(-\ell)\) is the function
+\(V_e\) of Section~\ref{mod:br} for this profile.\\
+\textup{(c)} The derivative of the payoff of a type-\(+1\) insider at
+belief \(\ell\) with respect to his own order, at the profile, is
+\[
+\partial_Y\Bigl[Y\,\E p(\ell^+)+q\,\E W_d(\ell^+)\Bigr]_{Y=a_d(\ell)}=2\,d^2\,p(\ell)\,\cD(\ell),
+\]
+with \(\ell^+\) as in \eqref{br:eq:oneshot}, and \(\cD\) is even. Thus
+\(\cD(\ell)\) is, up to the positive factors \(2d^2p(\pm\ell)\), the
+marginal gain of both types at public belief \(\ell\) from trading more
+in the direction of their information, that is, from a larger signal
+size.\\
+\textup{(d)} \(\cD\) is strictly increasing in \(\varepsilon\) for fixed
+\(d\) and \(\ell\).\\
+\textup{(e)} If, for some \(q\in(0,1)\), a symmetric Markov duopoly
+equilibrium has constant signal size \(d\), then \(a=a_d\), \(W=W_d\) and
+\(\cD\equiv0\).
+\end{proposition}
+\begin{proof}
+Put \(V=e^{\ell/2}W\). With \(y=d(Y-a)\), the Cameron--Martin formula
+turns the payoff on the right of \eqref{br:eq:oneshot} into
+\begin{equation}\label{bd:eq:heat}
+e^{t/8}e^{\ell/2}\times\text{payoff}=e^{-y/2}\Bigl[\bigl(a(\ell)+\tfrac yd\bigr)\cG_tc(\ell+y)+q\,\cG_tV(\ell+y)\Bigr],\qquad\cG_tc=e^{t/8}F(t,\cdot),
+\end{equation}
+as in the proof of Proposition~\ref{br:prop:heat}.
+
+(a) is Lemma~\ref{bd:lem:F}(c) and the evenness of \(F\) in \(\ell\).
+
+(b) The series for \(U\) converges, because \(F(kt,\cdot)\le e^{-kt/8}\),
+and it solves \(e^{t/8}U=\tfrac d2\cG_tc+q\,\cG_tU\), since
+\(e^{-t/8}\cG_tF(kt,\cdot)=F((k+1)t,\cdot)\). Differentiating in \(\ell\)
+and adding half of the equation, \(V:=\tfrac12U+U'\) solves
+\(e^{t/8}V=a_d\,\cG_tc+q\,\cG_tV\), which is the value equation
+(\eqref{bd:eq:heat} at \(y=0\)). The value of following the profile is
+the series
+\(\sum_{k\ge0}q^k(e^{-t/8}\cG_t)^k[e^{-t/8}a_d\,\cG_tc]\) of nonnegative
+terms, and it is the unique bounded solution because \(q\,e^{-t/8}<1\).
+Since \(U\) is even, \(V(\ell)+V(-\ell)=U(\ell)\).
+
+(c) The \(y\)-derivative of the right side of \eqref{bd:eq:heat} at
+\(y=0\) is
+\(-\tfrac12e^{t/8}V+\tfrac1d\cG_tc+a_d(\cG_tc)'+q(\cG_tV)'\). Insert
+\(V=\tfrac12U+U'\), \(a_d=\tfrac d4+\tfrac d2(\cG_tc)'/\cG_tc\), and the
+once and twice differentiated equation for \(U\): the result is
+\[
+e^{t/8}\bigl(U''-\tfrac14U\bigr)+\tfrac1d\,\cG_tc-\tfrac d2(\cG_tc)''+\tfrac d2\,\frac{((\cG_tc)')^2}{\cG_tc}.
+\]
+Since \(U''-\tfrac14U=2\cK U=d\sum_kq^{k-1}F_s(kt,\cdot)\), this is
+\(2d\,e^{t/8}c\,\cD\). Multiply by \(d\,e^{-t/8}e^{-\ell/2}\) and use
+\(c\,e^{-\ell/2}=p\). Evenness is clear from \eqref{bd:eq:Delta}.
+
+(d) The only dependence on \(\varepsilon\) is through
+\(2\sum_{k\ge2}(q^{k-1}-1)F_s(kt)\), and \(-F_s>0\).
+
+(e) In an equilibrium with constant signal size, the sum of the value
+equations of the two types is \(e^{t/8}V_e=\tfrac d2\cG_tc+q\,\cG_tV_e\)
+with \(V_e(\ell)=V(\ell)+V(-\ell)\) (Proposition~\ref{br:prop:heat}).
+The aggregate ex ante value at belief \(\ell\) is \(c\,V_e\), and by (C)
+it equals \(\sum_kq^k\,\E[\tfrac d2m_k]\le\tfrac d2c^2/\varepsilon\),
+because the mean-square error is a supermartingale that starts at
+\(c(\ell)^2\); here \(\varepsilon>0\) is used. So \(V_e\) is bounded, it
+solves the same linear equation as \(U\), and \(V_e=U\). Since
+\(V(-\ell)\ge0\),
+\(W(\ell)=e^{-\ell/2}V(\ell)\le e^{-\ell/2}V_e(\ell)\le\tfrac{d}{2\varepsilon}\,p(\ell)\)
+is bounded. Hence the payoff in \eqref{br:eq:oneshot} is a smooth
+function of \(Y\), and its derivative vanishes at the maximizer
+\(Y=a(\ell)\), for both types. The difference of the two first-order
+conditions at \(\pm\ell\), with \(a(\ell)+a(-\ell)=d/2\), gives
+\(V(\ell)-V(-\ell)=2U'(\ell)\), so \(V=\tfrac12U+U'\) and \(W=W_d\). The
+difference of the two value equations then gives
+\(a(\ell)-a(-\ell)=d\,(\cG_tc)'/\cG_tc\), that is \(a=a_d\). The sum of
+the two first-order conditions is \(\cD=0\).
+\end{proof}
+
+\begin{theorem}[the defect to order \(d^4\), with remainder]\label{bd:thm:B}
+Let \(0<t=d^2\le1\) and \(0\le\varepsilon<1\). For every \(\ell\in\R\),
+\[
+\cD(\ell)=t\,S_2(\ell)+\frac{\varepsilon}{t^2}\,S_e(\ell)+\rho(\ell),
+\]
+\[
+|\rho(\ell)|\ \le\ 0.24\,t^2+\frac{\varepsilon}{2t}\,(1+0.15\,t)+0.01\,\varepsilon\,t^2S_e(\ell)+\frac{\varepsilon^2}{4t^3}\bigl(3Q(\ell)+2S_e(\ell)\bigr),
+\]
+with \(S_2=m(1-12m)/24\), \(m=c^2/4\), and \(S_e\) as in
+\eqref{ba:eq:solv}.
+\end{theorem}
+
+By Proposition~\ref{bd:prop:frozen}(c) the marginal payoff of each type
+is \(2p\,[d^4S_2+\varepsilon d^{-2}S_e+d^2\rho]\), while the individual
+terms of the first-order condition are of order \(p\). The incentive is
+thus of relative order \(d^4\): the terms of relative order \(1\) and
+\(d^2\) vanish identically in \(\ell\), and at
+\(\varepsilon\asymp d^6\) the remainder is of relative order \(d^6\).
+With \(\varepsilon=\lambda'd^6\) the leading part is
+\(2p\,d^4\,[S_2+\lambda'S_e]\), the right side of \eqref{ba:eq:solv}.
+
+\begin{proof}[Proof of Theorem~\ref{bd:thm:B}]
+All functions are evaluated at a fixed \(\ell\); write
+\(G_k=\partial_s^kF\). Two forms of the Euler--Maclaurin formula are
+used. For \(g\in C^4[0,\infty)\) with integrable derivatives vanishing at
+infinity,
+\begin{equation}\label{bd:eq:EM}
+\sum_{k\ge1}g(kt)=\frac1t\int_0^\infty g-\frac{g(0)}2-\frac t{12}g'(0)+\frac{t^3}{720}g'''(0)+r,\qquad|r|\le\frac{t^3}{720}\int_0^\infty|g''''|,
+\end{equation}
+and for \(f\in C^1\) with \(f(0)=0\) and integrable derivative,
+\(|\sum_{k\ge1}f(kt)-\tfrac1t\int_0^\infty f|\le\tfrac12\int_0^\infty|f'|\).
+
+\textit{The case \(\varepsilon=0\).} By \eqref{bd:eq:EM} with \(g=G_1\)
+and Lemma~\ref{bd:lem:F},
+\(2\sum_kG_1(kt)=-\tfrac{2c}t-P_1-\tfrac t6P_2+r_a\) with
+\(|r_a|\le\tfrac{t^3}{360}(\alpha_4+4\alpha_5)c\). By Taylor's formula,
+\(\tfrac2tF(t)=\tfrac{2c}t+2P_1+tP_2+r_b\) with
+\(|r_b|\le\tfrac{t^2}3\alpha_3c\), and
+\(-F''(t)=-2F_s(t)-\tfrac14F(t)=-2P_1-2tP_2-\tfrac c4-\tfrac t4P_1+r_c\)
+with \(|r_c|\le t^2(\alpha_3+\tfrac18\alpha_2)c\). For
+\(\phi(s)=F'(s)^2/F(s)\),
+\[
+\partial_s^2\phi=\frac{2F_s'^2}{F}+\frac{2F'F_{ss}'}{F}-\frac{4F'F_s'F_s}{F^2}-\frac{F'^2F_{ss}}{F^2}+\frac{2F'^2F_s^2}{F^3},
+\]
+\[
+|\partial_s^2\phi|\le\bigl(\tfrac9{32}+\tfrac9{16}+\tfrac3{16}+\tfrac1{16}+\tfrac1{32}\bigr)F=\tfrac98F,
+\]
+so \(\phi(t)=c'^2/c+t\,[2c'P_1'/c-c'^2P_1/c^2]+r_d\) with
+\(|r_d|\le\tfrac9{16}t^2c\). Collecting, the terms in \(1/t\) cancel, the
+terms of order one are \(-P_1-\tfrac c4+c'^2/c=0\) because
+\(c'^2=\tfrac14c^2(1-c^2)\), and the terms of order \(t\) are, with
+\(P_1'=c'\,dP_1/dc\),
+\[
+-\tfrac76P_2-\tfrac14P_1+\tfrac14c^2(1-c^2)\Bigl[\frac2c\,\frac{dP_1}{dc}-\frac{P_1}{c^2}\Bigr]
+=\frac{c^3}{24}-\frac{c^5}{8}=4c\,S_2 .
+\]
+The remainder is at most
+\(c\,t^2(\tfrac1{12}+\tfrac14+\tfrac1{32}+\tfrac9{16})+c\,t^3(\alpha_4+4\alpha_5)/360\);
+after division by \(4c\) this is
+\(0.2318\,t^2+0.0053\,t^3\le0.24\,t^2\).
+
+\textit{The discount.} Let \(g=-G_1>0\) and
+\(E=2\sum_{k\ge1}(1-q^{k-1})g(kt)\), which is \(4c\) times the difference
+between \eqref{bd:eq:Delta} at \(q\) and at \(1\). For \(j\ge0\),
+\(j\varepsilon-\binom j2\varepsilon^2\le1-q^j\le j\varepsilon\), hence
+\(E=2\varepsilon(\Sigma_1-\Sigma_0)-E_2\) with
+\(\Sigma_1=\sum_kk\,g(kt)\), \(\Sigma_0=\sum_kg(kt)\) and
+\(0\le E_2\le\varepsilon^2\sum_kk^2g(kt)\). Formula \eqref{bd:eq:EM} for
+\(s\mapsto s\,g(s)\), with Lemma~\ref{bd:lem:F}(d), gives
+\(\Sigma_1=2cS_e/t^2-c^3/48+r_1\),
+\(|r_1|\le\tfrac{t^2}{720}(3\alpha_3+16\alpha_4)c+\tfrac{t^2}{90}\alpha_5cS_e\),
+and for \(g\) itself \(\Sigma_0=c/t-c^3/8+\tfrac t{12}P_2+r_0\),
+\(|r_0|\le\tfrac{t^3}{720}(\alpha_4+4\alpha_5)c\). The first-order form
+applied to \(s^2g(s)\), whose derivative is at most \(2sg+s^2g\) in
+absolute value, gives \(\sum_kk^2g(kt)\le t^{-3}c\,[(2+t)Q+2tS_e]\).
+Therefore
+\begin{align*}
+\Bigl|\frac{E}{4c}-\frac{\varepsilon}{t^2}S_e\Bigr|
+&\le\frac\varepsilon2\Bigl[\frac1t+\frac5{48}+\frac t{48}+0.011\,t^2+0.011\,t^3\Bigr]\\
+&\qquad+\frac{\alpha_5}{180}\,\varepsilon t^2S_e+\frac{\varepsilon^2}{4t^3}\bigl[(2+t)Q+2tS_e\bigr],
+\end{align*}
+and \(t\le1\) gives the statement.
+\end{proof}
+
+The bound is not sharp in its first term: numerically
+\(\sup_\ell|\rho|/t^2=0.022\) at \(\varepsilon=0\), attained at
+\(\ell=0\), against the proved \(0.24\) (Numerical
+result~\ref{bd:num:frozen}).
+
+\begin{corollary}[no equilibrium with constant signal size]\label{bd:cor:noflat}
+For no \(q\in(0,1)\) is there a symmetric Markov duopoly equilibrium
+whose signal size is a constant \(d\le0.2\).
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{bd:prop:frozen}(e) such an equilibrium has
+\(\cD\equiv0\). Let \(\ell_2=2\operatorname{arcosh}\sqrt3=2.2924\), where
+\(m=\tfrac1{12}\), \(S_2=0\), \(e^{\ell_2}=5+2\sqrt6\) and
+\(S_e=3.6789\); at \(\ell=0\), \(S_2=-\tfrac1{48}\) and \(S_e=4\ln2\). By
+Lemma~\ref{bd:lem:F}(d), \(Q(\ell_2)\le109\) and \(Q(0)\le64\). Let
+\(t\le0.04\) and \(\varepsilon_1=0.07\,t^4\). Theorem~\ref{bd:thm:B}
+gives
+\[
+\cD(\ell_2;\varepsilon_1)\ge(0.2575-0.2415)\,t^2>0,\qquad
+\cD(0;\varepsilon_1)\le-\tfrac t{48}+0.436\,t^2<0 .
+\]
+By Proposition~\ref{bd:prop:frozen}(d), \(\cD(\ell_2;\varepsilon)=0\)
+forces \(\varepsilon<\varepsilon_1\), and then
+\(\cD(0;\varepsilon)\le\cD(0;\varepsilon_1)<0\).
+\end{proof}
+
+Flatness with \(\omega=0\) is thus impossible for small signal sizes,
+and the correction \(\eta\) in \eqref{ba:eq:solv} is forced. Numerically
+the same sign pattern holds for every \(d\le2\) tried (Numerical
+result~\ref{bd:num:frozen}).
+
+\begin{proposition}[rent of every constant-signal profile]\label{bd:prop:rent}
+In any profile of the binary duopoly whose signal size is a constant
+\(d>0\), equilibrium or not,
+\[
+\frac{\Theta}{q}=\frac d2\int_{\R}\frac{\sech(\pi\zeta)}{e^{d^2\gamma(\zeta)}-q}\,d\zeta
+=\frac{4\ln2}{d}-\frac d4+\frac{d^3}{96}+r,
+\]
+\[
+-0.0013\,d^7-\varepsilon\Bigl(\frac{Q(0)}{2d^3}+\frac{4\ln2}{d}\Bigr)\le r\le0.0013\,d^7 .
+\]
+\end{proposition}
+\begin{proof}
+By (C), \(\Theta/q=\tfrac d2\sum_{k\ge1}q^{k-1}\E\sech^2(\ell_k/2)\), and
+the law of \(\ell_k\) depends only on \(d\): under the public measure
+\(\ell_k\) is an equal mixture of \(N(\pm kt/2,kt)\), and the
+Cameron--Martin formula gives \(\E\sech^2(\ell_k/2)=F(kt,0)\). The sum is
+\(U(0)\). At \(q=1\), \eqref{bd:eq:EM} with \(g=F(\cdot,0)\),
+\(\int_0^\infty g=8\ln2\), \(g(0)=1\), \(g'(0)=-\tfrac14\),
+\(g'''(0)=P_3(1)=-\tfrac5{32}\) and \(\int|g''''|\le4\alpha_4\) gives the
+expansion with \(|r|\le\tfrac{d^7}{1440}(\tfrac5{32}+\tfrac{13}8)\). The
+discount lowers the sum by at most
+\(\tfrac d2\varepsilon\sum_kk\,F(kt,0)\le\tfrac{d\varepsilon}{2t^2}[Q(0)+2tS_e(0)]\),
+by the first-order form of the Euler--Maclaurin formula.
+\end{proof}
+
+The information bound \(\Theta\le4q\ln2/d\) of
+Corollary~\ref{ba:thm:bound} is therefore attained up to the explicit
+deficit \(d/4-d^3/96\) whenever \(\varepsilon\ll d^4\).
+
+\begin{corollary}[frozen power law]\label{bd:cor:frozenlaw}
+Let \(I_h=\int_0^\infty h=4.2065\), \(I_e=\int_0^\infty hS_e=20.2495\),
+\(b_0=-\int_0^\infty hS_2=\tfrac{13}{1056}B(\tfrac43,\tfrac12)=0.0207141\)
+and \(\lambda=b_0/I_e=1.022943\times10^{-3}\), the constant of Formal
+result~\ref{ba:res:main}. For \(d\le0.14\) the weighted defect
+\(\Lambda_h(d,\varepsilon)=\int_0^\infty h\,\cD(\ell;\varepsilon)\,d\ell\)
+has exactly one zero \(\varepsilon^*(d)\) in \([0,1)\), and
+\[
+\Bigl|\frac{\varepsilon^*(d)}{d^6}-\lambda\Bigr|\le0.0502\,d^2 .
+\]
+For \(d\le0.1\) the rent of the frozen profile at
+\(\varepsilon=\varepsilon^*(d)\) satisfies
+\[
+\Bigl|\frac{\Theta}{K\,\varepsilon^{-1/6}}-1\Bigr|\le12\,d^2,\qquad K=4\ln2\,\lambda^{1/6}=0.88009 ,
+\]
+so that along the frozen family
+\(\Theta=K\varepsilon^{-1/6}\bigl(1+O(\varepsilon^{1/3})\bigr)\). The
+numerical constants \(0.0502\) and \(12\) rest on the values of \(I_h\),
+\(I_e\) and of \(I_Q=\int_0^\infty hQ\le382.3\), which are evaluated by
+numerical quadrature; the existence and uniqueness of the zero and the
+orders of the two error terms do not.
+\end{corollary}
+\begin{proof}
+The integral converges by Theorem~\ref{bd:thm:B} and
+Lemma~\ref{bd:lem:F}(d), and \(\Lambda_h\) is strictly increasing in
+\(\varepsilon\) by Proposition~\ref{bd:prop:frozen}(d). Write
+\(\varepsilon=\lambda't^3\). By Theorem~\ref{bd:thm:B},
+\(\Lambda_h=t\,(\lambda'I_e-b_0)+\int h\rho\) with
+\[
+\Bigl|\int_0^\infty h\rho\Bigr|\le t^2\bigl[0.24\,I_h+0.575\,\lambda'I_h+0.01\,\lambda't^3I_e+\tfrac14\lambda'^2t\,(3I_Q+2I_e)\bigr].
+\]
+At \(\lambda'=2\lambda\) and \(t\le0.02\) the bracket is at most
+\(1.016\), so \(\Lambda_h\ge t\,b_0-1.016\,t^2>0\), and
+\(\Lambda_h\le-t\,b_0+0.24\,I_ht^2<0\) at \(\varepsilon=0\). So the zero
+has \(0<\lambda'<2\lambda\), and
+\(|\lambda'-\lambda|\le1.016\,t/I_e\le0.0502\,t\). For the second claim
+let \(d\le0.1\). Then \(\varepsilon=\lambda'd^6\) with
+\(|\lambda'/\lambda-1|\le49.1\,d^2\le0.491\), so
+\(1-10.7\,d^2\le(\lambda'/\lambda)^{1/6}\le1+8.2\,d^2\). By
+Proposition~\ref{bd:prop:rent} with \(Q(0)\le64\) and
+\(\varepsilon\le2\lambda d^6\),
+\(1-0.1\,d^2\le\Theta d/(4\ln2)\le1\). Since
+\(\Theta/(K\varepsilon^{-1/6})=(\lambda'/\lambda)^{1/6}\,\Theta d/(4\ln2)\),
+the ratio lies in \([1-10.9\,d^2,\,1+8.2\,d^2]\), which is inside the
+stated bound.
+\end{proof}
+
+The constants \(0.0502\) and \(12\) inherit the crude \(0.24\) of
+Theorem~\ref{bd:thm:B}. Numerically
+\((\varepsilon^*/d^6-\lambda)/d^2\) is about \(-2.6\times10^{-4}\) and
+\(\Theta\varepsilon^{1/6}/K-1\) is about \(-0.13\,d^2\) (Numerical
+result~\ref{bd:num:frozen}). The weight \(h\) is the one for which
+\(\int_0^\infty h\,M\eta=0\) in \eqref{ba:eq:solv} for every even
+\(\eta\) with \(h\eta'\to0\). For any other positive weight \(w\) with
+\(\int_0^\infty wS_2<0\) and \(\int_0^\infty w\,(1+Q)<\infty\) the same
+argument gives a zero of the form \(\lambda_wd^6(1+O(d^2))\): the
+exponent \(1/6\) of the frozen family does not depend on the weight, and
+only the constant does. The corollary therefore identifies \(\lambda\)
+and \(K\) as constants of the frozen family for the weight \(h\). That an
+equilibrium selects this weight is the content of the formal expansion
+and of the next subsection.
+
+\subsection{From the frozen profile to an equilibrium}\label{bd:sec:lr}
+
+Let a symmetric Markov duopoly equilibrium at \(\varepsilon\) have
+\(d\in C^2\) and \(d(0)\le1\). Put \(\bar d=d(0)\), \(t=\bar d^{\,2}\),
+\(\lambda'=\varepsilon/\bar d^{\,6}\) and \(\eta=(d/\bar d-1)/t\). Let
+\(\cD\) be the normalized defect of the frozen profile with signal size
+\(\bar d\). For \(L>0\) define the \emph{linear-response error}
+\[
+\kappa_L:=\sup_{0\le\ell\le L}\Bigl|\frac{\cD(\ell)}{t}-(M\eta)(\ell)\Bigr| .
+\]
+The formal expansion of Section~\ref{mod:ba} asserts \(\kappa_L=O(t)\)
+for slowly varying equilibria: the defect of the equilibrium vanishes,
+the defect of the frozen profile does not, and to leading order the
+difference is the local operator \(M\) applied to the correction.
+
+\begin{proposition}[reduction to a linear-response bound]\label{bd:prop:reduction}
+With the notation above, \(I^L_g=\int_0^Lh\,g\) and
+\(\lambda_L=-I^L_{S_2}/I^L_{S_e}\),
+\[
+\bigl|\lambda'-\lambda_L\bigr|\ \le\ \frac{1}{I^L_{S_e}}\Bigl[\tfrac38\,h(L)\,|\eta'(L)|+\kappa_L\,I^L_1+\frac1t\int_0^Lh\,|\rho|\Bigr],
+\]
+where \(\rho\) is bounded by Theorem~\ref{bd:thm:B}. If moreover
+\(d(\ell)\ge d(0)\) for all \(\ell\), then
+\[
+\Theta_2\ \le\ \frac{4q\ln2}{d(0)}=4q\ln2\,(\lambda')^{1/6}\,\varepsilon^{-1/6} .
+\]
+Consequently, along a family of equilibria with \(d\in C^2\),
+\(d(0)\to0\), \(d\ge d(0)\), \(\varepsilon/d(0)^4\to0\), and
+\(\kappa_L\to0\), \(h(L)\eta'(L)\to0\) for some
+\(L=L(\varepsilon)\to\infty\), one has \(\varepsilon/d(0)^6\to\lambda\)
+and \(\limsup\Theta_2\,\varepsilon^{1/6}\le K=0.88009\).
+\end{proposition}
+\begin{proof}
+On \([0,L]\), Theorem~\ref{bd:thm:B} and the definition of \(\kappa_L\)
+give \(|S_2+\lambda'S_e+\rho/t-M\eta|\le\kappa_L\). Multiply by \(h\) and
+integrate. Since \((h\eta')'=-\tfrac83hM\eta\) and \(\eta'(0)=0\) (\(d\)
+is even), \(\int_0^LhM\eta=-\tfrac38h(L)\eta'(L)\). The bound on
+\(\Theta_2\) is Corollary~\ref{ba:thm:bound} with \(d_*=d(0)\). For the
+last statement, \(\lambda_L\to\lambda\), \(I^L_{S_e}\to I_e\), and
+\[
+\frac1t\int_0^Lh|\rho|\le0.24\,I_ht+0.575\,I_h\,(\lambda't)+0.01\,I_e\,(\lambda't)\,t^3+\tfrac14(3I_Q+2I_e)\,(\lambda't)^2,
+\]
+which tends to zero because \(t\to0\) and
+\(\lambda't=\varepsilon/d(0)^4\to0\). The displayed inequality then gives
+\(\lambda'\to\lambda\).
+\end{proof}
+
+The proposition is an implication. Its hypothesis, a bound
+\(\kappa_L\to0\) together with \(h(L)\eta'(L)\to0\) for an arbitrary
+equilibrium, is open. It is a regularity statement: it compares the
+exact first-order conditions, in which the heat semigroup at the local
+time \(d(\ell)^2\) acts on the equilibrium values, with their Taylor
+polynomials, and it needs bounds on several derivatives of \(d\) and of
+the value. Such bounds do not follow from the local optimality
+conditions, which is the obstruction already met for hypotheses (B) and
+(F) in Section~\ref{br:sec:open}. A matching lower bound
+\(\Theta_2\ge(K-o(1))\varepsilon^{-1/6}\) would need, in addition, an
+upper bound on \(d\) away from the prior, for which
+Lemma~\ref{bd:lem:sell} gives
+\(\Theta_2/q\ge(4\ln2/d_-)(1-\delta-1.9e^{-\theta}-\vartheta)\) under its
+hypotheses.
+
+\subsection{Numerical verification}\label{bd:sec:num}
+
+A numerical check in the companion repository runs 43 tests of the
+statements of this section, all of which pass. It covers the polynomial
+identities of Lemma~\ref{bd:lem:F} and of the proof of
+Theorem~\ref{bd:thm:B} in exact rational arithmetic, including
+\(c^3/24-c^5/8=4cS_2\) and the constants \(\alpha_k\); the elementary
+inequalities of Lemma~\ref{bd:lem:sell}, its one-step inequality for 300
+random monotone majorants with 20 states each, and the exit bound by
+simulation; and the items of the two numerical results below. The
+constants of Lemma~\ref{bd:lem:sell}, Theorem~\ref{bd:thm:A},
+Corollaries~\ref{bd:cor:A}, \ref{bd:cor:noflat}
+and~\ref{bd:cor:frozenlaw}, the identity \(\int_0^\infty F\,ds=2cS_e\) and
+the bounds of Lemma~\ref{bd:lem:F}(d) were recomputed independently.
+
+\begin{numresult}[the frozen family]\label{bd:num:frozen}
+(A) The Fourier formula for \(\cD\) agrees with an independent
+computation in the original variables: the frozen profile is followed,
+the value equation is solved as a linear system on a grid in \(\ell\),
+and the first-order condition is evaluated in Stein form;
+\(\partial_Y(\text{payoff})/(2d^2p)\) and \(\cD\) agree to
+\(3\times10^{-12}\) at \((d,q)=(0.5,0.9)\) and \((0.4,0.97)\). (B) Over
+\(58\) pairs \((d,\varepsilon)\) with \(0.02\le d\le1\) and
+\(0\le\varepsilon/d^6\le100\) and \(54\) beliefs up to \(|\ell|=35\) the
+ratio of \(|\rho|\) to the bound of Theorem~\ref{bd:thm:B} is at most
+\(0.90\); at \(\varepsilon=0\), \(\sup_\ell|\rho|/t^2=0.022\).
+\(Q(0)=35.340\), \(Q(\ell_2)=52.111\), and
+\(Q(\ell)\le4(|\ell|+3)^2\) holds on the grid. (C) The argument of
+Corollary~\ref{bd:cor:noflat} goes through numerically up to
+\(d=0.2216\); for \(d=0.2,\ 0.5,\ 1,\ 1.5,\ 2\) the value \(\cD(0)\) at
+the root of \(\cD(\ell_2)=0\) is negative. (D) The zero of the weighted
+defect and the rent of the frozen profile there:
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+\(d\) & \(\varepsilon^*(d)\) & \(\varepsilon^*/d^6\) & \(\Theta\,\varepsilon^{1/6}\) & \(\Theta d/(4\ln2)\)\\
+\midrule
+0.50 & \(1.5073\times10^{-5}\) & \(0.96469\times10^{-3}\) & 0.85176 & 0.97731\\
+0.35 & \(1.8251\times10^{-6}\) & \(0.99285\times10^{-3}\) & 0.86601 & 0.98892\\
+0.25 & \(2.4589\times10^{-7}\) & \(1.00718\times10^{-3}\) & 0.87286 & 0.99435\\
+0.15 & \(1.1586\times10^{-8}\) & \(1.01717\times10^{-3}\) & 0.87748 & 0.99797\\
+0.10 & \(1.0204\times10^{-9}\) & \(1.02036\times10^{-3}\) & 0.87893 & 0.99910\\
+\midrule
+limit & & \(1.02294\times10^{-3}\) & 0.88009 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{numresult}
+
+\begin{numresult}[hypotheses and linear response on the computed branch]\label{bd:num:branch}
+The symmetric duopoly equilibrium is computed by Newton iteration and
+continuation from \(q=0\) (grid \(|\ell|\le36\), spacing \(0.1\)) down to
+\(\varepsilon=10^{-8}\). With the windows \(L=\ln(1/\varepsilon)+6\) and
+\(L_1=\tfrac13\ln(1/\varepsilon)+3\), and with the running maximum of
+\(d\) as majorant \(D\):
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+\(\varepsilon\) & \(\Theta_2\) & \(d(0)\) & \(\varepsilon/d(0)^6\) & \(A_1\) & \(\vartheta\,\varepsilon^{-1/3}\) & \(\omega\,\varepsilon^{-1/3}\) & \(\kappa_8\)\\
+\midrule
+\(10^{-3}\) & 2.6618 & 0.9325 & \(1.521\times10^{-3}\) & 0.0005 & 0.434 & 1.79 & \(6.8\times10^{-3}\)\\
+\(10^{-4}\) & 4.0374 & 0.6507 & \(1.318\times10^{-3}\) & 0.0056 & 0.527 & 2.57 & \(4.2\times10^{-3}\)\\
+\(10^{-5}\) & 5.9878 & 0.4511 & \(1.187\times10^{-3}\) & 0.0046 & 0.591 & 3.45 & \(2.4\times10^{-3}\)\\
+\(10^{-6}\) & 8.8099 & 0.3108 & \(1.109\times10^{-3}\) & 0.0029 & 0.630 & 4.37 & \(1.2\times10^{-3}\)\\
+\(10^{-7}\) & 12.9316 & 0.2131 & \(1.066\times10^{-3}\) & 0.0016 & 0.653 & 5.22 & \(6.2\times10^{-4}\)\\
+\(10^{-8}\) & 18.9736 & 0.1457 & \(1.044\times10^{-3}\) & 0.0008 & 0.664 & 6.16 & \(3.0\times10^{-4}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(A_1=\max(0,-\min a)/d_+\) on \([-1,L_1-1]\), \(\omega\) is the
+flatness \(d_+/d_--1\) of hypothesis \textup{(F)} on \(|\ell|\le L_1\),
+and \(\kappa_8\) is the linear-response error on \(|\ell|\le8\), with
+derivatives of \(\eta\) by central differences. (A) The lower bound of
+Lemma~\ref{bd:lem:sell} holds at every grid point of \([-1,L_1-1]\), and
+Theorem~\ref{bd:thm:A} and Corollary~\ref{bd:cor:A} hold at every
+\(\varepsilon\) of the table. (B) The hypotheses of
+Corollary~\ref{bd:cor:A} hold with \(A_1\le0.006\),
+\(d_+/d_-\le1.14\) and \(\varpi\le0.67\). The flatness
+\(\omega\,\varepsilon^{-1/3}\) of hypothesis \textup{(F)} on the same
+window grows like \(0.07\,L_1^2\), so the weighted defect is what makes
+a rate without a logarithm available. (C) \(d\) is increasing in
+\(|\ell|\), and \(\kappa_8\) falls from \(6.8\times10^{-3}\) to
+\(3.0\times10^{-4}\), with ratios between successive decades tending to
+the ratio of \(d(0)^2\) (\(0.48\) against \(0.47\)); thus
+\(\kappa_8\approx0.014\,d(0)^2\), in agreement with the expansion. (D)
+Bound (ii) of Theorem~\ref{bd:thm:A} exceeds the model-free ceiling
+\(0.7071\) at every \(\varepsilon\) of the table (it is \(0.86\) at
+\(\varepsilon=10^{-8}\), against \(x=0.0019\)); the bound of
+Corollary~\ref{bd:cor:A} is \(1689\) against \(\Theta_2=18.97\) at
+\(\varepsilon=10^{-8}\). (E) The a priori bound obtained by taking the
+worse of (i) and (ii) over all admissible signal sizes has local
+exponent \(0.167\) in \(x=\Theta_2\sqrt\varepsilon\), that is
+\(\Theta_2\le C\varepsilon^{-1/3}\).
+\end{numresult}
+
+The last digits of \(\Theta_2\) and \(d(0)\) in the table can differ by
+one unit from Table~\ref{br:tab:num} and Numerical
+result~\ref{ba:num:branch}, which use other grids. As in
+Section~\ref{br:sec:num}, bound (i) is the quantitative one at the
+discounts that can be computed; the content of Corollary~\ref{bd:cor:A}
+is the exponent.
+
+\subsection{What is not proved}\label{bd:sec:open}
+
+\textit{Existence.} Existence of the symmetric Markov duopoly
+equilibrium is not proved for any \(q>0\). Theorem~\ref{bd:thm:A} and
+Corollary~\ref{bd:cor:A} are statements about every equilibrium that
+satisfies \textup{(B\(_+\))} and the weighted flatness condition, and
+neither hypothesis is derived. They are verified on one numerically
+computed branch.
+
+\textit{The exponent \(1/6\) for equilibria.} Theorem~\ref{bd:thm:B} and
+its corollaries concern the constant-signal profile, which is not an
+equilibrium for \(d\le0.2\) (Corollary~\ref{bd:cor:noflat}). They prove
+the two coefficient functions \(S_2\) and \(S_e\), the cancellation of
+the first two orders, and the scaling \(\varepsilon\asymp d^6\) of the
+frozen balance with the constants \(\lambda\) and \(K\). They do not
+prove the equilibrium exponent. Of Formal result~\ref{ba:res:main} the
+following remain formal: the operator \(M\) on the left of
+\eqref{ba:eq:solv}, which describes the response of the first-order
+conditions to a non-constant signal size; the selection of the weight
+\(h\) by the solvability argument; and with them the statements
+\(d\simeq(\varepsilon/\lambda)^{1/6}\) and
+\(\Theta_2\simeq K\varepsilon^{-1/6}\) for an equilibrium. The missing
+step is the linear-response bound of
+Proposition~\ref{bd:prop:reduction}, which is numerical, together with
+existence. A matching lower bound on \(\Theta_2\) is also open.
+
+\textit{Constants.} The first term \(0.24\,t^2\) of the remainder is
+about ten times the observed size. Computing the coefficient of \(t^2\)
+exactly, by one more step of the same algebra, would reduce the
+constants in Corollaries~\ref{bd:cor:noflat}
+and~\ref{bd:cor:frozenlaw}. The constants of
+Corollary~\ref{bd:cor:frozenlaw} use quadrature values of three explicit
+integrals and are not interval-certified.
+
+\textit{Relation to the literature.} No search of the literature for the
+formulas of the constant-signal profile was made, and no priority is
+claimed for them.
+\par\endgroup

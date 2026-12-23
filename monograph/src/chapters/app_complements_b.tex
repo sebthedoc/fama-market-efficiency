@@ -1,0 +1,1352 @@
+% ===== module cb: further supplementary results, second group =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+
+\section{Variance deflation under the causal and the smoothing filter}
+\label{cb:sec:mark}
+
+Can a trader in the economy of Chapter~\ref{sec:timing} earn more than
+the recommended profit rate while making the fundamental look better
+known than it should be? Two notions of ``known'' give opposite answers.
+A deviation that keeps the causal conditional variance at or below its
+recommended level cannot pay, in a class that contains every linear
+Gaussian strategy (Theorem~\ref{cb:thm:causal}). A deviation that lowers
+the variance of the two-sided smoother can pay, and it can do so while
+the order flow remains a Brownian motion
+(Proposition~\ref{cb:prop:self}, Corollary~\ref{cb:cor:deflation}).
+Strategies whose conditional variance has a martingale part are not
+covered, and the set of profitable filters is not characterised.
+
+The setting is that of Definition~5.1 of Chapter~\ref{sec:timing} with
+$\sigma=1$ and with the fundamental written $\theta$. Let $a>0$,
+$\Sigma>0$, $T>0$ and $v\in(0,\Sigma/(2a))$, and put
+\[
+ l(P)=\sqrt{\Sigma-2aP},\qquad l_v=l(v),\qquad b_v=\frac{l_v}{v},\qquad
+ J_0(P)=l(P)-\frac{l(P)^2}{2TP}.
+\]
+The fundamental solves $d\theta=-a\theta\,dt+\sqrt\Sigma\,dW^\theta$
+with $0<\operatorname{Var}\theta_0<\infty$, and order flow is
+$dQ=x\,dt+dW^z$, $Q_0=0$, with independent Brownian motions
+$W^\theta,W^z$. A strategy $x$ is progressively measurable for the full
+filtration with $\E\int_0^tx_s^2\,ds<\infty$ for every $t$. The posted
+price is the filter with the recommended constant gain,
+\[
+ dp_t=-ap_t\,dt+l_v\,dQ_t,\qquad e_t=\theta_t-p_t ,
+\]
+with $p_0$ a constant, and the long-run payoff of $x$ is
+\[
+ G(x)=\limsup_{H\to\infty}\frac1H\,\E\int_0^H
+ \Bigl(e_tx_t-\frac{x_t^2}{2T}\Bigr)dt .
+\]
+Thus $J_0=J+kT$ in the notation of Chapter~\ref{sec:timing}, and
+$J_0(v)$ is the payoff of the recommended strategy $x=b_ve$. Write
+$\E[\,\cdot\,]_H=H^{-1}\E\int_0^H\cdot\,dt$. Throughout the section
+\begin{equation}\label{cb:eq:standing}
+ b_v\le T,\qquad \pi_v=\frac1{l_v}\Bigl(1-\frac{b_v}{T}\Bigr)\ge0,\qquad
+ \lambda=\frac{b_v^2}{2T}-a\pi_v=\frac{\Sigma}{2Tv^2}-\frac a{l_v}>0 .
+\end{equation}
+The number $\lambda$ equals $J'(v)$ of Lemma~5.3, so the last condition
+is $v<w$ in the notation of that lemma, and \eqref{cb:eq:standing} is
+part of Assumption~5.4.
+
+\begin{theorem}[second moment of the pricing error]\label{cb:thm:second}
+For every strategy $x$ and every $H>0$,
+\[
+ \E\Bigl[ex-\frac{x^2}{2T}\Bigr]_H-J_0(v)
+ =\lambda\bigl(\E[e^2]_H-v\bigr)
+ -\frac1{2T}\,\E\bigl[(x-b_ve)^2\bigr]_H
+ +\frac{\pi_v}{2H}\bigl(\E e_0^2-\E e_H^2\bigr).
+\]
+Hence $\limsup_{H\to\infty}\E[e^2]_H\le v$ implies $G(x)\le J_0(v)$.
+\end{theorem}
+
+\begin{proof}
+The error solves
+$de=(-ae-l_vx)\,dt+\sqrt\Sigma\,dW^\theta-l_v\,dW^z$, and its second
+moment is locally bounded because $x$ is square integrable. It\^o's
+formula gives
+\[
+ \frac d{dt}\,\E\frac{\pi_ve^2}2
+ =-a\pi_v\,\E e^2-\pi_vl_v\,\E[ex]+\frac{\pi_v}2(\Sigma+l_v^2).
+\]
+Since $\pi_vl_v=1-b_v/T$,
+\[
+ ex-\frac{x^2}{2T}=-\frac1{2T}(x-b_ve)^2+\frac{b_v^2}{2T}e^2
+ +\pi_vl_v\,ex .
+\]
+Taking expectations, eliminating $\pi_vl_v\E[ex]$ with the first display
+and averaging over $[0,H]$ gives the identity with $J_0(v)$ replaced by
+$\frac{\pi_v}2(\Sigma+l_v^2)+\lambda v$. These are equal: from
+$\Sigma=l_v^2+2av$ and $b_vv=l_v$,
+\[
+ \frac{\pi_v}2(\Sigma+l_v^2)+\lambda v
+ =\pi_vl_v^2+\frac{b_v^2v}{2T}
+ =l_v-\frac{b_vl_v}{T}+\frac{b_vl_v}{2T}=J_0(v).
+\]
+The last claim follows from $\pi_v\ge0$ and $\lambda>0$.
+\end{proof}
+
+Let $\mathcal F^Q$ be the filtration of $Q$, and for a strategy $x$ put
+\[
+ \hat\theta_t=\E[\theta_t\mid\mathcal F^Q_t],\quad
+ P_t=\operatorname{Var}(\theta_t\mid\mathcal F^Q_t),\quad
+ u_t=\E[x_t\mid\mathcal F^Q_t],\quad
+ I_t=\operatorname{Cov}(\theta_t,x_t\mid\mathcal F^Q_t).
+\]
+The innovation $d\bar W=dQ-u\,dt$ is an $\mathcal F^Q$-Brownian motion.
+The filtering equations of \citet{fujisakikallianpurkunita1972} give
+$d\hat\theta=-a\hat\theta\,dt+I\,d\bar W$ and
+\[
+ dP=(\Sigma-2aP-I^2)\,dt
+ +\bigl(\operatorname{Cov}(\theta^2,x\mid\mathcal F^Q)
+ -2\hat\theta I\bigr)\,d\bar W .
+\]
+
+\begin{definition}\label{cb:def:nomart}
+A strategy $x$ has a \emph{conditional variance without martingale part}
+if $d\hat\theta=-a\hat\theta\,dt+I\,d\bar W$ and $P$ is absolutely
+continuous with $\dot P_t=\Sigma-2aP_t-I_t^2$ for almost every $t$,
+almost surely.
+\end{definition}
+
+This holds in the conditionally Gaussian models of
+\citet[Chapters~11 and~12]{liptsershiryaev2001b}, in which $x$ is
+linear in $\theta$ and in a finite-dimensional state with
+$\mathcal F^Q$-adapted coefficients and the conditional covariance
+solves a Riccati equation path by path. Every linear Gaussian strategy
+of any order and with any time-varying gain is of this kind, with or
+without public feedback.
+
+\begin{theorem}[causal conditional variance]\label{cb:thm:causal}
+Let $x$ have a conditional variance without martingale part. Let
+$q\in(0,1)$ be the root of $\frac T2(1-q)^2=\frac a{l_v}\,q$, and let
+$\bar P$ be a limit point of $\E[P]_H$ along a sequence
+$H_j\to\infty$ on which the limit superior defining $G(x)$ is attained.
+Then $\bar P\le\Sigma/(2a)$ and
+\[
+ G(x)\le M(\bar P),\qquad
+ M(P)=J_0(P)+\frac{q}{2l_v}\bigl(l(P)-l_v\bigr)^2 ,
+\]
+with $M(0)=-\infty$. The function $M$ is strictly concave with
+$M(v)=J_0(v)$ and $M'(v)=\lambda$, so that
+\[
+ G(x)-J_0(v)\le\lambda\,(\bar P-v),
+\]
+and $G(x)\le J_0(v)$ whenever $\bar P\le v$.
+\end{theorem}
+
+\begin{proof}
+Put $\tilde x=x-u$, $\tilde\theta=\theta-\hat\theta$,
+$\delta=\hat\theta-p$ and $\pi_u=q/l_v$. The variance $P_0$ is the
+constant $\operatorname{Var}\theta_0>0$, and $\E P_H\le\E\theta_H^2$ is
+bounded in $H$. Averaging $\dot P=\Sigma-2aP-I^2$ gives
+$\E[I^2]_H=\Sigma-2a\,\E[P]_H+o(1)$ as $H\to\infty$, so
+$\bar P\le\Sigma/(2a)$. By the Cauchy--Schwarz inequality
+$I^2\le P\,\E[\tilde x^2\mid\mathcal F^Q]$. Hence
+$\frac d{dt}\log P\ge-2a-\E[\tilde x^2\mid\mathcal F^Q]$, so $P_t>0$ for
+all $t$, and
+\[
+ \E[\tilde x^2]_H\ge\E\Bigl[\frac{I^2}{P}\Bigr]_H
+ =\E\Bigl[\frac\Sigma P-2a\Bigr]_H-\frac{\E\log P_H-\log P_0}{H}
+ \ge\frac{\Sigma}{\E[P]_H}-2a-o(1).
+\]
+The last step uses Jensen's inequality for $1/P$ and
+$\E\log P_H\le\log\E\theta_H^2$. Since $\tilde\theta$ and $\tilde x$
+are conditionally centred and $\delta,u$ are $\mathcal F^Q$-adapted,
+\[
+ \E\Bigl[ex-\frac{x^2}{2T}\Bigr]
+ =\E\Bigl[I-\frac{\tilde x^2}{2T}\Bigr]
+ +\E\Bigl[\delta u-\frac{u^2}{2T}\Bigr].
+\]
+Next, $d\delta=(-a\delta-l_vu)\,dt+(I-l_v)\,d\bar W$. The inequality
+\[
+ \delta u-\frac{u^2}{2T}-a\pi_u\delta^2-\pi_ul_v\,\delta u\le0
+\]
+holds for all real $\delta,u$: its maximum over $u$ is
+$\bigl(\frac T2(1-q)^2-a\pi_u\bigr)\delta^2$, which vanishes by the
+choice of $q$. It\^o's formula for $\pi_u\delta^2/2$ therefore gives
+\[
+ \E\Bigl[\delta u-\frac{u^2}{2T}\Bigr]_H
+ \le\frac{\pi_u}2\,\E\bigl[(I-l_v)^2\bigr]_H+\frac{\pi_u\delta_0^2}{2H}.
+\]
+Adding the two parts, with $1-\pi_ul_v=1-q>0$,
+$\E[I]_H\le(\E[I^2]_H)^{1/2}$ and $l_H=l(\E[P]_H)$,
+\[
+ \E\Bigl[ex-\frac{x^2}{2T}\Bigr]_H
+ \le(1-q)\,l_H+\frac{\pi_u}2\bigl(l_H^2+l_v^2\bigr)
+ -\frac{l_H^2}{2T\,\E[P]_H}+o(1)=M\bigl(\E[P]_H\bigr)+o(1).
+\]
+Passing to the limit along $H_j$ gives $G(x)\le M(\bar P)$. Finally,
+with $l'=-a/l$ and $l''=-a^2/l^3$,
+\[
+ M''(P)=-\frac{\Sigma}{TP^3}-\frac{a^2(1-q)}{l(P)^3}<0,\qquad
+ M'(v)=J_0'(v)=\frac{\Sigma}{2Tv^2}-\frac a{l_v}=\lambda ,
+\]
+and concavity gives $M(P)\le J_0(v)+\lambda(P-v)$.
+\end{proof}
+
+\begin{proposition}[self-centred controls]\label{cb:prop:self}
+Take $\Sigma=1$. Let $y$ be the output of a stable proper causal linear
+filter with transfer function $\mathsf H$ applied to $\theta$, let
+$r=\int y\,dt+W^z$, $\hat y_t=\E[y_t\mid\mathcal F^r_t]$ and
+$x=y-\hat y$. Then $Q$ is a Brownian motion and, in the stationary
+regime, the variance of $\theta_t$ given the whole path of $Q$ is
+\[
+ v_{\mathrm{sm}}=\int_{\R}
+ \frac{1}{\omega^2+a^2+|\mathsf H(i\omega)|^2}\,\frac{d\omega}{2\pi}.
+\]
+If moreover $\mathsf H(s)=b+g/(s+\rho)$ with $\rho>0$ and
+$g+b(\rho-a)\ne0$, and
+\[
+ R=\sqrt{a^2\rho^2+(b\rho+g)^2},\qquad
+ \alpha=\sqrt{a^2+\rho^2+b^2+2R},
+\]
+then
+\[
+ v_{\mathrm{sm}}=\frac{\rho^2+R}{2R\alpha},\qquad
+ K=\frac{R-a\alpha+a^2}{g+b(\rho-a)},\qquad
+ P=\frac{1-K^2}{2a},\qquad
+ G(x)=K-\frac{\alpha-a-\rho}{2T},
+\]
+where $P$ is the stationary causal conditional variance of $\theta$
+given $\mathcal F^Q$ and $K=I$ in the notation above.
+\end{proposition}
+
+\begin{proof}
+$Q=r-\int\hat y\,dt$ is the innovation process of $r$. It is a Brownian
+motion, it generates the filtration of $r$ because the system is linear
+and Gaussian, and $\E[x_t\mid\mathcal F^Q_t]=0$. Since $\theta$ and $r$
+are jointly Gaussian and stationary, smoothing from $Q$ equals
+smoothing from $r$, whose Wiener error spectrum is
+$S_\theta/(1+|\mathsf H|^2S_\theta)$ with
+$S_\theta(\omega)=(\omega^2+a^2)^{-1}$. For the one-pole filter the
+integrand is
+$(\omega^2+\rho^2)/(\omega^4+(\alpha^2-2R)\omega^2+R^2)$, whose
+denominator is $|(i\omega)^2+\alpha\,i\omega+R|^2$. The standard
+integrals $\int\omega^2|\cdot|^{-2}\frac{d\omega}{2\pi}=1/(2\alpha)$ and
+$\int|\cdot|^{-2}\frac{d\omega}{2\pi}=1/(2\alpha R)$ give
+$v_{\mathrm{sm}}$. The canonical spectral factor of
+$1+|\mathsf H|^2S_\theta$ is
+$(s^2+\alpha s+R)/((s+a)(s+\rho))$. With the state
+$(\theta,\xi)$, $\dot\xi=\theta-\rho\xi$, output row $C=(b,g)$ and
+Kalman gain $\kappa=(\kappa_1,\kappa_2)^\top$, the factor equals
+$1+C(s-F)^{-1}\kappa$, that is
+\[
+ \alpha=a+\rho+b\kappa_1+g\kappa_2,\qquad
+ R=a\rho+\kappa_1(b\rho+g)+a g\kappa_2 .
+\]
+Eliminating $\kappa_2$ gives $\kappa_1=K$ and $C\kappa=\alpha-a-\rho$.
+The first diagonal entry of the stationary Riccati equation reads
+$1-2aP-K^2=0$, and $\E(y-\hat y)^2=C\kappa$. Finally $\E[p\,x]=0$
+because $p$ is $\mathcal F^Q$-adapted, so
+$G(x)=\E[\theta(y-\hat y)]-\frac1{2T}\E(y-\hat y)^2
+=K-\frac{\alpha-a-\rho}{2T}$.
+\end{proof}
+
+\begin{corollary}[deflation pays under the smoother]
+\label{cb:cor:deflation}
+Let $\Sigma=1$, $a=0.3$, $v=0.2$ and
+$T=7.50667866457335721282$, the benchmark of Remark~5.17, and let
+$v_{\mathrm{sm}}^0=(2\sqrt{a^2+b_v^2})^{-1}$ be the smoothing variance
+under the recommended strategy, which is the case $\mathsf H\equiv b_v$.
+For $(b,g,\rho)=(1.77136,\,20.04064,\,4.16529)$ the strategy of
+Proposition~\ref{cb:prop:self} has
+\[
+ G(x)-J_0(v)=+0.00100,\qquad
+ v_{\mathrm{sm}}-v_{\mathrm{sm}}^0=-0.01245,\qquad
+ P-v=+0.03371 .
+\]
+\end{corollary}
+
+\begin{proof}
+The quantities are algebraic expressions in the stated decimal
+parameters. Their evaluation in ball arithmetic at 200 bits gives
+$0.000999960$, $-0.012448377$ and $0.033714537$ with radii below
+$10^{-50}$, and \eqref{cb:eq:standing} holds with $b_v=4.6904$ and
+$\lambda=1.3454$.
+\end{proof}
+
+\begin{remark}\label{cb:rem:mark}
+The three signs are consistent with Theorem~\ref{cb:thm:causal}, whose
+bound here is $\lambda(P-v)=0.0454$: the strategy of
+Corollary~\ref{cb:cor:deflation} raises the causal variance, lowers the
+smoothing variance and earns more than $J_0(v)$, and by
+Proposition~\ref{cb:prop:self} it leaves no trace in the law of the
+order flow. The deficit identity of
+Section~\ref{sec:timing:rigidity} is the corresponding statement for
+recommended strategies of deterministic gain schedules;
+Theorem~\ref{cb:thm:causal} extends its sign to every deviation with a
+conditional variance without martingale part, and the invisibility of
+$x=y-\hat y$ is that of Lemma~5.8 for a filter with memory. The
+first-order value of a mark at a secret date is governed by the
+two-sided smoother laws of the mark (Theorem~\ref{ha:thm:unif}); the
+corollary shows that the smoothing variance can fall while the payoff
+rises and the law of the order flow is unchanged. No characterisation
+of the filters $\mathsf H$ that earn more than $J_0(v)$ is claimed.
+\end{remark}
+
+\section{Continuous cuts: the quasi-convex case and the diffuse limit}
+\label{cb:sec:ree}
+
+Section~\ref{ha:app:ree} constructs discontinuous equilibria of a
+multi-asset noisy rational expectations economy and leaves open whether
+its two conditions for continuous cuts, $\Xi\ge0$ (necessary) and
+$K_\infty>0$ (sufficient), coincide. This section proves that they
+coincide up to the boundary case under two verifiable conditions
+(Proposition~\ref{cb:prop:qc}) and completes the low-precision analysis
+of Corollary~\ref{ha:cor:smallA} by a converse
+(Proposition~\ref{cb:prop:diffuse}). Whether $K_\infty=\min\Xi$ holds
+without the two conditions remains open. The notation is that of
+Section~\ref{ha:app:ree}: $\mathsf A$, $Q$, $w$, $\Delta b$, $d_n$,
+$H_\pm$, $\Xi$, $\mathcal K$, $K_\infty$, $\psi$ and $\Lambda$ are as
+defined there.
+
+\begin{proposition}[the quasi-convex case]\label{cb:prop:qc}
+Suppose that $\Xi$ is quasi-convex on $\R$ and that $H_+'(u)\ge0$ at
+every $u$ with $H_-'(u)<0$. Then $K_\infty=\min_{\R}\Xi$. Consequently
+a continuous-cut equilibrium exists if $\min\Xi>0$, and none exists if
+$\min\Xi<0$.
+\end{proposition}
+
+\begin{proof}
+Since $\Xi'(u)\to\pm Q/\sqrt{\mathsf A}$ as $u\to\pm\infty$, the
+continuous function $\Xi$ tends to $+\infty$ at both ends and has a
+minimiser $u^\ast$; by quasi-convexity $\Xi'\le0$ on $(-\infty,u^\ast)$
+and $\Xi'\ge0$ on $(u^\ast,\infty)$. Let $u<u^\ast$. If $H_-'(u)<0$,
+then $H_+'(u)\ge0$ and $\Xi'(u)=H_+'(u)-H_-'(u)>0$, a contradiction; so
+$H_-'(u)\ge0$ and $\max\{0,\Xi',-H_-'\}=0$ at $u$. Let $u>u^\ast$. If
+$H_-'(u)<0$, then $\Xi'(u)\ge-H_-'(u)$; so
+$\max\{0,\Xi',-H_-'\}=\Xi'$ at $u$. Hence
+$\mathcal K(u)=\Xi(u)-\int_{u^\ast}^u\Xi'=\Xi(u^\ast)$ for
+$u\ge u^\ast$, and $K_\infty=\min\Xi$. The two consequences are
+Proposition~\ref{ha:prop:contcut}(b) and~(a).
+\end{proof}
+
+\begin{proposition}[low precision]\label{cb:prop:diffuse}
+Let $c_w=\sum_{n<N}|w_n|\Delta b_n^2$. For every $\mathsf A>0$ and
+$x\in\R$,
+\begin{equation}\label{cb:eq:xilow}
+ 2\mathsf A\,\Xi\bigl(x/\sqrt{\mathsf A}\bigr)\ge2Q|x|-c_w ,
+\end{equation}
+and $2\mathsf A\,\Xi(x/\sqrt{\mathsf A})\to\Lambda(x)$ as
+$\mathsf A\to0$ with $w$ and $\Delta b$ fixed, uniformly for $x$ in
+compact sets. Hence, if $\min_{\R}\Lambda>0$, then $\min_{\R}\Xi>0$ for
+all sufficiently small $\mathsf A$; and if $\min_{\R}\Lambda<0$, no
+continuous-cut equilibrium exists for small $\mathsf A$.
+\end{proposition}
+
+\begin{proof}
+Let $\varrho$ be the hazard rate of the standard normal law and
+$\chi=-\psi'$, so that $\chi(u)=\varrho(u)+\varrho(-u)$ and
+$\psi(u-d)-\psi(u)=\int_0^d\chi(u-r)\,dr$. From $0<\varrho'<1$
+\citep{sampford1953}, $|\chi'|<1$, and $\varrho(u)>\max\{u,0\}$ gives
+$\chi(u)>|u|$. Since $\sum_nw_nd_n=Q/\sqrt{\mathsf A}$,
+\[
+ \Xi(u)=\frac{Q\chi(u)}{\sqrt{\mathsf A}}
+ +\sum_{n<N}w_n\int_0^{d_n}\bigl[\chi(u-r)-\chi(u)\bigr]dr
+ \ge\frac{Q|u|}{\sqrt{\mathsf A}}-\frac{c_w}{2\mathsf A},
+\]
+which is \eqref{cb:eq:xilow} at $u=x/\sqrt{\mathsf A}$. The expansion
+$\psi(u)=-u|u|/2+O(\log(2+|u|))$ of Corollary~\ref{ha:cor:smallA} gives
+$2\mathsf A\,[\psi((x-\Delta b_n)/\sqrt{\mathsf A})
+-\psi(x/\sqrt{\mathsf A})]=x|x|-(x-\Delta b_n)|x-\Delta b_n|
++O(\mathsf A\log(2+C/\sqrt{\mathsf A}))$ uniformly for $|x|\le C$. By
+\eqref{cb:eq:xilow}, $\Xi(x/\sqrt{\mathsf A})>0$ for
+$|x|>c_w/(2Q)$, and on the compact set $|x|\le c_w/(2Q)$ uniform
+convergence gives the first claim. The second is
+Corollary~\ref{ha:cor:smallA}.
+\end{proof}
+
+\begin{remark}\label{cb:rem:ree}
+Proposition~\ref{cb:prop:diffuse} gives $\min\Xi>0$ and not existence:
+existence follows when the two conditions of
+Proposition~\ref{cb:prop:qc} also hold. In the three-state example of
+Numerical result~\ref{ha:num:three}, evaluation on a grid of step
+$0.02$ on $[-30,30]$ at $\mathsf A=9$, $11.1$, $15$ and $25$ finds one
+sign change of $\Xi'$, from negative to positive, and no point with
+$H_-'<0$ and $H_+'<0$. These are the two conditions of
+Proposition~\ref{cb:prop:qc}, so the equality $K_\infty=\min\Xi$
+recorded there at these four values is an instance of the proposition,
+up to the numerical verification of its hypotheses.
+\end{remark}
+
+\section{Fixed points of policy iteration in the multi-round Kyle model}
+\label{cb:sec:kyle}
+
+In the discrete model of \citet{kyle1985} with $N$ auctions the linear
+equilibrium is the fixed point of a map that sends a trading policy to
+the insider's best response against the prices it induces. This section
+finds all fixed points of that map and counts the unstable directions
+at each of them. There are exactly $2^N$ fixed points, one for each
+sign pattern, and only one satisfies the second-order conditions
+(Proposition~\ref{cb:prop:fp}). The characteristic polynomial of the
+Jacobian is a product of scalar transfer factors
+(Theorem~\ref{cb:thm:det}), the parity of the number of unstable
+directions is given by a sign (Proposition~\ref{cb:prop:parity}), and
+the number itself equals the number of adjacent pairs of positive signs
+whenever no run of positive signs is longer than $25$
+(Theorem~\ref{cb:thm:count}). The last statement is computer-assisted:
+it rests on the two ball-arithmetic computations of
+Certificates~\ref{cb:cert:circle} and~\ref{cb:cert:witness}. No rule is
+proved for longer runs. Instability of the iteration at the equilibrium
+for $N\ge3$ is due to \citet{cetinlarsen2024}; the equilibrium
+recursion is that of \citet{kyle1985}, formalised in the target
+\texttt{KyleEquilibrium} of Chapter~\ref{ch:lean-boundary}. A targeted
+literature search found no earlier classification of the fixed points,
+no transfer form of the characteristic polynomial and no count of the
+unstable directions; the search was not exhaustive, and these
+statements are made without a claim of priority beyond it.
+
+Normalise the time step, the noise variance and the prior variance of
+the value to one. For a policy $\beta\in\R^N$ let
+\[
+ x_n=\beta_n^2\Sigma_{n-1},\qquad
+ \Sigma_n=\frac{\Sigma_{n-1}}{1+x_n},\qquad\Sigma_0=1,\qquad
+ \lambda_n=\beta_n\Sigma_n .
+\]
+The insider's best response is computed backwards from $\alpha_N=0$ by
+\[
+ \beta_n'=\frac{1-2\alpha_n\lambda_n}
+ {2\lambda_n(1-\alpha_n\lambda_n)},\qquad
+ \alpha_{n-1}=\frac{1}{4\lambda_n(1-\alpha_n\lambda_n)},
+\]
+and $\mathsf T\beta=\beta'$, defined where every $\lambda_n$ and every
+$1-\alpha_n\lambda_n$ is nonzero. The second-order condition of the
+insider at step $n$ is $\lambda_n(1-\alpha_n\lambda_n)>0$. Put
+\[
+ u_n=\alpha_n\lambda_n,\qquad Y(u)=\frac{1-2u}{2(1-u)},\qquad
+ y_n=Y(u_n).
+\]
+
+\begin{proposition}[all fixed points]\label{cb:prop:fp}
+At a fixed point of $\mathsf T$, $u_N=0$, $u_n<\frac12$ and
+$x_n=y_n/(1-y_n)$ for every $n$, and for $n<N$ the number $u_n$ is the
+unique root $t<\frac12$ with the sign
+$s_n=\operatorname{sign}(\beta_n\beta_{n+1})$ of
+\begin{equation}\label{cb:eq:root}
+ 8\,(1-2u_{n+1})\,t^2(1-t)=1-2t .
+\end{equation}
+Conversely every sign vector in $\{+,-\}^N$ is the sign vector of
+exactly one fixed point. Thus $\mathsf T$ has exactly $2^N$ fixed
+points, and the only one that satisfies all second-order conditions is
+the one with every $\beta_n>0$, which is the equilibrium of
+\citet{kyle1985}.
+\end{proposition}
+
+\begin{proof}
+At a fixed point $\beta_n\lambda_n=Y(u_n)=y_n$, while by definition
+$\beta_n\lambda_n=x_n/(1+x_n)\in(0,1)$. Hence $x_n=y_n/(1-y_n)$, and
+$0<Y(u_n)<1$ forces $u_n<\frac12$. Then
+$\lambda_n^2=y_n(1-y_n)\Sigma_{n-1}$ and
+$\Sigma_n=(1-y_n)\Sigma_{n-1}$, so
+$\lambda_n^2/\lambda_{n+1}^2=y_n/(y_{n+1}(1-y_{n+1}))$. The recursion
+for $\alpha$ gives $u_n=\lambda_n/(4\lambda_{n+1}(1-u_{n+1}))$, whose
+sign is $s_n$ because $1-u_{n+1}>\frac12$. Squaring and using
+$y_{n+1}(1-y_{n+1})=(1-2u_{n+1})/(4(1-u_{n+1})^2)$ gives
+$4(1-2u_{n+1})u_n^2=Y(u_n)$, which is \eqref{cb:eq:root}. On $(0,\frac12)$
+the quotient $t^2/Y(t)$ increases from $0$ to $\infty$. On
+$(-\infty,0)$ its logarithmic derivative is
+$2/t+1/((1-t)(1-2t))<0$, so it decreases from $\infty$ to $0$. Since
+$1-2u_{n+1}>0$, the root of each sign is unique. Conversely, given a
+sign vector of $\beta$, define $u_n$ backwards from $u_N=0$ by
+\eqref{cb:eq:root} with signs $s_n$, then $y_n$, $x_n$, $\Sigma_n$ and
+$\beta_n=\pm\sqrt{x_n/\Sigma_{n-1}}$ with the prescribed signs. The
+computation above, read backwards, shows by induction from $n=N$ that
+$\alpha_n\lambda_n=u_n$, hence $\beta_n'=y_n/\lambda_n=\beta_n$.
+Finally $1-u_n>\frac12$, so the second-order condition at step $n$ is
+$\lambda_n>0$, that is $\beta_n>0$.
+\end{proof}
+
+Fix a fixed point and write $w=(s_1,\dots,s_{N-1})$ for its word of
+signs. For a complex number $\mu$ let
+\[
+ \ell_n=\mu y_n+1-2y_n,\qquad c_n=(1-2y_n)(1-y_n),
+\]
+and define polynomials in $\mu$ by $(S_N,X_N)=(1,\frac12)$ and, for
+$n<N$,
+\begin{equation}\label{cb:eq:transfer}
+ S_n=\ell_nS_{n+1}-2y_nc_nX_{n+1},\qquad
+ X_n=y_n\ell_nS_{n+1}+c_n\ell_nX_{n+1}.
+\end{equation}
+With $\tau_n=X_n/S_n$, a rational function of $\mu$, and
+$H_n=\ell_n-2y_nc_n\tau_{n+1}$, the recursion reads
+\begin{equation}\label{cb:eq:tau}
+ S_n=H_nS_{n+1},\qquad
+ \tau_n=\frac{\ell_n\,(y_n+c_n\tau_{n+1})}{H_n},\qquad\tau_N=\tfrac12 .
+\end{equation}
+The polynomial $S_1$ has degree $N-1$ and leading coefficient
+$\prod_{n<N}y_n>0$.
+
+\begin{theorem}[transfer form of the Jacobian]\label{cb:thm:det}
+Let $\mathsf J$ be the Jacobian of $\mathsf T$ at a fixed point. Then
+\[
+ \det(\mu I-\mathsf J)=\mu\,\frac{S_1(\mu)}{\prod_{n<N}y_n}
+ =\mu\prod_{n<N}\frac{H_n(\mu)}{y_n}.
+\]
+\end{theorem}
+
+\begin{proof}
+Use the relative variations $p_n=\delta\beta_n/\beta_n$, which change
+$\mathsf J$ by a similarity, together with
+$q_n=\delta\log\Sigma_n$, $L_n=\delta\log|\lambda_n|$ and, for $n<N$,
+$a_n=\delta\log|\alpha_n|$. At the fixed point $x_n/(1+x_n)=y_n$,
+$u_n/(1-u_n)=1-2y_n$ and $u_n/((1-u_n)(1-2u_n))=c_n/y_n$, so the
+linearisation is $q_0=0$,
+\[
+ q_n=(1-y_n)q_{n-1}-2y_np_n,\qquad
+ L_n=(1-2y_n)p_n+(1-y_n)q_{n-1},
+\]
+\[
+ a_{n-1}=(1-2y_n)a_n-2y_nL_n\quad(n<N),\qquad a_{N-1}=-L_N,
+\]
+and the eigenvalue equations are $\mu p_N+L_N=0$ and
+\[
+ \mu p_n+L_n+\frac{c_n}{y_n}\,(a_n+L_n)=0\qquad(n<N).
+\]
+At $n=N$ no variation of $\alpha_N=0$ enters, because $\alpha_N$ is
+fixed. The equations for $q$ and $a$ have unit pivots, so
+$\det(\mu I-\mathsf J)$ is the product of the pivots obtained for
+$p_N,p_{N-1},\dots,p_1$ by elimination in this order. Since
+$L_N=\frac12q_{N-1}$, the pivot of $p_N$ is $\mu$, and
+$a_{N-1}=-\frac12q_{N-1}=-(1-\tau_N)q_{N-1}$. Suppose
+$a_n=-(1-\tau_{n+1})q_n$. Substituting $q_n$ and $L_n$, the equation
+for $p_n$ becomes
+\[
+ \frac{1}{y_n}\Bigl[H_n\,p_n
+ +(1-y_n)(y_n+c_n\tau_{n+1})\,q_{n-1}\Bigr]=0 ,
+\]
+where $y_n(1-2y_n)+c_n=1-2y_n$ was used; so the pivot is $H_n/y_n$.
+Solving for $p_n$ and inserting into the equation for $a_{n-1}$ gives
+\[
+ a_{n-1}=-\Bigl[(1-y_n)\bigl(1-(1-2y_n)\tau_{n+1}\bigr)
+ -\frac{2y_nc_n\tau_{n+1}(y_n+c_n\tau_{n+1})}{H_n}\Bigr]q_{n-1}
+ =-(1-\tau_n)\,q_{n-1},
+\]
+because $(1-y_n)(1-(1-2y_n)\tau_{n+1})=1-(y_n+c_n\tau_{n+1})$ and
+$H_n+2y_nc_n\tau_{n+1}=\ell_n$, so that the bracket is
+$1-\ell_n(y_n+c_n\tau_{n+1})/H_n$. Hence
+$\det(\mu I-\mathsf J)=\mu\prod_{n<N}H_n/y_n=\mu S_1/\prod_{n<N}y_n$
+for every $\mu$ at which no $H_n$ vanishes, and for all $\mu$ by
+continuity.
+\end{proof}
+
+Let $U$ be the number of eigenvalues of $\mathsf J$ outside the closed
+unit disc, counted with multiplicity, and let $J_{++}$ be the number of
+indices $n\le N-2$ with $s_n=s_{n+1}=+$.
+
+\begin{proposition}[parity]\label{cb:prop:parity}
+$S_1>0$ on $[1,\infty)$. If $S_1(-1)\ne0$, then
+$(-1)^U=(-1)^{N-1}\operatorname{sign}S_1(-1)$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu\ge1$ and $\tau\in[0,1]$, and write $y,c,\ell$ for
+$y_n,c_n,\ell_n$ with $n<N$, so that $y\in(0,1)$, $y\ne\frac12$ and
+$\ell\ge1-y>0$. The number $H=\ell-2yc\tau$ is positive: if
+$y<\frac12$, then $c>0$ and $H\ge(1-y)-2yc=(1-y)(1-2y+4y^2)$; if
+$y>\frac12$, then $c<0$ and $H\ge\ell$. Moreover
+$\tau'=\ell(y+c\tau)/H$ lies in $[0,1]$: $y+c\tau\ge\min\{y,y+c\}>0$
+because $y+c=1-2y+2y^2$, and $H-\ell(y+c\tau)$ is affine in $\tau$
+with the values $\ell(1-y)$ at $\tau=0$ and $2y^2(1-y)\mu$ at
+$\tau=1$. By induction from $\tau_N=\frac12$, every $\tau_n$ lies in
+$[0,1]$ and every $H_n$ is positive, so $S_1=\prod_{n<N}H_n>0$. The
+polynomial $S_1$ is real with positive leading coefficient and degree
+$N-1$, its nonreal roots come in conjugate pairs of equal modulus, and
+it has no root in $[1,\infty)$. So $U$ has the parity of the number of
+roots in $(-\infty,-1)$, which is determined by the sign of $S_1$ at
+$-1$ relative to its sign $(-1)^{N-1}$ at $-\infty$.
+\end{proof}
+
+The two certificates below were produced with a ball-arithmetic library
+(complex and real balls given by a midpoint and a radius, with outward
+rounding of every operation). In both, the roots $u_n$ of
+\eqref{cb:eq:root} are enclosed between consecutive points of a dyadic
+grid by exact integer evaluation of the sign of the cubic.
+
+\begin{certificate}[half-plane conditions on the unit circle]
+\label{cb:cert:circle}
+Let $\mathcal W_{25}$ be the set of sign words of any finite length in
+which every run of consecutive $+$ has length at most $25$. For every
+$N\ge2$, every fixed point with word $w\in\mathcal W_{25}$, every $\mu$
+with $|\mu|=1$ and every $n<N$:
+\[
+ \operatorname{Re}H_n(\mu)>0\ \text{ if }s_n=s_{n+1}=+,\qquad
+ \operatorname{Re}\bigl(H_n(\mu)\,\bar\mu\bigr)>0\ \text{ otherwise},
+\]
+where the first alternative requires $n\le N-2$, and $\tau_{n+1}(\mu)$
+is finite.
+
+\emph{Computation.} Every word of $\mathcal W_{25}$, read from $n=N-1$
+downwards, is a concatenation of blocks $(+^r,-)$ with $0\le r\le25$,
+followed by an incomplete block. A state is the pair
+$(u_{n+1},\tau_{n+1})$ at the start of a block; it is $(0,\frac12)$ at
+$n=N-1$, and otherwise $u_{n+1}$ is a negative root. The inequality
+$1/d-1/D=1+d-d^2\le\frac54$ for a positive root, with $d=1-2u_n$ and
+$D=1-2u_{n+1}$, shows that every negative root reached lies in
+$(-3,0)$; the program also checks this. The interval $(-3,0)$ is
+divided into cells of length $2^{-7}$, and the upper half of the unit
+circle into closed arcs, each enclosed in a square complex ball. For
+each arc, a disc for $\tau$ is attached to each cell and enlarged until
+the family of discs is mapped into itself by all blocks; at every step
+of every block, started from every cell and from $(0,\frac12)$, the
+program verifies the half-plane condition of that step, the lower bound
+$|H_n|>0$ over the disc, and the enclosure of the image of the disc
+under \eqref{cb:eq:tau}. An arc on which a test is not decided is
+bisected, with cells of length $2^{-9}$ and $2^{-11}$ on short arcs.
+The computation, at $100$ bits with roots on the grid $2^{-64}$,
+terminates with $89$ arcs and $69{,}605$ disc updates, every test
+passed. The lower half of the circle follows by complex conjugation.
+\end{certificate}
+
+\begin{certificate}[a word with a run of length 26]
+\label{cb:cert:witness}
+Let $N=81$ and $w=(+^{26},-,+^{26},-,+^{26})$, so that $J_{++}=75$. The
+coefficients of the polynomial $S_1$, of degree $80$, are enclosed at
+$384$ bits from \eqref{cb:eq:transfer}, with roots on the grid
+$2^{-344}$. The Schur--Cohn recursion, in which every comparison of the
+moduli of the two extreme coefficients is decided strictly by the
+enclosures, shows that $S_1$ has exactly $6$ roots in the open unit
+disc and none on the unit circle. Hence $U=74$. The same computation
+gives $U=J_{++}$ for each of the $26$ words $+^a$ and each of the $676$
+words $(+^a,-,+^b)$ with $1\le a,b\le26$.
+\end{certificate}
+
+\begin{theorem}[count of unstable directions; computer-assisted]
+\label{cb:thm:count}
+At every fixed point whose word of signs has no run of $+$ longer than
+$25$, for every $N$,
+\[
+ U=J_{++},
+\]
+and $\mathsf J$ has no eigenvalue on the unit circle. The bound $25$
+cannot be replaced by $26$: for $N=81$ and
+$w=(+^{26},-,+^{26},-,+^{26})$ one has $J_{++}=75$ and $U=74$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{cb:eq:tau}, $S_1=\prod_{n<N}H_n$ as rational functions of
+$\mu$. By Certificate~\ref{cb:cert:circle} every $H_n$ is finite and
+nonzero on the unit circle, with winding number $0$ around the origin
+when $s_n=s_{n+1}=+$ (its values lie in a half-plane) and winding
+number $1$ otherwise (it is $\mu$ times a function with values in a
+half-plane). The winding number of the polynomial $S_1$ is the sum,
+$N-1-J_{++}$, and equals the number of its roots in the open disc; it
+has no root on the circle. So $S_1$ has $J_{++}$ roots outside the
+closed disc, and by Theorem~\ref{cb:thm:det} these are the eigenvalues
+of $\mathsf J$ outside it, the remaining factor $\mu$ contributing the
+eigenvalue $0$. The second statement is
+Certificate~\ref{cb:cert:witness}.
+\end{proof}
+
+\begin{remark}\label{cb:rem:kyle}
+Proposition~\ref{cb:prop:fp}, Theorem~\ref{cb:thm:det} and
+Proposition~\ref{cb:prop:parity} are proved by hand; the identity of
+Theorem~\ref{cb:thm:det} was in addition compared with a
+finite-difference Jacobian of $\mathsf T$ at $200$ digits. Both
+certificates were computed twice with identical output; neither the
+programs nor the library have been verified in a proof assistant. For the equilibrium, $w=+^{N-1}$ and
+$J_{++}=N-2$: Theorem~\ref{cb:thm:count} gives $U=N-2$ for $N\le26$ and
+Certificate~\ref{cb:cert:witness} for $N=27$, in agreement with the
+instability for $N\ge3$ proved by \citet{cetinlarsen2024}. For words
+with longer runs only the parity of Proposition~\ref{cb:prop:parity} is
+available, and the fixed points that attract the iteration are not
+classified.
+\end{remark}
+
+\section{Capital in error that learns}\label{cb:sec:learn}
+
+How long does a mispricing last when the capital that causes it learns
+from the record? The answer is given here conditionally on a sandwich
+between the mispricing and the posterior mean of the capital in error
+(Assumption~\ref{cb:ass:sw}), which is a premise and is not derived
+from an equilibrium model in this book. Under it, mean squared
+mispricing is bounded below through the time the posterior needs to
+reach the hurdle (Theorem~\ref{cb:thm:floor}) and above through the
+relative entropy of the truth from the prior predictive law
+(Theorem~\ref{cb:thm:ceiling}). The setting is that of the lots of
+Section~\ref{sec:q}, with a floor that decays as the pool learns
+instead of the constant floor $F_n$ used there.
+
+Lots of information arrive as a stationary marked point process of
+intensity $\lambda$, with lifetimes $L$. On each lot a pool of capital
+holds a prior $\Pi$ on an offset $b\in\R$ whose true value is $0$, and
+observes a record $B$ which under the truth is a standard Brownian
+motion in the age $a$ of the lot, independent of $L$; under offset $b$
+the pool believes that $B$ has drift $b$. Its posterior mean at age $a$
+is
+\[
+ \beta_a=\frac{\int b\,e^{bB_a-b^2a/2}\,\Pi(db)}
+ {\int e^{bB_a-b^2a/2}\,\Pi(db)} .
+\]
+
+\begin{assumption}[sandwich]\label{cb:ass:sw}
+There is $\kappa>0$ such that the mispricing $m_a$ of a live lot of age
+$a$ satisfies $\min\{\beta_a^2,\kappa\}\le m_a^2\le\beta_a^2$.
+\end{assumption}
+
+The lower bound says that correcting capital leaves an error of size
+$\kappa$ in place, as in Assumption~\ref{cb:ass:h} below, unless the
+pool's own error is smaller; the upper bound says that the price errs
+by no more than the pool. That the record is $B$, so that the pool does
+not learn from the price, is part of the premise. With errors of
+different lots orthogonal, Campbell's formula gives the stationary mean
+squared mispricing
+\[
+ \mathsf M=\lambda\,\E\int_0^Lm_a^2\,da .
+\]
+
+\begin{theorem}[time to learn and the floor]\label{cb:thm:floor}
+Let Assumption~\ref{cb:ass:sw} hold, let
+$\tau=\inf\{a:\beta_a^2\le\kappa\}$ and suppose $\beta_0>\sqrt\kappa$.
+Then $\mathsf M\ge\lambda\kappa\,\E\min\{L,\tau\}$. Moreover:
+\begin{enumerate}
+\item[(a)] if $\Pi=(1-F_0)\delta_{\sqrt s}+F_0\delta_0$ with
+ $\kappa<s$, then $\E\tau=2h/s$ with
+ $h=\operatorname{logit}(1-F_0)-\operatorname{logit}\sqrt{\kappa/s}>0$;
+\item[(b)] if $\Pi=N(\mu_0,v_0)$, then
+ $\E\tau=(\mu_0-\sqrt\kappa)/(v_0\sqrt\kappa)$;
+\item[(c)] if in addition $L$ is exponential with rate $\nu>0$, then in
+ both cases
+ \[
+ \E\min\{L,\tau\}=\varphi\,\min\{\E\tau,1/\nu\},\qquad
+ 1-e^{-1/c}\le\varphi\le1,
+ \]
+ where $c=\frac12+\sqrt{\frac14+2\nu/s}$ in case \textup{(a)} and
+ $c=\frac12\bigl(1+\sqrt{1+2\nu/\kappa}\bigr)$ in case \textup{(b)}.
+ The lower bound is attained when $\E\tau=1/\nu$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Before $\tau$ one has $\beta_a^2>\kappa$, hence $m_a^2\ge\kappa$. In
+(a), $\beta_a=\sqrt s\,\varpi_a$, where the log odds of the posterior
+weight $\varpi_a$ of $\sqrt s$ are
+$\operatorname{logit}(1-F_0)+\sqrt s\,B_a-sa/2$; so $\tau$ is the
+hitting time of $-h$ by $\sqrt s\,B_a-sa/2$, with mean $h/(s/2)$. In
+(b), $\beta_a=(\mu_0+v_0B_a)/(1+v_0a)$, so $\tau$ is the hitting time
+of $-d$ by $B_a-\sqrt\kappa\,a$, where
+$d=(\mu_0-\sqrt\kappa)/v_0$, with mean $d/\sqrt\kappa$. For (c),
+independence gives $\E\min\{L,\tau\}=(1-\E e^{-\nu\tau})/\nu$, and the
+Laplace transform of the hitting time of a level by a Brownian motion
+with drift gives $\E e^{-\nu\tau}=e^{-(c-1)h}$ in (a) and
+$\E e^{-\nu\tau}=e^{-d(\sqrt{\kappa+2\nu}-\sqrt\kappa)}$ in (b). In
+both cases the exponent is proportional to $\E\tau$, say
+$\vartheta\,\E\tau$. The quotient
+$(1-e^{-\vartheta\E\tau})/(\nu\min\{\E\tau,1/\nu\})$ decreases in
+$\E\tau$ up to $1/\nu$ and increases afterwards, and it is at most $1$
+because $\E\min\{L,\tau\}\le\min\{\E L,\E\tau\}$. At $\E\tau=1/\nu$ the
+exponent is $(c-1)s/(2\nu)$ in (a) and
+$(\kappa/\nu)(\sqrt{1+2\nu/\kappa}-1)$ in (b); both equal $1/c$,
+because $c(c-1)=2\nu/s$ in (a) and $c(c-1)=\nu/(2\kappa)$ in (b).
+\end{proof}
+
+\begin{theorem}[ceilings]\label{cb:thm:ceiling}
+Let $\Pi$ have bounded support or be Gaussian, and let
+Assumption~\ref{cb:ass:sw} hold. Let $\mathrm{KL}_t$ be the relative
+entropy of the true law of the record on $[0,t]$ from its prior
+predictive law. Then $\E\int_0^t\beta_a^2\,da=2\,\mathrm{KL}_t$, and
+$\mathsf M\le2\lambda\,\E\,\mathrm{KL}_L$. For $\Pi=N(\mu_0,v_0)$,
+\[
+ \mathrm{KL}_t=\tfrac12\log(1+v_0t)
+ -\frac{(v_0-\mu_0^2)\,t}{2(1+v_0t)} .
+\]
+If $\Pi$ has bounded support and $\Pi(\{0\})=F_0>0$, then:
+\begin{enumerate}
+\item[(a)] $\mathsf M\le2\lambda\log(1/F_0)$ for every law of the
+ lifetime;
+\item[(b)] for every $\epsilon>0$ the set of ages
+ $\{a<L:m_a^2>2\epsilon\}$ has expected length at most
+ $\log(1/F_0)/\epsilon$;
+\item[(c)] if arrivals are Poisson with independent marks, the
+ stationary probability that every live lot has $m^2\le2\epsilon$ is
+ at least $F_0^{\lambda/\epsilon}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The density of the predictive law with respect to Wiener measure on
+$[0,t]$ is
+\[
+ Z_t=\int e^{bB_t-b^2t/2}\,\Pi(db)
+ =\exp\Bigl(\int_0^t\beta\,dB-\frac12\int_0^t\beta^2\,da\Bigr).
+\]
+Under
+either hypothesis $\E\int_0^t\beta^2<\infty$, the stochastic integral
+has mean zero, and $\mathrm{KL}_t=-\E\log Z_t=\frac12\E\int_0^t\beta^2$.
+The bound on $\mathsf M$ follows from $m^2\le\beta^2$ and the
+independence of $L$ and $B$. In the Gaussian case
+$\E\beta_a^2=(\mu_0^2+v_0^2a)/(1+v_0a)^2$, which integrates to the
+stated formula. An atom at zero gives $Z_t\ge F_0$, hence
+$\mathrm{KL}_t\le\log(1/F_0)$ and (a). The set in (b) is contained in
+$\{a<L:\beta_a^2>2\epsilon\}$, whose length is at most
+$\int_0^L\beta^2/(2\epsilon)$. For (c), the number of live lots with
+$m^2>2\epsilon$ at a given date is Poisson with mean $\lambda$ times
+the expected length in (b).
+\end{proof}
+
+\begin{lemma}[a Laplace transform]\label{cb:lem:sech}
+Let $s>0$, $\nu>0$ and $dz=2s\tanh(z/2)\,dt+2\sqrt s\,dW$. The function
+\[
+ f(z)=\operatorname{sech}(z/2)\,e^{-\kappa_\nu z},\qquad
+ \kappa_\nu=\sqrt{\tfrac14+\tfrac{\nu}{2s}},
+\]
+solves $2sf''+2s\tanh(z/2)f'=\nu f$ with $f(0)=1$ and $0<f\le1$ on
+$[0,\infty)$, and the hitting time $\tau_0$ of zero satisfies
+$\E e^{-\nu\tau_0}=f(|z_0|)$.
+\end{lemma}
+
+\begin{proof}
+With $\mathsf g=\operatorname{sech}(z/2)$ one has
+$\mathsf g'=-\frac12\tanh(z/2)\,\mathsf g$ and
+$\mathsf g''=(\frac12\tanh^2(z/2)-\frac14)\,\mathsf g$, whence
+$f'=-(\frac12\tanh(z/2)+\kappa_\nu)f$ and
+$f''=(\frac12\tanh^2(z/2)+\kappa_\nu\tanh(z/2)+\kappa_\nu^2-\frac14)f$.
+So $2sf''+2s\tanh(z/2)f'=2s(\kappa_\nu^2-\frac14)f=\nu f$. For
+$z_0>0$ the process $e^{-\nu t}f(z_t)$ is a bounded martingale up to
+$\tau_0$, and it tends to zero on $\{\tau_0=\infty\}$; optional
+stopping gives the claim, and the case $z_0<0$ follows from the
+symmetry $z\mapsto-z$.
+\end{proof}
+
+The process $z$ of the lemma is the log odds of a two-point prior on
+$\{\sqrt s,-\sqrt s\}$ under its own predictive law, and $\tau_0$ is
+the first time at which the two hypotheses are equally likely. The
+lemma is recorded for that use. It is not a statement about an
+equilibrium of information acquisition, and none is claimed here.
+
+\section{Floors from a fixed fee and from occupancy}\label{cb:sec:fee}
+
+The floor $F_n=\min\{s_n,2k_n/\bar T_n\}$ of Section~\ref{sec:q} comes
+from Theorem~M of Chapter~\ref{sec:law} for price-taking capital that
+pays a flow cost. This section asks what replaces it when the cost is a
+fixed fee and the informed unit moves the price. In a static model with
+linear impact the answer is an explicit hurdle
+(Theorem~\ref{cb:thm:ff}), which does not vanish as the unit's wealth
+grows. The occupancy statements of Section~\ref{sec:q} are then shown
+to need only a per-lot hurdle and a stationary arrival process, not
+Poisson arrivals (Theorem~\ref{cb:thm:occ}). A model of the fee market
+and a dynamic version are not given.
+
+\emph{One lot with static impact.} A pool in error holds money wealth
+$D>0$; a total informed position $Q$ leaves the error
+$m=e-\ell Q$, with $\ell=1/D$ and $s=e^2$. An informed unit with risk
+aversion $A>0$ and fee $k>0$ has certainty equivalent
+$Qm-AQ^2/2-k$ if it trades and $0$ otherwise. Define
+\[
+ \kappa_S(k,A,\ell)=k\,\frac{(\ell+A)^2}{\ell+A/2},\qquad
+ k\max\{\ell+A,\,2A\}\le\kappa_S(k,A,\ell)\le2k(\ell+A).
+\]
+
+\begin{theorem}[fixed fee]\label{cb:thm:ff}
+\begin{enumerate}
+\item[(a)] A single unit that accounts for its impact trades if and
+ only if $s\ge2k(2\ell+A)$, weakly at equality. If it trades, it
+ removes at most half of the error, and in all cases
+ $m^2\ge\min\{s,\kappa_S(k,A,\ell)\}$. For $A=\gamma/W$ the hurdle
+ $\kappa_S$ decreases in the wealth $W$ to $k\ell=k/D$, and
+ $\kappa_S\to2Ak$ as $\ell\to0$.
+\item[(b)] Let the residual error be any function $m(Q)$ of the
+ position, and let $Q\ne0$ be a position at which the unit does not
+ lose, $Qm(Q)-AQ^2/2\ge k$. Then $m(Q)^2\ge2Ak$. If moreover $Q>0$
+ maximises the certainty equivalent and $m$ has a left derivative
+ $-\ell_-\le0$ at $Q$, then $m(Q)^2\ge\kappa_S(k,A,\ell_-)$. The case
+ $Q<0$ is symmetric.
+\item[(c)] With finitely many units $(k_i,A_i)$ and
+ $m=e-\ell\sum_iQ_i$, a pure equilibrium exists, and in every pure
+ equilibrium either no unit trades and $m^2=s$, or
+ $m^2\ge\max_i\kappa_S(k_i,A_i,\ell)$ over the units that trade.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The certainty equivalent $Qe-(\ell+A/2)Q^2-k$ is maximal at
+$Q^\ast=e/(2\ell+A)$ with value $s/(2(2\ell+A))-k$, and then
+$m=e(\ell+A)/(2\ell+A)$. Without trade $m^2=s$; with trade
+$m^2\ge2k(\ell+A)^2/(2\ell+A)=\kappa_S$. The quotient
+$(\ell+A)^2/(\ell+A/2)$ has derivative
+$(\ell+A)(3\ell+A)/(2(\ell+A/2)^2)>0$ in $A$, which gives the
+monotonicity in $W$; the limits and the two-sided bound on $\kappa_S$
+are elementary.
+
+(b) $Qm\ge k+AQ^2/2\ge\sqrt{2Ak}\,|Q|$. If $Q>0$ is optimal, the left
+derivative of $q\mapsto qm(q)-Aq^2/2$ at $Q$ is nonnegative, that is
+$m(Q)=rQ$ with $r\ge\ell_-+A$. Optimality against not trading gives
+$(r-A/2)Q^2\ge k$, so $m^2\ge kr^2/(r-A/2)$, which increases in
+$r\ge A$.
+
+(c) Every unit that trades satisfies the first-order condition
+$m=(\ell+A_i)Q_i$ and earns $(\ell+A_i/2)Q_i^2-k_i\ge0$, so
+$m^2\ge\kappa_S(k_i,A_i,\ell)$. For existence, the function
+\[
+ \Phi(Q)=\sum_i\Bigl[eQ_i-\bigl(\ell+\tfrac{A_i}2\bigr)Q_i^2
+ -k_i\mathbf 1_{\{Q_i\ne0\}}\Bigr]-\ell\sum_{i<j}Q_iQ_j
+\]
+changes under a unilateral move by exactly the change of the mover's
+certainty equivalent. It is upper semicontinuous and tends to $-\infty$
+at infinity, because its quadratic part is
+$-\frac\ell2(\sum_iQ_i)^2-\frac12\sum_i(\ell+A_i)Q_i^2$. A maximiser
+exists and is an equilibrium.
+\end{proof}
+
+\emph{Occupancy.} Lots arrive as a stationary marked point process of
+intensity $\lambda$ with lifetimes $L_n$ and sizes $s_n>0$; $\E^0$
+denotes the law of a typical lot, $\E^0L<\infty$, and $N_t$ is the
+number of live lots. Errors of different lots are orthogonal and
+$g_t=\frac12\sum_{\mathrm{live}}m_n^2$.
+
+\begin{assumption}[per-lot hurdle]\label{cb:ass:h}
+A live lot has $m_n^2\ge\min\{s_n,\kappa_n\}$, where the mark
+$\kappa_n$ is positive.
+\end{assumption}
+
+For price-taking capital whose maximised money gain rate from being
+right about the lot is $m^2/(2A_u)$ and whose cost is a flow $C_u$, the assumption holds with $\kappa_n=2\inf_uA_uC_u$, and
+$\min\{s_n,\kappa_n\}$ is then the floor $F_n$ of
+Section~\ref{sec:q}. With an intertemporal hedging demand the
+gain rate has another form and this value is not implied. For a unit
+with a fixed fee, Theorem~\ref{cb:thm:ff} gives the hurdle in the
+static model.
+
+\begin{theorem}[occupancy]\label{cb:thm:occ}
+Under Assumption~\ref{cb:ass:h}:
+\begin{enumerate}
+\item[(a)] the price is exact only when no lot is live; for Poisson
+ arrivals with independent lifetimes the stationary probability of
+ this event is $e^{-\lambda\E^0L}$;
+\item[(b)] $\E\sum_{\mathrm{live}}m_n^2
+ \ge\lambda\,\E^0\bigl[L\min\{s,\kappa\}\bigr]$;
+\item[(c)] if $0\le\epsilon<\frac12\operatorname{ess\,inf}
+ \min\{s,\kappa\}$, then $g_t\le\epsilon$ if and only if $N_t=0$;
+\item[(d)] $1-\lambda\E^0L\le\Pr(N_0=0)$, and if $\E N_0^2<\infty$,
+ then $\Pr(N_0=0)\le1-(\lambda\E^0L)^2/\E N_0^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) and (c) follow from the assumption, $s_n>0$ and orthogonality; the
+Poisson value is the probability that an infinite-server queue is
+empty. (b) is Campbell's formula. In (d), $\E N_0=\lambda\E^0L$; the
+lower bound is Markov's inequality and the upper bound is
+$\Pr(N_0>0)\ge(\E N_0)^2/\E N_0^2$, by the Cauchy--Schwarz inequality.
+\end{proof}
+
+Parts (a) and (b) are in Section~\ref{sec:q} for Poisson arrivals with
+the floor $F_n$. What is added is that (b), (c) and (d) hold for every
+stationary arrival process, that (c) identifies the dates of a small
+aggregate error with the empty dates, and that (d) bounds the
+frequency of such dates without a model of the arrivals.
+
+\section{Error time of a learning market}\label{cb:sec:errtime}
+
+For how long is a market that learns from its own record in error by
+more than a fixed amount? The record is a diffusion with a feedback
+from the posterior mean, and the error time is the time during which
+the posterior mean lies outside $[-1,1]$. If the prior puts mass
+$e^{-L}$ on a window of acceptable values $\pm t$, $t<1$, and all other
+mass on one side, the expected error time is at most
+$2L/k+O(1)$ with an explicit constant $k$, and $2/k$ is sharp
+(Theorem~\ref{cb:thm:decoy}, Proposition~\ref{cb:prop:sharp}). When the
+feedback is strong enough that $(2\gamma-1)t>1$ and the window is one
+point, the expected error time is infinite
+(Theorem~\ref{cb:thm:inf}), and the error time spent before the window
+is found is not of order $L$ uniformly
+(Theorem~\ref{cb:thm:pre}). An upper bound of the form $2L/k+o(L)$ for
+symmetric windows with mass on both sides, and any bound on a finite
+horizon when $(2\gamma-1)t>1$, are not proved.
+
+Let $\gamma\ge1$, $h=2\gamma-1$, $B>0$, and let $\Pi$ be a probability
+law on $[-B,B]$. Define the posterior weights, mean and variance
+\[
+ \omega_\tau(db)\propto e^{bX_\tau-b^2\tau/2}\,\Pi(db),\qquad
+ m_\tau=\int b\,\omega_\tau(db),\qquad
+ V_\tau=\int b^2\omega_\tau(db)-m_\tau^2 ,
+\]
+and let the record solve
+\[
+ dX_\tau=d\tilde B_\tau-(\gamma-1)\,m_\tau\,d\tau,\qquad X_0=0,
+\]
+with $\tilde B$ a standard Brownian motion. The drift is bounded and
+Lipschitz in $X$, so the solution exists and is unique. For
+$\gamma=1$ the record is pure noise and $m$ is the posterior mean
+$\beta$ of Section~\ref{cb:sec:learn}; for $\gamma>1$ the record is
+pushed against the current posterior mean. The feedback term is taken
+as given: its derivation from a market with relative risk aversion
+$\gamma$, in the setting of the satellite results of
+Section~\ref{sec:satellites}, is not part of this section. The
+\emph{error time} is
+\[
+ \mathcal T=\int_0^\infty\mathbf 1_{\{|m_\tau|>1\}}\,d\tau .
+\]
+For $t\in(0,1)$ put $k=(1-t)(h+t)$. The points $\pm t$ are the
+\emph{window}, with prior weights $a_\pm=\Pi(\{\pm t\})$. Bayes'
+formula and It\^o's formula give, for every atom $b$ of $\Pi$,
+\begin{equation}\label{cb:eq:weights}
+ d\omega_\tau(\{b\})=\omega_\tau(\{b\})\,(b-m_\tau)\,
+ \bigl(d\tilde B_\tau-\gamma m_\tau\,d\tau\bigr),\qquad
+ dm_\tau=V_\tau\bigl(d\tilde B_\tau-\gamma m_\tau\,d\tau\bigr).
+\end{equation}
+
+\begin{theorem}[one-sided decoys]\label{cb:thm:decoy}
+Let $1\le\gamma\le2$, let $\Pi$ be carried by $\{-t\}\cup[t,B]$ with
+$B>1$, and let $a_+\ge a_-$ and $a_+>0$. With $L=-\log(a_++a_-)$,
+\[
+ \frac k2\,\E\,\mathcal T\le-\log a_++\log\frac{B+t}{2t}
+ \le L+\log2+\log\frac{B+t}{2t}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $S=m+t$ and $\Theta=S/\omega(\{t\})$, the $\omega$-integral of
+$b+t\ge0$ divided by the weight of $t$. Then $S>0$, $\Theta\ge2t$ and
+$\Theta_0\le(B+t)/a_+$. For a positive mixture
+$Z=\int c(b)\,e^{bX-b^2\tau/2}\,\Pi(db)$ with tilted mean $\hat b$ one
+has $d\log Z=\hat b\,dX-\frac12\hat b^2\,d\tau$. Applying this to the
+numerator of $\Theta$, whose tilted mean is $m+V/S$, and to its
+denominator, whose tilted mean is $t$, the process $\Psi=\log\Theta$
+has a bounded diffusion coefficient and drift $-\frac12\mathsf D$ with
+\[
+ \mathsf D=\Bigl(m-t+\frac VS\Bigr)\Bigl(hm+t+\frac VS\Bigr)
+ =\varphi(m)+2\gamma m\,\frac VS+\frac{V^2}{S^2},\qquad
+ \varphi(m)=(m-t)(hm+t).
+\]
+We show $\mathsf D\ge k\,\mathbf 1_{\{|m|>1\}}$. Since $m>-t>-1$, the
+indicator is that of $\{m>1\}$. Every point of the support has
+$|b|\ge t$, so $V\ge t^2-m^2=(t-m)S$. For $m\ge t$, $\mathsf D$
+increases in $V\ge0$, so $\mathsf D\ge\varphi(m)\ge0$, and $\varphi$
+increases on $[t,\infty)$ with $\varphi(1)=k$. For $-t<m<t$,
+$\mathsf D$ is a quadratic in $r=V/S$ with roots $t-m$ and $-hm-t$,
+and $r\ge t-m$; the first root is the larger one, because
+$t-m\ge-hm-t$ is $2t\ge-2(\gamma-1)m$, which holds for $m\ge0$ and,
+since $\gamma\le2$ and $|m|<t$, for $m<0$. Hence $\mathsf D\ge0$. So
+$\Psi-\log(2t)\ge0$ is a supermartingale with drift at most
+$-\frac k2\mathbf 1_{\{|m|>1\}}$, and
+$\frac k2\,\E\int_0^{\tau}\mathbf 1_{\{|m|>1\}}\le\Psi_0-\log(2t)$ for
+every $\tau$. The second inequality is $a_+\ge\frac12(a_++a_-)$.
+\end{proof}
+
+\begin{proposition}[the constant $2/k$ is sharp]\label{cb:prop:sharp}
+Let $\gamma\ge1$, $1<b\le B$ and
+$\Pi_L=e^{-L}\delta_t+(1-e^{-L})\delta_b$. Then
+\[
+ \liminf_{L\to\infty}\frac{\E\,\mathcal T}{L}
+ \ge\frac{2}{(b-t)(hb+t)},
+\]
+and the right side tends to $2/k$ as $b\downarrow1$. For
+$1\le\gamma\le2$ Theorem~\ref{cb:thm:decoy} gives
+$\limsup_{L\to\infty}\E\,\mathcal T/L\le2/k$ for these priors.
+\end{proposition}
+
+\begin{proof}
+By \eqref{cb:eq:weights} the log odds $\mathsf y$ of $b$ against $t$
+start at $L+\log(1-e^{-L})$ and satisfy
+$d\mathsf y=(b-t)\,d\tilde B
+-(b-t)\bigl[(\gamma-1)m+\frac{b+t}2\bigr]d\tau$. Since $m\le b$,
+$\mathsf y_\tau\ge\mathsf y_0+(b-t)\tilde B_\tau-\mu\tau$ with
+$\mu=(b-t)(hb+t)/2$. The event $\{m>1\}$ is
+$\{\mathsf y>\operatorname{logit}((1-t)/(b-t))\}$, a fixed level. For
+every $\eta\in(0,1)$ the lower bound stays above this level on
+$[0,(1-\eta)L/\mu]$ with probability tending to one as $L\to\infty$.
+\end{proof}
+
+\begin{lemma}[stationary outer pair]\label{cb:lem:outer}
+Let $\gamma>1$, $b>1$ and $t\in[0,1)$, and let $\pi_b$ be the
+stationary law of $m$ for a prior carried by $\{-b,b\}$ with both
+weights positive. Then $\E_{\pi_b}m^2=b^2/h$ and
+\[
+ k\,\pi_b(|m|>1)\le\frac{k\,b^2}{h}\le b^2-t^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Here $m=b\tanh(bX+c_0)$ with $c_0$ half the prior log odds, so $X$ has
+stationary density proportional to
+$\cosh^{-2(\gamma-1)}(bX+c_0)$. Since
+$\int\operatorname{sech}^{p+2}=\frac p{p+1}\int\operatorname{sech}^p$
+with $p=2(\gamma-1)$, the stationary mean of $\tanh^2(bX+c_0)$ is
+$1/(p+1)=1/h$, and the first inequality is Markov's. The derivative in
+$t$ of $(b^2-t^2)/k(t)$ has the sign of
+$(b^2-t^2)(\gamma-1+t)-t(1-t)(h+t)$, which is at least
+$(1-t^2)(\gamma-1+t)-t(1-t)(h+t)=(\gamma-1)(1-t)^2$. So the quotient is
+at least its value $b^2/h$ at $t=0$.
+\end{proof}
+
+\begin{theorem}[infinite error time when $ht>1$]\label{cb:thm:inf}
+Let $ht>1$, $t<1$, $L>0$, $1<b<\min\{B,ht\}$ and
+$\Pi=(1-e^{-L})\delta_b+e^{-L}\delta_{-t}$. Then
+$\mathcal T=\infty$ almost surely. Hence for $ht>1$ there is no finite
+bound on $\E\,\mathcal T$ that is uniform over priors with window mass
+at least $e^{-L}$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathsf u=\omega(\{b\})$, so that $m=-t+(b+t)\mathsf u$. By
+\eqref{cb:eq:weights},
+$d\mathsf u=(b+t)\,\mathsf u(1-\mathsf u)\,
+(d\tilde B-\gamma m\,d\tau)$. The scale density of this diffusion on
+$(0,1)$ is $\mathsf u^{-p-1}(1-\mathsf u)^{-q-1}$ and its speed density
+is proportional to $\mathsf u^{p-1}(1-\mathsf u)^{q-1}$, where
+\[
+ p=\frac{ht-b}{b+t}>0,\qquad q=\frac{hb-t}{b+t}>0 .
+\]
+So $\mathsf u$ is positive recurrent with invariant law
+$\mathrm{Beta}(p,q)$, which gives positive mass to
+$\{m>1\}=\{\mathsf u>(1+t)/(b+t)\}$. By the ergodic theorem a positive
+fraction of all time is error time.
+\end{proof}
+
+The mechanism is that near $m=-t$ the record drifts upwards at rate
+$(\gamma-1)t$, and the atom $b$ is closer to that drift than the
+window is exactly when $b<ht$.
+
+\begin{theorem}[error time before the window is found]
+\label{cb:thm:pre}
+Let $ht>1$, $t<1$, $b\in(1,\min\{ht,B\})$, $\varepsilon>0$ with
+$d=t+\varepsilon<b$, and
+\[
+ \Pi_L=\tfrac12(1-e^{-L})(\delta_{-d}+\delta_b)+e^{-L}\delta_{-t}.
+\]
+For $M>0$ let
+$\tau_M=\inf\{\tau:\omega_\tau(\{-t\})\ge e^{-M}\omega_\tau(\{-d\})\}$
+and
+$\mathcal T_M=\int_0^{\tau_M}\mathbf 1_{\{|m_\tau|>1\}}\,d\tau
+\le\mathcal T$. Let $\alpha=(hd-b)/(b+d)$, $\beta=(hb-d)/(b+d)$ and
+$\mathsf P(\varepsilon)=\Pr\bigl(\mathsf u>\frac{1+d}{b+d}\bigr)$ for
+$\mathsf u\sim\mathrm{Beta}(\alpha,\beta)$. Then for every $M>0$
+\[
+ \liminf_{L\to\infty}\frac{k\,\E\,\mathcal T_M}{2L}
+ \ge\frac{k\,\mathsf P(\varepsilon)}{(b+t)\,\varepsilon},
+\]
+and the right side tends to infinity as $\varepsilon\downarrow0$.
+\end{theorem}
+
+\begin{proof}
+Since $\tau_M$ and $\mathcal T_M$ decrease in $M$, it suffices to
+prove, for all large $M$, a lower bound that converges to the stated
+one as $M\to\infty$. Let
+$\mathsf y=\log(\omega(\{b\})/\omega(\{-d\}))$ and
+$\mathsf z=\log(\omega(\{-t\})/\omega(\{-d\}))$, so that
+$\mathsf y_0=0$, $\mathsf z_0=-L+\log2-\log(1-e^{-L})$ and
+\begin{align*}
+ d\mathsf z&=\varepsilon\,d\tilde B
+ +\varepsilon\bigl(-(\gamma-1)m+\tfrac{d+t}2\bigr)d\tau,\\
+ d\mathsf y&=(b+d)\,d\tilde B
+ +(b+d)\bigl(-(\gamma-1)m+\tfrac{d-b}2\bigr)d\tau .
+\end{align*}
+Let $m_2(\mathsf y)=-d+(b+d)e^{\mathsf y}/(1+e^{\mathsf y})$ be the
+posterior mean of the pair $\{-d,b\}$. Then
+$m-m_2(\mathsf y)=\omega(\{-t\})(-t-m_2(\mathsf y))$, and
+$|{-t}-m_2|\le b+t$ because $t>0$; so up to $\tau_M$ one has
+$\omega(\{-t\})\le e^{-M}$ and
+$|m-m_2(\mathsf y)|\le\delta_M=(b+d)e^{-M}$. Let $\mathsf y^\pm$ solve
+the autonomous equations obtained by replacing $m$ with
+$m_2(\mathsf y^\pm)\mp\delta_M$, driven by the same $\tilde B$ from
+$\mathsf y^\pm_0=0$. The differences $\mathsf y-\mathsf y^\pm$ are
+absolutely continuous and $m_2$ is increasing, so comparison gives
+$\mathsf y^-\le\mathsf y\le\mathsf y^+$ up to $\tau_M$. In the variable
+$\mathsf u=e^{\mathsf y}/(1+e^{\mathsf y})$ the unperturbed pair is the
+diffusion of Theorem~\ref{cb:thm:inf} with $d$ in place of $t$, with
+invariant law $\mathrm{Beta}(\alpha,\beta)$, $\alpha>0$ because
+$hd>ht>b$, and stationary mean $\E m_2=(d-b)/(h-1)$. The perturbed
+diffusions have invariant laws
+$\mathrm{Beta}(\alpha\pm c_M,\beta\mp c_M)$ with
+$c_M=2(\gamma-1)\delta_M/(b+d)$; for large $M$ they are positive
+recurrent, and their laws do not depend on $L$. Up to $\tau_M$,
+\[
+ \mathsf z_\tau\le\mathsf z_0+\varepsilon\tilde B_\tau
+ +\varepsilon\int_0^\tau\Bigl(-(\gamma-1)m_2(\mathsf y^-)
+ +(\gamma-1)\delta_M+\tfrac{d+t}2\Bigr)d\tau' ,
+\]
+and by the ergodic theorem the right side grows at the almost sure rate
+$\varepsilon\mu_M$, where $\mu_M\to(b-d)/2+(d+t)/2=(b+t)/2$ as
+$M\to\infty$. Hence, for every $\eta\in(0,1)$,
+$\tau_M>T_L=(1-\eta)L/(\varepsilon\mu_M)$ with probability tending to
+one as $L\to\infty$. On $[0,\tau_M]$,
+$\{m_2(\mathsf y^-)>1+\delta_M\}\subset\{m>1\}$. The ergodic theorem
+for $\mathsf y^-$ and Fatou's lemma give
+\[
+ \liminf_{L\to\infty}\frac{\E\,\mathcal T_M}{L}
+ \ge\frac{1-\eta}{\varepsilon\mu_M}\,
+ \Pr\nolimits_{\mathrm{Beta}(\alpha-c_M,\beta+c_M)}
+ \bigl(m_2>1+\delta_M\bigr).
+\]
+Let $\eta\to0$ and $M\to\infty$. As $\varepsilon\downarrow0$,
+$\mathsf P(\varepsilon)$ tends to the positive number
+$\Pr_{\mathrm{Beta}(p,q)}(\mathsf u>\frac{1+t}{b+t})$ of
+Theorem~\ref{cb:thm:inf}.
+\end{proof}
+
+\begin{remark}\label{cb:rem:errtime}
+At $(\gamma,t,b)=(1.5,0.7,1.2)$, where $ht=1.4$ and $k=0.81$, the right
+side of Theorem~\ref{cb:thm:pre} is $0.164$, $0.772$, $6.96$, $68.9$
+and $688$ for $\varepsilon=10^{-1},10^{-2},\dots,10^{-5}$ (floating
+point evaluation of the Beta tail). Under the prior of
+Theorem~\ref{cb:thm:pre} the pair $\{-t,b\}$ is the recurrent pair of
+Theorem~\ref{cb:thm:inf}, so $\E\,\mathcal T$ itself is expected to be
+infinite; this is not proved here, and the theorem is therefore stated
+for the time $\mathcal T_M$ accumulated before the window has gained
+relative weight $e^{-M}$. Lemma~\ref{cb:lem:outer} is a stationary
+inequality only and is not used in the theorems. Two statements are
+not asserted: a finite-horizon upper bound when $ht>1$, and the upper
+bound $2L/k+o(L)$ for symmetric windows with decoys on both sides. The
+results therefore give the negative half of a dichotomy between
+symmetric and asymmetric windows and not the dichotomy.
+\end{remark}
+
+\section{A first-order sanction ceiling against odd nonlinear
+deviations}\label{cb:sec:ceil}
+
+Section~\ref{ha:app:dev} leaves open how large a bounded sanction must
+be to deter all nonlinear deviations, and records first-order values
+for particular directions. This section solves a first-order version of
+that problem exactly, in a reduced form with two Gaussian coordinates:
+the set of caps at which one bounded sanction deters every bounded odd
+direction at first order is described by a one-dimensional inequality
+(Theorem~\ref{cb:thm:ceil}). At the benchmark parameters the smallest
+such cap is about $226.13$, thirty times the value $z_B^\ast$ calibrated
+on linear deviations (Numerical result~\ref{cb:num:zstar}). The theorem
+concerns first-order scores only. It gives no threshold for a deviation
+of positive amplitude, and the reduction of the model of
+Chapter~\ref{sec:timing} to the two-coordinate score is not derived in
+this book.
+
+Let $X,Y$ be independent standard Gaussian variables, $q_1,q_2>0$, and
+for a bounded odd function $g$ let
+\[
+ \Lambda_g(x,y)=q_1\,x\,g(y)
+ +q_2\bigl(y\,g(y)-\E[Yg(Y)]\bigr).
+\]
+The function $\Lambda_g$ plays the role of the first-order likelihood
+score of a deviation in the direction $g$, and $\E[Yg(Y)]$ that of its
+first-order gain. For a cap $Z>0$ and a budget $\mathsf B>0$ let
+$\mathcal C(Z,\mathsf B)$ be the set of measurable
+$F:\R^2\to[0,Z]$ with $\E F(X,Y)\le\mathsf B$ and
+\[
+ \E\bigl[F\,\Lambda_g\bigr]\ge\E[Yg(Y)]\qquad
+ \text{for every bounded odd $g$ with }\E[Yg(Y)]>0 .
+\]
+Let $\mathsf H(a)=Z\,\varphi(\Phi^{-1}(1-a/Z))$ for $0<a<Z$ and
+$\mathsf H(0)=\mathsf H(Z)=0$, where $\varphi$ and $\Phi$ are the
+standard normal density and distribution function. By the
+Neyman--Pearson lemma, $\mathsf H(a)$ is the largest value of
+$|\E[Xf(X)]|$ over measurable $f:\R\to[0,Z]$ with $\E f(X)=a$; it is
+concave, and increasing on $[0,Z/2]$. For $y\ge0$ and
+$0\le\mathsf b\le\mathsf B$ let
+\[
+ p_Z^{\mathsf b}(y)=\inf\bigl\{a\in[0,Z]:\ q_1\mathsf H(a)
+ \ge y\,|1-q_2(a-\mathsf b)|\bigr\},\qquad p_Z=p_Z^{\mathsf B}.
+\]
+
+\begin{theorem}[exact one-dimensional criterion]\label{cb:thm:ceil}
+Let $\mathsf B>0$ and $Z>2(\mathsf B+1/q_2)$. Then
+$\mathcal C(Z,\mathsf B)\ne\emptyset$ if and only if
+\[
+ \E\,p_Z(|Y|)\le\mathsf B .
+\]
+In that case there is $F\in\mathcal C(Z,\mathsf B)$ with
+$\E[F\Lambda_g]=\E[Yg(Y)]$ for all bounded odd $g$. The set
+$\mathcal C(Z,\mathsf B)$ increases with $Z$, so the admissible caps
+form a half-line.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} Let $F\in\mathcal C(Z,\mathsf B)$. Replacing
+$F(x,y)$ by $\frac12(F(x,y)+F(-x,-y))$ preserves all constraints,
+because $\Lambda_g(-x,-y)=\Lambda_g(x,y)$. Then
+$a(y)=\E F(X,y)$ is even, $b_1(y)=\E[XF(X,y)]$ is odd, and with
+$\mathsf b=\E F\le\mathsf B$,
+\[
+ \E[F\Lambda_g]-\E[Yg(Y)]=\E\bigl[g(Y)\,r(Y)\bigr],\qquad
+ r(y)=q_1b_1(y)+q_2\,y\,(a(y)-\mathsf b)-y .
+\]
+The linear functional $g\mapsto\E[g(Y)r(Y)]$ on bounded odd functions
+is nonnegative on the half-space $\{\E[Yg(Y)]>0\}$, hence vanishes on
+the hyperplane $\{\E[Yg(Y)]=0\}$ and is a nonnegative multiple of
+$g\mapsto\E[Yg(Y)]$. As $r$ is odd, $r(y)=\chi y$ almost everywhere
+with $\chi\ge0$. Since $|b_1(y)|\le\mathsf H(a(y))$, for almost every
+$y>0$
+\[
+ q_1\mathsf H(a(y))\ge y\,\bigl|1+\chi-q_2(a(y)-\mathsf b)\bigr| .
+\]
+This implies $a(y)\ge p_Z^{\mathsf b}(y)$: if
+$a(y)\le\mathsf b+1/q_2$, the right side does not increase when $\chi$
+is replaced by $0$, and
+$p_Z^{\mathsf b}(y)\le\mathsf b+1/q_2$ always, because the defining
+inequality holds at $a=\mathsf b+1/q_2<Z$. Taking expectations,
+$\E\,p_Z^{\mathsf b}(|Y|)\le\mathsf b$. Now let
+$\mathsf b<\mathsf b'\le\mathsf B$. On $[0,\mathsf b'+1/q_2]$ the
+function $\mathsf H$ increases, since $\mathsf B+1/q_2<Z/2$, so
+$a\mapsto q_1\mathsf H(a)-y(1-q_2(a-\mathsf b))$ increases there and
+$p_Z^{\mathsf b}(y)$ is its first zero. Raising $\mathsf b$ lowers this
+function, and raising $\mathsf b$ and $a$ by the same amount does not
+lower it. Hence
+\[
+ p_Z^{\mathsf b}\le p_Z^{\mathsf b'}
+ \le p_Z^{\mathsf b}+(\mathsf b'-\mathsf b),
+\]
+so $\mathsf b\mapsto\E\,p_Z^{\mathsf b}(|Y|)-\mathsf b$ is
+nonincreasing on $[0,\mathsf B]$, and
+$\E\,p_Z(|Y|)\le\mathsf B$.
+
+\emph{Sufficiency.} For each $y\ge0$ the set of $a\in[0,Z]$ with
+$q_1\mathsf H(a)\ge y\,|1-q_2(a-\mathsf B)|$ is an interval, by
+concavity of the difference, and contains $p_Z(y)$ and
+$\mathsf B+1/q_2$. The convex combinations
+$(1-\vartheta)p_Z(y)+\vartheta(\mathsf B+1/q_2)$ have mean at most
+$\mathsf B$ at $\vartheta=0$ and above $\mathsf B$ at $\vartheta=1$, so
+some $\vartheta$ gives a measurable $a(|y|)$ in the interval with
+$\E\,a(|Y|)=\mathsf B$. For $y\in\R$ put
+$\beta_1(y)=y\,(1-q_2(a(|y|)-\mathsf B))/q_1$, so that
+$|\beta_1(y)|\le\mathsf H(a(|y|))$, and let $F(\cdot,y)$ be the mixture
+of $Z\mathbf 1_{\{x>c\}}$ and $Z\mathbf 1_{\{x<-c\}}$, with
+$Z(1-\Phi(c))=a(|y|)$, whose weights give
+$\E[XF(X,y)]=\beta_1(y)$. Then $\E F=\mathsf B$ and $r\equiv0$, so
+$\E[F\Lambda_g]=\E[Yg(Y)]$ for every bounded odd $g$. Monotonicity in
+$Z$ is immediate from the definition.
+\end{proof}
+
+\begin{numresult}[the benchmark]\label{cb:num:zstar}
+Let $\mathsf B=0.069676862997311709$, the budget of
+Section~\ref{ha:app:dev}, and
+\[
+ q_1=3.11348261007944622,\qquad q_2=0.519934732255679085 .
+\]
+Then $2(\mathsf B+1/q_2)=3.98599$, and evaluation of
+$\E\,p_Z(|Y|)-\mathsf B$ by quadrature at $30$ digits gives a sign
+change at
+\[
+ Z^\ast=226.12839 ,
+\]
+with $\E\,p_Z(|Y|)=0.0743037$, $0.0703162$ and $0.0659384$ at
+$Z=100$, $200$ and $500$. By Theorem~\ref{cb:thm:ceil}, $Z^\ast$ is the
+infimum of the caps $Z$ with
+$\mathcal C(Z,\mathsf B)\ne\emptyset$. For a single direction the
+Neyman--Pearson lemma gives the smallest cap directly: for $g(y)=y$ it
+is $7.643619099703$, with multiplier $11.01649093227$, and for
+$g=\operatorname{sign}$ it is $206.82776$. These are floating-point
+values and not interval enclosures; two independent implementations
+agree on $Z^\ast$ to $10^{-9}$, and two further ones of lower accuracy
+give $226.128389$ and $226.12840$.
+\end{numresult}
+
+\begin{remark}\label{cb:rem:ceil}
+The value and the multiplier for $g(y)=y$ coincide, to the thirteen
+digits computed, with $z_B^\ast$ and $\kappa^\ast$ of
+Section~\ref{ha:app:dev}. This identifies $(q_1,q_2,\mathsf B)$ as the
+parameters of the stationary benchmark; the two coefficients are taken
+from the computation behind that section and have not been derived
+again here. The single direction $g=\operatorname{sign}$ already
+requires a cap of $206.8$, because $\Lambda_{\operatorname{sign}}$ has
+Gaussian tails. Three cautions apply. The directions are bounded and
+odd, and enter through $\Lambda_g$ alone. The directions of
+Remark~\ref{ha:rem:tangent} have vanishing linear component and are
+unbounded, so they are not among the directions constrained here; the
+enclosures recorded there concern a different first-order ratio, and
+they neither bound $Z^\ast$ nor are bounded by it. And the
+finite-amplitude Certificate~\ref{ha:cert:nonlin} is unaffected:
+whether a
+bounded sanction of any size deters all admissible deviations of
+positive amplitude remains open.
+\end{remark}
+
+\par\endgroup

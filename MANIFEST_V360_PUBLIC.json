@@ -1,17 +1,17 @@
 {
-  "edition": "v35.3",
-  "date": "2026-12-23",
-  "pages": 584,
+  "edition": "v36.0",
+  "date": "2026-12-24",
+  "pages": 630,
   "pdf": [
     {
-      "path": "monograph/the-price-of-being-right-v35.3.pdf",
-      "bytes": 3851606,
-      "sha256": "91d62a5440f880c068662c15caec4be844ee79cbbfe7fde9f0bcf416851475f5"
+      "path": "monograph/the-price-of-being-right-v36.0.pdf",
+      "bytes": 4107841,
+      "sha256": "951cfb62b27e75559fea3f4657d4e1d37e4c6b3de074870d494b59cf3921e869"
     },
     {
-      "path": "docs/the-price-of-being-right-v35.3.pdf",
-      "bytes": 3851606,
-      "sha256": "91d62a5440f880c068662c15caec4be844ee79cbbfe7fde9f0bcf416851475f5"
+      "path": "docs/the-price-of-being-right-v36.0.pdf",
+      "bytes": 4107841,
+      "sha256": "951cfb62b27e75559fea3f4657d4e1d37e4c6b3de074870d494b59cf3921e869"
     }
   ],
   "bundles": [
@@ -23,9 +23,15 @@
     },
     {
       "path": "verification/generators",
-      "files": 43,
-      "bytes": 923819,
-      "sha256_of_sorted_sha256sum_listing": "46391a651f82a8eb310e1986b9cec21ed5c1f1b6a99cdc6d1aff8849a35371bd"
+      "files": 57,
+      "bytes": 1122024,
+      "sha256_of_sorted_sha256sum_listing": "923f555d53553f10b7441f69849ccfe985daacd10b5a4e4953476962cbc1d6df"
+    },
+    {
+      "path": "monograph/src",
+      "files": 47,
+      "bytes": 2339223,
+      "sha256_of_sorted_sha256sum_listing": "46f1e18a18f932d1100a98c5398ef8663e6ab5b10b14b480540a2aa0ae5eb05a"
     }
   ],
   "files": [
@@ -48,6 +54,21 @@
       "path": "verification/w99_ncsr_205_merged.json",
       "bytes": 1368160,
       "sha256": "f68ef00d20ad50ffd89d20ec3ae7de513d1efd432af6ad73bbfccadfbb4ea596"
+    },
+    {
+      "path": "claims_v360.json",
+      "bytes": 820519,
+      "sha256": "55262c4724969b1d6a96d76f7d9f20d3bd8e3a7a7129a802ef4a258e17ff1011"
+    },
+    {
+      "path": "LEAN_PROSE_BRIDGE.md",
+      "bytes": 14086,
+      "sha256": "b76b0057bae5d9ee4c2b710abbf750d3e45aebe6ff77052a0ba998fe34c2d11b"
+    },
+    {
+      "path": "verification/validate_claims_v360.py",
+      "bytes": 10050,
+      "sha256": "c38941cb25663ae4c191187d535659ef175b2700d5a16f366214f49540bee19d"
     }
   ],
   "lean": {
@@ -59,8 +80,8 @@
     "compiled_constants": 9744
   },
   "references": {
-    "cited_keys": 151,
-    "bibliography_entries": 151
+    "cited_keys": 167,
+    "bibliography_entries": 167
   },
   "certificates": {
     "R5_single_bond_bracket": {

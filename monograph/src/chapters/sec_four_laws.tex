@@ -1,0 +1,601 @@
+
+% ===== module fl =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\providecommand{\VJ}{}\renewcommand{\VJ}{V_{\mathrm J}}
+\providecommand{\VI}{}\renewcommand{\VI}{V_{\mathrm I}}
+\providecommand{\VIV}{}\renewcommand{\VIV}{V_{\mathrm{IV}}}
+\section{Laws I to IV in one discrete-time economy}\label{mod:fl}
+
+Theorem~\ref{jt:thm:joint} joins the costs of information, capacity and
+entry in continuous time and without a deadline. This section places
+them, together with the announcement deadline of
+Chapter~\ref{sec:strategic}, in one economy with batch auctions. Three
+questions are answered. First, the revenue cap and the budget identity
+of part~A survive batching and a deadline: an orthogonality argument
+gives a per-batch revenue cap and a sharpened capacity inequality that
+use neither the form of the strategies nor a Gaussian law
+(Lemma~\ref{fl:lem:batch}), and survival-weighted averaging gives one
+budget identity (Theorem~\ref{fl:thm:A}), which is attained when the
+prior error equals the long-run error (Theorem~\ref{fl:thm:B}). Second,
+the superadditivity of part~C3 is quantified for a Brownian fundamental:
+the joint floor is \(\VI\,y(y^2+3)/4\), where \((y-1/y)^3=4\VIV/\VI\)
+and \(\VI\), \(\VIV\) are the two single-cost floors, and it never
+exceeds their sum by a factor above the root \(y_\star\) in
+\((1,\infty)\) of \(y^3=(y^2-1)^2\) (Theorem~\ref{fl:thm:C}). A longer
+batch interval raises the floor at first order
+(Theorem~\ref{fl:thm:D}). Third, in the deadline corner without
+diffusion the revenue envelope is explicit, it peaks at one third of
+the prior variance, and a capacity rent \(k\) moves the peak of the
+solvency envelope up by \(\sqrt{2k\Sigma_0/3}\) to leading order
+(Theorem~\ref{fl:thm:E}). The floors of this section are solvency
+bounds. No equilibrium of a game with all four costs is solved, and for
+a moving fundamental with a prior error above the long-run error the
+bound is not shown to be sharp.
+
+\subsection{The economy}\label{fl:sec:economy}
+
+\emph{Notation.} Time is discrete in this section. The noise intensity
+\(\sigma_z\) of Definition~\ref{jt:def:market} is written \(\sigma\), as
+in Chapter~\ref{sec:strategic}. The brackets \(\av{\cdot}\) denote
+survival-weighted averages over batches, defined below, and \(H\) denotes
+an innovation rate; in the earlier sections of this chapter \(\av{\cdot}_H\) is
+a time average over a horizon \(H\). The letter \(Q\) is the variance of
+an increment of the fundamental, and order flow is \(\zeta_t\).
+
+Periods \(t=1,2,\dots\) have length \(\Delta>0\). Period \(t\) takes
+place with probability \(q^{t-1}\), \(q=e^{-\nu\Delta}\), independently
+of everything else, where \(\nu\ge0\) is the announcement rate. For a
+sequence \((z_t)\) put \(\av z=(1-q)\sum_{t\ge1}q^{t-1}z_t\) when
+\(q<1\), and \(\av z=\lim_{K\to\infty}K^{-1}\sum_{t\le K}z_t\) when
+\(q=1\); all averages that occur are assumed to exist and to be finite.
+The fundamental is \(\mu_t=\alpha\mu_{t-1}+\eta_t\) with
+\(\alpha=e^{-a\Delta}\), \(a\ge0\), and increments \(\eta_t\) of mean
+zero and variance \(Q=\Sigma(1-\alpha^2)/(2a)\) (\(Q=\Sigma\Delta\) if
+\(a=0\)). Noise orders \(u_t\) are independent and identically
+distributed with mean zero and variance \(\sigma^2\Delta\).
+
+Research produces an increasing family of \(\sigma\)-fields
+\(\mathcal Y_t\), which contain the initial public information, and
+\(\hat\mu_t=\E[\mu_t\mid\mathcal Y_t]\). We assume that \((u_t)\) is
+independent of \((\mu,\mathcal Y)\), and that \(\eta_t\) has mean zero
+conditionally on \(\mathcal Y_{t-1}\), \(\mu_{t-1}\) and \(u_{<t}\):
+research does not reveal future increments. Insider \(i\)'s order
+\(x_{i,t}\) is a square-integrable function of
+\((\mathcal Y_t,u_{<t})\). Order flow is \(\zeta_t=x_t+u_t\) with
+\(x_t=\sum_ix_{i,t}\), and the price is
+\(p_t=\E[\mu_t\mid\mathcal F_t]\), where \(\mathcal F_t\) is generated
+by the initial public information and \(\zeta_{\le t}\). Put
+\[
+\begin{gathered}
+ P_t=\E(\mu_t-p_t)^2,\quad s_t=\E(\mu_t-\hat\mu_t)^2,\quad G_t=P_t-s_t,
+ \quad h_t=\E(p_t-\alpha p_{t-1})^2,\\
+ m_t=\E[x_t(\mu_t-p_t)],\quad X_{i,t}=\E x_{i,t}^2,\quad P_0=\E(\mu_0-p_0)^2 .
+\end{gathered}
+\]
+Since \(\mu_t-\alpha p_{t-1}=(\mu_t-p_t)+(p_t-\alpha p_{t-1})\) with
+orthogonal summands, and
+\(\mu_t-\alpha p_{t-1}=\alpha(\mu_{t-1}-p_{t-1})+\eta_t\),
+\begin{equation}\label{fl:eq:pyth}
+ h_t+P_t=\alpha^2P_{t-1}+Q .
+\end{equation}
+Insider \(i\) rents a constant capacity \(T_i>0\) at \(kT_i\) per unit
+time, \(k>0\), pays \(x_{i,t}^2/(2T_i\Delta)\) per batch, and pays a
+fixed charge \(f\Delta\) per batch, \(f\ge0\). Research of pooled
+precision rate \(R\) costs \(C_R\ge\chi R\) per unit time. In rates,
+\(m=\av{m_t}/\Delta\), \(X_i=\av{X_{i,t}}/\Delta^2\),
+\(H=\av{h_t}/\Delta\), \(V=\av{P_t}\), \(\bar s=\av{s_t}\),
+\(G=V-\bar s\), \(T=\sum_iT_i\). A profile is \emph{solvent} if
+\[
+ \Pi=m-\sum_{i\le N}\Bigl(\frac{X_i}{2T_i}+kT_i+f\Bigr)-C_R\ \ge0 .
+\]
+As \(\Delta\downarrow0\) with \(\nu=0\) these are the definitions of
+Section~\ref{jt:sec:model}.
+
+\subsection{Batch inequalities and the budget identity}
+
+\begin{lemma}[batch inequalities]\label{fl:lem:batch}
+For every profile and every \(t\), with
+\(m_{i,t}=\E[x_{i,t}(\mu_t-p_t)]\),
+\begin{equation}\label{fl:eq:batch}
+ m_t\le\sigma\sqrt{\Delta\,\frac{h_tG_t}{h_t+G_t}},\qquad
+ m_{i,t}^2\le X_{i,t}\Bigl(G_t-\frac{m_t^2}{\sigma^2\Delta}\Bigr),
+\end{equation}
+where the first bound is read as \(m_t\le0\) if \(h_tG_t=0\). The
+strategies need not be linear and no law is assumed Gaussian.
+\end{lemma}
+\begin{proof}
+Let \(e=\hat\mu_t-p_t\), \(d=p_t-\alpha p_{t-1}\) and
+\(\bar u=u_t/(\sigma\sqrt\Delta)\). Because \(u\) is independent of
+\((\mu,\mathcal Y)\), \(\hat\mu_t\) is also the conditional expectation
+of \(\mu_t\) given \(\mathcal Y_t\) and \(u_{\le t}\), and \(p_t\), \(d\),
+\(\zeta_t\) and \(x_{i,t}\) are measurable with respect to these. Hence
+\(\mu_t-\hat\mu_t\) is orthogonal to each of them, \(\E e^2=G_t\), and
+\(\E[de]=\E[d(\mu_t-p_t)]-\E[d(\mu_t-\hat\mu_t)]=0\). In the same way
+\(\E[\zeta_te]=0\), so
+\(\E[x_te]=-\E[u_te]=\E[u_tp_t]=\E[u_td]\), where the last two steps use
+that \(u_t\) has mean zero and is independent of
+\((\mathcal Y_t,u_{<t})\). Also \(m_t=\E[x_te]\). With
+\(\gamma=\E[\bar ud]=m_t/(\sigma\sqrt\Delta)\) we therefore have
+\(\E[\bar ue]=-\gamma\). Bessel's inequality for the unit vector
+\(\bar u\) against the orthogonal pair \(d,e\) reads
+\(\gamma^2/h_t+\gamma^2/G_t\le1\) if \(h_tG_t>0\), and \(\gamma=0\)
+otherwise. For the second bound write \(e=-\gamma\bar u+e_\perp\) with
+\(e_\perp\) orthogonal to \(\bar u\). The order \(x_{i,t}\) is orthogonal
+to \(\bar u\), so \(m_{i,t}=\E[x_{i,t}e]=\E[x_{i,t}e_\perp]\), and
+\(\E e_\perp^2=G_t-\gamma^2\). The Cauchy--Schwarz inequality gives the
+claim.
+\end{proof}
+
+With perfectly informed insiders, a constant value and \(s_t=0\), one has
+\(G_t=P_t\) and \(h_t+G_t=P_{t-1}\), and the first bound is the
+constraint \(\sigma\sqrt{\Delta\,h_jS_j/S_{j-1}}\) in the batch form of
+Theorem~J3 (Section~\ref{sec:law3-floor}), which is proved there by a
+different argument. The research error inside the cap and the second
+bound are added here. Linear Gaussian profiles satisfy the first bound
+with equality.
+
+\begin{proposition}[averaged innovation]\label{fl:prop:H}
+\(\displaystyle \Delta H=Q+\alpha^2(1-q)P_0-(1-\alpha^2q)V\).
+\end{proposition}
+\begin{proof}
+Average \eqref{fl:eq:pyth} using \(\av{P_{t-1}}=(1-q)P_0+qV\).
+\end{proof}
+
+\noindent As \(\Delta\downarrow0\), \(H\to\Sigma+\nu P_0-(2a+\nu)V\): a
+deadline acts on revenue like an additional reversion \(\nu/2\) and an
+additional diffusion \(\nu P_0\). If \(P_0=V\), then
+\(H=(Q-(1-\alpha^2)V)/\Delta\) and \(\nu\) drops out.
+
+\begin{theorem}[budget identity with batches and a deadline]\label{fl:thm:A}
+Let a profile with \(N\ge1\) insiders be solvent. Then \(G>0\),
+\begin{equation}\label{fl:eq:cap}
+ 0<m\le c:=\sigma\sqrt{\frac{HG}{G+\Delta H}},\qquad
+ G_e:=G-\frac{\Delta m^2}{\sigma^2}>0,
+\end{equation}
+and with \(r=\sqrt{2k/G_e}\),
+\begin{equation}\label{fl:eq:identity}
+ m(1-r)-Nf-\chi R=\Pi+(C_R-\chi R)+\frac{(m-rG_eT)^2}{2TG_e}
+ +\Bigl(\sum_i\frac{X_i}{2T_i}-\frac{m^2}{2TG_e}\Bigr),
+\end{equation}
+every term on the right being nonnegative. Consequently
+\begin{equation}\label{fl:eq:J}
+ Nf+\chi R\le\Xi:=\max_{0\le M\le c}M\Bigl(1-\sqrt{\frac{2k}{G-\Delta M^2/\sigma^2}}\Bigr),
+ \qquad T\,G_e\ge2(Nf+C_R+kT).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The map \((h,G)\mapsto\sqrt{hG/(h+G)}\) is concave on the nonnegative
+quadrant, because \(hG/(h+G)\) is concave and positively homogeneous of
+degree one. The map
+\((X,G,M)\mapsto\sqrt{X\,(G-M^2/(\sigma^2\Delta))}\) is concave where
+\(G\ge M^2/(\sigma^2\Delta)\), as a geometric mean of two nonnegative
+concave functions. Jensen's inequality for the weights of
+\(\av{\cdot}\), applied to \eqref{fl:eq:batch} and to
+\(|m_{i,t}|\), gives \(m\le c\) and \(m_i^2\le X_iG_e\), where
+\(m_i=\av{m_{i,t}}/\Delta\) and \(G_e\ge G\,G/(G+\Delta H)\ge0\) by the
+first bound. Solvency and \(k>0\) give \(m\ge kT>0\), hence \(c>0\),
+\(G>0\) and \(G_e>0\). The identity \eqref{fl:eq:identity} follows by
+inserting the definition of \(\Pi\) and \(r^2G_e=2k\), as in Step~3 of
+the proof of part~A of Theorem~\ref{jt:thm:joint}. Its last bracket is
+nonnegative because
+\(\sum_iX_i/T_i\ge\sum_im_i^2/(G_eT_i)\ge m^2/(G_eT)\). The first claim
+of \eqref{fl:eq:J} follows because \(0<m\le c\) and \(G_e\) is the
+denominator at \(M=m\). Finally
+\(\Pi\le m-m^2/(2TG_e)-kT-Nf-C_R\le TG_e/2-kT-Nf-C_R\).
+\end{proof}
+
+Compared with \eqref{jt:eq:identity}, the gap \(G\) is replaced by
+\(G_e\le G\) and the slack \((c(V)-m)(1-r)\) is absorbed in the maximum
+\(\Xi\); as \(\Delta\downarrow0\), \(G_e\to G\) and \(\Xi\to c\,(1-\sqrt{2k/G})\)
+when \(G\ge2k\).
+
+\paragraph{Where each law sits.}
+Law~I is the inequality \(TG_e\ge2(Nf+C_R+kT)\), which gives
+\(V\ge\bar s+2(Nf+C_R+kT)/T\): information cost and the knowledge floor
+add. Law~II is \(\bar s\) together with the cap \(c\), which is finite
+because the fundamental moves or has a finite prior variance and
+trading is noisy. Law~IV is the factor \(1-r\). Law~III is the case
+\(\Sigma=a=0\) with a deadline (Theorem~\ref{fl:thm:E}).
+
+\subsection{The seasoned market: an exact floor}
+
+Let the fundamental be Gaussian, let research be one Gaussian
+observation of \(\mu_t\) per period with precision \(R\Delta\), observed
+by all insiders, and let the research error be stationary,
+\(s_t=s\) for all \(t\). Then
+\[
+ R=\rho_\Delta(s):=\frac{Q-(1-\alpha^2)s}{\Delta\,s\,(\alpha^2s+Q)},
+\]
+which tends to the function \(\rho(s)=(\Sigma-2as)/s^2\) of
+Section~\ref{jt:sec:model} as \(\Delta\downarrow0\). Call the market
+\emph{seasoned} if \(P_0=V\), and for \(g=V-s>0\) put
+\(H(V)=(Q-(1-\alpha^2)V)/\Delta\) and, when \(H(V)\ge0\),
+\begin{equation}\label{fl:eq:Psi}
+ \Psi_\Delta(V,s)=\sigma\sqrt{H(V)}\Bigl(\sqrt{\frac{g}{g+\Delta H(V)}}-\sqrt{\frac{2k}{g}}\Bigr)
+ -\chi\rho_\Delta(s).
+\end{equation}
+
+\begin{theorem}[sharpness in the seasoned market]\label{fl:thm:B}
+\begin{enumerate}
+\item[(i)] Let \(V=s+g\) with \(g>0\) and \(H(V)>0\), and let the
+initial information be stationary: \(\mu_0-\hat\mu_0\sim\mathcal N(0,s)\)
+is independent of \((\hat\mu_0,p_0)\) and
+\(\hat\mu_0-p_0\sim\mathcal N(0,g)\) is independent of \(p_0\). There is
+a stationary seasoned linear profile with error \(V\) for which all
+terms on the right of \eqref{fl:eq:identity} except \(\Pi\) vanish and
+\(\Pi=\Psi_\Delta(V,s)-Nf\).
+\item[(ii)] If
+\[
+ \text{\rm(M)}\qquad g^4\ge2k\,(g+\Delta H(V))^3,
+\]
+then \(\Xi-\chi\rho_\Delta(s)=\Psi_\Delta(V,s)\) at \(G=g\),
+\(H=H(V)\). Hence every solvent profile with \(P_0\le V\), error \(V\)
+and stationary research error \(s=s_\Delta(R)\) at which {\rm(M)} holds
+satisfies \(\Psi_\Delta(V,s)\ge Nf\).
+\item[(iii)] Let \(\VJ^\Delta=\inf\{s+g:\Psi_\Delta(s+g,s)\ge Nf\}\). If
+{\rm(M)} holds at every \((V,s)\) with \(V\le\VJ^\Delta\) and
+\(\Xi-\chi\rho_\Delta(s)\ge Nf\), then \(\VJ^\Delta\) is the infimum of
+the errors of solvent profiles with \(P_0\le V\) and stationary research
+error. If \(\chi>0\) and the surplus function \(\Psi\) of
+Section~\ref{jt:sec:model} exceeds \(Nf\) at some point
+\((V^\circ,s^\circ)\), this condition holds for all sufficiently small
+\(\Delta\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Let each insider submit \(b\,(\hat\mu_t-\alpha p_{t-1})/N\) with
+\(b^2=\sigma^2\Delta\cdot\Delta H/(g(g+\Delta H))\), \(H=H(V)\). The
+estimate \(\hat\mu_t\) is a Gaussian autoregression with innovation
+variance \(\alpha^2s+Q-s\), observed by the market through
+\(\zeta_t\). If \(\E(\hat\mu_{t-1}-p_{t-1})^2=g\), then
+\(\hat\mu_t-\alpha p_{t-1}\) has variance \(\alpha^2g+\alpha^2s+Q-s=g+\Delta H\),
+and the posterior variance after observing \(\zeta_t\) is
+\((g+\Delta H)\sigma^2\Delta/(b^2(g+\Delta H)+\sigma^2\Delta)=g\) by the
+choice of \(b\). So the gap is constant, \(P_t=V\), \(h_t=\Delta H\),
+\(m=bg/\Delta=c\), \(G_e=g^2/(g+\Delta H)\) and
+\(\sum_iX_i=N^{-1}b^2(g+\Delta H)/\Delta^2=c^2/(NG_e)\). Choose
+\(T_i=m/(NrG_e)\); then the square and the last bracket of
+\eqref{fl:eq:identity} vanish. Take \(C_R=\chi R\). Finally
+\(c\,r=\sigma\sqrt{2kH/g}\), which gives \(c(1-r)-\chi R=\Psi_\Delta\).
+
+(ii) The derivative of the maximand in \eqref{fl:eq:J} with respect to
+\(M\) is \(1-\sqrt{2k}\,G\,(G-\Delta M^2/\sigma^2)^{-3/2}\), which is
+decreasing in \(M\) and at \(M=c\) equals
+\(1-\sqrt{2k}\,(g+\Delta H)^{3/2}/g^2\). Under {\rm(M)} this is
+nonnegative, so the maximum is at \(M=c\) and equals \(c(1-r)\). For a
+profile with \(P_0\le V\), Proposition~\ref{fl:prop:H} gives
+\(H\le H(V)\), and \(c\) and \(\Xi\) are nondecreasing in \(H\); now
+apply \eqref{fl:eq:J}.
+
+(iii) The first statement combines (i) and (ii). For the second,
+\(\Psi_\Delta\to\Psi\) pointwise, so \(\VJ^\Delta\le V^\circ\) for small
+\(\Delta\), and \(V^\circ<V_0\), where \(V_0=\Sigma/(2a)\) for \(a>0\)
+and \(V_0=\infty\) for \(a=0\). On the set in question \(g>2k\) and
+\(\sigma\sqrt\Sigma\,(1-\sqrt{2k/g})\ge\Xi\ge\chi\rho_\Delta(s)\),
+because \(c\le\sigma\sqrt{H}\le\sigma\sqrt\Sigma\). For \(s\le V^\circ\)
+and small \(\Delta\), \(\rho_\Delta(s)\) is bounded below by a positive
+constant. Hence \(g/(2k)\) is bounded away from \(1\), while
+\(\Delta H/g\le\Sigma\Delta/(2k)\) tends to zero, and {\rm(M)}, which
+reads \(g/(2k)\ge(1+\Delta H/g)^3\), holds.
+\end{proof}
+
+The announcement rate does not enter \eqref{fl:eq:Psi}. As
+\(\Delta\downarrow0\), \(\Psi_\Delta\) tends to the joint surplus function
+\(\Psi(V,s)=c(V)(1-\sqrt{2k/(V-s)})-\chi\rho(s)\) of
+Section~\ref{jt:sec:model}, so parts~C and~D of
+Theorem~\ref{jt:thm:joint} describe the seasoned floor in the limit of
+frequent batches, with or without a deadline.
+
+\subsection{The sharp superadditivity constant}
+
+Part~C3 of Theorem~\ref{jt:thm:joint} states that the joint floor
+exceeds the sum of the two single-cost floors. For a Brownian
+fundamental the excess can be computed. Let \(a=0\) and
+\(0\le F<\bar c\) in the continuous-time economy of this chapter, with
+\(\theta=\chi\sqrt\Sigma/\sigma\), \(\varphi=F/\bar c\) and
+\(\kappa=2k\) as in part~C4, and write \(\VI=\VI(F)=\sqrt{\theta/(1-\varphi)}\),
+\(\VIV=\VIV(F)=\kappa/(1-\varphi)^2\) and \(\VJ=\VJ(F)\). Define
+\begin{equation}\label{fl:eq:y}
+ \beta=\frac{\VIV}{\VI}=\frac{2k\,\sigma^{1/2}}{\chi^{1/2}\Sigma^{1/4}(1-\varphi)^{3/2}},\qquad
+ y=z+\sqrt{1+z^2},\quad z=(\beta/2)^{1/3},
+\end{equation}
+equivalently \(y>1\) with \((y-1/y)^3=4\beta\). The map
+\(\beta\mapsto y\) is an increasing bijection of \((0,\infty)\) onto
+\((1,\infty)\). Let \(y_\star\) be the unique root in \((1,\infty)\) of
+\begin{equation}\label{fl:eq:ystar}
+ y^3=(y^2-1)^2,\qquad y_\star=1.90516616775401\ldots,
+\end{equation}
+and \(\beta_\star=(y_\star-1/y_\star)^3/4=0.657414531688633\ldots\) (digits
+truncated). The root is unique because, for \(y>1\), the equation is
+\(y^{1/2}-y^{-3/2}=1\), whose left side is strictly increasing, vanishes
+at \(1\) and is unbounded.
+
+\begin{theorem}[one-ratio law]\label{fl:thm:C}
+In the setting above:
+\begin{enumerate}
+\item[(C1)] \(\displaystyle\VJ=\VI\,\frac{y(y^2+3)}4\), with
+\(s_{\mathrm J}=\VI\,y\) and
+\(g_{\mathrm J}=\VI\,y(y^2-1)/4=\VIV\,\bigl(y^2/(y^2-1)\bigr)^2\).
+\item[(C2)] The superadditivity gap is
+\[
+ \Gamma:=\VJ-\VI-\VIV=\VI\,\frac{(y-1)(6y^3+2y^2-y-1)}{4y^3}>0 .
+\]
+\item[(C3)] \(\Gamma\sim\tfrac32\,2^{-1/3}\VI^{2/3}\VIV^{1/3}\) as
+\(\beta\to0\) and \(\Gamma\sim3\cdot2^{-1/3}\VI^{2/3}\VIV^{1/3}\) as
+\(\beta\to\infty\).
+\item[(C4)] For all values of \(\Sigma,\sigma,\chi,k>0\) and
+\(0\le F<\bar c\),
+\[
+ \VI+\VIV<\VJ\le y_\star\,(\VI+\VIV),
+\]
+with equality on the right if and only if \(\beta=\beta_\star\). The
+ratio \(\VJ/(\VI+\VIV)\) is a function of \(\beta\) alone, strictly
+increasing on \((0,\beta_\star]\) and strictly decreasing on
+\([\beta_\star,\infty)\), with limit \(1\) at both ends.
+\item[(C5)] \(s_{\mathrm J}>g_{\mathrm J}\) if and only if \(y<\sqrt5\),
+that is \(\beta<16/(5\sqrt5)\). This is the boundary of part~D3.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(C1) In \eqref{jt:eq:closed}, \(\omega^3=4\kappa\theta\) and
+\(\omega/(2\sqrt{(1-\varphi)\theta})=(\kappa/(2(1-\varphi)^{3/2}\theta^{1/2}))^{1/3}=z\),
+so \(s_{\mathrm J}=\VI\,(z+\sqrt{z^2+1})=\VI\,y\). Then
+\(g_{\mathrm J}=\kappa s_{\mathrm J}^2/\omega^2=\VIV\,y^2/(4z^2)\), and
+\(z=(y^2-1)/(2y)\), \(\VIV=2z^3\VI\) give the two forms of
+\(g_{\mathrm J}\) and the sum. (C2) Subtract
+\(\VI+\VIV=\VI\,(1+(y^2-1)^3/(4y^3))\) and use
+\(y^4(y^2+3)-4y^3-(y^2-1)^3=(y-1)(6y^3+2y^2-y-1)\); the last factor is
+positive for \(y\ge1\). (C3) \(y-1\sim z\) as \(z\to0\) and \(y\sim2z\)
+as \(z\to\infty\). (C4) Let \(n(y)=y^4(y^2+3)\) and
+\(d(y)=4y^3+(y^2-1)^3\), so that \(\VJ/(\VI+\VIV)=n/d\). Direct expansion
+gives
+\[
+ n'd-nd'=12\,y^3(y^2+1)\bigl(y^3-(y^2-1)^2\bigr).
+\]
+The last factor is positive on \((1,y_\star)\) and negative on
+\((y_\star,\infty)\), so \(n/d\) increases strictly up to \(y_\star\) and
+decreases strictly afterwards. At \(y_\star\),
+\(y^3(y^2+3)-4y^3-(y^2-1)^3=(y^2-1)\bigl(y^3-(y^2-1)^2\bigr)=0\), that
+is \(n(y_\star)=y_\star\,d(y_\star)\). The limits are \(n(1)/d(1)=1\) and
+\(n/d\to1\) as \(y\to\infty\). (C5)
+\(g_{\mathrm J}/s_{\mathrm J}=(y^2-1)/4\), and \(y=\sqrt5\) corresponds
+to \(\beta=16/(5\sqrt5)\). Since \(\beta^2=\kappa^2/((1-\varphi)^3\theta)\),
+the condition \(\beta<16/(5\sqrt5)\) is
+\(\theta(1-\varphi)^3>\tfrac{125}{256}\kappa^2\), which is D3.
+\end{proof}
+
+\begin{remark}[the constant is not a rounded decimal]\label{fl:rem:ystar}
+The bound in (C4) holds with \(y_\star\) and with no smaller constant.
+In particular \(\VJ\le1.905\,(\VI+\VIV)\) is false: at \(y=1.905\),
+that is \(\beta=0.657112\) to six digits, the ratio is
+\(1.90516614\ldots>1.905\). Any constant above \(y_\star\), for instance
+\(1.90517\), gives a valid but unattained bound. The algebra of (C2),
+(C4) and (C5), in units \(\VI=1\) and with the closed form (C1) as a
+definition, is formalized in Lean~4 in the file
+\texttt{JointFourLawsCore.lean}: \texttt{VJ\_le\_ystar} and
+\texttt{VJ\_eq\_ystar\_iff} are the sharp bound and its equality case,
+\texttt{not\_VJ\_le\_1905} is the failure of the constant \(1.905\), and
+\texttt{universal\_superadditivity} contains the bound with \(1.90517\)
+(Chapter~\ref{ch:lean-boundary}).
+\end{remark}
+
+The fixed charge enters only through \(1-\varphi\): it raises \(\VI\)
+like \((1-\varphi)^{-1/2}\) and \(\VIV\) like \((1-\varphi)^{-2}\), so
+an entry cost moves the market toward the capacity regime. By (C3) a
+small capacity rent has an effect of order \(k^{1/3}\) on the floor.
+
+\begin{theorem}[batch interval]\label{fl:thm:D}
+Let \(a=0\), \(\chi,k>0\) and \(0\le F=Nf<\bar c\), and let
+\(\VJ^\Delta\) be the seasoned floor of Theorem~\ref{fl:thm:B}(iii) at
+batch interval \(\Delta\). Then, with \(y\) as in \eqref{fl:eq:y},
+\[
+ \frac{d\VJ^\Delta}{d\Delta}\Big|_{\Delta=0^+}=\Sigma\Bigl(\sqrt{\frac{g_{\mathrm J}}{2k}}-\frac12\Bigr)
+ =\Sigma\Bigl(\frac{y^2}{(1-\varphi)(y^2-1)}-\frac12\Bigr)>\frac\Sigma2 .
+\]
+\end{theorem}
+\begin{proof}
+With \(\delta=\Sigma\Delta\) and \(g=V-s\), \eqref{fl:eq:Psi} reads
+\(\Psi_\Delta=\bar c\,[\sqrt{g/(g+\delta)}-\sqrt{\kappa/g}]-\chi\Sigma/(s(s+\delta))\).
+By Theorem~\ref{fl:thm:B}(iii), for small \(\Delta\) the floor is the
+minimum of \(s+g\) subject to \(\Psi_\Delta\ge F\). At \(\delta=0\) the
+minimizer \((s_{\mathrm J},g_{\mathrm J})\) is unique and nondegenerate
+(proof of (C4) of Theorem~\ref{jt:thm:joint}: \((s\,u(s))'>0\), so
+\(h''>0\) at the minimizer), with multiplier
+\(\lambda=\partial_g\Psi=\partial_s\Psi>0\), where
+\(\lambda=2\chi\Sigma/s^3\) and \(\bar c/(2g)=\lambda\sqrt{g/\kappa}\).
+By the implicit function theorem the minimizer and the floor are
+differentiable in \(\delta\) at \(0\), and
+\(d\VJ^\Delta/d\delta=-\partial_\delta\Psi/\lambda
+ =-(\chi\Sigma/s^3-\bar c/(2g))/\lambda=\sqrt{g/\kappa}-\tfrac12\). Insert
+\(g_{\mathrm J}\) from (C1). The inequality holds because
+\(y^2/((1-\varphi)(y^2-1))>1\).
+\end{proof}
+
+Batching has two opposite effects: it lowers the research bill needed
+for a given error after the batch, and it lowers the revenue that one
+batch can raise. The second effect dominates at first order. Here \(V\)
+is measured after the batch; the error before the batch,
+\(V+\Sigma\Delta\), rises by more.
+
+\subsection{The deadline corner: Law III}
+
+Let \(\Sigma=a=0\), \(P_0=\Sigma_0\) and \(\nu>0\), and let the
+insiders know the value, \(s_t=0\). Define the revenue envelope of one
+lot,
+\begin{equation}\label{fl:eq:env}
+ \mathcal G(V)=\sup\Bigl\{\sigma\!\int_0^\infty\! e^{-\nu t}\sqrt{h(t)}\,dt:\ h\ge0,\
+ \int_0^\infty h\,dt\le\Sigma_0,\ \int_0^\infty e^{-\nu t}h\,dt=\Sigma_0-V\Bigr\},
+ \qquad 0<V<\Sigma_0 .
+\end{equation}
+This is the constraint set of the continuous-time problem in
+Theorem~J3 with the lifetime-weighted error
+\(V=\Sigma_0-\int_0^\infty e^{-\nu t}h\,dt\) held fixed. The function
+\(\mathcal G\) is concave, as the value of a concave programme whose
+constraints are linear in \((h,V)\); put
+\(\bar{\mathcal G}(V)=\sup_{V'\ge V}\mathcal G(V')\). For
+\(\vartheta>-1\) let
+\[
+ I_1=\int_0^1\frac{w\,dw}{(1+\vartheta w)^2},\quad
+ I_2=\int_0^1\frac{w^2\,dw}{(1+\vartheta w)^2},\quad
+ J=\int_0^1\frac{w\,dw}{1+\vartheta w},
+\]
+so that \(J=(\vartheta-\ln(1+\vartheta))/\vartheta^2\),
+\(I_1=(\ln(1+\vartheta)-\vartheta/(1+\vartheta))/\vartheta^2\) and
+\(I_2=(\vartheta+\vartheta/(1+\vartheta)-2\ln(1+\vartheta))/\vartheta^3\)
+for \(\vartheta\ne0\).
+
+\begin{theorem}[lot envelope]\label{fl:thm:E}
+\begin{enumerate}
+\item[(E1)] The envelope is given parametrically by
+\[
+ V=\Sigma_0\Bigl(1-\frac{I_2}{I_1}\Bigr),\qquad
+ \mathcal G(V)=\sigma\sqrt{\frac{\Sigma_0}{\nu}}\;\frac{J}{\sqrt{I_1}},\qquad
+ \vartheta\in(-1,\infty),
+\]
+and every \(V\in(0,\Sigma_0)\) is attained. The optimizer is
+\(h(t)\propto\bigl(e^{-\nu t}/(1+\vartheta e^{-\nu t})\bigr)^2\).
+\item[(E2)] The maximum of \(\mathcal G\) is at \(\vartheta=0\):
+\(V=\Sigma_0/3\) and \(\mathcal G=\sigma\sqrt{\Sigma_0/(2\nu)}=G_{\max}\).
+These are the error and the profit of the single insider in the
+continuous-time limit of Chapter~\ref{sec:strategic}. Hence
+\(\bar{\mathcal G}(V)=G_{\max}\) for \(V\le\Sigma_0/3\) and
+\(\bar{\mathcal G}(V)=\mathcal G(V)\) for \(V\ge\Sigma_0/3\).
+\item[(E3)] Let \(\Delta>0\) and let \(h_t\ge0\), \(t\ge1\), satisfy
+\(\sum_th_t\le\Sigma_0\). Put
+\(V_\Delta=\Sigma_0-\sum_{t\ge1}q^{t-1}h_t\). Then
+\[
+ \sigma\sum_{t\ge1}q^{t}\sqrt{\Delta\,h_t}\ \le\ \bar{\mathcal G}(V_\Delta).
+\]
+Consequently, for any number of insiders and any strategies of the
+form of Section~\ref{fl:sec:economy}, the aggregate expected profit on a
+lot in the baseline model of
+Chapter~\ref{sec:strategic}, where auction \(t\) takes place with
+probability \(q^t\), is at most \(\bar{\mathcal G}(V_\Delta)\); and in
+the economy of this section \(m\le\frac{e^{\nu\Delta}-1}{\Delta}\,\bar{\mathcal G}(V)\).
+\item[(E4)] With capacity rent \(k>0\), every solvent profile with
+aggregate fixed charge \(F=Nf\) satisfies
+\[
+ F\le\frac{e^{\nu\Delta}-1}{\Delta}\;\bar{\mathcal G}(V)\Bigl(1-\sqrt{\frac{2k}{V}}\Bigr).
+\]
+As \(\Delta\downarrow0\) the right side tends to
+\(B_k(V)=\nu\,\bar{\mathcal G}(V)(1-\sqrt{2k/V})\), and as
+\(k\downarrow0\) the maximizer of \(B_k\) is
+\[
+ V_k=\frac{\Sigma_0}3+\sqrt{\frac{2k\Sigma_0}3}+O(k).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(E1) The programme is concave with linear constraints, so the
+Karush--Kuhn--Tucker conditions are sufficient. With \(w=e^{-\nu t}\)
+and multipliers \(\ell_1\) for the equality and \(\ell_2\ge0\) for the
+budget they read \(\sqrt h=\sigma w/(2(\ell_1w+\ell_2))\). If
+\(\ell_2=0\), \(h\) is constant and not integrable; so \(\ell_2>0\),
+the budget binds, and \(\vartheta=\ell_1/\ell_2>-1\) because \(h\) must
+be finite on \((0,1]\). Thus \(h=C\,(w/(1+\vartheta w))^2\), and with
+\(dt=dw/(\nu w)\) the budget gives \(C=\nu\Sigma_0/I_1\), the equality
+constraint gives \(\Sigma_0-V=\Sigma_0I_2/I_1\), and the objective is
+\(\sigma\sqrt C\,J/\nu\). Conversely, for each \(\vartheta>-1\) this
+\(h\) satisfies the conditions and is optimal for its own \(V\). The
+ratio \(I_2/I_1\) is continuous in \(\vartheta\), tends to \(1\) as
+\(\vartheta\downarrow-1\) and to \(0\) as \(\vartheta\to\infty\), so every
+\(V\in(0,\Sigma_0)\) occurs.
+(E2) The multiplier \(\ell_1\) is the derivative of \(\mathcal G\) with
+respect to \(\Sigma_0-V\), so \(d\mathcal G/dV=-\ell_1\) has the sign of
+\(-\vartheta\); by concavity the maximum is where \(\vartheta=0\), and
+there \(I_1=J=\tfrac12\), \(I_2=\tfrac13\).
+(E3) Set \(h(t)=h_n/\Delta\) on \([(n-1)\Delta,n\Delta)\). Then
+\(\int h\,dt=\sum h_n\le\Sigma_0\),
+\(\int e^{-\nu t}\sqrt h\,dt\ge\sum_nq^n\sqrt{\Delta h_n}\), and
+\(\int e^{-\nu t}h\,dt=\frac{1-q}{\nu\Delta}\sum_nq^{n-1}h_n\le\Sigma_0-V_\Delta\).
+So the continuous schedule is feasible for an error
+\(V'\ge V_\Delta\), and
+\(\sigma\sum q^n\sqrt{\Delta h_n}\le\mathcal G(V')\le\bar{\mathcal G}(V_\Delta)\)
+(if \(V'=\Sigma_0\) then \(h=0\)). For the consequences,
+Lemma~\ref{fl:lem:batch} with \(G_t=P_t\) gives
+\(m_t\le\sigma\sqrt{\Delta h_t}\), and \eqref{fl:eq:pyth} gives
+\(h_t=P_{t-1}-P_t\), so \(\sum h_t\le\Sigma_0\). In the economy of this
+section \(V=\av{P_t}=\Sigma_0-\sum_tq^{t-1}h_t=V_\Delta\) and
+\(m=\frac{1-q}{\Delta}\sum_tq^{t-1}m_t\le\frac{1-q}{q\Delta}\,\bar{\mathcal G}(V)\),
+and \((1-q)/(q\Delta)=(e^{\nu\Delta}-1)/\Delta\) because \(q=e^{-\nu\Delta}\).
+(E4) By Theorem~\ref{fl:thm:A}, \(F\le m(1-r)\) with
+\(r=\sqrt{2k/G_e}\ge\sqrt{2k/V}\), because \(G_e\le G=V\); combine with
+(E3). For the expansion, (E1) gives
+\(V/\Sigma_0=\tfrac13+\vartheta/9+O(\vartheta^2)\) and
+\(\ln\mathcal G=\ln G_{\max}-\vartheta^2/36+O(\vartheta^3)\), so
+\((\ln\mathcal G)''=-9/(2\Sigma_0^2)\) at \(\Sigma_0/3\). The maximizer of
+\(B_k\) lies above \(\Sigma_0/3\), where
+\(\bar{\mathcal G}=\mathcal G\), and solves
+\((\ln\mathcal G)'(V)+\tfrac{d}{dV}\ln(1-\sqrt{2k/V})=0\). The second
+term is \(\tfrac12\sqrt{2k}\,(\Sigma_0/3)^{-3/2}(1+O(\sqrt k))\) near
+\(\Sigma_0/3\), which gives
+\(V_k-\Sigma_0/3=\tfrac{2\Sigma_0^2}{9}\cdot\tfrac12\sqrt{2k}\,(3/\Sigma_0)^{3/2}+O(k)=\sqrt{2k\Sigma_0/3}+O(k)\).
+\end{proof}
+
+Three remarks delimit the theorem. First, \(V_\Delta\) in (E3) weights
+the error after auction \(t\) by \((1-q)q^{t-1}\). With the convention
+of Chapter~\ref{sec:strategic} the lifetime-weighted error is
+\(\Sigma_0-\sum_tq^th_t\ge V_\Delta\), and the bound with that error in
+place of \(V_\Delta\) is not claimed. Second, the cap \(c\) of
+Theorem~\ref{fl:thm:A}, which uses only the averaged innovation rate,
+gives the per-lot bound \(\sigma\sqrt{(\Sigma_0-V)/\nu}\) in the limit
+\(\Delta\downarrow0\), which at \(V=\Sigma_0/3\) exceeds
+\(G_{\max}\) by the factor \(2/\sqrt3\): a lot born with prior
+\(\Sigma_0>V\) cannot be traded at a constant rate forever, and the
+exact envelope is \eqref{fl:eq:env}. Third, \(V_k\) is the maximizer of a
+solvency envelope. No equilibrium of the deadline game with a capacity
+rent is solved here.
+
+\subsection{The regime map}
+
+\begin{center}\small
+\begin{tabular}{p{0.34\linewidth}p{0.58\linewidth}}
+\toprule
+Region & Floor or outcome\\
+\midrule
+Seasoned, \(a=0\), \(F\ge\bar c\) & no active solvent market\\
+Seasoned, \(a=0\), \(\beta<\beta_\star\) & \(\VJ/(\VI+\VIV)\) rises with \(\beta\); information wedge larger\\
+\(\beta=\beta_\star\) & compounding maximal, \(\VJ=y_\star(\VI+\VIV)\)\\
+\(\beta_\star<\beta<16/(5\sqrt5)\) & \(\VJ/(\VI+\VIV)\) falls; information wedge still larger\\
+\(\beta>16/(5\sqrt5)\) & capacity wedge larger\\
+any \(\beta\), \(\Delta>0\) small & floor rises by more than \(\Sigma\Delta/2\) to first order\\
+Seasoned, \(a>0\), \(\Delta\downarrow0\) & parts C and D of Theorem~\ref{jt:thm:joint}; \(\nu\) irrelevant\\
+Lot, \(\Sigma=a=0\) & envelope \eqref{fl:eq:env}; peak \(G_{\max}\) at \(\Sigma_0/3\), shifted by \(\sqrt{2k\Sigma_0/3}\) under a capacity rent\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(\beta_\star=0.6574\) and \(16/(5\sqrt5)=1.4311\) to four digits.
+
+\subsection{Scope and what remains open}\label{fl:sec:scope}
+
+\begin{enumerate}
+\item Two corners are solved: the seasoned market (Laws I, II and IV)
+and the lot with \(\Sigma=a=0\) (Law III). A market with \(\Sigma>0\)
+and \(P_0>V\) obeys Theorem~\ref{fl:thm:A}, but the bound is not shown
+to be sharp there, and no envelope that is exact for a moving
+fundamental with a deadline is known.
+\item The floors concern solvency. No equilibrium is solved in this
+section. Section~\ref{mod:jbs} solves the seasoned batch economy with
+research, capacity, a deadline and free entry in the symmetric linear
+class, proves that it lies on the budget surface, and computes
+equilibria of the deadline lot with a capacity rent and of one economy
+with all four costs active; for the last two there is no existence
+proof.
+\item Theorem~\ref{fl:thm:C} uses \(a=0\) and continuous trading. No
+analogue of \(y_\star\) is claimed for \(a>0\) or for \(\Delta>0\);
+whether \(\VJ\le y_\star(\VI+\VIV)\) holds for \(a>0\) is open.
+\item Theorem~\ref{fl:thm:B} needs Gaussian channels with a stationary
+start and condition {\rm(M)}, which fails for coarse batches. The exact
+floor without {\rm(M)} is open; \eqref{fl:eq:J} remains a valid bound.
+\item Capacities and precision rates are constant, research cost is
+linear in precision, and costs and revenue are survival-weighted flows.
+\item The closed form \eqref{jt:eq:closed} and the bound of Theorem~J3 at
+a constant value are results of earlier chapters. The batch inequalities
+with a research error, the reduction to the single ratio \(\beta\), the
+constant \(y_\star\), the batch derivative and the parametric envelope
+are added here. We know of no earlier statement of them; no systematic
+search of the literature has been made.
+\end{enumerate}
+\par\endgroup

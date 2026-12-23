@@ -1,0 +1,722 @@
+% ===== module ob: a two-account bond and a sharper lower bound for the single-bond limit =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\fD}{}\renewcommand{\fD}{\mathfrak D}
+\providecommand{\Rsb}{}\renewcommand{\Rsb}{R^{\mathrm{sb}}}
+\providecommand{\cG}{}\renewcommand{\cG}{\mathcal G}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\obk}{}\renewcommand{\obk}{\mathsf k}
+\providecommand{\obM}{}\renewcommand{\obM}{\mathsf M}
+\providecommand{\obe}{}\renewcommand{\obe}{\mathsf e}
+\section{A two-account bond and a sharper lower bound for the limit}\label{ob:sec}
+
+The explicit bond of Theorem~\ref{sa:thm:small} charges the flow
+statistic $B_H^+$ on every path. That reserves the amount
+$C_{\mathrm{flow}}(v)$ of the cap for order flow, leaves
+$C-C_{\mathrm{flow}}(v)$ for the mark, and bounds the best response to
+the mark test by a quadratic expansion in the size of that test. The
+question of this section is how much of the cap can be given to the
+mark. The bond studied here has two accounts. The flow account charges
+the whole cap when $B_H$ exceeds a small multiple of $H$ and nothing
+otherwise, so that it is silent under the recommended strategy in the
+limit. The mark account charges a test of one smoothed mark residual,
+built from order flow before and after the audit date.
+Theorem~\ref{ob:thm:main} bounds the guarantee of this bond from below,
+for all parameters under Assumption~5.4 and against all admissible
+strategies, by an expectation of an infimal convolution of the test
+with a quadratic penalty. The proof compares every strategy, path by
+path, with the strategy that follows the reference filter. It uses no
+expansion in the size of the test.
+
+At the benchmark calibration the right-hand side of
+Theorem~\ref{ob:thm:main} is certified in outward-rounded interval
+arithmetic to be at least $0.0073977$
+(Certificate~\ref{ob:num:bench}; computed lower bound
+$0.007399624127$), raising the certified lower endpoint from
+$0.0048387$ of Certificate~5.22 and lowering the ratio to the
+unchanged certified upper endpoint $0.0109828$ from $2.27$ to $1.485$.
+The certificate takes Theorem~\ref{ob:thm:main} as given and encloses
+the inputs of its right-hand side, evaluating $\operatorname{erf}$ by a
+positive-term interval series with an explicit geometric remainder. The
+theorem itself is asymptotic: it gives no rate and no bound at a finite
+horizon, and the value of the limit and an optimal bond remain unknown
+(Remark~\ref{ob:rem:status}).
+
+The setting and the notation are those of Section~\ref{sa:sec:setting},
+with Assumption~5.4 in force: the posted gain is $l_v$, $p=l_vU$ and
+$m=l_wU$ with $dU_t=-aU_t\,dt+dQ_t$, $U_0=0$ (Proposition~5.7),
+$y=\mu-m$, $d=\mu-p$, $\hat e=x-b_wy$, $\kappa_u=a+l_ub_u=\Sigma/u-a$
+and $s_u^2=\Sigma+\sigma^2l_u^2$. The constant $b_w^2/(4aT)$ of
+Section~\ref{sec:timing:charge} is written $h_w$, as in
+Section~\ref{ml:sec:set}. In this section $\lambda$ is a bound for the
+gain of a linear filter; it is neither a price-impact coefficient nor a
+probability vector.
+
+\subsection{A pathwise form of the empty-bond identity}
+\label{ob:sec:path}
+
+Let $\mathsf r=\sqrt{a^2+2aTl_v}$ and
+\[
+ P^+=\frac{a+Tl_v-\mathsf r}{2Tl_v^2},\qquad
+ \kappa_0(v)=s_v^2P^+-kT-J(w).
+\]
+$P^+$ is the smaller root of $2Tl_v^2P^2-2(a+Tl_v)P+T/2=0$, and
+$P^+=P_-+q_v$ in the notation of Theorem~\ref{ml:thm:zero}. By
+\eqref{ml:eq:zero},
+\begin{equation}\label{ob:eq:kappa0}
+ \kappa_0(v)=\Rsb_\infty(v,0)-G(v)=-\fD_\infty(v,0)>0 .
+\end{equation}
+The number $\kappa_0(v)$ is the amount by which the best response to
+the posted gain, when no bond is posted, exceeds $G(v)$.
+
+\begin{lemma}[pathwise bound without a bond]\label{ob:lem:path}
+Let Assumption~5.4 hold. For every admissible $x$, almost surely,
+\begin{equation}\label{ob:eq:path}
+ \int_0^H\Bigl[x_td_t-\frac{x_t^2}{2T}-kT\Bigr]dt
+ \le H\bigl(J(w)+\kappa_0(v)\bigr)+P^+\mu_0^2+N_H ,
+\end{equation}
+where $N_H=2P^+\int_0^Hd_t\,dB_t$ with
+$B=\sqrt\Sigma\,W^\mu-l_v\sigma W^z$, and
+$\E N_H^2=4(P^+)^2s_v^2\,\E\int_0^Hd_t^2\,dt$.
+\end{lemma}
+
+\begin{proof}
+The mispricing satisfies $dd_t=-(ad_t+l_vx_t)\,dt+dB_t$ with
+$\langle B\rangle_t=s_v^2t$ and $d_0=\mu_0$, because $p_0=0$. By
+It\^o's formula,
+\[
+ x_td_t\,dt-\frac{x_t^2}{2T}\,dt+d\bigl(P^+d_t^2\bigr)
+ =\Bigl[(1-2P^+l_v)x_td_t-\frac{x_t^2}{2T}-2aP^+d_t^2+s_v^2P^+\Bigr]dt
+ +2P^+d_t\,dB_t .
+\]
+Completing the square in $x_t$, the bracket equals
+\[
+ s_v^2P^+-\frac1{2T}\bigl(x_t-T(1-2P^+l_v)d_t\bigr)^2
+ +\Bigl[\frac T2(1-2P^+l_v)^2-2aP^+\Bigr]d_t^2 ,
+\]
+and the last coefficient vanishes by the quadratic equation for $P^+$.
+Integrate over $[0,H]$, drop the square and the term $-P^+d_H^2$, and
+use $s_v^2P^+-kT=J(w)+\kappa_0(v)$. The integrand of $N_H$ is square
+integrable because $\E\int_0^H(x_t^2+d_t^2)\,dt<\infty$, which gives the
+second moment.
+\end{proof}
+
+Taking expectations in \eqref{ob:eq:path} gives the upper half of the
+first equality in \eqref{ml:eq:zero}. What is used below is that the
+inequality holds on every path, so that it can be applied on an event.
+
+\subsection{The bond}\label{ob:sec:bond}
+
+Fix an integer $n\ge1$, real numbers $c_0,\dots,c_n$ and positive
+numbers $r_0,\dots,r_n$. The two-sided kernel
+\[
+ \obk(u)=c_0e^{-r_0u}\quad(u\ge0),\qquad
+ \obk(u)=\sum_{j=1}^nc_je^{r_ju}\quad(u<0),
+\]
+defines the smoothed estimate
+\[
+ \hat m_t=\int_0^H\obk(t-s)\,dQ_s
+ =c_0\int_0^te^{-r_0(t-s)}dQ_s+\sum_{j=1}^nc_j\int_t^He^{-r_j(s-t)}dQ_s ,
+ \qquad0\le t\le H .
+\]
+The integrands are deterministic and smooth, so the integrals are
+defined path by path through integration by parts, and
+$(t,Q)\mapsto\hat m_t$ is a measurable function of $t$ and of the path
+$Q_{[0,H]}$. When the dependence on the path matters it is written
+$\hat m_t(Q)$. Put
+\begin{gather*}
+ \hat\obk(z)=\frac{c_0}{r_0+z}+\sum_{j=1}^n\frac{c_j}{r_j-z}
+ \quad(\operatorname{Re}z=0),\qquad
+ \Vert\obk\Vert_2^2=\frac{c_0^2}{2r_0}
+ +\sum_{i,j=1}^n\frac{c_ic_j}{r_i+r_j},\\
+ \mathsf b(u)=\frac{c_0}{r_0+a}+\sum_{j=1}^n\frac{c_j}{r_j+\kappa_u},
+ \qquad
+ \mathsf v(u)=\frac\Sigma{2a}+\sigma^2\Vert\obk\Vert_2^2
+ -2\sigma^2l_u\,\mathsf b(u)\qquad(u\in\{v,w\}),
+\end{gather*}
+and let $\lambda>0$ satisfy
+\begin{equation}\label{ob:eq:gain}
+ \lambda\ge\sup_{\omega\in\R}\Bigl|\hat\obk(i\omega)\,
+ \frac{a+i\omega}{\kappa_w+i\omega}\Bigr| .
+\end{equation}
+Lemma~\ref{ob:lem:var} below shows that $\mathsf v(u)$ is the
+stationary variance of $\mu_t-\hat m_t$ when the trader follows the
+filter with gain $l_u$, so $\mathsf v(u)\ge0$; $Z_u$ denotes a centred
+Gaussian variable with variance $\mathsf v(u)$.
+
+Let $\psi:\R\to[0,1]$ be measurable, $\psi_\tau(z)=\E\psi(z+\tau\zeta)$,
+and
+\begin{equation}\label{ob:eq:M}
+ \obM_\lambda(z)=\inf_{\delta\in\R}\Bigl[\frac{\delta^2}{2T\lambda^2}
+ +C\,\psi_\tau(z-\delta)\Bigr],\qquad z\in\R .
+\end{equation}
+The function $\psi_\tau$ is Lipschitz with constant
+$\sqrt{2/\pi}/\tau$. The choice $\delta=0$ gives
+$0\le\obM_\lambda\le C\psi_\tau\le C$, and the infimum may be restricted
+to $|\delta|\le\lambda\sqrt{2TC}$, so $\obM_\lambda$ is continuous. For
+$\lambda'\ge\lambda$,
+\begin{equation}\label{ob:eq:Mmono}
+ \frac{\lambda^2}{\lambda'^2}\,\obM_\lambda\le\obM_{\lambda'}
+ \le\obM_\lambda ,\qquad\text{hence}\qquad
+ 0\le\obM_\lambda-\obM_{\lambda'}\le
+ C\Bigl(1-\frac{\lambda^2}{\lambda'^2}\Bigr),
+\end{equation}
+because the bracket in \eqref{ob:eq:M} for $\lambda'$ is at least
+$\lambda^2/\lambda'^2$ times the bracket for $\lambda$.
+
+For $\varepsilon>0$ let $r_*=\min_{1\le j\le n}r_j$ and
+$L=L_H=(\log H)/r_*$, and take $H$ so large that $2L<H$. The
+\emph{two-account bond} is
+\begin{equation}\label{ob:eq:bond}
+ F_H=\begin{cases}
+ HC,&B_H>\varepsilon H,\\
+ HC\,\psi(Y_S-\hat m_S),&B_H\le\varepsilon H\ \text{and}\ S\in[L,H-L],\\
+ 0,&\text{otherwise,}
+ \end{cases}
+\end{equation}
+with $B_H$ the flow statistic \eqref{eq:vt:BH}. Both $B_H$ and
+$\hat m_S$ are measurable functions of $(Q_{[0,H]},S)$, so
+$F_H\in\cF_H(C)$.
+
+\subsection{The guarantee}\label{ob:sec:main}
+
+\begin{theorem}[two-account bond]\label{ob:thm:main}
+Let Assumption~5.4 hold and $C\ge0$. For every kernel $\obk$ as above,
+every $\lambda$ with \eqref{ob:eq:gain} and every measurable
+$\psi:\R\to[0,1]$,
+\begin{equation}\label{ob:eq:main}
+ \fD_\infty(v,C)=\lim_{H\to\infty}\fD_H(v,C)\ge
+ \min\bigl\{\E\,\obM_\lambda(Z_w),\;C-\kappa_0(v)\bigr\}
+ -C\,\E\,\psi_\tau(Z_v) .
+\end{equation}
+Moreover, if Assumption~5.4 holds at every point of a compact interval
+$I$, then
+\[
+ \lim_{H\to\infty}\inf_{v\in I}\fD_H(v,C)\ge\inf_{v\in I}\Bigl[
+ \min\bigl\{\E\,\obM_\lambda(Z_w),\;C-\kappa_0(v)\bigr\}
+ -C\,\E\,\psi_\tau(Z_v)\Bigr].
+\]
+\end{theorem}
+
+By \eqref{ob:eq:kappa0} and Theorem~\ref{ml:thm:zero},
+$\fD_\infty(v,C)\le C-\kappa_0(v)$ for every bond, so the second entry
+of the minimum is not a loss of the method. It enters through the flow
+account: a strategy that trips the flow test pays the whole cap and can
+gain at most $\kappa_0(v)$ more than $G(v)$.
+
+The proof uses three lemmas. The first is the stationary covariance
+structure of mark and order flow under a filter strategy.
+
+\begin{lemma}[variance of the smoothed residual]\label{ob:lem:var}
+Let Assumption~5.4 hold.
+\begin{enumerate}
+\item Under the recommended strategy $x^0$,
+ $\mu_t-\hat m_t$ is centred Gaussian for every $t\in[0,H]$, and
+ $\sup_{L\le t\le H-L}|\operatorname{Var}_0(\mu_t-\hat m_t)
+ -\mathsf v(v)|\to0$ as $H\to\infty$.
+\item Let $y^w$ solve
+ $dy^w_t=-\kappa_wy^w_t\,dt+\sqrt\Sigma\,dW^\mu_t-l_w\sigma\,dW^z_t$,
+ $y^w_0=\mu_0$, and put
+ \[
+ Q^w_t=\int_0^tb_wy^w_s\,ds+\sigma W^z_t,\qquad
+ \obe_t=\mu_t-\hat m_t(Q^w).
+ \]
+ Then $Q^w$ is the order flow of the admissible strategy $x=b_wy$, for
+ which $\hat e\equiv0$ and $y=y^w$. The process $\obe$ is centred
+ Gaussian,
+ $\sup_{L\le t\le H-L}|\operatorname{Var}\obe_t-\mathsf v(w)|\to0$ as
+ $H\to\infty$, and there are constants $c,\vartheta>0$, independent of
+ $H$, with $|\operatorname{Cov}(\obe_s,\obe_t)|\le ce^{-\vartheta|t-s|}$
+ for all $s,t\in[0,H]$.
+\end{enumerate}
+In statement~(1) the convergence is uniform for $v$ in a compact
+interval on which Assumption~5.4 holds (statement~(2) does not depend
+on $v$).
+\end{lemma}
+
+\begin{proof}
+(1) By Lemma~5.8 with $\tilde l\equiv l_v$, under $x^0$ the triple
+$(\mu,p,Q)$ is Gaussian, $Q/\sigma$ is a Brownian motion,
+$p_t=l_v\int_0^te^{-a(t-s)}dQ_s$ is the conditional mean of $\mu_t$
+given $\cF^Q_t$, and $d_t=\mu_t-p_t$ is independent of $\cF^Q_t$ with
+variance $V_t=v-(v-v_0)e^{-2at}$. For $s<t$ the It\^o isometry gives
+$\operatorname{Cov}(\mu_t,dQ_s)=\sigma^2l_ve^{-a(t-s)}ds$. For $s>t$,
+$dQ_s=\sigma^2l_vV_s^{-1}d_s\,ds+\sigma\,dW^z_s$, the increment $dW^z_s$
+is independent of $\mu_t$, and
+$\E[\mu_td_s]=\E[d_td_s]$ because $p_t$ is $\cF^Q_s$-measurable. Under
+$x^0$ the mispricing solves
+$dd_s=-(a+\sigma^2l_v^2/V_s)d_s\,ds+dB_s$, so
+\[
+ \operatorname{Cov}(\mu_t,dQ_s)=\sigma^2l_v\,\frac{V_t}{V_s}
+ \exp\Bigl(-\int_t^s\Bigl(a+\frac{\sigma^2l_v^2}{V_r}\Bigr)dr\Bigr)ds
+ \qquad(s>t).
+\]
+Since $v_0\le V_r\le v$ and $v-V_r\le(v-v_0)e^{-2ar}$, the rate in the
+exponent is at least $\kappa_v$ and differs from it by at most
+$\sigma^2l_v^2(v-v_0)e^{-2ar}/v_0^2$. Hence for $t\ge L$ this covariance
+density differs from $\sigma^2l_ve^{-\kappa_v(s-t)}$ by at most
+$c\,e^{-2aL}e^{-\kappa_v(s-t)}$. With
+$\operatorname{Var}\mu_t=\Sigma/(2a)+(v_0-\Sigma/(2a))e^{-2at}$ and
+$\operatorname{Var}\hat m_t=\sigma^2\int_0^H\obk(t-s)^2ds$,
+\[
+ \operatorname{Var}_0(\mu_t-\hat m_t)=\operatorname{Var}\mu_t
+ +\sigma^2\!\int_0^H\!\obk(t-s)^2ds
+ -2\!\int_0^H\!\obk(t-s)\operatorname{Cov}(\mu_t,dQ_s),
+\]
+and for $L\le t\le H-L$ the three terms differ from $\Sigma/(2a)$,
+$\sigma^2\Vert\obk\Vert_2^2$ and
+\[
+ 2\sigma^2l_v\Bigl[\int_0^\infty c_0e^{-(r_0+a)u}du
+ +\sum_{j=1}^n\int_0^\infty c_je^{-(r_j+\kappa_v)u}du\Bigr]
+ =2\sigma^2l_v\,\mathsf b(v)
+\]
+by at most $c\,e^{-\min\{a,r_0,r_*\}L}$. The constants are continuous
+in $v$.
+
+(2) With $x=b_wy$ the residual of the reference filter solves
+$dy=(-ay-l_wx)\,dt+\sqrt\Sigma\,dW^\mu-l_w\sigma\,dW^z$, which is the
+equation of $y^w$, and $dQ=b_wy\,dt+\sigma\,dW^z$; the strategy is
+admissible because the system is linear. The pair $(\mu,y^w)$ is a
+linear system with constant coefficients and negative rates $-a$ and
+$-\kappa_w$, driven by $(W^\mu,W^z)$ and started from $\mu_0$. The
+kernel $\obk$ decays exponentially on both sides. Therefore
+\[
+ \obe_t=\mathsf g^0_t\,\mu_0+\int_0^H\mathsf g^\mu_t(u)\,dW^\mu_u
+ +\int_0^H\mathsf g^z_t(u)\,dW^z_u
+\]
+with deterministic kernels that satisfy
+$|\mathsf g^0_t|\le c\,e^{-\vartheta t}$ and
+$|\mathsf g^\mu_t(u)|+|\mathsf g^z_t(u)|\le c\,e^{-\vartheta|t-u|}$ for
+every $\vartheta<\min\{a,\kappa_w,r_0,r_*\}$ and a constant $c$
+independent of $H$. This gives the Gaussian law and the covariance
+bound, with $\vartheta$ halved. For the variance, consider first the
+same system started from $\mu_0\sim N(0,w)$. Since
+$A(w)=\sigma^2l_w^2$, Lemma~5.8 with initial variance $w$ and
+$\tilde l\equiv l_w$ then has $\tilde W\equiv w$ and
+$\alpha\equiv b_w$, so it describes exactly this system: $Q^w/\sigma$
+is a Brownian motion, $y^w_t$ is independent of $\cF^{Q^w}_t$ with
+variance $w$, and, as in (1) with $V\equiv w$,
+$\operatorname{Cov}(\mu_t,dQ^w_s)$ equals
+$\sigma^2l_we^{-a(t-s)}ds$ for $s<t$ and
+$\sigma^2l_we^{-\kappa_w(s-t)}ds$ for $s>t$. The computation in (1)
+gives $\operatorname{Var}\obe_t\to\mathsf v(w)$ uniformly on
+$[L,H-L]$. Changing the variance of $\mu_0$ from $w$ to $v_0$ changes
+$\operatorname{Var}\obe_t$ by $(v_0-w)(\mathsf g^0_t)^2$, which is at
+most $c\,e^{-2\vartheta L}$ for $t\ge L$.
+\end{proof}
+
+The second lemma is the comparison. It is deterministic.
+
+\begin{lemma}[shift of the smoothed residual]\label{ob:lem:shift}
+Let $x$ be admissible with order flow $Q$, let $Q^w$ and $\obe$ be as
+in Lemma~\ref{ob:lem:var}(2), and $\hat e=x-b_wy$. There is a constant
+$c_\varrho$ that depends only on the kernel and on $(b_w,l_w,\kappa_w)$
+such that, on every path, there is a measurable function $\Delta'$ on
+$[L,H-L]$ with
+\[
+ \mu_t-\hat m_t(Q)=\obe_t-\Delta'_t\quad(L\le t\le H-L),\qquad
+ \int_L^{H-L}\Delta_t'^2\,dt\le\lambda_H^2\int_0^H\hat e_t^2\,dt,
+ \qquad\lambda_H=\lambda+\frac{c_\varrho}{\sqrt H} .
+\]
+\end{lemma}
+
+\begin{proof}
+From $dy=(-\kappa_wy-l_w\hat e)\,dt+\sqrt\Sigma\,dW^\mu-l_w\sigma\,dW^z$
+and the equation of $y^w$,
+$y_t-y^w_t=-l_w\int_0^te^{-\kappa_w(t-s)}\hat e_s\,ds$. Let
+$\bar e=\hat e\,\mathbf 1_{[0,H]}$ and
+\[
+ (\mathsf G\bar e)_t=\bar e_t-b_wl_w\int_{-\infty}^te^{-\kappa_w(t-s)}
+ \bar e_s\,ds,\qquad t\in\R .
+\]
+Then $d(Q_t-Q^w_t)=(b_w(y_t-y^w_t)+\hat e_t)\,dt
+=(\mathsf G\bar e)_t\,dt$ on $[0,H]$. The operator $\mathsf G$ is a
+convolution on $L^2(\R)$ with transfer function
+$1-b_wl_w/(\kappa_w+i\omega)=(a+i\omega)/(\kappa_w+i\omega)$, because
+$\kappa_w=a+l_wb_w$. Hence, for $t\in[0,H]$,
+\[
+ \hat m_t(Q)-\hat m_t(Q^w)=\int_0^H\obk(t-s)(\mathsf G\bar e)_s\,ds
+ =\Delta_t-\varrho_t,\qquad
+ \Delta=\obk*\mathsf G\bar e,\quad
+ \varrho_t=\int_H^\infty\obk(t-s)(\mathsf G\bar e)_s\,ds ,
+\]
+since $\mathsf G\bar e$ vanishes on $(-\infty,0)$. By Plancherel's
+theorem and \eqref{ob:eq:gain},
+$\Vert\Delta\Vert_{L^2(\R)}\le\lambda\Vert\bar e\Vert_{L^2}$. For
+$s>H$, by the Cauchy--Schwarz inequality,
+\[
+ |(\mathsf G\bar e)_s|=b_wl_w\Bigl|\int_0^He^{-\kappa_w(s-u)}
+ \hat e_u\,du\Bigr|
+ \le\frac{b_wl_w}{\sqrt{2\kappa_w}}\,e^{-\kappa_w(s-H)}
+ \Vert\bar e\Vert_{L^2},
+\]
+and for $t\le H-L<s$ one has
+$|\obk(t-s)|\le\bar c\,e^{-r_*(s-t)}\le\bar c\,e^{-r_*L}e^{-r_*(s-H)}$
+with $\bar c=\sum_{j\ge1}|c_j|$. Since $e^{-r_*L}=1/H$,
+\[
+ |\varrho_t|\le\frac{\bar c\,b_wl_w}{\sqrt{2\kappa_w}\,(r_*+\kappa_w)}
+ \cdot\frac{\Vert\bar e\Vert_{L^2}}H\qquad(t\le H-L).
+\]
+Put $\Delta'=(\Delta-\varrho)\mathbf 1_{[L,H-L]}$ and let $c_\varrho$
+be the first factor on the right. The $L^2$ norm of $\varrho$ on an
+interval of length at most $H$ is at most
+$c_\varrho\Vert\bar e\Vert_{L^2}/\sqrt H$.
+\end{proof}
+
+The third lemma is a law of large numbers for the reference residual.
+
+\begin{lemma}[time averages of the reference residual]\label{ob:lem:erg}
+With $\obe$ as in Lemma~\ref{ob:lem:var}(2) and $\lambda_H$ as in
+Lemma~\ref{ob:lem:shift},
+\[
+ \mathsf W_H=\frac1H\int_L^{H-L}\obM_{\lambda_H}(\obe_t)\,dt
+ \longrightarrow\E\,\obM_\lambda(Z_w)\qquad\text{in mean square as }
+ H\to\infty .
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{ob:eq:Mmono},
+$|\obM_{\lambda_H}-\obM_\lambda|\le C(1-\lambda^2/\lambda_H^2)\to0$
+uniformly, so it suffices to treat $\obM_\lambda$, which is continuous
+with values in $[0,C]$. By Lemma~\ref{ob:lem:var}(2) the law of
+$\obe_t$ is centred Gaussian with variance tending to $\mathsf v(w)$
+uniformly on $[L,H-L]$, and $L/H\to0$, so
+$\E\mathsf W_H\to\E\obM_\lambda(Z_w)$. If $\mathsf v(w)=0$ then
+$\obe_t\to0$ in mean square uniformly on $[L,H-L]$ and the claim follows
+from the continuity of $\obM_\lambda$ at $0$. Otherwise
+$\operatorname{Var}\obe_t\ge\mathsf v(w)/2$ on $[L,H-L]$ for large
+$H$, and the correlation coefficient of $(\obe_s,\obe_t)$ is at most
+$2c\,e^{-\vartheta|t-s|}/\mathsf v(w)$ in absolute value. For a centred
+Gaussian pair $(X,Y)$ with correlation coefficient $\varrho'$ and
+bounded measurable $f,g$, the expansion of the bivariate normal density
+in Hermite polynomials \citep{mehler1866} gives
+$|\operatorname{Cov}(f(X),g(Y))|\le|\varrho'|\,
+(\operatorname{Var}f(X)\operatorname{Var}g(Y))^{1/2}$. Therefore
+\[
+ \operatorname{Var}\mathsf W_H\le\frac{C^2}{H^2}\int_L^{H-L}\!\!\int_L^{H-L}
+ \frac{2c}{\mathsf v(w)}\,e^{-\vartheta|t-s|}\,ds\,dt
+ \le\frac{4cC^2}{\vartheta\,\mathsf v(w)\,H}\to0 .
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ob:thm:main}]
+The limit exists by Theorem~\ref{ml:thm:limit}. Write
+$\mathsf m_*=\min\{\E\obM_\lambda(Z_w),C-\kappa_0(v)\}$, so that
+$\mathsf m_*\le C$. For an admissible $x$ put
+\[
+ \Theta_H(x)=G(v)-g_H(x)+\frac{\E_xF_H-\E_0F_H}H .
+\]
+By Definition~5.18, $\fD_H(v,C)\ge G(v)-\Phi_H(F_H)=\inf_x\Theta_H(x)$.
+Below, $c$ denotes constants that depend on the parameters and the
+kernel but not on $x$, $H$ or $\varepsilon$, and $o(1)$ denotes
+quantities that tend to $0$ as $H\to\infty$ for fixed $\varepsilon$,
+uniformly in $x$. All such constants and rates are bounded for $v$ in a
+compact interval on which Assumption~5.4 holds, because they are
+continuous functions of $v$ there.
+
+\emph{The recommended strategy.} Under $x^0$ the order flow is $\sigma$
+times a Brownian motion, so $\E_0B_H^2\le(l_v-l_w)^2\sigma^4H/(2a)$ by
+the proof of Proposition~5.7(iii), and
+$P_0(B_H>\varepsilon H)\le c/(\varepsilon^2H)$. Since $S$ and $\zeta$
+are independent of $(\mu,Q)$,
+\[
+ \frac{\E_0F_H}H\le C\,P_0(B_H>\varepsilon H)
+ +\frac CH\int_L^{H-L}\E_0\,\psi_\tau(\mu_t-\hat m_t)\,dt .
+\]
+By Lemma~\ref{ob:lem:var}(1) and the Lipschitz continuity of
+$\psi_\tau$, the integrand tends to $\E\psi_\tau(Z_v)$ uniformly on
+$[L,H-L]$. Hence
+\begin{equation}\label{ob:eq:rec}
+ \frac{\E_0F_H}H\le C\,\E\,\psi_\tau(Z_v)+o(1).
+\end{equation}
+
+\emph{Reduction and energy.} If $g_H(x)\le G(v)-2C$, then
+$\Theta_H(x)\ge2C-C=C\ge\mathsf m_*-C\,\E\psi_\tau(Z_v)$, because
+$0\le F_H\le HC$. So let $g_H(x)>G(v)-2C\ge-2C$. By
+Lemma~\ref{sa:lem:energy} with $M=2C$,
+\[
+ \E\int_0^H\bigl(\hat e_t^2+x_t^2\bigr)\,dt\le c\,(1+H).
+\]
+The proof of that lemma also gives $\E\int_0^Hy_t^2\,dt\le c\,(1+H)$.
+Since $U_t=\int_0^te^{-a(t-s)}(x_s\,ds+\sigma\,dW^z_s)$, Young's
+inequality gives $\E\int_0^HU_t^2\,dt\le c\,(1+H)$, and
+$d=y-(l_v-l_w)U$. Consequently the martingale $M_H$ of Theorem~5.6 with
+$p=l_vU$, whose integrands are linear in $(y,U)$, and the martingale
+$N_H$ of Lemma~\ref{ob:lem:path} satisfy
+\begin{equation}\label{ob:eq:mart}
+ \E M_H^2+\E N_H^2\le c\,(1+H).
+\end{equation}
+
+\emph{The flow account.} Let $A=\{B_H>\varepsilon H\}$ and
+$\mathsf q=P_x(A)$. On $A$ apply \eqref{ob:eq:path}. On the complement
+$A^c$ apply the charge identity \eqref{eq:vt:charge} with $p=l_vU$, in
+which $\int_0^H(m_t-p_t)\,dQ_t=B_H\le\varepsilon H$, and drop
+$-h_wy_H^2$. Since $y_0=\mu_0$, taking expectations gives
+\[
+ \Pi(x;l_v)\le HJ(w)+\mathsf q\,\kappa_0(v)H+\varepsilon H
+ -\frac1{2T}\,\E\Bigl[\mathbf 1_{A^c}\int_0^H\hat e_t^2\,dt\Bigr]
+ +(P^++h_w)v_0+\E\bigl[\mathbf 1_AN_H\bigr]
+ +\E\bigl[\mathbf 1_{A^c}M_H\bigr].
+\]
+The event $A$ is determined by the whole path, so the last two
+expectations do not vanish in general. By the Cauchy--Schwarz
+inequality and \eqref{ob:eq:mart} each is at most $c\sqrt{1+H}$ in
+absolute value. With $\Pi(x^0;l_v)\ge HJ(v)-K_v$ (Corollary~5.10),
+\begin{equation}\label{ob:eq:flow1}
+ G(v)-g_H(x)\ge-\mathsf q\,\kappa_0(v)-\varepsilon
+ +\E\Bigl[\mathbf 1_{A^c}\frac1{2TH}\int_0^H\hat e_t^2\,dt\Bigr]+o(1).
+\end{equation}
+For the charge, $S$ is uniform on $(0,H)$ and $(S,\zeta)$ is
+independent of $(\mu,Q)$ under every admissible strategy, and $A$ is an
+event of the path $Q$, so
+\begin{equation}\label{ob:eq:flow2}
+ \frac{\E_xF_H}H=C\,\mathsf q+\E\Bigl[\mathbf 1_{A^c}\frac CH
+ \int_L^{H-L}\psi_\tau\bigl(\mu_t-\hat m_t(Q)\bigr)\,dt\Bigr].
+\end{equation}
+
+\emph{Comparison.} By Lemma~\ref{ob:lem:shift} and the definition
+\eqref{ob:eq:M}, on every path
+\begin{align*}
+ \frac1{2T}\int_0^H\hat e_t^2\,dt
+ +C\int_L^{H-L}\psi_\tau\bigl(\mu_t-\hat m_t(Q)\bigr)dt
+ &\ge\int_L^{H-L}\Bigl[\frac{\Delta_t'^2}{2T\lambda_H^2}
+ +C\,\psi_\tau(\obe_t-\Delta'_t)\Bigr]dt\\
+ &\ge\int_L^{H-L}\obM_{\lambda_H}(\obe_t)\,dt=H\,\mathsf W_H .
+\end{align*}
+Adding \eqref{ob:eq:flow1} and \eqref{ob:eq:flow2},
+\[
+ G(v)-g_H(x)+\frac{\E_xF_H}H\ge\mathsf q\,\bigl(C-\kappa_0(v)\bigr)
+ +\E\bigl[\mathbf 1_{A^c}\mathsf W_H\bigr]-\varepsilon+o(1).
+\]
+
+\emph{Limit.} The variable $\mathsf W_H$ does not depend on $x$. By
+Lemma~\ref{ob:lem:erg} and the Cauchy--Schwarz inequality,
+$|\E[\mathbf 1_{A^c}(\mathsf W_H-\E\obM_\lambda(Z_w))]|\le
+\Vert\mathsf W_H-\E\obM_\lambda(Z_w)\Vert_{L^2}=o(1)$, so
+$\E[\mathbf 1_{A^c}\mathsf W_H]=(1-\mathsf q)\,\E\obM_\lambda(Z_w)+o(1)$.
+A convex combination is at least the minimum of its two terms. With
+\eqref{ob:eq:rec},
+\[
+ \Theta_H(x)\ge\mathsf m_*-C\,\E\,\psi_\tau(Z_v)-\varepsilon+o(1)
+\]
+for every admissible $x$ in the second case, and without the error
+terms in the first. Take the infimum over $x$, let $H\to\infty$ and
+then $\varepsilon\downarrow0$. For the statement on $I$, the same bond
+is used for each $v\in I$, with $B_H$ formed with the gain $l_v$, and
+the error terms are uniform on $I$; the limit of the infimum exists by
+Corollary~\ref{ml:cor:prop}(3).
+\end{proof}
+
+\begin{remark}[what the comparison allows]\label{ob:rem:anticip}
+Lemma~\ref{ob:lem:shift} and the comparison step hold path by path and
+do not use that $\hat e$ is adapted. The bound \eqref{ob:eq:main} is
+therefore also a bound against a deviator who chooses the difference
+$\hat e$ with knowledge of the whole path of the noises, as far as the
+mark account is concerned. Adaptedness enters only through the
+martingale terms of the flow account. A version of the comparison that
+exploits adaptedness would give a larger bound for the same bond; none
+is proved here.
+\end{remark}
+
+\begin{remark}[transport form]\label{ob:rem:ot}
+Put $\obM^0_\lambda(z)=\inf_\delta[\delta^2/(2T\lambda^2)
++C\psi(z-\delta)]$. Taking the expectation over $\zeta$ outside the
+infimum in \eqref{ob:eq:M} gives
+$\obM_\lambda(z)\ge\E\obM^0_\lambda(z+\tau\zeta)$, so the right-hand
+side of \eqref{ob:eq:main} is at least
+\[
+ \min\bigl\{\E\,\obM^0_\lambda(X_w),\,C-\kappa_0(v)\bigr\}
+ -C\,\E\,\psi(X_v),\qquad
+ X_u\sim N\bigl(0,\mathsf v(u)+\tau^2\bigr).
+\]
+For the cost
+$\mathsf c(z,z')=\min\{(z-z')^2/(2T\lambda^2),C\}$ one has
+$\obM^0_\lambda(z)-C\psi(z')\le\mathsf c(z,z')$ for all $z,z'$,
+because $\obM^0_\lambda\le C\psi\le C$ and $\psi\ge0$. By Kantorovich
+duality for a bounded continuous cost, in which the dual potentials may
+be taken as a conjugate pair with oscillation at most $C$, the supremum
+of $\E\obM^0_\lambda(X_w)-C\E\psi(X_v)$ over measurable
+$\psi:\R\to[0,1]$ equals the optimal transport cost between the laws
+of $X_w$ and $X_v$ for the cost $\mathsf c$. In this weaker form the
+guarantee of the mark account is a transport distance between the
+laws of the noisy smoothed residual under the reference filter and
+under the recommended one. For $\lambda\to\infty$ the cost tends to
+$C\,\mathbf 1_{\{z\ne z'\}}$ and the transport cost to $C$ times the
+total variation distance. The bound \eqref{ob:eq:main} itself, with
+the expectation over $\zeta$ inside the infimum, is larger.
+\end{remark}
+
+\begin{remark}[comparison with Theorem~\ref{sa:thm:small}]
+\label{ob:rem:why}
+Both bonds test the flow statistic $B_H$ and a mark residual. In
+Theorem~\ref{sa:thm:small} the flow account is $B_H^+$, which is
+charged in proportion and may use up to $C_{\mathrm{flow}}(v)H$, so the
+mark test has size at most $C-C_{\mathrm{flow}}(v)$; the residual is
+the filtered one, $Y_S-m_S$; and the best response is bounded through a
+Poisson equation, which costs the term
+$\tfrac12Tl_w^2\Lambda_w^2c^2$. In \eqref{ob:eq:bond} the flow account
+is all or nothing and costs nothing under the recommended strategy in
+the limit, so the whole cap $C$ is available to the mark; the residual
+is smoothed with order flow from both sides of the audit date; and the
+infimal convolution \eqref{ob:eq:M} is the exact pathwise minimum of
+control cost plus charge for a shift of given $L^2$ size. The price is
+that the flow account relies on the concentration of $B_H/H$, so that
+the bound is asymptotic, whereas \eqref{sa:eq:small} holds at every
+horizon. The ingredients (a completion of squares, an $L^2$ gain bound
+for a linear filter, an infimal convolution) are classical, and no
+claim of novelty is made for the method; a targeted search of the
+continuous-time enforcement literature found no earlier statement of
+the two-account flow-and-smoothed-mark bond or of
+Theorem~\ref{ob:thm:main}.
+\end{remark}
+
+\subsection{Benchmark evaluation}\label{ob:sec:num}
+
+The benchmark is that of Remark~5.17 with $\tau=0.10$, $C=0.05$ and
+$I=[0.18,0.22]$. Take $n=2$,
+\begin{gather*}
+ (c_0,c_1,c_2)=(0.953,\ 2.39,\ -1.42),\qquad
+ (r_0,r_1,r_2)=(0.2993,\ 3.786,\ 2.258),\qquad\lambda=0.4805,\\
+ \psi(z)=0.272\,\mathbf 1_{\{|z|>0.364\}}
+ +0.388\,\mathbf 1_{\{|z|>0.569\}}
+ +0.340\,\mathbf 1_{\{|z|>0.773\}} .
+\end{gather*}
+The bond does not depend on $v$ except through the gain $l_v$ in $B_H$.
+
+\begin{certificate}[the two-account bond at the benchmark]
+\label{ob:num:bench}
+With the kernel, the gain bound and the test above, enclosing every
+input on the right-hand side of Theorem~\ref{ob:thm:main} in
+outward-rounded interval arithmetic (\texttt{mpmath.iv} at $136$-bit
+working precision, single process, $224\,$s; distributed in
+\texttt{verification/\allowbreak generators/\allowbreak ob\_bond})
+certifies
+\begin{equation}\label{ob:eq:num}
+ \lim_{H\to\infty}\inf_{v\in I}\fD_H(v,0.05)\ge0.0073977 ,
+\end{equation}
+with computed lower endpoint $0.007399624127$ (margin
+$1.92\times10^{-6}$). Theorem~\ref{ob:thm:main} itself is taken as
+given. Because \texttt{mpmath.iv} provides no interval error function,
+$\operatorname{erf}(x)$ for $x\ge0$ is enclosed by the positive-term
+series $(2/\sqrt\pi)e^{-x^2}\sum_{n\ge0}2^nx^{2n+1}/(2n+1)!!$ truncated
+once $2x^2/(2n+3)\le\tfrac12$ with explicit geometric remainder at most
+twice the next term, and by $\operatorname{erfc}(x)\le e^{-x^2}$ for
+$x\ge6.5$. The individual steps are enclosed as follows.
+\begin{enumerate}
+\item \emph{Calibration roots and Assumption~5.4.} Monotonicity on
+ $400$ panels and bisection enclose the calibration quantities
+ \begin{gather*}
+ v_0\in[0.160384346142428825,\,0.160384346142428826],\\
+ T\in[7.506678664573357212,\,7.506678664573360001],\\
+ w\in[0.436726246586028832,\,0.436726246588029011],\\
+ J(w)\in[0.371163821582,\,0.371163821584],
+ \end{gather*}
+ where the interval for $T$ covers both the exact root and the printed
+ $15$-digit literal, and verify Assumption~5.4 on $I$ with
+ $\underline v=0.10$.
+\item \emph{Gain bound, exact rational Sturm count.} Condition
+ \eqref{ob:eq:gain} with $\lambda=0.4805$ reduces to the positivity on
+ $[0,\infty)$ of a quartic polynomial in $\omega^2$ with rational
+ coefficients, verified by a Sturm sequence over $\mathbb Q$ using the
+ exact rational lower endpoint $1.989763914609227291$ of the enclosed
+ $\kappa_w=1/w-a$ (lowering $\kappa_w$ only increases the modulus; as a
+ negative control, $\lambda=0.4804$ is rejected).
+\item \emph{Residual variances and worst case in $v$.} On $400$ panels
+ covering $I$ one has $\mathsf v'(v)\ge0.819626>0$, while interval
+ evaluation yields
+ $\mathsf v(w)\in[0.393035548039,\allowbreak 0.393035548045]$ and
+ $\mathsf v(0.22)+\tau^2\in[0.161043510626,\allowbreak 0.161043510627]$.
+ Since $\psi$ is even and nondecreasing in $|z|$, $\E\psi_\tau(Z_v)$
+ attains its maximum over $I$ at $v=0.22$, where the closed form in
+ $\operatorname{erfc}$ encloses $\max_{v\in I}C\,\E\psi_\tau(Z_v)$ in
+ $[0.008905642319379,\allowbreak 0.008905642319380]$.
+\item \emph{The flow entry.} On $400$ panels covering $I$ one obtains
+ $\kappa_0(v)\le0.003121797$ (with endpoints
+ $\kappa_0(0.18)\in[0.003066524,\allowbreak 0.003066525]$ and
+ $\kappa_0(0.22)\in[0.002243623,\allowbreak 0.002243624]$), giving
+ $C-\kappa_0(v)\ge0.046878203$.
+\item \emph{Infimal convolution and Gaussian integral.} Evenness and
+ monotonicity of $\psi_\tau$ restrict the infimum in \eqref{ob:eq:M}
+ for $z\ge0$ to $0\le z-\delta\le z$ within the penalty reach, on a
+ grid of step $h=10^{-4}$ over $[0,3]$ ($30{,}001$ nodes), lowered on
+ each cell by the Peano curvature bound $Kh^2/8\le3.746\times10^{-9}$
+ ($K\le2.996693398$). Minimisation and Abel summation against the
+ enclosed Gaussian tails of $|Z_w|$ run in exact integers on values
+ rounded outward at scale $10^{30}$, yielding
+ $\E\obM_\lambda(Z_w)\in[0.016305266446,\allowbreak 0.016309010712]$.
+\end{enumerate}
+Because the minimum in \eqref{ob:eq:main} equals $\E\obM_\lambda(Z_w)$,
+the certified lower bound is
+$0.016305266446-0.008905642320=0.007399624127\ge0.0073977$, agreeing
+with the earlier floating-point evaluations ($0.0073978$ at step
+$2\times10^{-4}$ and $0.0073996$ at step $10^{-4}$).
+\end{certificate}
+
+\begin{table}[ht]
+\centering
+\caption{Bounds on $\lim_H\inf_{v\in I}\fD_H(v,0.05)$ at the benchmark
+calibration and their standing. The ratio is that of the upper endpoint
+$0.0109828$ to the lower bound in the row.}
+\label{ob:tab:bracket}
+\small
+\begin{tabular}{@{}p{0.40\linewidth}ccp{0.26\linewidth}@{}}
+\toprule
+lower bound & value & ratio & standing\\
+\midrule
+Certificate~5.22 & $0.0048387$ & $2.27$ & interval certificate\\
+two-account bond, Theorem~\ref{ob:thm:main} & $0.0073977$ & $1.485$ &
+ theorem; interval certificate\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[standing of the number and what remains open]
+\label{ob:rem:status}
+\begin{enumerate}
+\item \emph{Standing.} Inequality \eqref{ob:eq:main} is a theorem
+ proved in prose. Certificate~\ref{ob:num:bench} encloses the numerical
+ inputs on the right-hand side of \eqref{ob:eq:main} in outward-rounded
+ interval arithmetic, taking Theorem~\ref{ob:thm:main} as given and
+ using a positive-term interval series with an explicit geometric
+ remainder for $\operatorname{erf}$; it does not re-check the proof of
+ Theorem~\ref{ob:thm:main} or the upper endpoint of Certificate~5.22.
+ Combined with that upper endpoint $0.0109828038513763$, the certified
+ bracket \eqref{eq:vt:bracket} narrows from
+ $[0.0048387,\,0.0109828]$ (ratio $2.27$) to
+ $[0.0073977,\,0.0109828]$ (ratio $1.485$, or $1.4847$ at the printed
+ endpoint).
+\item \emph{No finite horizon.} The flow account uses that
+ $B_H/H\to0$ in probability under the recommended strategy, the mark
+ account uses a law of large numbers, and the proof gives no rate.
+ No bound for $\fD_H$ at a finite $H$ follows, and
+ Theorem~\ref{tk:thm:main} has nothing to transfer from this section.
+\item \emph{No constraint on participation is used.} Definition~5.18
+ imposes none. For orientation, the expected charge of the bond under
+ the recommended strategy is at most $0.00891$ per unit time on $I$
+ in the limit, and $J(v)-f\ge0.039$ on $I$ (floating point).
+\item \emph{Slack of the bound.} In a floating-point search over
+ stationary linear strategies with invisible order flow and up to four
+ states, including a state driven by private noise, the smallest value
+ of payoff shortfall plus expected charge found for the bond of
+ Certificate~\ref{ob:num:bench} is $0.0094$. This is an
+ observation about one family of strategies and bounds nothing. The
+ difference from $0.0074$ is consistent with
+ Remark~\ref{ob:rem:anticip}. In the same family, the smallest value
+ found against the likelihood-ratio test of a three-state deviation
+ of the kind used in Certificate~5.22 is $0.0109827$, the value of
+ that deviation itself in the same floating-point evaluation, so the search gives no indication that mixtures within the
+ family lower the upper endpoint.
+\item \emph{Open.} The value of $\fD_\infty(v,C)$ and an optimal bond.
+ Whether $\fD_\infty$ equals the value of a stationary problem over
+ strategies with invisible order flow, and whether a likelihood-ratio
+ test combined with an all-or-nothing flow account is optimal in the
+ limit; neither is proved. A comparison step restricted to adapted
+ deviations. The best
+ choice of kernel and test in \eqref{ob:eq:main}: the parameters used
+ here were found by a numerical search and are not claimed to be
+ optimal.
+\end{enumerate}
+\end{remark}
+\par\endgroup

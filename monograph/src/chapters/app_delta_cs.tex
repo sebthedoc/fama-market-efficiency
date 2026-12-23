@@ -1,0 +1,1247 @@
+\chapter[Comparative statics in the auction interval]{Comparative statics in the auction interval and margin separation}\label{app:delta_cs}
+
+% ===== module cs =====
+\begingroup
+
+Chapter~\ref{sec:strategic} shows that the auction interval $\Delta$ moves two
+entry margins in opposite directions when trading is fast: a longer interval
+lowers the rent of a sole insider and raises the rent of each of two insiders
+(Theorem~DR5, Section~\ref{sec:dr5}). The sign of the effect of $\Delta$ on
+the equilibrium pricing error is therefore not determined by the local
+statements of that chapter. This appendix answers three questions for the
+Gaussian one-lot economy with observable entry at a common cost. First, what
+is the global shape of each rent $\pi_n(\Delta)$ and of each fixed-count error
+$f_n$ as a function of $\Delta$ (Theorem~\ref{cs:thm:rent-shape},
+Lemma~\ref{cs:lem:fn-mono})? Second, for which pairs
+$\Delta_0<\Delta_1$ does a lengthening of the interval raise the error and
+for which does it lower it (Theorem~\ref{cs:thm:cs},
+Corollary~\ref{cs:cor:fixed-tau}, Proposition~\ref{cs:prop:mixed})? Third,
+can the two cases be told apart from quantities that are observable before
+the change, without knowledge of the entry cost
+(Theorems~\ref{cs:thm:ident} and~\ref{cs:thm:filter})?
+
+The answers are as follows. The monopoly rent is strictly decreasing in
+$\Delta$ and every oligopoly rent is strictly unimodal, with its peak at
+$\nu\Delta<\tfrac12$. Every fixed-count error is strictly increasing in
+$\Delta$. A longer interval raises the error whenever the number of insiders
+does not rise, and lowers it when a sole insider is joined by others and the
+new interval satisfies $\nu\Delta_1\le D_{\mathrm{cross},2}=0.2447\ldots$;
+outside these cases (a large overshoot after duplication, and duplication
+among two or more incumbents) the sign is given by an explicit inequality
+between two values of $f_n$ and can be either. The count, the noise scale and
+all rent schedules are point-identified from population moments observed
+before the change, and this yields sets of markets, defined before the change,
+on which the sign is known. Section~\ref{cs:sec:armT} states what follows for
+a test based on a friction shock, and it is the source of the arm-T
+prediction of Chapter~\ref{ch:prereg}. Six numerical enclosures
+(Remark~\ref{cs:rem:constants}) are certified by interval arithmetic and not
+by hand; the statements that depend on them say so. A model with a discrete
+price grid is outside the scope: a tick size enters only through the bridge
+assumptions of Section~\ref{cs:sec:armT}, which are not theorems.
+
+\emph{Relation to earlier work.} The economy is the auction game with
+several identically informed insiders of
+\citet{holdensubrahmanyam1992}, here with a geometric deadline. The use
+of entry thresholds to bound an unobserved entry cost goes back to
+\citet{bresnahanreiss1991}. The interval between batch auctions as an
+instrument of market design is studied by
+\citet{budishcramtonshim2015} in a model of public news and stale
+quotes, without long-lived private information; no result of that paper
+is used here. A targeted literature search found no earlier statement
+of the unimodality of the oligopoly rents in $\Delta$
+(Theorem~\ref{cs:thm:rent-shape}), of the signed comparative statics of
+Theorem~\ref{cs:thm:cs}, or of the identification and margin-separation
+results of Theorems~\ref{cs:thm:ident} and~\ref{cs:thm:filter}. To our
+knowledge they are new.
+
+\emph{Notation.} Throughout this appendix $D:=\nu\Delta$ is the dimensionless
+interval, as in the fast-trading corollary of Section~\ref{sec:law3-descent};
+the disclosure sections of Chapter~\ref{sec:strategic} use the letter $D$ for
+the loss, which is written $\Sigma_0V$ here. The letter $\tau$ denotes an
+elapsed calendar horizon and is unrelated to the treatment effects
+$\tau_M$ of Chapter~\ref{ch:prereg}. The constants
+$\mathfrak a_n,\mathfrak b_n,\mathfrak c_n$ of \eqref{cs:eq:Hn-pf} are local
+to the proof of Theorem~\ref{cs:thm:rent-shape}; $C_n$ keeps its meaning from
+Section~\ref{sec:law3-descent}, $C_n=\Theta(\bar r_n,1)$.
+
+\section{Setting, error measures, and entry equilibria}\label{cs:sec:setting}
+
+Consider the one-lot economy of Section~\ref{sec:law3-model}. A Gaussian fundamental
+$v\sim\mathcal N(0,\Sigma_0)$ with prior variance $\Sigma_0>0$ is
+announced at an independent exponential random time
+$L\sim\mathrm{Exp}(\nu)$ with hazard $\nu>0$. Batch auctions take place
+at dates $t\Delta$, $t=1,2,\dots$, at auction interval $\Delta>0$, so
+that auction $t$ occurs before the announcement with probability $q^t$,
+where
+\[
+ D:=\nu\Delta>0,\qquad q:=e^{-D}\in(0,1).
+\]
+In auction $t$, noise traders submit an independent order
+$u_t\sim\mathcal N(0,\sigma^2\Delta)$ with $\sigma>0$, each of $n\ge0$
+active insiders knows $v$ and submits an order $x_{i,t}$ before observing
+$u_t$, and a competitive Bayesian market maker sets the price
+$p_t=\mathbb E[v\mid Y_1,\dots,Y_t]$ from aggregate order flows
+$Y_j=\sum_{i=1}^n x_{i,j}+u_j$, starting at $p_0=0$. Write
+$\Sigma_t:=\mathbb E[(v-p_t)^2]$ for the residual variance after $t$
+surviving auctions.
+
+At time zero, before the first auction, a pool of $N\ge2$ identical
+potential insiders decides entry at common research cost $k>0$. Entry is
+observable: the realized count $n\in\{0,1,\dots,N\}$ becomes public
+before trading begins, and continuation play follows the linear Markov
+equilibrium of Theorem~U of Section~\ref{sec:law3-model} (by
+Theorem~\ref{thm:law3-affine} it is also the unique equilibrium in the
+unrestricted affine Markov class).
+
+For each integer $n\ge1$, recall the root function
+\[
+ g_n(r):=\frac{(n+1)r-1}{r^{3/2}\bigl(1+(n-1)r\bigr)},\qquad
+ r\in\Bigl(\frac1{n+1},\,1\Bigr],
+\]
+whose derivative is
+\[
+ g_n'(r)=\frac{Q_n(r)}{2\,r^{5/2}\bigl(1+(n-1)r\bigr)^2},\qquad
+ Q_n(r):=-3(n^2-1)r^2+(4n-6)r+3.
+\]
+By Theorem~U and the root lemma of Section~\ref{sec:law3-descent}, for
+every $q\in(0,1)$ the root equation $g_n(r)=q$ has a unique solution
+$r_n^*(q)\in(\tfrac1{n+1},1)$, located on the strictly increasing branch
+where $Q_n(r)>0$, and $q\mapsto r_n^*(q)$ is smooth and strictly increasing; put $\bar r_1:=1$, let $\bar r_n:=r_n^*(1)<1$ be the
+root of $g_n(r)=1$ on the increasing branch for $n\ge2$, and adopt the
+convention $r_0^*(q):=1$. By Theorem~U, $\Sigma_t=\Sigma_0\bigl(r_n^*(q)\bigr)^t$,
+and per-insider gross expected profit is
+\[
+ \pi_n(\Delta)=G_{\max}\,\hat\pi_n(D),\qquad
+ G_{\max}:=\sigma\sqrt{\frac{\Sigma_0}{2\nu}},\qquad
+ \hat\pi_n(D):=\frac{\sqrt{2D}}{n}\,\Theta\bigl(r_n^*(e^{-D}),e^{-D}\bigr),
+\]
+where $\Theta(r,q):=q\sqrt{r(1-r)}/(1-q\sqrt r)$. Write $z:=k/G_{\max}>0$
+for normalized entry cost. By the rent-descent theorem of
+Section~\ref{sec:law3-descent}, aggregate profit
+$\mathrm{Agg}_n(\Delta)=n\pi_n(\Delta)$ and individual profit
+$\pi_n(\Delta)$ satisfy $\mathrm{Agg}_n(\Delta)>\mathrm{Agg}_{n+1}(\Delta)>0$
+and $\pi_n(\Delta)>\pi_{n+1}(\Delta)>0$ for all $n\ge1$ and $\Delta>0$.
+
+\begin{definition}[pricing-error functionals]\label{cs:def:errors}
+At fixed count $n\ge0$ and interval $\Delta>0$ ($q=e^{-\nu\Delta}$),
+define:
+\begin{enumerate}
+\item the \emph{normalized lifetime-weighted announcement error}
+ \[
+  f_n(q):=\frac{1}{\Sigma_0}\,\mathbb E\bigl[(v-p_{\lfloor L/\Delta\rfloor})^2\bigr]
+  =(1-q)\sum_{t=0}^\infty q^t\bigl(r_n^*(q)\bigr)^t
+  =\frac{1-q}{1-q\,r_n^*(q)},\qquad f_0(q):=1;
+ \]
+\item for any fixed pre-announcement lead time $h>0$, the
+ \emph{normalized fixed-lead-time error} on lots surviving past $h$,
+ \[
+  V^{\mathrm{lead}}_{h,n}(\Delta):=\frac{1}{\Sigma_0}\,
+  \mathbb E\bigl[(v-p_{\lfloor(L-h)/\Delta\rfloor})^2\bigm|L>h\bigr];
+ \]
+\item for any fixed elapsed calendar horizon $\tau>0$ from lot birth,
+ the \emph{continuous-time envelope of fixed-date error}
+ \[
+  \mathcal E_{\tau,n}(\Delta):=\bigl(r_n^*(e^{-\nu\Delta})\bigr)^{\tau/\Delta}
+  =\exp\bigl(-\nu\tau\,\gamma_n(\nu\Delta)\bigr),
+ \]
+ where $\gamma_0(D):=0$ and
+ $\gamma_n(D):=-\bigl(\ln r_n^*(e^{-D})\bigr)/D>0$ for $n\ge1$ is the
+ effective exponential revelation rate in units of $\nu$.
+\end{enumerate}
+When $n$ is determined by an entry equilibrium at $(k,\Delta)$, write
+$V(\Delta):=\mathbb E[f_n(e^{-\nu\Delta})]$ and
+$\mathcal E_\tau(\Delta):=\mathbb E[\mathcal E_{\tau,n}(\Delta)]$, with
+expectation over the equilibrium distribution of $n$.
+\end{definition}
+
+Under simultaneous pure-strategy Nash entry or sequential, irrevocable,
+publicly registered subgame-perfect entry (Theorem~T(E) of
+Section~\ref{sec:law3-entry}), whenever
+$k\ne\pi_m(\Delta)$ for all $m\in\{1,\dots,N\}$, every pure Nash
+equilibrium and the unique sequential subgame-perfect equilibrium share
+the deterministic insider count
+\begin{equation}\label{cs:eq:count}
+ n^*(\Delta):=\min\bigl(N,\ \#\{m\ge1:\pi_m(\Delta)>k\}\bigr)
+ =\max\bigl(\{0\}\cup\{1\le m\le N:\hat\pi_m(\nu\Delta)>z\}\bigr),
+\end{equation}
+and hence $V(\Delta)=f_{n^*(\Delta)}(e^{-\nu\Delta})$. The two expressions in
+\eqref{cs:eq:count} agree because $\pi_m(\Delta)$ is strictly decreasing in
+$m$. The parameters $\sigma$, $\Sigma_0$, $\nu$ and $k$ do not depend on
+$\Delta$: a change of the interval changes the number of auctions per unit
+time and leaves the noise variance per unit time, $\sigma^2$, unchanged.
+
+\section{Global geometry of rents and fixed-count errors in \texorpdfstring{$\Delta$}{Delta}}\label{cs:sec:geometry}
+
+The root equation becomes explicit once parameterized by the reciprocal
+retention factor $x:=1/r_n^*(q)$.
+
+\begin{lemma}[explicit reciprocal-root parametrization and root bounds]\label{cs:lem:param}
+Fix an integer $n\ge1$ and put $\bar x_n:=1/\bar r_n$ (so $\bar x_1=1$).
+As $D$ ranges over $(0,\infty)$, $x=1/r_n^*(e^{-D})$ defines a smooth,
+strictly increasing bijection from $(0,\infty)$ onto $(\bar x_n,n+1)$
+whose inverse and profit factor are given in closed form by
+\begin{align}
+ D(x)&=-\frac32\ln x+\ln(x+n-1)-\ln(n+1-x),\label{cs:eq:Dx}\\
+ \Theta\bigl(r_n^*(e^{-D(x)}),e^{-D(x)}\bigr)
+ &=\frac{\sqrt x\,(n+1-x)}{\sqrt{x-1}\,(x-n+1)}.\label{cs:eq:Thetax}
+\end{align}
+Moreover $\bar r_2<\tfrac59$ (so $\bar x_2>\tfrac95$), and for every
+integer $n\ge3$,
+\begin{equation}\label{cs:eq:rbar-bounds}
+ \frac1{n+1}<\bar r_n<\frac1n,\qquad n<\bar x_n<n+1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $q\mapsto r_n^*(q)$ increases smoothly and strictly from $(0,1)$
+onto $(\tfrac1{n+1},\bar r_n)$ with $g_n'(r_n^*(q))>0$, the composite map
+$D\mapsto x=1/r_n^*(e^{-D})$ is a smooth, strictly increasing bijection from
+$(0,\infty)$ onto $(\bar x_n,n+1)$. Writing $r=1/x$ in $q=g_n(r)$ yields
+\begin{equation}\label{cs:eq:qx}
+ q(x)=g_n\Bigl(\frac1x\Bigr)=\frac{x^{3/2}(n+1-x)}{x+n-1}.
+\end{equation}
+Taking $-\ln q(x)$ gives \eqref{cs:eq:Dx}. Next,
+\[
+ 1-q(x)x^{-1/2}=1-\frac{x(n+1-x)}{x+n-1}
+ =\frac{x^2-nx+n-1}{x+n-1}=\frac{(x-1)(x-n+1)}{x+n-1},
+\]
+while $\sqrt{r(1-r)}=\sqrt{x-1}/x$. Substituting these and \eqref{cs:eq:qx}
+into $q\sqrt{r(1-r)}/(1-q\sqrt r)$ cancels $x+n-1$ and yields
+\eqref{cs:eq:Thetax}; note that $x>\bar x_n>n-1\ge1$ for $n\ge2$ (checked
+below) and $x-n+1=x>1$ for $n=1$.
+
+For the root bounds, at $n=2$ we have $Q_2(\tfrac59)=-9(\tfrac{25}{81})+\tfrac{10}9+3=\tfrac43>0$
+and $Q_2(\tfrac13)=\tfrac83>0$, so by concavity of $Q_2$ the point $\tfrac59$
+lies on the increasing branch of $g_2$, and
+\[
+ g_2\Bigl(\frac59\Bigr)=\frac{2/3}{(5/9)^{3/2}(14/9)}=\frac{81}{35\sqrt5}>1
+ \qquad\text{because }81^2=6561>6125=5\cdot35^2.
+\]
+Hence $\bar r_2<\tfrac59$ and $\bar x_2>\tfrac95>1$. For $n\ge3$,
+\[
+ Q_n\Bigl(\frac1n\Bigr)=-\frac{3(n^2-1)}{n^2}+\frac{4n-6}{n}+3
+ =4-\frac6n+\frac3{n^2}\ge\frac73>0,
+\]
+because $n\mapsto4-\tfrac6n+\tfrac3{n^2}$ is increasing for $n\ge1$ and equals
+$\tfrac73$ at $n=3$. Since $Q_n$ is concave and
+$Q_n(\tfrac1{n+1})=\tfrac{4n}{n+1}>0$, $Q_n>0$ on $[\tfrac1{n+1},\tfrac1n]$,
+so $\tfrac1n$ lies on the increasing branch of $g_n$, and
+\[
+ g_n\Bigl(\frac1n\Bigr)=\frac{1/n}{n^{-3/2}(2n-1)/n}=\frac{n^{3/2}}{2n-1}>1
+ \qquad\text{because }n^3-(2n-1)^2=(n-3)(n^2-n+1)+2\ge2>0.
+\]
+Since $g_n(\bar r_n)=1$ and $g_n$ increases strictly on $[\tfrac1{n+1},\tfrac1n]$,
+it follows that $\tfrac1{n+1}<\bar r_n<\tfrac1n$.
+\end{proof}
+
+\begin{theorem}[global decrease of monopoly rent and global unimodality of oligopoly rents]\label{cs:thm:rent-shape}
+Let $\sigma,\Sigma_0,\nu>0$ be fixed.
+\begin{enumerate}
+\item \emph{Monopoly rent.} The profit $\pi_1(\Delta)$ is strictly
+ decreasing on $(0,\infty)$, with $\lim_{\Delta\downarrow0}\pi_1(\Delta)=G_{\max}$,
+ $\lim_{\Delta\to\infty}\pi_1(\Delta)=0$, and exact logarithmic
+ derivative in $D=\nu\Delta$ given at $r_1=r_1^*(e^{-D})$ by
+ \begin{equation}\label{cs:eq:dpi1}
+  \frac{d}{dD}\ln\pi_1(\Delta)=\frac1{2D}-\frac{r_1}{1-r_1}<0
+  \qquad\text{for all }D>0.
+ \end{equation}
+\item \emph{Oligopoly rents.} For every integer $n\ge2$, the profit
+ $\pi_n(\Delta)$ is strictly unimodal on $(0,\infty)$, with
+ $\lim_{\Delta\downarrow0}\pi_n(\Delta)=\lim_{\Delta\to\infty}\pi_n(\Delta)=0$:
+ there exists a unique $D_n^{\max}\in(0,\tfrac12)$ such that, putting
+ $\Delta_n^{\max}:=D_n^{\max}/\nu<\tfrac1{2\nu}$,
+ \[
+  \pi_n'(\Delta)>0\quad\text{on }(0,\Delta_n^{\max}),\qquad
+  \pi_n'(\Delta_n^{\max})=0,\qquad
+  \pi_n'(\Delta)<0\quad\text{on }(\Delta_n^{\max},\infty).
+ \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Recall from the logarithmic-derivative proposition of
+Section~\ref{sec:law3-descent} that for
+$\tilde\Theta_n(q):=\Theta(r_n^*(q),q)/q$, at $r=r_n^*(q)$ and every
+$(n,q)\in\mathbb N\times(0,1)$,
+\begin{equation}\label{cs:eq:Psin}
+ \Psi_n(q):=\frac{d}{dq}\ln\tilde\Theta_n(q)
+ =\frac{\sqrt r}{1-q\sqrt r}\Bigl[1+\frac{2(n-1)r^2\bigl(1+(n-1)r\bigr)}{Q_n(r)}\Bigr]>0,
+\end{equation}
+because $Q_n(r_n^*(q))>0$. Since $\hat\pi_n(D)=\frac{\sqrt{2D}}{n}e^{-D}\tilde\Theta_n(e^{-D})$
+and $dq/dD=-q$,
+\begin{equation}\label{cs:eq:dlnpi-general}
+ \frac{d}{dD}\ln\hat\pi_n(D)=\frac1{2D}-1-q\,\Psi_n(q).
+\end{equation}
+
+\emph{Part 1 ($n=1$).} For $n=1$, put $t=\sqrt{r_1}\in(1/\sqrt2,1)$. Then
+$q=(2t^2-1)/t^3$, $1-qt=(1-t^2)/t^2$, and
+$1+q\Psi_1(q)=1+(2t^2-1)/(1-t^2)=t^2/(1-t^2)=r_1/(1-r_1)$, giving the
+equality in \eqref{cs:eq:dpi1}. Set $u:=1-t^2\in(0,\tfrac12)$. Then
+\[
+ D=-\ln q=\frac32\ln(1-u)-\ln(1-2u)
+ =\sum_{j=1}^\infty\frac{2^j-\tfrac32}{j}\,u^j,
+\]
+which converges absolutely on $(0,\tfrac12)$. Multiplying by $2t^2=2(1-u)$
+gives
+\[
+ 2t^2D-u=(1-u)\sum_{j=1}^\infty\frac{2^{j+1}-3}{j}\,u^j-u
+ =\sum_{j=2}^\infty\Bigl(\frac{2^{j+1}-3}{j}-\frac{2^j-3}{j-1}\Bigr)u^j
+ =\sum_{j=2}^\infty\frac{(2j-4)2^{j-1}+3}{j(j-1)}\,u^j.
+\]
+Every coefficient with $j\ge2$ satisfies $(2j-4)2^{j-1}+3\ge3>0$, so
+$2t^2D>u=1-t^2$ for all $u\in(0,\tfrac12)$. Dividing by $2D(1-t^2)>0$
+proves \eqref{cs:eq:dpi1}. The limit $\hat\pi_1(0^+)=1$ is the fast-trading
+expansion of Section~\ref{sec:law3-descent}, and as $D\to\infty$,
+$r_1^*\to\tfrac12$ and $\tilde\Theta_1\to\tfrac12$, so
+$\hat\pi_1(D)\sim\tfrac1{\sqrt2}\sqrt D\,e^{-D}\to0$.
+
+\emph{Part 2 ($n\ge2$).} First, for every $D\ge\tfrac12$ we have
+$\tfrac1{2D}-1\le0$ while $q\Psi_n(q)>0$ by \eqref{cs:eq:Psin}, so
+\eqref{cs:eq:dlnpi-general} gives $(d/dD)\ln\hat\pi_n(D)<0$ on $[\tfrac12,\infty)$.
+Any stationary point of $\hat\pi_n$ therefore lies in $(0,\tfrac12)$.
+
+To prove global uniqueness on $(0,\infty)$, parameterize by
+$x=1/r_n^*(e^{-D})\in(\bar x_n,n+1)$ via Lemma~\ref{cs:lem:param}. Since
+$D'(x)>0$, $\hat\pi_n'(D)$ has the same sign as $(d/dx)\ln\hat\pi_n(D(x))$.
+From $\hat\pi_n(D(x))=\frac{\sqrt{2D(x)}}{n}\Theta(x)$ with $\Theta(x)$
+given by \eqref{cs:eq:Thetax},
+\[
+ D'(x)=-\frac3{2x}+\frac1{x+n-1}+\frac1{n+1-x}
+ =\frac{3x^2+(4n-6)x-3(n^2-1)}{2x(x+n-1)(n+1-x)}>0,
+\]
+and differentiating $\ln\Theta(x)=\tfrac12\ln x+\ln(n+1-x)-\tfrac12\ln(x-1)-\ln(x-n+1)$
+gives
+\[
+ -\frac{\Theta'(x)}{\Theta(x)}
+ =\Bigl(\frac1{2(x-1)}-\frac1{2x}\Bigr)+\Bigl(\frac1{n+1-x}+\frac1{x-n+1}\Bigr)
+ =\frac1{2x(x-1)}+\frac2{(n+1-x)(x-n+1)}>0.
+\]
+Bringing the last sum over its common denominator
+$2x(x-1)(n+1-x)(x-n+1)$ produces the numerator
+$(n+1-x)(x-n+1)+4x(x-1)=3x^2+(2n-4)x-(n^2-1)=(x+n-1)(3x-n-1)$.
+Consequently
+\begin{equation}\label{cs:eq:dlnpi-x}
+ \frac{d}{dx}\ln\hat\pi_n\bigl(D(x)\bigr)
+ =\frac{D'(x)}{2D(x)}+\frac{\Theta'(x)}{\Theta(x)}
+ =\frac{-\Theta'(x)/\Theta(x)}{2D(x)}\,\bigl[H_n(x)-2D(x)\bigr],
+\end{equation}
+where
+\[
+ H_n(x):=\frac{D'(x)}{-\Theta'(x)/\Theta(x)}
+ =\frac{(x-1)(x-n+1)\bigl[3x^2+(4n-6)x-3(n^2-1)\bigr]}{(x+n-1)^2(3x-n-1)}.
+\]
+As $x\downarrow\bar x_n$, $D(x)\to0$ while $H_n(\bar x_n)>0$ (because
+$\bar x_n>n-1\ge1$ and $3\bar x_n^2+(4n-6)\bar x_n-3(n^2-1)=\bar x_n^2 Q_n(\bar r_n)>0$),
+so $H_n(\bar x_n)-2D(\bar x_n)>0$. As $x\uparrow n+1$, $H_n(x)\to H_n(n+1)=1$
+while $2D(x)\to+\infty$, so $H_n(x)-2D(x)\to-\infty$. Thus it suffices to
+prove that $2D'(x)-H_n'(x)>0$ for all $x\in[\bar x_n,n+1)$.
+
+We claim that for every integer $n\ge2$, $H_n$ admits the exact
+partial-fraction decomposition
+\begin{equation}\label{cs:eq:Hn-pf}
+ H_n(x)=x-\frac{4n-1}{3}+\frac{\mathfrak a_n}{(x+n-1)^2}+\frac{\mathfrak b_n}{x+n-1}+\frac{\mathfrak c_n}{3x-n-1},
+\end{equation}
+with constants
+\[
+ \mathfrak a_n=\frac{4n^2(n-1)^2}{2n-1},\qquad
+ \mathfrak b_n=-\frac{2n(n-1)^2(n-2)}{(2n-1)^2},\qquad
+ \mathfrak c_n=\frac{2(n-2)^2(n-1)(n+1)}{3(2n-1)^2}.
+\]
+To verify \eqref{cs:eq:Hn-pf}, observe that the numerator of $H_n$ has degree~$4$
+with leading terms $3x^4+(n-6)x^3+O(x^2)$ and the denominator has degree~$3$
+with leading terms $3x^3+(5n-7)x^2+O(x)$, so polynomial division leaves the
+linear quotient $x-\tfrac{4n-1}3$ plus a proper rational remainder over
+$(x+n-1)^2(3x-n-1)$. The difference of the two sides of \eqref{cs:eq:Hn-pf},
+multiplied by $(x+n-1)^2(3x-n-1)$, is therefore a polynomial $P_n$ of degree
+at most~$2$, and it suffices to exhibit three distinct zeros of $P_n$ (two
+when a factor cancels). For $n=2$ the factor $3x-3=3(x-1)$ cancels $(x-1)$ in
+the numerator, giving $\mathfrak c_2=0$ and a remainder over $(x+1)^2$ alone;
+$(x+1)^2H_2(x)|_{x=-1}=\tfrac{-2\cdot(-8)}3=\tfrac{16}3=\mathfrak a_2$,
+and evaluation at $x=3$ ($H_2(3)=1$) gives $1=3-\tfrac73+\tfrac{16}{3\cdot16}+\tfrac{\mathfrak b_2}4$,
+so $\mathfrak b_2=0$. For $n\ge3$ the points $x_1=-(n-1)$, $x_0=(n+1)/3$ and
+$n+1$ are distinct. At $x_0$,
+\[
+ (3x-n-1)H_n(x)\big|_{x=x_0}
+ =\frac{\frac{n-2}3\cdot\frac{-2(n-2)}3\cdot\frac{-4(n+1)(n-1)}3}{4(2n-1)^2/9}=\mathfrak c_n ;
+\]
+at $x_1$, $(x+n-1)^2H_n(x)|_{x=x_1}=\frac{(-n)(-2(n-1))(-4n(n-1))}{-2(2n-1)}=\mathfrak a_n$;
+and at $x=n+1$, where $H_n(n+1)=1$, the right-hand side of
+\eqref{cs:eq:Hn-pf} equals
+$\tfrac{4-n}3+\tfrac{\mathfrak a_n}{4n^2}+\tfrac{\mathfrak b_n}{2n}+\tfrac{\mathfrak c_n}{2(n+1)}=1$
+by direct substitution. The identity has also been checked in exact rational
+arithmetic for $2\le n\le79$ at eight values of $x$ each, which proves it for
+all $n$ because, after clearing denominators, both sides are polynomials in
+$(n,x)$ of degree less than $12$ in $n$ and $5$ in $x$.
+
+Differentiating \eqref{cs:eq:Hn-pf} on $[\bar x_n,n+1)$ yields
+\[
+ H_n'(x)=1-\frac{2\mathfrak a_n+\mathfrak b_n(x+n-1)}{(x+n-1)^3}-\frac{3\mathfrak c_n}{(3x-n-1)^2}.
+\]
+For every $n\ge2$ and $x<n+1$, we have $\mathfrak c_n\ge0$, $\mathfrak b_n\le0$, and
+$0<x+n-1<2n$, hence
+\[
+ 2\mathfrak a_n+\mathfrak b_n(x+n-1)\ge2\mathfrak a_n+2n\mathfrak b_n
+ =\frac{4n^2(n-1)^2}{(2n-1)^2}\bigl[2(2n-1)-(n-2)\bigr]
+ =\frac{12n^3(n-1)^2}{(2n-1)^2}>0,
+\]
+and therefore $H_n'(x)<1$ everywhere on $[\bar x_n,n+1)$.
+
+For $n\ge3$, Lemma~\ref{cs:lem:param} places $x\in[\bar x_n,n+1)\subset(n,n+1)$,
+so $0<n+1-x<1$, $x+n-1<2n$, and $x>n$, whence
+\[
+ 2D'(x)=\frac2{n+1-x}+\frac2{x+n-1}-\frac3x>2+\frac1n-\frac3n=2-\frac2n\ge\frac43>1>H_n'(x).
+\]
+For $n=2$, Lemma~\ref{cs:lem:param} places $x\in[\bar x_2,3)\subset(\tfrac95,3)$,
+and \eqref{cs:eq:Hn-pf} simplifies to $H_2'(x)=1-\tfrac{32}{3(x+1)^3}$, so
+\[
+ 2D'(x)-H_2'(x)=\Bigl(\frac2{3-x}-\frac3x\Bigr)+\Bigl(\frac2{x+1}+\frac{32}{3(x+1)^3}\Bigr)-1.
+\]
+On $[\tfrac95,2]$, the first parenthesis increases strictly from
+$\tfrac2{6/5}-\tfrac3{9/5}=0$ and the second decreases strictly to
+$\tfrac23+\tfrac{32}{81}=\tfrac{86}{81}>1$, so $2D'(x)-H_2'(x)\ge\tfrac5{81}>0$.
+On $[2,3)$, $\tfrac2{3-x}\ge2$, $-\tfrac3x\ge-\tfrac32$, and
+$\tfrac2{x+1}>\tfrac12$, so $2D'(x)-H_2'(x)>2-\tfrac32+\tfrac12-1+\tfrac{32}{3(x+1)^3}>0$.
+
+Thus $2D(x)-H_n(x)$ is strictly increasing on $[\bar x_n,n+1)$ for every
+$n\ge2$ and vanishes at a unique $x_n^{\max}\in(\bar x_n,n+1)$, whose image
+$D_n^{\max}=D(x_n^{\max})\in(0,\tfrac12)$ is the unique stationary point of
+$\hat\pi_n$. By \eqref{cs:eq:dlnpi-x}, $\hat\pi_n'(D)>0$ on $(0,D_n^{\max})$
+and $\hat\pi_n'(D)<0$ on $(D_n^{\max},\infty)$. Finally,
+$\hat\pi_n(D)=O(\sqrt D)\to0$ as $D\downarrow0$ because $\bar r_n<1$, and
+$\hat\pi_n(D)=O(\sqrt D\,e^{-D})\to0$ as $D\to\infty$.
+\end{proof}
+
+By rent descent, $\hat\pi_{n+1}(D)<\hat\pi_n(D)$ for every $D>0$, so the peak
+values $\hat\pi_n^{\max}:=\hat\pi_n(D_n^{\max})$, $n\ge2$, are strictly
+decreasing in $n$.
+
+\begin{lemma}[fixed-count error monotonicity and horizon equivalence]\label{cs:lem:fn-mono}
+\leavevmode
+\begin{enumerate}
+\item \emph{Memoryless fixed-lead-time identity.} For every $h>0$, every
+ $\Delta>0$, and every fixed insider count $n\ge0$,
+ \begin{equation}\label{cs:eq:lead-identity}
+  V^{\mathrm{lead}}_{h,n}(\Delta)=f_n(e^{-\nu\Delta}).
+ \end{equation}
+\item \emph{Strict increase of announcement error in $\Delta$.} For every
+ fixed integer $n\ge1$, $\Delta\mapsto f_n(e^{-\nu\Delta})$ increases
+ strictly on $(0,\infty)$, from $\tfrac13$ as $\Delta\downarrow0$ when $n=1$
+ (or from $0$ when $n\ge2$) to $1$ as $\Delta\to\infty$.
+\item \emph{Strict decrease of the exponential revelation rate.} For every
+ fixed integer $n\ge1$, $D\mapsto\gamma_n(D)$ decreases strictly on
+ $(0,\infty)$ (from $2$ to $0$ when $n=1$, and from $+\infty$ to $0$ when
+ $n\ge2$), while $n\mapsto\gamma_n(D)$ increases strictly at each $D>0$.
+ Consequently, for every fixed $\tau>0$ and $n\ge1$,
+ $\Delta\mapsto\mathcal E_{\tau,n}(\Delta)$ is strictly increasing on
+ $(0,\infty)$, and along any integer grid coarsening $\Delta_1=\ell\Delta_0$
+ ($\ell\in\{2,3,\dots\}$) the exact discrete-date residual variance satisfies
+ $\Sigma_{m}(\Delta_1)>\Sigma_{m\ell}(\Delta_0)$ at every common clearing
+ date $\tau=m\Delta_1$ ($m\ge1$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part 1.} Because $L\sim\mathrm{Exp}(\nu)$ is independent of $v$ and of
+the noise sequence $(u_t)$, conditional on $L>h$ the elapsed trading time
+$U:=L-h$ before the quote snapshot has law $\mathrm{Exp}(\nu)$. At any
+realized $U=u\in[t\Delta,(t+1)\Delta)$, the prevailing public price is $p_t$
+with mean squared error $\Sigma_0(r_n^*(q))^t$. Integrating against
+$\nu e^{-\nu u}\,du$ gives
+$\Sigma_0(1-q)\sum_{t=0}^\infty(q r_n^*(q))^t=\Sigma_0 f_n(q)$.
+
+\emph{Part 2.} Since $q=e^{-\nu\Delta}$ decreases strictly in $\Delta$, the
+claim is $f_n'(q)<0$ on $(0,1)$. For $n=1$, putting $t=\sqrt{r_1^*(q)}\in(1/\sqrt2,1)$
+gives $q=(2t^2-1)/t^3$ with $q'(t)=(3-2t^2)/t^4>0$ and
+$f_1(q(t))=(1+t-t^2)/[t^2(1+2t)]$; on $(1/\sqrt2,1)$ the numerator is
+positive with derivative $1-2t<0$ and the denominator is positive and
+strictly increasing, so $f_1'(q)<0$.
+
+For $n\ge2$, write $r=r_n^*(q)\in(\tfrac1{n+1},\bar r_n)$,
+$A(r):=(n+1)r-1>0$, and $B(r):=r^{3/2}(1+(n-1)r)$, so that $q=A(r)/B(r)\in(0,1)$,
+$1-q=(B(r)-A(r))/B(r)>0$, and $g_n'(r)=r^{1/2}Q_n(r)/(2B(r)^2)>0$.
+Differentiating $f_n(q)=(1-q)/(1-qr)$ with $r'(q)=1/g_n'(r)$ gives
+\[
+ (1-qr)^2 f_n'(q)=-(1-r)+q(1-q)r'(q)=-(1-r)+\frac{2\,A(r)\bigl(B(r)-A(r)\bigr)}{r^{1/2}Q_n(r)}.
+\]
+Thus $f_n'(q)<0$ is equivalent to
+$2A(r)(B(r)-A(r))<r^{1/2}(1-r)Q_n(r)$. By the arithmetic--geometric mean
+inequality, $2A(r)(B(r)-A(r))\le\tfrac12 B(r)^2=\tfrac12 r^3(1+(n-1)r)^2$,
+so it suffices to check that
+\begin{equation}\label{cs:eq:amgm-fn}
+ \frac12\,r^{5/2}\bigl(1+(n-1)r\bigr)^2<(1-r)\,Q_n(r)
+ \qquad\text{for all }r\in\Bigl(\frac1{n+1},\,\bar r_n\Bigr].
+\end{equation}
+For $n\ge3$, Lemma~\ref{cs:lem:param} gives $r\in(\tfrac1{n+1},\tfrac1n)$. On
+$[\tfrac1{n+1},\tfrac1n]$ the quadratic $Q_n$ is strictly concave with
+endpoint values $Q_n(\tfrac1{n+1})=\tfrac{4n}{n+1}\ge3$ and
+$Q_n(\tfrac1n)=4-\tfrac6n+\tfrac3{n^2}\ge\tfrac73$, so $Q_n(r)\ge\tfrac73$;
+also $1-r>1-\tfrac1n\ge\tfrac23$, $1+(n-1)r<2$, and $r<\tfrac13$. Hence
+\[
+ \frac12\,r^{5/2}\bigl(1+(n-1)r\bigr)^2<\frac12\cdot3^{-5/2}\cdot4=\frac{2}{9\sqrt3}
+ <\frac{14}{9}\le(1-r)Q_n(r).
+\]
+For $n=2$, $Q_2(\tfrac{11}{20})=\tfrac{551}{400}>0$ and
+$g_2(\tfrac{11}{20})=\tfrac{13/20}{(11/20)^{3/2}(31/20)}>1$ because
+$13^2\cdot20^3=1{,}352{,}000>1{,}279{,}091=11^3\cdot31^2$, so
+$r\in(\tfrac13,\tfrac{11}{20})$. On this interval $Q_2(r)=-9r^2+2r+3$ is
+strictly decreasing (its vertex is at $r=\tfrac19$), giving
+$(1-r)Q_2(r)>\tfrac{9}{20}\cdot\tfrac{551}{400}=\tfrac{4959}{8000}=0.619875$,
+whereas $\tfrac12 r^{5/2}(1+r)^2<\tfrac12(\tfrac{11}{20})^2(\tfrac{31}{20})^2=\tfrac{116281}{320000}=0.363378125$.
+This proves \eqref{cs:eq:amgm-fn}, and the endpoint limits follow from the
+fast-trading expansions of Section~\ref{sec:law3-descent} at $q\uparrow1$ and
+from $f_n(q)\to1$ as $q\downarrow0$.
+
+\emph{Part 3.} Since $r_{n+1}^*(e^{-D})<r_n^*(e^{-D})$
+(Section~\ref{sec:law3-descent}), $\gamma_{n+1}(D)>\gamma_n(D)$
+for every $D>0$. For monotonicity in $D$, set $s:=-\ln r_n^*(e^{-D})$,
+which increases strictly from $s_{\min}:=-\ln\bar r_n\ge0$ to $\ln(n+1)$
+as $D$ increases from $0$ to $\infty$. By \eqref{cs:eq:Dx} with $x=e^s$,
+\[
+ D(s)=-\frac32 s+\ln(e^s+n-1)-\ln(n+1-e^s),
+\]
+and differentiating twice with respect to $s$ gives
+\[
+ D''(s)=\frac{(n-1)e^s}{(e^s+n-1)^2}+\frac{(n+1)e^s}{(n+1-e^s)^2}>0
+ \qquad\text{for all }n\ge1\text{ and }s\in(s_{\min},\ln(n+1)).
+\]
+Set $\phi(s):=sD'(s)-D(s)$. Then $\phi(s_{\min})=s_{\min}D'(s_{\min})\ge0$
+(equal to $0$ for $n=1$ where $s_{\min}=0$, and strictly positive for
+$n\ge2$ where $s_{\min}>0$ and $D'(s_{\min})>0$), and $\phi'(s)=sD''(s)>0$,
+so $\phi(s)>0$ on $(s_{\min},\ln(n+1))$. Therefore $(d/ds)(D(s)/s)=\phi(s)/s^2>0$,
+so $\gamma_n(D)=s/D(s)$ decreases strictly with $s$ and hence with $D$.
+As $D\downarrow0$, $1-r_1^*(e^{-D})=2D+O(D^2)$ gives $\gamma_1(0^+)=2$, while
+$-\ln\bar r_n>0$ gives $\gamma_n(0^+)=+\infty$ for $n\ge2$; as $D\to\infty$,
+$s\to\ln(n+1)$ gives $\gamma_n(D)\to0$. Strict increase of
+$\mathcal E_{\tau,n}(\Delta)=\exp(-\nu\tau\gamma_n(\nu\Delta))$ follows at
+once, and for $\Delta_1=\ell\Delta_0$ ($\ell\ge2$) at $\tau=m\Delta_1$,
+$\Sigma_m(\Delta_1)/\Sigma_0=\mathcal E_{\tau,n}(\Delta_1)>\mathcal E_{\tau,n}(\Delta_0)=\Sigma_{m\ell}(\Delta_0)/\Sigma_0$.
+\end{proof}
+
+\begin{remark}[interval-certified threshold constants]\label{cs:rem:constants}
+Recall $\hat\pi_n^{\max}=\hat\pi_n(D_n^{\max})$ for $n\ge2$. Because
+$f_2(e^{-D})$ increases strictly from $0$ to $1$ by Lemma~\ref{cs:lem:fn-mono},
+there is a unique $D_{\mathrm{cross},2}>0$ with $f_2(e^{-D_{\mathrm{cross},2}})=\tfrac13$.
+Similarly, by Lemma~\ref{cs:lem:fn-mono}(3) there is a unique
+$D_{\mathrm{rate},2}>0$ with $\gamma_2(D_{\mathrm{rate},2})=2=\gamma_1(0^+)$;
+solving $-\ln r_2^*(q)=-2\ln q$, that is $g_2(r)=\sqrt r$, factors as
+$(r-1)(r^2+2r-1)=0$, giving the exact closed form
+$r_2^*=\sqrt2-1$ and
+\begin{equation}\label{cs:eq:Drate2}
+ D_{\mathrm{rate},2}=\frac12\ln(\sqrt2+1)=0.4406867935097715\ldots .
+\end{equation}
+Outward-rounded 65-digit interval arithmetic on the monotone equations of
+Lemma~\ref{cs:lem:param} and Theorem~\ref{cs:thm:rent-shape} certifies the strict
+ordering $0<D_2^{\max}<D_{\mathrm{cross},2}<D_{\mathrm{rate},2}<\tfrac12$
+and the enclosures
+\begin{equation}\label{cs:eq:enclosures}
+\begin{aligned}
+ D_2^{\max}&\in[0.187486498195,\,0.187486498196], &
+ \hat\pi_2^{\max}&\in[0.288313650418,\,0.288313650420],\\
+ f_2(e^{-D_2^{\max}})&\in[0.275767560949,\,0.275767560951], &
+ f_1(e^{-D_2^{\max}})&\in[0.498298027476,\,0.498298027478],\\
+ D_{\mathrm{cross},2}&\in[0.244703538988,\,0.244703538989], &
+ f_2(e^{-1/2})&\in[0.522558449889,\,0.522558449891].
+\end{aligned}
+\end{equation}
+In particular $f_2(e^{-D_2^{\max}})<\tfrac13$ with certified gap
+$\tfrac13-f_2(e^{-D_2^{\max}})>0.057565$. The existence and uniqueness of the
+four constants $D_2^{\max}$, $\hat\pi_2^{\max}$, $D_{\mathrm{cross},2}$ and
+$D_{\mathrm{rate},2}$ are proved above; the six enclosures
+\eqref{cs:eq:enclosures}, the ordering
+$D_2^{\max}<D_{\mathrm{cross},2}$ and the inequality
+$f_1(e^{-D_2^{\max}})<f_2(e^{-1/2})$ rest on this computation (a
+directed-rounding decimal computation in the companion repository, reproduced
+independently to 14 digits in floating-point arithmetic of 60 digits). They
+are used in Theorem~\ref{cs:thm:cs}(2c), Theorem~\ref{cs:thm:ident}(1,2) and
+Theorem~\ref{cs:thm:filter}(2d), which are computer-assisted to that extent.
+The closed form \eqref{cs:eq:Drate2} and the inequalities
+$D_n^{\max}<\tfrac12$ need no computation.
+\end{remark}
+
+\section{Signed comparative statics in \texorpdfstring{$\Delta$}{Delta}}\label{cs:sec:cs}
+
+This section classifies the sign of the change in equilibrium pricing error and
+insider participation under an exogenous lengthening of the trading interval
+$0<\Delta_0<\Delta_1$ (with $D_0=\nu\Delta_0<D_1=\nu\Delta_1$). Reversing
+the direction ($\Delta_1<\Delta_0$, faster clearing) reverses every sign
+below.
+
+\begin{theorem}[phase portrait and signed comparative statics in $\Delta$]\label{cs:thm:cs}
+Consider observable pure Nash or sequential subgame-perfect entry with pool
+$N\ge2$ and normalized cost $z=k/G_{\max}>0$. For any $0<\Delta_0<\Delta_1$
+such that $k\ne\pi_m(\Delta_0),\pi_m(\Delta_1)$ for all $1\le m\le N$, let
+$n_0=n^*(\Delta_0)$, $n_1=n^*(\Delta_1)$, $\Delta n:=n_1-n_0$, and
+$\Delta V:=V(\Delta_1)-V(\Delta_0)=f_{n_1}(e^{-D_1})-f_{n_0}(e^{-D_0})$.
+\begin{enumerate}
+\item \emph{No-duplication cost regime ($z\ge\hat\pi_2^{\max}$).} For every
+ $\Delta>0$, $\pi_2(\Delta)\le G_{\max}\hat\pi_2^{\max}\le k$, so
+ $n^*(\Delta)\in\{0,1\}$ is non-increasing on $(0,\infty)$ and $V(\Delta)$
+ is globally non-decreasing on $(0,\infty)$:
+ \begin{enumerate}
+ \item[(a)] if $z\ge1$, then $n^*(\Delta)\equiv0$ and $V(\Delta)\equiv1$
+  ($\Delta n=0$, $\Delta V=0$);
+ \item[(b)] if $\hat\pi_2^{\max}\le z<1$, there is a unique exit threshold
+  $\Delta_1^*(k):=\pi_1^{-1}(k)>0$; $n^*(\Delta)=1$ on $(0,\Delta_1^*(k))$
+  and $0$ on $(\Delta_1^*(k),\infty)$, $V(\Delta)$ increases strictly on
+  $(0,\Delta_1^*(k))$, jumps upward at $\Delta_1^*(k)$ by
+  $1-f_1(e^{-\nu\Delta_1^*(k)})\in(0,\tfrac23)$, and equals $1$ above
+  $\Delta_1^*(k)$. In particular $\Delta V>0$ for every $\Delta_1>\Delta_0$
+  with $\Delta_0<\Delta_1^*(k)$.
+ \end{enumerate}
+\item \emph{Duplication-capable cost regime ($0<z<\hat\pi_2^{\max}$).} Let
+ $m_{\max}(z):=\max\{2\le m\le N:\hat\pi_m^{\max}>z\}$; since
+ $\hat\pi_m^{\max}$ decreases in $m$, $\hat\pi_m^{\max}>z$ exactly for
+ $2\le m\le m_{\max}(z)$. There is a unique
+ monopoly exit root $\Delta_1^*(k)=\pi_1^{-1}(k)>0$, and for each
+ $2\le m\le m_{\max}(z)$ the equation $\pi_m(\Delta)=k$ has exactly two
+ roots $0<\Delta_m^-(k)<\Delta_m^{\max}<\Delta_m^+(k)<\Delta_1^*(k)$, nested
+ strictly as
+ \begin{equation}\label{cs:eq:nested-roots}
+  0<\Delta_2^-(k)<\cdots<\Delta_{m_{\max}}^-(k)
+  <\Delta_{m_{\max}}^+(k)<\cdots<\Delta_2^+(k)<\Delta_1^*(k).
+ \end{equation}
+ Every shock $0<\Delta_0<\Delta_1$ falls into one of four exhaustive cases:
+ \begin{enumerate}
+ \item[(a)] \emph{Inactive branch ($n_0=0$, i.e.\ $\Delta_0>\Delta_1^*(k)$):}
+  $n_1=0$, $\Delta n=0$, and $\Delta V=0$.
+ \item[(b)] \emph{Weakly falling count ($n_0\ge1$ and $0\le n_1\le n_0$: the
+  $\pi_1$-exit margin $n_0\ge1\to n_1=0$, every slow-branch oligopoly exit
+  across $\Delta_m^+(k)$, and every active constant-count interior
+  $n_1=n_0\ge1$):} $\Delta n\le0$ and
+  \begin{equation}\label{cs:eq:dV-pos}
+   \Delta V=\bigl[f_{n_1}(e^{-D_1})-f_{n_0}(e^{-D_1})\bigr]
+   +\bigl[f_{n_0}(e^{-D_1})-f_{n_0}(e^{-D_0})\bigr]>0.
+  \end{equation}
+ \item[(c)] \emph{Monopoly-to-oligopoly duplication ($n_0=1<n_1$, i.e.\
+  $\Delta_0<\Delta_2^-(k)$ and $\Delta_2^-(k)<\Delta_1<\Delta_2^+(k)$):}
+  necessarily $D_0<D_2^{\max}<\tfrac12$ and $\Delta n=n_1-1\ge1$, and the
+  sign of $\Delta V=f_{n_1}(e^{-D_1})-f_1(e^{-D_0})$ is not determined by the
+  counts alone. Whenever $D_1\le D_{\mathrm{cross},2}$ (which, by
+  Remark~\ref{cs:rem:constants}, covers the entire rising branch
+  $D_1\le D_2^{\max}$ and every sufficiently small increase across
+  $\Delta_2^-(k)$),
+  \begin{equation}\label{cs:eq:dV-neg}
+   \Delta V\le f_2(e^{-D_1})-f_1(e^{-D_0})\le\frac13-f_1(e^{-D_0})<0,
+  \end{equation}
+  with local downward jump
+  $f_2(e^{-\nu\Delta_2^-(k)})-f_1(e^{-\nu\Delta_2^-(k)})\to-\tfrac13$ as
+  $z\downarrow0$. For $D_1>D_{\mathrm{cross},2}$ both signs occur: for all
+  sufficiently small $z$ there are overshoots toward $\Delta_2^+(k)$ with
+  $f_{n_1}(e^{-D_1})>f_1(e^{-D_0})$, hence $\Delta V>0$ although
+  $\Delta n>0$.
+ \item[(d)] \emph{Higher-order oligopoly duplication ($2\le n_0<n_1$):}
+  necessarily $D_0<D_{n_1}^{\max}<\tfrac12$, $\Delta n\ge1$, and both
+  $V(\Delta_0)$ and $V(\Delta_1)$ are bounded by $f_2(e^{-D_1})\le2.130\,D_1$,
+  so $|\Delta V|\le2.130\,D_1$. The sign is not determined by the counts: for
+  fixed counts $2\le n_0<n_1$,
+  $f_{n_1}(e^{-D_1})-f_{n_0}(e^{-D_0})=\nu\bigl[\Delta_1/(1-\bar r_{n_1})-\Delta_0/(1-\bar r_{n_0})\bigr]+O(\Delta_1^2)$
+  as $D_0<D_1\to0$, so at a fixed ratio $\ell=\Delta_1/\Delta_0>1$ and all
+  sufficiently small $\Delta_1$ the difference is negative if
+  $\ell<(1-\bar r_{n_1})/(1-\bar r_{n_0})$ and positive if
+  $\ell>(1-\bar r_{n_1})/(1-\bar r_{n_0})$ (this ratio exceeds~$1$).
+ \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{cs:thm:rent-shape}(1), $\hat\pi_1$ is a strictly decreasing
+bijection from $(0,\infty)$ onto $(0,1)$, so $\pi_1(\Delta)=k$ has no root
+when $z\ge1$ and a unique root $\Delta_1^*(k)$ when $0<z<1$. By
+Theorem~\ref{cs:thm:rent-shape}(2) and rent descent
+($\hat\pi_m(D)<\hat\pi_{m-1}(D)<\hat\pi_1(D)$ for all $m\ge2$ and $D>0$),
+if $z\ge\hat\pi_2^{\max}$ then $\hat\pi_m(D)\le\hat\pi_2(D)\le\hat\pi_2^{\max}\le z$
+for all $m\ge2$ and $D>0$, leaving $n^*(\Delta)\in\{0,1\}$. Monotonicity of
+$V(\Delta)$ in item~1 then follows from Lemma~\ref{cs:lem:fn-mono}(2) and
+$f_1(e^{-D})\in(\tfrac13,1)$.
+
+For item~2, when $0<z<\hat\pi_m^{\max}$ ($m\ge2$), strict unimodality of
+$\hat\pi_m$ with $\hat\pi_m(0^+)=\hat\pi_m(\infty)=0$ gives exactly two
+roots $\Delta_m^-(k)<\Delta_m^{\max}<\Delta_m^+(k)$ of $\pi_m(\Delta)=k$,
+and $\{\Delta:\pi_m(\Delta)>k\}=(\Delta_m^-(k),\Delta_m^+(k))$. For
+$m+1\le m_{\max}(z)$, rent descent $\pi_{m+1}<\pi_m<\pi_1$ implies
+\[
+ (\Delta_{m+1}^-(k),\Delta_{m+1}^+(k))\subsetneq(\Delta_m^-(k),\Delta_m^+(k))
+ \subsetneq(0,\Delta_1^*(k)),
+\]
+with strict endpoint inequalities because $\pi_{m+1}(\Delta_m^\pm(k))<\pi_m(\Delta_m^\pm(k))=k$
+and $\pi_2(\Delta_1^*(k))<\pi_1(\Delta_1^*(k))=k$. This proves
+\eqref{cs:eq:nested-roots}.
+
+Now take $0<\Delta_0<\Delta_1$. In case~(a), $\Delta_0>\Delta_1^*(k)$ implies
+$\Delta_1>\Delta_1^*(k)$, so $n_0=n_1=0$ and $V(\Delta_1)=V(\Delta_0)=1$.
+Notice also that $n_0=0$ excludes $n_1\ge1$, so any increase in count requires
+$n_0\ge1$. In case~(b) (which covers $n_0\ge1\to n_1=0$ as well as
+$1\le n_1\le n_0$ because $f_0\equiv1>f_{n_0}$), the first bracket in
+\eqref{cs:eq:dV-pos} is non-negative by strict ordering $1=f_0>f_1>f_2>\cdots$
+(strictly positive whenever $n_1<n_0$), and the second bracket is strictly
+positive because $n_0\ge1$ and $\Delta\mapsto f_{n_0}(e^{-\nu\Delta})$ is
+strictly increasing by Lemma~\ref{cs:lem:fn-mono}(2); hence $\Delta V>0$.
+
+In case~(c), $n_0=1$ and $n_1\ge2$ imply $\pi_2(\Delta_0)<k<\pi_2(\Delta_1)$,
+so $\Delta_0<\Delta_2^-(k)<\Delta_2^{\max}$ and $\Delta_1\in(\Delta_2^-(k),\Delta_2^+(k))$.
+By Lemma~DR0(b) of Section~\ref{sec:dr-setting}, $f_1(e^{-D_0})>\tfrac13$ for every $D_0>0$. When
+$D_1\le D_{\mathrm{cross},2}$, Remark~\ref{cs:rem:constants} and
+Lemma~\ref{cs:lem:fn-mono}(2) give $f_{n_1}(e^{-D_1})\le f_2(e^{-D_1})\le\tfrac13<f_1(e^{-D_0})$,
+proving \eqref{cs:eq:dV-neg}. As $z\downarrow0$, $\nu\Delta_2^-(k)\to0$,
+$f_1(e^{-\nu\Delta_2^-(k)})\to\tfrac13$, and $f_2(e^{-\nu\Delta_2^-(k)})\to0$.
+Conversely, $\nu\Delta_2^+(k)\to\infty$ as $z\downarrow0$, and by
+Lemma~DR0(a) $f_{n_1}(e^{-D_1})\ge1-e^{-D_1}$, which tends to
+$1>f_1(e^{-D_0})$ as $\Delta_1\uparrow\Delta_2^+(k)$ and $z\downarrow0$;
+so $\Delta V>0$ on that slow-clock overshoot tail. Case~(d) follows from
+$n_1>n_0\ge2\implies\pi_{n_1}(\Delta_0)<k<\pi_{n_1}(\Delta_1)\implies D_0<D_{n_1}^{\max}<\tfrac12$,
+from $f_{n_0}(e^{-D_0})\le f_2(e^{-D_0})<f_2(e^{-D_1})$ and
+$f_{n_1}(e^{-D_1})\le f_2(e^{-D_1})\le D_1/(1-\bar r_2)\le2.130\,D_1$
+(fast-trading corollary of Section~\ref{sec:law3-descent}), and
+from the fast-trading expansion $f_n(e^{-D})=D/(1-\bar r_n)+O(D^2)$, in which
+$\bar r_{n_1}<\bar r_{n_0}$.
+\end{proof}
+
+\begin{corollary}[fixed-elapsed-horizon comparative statics]\label{cs:cor:fixed-tau}
+Under the hypotheses of Theorem~\ref{cs:thm:cs}, let $\tau>0$ be any fixed
+elapsed calendar horizon and $\Delta\mathcal E_\tau:=\mathcal E_\tau(\Delta_1)-\mathcal E_\tau(\Delta_0)$.
+\begin{enumerate}
+\item If $n_0=0$, then $\Delta\mathcal E_\tau=0$.
+\item If $n_0\ge1$ and $n_1\le n_0$, then $\Delta\mathcal E_\tau>0$ strictly.
+\item If $n_0=1$ and $n_1\ge2$, then $\Delta\mathcal E_\tau<0$ if and only if
+ $\gamma_{n_1}(D_1)>\gamma_1(D_0)$; in particular $\Delta\mathcal E_\tau<0$
+ for every $\tau>0$ whenever $D_1\le D_{\mathrm{rate},2}=\tfrac12\ln(\sqrt2+1)=0.44068679\ldots$
+ (which strictly contains the rising duopoly branch $D_1\le D_2^{\max}$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Items 1 and 2 follow from Lemma~\ref{cs:lem:fn-mono}(3) by the same decomposition
+as \eqref{cs:eq:dV-pos}, since $\mathcal E_{\tau,0}\equiv1$,
+$\mathcal E_{\tau,n_1}(\Delta_1)\ge\mathcal E_{\tau,n_0}(\Delta_1)$, and
+$\mathcal E_{\tau,n_0}(\Delta_1)>\mathcal E_{\tau,n_0}(\Delta_0)$. For
+item~3, Lemma~\ref{cs:lem:fn-mono}(3) and \eqref{cs:eq:Drate2} give
+$\gamma_1(D_0)<\gamma_1(0^+)=2=\gamma_2(D_{\mathrm{rate},2})\le\gamma_2(D_1)\le\gamma_{n_1}(D_1)$
+whenever $D_1\le D_{\mathrm{rate},2}$.
+\end{proof}
+
+\begin{remark}[envelope and exact fixed-date error]\label{cs:rem:envelope}
+The exact normalized residual variance at elapsed time $\tau$ is the step
+function $(r_n^*)^{\lfloor\tau/\Delta\rfloor}\ge\mathcal E_{\tau,n}(\Delta)$,
+with equality exactly at clearing dates $\tau\in\Delta\mathbb N$.
+Corollary~\ref{cs:cor:fixed-tau} is therefore a statement about the exact
+fixed-date error when $\Delta_1=\ell\Delta_0$ with an integer $\ell\ge2$ and
+$\tau$ is a clearing date of the coarser grid. At other dates it is a
+statement about the envelope only. The lifetime-weighted error $V$ and, by
+Lemma~\ref{cs:lem:fn-mono}(1), the fixed-lead-time error carry no such
+restriction, but the latter identity uses the exponential law of $L$; it is
+not available for an announcement at a date known in advance.
+\end{remark}
+
+\begin{proposition}[simultaneous mixed entry and selection invariance of the $\pi_1$-exit sign]\label{cs:prop:mixed}
+Let $N\ge2$ and $0<\Delta_0<\Delta_1$.
+\begin{enumerate}
+\item \emph{Invariance on the $\pi_1$-exit band.} Whenever
+ $\pi_1(\Delta_1)<k<\pi_1(\Delta_0)$, every observable-entry equilibrium
+ at $\Delta_0$ and $\Delta_1$ in the sense of Theorem~T(E) (simultaneous pure Nash, sequential
+ subgame-perfect, anonymous symmetric mixed, or subset-mixed Nash) satisfies
+ $V(\Delta_0)<1=V(\Delta_1)$ and $\mathbb E[n(\Delta_0)]>0=\mathbb E[n(\Delta_1)]$,
+ and therefore $\Delta V>0$ and $\Delta\mathbb E[n]<0$.
+\item \emph{Two-player mixed derivative in the monopoly window.} For $N=2$ on
+ the open monopoly window $\pi_2(\Delta)<k<\pi_1(\Delta)$, the symmetric
+ mixing probability $p_2(k,\Delta)=(\pi_1(\Delta)-k)/(\pi_1(\Delta)-\pi_2(\Delta))$
+ and the mixed error
+ \[
+  V_{\mathrm{mix},2}(k,\Delta)=(1-p_2)^2+2p_2(1-p_2)f_1(e^{-\nu\Delta})+p_2^2 f_2(e^{-\nu\Delta})
+ \]
+ satisfy
+ \begin{equation}\label{cs:eq:dp2}
+  \bigl(\pi_1(\Delta)-\pi_2(\Delta)\bigr)^2\frac{\partial p_2}{\partial\Delta}
+  =\bigl(\pi_1(\Delta)-k\bigr)\pi_2'(\Delta)+\bigl(k-\pi_2(\Delta)\bigr)\pi_1'(\Delta),
+ \end{equation}
+ and $\partial V_{\mathrm{mix},2}/\partial\Delta>0$ whenever either
+ $\Delta\ge\Delta_2^{\max}$ or
+ \[
+  \frac{\pi_1(\Delta)-k}{k-\pi_2(\Delta)}\le\frac{-\pi_1'(\Delta)}{\pi_2'(\Delta)}
+  \qquad(\Delta<\Delta_2^{\max}),
+ \]
+ whereas at each fixed $z\in(0,1)$ and all sufficiently small $\Delta>0$,
+ one has $\partial V_{\mathrm{mix},2}/\partial\Delta<0$ while
+ $(d/d\Delta)f_1(e^{-\nu\Delta})>0$.
+\item \emph{Arbitrary mixer count above $\Delta=\tfrac1{2\nu}$.} For every
+ $m\in\{2,\dots,N\}$ and $\Delta\ge\tfrac1{2\nu}$ inside $\pi_2(\Delta)<k<\pi_1(\Delta)$,
+ the $m$-mixer probability $p_m(k,\Delta)$ satisfies $\partial p_m/\partial\Delta<0$
+ and $\partial V_{\mathrm{mix},m}/\partial\Delta>0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part 1.} Because $k<\pi_1(\Delta_0)$, no-entry ($n=0$ almost surely) is
+not an equilibrium at $\Delta_0$, so $\mathbb P(n(\Delta_0)\ge1)>0$; since
+$f_n(e^{-D_0})\le f_1(e^{-D_0})<1$ for all $n\ge1$, $V(\Delta_0)<1$ and
+$\mathbb E[n(\Delta_0)]>0$. Because $k>\pi_1(\Delta_1)$, Theorem~T(E)(1)
+gives $n(\Delta_1)=0$ uniquely across all equilibrium concepts, so
+$V(\Delta_1)=1$.
+
+\emph{Part 2.} Differentiating $p_2=(\pi_1-k)/(\pi_1-\pi_2)$ directly yields
+\eqref{cs:eq:dp2}. Writing $\psi(p;\Delta):=(1-p)^2+2p(1-p)f_1+p^2 f_2$,
+\[
+ \frac{\partial\psi}{\partial p}=-2(1-p)(1-f_1)-2p(f_1-f_2)<0
+\]
+for all $p\in[0,1]$ because $1>f_1>f_2$. By Lemma~\ref{cs:lem:fn-mono}(2),
+$\partial\psi/\partial\Delta=2p(1-p)(df_1/d\Delta)+p^2(df_2/d\Delta)>0$ for
+$p\in(0,1)$. Under either displayed condition, \eqref{cs:eq:dp2} and
+Theorem~\ref{cs:thm:rent-shape} give $\partial p_2/\partial\Delta\le0$, so
+$\partial V_{\mathrm{mix},2}/\partial\Delta=(\partial\psi/\partial p)(\partial p_2/\partial\Delta)+\partial\psi/\partial\Delta>0$.
+At fixed $z\in(0,1)$ as $\Delta\downarrow0$: the roots $r_1^*(q)$ and
+$r_2^*(q)$ are analytic at $q=1$ (there $g_1'(1)=\tfrac12\ne0$ and
+$g_2'(\bar r_2)>0$), so $\pi_1/G_{\max}$, $f_1$ and $f_2$ are analytic in $D$
+near $D=0$ and $\pi_2/G_{\max}$ is $\sqrt D$ times an analytic function of $D$.
+Hence $V_{\mathrm{mix},2}$ is an analytic function of $w=\sqrt D$ near $w=0$,
+its expansion may be differentiated term by term, and with
+$\pi_1/G_{\max}\to1$, $\pi_2/G_{\max}\to0$, $p_2\to1-z$, $f_1\to\tfrac13$,
+$f_2\to0$,
+$V_{\mathrm{mix},2}(k,\Delta)=(z^2+2z)/3-\tfrac23(1-z^2)(\pi_2(\Delta)/G_{\max})+O(\Delta)$.
+Since $\pi_2'(\Delta)\sim\tfrac12 c_{\pi,2}\Delta^{-1/2}\to+\infty$ while the
+derivative of the remainder is bounded, 
+$\partial V_{\mathrm{mix},2}/\partial\Delta<0$ for all sufficiently small
+$\Delta$.
+
+\emph{Part 3.} The $m$-mixer indifference equation is
+$G_m(p,\Delta):=\mathbb E[\pi_{1+\mathrm{Bin}(m-1,p)}(\Delta)]=k$. By rent
+descent $\partial G_m/\partial p<0$, and for $\Delta\ge\tfrac1{2\nu}$
+Theorem~\ref{cs:thm:rent-shape} gives $\pi_j'(\Delta)<0$ for every $j\ge1$, so
+$\partial G_m/\partial\Delta<0$ and $\partial p_m/\partial\Delta=-(\partial G_m/\partial\Delta)/(\partial G_m/\partial p)<0$.
+Stochastic dominance of $\mathrm{Bin}(m,p)$ in $p$, strict decrease of
+$n\mapsto f_n$, and strict increase of $\Delta\mapsto f_n(e^{-\nu\Delta})$
+for $n\ge1$ give $\partial V_{\mathrm{mix},m}/\partial\Delta>0$.
+\end{proof}
+
+\section{Observable identification and exact margin separation}\label{cs:sec:ident}
+
+Theorem~\ref{cs:thm:cs} shows why an unfiltered change in $\Delta$ has an
+ambiguous sign inside the monopoly regime $n_0=1$: a market near
+$\Delta_1^*(k)$ jumps upward ($1\to0$, $\Delta V>0$), an interior monopoly
+stays at $n_1=1$ ($\Delta V>0$), and a fast-clock monopoly crossing
+$\Delta_2^-(k)$ with $D_1\le D_{\mathrm{cross},2}$ jumps downward ($1\to n_1\ge2$,
+$\Delta V<0$). The next two theorems show that population moments observable before the
+change identify the active count $n_0$ and every gross profit curve
+$\pi_m(\Delta)$, and they define sets of markets, fixed before the change, on
+which the sign is known. Both theorems are statements about population
+moments under pure or sequential entry; sampling error in the moments is not
+treated (Section~\ref{cs:sec:open}).
+
+\begin{theorem}[point identification of count and gross rent schedules from pre-shock observables]\label{cs:thm:ident}
+Let a market operate before the shock at parameters
+$(\Sigma_0,\sigma,\nu,\Delta_0,k)$ under observable pure or sequential entry
+with $k\ne\pi_m(\Delta_0)$ ($1\le m\le N$), and suppose the observer records
+from pre-shock data:
+\begin{enumerate}
+\item[(i)] the dimensionless clock $D_0=\nu\Delta_0>0$ (from announcement
+ hazard $\nu=1/\mathbb E[L]$ and pre-shock auction interval $\Delta_0$);
+\item[(ii)] prior payoff variance $\Sigma_0=\mathbb E[v^2]$ and normalized
+ pre-announcement pricing error $V_0=V(\Delta_0)=\Sigma_0^{-1}\mathbb E[(v-p_{\lfloor L/\Delta_0\rfloor})^2]$;
+\item[(iii)] aggregate order-flow variance per unit time
+ $\sigma_{\mathrm{flow}}^2:=\mathrm{Var}(Y_t)/\Delta_0$ (or, when $V_0<1$,
+ first-auction price impact $\lambda_1$).
+\end{enumerate}
+The primitives $(\Sigma_0,\sigma,\nu,k,N)$ are the same before and after the
+change of the interval. Then:
+\begin{enumerate}
+\item \emph{Exact count identification.} Because
+ $1=f_0(e^{-D_0})>f_1(e^{-D_0})>f_2(e^{-D_0})>\cdots>0$, the pair $(D_0,V_0)$
+ uniquely identifies the pre-shock insider count $n_0=n^*(\Delta_0)\ge0$ and
+ retention factor $r_0:=r_{n_0}^*(e^{-D_0})$ (with $r_0:=1$ when $n_0=0$).
+ Furthermore, whenever $D_0\le D_{\mathrm{cross},2}=0.24470353\ldots$, the
+ three regime classes $\{n_0=0\}$, $\{n_0=1\}$, and $\{n_0\ge2\}$ are
+ separated by clock-free universal thresholds:
+ \begin{equation}\label{cs:eq:clockfree-sep}
+  n_0=0\iff V_0=1,\qquad
+  n_0=1\iff V_0\in\Bigl(\frac13,\,1\Bigr),\qquad
+  n_0\ge2\iff V_0\le\frac13;
+ \end{equation}
+ on the duplication-capable clock domain $D_0\le D_2^{\max}=0.18748649\ldots$,
+ every oligopoly satisfies $V_0\le f_2(e^{-D_2^{\max}})=0.27576756\ldots$, so
+ no equilibrium can realize $V_0\in(f_2(e^{-D_2^{\max}}),\tfrac13]$.
+\item \emph{Universal parameter-free positivity filters.} With no observation
+ of $\sigma_{\mathrm{flow}}$ and no restriction on $(k,\sigma,\Sigma_0,N)$,
+ every shock $\Delta_1>\Delta_0$ satisfies $\Delta V>0$ strictly (and
+ $\Delta n\le0$) whenever either:
+ \begin{enumerate}
+ \item[(a)] $V_0\in\bigl[f_2(e^{-1/2}),\,1\bigr)$, where
+  $f_2(e^{-1/2})=0.52255844\ldots$ (requiring not even $D_0$ to be observed);
+  or
+ \item[(b)] $n_0=1$ and $D_0\ge D_2^{\max}$, equivalently $n_0=1$ and
+  $V_0\ge f_1(e^{-D_2^{\max}})=0.49829802\ldots$.
+ \end{enumerate}
+\item \emph{Closed-form identification of noise volatility and counterfactual
+ profit curves.} In every regime $n_0\ge0$ (inactive or active),
+ $\mathrm{Var}(Y_t)=\sigma^2\Delta_0/r_0$, and therefore
+ \begin{equation}\label{cs:eq:Gmax-ident}
+  \sigma=\sqrt{r_0}\;\sigma_{\mathrm{flow}}
+  \quad\Bigl(\text{and }\sigma=\frac{\sqrt{r_0(1-r_0)\Sigma_0}}{\lambda_1\sqrt{\Delta_0}}\text{ when }n_0\ge1\Bigr),
+  \qquad G_{\max}=\sigma\sqrt{\frac{\Sigma_0}{2\nu}},
+ \end{equation}
+ so the entire counterfactual gross profit family
+ $\pi_m(\Delta)=G_{\max}\hat\pi_m(\nu\Delta)$ ($m\ge1$, $\Delta>0$) is
+ point-identified in closed form from pre-shock observables alone.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1.} Strict decrease $1=f_0(q_0)>f_1(q_0)>f_2(q_0)>\cdots$ at
+$q_0=e^{-D_0}\in(0,1)$ (fast-trading corollary of
+Section~\ref{sec:law3-descent}) makes $n\mapsto f_n(q_0)$ injective, so $V_0=f_{n_0}(q_0)$
+uniquely determines $n_0$ and $r_0=r_{n_0}^*(q_0)$. By Lemma~DR0(b),
+$f_1(e^{-D_0})\in(\tfrac13,1)$ for all $D_0>0$, while for
+$D_0\le D_{\mathrm{cross},2}$ and $n_0\ge2$, Lemma~\ref{cs:lem:fn-mono}(2) and
+Remark~\ref{cs:rem:constants} give $f_{n_0}(e^{-D_0})\le f_2(e^{-D_0})\le\tfrac13$
+(and $\le f_2(e^{-D_2^{\max}})$ when $D_0\le D_2^{\max}$), proving
+\eqref{cs:eq:clockfree-sep}.
+
+\emph{Part 2.} Suppose $V_0\in[f_2(e^{-1/2}),1)$. Then $n_0\ge1$ because
+$f_0=1$. If $n_0=1$, then
+$f_1(e^{-D_0})=V_0\ge f_2(e^{-1/2})>f_1(e^{-D_2^{\max}})$ by
+\eqref{cs:eq:enclosures}, so $D_0>D_2^{\max}$ by Lemma~\ref{cs:lem:fn-mono}(2);
+for every $\Delta_1>\Delta_0$ and $m\ge2$, rent descent and strict decrease
+of $\pi_2$ on $[\Delta_2^{\max},\infty)$ give
+$\pi_m(\Delta_1)\le\pi_2(\Delta_1)<\pi_2(\Delta_0)<k$, so $n_1\le1=n_0$ and
+Theorem~\ref{cs:thm:cs}(2b) gives $\Delta V>0$. If instead $n_0\ge2$, then
+$f_2(e^{-1/2})\le V_0=f_{n_0}(e^{-D_0})\le f_2(e^{-D_0})$, so $D_0\ge\tfrac12$
+by Lemma~\ref{cs:lem:fn-mono}(2); by Theorem~\ref{cs:thm:rent-shape}, every
+$\pi_m$ ($m\ge1$) is strictly decreasing on $[\tfrac1{2\nu},\infty)$, so
+$n_1\le n_0$ and again $\Delta V>0$ by Theorem~\ref{cs:thm:cs}(2b). The same
+argument for $n_0=1$ and $D_0\ge D_2^{\max}$ proves~(b).
+
+\emph{Part 3.} When $n_0=0$, $Y_t=u_t$ has variance $\sigma^2\Delta_0=\sigma^2\Delta_0/r_0$
+since $r_0=1$. When $n_0\ge1$, the proof of Theorem~U gives, conditionally on
+reaching auction $t$,
+$p_t-p_{t-1}=\lambda_t(n_0\beta_t w_t+u_t)$ with
+$w_t=v-p_{t-1}\sim\mathcal N(0,\Sigma_{t-1})$ independent of $u_t$,
+$r_0=1-n_0\lambda_t\beta_t$, and
+$\sigma^2\Delta_0\lambda_t^2=r_0(1-r_0)\Sigma_{t-1}$. Eliminating $\lambda_t$
+gives $\mathrm{Var}(n_0\beta_t w_t)=n_0^2\beta_t^2\Sigma_{t-1}=\tfrac{1-r_0}{r_0}\sigma^2\Delta_0$,
+constant across all surviving auctions $t\ge1$, so
+$\mathrm{Var}(Y_t)=\bigl(\tfrac{1-r_0}{r_0}+1\bigr)\sigma^2\Delta_0=\sigma^2\Delta_0/r_0$.
+Taking $t=1$ in the impact identity also gives the $\lambda_1$ formula in
+\eqref{cs:eq:Gmax-ident}.
+\end{proof}
+
+\begin{theorem}[cross-sectional observable strata separating the exit and duplication margins]\label{cs:thm:filter}
+Let $\mathcal I$ be a collection of markets $i$, each satisfying the hypotheses
+of Theorem~\ref{cs:thm:ident} with pool size $N_i\ge\underline N\ge2$, where
+the lower bound $\underline N$ is known to the observer and the $N_i$ need
+not be, entry cost
+$k_i\in[k_{\min},k_{\max}]$ ($0<k_{\min}\le k_{\max}<\infty$), pre-shock clock
+$\Delta_{0,i}$ ($D_{0,i}=\nu_i\Delta_{0,i}$), and post-shock clock
+$\Delta_{1,i}>\Delta_{0,i}$ ($D_{1,i}=\nu_i\Delta_{1,i}$, avoiding tie points).
+Let $n_{0,i}$ and the counterfactual rent schedules $\pi_{m,i}(\Delta)$ be
+recovered from pre-shock observables via Theorem~\ref{cs:thm:ident}.
+\begin{enumerate}
+\item \emph{Observable cost sandwich under common cost.} When costs are
+ homogeneous ($k_i=k$ for all $i\in\mathcal I$), define from pre-shock
+ observables alone
+ \begin{equation}\label{cs:eq:k-sandwich}
+ \begin{aligned}
+  k_{\mathrm{LB}}&:=\sup\bigl\{\pi_{n_{0,j}+1,\,j}(\Delta_{0,j}):j\in\mathcal I,\ n_{0,j}<\underline N\bigr\},\\
+  k_{\mathrm{UB}}&:=\inf\bigl\{\pi_{n_{0,j},\,j}(\Delta_{0,j}):j\in\mathcal I,\ n_{0,j}\ge1\bigr\},
+ \end{aligned}
+ \end{equation}
+ with $\sup\emptyset:=0$ and $\inf\emptyset:=+\infty$. Then
+ $k_{\mathrm{LB}}\le k\le k_{\mathrm{UB}}$. Under bounded cost heterogeneity
+ $k_i\in[k_{\min},k_{\max}]$ with bounds known to the observer, item~2 holds
+ with $k_{\mathrm{LB}}$ replaced by $k_{\min}$ and $k_{\mathrm{UB}}$ by
+ $k_{\max}$; the sandwich \eqref{cs:eq:k-sandwich} itself requires a common
+ cost.
+\item \emph{Disjoint theorem-signed observable strata.} Define from pre-shock
+ observables and the known post-shock clocks $\Delta_{1,i}$:
+ \begin{align*}
+  \mathcal S_0&:=\{i\in\mathcal I:V_{0,i}=1\},\\
+  \mathcal M_+&:=\{i\in\mathcal I:n_{0,i}=1\text{ and }\pi_{2,i}(\Delta_{1,i})\le k_{\mathrm{LB}}\},\\
+  \mathcal M_+^{\mathrm{exit}}&:=\{i\in\mathcal I:n_{0,i}\ge1\text{ and }\pi_{1,i}(\Delta_{1,i})<k_{\mathrm{LB}}\},\\
+  \mathcal M_-&:=\{i\in\mathcal I:n_{0,i}=1,\ \pi_{2,i}(\Delta_{1,i})>k_{\mathrm{UB}},\text{ and }D_{1,i}\le D_{\mathrm{cross},2}\}.
+ \end{align*}
+ Then $\mathcal S_0$, $\mathcal M_+$, and $\mathcal M_-$ are pairwise disjoint,
+ $\mathcal M_+^{\mathrm{exit}}\cap\{i:n_{0,i}=1\}\subseteq\mathcal M_+$, and:
+ \begin{enumerate}
+ \item[(a)] for every $i\in\mathcal S_0$, $n_{0,i}=n_{1,i}=0$ and $\Delta V_i=0$;
+ \item[(b)] for every $i\in\mathcal M_+$, duplication is excluded
+  ($n_{1,i}\in\{0,1\}$), $\Delta n_i\le0$, and $\Delta V_i>0$ strictly;
+ \item[(c)] for every $i\in\mathcal M_+^{\mathrm{exit}}$, $n_{1,i}=0$,
+  $\Delta n_i=-n_{0,i}\le-1$, and $\Delta V_i=1-V_{0,i}>0$ strictly. The
+  true costs then satisfy $\pi_{1,i}(\Delta_{1,i})<k_i<\pi_{1,i}(\Delta_{0,i})$,
+  and on that band the inequalities $\Delta V_i>0$ and
+  $\Delta\mathbb E[n_i]<0$ do not depend on which observable-entry
+  equilibrium of Theorem~T(E) (pure, sequential, or mixed) is played in
+  market $i$ (Proposition~\ref{cs:prop:mixed}(1)); the construction of the
+  stratum from observables, in contrast, uses pure or sequential entry;
+ \item[(d)] for every $i\in\mathcal M_-$, duplication occurs
+  ($n_{1,i}\ge2$, $\Delta n_i\ge+1$) and $\Delta V_i<0$ strictly.
+ \end{enumerate}
+\item \emph{Rent-capacity scale separation between exit and duplication.} At
+ any clock pair $0<D_0<D_1$, a market at cost $k$ experiences $\pi_1$-exit
+ only if $G_{\max}\le k/\hat\pi_1(D_1)$ and $\pi_2$-duplication only if
+ $G_{\max}>k/\hat\pi_2(D_1)$. The ratio of these rent-capacity thresholds
+ satisfies
+ \begin{equation}\label{cs:eq:scale-sep}
+  \frac{k/\hat\pi_2(D_1)}{k/\hat\pi_1(D_1)}=\frac{\pi_1(\Delta_1)}{\pi_2(\Delta_1)}>2
+  \quad\text{for all }D_1>0,\qquad
+  \inf_{D_1>0}\frac{\hat\pi_1(D_1)}{\hat\pi_2(D_1)}=\frac{3}{\sqrt2}=2.12132034\ldots,
+ \end{equation}
+ and diverges as $\frac{\sqrt2}{C_2\sqrt{D_1}}\bigl(1+O(D_1)\bigr)\to+\infty$
+ as $D_1\downarrow0$.
+\item \emph{Active-only filter without inactive or oligopoly benchmarks.}
+ Suppose $\mathcal I$ contains only active monopolies ($n_{0,i}=1$) at common
+ unknown cost $k$, and assume that the thinnest observed active monopoly
+ satisfies
+ $k_{\mathrm{UB}}=\inf_{j\in\mathcal I}\pi_{1,j}(\Delta_{0,j})\le\rho k$ for a
+ known slack factor $\rho\ge1$ (an assumption on the cross-section, not a
+ consequence of the model). Then every $i\in\mathcal I$ with
+ $\pi_{2,i}(\Delta_{1,i})\le k_{\mathrm{UB}}/\rho$ satisfies $\Delta V_i>0$
+ strictly. At common clocks $(D_0,D_1)$ this set is non-empty whenever
+ $\rho<\hat\pi_1(D_0)/\hat\pi_2(D_1)$, in particular for every $\rho\le2$,
+ since $\hat\pi_1(D_0)>\hat\pi_1(D_1)>2\hat\pi_2(D_1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1.} By \eqref{cs:eq:count} and absence of pre-shock ties, every
+$j\in\mathcal I$ with $n_{0,j}<\underline N\le N_j$ satisfies $\pi_{n_{0,j}+1,j}(\Delta_{0,j})<k$,
+and every $j\in\mathcal I$ with $n_{0,j}\ge1$ satisfies
+$\pi_{n_{0,j},j}(\Delta_{0,j})>k$. Taking the supremum and infimum yields
+$k_{\mathrm{LB}}\le k\le k_{\mathrm{UB}}$.
+
+\emph{Part 2.} Disjointness of $\mathcal S_0$ ($n_{0,i}=0$) from $\mathcal M_+$
+and $\mathcal M_-$ ($n_{0,i}=1$) is immediate, and $\mathcal M_+\cap\mathcal M_-=\emptyset$
+because $k_{\mathrm{LB}}\le k_{\mathrm{UB}}$. By rent descent
+$\pi_{2,i}(\Delta_{1,i})<\pi_{1,i}(\Delta_{1,i})$, so
+$\mathcal M_+^{\mathrm{exit}}\cap\{n_{0,i}=1\}\subseteq\mathcal M_+$.
+Claim~(a) is Theorem~\ref{cs:thm:cs}(1a,2a). For~(b), $i\in\mathcal M_+$ implies
+$\pi_{m,i}(\Delta_{1,i})\le\pi_{2,i}(\Delta_{1,i})\le k_{\mathrm{LB}}\le k_i$
+for all $m\ge2$, so $n_{1,i}\le1=n_{0,i}$, and Theorem~\ref{cs:thm:cs}(1b,2b)
+gives $\Delta V_i>0$. For~(c), $i\in\mathcal M_+^{\mathrm{exit}}$ implies
+$\pi_{1,i}(\Delta_{1,i})<k_{\mathrm{LB}}\le k_i<\pi_{n_{0,i},i}(\Delta_{0,i})\le\pi_{1,i}(\Delta_{0,i})$,
+so \eqref{cs:eq:count} gives $n_{1,i}=0$ and $\Delta V_i=1-V_{0,i}>0$, and
+Proposition~\ref{cs:prop:mixed}(1) gives the invariance to the equilibrium
+played in market $i$. For~(d), $i\in\mathcal M_-$ implies
+$n_{0,i}=1$ (so $\pi_{2,i}(\Delta_{0,i})<k_i$) and
+$\pi_{2,i}(\Delta_{1,i})>k_{\mathrm{UB}}\ge k_i$ (so $n_{1,i}\ge2$ since
+$N_i\ge2$); because $D_{1,i}\le D_{\mathrm{cross},2}$, Theorem~\ref{cs:thm:cs}(2c)
+gives $\Delta V_i<0$.
+
+\emph{Part 3.} The strict inequality $\pi_1(\Delta_1)/\pi_2(\Delta_1)>2$ for
+every $\Delta_1>0$ is $\mathrm{Agg}_1(\Delta_1)>\mathrm{Agg}_2(\Delta_1)$ of
+the rent-descent theorem. That $\pi_1/\pi_2$ increases in $q=e^{-D_1}$ is shown, with a rational
+interval check, in the proof of the proposition on the unanticipated second
+entrant in Section~\ref{sec:law3-boundary}; it gives the
+infimum $\lim_{q\downarrow0}(2\tilde\Theta_1(q)/\tilde\Theta_2(q))=2\cdot\tfrac{1/2}{\sqrt2/3}=3/\sqrt2$,
+which is approached as $D_1\to\infty$ and not attained, and the fast-trading
+corollary of Section~\ref{sec:law3-descent} gives the $D_1\downarrow0$
+asymptotic.
+
+\emph{Part 4.} If $k_{\mathrm{UB}}\le\rho k$ and
+$\pi_{2,i}(\Delta_{1,i})\le k_{\mathrm{UB}}/\rho$, then
+$\pi_{2,i}(\Delta_{1,i})\le k$ while $n_{0,i}=1$, so $n_{1,i}\le1$ and
+$\Delta V_i>0$ by Theorem~\ref{cs:thm:cs}(1b,2b). At common clocks $(D_0,D_1)$,
+the market attaining (or approaching) $k_{\mathrm{UB}}$ satisfies
+$\pi_{2,j}(\Delta_1)=\pi_{1,j}(\Delta_0)\hat\pi_2(D_1)/\hat\pi_1(D_0)$, which
+lies below $k_{\mathrm{UB}}/\rho$ whenever $\rho<\hat\pi_1(D_0)/\hat\pi_2(D_1)$.
+By Theorem~\ref{cs:thm:rent-shape}(1) and \eqref{cs:eq:scale-sep},
+$\hat\pi_1(D_0)>\hat\pi_1(D_1)>2\hat\pi_2(D_1)$.
+\end{proof}
+
+\section{Consequences for tests based on a trading-friction shock}\label{cs:sec:armT}
+
+This section states what Theorems~\ref{cs:thm:cs}--\ref{cs:thm:filter} imply
+for an empirical test built on an exogenous change in a trading friction
+(arm~T of Chapter~\ref{ch:prereg}), and where the model stops. Write
+$\overline{\Delta V}_{\mathcal S}$ for the mean of $\Delta V_i$ over a set
+$\mathcal S$ of markets.
+
+\paragraph{A change of the auction interval itself.}
+Suppose the change acts directly on the clearing interval,
+$\Delta_{0,i}\to\Delta_{1,i}>\Delta_{0,i}$ (a lower batch-auction frequency,
+or a delay imposed on all orders; signs reverse for a shortening). Under the
+hypotheses of Theorem~\ref{cs:thm:filter} (Gaussian one-lot economy,
+observable pure or sequential entry, common or boundedly heterogeneous cost,
+population moments), the strata fixed before the change carry predictions of
+opposite sign, and no further bridge from the data to the model's friction
+parameter is needed:
+\begin{enumerate}
+\item[(i)] on $\mathcal M_+$ (sole insider before the change and
+ $\pi_{2,i}(\Delta_{1,i})\le k_{\mathrm{LB}}$), the error rises,
+ $\overline{\Delta V}_{\mathcal M_+}>0$; on the exit core
+ $\mathcal M_+^{\mathrm{exit}}$ the error rises to its no-information level
+ and participation falls, for every equilibrium selection in the market
+ concerned;
+\item[(ii)] on $\mathcal M_-$ (sole insider before the change,
+ $\pi_{2,i}(\Delta_{1,i})>k_{\mathrm{UB}}$ and
+ $D_{1,i}\le D_{\mathrm{cross},2}$), the error falls,
+ $\overline{\Delta V}_{\mathcal M_-}<0$, and participation rises.
+\end{enumerate}
+Consequently
+$\overline{\Delta V}_{\mathcal M_+}-\overline{\Delta V}_{\mathcal M_-}>0$.
+Such a test remains a joint test of the maintained hypotheses just listed.
+
+\paragraph{Why a stratum defined by volume alone is not signed.}
+Suppose the marginal stratum is defined only as the lowest quantile of
+pre-change dollar volume. Three statements of Theorem~\ref{cs:thm:cs} then
+stand in the way of a signed prediction, even for a change of $\Delta$ itself.
+\begin{enumerate}
+\item[(i)] \emph{Inactive markets.} Without the condition $V_{0,i}<1$,
+ low-volume markets include $\mathcal S_0$, where $n_{0,i}=n_{1,i}=0$ and
+ $\Delta V_i=0$.
+\item[(ii)] \emph{Duplication.} $G_{\max,i}$ increases with noise volatility
+ and with fundamental volatility. In a universe in which even the smallest
+ rent capacity exceeds $k/\hat\pi_2(D_1)$, the lowest volume quantile consists
+ of markets with $n_{1,i}\ge2$: sole-insider markets in which a second
+ insider enters ($\mathcal M_-$ when $D_{1,i}\le D_{\mathrm{cross},2}$, with
+ $\Delta V_i<0$ by Theorem~\ref{cs:thm:cs}(2c)) and markets that were
+ oligopolies already.
+\item[(iii)] \emph{The complement is not a zero-effect control.} Outside the
+ marginal stratum the effect of a longer interval is positive in active
+ markets whose count does not change (Lemma~\ref{cs:lem:fn-mono}(2)), zero in
+ inactive markets, and negative on $\mathcal M_-$.
+\end{enumerate}
+In the numerical cross-section used to check Theorem~\ref{cs:thm:filter}
+(2{,}400 simulated markets with heterogeneous primitives; companion
+repository), the lowest volume third of a liquid sub-universe had a negative
+mean $\Delta V$, while every market of $\mathcal M_+$ had $\Delta V_i>0$ and
+every market of $\mathcal M_-$ had $\Delta V_i<0$.
+
+\paragraph{A minimum tick size.}
+A discrete price grid with tick $\delta>0$ is not a primitive of the
+continuous-price economy of Section~\ref{cs:sec:setting}, and no result of
+this monograph derives the effect of $\delta$ on its equilibrium. Applying the
+theorems above to a widening of the tick therefore needs an assumption on how
+a binding tick maps to the primitives. Two such maps are considered. Neither
+is a theorem, and other maps are conceivable: a cost proportional to the
+absolute size of the order, of the kind studied for a one-shot economy in
+Section~\ref{sec:law3-boundary}, changes the trading strategies themselves and
+is neither of the two.
+
+\begin{assumption}[clock bridge]\label{cs:ass:clock}
+A wider binding tick acts on a market as an increase of the effective
+clearing interval, $\Delta_{0}\to\Delta_{1}=\Delta_{\mathrm{eff}}(\delta)>\Delta_0$,
+with $(\Sigma_0,\sigma,\nu,k,N)$ unchanged. The size of the increase need not
+be known.
+\end{assumption}
+
+\begin{assumption}[rent-tax bridge]\label{cs:ass:tax}
+A wider binding tick acts on a market, at an unchanged interval $\Delta_0$, as
+a proportional levy at rate $\theta\in(0,1)$ on each insider's realized
+trading profit (losses are scaled by the same factor), with
+$(\Sigma_0,\sigma,\nu,k,N)$ unchanged.
+\end{assumption}
+
+\begin{proposition}[proportional rent tax]\label{cs:prop:tax}
+Under Assumption~\ref{cs:ass:tax} with observable pure or sequential entry and
+no ties ($k\ne\pi_m(\Delta_0)$ and $k\ne(1-\theta)\pi_m(\Delta_0)$ for all
+$m$), the continuation equilibrium for each count is unchanged, the entry
+count becomes
+$n_\theta=\max\bigl(\{0\}\cup\{1\le m\le N:(1-\theta)\pi_m(\Delta_0)>k\}\bigr)\le n_0$,
+and $\Delta V=f_{n_\theta}(e^{-D_0})-f_{n_0}(e^{-D_0})\ge0$, with $\Delta V>0$
+if and only if $n_\theta<n_0$. In particular no count rises, and a sole
+insider either stays ($\Delta V=0$) or exits ($\Delta V=1-V_0>0$).
+\end{proposition}
+
+\begin{proof}
+For a fixed count $n\ge1$ every insider's payoff in the trading game is
+multiplied by the constant $1-\theta>0$, so best responses, the pricing rule
+and hence the equilibrium of Theorem~U and the error $f_n$ are unchanged, and
+each insider's expected net trading profit is $(1-\theta)\pi_n(\Delta_0)$.
+Entry is then the game of Theorem~T(E) with cost $k/(1-\theta)>k$, and
+\eqref{cs:eq:count} gives $n_\theta\le n_0$. The sign of $\Delta V$ follows
+from the strict ordering $1=f_0>f_1>f_2>\cdots$.
+\end{proof}
+
+\begin{corollary}[sign of a friction shock on the positivity set]\label{cs:cor:tick}
+Let a market satisfy the hypotheses of Theorem~\ref{cs:thm:ident} and lie in
+the positivity set
+\[
+ \mathcal P:=\bigl\{V_0\in[f_2(e^{-1/2}),1)\bigr\}\ \cup\
+ \bigl\{n_0=1\text{ and }D_0\ge D_2^{\max}\bigr\}
+\]
+of Theorem~\ref{cs:thm:ident}(2), which is defined from pre-change moments
+alone (the first set from $V_0$ alone).
+\begin{enumerate}
+\item Under Assumption~\ref{cs:ass:clock}, $\Delta V>0$ and $\Delta n\le0$,
+ whatever the size of the increase of the interval.
+\item Under Assumption~\ref{cs:ass:tax}, $\Delta V\ge0$ and $\Delta n\le0$,
+ with $\Delta V>0$ exactly when an insider exits.
+\item If both act together (the interval rises to $\Delta_1>\Delta_0$ and
+ profits at $\Delta_1$ are taxed at rate $\theta$) and no tie occurs at
+ the new interval ($k\ne\pi_m(\Delta_1)$ and
+ $k\ne(1-\theta)\pi_m(\Delta_1)$ for all $m$), $\Delta V>0$ and
+ $\Delta n\le0$.
+\end{enumerate}
+On the exit core, that is when $n_0\ge1$ and the net rent of a sole insider
+after the change is below $k$, all three cases give $\Delta V=1-V_0>0$ and
+$\Delta n=-n_0$. On $\mathcal M_-$ the two bridges separate: the clock bridge
+gives $\Delta V<0$ with $\Delta n\ge1$ (Theorem~\ref{cs:thm:filter}(2d)), the
+rent-tax bridge gives $\Delta V\ge0$ with $\Delta n\le0$.
+\end{corollary}
+
+\begin{proof}
+Item~1 is Theorem~\ref{cs:thm:ident}(2). Item~2 is
+Proposition~\ref{cs:prop:tax}, which holds in every market. For item~3 apply
+item~1 to the change of the interval at cost $k$, which gives a count
+$n_1'\le n_0$ and $f_{n_1'}(e^{-D_1})>f_{n_0}(e^{-D_0})$, and then
+Proposition~\ref{cs:prop:tax} at $\Delta_1$, which lowers the count weakly
+and raises the error weakly. The statement on the exit core is
+\eqref{cs:eq:count} with $n_1=0$.
+\end{proof}
+
+Corollary~\ref{cs:cor:tick} is the statement on which arm~T of
+Chapter~\ref{ch:prereg} rests. Its content for a tick-size experiment is
+conditional three times over: on one of the two bridge assumptions, on the
+membership of the pre-named markets in $\mathcal P$ (a population statement
+about $V_0$, $n_0$ and $D_0$, for which an empirical stratum is a proxy), and
+on the maintained hypotheses of the model. The two bridges agree on
+$\mathcal P$ and on the exit core and disagree on $\mathcal M_-$, so a
+response of opposite sign in thick sole-insider markets is evidence for the
+clock bridge against the rent-tax bridge, and not evidence against the model.
+
+\section{Verification status and what remains open}\label{cs:sec:open}
+
+\begin{remark}[what is machine-checked]\label{cs:rem:lean}
+A Lean~4 module over Mathlib (\texttt{DeltaComparativeCore}, listed in
+Chapter~\ref{ch:lean-boundary}; no \texttt{sorry}, standard axioms only)
+checks the following ingredients: existence, uniqueness and differentiability
+of the root $r_n^*(q)$; the monopoly identity \eqref{cs:eq:dpi1} and the
+strict decrease of $\hat\pi_1$; the parametrization \eqref{cs:eq:Dx},
+\eqref{cs:eq:Thetax} and the root bounds of Lemma~\ref{cs:lem:param}; the
+ratio $H_n$, its decomposition \eqref{cs:eq:Hn-pf}, $H_n(n+1)=1$, $H_n'<1$ and
+the slope inequality $2D'-H_n'>0$ at every equilibrium point for $n\ge2$; and
+the strict increase of $\Delta\mapsto f_n(e^{-\nu\Delta})$ for $n\ge1$
+(Lemma~\ref{cs:lem:fn-mono}(2)). Not formalized: the passage from the slope
+inequality to unimodality and the location $D_n^{\max}<\tfrac12$,
+Lemma~\ref{cs:lem:fn-mono}(1,3), the constants of
+Remark~\ref{cs:rem:constants}, and
+Theorems~\ref{cs:thm:cs}--\ref{cs:thm:filter} with their corollaries. A
+numerical check in the companion repository (12{,}000 random transitions
+$(z,D_0,D_1)$ over all branches of Theorem~\ref{cs:thm:cs}, the mixed-entry
+statements of Proposition~\ref{cs:prop:mixed} for two, three and five mixers,
+and the reconstruction of $(n_0,G_{\max},k_{\mathrm{LB}},k_{\mathrm{UB}})$ in
+a cross-section of 2{,}400 markets) found no violation; it supports and does
+not replace the proofs.
+\end{remark}
+
+The following questions are open.
+\begin{enumerate}
+\item \emph{Tick size as a primitive.} An equilibrium model of the one-lot
+ economy with a discrete price grid, from which the effect of the tick on
+ rents, entry and error would follow, and which would decide between
+ Assumptions~\ref{cs:ass:clock} and~\ref{cs:ass:tax} or replace both.
+\item \emph{Sampling error.} Theorems~\ref{cs:thm:ident}
+ and~\ref{cs:thm:filter} identify from population moments. A finite-sample
+ version needs confidence-adjusted bounds for $k_{\mathrm{LB}}$ and
+ $k_{\mathrm{UB}}$ and a classification rule for $n_0$ with controlled error.
+\item \emph{The unsigned cases.} For duplication with a large overshoot
+ ($n_0=1<n_1$, $D_1>D_{\mathrm{cross},2}$) and for duplication among
+ incumbents ($2\le n_0<n_1$), Theorem~\ref{cs:thm:cs} gives the sign as an
+ explicit inequality between two values of $f_n$; a description of the sign
+ regions in the plane $(D_0,D_1)$ in closed form is not available.
+\item \emph{Hand proofs of two orderings.} $D_2^{\max}<D_{\mathrm{cross},2}$
+ and $f_1(e^{-D_2^{\max}})<f_2(e^{-1/2})$ are interval-certified only.
+\item \emph{Beyond the maintained hypotheses.} Hidden entry (the count
+ unobserved by the market maker; Appendix~\ref{app:hidden_entry}), mixed
+ entry outside the cases of Proposition~\ref{cs:prop:mixed}, heterogeneous
+ signals, non-Gaussian values, and an announcement date known in advance,
+ for which the lead-time identity of Lemma~\ref{cs:lem:fn-mono}(1) fails.
+\end{enumerate}
+\par\endgroup

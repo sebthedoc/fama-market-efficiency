@@ -1,0 +1,73 @@
+A. Best response with capacity on demand (frozen linear price rule)
+  -- N=1, a=0.25: V_N=0.928318 lambda=0.732012 eta=0.250000 D=1.535841
+     L*=1.42312602  Gamma_ad=0.57472985  committed=0.39224196  reactive linear=0.46091467  best linear on demand=0.46645025  D/(2 lambda)=1.04905505
+  [PASS] A1 root L* lies in (kappa, L1) and psi is increasing  
+  [PASS] A2 ordering committed < reactive linear <= best linear on demand < Gamma_ad < D/(2 lambda)  
+  [PASS] A3 inside the band 0 <= e - lambda w'(e) <= kappa, increasing; value matching and smooth fit at L*  max u=0.4472135955 kappa=0.4472135955
+  [PASS] A4 outside the band (D/2)w'' - eta e w' <= Gamma_ad  
+  [PASS] A5 maximising the reflected payoff over the barrier gives (L*, Gamma_ad)  argmax=1.42312602 max=0.5747298454
+  [PASS] A6 penalised policies increase to Gamma_ad and stay below it  payoffs 0.361039 0.537127 0.570267 0.574259 0.574682 0.574725 0.574729
+  -- N=3, a=0.25: V_N=0.298152 lambda=0.922455 eta=2.152665 D=1.850924
+     L*=0.82923607  Gamma_ad=0.26399781  committed=0.05564760  reactive linear=0.10654786  best linear on demand=0.12045229  D/(2 lambda)=1.00325932
+  [PASS] A1 root L* lies in (kappa, L1) and psi is increasing  
+  [PASS] A2 ordering committed < reactive linear <= best linear on demand < Gamma_ad < D/(2 lambda)  
+  [PASS] A3 inside the band 0 <= e - lambda w'(e) <= kappa, increasing; value matching and smooth fit at L*  max u=0.4472135955 kappa=0.4472135955
+  [PASS] A4 outside the band (D/2)w'' - eta e w' <= Gamma_ad  
+  [PASS] A5 maximising the reflected payoff over the barrier gives (L*, Gamma_ad)  argmax=0.82923607 max=0.2639978095
+  [PASS] A6 penalised policies increase to Gamma_ad and stay below it  payoffs 0.047485 0.173890 0.248546 0.262180 0.263807 0.263978 0.263996
+  -- N=2, a=0.0: V_N=0.450000 lambda=1.000000 eta=1.111111 D=2.000000
+     L*=1.00525572  Gamma_ad=0.37669440  committed=0.16666667  reactive linear=0.23403848  best linear on demand=0.24344477  D/(2 lambda)=1.00000000
+  [PASS] A1 root L* lies in (kappa, L1) and psi is increasing  
+  [PASS] A2 ordering committed < reactive linear <= best linear on demand < Gamma_ad < D/(2 lambda)  
+  [PASS] A3 inside the band 0 <= e - lambda w'(e) <= kappa, increasing; value matching and smooth fit at L*  max u=0.4472135955 kappa=0.4472135955
+  [PASS] A4 outside the band (D/2)w'' - eta e w' <= Gamma_ad  
+  [PASS] A5 maximising the reflected payoff over the barrier gives (L*, Gamma_ad)  argmax=1.00525571 max=0.3766943952
+  [PASS] A6 penalised policies increase to Gamma_ad and stay below it  payoffs 0.124675 0.304749 0.366583 0.375575 0.376579 0.376683 0.376693
+  [PASS] A7 [num] Monte Carlo payoff of the penalised policy (M=50) matches the stationary quadrature within 0.01  MC=0.5654 quadrature=0.5661 Gamma_ad=0.5747
+B. Score profiles under exact Bayesian pricing, a = 0
+  [PASS] B1 sqrt(3V)*int|rho'| >= 1 on 300 random Gaussian mixtures  min=1.2298
+  [PASS] B2 family exp(-|e|^n): ratio decreases to 1 (n=2 gives sqrt(6/pi))  1.381977 1.110941 1.031648 1.008642 1.000585 1.000037
+  [PASS] B3 static floors 2k > 4k/pi > 2k/3; tangent ray of c0(1-sqrt(2k/(3V))) touches at V=3k/2 with profit c0/3  ray constants: 27k/pi=0.8594 (linear rule) vs 9k/2=0.4500 (score rule), per unit F/c0
+  [PASS] B4 [num] output theorem: 20 correlations between functions of e_T and of past order flow within 4 s.e.; Var Q_T/(sz^2 T) and kurtosis of Q_T Brownian; Var e_T equals the design variance  max|corr|=0.0133 (s.e. 0.0050) VarQ/T=1.0133 kurt=3.023 V=0.7489 vs 0.7497
+  [PASS] B5 [num] a=0 score profile under the grid filter (L=1.0, M=8.0, dt=0.001): E c = c0 and E c^2 = c0^2 within 0.01, profit within 0.005 and variance within 0.01 of the closed forms  seed 1: TV distance of posterior shape to rho: mean 0.0121 max 0.0467; E c=0.9985 E c^2=0.9993 Pi=0.6893 (exact 0.6901, path estimate 0.762) V=0.7482 (exact 0.7497)
+  [PASS] B5 [num] a=0 score profile under the grid filter (L=1.0, M=8.0, dt=0.001): E c = c0 and E c^2 = c0^2 within 0.01, profit within 0.005 and variance within 0.01 of the closed forms  seed 2: TV distance of posterior shape to rho: mean 0.0137 max 0.0439; E c=1.0005 E c^2=1.0037 Pi=0.6907 (exact 0.6901, path estimate 0.680) V=0.7490 (exact 0.7497)
+  [PASS] B5 [num] a=0 score profile under the grid filter (L=1.0, M=8.0, dt=0.00025): E c = c0 and E c^2 = c0^2 within 0.01, profit within 0.005 and variance within 0.01 of the closed forms  seed 1: TV distance of posterior shape to rho: mean 0.0066 max 0.0261; E c=0.9978 E c^2=0.9962 Pi=0.6886 (exact 0.6901, path estimate 0.740) V=0.7485 (exact 0.7497)
+  [PASS] B5 [num] a=0 score profile under the grid filter (L=1.0, M=8.0, dt=0.00025): E c = c0 and E c^2 = c0^2 within 0.01, profit within 0.005 and variance within 0.01 of the closed forms  seed 2: TV distance of posterior shape to rho: mean 0.0065 max 0.0242; E c=1.0008 E c^2=1.0023 Pi=0.6907 (exact 0.6901, path estimate 0.705) V=0.7498 (exact 0.7497)
+  [info] sharp barrier (L=1.2, M=100.0, dt=0.00025) at a=0: the grid filter is NOT accurate here: Pi=0.6397 against the exact 0.6626, V=0.5733 against 0.5898, max TV distance 0.676. Barriers this sharp are outside the validated range and are not used for a > 0.
+  [PASS] B6 [num] re-entry: from a Gaussian prior the posterior returns to the score shape (TV distance at t=40 below 0.05 and below a third of its initial value)  seed 3: TV distance at t=0,1,2,5,10,20,40: 0.134 0.006 0.025 0.006 0.015 0.007 0.007
+  [PASS] B6 [num] re-entry: from a Gaussian prior the posterior returns to the score shape (TV distance at t=40 below 0.05 and below a third of its initial value)  seed 4: TV distance at t=0,1,2,5,10,20,40: 0.134 0.029 0.006 0.002 0.006 0.018 0.021
+  [PASS] B7 [num] the deviation of the filtered shape from rho is a discretisation effect: its mean falls when dt and dx are refined, and is below 0.02  mean TV distance 0.0129 at dt=1e-3, dx=0.02; 0.0065 at dt=2.5e-4, dx=0.01
+C. Mean-reverting fundamental, a = 1/4
+  committed: V1=0.928318 F_c=0.392242;  linear on demand (k -> 2k/pi): V1=0.798589 F=0.465578;  k -> k/3: V1=0.643660 F=0.558481
+  [PASS] C1 cubic V1^3 = 2k'V0^2 and F = c0(1-V1/V0)^(3/2) at k'=0.10000  
+  [PASS] C1 cubic V1^3 = 2k'V0^2 and F = c0(1-V1/V0)^(3/2) at k'=0.06366  
+  [PASS] C1 cubic V1^3 = 2k'V0^2 and F = c0(1-V1/V0)^(3/2) at k'=0.03333  
+  [PASS] C2 universal collapse bound: jump >= V0 (F/c0)^2 is implied by, and weaker than, the committed jump V0 - V1  V0(Fc/c0)^2=0.3077 <= V0-V1=1.0717;  with F=F_sc: 0.4335
+  [PASS] C3 deterministic-shape class, a>0: sqrt(v)*int|rho_t'| rises from 1/sqrt3 to sqrt(2/pi)  0.5772 0.6535 0.7180 0.7744 0.7952 0.7993  (1/sqrt3=0.5774, sqrt(2/pi)=0.7979)
+  [PASS] C4 [num] filter reproduces the linear Gaussian profile: V=V1, profit=F_sc within 0.005  V=0.7989 (V1=0.7986) Pi=0.4658 (F_sc=0.4656)
+     tag     L      M   seed    dt      Pi_rb   Pi_path    V      Ec^2/sz^2  Sigma-2aV   c(V)
+     lin    0.971    0.0    1  0.00100   0.4658   0.5276  0.7989    0.6012    0.6006   0.7750
+     soft   0.200   20.0   21  0.00100   0.0647   0.0818  0.0982    0.9622    0.9509   0.9751
+     soft   0.500   20.0   21  0.00100   0.4013   0.4291  0.2180    0.8969    0.8910   0.9439
+     soft   0.700   20.0   21  0.00100   0.4947   0.5264  0.3264    0.8400    0.8368   0.9148
+     soft   0.900   20.0   21  0.00100   0.5402   0.5786  0.4542    0.7714    0.7729   0.8792
+     soft   1.100   20.0   21  0.00100   0.5549   0.6039  0.5972    0.6941    0.7014   0.8375
+     soft   1.300   20.0   21  0.00100   0.5485   0.6044  0.7512    0.6142    0.6244   0.7902
+     soft   1.600   20.0   21  0.00100   0.5130   0.5760  0.9943    0.4989    0.5029   0.7091
+     soft   2.000   20.0   21  0.00100   0.4317   0.4790  1.3111    0.3529    0.3445   0.5869
+     soft   2.400   20.0   21  0.00100   0.3361   0.3489  1.5919    0.2336    0.2041   0.4517
+     soft   1.100   20.0    1  0.00100   0.5571   0.5780  0.5984    0.6996    0.7008   0.8371
+     soft   1.100   20.0    2  0.00100   0.5564   0.5504  0.5981    0.6977    0.7010   0.8372
+     soft   1.100   20.0    3  0.00100   0.5570   0.5393  0.5983    0.6987    0.7008   0.8372
+     soft   1.100   20.0    4  0.00100   0.5571   0.5219  0.5984    0.7000    0.7008   0.8371
+     soft   1.100   20.0    5  0.00050   0.5621   0.5843  0.6023    0.7081    0.6989   0.8360
+     soft   1.100   20.0    6  0.00050   0.5590   0.4762  0.6003    0.7012    0.6999   0.8366
+     soft   1.100   20.0    7  0.00025   0.5569   0.5034  0.5995    0.6942    0.7003   0.8368
+     soft   1.100   20.0    8  0.00025   0.5561   0.5528  0.5989    0.6939    0.7006   0.8370
+  [PASS] C5 [num] innovations identity: time average of Sigma - 2a v_t - c_t^2/sz^2 is zero within 4 batch-mean s.e. + 0.012 in every filter run (0.012 = allowance for discretisation bias, about 1% of Sigma)  gap (s.e.): -0.0006(0.0000) -0.0113(0.0009) -0.0059(0.0024) -0.0032(0.0033) +0.0015(0.0046) +0.0073(0.0061) +0.0102(0.0087) +0.0039(0.0132) -0.0085(0.0144) -0.0295(0.0166) +0.0012(0.0061) +0.0033(0.0068) +0.0021(0.0056) +0.0008(0.0050) -0.0093(0.0055) -0.0014(0.0064) +0.0061(0.0073) +0.0066(0.0048)
+  [PASS] C6 [num] universal envelope in every run: Pi <= E c <= (E c^2)^(1/2), Pi <= c(V) and V <= V0(1-(Pi/c0)^2)  
+  [PASS] C7 [num] threshold profiles (M=20): surplus is single-peaked in the barrier with an interior maximum, and the variance increases with the barrier  L:Pi/V  0.2:0.065/0.098 0.5:0.401/0.218 0.7:0.495/0.326 0.9:0.540/0.454 1.1:0.555/0.597 1.3:0.548/0.751 1.6:0.513/0.994 2.0:0.432/1.311 2.4:0.336/1.592
+     L=1.1, M=20 by step: dt=0.001 seed 1: 0.5571 (batch s.e. 0.0024)  dt=0.001 seed 2: 0.5564 (batch s.e. 0.0025)  dt=0.001 seed 3: 0.5570 (batch s.e. 0.0021)  dt=0.001 seed 4: 0.5571 (batch s.e. 0.0019)  dt=0.0005 seed 5: 0.5621 (batch s.e. 0.0021)  dt=0.0005 seed 6: 0.5590 (batch s.e. 0.0024)  dt=0.00025 seed 7: 0.5569 (batch s.e. 0.0028)  dt=0.00025 seed 8: 0.5561 (batch s.e. 0.0018)
+  [PASS] C8 [num] threshold profile (L=1.1, M=20): all eight runs at three step sizes lie within 0.012 of each other and each exceeds the linear on-demand threshold F_sc by more than 0.08  Pi in [0.5561, 0.5621], mean 0.5577, V about 0.599;  F_c=0.3922 F_sc=0.4656 F(k/3)=0.5585 c0=1.0000
+
+ALL CHECKS PASSED

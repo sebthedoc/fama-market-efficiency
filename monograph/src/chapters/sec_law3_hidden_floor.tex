@@ -1,0 +1,327 @@
+% ===== module hf: the unconditional hidden-entry floor (section of Appendix A) =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Prob}{}\renewcommand{\Prob}{\mathbb P}
+\providecommand{\Gmax}{}\renewcommand{\Gmax}{G_{\max}}
+\providecommand{\Vbar}{}\renewcommand{\Vbar}{\bar V}
+\providecommand{\cH}{}\renewcommand{\cH}{\mathcal H}
+\section{The price error that hidden entry cannot remove}\label{hf:sec}
+
+The value one third of the fast-trading price error belongs to markets
+in which the number of informed traders is public. When the market
+maker does not see who has entered, that value is not an equilibrium
+constant (Section~\ref{mod:he}). A floor survives, and it requires no
+symmetry, no particular strategy and no limit: in every equilibrium
+with unobserved costly entry the normalized price error is at least
+$L_*(z)$, where $z=k/\Gmax$ is the entry cost in units of the largest
+possible informed profit. The floor has a closed form,
+$L_*(z)=1-\cH_*/z^2$ for $z\ge e_*$, with $\cH_*=0.727888\ldots$ and
+$e_*=0.969013\ldots$. It exceeds one third once $z\ge1.0449\ldots$, and
+it is strictly larger than the universal floor $V_{\min}$ of
+Theorem~\ref{he:thm:floor}(1) at every cost: at $z=1$ it is $0.272$
+against $0.131$.
+
+The argument is short. Section~\ref{hu:sec:band} proves the frontier
+with absence (Proposition~\ref{hu:prop:front}) and applies it to
+symmetric pools, where the expected number of entrants is a known
+function of the probability that somebody enters. Here the same
+frontier is combined with the inequality $\E n\ge\Prob(n\ge1)$, which
+holds for every pool. The section is written so that it can be read
+alone: the three facts it uses are restated with their proofs, in the
+form and under the hypotheses needed. The floor is a lower bound for
+equilibria that exist in the stated model. It is not an existence
+theorem, it is not a limit, and it is not claimed to be attained.
+
+\subsection{Setting}
+
+The model is that of Section~\ref{he:sec:model}. A value
+$v\sim\mathcal N(0,\Sigma_0)$ is announced at an exponential time of
+rate $\nu$ that is independent of the value, of the noise, of the entry
+decisions and of all orders. Auctions take place at
+$\Delta,2\Delta,\dots$ and auction $t$ is reached with probability
+$q^t$, $q=e^{-\nu\Delta}$. Noise orders
+$u_t\sim\mathcal N(0,\sigma^2\Delta)$ are independent over time and of
+$v$. Potential insiders decide whether to pay $k>0$ and learn $v$; $n$
+is the number who do. The total informed order $X_t$ is
+nonanticipating: it is chosen before $u_t$ is drawn, as a function of
+$v$, of the earlier flows, of the insiders' private histories and of
+private randomization. The price is $p_t=\E[v\mid y_1,\dots,y_t]$,
+where $y_t=X_t+u_t$. Put $s=\sigma\sqrt\Delta$,
+$h_t=\E(p_t-p_{t-1})^2$, $a_t=h_t/\Sigma_0$,
+\[
+ \Gmax=\sigma\sqrt{\frac{\Sigma_0}{2\nu}},\quad z=\frac k{\Gmax},\quad
+ \Vbar=(1-q)\sum_{t\ge0}q^t\frac{\E(v-p_t)^2}{\Sigma_0},\quad
+ U=1-\Vbar=\sum_{t\ge1}q^ta_t .
+\]
+Let $\Pi$ be the total expected informed trading gain and
+$A=\Prob(n\ge1)$. Orders are square integrable and gains are summable.
+
+\paragraph{Assumptions.}
+(H1) Prices condition on order flows only: the market maker does not
+observe entry. (H2) Entry decisions, including any correlation device
+among them, are independent of $(v,u)$. (H3) Entry rationality:
+$\Pi\ge k\,\E n$, which holds in every equilibrium because a player who
+enters earns at least $k$. Nothing is assumed about whether the
+insiders observe one another, about the form of their strategies, or
+about the number of auctions. In particular (H1) is weaker than the
+hidden entry of Section~\ref{he:sec:model}, where the other entrants do
+not observe entry either, and every hidden-entry equilibrium of
+Definition~\ref{he:def:eq} satisfies (H1) to (H3).
+
+\subsection{Three facts}
+
+\begin{lemma}\label{hf:lem:two}
+$\Pi\le s\sum_tq^t\sqrt{h_t}$, $\sum_th_t\le\E p_\infty^2$, and
+$\E p_t^2\le\Sigma_0A$ for every $t$. In particular $U\le A$.
+\end{lemma}
+\begin{proof}
+The flow $y_t$ is known to the market maker at $t$, so
+$\E[(v-p_t)y_t]=0$ and $\E[X_t(v-p_t)]=-\E[u_t(v-p_t)]$. Because the
+informed orders are nonanticipating and the noise is independent over
+time and of $v$, the order $u_t$ is centred and independent of
+$(v,p_{t-1})$, so that $-\E[u_t(v-p_t)]=\E[u_tp_t]
+=\E[u_t(p_t-p_{t-1})]\le s\sqrt{h_t}$ by the Cauchy-Schwarz
+inequality. The announcement time is independent of the orders, so the
+gain at auction $t$ is collected with probability $q^t$, and summing
+gives the first claim. Martingale increments are orthogonal, which
+gives the second claim; here $\E p_\infty^2=\lim_t\E p_t^2$. On
+$\{n=0\}$ the flows are noise, and by (H2) $v$ is independent of noise
+and entry, so $\E[vp_t1_{n=0}]=0$; the product is integrable because
+$v$ and $p_t$ are square integrable. Hence
+$\E p_t^2=\E[vp_t]=\E[vp_t1_{n\ge1}]\le\sqrt{\Sigma_0A}\sqrt{\E p_t^2}$.
+\end{proof}
+
+The first two claims are Lemma~\ref{he:lem:M} and the third is
+Lemma~\ref{he:lem:abs}, here under (H1) and (H2) alone.
+
+Let $I_0$, $I_1$, $I_2$ and $\Phi$ be as in
+Theorem~\ref{he:thm:frontier}: for $c>-1$,
+\[
+ I_0(c)=\int_0^1\frac{x\,dx}{1+cx},\quad
+ I_1(c)=\int_0^1\frac{x\,dx}{(1+cx)^2},\quad
+ I_2(c)=\int_0^1\frac{x^2\,dx}{(1+cx)^2},
+\]
+and $\Phi(u)^2=\inf_{c>-1}2I_0(c)(1+cu)$ for $u\in[0,1]$.
+
+\begin{lemma}\label{hf:lem:phi}
+On $(0,1)$ the infimum is attained at the unique $c(u)$ with
+$u=I_2(c)/I_1(c)$, and $(\Phi^2)'(u)=2c(u)I_0(c(u))$. The function
+$\Phi^2$ is strictly concave, $\Phi(0)=\Phi(1)=0$, and its maximum is
+$\Phi(2/3)=1$, attained at $c=0$.
+\end{lemma}
+\begin{proof}
+One has $I_0'=-I_2$ and $I_0+cI_0'=I_1$, so
+$\partial_c[I_0(1+cu)]=I_1u-I_2$. The ratio $I_2/I_1$ is the mean of
+$x$ under the density proportional to $x(1+cx)^{-2}$, which decreases
+strictly in $c$ from $1$ to $0$. This gives the unique minimiser, and
+the envelope theorem gives the derivative. An infimum of affine
+functions is concave; it is strict here because $c(u)I_0(c(u))$ is
+strictly decreasing in $u$. At $u=2/3$ the minimiser is $c=0$, where
+$2I_0=1$. As $c\to\infty$ with $u=0$, and as $c\downarrow-1$ with
+$u=1$, the expression tends to $0$.
+\end{proof}
+
+\begin{proposition}[frontier with absence]\label{hf:prop:front}
+If $A>0$ then $\Pi/\Gmax\le\sqrt A\,\Phi(U/A)$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{hf:lem:two}, $a_j\ge0$, $\sum a_j\le A$,
+$\sum q^ja_j=U$ and $\Pi/(s\sqrt{\Sigma_0})\le\sum q^j\sqrt{a_j}$. Let
+$\kappa(x)=\kappa_0+\kappa_1x$ with $\kappa_0>0$,
+$\kappa_1>-\kappa_0$, so that $\kappa>0$ on $(0,1]$. From
+$x\sqrt a\le x^2/(4\kappa)+\kappa a$ with $x=q^j$ and
+$\kappa=\kappa(q^j)$,
+\[
+ \sum_jq^j\sqrt{a_j}\le\sum_j\frac{q^{2j}}{4\kappa(q^j)}+\kappa_0A+\kappa_1U
+ \le\frac{I_0(\kappa_1/\kappa_0)}{4\kappa_0\,\nu\Delta}+\kappa_0A+\kappa_1U,
+\]
+because $x^2/(4\kappa(x))$ increases in $x$ on $(0,1]$ (the numerator of
+its derivative is $x(2\kappa_0+\kappa_1x)>0$), so the sum is below the
+integral. Put
+$(\kappa_0,\kappa_1)=(\kappa,c\kappa)/\sqrt{\nu\Delta}$ with $\kappa>0$
+and $c>-1$, use $s\sqrt{\Sigma_0}/\sqrt{\nu\Delta}=\sqrt2\,\Gmax$, and
+minimise over $\kappa>0$ and then over $c>-1$:
+$\Pi/\Gmax\le\inf_c\sqrt{2I_0(c)(A+cU)}=\sqrt A\,\Phi(U/A)$.
+\end{proof}
+
+This is Proposition~\ref{hu:prop:front}, with the same proof.
+
+\subsection{The unconditional floor}
+
+For $e\in[0,1]$ let $u_+(e)$ be the largest $u$ with $\Phi(u)=e$, as in
+Section~\ref{hu:sec:band}, so that $u_+$ decreases from $1$ to $2/3$,
+and put $\cH(e)=e^2u_+(e)$. The letter $H_N$ of
+Theorem~\ref{hu:thm:band} denotes the upper end of a band and is a
+different object.
+
+\begin{lemma}\label{hf:lem:H}
+$\cH$ has a unique maximiser $e_*\in(0,1)$, increases on $[0,e_*]$ and
+decreases on $[e_*,1]$. With $c_*$ the root of $I_1(c)+2cI_2(c)=0$ in
+$(-1,0)$,
+\[
+ u_+(e_*)=-\frac1{2c_*},\qquad \cH_*:=\cH(e_*)=-\frac{I_0(c_*)}{2c_*}.
+\]
+\end{lemma}
+\begin{proof}
+In the variable $u\in[2/3,1)$ one has $\log\cH=\log\Phi^2(u)+\log u$, a
+sum of a concave and a strictly concave function. Its derivative is
+$3/2$ at $u=2/3$ and tends to $-\infty$ as $u\uparrow1$. Hence there is
+a unique maximiser, and monotonicity on the two sides transfers to
+$e=\Phi(u)$, which decreases in $u$. The first order condition is
+$(\Phi^2)'u+\Phi^2=0$, that is $2cI_0u+2I_0(1+cu)=0$, so $u=-1/(2c)$.
+Then $\Phi^2u=2I_0(1+cu)u=I_0u$, and $u=I_2/I_1$ gives the equation for
+$c_*$.
+\end{proof}
+
+Numerically $c_*=-0.6450074513\ldots$, $u_+(e_*)=0.7751848431\ldots$,
+$e_*=0.9690133359\ldots$ and $\cH_*=0.7278883703\ldots$. The inequality
+$\cH_*<0.72790$ is verified in interval arithmetic with outward
+rounding. The verification uses that $\Phi^2$ increases and $u$
+decreases in $c\in(-1,0]$. The program that produces the enclosure is
+distributed with this edition, in the directory
+\texttt{verification/generators/v360\_law3\_hidden\_floor}.
+
+\begin{theorem}[unconditional floor]\label{hf:thm:floor}
+Under (H1) to (H3), for every $\Delta>0$, $\Vbar\ge L_*(z)>0$, where
+\[
+ L_*(z)=\begin{cases}1-u_+(z), & 0<z\le e_*,\\[1mm]
+ 1-\cH_*/z^2, & z\ge e_*.\end{cases}
+\]
+The function $L_*$ is nondecreasing in $z$.
+\end{theorem}
+\begin{proof}
+If $A=0$ then $\Vbar=1$. Let $A>0$. Since $\E n\ge A$, (H3) and
+Proposition~\ref{hf:prop:front} give
+$zA\le z\,\E n\le\Pi/\Gmax\le\sqrt A\,\Phi(U/A)$. So
+$e:=z\sqrt A\le\Phi(U/A)\le1$, hence $U/A\le u_+(e)$ and
+\[
+ U\le Au_+(e)=\frac{\cH(e)}{z^2},\qquad 0<e\le\min\{1,z\}.
+\]
+Maximise with Lemma~\ref{hf:lem:H}: for $z\le e_*$ the maximum is at
+$e=z$ and equals $z^2u_+(z)$; for $z\ge e_*$ it is $\cH_*$. Positivity
+holds because $u_+(z)<1$ and $\cH_*<e_*^2$. Monotonicity is immediate
+from the formula.
+\end{proof}
+
+\begin{corollary}\label{hf:cor:third}
+Every equilibrium with unobserved entry has $\Vbar\ge1/3$ if
+$z\ge\sqrt{3\cH_*/2}=1.04490\ldots$.
+\end{corollary}
+\begin{proof}
+This number exceeds $e_*$, and $1-\cH_*/z^2\ge1/3$ there.
+\end{proof}
+
+\begin{proposition}[comparison with the floor without absence]\label{hf:prop:vmin}
+Let $V_{\min}(z)=1-\sup\{U\le1:\Phi(U)\ge zU\}$ be the floor of
+Theorem~\ref{he:thm:floor}(1). Then $L_*(z)>V_{\min}(z)$ for every
+$z>0$.
+\end{proposition}
+\begin{proof}
+Take $A$ attaining the bound in the proof of
+Theorem~\ref{hf:thm:floor} and put $U'=Au_+(z\sqrt A)=1-L_*(z)<A$.
+Concavity of $\Phi^2$ and $\Phi(0)=0$ give
+$\Phi(U')\ge\sqrt A\,\Phi(U'/A)=zA>zU'$. The inequality is strict at
+$U'$, so the supremum in $V_{\min}$ exceeds $U'$.
+\end{proof}
+The threshold at which $V_{\min}$ reaches one third is $z=3/2$. It
+drops to $1.0449$.
+
+\begin{remark}[what is sharp]\label{hf:rem:sharp}
+$L_*$ is the exact value of the following relaxation: minimise $1-U$
+over $U\le A\le1$ and $m\ge A$ subject to $zm\le\sqrt A\,\Phi(U/A)$. No
+argument that uses only Lemma~\ref{hf:lem:two},
+Proposition~\ref{hf:prop:front} and (H3) can give a larger floor
+without information on the pool. It is not claimed that any
+equilibrium attains $L_*$.
+\end{remark}
+
+\subsection{What the pool adds}
+
+For a symmetric pool of $N$ players who enter independently with
+probability $p$, $A=A_N(p)=1-(1-p)^N$ and
+$\E n=Np=M_N(A):=N\bigl(1-(1-A)^{1/N}\bigr)$; for a Poisson pool
+$\E n=M_\infty(A):=-\log(1-A)$. In the variable $A$ the floor $L_N$ of
+Corollary~\ref{hu:cor:floor} reads, for $N\in\{1,2,\dots,\infty\}$,
+\[
+ L_N(z)=1-\sup\Bigl\{Au_+\Bigl(\frac{zM_N(A)}{\sqrt A}\Bigr):
+ 0<A<1\text{ or }A=1\text{ with }N<\infty,\ zM_N(A)\le\sqrt A\Bigr\},
+\]
+which also defines it for $N=1$ and for the Poisson pool.
+
+\begin{proposition}\label{hf:prop:pool}
+Every entry-rational profile with a symmetric pool $N$ (or a Poisson
+pool, $N=\infty$) has $\Vbar\ge L_N(z)$, and
+\[
+ L_*=L_1\le L_2\le L_3\le\dots\le L_\infty .
+\]
+\end{proposition}
+\begin{proof}
+Repeat the proof of Theorem~\ref{hf:thm:floor} with $\E n=M_N(A)$ in
+place of $\E n\ge A$. For $0<A<1$ put $b=1-A$ and $x=1/N$; then
+$M_N=(1-b^x)/x$ is decreasing in $x$, hence increasing in $N$, with
+limit $M_\infty$. A larger $M_N$ lowers $u_+$ and shrinks the admitted
+set. $M_1(A)=A$.
+\end{proof}
+
+Symmetry matters. A pool in which one player enters with positive
+probability and the others almost never has $\E n$ close to $A$: for
+independent entry probabilities $p_1,\dots,p_N$ the inequality of
+arithmetic and geometric means gives $\sum_ip_i\le M_N(A)$, which is
+the wrong direction for a lower bound on $\E n$. An asymmetric pool of
+any size is therefore covered by $L_*$ and in general not by $L_N$.
+
+\begin{table}[!htbp]\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+$z$ & $V_{\min}$ & $L_*$ & $L_2$ & $L_3$ & $L_{10}$ & $L_\infty$\\
+\midrule
+0.25 & 0.0042 & 0.0043 & 0.0233 & 0.0480 & 0.1004 & 0.1255\\
+0.50 & 0.0228 & 0.0243 & 0.1399 & 0.2072 & 0.2878 & 0.3172\\
+0.75 & 0.0635 & 0.0780 & 0.3392 & 0.3993 & 0.4627 & 0.4848\\
+0.90 & 0.1008 & 0.1523 & 0.4527 & 0.4990 & 0.5483 & 0.5656\\
+1.00 & 0.1314 & 0.2721 & 0.5183 & 0.5562 & 0.5970 & 0.6116\\
+1.25 & 0.2248 & 0.5342 & 0.6466 & 0.6688 & 0.6940 & 0.7032\\
+1.50 & 0.3333 & 0.6765 & 0.7342 & 0.7475 & 0.7631 & 0.7690\\
+2.00 & 0.5398 & 0.8180 & 0.8375 & 0.8428 & 0.8493 & 0.8519\\
+\bottomrule
+\end{tabular}
+\caption{Floors on the normalized price error. $L_*$ is the closed
+form; $L_N$ are numerical maximisations on a grid in $A$, not
+certified. The columns $L_2$ and $L_3$ agree with
+Table~\ref{hu:tab:band}.}\label{hf:tab:floors}
+\end{table}
+
+\subsection{Companion to the observed-entry result, and limits of the claim}
+
+With public entry and $0<z<1$ the fast-trading error of pure and
+sequential equilibria tends to one third (Theorem~E of
+Section~\ref{sec:law3-entry}); for $z\ge1$ nobody enters and the error
+is one. With unobserved entry the statement above is weaker in one
+respect and stronger in another. It gives an inequality and not a
+limit. It holds at every trading interval, for every equilibrium,
+mixed, asymmetric or nonlinear. In particular the fast-trading lower
+limit of the error is at least $L_*(z)$: trading faster does not remove
+it at a fixed positive cost.
+
+The model with a random number of informed traders whose realization
+the liquidity suppliers do not see has a recent static counterpart:
+\citet{cetinlin2026} prove existence of equilibrium in a one-period
+limit order market with such a count and show that the price impact of
+large orders depends on its whole distribution. That paper has one
+trading round and no entry cost; the floor above is dynamic and is
+driven by the cost. We know of no earlier statement of $L_*$, on the
+basis of a targeted search that was not exhaustive.
+
+The following are not proved.
+\begin{itemize}
+\item Existence. The floor concerns equilibria that exist. For two or
+more potential insiders existence is known only with capped strategies
+(Theorem~\ref{dh2:thm:exist}); removing the cap is open, and nothing
+here bounds the individual orders uniformly in the cap. For one
+potential insider and several auctions it is also open.
+\item The limit of the error as $\Delta\downarrow0$, and its existence.
+\item Whether one third is exceeded for $z<1.0449$ without symmetry.
+The floor does not decide this.
+\item Sharpness of $L_*$ and of $L_N$ among equilibria.
+\end{itemize}
+\par\endgroup

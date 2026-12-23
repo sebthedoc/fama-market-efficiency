@@ -1,0 +1,435 @@
+% ===== module mr: macroscopic uniqueness radius (sections of Appendix C) =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\HS}{}\renewcommand{\HS}{\mathrm{HS}}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1 \rangle}
+\providecommand{\mrasinh}{}\renewcommand{\mrasinh}{\operatorname{asinh}}
+\providecommand{\mrA}{}\renewcommand{\mrA}{\mathsf{A}}
+\providecommand{\mrphis}{}\renewcommand{\mrphis}{\varphi_{\varsigma}}
+\providecommand{\mrphish}{}\renewcommand{\mrphish}{\varphi_{\varsigma}^{\sharp}}
+\providecommand{\mrmub}{}\renewcommand{\mrmub}{\bar{\mu}}
+
+\section{A macroscopic uniqueness radius}\label{mr:sec:macro}
+
+The radius \(r_{\mathrm{uniq}}(n)\) of Theorem~\ref{nu:thm:main} is of order \(10^{-6}\). It is small because the proof bounds the derivative of the equilibrium map along a path with generic moment inequalities, and not because nearby equilibria are expected. This section replaces the path estimate by an exact decomposition of the nonlinear remainder at \(X^*\) into a shift term and a Bayesian term. The shift term is controlled by the supremum of a one-dimensional Gaussian integral. In the Bayesian term the value of the perturbation at the posterior centre acts as an exact translation of a Gaussian law, so that only the oscillation of the perturbation tilts the posterior. What remains is the operator norm of one explicit positive kernel.
+
+Two statements result. Theorem~\ref{mr:thm:criterion} is analytic: for every \(n \ge 1\) it gives uniqueness in the closed ball of \(\mathcal{W}\) of radius \(r\) whenever an explicit number \(\chi_n(r)\) is below one. Theorem~\ref{mr:thm:radii} evaluates \(\chi_n\) for eight values of \(n\) and is computer-assisted: the radii are \(0.10\) for \(n = 1\), \(0.045\) for \(n = 2\), \(0.025\) for \(n = 3\), and decrease to \(0.0026\) at \(n = 10\). The norm is the norm \eqref{nu:eq:Ws} of Theorem~\ref{nu:thm:main}, so the radii are directly comparable; they exceed \(r_{\mathrm{uniq}}(n)\) by factors between \(8\times 10^{2}\) and \(3.4\times 10^{4}\). The statement remains local. Perturbations that grow at infinity, asymmetric and mixed profiles, and global uniqueness for \(n \ge 2\) are not covered.
+
+\emph{Notation.} Normalized units and the notation of Sections~\ref{nu:sec:setting} to~\ref{nu:sec:contraction} are used, in particular \(\beta\), \(\lambda\), \(\varsigma\) from \eqref{nu:eq:linear-eq}, the posterior \(\mu_{X, y}\) of \eqref{nu:eq:ZX}, the space \(\mathcal{W}\), and \(\Upsilon_0(n)\) from Theorem~\ref{nu:thm:upsilon}. We write \(\psi[g] := \psi_{X^*}[g]\) for the function \eqref{nu:eq:psi0} and \(\mrphis(z) := \varsigma^{-1}\varphi(z/\varsigma)\) for the \(\mathcal{N}(0, \varsigma^2)\) density. The symbols \(\tau^2\), \(c\), \(e_i\), \(b_1\), \(q_i\), \(l_i\), \(\ell\), \(\theta\), \(\delta\), \(\pi_t\), \(\varpi_t\), \(D\), \(B\) and \(k\) introduced below are local to this section; \(\tau^2\) is a variance and is unrelated to the entries \(\tau_k\) of \eqref{nu:eq:mu-tau}.
+
+\subsection{Statements}
+
+Let \(C_S(n)\) be the constant \eqref{mr:eq:CS} of Lemma~\ref{mr:lem:shift} and \(C_Q(n, r)\) the constant \eqref{mr:eq:Qbound} of Proposition~\ref{mr:prop:Q}. The standing assumption on the radius is
+\begin{equation}\label{mr:eq:H}
+ r\sqrt{n} < \tfrac{1}{2} \qquad \text{and} \qquad 2 r\,l_2 \le \frac{n + 1}{2} - \frac{1}{20}, \qquad l_2 := \sqrt{n} + 2 n^{3/2} + n^2 r .
+\end{equation}
+
+\begin{theorem}[uniqueness criterion]\label{mr:thm:criterion}
+Let \(n \ge 1\) and let \(r > 0\) satisfy \eqref{mr:eq:H}. Put
+\begin{equation}\label{mr:eq:chi}
+ \chi_n(r) := \frac{\Upsilon_0(n)}{\sqrt{n}}\,\bigl(C_S(n) + C_Q(n, r)\bigr)\,r .
+\end{equation}
+If \(\chi_n(r) < 1\), then \(X^*\) is the only symmetric pure-strategy equilibrium of the form \(X^* + g\) with \(g \in \mathcal{W}\) and \(\|g\|_{\mathcal{W}} \le r\). More precisely, every \(g \in \mathcal{W}\) with \(\|g\|_{\mathcal{W}} \le r\) satisfies
+\begin{equation}\label{mr:eq:stability}
+ \|g\|_{L^2(\gamma)} \le \frac{\Upsilon_0(n)}{\sqrt{n}\,\bigl(1 - \chi_n(r)\bigr)}\,\bigl\|\mathcal{E}(X^* + g)\bigr\|_{L^2(\gamma)} .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[certified radii; computer-assisted]\label{mr:thm:radii}
+For the pairs \((n, r_n)\) of Table~\ref{mr:tab:radii}, condition \eqref{mr:eq:H} holds and \(\chi_n(r_n) < 1\). Hence \(X^*\) is the only symmetric pure-strategy equilibrium in the closed \(\mathcal{W}\)-ball of radius \(r_n\) around \(X^*\), where
+\begin{gather*}
+ r_1 = 0.10, \qquad r_2 = 0.045, \qquad r_3 = 0.025, \qquad r_4 = 0.016, \\
+ r_5 = 0.011, \qquad r_6 = 0.008, \qquad r_8 = 0.0044, \qquad r_{10} = 0.0026 .
+\end{gather*}
+The upper bounds on \(C_S(n)\) and \(C_Q(n, r_n)\) are obtained by machine in floating-point arithmetic with explicit outward inflation, as described in Section~\ref{mr:sec:cert}; they are not computed in a verified interval library.
+\end{theorem}
+
+In physical units with \(\Var(v) = \Sigma_0\) and noise variance \(s^2\), the statement concerns strategies \(\tilde{X}\) for which \(\hat{v} \mapsto s^{-1}(\tilde{X} - \tilde{X}^*)(\sqrt{\Sigma_0}\,\hat{v})\) has \(\mathcal{W}\)-norm at most \(r_n\), as in Theorem~\ref{nu:thm:main}(2). Since \(X^*\) has slope \(n^{-1/2}\), a natural relative size of a perturbation is \(r\sqrt{n}\); the values of \(r_n\sqrt{n}\) are in Table~\ref{mr:tab:radii}.
+
+\begin{remark}[relation to Theorem~\ref{nu:thm:main}]\label{mr:rem:relation}
+(a) Both theorems concern balls of the same norm \(\|\cdot\|_{\mathcal{W}}\) around \(X^*\) and the same notion of equilibrium. For \(n \in \{1, 2, 3, 4, 5, 6, 8, 10\}\) the closed ball of radius \(r_n\) contains the open ball of radius \(r_{\mathrm{uniq}}(n)\), so Theorem~\ref{mr:thm:radii} contains the uniqueness statement of Theorem~\ref{nu:thm:main}(2) for these \(n\). For \(n = 1\) global uniqueness among Borel strategies is already proved by \citet{mclennan2017} and \citet{monteirotourky2026}, so Theorem~\ref{mr:thm:radii} adds new uniqueness coverage for \(n \ge 2\), where a targeted search found no earlier statement of the shift-and-translation remainder splitting or of these radii.
+
+(b) Theorem~\ref{nu:thm:main} is not contained in the results of this section in two respects. It gives a positive radius for every \(n \ge 1\) in closed form up to one quadrature, while Theorem~\ref{mr:thm:radii} covers eight values of \(n\); for other \(n\) Theorem~\ref{mr:thm:criterion} applies once \(\chi_n(r)\) has been bounded. Its part (1) is a two-point estimate, \eqref{nu:eq:contraction} and \eqref{nu:eq:inv-stability}, which gives injectivity of \(\mathcal{E}\) on the small ball. Theorem~\ref{mr:thm:criterion} compares \(X^* + g\) with \(X^*\) only: \eqref{mr:eq:stability} is \eqref{nu:eq:inv-stability} with \(g_2 = 0\), and no two-point Lipschitz estimate is claimed on the large ball.
+
+(c) The limits are those of Remark~\ref{nu:rem:main}(b): membership in the ball requires \(g\) bounded with \(g' = O(1/|w|)\) and \(g'' = O(1/w^2)\), so changes of the slope \(\beta\) and polynomial perturbations lie outside, and asymmetric or mixed profiles are not covered.
+\end{remark}
+
+\subsection{Imported facts and an exact splitting of the remainder}
+
+Fix \(n \ge 1\). Four facts are used.
+\begin{itemize}
+\item[(F1)] By Lemma~\ref{nu:lem:bayes-smooth}, \(P_X \in C^\infty(\mathbb{R})\) has linear growth for every Borel \(X\), and every continuous symmetric pure-strategy equilibrium satisfies \(\mathcal{E}(X)(v) = 0\) for every \(v\), with \(\mathcal{E}\) as in \eqref{nu:eq:Eop-stein}.
+\item[(F2)] For bounded Borel \(g\), \(\psi[g](y) = \frac{d}{dt}\big|_{t = 0} P_{X^* + t g}(y)\) is given by \eqref{nu:eq:psi0}.
+\item[(F3)] By \eqref{nu:eq:M0} and Gaussian integration by parts, for bounded Borel \(g\),
+\begin{equation}\label{mr:eq:M}
+ (M g)(v) = -\frac{1}{\sqrt{n}}\,\E_u\Bigl[\Bigl(1 + \frac{v u}{\sqrt{n}}\Bigr)\psi[g](\sqrt{n}\,v + u)\Bigr].
+\end{equation}
+The kernel of \eqref{mr:eq:M} with respect to \(\gamma(dw)\) is a polynomial in \((v, w)\) times \(\varphi_\tau(w - \tfrac{n}{n + 1} v)/\varphi(w)\), where \(\varphi_\tau\) is the \(\mathcal{N}(0, \tau^2)\) density with \(\tau^2 = (2n + 1)/(n + 1)^2\). Its square is integrable for \(\gamma \otimes \gamma\), because the quadratic form \((\tau^{-2} - \tfrac{1}{2}) w^2 - 2\tfrac{n}{n + 1}\tau^{-2} v w + (\tfrac{n^2}{(n + 1)^2}\tau^{-2} + \tfrac{1}{2}) v^2\) has determinant \(\tfrac{1}{4}\) and positive trace. Hence \eqref{mr:eq:M} defines a Hilbert-Schmidt operator on \(L^2(\gamma)\). It agrees with the operator of Theorem~\ref{nu:thm:hermite-bidiag} on polynomials, which are dense, so the two coincide on \(L^2(\gamma) \supset \mathcal{W}\), and \(\|(I - M)^{-1}\|_{L^2(\gamma) \to L^2(\gamma)} \le \Upsilon_0(n)\) by Theorem~\ref{nu:thm:upsilon}.
+\item[(F4)] Let \(X\) be Borel, \(g\) bounded Borel and \(X_t := X + t g\). For every \(y\) the map \(t \mapsto P_{X_t}(y)\) is \(C^1\) on \([0, 1]\) and
+\begin{equation}\label{mr:eq:dPt}
+ \frac{d}{dt} P_{X_t}(y) = n \int_{\mathbb{R}} \bigl(w - P_{X_t}(y)\bigr)\bigl(y - n X_t(w)\bigr)\,g(w)\,\mu_{X_t, y}(dw).
+\end{equation}
+Indeed, for \(f \in \{1, w\}\) the \(t\)-derivative of \(f(w)\varphi(y - n X_t(w))\) is \(f(w)\,n g(w)\,(y - n X_t(w))\varphi(y - n X_t(w))\), which is bounded by \(n\|g\|_\infty \sup_z |z\varphi(z)|\,|f(w)|\); dominated convergence and the quotient rule give \eqref{mr:eq:dPt}. At \(X = X^*\), \(t = 0\) this is (F2).
+\end{itemize}
+For a continuous \(f\) of polynomial growth define
+\begin{equation}\label{mr:eq:A}
+ (\mrA f)(x) := \E_u\bigl[(1 + x u)\,f(n x + u)\bigr] = \int_{\mathbb{R}} \bigl(1 + x(y - n x)\bigr)\varphi(y - n x)\,f(y)\,dy, \qquad x \in \mathbb{R}.
+\end{equation}
+Then \(\mathcal{E}(X)(v) = v - (\mrA P_X)(X(v))\) and \(M g(v) = -n^{-1/2}(\mrA\psi[g])(\beta v)\). For bounded Borel \(g\) put \(X := X^* + g\), \(\delta P_g(y) := P_X(y) - \lambda y\) and \(\rho_g := \delta P_g - \psi[g]\).
+
+\begin{lemma}[splitting]\label{mr:lem:split}
+For every bounded Borel \(g\) and every \(v\),
+\begin{equation}\label{mr:eq:Eexact}
+ \mathcal{E}(X^* + g)(v) = -\sqrt{n}\,g(v) - (\mrA\,\delta P_g)\bigl(X(v)\bigr),
+\end{equation}
+and therefore
+\begin{equation}\label{mr:eq:split}
+ N(g) := \mathcal{E}(X^* + g) + \sqrt{n}\,(I - M) g = Q_g + S_g ,
+\end{equation}
+\[
+ Q_g(v) := -(\mrA\rho_g)\bigl(X(v)\bigr), \qquad S_g(v) := -\Bigl[(\mrA\psi[g])\bigl(X(v)\bigr) - (\mrA\psi[g])(\beta v)\Bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+For \(f(y) = \lambda y\), \((\mrA f)(x) = \lambda n x + \lambda x = \sqrt{n}\,x\), because \((n + 1)\lambda = \sqrt{n}\). Hence \(\mathcal{E}(X)(v) = v - \sqrt{n}\,X(v) - (\mrA\delta P_g)(X(v))\), and \(v - \sqrt{n}\,X(v) = -\sqrt{n}\,g(v)\). This is \eqref{mr:eq:Eexact}. Adding \(\sqrt{n}\,g - \sqrt{n}\,M g = \sqrt{n}\,g + (\mrA\psi[g])(\beta\,\cdot)\) and inserting \(\delta P_g = \rho_g + \psi[g]\) gives \eqref{mr:eq:split}.
+\end{proof}
+
+No smallness is used. The term \(S_g\) is the cost of evaluating a functional that is linear in \(g\) at \(X(v)\) instead of \(\beta v\). The term \(Q_g\) contains the part of Bayes' rule that is of second and higher order in \(g\). For constant \(g\) both vanish: then \(P_X(y) = \lambda(y - n g)\), \(\rho_g = 0\), and \(\mrA\) maps constants to constants.
+
+\subsection{The shift term}
+
+Let \(\xi \sim \mathcal{N}(0, \tau^2)\) with \(\tau^2 := \frac{2n + 1}{(n + 1)^2}\), put \(c := \lambda n = \frac{n\sqrt{n}}{n + 1}\) and
+\[
+ e_1 := \frac{n^2}{(n + 1)^2}, \qquad e_2 := c, \qquad e_3 := \frac{n^2\sqrt{n}}{(n + 1)^3}, \qquad b_1 := \frac{n + 1}{n}\,(e_1 - e_2 c),
+\]
+\begin{equation}\label{mr:eq:p}
+ p(x, \xi) := q_0\,x + q_1\,\xi + q_2\,x^2\xi + q_3\,x\,(\xi^2 - \tau^2),
+\end{equation}
+\[
+ q_0 := \frac{n + 1}{n} e_1 c + \frac{2 e_1 c - e_2 c^2}{n}, \qquad q_1 := -\frac{(n + 1) e_3 c}{n\tau^2}, \qquad q_2 := \frac{e_1 c^2}{n\tau^2}, \qquad q_3 := -\frac{e_3 c^2}{n\tau^4}.
+\]
+
+\begin{lemma}[shift term]\label{mr:lem:shift}
+Let \(g \in \mathcal{W}\). Then \(\mrA\psi[g] \in C^1(\mathbb{R})\) and for every \(x\)
+\begin{equation}\label{mr:eq:Apsi}
+ (\mrA\psi[g])'(x) = b_1\,\E\bigl[g'(c x + \xi)\bigr] + \E\bigl[g''(c x + \xi)\,p(x, \xi)\bigr].
+\end{equation}
+Consequently, with
+\begin{equation}\label{mr:eq:CS}
+ C_S(n) := \sup_{x \in \mathbb{R}} \sigma_n(x), \qquad \sigma_n(x) := |b_1|\,\E\Bigl[\frac{1}{\br{c x + \xi}}\Bigr] + \E\Bigl[\frac{|p(x, \xi)|}{\br{c x + \xi}^2}\Bigr],
+\end{equation}
+which is finite, every \(g \in \mathcal{W}\) satisfies \(|S_g(v)| \le C_S(n)\,\|g\|_{\mathcal{W}}\,|g(v)|\) for all \(v\), and
+\begin{equation}\label{mr:eq:Sbound}
+ \|S_g\|_{L^2(\gamma)} \le C_S(n)\,\|g\|_{\mathcal{W}}\,\|g\|_{L^2(\gamma)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(\zeta \sim \mathcal{N}(0, \varsigma^2)\) and \(f \in C^2\) with bounded derivatives, \(\E[\zeta f(\zeta)] = \varsigma^2\E f'(\zeta)\) and \(\E[\zeta^2 f(\zeta)] = \varsigma^2\E f(\zeta) + \varsigma^4\E f''(\zeta)\). Applied to \eqref{nu:eq:psi0},
+\[
+ \psi[g](y) = \frac{n\,y}{(n + 1)^2}\,\E g'(\lambda y + \zeta) - \frac{n\sqrt{n}}{n + 1}\,\E g(\lambda y + \zeta) - \frac{n\sqrt{n}}{(n + 1)^2}\,\E g''(\lambda y + \zeta).
+\]
+Let \(F(x) := \E_u\psi[g](n x + u)\). With \(y = n x + u\), \(\lambda y + \zeta = c x + \xi\), where \(\xi := \lambda u + \zeta \sim \mathcal{N}(0, \lambda^2 + \varsigma^2) = \mathcal{N}(0, \tau^2)\), and \(\E[u\,g'(c x + \lambda u + \zeta)] = \lambda\,\E g''(c x + \xi)\). Hence, with \(G_k(m) := \E g^{(k)}(m + \xi)\),
+\[
+ F(x) = e_1 x\,G_1(c x) - e_2\,G_0(c x) - e_3\,G_2(c x),
+\]
+where the coefficient of \(G_2\) is \(\frac{n\sqrt{n}}{(n + 1)^3} - \frac{n\sqrt{n}}{(n + 1)^2} = -e_3\). The functions \(G_k\) are Gaussian convolutions of bounded continuous functions, so they are smooth, \(G_0' = G_1\), \(G_1' = G_2\), and
+\[
+ G_2'(m) = \E\Bigl[g''(m + \xi)\frac{\xi}{\tau^2}\Bigr], \qquad G_2''(m) = \E\Bigl[g''(m + \xi)\frac{\xi^2 - \tau^2}{\tau^4}\Bigr].
+\]
+Since \(\E_u[u\,\psi[g](n x + u)] = \E_u[\psi[g]'(n x + u)] = F'(x)/n\), we have \(\mrA\psi[g] = F + \frac{x}{n} F'\) and \((\mrA\psi[g])' = \frac{n + 1}{n} F' + \frac{x}{n} F''\). Computing \(F'\) and \(F''\) from the display and collecting the coefficients of \(g'\) and \(g''\) gives \eqref{mr:eq:Apsi}.
+
+By \eqref{nu:eq:Ws}, \(|g'(w)| \le \|g\|_{\mathcal{W}}/\br{w}\) and \(|g''(w)| \le \|g\|_{\mathcal{W}}/\br{w}^2\), so \(|(\mrA\psi[g])'(x)| \le \sigma_n(x)\|g\|_{\mathcal{W}}\). The function \(\sigma_n\) is continuous, and it is bounded because \(x^2/\br{c x + \xi}^2\) is bounded on \(\{|\xi| \le c|x|/2\}\) and the complement has Gaussian probability; an explicit bound for large \(|x|\) is \eqref{mr:eq:xtail}. Finally \(S_g(v) = -g(v)\int_0^1 (\mrA\psi[g])'(\beta v + t g(v))\,dt\).
+\end{proof}
+
+The weight on the second derivative in \eqref{nu:eq:Ws} is used: the term \(q_2 x^2\,\E[g''(c x + \xi)\,\xi]\) of \eqref{mr:eq:Apsi} is bounded in \(x\) because \(|g''(w)| \le \|g\|_{\mathcal{W}}/\br{w}^2\).
+
+\subsection{The Bayesian term}
+
+\subsubsection*{The posterior as a translated Gaussian with a small tilt}
+
+Fix \(g \in \mathcal{W}\) with \(\|g\|_{\mathcal{W}} \le r\), fix \(y \in \mathbb{R}\), and write
+\begin{gather*}
+ s := \lambda y, \qquad z := w - s, \qquad \ell(s, z) := y - \sqrt{n}\,w = \frac{s}{\sqrt{n}} - \sqrt{n}\,z, \\
+ \theta := g(s), \qquad \delta(z) := g(s + z) - g(s).
+\end{gather*}
+For \(t \in [0, 1]\) let \(\pi_t\) be the density of \(z\) under \(\mu_{X_t, y}\), \(X_t = X^* + t g\), so that \(\pi_0 = \mrphis\).
+
+\begin{lemma}[posterior structure]\label{mr:lem:posterior}
+With \(\mu_t := -t\lambda n\theta\) and
+\begin{equation}\label{mr:eq:G}
+ G_t(z) := t\bigl(n\,\ell(s, z) - t n^2\theta\bigr)\delta(z) - \tfrac{1}{2} t^2 n^2\delta(z)^2,
+\end{equation}
+we have
+\begin{equation}\label{mr:eq:pit}
+ \pi_t(z) = \frac{\mrphis(z - \mu_t)\,e^{G_t(z)}}{N_t}, \qquad N_t := \int \mrphis(z' - \mu_t) e^{G_t(z')}\,dz' .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The log-density of \(w\) under \(\mu_{X_t, y}\) is, up to a constant, \(-\frac{w^2}{2} - \frac{1}{2}(y - \sqrt{n}\,w - t n g(w))^2\). The part without \(g\) equals \(-\frac{z^2}{2\varsigma^2}\) up to a constant. The rest is \(t n\,\ell\,g - \frac{1}{2} t^2 n^2 g^2\) with \(g = \theta + \delta\), that is,
+\[
+ t\sqrt{n}\,s\theta - t n^{3/2}\theta\,z - \tfrac{1}{2} t^2 n^2\theta^2 + t(n\,\ell - t n^2\theta)\delta - \tfrac{1}{2} t^2 n^2\delta^2 .
+\]
+The term \(-t n^{3/2}\theta z\) is linear in \(z\); together with \(-\frac{z^2}{2\varsigma^2}\) it gives the \(\mathcal{N}(\mu_t, \varsigma^2)\) density with \(\mu_t = -\varsigma^2 t n^{3/2}\theta = -t\lambda n\theta\). The remaining \(z\)-dependent terms are \(G_t\).
+\end{proof}
+
+For constant \(g\) the tilt \(G_t\) vanishes and the posterior is exactly \(\mathcal{N}(\lambda y + \mu_t, \varsigma^2)\). In general \(|\mu_t| \le \mrmub := \lambda n r\), and \(G_t\) is controlled by the oscillation of \(g\).
+
+\begin{lemma}[oscillation]\label{mr:lem:osc}
+Let \(a(s, z) := |\mrasinh(s + z) - \mrasinh(s)|\) and \(a_2(s; z, z') := |\mrasinh(s + z) - \mrasinh(s + z')|\). Then
+\begin{equation}\label{mr:eq:osc}
+ |\delta(z)| \le r\,a(s, z), \qquad |\delta(z) - \delta(z')| \le r\,a_2(s; z, z'), \qquad a(s, z) \le |z|, \qquad |s|\,a(s, z) \le |z| + z^2 .
+\end{equation}
+For fixed \(s\), \(a(s, z)\) is nondecreasing in \(|z|\) on each half-line, and for fixed \(z\) the function \(s \mapsto a(s, z)\) is maximal at \(s = -z/2\) and monotone on each side of this point.
+\end{lemma}
+
+\begin{proof}
+Since \(|g'(w)| \le r/\br{w}\) and \(\int dw/\br{w} = \mrasinh w\), the first two bounds follow by integration, and \(a(s, z) \le |z|\) because \(1/\br{w} \le 1\). Let \(J\) be the interval between \(s\) and \(s + z\). For \(x \in J\), \(|s|/\br{x} \le (|x| + |s - x|)/\br{x} \le 1 + |s - x|\), hence \(|s|\,a(s, z) = \int_J |s|\,dx/\br{x} \le \int_J (1 + |s - x|)\,dx = |z| + \frac{1}{2} z^2\). Monotonicity in \(z\) is clear. For fixed \(z > 0\), \(\frac{d}{ds}(\mrasinh(s + z) - \mrasinh(s)) = \br{s + z}^{-1} - \br{s}^{-1}\), which is positive for \(s < -z/2\) and negative for \(s > -z/2\); the case \(z < 0\) is symmetric.
+\end{proof}
+
+\subsubsection*{Pointwise bound of the second-order kernel}
+
+Let \(\mrphish(z) := \mrphis\bigl((|z| - \mrmub)_+\bigr)\), which dominates \(\mrphis(z - \mu)\) for every \(|\mu| \le \mrmub\). Define, for \((s, z) \in \mathbb{R}^2\),
+\begin{align}
+ \widehat{G}(s, z) &:= r\,a(s, z)\bigl(n|\ell(s, z)| + n^2 r\bigr) + \tfrac{1}{2} n^2 r^2 a(s, z)^2, \label{mr:eq:Ghat}\\
+ \Delta\bar{G}(s; z, z') &:= r\min\bigl\{j(z, z'),\, j(z', z)\bigr\} + \tfrac{1}{2} n^2 r^2\,a_2\,\bigl(a(s, z) + a(s, z')\bigr), \label{mr:eq:DG}\\
+ j(z, z') &:= \bigl(n|\ell(s, z)| + n^2 r\bigr)\,a_2 + n^{3/2}|z - z'|\,a(s, z'), \qquad a_2 = a_2(s; z, z'), \notag\\
+ D(s, z) &:= \int_{\mathbb{R}} \bigl(e^{\Delta\bar{G}(s; z, z')} - 1\bigr)\mrphish(z')\,dz', \label{mr:eq:D}\\
+ \bar{g}(s) &:= \int_{\mathbb{R}} \widehat{G}(s, z)\mrphish(z)\,dz, \qquad \bar{\varepsilon}(s) := e^{\bar{g}(s)}\int_{\mathbb{R}} (|z| + \mrmub)\bigl(e^{\widehat{G}(s, z)} - 1\bigr)\mrphish(z)\,dz, \label{mr:eq:eps}\\
+ \Phi_{\mathrm{tr}}(s, z) &:= \sup_{|\eta| \le r}\Bigl|\lambda\bigl(\ell(s, z) - n\eta\bigr)\bigl(1 - (n + 1)(z + \lambda n\eta)^2\bigr) - (z + \lambda n\eta)\Bigr|, \label{mr:eq:Phi}
+\end{align}
+and
+\begin{equation}\label{mr:eq:B}
+ B(s, z) := \frac{n}{2}\Bigl[n\,\Phi_{\mathrm{tr}} + \frac{(|z| + \mrmub)(|\ell| + n r)}{r}\,D + \Bigl(\frac{\bar{\varepsilon}(s)\,(|\ell| + n r)}{r} + n(|z| + \mrmub)\,a(s, z)\Bigr)(1 + D)\Bigr].
+\end{equation}
+Under \eqref{mr:eq:H} all integrals above converge (Lemma~\ref{mr:lem:major}), and \(B\) is bounded as \(r \downarrow 0\) because \(D\) and \(\bar{\varepsilon}\) are \(O(r)\).
+
+\begin{lemma}[kernel bound]\label{mr:lem:kernel}
+Let \(g \in \mathcal{W}\) with \(\|g\|_{\mathcal{W}} \le r\) and \eqref{mr:eq:H}. Then \(\rho_g(y) = \int g(w) R_g(y, w)\,dw\) with a kernel that satisfies
+\begin{equation}\label{mr:eq:Rbound}
+ |R_g(y, w)| \le r\,\mrphish(w - \lambda y)\,B(\lambda y,\, w - \lambda y) \qquad \text{for all } y, w \in \mathbb{R}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By (F2) and (F4), \(\rho_g(y) = \int_0^1 \bigl(\frac{d}{dt} P_{X_t}(y) - \psi[g](y)\bigr)\,dt\), and by \eqref{mr:eq:dPt}, in the notation above and with \(\delta P_t := P_{X_t}(y) - \lambda y\),
+\[
+ R_g(y, w) = n\int_0^1 \beta_t(z)\,dt, \qquad \beta_t(z) := (z - \delta P_t)\bigl(\ell - t n\,g(w)\bigr)\pi_t(z) - z\,\ell\,\mrphis(z).
+\]
+Write \(\gamma_t(z) := \mrphis(z - \mu_t)\) and \(\varpi_t := e^{G_t}/N_t\), so that \(\pi_t = \gamma_t\varpi_t\) by Lemma~\ref{mr:lem:posterior}, and \(\delta P_t = \mu_t + \varepsilon_t\) with \(\varepsilon_t := \int (z - \mu_t)\gamma_t\varpi_t\,dz\). With \(g(w) = \theta + \delta(z)\),
+\begin{align*}
+ \beta_t &= \bigl[f(t\theta) - f(0)\bigr] + (z - \mu_t)(\ell - t n\theta)\gamma_t(\varpi_t - 1) \\
+ &\quad - (z - \mu_t)\,t n\,\delta\,\pi_t - \varepsilon_t\bigl(\ell - t n g(w)\bigr)\pi_t, \\
+ f(\eta) &:= (z + \lambda n\eta)(\ell - n\eta)\,\mrphis(z + \lambda n\eta).
+\end{align*}
+We bound the four terms. In all of them \(|z - \mu_t| \le |z| + \mrmub\), \(|\ell - t n\theta| \le |\ell| + n r\) and \(\gamma_t \le \mrphish\).
+
+\emph{Translation.} With \(z' := z + \lambda n\eta\) and \(\mrphis'(x) = -(n + 1) x\mrphis(x)\),
+\[
+ f'(\eta) = n\,\mrphis(z')\Bigl[\lambda(\ell - n\eta)\bigl(1 - (n + 1) z'^2\bigr) - z'\Bigr],
+\]
+so \(|f(t\theta) - f(0)| \le t\,r\,n\,\mrphish(z)\,\Phi_{\mathrm{tr}}(s, z)\).
+
+\emph{Tilt.} For \(z, z'\), by \eqref{mr:eq:G} and the two ways of writing a difference of products,
+\[
+ |G_t(z) - G_t(z')| \le t\,\Delta\bar{G}(s; z, z'),
+\]
+using \eqref{mr:eq:osc}, \(|n\,\ell(s, z) - n\,\ell(s, z')| = n^{3/2}|z - z'|\) and \(|\delta(z)^2 - \delta(z')^2| \le r^2 a_2 (a(s, z) + a(s, z'))\). Since \(\varpi_t(z) = 1/\int \gamma_t(z') e^{G_t(z') - G_t(z)}\,dz'\), Jensen's inequality gives \(\varpi_t(z) \le \int \gamma_t(z') e^{|G_t(z) - G_t(z')|}\,dz'\), and \(1/x \ge 2 - x\) gives \(\varpi_t(z) \ge 2 - \int \gamma_t(z') e^{|G_t(z) - G_t(z')|}\,dz'\). With \(e^{t x} - 1 \le t(e^x - 1)\) for \(x \ge 0\), \(t \in [0, 1]\),
+\[
+ |\varpi_t(z) - 1| \le t\,D(s, z), \qquad \pi_t(z) \le \mrphish(z)\bigl(1 + D(s, z)\bigr).
+\]
+
+\emph{Mean of the tilted law.} Since \(\int (z - \mu_t)\gamma_t\,dz = 0\), \(\varepsilon_t = N_t^{-1}\int (z - \mu_t)\gamma_t (e^{G_t} - 1)\,dz\). By \eqref{mr:eq:osc}, \(|G_t| \le t\,\widehat{G}\), hence \(N_t \ge \exp(\int \gamma_t G_t) \ge e^{-t\bar{g}(s)}\) and \(|e^{G_t} - 1| \le t(e^{\widehat{G}} - 1)\). Therefore \(|\varepsilon_t| \le t\,\bar{\varepsilon}(s)\).
+
+\emph{Conclusion.} The four terms of \(\beta_t\) are bounded by \(t\,\mrphish(z)\) times, respectively, \(r n\,\Phi_{\mathrm{tr}}\), \((|z| + \mrmub)(|\ell| + n r) D\), \((|z| + \mrmub)\,n\,r\,a(s, z)(1 + D)\) and \(\bar{\varepsilon}(s)(|\ell| + n r)(1 + D)\). Integration over \(t\) gives the factor \(\frac{1}{2}\), and multiplication by the prefactor \(n\) of \(R_g\) gives \eqref{mr:eq:Rbound} with \eqref{mr:eq:B}.
+\end{proof}
+
+The factor \(n\) in front of \(\Phi_{\mathrm{tr}}\) in \eqref{mr:eq:B} comes from the derivative \(f'\) and cannot be dropped: for a constant perturbation \(g \equiv r\) the kernel is \(R_g = n\int_0^1 (f(t r) - f(0))\,dt\), which for small \(r\) equals \(\tfrac{1}{2} r n^2\mrphis(z)[\lambda\ell(1 - (n + 1) z^2) - z]\) to first order.
+
+\subsubsection*{From the kernel to an operator norm}
+
+Let \(\varphi_r^{\flat}(v) := \varphi\bigl((|v| - r\sqrt{n})_+\bigr)\) and define the positive kernel
+\begin{equation}\label{mr:eq:k}
+ k(v, w) := \sqrt{\varphi_r^{\flat}(v)}\;\Bigl[\int_{\mathbb{R}} \bigl|1 + \beta v(y - \sqrt{n}\,v)\bigr|\,\varphi(y - \sqrt{n}\,v)\,\mrphish(w - \lambda y)\,B(\lambda y, w - \lambda y)\,dy\Bigr]\frac{1}{\sqrt{\varphi(w)}} .
+\end{equation}
+Let \(\mathcal{K}\) be the integral operator with kernel \(k\) from \(L^2(\mathbb{R}, dw)\) to \(L^2(\mathbb{R}, dv)\).
+
+\begin{proposition}[Bayesian term]\label{mr:prop:Q}
+Assume \eqref{mr:eq:H} and let \(g \in \mathcal{W}\) with \(\|g\|_{\mathcal{W}} \le r\). Then
+\begin{equation}\label{mr:eq:Qbound}
+ \|Q_g\|_{L^2(\gamma)} \le C_Q(n, r)\;r\;\|g\|_{L^2(\gamma)}, \qquad C_Q(n, r) := \frac{\|\mathcal{K}\|_{L^2(dw) \to L^2(dv)}}{\sqrt{1 - r\sqrt{n}}} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{mr:lem:split}, \(Q_g(v) = Q(X(v))\) with \(Q(x) := -(\mrA\rho_g)(x)\). Since \(|g'| \le r < \beta\), \(X = \beta\,\mathrm{id} + g\) is a \(C^1\) increasing bijection of \(\mathbb{R}\) with \(X' \ge \beta - r\), and \(|X^{-1}(x) - x/\beta| \le r/\beta = r\sqrt{n}\). The substitution \(x = X(v)\) followed by \(x = \beta v'\) gives
+\[
+ \|Q_g\|_{L^2(\gamma)}^2 = \int Q(x)^2\,\frac{\varphi(X^{-1}(x))}{X'(X^{-1}(x))}\,dx \le \frac{1}{1 - r\sqrt{n}}\int Q(\beta v')^2\,\varphi_r^{\flat}(v')\,dv' .
+\]
+By \eqref{mr:eq:A} and Lemma~\ref{mr:lem:kernel},
+\[
+ |Q(\beta v)| \le r\int |g(w)|\Bigl[\int \bigl|1 + \beta v(y - \sqrt{n}\,v)\bigr|\varphi(y - \sqrt{n}\,v)\mrphish(w - \lambda y) B(\lambda y, w - \lambda y)\,dy\Bigr] dw ,
+\]
+so \(\sqrt{\varphi_r^{\flat}(v)}\,|Q(\beta v)| \le r\,\bigl(\mathcal{K}[\,|g|\sqrt{\varphi}\,]\bigr)(v)\), and \(\||g|\sqrt{\varphi}\|_{L^2(dw)} = \|g\|_{L^2(\gamma)}\).
+\end{proof}
+
+The change of variables removes the unknown \(g(v)\) from the Gaussian factors of the kernel at the cost of the flat top of \(\varphi_r^\flat\) and the factor \((1 - r\sqrt{n})^{-1/2}\), which is at most \(1.06\) at the radii of Table~\ref{mr:tab:radii}.
+
+\begin{proof}[Proof of Theorem~\ref{mr:thm:criterion}]
+Let \(g \in \mathcal{W}\), \(\|g\|_{\mathcal{W}} \le r\). By Lemma~\ref{mr:lem:split} and (F3), in \(L^2(\gamma)\),
+\[
+ \sqrt{n}\,(I - M) g = N(g) - \mathcal{E}(X^* + g), \qquad g = \frac{1}{\sqrt{n}}(I - M)^{-1}\bigl(Q_g + S_g - \mathcal{E}(X^* + g)\bigr).
+\]
+By Theorem~\ref{nu:thm:upsilon}, \eqref{mr:eq:Sbound} and \eqref{mr:eq:Qbound},
+\begin{align*}
+ \|g\|_{L^2(\gamma)} &\le \frac{\Upsilon_0(n)}{\sqrt{n}}\Bigl[\bigl(C_S(n) + C_Q(n, r)\bigr) r\,\|g\|_{L^2(\gamma)} + \|\mathcal{E}(X^* + g)\|_{L^2(\gamma)}\Bigr] \\
+ &= \chi_n(r)\,\|g\|_{L^2(\gamma)} + \frac{\Upsilon_0(n)}{\sqrt{n}}\,\|\mathcal{E}(X^* + g)\|_{L^2(\gamma)},
+\end{align*}
+which is \eqref{mr:eq:stability} when \(\chi_n(r) < 1\). If \(X^* + g\) is a symmetric pure-strategy equilibrium, then \(\mathcal{E}(X^* + g) = 0\) everywhere by (F1), because \(X^* + g\) is continuous. Hence \(\|g\|_{L^2(\gamma)} = 0\) and \(g = 0\) by continuity.
+\end{proof}
+
+\subsection{Evaluation of the constants}\label{mr:sec:cert}
+
+The constants \(C_S(n)\) and \(\|\mathcal{K}\|\) are a supremum of one-dimensional integrals and the norm of an integral operator with an explicit positive kernel. This subsection states the inequalities by which they are bounded from above; the program that evaluates them is in the companion repository. No quadrature rule with an unsigned error is used: every integral over a bounded set is replaced by a sum over cells of the cell measure times a supremum of the integrand over the cell, and every unbounded set is covered by an analytic majorant.
+
+\subsubsection*{Cell suprema}
+
+The suprema over cells are obtained from four elementary rules.
+\begin{itemize}
+\item[(R1)] \emph{Linear forms.} The supremum of \(|L|\) for an affine \(L\) over a box is attained at a vertex.
+\item[(R2)] \emph{Oscillation.} By Lemma~\ref{mr:lem:osc}, over \(s \in [s_0, s_1]\) and \(z\) in an interval not containing \(0\) in its interior, \(\sup a(s, z) = a(s^\circ, z^\circ)\), where \(z^\circ\) is the endpoint of larger modulus and \(s^\circ\) is the point of \([s_0, s_1]\) closest to \(-z^\circ/2\). Since \(a_2(s; z, z') = a(s + z', z - z')\), the same rule applies to \(a_2\), the supremum over \((z, z')\) in a product of intervals being attained at one of the two pairs of endpoints with largest separation.
+\item[(R3)] \emph{Mean value.} For a \(C^1\) function \(f\) on a box with centre \(x_c\) and side lengths \(h_i\), \(\sup |f| \le |f(x_c)| + \frac{1}{2}\sum_i h_i \sup |\partial_i f|\). This is used for the polynomial \(p\) of \eqref{mr:eq:p}, for the cubic in \eqref{mr:eq:Phi} (which is affine in \((s, \eta)\) at fixed \(z + \lambda n\eta\), so that only this variable needs the rule), and for \(1 + \beta v(y - \sqrt{n}\,v)\).
+\item[(R4)] \emph{Gaussian exponents.} For a convex \(C^1\) function \(E\) on a box, \(\inf E \ge E(x_c) - \frac{1}{2}\sum_i h_i |\partial_i E(x_c)|\). This is applied to \(E = \frac{1}{4}(|v| - r\sqrt{n})_+^2 + \frac{1}{2}(y - \sqrt{n}\,v)^2\) and to \(E = \frac{n + 1}{2}(|w - \lambda y| - \mrmub)_+^2\); the factor \(e^{w^2/4}\) from \(1/\sqrt{\varphi(w)}\) is expanded around the cell centre, which adds \(h_w^2/16\) to the exponent.
+\end{itemize}
+Gaussian masses of cells are computed from the error function and not from a supremum of the density.
+
+\subsubsection*{The constant \texorpdfstring{\(C_S\)}{C\_S}}
+
+The function \(\sigma_n\) is even. On \([0, X_0]\) with \(X_0 = 300\) it is bounded on cells in \(x\) by sums over cells in \(\xi \in [-\Xi, \Xi]\), \(\Xi = 9.5\,\tau\), with (R1) for \(\br{c x + \xi}\) and (R3) for \(p\); the part \(|\xi| > \Xi\) is bounded by the Cauchy-Schwarz inequality. For \(|x| \ge X_0\) and \(\epsilon = \frac{1}{8}\), splitting at \(|\xi| = \epsilon c|x|\), using \(q_1 q_2 \le 0\) in the second moment of \(p\), and bounding the first Gaussian tail via the Mills-ratio inequality \(\Pr(|\xi| > a) \le \frac{2\tau}{a\sqrt{2\pi}} e^{-a^2/(2\tau^2)} \le e^{-a^2/(2\tau^2)}\) (valid for \(a/\tau \ge \sqrt{2/\pi}\); here \(\epsilon c|x|/\tau \ge 21.65\) on \(|x| \ge X_0\) for all \(n \ge 1\)) gives
+\begin{equation}\label{mr:eq:xtail}
+\begin{aligned}
+ \sigma_n(x) &\le |b_1|\Bigl(\frac{1}{(1 - \epsilon) c|x|} + e^{-\epsilon^2 c^2 x^2/(2\tau^2)}\Bigr) + \frac{1}{(1 - \epsilon)^2 c^2}\Bigl(|q_2|\,\E|\xi| + \frac{|q_0| + \sqrt{2}\,|q_3|\tau^2}{|x|} + \frac{|q_1|\E|\xi|}{x^2}\Bigr) \\
+ &\quad + 2\sqrt{x^2 q_0^2 + q_1^2\tau^2 + x^4 q_2^2\tau^2 + 2 x^2 q_3^2\tau^4}\;e^{-\epsilon^2 c^2 x^2/(4\tau^2)},
+\end{aligned}
+\end{equation}
+and the right-hand side is decreasing in \(|x|\) for \(|x| \ge X_0\). For every \(n\) in Table~\ref{mr:tab:radii} its value at \(X_0\) is below the supremum over \([0, X_0]\).
+
+\subsubsection*{Global majorants}
+
+\begin{lemma}[majorants]\label{mr:lem:major}
+Assume \eqref{mr:eq:H}. Put \(l_1 := \sqrt{n} + n^2 r\) and \(\Gamma(x) := r(l_1|x| + l_2 x^2)\). Then for all \(s, z, z'\)
+\[
+ \widehat{G}(s, z) \le \Gamma(z), \qquad \Delta\bar{G}(s; z, z') \le \Gamma(z) + \Gamma(z'),
+\]
+and with \(I_\Gamma := \int e^{\Gamma}\mrphish\), \(\bar{g}_* := I_\Gamma\) and \(\bar{\varepsilon}_* := e^{\bar{g}_*}\int (|z| + \mrmub) e^{\Gamma(z)}\mrphish(z)\,dz\), which are finite,
+\begin{equation}\label{mr:eq:Bstar}
+ B(\lambda y, z) \le B_*(y, z) := \frac{n}{2}\,e^{\Gamma(z)} I_\Gamma\Bigl[n\lambda\kappa_*\bigl(1 + (n + 1)\hat{z}^2\bigr) + n\hat{z} + \frac{\hat{z}\,\kappa_*}{r} + \frac{\bar{\varepsilon}_*\kappa_*}{r} + n\hat{z}|z|\Bigr],
+\end{equation}
+where \(\hat{z} := |z| + \mrmub\) and \(\kappa_* := \frac{|y|}{n + 1} + \sqrt{n}\,|z| + n r\). Moreover \(B_*(y, z) \le c_P\,e^{\Gamma(z)} I_\Gamma\,(1 + |y|)(1 + |z|)^3\) with
+\[
+ c_P := \frac{n}{2}\Bigl[n\lambda\sqrt{n}\,(n + 1)(1 + \mrmub)^2 + n(1 + \mrmub) + \frac{(1 + \mrmub)\sqrt{n}}{r} + \frac{\bar{\varepsilon}_*\sqrt{n}}{r} + n(1 + \mrmub)\Bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{mr:eq:osc}, \(n|\ell(s, z)|\,a(s, z) \le \sqrt{n}\,|s| a + n^{3/2}|z| a \le \sqrt{n}(|z| + z^2) + n^{3/2} z^2\), which gives the first bound. For the second, bound the first argument of the minimum in \eqref{mr:eq:DG} using \(a_2 \le a(s, z) + a(s, z')\), \(n|\ell(s, z)| a(s, z') \le \sqrt{n}(|z'| + z'^2) + n^{3/2}|z||z'|\), \(|z - z'||z'| \le |z||z'| + z'^2\) and \(|z||z'| \le \frac{1}{2}(z^2 + z'^2)\); the coefficients of \(z^2\) and of \(z'^2\) are then both at most \(r(\sqrt{n} + 2 n^{3/2} + n^2 r) = r l_2\). Finiteness of the integrals follows from \(r l_2 < \frac{n + 1}{2}\). The bound \eqref{mr:eq:Bstar} follows term by term from \eqref{mr:eq:B}, \(D \le e^{\Gamma(z)} I_\Gamma - 1\), \(I_\Gamma \ge 1\), \(\bar{\varepsilon} \le \bar{\varepsilon}_*\), \(a \le |z|\), \(|\ell| \le \frac{|y|}{n + 1} + \sqrt{n}|z|\) and \(\Phi_{\mathrm{tr}} \le \lambda(|\ell| + n r)(1 + (n + 1)\hat{z}^2) + \hat{z}\). The last statement uses \(\kappa_* \le \sqrt{n}(1 + |y|)(1 + |z|)\) and \(\hat{z} \le (1 + \mrmub)(1 + |z|)\).
+\end{proof}
+
+The majorant \(\Gamma\) also bounds the parts of the integrals \eqref{mr:eq:D} and \eqref{mr:eq:eps} outside the grid: for \(Z > \mrmub\), \(\int_{|z'| > Z} (e^{\Delta\bar{G}} - 1)\mrphish\,dz' \le e^{\Gamma(z)}\int_{|z'| > Z} e^{\Gamma}\mrphish\), and \(\int_Z^\infty e^{-a_0 t^2 + b_0 t}\,dt \le e^{-a_0 Z^2 + b_0 Z}/(2 a_0 Z - b_0)\) when \(2 a_0 Z > b_0\).
+
+\subsubsection*{The operator norm: matrix majorant, Schur's test and tails}
+
+Write \(\mathcal{K} = \mathcal{A}\mathcal{R}\), where \(\mathcal{A}\) has the kernel \(k_{\mathcal{A}}(v, y) := \sqrt{\varphi_r^\flat(v)}\,|1 + \beta v(y - \sqrt{n}\,v)|\,\varphi(y - \sqrt{n}\,v)\) and \(\mathcal{R}\) the kernel \(k_{\mathcal{R}}(y, w) := \mrphish(w - \lambda y) B(\lambda y, w - \lambda y)/\sqrt{\varphi(w)}\). With the weight \(\omega(y) := e^{-y^2/(2(n + 1))}\), the operators \(\mathcal{A}' := \mathcal{A}\,\omega^{-1/2}\) and \(\mathcal{R}' := \omega^{1/2}\mathcal{R}\), with kernels \(k_{\mathcal{A}}'\) and \(k_{\mathcal{R}}'\), are Hilbert-Schmidt and \(\mathcal{K} = \mathcal{A}'\mathcal{R}'\). Let \(P_V\), \(P_W\) be the restrictions to \([-L, L]\) in \(v\) and \(w\), and \(P_Y\) the restriction to \([-L_y, L_y]\) in \(y\).
+
+\begin{lemma}[matrix majorant]\label{mr:lem:matrix}
+Let \((V_i)\), \((Y_m)\), \((W_j)\) be partitions of \([-L, L]\), \([-L_y, L_y]\), \([-L, L]\) into intervals, and let \(A^\sharp_{im} \ge \sup_{V_i \times Y_m} k_{\mathcal{A}}\), \(R^\sharp_{mj} \ge \sup_{Y_m \times W_j} k_{\mathcal{R}}\). Let \(\mathsf{M}_{ij} := \sqrt{|V_i||W_j|}\sum_m |Y_m| A^\sharp_{im} R^\sharp_{mj}\). Then, for all positive vectors \(\mathsf{p}, \mathsf{q}\),
+\[
+ \|P_V\mathcal{A} P_Y\mathcal{R} P_W\| \le \|\mathsf{M}\|_{2} \le \sqrt{\max_i \frac{(\mathsf{M}\mathsf{q})_i}{\mathsf{p}_i}\cdot\max_j \frac{(\mathsf{M}^{\!\top}\mathsf{p})_j}{\mathsf{q}_j}}\,.
+\]
+\end{lemma}
+
+\begin{proof}
+On \(V_i \times W_j\) the kernel of \(P_V\mathcal{A} P_Y\mathcal{R} P_W\) is at most \(\sum_m |Y_m| A^\sharp_{im} R^\sharp_{mj}\). An integral operator with a nonnegative kernel is dominated in norm by the operator with a larger kernel, and the operator with the piecewise constant kernel acts on cell averages through \(\mathsf{M}\). The second inequality is Schur's test for a nonnegative matrix.
+\end{proof}
+
+The table \(R^\sharp\) requires \(\sup B\) over cells in \((s, z)\). These suprema are tabulated for \(s \ge 0\) from \eqref{mr:eq:D} to \eqref{mr:eq:B} with (R1) to (R3); the symmetry \(B(-s, -z) = B(s, z)\) gives \(s < 0\), and \(B_*\) is used where \(|z|\) exceeds the range of the table. The vectors \(\mathsf{p}, \mathsf{q}\) are approximate singular vectors of \(\mathsf{M}\) obtained by power iteration; the inequality of Lemma~\ref{mr:lem:matrix} holds for any positive vectors, so no accuracy of the iteration is assumed.
+
+\begin{lemma}[tails]\label{mr:lem:tails}
+\begin{align*}
+ \|\mathcal{K}\| &\le \|P_V\mathcal{A} P_Y\mathcal{R} P_W\| + \bigl(\|(I - P_V)\mathcal{A}'\|_{\HS} + \|\mathcal{A}'(I - P_Y)\|_{\HS}\bigr)\|\mathcal{R}'\|_{\HS} \\
+ &\quad + \|\mathcal{A}'\|_{\HS}\,\|\mathcal{R}'(I - P_W)\|_{\HS},
+\end{align*}
+and for parameters \(\epsilon, \epsilon_y, \epsilon_z > 0\),
+\begin{align*}
+ k_{\mathcal{A}}'(v, y)^2 &\le C_a\exp\bigl(-\mathsf{a} v^2 - 2\mathsf{b} v u - \mathsf{c} u^2\bigr), \qquad u = y - \sqrt{n}\,v, \\
+ &\mathsf{a} = \tfrac{1}{2(n + 1)} - 2\epsilon, \quad \mathsf{b} = -\tfrac{\sqrt{n}}{2(n + 1)}, \quad \mathsf{c} = \tfrac{2n + 1}{2(n + 1)} - \epsilon, \\
+ &C_a = \tfrac{2}{(2\pi)^{3/2}}\Bigl(1 + \tfrac{1}{n(e\epsilon)^2}\Bigr) e^{r^2 n/(4\epsilon)}, \\
+ k_{\mathcal{R}}'(y, w)^2 &\le C_R\exp\bigl(-\mathsf{A} y^2 - 2\mathsf{B} y z - \mathsf{C} z^2\bigr), \qquad z = w - \lambda y, \\
+ &\mathsf{A} = \tfrac{1}{2(n + 1)^2} - \epsilon_y, \quad \mathsf{B} = -\tfrac{\lambda}{2}, \quad \mathsf{C} = n + \tfrac{1}{2} - 2 r l_2 - 2\epsilon_z, \\
+ &C_R = \tfrac{n + 1}{\sqrt{2\pi}}\,I_\Gamma^2 c_P^2\Bigl(2 + \tfrac{2}{e\epsilon_y}\Bigr) 32\Bigl(1 + \tfrac{27}{(e\epsilon_z)^3}\Bigr)\exp\Bigl(\tfrac{(2(n + 1)\mrmub + 2 r l_1)^2}{4\epsilon_z}\Bigr).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+The first inequality is the decomposition
+\[
+ \mathcal{A}'\mathcal{R}' - P_V\mathcal{A}' P_Y\mathcal{R}' P_W = (I - P_V)\mathcal{A}'\mathcal{R}' + P_V\mathcal{A}'(I - P_Y)\mathcal{R}' + P_V\mathcal{A}' P_Y\mathcal{R}'(I - P_W).
+\]
+For \(k_{\mathcal{A}}'\) use \(\varphi_r^\flat(v) \le (2\pi)^{-1/2} e^{-v^2/2 + r\sqrt{n}|v|}\), \(e^{c_0|x|} \le e^{c_0^2/(4\epsilon) + \epsilon x^2}\), \(x^2 \le e^{\epsilon x^2}/(e\epsilon)\) and \((1 + \beta v u)^2 \le 2 + 2\beta^2 v^2 u^2\). For \(k_{\mathcal{R}}'\) use Lemma~\ref{mr:lem:major} and
+\begin{gather*}
+ \frac{\omega(y)}{\varphi(w)} = \sqrt{2\pi}\exp\Bigl(-\frac{y^2}{2(n + 1)^2} + \lambda y z + \frac{z^2}{2}\Bigr), \qquad \mrphish(z)^2 \le \frac{n + 1}{2\pi} e^{-(n + 1) z^2 + 2(n + 1)\mrmub|z|}, \\
+ (1 + |y|)^2 \le \Bigl(2 + \frac{2}{e\epsilon_y}\Bigr) e^{\epsilon_y y^2}, \qquad (1 + |z|)^6 \le 32(1 + z^6) \le 32\Bigl(1 + \frac{27}{(e\epsilon_z)^3}\Bigr) e^{\epsilon_z z^2}.
+\end{gather*}
+\end{proof}
+
+The bounds of Lemma~\ref{mr:lem:tails} are useful when the two quadratic forms are positive definite. For a positive definite form,
+\[
+ \iint e^{-\mathsf{a} x^2 - 2\mathsf{b} x y - \mathsf{c} y^2}\,dx\,dy = \frac{\pi}{\sqrt{\mathsf{a}\mathsf{c} - \mathsf{b}^2}}, \qquad \iint_{|x| > L} e^{-\mathsf{a} x^2 - 2\mathsf{b} x y - \mathsf{c} y^2}\,dx\,dy \le \sqrt{\frac{\pi}{\mathsf{c}}}\;\frac{e^{-d L^2}}{d L}, \quad d = \mathsf{a} - \frac{\mathsf{b}^2}{\mathsf{c}};
+\]
+the regions \(|y| > L_y\) and \(|w| > L\) are of this type after a linear change of variables of determinant one. These expressions are evaluated in 40-digit arithmetic with \(\epsilon = \frac{1}{40(n + 1)}\), \(\epsilon_y = \frac{1}{20(n + 1)^2}\) and \(\epsilon_z \le \frac{1}{4}\); positive definiteness is checked for each row of Table~\ref{mr:tab:radii}, and \(L\), \(L_y\) are chosen so that the three tail terms sum to less than \(2\times 10^{-4}\). The crude constants \(C_a\), \(C_R\) only affect the size of the boxes.
+
+\subsubsection*{Arithmetic and result}
+
+The certified quantities are sums and products of nonnegative double-precision numbers. Each tabulated array (the cell masses, \(\bar{g}\), \(\bar{\varepsilon}\), \(D\), \(B\), \(A^\sharp\), \(R^\sharp\), \(\mathsf{M}\)) and each of \(\Upsilon_0\), \(C_S\), the Schur bound, \(C_Q\) and \(\chi_n\) is multiplied by \(1 + 10^{-9}\); each supremum of the modulus of a linear form is increased by \(10^{-11}\); each difference of two values of \(\mrasinh\) is multiplied by \(1 + 4\times 10^{-15}\) and increased by \(10^{-15}\). The bound \(\Upsilon_0(n)\) is evaluated in interval arithmetic with 30 digits and the tails in 40-digit arithmetic. The inflation exceeds the accumulated rounding error of IEEE double-precision arithmetic in these computations by several orders of magnitude, while the margins \(1 - \chi_n(r_n)\) in Table~\ref{mr:tab:radii} are at least \(0.05\). The computation is therefore an upper bound under the usual model of floating-point arithmetic with faithfully rounded elementary functions. It is not carried out in a formally verified interval library, and that level of assurance is not claimed.
+
+\begin{table}[!htbp]\centering\small
+\caption{Constants of Theorem~\ref{mr:thm:radii}. \(\|\mathsf{M}\|\) is the Schur bound of Lemma~\ref{mr:lem:matrix}; the analytic tail of Lemma~\ref{mr:lem:tails} is below \(1.9\times 10^{-4}\) in every row. Entries other than \(r_n\sqrt{n}\) are upper bounds, rounded up. The last column is the radius of Theorem~\ref{nu:thm:main} from Table~\ref{nu:tab:radii} (not tabulated there for \(n = 6, 8\)).}\label{mr:tab:radii}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+\(n\) & \(r_n\) & \(r_n\sqrt{n}\) & \(\Upsilon_0(n)\) & \(C_S(n)\) & \(\|\mathsf{M}\|\) & \(C_Q(n, r_n)\) & \(\chi_n(r_n)\) & \(r_{\mathrm{uniq}}(n)\) \\
+\midrule
+1 & 0.10 & 0.1000 & 2.168497 & 0.37440 & 3.76294 & 3.96659 & 0.94134 & \(2.98\times 10^{-6}\) \\
+2 & 0.045 & 0.0636 & 3.000001 & 0.89625 & 8.62638 & 8.91485 & 0.93657 & \(5.45\times 10^{-6}\) \\
+3 & 0.025 & 0.0433 & 4.051957 & 1.64823 & 13.53919 & 13.84232 & 0.90597 & \(6.69\times 10^{-6}\) \\
+4 & 0.016 & 0.0320 & 5.181261 & 2.58850 & 19.58996 & 19.91123 & 0.93262 & \(6.99\times 10^{-6}\) \\
+5 & 0.011 & 0.0246 & 6.448557 & 3.58718 & 25.14501 & 25.46022 & 0.92147 & \(6.69\times 10^{-6}\) \\
+6 & 0.008 & 0.0196 & 7.978359 & 4.60943 & 31.46699 & 31.78005 & 0.94821 & \\
+8 & 0.0044 & 0.0124 & 11.897012 & 6.69149 & 43.84799 & 44.12354 & 0.94046 & \\
+10 & 0.0026 & 0.0082 & 17.021551 & 8.79787 & 58.30858 & 58.54996 & 0.94254 & \(3.23\times 10^{-6}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{mr:thm:radii}]
+For each row, \eqref{mr:eq:H} holds, the computation returns the upper bounds of Table~\ref{mr:tab:radii} by Lemmas~\ref{mr:lem:shift}, \ref{mr:lem:major}, \ref{mr:lem:matrix} and~\ref{mr:lem:tails}, and \(\chi_n(r_n) < 1\). Theorem~\ref{mr:thm:criterion} applies.
+\end{proof}
+
+The grids are: cells of width \(0.01\) (for \(n \le 3\)) or \(0.0125\) in \(v\), \(w\) and \(z\) on \(|v|, |w| \le \sqrt{22(2n + 1)}\), cells of width at most \(0.025\) in \(y\), and cells of width \(0.25\) beyond, up to \(L\) between \(36\) and \(63\). The Hilbert-Schmidt norm of the same matrix \(\mathsf{M}\) is larger than its Schur bound by a factor between \(1.44\) (at \(n = 1\)) and \(3.33\) (at \(n = 10\)), which is the gain from Schur's test.
+
+\subsection{Slack and limits of the estimate}
+
+\begin{remark}[size of the slack]\label{mr:rem:slack}
+For thirteen explicit perturbations of norm \(r_n\) (among them \(\tanh\), rational, Gaussian and oscillating profiles, and random sign patterns for \(g''\) that saturate the third constraint of \eqref{nu:eq:Ws}), plain quadrature gives \(\|N(g)\|_{L^2(\gamma)}/(r_n\|g\|_{L^2(\gamma)})\) between \(0\) and \(0.18\) for \(n = 1\), at most \(0.39\) for \(n = 2\), \(0.56\) for \(n = 3\), \(0.83\) for \(n = 5\) and \(1.39\) for \(n = 10\), against the certified \(C_S + C_Q\) of \(4.4\), \(9.9\), \(15.5\), \(29.1\) and \(67.4\). On the same examples the pointwise bound of Lemma~\ref{mr:lem:kernel}, integrated against \(|g|\), exceeds \(|\rho_g|\) by a factor of at least \(9\). These are observations on examples and not bounds. They indicate that the true radius is larger than the certified one, and they locate the loss: the kernel bound takes absolute values inside the \(w\)-integral, so the cancellation between \(g(w)\) and its posterior mean in the second cumulant of Bayes' rule is used only through the exact translation of Lemma~\ref{mr:lem:posterior}. The translation term itself, which carries the factor \(n^2/2\) in \eqref{mr:eq:B}, integrates to zero against a constant \(g\) but is bounded in absolute value.
+\end{remark}
+
+\begin{remark}[dependence on \(n\)]\label{mr:rem:n}
+The tilt of the posterior is governed by \(n^{3/2} z\,g\) with \(z\) of size \((n + 1)^{-1/2}\), so that \(g\) acts at the scale \(1/n\), and \(\|(I - M)^{-1}\| \ge n + 1\). A radius proportional to \(n^{-2}\) is therefore the natural outcome of an argument of this type; the certified values of \(n^2 r_n\) are \(0.10\), \(0.18\), \(0.23\), \(0.26\), \(0.28\), \(0.29\), \(0.28\) and \(0.26\). The value at \(n = 10\) is affected by \(\Upsilon_0(10) = 17.02\), while the norm computed numerically in Table~\ref{nu:tab:radii} is \(11.60\).
+\end{remark}
+
+\begin{remark}[what would enlarge the radius]\label{mr:rem:enlarge}
+(a) A certified value of \(\|(I - M)^{-1}\|\) in place of \(\Upsilon_0(n)\) would gain \(7\%\) at \(n = 1\) and \(47\%\) at \(n = 10\), by the numerical values of Table~\ref{nu:tab:radii}. (b) The inverse is large only on the constant mode; a bound on the projection of \(N(g)\) on constants, separate from the rest, would reduce the effective constant. (c) Lemma~\ref{mr:lem:kernel} could keep the centred factor \(g(w) - g(\lambda y)\) in \(L^2\) form through a Hardy-type inequality in a Sobolev norm, where \((I - M)^{-1}\) is also bounded; this would also use the cancellation of the translation term. None of these is carried out here.
+\end{remark}
+\par\endgroup

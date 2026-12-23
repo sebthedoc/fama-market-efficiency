@@ -1,0 +1,1369 @@
+\chapter[Law IV: adapted deviations and concavification]{Law IV: all adapted deviations and an analytic concavification}\label{app:law4}
+
+This appendix collects two results on Law~IV. Section~\ref{mod:ad}
+proves that the equilibrium of Chapter~\ref{sec:cap} is a Nash
+equilibrium against every non-anticipating order rate when capacity is
+committed at time zero, and that this hypothesis cannot be dropped.
+Section~\ref{mod:fr2} proves, for all parameters and without interval
+arithmetic, the concavification statement of the continuum bound for
+variable capacity (Section~\ref{sec:cap-continuum}), and shows which part of
+that bound has a parameter-dependent range.
+
+% ===== module ad =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\bF}{}\renewcommand{\bF}{\mathbb F}
+\providecommand{\cF}{}\renewcommand{\cF}{\mathcal F}
+\providecommand{\cJ}{}\renewcommand{\cJ}{\mathcal J}
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\section{A verification theorem for rented capacity and its sharp boundary}\label{mod:ad}
+
+The theorem on competition and entry of Chapter~\ref{sec:cap} compares
+a stationary linear order rule with other linear rules. The remark
+that follows it there states that the equilibrium rule is optimal
+among all adapted square-integrable order rates at a constant private
+capacity, and refers to the completed-square argument of
+Lemma~\ref{jt:lem:br} in Chapter~\ref{ch:joint}, which is written for
+the game with a common research report. This section gives the
+argument in full for the Law~IV game and determines how far it
+extends. Three questions are answered.
+\begin{enumerate}
+\item[(a)] Can an insider gain by an order rate that is nonlinear in
+the pricing error, path dependent, randomized, or conditioned on
+order flow and noise trades? Theorem~\ref{ad:thm:A} shows that no such
+rate gains at a capacity committed at time zero, and gives the exact
+loss of every other rate.
+\item[(b)] Can an insider gain by rescheduling the capacity over time
+according to a plan fixed at time zero? Theorem~\ref{ad:thm:B} shows
+that no deterministic schedule gains, by a Riccati path and one
+integration by parts.
+\item[(c)] Is commitment needed? Proposition~\ref{ad:prop:reactive}
+shows that a capacity reacting to the current pricing error is a
+strictly profitable deviation from the Law~IV profile.
+\end{enumerate}
+Both theorems use second moments only and hold for a fundamental
+driven by any square-integrable martingale with bracket $\Sigma t$.
+The method is the completion of squares of linear-quadratic control;
+no claim of novelty is made for the device. Verification arguments
+of this kind for continuous-time insider trading go back to
+\citet{kyle1985} and \citet{back1992}; see also \citet{backbaruch2004}
+and \citet{caldenteystacchetti2010}. A targeted literature search found
+no earlier statement of Theorems~\ref{ad:thm:A} and~\ref{ad:thm:B} for
+capacity committed at time zero, or of the profitable deviation with
+reactive capacity (Proposition~\ref{ad:prop:reactive}). As statements
+about this game they are new to our knowledge. The statements concern
+unilateral deviations against a frozen linear price rule and frozen
+linear feedback of the rivals. Equilibria outside the stationary
+linear class are not excluded (Section~\ref{ad:sec:scope}).
+
+Notation. Capacity is $T$, as in Chapter~\ref{sec:cap}, and
+$\kappa=2k$ (written $r$ in Section~\ref{sec:cap-continuum} and in
+Section~\ref{mod:fr2}). Within this section $\eta=a+\lambda\beta$ is
+the reversion rate of the pricing error faced by the deviator (the
+quantity $d_i$ of Chapter~\ref{sec:cap}), $h$ is the coefficient of the
+quadratic certificate, and $G$, $\Lambda$, $\Gamma^*$ are the functions
+of Lemma~\ref{ad:lem:scalar}. These letters have other meanings in
+Section~\ref{mod:fr2}.
+
+\subsection{Setting}
+
+\begin{assumption}[primitives]\label{ad:ass:prim}
+Fix $a\ge0$, $\Sigma>0$, $\sigma_z>0$, $k>0$ and write $\kappa=2k$. Let
+$(\Omega,\cF,\bF=(\cF_t)_{t\ge0},P)$ satisfy the usual conditions and carry
+\begin{enumerate}
+\item[(i)] a c\`adl\`ag square-integrable $\bF$-martingale $M$ with $M_0=0$
+and predictable bracket $\av{M}_t=\Sigma t$;
+\item[(ii)] an $\bF$-Brownian motion $W$ with $\av{M,W}=0$;
+\item[(iii)] $\cF_0$-measurable square-integrable random variables $\mu_0$
+and $p_0$.
+\end{enumerate}
+\end{assumption}
+
+\begin{remark}\label{ad:rem:prim}
+Chapter~\ref{sec:cap} assumes that $W$ is independent of $(\mu_0,M)$. If in addition
+$\cF_t=\cF_0\vee\sigma(M_u,W_u:u\le t)$ with $\cF_0$ independent of $(M,W)$,
+then (ii) holds: for $s<t$, $A\in\sigma(M_u:u\le s)$,
+$B\in\sigma(W_u:u\le s)$ and $C\in\cF_0$,
+$\E[(M_t-M_s)(W_t-W_s)1_A1_B1_C]=\E[(M_t-M_s)1_A]\,\E[(W_t-W_s)1_B]\,P(C)=0$,
+so $MW$ is an $\bF$-martingale by a monotone class argument. The Gaussian
+market is $M=\sqrt\Sigma\,W^\mu$ with a Brownian motion $W^\mu$ independent
+of $W$. A compensated Poisson process scaled to variance rate $\Sigma$ is
+also admitted. The $\sigma$-field $\cF_0$ may carry private randomization
+devices, and $\bF$ may carry further independent Brownian motions.
+\end{remark}
+
+\begin{definition}[frozen profile and state equation]\label{ad:def:state}
+Fix an insider $i$, a price coefficient $\lambda\ge0$ and rivals' slopes
+$b_j\ge0$, $j\ne i$. Put
+\[
+ \beta=\sum_{j\ne i}b_j,\qquad \eta=a+\lambda\beta,\qquad
+ D=\Sigma+\lambda^2\sigma_z^2,\qquad n_t=M_t-\lambda\sigma_zW_t .
+\]
+An \emph{order rate} is an $\bF$-progressively measurable process $x$ with
+$\E\int_0^Hx_t^2\,dt<\infty$ for every $H>0$. Given an order rate, let $e$ be
+the unique c\`adl\`ag solution of
+\begin{equation}\label{ad:eq:state}
+ e_t=e_0-\int_0^t(\eta e_s+\lambda x_s)\,ds+n_t,\qquad e_0=\mu_0-p_0 ,
+\end{equation}
+that is,
+\begin{equation}\label{ad:eq:explicit}
+ e_t=e^{-\eta t}e_0-\lambda\int_0^te^{-\eta(t-s)}x_s\,ds
+ +n_t-\eta\int_0^te^{-\eta(t-s)}n_s\,ds .
+\end{equation}
+Let $\mu$ solve $d\mu_t=-a\mu_t\,dt+dM_t$ and define
+\[
+ p_t=\mu_t-e_t,\qquad Q_t=\int_0^t(x_s+\beta e_s)\,ds+\sigma_zW_t .
+\]
+\end{definition}
+
+Substituting \eqref{ad:eq:state} into $p=\mu-e$ gives
+$dp_t=-ap_t\,dt+\lambda\,dQ_t$. Thus \eqref{ad:eq:state} is the law of motion of
+the pricing error $e=\mu-p$ when the market maker uses the frozen rule
+$dp=-ap\,dt+\lambda\,dQ$, every rival $j$ submits $x_{j}=b_je$, insider $i$
+submits $x$, and noise traders submit $\sigma_z\,dW$. This is the
+environment of the linear game of Chapter~\ref{sec:cap}. The process $n$ is a
+square-integrable $\bF$-martingale with $\av{n}_t=Dt$ by
+Assumption~\ref{ad:ass:prim}.
+
+\begin{definition}[deviations and payoff]\label{ad:def:dev}
+A \emph{committed capacity} is an $\cF_0$-measurable random variable $T$ with
+values in $(0,\infty)$. A \emph{deviation} of insider $i$ is a pair $(x,T)$
+of an order rate and a committed capacity, or inactivity. Its payoff is
+\[
+ \cJ(x,T)=\limsup_{H\to\infty}\frac1H\,
+ \E\int_0^H\Bigl(x_te_t-\frac{x_t^2}{2T}-kT\Bigr)dt ,
+\]
+and the payoff of inactivity is $0$. The expectation is well defined in
+$[-\infty,\infty)$, since the integrand is bounded above by $|x_te_t|$, which
+is integrable by Lemma~\ref{ad:lem:moment}.
+\end{definition}
+
+The class of order rates consists of all non-anticipating
+square-integrable rates. It contains every nonlinear feedback of $(\mu,p,Q)$ for which the closed loop has a
+square-integrable solution, every path-dependent rule, rules that use the
+noise trade $W$ or the rivals' orders, and randomized rules. What it excludes
+is foresight: $M$ and $W$ must remain martingales in the filtration to which
+$x$ is adapted. The flow gain $x(\mu-p)$ and the cost $x^2/(2T)$ are those of
+Chapter~\ref{sec:cap}. Orders that are not absolutely continuous in time
+have no finite quadratic cost and are outside the model, as in that
+chapter.
+
+\begin{lemma}[moments]\label{ad:lem:moment}
+For every order rate and every $H>0$,
+$\E\sup_{t\le H}e_t^2<\infty$. In particular
+$\E\int_0^H(e_t^2+|x_te_t|)\,dt<\infty$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{ad:eq:explicit} and the Cauchy--Schwarz inequality,
+\[
+ \sup_{t\le H}|e_t|\le|e_0|+\lambda\sqrt H\,\Bigl(\int_0^Hx_s^2ds\Bigr)^{1/2}
+ +2\sup_{t\le H}|n_t| .
+\]
+Doob's inequality gives
+$\E\sup_{t\le H}n_t^2\le4DH$. The second claim follows from
+$|xe|\le(x^2+e^2)/2$.
+\end{proof}
+
+\begin{lemma}[energy identity]\label{ad:lem:energy}
+Let $h:\Omega\times[0,H]\to\mathbb R$ be bounded,
+$\cF_0\otimes\mathcal B([0,H])$-measurable, and absolutely continuous in $t$
+with $|\dot h_t|\le\gamma_t$ for a deterministic $\gamma\in L^1([0,H])$. Then
+for every order rate
+\[
+ \E\bigl[h_He_H^2\bigr]-\E\bigl[h_0e_0^2\bigr]
+ =\E\int_0^H\Bigl(\dot h_te_t^2-2h_te_t(\eta e_t+\lambda x_t)+Dh_t\Bigr)dt .
+\]
+\end{lemma}
+
+\begin{proof}
+The process $e$ is a semimartingale whose finite-variation part is
+continuous, so $[e]=[n]$ and It\^o's formula gives
+$d(e_t^2)=-2e_t(\eta e_t+\lambda x_t)\,dt+2e_{t-}\,dn_t+d[n]_t$. Since
+$h(\omega,\cdot)$ is continuous and of finite variation,
+\[
+ h_He_H^2-h_0e_0^2=\int_0^H\dot h_te_t^2\,dt
+ -\int_0^H2h_te_t(\eta e_t+\lambda x_t)\,dt
+ +\int_0^H2h_te_{t-}\,dn_t+\int_0^Hh_t\,d[n]_t .
+\]
+The integrand $h_te_{t-}$ is predictable and, by Lemma~\ref{ad:lem:moment},
+\[
+ \E\int_0^Hh_t^2e_t^2\,d\av{n}_t\le D\|h\|_\infty^2\,\E\int_0^He_t^2dt<\infty ,
+\]
+so the first stochastic integral is a martingale
+with zero mean. As $n$ is square integrable, $[n]-\av{n}$ is a martingale,
+and $h$ is bounded and predictable, hence
+$\E\int_0^Hh_t\,d[n]_t=D\,\E\int_0^Hh_t\,dt$. The two Lebesgue integrals are
+integrable by Lemma~\ref{ad:lem:moment}, the bound on $\dot h$ and
+$\E\int_0^H|\dot h_t|e_t^2dt\le\E\sup_{t\le H}e_t^2\int_0^H\gamma_tdt$.
+\end{proof}
+
+\subsection{The scalar certificate}
+
+Throughout this section and the next two, $\lambda>0$ and $\eta>0$. The
+second condition holds if $a>0$, or if $a=0$ and some rival trades. Put
+$\bar h=1/(2\lambda)$ and, for $z\ge0$,
+\[
+ U(z)=\frac{D}{2(\eta+\lambda z)} ,
+\]
+the stationary variance of \eqref{ad:eq:state} under the linear rule $x=ze$.
+
+\begin{lemma}[certificate functions]\label{ad:lem:scalar}
+Define on $[0,\bar h)$
+\[
+ \tau(h)=\frac{4\eta h}{(1-2\lambda h)^2},\qquad
+ G(h)=Dh-k\,\tau(h),\qquad
+ \Lambda(h)=\frac{2kh}{1-2\lambda h},\qquad
+ \Gamma^*=\sup_{0\le h<\bar h}G(h).
+\]
+\begin{enumerate}
+\item[(i)] $\tau$ is a strictly increasing, strictly convex bijection of
+$[0,\bar h)$ onto $[0,\infty)$. Its inverse $T\mapsto h(T)$ is
+\[
+ h(T)=\frac{(T\lambda+\eta)-\sqrt{\eta^2+2\eta T\lambda}}{2T\lambda^2}\quad(T>0),
+ \qquad h(0)=0 ,
+\]
+and $z_T:=T(1-2\lambda h(T))=(\sqrt{\eta^2+2\eta T\lambda}-\eta)/\lambda$.
+\item[(ii)] $G$ is strictly concave, $G(0)=0$, $G(h)\to-\infty$ as
+$h\uparrow\bar h$, and $G'(0)=D-4k\eta=2\eta\,(U(0)-\kappa)$. If
+$U(0)\le\kappa$ then $\Gamma^*=0$ and $G<0$ on $(0,\bar h)$. If $U(0)>\kappa$
+then $\Gamma^*>0$ and $G$ has a unique maximizer $h^*\in(0,\bar h)$.
+\item[(iii)] Let $U(0)>\kappa$, $T^*=\tau(h^*)$ and $z^*=z_{T^*}$. Then $z^*$ is
+the unique solution in $(0,\infty)$ of
+\begin{equation}\label{ad:eq:foc}
+ \sqrt{\frac{U(z)}{\kappa}}=1+\frac{\lambda z}{2\eta},
+\end{equation}
+and
+\[
+ T^*=z^*\sqrt{\frac{U(z^*)}{\kappa}},\qquad
+ \Gamma^*=z^*\Bigl(U(z^*)-\sqrt{\kappa\,U(z^*)}\Bigr).
+\]
+\item[(iv)] $\Lambda'(h)=2k/(1-2\lambda h)^2$ and $\Lambda\ge0=\Lambda(0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $\tau'(h)=4\eta(1+2\lambda h)/(1-2\lambda h)^3>0$ is strictly increasing,
+$\tau(0)=0$ and $\tau(h)\to\infty$. The relation $T=\tau(h)$ reads
+$4T\lambda^2h^2-4(T\lambda+\eta)h+T=0$, whose smaller root is the displayed
+$h(T)$; the larger root exceeds $\bar h$ because the quadratic equals
+$-2\eta/\lambda<0$ at $\bar h$. Then
+$1-2\lambda h(T)=(\sqrt{\eta^2+2\eta T\lambda}-\eta)/(T\lambda)$.
+
+(ii) Concavity follows from (i). The limit holds since $\tau\to\infty$ and
+$Dh$ is bounded. $G'(0)=D-k\tau'(0)=D-4k\eta$ and $D=2\eta U(0)$,
+$4k=2\kappa$. A strictly concave function with $G(0)=0$ and $G'(0)\le0$ is
+negative on $(0,\bar h)$. If $G'(0)>0$, then $G$ is positive near zero, tends
+to $-\infty$, and has a unique maximizer by strict concavity.
+
+(iii) Parametrize $h\in(0,\bar h)$ by $z=\tau(h)(1-2\lambda h)
+=4\eta h/(1-2\lambda h)\in(0,\infty)$, so that
+\[
+ h=\frac{z}{2(2\eta+\lambda z)},\qquad
+ 1-2\lambda h=\frac{2\eta}{2\eta+\lambda z},\qquad
+ 1+2\lambda h=\frac{2(\eta+\lambda z)}{2\eta+\lambda z},\qquad
+ \tau(h)=\frac{z(2\eta+\lambda z)}{2\eta}.
+\]
+Then $\tau'(h)=(\eta+\lambda z)(2\eta+\lambda z)^2/\eta^2$ and $G'(h)=0$ is
+\[
+ U(z)=\frac{D}{2(\eta+\lambda z)}=\frac{k(2\eta+\lambda z)^2}{2\eta^2}
+ =\kappa\Bigl(1+\frac{\lambda z}{2\eta}\Bigr)^2 ,
+\]
+which is \eqref{ad:eq:foc}. Its left side strictly decreases in $z$ and its
+right side strictly increases, so the solution is unique. With
+$r=\sqrt{\kappa/U(z^*)}=2\eta/(2\eta+\lambda z^*)$ we get
+$T^*=z^*/r=z^*\sqrt{U(z^*)/\kappa}$,
+\[
+ Dh^*=\frac{z^*D}{2(2\eta+\lambda z^*)}
+ =z^*U(z^*)\,\frac{\eta+\lambda z^*}{2\eta+\lambda z^*}
+ =z^*U(z^*)\Bigl(1-\frac r2\Bigr),\qquad
+ kT^*=\frac{\kappa z^*}{2r}=\frac{z^*\sqrt{\kappa U(z^*)}}{2},
+\]
+and $U(z^*)r=\sqrt{\kappa U(z^*)}$, hence the formula for
+$\Gamma^*=Dh^*-kT^*$.
+
+(iv) Direct differentiation.
+\end{proof}
+
+Equation \eqref{ad:eq:foc} is the first-order condition
+$\sqrt{V/(2k)}-1=\lambda b_i/(2d_i)$ in the proof of the theorem on
+competition and entry in Chapter~\ref{sec:cap}, with $d_i=\eta$, and
+$\Gamma^*$ equals the optimized linear profit $z(U-\sqrt{2kU})$ there.
+The lemma derives these objects from the certificate $h$, and no
+property of the linear comparison is used below.
+
+\subsection{Constant committed capacity}
+
+\begin{theorem}[verification for a committed capacity]\label{ad:thm:A}
+Let Assumption~\ref{ad:ass:prim} hold, $\lambda>0$ and $\eta>0$. For every
+deviation $(x,T)$ and every $H>0$,
+\begin{multline}\label{ad:eq:A}
+ \frac1H\,\E\int_0^H\Bigl(x_te_t-\frac{x_t^2}{2T}-kT\Bigr)dt\\
+ =\E\bigl[G(h(T))\bigr]
+ -\frac1H\,\E\int_0^H\frac{(x_t-z_Te_t)^2}{2T}\,dt
+ -\frac{\E[h(T)\,e_H^2]-\E[h(T)\,e_0^2]}{H},
+\end{multline}
+both sides being finite or both equal to $-\infty$. Consequently:
+\begin{enumerate}
+\item[(a)] $\displaystyle
+\E\int_0^H\Bigl(x_te_t-\frac{x_t^2}{2T}-kT\Bigr)dt\le\Gamma^*H+\frac{\E e_0^2}{2\lambda}$
+for every $H$, and $\cJ(x,T)\le\E[G(h(T))]\le\Gamma^*$.
+\item[(b)] If $U(0)>\kappa$, the deterministic capacity $T^*$ with the linear
+rule $x=z^*e$ is a deviation with $\cJ=\Gamma^*>0$, and the limit superior is
+a limit. An active deviation $(x,T)$ satisfies $\cJ(x,T)=\Gamma^*$ if and only if $T=T^*$
+almost surely and
+\[
+ \liminf_{H\to\infty}\frac1H\Bigl(\E\int_0^H\frac{(x_t-z^*e_t)^2}{2T^*}\,dt
+ +h^*\,\E e_H^2\Bigr)=0 .
+\]
+\item[(c)] If $U(0)\le\kappa$, every active deviation $(x,T)$ has $\cJ(x,T)<0$, and inactivity
+is the unique best response.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $h=h(T)$ and $z=z_T$, both $\cF_0$-measurable, with $0<h<\bar h$. By
+Lemma~\ref{ad:lem:scalar}(i), $z/T=1-2\lambda h$ and
+$z^2/(2T)=T(1-2\lambda h)^2/2=2\eta h$. Therefore, pointwise,
+\begin{equation}\label{ad:eq:square}
+ x_te_t-\frac{x_t^2}{2T}-2he_t(\eta e_t+\lambda x_t)
+ =-\frac{x_t^2}{2T}+\frac zT\,x_te_t-\frac{z^2}{2T}\,e_t^2
+ =-\frac{(x_t-ze_t)^2}{2T}.
+\end{equation}
+Lemma~\ref{ad:lem:energy} with the constant path $h_t=h$ gives
+$\E[he_H^2]-\E[he_0^2]=-\E\int_0^H2he_t(\eta e_t+\lambda x_t)dt+DH\,\E[h]$.
+Adding this to the expectation of the time integral of \eqref{ad:eq:square} and
+subtracting $kTH$ gives \eqref{ad:eq:A}, because $Dh-kT=Dh-k\tau(h)=G(h)$. In
+\eqref{ad:eq:square} the terms $x_te_t$ and $e_t^2$ have finite integrals by
+Lemma~\ref{ad:lem:moment} and $h$ is bounded, so $\E\int x^2/(2T)$ and
+$\E\int(x-ze)^2/(2T)$ are finite together; and $\E G(h(T))=-\infty$ exactly
+when $\E T=\infty$. This justifies the statement about infinite values.
+
+(a) Drop the two nonnegative terms in \eqref{ad:eq:A}, and use $h\le\bar h$ and
+$G\le\Gamma^*$.
+
+(b) Under $x=z^*e$ equation \eqref{ad:eq:state} reads
+$de=-(\eta+\lambda z^*)e\,dt+dn$, so
+$e_t=e^{-\theta t}e_0+\int_0^te^{-\theta(t-s)}dn_s$ with
+$\theta=\eta+\lambda z^*>0$ and
+$\E e_t^2=e^{-2\theta t}\E e_0^2+U(z^*)(1-e^{-2\theta t})$. Thus $x$ is an
+order rate, $\E e_H^2$ is bounded, the square in \eqref{ad:eq:A} vanishes, and
+the average converges to $G(h^*)=\Gamma^*$. For the characterization, let
+$R_H\ge0$ be the sum of the middle term of \eqref{ad:eq:A} and
+$\E[h(T)e_H^2]/H$. Then
+$\cJ(x,T)=\E[G(h(T))]-\liminf_HR_H$. Both corrections are nonnegative, so
+$\cJ=\Gamma^*$ if and only if $\E G(h(T))=\Gamma^*$ and $\liminf_HR_H=0$. By
+Lemma~\ref{ad:lem:scalar}(i) and (ii) the first holds if and only if $T=T^*$
+almost surely.
+
+(c) Lemma~\ref{ad:lem:scalar}(ii) gives $G(h(T))<0$ almost surely, so
+$\cJ\le\E G(h(T))<0$.
+\end{proof}
+
+\begin{remark}[what the proof uses]\label{ad:rem:uses}
+The argument uses the bracket $\av{n}_t=Dt$ and nothing else about the law
+of $(M,W)$. No Gaussian property, no Markov property of the deviation and no
+stationarity of the initial condition enters. The certificate $he^2$ is a
+supersolution for every deviation at once, which is why the information of
+the deviator may be as rich as $\bF$. If the deviator could anticipate
+increments of $M$ or $W$, the stochastic integral in Lemma~\ref{ad:lem:energy}
+would no longer have zero mean and the bound would fail.
+\end{remark}
+
+\subsection{Committed capacity schedules}
+
+The insider could also rent a capacity that varies over time according
+to a plan fixed at time zero, for instance in bursts.
+Theorem~\ref{ad:thm:B} shows that against a frozen price rule no such
+plan earns more than $\Gamma^*$.
+
+\begin{definition}[committed schedule]\label{ad:def:schedule}
+A \emph{committed schedule} is a deterministic measurable function
+$T:[0,\infty)\to[0,\infty)$ that is integrable on bounded intervals. A
+\emph{deviation with a committed schedule} is a pair $(x,T)$ with $x$ an
+order rate that vanishes on $\{t:T_t=0\}$. Its cost flow is
+$x_t^2/(2T_t)+kT_t$, with the convention $0/0=0$, and its payoff is
+\[
+ \cJ(x,T)=\limsup_{H\to\infty}\frac1H\,
+ \E\int_0^H\Bigl(x_te_t-\frac{x_t^2}{2T_t}-kT_t\Bigr)dt .
+\]
+\end{definition}
+
+\begin{lemma}[Riccati path]\label{ad:lem:riccati}
+Let $\lambda>0$, $\eta>0$, $H>0$ and let $T$ be a committed schedule. There
+is a unique absolutely continuous $h:[0,H]\to\mathbb R$ with
+\begin{equation}\label{ad:eq:riccati}
+ \dot h_t=2\eta h_t-\tfrac12T_t(1-2\lambda h_t)^2\quad\text{for a.e.\ }t,
+ \qquad h_H=0 ,
+\end{equation}
+and it satisfies
+$0\le h_t\le\bigl(1-\exp(-\lambda\int_t^HT_sds)\bigr)/(2\lambda)<\bar h$.
+\end{lemma}
+
+\begin{proof}
+Reverse time: $y_s=h_{H-s}$, $\tilde T_s=T_{H-s}$, so that
+$y'=g(s,y):=\tfrac12\tilde T_s(1-2\lambda y)^2-2\eta y$ and $y_0=0$. Let
+$\pi$ be the projection of $\mathbb R$ onto $[0,\bar h]$ and
+$\tilde g(s,y)=g(s,\pi(y))$. Then
+$|\tilde g(s,y)|\le\tilde T_s/2+\eta/\lambda$ and
+$|\tilde g(s,y)-\tilde g(s,y')|\le(2\lambda\tilde T_s+2\eta)|y-y'|$ with
+integrable coefficients, so by the Carath\'eodory existence theorem and
+Gronwall's inequality $y'=\tilde g(s,y)$, $y_0=0$ has a unique absolutely
+continuous solution on $[0,H]$. If $y_{s_1}<0$ for some $s_1$, let
+$s_0=\sup\{s<s_1:y_s\ge0\}$; on $(s_0,s_1]$ we have
+$y'=\tilde g(s,y)=\tilde T_s/2\ge0$, so $y_{s_1}\ge y_{s_0}=0$, a
+contradiction. If $y_{s_1}>\bar h$, the same argument with
+$\tilde g(s,y)=-\eta/\lambda<0$ above $\bar h$ gives a contradiction. Hence
+$y\in[0,\bar h]$ and $y$ solves the original equation. Uniqueness for the
+original equation: two absolutely continuous solutions on $[0,H]$ are
+bounded, say by $R$, and on $[-R,R]$ the map $g(s,\cdot)$ is Lipschitz with
+the integrable constant $2\lambda(1+2\lambda R)\tilde T_s+2\eta$, so they
+coincide by Gronwall's inequality. Finally
+$u=1-2\lambda y\in[0,1]$ satisfies
+$u'=-\lambda\tilde T_su^2+4\lambda\eta y\ge-\lambda\tilde T_su$, so
+$u_s\ge\exp(-\lambda\int_0^s\tilde T)$.
+\end{proof}
+
+\begin{theorem}[verification for committed schedules]\label{ad:thm:B}
+Let Assumption~\ref{ad:ass:prim} hold, $\lambda>0$ and $\eta>0$. Let $(x,T)$ be a
+deviation with a committed schedule, fix $H>0$, let $h$ be the Riccati path
+of Lemma~\ref{ad:lem:riccati} and $\zeta_t=T_t(1-2\lambda h_t)$. Then
+\begin{multline}\label{ad:eq:B}
+ \E\int_0^H\Bigl(x_te_t-\frac{x_t^2}{2T_t}-kT_t\Bigr)dt\\
+ =\int_0^HG(h_t)\,dt-\Lambda(h_0)+h_0\,\E e_0^2
+ -\E\int_0^H\frac{(x_t-\zeta_te_t)^2}{2T_t}\,dt ,
+\end{multline}
+both sides being finite or both $-\infty$. Consequently
+\[
+ \E\int_0^H\Bigl(x_te_t-\frac{x_t^2}{2T_t}-kT_t\Bigr)dt
+ \le\Gamma^*H+\frac{\E e_0^2}{2\lambda}\quad\text{for every }H,
+ \qquad \cJ(x,T)\le\Gamma^* .
+\]
+The same bounds hold if the deviator selects, by an $\cF_0$-measurable
+device with countably many outcomes, one of countably many pairs $(x^j,T^j)$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{ad:eq:riccati}, on $\{T_t>0\}$,
+\[
+ x_te_t-\frac{x_t^2}{2T_t}+\dot h_te_t^2-2h_te_t(\eta e_t+\lambda x_t)
+ =-\frac{(x_t-\zeta_te_t)^2}{2T_t}
+ +e_t^2\Bigl(\tfrac12T_t(1-2\lambda h_t)^2-2\eta h_t+\dot h_t\Bigr)
+ =-\frac{(x_t-\zeta_te_t)^2}{2T_t}
+\]
+for almost every $t$. On $\{T_t=0\}$ we have $x_t=0=\zeta_t$ and
+$\dot h_t=2\eta h_t$, so both sides vanish. The path $h$ is deterministic,
+bounded by $\bar h$, and $|\dot h_t|\le\eta/\lambda+T_t/2$, so
+Lemma~\ref{ad:lem:energy} applies, and $h_H=0$:
+\[
+ -h_0\,\E e_0^2=\E\int_0^H\bigl(\dot h_te_t^2-2h_te_t(\eta e_t+\lambda x_t)\bigr)dt
+ +D\int_0^Hh_t\,dt .
+\]
+Integrating the pointwise identity and substituting,
+\[
+ \E\int_0^H\Bigl(x_te_t-\frac{x_t^2}{2T_t}\Bigr)dt
+ =D\int_0^Hh_t\,dt+h_0\,\E e_0^2-\E\int_0^H\frac{(x_t-\zeta_te_t)^2}{2T_t}\,dt .
+\]
+As in the proof of Theorem~\ref{ad:thm:A}, all other terms being integrable, the
+two cost integrals are finite together.
+
+It remains to treat $\int_0^H(Dh_t-kT_t)dt$. By \eqref{ad:eq:riccati},
+$T_t=2(2\eta h_t-\dot h_t)/(1-2\lambda h_t)^2$ for almost every $t$, also
+where $T_t=0$. With Lemma~\ref{ad:lem:scalar}(iv),
+\[
+ Dh_t-kT_t=Dh_t-k\tau(h_t)+\frac{2k\,\dot h_t}{(1-2\lambda h_t)^2}
+ =G(h_t)+\frac{d}{dt}\Lambda(h_t).
+\]
+By Lemma~\ref{ad:lem:riccati}, $h$ takes values in a compact subset of
+$[0,\bar h)$, on which $\Lambda$ is Lipschitz, so $\Lambda\circ h$ is
+absolutely continuous and
+$\int_0^H(Dh_t-kT_t)dt=\int_0^HG(h_t)dt+\Lambda(h_H)-\Lambda(h_0)
+=\int_0^HG(h_t)dt-\Lambda(h_0)$. This proves \eqref{ad:eq:B}. The bound follows
+from $G\le\Gamma^*$, $\Lambda\ge0$, $h_0\le\bar h$ and the sign of the last
+term.
+
+For the randomized statement let $(A_j)$ be the $\cF_0$-measurable partition
+generated by the device and discard null cells. Under
+$P_j=P(\,\cdot\mid A_j)$ the processes $M$, $W$ remain $\bF$-martingales with
+the same brackets, because $A_j\in\cF_0$, and $\mu_0,p_0$ remain square
+integrable. Apply the bound under each $P_j$ and sum with the weights
+$P(A_j)$.
+\end{proof}
+
+\begin{remark}[private and public schedules]\label{ad:rem:ch13}
+Theorem~\ref{ad:thm:B} concerns a schedule that the market maker does not see
+and does not price: $\lambda$ stays frozen. Chapter~\ref{ch:dynamic-capacity}
+studies committed schedules to which the Bayesian price responds, and
+finds that the floor $2k$ fails for the average variance there
+(Theorem~\ref{dy:thm:frontier}). The two statements address different
+objects: Theorem~\ref{ad:thm:B} bounds the gain of one insider who
+departs unilaterally and privately from the constant-capacity
+equilibrium, whereas Theorem~\ref{dy:thm:frontier} describes profiles
+in which the schedule is public and the price responds to it.
+\end{remark}
+
+\begin{remark}[the mechanism]
+Identity \eqref{ad:eq:B} separates the two ways to lose. The last term is the
+loss from not using the linear feedback $\zeta_te_t$ that is optimal for the
+schedule. The term $\int_0^HG(h_t)dt\le\Gamma^*H$ is the loss from the
+schedule: the shadow value $h_t$ of squared pricing error follows the
+schedule through \eqref{ad:eq:riccati}, and the rent $kT_t$ needed to move it
+is, up to an exact differential, the static rent $k\tau(h_t)$. A varying
+schedule therefore earns a time average of static payoffs $G(h_t)$, each of
+which is at most the static optimum.
+\end{remark}
+
+\subsection{Law IV as a Nash equilibrium against all adapted order rates}
+
+\begin{corollary}[Law IV equilibrium, all deviations]\label{ad:cor:nash}
+Consider the Gaussian market $M=\sqrt\Sigma\,W^\mu$ with $\Sigma>4ak$ and
+$N\ge1$ insiders, $N\ge2$ if $a=0$. Let $A(V)=\Sigma-2aV$,
+$c(V)=\sigma_z\sqrt{A(V)}$, $q(V)=A(V)/V$, let $V=V_N\in(\kappa,V_0)$ be the
+root of
+\begin{equation}\label{ad:eq:gap}
+ \sqrt{\frac{V}{\kappa}}-1=\frac{q(V)}{2\,[Na+(N-1)q(V)]},
+\end{equation}
+and let
+\[
+ b_i=\frac{c(V)}{NV},\qquad \lambda=\frac{c(V)}{\sigma_z^2},\qquad
+ T_i=b_i\sqrt{\frac V\kappa}\qquad(i=1,\dots,N)
+\]
+be the symmetric linear profile of Law IV. Hold the price rule
+$dp=-ap\,dt+\lambda\,dQ$ and the rivals' rules $x_j=b_je$ fixed.
+\begin{enumerate}
+\item[(i)] For every insider $i$, every deviation $(x,T)$ in the sense of
+Definition~\ref{ad:def:dev} or Definition~\ref{ad:def:schedule}, including the
+countable randomizations of Theorem~\ref{ad:thm:B}, satisfies
+\[
+ \cJ(x,T)\le\cJ(b_ie,T_i)=\frac{\Phi(V_N)}{N},\qquad
+ \Phi(V)=c(V)\Bigl(1-\sqrt{\kappa/V}\Bigr),
+\]
+and for every horizon
+$\E\int_0^H(\text{net flow})\,dt\le H\,\Phi(V_N)/N+\E e_0^2/(2\lambda)$.
+\item[(ii)] Among deviations with a committed capacity, the best response is
+unique in the sense of Theorem~\ref{ad:thm:A}(b): $T=T_i$ almost surely and $x$
+agrees with $b_ie$ in the long-run mean-square average along a sequence of
+horizons.
+\item[(iii)] A stationary linear profile that is Bayes consistent, positive
+and stable is a Nash equilibrium against all deviations of
+Definition~\ref{ad:def:dev} if and only if it is the profile above.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For insider $i$, $\beta=(N-1)b_i$, $\lambda b_i=c(V)^2/(N\sigma_z^2V)=q(V)/N$
+and $\eta=a+(N-1)q(V)/N>0$, since $q(V)>0$ and either $a>0$ or $N\ge2$.
+Further $\lambda^2\sigma_z^2=A(V)$, so $D=2\Sigma-2aV$, and
+\[
+ U(b_i)=\frac{D}{2(a+q(V))}=\frac{(2\Sigma-2aV)V}{2(aV+\Sigma-2aV)}=V .
+\]
+Hence $U(0)>U(b_i)=V>\kappa$. Equation \eqref{ad:eq:foc} at $z=b_i$ reads
+$\sqrt{V/\kappa}-1=\lambda b_i/(2\eta)=q/(2[Na+(N-1)q])$, which is
+\eqref{ad:eq:gap}. By Lemma~\ref{ad:lem:scalar}(iii), $z^*=b_i$,
+$T^*=b_i\sqrt{V/\kappa}=T_i$ and
+$\Gamma^*=b_i(V-\sqrt{\kappa V})=c(V)(1-\sqrt{\kappa/V})/N$. Parts (i) and
+(ii) are Theorems~\ref{ad:thm:A} and~\ref{ad:thm:B}. For (iii), sufficiency is (i).
+Conversely, at a Nash equilibrium against all deviations each insider's
+linear rule and capacity are optimal in particular among linear rules with
+constant capacities, so the profile is an equilibrium of the linear game of
+Chapter~\ref{sec:cap}, which is unique in the positive stable class by
+the theorem on competition and entry there.
+\end{proof}
+
+On the path of the profile the frozen rule is the Bayesian price,
+$p_t=\E[\mu_t\mid\mathcal Q_t]$, by the stationary Kalman--Bucy filter; this
+is the Bayes consistency established in Chapter~\ref{sec:cap} and is not
+proved again here. Off the path the price rule stays the announced linear one,
+as in every Nash equilibrium of Kyle type: a deviation is not observed by the
+market maker.
+
+\subsection{The boundary of the theorem}
+
+\begin{proposition}[reactive capacity: a profitable deviation]\label{ad:prop:reactive}
+In the setting of Corollary~\ref{ad:cor:nash}, let the initial condition be
+stationary, $e_0\sim N(0,V)$ independent of $(W^\mu,W)$. Suppose insider $i$
+may rent a capacity that is adapted to $\bF$, at the same rate $k$. The pair
+\[
+ x_t=b_ie_t,\qquad T_t=\frac{|x_t|}{\sqrt\kappa}
+\]
+leaves order flow, price and pricing error unchanged and earns
+\[
+ b_i\Bigl(V-\sqrt{\tfrac{2}{\pi}}\sqrt{\kappa V}\Bigr)
+ =\frac{\Phi(V_N)}{N}+\Bigl(1-\sqrt{\tfrac2\pi}\Bigr)b_i\sqrt{\kappa V}
+ >\frac{\Phi(V_N)}{N}.
+\]
+More generally, for every order rate $x$, every constant $T>0$ and every
+$H$,
+\[
+ \Bigl\langle\frac{x^2}{2T}+kT\Bigr\rangle_H
+ \ \ge\ \sqrt{\kappa\av{x^2}_H}\ \ge\ \sqrt\kappa\,\av{|x|}_H
+ =\Bigl\langle\min_{\vartheta>0}\Bigl\{\frac{x^2}{2\vartheta}+k\vartheta\Bigr\}\Bigr\rangle_H ,
+\]
+where $\av{Z}_H=H^{-1}\E\int_0^HZ_tdt$. The second inequality is strict
+unless $|x|$ is constant almost everywhere on $\Omega\times[0,H]$. More
+generally, for every positive adapted capacity process $T$ the cost
+flow satisfies $x_t^2/(2T_t)+kT_t\ge\sqrt\kappa\,|x_t|$ pointwise, with
+equality if and only if $T_t=|x_t|/\sqrt\kappa$. Hence, once capacity
+may react to the state, a pair of an order rate and a committed
+capacity (in the sense of Definition~\ref{ad:def:dev} or
+Definition~\ref{ad:def:schedule}) with finite cost is a best response
+only if $|x_t|=\sqrt\kappa\,T_t$ for almost every $(\omega,t)$, which
+for a constant deterministic capacity means that $|x|$ is constant.
+\end{proposition}
+
+\begin{proof}
+For $s\ge0$, $\min_{\vartheta>0}\{s/(2\vartheta)+k\vartheta\}=\sqrt{2ks}=\sqrt{\kappa s}$,
+attained at $\vartheta=\sqrt{s/\kappa}$ for $s>0$ and approached as
+$\vartheta\downarrow0$ for $s=0$. Applying this to $s=x_t^2$ gives the last
+equality and the cost flow $\sqrt\kappa|x_t|$ of the reactive capacity;
+applying it to $s=\av{x^2}_H$ gives the first inequality. The second is the
+Cauchy--Schwarz inequality under the normalized measure on
+$\Omega\times[0,H]$, with its equality case. The pointwise statement is
+the same minimization at $s=x_t^2$, whose minimizer is unique for
+$s>0$; if the pointwise inequality is strict on a set of positive
+measure, replacing $T$ by $|x|/\sqrt\kappa$ leaves the order rate and
+therefore the gain $x_te_t$ unchanged and lowers the average cost
+strictly. The order rate is unchanged, so
+\eqref{ad:eq:state} and the price are unchanged, $e_t\sim N(0,V)$ for all $t$,
+$\E|e_t|=\sqrt{2V/\pi}$, and the average payoff is
+$b_iV-\sqrt\kappa\,b_i\sqrt{2V/\pi}$. Since $P(e_t=0)=0$, the capacity is
+positive for almost every $(\omega,t)$. The committed payoff is
+$\Phi(V_N)/N=b_i(V-\sqrt{\kappa V})$ by Corollary~\ref{ad:cor:nash}.
+\end{proof}
+
+The deviation of Proposition~\ref{ad:prop:reactive} is the state-contingent
+capacity of Theorem~\ref{dy:thm:sc} in Chapter~\ref{ch:dynamic-capacity}
+with rent exponent $p=1$, used there for $N=1$ to move the collapse
+threshold. The two statements agree: the reactive payoff
+$b_iV(1-\sqrt{(4k/\pi)/V})$ vanishes at $V=4k/\pi$, the floor of that
+theorem. Here the deviation is the counterexample that fixes the
+boundary of Theorems~\ref{ad:thm:A} and~\ref{ad:thm:B} for every $N$:
+the hypothesis that capacity is committed at time zero cannot be
+weakened to adaptedness. If the rented capacity is $\cF_0$-measurable,
+or a deterministic schedule, the linear profile is optimal among all
+adapted order rates. If the capacity may depend on information arriving
+after time zero, the linear profile with its constant capacity is
+strictly dominated. The proposition does not determine the best
+response with reactive capacity; by the remark after
+Theorem~\ref{dy:thm:sc}, nonlinear rates are not excluded there and the
+cost is then linear in $|x|$.
+
+\begin{proposition}[Brownian monopoly]\label{ad:prop:eta0}
+Let $\eta=0$ and $\lambda>0$, that is, $a=0$ and no rival trades. For every
+deviation $(x,T)$ of Definition~\ref{ad:def:dev} and every $H$,
+\[
+ \frac1H\,\E\int_0^H\Bigl(x_te_t-\frac{x_t^2}{2T}-kT\Bigr)dt
+ =\frac{D}{2\lambda}-k\,\E T-\frac1H\,\E\int_0^H\frac{x_t^2}{2T}\,dt
+ -\frac{\E e_H^2-\E e_0^2}{2\lambda H}.
+\]
+Hence $\cJ(x,T)<D/(2\lambda)$ for every deviation, while
+$\sup\cJ=D/(2\lambda)$. No best response exists, in the class of all adapted
+order rates as in the linear class.
+\end{proposition}
+
+\begin{proof}
+With $h=\bar h=1/(2\lambda)$ and $\eta=0$,
+$xe-x^2/(2T)-2\bar h\lambda xe=-x^2/(2T)$, and Lemma~\ref{ad:lem:energy} gives
+the identity. The right side is at most
+$D/(2\lambda)-k\,\E T+\E e_0^2/(2\lambda H)$ and $\E T>0$. For the supremum
+take $x=ze$ and the constant $T=z\sqrt{U(z)/\kappa}$ with $U(z)=D/(2\lambda z)$:
+the error is a stable Ornstein--Uhlenbeck type process with
+$\E e_t^2\to U(z)$, and the payoff is
+$z(U(z)-\sqrt{\kappa U(z)})=D/(2\lambda)-\sqrt{\kappa Dz/(2\lambda)}$, which
+tends to $D/(2\lambda)$ as $z\downarrow0$.
+\end{proof}
+
+This is the reason for the restriction $N\ge2$ when $a=0$ in the theorem
+on competition and entry of Chapter~\ref{sec:cap}. The nonexistence
+holds in the class of all adapted order rates.
+
+\begin{proposition}[silent market]\label{ad:prop:lambda0}
+Let $\lambda=0$ and $a>0$, so that $\eta=a$, $D=\Sigma$ and
+$U(0)=V_0=\Sigma/(2a)$. For every order rate and every deterministic constant
+$T>0$,
+\[
+ \frac1H\,\E\int_0^H\Bigl(x_te_t-\frac{x_t^2}{2T}-kT\Bigr)dt
+ =\frac T2\bigl(\av{e^2}_H-\kappa\bigr)-\frac{\av{(x-Te)^2}_H}{2T},
+ \qquad \av{e^2}_H\to V_0 .
+\]
+If $V_0>\kappa$ the payoff is unbounded over deviations. If $V_0\le\kappa$
+no deviation with a deterministic constant capacity has a positive
+payoff.
+\end{proposition}
+
+\begin{proof}
+The identity is $xe-x^2/(2T)=Te^2/2-(x-Te)^2/(2T)$. With $\lambda=0$ the
+error does not depend on $x$, and
+$\E e_t^2=e^{-2at}\E e_0^2+V_0(1-e^{-2at})$. Take $x=Te$ and let
+$T\to\infty$ in the first case. In the second case the limit superior
+of the right side is at most $T(V_0-\kappa)/2\le0$.
+\end{proof}
+
+\subsection{What is and is not established}\label{ad:sec:scope}
+
+\begin{enumerate}
+\item \emph{Established.} Against the frozen price rule and the rivals'
+frozen linear feedback, the Law IV rule $x_i=b_ie$ with capacity $T_i$ is
+optimal among all non-anticipating square-integrable order rates combined
+with any capacity committed at time zero: constant, random through a private
+device, or a deterministic schedule. The bound holds on every finite horizon
+up to the constant $\E e_0^2/(2\lambda)$, with an exact loss formula, and for
+every martingale fundamental with bracket $\Sigma t$. The best response is
+unique up to deviations of vanishing mean-square average.
+\item \emph{Sharp boundary.} Capacity adapted to the state defeats the
+profile (Proposition~\ref{ad:prop:reactive}). Foresight of $M$ or $W$ is
+excluded by definition and the proof fails without that exclusion
+(Remark~\ref{ad:rem:uses}).
+\item \emph{Not addressed.} Equilibria outside the stationary linear class
+are not excluded: the corollary shows that the linear profile is an
+equilibrium against all deviations, and that it is the only linear one. The
+rivals respond through the feedback rule $b_je$, which is the closed-loop
+convention of Chapter~\ref{sec:cap}; an open-loop convention is a
+different game. The
+market maker is Bayesian on the equilibrium path only, as in all equilibria
+of this type. For a non-Gaussian martingale $M$ the best-response theorem
+holds verbatim, but the linear price rule is then the best linear predictor
+and not the conditional expectation, so Corollary~\ref{ad:cor:nash} is stated
+for the Gaussian market.
+\item \emph{General random schedules.} Theorem~\ref{ad:thm:B} is proved for
+deterministic schedules and countable $\cF_0$-measurable mixtures of them.
+An $\cF_0$-measurable schedule with uncountably many values requires in
+addition the measurability of the Riccati path in $\omega$. This case
+is not proved here. Theorem~\ref{ad:thm:A} covers arbitrary
+$\cF_0$-measurable constant capacities.
+\item \emph{Reactive capacity.} With capacity adapted to the state the
+best response and the equilibrium are not characterized.
+Proposition~\ref{ad:prop:reactive} gives a lower bound for the gain,
+and Theorem~\ref{dy:thm:sc} gives the corresponding linear Gaussian
+profile for $N=1$.
+\end{enumerate}
+\par\endgroup
+
+% ===== module fr2 =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\F}{}\renewcommand{\F}{\mathcal F}
+\providecommand{\G}{}\renewcommand{\G}{\mathcal G}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\Q}{}\renewcommand{\Q}{\mathbb Q}
+\providecommand{\X}{}\renewcommand{\X}{\mathfrak X}
+\providecommand{\conc}{}\renewcommand{\conc}{\operatorname{conc}}
+\providecommand{\hb}{}\renewcommand{\hb}{\bar h}
+\section{An analytic two-contact concavification of the capacity bound}\label{mod:fr2}
+
+The continuum bound for variable capacity (Section~\ref{sec:cap-continuum})
+is stated at one benchmark, $\sigma_z=\Sigma=1$, $a=1/4$, $k=1/10$,
+for caps $4.7434165\le B\le9$, and its proof is computer-assisted. It
+contains two assertions of different strength. The weaker one is that
+the capped surplus $H_B$ lies below the common tangent $L_B$ of two
+of its branches and that $L_B$ is the concave majorant of $H_B$
+between the contacts. The stronger one is the existence of an
+increasing concave storage function $G_B$ whose multiplier, with
+entropy coefficient $1/B$, certifies the bound.
+
+This section proves the weaker assertion for all
+$(\sigma_z,\Sigma,a,k)$ with $\Sigma>4ak$ and every cap above the
+threshold $c(2k)/(2k)$, by an argument that uses only the concavity of
+three explicit branches (Proposition~\ref{fr2:P:HB},
+Theorem~\ref{fr2:T:conc}). The benchmark lower limit $4.7434165$ is
+this threshold, $\sqrt{22.5}$, rounded up. With the multiplier of the
+theorem the deterministic storage bound follows for every cap
+(Corollary~\ref{fr2:C:det}). The whole problem depends on two
+dimensionless groups (Proposition~\ref{fr2:P:scale}), so the
+computer-assisted theorem already covers a two-parameter family of
+markets. For the stronger assertion, Proposition~\ref{fr2:P:rigid}
+shows that the multiplier is forced at both contacts and derives a
+necessary condition for a concave storage function, and
+Theorem~\ref{fr2:T:sharp} proves analytically, for all
+$\theta=4ak/\Sigma\in[0,1)$ and all kinked caps
+$\beta=2kB/(\sigma_z\sqrt\Sigma)>\sqrt{1-\theta}$, that a concave
+differentiable storage function with entropy coefficient
+$\sigma_z^2/B$ exists if and only if $\beta\le\beta^\dagger(\theta)$,
+giving $\beta^\dagger(\theta)$ in closed form and constructing an
+increasing $C^1$ concave storage function throughout
+$(\sqrt{1-\theta},\beta^\dagger(\theta)]$. At the benchmark
+$\theta=1/10$ this covers caps up to
+$B^\dagger=5\beta^\dagger(1/10)=9.0164302059\ldots$
+(Remark~\ref{fr2:N:bdagger}), superseding the computer-assisted proof
+on $[4.7434165,9]$ and confirming that $B=9$ lies close to the sharp
+limit of the statement itself. A certificate
+with a larger entropy coefficient exists on every interval that stays
+away from $V_0$ (Proposition~\ref{fr2:P:free}); its extension to the
+tail is open (Remark~\ref{fr2:R:tail}). The concave majorant as
+the value of a problem over distributions of a state variable is the
+device of \citet{kamenicagentzkow2011}; it is used here as a tool. A
+targeted literature search found no earlier treatment of the capped
+capacity problem, of the single crossings of Theorem~\ref{fr2:T:cross}
+or of the closed form of $\beta^\dagger(\theta)$ in
+Theorem~\ref{fr2:T:sharp}. They are specific to this model and, to our
+knowledge, new.
+
+\subsection{Closed form, common tangent and scaling}
+
+Notation is that of Section~\ref{sec:cap-continuum}: $r=2k$ (written $\kappa$
+in Section~\ref{mod:ad}), $A(V)=\Sigma-2aV$,
+$c(V)=\sigma_z\sqrt{A(V)}$, $V_0=\Sigma/(2a)$ ($=\infty$ if $a=0$),
+$\Phi(V)=c(V)(1-\sqrt{r/V})$, $T^*(V)=c(V)/\sqrt{rV}$, and for a cap
+$B>0$
+\[
+ g_V(y)=\sup_{0<T\le B}\Big\{\sigma_z\sqrt y-kT-\frac{\sigma_z^2y}{2TV}\Big\},
+ \quad h_V=\conc_yg_V,\quad H_B(V)=h_V(A(V)),
+\]
+$g_0=\sigma_z^2/(2rB)$, $y_0(V)=rVB^2/\sigma_z^2$,
+$y_c=r^2B^2/\sigma_z^2$. Assume $\Sigma>4ak$, that is $r<V_0$.
+Throughout, $V\in(0,V_0)$. In this section $h_V$ is the concave
+majorant in $y$, $\eta$ is the entropy coefficient of the storage
+function, $T^*(V)$ is the unconstrained optimal capacity at the
+stationary rate $y=A(V)$, and $G$ denotes a storage function. These
+letters differ from their use in Section~\ref{mod:ad}.
+
+\begin{proposition}[closed form and piecewise concavity]\label{fr2:P:HB}
+Put $H_l(V)=g_0(1-r/V)A(V)$ and
+$H_c(V)=c(V)-kB-\sigma_z^2A(V)/(2BV)$.
+\begin{enumerate}[label=(\roman*)]
+\item For $V<r$: $H_B=H_l$ where $c(V)\le rB$, and $H_B=H_c$ where
+ $c(V)>rB$. For $V\ge r$: $H_B=\Phi$ where $T^*(V)\le B$, and
+ $H_B=H_c$ where $T^*(V)>B$. In all cases $H_B\le H_l$ on $(0,r]$ and
+ $H_B\le\Phi$ on $[r,V_0)$.
+\item $H_l$, $H_c$ and $\Phi|_{[r,V_0)}$ are strictly concave, and
+ $H_B$ is continuously differentiable across each switch between two
+ branches other than the point $V=r$.
+\item $H_B$ is concave on $(0,r]$ and on $[r,V_0)$, with
+ $H_B(r)=0$ when $B\ge T^*(r)$.
+\item If $B\le T^*(r)=c(r)/r$, then $H_B$ is concave and $C^1$ on
+ $(0,V_0)$. If $B>c(r)/r$, then
+ \[
+  H_B'(r-)=\frac{c(r)^2}{2r^2B}<\frac{c(r)}{2r}=H_B'(r+),
+ \]
+ so $H_B$ has a convex kink at $r$ and is not concave.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) is the rate envelope lemma of Section~\ref{sec:cap-continuum} evaluated at $y=A(V)$:
+the uncapped branch applies when $A(V)\le y_0(V)$, which is
+$T^*(V)\le B$, and for $V<r$ the chord applies when $A(V)\le y_c$,
+which is $c(V)\le rB$. For $V<r$ the chord $y\mapsto g_0(1-r/V)y$ is
+tangent to the concave capped branch at $y_c$, hence majorises it, so
+$h_V(y)\le g_0(1-r/V)y$ for all $y$. For $V\ge r$,
+$g_V(y)\le\sigma_z\sqrt y(1-\sqrt{r/V})$, the value with the cap
+removed, and the right side is concave in $y$.
+
+(ii) $H_l=g_0(\Sigma+2ar-2aV-r\Sigma/V)$ has
+$H_l''=-2g_0r\Sigma/V^3$. In $H_c$ the term $c(V)$ is concave and
+$-\sigma_z^2A/(2BV)=-(\sigma_z^2/2B)(\Sigma/V-2a)$ is strictly concave.
+For $\Phi=c(V)-\sigma_z\sqrt r\,\sqrt{\Sigma/V-2a}$ a direct
+computation gives
+\[
+ \Phi''(V)=-\frac{\sigma_z}{A(V)^{3/2}}
+ \Big[a^2+\frac{\sqrt r\,\Sigma\,(3\Sigma-8aV)}{4V^{5/2}}\Big].
+\]
+The function $(3\Sigma-8aV)V^{-5/2}$ has derivative
+$V^{-7/2}(12aV-\tfrac{15}2\Sigma)<0$ on $(0,V_0]$, so the bracket is at
+least its value at $V_0$, which is $a^2(1-\sqrt{r/V_0})>0$; for $a=0$
+the bracket is $3\sqrt r\Sigma^2/(4V^{5/2})>0$. At a switch between
+$H_l$ and $H_c$ one has $c(V)=rB$ and
+$H_l'-H_c'=\sigma_za/\sqrt A-\sigma_z^2a/(rB)=0$. At a switch between
+$\Phi$ and $H_c$ one has $A=y_0$ and the two branches of $g_V$ meet
+with equal derivatives in $y$ and in $V$.
+
+(iii) follows from (i) and (ii): a $C^1$ function that is concave on
+adjacent intervals is concave on their union.
+
+(iv) If $B<T^*(r)$ then $c(r)>rB$ and $H_B=H_c$ on a neighbourhood of
+$r$, so no kink arises. If $B>T^*(r)$, then $c(r)<rB$, so
+$H_B=H_l$ on a left neighbourhood of $r$, and $H_B=\Phi$ on $[r,V_0)$
+because $T^*$ is decreasing; further $H_l'(r)=g_0A(r)/r
+=c(r)^2/(2r^2B)$ and $\Phi'(r)=\sigma_z\sqrt{A(r)}/(2r)=c(r)/(2r)$,
+and the first is smaller. If $B=T^*(r)$, then $H_B=H_c$ to the left of
+$r$ and $H_B=\Phi$ to the right, the point $r$ is a switch of both
+kinds, $H_c'(r)=H_l'(r)$ by (ii), and the two displayed slopes agree,
+so $H_B$ is $C^1$ and concave.
+\end{proof}
+
+\begin{theorem}[two-contact concavification, general parameters]\label{fr2:T:conc}
+Let $\sigma_z,\Sigma,k>0$, $a\ge0$, $\Sigma>4ak$ and $B>c(r)/r$. There
+are unique $u_B<r<w_B$ and a unique affine function
+$L_B(V)=d_B+\ell_BV$ that is tangent to the left branch of $H_B$ at
+$u_B$ and to $\Phi$ at $w_B$. Moreover
+$c(r)^2/(2r^2B)<\ell_B<c(r)/(2r)$, and
+\[
+ H_B\le L_B\ \text{ on }(0,V_0),\qquad
+ \conc_VH_B=\begin{cases}L_B&\text{on }[u_B,w_B],\\
+ H_B&\text{elsewhere},\end{cases}
+\]
+with $H_B<L_B$ on $(u_B,w_B)$. In multiplier form: with
+$q^*(V)$ the slope of $h_V$ at $A(V)$,
+\[
+ \sup_{y\ge0}\{g_V(y)+q^*(V)(A(V)-y)\}=H_B(V)\le L_B(V)
+ \quad\text{for all }V,
+\]
+with equality in the last inequality exactly at $u_B$ and $w_B$. If
+$c(u_B)\le rB$ the left contact lies on $H_l$, and $L_B$ is then the
+common tangent of $H_l$ and $\Phi$ used in Section~\ref{sec:cap-continuum};
+otherwise it lies on $H_c$.
+\end{theorem}
+\begin{proof}
+Write $H_-$ for $H_B$ on $(0,r]$ and $s_-=H_-'(r-)$, $s_+=\Phi'(r+)$,
+so $0<s_-<s_+$ by Proposition~\ref{fr2:P:HB}(iv). $H_-'$ decreases
+strictly from $+\infty$ at $0$ to $s_-$, and $\Phi'$ decreases
+strictly on $[r,V_0)$ from $s_+$ to $-\infty$ if $a>0$ and to $0$ if
+$a=0$. For $\ell\in(s_-,s_+)$ let $u(\ell)<r<w(\ell)$ be the points
+with $H_-'(u)=\ell=\Phi'(w)$, and
+$\Delta(\ell)=[H_-(u)-\ell u]-[\Phi(w)-\ell w]$, the difference of the
+intercepts of the two tangents of slope $\ell$. By the envelope
+theorem $\Delta'(\ell)=w(\ell)-u(\ell)>0$. As $\ell\downarrow s_-$,
+$u\to r$ and the first bracket tends to $-s_-r$, while the second is
+the maximum of $\Phi(V)-\ell V$ over $V\ge r$ and exceeds its value
+$-\ell r$ at $r$; hence $\Delta<0$ near $s_-$. Symmetrically
+$\Delta>0$ near $s_+$. So $\Delta$ has a unique zero $\ell_B$, which
+gives $u_B,w_B,d_B$.
+
+A tangent line of a concave function majorises it on its whole
+interval. Hence $L_B\ge H_-$ on $(0,r]$ and $L_B\ge\Phi=H_B$ on
+$[r,V_0)$, strictly away from the contact points by strict concavity.
+An affine majorant bounds the concave majorant, and every concave
+majorant lies above the chord between $(u_B,H_B(u_B))$ and
+$(w_B,H_B(w_B))$, which is $L_B$. For $V<u_B$ the tangent to $H_-$ at
+$V$ has slope above $\ell_B$ and lies above $L_B$ at $u_B$, hence
+above $L_B\ge H_B$ on $[u_B,V_0)$; so it is a majorant touching at
+$V$, and symmetrically for $V>w_B$. The multiplier statement is
+Fenchel duality for the concave function $h_V$:
+$\sup_y\{h_V(y)-qy\}=h_V(A)-qA$ exactly when $q$ is a supergradient of
+$h_V$ at $A$, and $g_V$ and $h_V$ have the same conjugate. The
+function $h_V$ is differentiable on $(0,\infty)$, because its branches
+join with equal derivatives by the rate envelope lemma, so the
+supergradient at $A(V)>0$ is the derivative.
+\end{proof}
+
+At the benchmark the left contact lies on $H_l$ for every cap
+examined: a numerical check in the companion repository finds
+$c(u_B)<rB$ for $B$ between the threshold and $40$, with
+$(u_B,w_B)=(0.168858,0.236078)$ at $B=9$.
+
+\begin{corollary}[deterministic storage bound for every cap]\label{fr2:C:det}
+Let $\sigma_z,\Sigma,k,B>0$, $a\ge0$ and $\Sigma>4ak$. Let
+$t_1>0$ and let $V:[0,t_1]\to(0,V_0)$ be absolutely continuous with
+$\dot V_t=A(V_t)-y_t$ for almost every $t$, where $y\ge0$ is
+measurable, and let $T_t\in(0,B]$ be a measurable capacity, with zero
+capacity and zero surplus allowed where $y_t=0$. Let $Q$ be a
+primitive of $q^*$ on $(0,V_0)$, let $V_{\rm in}$ be the initial point
+of the path and $\bar V=t_1^{-1}\int_0^{t_1}V_t\,dt$.
+Then $\inf Q>-\infty$ and
+\[
+ \frac1{t_1}\int_0^{t_1}\Big(\sigma_z\sqrt{y_t}-kT_t
+ -\frac{\sigma_z^2y_t}{2T_tV_t}\Big)dt
+ \le(\conc_VH_B)(\bar V)+\frac{Q(V_{\rm in})-\inf Q}{t_1}.
+\]
+Here $\conc_VH_B=H_B$ if $B\le c(r)/r$, and $\conc_VH_B$ is
+given by Theorem~\ref{fr2:T:conc} if $B>c(r)/r$; in the latter case
+the right side is at most $L_B(\bar V)+(Q(V_{\rm in})-\inf Q)/t_1$.
+\end{corollary}
+\begin{proof}
+The integrand is at most $g_{V_t}(y_t)\le h_{V_t}(y_t)$, and by
+concavity of $h_V$ in $y$,
+$h_V(y)\le h_V(A(V))+q^*(V)(y-A(V))$. Along the path this is
+$H_B(V_t)-q^*(V_t)\dot V_t$. The multiplier $q^*$ is continuous on
+$(0,V_0)$: it is given by the three expressions in the proof of
+Proposition~\ref{fr2:P:free}, which agree at the switches (for
+$B\le c(r)/r$ the capped expression holds on both sides of $r$). The
+path takes values in a compact subset of $(0,V_0)$, so $Q\circ V$ is
+absolutely continuous with derivative $q^*(V_t)\dot V_t$, and
+\[
+ \int_0^{t_1}\Big(\sigma_z\sqrt{y_t}-kT_t-\frac{\sigma_z^2y_t}{2T_tV_t}\Big)dt
+ \le\int_0^{t_1}H_B(V_t)\,dt+Q(V_{\rm in})-Q(V_{t_1}).
+\]
+Near zero $q^*<0$, because both $g_0(1-r/V)$ and
+$\sigma_z/(2\sqrt{A})-\sigma_z^2/(2BV)$ are negative for small $V$, so
+$Q$ decreases there. On $[r,V_0)$ either $q^*=q_i\ge0$, or the capped
+expression applies on an interval $[r,V_\times]$ with $V_\times<V_0$
+and $q^*=q_i\ge0$ beyond it, so $Q$ is nondecreasing near $V_0$. Hence
+$\inf Q>-\infty$. Finally $H_B\le\conc_VH_B$, and Jensen's inequality
+for the concave function $\conc_VH_B$ on the interval $(0,V_0)$ gives
+$t_1^{-1}\int_0^{t_1}(\conc_VH_B)(V_t)\,dt\le(\conc_VH_B)(\bar V)$. For
+$B\le c(r)/r$ the function $H_B$ is concave by
+Proposition~\ref{fr2:P:HB}(iv).
+\end{proof}
+
+The bound of Corollary~\ref{fr2:C:det} is the one described in the
+remark on the scope of the bound in Section~\ref{sec:cap-continuum}, now for
+every cap and all parameters, and without a concave storage function:
+for the deterministic dynamics the multiplier $q^*$ suffices. A
+concave storage function is needed only for the extension to a
+stochastic posterior, which Section~\ref{sec:cap-continuum} does not claim.
+
+\begin{proposition}[two dimensionless groups]\label{fr2:P:scale}
+Put $\theta=4ak/\Sigma\in[0,1)$ and
+$\beta=2kB/(\sigma_z\sqrt\Sigma)$. With $V=rv$, $y=\Sigma\tilde y$,
+$T=\tau\sigma_z\sqrt\Sigma/r$ and profits in units of
+$\sigma_z\sqrt\Sigma$,
+\[
+ \frac{g_V(y)}{\sigma_z\sqrt\Sigma}
+ =\sup_{0<\tau\le\beta}\Big\{\sqrt{\tilde y}-\frac\tau2
+ -\frac{\tilde y}{2\tau v}\Big\},\qquad
+ \frac{A(V)}{\Sigma}=1-\theta v,
+\]
+and the storage inequality of Section~\ref{sec:cap-continuum} with entropy
+coefficient $\eta=\sigma_z^2/B$ is invariant when the multiplier is
+measured in units of $\sigma_z/\sqrt\Sigma$. Consequently $u_B/r$,
+$w_B/r$, $\ell_Br/(\sigma_z\sqrt\Sigma)$, $d_B/(\sigma_z\sqrt\Sigma)$
+and the validity of the continuum theorem of Section~\ref{sec:cap-continuum},
+read with $\eta=\sigma_z^2/B$, depend on $(\sigma_z,\Sigma,a,k,B)$
+only through $(\theta,\beta)$. The kink threshold is
+$\beta>\sqrt{1-\theta}$. The benchmark is $\theta=1/10$ and
+$\beta=B/5$, and the computer-assisted theorem therefore holds for
+all $(\sigma_z,\Sigma,a,k)$ with $4ak/\Sigma=1/10$ and
+$0.9486833\le\beta\le1.8$.
+\end{proposition}
+\begin{proof}
+Substitution: $kT=\sigma_z\sqrt\Sigma\,\tau/2$ and
+$\sigma_z^2y/(2TV)=\sigma_z\sqrt\Sigma\,\tilde y/(2\tau v)$. With
+$q=(\sigma_z/\sqrt\Sigma)\tilde q$ one has
+$q(A-y)=\sigma_z\sqrt\Sigma\,\tilde q(1-\theta v-\tilde y)$ and
+$\eta/(2V)=(\sigma_z/\sqrt\Sigma)/(2\beta v)$. A storage function
+transforms as $G(V)=\sigma_zr\,\tilde G(V/r)/\sqrt\Sigma$, so that
+$G'(V)=(\sigma_z/\sqrt\Sigma)\tilde G'(v)$; monotonicity, concavity
+and continuous differentiability are preserved. The threshold is
+$B>c(r)/r=\sigma_z\sqrt{\Sigma(1-\theta)}/r$. At the benchmark
+$r/(\sigma_z\sqrt\Sigma)=1/5$.
+\end{proof}
+
+\subsection{The concave storage certificate}
+
+The continuum theorem of Section~\ref{sec:cap-continuum} asserts more than the
+concavification: an increasing concave $C^1$ function $G_B$ such that
+the multiplier $q=G_B'-\eta/(2V)$ satisfies
+$R_B(V)=\sup_y\{g_V(y)+q(V)(A(V)-y)\}\le L_B(V)$. For general
+parameters the natural coefficient is $\eta=\sigma_z^2/B$, which equals
+$1/B$ at the benchmark; with it, $g_0(1-r/V)+\eta/(2V)=g_0$ on the
+chord region. Write $q_i(V)=\sigma_z(1-\sqrt{r/V})/(2\sqrt{A(V)})$ and
+$\gamma_\eta(V)=q_i(V)+\eta/(2V)$.
+
+\begin{proposition}[contact rigidity]\label{fr2:P:rigid}
+Let $B>c(r)/r$, $c(u_B)<rB$, $\eta\ge0$, and let $G$ be differentiable
+with $\sup_y\{g_V(y)+(G'(V)-\eta/(2V))(A(V)-y)\}\le L_B(V)$ at
+$V=u_B$ and $V=w_B$. Then
+\[
+ G'(u_B)=g_0\Big(1-\frac r{u_B}\Big)+\frac\eta{2u_B},\qquad
+ G'(w_B)=\gamma_\eta(w_B).
+\]
+A concave $G$ therefore requires
+\begin{equation}\label{fr2:eq:nec}
+ \frac\eta2\Big(\frac1{u_B}-\frac1{w_B}\Big)\ \ge\
+ q_i(w_B)-g_0\Big(1-\frac r{u_B}\Big)\ >0 .
+\end{equation}
+For $\eta=\sigma_z^2/B$ this is $\gamma_\eta(w_B)\le g_0$. For every
+$B$ at which \eqref{fr2:eq:nec} fails, no concave differentiable
+storage function with entropy coefficient $\eta$ satisfies the
+inequality of the continuum theorem, whatever its form between the
+contacts.
+\end{proposition}
+\begin{proof}
+For every $q$, $\sup_y\{g_V(y)+q(A-y)\}\ge h_V(A)=H_B(V)$ with
+equality only if $q$ is a supergradient of $h_V$ at $A(V)$. At the
+contacts $H_B=L_B$, so equality is forced. At $w_B>r$ one has
+$T^*(w_B)<B$, so $h_{w_B}=g_{w_B}$ is differentiable at
+$A(w_B)\in(0,y_0)$ with derivative $q_i(w_B)$. At $u_B$,
+$0<A(u_B)<y_c$ and $h_{u_B}$ is linear near $A(u_B)$ with slope
+$g_0(1-r/u_B)$. Monotonicity of $G'$ between $u_B<w_B$ gives
+\eqref{fr2:eq:nec}; the right side is positive because $q_i(w_B)>0$ and
+the left slope $g_0(1-r/u_B)$ is negative. With $\eta=\sigma_z^2/B$
+the left derivative is $g_0(1-r/u_B)+g_0r/u_B=g_0$.
+\end{proof}
+
+\subsubsection*{Single crossing and sharp range of the fixed-coefficient certificate}
+
+By Proposition~\ref{fr2:P:scale} we work in the scaled coordinates
+$\sigma_z=\Sigma=1$ and $r=2k=1$, with $\theta=4ak/\Sigma\in[0,1)$ and
+$\beta=2kB/(\sigma_z\sqrt\Sigma)>\sqrt{1-\theta}$. For $v>0$ and
+$y\ge0$, write $A(v)=1-\theta v$,
+$g_v(y)=\sup_{0<\tau\le\beta}\{\sqrt y-\tau/2-y/(2\tau v)\}$,
+$V_0=1/\theta$ ($=\infty$ if $\theta=0$), $g_0=1/(2\beta)$, and on
+$[1,V_0)$ put $p(v)=1-v^{-1/2}$, $\Phi(v)=\sqrt{A(v)}\,p(v)$,
+$q_i(v)=p(v)/(2\sqrt{A(v)})$ and $\gamma(v)=q_i(v)+1/(2\beta v)$. On
+$(0,1]$ the left branches are $H_l(v)=g_0(1-1/v)A(v)$ and
+$H_c(v)=\sqrt{A(v)}-\beta/2-A(v)/(2\beta v)$, so $H_-$ equals $H_c$
+where $\sqrt{A(v)}>\beta$ and $H_l$ elsewhere on $(0,1]$, while the
+common tangent $L(v)=d+\ell v$ touches $H_-$ at $u=u_B/r<1$ and $\Phi$
+at $w=w_B/r>1$, with $\ell<\Phi'(1)=\sqrt{1-\theta}/2$. The certificate
+with entropy coefficient $1/\beta$ (corresponding to
+$\eta=\sigma_z^2/B$) is an increasing concave $C^1$ function $G$ on
+$(0,\infty)$ satisfying
+\begin{equation}\label{fr2:eq:cert}
+ R(v):=\sup_{y\ge0}\Bigl\{g_v(y)+\Bigl(G'(v)-\frac1{2\beta v}\Bigr)(A(v)-y)\Bigr\}\le L(v)
+ \qquad(v>0).
+\end{equation}
+
+\begin{theorem}[sharp range of the certificate]\label{fr2:T:sharp}
+For every $\theta\in[0,1)$ there is
+$\beta^\dagger(\theta)\in(\sqrt{1-\theta},2\sqrt{1-\theta})$ such that,
+for $\beta>\sqrt{1-\theta}$, a concave differentiable $G$ satisfying
+\eqref{fr2:eq:cert} exists if and only if $\beta\le\beta^\dagger(\theta)$.
+When it exists, $G$ may be chosen increasing and $C^1$. Moreover
+\begin{equation}\label{fr2:eq:closed}
+ \beta^\dagger=\frac{2\sqrt{s^2-1}\,(s+1)}{s\,(1+s-s^2)},\qquad
+ \theta=\frac{1}{s^2}\Bigl(1-\frac{4(s^2-1)}{(1+s-s^2)^2}\Bigr),
+\end{equation}
+where $s=\sqrt w$ at $\beta=\beta^\dagger$ runs over $(1,s_0]$ and
+$s_0$ is the unique root in $(1,3/2)$ of $s^4-2s^3-5s^2+2s+5=0$. The
+map $s\mapsto\theta$ is a decreasing bijection onto $[0,1)$. The ratio
+$\beta^\dagger/\sqrt{1-\theta}$ decreases strictly in $\theta$, from
+$1+1/s_0=1.9127\ldots$ at $\theta=0$ to $4/\sqrt5$ as
+$\theta\uparrow1$.
+\end{theorem}
+
+\begin{lemma}[the left contact is never on the capped branch]\label{fr2:L:left}
+For all $\beta>\sqrt{1-\theta}$ one has $\sqrt{A(u)}<\beta$, so
+$H_-=H_l$ near $u$.
+\end{lemma}
+\begin{proof}
+If $\beta\ge1$ there is nothing to prove. Otherwise $H_-$ switches
+branch at $x=(1-\beta^2)/\theta\in(0,1)$, where
+$\beta=\sqrt{1-\theta x}$ and $H_-'(x)=H_l'(x)=(x^{-2}-\theta)/(2\beta)$.
+Since $\sqrt{1-\theta}<\beta$,
+\[
+ 1-\theta x^2-\beta x^2\sqrt{1-\theta}\ \ge\ 1-\theta x^2-x^2(1-\theta x)
+ =(1-x)(1+x-\theta x^2)>0,
+\]
+that is $H_-'(x)>\sqrt{1-\theta}/2>\ell=H_-'(u)$. As $H_-'$ decreases
+strictly, $u>x$.
+\end{proof}
+
+\begin{lemma}[the right contact moves monotonically]\label{fr2:L:mono}
+$w=w(\beta)$ is continuous and strictly increasing on
+$(\sqrt{1-\theta},\infty)$, and $w\to1$ as
+$\beta\downarrow\sqrt{1-\theta}$.
+\end{lemma}
+\begin{proof}
+For a slope $\ell$ let $u(\ell),w(\ell)$ be the points with $H_-'=\ell$
+and $\Phi'=\ell$, and put
+$\Delta(\ell,\beta)=[H_-(u)-\ell u]-[\Phi(w)-\ell w]$. The common slope
+solves $\Delta=0$. Here $\partial_\ell\Delta=w-u>0$ and, by
+Lemma~\ref{fr2:L:left},
+$\partial_\beta\Delta=\partial_\beta H_l(u)=(1-\theta u)(1/u-1)/(2\beta^2)>0$.
+Hence $\ell$ is strictly decreasing in $\beta$, and
+$w=(\Phi')^{-1}(\ell)$ is strictly increasing. The slope lies between
+$H_-'(1)=(1-\theta)/(2\beta)$ and $\sqrt{1-\theta}/2$, and both ends
+coincide as $\beta\downarrow\sqrt{1-\theta}$, so $w\to1$.
+\end{proof}
+
+\begin{theorem}[single crossings]\label{fr2:T:cross}
+The function $\beta\mapsto\gamma(w(\beta))-g_0$ changes sign exactly
+once on $(\sqrt{1-\theta},\infty)$, from negative to positive, at a
+point $\beta^\dagger\in(\sqrt{1-\theta},2\sqrt{1-\theta})$. The
+function $\beta\mapsto g_0-q_i(w(\beta))$ changes sign exactly once,
+from positive to negative.
+\end{theorem}
+\begin{proof}
+With $s=\sqrt w$ and $1-1/w=p(w)(1+1/s)$,
+\[
+ \gamma(w)-g_0=\frac{p(w)}{2\beta\sqrt{A(w)}}\bigl(\beta-F(w)\bigr),\qquad
+ F(w)=\sqrt{1-\theta w}\,\bigl(1+w^{-1/2}\bigr).
+\]
+$F$ is strictly decreasing and $w(\beta)$ strictly increasing, so
+$\beta-F(w(\beta))$ is strictly increasing. Its limit at
+$\sqrt{1-\theta}$ is $-\sqrt{1-\theta}$, and at
+$\beta=2\sqrt{1-\theta}=F(1)$ it equals $F(1)-F(w)>0$. For the second
+function, $g_0-q_i(w)=(1-\beta p(w)/\sqrt{A(w)})/(2\beta)$, and
+$\beta p(w)/\sqrt{A(w)}$ increases strictly from $0$ to $\infty$.
+\end{proof}
+
+By Proposition~\ref{fr2:P:rigid} and Lemma~\ref{fr2:L:left},
+concavity of $G$ requires $\gamma(w)\le g_0$, so no concave
+differentiable $G$ satisfies \eqref{fr2:eq:cert} when
+$\beta>\beta^\dagger$.
+
+For sufficiency, let first $\beta<\beta^\dagger$. By direct
+differentiation, with $s=\sqrt v$ and $d=s-1$,
+\begin{equation}\label{fr2:eq:qi}
+ v^2\gamma'(v)=\frac{s\,(A+(1-A)d)}{4A^{3/2}}-\frac1{2\beta}.
+\end{equation}
+The first term increases strictly to $\infty$ on $[1,V_0)$: its
+derivative in $s$ is a positive multiple of
+$1+4x(s-1)-x^2s\ge1+x(3s-4)>0$, where $x=\theta s^2\in[0,1)$. At $v=1$
+the right side is negative because $\beta<2\sqrt{1-\theta}$. Hence
+$\gamma$ decreases strictly to a unique minimum at some $z>1$ and
+increases afterwards, with $\gamma(1)=g_0$. Set $w_*=\max(w,z)$,
+$m=\gamma(w_*)$, and choose $v_1\in(1,z]$ with $\gamma(v_1)=m$ (so
+$v_1=z$ if $w\le z$, while if $w>z$ then $m<g_0$ by
+Theorem~\ref{fr2:T:cross} and $v_1\in(1,z)$ exists). Define
+\begin{equation}\label{fr2:eq:G}
+ G'(v)=\begin{cases}g_0,&0<v\le1,\\ \gamma(v),&1\le v\le v_1,\\ m,&v\ge v_1,\end{cases}
+\end{equation}
+which is continuous, positive and nonincreasing.
+
+For $v\le1$ the multiplier is $g_0(1-1/v)\le0$, the slope of the linear
+part of the concave majorant of $g_v$, so $R=H_l\le L$ because $L$ is
+tangent to the concave function $H_l$ on $(0,\infty)$ at $u$. For
+$1\le v\le v_1$ the multiplier is $q_i(v)$, the supremum is attained at
+$y=A(v)\le\beta^2v$, and $R=\Phi\le L$.
+
+For $v>v_1$, put $q=m-1/(2\beta v)$ and $\mu=2\beta m\le1$. Since
+$\mu=\beta p(v_1)/\sqrt{A(v_1)}+1/v_1$ and
+$\beta^2>1-\theta\ge A(v_1)/v_1$, we have $\mu\sqrt{v_1}>1$. Therefore
+$q>0$ and, for $v\ge v_1$, the stationary point $\sqrt y=p/(2q)$
+satisfies $\sqrt y<\beta s$ (since $\mu s\ge\mu\sqrt{v_1}>1$). Thus
+\begin{equation}\label{fr2:eq:id}
+ R=qA+\frac{p^2}{4q}\quad(v\ge v_1),\qquad
+ R-\Phi=\frac{A\,(q-q_i)^2}{q}\quad(v_1\le v<V_0),
+\end{equation}
+with $\kappa:=p/(2q\beta s)=(s-1)/(\mu s^2-1)\in(0,1)$.
+
+\begin{lemma}[one change of curvature]\label{fr2:L:curv}
+On $v>v_1$ one has $v^3R''(v)=\beta f(s)-1/\beta$, where
+\[
+ f(s)=s^2\kappa\Bigl[\frac{(\kappa-\frac12)^2}{d}+\kappa-\frac34\Bigr]
+\]
+is strictly decreasing. Hence $R''$ changes sign at most once on
+$(v_1,\infty)$, from positive to negative.
+\end{lemma}
+\begin{proof}
+Differentiating \eqref{fr2:eq:id} with $\mu$ fixed gives
+$d\kappa/ds=\kappa(1-d-2\kappa)/(sd)$, and with
+$h=\kappa-\frac12\in(-\frac12,\frac12)$,
+\[
+ f'(s)=-\frac{s\kappa}{d^2}\,P,\qquad
+ P=6h^2\kappa+\Bigl(6h^2+\frac32h\Bigr)d+\frac34d^2 .
+\]
+If $h\notin(-\frac14,0)$ every term of $P$ is nonnegative and the last
+is positive; if $h\in(-\frac14,0)$, $P$ is quadratic in $d$ with
+positive leading coefficient and discriminant
+$h^2(36h^2-\frac{27}4)<0$. Thus $P>0$.
+\end{proof}
+
+\begin{lemma}[curvature at the last point of contact]\label{fr2:L:atw}
+$R''(w_*)\le0$ (one-sided from the right if $w_*=v_1$).
+\end{lemma}
+\begin{proof}
+If $w\le z$, then $w_*=z$, and in \eqref{fr2:eq:id} the difference
+$q-q_i=m-\gamma$ vanishes together with its derivative at $z$, so
+$R''(z)=\Phi''(z)<0$. If $w>z$, then $q=q_i$ at $w$, so
+$\kappa=\sqrt A/(\beta s)$ with $A=A(w)$, $s=\sqrt w$, and by
+Lemma~\ref{fr2:L:curv} we must show
+\begin{equation}\label{fr2:eq:key}
+ A\Bigl[1+\frac{(\kappa-\frac12)^2/d-\frac34}{\kappa}\Bigr]\le1 .
+\end{equation}
+Here $\beta\le F(w)$ reads $\kappa\ge1/(s+1)$, and $\gamma'(w)>0$ reads
+$A+(1-A)d>2A\kappa$ by \eqref{fr2:eq:qi}. If $\kappa\le\frac12$, the
+first gives $\frac12-\kappa\le d/(2(d+2))$, so
+$(\kappa-\frac12)^2/d\le d/(4(d+2)^2)<\frac34$ while $A\le1$. If
+$\kappa>\frac12$, the second gives $0<\kappa-\frac12<(1-A)d/(2A)$, so
+$A(\kappa-\frac12)^2/d\le(1-A)(\kappa-\frac12)/2\le(1-A)\kappa$, giving
+\eqref{fr2:eq:key}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fr2:T:sharp}]
+Necessity follows from Proposition~\ref{fr2:P:rigid},
+Lemma~\ref{fr2:L:left} and Theorem~\ref{fr2:T:cross}. For sufficiency
+at $\beta<\beta^\dagger$, set $D=L-R$ on $[v_1,\infty)$. By
+Lemmas~\ref{fr2:L:curv} and~\ref{fr2:L:atw}, $D''\ge0$ on
+$[w_*,\infty)$. If $w\le z$, then $w_*=z=v_1$, $D(z)=L(z)-\Phi(z)\ge0$
+and $D'(z)=\ell-\Phi'(z)\ge0$ since $z\ge w$, so $D\ge0$ on
+$[v_1,\infty)$. If $w>z$, then $w_*=w$, and \eqref{fr2:eq:id} gives
+$D(w)=D'(w)=0$, so $D\ge0$ on $[w,\infty)$; on $[v_1,w]$,
+Lemma~\ref{fr2:L:curv} implies that $D'$ first decreases and then
+increases, so $D'\le\max\{D'(v_1),D'(w)\}=0$ because
+$D'(v_1)=\ell-\Phi'(v_1)<0$, whence $D\ge D(w)=0$. By continuity of
+$L$, $z$, $w$, $m$, $v_1$ and $R(v)$ in $\beta$, \eqref{fr2:eq:cert}
+persists at $\beta=\beta^\dagger$, where $v_1=1$ and $m=g_0$.
+
+For the closed form \eqref{fr2:eq:closed}, at $\beta=\beta^\dagger$ one
+has $\beta=F(w)$. The tangent to $H_l$ at $u$ gives
+$L(1)=(1-u)^2/(2\beta u^2)$ and $2\beta\ell=u^{-2}-\theta$, hence
+\begin{equation}\label{fr2:eq:tan}
+ \sqrt{2\beta\ell+\theta}=1+\sqrt{2\beta L(1)}.
+\end{equation}
+From the right contact, $\ell=\Phi'(w)$ and $L(1)=\Phi(w)-(w-1)\Phi'(w)$.
+Substituting $\theta=(1-A)/s^2$, $\beta=\sqrt A\,(s+1)/s$ and
+$Q=\sqrt{1+sA/(s+1)}$ yields $2\beta\ell+\theta=(1+sA)/s^4$ and
+$\sqrt{2\beta L(1)}=(s^2-1)Q/s^2$, so \eqref{fr2:eq:tan} reads
+$\sqrt{1+sA}=s^2+(s^2-1)Q$. Using $1+sA=(s+1)Q^2-s$, squaring and
+dividing by $s+1$ gives
+$KQ^2-2s^2(s-1)Q-s(s^2-s+1)=0$ with
+$K=1-(s-1)^2(s+1)=s(1+s-s^2)$. Here $K>0$ (otherwise
+$(s-1)\sqrt{s+1}\ge1$ and
+$s^2+(s^2-1)Q>(s-1)Q\sqrt{s+1}\cdot\frac{s+1}{s+1}\ge\sqrt{1+sA}$,
+contradicting $\sqrt{1+sA}=s^2+(s^2-1)Q$), so the positive root is
+$Q=(s^2-s+1)/(1+s-s^2)$ and $A=(Q^2-1)(s+1)/s=4(s^2-1)/(1+s-s^2)^2$,
+giving \eqref{fr2:eq:closed}. On $(1,3/2)$ the polynomial $1+s-s^2$ is
+positive with derivative $1-2s<0$, so $A(s)$ increases strictly from
+$0$ at $s=1$ to $\infty$ as $s\uparrow(1+\sqrt5)/2$, crossing $1$ at
+the unique root $s_0=1.0956123120\ldots\in(1,3/2)$ of
+$(1+s-s^2)^2-4(s^2-1)=s^4-2s^3-5s^2+2s+5=0$. Consequently
+$\theta=(1-A)/s^2$ decreases strictly from $1$ to $0$ on $(1,s_0]$, and
+$(\beta^\dagger)^2/(1-\theta)=4(s+1)^2/[4+(1+s-s^2)^2]$ increases
+strictly in $s$ from $16/5$ as $s\downarrow1$ to $(1+1/s_0)^2$ at
+$s=s_0$.
+\end{proof}
+
+\begin{remark}[the benchmark limit]\label{fr2:N:bdagger}
+At the benchmark $\theta=1/10$ ($B=5\beta$, $\eta=1/B$),
+\eqref{fr2:eq:closed} gives $s=1.0866895760\ldots$,
+$\beta^\dagger(1/10)=1.8032860412\ldots$ and
+$B^\dagger=5\beta^\dagger(1/10)=9.0164302059\ldots$, while the unique
+zero of $g_0-q_i(w_B)$ (Theorem~\ref{fr2:T:cross}) lies at
+$B=26.8698859342\ldots$, matching the constants of
+Section~\ref{sec:cap-continuum}. Theorem~\ref{fr2:T:sharp} proves the
+certificate without interval arithmetic on the entire kinked benchmark
+range $\sqrt{22.5}<B\le B^\dagger$, where the computer-assisted check of
+Section~\ref{sec:cap-continuum} stopped at $B=9$. Condition
+\eqref{fr2:eq:nec} can still be met above $\beta^\dagger(\theta)$ by choosing
+a larger entropy coefficient $\eta'>\sigma_z^2/B$, and then the
+multiplier $q^*$ yields a certificate on every interval that stays away
+from $V_0$.
+\end{remark}
+
+\begin{proposition}[certificate with a free entropy coefficient]\label{fr2:P:free}
+Let $B>c(r)/r$, $r<V_b<V_0$, let $q^*$ be the multiplier of
+Theorem~\ref{fr2:T:conc}, and
+\[
+ \eta_*(V_b)=\sup\{2V^2(q^*)'(V):0<V\le V_b,\ V\ne r,\ c(V)\ne rB\}.
+\]
+Then $\sigma_z^2/B\le\eta_*(V_b)<\infty$, and for every
+$\eta'\ge\eta_*(V_b)$ the function $G'=q^*+\eta'/(2V)$ is continuous,
+positive and nonincreasing on $(0,V_b]$. Its primitive $G$ is
+increasing, concave and $C^1$ there, and
+\[
+ \sup_{y\ge0}\Big\{g_V(y)+\Big(G'(V)-\frac{\eta'}{2V}\Big)(A(V)-y)\Big\}
+ =H_B(V)\le L_B(V)\qquad(0<V\le V_b),
+\]
+with equality exactly at $u_B$ and $w_B$ when $V_b\ge w_B$.
+\end{proposition}
+\begin{proof}
+The multiplier is $g_0(1-r/V)$ on the chord region,
+$\sigma_z/(2\sqrt A)-\sigma_z^2/(2BV)$ on the capped region and $q_i$
+on $[r,V_0)$; these agree at the switches ($q^*=g_0(1-r/V)$ where
+$c(V)=rB$ and $q^*=0$ at $r$), so $q^*$ is continuous and piecewise
+$C^1$. One computes
+$2V^2(q^*)'=\sigma_z^2/B$ on the chord region,
+$\sigma_z^2/B+\sigma_zaV^2/A^{3/2}$ on the capped region, and
+$\sigma_z\sqrt{rV}/(2\sqrt A)+\sigma_zaV^2(1-\sqrt{r/V})/A^{3/2}$ on
+$[r,V_b]$, all bounded for $V_b<V_0$. Then
+$(G')'=(q^*)'-\eta'/(2V^2)\le0$ piecewise, and
+$G'\ge G'(V_b)=q_i(V_b)+\eta'/(2V_b)>0$. The displayed identity is
+Theorem~\ref{fr2:T:conc}.
+\end{proof}
+
+\begin{remark}[the tail and what remains open]\label{fr2:R:tail}
+Proposition~\ref{fr2:P:free} cannot be extended to $V_b=V_0$ when $a>0$,
+because $q_i'$ is unbounded there, and when $a=0$ the quantity
+$2V^2q_i'$ grows like $\sqrt V$. Continuing $G'$ as the constant
+$G'(V_b)$ beyond $V_b$ keeps $G$ concave and leaves a single
+one-variable inequality for each parameter point,
+\[
+ \sup_{y\ge0}\Big\{g_V(y)+\Big(G'(V_b)-\frac{\eta'}{2V}\Big)(A(V)-y)\Big\}
+ \le L_B(V)\qquad(V_b<V<V_0),
+\]
+for which $qA(V)+\sigma_z^2(1-\sqrt{r/V})^2/(4q)\le L_B(V)$ with
+$q=G'(V_b)-\eta'/(2V)>0$ is sufficient, because for $V\ge r$ the
+function $g_V$ is at most its value with the cap removed. At the
+benchmark with $V_b=2w_B$ and $\eta'=\eta_*(V_b)$, a numerical check in
+the companion repository finds the left side below the right by at
+least $0.17$ on the grid examined, for each of seven values of $B$
+between $5$ and $40$. This is numerical evidence, and not a proof,
+that with a free entropy coefficient a concave certificate exists
+beyond $B=9$. A proof of the tail inequality for all $(\theta,\beta)$
+is open. For the deterministic dynamics $\dot V=A(V)-y$ concavity of
+$G$ is not needed (Corollary~\ref{fr2:C:det}).
+\end{remark}
+\par\endgroup

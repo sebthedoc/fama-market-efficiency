@@ -10,3 +10,11 @@ wave*/
 .rct-incoming/
 .worktrees/
 tiimi/
+
+# LaTeX build artifacts in the source bundle
+monograph/src/*.aux
+monograph/src/*.log
+monograph/src/*.out
+monograph/src/*.toc
+monograph/src/*.pdf
+monograph/src/chapters/*.aux

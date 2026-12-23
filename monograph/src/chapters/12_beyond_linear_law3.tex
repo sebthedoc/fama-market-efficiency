@@ -1,0 +1,1774 @@
+\chapter[Beyond the linear class in Law III]{Beyond the linear class in Law III}\label{ch:beyond-linear}
+
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+\providecommand{\Gmax}{}\renewcommand{\Gmax}{G_{\max}}
+\noindent
+The baseline model and theorem are those of Chapter~\ref{sec:strategic}.
+The strategic law of the deadline auction says that a second informed
+trader earns a rent of order \(\sqrt\Delta\) when auctions are
+\(\Delta\) apart, so that fast trading supports exactly one insider over
+almost the whole range of research costs and leaves one third of the
+prior variance in the price. That law is proved for identically informed
+insiders who use linear Markov strategies. Both restrictions are
+structural: with identical information the continuous-time limit has no
+linear equilibrium at all, and nothing in the proof rules out nonlinear
+equilibria. We test the two restrictions. For noisy private signals with
+pairwise correlation \(\rho<1\) we derive the symmetric linear Markov
+equilibrium recursion in discrete time, prove that the discrete
+equilibrium exists, is unique in the class and converges as
+\(\Delta\downarrow0\), and transfer the fixed-horizon solution of
+\citet{backcaowillard2000} to the exponential deadline by the time
+change \(t=1-e^{-2\nu T}\). The limit is regular: residual variance decays
+like \(1/t\), and the duopoly rent is
+\(\tfrac12\Gmax\sqrt{\kappa_2\theta_0}\,e^{\theta_0/2}E_1(\theta_0/2)\)
+with \(\theta_0=(1-\rho)/(1+\rho)\), which is positive for every
+\(\rho<1\) and vanishes as \(\rho\uparrow1\). The one-insider window and
+the residual error \(1-\tfrac23\rho\) are therefore continuous at
+\(\rho=1\) for every fixed cost, but the zero-cost corner is not: with a
+pool of \(N\ge2\) entrants the iterated limit in which trading becomes
+continuous first and the cost vanishes second equals \(\tfrac13\) at
+\(\rho=1\) and tends to \(0\) as \(\rho\uparrow1\). For nonlinear
+strategies we prove that the best response to a linear profile is linear
+among all admissible strategies (in continuous time, at \(\rho=1\) and in
+discrete time with \(\rho<1\)), and that the linear
+equilibrium of the one-shot game with \(n\) insiders admits no
+first-order polynomial deformation: the linearized equilibrium operator
+is triangular with spectrum
+\(\mu_k=(\tfrac n{n+1})^{k-1}(n^2-k^2)/(n+1)^2<1\). A binary-value
+auction, solved in closed form for one period and numerically for the
+dynamic game, tests the rent ordering outside the
+Gaussian family. Under the same time change the continuous-time rent is
+the incomplete-gamma profit formula of
+\citet[Corollary~3]{backcaowillard2000}, and with it rent descent
+\(\sqrt{n+1}\,\pi_{n+1}^c<\sqrt n\,\pi_n^c\) is proved for all \(n\ge1\)
+and all \(\rho\in(0,1)\) in the continuous-time game. Every statement is
+labelled as proved, proved in the continuous-time game only, or
+numerical.
+\par\medskip
+
+\section{The question}\label{bl:sec:question}
+
+The baseline model has one fact \(v\sim\mathcal N(0,\Sigma_0)\) that is
+announced at an independent time \(L\sim\mathrm{Exp}(\nu)\). Batch
+auctions take place at \(\Delta,2\Delta,\dots\); auction \(t\) takes
+place with probability \(q^t\), \(q=e^{-\nu\Delta}\). Noise traders
+submit independent orders \(u_t\sim\mathcal N(0,s^2)\),
+\(s^2=\sigma^2\Delta\). A competitive market maker sets
+\(p_t=\E[v\mid y_1,\dots,y_t]\), where \(y_t\) is the aggregate order
+flow. An order \(x\) submitted at auction \(t\) earns \(x(v-p_t)\). With
+\(n\) insiders who know \(v\) exactly and use strategies
+\(x_{i,t}=\beta_t(v-p_{t-1})\), the baseline theorem states that the
+unique equilibrium in this class has \(\Sigma_t=\Sigma_0 r^t\), where
+\(r=r_n^*(q)\) is the unique root in \((\tfrac1{n+1},1)\) of
+\begin{equation}\label{bl:eq:root}
+ (n+1)r-1=q\,r^{3/2}\bigl(1+(n-1)r\bigr),
+\end{equation}
+and per-insider profit and lifetime-weighted error
+\[
+ \pi_n(\Delta)=\frac{\sigma\sqrt{\Sigma_0\Delta}}{n}\,
+ \frac{q\sqrt{r(1-r)}}{1-q\sqrt r},\qquad
+ f_n(q)=\frac{1-q}{1-q\,r}.
+\]
+Write \(\Gmax=\sigma\sqrt{\Sigma_0/(2\nu)}\). Three consequences carry
+the strategic law: strict descent \(\pi_n>\pi_{n+1}\); the monopoly
+window \(\pi_2(\Delta)<k<\pi_1(\Delta)\), which for every cost
+\(0<k<\Gmax\) holds for all small \(\Delta\) because
+\(\pi_2=O(\sqrt\Delta)\) and \(\pi_1\to\Gmax\); and the limit
+\(f_1\to\tfrac13\) of the error with one insider.
+
+Two restrictions stand behind these statements. All insiders hold the
+same information, and the equilibrium is sought among symmetric linear
+Markov strategies. The first restriction is not innocuous. \citet{backcaowillard2000} show that with identical information there is no linear
+equilibrium in continuous time, and that one exists when signals are
+imperfectly correlated. The rate \(\pi_2=O(\sqrt\Delta)\) is the
+discrete shadow of that nonexistence. It is therefore natural to ask
+whether the window and the one-third limit are properties of the economy
+or of the knife edge \(\rho=1\). The second restriction leaves open
+whether a nonlinear deviation is profitable and whether nonlinear
+equilibria exist.
+
+Section~\ref{bl:sec:hetero} treats heterogeneous signals in discrete time,
+Section~\ref{bl:sec:ct} solves the continuous-time limit in closed form,
+Section~\ref{bl:sec:limits} states what survives and what does not in each
+order of limits, Section~\ref{bl:sec:nonlinear} treats nonlinear
+strategies, Section~\ref{bl:sec:numerics} reports the numerical
+verification, Section~\ref{bl:sec:scope} lists every assumption and
+open point, and Section~\ref{mod:rd} proves rent descent with dispersed
+signals in continuous time. The discrete recursion is the model of \citet{fosterviswanathan1996} with a geometric deadline, and the continuous-time
+solution is that of \citet{backcaowillard2000} transferred to an
+exponential deadline by the time change \(t=1-e^{-2\nu T}\). What is
+added here is the random-deadline reading, the proof of rent descent,
+its interaction with entry, and the order-of-limits analysis.
+\citet{choilarsen2026} prove existence of the discrete-time equilibrium of
+\citet{fosterviswanathan1996} on a fixed finite horizon and its convergence
+to the equilibrium of \citet{backcaowillard2000} as the mesh shrinks. Their
+argument uses the terminal date. A geometric deadline has no terminal date,
+and Theorems~\ref{dh:thm:H}, \ref{dh:thm:exist}, \ref{dh:thm:unique}
+and~\ref{dh:thm:limit} are the counterpart of their result for that case;
+neither setting contains the other.
+
+\section{Heterogeneous signals in discrete time}\label{bl:sec:hetero}
+
+\subsection{Reduction to a common gap and idiosyncratic components}
+
+\begin{assumption}[signals]\label{bl:ass:signals}
+Insider \(i\in\{1,\dots,n\}\) observes \(s_i=v+\varepsilon_i\) before
+the first auction, where
+\(\varepsilon_1,\dots,\varepsilon_n\sim\mathcal N(0,\sigma_\varepsilon^2)\)
+are independent of each other, of \(v\), of the noise orders and of
+\(L\). The pairwise signal correlation is
+\(\rho=\Sigma_0/(\Sigma_0+\sigma_\varepsilon^2)\in(0,1]\). The count
+\(n\) is public.
+\end{assumption}
+
+Put \(\bar s=\tfrac1n\sum_i s_i\) and
+\[
+ \kappa_n=\frac{n\Sigma_0}{n\Sigma_0+\sigma_\varepsilon^2}=\frac{n\rho}{1+(n-1)\rho},
+ \qquad \tilde v=\E[v\mid s_1,\dots,s_n]=\kappa_n\bar s,
+ \qquad S_0=\Var(\tilde v)=\kappa_n\Sigma_0 .
+\]
+The residual \(v-\tilde v\) has variance \((1-\kappa_n)\Sigma_0\) and is
+independent of all signals and of the noise.
+
+\begin{lemma}[tradable value]\label{bl:lem:tradable}
+For any strategies of the insiders, \(p_t=\E[\tilde v\mid\mathcal F_t]\),
+where \(\mathcal F_t\) is the public history, and the expected profit of
+an order \(x\) placed by insider \(i\) at auction \(t\) equals
+\(\E[x(\tilde v-p_t)]\). The price error satisfies
+\(\E(v-p_t)^2=(1-\kappa_n)\Sigma_0+\E(\tilde v-p_t)^2\).
+\end{lemma}
+\begin{proof}
+Orders and prices before the announcement are functions of the signals,
+the noise orders and private randomization, all independent of
+\(v-\tilde v\), which has mean zero.
+\end{proof}
+
+Define the idiosyncratic components
+\begin{gather*}
+ e_i:=\kappa_n(s_i-\bar s)=\kappa_n(\varepsilon_i-\bar\varepsilon),
+ \qquad \sum_i e_i=0,\\
+ \Var(e_i)=(n-1)\tau^2,\qquad \Cov(e_i,e_j)=-\tau^2\ (i\ne j),\qquad
+ \tau^2:=\frac{\kappa_n^2\sigma_\varepsilon^2}{n}.
+\end{gather*}
+The vector \((e_i)\) is Gaussian and uncorrelated with \(\bar s\), hence
+independent of \(\tilde v\). Write
+\[
+ \chi:=(n-1)\tau^2,\qquad
+ \theta_0:=\frac{\chi}{S_0}=\frac{(n-1)(1-\rho)}{1+(n-1)\rho},
+\]
+so that \(\theta_0=0\) exactly when \(\rho=1\) or \(n=1\).
+
+\begin{definition}[strategy class]\label{bl:def:class}
+A symmetric linear Markov profile is a deterministic positive sequence
+\((\beta_t)\) with
+\[
+ x_{i,t}=\beta_t\,z_{i,t-1},\qquad z_{i,t}:=\kappa_n s_i-p_t .
+\]
+Since \(\E[s_i\mid\mathcal F_t]=p_t/\kappa_n\), the order is proportional
+to the public surprise of the insider's own signal. The pricing rule is
+\(p_t=p_{t-1}+\lambda_t y_t\). Admissible deviations of a single insider
+are adapted to his information, square integrable at each date, and have
+absolutely summable survival-weighted expected gains.
+\end{definition}
+
+On the path of such a profile, \(z_{i,t}=w_t+e_i\) with
+\(w_t:=\tilde v-p_t\), and the aggregate insider order is
+\(\sum_i\beta_t z_{i,t-1}=n\beta_t w_{t-1}\), because the idiosyncratic
+components cancel. The market maker therefore faces a Gaussian filtering
+problem for \(\tilde v\) alone. With \(S_t:=\E w_t^2\),
+\begin{equation}\label{bl:eq:filter}
+ \lambda_t=\frac{n\beta_tS_{t-1}}{n^2\beta_t^2S_{t-1}+s^2},\qquad
+ r_t:=\frac{S_t}{S_{t-1}}=1-n\ell_t,\qquad \ell_t:=\lambda_t\beta_t,\qquad
+ s^2\lambda_t^2=r_t(1-r_t)S_{t-1}.
+\end{equation}
+The idiosyncratic components are never revealed by the flow. The
+insider's regression coefficient of the gap on his own state is
+\[
+ \phi_t:=\frac{\Cov(w_t,z_{i,t}\mid\mathcal F_t)}{\Var(z_{i,t}\mid\mathcal F_t)}
+ =\frac{S_t}{S_t+\chi}=\frac1{1+\theta_t},\qquad
+ \theta_t:=\frac{\chi}{S_t}=\frac{\theta_{t-1}}{r_t}.
+\]
+As the common gap is traded away, \(\theta_t\) grows and each insider's
+state becomes dominated by his own idiosyncratic component. This is the
+mechanism of \citet{fosterviswanathan1996}: the residual signals become
+negatively correlated, and each insider trades less because part of what
+he sees is noise that his rivals will trade against.
+
+\subsection{The deviating insider's state}
+
+Fix a profile and let insider \(i\) use arbitrary admissible orders
+\(x_t\). Define the hypothetical flow and price that would have obtained
+had he followed the profile:
+\[
+ y_t^*:=y_t-x_t+\beta_t(\kappa_ns_i-p^*_{t-1})+(n-1)\beta_t(p_{t-1}-p^*_{t-1}),
+ \qquad p_t^*:=p_{t-1}^*+\lambda_ty_t^*,\qquad p_0^*=p_0 .
+\]
+
+\begin{lemma}[sufficient statistics]\label{bl:lem:state}
+(i) \(y_t^*=n\beta_t(\tilde v-p^*_{t-1})+u_t\). The process
+\((y^*_t,p^*_t)\) does not depend on the deviation and has the law of
+the on-path flow and price.
+(ii) The information of insider \(i\) after auction \(t\) is generated
+by \(s_i\), \(y^*_1,\dots,y^*_t\) and his own randomization.
+(iii) With \(z_t:=\kappa_ns_i-p_t^*\) and \(d_t:=p_t^*-p_t\), the
+conditional law of \(\tilde v-p_t^*\) given his information is
+\(\mathcal N(\phi_tz_t,(1-\phi_t)S_t)\), and
+\begin{align}
+ z_t&=z_{t-1}-\lambda_ty_t^*, &
+ y_t^*\mid\text{info}&\sim\mathcal N\bigl(n\beta_t\phi_{t-1}z_{t-1},\,n^2\beta_t^2(1-\phi_{t-1})S_{t-1}+s^2\bigr),\label{bl:eq:zdyn}\\
+ d_t&=B_td_{t-1}+\lambda_t(\beta_tz_{t-1}-x_t), &
+ B_t&:=1-(n-1)\ell_t .\label{bl:eq:ddyn}
+\end{align}
+(iv) The conditional expected gain of the order \(x_t\) is
+\(x_t\bigl(\phi_{t-1}r_tz_{t-1}+d_t\bigr)\).
+\end{lemma}
+\begin{proof}
+The actual flow is
+\(y_t=x_t+\beta_t\sum_{j\ne i}(\kappa_ns_j-p_{t-1})+u_t\). Substituting
+into the definition of \(y_t^*\) gives
+\(y_t^*=\beta_t\sum_j(\kappa_ns_j-p^*_{t-1})+u_t=n\beta_t(\tilde v-p^*_{t-1})+u_t\),
+which proves (i) by induction. The map from
+\((y_1,\dots,y_t)\) to \((y_1^*,\dots,y_t^*)\) is a bijection given
+\(s_i\) and the insider's own orders, which proves (ii). For (iii),
+conditionally on \(y^*_1,\dots,y^*_t\) the gap \(\tilde v-p_t^*\) is
+\(\mathcal N(0,S_t)\) and independent of \(e_i\), and
+\(z_t=(\tilde v-p_t^*)+e_i\); Gaussian projection gives the conditional
+law, and \eqref{bl:eq:zdyn} follows. Subtracting the two price recursions
+gives \(d_t-d_{t-1}=\lambda_t(y_t^*-y_t)\), which is \eqref{bl:eq:ddyn}.
+For (iv), \(\tilde v-p_t=(\tilde v-p_t^*)+d_t\) and
+\(\E[\tilde v-p_t^*\mid\text{info before }u_t]=\phi_{t-1}z_{t-1}(1-n\ell_t)\).
+\end{proof}
+
+The state \((z,d)\) is two-dimensional. The first coordinate is the
+insider's signal surprise along the hypothetical path; the second is the
+price displacement that he has caused and that only he knows. On the
+path \(d\equiv0\). At \(\rho=1\) one has \(\phi\equiv1\) and the state
+collapses to the single gap \(z+d\).
+
+\subsection{The equilibrium recursion}
+
+\begin{theorem}[heterogeneous-signal recursion]\label{bl:thm:recursion}
+Let Assumption~\ref{bl:ass:signals} hold with \(n\ge2\). In every
+equilibrium in the class of Definition~\ref{bl:def:class} with finite
+continuation values, \(\lambda_t>0\), \(0<r_t<1\), and for every
+\(t\ge1\)
+\begin{equation}\label{bl:eq:rec}
+ \frac{n\phi_{t-1}-(1-r_t)(1+n\phi_{t-1})}
+ {\sqrt{1-r_t}\,\bigl(1-(1-r_t)\phi_{t-1}\bigr)}
+ \;=\;
+ q\,\phi_t\,\frac{\sqrt{r_{t+1}}\,\bigl(1+(n-1)r_{t+1}\bigr)}{\sqrt{1-r_{t+1}}},
+ \qquad \phi_t=\frac1{1+\theta_t},\quad \theta_t=\frac{\theta_{t-1}}{r_t}.
+\end{equation}
+The marginal value of displacement along the path is
+\(\partial_dV_t(z,0)=b_tz\) with
+\begin{equation}\label{bl:eq:b}
+ \lambda_tb_t=B_t\,\phi_{t-1}\,r_t=\frac{\phi_{t-1}\,r_t\,\bigl(1+(n-1)r_t\bigr)}{n}.
+\end{equation}
+Per-insider expected profit and the lifetime-weighted price error are
+\begin{equation}\label{bl:eq:profit}
+ \pi_n(\rho,\Delta)=\frac{s}{n}\sum_{t\ge1}q^t\sqrt{r_t(1-r_t)S_{t-1}},\qquad
+ \frac{\bar V_n(\rho,\Delta)}{\Sigma_0}=(1-\kappa_n)+\kappa_n(1-q)\sum_{t\ge0}q^t\frac{S_t}{S_0}.
+\end{equation}
+At \(\rho=1\), \eqref{bl:eq:rec} is the baseline recursion, whose only
+admissible solution is the constant root of \eqref{bl:eq:root}.
+\end{theorem}
+
+\begin{proof}
+Positivity of \(\lambda_t\) follows as in the baseline: with zero or
+negative impact a single order at a nonzero expected gap followed by
+abstention earns unbounded gains. Then \(0<r_t<1\) by
+\eqref{bl:eq:filter}.
+
+Let \(V_t(z,d)\) be the value of insider \(i\) at the start of auction
+\(t\), conditional on that auction taking place. By
+Lemma~\ref{bl:lem:state},
+\begin{equation}\label{bl:eq:bellman}
+ V_t(z,d)=\sup_x\Bigl\{x\bigl(\phi_{t-1}r_tz+B_td+\ell_tz-\lambda_tx\bigr)
+ +q\,\E V_{t+1}\bigl(z',\,B_td+\ell_tz-\lambda_tx\bigr)\Bigr\},
+\end{equation}
+where \(z'\) is given by \eqref{bl:eq:zdyn} and
+\(\E z'=(1-n\ell_t\phi_{t-1})z\).
+Consider the deviation that changes the order at date \(t\) only and
+then follows the linear rule \(x_j=\beta_j(z_{j-1}+d_{j-1})\), that is,
+the profile strategy evaluated at the actual price. Its continuation
+payoff \(V^\pi_{t+1}(z,d)\) is a finite quadratic form, because all
+state dynamics are linear with Gaussian shocks and values are finite by
+hypothesis. Write \(b_{t+1}z:=\partial_dV^\pi_{t+1}(z,0)\). Optimality
+of the profile against this deviation requires the derivative of the
+bracket in \eqref{bl:eq:bellman} with respect to \(x\) to vanish at
+\(x=\beta_tz\), \(d=0\):
+\begin{equation}\label{bl:eq:foc}
+ \phi_{t-1}-\ell_t(1+n\phi_{t-1})=q\,\lambda_t\,b_{t+1}\,(1-n\ell_t\phi_{t-1}).
+\end{equation}
+Differentiating the same bracket with respect to \(d\) at \(d=0\), and
+using that the derivative with respect to \(x\) vanishes, gives
+\[
+ b_t=B_t\bigl(\beta_t+q\,b_{t+1}(1-n\ell_t\phi_{t-1})\bigr).
+\]
+Multiplying by \(\lambda_t\) and inserting \eqref{bl:eq:foc},
+\(\lambda_tb_t=B_t\bigl(\ell_t+\phi_{t-1}-\ell_t(1+n\phi_{t-1})\bigr)=B_t\phi_{t-1}(1-n\ell_t)\),
+which is \eqref{bl:eq:b}. Substituting \eqref{bl:eq:b} at \(t+1\) into
+\eqref{bl:eq:foc}, multiplying by \(n\), and using
+\(\lambda_t/\lambda_{t+1}=\sqrt{(1-r_t)/(r_{t+1}(1-r_{t+1}))}\) from
+\eqref{bl:eq:filter} gives \eqref{bl:eq:rec}.
+
+On the path the expected gain of insider \(i\) at auction \(t\) is
+\(\beta_t\phi_{t-1}r_t\,\E z_{t-1}^2=\beta_tr_tS_{t-1}\), since
+\(\phi_{t-1}\E z_{t-1}^2=S_{t-1}\). By \eqref{bl:eq:filter},
+\(n\beta_tr_tS_{t-1}=s\sqrt{r_t(1-r_t)S_{t-1}}\), which gives the
+profit. The error formula is Lemma~\ref{bl:lem:tradable}. At \(\rho=1\),
+\(\phi\equiv1\) and \eqref{bl:eq:rec} reads
+\(((n+1)r_t-1)/(r_t\sqrt{1-r_t})=q\sqrt{r_{t+1}}(1+(n-1)r_{t+1})/\sqrt{1-r_{t+1}}\),
+the baseline recursion.
+\end{proof}
+
+\begin{proposition}[verification and uniqueness of the best response]\label{bl:prop:verify}
+Let \((r_t)\) solve \eqref{bl:eq:rec} with \(0<r_t<1\), and define
+\(C_t:=\lambda_tc_t\) and \(\tilde A_t:=\lambda_ta_t\) by the backward
+recursions
+\[
+ C_t=\frac{B_t^2}{4\bigl(1-q\tfrac{\lambda_t}{\lambda_{t+1}}C_{t+1}\bigr)},\qquad
+ \tilde A_t=\ell_t\phi_{t-1}r_t+q\,\frac{\lambda_t}{\lambda_{t+1}}\,\tilde A_{t+1}\,(1-n\ell_t\phi_{t-1})^2 .
+\]
+Suppose that bounded solutions exist with finite \(k_t\) below,
+\(q^t\bigl(a_{t+1}(S_t+\chi)+k_{t+1}\bigr)\to0\), and
+\begin{equation}\label{bl:eq:H}
+ \text{(H1)}\quad K_t:=q\,\frac{\lambda_t}{\lambda_{t+1}}\,C_{t+1}<1,\qquad
+ \text{(H2)}\quad 4\tilde A_tC_t\ \ge\ \bigl(B_t\phi_{t-1}r_t\bigr)^2
+ \qquad\text{for all }t .
+\end{equation}
+Then the profile is an equilibrium against all admissible deviations,
+the value function is
+\(V_t(z,d)=a_tz^2+b_tzd+c_td^2+k_t\) with
+\(k_t=q\bigl(k_{t+1}+a_{t+1}\Var(z_t\mid z_{t-1})\bigr)\), and the best
+response is the linear rule
+\[
+ x_t=\beta_tz_{t-1}+\gamma_td_{t-1},\qquad
+ \gamma_t=\frac{B_t(1-2K_t)}{2\lambda_t(1-K_t)},
+\]
+which is almost surely unique. In particular no nonlinear,
+path-dependent or randomized deviation is profitable.
+\end{proposition}
+
+\begin{proof}
+Insert the quadratic form into \eqref{bl:eq:bellman}. The bracket is a
+quadratic in \(x\) with second derivative \(-2\lambda_t(1-K_t)<0\) by
+(H1), so the maximizer is unique and linear in \((z,d)\). Matching
+coefficients: the coefficient of \(z\) in the maximizer is \(\beta_t\)
+if and only if \eqref{bl:eq:foc} holds, which is \eqref{bl:eq:rec}; the
+coefficient of \(d\) is \(\gamma_t\); the envelope identity
+\(\partial_dV_t=B_t\bigl(x+q\,\partial_dV_{t+1}\bigr)\) at the maximizer
+gives \eqref{bl:eq:b} and, with \(d'=B_td/(2(1-K_t))\) under the optimal
+rule, \(2c_t=B_t^2/(2\lambda_t(1-K_t))\), the recursion for \(C_t\); the
+coefficients of \(z^2\) and the constant give those for \(a_t\) and
+\(k_t\). Hence \(V\) solves the Bellman equation. For an admissible
+deviation, iterating the Bellman inequality gives
+\[
+ \E\sum_{j=1}^{J}q^{j}\,\text{gain}_j\ \le\ q\,V_1(z_0,0)-q^{J+1}\,\E V_{J+1}(z_J,d_J).
+\]
+By (H2) the quadratic part of \(V\) is positive semidefinite and
+\(k_t\ge0\), so the last term is nonpositive and may be dropped;
+admissibility lets \(J\to\infty\). On the path equality holds at every
+step and
+\(q^{J+1}\E V_{J+1}(z_J,0)=q^{J+1}\bigl(a_{J+1}(S_J+\chi)+k_{J+1}\bigr)\to0\).
+Uniqueness follows from strict concavity at every date.
+\end{proof}
+
+\begin{remark}[status of (H1) and (H2)]\label{bl:rem:H}
+At \(\rho=1\) the value function is \(H_t(z+d)^2\), (H2) holds with
+equality and (H1) is the baseline second-order condition \(A_t<1\). For
+\(\rho<1\) both conditions are proved along every equilibrium path in
+Theorem~\ref{dh:thm:H}, (H1) with \(K_t<\tfrac12\). In continuous time
+the analogue of (H1) holds with a strict margin proportional to
+\(\theta\), and the analogue of (H2) is Theorem~\ref{bl:thm:ct}.
+\end{remark}
+
+\subsection{Selection of the path: a saddle at infinity}
+
+For \(\rho<1\) the recursion \eqref{bl:eq:rec} is a two-dimensional
+autonomous map \((\theta_{t-1},r_t)\mapsto(\theta_t,r_{t+1})\). There is
+no stationary solution, because \(\theta_t\) increases. The equilibrium
+is selected at infinity.
+
+\begin{proposition}[long-run behaviour]\label{bl:prop:saddle}
+Let \(\rho<1\), \(n\ge2\), and let \((r_t)\) be an equilibrium path.
+\begin{enumerate}
+\item \(S_t\to0\). A path with \(\lim S_t>0\) is not an equilibrium.
+\item Put \(x_t:=(1-r_t)/(n\phi_{t-1})\). As \(\phi_t\to0\) the
+ recursion \eqref{bl:eq:rec} tends to the one-dimensional map
+ \(x_{t+1}=q^2x_t/(1-x_t)^2\), whose fixed points on \([0,1)\) are \(0\),
+ attracting with multiplier \(q^2\), and \(1-q\), repelling with
+ multiplier \((2-q)/q>1\).
+\item If \(x_t\) converges along the path, its limit is \(1-q\), and
+ consequently
+ \[
+  S_t\sim\frac{\chi}{n(1-q)\,t}\qquad(t\to\infty).
+ \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Suppose \(S_t\to S_\infty>0\). Then \(\sum(1-r_t)<\infty\),
+\(\phi_t\to\phi_\infty>0\), and \eqref{bl:eq:rec} gives
+\((1-r_{t+1})/(1-r_t)\to q^2\), hence \(\lambda_{t+1}/\lambda_t\to q\)
+by \eqref{bl:eq:filter}. The survival-weighted on-path continuation value
+\(q^t\,\E V_t\) tends to zero as the tail of a convergent sum. Consider
+the deviation that at a late date \(t\) submits
+\(x=\phi_{t-1}z/(2\lambda_t)\) and abstains afterwards. By
+Lemma~\ref{bl:lem:state}(iv) with \(\ell_t\to0\) its expected gain at date
+\(t\) is \((1+o(1))\,\phi_\infty^2\,\E z^2/(4\lambda_t)\). Since
+\(q^t/\lambda_t\) is bounded away from zero, the survival-weighted gain
+does not vanish, and the deviation is profitable for large \(t\).
+
+(2) With \(1-r_t=n\phi_{t-1}x_t\) and \(\phi\to0\), the left side of
+\eqref{bl:eq:rec} is
+\(\sqrt{n\phi_{t-1}}\,(1-x_t)/\sqrt{x_t}\,(1+O(\phi))\) and the right
+side is \(q\sqrt{n\phi_t}/\sqrt{x_{t+1}}\,(1+O(\phi))\), with
+\(\phi_t/\phi_{t-1}\to1\). The fixed points and multipliers of
+\(x\mapsto q^2x/(1-x)^2\) are elementary:
+the derivative is \(q^2(1+x)/(1-x)^3\), equal to \(q^2\) at \(0\) and to
+\((2-q)/q\) at \(1-q\).
+
+(3) By (1), \(\phi_t\to0\), so by (2) a limit of \(x_t\) in
+\([0,1)\) is a fixed point of the limit map, that is \(0\) or \(1-q\).
+If \(x_t\to0\), then (2) gives \(x_{t+1}/x_t\to q^2\), so
+\(1-r_t=n\phi_{t-1}x_t\) is summable and \(S_\infty>0\), contradicting
+(1). Hence the limit is \(1-q\), and
+\(S_{t-1}-S_t=(1-r_t)S_{t-1}\sim n(1-q)S_{t-1}^2/\chi\) gives the rate.
+\end{proof}
+
+\begin{remark}[the path]\label{bl:rem:path}
+Proposition~\ref{bl:prop:saddle} assumes in part (3) that \(x_t\)
+converges. The assumption is removed below: the equilibrium path exists,
+is unique, lies on a monotone curve \(r_t=R(\theta_{t-1})\) with
+\(R(0+)=r_n^*(q)\), and satisfies \(x_t\to 1-q\)
+(Theorems~\ref{dh:thm:exist}, \ref{dh:thm:unique} and
+\ref{dh:thm:long}).
+\end{remark}
+
+\subsection{Normal form of the recursion}\label{dh:sec:normal}
+
+The recursion has an order structure that settles the second-order
+conditions, existence and uniqueness without any smallness condition on
+\(\Delta\) or on \(1-\rho\). Fix \(n\ge2\), \(\Delta>0\),
+\(q=e^{-\nu\Delta}\), \(\rho\in(0,1)\) and \(\chi>0\), and choose units of
+time with \(\nu=1\).
+Put
+\[
+ m_t:=1-r_t,\quad r_t=\frac{S_t}{S_{t-1}},\quad \theta_t=\frac{\chi}{S_t}=\frac{\theta_{t-1}}{1-m_t},\quad
+ \phi_{t-1}=\frac1{1+\theta_{t-1}},\quad \tilde x_t:=\frac{m_t(1+\theta_{t-1})}{1-m_t},
+\]
+\[
+ G(m):=\sqrt{\frac{1-m}{m}}\,\bigl(n-(n-1)m\bigr),\qquad m\in(0,1].
+\]
+$G$ is strictly decreasing from $+\infty$ to $0$.
+
+\begin{lemma}[normal form]\label{dh:lem:normal}
+The recursion \eqref{bl:eq:rec} is equivalent to
+\begin{equation}\label{dh:E}
+ q\sqrt{m_t}\,G(m_{t+1})=n-\tilde x_t,\qquad t\ge1 .
+\end{equation}
+Consequently every solution has $\tilde x_t<n$, hence $m_t<n/(n+1+\theta_{t-1})$, and in particular
+$r_t>1/(n+1)$.
+\end{lemma}
+\begin{proof}
+Write $r=r_t$, $m=m_t$, $\phi=\phi_{t-1}$, $w=1-m\phi$. Then $\phi_t=r\phi/w$. The left side of
+the recursion \eqref{bl:eq:rec} is $(n\phi r-m)/(\sqrt m\,w)$ and its right side is $q\phi_tG(m_{t+1})$. Multiplying
+by $\sqrt m\,w/(r\phi)$ gives \eqref{dh:E}, since $\tilde x_t=m/(r\phi)$. The bounds follow from $G>0$
+on $(0,1)$.
+\end{proof}
+
+At $\theta=0$ the stationary version of \eqref{dh:E} is
+$n-m/(1-m)=q\sqrt m\,G(m)$. In $r=1-m$ it reads $(n+1)r-1=qr^{3/2}(1+(n-1)r)$; the difference
+of the two sides is concave, negative at $0$ and positive at $1$, so the root is unique. It is
+$m^*=1-r_n^*(q)$.
+
+\subsection{The second-order inequalities}\label{dh:sec:H}
+
+Let $(m_t)_{t\ge1}$, $m_t\in(0,1)$, be \emph{any} solution of \eqref{dh:E} with
+$\theta_0>0$; no transversality condition is used in Theorem~\ref{dh:thm:H}(1). Set
+$\ell_t=m_t/n$, $B_t=1-(n-1)\ell_t=r_t+\ell_t$, $w_t=1-m_t\phi_{t-1}$ and
+$\varrho_t:=\lambda_t/\lambda_{t+1}=\bigl(m_t/(r_{t+1}m_{t+1})\bigr)^{1/2}$. A direct computation
+shows that \eqref{dh:E} is the same as
+\begin{equation}\label{dh:foc}
+ q\,\varrho_t\,r_{t+1}B_{t+1}=\frac{\phi_{t-1}r_t-\ell_t}{\phi_{t-1}r_t}=\frac{n-\tilde x_t}{n}.
+\end{equation}
+
+\begin{theorem}[the conditions of Proposition~\ref{bl:prop:verify}]\label{dh:thm:H}
+\begin{enumerate}
+\item The recursion $C_t=B_t^2/\bigl(4(1-q\varrho_tC_{t+1})\bigr)$ has a solution with
+\begin{equation}\label{dh:H1}
+ K_t:=q\varrho_tC_{t+1}\ \le\ \frac{n-\tilde x_t}{2n}\ <\ \frac12,\qquad
+ y_t:=1-K_t\ \ge\ \frac{B_t}{2r_t}\qquad(t\ge1).
+\end{equation}
+It is the limit of the finite-horizon solutions.
+\item Let $\tilde A_t$ solve
+$\tilde A_t=\ell_t\phi_{t-1}r_t+q\varrho_tw_t^2\tilde A_{t+1}$ and put
+$E_t:=\tilde A_t-\phi_{t-1}^2r_t^2y_t$. Then
+\begin{equation}\label{dh:sos}
+ E_t=q\varrho_tw_t^2E_{t+1}
+ +q\varrho_t\,\phi_{t-1}^2r_t^2\,\frac{(2r_{t+1}y_{t+1}-B_{t+1})^2}{4y_{t+1}} .
+\end{equation}
+Hence, if $\tilde A$ is bounded and $\prod_{j=t}^{J}q\varrho_jw_j^2\to0$ as $J\to\infty$, then
+$E_t\ge0$, that is $4\tilde A_tC_t\ge(B_t\phi_{t-1}r_t)^2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Note $B_t\le 2r_t$ because $r_t\ge1/(n+1)$. Fix a horizon $T$, set $C^T_{T+1}=0$ and recurse
+backward. At $t=T$, $y_T=1\ge B_T/(2r_T)$. Suppose $y_{t+1}\ge B_{t+1}/(2r_{t+1})$. By
+\eqref{dh:foc},
+\[
+ K_t=\frac{q\varrho_tB_{t+1}^2}{4y_{t+1}}\le\frac{q\varrho_tr_{t+1}B_{t+1}}{2}
+ =\frac12-\frac{\ell_t}{2\phi_{t-1}r_t}\le\frac12-\frac{\ell_t}{2r_t},
+\]
+so $y_t=1-K_t\ge (r_t+\ell_t)/(2r_t)=B_t/(2r_t)$. This closes the induction. $C_t^T$ is positive,
+increasing in $T$ (the map $C_{t+1}\mapsto C_t$ is increasing) and bounded, and the bounds pass
+to the limit.
+
+(2) Use $\phi_t=r_t\phi_{t-1}/w_t$, so that $w_t^2\phi_t^2=r_t^2\phi_{t-1}^2$, and
+$\tilde A_{t+1}=E_{t+1}+\phi_t^2r_{t+1}^2y_{t+1}$, $1-y_t=q\varrho_tB_{t+1}^2/(4y_{t+1})$:
+\begin{align*}
+ E_t&=q\varrho_tw_t^2E_{t+1}+\ell_t\phi_{t-1}r_t-\phi_{t-1}^2r_t^2
+ +q\varrho_t\phi_{t-1}^2r_t^2\Bigl(r_{t+1}^2y_{t+1}+\frac{B_{t+1}^2}{4y_{t+1}}\Bigr).
+\end{align*}
+The bracket equals $r_{t+1}B_{t+1}+\allowbreak(2r_{t+1}y_{t+1}-B_{t+1})^2/(4y_{t+1})$, and by
+\eqref{dh:foc} the term $q\varrho_t\allowbreak\phi_{t-1}^2\allowbreak r_t^2\allowbreak r_{t+1}B_{t+1}$ equals
+$\phi_{t-1}^2r_t^2-\ell_t\phi_{t-1}r_t$. The three terms without a square cancel.
+\end{proof}
+
+\begin{remark}
+At $\rho=1$ ($\phi\equiv1$, constant path) one has $y=B/(2r)$, the square in \eqref{dh:sos}
+vanishes and H2 is an equality, as it must. The identity \eqref{dh:sos} is the discrete
+counterpart of the differential equation for $a-\phi^2/(2\lambda)$ in continuous time.
+\end{remark}
+
+\subsection{Existence and uniqueness of the equilibrium path}\label{dh:sec:path}
+
+\paragraph{The graph transform.}
+
+Let $\mathcal P$ be the set of continuous nonincreasing $\mu:(0,\infty)\to(0,1)$. A curve
+$\mu\in\mathcal P$ is invariant for \eqref{dh:E} if $m=\mu(\theta)$, $m'=\mu(\theta/(1-m))$
+satisfy it. Define $T\mu(\theta)$ as the root $m$ of
+\begin{equation}\label{dh:T}
+ \Phi_\mu(m,\theta):=\frac{m(1+\theta)}{1-m}+q\sqrt m\,G\Bigl(\mu\Bigl(\frac{\theta}{1-m}\Bigr)\Bigr)=n .
+\end{equation}
+
+\begin{lemma}\label{dh:lem:T}
+(i) For $\mu\in\mathcal P$, $T\mu$ is well defined, $T\mu\in\mathcal P$,
+$T\mu(\theta)<n/(n+1+\theta)$, and $\theta/(1-T\mu(\theta))$ is strictly increasing.
+(ii) $\mu_1\ge\mu_2$ implies $T\mu_1\ge T\mu_2$.
+(iii) Consequently, for $\theta_1<\theta_2$ and $\mu=T\mu_0$,
+\begin{equation}\label{dh:lip}
+ 0\le\mu(\theta_1)-\mu(\theta_2)\le(1-\mu(\theta_1))\,\frac{\theta_2-\theta_1}{\theta_1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+(i) $\Phi_\mu$ is continuous, strictly increasing in $m$ from $0$ to $\infty$, because
+$G\circ\mu$ is nondecreasing. So the root is unique. Use the variable
+$\theta'=\theta/(1-m)$. Equation \eqref{dh:T} becomes
+\[
+ m\Bigl(\theta'+\frac1{1-m}\Bigr)+q\sqrt m\,G(\mu(\theta'))=n .
+\]
+For each $\theta'>0$ it has a unique root $\hat m(\theta')$, which is continuous and strictly
+decreasing in $\theta'$. Then $\theta=\theta'(1-\hat m(\theta'))$ is continuous and strictly
+increasing, tends to $0$ with $\theta'$, and tends to $\infty$ because
+$\hat m\le n/\theta'$. It is therefore a bijection of $(0,\infty)$, and
+$T\mu(\theta)=\hat m(\theta'(\theta))$ with $\theta'(\theta)$ increasing. This gives all
+claims. (ii) $\mu_1\ge\mu_2$ gives $\Phi_{\mu_1}\le\Phi_{\mu_2}$, so the root for $\mu_1$ is
+larger. (iii) combines $T\mu$ nonincreasing with
+$(1-\mu(\theta_2))/\theta_2\le(1-\mu(\theta_1))/\theta_1$.
+\end{proof}
+
+\begin{theorem}[existence of the equilibrium curve]\label{dh:thm:exist}
+There is $\mu\in\mathcal P$ with $T\mu=\mu$,
+\begin{equation}\label{dh:bounds}
+ \frac{c_q}{1+\theta}\le\mu(\theta)\le\min\Bigl(m^*,\frac{n}{n+1+\theta}\Bigr),
+ \qquad c_q:=\frac{n(1-q)}{n+1},
+\end{equation}
+$\theta/(1-\mu(\theta))$ is strictly increasing, and $\mu(0+)=m^*$.
+\end{theorem}
+\begin{proof}
+Let $\mu_0\equiv m^*$ and $\mu_k=T^k\mu_0$. Since $\Phi_{\mu_0}(m^*,\theta)\ge n$,
+$T\mu_0\le\mu_0$, so $(\mu_k)$ is nonincreasing by Lemma~\ref{dh:lem:T}(ii). Let
+$\underline\mu(\theta)=c_q/(1+\theta)$. At $m=\underline\mu(\theta)$, with
+$\theta'=\theta/(1-m)$ and $m'=\underline\mu(\theta')$, one has
+$m/m'=(1+\theta')/(1+\theta)\le1/(1-m)$, and therefore
+\[
+ \Phi_{\underline\mu}(m,\theta)\le\frac{c_q}{1-c_q}
+ +qn\sqrt{m/m'}\le\frac{c_q+qn}{1-c_q}\le n .
+\]
+So $T\underline\mu\ge\underline\mu$. At $\theta=0$,
+$n-m^*/(1-m^*)=q\sqrt{m^*}G(m^*)\le qn$, so $m^*\ge n(1-q)/(1+n(1-q))\ge c_q$. Hence
+$\underline\mu\le\mu_0$ and by induction $\underline\mu\le\mu_k$. The pointwise limit $\mu$ of
+$\mu_k$ satisfies \eqref{dh:bounds}. By \eqref{dh:lip} the $\mu_k$ are equi-Lipschitz on
+compact sets, so the convergence is locally uniform and one may pass to the limit in
+\eqref{dh:T}: $T\mu=\mu$. Finally $\mu$ is nonincreasing, so $\mu(0+)$ exists, lies in
+$[c_q,m^*]$ and, letting $\theta\downarrow0$ in \eqref{dh:T}, solves the stationary equation
+at $\theta=0$. Hence $\mu(0+)=m^*$.
+\end{proof}
+
+\paragraph{Uniqueness.}
+
+\begin{definition}
+A solution $(m_t)$ of \eqref{dh:E} from $\theta_0$ is \emph{admissible} if $S_t\to0$, that is
+$\theta_t\to\infty$.
+\end{definition}
+
+Equilibrium paths are admissible (Proposition~\ref{bl:prop:saddle}(1)). For
+completeness: if $S_\infty>0$ then $\sum m_t<\infty$ and \eqref{dh:E} gives
+$m_{t+1}/m_t=q^2(1+O(m_t+m_{t+1}))$, so $m_t\sim cq^{2t}$ and $\lambda_t\sim c'q^t$; a single
+late order $\phi_{t-1}z/(2\lambda_t)$ followed by abstention then has survival-weighted gain
+bounded away from zero, while the survival-weighted equilibrium continuation value vanishes.
+
+\begin{theorem}[uniqueness of the path]\label{dh:thm:unique}
+For every $\theta_0>0$ there is exactly one admissible solution of \eqref{dh:E}: it is
+$m_t=\mu(\theta_{t-1})$ with $\mu$ as in Theorem~\ref{dh:thm:exist}. In particular the fixed
+point of $T$ in $\mathcal P$ satisfying \eqref{dh:bounds} is unique.
+\end{theorem}
+\begin{proof}
+\emph{The curve path is admissible:} $\theta_t$ increases, and if it stayed bounded then
+$m_t\ge c_q/(1+\theta_{t-1})$ would be bounded below and $\theta_t$ would grow geometrically.
+
+\emph{Uniqueness.} Let $(m_t)$ be admissible and put $\mu_t:=\mu(\theta_{t-1})$,
+$\delta_t:=m_t/\mu_t$, $\hat x_t:=\mu_t(1+\theta_{t-1})/(1-\mu_t)$. By
+Lemma~\ref{dh:lem:normal} and \eqref{dh:bounds}, $\delta_t\le n/c_q$ and
+$m_t,\mu_t\to0$. Let $\hat\theta=\theta_{t-1}/(1-\mu_t)$. Then \eqref{dh:E} for the path and
+for the curve give
+\begin{equation}\label{dh:ratio}
+ G(m_{t+1})=\sigma_t\,\delta_t^{-1/2}\,G(\mu(\hat\theta)),\qquad
+ \sigma_t:=\frac{n-\tilde x_t}{n-\hat x_t}.
+\end{equation}
+Suppose $\delta_t<1$. Then $\tilde x_t<\hat x_t$, so $\sigma_t>1$; also $\theta_t<\hat\theta$, so
+$\mu(\hat\theta)\le\mu(\theta_t)=\mu_{t+1}$. Hence $G(m_{t+1})>G(\mu_{t+1})$, that is
+$\delta_{t+1}<1$. If $\delta_t>1$ all inequalities reverse and $\delta_{t+1}>1$. If
+$\delta_t=1$ then $\delta_{t+1}=1$. So the sign of $\delta_t-1$ is constant.
+
+Suppose it is not zero and put $L_t:=|\log\delta_t|>0$, $e_t:=|1-\delta_t|$. Define
+$Q_t:=\delta_t^{1/2}G(\delta_t\mu_t)/G(\mu_t)$, so that
+$G(m_{t})/G(\mu_{t})=\delta_t^{-1/2}Q_t$. Differentiating $\log Q$ in $\delta$ shows
+$|\log Q_t|\le n\max(\mu_t,m_t)\,e_t$ once $\max(\mu_t,m_t)\le\frac12$. Moreover
+$|\tilde x_t-\hat x_t|\ge(1+\theta_{t-1})|\mu_t-m_t|\ge c_q e_t$, so
+$\sigma_t\ge1+c_q e_t/n$ if $\delta_t<1$ and $\sigma_t\le1-c_q e_t/n$ if $\delta_t>1$.
+Taking logarithms in \eqref{dh:ratio}, and using the monotonicity of $\mu$ and $G$ as above,
+gives in both cases, with $c=c_q/n$ and $\eta_t:=\max(\mu_t,m_t)\to0$, for all large $t$,
+\[
+ L_{t+1}+2n\eta_{t+1}e_{t+1}\ \ge\ L_t+c\,e_t .
+\]
+(For $\delta_t<1$ use $2\log(1+ce_t)\ge ce_t$, for $\delta_t>1$ use
+$-2\log(1-ce_t)\ge 2ce_t$.) Thus $M_t:=L_t+2n\eta_te_t$ satisfies
+$M_{t+1}\ge M_t+(c-2n\eta_t)e_t$, so $M_t$ is eventually nondecreasing and positive. Since
+$e_t$ is bounded and $\eta_t\to0$, $L_t\ge M_T/2$ for all large $t$, hence $e_t$ is bounded
+away from zero and therefore $M_t\to\infty$. This forces $L_t\to\infty$. For $\delta_t>1$ that
+contradicts $\delta_t\le n/c_q$. For $\delta_t<1$ it gives $\delta_t\to0$, hence
+$\tilde x_t\le\delta_t\hat x_t\le\delta_tn\to0$. Then
+\eqref{dh:E} gives $m_{t+1}/m_t\to q^2$, so $\sum m_t<\infty$ and $\theta_t$ stays bounded,
+contradicting admissibility. Hence $\delta_t\equiv1$.
+\end{proof}
+
+\begin{theorem}[long-run behaviour]\label{dh:thm:long}
+Along the equilibrium path $z_t:=m_t(1+\theta_{t-1})\to n(1-q)$. Hence
+$\tilde x_t\to n(1-q)$ (so $x_t=z_t/n\to1-q$), $\lambda_t/\lambda_{t+1}\to1$ and $S_t\sim\chi/\bigl(n(1-q)t\bigr)$.
+\end{theorem}
+\begin{proof}
+$z_t\in[c_q,n)$ and $m_t\to0$, so \eqref{dh:E} gives
+$z_{t+1}/z_t=q^2n^2(n-z_t+o(1))^{-2}(1+o(1))$. If $z_t>n(1-q)+\epsilon$ for some large $t$, the
+ratio exceeds a constant larger than one from then on, impossible since $z_t<n$. If
+$z_t<n(1-q)-\epsilon$ for some large $t$, then $z_t\to0$, impossible since $z_t\ge c_q$. So
+$z_t\to n(1-q)$. Then $\theta_t-\theta_{t-1}=\theta_{t-1}m_t/(1-m_t)\to n(1-q)$.
+\end{proof}
+
+\begin{corollary}[equilibrium]\label{dh:cor:eq}
+For all $n\ge2$, $\rho\in(0,1)$, $\Delta>0$ there is exactly one equilibrium in the symmetric
+linear Markov class with finite continuation values. It is $r_t=R(\theta_{t-1})$,
+$R:=1-\mu$ nondecreasing. Inequalities H1 and H2 hold, H1 with $K_t<\frac12$.
+\end{corollary}
+\begin{proof}
+Necessity: the recursion theorem, admissibility and Theorem~\ref{dh:thm:unique}. Existence: take
+the curve path. Theorem~\ref{dh:thm:H}(1) gives H1. By Theorem~\ref{dh:thm:long},
+$q\varrho_tw_t^2\to q<1$, so $\tilde A_t=O(t^{-2})$ is well defined, $E_t$ is bounded and
+Theorem~\ref{dh:thm:H}(2) gives H2. Since $\lambda_t$ is of order $1/t$, the coefficients
+$a_t=\tilde A_t/\lambda_t$ and $k_t$ are bounded, and Proposition~\ref{bl:prop:verify} applies.
+\end{proof}
+
+\section{The continuous-time limit in closed form}\label{bl:sec:ct}
+
+Let trading be continuous. Insider \(i\) submits orders at rate
+\(x_{i,t}\), the flow is \(dY_t=\sum_ix_{i,t}\,dt+\sigma\,dZ_t\) with
+\(Z\) a Brownian motion, \(p_t=\E[v\mid\mathcal F^Y_t]\), and an order
+rate \(x_t\) earns \(x_t(v-p_t)\,dt\) while \(t<L\). The class is
+\(x_{i,t}=\beta_tz_{i,t}\), \(z_{i,t}=\kappa_ns_i-p_t\), with
+\(\beta\) continuous and positive on \([0,\infty)\) and pricing rule
+\(dp_t=\lambda_t\,dY_t\), \(0<\lambda_t<\infty\). Admissible deviations
+are adapted rates, square integrable on compact intervals, whose
+expected discounted gains converge. Put \(S(t)=\E(\tilde v-p_t)^2\),
+\(h:=-\dot S\), \(\theta=\chi/S\), \(\phi=1/(1+\theta)\) and
+\[
+ a_n:=\frac{4(n-1)}{n},\qquad \xi:=\frac{2\chi}{nS}=\frac{2\theta}{n},\qquad
+ g_n(\xi):=\xi^{1-a_n}e^{\xi}\,\Gamma(a_n-1,\xi),
+\]
+where \(\Gamma(\cdot,\cdot)\) is the upper incomplete gamma function. For
+\(n=2\), \(a_2=2\) and \(g_2(\xi)=1/\xi\).
+
+\begin{theorem}[closed form]\label{bl:thm:ct}
+Let \(n\ge2\) and \(\rho<1\). The continuous-time game has exactly one
+equilibrium in the class above. In it
+\begin{equation}\label{bl:eq:h}
+ h(S)=2\nu\,S\,g_n\!\Bigl(\frac{2\chi}{nS}\Bigr),\qquad
+ \lambda=\frac{\sqrt h}{\sigma},\qquad \beta=\frac{\sigma\sqrt h}{nS},
+\end{equation}
+and, in the time variable \(\tau=\nu t\),
+\begin{equation}\label{bl:eq:xi}
+ \frac{d\xi}{d\tau}=2\,\xi\,g_n(\xi),\qquad \xi(0)=\xi_0=\frac{2\theta_0}{n},\qquad
+ \frac{S(\tau)}{S_0}=\frac{\xi_0}{\xi(\tau)} .
+\end{equation}
+Per-insider profit and lifetime-weighted error are
+\begin{equation}\label{bl:eq:pic}
+ \pi_n^c(\rho)=\frac{2\Gmax\sqrt{\kappa_n}}{n}\int_0^\infty e^{-\tau}\sqrt{\frac{\xi_0\,g_n(\xi(\tau))}{\xi(\tau)}}\;d\tau,\qquad
+ \frac{\bar V_n^c(\rho)}{\Sigma_0}=(1-\kappa_n)+\kappa_n\int_0^\infty e^{-\tau}\,\frac{\xi_0}{\xi(\tau)}\,d\tau .
+\end{equation}
+The best response to the equilibrium profile is unique among admissible
+strategies. As \(t\to\infty\), \(S(t)\sim\chi/(n\nu t)\). For \(\rho=1\)
+and \(n\ge2\) there is no equilibrium in the class.
+\end{theorem}
+
+\begin{proof}
+\emph{Filtering.} On the path the flow is
+\(dY=n\beta(\tilde v-p)\,dt+\sigma\,dZ\), and the Kalman--Bucy filter
+gives \(\lambda=n\beta S/\sigma^2\) and \(\dot S=-\lambda^2\sigma^2\).
+Hence \(h=\lambda^2\sigma^2\), \(\beta=\sigma\sqrt h/(nS)\) and
+\(\lambda\beta=h/(nS)\).
+
+\emph{The deviating insider.} The construction of
+Lemma~\ref{bl:lem:state} carries over: with \(p^*\) the hypothetical price,
+\(z=\kappa_ns_i-p^*\) and \(d=p^*-p\),
+\[
+ dz=-\lambda\bigl(n\beta\phi z\,dt+\sigma\,d\hat Z\bigr),\qquad
+ \dot d=\lambda\bigl(\beta z-x-(n-1)\beta d\bigr),
+\]
+where \(\hat Z\) is the innovation Brownian motion of the insider's
+filter, and the conditional expected gain rate is \(x(\phi z+d)\).
+
+\emph{Verification function.} Let
+\(V(t,z,d)=a(t)z^2+b(t)zd+c(t)d^2+k(t)\) and consider
+\(M_t=\int_0^te^{-\nu u}x_u(\phi z_u+d_u)\,du+e^{-\nu t}V(t,z_t,d_t)\).
+Its drift is \(e^{-\nu t}\) times
+\[
+ x(\phi z+d)+\partial_tV-\nu V-\lambda n\beta\phi z\,\partial_zV+\tfrac12\lambda^2\sigma^2\partial_{zz}V
+ +\lambda\bigl(\beta z-x-(n-1)\beta d\bigr)\partial_dV .
+\]
+The drift is affine in the unbounded control \(x\), so it is bounded
+above only if \(\lambda\,\partial_dV=\phi z+d\), that is
+\[
+ b=\frac{\phi}{\lambda},\qquad c=\frac1{2\lambda}.
+\]
+With this choice the drift is a quadratic form in \((z,d)\) plus a
+constant. Its coefficients are
+\begin{align}
+ d^2:&\quad \dot c-\nu c-(n-1)\beta=-\frac{\mathcal R}{2\lambda},\qquad
+ \mathcal R:=\frac{\dot\lambda}{\lambda}+\nu+2(n-1)\lambda\beta,\label{bl:eq:R}\\
+ zd:&\quad \dot b-\bigl(\nu+n\lambda\beta\phi\bigr)b+\beta-(n-1)\beta\phi,\label{bl:eq:zd}\\
+ z^2:&\quad \dot a-\bigl(\nu+2n\lambda\beta\phi\bigr)a+\phi\beta,\qquad
+ 1:\quad \dot k-\nu k+\lambda^2\sigma^2a .\label{bl:eq:ak}
+\end{align}
+On the path \(d\equiv0\), so the quadratic form verifies the profile
+exactly when the drift vanishes at \(d=0\) and is nonpositive
+elsewhere, that is, when the \(z^2\), constant and \(zd\) coefficients
+vanish and \(\mathcal R\ge0\).
+
+\emph{Necessity.} The \(zd\) condition with \(b=\phi/\lambda\) is
+necessary for any equilibrium in the class, independently of the
+quadratic form. Let \(\eta\) be continuous with compact support and
+let the insider use \(x=(\beta+\varepsilon\eta)z\). Then
+\(d=-\varepsilon D\) with
+\(D_t=\int_0^t\exp\bigl(-\int_s^t(n-1)\lambda\beta\bigr)\lambda_s\eta_sz_s\,ds\),
+the payoff is a quadratic polynomial in \(\varepsilon\), and its
+derivative at \(\varepsilon=0\) is
+\(\E\int_0^\infty e^{-\nu t}\bigl(\eta_t\phi_tz_t^2-\beta_tz_tD_t\bigr)dt\).
+Since
+\(\E[z_tz_s]=\E z_s^2\,\exp\bigl(-\int_s^tn\lambda\beta\phi\bigr)\)
+for \(s\le t\) and \(\E z_s^2=S(s)+\chi>0\), the derivative vanishes
+for every \(\eta\) if and only if
+\[
+ \frac{\phi_s}{\lambda_s}=\int_s^\infty e^{-\nu(t-s)}\beta_t
+ \exp\Bigl(-\int_s^t\bigl((n-1)\lambda\beta+n\lambda\beta\phi\bigr)\Bigr)dt
+ \qquad\text{for all }s\ge0 .
+\]
+Differentiating in \(s\) gives \eqref{bl:eq:zd} set to zero with
+\(b=\phi/\lambda\). Every equilibrium in the class therefore satisfies
+the equation for \(h\) derived next.
+
+\emph{The equation for \(h\).} Use \(\dot\phi/\phi=-h(1-\phi)/S\),
+\(\dot\lambda/\lambda=\dot h/(2h)\), \(\lambda\beta=h/(nS)\) and
+\(1/\phi=1+\theta\) in \eqref{bl:eq:zd} with \(b=\phi/\lambda\):
+\begin{equation}\label{bl:eq:hode}
+ \frac{\dot h}{2h}=-\nu-\frac{h}{nS}\Bigl(2(n-1)-\frac{\chi}{S}\Bigr),
+ \qquad\text{equivalently}\qquad
+ \frac{dh}{dS}=2\nu+\frac{2h}{nS}\Bigl(2(n-1)-\frac{\chi}{S}\Bigr).
+\end{equation}
+Then \(\mathcal R=h\theta/(nS)\ge0\), with strict inequality when
+\(\theta>0\). Equation \eqref{bl:eq:hode} is linear in \(h\) as a function
+of \(S\). With the integrating factor
+\(m(S)=S^{-a_n}e^{-2\chi/(nS)}\),
+\[
+ h(S)=\frac{2\nu}{m(S)}\Bigl(K+\int_0^Sm(x)\,dx\Bigr),\qquad
+ \int_0^Sm(x)\,dx=\Bigl(\frac{2\chi}n\Bigr)^{1-a_n}\Gamma\Bigl(a_n-1,\frac{2\chi}{nS}\Bigr).
+\]
+\emph{Selection of \(K\).} If \(K>0\), then
+\(h\ge2\nu K\,S^{a_n}e^{2\chi/(nS)}\), and \(\dot S=-h\) drives \(S\) to
+zero in finite time with \(\lambda\to\infty\), which is outside the
+class. If \(K<0\), \(h\) vanishes at some \(S_*>0\) with
+\(dh/dS=2\nu\) there, so \(S(t)-S_*\) and \(h(t)\) decay like
+\(e^{-2\nu t}\), \(\lambda_t\) decays like \(e^{-\nu t}\) and
+\(\phi_t\to\phi_*>0\). The on-path continuation value at time \(U\)
+tends to zero in expectation, while replacing the order on
+\([U,U+\delta]\) by the constant rate \(\phi_Uz/(\lambda_U\delta)\) and
+abstaining afterwards earns, as \(\delta\downarrow0\),
+\((\phi_Uz)^2/(2\lambda_U)\), which grows like \(e^{\nu U}\). This is a
+profitable deviation. Hence \(K=0\), which is \eqref{bl:eq:h}. Then
+\(\xi=2\chi/(nS)\) satisfies
+\(\dot\xi=\xi h/S=2\nu\xi g_n(\xi)\), which is \eqref{bl:eq:xi}.
+
+\emph{Sufficiency.} Let \(K=0\) and define \(a\) and \(k\) as the
+bounded solutions of \eqref{bl:eq:ak},
+\(a(t)=\int_t^\infty\exp\bigl(-\int_t^u(\nu+2n\lambda\beta\phi)\bigr)\phi_u\beta_u\,du\)
+and \(k(t)=\int_t^\infty e^{-\nu(u-t)}\lambda_u^2\sigma^2a(u)\,du\). Both
+are nonnegative and bounded, because \(\beta\) is bounded: it is
+continuous and, by the expansion
+\(g_n(\xi)=\xi^{-1}(1+O(\xi^{-1}))\) at infinity,
+\(\beta^2=\sigma^2h/(n^2S^2)\to\sigma^2\nu/(n\chi)\). Put
+\(D:=a-\phi^2/(2\lambda)\). From \eqref{bl:eq:zd} and \eqref{bl:eq:ak},
+\[
+ \dot D=\bigl(\nu+2n\lambda\beta\phi\bigr)D-\tfrac12\beta\phi(1-\phi),
+\]
+and \(D\) is bounded, so
+\(D(t)=\int_t^\infty\exp\bigl(-\int_t^u(\nu+2n\lambda\beta\phi)\bigr)\tfrac12\beta_u\phi_u(1-\phi_u)\,du\ge0\).
+Therefore \(4ac\ge b^2\) and \(V\ge k\ge0\). For an admissible deviation
+the stochastic integral in \(M\) is a martingale on compact intervals
+and the drift is \(-e^{-\nu t}\mathcal R\,d^2/(2\lambda)\le0\), so
+\[
+ \E\int_0^Ue^{-\nu t}x_t(\tilde v-p_t)\,dt\ \le\ V(0,z_0,0)-e^{-\nu U}\E V(U,z_U,d_U)\ \le\ V(0,z_0,0).
+\]
+On the path \(d\equiv0\), the drift vanishes, and
+\(e^{-\nu U}\E V(U,z_U,0)\to0\) because \(a\) and \(k\) are bounded.
+Hence the profile is optimal. Equality requires
+\(\int e^{-\nu t}\mathcal R\,d^2/\lambda=0\), that is \(d\equiv0\), since
+\(\mathcal R>0\); this gives uniqueness of the best response.
+
+\emph{Profits, error, rate.} The aggregate expected gain rate on the
+path is \(n\beta\,\E[z_iw]=n\beta S=\sigma\sqrt h\). With
+\(h=2\nu S_0\xi_0g_n(\xi)/\xi\) this gives \eqref{bl:eq:pic}. Since
+\(\Gamma(a-1,\xi)=\xi^{a-2}e^{-\xi}(1+(a-2)\xi^{-1}+O(\xi^{-2}))\),
+\(\dot\xi\to2\nu\) and \(S\sim\chi/(n\nu t)\).
+
+\emph{Nonexistence at \(\rho=1\).} With \(\chi=0\) and \(n\ge2\),
+\(m(S)=S^{-a_n}\) with \(a_n\ge2\) is not integrable at zero, and every
+solution of \eqref{bl:eq:hode} is
+\(h=2\nu\bigl(K'S^{a_n}-S/(a_n-1)\bigr)\). Positivity requires
+\(K'>0\), and then \(h\) vanishes at a positive \(S_*\); this is the
+case excluded above.
+\end{proof}
+
+\begin{corollary}[duopoly]\label{bl:cor:duopoly}
+For \(n=2\) and \(\rho<1\), with \(\theta_0=(1-\rho)/(1+\rho)\) and
+\(\kappa_2=2\rho/(1+\rho)\),
+\[
+ S(t)=\frac{S_0}{1+2\nu t/\theta_0},\qquad
+ \beta=\sigma\sqrt{\frac{\nu}{2\chi}}\ \text{ constant},\qquad
+ \lambda_t=\frac{S(t)}{\sigma}\sqrt{\frac{2\nu}{\chi}},
+\]
+\[
+ \pi_2^c(\rho)=\tfrac12\,\Gmax\,\sqrt{\kappa_2\theta_0}\;e^{\theta_0/2}E_1\!\bigl(\tfrac{\theta_0}2\bigr),\qquad
+ \frac{\bar V_2^c(\rho)}{\Sigma_0}=(1-\kappa_2)+\kappa_2\,\tfrac{\theta_0}2\,e^{\theta_0/2}E_1\!\bigl(\tfrac{\theta_0}2\bigr),
+\]
+where \(E_1\) is the exponential integral. As \(\rho\uparrow1\),
+\[
+ \pi_2^c(\rho)=\tfrac12\Gmax\sqrt{\theta_0}\,\bigl(\ln\tfrac2{\theta_0}-\gamma_{\mathrm E}+o(1)\bigr)\to0,\qquad
+ \frac{\bar V_2^c(\rho)}{\Sigma_0}=O\bigl(\theta_0\ln\tfrac1{\theta_0}\bigr)\to0 .
+\]
+\end{corollary}
+\begin{proof}
+\(g_2(\xi)=1/\xi\) and \(\xi=\theta\) give \(\dot\theta=2\nu\), hence
+\(S\) and \(h=2\nu S^2/\chi\). The integrals in \eqref{bl:eq:pic} are
+\(\int_0^\infty e^{-\tau}(\theta_0+2\tau)^{-1}d\tau=\tfrac12e^{\theta_0/2}E_1(\theta_0/2)\).
+The expansion is \(E_1(x)=-\ln x-\gamma_{\mathrm E}+O(x)\).
+\end{proof}
+
+\begin{proposition}[the window is never empty]\label{bl:prop:window}
+For every \(\rho\in(0,1)\),
+\[
+ \pi_2^c(\rho)<\frac{\pi_1^c(\rho)}{\sqrt{2(1+\rho)}}<0.7072\,\pi_1^c(\rho),
+\]
+where \(\pi_1^c(\rho)=\sqrt\rho\,\Gmax\) is the monopoly profit.
+\end{proposition}
+\begin{proof}
+A single insider has \(\tilde v=\rho s_1\) with variance
+\(\rho\Sigma_0\) and no idiosyncratic component, so the baseline
+monopoly applies with prior variance \(\rho\Sigma_0\). By
+Corollary~\ref{bl:cor:duopoly},
+\(\pi_2^c/\pi_1^c=\tfrac12\sqrt{2/(1+\rho)}\,\sqrt{2x}\,e^xE_1(x)\) with
+\(x=\theta_0/2\in(0,\tfrac12)\). By the Cauchy--Schwarz inequality on
+\((x,\infty)\),
+\[
+ E_1(x)=\int_x^\infty\frac{e^{-s}}{s}\,ds
+ <\Bigl(\int_x^\infty e^{-2s}\,ds\Bigr)^{1/2}\Bigl(\int_x^\infty\frac{ds}{s^2}\Bigr)^{1/2}
+ =\frac{e^{-x}}{\sqrt{2x}},
+\]
+strictly because \(e^{-s}\) is not a multiple of \(1/s\). Hence
+\(\sqrt{2x}\,e^xE_1(x)<1\) and
+\(\pi_2^c/\pi_1^c<\tfrac12\sqrt{2/(1+\rho)}=1/\sqrt{2(1+\rho)}<1/\sqrt2\).
+\end{proof}
+
+The same inequality for general \(n\) is the cartel bound of
+Corollary~\ref{rd:cor:bound}. The bound is not sharp: numerically the
+supremum of \(\pi_2^c/\pi_1^c\) is \(0.652596\)
+(Section~\ref{bl:sec:numerics}).
+
+\begin{proposition}[fast revelation for \(n\ge3\)]\label{bl:prop:n3}
+Let \(n\ge3\), so that \(a_n>2\). Let \(\xi_*\) be the solution of
+\(d\xi/d\tau=2\xi g_n(\xi)\) with \(\xi_*(0)=0\), which exists and
+satisfies \(\xi_*(\tau)^{a_n-1}\sim2\Gamma(a_n)\tau\) at zero. As
+\(\rho\uparrow1\),
+\[
+ \pi_n^c(\rho)\sim\frac{2\Gmax}{n}\,I_n\,\sqrt{\xi_0},\qquad
+ \frac{\bar V_n^c(\rho)}{\Sigma_0}-(1-\kappa_n)\sim J_n\,\xi_0,\qquad
+ \xi_0=\frac{2(n-1)(1-\rho)}{n\,(1+(n-1)\rho)},
+\]
+with \(I_n=\int_0^\infty e^{-\tau}\sqrt{g_n(\xi_*)/\xi_*}\,d\tau\) and
+\(J_n=\int_0^\infty e^{-\tau}\xi_*^{-1}d\tau\), both finite.
+\end{proposition}
+\begin{proof}
+For \(\xi\downarrow0\), \(g_n(\xi)\sim\Gamma(a_n-1)\xi^{1-a_n}\), so
+\(d(\xi^{a_n-1})/d\tau\to2\Gamma(a_n)\) and the solution started at
+\(\xi_0\) converges to \(\xi_*\) locally uniformly on \((0,\infty)\) as
+\(\xi_0\downarrow0\), monotonically from above. Near \(\tau=0\) the
+integrands behave like \(\tau^{-a_n/(2(a_n-1))}\) and
+\(\tau^{-1/(a_n-1)}\), which are integrable exactly when \(a_n>2\);
+dominated convergence gives the limits.
+\end{proof}
+
+The profit integral in \eqref{bl:eq:pic} has a closed form in incomplete
+gamma functions for every \(n\ge2\) (Theorem~\ref{rd:thm:closed}), and
+\(I_n=2^{\,b_n-1}\Gamma(b_n)/\sqrt{\Gamma(2b_n+1)}\) with \(b_n=1-2/n\)
+(Corollary~\ref{rd:cor:bound}).
+
+The economics of the limit is the following. At \(\rho=1\) the insiders
+race, and the race has no continuous-time limit because nothing stops
+it. For \(\rho<1\) the race stops by itself: once the common part of
+the signals has been traded, each insider's remaining state is mostly
+his own error, and trading on it against rivals who hold the opposite
+error is costly. The common gap is then released at the slow rate
+\(\chi/(n\nu t)\). For \(\rho\) near one the first phase is almost
+instantaneous and removes all but a fraction of order \(1-\rho\) of the
+variance.
+
+\subsection{Convergence of the discrete equilibria}\label{dh:sec:limit}
+
+In units of time with $\nu=1$ (so $q=e^{-\Delta}$ and $\tau=t$), let
+$\Delta\downarrow0$, write $\mu_\Delta$ for the curve and
+$u_\Delta:=\mu_\Delta/\Delta$. For $n\ge2$ let $a_n=4(n-1)/n$ and
+$g_n(\xi)=\xi^{1-a_n}e^{\xi}\Gamma(a_n-1,\xi)$.
+
+\begin{theorem}[convergence of the curve]\label{dh:thm:limit}
+For every $a>0$, $u_\Delta(\theta)\to u_0(\theta):=2g_n(2\theta/n)$ uniformly on $[a,\infty)$.
+\end{theorem}
+\begin{proof}
+Orbits below are $\theta_{k+1}=\theta_k/(1-m_k)$, $m_k=\mu(\theta_k)$; they satisfy
+$m_{k+1}\le m_k$ and, by \eqref{dh:E},
+\begin{equation}\label{dh:mm}
+ \frac{m_{k+1}}{m_k}=\frac{q^2(1-m_{k+1})(n-(n-1)m_{k+1})^2}{(n-\tilde x_k)^2}.
+\end{equation}
+
+\emph{Step 1: $\mu_\Delta\to0$ uniformly on $[a,\infty)$.} By \eqref{dh:lip} and
+\eqref{dh:bounds} every sequence $\Delta\to0$ has a subsequence with $\mu_\Delta\to\mu^0$
+locally uniformly, $\mu^0$ nonincreasing and $\le n/(n+1+\theta)$. Suppose
+$\mu^0(\theta_0)>0$. The limit of the orbit from $\theta_0$ is an orbit for $\mu^0$ satisfying
+\eqref{dh:mm} with $q=1$, all $m_k>0$ (because $G(m_{k+1})\le n/\sqrt{m_k}$ in the limit). $m_k$
+is nonincreasing. If $\lim m_k>0$ then $\theta_k\to\infty$ and $m_k\le n/(1+\theta_k)\to0$, a
+contradiction; so $m_k\to0$. By \eqref{dh:mm}, $m_{k+1}\ge m_k(1-3m_{k+1})$, so
+$\sum m_k<\infty$ would keep $m_k$ away from zero. Hence $\sum m_k=\infty$ and
+$\theta_k\to\infty$. But $m_{k+1}\le m_k$ in \eqref{dh:mm} gives
+$1-\tilde x_k/n\ge(1-3m_{k+1})^{1/2}\ge1-3m_{k+1}$ for large $k$, so $\tilde x_k\le3nm_{k+1}\le3nm_k$ and
+$1+\theta_k\le3n$, a contradiction. So $\mu^0=0$. Monotonicity gives uniformity on
+$[a,\infty)$.
+
+\emph{Step 2: $u_\Delta$ is bounded on $[a,\infty)$.} Take $\Delta\le1$ so small that
+$\mu_\Delta\le\frac16$ on $[a,\infty)$. From $m'\le m$ and \eqref{dh:mm},
+$1-\tilde x/n\ge q(1-3m')$, so $\tilde x/n\le\Delta+3m$, and $\tilde x\ge m(1+\theta)$ gives
+\begin{equation}\label{dh:tail}
+ \mu_\Delta(\theta)\,(1+\theta-3n)\le n\Delta .
+\end{equation}
+In particular $u_\Delta\le n$ on $[3n,\infty)$. For $\theta_0\in[a,3n)$ follow the orbit to the
+first $N$ with $\theta_N\ge3n$; then $\theta_N\le4n$ and $m_N\le n\Delta$. By \eqref{dh:mm},
+$m_{k+1}/m_k\ge q^2(1-3m_{k+1})$, so
+$\log m_0\le\log m_N+2N\Delta+6\sum_{k<N}m_k$. Here
+$\sum_{k<N}m_k\le\log(\theta_N/\theta_0)$, and $Nm_N\le\sum_{k<N}m_k$ with
+$m_N\ge c_q/(1+\theta_N)\ge n\Delta/\bigl(2(n+1)(1+4n)\bigr)$. So $N\Delta$ is bounded and
+$m_0\le C_a\Delta$.
+
+\emph{Step 3: compactness and the limit equation.} Let $a\le\theta<\theta^+\le b$ and follow the
+orbit from $\theta$ to the first $\theta_N\ge\theta^+$. As in step 2, and now with
+$m_N\ge c_b\Delta$,
+\[
+ 0\le\log u_\Delta(\theta)-\log u_\Delta(\theta^+)\le 2N\Delta+6\sum_{k<N}m_k
+ \le C\log\frac{\theta_N}{\theta}\le C\Bigl(\log\frac{\theta^+}{\theta}+o(1)\Bigr).
+\]
+With $u_\Delta\ge c/(1+\theta)$ from \eqref{dh:bounds} and step 2, every sequence $\Delta\to0$
+has a subsequence with $u_\Delta\to u^0$ uniformly on compact sets, $u^0$ positive, continuous,
+nonincreasing. Now all $m=O(\Delta)$, so \eqref{dh:mm} gives $m_{k+1}-m_k=O(\Delta^2)$ and
+\[
+ \log\frac{m_{k+1}}{m_k}=-2\Delta+\frac{m_k}{n}\,(2\theta_k+4-3n)+O(\Delta^2),\qquad
+ \theta_{k+1}-\theta_k=\theta_km_k+O(\Delta^2).
+\]
+Substituting $\Delta=(\theta_{k+1}-\theta_k)/(\theta_ku_\Delta(\theta_k))+O(\Delta^2)$, summing
+over the $O(1/\Delta)$ steps between two points and passing to the Riemann integral,
+\[
+ \log\frac{u^0(\theta_2)}{u^0(\theta_1)}=\int_{\theta_1}^{\theta_2}
+ \Bigl(-\frac{2}{\theta u^0}+\frac{2\theta+4-3n}{n\theta}\Bigr)d\theta .
+\]
+Hence $u^0\in C^1$ and
+\begin{equation}\label{dh:ode}
+ (u^0)'=-\frac2\theta+\frac{2\theta+4-3n}{n\theta}\,u^0 .
+\end{equation}
+
+\emph{Step 4: selection.} With $I(\theta)=\theta^{(3n-4)/n}e^{-2\theta/n}$, \eqref{dh:ode} is
+$(u^0I)'=-2I/\theta$. A nonincreasing positive $u^0$ is bounded at infinity, so $u^0I\to0$ and
+\[
+ u^0(\theta)=\frac{2}{I(\theta)}\int_\theta^\infty\frac{I(s)}{s}\,ds=2g_n(2\theta/n).
+\]
+The limit does not depend on the subsequence. Uniformity up to infinity follows from
+\eqref{dh:tail}.
+\end{proof}
+
+\begin{corollary}[convergence of the equilibrium]\label{dh:cor:limit}
+Fix $\rho<1$ and set $t=\lfloor\tau/\Delta\rfloor$. As $\Delta\downarrow0$,
+$S_t\to S(\tau)$ uniformly in $\tau\ge0$ on compact sets, where $S=\chi/\theta$ and
+$\dot\theta=2\theta\,g_n(2\theta/n)$; for $\tau>0$, $\lambda_t\to\sqrt{h}/\sigma$ and
+$\beta_t/\Delta\to\sigma\sqrt h/(nS)$ with $h=2S\,g_n(2\chi/(nS))$; and
+\[
+ \pi_n(\rho,\Delta)\to\pi_n^c(\rho),\qquad \bar V_n(\rho,\Delta)\to\bar V_n^c(\rho).
+\]
+The limit is the unique continuous-time equilibrium of Theorem~\ref{bl:thm:ct}.
+\end{corollary}
+\begin{proof}
+$\theta_{k+1}-\theta_k=\theta_km_k/(1-m_k)=\Delta\,\theta_ku_\Delta(\theta_k)/(1-m_k)$ is the
+Euler scheme of $\dot\theta=\theta u_0(\theta)$ with uniformly vanishing error, by
+Theorem~\ref{dh:thm:limit} and \eqref{dh:tail}. With $s^2=\sigma^2\Delta$,
+\[
+ \pi_n=\frac{\sigma}{n}\,\Delta\sum_{t\ge1}q^t\sqrt{r_t\,u_\Delta(\theta_{t-1})\,S_{t-1}},\qquad
+ \lambda_t^2=r_t\,u_\Delta(\theta_{t-1})\,S_{t-1}/\sigma^2 .
+\]
+$u_\Delta(\theta_{t-1})\le u_\Delta(\theta_0)\le C$ and $S_{t-1}\le S_0$, so dominated
+convergence gives the profit; the error functional is treated in the same way. The formulas
+coincide with Theorem~\ref{bl:thm:ct} after $\xi=2\theta/n$.
+\end{proof}
+
+\begin{corollary}[continuity at $\rho=1$ for fixed $\Delta$]\label{dh:cor:rho}
+As $\rho\uparrow1$, $r_t\to r_n^*(q)$ for every $t$,
+$\pi_n(\rho,\Delta)\to\pi_n(1,\Delta)$ and $\bar V_n(\rho,\Delta)\to\bar V_n(1,\Delta)$.
+\end{corollary}
+\begin{proof}
+$\theta_0\to0$, and by induction $\theta_t\to0$ because $\mu\le m^*<1$. By $\mu(0+)=m^*$,
+$r_t\to 1-m^*$. The terms of the two series are bounded by a constant times $q^t$.
+\end{proof}
+
+\section{Order of limits}\label{bl:sec:limits}
+
+The parameter space has two small quantities, the signal dispersion
+\(1-\rho\) and the auction interval \(\Delta\). The baseline law lives
+on the edge \(\rho=1\). The closed form of Section~\ref{bl:sec:ct} lives on
+the edge \(\Delta=0\), understood as the continuous-time game.
+
+\begin{theorem}[the two edges]\label{bl:thm:edges}
+Fix \(\nu,\sigma,\Sigma_0\) and \(n\ge2\).
+\begin{enumerate}
+\item \emph{Monopoly.} For \(n=1\) and all \(\rho\in(0,1]\),
+ \(\Delta>0\): \(\pi_1(\rho,\Delta)=\sqrt\rho\,\pi_1(1,\Delta)\) and
+ \(\bar V_1(\rho,\Delta)/\Sigma_0=(1-\rho)+\rho f_1(q)\). Both are
+ jointly continuous, and
+ \(\bar V_1/\Sigma_0\to1-\tfrac23\rho\) as \(\Delta\downarrow0\).
+\item \emph{Edge \(\rho=1\).}
+ \(\pi_n(1,\Delta)=\Theta(\sqrt\Delta)\) and
+ \(f_n=\Theta(\Delta)\) as \(\Delta\downarrow0\).
+\item \emph{Edge \(\Delta=0\).} \(\pi_n^c(\rho)>0\) and
+ \(\bar V_n^c(\rho)/\Sigma_0-(1-\kappa_n)>0\) for every \(\rho<1\), and
+ both tend to \(0\) as \(\rho\uparrow1\), at rates
+ \(\sqrt{1-\rho}\) and \(1-\rho\) for \(n\ge3\) and with an additional
+ factor \(\ln\tfrac1{1-\rho}\) for \(n=2\).
+\item \emph{Corner.} The iterated limits of the rent agree:
+ \(\lim_{\rho\uparrow1}\pi_n^c(\rho)=0=\lim_{\Delta\downarrow0}\pi_n(1,\Delta)\).
+ The rates do not: on the edge \(\Delta=0\) the rent at fixed
+ \(\rho<1\) is positive, and so is the tradable error with \(n\ge2\)
+ insiders, whereas on the edge \(\rho=1\) both vanish with
+ \(\Delta\). The discrete values at fixed
+ \(\rho<1\) converge to those of the edge \(\Delta=0\)
+ (Corollary~\ref{dh:cor:limit}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) is the baseline monopoly with prior variance \(\rho\Sigma_0\), by
+Lemma~\ref{bl:lem:tradable}. (2) is the baseline expansion. (3) and (4)
+follow from Corollary~\ref{bl:cor:duopoly} and Proposition~\ref{bl:prop:n3}.
+\end{proof}
+
+The interior of the parameter space is covered by the recursion
+\eqref{bl:eq:rec}. Its two edges are approached continuously: by
+Corollary~\ref{dh:cor:limit} as \(\Delta\downarrow0\) at fixed
+\(\rho<1\), and by Corollary~\ref{dh:cor:rho} as \(\rho\uparrow1\) at
+fixed \(\Delta\). On the edge \(\Delta=0\) rent descent is a theorem:
+\(\sqrt{n+1}\,\pi_{n+1}^c(\rho)<\sqrt n\,\pi_n^c(\rho)\) for all \(n\ge1\)
+and \(\rho\in(0,1)\) (Theorem~\ref{rd:thm:descent}), and descent of the
+discrete values follows for all sufficiently small \(\Delta\) at fixed
+\(\rho\) and fixed pool size (Corollary~\ref{rd:cor:cons}). Two
+properties of the interior are numerical.
+
+\begin{numresult}[interior]\label{bl:num:interior}
+On the grid of Section~\ref{bl:sec:numerics}:
+(a) \(\pi_n(\rho,\Delta)>\pi_{n+1}(\rho,\Delta)\) at every grid point;
+(b) near the corner the crossover between the two regimes is governed
+by the ratio \((1-\rho)/(\nu\Delta)\).
+\end{numresult}
+
+\begin{corollary}[what survives of the one-insider law]\label{bl:cor:law}
+Consider observable entry at cost \(k\) from a pool of \(N\ge2\), with
+pure or sequential entry. For \(\rho<1\) the limit
+\(\lim_{\Delta\downarrow0}\) is the value in the continuous-time game of
+Theorem~\ref{bl:thm:ct} (Corollary~\ref{dh:cor:limit}), and
+\(\lim_{\rho\uparrow1}\) at fixed \(\Delta>0\) is the value at
+\(\rho=1\) (Corollary~\ref{dh:cor:rho}). Mixed-strategy entry is
+excluded.
+\begin{enumerate}
+\item \emph{Window.} At fixed \(\rho<1\) the one-insider equilibrium
+ obtains if and only if
+ \[
+  \pi_2^c(\rho)<k<\sqrt\rho\,\Gmax .
+ \]
+ The window is nonempty for every \(\rho\), and its lower edge is
+ strictly positive. The baseline statement that every cost
+ \(0<k<\Gmax\) lies in the window for all small \(\Delta\) is false for
+ every \(\rho<1\): it fails for \(k\le\pi_2^c(\rho)\).
+\item \emph{Fixed cost: robust.} For every fixed
+ \(0<k<\Gmax\) there is \(\bar\rho(k)<1\) such that the window holds on
+ the edge \(\Delta=0\) for all \(\rho\in(\bar\rho(k),1)\), and there
+ \[
+  \frac{\bar V}{\Sigma_0}=1-\tfrac23\rho\ \xrightarrow[\rho\uparrow1]{}\ \tfrac13 .
+ \]
+ Thus
+ \(\lim_{\rho\uparrow1}\lim_{\Delta\downarrow0}\bar V/\Sigma_0=\lim_{\Delta\downarrow0}\lim_{\rho\uparrow1}\bar V/\Sigma_0=\tfrac13\)
+ at fixed \(k\). For small \(k\),
+ \(1-\bar\rho(k)\) is of order \((k/\Gmax)^2\) up to a logarithmic
+ factor.
+\item \emph{Zero-cost corner: not robust.} For \(\rho<1\),
+ \(\lim_{k\downarrow0}\lim_{\Delta\downarrow0}\bar V/\Sigma_0=\bar V_N^c(\rho)/\Sigma_0\),
+ because all \(N\) enter once \(k<\pi_N^c(\rho)\). Hence
+ \[
+  \lim_{\rho\uparrow1}\ \lim_{k\downarrow0}\ \lim_{\Delta\downarrow0}\frac{\bar V}{\Sigma_0}=0
+  \qquad\text{while}\qquad
+  \lim_{k\downarrow0}\ \lim_{\Delta\downarrow0}\ \lim_{\rho\uparrow1}\frac{\bar V}{\Sigma_0}=\frac13 .
+ \]
+ The value \(\tfrac13\) of the iterated limit in which trading becomes
+ continuous first and the cost vanishes second is a property of the
+ knife edge \(\rho=1\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) The pure and sequential entry analysis uses only rent descent,
+\(\pi_n^c(\rho)>\pi_{n+1}^c(\rho)\) for all \(n\ge1\), which is
+Theorem~\ref{rd:thm:descent}; \(\pi_2^c>0\) by Theorem~\ref{bl:thm:ct}
+and \(\pi_2^c<\pi_1^c\) by Proposition~\ref{bl:prop:window}. (2) \(\pi_2^c(\rho)\to0\) and
+\(\sqrt\rho\,\Gmax\to\Gmax\); the error is
+Theorem~\ref{bl:thm:edges}(1); the order of \(1-\bar\rho\) is the
+inversion of Corollary~\ref{bl:cor:duopoly}. (3) By descent the entry
+count is \(N\) for \(k<\pi_N^c(\rho)\), and
+\(\bar V_N^c(\rho)/\Sigma_0\to0\) by Theorem~\ref{bl:thm:edges}(3); at
+\(\rho=1\) the baseline gives \(\tfrac13\).
+\end{proof}
+
+\begin{remark}[reading]\label{bl:rem:reading}
+For a given research cost, a
+small amount of signal dispersion does not admit a second insider, and
+the residual error moves continuously from \(\tfrac13\) to
+\(1-\tfrac23\rho\). What dispersion changes is the scale of the cost
+below which the monopoly breaks: with identical signals that scale is
+\(\sqrt\Delta\) and vanishes with the clock, and with dispersed signals
+it is \(\sqrt{1-\rho}\) up to a logarithm and does not. Speeding up the
+exchange protects the monopoly only down to costs of that order.
+A second difference is informational: with dispersed signals a second
+entrant brings new information, \(\kappa_2>\kappa_1\), so the comparison
+of errors across entry counts includes the unlearnable part
+\(1-\kappa_n\) as well as the trading part.
+\end{remark}
+
+\section{Nonlinear strategies}\label{bl:sec:nonlinear}
+
+\subsection{Deviations}
+
+\begin{proposition}[no profitable nonlinear deviation]\label{bl:prop:nodev}
+In the baseline equilibrium (\(\rho=1\)), in the continuous-time
+equilibrium of Theorem~\ref{bl:thm:ct}, and in every discrete equilibrium
+that satisfies \eqref{bl:eq:H}, the best response of an insider to the
+linear profile and the linear pricing rule is the linear rule, among all
+admissible strategies: adapted, path-dependent, randomized or nonlinear.
+For \(\rho<1\) it is unique. In discrete time with \(\rho<1\) the
+conditions \eqref{bl:eq:H} hold by Theorem~\ref{dh:thm:H}, so the
+statement applies to the equilibrium of Corollary~\ref{dh:cor:eq}.
+\end{proposition}
+\begin{proof}
+This is Proposition~\ref{bl:prop:verify} and the sufficiency part of
+Theorem~\ref{bl:thm:ct}; at \(\rho=1\) it is the baseline verification
+argument. The reason is structural. Against a linear pricing rule and
+linear rivals the insider controls a linear Gaussian system with a
+quadratic objective, and by Lemma~\ref{bl:lem:state} his beliefs depend on
+his past orders only through the displacement \(d\).
+\end{proof}
+
+The linear class is therefore closed under best responses, and the open
+question is not whether a nonlinear deviation pays but whether other
+equilibria exist, in which the pricing rule itself is nonlinear.
+
+\subsection{First-order rigidity of the one-shot game}
+
+Consider a single auction with \(n\ge1\) insiders who know
+\(v\sim\mathcal N(0,1)\), noise \(u\sim\mathcal N(0,1)\), and a
+symmetric pure strategy \(X:\mathbb R\to\mathbb R\). Units are chosen so
+that both variances are one. The market maker sets
+\(P_X(y)=\E[v\mid nX(v)+u=y]\). An insider who faces rivals using \(X\)
+maximizes \(\E_u[(v-P_X(x+(n-1)X(v)+u))x]\). The price \(P_X\) is \(C^\infty\) and of linear growth for every Borel
+\(X\) (Lemma~\ref{nu:lem:bayes-smooth}), and every symmetric pure
+equilibrium with \(\E_u|P_X'(nX(v)+u)|<\infty\) satisfies
+\begin{equation}\label{bl:eq:Eop}
+ \mathcal E(X)(v):=v-\E_uP_X\bigl(nX(v)+u\bigr)-X(v)\,\E_uP_X'\bigl(nX(v)+u\bigr)=0 .
+\end{equation}
+The linear equilibrium is \(X^*(v)=\beta v\), \(P(y)=\lambda y\) with
+\(\beta=n^{-1/2}\) and \(\lambda=\sqrt n/(n+1)\). This game is the first
+auction of the dynamic model when continuation is ignored, and the whole
+model in the limit \(q\downarrow0\).
+
+\begin{theorem}[rigidity]\label{bl:thm:rigid}
+Let \(g\) be a polynomial and \(X_\varepsilon=\beta v+\varepsilon g\).
+Then
+\[
+ \frac{d}{d\varepsilon}\mathcal E(X_\varepsilon)\Big|_{\varepsilon=0}=-(n+1)\lambda\,(g-Mg),
+\]
+where \(M\) is a linear operator on polynomials that maps polynomials of
+degree at most \(k\) to polynomials of degree at most \(k\), and acts on
+the leading coefficient of degree \(k\) by multiplication with
+\begin{equation}\label{bl:eq:mu}
+ \mu_k=\Bigl(\frac n{n+1}\Bigr)^{k-1}\,\frac{n^2-k^2}{(n+1)^2},\qquad k=0,1,2,\dots
+\end{equation}
+For all \(n\ge1\) and \(k\ge0\), \(\mu_k\le\tfrac n{n+1}<1\). Hence
+\(g-Mg=0\) has only the solution \(g=0\) among polynomials, and there is
+no family of symmetric equilibria
+\(X_\varepsilon=\beta v+\varepsilon g+o(\varepsilon)\) with a nonzero
+polynomial \(g\) of any degree along which \(\mathcal E\) is
+differentiable at \(\varepsilon=0\) with the derivative above. In particular a quadratic or cubic term
+in the price function cannot be sustained to first order.
+\end{theorem}
+
+\begin{proof}
+\emph{Price response.} The posterior of \(v\) given \(y\) at
+\(\varepsilon=0\) is \(\mathcal N(\lambda y,\varsigma^2)\) with
+\(\varsigma^2=1-n\beta\lambda=1/(n+1)\). Differentiating Bayes' rule,
+the likelihood \(\varphi(y-n\beta v-n\varepsilon g(v))\) has
+\(\varepsilon\)-derivative \(n g(v)(y-n\beta v)\) times itself, so
+\(P_{X_\varepsilon}(y)=\lambda y+\varepsilon\psi(y)+o(\varepsilon)\) with
+\[
+ \psi(y)=n\,\E\bigl[(v-\lambda y)\,g(v)\,(y-n\beta v)\mid y\bigr]
+ =n\,\E\Bigl[\zeta\Bigl(\frac{y}{n+1}-n\beta\zeta\Bigr)g(\lambda y+\zeta)\Bigr],\qquad\zeta\sim\mathcal N(0,\varsigma^2).
+\]
+Stein's identity \(\E[\zeta f(\zeta)]=\varsigma^2\E f'(\zeta)\), applied
+once and twice, gives
+\begin{equation}\label{bl:eq:psi}
+ \psi(y)=\frac{n}{(n+1)^2}\,y\,\E g'(\lambda y+\zeta)-\frac{n^2\beta}{n+1}\,\E g(\lambda y+\zeta)-\frac{n^2\beta}{(n+1)^2}\,\E g''(\lambda y+\zeta).
+\end{equation}
+If \(g\) has degree \(k\) with leading coefficient one, \(\psi\) has
+degree at most \(k\) and the coefficient of \(y^k\) is
+\[
+ c_k=\frac{n}{(n+1)^2}k\lambda^{k-1}-\frac{n^2\beta}{n+1}\lambda^k
+ =\lambda^{k-1}\,\frac{n\,(k-n)}{(n+1)^2},
+\]
+using \(n\beta\lambda=n/(n+1)\).
+
+\emph{Linearized equilibrium condition.} Differentiating
+\eqref{bl:eq:Eop} at \(\varepsilon=0\),
+\[
+ \frac{d}{d\varepsilon}\mathcal E=-(n+1)\lambda\,g(v)-\E_u\psi(n\beta v+u)-\beta v\,\E_u\psi'(n\beta v+u),
+\]
+so that
+\(Mg(v)=-\bigl[\E_u\psi(n\beta v+u)+\beta v\,\E_u\psi'(n\beta v+u)\bigr]/((n+1)\lambda)\).
+Gaussian averaging preserves degree and leading coefficients, so
+\(Mg\) has degree at most \(k\) and its coefficient of \(v^k\) is
+\[
+ \mu_k=-\frac{c_k\bigl[(n\beta)^k+k\beta(n\beta)^{k-1}\bigr]}{(n+1)\lambda}
+ =-\frac{\lambda^{k-2}(n\beta)^{k-1}\beta\,n\,(k-n)(k+n)}{(n+1)^3}.
+\]
+With \((n\beta\lambda)^{k-2}=(n/(n+1))^{k-2}\) and
+\(n\beta\cdot\beta\cdot n=n\) this is \eqref{bl:eq:mu}.
+
+\emph{Spectrum.} In the monomial basis \(M\) is triangular with
+diagonal \((\mu_k)\). For \(k\ge n\), \(\mu_k\le0\). For
+\(1\le k<n\), \(0<\mu_k\le n^2/(n+1)^2\). For \(k=0\),
+\(\mu_0=n/(n+1)\). Hence \(1-\mu_k\ge1/(n+1)\) for all \(k\), the
+restriction of \(I-M\) to polynomials of degree at most \(K\) is
+invertible for every \(K\), and \(g=Mg\) forces \(g=0\). If
+\(X_\varepsilon\) were equilibria, \(\mathcal E(X_\varepsilon)=0\) for
+all \(\varepsilon\) would give \(g=Mg\).
+\end{proof}
+
+\begin{remark}[scope of the rigidity theorem]\label{bl:rem:rigid}
+The theorem is local, first order, static and restricted to symmetric
+pure strategies with polynomial perturbations. It does not exclude
+equilibria far from the linear one, asymmetric or mixed equilibria, or
+deformations that are not differentiable in \(\varepsilon\). For
+\(n=1\) global uniqueness of the one-shot equilibrium has been studied
+directly: \citet{rochetvila1994} prove uniqueness in the variant where
+the insider observes the noise, and \citet{mclennan2017} treat the original game under regularity restrictions; \citet{lambertostrovskypanov2018} characterize
+linear equilibria of general multi-insider Gaussian information structures.
+\citet{monteirotourky2026} complete \citet{mclennan2017} and prove
+uniqueness among Borel-measurable strategies for \(n=1\).
+We know of no
+global result for \(n\ge2\). The spectrum \eqref{bl:eq:mu} is the
+first-order statement for that case, and Theorem~\ref{nu:thm:main} is a
+local one: \(X^*\) is the only symmetric pure-strategy equilibrium in an
+explicit ball of a weighted \(C^2\) norm around it.
+Theorem~\ref{mr:thm:radii} enlarges the ball to radius \(0.10\) for
+\(n=1\) and \(0.045\) for \(n=2\) by a computer-assisted estimate.
+Section~\ref{mt:sec:mt} shows that the saturation argument of
+\citet{monteirotourky2026} does not extend to \(n\ge2\) and gives the
+sharp inequality that replaces it for continuous symmetric equilibria
+(Theorem~\ref{mt:thm:main}). The best-response
+map itself has linearization
+\(\tfrac12\bigl((n+1)M-(n-1)I\bigr)\), with diagonal
+\(\nu_k=\tfrac12((n+1)\mu_k-(n-1))\); its modulus exceeds one for
+\(n\ge2\) in high degrees, so best-response iteration is not a
+contraction, although the equilibrium is rigid. A dynamic counterpart,
+in which the perturbation is a nonlinear Markov strategy in the gap and
+the filter is no longer Gaussian, is open in general; Section~\ref{nu:sec:dynamic}
+proves two restricted statements and describes the obstruction, and for
+one insider Sections~\ref{dn:sec:ct} and~\ref{dn:sec:dt} prove uniqueness
+among smooth Markov pricing rules in continuous time and in three
+discrete-time classes.
+\end{remark}
+
+\begin{theorem}[local nonlinear uniqueness; proof in Appendix~\ref{app:nonlinear_uniqueness}]\label{bl:thm:local-unique}
+Let \(n\ge1\) and let \(\mathcal W\) be the space of \(g\in C^2(\mathbb R)\)
+with \(\|g\|_{\mathcal W}:=\max\{\sup|g|,\ \sup\sqrt{1+w^2}\,|g'(w)|,\
+\sup(1+w^2)|g''(w)|\}<\infty\). There is an explicit
+\(r_{\mathrm{uniq}}(n)>0\), given in \eqref{nu:eq:radii} and tabulated in
+Table~\ref{nu:tab:radii} (\(5.4\times10^{-6}\) for \(n=2\)), such that
+every symmetric pure-strategy equilibrium \(X^*+g\) with
+\(\|g\|_{\mathcal W}<r_{\mathrm{uniq}}(n)\) has \(g=0\). For
+\(n\in\{1,2,3,4,5,6,8,10\}\) the same conclusion holds for
+\(\|g\|_{\mathcal W}\le r_n\) with \(r_1=0.10\), \(r_2=0.045\),
+\(r_3=0.025\), \(r_4=0.016\), \(r_5=0.011\), \(r_6=0.008\),
+\(r_8=0.0044\), \(r_{10}=0.0026\); this part is computer-assisted
+(Theorems~\ref{mr:thm:criterion} and~\ref{mr:thm:radii}). The proof of
+the first part
+(Theorem~\ref{nu:thm:main}) rests on the form of \(M\) in the Hermite
+basis, \(Mh_k=\mu_kh_k+\tau_kh_{k-2}\) with
+\(\tau_k=(\tfrac n{n+1})^{k-1}(n-k)\sqrt{k(k-1)}/(n+1)^2\)
+(Theorem~\ref{nu:thm:hermite-bidiag}), which gives
+\(\|(I-M)^{-1}\|\le\Upsilon_0(n)\) on \(L^2(\gamma)\) with equality
+\(\Upsilon_0(2)=3\) (Theorem~\ref{nu:thm:upsilon}).
+\end{theorem}
+The neighbourhood is small and is a ball of \(\|\cdot\|_{\mathcal W}\):
+perturbations that grow at infinity, neighbourhoods in \(L^2\) or Sobolev
+norms, and asymmetric or mixed profiles are not covered
+(Remark~\ref{nu:rem:main} and Proposition~\ref{nu:prop:tail-inversion}).
+
+\subsection{A binary value: an economy without a linear class}
+
+When \(v\in\{-1,+1\}\) with equal probability the linear class is not
+available: the posterior is not Gaussian, the public state is the
+log-odds \(\Lambda_t\), the price is \(m_t=\tanh(\Lambda_t/2)\), and a
+symmetric Markov strategy is a function \(X(\Lambda)\) for the type
+\(v=+1\), with \(-X(-\Lambda)\) for the type \(v=-1\). Bayes' rule is
+\[
+ \Lambda_t=\Lambda_{t-1}+\frac{n\,(X_+-X_-)\bigl(2y_t-n(X_++X_-)\bigr)}{2s^2},\qquad
+ X_+=X(\Lambda_{t-1}),\quad X_-=-X(-\Lambda_{t-1}),
+\]
+and the type \(+1\) solves
+\(W(\Lambda)=\max_x\E_u[x(1-m')+qW(\Lambda')]\) with
+\(y=x+(n-1)X(\Lambda)+u\). The model-free ceiling on aggregate profit,
+\(s\,q/\sqrt{1-q^2}\) per unit of prior standard deviation, holds for
+this economy as for every other. The equilibrium is computed numerically
+(Section~\ref{bl:sec:numerics}); it is a test of whether the rent ordering
+and the \(\sqrt\Delta\) scale of the duopoly rent depend on the Gaussian
+linear structure. Chapter~\ref{ch:nongaussian} extends the dynamic
+comparison to \(n=4\) and treats general non-Gaussian laws.
+
+The one-shot version can be solved exactly.
+
+\begin{proposition}[one-shot binary auction]\label{bl:prop:binary}
+Let \(v=\pm1\) with equal probability, \(u\sim\mathcal N(0,s^2)\), and
+let \(n\ge1\) insiders know \(v\). Among symmetric pure profiles
+\(x(\pm1)=\pm a\), \(a>0\), there is exactly one equilibrium,
+\[
+ a_n=\frac{s}{\sqrt n},\qquad P(y)=\tanh\Bigl(\frac{\sqrt n\,y}{s}\Bigr),\qquad
+ \pi_n=\frac{s}{\sqrt n}\,\mathrm{m}(n),\qquad \E(v-P)^2=\mathrm m(n),
+\]
+where \(\mathrm m(t):=1-\E\tanh\bigl(t+\sqrt t\,Z\bigr)\),
+\(Z\sim\mathcal N(0,1)\). The best response is the unique global
+maximizer over all real orders. The trading intensity \(a_n\) coincides
+with the Gaussian one, the profit \(\pi_n\) is strictly decreasing in
+\(n\), and the residual variance \(\mathrm m(n)\) decays exponentially
+in \(n\), against \(1/(n+1)\) in the Gaussian case.
+\end{proposition}
+\begin{proof}
+Given \(a\), the log-likelihood ratio of the flow is \(2nay/s^2\), so
+\(P(y)=\tanh(nay/s^2)\). An insider of type \(+1\) facing rivals at
+\((n-1)a\) earns \(x\,G(x)\) with
+\(G(x)=\E_u\bigl[1-\tanh\bigl(na(x+(n-1)a+u)/s^2\bigr)\bigr]\). The
+function \(1-\tanh z=2/(1+e^{2z})\) is log-concave, and a Gaussian
+average of translates of a log-concave function is log-concave
+(Pr\'ekopa), so \(\ln x+\ln G(x)\) is strictly concave on \(x>0\). For
+\(x<0\) the payoff is negative. The first-order condition therefore
+characterizes the global best response. At \(x=a\) the argument of the
+hyperbolic tangent is \(\ell=na(na+u)/s^2\sim\mathcal N(t,t)\) with
+\(t=n^2a^2/s^2\). For such a variable
+\(\E\tanh\ell=\E\tanh^2\ell\), because \(2\ell\) is a log-likelihood
+ratio under its own hypothesis. Hence
+\(\E\operatorname{sech}^2\ell=1-\E\tanh\ell\) and the first-order
+condition \(G(a)+aG'(a)=0\) reads
+\[
+ \bigl(1-\E\tanh\ell\bigr)\Bigl(1-\frac{na^2}{s^2}\Bigr)=0 ,
+\]
+whose only root is \(a^2=s^2/n\), so \(t=n\). The profit is
+\(a\,G(a)\), and \(\E(v-P)^2=1-\E\tanh^2\ell=\mathrm m(n)\). The
+function \(\mathrm m\) is the minimum mean-square error of a binary
+input in Gaussian noise at signal-to-noise ratio \(t\); it is strictly
+decreasing with \(\mathrm m(t)\le e^{-t/2}\), which gives the last two
+statements.
+\end{proof}
+
+Mixed and asymmetric equilibria of the binary auction are not excluded
+by this argument.
+
+\section{Numerical verification}\label{bl:sec:numerics}
+
+All computations use units \(\nu=\sigma=\Sigma_0=1\), so that
+\(\Gmax=1/\sqrt2\). The computations cover the heterogeneous-signal recursion
+(Sections~\ref{bl:sec:hetero}--\ref{bl:sec:limits}), the rigidity
+operator and the one-shot binary auction (Theorem~\ref{bl:thm:rigid} and
+Proposition~\ref{bl:prop:binary}), and the dynamic binary auction. The
+scripts are not part of the public repository.
+
+\subsection{Heterogeneous signals}
+
+\emph{Method.} For each \((n,\Delta)\) the equilibrium curve
+\(r=R(\theta)\) of \eqref{bl:eq:rec} is computed by backward iteration from
+the asymptotic regime of Proposition~\ref{bl:prop:saddle}, with a burn-in
+that contracts the seeding error below rounding, and the path for a
+given \(\rho\) is then generated forward along the curve. The grid is
+\(n\in\{2,3,4,5\}\),
+\(\Delta\in\{1,\allowbreak\tfrac14,\allowbreak\tfrac1{16},\allowbreak\tfrac1{64},\allowbreak\tfrac1{256},\allowbreak\tfrac1{1024}\}\),
+\(\rho\in\{0.05,\allowbreak 0.2,\allowbreak 0.5,\allowbreak 0.8,\allowbreak 0.9,\allowbreak 0.95,\allowbreak 0.99,\allowbreak 0.999,\allowbreak 0.9999,\allowbreak 0.99999,\allowbreak 1\}\).
+
+\emph{Accuracy.} The largest residual of \eqref{bl:eq:rec} along any path
+is \(9.6\times10^{-11}\). At \(\rho=1\) the path sum reproduces the
+baseline closed form to \(8\times10^{-16}\). The continuous-time
+quadrature for \(n=2\) agrees with the exponential-integral formula of
+Corollary~\ref{bl:cor:duopoly} to \(2.7\times10^{-13}\). As
+\(\theta\downarrow0\) the curve tends to the baseline root:
+\(|R(10^{-10})-r_n^*(q)|\le1.1\times10^{-6}\), the largest value
+occurring for \(n=2\), \(\Delta=\tfrac1{1024}\), where \(R\) approaches
+its limit like a fractional power of \(\theta\).
+
+\emph{Independent test of the first-order condition.} The recursion was
+checked without using its derivation. For \(n\in\{2,3\}\),
+\(\rho\in\{0.5,0.9,0.99\}\), \(\Delta\in\{1,\tfrac1{16},\tfrac1{256}\}\),
+the expected profit of an insider who scales his intensity by
+\(1+\eta\), at all dates or at a single date, was computed by exact
+covariance propagation. The relative derivative at \(\eta=0\) is at
+most \(9\times10^{-11}\) and every second derivative is negative. A
+separate computation of the best response over all adapted strategies,
+by Kalman filtering and a Riccati recursion, gains at most
+\(2.4\times10^{-14}\) relative to \(\pi_n\).
+
+\emph{Conditions \eqref{bl:eq:H}.} On the whole grid
+\(\max_tK_t\le0.4844<1\), and
+\(\min_t4\tilde A_tC_t/(B_t\phi_{t-1}r_t)^2\ge1\), with equality only at
+\(\rho=1\).
+
+\begin{table}[!htbp]\centering\small
+\caption{Duopoly rent \(\pi_2(\rho,\Delta)\). The last column is the
+closed form of Corollary~\ref{bl:cor:duopoly}; the last row is the baseline
+\(\rho=1\).}\label{bl:tab:pi2}
+\begin{tabular}{lrrrrr}
+\toprule
+\(\rho\) & \(\Delta=1\) & \(\Delta=\tfrac1{16}\) & \(\Delta=\tfrac1{256}\) & \(\Delta=\tfrac1{1024}\) & \(\Delta=0\)\\
+\midrule
+0.5 & 0.100425 & 0.249848 & 0.269196 & 0.270272 & 0.270633\\
+0.9 & 0.113922 & 0.249008 & 0.250538 & 0.250265 & 0.250170\\
+0.99 & 0.114581 & 0.202648 & 0.147643 & 0.139083 & 0.135632\\
+0.999 & 0.114564 & 0.182921 & 0.090437 & 0.071776 & 0.061020\\
+0.99999 & 0.114559 & 0.174986 & 0.060074 & 0.033597 & 0.009741\\
+1 & 0.114559 & 0.174351 & 0.056256 & 0.028552 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]\centering\small
+\caption{Lifetime-weighted error \(\bar V_n/\Sigma_0\) at
+\(\Delta=\tfrac1{1024}\); continuous-time value in parentheses.}\label{bl:tab:V}
+\begin{tabular}{lrrrr}
+\toprule
+\(\rho\) & \(n=1\) & \(n=2\) & \(n=3\) & \(n=5\)\\
+\midrule
+0.5 & 0.66726 & 0.51442 (0.51376) & 0.40308 (0.40224) & 0.27789 (0.27683)\\
+0.99 & 0.34118 & 0.02078 (0.01859) & 0.00906 (0.00744) & 0.00509 (0.00381)\\
+1 & 0.33452 & 0.00207 & 0.00145 & 0.00121\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Findings.}
+\begin{enumerate}
+\item Table~\ref{bl:tab:pi2} shows both edges. Along each row with
+ \(\rho<1\) the rent converges to the positive continuous-time value;
+ along the last row it vanishes like \(\sqrt\Delta\). Down each column
+ it converges to the baseline value. The convergence is far from
+ uniform: at \(\rho=0.99999\) and \(\Delta=\tfrac1{1024}\) the rent is
+ still \(3.45\) times its continuous-time limit.
+\item Rent descent \(\pi_n>\pi_{n+1}\) holds at every grid point
+ (\(n=1,\dots,4\)) and for the continuous-time values at 54 values of
+ \(\rho\in[0.01,0.9999]\) (\(n=1,\dots,7\)). For the continuous-time
+ values it is proved for all \(n\) and \(\rho\) in
+ Theorem~\ref{rd:thm:descent}; for the discrete values at a given
+ \(\Delta>0\) it is numerical. The smallest relative
+ margins \((\pi_n-\pi_{n+1})/\pi_n\) are \(0.315,0.205,0.155,0.125\) in
+ discrete time and \(0.350,0.196,0.142,0.112,0.092,0.079,0.069\) in
+ continuous time.
+\item The supremum of \(\pi_2^c/\pi_1^c\) is
+ \(\tfrac{\sqrt2}2e^{1/2}E_1(\tfrac12)=0.652596\), approached as
+ \(\rho\downarrow0\). In discrete time the ratio reaches \(0.6847\) at
+ \(\Delta=1\), \(\rho=0.05\), so the continuous-time supremum does not
+ bound the discrete ratio.
+\item As \(\rho\uparrow1\),
+ \(\pi_2^c=\sqrt{1-\rho}\,\bigl(\tfrac14\ln\tfrac1{1-\rho}+\tfrac14(\ln4-\gamma_{\mathrm E})\bigr)(1+o(1))\);
+ a fit gives the coefficients \(0.249992\) and \(0.202382\) against
+ \(0.25\) and \(0.202270\). For \(n\ge3\),
+ \(\pi_n^c\approx C_n\sqrt{1-\rho}\) with the constants of
+ Table~\ref{bl:tab:In}; the ratio of the direct value to the asymptote at
+ \(\rho=0.99999\) is \(0.985\) for \(n=3\) and above \(0.998\) for
+ \(n\ge4\).
+\item Near the corner, along \(\rho=1-x\Delta\), the ratio
+ \(\pi_n(\rho,\Delta)/\pi_n^c(\rho)\) stabilizes as
+ \(\Delta\downarrow0\) (for \(n=2\): about \(1.18\) at \(x=1\) and
+ \(1.03\) at \(x=10\)). The ratio \(\pi_2(\rho,\Delta)/\pi_2(1,\Delta)\)
+ does not: it drifts like \(\ln(1/\Delta)\), in line with the logarithm
+ of Corollary~\ref{bl:cor:duopoly}. For \(n\ge3\) it appears to converge.
+ Item (b) of Numerical result~\ref{bl:num:interior} is to be read with this
+ qualification.
+\end{enumerate}
+
+\begin{table}[!htbp]\centering\small
+\caption{Constants of Proposition~\ref{bl:prop:n3}, and \(C_n\) in
+\(\pi_n^c\approx C_n\sqrt{1-\rho}\) at unit parameters.}\label{bl:tab:In}
+\begin{tabular}{lrrrrrr}
+\toprule
+\(n\) & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+\(I_n\) & 1.7762066 & 1.2533141 & 1.0751942 & 0.9849701 & 0.9303643 & 0.8937338\\
+\(J_n\) & 0.9375657 & 0.6556795 & 0.5584112 & 0.5089034 & 0.4788698 & 0.4586963\\
+\(C_n\) & 0.558208 & 0.271350 & 0.172031 & 0.122359 & 0.093017 & 0.073894\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Rigidity and the one-shot binary auction}
+
+The operator \(M\) was computed in exact arithmetic on monomials of
+degree \(k\le10\) for \(n\le6\): it is triangular with diagonal
+\eqref{bl:eq:mu} in every case, the eigenvalue closest to one is
+\(\mu_0=n/(n+1)\), and \(I-M\) on polynomials of degree at most ten has
+smallest singular value at least \(0.139\) in the Hermite basis. A
+finite-difference computation of the true nonlinear best response to
+\(X_\varepsilon=\beta v+\varepsilon v^k\), with the price obtained from
+Bayes' rule by quadrature, reproduces the linearization with an error
+that is first order in \(\varepsilon\) (for \(n\le3\), \(k\le5\),
+\(|v|\le2.5\); the constants grow quickly with \(k\)). For
+Proposition~\ref{bl:prop:binary}, a scan over \(a\) and over all real
+orders at \(n\le6\) and \(s^2\in\{0.01,0.1,1,10\}\) finds a single
+fixed point, equal to \(s/\sqrt n\) to \(4\times10^{-15}\). At
+\(s=1\) the profits are
+\(\pi_1,\dots,\pi_6=0.449600,\,0.163355,\,0.071775,\,0.034299,\,0.017201,\,0.008904\),
+against \(0.5,\,0.235702,\,0.144338,\,0.1,\,0.074536,\,0.058321\) for a
+Gaussian value of the same variance.
+
+\subsection{The dynamic binary auction}
+
+\emph{Method.} The symmetric Markov equilibrium in the public log-odds
+is computed for \(n\in\{1,2,3\}\) and \(\Delta=2^{-j}\),
+\(j=0,\dots,12\), on a grid of 321 points in
+\(\Lambda\in[-16,16]\) with 40 Gauss--Hermite nodes, by a Newton
+iteration on the strategy with an inner dynamic program for the best
+response. All 39 cases converge. The Bellman and first-order
+residuals are below \(10^{-14}\). A direct maximization of the
+discretized objective moves the standardized order
+\(X/\sqrt\Delta\) by at most \(3.3\times10^{-4}\), \(1.4\times10^{-3}\)
+and \(3.6\times10^{-3}\) for \(n=1,2,3\) on \(|\Lambda|\le10\), and a wide
+scan over real orders at nine states finds a single maximum. Changing the grid, the
+range (\(\pm22\)) or the quadrature (80 nodes) moves profits by at most
+\(3.8\times10^{-4}\) and errors by at most \(1.1\times10^{-3}\) in
+relative terms; damped best-response iteration did not converge and was
+not used. Several starting points lead to
+the same solution where they converge; a start at twice the Gaussian
+intensity often does not converge. Aggregate profit stays below the
+model-free ceiling in every case (at most \(0.80\) of it). These are
+numerical results about the equilibrium that the iteration finds;
+existence and uniqueness are not proved.
+
+\begin{table}[!htbp]\centering\small
+\caption{Binary value, unit prior variance: per-insider profit and
+lifetime-weighted error; Gaussian linear benchmark in parentheses.}\label{bl:tab:binary}
+\begin{tabular}{lrrrrrr}
+\toprule
+\(\Delta\) & \(\pi_1\) & \(\pi_2\) & \(\pi_3\) & \(\bar V_1\) & \(\bar V_2\) & \(\bar V_3\)\\
+\midrule
+\(1\) & 0.2205 (0.2522) & 0.0760 (0.1146) & 0.0312 (0.0673) & 0.793 & 0.705 & 0.668\\
+\(2^{-4}\) & 0.5277 (0.6477) & 0.1217 (0.1744) & 0.0310 (0.0778) & 0.490 & 0.1255 & 0.0756\\
+\(2^{-8}\) & 0.5619 (0.7030) & 0.0634 (0.0563) & 0.00885 (0.0226) & 0.4736 & 0.0173 & 0.00503\\
+\(2^{-12}\) & 0.5643 (0.7068) & 0.0270 (0.0143) & 0.00223 (0.00571) & 0.4732 & 0.00246 & 0.000316\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Findings.}
+\begin{enumerate}
+\item \emph{Ordering.} \(\pi_1>\pi_2>\pi_3\) at every \(\Delta\), and
+ \(\pi_2/\pi_1\) falls from \(0.345\) at \(\Delta=1\) to \(0.048\) at
+ \(\Delta=2^{-12}\). The monopoly window opens as the clock speeds up,
+ as in the Gaussian economy.
+\item \emph{Monopoly.} \(\pi_1\) converges to about \(0.5642\) and \(\bar V_1\)
+ to about \(0.473\). The continuous-time limit is known in closed form:
+ it is the random-announcement model of \citet{backbaruch2004} (see also
+ \citet{andersonsmith2013,cetin2018}), and
+ Corollary~\ref{ng:cor:binary} gives
+ \(\pi_1=\pi^{-1/2}=0.56419\) and
+ \(\bar V_1=1-4(\sqrt2-1)/\pi=0.47261\) at unit parameters. Convergence
+ of the computed discrete equilibrium values to this limit is observed
+ numerically. What is proved is that the limit is attained, with error
+ \(O(\Delta)\), by exact-pricing \(\varepsilon\)-equilibria of the
+ discrete game (Theorem~\ref{ng:thm:discrete}); exact discrete existence
+ is proved for one auction at every belief and for two auctions with a
+ first-auction position limit (Section~\ref{be:sec:exact}), while
+ longer horizons and convergence of exact discrete equilibria remain
+ open.
+ The limiting error is not \(\tfrac13\): the value one third
+ belongs to the Gaussian prior, and with a binary value the single
+ insider leaves almost half of the prior variance in the price.
+\item \emph{Three insiders.} \(\pi_3/\sqrt\Delta\to0.143\) and
+ \(\bar V_3/\Delta\to1.293\); local log-log slopes are \(0.499\) and
+ \(0.999\) at the fine end. The Gaussian rates \(\sqrt\Delta\) and
+ \(\Delta\) hold.
+\item \emph{Two insiders.} The duopoly does not follow the Gaussian
+ rates on the computed range. The local slope of \(\ln\pi_2\) in
+ \(\ln\Delta\) rises slowly and reaches \(0.319\) at
+ \(\Delta=2^{-12}\), and that of \(\ln\bar V_2\) is about \(0.70\) and
+ falling slowly; \(\pi_2/\sqrt\Delta\) grows from \(0.49\) at
+ \(\Delta=2^{-4}\) to \(1.73\) at \(\Delta=2^{-12}\). At
+ \(\Delta\le2^{-8}\) the binary duopoly rent exceeds the Gaussian one.
+ The rent still vanishes, so the window still opens, but the threshold
+ interval for a given cost is not of order \(k^2\); the formal rate
+ gives order \(k^3\). The exponent does not tend to \(\tfrac12\) with a
+ logarithmic correction. A formal matched expansion gives \(\pi_2\) of
+ order \(\Delta^{1/3}\), with
+ \(\pi_2/\sqrt\Delta\simeq0.440\,(\nu\Delta)^{-1/6}\) at unit parameters
+ (Formal result~\ref{ba:res:main}), and solutions down to
+ \(1-q=10^{-10}\) agree with the constant to \(0.3\%\)
+ (Numerical result~\ref{ba:num:branch}); the local slope \(0.319\) at
+ \(\Delta=2^{-12}\) is consistent with the limit \(\tfrac13\). The
+ proved statements are the bound
+ \(\pi_n\le(\sigma/n)\sqrt{2\ln2\,\bar V_n/\nu}\) for every profile
+ (Corollary~\ref{br:cor:pif}), \(\pi_2=O(\Delta^{1/6})\) under two
+ one-sided structural hypotheses on the equilibrium
+ (Corollary~\ref{bd:cor:A}), and the fourth-order balance of the
+ expansion for profiles with a constant signal size
+ (Theorem~\ref{bd:thm:B}); existence of the equilibrium is open
+ (Section~\ref{ng:sec:duopoly-rate}).
+\item \emph{Shape.} The ratio \(X(\Lambda)/(1-m)\) is far from constant
+ in \(\Lambda\), so the strategy is not linear in the price gap. For
+ \(n=2\) and \(\Delta\le2^{-6}\) the computed strategy of the type
+ \(+1\) is slightly negative at \(\Lambda=6\), where the price is
+ already within \(0.5\) per cent of the value. The scan over all real
+ orders confirms that this order is the best response on the grid. It
+ persists down to \(1-q=10^{-10}\) on finer and wider grids and is the
+ term \(-d'/2\) of the leading-order policy of the formal expansion
+ (Section~\ref{mod:ba}): where the signal size rises with \(|\Lambda|\),
+ a purchase moves the belief to a region in which the remaining
+ information is revealed faster. Profits are insensitive to it.
+\end{enumerate}
+
+\section{Scope, assumptions and open points}\label{bl:sec:scope}
+
+\begin{enumerate}
+\item \emph{Information structure.} Signals are \(s_i=v+\varepsilon_i\)
+ with independent, identically distributed Gaussian errors. Asymmetric
+ precisions, correlated errors, and signals that arrive over time are
+ not treated. Entry is observable and takes place before trading; the
+ entry stage with dispersed signals is used only through the profit
+ function \(\pi_n(\rho,\Delta)\).
+\item \emph{Class.} For \(\rho<1\) the equilibrium is sought among
+ symmetric profiles that are linear in the public surprise of the own
+ signal, with deterministic coefficients. No uniqueness is claimed
+ outside this class.
+\item \emph{Discrete time, \(\rho<1\).} Existence and uniqueness of the
+ equilibrium in the class, the conditions \eqref{bl:eq:H}, convergence
+ to the continuous-time values as \(\Delta\downarrow0\) and continuity at
+ \(\rho=1\) for fixed \(\Delta\) are proved for all \(n\ge2\),
+ \(\Delta>0\) and \(\rho\in(0,1)\) (Section~\ref{dh:sec:normal} to
+ Section~\ref{dh:sec:limit}). Rent descent
+ \(\pi_n(\rho,\Delta)>\pi_{n+1}(\rho,\Delta)\) is proved for
+ \(\Delta<\Delta_0(N,\rho)\) at fixed \(\rho\) and pool size \(N\)
+ (Corollary~\ref{rd:cor:cons}); at a given \(\Delta>0\) it is numerical,
+ and so is the joint crossover in \((1-\rho)/(\nu\Delta)\).
+\item \emph{Continuous time, \(\rho<1\).} Theorem~\ref{bl:thm:ct} is proved
+ within the stated class and admissibility conditions. The filtering
+ steps use the standard innovation representation. Rent descent
+ \(\sqrt{n+1}\,\pi_{n+1}^c<\sqrt n\,\pi_n^c\) is proved for all \(n\ge1\)
+ and \(\rho\in(0,1)\) (Theorem~\ref{rd:thm:descent}).
+\item \emph{Order of limits.} Theorem~\ref{bl:thm:edges} and
+ Corollary~\ref{bl:cor:law} compare the edge \(\rho=1\) of the discrete
+ model with the edge \(\Delta=0\), which is the limit of the discrete
+ games at fixed \(\rho<1\) (Corollary~\ref{dh:cor:limit}).
+ Mixed-strategy entry with dispersed signals is not analysed.
+\item \emph{Nonlinear strategies.} Proposition~\ref{bl:prop:nodev} settles
+ deviations. Theorem~\ref{bl:thm:rigid} is a first-order statement for the
+ one-shot game and Theorems~\ref{nu:thm:main} and~\ref{mr:thm:radii} are local ones in a
+ weighted \(C^2\) ball (radius \(0.045\) for \(n=2\), computer-assisted).
+ Global uniqueness for \(n\ge2\) remains open; Section~\ref{mt:sec:mt}
+ reduces it to a moment inequality and proves a sharp necessary condition. For the
+ dynamic game, Propositions~\ref{nu:thm:levy-cramer}
+ and~\ref{nu:thm:ct-unique} cover two restricted classes, and for one
+ insider Theorems~\ref{dn:thm:unique}, \ref{dn:thm:condaffine}
+ and~\ref{dn:thm:psiaffine} and Corollary~\ref{dn:cor:gap} cover a smooth
+ Markov class in continuous time and three discrete-time classes;
+ uniqueness beyond them remains open.
+ The dynamic binary-value results are numerical and concern Markov strategies
+ in the public belief.
+\item \emph{Relation to earlier work.} The discrete recursion is that of
+ \citet{fosterviswanathan1996} with a geometric deadline, and the
+ continuous-time equilibrium is that of \citet{backcaowillard2000} in a
+ new clock. Under \(t=1-e^{-2\nu T}\) their fixed-horizon solution gives
+ the closed forms \eqref{bl:eq:h}--\eqref{bl:eq:pic}: the inversion of an
+ incomplete gamma function (their Theorem~1 and equation~(42$'$)), the
+ elementary duopoly path (their Corollary~1) and, after multiplication
+ by \(\Gmax\sqrt{\kappa_n}\), the rent \eqref{rd:eq:closed} (their
+ Corollary~3). What is added is the reading for a random deadline, the
+ proof of rent descent and the order-of-limits statements for the entry
+ problem. A targeted search of the later literature on trading with
+ random deadlines found a single informed trader in every paper
+ \citep{backbaruch2004,collindufresnefos2016,cetin2018,corcueradinunno2018,banerjeebreondrish2020},
+ the fixed-horizon results of \citet{choilarsen2026} for several, and
+ concurrent correlated-signal trading with quadratic costs in
+ \citet{armiliocampicetin2026}. A later search added the small-horizon
+ uniqueness result of \citet{qiaozhang2025}, which does not assume a
+ Markovian bridge, and the continuous-time back-running model of
+ \citet{dengheluowang2026}; both have a fixed horizon.
+ Such a search is not exhaustive.
+\end{enumerate}
+
+\endgroup

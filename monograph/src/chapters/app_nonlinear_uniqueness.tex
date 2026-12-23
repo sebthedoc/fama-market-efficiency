@@ -1,0 +1,700 @@
+\chapter{Local nonlinear uniqueness of the linear equilibrium}\label{app:nonlinear_uniqueness}
+
+% ===== module nu =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+\providecommand{\HS}{}\renewcommand{\HS}{\mathrm{HS}}
+\providecommand{\id}{}\renewcommand{\id}{\mathrm{id}}
+\providecommand{\ip}{}\renewcommand{\ip}[2]{\langle #1, #2 \rangle}
+\providecommand{\br}{}\renewcommand{\br}[1]{\langle #1 \rangle}
+
+Theorem~\ref{bl:thm:rigid} shows that the linear equilibrium \(X^*(v) = n^{-1/2} v\) of the one-shot Gaussian auction with \(n \ge 1\) identically informed insiders admits no polynomial deformation to first order. Remark~\ref{bl:rem:rigid} leaves open whether other symmetric equilibria exist near \(X^*\), and whether anything can be said about the dynamic game outside the linear class. This appendix answers the first question locally, in a function space, first with an explicit radius of order \(10^{-6}\) and then, by a sharper computer-assisted estimate, with a radius of order \(10^{-1}\) to \(10^{-3}\) in the same norm. It locates exactly where the known global argument for one insider stops for several insiders, and it records what can and cannot be proved about the second question.
+
+The results are the following.
+\begin{enumerate}
+\item Bayesian pricing against Gaussian noise is \(C^\infty\) and of linear growth for every Borel strategy (Lemma~\ref{nu:lem:bayes-smooth}). The first-order condition \(\mathcal{E}(X) = 0\) is therefore necessary for every symmetric pure-strategy equilibrium, without the differentiability assumption made before \eqref{bl:eq:Eop}.
+\item In the orthonormal Hermite basis the operator \(M\) of Theorem~\ref{bl:thm:rigid} has two bands, \(M h_k = \mu_k h_k + \tau_k h_{k-2}\), with explicit entries (Theorem~\ref{nu:thm:hermite-bidiag}). This gives \((I - M)^{-1}\) in closed form and an explicit bound on its norm on every Hermite-Sobolev space (Theorem~\ref{nu:thm:upsilon}). For \(n = 2\) the constant mode decouples and the norm equals \(n + 1 = 3\).
+\item Local uniqueness (Theorem~\ref{nu:thm:main}): for every \(n \ge 1\) there is an explicit radius \(r_{\mathrm{uniq}}(n) > 0\), of order \(10^{-6}\) for \(n \le 10\), such that \(X^*\) is the only symmetric pure-strategy equilibrium \(X^* + g\) with \(g \in C^2\) and \(\max\{\|g\|_\infty, \|\br{w} g'\|_\infty, \|\br{w}^2 g''\|_\infty\} < r_{\mathrm{uniq}}(n)\). The neighbourhood is a ball of this weighted \(C^2\) norm. Nothing is claimed for neighbourhoods in \(L^2(\gamma)\) or in a Hermite-Sobolev norm, and Proposition~\ref{nu:prop:tail-inversion} shows that in those norms the equilibrium map has no Lipschitz derivative at \(X^*\), so that the method does not transfer.
+\item A macroscopic radius (Section~\ref{mr:sec:macro}). An exact splitting of the nonlinear remainder at \(X^*\) into a shift term and a Bayesian term gives an analytic uniqueness criterion for closed balls of the same norm (Theorem~\ref{mr:thm:criterion}). Its constants are bounded by machine for eight values of \(n\), which gives the radii \(0.10\) for \(n = 1\), \(0.045\) for \(n = 2\), \(0.025\) for \(n = 3\) and \(0.0026\) for \(n = 10\) (Theorem~\ref{mr:thm:radii}, computer-assisted in floating-point arithmetic with outward inflation). For these \(n\) the larger ball contains the ball of Theorem~\ref{nu:thm:main}; the two-point Lipschitz estimate of that theorem is not extended to the larger ball (Remark~\ref{mr:rem:relation}).
+\item The global question (Section~\ref{mt:sec:mt}). The loss-saturation argument by which \citet{monteirotourky2026} prove global uniqueness for one insider does not extend to \(n \ge 2\): the universal bound on the noise traders' loss is strict in every symmetric equilibrium (Proposition~\ref{mt:prop:nosat}). Its counterpart is a conservation law along continuous symmetric equilibria and a sharp inequality with equality only at the linear equilibrium (Theorem~\ref{mt:thm:main}), which constrains any nonlinear continuous symmetric equilibrium (Corollary~\ref{mt:cor:region}) and does not exclude one.
+\item For the dynamic game, two statements are proved and the rest is discussion. A symmetric equilibrium in gap-Markov strategies whose pricing error is independent of the public history is linear (Proposition~\ref{nu:thm:levy-cramer}); the independence hypothesis is strong. In continuous time with one insider, the linear pricing rule is the only one in a class of smooth Markov rules with exponentially bounded impact that satisfy a transversality condition (Proposition~\ref{nu:thm:ct-unique}); the necessary conditions used there are those of \citet{back1992} and \citet{cetin2018}, and the hypotheses are imposed on equilibrium objects. For one insider both statements are extended in Sections~\ref{dn:sec:overview} to~\ref{dn:sec:numerics}: Theorem~\ref{dn:thm:unique} removes the bound on the impact and the transversality condition, and Theorems~\ref{dn:thm:condaffine} and~\ref{dn:thm:psiaffine} and Corollary~\ref{dn:cor:gap} treat three discrete-time classes.
+\end{enumerate}
+Global uniqueness of the one-shot equilibrium for \(n \ge 2\) (equivalent to the moment inequality of Corollary~\ref{mt:cor:equiv}, for which there is numerical evidence only), and uniqueness in the discrete dynamic game beyond the classes named above, remain open (Section~\ref{nu:sec:numerics}).
+
+\emph{Notation.} The symbols \(\beta\), \(\lambda\), \(\varsigma\), \(\psi\), \(M\), \(\mu_k\) and \(\mathcal{E}\) are those of Section~\ref{bl:sec:nonlinear}. In this appendix \(\gamma\) is the standard Gaussian measure (not a strategy coefficient), \(\alpha = n/(n+1)\) and \(\varrho = \sqrt{\alpha}\) are constants of the one-shot game (the signal correlation \(\rho\) of Chapter~\ref{ch:beyond-linear} equals one throughout), \(s\) is the standard deviation of noise per auction, and \(\ell \ge 0\) is a Sobolev order.
+
+\section{Setting, Bayesian regularity and function spaces}\label{nu:sec:setting}
+
+\subsection{The symmetric one-shot game and its normalization}
+
+Let \(v \sim \mathcal{N}(0, \Sigma_0)\) with \(\Sigma_0 > 0\) be the value, observed by \(n \ge 1\) risk-neutral insiders, and let \(u \sim \mathcal{N}(0, s^2)\), \(s > 0\), be independent noise. When all insiders use a Borel strategy \(\tilde{X} : \mathbb{R} \to \mathbb{R}\), the aggregate order is \(\tilde{y} = n \tilde{X}(v) + u\) and the market maker sets \(\tilde{P}_{\tilde{X}}(\tilde{y}) = \E[v \mid n \tilde{X}(v) + u = \tilde{y}]\). The change of units
+\[
+ v = \sqrt{\Sigma_0}\,\hat{v}, \qquad u = s\,\hat{u}, \qquad \tilde{X}(\sqrt{\Sigma_0}\,\hat{v}) = s\,X(\hat{v}), \qquad \tilde{P}_{\tilde{X}}(s\,\hat{y}) = \sqrt{\Sigma_0}\,P_X(\hat{y})
+\]
+reduces the game to unit variances, \(v \sim \gamma := \mathcal{N}(0, 1)\) and \(u \sim \mathcal{N}(0, 1)\), with density \(\varphi(x) = (2\pi)^{-1/2} e^{-x^2/2}\). A deviation \(g = X - X^*\) in normalized units corresponds to \(s\,g(v/\sqrt{\Sigma_0})\) in physical units, where \(\tilde{X}^*(v) = s v/\sqrt{n \Sigma_0}\). Sections~\ref{nu:sec:setting} to~\ref{nu:sec:contraction} use normalized units, in which
+\begin{equation}\label{nu:eq:linear-eq}
+ X^*(v) = \beta v, \qquad \beta = \frac{1}{\sqrt{n}}, \qquad P^*(y) = \lambda y, \qquad \lambda = \frac{\sqrt{n}}{n + 1}, \qquad \varsigma^2 := \frac{1}{n + 1}.
+\end{equation}
+The expected profit of an insider of type \(v\) who submits \(x\) while the others use \(X\) is
+\[
+ \Pi_X(x; v) := x\,\E_u\bigl[v - P_X\bigl(x + (n - 1)X(v) + u\bigr)\bigr].
+\]
+A Borel function \(X\) is a \emph{symmetric pure-strategy equilibrium} if, for \(\gamma\)-almost every \(v\), the number \(X(v)\) maximizes \(\Pi_X(\cdot\,; v)\) over \(\mathbb{R}\).
+
+\subsection{Smoothness of Bayesian pricing and the equilibrium equation}
+
+In \citet{mclennan2017} and in Theorem~\ref{bl:thm:rigid} differentiability of \(P_X\) is derived under additional hypotheses or assumed. Since the noise density is smooth and bounded, no hypothesis on \(X\) is needed.
+
+\begin{lemma}[Bayesian pricing for an arbitrary Borel strategy]\label{nu:lem:bayes-smooth}
+Let \(X : \mathbb{R} \to \mathbb{R}\) be Borel. For \(y \in \mathbb{R}\) put
+\begin{equation}\label{nu:eq:ZX}
+ Z_X(y) := \int_{\mathbb{R}} \varphi\bigl(y - n X(w)\bigr)\,\gamma(dw) \in \bigl(0, (2\pi)^{-1/2}\bigr], \qquad \mu_{X, y}(dw) := \frac{\varphi\bigl(y - n X(w)\bigr)}{Z_X(y)}\,\gamma(dw),
+\end{equation}
+and write \(\E_{X, y}\), \(\Cov_{X, y}\) for expectation and covariance under \(\mu_{X, y}\).
+\begin{enumerate}
+\item Under \(\mu_{X, y}\) all moments of \(w\) and of \(X(w)\) are finite, \(P_X(y) = \E_{X, y}[w]\) belongs to \(C^\infty(\mathbb{R})\), and for every \(y\)
+\begin{align}
+ P_X'(y) &= n\,\Cov_{X, y}\bigl(w,\; X(w)\bigr), \label{nu:eq:PX-prime}\\
+ P_X''(y) &= n^2\,\E_{X, y}\Bigl[\bigl(w - \E_{X, y}[w]\bigr)\bigl(X(w) - \E_{X, y}[X(w)]\bigr)^2\Bigr]. \label{nu:eq:PX-prime2}
+\end{align}
+\item If \(K \ge 0\) satisfies \(\gamma(\{|X| \le K\}) \ge \tfrac{1}{2}\), then \(|P_X(y)| \le |y| + n K + 2\) for all \(y\).
+\item For every \(v\), \(\Pi_X(\cdot\,; v)\) is finite and \(C^\infty\). Every symmetric pure-strategy equilibrium satisfies, for \(\gamma\)-almost every \(v\) (for every \(v\) if \(X\) is continuous),
+\begin{equation}\label{nu:eq:Eop-stein}
+ \mathcal{E}(X)(v) := v - \E_u\Bigl[\bigl(1 + X(v) u\bigr)\,P_X\bigl(n X(v) + u\bigr)\Bigr] = 0.
+\end{equation}
+\item Whenever \(\E_u|P_X'(n X(v) + u)| < \infty\), Gaussian integration by parts gives the form \eqref{bl:eq:Eop},
+\begin{equation}\label{nu:eq:Eop}
+ \mathcal{E}(X)(v) = v - \E_u\bigl[P_X\bigl(n X(v) + u\bigr)\bigr] - X(v)\,\E_u\bigl[P_X'\bigl(n X(v) + u\bigr)\bigr].
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Put \(C_j := \sup_z |z|^j \varphi(z) < \infty\). Since \(|n X(w)| \le |y| + |y - n X(w)|\), the function \(w \mapsto |X(w)|^j \varphi(y - n X(w))\) is bounded by a constant that is locally bounded in \(y\); moments of \(w\) are finite because \(\varphi \le C_0\). For \(f\) with \(\int |f|(1 + |w|)\,d\gamma < \infty\) put \(N_f(y) := \int f(w) \varphi(y - n X(w))\,\gamma(dw)\). The \(y\)-derivatives of \(\varphi(y - n X(w))\) are bounded uniformly in \(w\), so \(N_f \in C^\infty\) by dominated convergence, with \(N_f'(y) = \int f(w)(n X(w) - y)\varphi(y - n X(w))\,\gamma(dw)\). Hence \(Z_X = N_1\) and \(P_X = N_w / Z_X\) are \(C^\infty\), and
+\[
+ \frac{d}{dy}\E_{X, y}[f] = \E_{X, y}\bigl[f\,(n X - y)\bigr] - \E_{X, y}[f]\,\E_{X, y}[n X - y] = n\,\Cov_{X, y}(f, X).
+\]
+The same computation applies to \(f = X\) and \(f = w X\), by the bound on \(|X|^j \varphi(y - n X)\). With \(f = w\) this is \eqref{nu:eq:PX-prime}. Differentiating \(\Cov_{X, y}(w, X) = \E_{X, y}[w X] - \E_{X, y}[w]\E_{X, y}[X]\) once more gives \(n\) times the third joint central moment of \((w, X, X)\), which is \eqref{nu:eq:PX-prime2}.
+
+(2) On \(\{|X| \le K\}\) we have \(|y - n X(w)| \le |y| + n K\), so \(Z_X(y) \ge \tfrac{1}{2}\varphi(|y| + n K)\). For \(\varrho_0 > 0\), \(\int_{|w| > \varrho_0} |w| \varphi(y - n X(w))\,\gamma(dw) \le \varphi(0)\cdot 2\varphi(\varrho_0)\). Hence
+\[
+ |P_X(y)| \le \varrho_0 + \frac{2\varphi(0)\varphi(\varrho_0)}{\tfrac{1}{2}\varphi(|y| + n K)},
+\]
+and \(\varrho_0 = |y| + n K\) gives \(|P_X(y)| \le |y| + n K + 4\varphi(0) \le |y| + n K + 2\).
+
+(3) Some \(K\) as in (2) exists, so \(P_X\) is continuous with linear growth. Then \(x \mapsto \int P_X(y)\varphi(y - x - c)\,dy\) is \(C^\infty\) for every \(c\), with derivative \(\int P_X(y)(y - x - c)\varphi(y - x - c)\,dy\), and \(\Pi_X(\cdot\,; v)\) is \(C^\infty\). At a maximizer \(x = X(v)\), with \(c = (n - 1)X(v)\) and \(u = y - n X(v)\),
+\[
+ 0 = \partial_x \Pi_X(X(v); v) = v - \E_u\bigl[P_X(n X(v) + u)\bigr] - X(v)\,\E_u\bigl[u\,P_X(n X(v) + u)\bigr],
+\]
+which is \eqref{nu:eq:Eop-stein}. If \(X\) is continuous, \(\mathcal{E}(X)\) is continuous and vanishes everywhere.
+
+(4) For \(f \in C^1\) with \(\E_u|f'(c + u)| < \infty\) and linear growth, \(\E_u[u f(c + u)] = \E_u[f'(c + u)]\).
+\end{proof}
+
+\subsection{Function spaces}
+
+Let \(\mathrm{He}_k(v) := (-1)^k\allowbreak e^{v^2/2}\allowbreak\frac{d^k}{dv^k} e^{-v^2/2}\) be the Hermite polynomials in the probabilists' normalization, so that \(h_k :=\allowbreak \mathrm{He}_k /\allowbreak \sqrt{k!}\), \(k \ge 0\), is an orthonormal basis of \(L^2(\gamma)\). Put \(\br{w} := \sqrt{1 + w^2}\) and \(\|f\|_\infty := \sup_{w} |f(w)|\).
+
+\begin{definition}[Hermite-Sobolev spaces and the weighted \(C^2\) space]\label{nu:def:spaces}
+For \(\ell \ge 0\), the Hermite-Sobolev space of order \(\ell\) is
+\begin{equation}\label{nu:eq:Hs}
+ \mathcal{H}^\ell(\gamma) := \Bigl\{ g = \sum_{k \ge 0} \hat{g}_k h_k \in L^2(\gamma) \;:\; \|g\|_{\mathcal{H}^\ell(\gamma)}^2 := \sum_{k \ge 0} (1 + k)^\ell \hat{g}_k^2 < \infty \Bigr\}, \qquad \hat{g}_k := \ip{g}{h_k}_{L^2(\gamma)}.
+\end{equation}
+The weighted space \(\mathcal{W}\) consists of all \(g \in C^2(\mathbb{R})\) with
+\begin{equation}\label{nu:eq:Ws}
+ \|g\|_{\mathcal{W}} := \max\Bigl\{ \|g\|_\infty,\; \bigl\|\br{w}\,g'(w)\bigr\|_\infty,\; \bigl\|\br{w}^2\,g''(w)\bigr\|_\infty \Bigr\} < \infty .
+\end{equation}
+Its affine extension is \(\widetilde{\mathcal{W}} := \mathbb{R}\,\id \oplus \mathcal{W}\), the functions \(\tilde{g}(w) = b w + g(w)\) with \(b \in \mathbb{R}\), \(g \in \mathcal{W}\), normed by \(|b| + \|g\|_{\mathcal{W}}\).
+\end{definition}
+
+Since \(\gamma\) is a probability measure, \(\mathcal{W} \subset L^2(\gamma)\) and \(\|g\|_{L^2(\gamma)} \le \|g\|_{\mathcal{W}}\). Intersecting \(\mathcal{W}\) with \(\mathcal{H}^\ell(\gamma)\) and adding \(\|g\|_{\mathcal{H}^\ell(\gamma)}\) to the maximum in \eqref{nu:eq:Ws} gives a smaller space with a larger norm; every statement proved below for balls of \(\mathcal{W}\) holds for the corresponding balls of such a space, and the Hermite-Sobolev part of the norm plays no role in the estimates.
+
+\begin{lemma}[completeness and examples]\label{nu:lem:banach}
+\((\mathcal{W}, \|\cdot\|_{\mathcal{W}})\) and \(\widetilde{\mathcal{W}}\) are Banach spaces. \(\mathcal{W}\) contains the constants, \(\tanh\), \(\arctan\), \(w/\br{w}\), the rational functions \(p_1/p_2\) with \(\deg p_1 \le \deg p_2\) and \(p_2\) without real zeros, the Schwartz functions and \(C^2_c(\mathbb{R})\). It contains no nonconstant polynomial.
+\end{lemma}
+
+\begin{proof}
+If \((g_m)\) is Cauchy in \(\mathcal{W}\), then \(g_m\), \(\br{w} g_m'\) and \(\br{w}^2 g_m''\) converge uniformly to continuous \(\bar{g}\), \(f_1\), \(f_2\). Uniform convergence of derivatives on compact intervals gives \(\bar{g} \in C^2\) with \(\bar{g}' = f_1/\br{w}\) and \(\bar{g}'' = f_2/\br{w}^2\), so \(g_m \to \bar{g}\) in \(\mathcal{W}\). In \(\widetilde{\mathcal{W}}\) the decomposition \(\tilde{g} = b\,\id + g\) is unique because \(b = \lim_{|w| \to \infty} \tilde{g}(w)/w\), so \(\widetilde{\mathcal{W}} \cong \mathbb{R} \times \mathcal{W}\). The examples are checked by differentiation; a nonconstant polynomial is unbounded.
+\end{proof}
+
+The next proposition explains why the uniqueness theorem is stated in \(\mathcal{W}\) and not in a Hermite-Sobolev space. It uses the linearization \(D\mathcal{E}(X^*)[g] = -\sqrt{n}\,(I - M) g\) of Theorem~\ref{bl:thm:rigid}, which is defined by \eqref{nu:eq:psi0} and \eqref{nu:eq:M0} below for every \(g\) of polynomial growth.
+
+\begin{proposition}[the equilibrium map has no Lipschitz derivative in \(\mathcal{H}^\ell(\gamma)\)]\label{nu:prop:tail-inversion}
+Fix \(n \ge 1\) and \(\ell \ge 0\). For \(R \ge 2\) let \(F_R \in C^\infty(\mathbb{R})\) satisfy
+\begin{enumerate}
+\item[(a)] \(F_R(v) = v\) for \(v \le R - 1\) and for \(v \ge 41 R\), and \(F_R(v) = 5 v\) for \(R \le v \le 2 R\);
+\item[(b)] \(v \le F_R(v) \le 5 v\) for \(v \ge R - 1\), \(F_R \le 5 R\) on \([R - 1, R]\), and \(F_R \ge 10 R\) on \([2 R, 41 R]\);
+\item[(c)] \(\sup_v |F_R^{(j)}(v)| \le C_j R\) for all \(j \ge 1\), with \(C_j\) independent of \(R\).
+\end{enumerate}
+Put \(g_R := \beta(F_R - \id) \in C_c^\infty(\mathbb{R})\). Then \(\|g_R\|_{\mathcal{H}^\ell(\gamma)} \to 0\) as \(R \to \infty\), and
+\[
+ \lim_{R \to \infty} \frac{\bigl\|\mathcal{E}(X^* + g_R) - D\mathcal{E}(X^*)[g_R]\bigr\|_{L^2(\gamma)}}{\|g_R\|_{\mathcal{H}^\ell(\gamma)}^2} = +\infty .
+\]
+Consequently there is no neighbourhood of \(X^*\) in \(X^* + \mathcal{H}^\ell(\gamma)\) on which \(\mathcal{E}\) is a Fr\'echet differentiable map into \(L^2(\gamma)\) with Lipschitz derivative.
+\end{proposition}
+
+Functions \(F_R\) with (a) to (c) exist. Fix a smooth nondecreasing \(\vartheta\) with \(\vartheta = 0\) on \((-\infty, 0]\) and \(\vartheta = 1\) on \([1, \infty)\). Take \(F_R(v) = v(1 + 4\vartheta(v - R + 1))\) on \([R - 1, R]\), and \(F_R(v) = R\,\Theta(v/R)\) on \([2 R, 41 R]\) with \(\Theta(x) := (5 - 4\chi(x))\,x\), \(\chi(x) := \vartheta((x - 20)/20)\). Then \(\Theta(x) = 5 x\) on \([2, 20]\), \(\Theta(x) = x\) on \([40, 41]\), and \(\max\{10, x\} \le \Theta(x) \le 5 x\) on \([2, 41]\), because \(5 x \ge 10\) for \(x \ge 2\) and \(\Theta(x) \ge x \ge 20\) for \(x \ge 20\).
+
+\begin{proof}
+\emph{Smallness.} Let \(L f := -f'' + v f'\), so that \(L h_k = k h_k\), and let \(m \ge \ell/2\) be an integer. Then \(\|g_R\|_{\mathcal{H}^\ell(\gamma)} \le \|(I + L)^m g_R\|_{L^2(\gamma)}\). On \(\operatorname{supp} g_R \subset [R - 1, 41 R]\), (c) gives \(|(I + L)^m g_R| \le C R^{m + 1}\), and \(\gamma([R - 1, \infty)) \le e^{-(R - 1)^2/2}\). Hence
+\begin{equation}\label{nu:eq:gR-small}
+ \|g_R\|_{\mathcal{H}^\ell(\gamma)} \le C R^{m + 1} e^{-(R - 1)^2/4}.
+\end{equation}
+
+\emph{The posterior on a window.} Put \(X := X^* + g_R = \beta F_R\), \(J_R := [(1 + \tfrac{1}{5n}) R,\; (1 + \tfrac{1}{4n}) R] \subset [R, 2R]\) and \(\epsilon := 1/(10\sqrt{n})\). Let \(v \in J_R\), \(|u| \le \epsilon R\) and \(y := n X(v) + u = 5\sqrt{n}\,v + u\). The unnormalized posterior density of \(w\) given \(y\) is \(\pi_y(w) := \varphi(y - \sqrt{n} F_R(w))\varphi(w)\). On the plateau \([R, 2R]\),
+\[
+ \pi_y(w) = \frac{1}{2\pi}\exp\Bigl(-\frac{y^2}{2(25 n + 1)}\Bigr)\exp\Bigl(-\frac{25 n + 1}{2}(w - c_y)^2\Bigr), \qquad c_y := \frac{25 n\,v + 5\sqrt{n}\,u}{25 n + 1}.
+\]
+Since \(5\sqrt{n}\,\epsilon = \tfrac{1}{2}\), \(c_y \ge R + 3 R/(25 n + 1)\) and \(c_y \le 1.3 R\), so the Gaussian factor puts all but \(2\exp(-4.5 R^2/(25 n + 1))\) of its mass on the plateau. Moreover \(y \le \sqrt{n}\,R\,(5 + 1.35/n)\), so that \(y^2/(2(25 n + 1)) \le (\tfrac{1}{2} + 0.31/n) R^2\). Outside the plateau, (a) and (b) give:
+for \(w \le R - 1\), \(y - \sqrt{n}\,w \ge 3\sqrt{n}\,R\) and \(\pi_y(w) \le \varphi(w) e^{-4.5 n R^2}\);
+for \(w \in [R - 1, R]\), \(y - \sqrt{n} F_R(w) \ge 5\sqrt{n}(v - R) - \epsilon R \ge 0.9 R/\sqrt{n}\) and \(\pi_y(w) \le \exp(-\tfrac{1}{2}(R - 1)^2 - 0.4 R^2/n)\);
+for \(w \ge 2 R\), \(\sqrt{n} F_R(w) - y \ge 3.65\sqrt{n}\,R\) and \(\pi_y(w) \le \varphi(w) e^{-6.6 n R^2}\).
+Each of these exponents exceeds the plateau exponent by at least \(0.09 R^2/n - R\). Therefore there are \(\delta_n > 0\) and \(C_n\) with
+\begin{equation}\label{nu:eq:window-price}
+ \bigl|P_X(y) - c_y\bigr| \le C_n e^{-\delta_n R^2} \qquad \text{for } v \in J_R,\ |u| \le \epsilon R,\ R \ge C_n .
+\end{equation}
+
+\emph{The nonlinear term.} For \(R \ge 2\), \(X(w) = \beta w\) on \([-1, 1]\) and \(\gamma([-1, 1]) > \tfrac{1}{2}\), so Lemma~\ref{nu:lem:bayes-smooth}(2) gives \(|P_X(y)| \le |y| + \sqrt{n} + 2\) for all \(y\), uniformly in \(R\). Split the expectation in \eqref{nu:eq:Eop-stein} at \(|u| = \epsilon R\). The part \(|u| > \epsilon R\) is at most \(C_n R^3 e^{-\epsilon^2 R^2/2}\); on \(|u| \le \epsilon R\) replace \(P_X(y)\) by \(c_y\) using \eqref{nu:eq:window-price}, and then extend to all \(u\) at the same cost. Since \(X(v) = 5\beta v\) and \(\E_u[(1 + 5\beta v u)(25 n v + 5\sqrt{n}\,u)] = 25(n + 1) v\),
+\begin{equation}\label{nu:eq:window-E}
+ \mathcal{E}(X)(v) = -\frac{24}{25 n + 1}\,v + O\bigl(e^{-\delta_n R^2}\bigr) \qquad \text{uniformly on } J_R .
+\end{equation}
+
+\emph{The linear term.} By \eqref{nu:eq:M0} and Gaussian integration by parts, \((M g)(v) = -n^{-1/2}\E_u[(1 + n^{-1/2} v u)\psi_{X^*}[g](\sqrt{n}\,v + u)]\). For \(v \in J_R\) and \(y = \sqrt{n}\,v + u\), \(\lambda y \le (1 - \tfrac{3}{4(n + 1)}) R + \lambda |u|\), and \(g_R(\lambda y + \zeta) \ne 0\) requires \(\lambda y + \zeta \ge R - 1\), an event of probability at most \(C_n e^{-\delta_n R^2}\) under \((u, \zeta)\). With \(|g_R| \le 164\beta R\) and the Cauchy-Schwarz inequality, \(|(M g_R)(v)| \le C_n R^3 e^{-\delta_n R^2}\) on \(J_R\), so
+\[
+ D\mathcal{E}(X^*)[g_R](v) = -\sqrt{n}\,g_R(v) + O\bigl(e^{-\delta_n R^2}\bigr) = -4 v + O\bigl(e^{-\delta_n R^2}\bigr) \qquad \text{on } J_R .
+\]
+
+\emph{Conclusion.} By \eqref{nu:eq:window-E}, \(\mathcal{E}(X)(v) - D\mathcal{E}(X^*)[g_R](v) = \frac{100 n - 20}{25 n + 1}\,v + o(1) \ge 3 R\) on \(J_R\) for large \(R\) (here \(\delta_n > 0\) and \(C_n\) denote constants that depend only on \(n\) and may change from line to line), and \(\gamma(J_R) \ge \frac{R}{20 n}\varphi(1.25 R)\). Hence the numerator is at least \(\delta_n R^{3/2} e^{-(25/64) R^2}\), and with \eqref{nu:eq:gR-small} the ratio is at least \(\delta_n R^{-2m - 1/2} e^{(7/64) R^2 - R} \to \infty\). If \(\mathcal{E}\) were Fr\'echet differentiable near \(X^*\) with Lipschitz derivative, its derivative at \(X^*\) would agree with the directional derivative \(D\mathcal{E}(X^*)\) on \(C_c^\infty\) (Lemma~\ref{nu:lem:frechet-decomp} at \(g = 0\)) and the ratio would be bounded.
+\end{proof}
+
+\begin{remark}[what the proposition does and does not say]\label{nu:rem:tail}
+The same computation shows that the remainder is not \(O(\|g\|_{\mathcal{H}^\ell(\gamma)}^{p})\) for any \(p > 25/16\). It does not show that \(\mathcal{E}\) fails to be Fr\'echet differentiable at \(X^*\) in \(\mathcal{H}^\ell(\gamma)\), and it does not produce equilibria: the strategies \(X^* + g_R\) are far from \(X^*\) in the sup norm and are not equilibria. The mechanism is that a perturbation which is negligible in \(L^2(\gamma)\) can be large on a set of small Gaussian mass and reorganize the posterior for order flows generated there. A Newton argument with a Lipschitz derivative needs a norm that sees such perturbations, and \(\|\cdot\|_{\mathcal{W}}\) is one such norm. For the family \(g_R(v) = \beta v e^{-2(v - R)^2}\) at \(n = 2\), numerical quadrature gives \(\|g_R\|_{L^2(\gamma)} = 0.229,\ 0.0840,\ 0.0182\) and remainder ratios \(\|\mathcal{E}(X^* + g_R) - D\mathcal{E}(X^*)[g_R]\|_{L^2(\gamma)}/\|g_R\|_{L^2(\gamma)} = 1.02,\ 1.39,\ 1.59\) at \(R = 2.5,\ 3.5,\ 4.5\). This is a numerical observation at three points; it suggests, and does not prove, that differentiability already fails at first order in \(L^2(\gamma)\).
+\end{remark}
+
+\section{Hermite structure and invertibility of \texorpdfstring{\(I - M\)}{I - M}}\label{nu:sec:hermite}
+
+At \(X^* = \beta\,\id\) the linearization of Theorem~\ref{bl:thm:rigid} reads \(D\mathcal{E}(X^*)[g] = -\sqrt{n}\,(I - M) g\), since \((n + 1)\lambda = \sqrt{n}\), with
+\begin{align}
+ \psi_{X^*}[g](y) &:= n\,\E_\zeta\Bigl[\zeta\Bigl(\frac{y}{n + 1} - \sqrt{n}\,\zeta\Bigr)\,g(\lambda y + \zeta)\Bigr], \qquad \zeta \sim \mathcal{N}\Bigl(0,\; \frac{1}{n + 1}\Bigr), \label{nu:eq:psi0}\\
+ (M g)(v) &:= -\frac{1}{\sqrt{n}}\Bigl(\E_u\bigl[\psi_{X^*}[g](\sqrt{n}\,v + u)\bigr] + \frac{v}{\sqrt{n}}\,\E_u\bigl[\psi_{X^*}[g]'(\sqrt{n}\,v + u)\bigr]\Bigr). \label{nu:eq:M0}
+\end{align}
+In the monomial basis used in Theorem~\ref{bl:thm:rigid}, \(M\) is triangular with a full upper triangle within each parity class. In the Hermite basis it has two bands.
+
+\begin{theorem}[Hermite form of \(M\)]\label{nu:thm:hermite-bidiag}
+Let \(n \ge 1\), \(\alpha := \frac{n}{n + 1}\) and \(\varrho := \sqrt{\alpha}\).
+\begin{enumerate}
+\item For every \(k \ge 0\),
+\begin{equation}\label{nu:eq:psi-hermite}
+ \psi_{X^*}[h_k](y) = \frac{\sqrt{n}\,(k - n)}{n + 1}\,\varrho^k\,h_k\Bigl(\frac{y}{\sqrt{n + 1}}\Bigr).
+\end{equation}
+\item For every \(k \ge 0\),
+\begin{equation}\label{nu:eq:M-hermite}
+ M h_k = \mu_k h_k + \tau_k h_{k - 2} \qquad (\tau_0 = \tau_1 := 0),
+\end{equation}
+where \(\mu_k\) is the number \eqref{bl:eq:mu} and
+\begin{equation}\label{nu:eq:mu-tau}
+ \mu_k = \alpha^{k - 1}\,\frac{n^2 - k^2}{(n + 1)^2}, \qquad \tau_k = \alpha^{k - 1}\,\frac{(n - k)\sqrt{k(k - 1)}}{(n + 1)^2} \quad (k \ge 2).
+\end{equation}
+\item Let \(0 < \omega_0 \le \omega_1 \le \cdots\) and \(\mathcal{H}_\omega(\gamma) := \{g : \sum_k \omega_k \hat{g}_k^2 < \infty\}\); the choice \(\omega_k = (1 + k)^\ell\) gives \(\mathcal{H}^\ell(\gamma)\). On \(\mathcal{H}_\omega(\gamma)\) the operator defined by \eqref{nu:eq:M-hermite} is trace class, preserves parity, and has spectrum \(\{\mu_k : k \ge 0\} \cup \{0\}\), so that \(\min_k (1 - \mu_k) = 1 - \mu_0 = \frac{1}{n + 1}\). The inverse of \(I - M\) is
+\begin{equation}\label{nu:eq:green-hermite}
+ (I - M)^{-1} h_k = \sum_{j=0}^{\lfloor k/2 \rfloor} \Gamma_{k - 2j, k}\,h_{k - 2j}, \qquad \Gamma_{k - 2j, k} := \frac{\prod_{i=0}^{j-1} \tau_{k - 2i}}{\prod_{i=0}^{j} (1 - \mu_{k - 2i})}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Put \(\tilde{y} := y/\sqrt{n + 1}\), so that \(\lambda y = \varrho\,\tilde{y}\) and \(\zeta = \sqrt{1 - \varrho^2}\,Z\) with \(Z \sim \mathcal{N}(0, 1)\). The Ornstein-Uhlenbeck operator \((U_\varrho f)(\tilde{y}) := \E_Z[f(\varrho\tilde{y} + \sqrt{1 - \varrho^2}\,Z)]\) satisfies \(U_\varrho \mathrm{He}_m = \varrho^m \mathrm{He}_m\), and \(\mathrm{He}_k' = k\,\mathrm{He}_{k - 1}\). By \eqref{bl:eq:psi},
+\[
+ \psi_{X^*}[g](y) = \frac{n}{(n + 1)^2}\,y\,U_\varrho(g')(\tilde{y}) - \frac{n\sqrt{n}}{n + 1}\,U_\varrho(g)(\tilde{y}) - \frac{n\sqrt{n}}{(n + 1)^2}\,U_\varrho(g'')(\tilde{y}).
+\]
+For \(g = \mathrm{He}_k\), using \(y = \sqrt{n + 1}\,\tilde{y}\) and \(\tilde{y}\,\mathrm{He}_{k - 1} = \mathrm{He}_k + (k - 1)\mathrm{He}_{k - 2}\),
+\begin{align*}
+ \psi_{X^*}[\mathrm{He}_k](y) &= \frac{n k\,\varrho^{k - 1}}{(n + 1)^{3/2}}\bigl(\mathrm{He}_k(\tilde{y}) + (k - 1)\mathrm{He}_{k - 2}(\tilde{y})\bigr) \\
+ &\quad - \frac{n\sqrt{n}}{n + 1}\,\varrho^k\,\mathrm{He}_k(\tilde{y}) - \frac{n\sqrt{n}}{(n + 1)^2}\,k(k - 1)\varrho^{k - 2}\,\mathrm{He}_{k - 2}(\tilde{y}).
+\end{align*}
+Since \(\varrho/\sqrt{n + 1} = \sqrt{n}/(n + 1)\), the two \(\mathrm{He}_{k - 2}\) terms cancel, and the coefficient of \(\mathrm{He}_k(\tilde{y})\) is \(\varrho^k \sqrt{n}\,(k - n)/(n + 1)\). Division by \(\sqrt{k!}\) gives \eqref{nu:eq:psi-hermite}.
+
+(2) Write \(\psi_{X^*}[\mathrm{He}_k](y) = A_k \mathrm{He}_k(y/\sqrt{n + 1})\) with \(A_k := \sqrt{n}\,(k - n)\varrho^k/(n + 1)\). For \(y = \sqrt{n}\,v + u\), \(y/\sqrt{n + 1} = \varrho v + \sqrt{1 - \varrho^2}\,u\), so \(\E_u[\psi_{X^*}[\mathrm{He}_k](\sqrt{n}\,v + u)] = A_k \varrho^k \mathrm{He}_k(v)\) and
+\[
+ \frac{v}{\sqrt{n}}\,\E_u\bigl[\psi_{X^*}[\mathrm{He}_k]'(\sqrt{n}\,v + u)\bigr] = \frac{A_k k\,\varrho^{k - 1}}{\sqrt{n(n + 1)}}\,v\,\mathrm{He}_{k - 1}(v) = \frac{A_k \varrho^k k}{n}\bigl(\mathrm{He}_k(v) + (k - 1)\mathrm{He}_{k - 2}(v)\bigr).
+\]
+Inserting both into \eqref{nu:eq:M0}, with \(-A_k \varrho^k/\sqrt{n} = \alpha^k (n - k)/(n + 1)\) and \(\mathrm{He}_{k - 2}/\sqrt{k!} = h_{k - 2}/\sqrt{k(k - 1)}\), gives \eqref{nu:eq:M-hermite} and \eqref{nu:eq:mu-tau}.
+
+(3) In the orthonormal basis \(\tilde{h}_k := \omega_k^{-1/2} h_k\) of \(\mathcal{H}_\omega(\gamma)\), \(M \tilde{h}_k = \mu_k \tilde{h}_k + \tilde{\tau}_k \tilde{h}_{k - 2}\) with \(|\tilde{\tau}_k| = |\tau_k|\sqrt{\omega_{k - 2}/\omega_k} \le |\tau_k|\). Since \(\alpha < 1\), \(\sum_k |\mu_k| + \sum_k |\tau_k| < \infty\), so \(M\) is a norm-convergent sum of rank-one operators with summable norms, hence trace class and compact. Every nonzero spectral value \(\nu\) is then an eigenvalue. Let \(M g = \nu g\) with \(g = \sum_k c_k \tilde{h}_k\); then \((\nu - \mu_k) c_k = \tilde{\tau}_{k + 2} c_{k + 2}\) for all \(k\). If \(\nu \notin \{\mu_k\}\), choose \(k_0\) with \(|\mu_k| \le |\nu|/2\) and \(|\tau_{k + 2}| \le |\nu|/4\) for \(k \ge k_0\); then \(|c_k| \le \tfrac{1}{2}|c_{k + 2}| \le \cdots \le 2^{-j}|c_{k + 2j}| \to 0\), so \(c_k = 0\) for \(k \ge k_0\), and downward induction with \(\nu \ne \mu_k\) gives \(g = 0\). Conversely each \(\mu_{k_0}\) is an eigenvalue, because \(\operatorname{span}\{h_{k_0}, h_{k_0 - 2}, \dots\}\) is invariant and \(M\) is triangular on it with diagonal entries \(\mu_{k_0}, \mu_{k_0 - 2}, \dots\). The value \(0\) belongs to the spectrum of a compact operator on an infinite-dimensional space. By Theorem~\ref{bl:thm:rigid}, \(\mu_k \le \mu_0 = \alpha\). Finally \eqref{nu:eq:green-hermite} is verified by applying \(I - M\) to the right-hand side and using \(\Gamma_{k - 2j, k}(1 - \mu_{k - 2j}) = \tau_{k - 2j + 2}\,\Gamma_{k - 2j + 2, k}\) for \(j \ge 1\); boundedness of the inverse is part of Theorem~\ref{nu:thm:upsilon}.
+\end{proof}
+
+On polynomials the operator of \eqref{nu:eq:M-hermite} is the operator \(M\) of \eqref{nu:eq:M0}; it is its unique bounded extension to \(\mathcal{H}_\omega(\gamma)\). An independent numerical check, which builds the matrix \(\ip{h_j}{M h_k}\) from \eqref{nu:eq:psi0} and \eqref{nu:eq:M0} by Gauss-Hermite quadrature without using \eqref{nu:eq:psi-hermite}, reproduces \eqref{nu:eq:mu-tau} to \(10^{-15}\) for \(n \le 7\) and \(k \le 14\), with all other entries below \(10^{-15}\).
+
+\begin{theorem}[bound on the inverse]\label{nu:thm:upsilon}
+Fix \(n \ge 1\) and \(\ell \ge 0\).
+\begin{enumerate}
+\item For every \(k \ge 2\),
+\begin{equation}\label{nu:eq:shift-ratio}
+ \frac{|\tau_k|}{1 - \mu_k} \le \vartheta_*(n) := \max\Bigl\{\frac{3}{8},\; \frac{n - 2}{n + 2}\Bigr\} < 1.
+\end{equation}
+\item Put \(\mu_2^+ := \max\{0, \mu_2\}\), \(\Upsilon_+(n) := \frac{1}{(1 - \mu_2^+)(1 - \vartheta_*(n))}\), \(a_{n, \ell} := (n + 1)\,3^{-\ell/2}\,|\tau_2|\,\Upsilon_+(n)\) and \(S_{n, \ell} := (n + 1)^2 + a_{n, \ell}^2 + \Upsilon_+(n)^2\). Then \(I - M\) is an isomorphism of \(\mathcal{H}^\ell(\gamma)\) and
+\begin{equation}\label{nu:eq:upsilon-def}
+ \begin{aligned}
+ \bigl\|(I - M)^{-1}\bigr\|_{\mathcal{H}^\ell(\gamma) \to \mathcal{H}^\ell(\gamma)} &\le \Upsilon_\ell(n) \\
+ &:= \max\Biggl\{ \frac{n + 1}{2(1 - \vartheta_*(n))},\; \biggl(\frac{S_{n, \ell} + \sqrt{S_{n, \ell}^2 - 4(n + 1)^2 \Upsilon_+(n)^2}}{2}\biggr)^{1/2} \Biggr\}.
+ \end{aligned}
+\end{equation}
+\item For every \(n\), \(\|(I - M)^{-1}\|_{\mathcal{H}^\ell(\gamma) \to \mathcal{H}^\ell(\gamma)} \ge n + 1\). For \(n = 2\), \(\tau_2 = 0\) and \(\|(I - M)^{-1}\|_{\mathcal{H}^\ell(\gamma) \to \mathcal{H}^\ell(\gamma)} = \Upsilon_\ell(2) = 3\) for every \(\ell \ge 0\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let first \(2 \le k < n\). By Bernoulli's inequality \(\alpha^{-(k - 1)} = (1 + \frac{1}{n})^{k - 1} \ge 1 + \frac{k - 1}{n}\), so
+\[
+ \alpha^{-(k - 1)}(n + 1)^2 (1 - \mu_k) \ge (n + 1)^2\Bigl(1 + \frac{k - 1}{n}\Bigr) - (n^2 - k^2) > k^2 + n k,
+\]
+while \(\alpha^{-(k - 1)}(n + 1)^2 \tau_k = (n - k)\sqrt{k(k - 1)} < n k - k^2\). Hence \(\frac{\tau_k}{1 - \mu_k} < \frac{n - k}{n + k} \le \frac{n - 2}{n + 2}\).
+
+Let now \(k \ge \max\{2, n\}\). If \(k = n\), \(\tau_k = 0\). If \(k > n\), then \(\mu_k < 0\) and
+\[
+ (1 - \mu_k) - |\tau_k| = 1 + \frac{\alpha^{k - 1}(k - n)}{(n + 1)^2}\bigl(k + n - \sqrt{k(k - 1)}\bigr) > 1,
+\]
+so \(\frac{|\tau_k|}{1 - \mu_k} < \frac{|\tau_k|}{1 + |\tau_k|}\). It remains to bound \(|\tau_k|\). From \(\ln(1 + t) \ge \frac{2t}{2 + t}\) with \(t = 1/n\), \(\alpha^k \le e^{-x}\) with \(x := \frac{2k}{2n + 1}\). With \(\sqrt{k(k - 1)} < k\) and \(k(k - n) = \frac{(2n + 1)^2}{4}\,x\bigl(x - \frac{2n}{2n + 1}\bigr)\),
+\[
+ |\tau_k| < \frac{n + 1}{n}\,e^{-x}\,\frac{(2n + 1)^2}{4(n + 1)^2}\,x\Bigl(x - \frac{2n}{2n + 1}\Bigr) \le \frac{9}{8}\,e^{-x}\,x\Bigl(x - \frac{2}{3}\Bigr),
+\]
+because \(\frac{(2n + 1)^2}{4n(n + 1)} \le \frac{9}{8}\) and \(\frac{2n}{2n + 1} \ge \frac{2}{3}\). The function \(e^{-x} x(x - \frac{2}{3})\) is maximal on \((\frac{2}{3}, \infty)\) at \(x = \frac{4 + \sqrt{10}}{3}\), where it equals \(0.3774\ldots\). Hence \(|\tau_k| < 0.43 < \frac{3}{5}\) and \(\frac{|\tau_k|}{1 - \mu_k} < \frac{3/5}{1 + 3/5} = \frac{3}{8}\).
+
+(2) In the orthonormal basis \(\tilde{h}_k = (1 + k)^{-\ell/2} h_k\), \(\mathcal{H}^\ell(\gamma) = \mathcal{H}_{\mathrm{odd}}^\ell \oplus \mathcal{H}_{\mathrm{even}}^\ell\) orthogonally, and both summands are invariant.
+
+\emph{Odd part.} Write \(I - M = D - T\) with \(D \tilde{h}_k = (1 - \mu_k)\tilde{h}_k\) and \(T \tilde{h}_k = \tau_k(\frac{k - 1}{k + 1})^{\ell/2}\tilde{h}_{k - 2}\). The vectors \(T D^{-1}\tilde{h}_{2m + 1}\), \(m \ge 1\), are pairwise orthogonal, so by (1)
+\[
+ \bigl\|T D^{-1}\bigr\|_{\mathrm{odd}} = \sup_{m \ge 1} \frac{|\tau_{2m + 1}|}{1 - \mu_{2m + 1}}\Bigl(\frac{2m}{2m + 2}\Bigr)^{\ell/2} \le \vartheta_*(n) < 1,
+\]
+and \((I - M)^{-1} = D^{-1}(I - T D^{-1})^{-1}\). For odd \(k\): \(1 - \mu_1 = \frac{2}{n + 1}\); if \(3 \le k < n\) then \(\mu_k < \frac{n^2 - 1}{(n + 1)^2} = \mu_1\); if \(k \ge n\) then \(\mu_k \le 0\). So \(\|D^{-1}\|_{\mathrm{odd}} = \frac{n + 1}{2}\) and \(\|(I - M)^{-1}\|_{\mathrm{odd}} \le \frac{n + 1}{2(1 - \vartheta_*(n))}\).
+
+\emph{Even part.} Let \(\mathcal{H}_+^\ell := \overline{\operatorname{span}}\{\tilde{h}_{2m} : m \ge 1\}\). For \(m \ge 1\), \(\mu_{2m} \le \mu_2^+\) (if \(2m \ge n\) then \(\mu_{2m} \le 0\); if \(2 \le 2m < n\) then \(\alpha^{2m - 1}(n^2 - 4m^2) \le \alpha(n^2 - 4)\)). The compression \((I - M)_+\) of \(I - M\) to \(\mathcal{H}_+^\ell\) therefore satisfies \(\|(I - M)_+^{-1}\| \le \Upsilon_+(n)\) by the argument of the odd part. Let \((I - M)(u_0 \tilde{h}_0 + u_+) = v_0 \tilde{h}_0 + v_+\) with \(u_+, v_+ \in \mathcal{H}_+^\ell\). The component in \(\mathcal{H}_+^\ell\) gives \(u_+ = (I - M)_+^{-1} v_+\), and the component along \(\tilde{h}_0\) gives \(\frac{1}{n + 1} u_0 - 3^{-\ell/2}\tau_2 \ip{u_+}{\tilde{h}_2} = v_0\). Hence \(\|u_+\| \le \Upsilon_+(n)\|v_+\|\) and \(|u_0| \le (n + 1)|v_0| + a_{n, \ell}\|v_+\|\), that is,
+\[
+ |u_0|^2 + \|u_+\|^2 \le \bigl|B\,(|v_0|, \|v_+\|)^\top\bigr|^2, \qquad B = \begin{pmatrix} n + 1 & a_{n, \ell} \\ 0 & \Upsilon_+(n) \end{pmatrix}.
+\]
+The largest eigenvalue of \(B^\top B\) is \(\frac{1}{2}\bigl(S_{n, \ell} + \sqrt{S_{n, \ell}^2 - 4(n + 1)^2 \Upsilon_+(n)^2}\bigr)\), which gives \eqref{nu:eq:upsilon-def}.
+
+(3) \((I - M)\tilde{h}_0 = \frac{1}{n + 1}\tilde{h}_0\) gives the lower bound. At \(n = 2\): \(\vartheta_*(2) = \frac{3}{8}\), \(\mu_2 = 0\), \(\tau_2 = 0\), so \(a_{2, \ell} = 0\), \(\Upsilon_+(2) = \frac{8}{5}\), the odd bound is \(\frac{12}{5}\) and the even bound is \(\max\{3, \frac{8}{5}\} = 3\).
+\end{proof}
+
+For \(n \ne 2\) the norm is strictly larger than \(n + 1\), because \(\tau_2 \ne 0\) and the constant mode is then not an eigenvector of the adjoint of \(I - M\). It is not known in closed form; numerical values are in Table~\ref{nu:tab:radii}.
+
+\section{A Lipschitz estimate and local uniqueness}\label{nu:sec:contraction}
+
+\subsection{The derivative of the equilibrium map}
+
+Fix \(n \ge 1\). For \(g \in \mathcal{W}\) write \(X := X^* + g\) and \(\delta P_g(y) := P_X(y) - \lambda y\).
+
+\begin{lemma}[decomposition of the derivative]\label{nu:lem:frechet-decomp}
+Let \(g \in \mathcal{W}\) with \(\|g\|_{\mathcal{W}} \le r_0(n)\), where \(r_0(n)\) is defined in \eqref{nu:eq:r0}. For every \(h \in \mathcal{W}\) and every \(v\), \(t \mapsto \mathcal{E}(X + t h)(v)\) is differentiable at \(t = 0\), and its derivative \(D\mathcal{E}(X)[h](v)\) satisfies
+\begin{equation}\label{nu:eq:DE-split}
+ -\frac{1}{\sqrt{n}}\,D\mathcal{E}(X)[h](v) = (I - M) h(v) + \Delta_g^{(1)}(v)\,h(v) - \bigl(M_X - M_{X^*}\bigr)[h](v),
+\end{equation}
+where
+\begin{align}
+ \Delta_g^{(1)}(v) &:= \frac{n + 1}{\sqrt{n}}\,\E_u\bigl[\delta P_g'\bigl(n X(v) + u\bigr)\bigr] + \sqrt{n}\,X(v)\,\E_u\bigl[P_X''\bigl(n X(v) + u\bigr)\bigr], \label{nu:eq:Delta1}\\
+ M_X[h](v) &:= \int_{\mathbb{R}} K_X(v, w)\,h(w)\,\gamma(dw), \label{nu:eq:MX}\\[2pt]
+ K_X(v, w) &:= -\sqrt{n}\int_{\mathbb{R}} \Bigl(1 + X(v)\bigl(y - n X(v)\bigr)\Bigr)\bigl(w - P_X(y)\bigr)\bigl(y - n X(w)\bigr) \notag\\
+ &\qquad\qquad\quad \times \frac{\varphi\bigl(y - n X(v)\bigr)\varphi\bigl(y - n X(w)\bigr)}{Z_X(y)}\,dy, \label{nu:eq:KX}
+\end{align}
+and \(M_{X^*} = M\). The right-hand side of \eqref{nu:eq:DE-split} defines a bounded operator on \(L^2(\gamma)\).
+\end{lemma}
+
+\begin{proof}
+By \eqref{nu:eq:Eop-stein}, \(\mathcal{E}(X)(v) = v - \int P_X(y)\bigl[1 + X(v)(y - n X(v))\bigr]\varphi(y - n X(v))\,dy\). For \(X_t = X + t h\), differentiation of Bayes' rule under the integral (justified as in Lemma~\ref{nu:lem:bayes-smooth}, since \(h\) is bounded) gives
+\[
+ \psi_X[h](y) := \left.\frac{d}{dt}\right|_{t=0} P_{X + t h}(y) = n\int_{\mathbb{R}} \bigl(w - P_X(y)\bigr)\bigl(y - n X(w)\bigr) h(w)\,\mu_{X, y}(dw),
+\]
+and, with \(u = y - n X(v)\),
+\[
+ \left.\frac{d}{dt}\right|_{t=0} \Bigl\{\bigl[1 + X_t(v)(y - n X_t(v))\bigr]\varphi(y - n X_t(v))\Bigr\} = h(v)\bigl[(n + 1) u + n X(v)(u^2 - 1)\bigr]\varphi(u).
+\]
+In the term with \(h(v)\) insert \(P_X = \lambda y + \delta P_g\). Since \(\E_u[u(n X(v) + u)] = 1\), \(\E_u[(u^2 - 1)(n X(v) + u)] = 0\) and \((n + 1)\lambda = \sqrt{n}\), the part \(\lambda y\) contributes \(\sqrt{n}\,h(v)\). For the part \(\delta P_g\), integration by parts gives \(\E_u[u\,\delta P_g(y_0 + u)] = \E_u[\delta P_g'(y_0 + u)]\) and \(\E_u[(u^2 - 1)\delta P_g(y_0 + u)] = \E_u[P_X''(y_0 + u)]\); this is legitimate because \(\delta P_g'\) and \(P_X''\) are bounded (Lemma~\ref{nu:lem:B1B2}). This is \(\Delta_g^{(1)}\). In the remaining term, \(-n^{-1/2}\int [1 + X(v)(y - n X(v))]\psi_X[h](y)\varphi(y - n X(v))\,dy\), insert \(\mu_{X, y}(dw) = \varphi(y - n X(w))\gamma(dw)/Z_X(y)\) and apply Fubini's theorem to obtain \(M_X[h](v)\). At \(g = 0\) the computation is that of Theorem~\ref{bl:thm:rigid}, so \(M_{X^*} = M\). Boundedness on \(L^2(\gamma)\) follows from Theorem~\ref{nu:thm:hermite-bidiag} and Lemmas~\ref{nu:lem:B1B2} and~\ref{nu:lem:HS}.
+\end{proof}
+
+\subsection{Posterior bounds and perturbation constants}
+
+For \(n \ge 1\) define
+\begin{align}
+ c_{\Phi, 1}(n) &:= (n + 1)(5.15 + 2 n), \qquad c_{\Phi, 2}(n) := (n + 1)(10.30 + 4 n), \label{nu:eq:cphi}\\
+ r_0(n) &:= \min\Bigl\{ \frac{1}{20(n + 1)^{3/2}},\; \frac{n + 1}{4\,c_{\Phi, 2}(n)} \Bigr\}, \qquad a_n := \sqrt{n}\,(n + 4). \label{nu:eq:r0}
+\end{align}
+Write \(m_j := \E|Z|^j\) and \(M_j(c) := \E(|Z| + c)^j = \sum_{i=0}^j \binom{j}{i} c^{j - i} m_i\) for \(Z \sim \mathcal{N}(0, 1)\) and \(c \ge 0\). In this subsection \(g \in \mathcal{W}\), \(\|g\|_{\mathcal{W}} \le r_0 = r_0(n)\), \(X_\theta := X^* + \theta g\) for \(\theta \in [0, 1]\), and \(\mu_{\theta, y} := \mu_{X_\theta, y}\), with expectation \(\E_{\theta, y}\).
+
+\begin{lemma}[posterior tilt]\label{nu:lem:subgaussian}
+In the coordinate \(z := w - \lambda y\), the posterior \(\mu_{\theta, y}\) has density with respect to \(\mu_{0, y} = \mathcal{N}(0, \varsigma^2)\) given by
+\begin{equation}\label{nu:eq:tilt-H}
+ \frac{d\mu_{\theta, y}}{d\mu_{0, y}} = \frac{\exp H_\theta(y, z)}{\E_{0, y}[\exp H_\theta(y, z)]}, \qquad |H_\theta(y, z)| \le a_n \|g\|_{\mathcal{W}} |z| + \frac{n^2 \|g\|_{\mathcal{W}}^2}{2} \quad \text{for all } y, z .
+\end{equation}
+With \(c_n := a_n \varsigma r_0\) and \(\kappa_0(n) := \exp\bigl(n^2 r_0^2 + c_n \sqrt{2/\pi} + \tfrac{1}{2} c_n^2\bigr)\), for every \(j \ge 0\),
+\begin{equation}\label{nu:eq:post-moments}
+ \sup_{\theta \in [0, 1],\, y \in \mathbb{R}} \E_{\theta, y}\bigl[|z|^j\bigr] \le \varsigma^j\,\bar{\mu}_j(n), \qquad \bar{\mu}_j(n) := 2\,\kappa_0(n)\,M_j(c_n),
+\end{equation}
+and
+\begin{equation}\label{nu:eq:Z-lower}
+ Z_{X_\theta}(y) \ge \frac{1}{\sqrt{2\pi(n + 1)}}\exp\Bigl(-\frac{y^2}{2(n + 1)} - \frac{n r_0}{n + 1}|y| - c_Z(n)\Bigr), \qquad c_Z(n) := c_n\sqrt{\frac{2}{\pi}} + \frac{n^2 r_0^2}{2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since \(y - \sqrt{n}(\lambda y + z) = \frac{y}{n + 1} - \sqrt{n}\,z\),
+\[
+ -\frac{1}{2}\bigl(y - n X_\theta(\lambda y + z)\bigr)^2 + \frac{1}{2}\bigl(y - \sqrt{n}(\lambda y + z)\bigr)^2 = \frac{n\theta}{n + 1}\,y\,g(\lambda y) + H_\theta(y, z),
+\]
+with \(H_\theta(y, z) := \frac{n\theta}{n + 1}\,y\,\bigl(g(\lambda y + z) - g(\lambda y)\bigr) - n\sqrt{n}\,\theta\,z\,g(\lambda y + z) - \frac{1}{2} n^2 \theta^2 g(\lambda y + z)^2\). The term without \(z\) cancels in the density. Write \(r := \|g\|_{\mathcal{W}}\). If \(|\lambda y| \le 2|z|\), then \(|y|\,|g(\lambda y + z) - g(\lambda y)| \le \frac{2|z|}{\lambda}\cdot 2r\). If \(|\lambda y| > 2|z|\), then \(|\lambda y + \xi| \ge \frac{1}{2}|\lambda y|\) for \(\xi\) between \(0\) and \(z\), so \(|g'(\lambda y + \xi)| \le 2r/|\lambda y|\) and \(|y|\,|g(\lambda y + z) - g(\lambda y)| \le \frac{2}{\lambda} r|z|\). In both cases the first term of \(H_\theta\) is at most \(\frac{n}{n + 1}\cdot\frac{4}{\lambda} r|z| = 4\sqrt{n}\,r|z|\), and the other two are at most \(n\sqrt{n}\,r|z|\) and \(\frac{1}{2} n^2 r^2\). This is \eqref{nu:eq:tilt-H}.
+
+By Jensen's inequality, \(\E_{0, y}[e^{H_\theta}] \ge \exp(\E_{0, y}[H_\theta]) \ge \exp(-a_n r \varsigma\sqrt{2/\pi} - \frac{1}{2} n^2 r^2)\). Multiplying by \(Z_{X^*}(y) e^{\frac{n\theta}{n + 1} y g(\lambda y)} \ge Z_{X^*}(y) e^{-\frac{n r_0}{n + 1}|y|}\), where \(Z_{X^*}\) is the \(\mathcal{N}(0, n + 1)\) density, gives \eqref{nu:eq:Z-lower}. For \eqref{nu:eq:post-moments} write \(z = \varsigma Z\) and use \(e^{c|Z|} \le e^{cZ} + e^{-cZ}\) and \(\E[|Z|^j e^{cZ}] = e^{c^2/2}\E|Z + c|^j \le e^{c^2/2} M_j(c)\) with \(c = a_n \varsigma r \le c_n\).
+\end{proof}
+
+\begin{lemma}[bounds on \(P_X'\) and \(P_X''\)]\label{nu:lem:B1B2}
+Let \(X = X^* + g\) with \(\|g\|_{\mathcal{W}} \le r_0(n)\). With the constants \(B_1(n)\) and \(B_2(n)\) defined in \eqref{nu:eq:B1-def} and \eqref{nu:eq:B2-def},
+\begin{equation}\label{nu:eq:B1B2}
+ \sup_{y} \bigl|P_X'(y) - \lambda\bigr| \le B_1(n)\,\|g\|_{\mathcal{W}}, \qquad \sup_{y} \br{y}\,\bigl|P_X''(y)\bigr| \le B_2(n)\,\|g\|_{\mathcal{W}},
+\end{equation}
+and consequently
+\begin{equation}\label{nu:eq:Lmult}
+ \bigl\|\Delta_g^{(1)}\bigr\|_{\infty} \le L_{\mathrm{mult}}(n)\,\|g\|_{\mathcal{W}}, \qquad L_{\mathrm{mult}}(n) := \frac{n + 1}{\sqrt{n}}\,B_1(n) + \frac{1 + \sqrt{2/\pi}}{\sqrt{n}}\,B_2(n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(r := \|g\|_{\mathcal{W}}\).
+
+\emph{Step 1: \(B_1\).} By \eqref{nu:eq:PX-prime}, \(P_{X_\theta}'(y) = n\,\Cov_{\theta, y}\bigl(z,\; \beta z + \theta(g(\lambda y + z) - g(\lambda y))\bigr)\). The \(\theta\)-derivative of the log-likelihood is \(\frac{n}{n + 1} y g(\lambda y) + \mathcal{S}_\theta(y, z)\), where \(\mathcal{S}_\theta\) is the \(\theta\)-derivative of \(H_\theta\), and by the proof of Lemma~\ref{nu:lem:subgaussian}, \(|\mathcal{S}_\theta(y, z)| \le (a_n |z| + n^2 r_0)\,r\). Hence
+\[
+ \frac{d}{d\theta} P_{X_\theta}'(y) = n\,\Cov_{\theta, y}\bigl(z,\; g(\lambda y + z) - g(\lambda y)\bigr) + n\,\kappa_{3}\Bigl(z,\; \beta z + \theta\bigl(g(\lambda y + z) - g(\lambda y)\bigr),\; \mathcal{S}_\theta\Bigr),
+\]
+where \(\kappa_3(U, V, W) := \E[(U - \E U)(V - \E V)(W - \E W)]\) under \(\mu_{\theta, y}\). With \(|g(\lambda y + z) - g(\lambda y)| \le r|z|\), the Cauchy-Schwarz inequality, and \(|\kappa_3(U, V, W)| \le 8(\E|U|^3\,\E|V|^3\,\E|W|^3)^{1/3}\), Lemma~\ref{nu:lem:subgaussian} gives the first bound in \eqref{nu:eq:B1B2} with
+\begin{equation}\label{nu:eq:B1-def}
+ \begin{aligned}
+ B_1(n) &:= n \varsigma^2 \bar{\mu}_2 + 8 n (\beta + r_0)\bigl(\varsigma^3 \bar{\mu}_3\bigr)^{2/3} w_3^{1/3}, \\
+ w_3 &:= (a_n\varsigma)^3\bar{\mu}_3 + 3(a_n\varsigma)^2(n^2 r_0)\bar{\mu}_2 + 3(a_n\varsigma)(n^2 r_0)^2\bar{\mu}_1 + (n^2 r_0)^3 .
+ \end{aligned}
+\end{equation}
+
+\emph{Step 2: pointwise decay.} Let \(R_g(w, z) := g(w + z) - g(w) - z g'(w)\). If \(|z| \le \frac{1}{2}|w|\), then \(\br{w + \xi} \ge \frac{1}{2}\br{w}\) for \(\xi\) between \(0\) and \(z\), so \(|g(w + z) - g(w)| \le \frac{2|z|}{\br{w}} r\), \(|R_g(w, z)| \le \frac{2 z^2}{\br{w}^2} r\) and \(|w R_g(w, z)| \le \frac{2 z^2}{\br{w}} r\). If \(|z| > \frac{1}{2}|w|\), then \(\br{w} < 1 + 2|z|\), \(|g(w + z) - g(w)| \le \min\{2, |z|\} r\), \(|R_g(w, z)| \le 2|z| r\) and \(|w R_g(w, z)| < 5|z| r\). Multiplying the second set of bounds by \((1 + 2|z|)/\br{w} > 1\) gives, in both cases,
+\begin{equation}\label{nu:eq:Rg-decay}
+ \begin{aligned}
+ |g(w + z) - g(w)| &\le \frac{2|z| + 2 z^2}{\br{w}}\,r, \qquad |R_g(w, z)| \le \frac{2|z| + 4 z^2}{\br{w}}\,r, \\
+ |w R_g(w, z)| &\le \frac{5|z| + 10 z^2}{\br{w}}\,r, \qquad |z|\,|g(w + z) - g(w)| \le \frac{2|z| + 4 z^2}{\br{w}}\,r,
+ \end{aligned}
+\end{equation}
+and, since \(|g(w + z) - g(w)| \le r_0|z|\), also \((g(w + z) - g(w))^2 \le r_0\frac{2|z| + 4 z^2}{\br{w}}\,r\).
+
+\emph{Step 3: centring.} Splitting \(g(\lambda y + z) - g(\lambda y) = z g'(\lambda y) + R_g(\lambda y, z)\) in \(H_1\) gives the log-density of \(z\) under \(\mu_{X, y}\) as
+\[
+ \mathrm{const}(y) - \frac{n + 1}{2} z^2 + \alpha_g(y)\,z + \Phi_g(y, z),
+\]
+where \(\alpha_g(y) := -n\sqrt{n}\,g(\lambda y) + n\bigl(\frac{y}{n + 1} - n g(\lambda y)\bigr) g'(\lambda y)\) and
+\[
+ \Phi_g(y, z) := n\Bigl(\frac{y}{n + 1} - n g(\lambda y)\Bigr) R_g(\lambda y, z) - n\sqrt{n}\,z\bigl(g(\lambda y + z) - g(\lambda y)\bigr) - \frac{n^2}{2}\bigl(g(\lambda y + z) - g(\lambda y)\bigr)^2 .
+\]
+From \(|y g'(\lambda y)| \le r/\lambda\), \(|\alpha_g(y)| \le c_\alpha(n)\,r\) with \(c_\alpha(n) := n\sqrt{n} + \sqrt{n}\,(n + 1) + n^2 r_0\). From \eqref{nu:eq:Rg-decay} at \(w = \lambda y\), \(\br{\lambda y} \ge \lambda\br{y}\) and \(3 n^{3/2} r_0 \le 0.15\),
+\[
+ |\Phi_g(y, z)| \le \frac{c_{\Phi, 1}(n)|z| + c_{\Phi, 2}(n) z^2}{\br{y}}\,r .
+\]
+Put \(m_g(y) := \alpha_g(y)/(n + 1)\), so that \(|m_g| \le \bar{m} := c_\alpha r_0/(n + 1) < \frac{1}{2}\), \(w_g(y) := \lambda y + m_g(y)\) and \(\zeta := z - m_g(y)\). Under \(\mu_{X, y}\) the law of \(\zeta\) has density \(e^{U}/\E_0[e^U]\) with respect to \(\gamma_{\varsigma^2} := \mathcal{N}(0, \varsigma^2)\) (expectation \(\E_0\)), where \(U(\zeta) := \Phi_g(y, m_g + \zeta) - \Phi_g(y, m_g)\) satisfies
+\begin{gather*}
+ |U(\zeta)| \le \bar{U}(\zeta) := \frac{r}{\br{y}}\bigl(d_0 + d_1|\zeta| + d_2\zeta^2\bigr), \\
+ d_0 := 2(c_{\Phi, 1}\bar{m} + c_{\Phi, 2}\bar{m}^2),\qquad d_1 := c_{\Phi, 1} + 2 c_{\Phi, 2}\bar{m},\qquad d_2 := c_{\Phi, 2}.
+\end{gather*}
+Since \(d_2 r_0 \le \frac{n + 1}{4}\) by \eqref{nu:eq:r0}, the density of \(\gamma_{\varsigma^2}\) times \(e^{\bar{U}}\) is at most \(\sqrt{2}\,e^{d_0 r_0}e^{d_1 r_0|\zeta|}\) times the \(\mathcal{N}(0, \varsigma_{\mathrm{e}}^2)\) density, \(\varsigma_{\mathrm{e}} := \sqrt{2/(n + 1)}\). Hence, with \(c_{\mathrm{e}} := d_1 r_0\varsigma_{\mathrm{e}}\),
+\[
+ \E_0\bigl[|\zeta|^j e^{\bar{U}}\bigr] \le e_j := 2\sqrt{2}\,e^{d_0 r_0 + c_{\mathrm{e}}^2/2}\,\varsigma_{\mathrm{e}}^j\,M_j(c_{\mathrm{e}}).
+\]
+From \(\bigl|e^{U}/\E_0[e^U] - 1\bigr| \le e^{\E_0[\bar{U}]}\bigl(\bar{U} e^{\bar{U}} + \E_0[\bar{U} e^{\bar{U}}]\bigr)\) and \(\E_0[\bar U] \le r_0(d_0 + d_1\varsigma m_1 + d_2\varsigma^2)\),
+\begin{equation}\label{nu:eq:rn-def}
+ \begin{aligned}
+ \E_0\Bigl[|\zeta|^j \Bigl|\frac{e^{U}}{\E_0[e^U]} - 1\Bigr|\Bigr] &\le \frac{r}{\br{y}}\,\eta_j, \\
+ \eta_j &:= e^{r_0(d_0 + d_1 \varsigma m_1 + d_2 \varsigma^2)}\bigl(d_0 e_j + d_1 e_{j + 1} + d_2 e_{j + 2} + (d_0 e_0 + d_1 e_1 + d_2 e_2)\varsigma^j m_j\bigr).
+ \end{aligned}
+\end{equation}
+
+\emph{Step 4: \(B_2\).} By \eqref{nu:eq:PX-prime2}, \(P_X''(y) = n^2 \E_{X, y}[\Psi]\) with \(\Psi := (\zeta - \bar{\zeta})\bigl(\beta(\zeta - \bar{\zeta}) + \delta g - \overline{\delta g}\bigr)^2\), \(\bar{\zeta} := \E_{X, y}[\zeta]\), \(\delta g := g(w_g + \zeta) - g(w_g)\), \(\overline{\delta g} := \E_{X, y}[\delta g]\). We have \(\br{y}/\br{w_g(y)} \le \sigma_w := 2/\lambda\) (if \(|\lambda y| > 2\bar{m}\) then \(|w_g| \ge \frac{1}{2}\lambda|y|\); otherwise \(\br{y} \le 1 + 1/\lambda\)). Moreover \(|\bar{\zeta}| \le \eta_1 r/\br{y}\), \(\E_{X, y}|\zeta| \le \zeta_1 := \varsigma\bar{\mu}_1 + \bar{m}\), \(\E_{X, y}[\zeta^2] \le \zeta_2 := 2(\varsigma^2\bar{\mu}_2 + \bar{m}^2)\), and \(|\overline{\delta g}| \le \sigma_w(2\zeta_1 + 2\zeta_2)\,r/\br{y}\) by \eqref{nu:eq:Rg-decay}. Put \(b_n := \beta\eta_1 + \sigma_w(2\zeta_1 + 2\zeta_2)\) and \(\Psi_0 := \zeta(\beta\zeta + \delta g)^2\). Then \(|\E_{X, y}\Psi| \le |(\E_{X, y} - \E_0)\Psi| + |\E_0\Psi_0| + \E_0|\Psi - \Psi_0|\), and the three terms are bounded as follows.
+\begin{itemize}
+\item \(|\Psi| \le (\beta + r_0)^2(|\zeta| + \zeta_1)^3 \le 4(\beta + r_0)^2(|\zeta|^3 + \zeta_1^3)\), so by \eqref{nu:eq:rn-def} the first term is at most \(T_1\,r/\br{y}\) with \(T_1 := 4(\beta + r_0)^2(\eta_3 + \zeta_1^3\eta_0)\).
+\item Since \(\E_0[\zeta^3] = 0\), \(\E_0[\Psi_0] = 2\beta\,\E_0[\zeta^2 R_g(w_g, \zeta)] + \E_0[\zeta\,(\delta g)^2]\), which by \eqref{nu:eq:Rg-decay} is at most \(T_2\,r/\br{y}\) in modulus, with \(T_2 := \sigma_w\bigl[2\beta(2\varsigma^3 m_3 + 4\varsigma^4 m_4) + r_0(2\varsigma^3 m_3 + 2\varsigma^4 m_4)\bigr]\).
+\item With \(A = \zeta - \bar{\zeta}\), \(A_0 = \zeta\), \(B_0 = \beta\zeta + \delta g\) and \(B = B_0 - (\beta\bar{\zeta} + \overline{\delta g})\), the identity \(A B^2 - A_0 B_0^2 = (A - A_0) B^2 + A_0 (B - B_0)(B + B_0)\), \(|B_0| \le (\beta + r_0)|\zeta|\) and \(|B - B_0| \le b_n r/\br{y} \le b_n r_0\) give the bound \(T_3\,r/\br{y}\) for the third term, with \(T_3 := \eta_1\bigl[2(\beta + r_0)^2\varsigma^2 + 2 r_0^2 b_n^2\bigr] + b_n\bigl[2(\beta + r_0)\varsigma^2 + r_0 b_n\varsigma m_1\bigr]\).
+\end{itemize}
+This proves the second bound in \eqref{nu:eq:B1B2} with
+\begin{equation}\label{nu:eq:B2-def}
+ B_2(n) := n^2\,(T_1 + T_2 + T_3).
+\end{equation}
+Finally, in \eqref{nu:eq:Delta1} put \(y_0 = n X(v)\). Since \(\sqrt{n}\,|X(v)| = |y_0|/\sqrt{n} \le (1 + |u|)\br{y_0 + u}/\sqrt{n}\) and \(\E_u[1 + |u|] = 1 + \sqrt{2/\pi}\), \eqref{nu:eq:Lmult} follows.
+\end{proof}
+
+\begin{lemma}[Hilbert-Schmidt bound]\label{nu:lem:HS}
+Let \(X = X^* + g\) with \(\|g\|_{\mathcal{W}} \le r_0(n)\). With the constant \(B_{\HS}(n) < \infty\) defined in \eqref{nu:eq:BHS-def},
+\begin{equation}\label{nu:eq:BHS}
+ \bigl\|M_X - M_{X^*}\bigr\|_{L^2(\gamma) \to L^2(\gamma)} \le \bigl\|M_X - M_{X^*}\bigr\|_{\HS(L^2(\gamma))} \le B_{\HS}(n)\,\|g\|_{\mathcal{W}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(r := \|g\|_{\mathcal{W}}\) and \(K_\theta := K_{X_\theta}\). By Minkowski's integral inequality,
+\[
+ \bigl\|M_X - M_{X^*}\bigr\|_{\HS} \le \sup_{\theta \in [0, 1]} \biggl(\iint \bigl|\partial_\theta K_\theta(v, w)\bigr|^2 \varphi(v)\varphi(w)\,dv\,dw\biggr)^{1/2}.
+\]
+\emph{The Gaussian weight.} With \(y_*(v, w) := \frac{\sqrt{n}\,(n + 1)}{2n + 1}(v + w)\), completing the square in \(y\) gives
+\begin{equation}\label{nu:eq:Q-sos}
+ \begin{aligned}
+ Q &:= \frac{1}{2}(y - \sqrt{n}\,v)^2 + \frac{1}{2}(y - \sqrt{n}\,w)^2 - \frac{y^2}{2(n + 1)} + \frac{v^2 + w^2}{4} \\
+ &\;= \frac{2n + 1}{2(n + 1)}\,\tilde{y}^2 + \frac{2n + 1}{4}\,p^2 + \frac{1}{4(2n + 1)}\,q^2, \qquad \tilde{y} := y - y_*,\quad p := \frac{v - w}{\sqrt{2}},\quad q := \frac{v + w}{\sqrt{2}} .
+ \end{aligned}
+\end{equation}
+Since \(|g| \le r_0\), \(\varphi(y - n X_\theta(v)) \le (2\pi)^{-1/2}\exp(-\frac{1}{2}(y - \sqrt{n}\,v)^2 + n r_0|y - \sqrt{n}\,v|)\), and likewise for \(w\); \(1/Z_{X_\theta}\) is bounded by \eqref{nu:eq:Z-lower}. In the coordinates \((\tilde{y}, p, q)\), \(|y - \sqrt{n}\,v| + |y - \sqrt{n}\,w| \le 2|\tilde{y}| + \sqrt{2n}\,|p| + \frac{\sqrt{2n}}{2n + 1}|q|\) and \(|y| \le |\tilde{y}| + \frac{\sqrt{2n}\,(n + 1)}{2n + 1}|q|\). Hence
+\[
+ \frac{\varphi(y - n X_\theta(v))\,\varphi(y - n X_\theta(w))}{Z_{X_\theta}(y)}\sqrt{\varphi(v)\varphi(w)} \le \frac{\sqrt{n + 1}}{2\pi}\,e^{c_Z}\exp\bigl(-Q + l_y|\tilde{y}| + l_p|p| + l_q|q|\bigr),
+\]
+with \(l_y := n r_0(2 + \frac{1}{n + 1})\), \(l_p := n r_0\sqrt{2n}\), \(l_q := \frac{2 n r_0\sqrt{2n}}{2n + 1}\). Using \(-\frac{a}{2}x^2 + l|x| \le \frac{l^2}{2a}\) on half of each square,
+\begin{equation}\label{nu:eq:E-lin}
+ \exp\bigl(-Q + l_y|\tilde{y}| + l_p|p| + l_q|q|\bigr) \le e^{E_{\mathrm{lin}}}\,e^{-Q/2}, \qquad E_{\mathrm{lin}} := \frac{(n + 1)\,l_y^2}{2n + 1} + \frac{2\,l_p^2}{2n + 1} + 2(2n + 1)\,l_q^2 .
+\end{equation}
+\emph{The amplitude.} Put \(a_v := |y - \sqrt{n}\,v| + n r_0\), \(a_w := |y - \sqrt{n}\,w| + n r_0\), \(\xi_v := |v|/\sqrt{n} + r_0\), and
+\[
+ F_1 := 1 + \xi_v a_v, \qquad F_2 := |w - \lambda y| + \varsigma\bar{\mu}_1, \qquad F_3 := a_w .
+\]
+These bound the three factors \(1 + X_\theta(v)(y - n X_\theta(v))\), \(w - P_{X_\theta}(y)\) and \(y - n X_\theta(w)\) of \eqref{nu:eq:KX} in modulus, the second by Lemma~\ref{nu:lem:subgaussian}. Their \(\theta\)-derivatives are bounded by \((a_v + n\xi_v)\,r\), \(D_P\,r\) and \(n\,r\), where
+\[
+ \bigl|\partial_\theta P_{X_\theta}(y)\bigr| = \bigl|\Cov_{\theta, y}(z, \mathcal{S}_\theta)\bigr| \le D_P\,r, \qquad D_P := \bigl(\varsigma^2\bar{\mu}_2\bigr)^{1/2}\bigl(a_n^2\varsigma^2\bar{\mu}_2 + 2 a_n n^2 r_0\,\varsigma\bar{\mu}_1 + n^4 r_0^2\bigr)^{1/2}
+\]
+by the Cauchy-Schwarz inequality. The logarithmic \(\theta\)-derivative of \(\varphi(y - n X_\theta(v))\varphi(y - n X_\theta(w))\) is bounded by \(n(a_v + a_w)\,r\), and \(|\partial_\theta\log Z_{X_\theta}(y)| = |\E_{\theta, y}[\frac{n}{n + 1} y g(\lambda y) + \mathcal{S}_\theta]| \le D_Z\,r\) with \(D_Z := \frac{n}{n + 1}|y| + a_n\varsigma\bar{\mu}_1 + n^2 r_0\). By the product rule,
+\[
+ \bigl|\partial_\theta K_\theta(v, w)\bigr|\sqrt{\varphi(v)\varphi(w)} \le r\,\frac{\sqrt{n(n + 1)}}{2\pi}\,e^{c_Z + E_{\mathrm{lin}}}\int_{\mathbb{R}} \mathcal{A}\,e^{-Q/2}\,dy,
+\]
+\[
+ \mathcal{A} := (a_v + n\xi_v) F_2 F_3 + F_1 D_P F_3 + n F_1 F_2 + F_1 F_2 F_3\bigl(n(a_v + a_w) + D_Z\bigr).
+\]
+The function \(\mathcal{A}\) grows polynomially and \(Q\) is a positive definite quadratic form in \((\tilde{y}, p, q)\), so
+\begin{equation}\label{nu:eq:BHS-def}
+ B_{\HS}(n) := \frac{\sqrt{n(n + 1)}}{2\pi}\,e^{c_Z + E_{\mathrm{lin}}}\biggl(\iint\Bigl(\int_{\mathbb{R}} \mathcal{A}\,e^{-Q/2}\,dy\Bigr)^2 dp\,dq\biggr)^{1/2} < \infty
+\end{equation}
+and \eqref{nu:eq:BHS} holds (the Jacobian of \((v, w) \mapsto (p, q)\) is one).
+\end{proof}
+
+\subsection{The uniqueness theorem}
+
+Define, for \(g \in \mathcal{W}\),
+\begin{equation}\label{nu:eq:Phi-def}
+ \Phi(g) := g + \frac{1}{\sqrt{n}}\,(I - M)^{-1}\mathcal{E}(X^* + g) \in L^2(\gamma),
+\end{equation}
+the Newton map with the derivative frozen at \(X^*\). Then \(\Phi(0) = 0\), and \(\Phi(g) = g\) if and only if \(\mathcal{E}(X^* + g) = 0\).
+
+\begin{theorem}[Lipschitz estimate and local uniqueness]\label{nu:thm:main}
+Fix \(n \ge 1\). Let \(L_*(n) := L_{\mathrm{mult}}(n) + B_{\HS}(n)\), let \(\Upsilon_0(n)\) be the bound of Theorem~\ref{nu:thm:upsilon} for \(\ell = 0\), and put
+\begin{equation}\label{nu:eq:radii}
+ r_{\mathrm{contr}}(n) := \min\Bigl\{ r_0(n),\; \frac{1}{\Upsilon_0(n)\,L_*(n)} \Bigr\}, \qquad r_{\mathrm{uniq}}(n) := \min\Bigl\{ r_0(n),\; \frac{2}{\Upsilon_0(n)\,L_*(n)} \Bigr\}.
+\end{equation}
+Both radii are positive.
+\begin{enumerate}
+\item For \(r \in (0, r_{\mathrm{contr}}(n))\) and \(g_1, g_2 \in \mathcal{W}\) with \(\|g_i\|_{\mathcal{W}} \le r\),
+\begin{equation}\label{nu:eq:contraction}
+ \bigl\|\Phi(g_1) - \Phi(g_2)\bigr\|_{L^2(\gamma)} \le \kappa_n(r)\,\|g_1 - g_2\|_{L^2(\gamma)}, \qquad \kappa_n(r) := \Upsilon_0(n)\,L_*(n)\,r < 1,
+\end{equation}
+and
+\begin{equation}\label{nu:eq:inv-stability}
+ \|g_1 - g_2\|_{L^2(\gamma)} \le \frac{\Upsilon_0(n)}{\sqrt{n}\,\bigl(1 - \kappa_n(r)\bigr)}\,\bigl\|\mathcal{E}(X^* + g_1) - \mathcal{E}(X^* + g_2)\bigr\|_{L^2(\gamma)}.
+\end{equation}
+\item If \(X = X^* + g\) is a symmetric pure-strategy equilibrium with \(g \in \mathcal{W}\) and \(\|g\|_{\mathcal{W}} < r_{\mathrm{uniq}}(n)\), then \(g = 0\). In physical units \((\Sigma_0, s^2)\): \(\tilde{X}^*(v) = s v/\sqrt{n\Sigma_0}\) is the only symmetric pure-strategy equilibrium \(\tilde{X}\) for which \(\hat{v} \mapsto s^{-1}(\tilde{X} - \tilde{X}^*)(\sqrt{\Sigma_0}\,\hat{v})\) has \(\mathcal{W}\)-norm below \(r_{\mathrm{uniq}}(n)\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let \(g_t := (1 - t) g_2 + t g_1\), so \(\|g_t\|_{\mathcal{W}} \le r \le r_0(n)\), and put \(\Delta_{g}[h] := (M_{X^* + g} - M_{X^*})[h] - \Delta_{g}^{(1)} h\). By Lemmas~\ref{nu:lem:B1B2} and~\ref{nu:lem:HS},
+\begin{equation}\label{nu:eq:Delta-bound}
+ \bigl\|\Delta_{g_t}\bigr\|_{L^2(\gamma) \to L^2(\gamma)} \le L_*(n)\,\|g_t\|_{\mathcal{W}}.
+\end{equation}
+For every \(v\) the function \(t \mapsto \mathcal{E}(X^* + g_t)(v)\) is continuously differentiable with derivative \(D\mathcal{E}(X^* + g_t)[g_1 - g_2](v)\) (Lemma~\ref{nu:lem:frechet-decomp}, the bounds of this section being uniform in \(t\)). Integration over \(t \in [0, 1]\) gives
+\[
+ \frac{1}{\sqrt{n}}\bigl(\mathcal{E}(X^* + g_1) - \mathcal{E}(X^* + g_2)\bigr) = -(I - M)(g_1 - g_2) + \int_0^1 \Delta_{g_t}[g_1 - g_2]\,dt ,
+\]
+hence \(\Phi(g_1) - \Phi(g_2) = \int_0^1 (I - M)^{-1}\Delta_{g_t}[g_1 - g_2]\,dt\). Theorem~\ref{nu:thm:upsilon} and \eqref{nu:eq:Delta-bound} give \eqref{nu:eq:contraction}. Then \(\|g_1 - g_2\| \le \|(g_1 - g_2) - (\Phi(g_1) - \Phi(g_2))\| + \kappa_n(r)\|g_1 - g_2\|\) in \(L^2(\gamma)\), and \((g_1 - g_2) - (\Phi(g_1) - \Phi(g_2)) = -n^{-1/2}(I - M)^{-1}(\mathcal{E}(X^* + g_1) - \mathcal{E}(X^* + g_2))\) gives \eqref{nu:eq:inv-stability}.
+
+(2) Since \(X\) is continuous, Lemma~\ref{nu:lem:bayes-smooth} gives \(\mathcal{E}(X^* + g) = 0\) everywhere. With \(g_1 = g\), \(g_2 = 0\) and \(r := \|g\|_{\mathcal{W}}\), the identity above reads \(g = \int_0^1 (I - M)^{-1}\Delta_{t g}[g]\,dt\), and \(\|t g\|_{\mathcal{W}} = t r\), so
+\[
+ \|g\|_{L^2(\gamma)} \le \Upsilon_0(n)\,L_*(n)\Bigl(\int_0^1 t\,dt\Bigr) r\,\|g\|_{L^2(\gamma)} = \tfrac{1}{2}\,\Upsilon_0(n)\,L_*(n)\,r\,\|g\|_{L^2(\gamma)} .
+\]
+Since \(\frac{1}{2}\Upsilon_0(n) L_*(n)\,r < 1\), \(\|g\|_{L^2(\gamma)} = 0\), and \(g = 0\) by continuity. The statement in physical units is the change of variables of Section~\ref{nu:sec:setting}.
+\end{proof}
+
+\begin{remark}[reading of Theorem~\ref{nu:thm:main}]\label{nu:rem:main}
+(a) The estimate \eqref{nu:eq:contraction} is in the \(L^2(\gamma)\) norm, on a ball of the stronger norm \(\|\cdot\|_{\mathcal{W}}\). That ball is not closed in \(L^2(\gamma)\) and \(\Phi\) is not shown to map it into itself, so the theorem is not a fixed-point construction. None is needed, since the fixed point \(g = 0\) is known; what \eqref{nu:eq:contraction} and \eqref{nu:eq:inv-stability} give is injectivity of \(\mathcal{E}\) on the ball, with a stability constant.
+
+(b) The neighbourhood is small and specific. The radius is of order \(10^{-6}\) (Table~\ref{nu:tab:radii}) because \(L_*(n)\) is of order \(10^4\) to \(10^5\) (\(3.1\times 10^5\) at \(n = 1\), \(3.6\times 10^4\) at \(n = 10\)); the constants were chosen to be explicit and are far from sharp. Theorem~\ref{mr:thm:radii} enlarges the ball of uniqueness, in the same norm, to radius \(0.10\) for \(n = 1\) and \(0.045\) for \(n = 2\) (Table~\ref{mr:tab:radii}), by an estimate at the single point \(X^*\) that is computer-assisted and does not give \eqref{nu:eq:contraction}. Membership in the ball requires \(g\) bounded with \(g' = O(1/|w|)\) and \(g'' = O(1/w^2)\). Perturbations that grow at infinity, in particular the polynomial perturbations of Theorem~\ref{bl:thm:rigid} and changes of the slope \(\beta\), are outside \(\mathcal{W}\); for the slope see Remark~\ref{nu:cor:affine-ext}. Asymmetric and mixed profiles are not covered.
+
+(c) The theorem does not use Theorem~\ref{bl:thm:rigid} beyond the definition of \(M\), and it implies the conclusion of that theorem for the directions \(g \in \mathcal{W}\): no curve of symmetric equilibria \(X^* + \varepsilon g + o(\varepsilon)\) in \(\mathcal{W}\) passes through \(X^*\).
+\end{remark}
+
+\begin{remark}[affine directions: an outline, not a theorem]\label{nu:cor:affine-ext}
+Let \(\tilde{g} = b\,\id + g \in \widetilde{\mathcal{W}}\). The strategy \(X_b := (\beta + b)\,\id\) again produces a Gaussian posterior, and the computation of Theorem~\ref{nu:thm:hermite-bidiag} at slope \(\beta + b\) shows that \(M_{X_b}\) has the same two-band form, with entries that are smooth in \(b\) (the cancellation of the \(\mathrm{He}_{k - 2}\) terms in \(\psi\) holds at every slope; a numerical check at slope \(1.2\beta\) confirms the two-band form to \(10^{-15}\)). Lemmas~\ref{nu:lem:subgaussian} to~\ref{nu:lem:HS} can be repeated around \(X_b\) in place of \(X^*\), with constants that depend continuously on \(b\) for \(|b| \le \beta/4\). This would give a radius \(\tilde{r}(n) > 0\) such that \(X^*\) is the only symmetric pure-strategy equilibrium \(X^* + \tilde{g}\) with \(|b| + \|g\|_{\mathcal{W}} < \tilde{r}(n)\). We have not written out these constants, and the statement is not used elsewhere in the book.
+\end{remark}
+
+\section{The dynamic game: restricted statements and a discussion}\label{nu:sec:dynamic}
+
+This section concerns the dynamic model of Chapter~\ref{sec:strategic}: auctions at \(t = 1, 2, \dots\), noise \(u_t \sim \mathcal{N}(0, s^2)\) with \(s^2 = \sigma^2\Delta\), survival probability \(q = e^{-\nu\Delta}\) per auction, and \(n\) insiders who know \(v \sim \mathcal{N}(0, \Sigma_0)\). Theorem~\ref{thm:law3-affine} proves uniqueness among affine Markov strategies. The method of Section~\ref{nu:sec:contraction} does not extend to this game; the reasons are discussed in Remark~\ref{nu:prop:obstructions}. Two statements are proved in this section under restrictive hypotheses: Proposition~\ref{nu:thm:levy-cramer}, for every \(n \ge 1\), and Proposition~\ref{nu:thm:ct-unique}, for one insider in continuous time. For one insider both are extended in Sections~\ref{dn:sec:overview} to~\ref{dn:sec:numerics}: Theorem~\ref{dn:thm:unique} removes the bound on the impact and the transversality hypothesis of Proposition~\ref{nu:thm:ct-unique}, and Theorems~\ref{dn:thm:condaffine} and~\ref{dn:thm:psiaffine} and Corollary~\ref{dn:cor:gap} treat three discrete-time classes in which the posterior is not assumed to be a location family. For \(n \ge 2\) the two propositions of this section and Theorem~\ref{thm:law3-affine} remain the only uniqueness statements for the dynamic game.
+
+\subsection{Discrete time: equilibria with a history-independent pricing error}
+
+\begin{proposition}[gap-Markov equilibria with independent residual are linear]\label{nu:thm:levy-cramer}
+Let \(n \ge 1\), \(\Delta > 0\) and \(q \in (0, 1)\). Consider a profile in which the price is \(p_t = \E[v \mid y_1, \dots, y_t]\), \(p_0 = 0\), and
+\begin{enumerate}
+\item[(i)] all insiders use the same Borel strategy in the incoming gap, \(x_{i, t} = X_t(v - p_{t - 1})\), \(t \ge 1\);
+\item[(ii)] for every \(t \ge 1\) the residual \(w_t := v - p_t\) is independent of the public history \((y_1, \dots, y_t)\).
+\end{enumerate}
+Then for every \(t \ge 1\) the residual \(w_t\) is Gaussian, \(X_t\) coincides Lebesgue-almost everywhere with an affine function, and \(p_t - p_{t - 1}\) is an affine function of \(y_t\). If, in addition, the profile is an equilibrium with admissible deviations and continuation values as in Assumption~A4, it is the linear equilibrium of Theorem~U.
+\end{proposition}
+
+\begin{proof}
+Put \(w_0 := v\) and \(\Sigma_t := \Var(w_t)\). Suppose that \(w_{t - 1} \sim \mathcal{N}(0, \Sigma_{t - 1})\) with \(\Sigma_{t - 1} > 0\) is independent of \((y_1, \dots, y_{t - 1})\); this holds for \(t = 1\). Since \(y_t = n X_t(w_{t - 1}) + u_t\), the pair \((w_{t - 1}, y_t)\) is independent of the earlier history, so \(p_t - p_{t - 1} = \E[w_{t - 1} \mid y_t] =: \Lambda_t(y_t)\) and \(w_{t - 1} = \Lambda_t(y_t) + w_t\). By (ii) the two summands are independent, and their sum is Gaussian. By the theorem of \citet{cramer1936} both are Gaussian. Hence the conditional law of \(w_{t - 1}\) given \(y_t\) is \(\mathcal{N}(\Lambda_t(y_t), \Sigma_t)\). Here \(\Sigma_t > 0\), since the conditional law has the everywhere positive density
+\[
+ \pi_y(w) = \frac{1}{Z_t(y)}\exp\Bigl(-\frac{w^2}{2\Sigma_{t - 1}} - \frac{(y - n X_t(w))^2}{2 s^2}\Bigr).
+\]
+Both \(\pi_y(w)\) (with \(\Lambda_t(y) := \int w\,\pi_y(w)\,dw\) taken as the \(C^\infty\) Bayes version of Lemma~\ref{nu:lem:bayes-smooth}, after a change of units) and the \(\mathcal{N}(\Lambda_t(y), \Sigma_t)\) density are smooth in \(y\) for fixed \(w\), and they agree for almost every \((y, w)\), hence for almost every \(w\) and all \(y\). Taking logarithms and differentiating in \(y\),
+\[
+ \frac{n X_t(w) - y}{s^2} - \frac{Z_t'(y)}{Z_t(y)} = \frac{\Lambda_t'(y)}{\Sigma_t}\bigl(w - \Lambda_t(y)\bigr) \qquad \text{for almost every } w \text{ and all } y .
+\]
+If \(\Lambda_t'(y^*) \ne 0\) for some \(y^*\), this displays \(X_t\) as an affine function of \(w\). If \(\Lambda_t' \equiv 0\), it shows that \(X_t\) is almost everywhere constant. In both cases \(X_t\) is affine almost everywhere, \((w_{t - 1}, y_t)\) is jointly Gaussian, \(\Lambda_t\) is affine, and \(w_t \sim \mathcal{N}(0, \Sigma_t)\) is independent of \((y_1, \dots, y_t)\) by (ii). Induction on \(t\) gives the first statement. The profile then belongs to the affine Markov class of Section~\ref{sec:law3-affine}, and Theorem~\ref{thm:law3-affine} gives the second.
+\end{proof}
+
+Hypothesis (ii) says that the posterior of \(v\) given the public history is a location family in the price. The proposition converts this assumption into linearity; it says nothing about profiles in which the shape of the posterior depends on the history, which is the generic situation once a strategy is nonlinear. For \(n \ge 2\) the symmetry in (i) is used: the argument identifies only the aggregate order \(\sum_i X_{i, t}\) as affine. Replacing \(X_t\) by the affine function with which it coincides almost everywhere changes the strategy on a Lebesgue-null set of gaps, which has probability zero under the Gaussian law of \(w_{t - 1}\); the distribution of orders, the prices and the payoffs are unchanged, and this is the sense in which the profile is the linear equilibrium. For one insider, Corollary~\ref{dn:cor:gap} replaces hypothesis (ii) by the weaker requirement that the posterior be a function of a scalar public state, at the price of smoothness of the strategies and of a state rule; neither statement contains the other (Remark~\ref{dn:rem:expfam}).
+
+\subsection{Why the static argument does not extend}
+
+\begin{lemma}[a scalar sufficient statistic forces a one-parameter exponential family]\label{nu:lem:kpd}
+Let \(n = 1\) and \(s^2 = \Sigma_0 = 1\). Let \(X_1 \in C^1(\mathbb{R})\), let \(P_1 \in C^1(\mathbb{R})\) with \(P_1' > 0\), and let \(X_2 = X_2(v, p_1)\) be \(C^2\) on \(\mathbb{R} \times P_1(\mathbb{R})\) with \(\partial_v X_2 \ne 0\) everywhere. Orders are \(y_1 = X_1(v) + u_1\) and \(y_2 = X_2(v, P_1(y_1)) + u_2\). Suppose there is \(T \in C^1(\mathbb{R}^2)\) with \(\partial_{y_2} T \ne 0\) such that the posterior law of \(v\) given \((y_1, y_2)\) depends on \((y_1, y_2)\) only through \(T(y_1, y_2)\). Then there are \(\psi \in C^2(\mathbb{R})\) with \(\psi' \ne 0\), constants \(a_1\), \(c_1\), \(a_2 \ne 0\) and a function \(c_2\) such that
+\begin{equation}\label{nu:eq:exp-family}
+ X_1(v) = a_1 \psi(v) + c_1, \qquad X_2(v, p_1) = a_2 \psi(v) + c_2(p_1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The logarithm of the posterior density with respect to \(\gamma\) is
+\[
+ \Lambda(v; y_1, y_2) = y_1 X_1(v) - \tfrac{1}{2} X_1(v)^2 + y_2 X_2(v, p_1) - \tfrac{1}{2} X_2(v, p_1)^2 - \ln Z(y_1, y_2), \qquad p_1 = P_1(y_1).
+\]
+By hypothesis, for all \(v, v'\) the difference \(\Lambda(v; \cdot) - \Lambda(v'; \cdot)\), which does not contain \(Z\) and is \(C^1\) in \((y_1, y_2)\), is constant along the level curves of \(T\); these are \(C^1\) graphs over \(y_1\). Hence \(\partial_{y_1}(\Lambda(v) - \Lambda(v')) = \chi\,\partial_{y_2}(\Lambda(v) - \Lambda(v'))\) with \(\chi := \partial_{y_1}T/\partial_{y_2}T\), and differentiating in \(v\),
+\begin{equation}\label{nu:eq:kpd-1}
+ X_1'(v) + y_2\,P_1'(y_1)\,\partial_{p_1}\partial_v X_2 - \tfrac{1}{2} P_1'(y_1)\,\partial_{p_1}\partial_v\bigl(X_2^2\bigr) = \chi(y_1, y_2)\,\partial_v X_2 .
+\end{equation}
+Subtracting \eqref{nu:eq:kpd-1} at two values \(y_2 \ne y_2'\) shows that \(\partial_{p_1}\partial_v X_2/\partial_v X_2\) does not depend on \(v\). Hence \(\partial_v X_2(v, p_1) = a(p_1)\psi'(v)\) with \(a > 0\) of class \(C^1\) and \(\psi := X_2(\cdot, p_1^0)\) for a fixed \(p_1^0\), so \(X_2 = a(p_1)\psi(v) + c(p_1)\). Inserting this in \eqref{nu:eq:kpd-1},
+\[
+ X_1'(v) = \psi'(v)\bigl[A(y_1)\,\psi(v) + B(y_1, y_2)\bigr], \qquad A(y_1) := 2 P_1'(y_1)\,a(p_1)\,a'(p_1) = \frac{d}{dy_1}\,a\bigl(P_1(y_1)\bigr)^2 .
+\]
+The left-hand side does not depend on \((y_1, y_2)\), \(\psi' \ne 0\) and \(\psi\) is not constant, so \(A\) and \(B\) are constants. Then \(a(P_1(y_1))^2 = A y_1 + \mathrm{const}\) is positive for all \(y_1 \in \mathbb{R}\), which forces \(A = 0\). Hence \(a \equiv a_2\) on \(P_1(\mathbb{R})\) and \(X_1' = B\psi'\).
+\end{proof}
+
+\begin{remark}[obstructions to a dynamic version of Theorem~\ref{nu:thm:main}]\label{nu:prop:obstructions}
+The following points are discussion; only the displayed identities are proved.
+
+(a) \emph{The state is not the price.} For a nonlinear gap-Markov strategy the posterior of \(v\) is not Gaussian, and the price \(p_t\) alone does not determine it. Lemma~\ref{nu:lem:kpd} makes this precise for two auctions: the posterior after the second auction is a function of one scalar statistic only if both strategies are affine in a common function \(\psi(v)\) with a coefficient that does not depend on the first price. This is the mechanism behind the classical characterization of families with a sufficient statistic of fixed dimension as exponential families. A sufficient statistic for the posterior is a natural sufficient condition for a price rule of the form \(p_3 = P_3(p_2, y_3)\) to be the exact conditional expectation. It is necessary when the order is affine in the value (Lemma~\ref{dn:lem:tweedie}); for orders that are nonlinear in the value necessity is open, and Section~\ref{dn:sec:obstruction} reduces it to an identifiability question. Proposition~\ref{dn:prop:expfam} extends Lemma~\ref{nu:lem:kpd} to all dates. A perturbation analysis around the linear equilibrium of the dynamic game therefore has to be carried out on a space of posterior laws, or with strategies that depend on the whole order history, and the operator \(M\) of Section~\ref{nu:sec:hermite} has no direct counterpart.
+
+(b) \emph{An envelope identity.} Within the family \eqref{nu:eq:exp-family}, continued to later dates as \(X_t(v, S) = a_t\psi(v) + c_t(S)\) with statistic \(S_t = S_{t - 1} + a_t(y_t - c_t(S_{t - 1}))\) and price \(P_t(S_t)\), suppose that the value function \(V_t(v, S)\) is differentiable in \(S\) and the optimal order is interior. Subtracting the first-order condition from \(a_t\) times the envelope derivative gives
+\begin{equation}\label{nu:eq:dyn-envelope}
+ a_t\,\partial_S V_t(v, S) = \bigl(a_t c_t'(S) - 1\bigr)\,\E_{u_t}\Bigl[v - P_t\bigl(S + a_t^2 \psi(v) + a_t u_t\bigr)\Bigr].
+\end{equation}
+The identity is not used in this section. Lemma~\ref{dn:lem:E1} combines it with the first-order condition, and Theorems~\ref{dn:thm:condaffine} and~\ref{dn:thm:psiaffine} solve the resulting system in two subclasses.
+
+(c) \emph{The concavity of one step vanishes with the auction interval.} In the linear equilibrium of Theorem~U with \(n = 1\) and \(r = r_1^*(q)\), in units \(s^2 = \Sigma_0 = 1\) at the first auction, \(\lambda_1 = \sqrt{r(1 - r)}\) and \(A_1 := \alpha_1\lambda_1 = \frac{2r - 1}{2r}\), and the one-step objective \(x(w - \lambda_1 x) + \alpha_1[(w - \lambda_1 x)^2 + \lambda_1^2]\) of the proof of Theorem~U has
+\begin{equation}\label{nu:eq:soc-degen}
+ -\partial_{xx}\Bigl\{x(w - \lambda_1 x) + \alpha_1\bigl[(w - \lambda_1 x)^2 + \lambda_1^2\bigr]\Bigr\} = 2\lambda_1(1 - A_1) = \sqrt{\frac{1 - r}{r}} = \sqrt{2\nu\Delta} + O\bigl((\nu\Delta)^{3/2}\bigr),
+\end{equation}
+because \(2r - 1 = e^{-\nu\Delta} r^{3/2}\) gives \(r = 1 - 2\nu\Delta + 10(\nu\Delta)^2 + O(\Delta^3)\). In the one-shot game the corresponding quantity is \(2\lambda = 2\sqrt{n}/(n + 1)\). An estimate that inverts the one-step second-order condition therefore loses a factor of order \(\Delta^{-1/2}\) per auction, and we do not expect a perturbation argument that proceeds auction by auction to be uniform in \(\Delta\). In the continuous-time limit the insider's problem is linear in the trading rate, and the argument of the next subsection replaces concavity by indifference.
+\end{remark}
+
+\subsection{Continuous time, one insider: uniqueness in a smooth Markov class}
+
+In continuous time with one insider and an exponential announcement time, the linear equilibrium is the limit of the random-deadline model of \citet{caldenteystacchetti2010}, and \citet{cetin2018} constructs equilibria for general laws of the value, in a class of pricing rules that are functions of a signal diffusion driven by the order flow; uniqueness is not addressed there. The necessary conditions of \citet{back1992}, whose random-horizon counterparts are derived formally in \citet[Section~3]{cetin2018}, give a short uniqueness statement for a Gaussian value in a restricted class. The restrictions (i) to (iii) below are imposed on the equilibrium objects, not on primitives. Theorem~\ref{dn:thm:unique} proves the same conclusion without the two-sided bound in (i) and without (iii), which is derived there from optimality; the proposition is kept because its proof is short and its hypotheses are not literally contained in those of the theorem (Remark~\ref{dn:rem:compare}).
+
+\begin{proposition}[uniqueness among smooth Markov pricing rules with exponentially bounded impact]\label{nu:thm:ct-unique}
+Let \(v \sim \mathcal{N}(0, \Sigma_0)\) with \(\Sigma_0 > 0\), let the order flow be \(dY_t = \theta_t\,dt + \sigma\,dB_t\) with \(\sigma > 0\), and let the announcement time be exponential with rate \(\nu > 0\), independent of \((v, B)\). The insider chooses an adapted rate \(\theta\) with \(\E\int_0^t \theta_s^2\,ds < \infty\) for all \(t\) and earns \(\int_0^{L} (v - p_t)\theta_t\,dt\), where \(L\) is the announcement time. Suppose \((\theta, p)\) is an equilibrium, \(p_t = \E[v \mid \mathcal{F}_t^Y]\), such that
+\begin{enumerate}
+\item[(i)] \(dp_t = \mu_p(t, p_t)\,dt + \lambda(t, p_t)\,dY_t\), \(p_0 = 0\), with \(\mu_p \in C^{1, 2}\), \(\lambda \in C^{1, 3}\) on \([0, \infty) \times \mathbb{R}\) and \(\underline{\lambda}\,e^{-\nu t} \le \lambda(t, p) \le \overline{\lambda}\,e^{-\nu t}\) for constants \(0 < \underline{\lambda} \le \overline{\lambda}\);
+\item[(ii)] for every \(v \in \mathbb{R}\) the insider's value function \(J(t, p; v)\) (the supremum of expected remaining profit, given survival to \(t\) and \(p_t = p\)) is finite, of class \(C^{1, 3}\), and satisfies the Hamilton-Jacobi-Bellman equation on \([0, \infty) \times \mathbb{R}\);
+\item[(iii)] \(\lim_{t \to \infty} e^{-\nu t}\,\E[J(t, p_t; v)] = 0\) along the equilibrium path, the expectation being over \(v\) and the path.
+\end{enumerate}
+Then \(\mu_p \equiv 0\) and \(\lambda(t, p) = \frac{\sqrt{2\nu\Sigma_0}}{\sigma}\,e^{-\nu t}\) for all \((t, p)\).
+\end{proposition}
+
+\begin{proof}
+\emph{Necessary conditions.} Fix \(v\). With \(dp_t = (\mu_p + \lambda\theta_t)\,dt + \sigma\lambda\,dB_t\) and killing at rate \(\nu\), the equation in (ii) is
+\[
+ J_t + \mu_p J_p + \sup_{\theta \in \mathbb{R}}\bigl\{(v - p + \lambda J_p)\theta\bigr\} + \tfrac{1}{2}\sigma^2\lambda^2 J_{pp} - \nu J = 0 .
+\]
+Finiteness forces
+\begin{equation}\label{nu:eq:ct-hjb}
+ J_p(t, p; v) = -\frac{v - p}{\lambda(t, p)}, \qquad J_t + \mu_p J_p + \tfrac{1}{2}\sigma^2\lambda^2 J_{pp} - \nu J = 0 .
+\end{equation}
+The first identity gives \(\lambda^2 J_{pp} = \lambda + (v - p)\lambda_p\). Differentiating the second in \(p\) and inserting the first,
+\[
+ \frac{\mu_p}{\lambda} + (v - p)\Bigl[\frac{\lambda_t}{\lambda^2} - \partial_p\Bigl(\frac{\mu_p}{\lambda}\Bigr) + \tfrac{1}{2}\sigma^2\lambda_{pp} + \frac{\nu}{\lambda}\Bigr] = 0 \qquad \text{for all } (t, p, v).
+\]
+At \(v = p\) this gives \(\mu_p \equiv 0\), and then
+\begin{equation}\label{nu:eq:cetin-pde}
+ \lambda_t + \tfrac{1}{2}\sigma^2\lambda^2\lambda_{pp} + \nu\lambda = 0 .
+\end{equation}
+With \(\tilde{\lambda} := e^{\nu t}\lambda \in [\underline{\lambda}, \overline{\lambda}]\), \eqref{nu:eq:cetin-pde} reads \(\tilde{\lambda}_t + \frac{1}{2}\sigma^2 e^{-2\nu t}\tilde{\lambda}^2\tilde{\lambda}_{pp} = 0\). For \(\nu = 0\), \eqref{nu:eq:cetin-pde} is equivalent to the heat equation for the pricing rule in \citet{back1992}.
+
+\emph{The price is a function of a Gaussian martingale.} Let \(dY_t = \hat{\theta}_t\,dt + \sigma\,d\hat{B}_t\) be the innovation representation, with \(\hat{\theta}_t = \E[\theta_t \mid \mathcal{F}_t^Y]\) and \(\hat{B}\) an \(\mathcal{F}^Y\)-Brownian motion. Since \(p\) is an \(\mathcal{F}^Y\)-martingale, \(\mu_p \equiv 0\) and \(\lambda > 0\), we get \(\hat{\theta} = 0\) and \(dp_t = \sigma e^{-\nu t}\tilde{\lambda}(t, p_t)\,d\hat{B}_t\). Define \(G(t, p) := \int_0^p \tilde{\lambda}(t, x)^{-1}\,dx\), a \(C^{1,2}\) function that is a diffeomorphism of \(\mathbb{R}\) in \(p\). Then \(G_p = 1/\tilde{\lambda}\), \(G_{pp} = -\tilde{\lambda}_p/\tilde{\lambda}^2\), and by the equation for \(\tilde{\lambda}\),
+\[
+ G_t(t, p) = -\int_0^p \frac{\tilde{\lambda}_t}{\tilde{\lambda}^2}\,dx = \tfrac{1}{2}\sigma^2 e^{-2\nu t}\bigl(\tilde{\lambda}_p(t, p) - \tilde{\lambda}_p(t, 0)\bigr).
+\]
+It\^o's formula gives \(dG(t, p_t) = -\frac{1}{2}\sigma^2 e^{-2\nu t}\tilde{\lambda}_p(t, 0)\,dt + \sigma e^{-\nu t}\,d\hat{B}_t\). Hence, with \(\Xi_t := \int_0^t \sigma e^{-\nu x}\,d\hat{B}_x\) and a deterministic function \(c(t)\), \(G(t, p_t) = \Xi_t - c(t)\), that is, \(p_t = H(t, \Xi_t)\), where \(H(t, \cdot)\) is increasing with \(\underline{\lambda} \le H_z \le \overline{\lambda}\).
+
+\emph{Transversality.} \(J \ge 0\), since not trading is admissible. By \eqref{nu:eq:ct-hjb}, \(J(t, \cdot\,; v)\) is minimal at \(p = v\), so
+\[
+ e^{-\nu t} J(t, p; v) \ge e^{-\nu t}\bigl(J(t, p; v) - J(t, v; v)\bigr) = \int_p^v \frac{v - x}{\tilde{\lambda}(t, x)}\,dx \ge \frac{(v - p)^2}{2\overline{\lambda}} .
+\]
+By (iii), \(\E[(v - p_t)^2] \to 0\).
+
+\emph{Identification.} \(\Xi_t \to \Xi_\infty \sim \mathcal{N}(0, \frac{\sigma^2}{2\nu})\) almost surely and in \(L^2\). Since \(\E[p_t] = 0\), \(|H(t, 0)| = |\E[H(t, 0) - H(t, \Xi_t)]| \le \overline{\lambda}\,\E|\Xi_t|\) is bounded, and the functions \(H(t, \cdot)\) are uniformly Lipschitz. By the Arzel\`a-Ascoli theorem there are \(t_m \to \infty\) with \(H(t_m, \cdot) \to H_\infty\) locally uniformly, \(H_\infty\) increasing, and, along a further subsequence, \(v = \lim_m H(t_m, \Xi_{t_m}) = H_\infty(\Xi_\infty)\) almost surely. The only increasing map that carries \(\mathcal{N}(0, \frac{\sigma^2}{2\nu})\) to \(\mathcal{N}(0, \Sigma_0)\) is linear, so \(v = \frac{\sqrt{2\nu\Sigma_0}}{\sigma}\,\Xi_\infty\). Since \(\Xi\) is an \(L^2\)-bounded \(\mathcal{F}^Y\)-martingale,
+\[
+ p_t = \E[v \mid \mathcal{F}_t^Y] = \frac{\sqrt{2\nu\Sigma_0}}{\sigma}\,\Xi_t, \qquad dp_t = \frac{\sqrt{2\nu\Sigma_0}}{\sigma}\,e^{-\nu t}\,\sigma\,d\hat{B}_t .
+\]
+Comparing with \(dp_t = \sigma\lambda(t, p_t)\,d\hat{B}_t\) gives \(\lambda(t, p_t) = \frac{\sqrt{2\nu\Sigma_0}}{\sigma}e^{-\nu t}\) for almost every \(t\), almost surely. For \(t > 0\) the law of \(p_t\) is a nondegenerate Gaussian and \(\lambda\) is continuous, so the identity holds for all \((t, p)\).
+\end{proof}
+
+\begin{remark}[scope of Proposition~\ref{nu:thm:ct-unique}]\label{nu:rem:ct}
+The limit of the linear equilibrium of Theorem~U as \(\Delta \downarrow 0\) has \(\lambda_t = \frac{\sqrt{2\nu\Sigma_0}}{\sigma}e^{-\nu t}\), which satisfies (i). The function \(J(t, p; v) = \frac{(v - p)^2}{2\lambda_t} + \frac{\sigma^2\lambda_t}{4\nu}\) solves \eqref{nu:eq:ct-hjb} for this \(\lambda\) and satisfies (iii), and its prior mean at \(t = 0\), \(p = 0\) is \(G_{\max}\); the class of the proposition is therefore not empty, since this \(J\) is the value function over strategies with integrable gains (Lemma~\ref{dn:lem:linear}). The proposition does not cover pricing rules that depend on the path of the order flow, rules whose impact is not comparable to \(e^{-\nu t}\) uniformly in the price, or equilibria in which the value function is not a classical solution; condition (iii) by itself forces the price to converge to the value on survival. The second restriction and condition (iii) are removed by Theorem~\ref{dn:thm:unique}; the first and the third remain, there as here. Whether an equilibrium with a path-dependent pricing rule or a non-classical value function exists is not decided. The derivation of \eqref{nu:eq:ct-hjb} and \eqref{nu:eq:cetin-pde} follows \citet{back1992} and \citet{cetin2018}; the step from \eqref{nu:eq:cetin-pde} to the conclusion, by the transformation \(G\) and monotone transport, is the content of the proposition. We have not searched the literature exhaustively for this statement. It concerns one insider, and nothing is claimed for \(n \ge 2\).
+\end{remark}
+
+\section{Constants, numerical evaluation and open problems}\label{nu:sec:numerics}
+
+Table~\ref{nu:tab:radii} lists numerical values of \(\|(I - M)^{-1}\|\) on \(L^2(\gamma)\) and \(\mathcal{H}^2(\gamma)\) (largest singular value of the inverse of the truncation of \eqref{nu:eq:M-hermite} to \(400\) Hermite modes; the values at \(200\) modes agree to the digits shown), the bounds \(\Upsilon_0(n)\) and \(\Upsilon_2(n)\) of Theorem~\ref{nu:thm:upsilon}, and the constants and radii of Theorem~\ref{nu:thm:main}. The constants \(B_1\), \(B_2\) and \(L_{\mathrm{mult}}\) are closed-form expressions, \eqref{nu:eq:B1-def}, \eqref{nu:eq:B2-def} and \eqref{nu:eq:Lmult}. The integral in \eqref{nu:eq:BHS-def} is evaluated by Gauss-Hermite quadrature with \(140\) nodes per variable; the integrand contains absolute values, so the quadrature is not exact, and the values at \(60\) and \(140\) nodes differ by less than \(0.04\%\). All evaluations are in double precision and not in interval arithmetic. In the table \(L_{\mathrm{mult}}\) and \(B_{\HS}\) are rounded up and the radii are rounded down. The larger radii of Theorem~\ref{mr:thm:radii} and their constants are in Table~\ref{mr:tab:radii}; the present table belongs to the two-point estimate of Theorem~\ref{nu:thm:main}.
+
+\begin{table}[!htbp]\centering\small
+\caption{Norm of \((I - M)^{-1}\), the bounds of Theorem~\ref{nu:thm:upsilon}, and the constants and radii of Theorem~\ref{nu:thm:main} (normalized units).}\label{nu:tab:radii}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rrrrrrrrr}
+\toprule
+\(n\) & \(\|(I - M)^{-1}\|_{L^2}\) & \(\Upsilon_0(n)\) & \(\|(I - M)^{-1}\|_{\mathcal{H}^2}\) & \(\Upsilon_2(n)\) & \(L_{\mathrm{mult}}(n)\) & \(B_{\HS}(n)\) & \(r_{\mathrm{contr}}(n)\) & \(r_{\mathrm{uniq}}(n)\) \\
+\midrule
+1  & 2.020149 & 2.168497 & 2.002164 & 2.023576 & \(3.084\times 10^5\) & \(4.88\times 10^2\) & \(1.49\times 10^{-6}\) & \(2.98\times 10^{-6}\) \\
+2  & 3.000000 & 3.000000 & 3.000000 & 3.000000 & \(1.213\times 10^5\) & \(1.01\times 10^3\) & \(2.72\times 10^{-6}\) & \(5.45\times 10^{-6}\) \\
+3  & 4.016852 & 4.051957 & 4.001869 & 4.005855 & \(7.212\times 10^4\) & \(1.61\times 10^3\) & \(3.34\times 10^{-6}\) & \(6.69\times 10^{-6}\) \\
+4  & 5.059808 & 5.181261 & 5.006697 & 5.020918 & \(5.293\times 10^4\) & \(2.28\times 10^3\) & \(3.49\times 10^{-6}\) & \(6.99\times 10^{-6}\) \\
+5  & 6.121260 & 6.448556 & 6.013607 & 6.054293 & \(4.331\times 10^4\) & \(3.02\times 10^3\) & \(3.34\times 10^{-6}\) & \(6.69\times 10^{-6}\) \\
+10 & 11.598162 & 17.021551 & 11.065276 & 16.500000 & \(2.872\times 10^4\) & \(7.60\times 10^3\) & \(1.61\times 10^{-6}\) & \(3.23\times 10^{-6}\) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+The radii are positive for every \(n\) and decrease for large \(n\) (at \(n = 50\), \(r_{\mathrm{uniq}} \approx 5.4\times 10^{-8}\)). The following numerical observations accompany the theorems; none of them is used in a proof.
+\begin{enumerate}
+\item The matrix of \(M\) in the monomial basis, computed in exact arithmetic in \(\mathbb{Q}(\sqrt{n})\) and transformed to the Hermite basis, agrees with \eqref{nu:eq:mu-tau} to \(8\times 10^{-15}\) for \(n \le 6\) and \(k \le 12\); the independent quadrature check is described after Theorem~\ref{nu:thm:hermite-bidiag}.
+\item For \(g\) proportional to \(\tanh(v)\), \(v/(1 + v^2)\) and \(e^{-v^2/2}\) and \(n \in \{1, 2, 3, 5\}\), the ratio \(\|\Phi(g)\|_{L^2(\gamma)}/\|g\|_{L^2(\gamma)}\), computed by quadrature of the nonlinear map, lies between \(7.7\times 10^{-8}\) and \(7.7\times 10^{-6}\) when the norm of \(g\) equals \(r_{\mathrm{contr}}(n)\), and stays below \(0.10\) when it equals \(0.10\); here the norm is the maximum of \(\|g\|_{\mathcal{W}}\) and \(\|g\|_{\mathcal{H}^2(\gamma)}\), the larger norm described after Definition~\ref{nu:def:spaces}. On these three families the ratio thus remains below one at a norm about five orders of magnitude larger than \(r_{\mathrm{contr}}(n)\). This is an observation on three families and not a bound; the bound that holds on the whole ball of radius \(r_n\) is \eqref{mr:eq:stability}, and Remark~\ref{mr:rem:slack} compares it with examples.
+\item The observation on first-order differentiability in \(L^2(\gamma)\) is in Remark~\ref{nu:rem:tail}. For the family of Proposition~\ref{nu:prop:tail-inversion} at \(n = 1\), quadrature at \(R = 16\) gives \(\mathcal{E}(X)(v)/v = -0.923077\) and a remainder of \(3.0769\,v\) on \(J_R\), in agreement with \(-24/26\) and \(80/26\).
+\item For \(n = 1\) and \(\nu = 1\), \(2\lambda_1(1 - A_1)/\sqrt{\Delta}\) increases to \(\sqrt{2} = 1.414214\) as \(\Delta \downarrow 0\) and equals \(1.412152\) at \(\Delta = 2^{-10}\), in agreement with \eqref{nu:eq:soc-degen}.
+\end{enumerate}
+
+\paragraph{What remains open.}
+\begin{enumerate}
+\item \emph{Global uniqueness of the one-shot equilibrium for \(n \ge 2\).} For \(n = 1\), \citet{monteirotourky2026} prove that the linear strategy is the only Borel-measurable equilibrium strategy of the one-period Gaussian model, building on \citet{mclennan2017}; see also \citet{rochetvila1994} and, for linear equilibria of general Gaussian information structures, \citet{lambertostrovskypanov2018}. For \(n \ge 2\), Theorem~\ref{nu:thm:main} excludes other symmetric pure-strategy equilibria in a ball of \(\mathcal{W}\) of radius of order \(10^{-6}\) for every \(n\), and Theorem~\ref{mr:thm:radii} in the closed ball of radius \(0.045\) (\(n = 2\)), \(0.025\) (\(n = 3\)), down to \(0.0026\) (\(n = 10\)). Symmetric equilibria outside these balls, including those at small distance in weaker norms or with polynomial growth, and asymmetric or mixed equilibria, are not excluded. The saturation argument of \citet{monteirotourky2026} does not extend (Section~\ref{mt:sec:mt}): among symmetric equilibria with nonzero noise-trader loss, uniqueness is equivalent to the moment inequality \eqref{mt:eq:target} (Corollary~\ref{mt:cor:equiv}), which is not proved; Theorem~\ref{mt:thm:main} gives a sharp necessary condition on continuous symmetric equilibria, and the numerical search of Numerical result~\ref{mt:num:search} found no nonlinear one. Monotonicity of Borel symmetric equilibrium strategies for \(n \ge 2\) is open as well.
+\item \emph{The size of the neighbourhood.} Theorem~\ref{mr:thm:radii} certifies radii between \(0.10\) (\(n = 1\)) and \(0.0026\) (\(n = 10\)) for eight values of \(n\), by a floating-point computation with outward inflation. Open are: the same computation in a verified interval library; a radius of order \(10^{-1}\) for \(n \ge 2\), which the examples of Remark~\ref{mr:rem:slack} suggest and Remark~\ref{mr:rem:enlarge} discusses; a certified bound for all \(n\) with the natural scaling \(n^{-2}\) (Remark~\ref{mr:rem:n}); and a two-point Lipschitz estimate on the larger ball.
+\item \emph{The affine extension.} The constants of Remark~\ref{nu:cor:affine-ext} have not been computed.
+\item \emph{Discrete time.} Uniqueness of the linear equilibrium of the dynamic game among nonlinear or history-dependent strategies is open for every \(n \ge 1\), including \(n = 1\), outside the class of Proposition~\ref{nu:thm:levy-cramer} and, for \(n = 1\), the classes of Theorems~\ref{dn:thm:condaffine} and~\ref{dn:thm:psiaffine} and Corollary~\ref{dn:cor:gap}. For \(n = 1\) the gap is reduced to the questions (O1) and (O2) of Section~\ref{dn:sec:obstruction}. Remark~\ref{nu:prop:obstructions} describes why the static argument does not apply.
+\item \emph{Continuous time.} Theorem~\ref{dn:thm:unique} removes the bounds on \(\lambda\) and the transversality hypothesis of Proposition~\ref{nu:thm:ct-unique}; it is restricted to one insider and to pricing rules that are Markov in the price and support a classical value function. Path-dependent pricing rules, value functions that are not classical solutions, several insiders, and the rented-capacity economies of Chapter~\ref{sec:cap} (compare \citealp{cetin2025}) are open. The Markov restriction is a real one: \citet{qiaozhang2025} formulate the fixed-horizon insider problem as a forward-backward system without a Markovian bridge ansatz, prove uniqueness on a small horizon, and show that the unique equilibrium can be non-Markovian. Their result is for a fixed horizon and one insider and does not cover the exponential deadline treated here.
+\end{enumerate}
+\par\endgroup

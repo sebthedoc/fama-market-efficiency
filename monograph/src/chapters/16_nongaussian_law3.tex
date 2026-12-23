@@ -1,0 +1,816 @@
+\chapter[Law III outside Gaussianity]{Law III outside Gaussianity}\label{ch:nongaussian}
+
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+\providecommand{\mmse}{}\renewcommand{\mmse}{\operatorname{mmse}}
+\providecommand{\Agg}{}\renewcommand{\Agg}{\mathrm{Agg}}
+\providecommand{\sech}{}\renewcommand{\sech}{\operatorname{sech}}
+\noindent
+The strategic law is proved for a Gaussian fundamental: per-insider rents
+fall strictly in the number of insiders, a second insider's rent vanishes
+with the auction interval so that a one-insider window opens, and in that
+window the lifetime-weighted price error tends to \(1/3\). This chapter
+asks which of these statements are properties of the trading game and
+which are properties of the normal distribution. We solve the game with
+exact Bayesian pricing for a two-point fundamental \(v\in\{-1,+1\}\)
+(one auction in closed form, the dynamic game numerically on the public
+log-likelihood ratio), solve the continuous-time one-insider limit in
+closed form for an arbitrary law, and solve the one-shot game numerically
+for Laplace and Student-\(t\) fundamentals. Rent descent and the
+one-insider window survive in every case examined. The constant \(1/3\)
+does not: it is the Gaussian value of a functional \(\phi^*\ge1/3\) of the
+law, and the normal law is the only law that attains \(1/3\). The
+one-insider rent limit \(G_{\max}\) is likewise the maximum of a
+functional \(\kappa G_{\max}\). For the binary law, whose continuous-time
+equilibrium is that of \citet{backbaruch2004},
+\(\kappa=\sqrt{2/\pi}\) and \(\phi^*=1-4(\sqrt2-1)/\pi=0.4726\). At a
+positive auction interval these one-insider values are attained, up to
+errors of order \(\Delta\), by explicit profiles with exact Bayesian
+pricing that are \(\varepsilon\)-equilibria with \(\varepsilon\) of order
+\(\Delta\) (Theorem~\ref{ng:thm:discrete}); for the binary law exact
+discrete existence is proved for one auction at every public belief and
+for two auctions with a first-auction position limit
+(Theorems~\ref{be:thm:last} and~\ref{be:thm:two}), while longer horizons,
+general non-Gaussian laws and convergence of exact equilibria as
+\(\Delta\downarrow0\) remain open. The Gaussian duopoly ceiling
+\(C_2\,\sigma\sqrt{\Sigma_0\Delta}\) is not reproduced by the binary game:
+a formal expansion and numerical solutions give a duopoly rent of order
+\(\Delta^{1/3}\) in place of \(\Delta^{1/2}\), and what is proved is an
+information bound for arbitrary profiles, a bound \(O(\Delta^{1/6})\)
+conditional on structural hypotheses on the equilibrium, and the
+fourth-order balance behind the formal rate for profiles with a constant
+signal size (Section~\ref{ng:sec:duopoly-rate}). The final section gives sharp bounds
+on \(\kappa\) and \(\phi^*\) over symmetric laws.
+\par\medskip
+
+\section{Setting and summary}\label{ng:sec:setting}
+
+We keep the one-lot economy of Chapter~\ref{sec:strategic} and change only the law
+of the fundamental. The value \(v\) has law \(F\) with mean zero and,
+unless stated otherwise, variance \(\Sigma_0<\infty\). It is announced at
+\(L\sim\mathrm{Exp}(\nu)\); batch auctions take place at
+\(\Delta,2\Delta,\dots\), auction \(t\) with probability \(q^t\),
+\(q=e^{-\nu\Delta}\), \(D=\nu\Delta\). Noise orders are
+\(u_t\sim N(0,s^2)\), \(s=\sigma\sqrt\Delta\), independent across auctions
+and of \(v\). There are \(n\ge1\) insiders who know \(v\). The market maker
+sets \(p_t=\E[v\mid y_1,\dots,y_t]\), where \(y_t=X_t+u_t\) and \(X_t\) is
+the total informed order. \emph{Pricing is exact Bayesian}: no linearity is
+imposed on \(p_t\). We write \(\Agg_n\) for aggregate and
+\(\pi_n=\Agg_n/n\) for per-insider expected profit,
+\(f_n=(1-q)\sum_{t\ge0}q^t\,\E[(v-p_t)^2]/\Sigma_0\) for the normalized
+lifetime-weighted error, \(G_{\max}=\sigma\sqrt{\Sigma_0/(2\nu)}\), and
+\(\Theta_n=\Agg_n/(\sigma\sqrt{\Sigma_0\Delta})\). Throughout,
+\(\xi\sim N(0,1)\) and \(h=F^{-1}\circ\Phi\) is the nondecreasing map with
+\(h(\xi)\sim F\).
+
+Table~\ref{ng:tab:verdict} states the outcome. ``Proved'' means proved in
+this chapter; ``numerical'' means computed on the stated range and not
+proved.
+
+\begin{table}[!htbp]\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}}
+\toprule
+Statement of Law III & Outside Gaussianity & Status and scope\\
+\midrule
+Model-free ceiling \(\Agg\le G_\Delta<G_{\max}\) (Lemma~M) & survives & proved for every law with \(\Sigma_0<\infty\) (Prop.~\ref{ng:prop:universal})\\
+All formulas of Theorem~U under linear pricing & survive verbatim & proved; depend on \(F\) only through \(\Sigma_0\) (Prop.~\ref{ng:prop:linear})\\
+Rent descent \(\pi_n>\pi_{n+1}\) & survives & proved: binary one-shot, all \(n\); numerical: binary dynamic, \(n\le4\), \(q\le0.99\); Laplace, \(t_5\), \(t_3\) one-shot, \(n\le4\)\\
+Entry classification (Theorems~E, T(E)) & survives & it uses only strict descent; holds wherever descent holds\\
+One-insider rent \(\pi_1\to G_{\max}\) & breaks (constant) & continuous time: rent \(\kappa\,G_{\max}\), \(\kappa\le1\), equality iff Gaussian (Thm.~\ref{ng:thm:ct}, Cor.~\ref{ng:cor:extremal}); proved at \(\Delta>0\) for exact-pricing \(\varepsilon\)-equilibria (Thm.~\ref{ng:thm:discrete}); exact discrete binary equilibria: proved for \(T=1\) at all beliefs and capped \(T=2\) (Thms.~\ref{be:thm:last}, \ref{be:thm:two}), numerical for \(T\ge3\) and \(T=\infty\)\\
+Residual error \(f_1\to\tfrac13\) & breaks (constant) & limit \(\phi^*\ge\tfrac13\), equality iff Gaussian (Cor.~\ref{ng:cor:extremal}), with the same status; sharp bounds in Section~\ref{mod:md}\\
+Geometric decay \(\Sigma_t=\Sigma_0r^t\), root equation & breaks & no scale invariance; binary error decays at rate \(\nu\), not \(2\nu\) (Cor.~\ref{ng:cor:binary})\\
+Duopoly ceiling \(\pi_2<\tfrac{C_2}{2}\sigma\sqrt{\Sigma_0\Delta}\), \(C_2=1.8366\) & breaks (rate) & formal and numerical: binary \(\Theta_2\simeq0.88009\,(1-q)^{-1/6}\), unbounded, so \(\pi_2\) is of order \(\Delta^{1/3}\) (Formal result~\ref{ba:res:main}); proved: \(\pi_n\le(\sigma/n)\sqrt{2\ln2\,f_n/\nu}\) for every profile (Cor.~\ref{br:cor:pif}); proved for profiles with a constant signal size: a power law with the same exponent and constant (Cor.~\ref{bd:cor:frozenlaw})\\
+One-insider window opens as \(\Delta\downarrow0\) & survives, conditionally & numerical: binary \(\pi_2/\pi_1\) falls monotonically in \(q\); proved under hypotheses (B) and (F) on the equilibrium, with \(\pi_2=O(\Delta^{1/10})\) (Cors.~\ref{br:cor:window}, \ref{br:cor:rate}), and \(\pi_2=O(\Delta^{1/6})\) under one-sided hypotheses (Cor.~\ref{bd:cor:A}); existence of the equilibrium open\\
+Mixed-entry limit \(V_m(z)\), crossovers \(z^*(m)\) & survive in form & \(\tfrac13\to\phi^*\), \(G_{\max}\to\kappa G_{\max}\) (Prop.~\ref{ng:prop:entry}), conditional on \(\pi_2\to0\)\\
+\bottomrule
+\end{tabular}
+\caption{What survives and what breaks.}\label{ng:tab:verdict}
+\end{table}
+
+\section{Distribution-free facts}
+
+\begin{proposition}[impact identity and ceiling]\label{ng:prop:universal}
+Let \(F\) be any law with finite variance, \(n\ge1\), and let the insiders
+use any strategies with integrable gains. Conditional on auction \(t\)
+taking place,
+\begin{equation}\label{ng:eq:stein}
+ \E\bigl[X_t\,(v-p_t)\bigr]=\E\bigl[u_t\,(p_t-p_{t-1})\bigr]
+ =s^2\,\E\Bigl[\frac{\partial p_t}{\partial y_t}\Bigr]\le s\sqrt{g_t},\qquad g_t=\E[(p_t-p_{t-1})^2],
+\end{equation}
+and therefore \(\Agg\le G_\Delta:=\sigma\sqrt{\Sigma_0\Delta}\,q/\sqrt{1-q^2}<G_{\max}\).
+\end{proposition}
+\begin{proof}
+\(p_t\) is the conditional mean and \(y_t\) is measurable with respect to
+the conditioning information, so \(\E[y_t(v-p_t)]=0\); \(u_t\) is
+independent of \(v\) and of \(p_{t-1}\), which gives the first equality.
+The second is Stein's lemma applied to the Gaussian \(u_t\), conditional
+on everything else; the inequality is Cauchy--Schwarz. Prices form a
+martingale, so \(\sum_tg_t\le\Sigma_0\), and Cauchy--Schwarz against
+\((q^t)\) gives the ceiling. Nothing used the law of \(v\).
+\end{proof}
+
+Expected informed profit in an auction is thus the noise variance times
+the expected price impact, for every law of \(v\).
+
+\begin{proposition}[linear pricing]\label{ng:prop:linear}
+Suppose the market maker is restricted to rules affine in the order-flow
+history and chooses the rule of least mean-square error (linear
+projection). Then the symmetric linear Markov equilibrium of Theorem~U,
+the root equation, \(\Agg_n\), \(\pi_n\), rent descent, the duopoly
+ceiling and the limit \(1/3\) hold for every law with variance
+\(\Sigma_0\), with \(\Sigma_t\) read as the linear mean-square error.
+\end{proposition}
+\begin{proof}
+Against an affine price rule an insider who knows \(v\) solves a
+linear-quadratic problem in which the law of \(v\) does not appear; the
+best response is linear in \(v-p_{t-1}\). Projection coefficients depend
+on \((v,y_1,\dots,y_t)\) only through second moments, which linear
+strategies make the same as in the Gaussian case.
+\end{proof}
+
+The question is therefore entirely about nonlinear Bayesian pricing.
+
+\begin{proposition}[one-shot signal-to-noise identity]\label{ng:prop:snr}
+Consider one auction (\(q\downarrow0\)) with \(n\) insiders, each ordering
+\(X(v)\), and \(P(y)=\E[v\mid y]\), \(y=nX(v)+u\). In any symmetric
+pure-strategy equilibrium in which first-order conditions hold,
+\[
+ \E\bigl[\bigl(nX(v)\bigr)^2P'(y)\bigr]=n\,s^2\,\E\bigl[P'(y)\bigr],\qquad
+ \pi_n=\frac{s^2}{n}\,\E\bigl[P'(y)\bigr].
+\]
+\end{proposition}
+\begin{proof}
+The first-order condition of an insider with value \(v\) is
+\(v-\E[P\mid v]=X(v)\,\E[P'(y)\mid v]\). Multiply by \(X(v)\) and take
+expectations: the left side is \(\pi_n\), which by \eqref{ng:eq:stein}
+equals \(s^2\E[P']/n\).
+\end{proof}
+
+The impact-weighted second moment of the aggregate informed order equals
+\(n\) noise variances. For the Gaussian law \(P'\) is constant and this is
+the familiar \(n^2\beta^2\Sigma_0=ns^2\); for a two-point law \(|X|\) is
+constant and the identity pins the order size down.
+
+\section{The binary fundamental}
+
+Let \(v\in\{-1,+1\}\) with equal probability, so \(\Sigma_0=1\). The
+public state is the log-likelihood ratio
+\(\ell=\ln\frac{P(v=+1)}{P(v=-1)}\) and the price is \(\tanh(\ell/2)\).
+Write \(\mmse(\gamma):=\E\,\sech^2(\gamma+\sqrt\gamma Z)\),
+\(Z\sim N(0,1)\), for the minimum mean-square error of a symmetric binary
+input observed in Gaussian noise at signal-to-noise ratio \(\gamma\)
+\citep{guoshamaiverdu2005}.
+
+\begin{theorem}[binary rents in one auction]\label{ng:thm:oneshot}
+In one auction with \(n\ge1\) insiders, the symmetric equilibrium of
+Proposition~\ref{bl:prop:binary}, in which each insider orders
+\(\pm s/\sqrt n\), has
+\[
+ P(y)=\tanh\!\Bigl(\frac{\sqrt n\,y}{s}\Bigr),\qquad
+ \frac{\E[(v-P)^2]}{\Sigma_0}=\mmse(n),\qquad
+ \pi_n=\frac{s\,\mmse(n)}{\sqrt n},
+\]
+and \(\pi_n>\pi_{n+1}>0\) for every \(n\). The Gaussian one-shot values
+have the same form with \(\mmse(n)\) replaced by \(1/(n+1)\); since
+\(\mmse(n)<1/(n+1)\), binary rents and errors are strictly smaller.
+\end{theorem}
+\begin{proof}
+The equilibrium, its uniqueness among symmetric pure profiles and the
+global optimality of the best response are
+Proposition~\ref{bl:prop:binary}; there
+\(\mathrm m(n)=1-\E\tanh(n+\sqrt nZ)=\mmse(n)\). Descent holds because
+\(\mmse\) is positive and strictly decreasing and \(1/\sqrt n\) is
+decreasing. For the comparison with \(1/(n+1)\), the linear estimator
+\(\hat v_{\mathrm{lin}}(y)=\frac{\sqrt n}{n+1}\frac{y}{s}\) of the
+unit-variance input \(v\) from \(y/s=\sqrt n\,v+Z\) has mean-square error
+\(\E[(v-\hat v_{\mathrm{lin}}(y))^2]=1/(n+1)\); because the conditional
+expectation \(P(y)=\tanh(\sqrt n\,y/s)\) is the unique \(L^2\)-projection
+and is not affine in \(y\), \(\mmse(n)=\E[(v-P(y))^2]<1/(n+1)\) strictly.
+\end{proof}
+
+The aggregate order has the same size \(s\sqrt n\) as in the Gaussian
+game; what changes is the price function. Rents fall much faster in \(n\)
+than in the Gaussian game because \(\mmse(n)\) decays exponentially:
+\(\pi_n/s=0.4496,\ 0.1634,\ 0.0718,\ 0.0343,\ 0.0172\) for \(n=1,\dots,5\)
+against \(0.5,\ 0.2357,\ 0.1443,\ 0.1,\ 0.0745\), and
+\(\pi_3/\pi_2=0.4394\) against \(\sqrt{3/8}=0.6124\). Aggregate rents
+\(s\sqrt n\,\mmse(n)\) are also strictly decreasing (checked for
+\(n\le60\)).
+
+\paragraph{The dynamic game.}
+For \(q>0\) there is no analogue of the root equation: the Gaussian game
+is scale invariant, so the variance contracts by a constant factor, while
+here the mispricing is bounded and the state \(\ell\) matters (Section~\ref{bl:sec:numerics}, Table~\ref{bl:tab:binary},
+solves the same recursion by Newton iteration down to \(\Delta=2^{-12}\)
+for \(n\le3\); Table~\ref{ng:tab:dyn} extends the comparison across
+\(n\le4\) by joint policy and value iteration). A symmetric
+Markov equilibrium is a function \(a_H(\ell)\), the order in units of
+\(s\) of each insider when \(v=+1\); when \(v=-1\) the order is
+\(a_L(\ell)=-a_H(-\ell)\). With \(\delta=a_H-a_L\) and flow
+\(y/s=na_v+Z\), exact Bayesian updating is
+\[
+ \ell'=\ell+n\delta(\ell)\,\frac ys-\frac{n^2}2\bigl(a_H(\ell)^2-a_L(\ell)^2\bigr).
+\]
+The value \(sW(\ell)\) of a type-\(+1\) insider conditional on an auction
+at state \(\ell\) solves
+\[
+ W(\ell)=\max_a\Bigl\{a\,\E\bigl[1-\tanh(\ell'/2)\bigr]+q\,\E\,W(\ell')\Bigr\},\qquad
+ \ell'-\ell=n\delta\,(a+(n-1)a_H+Z)-\frac{n^2}2(a_H^2-a_L^2),
+\]
+with the maximum attained at \(a=a_H(\ell)\). By Stein's lemma the
+first-order condition is
+\(\E[1-\tanh(\ell'/2)]-\tfrac{n\delta a}{2}\E\,\sech^2(\ell'/2)+q\,\E[Z\,W(\ell')]=0\),
+which involves no derivative of \(W\). Then \(\Theta_n=nq\,W(0)\). The
+computation solves this system on a uniform grid in \(\ell\) (cubic
+interpolation, policy and value iterated jointly with under-relaxation),
+checks the first-order residual, and checks global optimality of the
+equilibrium order against a grid of deviations at every state with
+\(|\ell|\le10\). Orders are not constrained in sign.
+
+\begin{table}[!htbp]\centering\small
+\begin{tabular}{r|rr|rr|rr|rr}
+\toprule
+ & \multicolumn{2}{c|}{\(n=1\)} & \multicolumn{2}{c|}{\(n=2\)} & \multicolumn{2}{c|}{\(n=3\)} & \multicolumn{2}{c}{\(n=4\)}\\
+\(q\) & binary & Gauss & binary & Gauss & binary & Gauss & binary & Gauss\\
+\midrule
+\multicolumn{9}{l}{\(\Theta_n(q)=\Agg_n/(\sigma\sqrt{\Sigma_0\Delta})\)}\\
+0.30 & 0.1688 & 0.1920 & 0.1179 & 0.1761 & 0.0738 & 0.1568 & 0.0452 & 0.1415\\
+0.60 & 0.4743 & 0.5545 & 0.3075 & 0.4771 & 0.1755 & 0.3993 & 0.1008 & 0.3465\\
+0.80 & 0.9446 & 1.1297 & 0.5483 & 0.8591 & 0.2734 & 0.6582 & 0.1468 & 0.5459\\
+0.90 & 1.5532 & 1.8885 & 0.7937 & 1.1993 & 0.3400 & 0.8442 & 0.1737 & 0.6768\\
+0.95 & 2.3584 & 2.9031 & 1.0426 & 1.4569 & 0.3808 & 0.9602 & 0.1884 & 0.7534\\
+0.98 & 3.8849 & 4.8298 & 1.3793 & 1.6640 & 0.4086 & 1.0396 & 0.1977 & 0.8036\\
+0.99 & 5.5680 & 6.9491 & 1.6445 & 1.7461 & 0.4186 & 1.0680 & 0.2009 & 0.8212\\
+\midrule
+\multicolumn{9}{l}{\(f_n(q)\), lifetime-weighted error}\\
+0.30 & 0.8321 & 0.8424 & 0.7616 & 0.7856 & 0.7307 & 0.7606 & 0.7161 & 0.7469\\
+0.60 & 0.6598 & 0.6631 & 0.5002 & 0.5289 & 0.4434 & 0.4829 & 0.4209 & 0.4610\\
+0.80 & 0.5502 & 0.5215 & 0.2998 & 0.3125 & 0.2351 & 0.2642 & 0.2155 & 0.2450\\
+0.90 & 0.5046 & 0.4373 & 0.1807 & 0.1767 & 0.1224 & 0.1395 & 0.1092 & 0.1268\\
+0.95 & 0.4866 & 0.3890 & 0.1092 & 0.0958 & 0.0628 & 0.0719 & 0.0550 & 0.0646\\
+0.98 & 0.4777 & 0.3568 & 0.0562 & 0.0407 & 0.0255 & 0.0293 & 0.0221 & 0.0261\\
+0.99 & 0.4751 & 0.3453 & 0.0340 & 0.0208 & 0.0128 & 0.0148 & 0.0111 & 0.0131\\
+\bottomrule
+\end{tabular}
+\caption{Binary dynamic game with exact Bayesian pricing against the Gaussian closed form at equal variance. Grid \(|\ell|\le20\), spacing \(0.05\); first-order residuals below \(10^{-9}\); \(\Theta_2(0.8)\) reproduced to \(10^{-7}\) on \(|\ell|\le26\).}\label{ng:tab:dyn}
+\end{table}
+
+\begin{numresult}[binary dynamic game, \(n\le4\), \(q\le0.99\)]\label{ng:find:dyn}
+On the range solved (Table~\ref{ng:tab:dyn}): (i) \(\pi_1>\pi_2>\pi_3>\pi_4>0\)
+and \(\Agg_1>\Agg_2>\Agg_3>\Agg_4\) at every \(q\); (ii)
+\(1>f_1>f_2>f_3>f_4>0\); (iii) binary rents are below Gaussian rents at
+equal variance for every \(n\) and \(q\); (iv) the ratio \(\pi_2/\pi_1\)
+falls monotonically in \(q\). Rent descent, hence the entry classification
+of Theorems~E and~T(E), holds at every solved point.
+\end{numresult}
+
+\begin{numresult}[no binary duopoly constant on the range solved]\label{ng:find:duo}
+In the Gaussian game \(\Theta_2(q)\uparrow C_2=1.8366\). The binary
+\(\Theta_2(q)\) is below the Gaussian value at every solved \(q\) but has
+not levelled off: between successive grid points from \(q=0.9\) to
+\(q=0.99\) it rises at \(0.359,\ 0.368,\ 0.383\) per unit of \(\ln\frac1{1-q}\), and this
+increment is not decreasing. Three features accompany it. The order at
+the prior, \(a_H(0)\), falls from \(1/\sqrt2\) at \(q=0\) to \(0.333\) at
+\(q=0.99\); in the Gaussian game the corresponding intensity is bounded
+away from zero. For \(q\ge0.9\) the equilibrium order is \emph{negative}
+at extreme correct beliefs (\(\ell\gtrsim10\); the minimum of \(a_H\) is
+\(-0.041\,s\) at \(q=0.99\)): an insider sells a little of an asset he knows
+to be underpriced, because a purchase would be read as strong evidence
+when the opposite type would be selling heavily. And \(f_2/(1-q)\) rises
+past its Gaussian counterpart (\(3.40\) against \(2.08\) at \(q=0.99\)).
+The share of the model-free ceiling,
+\(\Theta_2\sqrt{1-q^2}/q\), nevertheless falls monotonically, from
+\(0.411\) at \(q=0.8\) to \(0.234\) at \(q=0.99\). For \(n=3,4\) the growth
+of \(\Theta_n\) is much weaker on the same range and no negative orders
+occur.
+\end{numresult}
+
+\subsection{The rate of the binary duopoly rent}\label{ng:sec:duopoly-rate}
+
+Table~\ref{ng:tab:dyn} shows that the constant \(C_2\) and the scale-free
+mechanism behind it are Gaussian. The Newton computation of
+Section~\ref{bl:sec:numerics} (Table~\ref{bl:tab:binary}), which extends
+\(n\le3\) to \(\Delta=2^{-12}\) (\(q\approx0.99976\)), agrees on the
+overlap and shows that binary \(\Theta_2\) crosses above \(C_2\) by
+\(\Delta=2^{-8}\) (\(\Theta_2\approx3.46\) at \(\Delta=2^{-12}\), while
+\(\pi_2\) itself continues to fall) and that \(\Theta_3\) stabilizes near
+\(0.43\). Statement (iii) of Numerical result~\ref{ng:find:dyn} is
+therefore confined to the range of Table~\ref{ng:tab:dyn}: for \(n=2\)
+the binary rent exceeds the Gaussian one for \(q>0.9927\) (Numerical
+result~\ref{ba:num:branch}).
+
+The increments of \(\Theta_2\) per unit of \(\ln\frac1{1-q}\) in Numerical
+result~\ref{ng:find:duo} are not a logarithmic rate. The duopoly rent is
+not of order \(\sqrt\Delta\,\ln(1/\Delta)\). Four statements of
+different status describe it; they are developed in
+Appendix~\ref{app:nongaussian_limits}.
+
+\emph{Formal rate.} A matched expansion in the per-auction signal size
+(Formal result~\ref{ba:res:main}) gives
+\[
+ \Theta_2(q)\simeq0.88009\,(1-q)^{-1/6},\qquad\text{that is}\qquad
+ \pi_2\simeq0.440\,\sigma\,\nu^{-1/6}\,\Delta^{1/3}\quad(\Sigma_0=1),
+\]
+in place of the Gaussian order \(\Delta^{1/2}\). Numerical solutions down
+to \(1-q=10^{-10}\) agree with the constant to \(0.3\%\) (Numerical
+result~\ref{ba:num:branch}). The expansion also accounts for the negative
+orders at extreme correct beliefs and predicts that \(\Theta_n\) stays
+bounded for \(n\ge3\). It presupposes existence of the equilibrium and a
+slowly varying signal size, and it has no remainder estimate for an
+equilibrium.
+
+\emph{Proved for profiles with a constant signal size.} When both
+insiders trade so that the signal size per auction is a constant \(d\),
+the marginal incentive of each type to change the signal size equals, up
+to a positive factor, \(d^{2}S_2(\ell)+(1-q)\,d^{-4}S_e(\ell)\) plus an
+explicitly bounded remainder, where \(S_2\) and \(S_e\) are the two
+source terms of the formal expansion (Theorem~\ref{bd:thm:B}). The terms
+of relative order \(1\) and \(d^2\) cancel between the two types, and
+the balance is at \(1-q\asymp d^6\). Consequently no equilibrium has a
+constant signal size \(d\le0.2\) (Corollary~\ref{bd:cor:noflat}), and
+along the family of constant-signal profiles at which the weighted
+incentive vanishes the rent is
+\(0.88009\,(1-q)^{-1/6}\bigl(1+O((1-q)^{1/3})\bigr)\)
+(Corollary~\ref{bd:cor:frozenlaw}). These profiles are not equilibria.
+That an equilibrium has the same exponent is reduced to a
+linear-response estimate (Proposition~\ref{bd:prop:reduction}), which
+holds on the computed branch and is not proved.
+
+\emph{Proved without conditions.} For every \(n\) and every profile in
+which informed orders depend on the type and the public history,
+\begin{equation}\label{ng:eq:pif}
+ \pi_n\ \le\ \frac\sigma n\sqrt{\frac{2\ln2\,f_n}{\nu}}
+\end{equation}
+(Theorem~\ref{br:thm:ceil}, Corollary~\ref{br:cor:pif}): informed rent in
+the binary game is controlled by the lifetime-weighted price error, and
+\(\pi_n\to0\) along any family of profiles with \(f_n\to0\).
+
+\emph{Proved conditionally.} Let a symmetric Markov duopoly equilibrium
+exist at each \(q\) near \(1\), and suppose that on a window of public
+beliefs the informed orders are bounded below (hypothesis B) and the
+signal size is flat up to a factor \(1+\omega\) with \(\omega\to0\)
+(hypothesis F); the precise statements are in Theorem~\ref{br:thm:main}.
+Then \(\pi_2\to0\) and the one-insider window opens
+(Corollary~\ref{br:cor:window}), and under the flatness rate
+\(\omega\le(1-q)^{1/5}\) one has \(\pi_2=O(\Delta^{1/10})\)
+(Corollary~\ref{br:cor:rate}). Under one-sided hypotheses of a
+different form (on a one-sided window of beliefs, orders bounded below
+by a multiple of the signal size and a weighted flatness defect of order
+\((1-q)^{1/3}\); Definition~\ref{bd:def:hyp}) the bound improves to
+\(\pi_2=O(\Delta^{1/6})\) (Corollary~\ref{bd:cor:A}). All these
+hypotheses hold on the computed branch and none is derived.
+
+\emph{Open.} Existence of the binary dynamic equilibrium for \(n\ge2\) at
+any \(\Delta>0\); hypotheses (B) and (F) and their one-sided
+counterparts for an arbitrary equilibrium; and a proof of the rate
+\(\Delta^{1/3}\) for equilibria, for which the linear-response estimate
+of Proposition~\ref{bd:prop:reduction} is the missing step of the upper
+bound.
+
+\section{The fast-trading one-insider limit for an arbitrary law}
+
+\begin{theorem}[continuous-time equilibrium by Gaussianization]\label{ng:thm:ct}
+Let \(n=1\), let noise be a Brownian motion of volatility \(\sigma\), and
+let \(v=h(\xi)\) with \(h\) nondecreasing and \(\Sigma_0<\infty\)
+(when \(F\) has atoms, \(\xi\) is drawn at \(t=0\) from \(N(0,1)\)
+conditional on \(h(\xi)=v\)). Put
+\(\lambda_t=\lambda_0e^{-\nu t}\), \(\lambda_0=\sqrt{2\nu}/\sigma\),
+\(S_t=e^{-2\nu t}\), \(c_1=\E[\xi\,h(\xi)]\), and let
+\(\hat\xi_t=\int_0^t\lambda_u\,dY_u\). Consider the pricing rule and the
+insider strategy
+\[
+ p_t=H(t,\hat\xi_t),\quad H(t,y)=\E\bigl[h\bigl(y+\sqrt{S_t}\,\zeta\bigr)\bigr],\quad\zeta\sim N(0,1);
+ \qquad dX_t=\frac{\sigma^2\lambda_t}{S_t}(\xi-\hat\xi_t)\,dt .
+\]
+\begin{enumerate}
+\item Under this strategy \(\xi\mid\mathcal F^Y_t\sim N(\hat\xi_t,S_t)\)
+and \(p_t=\E[v\mid\mathcal F^Y_t]\).
+\item Let \(\mathcal H(x)=\int_0^xh(u)\,du\), let
+\(\mathcal H^*(v)=\sup_c\{vc-\mathcal H(c)\}\) be its convex conjugate,
+and
+\begin{equation}\label{ng:eq:J}
+ J(t,y;v)=\frac1{\lambda_t}\Bigl[\E\,\mathcal H\bigl(y+\sqrt{S_t}\,\zeta\bigr)+\mathcal H^*(v)-v\,y\Bigr]\ \ge0 .
+\end{equation}
+Against the pricing rule, for \(F\)-almost every \(v\), every strategy
+\(dX_t=\theta_t\,dt\) with integrable gains,
+\(\E\int_0^\infty e^{-\nu t}|\theta_t(v-p_t)|\,dt<\infty\), has expected
+profit at most \(J(0,0;v)\).
+\item The stated strategy has integrable gains and expected profit
+\(\E\,J(0,0;v)=c_1/\lambda_0=\sigma c_1/\sqrt{2\nu}\). It is therefore
+optimal for almost every type, and the pair is an equilibrium.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Filtering.} Under the stated strategy \((\xi,Y)\) is the Gaussian
+Kyle system with exponential lifetime, whose filter is
+\(\xi\mid\mathcal F^Y_t\sim N(\hat\xi_t,S_t)\) with
+\(dS_t=-\sigma^2\lambda_t^2\,dt\), \(S_0=1\); hence
+\(\E[h(\xi)\mid\mathcal F^Y_t]=H(t,\hat\xi_t)\).
+
+\emph{The function \(J\).} Write
+\(\mathcal P(t,y)=\E\,\mathcal H(y+\sqrt{S_t}\,\zeta)\). Since
+\(|\mathcal H(x)|\le|x|(|h(x)|+|h(0)|)\) and \(\E h(\xi)^2<\infty\),
+\(\mathcal P\) is finite and smooth on \([0,\infty)\times\mathbb R\)
+(Lemma~\ref{n1:lem:smooth}), \(\mathcal P_y=H\), and
+\(\mathcal P_t+\tfrac12\sigma^2\lambda_t^2\mathcal P_{yy}=0\) because
+\(\dot S_t=-\sigma^2\lambda_t^2\). The conjugate \(\mathcal H^*(v)\) is
+finite for \(v\) in the range of \(h\), where
+\(\mathcal H^*(h(x))=xh(x)-\mathcal H(x)\). By Jensen's inequality and
+the Fenchel--Young inequality,
+\(\mathcal P(t,y)+\mathcal H^*(v)-vy\ge\mathcal H(y)+\mathcal H^*(v)-vy\ge0\).
+Using \((1/\lambda_t)'=\nu/\lambda_t\),
+\[
+ J_y=-\frac{v-H}{\lambda_t},\qquad J_t+\tfrac12\sigma^2\lambda_t^2J_{yy}-\nu J=0 .
+\]
+The killing term cancels the drift of \(1/\lambda_t\) exactly when
+\(\lambda_t\propto e^{-\nu t}\).
+
+\emph{Upper bound.} Fix \(v\) and a strategy \(\theta\) with integrable
+gains. The state \(y_t=\hat\xi_t\) follows
+\(dy=\lambda_t(\theta_t\,dt+\sigma\,dB_t)\), the profit flow is
+\((v-H)\theta\) and the lot dies at rate \(\nu\). By It\^o's formula and
+the two relations above, the Hamiltonian
+\((v-H+\lambda_tJ_y)\theta\) vanishes identically and
+\[
+ e^{-\nu T}J(T,y_T;v)+\int_0^Te^{-\nu t}(v-H)\,\theta_t\,dt=J(0,0;v)+M_T,
+\]
+with \(M\) a local martingale. Since \(J\ge0\), \(M_T\) is bounded below
+by \(-J(0,0;v)-\int_0^\infty e^{-\nu t}|\theta_t(v-p_t)|\,dt\), which is
+integrable, so \(M\) is a supermartingale and
+\(\E\int_0^Te^{-\nu t}(v-H)\theta_t\,dt\le J(0,0;v)\) for every \(T\).
+
+\emph{The stated strategy.} Given \(\hat\xi_t\),
+\(\xi=\hat\xi_t+\sqrt{S_t}\,\zeta\). By Stein's lemma
+\(\E[(\xi-\hat\xi_t)(v-p_t)]=S_t\,\E[H_y(t,\hat\xi_t)]=S_t\,c_1\), so the
+expected profit flow is \(\sigma^2\lambda_tc_1\) and the expected profit
+is \(\int_0^\infty\allowbreak e^{-\nu t}\allowbreak\sigma^2\lambda_tc_1\,dt=\allowbreak\sigma^2\lambda_0c_1/(2\nu)=\allowbreak c_1/\lambda_0\).
+Gains are integrable because
+\(\E|(\xi-\hat\xi_t)(v-p_t)|\le\sqrt{S_t\Sigma_0}\) and
+\(e^{-\nu t}\sigma^2\lambda_t/S_t=\sigma^2\lambda_0\). On the other hand
+\(\E\,\mathcal H^*(h(\xi))=c_1-\E\,\mathcal H(\xi)\) and
+\(\mathcal P(0,0)=\E\,\mathcal H(\xi)\), so
+\(\E\,J(0,0;v)=c_1/\lambda_0\). The stated strategy thus attains the mean
+of the type-by-type upper bound, hence the bound itself for almost every
+\(v\).
+\end{proof}
+
+\begin{remark}[form of the value function]\label{ng:rem:J}
+When the equation \(H(t,y^*)=v\) has a solution \(y^*(t)\),
+\eqref{ng:eq:J} equals
+\[
+ \frac1{\lambda_t}\int_y^{y^*(t)}\bigl(v-H(t,u)\bigr)\,du
+ +\int_t^\infty e^{-\nu(s-t)}\,\tfrac12\sigma^2\lambda_s\,H_y\bigl(s,y^*(s)\bigr)\,ds ,
+\]
+the gain from moving the state to the point where the price equals the
+value plus the value of future noise (Remark~\ref{n1:rem:ct}). The closed
+form \eqref{ng:eq:J} is the continuous-time limit of the supersolution
+used for the discrete game in Section~\ref{mod:n1}; it needs no case
+distinction for atoms at the endpoints of the support, where
+\(y^*=\pm\infty\). For the normal law
+\(J=\lambda_t^{-1}[(v-y)^2+S_t]/2\). Along the stated strategy
+\(e^{-\nu t}\E\,J(t,\hat\xi_t;v)=c_1e^{-2\nu t}/\lambda_0\to0\), which is
+the transversality condition.
+\end{remark}
+
+For the Gaussian law this is the limit of Theorem~U
+(\(r_1^*=1-2D+\dots\)). For the two-point law, projecting the drift
+\(\frac{\sigma^2\lambda_t}{S_t}(\xi-\hat\xi_t)\) onto \((v,\hat\xi_t)\)
+yields the non-randomized Markov order rate
+\(\pm\sigma\sqrt{2\nu}\,\varphi(X_t)/\Phi(\pm X_t)\), where
+\(p=\Phi(X_t)\) with \(X_t=e^{\nu t}\hat\xi_t\) solving
+\(dX=\nu X\,dt+\lambda_0\,dY\), a time-homogeneous diffusion, and the
+price impact in probability units is
+\(\lambda(p)=\lambda_0\,\varphi(\Phi^{-1}(p))\); this is the closed-form
+solution of the equation \(\lambda\lambda''=-2\nu/\sigma^2\),
+\(\lambda(0)=\lambda(1)=0\), which the two types' Bellman equations imply
+for the Kyle model with an exponential announcement time of
+\citet{backbaruch2004}, who solved the two-point case; in particular
+the binary rent \(\sqrt{2/\pi}\,G_{\max}\) is theirs. The treatment of
+general laws with a random horizon by \citet{cetin2018} (see also \citealp{cetindanilova2018}) establishes the
+one-insider random-horizon equilibrium via time-changed signals, and
+Gaussianization on a fixed horizon goes back to \citet{back1992}; the
+representation above places every law in a common coordinate system so
+that the Hermite expansion below applies directly. Theorem~\ref{ng:thm:ct}
+is therefore a restatement of known equilibria; the closed form
+\eqref{ng:eq:J} and Corollary~\ref{ng:cor:extremal} are the additions.
+The relation of this equilibrium to the discrete game is the subject of
+Theorem~\ref{ng:thm:discrete}.
+
+\begin{corollary}[rent and residual error]\label{ng:cor:extremal}
+Let \(h=\sum_{j\ge0}c_j\,\mathrm{He}_j/\sqrt{j!}\) be the Hermite
+expansion, \(\Sigma_0=\sum_{j\ge1}c_j^2\), \(w_j=c_j^2/\Sigma_0\), and
+\(\rho_t=1-e^{-2\nu t}\). In the equilibrium of Theorem~\ref{ng:thm:ct}:
+\begin{enumerate}
+\item \(\E[(v-p_t)^2]/\Sigma_0=\sum_{j\ge1}w_j\,(1-\rho_t^{\,j})\).
+\item The expected rent is \(\pi_1^{0}=\sigma c_1/\sqrt{2\nu}=\kappa\,G_{\max}\), where
+ \[
+  \kappa=\frac{\E[\xi\,h(\xi)]}{\sqrt{\Sigma_0}}=\sqrt{w_1}\le1
+ \]
+ (equal to \(\operatorname{Corr}(v,\Phi^{-1}(F(v)))\) whenever \(F\) is
+ continuous).
+\item The lifetime-weighted error is
+ \[
+  \phi^*:=\nu\!\int_0^\infty\! e^{-\nu t}\,\frac{\E[(v-p_t)^2]}{\Sigma_0}\,dt=\sum_{j\ge1}w_j\,(1-a_j),\qquad
+  a_j=\int_0^1(1-u^2)^j\,du=\frac{(2j)!!}{(2j+1)!!},
+ \]
+ so \(1-a_1=\tfrac13\), \(1-a_2=\tfrac7{15}\), \(1-a_3=\tfrac{19}{35}\), and \(1-a_j\uparrow1\).
+\item \(\displaystyle\tfrac13+\tfrac2{15}(1-\kappa^2)\le\phi^*\le1-\tfrac23\kappa^2\).
+ In particular \(\phi^*\ge\tfrac13\) and \(\kappa\le1\), each with equality
+ if and only if \(F\) is Gaussian.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(1) \(p_t=\E[h(\xi)\mid\hat\xi_t]\), and two copies of \(\xi\) that are
+conditionally independent given \(\hat\xi_t\) have correlation
+\(\Var(\hat\xi_t)=\rho_t\); Mehler's formula \citep{mehler1866} gives
+\(\E[p_t^2]=\sum_jc_j^2\rho_t^{\,j}\). (2) By the continuous-time form of
+\eqref{ng:eq:stein} and Gaussian integration by parts on \(H_y\), the
+profit flow is
+\(\sigma^2\lambda_t\E[H_y(t,\hat\xi_t)]=\sigma^2\lambda_t\E[\xi\,h(\xi)]=\sigma^2\lambda_tc_1\);
+integrate against \(e^{-\nu t}\). (3) Substitute \(u=e^{-\nu t}\).
+(4) \(w_1=\kappa^2\), \(\sum_{j\ge1}w_j=1\) and \(1-a_j\) is increasing
+from \(\tfrac13\) with second value \(\tfrac7{15}\) and supremum \(1\).
+Equality requires \(w_1=1\), that is, \(h\) affine.
+\end{proof}
+
+The Gaussian law is extremal in both directions that matter for Law~III:
+at given variance it gives the insider the \emph{largest} fast-trading
+rent and leaves the \emph{smallest} lifetime-weighted error. The number
+\(1/3\) is a lower bound, attained only by the normal law.
+
+\begin{corollary}[binary law]\label{ng:cor:binary}
+For \(v\in\{-1,+1\}\) with equal probability, \(h=\operatorname{sign}\),
+\[
+ \frac{\E[(v-p_t)^2]}{\Sigma_0}=1-\frac2\pi\arcsin\bigl(1-e^{-2\nu t}\bigr),
+\]
+\[
+ \kappa=\sqrt{\tfrac2\pi}=0.79788\ldots,\qquad
+ \phi^*=1-\frac{4(\sqrt2-1)}\pi=0.47261\ldots
+\]
+As \(t\to\infty\) the error is \(\sim\frac{2\sqrt2}{\pi}e^{-\nu t}\): it
+decays at rate \(\nu\), half the Gaussian rate \(2\nu\).
+\end{corollary}
+\begin{proof}
+\(\E|\xi|=\sqrt{2/\pi}\); \(\E[\operatorname{sign}(\xi)\operatorname{sign}(\xi')]=\tfrac2\pi\arcsin\rho\);
+and
+\(\int_0^1\arcsin(1-u^2)\,du=\int_0^1\frac{2u}{\sqrt{2-u^2}}\,du=2\sqrt2-2\)
+by parts. The tail follows from \(\arcsin(1-\varepsilon)=\tfrac\pi2-\sqrt{2\varepsilon}+O(\varepsilon^{3/2})\).
+\end{proof}
+
+The equilibrium for the two-point law and the constant
+\(\kappa=\sqrt{2/\pi}\) are due to \citet{backbaruch2004}; the error path
+and \(\phi^*\) are computed here from their equilibrium. No novelty is
+claimed for either. To our knowledge the expansion of the rent and the
+extremal statements of Corollary~\ref{ng:cor:extremal} are new.
+
+In general the error decays at rate \(2\nu\) with amplitude
+\(\E[h'(\xi)^2]/\Sigma_0\ge1\) when \(h'\in L^2\), and more slowly when
+\(h\) has jumps. For the uniform law \(\kappa=\sqrt{3/\pi}\).
+Table~\ref{ng:tab:laws} lists \(\kappa\) and \(\phi^*\); sharp two-sided
+bounds over symmetric laws are in Section~\ref{mod:md}.
+
+\begin{table}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+law & Gauss & \(t_{10}\) & \(t_5\) & Laplace & uniform & \(t_4\) & \(t_3\) & \(t_{2.5}\) & binary\\
+\midrule
+\(\kappa=\lim\pi_1/G_{\max}\) & 1 & 0.9973 & 0.9834 & 0.9813 & 0.9772 & 0.9671 & 0.9098 & 0.8043 & 0.7979\\
+\(\phi^*=\lim f_1\) & 0.3333 & 0.3345 & 0.3404 & 0.3413 & 0.3433 & 0.3475 & 0.3737 & 0.4255 & 0.4726\\
+\bottomrule
+\end{tabular}
+\caption{Fast-trading one-insider rent and residual error by law (unit variance). Computed by quadrature from Corollary~\ref{ng:cor:extremal}.}\label{ng:tab:laws}
+\end{table}
+
+\subsection{The discrete game with one insider}
+
+Outside the normal law the discrete one-insider game has no closed form
+and no existence theorem. The continuous-time values are nevertheless
+attained at every auction interval by profiles in which only the
+insider's optimality is relaxed.
+
+\begin{theorem}[exact-pricing approximate equilibria]\label{ng:thm:discrete}
+Let \(n=1\) and let \(F\) be any law with mean zero and variance
+\(\Sigma_0\in(0,\infty)\). For every \(\Delta>0\) there is an explicit
+profile of the discrete game (Definition~\ref{n1:def:profile}) such that
+\begin{enumerate}
+\item the price is the exact conditional expectation,
+\(p_t=\E[v\mid y_1,\dots,y_t]\);
+\item no insider strategy with integrable gains (randomized, history
+dependent, of any size) raises her ex ante expected profit by more than
+\(4\nu\Delta\cdot\kappa\,G_{\max}\);
+\item the rent \(\Agg_\Delta\) and the lifetime-weighted error
+\(f_\Delta\) of the profile satisfy
+\[
+ 1-4\nu\Delta\le\frac{\Agg_\Delta}{\kappa\,G_{\max}}<1,\qquad
+ 0\le f_\Delta-\phi^*\le5\nu\Delta\quad(\nu\Delta\le\tfrac1{10}).
+\]
+\end{enumerate}
+The bounds are uniform over laws of given variance.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{n1:thm:main} of Appendix~\ref{app:nongaussian_limits}. The
+profile lets the insider trade linearly on the Gaussian variable \(\xi\)
+with the intensities of the Gaussian discrete equilibrium, which keeps
+the filter Gaussian and the price exactly Bayesian. The deviation bound
+is a supersolution of her Bellman equation, the discrete counterpart of
+\eqref{ng:eq:J}.
+\end{proof}
+
+Theorem~\ref{ng:thm:discrete} is a statement about
+\(\varepsilon\)-equilibria. Outside the binary one-auction game at any
+belief and the binary two-auction game with a first-auction position
+limit (Theorems~\ref{be:thm:last} and~\ref{be:thm:two}), it is open
+whether an exact equilibrium of the discrete game exists for a
+non-Gaussian law, and whether exact equilibria have rents and errors
+converging to \(\kappa G_{\max}\) and \(\phi^*\)
+(Sections~\ref{n1:sec:exact} and~\ref{be:sec:exact}). Numerically the
+profile is not an exact equilibrium (Numerical result~\ref{n1:num:dp}).
+For exact equilibria on the infinite horizon the evidence is the
+following computation for the binary law.
+
+\paragraph{Check against the discrete binary game.}
+Take \(q=0.9,\ 0.95,\ 0.98,\ 0.99\) in the discrete binary game. The
+rent ratio \(\pi_1/G_{\max}=\Theta_1\sqrt{2D}\) equals
+\[0.7130,\quad 0.7554,\quad 0.7809,\quad 0.7894,\]
+and \(f_1\) equals
+\[0.5046,\quad 0.4866,\quad 0.4777,\quad 0.4751.\]
+Linear extrapolation
+in \(D\) from the last two points gives \(0.79783\) and \(0.47249\),
+against the closed forms \(\sqrt{2/\pi}=0.79788\) and \(0.47261\). The
+discrete order at the prior satisfies \(a_H(0)/\sqrt{2D}=0.7994\) at
+\(q=0.99\), against the continuous-time value \(2\varphi(0)=0.7979\). The
+Gaussian values at \(q=0.99\) are \(0.9852\) and \(0.3453\). At \(q=0.99\) the computed rent ratio \(0.7894\) lies between the ratio
+\(\Agg_\Delta/G_{\max}=0.7861\) of the profile of
+Theorem~\ref{ng:thm:discrete} and the limit.
+The computed binary equilibrium therefore does not approach \(1/3\); its
+error approaches \(\phi^*\) of Corollary~\ref{ng:cor:binary}.
+
+\begin{remark}[infinite variance]
+For Student-\(t\) with \(1<\mathrm{df}\le2\) the variance is infinite, the
+ceiling of Proposition~\ref{ng:prop:universal} is vacuous and the error
+functional is undefined, but \(c_1=\E[\xi h(\xi)]\) is finite (it is
+finite if and only if \(\mathrm{df}>1\)). The filter and the price of
+Theorem~\ref{ng:thm:ct} remain well defined along the path, and the
+stated strategy earns the finite rent \(\sigma c_1/\sqrt{2\nu}\); the
+verification argument of Theorem~\ref{ng:thm:ct} is given for
+\(\Sigma_0<\infty\) and is not extended here. The
+normalization by \(G_{\max}\) and the error criterion of Law~III require
+\(\Sigma_0<\infty\).
+\end{remark}
+
+\section{Heavy tails in the one-shot game}
+
+For a general law the dynamic game with exact pricing has the whole
+posterior as its state and we do not solve it. We solve the one-shot game
+(\(q\downarrow0\)) for Gaussian (as a test), Laplace, \(t_5\) and \(t_3\),
+standardized to unit variance, in three versions: (NE) the nonlinear
+equilibrium \(X(v)\) with exact Bayesian price, computed as a fixed point
+of the first-order condition of Proposition~\ref{ng:prop:snr} on a grid of
+types, with a global deviation check (Laplace and Student-\(t\): \(121\)
+types with \(|\xi|\le4\), restandardized, which drops mass
+\(6\times10^{-5}\); Gaussian test case: \(181\) types with
+\(|\xi|\le6\)); (LBR)
+insiders restricted to linear orders \(\beta v\), each choosing the best
+\(\beta\) against the exact Bayesian price; (LP) linear pricing, which by
+Proposition~\ref{ng:prop:linear} gives \(\pi_n/s=1/(\sqrt n(n+1))\) for
+every law.
+
+\begin{table}[!htbp]\centering\small
+\begin{tabular}{r|r|rr|rr|rr}
+\toprule
+ & LP (all laws) & \multicolumn{2}{c|}{Laplace} & \multicolumn{2}{c|}{\(t_5\)} & \multicolumn{2}{c}{\(t_3\)}\\
+\(n\) & \(=\) Gauss NE & NE & LBR & NE & LBR & NE & LBR\\
+\midrule
+\multicolumn{8}{l}{per-insider rent \(\pi_n/s\) (\(\Sigma_0=1\))}\\
+1 & 0.5000 & 0.4906 & 0.4782 & 0.4923 & 0.4782 & 0.4654 & 0.4082\\
+2 & 0.2357 & 0.2379 & 0.2332 & 0.2384 & 0.2344 & 0.2301 & 0.2132\\
+3 & 0.1443 & 0.1487 & 0.1449 & 0.1490 & 0.1457 & 0.1460 & 0.1362\\
+4 & 0.1000 & 0.1045 & 0.1010 & 0.1048 & 0.1015 & 0.1039 & 0.0964\\
+\midrule
+\multicolumn{8}{l}{posterior mean-square error after the auction}\\
+1 & 0.5000 & 0.5405 & 0.5573 & 0.5372 & 0.5552 & 0.5855 & 0.5866\\
+2 & 0.3333 & 0.3814 & 0.3821 & 0.3788 & 0.3756 & 0.4354 & 0.3925\\
+3 & 0.2500 & 0.2958 & 0.2855 & 0.2950 & 0.2796 & 0.3506 & 0.2899\\
+4 & 0.2000 & 0.2419 & 0.2260 & 0.2424 & 0.2212 & 0.2948 & 0.2280\\
+\bottomrule
+\end{tabular}
+\caption{One-shot game, exact Bayesian pricing. NE: nonlinear equilibrium; LBR: best linear order against the exact price; LP: linear pricing. First-order residuals below \(10^{-9}\); no profitable deviation found on a grid of own orders for types with \(|\xi|\le3\).}\label{ng:tab:os}
+\end{table}
+
+\begin{numresult}[one-shot, Laplace and Student-\(t\)]\label{ng:find:os}
+(i) \(\pi_n>\pi_{n+1}>0\) for \(n=1,2,3\) in both NE and LBR for every law
+in Table~\ref{ng:tab:os}. (ii) The identity of
+Proposition~\ref{ng:prop:snr} holds to \(10^{-9}\) in every case. (iii) Equilibrium orders
+are concave in \(|v|\): extreme types shade their orders (the ratio
+\(\sqrt n\,X(v)/v\) at \(v=4\) standard deviations is \(0.745,\ 0.738,\ 0.651\) at \(n=1\) for
+Laplace, \(t_5\), \(t_3\), against \(1\) for the Gaussian), so the linear
+strategy is not an equilibrium outside the Gaussian case. (iv) Against the Gaussian benchmark the sign
+of the effect depends on \(n\): the heavy-tailed monopolist earns less
+(\(0.4906,\ 0.4923,\ 0.4654\) against \(0.5\)), while for
+\(n\ge2\) Laplace and \(t_5\) insiders earn slightly \emph{more} than
+Gaussian insiders, and \(t_3\) insiders do for \(n\ge3\). The
+one-shot error is larger than the Gaussian \(1/(n+1)\) in every
+heavy-tailed case, the opposite of the binary case.
+\end{numresult}
+
+\section{Entry}
+
+Theorems~E and~T(E) use only \(\pi_1>\pi_2>\cdots>0\). They therefore
+hold verbatim, with the non-Gaussian \(\pi_n\), wherever descent holds:
+proved for the binary one-shot game, numerical elsewhere. The
+fast-trading statements change as follows.
+
+\begin{proposition}[fast-trading entry limits]\label{ng:prop:entry}
+Suppose that, as \(\Delta\downarrow0\), \(\pi_1\to\kappa G_{\max}\),
+\(f_1\to\phi^*\), \(\pi_2\to0\) and \(f_n\to0\) for \(n\ge2\), and that
+\(\pi_1>\pi_2>\cdots>0\). Put \(z=k/(\kappa G_{\max})\in(0,1)\).
+Then under pure or sequential entry the error tends to \(\phi^*\), and in
+the mixed equilibrium with \(m\) mixers the entry probability tends to
+\(1-z^{1/(m-1)}\) and the error to
+\[
+ V_m(z)=z^{\frac m{m-1}}+m\,\phi^*\,z\bigl(1-z^{\frac1{m-1}}\bigr),\qquad
+ V_\infty(z)=z\,(1-\phi^*\ln z).
+\]
+The crossover with the pure limit for \(m=2\) is
+\(z^*(2)=\sqrt{\phi^*}/\bigl(\sqrt{\phi^*}+\sqrt{1-\phi^*}\bigr)\).
+\end{proposition}
+\begin{proof}
+The proof of the fixed-\(z\) theorem of Chapter~\ref{sec:strategic} uses only the sandwich
+\((k-\pi_2)/(\pi_1-\pi_2)\le(1-p_m)^{m-1}\le k/\pi_1\) and the limits of
+\(\pi_1,\pi_2,f_1,f_n\). The crossover solves
+\((1-2\phi^*)z^2+2\phi^*z=\phi^*\).
+\end{proof}
+
+The hypotheses concern exact equilibria of the discrete game and are
+not proved for any non-Gaussian law. For the binary law the limits
+assumed for \(n=1\) are the continuous-time values of
+Corollary~\ref{ng:cor:binary}; that the discrete equilibrium values
+converge to them is numerical (the check above), and the proved
+counterpart is Theorem~\ref{ng:thm:discrete} for
+\(\varepsilon\)-equilibria. The hypothesis \(\pi_2\to0\) is supported by
+Numerical result~\ref{ng:find:dyn}(iv) and by the formal rate
+\(\Delta^{1/3}\); by \eqref{ng:eq:pif} it follows from \(f_2\to0\), and by
+Corollary~\ref{br:cor:window} it follows from hypotheses (B) and (F). It
+is not proved unconditionally. With \(\phi^*=0.4726\),
+\(z^*(2)=0.4863\) (Gaussian: \(\sqrt2-1=0.4142\)), and \(V_3(z)\ne z\):
+the Gaussian coincidence \(V_3(z)=z\) is the equation \(3\cdot\tfrac13=1\).
+The non-commutation of the limits \(k\downarrow0\) and
+\(\Delta\downarrow0\) is unaffected: it needs only \(\phi^*>0\) and
+\(\pi_2\to0\). The scaling \(\hat\Delta(k)=\Theta(k^2)\) of the window
+threshold relies on \(\pi_2\asymp\sqrt\Delta\) and does not hold for the
+binary law: the formal rate \(\pi_2\asymp\Delta^{1/3}\) gives
+\(\hat\Delta(k)=\Theta(k^3)\), and the proved conditional bounds
+\(\pi_2=O(\Delta^{1/6})\) (Corollary~\ref{bd:cor:A}) and
+\(\pi_2=O(\Delta^{1/10})\) (Corollary~\ref{br:cor:rate}) give only
+\(\hat\Delta(k)\ge c\,k^{6}\) and \(\hat\Delta(k)\ge c\,k^{10}\) for
+small \(k\), each under its own hypotheses.
+
+\section{Scope and open points}\label{ng:sec:scope}
+
+(a) Existence and uniqueness of the binary dynamic equilibrium are not
+proved, for any \(n\) and any \(\Delta>0\); the computed equilibrium is a
+symmetric pure-strategy Markov equilibrium found by continuation from the
+one-shot solution, verified against one-shot deviations. (b) The dynamic
+binary results in Table~\ref{ng:tab:dyn} cover \(n\le4\) and
+\(q\le0.99\), that is \(\nu\Delta\ge0.01\) (supplemented for \(n\le3\)
+down to \(\Delta=2^{-12}\) by Table~\ref{bl:tab:binary}, and for \(n=2\)
+down to \(1-q=10^{-10}\) by Numerical result~\ref{ba:num:branch}). (c) The
+rate of the binary duopoly rent: the formal rate is \(\Delta^{1/3}\)
+(Formal result~\ref{ba:res:main}); the proved statements are the bound
+\eqref{ng:eq:pif}, the conditional bounds \(O(\Delta^{1/10})\) of
+Corollary~\ref{br:cor:rate} and \(O(\Delta^{1/6})\) of
+Corollary~\ref{bd:cor:A}, and the fourth-order expansion for profiles
+with a constant signal size (Theorem~\ref{bd:thm:B}); existence of the
+equilibrium, the hypotheses of the two corollaries for an arbitrary
+equilibrium, and a proof of the rate \(\Delta^{1/3}\) for equilibria are
+open. No logarithmic rate is asserted. (d) For one
+insider and every law with finite variance, the continuous-time rent and
+error are the limits of exact-pricing \(\varepsilon\)-equilibria of the
+discrete game with \(\varepsilon=O(\Delta)\)
+(Theorem~\ref{ng:thm:discrete}). For the binary law with one insider,
+exact existence is proved at fixed \(\Delta>0\) for a single auction at
+every belief and for two auctions with a first-auction position limit,
+together with \(\varepsilon\to0\) stability
+(Theorems~\ref{be:thm:last} and~\ref{be:thm:two},
+Propositions~\ref{be:prop:closed}--\ref{be:prop:strong}); existence for
+three or more auctions, the infinite horizon and general non-Gaussian
+laws, and convergence of exact equilibria to the equilibrium of
+Theorem~\ref{ng:thm:ct} as \(\Delta\downarrow0\), remain open
+(Remark~\ref{be:rem:obst}); convergence is checked numerically only for
+the binary law. The pricing rule of
+Theorem~\ref{ng:thm:ct} is the only one that a smooth Markov equilibrium
+with a classical value function can have
+(Corollary~\ref{dn:cor:general}); that the equilibrium of
+Theorem~\ref{ng:thm:ct} belongs to this class is verified for the Gaussian
+law only (Remark~\ref{dn:rem:exist}), and uniqueness outside the class is
+open. (e) For Laplace and Student-\(t\) only the
+one-shot game and the one-insider results are available; nothing is
+established about \(n\ge2\) with frequent trading. (f) The types in the
+heavy-tailed one-shot computation are truncated at \(|\xi|\le4\). (g) The
+disclosure theorems of Chapter~\ref{sec:strategic} are not revisited.
+(h) The bounds of the next section are for symmetric laws; their open
+points are listed at its end.
+
+\endgroup

@@ -1,0 +1,446 @@
+% ===== module dn: dynamic game, one insider, uniqueness outside the affine class =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+
+\section{The dynamic game with one insider: uniqueness outside the affine class}\label{dn:sec:overview}
+
+Section~\ref{nu:sec:dynamic} proves uniqueness of the linear equilibrium of the dynamic game in two narrow classes beyond the affine Markov class of Theorem~\ref{thm:law3-affine}: profiles whose pricing error is independent of the public history (Proposition~\ref{nu:thm:levy-cramer}), and, in continuous time, smooth Markov pricing rules with a two-sided exponential bound on the impact and an assumed transversality condition (Proposition~\ref{nu:thm:ct-unique}). Both classes presuppose, in one form or another, the Gaussian posterior with deterministic variance that one would like to derive. Sections~\ref{dn:sec:ct} to~\ref{dn:sec:numerics} treat the case of one insider without that presupposition. The results are the following.
+\begin{enumerate}
+\item \emph{Continuous time, reduction} (Proposition~\ref{dn:prop:reduction}, Remark~\ref{dn:rem:back}). The necessary conditions of the insider's problem turn every smooth pricing rule \(dp = \mu\,dt + \lambda(t, p)\,dY\) that is Markov in the price and supports a classical value function into a function \(p_t = h(\tau(t), \Xi_t)\) of the weighted order flow \(\Xi_t = \int_0^t e^{-\nu s}\,dY_s\), where \(h\) solves the backward heat equation on the strip \((0, \sigma^2/2\nu) \times \mathbb{R}\). In the clock \(\tau\) the payoff and the information structure of the game with an exponential deadline are those of the fixed-horizon game of \citet{back1992} with horizon \(\sigma^2/2\nu\).
+\item \emph{Continuous time, uniqueness} (Theorem~\ref{dn:thm:unique}, Lemma~\ref{dn:lem:linear}). In the class of Definition~\ref{dn:def:class} the only equilibrium pricing rule is the linear one, \(\lambda = \sigma^{-1}\sqrt{2\nu\Sigma_0}\,e^{-\nu t}\), and this rule belongs to the class. The class imposes no bound on \(\lambda\) and no condition at \(t = \infty\): transversality is derived from optimality (Lemma~\ref{dn:lem:transv}).
+\item \emph{Continuous time, general value} (Corollary~\ref{dn:cor:general}). For a value with any law of finite variance the same argument identifies the only possible pricing rule of the class: the heat extension of the monotone transport of \(\mathcal{N}(0, \sigma^2/2\nu)\) onto the law of the value. This is the pricing rule of the equilibrium of Theorem~\ref{ng:thm:ct}; for a Bernoulli value it is the time-homogeneous rule of \citet{backbaruch2004}.
+\item \emph{Discrete time} (Section~\ref{dn:sec:dt}). A rational pricing rule that is Markov in the price forces the posterior to be a function of the price whenever the order is affine in the value (Lemma~\ref{dn:lem:tweedie}). A scalar public state forces a one-parameter exponential family at every date (Proposition~\ref{dn:prop:expfam}). Three uniqueness statements follow, each for regular equilibria (Assumption~\ref{dn:ass:reg}) and each ending in Theorem~\ref{thm:law3-affine}: for orders that are affine in the value with arbitrary dependence of slope and intercept on the price (Theorem~\ref{dn:thm:condaffine}), for orders that are a function of the gap when the state is scalar (Corollary~\ref{dn:cor:gap}), and for orders that are affine in a nonlinear coordinate \(\psi(v)\) and in the public statistic (Theorem~\ref{dn:thm:psiaffine}).
+\item \emph{What is missing} (Section~\ref{dn:sec:obstruction}). Two questions separate these statements from uniqueness among all rational Markov pricing rules in discrete time: whether a regression function identifies the prior when the order is nonlinear in the value, and whether the first-order system \eqref{dn:eq:E1} has solutions in which both \(\psi\) and the public component are nonlinear.
+\end{enumerate}
+Nothing in these sections covers pricing rules that depend on the path of the order flow beyond a scalar state, value functions that are not classical solutions, mixed strategies, or more than one insider. For \(n \ge 2\) the dynamic game remains as in Section~\ref{nu:sec:dynamic}: uniqueness is known in the affine Markov class and in the class of Proposition~\ref{nu:thm:levy-cramer} only. Section~\ref{dn:sec:numerics} reports numerical checks of the identities used; none of them enters a proof.
+
+\section{Continuous time: reduction to the fixed-horizon game and uniqueness among smooth Markov rules}\label{dn:sec:ct}
+
+\subsection{Setting and the class}
+
+Let \((\mathcal{G}_t)_{t \ge 0}\) be a filtration satisfying the usual conditions. The value \(v\) is \(\mathcal{G}_0\)-measurable with law \(\mathcal{N}(0, \Sigma_0)\), \(\Sigma_0 > 0\), and \(B\) is a \((\mathcal{G}_t)\)-Brownian motion, so that \(B\) is independent of \(v\). The order flow is \(dY_t = \theta_t\,dt + \sigma\,dB_t\) with \(\sigma > 0\), where the insider's rate \(\theta\) is \((\mathcal{G}_t)\)-progressively measurable. The announcement time \(L\) is exponential with rate \(\nu > 0\) and independent of \(\mathcal{G}_\infty\). Trading stops at \(L\), so the expected profit of the insider given \(v\) is \(\E[\int_0^\infty e^{-\nu t}(v - p_t)\theta_t\,dt \mid v]\). Write \(\mathcal{F}^Y\) for the filtration generated by \(Y\), and
+\begin{equation}\label{dn:eq:clock}
+ \Xi_t := \int_0^t e^{-\nu s}\,dY_s, \qquad \tau(t) := \frac{\sigma^2}{2\nu}\bigl(1 - e^{-2\nu t}\bigr), \qquad \tau_\infty := \frac{\sigma^2}{2\nu}, \qquad \kappa := \frac{\sqrt{2\nu\Sigma_0}}{\sigma} = \sqrt{\frac{\Sigma_0}{\tau_\infty}} .
+\end{equation}
+
+\begin{definition}[smooth Markov equilibrium]\label{dn:def:class}
+A pair \((\theta, p)\) is a \emph{smooth Markov equilibrium} if the following hold.
+\begin{enumerate}
+\item[(M1)] \emph{Pricing rule.} \(dp_t = \mu(t, p_t)\,dt + \lambda(t, p_t)\,dY_t\), \(p_0 = 0\), with \(\mu \in C^{0, 1}\) and \(\lambda \in C^{1, 2}\) on \([0, \infty) \times \mathbb{R}\) and \(\lambda \ne 0\) everywhere. For the equilibrium order flow the equation has a solution for all \(t \ge 0\), and \(p_t = \E[v \mid \mathcal{F}^Y_t]\).
+\item[(M2)] \emph{Admissibility and optimality.} A strategy \(\theta\) is admissible if the price equation has a solution for all \(t \ge 0\), \(\E\int_0^t \theta_s^2\,ds < \infty\) for all \(t\), and \(\E\int_0^\infty e^{-\nu t}|(v - p_t)\theta_t|\,dt < \infty\). The equilibrium strategy is admissible, and for almost every \(v\) its expected profit given \(v\) equals \(J(0, 0; v)\), with \(J\) as in (M3).
+\item[(M3)] \emph{Value function.} For every \(v \in \mathbb{R}\) the value function \(J(t, p; v)\), the supremum over admissible strategies of the expected remaining profit of an insider with value \(v\), given survival to \(t\) and \(p_t = p\), is finite; \(J\) is Borel measurable in \((t, p, v)\); for each \(v\) it is of class \(C^{1, 3}\) in \((t, p)\) with continuous \(\partial_t\partial_p J\), and it satisfies the Hamilton-Jacobi-Bellman equation
+\[
+ J_t + \mu J_p + \sup_{\theta \in \mathbb{R}}\bigl\{(v - p + \lambda J_p)\theta\bigr\} + \tfrac{1}{2}\sigma^2\lambda^2 J_{pp} - \nu J = 0 \qquad \text{on } [0, \infty) \times \mathbb{R} .
+\]
+\end{enumerate}
+\end{definition}
+
+No bound on \(\lambda\), no growth condition and no condition at \(t = \infty\) is imposed. Hypothesis (M3) is the restrictive one: it excludes equilibria whose value function is not a classical solution, and it is a hypothesis on an equilibrium object, not on primitives. The integrability of gains in (M2) makes the expected profit well defined. The filtration \((\mathcal{G}_t)\) may be larger than the one generated by \((v, B)\); a randomization of the insider at time zero is therefore allowed.
+
+\subsection{Necessary conditions and the reduction to a heat equation}
+
+\begin{lemma}[necessary conditions]\label{dn:lem:nec}
+In a smooth Markov equilibrium, \(\mu \equiv 0\),
+\begin{equation}\label{dn:eq:hjb}
+ J_p(t, p; v) = -\frac{v - p}{\lambda(t, p)}, \qquad J_t + \tfrac{1}{2}\sigma^2\lambda^2 J_{pp} - \nu J = 0,
+\end{equation}
+and
+\begin{equation}\label{dn:eq:pde}
+ \lambda_t + \tfrac{1}{2}\sigma^2\lambda^2\lambda_{pp} + \nu\lambda = 0 \qquad \text{on } [0, \infty) \times \mathbb{R} .
+\end{equation}
+Moreover, on the equilibrium path \(Y/\sigma\) is an \(\mathcal{F}^Y\)-Brownian motion.
+\end{lemma}
+
+\begin{proof}
+The supremum in (M3) is finite only if \(v - p + \lambda J_p = 0\). Then \(\lambda^2 J_{pp} = \lambda + (v - p)\lambda_p\). The remaining equation expresses \(J_t\) through functions that are \(C^1\) in \(p\); differentiating it in \(p\), using \(\partial_p J_t = \partial_t J_p\) and inserting \(J_p\) gives, for all \((t, p, v)\),
+\[
+ \frac{\mu}{\lambda} + (v - p)\Bigl[\frac{\lambda_t}{\lambda^2} - \partial_p\Bigl(\frac{\mu}{\lambda}\Bigr) + \tfrac{1}{2}\sigma^2\lambda_{pp} + \frac{\nu}{\lambda}\Bigr] = 0 .
+\]
+The left side is affine in \(v\) with coefficients that do not depend on \(v\), so both coefficients vanish: \(\mu \equiv 0\) and \eqref{dn:eq:pde}. This is the computation of \citet{back1992} and of \citet[Section~3]{cetin2018}. Let \(dY_t = \hat{\theta}_t\,dt + \sigma\,d\hat{B}_t\) be the innovation representation, \(\hat{\theta}_t = \E[\theta_t \mid \mathcal{F}^Y_t]\), with \(\hat{B}\) an \(\mathcal{F}^Y\)-Brownian motion. Then \(dp_t = \lambda\hat{\theta}_t\,dt + \sigma\lambda\,d\hat{B}_t\). Since \(p\) is an \(\mathcal{F}^Y\)-martingale, the continuous process \(\int_0^t \lambda(s, p_s)\hat{\theta}_s\,ds\) is a local martingale of finite variation, hence zero, and \(\hat{\theta} = 0\) because \(\lambda \ne 0\).
+\end{proof}
+
+\begin{proposition}[reduction]\label{dn:prop:reduction}
+In a smooth Markov equilibrium there is a function \(h \in C^{1, 2}((0, \tau_\infty) \times \mathbb{R})\) with
+\begin{equation}\label{dn:eq:heat}
+ h_\tau + \tfrac{1}{2} h_{zz} = 0, \qquad h_z > 0, \qquad h(\tau, \cdot) \ \text{a bijection of } \mathbb{R},
+\end{equation}
+such that, for every progressively measurable \(\theta\) with \(\int_0^t |\theta_s|\,ds < \infty\) for all \(t\), the price equation has a unique solution for all \(t \ge 0\) and, for all \(t > 0\),
+\begin{equation}\label{dn:eq:rep}
+ p_t = h\bigl(\tau(t), \Xi_t\bigr), \qquad \lambda(t, p) = e^{-\nu t}\,h_z\bigl(\tau(t), h(\tau(t), \cdot)^{-1}(p)\bigr).
+\end{equation}
+In particular \(\lambda > 0\). For every \(v\), the function \(\mathcal{J}(\tau(t), z; v) := e^{-\nu t} J\bigl(t, h(\tau(t), z); v\bigr)\) satisfies
+\begin{equation}\label{dn:eq:calJ}
+ \mathcal{J} \ge 0, \qquad \mathcal{J}_z(\tau, z; v) = -\bigl(v - h(\tau, z)\bigr), \qquad \mathcal{J}_\tau + \tfrac{1}{2}\mathcal{J}_{zz} = 0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put \(\tilde{\lambda} := e^{\nu t}\lambda\), so that \eqref{dn:eq:pde} reads \(\tilde{\lambda}_t + \frac{1}{2}\sigma^2 e^{-2\nu t}\tilde{\lambda}^2\tilde{\lambda}_{pp} = 0\), and \(G(t, p) := \int_0^p \tilde{\lambda}(t, x)^{-1}\,dx\). Then \(G_p = 1/\tilde{\lambda}\), \(G_{pp} = -\tilde{\lambda}_p/\tilde{\lambda}^2\) and
+\[
+ G_t(t, p) = -\int_0^p \frac{\tilde{\lambda}_t}{\tilde{\lambda}^2}\,dx = \tfrac{1}{2}\sigma^2 e^{-2\nu t}\bigl(\tilde{\lambda}_p(t, p) - \tilde{\lambda}_p(t, 0)\bigr).
+\]
+For \(\theta\) as in the statement the price equation, whose coefficient is locally Lipschitz in \(p\), has a unique solution up to an explosion time. Before that time \(d\langle p \rangle_t = \sigma^2\lambda^2\,dt\), and It\^o's formula gives, pathwise,
+\[
+ dG(t, p_t) = -\tfrac{1}{2}\sigma^2 e^{-2\nu t}\tilde{\lambda}_p(t, 0)\,dt + e^{-\nu t}\,dY_t ,
+\]
+because the terms with \(\tilde{\lambda}_p(t, p_t)\) cancel. Hence \(G(t, p_t) = \Xi_t - c(t)\), where
+\[
+ c(t) := \tfrac{1}{2}\sigma^2\int_0^t e^{-2\nu s}\tilde{\lambda}_p(s, 0)\,ds .
+\] The range of \(G(t, \cdot)\) is an open interval. By Lemma~\ref{dn:lem:nec}, on the equilibrium path \(\Xi_t = \sigma\int_0^t e^{-\nu s}\,d\hat{B}_s\) has the law \(\mathcal{N}(0, \tau(t))\), whose support is \(\mathbb{R}\) for \(t > 0\); since \(\Xi_t - c(t)\) lies in the range of \(G(t, \cdot)\) almost surely, the range is \(\mathbb{R}\). Let \(H(t, \cdot)\) be the inverse of \(p \mapsto G(t, p) + c(t)\), a bijection of \(\mathbb{R}\) for \(t > 0\). Then \(p_t = H(t, \Xi_t)\) before the explosion time, which is therefore infinite. Further \(H_z = \tilde{\lambda}\), \(H_{zz} = \tilde{\lambda}\tilde{\lambda}_p\), and differentiating \(H(t, G(t, p) + c(t)) = p\) in \(t\) gives \(H_t = -\tilde{\lambda}\,(G_t + c') = -\frac{1}{2}\sigma^2 e^{-2\nu t}\tilde{\lambda}\tilde{\lambda}_p = -\frac{1}{2}\sigma^2 e^{-2\nu t} H_{zz}\), all functions of \(p\) being evaluated at \(p = H(t, z)\). Since \(\tau'(t) = \sigma^2 e^{-2\nu t}\), the function \(h(\tau(t), z) := H(t, z)\) satisfies the heat equation in \eqref{dn:eq:heat}, \(h_z \ne 0\), and \eqref{dn:eq:rep}.
+
+For \eqref{dn:eq:calJ}: \(J \ge 0\) because not trading is admissible. Fix \(v\) and put \(k(t, z) := e^{-\nu t} J(t, H(t, z); v)\). By \eqref{dn:eq:hjb} and \(H_z = e^{\nu t}\lambda\), \(k_z = e^{-\nu t} J_p H_z = -(v - H)\). Further \(k_t = e^{-\nu t}[J_t - \nu J + J_p H_t]\) and \(k_{zz} = e^{-\nu t}[J_{pp} H_z^2 + J_p H_{zz}]\), so with \(H_t = -\frac{1}{2}\sigma^2 e^{-2\nu t} H_{zz}\) and \(e^{-2\nu t} H_z^2 = \lambda^2\),
+\[
+ k_t + \tfrac{1}{2}\sigma^2 e^{-2\nu t} k_{zz} = e^{-\nu t}\bigl[J_t - \nu J + \tfrac{1}{2}\sigma^2\lambda^2 J_{pp}\bigr] = 0 .
+\]
+Since \(\mathcal{J}(\tau(t), z; v) = k(t, z)\) and \(\tau'(t) = \sigma^2 e^{-2\nu t}\), this is \(\mathcal{J}_\tau + \frac{1}{2}\mathcal{J}_{zz} = 0\).
+
+The continuous function \(h_z\) has no zero on the connected set \((0, \tau_\infty) \times \mathbb{R}\), so its sign is constant. If \(h_z < 0\), then \(\mathcal{J}_{zz} = h_z < 0\), and \(\mathcal{J}(\tau, \cdot\,; v)\) would be strictly concave and nonnegative on \(\mathbb{R}\), which is impossible. Hence \(h_z > 0\).
+\end{proof}
+
+\begin{remark}[the game in the clock \(\tau\)]\label{dn:rem:back}
+Let \(\phi_\tau := e^{\nu t}\theta_t/\sigma^2\) at \(\tau = \tau(t)\). Then \(d\Xi = \phi\,d\tau + dW\), where \(W_\tau := \sigma\int_0^{t(\tau)} e^{-\nu s}\,dB_s\) is a Brownian motion in the clock \(\tau\), and \(e^{-\nu t}\theta_t\,dt = \phi_\tau\,d\tau\), so that
+\[
+ \E\int_0^\infty e^{-\nu t}(v - p_t)\theta_t\,dt = \E\int_0^{\tau_\infty} (v - p_\tau)\,\phi_\tau\,d\tau .
+\]
+The map \(Y \mapsto \Xi\) is a bijection of paths that preserves filtrations. For absolutely continuous strategies and for all pricing rules, Markov or not, the game with an exponential deadline and noise volatility \(\sigma\) therefore has the payoff functional and the information structure of the game of \citet{back1992} with unit noise volatility on the half-open horizon \([0, \tau_\infty)\): discounting at the hazard rate and a finite horizon coincide once time is measured by the cumulated discounted noise variance. The admissibility conditions of (M2) are transported by the same change of variables; they are not literally those of \citet{back1992}, whose strategies are semimartingales and whose class of pricing rules \(p_t = H(t, Y_t)\) carries its own growth conditions, so the uniqueness statement of that paper within its class is not quoted here in place of a proof. Proposition~\ref{dn:prop:reduction} adds that a rule which is Markov in \((t, p)\) and supports a classical value function is of Back's form, a caloric function of the cumulated signal. By the representation theorem of \citet{widder1944} for nonnegative solutions of the heat equation, applied to \(h_z\) in the variable \(\tau_\infty - \tau\), such rules are parametrized by nonnegative measures on \(\mathbb{R}\), the derivative of the terminal profile \(h(\tau_\infty, \cdot)\). The proof of Theorem~\ref{dn:thm:unique} does not use this representation.
+\end{remark}
+
+\subsection{Transversality is a consequence of optimality}
+
+\begin{lemma}[derived transversality]\label{dn:lem:transv}
+In a smooth Markov equilibrium, along the equilibrium path,
+\[
+ \lim_{t \to \infty}\E\bigl[e^{-\nu t} J(t, p_t; v)\bigr] = 0 .
+\]
+\end{lemma}
+
+\begin{proof}
+By It\^o's formula with the \(\mathcal{G}_0\)-measurable parameter \(v\), \eqref{dn:eq:hjb} and \(\mu \equiv 0\), under the equilibrium strategy,
+\[
+ e^{-\nu t} J(t, p_t; v) = J(0, 0; v) - \int_0^t e^{-\nu s}(v - p_s)\theta_s\,ds - \sigma\int_0^t e^{-\nu s}(v - p_s)\,dB_s .
+\]
+Since \(p_s = \E[v \mid \mathcal{F}^Y_s]\), \(\E(v - p_s)^2 \le \Sigma_0\), so the stochastic integral is a square integrable \((\mathcal{G}_t)\)-martingale that vanishes at zero. By (M2), \(J(0, 0; v)\) equals the equilibrium expected profit given \(v\) for almost every \(v\), and \(\E J(0, 0; v) = \E\int_0^\infty e^{-\nu s}(v - p_s)\theta_s\,ds\) is finite. Taking expectations,
+\[
+ \E\bigl[e^{-\nu t} J(t, p_t; v)\bigr] = \E\int_t^\infty e^{-\nu s}(v - p_s)\theta_s\,ds \longrightarrow 0
+\]
+by dominated convergence and the integrability in (M2).
+\end{proof}
+
+\subsection{Uniqueness}
+
+\begin{theorem}[uniqueness among smooth Markov pricing rules]\label{dn:thm:unique}
+In every smooth Markov equilibrium,
+\[
+ \mu \equiv 0, \qquad \lambda(t, p) = \frac{\sqrt{2\nu\Sigma_0}}{\sigma}\,e^{-\nu t} \quad \text{for all } (t, p), \qquad p_t = \kappa\,\Xi_t .
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(h\) and \(\mathcal{J}\) be as in Proposition~\ref{dn:prop:reduction}.
+
+\emph{Step 1: limits.} On the equilibrium path \(\Xi\) is an \(\mathcal{F}^Y\)-martingale with \(\E\,\Xi_t^2 = \tau(t) \le \tau_\infty\) (Lemma~\ref{dn:lem:nec}). Hence \(\Xi_t \to \Xi_\infty\) almost surely and in \(L^2\), and \(\Xi_\infty \sim \mathcal{N}(0, \tau_\infty)\). By Lemma~\ref{dn:lem:transv} and \(\mathcal{J} \ge 0\), the variables \(\mathcal{J}(\tau(t), \Xi_t; v) = e^{-\nu t} J(t, p_t; v)\) tend to zero in \(L^1\), so there are \(t_m \to \infty\) with \(\mathcal{J}(\tau_m, \Xi_{t_m}; v) \to 0\) almost surely, \(\tau_m := \tau(t_m)\). The functions \(h(\tau_m, \cdot)\) are increasing. By Helly's selection theorem, applied to \(\arctan h(\tau_m, \cdot)\), we may pass to a subsequence along which \(h(\tau_m, x) \to h_\infty(x)\) for every \(x \in \mathbb{R}\), where \(h_\infty : \mathbb{R} \to [-\infty, \infty]\) is nondecreasing.
+
+\emph{Step 2: the value is the terminal profile of the signal.} By \eqref{dn:eq:calJ}, for all \(z, c \in \mathbb{R}\),
+\begin{equation}\label{dn:eq:lower}
+ \mathcal{J}(\tau, z; v) = \mathcal{J}(\tau, c; v) + \int_z^c \bigl(v - h(\tau, y)\bigr)\,dy \;\ge\; \int_z^c \bigl(v - h(\tau, y)\bigr)\,dy .
+\end{equation}
+Fix a rational \(\varepsilon > 0\) and consider the event \(\{v > h_\infty(\Xi_\infty + \varepsilon)\}\). On it choose a real \(M\) with \(h_\infty(\Xi_\infty + \varepsilon) < M < v\). For large \(m\), \(h(\tau_m, \Xi_\infty + \varepsilon) < M\), so \(h(\tau_m, y) < M\) for all \(y \le \Xi_\infty + \varepsilon\) by monotonicity, and \eqref{dn:eq:lower} with \(z = \Xi_{t_m}\), \(c = \Xi_\infty + \varepsilon\) gives
+\[
+ \mathcal{J}(\tau_m, \Xi_{t_m}; v) \ge (v - M)\bigl(\Xi_\infty + \varepsilon - \Xi_{t_m}\bigr) \longrightarrow (v - M)\,\varepsilon > 0 ,
+\]
+which contradicts Step~1 unless the event has probability zero. The same argument with \(c = \Xi_\infty - \varepsilon\) excludes \(\{v < h_\infty(\Xi_\infty - \varepsilon)\}\). Therefore, almost surely, \(h_\infty(\Xi_\infty - \varepsilon) \le v \le h_\infty(\Xi_\infty + \varepsilon)\) for all rational \(\varepsilon > 0\). A nondecreasing function with values in \([-\infty, \infty]\) has at most countably many discontinuities, and the law of \(\Xi_\infty\) has no atoms, so
+\begin{equation}\label{dn:eq:terminal}
+ v = h_\infty(\Xi_\infty) \qquad \text{almost surely.}
+\end{equation}
+
+\emph{Step 3: monotone transport.} By \eqref{dn:eq:terminal} the nondecreasing map \(h_\infty\) carries \(\mathcal{N}(0, \tau_\infty)\) to \(\mathcal{N}(0, \Sigma_0)\). The nondecreasing map between two laws on the line, the first without atoms, is unique almost everywhere, so \(h_\infty(x) = \kappa x\) for almost every \(x\) and \(v = \kappa\,\Xi_\infty\). Since \(\Xi\) is an \(L^2\)-bounded \(\mathcal{F}^Y\)-martingale, \(p_t = \E[v \mid \mathcal{F}^Y_t] = \kappa\,\Xi_t\).
+
+\emph{Step 4: the rule.} Comparing quadratic variations in \(dp_t = \kappa e^{-\nu t}\,dY_t\) and \(dp_t = \lambda(t, p_t)\,dY_t\) gives \(\lambda(t, p_t)^2 = \kappa^2 e^{-2\nu t}\) for almost every \(t\), almost surely. For \(t > 0\) the law of \(p_t = \kappa\,\Xi_t\) has full support, and \(\lambda\) is continuous and positive, so \(\lambda(t, p) = \kappa e^{-\nu t}\) for all \((t, p)\).
+\end{proof}
+
+\begin{lemma}[the linear rule belongs to the class]\label{dn:lem:linear}
+Let \(\lambda_t := \kappa e^{-\nu t}\), \(\mu \equiv 0\), \(p_t = \kappa\,\Xi_t\), and \(\theta_t = \beta_t(v - p_t)\) with \(\beta_t := (2\nu/\kappa)\,e^{\nu t}\). Then \((\theta, p)\) is a smooth Markov equilibrium, with value function
+\[
+ J(t, p; v) = \frac{(v - p)^2}{2\lambda_t} + \frac{\sigma^2\lambda_t}{4\nu}, \qquad \E\,J(0, 0; v) = \sigma\sqrt{\frac{\Sigma_0}{2\nu}} = G_{\max} .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Rationality.} The observation \(dY_t = \beta_t(v - p_t)\,dt + \sigma\,dB_t\) is linear in \(v\), and \(p_t\) is a functional of the observed path. By the Kalman-Bucy filter the conditional law of \(v\) given \(\mathcal{F}^Y_t\) is \(\mathcal{N}(m_t, \Sigma_t)\) with \(\Sigma_t' = -\beta_t^2\Sigma_t^2/\sigma^2\) and \(dm_t = \sigma^{-2}\beta_t\Sigma_t\,(dY_t - \beta_t(m_t - p_t)\,dt)\). The solution of the first equation is \(\Sigma_t = \Sigma_0 e^{-2\nu t}\), because \(\beta_t^2\Sigma_t/\sigma^2 = 4\nu^2\Sigma_0/(\kappa^2\sigma^2) = 2\nu\); then \(\sigma^{-2}\beta_t\Sigma_t = \lambda_t\), and \(m = p\) solves the second equation with \(m_0 = p_0 = 0\). Hence \(p_t = \E[v \mid \mathcal{F}^Y_t]\).
+
+\emph{The function \(J\).} \(J_p = -(v - p)/\lambda_t\), and with \(\lambda_t' = -\nu\lambda_t\),
+\[
+ J_t + \tfrac{1}{2}\sigma^2\lambda_t^2 J_{pp} - \nu J = \frac{\nu(v - p)^2}{2\lambda_t} - \frac{\sigma^2\lambda_t}{4} + \frac{\sigma^2\lambda_t}{2} - \frac{\nu(v - p)^2}{2\lambda_t} - \frac{\sigma^2\lambda_t}{4} = 0 .
+\]
+So \(J\) is smooth, nonnegative and satisfies the equation of (M3). Fix \(v\), a state \((t, p)\) and a strategy that is admissible from that state. By It\^o's formula, for \(T \ge t\),
+\[
+ e^{-\nu T} J(T, p_T; v) + \int_t^T e^{-\nu s}(v - p_s)\theta_s\,ds = e^{-\nu t} J(t, p; v) - \sigma\int_t^T e^{-\nu s}(v - p_s)\,dB_s .
+\]
+Stopping the local martingale on the right at a localizing sequence, taking expectations, using \(J \ge 0\) and letting the sequence and then \(T\) tend to infinity with the integrability of gains gives \(\E\int_t^\infty e^{-\nu s}(v - p_s)\theta_s\,ds \le e^{-\nu t} J(t, p; v)\).
+
+\emph{Attainment.} Under \(\theta_s = \beta_s(v - p_s)\) the gap \(w_s := v - p_s\) solves \(dw_s = -2\nu w_s\,ds - \sigma\kappa e^{-\nu s}\,dB_s\), since \(\lambda_s\beta_s = 2\nu\). From the state \((t, p)\),
+\[
+ \E\,w_s^2 = (v - p)^2 e^{-4\nu(s - t)} + \sigma^2\kappa^2\int_t^s e^{-4\nu(s - x)} e^{-2\nu x}\,dx \le (v - p)^2 e^{-4\nu(s - t)} + \frac{\sigma^2\kappa^2}{2\nu}\,e^{-2\nu s} .
+\]
+Hence the stochastic integral above is a martingale, \(e^{-\nu s}\beta_s\,\E\,w_s^2 = (2\nu/\kappa)\,\E\,w_s^2\) is integrable on \([t, \infty)\), \(\E\int_t^T \theta_s^2\,ds < \infty\), and \(\E[e^{-\nu T} J(T, p_T; v)] = \E\,w_T^2/2\kappa + \sigma^2\kappa e^{-2\nu T}/4\nu \to 0\). The strategy is admissible from every state and attains \(e^{-\nu t} J(t, p; v)\), so \(J\) is the value function and (M2) and (M3) hold. Finally \(\E\,J(0, 0; v) = \Sigma_0/2\kappa + \sigma^2\kappa/4\nu\), and each term equals \(\frac{1}{2}\sigma\sqrt{\Sigma_0/2\nu}\).
+\end{proof}
+
+\begin{remark}[comparison with Proposition~\ref{nu:thm:ct-unique}]\label{dn:rem:compare}
+Proposition~\ref{nu:thm:ct-unique} assumes \(\underline{\lambda}\,e^{-\nu t} \le \lambda \le \overline{\lambda}\,e^{-\nu t}\) and the limit of Lemma~\ref{dn:lem:transv}. The bound was used twice: to make \(G(t, \cdot)\) onto, which here follows from the support of \(\Xi_t\), and to turn the value function into the quadratic bound \((v - p)^2/2\overline{\lambda}\) and the family \(H(t, \cdot)\) into a uniformly Lipschitz one. Step~2 replaces both by monotonicity of \(h(\tau, \cdot)\) and the one-sided estimate \eqref{dn:eq:lower}, which needs no modulus of continuity. The sign \(\lambda > 0\) is derived, and the smoothness required of \(\mu\) and \(\lambda\) is lower. In exchange, (M2) asks that the gains of the equilibrium strategy be absolutely integrable, a condition under which the expected profit is well defined and which Proposition~\ref{nu:thm:ct-unique} leaves implicit, and (M3) asks for measurability in \(v\). Apart from these two conditions, and the definition of admissible strategies that goes with the first, the hypotheses of Theorem~\ref{dn:thm:unique} are weaker than those of that proposition; since the two sets of hypotheses are not literally nested, the proposition is kept. The class of Theorem~\ref{dn:thm:unique} admits candidate rules with \(e^{\nu t}\lambda\) unbounded in the price, for example those generated through \eqref{dn:eq:rep} by \(h = \kappa[z + \varepsilon(z^3 + 3(\tau_\infty - \tau)z)]\) or \(h = z + \varepsilon e^{(\tau_\infty - \tau)/2}\sinh z\) with \(\varepsilon > 0\); these satisfy \eqref{dn:eq:pde}, and the first admits a function \(\mathcal{J}\) with the properties \eqref{dn:eq:calJ} (Section~\ref{dn:sec:numerics}), so that they are excluded only by Steps~2 and~3.
+\end{remark}
+
+\subsection{A value with an arbitrary law of finite variance}
+
+\begin{corollary}[a value with an arbitrary law]\label{dn:cor:general}
+Let \(v\) have a law \(F\) with finite variance and at least two points in its support, let \(q_F\) be its quantile function, and let \(I\) be the interior of the convex hull of the support of \(F\). In Definition~\ref{dn:def:class} replace \(\mathbb{R}\) by \(I\) as the domain of the price, with \(p_0 = \E\,v \in I\), and require (M3) for \(v\) in the support of \(F\). In every smooth Markov equilibrium, for all \(t > 0\),
+\begin{equation}\label{dn:eq:hF}
+ p_t = h_F\bigl(\tau(t), \Xi_t\bigr), \qquad h_F(\tau, z) := \E\Bigl[q_F\Bigl(\Phi\Bigl(\frac{z + \sqrt{\tau_\infty - \tau}\,N}{\sqrt{\tau_\infty}}\Bigr)\Bigr)\Bigr], \quad N \sim \mathcal{N}(0, 1),
+\end{equation}
+and \(\lambda(t, p) = e^{-\nu t}\,\partial_z h_F(\tau(t), z)\) at \(z = h_F(\tau(t), \cdot)^{-1}(p)\), \(p \in I\). In particular the pricing rule of a smooth Markov equilibrium is unique if such an equilibrium exists. If \(F\) is Bernoulli on \(\{0, 1\}\), then
+\[
+ \lambda(t, p) = \frac{\sqrt{2\nu}}{\sigma}\,\varphi\bigl(\Phi^{-1}(p)\bigr), \qquad 0 < p < 1,
+\]
+which does not depend on \(t\) and solves \(\lambda\lambda'' = -2\nu/\sigma^2\).
+\end{corollary}
+
+\begin{proof}
+In Lemma~\ref{dn:lem:nec} the displayed identity holds for all \((t, p) \in [0, \infty) \times I\) and all \(v\) in the support; two distinct values of \(v\) give that both coefficients vanish. In Proposition~\ref{dn:prop:reduction} take \(G(t, p) = \int_{p_0}^p \tilde{\lambda}(t, x)^{-1}\,dx\); its range is \(\mathbb{R}\) for \(t > 0\) as before, \(H(t, \cdot)\) is a bijection from \(\mathbb{R}\) onto \(I\), and \eqref{dn:eq:calJ} and \(h_z > 0\) hold for \(v\) in the support. Lemma~\ref{dn:lem:transv} uses only \(\E\,v^2 < \infty\). Steps~1 and~2 of the proof of Theorem~\ref{dn:thm:unique} do not use the law of \(v\): the point \(c\) in \eqref{dn:eq:lower} is arbitrary, and \(v\) may lie on the boundary of \(I\). They give \(v = h_\infty(\Xi_\infty)\) almost surely, with \(h_\infty\) nondecreasing and \(\Xi_\infty \sim \mathcal{N}(0, \tau_\infty)\). By uniqueness of the nondecreasing transport, \(h_\infty = q_F \circ \Phi(\cdot/\sqrt{\tau_\infty})\) almost everywhere. Since \(\Xi_\infty - \Xi_t\) is independent of \(\mathcal{F}^Y_t\) with law \(\mathcal{N}(0, \tau_\infty - \tau(t))\), \(p_t = \E[h_\infty(\Xi_\infty) \mid \mathcal{F}^Y_t] = h_F(\tau(t), \Xi_t)\). Both \(H(t, \cdot)\) and \(h_F(\tau(t), \cdot)\) are continuous and the law of \(\Xi_t\) has full support, so \(H(t, \cdot) = h_F(\tau(t), \cdot)\) for \(t > 0\); in particular the range of \(h_F(\tau(t), \cdot)\) is \(I\), and \eqref{dn:eq:rep} gives \(\lambda\). For the Bernoulli law with \(\Pr(v = 1) = \pi\), \(h_F(\tau, z) = \Phi((z - c_0)/\sqrt{\tau_\infty - \tau})\) with \(c_0 = \sqrt{\tau_\infty}\,\Phi^{-1}(1 - \pi)\), so \(\partial_z h_F = \varphi(\Phi^{-1}(p))/\sqrt{\tau_\infty - \tau}\) at \(p = h_F(\tau, z)\), and \(\sqrt{\tau_\infty - \tau(t)} = \sigma e^{-\nu t}/\sqrt{2\nu}\). With \(g := \varphi \circ \Phi^{-1}\) one has \(g' = -\Phi^{-1}\) and \(g'' = -1/g\).
+\end{proof}
+
+\begin{remark}[existence, and relation to Theorem~\ref{ng:thm:ct}]\label{dn:rem:exist}
+In the notation of Theorem~\ref{ng:thm:ct}, \(h = q_F \circ \Phi\), \(\hat{\xi}_t = \Xi_t/\sqrt{\tau_\infty}\) and \(S_t = (\tau_\infty - \tau(t))/\tau_\infty\), so the pricing rule \(H(t, \hat{\xi}_t)\) of that theorem is \(h_F(\tau(t), \Xi_t)\). Corollary~\ref{dn:cor:general} therefore states that the pricing rule of the equilibrium of Theorem~\ref{ng:thm:ct} is the only one a smooth Markov equilibrium can have. Whether that equilibrium is itself a smooth Markov equilibrium in the sense of the corollary is settled here for the Gaussian law only (Lemma~\ref{dn:lem:linear}). For a general law, the function \eqref{ng:eq:J}, written in the price coordinate, has the regularity of (M3) and satisfies the equation of (M3), and Theorem~\ref{ng:thm:ct} shows that it bounds the profit of every admissible strategy from the initial state and that the bound is attained there for almost every \(v\); that it is attained from every state \((t, p)\), which (M3) requires, is not verified. The corollary is a uniqueness statement and does not depend on this.
+\end{remark}
+
+\begin{remark}[relation to the literature]\label{dn:rem:lit}
+The necessary conditions \eqref{dn:eq:hjb} and \eqref{dn:eq:pde}, the heat equation for the pricing rule and the terminal transport of a Gaussian signal onto the law of the value are those of \citet{back1992}, who proves existence and uniqueness of the equilibrium pricing rule within a class of rules \(p_t = H(t, Y_t)\) on a fixed horizon. The random-deadline model is that of \citet{caldenteystacchetti2010}; the rule of Theorem~\ref{dn:thm:unique} is the limit \(\Delta \downarrow 0\) of the linear equilibrium of Theorem~U. \citet{cetin2018} constructs equilibria for the exponential horizon and general laws of the value in a class of rules driven by a weighted signal of the order flow, and shows that a time-homogeneous equilibrium requires a Bernoulli value; uniqueness is not addressed there (see also \citealp{cetindanilova2018}). Corollary~\ref{dn:cor:general} is consistent with this: \(h_F\) is time homogeneous in the price for the Bernoulli law, where it is the rule of \citet{backbaruch2004}. The representation of nonnegative caloric functions used in Remark~\ref{dn:rem:back} is due to \citet{widder1944}. Relative to these sources, the elements of this section that we have not found there are the identification of the two games in Remark~\ref{dn:rem:back}, the reduction of every rule that is Markov in \((t, p)\) to Back's form without a bound on the impact, the derivation of the terminal condition from optimality (Lemma~\ref{dn:lem:transv} and Step~2), and the resulting statement of Theorem~\ref{dn:thm:unique}. The method is close to that of \citet{back1992}; a targeted literature search found no earlier statement of these elements, which are claimed only to our knowledge.
+\end{remark}
+
+\section{Discrete time: three classes in which the equilibrium is linear}\label{dn:sec:dt}
+
+\subsection{Setting}
+
+Auctions take place at \(t = 1, 2, \dots\); auction \(t\) is reached with probability \(q^t\), \(q \in (0, 1)\). One insider knows \(v \sim \mathcal{N}(0, 1)\) and submits \(x_t\) before the noise \(u_t \sim \mathcal{N}(0, 1)\) is drawn; the \(u_t\) are independent of each other and of \(v\). The market maker sees \(y_t = x_t + u_t\) and sets \(p_t = \E[v \mid y_1, \dots, y_t]\), \(p_0 = 0\). This is the model of Chapter~\ref{sec:strategic} with \(n = 1\) in units \(\Sigma_0 = s^2 = 1\). Write \(y^t := (y_1, \dots, y_t)\) for the public history, \(\gamma\) for the law of \(v\), \(\varphi\) for the standard normal density, and \((T_a f)(z) := \E f(z + a u)\), \(u \sim \mathcal{N}(0, 1)\).
+
+Throughout, a \emph{profile} consists of a rule for a public state \(S_t = \mathcal{S}_t(S_{t - 1}, y_t)\), \(S_0 = 0\), strategies \(x_t = X_t(v, S_{t - 1})\) and prices \(p_t = P_t(S_t)\). Conditional laws given a history are taken in their Bayes versions, which are defined for every history because the noise has a positive density. The profile is an \emph{equilibrium} if prices are conditional expectations at every history and the strategy is optimal for the insider against the rule \((\mathcal{S}_t, P_t)\) among admissible deviations, with admissibility and finite continuation values as in Assumption~A4. The following regularity is assumed where first-order conditions are used.
+
+\begin{assumption}[regular equilibrium]\label{dn:ass:reg}
+For every \(t\) and \(v\) the value function \(V_t(v, \cdot)\) at the start of auction \(t\) is finite and continuously differentiable in the public state; the equilibrium order is an interior maximizer of the insider's one-step objective; the first-order condition and the envelope formula hold with derivatives taken under the expectation over \(u_t\); and \(T_a|P_t|\) is finite for every \(a > 0\).
+\end{assumption}
+
+The linear equilibrium of Theorem~U satisfies Assumption~\ref{dn:ass:reg}: its value function is quadratic in the gap and its prices are affine.
+
+\subsection{Rational Markov prices and affine orders: the posterior is a function of the price}
+
+\begin{lemma}[Tweedie rigidity]\label{dn:lem:tweedie}
+Let \(\pi\) and \(\pi'\) be probability laws on \(\mathbb{R}\) with finite mean, \(b \ne 0\), \(c \in \mathbb{R}\), and suppose that
+\[
+ \E_\pi[v \mid b v + c + u = y] = \E_{\pi'}[v \mid b v + c + u = y] \qquad \text{for almost every } y \in \mathbb{R},
+\]
+with \(u \sim \mathcal{N}(0, 1)\) independent of \(v\). Then \(\pi = \pi'\). Consequently, if a rational pricing rule has the form \(p_t = P_t(p_{t - 1}, y_t)\) and the date-\(t\) order is \(x_t = \beta_t(p_{t - 1})\,v + c_t(p_{t - 1})\) with \(\beta_t \ne 0\), then the conditional law of \(v\) given \(y^{t - 1}\) depends on \(y^{t - 1}\) only through \(p_{t - 1}\).
+\end{lemma}
+
+\begin{proof}
+Let \(f(y) := \int \varphi(y - b v - c)\,\pi(dv)\) be the density of \(y\); it is positive and smooth. Differentiating under the integral, \(f'(y) = \int (b v + c - y)\varphi(y - b v - c)\,\pi(dv)\), so
+\[
+ \frac{d}{dy}\log f(y) = b\,\E_\pi[v \mid y] + c - y
+\]
+for the Bayes version of the conditional expectation, which is continuous. This is the formula of Robbins and Tweedie \citep{robbins1956,efron2011}. Two continuous regression functions that agree almost everywhere agree everywhere, so the regression function determines \(f\) up to a factor, hence \(f\). Since \(f\) is the density of the law of \(b v + c\) convolved with \(\mathcal{N}(0, 1)\) and the Gaussian characteristic function has no zeros, \(f\) determines the law of \(b v + c\), hence \(\pi\). For the consequence, two histories with the same \(p_{t - 1}\) have the same \((b, c) = (\beta_t(p_{t - 1}), c_t(p_{t - 1}))\) and, by rationality and the Markov form, the same regression function \(P_t(p_{t - 1}, \cdot)\).
+\end{proof}
+
+\subsection{A scalar public state forces an exponential family at every date}
+
+For a profile with \(\mathcal{S}_t \in C^1\) and \(\partial_y\mathcal{S}_t \ne 0\), let \(J_0 := \{0\}\) and \(J_t := \mathcal{S}_t(J_{t - 1} \times \mathbb{R})\), the set of values of \(S_t\); for \(t \ge 1\) it is an open interval.
+
+\begin{proposition}[exponential family]\label{dn:prop:expfam}
+Consider a profile in which, for every \(t \ge 1\): \(\mathcal{S}_t \in C^1\) with \(\partial_y\mathcal{S}_t \ne 0\); \(X_t\) and \(\partial_v X_t\) are of class \(C^1\) on \(\mathbb{R} \times J_{t - 1}\), with \(\partial_v X_t \ne 0\); and the conditional law of \(v\) given \(y^t\) depends on \(y^t\) only through \(S_t\). Put \(\psi := X_1(\cdot, 0)\). Then there are constants \(a_1 = 1\), \(a_t \ne 0\), and \(C^1\) functions \(c_t\), \(c_1(0) = 0\), with
+\begin{equation}\label{dn:eq:expfam}
+ X_t(v, S) = a_t\,\psi(v) + c_t(S) \qquad (t \ge 1),
+\end{equation}
+the canonical statistic \(\hat{S}_t := \hat{S}_{t - 1} + a_t\bigl(y_t - c_t(S_{t - 1})\bigr)\), \(\hat{S}_0 = 0\), is a \(C^1\) function of \(S_t\) with nonvanishing derivative and range \(\mathbb{R}\), and the posterior is
+\begin{equation}\label{dn:eq:post}
+ \Pr(v \in dv \mid y^t) = \frac{1}{Z_t(\hat{S}_t)}\exp\Bigl(\hat{S}_t\,\psi(v) - \tfrac{1}{2} K_t\,\psi(v)^2\Bigr)\gamma(dv), \qquad K_t := \sum_{j \le t} a_j^2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The posterior density with respect to \(\gamma\) at \(y^t\) has logarithm \(\Lambda_t(v; y^t) = \sum_{j \le t}\bigl[y_j X_j(v, S_{j - 1}) - \frac{1}{2} X_j(v, S_{j - 1})^2\bigr] - \log Z\), where \(Z\) does not depend on \(v\). By hypothesis \(\partial_v\Lambda_t\), which does not contain \(Z\), is a function \(L_t(v, S_t)\). We prove by induction on \(t\) that \eqref{dn:eq:expfam} holds up to \(t\) and that
+\begin{equation}\label{dn:eq:L}
+ L_t(v, S_t) = \psi'(v)\bigl[\hat{S}_t - K_t\,\psi(v)\bigr],
+\end{equation}
+so that \(\hat{S}_t =: A_t(S_t)\) is a function of \(S_t\). For \(t = 1\), \(S_0 = 0\), \(L_1 = \psi'(v)(y_1 - \psi(v))\) and \(\hat{S}_1 = y_1\). Whenever \eqref{dn:eq:L} holds at \(t\): for fixed \(S_{t - 1}\) the map \(y \mapsto \mathcal{S}_t(S_{t - 1}, y)\) is a \(C^1\) diffeomorphism onto an open interval and \(\hat{S}_t\) is affine and onto \(\mathbb{R}\) in \(y\); hence \(A_t\) is \(C^1\) with \(A_t' \ne 0\) on \(J_t\), and \(A_t(J_t) = \mathbb{R}\).
+
+Let \(t \ge 2\) and assume the claim for \(t - 1\). For \((S, y) \in J_{t - 1} \times \mathbb{R}\),
+\[
+ L_t\bigl(v, \mathcal{S}_t(S, y)\bigr) = \psi'(v)\bigl[A_{t - 1}(S) - K_{t - 1}\psi(v)\bigr] + \bigl(y - X_t(v, S)\bigr)\partial_v X_t(v, S) =: R(S, y; v).
+\]
+The function \(R\) is \(C^1\) in \((S, y)\), and \(\mathcal{S}_t(S, \cdot)\) has a local \(C^1\) inverse, so \(L_t(v, \cdot)\) is \(C^1\) on \(J_t\). Therefore \(\partial_S R = \chi\,\partial_y R\) with \(\chi := \partial_S\mathcal{S}_t/\partial_y\mathcal{S}_t\), that is,
+\begin{equation}\label{dn:eq:kpd}
+ \psi'(v) A_{t - 1}'(S) + y\,\partial_S\partial_v X_t - \partial_S\bigl(X_t\,\partial_v X_t\bigr) = \chi(S, y)\,\partial_v X_t .
+\end{equation}
+Subtracting \eqref{dn:eq:kpd} at two values of \(y\) shows that \(\partial_S\partial_v X_t/\partial_v X_t\) does not depend on \(v\). Hence \(X_t(v, S) = a(S) E(v) + c(S)\) with \(a > 0\) of class \(C^1\), \(a(S^0) = 1\) at a base point \(S^0\), \(E := X_t(\cdot, S^0)\) and \(E' \ne 0\). Inserting this in \eqref{dn:eq:kpd},
+\[
+ \psi'(v) A_{t - 1}'(S) = E'(v)\bigl[B(S) + (a^2)'(S)\,E(v)\bigr], \qquad B := \chi a - y a' + (a c)',
+\]
+where \(B\) cannot depend on \(y\) because no other term does. At a fixed \(S^1\) this reads \(\psi' = E'[B_1 + B_2 E]\) with constants \(B_1, B_2\). Comparing with general \(S\) and using that \(E\) is not constant gives \((a^2)'(S) = B_2 A_{t - 1}'(S)\), so \(a^2 = B_2 A_{t - 1} + \mathrm{const}\) on \(J_{t - 1}\). Since \(a^2 > 0\) and \(A_{t - 1}(J_{t - 1}) = \mathbb{R}\), \(B_2 = 0\). Thus \(a \equiv 1\), \(\psi' = B_1 E'\) with \(B_1 \ne 0\), and \(X_t = a_t\psi + c_t\) with \(a_t = 1/B_1\). Then \(R = \psi'(v)[A_{t - 1}(S) + a_t(y - c_t(S)) - K_t\psi(v)]\), which is \eqref{dn:eq:L}. Integrating \eqref{dn:eq:L} in \(v\) gives \eqref{dn:eq:post}.
+\end{proof}
+
+\begin{remark}[relation to Section~\ref{nu:sec:dynamic}]\label{dn:rem:expfam}
+Proposition~\ref{dn:prop:expfam} extends Lemma~\ref{nu:lem:kpd} from two auctions to all dates. In the coordinate \(\omega = \psi(v)\) the posterior is a natural exponential family in \(\hat{S}_t\) with a deterministic quadratic term, and the price \(\E[v \mid \hat{S}_t]\) is in general a nonlinear function of \(\hat{S}_t\). The class does not assume that the pricing error \(v - p_t\) is independent of the history, which is hypothesis (ii) of Proposition~\ref{nu:thm:levy-cramer}, and it does not assume that the order is a function of the gap. It assumes smoothness, a nonvanishing derivative in the value, and one insider, which that proposition does not; neither class contains the other.
+\end{remark}
+
+\begin{corollary}[gap strategies with a scalar state]\label{dn:cor:gap}
+Consider a profile with \(\mathcal{S}_t \in C^1\), \(\partial_y\mathcal{S}_t \ne 0\), in which the conditional law of \(v\) given \(y^t\) depends on \(y^t\) only through \(S_t\) for every \(t\), and \(x_t = X_t(v - p_{t - 1})\) with \(X_t \in C^2(\mathbb{R})\), \(X_t' \ne 0\), for all \(t \ge 1\). Then every \(X_t\) is affine, and if the profile is an equilibrium it is the linear equilibrium of Theorem~U.
+\end{corollary}
+
+\begin{proof}
+The proof of Proposition~\ref{dn:prop:expfam} is an induction that uses the regularity of the date-\(t\) strategy only in step \(t\). Given the conclusion up to \(t - 1\), the price \(P_{t - 1}\) is the composition of \(A_{t - 1} \in C^1(J_{t - 1})\) with the mean of the family \eqref{dn:eq:post}, which is smooth in the canonical statistic; hence \((v, S) \mapsto X_t(v - P_{t - 1}(S))\) and its derivative in \(v\) are \(C^1\), and step \(t\) applies. For \(t \ge 2\), \eqref{dn:eq:expfam} reads \(X_t(v - P_{t - 1}(S)) = a_t\psi(v) + c_t(S)\) on \(\mathbb{R} \times J_{t - 1}\). In the canonical coordinate \(P_{t - 1}' = \Cov(v, \psi(v) \mid \hat{S}_{t - 1}) \ne 0\), because \(\psi\) is strictly monotone and the posterior is not degenerate; hence \(P_{t - 1}'(S) \ne 0\) on \(J_{t - 1}\). Applying \(\partial_S\) and then \(\partial_v\) gives \(X_t''(v - P_{t - 1}(S))\,P_{t - 1}'(S) = 0\), so \(X_t'' \equiv 0\). Then \(a_t\psi' = X_t'\) is constant, \(\psi\) is affine, and \(X_1 = \psi\) is affine. The profile belongs to the affine Markov class and Theorem~\ref{thm:law3-affine} applies.
+\end{proof}
+
+\subsection{Orders that are affine in the value with price-dependent coefficients}
+
+\begin{theorem}[conditionally affine strategies]\label{dn:thm:condaffine}
+Consider a regular equilibrium in which the price is the public state, \(p_t = P_t(p_{t - 1}, y_t)\) with \(P_t \in C^1(\mathbb{R}^2)\), and
+\[
+ x_t = \beta_t(p_{t - 1})\,v + c_t(p_{t - 1}), \qquad \beta_t, c_t \in C^2(\mathbb{R}), \quad \beta_t \ne 0 .
+\]
+No assumption is made on how the slope \(\beta_t\) and the intercept \(c_t\) depend on the price, and none on the shape of \(P_t\) or of the posterior. Then \(\beta_t\) is constant, \(c_t\) is affine, and the equilibrium is the linear equilibrium of Theorem~U.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: scalar state.} By Lemma~\ref{dn:lem:tweedie}, applied at every date, the posterior at every date is a function of the price. Moreover \(\partial_y P_t = \beta_t(p_{t - 1})\Var(v \mid y^{t - 1}, y_t) \ne 0\). Proposition~\ref{dn:prop:expfam} applies with \(S_t = p_t\) and \(\psi(v) = \beta_1(0)\,v + c_1(0)\), which is affine. Hence \(\beta_t \equiv b_t := a_t\beta_1(0)\) is constant, and by \eqref{dn:eq:post} the posterior is Gaussian with a deterministic variance \(\Sigma_t\). Put \(\eta_t(p) := b_t p + c_t(p)\), the order expected by the market maker at the price \(p\). Then
+\[
+ x_t = b_t(v - p_{t - 1}) + \eta_t(p_{t - 1}), \qquad p_t = p_{t - 1} + \lambda_t\bigl(y_t - \eta_t(p_{t - 1})\bigr), \qquad \lambda_t = \frac{b_t\Sigma_{t - 1}}{b_t^2\Sigma_{t - 1} + 1},
+\]
+and \(r_t := \Sigma_t/\Sigma_{t - 1} = 1 - \lambda_t b_t \in (0, 1)\). For \(t \ge 2\) the price \(p_{t - 1}\) has full support.
+
+\emph{Step 2: envelope.} Write \(w = v - p\) and let the insider choose \(\xi = x - \eta_t(p)\). The one-step objective is
+\[
+ \Phi_t(\xi; v, p) = \E_u\Bigl[\bigl(\eta_t(p) + \xi\bigr)\bigl(w - \lambda_t(\xi + u)\bigr) + q\,V_{t + 1}\bigl(v,\, p + \lambda_t(\xi + u)\bigr)\Bigr],
+\]
+with maximizer \(\xi = b_t w\). Then \(\lambda_t\partial_p\Phi_t - \partial_\xi\Phi_t = (\lambda_t\eta_t'(p) - 1)(w - \lambda_t\xi)\), the terms with \(V_{t + 1}\) and with \(\eta_t + \xi\) cancelling. At the maximizer \(\partial_\xi\Phi_t = 0\) and \(w - \lambda_t\xi = r_t w\), so the envelope formula gives
+\begin{equation}\label{dn:eq:env}
+ \partial_p V_t(v, p) = \Bigl(\eta_t'(p) - \frac{1}{\lambda_t}\Bigr) r_t\,(v - p) \qquad (t \ge 2).
+\end{equation}
+
+\emph{Step 3: the first-order condition determines \(\eta_t\).} Let \(t \ge 2\) and \(z := p + \lambda_t b_t w\), so that the next price is \(z + \lambda_t u\) and \(v - z = r_t w\). Inserting \eqref{dn:eq:env} at \(t + 1\) in \(\partial_\xi\Phi_t = 0\) gives, for all \((v, p) \in \mathbb{R}^2\),
+\[
+ (r_t - \lambda_t b_t)\,w - \lambda_t\eta_t(p) + q\lambda_t r_{t + 1}\bigl[r_t w\,g_0(z) - \lambda_t g_1(z)\bigr] = 0,
+\]
+where \(g_0(z) := \E_u[\eta_{t + 1}'(z + \lambda_t u)] - 1/\lambda_{t + 1}\) and \(g_1(z) := \E_u[u\,\eta_{t + 1}'(z + \lambda_t u)]\). Since \(p = z - (1 - r_t) w\),
+\begin{equation}\label{dn:eq:etaid}
+ \eta_t\bigl(z - (1 - r_t) w\bigr) = w\,F(z) + G(z) \qquad \text{for all } (z, w) \in \mathbb{R}^2,
+\end{equation}
+with \(F := (r_t - \lambda_t b_t)/\lambda_t + q r_{t + 1} r_t g_0\) and \(G := -q r_{t + 1}\lambda_t g_1\). Fix \(z\). As \(w\) runs over \(\mathbb{R}\) so does \(p = z - (1 - r_t) w\), because \(1 - r_t = \lambda_t b_t \ne 0\), and \eqref{dn:eq:etaid} shows that \(\eta_t\) is an affine function of \(p\).
+
+\emph{Step 4.} For \(t \ge 2\), \(x_t = b_t(v - p_{t - 1}) + \eta_t(p_{t - 1})\) with \(\eta_t\) affine, and \(x_1 = \beta_1(0)\,v + c_1(0)\). The strategy is affine Markov with deterministic coefficients, and Theorem~\ref{thm:law3-affine} gives the conclusion.
+\end{proof}
+
+\begin{remark}[the mechanism]\label{dn:rem:shading}
+If the market maker expects a public order \(\eta\) at one date and the continuation is the linear equilibrium of Theorem~U with coefficients \(\beta_t\), \(\lambda_t\) and \(r = r_1^*(q)\), the insider's best reply at that date is \(\beta_t w - r\eta\) in excess of \(\eta\), that is, the total order \(\beta_t w + (1 - r)\eta\): only the fraction \(1 - r = \lambda_t\beta_t \in (0, \frac{1}{2})\) of the expected public order is executed, and following \(\eta\) costs \(\lambda_t(1 - A)(r\eta)^2\) with \(A = (2r - 1)/2r\). A posited public component is therefore not self-confirming unless it vanishes. Step~3 is the form this takes when all dates are perturbed at once.
+\end{remark}
+
+\subsection{Orders that are affine in a nonlinear coordinate of the value}
+
+In the class of Proposition~\ref{dn:prop:expfam} use the canonical statistic as the state, write \(S\) for \(\hat{S}\), \(I := \psi(\mathbb{R})\), \(\rho := \psi^{-1} : I \to \mathbb{R}\), \(P_t(S) = \E[v \mid S_t = S]\) and \(Q_t := T_{a_t} P_t\). An order \(x\) at the state \(S\) moves the state to \(S + a_t(x - c_t(S)) + a_t u\).
+
+\begin{lemma}[first-order system of the exponential-family class]\label{dn:lem:E1}
+In a regular equilibrium of the class of Proposition~\ref{dn:prop:expfam}, for all \(t \ge 2\), \(S \in \mathbb{R}\) and \(v \in \mathbb{R}\), with \(\omega = \psi(v)\) and \(z = S + a_t^2\omega\),
+\begin{align}
+ \partial_S V_t(v, S) &= \Bigl(c_t'(S) - \frac{1}{a_t}\Bigr)\bigl(v - Q_t(z)\bigr), \label{dn:eq:envS}\\
+ 0 &= \frac{1}{a_t}\bigl(v - Q_t(z)\bigr) - \bigl(c_t(S) + a_t\omega\bigr) Q_t'(z) \notag\\
+ &\quad + q\,\E_u\Bigl[\Bigl(c_{t + 1}'(z + a_t u) - \frac{1}{a_{t + 1}}\Bigr)\Bigl(v - Q_{t + 1}\bigl(z + a_t u + a_{t + 1}^2\omega\bigr)\Bigr)\Bigr]. \label{dn:eq:E1}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+With \(m := a_t(x - c_t(S))\) the objective is \(\Phi = (c_t(S) + m/a_t)(v - Q_t(S + m)) + q\,(T_{a_t} V_{t + 1}(v, \cdot))(S + m)\), maximized at \(m = a_t^2\omega\). Then \(\partial_S\Phi - \partial_m\Phi = (c_t'(S) - 1/a_t)(v - Q_t(S + m))\), which with \(\partial_m\Phi = 0\) and the envelope formula is \eqref{dn:eq:envS}; this is the identity \eqref{nu:eq:dyn-envelope}. Inserting \eqref{dn:eq:envS} at \(t + 1\) into \(\partial_m\Phi = 0\) gives \eqref{dn:eq:E1}.
+\end{proof}
+
+\begin{theorem}[\(\psi\)-affine strategies]\label{dn:thm:psiaffine}
+Consider a regular equilibrium of the class of Proposition~\ref{dn:prop:expfam} with \(\psi \in C^2\), in which the public component is affine in the canonical statistic: \(c_t(S) = c_t^0 + \gamma_t S\) for all \(t \ge 2\). Thus \(x_t = a_t\psi(v) + \gamma_t\hat{S}_{t - 1} + c_t^0\) with an arbitrary coordinate \(\psi\), nonlinear prices \(P_t\) and a posterior whose shape may depend on the history. Then \(\psi\) is affine and the equilibrium is the linear equilibrium of Theorem~U.
+\end{theorem}
+
+\begin{proof}
+Let \(t \ge 2\), \(a = a_t\), \(b = a_{t + 1}\), \(R_t := T_a Q_{t + 1} = T_a T_b P_{t + 1}\) and
+\[
+ \alpha_t := \frac{1}{a_t} + q\Bigl(\gamma_{t + 1} - \frac{1}{a_{t + 1}}\Bigr).
+\]
+With \(v = \rho(\omega)\) and \(c_t(S) + a\omega = c_t^0 + \gamma_t z + a(1 - \gamma_t a)\omega\), \eqref{dn:eq:E1} reads
+\begin{equation}\label{dn:eq:E1aff}
+ \alpha_t\,\rho(\omega) = \frac{1}{a} Q_t(z) + \bigl(c_t^0 + \gamma_t z + a(1 - \gamma_t a)\omega\bigr) Q_t'(z) + q\Bigl(\gamma_{t + 1} - \frac{1}{b}\Bigr) R_t\bigl(z + b^2\omega\bigr)
+\end{equation}
+for all \(z \in \mathbb{R}\) and \(\omega \in I\). The functions \(Q_t\) and \(R_t\) are smooth. Differentiating twice in \(\omega\),
+\begin{equation}\label{dn:eq:E1dd}
+ \alpha_t\,\rho''(\omega) = q\Bigl(\gamma_{t + 1} - \frac{1}{b}\Bigr) b^4\,R_t''\bigl(z + b^2\omega\bigr) \qquad (z \in \mathbb{R},\ \omega \in I).
+\end{equation}
+
+\emph{Case A: \(\alpha_t \ne 0\) for some \(t \ge 2\).} The left side of \eqref{dn:eq:E1dd} does not depend on \(z\), so the right side is constant: if \(\gamma_{t + 1} = 1/b\) it is zero, and otherwise \(R_t''\) is constant on \(\mathbb{R}\). Hence \(\rho''\) is constant on \(I\) and \(\rho\) is a polynomial of degree at most two. A strictly monotone bijection from an interval onto \(\mathbb{R}\) that is a polynomial of degree at most two is affine.
+
+\emph{Case B: \(\alpha_t = 0\) for all \(t \ge 2\).} Then \(\gamma_{t + 1} \ne 1/a_{t + 1}\), since otherwise \(\alpha_t = 1/a_t \ne 0\), and \eqref{dn:eq:E1dd} gives \(R_t'' \equiv 0\). So \(T_{\sqrt{a^2 + b^2}} P_{t + 1}\) is affine. Gaussian smoothing maps affine functions to affine functions bijectively, and it is injective on continuous functions \(f\) with \(T_c|f| < \infty\), because \(e^{z^2/2c^2}(T_c f)(z)\) is a two-sided Laplace transform of \(f(x) e^{-x^2/2c^2}\). Hence \(P_{t + 1}\) is affine for every \(t \ge 2\); write \(P_j(S) = \kappa_j S + d_j\) for \(j \ge 3\). Here \(\kappa_j = \Cov(\rho(\omega), \omega \mid S) \ne 0\) because \(\rho\) is strictly monotone. The martingale property \(\E[p_4 \mid y^3] = p_3\) and \(S_4 = S_3 + a_4^2\omega + a_4 u_4\) give
+\[
+ \kappa_4\bigl(S + a_4^2\,\E[\omega \mid S_3 = S]\bigr) + d_4 = \kappa_3 S + d_3 ,
+\]
+so \(\E[\omega \mid S_3 = S] = (\log Z_3)'(S)\) is affine in \(S\). Then \(Z_3(S)/Z_3(0) = e^{m_0 S + m_1 S^2/2}\), with \(m_1 > 0\) the conditional variance of \(\omega\), is the moment generating function of the probability measure \(e^{-K_3\omega^2/2}\gamma_\psi(d\omega)/Z_3(0)\), where \(\gamma_\psi\) is the law of \(\omega = \psi(v)\). That measure is therefore Gaussian, so \(\gamma_\psi\) is Gaussian, and \(\psi\), a continuous strictly monotone map that carries one nondegenerate Gaussian law to another, is affine.
+
+In both cases \(\psi\) is affine. Then the posterior is Gaussian, \(P_{t - 1}\) is affine with nonzero slope, \(\hat{S}_{t - 1}\) is an affine function of \(p_{t - 1}\), and the strategy is affine Markov. Theorem~\ref{thm:law3-affine} applies.
+\end{proof}
+
+\section{What is missing for a full discrete-time theorem}\label{dn:sec:obstruction}
+
+The three discrete statements bracket the open case from three sides. Items (O1) and (O2) below are precise open questions; Lemma~\ref{dn:lem:lattice} in (O1) is proved.
+
+\paragraph{(O1) Does a Markov price force a scalar state when the order is nonlinear in the value?}
+Let the price be Markov, \(p_t = P_t(p_{t - 1}, y_t)\), and let the insider's order \(X_t(v, p_{t - 1})\) be strictly increasing in \(v\). Rationality requires that two histories with the same price \(p_{t - 1}\) and posteriors \(\pi, \pi'\) have the same regression function \(y \mapsto \E[v \mid X_t(v, p_{t - 1}) + u = y]\). In the coordinate \(w = X_t(v, p_{t - 1})\), with \(a := X_t(\cdot, p_{t - 1})^{-1}\), \(m(dw) := e^{-w^2/2}\pi(X_t \in dw)\) and \(m'\) likewise, this says
+\begin{equation}\label{dn:eq:conv}
+ \mathcal{L}[a\,m] \cdot \mathcal{L}[m'] = \mathcal{L}[a\,m'] \cdot \mathcal{L}[m], \qquad \text{equivalently} \qquad (a\,m) * m' = (a\,m') * m ,
+\end{equation}
+where \(\mathcal{L}\) is the two-sided Laplace transform. The question is whether \eqref{dn:eq:conv} implies \(m' \propto m\). If it does for the strategies of an equilibrium, the posterior is a function of the price, Proposition~\ref{dn:prop:expfam} applies, and uniqueness among Markov pricing rules reduces to (O2). For affine \(a\) the answer is yes (Lemma~\ref{dn:lem:tweedie}). It is also yes on finite lattices.
+
+\begin{lemma}[identifiability on a lattice]\label{dn:lem:lattice}
+Let \(a_0 < a_1 < \dots < a_N\), and let \(m, m'\) be nonnegative measures on \(\{0, 1, \dots, N\}\) with \(m_0 > 0\), \(m_0' > 0\) and
+\[
+ \sum_{i + j = k} (a_i - a_j)\,m_i'\,m_j = 0 \qquad \text{for } k = 0, \dots, 2N .
+\]
+Then \(m' = (m_0'/m_0)\,m\).
+\end{lemma}
+
+\begin{proof}
+Put \(\varsigma := m_0'/m_0\) and use induction on \(k \le N\). If \(m_i' = \varsigma m_i\) for \(i < k\), the terms with \(0 < i, j < k\) in the \(k\)-th equation are \(\varsigma(a_i - a_j) m_i m_j\) and cancel in pairs. The remaining two terms give \((a_k - a_0)(m_k' m_0 - m_0' m_k) = 0\), so \(m_k' = \varsigma m_k\).
+\end{proof}
+
+The lemma uses the lowest point of the support, which a posterior with full support on \(\mathbb{R}\) does not have. For diffuse laws and nonlinear \(a\) we have neither a proof nor a counterexample. This is the first gap: without an answer, a Markov price with a nonlinear order could in principle be rational while the posterior depends on more of the history than the price.
+
+\paragraph{(O2) The exponential-family class with both nonlinearities.}
+Within the class of Proposition~\ref{dn:prop:expfam} the equilibrium conditions are the system \eqref{dn:eq:E1} for \(t \ge 2\): one identity in two variables per date, in the unknown functions \(\psi\) and \(c_t\) and the numbers \(a_t\), with \(P_t\) determined by \(\psi\) through \eqref{dn:eq:post}. Theorem~\ref{dn:thm:condaffine} solves it when \(\psi\) is affine (then \(c_t\) must be affine) and Theorem~\ref{dn:thm:psiaffine} when the \(c_t\) are affine (then \(\psi\) must be affine). When both are nonlinear, the term \(c_t(z - a_t^2\omega) Q_t'(z)\) and the convolution with \(c_{t + 1}'\) in \eqref{dn:eq:E1} no longer separate, and differentiation in \(\omega\) does not close the system. The count of two-variable identities against one-variable unknowns suggests rigidity, but this is not a proof. A numerical search at one date (Section~\ref{dn:sec:numerics}) finds no exact solution with nonlinear \(\psi\) and drifts toward the corner \(\alpha_t \to 0\), \(a_t \to 0\), where the first-order condition degenerates into an indifference condition. That corner is Case~B of Theorem~\ref{dn:thm:psiaffine}; it is excluded there by an argument across dates, not at one date, and it is the discrete trace of the continuous-time limit in which the insider's problem is linear in the trading rate (Remark~\ref{nu:prop:obstructions}(c)).
+
+\paragraph{(O3) Why continuous time is different.}
+In continuous time the insider's problem is linear in the control, and finiteness of the value forces \(J_p = -(v - p)/\lambda\) identically. This one identity makes every smooth Markov rule a function of the Gaussian statistic \(\Xi\) (Proposition~\ref{dn:prop:reduction}); no analogue of (O1) arises, and the remaining freedom is one nondecreasing function \(h_\infty\), which optimality and rationality determine by transport. In discrete time the first-order condition is one equation in the order and gives no pointwise identity for the value function; the scalar state has to be obtained from rationality, which is where (O1) enters.
+
+\paragraph{(O4) Not covered in either setting.}
+Pricing rules that depend on the path of the order flow beyond a scalar state; value functions that are not classical solutions in continuous time; equilibria that fail Assumption~\ref{dn:ass:reg} in discrete time; mixed strategies; more than one insider, in discrete and in continuous time.
+
+\section{Numerical checks of the dynamic one-insider statements}\label{dn:sec:numerics}
+
+The following checks of the identities used in Sections~\ref{dn:sec:ct} to~\ref{dn:sec:obstruction} were run in double precision with fixed seeds (code in the companion repository). None of the numbers is used in a proof.
+
+\paragraph{Continuous time} (\(\sigma = 1.3\), \(\nu = 0.7\), \(\Sigma_0 = 2\), so \(\tau_\infty = 1.207143\)).
+\begin{enumerate}
+\item[(C1)] For the two nonlinear caloric functions of Remark~\ref{dn:rem:compare} (\(\varepsilon = 0.4\) and \(0.3\)), \(\lambda\) defined by \eqref{dn:eq:rep} satisfies \eqref{dn:eq:pde} with relative finite-difference residual at most \(3\times 10^{-7}\) over 40 random points; a control rule that is not of this form has residual \(0.08\). For the cubic example the function \(\mathcal{J}^*(\tau, z; v) = \E\,j(z + W_{\tau_\infty - \tau}; v)\), \(j(x; v) = \int_x^{x^*}(v - h_\infty)\) with \(h_\infty(x^*) = v\), satisfies the two identities of \eqref{dn:eq:calJ} to \(7.5\times 10^{-7}\).
+\item[(C2)] In the clock \(\tau\), against the cubic rule, the strategy that steers the signal to \(h_\infty^{-1}(v)\) earns \(2.087 \pm 0.008\), \(1.404 \pm 0.007\) and \(3.152 \pm 0.011\) at \(v = -1.5,\ 0.4,\ 2.5\) (40\,000 simulated paths, 4\,000 steps), against \(\mathcal{J}^*(0, 0; v) = 2.084,\ 1.401,\ 3.147\). Three other strategies earn between \(1.09\) and \(3.06\), in each case less.
+\item[(C3)] Under that strategy the terminal signal \(h_\infty^{-1}(v)\) has variance \(0.843\) at \(\varepsilon = 0.1\) and \(0.567\) at \(\varepsilon = 0.4\), against the value \(\tau_\infty = 1.207\) that rationality requires; equality holds at \(\varepsilon = 0\). This is the content of Step~3.
+\item[(C4)] For a Bernoulli value with \(\Pr(v = 1) = 0.3\) the rule \eqref{dn:eq:hF} agrees with \(\sigma^{-1}\sqrt{2\nu}\,\varphi(\Phi^{-1}(p))\) to \(3.3\times 10^{-14}\) at four dates and five prices, and \(\lambda\lambda'' + 2\nu/\sigma^2\) vanishes to \(1.2\times 10^{-6}\) by finite differences.
+\item[(C5)] For the linear rule, \(\E\,J(0, 0; v) = \sigma\sqrt{\Sigma_0/2\nu} = 1.5537971921\); the discrete ceiling \(G_\Delta\) of Chapter~\ref{sec:strategic} equals \(1.55374\) at \(\Delta = 10^{-4}\).
+\end{enumerate}
+
+\paragraph{Discrete time} (\(q = 0.8\), \(r = r_1^*(q) = 0.770568\)).
+\begin{enumerate}
+\item[(D1)] At \(\eta \equiv 0\) the first-order identity of Step~3 of the proof of Theorem~\ref{dn:thm:condaffine} is the root equation \(2r - 1 = q r^{3/2}\) (residual \(10^{-16}\)).
+\item[(D2)] The one-step best reply of Remark~\ref{dn:rem:shading}, by direct maximization, equals \(\beta_t w - r\eta\) to \(10^{-8}\), and the loss from following \(\eta\) equals \(\lambda_t(1 - A)(r\eta)^2\) to six digits.
+\item[(D3)] The identity in the proof of Lemma~\ref{dn:lem:tweedie} holds to \(3\times 10^{-11}\); a Gaussian prior and a two-component mixture with the same mean and variance have regression functions that differ by up to \(0.22\).
+\item[(D4)] With slope \(1 + 0.5\tanh p_1\) at the second auction, two histories with the same price \(p_2 = 0.4\) have posterior variances \(0.386\) and \(0.256\) and date-3 prices that differ by \(0.082\) at the same \(y_3\). A price-dependent slope is thus incompatible with a Markov price in this example, in line with Theorem~\ref{dn:thm:condaffine}.
+\item[(D5)] In canonical coordinates the linear equilibrium satisfies \eqref{dn:eq:E1} at date 2 to \(1.3\times 10^{-12}\) over 60 random points, with \(\alpha_2 = 0.0778 > 0\); a \(5\%\) error in \(\gamma_3\) gives a residual \(0.021\).
+\item[(D6)] For \(\psi(v) = b_1 v + \vartheta\tanh v\), minimizing the root mean square of \(a_2\) times the residual of \eqref{dn:eq:E1} at date 2 over \((b_1, a_2, a_3, \gamma_2, c_2^0, \gamma_3)\) gives \(5\times 10^{-13}\) at \(\vartheta = 0\) and \(2.2\times 10^{-4}\), \(1.4\times 10^{-3}\), \(2.4\times 10^{-3}\) at \(\vartheta = 0.2,\ 0.5,\ 1\) in the box \(a_2, a_3 \ge 0.5\); for \(\vartheta > 0\) every minimizer sits on the boundary \(a_2 = 0.5\) with \(|\alpha_2| \le 0.06\). In the larger box \(a_2, a_3 \ge 0.05\) the residual falls to between \(1.9\times 10^{-5}\) and \(2.7\times 10^{-5}\) with \(|\alpha_2| \le 1.2\times 10^{-4}\) and smaller \(a_2, a_3\). This is one date with six free parameters and is weak evidence only; it shows where a counterexample to (O2) would have to be sought.
+\end{enumerate}
+\par\endgroup

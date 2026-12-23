@@ -1,0 +1,429 @@
+
+% ===== module rd =====
+\begingroup
+\providecommand{\Gmax}{}\renewcommand{\Gmax}{G_{\max}}
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+\section{Rent descent with dispersed signals for every number of insiders}\label{mod:rd}
+
+The entry analysis of Corollary~\ref{bl:cor:law} rests on rent descent,
+\(\pi_n^c(\rho)>\pi_{n+1}^c(\rho)\), for the continuous-time values of
+Theorem~\ref{bl:thm:ct}. This section proves it for every \(n\ge1\) and
+every \(\rho\in(0,1)\), in the stronger form
+\(\sqrt{n+1}\,\pi_{n+1}^c(\rho)<\sqrt n\,\pi_n^c(\rho)\)
+(Theorem~\ref{rd:thm:descent}). The proof rests on an identity that
+removes the differential equation \eqref{bl:eq:xi} from the profit
+integral \eqref{bl:eq:pic}: \(\pi_n^c(\rho)\) is a ratio of two
+incomplete gamma functions (Theorem~\ref{rd:thm:closed}). In that form
+the profit is the cartel bound \(\Gmax\sqrt{\kappa_n}/n\) times the
+cosine of an angle in \(L^2\), and descent follows from two monotonicity
+properties of that cosine. The results concern the continuous-time
+values. In discrete time they give descent for all sufficiently small
+\(\Delta\) at fixed \(\rho\) and fixed pool size; descent at a given
+\(\Delta>0\) with \(\rho<1\) remains numerical
+(Section~\ref{rd:sec:scope}).
+
+\subsection{Setting}
+
+The notation is that of Section~\ref{bl:sec:ct}. There are \(n\ge2\)
+insiders with signals of pairwise correlation \(\rho\in(0,1)\),
+\(\kappa_n=n\rho/(1+(n-1)\rho)\), \(a_n=4(n-1)/n\),
+\(g_n(\xi)=\xi^{1-a_n}e^{\xi}\,\Gamma(a_n-1,\xi)\),
+\(\Gmax=\sigma\sqrt{\Sigma_0/(2\nu)}\), and \(\xi(\tau)\) is the solution
+of \eqref{bl:eq:xi} with initial value
+\[
+ \xi_0=\frac{2\theta_0}{n}=\frac{2(n-1)(1-\rho)}{n\,(1+(n-1)\rho)} .
+\]
+The per-insider profit \(\pi_n^c(\rho)\) of the unique equilibrium in
+the linear class is given by \eqref{bl:eq:pic}. For one insider,
+\(\pi_1^c(\rho)=\sqrt\rho\,\Gmax\) (Theorem~\ref{bl:thm:edges}(1)).
+Throughout this section,
+\[
+ b_n:=\frac{a_n}2-1=1-\frac2n\in[0,1),\qquad
+ y_n:=\frac{1-\rho}{1+(n-1)\rho}\in(0,1),\qquad
+ x_n:=\frac{\xi_0}2=\frac{1+b_n}2\,y_n .
+\]
+For \(b\ge0\) and \(x>0\) put
+\begin{equation}\label{rd:eq:ND}
+ N_b(x):=\int_x^\infty s^{b-1}e^{-s}\,ds=\Gamma(b,x),\qquad
+ D_b(x):=\int_x^\infty s^{2b}e^{-2s}\,ds=2^{-2b-1}\,\Gamma(2b+1,2x),
+\end{equation}
+\begin{equation}\label{rd:eq:T}
+ T_b(x):=\frac{\sqrt x\,N_b(x)}{\sqrt{D_b(x)}} .
+\end{equation}
+In this section \(s\) and \(v\) are variables of integration, and the
+letters \(p\), \(q\), \(R\), \(\omega\), \(\ell\) and \(w\) introduced in
+the proofs below are local; in particular \(q\) is not the survival
+factor \(e^{-\nu\Delta}\).
+
+\subsection{The closed form}
+
+\begin{theorem}[closed form of the rent]\label{rd:thm:closed}
+For every \(n\ge2\) and \(\rho\in(0,1)\),
+\begin{equation}\label{rd:eq:closed}
+ \pi_n^c(\rho)=\Gmax\,\frac{\sqrt{\kappa_n}}{n}\;T_{b_n}(x_n)
+ =\Gmax\,\frac{\sqrt{\kappa_n\,\xi_0}}{n}\;
+ \frac{2^{\,a_n/2-1}\,\Gamma\bigl(\tfrac{a_n}2-1,\tfrac{\xi_0}2\bigr)}{\sqrt{\Gamma(a_n-1,\xi_0)}} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write \(a=a_n\), \(g=g_n\). Differentiating the definition of \(g\),
+\begin{equation}\label{rd:eq:gode}
+ \xi\,g'(\xi)=(\xi+1-a)\,g(\xi)-1,
+ \qquad\text{that is}\qquad
+ \frac1{\xi g(\xi)}=1+\frac{1-a}{\xi}-\frac{g'(\xi)}{g(\xi)} .
+\end{equation}
+Since \(g>0\), the solution of \eqref{bl:eq:xi} is strictly increasing.
+It exists for all \(\tau\ge0\) and is unbounded, because \(\xi g(\xi)\) is
+continuous and positive on \([\xi_0,\infty)\) and tends to \(1\) at
+infinity, so that \(d\xi/d\tau\) is bounded above and bounded away from
+zero along the path. Use \(\xi\) as the variable of integration. By
+\eqref{bl:eq:xi} and \eqref{rd:eq:gode}
+the time at which the path reaches \(\xi\) is
+\[
+ \tau(\xi)=\int_{\xi_0}^{\xi}\frac{du}{2u\,g(u)}
+ =\frac12\Bigl[(\xi-\xi_0)+(1-a)\ln\frac{\xi}{\xi_0}-\ln\frac{g(\xi)}{g(\xi_0)}\Bigr],
+\]
+so that
+\begin{equation}\label{rd:eq:etau}
+ e^{-\tau(\xi)}=e^{-(\xi-\xi_0)/2}\Bigl(\frac{\xi}{\xi_0}\Bigr)^{(a-1)/2}\Bigl(\frac{g(\xi)}{g(\xi_0)}\Bigr)^{1/2}.
+\end{equation}
+With \(d\tau=d\xi/(2\xi g)\) the profit integral in \eqref{bl:eq:pic} becomes
+\[
+ \frac{\sqrt{\xi_0}}2\int_{\xi_0}^\infty e^{-\tau(\xi)}\,\xi^{-3/2}g(\xi)^{-1/2}\,d\xi
+ =\frac{\sqrt{\xi_0}}2\;\frac{e^{\xi_0/2}\,\xi_0^{(1-a)/2}}{\sqrt{g(\xi_0)}}\int_{\xi_0}^\infty e^{-\xi/2}\,\xi^{a/2-2}\,d\xi ,
+\]
+because the factor \(g(\xi)^{1/2}\) of \eqref{rd:eq:etau} cancels
+\(g(\xi)^{-1/2}\). The last integral equals
+\(2^{a/2-1}\Gamma(a/2-1,\xi_0/2)\), and
+\(e^{\xi_0}\xi_0^{1-a}/g(\xi_0)=1/\Gamma(a-1,\xi_0)\). This gives the
+second expression in \eqref{rd:eq:closed}. The first follows from
+\(a/2-1=b_n\), \(a-1=2b_n+1\), \(\xi_0=2x_n\) and \eqref{rd:eq:ND}.
+\end{proof}
+
+For \(n=2\), \(b_2=0\), \(N_0=E_1\) and \(D_0(x)=e^{-2x}/2\), and
+\eqref{rd:eq:closed} is the duopoly formula of
+Corollary~\ref{bl:cor:duopoly}.
+
+\begin{corollary}[cartel bound and the constants of fast revelation]\label{rd:cor:bound}
+Let \(n\ge2\) and \(\rho\in(0,1)\).
+\begin{enumerate}
+\item \(0<T_{b}(x)<1\) for all \(b\ge0\), \(x>0\). Hence
+ \(\pi_n^c(\rho)<\Gmax\sqrt{\kappa_n}/n\).
+\item For \(n\ge3\) the constant \(I_n\) of
+ Proposition~\ref{bl:prop:n3} is
+ \[
+  I_n=\frac{2^{\,b_n-1}\,\Gamma(b_n)}{\sqrt{\Gamma(2b_n+1)}},\qquad b_n=1-\frac2n .
+ \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) On the half line \((x,\infty)\) let \(f(s)=s^be^{-s}\) and
+\(k(s)=1/s\). Then \(N_b=\langle f,k\rangle\), \(D_b=\|f\|^2\) and
+\(\|k\|^2=1/x\) in \(L^2(x,\infty)\), so
+\begin{equation}\label{rd:eq:cos}
+ T_b(x)=\frac{\langle f,k\rangle}{\|f\|\,\|k\|}
+\end{equation}
+is the cosine of the angle between \(f\) and \(k\). It is positive, and
+it is below one by the Cauchy--Schwarz inequality, strictly because
+\(f\) is not a multiple of \(k\).
+(2) For \(b>0\), \(N_b(x)\to\Gamma(b)\) and
+\(D_b(x)\to2^{-2b-1}\Gamma(2b+1)\) as \(x\downarrow0\). Insert this in
+\eqref{rd:eq:closed} with \(\kappa_n\to1\) and \(x_n=\xi_0/2\downarrow0\)
+as \(\rho\uparrow1\): this gives
+\(\pi_n^c(\rho)\sim\tfrac2n\Gmax\sqrt{\xi_0}\,2^{b_n-1}\Gamma(b_n)/\sqrt{\Gamma(2b_n+1)}\),
+and the constant is \(I_n\) by Proposition~\ref{bl:prop:n3}.
+\end{proof}
+
+The bound in (1) has a direct reading. The quantity
+\(\Gmax\sqrt{\kappa_n}\) is the profit of a single trader who holds all
+\(n\) signals, so \(\Gmax\sqrt{\kappa_n}/n\) is the per-member profit of
+a cartel, and \(T_{b_n}(x_n)\) is the fraction of it that survives
+competition. The values of \(I_n\) from (2) agree with
+Table~\ref{bl:tab:In} to all printed digits
+(\(I_3=1.7762066\), \(I_8=0.8937338\)). No closed form is obtained for
+the constants \(J_n\) of the error.
+
+\subsection{Two monotonicity lemmas}
+
+\begin{lemma}\label{rd:lem:A}
+For every \(b\in[0,1)\) the function \(x\mapsto x\,T_b(x)^2\) is strictly
+increasing on \((0,\infty)\).
+\end{lemma}
+
+\begin{proof}
+Let \(p:=x^be^{-x}/N_b(x)\) and \(q:=x^{2b+1}e^{-2x}/D_b(x)\). By
+\eqref{rd:eq:T},
+\[
+ x\,\frac{d}{dx}\ln\bigl(x\,T_b(x)^2\bigr)=2-2p+q,
+\]
+and it is enough to show \(1-p+q/2>0\).
+
+\emph{Bound on \(p\).} Let \(R(x):=x^be^{-x}/(x+1-b)\). A direct
+computation gives
+\[
+ R'(x)=-x^{b-1}e^{-x}\Bigl(1-\frac{1-b}{(x+1-b)^2}\Bigr)>-x^{b-1}e^{-x}=N_b'(x),
+\]
+since \(b<1\). Both \(R\) and \(N_b\) vanish at infinity, so
+\(N_b(x)>R(x)\) for every \(x>0\), that is,
+\begin{equation}\label{rd:eq:p}
+ p<x+1-b .
+\end{equation}
+
+\emph{Bound on \(q\).} Integration by parts gives
+\[
+ D_b(x)=\tfrac12x^{2b}e^{-2x}+b\int_x^\infty s^{2b-1}e^{-2s}\,ds\le\tfrac12x^{2b}e^{-2x}+\frac bx\,D_b(x).
+\]
+If \(x>b\), this is \(q\ge2(x-b)\), and with \eqref{rd:eq:p},
+\(1-p+q/2>1-(x+1-b)+(x-b)=0\). If \(x\le b\), then \(q>0\) and
+\eqref{rd:eq:p} give \(1-p+q/2>b-x\ge0\).
+\end{proof}
+
+For the second lemma, rescale \(s=(1+b)v\) in \eqref{rd:eq:ND} and put
+\(\omega(v):=v\,e^{-v}\). Then
+\(N_b(x)=(1+b)^b\int_{x/(1+b)}^\infty v^{-1}\omega^b e^{-v}\,dv\) and
+\(D_b(x)=(1+b)^{2b+1}\int_{x/(1+b)}^\infty\omega^{2b}e^{-2v}\,dv\), and
+the powers of \(1+b\) cancel in \eqref{rd:eq:T}:
+\begin{equation}\label{rd:eq:Ttilde}
+ \tilde T(b,y):=T_b\Bigl(\frac{1+b}2\,y\Bigr)
+ =\sqrt{\frac y2}\;\frac{\displaystyle\int_{y/2}^\infty v^{-1}\omega(v)^{b}\,e^{-v}\,dv}
+ {\Bigl(\displaystyle\int_{y/2}^\infty\omega(v)^{2b}\,e^{-2v}\,dv\Bigr)^{1/2}} .
+\end{equation}
+In the variables \((b,y)\) the lower limit of integration does not
+depend on \(b\).
+
+\begin{lemma}\label{rd:lem:B}
+For every \(y>0\) the function \(b\mapsto\tilde T(b,y)\) is strictly
+decreasing on \([0,\infty)\).
+\end{lemma}
+
+\begin{proof}
+Fix \(y\) and let \(\mathbb P_b\) and \(\mathbb Q_b\) be the probability
+measures on \((y/2,\infty)\) with densities proportional to
+\(v^{-1}\omega^be^{-v}\) and \(\omega^{2b}e^{-2v}\). Let
+\(\ell:=\ln\omega=\ln v-v\). On \((y/2,\infty)\) and for \(b\) in a
+compact subset of \([0,\infty)\), the integrands in \eqref{rd:eq:Ttilde}
+and their \(b\)-derivatives \(\ell\,v^{-1}\omega^be^{-v}\) and
+\(2\ell\,\omega^{2b}e^{-2v}\) are bounded in absolute value by a constant
+multiple of \((1+v)^{c}e^{-v}\) for some \(c\), which is integrable.
+Differentiation under the integral sign therefore gives
+\[
+ \frac{\partial}{\partial b}\ln\tilde T(b,y)=\E_{\mathbb P_b}[\ell]-\E_{\mathbb Q_b}[\ell].
+\]
+The density of \(\mathbb Q_b\) with respect to \(\mathbb P_b\) is
+proportional to
+\[
+ \frac{\omega^{2b}e^{-2v}}{v^{-1}\omega^{b}e^{-v}}=\omega^{b}\,v\,e^{-v}=\omega^{\,b+1}=e^{(b+1)\ell},
+\]
+a strictly increasing function of \(\ell\). Hence, with
+\(w:=e^{(b+1)\ell}\) and \(\ell'\) an independent copy of \(\ell\) under
+\(\mathbb P_b\),
+\[
+ \E_{\mathbb Q_b}[\ell]-\E_{\mathbb P_b}[\ell]=\frac{\Cov_{\mathbb P_b}(w,\ell)}{\E_{\mathbb P_b}[w]}
+ =\frac{\E\bigl[(e^{(b+1)\ell}-e^{(b+1)\ell'})(\ell-\ell')\bigr]}{2\,\E_{\mathbb P_b}[w]}>0,
+\]
+because the product inside the expectation is nonnegative, and positive
+with positive probability since \(\ell\) is not constant on
+\((y/2,\infty)\).
+\end{proof}
+
+Lemma~\ref{rd:lem:B} fails in the variables \((b,x)\): at \(b=0\) the
+derivative \(\partial_bT_b(x)\) is negative at \(x=0.2\) and positive at
+\(x=0.4\) (numerical values \(-0.094\) and \(+0.018\)). The scaling
+\(x=\tfrac12(1+b)y\) places the mode of \(s^{b+1}e^{-s}\) at a point that
+does not move with \(b\), and this is what makes the likelihood ratio
+monotone.
+
+\subsection{Rent descent}
+
+\begin{theorem}[rent descent]\label{rd:thm:descent}
+For every \(n\ge1\) and every \(\rho\in(0,1)\),
+\begin{equation}\label{rd:eq:descent}
+ \sqrt{n+1}\;\pi_{n+1}^c(\rho)<\sqrt n\;\pi_n^c(\rho).
+\end{equation}
+In particular \(\pi_n^c(\rho)>\pi_{n+1}^c(\rho)\), and
+\(\pi_{n+1}^c(\rho)/\pi_n^c(\rho)<\sqrt{n/(n+1)}\).
+\end{theorem}
+
+\begin{proof}
+Let \(n\ge2\). Since
+\(\kappa_n/n=\rho/(1+(n-1)\rho)=\rho\,y_n/(1-\rho)\), Theorem~\ref{rd:thm:closed}
+and \eqref{rd:eq:Ttilde} give
+\begin{equation}\label{rd:eq:Psi}
+ \sqrt n\,\pi_n^c(\rho)=\Gmax\sqrt{\frac{\rho}{1-\rho}}\;\Psi(b_n,y_n),
+ \qquad \Psi(b,y):=\sqrt y\,\tilde T(b,y).
+\end{equation}
+By Lemma~\ref{rd:lem:B}, \(\Psi\) is strictly decreasing in \(b\). By
+Lemma~\ref{rd:lem:A}, for \(b\in[0,1)\) it is strictly increasing in
+\(y\), because
+\(\Psi(b,y)^2=\tfrac{2}{1+b}\,x\,T_b(x)^2\) with
+\(x=\tfrac12(1+b)y\). Now \(b_{n+1}>b_n\) and \(y_{n+1}<y_n\), so
+\[
+ \Psi(b_{n+1},y_{n+1})<\Psi(b_n,y_{n+1})<\Psi(b_n,y_n),
+\]
+which is \eqref{rd:eq:descent} for \(n\ge2\).
+
+Let \(n=1\). By Corollary~\ref{rd:cor:bound}(1),
+\(\kappa_2=2\rho/(1+\rho)\) and \(\pi_1^c(\rho)=\sqrt\rho\,\Gmax\),
+\[
+ \sqrt2\,\pi_2^c(\rho)<\Gmax\sqrt{\frac{\kappa_2}2}=\Gmax\sqrt{\frac{\rho}{1+\rho}}<\sqrt\rho\,\Gmax=\pi_1^c(\rho).
+\]
+\end{proof}
+
+\begin{remark}[real \(n\)]
+The right side of \eqref{rd:eq:closed} is defined for real \(n\ge2\), and
+the proof uses only that \(b_n\) increases and \(y_n\) decreases with
+\(n\). Hence \(n\mapsto\sqrt n\,\pi_n^c(\rho)\), extended by
+\eqref{rd:eq:closed}, is strictly decreasing on \([2,\infty)\).
+\end{remark}
+
+\begin{remark}[the constant]\label{rd:rem:sharp}
+Let \(n\ge2\). As \(\rho\downarrow0\), \(y_n\to1\), and by
+\eqref{rd:eq:Psi} and the continuity of \(\tilde T\),
+\[
+ \lim_{\rho\downarrow0}\frac{\pi_{n+1}^c(\rho)}{\pi_n^c(\rho)}
+ =\sqrt{\frac n{n+1}}\;\frac{\tilde T(b_{n+1},1)}{\tilde T(b_n,1)} .
+\]
+The function \(\tilde T(\cdot,1)\) is positive and continuously
+differentiable on \([0,1]\) and \(b_{n+1}-b_n=2/(n(n+1))\), so the last
+factor is \(1-O(n^{-2})\). The factor \(\sqrt{n/(n+1)}=1-\tfrac1{2n}+O(n^{-2})\)
+in Theorem~\ref{rd:thm:descent} therefore cannot be replaced by
+\(1-c/n\) with any \(c>\tfrac12\) for all \(n\) and \(\rho\). For
+\(n=1\) the limit is \(\tfrac{\sqrt2}2e^{1/2}E_1(\tfrac12)\) by
+Corollary~\ref{bl:cor:duopoly}. Numerically the supremum of the ratio
+over \(\rho\) is approached in the limit \(\rho\downarrow0\) for every
+\(n\) tested; for \(n=1,2,3\) it equals \(0.6526,\ 0.8067,\ 0.8615\).
+\end{remark}
+
+\begin{remark}[aggregate rent]\label{rd:rem:aggregate}
+With identical signals the aggregate rent falls with entry:
+\((n+1)\pi_{n+1}<n\pi_n\) in the baseline model of
+Chapter~\ref{sec:strategic}. With dispersed signals this stronger
+ordering fails. By Remark~\ref{rd:rem:sharp},
+\(2\pi_2^c(\rho)/\pi_1^c(\rho)\to\sqrt2\,e^{1/2}E_1(\tfrac12)=1.3052>1\)
+as \(\rho\downarrow0\): a second insider brings information that the
+first does not hold, and the aggregate rent rises. What descends for
+every \(\rho<1\) is \(\sqrt n\,\pi_n^c\), and with it the individual rent.
+\end{remark}
+
+\begin{corollary}[consequences]\label{rd:cor:cons}
+Fix \(\rho\in(0,1)\).
+\begin{enumerate}
+\item \emph{Entry.} The sequence \(\pi_1^c(\rho)>\pi_2^c(\rho)>\cdots\)
+ is strictly decreasing, with
+ \(\pi_n^c(\rho)<\Gmax\sqrt{\rho/n}\) for \(n\ge2\), and hence
+ \(\pi_n^c(\rho)\to0\). Consequently, for a cost \(0<k<\pi_1^c(\rho)\)
+ that is not one of the values \(\pi_m^c(\rho)\) and a pool of
+ \(N\ge2\), there is exactly one \(m\in\{1,\dots,N\}\) such that
+ \(\pi_m^c(\rho)>k\) and either \(m=N\) or \(\pi_{m+1}^c(\rho)<k\). This
+ is the ordering that the entry analysis of
+ Corollary~\ref{bl:cor:law} requires, and it holds without assumption.
+\item \emph{Window.} The lower edge of the one-insider window
+ satisfies \(\pi_2^c(\rho)<\pi_1^c(\rho)/\sqrt{2(1+\rho)}\)
+ (Proposition~\ref{bl:prop:window}).
+\item \emph{Discrete time.} For every \(N\ge2\) there is
+ \(\Delta_0(N,\rho)>0\) such that
+ \(\pi_n(\rho,\Delta)>\pi_{n+1}(\rho,\Delta)\) for all \(1\le n<N\) and
+ all \(0<\Delta<\Delta_0\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Theorem~\ref{rd:thm:descent}, iterated from \(n=1\), gives
+\(\sqrt n\,\pi_n^c<\pi_1^c=\sqrt\rho\,\Gmax\) and the strict ordering;
+the statement about \(m\) follows from the ordering. (2) is the case
+\(n=1\) of the proof of Theorem~\ref{rd:thm:descent}. (3) The discrete
+values converge, \(\pi_n(\rho,\Delta)\to\pi_n^c(\rho)\) as
+\(\Delta\downarrow0\), for each fixed \(n\ge2\) and \(\rho<1\) by
+Corollary~\ref{dh:cor:limit}, and for \(n=1\) by
+\(\pi_1(\rho,\Delta)=\sqrt\rho\,\pi_1(1,\Delta)\to\sqrt\rho\,\Gmax\)
+(Theorem~\ref{bl:thm:edges}(1)). The finitely many limits are strictly
+ordered.
+\end{proof}
+
+\subsection{Scope and what remains open}\label{rd:sec:scope}
+
+\begin{enumerate}
+\item Theorems \ref{rd:thm:closed} and \ref{rd:thm:descent} concern the
+ continuous-time values. They take the equilibrium characterization
+ \eqref{bl:eq:xi} and \eqref{bl:eq:pic} of Theorem~\ref{bl:thm:ct} as
+ given and add no assumption to it. In particular they are statements
+ about the unique equilibrium in the linear class of
+ Section~\ref{bl:sec:ct}.
+\item Item (3) of Corollary~\ref{rd:cor:cons} is a statement for small
+ \(\Delta\) at fixed \(\rho\) and fixed pool size. The threshold
+ \(\Delta_0\) is not uniform: near \(\rho=1\) the crossover is governed
+ by \((1-\rho)/(\nu\Delta)\) (Numerical result~\ref{bl:num:interior}(b)).
+ Open: \(\pi_n(\rho,\Delta)>\pi_{n+1}(\rho,\Delta)\) for every
+ \(\Delta>0\), every \(\rho\in(0,1)\) and every \(n\ge1\). It holds on
+ the grid of Section~\ref{bl:sec:numerics} and, at \(\rho=1\), by the
+ baseline theorem of Chapter~\ref{sec:strategic}.
+\item Open: a bound on \(\Delta_0(N,\rho)\) from below, and the joint
+ scaling of \(\pi_n(\rho,\Delta)\) along \(\rho=1-x\Delta\) near the
+ corner.
+\item The identity \eqref{rd:eq:etau} does not give a closed form for the
+ lifetime-weighted error \(\bar V_n^c\): in
+ \(\int_0^\infty e^{-\tau}\xi_0/\xi\,d\tau\) the factor
+ \(g(\xi)^{-1/2}\) does not cancel. Monotonicity of \(\bar V_n^c(\rho)\)
+ in \(n\) is not addressed here.
+\item The statement that the supremum of
+ \(\pi_{n+1}^c/\pi_n^c\) over \(\rho\) is approached as
+ \(\rho\downarrow0\) is numerical (Remark~\ref{rd:rem:sharp}).
+\item The closed form \eqref{rd:eq:closed} is the profit formula of
+ \citet[Corollary~3]{backcaowillard2000} after the time change
+ \(t=1-e^{-2\nu T}\). Those authors observe in a numerical table that
+ aggregate profit falls with the number of traders at fixed total
+ information; we found no proof there.
+\end{enumerate}
+
+\subsection{Numerical verification}
+
+A numerical check in the companion repository, in 40-digit arithmetic,
+covers the following.
+\begin{enumerate}
+\item The closed form \eqref{rd:eq:closed} against direct integration of
+ \eqref{bl:eq:xi} and \eqref{bl:eq:pic} at 30 pairs \((n,\rho)\),
+ \(n\in\{2,3,4,5,8,13\}\), \(\rho\in[0.02,0.995]\): largest relative
+ difference \(6\times10^{-13}\), the tolerance of the integrator. For
+ \(n=2\) it agrees with the duopoly formula to \(10^{-40}\). An
+ independent integration of \eqref{bl:eq:xi} in the variable \(\tau\)
+ in double precision at 16 pairs, \(n\in\{2,3,4,7\}\),
+ \(\rho\in\{0.05,0.5,0.9,0.99\}\), agrees with \eqref{rd:eq:closed} to
+ \(1.2\times10^{-14}\).
+\item The constants \(I_n\) and \(C_n\), \(n=3,\dots,8\), against
+ Table~\ref{bl:tab:In}: agreement in all printed digits.
+\item Lemma~\ref{rd:lem:A}: \(1-p+q/2>0\) at 22\,512 points
+ \((b,x)\in[0,0.999]\times[10^{-8},10^2]\), minimum
+ \(5.0\times10^{-3}\).
+\item Lemma~\ref{rd:lem:B}: \(\partial_b\ln\tilde T<0\) at 2\,501 points
+ \((b,y)\in[0,1]\times[10^{-6},10^{1.5}]\), largest value
+ \(-2.6\times10^{-2}\).
+\item Theorem~\ref{rd:thm:descent}: the ratio
+ \(\pi_{n+1}^c/\pi_n^c\) is below \(\sqrt{n/(n+1)}\) for
+ \(n=1,\dots,200\) and \(n\in\{300,\allowbreak 500,\allowbreak 10^3,\allowbreak 3\cdot10^3,\allowbreak 10^4,\allowbreak 10^5,\allowbreak 10^6\}\)
+ at 179 values of \(\rho\in[10^{-12},1-10^{-12}]\). Table~\ref{rd:tab:ratio}
+ lists the supremum over the grid.
+\end{enumerate}
+
+\begin{table}[!htbp]\centering\small
+\caption{Supremum of \(\pi_{n+1}^c(\rho)/\pi_n^c(\rho)\) over the
+\(\rho\) grid (attained at the smallest grid value, \(\rho=10^{-12}\))
+and the bound of Theorem~\ref{rd:thm:descent}.}\label{rd:tab:ratio}
+\begin{tabular}{rrrr}
+\toprule
+\(n\) & supremum & \(\sqrt{n/(n+1)}\) & \(n\,(1-\text{supremum})\)\\
+\midrule
+1 & 0.652596 & 0.707107 & 0.3474\\
+2 & 0.806726 & 0.816497 & 0.3865\\
+3 & 0.861454 & 0.866025 & 0.4156\\
+4 & 0.891746 & 0.894427 & 0.4330\\
+5 & 0.911103 & 0.912871 & 0.4445\\
+10 & 0.952988 & 0.953463 & 0.4701\\
+100 & 0.995032 & 0.995037 & 0.4968\\
+1000 & 0.999500 & 0.999500 & 0.4997\\
+\bottomrule
+\end{tabular}
+\end{table}
+\par\endgroup

@@ -1,0 +1,76 @@
+[PASS] T2.1 constrained quadratic: V <= (tau/2)E|delta|^2  max(V-bound)=2.74e-16
+[PASS] T2.1 lower bound (1/2tau)E|theta_s-theta_0|^2 <= V  max(lower-V)=9.16e-16
+[PASS] T2.1 equality without constraints  err=1.78e-15
+[PASS] T2.1 equality with constant shadow price  err=1.04e-14
+[PASS] P2.2 heteroskedastic identity  err=8.88e-16
+[PASS] P2.2 strict failure: Delta=0 but value>0  value=0.216667 (= tau/6 = 0.216667)
+[PASS] P2.2 example value equals tau z0^2/6  
+[PASS] P2.3 quadratic utility: closed form and loss form  err=3.05e-16
+[PASS] P2.3 G <= (tau/2)E delta^2/(1+z0^2), strictly  max(G-bound)=-1.31e-07, min rel. slack=1.003e-03
+[PASS] P2.3 local coefficient (1-z0^2)^2/(1+z0^2)^3  num=0.162834
+[PASS] T3.1 CARA identity pi = tau min log E_Q exp(|theta-a|^2/2tau^2) vs primitive quadrature  err=2.30e-14
+[PASS] C3.2 z0=0: pi = -tau log E exp(-delta^2/2)  err=1.78e-15
+[PASS] C3.2 z0=0: pi <= (tau/2)E delta^2  max excess=-1.35e-06
+[PASS] C3.2 equality iff |delta| constant: symmetric binary, z0=0  pi=0.3520000000, tau d^2/2=0.3520000000
+[PASS] C3.2 symmetric binary, z0=0.5: strict  pi=0.31958546 < 0.35200000
+[PASS] P3.3 pi <= -tau log E_Q0 exp(-delta^2/2) <= (tau/2)E_Q0 delta^2 <= (tau/2)exp(|z0|D)E delta^2  max violation=-2.30e-08
+[PASS] C3.4 Gaussian: pi = (tau/2) log(1+omega) = tau*I(X;S), in ((tau/2)R^2, (tau/2)E Delta^2)  err=1.11e-16
+[PASS] C3.4 vector: (1/2)logdet(I+Omega) = sum (1/2)log(1+lambda_i) <= (1/2)tr Omega  0.323552 < 0.400000
+[PASS] P5.3 Gaussian exposure news: pi = -(tau/2)log(1-(1-beta/tau)^2 om/(1+om) - s_eps^2/tau^2)  err=2.78e-16
+[PASS] E3.5 crash warning (z0=1, delta=-2 w.p. 0.05): pi > (tau/2)E delta^2  pi=0.231754, law=0.105263, ratio=2.2017
+[PASS] E3.5 expansion pi = (tau/2)(E d^2 - z0 E d^3) + O(eps^4)  err/eps^4=['0.045', '0.060', '0.066']
+    CRRA(3)/k3=+1.5   h=0.0400 G=2.154365e-03 lead=2.144000e-03 third=-3.132e-05 |err|=4.17e-05 <= K h^2=8.96e-02 | fee=2.157634e-03 |G/fee-1|=1.52e-03 <= eta=4.68e-01
+    CRRA(3)/k3=+1.5   h=0.0200 G=1.071353e-03 lead=1.072000e-03 third=-1.107e-05 |err|=1.04e-05 <= K h^2=2.24e-02 | fee=1.072162e-03 |G/fee-1|=7.54e-04 <= eta=2.30e-01
+    CRRA(3)/k3=+1.5   h=0.0100 G=5.347039e-04 lead=5.360000e-04 third=-3.915e-06 |err|=2.62e-06 <= K h^2=5.60e-03 | fee=5.349053e-04 |G/fee-1|=3.76e-04 <= eta=1.14e-01
+    CRRA(3)/k3=+1.5   h=0.0050 G=2.672742e-04 lead=2.680000e-04 third=-1.384e-06 |err|=6.58e-07 <= K h^2=1.40e-03 | fee=2.673245e-04 |G/fee-1|=1.88e-04 <= eta=5.70e-02
+    CRRA(3)/k3=+1.5   h=0.0025 G=1.336760e-04 lead=1.340000e-04 third=-4.893e-07 |err|=1.65e-07 <= K h^2=3.50e-04 | fee=1.336886e-04 |G/fee-1|=9.40e-05 <= eta=2.85e-02
+    CARA(2)/k3=+1.5   h=0.0400 G=3.208280e-03 lead=3.216000e-03 third=-3.523e-05 |err|=2.75e-05 <= K h^2=3.24e-02 | fee=3.220721e-03 |G/fee-1|=3.86e-03 <= eta=2.05e-01
+    CARA(2)/k3=+1.5   h=0.0200 G=1.602419e-03 lead=1.608000e-03 third=-1.246e-05 |err|=6.88e-06 <= K h^2=8.10e-03 | fee=1.605516e-03 |G/fee-1|=1.93e-03 <= eta=1.01e-01
+    CARA(2)/k3=+1.5   h=0.0100 G=8.013211e-04 lead=8.040000e-04 third=-4.404e-06 |err|=1.73e-06 <= K h^2=2.02e-03 | fee=8.020947e-04 |G/fee-1|=9.64e-04 <= eta=5.03e-02
+    CARA(2)/k3=+1.5   h=0.0050 G=4.008762e-04 lead=4.020000e-04 third=-1.557e-06 |err|=4.33e-07 <= K h^2=5.06e-04 | fee=4.010696e-04 |G/fee-1|=4.82e-04 <= eta=2.51e-02
+    CARA(2)/k3=+1.5   h=0.0025 G=2.005583e-04 lead=2.010000e-04 third=-5.505e-07 |err|=1.09e-07 <= K h^2=1.27e-04 | fee=2.006067e-04 |G/fee-1|=2.41e-04 <= eta=1.25e-02
+    quadratic/k3=+1.5 h=0.0400 G=6.279621e-03 lead=6.432000e-03 third=-0.000e+00 |err|=1.52e-04 <= K h^2=2.36e-03 | fee=6.347587e-03 |G/fee-1|=1.07e-02 <= eta=5.49e-02
+    quadratic/k3=+1.5 h=0.0200 G=3.177377e-03 lead=3.216000e-03 third=-0.000e+00 |err|=3.86e-05 <= K h^2=5.90e-04 | fee=3.194667e-03 |G/fee-1|=5.41e-03 <= eta=2.75e-02
+    quadratic/k3=+1.5 h=0.0100 G=1.598277e-03 lead=1.608000e-03 third=-0.000e+00 |err|=9.72e-06 <= K h^2=1.48e-04 | fee=1.602638e-03 |G/fee-1|=2.72e-03 <= eta=1.38e-02
+    quadratic/k3=+1.5 h=0.0050 G=8.015607e-04 lead=8.040000e-04 third=-0.000e+00 |err|=2.44e-06 <= K h^2=3.69e-05 | fee=8.026557e-04 |G/fee-1|=1.36e-03 <= eta=6.88e-03
+    quadratic/k3=+1.5 h=0.0025 G=4.013891e-04 lead=4.020000e-04 third=-0.000e+00 |err|=6.11e-07 <= K h^2=9.23e-06 | fee=4.016635e-04 |G/fee-1|=6.83e-04 <= eta=3.44e-03
+    CRRA(3)/k3=-1.5   h=0.0400 G=2.224079e-03 lead=2.144000e-03 third=+3.132e-05 |err|=4.88e-05 <= K h^2=8.96e-02 | fee=2.227488e-03 |G/fee-1|=1.53e-03 <= eta=4.68e-01
+    CRRA(3)/k3=-1.5   h=0.0200 G=1.094684e-03 lead=1.072000e-03 third=+1.107e-05 |err|=1.16e-05 <= K h^2=2.24e-02 | fee=1.095516e-03 |G/fee-1|=7.59e-04 <= eta=2.31e-01
+    CRRA(3)/k3=-1.5   h=0.0100 G=5.427377e-04 lead=5.360000e-04 third=+3.915e-06 |err|=2.82e-06 <= K h^2=5.60e-03 | fee=5.429429e-04 |G/fee-1|=3.78e-04 <= eta=1.14e-01
+    CRRA(3)/k3=-1.5   h=0.0050 G=2.700780e-04 lead=2.680000e-04 third=+1.384e-06 |err|=6.94e-07 <= K h^2=1.40e-03 | fee=2.701289e-04 |G/fee-1|=1.89e-04 <= eta=5.70e-02
+    CRRA(3)/k3=-1.5   h=0.0025 G=1.346610e-04 lead=1.340000e-04 third=+4.893e-07 |err|=1.72e-07 <= K h^2=3.50e-04 | fee=1.346737e-04 |G/fee-1|=9.42e-05 <= eta=2.85e-02
+    CARA(2)/k3=-1.5   h=0.0400 G=3.282847e-03 lead=3.216000e-03 third=+3.523e-05 |err|=3.16e-05 <= K h^2=3.24e-02 | fee=3.295750e-03 |G/fee-1|=3.92e-03 <= eta=2.05e-01
+    CARA(2)/k3=-1.5   h=0.0200 G=1.628018e-03 lead=1.608000e-03 third=+1.246e-05 |err|=7.56e-06 <= K h^2=8.10e-03 | fee=1.631194e-03 |G/fee-1|=1.95e-03 <= eta=1.01e-01
+    CARA(2)/k3=-1.5   h=0.0100 G=8.102472e-04 lead=8.040000e-04 third=+4.404e-06 |err|=1.84e-06 <= K h^2=2.02e-03 | fee=8.110343e-04 |G/fee-1|=9.71e-04 <= eta=5.04e-02
+    CARA(2)/k3=-1.5   h=0.0050 G=4.040109e-04 lead=4.020000e-04 third=+1.557e-06 |err|=4.54e-07 <= K h^2=5.06e-04 | fee=4.042067e-04 |G/fee-1|=4.84e-04 <= eta=2.51e-02
+    CARA(2)/k3=-1.5   h=0.0025 G=2.016629e-04 lead=2.010000e-04 third=+5.505e-07 |err|=1.12e-07 <= K h^2=1.27e-04 | fee=2.017117e-04 |G/fee-1|=2.42e-04 <= eta=1.25e-02
+    quadratic/k3=-1.5 h=0.0400 G=6.279621e-03 lead=6.432000e-03 third=+0.000e+00 |err|=1.52e-04 <= K h^2=2.36e-03 | fee=6.347587e-03 |G/fee-1|=1.07e-02 <= eta=5.49e-02
+    quadratic/k3=-1.5 h=0.0200 G=3.177377e-03 lead=3.216000e-03 third=+0.000e+00 |err|=3.86e-05 <= K h^2=5.90e-04 | fee=3.194667e-03 |G/fee-1|=5.41e-03 <= eta=2.75e-02
+    quadratic/k3=-1.5 h=0.0100 G=1.598277e-03 lead=1.608000e-03 third=+0.000e+00 |err|=9.72e-06 <= K h^2=1.48e-04 | fee=1.602638e-03 |G/fee-1|=2.72e-03 <= eta=1.38e-02
+    quadratic/k3=-1.5 h=0.0050 G=8.015607e-04 lead=8.040000e-04 third=+0.000e+00 |err|=2.44e-06 <= K h^2=3.69e-05 | fee=8.026557e-04 |G/fee-1|=1.36e-03 <= eta=6.88e-03
+    quadratic/k3=-1.5 h=0.0025 G=4.013891e-04 lead=4.020000e-04 third=+0.000e+00 |err|=6.11e-07 <= K h^2=9.23e-06 | fee=4.016635e-04 |G/fee-1|=6.83e-04 <= eta=3.44e-03
+[PASS] T4.1 |G - (tau/2)hE d^2 - h^1.5 c3 k3 tau^3 (3 m0 E d^2 + E d^3)| <= K h^2 (CRRA, CARA, quadratic)  
+[PASS] L4.2 compensating fee: |G/pi - 1| <= eta  
+[PASS] C4.3 sign of (G - law) equals sign of third-order coefficient for small h; both signs occur  
+    CRRA(3)/k3=+1.5: err/h^2 = ['0.026', '0.026', '0.026', '0.026', '0.026']
+    CARA(2)/k3=+1.5: err/h^2 = ['0.017', '0.017', '0.017', '0.017', '0.017']
+    quadratic/k3=+1.5: err/h^2 = ['0.095', '0.097', '0.097', '0.098', '0.098']
+    CRRA(3)/k3=-1.5: err/h^2 = ['0.030', '0.029', '0.028', '0.028', '0.027']
+    CARA(2)/k3=-1.5: err/h^2 = ['0.020', '0.019', '0.018', '0.018', '0.018']
+    quadratic/k3=-1.5: err/h^2 = ['0.095', '0.097', '0.097', '0.098', '0.098']
+[PASS] T5.1 V = (tau/2)E|delta - gamma/tau|^2 (direct optimisation)  err=1.50e-14
+[PASS] T5.1 V <= (tau/2)(||delta|| + ||gamma||/tau)^2  max excess=-2.83e-03
+[PASS] T5.1 Law I holds iff E|gamma|^2 <= 2 tau E[delta.gamma]  mismatches=0
+[PASS] T5.1 Minkowski bound attained at gamma = -kappa tau delta  V/law=2.8900 = (1+kappa)^2=2.8900
+[PASS] E5.2 exposure-only signal (Delta=0): pi = -(tau/2) log(1 - s_e^2/tau^2) > 0  err=1.67e-14
+[PASS] E5.2 binary exposure +-s, Delta=0: pi = s^2/(2 tau) from primitive  direct=0.18000000, identity=0.18000000
+[PASS] T3.1(iii) Var_Q(a)/(2tau) <= pi <= tau log(1 + (e^M-1)/M * Var_Q(a)/(2tau^2))  max violation=-1.58e-04
+[PASS] P6.1 delta^2 <= Var_0(X) chi^2, delta^2 <= (b-a)^2 KL/2, KL <= log(1+chi^2)  max violation=2.45e-14
+[PASS] P6.1 equality iff likelihood ratio affine in X  err=1.67e-16
+[PASS] T6.2 log utility, complete market: I - (1/2)E chi^2 = E r(l); growth = KL; chi^2 = max Sharpe^2  err=2.79e-16,1.93e-08
+[PASS] T6.2 I <= E log(1+chi^2) <= log(1+E Delta^2); V <= tau E Delta^2/(1+E Delta^2); excess <= (1/2)E[(1-l)^2; l<1]  max violation=-9.97e-05
+[PASS] E6.3 sure-thing signal: V/((tau/2)E Delta^2) -> 2  ratios=['1.88650', '1.98897', '1.99890', '1.99989']
+[PASS] E6.3 symmetric binary, q=1/2: V <= 2d^2 <= I, V = 1/2 at d=1/2  min(2d^2-V)=0.00e+00
+[PASS] P6.4 van Trees: E delta^2 <= v - 1/(J+1/v) <= v^2 J; equality for the Gaussian experiment  gauss: 0.397516 vs 0.397516; logistic: 0.328156 < 0.340426
+
+38/38 checks passed

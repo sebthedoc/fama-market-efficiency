@@ -1,0 +1,69 @@
+c*=-0.64500745133458439823 u*=0.77518484316026179631
+H*=0.72788837030950572937 e*=0.96901333591382369987 z_1/3=1.04490791722
+PASS u* = I2/I1 at c*
+PASS H* = e*^2 u*
+PASS certified H* < 0.72790 (995 cells)
+PASS H* > 0.72788 (point value)
+
+ z      V_min    L_*      L_2      L_3      L_10     L_Poisson
+ 0.25   0.0042   0.0043   0.0233   0.0480   0.1004   0.1255
+PASS ordering at z=0.25
+PASS L_* equals the one-player grid floor at z=0.25
+ 0.50   0.0228   0.0243   0.1399   0.2072   0.2878   0.3172
+PASS ordering at z=0.5
+PASS L_* equals the one-player grid floor at z=0.5
+ 0.75   0.0635   0.0780   0.3392   0.3993   0.4627   0.4848
+PASS ordering at z=0.75
+PASS L_* equals the one-player grid floor at z=0.75
+ 0.90   0.1008   0.1523   0.4527   0.4990   0.5483   0.5656
+PASS ordering at z=0.9
+PASS L_* equals the one-player grid floor at z=0.9
+ 1.00   0.1314   0.2721   0.5183   0.5562   0.5970   0.6116
+PASS ordering at z=1.0
+PASS L_* equals the one-player grid floor at z=1.0
+ 1.25   0.2248   0.5342   0.6466   0.6688   0.6940   0.7032
+PASS ordering at z=1.25
+PASS L_* equals the one-player grid floor at z=1.25
+ 1.50   0.3333   0.6765   0.7342   0.7475   0.7631   0.7690
+PASS ordering at z=1.5
+PASS L_* equals the one-player grid floor at z=1.5
+ 2.00   0.5398   0.8180   0.8375   0.8428   0.8493   0.8519
+PASS ordering at z=2.0
+PASS L_* equals the one-player grid floor at z=2.0
+PASS paper values V_min(0.5)=0.0228, V_min(1)=0.1314
+PASS paper values L_2(1)=0.518, L_3(1)=0.556
+PASS frontier with absence, 300 profiles (min slack 3.14e-02)
+PASS universal floor on asymmetric profiles, 292 rational (min margin 0.122)
+PASS asymmetric pool has E[n] < N(1-(1-A)^(1/N))
+
+ p    D      z      Vbar    L_*(z)
+ 0.2  0.05  0.273  0.9279  0.0053
+PASS floor, one-auction equilibrium p=0.2 D=0.05
+ 0.2  0.30  0.521  0.9438  0.0271
+PASS floor, one-auction equilibrium p=0.2 D=0.3
+ 0.2  1.00  0.472  0.9721  0.0209
+PASS floor, one-auction equilibrium p=0.2 D=1.0
+     best-response gap 0.0104 after 14 iterations, E w = 0.9076
+ 0.5  0.05  0.204  0.7881  0.0026
+PASS floor, one-auction equilibrium p=0.5 D=0.05
+ 0.5  0.30  0.389  0.8350  0.0127
+PASS floor, one-auction equilibrium p=0.5 D=0.3
+ 0.5  1.00  0.353  0.9180  0.0099
+PASS floor, one-auction equilibrium p=0.5 D=1.0
+     best-response gap 0.0083 after 14 iterations, E w = 0.6778
+ 0.8  0.05  0.167  0.6336  0.0017
+PASS floor, one-auction equilibrium p=0.8 D=0.05
+ 0.8  0.30  0.319  0.7147  0.0078
+PASS floor, one-auction equilibrium p=0.8 D=0.3
+ 0.8  1.00  0.289  0.8583  0.0061
+PASS floor, one-auction equilibrium p=0.8 D=1.0
+     best-response gap 0.0099 after 10 iterations, E w = 0.5563
+ 1.0  0.05  0.150  0.5251  0.0013
+PASS floor, one-auction equilibrium p=1.0 D=0.05
+ 1.0  0.30  0.287  0.6301  0.0060
+PASS floor, one-auction equilibrium p=1.0 D=0.3
+ 1.0  1.00  0.260  0.8163  0.0047
+PASS floor, one-auction equilibrium p=1.0 D=1.0
+     best-response gap 0.0100 after 1 iterations, E w = 0.4998
+
+FAILURES: none

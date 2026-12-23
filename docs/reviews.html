@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reviews | The Price of Being Right</title>
-  <meta name="description" content="Review status of The Price of Being Right v35.3 and how to send a report.">
+  <meta name="description" content="Review status of The Price of Being Right v36.0 and how to send a report.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -31,6 +31,18 @@
 <div class="callout" style="border-left:4px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0;">
 <strong>Call for Community Review:</strong> This is an open research project with <strong>no external human referee reports so far</strong> (<code>[human-ref] = 0</code>; Lean 4 checks, numerical certificates and AI-assisted audits do not count as such). Mathematicians, financial economists, econometricians and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via <a href="https://github.com/sebthedoc/the-price-of-being-right/issues">GitHub Issues</a> or at <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
 </div>
+<aside class="callout review-callout" aria-label="How to review this monograph properly" style="border-left:4px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0;">
+<p><strong>How to review this monograph properly.</strong> This work spans 630 pages, 125 Lean 4 modules, and Python verification scripts. <strong>Uploading the PDF alone to a plain chat interface typically reads only the introduction and summary tables.</strong> Proper review requires an agent harness or a local repository checkout that can inspect full proofs and execute checks directly. Start with:</p>
+<ul>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/llms.txt"><code>llms.txt</code></a>: concise index of what is proved, certified, and open</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/monograph/src"><code>monograph/src/</code></a>: full LaTeX source (chapters, appendices, and bibliography)</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/claims_v360.json"><code>claims_v360.json</code></a>: structured headline claims, evidence tiers, and source bindings</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/LEAN_PROSE_BRIDGE.md"><code>LEAN_PROSE_BRIDGE.md</code></a>: exact boundary between each Lean 4 core and what remains in prose</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/Makefile"><code>Makefile</code></a>: one-command checks (<code>make verify-fast</code>, <code>make verify-docs</code>, <code>make verify-lean-scan</code>, <code>make verify-lean</code>, <code>make verify-certs</code>)</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/reviews/REVIEW_PROMPTS_V360.md">Review prompts</a></li>
+</ul>
+</aside>
+<p class="small-note doi-note"><strong>Zenodo DOI notice:</strong> DOI <a href="https://doi.org/10.5281/zenodo.25565265">10.5281/zenodo.25565265</a> currently points to an earlier archived edition rather than <code>v36.0</code>. Until a new Zenodo version is deposited, please verify the edition and SHA-256 digests against the <a href="https://github.com/sebthedoc/the-price-of-being-right/releases/tag/v36.0">GitHub Release</a> and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/MANIFEST_V360_PUBLIC.json"><code>MANIFEST_V360_PUBLIC.json</code></a>.</p>
 <h2>Where review would help most</h2>
 <ul>
 <li>The analytic proofs of the four laws and the disclosure theorems, which are prose.</li>
@@ -39,15 +51,15 @@
 <li>Prior literature that the targeted priority searches may have missed.</li>
 <li>Open items listed under <a href="results.html#scope">scope and open problems</a>.</li>
 </ul>
-<h2>AI referee statements on v35.3</h2>
-<p>None has been published yet. Final two-page AI statements on v35.3 are planned and will appear in the repository's <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/reviews"><code>reviews/</code></a> folder. They will be AI assessments, not human peer review.</p>
+<h2>AI referee statements on v36.0</h2>
+<p>None has been published yet. Final two-page AI statements on v36.0 are planned and will appear in the repository's <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/reviews"><code>reviews/</code></a> folder. They will be AI assessments, not human peer review.</p>
 <h2>How to send a report</h2>
 <p>Open an issue on <a href="https://github.com/sebthedoc/the-price-of-being-right/issues">GitHub Issues</a> or write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>. Please cite the theorem, certificate or page, say what you checked by running or re-deriving it and what you only read, and include a counterexample if you have one.</p>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v35.3.</span>
+      <span>Sebastian Sonntag, Tampere University. Edition v36.0.</span>
       <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span>
     </div>
   </footer>

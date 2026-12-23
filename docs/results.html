@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Main Results | The Price of Being Right</title>
-  <meta name="description" content="The four laws, disclosure reversal, stealth, verification timing and open problems of The Price of Being Right, edition v35.3.">
+  <meta name="description" content="The four laws, disclosure reversal, stealth, verification timing and open problems of The Price of Being Right, edition v36.0.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
   <main>
 <p class="kicker">Results synthesis</p>
 <h1>Main Results</h1>
-<p class="lead">The headline results of <em>The Price of Being Right</em>, edition v35.3, with the conditions under which each holds. Scope conditions are part of the statement.</p>
+<p class="lead">The headline results of <em>The Price of Being Right</em>, edition v36.0, with the conditions under which each holds. Scope conditions are part of the statement.</p>
 <nav class="subnav" aria-label="Core findings">
 <a href="finding-1-competition.html">1. Competition (Law III)</a>
 <a href="finding-2-invisibility.html">2. Invisibility (Theorem A)</a>
@@ -36,7 +36,7 @@
 <a href="finding-5-verification.html">5. Verification</a>
 </nav>
 <div class="stat-row">
-<div class="stat"><div class="stat-value">584 pp.</div><div class="stat-label">Monograph, v35.3</div></div>
+<div class="stat"><div class="stat-value">630 pp.</div><div class="stat-label">Monograph, v36.0</div></div>
 <div class="stat"><div class="stat-value">125 modules</div><div class="stat-label">Lean 4, 68,553 lines, 0 sorry</div></div>
 <div class="stat"><div class="stat-value">1.485x</div><div class="stat-label">Certified audit bracket ratio (previously 2.27)</div></div>
 <div class="stat"><div class="stat-value">0 human ref.</div><div class="stat-label">No external human review yet</div></div>
@@ -50,12 +50,13 @@
 <div class="claim-card" id="law-i"><p class="claim-title">Law I: the cost of information</p><p>In price-taking economies with any cancelling contracts, if information is valued only for the trades it supports (the instrumental-value hypothesis) and buyers hold date-by-date purchase rights, the buyers' aggregate risk tolerance times the squared Sharpe ratio of the price error is at least twice the expenditure on information.</p></div>
 <div class="claim-card" id="law-ii"><p class="claim-title">Law II: the free-information floor</p><p>Even free information leaves a positive error floor whenever a moving fundamental is observed through channels of finite capacity.</p></div>
 <div class="claim-card" id="law-iii"><p class="claim-title">Law III: strategic entry</p><p>With Gaussian values, observable entry at a research cost strictly between the two-insider and the one-insider profit, and continuation play in the affine Markov class, every pure-strategy Nash and sequential subgame-perfect equilibrium has exactly one strategic insider. With an exponentially distributed announcement date, one third of prior variance is still unresolved at the announcement in the limit of continuous trading.</p></div>
-<div class="claim-card" id="law-iv"><p class="claim-title">Law IV: the capacity-cost floor</p><p>When execution capacity is rented at a constant level in a stationary Gaussian market, time-averaged error is bounded below by a capacity envelope with a competition floor of twice the marginal capacity cost, and active price discovery ends discontinuously above an explicit spending threshold.</p></div>
+<div class="claim-card" id="law-iv"><p class="claim-title">Law IV: the capacity-cost floor</p><p>When execution capacity is rented at a constant level in a stationary Gaussian market, time-averaged error is bounded below by a capacity envelope with a competition floor of twice the marginal capacity cost, and active price discovery ends discontinuously above an explicit spending threshold. The 2<em>k</em> floor belongs to that contract: with capacity rented on demand the best reply to a linear price is a barrier policy, and the static floor for a Brownian fundamental, within deterministic-shape strategies, falls to 2<em>k</em>/3.</p></div>
 
 <h2>Further results</h2>
 <ul><li>A better public report can raise terminal pricing error by up to two thirds of prior variance.</li></ul>
 <ul>
 <li>A joint budget theorem places research cost, rented capacity and entry in one economy, where the floor strictly exceeds the sum of the single-cost floors.</li>
+<li>New in v36.0: the Law I instrumental-value hypothesis derived from preferences where it can be (with its failure cases), an unconditional price-error floor under hidden entry, Law IV with capacity rented on demand, and one batch equilibrium with research, capacity, deadline and free entry solved in the symmetric linear class. These are prose proofs with no Lean module.</li>
 <li>Order flow can be exactly uninformative about off-equilibrium deviations, and delayed verification loses power exponentially in the lag.</li>
 <li>At the benchmark calibration the long-horizon value of a secret audit date with a single bond is certified to lie in [0.0073977, 0.0109828], a bracket ratio of 1.485x (previously 2.27). The lower end is an interval certificate that takes the two-account bond theorem (Theorem F.49) as given.</li>
 <li>Exact discrete equilibrium with one insider and a binary value exists in one auction at any public belief, and in two auctions with a position limit in the first.</li>
@@ -74,7 +75,7 @@
 <tr><td><a href="finding-2-invisibility.html">Stealth (Theorem A)</a></td><td>Order flow has the exact law of noise: KL = TV = 0.</td><td>Analytic; scalar Lean cores</td><td>Global optimality of time-varying gains is open.</td></tr>
 <tr><td><a href="finding-2-invisibility.html#decay">Verification timing</a></td><td>Evidence in a terminal mark falls as <em>e</em><sup>&minus;<em>aD</em></sup>; the deterring bond grows as <em>e</em><sup><em>aD</em></sup>.</td><td>Analytic; Lean core</td><td>A necessary condition only.</td></tr>
 <tr><td><a href="finding-4-tails-and-stealth.html">Secret audit date</a></td><td>Benchmark long-horizon bracket [0.0073977, 0.0109828].</td><td>Interval certificates</td><td>Exact value unknown.</td></tr>
-<tr><td>Joint budget (Chapter 7)</td><td>Joint floor exceeds the sum of the cost floors; for a Brownian fundamental the ratio is at most 1.9051661, attained.</td><td>Analytic; Lean core</td><td>No equilibrium with all four costs is solved.</td></tr>
+<tr><td>Joint budget (Chapter 7)</td><td>Joint floor exceeds the sum of the cost floors; for a Brownian fundamental the ratio is at most 1.9051661, attained.</td><td>Analytic; Lean core</td><td>One batch equilibrium with all costs is solved in the symmetric linear class (numerical values, no interval certificate); the floor is not attained.</td></tr>
 <tr><td>Outside Gaussianity (Chapter 9)</td><td>One-insider continuous-time residual error at least 1/3, equality only for the normal law.</td><td>Analytic; Lean bounds</td><td>Binary dynamic duopoly existence is open.</td></tr>
 <tr><td>Local uniqueness (Appendix C)</td><td>Radius 0.10 (one insider), 0.045 (two), down to 0.0026 (ten).</td><td>Analytic; computer-assisted</td><td>Outside the ball is open for two or more.</td></tr>
 <tr><td>Hidden entry (Appendix A)</td><td>Positive error floor in every equilibrium.</td><td>Analytic; algebra in Lean</td><td>Existence only in restricted classes.</td></tr>
@@ -108,7 +109,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v35.3.</span>
+      <span>Sebastian Sonntag, Tampere University. Edition v36.0.</span>
       <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span>
     </div>
   </footer>

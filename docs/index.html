@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Price of Being Right | Limits of Market Efficiency</title>
-  <meta name="description" content="An open monograph on the quantitative limits of market efficiency, with Lean 4 algebraic and finite-state cores. Edition v35.3, 584 pages.">
+  <meta name="description" content="An open monograph on the quantitative limits of market efficiency, with Lean 4 algebraic and finite-state cores. Edition v36.0, 630 pages.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,23 +28,37 @@
 <h1>The Price of Being Right</h1>
 <p class="kicker">From Hypothesis to Quantitative Theory: The Limits of Market Efficiency</p>
 <p class="lead">For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark model of costly information. Grossman and Stiglitz (1980), Kyle (1985, 1989), and G&acirc;rleanu and Pedersen (2018) derived foundational pricing and error formulas inside specific Gaussian equilibrium models. What remained open was how far such limits hold as quantitative boundaries: across arbitrary cancelling contracts, strategic timing and entry, capacity-cost collapse thresholds, and off-equilibrium order-flow stealth.</p>
-<p class="lead">If prices cannot be fully informative when information is costly, how inefficient must they be? This monograph gives lower bounds that hold in every equilibrium of a stated class of economy. The v35.3 monograph covers the four laws, a joint budget theorem, disclosure reversal, the timing of verification with interval certificates, non-Gaussian and hidden-entry extensions, Lean 4 algebraic and finite-state cores, and descriptive market and filing diagnostics. Law I rests on an explicit instrumental-value hypothesis.</p>
+<p class="lead">If prices cannot be fully informative when information is costly, how inefficient must they be? This monograph gives lower bounds that hold in every equilibrium of a stated class of economy. The v36.0 monograph covers the four laws, a joint budget theorem, disclosure reversal, the timing of verification with interval certificates, non-Gaussian and hidden-entry extensions, Lean 4 algebraic and finite-state cores, and descriptive market and filing diagnostics. Law I rests on an explicit instrumental-value hypothesis.</p>
 <p class="lead">When traders pay to acquire information, they need a reason to do so: if information is valued only for the trades it supports, what can be earned from price errors must cover what is spent on finding them. This gives a lower bound on residual error.</p>
 <p class="lead">That residual error persists for structural reasons, not because markets are slowly clearing it out. A moving fundamental observed through channels of finite capacity leaves a positive error floor even when information is free. Informed trading moves prices against the trader and erodes the reward to entry, so that when research is costly, faster trading can leave a single insider in the market and, with a randomly dated announcement, one third of prior uncertainty unresolved. Building on inconspicuous trading in Kyle (1985) and Back (1992), some off-equilibrium strategies with positive rent leave public order flow with exactly the law of pure noise, while evidence from a later mark decays exponentially with the delay. And when spending on rented capacity passes an explicit threshold, a fold bifurcation switches active price discovery off and the pricing error jumps to the uninformed baseline.</p>
-<p class="hero-meta"><strong>Author:</strong> Sebastian Sonntag, Tampere University &middot; <strong>Edition:</strong> v35.3, 584 pp.</p>
-<p class="hero-actions" style="margin:0.85rem 0 0.5rem;"><a href="./the-price-of-being-right-v35.3.pdf" style="display:inline-block; padding:0.65rem 1.2rem; background:var(--accent); color:#fff; border-radius:var(--radius); font-weight:600; text-decoration:none;">Download Monograph PDF</a></p>
-<p class="small-note">3,851,606 bytes. SHA-256 <code style="word-break:break-all;">91d62a5440f880c068662c15caec4be844ee79cbbfe7fde9f0bcf416851475f5</code></p>
+<p class="hero-meta"><strong>Author:</strong> Sebastian Sonntag, Tampere University &middot; <strong>Edition:</strong> v36.0, 630 pp.</p>
+<p class="hero-actions" style="margin:0.85rem 0 0.5rem;"><a href="./the-price-of-being-right-v36.0.pdf" style="display:inline-block; padding:0.65rem 1.2rem; background:var(--accent); color:#fff; border-radius:var(--radius); font-weight:600; text-decoration:none;">Download Monograph PDF</a></p>
+<p class="small-note">4,107,841 bytes. SHA-256 <code style="word-break:break-all;">951cfb62b27e75559fea3f4657d4e1d37e4c6b3de074870d494b59cf3921e869</code></p>
 <p class="hero-repo" style="margin:0 0 1.25rem; font-size:0.95rem;"><strong>GitHub repository (code, Lean 4, certificates):</strong> <a href="https://github.com/sebthedoc/the-price-of-being-right">https://github.com/sebthedoc/the-price-of-being-right</a> &middot; <strong>DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25565265">10.5281/zenodo.25565265</a></p>
+
+<p class="small-note doi-note"><strong>Zenodo DOI notice:</strong> DOI <a href="https://doi.org/10.5281/zenodo.25565265">10.5281/zenodo.25565265</a> currently points to an earlier archived edition rather than <code>v36.0</code>. Until a new Zenodo version is deposited, please verify the edition and SHA-256 digests against the <a href="https://github.com/sebthedoc/the-price-of-being-right/releases/tag/v36.0">GitHub Release</a> and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/MANIFEST_V360_PUBLIC.json"><code>MANIFEST_V360_PUBLIC.json</code></a>.</p>
+
+<aside class="callout review-callout" aria-label="How to review this monograph properly" style="border-left:4px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0;">
+<p><strong>How to review this monograph properly.</strong> This work spans 630 pages, 125 Lean 4 modules, and Python verification scripts. <strong>Uploading the PDF alone to a plain chat interface typically reads only the introduction and summary tables.</strong> Proper review requires an agent harness or a local repository checkout that can inspect full proofs and execute checks directly. Start with:</p>
+<ul>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/llms.txt"><code>llms.txt</code></a>: concise index of what is proved, certified, and open</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/monograph/src"><code>monograph/src/</code></a>: full LaTeX source (chapters, appendices, and bibliography)</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/claims_v360.json"><code>claims_v360.json</code></a>: structured headline claims, evidence tiers, and source bindings</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/LEAN_PROSE_BRIDGE.md"><code>LEAN_PROSE_BRIDGE.md</code></a>: exact boundary between each Lean 4 core and what remains in prose</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/Makefile"><code>Makefile</code></a>: one-command checks (<code>make verify-fast</code>, <code>make verify-docs</code>, <code>make verify-lean-scan</code>, <code>make verify-lean</code>, <code>make verify-certs</code>)</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/reviews/REVIEW_PROMPTS_V360.md">Review prompts</a></li>
+</ul>
+</aside>
 
 <div class="callout" style="border-left:4px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0;">
 <strong>Call for Community Review:</strong> This is an open research project with <strong>no external human referee reports so far</strong> (<code>[human-ref] = 0</code>; Lean 4 checks, numerical certificates and AI-assisted audits do not count as such). Mathematicians, financial economists, econometricians and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via <a href="https://github.com/sebthedoc/the-price-of-being-right/issues">GitHub Issues</a> or at <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
 </div>
 
 <div class="stat-row">
-<div class="stat"><div class="stat-value">584 pp.</div><div class="stat-label">Monograph, edition v35.3</div></div>
+<div class="stat"><div class="stat-value">630 pp.</div><div class="stat-label">Monograph, edition v36.0</div></div>
 <div class="stat"><div class="stat-value">68,553 lines</div><div class="stat-label">125 Lean 4 modules, 0 sorry</div></div>
 <div class="stat"><div class="stat-value">3,860 decls</div><div class="stat-label">Theorem and lemma source declarations; 9,744 compiled constants audited</div></div>
-<div class="stat"><div class="stat-value">151/151 refs</div><div class="stat-label">Cited keys matched to bibliography entries</div></div>
+<div class="stat"><div class="stat-value">167/167 refs</div><div class="stat-label">Cited keys matched to bibliography entries</div></div>
 </div>
 
 <h2>From a famous paradox to quantitative laws</h2>
@@ -56,7 +70,7 @@
 <div class="claim-card" id="law-i"><p class="claim-title">Law I: the cost of information</p><p>In price-taking economies with any cancelling contracts, if information is valued only for the trades it supports (the instrumental-value hypothesis) and buyers hold date-by-date purchase rights, the buyers' aggregate risk tolerance times the squared Sharpe ratio of the price error is at least twice the expenditure on information.</p></div>
 <div class="claim-card" id="law-ii"><p class="claim-title">Law II: the free-information floor</p><p>Even free information leaves a positive error floor whenever a moving fundamental is observed through channels of finite capacity.</p></div>
 <div class="claim-card" id="law-iii"><p class="claim-title">Law III: strategic entry</p><p>With Gaussian values, observable entry at a research cost strictly between the two-insider and the one-insider profit, and continuation play in the affine Markov class, every pure-strategy Nash and sequential subgame-perfect equilibrium has exactly one strategic insider. With an exponentially distributed announcement date, one third of prior variance is still unresolved at the announcement in the limit of continuous trading.</p></div>
-<div class="claim-card" id="law-iv"><p class="claim-title">Law IV: the capacity-cost floor</p><p>When execution capacity is rented at a constant level in a stationary Gaussian market, time-averaged error is bounded below by a capacity envelope with a competition floor of twice the marginal capacity cost, and active price discovery ends discontinuously above an explicit spending threshold.</p></div>
+<div class="claim-card" id="law-iv"><p class="claim-title">Law IV: the capacity-cost floor</p><p>When execution capacity is rented at a constant level in a stationary Gaussian market, time-averaged error is bounded below by a capacity envelope with a competition floor of twice the marginal capacity cost, and active price discovery ends discontinuously above an explicit spending threshold. The 2<em>k</em> floor belongs to that contract: with capacity rented on demand the best reply to a linear price is a barrier policy, and the static floor for a Brownian fundamental, within deterministic-shape strategies, falls to 2<em>k</em>/3.</p></div>
 
 <h2>Four implications of the theory</h2>
 <div class="claim-card">
@@ -72,6 +86,10 @@
 <h2>Further results</h2>
 <ul>
 <li>A joint budget theorem places research cost, rented capacity and entry in one economy, where the floor strictly exceeds the sum of the single-cost floors.</li>
+<li>New in v36.0: one batch equilibrium with research, capacity, a deadline and free entry is solved in the symmetric linear class. On 27 grid points its error is 1.017 to 2.588 times the joint floor (median 1.477); the values are numerical, without an interval certificate.</li>
+<li>New in v36.0: the instrumental-value hypothesis of Law I is derived from preferences where it can be, and the cases where it fails are stated.</li>
+<li>New in v36.0: with capacity rented on demand the capacity fold persists for deterministic-shape posteriors, while the competition floor changes.</li>
+<li>New in v36.0: under hidden entry every equilibrium has a positive price-error floor (0.272 of prior variance when the entry cost equals the profit ceiling).</li>
 <li>Order flow can be exactly uninformative about off-equilibrium deviations, and delayed verification loses power exponentially in the lag.</li>
 <li>At the benchmark calibration the long-horizon value of a secret audit date with a single bond is certified to lie in [0.0073977, 0.0109828], a bracket ratio of 1.485x (previously 2.27). The lower end is an interval certificate that takes the two-account bond theorem (Theorem F.49) as given.</li>
 <li>Exact discrete equilibrium with one insider and a binary value exists in one auction at any public belief, and in two auctions with a position limit in the first.</li>
@@ -82,6 +100,7 @@
 <ul>
 <li>Uniqueness in the strategic and capacity laws is mainly within linear or affine strategy classes (for one insider it extends to certain smooth Markov pricing rules and discrete-time classes), and the one-insider result requires that entry be publicly observed.</li>
 <li>The linear one-shot equilibrium is locally unique in a weighted norm with computer-assisted radius 0.10 for one insider and 0.045 for two. Uniqueness outside that ball is open for two or more insiders.</li>
+<li>For a Brownian fundamental, a positive Law IV floor over all privately adapted strategies is open.</li>
 <li>Under hidden entry, existence is proved in capped strategy classes and, without a cap, only for one potential insider and a single auction.</li>
 <li>For binary values, the duopoly rent order one third comes from a formal expansion. The proved rate is one sixth, under two one-sided structural hypotheses.</li>
 <li>For Gaussian noise trades and one insider, exact discrete existence beyond the Gaussian value is proved only for the binary cases above. Three or more auctions, two auctions without a first-auction position limit, general laws and convergence as the period length vanishes are open.</li>
@@ -120,11 +139,11 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Directory</th><th>Contents</th></tr></thead>
 <tbody>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/monograph"><code>monograph/</code></a></td><td>The v35.3 PDF.</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/monograph"><code>monograph/</code></a></td><td>The v36.0 PDF and its LaTeX source.</td></tr>
 <tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/lean"><code>lean/</code></a></td><td>The 125-module Lean 4 tree.</td></tr>
 <tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification"><code>verification/</code></a></td><td>Certificate generators, records and checkers.</td></tr>
 <tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/docs"><code>docs/</code></a></td><td>This static, tracker-free companion site and a copy of the PDF.</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/reviews"><code>reviews/</code></a></td><td>Reserved for AI referee statements on the current edition; none yet.</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/reviews"><code>reviews/</code></a></td><td>Review prompts, and reserved for AI referee statements on the current edition; none yet.</td></tr>
 </tbody>
 </table></div>
 
@@ -159,7 +178,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v35.3.</span>
+      <span>Sebastian Sonntag, Tampere University. Edition v36.0.</span>
       <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span>
     </div>
   </footer>

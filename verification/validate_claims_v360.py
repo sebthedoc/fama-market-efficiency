@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Validate claims_v360.json and LEAN_PROSE_BRIDGE.md. Exit code 0 means every check passed.
+
+Checks: JSON schema, unique IDs, resolvable cross-references, Lean paths and declaration
+names against the Lean tree, the edition, labels and numbers against the monograph build,
+every ledger label resolved, no home-directory paths, no em dashes, no process words.
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+CLASSES = ["lean-core", "interval-cert", "analytic-prose", "numeric", "open"]
+STR, STRS = {"type": "string", "minLength": 1}, {"type": "array", "items": {"type": "string"}}
+MODS = {"type": "array", "items": {"type": "object", "required": ["path", "declarations"], "additionalProperties": False,
+        "properties": {"path": {"type": "string", "pattern": r"^lean/.+\.lean$"}, "declarations": STRS}}}
+BASE = {"id": {"type": "string", "pattern": r"^FAMA-"}, "title": {"type": "string"}, "statement": STR,
+        "evidence_class": {"enum": CLASSES}, "lean_modules": MODS}
+
+
+def record(required, extra):
+    return {"type": "object", "required": ["id", "record_type", "statement", "evidence_class", "lean_modules"] + required,
+            "properties": dict(BASE, **extra)}
+
+
+SCHEMA = {
+    "type": "object",
+    "required": ["schema_version", "edition", "evidence_classes", "global_not_claimed", "headlines", "statements",
+                 "open_problems", "lean_inventory"],
+    "properties": {
+        "schema_version": STR, "edition": STR, "global_not_claimed": STRS,
+        "headlines": {"type": "array", "items": record(
+            ["labels", "key_hypotheses", "evidence_note", "lean_proves", "prose_gap", "depends_on", "not_claimed", "open", "statement_ids"],
+            {"labels": STRS, "key_hypotheses": STRS, "evidence_note": STR, "lean_proves": {"type": "string"}, "prose_gap": STR,
+             "depends_on": STRS, "not_claimed": STRS, "open": STRS, "statement_ids": STRS})},
+        "statements": {"type": "array", "items": record(
+            ["kind", "chapter_file", "labels", "key_hypotheses", "prose_gap", "depends_on", "parent_headlines", "not_claimed"],
+            {"kind": STR, "chapter_file": STR, "labels": STRS, "key_hypotheses": STRS, "prose_gap": STR,
+             "depends_on": STRS, "parent_headlines": STRS, "not_claimed": STRS})},
+        "open_problems": {"type": "array", "items": record(["title", "chapter_file"], {})},
+        "lean_inventory": {"type": "array", "items": {"type": "object",
+            "required": ["path", "library", "theorem_lemma_count", "used_by"],
+            "properties": {"path": STR, "library": STR, "theorem_lemma_count": {"type": "integer"}, "used_by": STRS}}},
+    },
+}
+TYPES = {"object": dict, "array": list, "string": str, "integer": int}
+
+
+def check_schema(value, schema, where, errors):
+    """The subset of JSON Schema used above, so that no third-party package is needed."""
+    if "type" in schema and not isinstance(value, TYPES[schema["type"]]):
+        errors.append("%s: expected %s" % (where, schema["type"]))
+        return
+    if "enum" in schema and value not in schema["enum"]:
+        errors.append("%s: %r not in %s" % (where, value, schema["enum"]))
+    if "pattern" in schema and not re.search(schema["pattern"], value):
+        errors.append("%s: %r does not match %s" % (where, value, schema["pattern"]))
+    if len(value if "minLength" in schema else "x") < schema.get("minLength", 0):
+        errors.append("%s: too short" % where)
+    for key in schema.get("required", []):
+        if key not in value:
+            errors.append("%s: missing %s" % (where, key))
+    for key, sub in schema.get("properties", {}).items():
+        if isinstance(value, dict) and key in value:
+            check_schema(value[key], sub, "%s.%s" % (where, key), errors)
+    if schema.get("additionalProperties") is False:
+        errors += ["%s: unexpected %s" % (where, k) for k in set(value) - set(schema["properties"])]
+    if "items" in schema:
+        for i, item in enumerate(value):
+            check_schema(item, schema["items"], "%s[%d]" % (where, i), errors)
+
+
+def declared(source, name):
+    code = re.sub(r"/-.*?-/|--[^\n]*", "", source, flags=re.S)
+    pat = r"\b(?:theorem|lemma|def|abbrev|structure)\s+(?:[\w']+\.)*%s(?![\w'])" % re.escape(name)
+    return re.search(pat, code) is not None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dir", default=str(REPO), help="directory holding claims_v360.json and LEAN_PROSE_BRIDGE.md")
+    ap.add_argument("--src", default=str(REPO / "monograph" / "src"),
+                    help="monograph source directory; theorem numbers are checked only if it holds a built main.aux")
+    ap.add_argument("--lean-root", default=str(REPO / "lean"))
+    a = ap.parse_args()
+    out, repo = Path(a.dir), Path(a.lean_root).parent
+    errors = []
+    doc = json.loads((out / "claims_v360.json").read_text())
+    check_schema(doc, SCHEMA, "$", errors)
+
+    records = doc["headlines"] + doc["statements"] + doc["open_problems"]
+    ids = [r["id"] for r in records]
+    errors += ["duplicate id %s" % i for i in sorted({i for i in ids if ids.count(i) > 1})]
+    known = set(ids)
+    for r in records:
+        for field in ("depends_on", "parent_headlines", "statement_ids"):
+            errors += ["%s.%s: unknown id %s" % (r["id"], field, x) for x in r.get(field, []) if x not in known]
+
+    sources, n_decl, n_path = {}, 0, 0
+    mentioned = [(r["id"], m["path"], m["declarations"]) for r in records for m in r["lean_modules"]]
+    mentioned += [("lean_inventory", m["path"], []) for m in doc["lean_inventory"]]
+    md = (out / "LEAN_PROSE_BRIDGE.md").read_text()
+    mentioned += [("LEAN_PROSE_BRIDGE.md", p, []) for p in re.findall(r"`(lean/[^`]+\.lean)`", md)]
+    for owner, path, decls in mentioned:
+        file = repo / path
+        n_path += 1
+        if not file.is_file():
+            errors.append("%s: dangling Lean path %s" % (owner, path))
+            continue
+        text = sources.setdefault(path, file.read_text())
+        for d in decls:
+            n_decl += 1
+            if not declared(text, d):
+                errors.append("%s: %s not declared in %s" % (owner, d, path))
+    on_disk = {"lean/" + p.relative_to(repo / "lean").as_posix() for d in ("modules", "cited")
+               for p in (repo / "lean" / d).rglob("*.lean") if ".lake" not in p.parts}
+    listed = {m["path"] for m in doc["lean_inventory"]}
+    errors += ["module missing from inventory: %s" % p for p in sorted(on_disk - listed)]
+
+    src = Path(a.src)
+    if not (src / "main.tex").is_file():
+        errors.append("monograph source not found; pass --src")
+    else:
+        main_tex = (src / "main.tex").read_text()
+        want = re.search(r"^% Edition (v[0-9.]+)", main_tex, re.M).group(1)
+        if doc["edition"] != want or ("edition %s)" % want) not in md:
+            errors.append("edition mismatch: source is %s" % want)
+        aux = src / "main.aux"
+        if aux.is_file():
+            nums = dict(re.findall(r"\\newlabel\{([^}]+)\}\{\{([^{}]*)\}", aux.read_text(errors="replace")))
+            known_labels = set(nums)
+        else:
+            nums = None
+            print("NOTE no main.aux: labels checked against the source, theorem numbers not checked")
+            known_labels = set()
+            for tex in (src / "chapters").glob("*.tex"):
+                known_labels |= set(re.findall(r"\\label\{([^}]*)\}", tex.read_text()))
+        for r in doc["headlines"] + doc["statements"]:
+            errors += ["%s: label %s not in the source" % (r["id"], x) for x in r["labels"] if x not in known_labels]
+        for r in doc["headlines"]:
+            if not r["statement_ids"] and not r["chapter_files"] and not r["labels"]:
+                errors.append("%s: no place in the source" % r["id"])
+        for r in doc["headlines"] if nums is not None else []:
+            if r["numbers"] != {x: nums.get(x) for x in r["labels"] if x in nums}:
+                errors.append("%s: numbers differ from main.aux" % r["id"])
+        for r in doc["statements"] if nums is not None else []:
+            if r["labels"] and r["number"] != nums.get(r["labels"][0]):
+                errors.append("%s: number differs from main.aux" % r["id"])
+        inputs = re.findall(r"\\input\{chapters/([^}]+?)(?:\.tex)?\}", main_tex)
+        env = re.compile(r"\\begin\{(?:theorem|proposition|lemma|corollary|certificate|numresult|result)\}(?:(?!\\end\{).)*?\\label\{([^}]*)\}", re.S)
+        have = {x for r in doc["statements"] for x in r["labels"]}
+        for name in inputs:
+            tex = re.sub(r"(?<!\\)%.*", "", (src / "chapters" / (name + ".tex")).read_text())
+            errors += ["statement missing from register: %s (%s)" % (x, name) for x in env.findall(tex) if x not in have]
+
+    process = ("Wa" + "ve", "UNVER" + "IFIED")
+    for name in ("claims_v360.json", "LEAN_PROSE_BRIDGE.md"):
+        text = (out / name).read_text()
+        errors += ["%s: process word %s" % (name, w) for w in process if w in text]
+
+    home, dashes = "/" + "Users/", ("\u2014", "-" * 3)
+    public = [out / "claims_v360.json", out / "LEAN_PROSE_BRIDGE.md", Path(__file__).resolve()]
+    for file in public:
+        name, text = file.name, file.read_text()
+        if home in text:
+            errors.append("%s: home-directory path leak" % name)
+        if dashes[0] in text:
+            errors.append("%s: em dash" % name)
+        if name == "claims_v360.json" and (dashes[1] in text or "\\u2014" in text):
+            errors.append("%s: TeX or escaped em dash" % name)
+
+    for e in errors:
+        print("FAIL", e)
+    print("records: %d headline, %d statement, %d open; Lean path mentions %d, declaration checks %d, inventory %d"
+          % (len(doc["headlines"]), len(doc["statements"]), len(doc["open_problems"]), n_path, n_decl, len(listed)))
+    print("PASS" if not errors else "FAILED with %d errors" % len(errors))
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

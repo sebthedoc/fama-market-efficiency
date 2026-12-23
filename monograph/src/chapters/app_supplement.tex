@@ -1,0 +1,1155 @@
+\chapter{Supplementary results}\label{app:supplement}
+
+% ===== module ha =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\providecommand{\Nn}{}\renewcommand{\Nn}{\mathcal{N}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\noindent
+This appendix collects four supplements to the main chapters.
+Section~\ref{ha:app:audit} proves the first-order law for a mark taken at
+a secret uniform date that Chapter~\ref{sec:timing} states without
+derivation (Remark~5.16). Section~\ref{ha:app:dev} records two numerical
+values on deterrence against nonlinear deviations, which complement the
+certificates of Section~\ref{sec:timing:cert}; they are computer
+certificates and recorded values, and are not theorems.
+Section~\ref{ha:app:ncsr} reports a robustness check on
+Table~\ref{tab:emp-active} of Chapter~\ref{ch:empirical}.
+Section~\ref{ha:app:ree} constructs discontinuous rational expectations
+equilibria in a multi-asset economy; it is independent of the rest of the
+book and uses its own notation. Further proved complements are collected
+in Appendix~\ref{app:complements}.
+
+\section{A secret uniform audit date}\label{ha:app:audit}
+
+Theorem~5.14 of Chapter~\ref{sec:timing} shows that a mark at the known
+terminal date does not reduce the long-run rent. This section answers the
+corresponding question for a mark at a secret date: under a split budget,
+the rent falls linearly in the sanction rate $z$ to first order, and the
+slope is an explicit total-variation distance. The result is proved for
+deterministic gain schedules and for the strictly additive split of the
+sanction. The case of gain schedules adapted to public order flow, and
+the single undivided bond of Section~\ref{sec:timing:bond}, are not
+covered. Related problems of enforcement are studied by
+\citet{demarzofishmanhagerty1998} for the regulation of insider trading
+and by \citet{eeckhoutpersicotodd2010} for random crackdowns, and in the
+inspection games surveyed by \citet{avenhausvonstengelzamir2002}; the
+proof below uses the fixed-interval smoother of
+\citet{rauchtungstriebel1965}. A targeted literature search found no
+earlier statement of the two-sided first-order law
+\eqref{ha:eq:twosided} of Theorem~\ref{ha:thm:unif}. To our knowledge it
+is new.
+
+\subsection{Setting and statement}
+The market, the posted price, the payoff $\Pi(x;l)$, the recommended
+strategy $x^0$, the functions $l_u,b_u,J$, the maximiser $w$ of $J$ and
+the gain $G(v)=J(w)-J(v)$ are those of Definitions~5.1, 5.2 and 5.5 and
+Lemma~5.3 of Chapter~\ref{sec:timing}:
+\[
+ d\mu_t=-a\mu_t\,dt+\sqrt{\Sigma}\,dW^\mu_t,\quad
+ dQ_t=x_t\,dt+\sigma\,dW^z_t,\quad
+ \mu_0\sim\Nn(0,v_0),
+\]
+\[
+ dp_t=-ap_t\,dt+l_t\,dQ_t,\qquad
+ \dot V_t=\Sigma-2aV_t-\sigma^2l_t^2,\quad V_0=v_0,
+\]
+with $l_u=\sqrt{\Sigma-2au}/\sigma$, $b_u=\sigma^2l_u/u$ and
+$J(u)=\sigma^2l_u-\sigma^4l_u^2/(2Tu)-kT$. Throughout this section
+$a,\Sigma,\sigma,T,k,\tau>0$ and $f\ge0$ are fixed,
+$0<\underline v<v_0$, $L\ge l_{v_0}$, and $I\subset(v_0,w)$ is a compact
+interval such that $b_v<T$ and $J(v)>f$ for every $v\in I$. Thus
+Assumption~5.4 holds for every $v\in I$. The flow budget satisfies
+$C\ge\max_{v\in I}C_{\mathrm{flow}}(v)$ with
+$C_{\mathrm{flow}}(v)=\sigma^2(l_v-l_w)/2$.
+
+The audit date $S$ is uniform on $(0,H)$, independent of
+$(\mu_0,W^\mu,W^z,\zeta)$ and of the trader's randomisation, and it is
+not observed by the trader. The mark is $Y_S=\mu_S+\tau\zeta$ with
+$\zeta\sim\Nn(0,1)$ independent of every admissible strategy, as in
+Definition~5.1. A mechanism $(l,F_{\mathrm{flow}},F_{\mathrm{mark}})$
+consists of a deterministic measurable gain schedule $0\le l_t\le L$ with
+$\underline v\le V_t\le v$ on $[0,H]$, a charge
+$0\le F_{\mathrm{flow}}\le HC$ that is a measurable function of
+$Q_{[0,H]}$ only, and a charge $0\le F_{\mathrm{mark}}\le Hz$ that is a
+measurable function of $(Q_{[0,H]},S,Y_S)$, such that
+$\Pi(x^0;l)-\E_0F\ge fH$ with $F=F_{\mathrm{flow}}+F_{\mathrm{mark}}$.
+The sum is an equality: the flow account may not be spent on the mark.
+This is Definition~5.5 with the terminal mark $Y_H$ replaced by
+$(S,Y_S)$. The rent is
+\[
+ R_H(v,z)=\inf\frac1H\Bigl[\sup_x\bigl(\Pi(x;l)-\E_xF\bigr)
+ -\bigl(\Pi(x^0;l)-\E_0F\bigr)\Bigr],
+\]
+the infimum over these mechanisms and the supremum over admissible $x$.
+The dependence on $C$ is suppressed.
+
+For $u\in\{w\}\cup I$ put $d_u=a+\sigma^2l_u^2/u$,
+\[
+ g_u(r)=l_ue^{-ar}\mathbf 1_{\{r>0\}}+l_ue^{d_ur}\mathbf 1_{\{r<0\}},
+ \qquad s_u^2=\tau^2+u-\frac{\sigma^2l_u^2}{2d_u}.
+\]
+The function $g_u$ is the kernel of the stationary two-sided smoother of
+$\mu$ at error variance $u$, and $s_u^2-\tau^2$ is its error variance.
+Let $B$ be a two-sided standard Brownian motion,
+$m_u(s)=\sigma\int_{\R}g_u(s-t)\,dB_t$, write $\varphi_q$ for the centred
+Gaussian density with standard deviation $q$, and put
+\[
+ \delta_v(y)=\varphi_{s_w}\bigl(y-m_w(0)\bigr)
+ -\varphi_{s_v}\bigl(y-m_v(0)\bigr),\qquad
+ M(v)=\E\int_{\R}\delta_v(y)^+\,dy .
+\]
+Thus $M(v)=\E\,\TV\bigl(\Nn(m_w(0),s_w^2),\Nn(m_v(0),s_v^2)\bigr)$ is
+the expected total variation distance between the stationary conditional
+laws of the mark, given the same order flow, under the invisible
+deviation at $w$ and under the recommended behaviour at $v$. For
+$\kappa>0$ let $\psi_\kappa(r)=\min\{1,\max\{0,r/\kappa\}\}$ and
+\[
+ M_\kappa(v)=\E\int_{\R}\psi_\kappa\bigl(\delta_v(y)\bigr)\,
+ \delta_v(y)\,dy .
+\]
+
+\begin{theorem}[first-order law for a secret audit date]\label{ha:thm:unif}
+Under the assumptions of this subsection there are constants
+$c,A_1,C_1$ and, for every $\kappa>0$, constants
+$\Lambda_\kappa,C_\kappa$, none depending on $v\in I$, on $z$ or on $H$,
+and for every $z_1<\min_I(J-f)$ a horizon $H_0(z_1)\ge1$, such that for
+all $v\in I$, $0<z\le z_1$ and $H\ge H_0(z_1)$
+\begin{equation}\label{ha:eq:twosided}
+ -\bigl(M(v)-M_\kappa(v)\bigr)-\frac{T\Lambda_\kappa^2}{2}\,z
+ -\frac{C_\kappa}{\sqrt H}\Bigl(1+\frac1z\Bigr)
+ \ \le\ \frac{G(v)-R_H(v,z)}{z}-M(v)
+ \ \le\ \frac{A_1^2}{4c}\,z+\frac{C_1}{zH}.
+\end{equation}
+Moreover $M_\kappa\uparrow M$ uniformly on $I$ as $\kappa\downarrow0$.
+Consequently
+\[
+ \lim_{z\downarrow0}\ \limsup_{H\to\infty}\ \sup_{v\in I}
+ \left|\frac{G(v)-R_H(v,z)}{z}-M(v)\right|=0 .
+\]
+\end{theorem}
+
+The order of limits is essential to the statement: the horizon tends to
+infinity at fixed $z$, and then $z$ tends to zero. The constants in
+\eqref{ha:eq:twosided} are not small ($\Lambda_\kappa$ is of order
+$1/\kappa$), so the theorem identifies the slope at $z=0$ and gives no
+useful bound at a sanction rate of practical size.
+
+At the benchmark calibration of Remark~5.17 with $I=[0.18,0.22]$,
+$\underline v=0.10$ and $\tau=0.10$, the hypotheses hold and
+\[
+ M(0.18)=0.28535707,\qquad M(0.20)=0.2557250026,\qquad
+ M(0.22)=0.22779814
+\]
+(quadrature at 30 digits; these are rounded evaluations and not interval
+enclosures). There $s_w^2=0.2612860930$ and $s_{0.20}^2=0.1163829787$. A
+mark at the known terminal date has zero long-run value by
+Theorem~5.14(3), whereas a mark at a secret date has the positive
+first-order value $M(v)$ per unit of sanction rate.
+
+\subsection{Facts used from Chapter~\ref{sec:timing}}
+Let $m$ solve $dm_t=-am_t\,dt+l_w\,dQ_t$, $m_0=0$, and put $y=\mu-m$,
+$h=b_w^2/(4aT)$.
+\begin{enumerate}
+\item[(F1)] (Theorem~5.6.) For every admissible $x$ and every
+ $\mathcal F^Q$-adapted $p$ with $\E\int_0^Hp_t^2dt<\infty$, taking
+ expectations in \eqref{eq:vt:charge} and dropping $-h\,\E y_H^2$,
+ \[
+ \E\int_0^H\Bigl[x_t(\mu_t-p_t)-\frac{x_t^2}{2T}-kT\Bigr]dt
+ \le HJ(w)+hv_0-\frac{\E\int_0^H(x_t-b_wy_t)^2dt}{2T}
+ +\E\int_0^H(m_t-p_t)\,dQ_t .
+ \]
+\item[(F2)] (Proposition~5.7 and Corollary~5.10.) For $l\equiv l_v$ let
+ $B_H=\int_0^H(m_t-p_t)\,dQ_t$. Then $B_H$ is a measurable function of
+ $Q_{[0,H]}$, $B_H^+\le HC_{\mathrm{flow}}(v)$ on every path,
+ $\E_0B_H^+\le\beta_v\sqrt H$ with
+ $\beta_v=\sigma^2(l_v-l_w)/(2\sqrt{2a})$, and
+ $\Pi(x^0;l_v)\ge HJ(v)-K_v$ with
+ $K_v=\sigma^4l_v^2\log(v/v_0)/(4aTv)$.
+\item[(F3)] (Theorem~5.9.) With $c=\min_{v\in I}c(v)>0$ and
+ $K_0=\max_{v\in I}K_0(v)$, every gain schedule with
+ $\underline v\le V_t\le v$ satisfies
+ $\Pi(x^0;l)\le HJ(v)+K_0-c\int_0^H[(v-V_t)+(l_t-l_v)^2]\,dt$.
+\item[(F4)] (Lemma~5.8.) For a gain $\tilde l:[0,H]\to[0,L]$ with
+ variance path $\tilde W$ bounded away from zero and filter $\tilde m$,
+ the strategy $x_t=\alpha_t(\mu_t-\tilde m_t)$,
+ $\alpha_t=\sigma^2\tilde l_t/\tilde W_t$, is admissible,
+ $(\mu,\tilde m,Q)$ is jointly Gaussian,
+ $\tilde m_t=\E[\mu_t\mid\mathcal F^Q_t]$,
+ $\tilde W_t=\operatorname{Var}(\mu_t\mid\mathcal F^Q_t)$, $Q/\sigma$ is
+ an $\mathcal F^Q$-Brownian motion on $[0,H]$, and
+ $\E[x_t(\mu_t-p_t)]=\sigma^2\tilde l_t$,
+ $\E x_t^2=\sigma^4\tilde l_t^2/\tilde W_t$ for every adapted
+ square-integrable $p$. For $\tilde l\equiv l_w$ the variance is
+ $W_t=w+(v_0-w)e^{-2at}\in[v_0,w)$, and the resulting strategy $x^w$
+ satisfies $\Pi(x^w;l)\ge HJ(w)-K_w$ for every gain schedule $l$, with
+ $K_w=\sigma^4l_w^2\log(w/v_0)/(4aTw)$ (the computation in the proof of
+ Lemma~5.12(4) with $t_s=H$).
+\end{enumerate}
+The constants $K_v$, $\beta_v$, $c(v)$, $K_0(v)$ are continuous in $v$,
+hence bounded on $I$.
+
+\subsection{Two-sided kernels}
+Fix a target $u\in\{w\}\cup I$ and a gain schedule $l$ with
+$0\le l_t\le L$ and $\underline v\le V_t\le u$ on $[0,H]$, and consider
+the strategy of (F4) with $\tilde l=l$, $\tilde W=V$. For $u=v\in I$
+this is the recommended strategy $x^0$ of a mechanism; for $u=w$ and
+$l\equiv l_w$ it is $x^w$. Put $d_r=a+\sigma^2l_r^2/V_r$ (a function of
+time, to be distinguished from the constant $d_u$) and, for
+$s\in[0,H]$,
+\[
+ K_s(t)=\begin{cases}
+ l_te^{-a(s-t)},&0\le t\le s,\\[2pt]
+ l_t\,\dfrac{V_s}{V_t}\,e^{-\int_s^td_r\,dr},&s<t\le H,
+ \end{cases}
+ \qquad K_s(t)=0\ \text{ for }t\notin[0,H].
+\]
+
+\begin{lemma}[fixed-interval smoother]\label{ha:lem:smoother}
+Under the strategy above, the conditional law of $\mu_s$ given
+$Q_{[0,H]}$ is Gaussian with mean $\int_0^HK_s(t)\,dQ_t$ and variance
+$V_s-\sigma^2\int_s^HK_s(t)^2\,dt$.
+\end{lemma}
+
+\begin{proof}
+This is the fixed-interval smoother of \citet{rauchtungstriebel1965} in
+innovation form; the short argument is as follows. By (F4), $(\mu,Q)$ is
+jointly Gaussian and $Q/\sigma$ is a Brownian motion in $\mathcal F^Q$,
+so the closed linear span of $\{Q_t:t\le H\}$ in $L^2$ is
+$\{\int_0^Hc\,dQ:c\in L^2[0,H]\}$ and
+$\E[\mu_s\mid Q_{[0,H]}]=\int_0^HK\,dQ$ for the kernel $K$ determined by
+$\sigma^2\int_0^HKc\,dt=\E[\mu_s\int_0^Hc\,dQ]$ for all $c$. For $c$
+supported in $[0,s]$ the right side equals
+$\E[p_s\int_0^sc\,dQ]=\sigma^2\int_0^sl_te^{-a(s-t)}c_t\,dt$, because
+$p_s=\E[\mu_s\mid\mathcal F^Q_s]=\int_0^sl_te^{-a(s-t)}dQ_t$. For $c$
+supported in $(s,H]$, the increments of $W^z$ after $s$ are independent
+of $\mu_s$, so
+$\E[\mu_s\int_s^Hc\,dQ]=\int_s^Hc_t\alpha_t\,\E[\mu_se_t]\,dt$ with
+$e=\mu-p$ and $\alpha_t=\sigma^2l_t/V_t$. Since $p_s$ is
+$\mathcal F^Q_t$-measurable and $\E[e_t\mid\mathcal F^Q_t]=0$,
+$\E[\mu_se_t]=\E[e_se_t]$. The error solves
+$de_t=-d_te_t\,dt+\sqrt\Sigma\,dW^\mu_t-l_t\sigma\,dW^z_t$, hence
+$\E[e_se_t]=V_s\exp(-\int_s^td_r\,dr)$ and
+$K(t)=\alpha_tV_s\sigma^{-2}\exp(-\int_s^td_r\,dr)=K_s(t)$. The
+conditional variance is deterministic and equals
+$\E(\mu_s-p_s)^2-\E(\int_s^HK_s\,dQ)^2=V_s-\sigma^2\int_s^HK_s^2\,dt$,
+because $\int_s^HK_s\,dQ$ is the projection of $\mu_s-p_s$ on the span
+of the increments of $Q$ after $s$.
+\end{proof}
+
+Put
+\[
+ \Delta_H(u)=\frac1H\int_0^H\bigl[(u-V_t)+(l_t-l_u)^2\bigr]dt .
+\]
+
+\begin{lemma}[kernel perturbation]\label{ha:lem:kernel}
+For every target $u$ and every schedule as above
+\[
+ \frac1H\int_0^H\|K_s-g_u(s-\cdot)\|_{L^2(\R)}^2\,ds
+ \le C_K\bigl(\Delta_H(u)+H^{-1}\bigr),
+\]
+where the constant $C_K$ depends only on
+$(a,\sigma,\underline v,w,L,\min I)$.
+\end{lemma}
+
+\begin{proof}
+Outside $[0,H]$ the difference equals $-g_u(s-t)$. Its squared norm there
+is $l_u^2e^{-2as}/(2a)+l_u^2e^{-2d_u(H-s)}/(2d_u)$, whose average over
+$s\in[0,H]$ is at most $l_u^2(4a^2H)^{-1}+l_u^2(4d_u^2H)^{-1}$. For
+$t\le s$ the difference is $(l_t-l_u)e^{-a(s-t)}$, and integrating in
+$s$ first gives at most $(2a)^{-1}\int_0^H(l_t-l_u)^2dt$. For $t>s$ write
+$D=\int_s^td_r\,dr$ and split the difference as
+\[
+ \frac{V_s}{V_t}(l_t-l_u)e^{-D}
+ +l_u\frac{V_s-V_t}{V_t}e^{-D}
+ +l_u\bigl(e^{-D}-e^{-d_u(t-s)}\bigr).
+\]
+Since $d_r\ge a$ and $d_u\ge a$, both exponentials are at most
+$e^{-a(t-s)}$, and $V_s/V_t\le w/\underline v$. The first term is then
+bounded as for $t\le s$, with the additional factor
+$(w/\underline v)^2$. In the second,
+$|V_s-V_t|\le(u-V_s)+(u-V_t)$ because both variances are at most $u$,
+and $(u-V)^2\le(w-\underline v)(u-V)$, so its contribution is at most
+$2l_u^2(w-\underline v)(a\underline v^2)^{-1}\int_0^H(u-V_t)\,dt$. In
+the third,
+$|e^{-D}-e^{-d_u(t-s)}|\le e^{-a(t-s)}\int_s^tf_r\,dr$ with
+\[
+ f_r=|d_r-d_u|\le\alpha_1|l_r-l_u|+\alpha_2(u-V_r),\qquad
+ \alpha_1=\frac{\sigma^2(L+l_u)}{\underline v},\quad
+ \alpha_2=\frac{\sigma^2l_u^2}{\underline v\,u}.
+\]
+By the Cauchy--Schwarz inequality,
+$(\int_s^tf)^2\le(t-s)\int_s^tf^2$, and
+\[
+ \iint_{\alpha,\beta\ge0}(\alpha+\beta)e^{-2a(\alpha+\beta)}
+ \,d\alpha\,d\beta=\frac1{4a^3}
+\]
+with $\alpha=r-s$, $\beta=t-r$ shows that the integral over $s$ and $t$
+is at most $(4a^3)^{-1}\int_0^Hf_r^2dr$, and
+$f_r^2\le2\alpha_1^2(l_r-l_u)^2+2\alpha_2^2(w-\underline v)(u-V_r)$.
+Adding the pieces with $(x_1+x_2+x_3)^2\le3(x_1^2+x_2^2+x_3^2)$ and
+using $l_u\le l_{\min I}$, $u\ge\min I$ proves the claim.
+\end{proof}
+
+For a target $u$ and a schedule as above write
+$\nu_s=\Nn\bigl(\int_0^HK_s\,dQ,\ \tau^2+V_s-\sigma^2\int_s^HK_s^2dt\bigr)$
+for the conditional law of the mark $Y_s$ given $Q_{[0,H]}$
+(Lemma~\ref{ha:lem:smoother} and the independence of $\zeta$). By (F4),
+$Q=\sigma B$ on $[0,H]$ for a Brownian motion $B$, which is extended to a
+two-sided one; let $\nu^\infty_s=\Nn(m_u(s),s_u^2)$ be the stationary
+law built on the same $B$.
+
+\begin{lemma}[stationary approximation of the mark]\label{ha:lem:stat}
+There is a constant $A_0$, depending only on
+$(a,\sigma,\tau,\underline v,w,L,\min I)$, such that for every target
+$u$ and every schedule as above
+\[
+ \frac1H\int_0^H\E\,\TV\bigl(\nu_s,\nu_s^\infty\bigr)\,ds
+ \le A_0\sqrt{\Delta_H(u)+H^{-1}} .
+\]
+\end{lemma}
+
+\begin{proof}
+For Gaussian laws with variances $q_1\ge q_2\ge\tau^2$, Pinsker's
+inequality and $x-\log(1+x)\le x^2/2$ for $x\ge0$ give
+\[
+ \TV\bigl(\Nn(m_1,q_1),\Nn(m_2,q_2)\bigr)
+ \le\frac12\Bigl[\frac{(q_1-q_2)^2}{2\tau^4}
+ +\frac{(m_1-m_2)^2}{\tau^2}\Bigr]^{1/2}
+ \le c_\tau\bigl(|m_1-m_2|+|q_1-q_2|\bigr)
+\]
+with $c_\tau=\max\{1/(2\tau),1/(2\sqrt2\,\tau^2)\}$. Both variances here
+are at least $\tau^2$. By the It\^o isometry the expected difference of
+the means is at most $\sigma\|K_s-g_u(s-\cdot)\|_{L^2(\R)}$. The
+difference of the variances is at most
+\[
+ (u-V_s)+\sigma^2\|K_s-g_u(s-\cdot)\|_{L^2(\R)}
+ \bigl(\|K_s\|_{L^2(s,\infty)}+\|g_u(s-\cdot)\|_{L^2(s,\infty)}\bigr),
+\]
+and the last factor is bounded by a constant, since
+$0\le K_s(t)\le(w/\underline v)Le^{-a(t-s)}$ for $t>s$. Average over $s$,
+apply Jensen's inequality and Lemma~\ref{ha:lem:kernel}, and note that
+$H^{-1}\int_0^H(u-V_s)\,ds\le((w-\underline v)\Delta_H(u))^{1/2}$.
+\end{proof}
+
+For a schedule $l$ with target $v\in I$, let $\TV_H(l)$ be the total
+variation distance between the laws of $(Q_{[0,H]},S,Y_S)$ under $x^w$
+and under $x^0$.
+
+\begin{lemma}\label{ha:lem:tv}
+With $A_1$ depending only on the quantities named in
+Lemma~\ref{ha:lem:stat} and on $v_0$,
+$|\TV_H(l)-M(v)|\le A_1\sqrt{\Delta_H(v)+H^{-1}}$.
+\end{lemma}
+
+\begin{proof}
+Under both strategies $Q/\sigma$ is a Brownian motion on $[0,H]$ by
+(F4), and $S$ is independent and uniform, so the laws of
+$(Q_{[0,H]},S)$ coincide and $\TV_H(l)$ is the average over $s$ of the
+expected total variation distance between the two conditional laws
+$\nu_s^{(w)}$ and $\nu_s^{(v)}$ of the mark, evaluated on the same path.
+By stationarity of the increments of $B$,
+$M(v)=\E\,\TV(\nu_s^{\infty,(w)},\nu_s^{\infty,(v)})$ for every $s$. The
+triangle inequality gives
+\[
+ \bigl|\TV(\nu_s^{(w)},\nu_s^{(v)})
+ -\TV(\nu_s^{\infty,(w)},\nu_s^{\infty,(v)})\bigr|
+ \le\TV(\nu_s^{(w)},\nu_s^{\infty,(w)})
+ +\TV(\nu_s^{(v)},\nu_s^{\infty,(v)}).
+\]
+Apply Lemma~\ref{ha:lem:stat} to $(u,l)=(v,l)$ and to
+$(u,l)=(w,l_w)$. In the second case the variance is
+$W_t=w+(v_0-w)e^{-2at}$ and
+$\Delta_H(w)=H^{-1}\int_0^H(w-W_t)\,dt\le(w-v_0)/(2aH)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{ha:thm:unif}}
+\emph{Upper bound in \eqref{ha:eq:twosided}: no mechanism does much
+better than $zM(v)$.} Fix a mechanism for $v\in I$ and test the
+deviation $x^w$. By (F4) the law of $Q_{[0,H]}$ under $x^w$ is the Wiener
+law scaled by $\sigma$, as under $x^0$, so the expectations of
+$F_{\mathrm{flow}}$ coincide. This is the step that uses the additive
+split. Since $0\le F_{\mathrm{mark}}\le Hz$ is a function of
+$(Q_{[0,H]},S,Y_S)$,
+$\E_{x^w}F_{\mathrm{mark}}-\E_0F_{\mathrm{mark}}\le Hz\,\TV_H(l)$. With
+(F3), (F4) and Lemma~\ref{ha:lem:tv}, and writing
+$\Delta=\Delta_H(v)$, the bracket in the definition of $R_H$ divided by
+$H$ is at least
+\[
+ G(v)+c\Delta-zM(v)-zA_1\sqrt{\Delta+H^{-1}}-\frac{K_0+K_w}{H}.
+\]
+Since $cq-zA_1\sqrt q\ge-z^2A_1^2/(4c)$ for $q=\Delta+H^{-1}\ge0$, and
+the mechanism is arbitrary,
+\[
+ R_H(v,z)\ge G(v)-zM(v)-\frac{A_1^2z^2}{4c}-\frac{K_0+K_w+c}{H},
+\]
+which is the right inequality of \eqref{ha:eq:twosided} with
+$C_1=K_0+K_w+c$. If no mechanism exists, $R_H=+\infty$ and the
+inequality holds trivially.
+
+\emph{Lower bound in \eqref{ha:eq:twosided}: a mechanism that nearly
+attains $zM(v)$.} Take $l\equiv l_v$, $F_{\mathrm{flow}}=B_H^+$ and
+$F_{\mathrm{mark}}=Hz\phi$ with
+\[
+ \phi=\Psi\bigl(Y_S,\hat m_w(S),\hat m_v(S)\bigr),\qquad
+ \Psi(y,\xi,\xi')=\psi_\kappa\bigl(\varphi_{s_w}(y-\xi)
+ -\varphi_{s_v}(y-\xi')\bigr),
+\]
+where $\hat m_u(s)=\int_0^Hg_u(s-t)\,dQ_t$. The kernel $g_u(s-\cdot)$ is
+of bounded variation on $[0,H]$, so $\hat m_u(s)$ is defined on every
+continuous path by integration by parts and is a measurable function of
+$(Q_{[0,H]},s)$. The schedule is admissible because
+$V_t=v+(v_0-v)e^{-2at}\in[v_0,v)$, and $0\le B_H^+\le HC$ by (F2). By
+(F2) and $0\le\phi\le1$,
+\begin{equation}\label{ha:eq:obedient}
+ \Pi(x^0;l_v)-\E_0F\ge HJ(v)-K_v-\beta_v\sqrt H-Hz\,\E_0\phi
+ \ge H\bigl(J(v)-z\bigr)-K_v-\beta_v\sqrt H ,
+\end{equation}
+so the participation constraint holds for all $v\in I$ and all
+$z\le z_1<\min_I(J-f)$ as soon as
+$H(\min_I(J-f)-z_1)\ge\max_IK_v+\max_I\beta_v\sqrt H$, which defines
+$H_0(z_1)$.
+
+\emph{Step 1: reduction to a reference strategy.} Let $x$ be any
+admissible strategy, $\upsilon_t=x_t-b_wy_t$ and
+$\mathsf e=H^{-1}\E\int_0^H\upsilon_t^2\,dt$. On the same probability
+space let $x^r=b_w(\mu-m^r)$, where $m^r$ is the gain-$l_w$ filter,
+started at zero, of the order flow $Q^r$ generated by $x^r$ with the
+same $W^z$. The strategy $x^r$ does not depend on $x$. The noise cancels
+in $Q-Q^r$, and $x-x^r=\upsilon-b_w(m-m^r)$, so
+\[
+ d(m-m^r)_t=-d_w(m-m^r)_t\,dt+l_w\upsilon_t\,dt,\qquad m_0-m^r_0=0,
+\]
+because $a+l_wb_w=d_w$. Young's convolution inequality gives
+$\|m-m^r\|_{L^2[0,H]}\le(l_w/d_w)\|\upsilon\|_{L^2[0,H]}$ and therefore
+$\|x-x^r\|_{L^2[0,H]}\le(1+b_wl_w/d_w)\|\upsilon\|_{L^2[0,H]}$ on every
+path. The mark $Y_S$ is the same in both systems, since $\mu$, $\zeta$
+and $S$ are exogenous. The function $\Psi$ is Lipschitz in $\xi$ and
+$\xi'$ with constants $(\kappa s_w^2\sqrt{2\pi\mathrm e})^{-1}$ and
+$(\kappa s_v^2\sqrt{2\pi\mathrm e})^{-1}$, because
+$\sup|\varphi_q'|=(q^2\sqrt{2\pi\mathrm e})^{-1}$. Since $S$ is uniform
+and independent of both strategies,
+\begin{align*}
+ \E\bigl|\hat m_u(S)[Q]-\hat m_u(S)[Q^r]\bigr|
+ &\le\frac1H\,\E\int_0^H\!\!\int_0^H|g_u(s-t)|\,|x_t-x^r_t|\,dt\,ds\\
+ &\le\|g_u\|_{L^1(\R)}\Bigl(\frac1H\,\E\|x-x^r\|_{L^2[0,H]}^2\Bigr)^{1/2}.
+\end{align*}
+Hence
+\begin{equation}\label{ha:eq:lip}
+ \bigl|\E_x\phi-\E_{x^r}\phi\bigr|\le\Lambda_\kappa\sqrt{\mathsf e},
+ \qquad
+ \Lambda_\kappa=\frac{1+b_wl_w/d_w}{\kappa\sqrt{2\pi\mathrm e}}
+ \Bigl(\frac{\|g_w\|_{L^1}}{s_w^2}
+ +\max_{v\in I}\frac{\|g_v\|_{L^1}}{s_v^2}\Bigr),
+\end{equation}
+with $\|g_u\|_{L^1}=l_u(1/a+1/d_u)$. By (F1) with $p$ the posted price
+of $l\equiv l_v$, by $B_H\le B_H^+$, and by \eqref{ha:eq:lip},
+\[
+ \frac{\Pi(x;l_v)-\E_xF}{H}\le J(w)+\frac{hv_0}{H}
+ -\frac{\mathsf e}{2T}-z\bigl(\E_{x^r}\phi-\Lambda_\kappa
+ \sqrt{\mathsf e}\bigr)
+ \le J(w)+\frac{hv_0}{H}-z\,\E_{x^r}\phi
+ +\frac{T\Lambda_\kappa^2z^2}{2}.
+\]
+The right side does not depend on $x$. With the first inequality of
+\eqref{ha:eq:obedient},
+\begin{equation}\label{ha:eq:upperR}
+ R_H(v,z)\le G(v)-z\bigl(\E_{x^r}\phi-\E_0\phi\bigr)
+ +\frac{T\Lambda_\kappa^2z^2}{2}
+ +\frac{hv_0+K_v}{H}+\frac{\beta_v}{\sqrt H}.
+\end{equation}
+
+\emph{Step 2: from the reference strategy to the invisible deviation.}
+Apply \eqref{ha:eq:lip} to $x=x^w$. Its filter $m$ is the filter of
+(F4), so $y=\mu-m$ has variance $W_t$ and
+$\upsilon_t=(\sigma^2l_w/W_t-b_w)y_t$, whence
+\[
+ \E\upsilon_t^2=\frac{\sigma^4l_w^2(w-W_t)^2}{w^2W_t}
+ \le\frac{\sigma^4l_w^2(w-v_0)^2}{w^2v_0}\,e^{-4at},
+ \qquad
+ \mathsf e\le\frac{\sigma^4l_w^2(w-v_0)^2}{4aw^2v_0H}.
+\]
+Thus $\E_{x^r}\phi\ge\E_{x^w}\phi-C_2\Lambda_\kappa H^{-1/2}$ with a
+constant $C_2$.
+
+\emph{Step 3: the stationary limit.} Under $x^w$ and under $x^0$ the
+order flow is $\sigma$ times a Brownian motion $B$, extended to a
+two-sided one, and Lemma~\ref{ha:lem:smoother} applies with targets
+$u=w$ and $u=v$. For either strategy,
+\[
+ \E_{x^u}\phi=\frac1H\int_0^H\E\int_{\R}
+ \Psi\bigl(y,\hat m_w(s),\hat m_v(s)\bigr)\,\nu^{(u)}_s(dy)\,ds ,
+\]
+and the same function of $B$ appears under both. Compare this with
+\[
+ P_u=\E\int_{\R}\Psi\bigl(y,m_w(s),m_v(s)\bigr)\,\nu^{\infty,(u)}_s(dy),
+\]
+which does not depend on $s$. Replacing $\nu^{(u)}_s$ by
+$\nu^{\infty,(u)}_s$ costs at most $\E\,\TV(\nu^{(u)}_s,
+\nu^{\infty,(u)}_s)$ because $0\le\Psi\le1$, and the average over $s$ is
+at most $A_0\sqrt{\Delta_H(u)+H^{-1}}$ by Lemma~\ref{ha:lem:stat}. For
+both schedules $l\equiv l_v$ and $l\equiv l_w$ the variance path is
+$u+(v_0-u)e^{-2at}$, so $\Delta_H(u)\le(w-v_0)/(2aH)$. Replacing
+$\hat m_{u'}(s)$ by $m_{u'}(s)$, $u'\in\{w,v\}$, costs at most the
+Lipschitz constant of $\Psi$ times
+$\E|\hat m_{u'}(s)-m_{u'}(s)|\le\sigma\|g_{u'}(s-\cdot)
+\mathbf 1_{\R\setminus[0,H]}\|_{L^2}$, whose square has average over $s$
+at most $\sigma^2l_{u'}^2(2a^2H)^{-1}$ by the first step of the proof of
+Lemma~\ref{ha:lem:kernel}. Hence
+$|\E_{x^u}\phi-P_u|\le C_3(1+\kappa^{-1})H^{-1/2}$ for $u\in\{w,v\}$,
+uniformly on $I$. Finally, by the definitions of $\Psi$ and $\delta_v$
+and stationarity,
+\[
+ P_w-P_v=\E\int_{\R}\psi_\kappa\bigl(\delta_v(y)\bigr)\,\delta_v(y)\,dy
+ =M_\kappa(v).
+\]
+Steps 2 and 3 give
+$\E_{x^r}\phi-\E_0\phi\ge M_\kappa(v)-C_4(1+\kappa^{-1})H^{-1/2}$.
+Inserting this into \eqref{ha:eq:upperR}, dividing by $z$ and collecting
+the terms of order $H^{-1/2}$ (for $H\ge1$) gives the left inequality of
+\eqref{ha:eq:twosided}.
+
+\emph{Step 4: uniform convergence of $M_\kappa$.} For fixed $y$ and
+$\omega$, $\psi_\kappa(\delta)\delta$ increases to $\delta^+$ as
+$\kappa\downarrow0$, so $M_\kappa(v)\uparrow M(v)$ by monotone
+convergence. The maps $r\mapsto r^+$ and $r\mapsto\psi_\kappa(r)r$ are
+Lipschitz with constants $1$ and $2$, so for $v,v'\in I$
+\[
+ |M_\kappa(v)-M_\kappa(v')|\le2\,\E\int_{\R}|\delta_v-\delta_{v'}|\,dy
+ \le4c_\tau\bigl(\sigma\|g_v-g_{v'}\|_{L^2(\R)}+|s_v^2-s_{v'}^2|\bigr),
+\]
+and the same bound holds for $M$. Both functions are therefore
+continuous on $I$, and Dini's theorem gives uniform convergence.
+
+\emph{Conclusion.} In \eqref{ha:eq:twosided} take the supremum over
+$v\in I$, let $H\to\infty$ at fixed $z$ and $\kappa$, then
+$z\downarrow0$, then $\kappa\downarrow0$. \qed
+
+\begin{remark}[status and scope]\label{ha:rem:unifscope}
+(a) The argument does not use the benchmark calibration; it uses
+Assumption~5.4 uniformly on $I$.
+
+(b) Three hypotheses are essential to the proof. The gain schedule is
+deterministic: Lemma~\ref{ha:lem:smoother} and (F3) are stated for
+deterministic $l$. The split is additive: with a single charge
+$0\le F\le H(C+z)$ the test of $x^w$ no longer gives the upper bound in
+\eqref{ha:eq:twosided}, because the charge $F=HC\,\mathbf 1_E$, with $E$
+an event attaining $\TV_H(l)$, lowers the payoff of $x^w$ relative to
+$x^0$ by $HC\,\TV_H(l)$ even at $z=0$. That case is the single-bond
+problem of Section~\ref{sec:timing:bond}, where Certificate~5.22 records
+a positive deterrence gain for the undivided bond. The flow budget
+satisfies $C\ge\max_IC_{\mathrm{flow}}$: otherwise the mechanism of the
+lower bound is not available.
+
+(c) The theorem identifies the slope at $z=0$ after $H\to\infty$. It
+does not determine $G(v)-R_H(v,z)$ at a fixed positive $z$. At the
+benchmark, $\Lambda_\kappa=19.81/\kappa$, and at $v=0.20$ the term
+$T\Lambda_\kappa^2z/2$ in \eqref{ha:eq:twosided} is smaller than $M(v)$
+only for $z<1.7\times10^{-4}\kappa^2$. In particular the value at the
+slack $z=C-C_{\mathrm{flow}}(v)$ of the benchmark budget $C=0.05$ is not
+determined by the theorem.
+
+(d) For gain schedules adapted to $\mathcal F^Q$, including
+discontinuous ones, the kernel perturbation argument of
+Lemma~\ref{ha:lem:kernel} has not been carried out, and the statement is
+open.
+\end{remark}
+
+\section{Deterrence thresholds for particular deviations}\label{ha:app:dev}
+
+Certificate~5.24 of Chapter~\ref{sec:timing} concerns a sanction
+calibrated against causal linear deviations, and Remark~5.26(3) notes
+that it says nothing about nonlinear ones. This section records what is
+known for nonlinear deviations in the stationary version of the same
+problem: one finite-amplitude certificate and one first-order value. The
+two numbers have different meanings and are not comparable as
+thresholds.
+
+For probability laws $P,P'$ and $\gamma\ge1$ let
+$E_\gamma(P\|P')=\sup_E\bigl[P(E)-\gamma P'(E)\bigr]$ (the hockey-stick
+divergence; $E_1$ is the total variation distance).
+
+\begin{lemma}\label{ha:lem:thr}
+Let $\mathsf A_0$ and $\mathsf A_x$ be the laws of the audit record under
+recommended behaviour and under a deviation $x$ with excess profit rate
+$g$. Let $0\le\varphi\le z$ be a sanction rate, a measurable function of
+the record, whose mean under $\mathsf A_0$ is at most $\mathsf B$. If
+$\varphi$ deters $x$, that is
+$g\le\E_{\mathsf A_x}\varphi-\E_{\mathsf A_0}\varphi$, then for every
+$\gamma\ge1$
+\[
+ z\,E_{\gamma}(\mathsf A_x\|\mathsf A_0)\ge g-(\gamma-1)\mathsf B .
+\]
+\end{lemma}
+
+\begin{proof}
+$g\le\E_{\mathsf A_x}\varphi-\gamma\,\E_{\mathsf A_0}\varphi
++(\gamma-1)\,\E_{\mathsf A_0}\varphi
+\le zE_{\gamma}(\mathsf A_x\|\mathsf A_0)+(\gamma-1)\mathsf B$,
+since $0\le\varphi/z\le1$.
+\end{proof}
+
+At the benchmark with $v=0.20$ and $\tau=0.10$ the budget for the
+obedient charge is $\mathsf B=J(v)-f=0.069676862997\ldots$ The number
+\[
+ z_B^\ast=7.643619099702771732\ldots,\qquad\text{attained at }
+ \gamma-1=\kappa^\ast=11.0164909322697\ldots,
+\]
+is the stationary sanction size of Certificate~5.24. It is calibrated
+against the Hardy class $H^2(\mathbf C_+)$ of causal stationary linear
+Gaussian deviations: by an analytic frontier computation evaluated at
+high precision it is the smallest sanction size at which the bound of
+Lemma~\ref{ha:lem:thr} permits deterrence of every deviation in that
+class, and $\kappa^\ast$ is the value of $\gamma-1$ at which the frontier
+is attained. Minimality within the class has not been enclosed in
+interval arithmetic. The number is a statement about the linear class
+only. It is not the minimax value of the sanction problem over all
+admissible deviations, and Certificate~\ref{ha:cert:nonlin} shows that
+nonlinear deviations require strictly more. (The letter $\kappa^\ast$ is
+the notation of Certificate~5.24 and is unrelated to the smoothing
+parameter $\kappa$ of Section~\ref{ha:app:audit}.)
+
+\begin{certificate}[a finite-amplitude nonlinear deviation above
+$z_B^\ast$]\label{ha:cert:nonlin}
+Consider the stationary economy on a two-sided observation tape, an
+audit window of length $1$ with a secret uniform date, and the following
+deviation of finite amplitude. A two-state stationary linear Gaussian
+component of size $\epsilon_{\mathrm{lin}}=1.5\times10^{-6}$ is taken
+along the first-order direction of the linear frontier at
+$\kappa^\ast$. To it is added, on the window $[0,1)$, the bounded
+nonlinear impulse
+\[
+ c(e_0)=-10^{-7}\tanh(0.30\,e_0),
+\]
+where $e_0$ is the estimation error of the obedient filter at time $0$.
+With $\gamma=1+\epsilon_{\mathrm{lin}}\kappa^\ast$, outward-rounded
+interval arithmetic at $60$ decimal digits on $1{,}154$ cells encloses
+the quantities of Lemma~\ref{ha:lem:thr} for this deviation (the exact
+payoff of the linear component including its second-order loss, a bound
+on the cross term between the two components, and an upper bound on
+$E_\gamma$) and gives
+\[
+ z\ \ge\ 7.643677702\ \ >\ \ z_B^\ast=7.643619099\ldots
+\]
+The margin is $5.86\times10^{-5}$.
+\end{certificate}
+
+The content is qualitative. In this stationary setting, a sanction of
+size $z_B^\ast$ with obedient mean at most $\mathsf B$ cannot deter this
+deviation, so a sanction calibrated on linear deviations is too small.
+The relative gap is below $10^{-5}$. The statement is confined to this
+calibration, this window, the stationary two-sided tape and this
+amplitude; no finite-horizon version from a non-stationary start has
+been certified. The reduction from the deviation and its record law to
+the enclosed quantities is implemented in the generating program and is
+not reproduced as a proof here, as for the certificates of
+Section~\ref{sec:timing:cert}. A second program repeated the component
+bounds, replaced one Cauchy--Schwarz constant by a larger one (the value
+$7.643677702$ includes that correction; the uncorrected value is
+$7.643677962$) and re-added the stored cell-by-cell enclosures without
+recomputing them.
+
+The certificate does not contradict Certificate~5.24. That certificate
+is a finite-horizon test at $H=160$ on the linear class with a
+recalibrated sanction; the present one concerns a nonlinear deviation on
+a stationary tape with a window of length $1$. The two share only the
+stationary constants $z_B^\ast$ and $\kappa^\ast$.
+
+\begin{remark}[a first-order value that is not a threshold]
+\label{ha:rem:tangent}
+For a one-parameter family of deviations of amplitude $\epsilon$ along a
+direction $\chi$, the ratio of Lemma~\ref{ha:lem:thr} has a formal
+first-order limit as $\epsilon\to0$, in which the likelihood ratio of
+the record is replaced by its tangent score. For odd directions with
+vanishing linear (first-chaos) component this first-order ratio has been
+enclosed in interval arithmetic: for
+$\chi(e)=e\exp(-e^2/(2R^2))$ minus its linear projection, $R=1.84$, the
+enclosure is $[7.771223,\,7.776023]$, and for $\chi(e)=\tanh(0.30\,e)$
+minus its linear projection it is $[7.769393,\,7.773477]$. As for
+Certificate~\ref{ha:cert:nonlin}, the reduction to the enclosed
+quantities is implemented in the generating program and is not
+reproduced as a proof here, and the two enclosures are recorded from its
+output without an independent recomputation. The number
+$7.771223$ is therefore a lower bound for a first-order quantity. It is
+not a finite-amplitude statement: turning it into a threshold for an
+actual deviation requires a bound on the law of the full record under a
+nonlinear deviation of positive amplitude, for which the filtering error
+is no longer Gaussian, and no such bound has been obtained for these
+directions (after removal of the linear projection they are unbounded).
+The only finite-amplitude statement available is
+Certificate~\ref{ha:cert:nonlin}, with its margin of
+$5.86\times10^{-5}$. Whether the minimal sanction size against all
+admissible deviations lies near $7.6437$, near $7.77$ or elsewhere is
+open. A first-order problem in two Gaussian coordinates, with one
+sanction required to deter every bounded odd direction, is solved
+exactly in Section~\ref{cb:sec:ceil}: at the benchmark its smallest cap
+is about $226.13$ (Theorem~\ref{cb:thm:ceil}, Numerical
+result~\ref{cb:num:zstar}), and for the single linear direction it
+returns $z_B^\ast$. That value is again a first-order one and not a
+threshold for a deviation of positive amplitude.
+\end{remark}
+
+\section{Robustness note: strict benchmark matching}\label{ha:app:ncsr}
+
+Table~\ref{tab:emp-active} of Section~\ref{sec:emp-ncsr} reports mean
+net active returns of fund share classes against the additional style
+index of Form N-CSR filings. Those means are computed on all rows,
+including rows that are not uniquely linked to an index and are paired
+by filing order (Section~\ref{sec:emp-linkage}). An earlier parse of a
+separate sample of $110$ filings used a stricter rule: a share class is
+matched to an index only through a shared class identifier, or when its
+trust reports a single additional index whose values agree across the
+trust. No fallback across funds is used. The rule matched $789$ of
+$6{,}511$ share-class by horizon rows, from $29$ trusts.
+Table~\ref{ha:tab:strict} reports the equity and bond rows among them.
+
+\begin{table}[ht]
+\centering
+\caption{Mean net active return against the additional style index
+under strict matching, sample of 110 filings. $n$ rows, $G$ trusts,
+trust-clustered $t$-statistics. The six cells contain $315$ of the $789$
+matched rows; the other $474$ lie outside the equity and bond cells at
+the three horizons and are not tabulated.}\label{ha:tab:strict}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Mandate & Horizon & $n$ & $G$ & Net active (pp) & $t$ \\
+\midrule
+Equity & 1Y & 80 & 13 & $-2.37$ & $-1.35$ \\
+Equity & 5Y & 80 & 13 & $+0.26$ & $+0.40$ \\
+Equity & 10Y & 73 & 13 & $+0.46$ & $+1.17$ \\
+Bond & 1Y & 33 & 4 & $-0.20$ & $-0.18$ \\
+Bond & 5Y & 33 & 4 & $-0.10$ & $-0.17$ \\
+Bond & 10Y & 16 & 3 & $+0.05$ & $+0.11$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+None of the six means differs significantly from zero, whereas
+Table~\ref{tab:emp-active} reports $-2.75$, $-1.71$, $-0.62$ for equity
+and $-1.19$, $-0.89$, $-0.53$ for bonds, all significant. The comparison
+does not refute the main table. The strict sample is a small and
+selected subset of a different and smaller collection of filings, it has
+between $3$ and $13$ clusters per cell, and its confidence intervals are
+wide. The $95\%$ intervals implied by the reported means and
+$t$-statistics, with $G-1$ degrees of freedom, are about $[-6.2,1.4]$,
+$[-1.2,1.7]$ and $[-0.4,1.3]$ for equity at one, five and ten years. The
+first contains the main-table mean $-2.75$; the second and third
+exclude $-1.71$ and $-0.62$. The three bond intervals contain the
+corresponding main-table means. On the same strict
+sample the broad-index comparison retains a large negative ten-year
+equity mean ($-2.77$, $t=-5.16$, $n=246$, $G=34$), so the sample is not
+uninformative in general. The conclusion is limited: the negative
+style-index means of Table~\ref{tab:emp-active} have not been shown to
+be robust to the linkage rule, and they should be recomputed on the
+uniquely linked rows of the main panel ($6{,}693$ of $8{,}731$ style
+rows, Table~\ref{tab:emp-linkage}) before they are relied on. Both
+samples contain surviving funds only.
+
+\section{Discontinuous equilibria with several assets}\label{ha:app:ree}
+
+The price function of a noisy rational expectations economy need not be
+unique. For one risky asset, \citet{palvolgyiventer2015} construct a
+continuum of discontinuous equilibria in which the price reveals on
+which side of a linear cut the signal lies. For the multi-asset economy
+with contingent claims of \citet{chabakauri2022}, whose equilibrium with
+continuous prices is unique, the existence of such equilibria is left
+open (in a footnote of that paper). This section constructs them
+(Theorems~\ref{ha:thm:cut} and~\ref{ha:thm:cutlarge}), characterises
+within the class of continuous cuts when they can exist
+(Proposition~\ref{ha:prop:contcut}), and shows that no equilibrium is
+fully revealing (Theorem~\ref{ha:thm:fr}). The linear-cut construction
+is that of \citet{palvolgyiventer2015}; what is added is the reduction
+of the multi-asset problem to one dimension and the conditions under
+which it succeeds. Existence and uniqueness of equilibrium in a
+class of noisy rational expectations models outside the normal case are
+established by \citet{breondrish2015}. A targeted literature search,
+which included the works citing \citet{chabakauri2022}, found no
+construction of discontinuous equilibria with several assets and no
+earlier statement of Theorems~\ref{ha:thm:cut}, \ref{ha:thm:cutlarge}
+and~\ref{ha:thm:fr} or of Proposition~\ref{ha:prop:contcut}. To our
+knowledge they are new; the search was not exhaustive.
+
+The notation of this section is that of \citet{chabakauri2022} and is
+independent of the rest of the book: $w$, $Q$, $z$, $s$, $k$, $h$, $D$,
+$R$ and $\Gamma$ below are not the objects that carry these letters in
+other chapters.
+
+\subsection{Economy}
+The economy is the complete-market case of
+\citet{chabakauri2022}. There are $N\ge2$ states with probabilities
+$\pi_n(\varepsilon)\propto e^{a_n+b_n\varepsilon}$, the $b_n$ distinct,
+a bond with zero interest rate and $N-1$ Arrow securities. Noise supply
+is $\nu\sim\Nn(0,\Sigma_\nu)$ with $\Sigma_\nu$ positive definite,
+independent of $\varepsilon$. Informed traders (mass $h\in(0,1)$, CARA
+coefficient $\gamma_I$) observe $\varepsilon$; uninformed traders (mass
+$1-h$, coefficient $\gamma_U$) observe prices. The prior of $\varepsilon$
+has density proportional to
+$\sum_je^{a_j+b_j\varepsilon}\,e^{-(\varepsilon-\mu_0)^2/(2\sigma_0^2)}$,
+and clearing is $h\theta_I+(1-h)\theta_U+\nu=0$. Let $\Delta a,\Delta b$
+be the vectors of $a_n-a_N$, $b_n-b_N$ for $n<N$, and
+\[
+ k=\frac h{\gamma_I},\quad c_U=\frac{1-h}{\gamma_U},\quad
+ \Gamma=k+c_U,\quad w=\Sigma_\nu^{-1}\Delta b,\quad
+ Q=\Delta b^\top w>0,\quad \mathsf A=\sigma_0^{-2}+k^2Q .
+\]
+Let $s=k\,\Delta b\,\varepsilon+\nu$ and $z=w^\top s$. A \emph{cut} is a
+measurable function $t:\R\to\R$; it divides each set $\{s=\text{const}\}$
+into the two cells $\{c\,(\varepsilon-t(z))\ge0\}$, $c\in\{+1,-1\}$.
+
+With log price ratios $y_n=\log(q_n/q_N)$, complete markets and CARA
+utility give the demands
+$\theta_{i,n}=\gamma_i^{-1}[\log(\pi^i_n/\pi^i_N)-y_n]$, where $\pi^i$ is
+the posterior of trader type $i$. The informed log odds are
+$\Delta a+\Delta b\,\varepsilon$, so clearing is equivalent to
+\begin{equation}\label{ha:eq:clear}
+ \Gamma y=k\Delta a+s+c_U\ell^U,\qquad
+ \ell^U_n=\log(\pi^U_n/\pi^U_N).
+\end{equation}
+The likelihood of $\varepsilon$ given $s$ is proportional to
+$\exp(k\varepsilon z-k^2Q\varepsilon^2/2)$. If the uninformed know $s$
+and the cell $c$, their posterior state probabilities are therefore
+proportional to
+$e^{a_n}\int_{\mathrm{cell}}e^{-\mathsf Ax^2/2+B_nx}dx$ with
+$B_n=b_n+\mu_0/\sigma_0^2+kz$, which depends on $s$ only through $z$.
+Write $\ell^U_c(z)$ for the resulting log odds, $y(s,c)$ for the
+solution of \eqref{ha:eq:clear}, and
+\[
+ \phi_c(z)=z+c_U\,w^\top\ell^U_c(z),\qquad c\in\{+1,-1\}.
+\]
+
+\begin{definition}\label{ha:def:cuteq}
+A \emph{cut equilibrium} with cut $t$ is the price function
+$(\varepsilon,\nu)\mapsto y(s,c)$ in the case where $(s,c)\mapsto y(s,c)$
+is injective. It is a \emph{linear-cut equilibrium} if
+$t(z)=D-z/(c_UQ)$ for some $D\in\R$, and a \emph{continuous-cut
+equilibrium} if $t$ is continuous.
+\end{definition}
+
+\begin{lemma}\label{ha:lem:reduce}
+A cut equilibrium is a rational expectations equilibrium in which the
+uninformed learn exactly $(s,c)$ from prices, and the price is
+discontinuous across $\{\varepsilon=t(w^\top s)\}$. The map $y$ is
+injective if and only if $\phi_+$ and $\phi_-$ are injective and have
+disjoint ranges.
+\end{lemma}
+
+\begin{proof}
+If $y$ is injective, observing the price is equivalent to observing
+$(s,c)$, the beliefs used to define $y$ are the conditional
+probabilities given the price, demands are optimal given these beliefs,
+and \eqref{ha:eq:clear} is market clearing. Applying $w^\top$ to
+\eqref{ha:eq:clear} gives $w^\top(\Gamma y(s,c)-k\Delta a)=\phi_c(z)$.
+If $\phi_\pm$ are injective with disjoint ranges, then $y$ determines
+$c$ and $z$, hence $\ell^U_c(z)$, hence $s$ by \eqref{ha:eq:clear}.
+Conversely, if $\phi_c(z)=\phi_{c'}(z')$ with $(c,z)\ne(c',z')$, choose
+any $s$ with $w^\top s=z$ and put
+$s'=s+c_U(\ell^U_c(z)-\ell^U_{c'}(z'))$. Then $w^\top s'=z'$ and
+$y(s,c)=y(s',c')$, so $y$ is not injective. Injectivity gives
+$y(s,+)\ne y(s,-)$, which is the discontinuity.
+\end{proof}
+
+\subsection{Linear cuts}
+
+Let $\mathrm R=\bar\Phi/\varphi$ be the Mills ratio of the standard
+normal law, $g=\log\mathrm R$ and $\lambda=-g'$. From
+$\mathrm R'(u)=u\mathrm R(u)-1$, $\lambda(u)=1/\mathrm R(u)-u>0$, and
+$g''=1-\varrho'$ where $\varrho=1/\mathrm R$ is the hazard rate. By the
+inequality of \citet{sampford1953}, $0<\varrho'<1$, so $0<g''<1$: $g$ is
+strictly decreasing and strictly convex. Put
+$u_n=\sqrt{\mathsf A}\,t(z)-B_n/\sqrt{\mathsf A}$, so that
+$u_n-u_N=-d_n$ with $d_n=\Delta b_n/\sqrt{\mathsf A}$. Completing the
+square,
+$\int_t^\infty e^{-\mathsf Ax^2/2+B_nx}dx
+\propto\mathrm R(u_n)\,e^{B_nt}$ and
+$\int_{-\infty}^te^{-\mathsf Ax^2/2+B_nx}dx
+\propto\mathrm R(-u_n)\,e^{B_nt}$ with a factor that does not depend on
+$n$, hence for any cut
+\begin{equation}\label{ha:eq:phi}
+ \phi_c(z)=z+c_U\,w^\top\Delta a+c_UQ\,t(z)
+ +c_U\sum_{n<N}w_n\bigl[g(cu_n)-g(cu_N)\bigr].
+\end{equation}
+
+\begin{theorem}[linear cuts under a sign condition]\label{ha:thm:cut}
+Assume that $w_n\,\Delta b_n\ge0$ for every $n<N$, for some choice of
+the reference state $N$. Then for every $D\in\R$ the linear cut
+$t(z)=D-z/(c_UQ)$ defines a cut equilibrium. Thus there is a continuum
+of rational expectations equilibria, indexed by $D$, in which the
+uninformed learn $s$ and the sign of $\varepsilon-t(z)$ and the price is
+discontinuous.
+\end{theorem}
+
+The condition holds when $N=2$ and when $\Sigma_\nu$ is diagonal. These
+equilibria are partially revealing and differ from the continuous
+equilibrium of the economy.
+
+\begin{proof}
+For the linear cut the terms $z+c_UQ\,t(z)$ in \eqref{ha:eq:phi} sum to
+$c_UQD$, so with $D^\ast=c_U(w^\top\Delta a+QD)$
+\[
+ \phi_c(z)-D^\ast=c_U\sum_{n<N}w_n\bigl[g(cu_n)-g(cu_N)\bigr].
+\]
+If $\Delta b_n>0$ then $u_n<u_N$ and $w_n\ge0$; if $\Delta b_n<0$ both
+inequalities reverse; $\Delta b_n\ne0$ because the $b_n$ are distinct.
+Since $g$ is strictly decreasing, every term is nonnegative for $c=+1$
+and nonpositive for $c=-1$, and $Q=\sum_nw_n\Delta b_n>0$ makes one of
+them nonzero. So $\phi_+>D^\ast>\phi_-$. Finally,
+$du_n/dz=-\rho$ with
+$\rho=\sqrt{\mathsf A}/(c_UQ)+k/\sqrt{\mathsf A}>0$ for every $n$, so
+\[
+ \phi_c'(z)=-c\,\rho\,c_U\sum_{n<N}w_n
+ \bigl[g'(cu_n)-g'(cu_N)\bigr]>0
+\]
+by strict convexity of $g$ and the sign condition.
+Lemma~\ref{ha:lem:reduce} applies.
+\end{proof}
+
+For the linear cut put
+\[
+ F_+(u)=\sum_{n<N}w_n[g(u-d_n)-g(u)],\qquad
+ F_-(u)=\sum_{n<N}w_n[g(u+d_n)-g(u)],
+\]
+so that $\phi_+-D^\ast=c_UF_+(u_N)$ and $\phi_--D^\ast=c_UF_-(-u_N)$,
+where $u_N$ decreases from $+\infty$ to $-\infty$ as $z$ increases. By
+Lemma~\ref{ha:lem:reduce}, the linear cut defines a cut equilibrium if
+$F_+>0>F_-$ on $\R$, $F_+$ is strictly decreasing and $F_-$ is strictly
+increasing. These conditions involve only $(w,\Delta b,\mathsf A)$.
+
+\begin{theorem}[linear cuts at high precision]\label{ha:thm:cutlarge}
+For every positive definite $\Sigma_\nu$ there is $\mathsf A_0$,
+depending only on $w$ and $\Delta b$, such that for
+$\mathsf A\ge\mathsf A_0$ the linear cut defines a cut equilibrium for
+every $D$, without any sign condition.
+\end{theorem}
+
+\begin{proof}
+Since $g(u-d)-g(u)=\int_0^d\lambda(u-r)\,dr$ and
+$\sum_nw_nd_n=Q/\sqrt{\mathsf A}$,
+\[
+ F_+(u)=\frac{Q\lambda(u)}{\sqrt{\mathsf A}}
+ +\sum_nw_n\int_0^{d_n}[\lambda(u-r)-\lambda(u)]\,dr
+ \ge\frac{Q\lambda(u)}{\sqrt{\mathsf A}}
+ -\frac{M_2(u)}{2\mathsf A}\sum_n|w_n|\Delta b_n^2,
+\]
+where $M_2(u)=\sup_{|x-u|\le\bar d}g''(x)$ and $\bar d=\max_n|d_n|$,
+because $\lambda'=-g''$. From $\mathrm R'=u\mathrm R-1$ and the
+expansion $\mathrm R(u)=u^{-1}-u^{-3}+3u^{-5}+O(u^{-7})$ as
+$u\to\infty$, one has $\lambda(u)\sim1/u$, $g''(u)\sim1/u^2$ and
+$g'''(u)\sim-2/u^3$ as $u\to\infty$, while $\lambda(u)\sim|u|$,
+$g''(u)\to1$ and $g'''(u)\to0$ as $u\to-\infty$. Hence the ratio
+$M_2/\lambda$ is bounded on $\R$, uniformly for bounded $\bar d$, and
+$F_+>0$ for large $\mathsf A$. Next,
+\[
+ F_+'(u)=-\sum_nw_n\int_{u-d_n}^ug''(x)\,dx
+ \le-\frac{Qg''(u)}{\sqrt{\mathsf A}}
+ +\frac{M_3(u)}{2\mathsf A}\sum_n|w_n|\Delta b_n^2,
+\]
+where $M_3(u)=\sup_{|x-u|\le\bar d}|g'''(x)|$. The ratio $M_3/g''$ is
+bounded by the same asymptotics, so $F_+'<0$ for large $\mathsf A$. The
+argument for $F_-$ is the same with the signs reversed. Because $\bar d$
+decreases in $\mathsf A$, the bounds hold for all $\mathsf A$ beyond a
+threshold.
+\end{proof}
+
+\begin{remark}[an explicit threshold]\label{ha:rem:A0}
+Let $c_2=\sup g''/\lambda$ and $c_3=\sup|g'''|/g''$. Since
+$|(\log\lambda)'|\le c_2$ and $|(\log g'')'|\le c_3$, the proof gives
+$M_2(u)\le c_2e^{c_2\bar d}\lambda(u)$ and
+$M_3(u)\le c_3e^{c_3\bar d}g''(u)$, so the conclusion of
+Theorem~\ref{ha:thm:cutlarge} holds whenever
+\[
+ \sqrt{\mathsf A}>\max\bigl\{c_2e^{c_2\bar d},c_3e^{c_3\bar d}\bigr\}
+ \,\frac{\sum_n|w_n|\Delta b_n^2}{2Q},\qquad
+ \bar d=\frac{\max_n|\Delta b_n|}{\sqrt{\mathsf A}} .
+\]
+Numerically $c_2=0.4895$ and $c_3=0.6071$. These two values are
+numerical evaluations and not proved bounds, so the explicit threshold
+is a numerical statement; the existence of $\mathsf A_0$ in
+Theorem~\ref{ha:thm:cutlarge} does not depend on them.
+\end{remark}
+
+\subsection{Continuous cuts and the role of the sign condition}
+
+For a general cut, write $u=u_N(z)=\sqrt{\mathsf A}\,t(z)
+-B_N(z)/\sqrt{\mathsf A}$ and substitute
+$t=u/\sqrt{\mathsf A}+B_N(z)/\mathsf A$ into \eqref{ha:eq:phi}:
+\begin{equation}\label{ha:eq:phigen}
+ \phi_\pm(z)=\vartheta z+C_0+c_U\,H_\pm\bigl(u(z)\bigr),\qquad
+ H_+(u)=\frac{Qu}{\sqrt{\mathsf A}}+F_+(u),\quad
+ H_-(u)=\frac{Qu}{\sqrt{\mathsf A}}+F_-(-u),
+\end{equation}
+with $\vartheta=1+c_UQk/\mathsf A>0$ and
+$C_0=c_Uw^\top\Delta a+c_UQ(b_N+\mu_0/\sigma_0^2)/\mathsf A$. Let
+$\psi(x)=g(x)-g(-x)=\log(\bar\Phi(x)/\Phi(x))$, an odd and strictly
+decreasing function, and
+\[
+ \Xi(u)=H_+(u)-H_-(u)=\sum_{n<N}w_n\bigl[\psi(u-d_n)-\psi(u)\bigr].
+\]
+From $g'(x)=x-1/\mathrm R(x)$ one obtains the limits used below:
+$g(x+d)-g(x)\to0$ as $x\to+\infty$ and
+$g(x+d)-g(x)-xd\to d^2/2$ as $x\to-\infty$. Hence, with
+$c_0=\sum_nw_nd_n^2/2$,
+\begin{equation}\label{ha:eq:Hlim}
+\begin{aligned}
+ H_+(u)&\to c_0\ \ (u\to-\infty),&\qquad H_+(u)&\to+\infty\ \ (u\to+\infty),\\
+ H_-(u)&\to-\infty\ \ (u\to-\infty),&\qquad H_-(u)&\to c_0\ \ (u\to+\infty),
+\end{aligned}
+\end{equation}
+and $\Xi'(u)\to\pm Q/\sqrt{\mathsf A}$ as $u\to\pm\infty$, while
+$H_-'(u)\to Q/\sqrt{\mathsf A}$ as $u\to-\infty$. Consequently
+$\max\{0,\Xi',-H_-'\}$ vanishes near $-\infty$, the function
+\[
+ \mathcal K(u)=\Xi(u)-\int_{-\infty}^u\max\{0,\Xi',-H_-'\}\,dx
+\]
+is finite and nonincreasing, and
+$K_\infty=\lim_{u\to\infty}\mathcal K(u)\in[-\infty,\infty)$ exists.
+
+\begin{proposition}[continuous cuts]\label{ha:prop:contcut}
+\begin{enumerate}
+\item[(a)] If a continuous-cut equilibrium exists, then $\Xi(u)\ge0$
+ for every $u\in\R$.
+\item[(b)] If $K_\infty>0$, then a continuous-cut equilibrium exists,
+ with $\phi_+>D'>\phi_-$, for every level $D'\in\R$.
+\end{enumerate}
+Both conditions depend only on $(w,\Delta b,\mathsf A)$. Under the sign
+condition of Theorem~\ref{ha:thm:cut} every term of $\Xi$ is
+nonnegative.
+\end{proposition}
+
+\begin{proof}
+(a) By Lemma~\ref{ha:lem:reduce}, $\phi_+$ and $\phi_-$ are injective
+with disjoint ranges. They are continuous by \eqref{ha:eq:phigen},
+hence strictly monotone, and their ranges are disjoint intervals, so
+there is a level $D'$ with either $\phi_-\le D'\le\phi_+$ or
+$\phi_+\le D'\le\phi_-$ on $\R$. Put
+$\beta(z)=(D'-C_0-\vartheta z)/c_U$, a decreasing bijection of $\R$. In
+the second case $H_-(u(z))\ge\beta(z)$ for all $z$, which is impossible
+as $z\to-\infty$ because $H_-$ is bounded above by \eqref{ha:eq:Hlim}.
+In the first case $H_-(u(z))\le\beta(z)\le H_+(u(z))$. As
+$z\to-\infty$, $\beta\to+\infty$, and $H_+$ is bounded on every
+half-line $(-\infty,u_1]$, so $u(z)\to+\infty$. As $z\to+\infty$,
+$\beta\to-\infty$, and $H_-$ is bounded below on every half-line
+$[u_1,\infty)$, so $u(z)\to-\infty$. The function $u$ is continuous
+because $t$ is, so it takes every real value, and
+$\Xi(u)=H_+(u)-H_-(u)\ge0$ for every $u$.
+
+(b) Choose $\iota_0>0$ and a positive integrable function $\eta$ with
+$\iota_0+\int_{\R}\eta<K_\infty$, and put
+\[
+ I(u)=\iota_0+\int_{-\infty}^u\bigl(\max\{0,\Xi',-H_-'\}+\eta\bigr)dx,
+ \qquad\beta(u)=H_-(u)+I(u).
+\]
+Then $\beta'\ge\eta>0$, $\beta(u)\to-\infty$ as $u\to-\infty$ by
+\eqref{ha:eq:Hlim}, and $\beta(u)\to+\infty$ as $u\to+\infty$ because
+$\int^u\Xi'\to\infty$. So $\beta$ is an increasing bijection of $\R$.
+Define the cut through the decreasing bijection
+$z(u)=(D'-C_0-c_U\beta(u))/\vartheta$ and its continuous inverse
+$u(z)$, that is $t(z)=u(z)/\sqrt{\mathsf A}+B_N(z)/\mathsf A$. By
+\eqref{ha:eq:phigen},
+\[
+ \phi_-=D'-c_U\,I(u(z)),\qquad
+ \phi_+=D'+c_U\bigl(\Xi-I\bigr)(u(z)).
+\]
+The function $I$ is positive and strictly increasing in $u$. The
+function $\Xi-I=\mathcal K-\iota_0-\int_{-\infty}^u\eta$ is strictly
+decreasing in $u$ and bounded below by
+$K_\infty-\iota_0-\int_{\R}\eta>0$. Since $u(z)$ is decreasing, both
+$\phi_+$ and $\phi_-$ are strictly increasing in $z$, and
+$\phi_+>D'>\phi_-$. Lemma~\ref{ha:lem:reduce} applies.
+\end{proof}
+
+\begin{corollary}[no continuous cut at low precision]\label{ha:cor:smallA}
+Let $\Lambda(x)=\sum_{n<N}w_n\bigl[x|x|-(x-\Delta b_n)|x-\Delta b_n|
+\bigr]$. If $\Lambda(x_0)<0$ for some $x_0$, in particular if
+$\sum_nw_n\Delta b_n|\Delta b_n|<0$, then for all sufficiently small
+$\mathsf A$ (with $w$ and $\Delta b$ fixed) no continuous-cut
+equilibrium exists.
+\end{corollary}
+
+\begin{proof}
+From $\log\bar\Phi(x)=-x^2/2-\log x+O(1)$ as $x\to\infty$ and oddness,
+$\psi(x)=-x|x|/2+O(\log(2+|x|))$. Therefore
+$2\mathsf A\,\Xi(x/\sqrt{\mathsf A})\to\Lambda(x)$ as
+$\mathsf A\to0$ for every fixed $x$, and $\Xi(x_0/\sqrt{\mathsf A})<0$
+for small $\mathsf A$. Proposition~\ref{ha:prop:contcut}(a) applies. The
+special case is $x_0=0$.
+\end{proof}
+
+A converse holds: if $\min_{\R}\Lambda>0$, then $\min_{\R}\Xi>0$ for all
+sufficiently small $\mathsf A$, with the explicit bound
+\eqref{cb:eq:xilow} (Proposition~\ref{cb:prop:diffuse}).
+
+\begin{numresult}[a three-state example]\label{ha:num:three}
+Let $N=3$, $w=(2,-1)$ and $\Delta b=(1,1.9)$, so that $Q=0.1$, the sign
+condition fails and $\Lambda(0)=-1.61<0$. Evaluation of $F_\pm$ and
+$\Xi$ at 30 digits gives the following.
+\begin{enumerate}
+\item[(i)] At $\mathsf A=1.5628$, $\min F_+=-0.346$ and
+ $\min\Xi=-0.268$: the ranges of $\phi_+$ and $\phi_-$ overlap for the
+ linear cut, and by Proposition~\ref{ha:prop:contcut}(a) no
+ continuous-cut equilibrium exists.
+\item[(ii)] $\min\Xi$ changes sign between $\mathsf A=8.14505$
+ ($\min\Xi=-8.0\times10^{-8}$) and $\mathsf A=8.14515$
+ ($\min\Xi=+4.4\times10^{-7}$). Below this value no continuous-cut
+ equilibrium exists.
+\item[(iii)] For the linear cut, $F_+>0>F_-$ holds from
+ $\mathsf A\approx19.41$, but $F_+$ is not monotone until
+ $\mathsf A\approx29.88$; the linear cut defines a cut equilibrium at
+ $\mathsf A=29.95$ and $\mathsf A=40$ and not at $\mathsf A=29.8$.
+\end{enumerate}
+Between the values in (ii) and (iii) the linear cut fails, but numerical
+quadrature gives $K_\infty=\min\Xi>0$ at $\mathsf A=9$, $11.1$, $15$
+and $25$ (for instance $K_\infty=0.0102$ at $\mathsf A=11.1$), so by
+Proposition~\ref{ha:prop:contcut}(b) continuous-cut equilibria with
+nonlinear cuts exist there. At these four values the equality holds for
+the following reason. Numerically $H_+'\ge0$ on $\R$, although $H_-'$
+takes negative values (its minimum lies between $-0.0190$ and
+$-0.0050$). Since $\Xi'+H_-'=H_+'$, this gives $-H_-'\le\Xi'$ and
+$\max\{0,\Xi',-H_-'\}=\max\{0,\Xi'\}$, and $\Xi'$ changes sign once,
+from negative to positive, at the minimiser $u^\ast$ of $\Xi$; hence
+$\mathcal K=\Xi$ up to $u^\ast$ and $\mathcal K=\Xi(u^\ast)$ beyond it.
+The two sign statements are numerical evaluations on a grid, and the
+equality $K_\infty=\min\Xi$ has not been proved in general.
+Proposition~\ref{cb:prop:qc} proves it whenever $\Xi$ is quasi-convex
+and $H_+'\ge0$ at every point with $H_-'<0$, which covers the case
+described here.
+The explicit threshold of Remark~\ref{ha:rem:A0} is
+$\mathsf A_0\approx329$ here, about eleven times the numerical one.
+\end{numresult}
+
+The sign condition of Theorem~\ref{ha:thm:cut} is thus needed only at
+low precision $\mathsf A$, that is, when the informed trade little or the
+prior is diffuse, and at low precision it cannot simply be dropped.
+
+\subsection{No fully revealing equilibrium}
+
+\begin{theorem}\label{ha:thm:fr}
+In the economy above, no rational expectations equilibrium is fully
+revealing: there is no measurable price function $y(\varepsilon,\nu)$,
+continuous or not, that clears the market with optimal demands and for
+which $\varepsilon$ is almost surely a function of $y$.
+\end{theorem}
+
+\begin{proof}
+If $\varepsilon$ were a function of the price, the posterior of the
+uninformed would be $\pi(\varepsilon)$ and every demand would be
+$\theta_i=\gamma_i^{-1}(\Delta a+\Delta b\,\varepsilon-y)$. Clearing
+would then force
+$y=\Delta a+\Delta b\,\varepsilon+\nu/\Gamma$ almost surely. Given this
+$y$, the conditional law of $\varepsilon$ has a strictly positive
+density on $\R$, because $\nu$ is independent of $\varepsilon$ and has a
+strictly positive Gaussian density on $\R^{N-1}$. So $\varepsilon$ is
+not a function of $y$, a contradiction.
+\end{proof}
+
+The equilibria of Theorems~\ref{ha:thm:cut} and~\ref{ha:thm:cutlarge}
+are therefore partially revealing by necessity. The following questions
+are open: equilibria with discontinuous cut functions, with cuts that
+depend on $s$ beyond $z$, or with countably many cells (the
+almost fully revealing equilibria of \citet{palvolgyiventer2015} for one
+asset); the boundary case $\min\Xi=0$; whether $K_\infty=\min\Xi$
+without the two conditions of Proposition~\ref{cb:prop:qc}, which would make Proposition~\ref{ha:prop:contcut} an
+equivalence; and the incomplete-market case with fewer than $N-1$ risky
+assets.
+\par\endgroup

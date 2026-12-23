@@ -1,0 +1,615 @@
+\chapter[Law IV. The fold and the cost of trading capacity]{Law IV. A maximal fixed charge and the collapse of informed trading}
+\label{sec:cap}
+
+Informed trading has overheads: desks, data, compliance, the cost of
+being in the market at all. They are paid out of trading revenue, and
+revenue is bounded by the rate at which a Bayesian price can absorb
+information. Law IV is the consequence of these two facts. The
+aggregate fixed charge that informed trading can carry has a finite
+least upper bound. Below it prices are informative. Above it informed
+trading stops altogether and the pricing-error variance jumps to the
+unconditional variance $V_0$ of the fundamental. The loss of efficiency
+is discontinuous in the cost that causes it. In every capacity contract
+that is solved in this book the market sits on a fold at the threshold:
+the efficient and the inefficient solvent states merge there. For
+contracts that are not solved the jump is proved and the fold is not.
+
+\paragraph{The robust statement.}
+For every nonanticipating strategy and every way of paying for trading
+capacity, the surplus $\Pi$ at pricing-error variance $V$ satisfies
+\[
+ \Pi\le c(V)=\sigma_z\sqrt{\Sigma-2aV},
+ \qquad\text{so that solvency at }F\text{ forces}\qquad
+ V\le V_0\Bigl(1-\frac{F^2}{\sigma_z^2\Sigma}\Bigr).
+\]
+An active market is therefore never close to the inactive one. If
+$\mathfrak F$ denotes the largest sustainable charge under a given
+capacity contract, the transition at $\mathfrak F$ is a jump of at
+least $V_0\mathfrak F^2/(\sigma_z^2\Sigma)$
+(Theorem~\ref{la:thm:univ}). The argument uses the innovations identity
+and nothing about the cost of capacity. With capacity rented at rate
+$k$ and committed in advance the picture is exact: the surplus envelope
+is $\Phi(V)=c(V)(1-\sqrt{2k/V})$, it has a single interior maximum at
+the variance $V_1$ given by the cubic $V_1^3=2kV_0^2$, the threshold is
+$\mathfrak F=F_c=\sigma_z\sqrt\Sigma\,(1-V_1/V_0)^{3/2}$, the two
+solvent branches are
+$V_\pm(F)=V_1\pm\sqrt{2(F_c-F)/|\Phi''(V_1)|}+O(F_c-F)$, and the jump is
+$V_0-V_1$.
+
+\paragraph{How robust.}
+The fold survives every change of the capacity contract examined in
+this book. Capacity schedules committed in advance, with or without
+adjustment costs, leave $F_c$, $V_1$ and the jump unchanged
+(Theorem~\ref{dy:thm:hjb}). Convex rent changes the exponent of the
+peak law and keeps the fold (Theorem~\ref{dy:thm:static}). Capacity
+rented on demand, after the trader has seen the pricing error, raises
+the threshold and keeps the fold: exactly, with $k$ replaced by
+$2k/\pi$, for all strategies whose posterior has a deterministic shape
+(Theorem~\ref{la:thm:gauss}), and by computation for threshold
+strategies (Numerical result~\ref{la:num:filter}). For strategies
+outside these classes the value of the threshold is not known; what is
+proved for them is the bound of the preceding paragraph.
+
+\paragraph{The contract-specific statement.}
+The same envelope vanishes at $V=2k$, so with constant committed
+capacity no solvent market has a pricing-error variance below $2k$, and
+free entry drives the variance down to this value. This floor is a
+property of the contract and should be read as such. It becomes
+$4k/\pi$ or $2k/3$ when capacity is rented on demand
+(Theorems~\ref{dy:thm:sc} and~\ref{la:thm:env}), it splits in two under
+convex rent, and it disappears for the time-averaged variance when
+capacity can be scheduled in public bursts
+(Theorem~\ref{dy:thm:frontier}). Whether any positive floor holds for
+all privately adapted strategies is open
+(Proposition~\ref{la:prop:novar}). The chapter therefore states the
+threshold and the collapse first, as the law, and the floor second, as
+its sharpest form under one contract.
+
+\paragraph{Order of the chapter.}
+(1) Surplus available to finance entry: the envelope $\Phi$ and the
+bound $\Pi\le c(V)$. (2) The fold: $V_1$, $F_c$, the two branches and
+the jump. (3) Competition and entry: the staircase $\pi_N$, with the
+limit $V_N\downarrow2k$ presented as the committed-capacity floor.
+(4) Stealth of the order flow and the slope mandate. (5) Variable
+capacity: what moves the floor and what does not move the fold.
+(6) Comparison with \citet{cetin2025}. Law II takes the aggregate
+tolerance of informed traders as given; from here on capacity is
+rented at a positive rate, so the surplus earned on the pricing error
+must cover rent, execution cost and any fixed participation charge.
+
+\section{The surplus available to finance entry}
+
+\paragraph{Definition (market and technology).}
+The fundamental $\mu$ and cumulative public order flow $Q$ satisfy
+\[
+ d\mu_t=-a\mu_t\,dt+dM_t,\qquad
+ dQ_t=x_t\,dt+\sigma_z\,dW_t,\qquad x_t=\sum_{i=1}^N x_{i,t}.
+\]
+Here $a\ge0$, $\sigma_z>0$, $Q_0=0$, and $M$ is a square-integrable
+martingale with predictable bracket $\Sigma t$, $\Sigma>0$.
+The Brownian motion $W$ is independent of $(\mu_0,M)$.
+Write $\mathcal Q_t$ for the augmented observation filtration and set
+\[
+ p_t=E[\mu_t\mid\mathcal Q_t],\quad e_t=\mu_t-p_t,\quad
+ v_t=E[e_t^2\mid\mathcal Q_t],\quad c_t=E[x_te_t\mid\mathcal Q_t].
+\]
+Insider $i$ rents constant capacity $T_i>0$ at rate $kT_i$, $k>0$,
+and pays $x_{i,t}^2/(2T_i)$ for execution. Let $T=\sum_iT_i$.
+The fixed participation charge is $f\ge0$ per insider per unit time,
+so the aggregate charge is $F=Nf$. Inactivity costs zero.
+
+\paragraph{Assumption (information and averaging).}
+The initial second moment is finite. Rates are progressive and locally
+square integrable in time and expectation in a filtration preserving
+the driving martingales. Assume the innovations representation for the
+conditional mean. For $\langle Z\rangle_H=H^{-1}E\int_0^H Z_t\,dt$ put
+\[
+ V_H=\langle e^2\rangle_H,\quad m_H=\langle xe\rangle_H,\quad
+ \Pi_H=m_H-\sum_i\frac{\langle x_i^2\rangle_H}{2T_i}-kT .
+\]
+Denote finite limits by $V,m,\Pi$. Solvency means $\Pi\ge F$.
+Assume $E[e_H^2]/H\to0$ when $a=0$. For $a>0$ this follows from
+$E[e_H^2]\le E[\mu_H^2]\le\max\{E[\mu_0^2],\Sigma/(2a)\}$.
+
+\paragraph{Theorem CAP (rented-capacity envelope).}
+Write $A(V)=\Sigma-2aV$, $c(V)=\sigma_z\sqrt{A(V)}$ and
+$V_0=\Sigma/(2a)$ for $a>0$, with $V_0=\infty$ for $a=0$.
+Every solvent active profile with constant capacities for which the
+limits $V,m,\Pi$ exist satisfies
+\[
+ 2k\le V<V_0,\qquad
+ F\le\Pi\le\Phi(V):=c(V)\left(1-\sqrt{2k/V}\right).
+\]
+The bound holds without Gaussianity. In the Gaussian market with
+informed observation of $\mu$, every finite variance in this interval
+admits a profile earning $\Phi(V)$.
+
+\paragraph{Proof.}
+With $\widehat x_t=E[x_t\mid\mathcal Q_t]$, the innovations theorem gives
+$dI_t=(dQ_t-\widehat x_t\,dt)/\sigma_z$ and
+$dp_t=-ap_t\,dt+(c_t/\sigma_z)\,dI_t$.
+Subtract the second-moment equation for $p$ from that for $\mu$.
+Orthogonality of $e_t$ to $p_t$ yields
+\[
+ \langle c^2\rangle_H=\sigma_z^2
+ \left(A(V_H)+\frac{E[e_0^2]-E[e_H^2]}{H}\right),\qquad
+ m_H=\langle c\rangle_H\le\sqrt{\langle c^2\rangle_H}.
+\]
+For $V_H>0$ the exact cost decomposition is
+\[
+ \sum_i\frac{\langle x_i^2\rangle_H}{2T_i}
+ =\frac{m_H^2}{2TV_H}
+ +\sum_i\frac{1}{2T_i}
+ \left\langle\left(x_i-\frac{T_i m_H}{TV_H}e\right)^2\right\rangle_H .
+\]
+Solvency forces $m\ge kT>0$, hence $V>0$: by Cauchy--Schwarz
+across insiders,
+$\langle x^2\rangle_H/(2T)\le\sum_i\langle x_i^2\rangle_H/(2T_i)
+=m_H-kT-\Pi_H$, so the average execution cost is bounded along a solvent
+profile, and $m_H^2\le\langle x^2\rangle_HV_H$. Thus $0<m\le c(V)$ and
+\[
+ \Pi\le m-\frac{m^2}{2TV}-kT
+ \le m(1-\sqrt{2k/V}).
+\]
+The second inequality minimizes the sum of rent and execution cost.
+Its right side must be nonnegative, giving the claim.
+For attainment choose
+\[
+ b=c(V)/V,\qquad T^*(V)=c(V)/\sqrt{2kV},\qquad
+ x_i=(T_i/T^*(V))b e,\qquad \sum_iT_i=T^*(V).
+\]
+The Gaussian filtering equation $\dot v=\Sigma-2av-b^2v^2/\sigma_z^2$
+has stable root $V$. Both cost inequalities bind there.
+\hfill$\square$
+
+\paragraph{Remark (rigidity).}
+At stationary equality with $V>2k$, equality in the innovations bound
+forces $c_t=c(V)$ almost everywhere. The cost identity forces
+$x_i=b_i e$ with \emph{equal ratios} $b_i/T_i=b/T^*(V)$.
+Consequently $c_t=bv_t$ and $v_t=V$. Under average equality the same
+squares vanish in the limit, allowing finite transients. At $F=\Phi(V)>0$
+the separate execution-cost bound loses exactly
+\[
+ V-\frac{2(F+kT^*)}{T^*}
+ =\frac{(T^*V-c(V))^2}{(T^*)^2V}>0,\qquad T^*=T^*(V).
+\]
+
+\section{Cubic scaling and the fold}
+
+\paragraph{Definition (fixed-cost threshold).}
+Suppose $\Sigma>4ak$ and $a>0$. Define the competitive limit
+$V_\infty=2k$, the peak variance $V_1$ and the maximal sustainable
+aggregate fixed charge $F_c$ by
+\[
+ V_1=(V_0^2V_\infty)^{1/3},\qquad
+ F_c=\Phi(V_1)=\sigma_z\sqrt{\Sigma}\,(1-V_1/V_0)^{3/2}.
+\]
+For $0\le F\le F_c$ let $v^*(F)$ be the smallest solution of
+$\Phi(V)=F$ on $[2k,V_0]$, using the continuous endpoint value.
+
+\paragraph{Theorem (active set and collapse).}
+Let $a>0$ and $\Sigma>4ak$. In the Gaussian market the solvent active variances at zero charge are
+$[2k,V_0)$. For $0<F<F_c$ they form the closed interval
+$[V_-(F),V_+(F)]$ between the two roots, with $V_-=v^*$.
+At $F_c$ only $V_1$ remains active and ties inactivity.
+For $F>F_c$ only inactivity is solvent. Selecting activity at equality
+gives a jump of $V_0-V_1$ in the minimum solvent variance as $F$ crosses
+$F_c$, where $V_0=\Sigma/(2a)$ is the stationary variance of $\mu$, that
+is, the pricing error under inactivity.
+
+\paragraph{Proof.}
+Differentiation gives
+\[
+ \Phi'(V)=\frac{\sigma_z}{2\sqrt{A(V)}}
+ \left(\frac{\Sigma\sqrt{2k}}{V^{3/2}}-2a\right).
+\]
+The bracket decreases through zero at $V_1$, where
+$\sqrt{2k/V_1}=V_1/V_0$. This gives the cubic identity and the stated
+threshold. Since $\Phi''(V_1)=-3a\sigma_z/(2V_1\sqrt{A(V_1)})<0$,
+Taylor expansion gives the fold
+\[
+ V_\pm(F)=V_1\pm\sqrt{\frac{2(F_c-F)}{-\Phi''(V_1)}}+O(F_c-F).
+\]
+The envelope is attainable on its active domain. At $V_0$ gross revenue
+cannot be positive, while any positive capacity incurs rent.
+\hfill$\square$
+
+\paragraph{Remark (boundary regimes).}
+If $\Sigma\le4ak$ the active interval is empty. For $a=0$ the threshold
+$F_c=\sigma_z\sqrt{\Sigma}$ is an unattained supremum. Inverting the
+increasing envelope gives $v^*(F)=2k/(1-F/F_c)^2$ for $0\le F<F_c$.
+Every finite $V\ge v^*(F)$ is feasible in the Gaussian market.
+No finite variance covers $F\ge F_c$.
+
+\section{Strategic capacity and public order flow}
+
+\paragraph{Assumption (linear game).}
+In the Gaussian market, insiders simultaneously choose constant,
+privately committed capacities and stationary linear rates $x_i=b_i e$.
+Each maximizes average profit holding rivals' feedback rules and the
+price rule $dp=-ap\,dt+\lambda\,dQ$ fixed. The market maker prices
+competitively on the equilibrium path. Entry costs are sunk for incumbents.
+
+\paragraph{Theorem (competition and entry).}
+For $\Sigma>4ak$, the unique positive stable linear equilibrium for
+$N\ge1$ ($N\ge2$ if $a=0$) is symmetric. Define $q(V)=A(V)/V$.
+Its variance $V_N$ solves
+\[
+ \sqrt{V_N/(2k)}-1=\frac{q(V_N)}{2[Na+(N-1)q(V_N)]}.
+\]
+At $V=V_N$, $b_i=c(V)/(NV)$, $\lambda=c(V)/\sigma_z^2$,
+$T_i=b_i\sqrt{V/(2k)}$ and operating profit per insider is
+$\pi_N=\Phi(V_N)/N$. Moreover $V_N\downarrow2k$.
+
+\paragraph{Proof.}
+Set $d_i=a+\lambda\sum_{j\ne i}b_j$ and $D=\Sigma+\lambda^2\sigma_z^2$.
+A deviation to slope $z\ge0$ gives variance $U=D/[2(d_i+\lambda z)]$
+when stable. Optimizing capacity gives $z(U-\sqrt{2kU})$.
+For $d_i>0$ its derivative is
+\[
+ \frac{U}{d_i+\lambda z}
+ \left[d_i-(d_i+\lambda z/2)\sqrt{2k/U}\right].
+\]
+The bracket decreases strictly, so an interior zero is the unique
+maximum. At equilibrium $\lambda\sum_i b_i=q(V)$ by filtering.
+Thus $\sqrt{V/(2k)}-1=\lambda b_i/(2d_i)$ for every insider.
+Since $d_i=a+q(V)-\lambda b_i$, all slopes coincide. A silent incumbent
+can earn positive marginal surplus at $V>2k$. The scalar equation has
+an increasing left side and nonincreasing right side with opposite
+endpoint rankings. Its right side decreases in $N$ and is bounded by
+$1/(2N-2)$ for $N>1$. Substitution gives profit and the limit.
+For Brownian monopoly $d_1=0$ and optimized profit increases as
+$z\downarrow0$, with no stable maximizer.
+\hfill$\square$
+
+\paragraph{Remark (optimality against general adapted rates).}
+Although the equilibrium class restricts rivals to stationary linear
+rules $x_j=b_j e$ and pricing to $dp_t=-ap_t\,dt+\lambda\,dQ_t$, each
+insider's equilibrium strategy is optimal among \emph{all} locally
+square-integrable $(\mu,Q)$-adapted order rates $x_{i,t}$ (satisfying
+$E\int_0^H x_{i,t}^2\,dt<\infty$ for every $H$) and constant private
+capacities $T>0$, or inactivity, whenever $d_i=a+\lambda\sum_{j\ne i}b_j>0$
+($N\ge1$ for $a>0$, and $N\ge2$ for $a=0$). Indeed,
+$de_t=-(d_i e_t+\lambda x_{i,t})\,dt+dM_t-\lambda\sigma_z\,dW_t$ has
+martingale bracket $D\,dt$, and with
+$h=[(T\lambda+d_i)-\sqrt{d_i^2+2d_iT\lambda}]/(2T\lambda^2)>0$ and
+$z_T=T(1-2\lambda h)>0$ one has $T(1-2\lambda h)^2=4hd_i$, so It\^o's
+formula gives
+$(x_{i,t}e_t-x_{i,t}^2/(2T))\,dt+d(he_t^2)
+=(hD-(x_{i,t}-z_Te_t)^2/(2T))\,dt+2he_t(dM_t-\lambda\sigma_z\,dW_t)$
+(the $s=0$ case of Lemma~\ref{jt:lem:br} in Chapter~\ref{ch:joint}).
+Averaging on $[0,H]$ bounds the $\limsup$ payoff at capacity $T$ by
+$hD-kT=\max_{z\ge0}\{zU(z)-z^2U(z)/(2T)-kT\}$, attained by
+$x_{i,t}=z_T e_t$. Section~\ref{mod:ad} gives the complete argument and its extensions:
+an exact formula for the loss of every other adapted order rate, also
+for an $\mathcal F_0$-measurable random capacity
+(Theorem~\ref{ad:thm:A}); the same bound for every deterministic
+capacity schedule committed at time zero (Theorem~\ref{ad:thm:B}); and
+the resulting statement that the equilibrium profile is a Nash
+equilibrium against all adapted order rates and the only stationary
+linear one (Corollary~\ref{ad:cor:nash}). The proofs use second moments
+only and hold for a fundamental driven by any square-integrable
+martingale with bracket $\Sigma t$; the equilibrium statement is for
+the Gaussian market. Commitment of capacity is
+necessary: a capacity that reacts to the current pricing error,
+$T_t=|x_t|/\sqrt{2k}$, leaves order flow and price unchanged and raises
+the payoff by $(1-\sqrt{2/\pi})\,b_i\sqrt{2kV_N}$
+(Proposition~\ref{ad:prop:reactive}; compare
+Theorem~\ref{dy:thm:sc}). Equilibria outside the stationary linear
+class are not excluded.
+
+\paragraph{Corollary (entry staircase).}
+For $a>0$ the monopoly equation gives $V_1^3=2kV_0^2$ and $\pi_1=F_c$.
+Since $\Phi$ increases up to $V_1$, the $\pi_N$ decrease strictly to zero.
+With entry at indifference, $\pi_{N+1}<f\le\pi_N$ selects $N$ and
+$V_N\ge v^*(Nf)$, with equality precisely at $f=\pi_N$.
+For $a=0$, substitution gives
+\[
+ V_N=2k\left(1+\frac1{2N-2}\right)^2,\qquad
+ \pi_N=\frac{\sigma_z\sqrt{\Sigma}}{N(2N-1)}\quad(N\ge2).
+\]
+The largest stationary entry charge is then $\pi_2=F_c/6$.
+
+\paragraph{Remark (observed capacities, welfare, several assets).}
+If capacities are observed before trading, the continuation equilibrium
+is unique, and for $a=0$ the symmetric equilibrium of the capacity stage
+has variance $V_N\,[1+1/(2N(N-1))]$ and profit
+$\sigma_z\sqrt\Sigma/(2N^2-2N+1)$ per insider, above $\pi_N$
+(Theorems~\ref{ca:thm:cont} and~\ref{ca:thm:obs}). Welfare thresholds for
+a rescue at the fold $F_c$ are in Section~\ref{ca:sec:welfare}. With
+several correlated assets no asset earns more than $F_c$, and a collapse
+spreads through shared costs but not through correlation alone
+(Section~\ref{ca:sec:multi}).
+
+\paragraph{Theorem A (fixed-capacity order-flow stealth).}
+Fix capacities and let $x_t=b_t e_t$ with publicly predictable slope
+and admissible rate. In each model use its own Bayesian price.
+For any two such models with common $\sigma_z$, let $P_1^Q,P_2^Q$
+be their laws on the public order-flow path alone over $[0,H]$.
+One model may have zero informed flow. Then
+\[
+ D_{\rm KL}(P_1^Q\Vert P_2^Q)=
+ \|P_1^Q-P_2^Q\|_{\rm TV}=0 .
+\]
+
+\paragraph{Proof.}
+Conditional centering gives $\widehat x_t=b_t E[e_t\mid\mathcal Q_t]=0$.
+Hence $Q/\sigma_z$ is the innovations Brownian motion under each law.
+Both path measures are the same scaled Wiener measure.
+\hfill$\square$
+
+\paragraph{Remark.}
+\citet{kyle1985} supplies the strategic trading model with noise orders.
+\citet{back1992} develops continuous-time inconspicuous trading.
+The path-law equality follows from the filtering innovations theorem
+and L\'evy's characterization. Fixed capacity alone does not center
+arbitrary orders. Observing prices can reveal the pricing coefficient
+through $[p,Q]_H=\lambda\sigma_z^2H$ for constant impact.
+A deviation against a frozen price rule can also destroy centering.
+
+\paragraph{Corollary (a slope mandate).}
+Let $a>0$, $N=1$, $0<f<F_c$, $v=v^*(f)$ and $\bar b=c(v)/v$.
+A verifiable lower bound $b\ge\bar b$ and a positive transfer conditional
+on compliance implement $v$ in the linear game.
+
+\paragraph{Proof.}
+At impact $\lambda=c(v)/\sigma_z^2$ the derivative bracket in the
+equilibrium proof is negative at $\bar b$ since $v<V_1$ implies
+$\sqrt{v/(2k)}-1<q(v)/(2a)$. It stays negative above the mandate.
+The unique optimum earns $f$ before the fixed charge. The transfer
+breaks the participation tie. Any larger Bayesian slope gives smaller
+variance by the filtering equation and cannot be an interior monopoly
+optimum, which would require $V_1$. Public flow alone cannot verify
+the constraint across Bayesian models.
+\hfill$\square$
+
+\section{A continuum bound for variable capacity}\label{sec:cap-continuum}
+
+\paragraph{Definition (two optimizations).}
+Allow the capacity to vary in $[0,B]$. At variance $V>0$ and information
+rate $y\ge0$, define
+\[
+ g_V(y)=\sup_{0<T\le B}
+ \left\{\sigma_z\sqrt y-kT-\frac{\sigma_z^2 y}{2TV}\right\},
+ \qquad h_V=\operatorname{conc}_y g_V ,
+\]
+where $\operatorname{conc}$ denotes the least concave majorant.
+Zero capacity is available at $y=0$. On $A(V)>0$ set $\mathsf H_B(V)=h_V(A(V))$.
+The two concavifications, in $y$ and subsequently in $V$, allow
+different information rates at a given variance and different variances
+at a given mean, respectively.
+
+\paragraph{Lemma (rate envelope).}
+Put $r=2k$, $y_0=rVB^2/\sigma_z^2$, $y_c=r^2B^2/\sigma_z^2$ and
+$g_0=\sigma_z^2/(2rB)$. Then
+\[
+ g_V(y)=
+ \begin{cases}
+ \sigma_z\sqrt y(1-\sqrt{r/V}),&y\le y_0,\\
+ \sigma_z\sqrt y-kB-\sigma_z^2y/(2BV),&y>y_0 .
+ \end{cases}
+\]
+For $V\ge r$, $h_V=g_V$. For $V<r$, replace $g_V$ on $[0,y_c]$
+by $g_0(1-r/V)y$.
+
+\paragraph{Proof.}
+The optimizing capacity is $\min\{B,\sigma_z\sqrt{y/(rV)}\}$.
+The two branches join with matching derivatives. Below $r$ the first
+branch is convex and $y_c>y_0$. The line from the origin tangent to
+the capped branch touches at $y_c$ and dominates the first branch
+by convexity. Any concave majorant dominates this chord.
+\hfill$\square$
+
+\paragraph{Assumption (benchmark).}
+Take $\sigma_z=\Sigma=1$, $a=1/4$, $k=1/10$ and
+$4.7434165\le B\le9$. Write $\eta=1/B$. On the branches containing
+the two contact points define
+\[
+ \mathsf H_l(V)=g_0(1-r/V)A(V),\qquad \mathsf H_i(V)=\Phi(V).
+\]
+Let $L_B(V)=d_B+\ell_B V$ be their common tangent at $u_B<r<w_B$,
+so $\mathsf H_l'(u_B)=\mathsf H_i'(w_B)=\ell_B$ and
+$\mathsf H_l(u_B)-\ell_Bu_B=\mathsf H_i(w_B)-\ell_Bw_B=d_B$.
+Here $A(u_B)\le y_c$ and $A(w_B)\le y_0(w_B)$.
+For $r\le V<2$ define
+\[
+ q_i(V)=\frac{1-\sqrt{r/V}}{2\sqrt{A(V)}},\qquad
+ \gamma(V,B)=q_i(V)+\frac{\eta}{2V}.
+\]
+
+\paragraph{Theorem (two-dimensional continuum).}
+At the benchmark parameters, and for every $B$ in the benchmark
+interval, there is an increasing concave
+$C^1$ function $G_B$ on $(0,\infty)$ such that, for every $V>0$,
+\[
+ R_B(V):=\sup_{y\ge0}\{g_V(y)+
+ (G_B'(V)-\eta/(2V))(A(V)-y)\}\le L_B(V).
+\]
+Equality holds at $u_B,w_B$. Consequently $L_B$ coincides with
+$\operatorname{conc}_V \mathsf H_B$ on $[u_B,w_B]$. The existence of $G_B$ is confined to these parameter values, and its
+proof is computer-assisted. The consequence $\mathsf H_B\le L_B$, with $L_B$
+equal to $\operatorname{conc}_V\mathsf H_B$ on $[u_B,w_B]$, holds for all
+$(\sigma_z,\Sigma,a,k)$ with $\Sigma>4ak$ and every $B>c(2k)/(2k)$ by
+an analytic argument (Theorem~\ref{fr2:T:conc}); the benchmark lower
+limit is this threshold, $\sqrt{22.5}$. The problem depends on the
+parameters only through $\theta=4ak/\Sigma$ and
+$\beta=2kB/(\sigma_z\sqrt\Sigma)$, so with entropy coefficient
+$\sigma_z^2/B$ the theorem holds for every market with $\theta=1/10$
+and $0.9486833\le\beta\le1.8$ (Proposition~\ref{fr2:P:scale}).
+
+\paragraph{Proof (analytic reduction and interval bounds).}
+For $B\le8.5$ let $z_B$ be the first minimum of $\gamma$ to the
+right of $r$. Take $G_B'=g_0$ up to $r$, then $\gamma$ up to $z_B$,
+then $\gamma(z_B,B)$. For $8.5\le B\le9$ use $g_0$ up to $r$,
+the affine interpolant from $(r,g_0)$ to $(w_B,\gamma(w_B,B))$,
+and the constant $\gamma(w_B,B)$ thereafter. Either choice works
+at the common endpoint.
+
+For $g=G_B'(V)$ put $q=g-\eta/(2V)$.
+Maximizing the two quadratics in $\sqrt y$ gives $R_B=qA+\Psi$.
+The capped candidate is $\Psi_c=1/(4g)-kB$ and the interior candidate
+is $\Psi_i=(1-\sqrt{r/V})^2/(4q)$ when $q>0$ and $V>r$.
+Each vertex is restricted to its own branch, with zero also available.
+For $V\le r$ the choice $g=g_0$ gives $\Psi=0$, so $R_B=\mathsf H_l$
+and $\mathsf H_l''=-4kg_0\Sigma/V^3<0$. On the direct middle segment
+$q=q_i$ gives $R_B=\mathsf H_i$. Both contact equalities follow by tangency.
+
+The following outward-rounded bounds use 50 decimal digits and
+inclusive intervals in $B$ and $V$. The common tangent is enclosed
+by matching the intercepts at equal slope. Their difference has
+slope derivative $w_B-u_B>0$. Differentiating the contacts gives
+$\ell_B'<0$ and $\partial_B L_B(V)=(V-w_B)\ell_B'$.
+This selects the lower endpoint of a cap interval for a lower bound
+on $L_B$ to the left of both contacts $w_B$, and the upper endpoint
+to the right. Write $E=R_B-L_B$.
+
+On 53 contiguous cap intervals up to $8.5$, $w_B<z_B\le0.484953$,
+$\gamma(z_B,B)\ge0.291532$ and $\mathsf H_i''\le-1.976501$ on $[r,0.5]$.
+The identities $\partial_B\gamma_V=1/(2B^2V^2)$ and
+$\partial_B\gamma_{VV}=-1/(B^2V^3)$ reduce the derivative bounds to
+right endpoints. Before the enclosing interval of the minimum,
+$\gamma_V\le-2.14\times10^{-5}$, and within it $\gamma_{VV}\ge0.468$.
+Thus the marginal decreases to its minimum. The constant tail has
+$E\le-5.32\times10^{-9}$.
+
+On 83 contiguous cap intervals from $8.5$ to $9$,
+$g_0-\gamma(w_B,B)\ge2\times10^{-6}$ and $\gamma(w_B,B)>0$.
+On the affine segment the identity
+\[
+ q=(V-r)\left[\frac{\eta}{2r}
+ \left(\frac1V-\frac1{w_B-r}\right)
+ +\frac{\gamma(w_B,B)}{w_B-r}\right]
+\]
+cancels the apparent singularity in $\Psi_i$ at $r$.
+Near $w_B$ the excess over $\mathsf H_i$ on the interior branch equals
+$A(V)(q-q_i)^2/q$. On strips of width $0.012$ on either side,
+the mean value bound for this excess divided by the quadratic
+Taylor lower bound for $L_B-\mathsf H_i$ is at most $0.01752$ on the left
+and $0.00849$ on the right, with the ratio taken by limit at contact.
+The remaining bridge and tail bounds are respectively
+$E\le-1.35\times10^{-8}$ and $E\le-2.21\times10^{-8}$.
+For either constant tail, $q$ eventually exceeds half its positive
+limit, $\Psi$ is bounded and $A=1-V/2$, giving a finite cutoff
+beyond which $E\le-1$. The compact bounds comprise 150,804
+two-dimensional subdivisions and 765 one-dimensional subdivisions.
+
+Integrating either continuous nonincreasing positive marginal gives
+the asserted $G_B$. Taking the concave majorant in $y$ preserves an
+affine upper bound, hence $\mathsf H_B\le L_B$ wherever $A>0$.
+Concavity forces every majorant above the chord between contacts.
+\hfill$\square$
+
+\paragraph{Remark (scope of the bound).}
+For $\dot V=A(V)-y$, integrating the inequality with storage
+$G_B(V)-(\eta/2)\log V$ bounds average surplus by $L_B$ at the
+average variance up to a vanishing boundary term for bounded storage.
+For this deterministic statement no concave storage function is
+needed, and it holds for every cap and all parameters with the bound
+$\operatorname{conc}_V\mathsf H_B$ at the average variance
+(Corollary~\ref{fr2:C:det}).
+For a stochastic posterior the corresponding entropy storage
+$G_B(V)-\eta h$, with $h$ the posterior differential entropy, requires
+a generator inequality and boundary control. The scalar bound alone
+does not establish these hypotheses for arbitrary filters.
+
+The benchmark starts strictly above $\sqrt{22.5}$. The affine
+interpolant loses its decreasing slope when
+$\gamma(w_B,B)=g_0$, at $B\simeq9.0164302059$.
+Replacing $\eta$ at contact by $\eta'\ge0$ requires
+$\eta'\le2w_B(g_0-q_i(w_B))$ for a nonincreasing marginal.
+The zero of this upper bound lies in
+$[26.8698859342,26.869885934201]$. The second obstruction concerns the specified storage family, in which
+the marginal equals $g_0$ to the left of $r$. The first does not: at
+the two contacts the multiplier is forced, so every concave
+differentiable storage function with entropy coefficient $\sigma_z^2/B$
+requires $\gamma(w_B,B)\le g_0$ (Proposition~\ref{fr2:P:rigid}).
+Theorem~\ref{fr2:T:sharp} proves analytically, for all
+$\theta=4ak/\Sigma\in[0,1)$ and $\beta=2kB/(\sigma_z\sqrt\Sigma)>\sqrt{1-\theta}$,
+that $\gamma(w_B,B)-g_0$ changes sign once at a closed-form threshold
+$\beta^\dagger(\theta)$ and that an increasing concave $C^1$ storage
+certificate with entropy coefficient $\sigma_z^2/B$ exists if and only
+if $\beta\le\beta^\dagger(\theta)$ (at the benchmark $\theta=1/10$, up
+to $B^\dagger=5\beta^\dagger(1/10)=9.0164302059\ldots$;
+Remark~\ref{fr2:N:bdagger}), superseding the restriction of the
+interval proof above to $\theta=1/10$ and $B\le9$. A larger entropy
+coefficient removes the obstruction on every interval bounded away from
+$V_0$ (Proposition~\ref{fr2:P:free}); the tail is open.
+
+\paragraph{Remark (formal scope).}
+The Lean-verified algebra in \texttt{LawIVCapCore} includes the
+finite-sum cost inequalities, the scalar profit bound, equilibrium
+root comparisons, the monopoly cubic and the collapse threshold.
+The continuous-time filtering and strategic arguments are analytic
+proofs (see also the module \texttt{LawIVGameLink},
+Section~\ref{lean:sec:standalone}). The continuum bound combines
+analytic estimates with 50-digit interval arithmetic outside the Lean
+proof. Its generator is distributed with this edition
+(\texttt{verification/\allowbreak generators/\allowbreak
+sec4\_4\_continuum/}) and was rerun from the distributed copy: $150{,}804$
+cells, none undecided. The subdivision is deterministic and is
+regenerated by the program; the cells are not stored one by one.
+
+\section{Comparison with \c{C}etin (2025)}
+\label{sec-cap-cetin}
+
+\paragraph{Definition (finite-horizon penalty).}
+In \citet{cetin2025},
+one insider knows a static value $U$. On $[0,1]$ the market observes
+$dY_t=\alpha_t\,dt+\sigma\,dW_t$, prices at
+$S_t=E[U\mid\mathcal F_t^Y]$, and the insider pays
+$(c/2)\int_0^1\alpha_t^2\,dt$ with exogenous $c>0$.
+Here $c$ is a penalty coefficient, distinct from the revenue function
+$c(V)$. Theorems 4.1 and 5.1 characterize equilibrium through
+entropic transport potentials. With $\phi^*$ the equilibrium potential
+on terminal flow, Corollary 5.1 gives
+\[
+ \delta=E[\operatorname{Var}(U\mid\mathcal F_1^{Y^*})]
+ =c\sigma^2 E[(\phi^*)''(Y_1^*)],\qquad
+ E[\text{noise-trader loss}]=\delta/c .
+\]
+
+\paragraph{Proposition (cost equivalence and distinct limits).}
+Fixing $T=1/c$ and setting $k=f=0$ identifies the execution
+functional with the finite-horizon penalty. For $k>0$, optimizing
+one capacity over the horizon and optimizing capacity separately at
+each instant give, respectively,
+\[
+ \inf_{T>0}\left\{\frac{\langle x^2\rangle_H}{2T}+kT\right\}
+ =\sqrt{2k\langle x^2\rangle_H},\qquad
+ \left\langle\inf_{T>0}\left\{\frac{x^2}{2T}+kT\right\}\right\rangle_H
+ =\sqrt{2k}\langle |x|\rangle_H .
+\]
+The two costs coincide precisely when $|x|$ is constant almost
+everywhere under normalized time and probability.
+
+\paragraph{Proof.}
+Substitution gives the first identification. Minimizing $s/(2T)+kT$
+for $s\ge0$ gives $\sqrt{2ks}$, with the zero case obtained as
+$T\downarrow0$. Apply this identity to $\langle x^2\rangle_H$ and
+to $x^2$. The equality criterion follows from Cauchy--Schwarz.
+\hfill$\square$
+
+\paragraph{Remark (quadratic and cubic equations).}
+For Gaussian $U$ of variance $\gamma_U^2$, put
+$\kappa=c\sigma/\gamma_U$. In \citet[Theorem~5.2 and Corollaries~5.2--5.4]{cetin2025} the price coefficient $\lambda_C$ satisfies
+\[
+ \sigma^2\lambda_C^2+c\sigma^2\lambda_C=\gamma_U^2,\qquad
+ \Lambda=\frac{\sigma\lambda_C}{\gamma_U}
+ =\frac{\sqrt{\kappa^2+4}-\kappa}{2},\qquad
+ \delta=\kappa\Lambda\gamma_U^2 .
+\]
+Thus $\delta$ tends to zero as $c\downarrow0$ and to $\gamma_U^2$
+as $c\to\infty$. Law IV holds $k>0$ fixed as $N$ increases.
+Its stationary variance tends to $2k$, and the monopoly condition
+$V_1^3=2kV_0^2$ determines the aggregate charge that entry can cover.
+The terminal equilibrium identity and the average solvency inequality
+therefore quantify different experiments.
+
+\citet[Theorem~6.1]{cetin2025} chooses a penalty under a revenue constraint.
+The slope mandate instead constrains the response to the pricing error.
+Remark 4 there distinguishes superlinear costs from the linear growth obtained
+by instantaneous rental. Remark 2 there gives the binary example in which
+a block trade reveals the value against continuous noise. Indeed,
+$\Delta Y=\Delta X$ for a jump of informed holdings $X$ against
+Brownian orders, so an injective jump reveals its argument. Such a jump
+lies outside the absolutely continuous rates in the order-flow theorem.

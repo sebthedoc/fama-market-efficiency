@@ -1,0 +1,922 @@
+% ===== module lp: Law I from primitives (section of Chapter 1) =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\KL}{}\renewcommand{\KL}{D_{\mathrm{KL}}}
+\providecommand{\norm}[1]{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\section{Law I from primitives}\label{lp:sec}
+
+Theorem~M takes the value bound \(g^u\le w_u|\delta^u|^2/2\) as a
+hypothesis on the monetary gain. This section asks when that hypothesis
+is a theorem. A buyer with risk tolerance \(\tau\) faces a forecast
+increment \(\Delta\) measured in units of risk, and the question is
+whether the fee she would pay for the report is at most
+\(\tfrac{\tau}{2}\E|\Delta|^2\). The bound is derived here from
+preferences and information structures, class by class, with the cases
+of equality and the cases of strict failure. It is an identity for the
+quadratic objective with a common risk matrix, and an inequality under
+convex portfolio constraints. For exponential utility with conditionally
+Gaussian payoffs the fee has an exact variational formula. That formula
+gives \(\tfrac{\tau}{2}\log\det(I+\Omega)\) for Gaussian signals,
+equality for signals of constant magnitude at zero public premium, and a
+strict violation for skewed signals at a nonzero premium: in the
+crash-warning example below the fee is \(2.20\) times the bound. For a
+smooth concave utility the law holds to first order in the horizon with
+an explicit remainder, and the sign of the next term is computed. For
+logarithmic utility in a complete market the constant \(\tfrac12\) fails:
+against public risk the sharp constant is \(1\), and against informed
+risk no constant holds. Information about the buyer's own
+exposure breaks the bound without any forecast increment. The exact
+excess is \(\E|\gamma|^2/(2\tau)-\E[\delta\cdot\gamma]\), where
+\(\gamma\) is the increment of hedging demand, and the sharp replacement
+is \(\tfrac{\tau}{2}(\norm{\delta}_2+\norm{\gamma}_2/\tau)^2\).
+
+Law I is therefore a conditional bound. It is exact in the quadratic
+class, a first-order statement for smooth utilities at short horizons,
+and false in classes that are named below, by a factor of up to \(2\)
+or, for logarithmic utility in informed-risk units, without bound.
+Theorem~M and everything derived from it should be read with the
+hypothesis in force, and Table~\ref{lp:tab:summary} states what replaces
+the hypothesis in each class.
+
+\paragraph{Relation to the literature.}
+The Gaussian exponential fee \(\tfrac{\tau}{2}\log(V_U/V_I)\) is that of
+\citet{grossmanstiglitz1980}; the divergence bounds and the Bayesian
+Cram\'er-Rao bound of Section~\ref{lp:sec:bounds} are textbook
+material. \citet{cabralesgossnerserrano2013} order information
+structures by entropy for ruin-averse investors, and
+\citet{cabralescurellogossnerserrano2026} show that the comparative
+statics of the value of information in risk aversion reverse between
+investment and insurance problems once background risk is present;
+Section~\ref{lp:sec:hedge} computes a related effect, the change in the
+fee caused by news about the buyer's own exposure, in the quadratic and
+exponential classes. \citet{breugem2026} shows that
+exponential utility is the only class in which prices reveal fully
+without noise, so that the special role of the exponential class in
+Section~\ref{lp:sec:cara} is not confined to the value of a report.
+\citet{mingyang2020} studies flexible acquisition, where the buyer
+chooses which states to learn about; reports that exclude states are
+the ones for which the constant \(\tfrac12\) fails in
+Theorem~\ref{lp:thm:log}. \citet{ernstmostovyi2025} value partial
+information about jumps by indifference pricing, and
+\citet{kadanmanela2026} estimate the aggregate value of information
+from order flow and prices and find it far below the fees paid for
+active management. That comparison concerns the same inequality
+between fees and instrumental value, measured in data. The variational formula of Theorem~\ref{lp:thm:cara}, the
+equality condition under constraints in Theorem~\ref{lp:thm:quad}, the
+sharp factor \(2\) of Theorem~\ref{lp:thm:log}(v) and the exact hedging
+excess of Theorem~\ref{lp:thm:hedge} were derived for this section. A
+targeted search found no earlier statement of them, but the search was
+not exhaustive and no priority is claimed.
+
+
+\subsection{Setting}\label{lp:sec:setting}
+
+A signal \(S\) is a random element on a probability space
+\((\Omega,\mathcal A,P)\). The traded excess payoff is
+\(X\in\R^d\). Unless stated otherwise the conditional covariance of \(X\)
+given \(S\) is the identity, which is a choice of units when that
+covariance is constant and nonsingular. Write
+\[
+ z_S=\E[X\mid S],\qquad z_0=\E X,\qquad \delta=z_S-z_0,\qquad
+ \E\delta=0 .
+\]
+In these units the forecast increment in units of informed risk is
+\(\Delta=\delta\). The public covariance of \(X\) is
+\(I+\Omega\) with \(\Omega=\E[\delta\delta^{\top}]\), and
+\(\E|\Delta|^2=\operatorname{tr}\Omega\). The increment in units of
+public risk is \((I+\Omega)^{-1/2}\delta\), with mean square
+\(\operatorname{tr}\Omega(I+\Omega)^{-1}\). In the scalar case this is
+the population \(R^2\) of the forecast. The two normalisations agree to
+first order in \(\Omega\) and in continuous time. They differ at finite
+horizon, and Corollary~\ref{lp:cor:gauss} shows that the choice decides
+whether the law is true. Theorem~M is stated for drifts in units of
+identity return covariance, which in continuous time is both
+normalisations at once. At a finite horizon its hypothesis is to be
+read in units of informed risk, as in this section.
+
+\begin{definition}[value of a report]\label{lp:def:value}
+For a utility \(u\), initial wealth \(w\), a set \(\Theta\) of admissible
+positions and terminal wealth \(W(\theta)\), the value \(V_{\mathrm{info}}\)
+of the report is the fee \(\pi\) paid before the signal is observed that
+solves
+\[
+ \E\Big[\sup_{\theta\in\Theta}\E\big[u(W(\theta)-\pi)\mid S\big]\Big]
+ =\sup_{\theta\in\Theta}\E\,u(W(\theta)).
+\]
+For objectives stated directly in money, \(V_{\mathrm{info}}\) is the
+difference of the two optimal values.
+\end{definition}
+
+Law I for one buyer is the statement
+\begin{equation}\label{lp:eq:law}
+ V_{\mathrm{info}}\le\frac{\tau}{2}\,\E|\Delta|^2 .
+\end{equation}
+The sections below state for each class whether \eqref{lp:eq:law} holds,
+when it binds, and what replaces it when it fails. Every numbered
+statement of this section is also checked numerically (38 checks, by
+quadrature, by direct optimization and by simulation with a fixed seed);
+the program and its output are distributed with this edition in the
+directory \texttt{verification/generators/v360\_law1\_primitives}.
+
+\subsection{The quadratic class}
+
+\begin{theorem}[quadratic objective, convex constraints]\label{lp:thm:quad}
+Let \(q(\theta,z)=\theta\cdot z-|\theta|^2/(2\tau)\), let
+\(\Theta\subseteq\R^d\) be nonempty, closed and convex, and let
+\(\E|\delta|^2<\infty\). Put \(v(z)=\max_{\theta\in\Theta}q(\theta,z)\)
+and \(\theta^*(z)=\arg\max_{\theta\in\Theta}q(\theta,z)\), and let
+\(V_{\mathrm{info}}=\E v(z_S)-v(z_0)\). Then
+\[
+ \frac{1}{2\tau}\,\E\big|\theta^*(z_S)-\theta^*(z_0)\big|^2
+ \le V_{\mathrm{info}}\le\frac{\tau}{2}\,\E|\delta|^2 .
+\]
+The upper bound holds with equality if and only if
+\(\tau z_S-\theta^*(z_S)=\tau z_0-\theta^*(z_0)\) almost surely, that is,
+if and only if the shadow price of the constraint does not respond to
+the signal. In particular it is an identity when \(\Theta=\R^d\).
+\end{theorem}
+
+\begin{proof}
+Completing the square gives
+\(q(\theta,z)=\tau|z|^2/2-|\theta-\tau z|^2/(2\tau)\), so
+\(\theta^*(z)\) is the Euclidean projection of \(\tau z\) on \(\Theta\)
+and \(v(z)=\tau|z|^2/2-\operatorname{dist}(\tau z,\Theta)^2/(2\tau)\).
+The function \(v\) is convex as a maximum of affine functions, with
+gradient \(\theta^*(z)\), which is \(\tau\)-Lipschitz because projections
+are nonexpansive. Let
+\(D_v(y,x)=v(y)-v(x)-\nabla v(x)\cdot(y-x)\). Since \(\E\delta=0\),
+\(V_{\mathrm{info}}=\E D_v(z_S,z_0)\). For a convex function with
+\(\tau\)-Lipschitz gradient,
+\(|\nabla v(y)-\nabla v(x)|^2/(2\tau)\le D_v(y,x)\le\tau|y-x|^2/2\),
+which gives both bounds. For equality put
+\(h(z)=\tau|z|^2/2-v(z)=\operatorname{dist}(\tau z,\Theta)^2/(2\tau)\),
+a convex differentiable function with
+\(\nabla h(z)=\tau z-\theta^*(z)\). Then
+\(\tau|y-x|^2/2-D_v(y,x)=D_h(y,x)\ge0\). If \(D_h(y,x)=0\) then \(y\)
+minimises the nonnegative convex function \(D_h(\cdot,x)\), whose
+gradient at \(y\) is \(\nabla h(y)-\nabla h(x)\), so the gradients agree.
+The converse follows from \(D_h(y,x)+D_h(x,y)
+=(\nabla h(y)-\nabla h(x))\cdot(y-x)\).
+\end{proof}
+
+The identity for \(\Theta=\R^d\) is the lemma on quadratic value and projection of the first section of this chapter. The theorem
+adds that short-sale limits, leverage caps and other convex restrictions
+can only lower the value, and that the quadratic law binds under
+constraints exactly when the signal moves the forecast along directions in
+which the constraint multiplier is constant. A linear endowment term
+\(-\theta\cdot c/\tau\) with constant \(c\) shifts \(z\) by \(-c/\tau\)
+and leaves the statement unchanged.
+
+\begin{proposition}[second-moment information]\label{lp:prop:hetero}
+Let \(d=1\) and let the conditional variance \(v_S>0\) depend on the
+signal, with \(\E v_S<\infty\) and \(\E[z_S^2/v_S]<\infty\). For the objective \(\theta z_S-\theta^2v_S/(2\tau)\), averaged
+over signals for the uninformed buyer, and \(\Delta=\delta/\sqrt{v_S}\),
+\[
+ V_{\mathrm{info}}=\frac{\tau}{2}\Big\{\E\Delta^2
+ +2z_0\,\E\big[\delta/v_S\big]
+ +z_0^2\Big(\E\big[1/v_S\big]-\frac{1}{\E v_S}\Big)\Big\}.
+\]
+The last term is nonnegative, and it is positive when \(z_0\ne0\) and
+\(v_S\) is not almost surely constant. Hence \eqref{lp:eq:law} is an identity
+when \(z_0=0\) or \(v_S\) is constant, and it fails strictly for every
+report with \(\delta=0\), \(z_0\ne0\) and nonconstant \(v_S\).
+\end{proposition}
+
+\begin{proof}
+The informed value is \(\tau\E[z_S^2/v_S]/2\) and the uninformed value is
+\(\tau z_0^2/(2\E v_S)\). Expand \(z_S^2=\delta^2+2z_0\delta+z_0^2\). The
+sign of the last term is Jensen's inequality for \(x\mapsto1/x\).
+\end{proof}
+
+With \(z_0=1\) and \(v_S\in\{1/2,3/2\}\) equiprobable the value is
+\(\tau/6\) at \(\Delta=0\). A report about volatility is worth money to a
+buyer who already holds a position and is not a forecast increment.
+
+\begin{proposition}[quadratic utility]\label{lp:prop:qu}
+Let \(d=1\), \(u(x)=x-x^2/(2\kappa)\) and \(w<\kappa\), so that
+\(\tau=\kappa-w\) is the risk tolerance at \(w\), and let \(X\) have unit
+conditional variance. The gain in expected utility divided by \(u'(w)\)
+is
+\[
+ G=\frac{\tau}{2}\Big(\E\frac{z_S^2}{1+z_S^2}
+ -\frac{z_0^2}{1+z_0^2+\E\delta^2}\Big)
+ =\frac{\tau}{2}\,\E\Big[(1+z_S^2)\Big(\frac{z_S}{1+z_S^2}
+ -\frac{z_0}{1+z_0^2+\E\delta^2}\Big)^2\Big],
+\]
+and
+\[
+ G\le\frac{\tau}{2}\,\frac{\E\delta^2}{1+z_0^2}
+ \le\frac{\tau}{2}\,\E\Delta^2 ,
+\]
+with strict inequality in the first comparison unless \(\delta=0\)
+almost surely. For \(\delta=\varepsilon d\) with bounded \(d\),
+\(G=\tfrac{\tau}{2}\varepsilon^2\E d^2\,(1-z_0^2)^2/(1+z_0^2)^3
++O(\varepsilon^3)\).
+\end{proposition}
+
+\begin{proof}
+Exactly, \(\E[u(w+\theta X)\mid S]=u(w)+u'(w)\{\theta z_S-\theta^2
+\E[X^2\mid S]/(2\tau)\}\) and \(\E[X^2\mid S]=1+z_S^2\). The first form of
+\(G\) follows by maximising. For the second, each conditional objective
+is quadratic in \(\theta\) with curvature \((1+z_S^2)/\tau\) and maximiser
+\(\theta_S=\tau z_S/(1+z_S^2)\), and the uninformed maximiser \(\theta_0\)
+minimises \(\theta\mapsto\E[(1+z_S^2)(\theta_S-\theta)^2]\). Therefore
+\(G\le\E[(1+z_S^2)(\theta_S-\theta)^2]/(2\tau)\) for every \(\theta\).
+Take \(\theta=\tau g(z_0)\) with \(g(z)=z/(1+z^2)\). Since
+\(g(z)-g(y)=(z-y)(1-zy)/((1+z^2)(1+y^2))\) and
+\((1-zy)^2\le(1+z^2)(1+y^2)\) with equality only when \(z=-y\),
+\((1+z^2)(g(z)-g(y))^2\le(z-y)^2/(1+y^2)\). Equality almost surely
+would force \(z_S\in\{z_0,-z_0\}\) with mean \(z_0\), hence
+\(\delta=0\). The expansion is a second-order Taylor computation.
+\end{proof}
+
+For genuinely quadratic utility the payoff's own squared mean enters the
+risk the buyer perceives, and the law holds with room to spare.
+
+\subsection{Exponential utility with conditionally Gaussian payoffs}\label{lp:sec:cara}
+
+\begin{theorem}[exact fee]\label{lp:thm:cara}
+Let \(u(x)=-e^{-x/\tau}\). Conditionally on \(S\) let
+\(X\sim N(z_S,I_d)\), and let terminal wealth be
+\[
+ W(\theta)=(\theta+e_S)\cdot X+n_S+\eta ,
+\]
+where the exposure \(e_S\in\R^d\) and the income forecast \(n_S\in\R\)
+are functions of the signal and \(\eta\) is independent of \((S,X)\) with
+\(\E e^{-\eta/\tau}<\infty\). Assume
+\(\E\exp(-n_S/\tau-|z_S|^2/2)<\infty\). Put
+\[
+ a_S=\tau z_S-e_S,\qquad
+ \frac{dQ}{dP}=\frac{\exp(-n_S/\tau-|z_S|^2/2)}
+ {\E\exp(-n_S/\tau-|z_S|^2/2)} .
+\]
+\begin{enumerate}
+\item The informed position is \(a_S\), with conditional certainty
+equivalent \(n_S+\tau|z_S|^2/2-\tau\log\E e^{-\eta/\tau}\).
+\item The fee of Definition~\ref{lp:def:value} is
+\[
+ V_{\mathrm{info}}=\tau\,\min_{\theta\in\R^d}\,
+ \log\E_Q\exp\Big(\frac{|\theta-a_S|^2}{2\tau^2}\Big),
+\]
+and it is infinite when the expectation is infinite for every \(\theta\).
+\item With \(\sigma_Q^2=\E_Q|a_S-\E_Qa_S|^2\),
+\(V_{\mathrm{info}}\ge\sigma_Q^2/(2\tau)\). If
+\(|a_S-\E_Qa_S|\le A\) almost surely and \(M=A^2/(2\tau^2)\), then
+\(V_{\mathrm{info}}\le\tau\log\big(1+\tfrac{e^{M}-1}{M}\,
+\tfrac{\sigma_Q^2}{2\tau^2}\big)\), where \((e^{M}-1)/M\) is read as \(1\)
+at \(M=0\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The Gaussian moment generating function and a completed square give
+\[
+ \E\big[e^{-W(\theta)/\tau}\mid S\big]
+ =c_\eta\,\exp\Big(-\frac{n_S}{\tau}-\frac{|z_S|^2}{2}\Big)
+ \exp\Big(\frac{|\theta+e_S-\tau z_S|^2}{2\tau^2}\Big),
+ \qquad c_\eta=\E e^{-\eta/\tau}.
+\]
+The informed buyer sets the last factor to one, which is (i). A fee
+\(\pi\) multiplies informed expected utility by \(e^{\pi/\tau}\). The
+uninformed buyer minimises the expectation of the right side over a
+constant \(\theta\). Dividing by the informed value turns the first
+exponential into the density of \(Q\), and indifference reads
+\(e^{\pi/\tau}=\min_\theta\E_Q\exp(|\theta-a_S|^2/(2\tau^2))\). The
+minimum is attained whenever the map is finite somewhere: it is strictly
+convex and coercive where finite, and it is lower semicontinuous by
+Fatou's lemma. For (iii), Jensen's inequality gives
+\(\log\E_Qe^{Y}\ge\E_QY\), and
+\(\min_\theta\E_Q|\theta-a_S|^2=\sigma_Q^2\). For the upper bound take
+\(\theta=\E_Qa_S\) and use \(e^{y}\le1+y(e^{M}-1)/M\) on \([0,M]\).
+\end{proof}
+
+The measure \(Q\) weights signals by informed marginal utility. Part
+(ii) says that the fee is the exponential cost, under \(Q\), of being
+unable to move the position with the signal. The quadratic law
+is the first cumulant of that cost.
+
+\begin{corollary}[zero public premium]\label{lp:cor:z0}
+In Theorem~\ref{lp:thm:cara} let \(e_S=0\), \(n_S=0\) and \(z_0=0\). Then
+\[
+ V_{\mathrm{info}}=-\tau\log\E\exp\big(-|\Delta|^2/2\big)
+ \le\frac{\tau}{2}\,\E|\Delta|^2 ,
+\]
+with equality if and only if \(|\Delta|\) is almost surely constant.
+\end{corollary}
+
+\begin{proof}
+Here \(a_S=\tau\delta\) and \(dQ/dP\propto e^{-|\delta|^2/2}\), so that
+\[
+ \E_Q\exp\Big(\frac{|\theta-\tau\delta|^2}{2\tau^2}\Big)
+ =\frac{e^{|\theta|^2/(2\tau^2)}\,\E e^{-\theta\cdot\delta/\tau}}
+ {\E e^{-|\delta|^2/2}}
+ \ge\frac{e^{|\theta|^2/(2\tau^2)}}{\E e^{-|\delta|^2/2}},
+\]
+by Jensen's inequality and \(\E\delta=0\). No moment condition beyond
+\(\E|\delta|<\infty\) is used. Hence \(\theta=0\)
+is the minimiser and the minimum is \(1/\E e^{-|\delta|^2/2}\). The
+inequality and its equality case are Jensen's inequality for the strictly
+convex exponential.
+\end{proof}
+
+A symmetric binary forecast \(\delta=\pm d\) therefore attains Law I
+exactly, with \(V_{\mathrm{info}}=\tau d^2/2\). Any signal whose
+magnitude varies gives strict inequality.
+
+\begin{proposition}[nonzero public premium]\label{lp:prop:tilt}
+In Theorem~\ref{lp:thm:cara} let \(e_S=0\), \(n_S=0\) and
+\(\E e^{-z_0\cdot\delta}<\infty\), and let
+\(dQ_0/dP=e^{-z_0\cdot\delta}/\E e^{-z_0\cdot\delta}\). Then
+\[
+ V_{\mathrm{info}}\le-\tau\log\E_{Q_0}\exp\big(-|\delta|^2/2\big)
+ \le\frac{\tau}{2}\,\E_{Q_0}|\delta|^2 .
+\]
+Assume in addition that \(\E e^{-t\cdot\delta}<\infty\) for all \(t\) in
+a neighbourhood of \(z_0\); for \(d=1\) this additional assumption is
+not needed. Then the first inequality is an equality if and only if
+\(\E[\delta\,e^{-z_0\cdot\delta}]=0\). If \(|\delta|\le\bar D\) almost
+surely then
+\(V_{\mathrm{info}}\le\tfrac{\tau}{2}e^{|z_0|\bar D}\,\E|\Delta|^2\).
+If \(d=1\) and \(\delta=\varepsilon D\) with \(D\) bounded, then
+\[
+ V_{\mathrm{info}}=\frac{\tau}{2}\big(\E\delta^2-z_0\,\E\delta^3\big)
+ +O(\varepsilon^4).
+\]
+\end{proposition}
+
+\begin{proof}
+Take \(\theta=\tau z_0\) in Theorem~\ref{lp:thm:cara}(ii). Then
+\(|\theta-a_S|^2=\tau^2|\delta|^2\), and since
+\(-|z_0+\delta|^2/2+|\delta|^2/2=-|z_0|^2/2-z_0\cdot\delta\),
+\[
+ \E_Q e^{|\delta|^2/2}
+ =\frac{\E e^{-z_0\cdot\delta}}{\E[e^{-z_0\cdot\delta}e^{-|\delta|^2/2}]}
+ =\frac{1}{\E_{Q_0}e^{-|\delta|^2/2}} .
+\]
+The second inequality is Jensen's. In the variable \(t=\theta/\tau\)
+the function minimised in Theorem~\ref{lp:thm:cara}(ii) is a positive
+multiple of \(\phi(t)=e^{|t|^2/2-t\cdot z_0}\,\E e^{-t\cdot\delta}\), which
+is convex. Under the additional assumption \(\phi\) is finite and
+differentiable in a neighbourhood of \(z_0\), so \(z_0\) is the
+minimiser exactly when the gradient vanishes there, and that gradient
+is proportional to \(\E[\delta e^{-z_0\cdot\delta}]\). Without the
+assumption a boundary point of the set where \(\phi\) is finite could
+minimise \(\phi\) with no vanishing gradient, which is why it is
+imposed for \(d\ge2\). For \(d=1\) it is not needed. If \(z_0=0\) or
+\(\delta=0\) almost surely, then \(\E[\delta e^{-z_0\delta}]=0\) and
+\(t=z_0\) minimises \(\phi\): in the first case by Jensen's inequality
+as in the proof of Corollary~\ref{lp:cor:z0}, in the second because
+\(\phi(t)=e^{t^2/2-tz_0}\). Otherwise
+\(z_0\,\E[\delta e^{-z_0\delta}]=\operatorname{Cov}(z_0\delta,e^{-z_0\delta})<0\),
+so \(\E[\delta e^{-z_0\delta}]\ne0\); the set where \(\phi\) is finite
+is an interval that contains \(0\) and \(z_0\), and the one-sided
+derivative of \(\log\phi\) at \(z_0\) in the direction of \(0\) has the
+sign of \(z_0\,\E[\delta e^{-z_0\delta}]\), which is negative, so
+\(z_0\) is not the minimiser. For bounded
+\(\delta\), \(e^{-z_0\cdot\delta}\le e^{|z_0|\bar D}\) and
+\(\E e^{-z_0\cdot\delta}\ge e^{-z_0\cdot\E\delta}=1\). For the expansion,
+\(\E_{Q_0}\delta^2=\E\delta^2-z_0\E\delta^3+O(\varepsilon^4)\) and
+\(-\log\E_{Q_0}e^{-\delta^2/2}=\E_{Q_0}\delta^2/2+O(\varepsilon^4)\),
+which bounds the fee from above. Let
+\(\varphi(\theta)=\tau\log\E_Q\exp((\theta-a_S)^2/(2\tau^2))\). Then
+\(\varphi(\theta)-\theta^2/(2\tau)\) is a cumulant generating function,
+hence convex, so \(\varphi''\ge1/\tau\) and
+\(\min\varphi\ge\varphi(\tau z_0)-\tau\varphi'(\tau z_0)^2/2\). Finally
+\(\varphi'(\tau z_0)=-\E_Q[\delta e^{\delta^2/2}]/\E_Q[e^{\delta^2/2}]
+=-\E_{Q_0}\delta=z_0\E\delta^2+O(\varepsilon^3)=O(\varepsilon^2)\).
+\end{proof}
+
+\begin{corollary}[Gaussian signals]\label{lp:cor:gauss}
+In Theorem~\ref{lp:thm:cara} let \(e_S=0\), \(n_S=0\) and
+\(\delta\sim N(0,\Omega)\), with \(z_0\) arbitrary. Then
+\[
+ V_{\mathrm{info}}=\frac{\tau}{2}\log\det(I+\Omega)=\tau\,I(X;S),
+\]
+where \(I(X;S)\) is mutual information, and for \(\Omega\ne0\)
+\[
+ \frac{\tau}{2}\operatorname{tr}\Omega(I+\Omega)^{-1}
+ <V_{\mathrm{info}}<\frac{\tau}{2}\operatorname{tr}\Omega
+ =\frac{\tau}{2}\,\E|\Delta|^2 .
+\]
+Law I holds strictly in units of informed risk and fails strictly, for
+every informative Gaussian report, in units of public risk.
+\end{corollary}
+
+\begin{proof}
+Restrict to the range of \(\Omega\). Under \(Q\) the increment is
+Gaussian with covariance \((I+\Omega^{-1})^{-1}=\Omega(I+\Omega)^{-1}\),
+because the tilt adds the identity to the precision and its linear part
+moves only the mean. So \(a_S/\tau\) is Gaussian under \(Q\) with
+covariance \(\Sigma_Q=\Omega(I+\Omega)^{-1}\), the minimiser is its mean,
+and \(\E\exp(|Y|^2/2)=\det(I-\Sigma_Q)^{-1/2}=\det(I+\Omega)^{1/2}\) for
+\(Y\sim N(0,\Sigma_Q)\). The bounds are
+\(\lambda/(1+\lambda)<\log(1+\lambda)<\lambda\) applied to the
+eigenvalues. The mutual information of jointly Gaussian \((X,S)\) is
+\(\tfrac12\log\det(I+\Omega)\).
+\end{proof}
+
+In the scalar case \(V_{\mathrm{info}}=-\tfrac{\tau}{2}\log(1-R^2)\),
+which lies between \(\tfrac{\tau}{2}R^2\) and
+\(\tfrac{\tau}{2}R^2/(1-R^2)\). This is the information price of
+\citet{grossmanstiglitz1980}, already used in the proposition on
+Gaussian information purchases above, and it does not depend on
+\(z_0\).
+
+\begin{example}[a crash warning]\label{lp:ex:crash}
+Let \(d=1\), \(\tau=1\), \(z_0=1\), and let \(\delta=-2\) with
+probability \(0.05\) and \(\delta=2/19\) otherwise. Then
+\(\tfrac{\tau}{2}\E\Delta^2=0.105263\), while
+Theorem~\ref{lp:thm:cara}(ii), confirmed by direct quadrature of expected
+utility, gives \(V_{\mathrm{info}}=0.231754\). The ratio is \(2.20\). The
+bound of Proposition~\ref{lp:prop:tilt} is \(e^{2}\) times the law. By the
+expansion in that proposition, for small signals \eqref{lp:eq:law} fails
+whenever \(z_0\,\E\delta^3<0\): a buyer who is long values a report whose
+news is negatively skewed by more than its variance.
+\end{example}
+
+\subsection{Smooth concave utility at a short horizon}
+
+\begin{theorem}[first-order law with explicit remainder]\label{lp:thm:smooth}
+Let \(d=1\) and \(h\in(0,1]\). Let \(X=h\,m_S+\sqrt h\,\xi\), where
+\(\xi\) is independent of \(S\), \(\E\xi=0\), \(\E\xi^2=1\),
+\(|\xi|\le\bar\xi\), \(\kappa_3=\E\xi^3\), and \(|m_S|\le\bar m\). Write
+\(m_0=\E m_S\) and \(\delta=m_S-m_0\). Positions satisfy
+\(|\theta|\le\bar\theta\) with \(\bar\theta>\tau\bar m\). Let \(u\) be
+four times continuously differentiable with \(u'>0\) on
+\(J=[w-B,w+B]\), \(B=\bar\theta(\bar m+\bar\xi)\), and put
+\[
+ \tau=-\frac{u'(w)}{u''(w)}>0,\qquad
+ c_3=\frac{u'''(w)}{6u'(w)},\qquad
+ M_4=\frac{\sup_J|u''''|}{u'(w)} .
+\]
+Let \(G=\big\{\E\max_\theta\E[u(w+\theta X)\mid S]
+-\max_\theta\E u(w+\theta X)\big\}/u'(w)\). Then
+\[
+ \Big|\,G-\frac{\tau}{2}\,h\,\E\delta^2
+ -h^{3/2}\,c_3\kappa_3\tau^3\big(3m_0\E\delta^2+\E\delta^3\big)\Big|
+ \le K h^2 ,
+\]
+\[
+ K=2K_1+\frac{\tau L^2}{2},\quad
+ K_1=\frac{\bar\theta^2\bar m^2}{2\tau}
+ +|c_3|\bar\theta^3(3\bar m+\bar m^3)
+ +\frac{M_4\bar\theta^4(\bar m+\bar\xi)^4}{24},\quad
+ L=3|c_3\kappa_3|\bar\theta^2 .
+\]
+Here \(\Var(X\mid S)=h\) and \(\E\Delta^2=h\,\E\delta^2\).
+\end{theorem}
+
+\begin{proof}
+Taylor's formula at \(w\) gives, for \(|y|\le B\),
+\(u(w+y)/u'(w)=u(w)/u'(w)+y-y^2/(2\tau)+c_3y^3+r(y)\) with
+\(|r(y)|\le M_4y^4/24\). The conditional moments are
+\(\E[X\mid S]=hm_S\), \(\E[X^2\mid S]=h+h^2m_S^2\),
+\(\E[X^3\mid S]=h^{3/2}\kappa_3+3h^2m_S+h^3m_S^3\) and
+\(\E[X^4\mid S]\le h^2(\bar m+\bar\xi)^4\). Hence the conditional
+objective, net of a constant, is
+\[
+ F_S(\theta)=h\,a_S(\theta)+h^{3/2}b(\theta)+\rho_S(\theta),\qquad
+ a_S(\theta)=\theta m_S-\frac{\theta^2}{2\tau},\quad
+ b(\theta)=c_3\kappa_3\theta^3 ,
+\]
+with \(|\rho_S(\theta)|\le K_1h^2\) on \([-\bar\theta,\bar\theta]\). The
+uninformed objective is \(\E F_S(\theta)\), of the same form with
+\(m_0\) in place of \(m_S\), because \(a_S\) is linear in \(m_S\). Let
+\(\theta^*=\tau m\) be the interior maximiser of
+\(a(\theta)=\theta m-\theta^2/(2\tau)\). Then
+\(a(\theta)=a(\theta^*)-(\theta-\theta^*)^2/(2\tau)\) and
+\(|b(\theta)-b(\theta^*)|\le L|\theta-\theta^*|\), so
+\[
+ 0\le\max_{|\theta|\le\bar\theta}\{ha+h^{3/2}b\}
+ -\{ha(\theta^*)+h^{3/2}b(\theta^*)\}
+ \le\sup_{t\ge0}\Big\{h^{3/2}Lt-\frac{ht^2}{2\tau}\Big\}
+ =\frac{\tau L^2h^2}{2}.
+\]
+Thus each maximum equals \(h\tau m^2/2+h^{3/2}c_3\kappa_3\tau^3m^3\) up
+to an error in \([-K_1h^2,(K_1+\tau L^2/2)h^2]\). Subtract the uninformed
+value from the mean of the informed values and use
+\(\E m_S^2-m_0^2=\E\delta^2\) and
+\(\E m_S^3-m_0^3=3m_0\E\delta^2+\E\delta^3\).
+\end{proof}
+
+\begin{lemma}[from utility gain to fee]\label{lp:lem:fee}
+In the setting of Theorem~\ref{lp:thm:smooth} let \(u\) be concave and three
+times continuously differentiable with \(u'>0\) on \(J'=[w-B-\pi,w+B]\), where \(\pi\)
+is the fee of Definition~\ref{lp:def:value}, and let
+\(M_3=\sup_{J'}|u'''|/u'(w)\). Then \(\pi(1-\eta)\le G\le\pi(1+\eta)\)
+with
+\[
+ \eta=\frac{\bar\theta h\bar m+\pi}{\tau}
+ +\frac{M_3}{2}\Big(2\bar\theta^2h(1+h\bar m^2)+2\pi^2\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(\Phi(p)=\E\max_\theta\E[u(w-p+\theta X)\mid S]\), so that
+\(u'(w)G=\Phi(0)-\Phi(\pi)\). The fee is nonnegative: \(G\ge0\) because
+the informed buyer can ignore the signal, and \(\Phi\) is decreasing
+because \(u'>0\). Evaluating both terms at the maximiser
+\(\theta^0_S\) of the first and using concavity,
+\(\Phi(0)-\Phi(\pi)\le\pi\,\E u'(w-\pi+\theta^0_SX)\). Evaluating both at
+the maximiser \(\theta^\pi_S\) of the second,
+\(\Phi(0)-\Phi(\pi)\ge\pi\,\E u'(w+\theta^\pi_SX)\). For
+\(Y=\theta_SX-p\) with \(\theta_S\) a function of the signal and
+\(p\in\{0,\pi\}\), Taylor's formula gives
+\(|\E u'(w+Y)/u'(w)-1|\le|\E Y|/\tau+M_3\E Y^2/2\), with
+\(|\E Y|\le\bar\theta h\bar m+\pi\) and
+\(\E Y^2\le2\bar\theta^2h(1+h\bar m^2)+2\pi^2\).
+\end{proof}
+
+\begin{corollary}[when the law holds for a smooth utility]\label{lp:cor:sign}
+In the setting of Theorem~\ref{lp:thm:smooth} and Lemma~\ref{lp:lem:fee},
+\(V_{\mathrm{info}}=\tfrac{\tau}{2}\E\Delta^2\,(1+O(\sqrt h))\). Put
+\(\beta_3=c_3\kappa_3\tau^3(3m_0\E\delta^2+\E\delta^3)\). If
+\(\beta_3<0\) then \eqref{lp:eq:law} holds strictly for all small \(h\). If
+\(\beta_3>0\) it fails strictly for all small \(h\), with
+\(V_{\mathrm{info}}-\tfrac{\tau}{2}\E\Delta^2=\beta_3h^{3/2}+O(h^2)\).
+For quadratic utility \(c_3=0\). For exponential utility
+\(c_3\tau^3=\tau/6\), and for relative risk aversion \(\gamma\) at wealth
+\(w\), \(\tau=w/\gamma\) and \(c_3\tau^3=(\gamma+1)w/(6\gamma^2)\).
+\end{corollary}
+
+\begin{proof}
+Since \(u'\) is bounded below by a positive constant on \(J'\), the
+proof of Lemma~\ref{lp:lem:fee} gives \(\pi=O(G)=O(h)\), so \(\eta=O(h)\)
+and \(\pi=G+O(h^2)\). Apply
+Theorem~\ref{lp:thm:smooth}.
+\end{proof}
+
+A prudent buyer (\(u'''>0\)) therefore pays more than the quadratic
+bound when payoff skewness and the third moment of her informed position
+have the same sign, and less otherwise. In the diffusion limit the
+correction vanishes relative to the leading term at rate \(\sqrt h\),
+which is why the quadratic law is exact in continuous time.
+
+\subsection{Hedging demand}\label{lp:sec:hedge}
+
+Throughout this section the buyer's wealth is \((\theta+e_S)\cdot X\)
+plus terms that do not depend on \(\theta\). The exposure \(e_S\) is an
+endowment of the traded risk that the report may reveal. Write
+\[
+ \gamma=e_S-\E e_S
+\]
+for the increment of hedging demand. The informed position is
+\(a_S=\tau z_S-e_S\).
+
+\begin{theorem}[exact violation in the quadratic class]\label{lp:thm:hedge}
+Let the conditional objective be
+\(q_S(\theta)=(\theta+e_S)\cdot z_S-|\theta+e_S|^2/(2\tau)\), let
+\(\E|\delta|^2+\E|\gamma|^2<\infty\), and let
+\(V_{\mathrm{info}}=\E\max_\theta q_S(\theta)-\max_\theta\E q_S(\theta)\).
+Then
+\begin{equation}\label{lp:eq:hedge-exact}
+ V_{\mathrm{info}}=\frac{1}{2\tau}\E|a_S-\E a_S|^2
+ =\frac{\tau}{2}\,\E\Big|\delta-\frac{\gamma}{\tau}\Big|^2
+ =\frac{\tau}{2}\E|\delta|^2
+ +\underbrace{\frac{\E|\gamma|^2}{2\tau}-\E[\delta\cdot\gamma]}_{H}.
+\end{equation}
+\begin{enumerate}
+\item Law I holds if and only if \(\E|\gamma|^2\le2\tau\,\E[\delta\cdot
+\gamma]\), with equality in \eqref{lp:eq:law} if and only if this holds with
+equality.
+\item With \(L^2\) norms,
+\[
+ -\frac{\tau}{2}\norm{\delta}^2\le H\le
+ \norm{\delta}\,\norm{\gamma}+\frac{\norm{\gamma}^2}{2\tau},
+ \qquad
+ V_{\mathrm{info}}\le\frac{\tau}{2}
+ \Big(\norm{\delta}+\frac{\norm{\gamma}}{\tau}\Big)^2 .
+\]
+The upper bounds are attained if and only if \(\gamma=-\kappa\tau\delta\)
+almost surely for some \(\kappa\ge0\), or \(\delta=0\). The lower bound
+is attained if and only if \(\gamma=\tau\delta\), in which case the
+report is worthless.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Completing the square,
+\(q_S(\theta)=\tau|z_S|^2/2-|\theta-a_S|^2/(2\tau)\). The informed value
+is \(\tau\E|z_S|^2/2\), and the uninformed value is that number minus
+\(\min_\theta\E|\theta-a_S|^2/(2\tau)\), a variance. Since
+\(a_S-\E a_S=\tau\delta-\gamma\), \eqref{lp:eq:hedge-exact} follows, and (i)
+is its sign. Part (ii) is the Cauchy-Schwarz inequality
+\(-\E[\delta\cdot\gamma]\le\norm{\delta}\norm{\gamma}\) with its equality
+case, and \(V_{\mathrm{info}}\ge0\) with equality when
+\(\tau\delta=\gamma\).
+\end{proof}
+
+The allowance \(w_u(|\delta^u|+\eta_u)^2/2\) for ancillary
+benefits in the proposition on sunk purchases above is thus derived, with \(\eta_u=\norm{\gamma}/\tau\) in mean
+square: it is the hedging increment measured in units of the buyer's own
+risk tolerance. The term \(H\) has either sign. An exposure that rises
+with good news is a natural hedge and lowers the value of the report. An
+exposure that falls with good news, or moves independently of it, raises
+the value above the law.
+
+\begin{example}[a report with no forecast increment]\label{lp:ex:exposure}
+Let \(z_S=z_0\) almost surely, so that \(\Delta=0\), and let the signal
+reveal \(e_S\). In the quadratic class
+\(V_{\mathrm{info}}=\Var(e_S)/(2\tau)\). For exponential utility,
+Theorem~\ref{lp:thm:cara}(ii) with \(Q=P\) gives
+\[
+ V_{\mathrm{info}}=\tau\min_\theta\log\E\exp
+ \Big(\frac{(\theta-\tau z_0+e_S)^2}{2\tau^2}\Big).
+\]
+If \(e_S=\pm s\) with equal probability this is \(s^2/(2\tau)\). If
+\(e_S\sim N(e_0,\sigma_e^2)\) with \(\sigma_e<\tau\) it is
+\(-\tfrac{\tau}{2}\log(1-\sigma_e^2/\tau^2)\), which exceeds
+\(\sigma_e^2/(2\tau)\) and is unbounded as \(\sigma_e\uparrow\tau\). For
+\(\sigma_e\ge\tau\) the uninformed buyer has expected utility \(-\infty\)
+at every position and no finite fee exhausts the value. The right side
+of \eqref{lp:eq:law} is zero in every one of these cases.
+\end{example}
+
+\begin{proposition}[Gaussian exposure news under exponential utility]
+\label{lp:prop:gauss-hedge}
+In Theorem~\ref{lp:thm:cara} let \(d=1\), let \((\delta,\epsilon,n_S)\) be
+jointly Gaussian with \(\delta\sim N(0,\omega)\) independent of
+\(\epsilon\sim N(0,\sigma_\epsilon^2)\), and let
+\(e_S=e_0+\beta\delta+\epsilon\). If
+\(\varrho=(1-\beta/\tau)^2\,\omega/(1+\omega)+\sigma_\epsilon^2/\tau^2<1\),
+then
+\[
+ V_{\mathrm{info}}=-\frac{\tau}{2}\log(1-\varrho),
+\]
+and \(V_{\mathrm{info}}=\infty\) if \(\varrho\ge1\). Consequently:
+\begin{enumerate}
+\item A constant exposure \(e_0\) and Gaussian news \(n_S\) about
+non-traded income, with any correlation with the forecast, leave the fee
+at \(\tfrac{\tau}{2}\log(1+\omega)\). Linear Gaussian background risk
+does not break Law I.
+\item Law I holds if and only if \(-\log(1-\varrho)\le\omega\). It fails
+for \(\sigma_\epsilon^2\) large enough and, when \(\omega>0\), for
+\(\beta<0\) with \(|\beta|\) large enough.
+\item At \(\beta=\tau\) and \(\sigma_\epsilon=0\) the fee is zero.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The density of \(Q\) is proportional to \(\exp(-n_S/\tau-(z_0+\delta)^2/2)\).
+Its linear part shifts the mean of the Gaussian vector and leaves the
+covariance unchanged. The quadratic part multiplies the law of \(\delta\)
+by \(e^{-\delta^2/2}\), which preserves independence from \(\epsilon\)
+and changes the variance of \(\delta\) to \(\omega/(1+\omega)\). So
+\(a_S=\tau z_0-e_0+(\tau-\beta)\delta-\epsilon\) is Gaussian under \(Q\)
+with variance \(\tau^2\varrho\). The minimiser in
+Theorem~\ref{lp:thm:cara}(ii) is the mean, and
+\(\E e^{Y^2/2}=(1-\varrho)^{-1/2}\) for \(Y\sim N(0,\varrho)\).
+\end{proof}
+
+Hedging demand therefore invalidates the law only through news about the
+loading of the buyer's wealth on the traded risk. News about the level
+of other income is neutral under exponential utility, and a known
+loading is neutral in both classes.
+
+\subsection{Information bounds}\label{lp:sec:bounds}
+
+\begin{proposition}[forecast increments and divergences]\label{lp:prop:div}
+Let \(d=1\), let \(P_s\ll P_0\) be the conditional and public laws of a
+payoff \(X\in[a,b]\), and let \(\delta_s=\E_sX-\E_0X\). Then
+\[
+ \delta_s^2\le\Var_0(X)\,\chi^2(P_s\Vert P_0),\qquad
+ \delta_s^2\le\frac{(b-a)^2}{2}\,\KL(P_s\Vert P_0),\qquad
+ \KL(P_s\Vert P_0)\le\log\big(1+\chi^2(P_s\Vert P_0)\big).
+\]
+The first is an equality if and only if \(dP_s/dP_0\) is an affine
+function of \(X\). Averaging over signals,
+\(\E\delta^2\le\tfrac12(b-a)^2\,I(X;S)\), and for every buyer in the
+class of Theorem~\ref{lp:thm:quad}, with payoff variance \(\sigma^2\),
+\[
+ V_{\mathrm{info}}\le\frac{\tau}{2}\,\E\Delta^2
+ \le\frac{\tau}{4}\,\frac{(b-a)^2}{\sigma^2}\,I(X;S).
+\]
+\end{proposition}
+
+\begin{proof}
+With \(\ell=dP_s/dP_0\),
+\(\delta_s=\E_0[(\ell-1)(X-\E_0X)]\), and the first claim is the
+Cauchy-Schwarz inequality with its equality case. For the second, the
+variational formula for relative entropy gives
+\(\lambda\delta_s\le\KL(P_s\Vert P_0)+\log\E_0e^{\lambda(X-\E_0X)}\) for
+every real \(\lambda\), and Hoeffding's lemma \citep{hoeffding1963} bounds the last term by
+\(\lambda^2(b-a)^2/8\). Optimise over \(\lambda\). The third is Jensen's
+inequality: \(\KL=\E_s\log\ell\le\log\E_s\ell=\log(1+\chi^2)\).
+\end{proof}
+
+\begin{theorem}[logarithmic utility in a complete market]\label{lp:thm:log}
+Let the state space be finite with public probabilities \(q_i>0\), let
+state prices equal \(q_i\), and let the signal have posteriors \(P_S\)
+with \(\E P_S=q\). A buyer with \(u=\log\) and wealth \(w\) has
+\(\tau=w\). Put \(\ell_i=P_S(i)/q_i\),
+\(\Delta_S^2=\chi^2(P_S\Vert q)\) and
+\(I=\E\,\KL(P_S\Vert q)\). Then:
+\begin{enumerate}
+\item \(\Delta_S^2\) is the largest squared Sharpe ratio, under the
+public variance, of a zero-cost payoff given the signal.
+\item \(V_{\mathrm{info}}=\tau(1-e^{-I})\le\tau I\).
+\item \(I\le\E\log(1+\Delta_S^2)\le\log(1+\E\Delta^2)\), hence
+\[
+ V_{\mathrm{info}}\le\tau\,\frac{\E\Delta^2}{1+\E\Delta^2}
+ \le\tau\,\E\Delta^2 .
+\]
+\item With \(r(t)=t\log t-t+1-(t-1)^2/2\),
+\[
+ I-\frac12\E\Delta^2=\E\sum_iq_i\,r(\ell_i),\qquad
+ r\le0\ \text{on }[1,\infty),\qquad
+ 0\le r(t)\le\frac{(1-t)^2}{2}\ \text{on }[0,1].
+\]
+So \(I\le\tfrac12\E\Delta^2\) if and only if \(\E\sum_iq_ir(\ell_i)\le0\),
+and the excess is at most \(\tfrac12\E\sum_iq_i(1-\ell_i)_+^2\).
+\item The supremum of
+\(V_{\mathrm{info}}/(\tfrac{\tau}{2}\E\Delta^2)\) over binary experiments
+is \(2\). The constant \(\tfrac12\) in \eqref{lp:eq:law} is false for this
+class and the constant \(1\) is sharp.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For a payoff \(Y\) with \(\E_qY=0\),
+\(\E_{P_S}Y=\E_q[(\ell-1)Y]\), and Cauchy-Schwarz gives
+\((\E_{P_S}Y)^2\le\chi^2\,\Var_q(Y)\), with equality at \(Y=\ell-1\).
+(ii) The informed buyer holds wealth \((w-\pi)\ell_i\) in state \(i\),
+with expected logarithm \(\log(w-\pi)+\KL(P_S\Vert q)\). The uninformed
+buyer holds cash. Indifference is \(\log(w-\pi)+I=\log w\).
+(iii) The first inequality is Proposition~\ref{lp:prop:div}, the second is
+Jensen's, and \(1-e^{-x}\) is increasing.
+(iv) \(\KL=\sum_iq_i(\ell_i\log\ell_i-\ell_i+1)\) and
+\(\chi^2=\sum_iq_i(\ell_i-1)^2\). Further \(r(1)=0\) and
+\(r'(t)=\log t-(t-1)\le0\), so \(r\) is decreasing, and
+\(t\log t-t+1\le(t-1)^2\) follows from \(\log t\le t-1\).
+(v) The ratio is at most \(2\) by (iii). Take two states,
+\(q\in(0,1)\) the probability of the first, and a signal that announces
+the first state for certain with probability \(\alpha\) and otherwise
+gives posterior \((q-\alpha)/(1-\alpha)\). As \(\alpha\to0\),
+\(I=-\alpha\log q+O(\alpha^2)\) and
+\(\E\Delta^2=\alpha(1-q)/q+O(\alpha^2)\), so the ratio tends to
+\(-2q\log q/(1-q)\), which tends to \(2\) as \(q\to1\).
+\end{proof}
+
+\begin{example}[symmetric and one-sided binary reports]\label{lp:ex:binary}
+For two equally likely states and posteriors \(\tfrac12\pm d\),
+\(\tfrac12\E\Delta^2=2d^2\) and
+\(I=\sum_{k\ge1}(2d)^{2k}/(2k(2k-1))\ge2d^2\), so the growth rate
+exceeds the quadratic bound for every \(d>0\). Numerical evaluation on a
+grid of \(d\in(0,\tfrac12]\) gives \(V_{\mathrm{info}}=\tau(1-e^{-I})
+\le2\tau d^2\), with equality at full revelation \(d=\tfrac12\), where
+both sides equal \(\tau/2\). For the one-sided family in the proof of
+Theorem~\ref{lp:thm:log}(v) with \((q,\alpha)=(0.9,10^{-2})\),
+\((0.99,10^{-3})\), \((0.999,10^{-4})\), \((0.9999,10^{-5})\) the ratio
+\(V_{\mathrm{info}}/(\tfrac{\tau}{2}\E\Delta^2)\) is \(1.8865\),
+\(1.9890\), \(1.9989\), \(1.9999\). A report that rules out an unlikely
+state is small in mean square and is worth up to twice the quadratic
+bound to a buyer who can lever against that state.
+\end{example}
+
+\begin{remark}[units in the logarithmic case]\label{lp:rem:logunits}
+In Theorem~\ref{lp:thm:log} the increment \(\Delta_S^2=\chi^2(P_S\Vert q)\)
+is measured against the public variance, and the factor \(2\) and the
+sharp constant \(1\) are statements in those units. Measured against
+informed risk the increment is
+\(\tilde\Delta_S^2=\chi^2(q\Vert P_S)=\sum_iq_i^2/P_S(i)-1\), the largest
+squared Sharpe ratio of a zero-cost payoff under the conditional
+variance: minimising \(\E_{P_S}Y^2\) subject to \(\E_{P_S}Y=1\) and
+\(\E_qY=0\) gives \(Y=a+b\,q/P_S\) and the value \(1+1/\chi^2(q\Vert P_S)\).
+The two normalisations rank reports differently. A report that excludes
+a state has \(\tilde\Delta_S^2=\infty\), so the one-sided family of
+Example~\ref{lp:ex:binary} satisfies \eqref{lp:eq:law} trivially in
+informed units, and so does the symmetric binary report, for which
+\(\tfrac12\tilde\Delta^2=2d^2/(1-4d^2)=\tfrac12\sum_{k\ge1}(2d)^{2k}\ge I\)
+term by term. A report that confirms a state that was unlikely does the
+opposite. With two states, prior probability \(q_1\) of the first, and a
+signal that with small probability \(\alpha\) gives the posterior
+\(\tfrac12\) and otherwise a posterior close to the prior,
+\[
+ \frac{V_{\mathrm{info}}}{\tfrac{\tau}{2}\E\tilde\Delta^2}\ \longrightarrow\
+ \frac{\KL\bigl((\tfrac12,\tfrac12)\,\Vert\,(q_1,1-q_1)\bigr)}
+ {\tfrac12\,\chi^2\bigl((q_1,1-q_1)\,\Vert\,(\tfrac12,\tfrac12)\bigr)}
+ =\frac{-\tfrac12\log\bigl(4q_1(1-q_1)\bigr)}{\tfrac12(1-2q_1)^2}
+ \qquad(\alpha\to0),
+\]
+because the second posterior contributes terms of order \(\alpha^2\) to
+both sides. The limit is \(3.362\) at \(q_1=10^{-2}\) and tends to
+infinity as \(q_1\to0\), while the same reports have a ratio below one
+in public units (\(0.133\) at \(q_1=10^{-2}\)). For logarithmic utility
+the constant \(\tfrac12\) therefore fails under either normalisation:
+by a factor of at most \(2\) against public risk, and without bound
+against informed risk. The two coincide to first order for small
+signals, where the law holds to that order. The numbers of this remark
+are computed by a program distributed with the others of this section.
+\end{remark}
+
+\begin{proposition}[Fisher information]\label{lp:prop:fisher}
+Let \(X=M+\zeta\) with \(\E[\zeta\mid M,S]=0\), let \(M\) have an
+absolutely continuous prior density \(p_0\) with
+\(p_0(m)\to0\) as \(|m|\to\infty\), finite location Fisher information
+\(J_0\) and variance \(v\), and let the signal have a conditional
+density given \(M=m\) that is absolutely continuous in \(m\), with
+Fisher information \(J_S(m)\) and \(\bar J=\E J_S(M)<\infty\). Then
+\[
+ \E\delta^2=v-\E\Var(M\mid S)\le v-\frac{1}{\bar J+J_0}.
+\]
+For a Gaussian prior \(J_0=1/v\) and
+\(\E\delta^2\le v^2\bar J/(1+v\bar J)\le v^2\bar J\), with equality in
+the first comparison for the Gaussian location experiment
+\(S=M+N(0,\sigma^2)\), where \(\bar J=1/\sigma^2\). For a buyer in the
+class of Theorem~\ref{lp:thm:quad} with residual payoff variance
+\(\sigma_X^2\),
+\(V_{\mathrm{info}}\le\tfrac{\tau}{2}\,v^2\bar J/\sigma_X^2\) under a
+Gaussian prior.
+\end{proposition}
+
+\begin{proof}
+\(\E[X\mid S]=\E[M\mid S]\), and the variance decomposition gives the
+identity. The inequality is the Bayesian form of the
+Cram\'er-Rao bound, \(\E\Var(M\mid S)\ge1/(\bar J+J_0)\)
+\citep{vantrees1968,gilllevit1995}. In the Gaussian experiment the posterior variance
+is \((1/v+1/\sigma^2)^{-1}\).
+\end{proof}
+
+\subsection{What replaces the instrumental-value hypothesis}
+
+Table~\ref{lp:tab:summary} collects the results. The hypothesis
+\(g^u\le w_u|\delta^u|^2/2\) of Theorem~M can be replaced by any row in
+which the law holds, and by the stated replacement elsewhere. In every
+row but one the forecast increment is in units of informed risk. The
+exception is the row on logarithmic utility, where it is measured
+against public risk (Remark~\ref{lp:rem:logunits}).
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}@{}}
+\toprule
+Class & Status of \(V_{\mathrm{info}}\le\tfrac{\tau}{2}\E|\Delta|^2\) &
+Equality, or replacement\\
+\midrule
+Quadratic objective, convex constraints (Thm.~\ref{lp:thm:quad}) &
+holds & equality iff the constraint multiplier is constant across
+signals\\
+Signal-dependent variance (Prop.~\ref{lp:prop:hetero}) &
+identity iff \(z_0=0\) or constant variance; otherwise can fail at
+\(\Delta=0\) & add \(\tau z_0\E[\delta/v_S]
++\tfrac{\tau}{2}z_0^2(\E v_S^{-1}-(\E v_S)^{-1})\)\\
+Quadratic utility (Prop.~\ref{lp:prop:qu}) & holds strictly &
+factor \((1+z_0^2)^{-1}\)\\
+Exponential utility, \(z_0=0\) (Cor.~\ref{lp:cor:z0}) & holds &
+equality iff \(|\Delta|\) is constant\\
+Exponential utility, Gaussian signal (Cor.~\ref{lp:cor:gauss}) &
+holds strictly; fails in public-risk units &
+\(\tfrac{\tau}{2}\log\det(I+\Omega)\)\\
+Exponential utility, \(z_0\ne0\), skewed signal
+(Prop.~\ref{lp:prop:tilt}, Ex.~\ref{lp:ex:crash}) &
+fails when \(z_0\E\delta^3<0\) for small signals &
+\(\tfrac{\tau}{2}\E_{Q_0}|\delta|^2\), at most
+\(\tfrac{\tau}{2}e^{|z_0|\bar D}\E|\Delta|^2\)\\
+Smooth utility, horizon \(h\) (Thm.~\ref{lp:thm:smooth}) &
+holds to first order; sign of the \(h^{3/2}\) term is the sign of
+\(u'''(w)\kappa_3(3m_0\E\delta^2+\E\delta^3)\) & explicit remainder
+\(Kh^2\)\\
+Logarithmic utility, complete market (Thm.~\ref{lp:thm:log}) &
+fails; ratio up to \(2\) against public risk, unbounded against
+informed risk & \(\tau\E\Delta^2/(1+\E\Delta^2)\) and sharp
+constant \(1\), in public units\\
+Exposure news, quadratic (Thm.~\ref{lp:thm:hedge}) &
+holds iff \(\E|\gamma|^2\le2\tau\E[\delta\cdot\gamma]\) &
+\(\tfrac{\tau}{2}(\norm{\delta}+\norm{\gamma}/\tau)^2\), sharp\\
+Exposure news, exponential (Prop.~\ref{lp:prop:gauss-hedge}) &
+holds iff \(-\log(1-\varrho)\le\omega\) &
+\(-\tfrac{\tau}{2}\log(1-\varrho)\), unbounded\\
+\bottomrule
+\end{tabular}
+\caption{Law I by preference and information class.}
+\label{lp:tab:summary}
+\end{table}
+
+Three conclusions follow for the statement of Theorem M. First, the
+hypothesis is a theorem for price takers with a quadratic objective under
+any convex position constraint, and for exponential utility with
+Gaussian signals when the increment is measured against informed risk.
+Second, away from those classes the constant \(\tfrac12\) is a
+small-signal constant. It survives with an explicit second-order
+remainder for smooth utility at short horizons. For logarithmic utility
+it fails by a factor of at most \(2\) against public risk, for reports
+that exclude states, and without bound against informed risk, for
+reports that confirm an unlikely state
+(Remark~\ref{lp:rem:logunits}).
+Third, the hedging exclusion in the hypothesis cannot be dropped, and its
+cost is now quantified. A known endowment and Gaussian news about other
+income are harmless. News about the buyer's loading on the traded risk
+adds exactly \(H=\E|\gamma|^2/(2\tau)-\E[\delta\cdot\gamma]\) in the
+quadratic class. Under the participation and financing hypotheses of
+Theorem M the aggregate law then reads
+\[
+ \sqrt{2\,\E C}\le
+ \sqrt{\E\textstyle\sum_uw_u|\delta^u|^2}
+ +\sqrt{\E\textstyle\sum_uw_u|\gamma^u|^2/\tau_u^2}
+\]
+by the triangle inequality in \(L^2\) over states and buyers, which is
+the ancillary-benefit bound of the proposition on sunk purchases with
+\(\psi_u=0\) and \(\eta_u=|\gamma^u|/\tau_u\).
+\par\endgroup
