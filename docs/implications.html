@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Implications | The Price of Being Right</title>
+  <meta name="description" content="What follows from The Price of Being Right for investors, regulators, market designers and boards, and what does not.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="results.html">Main Results</a>
+        <a class="active" href="implications.html">Implications</a>
+        <a href="empirical.html">Empirical</a>
+        <a href="results-lean.html">Lean 4</a>
+        <a href="method.html">How It Was Built</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="kicker">From Theory to the Real World</p>
+<h1>Implications</h1>
+<p class="lead">The results concern limits of information, incentives and price formation, so they bear on investing, market surveillance, market design, automated trading and incentive contracts. The theorems hold inside their stated models. What this page draws from them for practice is interpretation, not theorem.</p>
+<div class="toc"><p class="toc-title">On this page</p><ol>
+<li><a href="#surprises">Six sharp implications</a></li>
+<li><a href="#investors">Investors and allocators</a></li>
+<li><a href="#regulators">Regulators and surveillance</a></li>
+<li><a href="#exchanges">Exchanges and market designers</a></li>
+<li><a href="#risk">Risk and automated trading</a></li>
+<li><a href="#boards">Boards and compensation</a></li>
+<li><a href="#science">Economic science</a></li>
+<li><a href="#matrix">Old assumption and new reading</a></li>
+<li><a href="#caveats">What does not follow</a></li>
+</ol></div>
+
+<h2 id="surprises">Six sharp implications</h2>
+<div class="claim-card">
+<ol style="margin:0.4rem 0 0.65rem; padding-left:1.25rem;">
+<li><strong>Faster trading can lock in a 1/3 error.</strong> In the setting of Law III the order of limits in the research cost and the auction spacing matters: in the limit of continuous trading, with one insider a third of prior variance stays unresolved, while with two insiders the error tends to zero. The exponential-deadline monopoly benchmark behind the constant is due to Caldentey and Stacchetti (2010).</li>
+<li><strong>Disclosure crowding-out has a sharp +2/3 supremum.</strong> Under observed pure entry, a better public report can remove the entrant whose trading would have revealed the rest. The supremum of the increase in pricing error is two thirds of prior variance and is not attained at any finite auction spacing (Theorem DR6). The supremum is one third when the research cost and the spacing tend to zero together (Theorem DR1), and the jump is absent under symmetric independent mixed entry (Theorems DR3 and DR4).</li>
+<li><strong>Cube-root scaling, <em>V</em><sub>1</sub><sup>3</sup> = <em>V</em><sub>0</sub><sup>2</sup><em>V</em><sub>&infin;</sub>.</strong> Here <em>V</em><sub>1</sub> is the error at the peak of the capacity envelope, <em>V</em><sub>0</sub> the uninformed error and <em>V</em><sub>&infin;</sub> the competitive floor. A thousandfold reduction of the floor relative to <em>V</em><sub>0</sub> lowers <em>V</em><sub>1</sub> only tenfold.</li>
+<li><strong>Fold bifurcation at <em>F</em><sub>c</sub>.</strong> With mean reversion, above the spending threshold <em>F</em><sub>c</sub> no active equilibrium exists and the error returns to <em>V</em><sub>0</sub>. The minimum solvent error rises continuously up to the threshold and then jumps. This is a constant-capacity result: committed time-varying capacity keeps <em>F</em><sub>c</sub> and the fold but removes the floor.</li>
+</ol>
+<ol start="5" style="margin:0; padding-left:1.25rem;">
+<li><strong>Order flow can carry no evidence at all.</strong> There are deviations with positive rent whose public order flow has exactly the law of noise (KL = TV = 0). A better statistical test on the same tape cannot detect them.</li>
+<li><strong>Late evidence is expensive.</strong> A verifier who relies on a later mark sees evidence that decays as <em>e</em><sup>&minus;<em>aD</em></sup> in the lag <em>D</em>, so the bond needed to deter grows as <em>e</em><sup><em>aD</em></sup>.</li>
+</ol>
+</div>
+
+<h2 id="investors">For investors and asset allocators</h2>
+<ul>
+<li><strong>Imperfect markets are not free money.</strong> In these models the remaining price error is what pays for research, capacity and risk-taking. It is not a surplus that an outside investor can collect without bearing those costs.</li>
+<li><strong>Look at the benchmark.</strong> In the fund diagnostics, bond funds lead a regulatory broad index and trail a closer style index on the identical share classes. The style-index means are not established as robust to the linkage rule. <a href="empirical.html#funds">Details</a>.</li>
+<li><strong>Thin markets with one dominant trader.</strong> By the cubic law, when competition could push error to 0.1% of the uninformed level, the error at the capacity peak is still 10%.</li>
+</ul>
+
+<h2 id="regulators">For regulators and market surveillance</h2>
+<ul>
+<li><strong>Order flow alone cannot be the only line of defence.</strong> Theorem A is a statement about the public order-flow path. Prices, other records and independent observations of fundamentals carry information that the tape does not.</li>
+<li><strong>Verify early.</strong> Evidence in a terminal mark decays exponentially with the lag between the end of exploitation and the mark.</li>
+<li><strong>A known audit date does not lower long-run rent.</strong> With a split sanction budget and deterministic gain schedules, a terminal mark leaves the long-horizon rent unchanged (Theorem 5.14), while a mark at a secret uniform date has a positive first-order value (Theorem H.1). Neither result gives a bound at a fixed positive sanction for adapted gains.</li>
+</ul>
+
+<h2 id="exchanges">For exchanges and market designers</h2>
+<ul>
+<li><strong>A faster clock is not always a free win.</strong> With costly entry, shrinking the auction interval can leave one insider and a third of prior variance unresolved. Efficiency through competition holds along paths where the research cost falls fast relative to the interval.</li>
+<li><strong>Transparency can backfire at an entry margin.</strong> A Blackwell-better public report can raise terminal error by removing an entrant. Judge a disclosure rule by the error after entry has adjusted.</li>
+<li><strong>Batch auctions with frozen quotes.</strong> In the converse of Chapter 6 the quote error is not monotone in the spacing for frozen quotes; the propagated-quote error is monotone when the underlying variance is.</li>
+<li><strong>Control for tick size when reading liquidity.</strong> A square-root horizon law in Polymarket spreads is mostly an artefact of the venue's tick rule. <a href="empirical.html#polymarket">Details</a>.</li>
+</ul>
+
+<h2 id="risk">For risk managers and automated trading</h2>
+<ul>
+<li><strong>Gradual cost changes need not give gradual outcomes.</strong> Under constant capacity with mean reversion, solvent price discovery ends at <em>F</em><sub>c</sub> with a jump.</li>
+<li><strong>Burst schedules have an optimum.</strong> In the duty-cycle benchmark of Chapter 6 there is a unique error-minimising silence length for desks that share a cost structure. It is a benchmark and a scaling law, not a prediction about particular AI systems.</li>
+<li><strong>Reactive capacity changes the picture.</strong> Capacity that reacts to the current pricing error leaves order flow and price unchanged and raises the trader's payoff, so capacity commitment matters.</li>
+</ul>
+
+<h2 id="boards">For boards and compensation committees</h2>
+<ul>
+<li><strong>Triggers on public trading data can be blind.</strong> Where conduct does not show in order flow, a clawback has to rest on a later, independent observation of value.</li>
+<li><strong>Delay weakens a clawback.</strong> The necessary sanction grows exponentially with the verification lag, so a long vesting delay alone does not buy deterrence.</li>
+<li><strong>A mandate needs verification.</strong> A verifiable lower bound on trading intensity with a transfer conditional on compliance can implement a target variance in the linear game, but public flow alone cannot verify it across Bayesian models.</li>
+</ul>
+
+<h2 id="science">For economic science</h2>
+<ul>
+<li><strong>From a paradox to inequalities.</strong> The question of how much inefficiency pays for information is posed as bounds that hold for every equilibrium of a class.</li>
+<li><strong>Identification has limits.</strong> Public prices and order flow determine three numbers of the stationary economy and no cost parameter. Further observations are needed.</li>
+<li><strong>A test is designed but not run.</strong> Chapter 14 gives a pre-registration plan with simulated power. It reports no empirical result and is not locked.</li>
+</ul>
+
+<h2 id="matrix">Old assumption and new reading</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Who</th><th>Old assumption</th><th>What follows inside the models</th></tr></thead>
+<tbody>
+<tr><td>Investors</td><td>Imperfect markets mean active trading wins.</td><td>The error pays for costs; benchmark choice can reverse a measured advantage.</td></tr>
+<tr><td>Regulators</td><td>More trade surveillance eventually catches everything.</td><td>Order flow can be exactly uninformative; use independent, early verification.</td></tr>
+<tr><td>Exchanges</td><td>Faster trading and more disclosure strictly help.</td><td>Entry can turn both into higher residual error.</td></tr>
+<tr><td>Risk desks</td><td>Efficiency degrades smoothly as costs rise.</td><td>At constant capacity there is a threshold with a jump.</td></tr>
+<tr><td>Boards</td><td>A deferred clawback deters.</td><td>Evidence decays with delay, so the needed bond grows.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="caveats">What does not follow</h2>
+<div class="notice"><ul>
+<li>Nothing here is investment, trading or legal advice.</li>
+<li>Constants such as 1/3, 2/3 or the cubic law hold inside their stated models. Real markets add several venues, heterogeneous beliefs, non-monetary sanctions and nonlinear price impact.</li>
+<li>No external human referee has examined the results, and the empirical material does not test them.</li>
+</ul></div>
+<div class="card-grid" style="grid-template-columns:1fr 1fr;">
+<a class="nav-card" href="results.html"><h3>Main Results &rarr;</h3><p>Statements with their conditions.</p></a>
+<a class="nav-card" href="empirical.html"><h3>Empirical &rarr;</h3><p>Descriptive diagnostics and their limits.</p></a>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Sebastian Sonntag, Tampere University. Edition v35.3.</span>
+      <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span>
+    </div>
+  </footer>
+</body>
+</html>

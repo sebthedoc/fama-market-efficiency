@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empirical Diagnostics | The Price of Being Right</title>
+  <meta name="description" content="Descriptive diagnostics on Kalshi, Polymarket and SEC mutual-fund filings, with their limits.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="results.html">Main Results</a>
+        <a href="implications.html">Implications</a>
+        <a class="active" href="empirical.html">Empirical</a>
+        <a href="results-lean.html">Lean 4</a>
+        <a href="method.html">How It Was Built</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="kicker">Companion to Chapter 13</p>
+<h1>Empirical Diagnostics</h1>
+<p class="lead">Descriptive summaries from two prediction-market venues and from mutual-fund regulatory filings. No theorem depends on them, they are not tests of the theory, and the main data-quality gate of the fund-filing study is not met.</p>
+<div class="notice"><strong>Read first.</strong> Benchmark linkage reaches 90.32% of broad rows against a 95% gate and 76.66% of style rows against a 90% gate. Raw data and extraction pipelines are not distributed. The one empirical artifact in the repository is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/w99_ncsr_205_merged.json"><code>verification/w99_ncsr_205_merged.json</code></a>.</div>
+<div class="stat-row">
+<div class="stat"><div class="stat-value">1,521</div><div class="stat-label">Kalshi events (12,841 contracts)</div></div>
+<div class="stat"><div class="stat-value">321</div><div class="stat-label">Matched Polymarket events (4,374 markets)</div></div>
+<div class="stat"><div class="stat-value">205</div><div class="stat-label">Mutual-fund trusts, SEC Form N-CSR</div></div>
+<div class="stat"><div class="stat-value">90.32%</div><div class="stat-label">Broad linkage, below the 95% gate</div></div>
+</div>
+<div class="toc"><p class="toc-title">On this page</p><ol>
+<li><a href="#kalshi">Kalshi calibration</a></li>
+<li><a href="#polymarket">Polymarket</a></li>
+<li><a href="#funds">Fund returns and benchmarks</a></li>
+<li><a href="#linkage">Linkage coverage</a></li>
+<li><a href="#slopes">Within-fund fee slopes</a></li>
+<li><a href="#bounds">Worst-case bounds</a></li>
+<li><a href="#show">What the diagnostics show</a></li>
+</ol></div>
+
+<h2 id="kalshi">Kalshi event contracts</h2>
+<p>Settled contracts from the public read-only API, December 2026. Multi-leg contracts and 14,271 contracts with a lifetime under one day are excluded. DM is a descriptive cost-adjusted statistic with a one-cent half-spread proxy.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Cohort</th><th>Contracts</th><th>Events</th><th>Brier</th><th>q(1 &minus; q)</th><th>DM</th><th>SE</th><th>Reliability</th></tr></thead>
+<tbody>
+<tr><td>All contracts</td><td class="num">12,841</td><td class="num">1,521</td><td class="num">0.02892</td><td class="num">0.04584</td><td class="num">+0.00892</td><td class="num">0.00159</td><td class="num">0.0027</td></tr>
+<tr><td>One per event</td><td class="num">1,521</td><td class="num">1,521</td><td class="num">0.05002</td><td class="num">0.05321</td><td class="num">+0.03002</td><td class="num">0.00411</td><td class="num">0.0051</td></tr>
+<tr><td>Macro, finance, weather</td><td class="num">6,298</td><td class="num">406</td><td class="num">0.01066</td><td class="num">0.03000</td><td class="num">&minus;0.00934</td><td class="num">0.00164</td><td class="num">0.0013</td></tr>
+</tbody>
+</table></div>
+<p>Limits: for 99.5% of contracts the price is the exchange's reported previous price, whose timestamp relative to resolution is not recorded, which is a look-ahead risk. Forecast horizons are not controlled. The sign of DM in several categories is set by the cost proxy.</p>
+
+<h2 id="polymarket">Polymarket</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Cohort</th><th>Markets</th><th>Events</th><th>Brier</th><th>q(1 &minus; q)</th><th>Reliability</th></tr></thead>
+<tbody>
+<tr><td>T &minus; 24h, all markets</td><td class="num">6,953</td><td class="num">398</td><td class="num">0.06923</td><td class="num">0.07146</td><td class="num">0.0003</td></tr>
+<tr><td>T &minus; 24h, one per event</td><td class="num">398</td><td class="num">398</td><td class="num">0.09555</td><td class="num">0.08864</td><td class="num">0.0021</td></tr>
+<tr><td>T &minus; 168h, all markets</td><td class="num">4,374</td><td class="num">321</td><td class="num">0.05082</td><td class="num">0.04997</td><td class="num">0.0007</td></tr>
+<tr><td>T &minus; 168h, one per event</td><td class="num">321</td><td class="num">321</td><td class="num">0.11700</td><td class="num">0.08775</td><td class="num">0.0050</td></tr>
+</tbody>
+</table></div>
+<p>On the matched panel of 4,374 markets in 321 events, the Brier score falls from 0.05082 one week before resolution to 0.03525 one day before, a fall of 30.6% (paired difference &minus;0.01557, clustered SE 0.00317, p = 1.49 &times; 10<sup>&minus;6</sup>). The median event changes very little; the improvement is concentrated in a minority of events.</p>
+<p>By trading volume, the lowest quartile has roughly twice the squared error of the other three (0.114 against 0.049 to 0.060). The relation is not monotone across the upper quartiles and volume is not randomly assigned.</p>
+<p>Order-book spreads: a regression of log spread on log remaining horizon gives a slope of 0.4997, which looks like a square-root law. With controls for tick size and outcome variance it is 0.1362 (SE 0.0701, p = 0.056). The venue switches the tick from 0.01 to 0.001 in the price tails, so the raw slope is mostly an artefact.</p>
+
+<h2 id="funds">Fund returns and the choice of benchmark</h2>
+<p>Mean net active return, percentage points per year. The sample has 11,688 share-class by horizon rows with a broad index in 205 trusts, and 8,731 rows with an additional style index in 155 trusts.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mandate</th><th>Benchmark</th><th>1 year</th><th>5 years</th><th>10 years</th></tr></thead>
+<tbody>
+<tr><td>Equity</td><td>Broad</td><td class="num">&minus;4.87</td><td class="num">&minus;4.53</td><td class="num">&minus;3.07</td></tr>
+<tr><td>Equity</td><td>Style</td><td class="num">&minus;2.75</td><td class="num">&minus;1.71</td><td class="num">&minus;0.62</td></tr>
+<tr><td>Bond</td><td>Broad</td><td class="num">+0.92</td><td class="num">+1.95</td><td class="num">+1.45</td></tr>
+<tr><td>Bond</td><td>Style</td><td class="num">&minus;1.19</td><td class="num">&minus;0.89</td><td class="num">&minus;0.53</td></tr>
+</tbody>
+</table></div>
+<p>The positive broad-index figure for bond funds is a benchmark mismatch and carries no evidence of skill. The style-index means use all rows, including those not uniquely linked. On a separate sample of 110 filings with strict matching, none of the six style-index means differs significantly from zero, so the negative style-index means are not established as robust to the linkage rule. The sample has no liquidated or merged funds.</p>
+
+<h2 id="linkage">Benchmark linkage coverage</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Quantity</th><th>Count</th><th>Share</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Linkbases retrieved and hash-verified</td><td class="num">205 / 205</td><td class="num">100.0%</td><td>183 embedded schema, 22 standalone</td></tr>
+<tr><td>Trusts parsed from inline XBRL tables</td><td class="num">139 / 139</td><td class="num">100.0%</td><td></td></tr>
+<tr><td>Broad-index alias members mapped</td><td class="num">1,141 / 1,141</td><td class="num">100.0%</td><td></td></tr>
+<tr><td>Broad rows uniquely linked</td><td class="num">10,557 / 11,688</td><td class="num">90.32%</td><td>Gate 95%; 1,131 unlinked</td></tr>
+<tr><td>Style rows uniquely linked</td><td class="num">6,693 / 8,731</td><td class="num">76.66%</td><td>Gate 90%; 2,038 unlinked</td></tr>
+<tr><td>Ceiling under a single-index rule, broad</td><td class="num">10,689 / 11,688</td><td class="num">91.45%</td><td>Below the gate</td></tr>
+<tr><td>Ceiling under a single-index rule, style</td><td class="num">7,647 / 8,731</td><td class="num">87.58%</td><td>Below the gate</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slopes">Within-fund fee slopes</h2>
+<p>Share classes of one fund hold the same portfolio. With a fund fixed effect, a slope of &minus;1 is what fee subtraction alone implies to first order. The slope is associational and says nothing about skill.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Benchmark</th><th>Mandate</th><th>1 year</th><th>5 years</th><th>10 years</th></tr></thead>
+<tbody>
+<tr><td>Broad</td><td>Bond</td><td class="num">&minus;1.2892 (0.078)</td><td class="num">&minus;1.0092 (0.011)</td><td class="num">&minus;0.9803 (0.016)</td></tr>
+<tr><td>Broad</td><td>Equity</td><td class="num">&minus;1.3533 (0.082)</td><td class="num">&minus;1.0588 (0.014)</td><td class="num">&minus;1.0279 (0.018)</td></tr>
+<tr><td>Style</td><td>Bond</td><td class="num">&minus;1.2838 (0.089)</td><td class="num">&minus;1.0242 (0.009)</td><td class="num">&minus;0.9881 (0.017)</td></tr>
+<tr><td>Style</td><td>Equity</td><td class="num">&minus;1.4533 (0.100)</td><td class="num">&minus;1.0798 (0.015)</td><td class="num">&minus;1.0395 (0.019)</td></tr>
+</tbody>
+</table></div>
+<p class="small-note">Uniquely linked rows, trust-clustered standard errors in parentheses. All four one-year slopes reject &minus;1, as do four of the eight longer-horizon cells.</p>
+
+<h2 id="bounds">Worst-case bounds for the unlinked rows</h2>
+<p>Manski (1990) type bounds make no assumption about unlinked rows. Intervals use the 5th to 95th percentile support.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Benchmark</th><th>Mandate</th><th>Horizon</th><th>[P5, P95] interval</th><th>Strictly below zero</th></tr></thead>
+<tbody>
+<tr><td>Broad</td><td>Bond</td><td>5y</td><td>[&minus;1.7504, +0.0626]</td><td>No</td></tr>
+<tr><td>Broad</td><td>Bond</td><td>10y</td><td>[&minus;1.6311, &minus;0.0595]</td><td>Yes</td></tr>
+<tr><td>Broad</td><td>Equity</td><td>5y</td><td>[&minus;2.8489, +0.8492]</td><td>No</td></tr>
+<tr><td>Broad</td><td>Equity</td><td>10y</td><td>[&minus;2.2047, +0.3305]</td><td>No</td></tr>
+<tr><td>Style</td><td>Bond</td><td>5y</td><td>[&minus;2.4798, +0.8595]</td><td>No</td></tr>
+<tr><td>Style</td><td>Bond</td><td>10y</td><td>[&minus;1.8963, +0.2680]</td><td>No</td></tr>
+<tr><td>Style</td><td>Equity</td><td>5y</td><td>[&minus;5.5885, +3.9790]</td><td>No</td></tr>
+<tr><td>Style</td><td>Equity</td><td>10y</td><td>[&minus;3.7531, +2.2017]</td><td>No</td></tr>
+</tbody>
+</table></div>
+<p>The pre-specified check fails: seven of eight intervals contain zero, and with the full-range support all eight do.</p>
+
+<h2 id="show">What the diagnostics show</h2>
+<ol>
+<li>Binned reliability error is small on both venues (at most 0.0051 in every cohort with more than 300 events). This is average calibration, not a statement about any single price or about profits net of costs.</li>
+<li>On a fixed set of Polymarket markets, squared error is 30.6% lower one day before resolution than one week before. The panel does not identify the cause.</li>
+<li>The apparent square-root horizon law in order-book spreads comes from the tick rule.</li>
+<li>Within a fund, disclosed fees come out of net returns close to one for one at five and ten years on rows with an unambiguous benchmark, and this does not survive worst-case treatment of the remaining rows in seven of eight cells.</li>
+</ol>
+<p>Causal evidence on the theory is absent. It would need markets in which fundamental variance, research cost or capacity is varied by design.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Sebastian Sonntag, Tampere University. Edition v35.3.</span>
+      <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span>
+    </div>
+  </footer>
+</body>
+</html>

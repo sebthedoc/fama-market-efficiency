@@ -1,30 +1,88 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Results | The Price of Being Right</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Main Results | The Price of Being Right</title>
+  <meta name="description" content="The four laws, disclosure reversal, stealth, verification timing and open problems of The Price of Being Right, edition v35.3.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header"><div class="header-inner"><a class="brand" href="index.html">The Price of Being Right</a><nav class="nav"><a href="index.html">Overview</a><a href="results.html" class="active">Results</a><a href="results-lean.html">Lean 4</a><a href="method.html">Reproducibility</a></nav></div></header>
-<main>
-<h1>Results and their scope</h1>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a class="active" href="results.html">Main Results</a>
+        <a href="implications.html">Implications</a>
+        <a href="empirical.html">Empirical</a>
+        <a href="results-lean.html">Lean 4</a>
+        <a href="method.html">How It Was Built</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="kicker">Results synthesis</p>
+<h1>Main Results</h1>
+<p class="lead">The headline results of <em>The Price of Being Right</em>, edition v35.3, with the conditions under which each holds. Scope conditions are part of the statement.</p>
+<nav class="subnav" aria-label="Core findings">
+<a href="finding-1-competition.html">1. Competition (Law III)</a>
+<a href="finding-2-invisibility.html">2. Invisibility (Theorem A)</a>
+<a href="finding-3-collapse.html">3. Collapse (Law IV)</a>
+<a href="finding-4-tails-and-stealth.html">4. Stealth and tails</a>
+<a href="finding-5-verification.html">5. Verification</a>
+</nav>
+<div class="stat-row">
+<div class="stat"><div class="stat-value">584 pp.</div><div class="stat-label">Monograph, v35.3</div></div>
+<div class="stat"><div class="stat-value">125 modules</div><div class="stat-label">Lean 4, 68,553 lines, 0 sorry</div></div>
+<div class="stat"><div class="stat-value">1.485x</div><div class="stat-label">Certified audit bracket ratio (previously 2.27)</div></div>
+<div class="stat"><div class="stat-value">0 human ref.</div><div class="stat-label">No external human review yet</div></div>
+</div>
+
+<div class="callout">
+<strong>How the results connect.</strong> The squared price error is decomposed into named parts, and each result is a lower bound on one part over every equilibrium of a stated class. Law II takes the cost floor of Law I and joins it to a noise floor. Law III determines how many informed traders the cost of research admits, and the disclosure theorems are its comparative statics in public news. Law IV prices the capacity through which information reaches the price. The stealth theorem shows that order flow carries no evidence about whether the paid-for trading happens, so a verifier must use a later mark, and the decay theorem prices that reliance. The laws live in different economies with different error measures, so this synthesis is a taxonomy; Chapter 7 proves one joint statement for research cost, rented capacity and entry.
+</div>
+
 <h2>Four laws</h2>
-<div class="claim-card"><p class="claim-title">Law I: the cost of information</p><p>In price-taking economies with any cancelling contracts, if information is valued only for the trades it supports (the instrumental-value hypothesis) and buyers hold date-by-date purchase rights, the buyers' aggregate risk tolerance times the squared Sharpe ratio of the price error is at least twice the expenditure on information.</p></div>
-<div class="claim-card"><p class="claim-title">Law II: the free-information floor</p><p>Even free information leaves a positive error floor whenever a moving fundamental is observed through channels of finite capacity.</p></div>
-<div class="claim-card"><p class="claim-title">Law III: strategic entry</p><p>With Gaussian values, observable entry at a research cost strictly between the two-insider and the one-insider profit, and continuation play in the affine Markov class, every pure-strategy Nash and sequential subgame-perfect equilibrium has exactly one strategic insider. With an exponentially distributed announcement date, one third of prior variance is still unresolved at the announcement in the limit of continuous trading.</p></div>
-<div class="claim-card"><p class="claim-title">Law IV: the capacity-cost floor</p><p>When execution capacity is rented at a constant level in a stationary Gaussian market, time-averaged error is bounded below by a capacity envelope with a competition floor of twice the marginal capacity cost, and active price discovery ends discontinuously above an explicit spending threshold.</p></div>
+<div class="claim-card" id="law-i"><p class="claim-title">Law I: the cost of information</p><p>In price-taking economies with any cancelling contracts, if information is valued only for the trades it supports (the instrumental-value hypothesis) and buyers hold date-by-date purchase rights, the buyers' aggregate risk tolerance times the squared Sharpe ratio of the price error is at least twice the expenditure on information.</p></div>
+<div class="claim-card" id="law-ii"><p class="claim-title">Law II: the free-information floor</p><p>Even free information leaves a positive error floor whenever a moving fundamental is observed through channels of finite capacity.</p></div>
+<div class="claim-card" id="law-iii"><p class="claim-title">Law III: strategic entry</p><p>With Gaussian values, observable entry at a research cost strictly between the two-insider and the one-insider profit, and continuation play in the affine Markov class, every pure-strategy Nash and sequential subgame-perfect equilibrium has exactly one strategic insider. With an exponentially distributed announcement date, one third of prior variance is still unresolved at the announcement in the limit of continuous trading.</p></div>
+<div class="claim-card" id="law-iv"><p class="claim-title">Law IV: the capacity-cost floor</p><p>When execution capacity is rented at a constant level in a stationary Gaussian market, time-averaged error is bounded below by a capacity envelope with a competition floor of twice the marginal capacity cost, and active price discovery ends discontinuously above an explicit spending threshold.</p></div>
+
 <h2>Further results</h2>
+<ul><li>A better public report can raise terminal pricing error by up to two thirds of prior variance.</li></ul>
 <ul>
-<li>A better public report can raise terminal pricing error by up to two thirds of prior variance.</li>
-<li>Order flow can be exactly uninformative about off-equilibrium deviations, and delayed verification loses power exponentially in the lag.</li>
 <li>A joint budget theorem places research cost, rented capacity and entry in one economy, where the floor strictly exceeds the sum of the single-cost floors.</li>
-<li>At the benchmark calibration the long-horizon value of a secret audit date with a single bond is certified to lie in [0.0073977, 0.0109828], a bracket ratio of 1.485 (previously 2.27). The lower end is an interval certificate that takes the two-account bond theorem (Theorem F.49) as given.</li>
+<li>Order flow can be exactly uninformative about off-equilibrium deviations, and delayed verification loses power exponentially in the lag.</li>
+<li>At the benchmark calibration the long-horizon value of a secret audit date with a single bond is certified to lie in [0.0073977, 0.0109828], a bracket ratio of 1.485x (previously 2.27). The lower end is an interval certificate that takes the two-account bond theorem (Theorem F.49) as given.</li>
 <li>Exact discrete equilibrium with one insider and a binary value exists in one auction at any public belief, and in two auctions with a position limit in the first.</li>
 <li>Extensions treat noisy private signals and nonlinear strategies, time-varying capacity, jumps, two delayed marks, and identification from prices and order flow.</li>
 </ul>
-<h2>Scope and open problems</h2>
+
+<h2>Claims ledger at a glance</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Result</th><th>Statement</th><th>Evidence</th><th>Scope or open point</th></tr></thead>
+<tbody>
+<tr><td>Law I (Theorem M)</td><td>Aggregate risk tolerance times squared Sharpe ratio of the price error is at least twice the information spending.</td><td>Analytic; Lean core</td><td>CARA-normal equality case is due to prior work.</td></tr>
+<tr><td>Law II (Theorem MU)</td><td>Error at least the larger of the cost floor and the noise floor <em>s</em><sup>2</sup> / (<em>a</em> + &radic;(<em>a</em><sup>2</sup> + &kappa;<em>s</em><sup>2</sup>)).</td><td>Analytic; Lean core</td><td>Gaussian scope under an independence premise.</td></tr>
+<tr><td><a href="finding-1-competition.html">Law III (Theorems E, J3, SL)</a></td><td>One insider in the monopoly window; rent descends strictly in the number of insiders; unresolved share tends to 1/3.</td><td>Analytic; Lean; certificates</td><td>Affine Markov class, observed entry.</td></tr>
+<tr><td><a href="finding-1-competition.html#disclosure">Disclosure reversal (DR0 to DR6)</a></td><td>A better report can raise terminal error; supremum 2/3, and 1/3 under the joint limit.</td><td>Analytic; Lean core</td><td>Conditional on the one-lot equilibrium.</td></tr>
+<tr><td><a href="finding-3-collapse.html">Law IV (Theorem CAP)</a></td><td>Floor 2<em>k</em>, cubic law and fold threshold <em>F</em><sub>c</sub>.</td><td>Analytic; Lean core</td><td>Constant committed capacity.</td></tr>
+<tr><td><a href="finding-2-invisibility.html">Stealth (Theorem A)</a></td><td>Order flow has the exact law of noise: KL = TV = 0.</td><td>Analytic; scalar Lean cores</td><td>Global optimality of time-varying gains is open.</td></tr>
+<tr><td><a href="finding-2-invisibility.html#decay">Verification timing</a></td><td>Evidence in a terminal mark falls as <em>e</em><sup>&minus;<em>aD</em></sup>; the deterring bond grows as <em>e</em><sup><em>aD</em></sup>.</td><td>Analytic; Lean core</td><td>A necessary condition only.</td></tr>
+<tr><td><a href="finding-4-tails-and-stealth.html">Secret audit date</a></td><td>Benchmark long-horizon bracket [0.0073977, 0.0109828].</td><td>Interval certificates</td><td>Exact value unknown.</td></tr>
+<tr><td>Joint budget (Chapter 7)</td><td>Joint floor exceeds the sum of the cost floors; for a Brownian fundamental the ratio is at most 1.9051661, attained.</td><td>Analytic; Lean core</td><td>No equilibrium with all four costs is solved.</td></tr>
+<tr><td>Outside Gaussianity (Chapter 9)</td><td>One-insider continuous-time residual error at least 1/3, equality only for the normal law.</td><td>Analytic; Lean bounds</td><td>Binary dynamic duopoly existence is open.</td></tr>
+<tr><td>Local uniqueness (Appendix C)</td><td>Radius 0.10 (one insider), 0.045 (two), down to 0.0026 (ten).</td><td>Analytic; computer-assisted</td><td>Outside the ball is open for two or more.</td></tr>
+<tr><td>Hidden entry (Appendix A)</td><td>Positive error floor in every equilibrium.</td><td>Analytic; algebra in Lean</td><td>Existence only in restricted classes.</td></tr>
+<tr><td><a href="empirical.html">Empirical diagnostics</a></td><td>Two prediction venues and 205 fund trusts.</td><td>Descriptive</td><td>Data-quality gate not met.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="scope">Scope and open problems</h2>
 <ul>
 <li>Uniqueness in the strategic and capacity laws is mainly within linear or affine strategy classes (for one insider it extends to certain smooth Markov pricing rules and discrete-time classes), and the one-insider result requires that entry be publicly observed.</li>
 <li>The linear one-shot equilibrium is locally unique in a weighted norm with computer-assisted radius 0.10 for one insider and 0.045 for two. Uniqueness outside that ball is open for two or more insiders.</li>
@@ -32,14 +90,27 @@
 <li>For binary values, the duopoly rent order one third comes from a formal expansion. The proved rate is one sixth, under two one-sided structural hypotheses.</li>
 <li>For Gaussian noise trades and one insider, exact discrete existence beyond the Gaussian value is proved only for the binary cases above. Three or more auctions, two auctions without a first-auction position limit, general laws and convergence as the period length vanishes are open.</li>
 <li>The empirical material is descriptive. No theorem depends on it, and the main data-quality gate of the fund-filing study is not met (benchmark linkage 90.32% of broad rows against a 95% gate).</li>
-<li>No external human referee has examined any statement. Priority searches were targeted, not exhaustive.</li>
+<li>No external human referee has examined any statement (<code>[human-ref] = 0</code>). Priority searches were targeted, not exhaustive.</li>
 </ul>
+
 <h2>Kinds of evidence</h2>
 <div class="claim-card"><p class="claim-title">Lean 4 kernel proofs</p><p>Algebraic and finite-state cores. A Lean check certifies the core it names, not the whole continuous-time theorem.</p></div>
 <div class="claim-card"><p class="claim-title">Interval certificates</p><p>Selected inequalities and constants at stated calibrations, with outward-rounded arithmetic.</p></div>
 <div class="claim-card"><p class="claim-title">Analytic proofs</p><p>The remaining arguments, in prose.</p></div>
 <div class="claim-card"><p class="claim-title">Empirical diagnostics</p><p>Descriptive summaries from two prediction-market venues (1,521 Kalshi events, 321 matched Polymarket events) and shareholder reports of 205 mutual-fund trusts.</p></div>
-</main>
-<footer class="site-footer"><div class="footer-inner"><span>Sebastian Sonntag, Tampere University. Edition v35.3.</span><span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span></div></footer>
+
+<div class="card-grid">
+<a class="nav-card" href="implications.html"><h3>Implications &rarr;</h3><p>What follows outside the models, and what does not.</p></a>
+<a class="nav-card" href="results-lean.html"><h3>Lean 4 &rarr;</h3><p>The 125 modules and their scope.</p></a>
+<a class="nav-card" href="method.html"><h3>Reproducibility &rarr;</h3><p>Commands, records and known gaps.</p></a>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Sebastian Sonntag, Tampere University. Edition v35.3.</span>
+      <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span>
+    </div>
+  </footer>
 </body>
 </html>

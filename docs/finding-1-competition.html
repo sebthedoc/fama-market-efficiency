@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding 1: Strategic competition (Law III) | The Price of Being Right</title>
+  <meta name="description" content="Finding 1: Strategic competition (Law III): statement, evidence and scope in edition v35.3.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a class="active" href="results.html">Main Results</a>
+        <a href="implications.html">Implications</a>
+        <a href="empirical.html">Empirical</a>
+        <a href="results-lean.html">Lean 4</a>
+        <a href="method.html">How It Was Built</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="kicker">Core Finding 1 of 5 &middot; <a href="index.html">&larr; Overview</a> &middot; <a href="results.html">Main Results</a></p>
+<h1>More strategic competitors do not guarantee accurate prices (Law III)</h1>
+<p class="lead">When insiders must pay to become informed, competition is something the market has to afford. With observed entry and a research cost in the monopoly window, exactly one insider enters and one third of prior variance stays unresolved as trading becomes continuous.</p>
+<nav class="subnav" aria-label="Core findings">
+<a class="active" href="finding-1-competition.html">1. Competition (Law III)</a>
+<a href="finding-2-invisibility.html">2. Invisibility (Theorem A)</a>
+<a href="finding-3-collapse.html">3. Collapse (Law IV)</a>
+<a href="finding-4-tails-and-stealth.html">4. Stealth and tails</a>
+<a href="finding-5-verification.html">5. Verification</a>
+</nav>
+<div class="toc"><p class="toc-title">On this page</p><ol>
+<li><a href="#setup">Setting</a></li>
+<li><a href="#statement">Statement</a></li>
+<li><a href="#disclosure">Disclosure reversal</a></li>
+<li><a href="#beyond">Beyond the linear Gaussian class</a></li>
+<li><a href="#lean">Evidence</a></li>
+</ol></div>
+<h2 id="setup">1. Setting</h2>
+<p>A Gaussian value, noise traders, batch auctions spaced &Delta; apart and an exponentially distributed announcement date. Each potential insider may pay a research cost <em>k</em>; entry is observed, and continuation play is in the affine Markov class. Write &pi;<sub>n</sub>(&Delta;) for the profit of each of <em>n</em> insiders.</p>
+<h2 id="statement">2. Statement</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Component</th><th>Result</th><th>Condition</th></tr></thead>
+<tbody>
+<tr><td>One insider</td><td>Every pure Nash equilibrium of simultaneous entry and the sequential subgame-perfect equilibrium has exactly one insider.</td><td>&pi;<sub>2</sub> &lt; <em>k</em> &lt; &pi;<sub>1</sub>, observed entry</td></tr>
+<tr><td>Rent descent</td><td>&pi;<sub>n+1</sub> &lt; &pi;<sub>n</sub> and aggregate profit (<em>n</em>+1)&pi;<sub>n+1</sub> &lt; <em>n</em>&pi;<sub>n</sub>.</td><td>all <em>n</em> &ge; 1, &Delta; &gt; 0</td></tr>
+<tr><td>Duopoly ceiling</td><td>Aggregate profit is below <em>C</em><sub>2</sub> &sigma;&radic;(&Sigma;<sub>0</sub>&Delta;), with <em>C</em><sub>2</sub> = 1.8366090638, sharp as &Delta; &rarr; 0.</td><td>all <em>n</em> &ge; 2</td></tr>
+<tr><td>Fast trading</td><td>Unresolved share with one insider tends to 1/3; with two it tends to 0.</td><td>&Delta; &rarr; 0</td></tr>
+<tr><td>Order of limits</td><td>Competition delivers efficiency along <em>k</em> = o(&radic;&Delta;) and fails along &Delta; = o(<em>k</em><sup>2</sup>).</td><td>joint limits in <em>k</em> and &Delta;</td></tr>
+<tr><td>Mixed entry</td><td>Symmetric mixed equilibria coexist for two or more potential entrants and are classified.</td><td>finite pools</td></tr>
+</tbody>
+</table></div><p>The constant 1/3 follows from the single-insider random-deadline analysis of Caldentey and Stacchetti (2010) and is not claimed as new. The qualitative fast-trading revelation with a fixed number of insiders is due to Holden and Subrahmanyam (1992) and Foster and Viswanathan (1993). What is added is that entry selects the monopoly outcome.</p>
+<h2 id="disclosure">3. Disclosure reversal</h2>
+<p>A better public report lowers the profit from research and can remove the entrant whose trading would have revealed the rest.</p><div class="table-wrap"><table>
+<thead><tr><th>Theorem</th><th>Content</th></tr></thead>
+<tbody>
+<tr><td>DR1</td><td>A report that improves across the second entry threshold removes the second buyer and raises the loss. As <em>k</em> and &Delta; tend to 0 jointly, the increase is at most 1/3 of prior variance, and 1/3 is approached.</td></tr>
+<tr><td>DR2</td><td>Dispersed second-buyer cost does not remove the reversal.</td></tr>
+<tr><td>DR3, DR4</td><td>Under symmetric independent mixed entry the jump disappears; a better report can still raise the loss locally, but the size of the increase vanishes as <em>k</em> &rarr; 0.</td></tr>
+<tr><td>DR5</td><td>A planner's trading clock: delay induces duplication.</td></tr>
+<tr><td>DR6</td><td>Over all parameters and pool sizes the supremum of the increase is 2/3 of prior variance, not attained at any finite &Delta;.</td></tr>
+</tbody>
+</table></div><p class="small-note">All rows are conditional on the one-lot equilibrium in the affine Markov class.</p>
+<h2 id="beyond">4. Beyond the linear Gaussian class</h2>
+<ul><li>With signal correlation &rho; &lt; 1 the continuous-time one-insider error is 1 &minus; 2&rho;/3, so the zero-cost limit 1/3 is special to &rho; = 1.</li><li>For any value law the one-insider continuous-time residual error is at least 1/3, with equality only for the normal law.</li><li>The linear one-shot equilibrium is locally unique with computer-assisted radius 0.10 (one insider) and 0.045 (two). Uniqueness outside the ball is open for two or more insiders.</li><li>Under hidden entry there is a positive error floor in every equilibrium, but existence is proved only in restricted classes.</li></ul>
+<h2 id="lean">5. Evidence</h2>
+<p>The proofs are analytic. Lean modules cover profit monotonicity, entry counts, symmetric mixing, subgame perfection, ceiling limits and the root equation derived from a price process (<code>LawIIIPriceProcess</code>). Stationarity and uniqueness outside the affine class are not formalized. See <a href="results-lean.html">Lean 4</a>.</p>
+<div class="card-grid" style="grid-template-columns:1fr 1fr;">
+<a class="nav-card" href="index.html"><h3>&larr; Overview</h3><p>Back to the summary.</p></a>
+<a class="nav-card" href="finding-2-invisibility.html"><h3>Next: Invisibility &rarr;</h3><p>Order flow that looks exactly like noise.</p></a>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Sebastian Sonntag, Tampere University. Edition v35.3.</span>
+      <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,7 +1,20 @@
 # Companion site, edition v35.3
 
-- [Overview](index.html)
-- [Results and scope](results.html)
-- [Lean 4](results-lean.html)
-- [Reproducibility](method.html)
-- [Monograph PDF, 584 pp.](the-price-of-being-right-v35.3.pdf)
+Static, tracker-free. Start at [`index.html`](index.html).
+
+| Page | Content |
+|---|---|
+| [Overview](index.html) | Introduction, four laws, implications, highlights |
+| [Main Results](results.html) | Statements, claims ledger, scope and open problems |
+| [Implications](implications.html) | What follows, and what does not |
+| [Empirical](empirical.html) | Descriptive diagnostics |
+| [Lean 4](results-lean.html) | 125 modules and their scope |
+| [How It Was Built](method.html) | Method and reproducibility |
+| [Reviews](reviews.html) | Review status |
+| [1. Competition (Law III)](finding-1-competition.html) | Finding explainer |
+| [2. Invisibility (Theorem A)](finding-2-invisibility.html) | Finding explainer |
+| [3. Collapse (Law IV)](finding-3-collapse.html) | Finding explainer |
+| [4. Stealth and tails](finding-4-tails-and-stealth.html) | Finding explainer |
+| [5. Verification](finding-5-verification.html) | Finding explainer |
+
+Monograph: [v35.3 PDF, 584 pp.](the-price-of-being-right-v35.3.pdf)
