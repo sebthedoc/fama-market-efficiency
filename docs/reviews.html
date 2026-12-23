@@ -35,12 +35,12 @@
 
     <h2>Canonical referee prompt for Edition <code>v31.6</code></h2>
     <p>
-      To make the final <code>v31.6</code> audit round reproducible and comparable across models, every referee in the <code>v31.6</code> round receives the exact prompt below verbatim (stored in <code>reviews/REFEREE_PROMPT_V316.md</code>, file SHA-256 <code>02c01de7810d774f202b608fc4d0326dc9fae84a0a09cebd740121ffadcee4d0</code>, block SHA-256 <code>16b02ddbbd4d5e0da409a1b815b4c2bfcf4d8e472f1785c9b7254f509e22badf</code>). Earlier <code>v26&ndash;v28</code> Tier&nbsp;4 verdicts used <code>ASTRA_MASTER_REVIEW_PROMPT.md</code>, and earlier release audits (Carbon <code>v31</code>, Fable&nbsp;5.2 <code>v31.3</code>, Carbon <code>v31.3</code>) were run prior to standardizing this prompt; they are labeled separately from the identical-prompt <code>v31.5</code> round.
+      To make the final <code>v31.6</code> audit round reproducible and comparable across models, every referee in the <code>v31.6</code> round receives the exact prompt below verbatim (stored in <code>reviews/REFEREE_PROMPT_V316.md</code>, file SHA-256 <code>3f84cc478cfe038f289aa853a200a0d2e0aaa81b1c143b23f775fc3fe0148850</code>, block SHA-256 <code>3806e6564d4d56b7c78a2dc0efdee0b811472078f594fe3f00297df3d966635a</code>). Earlier <code>v26&ndash;v28</code> Tier&nbsp;4 verdicts used <code>ASTRA_MASTER_REVIEW_PROMPT.md</code>, and earlier release audits (Carbon <code>v31</code>, Fable&nbsp;5.2 <code>v31.3</code>, Carbon <code>v31.3</code>) were run prior to standardizing this prompt; they are labeled separately from the identical-prompt <code>v31.5</code> round.
     </p>
     <div class="claim-card" style="background:var(--bg); padding:1rem;">
       <pre style="margin:0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:0.84rem; line-height:1.55;"><code>You are an independent senior referee reviewing "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency" (v31.6) and its public repository. This is an AI referee review, not human peer review ([human-ref] = 0); your report will be published on a website as written.
 
-Examine the monograph, Lean formalization, code, data, and documentation as thoroughly as you can. Identify the headline claims and trace them end to end: prose statement -&gt; Lean statement -&gt; proof -&gt; supporting code/data. You have full discretion to inspect anything else in the repository where an error could matter. Do not open any prior review files until you have recorded your own headline claims and initial findings; afterwards, note where you disagree with prior reviews. Do not edit repository files.
+Examine the monograph, Lean formalization, code, data, and documentation as thoroughly as you can. Identify the headline claims and trace them end to end: prose statement -&gt; Lean statement -&gt; proof -&gt; supporting code/data. You have full discretion to inspect anything else in the repository where an error could matter. Do not edit repository files.
 
 Tell us honestly: what holds up, what is wrong or overstated, what is missing or already known in the literature, and whether this release is ready to publish as it stands. No praise padding.
 
@@ -124,30 +124,6 @@ Return four concise, technical sections:
           </tr>
         </thead>
         <tbody>
-        <tr>
-          <td><strong>Astra (v31.5 canonical, W152)</strong></td>
-          <td>23 Dec 2026</td>
-          <td><code>HOLD</code> (O3 rounding / registry)</td>
-          <td>Same verbatim <code>REFEREE_PROMPT_V316.md</code> on commit <code>04a8662</code>. <code>H=160</code> and Regime II <code>20/20</code> sign survive; flagged <code>A1</code> (<code>&lambda;<sub>min</sub> &ge; 100.005487</code>), <code>A2</code> (outward rounding), <code>A3</code> (5/106 vs 7/132), <code>A4</code> (duplicate margins upstream), <code>A5</code> (<code>1,920</code> audited declarations). <a href="../reviews/W152_ASTRA_V315_CANONICAL.md">Report</a>.</td>
-        </tr>
-          <tr>
-            <td><strong>Carbon</strong> (<code>v31.5</code> canonical, <code>14882944</code>)</td>
-            <td>23 Dec 2026 · 570 pp.</td>
-            <td><span class="badge badge-ok">READY_WITH_MINOR_FIXES</span></td>
-            <td>Archived at <code>reviews/W147_CARBON_V315_CANONICAL.md</code>. Audited commit <code>14882944</code> with the exact canonical <code>REFEREE_PROMPT_V316.md</code> (block SHA-256 <code>9f91a2e8...e291</code>): <code>P0=0</code> mathematical falsehoods, exact prompt parity, and accurate G1/G5 scope safeguards. Flagged packaging/sync items (unpatched Lean <code>#43-#45</code>, standalone validator paths, <code>Item C.3(b)</code> drift, outward rounding), all fixed in commits <code>6f627642</code> and <code>810efa44</code>. AI audit; <code>[human-ref] = 0</code>.</td>
-          </tr>
-          <tr>
-            <td><strong>Fable 5.2</strong> (<code>v31.5</code> canonical, <code>14882944</code>)</td>
-            <td>23 Dec 2026 · 570 pp.</td>
-            <td><span class="badge badge-open">HOLD</span></td>
-            <td>Archived at <code>reviews/W147_FABLE_V315_CANONICAL.md</code>. Audited commit <code>14882944</code> with the exact canonical <code>REFEREE_PROMPT_V316.md</code> (block SHA-256 <code>9f91a2e8...e291</code>): no numerical certificate status contradicted, but held release over unpatched Lean <code>#43-#45</code>, non-standalone verification commands, and five precision items (<code>lam_min</code> outward rounding, G5 point vs. band max, <code>Item C.3(b)</code> drift, README wording, reviews attribution). All fixed in commits <code>6f627642</code> and <code>810efa44</code>. AI audit; <code>[human-ref] = 0</code>.</td>
-          </tr>
-          <tr>
-            <td><strong>Fable 5.2</strong> (<code>v31.5</code> full-repo audit, <code>14882944</code>)</td>
-            <td>23 Dec 2026 · repo root</td>
-            <td><span class="badge badge-open">HOLD</span></td>
-            <td>Archived at <code>reviews/W147_FABLE_FULL_REPO_AUDIT.md</code> (host-path strings redacted). Audited the full repository root at <code>14882944</code>: verified PDF/manifest hashes, prompt parity, Lean forbidden-token scan, and zero em dashes, while flagging three blockers (private-repo <code>master</code> default branch exposure, unpatched Lean <code>#43-#45</code>, failing clean-clone verifiers) plus quoted username hygiene. Repo-tree blockers fixed in commits <code>6f627642</code> and <code>810efa44</code>. AI audit; <code>[human-ref] = 0</code>.</td>
-          </tr>
           <tr>
             <td><strong>Carbon</strong> (<code>v31.4</code> audit, <code>W142</code>)</td>
             <td>23 Dec 2026 · 570 pp.</td>
@@ -227,7 +203,7 @@ Return four concise, technical sections:
 
     <h2>Where this leads next</h2>
     <p>
-      The public repository ships the canonical <code>v31.5</code> prompt and all <code>v31.5</code> audits (Astra <code>v31.5</code>, Carbon <code>v31.5</code>, Fable&nbsp;5.2 <code>v31.5</code>, and Fable&nbsp;5.2 full-repo audit) directly under <code>reviews/</code>. Earlier pre-canonical and historical verdict reports remain in the private archive. If you are a mathematician, financial economist, econometrician, or Lean&nbsp;4 specialist and disagree with any grade or claim above, please open an issue on <a href="https://github.com/sebthedoc/fama-market-efficiency/issues">GitHub Issues</a> or write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
+      The public repository ships only the canonical <code>v31.6</code> prompt under <code>reviews/</code> while the blind final review round is underway; prior draft-edition reviews remain in git history. If you are a mathematician, financial economist, econometrician, or Lean&nbsp;4 specialist and disagree with any grade or claim above, please open an issue on <a href="https://github.com/sebthedoc/fama-market-efficiency/issues">GitHub Issues</a> or write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
     </p>
   </main>
 
