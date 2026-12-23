@@ -3,10 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 61 — PathGatedDichotomy (27th Standalone Lean 4 Module)
+# PathGatedDichotomy
 
-Self-contained Lean 4 formalization over `ℝ` capturing the exact algebraic core of
-`wave60-brownian-pathgated/W60_BROWNIAN_PATHGATED.md`:
+Self-contained Lean 4 formalization over `ℝ` of the path-gated tail-collapse
+and Student-`t_ν` feasibility dichotomy:
 
 1. **`(H+1)`-dimensional elliptical collapse monotonicity & asymptotic ceiling:**
    - Defines `h2DiscSqrt`, `B_h2`, and `eta1`.
@@ -38,7 +38,7 @@ Self-contained Lean 4 formalization over `ℝ` capturing the exact algebraic cor
 Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, zero `unsafe`, zero `extern`.
 -/
 
-namespace Wave61
+namespace Fama
 namespace PathGatedDichotomy
 
 /-! ## Section 1: `(H+1)`-Dimensional Elliptical Collapse Monotonicity & Asymptotic Ceiling -/
@@ -529,4 +529,4 @@ theorem witness5_pure_shift_t5_tail_collapse :
   ring
 
 end PathGatedDichotomy
-end Wave61
+end Fama

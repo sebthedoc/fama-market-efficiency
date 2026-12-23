@@ -1,8 +1,8 @@
 /-
-# Track D4: Law II Flow Bridge, Scaling Counterexample, and Composite Max Floor
+# Law II Flow Bridge, Scaling Counterexample, and Composite Max Floor
 
-Standalone Lean 4 formalization of the Law II / Theorem MU flow bridge analysis
-from `MU_BRIDGE_AUDIT.md`, covering:
+Standalone Lean 4 formalization of the Law II / Theorem MU flow bridge analysis,
+covering:
 
 1. **Exact `c²` scaling counterexample for unrestricted `(P2)` strategies:**
    For the linear scaling family `θ_c = c · T · δ` (`c > 0`, `T > 0`, `σ_z > 0`,
@@ -18,13 +18,13 @@ from `MU_BRIDGE_AUDIT.md`, covering:
      equality (`ur_holds_for_all_c`), while `V_c < V_1` for every `c > 1`
      (`equilibrium_error_strictly_below_floor`).
 
-2. **Flow bridge inequality under `(P3)` FOC, `RD13` `τ_u`-Lipschitz, and
-   `RD12` conditional-variance / covariance cap:**
+2. **Flow bridge inequality under `(P3)` FOC, `τ_u`-Lipschitz, and
+   the conditional-variance / covariance cap:**
    - Exact `(P3)` mean-variance FOC equality (`p3_foc_flow_eq`,
      `p3_foc_general_var_flow_eq`, `p3_heterogeneous_cs_bound`),
-   - `RD13` `τ_u`-Lipschitz optimal-response bound (`rd13_abs_sum_le`,
+   - `τ_u`-Lipschitz optimal-response bound (`rd13_abs_sum_le`,
      `rd13_sq_sum_le`, `rd13_flow_bridge`),
-   - `RD12` covariance characterization (`finExpect_mul_le_mul_iff_cov_nonpos`),
+   - Covariance characterization (`finExpect_mul_le_mul_iff_cov_nonpos`),
      combined bridge (`rd12_flow_bridge`, `rd12_flow_bridge_of_bound`), and
      explicit two-state counterexample where positive covariance violates the
      product bound (`twoState_pos_cov_counterexample`),
@@ -50,7 +50,7 @@ with no `sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`,
 -/
 import Mathlib
 
-namespace Fama.TrackD.LawIIFlowBridge
+namespace Fama.LawIIFlowBridge
 
 open scoped BigOperators
 
@@ -237,7 +237,7 @@ theorem equilibrium_error_strictly_below_floor {T σ_z a s c : ℝ}
     nlinarith
   exact ouFloor_strictAnti_kappa (le_of_lt hbase) hlt ha hs (Or.inr hbase)
 
-/-! ### Part 3: Flow Bridge Under `(P3)` FOC, `RD13` Lipschitz, and `RD12` Cap -/
+/-! ### Part 3: Flow Bridge Under `(P3)` FOC, Lipschitz, and Cap -/
 
 /-- Exact `(P3)` mean-variance FOC equality (unit variance): if `θ u ω = τ u ω · δ ω`
 for every buyer `u`, then `M_flow = E[(T · δ)²] / σ_z²` identically. -/
@@ -295,7 +295,7 @@ theorem p3_heterogeneous_cs_bound {ι : Type*} [Fintype ι]
     have : (Real.sqrt (τ u) * δ_u u) ^ 2 = Real.sqrt (τ u) ^ 2 * (δ_u u) ^ 2 := by ring
     rw [this, Real.sq_sqrt (hτ u)]
 
-/-- `RD13` `τ_u`-Lipschitz pointwise triangle bound: if `|Δθ u| ≤ τ u · |δ|` for
+/-- `τ_u`-Lipschitz pointwise triangle bound: if `|Δθ u| ≤ τ u · |δ|` for
 every buyer `u`, then `|∑ u, Δθ u| ≤ (∑ u, τ u) · |δ|`. -/
 theorem rd13_abs_sum_le {ι : Type*} [Fintype ι]
     (τ Δθ : ι → ℝ) (δ : ℝ)
@@ -306,7 +306,7 @@ theorem rd13_abs_sum_le {ι : Type*} [Fintype ι]
     _ ≤ ∑ u, τ u * |δ| := Finset.sum_le_sum (fun u _ => hlip u)
     _ = (∑ u, τ u) * |δ| := (Finset.sum_mul _ _ _).symm
 
-/-- `RD13` `τ_u`-Lipschitz squared bound: `(∑ u, Δθ u)² ≤ T² · δ²`. -/
+/-- `τ_u`-Lipschitz squared bound: `(∑ u, Δθ u)² ≤ T² · δ²`. -/
 theorem rd13_sq_sum_le {ι : Type*} [Fintype ι]
     (τ Δθ : ι → ℝ) (δ : ℝ)
     (hlip : ∀ u, |Δθ u| ≤ τ u * |δ|) :
@@ -320,7 +320,7 @@ theorem rd13_sq_sum_le {ι : Type*} [Fintype ι]
     _ = (∑ u, τ u) ^ 2 * |δ| ^ 2 := by ring
     _ = (∑ u, τ u) ^ 2 * δ ^ 2 := by rw [sq_abs]
 
-/-- `RD13` `τ_u`-Lipschitz flow bridge in finite-state expectation:
+/-- `τ_u`-Lipschitz flow bridge in finite-state expectation:
 `M_flow ≤ E[T² · δ²] / σ_z²`. -/
 theorem rd13_flow_bridge {Ω ι : Type*} [Fintype Ω] [Fintype ι]
     (π : Ω → ℝ) (τ Δθ : ι → Ω → ℝ) (δ : Ω → ℝ) {σ_z : ℝ}
@@ -337,7 +337,7 @@ theorem rd13_flow_bridge {Ω ι : Type*} [Fintype Ω] [Fintype ι]
   apply mul_le_mul_of_nonneg_left _ (hπ ω)
   exact rd13_sq_sum_le (fun u => τ u ω) (fun u => Δθ u ω) (δ ω) (fun u => hlip u ω)
 
-/-- Exact iff characterization of the `RD12` product bound step:
+/-- Exact iff characterization of the covariance product bound step:
 `E[T² · δ²] ≤ E[T²] · E[δ²] ↔ Cov(T², δ²) ≤ 0`. -/
 theorem finExpect_mul_le_mul_iff_cov_nonpos {Ω : Type*} [Fintype Ω]
     (π : Ω → ℝ) (T δ : Ω → ℝ) :
@@ -347,7 +347,7 @@ theorem finExpect_mul_le_mul_iff_cov_nonpos {Ω : Type*} [Fintype Ω]
   unfold finCov
   constructor <;> intro h <;> linarith
 
-/-- Combined `RD13` + `RD12` flow bridge under non-positive covariance
+/-- Combined Lipschitz + covariance-cap flow bridge under non-positive covariance
 `Cov(T², δ²) ≤ 0`: `M_flow ≤ E[T²] · E[δ²] / σ_z²`. -/
 theorem rd12_flow_bridge {Ω ι : Type*} [Fintype Ω] [Fintype ι]
     (π : Ω → ℝ) (τ Δθ : ι → Ω → ℝ) (δ : Ω → ℝ) {σ_z : ℝ}
@@ -416,7 +416,7 @@ theorem twoState_pos_cov_counterexample :
   · simp [finExpect, Fin.sum_univ_two, π, T, δ]
     norm_num
 
-/-- Break-even (IR) quadratic-cost bound (C5 from `MU_BRIDGE_AUDIT.md`):
+/-- Break-even (IR) quadratic-cost bound (C5):
 without optimal FOC, `x · δ - x² / (2T) ≥ 0` implies `x² ≤ 4 · T² · δ²`
 (constant `4`, sharply hit by `x = 2Tδ`). -/
 theorem breakeven_ir_bound_four {x δ T : ℝ} (hT : 0 < T)
@@ -660,7 +660,7 @@ theorem crossover_lawI_always_binds_of_le {C T σ_z a s : ℝ}
 /-- Headline theorem bundling:
 1. Exact `c²` scaling counterexample for unrestricted `(P2)` strategies
    (ratio `c²`, equals `4` at `c = 2`, strictly fails for all `c > 1`).
-2. `RD13` `τ_u`-Lipschitz and `RD12` non-positive covariance flow bridge
+2. `τ_u`-Lipschitz and non-positive covariance flow bridge
    inequality `M_flow ≤ E[T²] · E[δ²] / σ_z²`.
 3. Explicit two-state positive-covariance counterexample to the product bound.
 4. Composite Law I + Law II max floor with exact closed-form crossover `T_*`. -/
@@ -677,7 +677,7 @@ theorem lawII_flow_bridge_headline {Ω ι : Type*} [Fintype Ω] [Fintype ι]
     (flowInfo (c ^ 2 * T ^ 2 * V) σ_z / flowBridgeBound T V σ_z = c ^ 2 ∧
      flowInfo ((2 : ℝ) ^ 2 * T ^ 2 * V) σ_z / flowBridgeBound T V σ_z = 4 ∧
      flowBridgeBound T V σ_z < flowInfo (c ^ 2 * T ^ 2 * V) σ_z) ∧
-    -- (2) RD13 + RD12 flow bridge inequality
+    -- (2) Lipschitz + covariance-cap flow bridge inequality
     (flowInfo (finExpect π (fun ω => (∑ u, Δθ u ω) ^ 2)) σ_z ≤
       finExpect π (fun ω => (∑ u, τ u ω) ^ 2) *
         finExpect π (fun ω => (δ ω) ^ 2) / σ_z ^ 2) ∧
@@ -734,4 +734,4 @@ theorem lawII_flow_bridge_headline {Ω ι : Type*} [Fintype Ω] [Fintype ι]
 #print axioms crossover_lawI_always_binds_of_le
 #print axioms lawII_flow_bridge_headline
 
-end Fama.TrackD.LawIIFlowBridge
+end Fama.LawIIFlowBridge

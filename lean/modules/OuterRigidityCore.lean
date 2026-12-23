@@ -5,9 +5,9 @@ set_option autoImplicit false
 namespace OuterRigidityCore
 
 /-!
-# Outer Obedient Problem & Rigidity Core (Gate 2)
+# Outer Obedient Problem & Rigidity Core
 
-Standalone Lean 4 formalization of the algebraic and analytic core of Gate 2:
+Standalone Lean 4 formalization of the algebraic and analytic core of the outer rigidity step:
 1. Exact perspective tangent deficit identity:
    `σ^4 l^2 / (2 T V) - tangent = σ^4 (l - l_v V / v)^2 / (2 T V)`.
 2. Exact Riccati substitution identity:
@@ -233,7 +233,7 @@ lemma coercivityConst_pos {Sig a σ T v : ℝ}
     0 < coercivityConst Sig a σ T v :=
   lt_min hJpos (gainCoeff_pos hσ hT hA hb)
 
-/-- Algebraic coercivity theorem (Gate 2):
+/-- Algebraic coercivity theorem:
 under `0 < V ≤ v < Sig / (2 * a)`, `b_v < T`, and `J'(v) > 0`, the integrand deficit
 dominates `c * ((v - V) + (l - l_v)^2) + boundaryCoeff * V_dot` with explicit `c > 0`. -/
 theorem integrand_coercivity {Sig a σ k T l V v V_dot : ℝ}

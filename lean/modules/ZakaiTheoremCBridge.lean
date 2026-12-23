@@ -3,12 +3,12 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Zakai Theorem C Foster–Lyapunov & MMSE Optimality Bridge (Lean Module #48)
+# Zakai Theorem C Foster–Lyapunov & MMSE Optimality Bridge
 
 Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) extending
-`wave98-lean-46-47/KalmanGirsanovQuadBridge.lean` (Module #47, `T4PP-G5`) with
+`KalmanGirsanovQuadBridge.lean` with
 the exact algebraic, optimization, and measure-theoretic ingredients of
-Wave 98 / Wave 99 Theorem C (`wave98-t4ppg5-zakai/`, `wave99-verify-repro-g5/`):
+Theorem C:
 
 1. **Exact Foster–Lyapunov Trace Identity (Arbitrary Finite Dimension):**
    - For any finite index type `n` (`Fintype n`, `DecidableEq n`) and matrices
@@ -38,11 +38,11 @@ Wave 98 / Wave 99 Theorem C (`wave98-t4ppg5-zakai/`, `wave99-verify-repro-g5/`):
 3. **Theorem C Rational Upper-Bound Comparison & Ordering (Witness 5):**
    - Exact rational definitions of `w5_UB_W53` (`0.0109828038513763`),
      `w5_UB_thmC_hi` (`0.010982692671065901`), `w5_UB_thmB_hi`, `w5_UB_thmA_hi`,
-     and Module #47's `w5_UB_candidate_Tw35`.
+     and the base module's `w5_UB_candidate_Tw35`.
    - Verified strict inequality `w5_UB_thmC_hi < w5_UB_W53` (both in `ℚ` and `ℝ`),
      exact margin identity, `ratio_vs_W53 < 1`, and the full ordering
      `w5_UB_candidate_Tw35 < w5_UB_thmC_hi < w5_UB_thmB_hi < w5_UB_thmA_hi < w5_UB_W53`.
-   - Minimal outward-rounded `RatInterval` bridge inherited from Module #47
+   - Minimal outward-rounded `RatInterval` bridge inherited from the base module
      showing strict separation of the certified upper interval below `w5_UB_W53`.
 
 All proofs use standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
@@ -316,7 +316,7 @@ theorem ks_mmse_le_foster_lyapunov_bound
 
 /-! ## Section 3: Theorem C Rational Upper-Bound Comparison & Ordering (Witness 5) -/
 
-/-- Closed rational interval `[lo, hi]` with validity proof (inherited from Module #47). -/
+/-- Closed rational interval `[lo, hi]` with validity proof (inherited from the base module). -/
 structure RatInterval where
   lo : ℚ
   hi : ℚ
@@ -331,25 +331,25 @@ theorem RatInterval.lt_of_hi_lt {I : RatInterval} {x : ℝ} {u : ℚ}
     (hx : I.mem x) (h : I.hi < u) : x < (u : ℝ) :=
   lt_of_le_of_lt hx.2 (by exact_mod_cast h)
 
-/-- Wave 53 unconditional Witness 5 ceiling `UB_W53 = 0.0109828038513763`. -/
+/-- Unconditional Witness 5 ceiling `UB_W53 = 0.0109828038513763`. -/
 def w5_UB_W53_q : ℚ := 109828038513763 / 10000000000000000
 
-/-- Wave 97 surrogate candidate bound at `T_w = 3.5, R = 1.5√u₀` (`0.0109826926694565`). -/
+/-- Surrogate candidate bound at `T_w = 3.5, R = 1.5√u₀` (`0.0109826926694565`). -/
 def w5_UB_candidate_Tw35_q : ℚ := 109826926694565 / 10000000000000000
 
-/-- Wave 98 / 99 Theorem C (`V_stat_lyap`) verified upper bound:
+/-- Theorem C (`V_stat_lyap`) verified upper bound:
     `UB_hi = 0.010982692671065901`. -/
 def w5_UB_thmC_hi_q : ℚ := 10982692671065901 / 1000000000000000000
 
-/-- Wave 98 / 99 Theorem B (`V_pt_lyap`) verified upper bound:
+/-- Theorem B (`V_pt_lyap`) verified upper bound:
     `UB_hi = 0.010982700129686168`. -/
 def w5_UB_thmB_hi_q : ℚ := 10982700129686168 / 1000000000000000000
 
-/-- Wave 98 / 99 Theorem A (`tr_Sigma_Z`) verified upper bound:
+/-- Theorem A (`tr_Sigma_Z`) verified upper bound:
     `UB_hi = 0.010982702623985268`. -/
 def w5_UB_thmA_hi_q : ℚ := 10982702623985268 / 1000000000000000000
 
-/-- Real-valued aliases for Theorem C and Wave 53 ceilings. -/
+/-- Real-valued aliases for Theorem C and `w5_UB_W53` ceilings. -/
 noncomputable def w5_UB_W53 : ℝ := (w5_UB_W53_q : ℝ)
 noncomputable def w5_UB_thmC_hi : ℝ := (w5_UB_thmC_hi_q : ℝ)
 
@@ -359,18 +359,18 @@ theorem w5_thmC_hi_lt_W53_q : w5_UB_thmC_hi_q < w5_UB_W53_q := by
   unfold w5_UB_thmC_hi_q w5_UB_W53_q
   norm_num
 
-/-- **Theorem C real comparison:** `UB_hi < W53_UB`. -/
+/-- **Theorem C real comparison:** `w5_UB_thmC_hi < w5_UB_W53`. -/
 theorem w5_thmC_hi_lt_W53 : w5_UB_thmC_hi < w5_UB_W53 := by
   unfold w5_UB_thmC_hi w5_UB_W53
   exact_mod_cast w5_thmC_hi_lt_W53_q
 
-/-- Exact rational margin below Wave 53: `W53_UB - UB_hi = 1.11180310399e-7`. -/
+/-- Exact rational margin below `w5_UB_W53_q`: `w5_UB_W53_q - w5_UB_thmC_hi_q = 1.11180310399e-7`. -/
 theorem w5_thmC_margin_eq :
     w5_UB_W53_q - w5_UB_thmC_hi_q = 111180310399 / 1000000000000000000 := by
   unfold w5_UB_W53_q w5_UB_thmC_hi_q
   norm_num
 
-/-- Theorem C ratio relative to Wave 53 is strictly below `1`. -/
+/-- Theorem C ratio relative to `w5_UB_W53_q` is strictly below `1`. -/
 theorem w5_thmC_ratio_lt_one :
     w5_UB_thmC_hi_q / w5_UB_W53_q < 1 := by
   have hpos : (0 : ℚ) < w5_UB_W53_q := by
@@ -378,8 +378,8 @@ theorem w5_thmC_ratio_lt_one :
   rw [div_lt_one hpos]
   exact w5_thmC_hi_lt_W53_q
 
-/-- Full strict ordering across Module #47 surrogate and Wave 98/99 Theorems C, B, A, and W53:
-    `CAND_Tw35 < ThmC_hi < ThmB_hi < ThmA_hi < W53_UB`. -/
+/-- Full strict ordering across candidate surrogate, Theorems C, B, A, and `w5_UB_W53_q`:
+    `w5_UB_candidate_Tw35_q < w5_UB_thmC_hi_q < w5_UB_thmB_hi_q < w5_UB_thmA_hi_q < w5_UB_W53_q`. -/
 theorem w5_theorems_strict_ordering :
     w5_UB_candidate_Tw35_q < w5_UB_thmC_hi_q ∧
     w5_UB_thmC_hi_q < w5_UB_thmB_hi_q ∧
@@ -388,7 +388,7 @@ theorem w5_theorems_strict_ordering :
   unfold w5_UB_candidate_Tw35_q w5_UB_thmC_hi_q w5_UB_thmB_hi_q w5_UB_thmA_hi_q w5_UB_W53_q
   refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num
 
-/-- Certified `RatInterval` enclosure of Theorem C's upper bound strictly below `W53_UB`. -/
+/-- Certified `RatInterval` enclosure of Theorem C's upper bound strictly below `w5_UB_W53_q`. -/
 def w5_thmC_interval : RatInterval :=
   ⟨w5_UB_candidate_Tw35_q, w5_UB_thmC_hi_q, le_of_lt w5_theorems_strict_ordering.1⟩
 

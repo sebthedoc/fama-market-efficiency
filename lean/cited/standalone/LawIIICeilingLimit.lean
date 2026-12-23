@@ -1,8 +1,7 @@
 /-
-# Track D OP-2.3: Law III Ceiling Limit (`Δ → 0⁺`) and Theorem U Step 2 Transversality
+# Law III Ceiling Limit (`Δ → 0⁺`) and Theorem U Step 2 Transversality
 
-Standalone Lean 4 formalization of two foundational analytical pieces of Law III
-(`kasikirjoitus/core-sections/appendix-strategic-law.qmd`):
+Standalone Lean 4 formalization of two foundational analytical pieces of Law III:
 
 ## Part (a): `Δ → 0⁺` Ceiling Limit for `π₂(Δ)`
 1. **General remainder-bound ceiling limit (`tendsto_pi2_ratio_of_remainder_bound`):**
@@ -70,7 +69,7 @@ with no `sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`,
 -/
 import Mathlib
 
-namespace Fama.TrackD.LawIIICeilingLimit
+namespace Fama.LawIIICeilingLimit
 
 open Set Filter Topology
 
@@ -954,7 +953,7 @@ theorem tendsto_pi2_exact_div_sqrt {σ Sigma0 ν rbar : ℝ} {r2 : ℝ → ℝ}
 
 /-! ### Part 5: Bundled Headline Theorem -/
 
-/-- **Headline Theorem (Track D OP-2.3):**
+/-- **Headline Theorem:**
 Bundles:
 1. Existence, uniqueness, rational bracket (`5303/10000 < r̄ < 5304/10000`), and positivity
    of the duopoly ceiling constant `C₂(r̄) = Θ(r̄, 1)`;
@@ -998,20 +997,20 @@ theorem lawIII_ceiling_transversality_headline :
     obtain ⟨hlt, hgt⟩ := theoremU_step2_repelling hN hq0 hq1 hrstar hfix
     exact ⟨rstar, ⟨hrstar, hfix, hlt, hgt⟩, fun y hy => huniq y ⟨hy.1, hy.2.1⟩⟩
 
-#print axioms Fama.TrackD.LawIIICeilingLimit.tendsto_pi2_ratio_of_remainder_bound
-#print axioms Fama.TrackD.LawIIICeilingLimit.tendsto_pi2_div_sqrt_of_remainder_bound
-#print axioms Fama.TrackD.LawIIICeilingLimit.eventually_entry_under_ceiling
-#print axioms Fama.TrackD.LawIIICeilingLimit.eventually_monopoly_binds_above_ceiling
-#print axioms Fama.TrackD.LawIIICeilingLimit.existsUnique_root_of_deriv_neg
-#print axioms Fama.TrackD.LawIIICeilingLimit.existsUnique_root_of_deriv_pos
-#print axioms Fama.TrackD.LawIIICeilingLimit.repelling_fixed_point_of_deriv_gt_one
-#print axioms Fama.TrackD.LawIIICeilingLimit.omegaN_sign_structure
-#print axioms Fama.TrackD.LawIIICeilingLimit.existsUnique_theoremU_step2_root
-#print axioms Fama.TrackD.LawIIICeilingLimit.theoremU_step2_repelling
-#print axioms Fama.TrackD.LawIIICeilingLimit.theoremU_step2_orbit_monotone
-#print axioms Fama.TrackD.LawIIICeilingLimit.existsUnique_rbar_duopoly
-#print axioms Fama.TrackD.LawIIICeilingLimit.tendsto_pi2_exact_ratio
-#print axioms Fama.TrackD.LawIIICeilingLimit.tendsto_pi2_exact_div_sqrt
-#print axioms Fama.TrackD.LawIIICeilingLimit.lawIII_ceiling_transversality_headline
+#print axioms Fama.LawIIICeilingLimit.tendsto_pi2_ratio_of_remainder_bound
+#print axioms Fama.LawIIICeilingLimit.tendsto_pi2_div_sqrt_of_remainder_bound
+#print axioms Fama.LawIIICeilingLimit.eventually_entry_under_ceiling
+#print axioms Fama.LawIIICeilingLimit.eventually_monopoly_binds_above_ceiling
+#print axioms Fama.LawIIICeilingLimit.existsUnique_root_of_deriv_neg
+#print axioms Fama.LawIIICeilingLimit.existsUnique_root_of_deriv_pos
+#print axioms Fama.LawIIICeilingLimit.repelling_fixed_point_of_deriv_gt_one
+#print axioms Fama.LawIIICeilingLimit.omegaN_sign_structure
+#print axioms Fama.LawIIICeilingLimit.existsUnique_theoremU_step2_root
+#print axioms Fama.LawIIICeilingLimit.theoremU_step2_repelling
+#print axioms Fama.LawIIICeilingLimit.theoremU_step2_orbit_monotone
+#print axioms Fama.LawIIICeilingLimit.existsUnique_rbar_duopoly
+#print axioms Fama.LawIIICeilingLimit.tendsto_pi2_exact_ratio
+#print axioms Fama.LawIIICeilingLimit.tendsto_pi2_exact_div_sqrt
+#print axioms Fama.LawIIICeilingLimit.lawIII_ceiling_transversality_headline
 
-end Fama.TrackD.LawIIICeilingLimit
+end Fama.LawIIICeilingLimit

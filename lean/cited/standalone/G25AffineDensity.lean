@@ -3,17 +3,15 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# G25 / F13 Affine Density Identity and Nonlinear Bayesian Ceiling
+# G25 Affine Density Identity and Nonlinear Bayesian Ceiling
 
-Formalization of Deliverable (4) of Wave 30 Lean 4, based on
-`wave29-jf-g23-g28/g25_f13_affine_char.md` (G25 / F13) and the universal Bayesian
-profit ceiling referenced in `ASTRA_V13_REFEREE_REPORT.md` (§2 F13) and
-`wave28-f15-jf-fixes/f12_patch.md`.
+Standalone Lean 4 formalization of the G25 weak density identity and the
+universal Bayesian profit ceiling.
 
 Contents:
 1. **Finite weighted-sum core**: linearity, nonnegativity, zero-variance
    support lemma, and weighted Cauchy-Schwarz inequality.
-2. **G25 / F13 weak density identity (algebraic core)**:
+2. **G25 weak density identity (algebraic core)**:
    - Affine pricing orthogonality & exact complex Fourier identity
      `i * c * σ_z^2 * ξ * E[exp(iξX)] = E[(v - d - cX) * exp(iξX)]` (G25 Eq. 1.2),
    - First-moment weak density identity `E[(v - d - cX) * X] = c * σ_z^2`
@@ -21,7 +19,7 @@ Contents:
    - Slope-zero reduction (`c = 0 → d = E[v]` and orthogonality),
    - Gaussian-convolution converse cancellation (G25 Theorem 2.1),
    - Covariance sign positivity (`Cov(v, X) > 0 → c > 0`),
-   - Exact F13 affine equilibrium parameters (G25 Theorem 3.2: `K ≥ 1` and `K = 2`).
+   - Exact affine equilibrium parameters (G25 Theorem 3.2: `K ≥ 1` and `K = 2`).
 3. **Nonlinear Bayesian ceiling `E[(v - P) * X] ≤ S / 2`**:
    - Noise-flow transfer identity `E[(v - P) * X] = E[P * Z] = E[(P - v/2) * Z]`,
    - Exact Pythagorean identity `E[(P - v/2)^2] = σ_v^2 / 4`,
@@ -30,7 +28,7 @@ Contents:
    - Necessary and sufficient equality characterization `P = v/2 + (σ_v/(2σ_z)) * Z`,
    - Normalized G24 projection-deficit identity `E[(P - (v + Z)/2)^2] = 1/2 - E[P * Z]`,
    - Equilibrium bound `c * σ_z^2 ≤ S / 2` with equality iff `K = 1` and strict
-     inequality for F13 duopoly (`K = 2`).
+     inequality for duopoly (`K = 2`).
 4. **Concrete semantic witnesses**:
    - Sharpness witness attaining `E[(v - P) * X] = S / 2` (exact Bayesian pricing),
    - Affine pricing benchmark witness verifying G25 first-moment identity & ceiling,
@@ -143,7 +141,7 @@ theorem wsum_cauchy_schwarz {Ω : Type*} [Fintype Ω] (w f g : Ω → ℝ)
     rw [mul_pow, Real.sq_sqrt (hw ω)]
   simpa [hlhs, hrhs1, hrhs2] using h
 
-/-! ## Section 2: G25 / F13 Weak Density Identity (Algebraic Core) -/
+/-! ## Section 2: G25 Weak Density Identity (Algebraic Core) -/
 
 /-- Affine pricing orthogonality against any test function `g`:
 if `E[(v - (d + c * (X + Z))) * g] = 0`, then `E[(v - d - c * X) * g] = c * E[Z * g]`. -/
@@ -604,7 +602,7 @@ theorem linear_equilibrium_profit_le_half_S (K σv σz : ℝ)
       simp [Real.sqrt_one]
       ring
 
-/-- F13 duopoly (`K = 2`) frictionless affine equilibrium strictly respects the Bayesian
+/-- duopoly (`K = 2`) frictionless affine equilibrium strictly respects the Bayesian
 ceiling: `(√2 / 3) * S < S / 2`. -/
 theorem f13_duopoly_strictly_below_ceiling (σv σz : ℝ) (hσv : 0 < σv) (hσz : 0 < σz) :
     let c := (Real.sqrt 2 / 3) * (σv / σz)

@@ -3,9 +3,9 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 39 — Law IV (Theorem CAP) Standalone Lean 4 Core (`LawIVCapCore`)
+# Law IV (Theorem CAP) Standalone Lean 4 Core (`LawIVCapCore`)
 
-Standalone, zero-sorry Lean 4 formalization closing Carbon finding **F-05**:
+Standalone, zero-sorry Lean 4 formalization of the following:
 - **(i) CAP.0 algebraic 5-slack identity, optimal execution rate, and `V_inf = 2k` floor:**
   - `psi_amgm_identity`, `psi_le_m_gfun`, `psi_eq_m_gfun_iff`, `psi_neg_le`, `psi_zero_lt`,
     `psi_le_zero_of_V_le_two_k`
@@ -28,13 +28,12 @@ Standalone, zero-sorry Lean 4 formalization closing Carbon finding **F-05**:
   - `cap5_closed_form_a_zero` (CAP.5)
   - Exact Witness 5 (`Sig = 1, a = 3/10, sz = 1, k = 1/20, f = 1/5`) semantic witnesses
 
-This module is standalone inside `wave39-lean-law4-cap/` and does NOT modify `lean/`.
 Continuous-time stochastic premises (Fujisaki–Kallianpur–Kunita filtering representation,
 Itô localization for `E[c_t^2] = σ_z^2(Σ - 2aV)`, HJB verification over adapted `L^2`
 controls) remain explicitly documented as hypotheses rather than axioms.
 -/
 
-namespace Wave39LawIVCapCore
+namespace Fama.LawIVCap
 
 open Set Filter Topology BigOperators
 
@@ -1399,4 +1398,4 @@ end
 #print axioms witness5_decoupled_gap_pos
 #print axioms witness5_five_slack_fin2
 
-end Wave39LawIVCapCore
+end Fama.LawIVCap

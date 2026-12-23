@@ -1,7 +1,7 @@
 /-
   BlindSpotMinimax.lean
-  Wave 49 — 18th Lean 4 module formalizing in exact rational arithmetic (`ℚ`)
-  the exact finite minimax saddles from Astra v21 (`ASTRA_V21_TIER4PLUS_VERDICT.md`):
+  18th Lean 4 module formalizing in exact rational arithmetic (`ℚ`)
+  the exact finite minimax saddles:
 
   1. **3-Deviation Blind-Spot Saddle (Cases A1 / A2):**
      - 2-period binary fundamental market (`θ ∈ {-1, 1}`, i.i.d. `η₁, η₂ ∈ {-1, 1}`,

@@ -1,0 +1,18 @@
+mpmath 1.4.1; globals at 80 digits in 0.00s
+  v0 in [0.1603843461424288256622611, 0.1603843461424288256622611]
+  T  in [7.506678664573357212820147, 7.506678664573357212820147]
+  L  in [0.59752620384677688402, 0.95066786645733572128]
+record: verification/g3_800_canonical_tiles.jsonl
+generating 3 tile(s) with 3 worker(s), 50 digits, r_B=0.0015, te_hess=auto, te_comp=auto
+  tile 217 done: cert=1 fail=0 (184.5s)
+  tile 575 done: cert=1 fail=0 (296.7s)
+  tile 750 done: cert=1 fail=0 (344.2s)
+
+tile [v_lo, v_hi]                  max_D_ub_b OPEN   own  vs record      sec
+ 217 [3817/20000, 1909/10000] -2.154087429e-11    0  PASS  IDENTICAL    184.5
+ 575 [167/800, 261/1250]      -3.600892933e-8    0  PASS  IDENTICAL    296.7
+ 750 [87/400, 4351/20000]      -4.98682692e-8    0  PASS  IDENTICAL    344.2
+
+own criteria (all sampled tiles): PASS
+non-timing fields identical to shipped record: YES
+tile CPU 825.476s, wall 344.368s; wrote records/g3_tile_hess_check.json

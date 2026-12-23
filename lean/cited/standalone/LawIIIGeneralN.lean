@@ -1,5 +1,5 @@
 /-
-# Track D4: Law III General-N Observed-Entry Mixed-Equilibrium Limit
+# Law III General-N Observed-Entry Mixed-Equilibrium Limit
 
 Standalone end-to-end Lean 4 formalization of the symmetric `N`-insider
 observed-entry game (`N ≥ 2`) and its market-efficiency (expected posterior
@@ -34,7 +34,7 @@ variance) consequences.
    posterior variance satisfies
    `V_N(z) := V̄(p*) / Σ₀ = (N / 3) * z - ((N - 3) / 3) * z^(N / (N - 1))`.
 5. **Specializations:**
-   - `N = 2` matches Wave 1: `V_2(z) = (z² + 2z) / 3`.
+   - `N = 2` specialization: `V_2(z) = (z² + 2z) / 3`.
    - `N = 3` is exactly linear: `V_3(z) = z`.
 6. **Monopoly-floor (`1/3`) crossovers:**
    - For `N = 2`: `1/3 < V_2(z) ↔ √2 - 1 < z`.
@@ -49,7 +49,7 @@ with no `sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`,
 -/
 import Mathlib
 
-namespace Fama.TrackD.LawIIIGeneralN
+namespace Fama.LawIIIGeneralN
 
 open Set Filter Topology
 
@@ -436,7 +436,7 @@ end ObservedEntryGameN
 
 /-! ### Part 3: Specializations (`N = 2`, `N = 3`), monopoly-floor crossovers, and limit -/
 
-/-- **`N = 2` specialization matches Wave 1:** `V_2(z) = (z² + 2z) / 3`. -/
+/-- **`N = 2` specialization:** `V_2(z) = (z² + 2z) / 3`. -/
 theorem normVarFn_two (z : ℝ) : normVarFn 2 z = (z ^ 2 + 2 * z) / 3 := by
   unfold normVarFn
   norm_num
@@ -548,4 +548,4 @@ theorem lawIII_generalN_observed_entry_headline (g : ObservedEntryGameN) :
     normVarFn_three_at_one_third,
     tendsto_normVarFn_zero g.hN⟩
 
-end Fama.TrackD.LawIIIGeneralN
+end Fama.LawIIIGeneralN

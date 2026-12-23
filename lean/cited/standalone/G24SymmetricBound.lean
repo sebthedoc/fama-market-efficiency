@@ -1,12 +1,8 @@
 /-
-Wave 30 Lean 4 Formalization — Deliverable (2): G24 Symmetric Profit Bound
+Lean 4 Formalization: G24 Symmetric Profit Bound
 
-Source specification:
-  wave29-jf-g23-g28/g24_f12_profit_bound.md
-  wave29-jf-g23-g28/verify_g24.py
-
-Formalizes the core algebraic and analytical inequalities of Task G24
-(F12 flexible-capacity L^1 game, N = 2 symmetric players, Witness 5 parameters:
+Formalizes the core algebraic and analytical inequalities of the G24 bound
+(flexible-capacity L^1 game, N = 2 symmetric players, Witness 5 parameters:
 Sigma_0 = 1, sigma_z = 1, k = 0.05, kappa = sqrt(2k) = sqrt(1/10), f = 0.20):
 
   * Step 1: Reduction to aggregate flow (G, m): 2 * J <= G - kappa * m.

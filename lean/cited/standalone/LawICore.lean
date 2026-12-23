@@ -1,5 +1,5 @@
 /-
-# Track D4: Law I Core Inequality from Economic Primitives
+# Law I Core Inequality from Economic Primitives
 
 Standalone end-to-end Lean 4 formalization of Law I's core pricing-error bound
 
@@ -77,7 +77,7 @@ with no `sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`,
 -/
 import Mathlib
 
-namespace Fama.TrackD.LawICore
+namespace Fama.LawICore
 
 open scoped BigOperators
 
@@ -717,4 +717,4 @@ theorem lawI_core_headline {Ω ι : Type*} [Fintype Ω] [Fintype ι]
    e.lawI_core_eq_iff hIR,
    e.lawI_core_strict_iff hIR⟩
 
-end Fama.TrackD.LawICore
+end Fama.LawICore

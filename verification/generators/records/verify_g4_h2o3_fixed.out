@@ -1,0 +1,90 @@
+
+==============================================================================================
+T4P-G4 (H2-O3 FIXED): UNCONDITIONAL FINITE-HORIZON H^2(C_+) CERTIFICATE
+==============================================================================================
+Arithmetic: mpmath & mpmath.iv, dps = 60, workers = 1, sys.dont_write_bytecode = True
+Stationary Krawczyk rho = 1.07985e-41 (< 1)
+alpha_B* in [0.12102310576334317423388691, 0.12102310576334317423388691]
+kappa*   in [11.016490932269799017060156, 11.016490932269799017060156]
+z_B*     in [7.6436190997027717321949879, 7.6436190997027717321949879]
+B(v)     in [0.06967686299731170900398, 0.06967686299731170900398]
+L0       in [0.5975262038467769, 0.9506678664573357]
+Iv       in [-0.09074464440659277, 0.27813993985112],  min_det_rem = 0.000123332
+
+==============================================================================================
+SECTION 1 (H2-O1): RIGOROUS mpmath.iv SENSITIVITY QUADTREE ON Omega_profit
+==============================================================================================
+Counts: {'INFEAS_P': 1, 'PROFIT_BELOW_B': 213, 'INFEAS_SIG': 3, 'SENS_CERT': 401, 'OPEN': 0}  (total=618, elapsed=12.39s)
+L_var_iv in [1.5922043875127, 3.4962322424223]  (L_var_iv.b = 3.49623224242)
+L_cov_iv in [1.3996362496392, 2.998261647426]  (L_cov_iv.b = 2.99826164743)
+H2-O1: OPEN == 0  [PASS]
+
+==============================================================================================
+SECTION 2 (H2-O2): UNIFORM STATIONARY lambda_min(-H) > 100.0 + GENUINE 2ND PARTIALS OF p
+==============================================================================================
+Leaves: 8347, OPEN: 0, elapsed: 154.68s
+lam_min_iv in [100.0055165257015, 159.197701674776]  (lam_min_iv.a = 100.0055165257 > 100.0)
+Genuine 2nd partials of p on [-0.001, 0.001]^2:
+  sup |z_B* p_VV| <= 7.452234705
+  sup |z_B* p_VC| <= 7.817838167
+  sup |z_B* p_CC| <= 5.023670777
+H2-O2: OPEN == 0, lam_min_iv.a > 100.0  [PASS]
+
+==============================================================================================
+SECTION 3 (H2-O3 FIXED): FIXES (a) L^1/SPECTRAL TAIL, (b) KRAWCZYK+2ND PARTIALS, (c) a=0.3 IC
+==============================================================================================
+FIX (a) - Visible-Control L^1/Spectral Tail Factor & Sharp Thresholds:
+  sqrt(2/a) slow-mode amplification factor = 2.58198889747
+  Profit-feasible ||x_t||_{L^2} <= sqrt(E_{x,max}) in [2.3738202243, 2.3738202243]
+  [prior W95 L^2 white-noise only]          H_0_w95*   = 146  (dD.b = 7.309632067e-9)
+  [spectral L^1 sqrt(2/a) factor]           H_0_spec*  = 153  (dD.b = 6.604511209e-9)
+  [full Minkowski L^2 + sx_max*L^1]         H_0_mink*  = 159  (dD.b = 7.414138643e-9)
+  [UNCONDITIONAL Minkowski + MM IC (a=0.3)] H_0_star*  = 160  (L_0* = 80.0, dD.b = 7.247052011e-9)
+  max_outer_D_ub(H=160).b   = -2.55991046449e-10 < 0  [PASS]
+  max_outer_D_ub(H=159).b = 9.16830127783e-10 > 0  (sharp integer threshold)
+
+FIX (c) - MM Filter IC Transient at Deviated Homogeneous Rate a = 0.3 (theta_hat_0 = 0):
+  Obedient Riccati bound |P_0(L_0*)-v| <= 3.7746877e-327 (rate 2*d_v = 9.4)
+  Deviated MM IC amplitude sqrt(Sig_th)*e^(-a*L_0*) in [4.87367774e-11, 4.87367774e-11] (rate a = 0.3) [INCLUDED in H_0*=160]
+  Deviated MM IC variance       Sig_th *e^(-2a*L_0*) in [2.375273471e-21, 2.375273471e-21] (rate 2a = 0.6)
+
+FIX (b1) - Finite-[0,H] Truncated 2D Krawczyk Tangency Re-Calibration (tail_frac_slow RETAINED):
+  tail_frac_slow = exp(-2*a*L_0*) in [1.425164083e-21, 1.425164083e-21]  (resolved at dps=60!)
+  tail_frac_fast = exp(-2*d*L_0*) in [2.5736507e-327, 2.5736507e-327]
+  en_H (slow+fast normalized)     in [1.189595681e-22, 1.189595681e-22]
+  rho_0_H (baseline cross-cov)    in [-8.5410768e-176, -8.5410768e-176]
+  Genuine finite-H shifts from stationary saddle:
+    alpha_B*(H) - alpha_B* in [3.7183438e-23, 3.7183438e-23]  (nonzero: True)
+    kappa*(H)   - kappa*   in [-1.6944715e-22, -1.6944715e-22]  (nonzero: True)
+    z_B*(H)     - z_B*     in [-1.6602849e-21, -1.6602849e-21]  (nonzero: True)
+  Krawczyk rho(H) = 1.07985e-41 (< 1)
+  budget_H res in [-5.41622e-44, 5.41622e-44]  (contains 0: True)
+  F1_H res     in [-2.35178e-45, 2.35178e-45]  (contains 0: True)
+  F2_H res     in [-4.52418e-44, 4.52418e-44]  (contains 0: True)
+  grad_L D^(H)(x_0) in [-9.02915e-42, 9.02915e-42]  (contains 0: True)
+  grad_I D^(H)(x_0) in [-5.3813e-42, 5.3813e-42]  (contains 0: True)
+  => grad D^(H)(x_0) = (0, 0) IDENTICALLY, r_loc == 0  [PASS]
+  Orthogonal-lag check u in (L_0*, 2L_0*]:
+    eps_orth_L1   in [2.9911985e-11, 2.9911985e-11]
+    -1/(2T)       in [-0.06660735358, -0.06660735358]
+    net bound ub  = -0.0666073534873 < 0  [PASS]
+
+FIX (b2) - Inner Hessian with GENUINE 2nd Partials of p on Inflated (V, C) (299.69s):
+  Inflation half-widths: eps_var_uncond <= 1.903438322e-9, eps_cov_uncond <= 1.975109739e-10
+  Base finite-H lam_min(-H_H)     >= 100.0055165257015 (8347 leaves, OPEN=0)
+  Inflated finite-H lam_min(-H_H) >= 100.005487880634 (8347 leaves, OPEN=0)
+  True 2nd-partial Hessian shift  =  2.864506755e-5
+  max_inner_hess_eig(H_0*).b      =  -100.005487880634 < 0  [PASS]
+
+==============================================================================================
+FINAL VERDICT - TARGET T4P-G4 (ALL THREE H2-O3 DEFECTS FIXED)
+==============================================================================================
+  H2-O1: OPEN = 0, L_var_iv.b = 3.496232242, L_cov_iv.b = 2.998261647  [PASS]
+  H2-O2: OPEN = 0, lam_min_iv.a = 100.005516526 > 100.0  [PASS]
+  H2-O3 (a): H_0_spec* = 153, H_0_mink* = 159, H_0_star* (uncond+IC) = 160  [PASS]
+  H2-O3 (b): grad D^(H)(x_0) contains (0,0) (non-zero shift from stationary!), r_loc = 0,
+             inflated 2nd-partial max_inner_hess_eig.b = -100.00548788063 < 0, OPEN = 0  [PASS]
+  H2-O3 (c): deviated MM IC transient at a=0.3 included in H_0*=160  [PASS]
+  JSON written: records/w104_g4_h2o3_fixed.json
+  Total runtime: 467.40s
+EXIT 0

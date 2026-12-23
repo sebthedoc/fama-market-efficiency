@@ -3,10 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Finite-Horizon Exponential Boundary-Layer Margin Core (Lean Module #40)
+# Finite-Horizon Exponential Boundary-Layer Margin Core
 
 Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the exact algebraic
-exponential-decay boundary-layer margin core of `wave90-t4p-h2-finiteh/W90_H2_FINITEH.md`:
+exponential-decay boundary-layer margin core:
 
 1. **Monotone Exponential Boundary-Layer Decay `exp(-a H / 2)`:**
    - Definitions `decay a H := Real.exp (-a * H / 2)`, `tailErr C a H := C * decay a H`,
@@ -42,13 +42,13 @@ exponential-decay boundary-layer margin core of `wave90-t4p-h2-finiteh/W90_H2_FI
    - Exact quadratic dominance `r > rLoc lam_min delta_D → delta_D < (1 / 2) * lam_min * r ^ 2`
      and monotonicity of `rLoc` in `delta_D`.
 
-5. **Exact Witness 5 Rational Semantic Witnesses (`wave90-t4p-h2-finiteh/`):**
+5. **Exact Witness 5 Rational Semantic Witnesses:**
    - Exact stationary identity `d_v = Σ / v - a = 47 / 10` (`4.7`),
      OU stationary variance `Σ / (2 a) = 5 / 3`, spectral gap `d_v - a = 22 / 5` (`4.4 > 0`).
    - Exact baseline filter kernel energy split: `l_v² / (2 a) = 22 / 15` (`94%`),
      `l_v² / (2 d_v) = 22 / 235` (`6%`), total `100%`.
    - Exact fast-vs-slow mode dominance at Witness 5 and `> 10^142` suppression at `H = 149` (`L = 74.5`).
-   - Exact Witness 5 Hessian sign & Wave 83 Step 3B consistency checks.
+   - Exact Witness 5 Hessian sign & Step 3B uniform-bound consistency checks.
    - Exact Regime A certification at `H = 149` (`effMargin < 0`), sharpness at `H = 148`
      (`effMargin > 0`), and unconditional preservation for ALL `H ≥ 149`.
 
@@ -487,7 +487,7 @@ theorem rLoc_mono {lam_min d₁ d₂ : ℝ} (hlam : 0 < lam_min) (hle : d₁ ≤
   unfold rLoc
   exact Real.sqrt_le_sqrt (div_le_div_of_nonneg_right (by linarith) (le_of_lt hlam))
 
-/-! ## Section 5: Exact Witness 5 Rational Semantic Witnesses (`wave90-t4p-h2-finiteh/`) -/
+/-! ## Section 5: Exact Witness 5 Rational Semantic Witnesses -/
 
 /-- Witness 5 slow OU rate `a = 0.3`. -/
 noncomputable def a_W5 : ℝ := 3 / 10
@@ -501,7 +501,7 @@ def Sigma_W5 : ℝ := 1
 /-- Witness 5 stationary estimation error variance `v = 0.20`. -/
 noncomputable def v_W5 : ℝ := 1 / 5
 
-/-- Witness 5 Wave 83 outer certified margin slack `m_outer = 7.503043057 × 10⁻⁹`. -/
+/-- Witness 5 outer certified margin slack `m_outer = 7.503043057 × 10⁻⁹`. -/
 noncomputable def margin_W5 : ℝ := 7503043057 / 10 ^ 18
 
 /-- Witness 5 Regime A leading slow-mode amplitude constant `C_amp = 33.697712407`. -/
@@ -538,7 +538,7 @@ theorem witness5_filter_energy_split :
   unfold Sigma_W5 a_W5 v_W5 d_v_W5
   norm_num
 
-/-- Witness 5 exact origin Hessian consistency with Wave 83 Step 3B uniform bounds. -/
+/-- Witness 5 exact origin Hessian consistency with Step 3B uniform bounds. -/
 theorem witness5_hessian_checks :
     let H_LL : ℝ := -458735571697669669 / 10 ^ 15
     let H_LI : ℝ := -254211974892338465 / 10 ^ 15

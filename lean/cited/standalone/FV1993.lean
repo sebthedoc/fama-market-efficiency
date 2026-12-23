@@ -4,8 +4,7 @@ import Mathlib
 # Foster–Viswanathan (1993) One-Period Kyle Exact Bounds
 
 Bonus formalization of the benchmark jump ratios in the one-period Gaussian Kyle
-market (`tiimi/julkaisu/bet-m5/exact-sup/REPORT.md`, corrected per
-`tiimi/julkaisu/bet-m5/verify-exact-sup/REPORT.md`):
+market:
 
 `R_{i,j}^{FV} = (j + 2)² / (i (i + 1)²) - 1 / (i + 1)`.
 
@@ -17,7 +16,7 @@ Main results:
 - For `1 ≤ j < i`, `R_FV i j ≤ 1 / 6`, attained at `(i, j) = (2, 1)`.
 -/
 
-namespace Fama.Core3.Reversal
+namespace Fama.FosterViswanathan
 
 /-- Dimensionless disclosure-reversal jump ratio in Foster–Viswanathan (1993). -/
 noncomputable def R_FV (i j : ℕ) : ℝ :=
@@ -101,4 +100,4 @@ theorem R_FV_case3_le {i j : ℕ} (hj : 1 ≤ j) (hij : j < i) :
       nlinarith
     linarith
 
-end Fama.Core3.Reversal
+end Fama.FosterViswanathan

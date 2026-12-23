@@ -1,0 +1,60 @@
+{
+  "edition": "v35.2",
+  "date": "2026-12-23",
+  "pages": 570,
+  "pdf": [
+    {
+      "path": "monograph/the-price-of-being-right-v35.2.pdf",
+      "bytes": 3781213,
+      "sha256": "44623183e033d21156c5a0a6345f6a20541ef3418bbbb0f4e42c633e1646f616"
+    },
+    {
+      "path": "docs/the-price-of-being-right-v35.2.pdf",
+      "bytes": 3781213,
+      "sha256": "44623183e033d21156c5a0a6345f6a20541ef3418bbbb0f4e42c633e1646f616"
+    }
+  ],
+  "bundles": [
+    {
+      "path": "lean",
+      "files": 131,
+      "bytes": 3280337,
+      "sha256_of_sorted_sha256sum_listing": "ecc14b4215f5acf3e86720b63b858c2331c3e277e547d3354589a03976ac4e09"
+    },
+    {
+      "path": "verification/generators",
+      "files": 41,
+      "bytes": 903307,
+      "sha256_of_sorted_sha256sum_listing": "bed3a8a57a243089abc3434792e23abc4aff76da691cb06e0fc24ebfc262ce21"
+    }
+  ],
+  "files": [
+    {
+      "path": "lean/lakefile.lean",
+      "bytes": 2949,
+      "sha256": "a4b793496e4c6eb8210a6fb854ea77d13953010c68145a4cf2c706994df87a33"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 3118,
+      "sha256": "13c71689fe88834d2d0c727445833310a4e640181b91b6770670de4cbabfd9bf"
+    },
+    {
+      "path": "verification/w99_ncsr_205_merged.json",
+      "bytes": 1368160,
+      "sha256": "f68ef00d20ad50ffd89d20ec3ae7de513d1efd432af6ad73bbfccadfbb4ea596"
+    }
+  ],
+  "lean": {
+    "modules": 125,
+    "lines": 68553,
+    "theorem_and_lemma_declarations": 3860,
+    "lake_build_jobs": 18502,
+    "sorry": 0
+  }
+}

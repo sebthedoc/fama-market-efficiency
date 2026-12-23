@@ -5,9 +5,9 @@ set_option autoImplicit false
 namespace PublicChargeCore
 
 /-!
-# Public Charge Identity Core (Gate 1)
+# Public Charge Identity Core
 
-Standalone Lean 4 formalization of the algebraic and analytic core of Gate 1:
+Standalone Lean 4 formalization of the algebraic and analytic core of the public-charge identity:
 1. OU payoff definitions (`A`, `l`, `b`, `J`, `h`) and the fixed-`T` optimality
    condition `b_w + l_w * b_w^2 / (2 * a) = T`.
 2. Coefficient identities:
@@ -267,7 +267,7 @@ theorem expected_posPart_le_half_sqrt {E_pos E_abs E_B E_sq V : ℝ}
   rw [hpos_eq, hzero]
   linarith
 
-/-- Specialized expectation bound matching Gate 1:
+/-- Specialized expectation bound for the public-charge bound:
 `E[B_H^+] ≤ (l_v - l_w) * σ^2 * √(H / (2 * a))`. -/
 theorem expected_charge_obedient_bound {E_pos E_abs E_B E_sq lv lw σ H a : ℝ}
     (hl : lw ≤ lv) (_ha : 0 < a) (_hH : 0 ≤ H)
@@ -292,7 +292,7 @@ end PositivePartCap
 section ResidualChargeInequality
 
 /-- Pointwise/expected residual charge inequality under explicitly supplied stochastic
-identities (Gate 1 conclusion). -/
+identities (conclusion). -/
 theorem residual_charge_inequality
     {Pi_x Pi_0 H J_w J_v h Ey0_sq EyH_sq T E_quad E_B E_F_dev E_F_0 E_slack : ℝ}
     (hh : 0 ≤ h) (hT : 0 < T) (hEyH : 0 ≤ EyH_sq) (hEquad : 0 ≤ E_quad)
@@ -338,7 +338,7 @@ end ResidualChargeInequality
 
 section SemanticWitnesses
 
-/-- Concrete rational witness for the three Gate 1 coefficient identities:
+/-- Concrete rational witness for the three coefficient identities:
 `a = 1/2, σ = 1, w = 1/2, Sig = 3/2 → A = 1, l_w = 1, b_w = 2, T = 6, h = 1/3, k = 1/12`.
 Then `b_w + l_w * b_w^2 / (2 * a) = 2 + 4 = 6 = T`, and `J(w) = 1 - 1/6 - 1/2 = 1/3`. -/
 theorem witness_coeff_identities :

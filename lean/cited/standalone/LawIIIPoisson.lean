@@ -1,5 +1,5 @@
 /-
-# Track D4: Law III Large-N Poisson Limit (`N → ∞`)
+# Law III Large-N Poisson Limit (`N → ∞`)
 
 Standalone Lean 4 formalization of the large-`N` (Poisson) limit of the
 symmetric `N`-insider observed-entry equilibrium normalized expected posterior
@@ -31,7 +31,7 @@ with no `sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`,
 -/
 import Mathlib
 
-namespace Fama.TrackD.LawIIIPoisson
+namespace Fama.LawIIIPoisson
 
 open Set Filter Topology
 
@@ -327,4 +327,4 @@ theorem lawIII_poisson_headline :
   · intro z hz
     exact zStar_crossing_iff hzIoo hzEq hz
 
-end Fama.TrackD.LawIIIPoisson
+end Fama.LawIIIPoisson

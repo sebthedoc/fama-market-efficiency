@@ -3,15 +3,14 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Portable Kernel-Invariance & Full-Path α ≤ 0 Closure Core (Lean Module #46, Flaw #8 Fixed)
+# Portable Kernel-Invariance & Full-Path α ≤ 0 Closure Core
 
-Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the theorem
-specification in `wave97-t4pp-portable-invariance/W97_PORTABLE_INVARIANCE.md`
-for `T4PP-G4`, with **Carbon Flaw #8 fixed**:
+Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of portable
+kernel-invariance and full-path `α ≤ 0` closure:
 
 - **Constructive derivation of `mark_duality_lb`:**
-  In Wave 98, `mark_duality_lb` was assumed as a field of `DynamicGameKernel`.
-  Here we remove it from the structure completely and **derive** both
+  Rather than assuming `mark_duality_lb` as a field of `DynamicGameKernel`,
+  we omit it from the structure completely and **derive** both
   `mark_duality_lb_gen` (`gain x / markScoreSup x ≤ expectedBudget F`) and
   `mark_duality_lb` (`1 / markScoreSup x ≤ expectedBudget F` when `1 ≤ gain x`)
   directly from:
@@ -151,7 +150,7 @@ theorem finite_mark_duality_exact {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
 /-! ## Section 2: Dynamic Game Kernel & Derived Portable Kernel-Invariance Criterion -/
 
 /-- Abstract dynamic game kernel over an observation path space `Ω = (Q_{[0,H]}, S, M_S)`.
-    Unlike Wave 98, `mark_duality_lb` is NOT a structure field: it is derived
+    Note that `mark_duality_lb` is NOT a structure field: it is derived
     as a theorem directly from `E0 : LinExp Ω` and `score_le_markScoreSup`. -/
 structure DynamicGameKernel (Ω Action : Type*) where
   /-- Positive normalized equilibrium expectation operator `E_0[·]`. -/
@@ -201,7 +200,7 @@ theorem DynamicGameKernel.mark_duality_lb_gen
   linarith
 
 /-- **Derived `L^∞` mark-duality lower bound (unit-normalized gain `1 ≤ ΔG(x)`):**
-    replaces the assumed structure field from Wave 98 with a fully proved theorem. -/
+    derives the mark-duality lower bound as a fully proved theorem rather than a structure field. -/
 theorem DynamicGameKernel.mark_duality_lb
     {Ω Action : Type*} (G : DynamicGameKernel Ω Action)
     (x : Action) (F : Ω → ℝ)
@@ -226,7 +225,7 @@ theorem isFeasible_mono {Ω Action : Type*} (G : DynamicGameKernel Ω Action)
   rcases h with ⟨F, hFnn, hBud, hDet⟩
   exact ⟨F, hFnn, le_trans hBud hB, hDet⟩
 
-/-- **Abstract Portable Kernel-Invariance Criterion (`#46`):**
+/-- **Abstract Portable Kernel-Invariance Criterion:**
     (a) Universal lower bound: if ANY `Q`-invisible control `x` has `1 ≤ gain x` and
         strictly positive `markScoreSup x` with `B_lb ≤ 1 / S_M(x)`, then every
         feasible budget satisfies `B_lb ≤ B`.
@@ -372,7 +371,7 @@ theorem gauss_neg_alpha_infeasible
 noncomputable def ouScaleFisherRate (b_v P_prime_V sigma_z d_V : ℝ) : ℝ :=
   (b_v ^ 4 * P_prime_V ^ 2) / (2 * sigma_z ^ 4 * d_V)
 
-/-- **Exact 1D OU stationary Fisher rate positivity** (W97 §3):
+/-- **Exact 1D OU stationary Fisher rate positivity**:
     links Duncan–Kailath `Q`-tape likelihood rate to strict horizon scaling `i_Q · H`. -/
 theorem ou_scale_fisher_rate_pos
     (b_v P_prime_V sigma_z d_V : ℝ)

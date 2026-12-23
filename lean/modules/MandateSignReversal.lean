@@ -7,10 +7,10 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# Wave 68 — Mandate Sign Reversal, Net-vs-Gross Fee Identity & Cluster DEFF
+# Mandate Sign Reversal, Net-vs-Gross Fee Identity & Cluster DEFF
 
 Standalone Lean 4 formalization (33rd module) of the exact algebraic identities
-underlying the Wave 62 / Wave 66 SEC EDGAR `N-CSR` TSR empirical findings:
+underlying the SEC EDGAR `N-CSR` TSR empirical findings:
 
 1. **Mandate-aggregation Simpson's paradox & fee-slope bias**:
    - A convex mixture `weightedAvg w αE αB = w * αE + (1 - w) * αB` of negative
@@ -29,7 +29,7 @@ underlying the Wave 62 / Wave 66 SEC EDGAR `N-CSR` TSR empirical findings:
    - When gross alpha is orthogonal to fees (`Cov(fee, r_gross) = 0`),
      `slope_net = -1`.
    - Exact numerical witness for the `1Y: -4.79` vs `-3.79` fee-slope pair
-     (Wave 62 `W62_NCSR_EXPAND_REPORT.md`) alongside Wave 66's `1Y` slopes
+     alongside the `1Y` sample slopes
      (`-2.36` vs `-1.36` all trusts; `-1.84` vs `-0.84` equity only).
 3. **Clustered vs. naive variance inflation factor (`DEFF`)**:
    - `DEFF(m, ρ) = 1 + (m - 1) * ρ ≥ 1` for `m ≥ 1, ρ ≥ 0`.
@@ -38,7 +38,7 @@ underlying the Wave 62 / Wave 66 SEC EDGAR `N-CSR` TSR empirical findings:
      deflation `t_cl² = t_naive² / DEFF(m, ρ)`.
 -/
 
-namespace Wave68.MandateSignReversal
+namespace Fama.MandateSignReversal
 
 open scoped BigOperators
 
@@ -434,27 +434,27 @@ theorem deffQ_ge_one {m ρ : ℚ} (hm : 1 ≤ m) (hρ : 0 ≤ ρ) :
 /-! ## Section 4: Semantic Witnesses (`norm_num`, zero `native_decide`) -/
 
 /-- Exact witness for the `1Y: -4.79` vs `-3.79` net-vs-gross fee-slope pair
-(`wave62-ncsr-expand/W62_NCSR_EXPAND_REPORT.md`, lines 88–89; difference `-1.00`). -/
+(difference `-1.00`). -/
 theorem witness_fee_slope_1Y_pair :
     ((-479 : ℚ) / 100 = (-379 : ℚ) / 100 - 1) ∧
     ((-479 : ℝ) / 100 = (-379 : ℝ) / 100 - 1) := by
   constructor <;> norm_num
 
-/-- Exact witness for Wave 66 `1Y` net-vs-gross fee slopes (`all_trusts`: `-2.36` vs `-1.36`;
+/-- Exact witness for `1Y` net-vs-gross fee slopes (`all_trusts`: `-2.36` vs `-1.36`;
 `equity_only`: `-1.84` vs `-0.84`). -/
 theorem witness_fee_slope_1Y_w66 :
     ((-236 : ℚ) / 100 = (-136 : ℚ) / 100 - 1) ∧
     ((-184 : ℚ) / 100 = (-84 : ℚ) / 100 - 1) := by
   constructor <;> norm_num
 
-/-- Exact witness for Wave 66 `equity_only` 1Y active return decomposition:
+/-- Exact witness for `equity_only` 1Y active return decomposition:
 gross `-4.57%`, mean fee `0.90%`, net `-5.47%`. -/
 theorem witness_activeNet_w66_1Y_equity :
     activeNet (-457 / 100) (90 / 100) = -547 / 100 := by
   unfold activeNet
   norm_num
 
-/-- Concrete mandate-aggregation sign-reversal witness using Wave 66 `5Y` active returns:
+/-- Concrete mandate-aggregation sign-reversal witness using `5Y` active returns:
 equity `-4.65%` vs. bond `+2.50%`, crossing zero at `w* = 50 / 143`. -/
 theorem witness_mandate_sign_reversal_w66_5Y :
     wStar (-465 / 100) (250 / 100) = 50 / 143 ∧
@@ -472,7 +472,7 @@ theorem witness_spurious_fee_slope :
   unfold pooledFeeSlope pooledCov pooledVar
   norm_num
 
-/-- Concrete `DEFF` witness at Wave 66 average cluster size `m = 18` (`1,902 / 105 ≈ 18.1`)
+/-- Concrete `DEFF` witness at average cluster size `m = 18` (`1,902 / 105 ≈ 18.1`)
 and `ρ = 1/2`: `DEFF = 19/2 > 1` and squared `t`-stat scales by `2/19`. -/
 theorem witness_deff_w66_scale :
     deff 18 (1 / 2) = 19 / 2 ∧
@@ -523,4 +523,4 @@ theorem witness_deff_w66_scale :
 #print axioms witness_spurious_fee_slope
 #print axioms witness_deff_w66_scale
 
-end Wave68.MandateSignReversal
+end Fama.MandateSignReversal

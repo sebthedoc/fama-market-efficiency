@@ -3,11 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 53 — NonGaussianOrderParam (23rd Lean 4 Module)
+# NonGaussianOrderParam
 
-Self-contained Lean 4 formalization over `ℝ` of the exact algebraic core of
-`wave53-nongaussian-theorem/W53_NONGAUSSIAN_TRANSFER.md` (the Tier 4++
-Non-Gaussian Transfer Theorem):
+Self-contained Lean 4 formalization over `ℝ` of the exact algebraic core of the
+Non-Gaussian Transfer Theorem:
 
 1. **Product-experiment feasibility floor:**
    - `mu_max_prod n mu_max := (1 + mu_max) ^ n - 1`
@@ -55,7 +54,7 @@ Non-Gaussian Transfer Theorem):
 Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, zero `unsafe`, zero `extern`.
 -/
 
-namespace Wave53
+namespace Fama
 namespace NonGaussianOrderParam
 
 /-! ## Section 1: Product-experiment feasibility floor -/
@@ -221,7 +220,7 @@ theorem single_feas_floor_iff {g B mu_max : ℝ} (hmu : 0 < mu_max) :
   rw [B_feas_one, lt_div_iff₀ hmu]
   ring_nf
 
-/-- Sharp cliff-edge wall theorem (W53 Lemma 1.3):
+/-- Sharp cliff-edge wall theorem:
     If `0 ≤ g`, `p_max > 0`, and `E_div mu ≥ p_max * (mu_max - mu)` on `[0, mu_max]`,
     then once `B ≥ B_feas 1 g mu_max` and `z ≥ B_feas 1 g mu_max / p_max`
     (= `g / (mu_max * p_max)`), the single-channel dual objective is nonpositive
@@ -429,7 +428,7 @@ theorem laplace_prod_experiment_witness :
   · unfold B_feas G_W5 mu_max_lap
     norm_num
 
-/-- Verification-timing separation witness (W53 §4): at Laplace terminal `D = 0`,
+/-- Verification-timing separation witness: at Laplace terminal `D = 0`,
     `B_feas ≈ 0.103865 > B_W5`, making terminal auditing strictly infeasible at `B_W5`. -/
 theorem laplace_terminal_D0_infeasible (z : ℝ) (hz : 0 ≤ z) :
     let mu_D0 : ℝ := 9771 / 10000
@@ -450,4 +449,4 @@ theorem laplace_terminal_D0_infeasible (z : ℝ) (hz : 0 ≤ z) :
   exact ⟨hfloor, hdef⟩
 
 end NonGaussianOrderParam
-end Wave53
+end Fama

@@ -1,5 +1,5 @@
 /-
-# Law III Strict Monotonicity of Equilibrium Entry Profits (F-03)
+# Law III Strict Monotonicity of Equilibrium Entry Profits
 
 Standalone Lean 4 formalization proving the COMPLETE analytic monotonicity
 of Law III discrete-auction Kyle-Back equilibrium profits (Theorem B(a)–(d),
@@ -576,7 +576,7 @@ theorem agg_strict_anti {n : ℕ} (hn : 1 ≤ n) {σ Sigma0 Δ q r1 rn rn1 : ℝ
   unfold AggProfit
   exact mul_lt_mul_of_pos_left hTheta_lt (by positivity)
 
-/-- **F-03 MAIN THEOREM (strict monotonicity of Law III entry profit):**
+/-- **MAIN THEOREM (strict monotonicity of Law III entry profit):**
 For ALL integers `n ≥ 1`, ALL `q ∈ (0, 1)`, and ALL `σ, Σ₀, Δ > 0`,
 `0 < π_{n+1}(Δ) < π_n(Δ)`. -/
 theorem pi_strict_anti {n : ℕ} (hn : 1 ≤ n) {σ Sigma0 Δ q r1 rn rn1 : ℝ}
@@ -814,7 +814,7 @@ theorem oligopoly_ceiling {n : ℕ} (hn : 2 ≤ n) {σ Sigma0 Δ q r2 rn rbar : 
 
 /-! ### 8. Bundled Headline Theorem -/
 
-/-- **Bundled Headline Theorem (F-03 / Law III Theorem B(a)–(d), all `n ≥ 1`):**
+/-- **Bundled Headline Theorem (Law III Theorem B(a)–(d), all `n ≥ 1`):**
 1. For every `n ≥ 1` and `q ∈ (0, 1)`, `g_n(r) = q` has a unique root `r*_n(q) ∈ (1/(n+1), 1)`.
 2. `r*_{n+1}(q) < r*_n(q)` strictly for every `n ≥ 1`.
 3. `Θ(·, q)` is strictly increasing on ALL of `(0, r*_1(q)]`.

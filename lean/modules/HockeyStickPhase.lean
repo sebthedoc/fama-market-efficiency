@@ -3,10 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 53 — HockeyStickPhase (21st Lean 4 Module)
+# HockeyStickPhase
 
 Self-contained Lean 4 formalization over `ℝ` of the exact algebraic and order-theoretic
-core of the Wave 52 hockey-stick divergence-profile frontier:
+core of the hockey-stick divergence-profile frontier:
 
 1. **Hockey-stick `E_{1+μ}` divergence properties (finite spaces `ι`):**
    - `hockeyStick p q mu := ∑ i, max (q i - (1 + mu) * p i) 0`
@@ -34,7 +34,7 @@ core of the Wave 52 hockey-stick divergence-profile frontier:
    - `C_trans_mono_z`, `C_trans_antitone_mu`, `C_trans_at_zero_z`.
    - Generic 3-regime predicates (`isRegimeI`, `isRegimeII`, `isRegimeIII`) proved
      pairwise mutually exclusive and exhaustive on `ℝ²` (and on `ℝ_{\ge 0}²`).
-   - Competing-family Wave 52 3-regime predicates (`isW52RegimeI`, `isW52RegimeII`,
+   - Competing-family 3-regime predicates (`isW52RegimeI`, `isW52RegimeII`,
      `isW52RegimeIII`) proved pairwise mutually exclusive and exhaustive under
      the threshold characterization `pay_inv z ≤ 0 ↔ z_IC ≤ z`.
    - Corner theorem: when `g_vis < z_IC`, `(0, z_IC)` is a Regime III point and
@@ -54,7 +54,7 @@ core of the Wave 52 hockey-stick divergence-profile frontier:
 4. **Semantic Witness 5 rational witnesses:**
    - Binary distribution `Fin 2` witness checking exact `TV`, `E_{1+mu}`, antitonicity,
      optimal contract attainment, and bounded-LR IC-infeasibility.
-   - Wave 52 Witness 5 parameter witnesses for Regimes I, II, III, the `C_trans`
+   - Witness 5 parameter witnesses for Regimes I, II, III, the `C_trans`
      boundary, and the `D = 5` tail-loss underestimate (`> 200×`).
 
 Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`.
@@ -65,7 +65,7 @@ noncomputable section
 
 open scoped BigOperators
 
-namespace Wave53.HockeyStickPhase
+namespace Fama.HockeyStickPhase
 
 /-! ## Part 1: Hockey-Stick `E_{1+μ}` Divergence Properties -/
 
@@ -353,15 +353,15 @@ theorem regime_partition_exhaustive (C_min E_val z_IC C z : ℝ) :
     · exact Or.inr (Or.inl ⟨hC, hz⟩)
     · exact Or.inr (Or.inr ⟨hC, hz⟩)
 
-/-- Competing-family Wave 52 Regime I (visible strictly beats invisible and obedience). -/
+/-- Competing-family Regime I (visible strictly beats invisible and obedience). -/
 def isW52RegimeI (g_vis : ℝ) (pay_inv : ℝ → ℝ) (C z : ℝ) : Prop :=
   C + z < g_vis ∧ pay_inv z < g_vis - C - z
 
-/-- Competing-family Wave 52 Regime II (invisible strictly beats obedience and ≥ visible). -/
+/-- Competing-family Regime II (invisible strictly beats obedience and ≥ visible). -/
 def isW52RegimeII (g_vis : ℝ) (pay_inv : ℝ → ℝ) (C z : ℝ) : Prop :=
   0 < pay_inv z ∧ g_vis - C - z ≤ pay_inv z
 
-/-- Competing-family Wave 52 Regime III (IC-deterred: both visible and invisible ≤ 0). -/
+/-- Competing-family Regime III (IC-deterred: both visible and invisible ≤ 0). -/
 def isW52RegimeIII (g_vis : ℝ) (pay_inv : ℝ → ℝ) (C z : ℝ) : Prop :=
   g_vis ≤ C + z ∧ pay_inv z ≤ 0
 
@@ -527,7 +527,7 @@ theorem bin_infeasible_witness :
       0 < (1 / 10 : ℝ) - (expect binQ F - expect binP F) :=
   bounded_lr_ic_infeasible binP binQ binP_nonneg bin_lr_bound (by norm_num) (by norm_num)
 
-/-! ### Wave 52 Witness 5 Phase-Diagram & Tail-Loss Rational Witnesses -/
+/-! ### Witness 5 Phase-Diagram & Tail-Loss Rational Witnesses -/
 
 def w5GVis : ℝ := 104128613192 / 1000000000000
 def w5GInv : ℝ := 101486958586 / 1000000000000
@@ -559,4 +559,4 @@ theorem w5_corner_above_gvis : w5GVis < w5ZICUnif := by
 theorem w5_tail_loss_ratio_D5 : 200 * w5ZICRebD5 < w5ZICD5 := by
   unfold w5ZICRebD5 w5ZICD5; norm_num
 
-end Wave53.HockeyStickPhase
+end Fama.HockeyStickPhase

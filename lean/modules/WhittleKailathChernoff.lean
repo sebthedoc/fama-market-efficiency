@@ -3,10 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 107 — Standalone Lean 4 Module `#50`: `WhittleKailathChernoff.lean`
+# Standalone Lean 4 module: `WhittleKailathChernoff.lean`
 
-Formal verification of the exact mathematical core of Carbon Flaw #5's fix in `T4PP-G2`
-(`wave104-t4ppg2-spred-fixed/W104_SPRED_FIXED.md`): continuous-time innovation
+Formal verification of the exact mathematical core of the continuous-time innovation correction:
+continuous-time innovation
 Whittle–Kailath Chernoff / saddlepoint rate theory and the two-sided asymptotic sandwich
 for the effective sample size `n_eff^Q(H; V) = 2 V² I_Q(V; H)`.
 

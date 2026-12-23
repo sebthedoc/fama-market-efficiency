@@ -1,8 +1,8 @@
 {
-  "title": "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency (Edition v32.0)",
+  "title": "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency (Edition v35.2)",
   "upload_type": "publication",
   "publication_type": "workingpaper",
-  "description": "Unified open working monograph (Edition v32.0, 578 pp. PDF; 575 pp. unified arXiv LaTeX) developing a quantitative theory of the limits of market efficiency across costly information acquisition, price-impact stealth, strategic competition and disclosure crowding-out, and bounded capacity. Includes 53 core Lean 4 modules (71 built standalone targets, 4,570 kernel theorem constants, zero sorry), outward-rounded interval-arithmetic verifiers, empirical diagnostics summaries, and three blind AI senior-referee reports (3/3 READY_WITH_MINOR_FIXES, 0 P0). Zero external human peer-referee reports to date ([human-ref] = 0).",
+  "description": "Open working monograph, edition v35.2 (570 pp.). If prices cannot be fully informative when information is costly, how inefficient must they be? This monograph gives lower bounds that hold in every equilibrium of a stated class of economy. The remaining inefficiency is a budget: price error must stay large enough to pay for the information, the trading capacity and the verification that limit it. Includes 125 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file), 68,553 lines and 3,860 theorem and lemma declarations. One lake build of all of them passed (18,502 jobs, Mathlib reused) with no sorry, admit, native_decide or declared axiom. No external human peer-referee reports to date.",
   "creators": [
     {
       "name": "Sonntag, Sebastian",
@@ -30,5 +30,5 @@
       "scheme": "url"
     }
   ],
-  "notes": "arXiv submission pending (arXiv:submit/8552841 [q-fin.MF]). Software/code under Apache-2.0; monograph and docs under CC-BY-4.0."
+  "notes": "Software/code under Apache-2.0; monograph and docs under CC-BY-4.0."
 }

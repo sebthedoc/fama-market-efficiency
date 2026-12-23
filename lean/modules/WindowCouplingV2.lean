@@ -5,10 +5,10 @@ set_option autoImplicit false
 namespace WindowCouplingV2
 
 /-!
-# Window Coupling V2 — Closed Gate 6 & Two-Sided Sharp Derivative Limit (Carbon F03)
+# Window Coupling V2 — Closed coupling bound & Two-Sided Sharp Derivative Limit
 
-Standalone Lean 4 formalization superseding `WindowCouplingCore.lean` (Wave 34) and
-incorporating the Wave 37 Gate 6 closures and Astra v18 three-decimal Witness 5
+Standalone Lean 4 formalization superseding `WindowCouplingCore.lean` and
+incorporating the coupling-bound closures and three-decimal Witness 5
 certificates:
 
 1. **OU coupling energy bound & uniform-in-`R` full `L¹` kernel norms:**
@@ -25,7 +25,7 @@ certificates:
    - Centered conditional tail variance `s_w²`
    - Calibrated `K` and `κ` giving `body ≤ η / 4` and `tail ≤ η / 4` in both modes
 
-3. **Wave 37 same-stationary-`Q` window transfer bound:**
+3. **Same-stationary-`Q` window transfer bound:**
    - `windowTailConst σ l_u a d_u = σ * l_u * √(1 / (2 * a) + 1 / (2 * d_u))`
    - Itô-isometry variance bound and Jensen/Cauchy–Schwarz MAE bound `≤ t_u * exp(-a * R)`
    - Explicit transfer bound
@@ -33,7 +33,7 @@ certificates:
    - Non-circular explicit radius `calibratedWindowR` and monotonicity in `R`
    - Total calibrated stationary loss `body + tail + window ≤ 3 * η / 4`
 
-4. **Gate 6 transient coupling algebraic decay bounds:**
+4. **Transient coupling algebraic decay bounds:**
    - Constant-slope `b_w` reference Lyapunov equilibrium `2 * d_w * w = Σ + σ² * l_w²`
      and exact decay `U(t) - w = (v₀ - w) * exp(-2 * d_w * t)` (rate `d_w > a` for state/drift)
    - Obedient SDE coupling (slope `σ² * l_v / V_t`): coefficient perturbation `O(exp(-2 * a * t))`
@@ -55,7 +55,7 @@ certificates:
 
 section OUCouplingBound
 
-/-- Gate 6 coupling amplification factor `1 + b_w l_w / d_w`. -/
+/-- Coupling amplification factor `1 + b_w l_w / d_w`. -/
 noncomputable def couplingFactor (bw lw dw : ℝ) : ℝ := 1 + bw * lw / dw
 
 /-- Strict positivity and `> 1` property of the coupling factor. -/
@@ -303,7 +303,7 @@ theorem calibrated_tail_centered_eq {η sw2 : ℝ}
     2 * Real.exp (-(Real.sqrt (2 * sw2 * Real.log (8 / η))) ^ 2 / (2 * sw2)) = η / 4 :=
   calibrated_tail_eq hη hη_lt hsw2
 
-/-- Gate 6 calibration of `κ = η / (8 * K)` makes the body term equal to `η / 4`. -/
+/-- Calibration of `κ = η / (8 * K)` makes the body term equal to `η / 4`. -/
 theorem calibrated_body_eq {η K : ℝ} (hK : 0 < K) :
     2 * K * (η / (8 * K)) = η / 4 := by
   field_simp [ne_of_gt hK]
@@ -328,7 +328,7 @@ end TransitionSetTVBound
 
 section SameStationaryQWindowTransfer
 
-/-- Wave 37 window-tail RMS constant `t_u = σ * l_u * √(1 / (2 * a) + 1 / (2 * d_u))`. -/
+/-- Window-tail RMS constant `t_u = σ * l_u * √(1 / (2 * a) + 1 / (2 * d_u))`. -/
 noncomputable def windowTailConst (sigma lu a du : ℝ) : ℝ :=
   sigma * lu * Real.sqrt (1 / (2 * a) + 1 / (2 * du))
 
@@ -385,7 +385,7 @@ theorem window_pred_mae_le {mae var sigma lu a du R : ℝ}
     linarith [hcs, hvar_le, hsq_eq]
   nlinarith [sq_nonneg (mae - windowTailConst sigma lu a du * Real.exp (-a * R))]
 
-/-- Wave 37 same-stationary-`Q` window transfer bound (eq. 6.6):
+/-- Same-stationary-`Q` window transfer bound (eq. 6.6):
 `2 * exp(-a * R) * (t_w / s_w² + t_v_sup / s_v_inf²) / (κ * √(2 * π * e))`. -/
 noncomputable def windowTransferBound (a R kappa tw sw2 tv_sup sv_inf2 : ℝ) : ℝ :=
   2 * Real.exp (-a * R) * (tw / sw2 + tv_sup / sv_inf2) /
@@ -410,13 +410,13 @@ theorem windowTransferBound_anti_R {a R₁ R₂ kappa tw sw2 tv_sup sv_inf2 : �
   apply div_le_div_of_nonneg_right _ (le_of_lt hden_pos)
   nlinarith
 
-/-- Explicit non-circular valid window radius (Wave 37 eq. 6.7):
+/-- Explicit non-circular valid window radius (eq. 6.7):
 `R = max 1 ((1 / a) * log(8 * (t_w / s_w² + t_v_sup / s_v_inf²) / (η * κ * √(2 * π * e))))`. -/
 noncomputable def calibratedWindowR (η a kappa tw sw2 tv_sup sv_inf2 : ℝ) : ℝ :=
   max 1 ((1 / a) * Real.log (8 * (tw / sw2 + tv_sup / sv_inf2) /
     (η * kappa * Real.sqrt (2 * Real.pi * Real.exp 1))))
 
-/-- Wave 37 eq. 6.6–6.7: at `calibratedWindowR`, the same-stationary-`Q` window transfer bound
+/-- Equations 6.6–6.7: at `calibratedWindowR`, the same-stationary-`Q` window transfer bound
 is at most `η / 4`. -/
 theorem calibrated_window_transfer_le {η a kappa tw sw2 tv_sup sv_inf2 : ℝ}
     (hη : 0 < η) (ha : 0 < a) (hκ : 0 < kappa) (hS : 0 < tw / sw2 + tv_sup / sv_inf2) :
@@ -486,8 +486,8 @@ theorem window_transfer_sum_le_of_exp {η a R kappa S : ℝ}
     linarith
   exact le_of_mul_le_mul_right hmul' hexp_pos
 
-/-- Total calibrated Gate 6 stationary loss bound combining a valid tail variance `vTail`
-(either uncentered `Σ / (2 * a) + τ²` or centered `s_w²`) with the Wave 37 same-stationary-`Q`
+/-- Total calibrated stationary loss bound combining a valid tail variance `vTail`
+(either uncentered `Σ / (2 * a) + τ²` or centered `s_w²`) with the same-stationary-`Q`
 window transfer bound: `body + tail + winLoss ≤ 3 * η / 4`. -/
 theorem calibrated_total_loss_sameQ_le
     {η vTail a tw sw2 tv_sup sv_inf2 body tail winLoss : ℝ}
@@ -515,7 +515,7 @@ end SameStationaryQWindowTransfer
 
 section TransientCouplingDecay
 
-/-- Gate 6 constant-slope `b_w` reference Lyapunov equilibrium (Wave 37 eq. 6.9):
+/-- Constant-slope `b_w` reference Lyapunov equilibrium (eq. 6.9):
 with `b_w = σ² * l_w / w`, `d_w = a + l_w * b_w`, and `2 * a * w = Σ - σ² * l_w²`,
 we have `2 * d_w * w = Σ + σ² * l_w²` (exact equilibrium of `U' = -2 * d_w * U + Σ + σ² * l_w²`). -/
 theorem lyapunov_eq_of_steady {Sigma a sigma lw bw dw w : ℝ}
@@ -557,7 +557,7 @@ theorem const_slope_drift_decay {gw1 bw d0 a dw s R : ℝ}
     _ ≤ (gw1 * bw * d0) * Real.exp (-a * (s - R)) := mul_le_mul_of_nonneg_left hexp hfac
     _ = gw1 * bw * Real.exp (-a * (s - R)) * d0 := by ring
 
-/-- Obedient SDE coupling (slope `σ² * l_v / V_t`) rate perturbation bound (Wave 37 eq. 6.11):
+/-- Obedient SDE coupling (slope `σ² * l_v / V_t`) rate perturbation bound (eq. 6.11):
 when `V_t = v + (v₀ - v) * exp(-2 * a * t)` with `0 < v₀ ≤ V_t ≤ v`,
 `0 ≤ d_v(t) - d_v ≤ (σ² * l_v² * (v - v₀) / (v * v₀)) * exp(-2 * a * t)`. -/
 theorem obedient_rate_diff_le {a sigma lv v0 v Vt t : ℝ}
@@ -584,7 +584,7 @@ theorem obedient_rate_diff_le {a sigma lv v0 v Vt t : ℝ}
           div_le_div_of_nonneg_left hnum_nn (by positivity) hden_le
       _ = (sigma ^ 2 * lv ^ 2 * (v - v0) / (v * v0)) * Real.exp (-2 * a * t) := by ring
 
-/-- Variation-of-constants integral bound (Wave 37 eq. 6.12):
+/-- Variation-of-constants integral bound (eq. 6.12):
 for `0 < a`, `2 * a < d_v`, `0 ≤ t`,
 `(exp(-2 * a * t) - exp(-d_v * t)) / (d_v - 2 * a) ≤ exp(-a * t) / (d_v - 2 * a)`. -/
 theorem voc_kernel_integral_le {a dv t : ℝ} (ha : 0 < a) (hdv : 2 * a < dv) (ht : 0 ≤ t) :
@@ -596,7 +596,7 @@ theorem voc_kernel_integral_le {a dv t : ℝ} (ha : 0 < a) (hdv : 2 * a < dv) (h
   have h2 : 0 < Real.exp (-dv * t) := Real.exp_pos _
   linarith
 
-/-- Obedient SDE coupling algebraic decay bound (rate `a`, Wave 37 eq. 6.12):
+/-- Obedient SDE coupling algebraic decay bound (rate `a`, eq. 6.12):
 combining the initial transient `exp(-d_v * t) * d₀` and the variation-of-constants forcing term
 yields `≤ (d₀ + C_coef * √v / (d_v - 2 * a)) * exp(-a * t)`. -/
 theorem obedient_error_decay_le {d0 Ccoef v a dv t : ℝ}
@@ -614,7 +614,7 @@ theorem obedient_error_decay_le {d0 Ccoef v a dv t : ℝ}
       (d0 + Ccoef * Real.sqrt v / (dv - 2 * a)) * Real.exp (-a * t) := by ring
   linarith
 
-/-- Bounded Lipschitz transient cost averaged over `S ~ Unif[0, H]` (Wave 37 eq. 6.13):
+/-- Bounded Lipschitz transient cost averaged over `S ~ Unif[0, H]` (eq. 6.13):
 `(2 * R / H) * B_inf + (C_ψ / H) * ((1 - exp(-a * (H - 2 * R))) / a) ≤ (2 * R * B_inf + C_ψ / a) / H`. -/
 theorem bounded_lip_transient_avg_le {H R a Binf Cpsi : ℝ}
     (hH : 0 < H) (ha : 0 < a) (hC : 0 ≤ Cpsi) :
@@ -704,7 +704,7 @@ theorem exp_uncentered_R_gt : (421100 : ℝ) < Real.exp ((3 / 10) * (43169 / 100
     lt_of_lt_of_le hsum_val hsum
   nlinarith
 
-/-- **Witness 5 Centered Certificate** (`ASTRA_V18_TIER4_VERDICT.md`, `η = 0.05`, `a = 0.3`):
+/-- **Witness 5 Centered Certificate** (`η = 0.05`, `a = 0.3`):
 outward-rounded `(R = 40.071, L = 5160.915)` satisfies both the same-stationary-`Q`
 window transfer bound `≤ η / 4 = 0.0125` and the uniform-in-`R` Lipschitz cap `L_η ≤ 5160.915`. -/
 theorem witness5_centered_certificate
@@ -773,7 +773,7 @@ theorem witness5_centered_certificate
             div_le_div_of_nonneg_left (by norm_num) (by norm_num) hden_lo
     exact le_trans hfrac (by norm_num)
 
-/-- **Witness 5 Uncentered Certificate** (`ASTRA_V18_TIER4_VERDICT.md`, `η = 0.05`, `a = 0.3`,
+/-- **Witness 5 Uncentered Certificate** (`η = 0.05`, `a = 0.3`,
 `Σ = 1.0`, `τ = 0.1`): outward-rounded `(R = 43.169, L = 13073.502)` satisfies both the
 same-stationary-`Q` window transfer bound `≤ η / 4 = 0.0125` and the uniform-in-`R`
 Lipschitz cap `L_η ≤ 13073.502`, using the valid uncentered variance `Σ / (2 * a) + τ² = 1006 / 600`. -/
@@ -851,7 +851,7 @@ end Witness5Certificates
 
 section TwoSidedSharpDerivativeLimit
 
-/-- Gate 6 quadratic maximization upper bound:
+/-- Quadratic maximization upper bound:
 `-e / (2 * T) + z * L * √e ≤ T * z² * L² / 2`. -/
 theorem quad_max_le {e T z L : ℝ} (he : 0 ≤ e) (hT : 0 < T) :
     -e / (2 * T) + z * L * Real.sqrt e ≤ T * z ^ 2 * L ^ 2 / 2 := by
@@ -863,7 +863,7 @@ theorem quad_max_le {e T z L : ℝ} (he : 0 ≤ e) (hT : 0 < T) :
   have hnn : 0 ≤ (Real.sqrt e - T * z * L) ^ 2 / (2 * T) := by positivity
   linarith
 
-/-- Gate 5 uniform upper-bound `ε-δ` implication. -/
+/-- Uniform upper-bound `ε-δ` implication. -/
 theorem gate5_upper_eps_delta {α : Type*} {I : Set α}
     {G M : α → ℝ} {R : ℝ → α → ℝ → ℝ} {C₁ C₂ H₀ : ℝ}
     (hC₁ : 0 ≤ C₁) (_hC₂ : 0 ≤ C₂)
@@ -908,7 +908,7 @@ theorem gate5_upper_eps_delta {α : Type*} {I : Set α}
     linarith
   linarith [hbound H hH0 z hz v hv]
 
-/-- Gate 6 uniform lower-bound `ε-δ` implication with the exact limit order
+/-- Uniform lower-bound `ε-δ` implication with the exact limit order
 `H → ∞`, then `z → 0+`, then `η → 0+`. -/
 theorem gate6_lower_eps_delta {α : Type*} {I : Set α}
     {G M : α → ℝ} {R : ℝ → α → ℝ → ℝ} {T : ℝ} (hT : 0 < T)
@@ -1013,7 +1013,7 @@ theorem witness_uncentered_vs_w_gap :
     (by norm_num) (by norm_num) (Real.sqrt_pos.mpr (by norm_num))
     (by rw [Real.sq_sqrt (by norm_num)]; norm_num)
 
-/-- Concrete witness for the Wave 37 same-stationary-`Q` window transfer bound. -/
+/-- Concrete witness for the same-stationary-`Q` window transfer bound. -/
 theorem witness_calibrated_window_transfer :
     windowTransferBound (3 / 10)
       (calibratedWindowR (1 / 20) (3 / 10) (1 / 250) 1 (1 / 4) 1 (1 / 10))

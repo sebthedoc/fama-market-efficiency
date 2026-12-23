@@ -1,236 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How It Was Built | The Price of Being Right</title>
-  <meta name="description" content="Complete engineering and verification methodology behind The Price of Being Right: custom multi-machine orchestration harness (~300 concurrent agents), 24/7 observability, tiered frontier/worker model hierarchy, Lean 4 formal proofs with mutation testing, mpmath.iv interval arithmetic, and public retractions.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reproducibility | The Price of Being Right</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="index.html">The Price of Being Right</a>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="index.html">Overview</a>
-        <a href="results.html">Main Results</a>
-        <a href="empirical.html">Empirical Evidence</a>
-        <a class="active" href="method.html">How It Was Built</a>
-        <a href="reviews.html">Reviews</a>
-        <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <p class="kicker">Methodology, Infrastructure &amp; Verification</p>
-    <h1>How This Work Was Built</h1>
-    <p class="lead">
-      A 578-page unified monograph (1-page cover, 183-page main body, 394-page technical addendum; 575 pp. in the arXiv build; 157 unique references) raises two immediate questions: <em>how was so much coordinated research, formalization, and auditing executed reliably</em>, and <em>why should a skeptical reader trust that subtle errors did not survive into the middle of an argument?</em> This page documents both the custom distributed multi-agent orchestration harness built by Sebastian Sonntag and the four-layer verification architecture designed to keep every claim honest.
-    </p>
-
-    <div class="toc">
-      <p class="toc-title">On this page</p>
-      <ol>
-        <li><a href="#harness">Custom Multi-Machine Orchestration Harness (~300 Concurrent Agents)</a></li>
-        <li><a href="#hierarchy">Tiered Model Hierarchy: Frontier Planning &amp; Specialist Execution</a></li>
-        <li><a href="#workflow">24/7 Continuous Research Loop, Strategic Reviews &amp; Dead Ends</a></li>
-        <li><a href="#verification">Four-Layer Verification Architecture</a></li>
-        <li><a href="#lean">Lean 4 Formal Verification: Capabilities, Limits &amp; Mutation Testing</a></li>
-        <li><a href="#interval">Outward-Rounded Interval Arithmetic (<code>mpmath.iv</code>)</a></li>
-        <li><a href="#retractions">A Culture of Public Retraction</a></li>
-        <li><a href="#peer-review">Peer-Review Status &amp; Reproducibility</a></li>
-      </ol>
-    </div>
-
-    <div class="stat-row">
-      <div class="stat">
-        <div class="stat-value">~300</div>
-        <div class="stat-label">Concurrent agents at peak (280+ verified simultaneously)</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">19,049 hrs</div>
-        <div class="stat-label">Dec 14–22 sprint snapshot (running lower bound)</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">53 (52)</div>
-        <div class="stat-label">Core Lean 4 modules (31,893 lines, 1,914 decls / 1,897 active; 196/196 historical/unshipped muts)</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">24/7</div>
-        <div class="stat-label">Continuous multi-machine run with full human observability</div>
-      </div>
-    </div>
-
-    <h2 id="harness">1. Custom Multi-Machine Orchestration Harness (~300 Concurrent Agents)</h2>
-    <p>
-      Running a research swarm of this scale is <strong>not merely an AI-model problem</strong>; it is equally a systems-engineering problem. At peak load, with <strong>on the order of 300 agents running simultaneously</strong> (280+ verified concurrently), execution becomes heavily <strong>CPU- and RAM-bound</strong>. Lean&nbsp;4 kernel compilation, mutation testing, high-precision <code>mpmath.iv</code> quadtree sweeps, SEC filing DOM parsing, and concurrent git worktree operations quickly saturate a single workstation.
-    </p>
-    <p>
-      To solve that bottleneck, Sebastian Sonntag built a <strong>custom multi-machine orchestration harness</strong> specifically engineered for sustained, parallel scientific computation:
-    </p>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Infrastructure Component</th>
-            <th>Technical Role</th>
-            <th>Why It Matters at ~300-Agent Scale</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Multi-machine distribution</strong></td>
-            <td>Dispatches leads and workers across multiple physical machines rather than one local box.</td>
-            <td>Breaks CPU and RAM ceilings caused by simultaneous Lean&nbsp;4 builds and interval-arithmetic solvers.</td>
-          </tr>
-          <tr>
-            <td><strong>Resource balancing</strong></td>
-            <td>Allocates compute-heavy formalization, numerical, and parsing jobs intelligently across available hardware.</td>
-            <td>Prevents memory thrashing and compilation queues from stalling unrelated proof streams.</td>
-          </tr>
-          <tr>
-            <td><strong>Fast cross-machine artifact transfer</strong></td>
-            <td>Moves code patches, JSON certificates, logs, and verification outputs quickly between nodes.</td>
-            <td>Lets downstream auditors and assemblers validate outputs immediately after a remote worker finishes.</td>
-          </tr>
-          <tr>
-            <td><strong>24/7 keep-alive &amp; heartbeat system</strong></td>
-            <td>Monitors active leads and workers continuously and nudges stalled queues back into motion.</td>
-            <td>Sustains uninterrupted progress around the clock without manual babysitting.</td>
-          </tr>
-          <tr>
-            <td><strong>Full human observability</strong></td>
-            <td>Live status dashboards, agent transcripts, process inspection, and direct artifact links.</td>
-            <td>The author can inspect any branch, proof attempt, log, or failure at any moment.</td>
-          </tr>
-          <tr>
-            <td><strong>Dedicated human-conversation agent</strong></td>
-            <td>A separate conversational interface strictly for talking with the author and relaying steering instructions.</td>
-            <td>Allows direct human guidance, side tasks, and priority checks without interrupting or polluting the main orchestrator&rsquo;s or workers&rsquo; context.</td>
-          </tr>
-          <tr>
-            <td><strong>Provider-agnostic backend</strong></td>
-            <td>Supports multiple agent CLIs, model providers, and open-weight models underneath a single control plane.</td>
-            <td>Avoids single-vendor lock-in and lets tasks route to the best-suited model family (open-weight models are supported by the harness, though not used in this research run).</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 id="hierarchy">2. Tiered Model Hierarchy: Frontier Planning &amp; Specialist Execution</h2>
-    <p>
-      The project evolved from initial exploration to a structured <strong>multi-layer hierarchy</strong> separating high-level scientific judgment from high-volume execution:
-    </p>
-    <ul>
-      <li><strong>Top strategic &amp; referee tier:</strong> Frontier models, including <strong>Astra&nbsp;6.2</strong>, <strong>Astra&nbsp;6.3</strong>, <strong>Carbon</strong>, and <strong>Fable&nbsp;5.2</strong>, handled overall research planning, proof architecture, deep analytic derivations, hard counterexample searches, and unvarnished senior-referee evaluations (see <a href="reviews.html">Independent Model Reviews</a>).</li>
-      <li><strong>Mid-tier research leads:</strong> Concurrent leads decomposed major open problems into independent sub-goals, prevented duplicate work across machines, enforced scope boundaries, and reconciled conflicting outputs.</li>
-      <li><strong>Fast specialist &amp; worker tier:</strong> Smaller, faster specialist models across the <strong>Gemini</strong>, <strong>Claude</strong>, and <strong>Codex</strong> families executed focused coding, Lean&nbsp;4 formalization, mutation-test runs, numerical checks, citation/DOI audits, and independent cross-reproductions.</li>
-    </ul>
-    <p>
-      Cross-checking derivations across genuinely distinct model families reduces single-model blind spots: when one model family produces a plausible-looking shortcut, an independent family tasked with breaking it frequently finds the hidden flaw.
-    </p>
-
-    <h2 id="workflow">3. 24/7 Continuous Research Loop, Strategic Reviews &amp; Dead Ends</h2>
-    <p>
-      Following an initial draft in October 2026, the main research and verification push ran continuously during <strong>14–22 December 2026</strong> (<strong>4,769+ git commits</strong> and <strong>19,049 hours 34 minutes of parallel agent-hours</strong>).
-    </p>
-    <ul>
-      <li><strong>Periodic strategic resets:</strong> At regular intervals, senior-tier agents stepped back from individual lemmas to assess the whole monograph: asking which theorems form the permanent core of a quantitative theory of market efficiency, where the sharpest unsolved bottlenecks lie, and which directions could genuinely move the theory forward.</li>
-      <li><strong>Extensive dead-end exploration:</strong> Just like human theoretical research, the overwhelming majority of agent-hours did not appear in the final PDF. The swarm pursued numerous dead-end branches, failed conjectures, tight numerical probes that broke, and abandoned proof strategies before isolating arguments that actually hold up.</li>
-      <li><strong>Systematic literature grounding:</strong> Dedicated workers audited <strong>120 verified empirical and foundational papers</strong> (with confirmed DOIs/URLs) across five streams, recording not only supporting evidence (58) but also scope qualifications (48) and direct contradictions (14). See <a href="empirical.html">Empirical Evidence</a>.</li>
-      <li><strong>Strict no-shortcut rule:</strong> Prose alone never upgrades a theorem&rsquo;s status. Floating-point simulations are never labeled as proofs. Any check that fails triggers an immediate downgrade, patch, or public retraction.</li>
-    </ul>
-
-    <h2 id="verification">4. Four-Layer Verification Architecture</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Layer</th>
-            <th>Tool / Approach</th>
-            <th>What It Guarantees</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1. Analytic derivation</strong></td>
-            <td>Line-by-line mathematical proofs with explicit assumptions and scope tags</td>
-            <td>Separates results following from primitives from those needing extra regularity hypotheses, and states concrete falsification criteria (<a href="falsification.html">How to Falsify</a>).</td>
-          </tr>
-          <tr>
-            <td><strong>2. Machine-checked proofs</strong></td>
-            <td><strong>Lean&nbsp;4</strong> (<code>v4.36.0</code>) kernel verification + mutation suite</td>
-            <td>Kernel-verifies algebraic and finite-state cores (taking continuous-time stochastic premises as explicit hypotheses) with zero <code>sorry</code>, 1,914 core declarations (1,897 active; 4,570 kernel theorem constants across 71 built targets; <code>lake build</code> emits 186 Mathlib module-system advisory hints: <code>consider adding module</code>), and 196/196 historical mutation suite (archived; not yet shipped).</td>
-          </tr>
-          <tr>
-            <td><strong>3. Certified numerics</strong></td>
-            <td>Outward-rounded interval arithmetic (<code>mpmath.iv</code>, 50–90 digits)</td>
-            <td>Eliminates floating-point rounding illusions on critical constants, Krawczyk roots, Hessian eigenvalues, and phase-transition brackets.</td>
-          </tr>
-          <tr>
-            <td><strong>4. Adversarial self-audit</strong></td>
-            <td>Independent counterexample searches &amp; explicit retraction log</td>
-            <td>Whenever a stronger construction breaks an earlier shortcut, the old claim is withdrawn and replaced openly instead of buried.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 id="lean">5. Lean 4 Formal Verification: Capabilities, Limits &amp; Mutation Testing</h2>
-    <p>
-      The standalone core suite comprises <strong>53 Lean&nbsp;4 modules</strong> (52 active; <strong>31,893 total lines</strong> / 31,433 active; <strong>1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations</strong>, 1,897 active; <strong>4,570 kernel theorem constants across 71 built targets</strong>; <code>lake build</code> emits 186 Mathlib module-system advisory hints, <code>consider adding module</code>). All compiled theorems pass <code>#print axioms</code> relying strictly on Lean&rsquo;s three standard logical axioms (<code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>), with zero disallowed axioms and zero <code>sorry</code>. The 8 files under <code>lean/cited/multifile/</code> are non-building reference snapshots. Full cohort and module tables live on <a href="results-lean.html">Lean 4 Formal Cores</a>.
-    </p>
-
-    <div class="callout">
-      <strong>What Lean 4 covers, and what it cannot cover here:</strong>
-      <ul>
-        <li><strong>Verified inside Lean&nbsp;4:</strong> Algebraic identities, monotonicity proofs (e.g., Law&nbsp;III profit descent), spectral and eigenvalue bounds, matrix coercivity, combinatorial/group-demeaning cancellation (<code>SERIES-FE</code>), rational interval arithmetic, constructive Taylor bounds, discrete Euler-Kalman-Girsanov bridges, and logical dependency chains.</li>
-        <li><strong>Outside Lean&nbsp;4 (verified analytically + numerically):</strong> Infinite-dimensional continuous-time stochastic calculus, nonlinear SPDEs, It&ocirc;-HJB PDE verification, Fujisaki-Kallianpur-Kunita filtering, and infinite-horizon KS-SPDE ergodicity bounds.</li>
-      </ul>
-    </div>
-
-    <h3>Why mutation testing is a separate, essential layer</h3>
-    <p>
-      Even a theorem that compiles cleanly in Lean&nbsp;4 can mislead if its statement is subtly vacuous, hides an unused hypothesis, or is weaker than the prose claims. To guard against that failure mode, the workflow runs <strong>dedicated compiler mutation tests</strong> as a separate verification gate:
-    </p>
-    <ul>
-      <li>For every module, key assumptions are deliberately deleted, flipped, or weakened (e.g., reversing a strict inequality sign, dropping positivity, shifting a rational threshold).</li>
-      <li>The Lean compiler <strong>must reject every mutated file</strong>. Across the full <code>#1–#53</code> suite, <strong>196 / 196 mutations are killed</strong> (195/195 active).</li>
-      <li>In parallel, independent review checks verify that the Lean statement actually matches the mathematical claim stated in the theory prose (preventing formal-to-informal drift).</li>
-    </ul>
-
-    <h2 id="interval">6. Outward-Rounded Interval Arithmetic (<code>mpmath.iv</code>)</h2>
-    <p>
-      Standard IEEE floating-point arithmetic can conceal tiny sign flips near phase transitions or bifurcation cliffs. All certified numerical constants and bounds in the theory use <strong>strict outward-rounded interval arithmetic</strong> (<code>mpmath.iv</code> at 50–90 decimal digits): every arithmetic operation rounds the lower endpoint down and the upper endpoint up, producing guaranteed mathematical enclosures for Krawczyk fixed-point contractions, quadtree sensitivity audits, Hessian eigenvalues, Wiener-chaos bounds (<code>gaussodd</code>, <code>tanh(0.30)</code>, <code>F<sub>chaos</sub>*</code>), and sharp finite-horizon cutoffs (<code>H<sub>0</sub>* = 160</code>). Machine-readable active claims, source SHA-256 bindings, and retired-claim records are tracked in <code>claims_registry_v32.json</code>. See <a href="results-iv.html">H&sup2;, Chaos &amp; IV Certificates</a>.
-    </p>
-
-    <h2 id="retractions">7. A Culture of Public Retraction</h2>
-    <p>
-      A verification pipeline proves its worth by what it refuses to ship: seven earlier headline claims (including our own bond-fund outperformance result and a wrong-sign KL curvature bound) were publicly executed and logged rather than quietly rewritten:
-    </p>
-    <ul>
-      <li><strong>Naive 1-parameter stealth thresholds (<code>0.40</code> / <code>2.81</code>):</strong> Superseded once multi-pole linear (<em>H</em><sup>2</sup>) and nonlinear strategies pushed thresholds to <code>7.64</code> and <code>[8.85, 8.91]</code>.</li>
-      <li><strong>1D heavy-tail surrogates &amp; early <em>t</em><sub>5</sub>/<em>t</em><sub>6</sub> feasibility claims:</strong> Retired once exact 2D elliptical (<code>6.1303</code>) and causal continuous-time (<code>5.2247</code> vs. two-sided <code>3.0002</code>) analyses were completed.</li>
-      <li><strong>Omitted Wiener-chaos terms:</strong> Earlier marginal-projection bounds with wrong-way Jensen bias were retracted and replaced by full-chaos Jensen-safe IV enclosures.</li>
-      <li><strong>Polymarket depth slope (<code>+0.4997</code>):</strong> Reclassified after discrete tick-size confounding (<code>+0.4041</code>) explained most of the raw slope (controlled slope <code>+0.1362</code>, <em>p</em> = 0.056).</li>
-      <li><strong>SEC <code>N-CSR</code> bond-fund outperformance (<code>+1.57%</code> 10Y / <code>+2.50%</code> 5Y):</strong> Withdrawn as a benchmark-mismatch artifact (style-matched bond averages reverse to <code>&minus;1.19%</code> / <code>&minus;0.89%</code> / <code>&minus;0.53%</code>).</li>
-      <li><strong>Mislabeled &ldquo;exact Lee bounds&rdquo; wording:</strong> Replaced with the authoritative <code>w99</code> Manski <code>[P5, P95]</code> summary (<strong>1/8 &lt; 0</strong>, <code>broad_bond_only_10Y: [-1.6311, -0.0595]</code>, <code>overall_pass: false</code>).</li>
-      <li><strong>Bonus-sign KL surrogate (<code>+0.2213 &gt; 0</code>):</strong> Corrected to the true clawback curvature (<code>&minus;0.2910 &lt; 0</code>, Lean <code>#43</code>).</li>
-    </ul>
-
-    <h2 id="peer-review">8. Peer-Review Status &amp; Reproducibility</h2>
-    <div class="notice">
-      <strong>Open working monograph:</strong> This project currently has <strong>zero external human peer-referee reports</strong> and has not been accepted by a refereed journal. The Lean&nbsp;4 cores, shipped Python verifiers (<code>verification/validate_claims_registry.py</code>, <code>verification/verify_g5_loc_band_repaired.py</code>, and <code>lean/check_g3_800_lean.py</code>), summary JSON certificates, and the public retraction log are open for direct inspection and reproduction; upstream <code>G1&ndash;G4</code> generators, historical Lean mutation harnesses, and raw empirical pipelines are not yet included in the public snapshot. Report errors or critiques via <a href="https://github.com/sebthedoc/the-price-of-being-right/issues">GitHub Issues</a> or at <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span><em>The Price of Being Right</em> | How It Was Built</span>
-      <span><a href="index.html">Overview</a> · <a href="results.html">Main Results</a> · <a href="empirical.html">Empirical Evidence</a> · <a href="reviews.html">Reviews</a></span>
-    </div>
-  </footer>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html">The Price of Being Right</a><nav class="nav"><a href="index.html">Overview</a><a href="results.html">Results</a><a href="results-lean.html">Lean 4</a><a href="method.html" class="active">Reproducibility</a></nav></div></header>
+<main>
+<h1>Reproducibility</h1>
+<ul>
+<li>Section 4.4 and Certificates 5.22 and 5.23: the generators were rerun from the distributed copies and reproduce the recorded values.</li>
+<li>Certificate 5.24: items 1 and 4 were recomputed from the distributed copy. Items 2 and 3 rest on recorded runs of the original generator.</li>
+<li>Certificate 5.25: 35 of 800 tiles have been regenerated and agree with the record in every field except elapsed time (te_comp 3 and te_hess 4 for tiles 0 to 437, te_comp 6 and te_hess 8 for tiles 438 to 799; the later-batch settings are inferred from the matches). The other 765 tiles have not been regenerated.</li>
+<li>Chapter 3 enclosures: programs for the ratio bound, the Poisson pool and DR6 are included. No program for the monotonicity of pi_1/pi_2 is included.</li>
+<li>The reproduction programs reuse the numerical routines of the original generators, so they are not independent implementations. They certify numerics, not the analytic reductions.</li>
+<li>Empirical raw data and extraction pipelines are not distributed.</li>
+</ul>
+<pre class="mono-block">python3 -B lean/check_g3_800_lean.py
+python3 -B verification/validate_claims_registry.py
+python3 -B verification/verify_g5_loc_band_repaired.py --no-write
+cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build</pre>
+<p>Generators and records: <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification">verification/</a>.</p>
+<div class="notice">The PDF was compiled before the last repository checks. It reports one joint build of 120 Lean modules with five further files compiled one by one; all 125 now build together. It lists the Chapter 3 enclosure programs as not distributed; the repository now includes three of them.</div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><span>Sebastian Sonntag, Tampere University. Edition v35.2.</span><span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span></div></footer>
 </body>
 </html>

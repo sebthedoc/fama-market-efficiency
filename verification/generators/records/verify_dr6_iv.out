@@ -1,0 +1,47 @@
+A. exact rational arithmetic
+  [PASS] q(13/16) = 1312/2197 
+  [PASS] f1(13/16) = 2360/3549 
+  [PASS] 1312/2197 < 2/3 (3936 < 4394) 
+  [PASS] 2360/3549 < 2/3 (7080 < 7098) 
+  [PASS] 1/2 < t0^2 < 1 
+  [PASS] identity (1-t)(1+t-t^2) = 1-2t^2+t^3 
+  [PASS] identity (1-t)(1+2t) = 1+t-2t^2 
+  [PASS] identity 1-q = (1-t)(1+t-t^2)/t^3 
+  [PASS] identity 1-q t^2 = (1-t)(1+2t)/t 
+  [PASS] identity 1-q t = (1-t^2)/t^2 
+  [PASS] identity (1-q)/(1-q t^2) = f1(t) 
+  [PASS] identity f1 - 1/3 = (1-t)(2t^2+6t+3)/(3t^2(1+2t)) 
+  [PASS] identity f1-(1-q) = (1+t-t^2)(2t^2-1)/(t^3(1+2t)) 
+  [PASS] identity q t^3 = 2t^2-1 (root equation, n = 1) 
+B. exit step (i,j)=(1,0): 2/3 - R_{1,0} = (1-t) c(t)
+  [PASS] c(t) > 0 on [1/sqrt2,1]  =>  R_{1,0} < 2/3 for every t < 1 (non-attainment) c in [1.221409, 2.277928]
+  [PASS] c(t) -> 11/9 at t = 1 (rate 2/3 - R_{1,0} ~ (11/9)(1-t)) c([1-1e-6,1]) in [1.22222111, 1.22222548]
+  [PASS] c(t) < 3 on [3/4,1] (Lean lemma phi1_sub_third_lt) c <= 2.6074
+D. Case-3 surrogate g(t) = f_1 - (1-q) = (1+t-t^2)(2t^2-1)/(t^3(1+2t))
+  [PASS] g < 2/3 on [1/sqrt2,1] max upper bound 0.339284 at t in (0.95079393923934, 0.9508671625440434)
+  [PASS] g < 0.34 on [1/sqrt2,1] (peak 0.3391; g exceeds 1/3, as the remark says) 
+  [PASS] g(0.9825) > 1/3 (surrogate cannot give 1/3) g = 0.336628
+E. sharpness: equilibria of the entry game approaching 2/3
+  [PASS] (sigma,nu,S,N)=(2.1,0.4,3.7,1): n(S)=1, n(s')=0 verified 
+  [PASS] (sigma,nu,S,N)=(2.1,0.4,3.7,1): 2/3 - 2e-10 < R(S)/S lower bound < 2/3 (1-d)(1-e)-f1 in [0.666666666524444444, 0.666666666524444444]
+  [PASS] (sigma,nu,S,N)=(2.1,0.4,3.7,1): k within 1e-9 (relative) of sigma sqrt(S/(2 nu)) k/k_lim in [0.999999999845, 0.999999999845]
+  [PASS] (sigma,nu,S,N)=(0.6,3.2,1.1,2): n(S)=1, n(s')=0 verified 
+  [PASS] (sigma,nu,S,N)=(0.6,3.2,1.1,2): 2/3 - 2e-10 < R(S)/S lower bound < 2/3 (1-d)(1-e)-f1 in [0.666666666524444444, 0.666666666524444444]
+  [PASS] (sigma,nu,S,N)=(0.6,3.2,1.1,2): k within 1e-9 (relative) of sigma sqrt(S/(2 nu)) k/k_lim in [0.999999999845, 0.999999999845]
+  [PASS] (sigma,nu,S,N)=(1.7,1.3,0.85,10): n(S)=1, n(s')=0 verified 
+  [PASS] (sigma,nu,S,N)=(1.7,1.3,0.85,10): 2/3 - 2e-10 < R(S)/S lower bound < 2/3 (1-d)(1-e)-f1 in [0.666666666524444444, 0.666666666524444444]
+  [PASS] (sigma,nu,S,N)=(1.7,1.3,0.85,10): k within 1e-9 (relative) of sigma sqrt(S/(2 nu)) k/k_lim in [0.999999999845, 0.999999999845]
+C. all steps 0 <= j < i <= 40, (i,j) != (1,0), on q in [0,1]
+  accepted boxes: 85, unresolved: 0 []
+  [PASS] cover of q in [0,1] complete 
+  [PASS] R_{i,j} < 2/3 for all steps other than (1,0), all q in [0,1] max upper bound 0.333722
+  [PASS] j = 0, i >= 2: R_{i,0} < 1/4 on [0,1] (Case 2) max upper bound 6.211e-04 at (i,j,box)=(2, 0, 0.999, 0.9995)
+  [PASS] j = 0, i >= 2: R_{i,0} < 0 on [0,999/1000] (sharper, remark) max upper bound -4.613e-05
+  [PASS] j >= 1: R_{i,j} < 0.334 on [0,1] (sharper than Case 3) max upper bound 0.333722 at (i,j,box)=(2, 1, 0.99975, 1.0)
+  [PASS] j >= 1: R_{i,j} < 1/3 on [0,999/1000] (sharper, remark) max upper bound 0.332784
+  [PASS] rent descent (b_(n+1)/b_n)^2 < 1 for n < 40, q in [0,1] max upper bound 0.932676 at (n,box)=(39, 0.0, 0.015625)
+F. constants of the DR6 remark near q = 1 (numerical-only claims there)
+  [PASS] R_{2,0}/(1-q) near -0.44275 at 1-q = 2^-20 in [-0.442755, -0.442751]
+  [PASS] (1/3 - R_{2,1})/(1-q) near 0.907091 at 1-q = 2^-20 in [0.907087, 0.907091]
+elapsed 1.2s
+RESULT: ALL PASS

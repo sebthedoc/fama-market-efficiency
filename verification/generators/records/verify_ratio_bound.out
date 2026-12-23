@@ -1,0 +1,45 @@
+=================================================================
+Law III ratio bound: certified 50-digit mpmath.iv verification
+Every inequality is proved on closed intervals (no point grids)
+=================================================================
+mpmath version: 1.4.1, mp.dps = 50, iv.dps = 50
+
+--- 1. Certified Endpoints (q = 0 and q = 1) ---
+rbar_2         in [0.5303650336997733792798334411, 0.5303650336997733792798334411]
+C_2            in [1.8366090637847935676661651, 1.8366090637847935676661651]
+C_2 / 2        in [0.9183045318923967838330825502, 0.9183045318923967838330825502]
+rbar_3         in [0.3275820371102903418034012164, 0.3275820371102903418034012164]
+C_3            in [1.097460787199764811987653676, 1.097460787199764811987653676]
+C_3 / 3        in [0.3658202623999216039958845585, 0.3658202623999216039958845585]
+R(0)=sqrt(3/8) in [0.6123724356957945245493210187, 0.6123724356957945245493210187]
+R(1)           in [0.3983648666592739246726571275, 0.3983648666592739246726571275]
+d/dq ln R(0) = 9/16 - 10/(9*sqrt(3)) in [-0.07900029909958418278794308945, -0.07900029909958418278794308945]
+PASS: endpoints certified (d/dq ln R(0) < 0, R(1) < R(0) = sqrt(3/8)).
+
+--- 2. Complete Certified Proof: d/dq ln(pi_3(q)/pi_2(q)) < 0 for ALL q in [0, 1] ---
+Certified contiguous partition leaves covering ALL of [0, 1]: 16
+Global certified upper bound on d/dq ln R(q) over [0, 1]: <= -0.05503889354391598069857442
+Global certified lower bound on d/dq ln R(q) over [0, 1]: >= -2.662177517422725778819692
+PASS: pi_3(q)/pi_2(q) is STRICTLY DECREASING on ALL of [0, 1]!
+      Therefore sup_{q in (0, 1)} pi_3(q)/pi_2(q) = lim_{q->0+} pi_3(q)/pi_2(q) = sqrt(3/8)
+      and pi_3(Delta) < sqrt(3/8)*pi_2(Delta) < pi_2(Delta) for ALL Delta > 0.
+
+--- 3. Independent Check of Closed-Form d/dq ln(Theta_n(q)/q) ---
+PASS: closed-form logarithmic derivative matches 50-dps central FD to < 1e-17 (12/12).
+
+--- 4. Certified Checks of General Theorem B(a)-(d) Algebraic Identities ---
+Step identity g_(n+1)(r)-g_n(r): 42/42 contain 0, max endpoint |err| <= 1.5908e-47
+h-identity 1-2r+qr^(3/2)=r^(3/2)(q-g_1(r)): 25/25 contain 0, max endpoint |err| <= 1.0691e-50
+PASS: Theorem B(a)-(d) identities certified (0 failures).
+
+--- 5. Certified Representative Enclosures of R(q) = pi_3(q)/pi_2(q) ---
+q in [   0.0, 1.0e-6] : R(q) in [0.6123723873181508, 0.6123724356957945]
+q in [1.0e-6,    0.1] : R(q) in [0.6071217720289409, 0.6123723873181508]
+q in [   0.1,   0.25] : R(q) in [0.5973307788195742, 0.6071217720289409]
+q in [  0.25,    0.5] : R(q) in [0.5727464850979675, 0.5973307788195742]
+q in [   0.5,   0.75] : R(q) in [0.5257815414127721, 0.5727464850979675]
+q in [  0.75,    0.9] : R(q) in [0.4693123910303328, 0.5257815414127721]
+q in [   0.9,   0.99] : R(q) in [0.4077671496716133, 0.4693123910303328]
+q in [  0.99,    1.0] : R(q) in [0.3983648666592739, 0.4077671496716133]
+
+ALL CHECKS PASSED (exit 0).

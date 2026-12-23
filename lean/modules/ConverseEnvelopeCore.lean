@@ -8,18 +8,18 @@ namespace ConverseEnvelopeCore
 # Converse Envelope & Quadratic Maximization Core (Gates 5 & 6)
 
 Standalone Lean 4 formalization of:
-1. Gate 5 square completion & scalar envelope:
+1. square completion & scalar envelope:
    - `√(δ + ε) ≤ √δ + √ε` for `δ, ε ≥ 0`
    - `δ - C₁ * z * √(δ + ε) ≥ -C₁^2 * z^2 / 4 - C₁ * z * √ε`
    - Tightness at `ε = 0, δ = (C₁ * z / 2)^2`
    - Envelope bound before taking the infimum over `δ ≥ 0`
-2. Gate 6 quadratic maximization:
+2. Quadratic maximization:
    - Exact deficit identity:
      `T * z^2 * L^2 / 2 - (-e / (2 * T) + z * L * √e) = (√e - T * z * L)^2 / (2 * T)`
    - Global upper bound `-e / (2 * T) + z * L * √e ≤ T * z^2 * L^2 / 2`
    - Equality attained at `e = (T * z * L)^2`
-3. Uniform epsilon-delta limit implication lemmas for both the Gate 5 lower-bound
-   envelope and the Gate 6 upper-bound coupling premium.
+3. Uniform epsilon-delta limit implication lemmas for both the lower-bound
+   envelope and the upper-bound coupling premium.
 4. Concrete semantic witnesses.
 -/
 
@@ -37,7 +37,7 @@ lemma sqrt_add_le_add_sqrt {δ ε : ℝ} (hδ : 0 ≤ δ) (hε : 0 ≤ ε) :
   have hcross : 0 ≤ Real.sqrt δ * Real.sqrt ε := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   nlinarith
 
-/-- Exact Gate 5 square completion lower bound:
+/-- Exact square completion lower bound:
 for all `δ ≥ 0`, `z ≥ 0`, `C₁ ≥ 0`, `ε ≥ 0`,
 `δ - C₁ * z * √(δ + ε) ≥ -C₁^2 * z^2 / 4 - C₁ * z * √ε`. -/
 theorem gate5_square_completion {δ z C₁ ε : ℝ}
@@ -53,7 +53,7 @@ theorem gate5_square_completion {δ z C₁ ε : ℝ}
   have hsq_nn : 0 ≤ (Real.sqrt δ - C₁ * z / 2) ^ 2 := sq_nonneg _
   linarith
 
-/-- Sharpness of the Gate 5 square completion at `ε = 0` and `δ = (C₁ * z / 2)^2`. -/
+/-- Sharpness of the square completion at `ε = 0` and `δ = (C₁ * z / 2)^2`. -/
 theorem gate5_square_completion_tight {z C₁ : ℝ} (hz : 0 ≤ z) (hC : 0 ≤ C₁) :
     (C₁ * z / 2) ^ 2 - C₁ * z * Real.sqrt ((C₁ * z / 2) ^ 2 + 0) =
       -C₁ ^ 2 * z ^ 2 / 4 - C₁ * z * Real.sqrt 0 := by
@@ -61,7 +61,7 @@ theorem gate5_square_completion_tight {z C₁ : ℝ} (hz : 0 ≤ z) (hC : 0 ≤ 
   rw [add_zero, Real.sqrt_sq hnn, Real.sqrt_zero]
   ring
 
-/-- Gate 5 converse envelope bound (holds before taking the infimum over `δ ≥ 0`):
+/-- Converse envelope bound (holds before taking the infimum over `δ ≥ 0`):
 if `R ≥ G + δ - z * M - C₁ * z * √(δ + ε) - rem`, then
 `(G - R) / z - M ≤ C₁^2 * z / 4 + C₁ * √ε + rem / z`. -/
 theorem gate5_converse_envelope_bound {R G δ z M C₁ ε rem : ℝ}
@@ -86,7 +86,7 @@ end Gate5Envelope
 
 section Gate6QuadraticMax
 
-/-- Exact algebraic completion-of-squares identity for Gate 6:
+/-- Exact algebraic completion-of-squares identity for the quadratic maximization:
 `T * z^2 * L^2 / 2 - (-e / (2 * T) + z * L * √e) = (√e - T * z * L)^2 / (2 * T)`. -/
 theorem gate6_quad_deficit_eq {e T z L : ℝ} (he : 0 ≤ e) (hT : 0 < T) :
     T * z ^ 2 * L ^ 2 / 2 - (-e / (2 * T) + z * L * Real.sqrt e) =
@@ -95,7 +95,7 @@ theorem gate6_quad_deficit_eq {e T z L : ℝ} (he : 0 ≤ e) (hT : 0 < T) :
   field_simp [ne_of_gt hT]
   nlinarith [hs]
 
-/-- Gate 6 quadratic maximization upper bound:
+/-- Quadratic maximization upper bound:
 for all `e ≥ 0`, `T > 0`, `z ≥ 0`, `L ≥ 0`,
 `-e / (2 * T) + z * L * √e ≤ T * z^2 * L^2 / 2`. -/
 theorem gate6_quad_max_le {e T z L : ℝ}
@@ -105,7 +105,7 @@ theorem gate6_quad_max_le {e T z L : ℝ}
   have hnn : 0 ≤ (Real.sqrt e - T * z * L) ^ 2 / (2 * T) := by positivity
   linarith
 
-/-- Gate 6 quadratic maximization equality attained at `e = (T * z * L)^2`. -/
+/-- Quadratic maximization equality attained at `e = (T * z * L)^2`. -/
 theorem gate6_quad_max_eq_at_opt {T z L : ℝ}
     (hT : 0 < T) (hz : 0 ≤ z) (hL : 0 ≤ L) :
     -((T * z * L) ^ 2) / (2 * T) + z * L * Real.sqrt ((T * z * L) ^ 2) =
@@ -119,7 +119,7 @@ end Gate6QuadraticMax
 
 section UniformLimitImplications
 
-/-- Uniform ε-δ implication for Gate 5:
+/-- Uniform ε-δ implication, lower bound:
 if for all `H ≥ H₀`, `z > 0`, and `v ∈ I`,
 `(G v - R H v z) / z - M v ≤ C₁^2 * z / 4 + C₁ / √H + C₂ / (H * z)`,
 then for every `η > 0` there exists `z₀ > 0` such that for all `0 < z < z₀`,
@@ -179,7 +179,7 @@ theorem gate5_uniform_upper_eps_delta {α : Type*} {I : Set α}
   have hb := hbound H hH0 z hz v hv
   linarith
 
-/-- Symmetric uniform ε-δ absolute value bound combining Gate 5 upper and Gate 6 lower bounds. -/
+/-- Symmetric uniform ε-δ absolute value bound combining upper and lower bounds. -/
 theorem uniform_two_sided_eps_delta {α : Type*} {I : Set α}
     {ratio : ℝ → α → ℝ → ℝ} {M : α → ℝ}
     (hupper : ∀ η > 0, ∃ z₀ > 0, ∀ z, 0 < z → z < z₀ →
@@ -204,13 +204,13 @@ end UniformLimitImplications
 
 section SemanticWitnesses
 
-/-- Concrete witness for Gate 5 square completion tightness: `C₁ = 2, z = 1, δ = 1, ε = 0`. -/
+/-- Concrete witness for square completion tightness: `C₁ = 2, z = 1, δ = 1, ε = 0`. -/
 theorem witness_gate5_tight :
     (1 : ℝ) - 2 * 1 * Real.sqrt (1 + 0) = -1 := by
   have h := gate5_square_completion_tight (z := 1) (C₁ := 2) (by norm_num) (by norm_num)
   norm_num at h ⊢
 
-/-- Concrete witness for Gate 6 quadratic maximization equality:
+/-- Concrete witness for quadratic maximization equality:
 `T = 2, z = 1/2, L = 3 → e* = 9, max value = 9/4`. -/
 theorem witness_gate6_opt :
     -(9 : ℝ) / (2 * 2) + (1 / 2) * 3 * Real.sqrt 9 = (9 : ℝ) / 4 := by

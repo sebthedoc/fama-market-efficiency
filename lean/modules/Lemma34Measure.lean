@@ -1,5 +1,5 @@
 /-
-  Lemma34Measure.lean — Wave 41 (Carbon §7.2)
+  Lemma34Measure.lean
 
   Standalone, zero-sorry Lean 4 (v4.36.0) measure-theoretic formalization of
   Lemma 34.1 (Exact No-Cancellation / Effective-FKK Inequality) over Mathlib's
@@ -23,7 +23,7 @@
     5. `lemma34_part3_integral_sq`:
        `∫ ω, ({ω | 0 < cNet ω}.indicator (fun ω => (A ω)^2)) ω ∂μ ≤ 4 * ∫ ω, (c ω)^2 ∂μ`
 
-  All declarations are strictly in `namespace Wave41.Lemma34Measure`.
+  All declarations are strictly in `namespace Fama.Lemma34Measure`.
 -/
 
 import Mathlib
@@ -32,7 +32,7 @@ set_option autoImplicit false
 
 open MeasureTheory Set
 
-namespace Wave41.Lemma34Measure
+namespace Fama.Lemma34Measure
 
 /-- Dead / unprofitable zone `N = {|e| ≤ κ}`. -/
 def deadZone {Ω : Type*} (e : Ω → ℝ) (κ : ℝ) : Set Ω :=
@@ -308,14 +308,14 @@ theorem lemma34_part3_integral_sq
 end CoreInequalities
 
 -- Axiom audit
-#print axioms Wave41.Lemma34Measure.measurableSet_deadZone
-#print axioms Wave41.Lemma34Measure.measurableSet_profZone
-#print axioms Wave41.Lemma34Measure.condA_sub_condB_ae_eq_condC
-#print axioms Wave41.Lemma34Measure.condCNet_ae_eq_sub
-#print axioms Wave41.Lemma34Measure.lemma34_part1
-#print axioms Wave41.Lemma34Measure.lemma34_part2
-#print axioms Wave41.Lemma34Measure.lemma34_part3
-#print axioms Wave41.Lemma34Measure.lemma34_part3_sq
-#print axioms Wave41.Lemma34Measure.lemma34_part3_integral_sq
+#print axioms Fama.Lemma34Measure.measurableSet_deadZone
+#print axioms Fama.Lemma34Measure.measurableSet_profZone
+#print axioms Fama.Lemma34Measure.condA_sub_condB_ae_eq_condC
+#print axioms Fama.Lemma34Measure.condCNet_ae_eq_sub
+#print axioms Fama.Lemma34Measure.lemma34_part1
+#print axioms Fama.Lemma34Measure.lemma34_part2
+#print axioms Fama.Lemma34Measure.lemma34_part3
+#print axioms Fama.Lemma34Measure.lemma34_part3_sq
+#print axioms Fama.Lemma34Measure.lemma34_part3_integral_sq
 
-end Wave41.Lemma34Measure
+end Fama.Lemma34Measure

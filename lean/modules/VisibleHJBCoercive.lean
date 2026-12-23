@@ -3,10 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 52 — VisibleHJBCoercive (20th Lean 4 Module)
+# VisibleHJBCoercive
 
 Self-contained Lean 4 formalization over `ℝ` of the exact algebraic core of the
-Astra v22 visible-control HJB counterexample, coercive `L²` energy-ball localization,
+visible-control HJB counterexample, coercive `L²` energy-ball localization,
 and the public-budget transition inequality (with exact Witness 5 rational bounds):
 
 1. **Visible HJB Riccati balance & completed-square identity:**
@@ -27,7 +27,7 @@ and the public-budget transition inequality (with exact Witness 5 rational bound
      `x * Y - x ^ 2 / (2 * T) - q * a * Y ^ 2 - q * x * l * Y + sigma_sum * q / 2
       = sigma_sum * q / 2 - (x - b * Y) ^ 2 / (2 * T)`
    - `hjb_pointwise_upper_bound`, `hjb_pointwise_tight_iff`, `hjb_residual_energy_bound`
-   - `hjb_witness5_sigma_sum_specialization` (exact `1.88 = 47 / 25` form from Astra v22).
+   - `hjb_witness5_sigma_sum_specialization` (exact `1.88 = 47 / 25` form).
 2. **Coercive `L²` energy-ball localization (`Q_bar`):**
    If `net_payoff ≤ G + C_flow + C + z + K / H - q_energy / (2 * T)` and
    `q_energy > 2 * T * (G + C_flow + C + z + K / H + 1)`, then
@@ -41,7 +41,7 @@ and the public-budget transition inequality (with exact Witness 5 rational bound
    - Exact Witness 5 parameters `a = 3/10`, `Σ = 1`, `v = 1/5`,
      `T = 750667866457336/100000000000000`, `l = √(22/25)`, `σ_sum = 47/25 = 1.88`.
    - Rigorous bounds proving `w5_G_vis_exact > 104 / 1000`, `w5_G_inv_exact < 1015 / 10000`,
-     hence `w5_G_vis_exact > w5_G_inv_exact` with gap `> 25 / 10000` (matching Astra v22's
+     hence `w5_G_vis_exact > w5_G_inv_exact` with gap `> 25 / 10000` (matching
      `0.10412861 > 0.10148696`, gap `0.00264165`).
    - Concrete rational transition and energy-ball witnesses.
 
@@ -51,7 +51,7 @@ All axioms are strictly a subset of `[propext, Classical.choice, Quot.sound]`.
 
 noncomputable section
 
-namespace Wave52.VisibleHJBCoercive
+namespace Fama.VisibleHJBCoercive
 
 /-! ## Part 1: Visible HJB Riccati Balance and Completed-Square Identity -/
 
@@ -191,7 +191,7 @@ theorem hjb_completed_square_drift {a l T : ℝ} (ha : 0 < a) (hl : 0 < l) (hT :
   ring
 
 /-- Full pointwise HJB completed-square identity (including the Itô diffusion term
-    `sigma_sum * q / 2`), matching Astra v22 verbatim:
+    `sigma_sum * q / 2`), in expanded form:
     `x * Y - x² / (2T) - q * a * Y² - q * x * l * Y + sigma_sum * q / 2
      = sigma_sum * q / 2 - (x - b * Y)² / (2T)`. -/
 theorem hjb_completed_square_full {a l T : ℝ} (ha : 0 < a) (hl : 0 < l) (hT : 0 < T)
@@ -203,7 +203,7 @@ theorem hjb_completed_square_full {a l T : ℝ} (ha : 0 < a) (hl : 0 < l) (hT : 
   rw [hjb_completed_square_drift ha hl hT x Y]
   ring
 
-/-- Specialization to Astra v22's exact variance sum `sigma_sum = 1.88 = 47 / 25`. -/
+/-- Specialization to the exact variance sum `sigma_sum = 1.88 = 47 / 25`. -/
 theorem hjb_witness5_sigma_sum_specialization {a l T : ℝ}
     (ha : 0 < a) (hl : 0 < l) (hT : 0 < T) (x Y : ℝ) :
     x * Y - x ^ 2 / (2 * T) - qStar a l T * a * Y ^ 2 - qStar a l T * x * l * Y +
@@ -484,7 +484,7 @@ theorem witness5_G_vis_gt_G_inv {w : ℝ} (hlo : w5_w_lo ≤ w) (hhi : w ≤ w5_
   constructor <;> linarith
 
 /-- Concrete rational witness instantiating the public-budget transition inequality
-    at Astra v22's certified Witness 5 decimal values:
+    at the certified Witness 5 decimal values:
     `G_vis = 0.10412861`, `G_inv = 0.10148696`, threshold `= 0.00264165`. -/
 theorem witness5_rational_transition :
     let G_vis : ℝ := 10412861 / 100000000
@@ -517,6 +517,6 @@ theorem witness5_energy_ball_pruned :
     energy_ball_strictly_dominated (by norm_num) (le_refl _) (by norm_num)
   ⟩
 
-end Wave52.VisibleHJBCoercive
+end Fama.VisibleHJBCoercive
 
 end

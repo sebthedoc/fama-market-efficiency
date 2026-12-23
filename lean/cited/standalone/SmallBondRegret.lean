@@ -3,10 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Small-Bond Regret Bound (Astra v13 Boxed Inequality)
+# Small-Bond Regret Bound (Boxed Inequality)
 
-Formalization of Deliverable (1) of Wave 30 Lean 4:
-the Astra v13 flagship small-bond regret inequality
+Standalone Lean 4 formalization of:
+the small-bond regret inequality
 $$
   [D_c - q M_c]_+ \;\le\; \varepsilon_c \;\le\;
   \min\!\left\{D_c,\; D_c - q M_c + \frac{q^2 T_{\max}}{8 \sigma_z^2}\right\},
@@ -14,21 +14,16 @@ $$
 together with:
 1. The exact Pinsker quadratic maximization algebra (completing the square,
    upper bound, unique maximizer $d^* = q T_{\max}/(4\sigma_z^2)$ and
-   $L^* = q^2 T_{\max}/(8\sigma_z^2)$, and the G02/Pinsker bridge).
+   $L^* = q^2 T_{\max}/(8\sigma_z^2)$, and the entropy/Pinsker bridge).
 2. The full boxed inequality as a `RegretModel` theorem, its derivation from
-   a deviation family obeying G02 entropy localization and Pinsker's inequality,
+   a deviation family obeying entropy localization and Pinsker's inequality,
    and the uniform outer-infimum band $0 \le \varepsilon^*(v;r,K) - B(v,q) \le q^2 T_{\max}/(8\sigma_z^2)$.
 3. Algebraic consequences: gap width bounds, $O(q^2)$ scaling, boundary cases
    ($q = 0$, $M_c = 0$), critical threshold $q_{\mathrm{crit}} = 8\sigma_z^2 M_c / T_{\max}$,
    active Pinsker regime vs. saturation at $D_c$, and small-$q$ relative tightness.
 4. Concrete numerical and semantic witnesses (active interior, exact tightness,
    $q = 0$ boundary, $M_c = 0$ boundary, large-$q$ saturation, positive-part clamping,
-   and a failure witness when the G02 entropy localization bound is dropped).
-
-Sources:
-- `wave29-v13-build/ASTRA_V13_REFEREE_REPORT.md`, §3 ("The flagship theorem to pursue").
-- `wave29-frontier-smallq/G01_PROOF.md`, §§1, 5.
-- `wave29-frontier-smallq/G02_PROOF.md`, §§1, 3.
+   and a failure witness when the entropy localization bound is dropped).
 -/
 
 namespace SmallBondRegret
@@ -55,7 +50,7 @@ def lossMaximizer (q T_max σ_z : ℝ) : ℝ := q ^ 2 * T_max / (8 * σ_z ^ 2)
 /-- Critical bond `q_crit = 8 * σ_z^2 * M_c / T_max` where the Pinsker bound crosses `D_c`. -/
 def criticalBond (M_c T_max σ_z : ℝ) : ℝ := 8 * σ_z ^ 2 * M_c / T_max
 
-/-- Lower bound `[D_c - q * M_c]_+` of the Astra v13 boxed inequality. -/
+/-- Lower bound `[D_c - q * M_c]_+` of the boxed inequality. -/
 def lowerBound (D_c q M_c : ℝ) : ℝ := posPart (D_c - q * M_c)
 
 /-- Upper bound `min(D_c, D_c - q * M_c + q^2 * T_max / (8 * σ_z^2))` of the boxed inequality. -/
@@ -287,8 +282,8 @@ theorem pinsker_loss_eq_iff {q T_max σ_z L : ℝ}
     rw [pinsker_loss_complete_square hT hσ hL] at h
     exact h
 
-/-- Exact G02 + Pinsker bridge for any individual deviation `(L, kl, tv, netGain)`:
-from G02 entropy localization `kl ≤ T_max * L / σ_z^2`, Pinsker `2 * tv^2 ≤ kl`,
+/-- Exact entropy + Pinsker bridge for any individual deviation `(L, kl, tv, netGain)`:
+from entropy localization `kl ≤ T_max * L / σ_z^2`, Pinsker `2 * tv^2 ≤ kl`,
 and the detector-adjusted gain bound `netGain ≤ D_c - q * M_c + q * tv - L`,
 deduce `netGain ≤ D_c - q * M_c + q^2 * T_max / (8 * σ_z^2)`. -/
 theorem pinsker_bridge_deviation {D_c q M_c T_max σ_z L kl tv netGain : ℝ}
@@ -310,9 +305,9 @@ theorem pinsker_bridge_deviation {D_c q M_c T_max σ_z L kl tv netGain : ℝ}
     pinsker_quad_le hT hσ
   linarith
 
-/-! ## Section 2: The Astra v13 Boxed Inequality -/
+/-! ## Section 2: The Boxed Inequality -/
 
-/-- Structural model packaging the hypotheses of the Astra v13 small-bond regret bound. -/
+/-- Structural model packaging the hypotheses of the small-bond regret bound. -/
 structure RegretModel where
   D_c : ℝ
   q : ℝ
@@ -330,7 +325,7 @@ structure RegretModel where
   zero_detector_ub : ε_c ≤ D_c
   pinsker_ub : ε_c ≤ D_c - q * M_c + quadRemainder q T_max σ_z
 
-/-- The Astra v13 boxed inequality:
+/-- The boxed inequality:
 `[D_c - q * M_c]_+ ≤ ε_c ≤ min(D_c, D_c - q * M_c + q^2 * T_max / (8 * σ_z^2))`. -/
 theorem astra_v13_boxed (m : RegretModel) :
     lowerBound m.D_c m.q m.M_c ≤ m.ε_c ∧
@@ -341,8 +336,7 @@ theorem astra_v13_boxed (m : RegretModel) :
 
 /-- Derive `pinsker_ub` and the full boxed inequality from a deviation-family bound:
 if `ε_c` is the least upper bound (or any upper bound) of admissible deviation gains
-each satisfying G02 entropy localization and Pinsker's inequality, then the Astra v13
-boxed inequality holds. -/
+each satisfying entropy localization and Pinsker's inequality, then the boxed inequality holds. -/
 theorem astra_v13_boxed_from_deviation_family {D_c q M_c T_max σ_z ε_c : ℝ}
     {ι : Type*} (L kl tv netGain : ι → ℝ)
     (hT : 0 < T_max) (hσ : 0 < σ_z) (hq : 0 ≤ q)
@@ -365,7 +359,7 @@ theorem astra_v13_boxed_from_deviation_family {D_c q M_c T_max σ_z ε_c : ℝ}
       obedience_lb := hobed, best_response_lb := hbr
       zero_detector_ub := hzero, pinsker_ub := hpinsker_ub }
 
-/-- Outer implication of Astra v13 §3: for any nonempty menu of contracts satisfying
+/-- Outer implication: for any nonempty menu of contracts satisfying
 the boxed inequality with uniform parameters `(q, T_max, σ_z)`, the infimum regret `ε*`
 and lower envelope `B = inf_c [D_c - q * M_c]_+` satisfy
 `0 ≤ ε* - B ≤ q^2 * T_max / (8 * σ_z^2)`. -/
@@ -633,7 +627,7 @@ theorem posPart_clamp_witness :
   unfold lowerBound posPart
   norm_num
 
-/-- Negative / failure witness: dropping the G02 entropy localization hypothesis
+/-- Negative / failure witness: dropping the entropy localization hypothesis
 `kl ≤ T_max * L / σ_z^2` allows a valid TV distance (`0 ≤ tv ≤ 1`, `2 * tv^2 ≤ kl`)
 whose detector-adjusted net gain strictly violates the Pinsker upper bound.
 Here `D_c = 1, q = 1, M_c = 1, T_max = 4, σ_z = 1, L = 1/8, kl = 2, tv = 1`:

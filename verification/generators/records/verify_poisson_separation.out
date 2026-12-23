@@ -1,0 +1,76 @@
+====================================================================================================
+POISSON-POOL SEPARATION OF HIDDEN AND OBSERVABLE ENTRY: INTERVAL CERTIFICATE
+         1. Proved mpmath.iv erfc enclosure
+         2. Proved upper-bound remainder for tiny tail branches
+mpmath.mp.dps = 50, mpmath.iv.dps = 50
+====================================================================================================
+
+[SECTION 0] PROVED iv_erfc_safe SELF-TEST vs mp.mp.dps = 150:
+  [iv.dps=50] 66/66 points + 8/8 intervals spanning [-15, 15]: PASS | max_rel_width=2.6429e-51 | branches={'zero': 3, 'power_series': 107, 'asymptotic': 38, 'negative_sym': 71}
+  [iv.dps=80] 66/66 points + 8/8 intervals spanning [-15, 15]: PASS | max_rel_width=2.0849e-81 | branches={'zero': 3, 'power_series': 130, 'asymptotic': 15, 'negative_sym': 71}
+            V_inf^{obs}(z) = z(1 - ln(z)/3): dV/dz = (2 - ln z)/3 >= 2/3 > 0 on (0, 1] (strictly increasing)
+            [T_max, inf) tail closed explicitly: u=0, lam=0, om=om_tail=1e-30 <= om_{K-1}
+
+====================================================================================================
+[SECTION 1] THEOREM A (EXACT CLOSED-FORM, ZERO QUADRATURE ERROR) UNIFORM CERTIFICATION
+====================================================================================================
+  Witness optimized at z=0.97575 (K=9, M=5) [5.3s]
+  I1_lo   = 0.999261164640544923
+  Lam1_hi = 0.704922510958040296
+  I2_w_hi = 5.44450773549611777  (iv_width = 1.229e-48)
+  Exact crossing upper bound z*_edge(A) = 0.975708  (V_UB_hi=0.983706156607, V_obs_lo=0.983706176932)
+  Uniformly certified interval: z in [0.97573, 1.00] across 486 contiguous cells (ZERO gaps, step=0.00005)
+  Worst cell: [0.97573, 0.97578]  V_UB_hi=0.9837113277 < V_obs_lo=0.9837210238  gap=-9.69617e-6
+  Right cell: [0.99998, 1.00]  V_UB_hi=0.9854074181 < V_obs_lo=0.9999866665  gap=-0.0145792
+
+====================================================================================================
+[SECTION 2] THEOREM B (PROVED iv_erfc_safe + OUTWARD SIGN + PROVED TINY-TAIL REMAINDER)
+====================================================================================================
+  Witness optimized at z=0.97227 (GL V_UB=0.98134307 vs V_obs=0.98138397, gap=-0.00004090) [9.3s]
+  [n_sub= 24] z*_edge=0.972788 | V_UB_hi(0.973)=0.981749595 vs V_obs_lo(0.973)=0.981877391 (gap=-0.000127797) | tiny_rem_fires=0/216, exact_zero=0, std=216, inside_nonpos=0 [5.5s]
+  [n_sub= 64] z*_edge=0.972423 | V_UB_hi(0.973)=0.981531211 vs V_obs_lo(0.973)=0.981877391 (gap=-0.000346181) | tiny_rem_fires=0/576, exact_zero=0, std=576, inside_nonpos=0 [14.6s]
+  [n_sub=128] z*_edge=0.972313 | V_UB_hi(0.973)=0.981465206 vs V_obs_lo(0.973)=0.981877391 (gap=-0.000412186) | tiny_rem_fires=0/1152, exact_zero=0, std=1152, inside_nonpos=0 [29.1s]
+  [n_sub=256] z*_edge=0.972258 | V_UB_hi(0.973)=0.981432118 vs V_obs_lo(0.973)=0.981877391 (gap=-0.000445274) | tiny_rem_fires=0/2304, exact_zero=0, std=2304, inside_nonpos=0 [58.9s]
+
+  Final certified B terms (n_sub=256, proved iv_erfc_safe, outward sign, proved tiny-tail bound, om_tail=1e-30):
+    I1_lo     = 1.04668859812506977
+    Lam1_hi   = 0.721112068121495526
+    I2_w_hi   = 5.40904924996239822
+    I_tail_hi = 0.0283700100570883543
+
+  Tiny-tail branch audit (applies uniformly to ALL 1,387 cells on [0.97227, 1.00], eps=1e-290):
+    Total (k, j) subintervals       : 2304
+    Standard branch (m_hi > eps)    : 2304 (inside_nonpos=0)
+    Exact-zero branch (m_hi <= 0)   : 0
+    Proved-remainder (0<m_hi<=eps)  : 0 (ZERO skipped!)
+    Max m_hi in proved-rem branch   : 0.0
+    Cumulative proved remainder UB  : 0.0
+
+  CERTIFIED CONTINUOUS INTERVAL (B): z in [0.97227, 1.00]
+    Contiguous cells: 1387 (step=0.00002, ZERO gaps, assert cell[j].right == cell[j+1].left)
+    Worst cell: [0.97227, 0.97229]  V_UB_hi=0.9813778358 < V_obs_lo=0.9813839731  gap=-6.13745e-6
+    First 5 cells:
+      [0.97227, 0.97229]: V_UB_hi=0.9813778358 < V_obs_lo=0.9813839731  gap=-6.13745e-6
+      [0.97229, 0.97231]: V_UB_hi=0.9813793659 < V_obs_lo=0.9813974939  gap=-1.81281e-5
+      [0.97231, 0.97233]: V_UB_hi=0.9813808959 < V_obs_lo=0.9814110145  gap=-3.01187e-5
+      [0.97233, 0.97235]: V_UB_hi=0.9813824259 < V_obs_lo=0.9814245350  gap=-4.21092e-5
+      [0.97235, 0.97237]: V_UB_hi=0.9813839558 < V_obs_lo=0.9814380553  gap=-5.40996e-5
+    Selected milestone cells up to 1.00:
+      [0.97299, 0.97301]: V_UB_hi=0.9814328820 < V_obs_lo=0.9818706335  gap=-0.000437752
+      [0.97399, 0.97401]: V_UB_hi=0.9815092103 < V_obs_lo=0.9825462561  gap=-0.00103705
+      [0.97499, 0.97501]: V_UB_hi=0.9815853937 < V_obs_lo=0.9832215365  gap=-0.00163614
+      [0.97999, 0.98001]: V_UB_hi=0.9819641328 < V_obs_lo=0.9865928170  gap=-0.00462868
+      [0.98499, 0.98501]: V_UB_hi=0.9823392362 < V_obs_lo=0.9899555940  gap=-0.00761636
+      [0.98999, 0.99001]: V_UB_hi=0.9827106950 < V_obs_lo=0.9933099106  gap=-0.0105992
+      [0.99499, 0.99501]: V_UB_hi=0.9830785005 < V_obs_lo=0.9966558096  gap=-0.0135773
+      [0.99997, 0.99999]: V_UB_hi=0.9834411944 < V_obs_lo=0.9999799998  gap=-0.0165388
+
+  EXPLICIT [0.973, 1.00] CHECK: PASS across 270 contiguous cells (step=0.0001, ZERO gaps)
+    Worst cell on [0.973, 1.00]: [0.973, 0.9731]  V_UB_hi=0.9814397575 < V_obs_lo=0.9818773914  gap=-0.000437634
+
+====================================================================================================
+SUMMARY: A uniform [0.97573, 1.00] PASS | B uniform [0.97227, 1.00] PASS (1387 contiguous cells)
+         tiny-tail branch: 0 bounded by remainder, 0 exact zero, none skipped
+         Elapsed: 124.21s
+ALL ASSERTIONS PASSED (exit 0).
+====================================================================================================

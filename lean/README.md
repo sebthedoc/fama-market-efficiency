@@ -8,10 +8,14 @@ All Lean 4 files in this directory target `leanprover/lean4:v4.36.0` (see `lean-
 
 | Directory | Library Target | Files | Lines | Bytes | Notes |
 | --- | --- | ---: | ---: | ---: | --- |
-| `modules/` | `Fama` | 53 | 31,893 | 1,516,054 | Core standalone modules (`#1`-`#53`; `#43`-`#45` patched). Zero `sorry`/`admit`/`axiom`/`native_decide`. |
-| `cited/standalone/` | `FamaCited` | 18 | 10,666 | 501,645 | 16 additional Mathlib-only modules cited in the monograph plus `ReversalBasic.lean` (disclosure reversal `f_1` core) and `FV1993.lean` (`Fama.Core3.Reversal.R_FV_case3_le`, Foster-Viswanathan one-period bounds). Zero `sorry`/`admit`/`axiom`/`native_decide`. |
-| `cited/multifile/` | *(non-building reference snapshot)* | 8 | 4,236 | 209,631 | 8 cited modules that import upstream `Fama.*` modules from the full private library. Zero `sorry`/`admit`/`axiom`/`native_decide`; excluded from `defaultTargets` and do not build standalone in this snapshot. |
-| **Total** | | **79** | **46,795** | **2,227,330** | All 71 standalone modules (`Fama` + `FamaCited`) build cleanly via `lake build`. |
+| `modules/` | `Fama` | 71 | 43,682 | 2,049,352 | Core modules. |
+| `cited/standalone/` | `FamaCited` | 18 | 10,651 | 499,968 | Mathlib-only modules cited in the monograph, including `ReversalBasic.lean` (disclosure reversal `f_1` core) and `FV1993.lean` (Foster-Viswanathan one-period bounds). |
+| `cited/multifile/Fama/` | `FamaMultifile` | 36 | 14,220 | 704,988 | 8 cited modules and the 28 `Fama.*` modules they import. |
+| **Total** | | **125** | **68,553** | **3,254,308** | Zero `sorry`/`admit`/`axiom`/`native_decide`. |
+
+The 125 files hold 3,860 `theorem` and `lemma` source declarations (3,002 and 858).
+
+All three libraries are default targets in `lakefile.lean`. A full `lake build` of a copy of this tree finished with exit code 0 (18,502 jobs, Mathlib reused), and importing all 125 modules into one environment produced no duplicate declaration names.
 
 ## Setup and Verification
 
@@ -21,30 +25,29 @@ From inside `lean/`:
 # Fetch prebuilt Mathlib oleans matching lake-manifest.json
 lake exe cache get
 
-# Build all 71 standalone modules (53 core + 18 cited standalone)
+# Build all 125 modules
 lake build
 
-# Type-check any individual standalone module
+# Type-check any individual module
 lake env lean modules/RationalPartitionG3.lean
 lake env lean cited/standalone/LawICore.lean
-lake env lean cited/standalone/ReversalBasic.lean
 lake env lean cited/standalone/FV1993.lean
 ```
 
 ## Multi-file Cited Modules (`cited/multifile/`)
 
-The 8 files under `cited/multifile/` are preserved verbatim from the full development library so that every cited theorem file is inspectable in the public snapshot. Each compiled with exit code 0 on Lean 4.36.0 against the full upstream `Fama.*` tree (with 0 `sorry`, 0 `admit`, 0 `axiom`, 0 `native_decide`). They are excluded from `defaultTargets` because the following internal `Fama.*` imports are not bundled in this public snapshot:
+Module paths match module names: `cited/multifile/Fama/...` provides `Fama.*`. The 8 cited targets are:
 
-- `cited/multifile/M5/BandThmAKalmanFam.lean` imports `Fama.M5.BandThmAKalman2`
-- `cited/multifile/M5/SpectralGap.lean` imports `Fama.M5.ThmQpp`
-- `cited/multifile/Theorem2.lean` imports `Fama.Gap`
-- `cited/multifile/ThmJ/Cap.lean` imports `Fama.ThmJ.{Base, Equilibrium, Limit, Lemma3, Staircase, Phi, Mandate, MandateUniq}`
-- `cited/multifile/ThmJ/G2TopoFree.lean` imports `Fama.M5.G2Sandwich`, `Fama.ThmJ.{G2Branch, G2Branch2, G2Topo, G2TopoN, G2TopoEq, G2TopoSphere}`
-- `cited/multifile/ThmJ/G2TopoSharp.lean` imports `Fama.M5.G2Sandwich`, `Fama.ThmJ.{G2Branch, G2Branch2, G2Topo, G2TopoN, G2TopoEq, G2TopoSphere, G2TopoFree}`
-- `cited/multifile/ThmJ/KyleEquilibrium.lean` imports `Fama.ThmJ.BackOptimality`
-- `cited/multifile/ThmJ/KyleLimit.lean` imports `Fama.ThmJ.KyleEquilibrium`
+- `Fama/M5/BandThmAKalmanFam.lean`
+- `Fama/M5/SpectralGap.lean`
+- `Fama/Theorem2.lean`
+- `Fama/ThmJ/Cap.lean`
+- `Fama/ThmJ/G2TopoFree.lean`
+- `Fama/ThmJ/G2TopoSharp.lean`
+- `Fama/ThmJ/KyleEquilibrium.lean`
+- `Fama/ThmJ/KyleLimit.lean`
 
-Two other `.lean` strings appearing in the v31.6 PDF text are not standalone project files: `Real.lean` (a Mathlib file path) and `maxiLawICore.lean` (a PDF two-column extraction merge adjacent to `LawICore.lean`). The ephemeral negative mutation-test file `w56_fd_mut_30b9x4uj.lean` is intentionally not shipped.
+The remaining 28 files are their dependencies.
 
 ## Exact Rational Partition Check (G3)
 
@@ -54,4 +57,13 @@ From the repository root, run the exact-rational mirror of module #53 (`Rational
 python3 -B lean/check_g3_800_lean.py
 ```
 
-By default this checks `verification/g3_800_canonical_tiles.jsonl` (800 canonical tiles on `[9/50, 11/50]`) and verifies that all mutation checks are rejected. Both `RationalPartitionG3.lean` and this Python mirror verify rational partition contiguity and the sign of externally supplied per-tile upper bounds (`hencl`); the upstream `mpmath.iv` tile generator is not shipped in this public snapshot.
+By default this checks `verification/g3_800_canonical_tiles.jsonl` (800 canonical tiles on `[9/50, 11/50]`) and verifies that all mutation checks are rejected. Both `RationalPartitionG3.lean` and this Python mirror verify rational partition contiguity and the sign of externally supplied per-tile upper bounds (`hencl`), but they do not recompute those bounds.
+
+## Certificate Generators
+
+Generator scripts for the Section 4.4 certificates and Certificates 5.22 to 5.25 are in `verification/generators/`. Limits:
+
+- **5.25:** `35` of the `800` tiles have been regenerated from the published copy and agree with the record in every field except elapsed time (11 in an earlier sample, 24 in a later one); tiles 0 to 437 use `te_comp=3`, `te_hess=4` and tiles 438 to 799 use `te_comp=6`, `te_hess=8` (the later-batch settings are inferred from these matches). The other `765` tiles have not been regenerated.
+- **5.24, items 2 and 3:** these rest on recorded runs of the original programs and were not rerun from the published copies.
+- The `repro_*` scripts reuse the numerical routines of the original generators, so they are not independent implementations.
+- The programs certify numerics, not the analytic reductions from the enclosures to the objects in the definitions.

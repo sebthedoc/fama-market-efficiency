@@ -3,12 +3,12 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 106 — Standalone Lean 4 Module `#49`: `PurePDClawback.lean`
+# Standalone Lean 4 module: `PurePDClawback.lean`
 
 Formal verification of global degree-2 coercivity for bounded positive-definite (PD)
-quadratic clawback contracts on `ℝ²` (`T4P-G1` Branch 1A, Witness 5), exact rational
+quadratic clawback contracts on `ℝ²` (Branch 1A, Witness 5), exact rational
 certification of `PurePD_1.4_1.29_Z9.2`, and explicit refutation of global coercivity
-for Wave 98's `FQIC_2.0_1.0_0.5` along the profitable shading anti-diagonal `(-t, t)`.
+for `FQIC_2.0_1.0_0.5` along the profitable shading anti-diagonal `(-t, t)`.
 
 ## Contents
 
@@ -22,7 +22,7 @@ for Wave 98's `FQIC_2.0_1.0_0.5` along the profitable shading anti-diagonal `(-t
      and anti-diagonal divergence `Tendsto (fun t => quadForm2 (-t) t - c) atTop atTop`.
 
 2. **Section 2 — Witness 5 `PurePD_1.4_1.29_Z9.2` Exact Rational Positivity & Coercivity**
-   - Outward-rounded rational enclosures for Witness 5's `(q_xy, q_yy)` from `w103_g1_1a.json`.
+   - Outward-rounded rational enclosures for Witness 5's `(q_xy, q_yy)`.
    - Exact rational determinant positivity (`0 < det2`), anti-diagonal quadratic coefficient
      positivity (`0 < purePD_antidiag_t2_lo_q`), simultaneous clearance of all three
      tangent-score references (`mH2`, `mG`, `mT > 0`), and negative true clawback curvature
@@ -30,8 +30,8 @@ for Wave 98's `FQIC_2.0_1.0_0.5` along the profitable shading anti-diagonal `(-t
    - Uniform global coercivity floor and `Tendsto ... atTop atTop` along `(-t, t)` for all
      `(q_xy, q_yy)` inside the Witness 5 enclosure.
 
-3. **Section 3 — Refutation of W98 `FQIC_2.0_1.0_0.5` Degree-4 Anti-Diagonal Coercivity**
-   - Proves that W98's quadratic part DOES satisfy `0 < a₁₁` and `0 < det2` on the Witness 5
+3. **Section 3 — Refutation of `FQIC_2.0_1.0_0.5` Degree-4 Anti-Diagonal Coercivity**
+   - Proves that the `FQIC_2.0_1.0_0.5` quadratic part DOES satisfy `0 < a₁₁` and `0 < det2` on the Witness 5
      enclosure (so `det(A) > 0` alone is insufficient when `μ_C ≠ 0`).
    - Exact anti-diagonal expansion showing the `-μ_C / √6 * t⁴` leading term.
    - Proves `Tendsto (fun t => W(-t, t)) atTop atBot`, refutes global coercivity on `ℝ²`,
@@ -228,7 +228,7 @@ lemma W_contract_purePD_eq (q_xy q_yy muQ muI x y : ℝ) :
   unfold W_contract quadForm2
   ring
 
--- Outward-rounded rational enclosures for Witness 5 (`wave103-g1-branch1a/w103_g1_1a.json`):
+-- Outward-rounded rational enclosures for Witness 5:
 -- q_xy = 3.1134826100794, q_yy = 0.51993473225568
 def q_xy_lo_q : ℚ := 3113482610079 / 1000000000000
 def q_xy_hi_q : ℚ := 3113482610080 / 1000000000000
@@ -354,14 +354,14 @@ theorem purePD_antidiag_tendsto_atTop {q_xy q_yy : ℝ}
   rw [hfun]
   exact quadForm2_antidiag_tendsto_atTop hmuI_pos hdet
 
-/-! ## Section 3: Explicit Refutation of W98 `FQIC_2.0_1.0_0.5` Anti-Diagonal Coercivity -/
+/-! ## Section 3: Explicit Refutation of `FQIC_2.0_1.0_0.5` Anti-Diagonal Coercivity -/
 
--- Wave 98 `FQIC_2.0_1.0_0.5` parameters
+-- `FQIC_2.0_1.0_0.5` parameters
 def fqic_muQ_q : ℚ := 2
 def fqic_muI_q : ℚ := 1
 def fqic_muC_q : ℚ := 1 / 2
 
-/-- Wave 98's quadratic part DOES satisfy `det(A) > 0` at the worst-case endpoint. -/
+/-- The `FQIC_2.0_1.0_0.5` quadratic part DOES satisfy `det(A) > 0` at the worst-case endpoint. -/
 theorem fqic_quad_det2_lo_pos_q :
     0 < det2Q fqic_muI_q (q_xy_hi_q / 2) (q_yy_lo_q + fqic_muQ_q) := by
   unfold det2Q fqic_muI_q q_xy_hi_q q_yy_lo_q fqic_muQ_q
@@ -396,7 +396,7 @@ lemma W_contract_antidiag_eval (q_xy q_yy muQ muI muC t : ℝ) :
   unfold W_contract
   ring
 
-/-- `W98 FQIC_2.0_1.0_0.5` diverges to `-∞` along the anti-diagonal `(-t, t)`. -/
+/-- `FQIC_2.0_1.0_0.5` diverges to `-∞` along the anti-diagonal `(-t, t)`. -/
 theorem fqic_antidiag_tendsto_atBot (q_xy q_yy : ℝ) :
     Tendsto
       (fun t : ℝ => W_contract q_xy q_yy (fqic_muQ_q : ℝ) (fqic_muI_q : ℝ) (fqic_muC_q : ℝ) (-t) t)
@@ -451,7 +451,7 @@ theorem fqic_antidiag_tendsto_atBot (q_xy q_yy : ℝ) :
   dsimp only [a, b, c] at *
   linarith
 
-/-- Explicit refutation of global coercivity of W98 `FQIC_2.0_1.0_0.5` on `ℝ²`. -/
+/-- Explicit refutation of global coercivity of `FQIC_2.0_1.0_0.5` on `ℝ²`. -/
 theorem fqic_not_coercive_global (q_xy q_yy : ℝ) :
     ¬ (∀ M : ℝ, ∃ R : ℝ, 0 < R ∧
       ∀ x y : ℝ, R ^ 2 ≤ x ^ 2 + y ^ 2 →

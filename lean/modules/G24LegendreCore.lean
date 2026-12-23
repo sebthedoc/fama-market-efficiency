@@ -3,10 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 41 — `G24LegendreCore`
+# Variance–MMSE–Legendre Dual Core (`G24LegendreCore`)
 
 Standalone Lean 4 formalization of the exact Variance–MMSE–Legendre dual core
-from `wave34-g24-entry-gap/W34_G24_GAP_REPORT.md` (Witness 5, `N = 2`,
+for the G24 bound (Witness 5, `N = 2`,
 `k = 0.05`, `kappa = sqrt(0.1)`, `f = 0.20`).
 
 Main results:
@@ -247,7 +247,7 @@ theorem gStar_strictAnti {lam1 lam2 : ℝ} (h : lam1 < lam2) :
       nlinarith
   linarith
 
-/-! ## Section 3: Certified Arithmetic (`wave34-g24-entry-gap/W34_G24_GAP_REPORT.md`) -/
+/-! ## Section 3: Certified Arithmetic -/
 
 /-- Witness 5 entry parameters: `k = 0.05`, `κ = √(0.1)`, `f = 0.20`, `λ = 0.351`, `T = 1.236`. -/
 noncomputable def lamW34 : ℝ := 351 / 1000
@@ -292,7 +292,7 @@ theorem g24_end_to_end_bound {J G D r_v sup_x kappa m : ℝ}
   have hdual : 2 * J ≤ gStar lamW34 + sup_x := by linarith
   exact g24_certified_J_bound hdual hsup
 
-/-- Certified comparison vs Wave 29 optimal (`0.19625020`), Wave 30 certified (`0.19651042`),
+/-- Certified comparison vs prior soft-thresholding optimal (`0.19625020`) and certified bound (`0.19651042`),
 entry margin (`+0.00691489`), and certified gap shrink (`0.03828630` vs `0.04172642`). -/
 theorem g24_gap_improvements :
     JW34UB < JW29Opt ∧

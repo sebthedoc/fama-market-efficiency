@@ -1,0 +1,312 @@
+{
+  "dps_mp": 110,
+  "dps_iv": 80,
+  "workers": 1,
+  "dont_write_bytecode": true,
+  "verdict": {
+    "overall_on_w121_as_written": "PARTIAL",
+    "w121_as_written_operating_band_3e10_to_3e9_at_Loff22": "FAIL (Defect W121-A's omitted 7.003556x Weinstein-Aronszajn canonical-Q amplification alone flips eps=3e-9 from dUB_L4=-3.3227e-13 to +6.331927548659e-13; once Defect W121-B's hardcoded 0.35 & invalid Gaussian-8th-moment factor are replaced by rigorous non-Gaussian Conditional-Stein L^8 bounds, all 3 points 3e-9, 1e-9, 3e-10 at L_off=22.0 turn strictly positive)",
+    "open_surgical_1_verdict": "PASS_AFTER_MINOR_ENVELOPE_REPAIR (core WA resolvent, mode selection, Markov collapse, exact k=1 closed form, and s1_certified < 0 are sound; caught 3 Lipschitz/formula slips in k=2..24 box bounds and repaired via exact closed-form k=1,2 + Moore centered 2D mean-value iv-box inclusion, tightening |ds1_phi| from 3.0945e-5 to 3.226128e-6)",
+    "open_surgical_2_verdict": "PARTIAL_AS_WRITTEN_REPAIRED_HERE (Stage-1 Riccati and Stage-2 uncentered Q_max=15.1402 core are sound; caught missing 7.00356x WA canonical-Q amplification, omitted filter Novikov / Gaussian-L^8 cheat / hardcoded 0.35, fixed-gain C_mix, and fixed-gain term_sf / W97 tail weight)",
+    "defects_D1_to_D6_status": "D1, D2, D3b(C_level), D5, D6b/c verified FIXED; D3a, D4, D6a required surgical completion W121-A..E certified below",
+    "repaired_unconditional_pass_achieved_in_w122": true,
+    "regime_I_repaired_Tw35_Loff26_eps_1e11_dUB_L4_hi": "-6.099096498856514e-16",
+    "regime_I_repaired_Tw35_Loff26_eps_1e11_UB_W5_L4_hi": "0.01098280385137569009",
+    "regime_II_unconditional_3cyc_Loff34_eps_2e13_dUB_L4_hi": "-1.607716689746151e-17",
+    "regime_II_unconditional_3cyc_Loff34_eps_2e13_UB_W5_L4_hi": "0.0109828038513762839228331",
+    "regime_II_unconditional_3cyc_Loff34_eps_1e13_dUB_L4_hi": "-1.326506684419208e-17",
+    "regime_II_unconditional_3cyc_Loff34_eps_1e13_UB_W5_L4_hi": "0.0109828038513762867349332"
+  },
+  "pillar_1_open_surgical_1_audit": {
+    "weinstein_aronszajn_max_err": "2.3741e-78",
+    "norm_gam1_sq_err": "7.4352e-76",
+    "markov_s_ge_0_pole_cancellation_err": "1.43492e-76",
+    "wa_k1_identity_err": "4.0969e-73",
+    "wa_k2_identity_err": "3.82132e-70",
+    "w121_D1_weighted_gam1n_violation_ratio": "2.5874684",
+    "gam1n_L1_bounds_vs_Ke0_L1": {
+      "gam1n_L1_lb": "1.045504941",
+      "gam1n_L1_ub": "1.080243172",
+      "Ke0_L1_hi": "0.7019122405",
+      "Kee_L1_hi": "0.9429519732"
+    },
+    "ds1_k1_exact_iv": {
+      "lo": "7.9905832992101e-7",
+      "hi": "9.7741893642605e-7"
+    },
+    "ds1_k2_exact_iv": {
+      "lo": "2.0970825754852e-8",
+      "hi": "5.6623288233976e-8"
+    },
+    "ds1_k3_to_24_direct_2d_box_ub": "2.19208556502e-6",
+    "ds1_kge25_geom_ub": "2.47711470777e-20",
+    "delta_s1_phi_repaired_iv": {
+      "lo": "-1.3720564093427e-6",
+      "hi": "3.2261277896785e-6"
+    },
+    "delta_s1_phi_repaired_abs_ub": "3.22612778968e-6",
+    "s1_certified_repaired_iv": {
+      "lo": "-0.000436998459276706265",
+      "hi": "-0.000432400275077685059"
+    }
+  },
+  "pillar_2_open_surgical_2_audit": {
+    "C_P1_ub": "0.510026272885",
+    "C_EP_ub_repaired_bootstrap_verified": "4.48369183595",
+    "C_L1_ub": "1.48150474889",
+    "C_EL_ub": "9.49193351459",
+    "C_r_lin_exact_ito_with_cnorm": "43.7085555021",
+    "WA_canonical_Q_amplification": {
+      "lo": "7.0035558163803",
+      "hi": "7.0035558163803"
+    },
+    "K_fb_pinsker_Lon44_vs_Tw35_ratio": "3.545621042",
+    "proved_dotZ0_uncent_L2_ub": "3.78153333418",
+    "proved_phiQ_L8_ub": "13.675337992",
+    "proved_dx_surr_L8_per_eps_ub": "14.926430432",
+    "C_mix_KS_uncent_ub": "3248.06229478",
+    "C_mix_KS_canonical_Q_ub": "22747.9855766",
+    "C_sf_KS_true_ub": "2469354.31192",
+    "W53_true_T_comm": {
+      "lo": "7.5066786645734",
+      "hi": "7.5066786645734"
+    },
+    "w121_operating_band_falsification": {
+      "3e-9": {
+        "w121_claimed_dUB_L4_hi": "-3.32265392120789e-13",
+        "dUB_with_W121A_WA_amp_only_hi": "6.331927548659e-13",
+        "full_repaired_Loff22_dUB_L4_iv": {
+          "lo": "4.252462057044283e-11",
+          "hi": "4.253339892209551e-11"
+        },
+        "full_repaired_Loff22_beats_W53": false
+      },
+      "1e-9": {
+        "w121_claimed_dUB_L4_hi": "-1.661243885125234e-13",
+        "dUB_with_W121A_WA_amp_only_hi": "-5.2895059977948e-14",
+        "full_repaired_Loff22_dUB_L4_iv": {
+          "lo": "5.344758345100054e-12",
+          "hi": "5.347684462317613e-12"
+        },
+        "full_repaired_Loff22_beats_W53": false
+      },
+      "3e-10": {
+        "w121_claimed_dUB_L4_hi": "-5.548455456082211e-14",
+        "dUB_with_W121A_WA_amp_only_hi": "-4.470644218081e-14",
+        "full_repaired_Loff22_dUB_L4_iv": {
+          "lo": "6.945044457556328e-13",
+          "hi": "6.953822809209005e-13"
+        },
+        "full_repaired_Loff22_beats_W53": false
+      }
+    }
+  },
+  "forensic_defects_in_w121": [
+    {
+      "id": "W121-A",
+      "severity": "CRITICAL",
+      "locations": [
+        "verify_g5_surgical.py:L1021,L1060-L1072",
+        "W121_G5_SURGICAL.md:L52,L60-L62"
+      ],
+      "summary": "Omitted the 1 + ||K_F||_{L^1} = 7.0035558x Weinstein-Aronszajn canonical-Q amplification converting Stage 2's uncentered dQ~_s^eps filter remainder to canonical Q (alone flipping eps=3e-9 from dUB_L4=-3.3227e-13 PASS to +6.331927548659e-13 FAIL), used sqrt(T_w)=sqrt(3.5) instead of sqrt(L_on)=sqrt(44.0) in K_fb_pinsker, omitted eps*w*[phi_R(e^eps)-phi_R(e^0)], and omitted -eta*eps*w*pi_s[psi_R] in W121_G5_SURGICAL.md:L52."
+    },
+    {
+      "id": "W121-B",
+      "severity": "CRITICAL",
+      "locations": [
+        "verify_g5_surgical.py:L1031,L1076-L1109",
+        "W121_G5_SURGICAL.md:L65-L66"
+      ],
+      "summary": "Hardcoded `dot_Z0_rms_ub = 0.35` with zero derivation/assertion, omitted -c^T(Zhat^{KS,eps}-Zhat^0) from window Novikov MGFs `nov_L2_full` / `nov_L8_full_sqrt`, and applied Gaussian 8th-moment factor sqrt(105) to non-Gaussian Delta x_s in `mu4_win`. Repaired via Conditional-Stein + Lyapunov + DDS L^8/L^40 bounds and clipped surrogate clip_{eps^{-1/2}}(phi_s^Q)."
+    },
+    {
+      "id": "W121-C",
+      "severity": "MAJOR",
+      "locations": [
+        "verify_g5_surgical.py:L959-L969",
+        "W121_G5_SURGICAL.md:L64"
+      ],
+      "summary": "Computed `C_mix = 1634.30` from a deterministic fixed-gain F_e-kernel perturbation rather than the Kallianpur-Striebel conditional-mean cross-derivative d/d(theta_1) Cov_{pi}(Y~, B_t(theta_1)) (repaired uncentered <= 3248.062, canonical-Q <= 22747.99)."
+    },
+    {
+      "id": "W121-D",
+      "severity": "MODERATE",
+      "locations": [
+        "verify_g5_surgical.py:L686,L736-L745,L771-L784,L941-L949,L957"
+      ],
+      "summary": "Three proof-level slips in [OPEN-SURGICAL-1] k=2..24 Lipschitz boxes (multiplying dg1n_hi/dg2n_hi/L_bt2_v by e_u despite sup e^{ae*w}|gam1_n|>=2.59x ||gam1_n||_inf; wrong L^1 norm ||Ke0||_L1 < ||gam1_n||_L1 in L_bt3_v; |1-e1| vs |e^{-av}-e1| on R1), plus minor missing eps*C_P1^2*||dR1||_F in G_boot and omitted c_norm in triangle-inequality C_r_lin. Repaired via exact closed-form k=1,2 + direct 2D iv-box inclusion."
+    },
+    {
+      "id": "W121-E",
+      "severity": "MODERATE",
+      "locations": [
+        "verify_g5_surgical.py:L1038-L1046"
+      ],
+      "summary": "Copied fixed-gain W61 `term_sf` (omitting |mu_x(eps) - mu_x(0)| and nonlinear KS covariance shift P_t^{KS,eps}-P^*) and W97's unproved non-Gaussian Girsanov weight e^{-2*alpha_e*|t-S|} in `term_tail_full`. Repaired via (B,W)-coupled conditional-orthogonality KS shortfall bound and Regime II 3-cycle washout localization."
+    }
+  ],
+  "surgical_repair_closures": {
+    "regime_I_Tw35_Loff26_Lon44": {
+      "3e-11": {
+        "eps": "3e-11",
+        "term_lin_net_iv": {
+          "lo": "-6.488739407911604e-15",
+          "hi": "-6.405972092329223e-15"
+        },
+        "term_sf_ks_hi": "2.3669378827072e-15",
+        "term_kl_direct_hi": "2.7234254822843e-21",
+        "term_pinsker_WA_hi": "1.51282120656e-15",
+        "term_cross_L4_hi": "5.4739431969125e-15",
+        "dUB_L4_iv": {
+          "lo": "2.864965601693584e-15",
+          "hi": "2.947732917275966e-15"
+        },
+        "UB_W5_L4_iv": {
+          "lo": "0.010982803851379164966",
+          "hi": "0.010982803851379247733"
+        },
+        "beats_UB_W53": false
+      },
+      "1e-11": {
+        "eps": "1e-11",
+        "term_lin_net_iv": {
+          "lo": "-2.162913135970535e-15",
+          "hi": "-2.135324030776408e-15"
+        },
+        "term_sf_ks_hi": "3.914544331672e-16",
+        "term_kl_direct_hi": "3.0260283136493e-22",
+        "term_pinsker_WA_hi": "1.901024767504e-16",
+        "term_cross_L4_hi": "9.4385716837032e-16",
+        "dUB_L4_iv": {
+          "lo": "-6.374987550797786e-16",
+          "hi": "-6.099096498856514e-16"
+        },
+        "UB_W5_L4_iv": {
+          "lo": "0.010982803851375662501",
+          "hi": "0.01098280385137569009"
+        },
+        "beats_UB_W53": true
+      },
+      "5e-12": {
+        "eps": "5e-12",
+        "term_lin_net_iv": {
+          "lo": "-1.081456567985267e-15",
+          "hi": "-1.067662015388204e-15"
+        },
+        "term_sf_ks_hi": "2.0625285977283e-16",
+        "term_kl_direct_hi": "7.5650707841231e-23",
+        "term_pinsker_WA_hi": "6.0947459610906e-17",
+        "term_cross_L4_hi": "3.1135675001506e-16",
+        "dUB_L4_iv": {
+          "lo": "-5.028994229357654e-16",
+          "hi": "-4.891048703387018e-16"
+        },
+        "UB_W5_L4_iv": {
+          "lo": "0.010982803851375797101",
+          "hi": "0.010982803851375810895"
+        },
+        "beats_UB_W53": true
+      }
+    },
+    "regime_II_unconditional_3cyc_Loff34_Lon44": {
+      "L_off": "34.0",
+      "L_on": "44.0",
+      "L_per": "78.0",
+      "w_bar": "7/13",
+      "T_half_3cyc": "117.0",
+      "s1_trunc_ge44_ub": "1.296574324e-7",
+      "s1_3cyc_certified_iv": {
+        "lo": "-0.000437128116709141513",
+        "hi": "-0.000432270617645249811"
+      },
+      "rows": {
+        "3e-13": {
+          "eps": "3e-13",
+          "term_lin_3cyc_iv": {
+            "lo": "-7.061300346839978e-17",
+            "hi": "-6.98283305426942e-17"
+          },
+          "term_sf_ks_hi": "2.223470941083e-19",
+          "term_kl_direct_hi": "9.1040223264933e-24",
+          "term_pinsker_WA_hi": "1.0290610596791e-18",
+          "term_cross_L4_hi": "5.7226151464294e-17",
+          "term_3cyc_washout_loc_hi": "1.5190339690467e-22",
+          "dUB_L4_iv": {
+            "lo": "-1.213528284289904e-17",
+            "hi": "-1.135060991719346e-17"
+          },
+          "UB_W5_L4_iv": {
+            "lo": "0.0109828038513762878647172",
+            "hi": "0.0109828038513762886493901"
+          },
+          "beats_UB_W53": true
+        },
+        "2e-13": {
+          "eps": "2e-13",
+          "term_lin_3cyc_iv": {
+            "lo": "-4.707533564559986e-17",
+            "hi": "-4.655222036179613e-17"
+          },
+          "term_sf_ks_hi": "9.8879378512054e-20",
+          "term_kl_direct_hi": "4.0462321451081e-24",
+          "term_pinsker_WA_hi": "4.6380646145724e-19",
+          "term_cross_L4_hi": "2.9912211674736e-17",
+          "term_3cyc_washout_loc_hi": "1.5190339690467e-22",
+          "dUB_L4_iv": {
+            "lo": "-1.660028218126523e-17",
+            "hi": "-1.607716689746151e-17"
+          },
+          "UB_W5_L4_iv": {
+            "lo": "0.0109828038513762833997178",
+            "hi": "0.0109828038513762839228331"
+          },
+          "beats_UB_W53": true
+        },
+        "1e-13": {
+          "eps": "1e-13",
+          "term_lin_3cyc_iv": {
+            "lo": "-2.353766782279993e-17",
+            "hi": "-2.327611018089807e-17"
+          },
+          "term_sf_ks_hi": "2.4798749154305e-20",
+          "term_kl_direct_hi": "1.011558036277e-24",
+          "term_pinsker_WA_hi": "1.187416905078e-19",
+          "term_cross_L4_hi": "9.8673499820889e-18",
+          "term_3cyc_washout_loc_hi": "1.5190339690467e-22",
+          "dUB_L4_iv": {
+            "lo": "-1.352662448609394e-17",
+            "hi": "-1.326506684419208e-17"
+          },
+          "UB_W5_L4_iv": {
+            "lo": "0.0109828038513762864733755",
+            "hi": "0.0109828038513762867349332"
+          },
+          "beats_UB_W53": true
+        },
+        "3e-14": {
+          "eps": "3e-14",
+          "term_lin_3cyc_iv": {
+            "lo": "-7.061300346839978e-18",
+            "hi": "-6.98283305426942e-18"
+          },
+          "term_sf_ks_hi": "2.3276249157883e-21",
+          "term_kl_direct_hi": "9.1040223264933e-26",
+          "term_pinsker_WA_hi": "1.1177360190234e-20",
+          "term_cross_L4_hi": "1.4374559333981e-18",
+          "term_3cyc_washout_loc_hi": "1.5190339690467e-22",
+          "dUB_L4_iv": {
+            "lo": "-5.610187433898687e-18",
+            "hi": "-5.531720141328129e-18"
+          },
+          "UB_W5_L4_iv": {
+            "lo": "0.0109828038513762943898126",
+            "hi": "0.0109828038513762944682799"
+          },
+          "beats_UB_W53": true
+        }
+      }
+    }
+  },
+  "elapsed_s": 22.3602
+}

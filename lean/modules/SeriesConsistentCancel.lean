@@ -3,11 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Series-Consistent Common-Benchmark Cancellation (Lean Module #51)
+# Series-Consistent Common-Benchmark Cancellation
 
 Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the exact
-series-consistent common-benchmark cancellation theorem from
-`wave104-t4ppg3-candset-lp/W104_CANDSET_LP.md` (`T4PP-G3`, `8/8` strictly `< 0`):
+series-consistent common-benchmark cancellation theorem (`8/8` strictly `< 0`):
 
 1. **Finite Group/Series Mean & Within-Series Demeaning:**
    - For any finite nonempty group/series `s : Finset ι` and any common benchmark
@@ -37,9 +36,8 @@ series-consistent common-benchmark cancellation theorem from
    - Constructive 2-class counterexample showing that non-series-consistent
      benchmark assignment (`R₁ ≠ R₂`) breaks cancellation.
 
-5. **Verified Wave 104 `T4PP-G3` `8/8` Strictly-Negative Anchors:**
-   - Exact rational interval certificates from
-     `wave104-t4ppg3-candset-lp/w104_candset_lp.json` for both
+5. **Verified `8/8` Strictly-Negative Anchors:**
+   - Exact rational interval certificates for both
      `series_consistent_cancel_fb_p5_p95` (`8/8 < 0`) and
      `pure_candset_series_consistent_lp` (`8/8 < 0`).
 
@@ -419,7 +417,7 @@ theorem non_consistent_benchmark_breaks_cancellation :
   rw [hlhs, hrhs]
   norm_num
 
-/-! ## Section 5: Verified Wave 104 `T4PP-G3` `8/8` Strictly-Negative Anchors -/
+/-! ## Section 5: Verified `8/8` Strictly-Negative Anchors -/
 
 /-- Exact rational interval record `(lo, hi)` with `lo ≤ hi`. -/
 structure BoundInterval where
@@ -430,7 +428,7 @@ structure BoundInterval where
 /-- Strict negativity predicate for a Manski / LP coefficient bound interval. -/
 def strictlyNeg (I : BoundInterval) : Prop := I.hi < 0
 
-/-- Wave 104 `series_consistent_cancel_fb_p5_p95` intervals from `w104_candset_lp.json`. -/
+/-- Certified `series_consistent_cancel_fb_p5_p95` intervals. -/
 def w104_cancel_broad_bond_5Y : BoundInterval := ⟨-12016 / 10000, -8790 / 10000, by norm_num⟩
 def w104_cancel_broad_bond_10Y : BoundInterval := ⟨-12271 / 10000, -8237 / 10000, by norm_num⟩
 def w104_cancel_broad_eq_5Y : BoundInterval := ⟨-11593 / 10000, -10107 / 10000, by norm_num⟩
@@ -440,7 +438,7 @@ def w104_cancel_style_bond_10Y : BoundInterval := ⟨-9703 / 10000, -9703 / 1000
 def w104_cancel_style_eq_5Y : BoundInterval := ⟨-10696 / 10000, -10672 / 10000, by norm_num⟩
 def w104_cancel_style_eq_10Y : BoundInterval := ⟨-10330 / 10000, -10306 / 10000, by norm_num⟩
 
-/-- All 8 `T4PP-G3` checks under `series_consistent_cancel_fb_p5_p95` lie strictly below `0`. -/
+/-- All 8 checks under `series_consistent_cancel_fb_p5_p95` lie strictly below `0`. -/
 theorem w104_all_8_cancel_strictly_neg :
     strictlyNeg w104_cancel_broad_bond_5Y ∧
     strictlyNeg w104_cancel_broad_bond_10Y ∧
@@ -457,7 +455,7 @@ theorem w104_all_8_cancel_strictly_neg :
     w104_cancel_style_eq_5Y w104_cancel_style_eq_10Y
   norm_num
 
-/-- Wave 104 `pure_candset_series_consistent_lp` (`0` fallback) intervals from `w104_candset_lp.json`. -/
+/-- Certified `pure_candset_series_consistent_lp` (`0` fallback) intervals. -/
 def w104_pure_broad_bond_5Y : BoundInterval := ⟨-12016 / 10000, -8791 / 10000, by norm_num⟩
 def w104_pure_broad_bond_10Y : BoundInterval := ⟨-12271 / 10000, -8237 / 10000, by norm_num⟩
 def w104_pure_broad_eq_5Y : BoundInterval := ⟨-13326 / 10000, -8370 / 10000, by norm_num⟩
@@ -467,7 +465,7 @@ def w104_pure_style_bond_10Y : BoundInterval := ⟨-11430 / 10000, -8034 / 10000
 def w104_pure_style_eq_5Y : BoundInterval := ⟨-15470 / 10000, -5963 / 10000, by norm_num⟩
 def w104_pure_style_eq_10Y : BoundInterval := ⟨-14766 / 10000, -5883 / 10000, by norm_num⟩
 
-/-- All 8 `T4PP-G3` checks under `pure_candset_series_consistent_lp` (`0` fallback) lie strictly below `0`. -/
+/-- All 8 checks under `pure_candset_series_consistent_lp` (`0` fallback) lie strictly below `0`. -/
 theorem w104_all_8_pure_strictly_neg :
     strictlyNeg w104_pure_broad_bond_5Y ∧
     strictlyNeg w104_pure_broad_bond_10Y ∧

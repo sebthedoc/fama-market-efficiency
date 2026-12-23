@@ -1,8 +1,8 @@
 /-
-# Track D4: Law III Sequential Entry (SPE) vs. Simultaneous Pure & Symmetric Mixed Nash
+# Law III Sequential Entry (SPE) vs. Simultaneous Pure & Symmetric Mixed Nash
 
 Standalone end-to-end Lean 4 formalization of the observed-entry equilibrium-selection
-results in `Theorem T(E)` (Wave 2 `SPE_VS_NASH.md`):
+results in `Theorem T(E)`:
 
 ## Economic primitives
 - Finite pool size `N : ℕ` with `2 ≤ N`.
@@ -56,7 +56,7 @@ with no `sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`,
 -/
 import Mathlib
 
-namespace Fama.TrackD.LawIIISPE
+namespace Fama.LawIIISPE
 
 open Set
 
@@ -788,4 +788,4 @@ theorem lawIII_spe_headline (g : EntryGameN) :
       fun _ hz => Vspe_lt_V2mix_iff hz,
       fun _ hz => V2mix_lt_Vspe_iff hz⟩
 
-end Fama.TrackD.LawIIISPE
+end Fama.LawIIISPE

@@ -2,30 +2,30 @@ import Mathlib
 
 set_option autoImplicit false
 
-namespace Wave53.CoerciveEnergyBall
+namespace Fama.CoerciveEnergyBall
 
 /-!
-# Wave 53 — Formal Algebraic Cores of Wave 51 (Kneser–Fan, Gate 1 Energy Ball, Regime C Geometric Series)
+# Formal Algebraic Cores (Kneser–Fan, Energy Ball, Regime C Geometric Series)
 
-Formalizes the three core algebraic arguments from `wave51-kneser-coercive/W51_KNESER_COERCIVE_PROOFS.md`:
-1. **V21-02 (P0) — Blind-spot pushforward non-injectivity:**
+Formalizes three core algebraic arguments:
+1. **Blind-spot pushforward non-injectivity:**
    Why the strategy-mixture space `Δ(Fin 4)` equipped with the weak topology induced by contracts
    is non-Hausdorff (two distinct probability distributions `λ_A ≠ λ_B` with `TV(λ_A, λ_B) = 1`
    map to the exact same observable triple `Ψ(λ_A) = Ψ(λ_B)` and yield identical payoffs for
    every contract `F`), while the product norm `‖·‖_E` on the Banach image `K` is strictly Hausdorff.
-2. **V21-05a (P1) — Gate 1 Coercive `L²` Energy Ball (Variants 1 & 2):**
+2. **Coercive `L²` Energy Ball (Variants 1 & 2):**
    - Variant 1 (`B_H^+`-charged net payoff `g̃_H ≥ -C - z`): `E ≤ 2*T*H*(G + C + z) + 2*T*h*V_0`.
    - Variant 2 (uncharged gross payoff `g_H ≥ -C - z`): `E ≤ 2*T*H*(G + C_flow + C + z) + 2*T*h*V_0`.
    - Capacity-independent constant `2*T*h = b_w² / (2*a)`.
    - Zero-loss candidate inclusion and linear-in-`H` Young-convolution control ball upgrade.
-3. **V21-05b (P1) — Regime C Chained Geometric Series Bound:**
+3. **Regime C Chained Geometric Series Bound:**
    - Exact closed form `∑ j ∈ Finset.range K, r^(j + 1) = r * (1 - r^K) / (1 - r)`.
    - Bounds `≤ r / (1 - r)` (for `0 ≤ r < 1`) and `< r / (1 - r)` (for `0 < r < 1`).
    - Chained filter-mismatch bound `≤ K * E_per / (1 - r)`.
    - Witness 5 exponential specialization at `r = Real.exp (-2 * a * Δ_a)` and `a = 3/10, Δ_a = 10`.
 -/
 
-/-! ## Section 1: V21-02 (P0) — Blind-Spot Pushforward Non-Injectivity & Hausdorff Image `K` -/
+/-! ## Section 1: Blind-Spot Pushforward Non-Injectivity & Hausdorff Image `K` -/
 
 /-- A probability distribution on `Fin 4`. -/
 def IsProbDist4 (μ : Fin 4 → ℚ) : Prop :=
@@ -161,7 +161,7 @@ theorem blindSpot_contract_eq {m n : ℕ} (pure : Fin 4 → ObsTriple m n)
     contractEval F_flow F_mark (pushforward pure lambdaB) := by
   rw [blindSpot_pushforward_eq pure h]
 
-/-- Canonical Wave 51 §1.5 numerical witness:
+/-- Canonical numerical witness:
     non-trivial observable profile with nonzero `dp` on pure strategies `0` and `2`,
     exact blind-spot equivalence, and exact zero-gap saddle value `R* = 9/50`. -/
 noncomputable def w51Pure : Fin 4 → ObsTriple 1 1 :=
@@ -193,9 +193,9 @@ theorem w51_blindSpot_saddle_exact :
   · simp [contractEval, pushforward, w51Pure, Fin.sum_univ_four, lambdaB]
     norm_num
 
-/-! ## Section 2: V21-05a (P1) — Gate 1 Coercive `L²` Energy Ball (Variants 1 & 2) -/
+/-! ## Section 2: Coercive `L²` Energy Ball (Variants 1 & 2) -/
 
-/-- Exact Gate 1 gross deviation gain `g_H(x) = G + h*(V_0 - y_H²)/H - E/(2*T*H) + B_H/H`. -/
+/-- Exact gross deviation gain `g_H(x) = G + h*(V_0 - y_H²)/H - E/(2*T*H) + B_H/H`. -/
 noncomputable def gGross (G h V0 yH_sq E B_H T H : ℝ) : ℝ :=
   G + h * (V0 - yH_sq) / H - E / (2 * T * H) + B_H / H
 
@@ -306,7 +306,7 @@ theorem w5_variant1_strictly_tighter_than_variant2
   have hpos : 0 < 2 * T * H * C_flow := by positivity
   linarith
 
-/-! ## Section 3: V21-05b (P1) — Regime C Chained Geometric Series Bound -/
+/-! ## Section 3: Regime C Chained Geometric Series Bound -/
 
 /-- Exact closed form for the shifted geometric sum `∑_{j=0}^{K-1} r^(j+1)`. -/
 theorem geom_shift_sum_eq (r : ℝ) (hr : r ≠ 1) (K : ℕ) :
@@ -395,4 +395,4 @@ theorem witness5_a03_da10_bound (K : ℕ) :
   rw [h] at hbound
   exact hbound
 
-end Wave53.CoerciveEnergyBall
+end Fama.CoerciveEnergyBall

@@ -1,0 +1,49 @@
+======================================================================================
+STRICT OUTWARD-ROUNDED mpmath.iv CERTIFICATION OF GLOBAL 2-POLE & 3-POLE UB
+Witness 5: C = 0.05, I = [0.18, 0.22], tau = 0.10, a = 0.3, Sigma = 1, k = 0.05
+======================================================================================
+
+--- A. GLOBAL FAST 2-POLE FILTERED-MU (mpmath.iv, dps=80) ---
+Parameters: b = 2.036760, c2 = 0.055158, gamma = 12.6996
+Krawczyk CARE PASSED: pt_res=1.2586e-120, max|R(K)|=2.256e-79, PD & Hurwitz verified
+  sf = [0.00040813134538447, 0.00040813134538447]
+  M  = [0.2115720122490361, 0.2115768781687174]
+  UB (200k panels)  = [0.0109867319578362764, 0.0109869752538203432]
+  STRICT CEIL (16d) = 0.0109869752538204   (vs W51 1D u*: -6.2977719e-6)
+
+--- B. GLOBAL 3-POLE PARALLEL FILTERED-MU (mpmath.iv, dps=80) ---
+Parameters: b = 2.043184, c1 = -0.114606, c2 = 0.144133, g1 = 2.049553, g2 = 4.391544
+Point Newton residual ||R(p_tilde)||_inf = 1.9363e-121
+Krawczyk 6x6 CARE PASSED: K(X) subsetneq int(X) strictly for all 6 components!
+  Sylvester PD minors: d1=0.4157098844, d2=0.02464225602, d3=0.0001692132556 > 0
+  Routh-Hurwitz Fe:    a2=8.546770678, a1=22.64818098, a0=18.85025309, a2*a1-a0=174.718556 > 0
+  Max CARE box width = 6.85243e-81, max |R(K)| = 7.64309e-80 (0 in R(K) verified)
+  mu_x = [0.8663567794992583, 0.8663567794992583]
+  x_sq = [1.805673677724454, 1.805673677724454]
+  sf   = [0.0004121204091491986, 0.0004121204091491986]
+  var_cond(3p) = [0.2471411579480802, 0.2471411579480802]
+  var_diff     = [0.03323965629966766, 0.03323965629966766]
+  Independent mpmath.quad (dps=40) check: |dnk| = 1.6138e-41, |dcr| = 6.4076e-42
+  Rel eigs: lam1 = 2.38253270007, lam2 = 0.811833652427
+  M(3p, 0.22) (200k) = [0.211408800471970839, 0.211413668844541536]
+  UB(3p, 0.22)       = [0.0109825604327477405, 0.0109828038513762754]
+  STRICT CEIL (16d)  = 0.0109828038513763   (vs W51 1D u*: -1.0469174e-5)
+  STRICT CEIL (12d)  = 0.010982803852
+
+Endpoint check v = 0.18 (5k): UB(3p, 0.18) = [0.01390533917, 0.01391509732]
+
+======================================================================================
+FINAL CERTIFIED WITNESS 5 UPPER-BOUND PROGRESSION (mpmath.iv, dps = 80)
+======================================================================================
+Pure 1D x^w baseline:     UB <= 0.0113903941123224  (ratio 2.3540341x)
+1D x^u* baseline:         UB <= 0.0109932730257588  (ratio 2.2719617x)
+2-pole slow loc: UB <= 0.0109924682367044  (see verify_ou_2pole_ub.out)
+2-pole GLOBAL:   UB <= 0.0109869752538204  (ratio 2.2706601x)
+3-pole GLOBAL:   UB <= 0.0109828038513763  (ratio 2.269798x)
+3-pole vs 1D x^u* (ceil):     -1.046917438e-5  (-0.0952326%)
+3-pole vs pure 1D x^w (ceil):     -0.0004075902609  (-3.57837%)
+Width (W42 / W53-3p):         0.00614413379043
+LB share of UB:               44.05678%
+Elapsed wall time:            158.8s
+
+ALL ASSERTIONS PASSED (exit 0).

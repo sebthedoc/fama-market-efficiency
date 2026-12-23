@@ -5,7 +5,7 @@ set_option autoImplicit false
 namespace InvisibleRentCore
 
 /-!
-# Invisible Rent Instability Core (`D01-D03`)
+# Invisible Rent Instability Core
 
 Standalone Lean 4 formalization of:
 1. Stationary payoff `c(V)` and `J_T(V)`, optimal committed capacity `Tstar(V)`,
@@ -15,7 +15,7 @@ Standalone Lean 4 formalization of:
    and strict local improvement (invisible rent instability).
 3. Witness 5 (`Sig = 1, a = 3/10, σz = 1, k = 1/20, f = 1/5`) exact rational
    brackets and lower-vs-upper comparison without floating point.
-4. `D02` stability identity, quadratic deficit algebra (Cauchy-Schwarz and
+4. stability identity, quadratic deficit algebra (Cauchy-Schwarz and
    Pythagorean closeness), and global strong concavity bound for `F_red''`.
 -/
 
@@ -582,7 +582,7 @@ noncomputable def F_red (SigH a σz T k u : ℝ) : ℝ :=
 noncomputable def J_H (u v T k ΔCS : ℝ) : ℝ :=
   u - u ^ 2 / (2 * T * v) - k * T - ΔCS / (2 * T)
 
-/-- Exact `D02` stability identity. -/
+/-- Exact stability identity. -/
 theorem d02_stability_identity {SigH a σz T k u v ΔCS ΔJ J_star : ℝ}
     (ha : a ≠ 0) (hT : T ≠ 0) (hσ : σz ≠ 0)
     (hv : v ≠ 0) (hvH : vH SigH a σz u ≠ 0)
@@ -601,7 +601,7 @@ theorem d02_stability_identity {SigH a σz T k u v ΔCS ΔJ J_star : ℝ}
     field_simp [this]
   nlinarith [hdiff']
 
-/-- Nonnegativity of the third term in the `D02` stability identity. -/
+/-- Nonnegativity of the third term in the stability identity. -/
 theorem d02_third_term_nonneg {a T σz u v vH_val ΔJ : ℝ}
     (ha : 0 < a) (hT : 0 < T) (hσ : 0 < σz)
     (hv : 0 < v) (hvH : 0 < vH_val) (hΔJ : 0 ≤ ΔJ) :
@@ -736,7 +736,7 @@ theorem F_red_second_deriv_le {SigH a σz T u : ℝ}
     _ ≤ (2 * a * SigH / T) * (SigH + 3 * u ^ 2 / σz ^ 2) / (SigH - u ^ 2 / σz ^ 2) ^ 3 := by
         exact div_le_div_of_nonneg_right hnum_le hd3_pos.le
 
-/-- Semantic witness for `D02` stability decomposition with concrete positive parameters. -/
+/-- Semantic witness for stability decomposition with concrete positive parameters. -/
 theorem d02_stability_witness_pos :
     let SigH : ℝ := 1
     let a : ℝ := 3 / 10

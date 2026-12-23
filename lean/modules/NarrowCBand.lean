@@ -3,10 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 63 — NarrowCBand (29th Standalone Lean 4 Module)
+# NarrowCBand
 
-Self-contained Lean 4 formalization over `ℝ` and `ℚ` capturing the exact algebraic core of
-`wave60-narrow-c-band/W60_NARROW_C_BAND.md`:
+Self-contained Lean 4 formalization over `ℝ` and `ℚ` of the narrow-`C` budget band
+and effective trading horizon:
 
 1. **Effective trading horizon `T_eff(C) = T * σ_z² / (σ_z² + C * T)`:**
    - Strict positivity for `T > 0`, `σ_z² > 0`, `C ≥ 0`.
@@ -17,8 +17,8 @@ Self-contained Lean 4 formalization over `ℝ` and `ℚ` capturing the exact alg
      `(β² / (2 * σ_z²)) * (σ_z² * (l_u - l_v)² / (2 * (a + l_v * β))) = β² * (l_u - l_v)² / (4 * (a + l_v * β))`.
 
 2. **Exact Witness 5 budget regime ordering in exact rational arithmetic (`ℚ`):**
-   - Representative rationals and outward-rounded rational intervals taken directly from
-     `wave60-narrow-c-band/verify_narrow_c_band.out` (`mpmath.iv`, `iv.dps = 50`).
+   - Representative rationals and outward-rounded rational intervals certified via
+     50-digit interval arithmetic (`mpmath.iv`, `iv.dps = 50`).
    - Exact strict ordering:
      `0 < C_min < K_vis < C_flow(0.22) < C_flow(0.20) < C_flow(0.18) < G_inv < G_vis`.
    - Exact strict interval separation (`hi_i < lo_{i+1}`) and universal lifting lemma to `ℝ`.
@@ -42,7 +42,7 @@ Self-contained Lean 4 formalization over `ℝ` and `ℚ` capturing the exact alg
 Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, zero `unsafe`, zero `extern`.
 -/
 
-namespace Wave63
+namespace Fama
 namespace NarrowCBand
 
 /-! ## Section 1: Effective Trading Horizon `T_eff(C)` & Flow-KL Identity -/
@@ -116,7 +116,7 @@ theorem T_eff_lt_sig2_div_C {T sig2 C : ℝ} (hT : 0 < T) (hsig : 0 < sig2) (hC 
   rw [lt_div_iff₀ hC]
   linarith [mul_T_eff_lt_sig2 hT hsig hC.le]
 
-/-- Exact quadratic execution-cost shift identity from W60 §3.1:
+/-- Exact quadratic execution-cost shift identity:
 `1 / (2 * T_eff(C)) = 1 / (2 * T) + C / (2 * σ²)`. -/
 theorem inv_two_T_eff_eq {T sig2 C : ℝ} (hT : 0 < T) (hsig : 0 < sig2) (hC : 0 ≤ C) :
     1 / (2 * T_eff T sig2 C) = 1 / (2 * T) + C / (2 * sig2) := by
@@ -166,7 +166,7 @@ theorem K_flow_at_invisible {sig2 l_u l_v a : ℝ}
 
 /-! ## Section 2: Exact Witness 5 Budget Regime Ordering in `ℚ` -/
 
-/-- Exact rational representative values from `wave60-narrow-c-band/verify_narrow_c_band.out`
+/-- Exact rational representative values certified via 50-digit interval arithmetic
 (`mpmath.iv`, `iv.dps = 50`). -/
 def C_min_q      : ℚ := 2641654606032383928782301 / 10 ^ 27
 def K_vis_q      : ℚ := 3045907048127494136161245 / 10 ^ 27
@@ -177,7 +177,7 @@ def G_inv_q      : ℚ := 1014869585855917241669531 / 10 ^ 25
 def G_vis_q      : ℚ := 1041286131916241080957354 / 10 ^ 25
 
 /-- Outward-rounded rational interval endpoints `[lo, hi]` strictly bracketing each certified
-`mpmath.iv` enclosure in `verify_narrow_c_band.out`. -/
+`mpmath.iv` enclosure. -/
 def C_min_lo      : ℚ := 2641654606032383928782300 / 10 ^ 27
 def C_min_hi      : ℚ := 2641654606032383928782302 / 10 ^ 27
 def K_vis_lo      : ℚ := 3045907048127494136161244 / 10 ^ 27
@@ -325,7 +325,7 @@ theorem K_quad_abs_little_o (c v : ℝ) :
   rw [heq]
   exact hbound u hlo hhi
 
-/-- Local linear dominance corollary (W60 §3.3):
+/-- Local linear dominance corollary:
 for any positive linear marginal slope `m > 0` (e.g., `J'(v) - z * c_M(β) > 0`), any finite
 flow-KL penalty weight `C ≥ 0`, and any quadratic coefficient `c ≥ 0`, there exists `δ > 0`
 such that for all `u ∈ (v, v + δ)`, `C * K_quad c v u < m * (u - v)`. -/
@@ -383,7 +383,7 @@ def w5_T_comm_q : ℚ := 7506678664573357212820147 / 10 ^ 24
 def w5_J_prime_v_q : ℚ := 1345382764891052 / 10 ^ 15
 
 /-- Witness 5 semantic witness: at `C = 0.02`, `T_eff(0.02)` lies in `(6.52678, 6.52679)`
-(matching `W60_NARROW_C_BAND.md`: `6.5267886`) and satisfies `0.02 * T_eff(0.02) < 1`. -/
+(`≈ 6.5267886`) and satisfies `0.02 * T_eff(0.02) < 1`. -/
 theorem witness5_T_eff_at_002 :
     (652678 / 10 ^ 5 : ℝ) < T_eff (w5_T_comm_q : ℝ) 1 (1 / 50) ∧
     T_eff (w5_T_comm_q : ℝ) 1 (1 / 50) < (652679 / 10 ^ 5 : ℝ) ∧
@@ -434,4 +434,4 @@ theorem witness5_local_linear_dominance {C c : ℝ} (hC : 0 ≤ C) (hc : 0 ≤ c
   exact linear_term_dominates_K_quad hm hC hc
 
 end NarrowCBand
-end Wave63
+end Fama

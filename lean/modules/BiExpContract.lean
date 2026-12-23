@@ -9,11 +9,10 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic
 
 /-!
-# BiExpContract.lean — Module #30 (Wave 64)
+# BiExpContract.lean
 
 Standalone Lean 4 formalization of the bi-exponential contract algebra and
-first-order tangency structure from Carbon v26 §2.2.2 and
-`wave60-biexp-global-h2/verify_biexp_global_h2.py`.
+first-order tangency structure.
 
 ## Contents
 
@@ -85,7 +84,7 @@ theorem residual_var_shift_identity (τ2 Sig_th : ℝ) (k_x k_v : E) :
   rw [norm_sq_expand_around k_x k_v]
   ring
 
-/-- **Exact `‖k_x‖²` variance cancellation identity** (Carbon v26 §2.2.2):
+/-- **Exact `‖k_x‖²` variance cancellation identity**:
 If `s_x² = s_v² - 2 ⟨k_x - k_v, k_v⟩ - ‖k_x - k_v‖²` and `ρ_x² = ‖k_x - k_v‖²`,
 then `s_x² + ρ_x² = s_v² - 2 ⟨k_x - k_v, k_v⟩`, completely independent of `‖k_x‖²`. -/
 theorem exact_norm_kx_sq_cancellation
@@ -197,7 +196,7 @@ end VarianceCancellation
 
 section UniversalTangency
 
-/-- Affine inner-product profile from Carbon v26 §2.2.2:
+/-- Affine inner-product profile:
 `φ(α) = φ_0 + slope * (α - α_star)`. -/
 def phiAff (φ_0 slope α_star α : ℝ) : ℝ :=
   φ_0 + slope * (α - α_star)
@@ -257,7 +256,7 @@ theorem universal_first_order_tangency_1d
     simpa using hmul
   exact ⟨hgap0, hgap_d, hratio_d⟩
 
-/-- **Universal first-order tangency identity (Carbon v26 §2.2.2 affine-`φ` form)**:
+/-- **Universal first-order tangency identity (affine-`φ` form)**:
 Given `D(α) = den α (φ_0 + slope * (α - α_star))`, if `z_star = N / D(α_star)`
 with `D(α_star) ≠ 0` and the saddle FOC `HasDerivAt D 0 α_star` holds,
 then for **every** perturbation `ψ` whose `(α(ε), φ(ε))` path satisfies
@@ -367,8 +366,7 @@ end UniversalTangency
 
 section TwoParamSufficiency
 
-/-- Exact 2-parameter reduction of `Var_x(Z_2) = s_x² + ρ_x²`
-(matching `wave60-biexp-global-h2/verify_biexp_global_h2.py` lines 589–602):
+/-- Exact 2-parameter reduction of `Var_x(Z_2) = s_x² + ρ_x²`:
 Both `‖k_x^+‖² = L_0² / (2a)` and `‖k_x^-‖² = norm_minus2` cancel identically,
 leaving a linear function of `(ΔL_0, ΔI_v) = (L_0 - l_v, I_v - I_v0)` alone. -/
 theorem var_x_Z2_two_param
@@ -420,8 +418,7 @@ theorem cov_x_X1_Z2_from_inner_product
       h_orth_pm, h_orth_mp, h_ip_p, h_ip_m]
   ring
 
-/-- Direct algebraic 2-parameter formula for `Cov_x(X_1^*, Z_2)`:
-matches `verify_biexp_global_h2.py` lines 600–605. -/
+/-- Direct algebraic 2-parameter formula for `Cov_x(X_1^*, Z_2)`. -/
 theorem cov_x_X1_Z2_two_param
     (a d_v l_v c_p c_m β L_0 I_v : ℝ) :
     let I_v0 := l_v / (2 * d_v)
@@ -467,8 +464,7 @@ theorem two_param_linear_shift
   dsimp only
   refine ⟨by ring, by ring⟩
 
-/-- Exact 2-state Schur complement identity for the quadratic lower bound on
-`E[x²]` (`verify_biexp_global_h2.py` lines 610–617):
+/-- Exact 2-state Schur complement identity for the quadratic lower bound on `E[x²]`:
 If `detP = P11 * P22 - P12² > 0` and the 3×3 Gram determinant is nonnegative,
 then `Ex2_lb ≤ Ex2`. -/
 theorem schur_ex2_lower_bound

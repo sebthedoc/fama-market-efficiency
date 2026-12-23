@@ -1,5 +1,5 @@
 /-
-# Track D4: Law III N = 2 Observed-Entry Mixed-Equilibrium Limit
+# Law III N = 2 Observed-Entry Mixed-Equilibrium Limit
 
 Standalone end-to-end Lean 4 prototype formalizing the symmetric two-insider
 observed-entry game and its market-efficiency (expected posterior variance)
@@ -32,7 +32,7 @@ with no `sorry`, `admit`, custom `axiom`, `native_decide`, or `unsafe`.
 -/
 import Mathlib
 
-namespace Fama.TrackD.LawIIIMixedLimit
+namespace Fama.LawIIIMixedLimit
 
 open Set Filter Topology
 
@@ -330,4 +330,4 @@ theorem lawIII_n2_observed_entry_headline (g : ObservedEntryGame) :
 
 end ObservedEntryGame
 
-end Fama.TrackD.LawIIIMixedLimit
+end Fama.LawIIIMixedLimit

@@ -3,15 +3,14 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 60 — H2GlobalMinimax (26th Lean 4 Module)
+# H2GlobalMinimax
 
 Self-contained Lean 4 formalization over `ℝ` addressing the remaining formal
-verification gaps identified in Carbon v26's referee verdict
-(`wave59-v26-build/CARBON_V26_TIER4PLUS_VERDICT.md`, §§2.1–2.3, §3.3):
+verification properties of the global minimax analysis:
 
 1. **Exact `beta_min(α)` frontier & global `∀ α : ℝ` theorem:**
    - Defines `beta_min (a d_v l_v ell0 α : ℝ)` directly over `ℝ` (eliminating
-     hardcoded 6-decimal rational `(α_k, β_k)` points from `#25`).
+     hardcoded 6-decimal rational `(α_k, β_k)` points from an earlier module).
    - Proves the uniform causal lower bound `√(a / (2 d_v²)) * |ell0| ≤ beta_min(α)`.
    - Proves the exact quadratic radical identity
      `α² + 4 s_v² beta_min(α)² = c₂ (α - m)² + r₀` with `c₂ > 0, r₀ > 0`,
@@ -21,8 +20,7 @@ verification gaps identified in Carbon v26's referee verdict
    - Proves globally for **all `α : ℝ`** (and every `ell0 ∈ [-3.724009, -3.724008]`):
      - `B_h2 (614 / 100) s_v_W5 α (beta_min a_W5 d_v_W5 l_v_W5 ell0 α) < B_W5`
      - `B_h2 7 s_v_W5 α (beta_min a_W5 d_v_W5 l_v_W5 ell0 α) < B_W5`
-   - Proves the exact `β_min(0.197597) > 0.943059` bound resolving Carbon's
-     §2.3.3 observation about `#25`'s `β5_W5 = 0.943059`.
+   - Proves the exact `β_min(0.197597) > 0.943059` bound on the earlier rounded value `β5_W5 = 0.943059`.
    - Proves the `(H+1)`-dimensional elliptical collapse bound showing
      `B_h2 (nu + H - 1) s_v α β → 0` as `H → ∞`.
 
@@ -51,7 +49,7 @@ verification gaps identified in Carbon v26's referee verdict
 Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, zero `unsafe`, zero `extern`.
 -/
 
-namespace Wave60
+namespace Fama
 namespace H2GlobalMinimax
 
 /-! ## Section 1: Exact `beta_min(α)` & Global `∀ α : ℝ` Theorem -/
@@ -73,7 +71,7 @@ noncomputable def beta_min (a d_v l_v ell0 α : ℝ) : ℝ :=
   Real.sqrt ((a / (2 * d_v ^ 2)) * ell0 ^ 2 +
     (d_v / (2 * l_v ^ 2)) * (α + l_v * ell0 / d_v) ^ 2)
 
-/-- Equivalence with the `W58_H2_2D_DICHOTOMY.md` form
+/-- Equivalence with the completed-square radical form
 `√((a / (2 d_v²)) * ell0² + 2 d_v * (α / (2 l_v) + ell0 / (2 d_v))²)`. -/
 theorem beta_min_eq_w58_form (a d_v l_v ell0 α : ℝ) (hdv : d_v ≠ 0) (hlv : l_v ≠ 0) :
     beta_min a d_v l_v ell0 α =
@@ -378,7 +376,7 @@ private theorem ell0_sq_bounds {ell0 : ℝ}
 for ANY `ell0` in the certified `mpmath` `dps = 50` enclosure `[-3.724009, -3.724008]`
 and **ALL `α : ℝ`**,
 `B_h2 (614 / 100) s_v_W5 α (beta_min a_W5 d_v_W5 l_v_W5 ell0 α) < B_W5`.
-(Eliminates Carbon v26 §2.3.3's critique of fixed 6-decimal rational points in `#25`!) -/
+(No fixed 6-decimal rational points are needed.) -/
 theorem witness5_B_h2_614_lt_B_W5_forall {ell0 : ℝ}
     (hlo : (-3724009 : ℝ) / 1000000 ≤ ell0)
     (hhi : ell0 ≤ (-3724008 : ℝ) / 1000000) :
@@ -496,7 +494,7 @@ theorem witness5_B_h2_7_lt_B_W5_forall {ell0 : ℝ}
     rw [s_v_W5_sq, witness5_K2_eq]
     norm_num
 
-/-- Exact resolution of Carbon v26 §2.3.3's observation on `#25`'s `β5_W5`:
+/-- Exact check of the rounded value `β5_W5`:
 the true Pareto-frontier value satisfies `0.943059 < beta_min(0.197597)` (by `9.53e-8`). -/
 theorem witness5_beta_min_at_alpha5_gt_beta5 {ell0 : ℝ}
     (_hlo : (-37240085 : ℝ) / 10000000 ≤ ell0)
@@ -778,7 +776,7 @@ theorem witness_jensen_strict_crossing :
 noncomputable def psi_R (R e : ℝ) : ℝ :=
   e * Real.exp (-e ^ 2 / (2 * R ^ 2))
 
-/-- Carbon v26 §2.3.1 `gaussodd` feedback family:
+/-- `gaussodd` feedback family:
 `φ_R(e) = e * exp(-e² / (2 R²)) - (1 + u₀ / R²)^(-3/2) * e`. -/
 noncomputable def phi_R (R u0 e : ℝ) : ℝ :=
   psi_R R e - (1 + u0 / R ^ 2) ^ (-(3 : ℝ) / 2) * e
@@ -875,4 +873,4 @@ theorem witness_gaussodd_at_sqrt_u0 {u0 : ℝ} (hu0 : 0 < u0) :
    fun e => abs_psi_R_le (Real.sqrt_pos.mpr hu0) e⟩
 
 end H2GlobalMinimax
-end Wave60
+end Fama

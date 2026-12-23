@@ -1,0 +1,41 @@
+==========================================================================================
+B14 STRICTLY ABOVE B_crit = 9.0164302058687536 (mpmath.iv + NumPy)
+Precision: iv.dps = 50, mp.dps = 60 | Benchmark: sigma=1, Sigma=1, a=0.25, k=0.1
+==========================================================================================
+
+[S1] BITANGENT GEOMETRY, ISOTONICITY OBSTRUCTION & ZERO-BETA CUTOFF B_q
+  B=10.00 | V_-=0.163799, V_+=0.241846, lam=1.738584 | g_lo=0.250000, g_ex=0.255069 (gap=+0.005069) | q_int=0.048326, beta_max(V_+)=+0.097548 ( 97.55% of bmax)
+  B=15.00 | V_-=0.144753, V_+=0.263331, lam=1.507490 | g_lo=0.166667, g_ex=0.195536 (gap=+0.028870) | q_int=0.068953, beta_max(V_+)=+0.051462 ( 77.19% of bmax)
+  B=20.00 | V_-=0.131795, V_+=0.277747, lam=1.376777 | g_lo=0.125000, g_ex=0.171599 (gap=+0.046599) | q_int=0.081589, beta_max(V_+)=+0.024114 ( 48.23% of bmax)
+  B=50.00 | V_-=0.094826, V_+=0.318001, lam=1.087094 | g_lo=0.050000, g_ex=0.144280 (gap=+0.094280) | q_int=0.112833, beta_max(V_+)=-0.039962 (-199.81% of bmax)
+  EXACT B_q (where q_int(V_+) = g_lo; no beta>=0 can restore G'(V_+) <= g_lo above B_q):
+    B_q in [26.8698859342, 26.869885934201]
+
+[S2] STATE-DEPENDENT beta(V) STORAGE Q(p) = G(V) - beta(V)*h(p) TEST
+  B=10.00:
+    frac_g=0.0 (G''=-0.000, bp=-0.0586): FAIL E=+6.478e+03, y-asym_coeff=+4.415e-01 > 0 [2pt_eq(1e-5,0.95)]
+    frac_g=0.5 (G''=-1.494, bp=-0.7810): FAIL E=+1.888e+04, y-asym_coeff=+1.682e+00 > 0 [2pt_av(0.1,0.9,5.0)]
+    frac_g=1.0 (G''=-2.987, bp=-1.5034): FAIL E=+3.568e+04, y-asym_coeff=+3.362e+00 > 0 [2pt_av(0.1,0.9,5.0)]
+  B=15.00:
+    frac_g=0.0 (G''=-0.000, bp=-0.2401): FAIL E=+2.785e+04, y-asym_coeff=+2.659e+00 > 0 [2pt_eq(1e-5,0.95)]
+    frac_g=0.5 (G''=-0.658, bp=-0.5866): FAIL E=+1.792e+04, y-asym_coeff=+1.666e+00 > 0 [2pt_av(0.1,0.9,5.0)]
+    frac_g=1.0 (G''=-1.316, bp=-0.9331): FAIL E=+2.598e+04, y-asym_coeff=+2.472e+00 > 0 [2pt_av(0.1,0.9,5.0)]
+  B=20.00:
+    frac_g=0.0 (G''=-0.000, bp=-0.3329): FAIL E=+3.876e+04, y-asym_coeff=+3.786e+00 > 0 [2pt_eq(1e-5,0.95)]
+    frac_g=0.5 (G''=-0.279, bp=-0.4877): FAIL E=+1.742e+04, y-asym_coeff=+1.652e+00 > 0 [2pt_av(0.1,0.9,5.0)]
+    frac_g=1.0 (G''=-0.557, bp=-0.6424): FAIL E=+2.102e+04, y-asym_coeff=+2.012e+00 > 0 [2pt_av(0.1,0.9,5.0)]
+
+[S3] CAUCHY-SCHWARZ IDENTITY & SKEWNESS-COUPLED STORAGE DOUBLE-SQUEEZE
+  Verified skew^2 <= V*Delta_J*(kurt-1) across 35 2-pt mixtures: max ratio = 0.945143 <= 1.000000
+  B=10.00 | c=0 @ y_cap: E=+6.070e+03 > 0 | c=0.01 @ y=0: E=+1.422e+01 > 0 | -0.05*log(1+sk^2): E=+2.323e+04 > 0
+  B=15.00 | c=0 @ y_cap: E=+6.097e+04 > 0 | c=0.01 @ y=0: E=+2.102e+01 > 0 | -0.05*log(1+sk^2): E=+9.959e+04 > 0
+  B=20.00 | c=0 @ y_cap: E=+1.586e+05 > 0 | c=0.01 @ y=0: E=+2.577e+01 > 0 | -0.05*log(1+sk^2): E=+2.272e+05 > 0
+
+[S4] CALIBRATED FINE-GRID NON-GAUSSIAN POLICY BENCHMARK (NO POLICY BEATS conc(H_B))
+  B=10.00 | grid_bias=+0.004927 | Poly adj=-0.002515 (|sk|=0.081) | AsymBB adj=-0.206613 (|sk|=0.155) -> BOTH BELOW
+  B=15.00 | grid_bias=+0.006757 | Poly adj=-0.003253 (|sk|=0.097) | AsymBB adj=-0.244326 (|sk|=0.162) -> BOTH BELOW
+  B=20.00 | grid_bias=+0.007864 | Poly adj=-0.003984 (|sk|=0.110) | AsymBB adj=-0.205858 (|sk|=0.163) -> BOTH BELOW
+
+==========================================================================================
+ALL W42 B14 ABOVE-B_CRIT VERIFICATIONS PASSED: 59 assertions (exit code 0).
+==========================================================================================

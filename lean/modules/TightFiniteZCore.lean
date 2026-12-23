@@ -1,9 +1,8 @@
 /-
   TightFiniteZCore.lean
-  Standalone Lean 4 formalization of the algebraic and analytic cores of Wave 35's
-  two Tier-4 results on Witness 5:
-    1. wave35-tight-finite-z  (W35_TIGHT_FINITE_Z_REPORT.md)
-    2. wave35-unrest-minimax  (W35_UNREST_MINIMAX_REPORT.md)
+  Standalone Lean 4 formalization of two Witness 5 finite-`z` and minimax results:
+    1. Tight finite-`z` second-order Taylor penalty and positivity criterion
+    2. Unrestricted two-regime converse minimax crossover
 
   Toolchain: leanprover/lean4:v4.36.0
   Hygiene:   autoImplicit false; zero sorry/admit/axiom/native_decide/unsafe/extern.
@@ -13,7 +12,7 @@ import Mathlib
 
 set_option autoImplicit false
 
-namespace Wave36TightFiniteZ
+namespace Fama.TightFiniteZ
 
 open Real Complex
 
@@ -655,4 +654,4 @@ theorem witness_crossover :
 #print axioms witness_strict_positivity
 #print axioms witness_crossover
 
-end Wave36TightFiniteZ
+end Fama.TightFiniteZ

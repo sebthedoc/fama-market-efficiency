@@ -49,8 +49,8 @@
     },
     "g3_ncsr_w99": {
       "path": "verification/w99_ncsr_205_merged.json",
-      "bytes": 1368228,
-      "sha256": "1697005428c02fefbfa78a74bbdef96ccf2767279805071e8bf6ef4b9c7b2b93",
+      "bytes": 1368160,
+      "sha256": "f68ef00d20ad50ffd89d20ec3ae7de513d1efd432af6ad73bbfccadfbb4ea596",
       "description": "Wave 99 merged 205-trust SEC Form N-CSR Broad/Style linkage baseline (Broad 90.32%, Style 76.66%)",
       "public_sanitized_copy": true
     },

@@ -3,21 +3,20 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Full-A Clawback Deterrence Dichotomy Core (Lean Module #43, Wave 99 Patched)
+# Full-A Clawback Deterrence Dichotomy Core
 
 Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the abstract
 clawback deterrence margin duality, exhaustive Branch 1A / Branch 1B
-dichotomy, curvature sign-flip fix, and indefinite-score divergence obstruction
-for `T4P-G1`.
+dichotomy, curvature sign-flip fix, and indefinite-score divergence obstruction.
 
-**Wave 99 Patch Summary (fixing semantic bridge defects M1 & M2 from `W99_BRIDGE_LEAN_43_45.md`):**
-- **M1:** Added explicit Radon–Nikodym nonnegativity hypothesis `hL0 : ∀ i, 0 ≤ L i`
+**Modelling notes:**
+- Added explicit Radon–Nikodym nonnegativity hypothesis `hL0 : ∀ i, 0 ≤ L i`
   to both `fin_ceiling_attained` and `fin_single_deviation_dichotomy`. Replaced the
   invalid negative likelihood ratio witness (`p₀ = 1/10`, `L = (21, -11/9)`) in
   `w5_two_state_branch1A_attained` with the strictly valid nonnegative likelihood
   ratio `p₀ = 1/25, p₁ = 24/25`, `L = (21, 1/6)` (`L i ≥ 0` and `E₀[L] = 1` proved
   explicitly inside the theorem conclusion).
-- **M2:** Added `W95_FULL_A_DICHOTOMY.md` §5 specification Theorems:
+- Added specification Theorems:
   - **43.3** `curvature_sign_flip` (plus Witness 5 instance `w5_curvature_sign_flip`)
   - **43.4** `indefinite_score_both_signs_unbounded` (plus Witness 5 instance
     `w5_indefinite_score_both_signs_unbounded`).
@@ -27,8 +26,7 @@ for `T4P-G1`.
 (exact for `FinProb n`; does not formalize Lebesgue measurability, `L¹` integrability,
 `a.e.` equality, or `ess_sup` on general probability spaces). The finite-space
 theorems cover single deviations rather than uniform domination over infinite `A`.
-Witness 5 ratio anchors `3.0215`, `4.5107`, and `1.4427` trace to earlier waves
-(e.g. `wave90-t4p-esssup-div/`).
+Witness 5 ratio anchors `3.0215`, `4.5107`, and `1.4427` are certified rational inputs.
 
 All proofs use standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 No `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `extern`, or `sorryAx`.
@@ -338,7 +336,7 @@ def FinProb.toLinExp {n : ℕ} (P : FinProb n) : LinExp (Fin n) where
 def FinProb.prob {n : ℕ} (P : FinProb n) (A : Finset (Fin n)) : ℝ :=
   ∑ i ∈ A, P.p i
 
-/-- **Branch 1A Ceiling Attainability Theorem (Finite Space, M1-patched):**
+/-- **Branch 1A Ceiling Attainability Theorem (Finite Space):**
 For any valid Radon–Nikodym likelihood ratio (`hL0 : ∀ i, 0 ≤ L i`, `E[L] = 1`)
 whose peak excess `M = L i - 1 > 0` is attained on an event `A` of probability
 `p₀ = P.prob A > 0`, if `ΔG ≤ B * M`, then the bounded threshold clawback contract
@@ -395,7 +393,7 @@ theorem fin_ceiling_attained {n : ℕ} (P : FinProb n) (A : Finset (Fin n))
   · unfold margin
     rw [hEFL, sub_self]
 
-/-- **Sharp Single-Deviation Dichotomy (Finite Space, M1-patched):**
+/-- **Sharp Single-Deviation Dichotomy (Finite Space):**
 For any valid Radon–Nikodym likelihood ratio (`hL0 : ∀ i, 0 ≤ L i`, `E[L] = 1`)
 with `L i - 1 ≤ M` everywhere and `L - 1 = M > 0` attained on `A` with `P.prob A > 0`,
 for `ΔG > 0`, `B > 0`:
@@ -422,12 +420,12 @@ theorem fin_single_deviation_dichotomy {n : ℕ} (P : FinProb n) (A : Finset (Fi
       (fun i => (hFbd i).1) hFB
     linarith
 
-/-! ## Section 5: Curvature Sign Flip & Indefinite Score Divergence (W95 §5 Thms 43.3–43.4) -/
+/-! ## Section 5: Curvature Sign Flip & Indefinite Score Divergence (Theorems 43.3–43.4) -/
 
-/-- **Theorem 43.3 (`curvature_sign_flip`, W95 §5 / v30 bonus-sign KL defect fix):**
+/-- **Theorem (`curvature_sign_flip`, bonus-sign KL comparison):**
 For any contract with `E₀[F] = B > 0`, variance `V > 0`, and conditional second-moment
 ratio `R = E₀[F S²] / (B V)`:
-- v30 bonus-sign KL surrogate second derivative: `B * V * (R - 2)`
+- bonus-sign KL surrogate second derivative: `B * V * (R - 2)`
 - true clawback penalty second derivative: `-B * V * (R - 1)`.
 Whenever `R > 2`, the bonus-sign surrogate is strictly positive while the true
 clawback penalty curvature is strictly negative (i.e. aids deterrence). -/
@@ -436,7 +434,7 @@ theorem curvature_sign_flip (B V R : ℝ) (hB : 0 < B) (hV : 0 < V) (hR : 2 < R)
   have hBV : 0 < B * V := mul_pos hB hV
   exact ⟨mul_pos hBV (by linarith), by nlinarith⟩
 
-/-- **Theorem 43.4 (`indefinite_score_both_signs_unbounded`, W95 §5):**
+/-- **Theorem (`indefinite_score_both_signs_unbounded`):**
 For the indefinite score quadratic form `S₀(x, y) = q_xy x y + q_yy (y² - 1)` with
 `c_diag = q_xy + q_yy - c₁₁ - c₂₀ > 0` and `c_anti = q_xy - q_yy - c₁₁ + c₂₀ > 0`,
 both the diagonal branch `(t, t)` (`g₁ = +1`) and the anti-diagonal profitable
@@ -480,8 +478,7 @@ theorem inv_B_W5_rat_bracket :
     1 / B_W5_rat < (14351967 : ℝ) / 1000000 := by
   unfold B_W5_rat; norm_num
 
-/-- Pure `M_S` variance-deflation finite-amplitude ratio `3.0215 < 1 / B_W5_rat`
-(provenance: `wave90-t4p-esssup-div/`). -/
+/-- Pure `M_S` variance-deflation finite-amplitude ratio `3.0215 < 1 / B_W5_rat`. -/
 theorem var_deflation_ratio_lt_inv_B :
     (30215 : ℝ) / 10000 < 1 / B_W5_rat := by
   unfold B_W5_rat; norm_num
@@ -496,8 +493,8 @@ theorem indicator_half_ratio_lt_inv_B :
     (14427 : ℝ) / 10000 < 1 / B_W5_rat := by
   unfold B_W5_rat; norm_num
 
-/-- Witness 5 concrete instantiation of Theorem 43.3 (`curvature_sign_flip`):
-with `R_X2² ≈ 5.1760528106 > 2`, v30's bonus-sign surrogate is strictly positive while
+/-- Witness 5 concrete instantiation of Theorem (`curvature_sign_flip`):
+with `R_X2² ≈ 5.1760528106 > 2`, the bonus-sign surrogate is strictly positive while
 the true clawback penalty curvature is strictly negative. -/
 theorem w5_curvature_sign_flip :
     0 < B_W5_rat * 1 * ((5176052810 : ℝ) / 1000000000 - 2) ∧
@@ -505,8 +502,8 @@ theorem w5_curvature_sign_flip :
   curvature_sign_flip B_W5_rat 1 ((5176052810 : ℝ) / 1000000000)
     B_W5_rat_pos (by norm_num) (by norm_num)
 
-/-- Witness 5 concrete instantiation of Theorem 43.4 (`indefinite_score_both_signs_unbounded`):
-using W95 §3.2 certified anchors (`q_xy = 3.11348261`, `q_yy = 0.51993473`,
+/-- Witness 5 concrete instantiation of Theorem (`indefinite_score_both_signs_unbounded`):
+using certified anchors (`q_xy = 3.11348261`, `q_yy = 0.51993473`,
 `c₁₁ = -0.00120881`, `c₂₀ = -0.09704391`), both diagonal and anti-diagonal quadratic
 coefficients are strictly positive (`> 3.73` and `> 2.49`) and unbounded above. -/
 theorem w5_indefinite_score_both_signs_unbounded (K : ℝ) :
@@ -545,7 +542,7 @@ noncomputable def twoStateProb : FinProb 2 where
   p_sum := by
     rw [Fin.sum_univ_two]; norm_num
 
-/-- **Valid Radon–Nikodym Branch 1A Witness (M1-patched):**
+/-- **Valid Radon–Nikodym Branch 1A Witness:**
 On `twoStateProb` (`p = (1/25, 24/25)`), the strictly positive likelihood ratio
 `L = (21, 1/6)` satisfies `L i ≥ 0` everywhere, `E₀[L] = (1/25)*21 + (24/25)*(1/6) = 1`,
 peak excess `M = 20`, and for `ΔG = 1 ≤ B_W5_rat * 20` is exactly deterred (`margin = 0`)

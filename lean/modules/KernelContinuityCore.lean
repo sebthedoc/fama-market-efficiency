@@ -5,9 +5,9 @@ set_option autoImplicit false
 namespace KernelContinuityCore
 
 /-!
-# Kernel Continuity Core (Gate 4)
+# Kernel Continuity Core
 
-Standalone Lean 4 formalization of the algebraic and analytic core of Proof Gate 4:
+Standalone Lean 4 formalization of the algebraic and analytic core of the kernel-continuity step:
 1. Stationary filtering/smoothing identities:
    - `2 * d_u * u = Σ + σ² * l_u² = 2 * Σ - 2 * a * u`
    - Smoothed variance floor `s_u² = τ² + u - σ² * l_u² / (2 * d_u) = τ² + Σ / (2 * d_u) > τ² > 0`
@@ -23,7 +23,7 @@ Standalone Lean 4 formalization of the algebraic and analytic core of Proof Gate
    - Gaussian KL variance-ratio + mean-shift bound under variance floor `τ² > 0`
    - Pinsker TV² bound: `TV² ≤ ((s₁² - s₂²)² / τ⁴ + (m₁ - m₂)² / τ²) / 4`
    - Finite-sample Cauchy–Schwarz / Jensen averaging for `√`
-   - Combining Gate 4 kernel error with Gate 2 rigidity into `C₁ * √(δ + H⁻¹)`
+   - Combining the kernel error with rigidity into `C₁ * √(δ + H⁻¹)`
 4. Explicit `C₁` positivity, monotonicity, and concrete semantic witnesses.
 -/
 
@@ -238,7 +238,7 @@ theorem rate_diff_le {a σ lj lv Vj v v_under v_low L l_vlow : ℝ}
     _ = σ ^ 2 * (L + l_vlow) / v_under * |lj - lv| +
         σ ^ 2 * l_vlow ^ 2 / (v_under * v_low) * (v - Vj) := by ring
 
-/-- Explicit rate-difference constant `C_d` from Gate 4 equation (4.10). -/
+/-- Explicit rate-difference constant `C_d` from equation (4.10). -/
 def CdConst (α₁ α₂ v_high v_under : ℝ) : ℝ :=
   max (2 * α₁ ^ 2) (2 * α₂ ^ 2 * (v_high - v_under))
 
@@ -303,7 +303,7 @@ theorem sub_one_sub_log_le_sq_div {x : ℝ} (hx : 0 < x) :
     ring
   linarith
 
-/-- Exact Gaussian KL bound under variance floor `s₁², s₂² ≥ τ² > 0` (Gate 4 eq. 4.12):
+/-- Exact Gaussian KL bound under variance floor `s₁², s₂² ≥ τ² > 0` (eq. 4.12):
 `½ * ((s₁²/s₂² - 1 - log(s₁²/s₂²)) + (m₁ - m₂)²/s₂²) ≤ ½ * ((s₁² - s₂²)²/τ⁴ + (m₁ - m₂)²/τ²)`. -/
 theorem gaussian_kl_le {m₁ m₂ s₁sq s₂sq τ : ℝ}
     (hτ : 0 < τ) (hs₁ : τ ^ 2 ≤ s₁sq) (hs₂ : τ ^ 2 ≤ s₂sq) :
@@ -326,7 +326,7 @@ theorem gaussian_kl_le {m₁ m₂ s₁sq s₂sq τ : ℝ}
     div_le_div_of_nonneg_left (sq_nonneg _) hτ2 hs₂
   linarith
 
-/-- Pinsker TV² bound for 1D Gaussians with variance floor `τ² > 0` (Gate 4 eq. 4.12):
+/-- Pinsker TV² bound for 1D Gaussians with variance floor `τ² > 0` (eq. 4.12):
 if `TV² ≤ KL / 2`, then `TV² ≤ ¼ * ((s₁² - s₂²)²/τ⁴ + (m₁ - m₂)²/τ²)`. -/
 theorem pinsker_gaussian_tv_sq_le {tv m₁ m₂ s₁sq s₂sq τ : ℝ}
     (hτ : 0 < τ) (hs₁ : τ ^ 2 ≤ s₁sq) (hs₂ : τ ^ 2 ≤ s₂sq)
@@ -363,8 +363,8 @@ theorem avg_sqrt_le_sqrt_avg {ι : Type*} (s : Finset ι) (f : ι → ℝ)
   rw [← Real.sqrt_sq hlhs_nn]
   exact Real.sqrt_le_sqrt hdiv
 
-/-- Explicit Gate 4 constant `C₁` converting `C₁_delta * √(Δ_H + C_tail'/H)` into `C₁ * √(δ + H⁻¹)`
-using Gate 2 coercivity `c * Δ_H ≤ δ + C₀ / H`. -/
+/-- Explicit constant `C₁` converting `C₁_delta * √(Δ_H + C_tail'/H)` into `C₁ * √(δ + H⁻¹)`
+using coercivity `c * Δ_H ≤ δ + C₀ / H`. -/
 noncomputable def C1Explicit (C1_delta c C0 Ctail' : ℝ) : ℝ :=
   C1_delta * Real.sqrt (max (1 / c) (C0 / c + Ctail'))
 
@@ -390,7 +390,7 @@ theorem C1Explicit_mono_Ctail {C1_delta c C0 t₁ t₂ : ℝ} (hC1d : 0 ≤ C1_d
   apply Real.sqrt_le_sqrt
   exact max_le_max_left _ (by linarith)
 
-/-- Antitonicity of `C₁` in the Gate 2 coercivity constant `c` (smaller `c` gives larger `C₁`). -/
+/-- Antitonicity of `C₁` in the coercivity constant `c` (smaller `c` gives larger `C₁`). -/
 theorem C1Explicit_anti_c {C1_delta c₁ c₂ C0 Ctail' : ℝ}
     (hC1d : 0 ≤ C1_delta) (hc₁ : 0 < c₁) (hC0 : 0 ≤ C0) (hc : c₁ ≤ c₂) :
     C1Explicit C1_delta c₂ C0 Ctail' ≤ C1Explicit C1_delta c₁ C0 Ctail' := by
@@ -402,7 +402,7 @@ theorem C1Explicit_anti_c {C1_delta c₁ c₂ C0 Ctail' : ℝ}
   · have hdiv : C0 / c₂ ≤ C0 / c₁ := div_le_div_of_nonneg_left hC0 hc₁ hc
     linarith
 
-/-- Gate 4 + Gate 2 combination theorem (eq. 4.13):
+/-- Combination theorem (eq. 4.13):
 if `c * Δ_H ≤ δ + C₀ / H` with `c > 0`, `δ ≥ 0`, `H > 0`, then
 `C1_delta * √(Δ_H + Ctail' / H) ≤ C1Explicit C1_delta c C0 Ctail' * √(δ + H⁻¹)`. -/
 theorem tv_error_from_delta {C1_delta c C0 Ctail' ΔH δ H : ℝ}

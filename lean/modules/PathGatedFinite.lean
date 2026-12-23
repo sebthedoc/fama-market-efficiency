@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 69 — PathGatedFinite (35th Standalone Lean 4 Module)
+# PathGatedFinite
 
 Self-contained Lean 4 formalization over `ℝ` and `ℚ` establishing the
 finite-amplitude Student-`t_ν` shifted-likelihood-ratio dichotomy versus the
@@ -49,7 +49,7 @@ exponential/Gaussian tail regime:
 Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, zero `unsafe`, zero `extern`.
 -/
 
-namespace Wave69
+namespace Fama
 namespace PathGatedFinite
 
 open Filter Topology
@@ -605,4 +605,4 @@ theorem witness_rat_checks :
   constructor <;> norm_num
 
 end PathGatedFinite
-end Wave69
+end Fama

@@ -1,7 +1,6 @@
 /-
   TerminalSpliceCore.lean
-  Standalone Lean 4 formalization of the Gate 3 terminal-splice core
-  (Carbon F08 P1, Gate 3 half; ASTRA_V18_TIER4_VERDICT.md, Section A).
+  Standalone Lean 4 formalization of the terminal-splice core
 
   Formalized components:
     1. Exact Riccati variance-difference decay:
@@ -32,7 +31,7 @@ import Mathlib
 
 set_option autoImplicit false
 
-namespace Wave40TerminalSplice
+namespace Fama.TerminalSplice
 
 open Real Filter Topology
 
@@ -406,7 +405,7 @@ theorem pinsker_marked_tv_le
             rw [Real.sqrt_mul hC_nn, Real.sqrt_sq (le_of_lt (Real.exp_pos _))]
   exact le_trans hpinsker hsqrt_le
 
-/-- End-to-end Gate 3 splice TV theorem connecting the Riccati variance ODE, mean ODE,
+/-- End-to-end splice TV theorem connecting the Riccati variance ODE, mean ODE,
     positive excess preservation, Gaussian KL, and Pinsker marked TV bound. -/
 theorem gate3_splice_tv_bound
     {W V r mW mV u : ℝ → ℝ} {a t_s D tv : ℝ}
@@ -540,4 +539,4 @@ theorem witness_w5_spliceDur_H1000 :
 #print axioms witness_w5_splice_decay
 #print axioms witness_w5_spliceDur_H1000
 
-end Wave40TerminalSplice
+end Fama.TerminalSplice

@@ -5,11 +5,10 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic
 
 /-!
-# Wave 67 — Exact Algebraic Identities of Murphy (1973) & Multi-Horizon Calibration
+# Exact Algebraic Identities of Murphy (1973) & Multi-Horizon Calibration
 
-Standalone Lean 4 formalization (32nd module) of the exact algebraic identities
-used in `wave63-kalshi-horizons/W63_HORIZON_CALIBRATION.md` and
-`wave63-kalshi-horizons/analyze_horizons.py`:
+Standalone Lean 4 formalization (32nd module) of the exact Murphy (1973) Brier
+decomposition and multi-horizon calibration identities:
 
 1. **Exact Bernoulli variance floor & nonnegativity** (`q * (1 - q) ≤ 1 / 4`
    for all `q : ℝ`, equality iff `q = 1 / 2`, nonnegativity on `[0, 1]`,
@@ -24,7 +23,7 @@ used in `wave63-kalshi-horizons/W63_HORIZON_CALIBRATION.md` and
    - Law of total variance for empirical rates:
      `RES + ∑ w_k o_k (1 - o_k) = UNC`
    - Exact grouped decomposition: `Brier = REL - RES + UNC`
-   - Exact varying-within-bin decomposition matching `analyze_horizons.py`:
+   - Exact varying-within-bin decomposition:
      `Brier = REL_exact - RES + UNC`, plus the exact gap `REL_exact - REL_binned`.
 4. **Exact paired horizon decomposition** for matched markets `(q1, q2, y, c)`:
    - `ΔBrier = Δ[q(1-q)] + Δexcess`
@@ -42,7 +41,7 @@ set_option autoImplicit false
 
 open scoped BigOperators
 
-namespace Wave67.MurphyDecomposition
+namespace Fama.MurphyDecomposition
 
 /-! ## Section 1: Exact Bernoulli Variance Floor & Nonnegativity -/
 
@@ -343,14 +342,12 @@ theorem murphy_brier_decomp_obs {κ ι : Type*} (K : Finset κ) (B : κ → Fins
     _ = murphyREL K w p o - murphyRES K w o + murphyUNC K w o :=
           murphy_brier_decomp_grouped K w p o hw1
 
-/-- Exact `REL_exact` term used in `wave63-kalshi-horizons/analyze_horizons.py`
-    when forecasts `q k i` vary inside each bin `B k`. -/
+/-- Exact `REL_exact` term when forecasts `q k i` vary inside each bin `B k`. -/
 def murphyRELExact {κ ι : Type*} (K : Finset κ) (B : κ → Finset ι)
     (u y q : κ → ι → ℝ) (o : κ → ℝ) : ℝ :=
   ∑ k ∈ K, ∑ i ∈ B k, u k i * ((y k i - q k i) ^ 2 - (y k i - o k) ^ 2)
 
-/-- **Exact Murphy decomposition with varying within-bin forecasts**
-    (exact match to `analyze_horizons.py` line 260):
+/-- **Exact Murphy decomposition with varying within-bin forecasts:**
     `Brier = REL_exact - RES + UNC`. -/
 theorem murphy_brier_decomp_varying {κ ι : Type*} (K : Finset κ) (B : κ → Finset ι)
     (u y q : κ → ι → ℝ) (o : κ → ℝ)
@@ -400,7 +397,7 @@ theorem murphyRELExact_eq_REL_of_const {κ ι : Type*} (K : Finset κ) (B : κ �
       Finset.sum_sub_distrib, ← Finset.sum_mul, hmean k hk, sub_self, mul_zero, add_zero]
 
 /-- **Exact gap between `REL_exact` and `REL_binned`** when forecasts `q k i` vary around
-    their bin mean `qBar k` (explaining the difference in Wave 63's JSON output). -/
+    their bin mean `qBar k`. -/
 theorem murphyRELExact_sub_REL_binned {κ ι : Type*} (K : Finset κ) (B : κ → Finset ι)
     (u y q : κ → ι → ℝ) (qBar o : κ → ℝ)
     (hmean : ∀ k ∈ K, ∑ i ∈ B k, u k i * y k i = (∑ i ∈ B k, u k i) * o k)
@@ -554,29 +551,29 @@ theorem witness_rat_variance :
   unfold bernoulliVarQ
   norm_num
 
-end Wave67.MurphyDecomposition
+end Fama.MurphyDecomposition
 
 /-! ## Section 6: Axiom Checks -/
-#print axioms Wave67.MurphyDecomposition.bernoulliVar_le_quarter
-#print axioms Wave67.MurphyDecomposition.bernoulliVar_eq_quarter_iff
-#print axioms Wave67.MurphyDecomposition.bernoulliVar_nonneg
-#print axioms Wave67.MurphyDecomposition.bernoulliVarQ_le_quarter
-#print axioms Wave67.MurphyDecomposition.excessErr_eq_linear
-#print axioms Wave67.MurphyDecomposition.excessErr_eq_expanded
-#print axioms Wave67.MurphyDecomposition.brier_pointwise_split
-#print axioms Wave67.MurphyDecomposition.weighted_excess_eq_linear
-#print axioms Wave67.MurphyDecomposition.weighted_excess_eq_expanded
-#print axioms Wave67.MurphyDecomposition.calibrated_bin_excess_zero
-#print axioms Wave67.MurphyDecomposition.murphy_total_variance
-#print axioms Wave67.MurphyDecomposition.murphy_brier_decomp_grouped
-#print axioms Wave67.MurphyDecomposition.murphy_brier_decomp_obs
-#print axioms Wave67.MurphyDecomposition.murphy_brier_decomp_varying
-#print axioms Wave67.MurphyDecomposition.murphyRELExact_eq_REL_of_const
-#print axioms Wave67.MurphyDecomposition.murphyRELExact_sub_REL_binned
-#print axioms Wave67.MurphyDecomposition.paired_horizon_decomp
-#print axioms Wave67.MurphyDecomposition.paired_dm_eq_delta_brier
-#print axioms Wave67.MurphyDecomposition.paired_excess_linear
-#print axioms Wave67.MurphyDecomposition.weighted_paired_horizon_decomp
-#print axioms Wave67.MurphyDecomposition.weighted_paired_dm_eq_delta_brier
-#print axioms Wave67.MurphyDecomposition.witness_murphy_two_bin
-#print axioms Wave67.MurphyDecomposition.witness_paired_horizon
+#print axioms Fama.MurphyDecomposition.bernoulliVar_le_quarter
+#print axioms Fama.MurphyDecomposition.bernoulliVar_eq_quarter_iff
+#print axioms Fama.MurphyDecomposition.bernoulliVar_nonneg
+#print axioms Fama.MurphyDecomposition.bernoulliVarQ_le_quarter
+#print axioms Fama.MurphyDecomposition.excessErr_eq_linear
+#print axioms Fama.MurphyDecomposition.excessErr_eq_expanded
+#print axioms Fama.MurphyDecomposition.brier_pointwise_split
+#print axioms Fama.MurphyDecomposition.weighted_excess_eq_linear
+#print axioms Fama.MurphyDecomposition.weighted_excess_eq_expanded
+#print axioms Fama.MurphyDecomposition.calibrated_bin_excess_zero
+#print axioms Fama.MurphyDecomposition.murphy_total_variance
+#print axioms Fama.MurphyDecomposition.murphy_brier_decomp_grouped
+#print axioms Fama.MurphyDecomposition.murphy_brier_decomp_obs
+#print axioms Fama.MurphyDecomposition.murphy_brier_decomp_varying
+#print axioms Fama.MurphyDecomposition.murphyRELExact_eq_REL_of_const
+#print axioms Fama.MurphyDecomposition.murphyRELExact_sub_REL_binned
+#print axioms Fama.MurphyDecomposition.paired_horizon_decomp
+#print axioms Fama.MurphyDecomposition.paired_dm_eq_delta_brier
+#print axioms Fama.MurphyDecomposition.paired_excess_linear
+#print axioms Fama.MurphyDecomposition.weighted_paired_horizon_decomp
+#print axioms Fama.MurphyDecomposition.weighted_paired_dm_eq_delta_brier
+#print axioms Fama.MurphyDecomposition.witness_murphy_two_bin
+#print axioms Fama.MurphyDecomposition.witness_paired_horizon

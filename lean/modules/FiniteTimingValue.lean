@@ -1,7 +1,7 @@
 /-
   FiniteTimingValue.lean
-  Wave 47 — 17th Lean 4 module extending Wave 45's `FiniteTimingSeparation.lean`
-  to prove Astra v20's EXACT matching unrestricted minimax game values over ALL
+  Lean 4 module extending `FiniteTimingSeparation.lean`
+  to prove the EXACT matching unrestricted minimax game values over ALL
   admissible strategies `AdmissibleStrategy T` and ALL admissible split-budget
   mechanisms `Mechanism T C z` (for all `T ≥ 2`, `C ≥ 0`, `z ≥ 0`):
 
@@ -38,7 +38,7 @@
      Note: The true difference vanishes on `[0, 2]` and saturates at `z = 2 * T`, NOT `z = 2 * (T - 1)`.
 
   4. Concrete semantic witnesses at `(T=2, z=1)`, `(T=2, z=3)`, `(T=2, z=4)`, `(T=4, z=5)`,
-     plus exact consistency check against Wave 45's `G_gain T`.
+     plus exact consistency check against `G_gain T` from `FiniteTimingSeparation.lean`.
 -/
 
 import Mathlib

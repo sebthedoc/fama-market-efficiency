@@ -3,10 +3,9 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 51 — DiscreteVilleThermo (19th Lean 4 Module)
+# DiscreteVilleThermo
 
-Self-contained Lean 4 formalization closing the discrete-time core of external-review
-finding **V21-06 (P1)** over Mathlib `MeasureTheory`:
+Self-contained Lean 4 formalization closing the discrete-time core of the argument over Mathlib `MeasureTheory`:
 
 1. **Discrete Shannon entropy, KL divergence (Gibbs' inequality), and chain-rule balance**
    - `klDiv_nonneg`: `0 ≤ D_KL(p ‖ q)` for probability mass functions `p, q` (`0 ≤ p`, `0 < q`).
@@ -33,7 +32,7 @@ All axioms are strictly a subset of `[propext, Classical.choice, Quot.sound]`.
 
 noncomputable section
 
-namespace Wave51.DiscreteVilleThermo
+namespace Fama.DiscreteVilleThermo
 
 open Finset BigOperators MeasureTheory ProbabilityTheory NNReal ENNReal
 
@@ -577,4 +576,4 @@ end Witnesses
 #print axioms witness_jumpEVal_strict_lt_one
 #print axioms witness_doob_ville_unit_const
 
-end Wave51.DiscreteVilleThermo
+end Fama.DiscreteVilleThermo

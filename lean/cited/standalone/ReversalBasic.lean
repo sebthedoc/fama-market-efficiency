@@ -3,17 +3,17 @@ import Mathlib
 /-!
 # Disclosure reversal: the efficiency factors f_n and the limit f_1 → 1/3
 
-Model inputs (from `tiimi/julkaisu/bet/reversal/reversal.py`, see README.md):
+Model inputs:
 with q = exp(-νΔ) ∈ (0,1), the root r_n ∈ (0,1) of
   (n+1) r - 1 = q r^{3/2} (1 + (n-1) r)
 and f_n = (1-q)/(1-q r_n), f_0 = 1.  We work in t = √r ∈ (0,1), r = t².
 -/
 
-namespace Fama.New20.Reversal
+namespace Fama.DisclosureReversal
 
 open Filter Topology Set
 
-/-- Root equation of `reversal.py` (`Mk.r`) in the variable `t = √r`. -/
+/-- Root equation in the variable `t = √r`. -/
 def RootEq (n : ℕ) (q t : ℝ) : Prop :=
   ((n : ℝ) + 1) * t ^ 2 - 1 = q * t ^ 3 * (1 + ((n : ℝ) - 1) * t ^ 2)
 
@@ -152,4 +152,4 @@ theorem f2_tendsto (t : ℝ → ℝ)
   · filter_upwards [hev] with q hq
     exact (f2_bound hq.1 hq.2 (ht q hq).1.1 (ht q hq).1.2 (ht q hq).2).2
 
-end Fama.New20.Reversal
+end Fama.DisclosureReversal

@@ -5,15 +5,15 @@ set_option autoImplicit false
 namespace WindowCouplingCore
 
 /-!
-# Window Coupling Core & Two-Sided Sharp Derivative Limit (Gate 6 + Gate 5)
+# Window Coupling Core & Two-Sided Sharp Derivative Limit (coupling and lower-bound envelope)
 
 Standalone Lean 4 formalization of:
-1. Gate 6 OU coupling energy bound:
+1. OU coupling energy bound:
    - `couplingFactor bw lw dw = 1 + bw * lw / dw`
    - Normed-space coupling inequality: `‖dx‖ ≤ ‖u‖ + bw * ‖dm‖ ∧ ‖dm‖ ≤ (lw / dw) * ‖u‖ → ‖dx‖ ≤ (1 + bw * lw / dw) * ‖u‖`
    - Truncated smoothing kernel `L¹` norm bound: `‖g_u‖₁ ≤ l_u * (1 / a + 1 / d_u)`
    - Smooth ramp `ψ_κ(t) = clip(t / κ, 0, 1)` Lipschitz property and detector bound `E|Δφ| ≤ L_η * √e`
-2. Gate 6 Lipschitz transition-set TV bound:
+2. Lipschitz transition-set TV bound:
    - Indicator-minus-ramp deficit bound `0 ≤ 1_{t>0} - ψ_κ(t) ≤ 1_{0 < t < κ}`
    - Transition-set TV loss bound `2 * K * κ + 2 * exp(-K² / (2 * (τ² + w)))`
    - Exact parameter calibration `(K, κ, R)` giving total error `≤ 3 * η / 4`
@@ -26,7 +26,7 @@ Standalone Lean 4 formalization of:
 
 section OUCouplingBound
 
-/-- Gate 6 coupling amplification factor `1 + b_w l_w / d_w`. -/
+/-- Coupling amplification factor `1 + b_w l_w / d_w`. -/
 noncomputable def couplingFactor (bw lw dw : ℝ) : ℝ := 1 + bw * lw / dw
 
 /-- Strict positivity and `> 1` property of the coupling factor. -/
@@ -36,7 +36,7 @@ theorem one_lt_couplingFactor {bw lw dw : ℝ} (hbw : 0 < bw) (hlw : 0 < lw) (hd
   have : 0 < bw * lw / dw := by positivity
   linarith
 
-/-- Scalar OU coupling energy bound (Gate 6 eq. 6.4):
+/-- Scalar OU coupling energy bound (eq. 6.4):
 from triangle inequality `dx ≤ u + bw * dm` and Duhamel–Young bound `dm ≤ (lw / dw) * u`,
 we get `dx ≤ (1 + bw * lw / dw) * u`. -/
 theorem ou_coupling_scalar_le {dx dm u bw lw dw : ℝ}
@@ -54,7 +54,7 @@ theorem ou_coupling_norm_le {E : Type*} [SeminormedAddCommGroup E] {dx dm u : E}
     ‖dx‖ ≤ couplingFactor bw lw dw * ‖u‖ :=
   ou_coupling_scalar_le hbw hdx hdm
 
-/-- Exact `L¹` norm of the truncated smoothing kernel `g_u` on `[-R, R]` (Gate 6 eq. 6.1). -/
+/-- Exact `L¹` norm of the truncated smoothing kernel `g_u` on `[-R, R]` (eq. 6.1). -/
 noncomputable def truncKernelL1 (lu a du R : ℝ) : ℝ :=
   lu * ((1 - Real.exp (-a * R)) / a + (1 - Real.exp (-du * R)) / du)
 
@@ -69,7 +69,7 @@ theorem truncKernelL1_nonneg {lu a du R : ℝ}
   have hterm2 : 0 ≤ (1 - Real.exp (-du * R)) / du := div_nonneg (sub_nonneg.mpr h2) (le_of_lt hdu)
   exact mul_nonneg hlu (add_nonneg hterm1 hterm2)
 
-/-- Uniform upper bound on the truncated smoothing kernel `L¹` norm (Gate 6 eq. 6.1):
+/-- Uniform upper bound on the truncated smoothing kernel `L¹` norm (eq. 6.1):
 `‖g_u‖₁ ≤ l_u * (1 / a + 1 / d_u)`. -/
 theorem truncKernelL1_le {lu a du R : ℝ}
     (hlu : 0 ≤ lu) (ha : 0 < a) (hdu : 0 < du) :
@@ -121,15 +121,15 @@ theorem ramp_lipschitz {κ t₁ t₂ : ℝ} (hκ : 0 < κ) :
   rw [← hscale]
   exact hstep
 
-/-- Explicit detector Lipschitz constant `L_φ` (Gate 6 eq. 6.3). -/
+/-- Explicit detector Lipschitz constant `L_φ` (eq. 6.3). -/
 noncomputable def Lphi (κ gw1 gv1 sw2 sv2 : ℝ) : ℝ :=
   (1 / (κ * Real.sqrt (2 * Real.pi * Real.exp 1))) * (gw1 / sw2 + gv1 / sv2)
 
-/-- Explicit coupled Lipschitz constant `L_η = L_φ * (1 + b_w l_w / d_w)` (Gate 6 eq. 6.3). -/
+/-- Explicit coupled Lipschitz constant `L_η = L_φ * (1 + b_w l_w / d_w)` (eq. 6.3). -/
 noncomputable def Leta (κ gw1 gv1 sw2 sv2 bw lw dw : ℝ) : ℝ :=
   Lphi κ gw1 gv1 sw2 sv2 * couplingFactor bw lw dw
 
-/-- Detector coupling bound (Gate 6 eq. 6.5–6.6):
+/-- Detector coupling bound (eq. 6.5–6.6):
 combining ramp Lipschitz, Gaussian derivative bound, kernel `L¹` bounds, and OU coupling. -/
 theorem detector_lipschitz_coupling
     {dphi dmuw dmuv dx u κ gw1 gv1 sw2 sv2 bw lw dw : ℝ}
@@ -183,7 +183,7 @@ theorem indicator_sub_ramp_bounds {κ t : ℝ} (hκ : 0 < κ) :
     have hmin_le : min 1 (t / κ) ≤ 0 := le_trans (min_le_right _ _) hdiv_le
     simp [ht0, max_eq_left hmin_le]
 
-/-- Gate 6 transition-set TV loss bound:
+/-- Transition-set TV loss bound:
 splitting the integral at `|y| = K` gives `body + tail ≤ 2 * K * κ + 2 * exp(-K² / (2 * (τ² + w)))`. -/
 theorem transition_set_tv_loss_le {body tail K κ τ w : ℝ}
     (hbody : body ≤ 2 * K * κ)
@@ -191,7 +191,7 @@ theorem transition_set_tv_loss_le {body tail K κ τ w : ℝ}
     body + tail ≤ 2 * K * κ + 2 * Real.exp (-K ^ 2 / (2 * (τ ^ 2 + w))) :=
   add_le_add hbody htail
 
-/-- Gate 6 calibration of `K = √(2 * (τ² + w) * log(8 / η))` makes the Gaussian tail term
+/-- Calibration of `K = √(2 * (τ² + w) * log(8 / η))` makes the Gaussian tail term
 equal to `η / 4` identically. -/
 theorem calibrated_tail_eq {η τ w : ℝ} (hη : 0 < η) (hvw : 0 < τ ^ 2 + w) :
     2 * Real.exp (-(Real.sqrt (2 * (τ ^ 2 + w) * Real.log (8 / η))) ^ 2 / (2 * (τ ^ 2 + w))) =
@@ -209,13 +209,13 @@ theorem calibrated_tail_eq {η τ w : ℝ} (hη : 0 < η) (hvw : 0 < τ ^ 2 + w)
   · right
     linarith
 
-/-- Gate 6 calibration of `κ = η / (8 * K)` makes the body term equal to `η / 4`. -/
+/-- Calibration of `κ = η / (8 * K)` makes the body term equal to `η / 4`. -/
 theorem calibrated_body_eq {η K : ℝ} (hK : 0 < K) :
     2 * K * (η / (8 * K)) = η / 4 := by
   field_simp [ne_of_gt hK]
   ring
 
-/-- Gate 6 calibration of `R = max 1 ((1 / a) * log(4 * C_win / η))` makes the window truncation
+/-- Calibration of `R = max 1 ((1 / a) * log(4 * C_win / η))` makes the window truncation
 error `≤ η / 4`. -/
 theorem calibrated_window_le {η a Cwin : ℝ} (hη : 0 < η) (ha : 0 < a) (hC : 0 < Cwin) :
     Cwin * Real.exp (-a * max 1 ((1 / a) * Real.log (4 * Cwin / η))) ≤ η / 4 := by
@@ -236,7 +236,7 @@ theorem calibrated_window_le {η a Cwin : ℝ} (hη : 0 < η) (ha : 0 < a) (hC :
     field_simp [ne_of_gt hC, ne_of_gt hη]
   linarith
 
-/-- Total calibrated Gate 6 stationary TV loss bound:
+/-- Total calibrated stationary TV loss bound:
 `body + tail + window ≤ 3 * η / 4`. -/
 theorem calibrated_total_loss_le {η τ w a Cwin body tail : ℝ}
     (hη_pos : 0 < η) (hη_lt : η < 8) (hvw : 0 < τ ^ 2 + w) (ha : 0 < a) (hC : 0 < Cwin)
@@ -262,7 +262,7 @@ end TransitionSetTVBound
 
 section TwoSidedSharpDerivativeLimit
 
-/-- Gate 6 quadratic maximization upper bound (standalone copy):
+/-- Quadratic maximization upper bound (standalone copy):
 `-e / (2 * T) + z * L * √e ≤ T * z² * L² / 2`. -/
 theorem quad_max_le {e T z L : ℝ} (he : 0 ≤ e) (hT : 0 < T) :
     -e / (2 * T) + z * L * Real.sqrt e ≤ T * z ^ 2 * L ^ 2 / 2 := by
@@ -274,7 +274,7 @@ theorem quad_max_le {e T z L : ℝ} (he : 0 ≤ e) (hT : 0 < T) :
   have hnn : 0 ≤ (Real.sqrt e - T * z * L) ^ 2 / (2 * T) := by positivity
   linarith
 
-/-- Gate 5 uniform upper-bound `ε-δ` implication (standalone):
+/-- Uniform upper-bound `ε-δ` implication (standalone):
 from `(G v - R H v z) / z - M v ≤ C₁² * z / 4 + C₁ / √H + C₂ / (H * z)` for `H ≥ H₀, z > 0, v ∈ I`,
 prove `∀ ε > 0, ∃ z₀ > 0, ∀ z ∈ (0, z₀), ∃ H₁ ≥ H₀, ∀ H ≥ H₁, ∀ v ∈ I, (G v - R H v z) / z - M v ≤ ε`. -/
 theorem gate5_upper_eps_delta {α : Type*} {I : Set α}
@@ -322,7 +322,7 @@ theorem gate5_upper_eps_delta {α : Type*} {I : Set α}
     linarith
   linarith [hbound H hH0 z hz v hv]
 
-/-- Gate 6 uniform lower-bound `ε-δ` implication with the **exact** limit order
+/-- Uniform lower-bound `ε-δ` implication with the **exact** limit order
 `H → ∞`, then `z → 0+`, then `η → 0+`:
 for every `η > 0`, there exist `L_η ≥ 0`, `C_η ≥ 0`, `H₀_η` such that for all
 `z > 0`, `H ≥ H₀_η`, `v ∈ I`,

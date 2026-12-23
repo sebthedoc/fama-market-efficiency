@@ -3,10 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 56 — LocalFisherDeterrence (24th Lean 4 Module)
+# LocalFisherDeterrence
 
 Self-contained Lean 4 formalization over `ℝ` of three core results from the
-local-Fisher-score deterrence analysis (`CARBON_V24_TIER4PLUS_VERDICT.md` §2.1):
+local-Fisher-score deterrence analysis:
 
 1. **Local-shading deterrence dominance:**
    - `rebatedNetPayoff G z TV := G - z * TV`
@@ -33,7 +33,7 @@ local-Fisher-score deterrence analysis (`CARBON_V24_TIER4PLUS_VERDICT.md` §2.1)
    - `B_ell_pos`: strictly positive for `Jp > 0`, `eta1 > 0`, `(nu + 1) * eta1 > eta2`.
    - `B_ell_strictAnti_nu`: strictly antitone in `nu`.
    - `B_ell_le_of_le_nu`: monotone corollary for `nu₁ ≤ nu₂`.
-   - Exact rational Witness 5 reversal of `v24`:
+   - Exact rational Witness 5 reversal:
      `B_ell 3 > B_W5`, `B_ell 4 > B_W5`, and `B_ell 5 < B_W5`.
 
 3. **Finite-space participation-constrained `E_{1+μ}` duality & exact contract attainment:**
@@ -54,7 +54,7 @@ local-Fisher-score deterrence analysis (`CARBON_V24_TIER4PLUS_VERDICT.md` §2.1)
 Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, zero `unsafe`, zero `extern`.
 -/
 
-namespace Wave56
+namespace Fama
 namespace LocalFisherDeterrence
 
 /-! ## Section 1: Local-shading deterrence dominance -/
@@ -133,10 +133,10 @@ noncomputable def TV_W5 : ℝ := 2557250 / 10 ^ 7
 /-- Witness 5 participation budget `B_W5`. -/
 noncomputable def B_W5 : ℝ := 69676862997311709 / 10 ^ 18
 
-/-- Witness 5 `v24` rebated 3-policy threshold `z_IC^reb(w)`. -/
+/-- Witness 5 rebated 3-policy threshold `z_IC^reb(w)`. -/
 noncomputable def z_w_reb : ℝ := 3968597420 / 10 ^ 10
 
-/-- Witness 5 `v24` participation-constrained 3-policy threshold `z_IC(B_W5)`. -/
+/-- Witness 5 participation-constrained 3-policy threshold `z_IC(B_W5)`. -/
 noncomputable def z_w_part : ℝ := 399285 / 10 ^ 6
 
 /-- Witness 5 excess gain `G(0.30)` of intermediate stealth control `x^{0.30}`. -/
@@ -542,4 +542,4 @@ theorem fin3_exact_minimax_attainment :
   · simp [primalPayoff, expectedUnder, p, q, F_star, g, Fin.sum_univ_three]; norm_num
 
 end LocalFisherDeterrence
-end Wave56
+end Fama

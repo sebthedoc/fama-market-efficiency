@@ -3,9 +3,9 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 65 — `CondCrossCov.lean` (31st Standalone Lean 4 Module)
+# `CondCrossCov.lean`
 
-Formalizes the exact algebraic catch of `wave62-vperp5-exact/W62_VPERP5_EXACT.md`:
+Formalizes the conditional cross-covariance Jensen-safe bound:
 unconditional orthogonality `E[B3 * B5] = 0` does **not** imply pointwise
 conditional orthogonality `E[B3 * B5 | X] = 0`, so retaining the cross-covariance
 term `2 * g3 * g5 * c35` inside the square root is **mandatory** for rigorous
@@ -26,11 +26,11 @@ Jensen-safe upper bounds on `(A + g3 * S_perp^(3) + g5 * S_perp^(5))_+`.
    Law-of-Total-Expectation version.
 5. Strict error witnesses showing that dropping `2 * g3 * g5 * c35` when
    `g3 * g5 * c35 > 0` strictly understates the sharp bound and violates the
-   true upper bound on an explicit discrete law (including a Wave 62 sign
+   true upper bound on an explicit discrete law (including a sign
    witness at `g3 = 2.11, g5 = -1.14`).
 -/
 
-namespace Fama.Wave65.CondCrossCov
+namespace Fama.CondCrossCov
 
 open scoped BigOperators
 
@@ -327,7 +327,7 @@ theorem condQuadVar_pos_of_strict_cs {g3 g5 v3 v5 c35 : ℝ}
       linarith [sq_nonneg (g3 * v3 + g5 * c35)]
   exact pos_of_mul_pos_right hscaled (le_of_lt hv3_pos)
 
-/-- Chaos-order summation corollary (mirrors W62 `∑_{q=1}^3 q! w_q^T G_q w_q`):
+/-- Chaos-order summation corollary (mirrors `∑_{q=1}^3 q! w_q^T G_q w_q`):
     if each chaos order `q` has nonneg variances and satisfies Cauchy–Schwarz,
     then the weighted sum over `q` is nonneg. -/
 theorem condQuadVar_sum_nonneg {ι : Type*} [Fintype ι]
@@ -436,7 +436,7 @@ theorem joint_H3_H5_jensen_safe_bound {Ω : Type*} [Fintype Ω] {w : Ω → ℝ}
   exact h
 
 /-- Fiber-averaged version (Law of Total Expectation over `X ∈ ι`):
-    mirrors W62 §2 conditional expectation given `(X_1^*, X_2)`. -/
+    mirrors conditional expectation given `(X_1^*, X_2)`. -/
 theorem joint_H3_H5_jensen_safe_averaged {Ω ι : Type*} [Fintype Ω] [Fintype ι]
     (p : ι → ℝ) (hp : ∀ x, 0 ≤ p x)
     (w : ι → Ω → ℝ) (hw : ∀ x ω, 0 ≤ w x ω) (hw1 : ∀ x, ∑ ω, w x ω = 1)
@@ -557,8 +557,8 @@ theorem witness_dropped_cross_violates_upper_bound :
     unfold hingeBound condQuadVar
     norm_num
 
-/-- Wave 62 sign-combination witness: on the `X = true` fiber of the exact
-    unconditional-zero counterexample (`c35 = -1`, `v3 = v5 = 1`), the W62
+/-- Sign-combination witness: on the `X = true` fiber of the exact
+    unconditional-zero counterexample (`c35 = -1`, `v3 = v5 = 1`), the
     optimal signs `(g3 = 211/100, g5 = -114/100)` yield `g3 * g5 * c35 > 0`,
     so omitting the cross-covariance term strictly violates the true upper bound
     at `A = 0`. -/
@@ -592,4 +592,4 @@ theorem witness_w62_signs_dropped_cross_violates :
     simpa only [Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 325 / 100)] using this
   linarith
 
-end Fama.Wave65.CondCrossCov
+end Fama.CondCrossCov

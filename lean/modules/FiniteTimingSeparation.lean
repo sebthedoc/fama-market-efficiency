@@ -1,6 +1,6 @@
 /-
   FiniteTimingSeparation.lean
-  Wave 45 — Complete, self-contained finite sequential market-auditing game
+  Complete, self-contained finite sequential market-auditing game
   over Mathlib `MeasureTheory.Measure`, proving both sides of the
   verification-timing separation under ONE shared filtration, ONE common prior,
   ONE strategy class, and ONE split budget F = F_flow + F_mark.

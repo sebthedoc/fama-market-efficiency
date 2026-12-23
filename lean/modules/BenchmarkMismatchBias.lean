@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Benchmark Mismatch Bias in Reported Excess Returns (Lean Module #37)
+# Benchmark Mismatch Bias in Reported Excess Returns
 
 Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of:
 
@@ -17,7 +17,7 @@ Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of:
      iff `b_BB - b_ADD > r - b_ADD` (equivalently, `b_BB - b_ADD > |r - b_ADD|`).
    - Any strict sign reversal implies `|b_ADD - b_BB| > |r - b_ADD|`.
    - When `b_ADD = b_BB`, the two excess-return measures coincide and no sign reversal can occur.
-3. **Exact rational smoking-gun witnesses** matching Wave 68 (`Opportunistic Credit Fund`):
+3. **Exact rational smoking-gun witnesses** (`Opportunistic Credit Fund`):
    - `r = 3.28`, `b_BB = 0.28`, `b_ADD = 4.13`
    - `r - b_BB = +3.00`, `r - b_ADD = -0.85`, `b_ADD - b_BB = +3.85`
    - Both exact `ℚ` witnesses and lifted `ℝ` instantiations of the general theorems,
@@ -217,15 +217,15 @@ theorem weightedExp_fake_negative_iff {ι : Type*} (s : Finset ι)
   rw [hdecomp]
   constructor <;> intro h <;> linarith
 
-/-! ## Section 3: Exact Rational Smoking-Gun Witnesses (Wave 68) -/
+/-! ## Section 3: Exact Rational Smoking-Gun Witnesses -/
 
-/-- Wave 68 Opportunistic Credit Fund return (`3.28%`). -/
+/-- Opportunistic Credit Fund return (`3.28%`). -/
 def oppCreditRQ : ℚ := 328 / 100
 
-/-- Wave 68 Opportunistic Credit broad-based benchmark return (`0.28%`). -/
+/-- Opportunistic Credit broad-based benchmark return (`0.28%`). -/
 def oppCreditBBQ : ℚ := 28 / 100
 
-/-- Wave 68 Opportunistic Credit additional style-matched benchmark return (`4.13%`). -/
+/-- Opportunistic Credit additional style-matched benchmark return (`4.13%`). -/
 def oppCreditADDQ : ℚ := 413 / 100
 
 /-- Exact apparent excess return vs broad-based benchmark: `3.28 - 0.28 = +3.00`. -/
@@ -240,14 +240,14 @@ theorem oppCredit_excessADD_Q : oppCreditRQ - oppCreditADDQ = -85 / 100 := by
 theorem oppCredit_mismatch_Q : oppCreditADDQ - oppCreditBBQ = 385 / 100 := by
   norm_num [oppCreditADDQ, oppCreditBBQ]
 
-/-- Exact rational decomposition identity for Wave 68 Opportunistic Credit:
+/-- Exact rational decomposition identity for Opportunistic Credit:
 `3.00 = (-0.85) + 3.85`. -/
 theorem oppCredit_decomposition_Q :
     oppCreditRQ - oppCreditBBQ =
       (oppCreditRQ - oppCreditADDQ) + (oppCreditADDQ - oppCreditBBQ) := by
   norm_num [oppCreditRQ, oppCreditBBQ, oppCreditADDQ]
 
-/-- Exact rational smoking-gun fake-positive sign reversal witness (Wave 68):
+/-- Exact rational smoking-gun fake-positive sign reversal witness:
 true alpha is strictly negative (`-0.85 < 0`), apparent alpha is strictly positive (`+3.00 > 0`),
 and mismatch (`+3.85`) strictly exceeds the true underperformance magnitude (`0.85`). -/
 theorem oppCredit_fake_positive_witness_Q :
@@ -256,7 +256,7 @@ theorem oppCredit_fake_positive_witness_Q :
     oppCreditADDQ - oppCreditBBQ > oppCreditADDQ - oppCreditRQ := by
   norm_num [oppCreditRQ, oppCreditBBQ, oppCreditADDQ]
 
-/-- Lifted `ℝ` witness for Wave 68 Opportunistic Credit instantiating
+/-- Lifted `ℝ` witness for Opportunistic Credit instantiating
 `fake_positive_of_negative_alpha_iff` and `sign_reversal_implies_mismatch_gt_abs_alpha`. -/
 theorem oppCredit_fake_positive_witness_R :
     let r : ℝ := (oppCreditRQ : ℝ)
@@ -292,7 +292,7 @@ theorem converse_fake_negative_witness_Q :
   norm_num
 
 /-- Semantic witness in weighted finite-sample expectation over `Fin 2`:
-weight `1/2` on Wave 68 Opportunistic Credit (`r=3.28, b_BB=0.28, b_ADD=4.13`) and
+weight `1/2` on Opportunistic Credit (`r=3.28, b_BB=0.28, b_ADD=4.13`) and
 weight `1/2` on a neutral fund (`r=1.00, b_BB=1.00, b_ADD=1.00`) yields
 weighted mean true alpha `-0.425 < 0`, weighted mean mismatch `+1.925`, and
 weighted mean apparent alpha `+1.50 > 0`. -/
@@ -406,7 +406,7 @@ theorem fallback_contamination_bound_finset {ι : Type*} [DecidableEq ι]
           rw [Finset.sum_mul]
 
 /-- Exact rational witness for the fallback-contamination bound:
-with `10%` fallback rate (`p_dirty = 1/10`) and worst-case Wave 68 mismatch magnitude
+with `10%` fallback rate (`p_dirty = 1/10`) and worst-case mismatch magnitude
 `M = 3.85`, the contamination bias is strictly bounded by `0.385`. -/
 theorem fallback_contamination_witness_Q :
     let E_clean : ℚ := -85 / 100

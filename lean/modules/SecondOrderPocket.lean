@@ -3,11 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 92 — Bounded-IC Second-Order Pocket & Budget-Normalized Curvature (Lean Module #42)
+# Bounded-IC Second-Order Pocket & Budget-Normalized Curvature
 
-Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the exact algebraic and analytic
-core of `wave90-t4p-bounded-ic/` (`W90_BOUNDED_IC.md`, `verify_bounded_ic.py`,
-`verify_bounded_ic.out`):
+Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the bounded-IC
+second-order pocket and budget-normalized curvature identities:
 
 1. **Canonical Exponential-Tilt Second-Order Curvature Identity**:
    On any finite probability space `(Ω, p)` (`p ω ≥ 0`, `∑ ω, p ω = 1`), for any contract
@@ -609,10 +608,10 @@ end ProbDist
 
 /-! ## Section 4: Exact Witness 5 Rational Witnesses & Semantic Finite-Space Witnesses -/
 
-/-- Exact rational lower endpoint of the Wave 90 Witness 5 `S2_ratio` envelope: `825 / 100 = 8.25`. -/
+/-- Exact rational lower endpoint of the Witness 5 `S2_ratio` envelope: `825 / 100 = 8.25`. -/
 def w5RatioMin : ℚ := 825 / 100
 
-/-- Exact rational upper endpoint of the Wave 90 Witness 5 `S2_ratio` envelope: `7726 / 100 = 77.26`. -/
+/-- Exact rational upper endpoint of the Witness 5 `S2_ratio` envelope: `7726 / 100 = 77.26`. -/
 def w5RatioMax : ℚ := 7726 / 100
 
 theorem w5RatioMin_gt_two : (2 : ℚ) < w5RatioMin := by
@@ -642,7 +641,7 @@ theorem w5Ratio_interval_deltaU2_pos {B VarS R : ℝ}
 /-- Exact Witness 5 budget rational upper bound `B_W5_hi = 0.069676863`. -/
 def bW5Hi : ℚ := 69676863 / 1000000000
 
-/-- All four Wave 90 `K = 4` contracts (`z_4*`) are strictly below `1 / B_W5`. -/
+/-- All four `K = 4` contracts (`z_4*`) are strictly below `1 / B_W5`. -/
 theorem w5_k4_step_lt_invB : (968809511 / 100000000 : ℚ) < 1 / bW5Hi := by
   unfold bW5Hi
   norm_num

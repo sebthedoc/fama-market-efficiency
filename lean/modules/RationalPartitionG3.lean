@@ -1,10 +1,10 @@
 import Mathlib
 
 /-!
-# Module #53: `RationalPartitionG3.lean` (T4P-G3 Contiguous Rational Partition Checker)
+# `RationalPartitionG3.lean` (Contiguous Rational Partition Checker)
 
 Formalizes the standalone rational partition checker and soundness bridge for the
-T4P-G3 continuum certificate `W121-T4P-G3-800` covering `[9/50, 11/50]` (`[0.18, 0.22]`)
+continuum certificate `W121-T4P-G3-800` covering `[9/50, 11/50]` (`[0.18, 0.22]`)
 with 800 exact uniform tiles of width `1/20000` (`5e-5`), gap `0/1`, and strict negative
 upper margin `max_D_ub_b < 0` on every tile (worst tile index 217:
 `[3817/20000, 1909/10000]`, `max_D_ub_b = -2.154087429e-11`).
@@ -255,10 +255,10 @@ theorem checkChain_enclosure_neg_real (D : ℝ → ℝ)
 
 /-! ## Section 4: Canonical G3 Domain, Worst-Tile Discharge & Negative Witnesses -/
 
-/-- Exact lower endpoint of the T4P-G3 continuum domain (`0.18`). -/
+/-- Exact lower endpoint of the continuum domain (`0.18`). -/
 def g3Lo : ℚ := 9 / 50
 
-/-- Exact upper endpoint of the T4P-G3 continuum domain (`0.22`). -/
+/-- Exact upper endpoint of the continuum domain (`0.22`). -/
 def g3Hi : ℚ := 11 / 50
 
 /-- Exact uniform tile width (`5e-5`). -/

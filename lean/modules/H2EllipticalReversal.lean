@@ -3,11 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 58 — H2EllipticalReversal (25th Lean 4 Module)
+# H2EllipticalReversal
 
 Self-contained Lean 4 formalization over `ℝ` of three core results from the
-Carbon v25 referee verdict (`wave57-v25-build/CARBON_V25_TIER4PLUS_VERDICT.md`
-§§2.1–2.2):
+elliptical-reversal analysis:
 
 1. **Universal eigenvalue positivity under `β > 0`:**
    For all `α ∈ ℝ`, `s_v > 0`, and `β > 0`:
@@ -27,13 +26,13 @@ Carbon v25 referee verdict (`wave57-v25-build/CARBON_V25_TIER4PLUS_VERDICT.md`
    - Strict antitonicity in `nu` (`nu1 < nu2 → B_h2 nu2 < B_h2 nu1`).
    - Strict antitonicity in `β` (`0 ≤ β1 < β2 → B_h2 β2 < B_h2 β1` for `nu > -2`).
    - Exact rational Witness 5 reversals (`s_v^2 = 547/4700`,
-     `B_W5 = 0.069676862997311709`) at Carbon v25's exact `(α*, β*)` points:
+     `B_W5 = 0.069676862997311709`) at the exact `(α*, β*)` points:
      - `B_h2(t_3) > B_W5`, `B_h2(t_4) > B_W5` (`INFEAS`)
-     - `B_h2(t_5) > B_W5`, `B_h2(t_6) > B_W5` (`INFEAS` — **REVERSED** from v25 1-pole `FEAS`!)
+     - `B_h2(t_5) > B_W5`, `B_h2(t_6) > B_W5` (`INFEAS` — **REVERSED** from the earlier 1-pole `FEAS`!)
      - `B_h2(t_7) < B_W5`, `B_h2(t_8) < B_W5` (`FEAS`)
      - Full chain `B_h2(t_8) < B_h2(t_7) < B_W5 < B_h2(t_6) < B_h2(t_5) < B_h2(t_4) < B_h2(t_3)`
      - Critical tail index enclosure **`6.13 < ν_crit^{H^2} < 6.14`** using rational
-       enclosures of Carbon v25's exact `(α*, β*)` points.
+       enclosures of the exact `(α*, β*)` points.
 
 3. **Hermite-cascade nonzero Envelope sensitivity:**
    - First-order linear sensitivity: if `z_slope ≠ 0`, then for any `ε_mag > 0`,
@@ -41,14 +40,14 @@ Carbon v25 referee verdict (`wave57-v25-build/CARBON_V25_TIER4PLUS_VERDICT.md`
    - General quadratic-remainder Envelope sensitivity: if `z_slope ≠ 0` and
      `|z ε - (z_0 + z_slope * ε)| ≤ M * ε^2` for all `|ε| ≤ δ` (`δ > 0`, `M ≥ 0`),
      then there exists `ε` with `0 < |ε| ≤ δ` such that `z_0 < z ε`.
-   - Semantic Witness 5 witnesses using Carbon v25's exact Hermite-4 coefficient
+   - Semantic Witness 5 witnesses using the exact Hermite-4 coefficient
      `c_He4 = -0.004718382403963045` and Envelope slopes
      `∂z_reb/∂c_He4 = +0.51131134`, `∂z_B/∂c_He4 = -12.28240801`.
 
 Zero `sorry`, zero `admit`, zero `axiom`, zero `native_decide`, zero `unsafe`, zero `extern`.
 -/
 
-namespace Wave58
+namespace Fama
 namespace H2EllipticalReversal
 
 /-! ## Section 1: Universal eigenvalue positivity under `β > 0` -/
@@ -287,7 +286,7 @@ theorem B_h2_lt_of_lt_sq {nu s_v α β B r : ℝ}
           apply mul_le_mul_of_nonneg_left _ hB
           nlinarith
 
-/-! ### Exact Witness 5 constants and Carbon v25 `(α*, β*)` rational points -/
+/-! ### Exact Witness 5 constants and `(α*, β*)` rational points -/
 
 /-- Exact rational value of `s_v² = τ² + v - l_v²/(2 d_v) = 1/100 + 5/47 = 547/4700`. -/
 noncomputable def s_v2_W5 : ℝ := 547 / 4700
@@ -306,7 +305,7 @@ theorem s_v_W5_sq : s_v_W5 ^ 2 = s_v2_W5 := by
 /-- Exact Witness 5 budget threshold `B_W5 = 0.069676862997311709` (matches `LocalFisherDeterrence`). -/
 noncomputable def B_W5 : ℝ := 69676862997311709 / 1000000000000000000
 
--- Carbon v25 §2.2 exact rational `(α*, β*)` points on the `H^2(ℂ_+)` Pareto frontier
+-- exact rational `(α*, β*)` points on the `H^2(ℂ_+)` Pareto frontier
 noncomputable def α3_W5 : ℝ := 239220 / 1000000
 noncomputable def β3_W5 : ℝ := 879021 / 1000000
 noncomputable def α4_W5 : ℝ := 215577 / 1000000
@@ -337,7 +336,7 @@ theorem witness5_B_h2_t4_gt_B_W5 :
   · rw [s_v_W5_sq]; unfold s_v2_W5 α4_W5 B_W5; norm_num
 
 /-- **Witness 5 `H^2(ℂ_+)` reversal of 2D elliptical Student-`t_5`:**
-reverses `v25`'s 1-pole `FEAS` claim (`0.065080 < B_W5`) to **`INFEAS` (`0.081676 > B_W5`)**. -/
+reverses the earlier 1-pole `FEAS` claim (`0.065080 < B_W5`) to **`INFEAS` (`0.081676 > B_W5`)**. -/
 theorem witness5_B_h2_t5_gt_B_W5 :
     B_W5 < B_h2 5 s_v_W5 α5_W5 β5_W5 := by
   refine lt_B_h2_of_sq_lt (r := 674 / 1000) (by norm_num) s_v_W5_pos (by unfold β5_W5; norm_num)
@@ -346,7 +345,7 @@ theorem witness5_B_h2_t5_gt_B_W5 :
   · rw [s_v_W5_sq]; unfold s_v2_W5 α5_W5 B_W5; norm_num
 
 /-- **Witness 5 `H^2(ℂ_+)` reversal of 2D elliptical Student-`t_6`:**
-reverses `v25`'s 1-pole `FEAS` claim (`0.056120 < B_W5`) to **`INFEAS` (`0.070874 > B_W5`)**. -/
+reverses the earlier 1-pole `FEAS` claim (`0.056120 < B_W5`) to **`INFEAS` (`0.070874 > B_W5`)**. -/
 theorem witness5_B_h2_t6_gt_B_W5 :
     B_W5 < B_h2 6 s_v_W5 α6_W5 β6_W5 := by
   refine lt_B_h2_of_sq_lt (r := 684 / 1000) (by norm_num) s_v_W5_pos (by unfold β6_W5; norm_num)
@@ -382,7 +381,7 @@ theorem witness5_B_h2_reversal_summary :
    witness5_B_h2_t6_gt_B_W5, witness5_B_h2_t5_gt_B_W5,
    witness5_B_h2_t4_gt_B_W5, witness5_B_h2_t3_gt_B_W5⟩
 
-/-- Lower-bound witness for the critical tail index: at `ν = 6.13` and Carbon v25's `(α₆*, β₆*)`,
+/-- Lower-bound witness for the critical tail index: at `ν = 6.13` and the `(α₆*, β₆*)`,
 `B_h2(6.13) = 0.06967884... > B_W5 = 0.06967686...`. -/
 theorem witness5_B_h2_613_gt_B_W5 :
     B_W5 < B_h2 (613 / 100) s_v_W5 α6_W5 β6_W5 := by
@@ -391,7 +390,7 @@ theorem witness5_B_h2_613_gt_B_W5 :
   · rw [s_v_W5_sq]; unfold s_v2_W5 α6_W5 β6_W5; norm_num
   · rw [s_v_W5_sq]; unfold s_v2_W5 α6_W5 B_W5; norm_num
 
-/-- Upper-bound witness at `ν = 6.14` and Carbon v25's `(α₆*, β₆*)`:
+/-- Upper-bound witness at `ν = 6.14` and the `(α₆*, β₆*)`:
 `B_h2(6.14) = 0.06958855... < B_W5 = 0.06967686...`. -/
 theorem witness5_B_h2_614_lt_B_W5_at_6 :
     B_h2 (614 / 100) s_v_W5 α6_W5 β6_W5 < B_W5 := by
@@ -400,7 +399,7 @@ theorem witness5_B_h2_614_lt_B_W5_at_6 :
   · rw [s_v_W5_sq]; unfold s_v2_W5 α6_W5 β6_W5; norm_num
   · rw [s_v_W5_sq]; unfold s_v2_W5 α6_W5 B_W5; norm_num
 
-/-- Upper-bound witness at `ν = 6.14` and Carbon v25's `(α₇*, β₇*)`:
+/-- Upper-bound witness at `ν = 6.14` and the `(α₇*, β₇*)`:
 `B_h2(6.14) = 0.06957918... < B_W5 = 0.06967686...`. -/
 theorem witness5_B_h2_614_lt_B_W5_at_7 :
     B_h2 (614 / 100) s_v_W5 α7_W5 β7_W5 < B_W5 := by
@@ -510,15 +509,15 @@ theorem hermite_envelope_strict_improve_quad {z : ℝ → ℝ} {z_0 z_slope M δ
     have hkey : M * r ^ 2 < z_slope * r := by nlinarith
     linarith
 
-/-! ### Exact Carbon v25 Witness 5 Hermite-4 cascade witnesses -/
+/-! ### Exact Witness 5 Hermite-4 cascade witnesses -/
 
-/-- Exact Carbon v25 §2.1 fourth-Hermite score coefficient `c_He4 = -b_v v_sm⁴ / (2 d_v s_v⁴)`. -/
+/-- Exact fourth-Hermite score coefficient `c_He4 = -b_v v_sm⁴ / (2 d_v s_v⁴)`. -/
 noncomputable def c_He4_W5 : ℝ := -4718382403963045 / 1000000000000000000
 
-/-- Exact Carbon v25 §2.1 rebated Envelope slope `∂z_reb/∂c_He4 = +0.51131134`. -/
+/-- Exact rebated Envelope slope `∂z_reb/∂c_He4 = +0.51131134`. -/
 noncomputable def z_slope_reb_W5 : ℝ := 51131134 / 100000000
 
-/-- Exact Carbon v25 §2.1 participation-constrained Envelope slope `∂z_B/∂c_He4 = -12.28240801`. -/
+/-- Exact participation-constrained Envelope slope `∂z_B/∂c_He4 = -12.28240801`. -/
 noncomputable def z_slope_B_W5 : ℝ := -1228240801 / 100000000
 
 /-- Baseline `H^2(ℂ_+)` rebated deterrence threshold `sup_{H^2} z_IC^{reb}`. -/
@@ -545,4 +544,4 @@ theorem witness5_hermite_both_suprema_strict_improve {r : ℝ} (hr : 0 < r) :
    hermite_envelope_strict_improve_linear (by unfold z_slope_B_W5; norm_num) hr⟩
 
 end H2EllipticalReversal
-end Wave58
+end Fama

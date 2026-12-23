@@ -3,10 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Geometric-Tail Majorization Core for Wave 83 Novikov Lower Bounds (Lean Module #39)
+# Geometric-Tail Majorization Core for Novikov Lower Bounds
 
 Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the exact algebraic
-geometric-tail majorization core of `wave83-novikov-gaussodd-lb/W83_NOVIKOV_GAUSSODD_LB.md`:
+geometric-tail majorization core:
 
 1. **Exact All-Orders Score-Variance Majorization (for every `r ≥ 1`):**
    - Exact closed-form diagonal kernel `JInt (j*D) (j*D) (m*D) = (2 / (D^2*(r+1))) * (1/j + 1/(r+1))`
@@ -41,8 +41,8 @@ geometric-tail majorization core of `wave83-novikov-gaussodd-lb/W83_NOVIKOV_GAUS
      whenever `zRaw ≤ zTrue + tailErr` and `0 ≤ tailErr ≤ tailPen`.
    - Strict baseline-beating certificate: `baseline + tailPen < zRaw → baseline < zSafe zRaw tailPen`.
 
-5. **Exact Rational Semantic Witnesses (Wave 83 Witness 5):**
-   - `ρ_W83 = 0.95429616087751 < 9543/10000 < 1` and exact geometric sum `10000/457`.
+5. **Exact Rational Semantic Witnesses (Witness 5):**
+   - `rhoW83UB = 9543/10000 < 1` (`ρ ≈ 0.95429616087751`) and exact geometric sum `10000/457`.
    - `gaussodd(R* = 1.84)`: `z_safe = 7.77282094 > 7.64361910` (gain `+0.12920184`),
      plus exact CS tail-penalty certification `(|ε*|/2)^2 * total_var_ub ≤ tail_pen_ub^2`.
    - `tanh(λ* = 0.30)`: `z_safe = 7.77122106 > 7.64361910` (gain `+0.12760196`).
@@ -650,9 +650,9 @@ theorem zSafe_margin_preserved (baseline zRaw tailPen δ : ℝ)
     baseline + δ ≤ zSafe zRaw tailPen := by
   unfold zSafe; linarith
 
-/-! ## Section 5: Exact Rational Semantic Witnesses (Wave 83 Witness 5) -/
+/-! ## Section 5: Exact Rational Semantic Witnesses (Witness 5) -/
 
-/-- Exact rational upper enclosure of Wave 83's geometric ratio `ρ = (C_A^2 + G_0) / v = 0.95429616087751`. -/
+/-- Exact rational upper enclosure of the Witness 5 geometric ratio `ρ = (C_A^2 + G_0) / v = 0.95429616087751`. -/
 def rhoW83UB : ℚ := 9543 / 10000
 
 /-- Witness 5: `0 < rhoW83UB < 1` strictly. -/
@@ -669,7 +669,7 @@ theorem witness_geom_tsum_W83 :
   unfold rhoW83UB
   norm_num
 
-/-- Exact rational constants for Wave 83 certified lower bounds (scaled to `10^-8`). -/
+/-- Exact rational constants for certified Witness 5 lower bounds (scaled to `10^-8`). -/
 def zH2Baseline : ℚ := 764361910 / 100000000
 def zRawGaussodd : ℚ := 777449254 / 100000000
 def tailImpactGaussodd : ℚ := 167160 / 100000000

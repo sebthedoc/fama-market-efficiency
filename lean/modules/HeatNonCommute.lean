@@ -3,14 +3,14 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 85 — Heat-Equation Non-Commutativity & Gaussian-OU Convolution Feasibility (Lean Module #38)
+# Heat-Equation Non-Commutativity & Gaussian-OU Convolution Feasibility
 
-Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the exact algebraic core of
-`wave83-physical-dgp-conv/` (`W83_PHYSICAL_DGP_DICHOTOMY.md` and `verify_physical_dgp.py`):
+Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of heat-equation non-commutativity
+and Gaussian-OU convolution feasibility:
 
 1. **Non-Commutativity of Additive-Gaussian (`w_g → 0+`) vs Scale-Parameter Limits**:
    For variance-matched Student-`t_ν` (`ν > 2`, total variance `s_v² > 0`, `c = (ν - 2) s_v² > 0`):
-   - Wave 60 scale-parameter score:
+   - Scale-parameter score:
      `sW60 ν s_v² m = (ν * m² - c) / (2 * s_v² * (c + m²))`,
      strictly bounded above by its `m → ∞` asymptote `ν / (2 * s_v²)` with exact tail gap.
    - Additive-Gaussian heat-equation score (`lim_{w_g → 0+} (1/2) f_t''(m) / f_t(m)`):
@@ -38,14 +38,14 @@ Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the exact algebr
      and interior root characterization `w_g* ∈ (0, 1) ↔ M₀ < B < M₁`.
    - Antitone feasibility-floor crossing threshold identity for `B₀ > B₁`.
 
-4. **Exact Causal vs Future Variance-Share Decomposition (Wave 83 §3)**:
+4. **Exact Causal vs Future Variance-Share Decomposition**:
    - Exact `w_p(a, d_v) = a / (a + d_v)`, `w_f(a, d_v) = d_v / (a + d_v)`, `w_p + w_f = 1`.
    - Exact Witness 5 instantiation: `a = 3/10`, `d_v = 47/10` ⇒ `w_p = 3/50` (`6%`), `w_f = 47/50` (`94%`).
 
 5. **Exact Rational Semantic Witnesses for Witness 5**:
    - Exact rational constants `v_sm = 5/47`, `tau² = 1/100`, `s_v² = 547/4700`,
      `w_g^{W5} = 500/547`, `tau²/v_sm = 47/500 = 0.094`.
-   - Exact rational `sHeatMax` vs `sW60Sup` values matching `verify_physical_dgp.out` to full precision.
+   - Exact rational `sHeatMax` vs `sW60Sup` values certified to full precision.
    - Exact feasibility margin witnesses vs `B_W5 ∈ (6967/100000, 6968/100000)`.
 
 All proofs use standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
@@ -59,11 +59,11 @@ namespace Fama.HeatNonCommute
 /-- Scale denominator constant `c(ν, s_v²) = (ν - 2) * s_v²` for variance-matched Student-`t_ν`. -/
 def cParam (ν sv2 : ℝ) : ℝ := (ν - 2) * sv2
 
-/-- Wave 60 scale-parameter derivative score `∂_{s_v²} log f_{t_ν}(m)`. -/
+/-- Scale-parameter derivative score `∂_{s_v²} log f_{t_ν}(m)`. -/
 noncomputable def sW60 (ν sv2 m : ℝ) : ℝ :=
   (ν * m ^ 2 - cParam ν sv2) / (2 * sv2 * (cParam ν sv2 + m ^ 2))
 
-/-- Wave 60 `m → ∞` scale-parameter score asymptote `ν / (2 * s_v²)`. -/
+/-- Scale-parameter `m → ∞` score asymptote `ν / (2 * s_v²)`. -/
 noncomputable def sW60Sup (ν sv2 : ℝ) : ℝ :=
   ν / (2 * sv2)
 
@@ -111,7 +111,7 @@ theorem sW60_eq_ratio_form {ν sv2 : ℝ} (hν : 2 < ν) (hsv2 : 0 < sv2) (m : �
   field_simp [hd, hs]
   ring
 
-/-- Exact tail gap between Wave 60's asymptote `ν / (2 s_v²)` and `sW60`. -/
+/-- Exact tail gap between the scale-score asymptote `ν / (2 s_v²)` and `sW60`. -/
 theorem sW60_tail_gap {ν sv2 : ℝ} (hν : 2 < ν) (hsv2 : 0 < sv2) (m : ℝ) :
     sW60Sup ν sv2 - sW60 ν sv2 m =
       (ν + 1) * cParam ν sv2 / (2 * sv2 * (cParam ν sv2 + m ^ 2)) := by
@@ -121,7 +121,7 @@ theorem sW60_tail_gap {ν sv2 : ℝ} (hν : 2 < ν) (hsv2 : 0 < sv2) (m : ℝ) :
   field_simp [hd, hs]
   ring
 
-/-- Wave 60's scale score is strictly below its `m → ∞` asymptote for every finite `m`. -/
+/-- The scale-parameter score `sW60` is strictly below its `m → ∞` asymptote for every finite `m`. -/
 theorem sW60_lt_sup {ν sv2 : ℝ} (hν : 2 < ν) (hsv2 : 0 < sv2) (m : ℝ) :
     sW60 ν sv2 m < sW60Sup ν sv2 := by
   have hgap : sW60Sup ν sv2 - sW60 ν sv2 m =
@@ -217,7 +217,7 @@ theorem sHeatMax_pos {ν sv2 : ℝ} (hν : 2 < ν) (hsv2 : 0 < sv2) :
   have h4 : 0 < ν - 2 := by linarith
   positivity
 
-/-- Exact difference between the `w_g → 0+` heat-equation peak and the W60 scale asymptote. -/
+/-- Exact difference between the `w_g → 0+` heat-equation peak and the scale-score asymptote `sW60Sup`. -/
 theorem sHeatMax_sub_sW60Sup {ν sv2 : ℝ} (hν : 2 < ν) (hsv2 : 0 < sv2) :
     sHeatMax ν sv2 - sW60Sup ν sv2 =
       nonCommPoly ν / (8 * (ν + 3) * (ν - 2) * sv2) := by
@@ -239,7 +239,7 @@ theorem nonCommPoly_neg_of_ge_four {ν : ℝ} (hν : 4 ≤ ν) :
   have hquad : 0 < 3 * ν ^ 2 + 11 * ν + 12 := by nlinarith
   nlinarith
 
-/-- For `ν = 3`, the additive-Gaussian heat score peak strictly EXCEEDS the W60 scale asymptote. -/
+/-- For `ν = 3`, the additive-Gaussian heat score peak strictly EXCEEDS the scale-score asymptote `sW60Sup`. -/
 theorem sHeatMax_gt_sW60Sup_nu3 {sv2 : ℝ} (hsv2 : 0 < sv2) :
     sW60Sup 3 sv2 < sHeatMax 3 sv2 := by
   have h := sHeatMax_sub_sW60Sup (ν := 3) (by norm_num) hsv2
@@ -256,7 +256,7 @@ theorem sHeatMax_div_sW60Sup_nu3 {sv2 : ℝ} (hsv2 : 0 < sv2) :
   field_simp [hs]
   norm_num
 
-/-- For all `ν ≥ 4`, the additive-Gaussian heat score peak lies strictly BELOW the W60 asymptote. -/
+/-- For all `ν ≥ 4`, the additive-Gaussian heat score peak lies strictly BELOW the scale-score asymptote `sW60Sup`. -/
 theorem sHeatMax_lt_sW60Sup_of_ge_four {ν sv2 : ℝ} (hν : 4 ≤ ν) (hsv2 : 0 < sv2) :
     sHeatMax ν sv2 < sW60Sup ν sv2 := by
   have hν2 : 2 < ν := by linarith
@@ -510,7 +510,7 @@ theorem linMix_gt_threshold_iff {B₀ B₁ B_W5 wg : ℝ} (hB : B₁ < B₀) :
   rw [lt_div_iff₀ hd]
   constructor <;> intro h <;> nlinarith
 
-/-! ## Section 4: Causal vs Future Variance-Share Decomposition (Wave 83 §3) -/
+/-! ## Section 4: Causal vs Future Variance-Share Decomposition -/
 
 /-- Causal past (`t ≤ S`) share of the minimum-norm shift variance: `a / (a + d_v)`. -/
 noncomputable def causalFrac (a dv : ℝ) : ℝ := a / (a + dv)
@@ -591,7 +591,7 @@ theorem witness5_sHeatMax_nu5 :
   unfold sHeatMax w5_sv2
   norm_num
 
-/-- Exact W60 asymptote values at Witness 5 for `ν ∈ {3, 4, 5}`. -/
+/-- Exact `sW60Sup` asymptote values at Witness 5 for `ν ∈ {3, 4, 5}`. -/
 theorem witness5_sW60Sup_values :
     sW60Sup 3 w5_sv2 = 7050 / 547 ∧
     sW60Sup 4 w5_sv2 = 9400 / 547 ∧

@@ -3,7 +3,7 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 68 — `TripleCrossCov.lean` (34th Standalone Lean 4 Module)
+# `TripleCrossCov.lean`
 
 Formalizes the exact `3 × 3` correlation / covariance PSD determinant inequality,
 the triple `(H_3, H_5, H_7)` conditional variance nonnegativity and Jensen-safe
@@ -32,7 +32,7 @@ conditional variance `v`.
      terms `2*(g3*g5*c35 + g3*g7*c37 + g5*g7*c57)` strictly violates the true upper bound.
 -/
 
-namespace Fama.Wave68.TripleCrossCov
+namespace Fama.TripleCrossCov
 
 open scoped BigOperators
 
@@ -702,4 +702,4 @@ theorem witness_triple_dropped_cross_violates_bound :
     linarith
   exact ⟨hlhs, hexact, by linarith⟩
 
-end Fama.Wave68.TripleCrossCov
+end Fama.TripleCrossCov

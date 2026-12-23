@@ -1,11 +1,10 @@
 import Mathlib
 
 /-!
-# Module #52: `OddMinimaxCeiling.lean` (T4P-G1 Exact `L^∞_odd` Minimax Core)
+# `OddMinimaxCeiling.lean` (Exact `L^∞_odd` Minimax Core)
 
-Formalizes the exact algebraic core of T4P-G1's `L^∞_odd` Minimax Theorem from
-`.rct-incoming/m1-t4pg1-h3-breach/M1_H3_BREACH.md` (`Z_max* = 226.1284`,
-certified bracket `[226.0284, 226.2284]`):
+Formalizes the exact algebraic core of the `L^∞_odd` Minimax Theorem
+(`Z_max* = 226.1284`, certified bracket `[226.0284, 226.2284]`):
 
 1. **Even/odd decomposition** of any contract `F` on a symmetric 2-point `x`-space
    `{+a, -a}` (`a > 0`), including uniqueness, expectation decoupling
@@ -25,7 +24,7 @@ certified bracket `[226.0284, 226.2284]`):
    vs `Z_UB = 226.2284` (`gap < 0`, feasible), the full ceiling ordering
    `z_B* < 9.20 < 206.8278 < 226.0284 < 226.2284`, the strict bracket theorem
    for any antitone gap function, the `29.58x` / `14.27x` breach ratios, and
-   strict monotonicity of the entire Part 3 table from `M1_H3_BREACH.md`.
+   strict monotonicity of the entire certified `(Z_max, gap)` table.
 
 Strictly self-contained; zero `sorry`, `admit`, `axiom`, `native_decide`, or `unsafe`.
 -/
@@ -434,7 +433,7 @@ def gap_Z_LB_rat : ℚ := 22710 / 10000000000
 /-- Certified gap `B(Z_UB, B) - B = -0.0000022698 < 0`. -/
 def gap_Z_UB_rat : ℚ := -22698 / 10000000000
 
-/-- Complete Part 3 gap table `(Z_max, B(Z_max, B) - B)` from `M1_H3_BREACH.md`. -/
+/-- Complete certified gap table `(Z_max, B(Z_max, B) - B)`. -/
 def gapTable : List (ℚ × ℚ) :=
   [ (76436 / 10000,   299101859 / 10000000000)
   , (92000 / 10000,   270896707 / 10000000000)

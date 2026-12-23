@@ -3,10 +3,10 @@ import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic
 
 /-!
-# Wave 69 — Global Phase Boundary, Regime Partition & Monotone Participation Threshold
+# Global Phase Boundary, Regime Partition & Monotone Participation Threshold
 
 Standalone Lean 4 formalization (36th module) of the global phase-boundary geometry
-underlying Witness 5 in `wave68-cmin-map/W68_GLOBAL_CMIN_MAP.md`:
+underlying Witness 5:
 
 1. **Piecewise value-envelope monotonicity, convexity, Lipschitz continuity & exact switching**:
    `valueEnv G_vis K_vis G_inv C = max (G_vis - C * K_vis) G_inv`
@@ -43,7 +43,7 @@ Strict hygiene: `set_option autoImplicit false`, zero `sorry`/`admit`/`axiom`/
 
 set_option autoImplicit false
 
-namespace Wave69.GlobalPhaseBoundary
+namespace Fama.GlobalPhaseBoundary
 
 /-! ## Section 1: Piecewise Value-Envelope Monotonicity, Convexity & Switching -/
 
@@ -355,7 +355,7 @@ theorem regime_set_disjoint_I_III (C_min C_flow : ℝ) (hlt : C_min < C_flow) :
   intro C h1 h2
   exact regime_disjoint_I_III C_min C_flow C hlt ⟨h1, h2⟩
 
-/-! ### Exact Witness 5 Rational Enclosures (`wave68-cmin-map/W68_GLOBAL_CMIN_MAP.md`) -/
+/-! ### Exact Witness 5 Rational Enclosures -/
 
 def w5CminLoQ : ℚ := 2641 / 1000000
 def w5CminHiQ : ℚ := 2642 / 1000000
@@ -637,38 +637,38 @@ theorem witness_zICDiv_monotone :
   unfold zICDiv valueEnv
   norm_num
 
-end Wave69.GlobalPhaseBoundary
+end Fama.GlobalPhaseBoundary
 
 /-! ## Axiom Audit -/
 
-#print axioms Wave69.GlobalPhaseBoundary.valueEnv_antitone
-#print axioms Wave69.GlobalPhaseBoundary.valueEnv_antitoneOn_nonneg
-#print axioms Wave69.GlobalPhaseBoundary.valueEnv_convexOn_univ
-#print axioms Wave69.GlobalPhaseBoundary.valueEnv_convexOn_nonneg
-#print axioms Wave69.GlobalPhaseBoundary.valueEnv_lipschitz_K
-#print axioms Wave69.GlobalPhaseBoundary.valueEnv_one_lipschitz_of_le_one
-#print axioms Wave69.GlobalPhaseBoundary.branch_eq_iff_cSwitch
-#print axioms Wave69.GlobalPhaseBoundary.valueEnv_at_cSwitch
-#print axioms Wave69.GlobalPhaseBoundary.valueEnv_eq_vis_of_le_cSwitch
-#print axioms Wave69.GlobalPhaseBoundary.valueEnv_eq_inv_of_ge_cSwitch
-#print axioms Wave69.GlobalPhaseBoundary.valueEnv_strict_drop_across_cSwitch
-#print axioms Wave69.GlobalPhaseBoundary.b1_cSwitch_eq_diff
-#print axioms Wave69.GlobalPhaseBoundary.valueEnvQ_antitone
-#print axioms Wave69.GlobalPhaseBoundary.regime_cover
-#print axioms Wave69.GlobalPhaseBoundary.regime_unique_partition
-#print axioms Wave69.GlobalPhaseBoundary.regime_set_union_eq
-#print axioms Wave69.GlobalPhaseBoundary.w5_nine_boundary_order_Q
-#print axioms Wave69.GlobalPhaseBoundary.w5_cmin_interval_consistent_Q
-#print axioms Wave69.GlobalPhaseBoundary.w5_nine_boundary_order
-#print axioms Wave69.GlobalPhaseBoundary.w5_regime_unique_partition
-#print axioms Wave69.GlobalPhaseBoundary.w5_bench_in_regimeIII
-#print axioms Wave69.GlobalPhaseBoundary.w5_valueEnv_one_lipschitz
-#print axioms Wave69.GlobalPhaseBoundary.zICSub_eq_zero_iff
-#print axioms Wave69.GlobalPhaseBoundary.zICSub_joint_antitone
-#print axioms Wave69.GlobalPhaseBoundary.zICDiv_joint_antitone
-#print axioms Wave69.GlobalPhaseBoundary.zICSub_valueEnv_joint_antitone
-#print axioms Wave69.GlobalPhaseBoundary.witness_envelope_switch
-#print axioms Wave69.GlobalPhaseBoundary.witness_b1_switch_Q
-#print axioms Wave69.GlobalPhaseBoundary.witness_w5_regime_placement
-#print axioms Wave69.GlobalPhaseBoundary.witness_zICSub_monotone
-#print axioms Wave69.GlobalPhaseBoundary.witness_zICDiv_monotone
+#print axioms Fama.GlobalPhaseBoundary.valueEnv_antitone
+#print axioms Fama.GlobalPhaseBoundary.valueEnv_antitoneOn_nonneg
+#print axioms Fama.GlobalPhaseBoundary.valueEnv_convexOn_univ
+#print axioms Fama.GlobalPhaseBoundary.valueEnv_convexOn_nonneg
+#print axioms Fama.GlobalPhaseBoundary.valueEnv_lipschitz_K
+#print axioms Fama.GlobalPhaseBoundary.valueEnv_one_lipschitz_of_le_one
+#print axioms Fama.GlobalPhaseBoundary.branch_eq_iff_cSwitch
+#print axioms Fama.GlobalPhaseBoundary.valueEnv_at_cSwitch
+#print axioms Fama.GlobalPhaseBoundary.valueEnv_eq_vis_of_le_cSwitch
+#print axioms Fama.GlobalPhaseBoundary.valueEnv_eq_inv_of_ge_cSwitch
+#print axioms Fama.GlobalPhaseBoundary.valueEnv_strict_drop_across_cSwitch
+#print axioms Fama.GlobalPhaseBoundary.b1_cSwitch_eq_diff
+#print axioms Fama.GlobalPhaseBoundary.valueEnvQ_antitone
+#print axioms Fama.GlobalPhaseBoundary.regime_cover
+#print axioms Fama.GlobalPhaseBoundary.regime_unique_partition
+#print axioms Fama.GlobalPhaseBoundary.regime_set_union_eq
+#print axioms Fama.GlobalPhaseBoundary.w5_nine_boundary_order_Q
+#print axioms Fama.GlobalPhaseBoundary.w5_cmin_interval_consistent_Q
+#print axioms Fama.GlobalPhaseBoundary.w5_nine_boundary_order
+#print axioms Fama.GlobalPhaseBoundary.w5_regime_unique_partition
+#print axioms Fama.GlobalPhaseBoundary.w5_bench_in_regimeIII
+#print axioms Fama.GlobalPhaseBoundary.w5_valueEnv_one_lipschitz
+#print axioms Fama.GlobalPhaseBoundary.zICSub_eq_zero_iff
+#print axioms Fama.GlobalPhaseBoundary.zICSub_joint_antitone
+#print axioms Fama.GlobalPhaseBoundary.zICDiv_joint_antitone
+#print axioms Fama.GlobalPhaseBoundary.zICSub_valueEnv_joint_antitone
+#print axioms Fama.GlobalPhaseBoundary.witness_envelope_switch
+#print axioms Fama.GlobalPhaseBoundary.witness_b1_switch_Q
+#print axioms Fama.GlobalPhaseBoundary.witness_w5_regime_placement
+#print axioms Fama.GlobalPhaseBoundary.witness_zICSub_monotone
+#print axioms Fama.GlobalPhaseBoundary.witness_zICDiv_monotone

@@ -7,7 +7,7 @@ import Mathlib.Tactic
 set_option autoImplicit false
 
 /-!
-# Evidence Decay Core (E02–E03 / F03)
+# Evidence Decay Core
 
 Standalone Lean 4 formalization of:
 1. Constant-gain Gaussian KL divergence, elementary quadratic log bounds,

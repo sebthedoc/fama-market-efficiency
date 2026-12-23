@@ -3,11 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Verified Rational Taylor-Quadrature Combinator & Kalman–Girsanov Bridge (Lean Module #47)
+# Verified Rational Taylor-Quadrature Combinator & Kalman–Girsanov Bridge
 
-Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the theorem
-specification in `wave97-t4pp-ks-spde-lean-bridge/W97_KS_SPDE_BOUND.md`
-for `T4PP-G5`:
+Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the verified
+rational Taylor-quadrature and Kalman–Girsanov bridge:
 
 1. **Outward-Rounded Rational Interval Arithmetic (`RatInterval`):**
    - Closed rational interval `[lo, hi]` with validity invariant `lo ≤ hi`.
@@ -40,7 +39,7 @@ for `T4PP-G5`:
      `|(1 / (2 σ²)) * err_L2²| ≤ (C_filt² * T) / (2 σ² N)`.
    - `discreteKalmanGirsanov_rate_lt`: explicit `N` threshold achieving error `< ε`.
 
-5. **Wave 97 5-Term KS-SPDE Budget & Witness 5 Rational Anchors:**
+5. **5-Term KS-SPDE Budget & Witness 5 Rational Anchors:**
    - `ksSpde_tail_blocks_fixed_Tw`: linear-in-`ε` Pinsker tail blocks `T_w = 1.5`.
    - `ksSpde_net_negative_of_budget`: exact condition for candidate `ΔUB < 0`.
    - Verified Witness 5 anchors at `T_w = 1.5` (blocked), `T_w = 3.5` (candidate
@@ -532,7 +531,7 @@ theorem discreteKalmanGirsanov_rate_lt
 
 /-! ## Section 5: 5-Term KS-SPDE Budget & Witness 5 Rational Anchors -/
 
-/-- Exact 5-term decomposition of `UB_R^KS(ε) - UB_W53` (W97 §2). -/
+/-- Exact 5-term decomposition of `UB_R^KS(ε) - UB_W53`. -/
 def ksSpdeDeltaUB (s1 eps T_sf T_fg T_tail T_ks : ℝ) : ℝ :=
   s1 * eps + T_sf + T_fg + T_tail + T_ks
 
@@ -555,10 +554,10 @@ theorem ksSpde_net_negative_of_budget
   unfold ksSpdeDeltaUB
   linarith
 
-/-- Witness 5 W53 unconditional ceiling `UB_W53 = 0.0109828038513763`. -/
+/-- Witness 5 unconditional ceiling `UB_W53 = 0.0109828038513763`. -/
 noncomputable def w5_UB_W53 : ℝ := 109828038513763 / 10000000000000000
 
-/-- Witness 5 W97 candidate bound at `T_w = 3.5, R = 1.5√u₀`. -/
+/-- Witness 5 candidate bound at `T_w = 3.5, R = 1.5√u₀`. -/
 noncomputable def w5_UB_candidate_Tw35 : ℝ := 109826926694565 / 10000000000000000
 
 /-- Fixed `T_w = 1.5, R = 1.5√u₀` bottleneck anchor: `c_tail(1.5) > |s1|`. -/
@@ -577,7 +576,7 @@ theorem w5_ks_Tw35_R15_candidate_neg :
   unfold ksSpdeDeltaUB
   norm_num
 
-/-- Candidate bound is strictly below W53 (`ratio_vs_W53 < 1`). -/
+/-- Candidate bound is strictly below `UB_W53` (`ratio_vs_W53 < 1`). -/
 theorem w5_ks_candidate_lt_W53 :
     w5_UB_candidate_Tw35 < w5_UB_W53 := by
   unfold w5_UB_candidate_Tw35 w5_UB_W53

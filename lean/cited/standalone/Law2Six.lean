@@ -3,13 +3,13 @@ import Mathlib
 /-!
 # Law II, Theorems 6 / 6′ (free entry): the algebraic core
 
-Source: `law2-corr/THEOREM.md` Thm 6, 6′ (premise (M′)); objections `redteam-m5/rt5-law2corr` O1.
+Covers Theorems 6 and 6′ under premise (M′).
 Formalised (over ℝ, finite dimension `d`), from the *stated* zero-profit / entry-stopping
 conditions: scalar `tr V* = 2θ`; `V*_k = min(V0_k, v)`, `v = 2θ/d`, coordinatewise in the eigenbasis;
 `Σ_k min(V0_k, v) ≤ 2θ` with equality iff every `V0_k ≥ v`; matrix form `V ≤ vI ⇒ tr V ≤ 2θ`,
 equality iff `V = vI` (interior case); and the paper's numerical counterexample.
 Not in Lean: Kalman–Bucy / Riccati content producing `V(T)`, the information bound (T4), existence
-of `T*` and of a pure unit-level equilibrium (see FIDELITY.md [V]).
+of `T*` and of a pure unit-level equilibrium.
 -/
 namespace Fama.ThmJ.Law2Six
 

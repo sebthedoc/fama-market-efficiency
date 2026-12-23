@@ -1,5 +1,5 @@
 /-
-# Wave 8 OP-2.1: Lemma 10* (L² Cauchy–Schwarz, Minkowski, and Conditional Tower Property)
+# Lemma 10* (L² Cauchy–Schwarz, Minkowski, and Conditional Tower Property)
 
 Standalone Lean 4 formalization of Lemma 10* (the rigorous flow-bridge lemma)
 using pure `L²` Cauchy–Schwarz, Minkowski's triangle inequality, and the
@@ -53,7 +53,7 @@ with no `sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`,
 -/
 import Mathlib
 
-namespace Fama.TrackD.Lemma10Star
+namespace Fama.Lemma10Star
 
 open scoped BigOperators RealInnerProductSpace
 
@@ -652,4 +652,4 @@ theorem lemma10_star_headline {H Ω Κ ι : Type*}
 #print axioms measure_integral_condExp_tower
 #print axioms lemma10_star_headline
 
-end Fama.TrackD.Lemma10Star
+end Fama.Lemma10Star

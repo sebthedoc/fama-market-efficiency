@@ -3,34 +3,31 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Duncan–Kailath Causal Beta Reduction & Lyapunov Fisher-Rate Core (Lean Module #45, Wave 99 Patched)
+# Duncan–Kailath Causal Beta Reduction & Lyapunov Fisher-Rate Core
 
-Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the algebraic
-cores for `T4PP-G1` and `T4PP-G2`.
+Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the algebraic cores.
 
-**Wave 99 Patch Summary (fixing semantic bridge defect H1 & minor anchor L4 from `W99_BRIDGE_LEAN_43_45.md`):**
-- **H1 (HIGH):** Replaced the erroneous lower-triangular Lyapunov system
+**Modelling notes:**
+- Replaced the erroneous lower-triangular Lyapunov system
   (`A = [[-d, 0], [-b_v k', -d]]`, which gave `i_Q(1) = 0.292548335268533`) with the
-  exact **diagonal** drift matrix `A = diag(-a, -d(V))` from
-  `W95_DGP_CAUSAL_CTFILTER.md` §4.1 and §5:
+  exact **diagonal** drift matrix `A = diag(-a, -d(V))`:
   - `S₁₁ = σ_z² k² / (2 a)`
   - `S₁₂ = σ_z² k k' / (a + d)`
   - `S₂₂ = σ_z² (k')² / (2 d)`
   - `i_Q(V) = (b_v² / σ_z²) S₂₂ = b_v² (k')² / (2 d) = (d')² / (2 d) = γ² / (8 d³)`.
-  - Added exact W95 §5 theorems `duncan_kailath_lyapunov_rate` and
+  - Added exact theorems `duncan_kailath_lyapunov_rate` and
     `q_invisible_iff_zero_rate`.
   - Added `w5_duncan_kailath_iQ_bracket` certifying Witness 5
-    `i_Q(1) = 60500 / 103823 ≈ 0.582722518131820502` (matching W95 & JSON to 18+ digits).
-- **L4:** Updated `w5_beta_1p_causal` from `306872826615 / 1e12` to
-  `306872826601 / 1e12` (matching `w95_dgp_causal_ctfilter.json`
-  `0.306872826600999566` to 12 rounded digits).
-- **L5 bonus:** Added `alpha_neg_unique_interior_max` from `W95_DGP_CAUSAL_CTFILTER.md` §5.
+    `i_Q(1) = 60500 / 103823 ≈ 0.582722518131820502` (certified to 18+ digits).
+- Updated `w5_beta_1p_causal` from `306872826615 / 1e12` to
+  `306872826601 / 1e12` (matching `0.306872826600999566` to 12 rounded digits).
+- **L5 bonus:** Added `alpha_neg_unique_interior_max` (exact `α < 0` oracle interior maximum).
 
 **Scope note (L5 transparency):**
 `nEffQ V t iQ := 2 * V^2 * iQ * t` represents the leading linear term without the
 finite-horizon transient `-(1 - exp(-2 d H))/(2 d)`. Whittle spectral integration,
 Euler–Kalman Riccati sensitivity, Poisson mark gaps, and OU filter/smoother derivations
-of `β_1p` remain in Python (`wave95-t4pp-dgp-causal-ctfilter/`).
+of `β_1p` remain outside this algebraic core.
 
 All proofs use standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 No `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `extern`, or `sorryAx`.
@@ -102,7 +99,7 @@ theorem causalShare_mem_Icc (β_c β_f : ℝ) :
         lt_of_le_of_ne (by unfold betaTwoSidedSq; positivity) (Ne.symm h)
       exact (div_le_one hp).mpr (beta_causal_sq_le_two_sided_sq β_c β_f)
 
-/-! ### Witness 5 Causal vs. Two-Sided Rational Anchors (L4-patched) -/
+/-! ### Witness 5 Causal vs. Two-Sided Rational Anchors -/
 
 noncomputable def w5_alpha_1p : ℝ := 420599195166 / 1000000000000
 noncomputable def w5_beta_1p_causal : ℝ := 306872826601 / 1000000000000
@@ -128,7 +125,7 @@ theorem w5_beta_collapse_factor :
   unfold w5_beta_1p_causal w5_beta_1p_twosided
   norm_num
 
-/-! ## Section 2: Conditional Kalman–Bucy Riccati & Diagonal 2×2 Lyapunov Fisher Rate (H1-patched) -/
+/-! ## Section 2: Conditional Kalman–Bucy Riccati & Diagonal 2×2 Lyapunov Fisher Rate -/
 
 /-- Conditional steady-state Kalman–Bucy Riccati variance `P(V)`. -/
 noncomputable def riccatiP (a σ_z b_v Sig V : ℝ) : ℝ :=
@@ -177,22 +174,19 @@ theorem riccatiP_strictMono {a σ_z b_v Sig V₁ V₂ : ℝ}
     Real.sqrt_lt_sqrt (by positivity) harg
   exact div_lt_div_of_pos_right (by nlinarith) hb2
 
-/-- Diagonal 2×2 Lyapunov entry `S₁₁ = σ_z² k² / (2 a)` for `A = diag(-a, -d(V))`
-(W95 §4.1). -/
+/-- Diagonal 2×2 Lyapunov entry `S₁₁ = σ_z² k² / (2 a)` for `A = diag(-a, -d(V))`. -/
 noncomputable def lyapS11 (σ_z k a : ℝ) : ℝ :=
   σ_z ^ 2 * k ^ 2 / (2 * a)
 
-/-- Diagonal 2×2 Lyapunov cross-covariance `S₁₂ = σ_z² k k' / (a + d)` for `A = diag(-a, -d(V))`
-(W95 §4.1). -/
+/-- Diagonal 2×2 Lyapunov cross-covariance `S₁₂ = σ_z² k k' / (a + d)` for `A = diag(-a, -d(V))`. -/
 noncomputable def lyapS12 (σ_z k k' a d : ℝ) : ℝ :=
   σ_z ^ 2 * k * k' / (a + d)
 
-/-- Diagonal 2×2 Lyapunov sensitivity variance `S₂₂ = σ_z² (k')² / (2 d)` for `A = diag(-a, -d(V))`
-(W95 §4.1). -/
+/-- Diagonal 2×2 Lyapunov sensitivity variance `S₂₂ = σ_z² (k')² / (2 d)` for `A = diag(-a, -d(V))`. -/
 noncomputable def lyapS22 (σ_z k' d : ℝ) : ℝ :=
   σ_z ^ 2 * k' ^ 2 / (2 * d)
 
-/-- **Diagonal 2×2 Lyapunov System Residual Check (H1-patched, W95 §4.1):**
+/-- **Diagonal 2×2 Lyapunov System Residual Check:**
 For `A = diag(-a, -d)` and diffusion `g = (k σ_z, k' σ_z)ᵀ`, `(S₁₁, S₁₂, S₂₂)`
 solves all three entries of `A S + S Aᵀ + g gᵀ = 0` identically:
 - `-2 a S₁₁ + σ_z² k² = 0`
@@ -210,18 +204,18 @@ theorem lyapunov_2x2_residuals {σ_z k k' a d : ℝ}
   refine ⟨?_, ?_, ?_⟩ <;> (field_simp; ring)
 
 /-- Duncan–Kailath conditional Fisher information rate `i_Q(V) = (b_v² / σ_z²) * S₂₂`
-for the diagonal `A = diag(-a, -d(V))` innovation system (W95 §4.1). -/
+for the diagonal `A = diag(-a, -d(V))` innovation system. -/
 noncomputable def fisherRateQ (σ_z b_v k' d : ℝ) : ℝ :=
   (b_v ^ 2 / σ_z ^ 2) * lyapS22 σ_z k' d
 
-/-- Exact closed-form Duncan–Kailath Fisher rate (H1-patched):
+/-- Exact closed-form Duncan–Kailath Fisher rate:
 `i_Q = b_v² (k')² / (2 d)`. -/
 theorem fisherRateQ_closed_form {σ_z b_v k' d : ℝ} (hσ : σ_z ≠ 0) (hd : d ≠ 0) :
     fisherRateQ σ_z b_v k' d = b_v ^ 2 * k' ^ 2 / (2 * d) := by
   unfold fisherRateQ lyapS22
   field_simp
 
-/-- **W95 §5 Theorem `duncan_kailath_lyapunov_rate` (exact diagonal 2×2 identity):**
+/-- **Theorem `duncan_kailath_lyapunov_rate` (exact diagonal 2×2 identity):**
 With `d = √(a² + γ V)`, `d' = γ / (2 d)`, `K' = d' / b_v`, and `S₂₂ = (K' σ_z)² / (2 d)`:
 `i_Q(V) = (b_v² / σ_z²) S₂₂ = (d')² / (2 d) = γ² / (8 d³)`. -/
 theorem duncan_kailath_lyapunov_rate
@@ -239,7 +233,7 @@ theorem duncan_kailath_lyapunov_rate
   field_simp
   ring
 
-/-- **W95 §5 Theorem `q_invisible_iff_zero_rate`:**
+/-- **Theorem `q_invisible_iff_zero_rate`:**
 `γ² / (8 d³) = 0 ↔ γ = 0` for `a > 0, γ ≥ 0, V > 0`. -/
 theorem q_invisible_iff_zero_rate
     (a γ V : ℝ) (ha : 0 < a) (hγ : 0 ≤ γ) (hV : 0 < V) :
@@ -318,13 +312,12 @@ theorem nEffQ_eq_zero_iff_iQ_eq_zero {V t iQ : ℝ} (hV : V ≠ 0) (ht : 0 < t) 
     exact (mul_eq_zero.mp h1).resolve_left (mul_ne_zero (by norm_num) (pow_ne_zero 2 hV))
   · intro hi; simp [hi]
 
-/-! ### Witness 5 Exact Diagonal Lyapunov Fisher Rate Check (H1-patched) -/
+/-! ### Witness 5 Exact Diagonal Lyapunov Fisher Rate Check -/
 
 /-- Exact Witness 5 Duncan–Kailath Fisher rate:
 at `a = 3/10`, `γ = 22`, `V = 1`, `d(1) = √(a² + γ V) = 47/10 = 4.7`,
 we have `i_Q(1) = γ² / (8 d³) = 60500 / 103823`, strictly bracketed in
-`(0.582722518131, 0.582722518132)` — matching `W95_DGP_CAUSAL_CTFILTER.md` §4.1 and
-`w95_dgp_causal_ctfilter.json` (`0.582722518131820502`). -/
+`(0.582722518131, 0.582722518132)` (`≈ 0.582722518131820502`). -/
 theorem w5_duncan_kailath_iQ_exact :
     let a : ℝ := 3 / 10
     let γ : ℝ := 22
@@ -342,7 +335,7 @@ theorem w5_duncan_kailath_iQ_exact :
   · rw [hd]; norm_num
   · rw [hd]; norm_num
 
-/-- **W95 §5 Theorem `alpha_neg_unique_interior_max`:**
+/-- **Theorem `alpha_neg_unique_interior_max`:**
 Exact closed-form uniqueness of the `α < 0` oracle interior maximum
 `m* = p₂ √c / √(4 p₁² - p₂²)` whenever `p₂ < 2 |p₁|`. -/
 theorem alpha_neg_unique_interior_max

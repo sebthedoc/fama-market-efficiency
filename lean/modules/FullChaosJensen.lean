@@ -3,27 +3,26 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 62 — FullChaosJensen (28th Standalone Lean 4 Module)
+# FullChaosJensen
 
-Self-contained Lean 4 formalization over `ℝ` and `ℚ` capturing the exact algebraic cores of
-`wave60-full-chaos-nl/W60_FULL_CHAOS_NL.md` and `wave61-nl-ub-attack/W61_NL_UB_ATTACK.md`:
+Self-contained Lean 4 formalization over `ℝ` and `ℚ` capturing three exact algebraic cores:
 
-1. **Distribution-free sharp conditional hinge bound (`W60` §4.1):**
+1. **Distribution-free sharp conditional hinge bound:**
    - For any probability-weighted `Fin n` discrete law (and 2-point law) with
      `E[B] = 0` and `E[B²] = v ≥ 0`, proves
      `E[(A + B)_+] ≤ (A + √(A² + v)) / 2`.
    - Proves exact sharpness at the symmetric 2-point law (`A = 0`, `B = ±√v` w.p. `1/2`),
      and exact sharpness at the extremal 2-point law for general `A : ℝ` and `v > 0`.
    - Proves the wrong-way Jensen inequality `A_+ ≤ E[(A + B)_+]` and ratio inflation
-     `(1 - κ B) / E[(A + B)_+] ≤ (1 - κ B) / A_+` (`W60` §1).
+     `(1 - κ B) / E[(A + B)_+] ≤ (1 - κ B) / A_+`.
 
-2. **Orthogonal Wiener-chaos subadditivity (`W61` §3):**
+2. **Orthogonal Wiener-chaos subadditivity:**
    - Proves `(A + B3 + B57)_+ ≤ (A + B3)_+ + (B57)_+` pointwise and in finite expectation.
    - Proves orthogonal variance additivity `E[(γ5 B5 + γ7 B7)²] = γ5² v5 + γ7² v7` when
-     `E[B5 · B7] = 0`, yielding the full Wave 61 §3 bound:
+     `E[B5 · B7] = 0`, yielding the full multi-order chaos bound:
      `E[(A + B3 + γ5 B5 + γ7 B7)_+] ≤ (A + √(A² + v3)) / 2 + √(γ5² v5 + γ7² v7) / 2`.
 
-3. **Exact Pinsker / Cauchy–Schwarz direction theorem & 2-point counterexample (`W61` §1):**
+3. **Exact Pinsker / Cauchy–Schwarz direction theorem & 2-point counterexample:**
    - Proves that any upper bound `E[(S - κ)_+] ≤ U` with `U > 0` and `1 - κ B > 0` yields a
      **lower bound** `(1 - κ B) / U ≤ z(S; B)` (never an upper bound).
    - Proves exact algebraic equivalence of the sharp 2nd-moment Cauchy–Schwarz bound `z_CS`
@@ -59,7 +58,7 @@ def IsProbWeights {n : ℕ} (p : Fin n → ℝ) : Prop :=
 /-- Two-point expectation with weight `p` on the first atom and `1 - p` on the second. -/
 def twoPointExp (p x y : ℝ) : ℝ := p * x + (1 - p) * y
 
-/-- Sharp second-moment Cauchy–Schwarz lower-bound formula from `W61` §1.2. -/
+/-- Sharp second-moment Cauchy–Schwarz lower-bound formula. -/
 noncomputable def z_CS (V kap B : ℝ) : ℝ := (2 / V) * (1 - kap * B) * (Real.sqrt (V + kap ^ 2) + kap)
 
 /-! ## Section 1: Distribution-Free Sharp Conditional Hinge Bound & Wrong-Way Jensen -/
@@ -297,7 +296,7 @@ theorem sharp_hinge_two_point_general_sharp (A : ℝ) {v : ℝ} (hv : 0 < v) :
     field_simp [hr_ne]
     ring
 
-/-- **Theorem 1e (Wrong-way Jensen inequality, `W60` §1):**
+/-- **Theorem 1e (Wrong-way Jensen inequality):**
 For any mean-zero `B`, projecting it away shrinks the positive-part denominator:
 `A_+ ≤ E[(A + B)_+]`. -/
 theorem wrong_way_jensen_discrete {n : ℕ} {p : Fin n → ℝ} (hp : IsProbWeights p)
@@ -311,14 +310,14 @@ theorem wrong_way_jensen_discrete {n : ℕ} {p : Fin n → ℝ} (hp : IsProbWeig
           discreteExp_mono hp.1 fun i => le_max_left (A + B i) 0
   · exact discreteExp_nonneg hp.1 fun i => le_max_right (A + B i) 0
 
-/-- **Theorem 1f (Wrong-way Jensen ratio inflation, `W60` §1):**
+/-- **Theorem 1f (Wrong-way Jensen ratio inflation):**
 Dropping `B` artificially inflates the claimed bound `(1 - κ B_bud) / A_+`. -/
 theorem wrong_way_jensen_ratio_inflated {A D kap B_bud : ℝ}
     (hA : 0 < hinge A) (hAD : hinge A ≤ D) (hnum : 0 < 1 - kap * B_bud) :
     (1 - kap * B_bud) / D ≤ (1 - kap * B_bud) / hinge A :=
   div_le_div_of_nonneg_left (le_of_lt hnum) hA hAD
 
-/-! ## Section 2: Orthogonal Wiener-Chaos Subadditivity (`W61` §3) -/
+/-! ## Section 2: Orthogonal Wiener-Chaos Subadditivity -/
 
 /-- **Theorem 2a (Pointwise Wiener-chaos subadditivity):**
 `(A + B3 + B57)_+ ≤ (A + B3)_+ + (B57)_+`. -/
@@ -353,7 +352,7 @@ theorem orthogonal_var_add_discrete {n : ℕ} {p : Fin n → ℝ}
       discreteExp_smul, discreteExp_smul, discreteExp_smul,
       horth, mul_zero, add_zero]
 
-/-- **Theorem 2d (Full Wave 61 §3 multi-order chaos Jensen-safe bound):**
+/-- **Theorem 2d (Full multi-order chaos Jensen-safe bound):**
 For mean-zero `B3, B5, B7` with variances `v3, v5, v7` and `E[B5 · B7] = 0`,
 `E[(A + B3 + γ5 B5 + γ7 B7)_+] ≤ (A + √(A² + v3)) / 2 + √(γ5² v5 + γ7² v7) / 2`. -/
 theorem full_chaos_jensen_subadditive_bound {n : ℕ} {p : Fin n → ℝ} (hp : IsProbWeights p)
@@ -382,7 +381,7 @@ theorem full_chaos_jensen_subadditive_bound {n : ℕ} {p : Fin n → ℝ} (hp : 
     simpa [sharpHingeUB] using h2
   linarith
 
-/-! ## Section 3: Exact Pinsker / Cauchy–Schwarz Direction Theorem & Counterexample (`W61` §1) -/
+/-! ## Section 3: Exact Pinsker / Cauchy–Schwarz Direction Theorem & Counterexample -/
 
 /-- **Theorem 3a (Exact inequality direction theorem):**
 Any upper bound `E[(S - κ)_+] ≤ U` with `U > 0` and `1 - κ B > 0` yields a **lower bound**
@@ -463,7 +462,7 @@ theorem sharp_cs_lower_bound_discrete {n : ℕ} {p : Fin n → ℝ} (hp : IsProb
   rw [z_CS_eq_div_sharpHingeUB hV]
   exact jensen_safe_lower_bound_discrete hp (-kap) kap B V z S hmean hvar hD hnum hz
 
-/-- **Theorem 3g (Exact 2-point counterexample, `W61` §1.3):**
+/-- **Theorem 3g (Exact 2-point counterexample):**
 Take `S = +2` w.p. `1/2` and `S = -2` w.p. `1/2`. Then `E[S] = 0`, `E[S_+] = 1`,
 and for **every** contract `F ≥ 0` with `E[F] ≤ B`, `E[F · S] ≤ 2 B`. When `B < 1/2`,
 `E[F · S] < 1`, so no budget-feasible contract achieves `E[F · S] ≥ 1`. -/

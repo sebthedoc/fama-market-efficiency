@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0.0",
-  "wave": "wave99-ncsr-205-merged",
+  "artifact": "ncsr-205-merged",
   "generated_utc": "2026-12-22T16:46:02.455463Z",
-  "terminology_note": "Merges Wave 98 style-alias (+67 rows, 31/31 Broad aliases mapped) and Wave 98 multibench (+117 Touchstone Strategic Trust rows with explicit regulatory benchmark-change footnotes). Zero heuristics, zero doc_order tie-breaking. Lee (2009) trimming bounds remain retired; exact HiGHS LP Manski and bounded gross-return dispersion bounds are reported.",
+  "terminology_note": "Merges style-alias resolution (+67 rows, 31/31 Broad aliases mapped) and multibench footnote resolution (+117 Touchstone Strategic Trust rows with explicit regulatory benchmark-change footnotes). Zero heuristics, zero doc_order tie-breaking. Lee (2009) trimming bounds remain retired; exact HiGHS LP Manski and bounded gross-return dispersion bounds are reported.",
   "inputs_read_only": {
-    "w95_json": {
-      "path": "wave95-t4pp-ncsr-205-complete/w95_ncsr_205_complete.json",
+    "baseline_json": {
+      "path": "upstream/ncsr-205-complete.json",
       "sha256": "be6bc5c6173d0908e8181ad6a43e0d2cc240cf9844f383af0e986fedb6da227e"
     },
-    "w95_manifest": {
-      "path": "wave95-t4pp-ncsr-205-complete/w95_fetch_manifest.json",
+    "baseline_manifest": {
+      "path": "upstream/ncsr-205-fetch-manifest.json",
       "sha256": "2d9e6ded98a0ae3005b5a832a50ee01274f7c90598dbae31901ba49cac02fc28"
     },
-    "w98_style_alias_json": {
-      "path": "wave98-t4ppg3-style-alias/w98_style_alias.json",
+    "style_alias_json": {
+      "path": "upstream/style-alias.json",
       "sha256": "3d3ad4c54f62985170fabb96c78789be4996148d6d1f295f6de1657489c72125"
     },
-    "w98_multibench_json": {
-      "path": "wave98-t4ppg3-multibench/w98_multibench.json",
+    "multibench_json": {
+      "path": "upstream/multibench.json",
       "sha256": "6601cbdf6989048adfb646c2d78b2c64867d2cdd7f926a74fccd5e138aa07bbf"
     }
   },

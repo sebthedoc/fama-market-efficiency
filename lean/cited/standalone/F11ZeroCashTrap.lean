@@ -3,23 +3,22 @@ import Mathlib
 /-!
 # F11 Zero-Cash Trap, `v_c > v_d` Ordering, and Exact Integer-`m` Threshold
 
-Formalization of Deliverable (3) of Wave 30 Lean 4, covering:
+Standalone Lean 4 formalization covering:
 
-1. **`v_c > v_d` ordering and direction of motion at `v_d`** (`wave27-aap-f11-fix/f11_fix.md`, §1):
+1. **`v_c > v_d` ordering and direction of motion at `v_d`** (§1):
    strict monotonicity of `Φ₊` yields `v_d < v_c` from `Φ₊(v_d) = F < F_c = Φ₊(v_c)`,
    moving up toward `v_c` (`V' > 0`) forces strictly negative cash flow (`R' < 0`),
-   and the algebraic completion-of-squares support inequalities (Lemma F11-fix.1).
+   and the algebraic completion-of-squares support inequalities (support lemma).
 
 2. **General discrete Grönwall lemma & F11 zero-cash trap inequality**
-   (`wave27-aap-f11-fix/f11_fix.md`, Theorem F11-fix.2):
+   (trap inequality):
    induction-based discrete Grönwall bound `a n ≤ α * (1 + c)^n`, its homogeneous
    vanishing corollary, and the discrete F11 zero-cash trapping theorem
    (no upward escape `V n ≤ v_d`, periodic trapping `V i = v_d` and `R N = 0`,
    return-time impossibility after visiting below `v_d`, and cash cap `R n ≤ -q (V n)`).
 
 3. **Exact integer-`m` threshold `uStar rho = rho^2 / (4 * (rho - 1))`**
-   (`wave28-aap-f07-f10-patch/f11_int_m.md`, Theorem F11.3;
-   `wave29-aap-g15-g22/g20_general_f11_threshold.md`, Theorem G20.1 & Corollary G20.2):
+   (Theorem F11.3; Theorem G20.1 & Corollary G20.2):
    `uStar rho ≥ 1` with equality iff `rho = 2`, strict antitonicity on `(1, 2]`,
    blow-up as `rho → 1⁺`, the exact three-regime existence characterization for
    `∃ m : ℕ, 0 < m ∧ gainFn m u rho > 0`, uniqueness of `m = 1` near threshold,
@@ -94,13 +93,13 @@ theorem move_down_implies_pos_cash_flow {A F r : ℝ}
   have hrgt : 1 < r := by nlinarith
   exact mul_pos (by linarith) hF
 
-/-- Key quadratic inequality for the high-branch support bound (Lemma F11-fix.1):
+/-- Key quadratic inequality for the high-branch support bound (support lemma):
     `1 - r ≥ (1 - r^2) / 2` for all `r : ℝ`. -/
 theorem high_branch_linear_le_quad (r : ℝ) :
     (1 - r ^ 2) / 2 ≤ 1 - r := by
   nlinarith [sq_nonneg (1 - r)]
 
-/-- High-branch support inequality (Lemma F11-fix.1):
+/-- High-branch support inequality (support lemma):
     for `A > 0`, `Φ_pos ≥ 0`, and any `r : ℝ`,
     `r * Φ_pos ≤ Φ_pos - (Φ_pos / (2 * A)) * (A * (1 - r^2))`. -/
 theorem high_branch_support_ineq {A Φ_pos r : ℝ} (hA : 0 < A) (hΦ : 0 ≤ Φ_pos) :
@@ -113,7 +112,7 @@ theorem high_branch_support_ineq {A Φ_pos r : ℝ} (hA : 0 < A) (hΦ : 0 ≤ Φ
     field_simp [hne]
   linarith
 
-/-- High-branch profit completion-of-squares identity (Lemma F11-fix.1):
+/-- High-branch profit completion-of-squares identity (support lemma):
     for `T > 0`, `V > 0`, `k ≥ 0`, `σ_z : ℝ`, `s : ℝ`,
     `σ_z * s * (1 - √(2 * k / V)) - (σ_z * s - k * T - σ_z^2 * s^2 / (2 * T * V))`
     `= (σ_z * s / √(2 * T * V) - √(k * T))^2 ≥ 0`. -/
@@ -148,7 +147,7 @@ theorem high_branch_profit_le {σ_z s k T V : ℝ}
     rw [sub_sq, div_pow, mul_pow, hsqrt_sq, hkT_sq, hcross]
   linarith
 
-/-- Low-branch support inequality (Lemma F11-fix.1, `0 < V ≤ 2 * k`, `0 < T ≤ B`). -/
+/-- Low-branch support inequality (support lemma, `0 < V ≤ 2 * k`, `0 < T ≤ B`). -/
 theorem low_branch_support_ineq {σ_z s k T B V : ℝ}
     (hk : 0 < k) (hT : 0 < T) (hTB : T ≤ B) (hV : 0 < V) (hV2k : V ≤ 2 * k) :
     σ_z * s - k * T - σ_z ^ 2 * s ^ 2 / (2 * T * V) ≤

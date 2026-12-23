@@ -3,31 +3,31 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Zero-Origin-Shift Finite-Horizon Global Negativity Core (Lean Module #44, Wave 99 Patched)
+# Zero-Origin-Shift Finite-Horizon Global Negativity Core
 
 Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the
-zero-origin-shift finite-`H` global negativity criterion for `T4P-G4`.
+zero-origin-shift finite-`H` global negativity criterion.
 
-**Wave 99 Patch Summary (fixing semantic bridge defect M3 from `W99_BRIDGE_LEAN_43_45.md`):**
-- **M3(a):** Explicitly bridged the 2D Hessian quadratic form bound `hessQuad_le_neg_lambdaMin`
+**Modelling notes:**
+- **(a)** Explicitly bridged the 2D Hessian quadratic form bound `hessQuad_le_neg_lambdaMin`
   into the radial second-derivative hypothesis of `global_neg_from_radial_hessian` via:
   - `radial_second_deriv_le_of_hessQuad` (directional second derivative `g''(t) = hᵀ H(x(t)) h`
     bounded by `-lam_min ‖h‖²` directly via `hessQuad_le_neg_cert` / `hessQuad_le_neg_lambdaMin`).
   - `global_neg_from_2d_hessian` (full 2D-Hessian-to-global-negativity theorem directly
     invoking `radial_second_deriv_le_of_hessQuad` and `global_neg_from_radial_hessian`).
-- **M3(b):** Replaced the vacuous literal `norm_num` check `w83_step3B_uniform_sylvester`
+- **(b)** Replaced the earlier literal `norm_num` check
   with `w95_h2o2_uniform_sylvester`, a universally quantified theorem invoking `hessDet`
   and `hessQuad_neg_of_sylvester` over ALL symmetric 2×2 Hessians satisfying the certified
-  Wave 95 `H2-O2` box-uniform bounds (`H₁₁ ≤ -324.068`, `H₂₂ ≤ -325.982`,
+  box-uniform bounds (`H₁₁ ≤ -324.068`, `H₂₂ ≤ -325.982`,
   `hessDet ≥ 58320.48`).
-- **L3:** Added `w5_box_curvature_beats_outer_margin` using the certified Wave 95 `H2-O2`
+- Added `w5_box_curvature_beats_outer_margin` using the certified
   box-uniform curvature `100.0055165257` (in addition to the origin anchor `159`).
 
-**Scope note (M3/L3 transparency):**
+**Scope note:**
 The OU Kalman–Bucy Riccati ODE (`dP/dt = Σ - 2aP - (b_v²/σ_z²) P²`), the actual Witness 5
 deterrence functional `D_H(L₀, I_v)`, Krawczyk root existence, and `mpmath.iv` quadtree
-certificates (`H2-O1`: 618 leaves; `H2-O2`: 8,347 leaves; `H2-O3`: `H₀* = 146`) remain in
-Python (`wave95-t4p-h2-finiteh-iv/`). `riccatiErr_lt_iff` proves exact exponential decay
+certificates (618 leaves; 8,347 leaves; `H₀* = 146`) remain
+outside this algebraic core. `riccatiErr_lt_iff` proves exact exponential decay
 inversion for the certified upper-bound envelope.
 
 All proofs use standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
@@ -373,7 +373,7 @@ theorem global_neg_of_zero_shift_ball {Ω : Set (ℝ × ℝ)} {x₀ : ℝ × ℝ
     nlinarith
   · exact houter x hx hin
 
-/-- **Zero-Origin-Shift Global Negativity Criterion (Box, matching Wave 83 / W95 Step 3B–3C):**
+/-- **Zero-Origin-Shift Global Negativity Criterion (Box, Step 3B–3C):**
 Exact tangency + inner box quadratic bound with `lam_min > 0` on `box2 x₀ r_B` +
 outer strict negativity on `Ω \ box2 x₀ r_B` implies `D x < 0` for ALL `x ∈ Ω \ {x₀}`. -/
 theorem global_neg_of_zero_shift_box {Ω : Set (ℝ × ℝ)} {x₀ : ℝ × ℝ} {r_B lam_min : ℝ}
@@ -396,7 +396,7 @@ theorem global_neg_of_zero_shift_box {Ω : Set (ℝ × ℝ)} {x₀ : ℝ × ℝ}
     nlinarith
   · exact houter x hx hin
 
-/-- **M3 Bridge Lemma — 2D Hessian Quadratic Form to Radial Second-Derivative Bound:**
+/-- **Bridge Lemma — 2D Hessian Quadratic Form to Radial Second-Derivative Bound:**
 For any symmetric 2×2 Hessian `(H₁₁(y), H₁₂(y), H₂₂(y))` evaluated along the radial ray
 `y = x₀ + t * (x - x₀)`, if `lam_min ≤ lambdaMinNegH (H₁₁ y) (H₁₂ y) (H₂₂ y)`, then
 the directional second derivative `hessQuad (H₁₁ y) (H₁₂ y) (H₂₂ y) (x.1 - x₀.1) (x.2 - x₀.2)`
@@ -417,7 +417,7 @@ theorem radial_second_deriv_le_of_hessQuad
       -lam_min * ((x.1 - x₀.1) ^ 2 + (x.2 - x₀.2) ^ 2) :=
   hessQuad_le_neg_cert hlam_box
 
-/-- **M3-Strengthened Calculus Version of Zero-Origin-Shift Global Negativity:**
+/-- **Strengthened Calculus Version of Zero-Origin-Shift Global Negativity:**
 Directly links the 2D Hessian field `(H₁₁, H₁₂, H₂₂)` and its uniform box minimum
 curvature `lam_min ≤ lambdaMinNegH(H(y))` (`hessQuad_le_neg_lambdaMin`) into the 1D
 radial second-order tangency theorem (`le_neg_half_kappa_of_second_deriv_le`) and
@@ -549,20 +549,20 @@ theorem w5_origin_hess_sylvester :
   unfold w5_HLL w5_HLI w5_HII hessDet
   norm_num
 
-/-- Witness 5 origin minimum curvature `lambdaMinNegH > 159` (and strictly `> 100`, the `T4P-G4` gate). -/
+/-- Witness 5 origin minimum curvature `lambdaMinNegH > 159` (and strictly `> 100`, the curvature threshold). -/
 theorem w5_origin_lambdaMin_gt_159 :
     (159 : ℝ) < lambdaMinNegH w5_HLL w5_HLI w5_HII := by
   apply lt_lambdaMinNegH_of_shifted_sylvester
   · unfold w5_HLL w5_HII; norm_num
   · unfold w5_HLL w5_HLI w5_HII; norm_num
 
-/-- Witness 5 origin minimum curvature clears the `T4P-G4` threshold `100.0`. -/
+/-- Witness 5 origin minimum curvature clears the curvature threshold `100.0`. -/
 theorem w5_origin_lambdaMin_gt_100 :
     (100 : ℝ) < lambdaMinNegH w5_HLL w5_HLI w5_HII := by
   linarith [w5_origin_lambdaMin_gt_159]
 
-/-- **Wave 95 `H2-O2` Box-Uniform Sylvester Theorem (M3-patched):**
-Any symmetric 2×2 Hessian satisfying the certified Wave 95 `H2-O2` box-uniform bounds
+/-- **Box-Uniform Sylvester Theorem:**
+Any symmetric 2×2 Hessian satisfying the certified box-uniform bounds
 (`H₁₁ ≤ -324.068`, `H₂₂ ≤ -325.982`, `hessDet H₁₁ H₁₂ H₂₂ ≥ 58320.48`) is strictly
 negative definite on all nonzero vectors `(u, v) ≠ (0, 0)` and has `lambdaMinNegH > 0`.
 Invokes `hessDet`, `hessQuad_neg_of_sylvester`, and `lambdaMinNegH_pos_of_sylvester` directly. -/
@@ -592,7 +592,7 @@ theorem w5_corner_curvature_beats_outer_margin :
     w5_m_outer < (1 / 2 : ℝ) * 159 * ((1 : ℝ) / 1000) ^ 2 := by
   unfold w5_m_outer; norm_num
 
-/-- Witness 5 `H2-O2` box-uniform quadratic lower bound on the boundary of `box2 x₀ 0.001`:
+/-- Witness 5 box-uniform quadratic lower bound on the boundary of `box2 x₀ 0.001`:
 `(1 / 2) * 100.0055165257 * (1/1000)^2 > 5.0e-5 > 7.503e-9` (`> 6660×` margin). -/
 theorem w5_box_curvature_beats_outer_margin :
     w5_m_outer < (1 / 2 : ℝ) * ((1000055165257 : ℝ) / 10000000000) * ((1 : ℝ) / 1000) ^ 2 := by

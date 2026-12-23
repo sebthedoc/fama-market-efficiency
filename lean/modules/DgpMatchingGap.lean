@@ -3,11 +3,10 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Wave 91 — DGP Matching Gap & Cauchy–Schwarz Lower Bounds (Lean Module #41)
+# DGP Matching Gap & Cauchy–Schwarz Lower Bounds
 
-Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the exact algebraic core of
-`wave90-t4pp-dgp-lb/` (`W90_DGP_LB.md`, `verify_dgp_lb.py`, `verify_dgp_lb.out`) and
-`wave90-t4pp-dgp-nu3/` (`W90_DGP_NU3.md`, `verify_dgp_nu3.py`, `verify_dgp_nu3.out`):
+Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the DGP matching-gap and
+Cauchy–Schwarz lower-bound algebraic core:
 
 1. **Cauchy–Schwarz Pointwise-Bounded Lower Bound (`B_CS,bd`) and `0–1` Expected-Budget Bound**:
    - Exact equivalence `B < 2 / √I ↔ I * B² < 4` and `B ≤ 2 / √I ↔ I * B² ≤ 4` for `I > 0, B > 0`.
@@ -39,12 +38,12 @@ Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the exact algebr
      (for any uniform positive lower bound `c ≤ κ̃(ν, n)`), plus `Tendsto gap atTop (nhds 0)`.
    - Exact `n * gap` uniform lower and upper bounds for `n ≥ 1`.
 
-4. **Exact Rational Witnesses for All 9 Laws Exceeding `B_W5` (and Wave 90 `ν = 3` Witnesses)**:
+4. **Exact Rational Witnesses for All 9 Laws Exceeding `B_W5` (and `ν = 3` Witnesses)**:
    - Conservative upper rational bounds on `min_K I_joint(K)` for all 9 laws
      (Gaussian, Laplace, `t_2.5`, `t_3`, `t_4`, `t_5`, `t_6`, `t_10`, `t_30`),
      each certified to satisfy `bW5Hi = 6968/100000 < bCSbd I_hi ≤ bCSbd I_actual`.
    - Universal feasibility-exclusion lemma: for any `I ∈ (0, 48]`, `bW5Hi < bCSbd I`.
-   - Exact Wave 90 `ν = 3` witnesses: `B_lb^orc(3) > B_W5` margin (`> 3.75e-6`),
+   - Exact `ν = 3` witnesses: `B_lb^orc(3) > B_W5` margin (`> 3.75e-6`),
      marginal-cost tail-threshold `a_1` witness (`0.065217 < B_W5`),
      variance-deflation (`α = -α_1p`) witness (`0.256 > bW5Hi`), and `G_3(0) = 1`.
 
@@ -272,7 +271,7 @@ theorem t3_fisher_ratios_eq_laplace : iMuRatio 3 = 2 ∧ iS2Ratio 3 = 1 / 2 := b
 noncomputable def gammaRatio (n : ℕ) : ℝ :=
   Real.Gamma (((n : ℝ) + 1) / 2) / Real.Gamma ((n : ℝ) / 2)
 
-/-- Exact Wave 86 / Wave 90 asymptotic multiplier `κ̃(ν, n) = √(2/(ν + n)) * g(n)`. -/
+/-- Exact asymptotic multiplier `κ̃(ν, n) = √(2/(ν + n)) * g(n)`. -/
 noncomputable def kappaTilde (ν : ℝ) (n : ℕ) : ℝ :=
   Real.sqrt (2 / (ν + (n : ℝ))) * gammaRatio n
 
@@ -487,7 +486,7 @@ theorem kappaTilde_tendsto_one {ν : ℝ} (hν : 0 < ν) :
   filter_upwards [eventually_ge_atTop (1 : ℕ)] with n hn
   exact Real.sqrt_sq (kappaTilde_pos hν hn).le
 
-/-- Exact Stirling expansion check at `(ν = 3, n = 1024)` from `W90_DGP_NU3.md` §1. -/
+/-- Exact Stirling expansion check at `(ν = 3, n = 1024)`. -/
 theorem stirling_approx_nu3_n1024 :
     1 - (2 * (3 : ℝ) + 1) / (4 * 1024) = 4089 / 4096 := by
   norm_num
@@ -631,7 +630,7 @@ theorem bCSbd_gt_bW5Hi_of_le_48 {I : ℝ} (hI : 0 < I) (hI_hi : I ≤ 48) :
   unfold bW5Hi
   nlinarith
 
-/-- The 9 variance-matched laws tested in Wave 90 (`W90_DGP_LB.md` §5). -/
+/-- The 9 variance-matched laws tested against `B_W5`. -/
 inductive Law9
   | gauss
   | laplace
@@ -644,7 +643,7 @@ inductive Law9
   | t30
   deriving DecidableEq, Repr
 
-/-- Conservative rational upper bound on `min_K I_joint(K)` from `verify_dgp_lb.out` §4. -/
+/-- Conservative rational upper bound on `min_K I_joint(K)`. -/
 noncomputable def minIHi : Law9 → ℝ
   | .gauss   => 2642 / 100
   | .laplace => 3391 / 100
@@ -705,23 +704,23 @@ theorem t10_bCSbd_gt_402_1000 : (402 / 1000 : ℝ) < bCSbd (minIHi .t10) := by
   rw [bCSbd_gt_iff (minIHi_pos .t10) (by norm_num)]
   norm_num [minIHi]
 
-/-- Wave 90 `ν = 3` oracle lower-bound margin vs `B_W5`:
+/-- Exact `ν = 3` oracle lower-bound margin vs `B_W5`:
     `0.06968062 - 0.06967687 = 3.75e-6 > 0`. -/
 theorem nu3_oracle_exceeds_bW5_margin :
     (6968062 / 100000000 : ℝ) - (6967687 / 100000000 : ℝ) = 375 / 100000000 := by
   norm_num
 
-/-- Wave 90 `ν = 3` marginal-cost tail-threshold control `a_1(R_1)` (`M = 1, n = 1, ε = 0+`):
+/-- Exact `ν = 3` marginal-cost tail-threshold control `a_1(R_1)` (`M = 1, n = 1, ε = 0+`):
     `B_ub = 0.06521609358 < 0.065217 < 0.06967 < B_W5`. -/
 theorem nu3_marginal_a1_below_bW5 : (65217 / 1000000 : ℝ) < bW5Lo := by
   norm_num [bW5Lo]
 
-/-- Wave 90 variance-deflation (`α = -α_1p`) minimum across all 7 Student-`t_ν` laws
+/-- Variance-deflation (`α = -α_1p`) minimum across all 7 Student-`t_ν` laws
     (`t_30`: `0.25601230738 > 0.256 > bW5Hi`). -/
 theorem variance_deflation_exceeds_bW5Hi : bW5Hi < (256 / 1000 : ℝ) := by
   norm_num [bW5Hi]
 
-/-- Wave 90 `W90_DGP_NU3.md` §2.2 elementary closed-form `G_3(δ)` normalized to `1` at `δ = 0`. -/
+/-- Elementary closed-form `G_3(δ)` normalized to `1` at `δ = 0`. -/
 noncomputable def G3 (δ : ℝ) (Phiδ : ℝ) : ℝ :=
   (1 + δ ^ 2 / 2) * Real.exp (-(δ ^ 2) / 2) + Real.sqrt (Real.pi / 2) * δ * (3 + δ ^ 2) * Phiδ
 
