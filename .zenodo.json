@@ -1,0 +1,34 @@
+{
+  "title": "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency (Edition v32.0)",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "description": "Unified open working monograph (Edition v32.0, 578 pp. PDF; 575 pp. unified arXiv LaTeX) developing a quantitative theory of the limits of market efficiency across costly information acquisition, price-impact stealth, strategic competition and disclosure crowding-out, and bounded capacity. Includes 53 core Lean 4 modules (71 built standalone targets, 4,570 kernel theorem constants, zero sorry), outward-rounded interval-arithmetic verifiers, empirical diagnostics summaries, and three blind AI senior-referee reports (3/3 READY_WITH_MINOR_FIXES, 0 P0). Zero external human peer-referee reports to date ([human-ref] = 0).",
+  "creators": [
+    {
+      "name": "Sonntag, Sebastian",
+      "affiliation": "Tampere University"
+    }
+  ],
+  "keywords": [
+    "market efficiency",
+    "Grossman-Stiglitz",
+    "information economics",
+    "market microstructure",
+    "Lean 4",
+    "interval arithmetic"
+  ],
+  "license": "CC-BY-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/sebthedoc/the-price-of-being-right",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://sebthedoc.github.io/the-price-of-being-right/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "notes": "arXiv submission pending (arXiv:submit/8552841 [q-fin.MF]). Software/code under Apache-2.0; monograph and docs under CC-BY-4.0."
+}
