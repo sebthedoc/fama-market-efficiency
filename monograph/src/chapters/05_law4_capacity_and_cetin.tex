@@ -22,11 +22,12 @@ capacity, the surplus $\Pi$ at pricing-error variance $V$ satisfies
  \qquad\text{so that solvency at }F\text{ forces}\qquad
  V\le V_0\Bigl(1-\frac{F^2}{\sigma_z^2\Sigma}\Bigr).
 \]
-An active market is therefore never close to the inactive one. If
-$\mathfrak F$ denotes the largest sustainable charge under a given
+An active market is therefore never close to the inactive one. If $\mathfrak F$ denotes the largest sustainable charge under a given
 capacity contract, the transition at $\mathfrak F$ is a jump of at
 least $V_0\mathfrak F^2/(\sigma_z^2\Sigma)$
-(Theorem~\ref{la:thm:univ}). The argument uses the innovations identity
+(Theorem~\ref{la:thm:univ}, and without any filter-regularity or
+average-convergence hypothesis for rules of linear growth,
+Theorems~\ref{rc:thm:univ} and~\ref{rc:thm:delay}). The argument uses the innovations identity
 and nothing about the cost of capacity. With capacity rented at rate
 $k$ and committed in advance the picture is exact: the surplus envelope
 is $\Phi(V)=c(V)(1-\sqrt{2k/V})$, it has a single interior maximum at
@@ -59,9 +60,14 @@ $4k/\pi$ or $2k/3$ when capacity is rented on demand
 (Theorems~\ref{dy:thm:sc} and~\ref{la:thm:env}), it splits in two under
 convex rent, and it disappears for the time-averaged variance when
 capacity can be scheduled in public bursts
-(Theorem~\ref{dy:thm:frontier}). Whether any positive floor holds for
-all privately adapted strategies is open
-(Proposition~\ref{la:prop:novar}). The chapter therefore states the
+(Theorem~\ref{dy:thm:frontier}, and for capacity on demand with $a>0$
+through periodic Gaussian linear bursts achieving $V=F/\ell_G+O(F^2)$,
+Theorem~\ref{gf:thm:zero}). No positive floor holds across all
+privately adapted strategies once public burst schedules are admitted
+(Corollary~\ref{gf:cor:nocert}); whether single-regime profiles without
+public scheduling have a positive floor and whether random posterior
+shapes can improve the linear slope $1/\ell_G$ remain open
+(Section~\ref{gf:sec}). The chapter therefore states the
 threshold and the collapse first, as the law, and the floor second, as
 its sharpest form under one contract.
 

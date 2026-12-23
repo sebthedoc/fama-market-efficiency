@@ -356,16 +356,24 @@ $v_0>0$ and $\Gamma_0$ of Gaussian tails
 (Theorems~\ref{lf:T:rep}, \ref{lf:T:reg} and~\ref{lf:T:exp}). The
 closed loop in which the price is the conditional mean exists for a
 bounded loading and a Gaussian prior
-(Proposition~\ref{lf:P:loop}). The assumption is open for the sum of a
-linear and a bounded nonlinear channel, for a history-dependent loading
-combined with jumps, for nonlinear channels with jumps or zero
-diffusion, for state-dependent volatility, for infinite-activity jumps,
-for a history-dependent loading with a mixing law $\Gamma_0$ that has
-only a finite second moment, for initial laws without a Gaussian factor
-and for the vector case. Existence of the closed loop with the Bayesian
-price is open for unbounded loadings, for non-Gaussian priors and for
-bounded nonlinear rules (Remarks~\ref{fr1:R:strategic},
-\ref{fr1:R:scope6} and~\ref{lf:R:scope}).
+(Proposition~\ref{lf:P:loop}). For Lipschitz rules of linear growth
+without jumps, closed loops exist unconditionally for every reaction
+delay $\tau>0$ (Theorem~\ref{rc:thm:delay}), and first-order regularity
+(absolutely continuous density, finite entropy, sharp Fisher bound
+$\mathbb E J_t\le1/\gamma_t$ and floor $\mathbb E V_t\ge\gamma_t$) holds
+in every closed loop (Theorem~\ref{rc:thm:fisher}). The full second-order
+clauses (R3)--(R7) and the pathwise entropy balance remain open for
+unbounded nonlinear rules (including kinks; Remark~\ref{rc:rem:status}),
+for the sum of a linear and a bounded nonlinear channel, for a
+history-dependent loading combined with jumps, for nonlinear channels
+with jumps or zero diffusion, for state-dependent volatility, for
+infinite-activity jumps, for a history-dependent loading with a mixing
+law $\Gamma_0$ that has only a finite second moment, for initial laws
+without a Gaussian factor and for the vector case. Existence of the
+closed loop with the Bayesian price at zero delay ($\tau=0$) is open for
+unbounded loadings, for non-Gaussian priors and for nonlinear rules when
+$a>0$ (Remarks~\ref{fr1:R:strategic}, \ref{fr1:R:scope6},
+\ref{lf:R:scope} and~\ref{rc:rem:tau0}).
 \item \emph{Remainders and joint costs.}
 Bound the nonlinear remainder in the Kushner--Stratonovich equation at
 finite amplitudes outside the certified boxes. For correlated lots,
@@ -422,9 +430,10 @@ observable mixed entry outside the regions where it is settled;
 asymmetric equilibria, for which the floor is now \(L_*\) of
 Theorem~\ref{hf:thm:floor} and the question whether the error exceeds
 \(\tfrac13\) at costs \(z<1.0449\) is undecided; sharpness of the floors
-\(L_*\) and \(L_N\) (Corollary~\ref{hu:cor:floor}), and an upper end of the band of
-Theorem~\ref{hu:thm:band} that stays away from one at costs
-\(z\ge0.75\)
+\(L_*\) and \(L_N\) (Corollary~\ref{hu:cor:floor}; the Poisson value
+\(L_\infty(1)>0.611\) is certified in Certificate~\ref{hf:cert:poisson}),
+and an upper end of the band of Theorem~\ref{hu:thm:band} that stays
+away from one at costs \(z\ge0.75\)
 (Section~\ref{he:sec:status}).
 \item \emph{Rent descent in discrete time.}
 \(\pi_n(\rho,\Delta)>\pi_{n+1}(\rho,\Delta)\) for every \(\Delta>0\),
@@ -479,17 +488,28 @@ demand the best response to a linear price rule is a barrier policy
 the equilibrium that pairs the barrier policy with its own Bayesian
 price is not constructed, and the largest sustainable charge
 \(\mathfrak F\) is located only in
-\([F_c(2k/\pi),\sigma_z\sqrt\Sigma]\) (Theorem~\ref{la:thm:univ}). The
-floor under privately adapted capacity with Bayesian pricing is known
-only for a two-state fundamental, where it is zero and the least
-variance at profit $F$ is $C_WF^2/\ln(1/F)$ to leading order
-(Theorem~\ref{ca:thm:tele}). For a symmetric chain with more states the
-matching construction is missing (Theorem~\ref{ca:thm:Nstate}), and for
-the Gaussian fundamental only restricted floors are proved
-(Section~\ref{ca:sec:ou}; Theorems~\ref{la:thm:env}
-and~\ref{la:thm:gauss}), and no certificate built on the posterior
-variance alone can prove an unrestricted one
-(Proposition~\ref{la:prop:novar}).
+\([F_c(2k/\pi),\sigma_z\sqrt\Sigma]\) (Theorem~\ref{la:thm:univ}; the
+collapse bound holds without filter regularity for all rules of linear
+growth and unconditionally at any delay \(\tau>0\),
+Theorems~\ref{rc:thm:univ} and~\ref{rc:thm:delay}). Whether
+\(F_c(k/3)\) is a ceiling for threshold profiles at \(a>0\) holds to
+second order in \(a\) (Numerical result~\ref{rc:num:kappa}) and remains
+open globally (three-step extrapolation at \(a=\tfrac14\) gives
+\(+0.00102\) at \(M=20,L=1.15\), pending half-mesh and fresh-seed
+confirmation; Numerical result~\ref{rc:num:bench}). Under privately
+adapted capacity with Bayesian pricing there is no positive floor across
+all adapted profiles: for a two-state fundamental the least variance at
+profit \(F\) is \(C_WF^2/\ln(1/F)\) to leading order
+(Theorem~\ref{ca:thm:tele}), while for the Gaussian fundamental with
+\(a>0\) public schedules of Gaussian linear bursts achieve
+\(V=F/\ell_G+O(F^2)\), which is optimal in both the Gaussian linear and
+deterministic-shape classes (Theorems~\ref{gf:thm:zero}
+and~\ref{gf:thm:rigid}). Open: the optimal constant and rate for random
+posterior shapes and private timing, whether single-regime
+time-homogeneous profiles without public scheduling have a positive
+floor (Section~\ref{gf:sec}), and a matching construction for a
+symmetric chain with more than two states
+(Theorem~\ref{ca:thm:Nstate}).
 Open as well: equilibria outside the stationary linear class,
 \(\mathcal F_0\)-measurable schedules with uncountably many values, the
 equilibrium statement for a non-Gaussian martingale fundamental
@@ -520,21 +540,33 @@ continuous trading only. Sharpness of the bound of
 Theorem~\ref{fl:thm:A} when the prior error exceeds the long-run error,
 and the bound (E3) of Theorem~\ref{fl:thm:E} in the lifetime-weighted
 error of the baseline convention are open (Section~\ref{fl:sec:scope}).
-For the solved batch equilibrium of Section~\ref{mod:jbs}: uniqueness of
-the root of the gap equation, existence and uniqueness for the
-transition system that contains the deadline lot, equilibria outside
-the symmetric linear Markov class, and a research technology other than
-one club with a common report.
+For the solved batch equilibrium of Sections~\ref{mod:jbs}
+and~\ref{jmc:sec} (where Theorem~\ref{jmc:thm:mono} proves monotonicity
+and uniqueness of the trading gap root, Propositions~\ref{jmc:prop:vendor}
+and~\ref{jmc:prop:open} treat competing vendors and open desks, and
+Theorem~\ref{jmc:thm:limit} treats private own desks in frequent
+batches): analytical uniqueness of the club's report choice and entry
+count, existence and uniqueness for the unseasoned transition system
+that contains the deadline lot, analytical existence of own-desk
+equilibria, equilibria outside the symmetric linear Markov class, and
+independent (non-nested) private research signals.
 \item \emph{The value hypothesis of Law~I.}
-Section~\ref{lp:sec} settles the hypothesis in the quadratic class,
-for exponential utility with conditionally Gaussian payoffs and, to
-first order, for smooth utilities at short horizons. Open: a sharp
-constant for power utility in incomplete markets at a finite horizon;
-exposure news under exponential utility outside the Gaussian case; an
-aggregate form of Theorem~M for buyers who are heterogeneous in class,
-with the class-specific replacements of Table~\ref{lp:tab:summary}; and
-an analytic proof of the binary inequality of
-Example~\ref{lp:ex:binary}.
+Sections~\ref{lp:sec} and~\ref{ld:sec} settle the one-period hypothesis
+in the quadratic and Gaussian-exponential classes and to first order for
+smooth utilities, solve the continuous-time Kim--Omberg power-utility
+access problem for terminal wealth (determining the exact datewise
+excess and where Law~I holds or fails), and establish the
+public-covariance normalisation for discrete reports with prior-dependent
+sharp constant \(K(q)\in[L(q_{\min}),1)\) for logarithmic utility
+(\(K(q)=L(q_{\min})\) proved for two states). Open: verification of HJB
+optimality on multi-segment schedules without Assumption~\ref{ld:ass:wp};
+intermediate consumption and vector Ornstein--Uhlenbeck forecasts; a
+proof that \(K(q)=L(q_{\min})\) for three or more states; an aggregate
+form of Theorem~M for discrete reports when buyers mix exponential and
+logarithmic classes (where no single normalisation admits a finite
+constant in both); exposure news under exponential utility outside the
+Gaussian case; and an analytic proof of the symmetric binary inequality
+of Example~\ref{lp:ex:binary}.
 \end{enumerate}
 
 \paragraph{Invisibility and verification timing.}

@@ -1,0 +1,561 @@
+% ===== module jmc: Uniqueness of the trading gap and research without a club (Section 7.12 of Chapter 7) =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\jmcTabOpen}{}\renewcommand{\jmcTabOpen}{\begin{tabular}{ccc|cc|cccccc}\toprule
+&&&\multicolumn{2}{c|}{club}&\multicolumn{6}{c}{open desks}\\
+\(\sigma\)&\(k\)&\(\chi\)&\(N^*\)&\(V/\underline V\)&\(N^*\)&\(s\)&\(g\)&\(V\)&\(V/\underline V\)&\(V/\underline V^{\rm b}\)\\\midrule
+0.5&0.02&0.005&5&2.031&4&0.8528&0.1012&0.9541&2.896&2.704\\
+0.5&0.02&0.020&4&1.868&4&1.2589&0.0853&1.3442&2.632&2.612\\
+0.5&0.02&0.080&3&1.596&3&1.5364&0.0803&1.6168&2.020&1.997\\
+0.5&0.10&0.005&3&1.427&3&0.7830&0.3271&1.1101&1.763&1.647\\
+0.5&0.10&0.020&3&1.347&2&0.9383&0.3640&1.3023&1.549&1.367\\
+0.5&0.10&0.080&2&1.188&1&1.0143&0.4973&1.5116&1.265&1.030\\
+0.5&0.30&0.005&2&1.106&2&0.6696&0.7973&1.4669&1.195&1.171\\
+0.5&0.30&0.020&1&1.079&1&0.7506&0.8937&1.6443&1.079&1.017\\
+0.5&0.30&0.080&0&&0&\multicolumn{5}{c}{no entry}\\
+1.0&0.02&0.005&7&2.293&7&0.9497&0.0835&1.0332&3.886&3.880\\
+1.0&0.02&0.020&6&2.168&5&1.1725&0.0829&1.2554&3.203&3.085\\
+1.0&0.02&0.080&5&1.911&4&1.4905&0.0749&1.5653&2.548&2.484\\
+1.0&0.10&0.005&5&1.524&5&0.8602&0.2837&1.1439&2.123&2.094\\
+1.0&0.10&0.020&4&1.491&4&1.1232&0.2786&1.4018&1.978&1.944\\
+1.0&0.10&0.080&3&1.353&3&1.3885&0.2703&1.6587&1.667&1.658\\
+1.0&0.30&0.005&3&1.156&3&0.6758&0.7436&1.4194&1.322&1.293\\
+1.0&0.30&0.020&2&1.122&2&0.8413&0.7591&1.6004&1.224&1.192\\
+1.0&0.30&0.080&0&&0&\multicolumn{5}{c}{no entry}\\
+2.0&0.02&0.005&11&2.599&10&0.9476&0.0786&1.0262&4.840&4.830\\
+2.0&0.02&0.020&10&2.532&8&1.2409&0.0728&1.3137&4.215&4.172\\
+2.0&0.02&0.080&8&2.270&6&1.5230&0.0664&1.5894&3.312&3.269\\
+2.0&0.10&0.005&8&1.627&7&0.8541&0.2696&1.1237&2.421&2.386\\
+2.0&0.10&0.020&7&1.656&6&1.1569&0.2583&1.4152&2.371&2.355\\
+2.0&0.10&0.080&5&1.540&4&1.3423&0.2607&1.6030&1.973&1.933\\
+2.0&0.30&0.005&5&1.189&4&0.6429&0.7200&1.3629&1.418&1.371\\
+2.0&0.30&0.020&4&1.177&3&0.8454&0.7171&1.5625&1.367&1.330\\
+2.0&0.30&0.080&2&1.091&1&0.7506&0.8937&1.6443&1.140&1.017\\
+\bottomrule\end{tabular}}
+\providecommand{\jmcTabMono}{}\renewcommand{\jmcTabMono}{\begin{tabular}{ccc|ccccccc}\toprule
+\(\sigma\)&\(k\)&\(\chi\)&\(s\)&\(g\)&\(V\)&\(s_{\rm J}\)&\(g_{\rm J}\)&\(V/\underline V\)&\(V/\underline V^{\rm b}\)\\\midrule
+0.5&0.02&0.005&0.3201&0.4358&0.7560&0.1581&0.1453&2.491&1.00013\\
+0.5&0.02&0.020&0.5147&0.3972&0.9119&0.3013&0.1729&1.923&1.00012\\
+0.5&0.02&0.080&0.7971&0.3395&1.1366&0.5629&0.2011&1.488&1.00007\\
+0.5&0.10&0.005&0.3517&0.6903&1.0419&0.2233&0.3633&1.776&1.00000\\
+0.5&0.10&0.020&0.5650&0.6309&1.1958&0.4102&0.4024&1.472&1.00000\\
+0.5&0.10&0.080&0.8778&0.5394&1.4171&0.7506&0.4439&1.186&1.00000\\
+0.5&0.30&0.005&0.4047&1.0286&1.4334&0.3325&0.8254&1.238&1.00000\\
+0.5&0.30&0.020&0.6565&0.9315&1.5879&0.6275&0.8960&1.042&1.00000\\
+0.5&0.30&0.080&\multicolumn{7}{c}{no equilibrium with entry}\\
+1.0&0.02&0.005&0.2490&0.4498&0.6988&0.1179&0.1239&2.891&1.00013\\
+1.0&0.02&0.020&0.4078&0.4185&0.8263&0.2160&0.1567&2.217&1.00013\\
+1.0&0.02&0.080&0.6437&0.3711&1.0148&0.4093&0.1844&1.709&1.00010\\
+1.0&0.10&0.005&0.2740&0.7114&0.9854&0.1659&0.3356&1.965&1.00000\\
+1.0&0.10&0.020&0.4476&0.6638&1.1114&0.2993&0.3746&1.649&1.00000\\
+1.0&0.10&0.080&0.7072&0.5900&1.2972&0.5465&0.4154&1.349&1.00000\\
+1.0&0.30&0.005&0.3150&1.0621&1.3771&0.2413&0.7791&1.350&1.00000\\
+1.0&0.30&0.020&0.5167&0.9861&1.5027&0.4395&0.8306&1.183&1.00000\\
+1.0&0.30&0.080&\multicolumn{7}{c}{no equilibrium with entry}\\
+2.0&0.02&0.005&0.1918&0.4610&0.6528&0.0872&0.1071&3.360&1.00013\\
+2.0&0.02&0.020&0.3201&0.4358&0.7560&0.1577&0.1397&2.542&1.00013\\
+2.0&0.02&0.080&0.5147&0.3972&0.9119&0.2971&0.1690&1.957&1.00012\\
+2.0&0.10&0.005&0.2114&0.7283&0.9397&0.1273&0.3088&2.154&1.00000\\
+2.0&0.10&0.020&0.3517&0.6903&1.0419&0.2191&0.3531&1.821&1.00000\\
+2.0&0.10&0.080&0.5650&0.6309&1.1958&0.4022&0.3908&1.508&1.00000\\
+2.0&0.30&0.005&0.2434&1.0884&1.3318&0.1769&0.7497&1.437&1.00000\\
+2.0&0.30&0.020&0.4047&1.0286&1.4334&0.3217&0.7922&1.287&1.00000\\
+2.0&0.30&0.080&0.6565&0.9315&1.5879&0.5933&0.8487&1.101&1.00000\\
+\bottomrule\end{tabular}}
+\providecommand{\jmcTabFine}{}\renewcommand{\jmcTabFine}{\begin{tabular}{ccc|cc|ccccc|cccc}\toprule
+&&&\multicolumn{2}{c|}{club}&\multicolumn{5}{c|}{desks, most precise end}&\multicolumn{4}{c}{desks, least precise end}\\
+\(\sigma\)&\(k\)&\(\chi\)&\(N^*\)&\(V/\underline V^{\rm b}\)&\(N^*\)&\(s\)&\(g\)&\(V/\underline V\)&\(V/\underline V^{\rm b}\)&\(N^*\)&\(s\)&\(V/\underline V\)&\(V/\underline V^{\rm b}\)\\\midrule
+0.5&0.02&0.005&4&2.378&1&0.3514&0.3526&2.562&1.000&1&0.3514&2.562&1.000\\
+0.5&0.02&0.020&3&1.985&1&0.5420&0.3256&1.986&1.000&1&0.5420&1.986&1.000\\
+0.5&0.02&0.080&3&1.772&1&0.8177&0.2846&1.536&1.000&1&0.8177&1.536&1.000\\
+0.5&0.10&0.005&3&1.396&2&0.3485&0.3609&1.229&1.175&2&0.3599&1.248&1.176\\
+0.5&0.10&0.020&3&1.390&1&0.5922&0.5876&1.506&1.000&1&0.5922&1.506&1.000\\
+0.5&0.10&0.080&2&1.188&1&0.8980&0.5086&1.204&1.000&1&0.8980&1.204&1.000\\
+0.5&0.30&0.005&2&1.073&1&0.4364&0.9961&1.246&1.000&1&0.4364&1.246&1.000\\
+0.5&0.30&0.020&1&1.017&1&0.6839&0.9060&1.042&1.000&1&0.6839&1.042&1.000\\
+0.5&0.30&0.080&0&&0&\multicolumn{4}{c|}{no entry}&0&\multicolumn{3}{c}{no entry}\\
+1.0&0.02&0.005&6&2.821&2&0.1817&0.1010&1.275&1.238&2&0.1946&1.333&1.241\\
+1.0&0.02&0.020&5&2.529&1&0.4374&0.3405&2.282&1.000&1&0.4374&2.282&1.000\\
+1.0&0.02&0.080&4&2.107&1&0.6680&0.3072&1.765&1.000&1&0.6680&1.765&1.000\\
+1.0&0.10&0.005&5&1.614&2&0.2763&0.3642&1.328&1.155&2&0.2843&1.344&1.155\\
+1.0&0.10&0.020&4&1.532&2&0.4391&0.3565&1.213&1.194&2&0.4548&1.236&1.196\\
+1.0&0.10&0.080&3&1.362&1&0.7313&0.5525&1.375&1.000&1&0.7313&1.375&1.000\\
+1.0&0.30&0.005&3&1.121&2&0.3754&0.8200&1.155&1.113&2&0.3776&1.157&1.113\\
+1.0&0.30&0.020&2&1.077&1&0.5465&0.9567&1.189&1.000&1&0.5465&1.189&1.000\\
+1.0&0.30&0.080&0&&0&\multicolumn{4}{c|}{no entry}&0&\multicolumn{3}{c}{no entry}\\
+2.0&0.02&0.005&9&3.257&2&0.1435&0.1015&1.367&1.217&2&0.1523&1.416&1.219\\
+2.0&0.02&0.020&8&3.071&1&0.3514&0.3526&2.606&1.000&2&0.2480&1.282&1.261\\
+2.0&0.02&0.080&7&2.692&1&0.5420&0.3256&2.018&1.000&1&0.5420&2.018&1.000\\
+2.0&0.10&0.005&7&1.731&2&0.2187&0.3667&1.405&1.134&3&0.2280&1.246&1.238\\
+2.0&0.10&0.020&6&1.723&2&0.3485&0.3609&1.292&1.175&2&0.3599&1.312&1.176\\
+2.0&0.10&0.080&5&1.608&1&0.5922&0.5876&1.542&1.000&1&0.5922&1.542&1.000\\
+2.0&0.30&0.005&5&1.187&2&0.2971&0.8311&1.220&1.096&2&0.2986&1.222&1.096\\
+2.0&0.30&0.020&4&1.180&2&0.4744&0.8053&1.143&1.131&2&0.4773&1.146&1.131\\
+2.0&0.30&0.080&2&1.080&1&0.6839&0.9060&1.103&1.000&1&0.6839&1.103&1.000\\
+\bottomrule\end{tabular}}
+\providecommand{\jmcTabSum}{}\renewcommand{\jmcTabSum}{\begin{tabular}{lc|ccc|ccc}\toprule
+&&\multicolumn{3}{c|}{\(V/\underline V\)}&\multicolumn{3}{c}{\(V/\underline V^{\rm b}\)}\\
+institution&points&min&median&max&min&median&max\\\midrule
+club, \(\Delta=0.1\)&25&1.079&1.524&2.599&1.017&1.477&2.588\\
+open desks, \(\Delta=0.1\)&25&1.079&1.978&4.840&1.017&1.944&4.830\\
+own desk, \(N=1\) imposed, \(\Delta=0.1\)&25&1.042&1.649&3.360&1.000&1.000&1.000\\
+club, \(\Delta=0.01\)&25&1.078&1.626&3.268&1.017&1.608&3.257\\
+own desks, \(\Delta=0.01\), precise end&25&1.042&1.328&2.606&1.000&1.000&1.238\\
+own desks, \(\Delta=0.01\), coarse end&25&1.042&1.312&2.562&1.000&1.000&1.261\\
+\bottomrule\end{tabular}}
+\section{Uniqueness of the trading gap, and research without a club}\label{jmc:sec}
+
+\subsection{Setting and notation}
+
+The economy is the batch economy with a deadline of
+Sections~\ref{mod:fl} and~\ref{mod:jbs}. A fundamental
+\(\mu_t=\alpha\mu_{t-1}+\eta_t\) has \(\alpha=e^{-a\Delta}\), \(a>0\),
+and \(\operatorname{Var}\eta_t=Q=\Sigma(1-\alpha^2)/(2a)\); noise orders
+have variance \(S=\sigma^2\Delta\) per batch; the announcement rate is
+\(\nu\ge0\), with \(q=e^{-\nu\Delta}\le1\) and \(c_1=q\alpha^2<1\) (since
+\(a>0\) implies \(\alpha<1\)); capacity rent is \(k>0\); research costs
+\(\chi\) per unit of precision rate; the fixed charge is \(f\); and the
+unconditional variance is \(V_0=\Sigma/(2a)\). A research report of
+stationary error \(s=\E(\mu_t-\hat\mu_t)^2\in(0,V_0)\) costs
+\(\chi\rho_\Delta(s)\) per unit time, where
+\[
+ \iota(s)=Q-(1-\alpha^2)s,\qquad
+ \rho_\Delta(s)=\frac{\iota(s)}{\Delta\,s\,(\alpha^2s+Q)} .
+\]
+With \(N\) insiders holding the report, \(w_t=\hat\mu_t-\alpha p_{t-1}\)
+is the pre-trade gap, orders are \((b/N)w_t\) each, the price is
+\(p_t=\alpha p_{t-1}+\lambda\zeta_t\), and \(g=\E(\hat\mu_t-p_t)^2\). Put
+\(\gamma=\alpha^2g+\iota(s)\), \(\phi=g/\gamma\), \(y=1-\phi=\lambda b\),
+\(v=\sqrt{k/(2\gamma)}\) and \(\theta=1-y(N-1)/N\). By
+Proposition~\ref{jbs:prop:eq}, the stationary symmetric linear equilibria
+with \(b>0\) are the roots \(g\in(g_\circ,V_0-s)\) of
+\begin{equation}\label{jmc:eq:D}
+ D_N(g;s)=\phi-\frac yN-2v-\frac{2c_1\,\phi\,y\,(\phi-v)}{N(1-c_1\phi^2)},
+\end{equation}
+where \(g_\circ\) solves \(g^2=2k\gamma\), that is \(\phi=2v\); such
+roots exist when \(V_0-s>2k\), and there are none when \(V_0-s\le 2k\).
+The insider's best response to the price rule, over all adapted orders,
+has the value coefficient \(A\), the root of
+\(A(1-c_1\phi^2)=z(\phi-v)\) with \(z=b/N\), and the capacity \(T\) with
+\(\tau=1/(2T\Delta)=v/z\). The aggregate operating profit is
+\(R_N(s)=(bg/\Delta)(1-\sqrt{2k\gamma}/g)\). In the research club of
+Section~\ref{mod:jbs} the \(N\) entrants buy one report together and
+choose \(s\) to maximize \(R_N(s)-\chi\rho_\Delta(s)\); entry continues
+while the value per member is at least \(f\).
+
+The floor of the same economy is
+\(\underline V(F)=\inf\{V:\Phi_\Delta(V)\ge F\}\), with
+\(\Phi_\Delta(V)=\sup_s[\Xi(V-s,H(V))-\chi\rho_\Delta(s)]\),
+\(H(V)=(Q-(1-\alpha^2)V)/\Delta\) and
+\[
+ \Xi(G,H)=\max_{0\le M\le\sigma\sqrt{HG/(G+\Delta H)}}
+ M\Bigl(1-\sqrt{\frac{2k}{G-\Delta M^2/\sigma^2}}\Bigr).
+\]
+Every solvent profile with a stationary report and aggregate fixed charge
+\(F\) has error \(V\ge\underline V(F)\). The maximizer at
+\(V=\underline V(F)\) is written \(s_{\rm J}\), and
+\(g_{\rm J}=V-s_{\rm J}\).
+
+\subsection{The gap equation has exactly one root}
+
+\begin{theorem}[monotonicity and uniqueness]\label{jmc:thm:mono}
+Let \(a>0\), \(\nu\ge0\), \(k>0\), \(N\ge1\), and \(s>0\) with
+\(V_0-s>2k\). On the profitable interval \((g_\circ,V_0-s)\),
+\[
+ \frac{\partial D_N}{\partial g}(g;s)\ge\Bigl(1-\frac1{2N}\Bigr)\frac{\iota(s)}{\gamma^2}>0 .
+\]
+Hence \(D_N(\cdot;s)\) has exactly one root there: for every report
+quality and every \(N\) there is exactly one stationary symmetric linear
+equilibrium with trade, and \(g_N(s)\) is a smooth function of the
+parameters.
+\end{theorem}
+
+\begin{proof}
+Take \(\phi\) as the variable. Since
+\(\partial\phi/\partial g=\iota/\gamma^2>0\), it is enough that the
+derivative in \(\phi\) be at least \(1-1/(2N)\). From
+\(g=\iota\phi/(1-\alpha^2\phi)\) one has
+\(\gamma=\iota/(1-\alpha^2\phi)\), so
+\(v(\phi)=\sqrt{k(1-\alpha^2\phi)/(2\iota)}\) and
+\(w:=-v'(\phi)\ge0\). Put \(h(\phi)=\phi(1-\phi)/(1-c_1\phi^2)\). Then
+\(D_N=\phi-(1-\phi)/N-2v-(2c_1/N)\,h\,(\phi-v)\) and
+\begin{equation}\label{jmc:eq:Dprime}
+ \frac{dD_N}{d\phi}=\Bigl[1+\frac1N-\frac{2c_1}{N}\bigl\{h'(\phi)(\phi-v)+h(\phi)\bigr\}\Bigr]
+ +2w\Bigl(1-\frac{c_1h}{N}\Bigr).
+\end{equation}
+On the profitable interval \(\phi\ge 2v\), so \(0\le\phi-v\le\phi<1\).
+Since \(c_1<1\), \(h\le\phi(1-\phi)/(1-\phi^2)=\phi/(1+\phi)\le\tfrac12\),
+so the last term of \eqref{jmc:eq:Dprime} is nonnegative. A direct
+computation gives \(h'(\phi)=(1-2\phi+c_1\phi^2)/(1-c_1\phi^2)^2\). Where
+\(h'>0\) the numerator is at most \((1-\phi)^2\) and the denominator at
+least \((1-\phi^2)^2\), so \(h'\le(1+\phi)^{-2}\). Therefore
+\[
+ h'(\phi)(\phi-v)+h(\phi)\le\frac{\phi}{(1+\phi)^2}+\frac{\phi}{1+\phi}
+ =1-\frac1{(1+\phi)^2}\le\frac34 ,
+\]
+and the same bound holds where \(h'\le0\), because then the left side is
+at most \(h\le\tfrac12\). The bracket in \eqref{jmc:eq:Dprime} is at
+least \(1+1/N-3/(2N)=1-1/(2N)\). Existence follows from
+\(D_N(g_\circ)<0<D_N(V_0-s)\).
+\end{proof}
+
+\begin{corollary}\label{jmc:cor:cs}
+The root \(g_N(s)\) decreases strictly in \(N\) and in \(\nu\), and
+increases strictly in \(k\), at every batch length.
+\end{corollary}
+\begin{proof}
+On the interval, \(D_N\) is increasing in \(N\) (the two terms divided by
+\(N\) are subtracted and positive), decreasing in \(c_1\) (the derivative
+of \(c_1h\) in \(c_1\) is \(\phi(1-\phi)/(1-c_1\phi^2)^2>0\)) and
+decreasing in \(v\) (its derivative in \(v\) is \(-2+2c_1h/N\le-1\)). The
+implicit function theorem and Theorem~\ref{jmc:thm:mono} give the signs.
+\end{proof}
+
+Theorem~\ref{jmc:thm:mono} proves what Numerical
+result~\ref{jbs:num:unique} checked on 400 random economies. It concerns
+the trading stage; the club's choice of \(s\) and the entry outcome
+remain computed.
+
+\subsection{The benchmark report error}
+
+Take the benchmark \(a=\tfrac14\), \(\Sigma=\sigma=1\), \(\Delta=0.1\),
+\(\nu=0.5\), \(\chi=0.02\), \(k=0.1\), \(f=0.01\) with \(N=4\) of
+Numerical result~\ref{jbs:num:benchmark}. Two computations of the club's
+optimum differed: \(0.7531089059\) and \(0.7531088904\).
+
+\begin{numresult}\label{jmc:num:s}
+In arithmetic of at least 60 digits,
+\[
+ s^*=0.753108905878465567324224512853372100\ldots,\qquad
+ g=0.3040134182348\ldots,
+\]
+\(\mathcal W_4''(s^*)=-0.2840137\). The value in Numerical
+result~\ref{jbs:num:benchmark} is correct. The second value is off by
+\(-1.55\cdot10^{-8}\): there \(\mathcal W_4'=4.396\cdot10^{-9}\), against
+\(-6.1\cdot10^{-12}\) at the rounded first value, and the objective is
+lower by only \(3.4\cdot10^{-17}\). A derivative-free golden section
+search returns the same \(s^*\) to 30 digits. An interval computation,
+which encloses \(g\) by the sign change of the increasing function
+\eqref{jmc:eq:D}, shows that \(\mathcal W_4'\) is positive at
+\(s^*-10^{-20}\) and negative at \(s^*+10^{-20}\).
+\end{numresult}
+
+The cause of the second value is the optimizer. A bounded Brent search in
+double precision stops at a step of order
+\(\sqrt{\varepsilon_{\rm mach}}\,|s|\approx10^{-8}\) whatever tolerance
+is requested, and a difference of objective values of \(10^{-17}\) is at
+the level of rounding.
+
+\subsection{Research without a club}
+
+The club picks the report that maximizes the insiders' joint profit. Is
+the finding of Section~\ref{mod:jbs} that the excess of \(V^*\) over the
+floor comes from too little research a property of that institution? We
+keep one common source, so that information sets are nested and
+equilibrium can be solved, and change who pays and who sees.
+
+\subsubsection*{Competing vendors reproduce the club}
+
+\begin{proposition}\label{jmc:prop:vendor}
+Assume that \(R_N-\chi\rho_\Delta\) attains its maximum on \((0,V_0)\).
+Let vendors with the cost \(\chi\rho_\Delta(s)\) of a report post offers
+(quality \(s\), total fee \(P\)) to the \(N\) entrants, who coordinate on
+accepting a single offer that maximizes \(R_N(s)-P\). If entry of vendors
+is free, every accepted equilibrium offer has \(P=\chi\rho_\Delta(s)\)
+and \(s\) maximizes \(R_N-\chi\rho_\Delta\).
+\end{proposition}
+\begin{proof}
+An accepted offer has \(P\ge\chi\rho_\Delta(s)\), or the vendor
+withdraws. If
+\(R_N(s)-P<\max_{s'}[R_N(s')-\chi\rho_\Delta(s')]\), an entrant vendor
+offers a maximizer at a fee slightly above its cost, is accepted and
+earns a positive profit.
+\end{proof}
+
+\subsubsection*{Open desks: each insider pays for what all insiders see}
+
+Each insider buys a precision rate \(\delta_i\) at \(\chi\delta_i\), and
+all insiders observe the pooled report, of rate \(\rho=\sum\delta_i\).
+The quality is known when trading starts, as for the club report. Write
+\(R_N(\rho)\) for the profit at rate \(\rho\).
+
+\begin{proposition}\label{jmc:prop:open}
+Every maximizer of \(R_N(\rho)-N\chi\rho\), split in any way into shares
+\(\delta_i\ge0\), is an equilibrium of the contribution game. For
+\(N\ge2\) its rate is at most the club's rate, and strictly less when the
+club optimum is interior and differentiable.
+\end{proposition}
+\begin{proof}
+Insider \(i\) obtains \(R_N(\rho)/N-\chi(\rho-\rho_{-i})\), and a
+maximizer of \(R_N/N-\chi\rho\) over all \(\rho\ge0\) is a maximizer over
+\(\rho\ge\rho_{-i}\). Let \(\rho_{\rm o}\) and \(\rho_{\rm c}\) be the
+two choices. Adding
+\(R_N(\rho_{\rm o})-N\chi\rho_{\rm o}\ge R_N(\rho_{\rm c})-N\chi\rho_{\rm c}\)
+and
+\(R_N(\rho_{\rm c})-\chi\rho_{\rm c}\ge R_N(\rho_{\rm o})-\chi\rho_{\rm o}\)
+gives \((N-1)\chi(\rho_{\rm c}-\rho_{\rm o})\ge0\). Both first-order
+conditions cannot hold at one interior point when \(N\ge2\) and
+\(\chi>0\).
+\end{proof}
+
+Under free riding the under-provision is therefore larger than in the
+club.
+
+\subsubsection*{Own desks: each insider pays for what only that insider sees}
+
+\begin{definition}\label{jmc:def:desk}
+Each insider chooses the stationary error \(s_i\) of a private reading of
+the common source and pays \(\chi\rho_\Delta(s_i)\). A reading finer than
+\(s\) is the common reading plus an independent observation; a coarser
+one is the common reading plus independent noise. The choice is not
+observed by others or by the market maker. A \emph{symmetric desk
+equilibrium} at \(s\) is the trading equilibrium at \(s\) from which no
+insider gains by changing \(s_i\), capacity and orders together. Readings
+have been running long enough to be stationary. Total research spending
+is \(N\chi\rho_\Delta(s)\).
+\end{definition}
+
+Fix the profile at \(s\) and let \(\Gamma=(1-q)\gamma+qn\), where
+\(n=\alpha^2\lambda^2S+\iota(s)\). Let \(A(\tau)\) be the best-response
+coefficient at \(\tau\), \(\upsilon=\lambda+\tau-c_1\lambda^2A\),
+\(z_0=\theta(1-2c_1\lambda A)/(2\upsilon)\),
+\(K=1-s/(\alpha^2s+Q)\) the gain of the common reading, and
+\begin{equation}\label{jmc:eq:B}
+ B=\frac{z_0/2+c_1KA(\theta-\lambda z_0)}{1-c_1(1-K)(\theta-\lambda z_0)},\qquad
+ M=\tfrac12-c_1\lambda\bigl(KA+(1-K)B\bigr).
+\end{equation}
+
+\begin{lemma}[a finer reading]\label{jmc:lem:fine}
+For \(s_i<s\) and capacity \(T\), the best payoff is
+\[
+ \frac1\Delta\Bigl[A\,\Gamma+(s-s_i)\frac{M^2}{\upsilon}\Bigr]-kT ,\qquad
+ \tau=\frac1{2T\Delta},
+\]
+exactly, not only to first order.
+\end{lemma}
+\begin{proof}
+The insider knows \(w_t\) and also \(e_t=\hat\mu^i_t-\hat\mu_t\), where
+\(\operatorname{Var}e_t=s-s_i=:d\) and \(e_t\) is independent of the
+common history, hence of \(w_t\). The expected gain of an order \(x\) is
+\(x(e_t+\theta w_t-\lambda x)-\tau x^2\), and
+\[
+ w_{t+1}=\alpha(\theta w_t-\lambda x_t-\lambda u_t)+K(\alpha e_t+r_{t+1}),\qquad
+ e_{t+1}=\alpha(1-K)e_t+\xi^i_{t+1}-Kr_{t+1},
+\]
+where \(r_{t+1}\) is the own error in forecasting the next common
+observation and \(\xi^i_{t+1}\) is the innovation of \(\hat\mu^i\). Let
+\(P(w,e)=Aw^2+2Bwe+Ce^2\), where
+\(C=[c_1(K^2A+2K(1-K)B)+M^2/\upsilon]/(1-c_1(1-K)^2)\). For all real
+\((w,e,x)\),
+\[
+ x(e+\theta w)-(\lambda+\tau)x^2
+ +q\,P\bigl(\alpha(\theta w-\lambda x+Ke),\alpha(1-K)e\bigr)
+ =P(w,e)-\upsilon\Bigl(x-z_0w-\frac M\upsilon e\Bigr)^2 .
+\]
+The \(w^2\) coefficient is the equation of \(A\), the \(we\) coefficient
+is \eqref{jmc:eq:B}, the \(e^2\) coefficient defines \(C\). Summing with
+weights \(q^{t-1}\) as in the single-state case shows that no admissible
+order sequence exceeds
+\((1-q)\E P(w_1,e_1)+q\,\E P(\eta_w,\eta_e)\), and that
+\(x=z_0w+(M/\upsilon)e\) attains it. The noise \((\eta_w,\eta_e)\) has
+\(\operatorname{Var}\eta_w=n-\alpha^2K^2d\),
+\(\operatorname{Cov}(\eta_w,\eta_e)=-\alpha^2K(1-K)d\),
+\(\operatorname{Var}\eta_e=d\,(1-\alpha^2(1-K)^2)\). Inserting these, the
+value is
+\(A\Gamma+d\,[C(1-c_1(1-K)^2)-c_1K^2A-2c_1K(1-K)B]=A\Gamma+d\,M^2/\upsilon\).
+\end{proof}
+
+\begin{lemma}[a coarser reading]\label{jmc:lem:coarse}
+For \(s_i>s\) the best payoff is
+\(A[\Gamma-(1-c_1\theta^2)\bar P]/\Delta-kT\), where \(\bar P\) is the
+survival-weighted error variance of the insider's estimate of \(w_t\).
+With \(d=s_i-s\), \(b_-=b(N-1)/N\), \(a_i=\alpha(1-K_i)\) and \(K_i\) the
+gain of the own reading, \(\bar P\) is constant in time and
+\(d-b_-^2d^2/(S(1-a_i^2))\le\bar P\le d\).
+\end{lemma}
+\begin{proof}
+The insider observes the own reading and past order flow. The estimate
+\(\hat w\) obeys \(\hat w_{t+1}=\alpha(\theta\hat w_t-\lambda x_t)\) plus
+an innovation, so the completion of the square for one state applies with
+the same \(A\), with \(\E\hat w_1^2=\gamma-\bar P\) and innovation
+variance \(n-(1-\alpha^2\theta^2)\bar P\) in the stationary filter. This
+gives the value. Without order flow the error of \(\hat\mu_t\) is
+\(d_t=a_id_{t-1}+(K-K_i)r_t-K_i\nu_t\) with variance \(d\), where
+\(\nu_t\) is the added noise; more information cannot raise it. Past
+flows add the observations \(b_-d_l+u_l\), \(l<t\), up to known terms,
+and \(\operatorname{Cov}(d_t,d_l)=a_i^{t-l}d\). The variance reduction
+from these observations is at most
+\((b_-^2/S)\sum_{l<t}\operatorname{Cov}(d_t,d_l)^2
+\le b_-^2d^2/(S(1-a_i^2))\).
+\end{proof}
+
+\begin{theorem}[marginal values]\label{jmc:thm:G}
+At the equilibrium capacity, the payoff before research costs has, per
+unit of error variance,
+\[
+ G_+=\frac{M^2}{\upsilon\Delta}\ \text{(gain from a finer reading)},\qquad
+ L=\frac{(1-c_1\theta^2)A}{\Delta}\ \text{(loss from a coarser one)} .
+\]
+A symmetric desk equilibrium at \(s\) requires
+\(G_+\le\chi|\rho_\Delta'(s)|\le L\). For \(N=1\),
+\(G_+=L=(1-c_1)A/\Delta\).
+\end{theorem}
+\begin{proof}
+The payoff is the maximum over \(T\) of the expressions of
+Lemmas~\ref{jmc:lem:fine} and~\ref{jmc:lem:coarse}, with a unique
+maximizer at \(d=0\), so its one-sided derivatives are the partial
+derivatives there. The two conditions say that neither refining nor
+coarsening pays. For \(N=1\), \(\theta=1\), and \(B=A\) solves
+\eqref{jmc:eq:B}: then \(M=\upsilon z_0\) and the equation of \(A\) reads
+\(\upsilon z_0^2=(1-c_1)A\).
+\end{proof}
+
+\subsubsection*{Frequent batches}
+
+Let \(\Delta\downarrow0\) with the other parameters and \(s\) fixed,
+\(\Sigma-2as>4ak\). Let \(g\) solve the limit gap equation
+\(N(1-r)(\beta+2\hat q)=\hat q(2-r)\), where \(r=\sqrt{2k/g}<1\),
+\(\beta=\nu+2a\), \(\hat q=(\Sigma-2as-2ag)/g\), and put
+\(\kappa_s=(\Sigma-2as)/s\), \(H=\hat qg\). The floor's cap tends to
+\(\sigma\sqrt H(1-\sqrt{2k/G})\), so its marginal value of the gap is
+\(\Xi_G=\sigma\sqrt H\,r/(2g)\) at \(G=g\).
+
+\begin{theorem}[a desk captures the \(N\)th part]\label{jmc:thm:limit}
+\[
+ L\to\frac{\Xi_G}{N},\qquad\frac{G_+}{L}\to\Bigl(\frac{2M_0}{r}\Bigr)^2,\qquad
+ 2M_0=\frac{\beta+\hat q(1-1/N)+\kappa_sr}{\beta+\kappa_s+\hat q}.
+\]
+The ratio equals \(1\) for \(N=1\) and is strictly below \(1\) for
+\(N\ge2\).
+\end{theorem}
+\begin{proof}
+One has \(y/\Delta\to\hat q\), \(v\to r/2\),
+\(b/\Delta\to\sigma\sqrt{\hat q/g}\),
+\((1-c_1\phi^2)/\Delta\to\beta+2\hat q\),
+\((1-c_1\theta^2)/\Delta\to\beta+2\hat q(1-1/N)\) and
+\(K/\Delta\to\kappa_s\). Hence
+\[
+ A\to\frac{\sigma\sqrt{\hat q/g}\,(1-r/2)}{N(\beta+2\hat q)},\qquad
+ L\to\frac{\sigma\sqrt{\hat q/g}\,(1-r/2)\,(\beta+2\hat q(1-1/N))}{N(\beta+2\hat q)} .
+\]
+The gap equation gives \(\beta+2\hat q=\hat q(2-r)/(N(1-r))\), so
+\(\beta+2\hat q(1-1/N)=\hat q r/(N(1-r))\), and
+\(L\to\sigma\sqrt{\hat q/g}\,r/(2N)=\Xi_G/N\). Next
+\(\lambda A\to(1-r)/2\), and \eqref{jmc:eq:B} gives
+\(\lambda B\to[\hat q/(2N)+\kappa_s(1-r)/2]/(\beta+\kappa_s+\hat q)\), so
+\(M\to M_0\). Since \(\upsilon\Delta\to rN/(2\sigma\sqrt{\hat q/g})\),
+\(G_+\to(2\sigma\sqrt{\hat q/g}/(rN))M_0^2\), which gives the ratio.
+Finally \(2M_0<r\) is equivalent to \((1-r)\beta<\hat q(r-1+1/N)\), and
+\((1-r)\beta=\hat q[(2-r)/N-2(1-r)]\) turns this into
+\((1-r)/N<1-r\). For \(N=1\) it is an equality.
+\end{proof}
+
+\begin{corollary}[where research is short]\label{jmc:cor:short}
+Let \(V=s+g\) be a limit desk equilibrium and \(s_{\rm J}(V)\) the
+research error that maximizes \(\Xi(V-s',H)-\chi\rho(s')\), with
+\(\rho(s')=(\Sigma-2as')/s'^2\). If \(N\ge2\) then \(s>s_{\rm J}(V)\): at
+its own pricing error the market buys strictly too little research, and
+shifting error from the gap to research would raise the charge it can
+carry. If \(N=1\) then \(s=s_{\rm J}(V)\) and \(\Phi(V)\) equals the
+equilibrium rent net of research: the unobserved monopolist sits on the
+frontier, for every \(\nu\).
+\end{corollary}
+\begin{proof}
+\(h(s')=\Xi_G(V-s')-\chi|\rho'(s')|\) is strictly increasing, since
+\(\Xi\) is concave in \(G\) and \(|\rho'(s')|=2(\Sigma-as')/s'^3\)
+decreases. Its zero is \(s_{\rm J}(V)\). At a desk equilibrium
+\(\chi|\rho'(s)|\le L=\Xi_G/N\), so \(h(s)\ge(1-1/N)\Xi_G\), with
+equality \(h(s)=0\) when \(N=1\).
+\end{proof}
+
+At \(N=1\), \(V\) equals the floor \(\underline V\) at the charge equal
+to that rent whenever \(\Phi\) is increasing up to \(V\). The club with
+one member does not have this property when \(\nu>0\), because it takes
+into account how the report moves the price rule.
+
+For \(N\ge2\), \(G_+<L\) means that the first-order conditions hold on a
+whole interval of \(s\): refining is worth less than what coarsening
+loses. At coarse batches the order can reverse.
+
+\begin{numresult}[existence]\label{jmc:num:exist}
+At \(\Delta=0.1\), for \(k\in\{0.02,0.1,0.3\}\), \(\nu=\tfrac12\), a scan
+over \(N=2,\ldots,20\) and 160 values of \(s\) finds no point with
+\(G_+\le\chi|\rho_\Delta'|\le L\) at any of the 27 parameter points: we
+find no symmetric desk equilibrium with two or more insiders. At
+\(\Delta=0.01\) such intervals exist. At both ends of the selected
+interval, at all 25 points with entry, no profitable deviation was found
+among 40 finer readings, 14 coarser ones and no reading at all, each with
+its best capacity (finer by Lemma~\ref{jmc:lem:fine}, coarser by a Kalman
+filter). This is a check on a grid, not a proof of global optimality.
+\end{numresult}
+
+\subsection{Tightness under the four institutions}
+
+Tables~\ref{jmc:tab:sum}--\ref{jmc:tab:fine} use \(a=\tfrac14\),
+\(\Sigma=1\), \(\nu=\tfrac12\), \(f=0.01\). \(\underline V\) is the floor
+at the charge \(N^*f\), and \(\underline V^{\rm b}\) the floor at the
+binding charge \(N^*u_{N^*}\), where \(u\) is the value per insider after
+that insider's research bill.
+
+\begin{table}[!htbp]\centering\small
+\jmcTabSum
+\caption{Summary over the points with entry. The first row reproduces the
+club values of Numerical result~\ref{jbs:num:grid}.}\label{jmc:tab:sum}
+\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\jmcTabOpen
+\caption{Open desks against the club, \(\Delta=0.1\).}\label{jmc:tab:open}
+\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\jmcTabMono
+\caption{One insider with an own, unobserved desk, \(\Delta=0.1\). The
+number of insiders is imposed: free entry is not defined here, since no
+symmetric equilibrium with two was found.}\label{jmc:tab:mono}
+\end{table}
+
+\begin{table}[!htbp]\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\jmcTabFine
+\caption{Own desks with free entry at \(\Delta=0.01\). The two ends of
+the interval of symmetric equilibria are \(\chi|\rho_\Delta'|=L\) (most
+precise) and \(\chi|\rho_\Delta'|=G_+\) (least precise).}\label{jmc:tab:fine}
+\end{table}
+
+\begin{numresult}[what survives]\label{jmc:num:verdict}
+\emph{Club and competing vendors.} \(s>s_{\rm J}\) and \(g<g_{\rm J}\) at
+all 25 points: the whole excess over the floor is missing research.
+\emph{Open desks.} \(s>s_{\rm J}\) at all 25 points and \(g<g_{\rm J}\)
+at 23. At the other two, with one insider, research is still 83 and 78
+per cent of the excess. The error is above the club's at 24 points and
+equal at one.
+\emph{Own desks, \(\Delta=0.01\).} \(s>s_{\rm J}\) and \(g>g_{\rm J}\) at
+all 25 points: research accounts for between 26 and 97 per cent of the
+excess, with a median near one half, and the trading gap for the rest.
+The statement that the whole excess is missing research does not survive.
+With one insider \(V/\underline V^{\rm b}=1\) to within \(10^{-7}\):
+measured at the rent actually earned there is no excess at all, and what
+is left against \(\underline V(f)\) is the rent above the bills. With two
+or three insiders \(V/\underline V^{\rm b}\) is between \(1.10\) and
+\(1.26\).
+\end{numresult}
+
+\subsection{Limits of these statements}
+
+Information is nested: all readings come from one source. Insiders with
+independent private signals face an inference problem about each other
+that is not solved here. Deviations in the desk game keep the precision
+constant in time. Asymmetric and mixed equilibria of the desk game are
+not examined, so the absence of a symmetric equilibrium at coarse batches
+does not say what the market does there. Theorem~\ref{jmc:thm:limit} and
+Corollary~\ref{jmc:cor:short} concern the limit of the batch equations;
+no continuous-time game is solved, and existence of desk equilibria is
+shown only numerically. The club optimum, the entry outcome and all
+floors are computed. No claim of priority is made: interval multiplicity
+from a kink in the value of information is familiar from the literature
+on information choice \citep{hellwigveldkamp2009}, and private provision
+of a shared good is classical. The programs that produce the tables and
+the 60-digit verification (50 checks) are distributed with this edition
+in the directory \nolinkurl{verification/generators/v370_joint_mono_comp}.
+\par\endgroup

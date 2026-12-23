@@ -1,4 +1,4 @@
-\begin{thebibliography}{167}
+\begin{thebibliography}{177}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -214,6 +214,19 @@ Shreya Bose and Ibrahim Ekren.
 \newblock arXiv:2008.06377, 2020.
 \newblock \doi{10.48550/arXiv.2008.06377}.
 
+\bibitem[Brendle(2006)]{brendle2006}
+Simon Brendle.
+\newblock Portfolio selection under incomplete information.
+\newblock \emph{Stochastic Processes and their Applications}, 116\penalty0
+  (5):\penalty0 701--723, 2006.
+\newblock \doi{10.1016/j.spa.2005.11.010}.
+
+\bibitem[Brennan(1998)]{brennan1998}
+Michael~J. Brennan.
+\newblock The role of learning in dynamic portfolio decisions.
+\newblock \emph{Review of Finance}, 1\penalty0 (3):\penalty0 295--306, 1998.
+\newblock \doi{10.1023/A:1009725805128}.
+
 \bibitem[Breon-Drish(2015)]{breondrish2015}
 Bradyn Breon-Drish.
 \newblock On existence and uniqueness of equilibrium in a class of noisy
@@ -342,6 +355,14 @@ Kee~H. Chung, Albert~J. Lee, and Dominik R{\"o}sch.
   879--899, 2020.
 \newblock \doi{10.1016/j.jfineco.2019.11.004}.
 
+\bibitem[Colaneri et~al.(2021)Colaneri, Herzel, and Nicolosi]{colanerietal2021}
+Katia Colaneri, Stefano Herzel, and Marco Nicolosi.
+\newblock The value of knowing the market price of risk.
+\newblock \emph{Annals of Operations Research}, 299\penalty0 (1--2):\penalty0
+  101--131, 2021.
+\newblock \doi{10.1007/s10479-020-03596-7}.
+\newblock Preprint arXiv:1909.07837.
+
 \bibitem[Collin-Dufresne and Fos(2015)]{collindufresnefos2015}
 Pierre Collin-Dufresne and Vyacheslav Fos.
 \newblock Do prices reveal the presence of informed trading?
@@ -425,6 +446,13 @@ Shuoqing Deng, Xihao He, Zhichao Luo, and Jixin Wang.
 Shuoqing Deng, Zhichao Luo, and Zhenhua Wang.
 \newblock {K}yle meets time-inconsistency: a dynamic mean-variance informed trading problem.
 \newblock Preprint, arXiv:2609.38701, September 2026.
+
+\bibitem[Detemple(1986)]{detemple1986}
+Jerome~B. Detemple.
+\newblock Asset pricing in a production economy with incomplete information.
+\newblock \emph{The Journal of Finance}, 41\penalty0 (2):\penalty0 383--391,
+  1986.
+\newblock \doi{10.1111/j.1540-6261.1986.tb05043.x}.
 
 \bibitem[Dugast and Foucault(2018)]{dugastfoucault2018}
 J{\'e}r{\^o}me Dugast and Thierry Foucault.
@@ -574,6 +602,13 @@ Jorge~I. Galdos.
   (4):\penalty0 452--462, 1979.
 \newblock \doi{10.1109/TIT.1979.1056065}.
 
+\bibitem[Gennotte(1986)]{gennotte1986}
+Gerard Gennotte.
+\newblock Optimal portfolio choice under incomplete information.
+\newblock \emph{The Journal of Finance}, 41\penalty0 (3):\penalty0 733--746,
+  1986.
+\newblock \doi{10.1111/j.1540-6261.1986.tb04538.x}.
+
 \bibitem[Gill and Levit(1995)]{gilllevit1995}
 Richard~D. Gill and Boris~Y. Levit.
 \newblock Applications of the van {T}rees inequality: a {B}ayesian {C}ram{\'e}r-{R}ao bound.
@@ -634,6 +669,14 @@ Ulrich~G. Haussmann and {\'E}tienne Pardoux.
 \newblock \emph{The Annals of Probability}, 14\penalty0 (4):\penalty0 1188--1205, 1986.
 \newblock \doi{10.1214/aop/1176992362}.
 
+\bibitem[Hellwig and Veldkamp(2009)]{hellwigveldkamp2009}
+Christian Hellwig and Laura Veldkamp.
+\newblock Knowing what others know: coordination motives in information
+  acquisition.
+\newblock \emph{The Review of Economic Studies}, 76\penalty0 (1):\penalty0
+  223--251, 2009.
+\newblock \doi{10.1111/j.1467-937X.2008.00515.x}.
+
 \bibitem[Hoeffding(1963)]{hoeffding1963}
 Wassily Hoeffding.
 \newblock Probability inequalities for sums of bounded random variables.
@@ -646,6 +689,14 @@ Craig~W. Holden and Avanidhar Subrahmanyam.
 \newblock \emph{The Journal of Finance}, 47\penalty0 (1):\penalty0 247--270,
   1992.
 \newblock \doi{10.1111/j.1540-6261.1992.tb03985.x}.
+
+\bibitem[Honda and Kamimura(2011)]{hondakamimura2011}
+Toshiki Honda and Shota Kamimura.
+\newblock On the verification theorem of dynamic portfolio-consumption problems
+  with stochastic market price of risk.
+\newblock \emph{Asia-Pacific Financial Markets}, 18\penalty0 (2):\penalty0
+  151--166, 2011.
+\newblock \doi{10.1007/s10690-010-9128-y}.
 
 \bibitem[Huang and Yueshen(2021)]{huangyueshen2021}
 Shiyang Huang and Bart~Zhou Yueshen.
@@ -723,6 +774,13 @@ J.~L. Kelly, Jr.
 \newblock \emph{The Bell System Technical Journal}, 35\penalty0 (4):\penalty0
   917--926, 1956.
 \newblock \doi{10.1002/j.1538-7305.1956.tb03809.x}.
+
+\bibitem[Kim and Omberg(1996)]{kimomberg1996}
+Tong~Suk Kim and Edward Omberg.
+\newblock Dynamic nonmyopic portfolio behavior.
+\newblock \emph{The Review of Financial Studies}, 9\penalty0 (1):\penalty0
+  141--161, 1996.
+\newblock \doi{10.1093/rfs/9.1.141}.
 
 \bibitem[Kleinberg and Raghavan(2021)]{kleinbergraghavan2021}
 Jon Kleinberg and Manish Raghavan.
@@ -1087,6 +1145,14 @@ S.~Viswanathan and Hao Xing.
 \newblock Flexible information acquisition in the {K}yle model.
 \newblock Preprint, arXiv:2603.21842, March 2026.
 
+\bibitem[Wachter(2002)]{wachter2002}
+Jessica~A. Wachter.
+\newblock Portfolio and consumption decisions under mean-reverting returns: an
+  exact solution for complete markets.
+\newblock \emph{Journal of Financial and Quantitative Analysis}, 37\penalty0
+  (1):\penalty0 63--91, 2002.
+\newblock \doi{10.2307/3594995}.
+
 \bibitem[Werner et~al.(2023)Werner, Rindi, Buti, and Wen]{wernerrindibutiwen2023}
 Ingrid~M. Werner, Barbara Rindi, Sabrina Buti, and Yuanji Wen.
 \newblock Tick size, trading strategies, and market quality.
@@ -1100,6 +1166,14 @@ David~V. Widder.
 \newblock \emph{Transactions of the American Mathematical Society},
   55:\penalty0 85--95, 1944.
 \newblock \doi{10.1090/S0002-9947-1944-0009795-2}.
+
+\bibitem[Xia(2001)]{xia2001}
+Yihong Xia.
+\newblock Learning about predictability: the effects of parameter uncertainty
+  on dynamic asset allocation.
+\newblock \emph{The Journal of Finance}, 56\penalty0 (1):\penalty0 205--246,
+  2001.
+\newblock \doi{10.1111/0022-1082.00323}.
 
 \bibitem[Yang(2020)]{mingyang2020}
 Ming Yang.

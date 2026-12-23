@@ -1,0 +1,451 @@
+% ===== module gf: Zero floor and deterministic-shape rigidity for a Gaussian fundamental (Section 10.8 of Chapter 10) =====
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\gfsign}{}\renewcommand{\gfsign}{\operatorname{sign}}
+\section[Zero floor and shape rigidity for a Gaussian fundamental]{Zero floor and deterministic-shape rigidity for a Gaussian fundamental}\label{gf:sec}
+
+\subsection{Setting and what is asked}
+
+Let $a>0$, $\Sigma>0$, $\sz>0$, $k>0$ and put
+\[
+ \vk=\sqrt{2k},\qquad V_0=\frac{\Sigma}{2a},\qquad
+ A(v)=\Sigma-2av,\qquad c(v)=\sz\sqrt{A(v)} .
+\]
+Throughout $2k<V_0$, that is $\Sigma>4ak$, as in Section~\ref{la:sec:od}.
+The fundamental solves $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$. One informed
+trader observes $\mu$ and the public order flow $Q$ and submits an order
+rate $x$ adapted to her information. Public flow is $dQ=x\,dt+\sz\,dB$
+with $B$ a Brownian motion independent of $W$. The price is
+$p_t=\E[\mu_t\mid\FQ_t]$ and the pricing error is $e_t=\mu_t-p_t$.
+Capacity is rented on demand: for each order rate the cheapest capacity
+$K$ solves $\min_{K>0}\{x^2/(2K)+kK\}=\vk|x|$, so the net profit flow is
+\[
+ w_t=x_te_t-\vk|x_t| .
+\]
+Averages are $\langle Z\rangle_H=H^{-1}\E\int_0^HZ_t\,dt$, with
+$V_H=\langle e^2\rangle_H$ and $\Pi_H=\langle w\rangle_H$. A profile is
+\emph{solvent at $F$} if $\liminf_H\Pi_H\ge F$. The variance is
+$v_t=\E e_t^2=\E[\E(e_t^2\mid\FQ_t)]$.
+
+\paragraph{Facts used from Section~\ref{la:sec:od}.} The first is the
+innovations representation. Put $c_t=\E[x_te_t\mid\FQ_t]$ and
+$y_t=\E c_t^2/\sz^2$. Then $v$ is absolutely continuous and, for almost
+every $t$,
+\begin{equation}\label{gf:eq:vdot}
+ \dot v_t=A(v_t)-y_t ,\qquad \E x_te_t=\E c_t\le\sz\sqrt{y_t}.
+\end{equation}
+The second is the Gaussian linear class: if $x_t=\beta_te_t$ with a
+deterministic $\beta$, the posterior of $e_t$ is $N(0,v_t)$ with
+$\dot v=A(v)-\beta^2v^2/\sz^2$ \citep{kalmanbucy1961}, $c_t=\beta_tv_t$
+and
+\begin{equation}\label{gf:eq:gaussflow}
+ \E w_t=\beta_tv_t-\vk\beta_t\sqrt{2v_t/\pi}
+ =\sz\sqrt{y_t}\,\Bigl(1-\vk\sqrt{\tfrac{2}{\pi v_t}}\Bigr),\qquad \beta_t\ge0 .
+\end{equation}
+The third is the filtering equation in error coordinates
+(Proposition~\ref{la:prop:ks}). If $x_t=\varphi_t(e_t)$ and the posterior
+density $\rho_t$ of $e_t$ exists, then
+\begin{equation}\label{gf:eq:ks}
+ d\rho=\Bigl[a(e\rho)'+\tfrac12\bigl(\Sigma+\tfrac{c^2}{\sz^2}\bigr)\rho''
+ +\tfrac{c}{\sz^2}\bigl(\rho(\varphi-\hat x)\bigr)'\Bigr]dt
+ +\tfrac1{\sz}\bigl[\rho(\varphi-\hat x)+c\rho'\bigr]dI_t ,
+\end{equation}
+where $\hat x=\int\varphi\rho$, $c=\int e\varphi\rho$ and $I$ is the
+innovation. The noise coefficient vanishes exactly for the \emph{score
+rule} $\varphi_t(e)-\hat x_t=-c_t\,\partial_e\ln\rho_t(e)$; the shape is
+then deterministic and solves
+\begin{equation}\label{gf:eq:fp}
+ \partial_t\rho=a(e\rho)'+\tfrac12\Bigl(\Sigma-\tfrac{c_t^2}{\sz^2}\Bigr)\rho'' .
+\end{equation}
+A \emph{centred deterministic-shape profile} is a score rule with
+$\hat x=0$. Then $\E|x_t|=|c_t|\int|\rho_t'|$ and
+\begin{equation}\label{gf:eq:scoreflow}
+ \E w_t=c_t-\vk|c_t|\int|\rho_t'| .
+\end{equation}
+
+\paragraph{The question.} Law~IV with committed capacity has the floor
+$V\ge2k$. With capacity on demand and a linear Gaussian rule the floor at
+zero profit is $4k/\pi$, and for centred deterministic shapes at $a=0$ it
+is $2k/3$ (Section~\ref{la:sec:od}). Section~\ref{la:sec:od} left open
+whether some positive floor survives at a positive $F$ for every
+privately adapted strategy when the fundamental is Gaussian with $a>0$,
+the strategies being allowed to rebuild a non-Gaussian posterior shape.
+We answer that question in three steps: there is no positive floor
+(a public schedule of Gaussian linear bursts earns $F$ at
+$V=F/\ell_G+O(F^2)$, optimal in the Gaussian linear class, ruling out any
+certificate on a richer state); for profiles of deterministic shape the
+same Gaussian constant $\ell_G$ is exact because mean reversion removes
+higher cumulants; and what remains open is whether a random posterior
+shape or private timing can improve the linear constant $1/\ell_G$ or the
+order $F$.
+
+\subsection{A ray certificate on the pair (variance, total variation)}
+
+For $k'>0$ put
+\[
+ \theta_{k'}(v)=\Bigl(1-\sqrt{2k'/v}\Bigr)^+,\qquad
+ \mathcal H_{k'}(v)=\sz\,\theta_{k'}(v)\sqrt{A(v)},\qquad
+ \ell(k')=\sup_{0<v<V_0}\frac{\mathcal H_{k'}(v)}{v}.
+\]
+Since $\mathcal H_{k'}$ vanishes for $v\le2k'$ and is continuous and
+bounded by $\sz\sqrt\Sigma$, the supremum is a maximum over $[2k',V_0)$.
+It is positive if and only if $2k'<V_0$. The three constants used below
+are $k'=2k/\pi$, $k'=k/3$ and (for comparison) $k'=k$. For $a=0$ the
+maximiser is $v^*=9k'/2$ and $\ell(k')=2\sz\sqrt\Sigma/(27k')$, so
+$\ell(2k/\pi)=\pi\sz\sqrt\Sigma/(27k)$ and
+$\ell(k/3)=2\sz\sqrt\Sigma/(9k)$; the reciprocal variance-per-profit
+slopes $1/\ell(k')=27k'/(2\sz\sqrt\Sigma)$ are
+$27k/(\pi\sz\sqrt\Sigma)$ for the Gaussian rule and
+$9k/(2\sz\sqrt\Sigma)$ for a deterministic shape.
+
+\begin{lemma}[ray certificate]\label{gf:lem:ray}
+Let $k'>0$ and let $v$ be absolutely continuous on $[0,H]$ with
+$v_t\ge0$ on $[0,H]$, $0<v_0<V_0$, and $\dot v=A(v)-y$ almost everywhere
+for some measurable $y\ge0$. Put
+$G(v)=\int_0^v\sz\,\theta_{k'}(u)/(2\sqrt{A(u)})\,du$, which is finite
+and nonnegative on $[0,V_0]$. If a measurable $f$ satisfies
+$f_t\le\sz\sqrt{y_t}\,\theta_{k'}(v_t)$ for almost every $t$, then
+\[
+ \int_0^Hf_t\,dt\le\ell(k')\int_0^Hv_t\,dt+G(v_0).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\dot v\le A(v)=2a(V_0-v)$, $V_0-v_t\ge(V_0-v_0)e^{-2at}>0$, and
+$v_t\ge0$ by hypothesis, so $v$ stays in a compact subset of $[0,V_0)$ on
+$[0,H]$, where $G$ is $C^1$ with $G'=q$,
+$q(v)=\sz\theta_{k'}(v)/(2\sqrt{A(v)})$. Fix $v\in(0,V_0)$. The map
+$y\mapsto\sz\theta_{k'}(v)\sqrt y$ is concave with derivative $q(v)$ at
+$y=A(v)$, so $\sz\theta_{k'}(v)\sqrt y\le\mathcal H_{k'}(v)+q(v)(y-A(v))$.
+Hence
+\[
+ f_t\le\mathcal H_{k'}(v_t)-q(v_t)\bigl(A(v_t)-y_t\bigr)
+ \le\ell(k')\,v_t-\tfrac{d}{dt}G(v_t).
+\]
+Integrate and use $G\ge0$.
+\end{proof}
+
+The certificate uses the pair $(v,\int|\rho'|)$ only through the
+pointwise inequality it takes as hypothesis: a bound on the flow in terms
+of the revenue $\sz\sqrt y$ and the variance. For a Gaussian shape the
+hypothesis holds with $k'=2k/\pi$ by \eqref{gf:eq:gaussflow}. For every
+shape it can be restated with the total variation, because for every
+probability density $f$ with $f'\in L^1$ and variance $s$,
+\begin{equation}\label{gf:eq:tv}
+ \int|f'|\ \ge\ 2\sup f\ \ge\ \frac1{\sqrt{3s}},
+\end{equation}
+with equality in the second step only for the uniform density. (The first
+step is $f(e)=\int_{-\infty}^ef'=-\int_e^\infty f'$. For the second, let
+$\bar f=\sup f$ and $f^*=\bar f\mathbf 1_{[-r,r]}$ with $r=1/(2\bar f)$;
+then $f-f^*\le0$ on $[-r,r]$ and $\ge0$ outside, so
+$\int(e^2-r^2)(f-f^*)\ge0$, that is $s\ge1/(12\bar f^2)$.) In
+\eqref{gf:eq:scoreflow}, \eqref{gf:eq:tv} gives
+$\E w_t\le c_t(1-\vk/\sqrt{3v_t})
+=\sz\sqrt{y_t}\,(1-\sqrt{2(k/3)/v_t})$ whenever $c_t\ge0$, and
+$\E w_t\le0$ when $c_t<0$.
+
+\subsection{There is no positive floor}
+
+Write $\Phi_G(v)=c(v)\bigl(1-\vk\sqrt{2/(\pi v)}\bigr)$, which is
+$\mathcal H_{2k/\pi}(v)$ where positive, and $\ell_G=\ell(2k/\pi)$. Let
+$v_h\in(4k/\pi,V_0)$ be a maximiser of $\Phi_G(v)/v$, so that
+$\ell_G=\Phi_G(v_h)/v_h$ and $\Phi_G(v_h)>0$.
+
+\begin{lemma}[cheap descent]\label{gf:lem:descent}
+Let $0<v_{\rm lo}<v_{\rm hi}$ and $0<h_0\le1/(2\Sigma)$. The constant
+rate $x=\beta e$ with $\beta^2/\sz^2=b=1/(v_{\rm lo}^2h_0)$, started at
+variance $v_{\rm hi}$ and stopped when the variance reaches $v_{\rm lo}$,
+takes time at most $2h_0v_{\rm lo}$, has nonnegative gross revenue and
+total cost
+\[
+ \int\vk\beta\sqrt{2v/\pi}\,dt\ \le\ 4\sqrt{2/\pi}\,\vk\sz\sqrt{v_{\rm lo}h_0}.
+\]
+\end{lemma}
+
+\begin{proof}
+As long as $v\ge v_{\rm lo}$, $bv^2\ge2\Sigma$, so
+$\dot v=\Sigma-2av-bv^2\le-bv^2/2<0$. Thus $v$ decreases and
+$dt\le2\,dv/(bv^2)$ in absolute value. The duration is at most
+$(2/b)(1/v_{\rm lo})=2h_0v_{\rm lo}$. The cost is
+$\vk\sz\sqrt{2b/\pi}\int\sqrt v\,dt\le\vk\sz\sqrt{2b/\pi}\,(2/b)
+\int_{v_{\rm lo}}^\infty v^{-3/2}dv
+=4\vk\sz\sqrt{2/\pi}\,b^{-1/2}v_{\rm lo}^{-1/2}$, and
+$b^{-1/2}=v_{\rm lo}\sqrt{h_0}$. Revenue is $\beta v\ge0$.
+\end{proof}
+
+\begin{theorem}[floor zero for $a>0$]\label{gf:thm:zero}
+Let $a>0$ and $2k<V_0$.
+\begin{enumerate}[label=(\roman*)]
+\item There are $F_0>0$ and $C<\infty$ such that for every
+$F\in(0,F_0)$ there is a periodic deterministic profile of the Gaussian
+linear class, run from a public uniformly random phase, with exact
+Bayesian pricing and capacity on demand, for which $\Pi\ge F$ and
+\[
+ V\ \le\ \frac{F}{\ell_G}+CF^2 .
+\]
+\item Every profile of the Gaussian linear class with deterministic
+$\beta$ and $v_0<V_0$ satisfies
+$\limsup_H\bigl(\Pi_H-\ell_GV_H\bigr)\le0$. Hence inside this class
+$F^{-1}\inf\{V:\Pi\ge F\}\to1/\ell_G$.
+\item Let $\mathfrak S$ be any class of adapted profiles that contains
+the profiles of (i). No inequality $V\ge\phi(F)$ with $\phi(0+)>0$ holds
+on $\mathfrak S$, whatever state the proof uses.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(ii) For $\beta_t\ge0$ use \eqref{gf:eq:vdot} with $y=\beta^2v^2/\sz^2$
+and \eqref{gf:eq:gaussflow}, and
+$\vk\sqrt{2/(\pi v)}=\sqrt{2(2k/\pi)/v}$. For $\beta_t<0$ the flow is
+negative. Lemma~\ref{gf:lem:ray} with $k'=2k/\pi$ gives
+$\Pi_H\le\ell_GV_H+G(v_0)/H$.
+
+(i) Fix small $F>0$, and put $\varepsilon^2=F^2/10$, $h_0=F^{8}$ (so
+$h_0\le1/(2\Sigma)$ for small $F$). The period has four phases.
+\emph{Harvest.} Hold $v=v_h$ with $\beta=c(v_h)/v_h$ for a time
+$T_H=1/F$. Then $\dot v=A(v_h)-c(v_h)^2/\sz^2=0$ and the flow is
+$\Phi_G(v_h)=\ell_Gv_h$. \emph{Dump.} Lemma~\ref{gf:lem:descent} with
+$v_{\rm hi}=v_h$, $v_{\rm lo}=\varepsilon^2$ lowers the variance to
+$\varepsilon^2$; its net flow is at least $-N_*$ with
+$N_*=4\sqrt{2/\pi}\vk\sz\sqrt{\varepsilon^2h_0}=O(F^5)$.
+\emph{Maintenance.} Repeat $n$ times: $\beta=0$ until the variance rises
+from $\varepsilon^2$ to $2\varepsilon^2$ (time
+$t_s\in[\varepsilon^2/\Sigma,\,2\varepsilon^2/\Sigma]$ for small $F$,
+since $\Sigma-4a\varepsilon^2\le\dot v\le\Sigma$), then a descent of
+Lemma~\ref{gf:lem:descent} from $2\varepsilon^2$ back to $\varepsilon^2$,
+lasting at most $2h_0\varepsilon^2$ and with net flow at least $-N_*$.
+\emph{Ramp.} $\beta=0$ until the variance returns to $v_h$, in the time
+$t_R=(2a)^{-1}\ln\!\big((V_0-\varepsilon^2)/(V_0-v_h)\big)$, which is
+bounded.
+
+Let $P$ be the period, $\Pi(n)$ the average net flow and $p=T_H/P$ the
+harvest share. Without maintenance ($n=0$),
+$\Pi(0)\ge\bigl(\Phi_G(v_h)T_H-N_*\bigr)/(T_H+t_R+2h_0\varepsilon^2)\to\Phi_G(v_h)>F$,
+so for small $F$ the set $\{n:\Pi(n)\ge F\}$ contains $0$. It is an
+initial segment because $\Pi(n)$ decreases in $n$ as long as
+$\Pi(n)>0$ (each repetition adds time and a net flow that is
+nonpositive, because its variance stays below $2\varepsilon^2<4k/\pi$,
+where cost exceeds revenue). Take $n$ maximal. Adding one repetition
+changes the period by at most
+$2\varepsilon^2/\Sigma\cdot(1+o(1))+2h_0\varepsilon^2$ and the net flow
+by at least $-N_*$, so $\Pi(n)\le F+O(F^3)$. Now balance the flow:
+\[
+ \Phi_G(v_h)\,p\ \le\ \Pi(n)+\frac{N_*}{P}+\frac{nN_*}{P}.
+\]
+The number of repetitions per unit time is at most
+$\Sigma/\varepsilon^2$, so
+$nN_*/P\le(\Sigma/\varepsilon^2)N_*=O(F^3)$, and
+$N_*/P\le FN_*=O(F^6)$. Hence $p\le F/\Phi_G(v_h)+O(F^3)$. The variance
+is
+\[
+ V\le p\,v_h+2\varepsilon^2+\frac{v_h(t_R+2h_0\varepsilon^2)}{P}.
+\]
+Because $P=T_H/p$, the last term is
+$v_h(t_R+O(h_0))\,p\,F=O(F^2)$ (here $T_H=1/F$ and $p=O(F)$). With
+$v_h/\Phi_G(v_h)=1/\ell_G$ this gives $V\le F/\ell_G+CF^2$. The
+posterior variance is deterministic and $e$ is $N(0,v_t)$, so the time
+average over a period, with a uniformly random public phase, is both the
+stationary variance and, by \eqref{gf:eq:gaussflow}, the stationary
+profit.
+
+(iii) By (i), $\inf\{V:\Pi\ge F\}\le F/\ell_G+CF^2\to0$ in $\mathfrak S$.
+\end{proof}
+
+\begin{remark}[what this says and does not say]\label{gf:rem:honest}
+At $a=0$ the theorem is the constant $27k/(\pi\sz\sqrt\Sigma)$ of the
+public-burst profile of Theorem~\ref{ca:thm:clock}, so the new content is
+the extension to $a>0$ and the exact optimum in the class (ii). The
+profile uses no non-Gaussian shape: the posterior is Gaussian throughout,
+and the floor vanishes because the variance is spent in public bursts
+that dispose of information at a cost of order $\sqrt{h_0}$. The profile
+is a profile in the sense of exact pricing of a prescribed strategy; no
+equilibrium is claimed. Everything here is conditional on that notion, on
+capacity on demand, and on the harvest at $v_h$ being profitable
+($\Phi_G(v_h)>0$, which needs $4k/\pi<V_0$, implied by $2k<V_0$).
+\end{remark}
+
+\begin{corollary}[no certificate on a richer state]\label{gf:cor:nocert}
+Any argument proving $V\ge\phi(F)$ with $\phi(0+)>0$ for all privately
+adapted profiles with exact Bayesian pricing would contradict
+Theorem~\ref{gf:thm:zero}. This applies to certificates on the variance
+alone, on the pair (variance, total variation of the density), and on any
+other functional of the posterior.
+\end{corollary}
+
+The statement of the problem as a search for a positive floor therefore
+has a negative answer for the class of all adapted profiles. The part
+that still has content is the rate and the constant, treated next.
+
+\subsection{Rigidity of deterministic shape: the Gaussian constant is optimal}
+
+Mean reversion destroys every non-Gaussian feature of a deterministic
+shape. Let $\chi_t(\xi)=\int e^{i\xi e}\rho_t(e)\,de$. From
+\eqref{gf:eq:fp},
+\begin{equation}\label{gf:eq:chi}
+ \chi_t(\xi)=\chi_0(\xi e^{-at})\exp\bigl(-\tfrac12s_t\xi^2\bigr),\qquad
+ s_t=\int_0^te^{-2a(t-r)}\Bigl(\Sigma-\frac{c_r^2}{\sz^2}\Bigr)dr,
+\end{equation}
+by integration along the characteristics $\xi e^{at}$. The formula does
+not depend on the sign of $\Sigma-c_r^2/\sz^2$, for as long as the
+classical solution exists. Consequently the cumulants of order $n\ge3$
+satisfy $\kappa_n(t)=e^{-nat}\kappa_n(0)$ for every schedule $c$: a
+non-Gaussian shape is a stock that depreciates at the rate $na$ and that
+no deterministic-shape rule can replenish.
+
+\begin{theorem}[exact constant for deterministic shapes]\label{gf:thm:rigid}
+Let a centred deterministic-shape profile have an initial density
+$\rho_0$ with mean zero, finite moments of all orders and $v_0<V_0$, and
+an arbitrary measurable revenue schedule $c_t$ for which the classical
+solution of \eqref{gf:eq:fp} exists.
+\begin{enumerate}[label=(\roman*)]
+\item If $a>0$, then $\limsup_H\bigl(\Pi_H-\ell_GV_H\bigr)\le0$. Hence
+the least variance at profit $F$ in this class is
+$F/\ell_G(1+o(1))$ as $F\downarrow0$, and it is attained by the Gaussian
+burst profile of Theorem~\ref{gf:thm:zero}.
+\item If $a=0$, then $\limsup_H\bigl(\Pi_H-\ell(k/3)V_H\bigr)\le0$, that
+is $V\ge F/\ell(k/3)=9kF/(2\sz\sqrt\Sigma)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \eqref{gf:eq:scoreflow} and \eqref{gf:eq:tv},
+$\E w_t\le\sz\sqrt{y_t}\,\theta_{k/3}(v_t)$ with $y_t=c_t^2/\sz^2$ and
+$\dot v=A(v)-y$, and also $\E w_t\le0$ whenever $v_t\le2k/3$.
+Lemma~\ref{gf:lem:ray} with $k'=k/3$ gives (ii) (for $a=0$, $V_0=\infty$
+and the lemma holds as stated, with $G(v_0)$ finite).
+
+For (i), let $\epsilon\in(0,\sqrt{2/\pi}-1/\sqrt3)$, so that
+$k_\epsilon=k(\sqrt{2/\pi}-\epsilon)^2>k/3$. By \eqref{gf:eq:chi} the
+standardised cumulants satisfy, for every $n\ge3$,
+\[
+ \sup_{t:\,v_t\ge2k/3}\ \frac{|\kappa_n(t)|}{v_t^{n/2}}
+ \le\frac{e^{-nat}|\kappa_n(0)|}{(2k/3)^{n/2}}\xrightarrow[t\to\infty]{}0 .
+\]
+Suppose there were $t_j\to\infty$ with $v_{t_j}\ge2k/3$ and
+$\sqrt{v_{t_j}}\int|\rho_{t_j}'|<\sqrt{2/\pi}-\epsilon$. The standardised
+moments of $\rho_{t_j}$ are polynomials in the standardised cumulants, so
+they converge to the moments of $N(0,1)$, which is determined by its
+moments; the standardised laws converge weakly. The functional
+$f\mapsto\int|f'|=\sup\{\int f\psi':\psi\in C_c^1,|\psi|\le1\}$ is lower
+semicontinuous under weak convergence, and the total variation of
+$N(0,1)$ is $2/\sqrt{2\pi}=\sqrt{2/\pi}$. Scaling gives
+$\liminf_j\sqrt{v_{t_j}}\int|\rho_{t_j}'|\ge\sqrt{2/\pi}$, a
+contradiction. So there is $T_\epsilon$ with
+$\sqrt{v_t}\int|\rho_t'|\ge\sqrt{2/\pi}-\epsilon$ whenever
+$t\ge T_\epsilon$ and $v_t\ge2k/3$. For such $t$,
+$\E w_t\le\sz\sqrt{y_t}\,\theta_{k_\epsilon}(v_t)$, and for $v_t<2k/3$ we
+have $\E w_t\le0$ while $\theta_{k_\epsilon}(v_t)\ge0$ (indeed it
+vanishes there, as $2k_\epsilon>2k/3$). Apply Lemma~\ref{gf:lem:ray} on
+$[T_\epsilon,H]$ with $k'=k_\epsilon$, bound the contribution of
+$[0,T_\epsilon]$ by
+$\sz\sqrt{T_\epsilon\int_0^{T_\epsilon}y}\le\sz\sqrt{T_\epsilon(\Sigma T_\epsilon+v_0)}$,
+and divide by $H$: since $v_t\le V_0$ for all $t$, $V_H\le V_0$, so
+$\limsup_{H\to\infty}(\Pi_H-\ell_GV_H)\le(\ell(k_\epsilon)-\ell_G)V_0$.
+Let $\epsilon\downarrow0$; $\ell$ is continuous in $k'$, and
+$\ell(k_\epsilon)\to\ell(2k/\pi)=\ell_G$. The attainment is
+Theorem~\ref{gf:thm:zero}.
+\end{proof}
+
+The theorem isolates what a better constant would need. At $a=0$ the
+shape is conserved, and the bound $\ell(k/3)$ is the proved limit of what
+a deterministic shape could do (Remark~\ref{la:rem:ray}): at the
+benchmark of Section~\ref{gf:sec:num} the two constants differ by the
+factor $\ell(k/3)/\ell(2k/\pi)=1.9813$ ($6/\pi=1.9099$ at $a=0$). At
+$a>0$ this factor is not available to any deterministic shape, at any
+schedule. To use it, the posterior shape must be rebuilt, which for exact
+Bayesian pricing means a random shape (the noise term of \eqref{gf:eq:ks}
+must not vanish).
+
+\subsection{Numerical statements}\label{gf:sec:num}
+
+The verification program distributed with this edition in
+\nolinkurl{verification/generators/v370_law4_gauss_floor} computes the
+following at $\sz=\Sigma=1$, $a=1/4$, $k=1/10$ (so $V_0=2$, $2k=0.2$,
+$4k/\pi=0.1273$, $2k/3=0.0667$). The numbers are floating point and are
+not interval certificates.
+\begin{enumerate}[label=(\alph*)]
+\item Constants: $\ell_G=1.07927$ at $v_h=0.27268$, $1/\ell_G=0.92655$;
+$\ell(k/3)=2.13838$ at $v=0.14623$, $1/\ell(k/3)=0.46764$; ratio
+$1.9813$ (at $a=0$ the ratio is $6/\pi=1.9099$). At $a=0$ the closed
+forms $2\sz\sqrt\Sigma/(27k')$ and $9k'/2$ are reproduced to $10^{-6}$.
+\item The burst cycle of Theorem~\ref{gf:thm:zero}(i), with every phase
+integrated by quadrature (the descent is solved exactly, not
+approximated), $T_H=1/F$, $\varepsilon^2=F^2/10$, descent rate
+$b=1/(\varepsilon^2F^9)$ (that is, $h_0=10F^7\le1/(2\Sigma)$ in
+Lemma~\ref{gf:lem:descent}; the proof's choice $h_0=F^8$ gives slightly
+smaller ratios, from $1.0294$ at $F=0.1$ to $1.0006$ at $F=0.002$), and
+$n$ the largest integer with $\Pi\ge F$. The ratio $V\ell_G/F$ equals
+$1.0636$, $1.0326$, $1.0114$, $1.0051$, $1.0023$, $1.0008$ at
+$F=0.1,0.05,0.02,0.01,0.005,0.002$, so $V\ell_G/F-1\approx0.4F$, in line
+with $V=F/\ell_G+O(F^2)$, and $\Pi/F\ge1$ in every row. No row is below
+the ray bound of Lemma~\ref{gf:lem:ray}, and all lie above the
+public-regime lower bound $2kF/(\sz\sqrt{\Sigma-4ak})$ of
+Section~\ref{ca:sec:ou}.
+\item The ray certificate: the pointwise inequality
+$f\le\ell v-q(v)\dot v$ was tested on $3.6\times10^4$ random $(v,y)$
+pairs for $k'\in\{k,2k/\pi,k/3\}$ and $a\in\{0.1,0.25,0.5\}$ (no
+violation), and along 60 random and bang-bang schedules over $H=400$ with
+the remainder $G(v_0)-G(v_H)$ (smallest margin positive).
+\item Gaussianisation: a uniform shape (value of $\sqrt v\int|\rho'|$
+equal to $1/\sqrt3=0.5774$) under a constant revenue schedule and $a=1/4$
+reaches $0.7979$ (the Gaussian value $\sqrt{2/\pi}=0.79788$) within
+$6\times10^{-6}$ by $t=15$, as \eqref{gf:eq:chi} predicts.
+\end{enumerate}
+
+\paragraph{Single-regime profiles, exact filter.} For time-homogeneous
+rules $x=M\,\gfsign(e)(|e|-L)_+$ and the linear rule, an exact Bayes
+filter on a grid (step $0.01$ in $\mu$, time step $10^{-3}$, $T=2000$,
+price and posterior updated from the observed order flow, the true $\mu$
+simulated) estimates $V$, $\Pi$ and checks the innovations identity
+$\E c^2/\sz^2=\Sigma-2aV$ (it holds within $0.02$ in every run, with a
+small positive discretisation bias). The linear rule reproduces the
+Gaussian profile ($V=0.775\pm0.021$ against $0.800$,
+$\Pi=0.447\pm0.016$ against $0.466$; $V=0.202\pm0.003$ against $0.200$).
+For the barrier family ($L\in\{0.1,\dots,1.0\}$, $M\in\{10,20\}$, 16
+runs) every run satisfies $\Pi\le\Phi_{k/3}(V)$, the deterministic-shape
+envelope at $a=0$, and no run has positive surplus at $V<2k/3=0.0667$.
+But the family is not confined to the Gaussian envelope: at $L=0.2$,
+$M=20$ one finds $V=0.0987\pm0.0007$, $\Pi=0.0664\pm0.0033$, below the
+Gaussian zero-profit variance $4k/\pi=0.1273$, where $\Phi_G(V)<0$; and
+the best ratio is $\Pi/V=1.886$ at $L=0.4$, $M=20$, against
+$\ell_G=1.079$ and $\ell(k/3)=2.138$. By Theorem~\ref{gf:thm:rigid} these
+posteriors are not of deterministic shape, so the random posterior shape
+does carry information about the cost of rent. Used as a harvest regime
+with free dumps, a ratio $1.886$ would give the constant $0.530$ in place
+of $0.927$, but that requires the shape to return after every dump, which
+is not tested. These runs are evidence, not proof (grid and time-step
+errors are not bounded).
+
+\subsection{What is open}\label{gf:sec:open}
+
+\begin{enumerate}[label=(O\arabic*)]
+\item \emph{The constant for random shapes.} For a profile with a random
+posterior shape, only the inequality $\Pi\le c(V)$ and, for profiles with
+a public harvest regime of variance at least $2k$, the linear lower bound
+$V\ge2kF/(\sz\sqrt{\Sigma-4ak})$ of Section~\ref{ca:sec:ou} are
+available. At the benchmark the best proved interval for the constant in
+$V=\kappa F$ is $[0.2108,\,0.9266]$. Theorem~\ref{gf:thm:rigid} shows
+that a value below $1/\ell_G$ requires a random shape, and no such
+profile is constructed here. At $a=0$ the conjecture of
+Remark~\ref{la:rem:ray} is $\kappa=9k/(2\sz\sqrt\Sigma)$ (proved as a
+lower bound in Theorem~\ref{gf:thm:rigid}(ii) for deterministic shapes),
+which for attainment requires the shape to return to its score form after
+a dump; the filter-stability statement behind it is not proved.
+\item \emph{The rate.} For a two-state fundamental the least variance at
+profit $F$ is of order $F^2/\ln(1/F)$, not $F$
+(Theorem~\ref{ca:thm:tele}). For the Gaussian fundamental, the
+public-regime profiles attain order $F$, and no lower bound of order
+$F^2$ or $F$ is proved for private regimes. Whether private timing of the
+harvest, which lets the revenue $c_t$ be large on rare events, improves
+the order from $F$ is not decided.
+\item \emph{Profiles without public scheduling.} In the class of
+one-regime, time-homogeneous profiles with no public clock the floor is
+positive in every class where it is proved (deterministic shape,
+threshold-supported rules). Whether it is positive for all such profiles
+is not decided; the profiles of Theorem~\ref{gf:thm:zero} alternate
+regimes on a public schedule.
+\end{enumerate}
+\par\endgroup

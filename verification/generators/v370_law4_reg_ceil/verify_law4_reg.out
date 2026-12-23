@@ -1,0 +1,33 @@
+F_c(k)=0.3922 F_c(2k/pi)=0.4656 F_c(k/3)=0.55848
+PASS 1a optimal direction attains 1/gamma_t  rel err 2.8e-10
+PASS 1b every other direction costs more  min gap 2.40e-02
+PASS 2a E J <= 1/gamma_inf for the barrier rule  E J=3.787  1/gamma=20.252
+PASS 2b E V >= E[1/J] >= gamma_inf  E V=0.6015 E[1/J]=0.2660 gamma=0.0494
+PASS 2c linear rule attains the bound  J*gamma=0.9991
+PASS 2d delayed loop tau=0.05: innovations identity and Pi <= m <= c(V)  Pi=0.4117 m=0.6649 c(V)=0.8749 V=0.469 D=-0.0285
+PASS 2d delayed loop tau=0.30: innovations identity and Pi <= m <= c(V)  Pi=0.1864 m=0.6642 c(V)=0.8923 V=0.407 D=-0.0446
+  Mt      v        r0       q=v r0^2   mu4      kappa2
+   0.5 3.48092 0.36069 0.45286 30.48251 0.21825   (mean err 4e-08)
+   2.0 1.41164 0.53016 0.39677 4.45841 0.14028   (mean err 6e-09)
+   4.0 0.99385 0.61476 0.37560 2.08043 0.13217   (mean err 7e-09)
+   8.0 0.74965 0.69295 0.35996 1.12342 0.13967   (mean err 3e-09)
+  20.0 0.56832 0.78110 0.34674 0.61428 0.18122   (mean err 1e-09)
+  50.0 0.47070 0.84944 0.33963 0.40937 0.30887   (mean err 3e-09)
+ 110.0 0.42171 0.89326 0.33648 0.32432 0.78597   (mean err 9e-10)
+ 160.0 0.40537 0.90985 0.33558 0.29854 2.35553   (mean err 1e-09)
+PASS 3a mean perturbation equals (V-e^2)/2 and c_1 mean equals -V
+PASS 3b kappa2 > 4/45 at every stiffness computed  min kappa2=0.1322  4/45=0.0889
+  mean-square radius: Mt=20 0.7201, 110 0.9203, 160 0.9713;  critical stiffness Mt_c = 196.1
+PASS 3c mean-square stability is lost at a finite stiffness  Mt_c=196.1
+  a=0.05 L=1.0 M=8  filter: Ec=0.9635 Var c=0.00030 V=0.7358 Pi=0.6632 | expansion: Ec=0.9623 Var c=0.00035 V=0.7356 Pi=0.6632
+PASS 4a Var c of the exact filter matches a^2 kappa2 L^4  ratio 0.866
+PASS 4b surplus matches the second-order expansion  diff 0.0000
+  a      best expansion surplus over (L, Mt<=160)   F_c(k/3)    difference
+  0.002  0.90410 at L=5.83 Mt=50      0.90502   -0.00092
+  0.005  0.87045 at L=4.29 Mt=50      0.87187   -0.00142
+  0.010  0.83767 at L=3.15 Mt=20      0.83953   -0.00186
+  0.020  0.79711 at L=2.50 Mt=20      0.79938   -0.00227
+PASS 5 expansion: threshold profiles stay below F_c(k/3) for small a
+  scan A: 24 profiles, best linear extrapolation 0.5599 at M=20 L=1.2
+PASS 6a innovations identity in every scan run (|D| < 0.02) and Pi <= c(V)
+14 of 14 checks passed

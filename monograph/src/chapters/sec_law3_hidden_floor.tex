@@ -175,11 +175,14 @@ $c_*$.
 
 Numerically $c_*=-0.6450074513\ldots$, $u_+(e_*)=0.7751848431\ldots$,
 $e_*=0.9690133359\ldots$ and $\cH_*=0.7278883703\ldots$. The inequality
-$\cH_*<0.72790$ is verified in interval arithmetic with outward
-rounding. The verification uses that $\Phi^2$ increases and $u$
-decreases in $c\in(-1,0]$. The program that produces the enclosure is
-distributed with this edition, in the directory
-\texttt{verification/generators/v360\_law3\_hidden\_floor}.
+$\cH_*<0.72790$, together with eighteen-digit enclosures of $c_*$,
+$u_+(e_*)$, $e_*$, $\cH_*$, $L_*(1)$ and $z_{1/3}=\sqrt{3\cH_*/2}$, is
+verified in interval arithmetic with outward rounding
+(Certificate~\ref{hf:cert:poisson}). The verification uses that $\Phi^2$
+increases and $u$ decreases in $c\in(-1,0]$. The programs that produce
+the enclosures are distributed with this edition in
+\nolinkurl{verification/generators/v360_law3_hidden_floor} and
+\nolinkurl{verification/generators/v370_hidden_poisson}.
 
 \begin{theorem}[unconditional floor]\label{hf:thm:floor}
 Under (H1) to (H3), for every $\Delta>0$, $\Vbar\ge L_*(z)>0$, where
@@ -286,10 +289,41 @@ $z$ & $V_{\min}$ & $L_*$ & $L_2$ & $L_3$ & $L_{10}$ & $L_\infty$\\
 \bottomrule
 \end{tabular}
 \caption{Floors on the normalized price error. $L_*$ is the closed
-form; $L_N$ are numerical maximisations on a grid in $A$, not
-certified. The columns $L_2$ and $L_3$ agree with
-Table~\ref{hu:tab:band}.}\label{hf:tab:floors}
+form ($L_*(1)$ certified in Certificate~\ref{hf:cert:poisson}); $L_N$
+are numerical maximisations on a grid in $A$, not certified except for
+$L_\infty(1)$ (Certificate~\ref{hf:cert:poisson}). The columns $L_2$
+and $L_3$ agree with Table~\ref{hu:tab:band}.}\label{hf:tab:floors}
 \end{table}
+
+\begin{certificate}[unconditional and Poisson-pool floor enclosures]\label{hf:cert:poisson}
+Outward-rounded interval arithmetic (\texttt{mpmath.iv} at 60-digit
+working precision, using closed forms of $I_0,I_1,I_2$ on $(-1,-\tfrac12)$
+and nonnegative power series with geometric tail bounds on $[-\tfrac12,0]$)
+certifies the unconditional floor constants
+\[
+\begin{aligned}
+ \cH_* &\in [0.727888370309505729,\,0.727888370309505730],\\
+ L_*(1)=1-\cH_* &\in [0.272111629690494270,\,0.272111629690494271],\\
+ z_{1/3}=\sqrt{3\cH_*/2} &\in [1.044907917217712823,\,1.044907917217712824],
+\end{aligned}
+\]
+so $L_*(1)=0.272111629690494271$ and $z_{1/3}=1.044907917217712823$ to
+eighteen decimal places. For the Poisson pool at $z=1$, the feasible set
+is $(0,A_{\max}]$ where $e_\infty(A):=-\log(1-A)/\sqrt A$ reaches $1$ at
+$A_{\max}\in[0.510590826977000079,\,0.510590826977000080]$. Interval
+sign verification of the derivative of $F(A)=Au_+(e_\infty(A))$ prunes
+$[0.35,0.505]$ outside the bracket around the unique maximiser
+$A_{\mathrm{opt}}\in[0.473479581469663565,\,0.473479581469663566]$ (109
+cells with $F'>0$ on the left, 105 cells with $F'<0$ on the right), and
+monotonicity bounds dominate the tails $(0,0.35]$ and $[0.505,A_{\max}]$,
+certifying
+\[
+ L_\infty(1)=1-\sup_{0<A\le A_{\max}}F(A)
+ \in [0.611575234269656379,\,0.611575234269656381],
+\]
+in particular $L_\infty(1)>0.611$. The certificate program and its output
+are distributed in \nolinkurl{verification/generators/v370_hidden_poisson}.
+\end{certificate}
 
 \subsection{Companion to the observed-entry result, and limits of the claim}
 

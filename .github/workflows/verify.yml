@@ -44,8 +44,8 @@ jobs:
       - name: Validate claims registry and negative controls (~0.1 s)
         run: python3 -B verification/validate_claims_registry.py
 
-      - name: Validate v36.0 claims register against source and Lean tree (~1 s)
-        run: python3 -B verification/validate_claims_v360.py
+      - name: Validate v37.0 claims register against source and Lean tree (~1 s)
+        run: python3 -B verification/validate_claims_v370.py
 
       - name: Check G3 800-tile exact-rational partition and mutations (~0.1 s)
         run: python3 -B lean/check_g3_800_lean.py
@@ -134,7 +134,7 @@ jobs:
 
           needles = ["/" + "Users" + "/", "/" + "home" + "/" + "sebastian"]
           roots = [pathlib.Path("docs"), pathlib.Path("README.md"), pathlib.Path("CITATION.cff"), pathlib.Path(".zenodo.json")]
-          for extra in ("llms.txt", "Makefile", "MANIFEST_V360_PUBLIC.json", "claims_v360.json", "LEAN_PROSE_BRIDGE.md", "reviews", "monograph/src"):
+          for extra in ("llms.txt", "Makefile", "MANIFEST_V370_PUBLIC.json", "claims_v370.json", "LEAN_PROSE_BRIDGE.md", "reviews", "monograph/src"):
               p = pathlib.Path(extra)
               if p.exists():
                   roots.append(p)
@@ -308,6 +308,9 @@ jobs:
 
       - name: Certificate F.56 single-bond lower bound (~4 min)
         run: python3 -B verification/generators/ob_bond/cert_ob_0073977.py
+
+      - name: Certificate A.43 hidden-entry floor constants
+        run: python3 -B verification/generators/v370_hidden_poisson/cert_hidden_poisson.py
 
       - name: Chapter 3 ratio bound
         run: python3 -B verification/generators/ch3_ratio_bound/verify_ratio_bound.py

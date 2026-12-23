@@ -1,0 +1,61 @@
+========================================================================
+Part A. Power utility, Ornstein-Uhlenbeck forecast
+========================================================================
+[PASS] A1 closed form of C(theta) solves the Riccati equation  (max abs error 1.52e-25)
+[PASS] A2 stationary variance and closed form of the variance after exit  (max abs error 5.84e-15)
+[PASS] A3 additivity: log CE loss equals the integral of g over times without access  (108 schedules, max abs error in (A,B,C) 1.18e-14)
+[PASS] A4 datewise value: derivative of the log CE in the start date equals g  (max rel error 1.47e-08)
+[PASS] A5 g = (gamma/2) Var(pi) under the utility-weighted posterior, any prior mean  (max rel error 1.46e-14)
+[PASS] A6 uninformed HJB operator applied to the averaged informed value equals -(1-gamma) g  (max abs residual 3.20e-09 (finite differences))
+[PASS] A7 sign theorem: sign(h) = sign(1-gamma) sign(v + 2 rho sigma + rho^2 sigma^2 C), with corollaries  (39028 parameter draws, 16428 positive, 22600 negative excess)
+[PASS] A8 the excess changes sign at most once in the remaining horizon  (2990 parameter draws)
+[PASS] A9 h = ((1-gamma)/gamma) theta (v + 2 rho sigma) + O(theta^2), and h -> 0 as gamma -> 1  (scaled remainders 0.029, 0.029; h at gamma = 1 +- 1e-5: 4.27e-06, -4.27e-06)
+[PASS] A10 closed form of the integral of g over [0,T] at the stationary variance  (max abs error 1.42e-31)
+[PASS] A11a Monte Carlo: the informed policy attains exp(f) (martingale ratio equals 1)  (estimate 1.00074, s.e. 0.00087)
+[PASS] A11b Monte Carlo: uninformed value by duality, gamma log E xi^(1-1/gamma) = f_U  (estimate -0.10344, exact -0.10391, s.e. 0.00188)
+[PASS] A11c fee for access over [0,T]: (fG - fU)/(1-gamma) equals the integral of g  (integral 0.02985551, fee fraction 0.029414, quadratic benchmark vT/(2 gamma) = 0.02666667)
+[PASS] A12 cost of a lapse: direct value against the formula, quadratic in the length  (max abs error 6.42e-17)
+
+Table A. Ratio 1 + h of the datewise value to v/(2 gamma), stationary variance
+  kappa = 0.30, sigma = 0.25; rows gamma, columns rho; remaining horizon theta
+  theta = 1.0
+     gamma   rho=-0.90  rho=-0.50  rho=+0.00  rho=+0.50  
+       0.8      0.9304     0.9731     1.0174     1.0598 
+       2.0      1.1676     1.0580     0.9673     0.8971 
+       5.0      1.2914     1.0958     0.9490     0.8443 
+      20.0      1.3615     1.1156     0.9401     0.8199 
+  theta = 5.0
+     gamma   rho=-0.90  rho=-0.50  rho=+0.00  rho=+0.50  
+       0.8      0.8654     0.9451     1.0385     1.1428 
+       2.0      1.4478     1.1311     0.9368     0.8180 
+       5.0      1.9641     1.2272     0.9053     0.7443 
+      20.0      2.3764     1.2816     0.8910     0.7135 
+  theta = infinity
+     gamma   rho=-0.90  rho=-0.50  rho=+0.00  rho=+0.50  
+       0.8      0.8605     0.9425     1.0411     1.1575 
+       2.0      1.5057     1.1395     0.9347     0.8147 
+       5.0      2.2259     1.2440     0.9030     0.7415 
+      20.0      2.9941     1.3039     0.8887     0.7110 
+  illustration (monthly units, kappa=0.0226, sigma=0.0189, rho=-0.935, gamma=5): theta=    12  v=0.003391  C=  -8.6556  1+h=1.2914
+  illustration (monthly units, kappa=0.0226, sigma=0.0189, rho=-0.935, gamma=5): theta=   120  v=0.003391  C= -35.8549  1+h=2.3794
+  illustration (monthly units, kappa=0.0226, sigma=0.0189, rho=-0.935, gamma=5): theta=  4000  v=0.003391  C= -38.0703  1+h=2.4782
+[PASS] A13 long-horizon limit C_inf = a / (eta + kappa - a rho sigma)  (C_inf = -38.070296)
+
+========================================================================
+Part B. Discrete reports: normalisation and the logarithmic constant
+========================================================================
+[PASS] B1 delta' Cov_pub^-1 delta = chi2(P||q) and delta' Cov_inf^-1 delta = chi2(q||P)  (max rel error 4.95e-15)
+[PASS] B2 projection identity in the public norm (Pythagoras over reports)  (max abs error 1.39e-16)
+[PASS] B3 in the informed norm a coarser report never has a larger mean increment (convexity), but the norm depends on the report  (0 violations in 2000 draws)
+[PASS] B4 informed log growth equals mutual information, fee = w (1 - exp(-I))  (max abs error 3.19e-16)
+[PASS] B5 two states: sup_P KL/chi2 = L(q_min) = -(1-q_min) log(1-q_min)/q_min, ratio quasi-convex on each side  (max abs error 1.43e-14)
+[PASS] B6 n = 3..6 states: K(q) >= L(q_min) with equality at exclusion of the least likely state; search finds nothing larger  (100 priors, max (search - L) = 3.22e-15)
+[PASS] B7 L decreasing on (0,1/2], L(1/2) = log 2 > 1/2, L(0+) = 1  (minimal factor over the quadratic constant: 2 log 2 = 1.386294)
+[PASS] B8 rare exclusion reports: fee / (tau E chi2) -> K(q)  (ratios 0.979833, 0.984798, 0.984847; K = 0.984848)
+[PASS] B9 fee <= tau D/(1+D); I <= psi(lambda) D for likelihood ratios >= lambda; I <= L(q_min) D on random experiments  (3000 random experiments)
+[PASS] B10 informed units: limiting ratio 3.362 at q1 = 0.01 (0.133 in public units), unbounded as q1 -> 0  (3.3621, 0.1331; q1 = 1e-4: 7.827, q1 = 1e-8: 17.034)
+[PASS] B11 exponential-Gaussian fee: ratio to the public-unit bound unbounded, to the informed-unit bound <= 1  (public: 1.048, 1.386, 2.638, 6.916, 13.816)
+[PASS] B12 squared increments: residual units >= informed units >= public units
+[PASS] B13 gamma = 1: C = 0 and g = v/2 at every horizon
+
+28 checks, 0 failed

@@ -30,8 +30,12 @@ of non-Gaussian stationary profiles whose static floor is $2k/3$, below
 the $4k/\pi$ of the linear rule with contingent capacity
 (Theorem~\ref{la:thm:env}). Whether some positive floor holds for all
 privately adapted strategies with a Gaussian fundamental is not
-decided here, and Proposition~\ref{la:prop:novar} explains why no
-argument based on the posterior variance can decide it.
+decided in this section, and Proposition~\ref{la:prop:novar} explains
+why no argument based on the posterior variance can decide it
+(Section~\ref{gf:sec} shows that public Gaussian burst schedules drive
+the time-averaged variance to zero as $F/\ell_G+O(F^2)$ for $a>0$, while
+Section~\ref{rc:sec} removes the filter-regularity assumption from the
+collapse bound).
 
 Throughout, $k>0$, $\vk=\sqrt{2k}$, $\cz=\sz\sqrt\Sigma$,
 $A(V)=\Sigma-2aV$, $c(V)=\sz\sqrt{A(V)}$ and $V_0=\Sigma/(2a)$, as in
@@ -794,9 +798,11 @@ floor $2k$ &
 replaced by $4k/\pi$ (linear rule) and by $2k/3$ (best score profile,
 $a=0$; Thm.~\ref{la:thm:env}); positive floor for threshold-supported
 strategies (Thm.~\ref{ca:thm:thr}) &
-a positive floor for all privately adapted strategies; no
-variance-based certificate can prove one
-(Prop.~\ref{la:prop:novar})\\
+a positive floor for all privately adapted strategies: ruled out when
+public Gaussian burst schedules are admitted ($V=F/\ell_G+O(F^2)$,
+Thm.~\ref{gf:thm:zero}); open for single-regime profiles without public
+scheduling (Sec.~\ref{gf:sec}), and no variance-based certificate can
+prove one (Prop.~\ref{la:prop:novar})\\
 \bottomrule
 \end{tabular}
 \end{center}

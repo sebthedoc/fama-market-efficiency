@@ -1,8 +1,8 @@
-# Lean to prose bridge (edition v36.0)
+# Lean to prose bridge (edition v37.0)
 
 For each headline claim: which Lean module is kernel-checked, exactly what it proves, and what stays in prose.
 A Lean entry certifies the named core under its stated hypotheses. It does not certify the theorem as a whole, and no continuous-time object is formalized.
-Source of record: `claims_v360.json` (IDs are permanent). Module paths are relative to the repository root.
+Source of record: `claims_v370.json` (IDs are permanent). Module paths are relative to the repository root.
 
 ## Headline theorems with a Lean core
 
@@ -50,9 +50,14 @@ Source of record: `claims_v360.json` (IDs are permanent). Module paths are relat
 | FAMA-H035 | Variance deflation and policy iteration | analytic-prose | Ledger: analytic with certificates. No Lean module. |
 | FAMA-H036 | Capacity, contagion and causal Law II | analytic-prose | Ledger: analytic. No Lean module. |
 | FAMA-H037 | When the value hypothesis of Law I holds | analytic-prose | Ledger: analytic; examples numerical. No Lean module. |
-| FAMA-H038 | Unconditional price error floor under hidden entry | analytic-prose | Ledger: analytic; H_* < 0.72790 is an interval certificate; table values numerical. No Lean module. No Lean module; the bound on H_* rests on its program. |
+| FAMA-H038 | Unconditional price error floor under hidden entry | analytic-prose | Ledger: analytic; H_*, L_*(1), z_{1/3} and L_infinity(1) are interval certificates; other table cells numerical. No Lean module; the certified constants rest on their programs. |
 | FAMA-H039 | Capacity on demand: collapse, barrier best reply and fold | analytic-prose | Ledger: analytic; benchmark and threshold profiles numerical. No Lean module. |
 | FAMA-H040 | One batch equilibrium with all costs solved | analytic-prose | Ledger: analytic; equilibrium values and grid numerical, without interval certificate. No Lean module. |
+| FAMA-H041 | Law I in continuous time and discrete normalisations | analytic-prose | Ledger: analytic; table and search for three or more states numerical. No Lean module. |
+| FAMA-H042 | Uniqueness of the trading gap and research without a club | analytic-prose | Ledger: analytic; sign bracket of the benchmark report error interval-certified; tables and own-desk existence numerical. No Lean module. |
+| FAMA-H043 | Zero floor and shape rigidity for a Gaussian fundamental | analytic-prose | Ledger: analytic; burst table and barrier runs numerical. No Lean module. |
+| FAMA-H044 | Collapse without filter regularity, Fisher bound and threshold ceiling | analytic-prose | Ledger: analytic; small-a expansion formal and numerical; benchmark extrapolation numerical. No Lean module. |
+| FAMA-H045 | Residual error of one insider for arbitrary symmetric laws | analytic-prose | Ledger: analytic. No Lean module. |
 
 ## Coverage
 

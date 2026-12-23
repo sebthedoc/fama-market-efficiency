@@ -21,7 +21,7 @@ for page in htmls:
             broken.append((page.name, url))
 
 names = ["docs", "README.md", "CITATION.cff", ".zenodo.json", "llms.txt", "Makefile",
-         "MANIFEST_V360_PUBLIC.json", "claims_v360.json", "LEAN_PROSE_BRIDGE.md", "reviews", "monograph/src"]
+         "MANIFEST_V370_PUBLIC.json", "claims_v370.json", "LEAN_PROSE_BRIDGE.md", "reviews", "monograph/src"]
 needle = "/" + "Users" + "/"
 leaks = []
 for name in names:

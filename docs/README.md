@@ -1,4 +1,4 @@
-# Companion site, edition v36.0
+# Companion site, edition v37.0
 
 Static, tracker-free. Start at [`index.html`](index.html).
 
@@ -17,4 +17,4 @@ Static, tracker-free. Start at [`index.html`](index.html).
 | [4. Stealth and tails](finding-4-tails-and-stealth.html) | Finding explainer |
 | [5. Verification](finding-5-verification.html) | Finding explainer |
 
-Monograph: [v36.0 PDF, 630 pp.](the-price-of-being-right-v36.0.pdf)
+Monograph: [v37.0 PDF, 670 pp.](the-price-of-being-right-v37.0.pdf)

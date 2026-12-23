@@ -1,5 +1,5 @@
 % ======================================================================
-% 00_front_and_intro.tex (Edition v36.0)
+% 00_front_and_intro.tex (Edition v37.0)
 % Front matter and introduction: title block, abstract, executive
 % overview, formal-to-informal boundary, roadmap, notation, claims ledger.
 % Requires only: amsmath, booktabs, hyperref.
@@ -13,7 +13,7 @@
   \vspace{0.6ex}
   {\large A Quantitative Theory of the Limits of Market Efficiency\par}
   \vspace{0.8ex}
-  {\normalsize Edition v36.0\par}
+  {\normalsize Edition v37.0\par}
   \vspace{1.6ex}
   {\large Sebastian Sonntag\par}
   \vspace{0.4ex}
@@ -54,7 +54,16 @@ by a factor of $2.20$ in a crash-warning example with exponential
 utility, and for logarithmic utility by a factor of up to $2$ when the
 forecast is measured against public risk and without bound when it is
 measured against informed risk; news about the buyer's own exposure
-adds an exact hedging excess. (II) Even free information leaves a positive
+adds an exact hedging excess. In continuous time, for power utility
+($\gamma\ne1$) with a persistent Ornstein--Uhlenbeck forecast,
+intertemporal hedging generates an exact datewise excess of first order
+in the remaining horizon: for $\gamma>1$ the bound holds strictly when
+forecast and return shocks are nonnegatively correlated, and fails at
+every horizon when they are negatively correlated with
+$4\kappa|\rho|>\sigma(1-\rho^2)$, reaching $2.23$ times the quadratic
+benchmark; for discrete reports the aggregate public form requires the
+public-covariance normalisation, where logarithmic utility has the
+prior-dependent sharp constant $K(q)\in[\log 2,1)$. (II) Even free information leaves a positive
 error floor whenever a moving fundamental is observed through channels
 of finite capacity. (III) With Gaussian values, under observable entry at a research cost $k$
 strictly inside the monopoly window $\pi_2<k<\pi_1$, between the
@@ -73,11 +82,18 @@ the two solvent states merge and the jump are explicit, and the
 time-averaged error has a competition floor of twice the marginal
 capacity cost. That floor belongs to the contract. With capacity rented
 on demand the best reply to a linear price is a barrier policy (value
-$0.5747$ against $0.3922$ committed at the benchmark), the fold persists
-with the capacity cost $k$ replaced by $2k/\pi$ for strategies whose
-posterior has a deterministic shape, and for a Brownian fundamental the
-static floor falls from $2k$ to $2k/3$; a positive floor for all
-privately adapted strategies is open. Further results
+$0.5747$ against $0.3922$ committed at the benchmark), the collapse
+bound holds for all order rules of linear growth from the innovations
+theorem alone without filter regularity or convergence of averages (with
+closed loops existing unconditionally at every positive reaction delay
+$\tau>0$), the fold persists with the capacity cost $k$ replaced by
+$2k/\pi$ for strategies whose posterior has a deterministic shape, and
+for a Brownian fundamental the static floor falls from $2k$ to $2k/3$;
+for $a>0$ there is no positive floor across all adapted profiles, since
+periodic public schedules of Gaussian linear bursts achieve
+$V=F/\ell_G+O(F^2)$ (the exact optimum in the Gaussian linear and
+deterministic-shape classes, while unscheduled single-regime floors and
+random-shape constants remain open). Further results
 show that a better public report can raise terminal pricing error by up
 to two thirds of prior variance, that order flow can be exactly
 uninformative about off-equilibrium deviations, and that delayed
@@ -85,10 +101,16 @@ verification loses power exponentially in the lag. A joint budget
 theorem places research cost, rented capacity and entry in one economy,
 where the floor strictly exceeds the sum of the single-cost floors. One
 batch equilibrium with research, capacity, a deadline and free entry is
-solved in the symmetric linear class (four entrants at the benchmark,
+solved in the symmetric linear class, with monotonicity and uniqueness
+of the trading-stage gap equation proved for all parameters (four
+entrants at the benchmark, report error $s^*$ confirmed to 60 digits,
 all residuals below $10^{-50}$); on a grid of 27 parameter points its
-error is between $1.017$ and $2.588$ times the joint floor, with median
-$1.477$, so the floor is of the right order and is not attained.
+club error is between $1.017$ and $2.588$ times the joint floor, with
+median $1.477$, so the floor is of the right order and is not attained,
+and while competing vendors and open desks concentrate the excess in
+under-provided research, under private own desks ($\Delta=0.01$)
+research accounts for $26$ to $97$ per cent of the excess (median near
+one half) and the trading gap for the rest.
 Four extensions show how far the strategic law survives noisy private
 signals and nonlinear strategies, that the capacity fold survives
 committed time-varying capacity while the floor $2k$ does not, which
@@ -106,9 +128,10 @@ statements that were numerical or open. With dispersed signals rent
 descent holds in continuous time for every number of insiders; under
 hidden entry the informed rent is bounded by a function of the price
 error, every equilibrium has a positive error floor (in closed form and
-without symmetry, $0.272$ of prior variance when the entry cost equals
-the profit ceiling and at least $\tfrac13$ from $1.045$ times the
-ceiling), and existence is
+without symmetry, $0.2721$ of prior variance when the entry cost equals
+the profit ceiling and at least $\tfrac13$ from $1.0449$ times the
+ceiling, with the Poisson-pool floor $L_\infty(1)>0.611$ certified in
+outward-rounded interval arithmetic), and existence is
 proved in a class of capped strategies and, without a cap, only for one
 potential insider and a single auction; and for a secret audit date
 the minimax equality, the existence of the long-horizon limit and, under
@@ -134,7 +157,7 @@ descriptive.
 
 \section*{How to review this work}\label{front:review}
 
-This monograph has about 630 pages, and it is distributed with 125
+This monograph has about 670 pages, and it is distributed with 125
 Lean~4 modules and with the programs that produce its interval
 certificates and numerical tables. A review that reads only the PDF in
 a plain chat window will, in practice, read the abstract, this overview
@@ -150,8 +173,8 @@ points are the following.
 \item \texttt{claims\_v360.json}: the headline claims in structured
  form, each with its evidence class and the place in the source that
  carries it. The register is generated from the claims ledger of
- Section~\ref{front:ledger}; where the two differ, the ledger of this
- edition governs.
+ Section~\ref{front:ledger} (from an earlier snapshot); where the two
+ differ, the ledger of this edition governs.
 \item \texttt{LEAN\_PROSE\_BRIDGE.md}: for each Lean~4 module, what the
  kernel checks and what remains an analytic proof in prose.
 \item \texttt{Makefile}: local checks in one command each (document
@@ -162,8 +185,9 @@ Three facts bear on any assessment. No statement here has been examined
 by an independent human referee. Every law is a lower bound in a stated
 model and is conditional on the hypotheses listed with it in
 Section~\ref{front:ledger}; where a hypothesis is known to fail, the
-ledger says so (for Law~I see Section~\ref{lp:sec}; for the floor $2k$
-of Law~IV see Section~\ref{la:sec:od}). And the archive DOI
+ledger says so (for Law~I see Sections~\ref{lp:sec} and~\ref{ld:sec};
+for the floor $2k$ of Law~IV see Sections~\ref{la:sec:od}
+and~\ref{gf:sec}). And the archive DOI
 \texttt{10.5281/zenodo.25565265} currently resolves to an earlier
 archived snapshot. Until a new version is deposited, the edition number
 on the title page and the checksums published with the repository
@@ -229,9 +253,21 @@ states, and without bound against informed risk for reports that
 confirm an unlikely state; Remark~\ref{lp:rem:logunits}), and for news
 about the buyer's own exposure, where the exact excess is
 $\operatorname{E}|\gamma|^2/(2\tau)-\operatorname{E}[\delta\cdot\gamma]$
-for a hedging increment $\gamma$. Law~I is thus a conditional bound
-whose constant $\tfrac12$ is exact in the quadratic class and a
-small-signal constant elsewhere.
+for a hedging increment $\gamma$. Section~\ref{ld:sec} extends this to
+continuous time for power utility ($\gamma\ne1$) and a persistent
+Ornstein--Uhlenbeck forecast: intertemporal hedging generates an exact
+deterministic datewise excess of first order in the remaining horizon
+(additive over access schedules), so Law~I holds strictly when
+$\gamma>1$ and $\rho\ge0$ and fails at every horizon when $\gamma>1$,
+$\rho<0$ and $4\kappa|\rho|>\sigma(1-\rho^2)$ (reaching $2.23$ times
+the benchmark at $\gamma=5,\rho=-0.9$), while subscribers with memory
+incur an $O(\ell^2)$ lapse loss that supports only the bundled law; for
+discrete reports on a finite state space the aggregate public form
+requires the public covariance, where logarithmic utility has the
+prior-dependent sharp constant $K(q)\in[L(q_{\min}),1)$ ($K(q)\ge\log 2$).
+Law~I is thus a conditional bound whose constant $\tfrac12$ is exact in
+the quadratic and logarithmic-diffusive classes and requires an
+effective-tolerance or prior-dependent adjustment elsewhere.
 
 \paragraph{Law II: the free-information floor.}
 A moving fundamental with dissipation rate $a$ and innovation variance
@@ -275,7 +311,10 @@ information: $\Pi\le\sigma_z\sqrt{\Sigma-2aV}$ for every nonanticipating
 strategy and every way of paying for capacity. Solvency at an aggregate
 charge $F$ therefore forces $V\le V_0(1-F^2/(\sigma_z^2\Sigma))$, there
 is a largest sustainable charge, and the error variance jumps when the
-charge crosses it (Theorem~\ref{la:thm:univ}). This is the robust part
+charge crosses it (Theorem~\ref{la:thm:univ}; proved without filter
+regularity or average convergence for all rules of linear growth, and
+with unconditional closed-loop existence at every reaction delay
+$\tau>0$, in Theorems~\ref{rc:thm:univ} and~\ref{rc:thm:delay}). This is the robust part
 of the law. Its sharp form depends on the capacity contract, and the
 committed constant contract is the one solved in full.
 Suppose insiders rent a constant execution capacity $T$ at flow cost $f+kT$ and pay
@@ -316,9 +355,13 @@ the best reply to a linear price is a barrier policy, worth $0.5747$
 against $0.3922$ at the benchmark. In the class of strategies whose
 posterior has a deterministic shape the fold survives exactly with $k$
 replaced by $2k/\pi$, and for a Brownian fundamental the static floor
-is $2k/3$. The floor $2k$ is therefore a property of one contract, and
-whether any positive floor holds for all privately adapted strategies
-is open.
+is $2k/3$. The floor $2k$ is therefore a property of one contract: for $a>0$ with
+capacity on demand, periodic public schedules of Gaussian linear bursts
+drive the average variance to zero as $V=F/\ell_G+O(F^2)$, which is
+optimal across both Gaussian linear and deterministic-shape profiles
+(Theorems~\ref{gf:thm:zero} and~\ref{gf:thm:rigid}), while single-regime
+unscheduled floors and random-shape constants remain open
+(Section~\ref{gf:sec}).
 
 \paragraph{Extensions.}
 \begin{itemize}
@@ -339,11 +382,18 @@ is open.
   a deadline and free entry: the trading stage reduces to one scalar
   equation, each strategy is optimal against all admissible deviations,
   and the equilibrium lies on the budget surface. At the benchmark four
-  insiders enter and all residuals are below $10^{-50}$. On a grid of 27
-  parameter points the equilibrium error is $1.017$ to $2.588$ times the
-  joint floor at the binding charge (median $1.477$); the excess is
-  under-provision of research. Uniqueness of the equilibrium is
-  computed, not proved.
+  insiders enter, the club report error $s^*$ is verified to 60 digits,
+  and all residuals are below $10^{-50}$; Section~\ref{jmc:sec} proves
+  monotonicity and uniqueness of the trading-stage gap equation for all
+  parameters (Theorem~\ref{jmc:thm:mono}). On a grid of 27
+  parameter points the club equilibrium error is $1.017$ to $2.588$
+  times the joint floor at the binding charge (median $1.477$). Under
+  the club, competing vendors and open desks the excess is
+  under-provision of research, whereas with private own desks
+  ($\Delta=0.01$) research accounts for $26$ to $97$ per cent of the
+  excess (median near one half) and the trading gap for the rest
+  (Numerical result~\ref{jmc:num:verdict}). Uniqueness of the club's
+  report choice and entry count remains computed, not proved.
 \item \emph{Beyond the linear class} (Chapter~\ref{ch:beyond-linear}).
   With signal correlation $\rho<1$ the continuous-time game reduces,
   under the time change $t=1-e^{-2\nu T}$, to the fixed-horizon
@@ -400,7 +450,11 @@ is open.
   technology, the exact best reply to a linear price is a barrier
   policy, and the static floors are $2k$ (committed), $4k/\pi$ (linear
   rule on demand) and $2k/3$ (best profile of deterministic shape, Brownian
-  fundamental).
+  fundamental), whereas for $a>0$ public Gaussian burst schedules achieve
+  zero floor at rate $V=F/\ell_G+O(F^2)$ (Section~\ref{gf:sec}) and the
+  collapse bound and first-order Fisher regularity hold for Lipschitz
+  rules of linear growth without classical density assumptions
+  (Section~\ref{rc:sec}).
 \item \emph{Jumps and multiple marks} (Chapter~\ref{ch:jumps-marks}).
   Independent jumps leave the diffusion floor in place but their
   variance is not part of the universal floor; with two delayed marks
@@ -431,9 +485,11 @@ results that have no chapter of their own.
   (Theorems~\ref{he:thm:frontier}, \ref{he:thm:nopure}
   and~\ref{he:thm:floor}). Section~\ref{hf:sec} sharpens this floor to a
   closed form $L_*(z)$, $z=k/G_{\max}$, that needs no symmetry and only
-  that the market maker does not see entry: $L_*(1)=0.272$ against
-  $V_{\min}(1)=0.131$, and $L_*(z)\ge\tfrac13$ for $z\ge1.045$
-  (Theorem~\ref{hf:thm:floor}). A symmetric equilibrium with endogenous entry
+  that the market maker does not see entry: $L_*(1)=0.272112$ against
+  $V_{\min}(1)=0.1314$, and $L_*(z)\ge\tfrac13$ for $z\ge1.044908$, with
+  the Poisson-pool floor $L_\infty(1)>0.611$ certified in
+  outward-rounded interval arithmetic (Theorem~\ref{hf:thm:floor},
+  Certificate~\ref{hf:cert:poisson}). A symmetric equilibrium with endogenous entry
   probability is shown to exist for two potential insiders when orders
   and deviations are confined to a compact class of capped Lipschitz
   strategies (Theorem~\ref{dh2:thm:exist}). For one potential insider and
@@ -863,8 +919,8 @@ preprints of 2026, and an earlier statement in a literature that was not
 searched cannot be excluded. None of the proofs in these chapters and
 appendices has had independent review.
 
-For the four blocks added in this edition (Sections~\ref{lp:sec},
-\ref{hf:sec}, \ref{la:sec:od} and~\ref{mod:jbs}) a further targeted
+For the four blocks added in the preceding edition (Sections~\ref{lp:sec},
+\ref{hf:sec}, \ref{la:sec:od} and~\ref{mod:jbs}) a targeted
 search of preprints and publisher records from 2023 to 2026 was made.
 It found, and the sections cite where they are used: for the value of
 information, \citet{cabralescurellogossnerserrano2026},
@@ -874,10 +930,19 @@ and \citet{kadanmanela2026}; for informed trading in continuous time,
 \citet{dengluowang2026}, \citet{dengheluowang2026},
 \citet{nakamura2026} and \citet{kellertseng2023}; for an unobserved
 number of informed traders, \citet{cetinlin2026}; and for information
-acquisition before strategic trading, \citet{viswanathanxing2026}. None
-of these contains the statements of the four sections. The search did
-not chain citations and was not exhaustive, so the sections claim no
-priority.
+acquisition before strategic trading, \citet{viswanathanxing2026}. For
+the four sections added in this edition (Sections~\ref{ld:sec},
+\ref{jmc:sec}, \ref{gf:sec} and~\ref{rc:sec}), targeted checks
+attribute the full- and partial-information dynamic power-utility
+solutions to \citet{kimomberg1996}, \citet{wachter2002},
+\citet{detemple1986}, \citet{gennotte1986}, \citet{brennan1998},
+\citet{xia2001}, \citet{brendle2006}, \citet{hondakamimura2011} and
+\citet{colanerietal2021}, kink-induced interval multiplicity in
+information choice to \citet{hellwigveldkamp2009}, and the innovations
+representation to \citet{fujisakikallianpurkunita1972}. None
+of these contains the specific new statements of those sections. The
+searches did not chain citations and were not exhaustive, so the
+sections claim no priority.
 
 \paragraph{What survives of the efficient-markets hypothesis.}
 The claim that prices are right for free does not survive. Its core
@@ -889,14 +954,16 @@ the resources and incentives that sustain information production allow.
 \paragraph{Standing of the results.}
 Every law is a conditional lower bound in a stated model. Law~I rests
 on a value hypothesis that is a theorem in some preference classes and
-false in others (Section~\ref{lp:sec}). The one third of Law~III
+false in others, including power utility ($\gamma>1,\rho<0$) at positive
+horizons (Sections~\ref{lp:sec} and~\ref{ld:sec}). The one third of Law~III
 requires observed entry; under hidden entry only inequalities are
 proved. The floor $2k$ of Law~IV belongs to committed constant
 capacity, and the part of that law that holds for every capacity
-technology is the collapse at a largest sustainable charge. The joint
-floor is a solvency bound, and the one solved equilibrium with all
-costs lies above it by a factor between $1.02$ and $2.59$ on the grid
-examined.
+technology is the collapse at a largest sustainable charge
+(Sections~\ref{la:sec:od}, \ref{gf:sec} and~\ref{rc:sec}). The joint
+floor is a solvency bound, and the solved batch equilibria with all
+costs lie above it by factors that depend on the research institution
+(Sections~\ref{mod:jbs} and~\ref{jmc:sec}).
 The four laws and the disclosure theorems are proved analytically. Their
 deterministic and algebraic cores are machine-checked in Lean~4, and
 several sharp constants are certified by interval arithmetic at stated
@@ -1002,12 +1069,18 @@ significant digits.
   proportional-cost one-shot bracket rest on recorded runs
   (Section~\ref{lean:sec:intervals}). The regeneration programs reuse
   the routines of the original ones, and no independent party has rerun
-  them. The program for the enclosure $\mathcal H_*<0.72790$ of
-  Section~\ref{hf:sec} and the programs behind the numerical statements
-  of Sections~\ref{lp:sec}, \ref{la:sec:od} and~\ref{mod:jbs} are
-  distributed and were rerun for this edition. Apart from that one
-  enclosure, the numbers of these four sections are floating-point or
-  multiprecision computations and not interval certificates.
+  them. The programs for the enclosures $\mathcal H_*<0.72790$,
+  $L_*(1)=0.272111629690494271\ldots$,
+  $z_{1/3}=1.044907917217712823\ldots$ and
+  $L_\infty(1)\in[0.611575234269656379,\,0.611575234269656381]$ of
+  Section~\ref{hf:sec} (Certificate~\ref{hf:cert:poisson}) and the
+  programs behind the numerical statements of Sections~\ref{lp:sec},
+  \ref{ld:sec}, \ref{mod:jbs}, \ref{jmc:sec}, \ref{la:sec:od},
+  \ref{gf:sec} and~\ref{rc:sec} are distributed with this edition. Apart
+  from those enclosures in Section~\ref{hf:sec} (and the interval sign
+  bracket for $s^*$ in Numerical result~\ref{jmc:num:s}), the numbers of
+  these sections are floating-point or multiprecision computations and
+  not interval certificates.
 \end{itemize}
 
 \paragraph{Analytic proofs in prose (A).}
@@ -1044,14 +1117,15 @@ they occur.
 Tables~\ref{front:tab:roadmap} and~\ref{front:tab:roadmapX}
 list the blocks of the monograph in reading order with the principal
 results of each and the evidence class that carries them;
-Table~\ref{front:tab:roadmapB} does the same for the appendices. Four
-sections were added in this edition inside existing chapters, so that
-no earlier chapter, section or theorem number changes:
-Section~\ref{lp:sec} in Chapter~\ref{sec:law}, Section~\ref{mod:jbs} in
-Chapter~\ref{ch:joint}, Section~\ref{la:sec:od} in
-Chapter~\ref{ch:dynamic-capacity} and Section~\ref{hf:sec} in
+Table~\ref{front:tab:roadmapB} does the same for the appendices. Four sections were added in the preceding edition and four in this
+edition inside existing chapters, so that no earlier chapter, section or
+theorem number changes:
+Sections~\ref{lp:sec} and~\ref{ld:sec} in Chapter~\ref{sec:law},
+Sections~\ref{mod:jbs} and~\ref{jmc:sec} in Chapter~\ref{ch:joint},
+Sections~\ref{la:sec:od}, \ref{gf:sec} and~\ref{rc:sec} in
+Chapter~\ref{ch:dynamic-capacity}, and Section~\ref{hf:sec} in
 Appendix~\ref{app:hidden_entry}. Their claims are listed in
-Table~\ref{front:tab:ledgerH}.
+Tables~\ref{front:tab:ledgerH} and~\ref{front:tab:ledgerI}.
 
 \begin{table}[!htbp]
 \centering
@@ -1210,9 +1284,10 @@ Appendix & Principal content & Evidence \\
 \FrontCell \ref{app:hidden_entry}. Hidden entry &
 \FrontCell Rent--error frontier; entry bounds uniform in $\Delta$;
 positive error floor for every equilibrium, sharpened for symmetric
-pools; existence in a capped strategy class for two potential insiders
-and, without a cap, for one potential insider and a single auction &
-\FrontCell A, L, O, numerical \tabularnewline
+pools (with $L_*(1)$ and $L_\infty(1)>0.611$ certified); existence in a
+capped strategy class for two potential insiders and, without a cap, for
+one potential insider and a single auction &
+\FrontCell A, L, C, O, numerical \tabularnewline
 \addlinespace[1pt]
 \FrontCell \ref{app:delta_cs}. Auction interval &
 \FrontCell Shape of rents and errors in $\Delta$; signed effect of a
@@ -1443,7 +1518,7 @@ fundamental.
 \section{Claims ledger}\label{front:ledger}
 % ======================================================================
 
-Tables~\ref{front:tab:ledgerA}--\ref{front:tab:ledgerH} list the
+Tables~\ref{front:tab:ledgerA}--\ref{front:tab:ledgerI} list the
 principal claims. Each row gives the statement with the conditions under
 which it holds, the evidence class, and what is not claimed or remains
 open. Scope conditions are part of the statement: a row read without its
@@ -1472,7 +1547,7 @@ The joint risk and liquidity form is proved given both capacity
 premises. The CRRA--R\'enyi--Sibson duality and horse-betting identity are
 due to \citet{gollruschendorf2001}, \citet{amendingerbechererschweizer2003}
 and \citet{bleulerlapidothpfister2020}. \tabularnewline
-\addlinespace
+\addlinespace[2pt]
 \FrontCell Law II\\ Theorem MU &
 \FrontCell Bound \eqref{front:eq:lawII} in the Gaussian scope under the
 independence premise. Rates: $1/T$ under flow clearing, $1/T^2$ under
@@ -1485,7 +1560,7 @@ forms hold along one minimising sequence of horizons. &
 Cauchy--Schwarz and is not claimed. The sharp constant
 $(\operatorname{tr}\Sigma^{1/2})^2$ for arbitrary strategies is new to
 our knowledge. \tabularnewline
-\addlinespace
+\addlinespace[2pt]
 \FrontCell Law III\\ Theorems E, J3, SL &
 \FrontCell Under observed entry with $\pi_2<k<\pi_1$: exactly one insider
 in every pure-strategy Nash and every sequential subgame-perfect
@@ -1500,7 +1575,7 @@ the qualitative content of Theorem~E is due to \citet{holdensubrahmanyam1992} an
 Under hidden entry only bounds, existence in a capped strategy class
 and, for one potential insider and a single auction, existence without
 a cap are proved (Table~\ref{front:tab:ledgerF}). \tabularnewline
-\addlinespace
+\addlinespace[2pt]
 \FrontCell Law IV\\ Theorem CAP &
 \FrontCell $V\ge v^*(F)\ge 2k$ for every constant-capacity (not time-varying) profile
 funding $F$, with pre-committed constant capacity, public capacity
@@ -1513,8 +1588,11 @@ active insiders. &
 best-response optimality holds against all square-integrable adapted
 rates; it fails when capacity may react to the state
 (Appendix~\ref{app:law4}). Equilibrium uniqueness is within stationary
-linear profiles. The floor under private-adapted capacity with Bayesian
-pricing is open (Table~\ref{front:tab:ledgerH}). \tabularnewline
+linear profiles. Under private-adapted capacity with Bayesian pricing,
+public Gaussian burst schedules reduce the time-averaged variance floor
+to zero ($V=F/\ell_G+O(F^2)$, Theorem~\ref{gf:thm:zero}), while
+unscheduled single-regime floors remain open
+(Tables~\ref{front:tab:ledgerH} and~\ref{front:tab:ledgerI}). \tabularnewline
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1835,8 +1913,10 @@ number), attained (Theorem~\ref{fl:thm:C}). &
 \FrontCell A; algebra of the constant L &
 \FrontCell No analogue of $y_\star$ for $a>0$ or $\Delta>0$. Sharpness of
 the budget bound with prior error above the long-run error is open. All
-floors are solvency bounds; no equilibrium with all four costs is
-solved. \tabularnewline
+floors of Section~\ref{mod:fl} are solvency bounds;
+Sections~\ref{mod:jbs} and~\ref{jmc:sec} solve the seasoned batch
+equilibrium in the symmetric linear class and compute an unseasoned
+equilibrium path with all four costs active. \tabularnewline
 \addlinespace
 \FrontCell Rent descent (Section~\ref{mod:rd}) &
 \FrontCell For signal correlation $\rho\in(0,1)$ the continuous-time
@@ -2004,8 +2084,11 @@ $\beta\in(\sqrt{1-\theta},\,\beta^\dagger(\theta)]$
 (Theorems~\ref{ad:thm:A}, \ref{ad:thm:B}, \ref{fr2:T:conc}
 and~\ref{fr2:T:sharp}, Proposition~\ref{ad:prop:reactive}). &
 \FrontCell A; numerical &
-\FrontCell Equilibria outside the stationary linear class; the best
-response with reactive capacity; schedules with uncountably many
+\FrontCell Equilibria outside the stationary linear class (the best
+response with reactive capacity against a linear price rule is the
+barrier policy of Theorem~\ref{la:thm:br} in Section~\ref{la:sec:od};
+the equilibrium pairing that policy with its own Bayesian price remains
+open); schedules with uncountably many
 values. For the concave storage certificate, the case
 $\beta>\beta^\dagger(\theta)$ with a larger entropy coefficient and the
 stochastic-filter verification remain open. \tabularnewline
@@ -2110,7 +2193,10 @@ welfare criterion is an assumption. \tabularnewline
 
 \begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
 \begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
-\caption{Claims ledger, sections added in Edition v36.0. N marks
+\caption{Claims ledger, sections added in the preceding edition
+(Sections~\ref{lp:sec}, \ref{hf:sec}, \ref{la:sec:od}
+and~\ref{mod:jbs}, updated with the certified enclosures of
+Certificate~\ref{hf:cert:poisson}). N marks
 numbers obtained by floating-point or multiprecision computation
 without an interval certificate. Each section was read once by a second
 automated reader, which reported no error in a statement and whose
@@ -2157,17 +2243,22 @@ exponential utility. \tabularnewline
 the market maker and independent of value and noise, $z=k/G_{\max}$.
 Every entry-rational profile, with any pool, any strategies and any
 $\Delta>0$, has normalized error at least $L_*(z)$, where
-$L_*(z)=1-\mathcal H_*/z^2$ for $z\ge e_*=0.96901$ and
-$\mathcal H_*=0.727888$ (Theorem~\ref{hf:thm:floor}). $L_*(1)=0.2721$;
-$L_*(z)\ge\tfrac13$ for $z\ge1.0449$ (Corollary~\ref{hf:cor:third});
+$L_*(z)=1-\mathcal H_*/z^2$ for $z\ge e_*=0.969013$ and
+$\mathcal H_*=0.727888$ (Theorem~\ref{hf:thm:floor}). Certified:
+$L_*(1)=0.272111629690494271$, $L_*(z)\ge\tfrac13$ for
+$z\ge z_{1/3}=1.044907917217712823$ (Corollary~\ref{hf:cor:third}), and
+$L_\infty(1)\in[0.611575234269656379,\,0.611575234269656381]$, so
+$L_\infty(1)>0.611$ (Certificate~\ref{hf:cert:poisson});
 $L_*>V_{\min}$ everywhere (Proposition~\ref{hf:prop:vmin}). Symmetric
 pools: $L_*=L_1\le L_2\le\dots\le L_\infty$
 (Proposition~\ref{hf:prop:pool}). &
-\FrontCell A; $\mathcal H_*<0.72790$ C; table N &
+\FrontCell A; $\mathcal H_*$, $L_*(1)$, $z_{1/3}$, $L_\infty(1)$ C;
+other table cells N &
 \FrontCell Existence of an equilibrium for two or more potential
 insiders without a cap; the limit of the error as $\Delta\to0$;
 whether $\tfrac13$ is exceeded for $z<1.0449$ without symmetry;
-attainment of $L_*$. The value $L_\infty(1)=0.612$ is not certified.
+attainment of $L_*$ and $L_N$. Other cells of Table~\ref{hf:tab:floors}
+are grid evaluations without interval certificates.
 \tabularnewline
 \addlinespace
 \FrontCell Law~IV with capacity on demand (Section~\ref{la:sec:od}) &
@@ -2187,12 +2278,13 @@ $\sigma_z\sqrt\Sigma\,(1-\sqrt{2k}\int|\rho'|)$ and static floor $2k/3$
 (Theorems~\ref{la:thm:score}, \ref{la:thm:env}). &
 \FrontCell A; benchmark and threshold profiles N &
 \FrontCell The value of $\mathfrak F$ beyond
-$F_c(2k/\pi)\le\mathfrak F\le\sigma_z\sqrt\Sigma$; a positive variance
-floor for all privately adapted strategies (no variance-based
-certificate can give one, Proposition~\ref{la:prop:novar}); the
-equilibrium of the barrier policy with its own Bayesian price; the
-measure-valued control equation is formal; the time-sharing constant
-$\tfrac92k$ is a conjecture. \tabularnewline
+$F_c(2k/\pi)\le\mathfrak F\le\sigma_z\sqrt\Sigma$; the equilibrium of
+the barrier policy with its own Bayesian price; the measure-valued
+control equation is formal; attainment of the time-sharing constant
+$\tfrac92k$ at $a=0$ requires filter stability after a dump (proved as a
+lower bound for deterministic shapes in Section~\ref{gf:sec}, where
+public Gaussian bursts also settle the $a>0$ floor at zero; see
+Table~\ref{front:tab:ledgerI}). \tabularnewline
 \addlinespace
 \FrontCell Solved joint equilibrium (Section~\ref{mod:jbs}) &
 \FrontCell Batch economy of Section~\ref{mod:fl} with a common report,
@@ -2209,11 +2301,146 @@ the binding charge (minimum, median, maximum;
 Numerical result~\ref{jbs:num:grid}). The lot of Law~III is the
 transient of the same recursion (Proposition~\ref{jbs:prop:path}). &
 \FrontCell A; equilibrium values and grid N &
-\FrontCell Uniqueness of the gap root (monotone in 400 random
-economies, not proved); asymmetric, nonstationary or nonlinear
-equilibria; existence for the transition system; floors are located on
-a 600-point scan. The four laws are not four faces of one closed-form
-floor: research is degenerate in the lot corner. \tabularnewline
+\FrontCell Uniqueness of the gap root is proved in
+Section~\ref{jmc:sec} (Table~\ref{front:tab:ledgerI}); uniqueness of the
+club's report choice and entry count, asymmetric, nonstationary or
+nonlinear equilibria, and existence for the transition system remain
+open; floors are located on a 600-point scan. The four laws are not four
+faces of one closed-form floor: research is degenerate in the lot
+corner. \tabularnewline
+\end{longtable}
+\endgroup
+
+\begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
+\caption{Claims ledger, sections added in Edition v37.0 (plus the
+certified enclosures added to Section~\ref{hf:sec} in
+Table~\ref{front:tab:ledgerH}). N marks numbers obtained by
+floating-point or multiprecision computation without an interval
+certificate. Each section had an independent automated second read,
+whose mathematical and expository corrections are incorporated. Targeted
+literature search only. No independent human
+review.}\label{front:tab:ledgerI}\\
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endfirsthead
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\FrontCell Dynamic Law~I and discrete normalisation
+(Section~\ref{ld:sec}) &
+\FrontCell Kim--Omberg Ornstein--Uhlenbeck market-price-of-risk economy,
+power utility ($\gamma>0,\gamma\ne1$) of terminal wealth, Assumption~\ref{ld:ass:wp}.
+Exact datewise access value $g(t;u)=(2\gamma)^{-1}(1+\rho\sigma C)^2u/(1-uC)$,
+additive over finite-interval schedules (Theorem~\ref{ld:thm:add},
+Corollary~\ref{ld:cor:date}), equal to $(\gamma/2)\widetilde{\operatorname{Var}}(\pi^I)$
+(Proposition~\ref{ld:prop:var}). Excess ratio $1+h=(1+\rho\sigma C)^2/(1-uC)$
+has $\operatorname{sign}h=\operatorname{sign}(1-\gamma)\operatorname{sign}(u+2\rho\sigma+\rho^2\sigma^2C)$
+and is first order in remaining horizon (Theorem~\ref{ld:thm:sign}):
+for $\gamma>1$, Law~I holds strictly at all horizons if $\rho\ge0$, and
+fails at all horizons if $\rho<0$ and $4\kappa|\rho|>\sigma(1-\rho^2)$
+at stationary variance ($1+h=2.23$ at $\gamma=5,\rho=-0.9,\theta\to\infty$).
+Elementary bundle fee $1-e^{-\Gamma(T)}$ (Proposition~\ref{ld:prop:bundle});
+$O(\ell^2)$ subscriber lapse loss (Proposition~\ref{ld:prop:lapse}).
+Discrete reports on a finite state space: public form of Theorem~M
+requires the public covariance, $|\delta_S|^2_{N_0}=\chi^2(P_S\Vert q)$
+(Proposition~\ref{ld:prop:norm}, Corollary~\ref{ld:cor:normM}); sharp
+logarithmic-utility constant $K(q)\in[L(q_{\min}),1)$ with
+$L(x)=-(1-x)\log(1-x)/x\ge\log2$, and $K(q)=L(q_{\min})$ for two states
+(Theorem~\ref{ld:thm:log}). &
+\FrontCell A; table and $n\ge3$ search N &
+\FrontCell Full- and partial-information HJB/duality solutions follow
+\citet{kimomberg1996}, \citet{brendle2006} and \citet{colanerietal2021}.
+Verification of HJB optimality on multi-segment schedules is
+Assumption~\ref{ld:ass:wp}. Terminal wealth only (no intermediate
+consumption), scalar forecast, price-taking buyer. $K(q)=L(q_{\min})$
+for $n\ge3$ states is numerical (Numerical result~\ref{ld:num:K}). No
+single normalisation admits a finite constant for both exponential and
+logarithmic discrete buyers. \tabularnewline
+\addlinespace
+\FrontCell Joint budget uniqueness and non-club research
+(Section~\ref{jmc:sec}) &
+\FrontCell Seasoned batch economy of Section~\ref{mod:jbs}, $a>0$,
+$\nu\ge0$, $k>0$, $N\ge1$, $V_0-s>2k$. Strict monotonicity
+$\partial D_N/\partial g\ge(1-1/(2N))\iota(s)/\gamma^2>0$ on
+$(g_\circ,V_0-s)$ proves a unique trading-stage equilibrium $g_N(s)$,
+strictly decreasing in $N,\nu$ and increasing in $k$
+(Theorem~\ref{jmc:thm:mono}, Corollary~\ref{jmc:cor:cs}). Benchmark club
+optimum confirmed to 60 digits, $s^*=0.753108905878465567\ldots$, with
+interval sign bracket at $s^*\pm10^{-20}$ (Numerical
+result~\ref{jmc:num:s}). Nested-source institutions: competing vendors
+match the club (Proposition~\ref{jmc:prop:vendor}); open desks buy less
+research than the club for $N\ge2$ (Proposition~\ref{jmc:prop:open});
+private own desks satisfy $G_+\le\chi|\rho_\Delta'(s)|\le L$
+(Theorem~\ref{jmc:thm:G}), with frequent-batch limit $L\to\Xi_G/N$ and
+$G_+/L\to(2M_0/r)^2<1$ for $N\ge2$, $=1$ for $N=1$
+(Theorem~\ref{jmc:thm:limit}, Corollary~\ref{jmc:cor:short}). At
+$\Delta=0.01$ on 25 entry points, own-desk research is $26$ to $97\%$ of
+the excess over the floor (median near $50\%$; Numerical
+result~\ref{jmc:num:verdict}). &
+\FrontCell A; $s^*$ sign bracket C; tables and own-desk existence N &
+\FrontCell Nested readings of one common source only; independent
+private signals are open. Analytical uniqueness of the club's $s^*$ and
+$N^*$, analytical existence of own-desk equilibria, continuous-time desk
+game, and asymmetric or mixed desk equilibria are open (no symmetric
+own-desk equilibrium with $N\ge2$ found at $\Delta=0.1$ on the scan).
+Kink multiplicity follows \citet{hellwigveldkamp2009}. \tabularnewline
+\addlinespace
+\FrontCell Law~IV Gaussian zero floor and shape rigidity
+(Section~\ref{gf:sec}) &
+\FrontCell Stationary Gaussian fundamental ($a>0,2k<V_0$), capacity on
+demand, exact Bayesian pricing. Concave ray certificate on
+$(v,\int|\rho'|)$ (Lemma~\ref{gf:lem:ray}) and cheap descent of cost
+$O(\sqrt{v_{\mathrm{lo}}h_0})$ independent of $v_{\mathrm{hi}}$
+(Lemma~\ref{gf:lem:descent}). Public periodic four-phase Gaussian linear
+bursts achieve $\Pi\ge F$ at $V\le F/\ell_G+CF^2$, and $1/\ell_G$ is
+exact across all deterministic-$\beta$ Gaussian linear profiles; no
+positive floor $\phi(0+)>0$ holds on any class containing these profiles,
+whatever posterior functional is used (Theorem~\ref{gf:thm:zero},
+Corollary~\ref{gf:cor:nocert}). For centred deterministic-shape profiles
+higher cumulants decay as $e^{-nat}$, so $\limsup_H(\Pi_H-\ell_GV_H)\le0$
+for $a>0$, while for $a=0$, $V\ge9kF/(2\sigma_z\sqrt\Sigma)$
+(Theorem~\ref{gf:thm:rigid}). &
+\FrontCell A; burst table and grid-filter barrier runs N &
+\FrontCell Profile statements under exact pricing (no equilibrium). Uses
+a public uniformly random phase; single-regime time-homogeneous profiles
+without public scheduling may still have a positive floor. Optimal
+constant for random posterior shapes (proved benchmark interval
+$[0.2108,0.9266]$; barrier run reaches $\Pi/V=1.886$ vs $\ell_G=1.079$
+without bounded grid error or post-dump shape recovery) and private-timing
+rate ($F$ vs $F^2/\ln(1/F)$) remain open. \tabularnewline
+\addlinespace
+\FrontCell Law~IV innovations-only collapse, Lipschitz Fisher bound and
+threshold ceiling (Section~\ref{rc:sec}) &
+\FrontCell Measurable rules $|\eta(e)|\le\ell_0+\ell_1|e|$, delay
+$\tau\ge0$. Innovations representation, variance balance and collapse
+bound $\limsup_H V_H\le V_0(1-F^2/c_0^2)$ hold in every closed loop
+without filter-density or average-convergence hypotheses
+(Theorem~\ref{rc:thm:univ}); closed loops exist uniquely for every
+$\tau>0$ (Theorem~\ref{rc:thm:delay}). Under Assumption~\ref{rc:A}
+($\eta$ Lipschitz, slope $\ell=\mathrm{Lip}(\eta)/\sigma_z$), $\pi_t$
+has an absolutely continuous density with finite entropy, sharp Fisher
+bound $\operatorname{E}J_t\le1/\gamma_t$ and floor
+$\operatorname{E}V_t\ge\gamma_t$ (Theorem~\ref{rc:thm:fisher}). Band
+rules with $V\ge\bar L^2/3$ obey $\Pi\le F_c(k/3)$
+(Proposition~\ref{rc:prop:band}). Formal small-$a$ expansion around
+score profiles requires $\kappa_2<4/45$ to beat $F_c(k/3)$, whereas
+computed $\kappa_2\ge0.1322>4/45$ and diverges at $\tilde M_c=196$
+(Proposition~\ref{rc:prop:second}, Numerical result~\ref{rc:num:kappa}). &
+\FrontCell A; small-$a$ expansion formal + N; benchmark extrapolation N &
+\FrontCell Innovations theorem is \citet{fujisakikallianpurkunita1972}.
+Existence of the zero-delay ($\tau=0$) closed loop for nonlinear rules
+with $a>0$, second derivatives at kinks, clauses (R4)--(R7) and the
+pathwise entropy balance remain open (Remarks~\ref{rc:rem:tau0},
+\ref{rc:rem:status}). Whether $F_c(k/3)$ is a global ceiling at
+$a=\tfrac14$ is open: 3-step extrapolation at $(M,L)=(20,1.15)$ gives
+$0.55950\,(0.00007)$ vs $0.55848$ ($+0.00102$, $\sim14$ s.e.; Numerical
+result~\ref{rc:num:bench}), numerical evidence pending half-mesh and
+fresh-seed robustness confirmation. \tabularnewline
 \end{longtable}
 \endgroup
 
@@ -2236,7 +2463,7 @@ companion site at
 archived copy under DOI
 \href{https://doi.org/10.5281/zenodo.25565265}{\texttt{10.5281/zenodo.25565265}}.
 At the date of this edition that DOI resolves to an earlier archived
-snapshot; the repository release is the source for Edition v36.0 until
+snapshot; the repository release is the source for Edition v37.0 until
 the archive is updated.
 Errors, counterexamples and referee reports are invited at the
 repository or at

@@ -27,7 +27,7 @@
   <main>
 <p class="kicker">Methodology, infrastructure and verification</p>
 <h1>How It Was Built</h1>
-<p class="lead">A 630-page monograph with a formal development and numerical certificates raises two questions: how was so much research, formalization and auditing coordinated, and why should a sceptical reader trust it? This page answers both and says plainly where the trust should stop.</p>
+<p class="lead">A 670-page monograph with a formal development and numerical certificates raises two questions: how was so much research, formalization and auditing coordinated, and why should a sceptical reader trust it? This page answers both and says plainly where the trust should stop.</p>
 <div class="toc"><p class="toc-title">On this page</p><ol>
 <li><a href="#swarm">The research swarm</a></li>
 <li><a href="#harness">Orchestration harness</a></li>
@@ -83,16 +83,17 @@
 <li>Certificate 5.24: items 1 and 4 were recomputed from the distributed copy. Items 2 and 3 rest on recorded runs of the original generator.</li>
 <li>Certificate 5.25: 35 of 800 tiles (35/800) have been regenerated and agree with the record in every field except elapsed time (<code>te_comp</code> 3 and <code>te_hess</code> 4 for tiles 0 to 437, <code>te_comp</code> 6 and <code>te_hess</code> 8 for tiles 438 to 799; the later-batch settings are inferred from the matches). The other 765 tiles have not been regenerated.</li>
 <li>Certificate F.56 (two-account bond, lower bound 0.0073977): the generator <code>cert_ob_0073977.py</code> and its record are included in <code>verification/generators/</code> (computed lower endpoint 0.007399624127, about four minutes, needs mpmath 1.4.1).</li>
+<li>Certificate A.43 (hidden-entry constants, including <em>L</em><sub>&infin;</sub>(1) &gt; 0.611): program and output in <code>verification/generators/v370_hidden_poisson/</code>.</li>
 <li>Chapter 3 enclosures: programs for the ratio bound, the Poisson pool and DR6 are included. No program is included for the sixteen-interval bisection of &pi;<sub>1</sub>/&pi;<sub>2</sub>, the six constant orderings of Remark B.5 or the ball-arithmetic count certificates of Appendix I.</li>
 <li>The reproduction programs reuse the numerical routines of the original generators, so they are not independent implementations. They certify numerics, not the analytic reductions.</li>
-<li>The v36.0 numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in <code>verification/generators/v360_*</code> with their saved outputs (they need numpy, scipy and mpmath).</li>
-<li>The structured claims register is checked against the LaTeX source and the Lean tree by <code>validate_claims_v360.py</code>. GitHub Actions runs the fast checks, the Lean scan and the Lean build on every push.</li>
+<li>The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in <code>verification/generators/v360_*</code> with their saved outputs, and those for the sections added in v37.0 in <code>verification/generators/v370_*</code> (they need numpy, scipy and mpmath).</li>
+<li>The structured claims register is checked against the LaTeX source and the Lean tree by <code>validate_claims_v370.py</code>. GitHub Actions runs the fast checks, the Lean scan and the Lean build on every push.</li>
 <li>Empirical raw data and extraction pipelines are not distributed.</li>
 </ul>
 <pre class="mono-block">python3 -B verification/generators/ob_bond/cert_ob_0073977.py
 python3 -B lean/check_g3_800_lean.py
 python3 -B verification/validate_claims_registry.py
-python3 -B verification/validate_claims_v360.py
+python3 -B verification/validate_claims_v370.py
 python3 -B verification/verify_g5_loc_band_repaired.py --no-write
 cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build</pre>
 <p>Generators and records: <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification">verification/</a>.</p>
@@ -111,7 +112,7 @@ cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build</pre>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v36.0.</span>
+      <span>Sebastian Sonntag, Tampere University. Edition v37.0.</span>
       <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span>
     </div>
   </footer>

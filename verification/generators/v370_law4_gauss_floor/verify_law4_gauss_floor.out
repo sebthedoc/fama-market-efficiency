@@ -1,0 +1,87 @@
+
+== A. ray constants ==
+  a=0   k'=0.100000 (committed-like k): ell=0.74074074  v*=0.450000  closed form ell=0.74074074, v*=0.450000
+PASS closed form of ell at a=0, committed-like k
+  a=0   k'=0.063662 (Gaussian on demand 2k/pi): ell=1.16355283  v*=0.286479  closed form ell=1.16355283, v*=0.286479
+PASS closed form of ell at a=0, Gaussian on demand 2k/pi
+  a=0   k'=0.033333 (deterministic shape k/3): ell=2.22222222  v*=0.150000  closed form ell=2.22222222, v*=0.150000
+PASS closed form of ell at a=0, deterministic shape k/3
+  a=0.25  k'=2k/pi: ell=1.07926852  tangent variance v*=0.27267742  1/ell=0.92655348
+  a=0.25  k'=k/3: ell=2.13837950  tangent variance v*=0.14622954  1/ell=0.46764384
+  ell(k/3)/ell(2k/pi) at a=0.25: 1.981323  (a=0: 2/(pi/3 * ... ) = 1.909859, i.e. 2k/pi over k/3 = 6/pi)
+  public-regime lower constant 2k/(sigma sqrt(Sigma-4ak)) = 0.210819 per unit F
+PASS lower constant < Gaussian upper constant
+
+== B. public-burst cycle (Theorem 1) at a>0, exact accounting ==
+  Gaussian harvest: v_h=0.272677, ell_G=1.07926852; predicted V/F -> 1/ell_G = 0.926553
+  F=0.1    n=1.806e+04  V/F=0.985455  V*ell/F=1.063571  Pi/F=1.000002833  harvest share=3.526e-01  pulse cost rate/F=3.77e-02
+PASS Pi >= F at F=0.1
+PASS V*ell/F >= 1 (ray bound) at F=0.1
+  F=0.05   n=3.812e+05  V/F=0.956734  V*ell/F=1.032573  Pi/F=1.000000665  harvest share=1.730e-01  pulse cost rate/F=1.83e-02
+PASS Pi >= F at F=0.05
+PASS V*ell/F >= 1 (ray bound) at F=0.05
+  F=0.02   n=1.704e+07  V/F=0.937139  V*ell/F=1.011425  Pi/F=1.000000010  harvest share=6.833e-02  pulse cost rate/F=5.39e-03
+PASS Pi >= F at F=0.02
+PASS V*ell/F >= 1 (ray bound) at F=0.02
+  F=0.01   n=2.837e+08  V/F=0.931247  V*ell/F=1.005066  Pi/F=1.000000003  harvest share=3.405e-02  pulse cost rate/F=2.00e-03
+PASS Pi >= F at F=0.01
+PASS V*ell/F >= 1 (ray bound) at F=0.01
+  F=0.005  n=4.625e+09  V/F=0.928656  V*ell/F=1.002270  Pi/F=1.000000000  harvest share=1.700e-02  pulse cost rate/F=7.23e-04
+PASS Pi >= F at F=0.005
+PASS V*ell/F >= 1 (ray bound) at F=0.005
+  F=0.002  n=1.826e+11  V/F=0.927301  V*ell/F=1.000807  Pi/F=1.000000000  harvest share=6.797e-03  pulse cost rate/F=1.85e-04
+PASS Pi >= F at F=0.002
+PASS V*ell/F >= 1 (ray bound) at F=0.002
+  V*ell/F - 1 : F=0.1: 6.357e-02, F=0.05: 3.257e-02, F=0.02: 1.142e-02, F=0.01: 5.066e-03, F=0.005: 2.270e-03, F=0.002: 8.072e-04
+PASS V*ell/F - 1 -> 0 as F -> 0
+PASS no cycle beats the ray F/ell_G
+PASS cycle respects the public-regime lower bound 2kF/(sigma sqrt(Sigma-4ak))
+
+== C. ray certificate (Lemma 2) ==
+PASS pointwise: flow <= ell v - q(v) v'  (worst slack 0.00e+00)
+PASS paths: avg flow - ell avg v <= (G(v0)-G(vH))/H (min margin 9.93e-06)
+
+== D. a>0: a non-Gaussian shape is Gaussianised (cumulants decay like e^{-n a t}) ==
+  t=  0.01  variance=0.21827  sqrt(v)*TV=0.585453  (Gaussian 0.797885, uniform 0.577350)
+  t=  1.01  variance=0.60546  sqrt(v)*TV=0.791210  (Gaussian 0.797885, uniform 0.577350)
+  t=  3.01  variance=0.98195  sqrt(v)*TV=0.797593  (Gaussian 0.797885, uniform 0.577350)
+  t=  6.01  variance=1.15157  sqrt(v)*TV=0.797874  (Gaussian 0.797885, uniform 0.577350)
+  t= 10.01  variance=1.19349  sqrt(v)*TV=0.797884  (Gaussian 0.797885, uniform 0.577350)
+  t= 15.00  variance=1.19947  sqrt(v)*TV=0.797885  (Gaussian 0.797885, uniform 0.577350)
+PASS sqrt(v) TV increases towards sqrt(2/pi)
+  constants at a=0.25: 1/ell_(2k/pi)=0.92655   1/ell_(k/3)=0.46764   ratio=1.9813
+
+== E. exact grid filter, time-homogeneous barrier and linear rules, a>0 (<= 4 workers) ==
+  (505 s)
+  linear rule target V=0.8: sim V=0.7753+-0.0212 (theory 0.8000), Pi=0.4466+-0.0163 (theory 0.4656)
+PASS filter reproduces the linear Gaussian profile (V)
+PASS filter reproduces the linear Gaussian profile (Pi)
+  linear rule target V=0.2: sim V=0.2018+-0.0030, Pi=0.1976+-0.0087 (theory 0.1917)
+  innovations identity E c^2/sigma^2 = Sigma - 2 a V and V = E v (filter):
+    lin V=0.8              V=0.7753+-0.0212  Vfilter=0.8044  Pi=+0.4466+-0.0163  Ec2=0.607 vs 0.612   Phi_G(V)=+0.4654  Phi_k/3(V)=+0.5531
+    lin V=0.2              V=0.2018+-0.0030  Vfilter=0.2013  Pi=+0.1976+-0.0087  Ec2=0.912 vs 0.899   Phi_G(V)=+0.1950  Phi_k/3(V)=+0.4032
+    barrier L=0.1 M=10     V=0.1260+-0.0013  Vfilter=0.1261  Pi=+0.0863+-0.0052  Ec2=0.953 vs 0.937   Phi_G(V)=-0.0052  Phi_k/3(V)=+0.2638
+    barrier L=0.1 M=20     V=0.0709+-0.0005  Vfilter=0.0710  Pi=-0.1743+-0.0026  Ec2=0.988 vs 0.965   Phi_G(V)=-0.3339  Phi_k/3(V)=+0.0299
+    barrier L=0.2 M=10     V=0.1609+-0.0016  Vfilter=0.1602  Pi=+0.2359+-0.0058  Ec2=0.935 vs 0.920   Phi_G(V)=+0.1059  Phi_k/3(V)=+0.3417
+    barrier L=0.2 M=20     V=0.0987+-0.0007  Vfilter=0.0985  Pi=+0.0664+-0.0033  Ec2=0.970 vs 0.951   Phi_G(V)=-0.1322  Phi_k/3(V)=+0.1738
+    barrier L=0.3 M=10     V=0.1995+-0.0021  Vfilter=0.2005  Pi=+0.3345+-0.0072  Ec2=0.913 vs 0.900   Phi_G(V)=+0.1908  Phi_k/3(V)=+0.4003
+    barrier L=0.3 M=20     V=0.1307+-0.0010  Vfilter=0.1324  Pi=+0.2154+-0.0044  Ec2=0.951 vs 0.935   Phi_G(V)=+0.0127  Phi_k/3(V)=+0.2764
+    barrier L=0.4 M=10     V=0.2422+-0.0027  Vfilter=0.2469  Pi=+0.3952+-0.0083  Ec2=0.889 vs 0.879   Phi_G(V)=+0.2578  Phi_k/3(V)=+0.4457
+    barrier L=0.4 M=20     V=0.1727+-0.0014  Vfilter=0.1725  Pi=+0.3256+-0.0055  Ec2=0.930 vs 0.914   Phi_G(V)=+0.1350  Phi_k/3(V)=+0.3619
+    barrier L=0.5 M=10     V=0.3013+-0.0034  Vfilter=0.2988  Pi=+0.4610+-0.0097  Ec2=0.863 vs 0.849   Phi_G(V)=+0.3225  Phi_k/3(V)=+0.4881
+    barrier L=0.5 M=20     V=0.2172+-0.0020  Vfilter=0.2183  Pi=+0.3972+-0.0077  Ec2=0.904 vs 0.891   Phi_G(V)=+0.2213  Phi_k/3(V)=+0.4211
+    barrier L=0.65 M=10    V=0.3848+-0.0049  Vfilter=0.3868  Pi=+0.5109+-0.0126  Ec2=0.819 vs 0.808   Phi_G(V)=+0.3818  Phi_k/3(V)=+0.5246
+    barrier L=0.65 M=20    V=0.2966+-0.0029  Vfilter=0.2979  Pi=+0.4717+-0.0096  Ec2=0.864 vs 0.852   Phi_G(V)=+0.3182  Phi_k/3(V)=+0.4853
+    barrier L=0.8 M=10     V=0.4939+-0.0072  Vfilter=0.4851  Pi=+0.5678+-0.0214  Ec2=0.768 vs 0.753   Phi_G(V)=+0.4272  Phi_k/3(V)=+0.5490
+    barrier L=0.8 M=20     V=0.3946+-0.0042  Vfilter=0.3893  Pi=+0.5272+-0.0118  Ec2=0.820 vs 0.803   Phi_G(V)=+0.3870  Phi_k/3(V)=+0.5277
+    barrier L=1.0 M=10     V=0.6290+-0.0094  Vfilter=0.6311  Pi=+0.5476+-0.0164  Ec2=0.697 vs 0.685   Phi_G(V)=+0.4554  Phi_k/3(V)=+0.5584
+    barrier L=1.0 M=20     V=0.5361+-0.0070  Vfilter=0.5261  Pi=+0.5681+-0.0156  Ec2=0.747 vs 0.732   Phi_G(V)=+0.4386  Phi_k/3(V)=+0.5538
+  max Pi/V over the barrier family: 1.8859 (barrier L=0.4 M=20);  ell_G=1.0793, ell_(k/3)=2.1384
+  barrier runs with V < 4k/pi=0.1273: 3;  of these with Pi>0 (2 s.e.): 2
+      barrier L=0.1 M=10 V=0.1260 Pi=0.0863
+      barrier L=0.2 M=20 V=0.0987 Pi=0.0664
+  barrier runs with V < 2k/3=0.0667: 0;  with Pi>0: 0
+PASS no barrier run has positive surplus at V < 2k/3
+PASS innovations identity holds in all runs (|diff| < 0.03)
+
+ALL CHECKS PASSED 

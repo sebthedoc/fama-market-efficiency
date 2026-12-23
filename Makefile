@@ -19,7 +19,7 @@ help:
 
 verify-fast:
 	$(PYTHON) verification/validate_claims_registry.py
-	$(PYTHON) verification/validate_claims_v360.py
+	$(PYTHON) verification/validate_claims_v370.py
 	$(PYTHON) $(LEAN_DIR)/check_g3_800_lean.py
 	$(PYTHON) verification/verify_g5_loc_band_repaired.py --no-write
 	$(PYTHON) verification/generators/ch3_dr6/verify_dr6_iv.py
@@ -38,6 +38,7 @@ verify-certs:
 	$(PYTHON) verification/generators/ch3_ratio_bound/verify_ratio_bound.py
 	$(PYTHON) verification/generators/ch3_poisson_separation/verify_poisson_separation.py
 	$(PYTHON) verification/generators/ob_bond/cert_ob_0073977.py
+	$(PYTHON) verification/generators/v370_hidden_poisson/cert_hidden_poisson.py
 
 verify-docs:
 	$(PYTHON) verification/check_docs.py
