@@ -11,7 +11,7 @@ This theory shows that while perfectly efficient markets cannot exist in reality
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Edition:** `v31.5` (570 pp., 23 December 2026)
 - **Download:** [`monograph/the-price-of-being-right-v31.5.pdf`](monograph/the-price-of-being-right-v31.5.pdf) (also bundled at [`docs/the-price-of-being-right-v31.5.pdf`](docs/the-price-of-being-right-v31.5.pdf))
-- **Read more:** [Explore the full site](docs/index.html) (covering main results, empirical evidence, methodology, and reviews, tracker-free)
+- **Read more:** [Explore the full site](https://sebthedoc.github.io/fama-market-efficiency/) (main results, empirical evidence, methodology, and reviews, tracker-free; source in [`docs/`](docs/))
 
 > **Call for Community Review:** This is an open research project with **zero external human peer-referee reports so far** (`[human-ref] = 0`: independent external human peer-referee reports, distinct from Lean 4 checks, numerical certificates, and AI-assisted audits). Mathematicians, financial economists, econometricians, and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/fama-market-efficiency/issues) or at `sebastian.sonntag@tuni.fi`.
 
