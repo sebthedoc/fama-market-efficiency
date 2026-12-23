@@ -63,7 +63,7 @@ Key unresolved items remain explicitly open (details on [Main Results](./results
 
 ## How This Was Done
 
-- **Multi-layer swarm & custom harness:** Core research and verification ran during **14-22 December 2026** across dozens of concurrent research leads (**over 11,400 parallel agent-hours** and 4,700+ git commits).
+- **Multi-layer swarm & custom harness:** Core research and verification ran during **14-22 December 2026** across dozens of concurrent research leads (**15,769 hours 4 minutes of parallel agent-hours** across 3 machines and 4,700+ git commits).
 - **Models used:** Frontier models including **Astra 6.2**, **Astra 6.3**, **Carbon**, and **Fable 5.2** alongside specialist models across the **Gemini**, **Claude**, and **Codex** families.
 - **Formal verification:** **Lean 4 (`v4.36.0`)** checks algebraic, combinatorial, spectral, eigenvalue, and logical cores across **53 standalone modules** (52 active, 31,894 lines, 1,920 theorems & lemmas, zero `sorry`). See [`method.html`](./method.html) for scope and limitations.
 
