@@ -23,7 +23,7 @@ One point is not a text fix and should be stated in the release rather than hidd
 | Page accounting | 570 = 1 + 183 + 386, confirmed with `pdfinfo` |
 | `out/txt/p2_v313.txt` vs fresh `pdftotext` of Part II standalone | byte-identical |
 | `UNCONDITIONAL_PASS` leaks | 0 on cover, 0 in Part II |
-| Stale markers in Part II (`88.75`, `H_0* = 146`, pre-W130 Lean totals `31,501` / `1,888` / `189/189`, `/Users/`, `tpg436`) | 0 hits each |
+| Stale markers in Part II (`88.75`, `H_0* = 146`, pre-W130 Lean totals `31,501` / `1,888` / `189/189`, `/Users/`, `<redacted-username>`) | 0 hits each |
 | Lean totals arithmetic | 31,501 + 393 = 31,894 lines; 31,040 + 393 = 31,433 active; 1,498,753 + 17,301 = 1,516,054 B; 1,888 + 32 = 1,920 decls; 189 + 7 = 196 mutations. All consistent on cover, PDF keywords, §43, §44.1, §44.4 |
 | `RationalPartitionG3.lean` | SHA `cce0c755…` matches; 393 lines; 32 `theorem` declarations counted; no `sorry`/`axiom`/`native_decide` in the source |
 | T4PP-G1 ledger percentages | 80.178 + 13.199 = 93.377; + 5.408 = 98.785; + 1.215 = 100.000; areas sum to 27.95. `g1_ledger_v31.json` in W134 is byte-identical to the W129 source |
@@ -142,7 +142,7 @@ In `claims_registry_v32.json`, `CLM-G5-LOC-BAND-01` has `open_obligations: []`. 
 
 - Cover footer: "Staged in wave134-v313-final-sync/" is an internal staging path on the public cover.
 - Part II names internal directories (`wave1xx-…/`, `.rct-incoming/…`) 29 times. Fine if the public repository ships those directories under those names; otherwise they dangle.
-- `W132_CLAIMS_REGISTRY.md` contains `file:///Users/tpg436/…` links (not in the PDF; relevant only if that file is published).
+- `W132_CLAIMS_REGISTRY.md` contains `file:///Users/<redacted>/…` links (not in the PDF; relevant only if that file is published).
 - The Lean docstring nits in §4.
 
 ## 6. Item (4): parity with `wave132-docs-ready-stage/docs_ready/`

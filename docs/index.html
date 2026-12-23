@@ -37,7 +37,6 @@
     </p>
     <p class="hero-actions" style="margin:0.85rem 0 1.25rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
       <a href="./monograph-v315.pdf" style="display:inline-block; padding:0.65rem 1.2rem; background:var(--accent); color:#fff; border-radius:var(--radius); font-weight:600; text-decoration:none;">Download Monograph PDF (v31.5, 570 pp.)</a>
-      <span style="font-size:0.88rem; color:var(--muted);">Placeholder link (<code>./monograph-v315.pdf</code>); see repository README for release-asset placement.</span>
     </p>
 
     <div class="callout" style="border-left:4px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0;">
@@ -198,23 +197,23 @@
         <tbody>
           <tr>
             <td><strong>Monograph &amp; write-ups</strong></td>
-            <td>The unified 570-page open monograph (154 references) covering all five theoretical pillars, scope restrictions, explicit retractions, and open problems.</td>
+            <td>Compiled <code>v31.5</code> PDFs (570 pp. unified monograph, standalone Part II, arXiv-clean Part I with LaTeX source tarball; Part II source is not yet included) and release manifest.</td>
           </tr>
           <tr>
             <td><strong>Lean&nbsp;4 formalizations</strong></td>
-            <td>Standalone machine-checked proof modules verifying algebraic, spectral, eigenvalue, and logical cores with declarations audited for axiom dependencies (historical).</td>
+            <td>53 standalone Lean&nbsp;4 modules under <code>lean/modules/</code> (<code>leanprover/lean4:v4.36.0</code>), the rational partition checker (<code>lean/check_g3_800_lean.py</code>), and the module #53 audit ledger.</td>
           </tr>
           <tr>
-            <td><strong>Verification scripts</strong></td>
-            <td>Reproducible Python checks using outward-rounded interval arithmetic (<code>mpmath.iv</code>), high-precision solvers, and counterexample tests.</td>
+            <td><strong>Verification artifacts</strong></td>
+            <td>Shipped JSON/JSONL certificates and checkers in <code>verification/</code> (<code>claims_registry_v32.json</code>, <code>validate_claims_registry.py</code>, <code>g3_800_canonical_tiles.jsonl</code>, <code>g1_ledger_v32.json</code>, <code>w120_repro_g2_quadfix.json</code>, <code>verify_g5_loc_band_repaired.py</code>, <code>w133_ncen_probe.json</code>). Empirical raw-data and full-pipeline scripts are not yet included in the public snapshot.</td>
           </tr>
           <tr>
-            <td><strong>Empirical pipelines</strong></td>
-            <td>Public-data analyses across Kalshi event contracts, Polymarket matched horizons, and SEC EDGAR <code>N-CSR</code> mutual-fund filings.</td>
+            <td><strong>Reviews &amp; prompts</strong></td>
+            <td>Canonical <code>v31.5</code> referee prompt with SHA-256 digest and archived pre-canonical <code>v31.3&ndash;v31.4</code> audit reports in <code>reviews/precanonical-audits-v313-v314/</code>.</td>
           </tr>
           <tr>
             <td><strong>Public companion site</strong></td>
-            <td>This static, tracker-free 5-page summary (<code>docs/</code>) for journalists, economists, and researchers from neighboring fields.</td>
+            <td>This static, tracker-free companion site of 17 HTML pages (<code>docs/</code>) for journalists, economists, and researchers from neighboring fields, including a bundled copy of the 570-page PDF (<code>docs/monograph-v315.pdf</code>).</td>
           </tr>
         </tbody>
       </table>
@@ -240,7 +239,7 @@
     </div>
 
     <h2>Explore the theory</h2>
-    <p class="small-note">Because the top bar only lists the five primary tabs, every page in this companion site (17 pages total) is linked directly below.</p>
+    <p class="small-note">Because the top bar only lists the five primary tabs, every page in this companion site (17 HTML pages total) is linked directly below.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -323,7 +322,7 @@
           </tr>
           <tr>
             <td><strong>Reference pages</strong></td>
-            <td><a href="implications.html"><strong>Quantitative Implications</strong></a></td>
+            <td><a href="implications.html"><strong>Implications</strong></a></td>
             <td>Pricing formulas, comparative statics, and takeaways for investors and regulators.</td>
           </tr>
           <tr>

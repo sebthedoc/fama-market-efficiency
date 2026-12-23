@@ -11,52 +11,55 @@
   "dont_write_bytecode": true,
   "canonical_sources": {
     "g2_quadfix": {
-      "path": "wave120-repro-g2-quadfix/w120_repro_g2_quadfix.json",
+      "path": "verification/w120_repro_g2_quadfix.json",
       "bytes": 9176,
       "sha256": "111595126df7835b8cd9ab9c9a9953bf019ffb587b629fbdc61c3a553cdbbdeb",
       "description": "Independent dps=65 audit of wave117-g2-finamp-quadfix (T4P-G2(1) Hotfix 0)"
     },
     "g3_800": {
-      "path": "wave121-g3-merge-800/w121_g3_800_summary.json",
+      "path": "verification/w121_g3_800_summary.json",
       "bytes": 16220,
       "sha256": "9342a44f83fa1781227c9823f7e04468c8f0cff38e4d8c1f3250990178f974b0",
       "description": "Canonical 800-tile continuum exclusion merge for T4P-G3 on [9/50, 11/50]"
     },
     "g1_ledger_v32": {
-      "path": "wave136-g1-ledger-v32/g1_ledger_v32.json",
+      "path": "verification/g1_ledger_v32.json",
       "bytes": 40149,
       "sha256": "b98cdada646593d58d9a6c9171ee762016235e99b8892eddde55055a5c7a57b1",
       "description": "T4PP-G1 2D Ledger v3.2 (35 disjoint rectangles on [0,1] x [2.05, 30.0])"
     },
     "g5_loc_band_repaired": {
-      "path": "wave143-g5-patch-and-registry/w143_g5_loc_band_repaired.json",
+      "path": "verification/w143_g5_loc_band_repaired.json",
       "bytes": 44423,
       "sha256": "8817cc8b3c16ac74f673923a2a7976f0086622b554ee832c45030b8fea705873",
       "description": "W143 repaired G5 verifier (Carbon W135 M1/M2/P2-G5-3): spectral-projector canonical-Q bound, Regime II UNCONDITIONAL vs Regime I CONDITIONAL_ON_W97_TW35"
     },
     "lean53_g3check": {
-      "path": "wave130-lean-53-g3check/audit_w130_lean53.json",
-      "bytes": 8317,
-      "sha256": "a36f3c8966a58aeccbb82e8f5ba33c8a930c5147e73987a9f344de4ad0b14660",
-      "description": "Lean 4 v4.36.0 module 53 (RationalPartitionG3.lean) audit and mutation check"
+      "path": "lean/audit_w130_lean53.json",
+      "bytes": 7813,
+      "sha256": "58512a87092cf95f1d40e2d70e3aab4907054587c764a87a3bcc749a4a02f1e1",
+      "description": "Lean 4 v4.36.0 module 53 (RationalPartitionG3.lean) audit and mutation check",
+      "public_sanitized_copy": true
     },
     "g4_finiteh_160": {
-      "path": "wave106-repro-w104-g4/w106_repro_w104_g4.json",
+      "path": "verification/w106_repro_w104_g4.json",
       "bytes": 3286,
       "sha256": "4231e6e64c701528129a4651116a0348bee64df2d8d079d2e99e4e0834e986b8",
       "description": "Independent dps=60 reproduction of T4P-G4 finite-horizon H^2 threshold H_{0,star}*=160"
     },
     "g3_ncsr_w99": {
-      "path": "wave99-ncsr-205-merged/w99_ncsr_205_merged.json",
-      "bytes": 1368420,
-      "sha256": "516a55a0bb7a29d7eeacd0826b65dfb7bf2ff1e25f5e2d74110e9c9fe3726204",
-      "description": "Wave 99 merged 205-trust SEC Form N-CSR Broad/Style linkage baseline (Broad 90.32%, Style 76.66%)"
+      "path": "verification/w99_ncsr_205_merged.json",
+      "bytes": 1368228,
+      "sha256": "1697005428c02fefbfa78a74bbdef96ccf2767279805071e8bf6ef4b9c7b2b93",
+      "description": "Wave 99 merged 205-trust SEC Form N-CSR Broad/Style linkage baseline (Broad 90.32%, Style 76.66%)",
+      "public_sanitized_copy": true
     },
     "g3_ncen_w133": {
-      "path": "wave133-t5-ncen-probe/w133_ncen_probe.json",
-      "bytes": 35913,
-      "sha256": "1e7280a5b7637fdea12e0120ee56cf5a57751862cd7938bfc3a48f18261b4c74",
-      "description": "Wave 133 offline SEC Form N-CEN & N-PORT-P gap probe (verdict NO; 0/296 othInd)"
+      "path": "verification/w133_ncen_probe.json",
+      "bytes": 35577,
+      "sha256": "f78ecad1993785e9ff0efe87d83c83ed935d7c688b5cdfb719b364ebe4e19077",
+      "description": "Wave 133 offline SEC Form N-CEN & N-PORT-P gap probe (verdict NO; 0/296 othInd)",
+      "public_sanitized_copy": true
     }
   },
   "claims": [
@@ -91,26 +94,106 @@
         "hs_comb_ub_match": true
       },
       "source_bindings": [
-        { "source_id": "g2_quadfix", "json_path": "z_B_star_ref", "claim_field": "z_B_star_ref" },
-        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_w117_L1_iv.a", "claim_field": "z_fin_w117_L1_lb" },
-        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_w117_L1_margin", "claim_field": "z_fin_w117_L1_margin" },
-        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_true_L2_iv.a", "claim_field": "z_fin_true_L2_lb" },
-        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_true_L2_margin", "claim_field": "z_fin_true_L2_margin" },
-        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_true_L2_ch1pt_lb", "claim_field": "z_fin_true_L2_ch1pt_lb" },
-        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_true_L2_ch1pt_margin", "claim_field": "z_fin_true_L2_ch1pt_margin" },
-        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_Linf_iv.a", "claim_field": "z_fin_Linf_lb" },
-        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_Linf_margin", "claim_field": "z_fin_Linf_margin" },
-        { "source_id": "g2_quadfix", "json_path": "checks_2_sylvester_and_cross.dG_cross_ub_w117_L1", "claim_field": "dG_cross_ub_w117_L1" },
-        { "source_id": "g2_quadfix", "json_path": "checks_2_sylvester_and_cross.dG_cross_ub_true_L2", "claim_field": "dG_cross_ub_true_L2" },
-        { "source_id": "g2_quadfix", "json_path": "checks_2_sylvester_and_cross.dG_cross_ub_Linf", "claim_field": "dG_cross_ub_Linf" },
-        { "source_id": "g2_quadfix", "json_path": "checks_1_exact_2pole.quad_loss_iv.a", "claim_field": "quad_loss_iv_a" },
-        { "source_id": "g2_quadfix", "json_path": "checks_4_tails_and_novikov.novikov_400_boxes_max_r_ub", "claim_field": "novikov_400_boxes_max_r_ub" },
-        { "source_id": "g2_quadfix", "json_path": "checks_4_tails_and_novikov.novikov_400_boxes_min_1_minus_r2_lb", "claim_field": "novikov_400_boxes_min_1_minus_r2_lb" },
-        { "source_id": "g2_quadfix", "json_path": "checks_4_tails_and_novikov.novikov_holds", "claim_field": "novikov_holds" },
-        { "source_id": "g2_quadfix", "json_path": "checks_3_split_normal_and_hs_sum.all_split_normal_sound", "claim_field": "all_split_normal_sound" },
-        { "source_id": "g2_quadfix", "json_path": "checks_4_tails_and_novikov.e_tail_ub_sound", "claim_field": "e_tail_ub_sound" },
-        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.clears_zB_star_all_variants", "claim_field": "clears_zB_star_all_variants" },
-        { "source_id": "g2_quadfix", "json_path": "checks_3_split_normal_and_hs_sum.hs_comb_ub_match", "claim_field": "hs_comb_ub_match" }
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "z_B_star_ref",
+          "claim_field": "z_B_star_ref"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_5_core_inequalities.z_fin_w117_L1_iv.a",
+          "claim_field": "z_fin_w117_L1_lb"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_5_core_inequalities.z_fin_w117_L1_margin",
+          "claim_field": "z_fin_w117_L1_margin"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_5_core_inequalities.z_fin_true_L2_iv.a",
+          "claim_field": "z_fin_true_L2_lb"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_5_core_inequalities.z_fin_true_L2_margin",
+          "claim_field": "z_fin_true_L2_margin"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_5_core_inequalities.z_fin_true_L2_ch1pt_lb",
+          "claim_field": "z_fin_true_L2_ch1pt_lb"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_5_core_inequalities.z_fin_true_L2_ch1pt_margin",
+          "claim_field": "z_fin_true_L2_ch1pt_margin"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_5_core_inequalities.z_fin_Linf_iv.a",
+          "claim_field": "z_fin_Linf_lb"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_5_core_inequalities.z_fin_Linf_margin",
+          "claim_field": "z_fin_Linf_margin"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_2_sylvester_and_cross.dG_cross_ub_w117_L1",
+          "claim_field": "dG_cross_ub_w117_L1"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_2_sylvester_and_cross.dG_cross_ub_true_L2",
+          "claim_field": "dG_cross_ub_true_L2"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_2_sylvester_and_cross.dG_cross_ub_Linf",
+          "claim_field": "dG_cross_ub_Linf"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_1_exact_2pole.quad_loss_iv.a",
+          "claim_field": "quad_loss_iv_a"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_4_tails_and_novikov.novikov_400_boxes_max_r_ub",
+          "claim_field": "novikov_400_boxes_max_r_ub"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_4_tails_and_novikov.novikov_400_boxes_min_1_minus_r2_lb",
+          "claim_field": "novikov_400_boxes_min_1_minus_r2_lb"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_4_tails_and_novikov.novikov_holds",
+          "claim_field": "novikov_holds"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_3_split_normal_and_hs_sum.all_split_normal_sound",
+          "claim_field": "all_split_normal_sound"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_4_tails_and_novikov.e_tail_ub_sound",
+          "claim_field": "e_tail_ub_sound"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_5_core_inequalities.clears_zB_star_all_variants",
+          "claim_field": "clears_zB_star_all_variants"
+        },
+        {
+          "source_id": "g2_quadfix",
+          "json_path": "checks_3_split_normal_and_hs_sum.hs_comb_ub_match",
+          "claim_field": "hs_comb_ub_match"
+        }
       ],
       "open_obligations": [
         "F1_MINOR_TERM3_CROSS_L1_VS_L2: upstream verify_g2_quadfix.py:209 uses L^1 mean f1(aH)=0.136061 instead of true Cauchy-Schwarz L^2 norm f2(aH)=0.155248 (non-fatal; margin shifts from +5.886e-5 to +5.860e-5).",
@@ -158,34 +241,146 @@
         "canonical_jsonl_sha256": "b1ef5d23d8d894c98e1096ebdd1b8e4b038037707c24ef31cb33e444490ac699"
       },
       "source_bindings": [
-        { "source_id": "g3_800", "json_path": "certificate_id", "claim_field": "certificate_id" },
-        { "source_id": "g3_800", "json_path": "domain_exact", "claim_field": "domain_exact" },
-        { "source_id": "g3_800", "json_path": "dv_exact", "claim_field": "dv_exact" },
-        { "source_id": "g3_800", "json_path": "chain_verification.covered_measure_exact", "claim_field": "covered_measure_exact" },
-        { "source_id": "g3_800", "json_path": "chain_verification.gap_measure_exact", "claim_field": "gap_measure_exact" },
-        { "source_id": "g3_800", "json_path": "chain_verification.n_tiles", "claim_field": "n_tiles" },
-        { "source_id": "g3_800", "json_path": "chain_verification.n_gaps", "claim_field": "n_gaps" },
-        { "source_id": "g3_800", "json_path": "chain_verification.n_failed", "claim_field": "n_failed" },
-        { "source_id": "g3_800", "json_path": "chain_verification.total_OPEN", "claim_field": "total_OPEN" },
-        { "source_id": "g3_800", "json_path": "deduplication.total_raw_rows_read", "claim_field": "total_raw_rows_read" },
-        { "source_id": "g3_800", "json_path": "deduplication.total_duplicates_dropped", "claim_field": "total_duplicates_dropped" },
-        { "source_id": "g3_800", "json_path": "deduplication.n_non_timing_field_diffs", "claim_field": "n_non_timing_field_diffs" },
-        { "source_id": "g3_800", "json_path": "worst_case_margins.max_D_ub_b.value", "claim_field": "max_D_ub_b" },
-        { "source_id": "g3_800", "json_path": "worst_case_margins.max_D_ub_b.v_lo_frac", "claim_field": "max_D_ub_b_v_lo_frac" },
-        { "source_id": "g3_800", "json_path": "worst_case_margins.max_D_ub_b.v_hi_frac", "claim_field": "max_D_ub_b_v_hi_frac" },
-        { "source_id": "g3_800", "json_path": "worst_case_margins.max_rho.value", "claim_field": "max_rho" },
-        { "source_id": "g3_800", "json_path": "worst_case_margins.min_det_rem.value", "claim_field": "min_det_rem" },
-        { "source_id": "g3_800", "json_path": "worst_case_margins.max_HLL.value", "claim_field": "max_HLL" },
-        { "source_id": "g3_800", "json_path": "worst_case_margins.max_HII.value", "claim_field": "max_HII" },
-        { "source_id": "g3_800", "json_path": "worst_case_margins.min_detH.value", "claim_field": "min_detH" },
-        { "source_id": "g3_800", "json_path": "totals.total_h_leaves", "claim_field": "total_h_leaves" },
-        { "source_id": "g3_800", "json_path": "totals.total_c_leaves", "claim_field": "total_c_leaves" },
-        { "source_id": "g3_800", "json_path": "totals.c_category_totals.D_NEG", "claim_field": "c_D_NEG" },
-        { "source_id": "g3_800", "json_path": "totals.c_category_totals.INFEAS_P", "claim_field": "c_INFEAS_P" },
-        { "source_id": "g3_800", "json_path": "totals.c_category_totals.INFEAS_SIG", "claim_field": "c_INFEAS_SIG" },
-        { "source_id": "g3_800", "json_path": "totals.c_category_totals.OPEN", "claim_field": "c_OPEN" },
-        { "source_id": "g3_800", "json_path": "totals.c_category_totals.PROFIT_BELOW_B", "claim_field": "c_PROFIT_BELOW_B" },
-        { "source_id": "g3_800", "json_path": "outputs.canonical_jsonl_sha256", "claim_field": "canonical_jsonl_sha256" }
+        {
+          "source_id": "g3_800",
+          "json_path": "certificate_id",
+          "claim_field": "certificate_id"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "domain_exact",
+          "claim_field": "domain_exact"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "dv_exact",
+          "claim_field": "dv_exact"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "chain_verification.covered_measure_exact",
+          "claim_field": "covered_measure_exact"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "chain_verification.gap_measure_exact",
+          "claim_field": "gap_measure_exact"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "chain_verification.n_tiles",
+          "claim_field": "n_tiles"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "chain_verification.n_gaps",
+          "claim_field": "n_gaps"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "chain_verification.n_failed",
+          "claim_field": "n_failed"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "chain_verification.total_OPEN",
+          "claim_field": "total_OPEN"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "deduplication.total_raw_rows_read",
+          "claim_field": "total_raw_rows_read"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "deduplication.total_duplicates_dropped",
+          "claim_field": "total_duplicates_dropped"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "deduplication.n_non_timing_field_diffs",
+          "claim_field": "n_non_timing_field_diffs"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "worst_case_margins.max_D_ub_b.value",
+          "claim_field": "max_D_ub_b"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "worst_case_margins.max_D_ub_b.v_lo_frac",
+          "claim_field": "max_D_ub_b_v_lo_frac"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "worst_case_margins.max_D_ub_b.v_hi_frac",
+          "claim_field": "max_D_ub_b_v_hi_frac"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "worst_case_margins.max_rho.value",
+          "claim_field": "max_rho"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "worst_case_margins.min_det_rem.value",
+          "claim_field": "min_det_rem"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "worst_case_margins.max_HLL.value",
+          "claim_field": "max_HLL"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "worst_case_margins.max_HII.value",
+          "claim_field": "max_HII"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "worst_case_margins.min_detH.value",
+          "claim_field": "min_detH"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "totals.total_h_leaves",
+          "claim_field": "total_h_leaves"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "totals.total_c_leaves",
+          "claim_field": "total_c_leaves"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "totals.c_category_totals.D_NEG",
+          "claim_field": "c_D_NEG"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "totals.c_category_totals.INFEAS_P",
+          "claim_field": "c_INFEAS_P"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "totals.c_category_totals.INFEAS_SIG",
+          "claim_field": "c_INFEAS_SIG"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "totals.c_category_totals.OPEN",
+          "claim_field": "c_OPEN"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "totals.c_category_totals.PROFIT_BELOW_B",
+          "claim_field": "c_PROFIT_BELOW_B"
+        },
+        {
+          "source_id": "g3_800",
+          "json_path": "outputs.canonical_jsonl_sha256",
+          "claim_field": "canonical_jsonl_sha256"
+        }
       ],
       "open_obligations": [
         "18 of 22 dropped duplicate overlap tiles between wave95 and m5-g3-g1 differ slightly in max_D_ub_b (all pass and match endpoints)."
@@ -225,27 +420,111 @@
         "tail_085_100_30_inf_all_FEAS": true
       },
       "source_bindings": [
-        { "source_id": "g1_ledger_v32", "json_path": "verification.n_rectangles", "claim_field": "n_rectangles" },
-        { "source_id": "g1_ledger_v32", "json_path": "verification.n_pairs_checked", "claim_field": "n_pairs_checked" },
-        { "source_id": "g1_ledger_v32", "json_path": "verification.n_overlaps", "claim_field": "n_overlaps" },
-        { "source_id": "g1_ledger_v32", "json_path": "verification.exact_area_sum", "claim_field": "exact_area_sum" },
-        { "source_id": "g1_ledger_v32", "json_path": "verification.exact_geometry_conserved", "claim_field": "exact_geometry_conserved" },
-        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.area_total", "claim_field": "area_total" },
-        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.area_feas", "claim_field": "area_feas" },
-        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.area_infeas", "claim_field": "area_infeas" },
-        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.area_definite_sign", "claim_field": "area_definite_sign" },
-        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.area_collar_ift", "claim_field": "area_collar_ift" },
-        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.area_open", "claim_field": "area_open" },
-        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.frac_feas", "claim_field": "frac_feas" },
-        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.frac_infeas", "claim_field": "frac_infeas" },
-        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.frac_definite_sign", "claim_field": "frac_definite_sign" },
-        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.frac_collar_ift", "claim_field": "frac_collar_ift" },
-        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.frac_open", "claim_field": "frac_open" },
-        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.frac_certified_non_open", "claim_field": "frac_certified_non_open" },
-        { "source_id": "g1_ledger_v32", "json_path": "verification.strictly_better_than_v2_on_both_metrics", "claim_field": "strictly_better_than_v2_on_both_metrics" },
-        { "source_id": "g1_ledger_v32", "json_path": "verification.strictly_better_than_v3_on_both_metrics", "claim_field": "strictly_better_than_v3_on_both_metrics" },
-        { "source_id": "g1_ledger_v32", "json_path": "verification.strictly_better_than_v31_on_both_metrics", "claim_field": "strictly_better_than_v31_on_both_metrics" },
-        { "source_id": "g1_ledger_v32", "json_path": "tail_0.85_1.00_x_30.0_inf.all_certified_FEAS", "claim_field": "tail_085_100_30_inf_all_FEAS" }
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "verification.n_rectangles",
+          "claim_field": "n_rectangles"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "verification.n_pairs_checked",
+          "claim_field": "n_pairs_checked"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "verification.n_overlaps",
+          "claim_field": "n_overlaps"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "verification.exact_area_sum",
+          "claim_field": "exact_area_sum"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "verification.exact_geometry_conserved",
+          "claim_field": "exact_geometry_conserved"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "global_summary_0_1_x_2.05_30.0.area_total",
+          "claim_field": "area_total"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "global_summary_0_1_x_2.05_30.0.area_feas",
+          "claim_field": "area_feas"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "global_summary_0_1_x_2.05_30.0.area_infeas",
+          "claim_field": "area_infeas"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "global_summary_0_1_x_2.05_30.0.area_definite_sign",
+          "claim_field": "area_definite_sign"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "global_summary_0_1_x_2.05_30.0.area_collar_ift",
+          "claim_field": "area_collar_ift"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "global_summary_0_1_x_2.05_30.0.area_open",
+          "claim_field": "area_open"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "global_summary_0_1_x_2.05_30.0.frac_feas",
+          "claim_field": "frac_feas"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "global_summary_0_1_x_2.05_30.0.frac_infeas",
+          "claim_field": "frac_infeas"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "global_summary_0_1_x_2.05_30.0.frac_definite_sign",
+          "claim_field": "frac_definite_sign"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "global_summary_0_1_x_2.05_30.0.frac_collar_ift",
+          "claim_field": "frac_collar_ift"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "global_summary_0_1_x_2.05_30.0.frac_open",
+          "claim_field": "frac_open"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "global_summary_0_1_x_2.05_30.0.frac_certified_non_open",
+          "claim_field": "frac_certified_non_open"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "verification.strictly_better_than_v2_on_both_metrics",
+          "claim_field": "strictly_better_than_v2_on_both_metrics"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "verification.strictly_better_than_v3_on_both_metrics",
+          "claim_field": "strictly_better_than_v3_on_both_metrics"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "verification.strictly_better_than_v31_on_both_metrics",
+          "claim_field": "strictly_better_than_v31_on_both_metrics"
+        },
+        {
+          "source_id": "g1_ledger_v32",
+          "json_path": "tail_0.85_1.00_x_30.0_inf.all_certified_FEAS",
+          "claim_field": "tail_085_100_30_inf_all_FEAS"
+        }
       ],
       "open_obligations": [
         "Residual OPEN area = 0.2588470792467653 (0.9261076180564055%).",
@@ -293,30 +572,126 @@
         "regime_I_worst_dUB_per_eps_hi": "0.0001715957526226359"
       },
       "source_bindings": [
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap1_common_continuation_3cyc.L_on_single", "claim_field": "L_on_single" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap1_common_continuation_3cyc.L_on_3cyc_clip_rem", "claim_field": "L_on_3cyc_clip_rem" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap1_common_continuation_3cyc.T_ab_3cyc", "claim_field": "T_ab_3cyc" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "regime_II_status", "claim_field": "regime_II_status" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "regime_I_status", "claim_field": "regime_I_status" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "canonical_Q_spectral_projector_repair.tv_to_care_2x_factor_applied", "claim_field": "tv_to_care_2x_factor_applied" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "canonical_Q_spectral_projector_repair.strict_cs_updated_to_64_256", "claim_field": "strict_cs_updated_to_64_256" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap1_common_continuation_3cyc.regime_II_eps_2e13.drift_disc_lt_1p608e_17", "claim_field": "drift_disc_lt_1p608e_17" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap1_common_continuation_3cyc.regime_II_eps_2e13.UB_W5_L4_strictly_below_ceiling", "claim_field": "UB_W5_L4_strictly_below_ceiling" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap1_common_continuation_3cyc.regime_II_eps_2e13.nov_L8_surr_sqrt_hi", "claim_field": "nov_L8_surr_sqrt_hi" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "canonical_Q_spectral_projector_repair.at_eps_2e13_drift_disc_ab_hi", "claim_field": "at_eps_2e13_drift_disc_ab_hi" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "canonical_Q_spectral_projector_repair.at_eps_2e13_tv_init_at_a_hi", "claim_field": "at_eps_2e13_tv_init_at_a_hi" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "canonical_Q_spectral_projector_repair.at_eps_2e13_total_loc_penalty_hi", "claim_field": "at_eps_2e13_total_loc_penalty_hi" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_II_band.band_lo_rat", "claim_field": "regime_II_band_lo_rat" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_II_band.band_hi_rat", "claim_field": "regime_II_band_hi_rat" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_II_band.n_boxes", "claim_field": "regime_II_n_boxes" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_II_band.all_boxes_pass", "claim_field": "regime_II_all_boxes_pass" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_II_band.worst_dUB_per_eps_hi", "claim_field": "regime_II_worst_dUB_per_eps_hi" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_I_band.band_lo_rat", "claim_field": "regime_I_band_lo_rat" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_I_band.band_hi_rat", "claim_field": "regime_I_band_hi_rat" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_I_band.n_boxes", "claim_field": "regime_I_n_boxes" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_I_band.n_boxes_pass", "claim_field": "regime_I_n_boxes_pass" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_I_band.all_boxes_pass", "claim_field": "regime_I_all_boxes_pass" },
-        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_I_band.worst_dUB_per_eps_hi", "claim_field": "regime_I_worst_dUB_per_eps_hi" }
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap1_common_continuation_3cyc.L_on_single",
+          "claim_field": "L_on_single"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap1_common_continuation_3cyc.L_on_3cyc_clip_rem",
+          "claim_field": "L_on_3cyc_clip_rem"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap1_common_continuation_3cyc.T_ab_3cyc",
+          "claim_field": "T_ab_3cyc"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "regime_II_status",
+          "claim_field": "regime_II_status"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "regime_I_status",
+          "claim_field": "regime_I_status"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "canonical_Q_spectral_projector_repair.tv_to_care_2x_factor_applied",
+          "claim_field": "tv_to_care_2x_factor_applied"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "canonical_Q_spectral_projector_repair.strict_cs_updated_to_64_256",
+          "claim_field": "strict_cs_updated_to_64_256"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap1_common_continuation_3cyc.regime_II_eps_2e13.drift_disc_lt_1p608e_17",
+          "claim_field": "drift_disc_lt_1p608e_17"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap1_common_continuation_3cyc.regime_II_eps_2e13.UB_W5_L4_strictly_below_ceiling",
+          "claim_field": "UB_W5_L4_strictly_below_ceiling"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap1_common_continuation_3cyc.regime_II_eps_2e13.nov_L8_surr_sqrt_hi",
+          "claim_field": "nov_L8_surr_sqrt_hi"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "canonical_Q_spectral_projector_repair.at_eps_2e13_drift_disc_ab_hi",
+          "claim_field": "at_eps_2e13_drift_disc_ab_hi"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "canonical_Q_spectral_projector_repair.at_eps_2e13_tv_init_at_a_hi",
+          "claim_field": "at_eps_2e13_tv_init_at_a_hi"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "canonical_Q_spectral_projector_repair.at_eps_2e13_total_loc_penalty_hi",
+          "claim_field": "at_eps_2e13_total_loc_penalty_hi"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap2_continuous_band_enclosure.regime_II_band.band_lo_rat",
+          "claim_field": "regime_II_band_lo_rat"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap2_continuous_band_enclosure.regime_II_band.band_hi_rat",
+          "claim_field": "regime_II_band_hi_rat"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap2_continuous_band_enclosure.regime_II_band.n_boxes",
+          "claim_field": "regime_II_n_boxes"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap2_continuous_band_enclosure.regime_II_band.all_boxes_pass",
+          "claim_field": "regime_II_all_boxes_pass"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap2_continuous_band_enclosure.regime_II_band.worst_dUB_per_eps_hi",
+          "claim_field": "regime_II_worst_dUB_per_eps_hi"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap2_continuous_band_enclosure.regime_I_band.band_lo_rat",
+          "claim_field": "regime_I_band_lo_rat"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap2_continuous_band_enclosure.regime_I_band.band_hi_rat",
+          "claim_field": "regime_I_band_hi_rat"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap2_continuous_band_enclosure.regime_I_band.n_boxes",
+          "claim_field": "regime_I_n_boxes"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap2_continuous_band_enclosure.regime_I_band.n_boxes_pass",
+          "claim_field": "regime_I_n_boxes_pass"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap2_continuous_band_enclosure.regime_I_band.all_boxes_pass",
+          "claim_field": "regime_I_all_boxes_pass"
+        },
+        {
+          "source_id": "g5_loc_band_repaired",
+          "json_path": "gap2_continuous_band_enclosure.regime_I_band.worst_dUB_per_eps_hi",
+          "claim_field": "regime_I_worst_dUB_per_eps_hi"
+        }
       ],
       "open_obligations": [
         "Regime I [0.8e-11, 1.2e-11] is CONDITIONAL_ON_W97_TW35 (depends on unproved Wave-97 Tw=3.5s tail weight and fails unconditionally under open-loop L_off=26.0 canonical-Q washout bound)."
@@ -361,29 +736,121 @@
         "overall_status": "PASS"
       },
       "source_bindings": [
-        { "source_id": "lean53_g3check", "json_path": "module_number", "claim_field": "module_number" },
-        { "source_id": "lean53_g3check", "json_path": "module_file", "claim_field": "module_file" },
-        { "source_id": "lean53_g3check", "json_path": "file_stats.sha256", "claim_field": "module_sha256" },
-        { "source_id": "lean53_g3check", "json_path": "toolchain", "claim_field": "toolchain" },
-        { "source_id": "lean53_g3check", "json_path": "compile.ok", "claim_field": "compile_ok" },
-        { "source_id": "lean53_g3check", "json_path": "hygiene.ok", "claim_field": "hygiene_ok" },
-        { "source_id": "lean53_g3check", "json_path": "axioms.all_clean", "claim_field": "axioms_all_clean" },
-        { "source_id": "lean53_g3check", "json_path": "axioms.total_theorems", "claim_field": "total_theorems" },
-        { "source_id": "lean53_g3check", "json_path": "axioms.audited_theorems", "claim_field": "audited_theorems" },
-        { "source_id": "lean53_g3check", "json_path": "lean_mutations.killed", "claim_field": "lean_mutations_killed" },
-        { "source_id": "lean53_g3check", "json_path": "lean_mutations.total", "claim_field": "lean_mutations_total" },
-        { "source_id": "lean53_g3check", "json_path": "python_driver.source_sha256", "claim_field": "python_driver_source_sha256" },
-        { "source_id": "lean53_g3check", "json_path": "python_driver.n_tiles", "claim_field": "python_driver_n_tiles" },
-        { "source_id": "lean53_g3check", "json_path": "python_driver.checkChain_pass", "claim_field": "python_driver_checkChain_pass" },
-        { "source_id": "lean53_g3check", "json_path": "python_driver.sumWidths", "claim_field": "python_driver_sumWidths" },
-        { "source_id": "lean53_g3check", "json_path": "python_driver.gapMeasure", "claim_field": "python_driver_gapMeasure" },
-        { "source_id": "lean53_g3check", "json_path": "python_driver.worst_tile.index", "claim_field": "python_driver_worst_tile_index" },
-        { "source_id": "lean53_g3check", "json_path": "python_driver.worst_tile.lo_frac", "claim_field": "python_driver_worst_tile_lo_frac" },
-        { "source_id": "lean53_g3check", "json_path": "python_driver.worst_tile.hi_frac", "claim_field": "python_driver_worst_tile_hi_frac" },
-        { "source_id": "lean53_g3check", "json_path": "python_driver.worst_tile.max_D_ub_b_str", "claim_field": "python_driver_worst_tile_margin_str" },
-        { "source_id": "lean53_g3check", "json_path": "python_driver.python_mutations_killed", "claim_field": "python_mutations_killed" },
-        { "source_id": "lean53_g3check", "json_path": "python_driver.python_mutations_total", "claim_field": "python_mutations_total" },
-        { "source_id": "lean53_g3check", "json_path": "overall_status", "claim_field": "overall_status" }
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "module_number",
+          "claim_field": "module_number"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "module_file",
+          "claim_field": "module_file"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "file_stats.sha256",
+          "claim_field": "module_sha256"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "toolchain",
+          "claim_field": "toolchain"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "compile.ok",
+          "claim_field": "compile_ok"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "hygiene.ok",
+          "claim_field": "hygiene_ok"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "axioms.all_clean",
+          "claim_field": "axioms_all_clean"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "axioms.total_theorems",
+          "claim_field": "total_theorems"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "axioms.audited_theorems",
+          "claim_field": "audited_theorems"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "lean_mutations.killed",
+          "claim_field": "lean_mutations_killed"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "lean_mutations.total",
+          "claim_field": "lean_mutations_total"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "python_driver.source_sha256",
+          "claim_field": "python_driver_source_sha256"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "python_driver.n_tiles",
+          "claim_field": "python_driver_n_tiles"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "python_driver.checkChain_pass",
+          "claim_field": "python_driver_checkChain_pass"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "python_driver.sumWidths",
+          "claim_field": "python_driver_sumWidths"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "python_driver.gapMeasure",
+          "claim_field": "python_driver_gapMeasure"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "python_driver.worst_tile.index",
+          "claim_field": "python_driver_worst_tile_index"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "python_driver.worst_tile.lo_frac",
+          "claim_field": "python_driver_worst_tile_lo_frac"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "python_driver.worst_tile.hi_frac",
+          "claim_field": "python_driver_worst_tile_hi_frac"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "python_driver.worst_tile.max_D_ub_b_str",
+          "claim_field": "python_driver_worst_tile_margin_str"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "python_driver.python_mutations_killed",
+          "claim_field": "python_mutations_killed"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "python_driver.python_mutations_total",
+          "claim_field": "python_mutations_total"
+        },
+        {
+          "source_id": "lean53_g3check",
+          "json_path": "overall_status",
+          "claim_field": "overall_status"
+        }
       ],
       "open_obligations": [],
       "retired_supersessions": [],
@@ -407,13 +874,41 @@
         "inflated_OPEN": 0
       },
       "source_bindings": [
-        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.H0_star_unconditional", "claim_field": "H0_star_unconditional" },
-        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.max_outer_D_ub_159_b", "claim_field": "max_outer_D_ub_159_b" },
-        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.max_outer_D_ub_160_b", "claim_field": "max_outer_D_ub_160_b" },
-        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.r_loc", "claim_field": "r_loc" },
-        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.inflated_lam_min_negH_160_exact", "claim_field": "inflated_lam_min_negH_160_exact" },
-        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.inflated_leaves", "claim_field": "inflated_leaves" },
-        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.OPEN", "claim_field": "inflated_OPEN" }
+        {
+          "source_id": "g4_finiteh_160",
+          "json_path": "H2_O3_exact_cross_term.H0_star_unconditional",
+          "claim_field": "H0_star_unconditional"
+        },
+        {
+          "source_id": "g4_finiteh_160",
+          "json_path": "H2_O3_exact_cross_term.max_outer_D_ub_159_b",
+          "claim_field": "max_outer_D_ub_159_b"
+        },
+        {
+          "source_id": "g4_finiteh_160",
+          "json_path": "H2_O3_exact_cross_term.max_outer_D_ub_160_b",
+          "claim_field": "max_outer_D_ub_160_b"
+        },
+        {
+          "source_id": "g4_finiteh_160",
+          "json_path": "H2_O3_exact_cross_term.r_loc",
+          "claim_field": "r_loc"
+        },
+        {
+          "source_id": "g4_finiteh_160",
+          "json_path": "H2_O3_exact_cross_term.inflated_lam_min_negH_160_exact",
+          "claim_field": "inflated_lam_min_negH_160_exact"
+        },
+        {
+          "source_id": "g4_finiteh_160",
+          "json_path": "H2_O3_exact_cross_term.inflated_leaves",
+          "claim_field": "inflated_leaves"
+        },
+        {
+          "source_id": "g4_finiteh_160",
+          "json_path": "H2_O3_exact_cross_term.OPEN",
+          "claim_field": "inflated_OPEN"
+        }
       ],
       "open_obligations": [],
       "retired_supersessions": [
@@ -441,15 +936,51 @@
         "ncen_verdict": "NO (by SEC form schema)"
       },
       "source_bindings": [
-        { "source_id": "g3_ncsr_w99", "json_path": "linkage_summary.n_rows_total", "claim_field": "n_rows_total" },
-        { "source_id": "g3_ncsr_w99", "json_path": "linkage_summary.broad_w99_merged_linked", "claim_field": "broad_w99_merged_linked" },
-        { "source_id": "g3_ncsr_w99", "json_path": "linkage_summary.broad_w99_merged_pct", "claim_field": "broad_w99_merged_pct" },
-        { "source_id": "g3_ncsr_w99", "json_path": "linkage_summary.style_w99_merged_linked", "claim_field": "style_w99_merged_linked" },
-        { "source_id": "g3_ncsr_w99", "json_path": "linkage_summary.style_w99_merged_pct", "claim_field": "style_w99_merged_pct" },
-        { "source_id": "g3_ncen_w133", "json_path": "w61_cached_nport_xml_audit.n_xml_files", "claim_field": "n_xml_files" },
-        { "source_id": "g3_ncen_w133", "json_path": "w61_cached_nport_xml_audit.return_info_oth_ind_hits", "claim_field": "return_info_oth_ind_hits" },
-        { "source_id": "g3_ncen_w133", "json_path": "deterministic_assessment.can_nport_p_resolve_multibench_tsr.verdict", "claim_field": "nport_p_verdict" },
-        { "source_id": "g3_ncen_w133", "json_path": "deterministic_assessment.can_ncen_resolve_multibench_tsr.verdict", "claim_field": "ncen_verdict" }
+        {
+          "source_id": "g3_ncsr_w99",
+          "json_path": "linkage_summary.n_rows_total",
+          "claim_field": "n_rows_total"
+        },
+        {
+          "source_id": "g3_ncsr_w99",
+          "json_path": "linkage_summary.broad_w99_merged_linked",
+          "claim_field": "broad_w99_merged_linked"
+        },
+        {
+          "source_id": "g3_ncsr_w99",
+          "json_path": "linkage_summary.broad_w99_merged_pct",
+          "claim_field": "broad_w99_merged_pct"
+        },
+        {
+          "source_id": "g3_ncsr_w99",
+          "json_path": "linkage_summary.style_w99_merged_linked",
+          "claim_field": "style_w99_merged_linked"
+        },
+        {
+          "source_id": "g3_ncsr_w99",
+          "json_path": "linkage_summary.style_w99_merged_pct",
+          "claim_field": "style_w99_merged_pct"
+        },
+        {
+          "source_id": "g3_ncen_w133",
+          "json_path": "w61_cached_nport_xml_audit.n_xml_files",
+          "claim_field": "n_xml_files"
+        },
+        {
+          "source_id": "g3_ncen_w133",
+          "json_path": "w61_cached_nport_xml_audit.return_info_oth_ind_hits",
+          "claim_field": "return_info_oth_ind_hits"
+        },
+        {
+          "source_id": "g3_ncen_w133",
+          "json_path": "deterministic_assessment.can_nport_p_resolve_multibench_tsr.verdict",
+          "claim_field": "nport_p_verdict"
+        },
+        {
+          "source_id": "g3_ncen_w133",
+          "json_path": "deterministic_assessment.can_ncen_resolve_multibench_tsr.verdict",
+          "claim_field": "ncen_verdict"
+        }
       ],
       "open_obligations": [
         "W133 offline Item C.3(b)/C.7 assessment confirms N-CEN and N-PORT-P XMLs cannot resolve multi-broad TSR tables to 95%; Form 485BPOS/497 (N-1A Item 4(b)(2)) is the deterministic public SEC path for the 999 multi-broad rows."

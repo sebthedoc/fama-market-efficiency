@@ -3,41 +3,34 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Duncan–Kailath Causal Beta Reduction & Lyapunov Fisher-Rate Core (Lean Module #45)
+# Duncan–Kailath Causal Beta Reduction & Lyapunov Fisher-Rate Core (Lean Module #45, Wave 99 Patched)
 
 Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the algebraic
-cores for `T4PP-G1` and `T4PP-G2`:
+cores for `T4PP-G1` and `T4PP-G2`.
 
-1. **Causal vs. Two-Sided Smoother β Ratio Reduction (`T4PP-G1`):**
-   - Exact Pythagorean decomposition `β_two_sided² = β_causal² + β_future²`.
-   - Inequality `β_causal² ≤ β_two_sided²` (strict when `β_future ≠ 0`).
-   - Exact ratio contraction `β_causal / α ≤ β_two_sided / α` for `α > 0`.
-   - Causal share + future share = 1.
-   - Witness 5 anchors (`β_1p_causal ≈ 0.306873`, `β_1p_twosided ≈ 0.859109`,
-     `α_1p ≈ 0.420599`): future share `> 87.2%` and `β_twosided / β_causal > 2.79`.
+**Wave 99 Patch Summary (fixing semantic bridge defect H1 & minor anchor L4 from `W99_BRIDGE_LEAN_43_45.md`):**
+- **H1 (HIGH):** Replaced the erroneous lower-triangular Lyapunov system
+  (`A = [[-d, 0], [-b_v k', -d]]`, which gave `i_Q(1) = 0.292548335268533`) with the
+  exact **diagonal** drift matrix `A = diag(-a, -d(V))` from
+  `W95_DGP_CAUSAL_CTFILTER.md` §4.1 and §5:
+  - `S₁₁ = σ_z² k² / (2 a)`
+  - `S₁₂ = σ_z² k k' / (a + d)`
+  - `S₂₂ = σ_z² (k')² / (2 d)`
+  - `i_Q(V) = (b_v² / σ_z²) S₂₂ = b_v² (k')² / (2 d) = (d')² / (2 d) = γ² / (8 d³)`.
+  - Added exact W95 §5 theorems `duncan_kailath_lyapunov_rate` and
+    `q_invisible_iff_zero_rate`.
+  - Added `w5_duncan_kailath_iQ_bracket` certifying Witness 5
+    `i_Q(1) = 60500 / 103823 ≈ 0.582722518131820502` (matching W95 & JSON to 18+ digits).
+- **L4:** Updated `w5_beta_1p_causal` from `306872826615 / 1e12` to
+  `306872826601 / 1e12` (matching `w95_dgp_causal_ctfilter.json`
+  `0.306872826600999566` to 12 rounded digits).
+- **L5 bonus:** Added `alpha_neg_unique_interior_max` from `W95_DGP_CAUSAL_CTFILTER.md` §5.
 
-2. **Conditional Kalman–Bucy Riccati Equation & 2×2 Lyapunov Fisher Rate (`T4PP-G2`):**
-   - Closed-form steady-state variance
-     `riccatiP a σ_z b_v Σ V = (-a σ_z² + σ_z √(a² σ_z² + b_v² V Σ)) / b_v²`.
-   - Exact algebraic Riccati identity: `(b_v² / σ_z²) P(V)² + 2 a P(V) - V Σ = 0`.
-   - Strict positivity and strict monotonicity of `P(V)` in `V` for `b_v > 0, Σ > 0`.
-   - Exact 2×2 sensitivity Lyapunov solution `(S₁₁, S₁₂, S₂₂)` satisfying all
-     three matrix Lyapunov equations `A S + S Aᵀ + Q = 0` identically.
-   - Closed-form Duncan–Kailath conditional Fisher information rate:
-     `i_Q(V) = (b_v² / σ_z²) * S₂₂`
-     `= (b_v² (k'_V)² / (2 d)) * (1 - u + u² / 2)` where `u = b_v k_V / d`.
-   - Uniform strict positivity factor: `1 - u + u² / 2 ≥ 1 / 2 > 0` for all `u ∈ ℝ`.
-   - **Exact invariance theorem:** `i_Q(V) = 0 ↔ P'(V) = 0` (and `i_Q(V) > 0 ↔ P'(V) ≠ 0`).
-   - **Effective sample size:** `n_eff^Q(t) = 2 V² i_Q(V) t`, vanishing identically
-     iff `P'(V) = 0` (or `b_v = 0`, the strictly `Q`-invisible regime).
-
-3. **`w_g = 0⁺` Quartic Root Uniqueness Core (`T4PP-G1`):**
-   - For any quartic `q(u) = c₄ u⁴ + c₃ u³ + c₂ u² + c₁ u + c₀` with `c₄ > 0`,
-     `c₃ ≥ 0`, `c₂ ≥ 0`, `c₁ ≥ 0`, `c₀ < 0`: strict monotonicity on `(0, ∞)` and
-     exact **existence and uniqueness** of a positive root `∃! u, 0 < u ∧ q u = 0`.
-   - Extended Descartes single-sign-change uniqueness for `c₄ > 0, c₃ ≥ 0, c₂ ≥ 0,
-     c₁ ≤ 0, c₀ < 0` via strict monotonicity of `q(u) / u²`.
-   - Concrete Witness 5 quartic uniqueness instance.
+**Scope note (L5 transparency):**
+`nEffQ V t iQ := 2 * V^2 * iQ * t` represents the leading linear term without the
+finite-horizon transient `-(1 - exp(-2 d H))/(2 d)`. Whittle spectral integration,
+Euler–Kalman Riccati sensitivity, Poisson mark gaps, and OU filter/smoother derivations
+of `β_1p` remain in Python (`wave95-t4pp-dgp-causal-ctfilter/`).
 
 All proofs use standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 No `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `extern`, or `sorryAx`.
@@ -109,10 +102,10 @@ theorem causalShare_mem_Icc (β_c β_f : ℝ) :
         lt_of_le_of_ne (by unfold betaTwoSidedSq; positivity) (Ne.symm h)
       exact (div_le_one hp).mpr (beta_causal_sq_le_two_sided_sq β_c β_f)
 
-/-! ### Witness 5 Causal vs. Two-Sided Rational Anchors -/
+/-! ### Witness 5 Causal vs. Two-Sided Rational Anchors (L4-patched) -/
 
 noncomputable def w5_alpha_1p : ℝ := 420599195166 / 1000000000000
-noncomputable def w5_beta_1p_causal : ℝ := 306872826615 / 1000000000000
+noncomputable def w5_beta_1p_causal : ℝ := 306872826601 / 1000000000000
 noncomputable def w5_beta_1p_twosided : ℝ := 859108967743 / 1000000000000
 
 /-- Witness 5 causal share of `β_1p²` is `< 12.8%` (future flow carries `> 87.2%`). -/
@@ -135,7 +128,7 @@ theorem w5_beta_collapse_factor :
   unfold w5_beta_1p_causal w5_beta_1p_twosided
   norm_num
 
-/-! ## Section 2: Conditional Kalman–Bucy Riccati & 2×2 Lyapunov Fisher Rate -/
+/-! ## Section 2: Conditional Kalman–Bucy Riccati & Diagonal 2×2 Lyapunov Fisher Rate (H1-patched) -/
 
 /-- Conditional steady-state Kalman–Bucy Riccati variance `P(V)`. -/
 noncomputable def riccatiP (a σ_z b_v Sig V : ℝ) : ℝ :=
@@ -184,74 +177,101 @@ theorem riccatiP_strictMono {a σ_z b_v Sig V₁ V₂ : ℝ}
     Real.sqrt_lt_sqrt (by positivity) harg
   exact div_lt_div_of_pos_right (by nlinarith) hb2
 
-/-- Exact derivative identity for the Lyapunov sensitivity covariance `S₁₁`. -/
-noncomputable def lyapS11 (σ_z k d : ℝ) : ℝ :=
-  σ_z ^ 2 * k ^ 2 / (2 * d)
+/-- Diagonal 2×2 Lyapunov entry `S₁₁ = σ_z² k² / (2 a)` for `A = diag(-a, -d(V))`
+(W95 §4.1). -/
+noncomputable def lyapS11 (σ_z k a : ℝ) : ℝ :=
+  σ_z ^ 2 * k ^ 2 / (2 * a)
 
-/-- Exact cross-covariance `S₁₂` solving `-(2 d) S₁₂ - b_v k' S₁₁ + σ_z² k k' = 0`. -/
-noncomputable def lyapS12 (σ_z b_v k k' d : ℝ) : ℝ :=
-  (σ_z ^ 2 * k * k' - b_v * k' * lyapS11 σ_z k d) / (2 * d)
+/-- Diagonal 2×2 Lyapunov cross-covariance `S₁₂ = σ_z² k k' / (a + d)` for `A = diag(-a, -d(V))`
+(W95 §4.1). -/
+noncomputable def lyapS12 (σ_z k k' a d : ℝ) : ℝ :=
+  σ_z ^ 2 * k * k' / (a + d)
 
-/-- Exact sensitivity variance `S₂₂` solving `-(2 d) S₂₂ - 2 b_v k' S₁₂ + σ_z² (k')² = 0`. -/
-noncomputable def lyapS22 (σ_z b_v k k' d : ℝ) : ℝ :=
-  (σ_z ^ 2 * k' ^ 2 - 2 * b_v * k' * lyapS12 σ_z b_v k k' d) / (2 * d)
+/-- Diagonal 2×2 Lyapunov sensitivity variance `S₂₂ = σ_z² (k')² / (2 d)` for `A = diag(-a, -d(V))`
+(W95 §4.1). -/
+noncomputable def lyapS22 (σ_z k' d : ℝ) : ℝ :=
+  σ_z ^ 2 * k' ^ 2 / (2 * d)
 
-/-- **2×2 Lyapunov System Residual Check:**
-`(S₁₁, S₁₂, S₂₂)` solves all three entries of `A S + S Aᵀ + Q = 0` identically. -/
-theorem lyapunov_2x2_residuals {σ_z b_v k k' d : ℝ} (hd : d ≠ 0) :
-    let S₁₁ := lyapS11 σ_z k d
-    let S₁₂ := lyapS12 σ_z b_v k k' d
-    let S₂₂ := lyapS22 σ_z b_v k k' d
-    (-2 * d * S₁₁ + σ_z ^ 2 * k ^ 2 = 0) ∧
-    (-2 * d * S₁₂ - b_v * k' * S₁₁ + σ_z ^ 2 * k * k' = 0) ∧
-    (-2 * d * S₂₂ - 2 * b_v * k' * S₁₂ + σ_z ^ 2 * k' ^ 2 = 0) := by
+/-- **Diagonal 2×2 Lyapunov System Residual Check (H1-patched, W95 §4.1):**
+For `A = diag(-a, -d)` and diffusion `g = (k σ_z, k' σ_z)ᵀ`, `(S₁₁, S₁₂, S₂₂)`
+solves all three entries of `A S + S Aᵀ + g gᵀ = 0` identically:
+- `-2 a S₁₁ + σ_z² k² = 0`
+- `-(a + d) S₁₂ + σ_z² k k' = 0`
+- `-2 d S₂₂ + σ_z² (k')² = 0`. -/
+theorem lyapunov_2x2_residuals {σ_z k k' a d : ℝ}
+    (ha : a ≠ 0) (hd : d ≠ 0) (had : a + d ≠ 0) :
+    let S₁₁ := lyapS11 σ_z k a
+    let S₁₂ := lyapS12 σ_z k k' a d
+    let S₂₂ := lyapS22 σ_z k' d
+    (-2 * a * S₁₁ + σ_z ^ 2 * k ^ 2 = 0) ∧
+    (-(a + d) * S₁₂ + σ_z ^ 2 * k * k' = 0) ∧
+    (-2 * d * S₂₂ + σ_z ^ 2 * k' ^ 2 = 0) := by
   dsimp [lyapS11, lyapS12, lyapS22]
   refine ⟨?_, ?_, ?_⟩ <;> (field_simp; ring)
 
-/-- Duncan–Kailath conditional Fisher information rate `i_Q(V) = (b_v² / σ_z²) * S₂₂`. -/
-noncomputable def fisherRateQ (σ_z b_v k k' d : ℝ) : ℝ :=
-  (b_v ^ 2 / σ_z ^ 2) * lyapS22 σ_z b_v k k' d
+/-- Duncan–Kailath conditional Fisher information rate `i_Q(V) = (b_v² / σ_z²) * S₂₂`
+for the diagonal `A = diag(-a, -d(V))` innovation system (W95 §4.1). -/
+noncomputable def fisherRateQ (σ_z b_v k' d : ℝ) : ℝ :=
+  (b_v ^ 2 / σ_z ^ 2) * lyapS22 σ_z k' d
 
-/-- Exact closed-form algebraic factorization of the Duncan–Kailath Fisher rate:
-`i_Q = (b_v² (k')² / (2 d)) * (1 - u + u² / 2)` where `u = b_v k / d`. -/
-theorem fisherRateQ_closed_form {σ_z b_v k k' d : ℝ} (hσ : σ_z ≠ 0) (hd : d ≠ 0) :
-    fisherRateQ σ_z b_v k k' d =
-      (b_v ^ 2 * k' ^ 2 / (2 * d)) * (1 - (b_v * k / d) + (b_v * k / d) ^ 2 / 2) := by
-  unfold fisherRateQ lyapS22 lyapS12 lyapS11
+/-- Exact closed-form Duncan–Kailath Fisher rate (H1-patched):
+`i_Q = b_v² (k')² / (2 d)`. -/
+theorem fisherRateQ_closed_form {σ_z b_v k' d : ℝ} (hσ : σ_z ≠ 0) (hd : d ≠ 0) :
+    fisherRateQ σ_z b_v k' d = b_v ^ 2 * k' ^ 2 / (2 * d) := by
+  unfold fisherRateQ lyapS22
+  field_simp
+
+/-- **W95 §5 Theorem `duncan_kailath_lyapunov_rate` (exact diagonal 2×2 identity):**
+With `d = √(a² + γ V)`, `d' = γ / (2 d)`, `K' = d' / b_v`, and `S₂₂ = (K' σ_z)² / (2 d)`:
+`i_Q(V) = (b_v² / σ_z²) S₂₂ = (d')² / (2 d) = γ² / (8 d³)`. -/
+theorem duncan_kailath_lyapunov_rate
+    (a γ V b_v σ_z : ℝ)
+    (ha : 0 < a) (hγ : 0 ≤ γ) (hV : 0 < V) (hb : b_v ≠ 0) (hσ : σ_z ≠ 0) :
+    let d := Real.sqrt (a ^ 2 + γ * V)
+    let dp := γ / (2 * d)
+    let Kp := dp / b_v
+    let S₂₂ := lyapS22 σ_z Kp d
+    (b_v ^ 2 / σ_z ^ 2) * S₂₂ = γ ^ 2 / (8 * d ^ 3) := by
+  intro d dp Kp S₂₂
+  have hd_pos : 0 < d := Real.sqrt_pos.mpr (by nlinarith [sq_pos_of_pos ha, mul_nonneg hγ (le_of_lt hV)])
+  have hd_ne : d ≠ 0 := ne_of_gt hd_pos
+  dsimp [S₂₂, lyapS22, Kp, dp]
   field_simp
   ring
 
-/-- The Lyapunov quadratic factor `1 - u + u² / 2` is bounded below by `1 / 2 > 0` for all `u`. -/
-theorem lyap_factor_ge_half (u : ℝ) : (1 : ℝ) / 2 ≤ 1 - u + u ^ 2 / 2 := by
-  nlinarith [sq_nonneg (u - 1)]
-
-/-- Strict positivity of the Lyapunov quadratic factor `1 - u + u² / 2 > 0` for all `u`. -/
-theorem lyap_factor_pos (u : ℝ) : 0 < 1 - u + u ^ 2 / 2 := by
-  linarith [lyap_factor_ge_half u]
+/-- **W95 §5 Theorem `q_invisible_iff_zero_rate`:**
+`γ² / (8 d³) = 0 ↔ γ = 0` for `a > 0, γ ≥ 0, V > 0`. -/
+theorem q_invisible_iff_zero_rate
+    (a γ V : ℝ) (ha : 0 < a) (hγ : 0 ≤ γ) (hV : 0 < V) :
+    γ ^ 2 / (8 * (Real.sqrt (a ^ 2 + γ * V)) ^ 3) = 0 ↔ γ = 0 := by
+  have hd_pos : 0 < Real.sqrt (a ^ 2 + γ * V) :=
+    Real.sqrt_pos.mpr (by nlinarith [sq_pos_of_pos ha, mul_nonneg hγ (le_of_lt hV)])
+  have hden_ne : 8 * (Real.sqrt (a ^ 2 + γ * V)) ^ 3 ≠ 0 :=
+    ne_of_gt (by positivity)
+  rw [div_eq_zero_iff]
+  constructor
+  · intro h
+    exact sq_eq_zero_iff.mp (h.resolve_right hden_ne)
+  · intro h0
+    left; simp [h0]
 
 /-- Nonnegativity of `fisherRateQ` whenever `d > 0`. -/
-theorem fisherRateQ_nonneg {σ_z b_v k k' d : ℝ} (hσ : σ_z ≠ 0) (hd : 0 < d) :
-    0 ≤ fisherRateQ σ_z b_v k k' d := by
+theorem fisherRateQ_nonneg {σ_z b_v k' d : ℝ} (hσ : σ_z ≠ 0) (hd : 0 < d) :
+    0 ≤ fisherRateQ σ_z b_v k' d := by
   rw [fisherRateQ_closed_form hσ (ne_of_gt hd)]
-  have h1 : 0 ≤ b_v ^ 2 * k' ^ 2 / (2 * d) := by positivity
-  have h2 : 0 < 1 - b_v * k / d + (b_v * k / d) ^ 2 / 2 := lyap_factor_pos _
-  exact mul_nonneg h1 (le_of_lt h2)
+  positivity
 
 /-- **Exact `I_Q == 0 ⟺ P'(V) = 0` Invariance Theorem:**
 With `k' = b_v * P' / σ_z²`, `b_v ≠ 0`, `σ_z ≠ 0`, `d > 0`, the Duncan–Kailath
 Fisher rate vanishes if and only if the Riccati variance is locally constant (`P' = 0`). -/
-theorem fisherRateQ_eq_zero_iff_Pprime_eq_zero {σ_z b_v k P' d : ℝ}
+theorem fisherRateQ_eq_zero_iff_Pprime_eq_zero {σ_z b_v P' d : ℝ}
     (hσ : σ_z ≠ 0) (hb : b_v ≠ 0) (hd : 0 < d) :
-    fisherRateQ σ_z b_v k (b_v * P' / σ_z ^ 2) d = 0 ↔ P' = 0 := by
+    fisherRateQ σ_z b_v (b_v * P' / σ_z ^ 2) d = 0 ↔ P' = 0 := by
   rw [fisherRateQ_closed_form hσ (ne_of_gt hd)]
-  have hfac : 1 - b_v * k / d + (b_v * k / d) ^ 2 / 2 ≠ 0 :=
-    ne_of_gt (lyap_factor_pos _)
   constructor
   · intro h
-    have h0 : b_v ^ 2 * (b_v * P' / σ_z ^ 2) ^ 2 / (2 * d) = 0 :=
-      (mul_eq_zero.mp h).resolve_right hfac
     have hnum : b_v ^ 2 * (b_v * P' / σ_z ^ 2) ^ 2 = 0 :=
-      (div_eq_zero_iff.mp h0).resolve_right (by linarith)
+      (div_eq_zero_iff.mp h).resolve_right (by linarith)
     have hkp : (b_v * P' / σ_z ^ 2) ^ 2 = 0 :=
       (mul_eq_zero.mp hnum).resolve_left (pow_ne_zero 2 hb)
     have hk0 : b_v * P' / σ_z ^ 2 = 0 := sq_eq_zero_iff.mp hkp
@@ -263,27 +283,28 @@ theorem fisherRateQ_eq_zero_iff_Pprime_eq_zero {σ_z b_v k P' d : ℝ}
     simp
 
 /-- Strict positivity equivalence: `i_Q(V) > 0 ↔ P'(V) ≠ 0`. -/
-theorem fisherRateQ_pos_iff_Pprime_ne_zero {σ_z b_v k P' d : ℝ}
+theorem fisherRateQ_pos_iff_Pprime_ne_zero {σ_z b_v P' d : ℝ}
     (hσ : σ_z ≠ 0) (hb : b_v ≠ 0) (hd : 0 < d) :
-    0 < fisherRateQ σ_z b_v k (b_v * P' / σ_z ^ 2) d ↔ P' ≠ 0 := by
+    0 < fisherRateQ σ_z b_v (b_v * P' / σ_z ^ 2) d ↔ P' ≠ 0 := by
   constructor
   · intro hpos hP
-    have h0 := (fisherRateQ_eq_zero_iff_Pprime_eq_zero (k := k) hσ hb hd).mpr hP
+    have h0 := (fisherRateQ_eq_zero_iff_Pprime_eq_zero hσ hb hd).mpr hP
     linarith
   · intro hne
-    have hnn := fisherRateQ_nonneg (b_v := b_v) (k := k) (k' := b_v * P' / σ_z ^ 2) hσ hd
-    have h0 : fisherRateQ σ_z b_v k (b_v * P' / σ_z ^ 2) d ≠ 0 := by
+    have hnn := fisherRateQ_nonneg (b_v := b_v) (k' := b_v * P' / σ_z ^ 2) hσ hd
+    have h0 : fisherRateQ σ_z b_v (b_v * P' / σ_z ^ 2) d ≠ 0 := by
       intro hz
       exact hne ((fisherRateQ_eq_zero_iff_Pprime_eq_zero hσ hb hd).mp hz)
     exact lt_of_le_of_ne hnn h0.symm
 
 /-- Strictly `Q`-invisible regime (`b_v = 0`): `i_Q = 0` identically for all `P'`. -/
-theorem fisherRateQ_zero_of_invisible {σ_z k k' d : ℝ} (hσ : σ_z ≠ 0) (hd : d ≠ 0) :
-    fisherRateQ σ_z 0 k k' d = 0 := by
+theorem fisherRateQ_zero_of_invisible {σ_z k' d : ℝ} (hσ : σ_z ≠ 0) (hd : d ≠ 0) :
+    fisherRateQ σ_z 0 k' d = 0 := by
   rw [fisherRateQ_closed_form hσ hd]
   simp
 
-/-- Continuous-time effective sample size `n_eff^Q(t; V) = 2 V² i_Q(V) t`. -/
+/-- Continuous-time leading effective sample size `n_eff^Q(t; V) = 2 V² i_Q(V) t`
+(omits finite-horizon transient `-(1 - exp(-2 d H))/(2 d)`). -/
 noncomputable def nEffQ (V t iQ : ℝ) : ℝ :=
   2 * V ^ 2 * iQ * t
 
@@ -296,6 +317,66 @@ theorem nEffQ_eq_zero_iff_iQ_eq_zero {V t iQ : ℝ} (hV : V ≠ 0) (ht : 0 < t) 
     have h1 : 2 * V ^ 2 * iQ = 0 := (mul_eq_zero.mp h).resolve_right (ne_of_gt ht)
     exact (mul_eq_zero.mp h1).resolve_left (mul_ne_zero (by norm_num) (pow_ne_zero 2 hV))
   · intro hi; simp [hi]
+
+/-! ### Witness 5 Exact Diagonal Lyapunov Fisher Rate Check (H1-patched) -/
+
+/-- Exact Witness 5 Duncan–Kailath Fisher rate:
+at `a = 3/10`, `γ = 22`, `V = 1`, `d(1) = √(a² + γ V) = 47/10 = 4.7`,
+we have `i_Q(1) = γ² / (8 d³) = 60500 / 103823`, strictly bracketed in
+`(0.582722518131, 0.582722518132)` — matching `W95_DGP_CAUSAL_CTFILTER.md` §4.1 and
+`w95_dgp_causal_ctfilter.json` (`0.582722518131820502`). -/
+theorem w5_duncan_kailath_iQ_exact :
+    let a : ℝ := 3 / 10
+    let γ : ℝ := 22
+    let V : ℝ := 1
+    let d := Real.sqrt (a ^ 2 + γ * V)
+    d = (47 : ℝ) / 10 ∧
+    γ ^ 2 / (8 * d ^ 3) = (60500 : ℝ) / 103823 ∧
+    (582722518131 : ℝ) / 1000000000000 < γ ^ 2 / (8 * d ^ 3) ∧
+    γ ^ 2 / (8 * d ^ 3) < (582722518132 : ℝ) / 1000000000000 := by
+  have hd : Real.sqrt (((3 : ℝ) / 10) ^ 2 + 22 * 1) = (47 : ℝ) / 10 := by
+    have h1 : ((3 : ℝ) / 10) ^ 2 + 22 * 1 = ((47 : ℝ) / 10) ^ 2 := by norm_num
+    rw [h1, Real.sqrt_sq (by norm_num)]
+  refine ⟨hd, ?_, ?_, ?_⟩
+  · rw [hd]; norm_num
+  · rw [hd]; norm_num
+  · rw [hd]; norm_num
+
+/-- **W95 §5 Theorem `alpha_neg_unique_interior_max`:**
+Exact closed-form uniqueness of the `α < 0` oracle interior maximum
+`m* = p₂ √c / √(4 p₁² - p₂²)` whenever `p₂ < 2 |p₁|`. -/
+theorem alpha_neg_unique_interior_max
+    (p₁ p₂ c : ℝ) (hp₁ : p₁ < 0) (hp₂ : 0 < p₂) (hc : 0 < c)
+    (hdom : p₂ < 2 * (-p₁)) :
+    ∃! m : ℝ, 0 < m ∧ p₂ * Real.sqrt (c + m ^ 2) = 2 * (-p₁) * m := by
+  have hden_pos : 0 < 4 * p₁ ^ 2 - p₂ ^ 2 := by nlinarith
+  set mstar : ℝ := p₂ * Real.sqrt c / Real.sqrt (4 * p₁ ^ 2 - p₂ ^ 2)
+  have hm_pos : 0 < mstar :=
+    div_pos (mul_pos hp₂ (Real.sqrt_pos.mpr hc)) (Real.sqrt_pos.mpr hden_pos)
+  have hmsq : mstar ^ 2 = p₂ ^ 2 * c / (4 * p₁ ^ 2 - p₂ ^ 2) := by
+    dsimp [mstar]
+    rw [div_pow, mul_pow, Real.sq_sqrt (le_of_lt hc), Real.sq_sqrt (le_of_lt hden_pos)]
+  have hrad : c + mstar ^ 2 = 4 * p₁ ^ 2 * c / (4 * p₁ ^ 2 - p₂ ^ 2) := by
+    rw [hmsq]
+    field_simp
+    ring
+  have heq : p₂ * Real.sqrt (c + mstar ^ 2) = 2 * (-p₁) * mstar := by
+    rw [hrad, Real.sqrt_div (by positivity)]
+    have hnum : Real.sqrt (4 * p₁ ^ 2 * c) = 2 * (-p₁) * Real.sqrt c := by
+      have h1 : 4 * p₁ ^ 2 * c = (2 * (-p₁)) ^ 2 * c := by ring
+      rw [h1, Real.sqrt_mul (by positivity), Real.sqrt_sq (by linarith)]
+    rw [hnum]
+    dsimp [mstar]
+    ring
+  refine ⟨mstar, ⟨hm_pos, heq⟩, ?_⟩
+  intro m ⟨hmpos, hmeq⟩
+  have hsq_eq : (p₂ * Real.sqrt (c + m ^ 2)) ^ 2 = (2 * (-p₁) * m) ^ 2 := by rw [hmeq]
+  rw [mul_pow, Real.sq_sqrt (by positivity)] at hsq_eq
+  have hm2 : m ^ 2 = mstar ^ 2 := by
+    rw [hmsq]
+    have hlin : (4 * p₁ ^ 2 - p₂ ^ 2) * m ^ 2 = p₂ ^ 2 * c := by nlinarith
+    exact eq_div_of_mul_eq (ne_of_gt hden_pos) (by linarith)
+  nlinarith
 
 /-! ## Section 3: `w_g = 0⁺` Quartic Root Uniqueness Core -/
 
@@ -331,7 +412,6 @@ theorem existsUnique_pos_root_quartic {c₄ c₃ c₂ c₁ c₀ : ℝ}
   have hcont : Continuous (quartic c₄ c₃ c₂ c₁ c₀) := quartic_continuous c₄ c₃ c₂ c₁ c₀
   have h0 : quartic c₄ c₃ c₂ c₁ c₀ 0 < 0 := by
     unfold quartic; simpa using hc₀
-  -- Choose an explicit upper endpoint `R ≥ 1` where `q(R) > 0`.
   set R : ℝ := max 1 (-c₀ / c₄ + 1) with hRdef
   have hR1 : 1 ≤ R := le_max_left _ _
   have hRpos : 0 < R := by linarith

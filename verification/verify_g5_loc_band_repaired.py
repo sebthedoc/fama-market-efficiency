@@ -21,9 +21,9 @@ in outward-rounded mpmath.iv (dps=90, mp.dps=125, workers=1, sys.dont_write_byte
       - Verifies exact contiguity, all side conditions on every box, and hi(dUB_L4(box)/box) < 0
         on EVERY subinterval.
 
-Zero fabricated bounds: all foundational constants are imported from the audited upstream waves
-(wave53, wave58, wave60, wave61, wave111, wave121, wave122). Pass --base-dir <fama_root> if those
-directories are not at their default location.
+Zero fabricated bounds: all foundational constants are imported from the audited upstream
+modules and JSON artifacts bundled under `verification/upstream/`. Pass `--base-dir <dir>`
+if those files are located elsewhere.
 """
 
 import argparse
@@ -43,39 +43,39 @@ except ImportError as exc:
     ) from exc
 
 WORKERS = 1
-DEFAULT_BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-OUT_JSON = os.path.join(SCRIPT_DIR, "w143_g5_loc_band_repaired.json")
+DEFAULT_BASE_DIR = os.path.join(SCRIPT_DIR, "upstream")
 
 REQUIRED_MODULES = [
-    ("wave53-ou-2pole-ub", "verify_ou_2pole_ub.py"),
-    ("wave58-hermite-ub-proof", "verify_hermite_ub_proof.py"),
-    ("wave60-gaussodd-iv-ub", "verify_gaussodd_iv_ub.py"),
-    ("wave61-ks-m2-bound", "verify_ks_m2_bound.py"),
+    "verify_ou_2pole_ub.py",
+    "verify_hermite_ub_proof.py",
+    "verify_gaussodd_iv_ub.py",
+    "verify_ks_m2_bound.py",
 ]
 REQUIRED_JSONS = [
-    ("wave111-t4ppg5-signed-chaos", "w111_signed_chaos.json"),
-    ("wave121-g5-surgical-close", "w121_g5_surgical.json"),
-    ("wave122-audit-g5-final", "w122_audit_g5_final.json"),
+    "w111_signed_chaos.json",
+    "w121_g5_surgical.json",
+    "w122_audit_g5_final.json",
 ]
 
 
 def resolve_upstream_paths(base_dir):
     missing = []
     mod_dirs = []
-    for sub, fname in REQUIRED_MODULES:
-        p = os.path.join(base_dir, sub, fname)
+    for fname in REQUIRED_MODULES:
+        p = os.path.join(base_dir, fname)
         if os.path.isfile(p):
-            mod_dirs.append(os.path.join(base_dir, sub))
+            if base_dir not in mod_dirs:
+                mod_dirs.append(base_dir)
         else:
-            missing.append(os.path.join(sub, fname))
+            missing.append(fname)
     json_paths = {}
-    for sub, fname in REQUIRED_JSONS:
-        p = os.path.join(base_dir, sub, fname)
+    for fname in REQUIRED_JSONS:
+        p = os.path.join(base_dir, fname)
         if os.path.isfile(p):
-            json_paths[sub] = p
+            json_paths[fname] = p
         else:
-            missing.append(os.path.join(sub, fname))
+            missing.append(fname)
     return mod_dirs, json_paths, missing
 
 
@@ -225,8 +225,22 @@ def gauss_2m_root_iv(m, var_iv):
 
 def main():
     parser = argparse.ArgumentParser(description="G5 v32 common-continuation & continuous-band verifier")
-    parser.add_argument("--base-dir", default=DEFAULT_BASE_DIR, help="Path to fama root containing wave53/58/60/61/111/121/122")
+    parser.add_argument(
+        "--base-dir",
+        default=DEFAULT_BASE_DIR,
+        help="Path to directory containing upstream G5 verifier modules and JSONs (default: verification/upstream)",
+    )
     parser.add_argument("--n-boxes", type=int, default=20, help="Number of adjoining rational subintervals per band")
+    parser.add_argument(
+        "--json-out",
+        default=None,
+        help="Optional output path for certificate JSON (by default does not overwrite the shipped certificate)",
+    )
+    parser.add_argument(
+        "--no-write",
+        action="store_true",
+        help="Do not write an output JSON certificate even if --json-out is set",
+    )
     args = parser.parse_args()
 
     t0 = time.time()
@@ -237,7 +251,7 @@ def main():
         print(f"Searched --base-dir: {args.base_dir}")
         for m in missing:
             print(f"  [MISSING] {m}")
-        print("Refusing to fabricate foundational constants; re-run with --base-dir <fama_root>.")
+        print("Refusing to fabricate foundational constants; re-run with --base-dir <upstream_dir>.")
         print("=" * 96)
         raise SystemExit(2)
 
@@ -261,9 +275,9 @@ def main():
     UB_W53_STR = w60.UB_W53_3P_STR
     UB_W53_IV = mp.iv.mpf(w60.UB_W53_3P_IV)
 
-    with open(json_paths["wave111-t4ppg5-signed-chaos"], "r", encoding="utf-8") as fh:
+    with open(json_paths["w111_signed_chaos.json"], "r", encoding="utf-8") as fh:
         w111_json = json.load(fh)
-    with open(json_paths["wave122-audit-g5-final"], "r", encoding="utf-8") as fh:
+    with open(json_paths["w122_audit_g5_final.json"], "r", encoding="utf-8") as fh:
         w122_json = json.load(fh)
 
     print("=" * 96)
@@ -987,9 +1001,12 @@ def main():
         },
         "elapsed_s": elapsed,
     }
-    with open(OUT_JSON, "w", encoding="utf-8") as fh:
-        json.dump(payload, fh, indent=2)
-    print(f"Saved: {OUT_JSON}  |  Elapsed: {elapsed}s  |  EXIT 0")
+    if args.json_out and not args.no_write:
+        with open(args.json_out, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh, indent=2)
+        print(f"Saved: {args.json_out}  |  Elapsed: {elapsed}s  |  EXIT 0")
+    else:
+        print(f"No JSON written (shipped certificate untouched)  |  Elapsed: {elapsed}s  |  EXIT 0")
 
 
 if __name__ == "__main__":

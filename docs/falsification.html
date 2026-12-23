@@ -100,8 +100,8 @@
           <tr>
             <td><strong>3. Code / IV / Lean&nbsp;4 Mutations</strong></td>
             <td>Formal &amp; interval-arithmetic certificates</td>
-            <td>Run Lean&nbsp;4 <code>#1&ndash;#53</code> (incl. patched <code>#43&ndash;#46</code>) axiom/mutation suites, outward-rounded <code>mpmath.iv</code> repro scripts, and <code>check_bbox_collisions.py --strict</code>.</td>
-            <td>Any disallowed axiom outside <code>{propext, Classical.choice, Quot.sound}</code>, surviving mutation (exit&nbsp;0), non-enclosing interval, or PDF collision.</td>
+            <td>Run the shipped public checks (<code>verification/validate_claims_registry.py</code>, <code>verification/verify_g5_loc_band_repaired.py</code>, and <code>lean/check_g3_800_lean.py</code>). Historical Lean axiom/mutation and quadtree scripts are not yet included in the public snapshot.</td>
+            <td>Any disallowed axiom outside <code>{propext, Classical.choice, Quot.sound}</code>, surviving mutation (exit&nbsp;0), non-enclosing interval, or failed registry/tile check.</td>
             <td><span class="badge badge-ok">PASS (0 defects)</span></td>
           </tr>
           <tr>
@@ -237,7 +237,7 @@
             <td class="num">23,739</td>
             <td class="num">1,370 / 1,370</td>
             <td class="num">114 / 114</td>
-            <td><code>tools/check_lean_axioms.py</code></td>
+            <td><code>tools/check_lean_axioms.py</code> (not yet included in the public snapshot)</td>
           </tr>
           <tr>
             <td>Prior additions (<code>#40&ndash;#42</code>)</td>
@@ -245,7 +245,7 @@
             <td class="num">2,415</td>
             <td class="num">186 / 186</td>
             <td class="num">14 / 14</td>
-            <td><code>tools/check_lean_axioms.py</code></td>
+            <td><code>tools/check_lean_axioms.py</code> (not yet included in the public snapshot)</td>
           </tr>
           <tr>
             <td>Patched standalone (<code>#43&ndash;#45</code>) <span class="small-note">(<code>H1, M1&ndash;M3, L4</code>)</span></td>
@@ -253,7 +253,7 @@
             <td class="num">1,709</td>
             <td class="num">107 / 107</td>
             <td class="num">18 / 18</td>
-            <td><code>audit_lean_patched.py</code></td>
+            <td><code>audit_lean_patched.py</code> (not yet included in the public snapshot)</td>
           </tr>
           <tr>
             <td>Patched <code>#46</code> + <code>#47</code></td>
@@ -261,7 +261,7 @@
             <td class="num">1,096</td>
             <td class="num">66 / 66</td>
             <td class="num">11 / 11</td>
-            <td><code>audit_lean_46_48.py</code></td>
+            <td><code>audit_lean_46_48.py</code> (not yet included in the public snapshot)</td>
           </tr>
           <tr>
             <td>Module <code>#48</code></td>
@@ -269,7 +269,7 @@
             <td class="num">401</td>
             <td class="num">21 / 21</td>
             <td class="num">6 / 6</td>
-            <td><code>audit_lean_46_48.py</code></td>
+            <td><code>audit_lean_46_48.py</code> (not yet included in the public snapshot)</td>
           </tr>
           <tr>
             <td>Additions (<code>#49&ndash;#52</code>)</td>
@@ -277,7 +277,7 @@
             <td class="num">2,141</td>
             <td class="num">138 / 138</td>
             <td class="num">26 / 26</td>
-            <td>Per-module Lean 4 axiom &amp; mutation audits</td>
+            <td>Per-module Lean 4 axiom &amp; mutation audits (not yet included in the public snapshot)</td>
           </tr>
           <tr>
             <td>Module <code>#53</code> (<code>RationalPartitionG3</code>)</td>
@@ -285,7 +285,7 @@
             <td class="num">393</td>
             <td class="num">32 / 32</td>
             <td class="num">7 / 7</td>
-            <td><code>audit_w130_lean53.json</code> + <code>check_g3_800_lean.py</code></td>
+            <td><code>lean/audit_w130_lean53.json</code> + <code>lean/check_g3_800_lean.py</code></td>
           </tr>
           <tr>
             <td><strong>Combined <code>#1&ndash;#53</code> (patched <code>#43&ndash;#46</code>)</strong></td>
@@ -299,25 +299,28 @@
       </table>
     </div>
 
-    <h3>Lean 4 axiom &amp; mutation checks</h3>
-    <div class="mono-block">python3 -B tools/check_lean_axioms.py
-python3 -B audit_lean_cores.py
-python3 -B audit_lean_patched.py
-python3 -B audit_lean_46_48.py</div>
+    <h3>Reproduction scripts present in <code>main</code></h3>
+    <p>
+      The public <code>main</code> branch includes the three verification scripts below:
+    </p>
+    <div class="mono-block"># v3.2 claims registry validator (hashes, bindings, negative controls)
+python3 verification/validate_claims_registry.py
 
-    <h3>Outward-rounded <code>mpmath.iv</code> independent reproduction scripts</h3>
-    <div class="mono-block"># T4P-G2: global sd LB, zero-cancellation Jacobians, Krawczyk, Cholesky PD (dps=60, ~3.08s)
-python3 -B repro_g2.py
+# T4PP-G5 repaired localization-band verifier (mpmath.iv, dps=90)
+python3 verification/verify_g5_loc_band_repaired.py
 
-# T4P-G4: unconditional finite-H quadtree, 2nd-partial Hessian, H_0_star*=160 (dps=60)
-python3 -B verify_g4_h2o3_fixed.py
+# T4P-G3 800-tile exact-Fraction rational partition checker (pass explicit path)
+python3 lean/check_g3_800_lean.py --tiles verification/g3_800_canonical_tiles.jsonl</div>
 
-# T4PP-G5: Zakai Foster-Lyapunov Theorems A/B/C (mp.dps=110, iv.dps=80, ~6.15s)
-python3 -B repro_g5.py</div>
-
-    <h3>PDF bounding-box collision &amp; overflow gate</h3>
-    <div class="mono-block"># Exits 1 on any horizontal overflow (&gt; 560.0 pt on A4) or word-box overprint
-python3 -B check_bbox_collisions.py --strict &lt;path-to-monograph.pdf&gt;</div>
+    <h3>Historical checks not yet included in the public snapshot</h3>
+    <p class="small-note">
+      The historical scripts referenced in earlier internal build logs are <strong>not yet included in the public snapshot</strong> and remain in the private archive:
+      <code>tools/check_lean_axioms.py</code>, <code>audit_lean_cores.py</code>, <code>audit_lean_patched.py</code>, <code>audit_lean_46_48.py</code> (Lean&nbsp;4 axiom &amp; mutation harnesses),
+      <code>repro_g2.py</code> (<code>T4P-G2</code> Krawczyk &amp; Cholesky PD repro),
+      <code>verify_g4_h2o3_fixed.py</code> (<code>T4P-G4</code> finite-<code>H</code> quadtree),
+      <code>repro_g5.py</code> (<code>T4PP-G5</code> Zakai Foster-Lyapunov repro), and
+      <code>check_bbox_collisions.py</code> (PDF bounding-box overflow gate).
+    </p>
 
     <h2 id="retracted">5. Already-Falsified &amp; Retracted Internal Claims</h2>
     <p>

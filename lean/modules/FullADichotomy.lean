@@ -3,52 +3,32 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Full-A Clawback Deterrence Dichotomy Core (Lean Module #43)
+# Full-A Clawback Deterrence Dichotomy Core (Lean Module #43, Wave 99 Patched)
 
 Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the abstract
-clawback deterrence margin duality and exhaustive Branch 1A / Branch 1B
-dichotomy for `T4P-G1`:
+clawback deterrence margin duality, exhaustive Branch 1A / Branch 1B
+dichotomy, curvature sign-flip fix, and indefinite-score divergence obstruction
+for `T4P-G1`.
 
-1. **Abstract Expectation Functional & Deterrence Margin:**
-   - Linear, monotone, normalized expectation structure `LinExp Ω` (satisfied
-     both by general probability spaces and by concrete finite distributions
-     `FinProb n`).
-   - Exact clawback deterrence margin:
-     `margin ΔG E F L := ΔG - E (fun ω => F ω * (L ω - 1))`
-     where `ΔG = G(x) - J₀(v)` is net trading profit gain, `L = L_x` is the
-     joint Radon–Nikodym likelihood ratio (`E L = 1`), and `F ≥ 0` is a
-     limited-liability clawback contract with budget `E F ≤ B`.
+**Wave 99 Patch Summary (fixing semantic bridge defects M1 & M2 from `W99_BRIDGE_LEAN_43_45.md`):**
+- **M1:** Added explicit Radon–Nikodym nonnegativity hypothesis `hL0 : ∀ i, 0 ≤ L i`
+  to both `fin_ceiling_attained` and `fin_single_deviation_dichotomy`. Replaced the
+  invalid negative likelihood ratio witness (`p₀ = 1/10`, `L = (21, -11/9)`) in
+  `w5_two_state_branch1A_attained` with the strictly valid nonnegative likelihood
+  ratio `p₀ = 1/25, p₁ = 24/25`, `L = (21, 1/6)` (`L i ≥ 0` and `E₀[L] = 1` proved
+  explicitly inside the theorem conclusion).
+- **M2:** Added `W95_FULL_A_DICHOTOMY.md` §5 specification Theorems:
+  - **43.3** `curvature_sign_flip` (plus Witness 5 instance `w5_curvature_sign_flip`)
+  - **43.4** `indefinite_score_both_signs_unbounded` (plus Witness 5 instance
+    `w5_indefinite_score_both_signs_unbounded`).
 
-2. **Branch 1B (Essential-Supremum Divergence / Impossibility):**
-   - Ratio equivalence: for `ΔG > 0`, `B > 0`, `M / ΔG < 1 / B ↔ B * M < ΔG`.
-   - If `∀ ω, L ω - 1 ≤ M` and `M / ΔG < 1 / B`, then **every** measurable
-     `F ≥ 0` with `E F ≤ B` (even unbounded `‖F‖_∞ = +∞`) suffers strictly
-     positive breach margin: `margin ΔG E F L ≥ ΔG - B * M > 0`.
-   - Unboundedness corollary: for every finite ceiling `Z : ℝ`, no contract
-     `0 ≤ F ≤ Z` with `E F ≤ B` can deter the deviation.
-
-3. **Finite-Amplitude Hockey-Stick Duality (`T4P-G1` / `T4P-G2` link):**
-   - For any `0 ≤ F ≤ z` with `E F ≤ B` and any threshold `μ ≥ 0`:
-     `E[F (L - 1)] ≤ μ * B + z * E[(L - 1 - μ)_+]`.
-   - Lower bound on any deterring ceiling:
-     `z ≥ (ΔG - μ * B) / E[(L - 1 - μ)_+]`.
-   - Degenerate case `M ≤ μ` gives `E[(L - 1 - μ)_+] = 0`, recovering Branch 1B.
-
-4. **Branch 1A (Finite Global Ceiling & Attainability):**
-   - Exact mutual exclusivity of Branch 1A and Branch 1B across any strategy
-     space `A`.
-   - Concrete finite-distribution attainment (`fin_ceiling_attained`): when an
-     event `S` of probability `p₀ > 0` attains `L ω - 1 = M > 0` (with
-     `L ω - 1 ≥ 0` on `Sᶜ` and `ΔG ≤ B * M`), the bounded clawback contract
-     `F* ω = if ω ∈ S then ΔG / (p₀ * M) else 0` satisfies `0 ≤ F* ≤ ΔG/(p₀*M)`,
-     `E F* ≤ B`, and exact deterrence `margin ΔG E F* L = 0`.
-   - Sharp single-deviation dichotomy equivalence.
-
-5. **Witness 5 Rational Semantic Anchors:**
-   - Exact bracket `14351966 / 1000000 < 1 / B_W5 < 14351967 / 1000000`
-     for `B_W5 = 69676862997 / 1000000000000`.
-   - Certified sub-`1/B` ratio checks for variance deflation (`3.0215`),
-     stopped drift (`4.5107`), and `p = 1/2` indicator tilt (`1.4427`).
+**Scope note (L1/L2 transparency):**
+`LinExp Ω` formalizes linear, monotone, normalized expectation over `Ω → ℝ`
+(exact for `FinProb n`; does not formalize Lebesgue measurability, `L¹` integrability,
+`a.e.` equality, or `ess_sup` on general probability spaces). The finite-space
+theorems cover single deviations rather than uniform domination over infinite `A`.
+Witness 5 ratio anchors `3.0215`, `4.5107`, and `1.4427` trace to earlier waves
+(e.g. `wave90-t4p-esssup-div/`).
 
 All proofs use standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 No `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `extern`, or `sorryAx`.
@@ -182,7 +162,7 @@ theorem branch1B_margin_ge {Ω : Type*} (μE : LinExp Ω) {ΔG B M : ℝ}
   have hp := expected_penalty_le_BM_nonneg_sup μE hF0 hFB hL hLM
   linarith
 
-/-- Branch 1B main theorem: if `ess_sup(L - 1) / ΔG < 1 / B`, then `D(x; F) > 0`
+/-- Branch 1B main theorem: if `sup(L - 1) / ΔG < 1 / B`, then `D(x; F) > 0`
 for **every** nonnegative contract `F ≥ 0` with `E F ≤ B` (even unbounded `F`). -/
 theorem branch1B_margin_pos {Ω : Type*} (μE : LinExp Ω) {ΔG B M : ℝ}
     {F L : Ω → ℝ} (hΔG : 0 < ΔG) (hB : 0 < B)
@@ -358,19 +338,21 @@ def FinProb.toLinExp {n : ℕ} (P : FinProb n) : LinExp (Fin n) where
 def FinProb.prob {n : ℕ} (P : FinProb n) (A : Finset (Fin n)) : ℝ :=
   ∑ i ∈ A, P.p i
 
-/-- **Branch 1A Ceiling Attainability Theorem (Finite Space):**
-If a deviation `(ΔG, L)` attains its peak excess likelihood ratio `M = L i - 1 > 0`
-on an event `A` of probability `p₀ = P.prob A > 0`, and `ΔG ≤ B * M`, then the
-threshold clawback contract `F* i = if i ∈ A then ΔG / (p₀ * M) else 0` is bounded
-by `Z_max = ΔG / (p₀ * M)`, satisfies the exact budget `E[F*] ≤ B`, and achieves
-exact deterrence `margin ΔG E F* L = 0`. -/
+/-- **Branch 1A Ceiling Attainability Theorem (Finite Space, M1-patched):**
+For any valid Radon–Nikodym likelihood ratio (`hL0 : ∀ i, 0 ≤ L i`, `E[L] = 1`)
+whose peak excess `M = L i - 1 > 0` is attained on an event `A` of probability
+`p₀ = P.prob A > 0`, if `ΔG ≤ B * M`, then the bounded threshold clawback contract
+`F* i = if i ∈ A then ΔG / (p₀ * M) else 0` satisfies `0 ≤ F* ≤ Z_max`,
+`E[F*] ≤ B`, and exact deterrence `margin ΔG E F* L = 0`. -/
 theorem fin_ceiling_attained {n : ℕ} (P : FinProb n) (A : Finset (Fin n))
     {ΔG B M : ℝ} {L : Fin n → ℝ}
     (hΔG : 0 < ΔG) (hM : 0 < M) (hp0 : 0 < P.prob A)
     (hBM : ΔG ≤ B * M)
+    (hL0 : ∀ i, 0 ≤ L i)
     (hA : ∀ i ∈ A, L i - 1 = M) :
     let Z_max := ΔG / (P.prob A * M)
     let Fstar : Fin n → ℝ := fun i => if i ∈ A then Z_max else 0
+    (∀ i, 0 ≤ L i) ∧
     0 ≤ Z_max ∧
     (∀ i, 0 ≤ Fstar i ∧ Fstar i ≤ Z_max) ∧
     P.toLinExp.E Fstar ≤ B ∧
@@ -407,20 +389,21 @@ theorem fin_ceiling_attained {n : ℕ} (P : FinProb n) (A : Finset (Fin n))
     rw [hsum, ← Finset.sum_mul]
     change P.prob A * (ΔG / (P.prob A * M) * M) = ΔG
     field_simp
-  refine ⟨le_of_lt hZpos, hFbd, ?_, ?_⟩
+  refine ⟨hL0, le_of_lt hZpos, hFbd, ?_, ?_⟩
   · rw [hEF]
     exact (div_le_iff₀ hM).mpr (by linarith)
   · unfold margin
     rw [hEFL, sub_self]
 
-/-- **Sharp Single-Deviation Dichotomy (Finite Space):**
-If `L i - 1 ≤ M` everywhere and `L - 1 = M > 0` is attained on an event `A` with
-`P.prob A > 0`, then for `ΔG > 0`, `B > 0`:
+/-- **Sharp Single-Deviation Dichotomy (Finite Space, M1-patched):**
+For any valid Radon–Nikodym likelihood ratio (`hL0 : ∀ i, 0 ≤ L i`, `E[L] = 1`)
+with `L i - 1 ≤ M` everywhere and `L - 1 = M > 0` attained on `A` with `P.prob A > 0`,
+for `ΔG > 0`, `B > 0`:
 `M / ΔG < 1 / B ↔ (∀ F ≥ 0, E F ≤ B → margin ΔG E F L > 0)`. -/
 theorem fin_single_deviation_dichotomy {n : ℕ} (P : FinProb n) (A : Finset (Fin n))
     {ΔG B M : ℝ} {L : Fin n → ℝ}
     (hΔG : 0 < ΔG) (hB : 0 < B) (hM : 0 < M) (hp0 : 0 < P.prob A)
-    (hL : P.toLinExp.E L = 1) (hLM : ∀ i, L i - 1 ≤ M)
+    (hL0 : ∀ i, 0 ≤ L i) (hL : P.toLinExp.E L = 1) (hLM : ∀ i, L i - 1 ≤ M)
     (hA : ∀ i ∈ A, L i - 1 = M) :
     M / ΔG < 1 / B ↔
       ∀ F : Fin n → ℝ, (∀ i, 0 ≤ F i) → P.toLinExp.E F ≤ B →
@@ -434,12 +417,55 @@ theorem fin_single_deviation_dichotomy {n : ℕ} (P : FinProb n) (A : Finset (Fi
       have hge : 1 / B ≤ M / ΔG := le_of_not_gt hnot
       have h1 := (div_le_div_iff₀ hB hΔG).mp hge
       linarith
-    obtain ⟨_, hFbd, hFB, hzero⟩ := fin_ceiling_attained P A hΔG hM hp0 hBM hA
+    obtain ⟨_, _, hFbd, hFB, hzero⟩ := fin_ceiling_attained P A hΔG hM hp0 hBM hL0 hA
     have hgt := hpos (fun i => if i ∈ A then ΔG / (P.prob A * M) else 0)
       (fun i => (hFbd i).1) hFB
     linarith
 
-/-! ## Section 5: Witness 5 Rational Semantic Anchors -/
+/-! ## Section 5: Curvature Sign Flip & Indefinite Score Divergence (W95 §5 Thms 43.3–43.4) -/
+
+/-- **Theorem 43.3 (`curvature_sign_flip`, W95 §5 / v30 bonus-sign KL defect fix):**
+For any contract with `E₀[F] = B > 0`, variance `V > 0`, and conditional second-moment
+ratio `R = E₀[F S²] / (B V)`:
+- v30 bonus-sign KL surrogate second derivative: `B * V * (R - 2)`
+- true clawback penalty second derivative: `-B * V * (R - 1)`.
+Whenever `R > 2`, the bonus-sign surrogate is strictly positive while the true
+clawback penalty curvature is strictly negative (i.e. aids deterrence). -/
+theorem curvature_sign_flip (B V R : ℝ) (hB : 0 < B) (hV : 0 < V) (hR : 2 < R) :
+    0 < B * V * (R - 2) ∧ -B * V * (R - 1) < 0 := by
+  have hBV : 0 < B * V := mul_pos hB hV
+  exact ⟨mul_pos hBV (by linarith), by nlinarith⟩
+
+/-- **Theorem 43.4 (`indefinite_score_both_signs_unbounded`, W95 §5):**
+For the indefinite score quadratic form `S₀(x, y) = q_xy x y + q_yy (y² - 1)` with
+`c_diag = q_xy + q_yy - c₁₁ - c₂₀ > 0` and `c_anti = q_xy - q_yy - c₁₁ + c₂₀ > 0`,
+both the diagonal branch `(t, t)` (`g₁ = +1`) and the anti-diagonal profitable
+shading branch `(-t, t)` (`g₁ = -1`) grow quadratically without bound as `t → +∞`. -/
+theorem indefinite_score_both_signs_unbounded
+    (q_xy q_yy c11 c20 K : ℝ)
+    (hd : 0 < q_xy + q_yy - c11 - c20)
+    (ha : 0 < q_xy - q_yy - c11 + c20) :
+    (∃ t : ℝ, 0 < t ∧ K < (q_xy + q_yy - c11 - c20) * t ^ 2) ∧
+    (∃ t : ℝ, 0 < t ∧ K < (q_xy - q_yy - c11 + c20) * t ^ 2) := by
+  constructor
+  · set c := q_xy + q_yy - c11 - c20
+    refine ⟨max 1 (K / c + 1), by linarith [le_max_left (1 : ℝ) (K / c + 1)], ?_⟩
+    set t := max 1 (K / c + 1)
+    have ht1 : 1 ≤ t := le_max_left _ _
+    have htgt : K / c < t := by linarith [le_max_right (1 : ℝ) (K / c + 1)]
+    have hKc : K < c * t := (div_lt_iff₀' hd).mp htgt
+    have ht2 : t ≤ t ^ 2 := by nlinarith
+    nlinarith
+  · set c := q_xy - q_yy - c11 + c20
+    refine ⟨max 1 (K / c + 1), by linarith [le_max_left (1 : ℝ) (K / c + 1)], ?_⟩
+    set t := max 1 (K / c + 1)
+    have ht1 : 1 ≤ t := le_max_left _ _
+    have htgt : K / c < t := by linarith [le_max_right (1 : ℝ) (K / c + 1)]
+    have hKc : K < c * t := (div_lt_iff₀' ha).mp htgt
+    have ht2 : t ≤ t ^ 2 := by nlinarith
+    nlinarith
+
+/-! ## Section 6: Witness 5 Rational Semantic Anchors -/
 
 /-- Rational lower-side approximation to Witness 5 budget `B(v = 0.20) ≈ 0.069676862997`. -/
 noncomputable def B_W5_rat : ℝ := 69676862997 / 1000000000000
@@ -454,7 +480,8 @@ theorem inv_B_W5_rat_bracket :
     1 / B_W5_rat < (14351967 : ℝ) / 1000000 := by
   unfold B_W5_rat; norm_num
 
-/-- Pure `M_S` variance-deflation finite-amplitude ratio `3.0215 < 1 / B_W5_rat`. -/
+/-- Pure `M_S` variance-deflation finite-amplitude ratio `3.0215 < 1 / B_W5_rat`
+(provenance: `wave90-t4p-esssup-div/`). -/
 theorem var_deflation_ratio_lt_inv_B :
     (30215 : ℝ) / 10000 < 1 / B_W5_rat := by
   unfold B_W5_rat; norm_num
@@ -468,6 +495,31 @@ theorem stopped_drift_ratio_lt_inv_B :
 theorem indicator_half_ratio_lt_inv_B :
     (14427 : ℝ) / 10000 < 1 / B_W5_rat := by
   unfold B_W5_rat; norm_num
+
+/-- Witness 5 concrete instantiation of Theorem 43.3 (`curvature_sign_flip`):
+with `R_X2² ≈ 5.1760528106 > 2`, v30's bonus-sign surrogate is strictly positive while
+the true clawback penalty curvature is strictly negative. -/
+theorem w5_curvature_sign_flip :
+    0 < B_W5_rat * 1 * ((5176052810 : ℝ) / 1000000000 - 2) ∧
+    -B_W5_rat * 1 * ((5176052810 : ℝ) / 1000000000 - 1) < 0 :=
+  curvature_sign_flip B_W5_rat 1 ((5176052810 : ℝ) / 1000000000)
+    B_W5_rat_pos (by norm_num) (by norm_num)
+
+/-- Witness 5 concrete instantiation of Theorem 43.4 (`indefinite_score_both_signs_unbounded`):
+using W95 §3.2 certified anchors (`q_xy = 3.11348261`, `q_yy = 0.51993473`,
+`c₁₁ = -0.00120881`, `c₂₀ = -0.09704391`), both diagonal and anti-diagonal quadratic
+coefficients are strictly positive (`> 3.73` and `> 2.49`) and unbounded above. -/
+theorem w5_indefinite_score_both_signs_unbounded (K : ℝ) :
+    let q_xy : ℝ := 311348261 / 100000000
+    let q_yy : ℝ := 51993473 / 100000000
+    let c11 : ℝ := -120881 / 100000000
+    let c20 : ℝ := -9704391 / 100000000
+    (∃ t : ℝ, 0 < t ∧ K < (q_xy + q_yy - c11 - c20) * t ^ 2) ∧
+    (∃ t : ℝ, 0 < t ∧ K < (q_xy - q_yy - c11 + c20) * t ^ 2) := by
+  exact indefinite_score_both_signs_unbounded
+    (311348261 / 100000000) (51993473 / 100000000)
+    (-120881 / 100000000) (-9704391 / 100000000) K
+    (by norm_num) (by norm_num)
 
 /-- Concrete Branch 1B breach witness at Witness 5 budget: `ΔG = 1/10`, `M = 1/2`
 gives `M / ΔG = 5 < 1 / B_W5_rat`, so every `F ≥ 0` with `E F ≤ B_W5_rat` has `D > 0`. -/
@@ -484,34 +536,46 @@ theorem w5_branch1B_concrete_gap :
     (65 : ℝ) / 1000 < (1 : ℝ) / 10 - B_W5_rat * ((1 : ℝ) / 2) := by
   unfold B_W5_rat; norm_num
 
-/-- Concrete 2-state finite distribution attaining Branch 1A exact deterrence. -/
+/-- Concrete valid 2-state finite distribution attaining Branch 1A exact deterrence.
+`p₀ = 1/25, p₁ = 24/25` ensures `p₀ * (M + 1) = 21/25 ≤ 1` for `M = 20`. -/
 noncomputable def twoStateProb : FinProb 2 where
-  p := fun i => if i = 0 then (1 : ℝ) / 10 else (9 : ℝ) / 10
+  p := fun i => if i = 0 then (1 : ℝ) / 25 else (24 : ℝ) / 25
   p_nonneg := by
     intro i; fin_cases i <;> norm_num
   p_sum := by
     rw [Fin.sum_univ_two]; norm_num
 
-/-- On `twoStateProb`, a deviation with `ΔG = 1`, `M = 20` satisfies `ΔG ≤ B_W5_rat * M`
-and is exactly deterred (`margin = 0`) by a finite ceiling `Z_max = 1 / 2`. -/
+/-- **Valid Radon–Nikodym Branch 1A Witness (M1-patched):**
+On `twoStateProb` (`p = (1/25, 24/25)`), the strictly positive likelihood ratio
+`L = (21, 1/6)` satisfies `L i ≥ 0` everywhere, `E₀[L] = (1/25)*21 + (24/25)*(1/6) = 1`,
+peak excess `M = 20`, and for `ΔG = 1 ≤ B_W5_rat * 20` is exactly deterred (`margin = 0`)
+by the bounded contract `F* = (5/4, 0)` with `E₀[F*] = 1/20 ≤ B_W5_rat`. -/
 theorem w5_two_state_branch1A_attained :
     let A : Finset (Fin 2) := {0}
-    let L : Fin 2 → ℝ := fun i => if i = 0 then 21 else -11 / 9
+    let L : Fin 2 → ℝ := fun i => if i = 0 then 21 else 1 / 6
     let Z_max := (1 : ℝ) / (twoStateProb.prob A * 20)
     let Fstar : Fin 2 → ℝ := fun i => if i ∈ A then Z_max else 0
-    Z_max = (1 : ℝ) / 2 ∧
+    (∀ i, 0 ≤ L i) ∧
+    twoStateProb.toLinExp.E L = 1 ∧
+    Z_max = (5 : ℝ) / 4 ∧
     (∀ i, 0 ≤ Fstar i ∧ Fstar i ≤ Z_max) ∧
     twoStateProb.toLinExp.E Fstar ≤ B_W5_rat ∧
     margin twoStateProb.toLinExp 1 Fstar L = 0 := by
-  have hp0 : twoStateProb.prob {0} = (1 : ℝ) / 10 := by
+  have hp0 : twoStateProb.prob {0} = (1 : ℝ) / 25 := by
     simp [FinProb.prob, twoStateProb]
+  have hL0 : ∀ i : Fin 2, 0 ≤ (if i = 0 then (21 : ℝ) else 1 / 6) := by
+    intro i; fin_cases i <;> norm_num
+  have hLE : twoStateProb.toLinExp.E (fun i : Fin 2 => if i = 0 then (21 : ℝ) else 1 / 6) = 1 := by
+    simp [FinProb.toLinExp, twoStateProb, Fin.sum_univ_two]
+    norm_num
   have h := fin_ceiling_attained twoStateProb ({0} : Finset (Fin 2))
     (ΔG := 1) (B := B_W5_rat) (M := 20)
-    (L := fun i => if i = 0 then 21 else -11 / 9)
+    (L := fun i => if i = 0 then 21 else 1 / 6)
     (by norm_num) (by norm_num) (by rw [hp0]; norm_num)
     (by unfold B_W5_rat; norm_num)
+    hL0
     (by intro i hi; simp only [Finset.mem_singleton] at hi; subst hi; norm_num)
-  refine ⟨?_, h.2.1, h.2.2.1, h.2.2.2⟩
+  refine ⟨hL0, hLE, ?_, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
   rw [hp0]; norm_num
 
 end Fama.FullADichotomy

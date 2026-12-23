@@ -7,7 +7,7 @@ from `RationalPartitionG3.lean` (module #53) using exact `fractions.Fraction`:
   checkChain [] lo hi             = (lo == hi)
   checkChain ((a, b, m) :: r) l h = (a == l) && (a < b) && (m < 0) && checkChain r b h
 
-Strictly read-only on `wave121-g3-merge-800/g3_800_canonical_tiles.jsonl`.
+Strictly read-only on `verification/g3_800_canonical_tiles.jsonl`.
 Exits 0 iff all 800 canonical tiles pass and all 5 mutation checks are rejected.
 """
 import argparse
@@ -21,7 +21,7 @@ from typing import List, Tuple
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 DEFAULT_TILES = os.path.join(
-    REPO, "wave121-g3-merge-800", "g3_800_canonical_tiles.jsonl"
+    REPO, "verification", "g3_800_canonical_tiles.jsonl"
 )
 
 G3_LO = Fraction(9, 50)

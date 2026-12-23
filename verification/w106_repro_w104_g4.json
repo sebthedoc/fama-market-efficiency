@@ -1,0 +1,117 @@
+{
+  "target": "T4P-G4",
+  "audit_wave": "wave106-repro-w104-g4",
+  "audited_dir": "wave104-g4-h2o3-fixed",
+  "dps": 60,
+  "workers": 1,
+  "runtime_sec": 412.861,
+  "verdict": "PASS",
+  "quadrature_cross_check": {
+    "all_9_inside": true,
+    "max_abs_err_vs_mp_quad": "8.0448333e-45"
+  },
+  "finite_difference_rel_errs": {
+    "p_r1": "2.05302e-26",
+    "p_r2": "1.80146e-26",
+    "p_r1r1": "1.81709e-26",
+    "p_r1r2": "3.05249e-26",
+    "p_r2r2": "2.13091e-26",
+    "H_LL": "1.64445e-17",
+    "H_LI": "6.01146e-17",
+    "H_II": "5.76603e-18"
+  },
+  "audit_findings": [
+    {
+      "id": "F1",
+      "severity": "MINOR (does not change H0*=160 or PASS verdict)",
+      "summary": "Dropped negative cross term 2*c_plus*c_minus/(a+d_v) in E_star_tot denominator",
+      "E_star_w104": "1.12819028891641",
+      "E_star_cross": "-0.296430107449652",
+      "E_star_exact": "0.831760181466756",
+      "eps_cov_w104_b": "1.97510973892992e-10",
+      "eps_cov_exact_b": "2.3002939974465e-10",
+      "en_H_w104": "1.18959568101467e-22",
+      "en_H_exact": "1.61355439339613e-22",
+      "max_outer_D_ub_160_exact_b": "-1.58492297383659e-10"
+    },
+    {
+      "id": "F2",
+      "severity": "MINOR / HYGIENE (negligible at dps=60)",
+      "summary": "box_profit_status line 677 uses neg_B = (-B_iv).b instead of strict (-B_iv).a",
+      "repro_uses_strict_endpoint": true,
+      "H2_O1_OPEN": 0
+    },
+    {
+      "id": "F3",
+      "severity": "MINOR / HYGIENE (negligible margin effect)",
+      "summary": "orth_lag_net_ub in W104 omits fast mode and sx_max factor; exact combined bound remains -0.066607 < 0",
+      "orth_lag_net_ub_strict_b": "-0.0666073533054594"
+    }
+  ],
+  "H2_O1_strict": {
+    "counts": {
+      "INFEAS_P": 1,
+      "PROFIT_BELOW_B": 213,
+      "INFEAS_SIG": 3,
+      "SENS_CERT": 401,
+      "OPEN": 0
+    },
+    "OPEN": 0,
+    "L_var_iv": [
+      "1.59220438751266567",
+      "3.49623224242231639"
+    ],
+    "L_cov_iv": [
+      "1.39963624963922128",
+      "2.99826164742603776"
+    ],
+    "runtime_sec": 13.006
+  },
+  "H2_O2_repro": {
+    "leaves": 8347,
+    "OPEN": 0,
+    "lam_min_negH_lb": "100.005516525701515",
+    "runtime_sec": 182.098
+  },
+  "H2_O3_exact_cross_term": {
+    "H0_star_unconditional": 160,
+    "max_outer_D_ub_159_b": "1.03010751307057e-9",
+    "max_outer_D_ub_160_b": "-1.58492297383659e-10",
+    "en_H_exact": [
+      "1.61355439339613e-22",
+      "1.61355439339613e-22"
+    ],
+    "krawczyk_rho_H": "1.079847255e-41",
+    "shift_alpha_B_star": "5.043520355e-23",
+    "shift_kappa_star": "-2.298362408e-22",
+    "shift_z_B_star": "-2.251991983e-21",
+    "budget_H_residual": [
+      "-5.4162244e-44",
+      "5.4162244e-44"
+    ],
+    "F1_H_residual": [
+      "-2.3517791e-45",
+      "2.3517791e-45"
+    ],
+    "F2_H_residual": [
+      "-4.5241821e-44",
+      "4.5241821e-44"
+    ],
+    "grad_L_D_x0": [
+      "-9.0291491e-42",
+      "9.0291491e-42"
+    ],
+    "grad_I_D_x0": [
+      "-5.3812993e-42",
+      "5.3812993e-42"
+    ],
+    "r_loc": 0,
+    "eps_var_160_b": "1.90343832192646e-9",
+    "eps_cov_160_exact_b": "2.3002939974465e-10",
+    "inflated_lam_min_negH_160_exact": "100.005487617269079",
+    "max_inner_hess_eig_160_exact_b": "-100.005487617269079",
+    "inflated_leaves": 8347,
+    "OPEN": 0,
+    "runtime_sec": 215.381
+  }
+}

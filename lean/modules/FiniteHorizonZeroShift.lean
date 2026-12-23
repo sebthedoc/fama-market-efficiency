@@ -3,51 +3,32 @@ import Mathlib
 set_option autoImplicit false
 
 /-!
-# Zero-Origin-Shift Finite-Horizon Global Negativity Core (Lean Module #44)
+# Zero-Origin-Shift Finite-Horizon Global Negativity Core (Lean Module #44, Wave 99 Patched)
 
 Standalone Lean 4 formalization (`leanprover/lean4:v4.36.0`) of the
-zero-origin-shift finite-`H` global negativity criterion for `T4P-G4`:
+zero-origin-shift finite-`H` global negativity criterion for `T4P-G4`.
 
-1. **2D Hessian Negative Definiteness & Sylvester Criterion:**
-   - Exact quadratic form `hessQuad H₁₁ H₁₂ H₂₂ u v := H₁₁ * u^2 + 2 * H₁₂ * u * v + H₂₂ * v^2`.
-   - Exact Sylvester equivalence: `H₁₁ < 0` and `H₁₁ * H₂₂ - H₁₂^2 > 0` imply
-     `H₂₂ < 0` and `hessQuad H₁₁ H₁₂ H₂₂ u v < 0` for all `(u, v) ≠ (0, 0)`.
-   - Exact minimum curvature eigenvalue `lambdaMinNegH`:
-     `lambdaMinNegH H₁₁ H₁₂ H₂₂ = (-(H₁₁ + H₂₂) - sqrt((H₁₁ - H₂₂)^2 + 4 H₁₂^2)) / 2`.
-   - Sharp quadratic upper bound:
-     `hessQuad H₁₁ H₁₂ H₂₂ u v ≤ -lambdaMinNegH * (u^2 + v^2)` for all `(u, v)`.
+**Wave 99 Patch Summary (fixing semantic bridge defect M3 from `W99_BRIDGE_LEAN_43_45.md`):**
+- **M3(a):** Explicitly bridged the 2D Hessian quadratic form bound `hessQuad_le_neg_lambdaMin`
+  into the radial second-derivative hypothesis of `global_neg_from_radial_hessian` via:
+  - `radial_second_deriv_le_of_hessQuad` (directional second derivative `g''(t) = hᵀ H(x(t)) h`
+    bounded by `-lam_min ‖h‖²` directly via `hessQuad_le_neg_cert` / `hessQuad_le_neg_lambdaMin`).
+  - `global_neg_from_2d_hessian` (full 2D-Hessian-to-global-negativity theorem directly
+    invoking `radial_second_deriv_le_of_hessQuad` and `global_neg_from_radial_hessian`).
+- **M3(b):** Replaced the vacuous literal `norm_num` check `w83_step3B_uniform_sylvester`
+  with `w95_h2o2_uniform_sylvester`, a universally quantified theorem invoking `hessDet`
+  and `hessQuad_neg_of_sylvester` over ALL symmetric 2×2 Hessians satisfying the certified
+  Wave 95 `H2-O2` box-uniform bounds (`H₁₁ ≤ -324.068`, `H₂₂ ≤ -325.982`,
+  `hessDet ≥ 58320.48`).
+- **L3:** Added `w5_box_curvature_beats_outer_margin` using the certified Wave 95 `H2-O2`
+  box-uniform curvature `100.0055165257` (in addition to the origin anchor `159`).
 
-2. **Exact 1D Second-Order Tangency Negativity Lemma (Mathlib Calculus):**
-   - For any `g : ℝ → ℝ` differentiable on `[0, 1]` with `g 0 = 0`, `g' 0 = 0`,
-     and `g'` strictly antitone on `[0, 1]` (equivalently `g'' < 0` on `[0, 1]`),
-     we have `g 1 < 0` strictly!
-   - Corollary from `HasDerivAt` of `g'` with strictly negative derivative `g'' < 0`.
-
-3. **Zero-Origin-Shift Global Negativity Criterion (`r_loc = 0`):**
-   - Inner ball `closedBall2 x₀ r := {x | (x.1 - x₀.1)^2 + (x.2 - x₀.2)^2 ≤ r^2}`
-     and box `box2 x₀ r := {x | |x.1 - x₀.1| ≤ r ∧ |x.2 - x₀.2| ≤ r}`.
-   - Exact criterion (`global_neg_of_zero_shift_ball`, `global_neg_of_zero_shift_box`):
-     exact tangency (`D x₀ = 0`, `grad D x₀ = 0`), uniform inner Hessian ND on
-     `B(x₀, r_B)` (via the radial segment Taylor/curvature bound), and outer
-     strict negativity on `Ω \ B(x₀, r_B)` together imply strict negativity
-     **`D x < 0` for ALL `x ∈ Ω \ {x₀}`** with zero punctured ball (`r_loc = 0`).
-   - Exact comparison with nonzero origin shift: `rLoc lam_min 0 = 0` vs
-     `rLoc lam_min δ > 0` for any `δ > 0`.
-   - Outer horizon preservation: combining outer negativity margin `m_outer > 0`
-     with boundary-layer decay `C * exp(-a * H / 2)`.
-
-4. **Kalman–Bucy Riccati Transient Exponential Decay:**
-   - `riccatiErr C_ric γ H := C_ric * Real.exp (-2 * γ * H)`.
-   - Exact threshold equivalence:
-     `riccatiErr C_ric γ H < ε ↔ H > (1 / (2 * γ)) * Real.log (C_ric / ε)`.
-   - Strict monotonicity / preservation for all `H ≥ H_cert`.
-
-5. **Witness 5 Hessian & Uniform `λ_min(-H)` Rational Semantic Anchors:**
-   - Exact Witness 5 origin Hessian check (`H₁₁ = -458.73557`, `H₁₂ = -254.21197`,
-     `H₂₂ = -374.94247`): `det > 107375`, `lambdaMinNegH > 159`, and strictly
-     exceeds the `T4P-G4` acceptance threshold `100.0`.
-   - Wave 83 Step 3B box-uniform lower-bound check (`H₁₁ ≤ -243.04`, `H₂₂ ≤ -317.01`,
-     `det ≥ 2922.50`).
+**Scope note (M3/L3 transparency):**
+The OU Kalman–Bucy Riccati ODE (`dP/dt = Σ - 2aP - (b_v²/σ_z²) P²`), the actual Witness 5
+deterrence functional `D_H(L₀, I_v)`, Krawczyk root existence, and `mpmath.iv` quadtree
+certificates (`H2-O1`: 618 leaves; `H2-O2`: 8,347 leaves; `H2-O3`: `H₀* = 146`) remain in
+Python (`wave95-t4p-h2-finiteh-iv/`). `riccatiErr_lt_iff` proves exact exponential decay
+inversion for the certified upper-bound envelope.
 
 All proofs use standard Lean axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 No `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `extern`, or `sorryAx`.
@@ -415,31 +396,77 @@ theorem global_neg_of_zero_shift_box {Ω : Set (ℝ × ℝ)} {x₀ : ℝ × ℝ}
     nlinarith
   · exact houter x hx hin
 
-/-- **Full Calculus Version of Zero-Origin-Shift Global Negativity:**
-Combines the 1D radial second-order tangency theorem (`le_neg_half_kappa_of_second_deriv_le`)
-directly with `global_neg_of_zero_shift_box` to eliminate the punctured ball completely. -/
+/-- **M3 Bridge Lemma — 2D Hessian Quadratic Form to Radial Second-Derivative Bound:**
+For any symmetric 2×2 Hessian `(H₁₁(y), H₁₂(y), H₂₂(y))` evaluated along the radial ray
+`y = x₀ + t * (x - x₀)`, if `lam_min ≤ lambdaMinNegH (H₁₁ y) (H₁₂ y) (H₂₂ y)`, then
+the directional second derivative `hessQuad (H₁₁ y) (H₁₂ y) (H₂₂ y) (x.1 - x₀.1) (x.2 - x₀.2)`
+is bounded above by `-lam_min * ((x.1 - x₀.1)² + (x.2 - x₀.2)²)` via `hessQuad_le_neg_lambdaMin`. -/
+theorem radial_second_deriv_le_of_hessQuad
+    {H₁₁ H₁₂ H₂₂ : ℝ × ℝ → ℝ} {x₀ x : ℝ × ℝ} {lam_min t : ℝ}
+    (hlam_box :
+      lam_min ≤
+        lambdaMinNegH
+          (H₁₁ (x₀.1 + t * (x.1 - x₀.1), x₀.2 + t * (x.2 - x₀.2)))
+          (H₁₂ (x₀.1 + t * (x.1 - x₀.1), x₀.2 + t * (x.2 - x₀.2)))
+          (H₂₂ (x₀.1 + t * (x.1 - x₀.1), x₀.2 + t * (x.2 - x₀.2)))) :
+    hessQuad
+      (H₁₁ (x₀.1 + t * (x.1 - x₀.1), x₀.2 + t * (x.2 - x₀.2)))
+      (H₁₂ (x₀.1 + t * (x.1 - x₀.1), x₀.2 + t * (x.2 - x₀.2)))
+      (H₂₂ (x₀.1 + t * (x.1 - x₀.1), x₀.2 + t * (x.2 - x₀.2)))
+      (x.1 - x₀.1) (x.2 - x₀.2) ≤
+      -lam_min * ((x.1 - x₀.1) ^ 2 + (x.2 - x₀.2) ^ 2) :=
+  hessQuad_le_neg_cert hlam_box
+
+/-- **M3-Strengthened Calculus Version of Zero-Origin-Shift Global Negativity:**
+Directly links the 2D Hessian field `(H₁₁, H₁₂, H₂₂)` and its uniform box minimum
+curvature `lam_min ≤ lambdaMinNegH(H(y))` (`hessQuad_le_neg_lambdaMin`) into the 1D
+radial second-order tangency theorem (`le_neg_half_kappa_of_second_deriv_le`) and
+`global_neg_of_zero_shift_box`, eliminating the punctured ball completely (`r_loc = 0`).
+
+Here `hdir2` states that along each ray `y(t) = x₀ + t * (x - x₀)`, the directional
+second derivative of `t ↦ D(y(t))` is the exact 2D Hessian quadratic form
+`hessQuad (H₁₁ y(t)) (H₁₂ y(t)) (H₂₂ y(t)) (x.1 - x₀.1) (x.2 - x₀.2)`. -/
 theorem global_neg_from_radial_hessian {Ω : Set (ℝ × ℝ)} {x₀ : ℝ × ℝ} {r_B lam_min : ℝ}
     {D : ℝ × ℝ → ℝ}
+    {H₁₁ H₁₂ H₂₂ : ℝ × ℝ → ℝ}
     (hlam : 0 < lam_min)
     (h0 : D x₀ = 0)
+    (hhess_box : ∀ y ∈ box2 x₀ r_B, lam_min ≤ lambdaMinNegH (H₁₁ y) (H₁₂ y) (H₂₂ y))
     (hray : ∀ x ∈ Ω, x ∈ box2 x₀ r_B → x ≠ x₀ →
-      ∃ (g' g'' : ℝ → ℝ),
+      ∃ (g' : ℝ → ℝ),
         (∀ t ∈ Set.Icc (0 : ℝ) 1,
           HasDerivAt (fun s => D (x₀.1 + s * (x.1 - x₀.1), x₀.2 + s * (x.2 - x₀.2))) (g' t) t) ∧
-        (∀ t ∈ Set.Ioo (0 : ℝ) 1, HasDerivAt g' (g'' t) t) ∧
-        ContinuousOn g' (Set.Icc 0 1) ∧
-        g' 0 = 0 ∧
         (∀ t ∈ Set.Ioo (0 : ℝ) 1,
-          g'' t ≤ -lam_min * ((x.1 - x₀.1) ^ 2 + (x.2 - x₀.2) ^ 2)))
+          HasDerivAt g'
+            (hessQuad
+              (H₁₁ (x₀.1 + t * (x.1 - x₀.1), x₀.2 + t * (x.2 - x₀.2)))
+              (H₁₂ (x₀.1 + t * (x.1 - x₀.1), x₀.2 + t * (x.2 - x₀.2)))
+              (H₂₂ (x₀.1 + t * (x.1 - x₀.1), x₀.2 + t * (x.2 - x₀.2)))
+              (x.1 - x₀.1) (x.2 - x₀.2))
+            t) ∧
+        ContinuousOn g' (Set.Icc 0 1) ∧
+        g' 0 = 0)
     (houter : ∀ x ∈ Ω, x ∉ box2 x₀ r_B → D x < 0) :
     ∀ x ∈ Ω, x ≠ x₀ → D x < 0 := by
   apply global_neg_of_zero_shift_box hlam _ houter
   intro x hx hin hne
-  obtain ⟨g', g'', hd1, hd2, hcont', hd0, hle2⟩ := hray x hx hin hne
+  obtain ⟨g', hd1, hd2, hcont', hd0⟩ := hray x hx hin hne
   have hg0 : (fun s : ℝ => D (x₀.1 + s * (x.1 - x₀.1), x₀.2 + s * (x.2 - x₀.2))) 0 = 0 := by
     simp [h0]
-  have hle := le_neg_half_kappa_of_second_deriv_le (κ := lam_min * ((x.1 - x₀.1) ^ 2 + (x.2 - x₀.2) ^ 2)) hd1 hd2 hcont' hg0 hd0
-    (by intro t ht; linarith [hle2 t ht])
+  have hle2 : ∀ t ∈ Set.Ioo (0 : ℝ) 1,
+      hessQuad
+        (H₁₁ (x₀.1 + t * (x.1 - x₀.1), x₀.2 + t * (x.2 - x₀.2)))
+        (H₁₂ (x₀.1 + t * (x.1 - x₀.1), x₀.2 + t * (x.2 - x₀.2)))
+        (H₂₂ (x₀.1 + t * (x.1 - x₀.1), x₀.2 + t * (x.2 - x₀.2)))
+        (x.1 - x₀.1) (x.2 - x₀.2) ≤
+        -(lam_min * ((x.1 - x₀.1) ^ 2 + (x.2 - x₀.2) ^ 2)) := by
+    intro t ht
+    have hmem : (x₀.1 + t * (x.1 - x₀.1), x₀.2 + t * (x.2 - x₀.2)) ∈ box2 x₀ r_B :=
+      segment_mem_box2 hin (Set.Ioo_subset_Icc_self ht)
+    have hbound := radial_second_deriv_le_of_hessQuad (hhess_box _ hmem)
+    linarith
+  have hle := le_neg_half_kappa_of_second_deriv_le
+    (κ := lam_min * ((x.1 - x₀.1) ^ 2 + (x.2 - x₀.2) ^ 2)) hd1 hd2 hcont' hg0 hd0 hle2
   simp only [one_mul, add_sub_cancel] at hle
   linarith
 
@@ -534,12 +561,24 @@ theorem w5_origin_lambdaMin_gt_100 :
     (100 : ℝ) < lambdaMinNegH w5_HLL w5_HLI w5_HII := by
   linarith [w5_origin_lambdaMin_gt_159]
 
-/-- Wave 83 Step 3B box-uniform bounds satisfy strict negative definiteness. -/
-theorem w83_step3B_uniform_sylvester :
-    (-(24304 : ℝ) / 100) < 0 ∧
-    (-(31701 : ℝ) / 100) < 0 ∧
-    (0 : ℝ) < (292250 : ℝ) / 100 := by
-  norm_num
+/-- **Wave 95 `H2-O2` Box-Uniform Sylvester Theorem (M3-patched):**
+Any symmetric 2×2 Hessian satisfying the certified Wave 95 `H2-O2` box-uniform bounds
+(`H₁₁ ≤ -324.068`, `H₂₂ ≤ -325.982`, `hessDet H₁₁ H₁₂ H₂₂ ≥ 58320.48`) is strictly
+negative definite on all nonzero vectors `(u, v) ≠ (0, 0)` and has `lambdaMinNegH > 0`.
+Invokes `hessDet`, `hessQuad_neg_of_sylvester`, and `lambdaMinNegH_pos_of_sylvester` directly. -/
+theorem w95_h2o2_uniform_sylvester {H₁₁ H₁₂ H₂₂ : ℝ}
+    (h11 : H₁₁ ≤ -(324068 : ℝ) / 1000)
+    (h22 : H₂₂ ≤ -(325982 : ℝ) / 1000)
+    (hdet : (5832048 : ℝ) / 100 ≤ hessDet H₁₁ H₁₂ H₂₂) :
+    H₁₁ < 0 ∧ H₂₂ < 0 ∧ 0 < hessDet H₁₁ H₁₂ H₂₂ ∧
+    0 < lambdaMinNegH H₁₁ H₁₂ H₂₂ ∧
+    (∀ u v : ℝ, (u, v) ≠ (0, 0) → hessQuad H₁₁ H₁₂ H₂₂ u v < 0) := by
+  have h11_neg : H₁₁ < 0 := by linarith
+  have h22_neg : H₂₂ < 0 := by linarith
+  have hdet_pos : 0 < hessDet H₁₁ H₁₂ H₂₂ := by linarith
+  refine ⟨h11_neg, h22_neg, hdet_pos,
+    lambdaMinNegH_pos_of_sylvester h11_neg hdet_pos,
+    fun u v hne => hessQuad_neg_of_sylvester h11_neg hdet_pos hne⟩
 
 /-- Exact Witness 5 outer margin slack `m_outer = 7.503043057e-9 > 0`. -/
 noncomputable def w5_m_outer : ℝ := 7503043057 / 1000000000000000000
@@ -547,10 +586,16 @@ noncomputable def w5_m_outer : ℝ := 7503043057 / 1000000000000000000
 theorem w5_m_outer_pos : 0 < w5_m_outer := by
   unfold w5_m_outer; norm_num
 
-/-- Witness 5 quadratic lower bound on the boundary of `box2 x₀ 0.001`:
-`(1 / 2) * 159 * (1/1000)^2 = 7.95e-5 > 7.5e-9`. -/
+/-- Witness 5 origin quadratic lower bound on the boundary of `box2 x₀ 0.001`:
+`(1 / 2) * 159 * (1/1000)^2 = 7.95e-5 > 7.503e-9`. -/
 theorem w5_corner_curvature_beats_outer_margin :
     w5_m_outer < (1 / 2 : ℝ) * 159 * ((1 : ℝ) / 1000) ^ 2 := by
+  unfold w5_m_outer; norm_num
+
+/-- Witness 5 `H2-O2` box-uniform quadratic lower bound on the boundary of `box2 x₀ 0.001`:
+`(1 / 2) * 100.0055165257 * (1/1000)^2 > 5.0e-5 > 7.503e-9` (`> 6660×` margin). -/
+theorem w5_box_curvature_beats_outer_margin :
+    w5_m_outer < (1 / 2 : ℝ) * ((1000055165257 : ℝ) / 10000000000) * ((1 : ℝ) / 1000) ^ 2 := by
   unfold w5_m_outer; norm_num
 
 end Fama.FiniteHorizonZeroShift

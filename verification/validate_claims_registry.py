@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 
-DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[1]
 ROOT = DEFAULT_REPO_ROOT
 REGISTRY_PATH = Path(__file__).resolve().parent / "claims_registry_v32.json"
 

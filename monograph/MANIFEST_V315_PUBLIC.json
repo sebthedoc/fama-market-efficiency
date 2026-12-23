@@ -1,5 +1,6 @@
 {
   "edition": "v315",
+  "note": "Build provenance manifest. Paths under inputs/, bibliography.merged_bib, and txt/ refer to private build artifacts not shipped in this public repository; only the four release files present in monograph/ (the three PDFs and arxiv-clean-src.tar.gz) are verifiable directly here.",
   "build_date": "2026-12-23",
   "generated_utc": "2026-12-23T06:38:30.929157+00:00",
   "framing": "ONE unified open monograph (GitHub + arXiv; zero journal-paper splitting)",
