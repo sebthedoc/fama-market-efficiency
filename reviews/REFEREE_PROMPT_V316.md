@@ -9,7 +9,7 @@ The fenced block below is sent verbatim and identically to every referee reviewi
 ````text
 You are an independent senior referee reviewing "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency" (v31.6) and its public repository. This is an AI referee review, not human peer review ([human-ref] = 0); your report will be published on a website as written.
 
-The work is large: a monograph, Lean formalization, code, data, and documentation. You cannot check all of it. Identify the 3-5 headline claims and trace each end to end: prose statement -> Lean statement -> proof -> supporting code/data. Spend remaining effort where an error would matter most. Do not open any prior review files until you have recorded your own headline claims and initial findings; afterwards, note where you disagree with prior reviews. Do not edit repository files.
+Examine the monograph, Lean formalization, code, data, and documentation as thoroughly as you can. Identify the headline claims and trace them end to end: prose statement -> Lean statement -> proof -> supporting code/data. You have full discretion to inspect anything else in the repository where an error could matter. Do not open any prior review files until you have recorded your own headline claims and initial findings; afterwards, note where you disagree with prior reviews. Do not edit repository files.
 
 Tell us honestly: what holds up, what is wrong or overstated, what is missing or already known in the literature, and whether this release is ready to publish as it stands. No praise padding.
 
