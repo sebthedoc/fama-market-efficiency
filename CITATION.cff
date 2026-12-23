@@ -9,8 +9,8 @@ authors:
     affiliation: Tampere University
 version: "v32.0"
 date-released: "2026-12-23"
-repository-code: "https://github.com/sebthedoc/fama-market-efficiency"
-url: "https://github.com/sebthedoc/fama-market-efficiency"
+repository-code: "https://github.com/sebthedoc/the-price-of-being-right"
+url: "https://github.com/sebthedoc/the-price-of-being-right"
 license: Apache-2.0
 keywords:
   - market efficiency

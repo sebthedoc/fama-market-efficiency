@@ -11,9 +11,9 @@ This theory shows that while perfectly efficient markets cannot exist in reality
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Edition:** `v32.0` (578 pp., 23 December 2026)
 - **Download:** [`monograph/the-price-of-being-right-v32.0.pdf`](monograph/the-price-of-being-right-v32.0.pdf) (also bundled at [`docs/the-price-of-being-right-v32.0.pdf`](docs/the-price-of-being-right-v32.0.pdf))
-- **Read more:** [Explore the full site](https://sebthedoc.github.io/fama-market-efficiency/) (main results, empirical evidence, methodology, and reviews, tracker-free; source in [`docs/`](docs/))
+- **Read more:** [Explore the full site](https://sebthedoc.github.io/the-price-of-being-right/) (main results, empirical evidence, methodology, and reviews, tracker-free; source in [`docs/`](docs/))
 
-> **Call for Community Review:** This is an open research project with **zero external human peer-referee reports so far** (`[human-ref] = 0`: independent external human peer-referee reports, distinct from Lean 4 checks, numerical certificates, and AI-assisted audits). Mathematicians, financial economists, econometricians, and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/fama-market-efficiency/issues) or at `sebastian.sonntag@tuni.fi`.
+> **Call for Community Review:** This is an open research project with **zero external human peer-referee reports so far** (`[human-ref] = 0`: independent external human peer-referee reports, distinct from Lean 4 checks, numerical certificates, and AI-assisted audits). Mathematicians, financial economists, econometricians, and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/the-price-of-being-right/issues) or at `sebastian.sonntag@tuni.fi`.
 
 | **578 pp.** | **31,893 core lines** | **1,914 core decls** | **3 markets** |
 | :---: | :---: | :---: | :---: |
@@ -112,7 +112,7 @@ Just like human research, the vast majority of the effort was invisible scaffold
 
 Alongside his research in artificial intelligence, Sebastian has a long-standing interest in financial markets and quantitative economics. He has long been fascinated by the Efficient Market Hypothesis, the tension between how fast markets absorb information and what remains fundamentally hard or costly to price, which motivated turning this project into a unified theory with Lean 4 algebraic and finite-state cores.
 
-Contact: `sebastian.sonntag@tuni.fi` · Repository: [sebthedoc/fama-market-efficiency](https://github.com/sebthedoc/fama-market-efficiency)
+Contact: `sebastian.sonntag@tuni.fi` · Repository: [sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right)
 
 
 ## Acknowledgements

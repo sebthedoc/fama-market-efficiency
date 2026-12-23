@@ -1,6 +1,6 @@
 # Tier 4 → Tier 4+ → Tier 4++: Active Research Goals & Verified Vision
 
-**Repository:** [https://github.com/sebthedoc/fama-market-efficiency](https://github.com/sebthedoc/fama-market-efficiency) | **Companion Site:** [https://sebthedoc.github.io/fama-market-efficiency/](https://sebthedoc.github.io/fama-market-efficiency/)
+**Repository:** [https://github.com/sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right) | **Companion Site:** [https://sebthedoc.github.io/the-price-of-being-right/](https://sebthedoc.github.io/the-price-of-being-right/)
 
 > **ACTIVE RESEARCH GOALS: Tier 4+ and Tier 4++ are NOT yet achieved. No human referee has reviewed this monograph.**
 >
@@ -68,4 +68,4 @@ Every status, count, and decimal below matches the verified Edition **v32.0** ba
 ## 5. Honesty Commitment
 
 - **We are actively continuing to attempt these open goals; nothing unproved is claimed as complete.**
-- Independent human mathematical, econometric, and Lean 4 review is openly invited via GitHub Issues (`sebthedoc/fama-market-efficiency`) or `sebastian.sonntag@tuni.fi`.
+- Independent human mathematical, econometric, and Lean 4 review is openly invited via GitHub Issues (`sebthedoc/the-price-of-being-right`) or `sebastian.sonntag@tuni.fi`.

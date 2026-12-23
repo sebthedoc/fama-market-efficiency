@@ -1,6 +1,6 @@
 # Lean 4 Formalization (`lean/`)
 
-**Repository:** [https://github.com/sebthedoc/fama-market-efficiency](https://github.com/sebthedoc/fama-market-efficiency) | **Companion Site:** [https://sebthedoc.github.io/fama-market-efficiency/](https://sebthedoc.github.io/fama-market-efficiency/)
+**Repository:** [https://github.com/sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right) | **Companion Site:** [https://sebthedoc.github.io/the-price-of-being-right/](https://sebthedoc.github.io/the-price-of-being-right/)
 
 All Lean 4 files in this directory target `leanprover/lean4:v4.36.0` (see `lean-toolchain`) and the pinned Mathlib revision in `lake-manifest.json` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, `inputRev = "v4.36.0"`).
 

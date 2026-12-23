@@ -10,7 +10,7 @@ For more than fifty years, financial economics has rested on two foundational pi
 >
 > **arXiv Preprint:** Forthcoming; the arXiv identifier and link will be added here upon posting.
 
-> **Call for Community Review:** This is an open research project with **zero external human peer-referee reports so far** (`[human-ref] = 0`). Mathematicians, financial economists, econometricians, and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/fama-market-efficiency/issues) or at `sebastian.sonntag@tuni.fi`.
+> **Call for Community Review:** This is an open research project with **zero external human peer-referee reports so far** (`[human-ref] = 0`). Mathematicians, financial economists, econometricians, and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/the-price-of-being-right/issues) or at `sebastian.sonntag@tuni.fi`.
 
 ---
 

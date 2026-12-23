@@ -1,6 +1,6 @@
 # Independent AI Referee Reviews (Edition v32.0)
 
-**Repository:** [https://github.com/sebthedoc/fama-market-efficiency](https://github.com/sebthedoc/fama-market-efficiency) | **Companion Site:** [https://sebthedoc.github.io/fama-market-efficiency/](https://sebthedoc.github.io/fama-market-efficiency/)
+**Repository:** [https://github.com/sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right) | **Companion Site:** [https://sebthedoc.github.io/the-price-of-being-right/](https://sebthedoc.github.io/the-price-of-being-right/)
 
 This directory holds the canonical referee prompt (`REFEREE_PROMPT_V320.md`) and its checksum (`REFEREE_PROMPT_V320.sha256`) for the blind final verification round of Edition `v32.0` (578 pp.).
 
