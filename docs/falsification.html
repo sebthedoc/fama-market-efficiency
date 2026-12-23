@@ -55,12 +55,12 @@
         <div class="stat-label">Empirical, math, code/Lean, and scope attacks</div>
       </div>
       <div class="stat">
-        <div class="stat-value">1,920 / 1,920</div>
+        <div class="stat-value">1,914 core</div>
         <div class="stat-label">Lean 4 axioms audited (#1–#53, patched #43–#46)</div>
       </div>
       <div class="stat">
         <div class="stat-value">196 / 196</div>
-        <div class="stat-label">Mutations killed (195/195 active; #1&ndash;#53, patched #43&ndash;#46)</div>
+        <div class="stat-label">Historical/unshipped mutation suite (195/195 active; #1&ndash;#53, patched #43&ndash;#46)</div>
       </div>
       <div class="stat">
         <div class="stat-value">5 retracted</div>
@@ -133,7 +133,7 @@
         <tbody>
           <tr>
             <td><strong>Cor.&nbsp;1: Fee Pass-Through</strong><br><span class="small-note"><code>&beta;<sub>SERIES-FE</sub> = &minus;1</code> vs. Manski bounds</span></td>
-            <td>SEC <code>N-CSR</code> (205 trusts; 11,688 Broad / 8,731 Style rows). Merged <code>SERIES-FE</code>: <code>bond_only 5Y = &minus;1.0092</code> (SE <code>0.0113</code>, <em>p</em>(&minus;1)=<code>0.4163</code>), <code>10Y = &minus;0.9803</code> (SE <code>0.0164</code>, verified Manski <code>[&minus;1.5427, &minus;0.1835]</code>, series-consistent common-<em>b</em> candset LP <code>[&minus;1.2271, &minus;0.8237]</code>, <strong>7/8 &lt; 0</strong> with <code>[P5, P95]</code> fallback and <strong>8/8 &lt; 0</strong> pure candset / unrestricted same-<code>endDate</code> cancellation); <code>equity_only 10Y = &minus;1.0279</code> (SE <code>0.0182</code>, <em>p</em>(&minus;1)=<code>0.1293</code>); <code>all_trusts 10Y = &minus;1.0090</code> (SE <code>0.0136</code>).</td>
+            <td>SEC <code>N-CSR</code> (205 trusts; 11,688 Broad / 8,731 Style rows). Merged <code>SERIES-FE</code> (within-portfolio fee subtraction across share classes): <code>bond_only 5Y = &minus;1.0092</code> (SE <code>0.0113</code>, <em>p</em>(&minus;1)=<code>0.4163</code>), <code>10Y = &minus;0.9803</code> (SE <code>0.0164</code>, authoritative <code>w99</code> Manski <code>[&minus;1.6311, &minus;0.0595]</code>; <strong>1/8</strong> Manski <code>[P5, P95] &lt; 0</code>, <code>overall_pass: false</code>); <code>equity_only 10Y = &minus;1.0279</code> (SE <code>0.0182</code>, <em>p</em>(&minus;1)=<code>0.1293</code>); <code>all_trusts 10Y = &minus;1.0090</code> (SE <code>0.0136</code>).</td>
             <td>Within the <em>same</em> portfolio (<code>SERIES-FE</code>), 5Y–10Y net return slopes on expense ratio reject <code>&minus;1</code> toward <code>0</code> or positive <em>and</em> Manski <code>[P5, P95]</code> excludes <code>&minus;1</code>. Caveat: <code>1Y</code> slopes (<code>&minus;1.29</code> to <code>&minus;1.48</code>) overshoot <code>&minus;1</code>, and linkage remains below target (<code>90.32%</code> Broad vs. <code>95%</code>; <code>76.66%</code> Style vs. <code>90%</code>).</td>
             <td>Blake, Elton &amp; Gruber (1993): slope <code>&approx; &minus;1.0</code> <span class="badge badge-ok">SUPPORTS</span>. Carhart (1997): <code>&minus;1.54</code> <span class="badge badge-open">QUALIFIES</span>. Gil-Bazo &amp; Ruiz-Verd&uacute; (2009): negative gross slope; Cremers &amp; Petajisto (2009): high Active Share <code>+1.13%&ndash;1.39%/yr</code> net <span class="badge badge-bad">CONTRADICTS</span> naive uniform reading.</td>
           </tr>
@@ -292,7 +292,7 @@
             <td><strong>Combined <code>#1&ndash;#53</code> (patched <code>#43&ndash;#46</code>)</strong></td>
             <td><strong>53 (52 active)</strong></td>
             <td class="num"><strong>31,893</strong></td>
-            <td class="num"><strong>1,920 / 1,920</strong></td>
+            <td class="num"><strong>1,914 core</strong></td>
             <td class="num"><strong>196 / 196</strong></td>
             <td>All strictly <code>&sube; {propext, Classical.choice, Quot.sound}</code></td>
           </tr>

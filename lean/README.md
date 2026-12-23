@@ -7,9 +7,9 @@ All Lean 4 files in this directory target `leanprover/lean4:v4.36.0` (see `lean-
 | Directory | Library Target | Files | Lines | Bytes | Notes |
 | --- | --- | ---: | ---: | ---: | --- |
 | `modules/` | `Fama` | 53 | 31,893 | 1,516,054 | Core standalone modules (`#1`-`#53`; `#43`-`#45` patched). Zero `sorry`/`admit`/`axiom`/`native_decide`. |
-| `cited/standalone/` | `FamaCited` | 17 | 10,562 | 497,409 | 16 additional Mathlib-only modules cited in the monograph plus `ReversalBasic.lean` (disclosure reversal `f_1` core). Zero `sorry`/`admit`/`axiom`/`native_decide`. |
-| `cited/multifile/` | *(reference snapshot)* | 8 | 4,236 | 209,631 | 8 cited modules that import upstream `Fama.*` modules from the full private library. Zero `sorry`/`admit`/`axiom`/`native_decide`; not in `defaultTargets`. |
-| **Total** | | **78** | **46,691** | **2,223,094** | All 70 standalone modules (`Fama` + `FamaCited`) build cleanly via `lake build`. |
+| `cited/standalone/` | `FamaCited` | 18 | 10,666 | 501,642 | 16 additional Mathlib-only modules cited in the monograph plus `ReversalBasic.lean` (disclosure reversal `f_1` core) and `FV1993.lean` (`Fama.Core3.Reversal.R_FV_case3_le`, Foster-Viswanathan one-period bounds). Zero `sorry`/`admit`/`axiom`/`native_decide`. |
+| `cited/multifile/` | *(non-building reference snapshot)* | 8 | 4,236 | 209,631 | 8 cited modules that import upstream `Fama.*` modules from the full private library. Zero `sorry`/`admit`/`axiom`/`native_decide`; excluded from `defaultTargets` and do not build standalone in this snapshot. |
+| **Total** | | **79** | **46,795** | **2,227,327** | All 71 standalone modules (`Fama` + `FamaCited`) build cleanly via `lake build`. |
 
 ## Setup and Verification
 
@@ -19,13 +19,14 @@ From inside `lean/`:
 # Fetch prebuilt Mathlib oleans matching lake-manifest.json
 lake exe cache get
 
-# Build all 70 standalone modules (53 core + 17 cited standalone)
+# Build all 71 standalone modules (53 core + 18 cited standalone)
 lake build
 
 # Type-check any individual standalone module
 lake env lean modules/RationalPartitionG3.lean
 lake env lean cited/standalone/LawICore.lean
 lake env lean cited/standalone/ReversalBasic.lean
+lake env lean cited/standalone/FV1993.lean
 ```
 
 ## Multi-file Cited Modules (`cited/multifile/`)
@@ -51,4 +52,4 @@ From the repository root, run the exact-rational mirror of module #53 (`Rational
 python3 -B lean/check_g3_800_lean.py
 ```
 
-By default this checks `verification/g3_800_canonical_tiles.jsonl` (800 canonical tiles on `[9/50, 11/50]`) and verifies that all mutation checks are rejected.
+By default this checks `verification/g3_800_canonical_tiles.jsonl` (800 canonical tiles on `[9/50, 11/50]`) and verifies that all mutation checks are rejected. Both `RationalPartitionG3.lean` and this Python mirror verify rational partition contiguity and the sign of externally supplied per-tile upper bounds (`hencl`); the upstream `mpmath.iv` tile generator is not shipped in this public snapshot.

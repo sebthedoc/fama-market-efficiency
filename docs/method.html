@@ -26,7 +26,7 @@
     <p class="kicker">Methodology, Infrastructure &amp; Verification</p>
     <h1>How This Work Was Built</h1>
     <p class="lead">
-      A 570-page theoretical monograph (1-page cover, 183-page Part&nbsp;I, 386-page addendum; 154 unique references) raises two immediate questions: <em>how was so much coordinated research, formalization, and auditing executed reliably</em>, and <em>why should a skeptical reader trust that subtle errors did not survive into the middle of an argument?</em> This page documents both the custom distributed multi-agent orchestration harness built by Sebastian Sonntag and the four-layer verification architecture designed to keep every claim honest.
+      A 577-page theoretical monograph (1-page cover, 183-page Part&nbsp;I, 393-page addendum; 154 unique references) raises two immediate questions: <em>how was so much coordinated research, formalization, and auditing executed reliably</em>, and <em>why should a skeptical reader trust that subtle errors did not survive into the middle of an argument?</em> This page documents both the custom distributed multi-agent orchestration harness built by Sebastian Sonntag and the four-layer verification architecture designed to keep every claim honest.
     </p>
 
     <div class="toc">
@@ -54,7 +54,7 @@
       </div>
       <div class="stat">
         <div class="stat-value">53 (52)</div>
-        <div class="stat-label">Lean 4 modules (31,893 lines, 1,920 proofs, 196/196 muts)</div>
+        <div class="stat-label">Core Lean 4 modules (31,893 lines, 1,914 decls / 1,897 active; 196/196 historical/unshipped muts)</div>
       </div>
       <div class="stat">
         <div class="stat-value">24/7</div>
@@ -162,7 +162,7 @@
           <tr>
             <td><strong>2. Machine-checked proofs</strong></td>
             <td><strong>Lean&nbsp;4</strong> (<code>v4.36.0</code>) kernel verification + mutation suite</td>
-            <td>Mechanically verifies finite/algebraic/spectral cores with zero <code>sorry</code>, 1,920/1,920 declarations audited for axiom dependencies, and 196/196 killed mutants proving hypotheses are load-bearing.</td>
+            <td>Kernel-verifies algebraic and finite-state cores (taking continuous-time stochastic premises as explicit hypotheses) with zero <code>sorry</code>, 1,914 core declarations (1,897 active; 3,001 kernel theorem constants across the 70 v31.7 built modules), and 196/196 historical/unshipped mutation suite.</td>
           </tr>
           <tr>
             <td><strong>3. Certified numerics</strong></td>
@@ -180,7 +180,7 @@
 
     <h2 id="lean">5. Lean 4 Formal Verification: Capabilities, Limits &amp; Mutation Testing</h2>
     <p>
-      The standalone formal suite comprises <strong>53 Lean&nbsp;4 modules</strong> (52 active; <strong>31,893 total lines</strong> / 31,433 active; <strong>1,920 theorems and lemmas</strong>). All <strong>1,920 / 1,920 (100.0%)</strong> declarations pass <code>#print axioms</code> relying strictly on Lean&rsquo;s three standard logical axioms (<code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>), with zero disallowed axioms, zero <code>sorry</code>, zero errors, and zero warnings. Full cohort and module tables live on <a href="results-lean.html">Lean 4 Formal Cores</a>.
+      The standalone core suite comprises <strong>53 Lean&nbsp;4 modules</strong> (52 active; <strong>31,893 total lines</strong> / 31,433 active; <strong>1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations</strong>, 1,897 active; <strong>3,001 kernel theorem constants</strong> across the 70 v31.7 built modules, plus <code>FV1993.lean</code> in v31.8). All compiled theorems pass <code>#print axioms</code> relying strictly on Lean&rsquo;s three standard logical axioms (<code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>), with zero disallowed axioms and zero <code>sorry</code>. The 8 files under <code>lean/cited/multifile/</code> are non-building reference snapshots. Full cohort and module tables live on <a href="results-lean.html">Lean 4 Formal Cores</a>.
     </p>
 
     <div class="callout">
@@ -216,7 +216,7 @@
       <li><strong>Omitted Wiener-chaos terms:</strong> Earlier marginal-projection bounds with wrong-way Jensen bias were retracted and replaced by full-chaos Jensen-safe IV enclosures.</li>
       <li><strong>Polymarket depth slope (<code>+0.4997</code>):</strong> Reclassified after discrete tick-size confounding (<code>+0.4041</code>) explained most of the raw slope (controlled slope <code>+0.1362</code>, <em>p</em> = 0.056).</li>
       <li><strong>SEC <code>N-CSR</code> bond-fund outperformance (<code>+1.57%</code> 10Y / <code>+2.50%</code> 5Y):</strong> Withdrawn as a benchmark-mismatch artifact (style-matched bond averages reverse to <code>&minus;1.19%</code> / <code>&minus;0.89%</code> / <code>&minus;0.53%</code>).</li>
-      <li><strong>Mislabeled &ldquo;exact Lee bounds&rdquo; wording:</strong> Replaced with valid exact LP Manski <code>[P5, P95]</code> and series-consistent candset LP bounds (<code>8/8 &lt; 0</code>).</li>
+      <li><strong>Mislabeled &ldquo;exact Lee bounds&rdquo; wording:</strong> Replaced with the authoritative <code>w99</code> Manski <code>[P5, P95]</code> summary (<strong>1/8 &lt; 0</strong>, <code>broad_bond_only_10Y: [-1.6311, -0.0595]</code>, <code>overall_pass: false</code>).</li>
       <li><strong>Bonus-sign KL surrogate (<code>+0.2213 &gt; 0</code>):</strong> Corrected to the true clawback curvature (<code>&minus;0.2910 &lt; 0</code>, Lean <code>#43</code>).</li>
     </ul>
 

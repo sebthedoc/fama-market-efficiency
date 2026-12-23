@@ -4,9 +4,9 @@
 
 For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark theorem on the paradox of costly information. Together, they established both *why* markets tend toward efficiency and *why* perfection is fundamentally impossible. Yet neither gave a quantitative theory of where the boundary actually lies.
 
-*The Price of Being Right* builds directly on both foundations to develop a **unified, quantitative theory** of the limits of market efficiency, presented as an open **570-page monograph** (154 unique references), backed by **53 Lean 4 modules** (31,893 historical lines, 1,920 audited declarations, zero `sorry`), outward-rounded interval arithmetic, and evidence from three real-world market settings alongside 120 verified empirical and foundational studies.
+*The Price of Being Right* builds directly on both foundations to develop a **unified, quantitative theory** of the limits of market efficiency, presented as an open **577-page monograph** (154 unique references), supported by **53 core Lean 4 modules** (31,893 lines, 1,914 syntactic `theorem`/`lemma` declarations, 1,897 active; 3,001 kernel theorem constants across the 70 v31.7 built modules plus `FV1993.lean` in v31.8, zero `sorry`) covering algebraic and finite-state cores with continuous-time stochastic premises taken as explicit hypotheses, outward-rounded interval arithmetic, and evidence summaries from three real-world market settings alongside 120 listed studies (111 distinct DOIs, author-coded and unblinded).
 
-> **Download Monograph PDF (v31.7, 570 pp.):** [`./the-price-of-being-right-v31.7.pdf`](./the-price-of-being-right-v31.7.pdf)
+> **Download Monograph PDF (v31.8, 577 pp.):** [`./the-price-of-being-right-v31.8.pdf`](./the-price-of-being-right-v31.8.pdf)
 >
 > **arXiv Preprint:** Forthcoming; the arXiv identifier and link will be added here upon posting.
 
@@ -22,14 +22,14 @@ The public companion site contains **17 HTML pages** grouped under five primary 
 - **[Main Scientific Results (`results.html`)](./results.html)**: Master results page linking to four technical subpages:
   - **[Core Theorems & Dichotomy (`results-theorems.html`)](./results-theorems.html)**: Law III, Theorem A, Law IV, odd-*ψ* divergence, heavy-tail thresholds, and the open full-*A* dichotomy.
   - **[H², Chaos & IV Certificates (`results-iv.html`)](./results-iv.html)**: Outward-rounded `mpmath.iv` enclosures, 41/41 Krawczyk grid, `T4P-G4`, `T4P-G2(1)`, and `T4PP-G5` Regime II (`CERTIFIED_PASS`, `dps=90`) vs. Regime I (`CONDITIONAL_ON_W97_TW35`).
-  - **[Lean 4 Formal Cores (`results-lean.html`)](./results-lean.html)**: 53 standalone modules (52 active, 31,893 lines, 1,920 axiom-audited declarations, 196/196 mutations killed, and Lean #53 soundness checker).
+  - **[Lean 4 Formal Cores (`results-lean.html`)](./results-lean.html)**: 53 core standalone modules (52 active, 31,893 lines, 1,914 core declarations / 1,897 active, 196/196 historical/unshipped mutation suite, and Lean #53 partition-checker soundness).
   - **[Empirical Diagnostics (`results-empirical.html`)](./results-empirical.html)**: Kalshi, Polymarket tick-size correction, and SEC `N-CSR` 205/205 linkbase audit (Broad 90.32%, Style 76.66%) with LP Manski bounds.
 - **[Implications (`implications.html`)](./implications.html)**: Pricing and threshold equations, comparative statics, and takeaways for investors, boards, venues, and regulators.
 - **[How to Falsify (`falsification.html`)](./falsification.html)**: Empirical kill criteria, counterexample witness inequalities, reproduction scripts in `main`, and five retracted internal claims.
 - **[Active Research Goals (`goals.html`)](./goals.html)**: Research ladder scorecard (Tier 4 AI-graded on v27/v28; zero human referee) and status of remaining open targets.
 - **[Empirical Evidence (`empirical.html`)](./empirical.html)**: Findings, caveats, and corrected artifacts from Kalshi, Polymarket, and SEC EDGAR mutual-fund filings.
 - **[How It Was Built (`method.html`)](./method.html)**: Four-layer verification architecture: analytic proofs, Lean 4 mechanization, interval arithmetic, and adversarial checking.
-- **[Independent Model Reviews (`reviews.html`)](./reviews.html)**: Canonical `v31.7` referee prompt (`REFEREE_PROMPT_V317.md`, verbatim, block SHA-256 `0be8f107b9a1af06be572d1462fc3b5257df56206b992744d60a118f49eddaef`) and independent AI audits, including every denial of higher tiers.
+- **[Independent Model Reviews (`reviews.html`)](./reviews.html)**: Canonical `v31.8` referee prompt (`REFEREE_PROMPT_V318.md`, verbatim) and independent AI audits, including every denial of higher tiers.
 
 ---
 
@@ -39,7 +39,7 @@ The public companion site contains **17 HTML pages** grouped under five primary 
 2. **Public order flow alone can be mathematically blind (Theorem A).** Building on Kyle (1985) and Back (1992), dynamic deviations exist whose order flow is statistically indistinguishable from background noise, while delayed fundamental verification decays exponentially. ([Full explanation](./finding-2-invisibility.html))
 3. **Information production hits a sharp collapse cliff (Law IV).** Under capacity costs, monopoly error scales as a cubic function of competitive error, collapsing discontinuously beyond a critical threshold. ([Full explanation](./finding-3-collapse.html))
 4. **Simple models fail twice: subtle stealth persists, and tail risk depends on what you see.** Higher-order gaps remain even after cancelling low-order leaks, and heavy-tail breaking points shift sharply with the observation channel (see [results](./results-theorems.html)). ([Full explanation](./finding-4-tails-and-stealth.html))
-5. **Large-scale economic theory can be machine-checked and self-correcting.** Core algebraic, spectral, eigenvalue, and logical results are formalized in Lean 4 (53 modules, 1,920 theorems & lemmas, zero `sorry`), and flawed intermediate claims were publicly retracted. ([Full explanation](./finding-5-verification.html))
+5. **Large-scale economic theory can have kernel-checked algebraic cores and self-correcting audits.** Core algebraic, combinatorial, spectral, and finite-state results are formalized in Lean 4 (53 core modules, 1,914 syntactic `theorem`/`lemma` declarations, 1,897 active, zero `sorry`), and flawed intermediate claims were publicly retracted. ([Full explanation](./finding-5-verification.html))
 
 ---
 
@@ -65,7 +65,7 @@ Key unresolved items remain explicitly open (details on [Main Results](./results
 
 - **Multi-layer swarm & custom harness:** Core research and verification ran during **14-22 December 2026** across dozens of concurrent research leads (up to ~300 concurrent agents; **15,769 hours 4 minutes of parallel agent-hours** and 4,700+ git commits).
 - **Models used:** Frontier models including **Astra 6.2**, **Astra 6.3**, **Carbon**, and **Fable 5.2** alongside specialist models across the **Gemini**, **Claude**, and **Codex** families.
-- **Formal verification:** **Lean 4 (`v4.36.0`)** checks algebraic, combinatorial, spectral, eigenvalue, and logical cores across **53 standalone modules** (52 active, 31,893 lines, 1,920 theorems & lemmas, zero `sorry`). See [`method.html`](./method.html) for scope and limitations.
+- **Formal verification:** **Lean 4 (`v4.36.0`)** checks algebraic and finite-state cores across **53 core standalone modules** (52 active, 31,893 lines, 1,914 syntactic `theorem`/`lemma` declarations, 1,897 active; 3,001 kernel theorem constants across the 70 v31.7 built modules plus `FV1993.lean` in v31.8, zero `sorry`). Continuous-time stochastic premises are taken as explicit hypotheses, and `cited/multifile/` are non-building reference snapshots. See [`method.html`](./method.html) for scope and limitations.
 
 ---
 
@@ -73,17 +73,17 @@ Key unresolved items remain explicitly open (details on [Main Results](./results
 
 | Component | Contents |
 | :--- | :--- |
-| **Monograph & write-ups** | Compiled `v31.7` PDFs (570 pp. unified monograph, standalone Part II, arXiv-clean Part I with LaTeX source tarball; Part II source is not yet included) and release manifest. |
+| **Monograph & write-ups** | Compiled `v31.8` PDF (577 pp. unified monograph), Part I LaTeX source tarball (`arxiv-clean-src.tar.gz`, 183 of 577 pages; Part II source is not shipped), and release manifest. |
 | **Lean 4 formalizations** | 53 standalone Lean 4 modules (`leanprover/lean4:v4.36.0`), rational partition checker (`lean/check_g3_800_lean.py`), and module #53 audit ledger. |
 | **Verification artifacts** | Shipped JSON/JSONL certificates and checkers in `verification/` (`claims_registry_v32.json`, `validate_claims_registry.py`, `g3_800_canonical_tiles.jsonl`, `g1_ledger_v32.json`, `w120_repro_g2_quadfix.json`, `verify_g5_loc_band_repaired.py`, `w133_ncen_probe.json`). Empirical raw-data and full-pipeline scripts are not yet included in the public snapshot. |
-| **Reviews & prompts** | Canonical `v31.7` referee prompt with SHA-256 digest and `reviews/README.md` (previous referee reports remain in the private archive). |
-| **Public companion site** | This static, tracker-free companion site of 17 HTML pages (`docs/`) for journalists, economists, and researchers from neighboring fields, including `docs/the-price-of-being-right-v31.7.pdf`. |
+| **Reviews & prompts** | Canonical `v31.8` referee prompt with SHA-256 digest and `reviews/README.md` (previous referee reports remain in the private archive). |
+| **Public companion site** | This static, tracker-free companion site of 17 HTML pages (`docs/`) for journalists, economists, and researchers from neighboring fields, including `docs/the-price-of-being-right-v31.8.pdf`. |
 
 ---
 
 ## How the Results Are Verified (in Short)
 
-- **Lean 4 (`v4.36.0`):** **53 modules** (52 active) · **31,893 lines** · **1,920 theorems & lemmas** · **196/196 mutations killed** · zero `sorry`.
+- **Lean 4 (`v4.36.0`):** **53 core modules** (52 active) - **31,893 lines** - **1,914 declarations** (1,897 active) - **196/196 historical/unshipped mutation suite** - zero `sorry`.
 - **Certified numerics:** **50-90 digit** outward-rounded interval arithmetic (`mpmath.iv`), incl. **`T4P-G3` 800/800 PASS**.
 - **Empirical data:** **3 real-world markets** (`1,521` Kalshi events · `321` matched Polymarket events · `205` SEC mutual-fund trusts) with confounds reported openly.
 - **Adversarial self-audit:** Cross-checked across multiple model families with explicit retractions. *Still missing: independent human peer review (`[human-ref] = 0`).*

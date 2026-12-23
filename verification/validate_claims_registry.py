@@ -340,7 +340,7 @@ def validate_registry(registry: Dict[str, Any], sources: Dict[str, Dict[str, Any
     if g4["H0_star_unconditional"] != 160 or g4["r_loc"] != 0 or g4["inflated_OPEN"] != 0:
         raise ValidationError("G4 finite-horizon threshold invariant failed")
     if Decimal(g4["max_outer_D_ub_159_b"]) <= 0 or Decimal(g4["max_outer_D_ub_160_b"]) >= 0:
-        raise ValidationError("G4 sharpness invariant failed (need D_ub(159) > 0 and D_ub(160) < 0)")
+        raise ValidationError("G4 first-certified-horizon invariant failed (need H=159 outer UB > 0 [uncertified] and H=160 outer UB < 0)")
 
     # 5g. T4PP-G3 SEC Form N-CSR Broad 90.32% + W133 offline Item C.3(b)/C.7 NO
     ncsr = claims_by_id["CLM-T4PPG3-NCSR-9032"]["certified_values"]

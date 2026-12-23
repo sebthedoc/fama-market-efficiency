@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Price of Being Right | Limits of Market Efficiency</title>
-  <meta name="description" content="A unified open monograph establishing quantitative, machine-verified limits of market efficiency, information production, and strategic pricing.">
+  <meta name="description" content="A unified open monograph establishing quantitative limits of market efficiency, information production, and strategic pricing, with Lean 4 algebraic and finite-state cores.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,18 +29,18 @@
       For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark model of costly information. Grossman and Stiglitz (1980), Kyle (1985, 1989), and Garleanu and Pedersen (2018) derived foundational closed-form pricing and error formulas inside specific Gaussian equilibrium models. What remained open was a unified, model-free and dynamic quantitative boundary across arbitrary cancelling contracts, strategic timing and entry limits, capacity-cost collapse cliffs, and off-equilibrium order-flow stealth.
     </p>
     <p class="lead">
-      <em>The Price of Being Right</em> builds directly on both foundations to develop a <strong>unified, quantitative theory</strong> of the limits of market efficiency, presented as an open <strong>570-page monograph</strong> (154 unique references), backed by <strong>31,893 historical lines of Lean&nbsp;4 code</strong> (<strong>1,920 audited declarations</strong>, declarations audited for axiom dependencies, zero <code>sorry</code>), outward-rounded interval arithmetic, and evidence from three real-world market settings alongside 120 verified empirical and foundational studies.
+      <em>The Price of Being Right</em> builds directly on both foundations to develop a <strong>unified, quantitative theory</strong> of the limits of market efficiency, presented as an open <strong>577-page monograph</strong> (154 unique references), supported by <strong>31,893 core lines of Lean&nbsp;4 code</strong> (<strong>1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations</strong>, 1,897 active; 3,001 kernel theorem constants across the 70 v31.7 built modules plus <code>FV1993.lean</code> in v31.8, zero <code>sorry</code>) covering algebraic and finite-state cores with continuous-time stochastic premises taken as explicit hypotheses, outward-rounded interval arithmetic, and evidence summaries from three real-world market settings alongside 120 listed studies (111 distinct DOIs, author-coded and unblinded).
     </p>
     <p class="lead">
       This theory shows that while perfectly efficient markets cannot exist in reality, Fama's deeper insight survives in a sharper form: remaining inefficiency is not merely a temporary friction waiting to be traded away, but the measurable price of sustaining information production itself. Because information is costly, capacity is bounded, noise is persistent, and verification takes time, real markets face hard, calculable limits on how informative prices can become, when active pricing collapses abruptly, and how much strategic behavior stays invisible inside public order flow. In short, markets are not magically right; they are at most as accurate as the incentives, capacity, and verification behind them allow.
     </p>
     <p class="hero-meta">
       <strong>Author:</strong> Sebastian Sonntag, Tampere University &middot;
-      <strong>Edition:</strong> v31.7 (570 pp., 23 December 2026) &middot;
+      <strong>Edition:</strong> v31.8 (577 pp., 23 December 2026) &middot;
       <strong>arXiv Preprint:</strong> Forthcoming; the arXiv identifier and link will be added here upon posting.
     </p>
     <p class="hero-actions" style="margin:0.85rem 0 1.25rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
-      <a href="./the-price-of-being-right-v31.7.pdf" style="display:inline-block; padding:0.65rem 1.2rem; background:var(--accent); color:#fff; border-radius:var(--radius); font-weight:600; text-decoration:none;">Download Monograph PDF (v31.7, 570 pp.)</a>
+      <a href="./the-price-of-being-right-v31.8.pdf" style="display:inline-block; padding:0.65rem 1.2rem; background:var(--accent); color:#fff; border-radius:var(--radius); font-weight:600; text-decoration:none;">Download Monograph PDF (v31.8, 577 pp.)</a>
     </p>
 
     <div class="callout" style="border-left:4px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0;">
@@ -49,15 +49,15 @@
 
     <div class="stat-row">
       <div class="stat">
-        <div class="stat-value">570 pp.</div>
-        <div class="stat-label">1-page cover, 183-page Part I, 386-page addendum</div>
+        <div class="stat-value">577 pp.</div>
+        <div class="stat-label">1-page cover, 183-page Part I, 393-page addendum</div>
       </div>
       <div class="stat">
         <div class="stat-value">31,893 lines</div>
         <div class="stat-label">Lean 4 code (53 modules / 52 active, 0 sorry)</div>
       </div>
       <div class="stat">
-        <div class="stat-value">1,920 proofs</div>
+        <div class="stat-value">1,914 core</div>
         <div class="stat-label">Theorems &amp; lemmas, 100% axiom-audited</div>
       </div>
       <div class="stat">
@@ -107,7 +107,7 @@
           <p>Law&nbsp;III proves strict individual profit and aggregate intensity descent for every <em>n</em> &ge; 1 and &Delta; &gt; 0, establishes an exact uniform dimensionless ceiling (<em>C</em><sub>2</sub> = 1.8366090638) independent of <em>n</em>, classifies all 2<sup><em>N</em></sup>&nbsp;&minus;&nbsp;1&nbsp;&minus;&nbsp;<em>N</em> subset-mixing equilibria and the (&Delta;, <em>k</em>) non-commuting limit phase diagram (locking fast-trading error at 1/3), and verifies the algebraic cores in Lean&nbsp;4.</p>
         </div>
       </div>
-      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v31.7 anchor:</strong> Continuum-<em>b</em> monotonicity, Krawczyk <code>Z_max* = 226.1284</code> (width <code>7.80e-31</code>), and <code>OddMinimaxCeiling.lean</code> (<code>#52</code>). Full-<em>A</em> finite-&epsilon; domination remains <code>[OPEN]</code>.</p>
+      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v31.8 anchor:</strong> Continuum-<em>b</em> monotonicity, Krawczyk <code>Z_max* = 226.1284</code> (width <code>7.80e-31</code>), and <code>OddMinimaxCeiling.lean</code> (<code>#52</code>). Full-<em>A</em> finite-&epsilon; domination remains <code>[OPEN]</code>.</p>
       <p style="margin:0.5rem 0 0; font-size:0.9rem;"><a href="finding-1-competition.html">Read the full explanation &rarr;</a></p>
     </div>
 
@@ -123,7 +123,7 @@
           <p>Building directly on Kyle (1985) and Back (1992), Theorem&nbsp;A characterizes the off-equilibrium deviation fiber under fixed capacity with positive rent where public order flow stays <em>statistically indistinguishable</em> from background noise (exact zero KL divergence and zero total-variation distance), and proves that delayed mark-based verification decays exponentially with lag.</p>
         </div>
       </div>
-      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v31.7 anchor:</strong> <code>T4P-G3</code> <strong>800/800 PASS</strong> on <code>[9/50, 11/50]</code> (<code>gap = 0/1</code>, <code>max D_ub.b = -2.154e-11</code>, <code>RationalPartitionG3.lean</code> <code>#53</code> + Python mirror); <code>T4P-G4</code> finite-horizon <em>H</em><sup>2</sup> threshold <strong><code>H_{0,star}* = 160</code></strong> (<code>L_0* = 80.0</code>, <code>lam_min &ge; 100.005487</code>).</p>
+      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v31.8 anchor:</strong> <code>T4P-G3</code> <strong>800/800 PASS</strong> on <code>[9/50, 11/50]</code> (<code>gap = 0/1</code>, <code>max D_ub.b = -2.154e-11</code>, partition contiguity + sign of supplied bounds via <code>RationalPartitionG3.lean</code> <code>#53</code> + Python mirror); <code>T4P-G4</code> first certified integer horizon <strong><code>H_{0,star}* = 160</code></strong> (<code>L_0* = 80.0</code>, <code>H = 159</code> outer UB <code>+1.0301e-9 &gt; 0</code>, uncertified; <code>lam_min &ge; 100.005487</code>).</p>
       <p style="margin:0.5rem 0 0; font-size:0.9rem;"><a href="finding-2-invisibility.html">Read the full explanation &rarr;</a></p>
     </div>
 
@@ -139,7 +139,7 @@
           <p>Even in a single-asset stationary Ornstein-Uhlenbeck market, rented execution capacity and fixed flow cost <em>F</em> enforce the exact cubic tangency law <em>V</em><sub>1</sub><sup>3</sup> = <em>V</em><sub>0</sub><sup>2</sup><em>V</em><sub>&infin;</sub> and trigger a fold-bifurcation collapse to <em>V</em><sub>0</sub> above <em>F<sub>c</sub></em>.</p>
         </div>
       </div>
-      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v31.7 anchor:</strong> Exact cubic law <em>V</em><sub>1</sub><sup>3</sup> = <em>V</em><sub>0</sub><sup>2</sup><em>V</em><sub>&infin;</sub>, fold bifurcation <em>F<sub>c</sub></em>, and <code>T4P-G2(1)</code> Hotfix&nbsp;0 (<code>dps = 65</code>, localized <code>[0, 1]</code> stationary two-sided: <code>z_fin.a = 7.64367770 &gt; z_B* = 7.64361910</code>, margin <code>+5.860e-5</code>; full-tape cold-start <code>[OPEN]</code>).</p>
+      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v31.8 anchor:</strong> Exact cubic law <em>V</em><sub>1</sub><sup>3</sup> = <em>V</em><sub>0</sub><sup>2</sup><em>V</em><sub>&infin;</sub>, fold cliff <em>F<sub>c</sub></em>, and <code>T4P-G2(1)</code> Hotfix&nbsp;0 (<code>dps = 65</code>, localized <code>[0, 1]</code> stationary two-sided: <code>z_fin.a = 7.64367770 &gt; z_B* = 7.64361910</code>, margin <code>+5.860e-5</code>; full-tape cold-start <code>[OPEN]</code>).</p>
       <p style="margin:0.5rem 0 0; font-size:0.9rem;"><a href="finding-3-collapse.html">Read the full explanation &rarr;</a></p>
     </div>
 
@@ -155,7 +155,7 @@
           <p>Richer strategies that blend into normal order flow leave an irreducible higher-order gap even when first-order leaks are cancelled through the 9th mode, and heavy-tail breaking points shift dramatically with the observation channel (from <strong>6.13</strong> in the coarsened 2D model to <strong>3.00</strong> two-sided / <strong>5.22</strong> causal in the physical continuous-time model).</p>
         </div>
       </div>
-      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v31.7 anchor:</strong> <code>T4PP-G1</code> Ledger v3.2 <strong>93.4827% definite-sign</strong> (<code>99.0739%</code> non-OPEN) (<code>93.4827%</code> definite-sign, <code>5.5912%</code> <code>COLLAR_IFT</code>, <code>0.9261%</code> OPEN, 35 rects, 0 overlaps); <code>T4PP-G5</code> Regime&nbsp;II <code>[1.5e-13, 2.5e-13]</code> <strong>20/20 unconditional &lt;&nbsp;0</strong> (Regime&nbsp;I <code>CONDITIONAL_ON_W97_TW35</code>).</p>
+      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v31.8 anchor:</strong> <code>T4PP-G1</code> Ledger v3.2 <strong>93.4827% definite-sign</strong> (<code>99.0739%</code> non-OPEN, <code>5.5912%</code> <code>COLLAR_IFT</code>, <code>0.9261%</code> OPEN, 35 rects, 0 overlaps; upstream generator unshipped); <code>T4PP-G5</code> Regime&nbsp;II <code>[1.5e-13, 2.5e-13]</code> <strong>20/20 unconditional &lt;&nbsp;0</strong> (<code>UB_W5_L4.hi = 0.0109828038513762880167850</code>; Regime&nbsp;I <code>NOT_CERTIFIED_AS_SHIPPED</code>, 0/20).</p>
       <p style="margin:0.5rem 0 0; font-size:0.9rem;"><a href="finding-4-tails-and-stealth.html">Read the full explanation &rarr;</a></p>
     </div>
 
@@ -171,13 +171,13 @@
           <p>Core discrete-time, algebraic, spectral, rational-interval, and econometric-cancellation arguments across asymmetric-information microstructure and auditing games are kernel-verified in Lean&nbsp;4 (zero <code>sorry</code>, 100% axiom-audited), paired with a permanent public ledger of retracted intermediate claims.</p>
         </div>
       </div>
-      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v31.7 anchor:</strong> <strong>53 Lean&nbsp;4 modules (52 active), 31,893 lines (1,516,054 B, patched #43&ndash;#45), 1,920 proofs, 196/196 mutations</strong>; SEC <code>N-CSR</code> Broad <strong>90.32%</strong> (<code>10,557/11,688</code>, <code>0/296 othInd</code>); <code>claims_registry_v32.json</code> (7 active, 132 bindings, 7/7 negative controls rejected).</p>
+      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v31.8 anchor:</strong> <strong>53 core Lean&nbsp;4 modules (52 active), 31,893 lines (1,516,054 B, patched #43&ndash;#45), 1,914 declarations (1,897 active), 196/196 historical/unshipped mutation suite</strong>; SEC <code>N-CSR</code> Broad <strong>90.32%</strong> (<code>10,557/11,688</code>, <code>0/296 othInd</code>, <strong>1/8</strong> Manski <code>[P5, P95] &lt; 0</code>, <code>overall_pass: false</code>); <code>claims_registry_v32.json</code> (7 active, 132 bindings, 7/7 negative controls rejected).</p>
       <p style="margin:0.5rem 0 0; font-size:0.9rem;"><a href="finding-5-verification.html">Read the full explanation &rarr;</a></p>
     </div>
 
     <h2>How this was done</h2>
     <p>
-      Following an initial draft in October 2026, the core research, proof checking, and empirical verification took place during an intensive, around-the-clock sprint on <strong>14–22 December 2026</strong>. The project ran as a <strong>multi-layer swarm</strong> on a <strong>custom-built orchestration harness</strong>: dozens of concurrent research leads (up to ~300 concurrent agents) coordinated specialized sub-swarms searching for proofs, constructing counterexamples, running high-precision numerics, formalizing results in Lean&nbsp;4, surveying the empirical and theoretical literature (120 verified studies mapped with DOIs), and adversarially refereeing one another.
+      Following an initial draft in October 2026, the core research, proof checking, and empirical verification took place during an intensive, around-the-clock sprint on <strong>14&ndash;22 December 2026</strong>. The project ran as a <strong>multi-layer swarm</strong> on a <strong>custom-built orchestration harness</strong>: dozens of concurrent research leads (up to ~300 concurrent agents) coordinated specialized sub-swarms searching for proofs, constructing counterexamples, running high-precision numerics, formalizing results in Lean&nbsp;4, surveying the empirical and theoretical literature (120 listed studies, 111 distinct DOIs, author-coded and unblinded), and adversarially refereeing one another.
     </p>
     <p>
       Just like human research, the vast majority of the effort was invisible scaffolding: the swarm explored <strong>many dead-end branches, failed proof attempts, and rejected conjectures</strong> that never entered the final monograph, catching flawed shortcuts, confounds, and brittle assumptions before they could survive into print.
@@ -196,7 +196,7 @@
       </div>
       <div class="stat">
         <div class="stat-value">Lean 4</div>
-        <div class="stat-label">53 modules (52 active), 31,893 lines, 1,920 proofs, 0 sorry</div>
+        <div class="stat-label">53 core modules (52 active), 31,893 lines, 1,914 decls (1,897 active), 0 sorry</div>
       </div>
       <div class="stat">
         <div class="stat-value">9-day sprint</div>
@@ -220,7 +220,7 @@
         <tbody>
           <tr>
             <td><strong>Monograph &amp; write-ups</strong></td>
-            <td>Compiled <code>v31.7</code> PDFs (570 pp. unified monograph, standalone Part II, arXiv-clean Part I with LaTeX source tarball; Part II source is not yet included) and release manifest.</td>
+            <td>Compiled <code>v31.8</code> PDF (577 pp. unified monograph), Part I LaTeX source tarball (<code>arxiv-clean-src.tar.gz</code>, 183 of 577 pages; Part II source is not shipped), and release manifest.</td>
           </tr>
           <tr>
             <td><strong>Lean&nbsp;4 formalizations</strong></td>
@@ -236,7 +236,7 @@
           </tr>
           <tr>
             <td><strong>Public companion site</strong></td>
-            <td>This static, tracker-free companion site of 17 HTML pages (<code>docs/</code>) for journalists, economists, and researchers from neighboring fields, including a bundled copy of the 570-page PDF (<code>docs/the-price-of-being-right-v31.7.pdf</code>).</td>
+            <td>This static, tracker-free companion site of 17 HTML pages (<code>docs/</code>) for journalists, economists, and researchers from neighboring fields, including a bundled copy of the 577-page PDF (<code>docs/the-price-of-being-right-v31.8.pdf</code>).</td>
           </tr>
         </tbody>
       </table>
@@ -244,7 +244,7 @@
 
     <h2>How the results are verified (in short)</h2>
     <ul>
-      <li><strong>Machine-checked proofs:</strong> <strong>53 Lean&nbsp;4 modules</strong> (52 active), <strong>31,893 lines</strong>, <strong>1,920 theorems and lemmas</strong>, <strong>100% axiom audit</strong> (zero <code>sorry</code>), and <strong>196/196 mutation tests</strong> caught (incl. patched <code>#43&ndash;#46</code> and <code>#48&ndash;#53</code>; Lean #53 proves checker soundness and discharges tile 217 &amp; neighbors; Python mirror checks 800/800 G3 tiles).</li>
+      <li><strong>Kernel-checked algebraic &amp; finite-state cores:</strong> <strong>53 core Lean&nbsp;4 modules</strong> (52 active), <strong>31,893 lines</strong>, <strong>1,914 syntactic declarations</strong> (1,897 active; 3,001 kernel theorem constants across the 70 v31.7 built modules plus <code>FV1993.lean</code> in v31.8), <strong>100% axiom audit</strong> (zero <code>sorry</code>), and <strong>196/196 historical/unshipped mutation suite</strong> (Lean #53 verifies rational contiguity and sign of supplied bounds; Python mirror checks 800/800 supplied G3 tiles).</li>
       <li><strong>Certified numerics:</strong> Key inequalities, constants, and phase-transition brackets checked with <strong>50–80 digit outward-rounded interval arithmetic</strong> (<code>mpmath.iv</code>).</li>
       <li><strong>Real-world data checks:</strong> <strong>3 market settings</strong> (1,521 Kalshi events, 321 matched Polymarket events, and 205 SEC mutual-fund trusts) with confounds reported and corrected openly.</li>
       <li><strong>Empirical literature cross-check:</strong> Systematic comparison against <strong>120 verified empirical and foundational studies</strong> mapped with DOIs (58 support, 48 qualify, 14 contradict; <a href="empirical.html">see full table</a>).</li>
@@ -312,7 +312,7 @@
           <tr>
             <td><strong>Results subpages</strong></td>
             <td><a href="results-lean.html"><strong>Lean 4 Formal Cores</strong></a></td>
-            <td>All 53 modules (52 active), 31,893 lines, 1,920/1,920 axiom audits, 196/196 mutations killed; Lean #53 proves checker soundness &amp; tile 217/neighbors, Python mirror checks 800/800 G3 tiles.</td>
+            <td>All 53 core modules (52 active), 31,893 lines, 1,914 core decls (1,897 active), 196/196 historical/unshipped mutation suite; Lean #53 verifies rational contiguity &amp; sign of supplied bounds, Python mirror checks 800/800 supplied G3 tiles.</td>
           </tr>
           <tr>
             <td><strong>Results subpages</strong></td>

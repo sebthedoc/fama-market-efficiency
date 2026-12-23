@@ -1,6 +1,6 @@
 {
-  "edition": "v317",
-  "version_label": "v31.7",
+  "edition": "v31.8",
+  "version_label": "v31.8",
   "build_date": "2026-12-23",
   "generated_utc": "2026-12-23T08:47:11.183780+00:00",
   "note": "Public release manifest. Only the three files listed under public_files are shipped directly in monograph/. Build inputs, standalone intermediate PDFs, and extracted text digests are separated under private_build_provenance.",
@@ -88,14 +88,14 @@
   "private_build_provenance": {
     "note": "Private build-machine inputs and intermediate artifacts NOT shipped inside monograph/.",
     "bibliography": {
-      "merged_bib": "wave158-v317-build/_work/merged_v317.bib",
+      "merged_bib": "wave158-v318-build/_work/merged_v318.bib",
       "unique_keys": 154,
       "duplicates_removed": 0
     },
     "inputs": {
-      "base_md": "wave158-v317-build/part2_v31_base.md",
+      "base_md": "wave158-v318-build/part2_v31_base.md",
       "base_md_sha256": "cbaf535cea7a38bcc0ae4855e9a6e518c220dbbb4142ef8640c471fbfa50dde9",
-      "cover_tex": "wave158-v317-build/cover_v31_final.tex",
+      "cover_tex": "wave158-v318-build/cover_v31_final.tex",
       "cover_tex_sha256": "ab899f63e2425d470b726b425dd1c71592c4c1e3134f6f4ec7061212e7de8f26",
       "deltas": [
         {
@@ -194,42 +194,42 @@
           "sha256": "bc906bfc0247e693970f051d8b543ba5e4c26fc4a68717cd2a25310be57204ff"
         },
         {
-          "path": "wave158-v317-build/V31_T4P_DICHOTOMY_AND_NARROWC_DELTA.md",
+          "path": "wave158-v318-build/V31_T4P_DICHOTOMY_AND_NARROWC_DELTA.md",
           "bytes": 4285,
           "sha256": "49d1d8cb8b74f3d1dba1e4a5210a81ccb650993e1d968c5f6bb763853a293cd0"
         },
         {
-          "path": "wave158-v317-build/V31_T4P_H2_FINITEH_AND_G3_FINAL_DELTA.md",
+          "path": "wave158-v318-build/V31_T4P_H2_FINITEH_AND_G3_FINAL_DELTA.md",
           "bytes": 4342,
           "sha256": "677028e5671d202b7ff33f3dae379d318df48a6250aa22a7cbc5507c745babcf"
         },
         {
-          "path": "wave158-v317-build/V31_T4P_CHAOS_IV_DELTA.md",
+          "path": "wave158-v318-build/V31_T4P_CHAOS_IV_DELTA.md",
           "bytes": 2558,
           "sha256": "b414a03487b53a916755d8737ea04751ef81c4114ba934d8236baa70a125ec83"
         },
         {
-          "path": "wave158-v317-build/V31_T4PP_NCSR_205_DELTA.md",
+          "path": "wave158-v318-build/V31_T4PP_NCSR_205_DELTA.md",
           "bytes": 4531,
           "sha256": "c29be4ad2d5f40dbd62cd8dae2efced4a52b0fbcf78209dd497b3be456b4fc5e"
         },
         {
-          "path": "wave158-v317-build/V31_T4PP_DGP_CTFILTER_PORTABLE_KS_DELTA_final.md",
+          "path": "wave158-v318-build/V31_T4PP_DGP_CTFILTER_PORTABLE_KS_DELTA_final.md",
           "bytes": 4927,
           "sha256": "158f965a17fb1241bbf87f83300b2f7231d198376586ddd4aad44776cca32e8c"
         },
         {
-          "path": "wave158-v317-build/V31_LEAN_45_DELTA_fixed.md",
+          "path": "wave158-v318-build/V31_LEAN_45_DELTA_fixed.md",
           "bytes": 2041,
           "sha256": "efe0adb328c0e16616631dc98a4a7a746c4f086519ec406928e8628979b14e6f"
         },
         {
-          "path": "wave158-v317-build/V31_FINAL_W125_DELTA.md",
+          "path": "wave158-v318-build/V31_FINAL_W125_DELTA.md",
           "bytes": 25804,
           "sha256": "637195e5cf53e2e6794c796460336018b0fa97f92880d643c7337535f38aa92d"
         },
         {
-          "path": "wave158-v317-build/V317_DISCLOSURE_REVERSAL_ADDENDUM.md",
+          "path": "wave158-v318-build/V317_DISCLOSURE_REVERSAL_ADDENDUM.md",
           "bytes": 52313,
           "sha256": "044d660a61909e204d64de0912edbc8dc922216b7344673ae313864ef1399ce2"
         }
@@ -264,5 +264,40 @@
         "sha256": "32b5e5d6273320af4494dea2e336b0390bae2099ead3021a72350dcfe0f71e76"
       }
     }
+  },
+  "total_pages": 577,
+  "part1_pages": 183,
+  "part2_pages": 393,
+  "date": "2026-12-23",
+  "v318_artifacts": {
+    "the-price-of-being-right-v31.8.pdf": {
+      "size_bytes": 5453106,
+      "sha256": "5f50662cdb3de8746fccc1204ddaac653ce56f337a7c3f50ddfbd542465fb05f"
+    },
+    "umbrella-astra-v318-2026-12-23.pdf": {
+      "size_bytes": 5453106,
+      "sha256": "5f50662cdb3de8746fccc1204ddaac653ce56f337a7c3f50ddfbd542465fb05f"
+    },
+    "umbrella-arxiv-clean-v318-2026-12-23.pdf": {
+      "size_bytes": 1647271,
+      "sha256": "d81a0a90086dd2d66113283d92218ad21b617a2c6d98f87833a69675343b4b18"
+    },
+    "umbrella-astra-v318-part2-standalone.pdf": {
+      "size_bytes": 3156145,
+      "sha256": "46fea7675f87c6b2aa36cb53615f0d696c5eb2632f8a0ced76332eec5a2afe30"
+    },
+    "arxiv-clean-src.tar.gz": {
+      "size_bytes": 265782,
+      "sha256": "3fb1f47587ec497c48e59b122bd71e4adc44a87747b80a65356e4012da5be24e"
+    }
+  },
+  "v318_summary": {
+    "bib_unique_keys": 157,
+    "t4p_g4": "first certified integer horizon H=160 (H=159 outer UB = +1.03010751307057e-9 > 0, uncertified)",
+    "t4pp_g5_ub_w5_l4_hi_2e13": "0.0109828038513762880167850",
+    "part1_errata_section": "46",
+    "reversal_addendum_section": "45",
+    "r_fv_case3_le_public_status": "UNVERIFIED IN PUBLIC SNAPSHOT (internal tree: lean/Fama/Core3/Reversal/FV1993.lean)",
+    "human_ref": 0
   }
 }

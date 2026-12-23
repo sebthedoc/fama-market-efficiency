@@ -1,13 +1,13 @@
-# Referee Prompt (Edition v31.7)
+# Referee Prompt (Edition v31.8)
 
-The fenced block below is sent verbatim and identically to every referee reviewing Edition v31.7.
+The fenced block below is sent verbatim and identically to every referee reviewing Edition v31.8.
 
 ---
 
 ## Verbatim Prompt
 
 ````text
-You are an independent senior referee reviewing "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency" (v31.7) and its public repository. This is an AI referee review, not human peer review ([human-ref] = 0); your report will be published on a website as written.
+You are an independent senior referee reviewing "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency" (v31.8) and its public repository. This is an AI referee review, not human peer review ([human-ref] = 0); your report will be published on a website as written.
 
 Examine the monograph, Lean formalization, code, data, and documentation as thoroughly as you can. Identify the headline claims and trace them end to end: prose statement -> Lean statement -> proof -> supporting code/data. You have full discretion to inspect anything else in the repository where an error could matter. Do not edit repository files.
 

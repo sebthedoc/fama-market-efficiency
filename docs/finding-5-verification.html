@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Finding 5: Machine-Checked Verification | The Price of Being Right</title>
-  <meta name="description" content="Complete technical chapter on the 53-module Lean 4 verification suite (31,893 lines, 1,920/1,920 declarations audited for axiom dependencies, 196/196 mutations killed), cohort table, #40-#53 module specifications, interval arithmetic discipline, verification boundary, and public retraction ledger.">
+  <meta name="description" content="Complete technical chapter on the 53-module Lean 4 verification suite (31,893 lines, 1,914 core theorem/lemma declarations, 1,897 active; 196/196 historical/unshipped mutation suite), cohort table, #40-#53 module specifications, interval arithmetic discipline, verification boundary, and public retraction ledger.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,7 +26,7 @@
     <p class="kicker">Core Finding 5 of 5 · <a href="index.html">&larr; Overview</a> · <a href="results-lean.html">Lean 4 Subpage</a></p>
     <h1>Large-scale economic theory can be machine-checked and self-correcting</h1>
     <p class="lead">
-      In a 570-page monograph combining stochastic control, spectral theory, convex duality, interval arithmetic, and econometrics, manual reading alone reliably misses sign slips, omitted hypotheses, and floating-point artifacts. This project demonstrates a four-layer verification protocol culminating in <strong>53 historical standalone Lean&nbsp;4 modules</strong> (52 active, 31,893 lines, 1,920/1,920 declarations audited for axiom dependencies, zero <code>sorry</code>, 196/196 mutation tests killed), strict outward-rounded <code>mpmath.iv</code> enclosures, and a permanent public ledger of retracted intermediate claims.
+      In a 577-page monograph combining stochastic control, spectral theory, convex duality, interval arithmetic, and econometrics, manual reading alone reliably misses sign slips, omitted hypotheses, and floating-point artifacts. This project demonstrates a four-layer verification protocol covering algebraic and finite-state cores (taking continuous-time stochastic premises as explicit hypotheses) in <strong>53 standalone core Lean&nbsp;4 modules</strong> (52 active, 31,893 lines, 1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations, 1,897 active, 3,001 kernel theorem constants across the 70 v31.7 built modules plus <code>FV1993.lean</code> in v31.8, zero <code>sorry</code>, 196/196 historical/unshipped mutation suite), strict outward-rounded <code>mpmath.iv</code> enclosures (upstream G1-G4 generators unshipped), and a permanent public ledger of retracted intermediate claims.
     </p>
 
     <nav class="subnav" aria-label="Core findings">
@@ -61,7 +61,7 @@
         <div class="stat-label">Total lines (31,433 active; 1,516,054 B)</div>
       </div>
       <div class="stat">
-        <div class="stat-value">1,920 / 1,920</div>
+        <div class="stat-value">1,914 core</div>
         <div class="stat-label">100.0% declarations audited for axiom dependencies (0 sorry)</div>
       </div>
       <div class="stat">
@@ -79,8 +79,8 @@ Build status  : 0 errors, 0 warnings across all 53 standalone modules</div>
     <h2 id="architecture">2. Four-Layer Verification Protocol</h2>
     <ol>
       <li><strong>Layer 1: Explicit analytic proof &amp; falsification contract.</strong> Every headline claim carries explicit parameter domains, assumptions, and concrete numerical inequalities that would refute it (<a href="falsification.html">How to Falsify</a>).</li>
-      <li><strong>Layer 2: Lean 4 kernel checking &amp; exhaustive <code>#print axioms</code> audit.</strong> Every single one of the 1,920 theorems and lemmas is checked by the Lean&nbsp;4 kernel and audited via <code>#print axioms</code> to guarantee zero dependence on <code>sorryAx</code> or custom axioms.</li>
-      <li><strong>Layer 3: Hypothesis-weakening mutation testing (196/196 killed).</strong> Core lemmas are deliberately corrupted (signs flipped, strictness weakened, rational thresholds nudged, side conditions dropped). Every single mutant is rejected by the Lean compiler (196/196 = 100.0%), verifying that theorems fail genuinely when assumptions break rather than passing vacuously.</li>
+      <li><strong>Layer 2: Lean 4 kernel checking &amp; exhaustive <code>#print axioms</code> audit.</strong> The 1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations across the 53 core modules (1,897 active; 3,001 kernel theorem constants across the 70 v31.7 built modules) are checked by the Lean&nbsp;4 kernel and audited via <code>#print axioms</code> to guarantee zero dependence on <code>sorryAx</code> or custom axioms. The 8 files under <code>lean/cited/multifile/</code> are non-building reference snapshots excluded from <code>defaultTargets</code>.</li>
+      <li><strong>Layer 3: Hypothesis-weakening mutation testing (196/196, historical/unshipped suite).</strong> Core lemmas were deliberately corrupted (signs flipped, strictness weakened, rational thresholds nudged, side conditions dropped) in an internal sprint suite; the suite is historical and unshipped in the public snapshot.</li>
       <li><strong>Layer 4: Directed-rounding interval arithmetic (<code>mpmath.iv</code>, 40-80 digits).</strong> Numerical constants, Krawczyk fixed-point contractions, Hessian eigenvalue lower bounds, chaos enclosures, and finite-horizon certificates use strict outward rounding so true mathematical values are rigorously bracketed inside guaranteed intervals rather than floating-point guesses.</li>
     </ol>
 
@@ -105,8 +105,8 @@ Build status  : 0 errors, 0 warnings across all 53 standalone modules</div>
             <td class="num">53</td>
             <td class="num">31,893</td>
             <td class="num">1,516,054</td>
-            <td class="num">1,920</td>
-            <td><span class="badge badge-ok">1,920 / 1,920 (100.0%)</span></td>
+            <td class="num">1,914</td>
+            <td><span class="badge badge-ok">1,897 active (0 sorry)</span></td>
             <td class="num">196 / 196</td>
             <td class="num">0 / 0</td>
           </tr>
@@ -217,7 +217,7 @@ Build status  : 0 errors, 0 warnings across all 53 standalone modules</div>
           </tr>
           <tr>
             <td><code>#51 SeriesConsistentCancel.lean</code><br><span class="small-note"><code>Fama.SeriesConsistentCancel</code></span></td>
-            <td>Finite group demeaning, exact <code>SERIES-FE</code> benchmark cancellation, zero-width candset LP collapse, non-consistent counterexample, and <code>8/8</code> strictly negative empirical anchors (<code>T4PP-G3</code>).</td>
+            <td>Finite group demeaning, exact <code>SERIES-FE</code> benchmark cancellation (within-portfolio fee subtraction across share classes), and counterexamples (<code>T4PP-G3</code>). Authoritative <code>w99</code> Manski <code>[P5, P95] &lt; 0</code> holds on <strong>1/8</strong> slice (<code>overall_pass: false</code>).</td>
             <td>487 lines · 24,101 B<br><code>33/33</code> · <code>6/6</code> muts</td>
           </tr>
           <tr>
@@ -271,7 +271,7 @@ Build status  : 0 errors, 0 warnings across all 53 standalone modules</div>
 
     <h2 id="boundary">5. Exact Formalization Boundary &amp; Prior Formal-Methods Context</h2>
     <p>
-      Claiming &ldquo;Lean&nbsp;4 proved the entire 570-page monograph&rdquo; or claiming to be the first formalization in economics or finance would be factually inaccurate. The exact scope and prior-art boundary is:
+      Claiming &ldquo;Lean&nbsp;4 proved the entire 577-page monograph&rdquo; or claiming to be the first formalization in economics or finance would be factually inaccurate. The exact scope and prior-art boundary is:
     </p>
     <ul>
       <li><strong>Inside Lean 4:</strong> algebraic identities, monotonicity proofs, spectral/eigenvalue criteria, matrix coercivity, combinatorial/group-demeaning cancellation, rational interval arithmetic, constructive Taylor bounds, discrete Euler-Kalman-Girsanov bridges, and logical dependency chains.</li>
@@ -321,7 +321,7 @@ Build status  : 0 errors, 0 warnings across all 53 standalone modules</div>
           <tr>
             <td>&ldquo;Exact Lee bounds&rdquo; label on FE slopes</td>
             <td>Binary-treatment trimming misapplied to continuous regressor</td>
-            <td>Exact LP Manski <code>[P5, P95]</code> &amp; series-consistent candset LP (<code>8/8 &lt; 0</code>)</td>
+            <td>Authoritative <code>w99</code> Manski <code>[P5, P95]</code> (<strong>1/8 &lt; 0</strong>, <code>overall_pass: false</code>)</td>
           </tr>
           <tr>
             <td>Bonus-sign KL surrogate (<code>+0.2213 &gt; 0</code>)</td>

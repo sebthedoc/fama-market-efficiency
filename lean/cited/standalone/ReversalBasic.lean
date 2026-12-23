@@ -23,10 +23,10 @@ noncomputable def fCoef (q t : ℝ) : ℝ := (1 - q) / (1 - q * t ^ 2)
 /-- The one-buyer closed form in `t`. -/
 noncomputable def phi1 (t : ℝ) : ℝ := (1 + t - t ^ 2) / (t ^ 2 * (1 + 2 * t))
 
-lemma one_sub_mul_pos {q t : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (ht0 : 0 < t) (ht1 : t < 1) :
+lemma one_sub_mul_pos {q t : ℝ} (_hq0 : 0 < q) (hq1 : q < 1) (ht0 : 0 < t) (ht1 : t < 1) :
     0 < 1 - q * t ^ 2 := by
   have : t ^ 2 < 1 := by nlinarith
-  nlinarith [mul_pos hq0 (pow_pos ht0 2)]
+  nlinarith [mul_pos _hq0 (pow_pos ht0 2)]
 
 /-- Closed form of `f_1` at the root. -/
 lemma f1_closed {q t : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (ht0 : 0 < t) (ht1 : t < 1)
@@ -111,7 +111,7 @@ theorem f1_tendsto (t : ℝ → ℝ)
   exact (f1_closed hq.1 hq.2 (ht q hq).1.1 (ht q hq).1.2 (ht q hq).2).symm
 
 /-- Two-buyer roots stay away from 1: `t < 4/5` (so `r_2 < 0.64`), for all `q ≤ 1`. -/
-lemma root2_lt {q t : ℝ} (hq0 : 0 < q) (hq1 : q ≤ 1) (ht0 : 0 < t) (ht1 : t < 1)
+lemma root2_lt {q t : ℝ} (_hq0 : 0 < q) (hq1 : q ≤ 1) (ht0 : 0 < t) (ht1 : t < 1)
     (h : RootEq 2 q t) : t < 4 / 5 := by
   have h' : 3 * t ^ 2 - 1 = q * t ^ 3 * (1 + t ^ 2) := by
     unfold RootEq at h; norm_num at h; linarith

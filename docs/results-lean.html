@@ -27,7 +27,7 @@
     <h1>Lean 4 Formal Verification Cores</h1>
     <p class="breadcrumb"><a href="index.html">Overview</a> / <a href="results.html">Main Results</a> / Lean 4 Formal Cores</p>
     <p class="lead">
-      Machine-checked verification totals under toolchain <code>leanprover/lean4:v4.36.0</code>: 53 historical standalone modules (52 active, incl. patched <code>#43&ndash;#46</code> and <code>#48&ndash;#53</code>), 31,893 historical lines, 1,920/1,920 declarations audited for axiom dependencies via <code>#print axioms</code>, zero errors or warnings, and 196/196 mutation tests killed.
+      Kernel-checked verification totals under toolchain <code>leanprover/lean4:v4.36.0</code>: 53 core standalone modules (52 active), 31,893 lines, 1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations (1,897 active; 3,001 kernel theorem constants across the 70 v31.7 built modules plus <code>FV1993.lean</code> in v31.8), zero <code>sorry</code>, and 196/196 historical/unshipped mutation suite.
     </p>
 
     <nav class="subnav" aria-label="Results subpages">
@@ -48,7 +48,7 @@
         <div class="stat-label">Total lines (31,433 active; 1,516,054 B)</div>
       </div>
       <div class="stat">
-        <div class="stat-value">1,920 / 1,920</div>
+        <div class="stat-value">1,914 core</div>
         <div class="stat-label">100.0% declarations audited for axiom dependencies</div>
       </div>
       <div class="stat">
@@ -78,8 +78,8 @@
             <td class="num">53</td>
             <td class="num">31,893</td>
             <td class="num">1,516,054</td>
-            <td class="num">1,920</td>
-            <td><span class="badge badge-ok">1,920 / 1,920 (100.0%)</span></td>
+            <td class="num">1,914</td>
+            <td><span class="badge badge-ok">1,897 active (0 sorry)</span></td>
             <td class="num">196 / 196</td>
             <td class="num">0 / 0</td>
           </tr>
@@ -200,7 +200,7 @@ Build state : 0 errors, 0 warnings across all 53 standalone modules (incl. patch
           </tr>
           <tr>
             <td><code>#51 SeriesConsistentCancel.lean</code></td>
-            <td><code>Fama.SeriesConsistentCancel</code> (487 lines, 24,101 B, 33/33 axioms, 6/6 mutations killed): finite group demeaning, exact <code>SERIES-FE</code> benchmark cancellation, zero-width candset LP collapse, non-consistent counterexample, and <code>8/8</code> strictly negative empirical anchors.</td>
+            <td><code>Fama.SeriesConsistentCancel</code> (487 lines, 24,101 B, 0 <code>sorry</code>): finite group demeaning, exact <code>SERIES-FE</code> benchmark cancellation (within-portfolio fee subtraction), and counterexamples. Authoritative <code>w99</code> Manski <code>[P5, P95] &lt; 0</code> holds on <strong>1/8</strong> slice (<code>overall_pass: false</code>).</td>
             <td><code>T4PP-G3</code> &middot; <span class="badge badge-ok">PASS</span></td>
           </tr>
           <tr>

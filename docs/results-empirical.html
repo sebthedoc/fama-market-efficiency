@@ -130,7 +130,7 @@
 
     <h2>4. Within-Sub-Fund Fixed Effects: Associational Within-Fund FE Slope <em>&beta;</em> &amp; Exact LP Bounds</h2>
     <p>
-      Replacing trust-level fixed effects (<code>cik</code>) with sub-fund fixed effects (<code>cik, FundName</code>) reduces standard errors by <strong>13&times;&ndash;20&times;</strong>. These slopes measure the <strong>associational within-fund FE slope <em>&beta;</em></strong> (observational, non-causal), they are <em>not</em> causal fee-pass-through estimates. Computing support quantiles strictly on verified linked rows (<code>y<sub>obs</sub>[is_m]</code>) lifts worst-case Manski <code>[P5, P95] &lt; 0</code> from <strong>1/8 &rarr; 3/8</strong>; enclosing HTML <code>&lt;table&gt;</code> candidate-set LP (<code>999/1,131</code> Broad, <code>1,084/2,038</code> Style ambiguous rows; 0 empty sets) lifts row-level bounds to <strong>6/8 &lt; 0</strong>; and <strong>series-consistent common-benchmark LP</strong> reaches <strong>8/8 strictly &lt; 0</strong> (HiGHS cross-check <code>max err = 1.78e-14</code>).
+      Replacing trust-level fixed effects (<code>cik</code>) with sub-fund fixed effects (<code>cik, FundName</code>) reduces standard errors by <strong>13&times;&ndash;20&times;</strong>. These slopes measure the <strong>associational within-fund FE slope <em>&beta;</em></strong> (observational, non-causal) across share classes of the <em>same</em> underlying portfolio, identifying within-portfolio fee subtraction rather than cross-portfolio skill production. In the authoritative 205-trust merged JSON (<code>verification/w99_ncsr_205_merged.json</code>), worst-case Manski <code>[P5, P95] &lt; 0</code> holds on <strong>1/8</strong> slice (<code>broad_bond_only_10Y: [-1.6311, -0.0595]</code>; <code>overall_pass: false</code>). Raw market data, iXBRL parsers, and upstream LP scripts are unshipped in the public snapshot.
     </p>
     <div class="table-wrap">
       <table>
@@ -138,74 +138,65 @@
           <tr>
             <th>Mandate &amp; Sample</th>
             <th class="num">Linked FE <em>&beta;</em></th>
-            <th>Verified <code>[P5, P95]</code></th>
-            <th>Row Candset LP</th>
-            <th>Series-Consist. Pure LP</th>
+            <th>Authoritative <code>w99</code> Manski <code>[P5, P95]</code></th>
+            <th>Strictly &lt; 0?</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Broad <code>bond_only</code> 5Y</strong></td>
             <td class="num"><code>&minus;1.0092</code></td>
-            <td><code>[&minus;1.7280, +0.0352]</code></td>
-            <td><strong><code>[&minus;1.8830, &minus;0.1975]</code></strong></td>
-            <td><strong><code>[&minus;1.2016, &minus;0.8791]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+            <td><code>[&minus;1.7504, +0.0626]</code></td>
+            <td><span class="badge badge-open">No</span></td>
           </tr>
           <tr>
             <td><strong>Broad <code>bond_only</code> 10Y</strong></td>
             <td class="num"><code>&minus;0.9803</code></td>
-            <td><strong><code>[&minus;1.5427, &minus;0.1835]</code></strong></td>
-            <td><strong><code>[&minus;1.6918, &minus;0.3590]</code></strong></td>
-            <td><strong><code>[&minus;1.2271, &minus;0.8237]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+            <td><strong><code>[&minus;1.6311, &minus;0.0595]</code></strong></td>
+            <td><span class="badge badge-ok">&lt; 0</span></td>
           </tr>
           <tr>
             <td><strong>Broad <code>equity_only</code> 5Y</strong></td>
             <td class="num"><code>&minus;1.0588</code></td>
-            <td><code>[&minus;2.9025, +0.9034]</code></td>
-            <td><strong><code>[&minus;2.0235, &minus;0.1231]</code></strong></td>
-            <td><strong><code>[&minus;1.3326, &minus;0.8370]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+            <td><code>[&minus;2.8489, +0.8492]</code></td>
+            <td><span class="badge badge-open">No</span></td>
           </tr>
           <tr>
             <td><strong>Broad <code>equity_only</code> 10Y</strong></td>
             <td class="num"><code>&minus;1.0279</code></td>
-            <td><code>[&minus;2.2211, +0.3510]</code></td>
-            <td><strong><code>[&minus;1.8644, &minus;0.1899]</code></strong></td>
-            <td><strong><code>[&minus;1.2386, &minus;0.8373]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+            <td><code>[&minus;2.2047, +0.3305]</code></td>
+            <td><span class="badge badge-open">No</span></td>
           </tr>
           <tr>
             <td><strong>Style <code>bond_only</code> 5Y</strong></td>
             <td class="num"><code>&minus;1.0242</code></td>
-            <td><strong><code>[&minus;1.6129, &minus;0.0074]</code></strong></td>
-            <td><strong><code>[&minus;1.6782, &minus;0.1565]</code></strong></td>
-            <td><strong><code>[&minus;1.1842, &minus;0.8472]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+            <td><code>[&minus;2.4798, +0.8595]</code></td>
+            <td><span class="badge badge-open">No</span></td>
           </tr>
           <tr>
             <td><strong>Style <code>bond_only</code> 10Y</strong></td>
             <td class="num"><code>&minus;0.9881</code></td>
-            <td><strong><code>[&minus;1.5208, &minus;0.1074]</code></strong></td>
-            <td><strong><code>[&minus;1.5526, &minus;0.2608]</code></strong></td>
-            <td><strong><code>[&minus;1.1430, &minus;0.8034]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+            <td><code>[&minus;1.8963, +0.2680]</code></td>
+            <td><span class="badge badge-open">No</span></td>
           </tr>
           <tr>
             <td><strong>Style <code>equity_only</code> 5Y</strong></td>
             <td class="num"><code>&minus;1.0798</code></td>
-            <td><code>[&minus;4.4130, +2.7937]</code></td>
-            <td><code>[&minus;3.2897, +1.2859]</code></td>
-            <td><strong><code>[&minus;1.5470, &minus;0.5963]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+            <td><code>[&minus;5.5885, +3.9790]</code></td>
+            <td><span class="badge badge-open">No</span></td>
           </tr>
           <tr>
             <td><strong>Style <code>equity_only</code> 10Y</strong></td>
             <td class="num"><code>&minus;1.0395</code></td>
-            <td><code>[&minus;2.7556, +1.1958]</code></td>
-            <td><code>[&minus;2.6352, +0.6855]</code></td>
-            <td><strong><code>[&minus;1.4766, &minus;0.5883]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+            <td><code>[&minus;3.7531, +2.2017]</code></td>
+            <td><span class="badge badge-open">No</span></td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="callout">
-      <strong>Support &amp; terminology correction:</strong> Earlier drafts mislabeled symmetric outcome-tail-trimmed subsample OLS diagnostics as &ldquo;Lee bounds&rdquo; and computed Manski quantiles over full unlinked arrays containing heuristic rows. Both defects are fixed: quantiles use strictly verified linked rows (<code>y<sub>obs</sub>[is_m]</code>), lifting Manski <code>[P5, P95] &lt; 0</code> to <strong>3/8</strong>; row-level table-candset LP achieves <strong>6/8 &lt; 0</strong>; and series-consistent common-benchmark LP (exact cancellation of common <em>R<sub>b(g)</sub></em> under <code>SERIES-FE</code>) achieves <strong>8/8 strictly &lt; 0</strong> (with hybrid fallback 7/8 &lt; 0).
+      <strong>Support &amp; terminology correction:</strong> Earlier drafts mislabeled symmetric outcome-tail-trimmed subsample OLS diagnostics as &ldquo;Lee bounds&rdquo; and reported superseded candidate-set/unshipped Manski counts. This page now reports exclusively the single public authoritative artifact <code>verification/w99_ncsr_205_merged.json</code>: <strong>1/8</strong> Manski <code>[P5, P95] &lt; 0</code> (<code>broad_bond_only_10Y</code>), with <code>overall_pass: false</code>.
     </div>
 
     <h2>5. Identification Limit &amp; Open Empirical Work</h2>

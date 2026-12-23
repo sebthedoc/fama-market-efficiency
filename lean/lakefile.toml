@@ -71,6 +71,7 @@ srcDir = "cited/standalone"
 roots = [
   "EvidenceDecayCore",
   "F11ZeroCashTrap",
+  "FV1993",
   "G24SymmetricBound",
   "G25AffineDensity",
   "InvisibleRentCore",

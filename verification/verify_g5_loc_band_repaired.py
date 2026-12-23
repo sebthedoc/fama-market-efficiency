@@ -448,11 +448,18 @@ def main():
     sqrt_v_xi = mp.iv.sqrt(v_xi)
     ke_L1_iv = sum(mp.iv.mpf(iv_abs_hi(c)) / r for c, r in Kee_modes)
 
-    # Certified s1 intervals from W122 (computed in outward-rounded mpmath.iv from exact k=1,2 + Moore 2D box)
+    # Certified s1 intervals from W122 (parsed as exact decimals with outward rounding, never nearest-rounding float)
+    def _iv_from_decimal_pair(lo_s: str, hi_s: str):
+        lo_q = fractions.Fraction(decimal.Decimal(str(lo_s)))
+        hi_q = fractions.Fraction(decimal.Decimal(str(hi_s)))
+        lo_iv = mp.iv.mpf(lo_q.numerator) / mp.iv.mpf(lo_q.denominator)
+        hi_iv = mp.iv.mpf(hi_q.numerator) / mp.iv.mpf(hi_q.denominator)
+        return mp.iv.mpf([iv_lo(lo_iv), iv_hi(hi_iv)])
+
     s1_cert_d = w122_json["pillar_1_open_surgical_1_audit"]["s1_certified_repaired_iv"]
-    s1_certified_repaired_iv = mp.iv.mpf([mp.mpf(s1_cert_d["lo"]), mp.mpf(s1_cert_d["hi"])])
+    s1_certified_repaired_iv = _iv_from_decimal_pair(s1_cert_d["lo"], s1_cert_d["hi"])
     s1_3cyc_d = w122_json["surgical_repair_closures"]["regime_II_unconditional_3cyc_Loff34_Lon44"]["s1_3cyc_certified_iv"]
-    s1_3cyc_certified_iv = mp.iv.mpf([mp.mpf(s1_3cyc_d["lo"]), mp.mpf(s1_3cyc_d["hi"])])
+    s1_3cyc_certified_iv = _iv_from_decimal_pair(s1_3cyc_d["lo"], s1_3cyc_d["hi"])
     assert iv_hi(s1_certified_repaired_iv) < 0 and iv_hi(s1_3cyc_certified_iv) < 0
 
     # -------------------------------------------------------------------------
@@ -886,7 +893,8 @@ def main():
     print(f"  [Regime II eps*=2e-13] drift_disc_ab_o_eps2.hi = {mp.nstr(iv_hi(pt_r2['drift_disc_ab_o_eps2']), 16)} (r2_Q_nonreset_pe.hi = {mp.nstr(iv_hi(pt_r2['r2_Q_nonreset_pe']), 16)})")
     print(f"  [Regime II eps*=2e-13] drift_disc_ab.hi = {mp.nstr(iv_hi(pt_r2['drift_disc_ab']), 16)} | tv_init_at_a.hi = {mp.nstr(iv_hi(pt_r2['tv_init_at_a']), 16)}")
     print(f"  [Regime II eps*=2e-13] loc_penalty_total.hi = {mp.nstr(iv_hi(pt_r2['loc_penalty_total_ab_plus_tv_a']), 16)} (<< 1.6077e-17)")
-    print(f"  [Regime II eps*=2e-13] UB_W5_L4.hi = {mp.nstr(iv_hi(UB_W53_IV + dUB_r2_star), 24)} (< 0.0109828038513763)")
+    ub_w5_hi_out = nstr_ceil(UB_W53_IV + dUB_r2_star, 24)
+    print(f"  [Regime II eps*=2e-13] UB_W5_L4.hi = {ub_w5_hi_out} (< 0.0109828038513763)")
 
     # --- Continuous-band witness proof (Astra W124 #1 + Carbon W135 [M1]/[M2]/[P2-G5-3]) ---
     def verify_band(

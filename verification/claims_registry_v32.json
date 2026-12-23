@@ -861,9 +861,9 @@
     },
     {
       "claim_id": "CLM-G4-FINITEH-160",
-      "title": "T4P-G4 sharp finite-horizon H^2 threshold H_{0,star}*=160 (L_0*=80.0)",
+      "title": "T4P-G4 first certified finite-horizon H^2 threshold H_{0,star}*=160 (L_0*=80.0)",
       "category": "G4_FINITEH_THRESHOLD",
-      "domain": "H_{0,star}*=160 (L_0*=80.0); sharp at H=159 (+1.03010751307057e-9 > 0); zero origin shift r_loc=0",
+      "domain": "first certified integer horizon H=160 (H=159 outer UB = +1.03010751307057e-9 > 0, uncertified); zero origin shift r_loc=0",
       "filtration_horizon_scope": "dps=60, workers=1, exact E_star cross term included, 8347 inner Hessian leaves, OPEN=0",
       "quantifier": "universal",
       "status": "CERTIFIED_PASS",
