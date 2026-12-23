@@ -64,6 +64,7 @@ Read more: [`docs/implications.html`](docs/implications.html).
 - **Machine-checked proofs:** **53 Lean 4 modules** (52 active), **31,894 lines** (`1,516,054` bytes, patched `#43-#45`), **1,920 theorems and lemmas**, **100% axiom audit** (zero `sorry`), and **196/196 mutation tests** caught. Lean #53 proves checker soundness and discharges tile 217 & neighbors; the Python mirror checks 800/800 G3 tiles.
 - **Certified numerics:** Key inequalities, constants, and phase-transition brackets checked with **50 to 90 digit outward-rounded interval arithmetic** (`mpmath.iv`).
 - **Real-world data checks:** **3 market settings** (1,521 Kalshi events, 321 matched Polymarket events, and 205 SEC mutual-fund trusts) with confounds reported and corrected openly.
+- **Empirical literature cross-check:** Systematic comparison against **120 verified empirical and foundational studies** mapped with DOIs (58 support, 48 qualify, 14 contradict; [`docs/empirical.html`](docs/empirical.html)).
 - **Adversarial self-audit:** Cross-checked across multiple AI model families with an explicit ledger of retracted intermediate claims. *Still missing: independent human peer review (`[human-ref] = 0`).*
 
 ## Quick verification
