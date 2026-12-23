@@ -1,0 +1,541 @@
+{
+  "registry_id": "claims_registry_v32",
+  "schema_version": "1.1.0",
+  "version": "3.2.1",
+  "target_milestones": [
+    "Astra W124 #5",
+    "Carbon W128 #5",
+    "Carbon W135 [M5]"
+  ],
+  "created_wave": "wave143-g5-patch-and-registry",
+  "dont_write_bytecode": true,
+  "canonical_sources": {
+    "g2_quadfix": {
+      "path": "wave120-repro-g2-quadfix/w120_repro_g2_quadfix.json",
+      "bytes": 9176,
+      "sha256": "111595126df7835b8cd9ab9c9a9953bf019ffb587b629fbdc61c3a553cdbbdeb",
+      "description": "Independent dps=65 audit of wave117-g2-finamp-quadfix (T4P-G2(1) Hotfix 0)"
+    },
+    "g3_800": {
+      "path": "wave121-g3-merge-800/w121_g3_800_summary.json",
+      "bytes": 16220,
+      "sha256": "9342a44f83fa1781227c9823f7e04468c8f0cff38e4d8c1f3250990178f974b0",
+      "description": "Canonical 800-tile continuum exclusion merge for T4P-G3 on [9/50, 11/50]"
+    },
+    "g1_ledger_v32": {
+      "path": "wave136-g1-ledger-v32/g1_ledger_v32.json",
+      "bytes": 40149,
+      "sha256": "b98cdada646593d58d9a6c9171ee762016235e99b8892eddde55055a5c7a57b1",
+      "description": "T4PP-G1 2D Ledger v3.2 (35 disjoint rectangles on [0,1] x [2.05, 30.0])"
+    },
+    "g5_loc_band_repaired": {
+      "path": "wave143-g5-patch-and-registry/w143_g5_loc_band_repaired.json",
+      "bytes": 44423,
+      "sha256": "8817cc8b3c16ac74f673923a2a7976f0086622b554ee832c45030b8fea705873",
+      "description": "W143 repaired G5 verifier (Carbon W135 M1/M2/P2-G5-3): spectral-projector canonical-Q bound, Regime II UNCONDITIONAL vs Regime I CONDITIONAL_ON_W97_TW35"
+    },
+    "lean53_g3check": {
+      "path": "wave130-lean-53-g3check/audit_w130_lean53.json",
+      "bytes": 8317,
+      "sha256": "a36f3c8966a58aeccbb82e8f5ba33c8a930c5147e73987a9f344de4ad0b14660",
+      "description": "Lean 4 v4.36.0 module 53 (RationalPartitionG3.lean) audit and mutation check"
+    },
+    "g4_finiteh_160": {
+      "path": "wave106-repro-w104-g4/w106_repro_w104_g4.json",
+      "bytes": 3286,
+      "sha256": "4231e6e64c701528129a4651116a0348bee64df2d8d079d2e99e4e0834e986b8",
+      "description": "Independent dps=60 reproduction of T4P-G4 finite-horizon H^2 threshold H_{0,star}*=160"
+    },
+    "g3_ncsr_w99": {
+      "path": "wave99-ncsr-205-merged/w99_ncsr_205_merged.json",
+      "bytes": 1368420,
+      "sha256": "516a55a0bb7a29d7eeacd0826b65dfb7bf2ff1e25f5e2d74110e9c9fe3726204",
+      "description": "Wave 99 merged 205-trust SEC Form N-CSR Broad/Style linkage baseline (Broad 90.32%, Style 76.66%)"
+    },
+    "g3_ncen_w133": {
+      "path": "wave133-t5-ncen-probe/w133_ncen_probe.json",
+      "bytes": 35913,
+      "sha256": "1e7280a5b7637fdea12e0120ee56cf5a57751862cd7938bfc3a48f18261b4c74",
+      "description": "Wave 133 offline SEC Form N-CEN & N-PORT-P gap probe (verdict NO; 0/296 othInd)"
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "CLM-G2-QUADFIX-01",
+      "title": "T4P-G2(1) finite-amplitude quadratic-fix margin clears z_B* under all variants",
+      "category": "G2_FINAMP_QUADFIX",
+      "domain": "Point H=1.0, eps_lin=1.5e-6, eps_ch=-1e-7; 2-pole exact tangent & Novikov 400-box region",
+      "filtration_horizon_scope": "dps=65, workers=1, single-point finite-amplitude check with 400-box Novikov verification",
+      "quantifier": "pointwise",
+      "status": "PASS_WITH_MINOR_NOTES",
+      "certified_values": {
+        "z_B_star_ref": "7.643619099702771732195",
+        "z_fin_w117_L1_lb": "7.64367796291801705",
+        "z_fin_w117_L1_margin": "5.88632152453e-5",
+        "z_fin_true_L2_lb": "7.643677702388546",
+        "z_fin_true_L2_margin": "5.86026857743e-5",
+        "z_fin_true_L2_ch1pt_lb": "7.64367770238848146",
+        "z_fin_true_L2_ch1pt_margin": "5.86026857097e-5",
+        "z_fin_Linf_lb": "7.64367629118793958",
+        "z_fin_Linf_margin": "5.71914851678e-5",
+        "dG_cross_ub_w117_L1": "7.3115859973575254e-13",
+        "dG_cross_ub_true_L2": "7.43061285085105575e-13",
+        "dG_cross_ub_Linf": "8.07534132302086359e-13",
+        "quad_loss_iv_a": "-2.19193246890912334e-11",
+        "novikov_400_boxes_max_r_ub": "0.956108427251",
+        "novikov_400_boxes_min_1_minus_r2_lb": "0.0858566753403",
+        "novikov_holds": true,
+        "all_split_normal_sound": true,
+        "e_tail_ub_sound": true,
+        "clears_zB_star_all_variants": true,
+        "hs_comb_ub_match": true
+      },
+      "source_bindings": [
+        { "source_id": "g2_quadfix", "json_path": "z_B_star_ref", "claim_field": "z_B_star_ref" },
+        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_w117_L1_iv.a", "claim_field": "z_fin_w117_L1_lb" },
+        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_w117_L1_margin", "claim_field": "z_fin_w117_L1_margin" },
+        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_true_L2_iv.a", "claim_field": "z_fin_true_L2_lb" },
+        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_true_L2_margin", "claim_field": "z_fin_true_L2_margin" },
+        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_true_L2_ch1pt_lb", "claim_field": "z_fin_true_L2_ch1pt_lb" },
+        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_true_L2_ch1pt_margin", "claim_field": "z_fin_true_L2_ch1pt_margin" },
+        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_Linf_iv.a", "claim_field": "z_fin_Linf_lb" },
+        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.z_fin_Linf_margin", "claim_field": "z_fin_Linf_margin" },
+        { "source_id": "g2_quadfix", "json_path": "checks_2_sylvester_and_cross.dG_cross_ub_w117_L1", "claim_field": "dG_cross_ub_w117_L1" },
+        { "source_id": "g2_quadfix", "json_path": "checks_2_sylvester_and_cross.dG_cross_ub_true_L2", "claim_field": "dG_cross_ub_true_L2" },
+        { "source_id": "g2_quadfix", "json_path": "checks_2_sylvester_and_cross.dG_cross_ub_Linf", "claim_field": "dG_cross_ub_Linf" },
+        { "source_id": "g2_quadfix", "json_path": "checks_1_exact_2pole.quad_loss_iv.a", "claim_field": "quad_loss_iv_a" },
+        { "source_id": "g2_quadfix", "json_path": "checks_4_tails_and_novikov.novikov_400_boxes_max_r_ub", "claim_field": "novikov_400_boxes_max_r_ub" },
+        { "source_id": "g2_quadfix", "json_path": "checks_4_tails_and_novikov.novikov_400_boxes_min_1_minus_r2_lb", "claim_field": "novikov_400_boxes_min_1_minus_r2_lb" },
+        { "source_id": "g2_quadfix", "json_path": "checks_4_tails_and_novikov.novikov_holds", "claim_field": "novikov_holds" },
+        { "source_id": "g2_quadfix", "json_path": "checks_3_split_normal_and_hs_sum.all_split_normal_sound", "claim_field": "all_split_normal_sound" },
+        { "source_id": "g2_quadfix", "json_path": "checks_4_tails_and_novikov.e_tail_ub_sound", "claim_field": "e_tail_ub_sound" },
+        { "source_id": "g2_quadfix", "json_path": "checks_5_core_inequalities.clears_zB_star_all_variants", "claim_field": "clears_zB_star_all_variants" },
+        { "source_id": "g2_quadfix", "json_path": "checks_3_split_normal_and_hs_sum.hs_comb_ub_match", "claim_field": "hs_comb_ub_match" }
+      ],
+      "open_obligations": [
+        "F1_MINOR_TERM3_CROSS_L1_VS_L2: upstream verify_g2_quadfix.py:209 uses L^1 mean f1(aH)=0.136061 instead of true Cauchy-Schwarz L^2 norm f2(aH)=0.155248 (non-fatal; margin shifts from +5.886e-5 to +5.860e-5).",
+        "F2_MINOR_CHERNOFF_LOWER_TAIL_FACTOR: upstream verify_g2_quadfix.py:220 omits (1+t) factor in Chernoff lower tail (non-fatal; ~1e-14 relative to hs_lin vs margin +5.86e-5)."
+      ],
+      "retired_supersessions": [],
+      "notes": "Independently reproduced in wave120-repro-g2-quadfix (total_time_s=5.75). All corrected variants clear z_B* by >= +5.719e-5."
+    },
+    {
+      "claim_id": "CLM-G3-CONTINUUM-800",
+      "title": "T4P-G3 800-tile gap-free continuum exclusion on [9/50, 11/50]",
+      "category": "G3_CONTINUUM_EXCLUSION",
+      "domain": "v in [9/50, 11/50] = [0.18, 0.22], uniform tile width dv = 1/20000 = 5e-5, r_hess = r_comp = 0.0015",
+      "filtration_horizon_scope": "800 unique canonical tiles deduplicated from 822 raw rows (22 overlaps dropped); total_elapsed_s_canonical = 226797.824",
+      "quantifier": "universal",
+      "status": "CERTIFIED_PASS",
+      "certified_values": {
+        "certificate_id": "W121-T4P-G3-800",
+        "domain_exact": "[9/50, 11/50]",
+        "dv_exact": "1/20000",
+        "covered_measure_exact": "1/25",
+        "gap_measure_exact": "0/1",
+        "n_tiles": 800,
+        "n_gaps": 0,
+        "n_failed": 0,
+        "total_OPEN": 0,
+        "total_raw_rows_read": 822,
+        "total_duplicates_dropped": 22,
+        "n_non_timing_field_diffs": 18,
+        "max_D_ub_b": "-2.154087429E-11",
+        "max_D_ub_b_v_lo_frac": "3817/20000",
+        "max_D_ub_b_v_hi_frac": "1909/10000",
+        "max_rho": "0.81398529",
+        "min_det_rem": "0.000088161329",
+        "max_HLL": "-122.29147",
+        "max_HII": "-225.94287",
+        "min_detH": "0.0022706548",
+        "total_h_leaves": 2868997,
+        "total_c_leaves": 6578691,
+        "c_D_NEG": 6179269,
+        "c_INFEAS_P": 1764,
+        "c_INFEAS_SIG": 2488,
+        "c_OPEN": 0,
+        "c_PROFIT_BELOW_B": 395170,
+        "canonical_jsonl_sha256": "b1ef5d23d8d894c98e1096ebdd1b8e4b038037707c24ef31cb33e444490ac699"
+      },
+      "source_bindings": [
+        { "source_id": "g3_800", "json_path": "certificate_id", "claim_field": "certificate_id" },
+        { "source_id": "g3_800", "json_path": "domain_exact", "claim_field": "domain_exact" },
+        { "source_id": "g3_800", "json_path": "dv_exact", "claim_field": "dv_exact" },
+        { "source_id": "g3_800", "json_path": "chain_verification.covered_measure_exact", "claim_field": "covered_measure_exact" },
+        { "source_id": "g3_800", "json_path": "chain_verification.gap_measure_exact", "claim_field": "gap_measure_exact" },
+        { "source_id": "g3_800", "json_path": "chain_verification.n_tiles", "claim_field": "n_tiles" },
+        { "source_id": "g3_800", "json_path": "chain_verification.n_gaps", "claim_field": "n_gaps" },
+        { "source_id": "g3_800", "json_path": "chain_verification.n_failed", "claim_field": "n_failed" },
+        { "source_id": "g3_800", "json_path": "chain_verification.total_OPEN", "claim_field": "total_OPEN" },
+        { "source_id": "g3_800", "json_path": "deduplication.total_raw_rows_read", "claim_field": "total_raw_rows_read" },
+        { "source_id": "g3_800", "json_path": "deduplication.total_duplicates_dropped", "claim_field": "total_duplicates_dropped" },
+        { "source_id": "g3_800", "json_path": "deduplication.n_non_timing_field_diffs", "claim_field": "n_non_timing_field_diffs" },
+        { "source_id": "g3_800", "json_path": "worst_case_margins.max_D_ub_b.value", "claim_field": "max_D_ub_b" },
+        { "source_id": "g3_800", "json_path": "worst_case_margins.max_D_ub_b.v_lo_frac", "claim_field": "max_D_ub_b_v_lo_frac" },
+        { "source_id": "g3_800", "json_path": "worst_case_margins.max_D_ub_b.v_hi_frac", "claim_field": "max_D_ub_b_v_hi_frac" },
+        { "source_id": "g3_800", "json_path": "worst_case_margins.max_rho.value", "claim_field": "max_rho" },
+        { "source_id": "g3_800", "json_path": "worst_case_margins.min_det_rem.value", "claim_field": "min_det_rem" },
+        { "source_id": "g3_800", "json_path": "worst_case_margins.max_HLL.value", "claim_field": "max_HLL" },
+        { "source_id": "g3_800", "json_path": "worst_case_margins.max_HII.value", "claim_field": "max_HII" },
+        { "source_id": "g3_800", "json_path": "worst_case_margins.min_detH.value", "claim_field": "min_detH" },
+        { "source_id": "g3_800", "json_path": "totals.total_h_leaves", "claim_field": "total_h_leaves" },
+        { "source_id": "g3_800", "json_path": "totals.total_c_leaves", "claim_field": "total_c_leaves" },
+        { "source_id": "g3_800", "json_path": "totals.c_category_totals.D_NEG", "claim_field": "c_D_NEG" },
+        { "source_id": "g3_800", "json_path": "totals.c_category_totals.INFEAS_P", "claim_field": "c_INFEAS_P" },
+        { "source_id": "g3_800", "json_path": "totals.c_category_totals.INFEAS_SIG", "claim_field": "c_INFEAS_SIG" },
+        { "source_id": "g3_800", "json_path": "totals.c_category_totals.OPEN", "claim_field": "c_OPEN" },
+        { "source_id": "g3_800", "json_path": "totals.c_category_totals.PROFIT_BELOW_B", "claim_field": "c_PROFIT_BELOW_B" },
+        { "source_id": "g3_800", "json_path": "outputs.canonical_jsonl_sha256", "claim_field": "canonical_jsonl_sha256" }
+      ],
+      "open_obligations": [
+        "18 of 22 dropped duplicate overlap tiles between wave95 and m5-g3-g1 differ slightly in max_D_ub_b (all pass and match endpoints)."
+      ],
+      "retired_supersessions": [],
+      "notes": "Zero gaps, zero OPEN, zero failures. Worst-case max_D_ub_b = -2.154087429E-11 at [3817/20000, 1909/10000] (tile index 217)."
+    },
+    {
+      "claim_id": "CLM-G1-LEDGER-V32",
+      "title": "T4PP-G1 2D Ledger v3.2 finite domain partition and strict definite-sign accounting",
+      "category": "G1_2D_LEDGER",
+      "domain": "Finite box (w_g, nu) in [0.0, 1.0] x [2.05, 30.0], exact area 559/20 = 27.95; plus tail [0.85, 1.0] x [30.0, inf) certified FEAS",
+      "filtration_horizon_scope": "35 disjoint rectangles, 595 pairs checked, 0 overlaps, exact rational area sum 559/20",
+      "quantifier": "partition_exact",
+      "status": "PARTIAL_WITH_OPEN",
+      "certified_values": {
+        "n_rectangles": 35,
+        "n_pairs_checked": 595,
+        "n_overlaps": 0,
+        "exact_area_sum": "559/20",
+        "exact_geometry_conserved": true,
+        "area_total": 27.95,
+        "area_feas": 22.410872066044327,
+        "area_infeas": 3.7175482487916667,
+        "area_definite_sign": 26.128420314835992,
+        "area_collar_ift": 1.56273260591724,
+        "area_open": 0.2588470792467653,
+        "frac_feas": 0.8018201096974714,
+        "frac_infeas": 0.13300709298002386,
+        "frac_definite_sign": 0.9348272026774953,
+        "frac_collar_ift": 0.05591172114194061,
+        "frac_open": 0.009261076180564055,
+        "frac_certified_non_open": 0.9907389238194358,
+        "strictly_better_than_v2_on_both_metrics": true,
+        "strictly_better_than_v3_on_both_metrics": true,
+        "strictly_better_than_v31_on_both_metrics": true,
+        "tail_085_100_30_inf_all_FEAS": true
+      },
+      "source_bindings": [
+        { "source_id": "g1_ledger_v32", "json_path": "verification.n_rectangles", "claim_field": "n_rectangles" },
+        { "source_id": "g1_ledger_v32", "json_path": "verification.n_pairs_checked", "claim_field": "n_pairs_checked" },
+        { "source_id": "g1_ledger_v32", "json_path": "verification.n_overlaps", "claim_field": "n_overlaps" },
+        { "source_id": "g1_ledger_v32", "json_path": "verification.exact_area_sum", "claim_field": "exact_area_sum" },
+        { "source_id": "g1_ledger_v32", "json_path": "verification.exact_geometry_conserved", "claim_field": "exact_geometry_conserved" },
+        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.area_total", "claim_field": "area_total" },
+        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.area_feas", "claim_field": "area_feas" },
+        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.area_infeas", "claim_field": "area_infeas" },
+        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.area_definite_sign", "claim_field": "area_definite_sign" },
+        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.area_collar_ift", "claim_field": "area_collar_ift" },
+        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.area_open", "claim_field": "area_open" },
+        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.frac_feas", "claim_field": "frac_feas" },
+        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.frac_infeas", "claim_field": "frac_infeas" },
+        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.frac_definite_sign", "claim_field": "frac_definite_sign" },
+        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.frac_collar_ift", "claim_field": "frac_collar_ift" },
+        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.frac_open", "claim_field": "frac_open" },
+        { "source_id": "g1_ledger_v32", "json_path": "global_summary_0_1_x_2.05_30.0.frac_certified_non_open", "claim_field": "frac_certified_non_open" },
+        { "source_id": "g1_ledger_v32", "json_path": "verification.strictly_better_than_v2_on_both_metrics", "claim_field": "strictly_better_than_v2_on_both_metrics" },
+        { "source_id": "g1_ledger_v32", "json_path": "verification.strictly_better_than_v3_on_both_metrics", "claim_field": "strictly_better_than_v3_on_both_metrics" },
+        { "source_id": "g1_ledger_v32", "json_path": "verification.strictly_better_than_v31_on_both_metrics", "claim_field": "strictly_better_than_v31_on_both_metrics" },
+        { "source_id": "g1_ledger_v32", "json_path": "tail_0.85_1.00_x_30.0_inf.all_certified_FEAS", "claim_field": "tail_085_100_30_inf_all_FEAS" }
+      ],
+      "open_obligations": [
+        "Residual OPEN area = 0.2588470792467653 (0.9261076180564055%).",
+        "COLLAR_IFT area = 1.56273260591724 (5.591172114194061%) is NOT definite-sign FEAS; it must always be reported separately from area_definite_sign = area_feas + area_infeas."
+      ],
+      "retired_supersessions": [
+        "RET-COLLAR-IFT-AS-FEAS",
+        "RET-G1-V2-LEDGER",
+        "RET-G1-V3-LEDGER"
+      ],
+      "notes": "Strict separation enforced: definite_sign = area_feas + area_infeas = 26.128420314835992 (93.4827%). certified_non_open = definite_sign + collar_ift = 27.691152920753233 (99.0739%). OPEN = 0.2588470792467653 (0.9261%)."
+    },
+    {
+      "claim_id": "CLM-G5-LOC-BAND-01",
+      "title": "G5 repaired spectral-projector canonical-Q washout & continuous-band enclosure (Regime II UNCONDITIONAL; Regime I CONDITIONAL_ON_W97_TW35)",
+      "category": "G5_FILTER_LOCALIZATION",
+      "domain": "Regime II band eps in [3/20000000000000, 1/4000000000000] (20 boxes, UNCONDITIONAL) and Regime I band eps in [1/125000000000, 3/250000000000] (20 boxes, CONDITIONAL_ON_W97_TW35)",
+      "filtration_horizon_scope": "L_on_single=44.0, L_on_3cyc_clip_rem=132.0, T_ab_3cyc=234.0; STRICT-CS (64,256); TV_to_CARE 2x factor; dps_mp=125, dps_iv=90, workers=1",
+      "quantifier": "universal",
+      "status": "CERTIFIED_PASS",
+      "certified_values": {
+        "L_on_single": "44.0",
+        "L_on_3cyc_clip_rem": "132.0",
+        "T_ab_3cyc": "234.0",
+        "regime_II_status": "UNCONDITIONAL CERTIFIED_PASS",
+        "regime_I_status": "CONDITIONAL_ON_W97_TW35",
+        "tv_to_care_2x_factor_applied": true,
+        "strict_cs_updated_to_64_256": true,
+        "drift_disc_lt_1p608e_17": true,
+        "UB_W5_L4_strictly_below_ceiling": true,
+        "nov_L8_surr_sqrt_hi": "1.00000000149760079",
+        "at_eps_2e13_drift_disc_ab_hi": "2.66916247590468e-18",
+        "at_eps_2e13_tv_init_at_a_hi": "1.424789268715944e-18",
+        "at_eps_2e13_total_loc_penalty_hi": "4.093951744620624e-18",
+        "regime_II_band_lo_rat": "3/20000000000000",
+        "regime_II_band_hi_rat": "1/4000000000000",
+        "regime_II_n_boxes": 20,
+        "regime_II_all_boxes_pass": true,
+        "regime_II_worst_dUB_per_eps_hi": "-3.622407792157998e-5",
+        "regime_I_band_lo_rat": "1/125000000000",
+        "regime_I_band_hi_rat": "3/250000000000",
+        "regime_I_n_boxes": 20,
+        "regime_I_n_boxes_pass": 0,
+        "regime_I_all_boxes_pass": false,
+        "regime_I_worst_dUB_per_eps_hi": "0.0001715957526226359"
+      },
+      "source_bindings": [
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap1_common_continuation_3cyc.L_on_single", "claim_field": "L_on_single" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap1_common_continuation_3cyc.L_on_3cyc_clip_rem", "claim_field": "L_on_3cyc_clip_rem" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap1_common_continuation_3cyc.T_ab_3cyc", "claim_field": "T_ab_3cyc" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "regime_II_status", "claim_field": "regime_II_status" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "regime_I_status", "claim_field": "regime_I_status" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "canonical_Q_spectral_projector_repair.tv_to_care_2x_factor_applied", "claim_field": "tv_to_care_2x_factor_applied" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "canonical_Q_spectral_projector_repair.strict_cs_updated_to_64_256", "claim_field": "strict_cs_updated_to_64_256" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap1_common_continuation_3cyc.regime_II_eps_2e13.drift_disc_lt_1p608e_17", "claim_field": "drift_disc_lt_1p608e_17" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap1_common_continuation_3cyc.regime_II_eps_2e13.UB_W5_L4_strictly_below_ceiling", "claim_field": "UB_W5_L4_strictly_below_ceiling" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap1_common_continuation_3cyc.regime_II_eps_2e13.nov_L8_surr_sqrt_hi", "claim_field": "nov_L8_surr_sqrt_hi" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "canonical_Q_spectral_projector_repair.at_eps_2e13_drift_disc_ab_hi", "claim_field": "at_eps_2e13_drift_disc_ab_hi" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "canonical_Q_spectral_projector_repair.at_eps_2e13_tv_init_at_a_hi", "claim_field": "at_eps_2e13_tv_init_at_a_hi" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "canonical_Q_spectral_projector_repair.at_eps_2e13_total_loc_penalty_hi", "claim_field": "at_eps_2e13_total_loc_penalty_hi" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_II_band.band_lo_rat", "claim_field": "regime_II_band_lo_rat" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_II_band.band_hi_rat", "claim_field": "regime_II_band_hi_rat" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_II_band.n_boxes", "claim_field": "regime_II_n_boxes" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_II_band.all_boxes_pass", "claim_field": "regime_II_all_boxes_pass" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_II_band.worst_dUB_per_eps_hi", "claim_field": "regime_II_worst_dUB_per_eps_hi" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_I_band.band_lo_rat", "claim_field": "regime_I_band_lo_rat" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_I_band.band_hi_rat", "claim_field": "regime_I_band_hi_rat" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_I_band.n_boxes", "claim_field": "regime_I_n_boxes" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_I_band.n_boxes_pass", "claim_field": "regime_I_n_boxes_pass" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_I_band.all_boxes_pass", "claim_field": "regime_I_all_boxes_pass" },
+        { "source_id": "g5_loc_band_repaired", "json_path": "gap2_continuous_band_enclosure.regime_I_band.worst_dUB_per_eps_hi", "claim_field": "regime_I_worst_dUB_per_eps_hi" }
+      ],
+      "open_obligations": [
+        "Regime I [0.8e-11, 1.2e-11] is CONDITIONAL_ON_W97_TW35 (depends on unproved Wave-97 Tw=3.5s tail weight and fails unconditionally under open-loop L_off=26.0 canonical-Q washout bound)."
+      ],
+      "retired_supersessions": [
+        "RET-LOFF22-EPS3E9",
+        "RET-CANONQ-97124E23"
+      ],
+      "notes": "Supersedes RET-LOFF22-EPS3E9 and RET-CANONQ-97124E23. Regime II [1.5e-13, 2.5e-13] passes 20/20 boxes unconditionally with repaired rank-1 spectral-projector canonical-Q bound (total loc penalty 4.094e-18 << 1.6077e-17, worst dUB/eps.hi = -3.6224e-5)."
+    },
+    {
+      "claim_id": "CLM-LEAN53-G3CHECK-01",
+      "title": "Lean 4 v4.36.0 module 53 formal rational partition checker verified for W121-T4P-G3-800",
+      "category": "LEAN_FORMAL_CHECKER",
+      "domain": "Fama.RationalPartitionG3 (RationalPartitionG3.lean, 393 lines) applied to G3 domain [9/50, 11/50], dv=1/20000, 800 tiles",
+      "filtration_horizon_scope": "leanprover/lean4:v4.36.0, 32 audited theorems, 7 Lean mutations, 6 Python driver mutations",
+      "quantifier": "formal_kernel",
+      "status": "FORMAL_VERIFIED",
+      "certified_values": {
+        "module_number": 53,
+        "module_file": "RationalPartitionG3.lean",
+        "module_sha256": "cce0c755d308fae03aa4d23c4457bc0bce8c83bd264e1ecb7f7ac05e4334f92a",
+        "toolchain": "leanprover/lean4:v4.36.0",
+        "compile_ok": true,
+        "hygiene_ok": true,
+        "axioms_all_clean": true,
+        "total_theorems": 32,
+        "audited_theorems": 32,
+        "lean_mutations_killed": 7,
+        "lean_mutations_total": 7,
+        "python_driver_source_sha256": "b1ef5d23d8d894c98e1096ebdd1b8e4b038037707c24ef31cb33e444490ac699",
+        "python_driver_n_tiles": 800,
+        "python_driver_checkChain_pass": true,
+        "python_driver_sumWidths": "1/25",
+        "python_driver_gapMeasure": "0/1",
+        "python_driver_worst_tile_index": 217,
+        "python_driver_worst_tile_lo_frac": "3817/20000",
+        "python_driver_worst_tile_hi_frac": "1909/10000",
+        "python_driver_worst_tile_margin_str": "-2.154087429e-11",
+        "python_mutations_killed": 6,
+        "python_mutations_total": 6,
+        "overall_status": "PASS"
+      },
+      "source_bindings": [
+        { "source_id": "lean53_g3check", "json_path": "module_number", "claim_field": "module_number" },
+        { "source_id": "lean53_g3check", "json_path": "module_file", "claim_field": "module_file" },
+        { "source_id": "lean53_g3check", "json_path": "file_stats.sha256", "claim_field": "module_sha256" },
+        { "source_id": "lean53_g3check", "json_path": "toolchain", "claim_field": "toolchain" },
+        { "source_id": "lean53_g3check", "json_path": "compile.ok", "claim_field": "compile_ok" },
+        { "source_id": "lean53_g3check", "json_path": "hygiene.ok", "claim_field": "hygiene_ok" },
+        { "source_id": "lean53_g3check", "json_path": "axioms.all_clean", "claim_field": "axioms_all_clean" },
+        { "source_id": "lean53_g3check", "json_path": "axioms.total_theorems", "claim_field": "total_theorems" },
+        { "source_id": "lean53_g3check", "json_path": "axioms.audited_theorems", "claim_field": "audited_theorems" },
+        { "source_id": "lean53_g3check", "json_path": "lean_mutations.killed", "claim_field": "lean_mutations_killed" },
+        { "source_id": "lean53_g3check", "json_path": "lean_mutations.total", "claim_field": "lean_mutations_total" },
+        { "source_id": "lean53_g3check", "json_path": "python_driver.source_sha256", "claim_field": "python_driver_source_sha256" },
+        { "source_id": "lean53_g3check", "json_path": "python_driver.n_tiles", "claim_field": "python_driver_n_tiles" },
+        { "source_id": "lean53_g3check", "json_path": "python_driver.checkChain_pass", "claim_field": "python_driver_checkChain_pass" },
+        { "source_id": "lean53_g3check", "json_path": "python_driver.sumWidths", "claim_field": "python_driver_sumWidths" },
+        { "source_id": "lean53_g3check", "json_path": "python_driver.gapMeasure", "claim_field": "python_driver_gapMeasure" },
+        { "source_id": "lean53_g3check", "json_path": "python_driver.worst_tile.index", "claim_field": "python_driver_worst_tile_index" },
+        { "source_id": "lean53_g3check", "json_path": "python_driver.worst_tile.lo_frac", "claim_field": "python_driver_worst_tile_lo_frac" },
+        { "source_id": "lean53_g3check", "json_path": "python_driver.worst_tile.hi_frac", "claim_field": "python_driver_worst_tile_hi_frac" },
+        { "source_id": "lean53_g3check", "json_path": "python_driver.worst_tile.max_D_ub_b_str", "claim_field": "python_driver_worst_tile_margin_str" },
+        { "source_id": "lean53_g3check", "json_path": "python_driver.python_mutations_killed", "claim_field": "python_mutations_killed" },
+        { "source_id": "lean53_g3check", "json_path": "python_driver.python_mutations_total", "claim_field": "python_mutations_total" },
+        { "source_id": "lean53_g3check", "json_path": "overall_status", "claim_field": "overall_status" }
+      ],
+      "open_obligations": [],
+      "retired_supersessions": [],
+      "notes": "All 32 theorems use only standard axioms (propext, Quot.sound, Classical.choice). Python driver verifies the exact same canonical_jsonl_sha256 as W121-T4P-G3-800."
+    },
+    {
+      "claim_id": "CLM-G4-FINITEH-160",
+      "title": "T4P-G4 sharp finite-horizon H^2 threshold H_{0,star}*=160 (L_0*=80.0)",
+      "category": "G4_FINITEH_THRESHOLD",
+      "domain": "H_{0,star}*=160 (L_0*=80.0); sharp at H=159 (+1.03010751307057e-9 > 0); zero origin shift r_loc=0",
+      "filtration_horizon_scope": "dps=60, workers=1, exact E_star cross term included, 8347 inner Hessian leaves, OPEN=0",
+      "quantifier": "universal",
+      "status": "CERTIFIED_PASS",
+      "certified_values": {
+        "H0_star_unconditional": 160,
+        "max_outer_D_ub_159_b": "1.03010751307057e-9",
+        "max_outer_D_ub_160_b": "-1.58492297383659e-10",
+        "r_loc": 0,
+        "inflated_lam_min_negH_160_exact": "100.005487617269079",
+        "inflated_leaves": 8347,
+        "inflated_OPEN": 0
+      },
+      "source_bindings": [
+        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.H0_star_unconditional", "claim_field": "H0_star_unconditional" },
+        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.max_outer_D_ub_159_b", "claim_field": "max_outer_D_ub_159_b" },
+        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.max_outer_D_ub_160_b", "claim_field": "max_outer_D_ub_160_b" },
+        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.r_loc", "claim_field": "r_loc" },
+        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.inflated_lam_min_negH_160_exact", "claim_field": "inflated_lam_min_negH_160_exact" },
+        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.inflated_leaves", "claim_field": "inflated_leaves" },
+        { "source_id": "g4_finiteh_160", "json_path": "H2_O3_exact_cross_term.OPEN", "claim_field": "inflated_OPEN" }
+      ],
+      "open_obligations": [],
+      "retired_supersessions": [
+        "RET-H0-STAR-146"
+      ],
+      "notes": "Independently reproduced in wave106-repro-w104-g4 with exact E_star cross term. Supersedes retired RET-H0-STAR-146."
+    },
+    {
+      "claim_id": "CLM-T4PPG3-NCSR-9032",
+      "title": "T4PP-G3 SEC Form N-CSR Broad 90.32% linkage and W133 offline N-CEN/N-PORT-P negative probe",
+      "category": "G3_EMPIRICAL_NCSR",
+      "domain": "205 trusts, 11,688 total Broad rows (10,557 linked = 90.32%), 8,731 Style rows (6,693 linked = 76.66%); 296 cached N-PORT-P XMLs",
+      "filtration_horizon_scope": "Wave 99 merged deterministic linkbase+DOM linkage; Wave 133 offline sandbox probe (0 external HTTP requests)",
+      "quantifier": "partition_exact",
+      "status": "CERTIFIED_PASS",
+      "certified_values": {
+        "n_rows_total": 11688,
+        "broad_w99_merged_linked": 10557,
+        "broad_w99_merged_pct": 90.32,
+        "style_w99_merged_linked": 6693,
+        "style_w99_merged_pct": 76.66,
+        "n_xml_files": 296,
+        "return_info_oth_ind_hits": 0,
+        "nport_p_verdict": "NO",
+        "ncen_verdict": "NO (by SEC form schema)"
+      },
+      "source_bindings": [
+        { "source_id": "g3_ncsr_w99", "json_path": "linkage_summary.n_rows_total", "claim_field": "n_rows_total" },
+        { "source_id": "g3_ncsr_w99", "json_path": "linkage_summary.broad_w99_merged_linked", "claim_field": "broad_w99_merged_linked" },
+        { "source_id": "g3_ncsr_w99", "json_path": "linkage_summary.broad_w99_merged_pct", "claim_field": "broad_w99_merged_pct" },
+        { "source_id": "g3_ncsr_w99", "json_path": "linkage_summary.style_w99_merged_linked", "claim_field": "style_w99_merged_linked" },
+        { "source_id": "g3_ncsr_w99", "json_path": "linkage_summary.style_w99_merged_pct", "claim_field": "style_w99_merged_pct" },
+        { "source_id": "g3_ncen_w133", "json_path": "w61_cached_nport_xml_audit.n_xml_files", "claim_field": "n_xml_files" },
+        { "source_id": "g3_ncen_w133", "json_path": "w61_cached_nport_xml_audit.return_info_oth_ind_hits", "claim_field": "return_info_oth_ind_hits" },
+        { "source_id": "g3_ncen_w133", "json_path": "deterministic_assessment.can_nport_p_resolve_multibench_tsr.verdict", "claim_field": "nport_p_verdict" },
+        { "source_id": "g3_ncen_w133", "json_path": "deterministic_assessment.can_ncen_resolve_multibench_tsr.verdict", "claim_field": "ncen_verdict" }
+      ],
+      "open_obligations": [
+        "W133 offline Item C.3(b)/C.7 assessment confirms N-CEN and N-PORT-P XMLs cannot resolve multi-broad TSR tables to 95%; Form 485BPOS/497 (N-1A Item 4(b)(2)) is the deterministic public SEC path for the 999 multi-broad rows."
+      ],
+      "retired_supersessions": [
+        "RET-BROAD-8875"
+      ],
+      "notes": "Supersedes retired RET-BROAD-8875 (pre-W99 Broad linkage figure). W133 offline probe confirms NO on both N-PORT-P (0/296 othInd) and N-CEN Item C.7 (index funds only)."
+    }
+  ],
+  "retired_claims": [
+    {
+      "retired_id": "RET-H0-STAR-146",
+      "label": "H_0* = 146",
+      "pattern_tokens": [
+        "H_0*=146",
+        "H_0* = 146",
+        "H0*=146",
+        "H0* = 146"
+      ],
+      "reason": "Retired pre-W104/W106 finite-horizon H^2 threshold superseded by CLM-G4-FINITEH-160 (H_{0,star}*=160, L_0*=80.0).",
+      "superseded_by": "CLM-G4-FINITEH-160"
+    },
+    {
+      "retired_id": "RET-BROAD-8875",
+      "label": "Broad 88.75%",
+      "pattern_tokens": [
+        "88.75%",
+        "Broad 88.75",
+        "0.8875"
+      ],
+      "reason": "Retired pre-W99 SEC Form N-CSR Broad linkage figure superseded by CLM-T4PPG3-NCSR-9032 (Broad 90.32%, 10,557/11,688).",
+      "superseded_by": "CLM-T4PPG3-NCSR-9032"
+    },
+    {
+      "retired_id": "RET-LOFF22-EPS3E9",
+      "label": "L_off=22 eps*=3e-9",
+      "pattern_tokens": [
+        "L_off=22",
+        "eps*=3e-9",
+        "L_off=22 eps*=3e-9"
+      ],
+      "reason": "Retired single-point/off-cycle G5 claim superseded by 3-cycle common continuation (L_on_3cyc_clip_rem=132.0, T_ab_3cyc=234.0) and continuous bands.",
+      "superseded_by": "CLM-G5-LOC-BAND-01"
+    },
+    {
+      "retired_id": "RET-COLLAR-IFT-AS-FEAS",
+      "label": "COLLAR_IFT counted as definite-sign FEAS",
+      "pattern_tokens": [
+        "COLLAR_IFT counted as definite-sign",
+        "COLLAR_IFT as definite-sign FEAS",
+        "COLLAR_IFT = FEAS"
+      ],
+      "reason": "COLLAR_IFT (area 1.56273260591724 in v3.2) has not been certified definite-sign FEAS and must never be folded into area_feas or area_definite_sign.",
+      "superseded_by": "CLM-G1-LEDGER-V32"
+    },
+    {
+      "retired_id": "RET-G1-V2-LEDGER",
+      "label": "T4PP-G1 Ledger v2 (w122)",
+      "pattern_tokens": [
+        "0.4984498193639616",
+        "0.9290090017298801"
+      ],
+      "reason": "Superseded by G1 Ledger v3.2 which strictly improves both definite-sign and certified non-open fractions.",
+      "superseded_by": "CLM-G1-LEDGER-V32"
+    },
+    {
+      "retired_id": "RET-G1-V3-LEDGER",
+      "label": "T4PP-G1 Ledger v3 (w127)",
+      "pattern_tokens": [
+        "0.38095890570746527",
+        "0.924820635482847"
+      ],
+      "reason": "Superseded by G1 Ledger v3.2 which strictly improves both definite-sign and certified non-open fractions.",
+      "superseded_by": "CLM-G1-LEDGER-V32"
+    },
+    {
+      "retired_id": "RET-CANONQ-97124E23",
+      "label": "9.7124e-23 as canonical-Q bound",
+      "pattern_tokens": [
+        "9.7124e-23",
+        "9.712432649253795e-23",
+        "9.71243264925379e-23"
+      ],
+      "reason": "Retired W130 canonical-Q drift discrepancy bound falsified by Carbon W135 [P1-G5-1] (omitted open-loop e^{-34a} washout mean shift). Superseded by W143 repaired spectral-projector canonical-Q bound (drift_disc_ab.hi = 2.66916247590468e-18, total loc penalty = 4.093951744620624e-18 << 1.6077e-17).",
+      "superseded_by": "CLM-G5-LOC-BAND-01"
+    }
+  ]
+}

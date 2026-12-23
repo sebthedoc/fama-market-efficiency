@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lean 4 Formal Cores | The Price of Being Right</title>
+  <meta name="description" content="Technical audit summary of the 53-module Lean 4 (v4.36.0) formal verification suite, axiom checks, mutation kills, #43-#53 modules (including patched #43-#46 and #53 RationalPartitionG3.lean), and scope boundaries.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a class="active" href="results.html">Main Results</a>
+        <a href="empirical.html">Empirical Evidence</a>
+        <a href="method.html">How It Was Built</a>
+        <a href="reviews.html">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Technical Results Subpage 3 of 4</p>
+    <h1>Lean 4 Formal Verification Cores</h1>
+    <p class="breadcrumb"><a href="index.html">Overview</a> / <a href="results.html">Main Results</a> / Lean 4 Formal Cores</p>
+    <p class="lead">
+      Machine-checked verification totals under toolchain <code>leanprover/lean4:v4.36.0</code>: 53 historical standalone modules (52 active, incl. patched <code>#43&ndash;#46</code> and <code>#48&ndash;#53</code>), 31,894 historical lines, 1,920/1,920 declarations audited for axiom dependencies via <code>#print axioms</code>, zero errors or warnings, and 196/196 mutation tests killed.
+    </p>
+
+    <nav class="subnav" aria-label="Results subpages">
+      <a href="results.html">All Results (Master)</a>
+      <a href="results-theorems.html">Core Theorems &amp; Dichotomy</a>
+      <a href="results-iv.html">H&sup2; Chaos &amp; IV Certificates</a>
+      <a class="active" href="results-lean.html">Lean 4 Formal Cores</a>
+      <a href="results-empirical.html">Empirical Diagnostics</a>
+    </nav>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-value">53 (52)</div>
+        <div class="stat-label">Historical Lean 4 modules (active count)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">31,894</div>
+        <div class="stat-label">Total lines (31,433 active; 1,516,054 B)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">1,920 / 1,920</div>
+        <div class="stat-label">100.0% declarations audited for axiom dependencies</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">196 / 196</div>
+        <div class="stat-label">Mutations killed (195/195 active)</div>
+      </div>
+    </div>
+
+    <h2>1. Cohort Breakdown (<code>#1&ndash;#53</code>, incl. Patched <code>#43&ndash;#46</code>)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cohort</th>
+            <th class="num">Modules</th>
+            <th class="num">Lines</th>
+            <th class="num">Bytes</th>
+            <th class="num">Thm / Lem</th>
+            <th><code>#print axioms</code></th>
+            <th class="num">Mutations</th>
+            <th class="num">Err / Warn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>All verified (<code>#1&ndash;#53</code>, patched <code>#43&ndash;#46</code>)</strong></td>
+            <td class="num">53</td>
+            <td class="num">31,894</td>
+            <td class="num">1,516,054</td>
+            <td class="num">1,920</td>
+            <td><span class="badge badge-ok">1,920 / 1,920 (100.0%)</span></td>
+            <td class="num">196 / 196</td>
+            <td class="num">0 / 0</td>
+          </tr>
+          <tr>
+            <td>Active (excl. #5)</td>
+            <td class="num">52</td>
+            <td class="num">31,433</td>
+            <td class="num">1,491,967</td>
+            <td class="num">1,897</td>
+            <td><span class="badge badge-ok">1,897 / 1,897 (100.0%)</span></td>
+            <td class="num">195 / 195</td>
+            <td class="num">0 / 0</td>
+          </tr>
+          <tr>
+            <td>Prior core (<code>#1&ndash;#39</code>)</td>
+            <td class="num">39</td>
+            <td class="num">23,739</td>
+            <td class="num">1,131,104</td>
+            <td class="num">1,370 (1,202 / 168)</td>
+            <td><span class="badge badge-ok">1,370 / 1,370 (100.0%)</span></td>
+            <td class="num">114 / 114</td>
+            <td class="num">0 / 0</td>
+          </tr>
+          <tr>
+            <td>Prior additions (<code>#40&ndash;#42</code>)</td>
+            <td class="num">3</td>
+            <td class="num">2,415</td>
+            <td class="num">111,712</td>
+            <td class="num">186 (186 / 0)</td>
+            <td><span class="badge badge-ok">186 / 186 (100.0%)</span></td>
+            <td class="num">14 / 14</td>
+            <td class="num">0 / 0</td>
+          </tr>
+          <tr>
+            <td><strong>Patched <code>#46</code> + <code>#47</code></strong></td>
+            <td class="num">2</td>
+            <td class="num">1,096</td>
+            <td class="num">51,582</td>
+            <td class="num">66</td>
+            <td><span class="badge badge-ok">66 / 66 (100.0%)</span></td>
+            <td class="num">11 / 11</td>
+            <td class="num">0 / 0</td>
+          </tr>
+          <tr>
+            <td><strong>Patched standalone (<code>#43&ndash;#45</code>)</strong></td>
+            <td class="num">3</td>
+            <td class="num">1,709</td>
+            <td class="num">81,834</td>
+            <td class="num">107</td>
+            <td><span class="badge badge-ok">107 / 107 (100.0%)</span></td>
+            <td class="num">18 / 18</td>
+            <td class="num">0 / 0</td>
+          </tr>
+          <tr>
+            <td><strong>Module <code>#48</code></strong></td>
+            <td class="num">1</td>
+            <td class="num">401</td>
+            <td class="num">20,704</td>
+            <td class="num">21</td>
+            <td><span class="badge badge-ok">21 / 21 (100.0%)</span></td>
+            <td class="num">6 / 6</td>
+            <td class="num">0 / 0</td>
+          </tr>
+          <tr>
+            <td><strong>Latest additions (<code>#49&ndash;#52</code>)</strong></td>
+            <td class="num">4</td>
+            <td class="num">2,141</td>
+            <td class="num">101,817</td>
+            <td class="num">138</td>
+            <td><span class="badge badge-ok">138 / 138 (100.0%)</span></td>
+            <td class="num">26 / 26</td>
+            <td class="num">0 / 0</td>
+          </tr>
+          <tr>
+            <td><strong>Module <code>#53</code> (<code>RationalPartitionG3</code>)</strong></td>
+            <td class="num">1</td>
+            <td class="num">393</td>
+            <td class="num">17,301</td>
+            <td class="num">32</td>
+            <td><span class="badge badge-ok">32 / 32 (100.0%)</span></td>
+            <td class="num">7 / 7</td>
+            <td class="num">0 / 0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Permitted Axioms &amp; Mutation Discipline</h2>
+    <div class="mono-block">Toolchain   : leanprover/lean4:v4.36.0
+Axioms only : propext, Classical.choice, Quot.sound
+sorry count : 0
+Disallowed  : 0
+Build state : 0 errors, 0 warnings across all 53 standalone modules (incl. patched #43-#46 and #48-#53)</div>
+    <p>
+      Every module undergoes hypothesis-weakening mutation testing: core assumptions are deliberately deleted or weakened, and the Lean compiler must reject the mutated statement. All <strong>196 / 196</strong> mutations across the combined <code>#1&ndash;#53</code> suite (<strong>195 / 195</strong> active) fail to compile as required.
+    </p>
+
+    <h2>3. Highlighted Latest Modules (<code>#40&ndash;#53</code> &amp; Patched <code>#43&ndash;#46</code>)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th># / Module</th>
+            <th>Core Formalized Content</th>
+            <th>Target / Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>#53 RationalPartitionG3.lean</code></td>
+            <td><code>Fama.RationalPartitionG3</code> (393 lines, 17,301 B, 32/32 axioms, 7/7 Lean mutations killed): exact contiguous rational partition checker (<code>checkChain</code>) with coverage and real-interval soundness (<code>checkChain_enclosure_neg_real</code>), canonical G3 worst-tile <code>[217]</code> and neighbors (<code>216&ndash;218</code>) discharged in Lean, 6 kernel-verified negative witnesses, and Python exact-<code>Fraction</code> mirror confirming <strong>800/800 canonical G3 tiles</strong> (<code>[9/50, 11/50]</code>, <code>gap=0/1</code>, <code>6/6</code> Python mutations rejected; per-tile enclosure of <em>D</em> remains an external hypothesis).</td>
+            <td><code>T4P-G3</code> &middot; <span class="badge badge-ok">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>#52 OddMinimaxCeiling.lean</code></td>
+            <td><code>Fama.OddMinimaxCeiling</code> (564 lines, 25,178 B, 46/46 axioms, 6/6 mutations killed): even/odd 2-point decomposition, Farkas/Neyman&ndash;Pearson bang-bang optimality, budget-functional antitonicity in <em>Z</em><sub>max</sub>, and certified bracket separation around <code>Z<sub>max</sub>* = 226.1283895349761075&hellip;</code>.</td>
+            <td><code>T4P-G1</code> &middot; <span class="badge badge-ok">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>#51 SeriesConsistentCancel.lean</code></td>
+            <td><code>Fama.SeriesConsistentCancel</code> (487 lines, 24,101 B, 33/33 axioms, 6/6 mutations killed): finite group demeaning, exact <code>SERIES-FE</code> benchmark cancellation, zero-width candset LP collapse, non-consistent counterexample, and <code>8/8</code> strictly negative empirical anchors.</td>
+            <td><code>T4PP-G3</code> &middot; <span class="badge badge-ok">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>#50 WhittleKailathChernoff.lean</code></td>
+            <td><code>Fama.WhittleKailathChernoff</code> (577 lines, 27,809 B, 35/35 axioms, 7/7 mutations killed): exact Whittle&ndash;Kailath Chernoff rate <code>e<sub>Q</sub>*</code>, global saddlepoint optimality of <code>&lambda;*</code>, strict monotonicity in <code>|d<sub>1</sub>&minus;d<sub>0</sub>|</code>, and two-sided <code>n<sub>eff</sub><sup>Q</sup>(H;V)</code> asymptotic sandwich.</td>
+            <td><code>T4PP-G2</code> &middot; <span class="badge badge-ok">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>#49 PurePDClawback.lean</code></td>
+            <td><code>Fama.PurePDClawback</code> (513 lines, 24,729 B, 24/24 axioms, 7/7 mutations killed): global degree-2 coercivity of <code>PurePD_1.4_1.29_Z9.2</code>, exact anti-diagonal lower bound, all-3 tangent-score margins, and explicit degree-4 anti-diagonal refutation of prior <code>FQIC</code>.</td>
+            <td><code>T4P-G1</code> &middot; <span class="badge badge-ok">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>#48 ZakaiTheoremCBridge.lean</code></td>
+            <td><code>Fama.ZakaiTheoremCBridge</code> (401 lines, 20,704 B, 21/21 axioms, 6/6 mutations killed): exact Foster&ndash;Lyapunov trace identity &amp; Young optimization, Pythagorean &amp; measure-theoretic <code>L&sup2;</code> MMSE optimality via Mathlib <code>condExp</code>, and Witness&nbsp;5 historical pre-WA rational ordering anchor <code>0.010982692671065901 &lt; 0.0109828038513763</code> (superseded as live bound by the repaired Regime&nbsp;II certificate).</td>
+            <td><code>T4PP-G5</code> &middot; <span class="badge badge-ok">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>#46 PortableKernelInvariance.lean</code> <em>(patched)</em></td>
+            <td><code>Fama.PortableKernelInvariance</code> (patched: 510 lines, 23,537 B, 31/31 axioms, 6/6 mutations killed): derives <code>mark_duality_lb</code> constructively from <code>LinExp</code> (removed from struct), portable invariance squeeze, mark-only &alpha;&lt;0 infeasibility, Gaussian completing-the-square peak, 1D OU scale &amp; 2&times;2 Lyapunov gain-shift Fisher rates, and Witness&nbsp;5 anchors.</td>
+            <td><code>T4PP-G4</code> &middot; <span class="badge badge-ok">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>#47 KalmanGirsanovQuadBridge.lean</code></td>
+            <td><code>Fama.KalmanGirsanovQuadBridge</code> (586 lines, 35/35 axioms, 5/5 mutations killed): verified <code>RatInterval</code> arithmetic, constructive Taylor <code>Real.exp</code> (zero extra axioms), outward-rounded composite quadrature, discrete Euler–Kalman–Girsanov bridge, and 5-term KS-SPDE budget.</td>
+            <td><code>T4PP-G5</code> · <span class="badge badge-ok">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>#43 FullADichotomy.lean</code> <em>(patched)</em></td>
+            <td><code>Fama.FullADichotomy</code> (patched: 581 lines, 44/44 axioms, 6/6 mutations killed; fixes <code>M1</code>, <code>M2</code>): adds <code>&forall; i, 0 &le; L i</code> with valid witness <code>p = (1/25, 24/25)</code>, <code>L = (21, 1/6)</code>, plus <code>curvature_sign_flip</code> and <code>indefinite_score_both_signs_unbounded</code>.</td>
+            <td><code>T4P-G1</code> · <span class="badge badge-ok">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>#44 FiniteHorizonZeroShift.lean</code> <em>(patched)</em></td>
+            <td><code>Fama.FiniteHorizonZeroShift</code> (patched: 601 lines, 34/34 axioms, 6/6 mutations killed; fixes <code>M3</code>): bridges 2D Hessian field <code>hessQuad</code> to radial bound, universally quantified Sylvester check on <code>H2-O2</code> bounds, and certified <code>&lambda;<sub>min</sub> &ge; 100.0055</code> margin.</td>
+            <td><code>T4P-G4</code> · <span class="badge badge-ok">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>#45 DuncanKailathCausal.lean</code> <em>(patched)</em></td>
+            <td><code>Fama.DuncanKailathCausal</code> (patched: 527 lines, 29/29 axioms, 6/6 mutations killed; fixes <code>H1</code>, <code>L4</code>): exact diagonal <code>A = diag(&minus;a, &minus;d(V))</code> Lyapunov system giving <code>i<sub>Q</sub>(1) = 60500/103823 &approx; 0.582722518132</code>, <code>&beta;<sub>1p</sub><sup>causal</sup> = 0.306872826601</code>, and unique interior max <code>m*</code>.</td>
+            <td><code>T4PP-G1/G2</code> · <span class="badge badge-ok">PASS</span></td>
+          </tr>
+          <tr>
+            <td><code>#40 FiniteHorizonH2.lean</code></td>
+            <td>Algebraic and envelope cores underlying finite-horizon [0,&nbsp;<em>H</em>] boundary-layer <em>H</em><sup>2</sup> deterrence bounds.</td>
+            <td><span class="badge badge-ok">Kernel-checked</span></td>
+          </tr>
+          <tr>
+            <td><code>#41 DgpMatchingGap.lean</code></td>
+            <td>&Theta;(1/<em>n</em>) predictable-vs-oracle matching gap, &kappa;&#771;(&nu;&nbsp;<em>n</em>)&nbsp;&rarr;&nbsp;1 convergence, and 9-law CS/Fisher lower bounds.</td>
+            <td><span class="badge badge-ok">Kernel-checked</span></td>
+          </tr>
+          <tr>
+            <td><code>#42 SecondOrderPocket.lean</code></td>
+            <td>Second-order bounded-contract/pocket algebraic identities supporting the full-tape analysis.</td>
+            <td><span class="badge badge-ok">Kernel-checked</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small-note">
+      <span class="badge badge-ok">Compiled</span> Both <code>#46 PortableKernelInvariance.lean</code> and <code>#47 KalmanGirsanovQuadBridge.lean</code> are now standalone-compiled with zero <code>sorry</code>, zero extra axioms, and <code>10/10</code> mutations killed. Full continuous-time KS-SPDE unique ergodicity and geometric mixing remain open analytically.
+    </p>
+
+    <h2>4. What Is Formalized vs. What Remains Prose-Level</h2>
+    <div class="claim-grid">
+      <div class="claim-card">
+        <div class="claim-label now">Machine-checked in Lean 4</div>
+        <ul>
+          <li>Law III strict profit descent and algebraic entry-ceiling cores</li>
+          <li>Local-shading dominance and envelope inequalities</li>
+          <li>2D elliptical Student-<em>t</em> reversal (<em>t</em><sub>5</sub>, <em>t</em><sub>6</sub> infeasibility core)</li>
+          <li>Spectral, eigenvalue, and conditional covariance bounds</li>
+          <li>Logical-dependency graphs connecting sub-lemmas to headline claims</li>
+        </ul>
+      </div>
+      <div class="claim-card">
+        <div class="claim-label">Not yet in Lean 4 (analytic / numerical)</div>
+        <ul>
+          <li>Continuous-time stochastic PDEs and It&ocirc;–HJB PDE verification</li>
+          <li>Fujisaki–Kallianpur–Kunita (FKK) nonlinear filtering theorems</li>
+          <li>Full end-to-end empirical/econometric data pipelines</li>
+          <li>Adaptive multi-dimensional interval-arithmetic quadrature engines</li>
+          <li>Independent human mathematical refereeing (currently zero reports)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Governance note:</strong> Automated Lean&nbsp;4 verification eliminates logical gaps inside the formalized algebraic and structural cores, but it does <em>not</em> automatically validate unformalized continuous-time hypotheses or replace independent human peer review.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><em>The Price of Being Right</em> | Lean 4 Formal Cores</span>
+      <span><a href="results.html">Master Results</a> · <a href="results-theorems.html">Theorems</a> · <a href="results-iv.html">IV Certs</a> · <a href="results-empirical.html">Empirical</a></span>
+    </div>
+  </footer>
+</body>
+</html>

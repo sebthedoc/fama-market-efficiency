@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empirical Diagnostics | The Price of Being Right</title>
+  <meta name="description" content="Technical empirical diagnostics across Kalshi, Polymarket, and SEC EDGAR N-CSR mutual-fund filings, including linkbase linkage coverage, associational within-fund FE slope beta estimates, and exact LP Manski bounds.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a class="active" href="results.html">Main Results</a>
+        <a href="empirical.html">Empirical Evidence</a>
+        <a href="method.html">How It Was Built</a>
+        <a href="reviews.html">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Technical Results Subpage 4 of 4</p>
+    <h1>Empirical Validation &amp; Econometric Diagnostics</h1>
+    <p class="breadcrumb"><a href="index.html">Overview</a> / <a href="results.html">Main Results</a> / Empirical Diagnostics</p>
+    <p class="lead">
+      Detailed sample accounting, confound corrections, SEC <code>N-CSR</code> linkbase verification coverage, and exact causal vs. non-causal interpretation boundaries for all three real-world datasets. For a shorter narrative overview, see <a href="empirical.html">Empirical Evidence</a>.
+    </p>
+
+    <nav class="subnav" aria-label="Results subpages">
+      <a href="results.html">All Results (Master)</a>
+      <a href="results-theorems.html">Core Theorems &amp; Dichotomy</a>
+      <a href="results-iv.html">H&sup2; Chaos &amp; IV Certificates</a>
+      <a href="results-lean.html">Lean 4 Formal Cores</a>
+      <a class="active" href="results-empirical.html">Empirical Diagnostics</a>
+    </nav>
+
+    <h2>1. Prediction Markets: Kalshi &amp; Polymarket</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Setting</th>
+            <th>Sample</th>
+            <th>Diagnostic Metrics</th>
+            <th>Status &amp; Limitations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kalshi</strong> (non-combo event contracts)</td>
+            <td>1,521 events<br>12,841 contracts</td>
+            <td>Mean Brier score <code>0.0289</code>; measurable deviation diagnostic <code>+0.0089</code> (clustered SE <code>0.0016</code>).</td>
+            <td><span class="badge badge-open">Partial</span> Matched historical quote snapshots at T&minus;24h / T&minus;168h remain incomplete.</td>
+          </tr>
+          <tr>
+            <td><strong>Polymarket</strong> (horizon calibration)</td>
+            <td>321 matched events<br>4,374 contracts</td>
+            <td>Brier score falls <strong>30.6%</strong> from T&minus;168h (<code>0.0508</code>) to T&minus;24h (<code>0.0353</code>; <em>p</em>&nbsp;=&nbsp;<code>1.5&times;10<sup>&minus;6</sup></code>).</td>
+            <td><span class="badge badge-ok">Verified</span> Longitudinal within-contract depth panels remain limited.</td>
+          </tr>
+          <tr>
+            <td><strong>Polymarket</strong> (depth slope, corrected)</td>
+            <td>Matched order-book snapshot</td>
+            <td>Original apparent slope <code>+0.4997</code> &rarr; tick-size component <code>+0.4041</code> &rarr; controlled slope <code>+0.1362</code> (<em>p</em>&nbsp;=&nbsp;<code>0.056</code>).</td>
+            <td><span class="badge badge-bad">Earlier claim retracted</span> Discrete tick-size confounding drove most of the raw slope.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="sec-ncsr">2. SEC EDGAR <code>N-CSR</code> Mutual Funds: Complete 205/205 Linkbase Audit (<code>T4PP-G3</code>)</h2>
+    <p>
+      The audited panel spans <strong>205 trusts</strong>, <strong>11,688 broad-matched share-class rows</strong>, and <strong>8,731 style-matched rows across 155 trusts</strong>. All <strong>205/205 hash-verified linkbases</strong> and <strong>139/139 iXBRL DOM-parsed trusts</strong> are audited, with <strong>1,141/1,141 (100.00%) Broad aliases mapped</strong> (0 unmapped); overall <code>T4PP-G3</code> remains <span class="badge badge-open">FAIL / OPEN</span> because Broad (90.32% &lt; 95%) and Style (76.66% &lt; 90%) hit the structural multi-benchmark TSR table ceiling:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Linkage Metric</th>
+            <th class="num">Count</th>
+            <th class="num">Share</th>
+            <th>Breakdown / Scope Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hash-verified linkbases audited</td>
+            <td class="num">205 / 205</td>
+            <td class="num">100.0%</td>
+            <td>183 embedded <code>.xsd</code>, 22 standalone <code>pre.xml</code> / <code>lab.xml</code></td>
+          </tr>
+          <tr>
+            <td>iXBRL DOM-parsed trusts</td>
+            <td class="num">139 / 139</td>
+            <td class="num">100.0%</td>
+            <td>3,507 Broad rows &amp; 3,785 Style rows linked via DOM tables</td>
+          </tr>
+          <tr>
+            <td>Broad rows uniquely linked</td>
+            <td class="num">10,557 / 11,688</td>
+            <td class="num">90.32%</td>
+            <td>Deterministic merged total (+184 vs prior baseline, 0 overlap); <strong>1,131 unlinked</strong></td>
+          </tr>
+          <tr>
+            <td>Style rows uniquely linked</td>
+            <td class="num">6,693 / 8,731</td>
+            <td class="num">76.66%</td>
+            <td>81 trusts 100%-linked, 64 partial, 10 ambiguous, 50 no style; <strong>2,038 unlinked</strong></td>
+          </tr>
+          <tr>
+            <td>Broad alias members mapped</td>
+            <td class="num">1,141 / 1,141</td>
+            <td class="num">100.0%</td>
+            <td>0 unmapped aliases; 999 Broad &amp; 1,084 Style HTML table candsets</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Equity vs. Bond Benchmark Retraction</h2>
+    <ul>
+      <li><strong>Equity-only funds (10Y):</strong> Average <strong>&minus;3.42%</strong> net of fees (<em>t</em>&nbsp;=&nbsp;<code>&minus;9.41</code>), and <strong>&minus;2.50%</strong> gross of fees.</li>
+      <li><strong>Bond-only funds (retracted headline):</strong> The earlier <strong>+1.57%</strong> (10Y) / <strong>+2.50%</strong> (5Y) outperformance figure is <strong>formally retracted</strong> as a benchmark-mismatch artifact.</li>
+      <li><strong>Style-matched vs. broad-index bond means:</strong> Under style-matched benchmarks, bond averages reverse sign to <strong>&minus;1.19%</strong> (1Y), <strong>&minus;0.89%</strong> (5Y), and <strong>&minus;0.53%</strong> (10Y), compared with broad-index averages of <code>+0.92%</code> / <code>+1.95%</code> / <code>+1.45%</code>.</li>
+    </ul>
+
+    <h2>4. Within-Sub-Fund Fixed Effects: Associational Within-Fund FE Slope <em>&beta;</em> &amp; Exact LP Bounds</h2>
+    <p>
+      Replacing trust-level fixed effects (<code>cik</code>) with sub-fund fixed effects (<code>cik, FundName</code>) reduces standard errors by <strong>13&times;&ndash;20&times;</strong>. These slopes measure the <strong>associational within-fund FE slope <em>&beta;</em></strong> (observational, non-causal), they are <em>not</em> causal fee-pass-through estimates. Computing support quantiles strictly on verified linked rows (<code>y<sub>obs</sub>[is_m]</code>) lifts worst-case Manski <code>[P5, P95] &lt; 0</code> from <strong>1/8 &rarr; 3/8</strong>; enclosing HTML <code>&lt;table&gt;</code> candidate-set LP (<code>999/1,131</code> Broad, <code>1,084/2,038</code> Style ambiguous rows; 0 empty sets) lifts row-level bounds to <strong>6/8 &lt; 0</strong>; and <strong>series-consistent common-benchmark LP</strong> reaches <strong>8/8 strictly &lt; 0</strong> (HiGHS cross-check <code>max err = 1.78e-14</code>).
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Mandate &amp; Sample</th>
+            <th class="num">Linked FE <em>&beta;</em></th>
+            <th>Verified <code>[P5, P95]</code></th>
+            <th>Row Candset LP</th>
+            <th>Series-Consist. Pure LP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Broad <code>bond_only</code> 5Y</strong></td>
+            <td class="num"><code>&minus;1.0092</code></td>
+            <td><code>[&minus;1.7280, +0.0352]</code></td>
+            <td><strong><code>[&minus;1.8830, &minus;0.1975]</code></strong></td>
+            <td><strong><code>[&minus;1.2016, &minus;0.8791]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+          </tr>
+          <tr>
+            <td><strong>Broad <code>bond_only</code> 10Y</strong></td>
+            <td class="num"><code>&minus;0.9803</code></td>
+            <td><strong><code>[&minus;1.5427, &minus;0.1835]</code></strong></td>
+            <td><strong><code>[&minus;1.6918, &minus;0.3590]</code></strong></td>
+            <td><strong><code>[&minus;1.2271, &minus;0.8237]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+          </tr>
+          <tr>
+            <td><strong>Broad <code>equity_only</code> 5Y</strong></td>
+            <td class="num"><code>&minus;1.0588</code></td>
+            <td><code>[&minus;2.9025, +0.9034]</code></td>
+            <td><strong><code>[&minus;2.0235, &minus;0.1231]</code></strong></td>
+            <td><strong><code>[&minus;1.3326, &minus;0.8370]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+          </tr>
+          <tr>
+            <td><strong>Broad <code>equity_only</code> 10Y</strong></td>
+            <td class="num"><code>&minus;1.0279</code></td>
+            <td><code>[&minus;2.2211, +0.3510]</code></td>
+            <td><strong><code>[&minus;1.8644, &minus;0.1899]</code></strong></td>
+            <td><strong><code>[&minus;1.2386, &minus;0.8373]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+          </tr>
+          <tr>
+            <td><strong>Style <code>bond_only</code> 5Y</strong></td>
+            <td class="num"><code>&minus;1.0242</code></td>
+            <td><strong><code>[&minus;1.6129, &minus;0.0074]</code></strong></td>
+            <td><strong><code>[&minus;1.6782, &minus;0.1565]</code></strong></td>
+            <td><strong><code>[&minus;1.1842, &minus;0.8472]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+          </tr>
+          <tr>
+            <td><strong>Style <code>bond_only</code> 10Y</strong></td>
+            <td class="num"><code>&minus;0.9881</code></td>
+            <td><strong><code>[&minus;1.5208, &minus;0.1074]</code></strong></td>
+            <td><strong><code>[&minus;1.5526, &minus;0.2608]</code></strong></td>
+            <td><strong><code>[&minus;1.1430, &minus;0.8034]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+          </tr>
+          <tr>
+            <td><strong>Style <code>equity_only</code> 5Y</strong></td>
+            <td class="num"><code>&minus;1.0798</code></td>
+            <td><code>[&minus;4.4130, +2.7937]</code></td>
+            <td><code>[&minus;3.2897, +1.2859]</code></td>
+            <td><strong><code>[&minus;1.5470, &minus;0.5963]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+          </tr>
+          <tr>
+            <td><strong>Style <code>equity_only</code> 10Y</strong></td>
+            <td class="num"><code>&minus;1.0395</code></td>
+            <td><code>[&minus;2.7556, +1.1958]</code></td>
+            <td><code>[&minus;2.6352, +0.6855]</code></td>
+            <td><strong><code>[&minus;1.4766, &minus;0.5883]</code></strong> <span class="badge badge-ok">&lt; 0</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Support &amp; terminology correction:</strong> Earlier drafts mislabeled symmetric outcome-tail-trimmed subsample OLS diagnostics as &ldquo;Lee bounds&rdquo; and computed Manski quantiles over full unlinked arrays containing heuristic rows. Both defects are fixed: quantiles use strictly verified linked rows (<code>y<sub>obs</sub>[is_m]</code>), lifting Manski <code>[P5, P95] &lt; 0</code> to <strong>3/8</strong>; row-level table-candset LP achieves <strong>6/8 &lt; 0</strong>; and series-consistent common-benchmark LP (exact cancellation of common <em>R<sub>b(g)</sub></em> under <code>SERIES-FE</code>) achieves <strong>8/8 strictly &lt; 0</strong> (with hybrid fallback 7/8 &lt; 0).
+    </div>
+
+    <h2>5. Identification Limit &amp; Open Empirical Work</h2>
+    <ul>
+      <li><span class="badge badge-open">Open</span> Residual SEC <code>N-CSR</code> unlinked rows (1,131 Broad / 2,038 Style) sit behind multi-benchmark TSR tables below the 95%/90% single-index thresholds.</li>
+      <li><span class="badge badge-open">Open</span> Overlapping multi-year return windows limit out-of-sample persistence inference.</li>
+      <li><span class="badge badge-open">Open</span> Matched multi-horizon Kalshi quote snapshots and longitudinal Polymarket order-book depth panels.</li>
+      <li><span class="badge badge-open">Open</span> Controlled laboratory market experiments where fundamental variance, research cost, and capacity are directly manipulated.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><em>The Price of Being Right</em> | Empirical Diagnostics</span>
+      <span><a href="results.html">Master Results</a> · <a href="results-theorems.html">Theorems</a> · <a href="results-iv.html">IV Certs</a> · <a href="results-lean.html">Lean 4</a></span>
+    </div>
+  </footer>
+</body>
+</html>

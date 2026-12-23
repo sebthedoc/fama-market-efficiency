@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding 2: Statistical Invisibility (Theorem A) | The Price of Being Right</title>
+  <meta name="description" content="Complete technical chapter on Theorem A: exact zero-KL Brownian order flow, likelihood-ratio clawback margin, exponential decay under delay D, Poisson randomized audits, Whittle-Kailath-Chernoff bounds, Lean 4 verification, and empirical deterrence literature.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="results.html">Main Results</a>
+        <a href="empirical.html">Empirical Evidence</a>
+        <a href="method.html">How It Was Built</a>
+        <a href="reviews.html">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Core Finding 2 of 5 · <a href="index.html">&larr; Overview</a> · <a href="results-theorems.html#theorem-a">Theorems Subpage</a></p>
+    <h1>Public order flow alone can be mathematically blind (Theorem A)</h1>
+    <p class="lead">
+      A common intuition in market surveillance is that sufficiently long, high-frequency order-flow logs inevitably reveal abnormal strategic behavior. In continuous-time equilibrium, however, <strong>Kyle (1985)</strong> and <strong>Back (1992)</strong> already proved that informed equilibrium order flow is a Brownian motion (&ldquo;inconspicuous trading&rdquo;). Building directly on Back (1992), Theorem&nbsp;A proves an exact information-theoretic obstruction beyond equilibrium: under fixed capacity, off-equilibrium dynamic deviations exist whose public order-flow distribution remains <em>identical</em> to obedient trading (exact zero Kullback-Leibler divergence and zero total-variation distance) while retaining positive rent. Any statistical power must therefore come from an external fundamental realization, and that power decays exponentially with observation lag <em>D</em>.
+    </p>
+
+    <nav class="subnav" aria-label="Core findings">
+      <a href="finding-1-competition.html">1. Competition (Law III)</a>
+      <a class="active" href="finding-2-invisibility.html">2. Invisibility (Thm A)</a>
+      <a href="finding-3-collapse.html">3. Collapse (Law IV)</a>
+      <a href="finding-4-tails-and-stealth.html">4. Tails &amp; Stealth</a>
+      <a href="finding-5-verification.html">5. Verification</a>
+    </nav>
+
+    <div class="toc">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#setup">Formal Continuous-Time Model &amp; Witness 5 Parameters</a></li>
+        <li><a href="#theorem-a">Theorem A: Exact Zero-KL / Zero-TV Invisibility Fiber</a></li>
+        <li><a href="#proof">Step-by-Step Proof Architecture</a></li>
+        <li><a href="#decay">Exponential Evidence Decay &amp; Randomized Audits</a></li>
+        <li><a href="#clawback">Deterrence Contract &amp; Certified Multipliers</a></li>
+        <li><a href="#full-a">Universal Odd-&psi; Divergence &amp; Open Full-<em>A</em> Dichotomy</a></li>
+        <li><a href="#lean">Lean 4 Formal Verification</a></li>
+        <li><a href="#empirical">Empirical Deterrence &amp; Camouflage Literature (21 + 28 Studies)</a></li>
+        <li><a href="#scope">Scope Restrictions &amp; Open Questions</a></li>
+      </ol>
+    </div>
+
+    <h2 id="setup">1. Formal Continuous-Time Model &amp; Witness 5 Parameters</h2>
+    <p>
+      In the canonical continuous-time Ornstein-Uhlenbeck (OU) benchmark (denoted Witness&nbsp;5 throughout the theory), the observer watches a public order-flow tape <em>Q</em> consisting of aggregate informed trading plus Brownian noise flow, and optionally observes a delayed noisy mark <em>M<sub>S</sub></em> of the latent fundamental state at lag <em>D</em> (or random inspection time <em>S</em>).
+    </p>
+    <div class="mono-block">Witness 5 structural parameters (80-digit mpmath.iv constants):
+  Mean-reversion rate:      a = 0.3,     prior variance:  &Sigma; = 1.0,    noise vol:  &sigma;<sub>z</sub> = 1.0
+  Trading cost / fee:       k = 0.05,    f = 0.20,        mark noise:  &tau; = 0.10,   v = 0.20
+  Exact IVT root v0:        0.16038434614242882566
+  Communication horizon:    T_comm = 7.5066786645733572128
+  Max linear gain:          w = 0.43672624658702894458
+  Smoothed variance scale:  s_v^2 = 0.11638297872340425532
+  Contraction factor:       rho = 0.954296160877513711  (&lt; 1)
+  L0 domain:                [0.5975262038467769, 0.9506678664573357]
+
+Deterrence &amp; law-shift objects:
+  Obedient probability law:  P<sub>0</sub>   (public order flow Q is standard Brownian motion)
+  Deviation law (policy x):  P<sub>x</sub>   (Radon-Nikodym ratio L<sub>x</sub> = dP<sub>x</sub> / dP<sub>0</sub>)
+  True clawback margin:      D(x; F) := &Delta;G(x) &minus; E<sub>0</sub>[F (L<sub>x</sub> &minus; 1)],  0 &le; F &le; z,  E<sub>0</sub>[F] &le; B(v)
+  Certified budget:          B(0.2) = 0.069676862997311709004
+  Budget reciprocal ceiling: 1 / B(0.2) = 14.3519664488710157</div>
+
+    <h2 id="theorem-a">2. Theorem A: Exact Zero-KL / Zero-TV Invisibility Fiber</h2>
+    <div class="claim-card">
+      <div class="claim-grid">
+        <div>
+          <div class="claim-label">Common intuition (prior result: Back, 1992)</div>
+          <p>More tick data, longer windows, or stronger detectors should eventually separate abnormal informed trading from noise. Yet in continuous-time equilibrium, Kyle (1985) and Back (1992) already established that equilibrium order flow is a Brownian motion (&ldquo;inconspicuous trading&rdquo;).</p>
+        </div>
+        <div>
+          <div class="claim-label now">What Theorem A adds beyond Back (1992)</div>
+          <p>Under fixed capacity in the OU/Brownian benchmark, Theorem&nbsp;A constructs the off-equilibrium deviation fiber <em>x</em> with positive rent on which <code>KL(P<sub>x</sub> || P<sub>0</sub>) = 0</code> and <code>TV(P<sub>x</sub>, P<sub>0</sub>) = 0</code> identically on the public order-flow tape <em>Q</em>, and quantifies the exponential lag decay of delayed mark-based verification.</p>
+        </div>
+      </div>
+    </div>
+    <p>
+      Why is exact zero divergence stronger than &ldquo;small signal-to-noise ratio&rdquo;? When <code>KL = 0</code>, the likelihood ratio <code>L<sub>x</sub></code> equals <code>1</code> almost surely on the entire public filtration <em>F</em><sub>t</sub><sup>Q</sup>. By the Neyman-Pearson lemma, the optimal test operating solely on <em>Q</em> has power exactly equal to its false-alarm rate: no finite or infinite sample of order-flow paths can outperform a coin flip.
+    </p>
+
+    <h2 id="proof">3. Step-by-Step Proof Architecture</h2>
+    <ol>
+      <li><strong>Innovation representation &amp; Girsanov drift condition:</strong> Write the public order-flow process as <code>dQ<sub>t</sub> = u<sub>t</sub> dt + &sigma;<sub>z</sub> dW<sub>t</sub></code>. By the innovation theorem and Girsanov&rsquo;s formula, the induced law of <em>Q</em> on path space matches pure Brownian noise if and only if the predictable conditional mean drift vanishes almost everywhere:
+        <div class="mono-block">E[u<sub>t</sub> | F<sub>t</sub><sup>Q</sup>] = 0   a.s.  &rArr;  KL(P<sub>x</sub><sup>Q</sup> || P<sub>0</sub><sup>Q</sup>) = 0  and  TV(P<sub>x</sub><sup>Q</sup>, P<sub>0</sub><sup>Q</sup>) = 0</div>
+      </li>
+      <li><strong>Constructing the non-trivial null fiber (D01-D03):</strong> Within the feasible space of dynamic strategies obeying the trader&rsquo;s capacity constraint, the conditional-drift constraint defines a non-trivial null fiber. Along this fiber, the trader dynamically offsets the expected order imbalance induced by past information while retaining positive expected rent mediated by price impact &lambda;<sub>t</sub> (<code>InvisibleRentCore.lean</code>).</li>
+      <li><strong>Separation of tape vs. mark channel:</strong> When the tape channel carries strictly zero mutual information (<code>I<sub>Q</sub>(V; t) &equiv; 0</code> at &gamma; = 0), any non-trivial likelihood ratio <code>L<sub>x</sub> &minus; 1</code> must originate exclusively from an independent fundamental realization <em>M<sub>S</sub></em> observed after the fact.</li>
+      <li><strong>Weak-control stability (D02):</strong> Small perturbations around the invisible fiber preserve near-zero distinguishability smoothly, proving the fiber is not an isolated knife-edge artifact of exact equality.</li>
+      <li><strong>True clawback vs. bonus surrogate sign check:</strong> Evaluating the local second-order curvature at the optimal contract <em>F</em><sub>0</sub><sup>*</sup> yields <code>R<sub>X<sub>2</sub><sup>2</sup></sub> &isin; [5.1760528106, 5.1760528113] &gt; 1</code>. Under the true clawback margin, the quadratic term equals <code>[&minus;0.2909742596, &minus;0.2909742596] &lt; 0</code> (strictly aiding local deterrence), overturning the earlier bonus-surrogate sign <code>[+0.2212973966, +0.2212973966] &gt; 0</code>.</li>
+    </ol>
+
+    <h2 id="decay">4. Exponential Evidence Decay &amp; Randomized Audits</h2>
+    <p>
+      Once an observer introduces a delayed noisy mark <em>M<sub>S</sub></em> of the asset&rsquo;s fundamental value to break <em>Q</em>-tape blindness, timing becomes decisive. Because the OU state mean-reverts at rate <em>a</em>, delay <em>D</em> erodes the signal exponentially:
+    </p>
+    <div class="mono-block">Fixed delay D (two-sided sandwich):
+  Pinsker upper bound   &ge;   TV(P<sub>x</sub>, P<sub>0</sub>)   &ge;   sign-test lower bound
+  Critical exponential-tilt scaling  &prop;  D &middot; e<sup>&minus;aD</sup>
+
+Randomized Poisson(&lambda;<sub>aud</sub>) mark schedule:
+  Expected mark-gap factor:  E[1 / (1 + N(S))] = Ein(&lambda;<sub>aud</sub> H) / (&lambda;<sub>aud</sub> H)
+
+Non-invisible Q-tape benchmark (V = 1):
+  Exact Fisher rate:   i<sub>Q</sub>(1) = 60500 / 103823 = 0.582722518132  (Whittle rel. err 2.29&times;10<sup>&minus;51</sup>)
+  Critical horizons:   H*(6) = 4.396590,   H*(10) = 0.964412</div>
+    <p>
+      <strong>Why randomized timing strictly dominates fixed schedules:</strong> Under a deterministic check at lag <em>D</em>, a strategic trader knows precisely when fundamental verification occurs and can concentrate deviations during early windows where mean reversion masks the mark. Randomizing the inspection time removes predictable reversion windows, compressing the enforcement budget required to sustain the same incentive margin.
+    </p>
+
+    <h2 id="clawback">5. Deterrence Contract Benchmarks &amp; Certified Multipliers</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Contract / Benchmark</th>
+            <th>Certified Multiplier / Value</th>
+            <th>Tail Firing Prob. / Ratio</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Naive 3-policy menu</td>
+            <td class="num"><code>0.40</code></td>
+            <td>-</td>
+            <td>Grossly understates required deterrence once stealth grows.</td>
+          </tr>
+          <tr>
+            <td>1-pole shading benchmark</td>
+            <td class="num"><code>z<sub>1pole</sub> = 2.8102042560</code></td>
+            <td>-</td>
+            <td>Closes only the simplest single-exponential deviation.</td>
+          </tr>
+          <tr>
+            <td>Full causal linear <em>H</em><sup>2</sup>(&#x2102;<sub>+</sub>)</td>
+            <td class="num"><code>z<sub>B</sub><sup>*</sup> = 7.64361909970277173</code></td>
+            <td><code>p<sub>0</sub> = 0.009115690105</code><br><code>z<sub>B</sub><sup>*</sup>/B &approx; 109.7</code></td>
+            <td>Optimal linear-Gaussian Pareto frontier within budget <em>B</em>(<em>v</em>).</td>
+          </tr>
+          <tr>
+            <td>Budget reciprocal ceiling</td>
+            <td class="num"><code>1 / B(v) = 14.3519664488710157</code></td>
+            <td>-</td>
+            <td>Becker-type upper limit without bounded-contract structure.</td>
+          </tr>
+          <tr>
+            <td>Baseline contract second moment</td>
+            <td class="num"><code>E[y<sup>2</sup>] = [0.047183293394, 0.047183293395]</code></td>
+            <td><code>R<sub>X<sub>2</sub><sup>2</sup></sub> = 5.176052811</code></td>
+            <td>True clawback quadratic curvature <code>&minus;0.2909742596 &lt; 0</code>.</td>
+          </tr>
+          <tr>
+            <td>Pure <em>H</em><sub>3</sub> chaos lower bound</td>
+            <td class="num"><code>7.7687021113518</code></td>
+            <td>-</td>
+            <td>Nonlinear chaos lifts required deterrence above linear <em>H</em><sup>2</sup>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="full-a">6. Universal Odd-&psi; Divergence &amp; Open Full-<em>A</em> Dichotomy</h2>
+    <p>
+      For any unit-gain <em>e<sub>t</sub></em><sup>0</sup>-damped odd smooth perturbation &psi;&nbsp;&isin;&nbsp;<em>C</em><sub>0</sub><sup>1</sup>(&#8477;), 55-digit <code>mpmath.iv</code> calculations establish universal full-tape divergence:
+    </p>
+    <ul>
+      <li><code>s0_diag_lim = 3.6334173423</code>, <code>s0_anti_lim = &minus;2.5935478778</code>.</li>
+      <li><code>univ_pos_diag = +3.7316700629</code> (leading <code>+3.7317 t<sup>2</sup></code> divergence at <code>g<sub>1</sub> = +1</code>).</li>
+      <li><code>univ_neg_anti = +2.4977127692</code> (leading <code>+2.4977 t<sup>2</sup></code> divergence at profitable shading <code>g<sub>1</sub> = &minus;1</code>).</li>
+      <li><strong>Consequence:</strong> Every unit-gain damped odd perturbation in <em>C</em><sub>0</sub><sup>1</sup>(&#8477;) yields <code>ess sup = +&infin;</code> on the full tape.</li>
+    </ul>
+    <p>
+      Despite that local and linear-Gaussian progress, the global full-<em>A</em> dichotomy audit remains <strong><code>OPEN_NEITHER_BRANCH_CLOSED</code></strong>: neither Branch&nbsp;1A (a single bounded <em>F</em><sup>*</sup>&nbsp;&isin;&nbsp;[0,&nbsp;<em>Z</em><sub>max</sub>] deterring all progressive Novikov-valid <em>x</em>&nbsp;&isin;&nbsp;<em>A</em>) nor Branch&nbsp;1B (a progressive Novikov-valid deviation beating <code>1/B = 14.3519664489</code>) has been closed unconditionally.
+    </p>
+
+    <h2 id="lean">7. Lean 4 Formal Verification</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Lean 4 Module</th>
+            <th>Formalized Content</th>
+            <th>Verified Stats</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>InvisibleRentCore.lean</code></td>
+            <td>Zero-KL / zero-TV Brownian rent identity (D01), weak-control stability (D02).</td>
+            <td>Standard axioms only</td>
+          </tr>
+          <tr>
+            <td><code>#43 FullADichotomy.lean</code> <em>(patched)</em></td>
+            <td>Branch 1A/1B ratio equivalences, <code>curvature_sign_flip</code>, <code>indefinite_score_both_signs_unbounded</code>.</td>
+            <td>581 lines · <code>44/44</code> · <code>6/6</code> muts</td>
+          </tr>
+          <tr>
+            <td><code>#45 DuncanKailathCausal.lean</code> <em>(patched)</em></td>
+            <td>Exact diagonal Lyapunov system yielding <code>i<sub>Q</sub>(1) = 60500/103823</code> and <code>&beta;<sub>1p</sub><sup>causal</sup> = 0.306873</code>.</td>
+            <td>527 lines · <code>29/29</code> · <code>6/6</code> muts</td>
+          </tr>
+          <tr>
+            <td><code>#46 PortableKernelInvariance.lean</code> <em>(patched)</em></td>
+            <td>Constructive <code>mark_duality_lb</code>, mark-only &alpha;&lt;0 infeasibility, 2&times;2 Lyapunov gain-shift rates.</td>
+            <td>510 lines · <code>31/31</code> · <code>6/6</code> muts</td>
+          </tr>
+          <tr>
+            <td><code>#50 WhittleKailathChernoff.lean</code></td>
+            <td>Exact Whittle-Kailath Chernoff rate <code>e<sub>Q</sub>*</code>, saddlepoint optimality, two-sided <code>n<sub>eff</sub><sup>Q</sup>(H;V)</code> sandwich.</td>
+            <td>577 lines · <code>35/35</code> · <code>7/7</code> muts</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="empirical">8. Empirical Deterrence &amp; Camouflage Literature (21 + 28 Studies)</h2>
+    <p>
+      Two verified literature audits connect Theorem&nbsp;A directly to real-world enforcement and microstructure data:
+    </p>
+    <ul>
+      <li><strong>Detection probability &amp; corporate enforcement (<a href="empirical.html#lit-deterrence">21 studies</a>: 10 support, 9 qualify, 2 contradict):</strong>
+        <ul>
+          <li>Dyck, Morse &amp; Zingales (2010, <em>JF</em>) document how weak a single public monitor is: the SEC detects only <strong>6%</strong> of large corporate frauds directly (employees 19%, industry regulators 16%, media 14%, auditors 14%).</li>
+          <li>Dyck, Morse &amp; Zingales (2024, <em>RAS</em>) estimate only <strong>~33%</strong> of frauds are caught overall (~10%/yr commit securities fraud, 1.6%/yr equity cost), implying a baseline Becker multiplier <code>1/p &approx; 3.0&times;</code> even before limited liability and strategic camouflage push it toward <code>z<sub>B</sub><sup>*</sup> = 7.6436</code>.</li>
+          <li>Karpoff, Lee &amp; Martin (2008a, <em>JFQA</em>) find that per $1 inflated, firms lose $0.36 in legal penalties versus $2.71 in reputational loss (a <strong>7.53&times;</strong> ratio; these studies measure corporate enforcement penalties rather than the dimensionless threshold <code>z<sub>B</sub><sup>*</sup> = 7.6436</code>).</li>
+          <li><strong>Key contradictions/qualifications:</strong> Karpoff, Lee &amp; Martin (2008b, <em>JFE</em>) show 93% job loss and 28% criminal charges (4.3-yr avg prison), piercing pure cash-only limited liability. Chan, Chen, Chen &amp; Yu (2015, <em>TAR</em>) show voluntary clawbacks cut accruals manipulation <em>but trigger substitution into harder-to-detect real earnings management</em>, mirroring strategic evasion into concealed dimensions of <em>A</em>.</li>
+        </ul>
+      </li>
+      <li><strong>Stealth order splitting &amp; dark pools (<a href="empirical.html#lit-heavy-tails">28 studies</a>):</strong> Barclay &amp; Warner (1993) report 92.8% of pre-announcement price moves happen in medium-sized trades; Chakravarty (2001) attributes 78-79% to institutions. However, Zhu (2014) <strong>contradicts</strong> any claim that informed traders hide exclusively in dark pools: execution risk forces informed volume onto lit exchanges too, leaving real tapes between strict <code>Q</code>-invisibility and full transparency.</li>
+    </ul>
+
+    <h2 id="scope">9. Scope Restrictions &amp; Open Questions</h2>
+    <ul>
+      <li>Exact <code>KL = TV = 0</code> holds in the continuous-time Gaussian noise-flow model with fixed capacity. Independent external data feeds or cross-venue order books break strict invisibility.</li>
+      <li>Empirical studies corroborate weak single-monitor detection and penalty ratios, but do <em>not</em> directly estimate our exact dimensionless threshold <code>z<sub>B</sub><sup>*</sup> = 7.6436</code>.</li>
+      <li>Full-<em>A</em> closure (<code>T4P-G1</code>) and finite-amplitude Novikov Radon-Nikodym bounds (<code>T4P-G2</code> sub-item 3) remain open pending infinite-dimensional KS-SPDE bounds.</li>
+    </ul>
+
+    <div class="card-grid" style="grid-template-columns:1fr 1fr;">
+      <a class="nav-card" href="finding-1-competition.html">
+        <h3>&larr; Previous: Finding 1 (Law III)</h3>
+        <p>More strategic competitors do not drive prices to perfection.</p>
+      </a>
+      <a class="nav-card" href="finding-3-collapse.html">
+        <h3>Next: Finding 3 (Law IV) &rarr;</h3>
+        <p>Full technical chapter on cubic scaling, fold bifurcation, and contact geometry.</p>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><em>The Price of Being Right</em> | Core Finding 2 (Theorem A)</span>
+      <span><a href="index.html">Overview</a> · <a href="results.html">Main Results</a> · <a href="results-theorems.html">Theorems</a> · <a href="empirical.html#lit-deterrence">Deterrence Lit</a></span>
+    </div>
+  </footer>
+</body>
+</html>

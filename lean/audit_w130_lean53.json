@@ -1,0 +1,305 @@
+{
+  "module_number": 53,
+  "module_file": "RationalPartitionG3.lean",
+  "namespace": "Fama.RationalPartitionG3",
+  "target": "T4P-G3 (W121-T4P-G3-800 rational partition checker)",
+  "timestamp_utc": "2026-12-23T04:58:10.939718+00:00",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "file_stats": {
+    "lines": 393,
+    "bytes": 17301,
+    "sha256": "cce0c755d308fae03aa4d23c4457bc0bce8c83bd264e1ecb7f7ac05e4334f92a"
+  },
+  "compile": {
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "ok": true
+  },
+  "hygiene": {
+    "forbidden_tokens_found": {},
+    "set_option_autoImplicit_false": true,
+    "ok": true
+  },
+  "axioms": {
+    "exit_code": 0,
+    "total_theorems": 32,
+    "audited_theorems": 32,
+    "missing_theorems": [],
+    "disallowed_axioms": {},
+    "all_clean": true,
+    "per_theorem": {
+      "checkChain_iff": [
+        "propext",
+        "Quot.sound"
+      ],
+      "checkChain_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checkChain_nonempty_of_lt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checkChain_sumWidths": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checkChain_gap_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checkChain_all_valid": [
+        "propext",
+        "Quot.sound"
+      ],
+      "checkChain_margins_neg": [
+        "propext",
+        "Quot.sound"
+      ],
+      "checkChain_singleton": [
+        "propext",
+        "Quot.sound"
+      ],
+      "checkChain_append": [
+        "propext",
+        "Quot.sound"
+      ],
+      "checkChain_cover_rat": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checkChain_sound_rat": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checkChain_enclosure_neg_rat": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checkChain_cover_real": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checkChain_sound_real": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "checkChain_enclosure_neg_real": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "g3_domain_lt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "g3_domain_width": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "g3_grid_count": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "worstTile_lt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "worstTile_width": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "worstTile_in_g3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "worstTile_margin_neg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "worstTile_checkChain": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "worstTile_gap_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "worstNeighborhood_checkChain": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "worstTile_enclosure_neg_real": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "reject_missing_tile": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "reject_shifted_endpoint": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "reject_gap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "reject_zero_margin": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "reject_positive_margin": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "reject_swapped_order": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "lean_mutations": {
+    "killed": 7,
+    "total": 7,
+    "all_killed": true,
+    "results": [
+      {
+        "name": "M53_1_missing_tile_allowed",
+        "status": "KILLED",
+        "killed": true,
+        "exit_code": 1,
+        "first_error": "tmpl0dkx_9x.lean:83:17: error: Tactic `subst` failed: did not find equation for eliminating 'h'"
+      },
+      {
+        "name": "M53_2_shifted_endpoint_dropped",
+        "status": "KILLED",
+        "killed": true,
+        "exit_code": 1,
+        "first_error": "tmpv31j61ep.lean:89:17: error: Tactic `cases` failed with a nested error:"
+      },
+      {
+        "name": "M53_3_gap_allowed",
+        "status": "KILLED",
+        "killed": true,
+        "exit_code": 1,
+        "first_error": "tmpflje09vw.lean:90:27: error: Application type mismatch: The argument"
+      },
+      {
+        "name": "M53_4_nonpositive_margin_allowed",
+        "status": "KILLED",
+        "killed": true,
+        "exit_code": 1,
+        "first_error": "tmpj6t90hqc.lean:90:34: error: Application type mismatch: The argument"
+      },
+      {
+        "name": "M53_5_swapped_order_witness",
+        "status": "KILLED",
+        "killed": true,
+        "exit_code": 1,
+        "first_error": "tmp6ivqh4ip.lean:390:2: error: Tactic `left` failed: left tactic works for inductive types with exactly 2 constructors"
+      },
+      {
+        "name": "M53_6_nonpositive_width_allowed",
+        "status": "KILLED",
+        "killed": true,
+        "exit_code": 1,
+        "first_error": "tmpwbzabtgo.lean:90:30: error: Application type mismatch: The argument"
+      },
+      {
+        "name": "M53_7_worst_tile_margin_sign_flipped",
+        "status": "KILLED",
+        "killed": true,
+        "exit_code": 1,
+        "first_error": "tmp_zwc6o8x.lean:313:54: error: unsolved goals"
+      }
+    ]
+  },
+  "python_driver": {
+    "source_file": "wave121-g3-merge-800/g3_800_canonical_tiles.jsonl",
+    "source_sha256": "b1ef5d23d8d894c98e1096ebdd1b8e4b038037707c24ef31cb33e444490ac699",
+    "domain_lo": "9/50",
+    "domain_hi": "11/50",
+    "expected_width": "1/25",
+    "expected_dv": "1/20000",
+    "n_tiles": 800,
+    "checkChain_pass": true,
+    "checkChain_reason": "ok",
+    "sumWidths": "1/25",
+    "gapMeasure": "0/1",
+    "all_uniform_dv": true,
+    "all_margin_neg": true,
+    "worst_tile": {
+      "index": 217,
+      "lo_frac": "3817/20000",
+      "hi_frac": "1909/10000",
+      "width_frac": "1/20000",
+      "max_D_ub_b_str": "-2.154087429e-11",
+      "max_D_ub_b_frac": "-2154087429/100000000000000000000",
+      "strictly_negative": true
+    },
+    "python_mutations_killed": 6,
+    "python_mutations_total": 6,
+    "python_mutations": [
+      {
+        "name": "missing_tile_217",
+        "rejected": true,
+        "reason": "tile[217]: endpoint mismatch a=1909/10000 != cur=3817/20000"
+      },
+      {
+        "name": "shifted_start_endpoint",
+        "rejected": true,
+        "reason": "tile[0]: endpoint mismatch a=18001/100000 != cur=9/50"
+      },
+      {
+        "name": "gap_before_tile_217",
+        "rejected": true,
+        "reason": "tile[217]: endpoint mismatch a=9543/50000 != cur=3817/20000"
+      },
+      {
+        "name": "zero_margin_tile_217",
+        "rejected": true,
+        "reason": "tile[217]: non-negative margin m=0"
+      },
+      {
+        "name": "positive_margin_tile_217",
+        "rejected": true,
+        "reason": "tile[217]: non-negative margin m=1/1000000000000"
+      },
+      {
+        "name": "swapped_order_216_217",
+        "rejected": true,
+        "reason": "tile[216]: endpoint mismatch a=3817/20000 != cur=477/2500"
+      }
+    ],
+    "status": "PASS"
+  },
+  "overall_status": "PASS"
+}

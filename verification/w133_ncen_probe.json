@@ -1,0 +1,1201 @@
+{
+  "schema_version": "1.0.0",
+  "wave": "wave133-t5-ncen-probe",
+  "generated_utc": "2026-12-23T05:13:52.831095+00:00",
+  "read_only_inputs": {
+    "w99_ncsr_205_merged": {
+      "path": "wave99-ncsr-205-merged/w99_ncsr_205_merged.json",
+      "sha256": "516a55a0bb7a29d7eeacd0826b65dfb7bf2ff1e25f5e2d74110e9c9fe3726204"
+    },
+    "w98_multibench": {
+      "path": "wave98-t4ppg3-multibench/w98_multibench.json",
+      "sha256": "6601cbdf6989048adfb646c2d78b2c64867d2cdd7f926a74fccd5e138aa07bbf"
+    },
+    "w103_132_rows": {
+      "path": "wave103-t4ppg3-primary/w103_132_rows.json",
+      "sha256": "e22618f845fafabe62414b1425c7c527ac64ed4e04efdc6a2683e96d05d9e0e3"
+    },
+    "w104_candset_lp": {
+      "path": "wave104-t4ppg3-candset-lp/w104_candset_lp.json",
+      "sha256": "2c25c683c44ca0c05c0e12784412bf222553da555d6dbb6a3fd5c955bbe97d8a"
+    },
+    "w95_fetch_manifest": {
+      "path": "wave95-t4pp-ncsr-205-complete/w95_fetch_manifest.json",
+      "sha256": "2d9e6ded98a0ae3005b5a832a50ee01274f7c90598dbae31901ba49cac02fc28"
+    }
+  },
+  "gap_summary": {
+    "broad": {
+      "total_rows": 11688,
+      "linked_w99": 10557,
+      "linked_pct": 90.3234,
+      "unlinked_rows": 1131,
+      "unlinked_pct": 9.6766,
+      "target_95pct_rows": 11104,
+      "gap_to_95pct_rows": 547,
+      "gap_to_95pct_pp": -4.6766,
+      "unique_ciks": 22,
+      "unique_series_by_name": 77,
+      "unique_classes": 306,
+      "has_series_id_in_w99_row_json": false
+    },
+    "style": {
+      "total_reporting_rows": 8731,
+      "no_style_index_rows": 2957,
+      "linked_w99": 6693,
+      "linked_pct": 76.6579,
+      "unlinked_rows": 2038,
+      "unlinked_pct": 23.3421,
+      "target_90pct_rows": 7858,
+      "gap_to_90pct_rows": 1165,
+      "gap_to_90pct_pp": -13.3421,
+      "unique_ciks": 74,
+      "unique_series_by_name": 232,
+      "unique_classes": 634,
+      "has_series_id_in_w99_row_json": false
+    },
+    "broad_style_overlap": {
+      "shared_unlinked_row_keys": 193,
+      "shared_unlinked_ciks": 14,
+      "union_unlinked_ciks": 82
+    }
+  },
+  "broad_breakdown": {
+    "by_reason": {
+      "dom_table_multi_broad_index(2)": 522,
+      "dom_table_multi_broad_index(3)": 453,
+      "dom_table_no_broad_fact": 132,
+      "dom_table_multi_broad_index(5)": 24
+    },
+    "by_horizon": {
+      "10Y": 353,
+      "1Y": 390,
+      "5Y": 388
+    },
+    "multi_broad_999_w98_nature": {
+      "includes_composite_or_peer_on_broad_axis": 393,
+      "dual_equity_and_bond_broad": 259,
+      "multiple_equity_broad": 205,
+      "other_multi_broad": 84,
+      "multiple_bond_broad": 56,
+      "unmatched": 2
+    },
+    "no_broad_fact_132_w103_category": {
+      "SOLE_ADDITIONAL_INDEX_NO_BROAD_TAG": 85,
+      "MMF_NO_BENCHMARK_IN_TABLE": 21,
+      "MULTI_ADDITIONAL_INDEX_PLUS_UNTAGGED_HTML_INDEX": 20,
+      "MULTI_ADDITIONAL_INDEX_NO_BROAD_TAG": 6
+    },
+    "cumulative_trust_coverage_to_547_rows": {
+      "target_rows_needed": 547,
+      "min_trusts_to_reach_target": 2,
+      "cumulative_rows_covered": 618,
+      "top_trusts": [
+        {
+          "cik": "0001217286",
+          "trust_name": "JPMorgan Trust I",
+          "rows": 444
+        },
+        {
+          "cik": "0000202032",
+          "trust_name": "AIM GROWTH SERIES (INVESCO GROWTH SERIES)",
+          "rows": 174
+        }
+      ]
+    },
+    "all_22_trusts": [
+      {
+        "cik": "0001217286",
+        "trust_name": "JPMorgan Trust I",
+        "unlinked_rows": 444,
+        "share_of_1131_pct": 39.26,
+        "unique_series": 23,
+        "unique_classes": 124,
+        "reasons": {
+          "dom_table_multi_broad_index(2)": 99,
+          "dom_table_multi_broad_index(3)": 345
+        },
+        "horizons": {
+          "1Y": 152,
+          "5Y": 152,
+          "10Y": 140
+        },
+        "ncsr_accession": "0001193125-26-385060",
+        "ncsr_filing_date": "2026-09-08",
+        "has_htm": true
+      },
+      {
+        "cik": "0000202032",
+        "trust_name": "AIM GROWTH SERIES (INVESCO GROWTH SERIES)",
+        "unlinked_rows": 174,
+        "share_of_1131_pct": 15.38,
+        "unique_series": 7,
+        "unique_classes": 44,
+        "reasons": {
+          "dom_table_multi_broad_index(2)": 174
+        },
+        "horizons": {
+          "1Y": 58,
+          "5Y": 58,
+          "10Y": 58
+        },
+        "ncsr_accession": "0001193125-26-092409",
+        "ncsr_filing_date": "2026-03-05",
+        "has_htm": true
+      },
+      {
+        "cik": "0000709364",
+        "trust_name": "ROYCE FUND",
+        "unlinked_rows": 105,
+        "share_of_1131_pct": 9.28,
+        "unique_series": 14,
+        "unique_classes": 35,
+        "reasons": {
+          "dom_table_multi_broad_index(2)": 33,
+          "dom_table_multi_broad_index(3)": 72
+        },
+        "horizons": {
+          "1Y": 35,
+          "5Y": 35,
+          "10Y": 35
+        },
+        "ncsr_accession": "0000949377-26-000010",
+        "ncsr_filing_date": "2026-02-27",
+        "has_htm": true
+      },
+      {
+        "cik": "0000027825",
+        "trust_name": "DELAWARE GROUP INCOME FUNDS",
+        "unlinked_rows": 86,
+        "share_of_1131_pct": 7.6,
+        "unique_series": 3,
+        "unique_classes": 15,
+        "reasons": {
+          "dom_table_multi_broad_index(2)": 86
+        },
+        "horizons": {
+          "1Y": 30,
+          "5Y": 30,
+          "10Y": 26
+        },
+        "ncsr_accession": "0001193125-26-415481",
+        "ncsr_filing_date": "2026-10-06",
+        "has_htm": true
+      },
+      {
+        "cik": "0000763852",
+        "trust_name": "JPMORGAN TRUST II",
+        "unlinked_rows": 75,
+        "share_of_1131_pct": 6.63,
+        "unique_series": 5,
+        "unique_classes": 15,
+        "reasons": {
+          "dom_table_multi_broad_index(5)": 24,
+          "dom_table_multi_broad_index(3)": 36,
+          "dom_table_multi_broad_index(2)": 15
+        },
+        "horizons": {
+          "1Y": 25,
+          "5Y": 25,
+          "10Y": 25
+        },
+        "ncsr_accession": "0001193125-26-385073",
+        "ncsr_filing_date": "2026-09-08",
+        "has_htm": true
+      },
+      {
+        "cik": "0000822977",
+        "trust_name": "GOLDMAN SACHS TRUST",
+        "unlinked_rows": 49,
+        "share_of_1131_pct": 4.33,
+        "unique_series": 3,
+        "unique_classes": 16,
+        "reasons": {
+          "dom_table_no_broad_fact": 49
+        },
+        "horizons": {
+          "1Y": 18,
+          "5Y": 18,
+          "10Y": 13
+        },
+        "ncsr_accession": "0001193125-26-453393",
+        "ncsr_filing_date": "2026-11-09",
+        "has_htm": true
+      },
+      {
+        "cik": "0000357059",
+        "trust_name": "DELAWARE GROUP LIMITED-TERM GOVERNMENT FUNDS",
+        "unlinked_rows": 28,
+        "share_of_1131_pct": 2.48,
+        "unique_series": 1,
+        "unique_classes": 5,
+        "reasons": {
+          "dom_table_multi_broad_index(2)": 28
+        },
+        "horizons": {
+          "1Y": 10,
+          "5Y": 10,
+          "10Y": 8
+        },
+        "ncsr_accession": "0001193125-26-095723",
+        "ncsr_filing_date": "2026-03-06",
+        "has_htm": true
+      },
+      {
+        "cik": "0000736054",
+        "trust_name": "VANGUARD STAR FUNDS",
+        "unlinked_rows": 23,
+        "share_of_1131_pct": 2.03,
+        "unique_series": 2,
+        "unique_classes": 7,
+        "reasons": {
+          "dom_table_multi_broad_index(2)": 3,
+          "dom_table_no_broad_fact": 20
+        },
+        "horizons": {
+          "1Y": 8,
+          "5Y": 8,
+          "10Y": 7
+        },
+        "ncsr_accession": "0001104659-25-125068",
+        "ncsr_filing_date": "2025-12-30",
+        "has_htm": true
+      },
+      {
+        "cik": "0000052136",
+        "trust_name": "Natixis Funds Trust II",
+        "unlinked_rows": 17,
+        "share_of_1131_pct": 1.5,
+        "unique_series": 1,
+        "unique_classes": 4,
+        "reasons": {
+          "dom_table_no_broad_fact": 17
+        },
+        "horizons": {
+          "1Y": 6,
+          "5Y": 6,
+          "10Y": 5
+        },
+        "ncsr_accession": "0001193125-26-091064",
+        "ncsr_filing_date": "2026-03-04",
+        "has_htm": true
+      },
+      {
+        "cik": "0000319676",
+        "trust_name": "Calvert Management Series",
+        "unlinked_rows": 15,
+        "share_of_1131_pct": 1.33,
+        "unique_series": 1,
+        "unique_classes": 3,
+        "reasons": {
+          "dom_table_no_broad_fact": 15
+        },
+        "horizons": {
+          "1Y": 5,
+          "5Y": 5,
+          "10Y": 5
+        },
+        "ncsr_accession": "0001193125-26-081324",
+        "ncsr_filing_date": "2026-02-27",
+        "has_htm": true
+      },
+      {
+        "cik": "0000722885",
+        "trust_name": "Pear Tree Funds",
+        "unlinked_rows": 15,
+        "share_of_1131_pct": 1.33,
+        "unique_series": 2,
+        "unique_classes": 6,
+        "reasons": {
+          "dom_table_multi_broad_index(2)": 15
+        },
+        "horizons": {
+          "1Y": 6,
+          "5Y": 5,
+          "10Y": 4
+        },
+        "ncsr_accession": "0001999371-26-011911",
+        "ncsr_filing_date": "2026-06-02",
+        "has_htm": true
+      },
+      {
+        "cik": "0000357298",
+        "trust_name": "PERMANENT PORTFOLIO FAMILY OF FUNDS",
+        "unlinked_rows": 14,
+        "share_of_1131_pct": 1.24,
+        "unique_series": 2,
+        "unique_classes": 6,
+        "reasons": {
+          "dom_table_multi_broad_index(2)": 14
+        },
+        "horizons": {
+          "1Y": 6,
+          "5Y": 6,
+          "10Y": 2
+        },
+        "ncsr_accession": "0001193125-26-147004",
+        "ncsr_filing_date": "2026-04-08",
+        "has_htm": true
+      },
+      {
+        "cik": "0000034273",
+        "trust_name": "VIRTUS EQUITY TRUST",
+        "unlinked_rows": 13,
+        "share_of_1131_pct": 1.15,
+        "unique_series": 1,
+        "unique_classes": 4,
+        "reasons": {
+          "dom_table_multi_broad_index(2)": 13
+        },
+        "horizons": {
+          "1Y": 5,
+          "5Y": 5,
+          "10Y": 3
+        },
+        "ncsr_accession": "0001193125-26-486893",
+        "ncsr_filing_date": "2026-12-03",
+        "has_htm": true
+      },
+      {
+        "cik": "0000003521",
+        "trust_name": "ALGER FUNDS",
+        "unlinked_rows": 12,
+        "share_of_1131_pct": 1.06,
+        "unique_series": 1,
+        "unique_classes": 2,
+        "reasons": {
+          "dom_table_multi_broad_index(2)": 12
+        },
+        "horizons": {
+          "1Y": 4,
+          "5Y": 4,
+          "10Y": 4
+        },
+        "ncsr_accession": "0001133228-25-014263",
+        "ncsr_filing_date": "2025-12-30",
+        "has_htm": true
+      },
+      {
+        "cik": "0000092751",
+        "trust_name": "ALGER FUNDS II",
+        "unlinked_rows": 12,
+        "share_of_1131_pct": 1.06,
+        "unique_series": 1,
+        "unique_classes": 2,
+        "reasons": {
+          "dom_table_multi_broad_index(2)": 12
+        },
+        "horizons": {
+          "1Y": 4,
+          "5Y": 4,
+          "10Y": 4
+        },
+        "ncsr_accession": "0001133228-25-014258",
+        "ncsr_filing_date": "2025-12-30",
+        "has_htm": true
+      },
+      {
+        "cik": "0000702435",
+        "trust_name": "Meeder Funds",
+        "unlinked_rows": 12,
+        "share_of_1131_pct": 1.06,
+        "unique_series": 1,
+        "unique_classes": 4,
+        "reasons": {
+          "dom_table_no_broad_fact": 12
+        },
+        "horizons": {
+          "1Y": 4,
+          "5Y": 4,
+          "10Y": 4
+        },
+        "ncsr_accession": "0000702435-26-000077",
+        "ncsr_filing_date": "2026-03-06",
+        "has_htm": true
+      },
+      {
+        "cik": "0000916620",
+        "trust_name": "NORTHERN FUNDS",
+        "unlinked_rows": 9,
+        "share_of_1131_pct": 0.8,
+        "unique_series": 3,
+        "unique_classes": 3,
+        "reasons": {
+          "dom_table_no_broad_fact": 6,
+          "dom_table_multi_broad_index(2)": 3
+        },
+        "horizons": {
+          "1Y": 3,
+          "5Y": 3,
+          "10Y": 3
+        },
+        "ncsr_accession": "0002066578-26-001998",
+        "ncsr_filing_date": "2026-06-05",
+        "has_htm": true
+      },
+      {
+        "cik": "0000100334",
+        "trust_name": "AMERICAN CENTURY MUTUAL FUNDS, INC.",
+        "unlinked_rows": 8,
+        "share_of_1131_pct": 0.71,
+        "unique_series": 1,
+        "unique_classes": 3,
+        "reasons": {
+          "dom_table_multi_broad_index(2)": 8
+        },
+        "horizons": {
+          "1Y": 3,
+          "5Y": 3,
+          "10Y": 2
+        },
+        "ncsr_accession": "0000100334-25-000090",
+        "ncsr_filing_date": "2025-12-23",
+        "has_htm": true
+      },
+      {
+        "cik": "0000923184",
+        "trust_name": "MATTHEWS INTERNATIONAL FUNDS",
+        "unlinked_rows": 7,
+        "share_of_1131_pct": 0.62,
+        "unique_series": 2,
+        "unique_classes": 3,
+        "reasons": {
+          "dom_table_multi_broad_index(2)": 7
+        },
+        "horizons": {
+          "1Y": 3,
+          "5Y": 2,
+          "10Y": 2
+        },
+        "ncsr_accession": "0001193125-26-096023",
+        "ncsr_filing_date": "2026-03-06",
+        "has_htm": true
+      },
+      {
+        "cik": "0000076721",
+        "trust_name": "IMPAX FUNDS SERIES TRUST I",
+        "unlinked_rows": 6,
+        "share_of_1131_pct": 0.53,
+        "unique_series": 1,
+        "unique_classes": 2,
+        "reasons": {
+          "dom_table_no_broad_fact": 6
+        },
+        "horizons": {
+          "1Y": 2,
+          "5Y": 2,
+          "10Y": 2
+        },
+        "ncsr_accession": "0000076721-26-000002",
+        "ncsr_filing_date": "2026-02-27",
+        "has_htm": true
+      },
+      {
+        "cik": "0000734383",
+        "trust_name": "VANGUARD SPECIALIZED FUNDS",
+        "unlinked_rows": 4,
+        "share_of_1131_pct": 0.35,
+        "unique_series": 1,
+        "unique_classes": 2,
+        "reasons": {
+          "dom_table_no_broad_fact": 4
+        },
+        "horizons": {
+          "1Y": 2,
+          "5Y": 2
+        },
+        "ncsr_accession": "0001104659-26-036013",
+        "ncsr_filing_date": "2026-03-27",
+        "has_htm": true
+      },
+      {
+        "cik": "0000885709",
+        "trust_name": "PAYDEN & RYGEL INVESTMENT GROUP",
+        "unlinked_rows": 3,
+        "share_of_1131_pct": 0.27,
+        "unique_series": 1,
+        "unique_classes": 1,
+        "reasons": {
+          "dom_table_no_broad_fact": 3
+        },
+        "horizons": {
+          "1Y": 1,
+          "5Y": 1,
+          "10Y": 1
+        },
+        "ncsr_accession": "0001193125-25-337291",
+        "ncsr_filing_date": "2025-12-30",
+        "has_htm": true
+      }
+    ]
+  },
+  "style_breakdown": {
+    "by_reason": {
+      "dom_table_multi_add_index(2)": 1008,
+      "dom_table_no_add_fact": 850,
+      "dom_table_multi_add_index(3)": 70,
+      "no_htm_and_multi_role_table": 59,
+      "linkbase_shared_with_embedded_cid_mismatch(m=False,l=False,r=False)": 45,
+      "dom_table_multi_add_index(4)": 6
+    },
+    "by_horizon": {
+      "10Y": 586,
+      "1Y": 758,
+      "5Y": 694
+    },
+    "cumulative_trust_coverage_to_1165_rows": {
+      "target_rows_needed": 1165,
+      "min_trusts_to_reach_target": 17,
+      "cumulative_rows_covered": 1175,
+      "top_trusts": [
+        {
+          "cik": "0000277751",
+          "trust_name": "JANUS INVESTMENT FUND",
+          "rows": 279
+        },
+        {
+          "cik": "0000202032",
+          "trust_name": "AIM GROWTH SERIES (INVESCO GROWTH SERIES)",
+          "rows": 171
+        },
+        {
+          "cik": "0000004568",
+          "trust_name": "AMERICAN BALANCED FUND",
+          "rows": 74
+        },
+        {
+          "cik": "0000049905",
+          "trust_name": "HARTFORD MUTUAL FUNDS II, INC",
+          "rows": 72
+        },
+        {
+          "cik": "0000050013",
+          "trust_name": "INCOME FUND OF AMERICA",
+          "rows": 63
+        },
+        {
+          "cik": "0000790166",
+          "trust_name": "THRIVENT SERIES FUND INC",
+          "rows": 54
+        },
+        {
+          "cik": "0000806633",
+          "trust_name": "WASATCH FUNDS TRUST",
+          "rows": 51
+        },
+        {
+          "cik": "0000916620",
+          "trust_name": "NORTHERN FUNDS",
+          "rows": 49
+        },
+        {
+          "cik": "0000200489",
+          "trust_name": "MFS SERIES TRUST V",
+          "rows": 48
+        },
+        {
+          "cik": "0001018593",
+          "trust_name": "VIRTUS ASSET TRUST",
+          "rows": 46
+        },
+        {
+          "cik": "0001217286",
+          "trust_name": "JPMorgan Trust I",
+          "rows": 45
+        },
+        {
+          "cik": "0000798244",
+          "trust_name": "MFS SERIES TRUST I",
+          "rows": 42
+        },
+        {
+          "cik": "0000002691",
+          "trust_name": "LORD ABBETT AFFILIATED FUND INC",
+          "rows": 38
+        },
+        {
+          "cik": "0000716788",
+          "trust_name": "LORD ABBETT MID CAP STOCK FUND INC",
+          "rows": 38
+        },
+        {
+          "cik": "0000031266",
+          "trust_name": "Eaton Vance Special Investment Trust",
+          "rows": 36
+        },
+        {
+          "cik": "0000923184",
+          "trust_name": "MATTHEWS INTERNATIONAL FUNDS",
+          "rows": 36
+        },
+        {
+          "cik": "0000711080",
+          "trust_name": "TOUCHSTONE STRATEGIC TRUST",
+          "rows": 33
+        }
+      ]
+    },
+    "top_20_trusts": [
+      {
+        "cik": "0000277751",
+        "trust_name": "JANUS INVESTMENT FUND",
+        "unlinked_rows": 279,
+        "share_of_2038_pct": 13.69,
+        "unique_series": 13,
+        "unique_classes": 80,
+        "reasons": {
+          "dom_table_multi_add_index(2)": 200,
+          "dom_table_no_add_fact": 79
+        },
+        "ncsr_accession": "0000277751-26-000260",
+        "has_htm": true
+      },
+      {
+        "cik": "0000202032",
+        "trust_name": "AIM GROWTH SERIES (INVESCO GROWTH SERIES)",
+        "unlinked_rows": 171,
+        "share_of_2038_pct": 8.39,
+        "unique_series": 7,
+        "unique_classes": 44,
+        "reasons": {
+          "dom_table_multi_add_index(2)": 153,
+          "dom_table_no_add_fact": 18
+        },
+        "ncsr_accession": "0001193125-26-092409",
+        "has_htm": true
+      },
+      {
+        "cik": "0000004568",
+        "trust_name": "AMERICAN BALANCED FUND",
+        "unlinked_rows": 74,
+        "share_of_2038_pct": 3.63,
+        "unique_series": 1,
+        "unique_classes": 21,
+        "reasons": {
+          "dom_table_multi_add_index(2)": 74
+        },
+        "ncsr_accession": "0001193125-26-098064",
+        "has_htm": true
+      },
+      {
+        "cik": "0000049905",
+        "trust_name": "HARTFORD MUTUAL FUNDS II, INC",
+        "unlinked_rows": 72,
+        "share_of_2038_pct": 3.53,
+        "unique_series": 5,
+        "unique_classes": 26,
+        "reasons": {
+          "dom_table_multi_add_index(2)": 27,
+          "dom_table_no_add_fact": 45
+        },
+        "ncsr_accession": "0001193125-26-000420",
+        "has_htm": true
+      },
+      {
+        "cik": "0000050013",
+        "trust_name": "INCOME FUND OF AMERICA",
+        "unlinked_rows": 63,
+        "share_of_2038_pct": 3.09,
+        "unique_series": 1,
+        "unique_classes": 18,
+        "reasons": {
+          "dom_table_multi_add_index(2)": 63
+        },
+        "ncsr_accession": "0001193125-26-408619",
+        "has_htm": true
+      },
+      {
+        "cik": "0000790166",
+        "trust_name": "THRIVENT SERIES FUND INC",
+        "unlinked_rows": 54,
+        "share_of_2038_pct": 2.65,
+        "unique_series": 19,
+        "unique_classes": 19,
+        "reasons": {
+          "dom_table_multi_add_index(3)": 12,
+          "dom_table_multi_add_index(4)": 6,
+          "dom_table_no_add_fact": 12,
+          "dom_table_multi_add_index(2)": 24
+        },
+        "ncsr_accession": "0000790166-26-000059",
+        "has_htm": true
+      },
+      {
+        "cik": "0000806633",
+        "trust_name": "WASATCH FUNDS TRUST",
+        "unlinked_rows": 51,
+        "share_of_2038_pct": 2.5,
+        "unique_series": 12,
+        "unique_classes": 23,
+        "reasons": {
+          "dom_table_multi_add_index(2)": 50,
+          "dom_table_no_add_fact": 1
+        },
+        "ncsr_accession": "0001193125-26-488290",
+        "has_htm": true
+      },
+      {
+        "cik": "0000916620",
+        "trust_name": "NORTHERN FUNDS",
+        "unlinked_rows": 49,
+        "share_of_2038_pct": 2.4,
+        "unique_series": 16,
+        "unique_classes": 17,
+        "reasons": {
+          "dom_table_no_add_fact": 46,
+          "dom_table_multi_add_index(3)": 3
+        },
+        "ncsr_accession": "0002066578-26-001998",
+        "has_htm": true
+      },
+      {
+        "cik": "0000200489",
+        "trust_name": "MFS SERIES TRUST V",
+        "unlinked_rows": 48,
+        "share_of_2038_pct": 2.36,
+        "unique_series": 2,
+        "unique_classes": 13,
+        "reasons": {
+          "dom_table_no_add_fact": 12,
+          "dom_table_multi_add_index(2)": 36
+        },
+        "ncsr_accession": "0001193125-26-473387",
+        "has_htm": true
+      },
+      {
+        "cik": "0001018593",
+        "trust_name": "VIRTUS ASSET TRUST",
+        "unlinked_rows": 46,
+        "share_of_2038_pct": 2.26,
+        "unique_series": 4,
+        "unique_classes": 12,
+        "reasons": {
+          "dom_table_no_add_fact": 46
+        },
+        "ncsr_accession": "0001193125-26-093483",
+        "has_htm": true
+      },
+      {
+        "cik": "0001217286",
+        "trust_name": "JPMorgan Trust I",
+        "unlinked_rows": 45,
+        "share_of_2038_pct": 2.21,
+        "unique_series": 5,
+        "unique_classes": 12,
+        "reasons": {
+          "dom_table_no_add_fact": 45
+        },
+        "ncsr_accession": "0001193125-26-385060",
+        "has_htm": true
+      },
+      {
+        "cik": "0000798244",
+        "trust_name": "MFS SERIES TRUST I",
+        "unlinked_rows": 42,
+        "share_of_2038_pct": 2.06,
+        "unique_series": 4,
+        "unique_classes": 12,
+        "reasons": {
+          "dom_table_no_add_fact": 42
+        },
+        "ncsr_accession": "0000798244-26-000002",
+        "has_htm": true
+      },
+      {
+        "cik": "0000002691",
+        "trust_name": "LORD ABBETT AFFILIATED FUND INC",
+        "unlinked_rows": 38,
+        "share_of_2038_pct": 1.86,
+        "unique_series": 1,
+        "unique_classes": 11,
+        "reasons": {
+          "dom_table_multi_add_index(2)": 38
+        },
+        "ncsr_accession": "0000930413-26-000006",
+        "has_htm": true
+      },
+      {
+        "cik": "0000716788",
+        "trust_name": "LORD ABBETT MID CAP STOCK FUND INC",
+        "unlinked_rows": 38,
+        "share_of_2038_pct": 1.86,
+        "unique_series": 1,
+        "unique_classes": 11,
+        "reasons": {
+          "dom_table_multi_add_index(2)": 38
+        },
+        "ncsr_accession": "0000930413-26-000666",
+        "has_htm": true
+      },
+      {
+        "cik": "0000031266",
+        "trust_name": "Eaton Vance Special Investment Trust",
+        "unlinked_rows": 36,
+        "share_of_2038_pct": 1.77,
+        "unique_series": 2,
+        "unique_classes": 8,
+        "reasons": {
+          "dom_table_multi_add_index(2)": 21,
+          "dom_table_no_add_fact": 15
+        },
+        "ncsr_accession": "0001193125-26-081305",
+        "has_htm": true
+      },
+      {
+        "cik": "0000923184",
+        "trust_name": "MATTHEWS INTERNATIONAL FUNDS",
+        "unlinked_rows": 36,
+        "share_of_2038_pct": 1.77,
+        "unique_series": 12,
+        "unique_classes": 17,
+        "reasons": {
+          "dom_table_no_add_fact": 36
+        },
+        "ncsr_accession": "0001193125-26-096023",
+        "has_htm": true
+      },
+      {
+        "cik": "0000711080",
+        "trust_name": "TOUCHSTONE STRATEGIC TRUST",
+        "unlinked_rows": 33,
+        "share_of_2038_pct": 1.62,
+        "unique_series": 3,
+        "unique_classes": 8,
+        "reasons": {
+          "dom_table_no_add_fact": 12,
+          "dom_table_multi_add_index(2)": 21
+        },
+        "ncsr_accession": "0001104659-26-104257",
+        "has_htm": true
+      },
+      {
+        "cik": "0000088525",
+        "trust_name": "GUGGENHEIM FUNDS TRUST",
+        "unlinked_rows": 32,
+        "share_of_2038_pct": 1.57,
+        "unique_series": 2,
+        "unique_classes": 8,
+        "reasons": {
+          "dom_table_no_add_fact": 32
+        },
+        "ncsr_accession": "0001398344-26-021369",
+        "has_htm": true
+      },
+      {
+        "cik": "0000355437",
+        "trust_name": "DFA INVESTMENT DIMENSIONS GROUP INC",
+        "unlinked_rows": 31,
+        "share_of_2038_pct": 1.52,
+        "unique_series": 13,
+        "unique_classes": 13,
+        "reasons": {
+          "no_htm_and_multi_role_table": 31
+        },
+        "ncsr_accession": "0001133228-26-000256",
+        "has_htm": false
+      },
+      {
+        "cik": "0000019034",
+        "trust_name": "AIM FUNDS GROUP (INVESCO FUNDS GROUP)",
+        "unlinked_rows": 30,
+        "share_of_2038_pct": 1.47,
+        "unique_series": 2,
+        "unique_classes": 8,
+        "reasons": {
+          "dom_table_no_add_fact": 12,
+          "dom_table_multi_add_index(2)": 18
+        },
+        "ncsr_accession": "0001193125-26-092401",
+        "has_htm": true
+      }
+    ]
+  },
+  "w61_cached_nport_xml_audit": {
+    "xml_dir": "wave61-nport-ncsr/raw_xml",
+    "n_xml_files": 296,
+    "n_unique_ciks": 37,
+    "n_files_with_series_or_class_id": 288,
+    "n_unique_series_ids": 200,
+    "n_unique_class_ids": 614,
+    "return_info_oth_ind_hits": 0,
+    "return_info_child_tags_top15": [
+      [
+        "instrMon1",
+        8443
+      ],
+      [
+        "instrMon2",
+        8443
+      ],
+      [
+        "instrMon3",
+        8443
+      ],
+      [
+        "mon1",
+        1274
+      ],
+      [
+        "mon2",
+        1274
+      ],
+      [
+        "mon3",
+        1274
+      ],
+      [
+        "monthlyTotReturn",
+        1223
+      ],
+      [
+        "futureCategory",
+        1213
+      ],
+      [
+        "forwardCategory",
+        1212
+      ],
+      [
+        "swapCategory",
+        1212
+      ],
+      [
+        "optionCategory",
+        1210
+      ],
+      [
+        "warrantCategory",
+        1207
+      ],
+      [
+        "otherCategory",
+        1199
+      ],
+      [
+        "swaptionCategory",
+        1190
+      ],
+      [
+        "monthlyTotReturns",
+        296
+      ]
+    ],
+    "name_designated_index_rule_18f4": {
+      "n_files_with_tag": 34,
+      "n_tags_total": 34,
+      "n_unique_ciks": 10,
+      "overlap_with_ambig_broad_ciks": [
+        "0000052136"
+      ],
+      "overlap_with_ambig_style_ciks": [
+        "0000035348",
+        "0000313850",
+        "0000708950",
+        "0000814679",
+        "0000934563"
+      ],
+      "examples_by_cik": {
+        "0000035315": [
+          "Bloomberg Global Aggregate Credit Ex US Index"
+        ],
+        "0000035348": [
+          "J.P. Morgan GBI-EM Global Diversified Index"
+        ],
+        "0000052136": [
+          "Fund's Securities Portfolio"
+        ],
+        "0000313850": [
+          "Bloomberg Commodity Index Total Return"
+        ],
+        "0000708950": [
+          "60% Russell 1000/ 40% Bloomberg US Agg"
+        ],
+        "0000794105": [
+          "Bloomberg U.S. Treasury Inflation Protected Securities Index"
+        ],
+        "0000814679": [
+          "AST Target Maturity Central Portfolio_Ex Derivatives BM",
+          "Blended Custom Benchmark",
+          "Bloomberg US Gov/Credit: 5-10 Yr Total Return Unhedged USD"
+        ],
+        "0000844779": [
+          "Bloomberg Commodity Index Total Return"
+        ],
+        "0000880268": [
+          "Bloomberg Global Aggregate Bond Index (USD Hedged)",
+          "N/A"
+        ],
+        "0000934563": [
+          "BLOOMBERG U.S. AGGREGATE BOND INDEX",
+          "Bloomberg Barclays U.S. High Yield Ba - 2% Issuer Cap",
+          "MSCI EAFE Index",
+          "MSCI EM Index",
+          "MSCI USA Index"
+        ]
+      },
+      "semantic_note": "SEC Form N-PORT-P <varInfo><fundsDesignatedInfo><nameDesignatedIndex> is the Rule 18f-4 Relative VaR Designated Reference Portfolio, NOT the Form N-CSR TSR oef:BroadBasedIndexAxis regulatory index. Only funds exceeding the limited-derivatives-user exception and electing Relative VaR populate it; values include non-index strings such as \"Fund's Securities Portfolio\"."
+    },
+    "index_basket_info_part_c_derivatives": {
+      "n_files_with_tag": 70,
+      "n_tags_total": 200,
+      "semantic_note": "SEC Form N-PORT-P <descRefInstrmnt><indexBasketInfo> describes derivative positions' underlying reference indexes in Part C, NOT fund benchmarks."
+    },
+    "overlap_with_w99_ambig_broad_ciks": {
+      "n_overlap": 4,
+      "out_of": 22,
+      "ciks": [
+        "0000034273",
+        "0000052136",
+        "0000734383",
+        "0000822977"
+      ]
+    },
+    "overlap_with_w99_ambig_style_ciks": {
+      "n_overlap": 14,
+      "out_of": 74,
+      "ciks": [
+        "0000034273",
+        "0000035348",
+        "0000313850",
+        "0000707823",
+        "0000708950",
+        "0000744822",
+        "0000793769",
+        "0000806633",
+        "0000810902",
+        "0000814679",
+        "0000822977",
+        "0000826473",
+        "0000872323",
+        "0000934563"
+      ]
+    }
+  },
+  "w104_candidate_set_diagnostics": {
+    "broad": {
+      "status_counts": {
+        "has_verified_table_candset": 999,
+        "no_dom_ambig_set": 132
+      },
+      "k_distribution": {
+        "2": 522,
+        "3": 453,
+        "5": 24
+      },
+      "median_return_spread_pp": 5.02,
+      "mean_return_spread_pp": 6.7536,
+      "max_return_spread_pp": 21.04
+    },
+    "style": {
+      "status_counts": {
+        "has_verified_table_candset": 1084,
+        "no_dom_ambig_set": 895,
+        "no_htm_dom": 59
+      },
+      "k_distribution": {
+        "2": 1008,
+        "3": 70,
+        "4": 6
+      },
+      "median_return_spread_pp": 6.32,
+      "mean_return_spread_pp": 5.6983,
+      "max_return_spread_pp": 25.09
+    }
+  },
+  "deterministic_assessment": {
+    "sandbox_network_mode": "offline_sandbox (no external HTTP requests attempted)",
+    "can_nport_p_resolve_multibench_tsr": {
+      "verdict": "NO",
+      "reason": "Empirical audit of 296 cached Form N-PORT-P primary_doc.xml files across 37 CIKs shows 0/296 contain returnInfo/othInd (Part B.5 carries monthly returns only). The only index-name tag in <fundInfo> is <varInfo><fundsDesignatedInfo><nameDesignatedIndex> (34 tags, 10/37 CIKs), which is the SEC Rule 18f-4 Relative VaR Designated Reference Portfolio, NOT the Form N-CSR TSR BroadBasedIndexAxis regulatory benchmark. Part C <indexBasketInfo> names derivative underlying indexes, not fund benchmarks."
+    },
+    "can_ncen_resolve_multibench_tsr": {
+      "verdict": "NO (by SEC form schema)",
+      "reason": "No N-CEN XML files are cached locally in this repository. Under the SEC Form N-CEN XML schema (edgar_ncen), Item C.7 reports tracking error and tracking difference for index funds only; active open-end management companies do NOT report their Form N-1A Item 4(b)(2) / N-CSR TSR oef:BroadBasedIndexAxis primary regulatory benchmark in N-CEN. N-CEN and N-PORT-P XMLs ARE deterministically useful for building the exact ClassId (C000...) <-> SeriesId (S000...) crosswalk (currently absent from W99 row JSON), but they cannot disambiguate which of 2\u20135 BroadBasedIndexAxis members is primary."
+    },
+    "what_public_sec_filing_can_resolve_primary_broad_index": {
+      "recommended_filing": "Form 485BPOS / 497 (N-1A Prospectus Item 4(b)(2) Average Annual Total Returns Table)",
+      "secondary_policy_option": "Explicit external taxonomy classification of composite/peer benchmarks on BroadBasedIndexAxis (e.g., JPMorgan Trust I has 444 remaining Broad rows, mostly composite/peer tagged on Broad axis; note this would be an explicit policy rule, NOT an N-CEN/N-CSR primary-index tag).",
+      "deterministic_path_to_95pct_broad": {
+        "current_w99_broad_linked": 10557,
+        "current_w99_broad_pct": 90.3234,
+        "target_95pct_rows": 11104,
+        "rows_needed": 547,
+        "ceiling_if_all_132_no_broad_resolved": {
+          "linked": 10689,
+          "pct": 91.4528,
+          "reaches_95pct": false,
+          "remaining_shortfall_rows": 415
+        },
+        "ceiling_if_all_999_multi_broad_resolved": {
+          "linked": 11556,
+          "pct": 98.8706,
+          "reaches_95pct": true
+        },
+        "min_trusts_in_multi_broad_to_cross_95pct": {
+          "target_rows_needed": 547,
+          "min_trusts_to_reach_target": 2,
+          "cumulative_rows_covered": 618,
+          "top_trusts": [
+            {
+              "cik": "0001217286",
+              "trust_name": "JPMorgan Trust I",
+              "rows": 444
+            },
+            {
+              "cik": "0000202032",
+              "trust_name": "AIM GROWTH SERIES (INVESCO GROWTH SERIES)",
+              "rows": 174
+            }
+          ]
+        }
+      }
+    },
+    "offline_fetch_and_join_blueprint": {
+      "step_1_series_class_crosswalk": {
+        "source": "SEC EDGAR N-CEN or N-PORT-P XML (https://data.sec.gov/submissions/CIK{cik:010d}.json -> latest N-CEN / NPORT-P primary_doc.xml)",
+        "target_ciks": "22 Broad ambiguous CIKs (82 union w/ Style)",
+        "join_key_local": "class_id (C000...) from w99_ncsr_205_merged.json",
+        "extracted_fields": [
+          "seriesId (S000...)",
+          "seriesName",
+          "classId (C000...)",
+          "className",
+          "isIndexFund (N-CEN C.3)"
+        ],
+        "purpose": "Exact deterministic ClassId -> SeriesId crosswalk (eliminates fuzzy fund_name grouping)",
+        "rate_limit": "SEC-compliant User-Agent header + >= 0.16s delay between requests (<= 6.25 req/s)"
+      },
+      "step_2_ncen_negative_control_check": {
+        "source": "Latest N-CEN XML for top 3 ambiguous Broad CIKs (0001217286 JPMorgan I, 0000202032 Invesco/AIM, 0000709364 Royce)",
+        "verify_fields": [
+          "indexFundInfo / trackingError (Item C.7)",
+          "any broadBasedIndex / benchmark elements"
+        ],
+        "expected_outcome": "Confirm empirically that active funds carry 0 broad-based TSR regulatory index names in N-CEN XML."
+      },
+      "step_3_n1a_485bpos_primary_index_join": {
+        "source": "Form 485BPOS / 497 Prospectus Risk/Return Summary iXBRL (rr: namespace) matching SeriesId (S000...)",
+        "join_key": "(cik, seriesId, classId, endDate, horizon)",
+        "extracted_fields": [
+          "rr:RiskReturnHeading",
+          "rr:AnnualReturnTableTextBlock",
+          "oef:BroadBasedIndexAxis / explicit 'broad-based securities market index' footnote"
+        ],
+        "strict_rule": "Accept only if 485BPOS unambiguously names a single broad-based index matching an existing table candidate return in w104_candset_lp; record exact SHA-256 and quote."
+      }
+    },
+    "existing_partial_id_bounds_w104_summary": {
+      "source": "wave104-t4ppg3-candset-lp/w104_candset_lp.json",
+      "note": "Even without resolving single-index linkage to 95%, Wave 104 exact table-candset LP Manski bounds establish strictly < 0 fee-drag bounds across 6/8 (row candset), 7/8 (series-consistent), and 8/8 (pure candset series-consistent / common-b cancel).",
+      "strictly_below_zero_of_8": {
+        "manski_p5_p95_verified_y_m": 3,
+        "row_candset_lp_fb_p5_p95": 6,
+        "series_consistent_fb_p5_p95": 7,
+        "series_consistent_fb_minmax": 4,
+        "series_consistent_cancel_fb_p5_p95": 8,
+        "pure_candset_row_lp": 6,
+        "pure_candset_series_consistent_lp": 8
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Build artifacts & caches
+.lake/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+
+# Local orchestration / working directories
+wave*/
+.rct-incoming/
+.worktrees/
+tiimi/

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Independent Model Reviews | The Price of Being Right</title>
+  <meta name="description" content="Referee prompt and independent AI senior-referee verdicts and audits (Astra, Carbon, Fable 5.2) on The Price of Being Right.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="results.html">Main Results</a>
+        <a href="empirical.html">Empirical Evidence</a>
+        <a href="method.html">How It Was Built</a>
+        <a class="active" href="reviews.html">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Adversarial AI Refereeing · Prompt &amp; Verdicts</p>
+    <h1>Independent Model Reviews</h1>
+    <p class="lead">
+      To prevent self-congratulation, major editions of the monograph were handed to independent frontier referee models (<strong>Astra</strong>, <strong>Carbon</strong>, and <strong>Fable&nbsp;5.2</strong>) with explicit instructions <em>not</em> to flatter, to separate proved results from open gaps, and to hunt for broken steps. Below is the review prompt and a transparent record of their verdicts and audits.
+    </p>
+
+    <div class="notice">
+      <strong>Important boundary:</strong> These are <strong>AI senior-referee assessments</strong>, <em>not</em> human peer review. The project still has <strong>zero external human peer-referee reports</strong>. We publish the skeptical verdicts openly, including every denial of higher tiers, so readers can inspect the exact criticisms alongside the theorems.
+    </div>
+
+    <h2>Canonical referee prompt for Edition <code>v31.5</code></h2>
+    <p>
+      To make the final <code>v31.5</code> audit round reproducible and comparable across models, every referee in the <code>v31.5</code> round receives the exact prompt below verbatim (stored in <code>reviews/prompts/REFEREE_PROMPT_V315.md</code>, file SHA-256 <code>f8791331d3508bfaa4e8249d788ee402a555c00b79ba7d02769f2bc35e9a838e</code>, block SHA-256 <code>0be8f107b9a1af06be572d1462fc3b5257df56206b992744d60a118f49eddaef</code>). Earlier <code>v26&ndash;v28</code> Tier&nbsp;4 verdicts used <code>ASTRA_MASTER_REVIEW_PROMPT.md</code>, and earlier release audits (Carbon <code>v31</code>, Fable&nbsp;5.2 <code>v31.3</code>, Carbon <code>v31.3</code>) were run prior to standardizing this prompt; they are labeled separately from the identical-prompt <code>v31.5</code> round.
+    </p>
+    <div class="claim-card" style="background:var(--bg); padding:1rem;">
+      <pre style="margin:0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:0.84rem; line-height:1.55;"><code>You are an independent, adversarial senior referee auditing Open Working Monograph Edition v31.5 (&quot;The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency&quot;, 570 pp. = 1 cover + 183 Part I frozen archive commit 58ec4a53 + 386 Part II addendum).
+
+ROLE AND CONSTRAINTS
+- Mode: STRICTLY READ-ONLY on all directories, PDFs, Lean 4 files, registries, docs/, docs_ready/, master, and live site/. Do not edit, rebuild, commit, or push anything.
+- Compute: Zero heavy compute. You may inspect files, extract text, verify checksums, and run lightweight sanity checks only.
+- Framing: This is an open monograph published on GitHub and arXiv as one unified, self-contained package with code, Lean 4 proofs, and logs. Do not recommend splitting it into journal papers or trimming for page limits.
+- Epistemic rule: Do NOT flatter us and do NOT issue a blanket &quot;breakthrough&quot; or &quot;unconditional&quot; label. Never fabricate claims, bounds, or citations. Mark anything you cannot verify directly as UNVERIFIED. Preserve the distinction between [AI-peer-check], [indep-deriv], [Lean], [NUM], and [human-ref].
+- Note: [human-ref] = 0. Your review is an AI senior-referee audit, NOT human peer review.
+
+WHAT TO AUDIT
+
+1. Final v31.5 PDF Monograph (cover, Part I boundary, Part II, manifest, Lean #1-#53)
+   - Verify SHA-256 hashes, page accounting (570 pp. = 1 + 183 + 386), zero LaTeX/text corruption, zero undefined references, and zero /Users/ or file:// leaks.
+   - Check internal consistency across the Cover, Part II summary/status tables, and detailed sections for all T4P-G1..G5 and T4PP-G1..G5 results.
+   - Check Lean 4 suite accounting (#1-#53): 53 historical / 52 active modules (excluding retired #5), 31,894 total lines / 31,433 active lines, 1,920/1,920 declarations axiom-audited, 196/196 mutations killed, 0/0 errors/warnings, restricted strictly to {propext, Classical.choice, Quot.sound}.
+   - Note that Part I (183 pp., frozen commit 58ec4a53) is preserved verbatim; verify that legacy tags in Part I are honestly disclosed and reconciled in Part II rather than misrepresented as newly rewritten.
+
+2. Exact Scopes, Quantifiers, and Wording Safeguards
+   Verify that EVERY item below is stated accurately, without overclaiming, dropping quantifiers, or rounding certified upper bounds in the wrong direction:
+   - T4PP-G1 (2D area-conservation Ledger v3.2 on [0, 1] x [2.05, 30.0], 35 disjoint rects, 0 overlaps, exact area 559/20 = 27.95): 99.0739% non-OPEN must explicitly separate definite-sign 93.4827% (FEAS 80.1820% + INFEAS 13.3007%) from COLLAR_IFT 5.5912% and OPEN 0.9261% (0.258847). Confirm COLLAR_IFT is NOT counted as FEAS and that the analytic tail [0.85, 1.00] x [30.0, inf) stays outside the denominator.
+   - T4PP-G5 (W143 repaired live executable filter-localization and band certificate, mp.iv.dps = 90, w143_g5_loc_band_repaired.json): L_on_tilt = 132.0; confirm the prior W130 canonical-Q drift discrepancy 9.7124e-23 (which omitted the open-loop e^{-34a} canonical-Q washout mean shift) is explicitly retired/superseded and replaced by the strictly more conservative live canonical-Q [a,b] bound drift_disc_ab.hi &lt;= 2.6692e-18 (exact 2.66916247590468e-18), at-a TV &lt;= 1.4248e-18 (exact 1.424789268715944e-18), total loc. penalty &lt;= 4.0940e-18 (exact 4.093951744620624e-18, 3.93x below 1.6077e-17), and UB_W5_L4.hi(2e-13) = 0.0109828038513762880167849 &lt; 0.0109828038513763; confirm STRICT-CS (64,256) and TV_to_CARE 2x algebra fixes are applied. Verify 20/20 contiguous rational subintervals per band with conservatively outward-rounded slopes: Regime II [1.5e-13, 2.5e-13] UNCONDITIONAL 20/20 worst &lt;= -3.622e-5 (exact -3.622407792157998e-5; noting W135 cross-check 2.0339e-18 / -4.8106e-5); Regime I [0.8e-11, 1.2e-11]: 0/20 unconditional, CONDITIONAL_ON_W97_TW35 (depends on Wave-97 T_w = 3.5s tail weight; MUST NOT be labeled unconditional). Check whether discrete archived endpoints are clearly distinguished from repaired W143/W135-corrected values, and flag any overclaim if unformalized prose inequalities are presented as formally proved.
+   - T4P-G3 (continuum certificate): 800/800 PASS on exact [9/50, 11/50] (measure 1/25, gap = 0/1, OPEN = 0, annulus_area = 0, max D_ub.b = -2.154087429e-11) PLUS the conservative 22 duplicate boundary-pair note (822 raw rows deduplicated to 800 canonical tiles; 18 pairs differ in max_D_ub_b; both values archived and the conservative larger upper bound reported; worst tile [0.19085, 0.19090] outside discrepancy strip [0.20100, 0.20190]).
+   - T4P-G2(1) Hotfix 0: audited at dps = 65 (scoped to localized impulse on [0, 1], stationary two-sided observations), z_fin.a = 7.64367770238848146 &gt; z_B* = 7.64361909970277173, margin +5.860e-5 (+5.860268571e-5 with L^2 Cauchy-Schwarz cross-cost and (1+t) Chernoff lower tail).
+   - T4P-G4 (finite-H): repaired unconditional threshold H_{0,star}* = 160 (L_0* = 80.0; H = 159 fails at +9.1683e-10 &gt; 0; r_loc = 0; lam_min &gt;= 100.005488).
+   - T4PP-G3 (empirical N-CSR linkage + W133 probe): merged Broad 90.32% (10,557/11,688; 0/1,141 unmapped; 3/8 verified Manski &lt; 0; 6/8 row LP &lt; 0; common-b LP 7/8 &lt; 0 with [P5, P95] fallback and 8/8 &lt; 0 pure / unrestricted cancellation) PLUS the W133 offline honest NO on Form N-CEN Item C.3(b) (NOT Item C.7): 0/296 returnInfo/othInd tags in cached Form N-PORT-P XMLs (37 CIKs), and schema-based note only (no N-CEN XML fetched) that Item C.3(b) reports tracking difference for index funds only; zero-heuristic ceiling without separate Form 485BPOS/497 prospectus parsing.
+   - T4PP-G4 (bounded clawback &amp; Pareto): F_{H^2}* deters 2p_max_defl by 1,009.4x dG; MUST NOT claim bounded clawback vs. 1/B is refuted. Check Szego dual (dv_sm &gt;= -0.0143127, dG &lt;= +0.0303224) and confirm random-P / simultaneous minimax stay tagged [OPEN].
+   - Lean #53 scope wording (RationalPartitionG3.lean): confirm the text says Lean #53 proves partition-checker soundness (checkChain_iff, checkChain_enclosure_neg_real) under explicit external per-tile enclosure hypotheses and discharges worst tile 217 ([3817/20000, 1909/10000]) and tiles 216-218 in Lean, while the 800/800 canonical tiles are checked by the exact-Fraction Python mirror (check_g3_800_lean.py), NOT evaluated inside Lean itself.
+   - [human-ref] = 0: confirm zero external human peer review is stated plainly everywhere and never implied.
+
+3. claims_registry_v32.json and docs_ready/ Consistency
+   - Inspect claims_registry_v32.json (including CLM-G4-FINITEH-160 and CLM-T4PPG3-NCSR-9032, corrected superseded_by links for RET-H0-STAR-146 and RET-BROAD-8875, retired 9.7124e-23 G5 drift bound, SHA-256 verification, and open_obligations). Check for any version drift (e.g., whether Ledger v3.2 vs. v3.1 numbers or repaired G5/Lean #53 open obligations match v31.5).
+   - Inspect the staged docs_ready/ companion site for:
+     * 0 stale numbers (e.g., 569 pp., 385-page addendum, 47 modules, H_0* = 146, pre-v3.2 98.785% / 93.377% / 1.215%, 88.75%, retired 9.7124e-23, v31.2/v31.3/v31.4 presented as current).
+     * 0 overclaims (no UNCONDITIONAL_PASS, no Regime I labeled unconditional, no blanket &quot;Tier 4 Verified&quot; / &quot;VERIFIED TODAY&quot; without edition attribution).
+     * 0 /Users/ or file:// leaks.
+     * 0 internal wave tags (wave NN / Waves NN) in public-facing pages.
+     * Honest attribution of Back (1992) / Kyle (1985) and prior AI reviews (differentiating pre-canonical audits from this v31.5 round).
+
+REQUIRED OUTPUT STRUCTURE (exact headings, no omissions)
+
+## Verdict
+One exact token only on the first line: READY_TO_PUBLISH | READY_WITH_MINOR_FIXES | HOLD
+Follow with 2-4 concise sentences justifying the verdict.
+
+## P0/P1/P2 Findings Table
+| ID | Priority | File / Page / Line | Exact Issue | Concrete Fix | Verification Needed |
+|---|---|---|---|---|---|
+(Use P0 = release blocker / mathematical or factual falsehood, P1 = substantive scope/consistency/rounding defect, P2 = minor/cosmetic hygiene. If none in a category, state so explicitly.)
+
+## Verified Claims Check
+Concise table confirming each audited item above (PDF/Lean totals, T4P-G1..G5, T4PP-G1..G5, W133 N-CEN Item C.3(b), Lean #53, [human-ref]=0, claims_registry_v32.json, docs_ready/) as PASS, PASS_WITH_QUALIFICATION, FAIL, or UNVERIFIED with the exact evidence checked.
+
+## Remaining Honest Limits
+Bullet list of genuinely open mathematical, empirical, formalization, and review limits (including [human-ref] = 0, unformalized prose inequalities, Wave-97 T_w = 3.5s tail weight behind Regime I, partial-ID/regulatory ceilings, and any [OPEN] goals).
+
+## Top-3 Post-Release Note
+Exactly 3 prioritized, concrete items for post-v31.5 work (theory, formalization, or empirical follow-up).</code></pre>
+    </div>
+
+    <h2>Historical prompt (<code>v26&ndash;v28</code> Tier&nbsp;4 verdicts)</h2>
+    <p>
+      The following prompt (adapted from <code>ASTRA_MASTER_REVIEW_PROMPT.md</code>; minor punctuation adapted for web style without em-dashes) was used to enforce strict skepticism and separate evidence types:
+    </p>
+    <div class="claim-card" style="background:var(--bg); font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:0.86rem; line-height:1.55; white-space:pre-wrap;">You are a skeptical senior referee reviewing the attached monograph.
+
+This work is <strong>not</strong> being submitted to a traditional journal, it will be published openly on <strong>GitHub and arXiv as one unified, self-contained monograph</strong> (with code, Lean 4 proofs, and verification logs). Do not recommend splitting it for page limits. Our goal is a <strong>Tier 4 scientific breakthrough</strong>. Do not flatter us, and do not hand out a blanket "breakthrough" label.
+
+Distinguish strictly between <code>[AI-peer-check]</code>, <code>[indep-deriv]</code>, <code>[Lean]</code> (noting any gap between the Lean statement and the economic claim), <code>[NUM]</code>, and <code>[human-ref]</code>. Mark anything you cannot verify directly as <code>UNVERIFIED</code>.
+
+Return four concise, technical sections:
+
+1. <strong>Tiered Significance Scorecard:</strong> Identify the main contributions yourself from the PDF and grade each separately (Novelty, Rigor, Generality, Formalization Fidelity: 1–10) plus a Tier:
+   - <strong>Tier 1:</strong> Incremental / packaging
+   - <strong>Tier 2:</strong> Solid top-field contribution
+   - <strong>Tier 3:</strong> Major advance
+   - <strong>Tier 4:</strong> Genuine breakthrough (changes how specialists think about the field)
+   Compare honestly against the closest prior literature.
+
+2. <strong>Audit &amp; Breakthrough Check:</strong> Point out any hidden assumptions, broken steps, contradictions, overclaims, or Lean-fidelity gaps. State bluntly which results (if any) reach Tier 3/4, which do not, and why.
+
+3. <strong>Blueprint to Reach Tier 4:</strong> Tell us what is missing and give a prioritized, concrete plan for turning this into a genuine Tier 4 breakthrough (proof barriers, sharper/more general theorems, decisive falsification tests, and formalization priorities).
+
+4. <strong>Actionable Fix List:</strong> Return a table we can hand straight back to our team:
+   <code>ID | Priority (P0 / P1 / P2) | Page / Section | Exact Issue | Concrete Fix | Verification Needed</code></div>
+
+    <h2>Summary of the latest verdicts</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model &amp; Edition</th>
+            <th>Date &amp; Size</th>
+            <th>Overall Verdict</th>
+            <th>Key Finding</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Fable 5.2</strong> (<code>v31.3</code> audit)</td>
+            <td>23 Dec 2026 · 570 pp.</td>
+            <td><span class="badge badge-ok">READY_WITH_MINOR_FIXES</span></td>
+            <td>No certified PASS status withdrawn; all numerical certificates reproduced; flagged textual fixes (regulatory citation, Lean scope note, outward rounding labels, companion-site sync, spectral-projector canonical-<em>Q</em> bound, Regime&nbsp;I qualifier) since addressed in <code>v31.5</code>. Not a fresh Tier-4 re-grade; zero human referee.</td>
+          </tr>
+          <tr>
+            <td><strong>Carbon</strong> (<code>v31</code> audit)</td>
+            <td>23 Dec 2026 · v31 edition</td>
+            <td><span class="badge badge-ok">READY_WITH_MINOR_FIXES</span></td>
+            <td>Confirmed manifest integrity, page accounting, and core theorem engines; flagged 3 surgical P1 text/sync fixes (pre-fix threshold, pre-merge linkage wording, G5 status qualifier) and companion-site drift. Not a fresh Tier-4 re-grade; zero human referee.</td>
+          </tr>
+          <tr>
+            <td><strong>Astra</strong> (<code>v28</code>)</td>
+            <td>22 Dec 2026 · 534 pp.</td>
+            <td><span class="badge badge-ok">Tier 4</span> <span class="badge badge-open">4+ / 4++ Denied</span></td>
+            <td>Stationary linear certificate survives the <code>v27</code> challenge (closed at <em>v</em> = 0.18, 0.20, 0.22); nonlinear calculations do not yet bracket the unrestricted game from both sides; physical examples defeat transfer of a universal tail cutoff.</td>
+          </tr>
+          <tr>
+            <td><strong>Carbon</strong> (<code>v27</code>)</td>
+            <td>22 Dec 2026 · 555 pp.</td>
+            <td><span class="badge badge-ok">Tier 4</span> <span class="badge badge-open">4+ / 4++ Denied</span></td>
+            <td>Credits bi-exponential kernel reduction, full-chaos local lower bounds, forensic <code>N-CSR</code> self-correction, and 37-module Lean&nbsp;4 expansion (review-time count); caught the 2D saddle-enclosure gap and proved physical-DGP counterexamples against the reduced-form <em>t</em><sub>5</sub> cliff.</td>
+          </tr>
+          <tr>
+            <td><strong>Carbon</strong> (<code>v26</code>)</td>
+            <td>22 Dec 2026 · 498 pp.</td>
+            <td><span class="badge badge-ok">Tier 4</span> <span class="badge badge-open">4+ / 4++ Denied</span></td>
+            <td>Confirmed the 2D elliptical Student-<em>t</em> reversal (<em>t</em><sub>5</sub>, <em>t</em><sub>6</sub> infeasible; &nu;<sub>crit</sub> = 6.13) and Malliavin–Hermite–Girsanov perturbation results; flagged open global finite-amplitude closure.</td>
+          </tr>
+          <tr>
+            <td><strong>Astra</strong> (<code>v13</code>)</td>
+            <td>Early baseline (pre-<code>v26</code>)</td>
+            <td><span class="badge badge-open">4&times; Tier 3 · 0&times; Tier 4</span></td>
+            <td>Earlier baseline prior to later <code>v26&ndash;v31.5</code> results: retained Law&nbsp;III, Theorem&nbsp;A, contact-geometry scaling, and fixed-schedule evidence decay at Tier&nbsp;3; held release over repeatability checks and reserve accounting.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Astra verdict on Edition <code>v28</code> (highlights)</h2>
+    <div class="claim-card">
+      <div class="claim-title">Overall: Tier 4, neither Tier 4+ nor Tier 4++ established</div>
+      <ul>
+        <li><strong>What survived:</strong> The replacement 80-digit Krawczyk stationarity box closes the old &kappa; enclosure objection for stationary <em>H</em><sup>2</sup> at <em>v</em> = 0.18, 0.20, and 0.22 (coordinate widths below 10<sup>&minus;61</sup>, zero open leaves). The Lean&nbsp;4 audit gap was closed to 1,279/1,279 declarations across 37 modules at the time of the <code>v28</code> review (since expanded in <code>v31.5</code> to 53 modules written / 52 active, 31,894 total lines, 1,920/1,920 declarations axiom-audited, and 196/196 mutations killed).</li>
+        <li><strong>What failed or stayed open:</strong> Nonlinear score calculations (<code>gaussodd</code> / <code>tanh</code>) give convergence diagnostics rather than an outward two-sided bracket on the unrestricted game. Conditional variance alone cannot price a threshold event without higher-order leakage. Physical-DGP examples defeat transfer of a universal tail cutoff without yet proving the complete dynamic dichotomy.</li>
+        <li><strong>Empirical note:</strong> The <code>N-CSR</code> benchmark join showed strong progress (1,151/1,151 on 9 deterministic trusts; 1,151/1,215 including Hartford) and bond style slopes near &minus;1 under fixed effects, supporting a composition explanation, but required rebuilding joins across all 205 trusts using unique class and series IDs.</li>
+        <li><strong>Three explicit priorities for <code>v29</code>:</strong> (1) resolve finiteness of <em>z</em><sub>IC</sub><sup>&Ascr;</sup>(<em>B</em>) across full nonlinear &Ascr;; (2) prove a necessary-and-sufficient participation boundary on each physical law; (3) rebuild unique class/series benchmark joins for all 205 trusts.</li>
+      </ul>
+    </div>
+
+    <h2>Carbon verdict on Edition <code>v27</code> (highlights)</h2>
+    <div class="claim-card">
+      <div class="claim-title">Overall: Tier 4, denies Tier 4+ and Tier 4++ (overall and on every pillar)</div>
+      <ul>
+        <li><strong>Six credited advances within Tier 4 / Tier 3:</strong> Bi-exponential reproducing-kernel reduction; retraction of invalid <code>(4,0)</code>-only bounds and replacement by valid full-Wiener-chaos local lower bounds; closed-form reduced-form path-gated tail dichotomy; all-mode Novikov-valid <code>gaussodd</code> perturbation certification; forensic self-correction of the <code>N-CSR</code> benchmark mismatch and Polymarket matched-horizon panel (&minus;30.6%, <em>p</em> = 1.49&times;10<sup>&minus;6</sup>); and expansion of the Lean&nbsp;4 suite.</li>
+        <li><strong>Decisive catch #1 (against Tier 4+):</strong> Zero finite upper bound below +&infin; is established on nonlinear progressive strategies, and an internal 2D saddle-enclosure defect missed the analytical saddle &kappa;*(&alpha;<sub>B</sub>*) by 4.42&times;10<sup>&minus;23</sup> (subsequently repaired and verified in <code>v28</code>).</li>
+        <li><strong>Decisive catch #2 (against Tier 4++):</strong> Two exact continuous-time counterexamples proved that the reduced-form <em>t</em><sub>5</sub> cliff (<code>0.07157</code>) flips back to <strong>feasible</strong> under both Gaussian–Student convolution (<code>0.02435</code>) and the common scale-mixture DGP (<code>&le; 0.04842</code>).</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <strong>Note on later progress (<code>v27/v28 &rarr; v31.5</code>):</strong> The Tier&nbsp;4 grades above evaluated Editions <code>v27</code> and <code>v28</code> (22&nbsp;Dec&nbsp;2026). Subsequent work expanded Lean&nbsp;4 to <strong>53 modules written (52 active; 31,894 total lines, 1,920/1,920 declarations axiom-audited, 196/196 mutations killed)</strong>, finite-horizon <em>H</em><sup>2</sup> deterrence, physical-DGP threshold analysis (&nu;<sub>crit</sub>(0<sup>+</sup>) = 3.0002), and expanded SEC <code>N-CSR</code> linkbase joins. Independent release audits by <strong>Carbon</strong> (<code>v31</code>, 23&nbsp;Dec&nbsp;2026) and <strong>Fable&nbsp;5.2</strong> (<code>v31.3</code>, 23&nbsp;Dec&nbsp;2026) both returned <code>READY_WITH_MINOR_FIXES</code>, but <strong>no edition has received human peer review and no claim is upgraded to Tier 4+ / 4++ without fresh independent review</strong>.
+    </div>
+
+    <h2>Where this leads next</h2>
+    <p>
+      The full verdict markdown reports remain stored in the repository for direct inspection alongside the proofs and scripts. If you are a mathematician, financial economist, econometrician, or Lean&nbsp;4 specialist and disagree with any grade or claim above, please open an issue on <a href="https://github.com/sebthedoc/fama-market-efficiency/issues">GitHub Issues</a> or write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><em>The Price of Being Right</em> | Independent Model Reviews</span>
+      <span><a href="index.html">Overview</a> · <a href="results.html">Main Results</a> · <a href="empirical.html">Empirical Evidence</a> · <a href="method.html">How It Was Built</a></span>
+    </div>
+  </footer>
+</body>
+</html>

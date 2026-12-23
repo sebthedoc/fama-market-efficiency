@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding 4: Stealth &amp; Heavy Tails | The Price of Being Right</title>
+  <meta name="description" content="Complete technical chapter on multi-pole H^2 stealth, Wiener-chaos enclosures (gaussodd, tanh(0.30), F_chaos*), Krawczyk grids, finite-horizon H_0*=160, channel-dependent heavy-tail cliffs (6.1303 vs 5.2247 vs 3.0002), and empirical tail-index literature.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="results.html">Main Results</a>
+        <a href="empirical.html">Empirical Evidence</a>
+        <a href="method.html">How It Was Built</a>
+        <a href="reviews.html">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Core Finding 4 of 5 · <a href="index.html">&larr; Overview</a> · <a href="results-iv.html">IV Certificates Subpage</a></p>
+    <h1>Simple models fail twice: subtle stealth persists, and heavy-tail cutoffs shift with what you observe</h1>
+    <p class="lead">
+      Testing a mechanism against a single one-parameter deviation creates a dangerous false sense of security. First, expanding into multi-pole linear-Gaussian (<em>H</em><sup>2</sup>(&#x2102;<sub>+</sub>)) and nonlinear Wiener-chaos spaces drives required penalty multipliers up nearly 20&times; (<code>0.40 &rarr; 7.64 &rarr; 8.88</code>) and leaves irreducible second-order curvature even after cancelling odd Hermite modes through <em>H</em><sub>9</sub>. Second, heavy-tail feasibility boundaries shift dramatically with the exact observation channel: <code>&nu;<sub>crit</sub> = 6.130251</code> in the coarsened 2D <em>H</em><sup>2</sup> model, <code>5.224701</code> in the causal terminal Control&nbsp;B filter, and <code>3.000235</code> in the two-sided physical continuous-time OU-DGP.
+    </p>
+
+    <nav class="subnav" aria-label="Core findings">
+      <a href="finding-1-competition.html">1. Competition (Law III)</a>
+      <a href="finding-2-invisibility.html">2. Invisibility (Thm A)</a>
+      <a href="finding-3-collapse.html">3. Collapse (Law IV)</a>
+      <a class="active" href="finding-4-tails-and-stealth.html">4. Tails &amp; Stealth</a>
+      <a href="finding-5-verification.html">5. Verification</a>
+    </nav>
+
+    <div class="toc">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#hierarchy">Complete Stealth &amp; Wiener-Chaos Hierarchy</a></li>
+        <li><a href="#iv-chaos">Outward-Rounded <code>mpmath.iv</code> Chaos Enclosures</a></li>
+        <li><a href="#h2-uniform">Uniform <em>H</em><sup>2</sup>(&#x2102;<sub>+</sub>) Grid &amp; Step 3B/3C Anchor Proofs</a></li>
+        <li><a href="#finite-h">Finite-Horizon [0,&nbsp;<em>H</em>] Deterrence (<em>H</em><sub>0</sub><sup>*</sup> = 160 Sharp)</a></li>
+        <li><a href="#dichotomy">Quadratic-Augmented Scan &amp; Full-<em>A</em> Dichotomy</a></li>
+        <li><a href="#tails">Channel-Dependent Heavy-Tail Phase Transitions</a></li>
+        <li><a href="#empirical">Empirical Tail-Index &amp; Stealth Literature (28 Studies)</a></li>
+        <li><a href="#scope">Self-Corrections &amp; Remaining Open Problems</a></li>
+      </ol>
+    </div>
+
+    <h2 id="hierarchy">1. Complete Stealth &amp; Wiener-Chaos Hierarchy</h2>
+    <p>
+      An informed trader optimizing across the full feasible deviation space <em>A</em> does not restrict to a single exponential pole or a simple mean shift. Spreading deviations across timescales (<em>H</em><sup>2</sup>(&#x2102;<sub>+</sub>)) and shaping outcome tails via odd Hermite polynomials suppresses first-order detectors while leaving positive second-order curvature pockets:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Deviation Class / Strategy Space</th>
+            <th class="num">Certified Value / Interval</th>
+            <th>Key Diagnostics &amp; Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Naive 3-policy menu (earlier baseline)</td>
+            <td class="num"><code>0.40</code></td>
+            <td>Superseded; severely understates deterrence once stealth expands.</td>
+          </tr>
+          <tr>
+            <td>1-pole linear shading</td>
+            <td class="num"><code>2.8102042560</code></td>
+            <td>Closes only a single exponential-decay direction.</td>
+          </tr>
+          <tr>
+            <td>Full causal linear-Gaussian <em>H</em><sup>2</sup>(&#x2102;<sub>+</sub>)</td>
+            <td class="num"><code>7.64361909970277173</code></td>
+            <td>19&times; above 0.40; tail firing prob. <code>p<sub>0</sub> = 0.009115690105</code>.</td>
+          </tr>
+          <tr>
+            <td>Pure-<em>H</em><sub>3</sub> Wiener-chaos lower bound</td>
+            <td class="num"><code>7.7687021113518</code></td>
+            <td>Strict IV lower bound exceeding linear <em>H</em><sup>2</sup>.</td>
+          </tr>
+          <tr>
+            <td>Pointwise odd-Hermite full-chaos anchor</td>
+            <td class="num"><code>7.79284948</code></td>
+            <td>Jensen-safe lower bound <code>7.79</code>.</td>
+          </tr>
+          <tr>
+            <td>Explicit refined <em>F</em><sub>chaos</sub><sup>*</sup> contract</td>
+            <td class="num"><code>[8.8598849394, 8.9011414713]</code></td>
+            <td>Width <code>0.04126</code> (8.2&times; tighter than prior <code>[8.7182, 9.0554]</code>).</td>
+          </tr>
+          <tr>
+            <td>Full-tape odd &psi; &isin; <em>C</em><sub>0</sub><sup>1</sup>(&#8477;) divergence</td>
+            <td class="num"><code>+3.7317 t<sup>2</sup></code> / <code>+2.4977 t<sup>2</sup></code></td>
+            <td><code>ess sup = +&infin;</code> for both <code>g<sub>1</sub>=+1</code> and profitable <code>g<sub>1</sub>=&minus;1</code>.</td>
+          </tr>
+          <tr>
+            <td>Higher odd-Hermite modes (<em>H</em><sub>3</sub>-<em>H</em><sub>9</sub>)</td>
+            <td class="num"><code>24/24</code> modes checked</td>
+            <td>First-order leakage vanishes; 2nd-order curvature pocket stays positive.</td>
+          </tr>
+          <tr>
+            <td>Pointwise-bounded contracts (<code>0 &le; w &le; B</code>)</td>
+            <td class="num"><code>B<sub>lb</sub> &gt; B<sub>W5</sub></code> (9/9 laws)</td>
+            <td>Infeasible across Gaussian, Laplace, Student-<em>t</em><sub>2.5</sub>-<em>t</em><sub>30</sub>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="iv-chaos">2. Outward-Rounded <code>mpmath.iv</code> Chaos Enclosures (<code>T4P-G2</code>: 2/3 + Hotfix&nbsp;0 PASS; full-tape <code>[OPEN]</code>)</h2>
+    <p>
+      All intervals below use strict outward-rounded <code>mpmath.iv</code> (<code>dps = 55</code>), exact positive-term Kummer <code>erf_iv</code> with Mills-ratio guard (<em>x</em>&nbsp;&ge;&nbsp;9), outward-rounded Cholesky positive-definiteness checks, and analytic Parseval/Gaussian tail bounds verified for all odd <em>r</em>&nbsp;=&nbsp;3,&hellip;&nbsp;31:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Target</th>
+            <th>Certified <code>mpmath.iv</code> Interval</th>
+            <th class="num">Width</th>
+            <th>vs. <em>H</em><sup>2</sup> (<code>7.6436</code>)</th>
+            <th>vs. Pure-<em>H</em><sub>3</sub> (<code>7.7687</code>)</th>
+            <th class="num">Leaves</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>gaussodd(R* = 1.84)</code></td>
+            <td><code>[7.7712234118, 7.7760223110]</code></td>
+            <td class="num"><code>0.00480</code></td>
+            <td><span class="badge badge-ok">&ge; +0.12760</span></td>
+            <td><span class="badge badge-ok">&ge; +0.00252</span></td>
+            <td class="num">77,100</td>
+          </tr>
+          <tr>
+            <td><code>tanh(&lambda;* = 0.30)</code></td>
+            <td><strong><code>[7.7693935552, 7.7734766866]</code></strong></td>
+            <td class="num"><code>0.00408</code></td>
+            <td><span class="badge badge-ok">&ge; +0.12577</span></td>
+            <td><span class="badge badge-ok">PASS (+0.00069)</span></td>
+            <td class="num">69,264</td>
+          </tr>
+          <tr>
+            <td><code>F_chaos*</code> (Krawczyk)</td>
+            <td><strong><code>[8.8598849394, 8.9011414713]</code></strong></td>
+            <td class="num"><code>0.04126</code></td>
+            <td><span class="badge badge-ok">&gt; gaussodd UB</span></td>
+            <td><span class="badge badge-ok">PASS (&rho;=0.6602)</span></td>
+            <td class="num">60,324</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small-note">
+      <strong>Krawczyk center for <code>F_chaos*</code>:</strong> <code>(&alpha; = 0.140, &lambda;<sub>m</sub> = 5.40499745, &kappa;<sub>m</sub> = 11.42969959)</code>, initial contraction <code>&rho;<sub>&infin;</sub> = 0.7255</code>, 5-step refined <code>&rho;<sub>final,&infin;</sub> = 0.6602</code> (<code>K<sub>&lambda;</sub> = [5.3981, 5.4117]</code>, <code>K<sub>&kappa;</sub> = [11.4242, 11.4352]</code>). <code>T4P-G2(1)</code> Hotfix&nbsp;0 closes the localized <code>[0, 1]</code> stationary two-sided impulse (<code>[7.64367770, 7.65495186]</code>, <code>dps=65</code>, margin <code>+5.860e-5</code>); cold-start full-tape <code>(Q<sub>[0,H]</sub>, M<sub>S</sub>)</code> finite-amplitude nonlinear LB remains <span class="badge badge-open">[OPEN]</span>.
+    </p>
+
+    <h2 id="h2-uniform">3. Uniform <em>H</em><sup>2</sup>(&#x2102;<sub>+</sub>) Grid &amp; Step 3B/3C Anchor Proofs</h2>
+    <p>
+      Over <em>v</em>&nbsp;&isin;&nbsp;[0.18,&nbsp;0.22], all <strong>41/41</strong> grid points certify with max <code>||I &minus; YJ||<sub>&infin;</sub> = 2.23393&times;10<sup>&minus;33</sup></code> (&lt;&nbsp;1) and Step&nbsp;3A min <code>det(P<sub>x</sub>)<sub>rem</sub> = 8.85608&times;10<sup>&minus;5</sup></code> (&gt;&nbsp;0). At the 5 anchor points, Step&nbsp;3B proves strict negative definiteness of <code>Hess D<sub>ub</sub></code> on <em>r</em>&nbsp;=&nbsp;0.0004 and Step&nbsp;3C proves <code>D<sub>ub</sub> &lt; 0</code> outside <em>r</em>&nbsp;=&nbsp;0.004 with <strong><code>OPEN = 0</code></strong>:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num"><em>v</em></th>
+            <th class="num">HESS Leaves</th>
+            <th class="num">Max <em>H</em><sub>LL</sub></th>
+            <th class="num">Max <em>H</em><sub>II</sub></th>
+            <th class="num">Min det(<em>H</em>)</th>
+            <th class="num">COMP <code>D_NEG</code></th>
+            <th class="num"><code>OPEN</code></th>
+            <th class="num">Max <code>D_ub.b</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num"><code>0.18</code></td>
+            <td class="num">60</td>
+            <td class="num"><code>&minus;535.918</code></td>
+            <td class="num"><code>&minus;449.283</code></td>
+            <td class="num"><code>546.17</code></td>
+            <td class="num">1,439</td>
+            <td class="num">0</td>
+            <td class="num"><code>&minus;2.777e-5</code></td>
+          </tr>
+          <tr>
+            <td class="num"><code>0.19</code></td>
+            <td class="num">128</td>
+            <td class="num"><code>&minus;371.762</code></td>
+            <td class="num"><code>&minus;392.977</code></td>
+            <td class="num"><code>5,110.26</code></td>
+            <td class="num">1,672</td>
+            <td class="num">0</td>
+            <td class="num"><code>&minus;3.651e-6</code></td>
+          </tr>
+          <tr>
+            <td class="num"><code>0.20</code></td>
+            <td class="num">192</td>
+            <td class="num"><code>&minus;283.050</code></td>
+            <td class="num"><code>&minus;341.081</code></td>
+            <td class="num"><code>14,364.40</code></td>
+            <td class="num">1,901</td>
+            <td class="num">0</td>
+            <td class="num"><code>&minus;6.743e-6</code></td>
+          </tr>
+          <tr>
+            <td class="num"><code>0.21</code></td>
+            <td class="num">208</td>
+            <td class="num"><code>&minus;202.729</code></td>
+            <td class="num"><code>&minus;292.549</code></td>
+            <td class="num"><code>1,369.77</code></td>
+            <td class="num">2,243</td>
+            <td class="num">0</td>
+            <td class="num"><code>&minus;3.270e-7</code></td>
+          </tr>
+          <tr>
+            <td class="num"><code>0.22</code></td>
+            <td class="num">256</td>
+            <td class="num"><code>&minus;173.908</code></td>
+            <td class="num"><code>&minus;254.532</code></td>
+            <td class="num"><code>6,957.60</code></td>
+            <td class="num">2,462</td>
+            <td class="num">0</td>
+            <td class="num"><code>&minus;1.100e-6</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small-note">Canonical continuum certificate (<code>T4P-G3</code>): <strong>800 / 800</strong> tiles <strong>PASS</strong> over exact <code>[9/50, 11/50]</code> (<code>gap = 0/1</code>, <code>OPEN = 0</code>, <code>annulus_area = 0</code>, <code>max D<sub>ub</sub>.b = &minus;2.154e-11</code>, SHA-256 <code>b1ef5d23&hellip;490ac699</code>).</p>
+
+    <h2 id="finite-h">4. Finite-Horizon [0,&nbsp;<em>H</em>] Deterrence (<code>T4P-G4</code> <span class="badge badge-ok">PASS</span>)</h2>
+    <ul>
+      <li><strong><code>H2-O1</code> sensitivity quadtree (PASS):</strong> 618 leaves, <code>OPEN = 0</code>; <code>L<sub>var,iv</sub> = [1.5922, 3.4962] &lt; 3.5</code>, <code>L<sub>cov,iv</sub> = [1.3996, 2.9983] &lt; 3.0</code>.</li>
+      <li><strong><code>H2-O2</code> Hessian eigenvalue (PASS):</strong> 8,347 leaves, <code>OPEN = 0</code>; <strong><code>&lambda;<sub>min,iv</sub> = [100.0055, 159.1977]</code></strong>, <code>max H<sub>LL</sub> = &minus;324.068</code>, <code>max H<sub>II</sub> = &minus;325.982</code>, <code>min det(H) = 58,320.49</code>.</li>
+      <li><strong><code>H2-O3</code> sharp finite horizon (PASS):</strong> <strong><code>H<sub>0</sub><sup>*</sup> = 160</code></strong> (<code>L<sub>0</sub><sup>*</sup> = 80.0</code>, <code>r<sub>loc</sub> = 0</code>; <code>H<sub>0,spec</sub>* = 153</code>, <code>H<sub>0,mink</sub>* = 159</code>). At <code>H = 160</code>, <code>max outer D<sub>ub</sub>(160).b = &minus;2.5599&times;10<sup>&minus;10</sup> &lt; 0</code>; at <code>H = 159</code>, it flips positive (<code>+9.168&times;10<sup>&minus;10</sup> &gt; 0</code>), proving sharpness.</li>
+    </ul>
+
+    <h2 id="dichotomy">5. Quadratic-Augmented Scan &amp; Full-<em>A</em> Dichotomy</h2>
+    <p>
+      Scanning quadratic-augmented Branch&nbsp;1A contracts at Witness&nbsp;5 keeps the multiplier pinned at <code>z = 7.6436</code> while pushing curvature <em>R<sub>X2</sub></em> upward and making local true-clawback curvature <em>d</em><sub>2</sub> progressively more negative (aiding local deterrence):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num"><em>&mu;</em><sub>Q</sub></th>
+            <th class="num"><em>&kappa;</em></th>
+            <th class="num"><em>z</em></th>
+            <th class="num"><em>R</em><sub>X2</sub></th>
+            <th class="num">True Clawback <em>d</em><sub>2</sub></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num"><code>0.00</code></td><td class="num"><code>11.0165</code></td><td class="num"><code>7.6436</code></td><td class="num"><code>5.1761</code></td><td class="num"><code>&minus;0.2910</code></td></tr>
+          <tr><td class="num"><code>0.25</code></td><td class="num"><code>11.8282</code></td><td class="num"><code>7.6436</code></td><td class="num"><code>5.5052</code></td><td class="num"><code>&minus;0.3139</code></td></tr>
+          <tr><td class="num"><code>0.50</code></td><td class="num"><code>12.7030</code></td><td class="num"><code>7.6436</code></td><td class="num"><code>5.8135</code></td><td class="num"><code>&minus;0.3354</code></td></tr>
+          <tr><td class="num"><code>1.00</code></td><td class="num"><code>14.6234</code></td><td class="num"><code>7.6436</code></td><td class="num"><code>6.3571</code></td><td class="num"><code>&minus;0.3733</code></td></tr>
+          <tr><td class="num"><code>2.00</code></td><td class="num"><code>19.0063</code></td><td class="num"><code>7.6436</code></td><td class="num"><code>7.1498</code></td><td class="num"><code>&minus;0.4285</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Separately, <code>PurePD_1.4_1.29_Z9.2</code> achieves all-angle positivity (<code>&lambda;<sub>min</sub>(M) = 1.005862 &gt; 1</code>, formalized in Lean&nbsp;4 <code>#49</code>). However, an exact unsigned-<em>L</em><sup>2</sup> Pinsker NO-GO barrier (<code>5.79&times;-43.8&times; |s<sub>1</sub>|</code>) prevents closing Branch&nbsp;1A/1B trivially, leaving <code>T4P-G1</code> at <strong><code>OPEN_NEITHER_BRANCH_CLOSED</code></strong>.
+    </p>
+
+    <h2 id="tails">6. Channel-Dependent Heavy-Tail Phase Transitions</h2>
+    <p>
+      Dropping non-causal future order flow (<em>t &gt; S</em>) removes <strong>87.240891%</strong> of <code>(&beta;<sub>1p</sub><sup>2sided</sup>)<sup>2</sup></code>:
+    </p>
+    <div class="mono-block">Two-sided smoother:      &beta;<sub>1p</sub><sup>2sided</sup>  = 0.859109   &rArr;  &nu;<sub>crit</sub><sup>2s</sup>(0+)   = 3.000235
+Causal CT filter:        &beta;<sub>1p</sub><sup>causal</sup>  = 0.306873   &rArr;  &nu;<sub>crit</sub><sup>term</sup>(0+) = 5.224701   (2.7996&times; drop)
+Coarsened 2D H^2 audit:  (elliptical surrogate)       &rArr;  &nu;<sub>crit</sub><sup>H2</sup>       = 6.130251
+Causal OU convolution:   w<sub>g</sub><sup>W5</sup> = 0.9141,  76/76 boxes FEAS  (1.3942&times; margin vs 12.69&times; two-sided)</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Observation Channel</th>
+            <th class="num">&nu;<sub>crit</sub></th>
+            <th><em>t</em><sub>3</sub></th>
+            <th><em>t</em><sub>4</sub></th>
+            <th><em>t</em><sub>5</sub></th>
+            <th><em>t</em><sub>6</sub></th>
+            <th><em>t</em><sub>7</sub>+</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Naive 1-pole surrogate (<strong>retracted</strong>)</td>
+            <td class="num"><code>4.59</code></td>
+            <td><span class="badge badge-bad">Infeas.</span></td>
+            <td><span class="badge badge-bad">Infeas.</span></td>
+            <td><span class="badge badge-open">Wrongly OK</span></td>
+            <td><span class="badge badge-open">Wrongly OK</span></td>
+            <td><span class="badge badge-ok">Viable</span></td>
+          </tr>
+          <tr>
+            <td>Coarsened 2D elliptical <em>H</em><sup>2</sup></td>
+            <td class="num"><code>6.130251</code></td>
+            <td><span class="badge badge-bad">Infeas.</span></td>
+            <td><span class="badge badge-bad">Infeas.</span></td>
+            <td><span class="badge badge-bad">Infeas.</span></td>
+            <td><span class="badge badge-bad">Infeas.</span></td>
+            <td><span class="badge badge-ok">Viable</span></td>
+          </tr>
+          <tr>
+            <td>Causal terminal Control&nbsp;B (<code>&epsilon; = 0+</code>)</td>
+            <td class="num"><code>5.224701</code></td>
+            <td><span class="badge badge-open">INDET</span></td>
+            <td><span class="badge badge-open">INDET</span></td>
+            <td><span class="badge badge-open">INDET</span></td>
+            <td><span class="badge badge-ok">Viable</span></td>
+            <td><span class="badge badge-ok">Viable</span></td>
+          </tr>
+          <tr>
+            <td>Two-sided physical OU-DGP (<code>&epsilon; = 0+</code>)</td>
+            <td class="num"><code>3.000235</code></td>
+            <td><span class="badge badge-bad">Infeas. 0+</span></td>
+            <td><span class="badge badge-ok">Viable</span></td>
+            <td><span class="badge badge-ok">Viable</span></td>
+            <td><span class="badge badge-ok">Viable</span></td>
+            <td><span class="badge badge-ok">Viable</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      At positive Gaussian-OU dilution (<code>w<sub>g</sub> &gt; 0</code>), all 14/14 quartic roots and 7/7 interior maxima (negative-&alpha; branch) are <code>mpmath.iv</code>-certified, locating the causal apex at <code>w<sub>g,apex</sub> = 0.6556</code>, <code>&nu;<sub>apex</sub> = 3.3517</code>.
+    </p>
+
+    <h2 id="empirical">7. Empirical Tail-Index &amp; Stealth Literature (28 Studies)</h2>
+    <p>
+      Across our <a href="empirical.html#lit-heavy-tails">28-study audit</a> (16 heavy-tail/Student-<em>t</em>, 12 stealth/dark-pool; <strong>15 support, 10 qualify, 3 contradict</strong>):
+    </p>
+    <ul>
+      <li><strong>Unconditional return tails cluster at &alpha; &approx; 3-4:</strong> Gopikrishnan et al. (1999, <em>Phys. Rev. E</em>) document the inverse cubic law (&alpha; &approx; 3) across ~1M 1-minute, 8,686 daily, and 852 monthly S&amp;P 500 returns. That sits squarely on the two-sided threshold (<code>3.0002</code>) and firmly inside the causal <code>INDET(0+)</code> zone (<code>&lt; 5.2247</code>).</li>
+      <li><strong>Conditional GARCH-<em>t</em> innovations sit directly between boundaries:</strong> Hansen (1994) reports &eta; &approx; 5.7, just <em>above</em> causal <code>5.2247</code> yet <em>below</em> the coarsened 2D <em>H</em><sup>2</sup> cutoff <code>6.1303</code>.</li>
+      <li><strong>Volume tails are heavier still (&alpha; &approx; 1.5)</strong>, while statistical critiques document stretched-exponential/lognormal competitiveness and dependence-induced Hill bias.</li>
+      <li><strong>OU single-bond minimax closure (<code>T4PP-G5</code>):</strong> Outward-rounded <code>mpmath.iv</code> (<code>dps=90</code>) audit strictly beats <code>0.0109828038513763</code>: <strong>Regime&nbsp;II</strong> (<code>[1.5e-13, 2.5e-13]</code>, zero external tail assumption, <em>L</em><sub>off</sub>=34.0, <em>L</em><sub>on</sub>=44.0, <em>w&#x0304;</em>=7/13, <strong>&epsilon;*=2e-13</strong>) is <strong>unconditional <code>CERTIFIED_PASS</code></strong> (<strong>20/20 contiguous rational boxes</strong> strictly <code>&lt; 0</code>, worst <code>dUB/&epsilon;.hi &le; &minus;3.622e-5</code>, exact <code>&minus;3.6224e-5</code>, live <code>UB<sub>W5,L4</sub>.hi(2e-13) = 0.0109828038513762880167849 &lt; 0.0109828038513763</code>), with live zero-surrogate spectral-projector canonical-<em>Q</em> <code>[a, b]</code> (<code>234.0&nbsp;s</code>) <code>drift_disc_ab.hi &le; 2.6692e-18</code>, at-<code>a</code> TV <code>&le; 1.4248e-18</code>, total <strong><code>&le; 4.0940e-18</code></strong> (<code>3.93&times;</code> below <code>1.6077e-17</code>, superseding the earlier <code>9.7124e-23</code> estimate; tighter reference cross-check: <code>2.0339e-18</code> / <code>&minus;4.8106e-5</code>). <strong>Regime&nbsp;I</strong> (<code>[0.8e-11, 1.2e-11]</code>, <em>L</em><sub>off</sub>=26.0, <em>L</em><sub>on</sub>=44.0, <em>w&#x0304;</em>=3/5, <strong>&epsilon;*=1e-11</strong>, <code>UB<sub>W5,L4</sub>.hi = 0.0109828038513756900903505</code>) is <strong>0/20 unconditional, <code>CONDITIONAL_ON_W97_TW35</code></strong> (conditional on the <code>T<sub>w</sub> = 3.5&nbsp;s</code> closed-loop tail decay weight; unproved non-Gaussian Girsanov premise). Retains <code>|&delta;s<sub>1,&phi;</sub>| &le; 3.226e-6</code> and canonical-<em>Q</em> WA <code>7.0036&times;</code>.</li>
+    </ul>
+
+    <h2 id="scope">8. Self-Corrections &amp; Remaining Open Problems</h2>
+    <ul>
+      <li>Keep the <code>6.1303</code> coarsened 2D reversal, the <code>5.2247</code> causal terminal threshold, and the <code>3.0002</code> two-sided physical-DGP limit strictly separated: no single tail cutoff transfers blindly across models.</li>
+      <li><strong>Open:</strong> <code>T4P-G1</code> full-<em>A</em> dichotomy and residual <code>T4PP-G1</code> 0.9261% region (99.0739% certified non-<code>OPEN</code>). (<code>T4P-G3</code> 800/800, <code>T4P-G2(1)</code> Hotfix&nbsp;0, and <code>T4PP-G5</code> <code>234&nbsp;s</code> filter-localization &amp; 20/20 continuous-band checks are closed.)</li>
+    </ul>
+
+    <div class="card-grid" style="grid-template-columns:1fr 1fr;">
+      <a class="nav-card" href="finding-3-collapse.html">
+        <h3>&larr; Previous: Finding 3 (Law IV)</h3>
+        <p>Information production hits a sharp collapse cliff.</p>
+      </a>
+      <a class="nav-card" href="finding-5-verification.html">
+        <h3>Next: Finding 5 (Verification) &rarr;</h3>
+        <p>Complete technical chapter on all 53 Lean 4 modules (52 active), 196 mutation kills, and public retractions.</p>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><em>The Price of Being Right</em> | Core Finding 4 (Tails &amp; Stealth)</span>
+      <span><a href="index.html">Overview</a> · <a href="results-iv.html">IV Certs</a> · <a href="empirical.html#lit-heavy-tails">28 Tail Studies</a> · <a href="reviews.html">Reviews</a></span>
+    </div>
+  </footer>
+</body>
+</html>

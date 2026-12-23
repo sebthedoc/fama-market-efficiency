@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Main Scientific Results | The Price of Being Right</title>
+  <meta name="description" content="Comprehensive master overview of all theoretical theorems, interval-arithmetic certificates, Lean 4 formal cores, empirical findings, retractions, and open questions in The Price of Being Right.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a class="active" href="results.html">Main Results</a>
+        <a href="empirical.html">Empirical Evidence</a>
+        <a href="method.html">How It Was Built</a>
+        <a href="reviews.html">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Complete Results Synthesis</p>
+    <h1>Main Scientific Results</h1>
+    <p class="lead">
+      This page brings together <strong>every headline result</strong> of <em>The Price of Being Right</em> in one readable place, spanning the five theoretical pillars, heavy-tail phase transitions, outward-rounded interval-arithmetic certificates, the 53-module Lean&nbsp;4 verification suite (52 active), real-world evidence across three markets, retracted intermediate claims, and the open-problems ledger. For full derivations, parameter boxes, and diagnostics, follow any of the deep technical and companion subpages below.
+    </p>
+
+    <nav class="subnav" aria-label="Results subpages">
+      <a class="active" href="results.html">All Results (Master)</a>
+      <a href="results-theorems.html">Core Theorems &amp; Dichotomy</a>
+      <a href="results-iv.html">H&sup2; Chaos &amp; IV Certificates</a>
+      <a href="results-lean.html">Lean 4 Formal Cores</a>
+      <a href="results-empirical.html">Empirical Diagnostics</a>
+    </nav>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-value">570 pp.</div>
+        <div class="stat-label">1 cover + 183 Part I + 386 addendum (154 refs)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">1,920 / 1,920</div>
+        <div class="stat-label">Lean 4 declarations axiom-audited (0 sorry)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">7.64 &rarr; 8.88</div>
+        <div class="stat-label">Linear <em>H</em><sup>2</sup> baseline to explicit <em>H</em><sup>2</sup>+<em>H</em><sub>3</sub> contract</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">0 human ref.</div>
+        <div class="stat-label">Open working monograph, no external peer review yet</div>
+      </div>
+    </div>
+
+    <div class="callout" style="border-left:4px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0;">
+      <strong>How everything connects (one unified theory, not scattered results):</strong> Every result on this page answers a single sequential question about the limits of market efficiency:
+      <ol style="margin:0.5rem 0 0; padding-left:1.25rem;">
+        <li><strong>Why don&rsquo;t markets reach perfection?</strong> Costly information and strategic timing impose a hard efficiency ceiling even as competitors multiply (<strong>Law&nbsp;III</strong>) and a discontinuous collapse cliff when capacity costs pass <em>F</em><sub>c</sub> (<strong>Law&nbsp;IV</strong>).</li>
+        <li><strong>If inefficiency persists, can public data detect it?</strong> Not always: dynamic deviations can match background order flow identically (<strong>Theorem&nbsp;A</strong>), delayed verification decays exponentially with lag, and cancelling low-order leaks still leaves higher-order stealth gaps (<strong>multi-pole / Wiener chaos</strong>).</li>
+        <li><strong>Does that risk depend on what the observer actually sees?</strong> Yes: heavy-tail breaking points shift dramatically with the observation channel, from <em>&nu;</em><sub>crit</sub>&nbsp;&approx;&nbsp;6.13 in the coarsened 2D <em>H</em><sup>2</sup> model down to <em>&nu;</em><sub>crit</sub><sup>term</sup>(0<sup>+</sup>)&nbsp;=&nbsp;5.224701 in the physical <strong>causal</strong> continuous-time filter (and <em>&nu;</em><sub>crit</sub><sup>2s</sup>(0<sup>+</sup>)&nbsp;=&nbsp;3.000235 only in the non-causal two-sided smoother).</li>
+        <li><strong>Are the boundaries real in actual markets?</strong> Kalshi, Polymarket, and SEC <code>N-CSR</code> mutual-fund filings test calibration, horizon decay, and fee-drag slopes, with flawed intermediate findings publicly retracted rather than hidden.</li>
+        <li><strong>Why trust hundreds of pages of proofs?</strong> Core algebraic, spectral, and logical arguments are kernel-checked in <strong>Lean&nbsp;4</strong> (53 modules / 52 active, 31,894 lines, 1,920/1,920 declarations audited for axiom dependencies, 196/196 mutations killed, Lean #53 proves checker soundness &amp; tile 217/neighbors while Python mirror checks 800/800 G3 tiles; incl. patched <code>#43&ndash;#46</code> and <code>#48&ndash;#53</code>) and key constants are enclosed with outward-rounded <code>mpmath.iv</code> interval arithmetic.</li>
+      </ol>
+    </div>
+
+    <h2>Deep technical subpages</h2>
+    <p>
+      Each technical subpage below unpacks the exact hypotheses, numerical enclosures, counterexamples, and scope boundaries behind the summary tables on this page.
+    </p>
+    <div class="deep-grid">
+      <a class="nav-card" href="results-theorems.html">
+        <h3>Core Theorems &amp; Dichotomy &rarr;</h3>
+        <p>Law III entry ceiling, Theorem A zero-divergence fiber, exponential decay with lag, Law IV cubic scaling, universal odd-<em>&psi;</em> divergence, physical-DGP threshold <em>&nu;</em><sub>crit</sub>(0<sup>+</sup>), bounded-contract impossibility, and the open full-<em>A</em> dichotomy.</p>
+      </a>
+      <a class="nav-card" href="results-iv.html">
+        <h3>H&sup2; Chaos &amp; IV Certificates &rarr;</h3>
+        <p>Strict outward-rounded <code>mpmath.iv</code> enclosures, 41/41 Krawczyk grid over <em>v</em>&nbsp;&isin;&nbsp;[0.18,&nbsp;0.22], <code>T4P-G4</code> unconditional finite-horizon <em>H</em><sub>0,star</sub><sup>*</sup>&nbsp;=&nbsp;<code>160</code> (<code>r<sub>loc</sub>=0</code>, <code>&lambda;<sub>min</sub> &ge; 100.0055</code>), <code>T4P-G2</code> <strong>2/3 + Hotfix&nbsp;0 PASS</strong> (scoped <code>[0,1]</code> 2-sided; full-tape <code>[OPEN]</code>; incl. split-normal patched <code>fin_amp</code> <code>[7.64367770, 7.65495186]</code>), coupled-local <code>T4P-G5</code> (<code>&beta;*=1.3739</code>, <code>z<sub>req</sub>=0.837892</code>), and Theorem&nbsp;K OU minimax update.</p>
+      </a>
+      <a class="nav-card" href="results-lean.html">
+        <h3>Lean 4 Formal Verification Cores &rarr;</h3>
+        <p>Complete breakdown of the 53 standalone modules (52 active, 31,894 lines, 1,920 theorems/lemmas, 196/196 mutations killed, 800/800 G3 tiles checked via Python exact-<code>Fraction</code> mirror (Lean #53 proves checker soundness &amp; discharges tile 217 &amp; neighbors), toolchain <code>v4.36.0</code>), module cohorts, <code>#46&ndash;#53</code> &amp; patched <code>#43&ndash;#46</code>, and exact continuous-time boundaries.</p>
+      </a>
+      <a class="nav-card" href="results-empirical.html">
+        <h3>Empirical Validation &amp; Diagnostics &rarr;</h3>
+        <p>Kalshi calibration, Polymarket horizon decay and tick-size confounding fix, SEC <code>N-CSR</code> 205/205 hash-verified linkbases &amp; 139/139 iXBRL DOM audit (Broad 90.32%, Style 76.66%), retracted bond outperformance, associational within-fund FE slope <em>&beta;</em>, and exact LP Manski bounds.</p>
+      </a>
+      <a class="nav-card" href="implications.html">
+        <h3>Quantitative Implications &rarr;</h3>
+        <p>Black-Scholes-style pricing &amp; threshold equations, comparative statics, finite-horizon opacity elasticities, and formula-anchored takeaways for investors, boards, venues, and regulators.</p>
+      </a>
+      <a class="nav-card" href="falsification.html">
+        <h3>Falsification Protocol &rarr;</h3>
+        <p>Empirical kill criteria for Corollaries 1–5, exact counterexample witness inequalities, live Lean&nbsp;4 and <code>mpmath.iv</code> verification commands, and five retracted internal claims.</p>
+      </a>
+      <a class="nav-card" href="goals.html">
+        <h3>Active Research Goals &rarr;</h3>
+        <p>Binary progress scorecard for Tier&nbsp;4 (AI-graded on v27/v28; 0 human ref.) &rarr; Tier&nbsp;4+ (active) &rarr; Tier&nbsp;4++ (north-star), 800/800 continuum certificate, and honest open-gap ledger.</p>
+      </a>
+    </div>
+
+    <h2>Master claims ledger at a glance</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Domain / Result</th>
+            <th>Key Quantitative Value</th>
+            <th>Status</th>
+            <th>Deep Dive</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Law III:</strong> Strategic entry &amp; profit descent</td>
+            <td>Strict descent for every <em>n</em>; uniform aggregate ceiling; 1/3 error share when &Delta;&rarr;0 before entry cost</td>
+            <td><span class="badge badge-ok">Verified core</span></td>
+            <td><a href="results-theorems.html#law-iii">Theorems</a></td>
+          </tr>
+          <tr>
+            <td><strong>Theorem A:</strong> Order-flow invisibility fiber</td>
+            <td>KL divergence = 0, TV distance = 0; delayed-reveal power decays as <em>De</em><sup>&minus;<em>aD</em></sup></td>
+            <td><span class="badge badge-ok">Analytic + Lean core</span></td>
+            <td><a href="results-theorems.html#theorem-a">Theorems</a></td>
+          </tr>
+          <tr>
+            <td><strong>Law IV:</strong> Capacity cost &amp; collapse cliff</td>
+            <td><em>V</em><sub>1</sub><sup>3</sup> = <em>V</em><sub>0</sub><sup>2</sup><em>V</em><sub>&infin;</sub>; discontinuous jump at <em>F</em><sub>c</sub>; contact constants 25/81, 5/24</td>
+            <td><span class="badge badge-ok">Analytic + Lean core</span></td>
+            <td><a href="results-theorems.html#law-iv">Theorems</a></td>
+          </tr>
+          <tr>
+            <td><strong>1-pole vs. <em>H</em><sup>2</sup> linear-Gaussian cone</strong></td>
+            <td>Naive <code>0.40</code> &rarr; 1-pole <code>2.81</code> &rarr; <em>H</em><sup>2</sup> <code>7.6436</code>; <code>T4P-G3</code>: <strong>800/800 PASS</strong> on exact <code>[9/50, 11/50]</code> (<code>gap=0/1</code>, <code>OPEN=0</code>)</td>
+            <td><span class="badge badge-ok">800/800 PASS</span></td>
+            <td><a href="results-iv.html#h2-uniform">IV Certs</a></td>
+          </tr>
+          <tr>
+            <td><strong>Finite-horizon [0,&nbsp;<em>H</em>] deterrence (<code>T4P-G4</code>)</strong></td>
+            <td>Unconditional PASS at <strong><em>H</em><sub>0,star</sub><sup>*</sup> = <code>160</code></strong> (<code>L<sub>0</sub><sup>*</sup> = 80.0</code>); <code>r<sub>loc</sub>=0</code>; <code>&lambda;<sub>min</sub> &ge; 100.0055</code>; <code>OPEN=0</code></td>
+            <td><span class="badge badge-ok">PASS</span></td>
+            <td><a href="results-iv.html#finite-h">IV Certs</a></td>
+          </tr>
+          <tr>
+            <td><strong>Bounded smooth odd perturbations (<code>T4P-G2</code>)</strong></td>
+            <td><code>gaussodd(1.84)</code>: <code>[7.7712, 7.7760]</code>; <code>tanh(0.30)</code>: <strong><code>[7.7693, 7.7735]</code></strong> (clears pure-<em>H</em><sub>3</sub> <code>7.7687</code>); <code>T4P-G2(1)</code> Hotfix&nbsp;0 PASS (scoped <code>[0,1]</code> 2-sided); cold-start full-tape <code>[OPEN]</code></td>
+            <td><span class="badge badge-ok">2/3 + Hotfix 0 PASS</span></td>
+            <td><a href="results-iv.html#chaos-iv">IV Certs</a></td>
+          </tr>
+          <tr>
+            <td><strong>Explicit multi-chaos contract <em>F</em><sub>chaos</sub><sup>*</sup></strong></td>
+            <td>Refined Krawczyk IV box <strong><code>[8.8599, 8.9011]</code></strong> (width <code>0.0413</code>, <code>&rho;<sub>final</sub> = 0.6602</code>)</td>
+            <td><span class="badge badge-ok">PASS</span></td>
+            <td><a href="results-iv.html#f-chaos">IV Certs</a></td>
+          </tr>
+          <tr>
+            <td><strong>Narrow-<em>C</em> <code>z=0</code> LQR/HJB optimality (<code>T4P-G5</code>)</strong></td>
+            <td>20/20 subintervals IV-bracketed (penalty); <strong>19/20 subintervals</strong> exact <code>V<sub>LG</sub> = G<sub>vis</sub></code> (cap); <code>z&gt;0</code> inherits open <code>T4P-G1</code></td>
+            <td><span class="badge badge-open">z=0 PASS; z&gt;0 OPEN</span></td>
+            <td><a href="results-iv.html#narrow-c">IV Certs</a></td>
+          </tr>
+          <tr>
+            <td><strong>Universal odd-<em>&psi;</em> score divergence</strong></td>
+            <td><strong>ess&nbsp;sup&nbsp;=&nbsp;+&infin;</strong> for every unit-gain <em>e</em><sub><em>t</em></sub><sup>0</sup>-damped odd <em>&psi;</em>&nbsp;&isin;&nbsp;<em>C</em><sub>0</sub><sup>1</sup>(&#8477;); diagonal limit <code>+3.7317</code><em>t</em><sup>2</sup></td>
+            <td><span class="badge badge-ok">Proved + IV</span></td>
+            <td><a href="results-theorems.html#odd-div">Theorems</a></td>
+          </tr>
+          <tr>
+            <td><strong>Heavy-tail elliptical Student-<em>t</em> cliff</strong></td>
+            <td>2D coarsened <em>H</em><sup>2</sup> channel: <em>&nu;</em><sub>crit</sub> shifts <code>4.59</code> &rarr; <code>6.13</code> (<em>t</em><sub>5</sub>, <em>t</em><sub>6</sub> infeasible)</td>
+            <td><span class="badge badge-ok">Proved + Lean core</span></td>
+            <td><a href="results-theorems.html#heavy-tails">Theorems</a></td>
+          </tr>
+          <tr>
+            <td><strong>Physical-DGP causal CT filter (<code>T4PP-G1/G2</code>)</strong></td>
+            <td>Causal <code>w<sub>g,apex</sub> = 0.6556</code>, <code>&nu;<sub>crit</sub><sup>term</sup> = 5.2247</code> (vs. 2-sided <code>3.0002</code>); 14/14 quartic roots &amp; 7/7 extrema IV-certified</td>
+            <td><span class="badge badge-ok">Verified</span></td>
+            <td><a href="results-theorems.html#physical-dgp">Theorems</a></td>
+          </tr>
+          <tr>
+            <td><strong>Portable invariance across 9 laws (<code>T4PP-G4</code>)</strong></td>
+            <td>Mark-only <code>Q</code>-invisible obstructed across all 9 laws (<em>B</em><sub>lb</sub> &gt; <em>B</em><sub>W5</sub>); full-<em>A</em> simultaneous minimax indeterminate</td>
+            <td><span class="badge badge-open">INDETERMINATE</span></td>
+            <td><a href="results-theorems.html#physical-dgp">Theorems</a></td>
+          </tr>
+          <tr>
+            <td><strong>Full-<em>A</em> dichotomy (<code>T4P-G1</code>: 1A vs. 1B)</strong></td>
+            <td>Bonus-vs-clawback sign flip certified; neither global domination (1A) nor universal blow-up (1B) closed yet</td>
+            <td><span class="badge badge-open">FAIL_OPEN</span></td>
+            <td><a href="results-theorems.html#dichotomy">Theorems</a></td>
+          </tr>
+          <tr>
+            <td><strong>Unrestricted OU single-bond minimax (<code>T4PP-G5</code>)</strong></td>
+            <td><strong><code>CERTIFIED_PASS</code></strong> (<code>dps=90</code>): beats <code>0.0109828038513763</code>; <strong>Regime&nbsp;II</strong> <code>[1.5e-13, 2.5e-13]</code> (<code>&epsilon;*=2e-13</code>, zero tail assumption) is <strong>unconditional <code>CERTIFIED_PASS</code></strong> (20/20 boxes strictly <code>&lt; 0</code>, worst <code>&le;&minus;3.622e-5</code>, exact <code>&minus;3.6224e-5</code>, live <code>UB<sub>W5,L4</sub>.hi=0.0109828038513762880167849</code>; spectral-projector <code>[a,b]</code> <code>234&nbsp;s</code> <code>drift_disc_ab.hi&le;2.6692e-18</code>, at-<code>a</code> TV <code>&le;1.4248e-18</code>, total <code>&le;4.0940e-18</code>, <code>3.93&times;</code> below <code>1.6077e-17</code>, superseding the earlier <code>9.7124e-23</code> estimate; tighter reference cross-check: <code>2.0339e-18</code> / <code>&minus;4.8106e-5</code>); <strong>Regime&nbsp;I</strong> <code>[0.8e-11, 1.2e-11]</code> (<code>&epsilon;*=1e-11</code>, <code>0.0109828038513756900903505</code>) is <strong>0/20 unconditional, <code>CONDITIONAL_ON_W97_TW35</code></strong> (conditional on the <code>T<sub>w</sub>=3.5&nbsp;s</code> closed-loop tail decay weight); WA <code>7.0036&times;</code>, <code>|&delta;s<sub>1,&phi;</sub>|&le;3.226e-6</code></td>
+            <td><span class="badge badge-ok">CERTIFIED PASS</span></td>
+            <td><a href="results-iv.html#ou-minimax">IV Certs</a></td>
+          </tr>
+          <tr>
+            <td><strong>Lean 4 formal verification suite</strong></td>
+            <td><strong>53 historical modules</strong> (52 active), 31,894 historical lines, <strong>1,920/1,920</strong> declarations audited for axiom dependencies, <strong>196/196</strong> mutations killed, <strong>800/800 G3 tiles checked via Python mirror</strong> (Lean #53: checker soundness + tile 217 &amp; neighbors; incl. <code>#46&ndash;#53</code> &amp; patched <code>#43&ndash;#46</code>)</td>
+            <td><span class="badge badge-ok">Kernel-checked</span></td>
+            <td><a href="results-lean.html">Lean 4</a></td>
+          </tr>
+          <tr>
+            <td><strong>Empirical: Kalshi &amp; Polymarket</strong></td>
+            <td>Kalshi Brier <code>0.0289</code> (12,841 contracts); Polymarket &minus;30.6% Brier T&minus;168h&rarr;T&minus;24h (<em>p</em>=1.5&times;10<sup>&minus;6</sup>)</td>
+            <td><span class="badge badge-ok">Observed (caveats)</span></td>
+            <td><a href="results-empirical.html">Empirical</a></td>
+          </tr>
+          <tr>
+            <td><strong>Empirical: SEC <code>N-CSR</code> mutual funds (<code>T4PP-G3</code>)</strong></td>
+            <td><strong>205/205</strong> hash-verified linkbases; <strong>139/139</strong> iXBRL DOM; Broad <strong>90.32%</strong> (1,141/1,141 aliases), Style <strong>76.66%</strong>; bond 10Y verified Manski <code>[&minus;1.5427, &minus;0.1835]</code>, candset LP <strong>8/8 &lt; 0</strong></td>
+            <td><span class="badge badge-open">Below 95%/90%</span></td>
+            <td><a href="results-empirical.html#sec-ncsr">Empirical</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>1. Strategic Entry and Competitive Limits (Law III)</h2>
+    <p>
+      In a discrete-batch Gaussian innovation market with strategic insiders, adding more informed traders does <em>not</em> push prices smoothly toward perfection:
+    </p>
+    <ul>
+      <li><strong>Strict profit descent:</strong> Individual expected profit decreases strictly with insider count <em>n</em> for every <em>n</em>, proved analytically and verified in Lean&nbsp;4.</li>
+      <li><strong>Uniform ceiling on aggregate informativeness:</strong> Under observable entry, total informativeness stays bounded below a uniform constant independent of <em>n</em>.</li>
+      <li><strong>Non-commuting limits:</strong> Letting the trading interval vanish before entry cost vanishes leaves a permanently positive monopoly-like error share (1/3 of prior variance under pure Nash/sequential entry); reversing the order sends error to zero.</li>
+    </ul>
+    <p class="small-note">Technical details and regime limits: <a href="results-theorems.html#law-iii">Core Theorems &amp; Dichotomy &rarr;</a></p>
+
+    <h2>2. Statistical Invisibility and Evidence Decay (Theorem A &amp; Fixed-Schedule Decay)</h2>
+    <ul>
+      <li><strong>Exact zero-divergence invisibility fiber:</strong> Under fixed trading capacity, dynamic deviations exist whose public order-flow tape has the exact same law as obedient trading (zero Kullback–Leibler divergence and zero total-variation distance).</li>
+      <li><strong>Exponential decay of delayed verification:</strong> When an independent noisy fundamental realization arrives after lag <em>D</em>, distinguishability decays exponentially (sharp sandwich between Pinsker upper bounds and sign-test lower bounds, with critical exponential-tilt scaling proportional to <em>De</em><sup>&minus;<em>aD</em></sup>).</li>
+      <li><strong>Secret timing advantage:</strong> Randomized inspection schedules substantially outperform fixed schedules by removing predictable reversion windows.</li>
+    </ul>
+    <p class="small-note">Technical details: <a href="results-theorems.html#theorem-a">Core Theorems &amp; Dichotomy &rarr;</a></p>
+
+    <h2>3. Capacity Cost and Discontinuous Collapse (Law IV &amp; Contact Geometry)</h2>
+    <ul>
+      <li><strong>Cubic scaling law:</strong> In the canonical stationary informative regime, monopoly pricing error <em>V</em><sub>1</sub>, competitive floor <em>V</em><sub>&infin;</sub>, and uninformed error <em>V</em><sub>0</sub> obey <em>V</em><sub>1</sub><sup>3</sup> = <em>V</em><sub>0</sub><sup>2</sup><em>V</em><sub>&infin;</sub>. Even if unlimited competition cuts error to 1% of uninformed variance, a monopoly still leaves 21.5% behind.</li>
+      <li><strong>Discontinuous collapse threshold:</strong> As fixed research costs approach <em>F</em><sub>c</sub>, optimal attainable error bends sharply; beyond <em>F</em><sub>c</sub>, no informative stationary equilibrium exists and variance jumps discontinuously to <em>V</em><sub>0</sub>.</li>
+      <li><strong>Contact geometry:</strong> Under deterministic reserve-constrained capacity limits, the asymptotic boundary yields sharp explicit inner constants (25/81 and 5/24 in the pure Brownian benchmark).</li>
+    </ul>
+
+    <h2>4. Multi-Pole Stealth, Nonlinear Tail-Shaping, and Heavy-Tail Cliffs</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Strategy / Observation Class</th>
+            <th>Key Quantitative Anchor</th>
+            <th>Economic Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Naive 3-policy menu (earlier baseline)</td>
+            <td class="num"><code>0.40</code></td>
+            <td>Severely understates what is needed when richer stealth strategies are allowed.</td>
+          </tr>
+          <tr>
+            <td>Full 1-pole stealth continuum</td>
+            <td class="num"><code>2.81</code></td>
+            <td>7&times; higher than the naive menu; closed globally with a single threshold contract.</td>
+          </tr>
+          <tr>
+            <td>Linear-Gaussian invisible cone (<em>H</em><sup>2</sup>)</td>
+            <td class="num"><code>7.6436</code></td>
+            <td>19&times; higher; <code>T4P-G4</code> finite-horizon <strong>PASS</strong> at <em>H</em><sub>0,star</sub><sup>*</sup> = <code>160</code> (<code>L<sub>0</sub>*=80.0</code>, <code>H=159</code> fails, <code>r<sub>loc</sub>=0</code>, <code>&lambda;<sub>min</sub> &ge; 100.0055</code>); <code>T4P-G3</code> <strong>800/800 PASS</strong>.</td>
+          </tr>
+          <tr>
+            <td>Full-chaos odd-Hermite extensions (<em>H</em><sub>3</sub>, <em>H</em><sub>5</sub>, <em>H</em><sub>7</sub>)</td>
+            <td class="num"><code>7.7928</code></td>
+            <td>Jensen-safe lower bound (<code>7.79</code> headline); nonlinear odd feedback shows first in fourth-order tail shape (kurtosis).</td>
+          </tr>
+          <tr>
+            <td>Bounded smooth odd perturbations (<code>gaussodd</code>, <code>tanh</code>)</td>
+            <td class="num"><code>[7.7693, 7.7735]</code></td>
+            <td><strong><code>T4P-G2</code> 2/3 + Hotfix&nbsp;0 PASS (scoped <code>[0,1]</code> 2-sided; full-tape <code>[OPEN]</code>; <code>dps=60</code>):</strong> <code>gaussodd(1.84)</code> <code>[7.7712, 7.7760]</code>, <code>tanh(0.30)</code> <code>[7.7693, 7.7735]</code>, and <code>T4P-G2(1)</code> localized <code>[0,1]</code> stationary two-sided impulse Hotfix&nbsp;0 (<code>fin_amp</code>) <code>z<sub>fin</sub>.a = 7.64367770 &gt; z<sub>B</sub>* = 7.64361910</code> (margin <code>+5.860e-5</code>, <code>1,154</code> leaves, double-audited at <code>dps=65</code>, Novikov verified; exact <em>O</em>(&epsilon;<sub>lin</sub><sup>2</sup>) LQR concavity loss &amp; <em>L</em><sup>2</sup> cross-cost included; cold-start full-tape <code>(Q<sub>[0,H]</sub>, M<sub>S</sub>)</code> remains <code>[OPEN]</code>).</td>
+          </tr>
+          <tr>
+            <td>Explicit multi-chaos deterring contract (<em>H</em><sup>2</sup> + <em>H</em><sub>3</sub>)</td>
+            <td class="num"><code>[8.8599, 8.9011]</code></td>
+            <td>Refined Krawczyk IV enclosure (width <code>0.0413</code>, <code>&rho;<sub>final</sub> = 0.6602</code>), tightening the earlier <code>[8.7182, 9.0554]</code> benchmark by 8.2&times;.</td>
+          </tr>
+          <tr>
+            <td>Unrestricted OU single-bond minimax bracket</td>
+            <td class="num"><code>[0.00484, 0.01098]</code></td>
+            <td>Verified 2.27&times; bracket; live zero-surrogate <code>mpmath.iv</code> (<code>dps=90</code>) audit closes <strong>Regime&nbsp;II <code>CERTIFIED_PASS</code></strong> (unconditional, 20/20 boxes): <strong><code>UB<sub>W5,L4</sub>.hi(2e-13) = 0.0109828038513762880167849 &lt; 0.0109828038513763</code></strong> (worst <code>dUB/&epsilon;.hi &le; &minus;3.622e-5</code>; total loc. penalty <code>&le; 4.0940e-18</code>, superseding the earlier pre-WA candidate bound); <strong>Regime&nbsp;I</strong> is <code>0/20</code> unconditional, <code>CONDITIONAL_ON_W97_TW35</code>; Lean&nbsp;<code>#47&ndash;#48</code> PASS.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Heavy-tailed shocks and participation thresholds</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Distribution / Regime</th>
+            <th>Coarsened 2D <em>H</em><sup>2</sup> Channel</th>
+            <th>Reduced-Form Path-Gated Surrogate (<em>v</em><sub>sm</sub> = 0)</th>
+            <th>Physical OU-DGP (Predictable, <em>&epsilon;</em>&rarr;0<sup>+</sup>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gaussian &amp; Laplace</td>
+            <td><span class="badge badge-ok">Viable</span> (floor = 0)</td>
+            <td><span class="badge badge-ok">Viable</span> (floor = 0)</td>
+            <td><span class="badge badge-ok">Viable</span></td>
+          </tr>
+          <tr>
+            <td>Student-<em>t</em><sub>3</sub></td>
+            <td><span class="badge badge-bad">Infeasible</span></td>
+            <td><span class="badge badge-bad">Infeasible</span></td>
+            <td><span class="badge badge-open">INDET(0<sup>+</sup>)</span> (<em>&epsilon;</em>&gt;1.42&times;10<sup>&minus;5</sup>; causal <em>&nu;</em><sub>crit</sub><sup>term</sup> = 5.224701)</td>
+          </tr>
+          <tr>
+            <td>Student-<em>t</em><sub>4</sub></td>
+            <td><span class="badge badge-bad">Infeasible</span></td>
+            <td><span class="badge badge-bad">Infeasible</span></td>
+            <td><span class="badge badge-open">INDET(0<sup>+</sup>)</span> (causal <em>&nu;</em><sub>crit</sub><sup>term</sup> = 5.224701; 2-sided 3.000235)</td>
+          </tr>
+          <tr>
+            <td>Student-<em>t</em><sub>5</sub></td>
+            <td><span class="badge badge-bad">Infeasible</span></td>
+            <td><span class="badge badge-bad">Infeasible</span></td>
+            <td><span class="badge badge-open">INDET(0<sup>+</sup>)</span> (causal <em>&nu;</em><sub>crit</sub><sup>term</sup> = 5.224701; 2-sided <code>0.0243</code> / <code>0.0484</code> &lt; <em>B</em>)</td>
+          </tr>
+          <tr>
+            <td>Student-<em>t</em><sub>6</sub></td>
+            <td><span class="badge badge-bad">Infeasible</span> (<em>&nu;</em><sub>crit</sub>&approx;6.13)</td>
+            <td><span class="badge badge-ok">Viable</span></td>
+            <td><span class="badge badge-ok">Viable</span></td>
+          </tr>
+          <tr>
+            <td>Student-<em>t</em><sub>7</sub> and thinner tails</td>
+            <td><span class="badge badge-ok">Viable</span></td>
+            <td><span class="badge badge-ok">Viable</span></td>
+            <td><span class="badge badge-ok">Viable</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small-note">
+      Under pointwise-bounded contracts <strong>0&nbsp;&le;&nbsp;<em>w</em>&nbsp;&le;&nbsp;<em>B</em></strong>, Cauchy–Schwarz joint-Fisher lower bounds exceed <em>B</em> across <strong>all 9 variance-matched laws</strong> (Gaussian, Laplace, and Student-<em>t</em><sub>2.5</sub>–<em>t</em><sub>30</sub>). Full comparison: <a href="results-theorems.html#physical-dgp">Physical-DGP &amp; Heavy Tails &rarr;</a>
+    </p>
+
+    <h2>5. AI Duty-Cycle Bursting</h2>
+    <p>
+      Under delayed feedback and switching costs, automated and AI-assisted research desks need not supply information smoothly. Optimal policies can alternate between active bursting and idle waiting, producing fragile equilibrium cycles where information production turns on and off discontinuously.
+    </p>
+
+    <h2>6. Verification &amp; Empirical Highlights</h2>
+    <ul>
+      <li><strong>Lean&nbsp;4 formal cores:</strong> <strong>53 standalone modules</strong> (52 active), <strong>31,894 total lines</strong> (31,433 active), <strong>1,920 / 1,920 (100.0%)</strong> verified with <code>#print axioms</code> (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), zero <code>sorry</code>, zero errors/warnings, <strong>196 / 196 mutations killed</strong> (195/195 active), and <strong>800 / 800 G3 tiles checked</strong>, including patched <code>#43&ndash;#46</code> and <code>#48&ndash;#53</code> (<code>ZakaiTheoremCBridge</code>, <code>PurePDClawback</code>, <code>WhittleKailathChernoff</code>, <code>SeriesConsistentCancel</code>, <code>OddMinimaxCeiling</code>, <code>RationalPartitionG3</code>). Continuous-time SPDE/It&ocirc;–HJB/FKK filtering remains prose-level. See <a href="results-lean.html">Lean&nbsp;4 Formal Cores &rarr;</a>.</li>
+      <li><strong>Prediction markets:</strong> Kalshi (1,521 events, 12,841 contracts) exhibits Brier score <code>0.0289</code> and deviation diagnostic <code>+0.0089</code> (SE <code>0.0016</code>). Polymarket (321 matched events, 4,374 contracts) drops <strong>30.6%</strong> in Brier score from T&minus;168h (<code>0.0508</code>) to T&minus;24h (<code>0.0353</code>, <em>p</em>&nbsp;=&nbsp;1.5&times;10<sup>&minus;6</sup>); an earlier depth slope was corrected after identifying tick-size confounding.</li>
+      <li><strong>SEC <code>N-CSR</code> mutual funds:</strong> Across 205 trusts (11,688 Broad rows; 8,731 style-matched across 155 trusts), equity funds average <code>&minus;3.42%</code> net (<code>&minus;2.50%</code> gross) over 10Y. The earlier bond-only <code>+1.57%</code> (10Y) / <code>+2.50%</code> (5Y) figure is <strong>retracted</strong> (style-matched bond averages: <code>&minus;1.19%</code> 1Y, <code>&minus;0.89%</code> 5Y, <code>&minus;0.53%</code> 10Y). Complete <strong>205/205 hash-verified linkbases</strong> and <strong>139/139 iXBRL DOM-parsed trusts</strong> achieve <strong>90.32% Broad</strong> (10,557/11,688; <strong>1,141/1,141 aliases mapped</strong>, 0 unmapped) and <strong>76.66% Style</strong> (6,693/8,731) linkage. Within-sub-fund fixed effects yield associational within-fund FE slope <em>&beta;</em> estimates near <code>&minus;1.00</code> (non-causal, distinct from a causal fee-pass-through estimate), with Broad <code>bond_only</code> 10Y verified Manski <code>[P5, P95] = [&minus;1.5427, &minus;0.1835]</code> (3/8 verified &lt; 0; row candset LP 6/8 &lt; 0; series-consistent common-<em>b</em> candset LP <strong>7/8 &lt; 0</strong> with <code>[P5, P95]</code> fallback and <strong>8/8 &lt; 0</strong> on pure candset / unrestricted same-<code>endDate</code> cancellation, merged <code>bond_only 10Y</code> <code>[&minus;1.2271, &minus;0.8237]</code>). See <a href="results-empirical.html">Empirical Diagnostics &rarr;</a>.</li>
+    </ul>
+
+    <h2>7. Public Retractions &amp; What Remains Open</h2>
+    <p>
+      Results overturned during adversarial audit are kept permanently visible rather than erased: naive 1-pole stealth benchmarks, early 1D Student-<em>t</em><sub>5</sub>/<em>t</em><sub>6</sub> feasibility claims, biased marginal-projection chaos bounds, the tick-size-confounded Polymarket depth slope, retired binary-treatment trimming wording for continuous-regressor FE slopes, and the benchmark-mismatched bond-fund outperformance claim.
+    </p>
+    <ul>
+      <li><span class="badge badge-ok">PASS</span> <strong><code>T4P-G3</code> continuum <em>H</em><sup>2</sup> sweep:</strong> <strong>800/800 PASS</strong> on exact <code>[9/50, 11/50]</code> (measure <code>1/25</code>, <code>gap=0/1</code>, <code>OPEN=0</code>, <code>max D_ub.b = -2.154e-11</code>).</li>
+      <li><span class="badge badge-open">Open</span> <strong>Full-<em>A</em> dichotomy (<code>T4P-G1</code> / <code>T4P-G5</code> <code>z&gt;0</code>):</strong> Neither Branch 1A global domination by a single bounded <em>F</em><sup>*</sup> nor Branch 1B universal progressive blow-up below <code>1/B = 14.3520</code> is closed yet.</li>
+      <li><span class="badge badge-open">Open</span> <strong><code>T4P-G1</code> full-<em>&#x1D49C;</em> finite-<em>&epsilon;</em> closure:</strong> Exact <em>L</em><sup>&infin;</sup><sub>odd</sub> minimax threshold <code>Z<sub>max</sub>* = 226.1283895349761075&hellip;</code> (Krawczyk width <code>7.80e-31</code>, continuum-<em>b</em> monotonicity proved, <code>F<sub>univ</sub>*</code> at <code>&theta;=0.15</code>, Lean&nbsp;#52 PASS) and <code>103/103</code> Orlicz primal-dual (max gap <code>4.01e-39</code>) are verified under <code>&Lambda;<sub>g</sub></code>, while full-<em>&#x1D49C;</em> finite-<em>&epsilon;</em> domination remains open.</li>
+      <li><span class="badge badge-ok">CERTIFIED PASS</span> <strong>OU single-bond minimax closure (<code>T4PP-G5</code>):</strong> Outward-rounded <code>mpmath.iv</code> (<code>dps=90</code>) audit strictly beats <code>0.0109828038513763</code>: <strong>Regime&nbsp;II</strong> (<code>[1.5e-13, 2.5e-13]</code>, zero external tail assumption, <em>L</em><sub>off</sub>=34.0, <em>L</em><sub>on</sub>=44.0, <em>w&#x0304;</em>=7/13, <strong>&epsilon;*=2e-13</strong>) is <strong>unconditional <code>CERTIFIED_PASS</code></strong> (<strong>20/20 contiguous rational boxes</strong> strictly <code>&lt; 0</code>, worst <code>dUB/&epsilon;.hi &le; &minus;3.622e-5</code>, exact <code>&minus;3.6224e-5</code>, live <code>UB<sub>W5,L4</sub>.hi(2e-13) = 0.0109828038513762880167849 &lt; 0.0109828038513763</code>), with live zero-surrogate spectral-projector canonical-<em>Q</em> <code>[a, b]</code> (<code>234.0&nbsp;s</code>) <code>drift_disc_ab.hi &le; 2.6692e-18</code>, at-<code>a</code> TV <code>&le; 1.4248e-18</code>, total <strong><code>&le; 4.0940e-18</code></strong> (<code>3.93&times;</code> below <code>1.6077e-17</code>, superseding the earlier <code>9.7124e-23</code> estimate; tighter reference cross-check: <code>2.0339e-18</code> / <code>&minus;4.8106e-5</code>). <strong>Regime&nbsp;I</strong> (<code>[0.8e-11, 1.2e-11]</code>, <em>L</em><sub>off</sub>=26.0, <em>L</em><sub>on</sub>=44.0, <em>w&#x0304;</em>=3/5, <strong>&epsilon;*=1e-11</strong>, <code>UB<sub>W5,L4</sub>.hi = 0.0109828038513756900903505</code>) is <strong>0/20 unconditional, <code>CONDITIONAL_ON_W97_TW35</code></strong> (conditional on the <code>T<sub>w</sub> = 3.5&nbsp;s</code> closed-loop tail decay weight; unproved non-Gaussian Girsanov premise). Retains <code>|&delta;s<sub>1,&phi;</sub>| &le; 3.226e-6</code> and canonical-<em>Q</em> WA <code>7.0036&times;</code>.</li>
+      <li><span class="badge badge-open">Open</span> <strong>Residual SEC <code>N-CSR</code> unlinked rows (<code>T4PP-G3</code>):</strong> Broad 90.32% (&lt;&nbsp;95% target; 1,141/1,141 aliases mapped) and Style 76.66% (&lt;&nbsp;90% target); matched multi-horizon Kalshi quotes and longitudinal Polymarket depth panels.</li>
+      <li><span class="badge badge-open">Open</span> <strong>Full continuous-time Lean&nbsp;4 formalization</strong> of SPDEs, It&ocirc;/HJB verification, and Fujisaki–Kallianpur–Kunita filtering.</li>
+      <li><span class="badge badge-open">Open</span> <strong>Independent external human refereeing</strong> (currently zero external referee reports).</li>
+    </ul>
+
+    <h2>8. Everything else proven: core dependencies vs. byproducts</h2>
+    <p>
+      Not every proved result plays the same structural role. Below, supporting results are split into those <strong>required by the headline pillars</strong> and those retained as <strong>independent byproducts</strong>.
+    </p>
+
+    <h3>A. Required by the core (load-bearing supporting results)</h3>
+    <ul>
+      <li><strong>Non-commuting asymptotic limits</strong>: <em>Needed for: Law&nbsp;III.</em> Letting the trading interval vanish before entry cost vanishes leaves a permanently positive monopoly-like error share (1/3 of prior variance); reversing the order sends error to zero.</li>
+      <li><strong>Sharp contact-geometry constants (<code>25/81</code>, <code>5/24</code>)</strong>: <em>Needed for: Law&nbsp;IV.</em> Locks down the inner asymptotic boundary for reserve-constrained capacity limits in the pure Brownian benchmark.</li>
+      <li><strong>Bounded-contract impossibility across 9 laws</strong>: <em>Needed for: Theorem&nbsp;A / stealth scope.</em> Under pointwise-bounded contracts <code>0 &le; w &le; B</code>, Cauchy–Schwarz joint-Fisher lower bounds exceed <em>B</em> across all 9 variance-matched laws (Gaussian, Laplace, Student-<em>t</em><sub>2.5</sub>–<em>t</em><sub>30</sub>), ruling out trivial bounded-contract fixes.</li>
+      <li><strong>Causal vs. two-sided filter gap (<code>T4PP-G1</code> / <code>G2</code>)</strong>: <em>Needed for: physical-DGP threshold.</em> Restricting the continuous-time filter to strictly predictable (causal) information cuts the slope sharply relative to an anticipating two-sided filter (Witness&nbsp;5 <code>0.3069</code> vs. <code>0.8591</code>; 87.2% of two-sided information came from the future).</li>
+      <li><strong>Finite-horizon <em>H</em><sup>2</sup> stability (<code>T4P-G4</code>)</strong>: <em>Needed for: Witness&nbsp;5 validity.</em> Outward-rounded Krawczyk certification (<code>&rho; &approx; 1.08&times;10<sup>&minus;41</sup></code>) closes sensitivity quadtree, genuine 2nd-partial Hessian (<code>&lambda;<sub>min</sub> &ge; 100.0055</code>), finite-<em>H</em> tangency (<code>r<sub>loc</sub> = 0</code>), and Minkowski + MM IC transient bounds (<strong><code>H<sub>0,star</sub>* = 160</code></strong>, <code>OPEN = 0</code>).</li>
+      <li><strong>Higher-order chaos &amp; <code>tanh(0.30)</code> IV enclosure (<code>T4P-G2</code>)</strong>: <em>Needed for: ruling out low-order truncation artifacts.</em> Strict outward-rounded <code>mpmath.iv</code> enclosure for <code>tanh(0.30)</code> (69,264 leaves) alongside the refined explicit <em>F</em><sub>chaos</sub><sup>*</sup> contract lifting the linear <em>H</em><sup>2</sup> baseline from <code>7.64</code> to <code>8.88</code>.</li>
+      <li><strong>New Lean&nbsp;4 modules <code>#43&ndash;#53</code> &amp; patched <code>#43&ndash;#46</code></strong>: <em>Needed for: formal verification of core claims.</em> Extends kernel-checked coverage to 53 standalone modules (52 active, 31,894 lines, 1,920/1,920 declarations audited for axiom dependencies, 196/196 mutations killed, 800/800 G3 tiles checked via Python exact-<code>Fraction</code> mirror (Lean #53 proves checker soundness &amp; discharges tile 217 &amp; neighbors); incl. <code>#49 PurePDClawback.lean</code>, <code>#50 WhittleKailathChernoff.lean</code>, <code>#51 SeriesConsistentCancel.lean</code>, <code>#52 OddMinimaxCeiling.lean</code>, and <code>#53 RationalPartitionG3.lean</code>).</li>
+      <li><strong>SEC <code>N-CSR</code> partial-identification repair</strong>: <em>Needed for: valid empirical reporting of associational within-fund FE slope <em>&beta;</em>.</em> Replaces retired binary-treatment trimming terminology with exact LP Manski <code>[min, max]</code> / <code>[P5, P95]</code> bounds and bounded-dispersion LP bounds across all 205 hash-verified trusts.</li>
+    </ul>
+
+    <h3>B. Standalone byproducts (not required by the headline laws)</h3>
+    <p class="small-note">These results were proved along the way and are kept for completeness, but the headline theorems above do not depend on them:</p>
+    <ul>
+      <li><strong>Secret vs. fixed inspection schedules:</strong> Randomized monitoring strictly dominates fixed schedules by eliminating predictable reversion windows before verification arrives (a monitoring-design implication of the delayed-verification model).</li>
+      <li><strong><code>z = 0</code> LQR/HJB optimality:</strong> Verified across 19/20 subintervals in the linear-quadratic benchmark (a clean specialization, not needed to establish the general nonlinear claims).</li>
+      <li><strong>AI duty-cycle bursting:</strong> Under delayed feedback and switching costs, optimal automated research alternates discontinuously between active bursting and idle waiting (a distinct equilibrium phenomenon).</li>
+    </ul>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><em>The Price of Being Right</em> | Complete Results Master Page</span>
+      <span><a href="index.html">Overview</a> · <a href="results-theorems.html">Theorems</a> · <a href="results-iv.html">IV Certs</a> · <a href="results-lean.html">Lean 4</a> · <a href="results-empirical.html">Empirical</a></span>
+    </div>
+  </footer>
+</body>
+</html>

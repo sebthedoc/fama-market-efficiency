@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Falsify This Theory | The Price of Being Right</title>
+  <meta name="description" content="Standalone falsification protocol for The Price of Being Right: four refutation routes, empirical kill-criteria for Corollaries 1–5, exact mathematical witness inequalities, Lean 4 and mpmath.iv verification commands, and retracted internal claims.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="results.html">Main Results</a>
+        <a href="empirical.html">Empirical Evidence</a>
+        <a href="method.html">How It Was Built</a>
+        <a href="reviews.html">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="breadcrumb"><a href="index.html">Overview</a> &rsaquo; <a href="reviews.html">Reviews</a> &rsaquo; Falsification Protocol</p>
+    <p class="kicker">Adversarial Verification &amp; Refutation Playbook</p>
+    <h1>How to Falsify <em>The Price of Being Right</em></h1>
+    <p class="lead">
+      A quantitative theory earns credibility only to the extent it can be <strong>broken</strong>. This standalone page gives any reader, referee, empiricist, or formal-methods specialist the exact empirical kill-criteria, mathematical witness inequalities, kernel-verified mutation checks, and already-retracted internal claims needed to test or refute every core claim in the theory.
+    </p>
+    <p class="hero-meta">
+      <strong>Companion Guide:</strong> Falsification Protocol ·
+      <strong>Verification Standard:</strong> Zero fabrication, every number, path, mutation count, and DOI matches verified files on disk.
+    </p>
+
+    <div class="notice">
+      <strong>Open Review Notice:</strong> This theory currently has <strong>zero external human peer-referee reports</strong>. Automated Lean&nbsp;4 kernel checks, outward-rounded <code>mpmath.iv</code> interval arithmetic, and internal adversarial audits are not substitutes for independent human review. If any test below breaks a claim, please open an issue on <a href="https://github.com/sebthedoc/fama-market-efficiency/issues">GitHub Issues</a> or email <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
+    </div>
+
+    <div class="toc">
+      <div class="toc-title">On this page</div>
+      <ol>
+        <li><a href="#routes">Four Routes to Falsification</a></li>
+        <li><a href="#empirical-kills">Empirical Kill-Criteria (Corollaries 1–5)</a></li>
+        <li><a href="#math-refutations">Mathematical Refutation Paths</a></li>
+        <li><a href="#live-verification">Live Verification &amp; Mutation Protocol</a></li>
+        <li><a href="#retracted">Already-Falsified Internal Claims</a></li>
+      </ol>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-value">4 routes</div>
+        <div class="stat-label">Empirical, math, code/Lean, and scope attacks</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">1,920 / 1,920</div>
+        <div class="stat-label">Lean 4 axioms audited (#1–#53, patched #43–#46)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">196 / 196</div>
+        <div class="stat-label">Mutations killed (195/195 active; #1&ndash;#53, patched #43&ndash;#46)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">5 retracted</div>
+        <div class="stat-label">Internal claims falsified &amp; permanently logged</div>
+      </div>
+    </div>
+
+    <h2 id="routes">1. Four Routes to Falsification (Executive Matrix)</h2>
+    <p>
+      Refutation attacks fall into four distinct classes. Separating <em>fatal internal refutations</em> (a counterexample inside stated assumptions) from <em>scope shifts</em> (relaxing a modeling assumption) keeps disagreements scientifically sharp.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Target Layer</th>
+            <th>How to Attack It</th>
+            <th>Concrete Kill Condition</th>
+            <th>Current Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Empirical Data Tests</strong></td>
+            <td>Corollaries 1–5 (real market data)</td>
+            <td>Re-estimate <code>SERIES-FE</code> fee pass-through, matched prediction-market horizon decay, impact scaling, innovation tail index <em>&nu;</em>, and clawback substitution on fresh samples.</td>
+            <td>Point estimate violates the predicted sign/slope outside cluster-robust CIs or worst-case LP Manski bounds (Section&nbsp;2).</td>
+            <td><span class="badge badge-open">Mixed (caveats)</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. Mathematical Counterexamples</strong></td>
+            <td>Core &amp; open theorems (<code>T4P-G1</code>, <code>G3</code>, <code>G4</code>, <code>T4PP-G4</code>, <code>G5</code>)</td>
+            <td>Construct an admissible deviation <em>x</em>&nbsp;&isin;&nbsp;<em>A</em> or bounded contract <em>F</em> breaking a claimed uniform inequality, saddle stability, or budget feasibility bound.</td>
+            <td>Any strict witness inequality in Section&nbsp;3 holds (e.g. <em>D</em>(<em>x</em>;&nbsp;<em>F</em>)&nbsp;&gt;&nbsp;0, <em>&lambda;</em><sub>min</sub>&nbsp;&le;&nbsp;0, or valid MSE beating <code>UB</code>).</td>
+            <td><span class="badge badge-open">2 targets [OPEN]</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Code / IV / Lean&nbsp;4 Mutations</strong></td>
+            <td>Formal &amp; interval-arithmetic certificates</td>
+            <td>Run Lean&nbsp;4 <code>#1&ndash;#53</code> (incl. patched <code>#43&ndash;#46</code>) axiom/mutation suites, outward-rounded <code>mpmath.iv</code> repro scripts, and <code>check_bbox_collisions.py --strict</code>.</td>
+            <td>Any disallowed axiom outside <code>{propext, Classical.choice, Quot.sound}</code>, surviving mutation (exit&nbsp;0), non-enclosing interval, or PDF collision.</td>
+            <td><span class="badge badge-ok">PASS (0 defects)</span></td>
+          </tr>
+          <tr>
+            <td><strong>4. Scope &amp; Assumption Violations</strong></td>
+            <td>Model boundary conditions</td>
+            <td>Drop a stated assumption (linear Kyle <em>&lambda;</em>, Gaussian i.i.d. noise, cash-only limited liability, fixed <em>Q</em>-tape visibility, causal filtration) and re-solve.</td>
+            <td>Conclusion fails <em>inside</em> stated assumptions (fatal) vs. shifts <em>outside</em> them (scope limit requiring revision).</td>
+            <td><span class="badge badge-open">Shifts documented</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="empirical-kills">2. Exact Empirical Kill-Criteria Table (Corollaries 1–5)</h2>
+    <p>
+      Every empirical corollary below states the exact monograph anchor on disk, the observation that would refute it, and the closest verified peer-reviewed literature tests (including studies tagged <code>CONTRADICTS</code>).
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Corollary</th>
+            <th>Monograph Anchor (Exact Values)</th>
+            <th>Exact Kill Criterion</th>
+            <th>External Literature Benchmark</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cor.&nbsp;1: Fee Pass-Through</strong><br><span class="small-note"><code>&beta;<sub>SERIES-FE</sub> = &minus;1</code> vs. Manski bounds</span></td>
+            <td>SEC <code>N-CSR</code> (205 trusts; 11,688 Broad / 8,731 Style rows). Merged <code>SERIES-FE</code>: <code>bond_only 5Y = &minus;1.0092</code> (SE <code>0.0113</code>, <em>p</em>(&minus;1)=<code>0.4163</code>), <code>10Y = &minus;0.9803</code> (SE <code>0.0164</code>, verified Manski <code>[&minus;1.5427, &minus;0.1835]</code>, series-consistent common-<em>b</em> candset LP <code>[&minus;1.2271, &minus;0.8237]</code>, <strong>7/8 &lt; 0</strong> with <code>[P5, P95]</code> fallback and <strong>8/8 &lt; 0</strong> pure candset / unrestricted same-<code>endDate</code> cancellation); <code>equity_only 10Y = &minus;1.0279</code> (SE <code>0.0182</code>, <em>p</em>(&minus;1)=<code>0.1293</code>); <code>all_trusts 10Y = &minus;1.0090</code> (SE <code>0.0136</code>).</td>
+            <td>Within the <em>same</em> portfolio (<code>SERIES-FE</code>), 5Y–10Y net return slopes on expense ratio reject <code>&minus;1</code> toward <code>0</code> or positive <em>and</em> Manski <code>[P5, P95]</code> excludes <code>&minus;1</code>. Caveat: <code>1Y</code> slopes (<code>&minus;1.29</code> to <code>&minus;1.48</code>) overshoot <code>&minus;1</code>, and linkage remains below target (<code>90.32%</code> Broad vs. <code>95%</code>; <code>76.66%</code> Style vs. <code>90%</code>).</td>
+            <td>Blake, Elton &amp; Gruber (1993): slope <code>&approx; &minus;1.0</code> <span class="badge badge-ok">SUPPORTS</span>. Carhart (1997): <code>&minus;1.54</code> <span class="badge badge-open">QUALIFIES</span>. Gil-Bazo &amp; Ruiz-Verd&uacute; (2009): negative gross slope; Cremers &amp; Petajisto (2009): high Active Share <code>+1.13%&ndash;1.39%/yr</code> net <span class="badge badge-bad">CONTRADICTS</span> naive uniform reading.</td>
+          </tr>
+          <tr>
+            <td><strong>Cor.&nbsp;2: Prediction-Market Convergence</strong><br><span class="small-note"><code>T&minus;168h &rarr; T&minus;24h</code></span></td>
+            <td>Matched Polymarket (<em>n</em>=4,374, <em>G</em>=321): Brier <code>0.05082 &rarr; 0.03525</code>, <code>&Delta; = &minus;0.01557</code> (<strong>&minus;30.6%</strong>), <code>SE<sub>cl</sub> = 0.00317</code>, <code>t = &minus;4.905</code>, <code>p = 1.490&times;10<sup>&minus;6</sup></code>. Kalshi (<em>n</em>=12,841, <em>G</em>=1,521): Brier <code>0.02892</code>, <code>REL = 0.00265</code>, MZ <code>a = &minus;0.03961</code>, <code>b = 1.03845</code>. Volume slopes: Kalshi <code>&minus;0.003102</code>, Poly <code>&minus;0.006257</code>.</td>
+            <td>A matched, tick-size-adjusted panel from <code>T&minus;168h</code> to <code>T&minus;24h</code> exhibits flat or rising Brier score (<code>&Delta; &ge; 0</code>), or liquid quartiles systematically underperform illiquid <code>Q1</code> tails after variance and tick-rule controls.</td>
+            <td>Page &amp; Clemen (2013), B&uuml;rgi, Deng &amp; Whelan (2025), Kampakis et al. (2026) <span class="badge badge-ok">SUPPORTS</span>. Tetlock (2008): liquidity sustains noise-trader bias (mirrors Poly <code>Q2=0.04928 &lt; Q3=0.06028</code>) <span class="badge badge-bad">CONTRADICTS</span> monotonicity. Manski (2006) <span class="badge badge-bad">CONTRADICTS</span> naive <code>q = E[y|F]</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Cor.&nbsp;3: Law&nbsp;III <em>k</em><sup>&minus;2/3</sup> Scaling</strong><br><span class="small-note">vs. square-root &amp; log impact</span></td>
+            <td>Fixed-<em>&Delta;</em> insider-count scaling <code>k<sup>&minus;2/3</sup></code>; uniform ceiling <code>C<sub>2</sub> = 1.8366090637847936</code>; Kyle–Back identity <code>&gamma;<sub>t</sub> = &sigma;<sub>z</sub><sup>2</sup>&lambda;<sub>t</sub></code>; <code>1/3</code> error share when <code>&Delta; &rarr; 0</code> before entry cost <em>k</em>.</td>
+            <td>Linear-impact baseline fails where institutional metaorders are concave/logarithmic; scaling core fails if exogenous entry-cost variation yields insider-count elasticity far from <code>&minus;2/3</code> inside a linear-Gaussian batch auction.</td>
+            <td>Kyle &amp; Obizhaeva (2016): <code>2/3</code> bet-arrival exponent <span class="badge badge-ok">SUPPORTS</span>. T&oacute;th et al. (2011): square-root <code>I(Q) &prop; &sigma;(Q/V)<sup>1/2</sup></code>; Zarinelli et al. (2015): <strong>logarithmic</strong> fit over ~5 decades <span class="badge badge-bad">CONTRADICTS</span> linear <em>&lambda;</em>. Collin-Dufresne &amp; Fos (2015): lower <em>&lambda;</em> on 13D days (stealth confirmation).</td>
+          </tr>
+          <tr>
+            <td><strong>Cor.&nbsp;4: Heavy-Tail Thresholds</strong><br><span class="small-note"><code>&nu;<sub>crit</sub><sup>term</sup> = 5.2247</code> vs. <code>3.0002</code></span></td>
+            <td>Physical causal CT filter: <code>&beta;<sub>1p</sub><sup>causal</sup> = 0.306873</code>, <strong><code>&nu;<sub>crit</sub><sup>term</sup>(0<sup>+</sup>) = 5.224701</code></strong> (flips <em>t</em><sub>3</sub>, <em>t</em><sub>4</sub>, <em>t</em><sub>5</sub> to <code>INDET(0<sup>+</sup>)</code>). Two-sided non-causal: <code>&beta;<sub>1p</sub><sup>2sided</sup> = 0.859109</code>, <code>&nu;<sub>crit</sub><sup>2s</sup>(0<sup>+</sup>) = 3.000235</code>. Coarsened 2D <em>H</em><sup>2</sup>: <code>&nu;<sub>crit</sub><sup>H2</sup> = 6.130251</code>.</td>
+            <td>A strictly causal, <code>&epsilon; = 0<sup>+</sup></code> market with verified innovation tail index <code>&nu; &lt; 5.2247</code> achieves verified obedience under <code>0 &le; w &le; B<sub>W5</sub></code>: or formal MLE/KS tests reject Student-<em>t<sub>&nu;</sub></em> tails in favor of faster-decaying laws.</td>
+            <td>Gopikrishnan et al. (1999) &amp; Plerou et al. (1999): <code>&alpha; &approx; 3</code> <span class="badge badge-ok">SUPPORTS</span>. Hansen (1994): conditional Student-<em>t</em> <code>&eta; &approx; 5.7</code> (above <code>5.2247</code>, below <code>6.1303</code>) <span class="badge badge-open">QUALIFIES</span>. Malevergne, Pisarenko &amp; Sornette (2005) &amp; Clauset, Shalizi &amp; Newman (2009) <span class="badge badge-bad">CONTRADICTS</span> naive power laws.</td>
+          </tr>
+          <tr>
+            <td><strong>Cor.&nbsp;5: Limited-Liability Deterrence</strong><br><span class="small-note"><code>z<sub>B</sub>* = 7.6436</code>, <code>1/B = 14.3520</code></span></td>
+            <td>Witness&nbsp;5: <code>B(v) = 0.069676862997311709</code>, <code>1/B(v) = 14.3519664488710157</code>, 1-pole <code>z = 2.8102</code>, <em>H</em><sup>2</sup> <strong><code>z<sub>B</sub>* = 7.64361909970277173</code></strong> (<code>p<sub>0</sub> = 0.009115690105</code>), pure-<em>H</em><sub>3</sub> LB <code>7.768702</code>, <em>F</em><sub>chaos</sub><sup>*</sup> <code>[8.8599, 8.9011]</code>.</td>
+            <td>Real-world enforcement with small, strictly cash-capped penalties (<code>z &lt; 2.81</code>) and rare detection (<code>p<sub>0</sub> &approx; 1%</code>) prevents both direct evasion and substitution into unobserved channels.</td>
+            <td>Karpoff, Lee &amp; Martin (2008a): <code>$0.36</code> legal vs. <code>$2.71</code> reputation (<strong><code>7.53&times;</code></strong>) <span class="badge badge-ok">SUPPORTS</span>. Karpoff, Lee &amp; Martin (2008b): <code>93%</code> job loss, <code>28%</code> criminal, <code>4.3&nbsp;yr</code> prison <span class="badge badge-bad">CONTRADICTS</span> cash-only cap. Chan et al. (2015): accruals-to-real-earnings substitution <span class="badge badge-bad">CONTRADICTS</span> single-channel deterrence.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="math-refutations">3. Mathematical Refutation Paths (Witness Inequalities)</h2>
+    <p>
+      Below are the exact witness inequalities that would refute, or close, each active theoretical target, paired with our honest current status on disk.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Target</th>
+            <th>Status</th>
+            <th>Exact Witness Inequality to Refute</th>
+            <th>Current Certified State</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><code>T4P-G1</code> Branch&nbsp;1A</strong><br><span class="small-note">Global bounded domination</span></td>
+            <td><span class="badge badge-open">[OPEN]</span></td>
+            <td>Given bounded <code>F &isin; [0, Z<sub>max</sub>]</code> with <code>E<sub>0</sub>[F] &le; B(v)</code>, exhibit an admissible control <code>x &isin; A</code> such that <strong><code>D(x; F) := &Delta;G(x) &minus; E<sub>0</sub>[F(L<sub>x</sub> &minus; 1)] &gt; 0</code></strong>.</td>
+            <td><code>F<sub>0</sub>*</code> local curvature aids deterrence (<code>&minus;0.290974 &lt; 0</code>); raising <code>&mu;<sub>Q</sub></code> deepens curvature (<code>&minus;0.428502</code> at <code>&mu;<sub>Q</sub>=2.0</code>) but shifts the <em>H</em><sup>2</sup> saddle. Neither Branch&nbsp;1A nor 1B (blow-up below <code>1/B = 14.3520</code>) is closed.</td>
+          </tr>
+          <tr>
+            <td><strong><code>T4P-G3</code></strong><br><span class="small-note">Global continuum <em>H</em><sup>2</sup> uniqueness</span></td>
+            <td><span class="badge badge-ok">800/800 PASS</span></td>
+            <td>Exhibit a parameter tile in the 800-tile continuum sweep with <strong><code>D<sub>H</sub>(L<sub>0</sub>, I<sub>v</sub>) &gt; 0</code></strong>, or a distinct saddle solving <code>F<sub>1</sub> = F<sub>2</sub> = 0</code>, <code>z<sub>B</sub>p<sub>0</sub> = B(v)</code> with <code>z<sub>B</sub> &lt; z<sub>B</sub>*</code>.</td>
+            <td><strong><code>T4P-G3</code> 800/800 PASS</strong> on exact <code>[9/50, 11/50]</code> (measure <code>1/25</code>, <code>gap=0/1</code>, <code>OPEN=0</code>, <code>annulus_area=0</code>, <code>max D_ub.b = -2.154e-11</code>, SHA-256 <code>b1ef5d23&hellip;490ac699</code>).</td>
+          </tr>
+          <tr>
+            <td><strong><code>T4P-G4</code></strong><br><span class="small-note">Finite-horizon [0,&nbsp;<em>H</em>] deterrence</span></td>
+            <td><span class="badge badge-ok">PASS</span></td>
+            <td>Find <code>H &ge; 160</code> and <code>(L<sub>0</sub>, I<sub>v</sub>) &isin; &Omega;<sub>profit</sub></code> with <strong><code>D<sub>H</sub>(L<sub>0</sub>, I<sub>v</sub>) &gt; 0</code></strong> or <strong><code>&lambda;<sub>min</sub>(&minus;H<sub>inner</sub>) &le; 0</code></strong>, or show an interval-enclosure violation in <code>eval_I_basis_iv</code>.</td>
+            <td>Unconditional PASS at <code>dps=60</code>: <strong><code>H<sub>0,star</sub>* = 160</code></strong> (<code>L<sub>0</sub>* = 80.0</code>, <code>r<sub>loc</sub> = 0</code>), <code>max_outer_D_ub(160).b = &minus;2.5599&times;10<sup>&minus;10</sup> &lt; 0</code> (<code>H=159</code> gives <code>+9.168&times;10<sup>&minus;10</sup> &gt; 0</code>), genuine 2nd-partial Hessian <code>&lambda;<sub>min</sub> &ge; 100.0055</code>, <code>OPEN = 0</code>.</td>
+          </tr>
+          <tr>
+            <td><strong><code>T4PP-G4</code></strong><br><span class="small-note">Portable invariance (9 laws)</span></td>
+            <td><span class="badge badge-open">[OPEN]</span></td>
+            <td>For any of the 9 laws (Gaussian, Laplace, <em>t</em><sub>2.5</sub>–<em>t</em><sub>30</sub>), exhibit <code>0 &le; w &le; B<sub>W5</sub></code> with <strong><code>sup<sub>x</sub> E<sub>0</sub>[w(L<sub>x</sub><sup>mark</sup> &minus; 1)] &ge; &Delta;G(x)</code></strong> at <code>&alpha; = &minus;&alpha;<sub>1p</sub></code>.</td>
+            <td>Mark-only <em>Q</em>-invisible obstruction strictly certified across all 9 laws (Gaussian 2-sided <code>0.2546</code>, causal <code>0.4279</code> vs. <code>B<sub>W5</sub> = 0.0697</code>). Full unrestricted minimax remains <code>[OPEN]</code>.</td>
+          </tr>
+          <tr>
+            <td><strong><code>T4PP-G5</code></strong><br><span class="small-note">Unrestricted OU single-bond minimax</span></td>
+            <td><span class="badge badge-ok">CERTIFIED PASS</span></td>
+            <td>Exhibit an admissible filter/policy with stationary MSE strictly exceeding retained UB <strong><code>0.0109828038513763</code></strong>, or refute the unformalized 3-block filter-propagation <code>drift_disc</code> prose inequality.</td>
+            <td>Live zero-surrogate <code>mpmath.iv</code> (<code>dps=90</code>) audit achieves <strong>Regime&nbsp;II unconditional <code>CERTIFIED_PASS</code></strong> (20/20 boxes strictly <code>&lt; 0</code>, worst <code>dUB/&epsilon;.hi &le; &minus;3.622e-5</code>, <strong><code>UB<sub>W5,L4</sub>.hi(2e-13) = 0.0109828038513762880167849 &lt; 0.0109828038513763</code></strong>, total loc. penalty <code>&le; 4.0940e-18</code>, <code>3.93&times;</code> below <code>1.6077e-17</code>; superseding the earlier pre-WA candidate bound and <code>9.7124e-23</code> estimate). <strong>Regime&nbsp;I</strong> is <code>0/20</code> unconditional, <code>CONDITIONAL_ON_W97_TW35</code>. Underlying 3-block filter-propagation inequality remains a prose bound (not Lean-formalized); standalone SPDE mixing &amp; pathwise <code>K_mean_zakai</code> remain <code>[OPEN]</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="live-verification">4. Live Verification &amp; Mutation-Testing Protocol</h2>
+    <p>
+      Run every check below strictly read-only from the repository root. All Lean&nbsp;4 modules compile under <code>leanprover/lean4:v4.36.0</code> with <code>0</code> errors, <code>0</code> warnings, and <code>0</code> forbidden tokens (<code>sorry</code>, <code>admit</code>, <code>axiom</code>, <code>native_decide</code>, <code>unsafe</code>, <code>extern</code>, <code>sorryAx</code>).
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cohort</th>
+            <th>Modules</th>
+            <th class="num">Lines</th>
+            <th class="num"><code>#print axioms</code></th>
+            <th class="num">Mutations Killed</th>
+            <th>Audit Script</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Prior core (<code>#1&ndash;#39</code>)</td>
+            <td>39 (38 active)</td>
+            <td class="num">23,739</td>
+            <td class="num">1,370 / 1,370</td>
+            <td class="num">114 / 114</td>
+            <td><code>tools/check_lean_axioms.py</code></td>
+          </tr>
+          <tr>
+            <td>Prior additions (<code>#40&ndash;#42</code>)</td>
+            <td>3</td>
+            <td class="num">2,415</td>
+            <td class="num">186 / 186</td>
+            <td class="num">14 / 14</td>
+            <td><code>tools/check_lean_axioms.py</code></td>
+          </tr>
+          <tr>
+            <td>Patched standalone (<code>#43&ndash;#45</code>) <span class="small-note">(<code>H1, M1&ndash;M3, L4</code>)</span></td>
+            <td>3</td>
+            <td class="num">1,709</td>
+            <td class="num">107 / 107</td>
+            <td class="num">18 / 18</td>
+            <td><code>audit_lean_patched.py</code></td>
+          </tr>
+          <tr>
+            <td>Patched <code>#46</code> + <code>#47</code></td>
+            <td>2</td>
+            <td class="num">1,096</td>
+            <td class="num">66 / 66</td>
+            <td class="num">11 / 11</td>
+            <td><code>audit_lean_46_48.py</code></td>
+          </tr>
+          <tr>
+            <td>Module <code>#48</code></td>
+            <td>1</td>
+            <td class="num">401</td>
+            <td class="num">21 / 21</td>
+            <td class="num">6 / 6</td>
+            <td><code>audit_lean_46_48.py</code></td>
+          </tr>
+          <tr>
+            <td>Additions (<code>#49&ndash;#52</code>)</td>
+            <td>4</td>
+            <td class="num">2,141</td>
+            <td class="num">138 / 138</td>
+            <td class="num">26 / 26</td>
+            <td>Per-module Lean 4 axiom &amp; mutation audits</td>
+          </tr>
+          <tr>
+            <td>Module <code>#53</code> (<code>RationalPartitionG3</code>)</td>
+            <td>1</td>
+            <td class="num">393</td>
+            <td class="num">32 / 32</td>
+            <td class="num">7 / 7</td>
+            <td><code>audit_w130_lean53.json</code> + <code>check_g3_800_lean.py</code></td>
+          </tr>
+          <tr>
+            <td><strong>Combined <code>#1&ndash;#53</code> (patched <code>#43&ndash;#46</code>)</strong></td>
+            <td><strong>53 (52 active)</strong></td>
+            <td class="num"><strong>31,894</strong></td>
+            <td class="num"><strong>1,920 / 1,920</strong></td>
+            <td class="num"><strong>196 / 196</strong></td>
+            <td>All strictly <code>&sube; {propext, Classical.choice, Quot.sound}</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Lean 4 axiom &amp; mutation checks</h3>
+    <div class="mono-block">python3 -B tools/check_lean_axioms.py
+python3 -B audit_lean_cores.py
+python3 -B audit_lean_patched.py
+python3 -B audit_lean_46_48.py</div>
+
+    <h3>Outward-rounded <code>mpmath.iv</code> independent reproduction scripts</h3>
+    <div class="mono-block"># T4P-G2: global sd LB, zero-cancellation Jacobians, Krawczyk, Cholesky PD (dps=60, ~3.08s)
+python3 -B repro_g2.py
+
+# T4P-G4: unconditional finite-H quadtree, 2nd-partial Hessian, H_0_star*=160 (dps=60)
+python3 -B verify_g4_h2o3_fixed.py
+
+# T4PP-G5: Zakai Foster-Lyapunov Theorems A/B/C (mp.dps=110, iv.dps=80, ~6.15s)
+python3 -B repro_g5.py</div>
+
+    <h3>PDF bounding-box collision &amp; overflow gate</h3>
+    <div class="mono-block"># Exits 1 on any horizontal overflow (&gt; 560.0 pt on A4) or word-box overprint
+python3 -B check_bbox_collisions.py --strict &lt;path-to-monograph.pdf&gt;</div>
+
+    <h2 id="retracted">5. Already-Falsified &amp; Retracted Internal Claims</h2>
+    <p>
+      Falsification is not hypothetical in this project; our own adversarial audits caught and retracted the following five claims, which remain permanently documented instead of silently overwritten.
+    </p>
+
+    <div class="claim-card">
+      <div class="claim-title">1. v30 bonus-sign KL surrogate (retracted bounded-IC surrogate)</div>
+      <div class="claim-grid">
+        <div>
+          <div class="claim-label">Falsified claim</div>
+          <p>Treated <code>&Delta;U<sub>v30</sub>''(0) = B(R<sub>X2&sup2;</sub> &minus; 2) = +0.2212973966 &gt; 0</code> (with <code>R<sub>X2&sup2;</sub> = 5.176052811 &gt; 2</code>) as a bounded-clawback breach pocket.</p>
+        </div>
+        <div>
+          <div class="claim-label now">Verified correction</div>
+          <p>On the <em>true</em> clawback functional <code>D(x; F) = &Delta;G(x) &minus; E<sub>0</sub>[F(L<sub>x</sub> &minus; 1)]</code>, curvature is <code>&minus;B(R<sub>X2&sup2;</sub> &minus; 1) = &minus;0.2909742596 &lt; 0</code>, which strictly <em>aids</em> local deterrence.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="claim-card">
+      <div class="claim-title">2. Non-causal two-sided filter slope (<code>&beta;<sub>1p</sub><sup>2sided</sup> = 0.8591</code>)</div>
+      <div class="claim-grid">
+        <div>
+          <div class="claim-label">Falsified claim</div>
+          <p>Reduced-form filter peeked at future order flow (<code>t &gt; S</code>), producing <code>&beta;<sub>1p</sub> = 0.859109</code> and an optimistic threshold <code>&nu;<sub>crit</sub><sup>2s</sup>(0<sup>+</sup>) = 3.000235</code>.</p>
+        </div>
+        <div>
+          <div class="claim-label now">Verified correction</div>
+          <p>Removing future flow drops <code>87.24%</code> of squared sensitivity (<code>2.7996&times;</code>), yielding causal <code>&beta;<sub>1p</sub><sup>causal</sup> = 0.306873</code> and <code>&nu;<sub>crit</sub><sup>term</sup>(0<sup>+</sup>) = 5.224701</code>: flipping Student-<em>t</em><sub>4</sub> and <em>t</em><sub>5</sub> to <code>INDET(0<sup>+</sup>)</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="claim-card">
+      <div class="claim-title">3. Mislabeled &ldquo;exact Lee bounds&rdquo; wording</div>
+      <div class="claim-grid">
+        <div>
+          <div class="claim-label">Falsified claim</div>
+          <p>Earlier SEC <code>N-CSR</code> drafts labeled symmetric outcome-tail-trimmed subsample OLS diagnostics as &ldquo;Lee bounds.&rdquo;</p>
+        </div>
+        <div>
+          <div class="claim-label now">Verified correction</div>
+          <p>Lee (2009) applies to binary-treatment mean differences, not continuous-regressor FE OLS slopes. Formally retired in favor of exact worst-case LP Manski <code>[P5, P95]</code> and bounded-dispersion LP intervals.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="claim-card">
+      <div class="claim-title">4. <code>g<sub>1</sub> = 0</code> shifted <code>&minus;c<sub>1</sub>e</code> over-trading witnesses</div>
+      <div class="claim-grid">
+        <div>
+          <div class="claim-label">Falsified claim</div>
+          <p>Earlier <code>g<sub>1</sub> = 0</code> tangent-score witnesses relied on linearization while carrying unbounded linear shifts <code>&minus;&varepsilon;*c<sub>1</sub>e</code>: <code>|&varepsilon;*c<sub>1</sub>| = 14.4033552024</code> (<code>gaussodd</code>, <code>R*=1.84</code>) and <code>70.4314440806</code> (<code>tanh</code>, <code>&lambda;*=0.30</code>).</p>
+        </div>
+        <div>
+          <div class="claim-label now">Verified correction</div>
+          <p>Flagged by <code>fin_amp_audit.py</code> (far exceeding <code>&Vert;&psi;<sub>R</sub>&Vert;<sub>&infin;</sub> = 1.1160</code> and <code>&Vert;tanh&Vert;<sub>&infin;</sub> = 1.0</code>). Finite-amplitude <code>T4P-G2(1)</code> Hotfix&nbsp;0 was later independently audited and certified <strong><code>2/3 + Hotfix 0 PASS</code></strong> (scoped to localized <code>[0,1]</code> stationary two-sided observations; cold-start full-tape <code>(Q<sub>[0,H]</sub>, M<sub>S</sub>)</code> remains <code>[OPEN]</code>) at <code>dps=65</code> after restoring the exact <em>O</em>(&epsilon;<sub>lin</sub><sup>2</sup>) LQR concavity loss and exact <em>L</em><sup>2</sup> Cauchy&ndash;Schwarz cross-cost (<code>z<sub>fin</sub>.a = 7.64367770 &gt; z<sub>B</sub>* = 7.64361910</code>, margin <code>+5.860e-5</code>, <code>1,154</code> leaves, Novikov verified). (Separately, patched Lean <code>#43</code> fixes <code>M1</code> where <code>L 1 = &minus;11/9 &lt; 0</code> lacked <code>0 &le; L i</code>.)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="claim-card">
+      <div class="claim-title">5. Indefinite FQIC anti-diagonal blind spot</div>
+      <div class="claim-grid">
+        <div>
+          <div class="claim-label">Falsified claim</div>
+          <p>Checking only the positive diagonal <code>(t, t)</code> overlooked the profitable shading direction (<code>g<sub>1</sub> = &minus;1</code>) of the indefinite score <code>S<sub>0</sub>(x, y) = q<sub>xy</sub>xy + q<sub>yy</sub>(y&sup2; &minus; 1)</code>.</p>
+        </div>
+        <div>
+          <div class="claim-label now">Verified correction</div>
+          <p>Every unit-gain odd <code>&psi; &isin; C<sub>0</sub><sup>1</sup>(&#8477;)</code> diverges quadratically on the full tape for <em>both</em> signs: <code>+3.7316700629&middot;t&sup2;</code> on <code>(t, t)</code> and <strong><code>+2.4977127692&middot;t&sup2;</code> on <code>(&minus;t, t)</code></strong>: formalized in patched <code>#43</code> (<code>indefinite_score_both_signs_unbounded</code>).</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="small-note">
+      Additional public retractions tracked on <a href="results.html">Main Results</a>: naive 1-pole stealth benchmarks, early 1D Student-<em>t</em><sub>5</sub>/<em>t</em><sub>6</sub> feasibility claims, tick-size-confounded Polymarket depth slope (<code>+0.4997 &rarr; +0.1362</code>), and the benchmark-mismatched bond-fund <code>+1.57%</code> (10Y) / <code>+2.50%</code> (5Y) outperformance figure.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><em>The Price of Being Right</em> | Standalone Falsification Protocol</span>
+      <span><a href="index.html">Overview</a> · <a href="results.html">Main Results</a> · <a href="empirical.html">Empirical Evidence</a> · <a href="method.html">How It Was Built</a> · <a href="reviews.html">Reviews</a></span>
+    </div>
+  </footer>
+</body>
+</html>

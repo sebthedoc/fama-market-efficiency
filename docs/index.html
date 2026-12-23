@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Price of Being Right | Limits of Market Efficiency</title>
+  <meta name="description" content="A unified open monograph establishing quantitative, machine-verified limits of market efficiency, information production, and strategic pricing.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="active" href="index.html">Overview</a>
+        <a href="results.html">Main Results</a>
+        <a href="empirical.html">Empirical Evidence</a>
+        <a href="method.html">How It Was Built</a>
+        <a href="reviews.html">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>The Price of Being Right</h1>
+    <p class="kicker">From Hypothesis to Quantitative Theory: The Limits of Market Efficiency</p>
+    <p class="lead">
+      For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark theorem on the paradox of costly information. Together, they established both why markets tend toward efficiency and why perfection is fundamentally impossible. Yet neither gave a quantitative theory of where the boundary actually lies.
+    </p>
+    <p class="lead">
+      <em>The Price of Being Right</em> builds directly on both foundations to develop a <strong>unified, quantitative theory</strong> of the limits of market efficiency, presented as an open <strong>570-page monograph</strong> (154 unique references), backed by <strong>31,894 historical lines of Lean&nbsp;4 code</strong> (<strong>1,920 machine-checked theorems &amp; lemmas</strong>, declarations audited for axiom dependencies, zero <code>sorry</code>), outward-rounded interval arithmetic, and evidence from three real-world market settings alongside 120 verified empirical and foundational studies.
+    </p>
+    <p class="hero-meta">
+      <strong>Author:</strong> Sebastian Sonntag, Tampere University &middot;
+      <strong>Edition:</strong> v31.5 (570 pp., 23 December 2026) &middot;
+      <strong>arXiv Preprint:</strong> Forthcoming; the arXiv identifier and link will be added here upon posting.
+    </p>
+    <p class="hero-actions" style="margin:0.85rem 0 1.25rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+      <a href="./monograph-v315.pdf" style="display:inline-block; padding:0.65rem 1.2rem; background:var(--accent); color:#fff; border-radius:var(--radius); font-weight:600; text-decoration:none;">Download Monograph PDF (v31.5, 570 pp.)</a>
+      <span style="font-size:0.88rem; color:var(--muted);">Placeholder link (<code>./monograph-v315.pdf</code>); see repository README for release-asset placement.</span>
+    </p>
+
+    <div class="callout" style="border-left:4px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0;">
+      <strong>Call for Community Review:</strong> This is an open research project with <strong>zero external human peer-referee reports so far</strong>. Mathematicians, financial economists, econometricians, and Lean&nbsp;4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via <a href="https://github.com/sebthedoc/fama-market-efficiency/issues">GitHub Issues</a> or at <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
+    </div>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-value">570 pp.</div>
+        <div class="stat-label">1-page cover, 183-page Part I, 386-page addendum</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">31,894 lines</div>
+        <div class="stat-label">Lean 4 code (53 modules / 52 active, 0 sorry)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">1,920 proofs</div>
+        <div class="stat-label">Theorems &amp; lemmas, 100% axiom-audited</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">3 markets</div>
+        <div class="stat-label">Kalshi, Polymarket, and SEC mutual-fund filings</div>
+      </div>
+    </div>
+
+    <h2>From a famous paradox to quantitative laws</h2>
+    <p>
+      Starting from Fama's (1970) Efficient Market Hypothesis, Grossman and Stiglitz (1980) identified a classic paradox: if market prices reflected all information instantaneously, nobody could earn back the cost of doing research, so nobody would do it. Their insight established that <em>perfect</em> efficiency cannot exist when information is costly.
+    </p>
+    <p>
+      What remained open for decades were the <strong>quantitative limits</strong>. How much error must persist? Why doesn't adding more competing traders eliminate it? When does information production collapse discontinuously rather than fade smoothly? And how much of strategic behavior is mathematically invisible inside public price data?
+    </p>
+
+    <div class="callout">
+      <strong>What remains of the Efficient Market Hypothesis?</strong>
+      The dogma of free, instant perfection does not survive. Its deeper core, that remaining inefficiency reflects real costs of information, capacity, noise, and verification, becomes stronger and sharper. Markets are not magically right; they are <em>at most</em> as accurate as the resources and incentives sustaining information production allow.
+    </div>
+
+    <h2>Five core findings: what was assumed vs. what is now shown</h2>
+
+    <div class="claim-card">
+      <div class="claim-title">1. More strategic competitors do not drive prices to perfection</div>
+      <div class="claim-grid">
+        <div>
+          <div class="claim-label">Previously assumed</div>
+          <p>Adding more informed traders steadily intensifies competition, reduces pricing error, and pushes the market closer to full efficiency.</p>
+        </div>
+        <div>
+          <div class="claim-label now">Now shown</div>
+          <p>In strategic timing games, entry of additional informed desks strictly reduces individual profits and hits a uniform ceiling on total informativeness, regardless of how many traders enter. Both the strict descent and the ceiling are formally verified in Lean&nbsp;4.</p>
+        </div>
+      </div>
+      <p style="margin:0.75rem 0 0; font-size:0.9rem;"><a href="finding-1-competition.html">Read the full explanation &rarr;</a></p>
+    </div>
+
+    <div class="claim-card">
+      <div class="claim-title">2. Public order flow alone can be mathematically blind (building on Back, 1992)</div>
+      <div class="claim-grid">
+        <div>
+          <div class="claim-label">Common intuition (prior result: Back, 1992)</div>
+          <p>A common intuition holds that enough order-flow data reveals strategic trading. In continuous-time equilibrium, however, Kyle (1985) and Back (1992) already proved that informed equilibrium order flow is a Brownian motion (&ldquo;inconspicuous trading&rdquo;).</p>
+        </div>
+        <div>
+          <div class="claim-label now">What Theorem A adds</div>
+          <p>Building directly on Kyle (1985) and Back (1992), Theorem&nbsp;A characterizes the off-equilibrium deviation fiber under fixed capacity with positive rent where public order flow stays <em>statistically indistinguishable</em> from background noise (exact zero KL divergence and zero total-variation distance), and proves that delayed mark-based verification decays exponentially with lag.</p>
+        </div>
+      </div>
+      <p style="margin:0.75rem 0 0; font-size:0.9rem;"><a href="finding-2-invisibility.html">Read the full explanation &rarr;</a></p>
+    </div>
+
+    <div class="claim-card">
+      <div class="claim-title">3. Information production hits a sharp collapse cliff</div>
+      <div class="claim-grid">
+        <div>
+          <div class="claim-label">Previously assumed</div>
+          <p>Small increases in research costs, capital frictions, or uncertainty cause market efficiency to erode gradually and smoothly.</p>
+        </div>
+        <div>
+          <div class="claim-label now">Now shown</div>
+          <p>Under capacity costs, monopoly error follows an exact cubic scaling law relative to competitive error. Beyond a sharp critical cost threshold, informed trading does not fade gently; it collapses discontinuously into an uninformative regime.</p>
+        </div>
+      </div>
+      <p style="margin:0.75rem 0 0; font-size:0.9rem;"><a href="finding-3-collapse.html">Read the full explanation &rarr;</a></p>
+    </div>
+
+    <div class="claim-card">
+      <div class="claim-title">4. Simple models fail twice: subtle stealth persists, and tail risk depends on what you see</div>
+      <div class="claim-grid">
+        <div>
+          <div class="claim-label">Previously assumed</div>
+          <p>Testing one simple deviation gives a reliable rule of thumb for robustness, and a single heavy-tail cutoff applies across markets.</p>
+        </div>
+        <div>
+          <div class="claim-label now">Now shown</div>
+          <p>Richer strategies that blend into normal order flow leave an irreducible higher-order gap even when first-order leaks are cancelled through the 9th mode, and heavy-tail breaking points shift dramatically with the observation channel (from <strong>6.13</strong> in the coarsened 2D model to <strong>3.00</strong> two-sided / <strong>5.22</strong> causal in the physical continuous-time model).</p>
+        </div>
+      </div>
+      <p style="margin:0.75rem 0 0; font-size:0.9rem;"><a href="finding-4-tails-and-stealth.html">Read the full explanation &rarr;</a></p>
+    </div>
+
+    <div class="claim-card">
+      <div class="claim-title">5. Large-scale economic theory can be machine-checked and self-correcting</div>
+      <div class="claim-grid">
+        <div>
+          <div class="claim-label">Previously assumed</div>
+          <p>Hundreds of pages of technical proofs must be trusted on manual reading, making hidden gaps or fragile assumptions almost inevitable.</p>
+        </div>
+        <div>
+          <div class="claim-label now">Now shown</div>
+          <p>Core algebraic, spectral, and logical arguments are formalized in Lean&nbsp;4 and verified by the computer kernel with declarations audited for axiom dependencies (historical) (exact counts and scope live on the methodology page). Flawed intermediate claims discovered along the way were publicly retracted rather than glossed over.</p>
+        </div>
+      </div>
+      <p style="margin:0.75rem 0 0; font-size:0.9rem;"><a href="finding-5-verification.html">Read the full explanation &rarr;</a></p>
+    </div>
+
+    <h2>How this was done</h2>
+    <p>
+      Following an initial draft in October 2026, the core research, proof checking, and empirical verification took place during an intensive, around-the-clock sprint on <strong>14–22 December 2026</strong>. The project ran as a <strong>multi-layer swarm</strong> on a <strong>custom-built orchestration harness</strong>: dozens of concurrent research leads coordinated specialized sub-swarms searching for proofs, constructing counterexamples, running high-precision numerics, formalizing results in Lean&nbsp;4, surveying the empirical and theoretical literature (120 verified studies mapped with DOIs), and adversarially refereeing one another.
+    </p>
+    <p>
+      Just like human research, the vast majority of the effort was invisible scaffolding: the swarm explored <strong>many dead-end branches, failed proof attempts, and rejected conjectures</strong> that never entered the final monograph, catching flawed shortcuts, confounds, and brittle assumptions before they could survive into print.
+    </p>
+    <p style="font-size:0.95rem; color:var(--muted);">
+      <strong>Models used:</strong> Frontier models, including <strong>Astra&nbsp;6.2</strong>, <strong>Astra&nbsp;6.3</strong>, <strong>Carbon</strong>, and <strong>Fable&nbsp;5.2</strong>, worked alongside smaller specialist models across the <strong>Gemini</strong>, <strong>Claude</strong>, and <strong>Codex</strong> families to cross-check derivations and reduce single-model blind spots.
+    </p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-value">11,400+ hrs</div>
+        <div class="stat-label">Running lower bound; current full-swarm hours are still accruing on top</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">Multi-layer</div>
+        <div class="stat-label">Dozens of research leads coordinating specialist sub-swarms</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">Lean 4</div>
+        <div class="stat-label">53 modules (52 active), 31,894 lines, 1,920 proofs, 0 sorry</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">9-day sprint</div>
+        <div class="stat-label">Continuous Dec 14–22 push (4,769+ git commits)</div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Peer-review status:</strong> This is an open working monograph with <strong>zero external human peer-referee reports so far</strong>. Core finite/algebraic results are machine-checked in Lean&nbsp;4 and key constants are verified with outward-rounded interval arithmetic, but independent human mathematical and econometric review has not yet taken place.
+    </div>
+
+    <h2>What is in this repository</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Contents</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Monograph &amp; write-ups</strong></td>
+            <td>The unified 570-page open monograph (154 references) covering all five theoretical pillars, scope restrictions, explicit retractions, and open problems.</td>
+          </tr>
+          <tr>
+            <td><strong>Lean&nbsp;4 formalizations</strong></td>
+            <td>Standalone machine-checked proof modules verifying algebraic, spectral, eigenvalue, and logical cores with declarations audited for axiom dependencies (historical).</td>
+          </tr>
+          <tr>
+            <td><strong>Verification scripts</strong></td>
+            <td>Reproducible Python checks using outward-rounded interval arithmetic (<code>mpmath.iv</code>), high-precision solvers, and counterexample tests.</td>
+          </tr>
+          <tr>
+            <td><strong>Empirical pipelines</strong></td>
+            <td>Public-data analyses across Kalshi event contracts, Polymarket matched horizons, and SEC EDGAR <code>N-CSR</code> mutual-fund filings.</td>
+          </tr>
+          <tr>
+            <td><strong>Public companion site</strong></td>
+            <td>This static, tracker-free 5-page summary (<code>docs/</code>) for journalists, economists, and researchers from neighboring fields.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How the results are verified (in short)</h2>
+    <ul>
+      <li><strong>Machine-checked proofs:</strong> <strong>53 Lean&nbsp;4 modules</strong> (52 active), <strong>31,894 lines</strong>, <strong>1,920 theorems and lemmas</strong>, <strong>100% axiom audit</strong> (zero <code>sorry</code>), and <strong>196/196 mutation tests</strong> caught (incl. patched <code>#43&ndash;#46</code> and <code>#48&ndash;#53</code>; Lean #53 proves checker soundness and discharges tile 217 &amp; neighbors; Python mirror checks 800/800 G3 tiles).</li>
+      <li><strong>Certified numerics:</strong> Key inequalities, constants, and phase-transition brackets checked with <strong>50–80 digit outward-rounded interval arithmetic</strong> (<code>mpmath.iv</code>).</li>
+      <li><strong>Real-world data checks:</strong> <strong>3 market settings</strong> (1,521 Kalshi events, 321 matched Polymarket events, and 205 SEC mutual-fund trusts) with confounds reported and corrected openly.</li>
+      <li><strong>Adversarial self-audit:</strong> Cross-checked across multiple AI model families with an explicit ledger of retracted intermediate claims. <em>Still missing: independent human peer review.</em></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <div class="claim-card">
+      <p style="margin-bottom:0.45rem;"><strong>Sebastian Sonntag</strong> · Post-doctoral researcher / research fellow in AI, <strong>Tampere University</strong></p>
+      <p style="margin-bottom:0.45rem; color:var(--muted); font-size:0.95rem;">
+        Alongside his research in artificial intelligence, Sebastian has a long-standing interest in financial markets and quantitative economics. He has long been fascinated by the Efficient Market Hypothesis, the tension between how fast markets absorb information and what remains fundamentally hard or costly to price, which motivated turning this project into a unified, machine-verified theory.
+      </p>
+      <p style="margin:0; font-size:0.9rem; color:var(--muted);">
+        Contact: <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a> · Repository: <a href="https://github.com/sebthedoc/fama-market-efficiency">sebthedoc/fama-market-efficiency</a>
+      </p>
+    </div>
+
+    <h2>Explore the theory</h2>
+    <p class="small-note">Because the top bar only lists the five primary tabs, every page in this companion site (17 pages total) is linked directly below.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Group</th>
+            <th>Page</th>
+            <th>What it covers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Main pages</strong></td>
+            <td><a href="index.html"><strong>Overview</strong></a></td>
+            <td>Landing page, Fama + Grossman &amp; Stiglitz framing, 5 core findings, repo summary.</td>
+          </tr>
+          <tr>
+            <td><strong>Main pages</strong></td>
+            <td><a href="results.html"><strong>Main Results</strong></a></td>
+            <td>Master results page: how everything connects, core dependencies vs. byproducts, retractions, open items.</td>
+          </tr>
+          <tr>
+            <td><strong>Main pages</strong></td>
+            <td><a href="empirical.html"><strong>Empirical Evidence</strong></a></td>
+            <td>3 primary datasets plus study-by-study audit of 120 verified papers (58 support, 48 qualify, 14 contradict).</td>
+          </tr>
+          <tr>
+            <td><strong>Main pages</strong></td>
+            <td><a href="method.html"><strong>How It Was Built</strong></a></td>
+            <td>Four-layer verification pipeline, Lean&nbsp;4 workflow, interval arithmetic, and swarm methodology.</td>
+          </tr>
+          <tr>
+            <td><strong>Main pages</strong></td>
+            <td><a href="reviews.html"><strong>Reviews</strong></a></td>
+            <td>Independent AI senior-referee prompt and unvarnished verdicts (zero external human reviews yet).</td>
+          </tr>
+          <tr>
+            <td><strong>Results subpages</strong></td>
+            <td><a href="results-theorems.html"><strong>Core Theorems &amp; Dichotomy</strong></a></td>
+            <td>Law&nbsp;III, Theorem&nbsp;A, Law&nbsp;IV, odd-<em>&psi;</em> divergence, physical-DGP threshold, full-<em>A</em> dichotomy.</td>
+          </tr>
+          <tr>
+            <td><strong>Results subpages</strong></td>
+            <td><a href="results-iv.html"><strong>H&sup2;, Chaos &amp; IV Certificates</strong></a></td>
+            <td>Outward-rounded <code>mpmath.iv</code> enclosures, Krawczyk grids, finite-horizon bounds, OU minimax bracket.</td>
+          </tr>
+          <tr>
+            <td><strong>Results subpages</strong></td>
+            <td><a href="results-lean.html"><strong>Lean 4 Formal Cores</strong></a></td>
+            <td>All 53 modules (52 active), 31,894 lines, 1,920/1,920 axiom audits, 196/196 mutations killed; Lean #53 proves checker soundness &amp; tile 217/neighbors, Python mirror checks 800/800 G3 tiles.</td>
+          </tr>
+          <tr>
+            <td><strong>Results subpages</strong></td>
+            <td><a href="results-empirical.html"><strong>Empirical Diagnostics</strong></a></td>
+            <td>Detailed Kalshi, Polymarket, and SEC <code>N-CSR</code> 205/205 linkbase, Manski, and candset LP tables.</td>
+          </tr>
+          <tr>
+            <td><strong>Finding explainers</strong></td>
+            <td><a href="finding-1-competition.html"><strong>Finding 1: Competition</strong></a></td>
+            <td>Why adding more informed traders hits a uniform ceiling (Law&nbsp;III).</td>
+          </tr>
+          <tr>
+            <td><strong>Finding explainers</strong></td>
+            <td><a href="finding-2-invisibility.html"><strong>Finding 2: Invisibility</strong></a></td>
+            <td>Why public order flow alone can be statistically blind (Theorem&nbsp;A).</td>
+          </tr>
+          <tr>
+            <td><strong>Finding explainers</strong></td>
+            <td><a href="finding-3-collapse.html"><strong>Finding 3: Collapse</strong></a></td>
+            <td>Why information production hits a discontinuous cliff (Law&nbsp;IV).</td>
+          </tr>
+          <tr>
+            <td><strong>Finding explainers</strong></td>
+            <td><a href="finding-4-tails-and-stealth.html"><strong>Finding 4: Tails &amp; Stealth</strong></a></td>
+            <td>Higher-order stealth gaps and observation-channel heavy-tail shifts.</td>
+          </tr>
+          <tr>
+            <td><strong>Finding explainers</strong></td>
+            <td><a href="finding-5-verification.html"><strong>Finding 5: Verification</strong></a></td>
+            <td>Machine-checked economic theory and public self-correction.</td>
+          </tr>
+          <tr>
+            <td><strong>Reference pages</strong></td>
+            <td><a href="implications.html"><strong>Quantitative Implications</strong></a></td>
+            <td>Pricing formulas, comparative statics, and takeaways for investors and regulators.</td>
+          </tr>
+          <tr>
+            <td><strong>Reference pages</strong></td>
+            <td><a href="falsification.html"><strong>How to Falsify</strong></a></td>
+            <td>Kill criteria, counterexample inequalities, reproduction scripts, and retracted claims.</td>
+          </tr>
+          <tr>
+            <td><strong>Reference pages</strong></td>
+            <td><a href="goals.html"><strong>Active Research Goals</strong></a></td>
+            <td>Research ladder scorecard and honest status of remaining open goals.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><em>The Price of Being Right</em> | Open Working Monograph v31.5 (23 Dec 2026) · <a href="./monograph-v315.pdf">Download PDF</a></span>
+      <span><a href="https://github.com/sebthedoc/fama-market-efficiency">GitHub Repository</a> · No human peer review yet · No trackers</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding 3: Discontinuous Collapse (Law IV) | The Price of Being Right</title>
+  <meta name="description" content="Complete technical chapter on Law IV: exact cubic scaling V_1^3 = V_0^2 V_inf, fold bifurcation at critical cost F_c, contact-geometry constants 25/81 and 5/24, AI duty-cycle bursting, empirical evidence, and falsification criteria.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="results.html">Main Results</a>
+        <a href="empirical.html">Empirical Evidence</a>
+        <a href="method.html">How It Was Built</a>
+        <a href="reviews.html">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="kicker">Core Finding 3 of 5 · <a href="index.html">&larr; Overview</a> · <a href="results-theorems.html#law-iv">Theorems Subpage</a></p>
+    <h1>Information production hits a sharp collapse cliff (Law IV)</h1>
+    <p class="lead">
+      Linear intuition predicts that modest rises in research costs, balance-sheet charges, or execution frictions erode market accuracy smoothly. Under capacity constraints, equilibrium information production instead obeys a fold bifurcation: monopoly pricing error satisfies an exact cubic scaling law relative to the competitive floor, and crossing a sharp critical fixed cost <em>F<sub>c</sub></em> collapses the informative equilibrium discontinuously to the uninformed variance <em>V</em><sub>0</sub>.
+    </p>
+
+    <nav class="subnav" aria-label="Core findings">
+      <a href="finding-1-competition.html">1. Competition (Law III)</a>
+      <a href="finding-2-invisibility.html">2. Invisibility (Thm A)</a>
+      <a class="active" href="finding-3-collapse.html">3. Collapse (Law IV)</a>
+      <a href="finding-4-tails-and-stealth.html">4. Tails &amp; Stealth</a>
+      <a href="finding-5-verification.html">5. Verification</a>
+    </nav>
+
+    <div class="toc">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#setup">Formal Stationary Capacity-Cost Economy</a></li>
+        <li><a href="#cubic">Exact Cubic Scaling Law &amp; Worked Table</a></li>
+        <li><a href="#proof">Step-by-Step Proof Architecture</a></li>
+        <li><a href="#geometry">Contact Geometry &amp; Narrow-<em>C</em> LQR/HJB Bounds</a></li>
+        <li><a href="#bursting">Dynamic Extension: AI Duty-Cycle Bursting</a></li>
+        <li><a href="#empirical">Empirical &amp; Literature Positioning (20 + 21 Studies)</a></li>
+        <li><a href="#implications">Implications for Market Structure &amp; Financial Stability</a></li>
+        <li><a href="#scope">Scope Restrictions &amp; Falsification Criteria</a></li>
+      </ol>
+    </div>
+
+    <h2 id="setup">1. Formal Stationary Capacity-Cost Economy</h2>
+    <p>
+      Consider a stationary informed-trading economy where acquiring and monetizing fundamental information requires both a fixed research/infrastructure cost <em>F</em>&nbsp;&gt;&nbsp;0 and costly risk-bearing/execution capacity:
+    </p>
+    <div class="mono-block">Variance anchors:
+  V<sub>0</sub>    : uninformed prior pricing-error variance (no active research)
+  V<sub>&infin;</sub>    : competitive floor under unlimited entry at F = 0
+  V<sub>1</sub>    : optimal stationary monopoly error at the peak of the cost frontier
+  F<sub>c</sub>    : critical fixed cost separating informative vs. collapsed regimes
+
+Stationary revenue function:
+  R(V) &ge; 0  for V &isin; (0, V<sub>0</sub>],   R(V<sub>0</sub>) = 0,   lim<sub>V &rarr; 0+</sub> R(V) = 0</div>
+    <p>
+      The two boundary zeros encode economic logic familiar from Grossman &amp; Stiglitz (1980): if prices are completely uninformative (<em>V</em>&nbsp;=&nbsp;<em>V</em><sub>0</sub>), no informed signal is active; if prices were perfectly revealing (<em>V</em>&nbsp;&rarr;&nbsp;0<sup>+</sup>), trading profit would vanish completely, eliminating any incentive to pay <em>F</em>. By continuity and positivity on the interior, revenue must peak at an interior variance <em>V</em><sub>1</sub>.
+    </p>
+
+    <h2 id="cubic">2. Exact Cubic Scaling Law &amp; Worked Table</h2>
+    <div class="claim-card">
+      <div class="claim-grid">
+        <div>
+          <div class="claim-label">Smooth comparative-statics assumption</div>
+          <p>Raising research cost <em>F</em> nudges pricing error continuously from <em>V</em><sub>&infin;</sub> toward <em>V</em><sub>0</sub> with no discontinuity or tipping point.</p>
+        </div>
+        <div>
+          <div class="claim-label now">Proved result (Law IV)</div>
+          <p>At the critical tangency of the capacity-cost frontier, monopoly error satisfies <strong><code>V<sub>1</sub><sup>3</sup> = V<sub>0</sub><sup>2</sup> V<sub>&infin;</sub></code></strong>. Beyond <strong><code>F<sub>c</sub> = max<sub>V</sub> R(V)</code></strong>, no stationary informative equilibrium exists and variance jumps discontinuously to <strong><code>V<sub>0</sub></code></strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mono-block">Exact Law IV identity:        V<sub>1</sub><sup>3</sup>  =  V<sub>0</sub><sup>2</sup> &middot; V<sub>&infin;</sub>
+Normalized error ratio:       V<sub>1</sub> / V<sub>0</sub>  =  (V<sub>&infin;</sub> / V<sub>0</sub>)<sup>1/3</sup>
+Equilibrium regimes:          F &le; F<sub>c</sub>   &rArr;   stationary informative equilibrium exists
+                              F &gt; F<sub>c</sub>   &rArr;   collapse cliff: V jumps discontinuously to V<sub>0</sub></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">Competitive Floor <code>V<sub>&infin;</sub>/V<sub>0</sub></code></th>
+            <th class="num">Monopoly Error <code>V<sub>1</sub>/V<sub>0</sub></code></th>
+            <th class="num">Error Cut by Competition</th>
+            <th class="num">Error Cut by Monopoly</th>
+            <th class="num">Monopoly / Comp. Ratio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num"><code>0.0001</code> (0.01%)</td>
+            <td class="num"><code>0.0464</code> (4.64%)</td>
+            <td class="num">99.99%</td>
+            <td class="num">95.36%</td>
+            <td class="num">464.2&times;</td>
+          </tr>
+          <tr>
+            <td class="num"><code>0.0010</code> (0.10%)</td>
+            <td class="num"><code>0.1000</code> (10.0%)</td>
+            <td class="num">99.90%</td>
+            <td class="num">90.00%</td>
+            <td class="num">100.0&times;</td>
+          </tr>
+          <tr>
+            <td class="num"><code>0.0100</code> (1.00%)</td>
+            <td class="num"><code>0.2154</code> (21.5%)</td>
+            <td class="num">99.00%</td>
+            <td class="num">78.46%</td>
+            <td class="num">21.5&times;</td>
+          </tr>
+          <tr>
+            <td class="num"><code>0.0500</code> (5.00%)</td>
+            <td class="num"><code>0.3684</code> (36.8%)</td>
+            <td class="num">95.00%</td>
+            <td class="num">63.16%</td>
+            <td class="num">7.4&times;</td>
+          </tr>
+          <tr>
+            <td class="num"><code>0.1000</code> (10.0%)</td>
+            <td class="num"><code>0.4642</code> (46.4%)</td>
+            <td class="num">90.00%</td>
+            <td class="num">53.58%</td>
+            <td class="num">4.6&times;</td>
+          </tr>
+          <tr>
+            <td class="num"><code>0.2500</code> (25.0%)</td>
+            <td class="num"><code>0.6300</code> (63.0%)</td>
+            <td class="num">75.00%</td>
+            <td class="num">37.00%</td>
+            <td class="num">2.5&times;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The cube-root penalty grows dramatically as the underlying market gets easier to price: when competition eliminates 99.9% of variance, a monopoly still leaves 10.0% behind (a <strong>100&times;</strong> ratio); when competition leaves 0.01%, a monopoly leaves 4.64% (a <strong>464&times;</strong> ratio).
+    </p>
+
+    <h2 id="proof">3. Step-by-Step Proof Architecture</h2>
+    <ol>
+      <li><strong>Constructing the stationary profit curve <em>R(V)</em>:</strong> Under quadratic/capacity trading costs and Bayesian pricing, steady-state informed profit is a smooth function of pricing-error variance <em>V</em>&nbsp;&isin;&nbsp;(0,&nbsp;<em>V</em><sub>0</sub>] combining signal advantage (proportional to <em>V</em>) with optimal capacity scaling determined by the price-impact trade-off.</li>
+      <li><strong>Unimodality &amp; interior tangency:</strong> Differentiating <em>R(V)</em> with respect to <em>V</em> produces a unique interior stationary point where marginal signal-advantage loss balances marginal market-depth gain. Solving <code>R&prime;(V<sub>1</sub>) = 0</code> in canonical normalized coordinates gives the exact cubic balance <code>V<sub>1</sub><sup>3</sup> = V<sub>0</sub><sup>2</sup> V<sub>&infin;</sub></code>.</li>
+      <li><strong>Fold bifurcation (saddle-node collision):</strong> For any fixed cost <code>0 &lt; F &lt; F<sub>c</sub></code>, the equilibrium condition <code>R(V) = F</code> has two distinct informative roots: a stable higher-accuracy branch and an unstable lower-accuracy branch. As <em>F</em>&nbsp;&uarr;&nbsp;<em>F<sub>c</sub></em>, the two roots coalesce at <code>V = V<sub>1</sub></code> with infinite comparative-static slope (<code>dV/dF &rarr; +&infin;</code>).</li>
+      <li><strong>Discontinuous jump for <em>F &gt; F<sub>c</sub></em>:</strong> An arbitrarily small increase beyond <em>F<sub>c</sub></em> destroys both informative roots simultaneously. The unique remaining equilibrium is the uninformed market <code>V = V<sub>0</sub></code>, yielding a discrete upward jump of size <code>V<sub>0</sub> &minus; V<sub>1</sub> = V<sub>0</sub> (1 &minus; (V<sub>&infin;</sub>/V<sub>0</sub>)<sup>1/3</sup>)</code>.</li>
+    </ol>
+
+    <h2 id="geometry">4. Contact Geometry &amp; Narrow-<em>C</em> LQR/HJB Bounds</h2>
+    <p>
+      In addition to the canonical cubic scaling law, the theory pins down exact boundary constants for reserve-constrained capacity limits and narrow-capacity LQR/HJB control:
+    </p>
+    <ul>
+      <li><strong>Exact contact-geometry inner constants:</strong> Under deterministic reserve-constrained capacity limits in the pure Brownian benchmark, the asymptotic boundary yields exact rational inner constants <strong><code>25/81</code></strong> and <strong><code>5/24</code></strong>.</li>
+      <li><strong>Narrow-<em>C</em> LQR/HJB optimality (<code>T4P-G5</code>):</strong> Across a 20-subinterval zero-gap partition of <code>C &isin; [0.002642, 0.039517]</code> (gap measure <code>0.0</code>, <code>mpmath.iv</code> at 55 digits):
+        <ul>
+          <li>Under <code>z = 0</code> penalty: unconditional IV bracket passes on all <strong>20/20 subintervals</strong> (max width <code>1.099&times;10<sup>&minus;4</sup></code>).</li>
+          <li>Under <code>z = 0</code> cap: exact linear-Gaussian optimality <strong><code>V<sub>LG</sub> = G<sub>vis</sub> = 0.104129</code></strong> holds on <strong>19/20 subintervals</strong> (plus right of index&nbsp;0; index&nbsp;0 contains <code>K<sub>vis</sub> = 0.003046</code>).</li>
+          <li>Under <code>z &gt; 0</code> clawback deterrence: remains <span class="badge badge-open">OPEN</span>, inheriting the open full-<em>A</em> dichotomy (<code>T4P-G1</code>).</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2 id="bursting">5. Dynamic Extension: AI Duty-Cycle Bursting</h2>
+    <p>
+      The stationary collapse cliff also generates a rich dynamic byproduct when automated or AI-assisted research desks face <strong>switching costs</strong> and <strong>delayed feedback</strong>. Instead of running smoothly at a constant steady-state intensity, the optimal policy can turn information production on and off discontinuously: alternating between active bursting episodes (where variance is driven down sharply) and idle waiting windows (where pricing error drifts back up toward <em>V</em><sub>0</sub> until mispricing grows profitable enough to justify restarting).
+    </p>
+
+    <h2 id="empirical">6. Empirical &amp; Literature Positioning (20 + 21 Studies)</h2>
+    <ul>
+      <li><strong>Prediction markets &amp; hard arbitrage caps (<a href="empirical.html#lit-pred-markets">20 studies</a>: 11 support, 7 qualify, 2 contradict):</strong>
+        <ul>
+          <li>Zitzewitz (2026, NBER WP 35845) uses PredictIt&rsquo;s $850 position cap as a natural experiment, documenting bid sums frequently <strong>&gt; 110%</strong> and severe longshot overpricing when arbitrage capacity is capped.</li>
+          <li>Kampakis et al. (2026, 766M+ Polymarket trades) confirm calibration error concentrates sharply in illiquid Q1 tails, paralleling our own Polymarket quartile jump (<code>Q1 Brier = 0.11407</code> vs. <code>Q4 = 0.05327</code>, <code>&rho; = &minus;0.2669</code>) and matched horizon drop (<code>&minus;30.6%</code>, <code>p = 1.49&times;10<sup>&minus;6</sup></code>).</li>
+          <li><strong>Key contradiction:</strong> Tetlock (2008) shows higher liquidity can sustain or amplify temporary noise-trader biases (reflected in our non-monotonic Polymarket Q2/Q3 jump: <code>0.04928</code> vs. <code>0.06028</code>), warning that liquidity alone does not guarantee monotonic error decay.</li>
+        </ul>
+      </li>
+      <li><strong>Mutual funds &amp; liquidity-driven DRS (<a href="empirical.html#lit-fee-drag">21 studies</a>: 11 support, 8 qualify, 2 contradict):</strong> Chen, Hong, Huang &amp; Kubik (2004, <em>AER</em>) document declining gross and net returns with lagged fund size (concentrated in small/illiquid stocks), providing direct empirical support for the finite-capacity rent equilibrium linking Berk &amp; Green (2004) to Law&nbsp;IV.</li>
+    </ul>
+
+    <h2 id="implications">7. Implications for Market Structure &amp; Financial Stability</h2>
+    <ul>
+      <li><strong>Deceptive calm before cliffs:</strong> A market operating slightly below <em>F<sub>c</sub></em> can exhibit low spreads and high price accuracy right up until a modest funding shock triggers abrupt withdrawal of active research.</li>
+      <li><strong>Extreme sensitivity to monopoly power:</strong> Even small reductions in competition magnify residual error nonlinearly via the cube-root exponent <code>1/3</code>.</li>
+      <li><strong>Design lesson:</strong> Keeping research/verification infrastructure subsidized or shared can prevent discontinuous exit in thin or specialized asset classes.</li>
+    </ul>
+
+    <h2 id="scope">8. Scope Restrictions &amp; Falsification Criteria</h2>
+    <ul>
+      <li><strong>Heterogeneous costs:</strong> With a smooth continuous distribution of trader fixed costs <em>F</em>, the aggregate cliff softens into a steep S-curve while preserving local amplification near the modal cost threshold.</li>
+      <li><strong>Falsification test:</strong> Observing a smooth interior informative branch for <code>F &gt; F<sub>c</sub></code> in a controlled experimental implementation of the canonical capacity-cost model, or violating <code>V<sub>1</sub><sup>3</sup> = V<sub>0</sub><sup>2</sup> V<sub>&infin;</sub></code> at tangency, directly refutes Law&nbsp;IV. See <a href="falsification.html">How to Falsify</a>.</li>
+    </ul>
+
+    <div class="card-grid" style="grid-template-columns:1fr 1fr;">
+      <a class="nav-card" href="finding-2-invisibility.html">
+        <h3>&larr; Previous: Finding 2 (Theorem A)</h3>
+        <p>Public order flow alone can be mathematically blind.</p>
+      </a>
+      <a class="nav-card" href="finding-4-tails-and-stealth.html">
+        <h3>Next: Finding 4 (Tails &amp; Stealth) &rarr;</h3>
+        <p>Full technical chapter on Wiener chaos, Krawczyk enclosures, and channel-dependent tail cliffs.</p>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><em>The Price of Being Right</em> | Core Finding 3 (Law IV)</span>
+      <span><a href="index.html">Overview</a> · <a href="results.html">Main Results</a> · <a href="results-theorems.html">Theorems</a> · <a href="falsification.html">Falsification</a></span>
+    </div>
+  </footer>
+</body>
+</html>
