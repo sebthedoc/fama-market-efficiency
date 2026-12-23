@@ -33,31 +33,57 @@
       <strong>Important boundary:</strong> These are <strong>AI senior-referee assessments</strong>, <em>not</em> human peer review. The project still has <strong>zero external human peer-referee reports</strong>. We publish the skeptical verdicts openly, including every denial of higher tiers, so readers can inspect the exact criticisms alongside the theorems.
     </div>
 
-    <h2>Canonical referee prompt for Edition <code>v31.5</code></h2>
+    <h2>Canonical referee prompt for Edition <code>v31.6</code></h2>
     <p>
-      To make the final <code>v31.5</code> audit round reproducible and comparable across models, every referee in the <code>v31.5</code> round receives the exact prompt below verbatim (stored in <code>reviews/REFEREE_PROMPT_V316.md</code>, file SHA-256 <code>784b52b27765b7d9510f720829efa3f79e3a36d0b4f99d0df0f8961afd14b8bf</code>, block SHA-256 <code>9f91a2e8286e3cda1d5a1d05194a85378cebcdef31f48274c0f94f62ad91e291</code>). Earlier <code>v26&ndash;v28</code> Tier&nbsp;4 verdicts used <code>ASTRA_MASTER_REVIEW_PROMPT.md</code>, and earlier release audits (Carbon <code>v31</code>, Fable&nbsp;5.2 <code>v31.3</code>, Carbon <code>v31.3</code>) were run prior to standardizing this prompt; they are labeled separately from the identical-prompt <code>v31.5</code> round.
+      To make the final <code>v31.6</code> audit round reproducible and comparable across models, every referee in the <code>v31.6</code> round receives the exact prompt below verbatim (stored in <code>reviews/REFEREE_PROMPT_V316.md</code>, file SHA-256 <code>5a993e85f713b04a9290e7bc5fcf65ff0b5a2455a9d248df267c92f2249125ca</code>, block SHA-256 <code>112d74a1d48f7084f745f8fa6e5c2eba2713316e7e3f947baae7249bf57b9f39</code>). Earlier <code>v26&ndash;v28</code> Tier&nbsp;4 verdicts used <code>ASTRA_MASTER_REVIEW_PROMPT.md</code>, and earlier release audits (Carbon <code>v31</code>, Fable&nbsp;5.2 <code>v31.3</code>, Carbon <code>v31.3</code>) were run prior to standardizing this prompt; they are labeled separately from the identical-prompt <code>v31.5</code> round.
     </p>
     <div class="claim-card" style="background:var(--bg); padding:1rem;">
-      <pre style="margin:0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:0.84rem; line-height:1.55;"><code>You are an independent senior referee reviewing "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency" (v31.6) and its public repository.
+      <pre style="margin:0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:0.84rem; line-height:1.55;"><code>You are an independent senior referee reviewing "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency" (v31.6) and its public repository. This is an AI referee review, not human peer review ([human-ref] = 0); your report will be published on a website as written.
 
-Inspect the monograph, proofs, code, data, documentation, and prior reviews with full discretion over where to focus. Do not edit repository files. Mark anything you cannot verify directly as UNVERIFIED. This is an AI referee review, not human peer review ([human-ref] = 0).
+The work is large: a monograph, Lean formalization, code, data, and documentation. You cannot check all of it. Identify the 3-5 headline claims and trace each end to end: prose statement -&gt; Lean statement -&gt; proof -&gt; supporting code/data. Spend remaining effort where an error would matter most. Do not open any prior review files until you have recorded your own headline claims and initial findings; afterwards, note where you disagree with prior reviews. Do not edit repository files.
 
-Tell us honestly: what holds up, what is wrong or overstated, what is missing or already known in the literature, and whether this release is ready to publish as it stands.
+Tell us honestly: what holds up, what is wrong or overstated, what is missing or already known in the literature, and whether this release is ready to publish as it stands. No praise padding.
 
-Please structure your report as:
+Lean checks:
+- Build the project on the pinned toolchain (`lake build` or `lake env lean` per module if no root target is defined); report the exact result.
+- Search for `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `@[extern]`, and `@[implemented_by]`.
+- Without modifying tracked files (use `lake env lean --stdin` or an untracked scratch file you delete afterward), run `#print axioms` on the headline theorems and check that definitions are non-vacuous and hypotheses are jointly satisfiable (e.g., via an explicit witness/model).
+- Check that each formal statement matches the prose claim in hypotheses, quantifiers, and strength. "It compiles" verifies the formal statement only, not the economic interpretation or empirical claims.
 
-## Assessment
-A brief, candid statement of the work, its scientific contribution and significance, and its main limitations.
+Code &amp; Data checks (for headline empirical/numerical claims):
+- Re-run the scripts generating headline figures/tables where feasible; verify outputs match the monograph.
+- Check for hardcoded parameters, rounding direction of certified bounds, look-ahead bias, or silent data filtering that drives the result.
+
+Rules of evidence:
+- Every finding cites a location (file/section/line) and how you established it.
+- Distinguish RAN (built/executed/re-derived) from READ (inspected only); mark everything else UNVERIFIED.
+- Cite prior literature only if you have checked the source (use web search if available); otherwise mark the citation UNVERIFIED.
+
+Complete all repository checks and draft your findings before writing the final report, so the opening summary accurately reflects your conclusions. Keep the report under ~1,500 words, excluding tables.
+
+## What This Is and Why It Matters
+Max 120 words, for a reader who has never heard of this work and is not a specialist. Plain language, no jargon, no IDs. Say what the work claims, what would be significant if it holds, and in one sentence how far it does hold.
 
 ## Verdict
 First line: READY_TO_PUBLISH | READY_WITH_MINOR_FIXES | HOLD
-Followed by 2-4 sentences explaining why.
+(HOLD if any P0 is open; MINOR_FIXES if only P1/P2.)
+Then 2-4 sentences explaining why.
+
+## Is the Research Sound?
+Short prose: what holds up, what is wrong or overstated, what is already known.
+
+## Headline Claims
+| Claim | Prose location | Lean theorem | Statement matches prose? | Axioms / sorry | Status (RAN/READ/UNVERIFIED) |
+|---|---|---|---|---|---|
 
 ## Findings
-| ID | Priority (P0/P1/P2) | Location | Issue | Suggested Fix |
-|---|---|---|---|---|
+P0 = invalidates a central claim; P1 = material error or overstatement; P2 = minor.
+| ID | Priority | Location | Issue | Evidence (RAN/READ) | Suggested Fix |
+|---|---|---|---|---|---|
 
-## What You Checked and What Remains Unverified</code></pre>
+## Coverage and What Remains Unverified
+Commit hash, date, toolchain version. State plainly which parts you examined in depth, which you sampled, and which you did not open.
+</code></pre>
     </div>
 
     <h2>Historical prompt (<code>v26&ndash;v28</code> Tier&nbsp;4 verdicts)</h2>
