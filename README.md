@@ -78,7 +78,7 @@ Read more: [`docs/implications.html`](docs/implications.html).
 ## Quick verification
 
 ```sh
-(cd reviews && shasum -a 256 -c REFEREE_PROMPT_V319.sha256)
+(cd reviews && shasum -a 256 -c REFEREE_PROMPT_V320.sha256)
 python3 -B lean/check_g3_800_lean.py
 python3 -B verification/validate_claims_registry.py
 python3 -B verification/verify_g5_loc_band_repaired.py --no-write
@@ -88,10 +88,10 @@ python3 -B verification/verify_g5_loc_band_repaired.py --no-write
 
 | Directory | Contents |
 |---|---|
-| [`monograph/`](monograph/) | The unified `v32.0` monograph PDF ([`the-price-of-being-right-v32.0.pdf`](monograph/the-price-of-being-right-v32.0.pdf), 578 pp.), LaTeX source archive (`arxiv-clean-src.tar.gz`, Part I source only: 183 of 578 pages), and release manifest (`MANIFEST_V319_PUBLIC.json`). |
+| [`monograph/`](monograph/) | The unified `v32.0` monograph PDF ([`the-price-of-being-right-v32.0.pdf`](monograph/the-price-of-being-right-v32.0.pdf), 578 pp.), LaTeX source archive (`arxiv-clean-src.tar.gz`, Part I source only: 183 of 578 pages), and release manifest (`MANIFEST_V320_PUBLIC.json`). |
 | [`lean/`](lean/) | 53 core standalone Lean 4 modules (`#1-#53`) under `lean/modules/` plus 26 cited Lean files under `lean/cited/` (`18` standalone building cleanly via `lake build`, including `FV1993.lean` + `8` non-building multi-file reference snapshots), `lakefile.toml` (`defaultTargets = ["Fama", "FamaCited"]`), `lake-manifest.json`, pinned `lean-toolchain` (`leanprover/lean4:v4.36.0`), exact rational partition checker (`check_g3_800_lean.py`), and module #53 audit ledger (`audit_w130_lean53.json`). No `.lake/` build caches are committed. |
 | [`verification/`](verification/) | Shipped JSON/JSONL certificates and checkers (`claims_registry_v32.json`, `validate_claims_registry.py`, `g3_800_canonical_tiles.jsonl`, `w121_g3_800_summary.json`, `g1_ledger_v32.json`, `w120_repro_g2_quadfix.json`, `verify_g5_loc_band_repaired.py`, `w143_g5_loc_band_repaired.json`, `upstream/`, `w133_ncen_probe.json`). Raw market data, empirical pipelines, and upstream `mpmath.iv` tile/box generators for G1-G4 are unshipped in the public snapshot. |
-| [`reviews/`](reviews/) | Canonical `v32.0` referee prompt (`REFEREE_PROMPT_V319.md` with `.sha256`) and `reviews/README.md`. Previous referee reports remain in the private archive. |
+| [`reviews/`](reviews/) | Canonical `v32.0` referee prompt (`REFEREE_PROMPT_V320.md` with `.sha256`), the three blind `v32.0` AI referee reports (`W165_CARBON_V320_FINAL.md`, `W165_FABLE_V320_FINAL.md`, `W165_ASTRA_V320_FINAL.md`), and `reviews/README.md`. |
 | [`docs/`](docs/) | Static, tracker-free companion site (`.nojekyll`, CSS, HTML pages, Markdown guides, and bundled `docs/the-price-of-being-right-v32.0.pdf`). |
 
 ## How this was done

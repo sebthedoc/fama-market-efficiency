@@ -1,5 +1,7 @@
 # Tier 4 → Tier 4+ → Tier 4++: Active Research Goals & Verified Vision
 
+**Repository:** [https://github.com/sebthedoc/fama-market-efficiency](https://github.com/sebthedoc/fama-market-efficiency) | **Companion Site:** [https://sebthedoc.github.io/fama-market-efficiency/](https://sebthedoc.github.io/fama-market-efficiency/)
+
 > **ACTIVE RESEARCH GOALS: Tier 4+ and Tier 4++ are NOT yet achieved. No human referee has reviewed this monograph.**
 >
 > AI-referee standing: **Tier 4** assigned on Editions **v27/v28** (22 Dec 2026); release audits on **v31** (Carbon), **v31.3** (Fable 5.2), and **v31.7** (Astra, Carbon, Fable 5.2) completed (23 Dec 2026). Edition: **v32.0 (`578 pp.`: 1 + 183 + 394)** - Snapshot date: **23 December 2026** - External human peer-referee reports: **0** - Companion web page: [`goals.html`](./goals.html) - Visual stylesheet: [`style.css`](./style.css).

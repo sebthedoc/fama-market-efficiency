@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Independent Model Reviews | The Price of Being Right</title>
-  <meta name="description" content="Canonical v31.9 referee prompt and independent AI senior-referee review round (Astra, Carbon, Fable 5.2) on The Price of Being Right.">
+  <meta name="description" content="Canonical v32.0 referee prompt and independent AI senior-referee review round (Astra, Fable 5.2, Carbon) on The Price of Being Right.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,19 +26,19 @@
     <p class="kicker">Adversarial AI Refereeing · Prompt &amp; Verdicts</p>
     <h1>Independent Model Reviews</h1>
     <p class="lead">
-      To prevent self-congratulation, Edition <code>v31.9</code> of the monograph was evaluated by three independent frontier referee models (<strong>Carbon</strong>, <strong>Fable&nbsp;5.2</strong>, and <strong>Astra</strong>) with explicit instructions <em>not</em> to flatter, to separate proved results from open gaps, and to hunt for broken steps. Current Edition <code>v32.0</code> incorporates the minor fixes from those published <code>v31.9</code> reports (linked below).
+      To prevent self-congratulation, Edition <code>v32.0</code> (commit <code>ae6e18bd</code>) of the monograph is evaluated by three independent frontier referee models (<strong>Astra</strong>, <strong>Fable&nbsp;5.2</strong>, and <strong>Carbon</strong>) with explicit instructions <em>not</em> to flatter, to separate proved results from open gaps, and to hunt for broken steps. Completed <code>v32.0</code> reports are linked below.
     </p>
 
     <div class="notice">
       <strong>Important boundary:</strong> These are <strong>AI senior-referee assessments</strong>, <em>not</em> human peer review. The project still has <strong>zero external human peer-referee reports</strong> (<code>[human-ref] = 0</code>). All referee reports for the final blind review round will be published here as written, including every criticism and open finding.
     </div>
 
-    <h2>Canonical referee prompt for Edition <code>v31.9</code></h2>
+    <h2>Canonical referee prompt for Edition <code>v32.0</code></h2>
     <p>
-      To make the final <code>v31.9</code> audit round reproducible and comparable across models, every referee in the <code>v31.9</code> round receives the exact prompt below verbatim (stored in <code>reviews/REFEREE_PROMPT_V319.md</code> with its companion <code>.sha256</code> file).
+      To make the <code>v32.0</code> audit round reproducible and comparable across models, every referee in the <code>v32.0</code> round receives the exact prompt below verbatim (stored in <code>reviews/REFEREE_PROMPT_V320.md</code> with its companion <code>.sha256</code> file; block SHA-256: <code>3bbd388777e7fdf6880af633d74ca46c03f1b62397367d57c84ba33f51846226</code>).
     </p>
     <div class="claim-card" style="background:var(--bg); padding:1rem;">
-      <pre style="margin:0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:0.84rem; line-height:1.55;"><code>You are an independent senior referee reviewing "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency" (v31.9) and its public repository. This is an AI referee review, not human peer review ([human-ref] = 0); your report will be published on a website as written.
+      <pre style="margin:0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:0.84rem; line-height:1.55;"><code>You are an independent senior referee reviewing "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency" (v32.0) and its public repository. This is an AI referee review, not human peer review ([human-ref] = 0); your report will be published on a website as written.
 
 Examine the monograph, Lean formalization, code, data, and documentation as thoroughly as you can. Identify the headline claims and trace them end to end: prose statement -&gt; Lean statement -&gt; proof -&gt; supporting code/data. You have full discretion to inspect anything else in the repository where an error could matter. Do not edit repository files.
 
@@ -86,7 +86,7 @@ Commit hash, date, toolchain version. State plainly which parts you examined in 
 </code></pre>
     </div>
 
-    <h2>Final <code>v31.9</code> Review Round (commit <code>649bc88d</code>; minor fixes incorporated in <code>v32.0</code>)</h2>
+    <h2>Edition <code>v32.0</code> Review Round (commit <code>ae6e18bd</code>)</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -100,21 +100,21 @@ Commit hash, date, toolchain version. State plainly which parts you examined in 
         <tbody>
           <tr>
             <td><strong>Carbon</strong> (<code>gemini-4-carbon-high</code>)</td>
-            <td><code>v31.9</code> &middot; <code>649bc88d</code></td>
-            <td><span class="badge badge-ok">READY_WITH_MINOR_FIXES</span></td>
-            <td><code>0 P0, 4 P1, 2 P2</code>. Built all 71 Lean targets (<code>18,393</code> jobs, <code>4,570</code> kernel theorems, standard axioms only), ran all 7 shipped Python scripts, and checked Law III, DR6, Law IV, and <code>g1_ledger_v32.json</code>. Flagged unrendered Part II &sect;46 errata in the standalone Part I LaTeX tarball, companion-page scope alignment, and unshipped generators. AI audit; <code>[human-ref] = 0</code>. <a href="../reviews/W163_CARBON_V319_FINAL.md">Report</a>.</td>
+            <td><code>v32.0</code> &middot; <code>ae6e18bd</code></td>
+            <td><span class="badge badge-open">READY_WITH_MINOR_FIXES</span></td>
+            <td>0 P0, 4 P1, 3 P2. <a href="../reviews/W165_CARBON_V320_FINAL.md">W165_CARBON_V320_FINAL.md</a></td>
           </tr>
           <tr>
             <td><strong>Fable 5.2</strong> (<code>claude-fable-5-2</code>)</td>
-            <td><code>v31.9</code> &middot; <code>649bc88d</code></td>
+            <td><code>v32.0</code> &middot; <code>ae6e18bd</code></td>
             <td><span class="badge badge-open">READY_WITH_MINOR_FIXES</span></td>
-            <td>0 P0, 6 P1, 6 P2 &middot; <a href="../reviews/W163_FABLE_V319_FINAL.md">Read full report</a></td>
+            <td><code>0 P0, 5 P1, 6 P2</code> &middot; <a href="../reviews/W165_FABLE_V320_FINAL.md">Read full report</a></td>
           </tr>
           <tr>
             <td><strong>Astra</strong> (<code>gpt-6.3-astra</code>)</td>
-            <td><code>v31.9</code> &middot; <code>649bc88d</code></td>
+            <td><code>v32.0</code> &middot; <code>ae6e18bd</code></td>
             <td><span class="badge badge-open">READY_WITH_MINOR_FIXES</span></td>
-            <td>0 P0, 4 P1, 2 P2 &middot; <a href="../reviews/W163_ASTRA_V319_FINAL.md">Read full report</a></td>
+            <td><code>0 P0, 4 P1, 1 P2</code> &middot; <a href="../reviews/W165_ASTRA_V320_FINAL.md">Read full report</a></td>
           </tr>
         </tbody>
       </table>
@@ -122,7 +122,7 @@ Commit hash, date, toolchain version. State plainly which parts you examined in 
 
     <h2>Where this leads next</h2>
     <p>
-      The canonical <code>v31.9</code> prompt and completed <code>v31.9</code> reports live in <code>reviews/</code>; earlier draft-edition reviews remain in git history. If you are a mathematician, financial economist, econometrician, or Lean&nbsp;4 specialist and want to report an error or submit an independent critique, please open an issue on <a href="https://github.com/sebthedoc/fama-market-efficiency/issues">GitHub Issues</a> or write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
+      The canonical <code>v32.0</code> prompt and completed <code>v32.0</code> reports live in <code>reviews/</code>; earlier draft-edition reviews remain in git history. If you are a mathematician, financial economist, econometrician, or Lean&nbsp;4 specialist and want to report an error or submit an independent critique, please open an issue on <a href="https://github.com/sebthedoc/fama-market-efficiency/issues">GitHub Issues</a> or write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
     </p>
   </main>
 
