@@ -135,6 +135,24 @@ Return four concise, technical sections:
         </thead>
         <tbody>
           <tr>
+            <td><strong>Carbon</strong> (<code>v31.5</code> canonical, <code>14882944</code>)</td>
+            <td>23 Dec 2026 · 570 pp.</td>
+            <td><span class="badge badge-ok">READY_WITH_MINOR_FIXES</span></td>
+            <td>Archived at <code>reviews/v315-canonical-round/W147_CARBON_V315_CANONICAL.md</code>. Audited commit <code>14882944</code> with the exact canonical <code>REFEREE_PROMPT_V315.md</code> (block SHA-256 <code>0be8f107...ddaef</code>): <code>P0=0</code> mathematical falsehoods, exact prompt parity, and accurate G1/G5 scope safeguards. Flagged packaging/sync items (unpatched Lean <code>#43-#45</code>, standalone validator paths, <code>Item C.3(b)</code> drift, outward rounding), all fixed in commits <code>6f627642</code> and <code>810efa44</code>. AI audit; <code>[human-ref] = 0</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Fable 5.2</strong> (<code>v31.5</code> canonical, <code>14882944</code>)</td>
+            <td>23 Dec 2026 · 570 pp.</td>
+            <td><span class="badge badge-open">HOLD</span></td>
+            <td>Archived at <code>reviews/v315-canonical-round/W147_FABLE_V315_CANONICAL.md</code>. Audited commit <code>14882944</code> with the exact canonical <code>REFEREE_PROMPT_V315.md</code> (block SHA-256 <code>0be8f107...ddaef</code>): no numerical certificate status contradicted, but held release over unpatched Lean <code>#43-#45</code>, non-standalone verification commands, and five precision items (<code>lam_min</code> outward rounding, G5 point vs. band max, <code>Item C.3(b)</code> drift, README wording, reviews attribution). All fixed in commits <code>6f627642</code> and <code>810efa44</code>. AI audit; <code>[human-ref] = 0</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Fable 5.2</strong> (<code>v31.5</code> full-repo audit, <code>14882944</code>)</td>
+            <td>23 Dec 2026 · repo root</td>
+            <td><span class="badge badge-open">HOLD</span></td>
+            <td>Archived at <code>reviews/v315-canonical-round/W147_FABLE_FULL_REPO_AUDIT.md</code> (host-path strings redacted). Audited the full repository root at <code>14882944</code>: verified PDF/manifest hashes, prompt parity, Lean forbidden-token scan, and zero em dashes, while flagging three blockers (private-repo <code>master</code> default branch exposure, unpatched Lean <code>#43-#45</code>, failing clean-clone verifiers) plus quoted username hygiene. Repo-tree blockers fixed in commits <code>6f627642</code> and <code>810efa44</code>. AI audit; <code>[human-ref] = 0</code>.</td>
+          </tr>
+          <tr>
             <td><strong>Carbon</strong> (<code>v31.4</code> audit, <code>W142</code>)</td>
             <td>23 Dec 2026 · 570 pp.</td>
             <td><span class="badge badge-ok">READY_WITH_MINOR_FIXES</span></td>
@@ -213,7 +231,7 @@ Return four concise, technical sections:
 
     <h2>Where this leads next</h2>
     <p>
-      The public repository ships the three pre-canonical <code>v31.3&ndash;v31.4</code> audit reports (Fable&nbsp;5.2 <code>v31.3</code>, Carbon <code>v31.3</code>, and Carbon <code>v31.4</code>) under <code>reviews/precanonical-audits-v313-v314/</code>. The earlier historical verdict reports summarized above (Astra <code>v28</code>, Carbon <code>v27</code>, Carbon <code>v26</code>, Astra <code>v13</code>, Carbon <code>v31</code>) and <code>ASTRA_MASTER_REVIEW_PROMPT.md</code> remain in the private archive. If you are a mathematician, financial economist, econometrician, or Lean&nbsp;4 specialist and disagree with any grade or claim above, please open an issue on <a href="https://github.com/sebthedoc/fama-market-efficiency/issues">GitHub Issues</a> or write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
+      The public repository ships the three canonical <code>v31.5</code> audits (Carbon <code>v31.5</code>, Fable&nbsp;5.2 <code>v31.5</code>, and Fable&nbsp;5.2 full-repo audit) under <code>reviews/v315-canonical-round/</code>, alongside the three pre-canonical <code>v31.3&ndash;v31.4</code> audit reports (Fable&nbsp;5.2 <code>v31.3</code>, Carbon <code>v31.3</code>, and Carbon <code>v31.4</code>) under <code>reviews/precanonical-audits-v313-v314/</code>. The earlier historical verdict reports summarized above (Astra <code>v28</code>, Carbon <code>v27</code>, Carbon <code>v26</code>, Astra <code>v13</code>, Carbon <code>v31</code>) and <code>ASTRA_MASTER_REVIEW_PROMPT.md</code> remain in the private archive. If you are a mathematician, financial economist, econometrician, or Lean&nbsp;4 specialist and disagree with any grade or claim above, please open an issue on <a href="https://github.com/sebthedoc/fama-market-efficiency/issues">GitHub Issues</a> or write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
     </p>
   </main>
 
