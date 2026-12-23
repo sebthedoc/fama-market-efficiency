@@ -87,7 +87,8 @@ def rat_to_iv(q):
 
 def rat_box_to_iv(q_lo, q_hi):
     """Exact outward-rounded mpmath.iv enclosure of closed interval [q_lo, q_hi]."""
-    assert q_lo < q_hi
+    if not (q_lo < q_hi):
+        raise RuntimeError(f"Invalid rational box: q_lo={q_lo} is not < q_hi={q_hi}")
     iv_a = rat_to_iv(q_lo)
     iv_b = rat_to_iv(q_hi)
     return mp.iv.mpf([min(iv_a.a, iv_b.a), max(iv_a.b, iv_b.b)])
@@ -95,7 +96,8 @@ def rat_box_to_iv(q_lo, q_hi):
 
 def make_rational_partition(q_start, q_end, n_boxes):
     """Exact contiguous partition of [q_start, q_end] into n_boxes rational subintervals."""
-    assert q_start > 0 and q_end > q_start and n_boxes >= 1
+    if not (q_start > 0 and q_end > q_start and n_boxes >= 1):
+        raise RuntimeError(f"Invalid partition args: q_start={q_start}, q_end={q_end}, n_boxes={n_boxes}")
     width = (q_end - q_start) / n_boxes
     boxes = []
     for k in range(n_boxes):
@@ -104,8 +106,10 @@ def make_rational_partition(q_start, q_end, n_boxes):
         boxes.append((lo, hi))
     # Verify exact rational contiguity
     for k in range(n_boxes - 1):
-        assert boxes[k][1] == boxes[k + 1][0], f"Partition gap at box {k}"
-    assert boxes[0][0] == q_start and boxes[-1][1] == q_end
+        if not (boxes[k][1] == boxes[k + 1][0]):
+            raise RuntimeError(f"Partition gap at box {k}")
+    if not (boxes[0][0] == q_start and boxes[-1][1] == q_end):
+        raise RuntimeError("Partition endpoints do not match [q_start, q_end]")
     return boxes
 
 
@@ -130,7 +134,8 @@ def nstr_ceil(x, digits=16):
         ctx.prec = digits
         ctx.rounding = decimal.ROUND_CEILING
         r = +d
-    assert r >= d
+    if not (r >= d):
+        raise RuntimeError(f"nstr_ceil rounding failed: {r} < {d}")
     return format(r, "g")
 
 
@@ -144,7 +149,8 @@ def nstr_floor(x, digits=16):
         ctx.prec = digits
         ctx.rounding = decimal.ROUND_FLOOR
         r = +d
-    assert r <= d
+    if not (r <= d):
+        raise RuntimeError(f"nstr_floor rounding failed: {r} > {d}")
     return format(r, "g")
 
 
@@ -211,7 +217,8 @@ def det3_iv(M):
 
 def inv3_iv(M):
     d = det3_iv(M)
-    assert not (d.a <= 0 <= d.b), f"Singular 3x3 matrix: det={d}"
+    if d.a <= 0 <= d.b:
+        raise RuntimeError(f"Singular 3x3 matrix: det={d}")
     inv_d = mp.iv.mpf("1") / d
     return [
         [
@@ -357,10 +364,12 @@ def main():
             mat_mul_iv(P_star, mat_mul_iv(R_mat, P_star)),
         )
     )
-    assert care_iv_res < mp.mpf("1e-75") and is_spd_sylvester_iv(P_star)
+    if not (care_iv_res < mp.mpf("1e-75") and is_spd_sylvester_iv(P_star)):
+        raise RuntimeError(f"CARE residual or SPD check failed: res={care_iv_res}")
 
     eigs, V, W = w58.eigendecomp_3x3_hurwitz_iv(Fe)
-    assert max_abs_entry_iv(mat_sub_iv(mat_mul_iv(V, W), I3)) < mp.mpf("1e-75")
+    if not (max_abs_entry_iv(mat_sub_iv(mat_mul_iv(V, W), I3)) < mp.mpf("1e-75")):
+        raise RuntimeError("Eigendecomposition V*W != I3 within 1e-75")
     alpha_e = eigs[0]
     u0 = P_star[0][0]
     su0 = mp.iv.sqrt(u0)
@@ -387,9 +396,11 @@ def main():
     W_o = solve_lyap_sym_3x3_via_eig_iv(eigs, V, W, R_mat)
     P_star_inv = inv3_iv(P_star)
     D_0 = mat_sub_iv(P_star_inv, W_o)
-    assert is_spd_sylvester_iv(W_o) and is_spd_sylvester_iv(D_0)
+    if not (is_spd_sylvester_iv(W_o) and is_spd_sylvester_iv(D_0)):
+        raise RuntimeError("SPD check failed for W_o or D_0")
     diff_SZ_P = mat_sub_iv(Sigma_Z, P_star)
-    assert is_spd_sylvester_iv(diff_SZ_P)
+    if not is_spd_sylvester_iv(diff_SZ_P):
+        raise RuntimeError("SPD check failed for Sigma_Z - P_star")
     diff_SZ_P_inv = inv3_iv(diff_SZ_P)
 
     def certify_washout_iv(L_off_iv):
@@ -401,7 +412,8 @@ def main():
         Phi_dir = mat_mul_iv(Et, mat_mul_iv(Kt_inv, P_star_inv))
         norm_Phi_F = frob_norm_iv(Phi_dir)
         lam_min_P_dir = w61.sym_eig_bounds_3x3_iv(P_dir)[0]
-        assert iv_lo(lam_min_P_dir) > 0
+        if not (iv_lo(lam_min_P_dir) > 0):
+            raise RuntimeError(f"lam_min_P_dir not strictly positive: {lam_min_P_dir}")
         KL_dir_tower = (norm_Phi_F ** 2) * (mp.iv.mpf("4") * tr_Sigma_Z) / (mp.iv.mpf("2") * lam_min_P_dir)
         Ksz = mat_sub_iv(mat_add_iv(diff_SZ_P_inv, W_o), mat_mul_iv(EtT, mat_mul_iv(W_o, Et)))
         P_sz = mat_add_iv(P_star, mat_mul_iv(Et, mat_mul_iv(inv3_iv(Ksz), EtT)))
@@ -460,7 +472,11 @@ def main():
     s1_certified_repaired_iv = _iv_from_decimal_pair(s1_cert_d["lo"], s1_cert_d["hi"])
     s1_3cyc_d = w122_json["surgical_repair_closures"]["regime_II_unconditional_3cyc_Loff34_Lon44"]["s1_3cyc_certified_iv"]
     s1_3cyc_certified_iv = _iv_from_decimal_pair(s1_3cyc_d["lo"], s1_3cyc_d["hi"])
-    assert iv_hi(s1_certified_repaired_iv) < 0 and iv_hi(s1_3cyc_certified_iv) < 0
+    if not (iv_hi(s1_certified_repaired_iv) < 0 and iv_hi(s1_3cyc_certified_iv) < 0):
+        raise RuntimeError(
+            f"Certified s1 slope interval(s) not strictly negative: "
+            f"s1_repaired.hi={iv_hi(s1_certified_repaired_iv)}, s1_3cyc.hi={iv_hi(s1_3cyc_certified_iv)}"
+        )
 
     # -------------------------------------------------------------------------
     # SECTION 3: Stage-1 / Stage-2 Constants (matching repro_g5_final.py)
@@ -506,7 +522,8 @@ def main():
         + eps_boot * D1_norm_boot * D1_norm_boot * frob_dR1
         + D1_norm_boot * D1_norm_boot * frob_R0
     )
-    assert iv_hi(M_Fe_int_sq * G_boot_repaired) < iv_lo(C_EP)
+    if not (iv_hi(M_Fe_int_sq * G_boot_repaired) < iv_lo(C_EP)):
+        raise RuntimeError("Bootstrap contraction check failed: hi(M_Fe_int_sq * G_boot_repaired) >= lo(C_EP)")
 
     C_L1 = (C_P1 * c_norm + frob_Pstar * alpha_R) / SIG_SQ_IV
     C_EL = (C_EP * c_norm + C_P1 * alpha_R + eps_boot * C_EP * alpha_R) / SIG_SQ_IV
@@ -693,7 +710,8 @@ def main():
         for _j in range(3):
             _prod = mat_mul_iv(F_projs[_i], F_projs[_j])
             _tgt = F_projs[_i] if _i == _j else [[mp.iv.mpf("0")] * 3 for _ in range(3)]
-            assert max_abs_entry_iv(mat_sub_iv(_prod, _tgt)) < mp.mpf("1e-75"), f"Projector idempotency failed ({_i},{_j})"
+            if not (max_abs_entry_iv(mat_sub_iv(_prod, _tgt)) < mp.mpf("1e-75")):
+                raise RuntimeError(f"Projector idempotency failed ({_i},{_j})")
 
     gQ_sup_L2 = ke_L1_iv * phi_l2 + su0 * sqrt_v_xi * lip_R
     gQ_tau_coeffs = [
@@ -755,7 +773,8 @@ def main():
             drift_amp_ab (L674-676) and at-a TV_to_CARE (L607)
           - Explicit reset_cost / eps term inside the box evaluation.
         """
-        assert iv_lo(ev) > 0
+        if not (iv_lo(ev) > 0):
+            raise RuntimeError(f"Epsilon box lower bound must be positive: ev={ev}")
         L_on_tilt = mp.iv.mpf(n_active_blocks) * L_on
         Q_max_tilt = (psi_inf * psi_inf * L_on_tilt) / SIG_SQ_IV
 
@@ -786,7 +805,8 @@ def main():
         # 3-cycle tilt budget inside clip_rem_L2 (L_on_tilt = 3*L_on = 132.0 for Regime II)
         u0_max_ev = u0 + ev * C_P1 + ev * ev * C_EP
         arg_kb_tilt = mp.iv.mpf("6") * L_on_tilt * (ev * ev) * (alpha_R * alpha_R / SIG_SQ_IV) * u0_max_ev
-        assert iv_hi(arg_kb_tilt) < mp.mpf("0.5"), f"arg_kb_tilt >= 0.5: {arg_kb_tilt}"
+        if not (iv_hi(arg_kb_tilt) < mp.mpf("0.5")):
+            raise RuntimeError(f"arg_kb_tilt >= 0.5: {arg_kb_tilt}")
         K_P0_to_Peps_L2 = mp.iv.exp(mp.iv.mpf("0.5") * ev * ev * Q_max_tilt) * (
             (mp.iv.mpf("1") - arg_kb_tilt) ** mp.iv.mpf("-0.0625")
         )
@@ -829,7 +849,8 @@ def main():
         nov_bdd_L8_sqrt = mp.iv.exp((mp.iv.mpf("64") * T_half_iv / SIG_SQ_IV) * (b_surr_inf * b_surr_inf))
         lam_lin_L16 = mp.iv.mpf("256") * (alpha_R * alpha_R / SIG_SQ_IV) * (ev * ev)
         arg_lin_L16 = mp.iv.mpf("4") * T_half_iv * lam_lin_L16 * u0
-        assert iv_hi(arg_lin_L16) < mp.mpf("0.5"), f"arg_lin_L16 >= 0.5: {arg_lin_L16}"
+        if not (iv_hi(arg_lin_L16) < mp.mpf("0.5")):
+            raise RuntimeError(f"arg_lin_L16 >= 0.5: {arg_lin_L16}")
         nov_lin_L8_sqrt = (mp.iv.mpf("1") - arg_lin_L16) ** mp.iv.mpf("-0.125")
         nov_L8_surr_sqrt = nov_bdd_L8_sqrt * nov_lin_L8_sqrt
 
@@ -846,7 +867,8 @@ def main():
         )
         mu4_surr = mu4_surr_pe4 * (ev ** 4)
         eta_opt_L4 = ((mp.iv.mpf("3") * mu4_surr) / (mp.iv.mpf("2") * C_level)) ** mp.iv.mpf("0.2")
-        assert iv_hi(eta_opt_L4) <= eta_max_level, f"eta_opt_L4 > eta_max_level: {eta_opt_L4}"
+        if not (iv_hi(eta_opt_L4) <= eta_max_level):
+            raise RuntimeError(f"eta_opt_L4 > eta_max_level: {eta_opt_L4}")
         term_cross_L4_pe = c_l4_cross_pref * (mu4_surr_pe4 ** mp.iv.mpf("0.4")) * (ev ** mp.iv.mpf("0.6"))
 
         term_sf_ks_pe = C_sf_KS_true * ev + (mp.iv.mpf("2") * c_norm * wash_rec["hellinger_reset_L2"]) / ev
@@ -886,9 +908,16 @@ def main():
         eps_star_r2, wash_34, canonQ_34, T_half_3cyc, 3, w_bar_34 * s1_3cyc_certified_iv, post_3cyc_tail_dUB_b_only
     )
     dUB_r2_star = pt_r2["dUB_per_eps"] * eps_star_r2
-    assert iv_hi(dUB_r2_star) < 0
-    assert iv_hi(pt_r2["loc_penalty_total_ab_plus_tv_a"]) < mp.mpf("1.6077e-17")
-    assert iv_hi(UB_W53_IV + dUB_r2_star) < mp.mpf("0.0109828038513763")
+    if not (iv_hi(dUB_r2_star) < 0):
+        raise RuntimeError(f"Regime II pointwise dUB_r2_star.hi not < 0: {iv_hi(dUB_r2_star)}")
+    if not (iv_hi(pt_r2["loc_penalty_total_ab_plus_tv_a"]) < mp.mpf("1.6077e-17")):
+        raise RuntimeError(
+            f"Regime II localization penalty exceeds 1.6077e-17: {iv_hi(pt_r2['loc_penalty_total_ab_plus_tv_a'])}"
+        )
+    if not (iv_hi(UB_W53_IV + dUB_r2_star) < mp.mpf("0.0109828038513763")):
+        raise RuntimeError(
+            f"Regime II UB_W5_L4.hi not < 0.0109828038513763: {iv_hi(UB_W53_IV + dUB_r2_star)}"
+        )
     print(f"  [Regime II eps*=2e-13] drift_disc_ab_1st.hi = {mp.nstr(iv_hi(pt_r2['drift_disc_ab_1st']), 16)}")
     print(f"  [Regime II eps*=2e-13] drift_disc_ab_o_eps2.hi = {mp.nstr(iv_hi(pt_r2['drift_disc_ab_o_eps2']), 16)} (r2_Q_nonreset_pe.hi = {mp.nstr(iv_hi(pt_r2['r2_Q_nonreset_pe']), 16)})")
     print(f"  [Regime II eps*=2e-13] drift_disc_ab.hi = {mp.nstr(iv_hi(pt_r2['drift_disc_ab']), 16)} | tv_init_at_a.hi = {mp.nstr(iv_hi(pt_r2['tv_init_at_a']), 16)}")
@@ -911,8 +940,8 @@ def main():
             res = eval_dUB_per_eps_box(ev_box, wash_rec, canonQ_rec, T_half_iv, n_active_blocks, lin_pe, reset_tail_const)
             pe_hi = iv_hi(res["dUB_per_eps"])
             box_ok = bool(pe_hi < 0)
-            if require_all_pass:
-                assert box_ok, f"{name} box {idx} [{qa}, {qb}] FAILED: dUB/eps.hi = {pe_hi}"
+            if require_all_pass and not box_ok:
+                raise RuntimeError(f"{name} box {idx} [{qa}, {qb}] FAILED: dUB/eps.hi = {pe_hi}")
             if box_ok:
                 n_pass += 1
             if worst_dUB_pe_hi is None or pe_hi > worst_dUB_pe_hi:
@@ -956,9 +985,14 @@ def main():
         lambda ev_b: w_bar_34 * s1_3cyc_certified_iv,
         post_3cyc_tail_dUB_b_only,
     )
-    band_r2["status"] = "CERTIFIED_PASS"
-    band_r2["unconditional_status"] = "UNCONDITIONAL"
-    band_r2["qualifier"] = "Unconditional 20/20 continuous rational band with repaired rank-1 spectral-projector canonical-Q washout bound (L_off=34.0, L_on=44.0, 3-cycle L_on_tilt=132.0, 2T_half=234.0s)."
+    band_r2["status"] = "CERTIFIED_PASS" if band_r2["all_boxes_pass"] else "FAILED"
+    band_r2["unconditional_status"] = "UNCONDITIONAL" if band_r2["all_boxes_pass"] else "FAILED"
+    band_r2["qualifier"] = (
+        f"{'Unconditional' if band_r2['all_boxes_pass'] else 'FAILED'} "
+        f"{band_r2['n_boxes_pass']}/{band_r2['n_boxes']} continuous rational band with repaired "
+        f"rank-1 spectral-projector canonical-Q washout bound (L_off=34.0, L_on=44.0, "
+        f"3-cycle L_on_tilt=132.0, 2T_half=234.0s)."
+    )
 
     # Regime I: [0.8e-11, 1.2e-11] around eps*=1e-11 (CONDITIONAL_ON_W97_TW35)
     w_bar_26 = mp.iv.mpf("42") / mp.iv.mpf("70")
@@ -982,27 +1016,36 @@ def main():
         mp.iv.mpf("0"),
         require_all_pass=False,
     )
-    band_r1["status"] = "NOT_CERTIFIED_AS_SHIPPED"
-    band_r1["unconditional_status"] = "NOT_CERTIFIED_AS_SHIPPED"
+    band_r1["status"] = "CERTIFIED_PASS" if band_r1["all_boxes_pass"] else "NOT_CERTIFIED_AS_SHIPPED"
+    band_r1["unconditional_status"] = "UNCONDITIONAL" if band_r1["all_boxes_pass"] else "NOT_CERTIFIED_AS_SHIPPED"
     band_r1["conditional_premise"] = "CONDITIONAL_ON_W97_TW35"
     band_r1["qualifier"] = (
-        "NOT_CERTIFIED_AS_SHIPPED: Even with the Wave-97 Tw=3.5s unproved non-Gaussian closed-loop "
-        "tail decay weight e_tail_factor_35 = exp(-2*alpha_e*Tw)/alpha_e and T_half=Tw=3.5s premise "
-        "applied, Regime I passes 0/20 boxes under the repaired open-loop L_off=26.0 canonical-Q "
-        "washout bound (worst dUB/eps.hi > 0). Reported strictly as a non-certified diagnostic; "
-        "only Regime II is an unconditional CERTIFIED_PASS."
+        f"{band_r1['status']}: Even with the Wave-97 Tw=3.5s unproved non-Gaussian closed-loop "
+        f"tail decay weight e_tail_factor_35 = exp(-2*alpha_e*Tw)/alpha_e and T_half=Tw=3.5s premise "
+        f"applied, Regime I passes {band_r1['n_boxes_pass']}/{band_r1['n_boxes']} boxes under the "
+        f"repaired open-loop L_off=26.0 canonical-Q washout bound "
+        f"(worst dUB/eps.hi = {band_r1['worst_dUB_per_eps_hi']})."
     )
+
+    if band_r2["all_boxes_pass"] and band_r1["all_boxes_pass"]:
+        overall_status = "CERTIFIED_PASS_ALL_REGIMES"
+    elif band_r2["all_boxes_pass"]:
+        overall_status = "CERTIFIED_PASS_REGIME_II_ONLY"
+    elif band_r1["all_boxes_pass"]:
+        overall_status = "CERTIFIED_PASS_REGIME_I_ONLY"
+    else:
+        overall_status = "FAILED"
 
     elapsed = round(time.time() - t0, 4)
     payload = {
         "task": "wave143-g5-patch-and-registry",
         "repaired_from": "wave130-g5-loc-band/verify_g5_loc_band.py",
         "repair_basis": "wave135-carbon-v313-audit (M1, M2, P2-G5-3)",
-        "status": "CERTIFIED_PASS_REGIME_II_ONLY",
+        "status": overall_status,
         "overall_all_regimes_pass": bool(band_r2["all_boxes_pass"] and band_r1["all_boxes_pass"]),
-        "regime_II_status": "CERTIFIED_PASS",
-        "regime_II_unconditional_status": "UNCONDITIONAL",
-        "regime_I_status": "NOT_CERTIFIED_AS_SHIPPED",
+        "regime_II_status": band_r2["status"],
+        "regime_II_unconditional_status": band_r2["unconditional_status"],
+        "regime_I_status": band_r1["status"],
         "regime_I_conditional_premise": "CONDITIONAL_ON_W97_TW35",
         "dps_mp": 125,
         "dps_iv": 90,

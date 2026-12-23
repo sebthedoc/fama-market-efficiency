@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Independent Model Reviews | The Price of Being Right</title>
-  <meta name="description" content="Canonical v31.8 referee prompt and independent AI senior-referee review round (Astra, Carbon, Fable 5.2) on The Price of Being Right.">
+  <meta name="description" content="Canonical v31.9 referee prompt and independent AI senior-referee review round (Astra, Carbon, Fable 5.2) on The Price of Being Right.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,19 +26,19 @@
     <p class="kicker">Adversarial AI Refereeing · Prompt &amp; Verdicts</p>
     <h1>Independent Model Reviews</h1>
     <p class="lead">
-      To prevent self-congratulation, Edition <code>v31.8</code> of the monograph is evaluated by three independent frontier referee models (<strong>Carbon</strong>, <strong>Fable&nbsp;5.2</strong>, and <strong>Astra</strong>) with explicit instructions <em>not</em> to flatter, to separate proved results from open gaps, and to hunt for broken steps. Below is the canonical review prompt and the status table for the blind <code>v31.8</code> review round.
+      To prevent self-congratulation, Edition <code>v31.9</code> of the monograph is evaluated by three independent frontier referee models (<strong>Carbon</strong>, <strong>Fable&nbsp;5.2</strong>, and <strong>Astra</strong>) with explicit instructions <em>not</em> to flatter, to separate proved results from open gaps, and to hunt for broken steps. Below is the canonical review prompt and the status table for the blind <code>v31.9</code> review round.
     </p>
 
     <div class="notice">
       <strong>Important boundary:</strong> These are <strong>AI senior-referee assessments</strong>, <em>not</em> human peer review. The project still has <strong>zero external human peer-referee reports</strong> (<code>[human-ref] = 0</code>). All referee reports for the final blind review round will be published here as written, including every criticism and open finding.
     </div>
 
-    <h2>Canonical referee prompt for Edition <code>v31.8</code></h2>
+    <h2>Canonical referee prompt for Edition <code>v31.9</code></h2>
     <p>
-      To make the final <code>v31.8</code> audit round reproducible and comparable across models, every referee in the <code>v31.8</code> round receives the exact prompt below verbatim (stored in <code>reviews/REFEREE_PROMPT_V318.md</code> with its companion <code>.sha256</code> file).
+      To make the final <code>v31.9</code> audit round reproducible and comparable across models, every referee in the <code>v31.9</code> round receives the exact prompt below verbatim (stored in <code>reviews/REFEREE_PROMPT_V319.md</code> with its companion <code>.sha256</code> file).
     </p>
     <div class="claim-card" style="background:var(--bg); padding:1rem;">
-      <pre style="margin:0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:0.84rem; line-height:1.55;"><code>You are an independent senior referee reviewing "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency" (v31.8) and its public repository. This is an AI referee review, not human peer review ([human-ref] = 0); your report will be published on a website as written.
+      <pre style="margin:0; overflow-x:auto; white-space:pre-wrap; word-break:break-word; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:0.84rem; line-height:1.55;"><code>You are an independent senior referee reviewing "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency" (v31.9) and its public repository. This is an AI referee review, not human peer review ([human-ref] = 0); your report will be published on a website as written.
 
 Examine the monograph, Lean formalization, code, data, and documentation as thoroughly as you can. Identify the headline claims and trace them end to end: prose statement -&gt; Lean statement -&gt; proof -&gt; supporting code/data. You have full discretion to inspect anything else in the repository where an error could matter. Do not edit repository files.
 
@@ -86,7 +86,7 @@ Commit hash, date, toolchain version. State plainly which parts you examined in 
 </code></pre>
     </div>
 
-    <h2>Final <code>v31.8</code> Review Round (commit <code>v31.8-pending</code>)</h2>
+    <h2>Final <code>v31.9</code> Review Round (commit <code>v31.9-pending</code>)</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -100,19 +100,19 @@ Commit hash, date, toolchain version. State plainly which parts you examined in 
         <tbody>
           <tr>
             <td><strong>Carbon</strong> (<code>gemini-4-carbon-high</code>)</td>
-            <td><code>v31.8</code> &middot; <code>v31.8-pending</code></td>
+            <td><code>v31.9</code> &middot; <code>v31.9-pending</code></td>
             <td><span class="badge badge-open">In progress</span></td>
             <td>Pending blind review completion.</td>
           </tr>
           <tr>
             <td><strong>Fable 5.2</strong> (<code>claude-fable-5-2</code>)</td>
-            <td><code>v31.8</code> &middot; <code>v31.8-pending</code></td>
+            <td><code>v31.9</code> &middot; <code>v31.9-pending</code></td>
             <td><span class="badge badge-open">In progress</span></td>
             <td>Pending blind review completion.</td>
           </tr>
           <tr>
             <td><strong>Astra</strong> (<code>gpt-6.3-astra</code>)</td>
-            <td><code>v31.8</code> &middot; <code>v31.8-pending</code></td>
+            <td><code>v31.9</code> &middot; <code>v31.9-pending</code></td>
             <td><span class="badge badge-open">In progress</span></td>
             <td>Pending blind review completion.</td>
           </tr>
@@ -122,7 +122,7 @@ Commit hash, date, toolchain version. State plainly which parts you examined in 
 
     <h2>Where this leads next</h2>
     <p>
-      Only the canonical <code>v31.8</code> prompt lives in <code>reviews/</code> during the blind review round; earlier draft-edition reviews remain in git history. If you are a mathematician, financial economist, econometrician, or Lean&nbsp;4 specialist and want to report an error or submit an independent critique, please open an issue on <a href="https://github.com/sebthedoc/fama-market-efficiency/issues">GitHub Issues</a> or write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
+      Only the canonical <code>v31.9</code> prompt lives in <code>reviews/</code> during the blind review round; earlier draft-edition reviews remain in git history. If you are a mathematician, financial economist, econometrician, or Lean&nbsp;4 specialist and want to report an error or submit an independent critique, please open an issue on <a href="https://github.com/sebthedoc/fama-market-efficiency/issues">GitHub Issues</a> or write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
     </p>
   </main>
 

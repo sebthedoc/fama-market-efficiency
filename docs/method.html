@@ -162,7 +162,7 @@
           <tr>
             <td><strong>2. Machine-checked proofs</strong></td>
             <td><strong>Lean&nbsp;4</strong> (<code>v4.36.0</code>) kernel verification + mutation suite</td>
-            <td>Kernel-verifies algebraic and finite-state cores (taking continuous-time stochastic premises as explicit hypotheses) with zero <code>sorry</code>, 1,914 core declarations (1,897 active; 3,001 kernel theorem constants across the 70 v31.7 built modules), and 196/196 historical/unshipped mutation suite.</td>
+            <td>Kernel-verifies algebraic and finite-state cores (taking continuous-time stochastic premises as explicit hypotheses) with zero <code>sorry</code>, 1,914 core declarations (1,897 active; 4,570 kernel theorem constants across 71 built targets (lake build emits 186 Mathlib module-system advisory hints, consider adding module)), and 196/196 historical/unshipped mutation suite.</td>
           </tr>
           <tr>
             <td><strong>3. Certified numerics</strong></td>
@@ -180,7 +180,7 @@
 
     <h2 id="lean">5. Lean 4 Formal Verification: Capabilities, Limits &amp; Mutation Testing</h2>
     <p>
-      The standalone core suite comprises <strong>53 Lean&nbsp;4 modules</strong> (52 active; <strong>31,893 total lines</strong> / 31,433 active; <strong>1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations</strong>, 1,897 active; <strong>3,001 kernel theorem constants</strong> across the 70 v31.7 built modules, plus <code>FV1993.lean</code> in v31.8). All compiled theorems pass <code>#print axioms</code> relying strictly on Lean&rsquo;s three standard logical axioms (<code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>), with zero disallowed axioms and zero <code>sorry</code>. The 8 files under <code>lean/cited/multifile/</code> are non-building reference snapshots. Full cohort and module tables live on <a href="results-lean.html">Lean 4 Formal Cores</a>.
+      The standalone core suite comprises <strong>53 Lean&nbsp;4 modules</strong> (52 active; <strong>31,893 total lines</strong> / 31,433 active; <strong>1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations</strong>, 1,897 active; <strong>4,570 kernel theorem constants across 71 built targets</strong>; <code>lake build</code> emits 186 Mathlib module-system advisory hints, <code>consider adding module</code>). All compiled theorems pass <code>#print axioms</code> relying strictly on Lean&rsquo;s three standard logical axioms (<code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>), with zero disallowed axioms and zero <code>sorry</code>. The 8 files under <code>lean/cited/multifile/</code> are non-building reference snapshots. Full cohort and module tables live on <a href="results-lean.html">Lean 4 Formal Cores</a>.
     </p>
 
     <div class="callout">

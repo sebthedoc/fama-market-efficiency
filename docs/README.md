@@ -4,9 +4,9 @@
 
 For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark theorem on the paradox of costly information. Together, they established both *why* markets tend toward efficiency and *why* perfection is fundamentally impossible. Yet neither gave a quantitative theory of where the boundary actually lies.
 
-*The Price of Being Right* builds directly on both foundations to develop a **unified, quantitative theory** of the limits of market efficiency, presented as an open **577-page monograph** (154 unique references), supported by **53 core Lean 4 modules** (31,893 lines, 1,914 syntactic `theorem`/`lemma` declarations, 1,897 active; 3,001 kernel theorem constants across the 70 v31.7 built modules plus `FV1993.lean` in v31.8, zero `sorry`) covering algebraic and finite-state cores with continuous-time stochastic premises taken as explicit hypotheses, outward-rounded interval arithmetic, and evidence summaries from three real-world market settings alongside 120 listed studies (111 distinct DOIs, author-coded and unblinded).
+*The Price of Being Right* builds directly on both foundations to develop a **unified, quantitative theory** of the limits of market efficiency, presented as an open **577-page monograph** (154 unique references), supported by **53 core Lean 4 modules** (31,893 lines, 1,914 syntactic `theorem`/`lemma` declarations, 1,897 active; 4,570 kernel theorem constants across 71 built targets (lake build emits 186 Mathlib module-system advisory hints, consider adding module) plus `FV1993.lean` in v31.9, zero `sorry`) covering algebraic and finite-state cores with continuous-time stochastic premises taken as explicit hypotheses, outward-rounded interval arithmetic, and evidence summaries from three real-world market settings alongside 120 listed studies (110 distinct DOIs, author-coded and unblinded).
 
-> **Download Monograph PDF (v31.8, 577 pp.):** [`./the-price-of-being-right-v31.8.pdf`](./the-price-of-being-right-v31.8.pdf)
+> **Download Monograph PDF (v31.9, 577 pp.):** [`./the-price-of-being-right-v31.9.pdf`](./the-price-of-being-right-v31.9.pdf)
 >
 > **arXiv Preprint:** Forthcoming; the arXiv identifier and link will be added here upon posting.
 
@@ -29,7 +29,7 @@ The public companion site contains **17 HTML pages** grouped under five primary 
 - **[Active Research Goals (`goals.html`)](./goals.html)**: Research ladder scorecard (Tier 4 AI-graded on v27/v28; zero human referee) and status of remaining open targets.
 - **[Empirical Evidence (`empirical.html`)](./empirical.html)**: Findings, caveats, and corrected artifacts from Kalshi, Polymarket, and SEC EDGAR mutual-fund filings.
 - **[How It Was Built (`method.html`)](./method.html)**: Four-layer verification architecture: analytic proofs, Lean 4 mechanization, interval arithmetic, and adversarial checking.
-- **[Independent Model Reviews (`reviews.html`)](./reviews.html)**: Canonical `v31.8` referee prompt (`REFEREE_PROMPT_V318.md`, verbatim) and independent AI audits, including every denial of higher tiers.
+- **[Independent Model Reviews (`reviews.html`)](./reviews.html)**: Canonical `v31.9` referee prompt (`REFEREE_PROMPT_V319.md`, verbatim) and independent AI audits, including every denial of higher tiers.
 
 ---
 
@@ -65,7 +65,7 @@ Key unresolved items remain explicitly open (details on [Main Results](./results
 
 - **Multi-layer swarm & custom harness:** Core research and verification ran during **14-22 December 2026** across dozens of concurrent research leads (up to ~300 concurrent agents; **15,769 hours 4 minutes of parallel agent-hours** and 4,700+ git commits).
 - **Models used:** Frontier models including **Astra 6.2**, **Astra 6.3**, **Carbon**, and **Fable 5.2** alongside specialist models across the **Gemini**, **Claude**, and **Codex** families.
-- **Formal verification:** **Lean 4 (`v4.36.0`)** checks algebraic and finite-state cores across **53 core standalone modules** (52 active, 31,893 lines, 1,914 syntactic `theorem`/`lemma` declarations, 1,897 active; 3,001 kernel theorem constants across the 70 v31.7 built modules plus `FV1993.lean` in v31.8, zero `sorry`). Continuous-time stochastic premises are taken as explicit hypotheses, and `cited/multifile/` are non-building reference snapshots. See [`method.html`](./method.html) for scope and limitations.
+- **Formal verification:** **Lean 4 (`v4.36.0`)** checks algebraic and finite-state cores across **53 core standalone modules** (52 active, 31,893 lines, 1,914 syntactic `theorem`/`lemma` declarations, 1,897 active; 4,570 kernel theorem constants across 71 built targets (lake build emits 186 Mathlib module-system advisory hints, consider adding module) plus `FV1993.lean` in v31.9, zero `sorry`). Continuous-time stochastic premises are taken as explicit hypotheses, and `cited/multifile/` are non-building reference snapshots. See [`method.html`](./method.html) for scope and limitations.
 
 ---
 
@@ -73,11 +73,11 @@ Key unresolved items remain explicitly open (details on [Main Results](./results
 
 | Component | Contents |
 | :--- | :--- |
-| **Monograph & write-ups** | Compiled `v31.8` PDF (577 pp. unified monograph), Part I LaTeX source tarball (`arxiv-clean-src.tar.gz`, 183 of 577 pages; Part II source is not shipped), and release manifest. |
+| **Monograph & write-ups** | Compiled `v31.9` PDF (577 pp. unified monograph), Part I LaTeX source tarball (`arxiv-clean-src.tar.gz`, 183 of 577 pages; Part II source is not shipped), and release manifest. |
 | **Lean 4 formalizations** | 53 standalone Lean 4 modules (`leanprover/lean4:v4.36.0`), rational partition checker (`lean/check_g3_800_lean.py`), and module #53 audit ledger. |
 | **Verification artifacts** | Shipped JSON/JSONL certificates and checkers in `verification/` (`claims_registry_v32.json`, `validate_claims_registry.py`, `g3_800_canonical_tiles.jsonl`, `g1_ledger_v32.json`, `w120_repro_g2_quadfix.json`, `verify_g5_loc_band_repaired.py`, `w133_ncen_probe.json`). Empirical raw-data and full-pipeline scripts are not yet included in the public snapshot. |
-| **Reviews & prompts** | Canonical `v31.8` referee prompt with SHA-256 digest and `reviews/README.md` (previous referee reports remain in the private archive). |
-| **Public companion site** | This static, tracker-free companion site of 17 HTML pages (`docs/`) for journalists, economists, and researchers from neighboring fields, including `docs/the-price-of-being-right-v31.8.pdf`. |
+| **Reviews & prompts** | Canonical `v31.9` referee prompt with SHA-256 digest and `reviews/README.md` (previous referee reports remain in the private archive). |
+| **Public companion site** | This static, tracker-free companion site of 17 HTML pages (`docs/`) for journalists, economists, and researchers from neighboring fields, including `docs/the-price-of-being-right-v31.9.pdf`. |
 
 ---
 
