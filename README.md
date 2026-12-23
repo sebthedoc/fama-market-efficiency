@@ -1,6 +1,6 @@
-# The Price of Being Right
+# The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-**From Hypothesis to Quantitative Theory: The Limits of Market Efficiency**
+**From Hypothesis to Quantitative Theory**
 
 For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark theorem on the paradox of costly information. Together, they established both why markets tend toward efficiency and why perfection is fundamentally impossible. Yet neither gave a quantitative theory of where the boundary actually lies.
 
