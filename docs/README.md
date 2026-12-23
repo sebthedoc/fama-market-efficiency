@@ -76,7 +76,7 @@ Key unresolved items remain explicitly open (details on [Main Results](./results
 | **Monograph & write-ups** | Compiled `v31.5` PDFs (570 pp. unified monograph, standalone Part II, arXiv-clean Part I with LaTeX source tarball; Part II source is not yet included) and release manifest. |
 | **Lean 4 formalizations** | 53 standalone Lean 4 modules (`leanprover/lean4:v4.36.0`), rational partition checker (`lean/check_g3_800_lean.py`), and module #53 audit ledger. |
 | **Verification artifacts** | Shipped JSON/JSONL certificates and checkers in `verification/` (`claims_registry_v32.json`, `validate_claims_registry.py`, `g3_800_canonical_tiles.jsonl`, `g1_ledger_v32.json`, `w120_repro_g2_quadfix.json`, `verify_g5_loc_band_repaired.py`, `w133_ncen_probe.json`). Empirical raw-data and full-pipeline scripts are not yet included in the public snapshot. |
-| **Reviews & prompts** | Canonical `v31.5` referee prompt with SHA-256 digest and archived pre-canonical `v31.3-v31.4` audits (`reviews/precanonical-audits-v313-v314/`). |
+| **Reviews & prompts** | Canonical `v31.5` referee prompt with SHA-256 digest and all `v31.5` referee reports directly under `reviews/`. |
 | **Public companion site** | This static, tracker-free companion site of 17 HTML pages (`docs/`) for journalists, economists, and researchers from neighboring fields, including `docs/the-price-of-being-right-v31.5.pdf`. |
 
 ---

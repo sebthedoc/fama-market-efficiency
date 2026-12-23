@@ -77,7 +77,7 @@ Read more: [`docs/implications.html`](docs/implications.html).
 ## Quick verification
 
 ```sh
-cd reviews/prompts && shasum -a 256 -c REFEREE_PROMPT_V315.sha256
+cd reviews && shasum -a 256 -c REFEREE_PROMPT_V315.sha256
 python3 -B lean/check_g3_800_lean.py
 python3 -B verification/validate_claims_registry.py
 python3 -B verification/verify_g5_loc_band_repaired.py --no-write
@@ -90,7 +90,7 @@ python3 -B verification/verify_g5_loc_band_repaired.py --no-write
 | [`monograph/`](monograph/) | The unified `v31.5` monograph PDF ([`the-price-of-being-right-v31.5.pdf`](monograph/the-price-of-being-right-v31.5.pdf), 570 pp.), LaTeX source archive (`arxiv-clean-src.tar.gz`, Part I source), and release manifest (`MANIFEST_V315_PUBLIC.json`). |
 | [`lean/`](lean/) | All 53 standalone Lean 4 modules (`#1-#53`) under `lean/modules/`, `lakefile.toml`, `lake-manifest.json`, pinned `lean-toolchain` (`leanprover/lean4:v4.36.0`), exact rational partition checker (`check_g3_800_lean.py`), and module #53 audit ledger (`audit_w130_lean53.json`). No `.lake/` build caches are committed. |
 | [`verification/`](verification/) | Shipped JSON/JSONL certificates and checkers (`claims_registry_v32.json`, `validate_claims_registry.py`, `g3_800_canonical_tiles.jsonl`, `w121_g3_800_summary.json`, `g1_ledger_v32.json`, `w120_repro_g2_quadfix.json`, `verify_g5_loc_band_repaired.py`, `w143_g5_loc_band_repaired.json`, `upstream/`, `w133_ncen_probe.json`). Empirical raw-data pipelines are not yet included in the public snapshot. |
-| [`reviews/`](reviews/) | Canonical `v31.5` referee prompt (`prompts/REFEREE_PROMPT_V315.md` with `.sha256`), archived pre-canonical audits (`precanonical-audits-v313-v314/`), and all three `v31.5` referee reports (`v315-canonical-round/`). |
+| [`reviews/`](reviews/) | Canonical `v31.5` referee prompt (`REFEREE_PROMPT_V315.md` with `.sha256`) and all `v31.5` referee reports (`Carbon`, `Fable 5.2`, `Astra`, and `Fable 5.2` full-repo audit). Earlier draft audits remain in the private archive. |
 | [`docs/`](docs/) | Static, tracker-free companion site (`.nojekyll`, CSS, HTML pages, Markdown guides, and bundled `docs/the-price-of-being-right-v31.5.pdf`). |
 
 ## How this was done
