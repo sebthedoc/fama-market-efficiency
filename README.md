@@ -20,7 +20,7 @@ This theory shows that while perfectly efficient markets cannot exist in reality
 
 | **578 pp.** | **31,893 core lines** | **1,914 core decls** | **3 markets** |
 | :---: | :---: | :---: | :---: |
-| 1-page cover, 183-page Part I, 394-page addendum | Algebraic & finite-state Lean 4 cores (`modules/`, 53 files, 0 `sorry`); +26 cited files (46,795 lines total) | 1,897 active; 4,570 kernel theorem constants across 71 built targets (186 `lake build` module-system advisory hints) | Kalshi, Polymarket, and SEC mutual-fund filings (raw pipelines unshipped) |
+| Single unified monograph PDF (575 pp. unified arXiv LaTeX) | Algebraic & finite-state Lean 4 cores (`modules/`, 53 files, 0 `sorry`); +26 cited files (46,795 lines total) | 1,897 active; 4,570 kernel theorem constants across 71 built targets (186 `lake build` module-system advisory hints) | Kalshi, Polymarket, and SEC mutual-fund filings (raw pipelines unshipped) |
 
 ## From a famous paradox to quantitative laws
 
@@ -91,7 +91,7 @@ python3 -B verification/verify_g5_loc_band_repaired.py --no-write
 
 | Directory | Contents |
 |---|---|
-| [`monograph/`](monograph/) | The unified `v32.0` monograph PDF ([`the-price-of-being-right-v32.0.pdf`](monograph/the-price-of-being-right-v32.0.pdf), 578 pp.), LaTeX source archive (`arxiv-clean-src.tar.gz`, Part I source only: 183 of 578 pages), and release manifest (`MANIFEST_V320_PUBLIC.json`). |
+| [`monograph/`](monograph/) | The unified `v32.0` monograph PDF ([`the-price-of-being-right-v32.0.pdf`](monograph/the-price-of-being-right-v32.0.pdf), 578 pp.), Unified LaTeX source archive (`arxiv-clean-src.tar.gz`, 575 pp., `main.tex` + `main.bbl`), and release manifest (`MANIFEST_V320_PUBLIC.json`). |
 | [`lean/`](lean/) | 53 core standalone Lean 4 modules (`#1-#53`) under `lean/modules/` plus 26 cited Lean files under `lean/cited/` (`18` standalone building cleanly via `lake build`, including `FV1993.lean` + `8` non-building multi-file reference snapshots), `lakefile.toml` (`defaultTargets = ["Fama", "FamaCited"]`), `lake-manifest.json`, pinned `lean-toolchain` (`leanprover/lean4:v4.36.0`), exact rational partition checker (`check_g3_800_lean.py`), and module #53 audit ledger (`audit_w130_lean53.json`). No `.lake/` build caches are committed. |
 | [`verification/`](verification/) | Shipped JSON/JSONL certificates and checkers (`claims_registry_v32.json`, `validate_claims_registry.py`, `g3_800_canonical_tiles.jsonl`, `w121_g3_800_summary.json`, `g1_ledger_v32.json`, `w120_repro_g2_quadfix.json`, `verify_g5_loc_band_repaired.py`, `w143_g5_loc_band_repaired.json`, `upstream/`, `w133_ncen_probe.json`). Raw market data, empirical pipelines, and upstream `mpmath.iv` tile/box generators for G1-G4 are unshipped in the public snapshot. |
 | [`reviews/`](reviews/) | Canonical `v32.0` referee prompt (`REFEREE_PROMPT_V320.md` with `.sha256`), the three blind `v32.0` AI referee reports (`W165_CARBON_V320_FINAL.md`, `W165_FABLE_V320_FINAL.md`, `W165_ASTRA_V320_FINAL.md`), and `reviews/README.md`. |
@@ -105,9 +105,9 @@ Just like human research, the vast majority of the effort was invisible scaffold
 
 **Models used:** Frontier models, including **Astra 6.2**, **Astra 6.3**, **Carbon**, and **Fable 5.2**, worked alongside smaller specialist models across the **Gemini**, **Claude**, and **Codex** families to cross-check derivations and reduce single-model blind spots.
 
-| **15,769 hrs** | **Multi-layer** | **Lean 4** | **9-day sprint** |
+| **19,049 hrs** | **Multi-layer** | **Lean 4** | **9-day sprint** |
 | :---: | :---: | :---: | :---: |
-| Exact total: 15,769 h 4 min of parallel agent-hours | Dozens of research leads coordinating specialist sub-swarms (up to ~300 concurrent agents) | 53 core modules (31,893 lines) + 26 cited files (46,795 total), 1,914 core decls (1,897 active), 0 `sorry` | Continuous Dec 14 to 22 push (4,769+ internal sprint commits; 26 public commits on main) |
+| Exact total: 19,049 h 34 min of parallel agent-hours | Dozens of research leads coordinating specialist sub-swarms (up to ~300 concurrent agents) | 53 core modules (31,893 lines) + 26 cited files (46,795 total), 1,914 core decls (1,897 active), 0 `sorry` | Continuous Dec 14 to 22 push (4,769+ internal sprint commits; 26 public commits on main) |
 
 ## About the author
 

@@ -26,7 +26,7 @@
     <p class="kicker">Core Finding 1 of 5 · <a href="index.html">&larr; Overview</a> · <a href="results-theorems.html#law-iii">Theorems Subpage</a></p>
     <h1>More strategic competitors do not drive prices to perfection (Law III)</h1>
     <p class="lead">
-      In static Cournot competition and textbook noisy rational-expectations equilibria (Grossman &amp; Stiglitz 1980), adding informed traders intensifies competition and reduces pricing error steadily as information costs vanish. In dynamic strategic timing games with costly entry, that mechanism hits a structural wall: each additional entrant strictly reduces incumbent profits, aggregate informativeness stays uniformly bounded below an explicit constant <em>C</em><sub>2</sub> independent of <em>n</em>, and the asymptotic limits &Delta;&nbsp;&rarr;&nbsp;0 (fast trading) and <em>k</em>&nbsp;&rarr;&nbsp;0 (cheap entry) fail to commute.
+      In static Cournot competition and textbook noisy rational-expectations equilibria (Grossman &amp; Stiglitz 1980), adding informed traders intensifies competition and reduces pricing error steadily as information costs vanish. In dynamic strategic timing games with costly entry, that mechanism hits a structural wall: adding entrants strictly destroys profit at every <em>n</em>, aggregate informed profit hits a hard <em>n</em>-independent wall <em>C</em><sub>2</sub>&nbsp;=&nbsp;1.8366&hellip; for all <em>n</em>&nbsp;&ge;&nbsp;2, and letting trading speed vanish into continuous time before entry costs vanish freezes residual pricing error permanently at <strong>1/3 of prior variance</strong>.
     </p>
 
     <nav class="subnav" aria-label="Core findings">
@@ -45,7 +45,7 @@
         <li><a href="#proof">Step-by-Step Proof Architecture</a></li>
         <li><a href="#limits">Non-Commuting Limits &amp; Disclosure Reversal (Theorem DR)</a></li>
         <li><a href="#numeric">Quantitative Comparisons &amp; Scaling Regimes</a></li>
-        <li><a href="#lean">Lean 4 Formal Verification (4 Modules)</a></li>
+        <li><a href="#lean">Lean 4 Formal Verification (5 Modules)</a></li>
         <li><a href="#empirical">Empirical &amp; Literature Positioning (30 Studies)</a></li>
         <li><a href="#implications">Economic &amp; Policy Implications</a></li>
         <li><a href="#scope">Scope Restrictions, Falsification &amp; Open Extensions</a></li>
@@ -230,9 +230,9 @@ Order 2 (cheap entry first, then fast trading):
       </table>
     </div>
 
-    <h2 id="lean">6. Lean 4 Formal Verification (4 Core Modules)</h2>
+    <h2 id="lean">6. Lean 4 Formal Verification (5 Core/Cited Modules)</h2>
     <p>
-      The algebraic heart of Law&nbsp;III is machine-checked inside standalone Lean&nbsp;4 modules under toolchain <code>leanprover/lean4:v4.36.0</code> using declarations audited for axiom dependencies (historical) (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), zero <code>sorry</code>, and zero compiler warnings:
+      The algebraic heart of Law&nbsp;III is machine-checked inside standalone Lean&nbsp;4 modules under toolchain <code>leanprover/lean4:v4.36.0</code> using standard axioms only (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), zero <code>sorry</code>, and zero compiler errors (see <a href="results-lean.html">Lean 4 Formal Cores</a> for full build advisory details):
     </p>
     <div class="table-wrap">
       <table>
@@ -255,6 +255,11 @@ Order 2 (cheap entry first, then fast trading):
             <td>Step 3 (uniform <em>C</em><sub>2</sub>)</td>
           </tr>
           <tr>
+            <td><code>LawIIICeilingLimit.lean</code></td>
+            <td>Brackets the duopoly root <em>r&#x0304;</em><sub>2</sub> underlying the uniform ceiling <em>C</em><sub>2</sub> (shipped in <code>lean/cited/standalone/</code>).</td>
+            <td>Step 3 (rational bracket)</td>
+          </tr>
+          <tr>
             <td><code>LawIIIMixedLimit.lean</code></td>
             <td>Closed-form mixed-Nash value function <code>V<sub>N</sub>(z)</code> and limit ordering algebra.</td>
             <td>Step 5 (non-commuting limits)</td>
@@ -267,7 +272,7 @@ Order 2 (cheap entry first, then fast trading):
         </tbody>
       </table>
     </div>
-    <p class="small-note">These modules form part of the 53-module (52 active) core Lean&nbsp;4 suite (31,893 lines, 1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations, 1,897 active; 4,570 kernel theorem constants across 71 built targets (lake build emits 186 Mathlib module-system advisory hints, consider adding module), 196/196 historical/unshipped mutation suite; Lean #53 verifies rational partition contiguity and sign of supplied bounds, Python mirror checks 800/800 supplied G3 tiles). See <a href="results-lean.html">Lean 4 Formal Cores &rarr;</a>.</p>
+    <p class="small-note">These modules are built alongside the 53-module (52 active) core Lean&nbsp;4 suite: 31,893 lines, 1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations (1,897 active), 4,570 kernel theorem constants across 71 built targets, and 0 errors. The historical 196/196 mutation suite is unshipped; Lean&nbsp;#53 verifies rational partition contiguity and sign of supplied bounds while a Python mirror checks 800/800 supplied G3 tiles. See <a href="results-lean.html">Lean 4 Formal Cores &rarr;</a>.</p>
 
     <h2 id="empirical">7. Empirical &amp; Literature Positioning (30 Verified Studies)</h2>
     <p>
@@ -296,7 +301,7 @@ Order 2 (cheap entry first, then fast trading):
     <div class="card-grid" style="grid-template-columns:1fr 1fr;">
       <a class="nav-card" href="index.html">
         <h3>&larr; Back to Overview</h3>
-        <p>Return to the summary of all five core findings and complete 17-page index.</p>
+        <p>Return to the summary of all five core findings and complete site index (17 HTML pages).</p>
       </a>
       <a class="nav-card" href="finding-2-invisibility.html">
         <h3>Next: Finding 2 (Theorem A) &rarr;</h3>

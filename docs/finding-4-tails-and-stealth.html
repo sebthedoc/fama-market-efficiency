@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Finding 4: Stealth &amp; Heavy Tails | The Price of Being Right</title>
-  <meta name="description" content="Complete technical chapter on multi-pole H^2 stealth, Wiener-chaos enclosures (gaussodd, tanh(0.30), F_chaos*), Krawczyk grids, finite-horizon H_0*=160, channel-dependent heavy-tail cliffs (6.1303 vs 5.2247 vs 3.0002), and empirical tail-index literature.">
+  <meta name="description" content="Complete technical chapter on multi-pole H² stealth, Wiener-chaos enclosures (gaussodd, tanh(0.30), F_chaos*), Krawczyk grids, finite-horizon H_0*=160, channel-dependent heavy-tail cliffs (6.1303 vs 5.2247 vs 3.0002), and empirical tail-index literature.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,7 +26,7 @@
     <p class="kicker">Core Finding 4 of 5 · <a href="index.html">&larr; Overview</a> · <a href="results-iv.html">IV Certificates Subpage</a></p>
     <h1>Simple models fail twice: subtle stealth persists, and heavy-tail cutoffs shift with what you observe</h1>
     <p class="lead">
-      Testing a mechanism against a single one-parameter deviation creates a dangerous false sense of security. First, expanding into multi-pole linear-Gaussian (<em>H</em><sup>2</sup>(&#x2102;<sub>+</sub>)) and nonlinear Wiener-chaos spaces drives required penalty multipliers up nearly 20&times; (<code>0.40 &rarr; 7.64 &rarr; 8.88</code>) and leaves irreducible second-order curvature even after cancelling odd Hermite modes through <em>H</em><sub>9</sub>. Second, heavy-tail feasibility boundaries shift dramatically with the exact observation channel: <code>&nu;<sub>crit</sub> = 6.130251</code> in the coarsened 2D <em>H</em><sup>2</sup> model, <code>5.224701</code> in the causal terminal Control&nbsp;B filter, and <code>3.000235</code> in the two-sided physical continuous-time OU-DGP.
+      Testing a mechanism against a single one-parameter deviation creates a dangerous false sense of security. Expanding beyond one-pole deviations blows up required deterrence by <strong>22&times;</strong> (<code>0.40 &rarr; 8.86+</code>) and moves the Student-<em>t</em> breaking point by more than <strong>3 full degrees of freedom</strong> depending solely on what the observer sees (<code>3.00 &rarr; 5.22 &rarr; 6.13</code>). Second-order curvature remains positive even after cancelling odd Hermite modes through <em>H</em><sub>9</sub>, while the exact tail cutoffs are <code>&nu;<sub>crit</sub> = 6.130251</code> in the coarsened 2D <em>H</em><sup>2</sup> model, <code>5.224701</code> in the causal terminal Control&nbsp;B filter, and <code>3.000235</code> in the two-sided physical continuous-time OU-DGP.
     </p>
 
     <nav class="subnav" aria-label="Core findings">
@@ -239,7 +239,7 @@
     <h2 id="finite-h">4. Finite-Horizon [0,&nbsp;<em>H</em>] Deterrence (<code>T4P-G4</code> <span class="badge badge-ok">PASS</span>)</h2>
     <ul>
       <li><strong><code>H2-O1</code> sensitivity quadtree (PASS):</strong> 618 leaves, <code>OPEN = 0</code>; <code>L<sub>var,iv</sub> = [1.5922, 3.4962] &lt; 3.5</code>, <code>L<sub>cov,iv</sub> = [1.3996, 2.9983] &lt; 3.0</code>.</li>
-      <li><strong><code>H2-O2</code> Hessian eigenvalue (PASS):</strong> 8,347 leaves, <code>OPEN = 0</code>; <strong><code>&lambda;<sub>min,iv</sub> = [100.0055, 159.1977]</code></strong>, <code>max H<sub>LL</sub> = &minus;324.068</code>, <code>max H<sub>II</sub> = &minus;325.982</code>, <code>min det(H) = 58,320.49</code>.</li>
+      <li><strong><code>H2-O2</code> Hessian eigenvalue (PASS):</strong> 8,347 leaves, <code>OPEN = 0</code>; <strong><code>&lambda;<sub>min,iv</sub> = [100.005487, 159.1977]</code></strong>, <code>max H<sub>LL</sub> = &minus;324.068</code>, <code>max H<sub>II</sub> = &minus;325.982</code>, <code>min det(H) = 58,320.49</code>.</li>
       <li><strong><code>H2-O3</code> sharp finite horizon (PASS):</strong> <strong><code>H<sub>0</sub><sup>*</sup> = 160</code></strong> (<code>L<sub>0</sub><sup>*</sup> = 80.0</code>, <code>r<sub>loc</sub> = 0</code>; <code>H<sub>0,spec</sub>* = 153</code>, <code>H<sub>0,mink</sub>* = 159</code>). At <code>H = 160</code>, <code>max outer D<sub>ub</sub>(160).b = &minus;2.5599&times;10<sup>&minus;10</sup> &lt; 0</code>; first certified integer horizon <code>H=160</code> (<code>H=159</code> outer UB = <code>+1.0301e-9 &gt; 0</code>, uncertified).</li>
     </ul>
 
@@ -277,7 +277,7 @@
     </p>
     <div class="mono-block">Two-sided smoother:      &beta;<sub>1p</sub><sup>2sided</sup>  = 0.859109   &rArr;  &nu;<sub>crit</sub><sup>2s</sup>(0+)   = 3.000235
 Causal CT filter:        &beta;<sub>1p</sub><sup>causal</sup>  = 0.306873   &rArr;  &nu;<sub>crit</sub><sup>term</sup>(0+) = 5.224701   (2.7996&times; drop)
-Coarsened 2D H^2 audit:  (elliptical surrogate)       &rArr;  &nu;<sub>crit</sub><sup>H2</sup>       = 6.130251
+Coarsened 2D H<sup>2</sup> audit:  (elliptical surrogate)       &rArr;  &nu;<sub>crit</sub><sup>H2</sup>       = 6.130251
 Causal OU convolution:   w<sub>g</sub><sup>W5</sup> = 0.9141,  76/76 boxes FEAS  (1.3942&times; margin vs 12.69&times; two-sided)</div>
 
     <div class="table-wrap">

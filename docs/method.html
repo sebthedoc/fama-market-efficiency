@@ -26,7 +26,7 @@
     <p class="kicker">Methodology, Infrastructure &amp; Verification</p>
     <h1>How This Work Was Built</h1>
     <p class="lead">
-      A 578-page theoretical monograph (1-page cover, 183-page Part&nbsp;I, 394-page addendum; 157 unique references) raises two immediate questions: <em>how was so much coordinated research, formalization, and auditing executed reliably</em>, and <em>why should a skeptical reader trust that subtle errors did not survive into the middle of an argument?</em> This page documents both the custom distributed multi-agent orchestration harness built by Sebastian Sonntag and the four-layer verification architecture designed to keep every claim honest.
+      A 578-page unified monograph (1-page cover, 183-page main body, 394-page technical addendum; 575 pp. in the arXiv build; 157 unique references) raises two immediate questions: <em>how was so much coordinated research, formalization, and auditing executed reliably</em>, and <em>why should a skeptical reader trust that subtle errors did not survive into the middle of an argument?</em> This page documents both the custom distributed multi-agent orchestration harness built by Sebastian Sonntag and the four-layer verification architecture designed to keep every claim honest.
     </p>
 
     <div class="toc">
@@ -49,8 +49,8 @@
         <div class="stat-label">Concurrent agents at peak (280+ verified simultaneously)</div>
       </div>
       <div class="stat">
-        <div class="stat-value">15,769 hrs</div>
-        <div class="stat-label">Running lower bound; active full-swarm hours still accruing</div>
+        <div class="stat-value">19,049 hrs</div>
+        <div class="stat-label">Dec 14–22 sprint snapshot (running lower bound)</div>
       </div>
       <div class="stat">
         <div class="stat-value">53 (52)</div>
@@ -134,7 +134,7 @@
 
     <h2 id="workflow">3. 24/7 Continuous Research Loop, Strategic Reviews &amp; Dead Ends</h2>
     <p>
-      Following an initial draft in October 2026, the main research and verification push ran continuously during <strong>14–22 December 2026</strong> (<strong>4,769+ git commits</strong> and <strong>15,769 hours 4 minutes of parallel agent-hours</strong>).
+      Following an initial draft in October 2026, the main research and verification push ran continuously during <strong>14–22 December 2026</strong> (<strong>4,769+ git commits</strong> and <strong>19,049 hours 34 minutes of parallel agent-hours</strong>).
     </p>
     <ul>
       <li><strong>Periodic strategic resets:</strong> At regular intervals, senior-tier agents stepped back from individual lemmas to assess the whole monograph: asking which theorems form the permanent core of a quantitative theory of market efficiency, where the sharpest unsolved bottlenecks lie, and which directions could genuinely move the theory forward.</li>
@@ -162,11 +162,11 @@
           <tr>
             <td><strong>2. Machine-checked proofs</strong></td>
             <td><strong>Lean&nbsp;4</strong> (<code>v4.36.0</code>) kernel verification + mutation suite</td>
-            <td>Kernel-verifies algebraic and finite-state cores (taking continuous-time stochastic premises as explicit hypotheses) with zero <code>sorry</code>, 1,914 core declarations (1,897 active; 4,570 kernel theorem constants across 71 built targets (lake build emits 186 Mathlib module-system advisory hints, consider adding module)), and 196/196 historical/unshipped mutation suite.</td>
+            <td>Kernel-verifies algebraic and finite-state cores (taking continuous-time stochastic premises as explicit hypotheses) with zero <code>sorry</code>, 1,914 core declarations (1,897 active; 4,570 kernel theorem constants across 71 built targets; <code>lake build</code> emits 186 Mathlib module-system advisory hints: <code>consider adding module</code>), and 196/196 historical mutation suite (archived; not yet shipped).</td>
           </tr>
           <tr>
             <td><strong>3. Certified numerics</strong></td>
-            <td>Outward-rounded interval arithmetic (<code>mpmath.iv</code>, 40–80 digits)</td>
+            <td>Outward-rounded interval arithmetic (<code>mpmath.iv</code>, 50–90 digits)</td>
             <td>Eliminates floating-point rounding illusions on critical constants, Krawczyk roots, Hessian eigenvalues, and phase-transition brackets.</td>
           </tr>
           <tr>
@@ -203,12 +203,12 @@
 
     <h2 id="interval">6. Outward-Rounded Interval Arithmetic (<code>mpmath.iv</code>)</h2>
     <p>
-      Standard IEEE floating-point arithmetic can conceal tiny sign flips near phase transitions or bifurcation cliffs. All certified numerical constants and bounds in the theory use <strong>strict outward-rounded interval arithmetic</strong> (<code>mpmath.iv</code> at 40–80 decimal digits): every arithmetic operation rounds the lower endpoint down and the upper endpoint up, producing guaranteed mathematical enclosures for Krawczyk fixed-point contractions, quadtree sensitivity audits, Hessian eigenvalues, Wiener-chaos bounds (<code>gaussodd</code>, <code>tanh(0.30)</code>, <code>F<sub>chaos</sub>*</code>), and sharp finite-horizon cutoffs (<code>H<sub>0</sub>* = 160</code>). Machine-readable active claims, source SHA-256 bindings, and retired-claim records are tracked in <code>claims_registry_v32.json</code>. See <a href="results-iv.html">H&sup2;, Chaos &amp; IV Certificates</a>.
+      Standard IEEE floating-point arithmetic can conceal tiny sign flips near phase transitions or bifurcation cliffs. All certified numerical constants and bounds in the theory use <strong>strict outward-rounded interval arithmetic</strong> (<code>mpmath.iv</code> at 50–90 decimal digits): every arithmetic operation rounds the lower endpoint down and the upper endpoint up, producing guaranteed mathematical enclosures for Krawczyk fixed-point contractions, quadtree sensitivity audits, Hessian eigenvalues, Wiener-chaos bounds (<code>gaussodd</code>, <code>tanh(0.30)</code>, <code>F<sub>chaos</sub>*</code>), and sharp finite-horizon cutoffs (<code>H<sub>0</sub>* = 160</code>). Machine-readable active claims, source SHA-256 bindings, and retired-claim records are tracked in <code>claims_registry_v32.json</code>. See <a href="results-iv.html">H&sup2;, Chaos &amp; IV Certificates</a>.
     </p>
 
     <h2 id="retractions">7. A Culture of Public Retraction</h2>
     <p>
-      The clearest test of whether an adversarial pipeline actually works is whether it kills its own headline claims. During development, multiple earlier results were formally withdrawn or revised:
+      A verification pipeline proves its worth by what it refuses to ship: seven earlier headline claims (including our own bond-fund outperformance result and a wrong-sign KL curvature bound) were publicly executed and logged rather than quietly rewritten:
     </p>
     <ul>
       <li><strong>Naive 1-parameter stealth thresholds (<code>0.40</code> / <code>2.81</code>):</strong> Superseded once multi-pole linear (<em>H</em><sup>2</sup>) and nonlinear strategies pushed thresholds to <code>7.64</code> and <code>[8.85, 8.91]</code>.</li>
@@ -222,7 +222,7 @@
 
     <h2 id="peer-review">8. Peer-Review Status &amp; Reproducibility</h2>
     <div class="notice">
-      <strong>Open working monograph:</strong> This project currently has <strong>zero external human peer-referee reports</strong> and has not been accepted by a refereed journal. All Lean&nbsp;4 modules, interval-arithmetic scripts, empirical pipelines, and the public retraction log are open for direct inspection, reproduction, and critique via <a href="https://github.com/sebthedoc/the-price-of-being-right/issues">GitHub Issues</a> or at <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
+      <strong>Open working monograph:</strong> This project currently has <strong>zero external human peer-referee reports</strong> and has not been accepted by a refereed journal. The Lean&nbsp;4 cores, shipped Python verifiers (<code>verification/validate_claims_registry.py</code>, <code>verification/verify_g5_loc_band_repaired.py</code>, and <code>lean/check_g3_800_lean.py</code>), summary JSON certificates, and the public retraction log are open for direct inspection and reproduction; upstream <code>G1&ndash;G4</code> generators, historical Lean mutation harnesses, and raw empirical pipelines are not yet included in the public snapshot. Report errors or critiques via <a href="https://github.com/sebthedoc/the-price-of-being-right/issues">GitHub Issues</a> or at <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
     </div>
   </main>
 

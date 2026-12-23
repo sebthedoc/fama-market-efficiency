@@ -27,7 +27,7 @@
     <h1>Lean 4 Formal Verification Cores</h1>
     <p class="breadcrumb"><a href="index.html">Overview</a> / <a href="results.html">Main Results</a> / Lean 4 Formal Cores</p>
     <p class="lead">
-      Kernel-checked verification totals under toolchain <code>leanprover/lean4:v4.36.0</code>: 53 core standalone modules (52 active), 31,893 lines, 1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations (1,897 active; 4,570 kernel theorem constants across 71 built targets (lake build emits 186 Mathlib module-system advisory hints, consider adding module)), zero <code>sorry</code>, and 196/196 historical/unshipped mutation suite.
+      Kernel-checked verification totals under toolchain <code>leanprover/lean4:v4.36.0</code>: 53 core standalone modules (52 active), 31,893 lines, 1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations (1,897 active; 4,570 kernel theorem constants across 71 built targets; 0 errors, 186 Mathlib module-system advisory hints), zero <code>sorry</code>, and 196/196 historical/unshipped mutation suite.
     </p>
 
     <nav class="subnav" aria-label="Results subpages">
@@ -49,7 +49,7 @@
       </div>
       <div class="stat">
         <div class="stat-value">1,914 core</div>
-        <div class="stat-label">100.0% declarations audited for axiom dependencies</div>
+        <div class="stat-label">1,897 active declarations axiom-audited (0 sorry)</div>
       </div>
       <div class="stat">
         <div class="stat-value">196 / 196</div>
@@ -69,7 +69,7 @@
             <th class="num">Thm / Lem</th>
             <th><code>#print axioms</code></th>
             <th class="num">Mutations</th>
-            <th class="num">Err / Warn</th>
+            <th class="num">Errors / Adv.</th>
           </tr>
         </thead>
         <tbody>
@@ -81,7 +81,7 @@
             <td class="num">1,914</td>
             <td><span class="badge badge-ok">1,897 active (0 sorry)</span></td>
             <td class="num">196 / 196</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / 186*</td>
           </tr>
           <tr>
             <td>Active (excl. #5)</td>
@@ -91,17 +91,17 @@
             <td class="num">1,897</td>
             <td><span class="badge badge-ok">1,897 / 1,897 (100.0%)</span></td>
             <td class="num">195 / 195</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
           </tr>
           <tr>
             <td>Prior core (<code>#1&ndash;#39</code>)</td>
             <td class="num">39</td>
             <td class="num">23,739</td>
             <td class="num">1,131,104</td>
-            <td class="num">1,370 (1,202 / 168)</td>
-            <td><span class="badge badge-ok">1,370 / 1,370 (100.0%)</span></td>
+            <td class="num">1,364 (1,200 / 164)</td>
+            <td><span class="badge badge-ok">1,364 / 1,364 (100.0%)</span></td>
             <td class="num">114 / 114</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
           </tr>
           <tr>
             <td>Prior additions (<code>#40&ndash;#42</code>)</td>
@@ -111,17 +111,7 @@
             <td class="num">186 (186 / 0)</td>
             <td><span class="badge badge-ok">186 / 186 (100.0%)</span></td>
             <td class="num">14 / 14</td>
-            <td class="num">0 / 0</td>
-          </tr>
-          <tr>
-            <td><strong>Patched <code>#46</code> + <code>#47</code></strong></td>
-            <td class="num">2</td>
-            <td class="num">1,096</td>
-            <td class="num">51,582</td>
-            <td class="num">66</td>
-            <td><span class="badge badge-ok">66 / 66 (100.0%)</span></td>
-            <td class="num">11 / 11</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
           </tr>
           <tr>
             <td><strong>Patched standalone (<code>#43&ndash;#45</code>)</strong></td>
@@ -131,17 +121,27 @@
             <td class="num">107</td>
             <td><span class="badge badge-ok">107 / 107 (100.0%)</span></td>
             <td class="num">18 / 18</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
+          </tr>
+          <tr>
+            <td><strong>Patched <code>#46</code> + <code>#47</code></strong></td>
+            <td class="num">2</td>
+            <td class="num">1,096</td>
+            <td class="num">51,582</td>
+            <td class="num">66</td>
+            <td><span class="badge badge-ok">66 / 66 (100.0%)</span></td>
+            <td class="num">11 / 11</td>
+            <td class="num">0 / *</td>
           </tr>
           <tr>
             <td><strong>Module <code>#48</code></strong></td>
             <td class="num">1</td>
-            <td class="num">401</td>
+            <td class="num">400</td>
             <td class="num">20,704</td>
             <td class="num">21</td>
             <td><span class="badge badge-ok">21 / 21 (100.0%)</span></td>
             <td class="num">6 / 6</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
           </tr>
           <tr>
             <td><strong>Latest additions (<code>#49&ndash;#52</code>)</strong></td>
@@ -151,7 +151,7 @@
             <td class="num">138</td>
             <td><span class="badge badge-ok">138 / 138 (100.0%)</span></td>
             <td class="num">26 / 26</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
           </tr>
           <tr>
             <td><strong>Module <code>#53</code> (<code>RationalPartitionG3</code>)</strong></td>
@@ -161,18 +161,19 @@
             <td class="num">32</td>
             <td><span class="badge badge-ok">32 / 32 (100.0%)</span></td>
             <td class="num">7 / 7</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
           </tr>
         </tbody>
       </table>
     </div>
+    <p class="small-note">*<strong>Build advisory note:</strong> <code>lake build</code> finishes with <strong>0 errors</strong>; 186 total Mathlib module-system advisory hints are emitted across the build (not broken down per cohort). Exact line and declaration sums across the 7 non-overlapping cohorts match the shipped files: <code>31,893</code> lines, <code>1,516,054</code> bytes, and <code>1,914</code> syntactic <code>theorem</code>/<code>lemma</code> declarations (<code>#48 ZakaiTheoremCBridge.lean</code> has 400 trailing newlines / <code>wc -l</code> lines).</p>
 
     <h2>2. Permitted Axioms &amp; Mutation Discipline</h2>
     <div class="mono-block">Toolchain   : leanprover/lean4:v4.36.0
 Axioms only : propext, Classical.choice, Quot.sound
 sorry count : 0
 Disallowed  : 0
-Build state : 0 errors, 186 Mathlib module-system advisory warnings across all 53 standalone modules (incl. patched #43-#46 and #48-#53)</div>
+Build state : 0 errors; 186 Mathlib module-system advisory hints across all 53 standalone modules (incl. patched #43-#46 and #48-#53)</div>
     <p>
       Every module undergoes hypothesis-weakening mutation testing: core assumptions are deliberately deleted or weakened, and the Lean compiler must reject the mutated statement. All <strong>196 / 196</strong> mutations across the combined <code>#1&ndash;#53</code> suite (<strong>195 / 195</strong> active) fail to compile as required.
     </p>
@@ -200,7 +201,7 @@ Build state : 0 errors, 186 Mathlib module-system advisory warnings across all 5
           </tr>
           <tr>
             <td><code>#51 SeriesConsistentCancel.lean</code></td>
-            <td><code>Fama.SeriesConsistentCancel</code> (487 lines, 24,101 B, 0 <code>sorry</code>): finite group demeaning, exact <code>SERIES-FE</code> benchmark cancellation (within-portfolio fee subtraction), and counterexamples. Authoritative <code>w99</code> Manski <code>[P5, P95] &lt; 0</code> holds on <strong>1/8</strong> slice (<code>overall_pass: false</code>).</td>
+            <td><code>Fama.SeriesConsistentCancel</code> (487 lines, 24,101 B, 33/33 axioms, 6/6 mutations killed, 0 <code>sorry</code>): finite group demeaning, exact <code>SERIES-FE</code> benchmark cancellation (within-portfolio fee subtraction), and counterexamples. Authoritative <code>w99</code> Manski <code>[P5, P95] &lt; 0</code> holds on <strong>1/8</strong> slice (<code>overall_pass: false</code>).</td>
             <td><code>T4PP-G3</code> &middot; <span class="badge badge-ok">PASS</span></td>
           </tr>
           <tr>
@@ -215,7 +216,7 @@ Build state : 0 errors, 186 Mathlib module-system advisory warnings across all 5
           </tr>
           <tr>
             <td><code>#48 ZakaiTheoremCBridge.lean</code></td>
-            <td><code>Fama.ZakaiTheoremCBridge</code> (401 lines, 20,704 B, 21/21 axioms, 6/6 mutations killed): exact Foster&ndash;Lyapunov trace identity &amp; Young optimization, Pythagorean &amp; measure-theoretic <code>L&sup2;</code> MMSE optimality via Mathlib <code>condExp</code>, and Witness&nbsp;5 historical pre-WA rational ordering anchor <code>0.010982692671065901 &lt; 0.0109828038513763</code> (superseded as live bound by the repaired Regime&nbsp;II certificate).</td>
+            <td><code>Fama.ZakaiTheoremCBridge</code> (400 lines, 20,704 B, 21/21 axioms, 6/6 mutations killed): exact Foster&ndash;Lyapunov trace identity &amp; Young optimization, Pythagorean &amp; measure-theoretic <code>L&sup2;</code> MMSE optimality via Mathlib <code>condExp</code>, and Witness&nbsp;5 historical pre-WA rational ordering anchor <code>0.010982692671065901 &lt; 0.0109828038513763</code> (superseded as live bound by the repaired Regime&nbsp;II certificate).</td>
             <td><code>T4PP-G5</code> &middot; <span class="badge badge-ok">PASS</span></td>
           </tr>
           <tr>
@@ -262,7 +263,7 @@ Build state : 0 errors, 186 Mathlib module-system advisory warnings across all 5
       </table>
     </div>
     <p class="small-note">
-      <span class="badge badge-ok">Compiled</span> Both <code>#46 PortableKernelInvariance.lean</code> and <code>#47 KalmanGirsanovQuadBridge.lean</code> are now standalone-compiled with zero <code>sorry</code>, zero extra axioms, and <code>10/10</code> mutations killed. Full continuous-time KS-SPDE unique ergodicity and geometric mixing remain open analytically.
+      <span class="badge badge-ok">Compiled</span> Both <code>#46 PortableKernelInvariance.lean</code> and <code>#47 KalmanGirsanovQuadBridge.lean</code> are now standalone-compiled with zero <code>sorry</code>, zero extra axioms, and <code>11/11</code> mutations killed. Full continuous-time KS-SPDE unique ergodicity and geometric mixing remain open analytically.
     </p>
 
     <h2>4. What Is Formalized vs. What Remains Prose-Level</h2>

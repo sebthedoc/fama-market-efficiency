@@ -27,7 +27,7 @@
     <p class="kicker">Adversarial Verification &amp; Refutation Playbook</p>
     <h1>How to Falsify <em>The Price of Being Right</em></h1>
     <p class="lead">
-      A quantitative theory earns credibility only to the extent it can be <strong>broken</strong>. This standalone page gives any reader, referee, empiricist, or formal-methods specialist the exact empirical kill-criteria, mathematical witness inequalities, kernel-verified mutation checks, and already-retracted internal claims needed to test or refute every core claim in the theory.
+      If you want to <strong>break</strong> <em>The Price of Being Right</em>, start here: every claim carries an explicit kill inequality, a shipped script where available, and a permanent log of five internal claims that already died under audit.
     </p>
     <p class="hero-meta">
       <strong>Companion Guide:</strong> Falsification Protocol ·
@@ -60,7 +60,7 @@
       </div>
       <div class="stat">
         <div class="stat-value">196 / 196</div>
-        <div class="stat-label">Historical/unshipped mutation suite (195/195 active; #1&ndash;#53, patched #43&ndash;#46)</div>
+        <div class="stat-label">Historical mutation suite (archived; not in public snapshot; 195/195 active)</div>
       </div>
       <div class="stat">
         <div class="stat-value">5 retracted</div>
@@ -103,7 +103,7 @@
             <td>Formal &amp; interval-arithmetic certificates</td>
             <td>Run the shipped public checks (<code>verification/validate_claims_registry.py</code>, <code>verification/verify_g5_loc_band_repaired.py</code>, and <code>lean/check_g3_800_lean.py</code>). Historical Lean axiom/mutation and quadtree scripts are not yet included in the public snapshot.</td>
             <td>Any disallowed axiom outside <code>{propext, Classical.choice, Quot.sound}</code>, surviving mutation (exit&nbsp;0), non-enclosing interval, or failed registry/tile check.</td>
-            <td><span class="badge badge-ok">PASS (0 defects)</span></td>
+            <td><span class="badge badge-ok">PUBLIC SUBSET PASS</span><br><span class="small-note">(full suite archived)</span></td>
           </tr>
           <tr>
             <td><strong>4. Scope &amp; Assumption Violations</strong></td>
@@ -152,14 +152,14 @@
           <tr>
             <td><strong>Cor.&nbsp;4: Heavy-Tail Thresholds</strong><br><span class="small-note"><code>&nu;<sub>crit</sub><sup>term</sup> = 5.2247</code> vs. <code>3.0002</code></span></td>
             <td>Physical causal CT filter: <code>&beta;<sub>1p</sub><sup>causal</sup> = 0.306873</code>, <strong><code>&nu;<sub>crit</sub><sup>term</sup>(0<sup>+</sup>) = 5.224701</code></strong> (flips <em>t</em><sub>3</sub>, <em>t</em><sub>4</sub>, <em>t</em><sub>5</sub> to <code>INDET(0<sup>+</sup>)</code>). Two-sided non-causal: <code>&beta;<sub>1p</sub><sup>2sided</sup> = 0.859109</code>, <code>&nu;<sub>crit</sub><sup>2s</sup>(0<sup>+</sup>) = 3.000235</code>. Coarsened 2D <em>H</em><sup>2</sup>: <code>&nu;<sub>crit</sub><sup>H2</sup> = 6.130251</code>.</td>
-            <td>A strictly causal, <code>&epsilon; = 0<sup>+</sup></code> market with verified innovation tail index <code>&nu; &lt; 5.2247</code> achieves verified obedience under <code>0 &le; w &le; B<sub>W5</sub></code>: or formal MLE/KS tests reject Student-<em>t<sub>&nu;</sub></em> tails in favor of faster-decaying laws.</td>
+            <td>A strictly causal, <code>&epsilon; = 0<sup>+</sup></code> market with verified innovation tail index <code>&nu; &lt; 5.2247</code> achieves verified obedience under <code>0 &le; w &le; B<sub>W5</sub></code>; or formal MLE/KS tests reject Student-<em>t<sub>&nu;</sub></em> tails in favor of faster-decaying laws.</td>
             <td>Gopikrishnan et al. (1999) &amp; Plerou et al. (1999): <code>&alpha; &approx; 3</code> <span class="badge badge-ok">SUPPORTS</span>. Hansen (1994): conditional Student-<em>t</em> <code>&eta; &approx; 5.7</code> (above <code>5.2247</code>, below <code>6.1303</code>) <span class="badge badge-open">QUALIFIES</span>. Malevergne, Pisarenko &amp; Sornette (2005) &amp; Clauset, Shalizi &amp; Newman (2009) <span class="badge badge-bad">CONTRADICTS</span> naive power laws.</td>
           </tr>
           <tr>
             <td><strong>Cor.&nbsp;5: Limited-Liability Deterrence</strong><br><span class="small-note"><code>z<sub>B</sub>* = 7.6436</code>, <code>1/B = 14.3520</code></span></td>
             <td>Witness&nbsp;5: <code>B(v) = 0.069676862997311709</code>, <code>1/B(v) = 14.3519664488710157</code>, 1-pole <code>z = 2.8102</code>, <em>H</em><sup>2</sup> <strong><code>z<sub>B</sub>* = 7.64361909970277173</code></strong> (<code>p<sub>0</sub> = 0.009115690105</code>), pure-<em>H</em><sub>3</sub> LB <code>7.768702</code>, <em>F</em><sub>chaos</sub><sup>*</sup> <code>[8.8598, 8.9012]</code>.</td>
             <td>Real-world enforcement with small, strictly cash-capped penalties (<code>z &lt; 2.81</code>) and rare detection (<code>p<sub>0</sub> &approx; 1%</code>) prevents both direct evasion and substitution into unobserved channels.</td>
-            <td>Karpoff, Lee &amp; Martin (2008a): <code>$0.36</code> legal vs. <code>$2.71</code> reputation (<strong><code>7.53&times;</code></strong>) <span class="badge badge-ok">SUPPORTS</span>. Karpoff, Lee &amp; Martin (2008b): <code>93%</code> job loss, <code>28%</code> criminal, <code>4.3&nbsp;yr</code> prison <span class="badge badge-bad">CONTRADICTS</span> cash-only cap. Chan et al. (2015): accruals-to-real-earnings substitution <span class="badge badge-bad">CONTRADICTS</span> single-channel deterrence.</td>
+            <td>Karpoff, Lee &amp; Martin (2008a): <code>$0.36</code> legal vs. <code>$2.71</code> reputation (<strong><code>7.53&times;</code></strong>, illustrating the qualitative need for non-statutory tail costs rather than a numerical match to <code>z<sub>B</sub>* = 7.6436</code>) <span class="badge badge-ok">SUPPORTS</span>. Karpoff, Lee &amp; Martin (2008b): <code>93%</code> job loss, <code>28%</code> criminal, <code>4.3&nbsp;yr</code> prison <span class="badge badge-bad">CONTRADICTS</span> cash-only cap. Chan et al. (2015): accruals-to-real-earnings substitution <span class="badge badge-bad">CONTRADICTS</span> single-channel deterrence.</td>
           </tr>
         </tbody>
       </table>
@@ -196,7 +196,7 @@
             <td><strong><code>T4P-G4</code></strong><br><span class="small-note">Finite-horizon [0,&nbsp;<em>H</em>] deterrence</span></td>
             <td><span class="badge badge-ok">PASS</span></td>
             <td>Find <code>H &ge; 160</code> and <code>(L<sub>0</sub>, I<sub>v</sub>) &isin; &Omega;<sub>profit</sub></code> with <strong><code>D<sub>H</sub>(L<sub>0</sub>, I<sub>v</sub>) &gt; 0</code></strong> or <strong><code>&lambda;<sub>min</sub>(&minus;H<sub>inner</sub>) &le; 0</code></strong>, or show an interval-enclosure violation in <code>eval_I_basis_iv</code>.</td>
-            <td>Unconditional PASS at <code>dps=60</code>: <strong><code>H<sub>0,star</sub>* = 160</code></strong> (<code>L<sub>0</sub>* = 80.0</code>, <code>r<sub>loc</sub> = 0</code>), <code>max_outer_D_ub(160).b = &minus;2.5599&times;10<sup>&minus;10</sup> &lt; 0</code> (first certified integer horizon <code>H=160</code>; <code>H=159</code> outer UB = <code>+1.0301e-9 &gt; 0</code>, uncertified), genuine 2nd-partial Hessian <code>&lambda;<sub>min</sub> &ge; 100.005487</code>, <code>OPEN = 0</code>.</td>
+            <td>Unconditional PASS at <code>dps=60</code>: <strong><code>H<sub>0,star</sub>* = 160</code></strong> (<code>L<sub>0</sub>* = 80.0</code>, <code>r<sub>loc</sub> = 0</code>), primary W104 <code>max_outer_D_ub(160).b = &minus;2.5599&times;10<sup>&minus;10</sup> &lt; 0</code> (W106 repro: <code>&minus;1.5849&times;10<sup>&minus;10</sup></code>; first certified integer horizon <code>H=160</code>; <code>H=159</code> outer UB = <code>+1.0301e-9 &gt; 0</code>, uncertified), genuine 2nd-partial Hessian <code>&lambda;<sub>min</sub> &ge; 100.005487</code>, <code>OPEN = 0</code>.</td>
           </tr>
           <tr>
             <td><strong><code>T4PP-G4</code></strong><br><span class="small-note">Portable invariance (9 laws)</span></td>
@@ -206,9 +206,9 @@
           </tr>
           <tr>
             <td><strong><code>T4PP-G5</code></strong><br><span class="small-note">Unrestricted OU single-bond minimax</span></td>
-            <td><span class="badge badge-ok">CERTIFIED PASS</span></td>
+            <td><span class="badge badge-ok">REGIME II PASS</span><br><span class="badge badge-open">REGIME I CONDITIONAL</span></td>
             <td>Exhibit an admissible filter/policy with stationary MSE strictly exceeding retained UB <strong><code>0.0109828038513763</code></strong>, or refute the unformalized 3-block filter-propagation <code>drift_disc</code> prose inequality.</td>
-            <td>Live zero-surrogate <code>mpmath.iv</code> (<code>dps=90</code>) audit achieves <strong>Regime&nbsp;II unconditional <code>CERTIFIED_PASS</code></strong> (20/20 boxes strictly <code>&lt; 0</code>, worst <code>dUB/&epsilon;.hi &le; &minus;3.622e-5</code>, <strong><code>UB<sub>W5,L4</sub>.hi(2e-13) = 0.0109828038513762880167850 &lt; 0.0109828038513763</code></strong>, total loc. penalty at <code>&epsilon;* = 2e-13</code> <code>&le; 4.0940e-18</code>, <code>&ge; 3.92&times;</code> below <code>1.6077e-17</code>; full Regime&nbsp;II band <code>[1.5e-13, 2.5e-13]</code> max at box&nbsp;19: <code>drift_disc_ab.hi &le; 3.7322e-18</code>, total <code>&le; 5.5132e-18</code>, 20/20 PASS unchanged; superseding the earlier pre-WA candidate bound and <code>9.7124e-23</code> estimate). <strong>Regime&nbsp;I</strong> is <code>0/20</code> unconditional, <code>CONDITIONAL_ON_W97_TW35</code>. Underlying 3-block filter-propagation inequality remains a prose bound (not Lean-formalized); standalone SPDE mixing &amp; pathwise <code>K_mean_zakai</code> remain <code>[OPEN]</code>.</td>
+            <td>Live zero-surrogate <code>mpmath.iv</code> (<code>dps=90</code>) audit achieves <strong>Regime&nbsp;II unconditional <code>CERTIFIED_PASS</code></strong> (20/20 boxes strictly <code>&lt; 0</code>, worst <code>dUB/&epsilon;.hi &le; &minus;3.622e-5</code>, <strong><code>UB<sub>W5,L4</sub>.hi(2e-13) = 0.0109828038513762880167850 &lt; 0.0109828038513763</code></strong>, total loc. penalty at <code>&epsilon;* = 2e-13</code> <code>&le; 4.0940e-18</code>, <code>&ge; 3.92&times;</code> below <code>1.6077e-17</code>; full Regime&nbsp;II band <code>[1.5e-13, 2.5e-13]</code> max at box&nbsp;19: <code>drift_disc_ab.hi &le; 3.7322e-18</code>, total <code>&le; 5.5132e-18</code>, 20/20 PASS unchanged; superseding the earlier pre-WA candidate bound and <code>9.7124e-23</code> estimate). <strong>Regime&nbsp;I</strong> is <strong>not certified unconditionally</strong> (<code>0/20</code> unconditional, <code>CONDITIONAL_ON_W97_TW35</code>). Underlying 3-block filter-propagation inequality remains a prose bound (not Lean-formalized); standalone SPDE mixing &amp; pathwise <code>K_mean_zakai</code> remain <code>[OPEN]</code>.</td>
           </tr>
         </tbody>
       </table>
@@ -289,16 +289,17 @@
             <td><code>lean/audit_w130_lean53.json</code> + <code>lean/check_g3_800_lean.py</code></td>
           </tr>
           <tr>
-            <td><strong>Combined <code>#1&ndash;#53</code> (patched <code>#43&ndash;#46</code>)</strong></td>
+            <td><strong>Cohort sum (<code>#1&ndash;#53</code>, patched <code>#43&ndash;#46</code>)</strong></td>
             <td><strong>53 (52 active)</strong></td>
-            <td class="num"><strong>31,893</strong></td>
-            <td class="num"><strong>1,914 core</strong></td>
+            <td class="num"><strong>31,894</strong>*</td>
+            <td class="num"><strong>1,920 / 1,920</strong>*</td>
             <td class="num"><strong>196 / 196</strong></td>
             <td>All strictly <code>&sube; {propext, Classical.choice, Quot.sound}</code></td>
           </tr>
         </tbody>
       </table>
     </div>
+    <p class="small-note">*Exact column sums of the 7 cohort rows above are <code>31,894</code> lines and <code>1,920</code> axiom checks (<code>196 / 196</code> mutations killed; <code>1,516,054</code> bytes exact). The canonical monograph/Lean header counts <code>31,893</code> lines and <code>1,914</code> syntactic <code>theorem</code>/<code>lemma</code> declarations (<code>1,897</code> active) across the 53 core modules; the <code>+1</code> line and <code>+6</code> declaration difference reflects cohort-boundary/helper counting pending a fresh line-by-line re-export of <code>lean/modules/</code>.</p>
 
     <h3>Reproduction scripts present in <code>main</code></h3>
     <p>
@@ -325,7 +326,7 @@ python3 lean/check_g3_800_lean.py --tiles verification/g3_800_canonical_tiles.js
 
     <h2 id="retracted">5. Already-Falsified &amp; Retracted Internal Claims</h2>
     <p>
-      Falsification is not hypothetical in this project; our own adversarial audits caught and retracted the following five claims, which remain permanently documented instead of silently overwritten.
+      This playbook already has a body count: our own adversarial audits caught, falsified, and publicly retracted five internal headline claims before publication.
     </p>
 
     <div class="claim-card">

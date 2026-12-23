@@ -26,7 +26,7 @@
     <p class="kicker">Core Finding 5 of 5 · <a href="index.html">&larr; Overview</a> · <a href="results-lean.html">Lean 4 Subpage</a></p>
     <h1>Large-scale economic theory can be machine-checked and self-correcting</h1>
     <p class="lead">
-      In a 578-page monograph combining stochastic control, spectral theory, convex duality, interval arithmetic, and econometrics, manual reading alone reliably misses sign slips, omitted hypotheses, and floating-point artifacts. This project demonstrates a four-layer verification protocol covering algebraic and finite-state cores (taking continuous-time stochastic premises as explicit hypotheses) in <strong>53 standalone core Lean&nbsp;4 modules</strong> (52 active, 31,893 lines, 1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations, 1,897 active, 4,570 kernel theorem constants across 71 built targets (lake build emits 186 Mathlib module-system advisory hints, consider adding module), zero <code>sorry</code>, 196/196 historical/unshipped mutation suite), strict outward-rounded <code>mpmath.iv</code> enclosures (upstream G1-G4 generators unshipped), and a permanent public ledger of retracted intermediate claims.
+      In a 578-page monograph combining stochastic control, spectral theory, convex duality, interval arithmetic, and econometrics, manual reading alone reliably misses sign slips, omitted hypotheses, and floating-point artifacts. This project demonstrates a four-layer verification protocol covering algebraic and finite-state cores (taking continuous-time stochastic premises as explicit hypotheses) in <strong>53 standalone core Lean&nbsp;4 modules</strong> (52 active, 31,893 lines, 1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations, 1,897 active, 4,570 kernel theorem constants across 71 built targets; 0 errors, 186 Mathlib module-system advisory hints, zero <code>sorry</code>, 196/196 historical/unshipped mutation suite), strict outward-rounded <code>mpmath.iv</code> enclosures (upstream G1-G4 generators unshipped), and a permanent public ledger of retracted intermediate claims.
     </p>
 
     <nav class="subnav" aria-label="Core findings">
@@ -62,7 +62,7 @@
       </div>
       <div class="stat">
         <div class="stat-value">1,914 core</div>
-        <div class="stat-label">100.0% declarations audited for axiom dependencies (0 sorry)</div>
+        <div class="stat-label">1,897 active declarations axiom-audited (0 sorry)</div>
       </div>
       <div class="stat">
         <div class="stat-value">196 / 196</div>
@@ -74,12 +74,12 @@
 Allowed axioms: propext, Classical.choice, Quot.sound
 sorry count   : 0
 Disallowed    : 0  (no custom axioms, no unsafe, no implemented_by)
-Build status  : 0 errors, 186 Mathlib module-system advisory warnings across all 53 standalone modules</div>
+Build status  : 0 errors; 186 Mathlib module-system advisory hints across all 53 standalone modules</div>
 
     <h2 id="architecture">2. Four-Layer Verification Protocol</h2>
     <ol>
       <li><strong>Layer 1: Explicit analytic proof &amp; falsification contract.</strong> Every headline claim carries explicit parameter domains, assumptions, and concrete numerical inequalities that would refute it (<a href="falsification.html">How to Falsify</a>).</li>
-      <li><strong>Layer 2: Lean 4 kernel checking &amp; exhaustive <code>#print axioms</code> audit.</strong> The 1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations across the 53 core modules (1,897 active; 4,570 kernel theorem constants across 71 built targets (lake build emits 186 Mathlib module-system advisory hints, consider adding module)) are checked by the Lean&nbsp;4 kernel and audited via <code>#print axioms</code> to guarantee zero dependence on <code>sorryAx</code> or custom axioms. The 8 files under <code>lean/cited/multifile/</code> are non-building reference snapshots excluded from <code>defaultTargets</code>.</li>
+      <li><strong>Layer 2: Lean 4 kernel checking &amp; exhaustive <code>#print axioms</code> audit.</strong> The 1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations across the 53 core modules (1,897 active; 4,570 kernel theorem constants across 71 built targets; 0 errors, 186 Mathlib module-system advisory hints) are checked by the Lean&nbsp;4 kernel and audited via <code>#print axioms</code> to guarantee zero dependence on <code>sorryAx</code> or custom axioms. The 8 files under <code>lean/cited/multifile/</code> are non-building reference snapshots excluded from <code>defaultTargets</code>.</li>
       <li><strong>Layer 3: Hypothesis-weakening mutation testing (196/196, historical/unshipped suite).</strong> Core lemmas were deliberately corrupted (signs flipped, strictness weakened, rational thresholds nudged, side conditions dropped) in an internal sprint suite; the suite is historical and unshipped in the public snapshot.</li>
       <li><strong>Layer 4: Directed-rounding interval arithmetic (<code>mpmath.iv</code>, 40-80 digits).</strong> Numerical constants, Krawczyk fixed-point contractions, Hessian eigenvalue lower bounds, chaos enclosures, and finite-horizon certificates use strict outward rounding so true mathematical values are rigorously bracketed inside guaranteed intervals rather than floating-point guesses.</li>
     </ol>
@@ -96,7 +96,7 @@ Build status  : 0 errors, 186 Mathlib module-system advisory warnings across all
             <th class="num">Thm / Lem</th>
             <th><code>#print axioms</code></th>
             <th class="num">Mutations</th>
-            <th class="num">Err / Warn</th>
+            <th class="num">Errors / Adv.</th>
           </tr>
         </thead>
         <tbody>
@@ -108,7 +108,7 @@ Build status  : 0 errors, 186 Mathlib module-system advisory warnings across all
             <td class="num">1,914</td>
             <td><span class="badge badge-ok">1,897 active (0 sorry)</span></td>
             <td class="num">196 / 196</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / 186*</td>
           </tr>
           <tr>
             <td>Active (excl. #5)</td>
@@ -118,17 +118,17 @@ Build status  : 0 errors, 186 Mathlib module-system advisory warnings across all
             <td class="num">1,897</td>
             <td><span class="badge badge-ok">1,897 / 1,897 (100.0%)</span></td>
             <td class="num">195 / 195</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
           </tr>
           <tr>
             <td>Prior core (<code>#1</code>-<code>#39</code>)</td>
             <td class="num">39</td>
             <td class="num">23,739</td>
             <td class="num">1,131,104</td>
-            <td class="num">1,370 (1,202 / 168)</td>
-            <td><span class="badge badge-ok">1,370 / 1,370 (100.0%)</span></td>
+            <td class="num">1,364 (1,200 / 164)</td>
+            <td><span class="badge badge-ok">1,364 / 1,364 (100.0%)</span></td>
             <td class="num">114 / 114</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
           </tr>
           <tr>
             <td>Prior additions (<code>#40</code>-<code>#42</code>)</td>
@@ -138,17 +138,7 @@ Build status  : 0 errors, 186 Mathlib module-system advisory warnings across all
             <td class="num">186 (186 / 0)</td>
             <td><span class="badge badge-ok">186 / 186 (100.0%)</span></td>
             <td class="num">14 / 14</td>
-            <td class="num">0 / 0</td>
-          </tr>
-          <tr>
-            <td>Patched <code>#46</code> + <code>#47</code></td>
-            <td class="num">2</td>
-            <td class="num">1,096</td>
-            <td class="num">51,582</td>
-            <td class="num">66</td>
-            <td><span class="badge badge-ok">66 / 66 (100.0%)</span></td>
-            <td class="num">11 / 11</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
           </tr>
           <tr>
             <td>Patched standalone (<code>#43</code>-<code>#45</code>)</td>
@@ -158,17 +148,27 @@ Build status  : 0 errors, 186 Mathlib module-system advisory warnings across all
             <td class="num">107</td>
             <td><span class="badge badge-ok">107 / 107 (100.0%)</span></td>
             <td class="num">18 / 18</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
+          </tr>
+          <tr>
+            <td>Patched <code>#46</code> + <code>#47</code></td>
+            <td class="num">2</td>
+            <td class="num">1,096</td>
+            <td class="num">51,582</td>
+            <td class="num">66</td>
+            <td><span class="badge badge-ok">66 / 66 (100.0%)</span></td>
+            <td class="num">11 / 11</td>
+            <td class="num">0 / *</td>
           </tr>
           <tr>
             <td>Module <code>#48</code></td>
             <td class="num">1</td>
-            <td class="num">401</td>
+            <td class="num">400</td>
             <td class="num">20,704</td>
             <td class="num">21</td>
             <td><span class="badge badge-ok">21 / 21 (100.0%)</span></td>
             <td class="num">6 / 6</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
           </tr>
           <tr>
             <td>Additions (<code>#49</code>-<code>#52</code>)</td>
@@ -178,7 +178,7 @@ Build status  : 0 errors, 186 Mathlib module-system advisory warnings across all
             <td class="num">138</td>
             <td><span class="badge badge-ok">138 / 138 (100.0%)</span></td>
             <td class="num">26 / 26</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
           </tr>
           <tr>
             <td>Module <code>#53</code> (<code>RationalPartitionG3</code>)</td>
@@ -188,11 +188,12 @@ Build status  : 0 errors, 186 Mathlib module-system advisory warnings across all
             <td class="num">32</td>
             <td><span class="badge badge-ok">32 / 32 (100.0%)</span></td>
             <td class="num">7 / 7</td>
-            <td class="num">0 / 0</td>
+            <td class="num">0 / *</td>
           </tr>
         </tbody>
       </table>
     </div>
+    <p class="small-note">*<strong>Build advisory note:</strong> <code>lake build</code> finishes with <strong>0 errors</strong>; 186 total Mathlib module-system advisory hints are emitted across the build (see <a href="results-lean.html">Lean 4 Formal Cores</a>). Exact line and declaration sums across the 7 non-overlapping cohorts match the shipped files: <code>31,893</code> lines, <code>1,516,054</code> bytes, <code>1,914</code> syntactic <code>theorem</code>/<code>lemma</code> declarations.</p>
 
     <h2 id="modules">4. Detailed Specification of Modules <code>#40</code>-<code>#53</code></h2>
     <div class="table-wrap">
@@ -233,7 +234,7 @@ Build status  : 0 errors, 186 Mathlib module-system advisory warnings across all
           <tr>
             <td><code>#48 ZakaiTheoremCBridge.lean</code><br><span class="small-note"><code>Fama.ZakaiTheoremCBridge</code></span></td>
             <td>Foster-Lyapunov trace identity &amp; Young optimization, Pythagorean &amp; measure-theoretic <code>L&sup2;</code> MMSE optimality via Mathlib <code>condExp</code>, and Witness&nbsp;5 historical pre-WA rational ordering anchor <code>0.010982692671065901 &lt; 0.0109828038513763</code> (superseded as live bound by the repaired Regime&nbsp;II certificate; <code>T4PP-G5</code>).</td>
-            <td>401 lines · 20,704 B<br><code>21/21</code> · <code>6/6</code> muts</td>
+            <td>400 lines · 20,704 B<br><code>21/21</code> · <code>6/6</code> muts</td>
           </tr>
           <tr>
             <td><code>#47 KalmanGirsanovQuadBridge.lean</code><br><span class="small-note"><code>Fama.KalmanGirsanovQuadBridge</code></span></td>
@@ -281,7 +282,7 @@ Build status  : 0 errors, 186 Mathlib module-system advisory warnings across all
 
     <h2 id="retractions">6. Public Self-Correction &amp; Retraction Ledger</h2>
     <p>
-      Every flawed intermediate claim overturned by adversarial checking remains permanently visible in the theory and on this site:
+      Seven headline-sized intermediate claims, including a 19&times; understatement of stealth, a misclassified Student-<em>t</em> threshold, and a sign-flipped bond outperformance result, were caught by our own audit stack and remain permanently logged here:
     </p>
     <div class="table-wrap">
       <table>
