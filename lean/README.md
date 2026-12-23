@@ -9,9 +9,9 @@ All Lean 4 files in this directory target `leanprover/lean4:v4.36.0` (see `lean-
 | Directory | Library Target | Files | Lines | Bytes | Notes |
 | --- | --- | ---: | ---: | ---: | --- |
 | `modules/` | `Fama` | 53 | 31,893 | 1,516,054 | Core standalone modules (`#1`-`#53`; `#43`-`#45` patched). Zero `sorry`/`admit`/`axiom`/`native_decide`. |
-| `cited/standalone/` | `FamaCited` | 18 | 10,666 | 501,642 | 16 additional Mathlib-only modules cited in the monograph plus `ReversalBasic.lean` (disclosure reversal `f_1` core) and `FV1993.lean` (`Fama.Core3.Reversal.R_FV_case3_le`, Foster-Viswanathan one-period bounds). Zero `sorry`/`admit`/`axiom`/`native_decide`. |
+| `cited/standalone/` | `FamaCited` | 18 | 10,666 | 501,645 | 16 additional Mathlib-only modules cited in the monograph plus `ReversalBasic.lean` (disclosure reversal `f_1` core) and `FV1993.lean` (`Fama.Core3.Reversal.R_FV_case3_le`, Foster-Viswanathan one-period bounds). Zero `sorry`/`admit`/`axiom`/`native_decide`. |
 | `cited/multifile/` | *(non-building reference snapshot)* | 8 | 4,236 | 209,631 | 8 cited modules that import upstream `Fama.*` modules from the full private library. Zero `sorry`/`admit`/`axiom`/`native_decide`; excluded from `defaultTargets` and do not build standalone in this snapshot. |
-| **Total** | | **79** | **46,795** | **2,227,327** | All 71 standalone modules (`Fama` + `FamaCited`) build cleanly via `lake build`. |
+| **Total** | | **79** | **46,795** | **2,227,330** | All 71 standalone modules (`Fama` + `FamaCited`) build cleanly via `lake build`. |
 
 ## Setup and Verification
 

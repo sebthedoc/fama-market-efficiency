@@ -26,24 +26,24 @@
     <h1>The Price of Being Right</h1>
     <p class="kicker">From Hypothesis to Quantitative Theory: The Limits of Market Efficiency</p>
     <p class="lead">
-      For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark model of costly information. Grossman and Stiglitz (1980), Kyle (1985, 1989), and Garleanu and Pedersen (2018) derived foundational closed-form pricing and error formulas inside specific Gaussian equilibrium models. What remained open was a unified, model-free and dynamic quantitative boundary across arbitrary cancelling contracts, strategic timing and entry limits, capacity-cost collapse cliffs, and off-equilibrium order-flow stealth.
+      For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark model of costly information. Grossman and Stiglitz (1980), Kyle (1985, 1989), and Garleanu and Pedersen (2018) derived foundational closed-form pricing and error formulas inside specific Gaussian equilibrium models. What remained open was a unified quantitative boundary across arbitrary cancelling contracts, strategic timing and entry limits, capacity-cost collapse cliffs, and off-equilibrium order-flow stealth.
     </p>
     <p class="lead">
-      <em>The Price of Being Right</em> builds directly on both foundations to develop a <strong>unified, quantitative theory</strong> of the limits of market efficiency, presented as an open <strong>578-page monograph</strong> (157 unique references). It is supported by <strong>31,893 core lines of machine-checked Lean&nbsp;4 code</strong> (zero <code>sorry</code>; <a href="results-lean.html">full technical breakdown</a> covering algebraic and finite-state cores, with continuous-time stochastic premises taken as explicit hypotheses), outward-rounded interval arithmetic, and evidence summaries from three real-world market settings alongside 120 listed studies (110 distinct DOIs, author-coded and unblinded).
+      The v33.1 pure-theory monograph studies how information costs, strategic entry, trading capacity and public order flow limit price discovery. Law I rests on an explicit instrumental-value hypothesis. The numerical certificates, surveillance calculations and filing audits below belong to the archived v32.0 technical notes and are outside the v33.1 PDF.
     </p>
     <p class="lead">
-      This theory shows that while perfectly efficient markets cannot exist in reality, Fama's deeper insight survives in a sharper form: remaining inefficiency is not merely a temporary friction waiting to be traded away, but the measurable price of sustaining information production itself. Because information is costly, capacity is bounded, noise is persistent, and verification takes time, real markets face hard, calculable limits on how informative prices can become, when active pricing collapses abruptly, and how much strategic behavior stays invisible inside public order flow. In short, market efficiency is not a free equilibrium property. It is a priced engineering budget: residual error, collapse cliffs, and undetectable order-flow stealth are set directly by information cost, execution capacity, and independent verification.
+      When traders pay to acquire information, they need a reason to do so. Under the conditions of Law I, the value they can extract from price errors must cover the cost of acquiring that information. This gives a lower bound on residual error.
     </p>
     <p class="lead">
       That residual error persists for structural reasons, not because markets are slow to notice it. In a continuously moving market with costly research and bounded capacity, fresh uninformed order flow and shifting fundamentals arrive without pause, so noise never clears out. Informed trading pushes prices against the trader and erodes the reward to entry; when entry is costly, faster trading can crowd out strategic competitors rather than driving error to zero, locking in a permanent one-third share of prior uncertainty in the fast-trading limit. Building on inconspicuous trading in Kyle (1985) and Back (1992), even off-equilibrium strategic deviations can leave public order flow alone statistically indistinguishable from pure noise (zero KL divergence and zero total variation), while delayed mark-based verification loses evidentiary power exponentially with lag. And once fixed flow costs cross the exact threshold derived in this theory, active price discovery switches off abruptly, snapping pricing error back up to the full uninformed baseline.
     </p>
     <p class="hero-meta">
       <strong>Author:</strong> Sebastian Sonntag, Tampere University &middot;
-      <strong>Edition:</strong> v32.0 (578 pp. repository PDF / 575 pp. arXiv build, 23 December 2026) &middot;
-      <strong>arXiv Preprint:</strong> Pending moderation (<code>arXiv:submit/8552841</code>, 575 pp.); public identifier and link will be added upon posting.
+      <strong>Edition:</strong> v33.1 (pure theory, PDF build pending) &middot;
+      <a href="./the-price-of-being-right-v32.0.pdf">Archived v32.0 technical notes</a>
     </p>
     <p class="hero-actions" style="margin:0.85rem 0 0.5rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
-      <a href="./the-price-of-being-right-v33.0.pdf" style="display:inline-block; padding:0.65rem 1.2rem; background:var(--accent); color:#fff; border-radius:var(--radius); font-weight:600; text-decoration:none;">Download Monograph PDF (v33.0, 108 pp.)</a>
+      <a href="./the-price-of-being-right-v33.1.pdf" style="display:inline-block; padding:0.65rem 1.2rem; background:var(--accent); color:#fff; border-radius:var(--radius); font-weight:600; text-decoration:none;">Download Monograph PDF (v33.1, 114 pp.)</a>
     </p>
     <p class="hero-repo" style="margin:0 0 1.25rem; font-size:0.95rem;">
       <strong>GitHub Repository (code, Lean&nbsp;4, data, reviews):</strong> <a href="https://github.com/sebthedoc/the-price-of-being-right">https://github.com/sebthedoc/the-price-of-being-right</a> &middot; <strong>DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25565265">10.5281/zenodo.25565265</a>
@@ -55,8 +55,8 @@
 
     <div class="stat-row">
       <div class="stat">
-        <div class="stat-value">108 pp.</div>
-        <div class="stat-label">pure-theory monograph PDF (v33.0, flat arXiv LaTeX)</div>
+        <div class="stat-value">114 pp.</div>
+        <div class="stat-label">pure-theory monograph PDF (v33.1, flat arXiv LaTeX)</div>
       </div>
       <div class="stat">
         <div class="stat-value">31,893 lines</div>
@@ -77,7 +77,7 @@
       Starting from Fama's (1970) Efficient Market Hypothesis, Grossman and Stiglitz (1980) identified a classic paradox: if market prices reflected all information instantaneously, nobody could earn back the cost of doing research, so nobody would do it. In their static CARA-normal model (and in later dynamic or asset-management models such as Kyle 1985, 1989 and Garleanu and Pedersen 2018), equilibrium error was solved inside specific parametric structures.
     </p>
     <p>
-      What remained open was a <strong>unified set of quantitative limit laws across regimes</strong>: model-free lower bounds that hold across every equilibrium with cancelling contracts, exact non-commuting limits when fast trading crowds out strategic entry, capacity-driven cubic scaling and collapse thresholds, and exact statistical limits on detecting off-equilibrium stealth from public order flow.
+      What remained open was a <strong>unified set of quantitative limit laws across regimes</strong>: lower bounds for equilibria with cancelling contracts under the instrumental-value hypothesis, exact non-commuting limits when fast trading crowds out strategic entry, capacity-driven cubic scaling and collapse thresholds, and exact statistical limits on detecting off-equilibrium stealth from public order flow.
     </p>
 
     <div class="callout">
@@ -86,12 +86,15 @@
     </div>
 
     <div class="claim-card">
-      <div class="claim-title">Seven sharp counterintuitive implications (at a glance)</div>
+      <div class="claim-title">Four implications of the theory</div>
       <ol style="margin:0.4rem 0 0.65rem; padding-left:1.25rem; font-size:0.95rem; line-height:1.55;">
         <li><strong>Faster trading can lock in a 1/3 error (Caldentey &amp; Stacchetti, 2010):</strong> non-commuting limits leave 1/3 of prior uncertainty (vs. 0 in the opposite order).</li>
         <li><strong>Disclosure crowding-out has a sharp +2/3 supremum (Theorem DR6, observed pure entry):</strong> building on disclosure-crowding-out theory (Diamond 1985; Amador &amp; Weill 2010; Banerjee, Davis &amp; Gondhi 2018; Goldstein &amp; Yang 2019), the exit of the last informed entrant can raise forecast error by arbitrarily close to +2/3 of prior variance (unattained at finite &Delta; &gt; 0; limsup <code>1/3</code> as <em>k</em> &rarr; 0 in Theorem DR1; vanishes under symmetric mixed entry in Theorems DR3&ndash;DR4).</li>
         <li><strong>Cube-root scaling (<em>V</em><sub>1</sub><sup>3</sup> = <em>V</em><sub>0</sub><sup>2</sup><em>V</em><sub>&infin;</sub>):</strong> a 1,000&times; drop in competitive error (to 0.1%) shrinks monopoly error only 10&times; (to 10%).</li>
         <li><strong>Fold bifurcation (<em>F<sub>c</sub></em>):</strong> active pricing looks healthy until it collapses abruptly with no smooth warning.</li>
+      </ol>
+      <div class="claim-title">Archived v32.0 technical notes</div>
+      <ol>
         <li><strong>One-trick surveillance is ~20&times; too loose (at Witness 5, linear-Gaussian: 0.40 &rarr; 7.64, ~19.1&times;):</strong> <code>[8.85, 8.91]</code> is a restricted chaos calculation, not a general required-deterrence multiplier, and order flow alone can carry literally <code>KL = TV = 0</code>.</li>
         <li><strong>Two-sided tail safety reverses in real time:</strong> 87.2% future info at Witness&nbsp;5 shifts the critical index from <code>3.0002</code> to <code>5.2247</code> (crossing equity tails <code>&alpha; &approx; 3&ndash;4</code>).</li>
         <li><strong>SEC XML achieved deterministic coverage:</strong> <code>0/296 othInd</code> in <code>N-PORT-P</code> / index-only <code>N-CEN Item C.3(b)</code> achieves zero-heuristic linkage of <code>90.32%</code> (<code>10,557/11,688</code> Broad rows; <code>1,131</code> remain ambiguous).</li>
@@ -99,7 +102,7 @@
       <p style="margin:0; font-size:0.9rem;"><a href="implications.html#seven-surprises">Read the full Implications page &rarr;</a></p>
     </div>
 
-    <h2>Five core findings: what was assumed vs. what is now shown</h2>
+    <h2>Five findings from the archived v32.0 technical notes</h2>
 
     <div class="claim-card">
       <div class="claim-title">1. More strategic competitors do not drive prices to perfection (building on Holden &amp; Subrahmanyam, 1992; Foster &amp; Viswanathan, 1993)</div>
@@ -113,7 +116,7 @@
           <p>Law&nbsp;III proves strict individual profit and aggregate profit descent for every <em>n</em> &ge; 1 and &Delta; &gt; 0, establishes an exact uniform dimensionless ceiling (<em>C</em><sub>2</sub> = 1.8366090638) for all <em>n</em> &ge; 2 (<em>n</em> = 1 diverges as (2&nu;&Delta;)<sup>&minus;1/2</sup>), classifies all 2<sup><em>N</em></sup>&nbsp;&minus;&nbsp;1&nbsp;&minus;&nbsp;<em>N</em> subset-mixing equilibria and the (&Delta;, <em>k</em>) non-commuting limit phase diagram (locking fast-trading error at 1/3), and verifies the algebraic cores in Lean&nbsp;4.</p>
         </div>
       </div>
-      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v32.0 anchor:</strong> Continuum-<em>b</em> monotonicity, Krawczyk <code>Z_max* = 226.1284</code> (width <code>7.80e-31</code>), and <code>OddMinimaxCeiling.lean</code> (<code>#52</code>). Full-<em>A</em> finite-&epsilon; domination remains <code>[OPEN]</code>.</p>
+      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Archived v32.0 calculation:</strong> Continuum-<em>b</em> monotonicity, Krawczyk <code>Z_max* = 226.1284</code> (width <code>7.80e-31</code>), and <code>OddMinimaxCeiling.lean</code> (<code>#52</code>). Full-<em>A</em> finite-&epsilon; domination remains <code>[OPEN]</code>.</p>
       <p style="margin:0.5rem 0 0; font-size:0.9rem;"><a href="finding-1-competition.html">Read the full explanation &rarr;</a></p>
     </div>
 
@@ -129,7 +132,7 @@
           <p>Building directly on Kyle (1985) and Back (1992), Theorem&nbsp;A characterizes the off-equilibrium deviation fiber under fixed capacity with positive rent where public order flow stays <em>statistically indistinguishable</em> from background noise (exact zero KL divergence and zero total-variation distance), and proves that delayed mark-based verification decays exponentially with lag.</p>
         </div>
       </div>
-      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v32.0 anchor:</strong> <code>T4P-G3</code> <strong>800/800 PASS</strong> on <code>[9/50, 11/50]</code> (<code>gap = 0/1</code>, <code>max D_ub.b = -2.154e-11</code>, partition contiguity + sign of supplied bounds via <code>RationalPartitionG3.lean</code> <code>#53</code> + Python mirror); <code>T4P-G4</code> first certified integer horizon <strong><code>H<sub>0,star</sub>* = 160</code></strong> (<code>L_0* = 80.0</code>, <code>H = 159</code> outer UB <code>+1.0301e-9 &gt; 0</code>, uncertified; <code>&lambda;<sub>min</sub> &ge; 100.005487</code>).</p>
+      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Archived v32.0 calculation:</strong> <code>T4P-G3</code> <strong>800/800 PASS</strong> on <code>[9/50, 11/50]</code> (<code>gap = 0/1</code>, <code>max D_ub.b = -2.154e-11</code>, partition contiguity + sign of supplied bounds via <code>RationalPartitionG3.lean</code> <code>#53</code> + Python mirror); <code>T4P-G4</code> first certified integer horizon <strong><code>H<sub>0,star</sub>* = 160</code></strong> (<code>L_0* = 80.0</code>, <code>H = 159</code> outer UB <code>+1.0301e-9 &gt; 0</code>, uncertified; <code>&lambda;<sub>min</sub> &ge; 100.005487</code>).</p>
       <p style="margin:0.5rem 0 0; font-size:0.9rem;"><a href="finding-2-invisibility.html">Read the full explanation &rarr;</a></p>
     </div>
 
@@ -145,7 +148,7 @@
           <p>Even in a single-asset stationary Ornstein-Uhlenbeck market, rented execution capacity and fixed flow cost <em>F</em> enforce the exact cubic tangency law <em>V</em><sub>1</sub><sup>3</sup> = <em>V</em><sub>0</sub><sup>2</sup><em>V</em><sub>&infin;</sub> and trigger a fold-bifurcation collapse to <em>V</em><sub>0</sub> above <em>F<sub>c</sub></em>.</p>
         </div>
       </div>
-      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v32.0 anchor:</strong> Exact cubic law <em>V</em><sub>1</sub><sup>3</sup> = <em>V</em><sub>0</sub><sup>2</sup><em>V</em><sub>&infin;</sub>, fold cliff <em>F<sub>c</sub></em>, and <code>T4P-G2(1)</code> Hotfix&nbsp;0 (<code>dps = 65</code>, localized <code>[0, 1]</code> stationary two-sided: <code>z_fin.a = 7.64367770 &gt; z_B* = 7.64361910</code>, margin <code>+5.860e-5</code>; full-tape cold-start <code>[OPEN]</code>).</p>
+      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Archived v32.0 calculation:</strong> Exact cubic law <em>V</em><sub>1</sub><sup>3</sup> = <em>V</em><sub>0</sub><sup>2</sup><em>V</em><sub>&infin;</sub>, fold cliff <em>F<sub>c</sub></em>, and <code>T4P-G2(1)</code> Hotfix&nbsp;0 (<code>dps = 65</code>, localized <code>[0, 1]</code> stationary two-sided: <code>z_fin.a = 7.64367770 &gt; z_B* = 7.64361910</code>, margin <code>+5.860e-5</code>; full-tape cold-start <code>[OPEN]</code>).</p>
       <p style="margin:0.5rem 0 0; font-size:0.9rem;"><a href="finding-3-collapse.html">Read the full explanation &rarr;</a></p>
     </div>
 
@@ -161,7 +164,7 @@
           <p>Richer strategies that blend into normal order flow leave an irreducible higher-order gap even when first-order leaks are cancelled through the 9th mode, and heavy-tail breaking points shift dramatically with the observation channel (from <strong>6.13</strong> in the coarsened 2D model to <strong>3.00</strong> two-sided / <strong>5.22</strong> causal in the physical continuous-time model).</p>
         </div>
       </div>
-      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v32.0 anchor:</strong> <code>T4PP-G1</code> Ledger v3.2 <strong>93.4827% definite-sign</strong> (<code>99.0739%</code> non-OPEN, <code>5.5912%</code> <code>COLLAR_IFT</code>, <code>0.9261%</code> OPEN, 35 rects, 0 overlaps; upstream generator unshipped); <code>T4PP-G5</code> Regime&nbsp;II <code>[1.5e-13, 2.5e-13]</code> <strong>20/20 unconditional &lt;&nbsp;0</strong> (<code>UB_W5_L4.hi = 0.0109828038513762880167850</code>; Regime&nbsp;I: 0/20 unconditional, <code>CONDITIONAL_ON_W97_TW35</code>, not certified unconditionally).</p>
+      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Archived v32.0 calculation:</strong> <code>T4PP-G1</code> Ledger v3.2 <strong>93.4827% definite-sign</strong> (<code>99.0739%</code> non-OPEN, <code>5.5912%</code> <code>COLLAR_IFT</code>, <code>0.9261%</code> OPEN, 35 rects, 0 overlaps; upstream generator unshipped); <code>T4PP-G5</code> Regime&nbsp;II <code>[1.5e-13, 2.5e-13]</code> <strong>20/20 unconditional &lt;&nbsp;0</strong> (<code>UB_W5_L4.hi = 0.0109828038513762880167850</code>; Regime&nbsp;I: 0/20 unconditional, <code>CONDITIONAL_ON_W97_TW35</code>, not certified unconditionally).</p>
       <p style="margin:0.5rem 0 0; font-size:0.9rem;"><a href="finding-4-tails-and-stealth.html">Read the full explanation &rarr;</a></p>
     </div>
 
@@ -177,7 +180,7 @@
           <p>Core discrete-time, algebraic, spectral, rational-interval, and econometric-cancellation arguments across asymmetric-information microstructure and auditing games are kernel-verified in Lean&nbsp;4 (zero <code>sorry</code>, 100% axiom-audited), paired with a permanent public ledger of retracted intermediate claims.</p>
         </div>
       </div>
-      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>v32.0 anchor:</strong> <strong>53 core Lean&nbsp;4 modules (52 active), 31,893 lines (1,516,054 B, patched #43&ndash;#45), 1,914 declarations (1,897 active), 196/196 historical mutation suite (archived; not yet shipped)</strong>; SEC <code>N-CSR</code> Broad <strong>90.32%</strong> (<code>10,557/11,688</code>, <code>0/296 othInd</code>, <strong>1/8</strong> Manski <code>[P5, P95] &lt; 0</code>, <code>overall_pass: false</code>); <code>claims_registry_v32.json</code> (7 active, 132 bindings, 7/7 negative controls rejected).</p>
+      <p style="margin:0.55rem 0 0; font-size:0.88rem; color:var(--muted);"><strong>Archived v32.0 calculation:</strong> <strong>53 core Lean&nbsp;4 modules (52 active), 31,893 lines (1,516,054 B, patched #43&ndash;#45), 1,914 declarations (1,897 active), 196/196 historical mutation suite (archived; not yet shipped)</strong>; SEC <code>N-CSR</code> Broad <strong>90.32%</strong> (<code>10,557/11,688</code>, <code>0/296 othInd</code>, <strong>1/8</strong> Manski <code>[P5, P95] &lt; 0</code>, <code>overall_pass: false</code>); <code>claims_registry_v32.json</code> (7 active, 132 bindings, 7/7 negative controls rejected).</p>
       <p style="margin:0.5rem 0 0; font-size:0.9rem;"><a href="finding-5-verification.html">Read the full explanation &rarr;</a></p>
     </div>
 
@@ -226,7 +229,7 @@
         <tbody>
           <tr>
             <td><strong>Monograph &amp; write-ups</strong></td>
-            <td>Freshly rewritten pure-theory <code>v33.0</code> PDF (108 pp.) and flat arXiv LaTeX source tarball (<code>arxiv-clean-src.tar.gz</code>, full 108 pp., <code>main.tex</code> + <code>main.bbl</code>), alongside the archived <code>v32.0</code> PDF and manifest.</td>
+            <td>Available pure-theory <code>v33.1</code> PDF (114 pp.) and flat arXiv LaTeX source tarball (<code>arxiv-clean-src.tar.gz</code>, full 114 pp., <code>main.tex</code> + <code>main.bbl</code>), alongside the archived <code>v32.0</code> PDF and manifest.</td>
           </tr>
           <tr>
             <td><strong>Lean&nbsp;4 formalizations</strong></td>
@@ -242,13 +245,13 @@
           </tr>
           <tr>
             <td><strong>Public companion site</strong></td>
-            <td>This static, tracker-free companion site of 17 HTML pages (<code>docs/</code>) for journalists, economists, and researchers from neighboring fields, including a bundled copy of the 108-page pure-theory PDF (<code>docs/the-price-of-being-right-v33.0.pdf</code>).</td>
+            <td>This static, tracker-free companion site of 17 HTML pages (<code>docs/</code>) for journalists, economists, and researchers from neighboring fields, including a bundled copy of the 114-page pure-theory PDF (<code>docs/the-price-of-being-right-v33.1.pdf</code>).</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>How the results are verified (in short)</h2>
+    <h2>Verification materials in the repository</h2>
     <ul>
       <li><strong>Kernel-checked algebraic &amp; finite-state cores:</strong> <strong>53 core Lean&nbsp;4 modules</strong> (52 active), <strong>31,893 lines</strong>, <strong>1,914 syntactic declarations</strong> (1,897 active; 4,570 kernel theorem constants across 71 built targets), <strong>100% axiom audit</strong> (zero <code>sorry</code>), and <strong>196/196 historical mutation suite</strong> (archived; not yet shipped). Lean #53 verifies rational contiguity and sign of supplied bounds; Python mirror checks 800/800 supplied G3 tiles. <span class="small-note">Note: <code>lake build</code> emits 186 Mathlib module-system advisory hints (<code>consider adding module</code>).</span></li>
       <li><strong>Certified numerics:</strong> Key inequalities, constants, and phase-transition brackets checked with <strong>50–80 digit outward-rounded interval arithmetic</strong> (<code>mpmath.iv</code>).</li>
@@ -283,7 +286,7 @@
           <tr>
             <td><strong>Main pages</strong></td>
             <td><a href="index.html"><strong>Overview</strong></a></td>
-            <td>Landing page, Fama + Grossman &amp; Stiglitz framing, 5 core findings, repo summary.</td>
+            <td>Landing page, Fama + Grossman &amp; Stiglitz framing, 5 archived findings, repo summary.</td>
           </tr>
           <tr>
             <td><strong>Main pages</strong></td>
@@ -377,7 +380,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span><em>The Price of Being Right</em> | Open Working Monograph v33.0 (23 Dec 2026) · <a href="./the-price-of-being-right-v33.0.pdf">Download PDF</a></span>
+      <span><em>The Price of Being Right</em> | Open Working Monograph v33.1 (PDF build pending) · <a href="./the-price-of-being-right-v33.1.pdf">Download v33.1 PDF</a></span>
       <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub Repository</a> · No human peer review yet · No trackers</span>
     </div>
   </footer>
