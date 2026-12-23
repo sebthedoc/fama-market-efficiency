@@ -1110,7 +1110,7 @@
     },
     "can_ncen_resolve_multibench_tsr": {
       "verdict": "NO (by SEC form schema)",
-      "reason": "No N-CEN XML files are cached locally in this repository. Under the SEC Form N-CEN XML schema (edgar_ncen), Item C.7 reports tracking error and tracking difference for index funds only; active open-end management companies do NOT report their Form N-1A Item 4(b)(2) / N-CSR TSR oef:BroadBasedIndexAxis primary regulatory benchmark in N-CEN. N-CEN and N-PORT-P XMLs ARE deterministically useful for building the exact ClassId (C000...) <-> SeriesId (S000...) crosswalk (currently absent from W99 row JSON), but they cannot disambiguate which of 2\u20135 BroadBasedIndexAxis members is primary."
+      "reason": "No N-CEN XML files are cached locally in this repository. Under the SEC Form N-CEN XML schema (edgar_ncen), Item C.3(b) reports tracking error and tracking difference for index funds only; active open-end management companies do NOT report their Form N-1A Item 4(b)(2) / N-CSR TSR oef:BroadBasedIndexAxis primary regulatory benchmark in N-CEN. N-CEN and N-PORT-P XMLs ARE deterministically useful for building the exact ClassId (C000...) <-> SeriesId (S000...) crosswalk (currently absent from W99 row JSON), but they cannot disambiguate which of 2\u20135 BroadBasedIndexAxis members is primary."
     },
     "what_public_sec_filing_can_resolve_primary_broad_index": {
       "recommended_filing": "Form 485BPOS / 497 (N-1A Prospectus Item 4(b)(2) Average Annual Total Returns Table)",
@@ -1168,7 +1168,7 @@
       "step_2_ncen_negative_control_check": {
         "source": "Latest N-CEN XML for top 3 ambiguous Broad CIKs (0001217286 JPMorgan I, 0000202032 Invesco/AIM, 0000709364 Royce)",
         "verify_fields": [
-          "indexFundInfo / trackingError (Item C.7)",
+          "indexFundInfo / trackingError (Item C.3(b))",
           "any broadBasedIndex / benchmark elements"
         ],
         "expected_outcome": "Confirm empirically that active funds carry 0 broad-based TSR regulatory index names in N-CEN XML."

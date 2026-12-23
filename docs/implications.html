@@ -31,6 +31,7 @@
     <div class="toc">
       <p class="toc-title">On this page</p>
       <ol>
+        <li><a href="#seven-surprises">Seven Sharp Counterintuitive Implications</a></li>
         <li><a href="#truths">Five Uncomfortable Real-World Truths</a></li>
         <li><a href="#investors">For Investors &amp; Asset Allocators</a></li>
         <li><a href="#regulators">For Financial Regulators &amp; Market Surveillance</a></li>
@@ -43,9 +44,25 @@
       </ol>
     </div>
 
+    <h2 id="seven-surprises">Seven Sharp Counterintuitive Implications</h2>
+    <p>
+      Building on Fama (1970) and Grossman and Stiglitz (1980), this theory produces seven sharp, quantitative conclusions that run directly against standard market intuition:
+    </p>
+    <div class="claim-card">
+      <ol style="margin:0; padding-left:1.25rem; line-height:1.65;">
+        <li><strong>Faster trading can lock in a permanent 1/3 error.</strong> The limits do not commute: pushing trading frequency toward continuous time <em>before</em> fixed research and entry costs vanish leaves <strong>1/3 of prior uncertainty</strong> permanently unremoved, versus <strong>0</strong> in the opposite order.</li>
+        <li><strong>Better public disclosure can worsen price accuracy.</strong> Under Disclosure Reversal, near the entry threshold a marginal improvement in public reporting can crowd out the last active researcher and raise equilibrium forecast error by up to <strong>+2/3 of variance</strong>.</li>
+        <li><strong>Cube-root scaling (<em>V</em><sub>1</sub><sup>3</sup> = <em>V</em><sub>0</sub><sup>2</sup><em>V</em><sub>&infin;</sub>).</strong> Even if the competitive error shrinks <strong>1,000&times;</strong> (down to <strong>0.1%</strong>), the monopoly error shrinks only <strong>10&times;</strong> (to <strong>10%</strong>).</li>
+        <li><strong>Fold bifurcation (<em>F<sub>c</sub></em>).</strong> Price accuracy and liquidity can appear healthy right up to the collapse threshold, then active price discovery breaks abruptly with no smooth warning.</li>
+        <li><strong>Surveillance calibrated to one trick is ~20&times; too loose.</strong> Required deterrence jumps from <code>0.40</code> to <code>7.64</code> (linear <em>H</em><sup>2</sup>) to <code>[8.86, 8.90]</code> (multi-pole chaos), while public order flow can carry literally <strong><code>KL = TV = 0</code></strong> (zero bits of information; more machine learning on order flow alone cannot detect it).</li>
+        <li><strong>Hindsight (two-sided) tail safety reverses in real time.</strong> At Witness&nbsp;5, <strong>87.2%</strong> of two-sided information came from the future, so the critical tail index jumps from <strong><code>3.0002</code></strong> to <strong><code>5.2247</code></strong>, crossing real equity return tails (<code>&alpha; &approx; 3&ndash;4</code>).</li>
+        <li><strong>Active funds&rsquo; secondary benchmarks are structurally absent from SEC XML filings.</strong> Neither Form <code>N-PORT-P</code> (<code>0/296 othInd</code>) nor Form <code>N-CEN</code> (<code>Item C.3(b)</code>, schema-based note for index funds only) supplies them, so <strong><code>~90.3%</code></strong> (<code>90.32%</code>) deterministic linkage plus partial-identification bounds is the honest zero-heuristic ceiling without separate prospectus parsing.</li>
+      </ol>
+    </div>
+
     <h2 id="truths">1. Five Uncomfortable Real-World Truths</h2>
     <p>
-      If you strip away the equations, the entire monograph points to five practical conclusions that run directly against everyday financial folklore:
+      If you strip away the equations, this theory points to five practical conclusions that run directly against everyday financial folklore:
     </p>
     <ol>
       <li><strong>More competition does not guarantee accurate prices.</strong> Lowering trading fees and inviting more fast funds into the same market can crowd out profits faster than it removes pricing error. Under dynamic strategic timing, markets can get stuck with substantial residual error even when entry looks easy.</li>

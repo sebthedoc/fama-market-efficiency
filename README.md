@@ -23,7 +23,7 @@ No part of this work has been reviewed by a human referee (`[human-ref] = 0`). T
 ## Release Highlights
 
 - **Monograph:** `v31.5` unified open monograph (570 pp. = 1 cover + 183 Part I + 386 Part II), standalone Part II (386 pp.), and arXiv-clean Part I (183 pp.) + LaTeX source (`arxiv-clean-src.tar.gz`; Part II source is not yet included).
-- **Human peer review:** `[human-ref] = 0` (no part of this work has been reviewed by a human referee).
+- **Human peer review:** Zero external human peer review (`[human-ref] = 0`; all reviews to date are AI referee audits).
 - **Lean 4 formalization:** 53 standalone modules (`leanprover/lean4:v4.36.0`) covering structural theorems, minimax ceilings, causal bridges, and the rational partition checker (`RationalPartitionG3.lean`).
 - **Numerical certificates:** Exact rational and outward-rounded interval-arithmetic artifacts, plus the `v3.2` claims registry.
 - **Canonical review prompt:** Frozen `REFEREE_PROMPT_V315.md` with recorded SHA-256 checksum (`f8791331d3508bfaa4e8249d788ee402a555c00b79ba7d02769f2bc35e9a838e`).

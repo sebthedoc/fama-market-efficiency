@@ -56,8 +56,8 @@
     },
     "g3_ncen_w133": {
       "path": "verification/w133_ncen_probe.json",
-      "bytes": 35577,
-      "sha256": "f78ecad1993785e9ff0efe87d83c83ed935d7c688b5cdfb719b364ebe4e19077",
+      "bytes": 35583,
+      "sha256": "392a5f663c1e9b7f0c3d46a7af701aaba062209015522c743c9c2c96b7a525c9",
       "description": "Wave 133 offline SEC Form N-CEN & N-PORT-P gap probe (verdict NO; 0/296 othInd)",
       "public_sanitized_copy": true
     }
@@ -983,12 +983,12 @@
         }
       ],
       "open_obligations": [
-        "W133 offline Item C.3(b)/C.7 assessment confirms N-CEN and N-PORT-P XMLs cannot resolve multi-broad TSR tables to 95%; Form 485BPOS/497 (N-1A Item 4(b)(2)) is the deterministic public SEC path for the 999 multi-broad rows."
+        "W133 offline Item C.3(b) assessment confirms N-CEN and N-PORT-P XMLs cannot resolve multi-broad TSR tables to 95%; Form 485BPOS/497 (N-1A Item 4(b)(2)) is the deterministic public SEC path for the 999 multi-broad rows."
       ],
       "retired_supersessions": [
         "RET-BROAD-8875"
       ],
-      "notes": "Supersedes retired RET-BROAD-8875 (pre-W99 Broad linkage figure). W133 offline probe confirms NO on both N-PORT-P (0/296 othInd) and N-CEN Item C.7 (index funds only)."
+      "notes": "Supersedes retired RET-BROAD-8875 (pre-W99 Broad linkage figure). W133 offline probe confirms NO on both N-PORT-P (0/296 othInd) and N-CEN Item C.3(b) (index funds only)."
     }
   ],
   "retired_claims": [
