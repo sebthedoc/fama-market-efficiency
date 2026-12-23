@@ -26,7 +26,7 @@
     <p class="kicker">Core Finding 5 of 5 · <a href="index.html">&larr; Overview</a> · <a href="results-lean.html">Lean 4 Subpage</a></p>
     <h1>Large-scale economic theory can be machine-checked and self-correcting</h1>
     <p class="lead">
-      In a 577-page monograph combining stochastic control, spectral theory, convex duality, interval arithmetic, and econometrics, manual reading alone reliably misses sign slips, omitted hypotheses, and floating-point artifacts. This project demonstrates a four-layer verification protocol covering algebraic and finite-state cores (taking continuous-time stochastic premises as explicit hypotheses) in <strong>53 standalone core Lean&nbsp;4 modules</strong> (52 active, 31,893 lines, 1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations, 1,897 active, 4,570 kernel theorem constants across 71 built targets (lake build emits 186 Mathlib module-system advisory hints, consider adding module), zero <code>sorry</code>, 196/196 historical/unshipped mutation suite), strict outward-rounded <code>mpmath.iv</code> enclosures (upstream G1-G4 generators unshipped), and a permanent public ledger of retracted intermediate claims.
+      In a 578-page monograph combining stochastic control, spectral theory, convex duality, interval arithmetic, and econometrics, manual reading alone reliably misses sign slips, omitted hypotheses, and floating-point artifacts. This project demonstrates a four-layer verification protocol covering algebraic and finite-state cores (taking continuous-time stochastic premises as explicit hypotheses) in <strong>53 standalone core Lean&nbsp;4 modules</strong> (52 active, 31,893 lines, 1,914 syntactic <code>theorem</code>/<code>lemma</code> declarations, 1,897 active, 4,570 kernel theorem constants across 71 built targets (lake build emits 186 Mathlib module-system advisory hints, consider adding module), zero <code>sorry</code>, 196/196 historical/unshipped mutation suite), strict outward-rounded <code>mpmath.iv</code> enclosures (upstream G1-G4 generators unshipped), and a permanent public ledger of retracted intermediate claims.
     </p>
 
     <nav class="subnav" aria-label="Core findings">
@@ -74,7 +74,7 @@
 Allowed axioms: propext, Classical.choice, Quot.sound
 sorry count   : 0
 Disallowed    : 0  (no custom axioms, no unsafe, no implemented_by)
-Build status  : 0 errors, 0 warnings across all 53 standalone modules</div>
+Build status  : 0 errors, 186 Mathlib module-system advisory warnings across all 53 standalone modules</div>
 
     <h2 id="architecture">2. Four-Layer Verification Protocol</h2>
     <ol>
@@ -271,7 +271,7 @@ Build status  : 0 errors, 0 warnings across all 53 standalone modules</div>
 
     <h2 id="boundary">5. Exact Formalization Boundary &amp; Prior Formal-Methods Context</h2>
     <p>
-      Claiming &ldquo;Lean&nbsp;4 proved the entire 577-page monograph&rdquo; or claiming to be the first formalization in economics or finance would be factually inaccurate. The exact scope and prior-art boundary is:
+      Claiming &ldquo;Lean&nbsp;4 proved the entire 578-page monograph&rdquo; or claiming to be the first formalization in economics or finance would be factually inaccurate. The exact scope and prior-art boundary is:
     </p>
     <ul>
       <li><strong>Inside Lean 4:</strong> algebraic identities, monotonicity proofs, spectral/eigenvalue criteria, matrix coercivity, combinatorial/group-demeaning cancellation, rational interval arithmetic, constructive Taylor bounds, discrete Euler-Kalman-Girsanov bridges, and logical dependency chains.</li>

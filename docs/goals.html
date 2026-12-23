@@ -34,7 +34,7 @@
       <strong>AI-referee standing (<code>v27/v28</code>: Tier&nbsp;4; <code>v31</code>/<code>v31.3</code>/<code>v31.7</code> audits completed; zero human referee):</strong> a unified quantitative theory of the limits of market efficiency supported by <strong>53 standalone core Lean&nbsp;4 modules</strong> (52 active, <strong>31,893 lines</strong>, <strong>1,914 syntactic declarations</strong>, 1,897 active, <strong>196/196 historical/unshipped mutation suite</strong>, zero <code>sorry</code>) covering algebraic and finite-state cores (taking continuous-time stochastic premises as explicit hypotheses), outward-rounded <code>mpmath.iv</code> interval arithmetic (upstream G1-G4 generators unshipped), and three real-world market summaries (raw pipelines unshipped). This page lays out the two harder tiers we are actively working toward, <strong>Tier&nbsp;4+ (&ldquo;No Loopholes&rdquo;)</strong> and <strong>Tier&nbsp;4++ (&ldquo;A Portable Law Like Black-Scholes&rdquo;)</strong>: with a strict binary scorecard of what passes, what is partially closed, and what remains open.
     </p>
     <p class="hero-meta">
-      <strong>Current standing:</strong> AI-graded Tier&nbsp;4 on v27/v28; v31/v31.3/v31.7 audits completed (Edition v31.9, 577&nbsp;pp.) &middot;
+      <strong>Current standing:</strong> AI-graded Tier&nbsp;4 on v27/v28; v31/v31.3/v31.7 audits completed (Edition v32.0, 579&nbsp;pp.) &middot;
       <strong>External human peer review:</strong> 0 referee reports so far &middot;
       <strong>Companion doc:</strong> <a href="TIER4_GOALS_VISION.md">TIER4_GOALS_VISION.md</a>
     </p>
@@ -62,8 +62,8 @@
         <div class="stat-label">Unconditional finite-horizon H&sup2; PASS (r<sub>loc</sub>=0, OPEN=0)</div>
       </div>
       <div class="stat">
-        <div class="stat-value">8 / 8 &lt; 0</div>
-        <div class="stat-label">Series-consistent SEC candset LP (90.32% Broad linkage)</div>
+        <div class="stat-value">1/8 &lt; 0</div>
+        <div class="stat-label">SEC candset LP Manski (<code>overall_pass: false</code>; 90.32% Broad linkage)</div>
       </div>
     </div>
 
@@ -81,7 +81,7 @@
         </div>
         <div>
           <div class="claim-label now">What it means in market theory</div>
-          <p>A unified quantitative monograph (v31.9: <strong>577&nbsp;pp.</strong>, 154 unique refs) supported by <strong>53 core Lean&nbsp;4 modules</strong> (52 active, <strong>31,893 lines</strong>, <strong>1,914 syntactic decls</strong>, 1,897 active, 0 <code>sorry</code>, <strong>196/196 historical/unshipped mutation suite</strong>), 50&ndash;90 digit outward-rounded <code>mpmath.iv</code> certificates (upstream G1-G4 generators unshipped), and empirical summaries across Kalshi, Polymarket, and 205 SEC <code>N-CSR</code> trusts (raw pipelines unshipped), with narrow assumptions and open gaps disclosed honestly.</p>
+          <p>A unified quantitative monograph (v32.0: <strong>579&nbsp;pp.</strong>, 157 unique refs) supported by <strong>53 core Lean&nbsp;4 modules</strong> (52 active, <strong>31,893 lines</strong>, <strong>1,914 syntactic decls</strong>, 1,897 active, 0 <code>sorry</code>, <strong>196/196 historical/unshipped mutation suite</strong>), 50&ndash;90 digit outward-rounded <code>mpmath.iv</code> certificates (upstream G1-G4 generators unshipped), and empirical summaries across Kalshi, Polymarket, and 205 SEC <code>N-CSR</code> trusts (raw pipelines unshipped), with narrow assumptions and open gaps disclosed honestly.</p>
         </div>
       </div>
     </div>
@@ -156,7 +156,7 @@
             <td><strong><code>T4P-G4</code></strong></td>
             <td><strong>Unconditional finite-horizon <em>H</em><sup>2</sup> certificate</strong><br>Prove deterrence holds at finite <em>H</em> with zero origin shift (<code>r<sub>loc</sub> = 0</code>).</td>
             <td><span class="badge badge-ok">PASS</span></td>
-            <td><strong>PASS + Independent Repro <code>PASS</code> (<code>mpmath.iv</code>, <code>dps=60</code>):</strong> Fixes all three finite-horizon defects: (a)&nbsp;visible-control Minkowski <em>L</em><sup>1</sup>/spectral tail + (c)&nbsp;deviated MM IC transient at <em>a</em>=0.3 lift the certified threshold from the earlier pre-fix bound &rarr; <strong><code>H<sub>0,star</sub>* = 160</code></strong> (<code>L<sub>0</sub>* = 80.0</code>, sharp at <code>H=159</code>); (b1)&nbsp;finite-<em>H</em> Krawczyk re-calibration retains tail terms (all residuals contain 0, <strong><code>r<sub>loc</sub> = 0</code></strong>); (b2)&nbsp;genuine 2nd-partial Hessian certifies <strong><code>&lambda;<sub>min</sub> &ge; 100.005487</code></strong> (<code>8,347</code> leaves, <strong><code>OPEN = 0</code></strong>). Independent reproduction with the exact <code>E<sub>star</sub></code> cross-term restored confirms <code>H<sub>0,star</sub>* = 160</code> (<code>max D<sub>ub</sub>(160).b = &minus;1.5849e-10 &lt; 0</code>) and <code>&lambda;<sub>min</sub> &ge; 100.005487</code> (certified: <code>100.00548788</code> W104 / <code>100.00548762</code> W106 repro).</td>
+            <td><strong>PASS + Independent Repro <code>PASS</code> (<code>mpmath.iv</code>, <code>dps=60</code>):</strong> Fixes all three finite-horizon defects: (a)&nbsp;visible-control Minkowski <em>L</em><sup>1</sup>/spectral tail + (c)&nbsp;deviated MM IC transient at <em>a</em>=0.3 lift the certified threshold from the earlier pre-fix bound &rarr; <strong><code>H<sub>0,star</sub>* = 160</code></strong> (<code>L<sub>0</sub>* = 80.0</code>, first certified integer horizon <code>H=160</code>; <code>H=159</code> outer UB = <code>+1.0301e-9 &gt; 0</code>, uncertified); (b1)&nbsp;finite-<em>H</em> Krawczyk re-calibration retains tail terms (all residuals contain 0, <strong><code>r<sub>loc</sub> = 0</code></strong>); (b2)&nbsp;genuine 2nd-partial Hessian certifies <strong><code>&lambda;<sub>min</sub> &ge; 100.005487</code></strong> (<code>8,347</code> leaves, <strong><code>OPEN = 0</code></strong>). Independent reproduction with the exact <code>E<sub>star</sub></code> cross-term restored confirms <code>H<sub>0,star</sub>* = 160</code> (<code>max D<sub>ub</sub>(160).b = &minus;1.5849e-10 &lt; 0</code>) and <code>&lambda;<sub>min</sub> &ge; 100.005487</code> (certified: <code>100.00548788</code> W104 / <code>100.00548762</code> W106 repro).</td>
           </tr>
           <tr>
             <td><strong><code>T4P-G5</code></strong></td>
@@ -166,7 +166,7 @@
           </tr>
           <tr>
             <td><strong><code>T4P-G6</code></strong></td>
-            <td><strong>Edition v31.9 PDF assembly &amp; visual QA</strong><br>Zero P0/P1 table overprints or layout defects across the full 577-page monograph.</td>
+            <td><strong>Edition v32.0 PDF assembly &amp; visual QA</strong><br>Zero P0/P1 table overprints or layout defects across the full 578-page monograph.</td>
             <td><span class="badge badge-ok">PASS</span></td>
             <td><strong>Verified fixed through Edition&nbsp;v31.5:</strong> Part&nbsp;II <strong>pp.&nbsp;348&ndash;349</strong> and <strong>pp.&nbsp;381&ndash;382</strong> have <strong>0 table overprints / 0 horizontal overlaps</strong>; Cover p.&nbsp;1 clean single page; Part&nbsp;I verbatim SHA-256 match (183&nbsp;pp.); <code>P0 = 0</code>.</td>
           </tr>
@@ -218,7 +218,7 @@
             <td><strong><code>T4PP-G5</code></strong></td>
             <td><strong>Nonlinear filtering (KS-SPDE / Zakai) &amp; Lean bridge</strong><br>Bound ergodic filtering error under perturbed laws and formalize the quadrature bridge in Lean&nbsp;4.</td>
             <td><span class="badge badge-ok">CERTIFIED PASS</span></td>
-            <td><strong><code>CERTIFIED_PASS</code> (<code>mpmath.iv</code>, <code>dps=90</code>):</strong> Strictly beats retained <code>0.0109828038513763</code> with zero magic constants: <strong>Regime&nbsp;II</strong> (<code>[1.5e-13, 2.5e-13]</code>, zero external tail assumption, 3-cycle washout localization, <em>L</em><sub>off</sub>=34.0, <em>L</em><sub>on</sub>=44.0, <em>w&#x0304;</em>=7/13, <strong>&epsilon;*=2e-13</strong>) is <strong>unconditional <code>CERTIFIED_PASS</code></strong> (<strong>20/20 contiguous rational boxes</strong> strictly <code>&lt; 0</code>, worst <code>dUB/&epsilon;.hi &le; &minus;3.622e-5</code>, exact <code>&minus;3.6224e-5</code>, live <strong><code>UB<sub>W5,L4</sub>.hi(2e-13) = 0.0109828038513762880167849 &lt; 0.0109828038513763</code></strong>); live zero-surrogate spectral-projector canonical-<em>Q</em> bound on <code>[a, b]</code> (<code>234.0&nbsp;s</code>) at <code>&epsilon;* = 2e-13</code> has <code>drift_disc_ab.hi &le; 2.6692e-18</code>, at-<code>a</code> TV <code>&le; 1.4248e-18</code>, total <strong><code>&le; 4.0940e-18</code></strong> (<code>&ge; 3.92&times;</code> below <code>1.6077e-17</code>; over the full Regime&nbsp;II band <code>[1.5e-13, 2.5e-13]</code>, max at box&nbsp;19 is <code>drift_disc_ab.hi &le; 3.7322e-18</code> [exact <code>3.7321e-18</code>] and total <code>&le; 5.5132e-18</code> [exact <code>5.5131e-18</code>], 20/20 PASS unchanged; superseding the earlier <code>9.7124e-23</code> estimate; tighter reference cross-check: <code>2.0339e-18</code> / <code>&minus;4.8106e-5</code>). <strong>Regime&nbsp;I</strong> (<code>[0.8e-11, 1.2e-11]</code>, <em>T<sub>w</sub></em>=3.5, <em>L</em><sub>off</sub>=26.0, <em>L</em><sub>on</sub>=44.0, <em>w&#x0304;</em>=3/5, <strong>&epsilon;*=1e-11</strong>, <code>UB<sub>W5,L4</sub>.hi = 0.0109828038513756900903505</code>, <code>dUB<sub>L4</sub>.hi = &minus;6.099e-16</code>) is <strong>0/20 unconditional, <code>CONDITIONAL_ON_W97_TW35</code></strong> (conditional on the <code>T<sub>w</sub> = 3.5&nbsp;s</code> closed-loop tail decay weight; unproved non-Gaussian Girsanov premise). Retains <code>|&delta;s<sub>1,&phi;</sub>| &le; 3.226e-6</code>, canonical-<em>Q</em> WA <code>7.0036&times;</code>, Theorem&nbsp;K (<code>23.84%</code> at <code>7.596e-80</code>), Theorem&nbsp;F (<strong>Lean&nbsp;#48</strong>: 21/21 axioms, 6/6 muts), and Theorem&nbsp;G (<code>K<sub>fb</sub><sup>Pinsker</sup> = 0.643743</code>).</td>
+            <td><strong><code>CERTIFIED_PASS</code> (<code>mpmath.iv</code>, <code>dps=90</code>):</strong> Strictly beats retained <code>0.0109828038513763</code> with zero magic constants: <strong>Regime&nbsp;II</strong> (<code>[1.5e-13, 2.5e-13]</code>, zero external tail assumption, 3-cycle washout localization, <em>L</em><sub>off</sub>=34.0, <em>L</em><sub>on</sub>=44.0, <em>w&#x0304;</em>=7/13, <strong>&epsilon;*=2e-13</strong>) is <strong>unconditional <code>CERTIFIED_PASS</code></strong> (<strong>20/20 contiguous rational boxes</strong> strictly <code>&lt; 0</code>, worst <code>dUB/&epsilon;.hi &le; &minus;3.622e-5</code>, exact <code>&minus;3.6224e-5</code>, live <strong><code>UB<sub>W5,L4</sub>.hi(2e-13) = 0.0109828038513762880167850 &lt; 0.0109828038513763</code></strong>); live zero-surrogate spectral-projector canonical-<em>Q</em> bound on <code>[a, b]</code> (<code>234.0&nbsp;s</code>) at <code>&epsilon;* = 2e-13</code> has <code>drift_disc_ab.hi &le; 2.6692e-18</code>, at-<code>a</code> TV <code>&le; 1.4248e-18</code>, total <strong><code>&le; 4.0940e-18</code></strong> (<code>&ge; 3.92&times;</code> below <code>1.6077e-17</code>; over the full Regime&nbsp;II band <code>[1.5e-13, 2.5e-13]</code>, max at box&nbsp;19 is <code>drift_disc_ab.hi &le; 3.7322e-18</code> [exact <code>3.7321e-18</code>] and total <code>&le; 5.5132e-18</code> [exact <code>5.5131e-18</code>], 20/20 PASS unchanged; superseding the earlier <code>9.7124e-23</code> estimate; tighter reference cross-check: <code>2.0339e-18</code> / <code>&minus;4.8106e-5</code>). <strong>Regime&nbsp;I</strong> (<code>[0.8e-11, 1.2e-11]</code>, <em>T<sub>w</sub></em>=3.5, <em>L</em><sub>off</sub>=26.0, <em>L</em><sub>on</sub>=44.0, <em>w&#x0304;</em>=3/5, <strong>&epsilon;*=1e-11</strong>, <code>UB<sub>W5,L4</sub>.hi = 0.0109828038513756900903505</code>, <code>dUB<sub>L4</sub>.hi = &minus;6.099e-16</code>) is <strong>0/20 unconditional, <code>CONDITIONAL_ON_W97_TW35</code></strong> (conditional on the <code>T<sub>w</sub> = 3.5&nbsp;s</code> closed-loop tail decay weight; unproved non-Gaussian Girsanov premise). Retains <code>|&delta;s<sub>1,&phi;</sub>| &le; 3.226e-6</code>, canonical-<em>Q</em> WA <code>7.0036&times;</code>, Theorem&nbsp;K (<code>23.84%</code> at <code>7.596e-80</code>), Theorem&nbsp;F (<strong>Lean&nbsp;#48</strong>: 21/21 axioms, 6/6 muts), and Theorem&nbsp;G (<code>K<sub>fb</sub><sup>Pinsker</sup> = 0.643743</code>).</td>
           </tr>
         </tbody>
       </table>
@@ -228,7 +228,7 @@
   Modules:   53 standalone (#1–#42 baseline + patched #43–#46 + #47–#53)
   Size:      31,893 lines (1,516,054 bytes; 52 active: 31,433 lines)
   Decls:     1,914 core syntactic theorem/lemma decls (1,897 active; 4,570 kernel theorem constants across 71 built targets (186 Mathlib module-system advisory hints))
-  Mutations: 196 / 196 killed (#46: 6/6, #48: 6/6, #49: 7/7, #50: 7/7, #51: 6/6, #52: 6/6, #53: 7/7 + 6/6 Py G3) · Forbidden tokens: 0 · Compile err/warn: 0/0</div>
+  Mutations: 196 / 196 killed (#46: 6/6, #48: 6/6, #49: 7/7, #50: 7/7, #51: 6/6, #52: 6/6, #53: 7/7 + 6/6 Py G3) · Forbidden tokens: 0 · 0 errors, 186 Mathlib module-system advisory warnings</div>
 
     <section id="efficiency-lens" aria-labelledby="efficiency-lens-heading">
       <p class="kicker">Investor &amp; Economist Lens &middot; Tier 4+ / Tier 4++ Reframed</p>
@@ -238,7 +238,7 @@
       </p>
 
       <div class="notice" role="note">
-        <strong>Non-financial-advice disclaimer &amp; epistemic standing:</strong> Academic synthesis of proved theorems, outward-rounded <code>mpmath.iv</code> certificates, and audited public filings (23&nbsp;Dec&nbsp;2026). Nothing here constitutes financial, investment, legal, tax, or fiduciary advice. <strong>Tier&nbsp;4 was assigned by AI referee models on v27/v28</strong> (release audits on v31, v31.3, and v31.7 completed; zero human referee reports; Edition v31.9, 577&nbsp;pp., <strong>53 core Lean&nbsp;4 modules</strong>, 52 active, 31,893 lines, <strong>1,914 syntactic declarations</strong>, 1,897 active, <strong>196/196 historical/unshipped mutation suite</strong>, 0&nbsp;<code>sorry</code>); <strong>Tier&nbsp;4+ and Tier&nbsp;4++ are NOT yet achieved</strong>, with open items marked <span class="badge badge-open">OPEN</span> or <span class="badge badge-bad">FAIL</span>.
+        <strong>Non-financial-advice disclaimer &amp; epistemic standing:</strong> Academic synthesis of proved theorems, outward-rounded <code>mpmath.iv</code> certificates, and audited public filings (23&nbsp;Dec&nbsp;2026). Nothing here constitutes financial, investment, legal, tax, or fiduciary advice. <strong>Tier&nbsp;4 was assigned by AI referee models on v27/v28</strong> (release audits on v31, v31.3, and v31.7 completed; zero human referee reports; Edition v32.0, 579&nbsp;pp., <strong>53 core Lean&nbsp;4 modules</strong>, 52 active, 31,893 lines, <strong>1,914 syntactic declarations</strong>, 1,897 active, <strong>196/196 historical/unshipped mutation suite</strong>, 0&nbsp;<code>sorry</code>); <strong>Tier&nbsp;4+ and Tier&nbsp;4++ are NOT yet achieved</strong>, with open items marked <span class="badge badge-open">OPEN</span> or <span class="badge badge-bad">FAIL</span>.
       </div>
 
       <div class="stat-row">
@@ -251,8 +251,8 @@
           <div class="stat-label">Exact opacity elasticity &part;&nbsp;ln&nbsp;<em>H</em><sup>*</sup>/&part;&nbsp;ln&nbsp;&sigma;<sub>z</sub> (up to 16&times; slower discovery)</div>
         </div>
         <div class="stat">
-          <div class="stat-value">8 / 8 &lt; 0</div>
-          <div class="stat-label">Series-consistent SEC N-CSR candset LP (<code>bond_only 10Y</code> [&minus;1.2271, &minus;0.8237])</div>
+          <div class="stat-value">1/8 &lt; 0</div>
+          <div class="stat-label">SEC N-CSR candset LP Manski (<code>overall_pass: false</code>; <code>broad_bond_only_10Y</code> [&minus;1.6311, &minus;0.0595])</div>
         </div>
         <div class="stat">
           <div class="stat-value">&minus;30.6%</div>
@@ -395,7 +395,7 @@
     <div class="card-grid">
       <a class="nav-card" href="results.html">
         <h3>Main Scientific Results &rarr;</h3>
-        <p>AI-graded Tier 4 synthesis (v27/v28; v31.9 edition; 0 human ref.): five pillars, heavy-tail transitions, interval certificates, and open ledger.</p>
+        <p>AI-graded Tier 4 synthesis (v27/v28; v32.0 edition; 0 human ref.): five pillars, heavy-tail transitions, interval certificates, and open ledger.</p>
       </a>
       <a class="nav-card" href="method.html">
         <h3>How It Was Built &rarr;</h3>
@@ -410,7 +410,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span><em>The Price of Being Right</em> | Active Research Goals (AI-graded Tier 4 on v27/v28; v31.9 edition; 0 human ref.)</span>
+      <span><em>The Price of Being Right</em> | Active Research Goals (AI-graded Tier 4 on v27/v28; v32.0 edition; 0 human ref.)</span>
       <span><a href="TIER4_GOALS_VISION.md">Markdown Vision Doc</a> &middot; No trackers &middot; Static HTML</span>
     </div>
   </footer>

@@ -854,7 +854,7 @@
       ],
       "open_obligations": [
         "External analytic per-tile enclosure hypotheses (that each tile's upper bound truly dominates the real-valued objective) are NOT proved inside Lean #53; Lean checks only rational partition soundness and tile 217 + neighbors 216-218.",
-        "Full 800-tile check is executed by the Python mirror driver, not replayed inside the Lean kernel; conservative duplicate merge across 22 boundary pairs is documented in verification_v316/w121_g3_duplicates_22.json."
+        "Full 800-tile check is executed by the Python mirror driver, not replayed inside the Lean kernel; conservative duplicate merge across 22 boundary pairs is documented in verification/w121_g3_duplicates_22.json."
       ],
       "retired_supersessions": [],
       "notes": "All 32 audited declarations in module #53 use only standard axioms (propext, Quot.sound, Classical.choice). Python mirror verifies the exact same canonical_jsonl_sha256 as W121-T4P-G3-800. Suite-wide historical count is 1,920 audited declarations (not 1,920 proofs)."
