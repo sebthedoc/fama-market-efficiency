@@ -9,8 +9,8 @@ For more than fifty years, financial economics has rested on two foundational pi
 This theory shows that while perfectly efficient markets cannot exist in reality, Fama's deeper insight survives in a sharper form: remaining inefficiency is not merely a temporary friction waiting to be traded away, but the measurable price of sustaining information production itself. Because information is costly, capacity is bounded, noise is persistent, and verification takes time, real markets face hard, calculable limits on how informative prices can become, when active pricing collapses abruptly, and how much strategic behavior stays invisible inside public order flow. In short, markets are not magically right; they are at most as accurate as the incentives, capacity, and verification behind them allow.
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
-- **Edition:** `v31.5` (570 pp., 23 December 2026)
-- **Download:** [`monograph/the-price-of-being-right-v31.5.pdf`](monograph/the-price-of-being-right-v31.5.pdf) (also bundled at [`docs/the-price-of-being-right-v31.5.pdf`](docs/the-price-of-being-right-v31.5.pdf))
+- **Edition:** `v31.6` (570 pp., 23 December 2026)
+- **Download:** [`monograph/the-price-of-being-right-v31.6.pdf`](monograph/the-price-of-being-right-v31.6.pdf) (also bundled at [`docs/the-price-of-being-right-v31.6.pdf`](docs/the-price-of-being-right-v31.6.pdf))
 - **Read more:** [Explore the full site](https://sebthedoc.github.io/fama-market-efficiency/) (main results, empirical evidence, methodology, and reviews, tracker-free; source in [`docs/`](docs/))
 
 > **Call for Community Review:** This is an open research project with **zero external human peer-referee reports so far** (`[human-ref] = 0`: independent external human peer-referee reports, distinct from Lean 4 checks, numerical certificates, and AI-assisted audits). Mathematicians, financial economists, econometricians, and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/fama-market-efficiency/issues) or at `sebastian.sonntag@tuni.fi`.
@@ -77,7 +77,7 @@ Read more: [`docs/implications.html`](docs/implications.html).
 ## Quick verification
 
 ```sh
-cd reviews && shasum -a 256 -c REFEREE_PROMPT_V315.sha256
+cd reviews && shasum -a 256 -c REFEREE_PROMPT_V316.sha256
 python3 -B lean/check_g3_800_lean.py
 python3 -B verification/validate_claims_registry.py
 python3 -B verification/verify_g5_loc_band_repaired.py --no-write
@@ -87,11 +87,11 @@ python3 -B verification/verify_g5_loc_band_repaired.py --no-write
 
 | Directory | Contents |
 |---|---|
-| [`monograph/`](monograph/) | The unified `v31.5` monograph PDF ([`the-price-of-being-right-v31.5.pdf`](monograph/the-price-of-being-right-v31.5.pdf), 570 pp.), LaTeX source archive (`arxiv-clean-src.tar.gz`, Part I source), and release manifest (`MANIFEST_V315_PUBLIC.json`). |
+| [`monograph/`](monograph/) | The unified `v31.6` monograph PDF ([`the-price-of-being-right-v31.6.pdf`](monograph/the-price-of-being-right-v31.6.pdf), 570 pp.), LaTeX source archive (`arxiv-clean-src.tar.gz`, Part I source), and release manifest (`MANIFEST_V316_PUBLIC.json`). |
 | [`lean/`](lean/) | All 53 standalone Lean 4 modules (`#1-#53`) under `lean/modules/`, `lakefile.toml`, `lake-manifest.json`, pinned `lean-toolchain` (`leanprover/lean4:v4.36.0`), exact rational partition checker (`check_g3_800_lean.py`), and module #53 audit ledger (`audit_w130_lean53.json`). No `.lake/` build caches are committed. |
 | [`verification/`](verification/) | Shipped JSON/JSONL certificates and checkers (`claims_registry_v32.json`, `validate_claims_registry.py`, `g3_800_canonical_tiles.jsonl`, `w121_g3_800_summary.json`, `g1_ledger_v32.json`, `w120_repro_g2_quadfix.json`, `verify_g5_loc_band_repaired.py`, `w143_g5_loc_band_repaired.json`, `upstream/`, `w133_ncen_probe.json`). Empirical raw-data pipelines are not yet included in the public snapshot. |
-| [`reviews/`](reviews/) | Canonical `v31.5` referee prompt (`REFEREE_PROMPT_V315.md` with `.sha256`) and all `v31.5` referee reports (`Carbon`, `Fable 5.2`, `Astra`, and `Fable 5.2` full-repo audit). Earlier draft audits remain in the private archive. |
-| [`docs/`](docs/) | Static, tracker-free companion site (`.nojekyll`, CSS, HTML pages, Markdown guides, and bundled `docs/the-price-of-being-right-v31.5.pdf`). |
+| [`reviews/`](reviews/) | Canonical `v31.5` referee prompt (`REFEREE_PROMPT_V316.md` with `.sha256`) and all `v31.5` referee reports (`Carbon`, `Fable 5.2`, `Astra`, and `Fable 5.2` full-repo audit). Earlier draft audits remain in the private archive. |
+| [`docs/`](docs/) | Static, tracker-free companion site (`.nojekyll`, CSS, HTML pages, Markdown guides, and bundled `docs/the-price-of-being-right-v31.6.pdf`). |
 
 ## How this was done
 

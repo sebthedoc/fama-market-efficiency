@@ -7,7 +7,7 @@ authors:
     given-names: Sebastian
     email: sebastian.sonntag@tuni.fi
     affiliation: Tampere University
-version: "v31.5"
+version: "v31.6"
 date-released: "2026-12-23"
 repository-code: "https://github.com/sebthedoc/fama-market-efficiency"
 url: "https://github.com/sebthedoc/fama-market-efficiency"

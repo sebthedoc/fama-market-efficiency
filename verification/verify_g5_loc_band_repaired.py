@@ -27,6 +27,7 @@ if those files are located elsewhere.
 """
 
 import argparse
+import decimal
 import fractions
 import json
 import os
@@ -108,10 +109,49 @@ def make_rational_partition(q_start, q_end, n_boxes):
     return boxes
 
 
+def _iv_endpoint_decimal(x):
+    """Extract upper/lower endpoints of an mpmath.iv value as exact decimal.Decimal."""
+    s = mp.nstr(x, mp.iv.dps + 8)
+    s = s.strip()
+    if s.startswith("["):
+        lo_s, hi_s = s.strip("[]").split(",")
+        return decimal.Decimal(lo_s.strip()), decimal.Decimal(hi_s.strip())
+    d = decimal.Decimal(s)
+    return d, d
+
+
+def nstr_ceil(x, digits=16):
+    """Format an upper bound strictly rounded toward +infinity."""
+    if isinstance(x, mp.iv.mpf):
+        _, d = _iv_endpoint_decimal(x.b)
+    else:
+        _, d = _iv_endpoint_decimal(x)
+    with decimal.localcontext() as ctx:
+        ctx.prec = digits
+        ctx.rounding = decimal.ROUND_CEILING
+        r = +d
+    assert r >= d
+    return format(r, "g")
+
+
+def nstr_floor(x, digits=16):
+    """Format a lower bound strictly rounded toward -infinity."""
+    if isinstance(x, mp.iv.mpf):
+        d, _ = _iv_endpoint_decimal(x.a)
+    else:
+        d, _ = _iv_endpoint_decimal(x)
+    with decimal.localcontext() as ctx:
+        ctx.prec = digits
+        ctx.rounding = decimal.ROUND_FLOOR
+        r = +d
+    assert r <= d
+    return format(r, "g")
+
+
 def iv_dict(x, digits=24):
     return {
-        "lo": mp.nstr(x.a, digits),
-        "hi": mp.nstr(x.b, digits),
+        "lo": nstr_floor(x.a, digits),
+        "hi": nstr_ceil(x.b, digits),
     }
 
 
@@ -874,23 +914,23 @@ def main():
                 "eps_lo_rat": f"{qa.numerator}/{qa.denominator}",
                 "eps_hi_rat": f"{qb.numerator}/{qb.denominator}",
                 "dUB_per_eps_iv": iv_dict(res["dUB_per_eps"], 16),
-                "drift_disc_ab_hi": mp.nstr(iv_hi(res["drift_disc_ab"]), 16),
-                "tv_init_at_a_hi": mp.nstr(iv_hi(res["tv_init_at_a"]), 16),
-                "loc_penalty_total_hi": mp.nstr(iv_hi(res["loc_penalty_total_ab_plus_tv_a"]), 16),
-                "arg_kb_tilt_hi": mp.nstr(res["arg_kb_tilt_hi"], 10),
-                "arg_lin_L16_hi": mp.nstr(res["arg_lin_L16_hi"], 10),
-                "eta_opt_L4_hi": mp.nstr(res["eta_opt_L4_hi"], 10),
+                "drift_disc_ab_hi": nstr_ceil(iv_hi(res["drift_disc_ab"]), 16),
+                "tv_init_at_a_hi": nstr_ceil(iv_hi(res["tv_init_at_a"]), 16),
+                "loc_penalty_total_hi": nstr_ceil(iv_hi(res["loc_penalty_total_ab_plus_tv_a"]), 16),
+                "arg_kb_tilt_hi": nstr_ceil(res["arg_kb_tilt_hi"], 10),
+                "arg_lin_L16_hi": nstr_ceil(res["arg_lin_L16_hi"], 10),
+                "eta_opt_L4_hi": nstr_ceil(res["eta_opt_L4_hi"], 10),
                 "pass": box_ok,
             })
         all_ok = (n_pass == n_boxes)
-        print(f"  [{name}] {n_pass}/{n_boxes} contiguous rational boxes PASS | worst dUB/eps.hi = {mp.nstr(worst_dUB_pe_hi, 12)}")
+        print(f"  [{name}] {n_pass}/{n_boxes} contiguous rational boxes PASS | worst dUB/eps.hi = {nstr_ceil(worst_dUB_pe_hi, 12)}")
         return {
             "band_lo_rat": f"{q_lo.numerator}/{q_lo.denominator}",
             "band_hi_rat": f"{q_hi.numerator}/{q_hi.denominator}",
             "n_boxes": n_boxes,
             "n_boxes_pass": n_pass,
             "all_boxes_pass": all_ok,
-            "worst_dUB_per_eps_hi": mp.nstr(worst_dUB_pe_hi, 16),
+            "worst_dUB_per_eps_hi": nstr_ceil(worst_dUB_pe_hi, 16),
             "boxes": rows,
         }
 
@@ -956,23 +996,23 @@ def main():
         "dont_write_bytecode": sys.dont_write_bytecode,
         "canonical_Q_spectral_projector_repair": {
             "L_off_34": {
-                "tv_init_1st_per_eps_hi": mp.nstr(iv_hi(canonQ_34["tv_init_1st_per_eps"]), 16),
-                "ab_pinsker_1st_per_eps_hi": mp.nstr(iv_hi(canonQ_34["ab_pinsker_1st_per_eps"]), 16),
+                "tv_init_1st_per_eps_hi": nstr_ceil(iv_hi(canonQ_34["tv_init_1st_per_eps"]), 16),
+                "ab_pinsker_1st_per_eps_hi": nstr_ceil(iv_hi(canonQ_34["ab_pinsker_1st_per_eps"]), 16),
                 "amp_modes_hi": canonQ_34["amp_modes_hi"],
                 "pstar_inv_norms_hi": canonQ_34["pstar_inv_norms_hi"],
             },
             "L_off_26": {
-                "tv_init_1st_per_eps_hi": mp.nstr(iv_hi(canonQ_26["tv_init_1st_per_eps"]), 16),
-                "ab_pinsker_1st_per_eps_hi": mp.nstr(iv_hi(canonQ_26["ab_pinsker_1st_per_eps"]), 16),
+                "tv_init_1st_per_eps_hi": nstr_ceil(iv_hi(canonQ_26["tv_init_1st_per_eps"]), 16),
+                "ab_pinsker_1st_per_eps_hi": nstr_ceil(iv_hi(canonQ_26["ab_pinsker_1st_per_eps"]), 16),
             },
             "tv_to_care_2x_factor_applied": True,
             "strict_cs_updated_to_64_256": True,
-            "r2_Q_nonreset_pe_at_2e13_hi": mp.nstr(iv_hi(pt_r2["r2_Q_nonreset_pe"]), 16),
-            "at_eps_2e13_drift_disc_ab_1st_hi": mp.nstr(iv_hi(pt_r2["drift_disc_ab_1st"]), 16),
-            "at_eps_2e13_drift_disc_ab_o_eps2_hi": mp.nstr(iv_hi(pt_r2["drift_disc_ab_o_eps2"]), 16),
-            "at_eps_2e13_drift_disc_ab_hi": mp.nstr(iv_hi(pt_r2["drift_disc_ab"]), 16),
-            "at_eps_2e13_tv_init_at_a_hi": mp.nstr(iv_hi(pt_r2["tv_init_at_a"]), 16),
-            "at_eps_2e13_total_loc_penalty_hi": mp.nstr(iv_hi(pt_r2["loc_penalty_total_ab_plus_tv_a"]), 16),
+            "r2_Q_nonreset_pe_at_2e13_hi": nstr_ceil(iv_hi(pt_r2["r2_Q_nonreset_pe"]), 16),
+            "at_eps_2e13_drift_disc_ab_1st_hi": nstr_ceil(iv_hi(pt_r2["drift_disc_ab_1st"]), 16),
+            "at_eps_2e13_drift_disc_ab_o_eps2_hi": nstr_ceil(iv_hi(pt_r2["drift_disc_ab_o_eps2"]), 16),
+            "at_eps_2e13_drift_disc_ab_hi": nstr_ceil(iv_hi(pt_r2["drift_disc_ab"]), 16),
+            "at_eps_2e13_tv_init_at_a_hi": nstr_ceil(iv_hi(pt_r2["tv_init_at_a"]), 16),
+            "at_eps_2e13_total_loc_penalty_hi": nstr_ceil(iv_hi(pt_r2["loc_penalty_total_ab_plus_tv_a"]), 16),
         },
         "gap1_common_continuation_3cyc": {
             "L_on_single": "44.0",
@@ -992,7 +1032,7 @@ def main():
                 "drift_disc_le_w135_9p9507e_19": bool(iv_hi(pt_r2["drift_disc_ab"]) <= mp.mpf("9.950705853338846e-19")),
                 "total_loc_penalty_le_w135_2p0339e_18": bool(iv_hi(pt_r2["loc_penalty_total_ab_plus_tv_a"]) <= mp.mpf("2.033927119856697e-18")),
                 "drift_disc_lt_1p608e_17": bool(iv_hi(pt_r2["loc_penalty_total_ab_plus_tv_a"]) < mp.mpf("1.6077e-17")),
-                "nov_L8_surr_sqrt_hi": mp.nstr(pt_r2["nov_L8_surr_sqrt_hi"], 18),
+                "nov_L8_surr_sqrt_hi": nstr_ceil(pt_r2["nov_L8_surr_sqrt_hi"], 18),
             },
         },
         "gap2_continuous_band_enclosure": {

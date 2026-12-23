@@ -30,8 +30,8 @@
     },
     "g5_loc_band_repaired": {
       "path": "verification/w143_g5_loc_band_repaired.json",
-      "bytes": 44423,
-      "sha256": "8817cc8b3c16ac74f673923a2a7976f0086622b554ee832c45030b8fea705873",
+      "bytes": 27738,
+      "sha256": "c9fcf5a7e94c78abc45cf1107a7d36dd5435e66c98d9e066a457d93fa3f98716",
       "description": "W143 repaired G5 verifier (Carbon W135 M1/M2/P2-G5-3): spectral-projector canonical-Q bound, Regime II UNCONDITIONAL vs Regime I CONDITIONAL_ON_W97_TW35"
     },
     "lean53_g3check": {
@@ -556,20 +556,20 @@
         "drift_disc_lt_1p608e_17": true,
         "UB_W5_L4_strictly_below_ceiling": true,
         "nov_L8_surr_sqrt_hi": "1.00000000149760079",
-        "at_eps_2e13_drift_disc_ab_hi": "2.66916247590468e-18",
+        "at_eps_2e13_drift_disc_ab_hi": "2.669162475904681e-18",
         "at_eps_2e13_tv_init_at_a_hi": "1.424789268715944e-18",
         "at_eps_2e13_total_loc_penalty_hi": "4.093951744620624e-18",
         "regime_II_band_lo_rat": "3/20000000000000",
         "regime_II_band_hi_rat": "1/4000000000000",
         "regime_II_n_boxes": 20,
         "regime_II_all_boxes_pass": true,
-        "regime_II_worst_dUB_per_eps_hi": "-3.622407792157998e-5",
+        "regime_II_worst_dUB_per_eps_hi": "-0.00003622407792157997",
         "regime_I_band_lo_rat": "1/125000000000",
         "regime_I_band_hi_rat": "3/250000000000",
         "regime_I_n_boxes": 20,
         "regime_I_n_boxes_pass": 0,
         "regime_I_all_boxes_pass": false,
-        "regime_I_worst_dUB_per_eps_hi": "0.0001715957526226359"
+        "regime_I_worst_dUB_per_eps_hi": "0.0001715957526226360"
       },
       "source_bindings": [
         {
@@ -700,14 +700,14 @@
         "RET-LOFF22-EPS3E9",
         "RET-CANONQ-97124E23"
       ],
-      "notes": "Supersedes RET-LOFF22-EPS3E9 and RET-CANONQ-97124E23. Regime II [1.5e-13, 2.5e-13] passes 20/20 boxes unconditionally with repaired rank-1 spectral-projector canonical-Q bound (total loc penalty 4.094e-18 << 1.6077e-17, worst dUB/eps.hi = -3.6224e-5)."
+      "notes": "Supersedes RET-LOFF22-EPS3E9 and RET-CANONQ-97124E23. All upper-endpoint summaries rounded outward toward +infinity (ROUND_CEILING). Regime II [1.5e-13, 2.5e-13] passes 20/20 boxes unconditionally with repaired rank-1 spectral-projector canonical-Q bound (total loc penalty <= 4.0940e-18, ~3.927x below 1.6077e-17, worst dUB/eps.hi <= -3.622e-5; full ceiling -3.622407792157997e-5)."
     },
     {
       "claim_id": "CLM-LEAN53-G3CHECK-01",
-      "title": "Lean 4 v4.36.0 module 53 formal rational partition checker verified for W121-T4P-G3-800",
+      "title": "Lean 4 v4.36.0 module 53 formal rational partition checker soundness + tile 217 & neighbors (Python mirror checks all 800 tiles)",
       "category": "LEAN_FORMAL_CHECKER",
-      "domain": "Fama.RationalPartitionG3 (RationalPartitionG3.lean, 393 lines) applied to G3 domain [9/50, 11/50], dv=1/20000, 800 tiles",
-      "filtration_horizon_scope": "leanprover/lean4:v4.36.0, 32 audited theorems, 7 Lean mutations, 6 Python driver mutations",
+      "domain": "Lean 4: Fama.RationalPartitionG3 (RationalPartitionG3.lean, 393 lines) proves checkChain_iff and checkChain_enclosure_neg_real under external per-tile enclosure hypotheses, plus tile 217 [3817/20000, 1909/10000] and neighbors 216-218. Python mirror checks all 800 tiles on [9/50, 11/50], dv=1/20000.",
+      "filtration_horizon_scope": "leanprover/lean4:v4.36.0, 32 audited declarations (not full 800-tile Lean replay), 7 Lean mutations, 6 Python driver mutations; external analytic per-tile enclosure premise remains outside Lean kernel",
       "quantifier": "formal_kernel",
       "status": "FORMAL_VERIFIED",
       "certified_values": {
@@ -852,9 +852,12 @@
           "claim_field": "overall_status"
         }
       ],
-      "open_obligations": [],
+      "open_obligations": [
+        "External analytic per-tile enclosure hypotheses (that each tile's upper bound truly dominates the real-valued objective) are NOT proved inside Lean #53; Lean checks only rational partition soundness and tile 217 + neighbors 216-218.",
+        "Full 800-tile check is executed by the Python mirror driver, not replayed inside the Lean kernel; conservative duplicate merge across 22 boundary pairs is documented in verification_v316/w121_g3_duplicates_22.json."
+      ],
       "retired_supersessions": [],
-      "notes": "All 32 theorems use only standard axioms (propext, Quot.sound, Classical.choice). Python driver verifies the exact same canonical_jsonl_sha256 as W121-T4P-G3-800."
+      "notes": "All 32 audited declarations in module #53 use only standard axioms (propext, Quot.sound, Classical.choice). Python mirror verifies the exact same canonical_jsonl_sha256 as W121-T4P-G3-800. Suite-wide historical count is 1,920 audited declarations (not 1,920 proofs)."
     },
     {
       "claim_id": "CLM-G4-FINITEH-160",
@@ -983,12 +986,12 @@
         }
       ],
       "open_obligations": [
-        "W133 offline Item C.3(b) assessment confirms N-CEN and N-PORT-P XMLs cannot resolve multi-broad TSR tables to 95%; Form 485BPOS/497 (N-1A Item 4(b)(2)) is the deterministic public SEC path for the 999 multi-broad rows."
+        "W133 offline assessment checks cached N-PORT-P XMLs (0/296 returnInfo/othInd hits across 37 CIKs) and evaluates Form N-CEN Item C.3(b) schema-only (index-fund tracking difference; NO N-CEN XML fetched). Form 485BPOS/497 (N-1A Item 4(b)(2)) is the deterministic public SEC path for the 999 multi-broad rows."
       ],
       "retired_supersessions": [
         "RET-BROAD-8875"
       ],
-      "notes": "Supersedes retired RET-BROAD-8875 (pre-W99 Broad linkage figure). W133 offline probe confirms NO on both N-PORT-P (0/296 othInd) and N-CEN Item C.3(b) (index funds only)."
+      "notes": "Supersedes retired RET-BROAD-8875 (pre-W99 Broad linkage figure). W133 offline probe finds NO on N-PORT-P (0/296 othInd in cached XMLs) and schema-only NO on N-CEN Item C.3(b) (index funds only; no N-CEN XML fetched)."
     }
   ],
   "retired_claims": [

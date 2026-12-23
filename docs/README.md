@@ -6,7 +6,7 @@ For more than fifty years, financial economics has rested on two foundational pi
 
 *The Price of Being Right* builds directly on both foundations to develop a **unified, quantitative theory** of the limits of market efficiency, presented as an open **570-page monograph** (154 unique references), backed by **53 Lean 4 modules** (31,894 historical lines, 1,920 audited declarations, zero `sorry`), outward-rounded interval arithmetic, and evidence from three real-world market settings alongside 120 verified empirical and foundational studies.
 
-> **Download Monograph PDF (v31.5, 570 pp.):** [`./the-price-of-being-right-v31.5.pdf`](./the-price-of-being-right-v31.5.pdf)
+> **Download Monograph PDF (v31.6, 570 pp.):** [`./the-price-of-being-right-v31.6.pdf`](./the-price-of-being-right-v31.6.pdf)
 >
 > **arXiv Preprint:** Forthcoming; the arXiv identifier and link will be added here upon posting.
 
@@ -29,7 +29,7 @@ The public companion site contains **17 HTML pages** grouped under five primary 
 - **[Active Research Goals (`goals.html`)](./goals.html)**: Research ladder scorecard (Tier 4 AI-graded on v27/v28; zero human referee) and status of remaining open targets.
 - **[Empirical Evidence (`empirical.html`)](./empirical.html)**: Findings, caveats, and corrected artifacts from Kalshi, Polymarket, and SEC EDGAR mutual-fund filings.
 - **[How It Was Built (`method.html`)](./method.html)**: Four-layer verification architecture: analytic proofs, Lean 4 mechanization, interval arithmetic, and adversarial checking.
-- **[Independent Model Reviews (`reviews.html`)](./reviews.html)**: Canonical `v31.5` referee prompt (`REFEREE_PROMPT_V315.md`, verbatim, block SHA-256 `0be8f107b9a1af06be572d1462fc3b5257df56206b992744d60a118f49eddaef`) and independent AI audits, including every denial of higher tiers.
+- **[Independent Model Reviews (`reviews.html`)](./reviews.html)**: Canonical `v31.5` referee prompt (`REFEREE_PROMPT_V316.md`, verbatim, block SHA-256 `0be8f107b9a1af06be572d1462fc3b5257df56206b992744d60a118f49eddaef`) and independent AI audits, including every denial of higher tiers.
 
 ---
 
@@ -77,7 +77,7 @@ Key unresolved items remain explicitly open (details on [Main Results](./results
 | **Lean 4 formalizations** | 53 standalone Lean 4 modules (`leanprover/lean4:v4.36.0`), rational partition checker (`lean/check_g3_800_lean.py`), and module #53 audit ledger. |
 | **Verification artifacts** | Shipped JSON/JSONL certificates and checkers in `verification/` (`claims_registry_v32.json`, `validate_claims_registry.py`, `g3_800_canonical_tiles.jsonl`, `g1_ledger_v32.json`, `w120_repro_g2_quadfix.json`, `verify_g5_loc_band_repaired.py`, `w133_ncen_probe.json`). Empirical raw-data and full-pipeline scripts are not yet included in the public snapshot. |
 | **Reviews & prompts** | Canonical `v31.5` referee prompt with SHA-256 digest and all `v31.5` referee reports directly under `reviews/`. |
-| **Public companion site** | This static, tracker-free companion site of 17 HTML pages (`docs/`) for journalists, economists, and researchers from neighboring fields, including `docs/the-price-of-being-right-v31.5.pdf`. |
+| **Public companion site** | This static, tracker-free companion site of 17 HTML pages (`docs/`) for journalists, economists, and researchers from neighboring fields, including `docs/the-price-of-being-right-v31.6.pdf`. |
 
 ---
 
