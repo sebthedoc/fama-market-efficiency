@@ -87,7 +87,7 @@ python3 -B verification/verify_g5_loc_band_repaired.py --no-write
 
 ## How this was done
 
-Following an initial draft in October 2026, the core research, proof checking, and empirical verification took place during an intensive, around-the-clock sprint on **14 to 22 December 2026**. The project ran as a **multi-layer swarm** on a **custom-built orchestration harness**: dozens of concurrent research leads coordinated specialized sub-swarms searching for proofs, constructing counterexamples, running high-precision numerics, formalizing results in Lean 4, surveying the empirical and theoretical literature (120 verified studies mapped with DOIs), and adversarially refereeing one another.
+Following an initial draft in October 2026, the core research, proof checking, and empirical verification took place during an intensive, around-the-clock sprint on **14 to 22 December 2026**. The project ran as a **multi-layer swarm** on a **custom-built orchestration harness**: dozens of concurrent research leads (up to ~300 concurrent agents) coordinated specialized sub-swarms searching for proofs, constructing counterexamples, running high-precision numerics, formalizing results in Lean 4, surveying the empirical and theoretical literature (120 verified studies mapped with DOIs), and adversarially refereeing one another.
 
 Just like human research, the vast majority of the effort was invisible scaffolding: the swarm explored **many dead-end branches, failed proof attempts, and rejected conjectures** that never entered the final monograph, catching flawed shortcuts, confounds, and brittle assumptions before they could survive into print.
 
@@ -95,7 +95,7 @@ Just like human research, the vast majority of the effort was invisible scaffold
 
 | **15,769 hrs** | **Multi-layer** | **Lean 4** | **9-day sprint** |
 | :---: | :---: | :---: | :---: |
-| Exact total: 15,769 h 4 min of parallel agent-hours | Dozens of research leads coordinating specialist sub-swarms | 53 modules (52 active), 31,894 lines, 1,920 proofs, 0 `sorry` | Continuous Dec 14 to 22 push (4,769+ git commits) |
+| Exact total: 15,769 h 4 min of parallel agent-hours | Dozens of research leads coordinating specialist sub-swarms (up to ~300 concurrent agents) | 53 modules (52 active), 31,894 lines, 1,920 proofs, 0 `sorry` | Continuous Dec 14 to 22 push (4,769+ git commits) |
 
 ## About the author
 
