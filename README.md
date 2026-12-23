@@ -2,7 +2,7 @@
 
 **From Hypothesis to Quantitative Theory**
 
-For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark theorem on the paradox of costly information. Together, they established both why markets tend toward efficiency and why perfection is fundamentally impossible. Yet neither gave a quantitative theory of where the boundary actually lies.
+For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark model of costly information. Grossman and Stiglitz (1980), Kyle (1985, 1989), and Garleanu and Pedersen (2018) derived foundational closed-form pricing and error formulas inside specific Gaussian equilibrium models. What remained open was a unified, model-free and dynamic quantitative boundary across arbitrary cancelling contracts, strategic timing and entry limits, capacity-cost collapse cliffs, and off-equilibrium order-flow stealth.
 
 *The Price of Being Right* builds directly on both foundations to develop a **unified, quantitative theory** of the limits of market efficiency, presented as an open **570-page monograph** (154 unique references), backed by **31,894 historical lines of Lean 4 code** (**1,920 audited declarations**, declarations audited for axiom dependencies, zero `sorry`), outward-rounded interval arithmetic, and evidence from three real-world market settings alongside 120 verified empirical and foundational studies.
 
@@ -21,16 +21,16 @@ This theory shows that while perfectly efficient markets cannot exist in reality
 
 ## From a famous paradox to quantitative laws
 
-Starting from Fama's (1970) Efficient Market Hypothesis, Grossman and Stiglitz (1980) identified a classic paradox: if market prices reflected all information instantaneously, nobody could earn back the cost of doing research, so nobody would do it. Their insight established that *perfect* efficiency cannot exist when information is costly.
+Starting from Fama's (1970) Efficient Market Hypothesis, Grossman and Stiglitz (1980) identified a classic paradox: if market prices reflected all information instantaneously, nobody could earn back the cost of doing research, so nobody would do it. In their static CARA-normal model (and in later dynamic or asset-management models such as Kyle 1985, 1989 and Garleanu and Pedersen 2018), equilibrium error was solved inside specific parametric structures.
 
-What remained open for decades were the **quantitative limits**. How much error must persist? Why doesn't adding more competing traders eliminate it? When does information production collapse discontinuously rather than fade smoothly? And how much of strategic behavior is mathematically invisible inside public price data?
+What remained open was a **unified set of quantitative limit laws across regimes**: model-free lower bounds that hold across every equilibrium with cancelling contracts, exact non-commuting limits when fast trading crowds out strategic entry, capacity-driven cubic scaling and collapse thresholds, and exact statistical limits on detecting off-equilibrium stealth from public order flow.
 
 > **What remains of the Efficient Market Hypothesis?** The dogma of free, instant perfection does not survive. Its deeper core, that remaining inefficiency reflects real costs of information, capacity, noise, and verification, becomes stronger and sharper. Markets are not magically right; they are *at most* as accurate as the resources and incentives sustaining information production allow.
 
 ## Seven sharp counterintuitive implications (at a glance)
 
 1. **Faster trading can lock in a 1/3 error:** non-commuting limits leave 1/3 of prior uncertainty (vs. 0 in the opposite order).
-2. **Better public disclosure can worsen accuracy:** Disclosure Reversal raises forecast error by up to +2/3 of variance near entry thresholds.
+2. **Disclosure crowding-out hits an exact +2/3 jump bound:** building on disclosure-crowding-out theory (Diamond 1985; Amador & Weill 2010; Banerjee, Davis & Gondhi 2018; Goldstein & Yang 2019), dynamic entry exit can raise forecast error by up to +2/3 of prior variance (limsup 1/3).
 3. **Cube-root scaling ($V_1^3 = V_0^2 V_\infty$):** a 1,000x drop in competitive error (to 0.1%) shrinks monopoly error only 10x (to 10%).
 4. **Fold bifurcation ($F_c$):** active pricing looks healthy until it collapses abruptly with no smooth warning.
 5. **One-trick surveillance is ~20x too loose:** `0.40 -> 7.64 -> [8.86, 8.90]`, and order flow alone can carry literally `KL = TV = 0`.
@@ -41,9 +41,9 @@ Read more: [`docs/implications.html`](docs/implications.html).
 
 ## Five core findings: what was assumed vs. what is now shown
 
-### 1. More strategic competitors do not drive prices to perfection
-- **Previously assumed:** Adding more informed traders steadily intensifies competition, reduces pricing error, and pushes the market closer to full efficiency.
-- **Now shown:** In strategic timing games, entry of additional informed desks strictly reduces individual profits and hits a uniform ceiling on total informativeness, regardless of how many traders enter. Both the strict descent and the ceiling are formally verified in Lean 4.
+### 1. More strategic competitors do not drive prices to perfection (building on Holden & Subrahmanyam, 1992; Foster & Viswanathan, 1993)
+- **Classical static baseline vs. dynamic microstructure:** In static price-taking benchmarks, lower entry costs steadily draw in informed traders and shrink error, whereas dynamic multi-insider models (Kyle 1989; Holden & Subrahmanyam 1992; Foster & Viswanathan 1993, 1995; Back, Cao & Willard 2000) showed that fixed-pool competition collapses oligopoly rents as batch spacing vanishes.
+- **What Law III adds:** Law III proves strict individual profit and aggregate intensity descent for every $n \ge 1$ and $\Delta > 0$, establishes an exact uniform dimensionless ceiling ($C_2 = 1.8366090638$) independent of $n$, classifies all $2^N - 1 - N$ subset-mixing equilibria and the $(\Delta, k)$ non-commuting limit phase diagram (locking pure/sequential fast-trading error at $1/3$), and verifies the algebraic cores in Lean 4.
 - **`v31.5` anchor:** Continuum-`b` monotonicity, Krawczyk `Z_max* = 226.1284` (width `7.80e-31`), and `OddMinimaxCeiling.lean` (`#52`). Full-$\mathcal{A}$ finite-$\varepsilon$ domination remains `[OPEN]`. ([Full explanation](docs/finding-1-competition.html))
 
 ### 2. Public order flow alone can be mathematically blind (building on Back, 1992)
@@ -51,9 +51,9 @@ Read more: [`docs/implications.html`](docs/implications.html).
 - **What Theorem A adds:** Building directly on Kyle (1985) and Back (1992), Theorem A characterizes the off-equilibrium deviation fiber under fixed capacity with positive rent where public order flow stays *statistically indistinguishable* from background noise (exact zero KL divergence and zero total-variation distance), and proves that delayed mark-based verification decays exponentially with lag.
 - **`v31.5` anchor:** `T4P-G3` **`800/800 PASS`** on `[9/50, 11/50]` (`gap = 0/1`, `max D_ub.b = -2.154e-11`, checked via `RationalPartitionG3.lean` `#53` + Python mirror); `T4P-G4` finite-horizon $H^2$ threshold **`H_{0,star}* = 160`** (`L_0* = 80.0`, `H = 159` fails at `+9.1683e-10 > 0`, `r_loc = 0`, `lam_min >= 100.005487`). ([Full explanation](docs/finding-2-invisibility.html))
 
-### 3. Information production hits a sharp collapse cliff
-- **Previously assumed:** Small increases in research costs, capital frictions, or uncertainty cause market efficiency to erode gradually and smoothly.
-- **Now shown:** Under capacity costs, monopoly error follows an exact cubic scaling law relative to competitive error. Beyond a sharp critical cost threshold, informed trading does not fade gently; it collapses discontinuously into an uninformative regime.
+### 3. Costly trading capacity obeys an exact cubic scaling law and collapse cliff
+- **Prior benchmarks:** Standard single-asset Kyle-Back models without rented capacity adjust smoothly, whereas known discontinuous market crashes relied on portfolio-insurance hedging nonlinearities, runs, or cross-market feedback loops (Gennotte & Leland 1990; Bernardo & Welch 2004; Veldkamp 2006; Cespa & Foucault 2014).
+- **What Law IV adds:** Even in a single-asset stationary Ornstein-Uhlenbeck market, adding rented execution capacity ($x^2/(2T) + kT$) and fixed flow cost $F$ enforces the exact cubic tangency law $V_1^3 = V_0^2 V_\infty$ between monopoly error $V_1$, uninformed variance $V_0$, and competitive floor $V_\infty = 2k$, and triggers a fold-bifurcation collapse to $V_0$ above the exact threshold $F_c = \sigma_z\sqrt{\Sigma}(1 - (V_\infty/V_0)^{1/3})^{3/2}$.
 - **`v31.5` anchor:** Exact cubic law $V_1^3 = V_0^2 V_\infty$, fold bifurcation $F_c$, and `T4P-G2(1)` Hotfix 0 (`dps = 65`, localized `[0, 1]` stationary two-sided: `z_fin.a = 7.64367770 > z_B* = 7.64361910`, margin `+5.860e-5`; full-tape cold-start `[OPEN]`). ([Full explanation](docs/finding-3-collapse.html))
 
 ### 4. Simple models fail twice: subtle stealth persists, and tail risk depends on what you see
@@ -61,9 +61,9 @@ Read more: [`docs/implications.html`](docs/implications.html).
 - **Now shown:** Richer strategies that blend into normal order flow leave an irreducible higher-order gap even when first-order leaks are cancelled through the 9th mode, and heavy-tail breaking points shift dramatically with the observation channel (from **6.13** in the coarsened 2D model to **3.0002** two-sided / **5.2247** causal in the physical continuous-time model).
 - **`v31.5` anchor:** `T4PP-G1` Ledger v3.2 **`99.0739%` non-`OPEN`** on `[0, 1] x [2.05, 30.0]` (`93.4827%` definite-sign = `80.1820%` FEAS + `13.3007%` INFEAS, `5.5912%` COLLAR_IFT, `0.9261%` OPEN, `35` disjoint rects, `0` overlaps); `T4PP-G5` Regime II `[1.5e-13, 2.5e-13]` **`20/20` unconditional `< 0`** (`UB_W5_L4.hi(2e-13) = 0.0109828038513762880167849 < 0.0109828038513763`, Regime I `CONDITIONAL_ON_W97_TW35`). ([Full explanation](docs/finding-4-tails-and-stealth.html))
 
-### 5. Large-scale economic theory can be machine-checked and self-correcting
-- **Previously assumed:** Hundreds of pages of technical proofs must be trusted on manual reading, making hidden gaps or fragile assumptions almost inevitable.
-- **Now shown:** Core algebraic, spectral, and logical arguments are formalized in Lean 4 and verified by the computer kernel with declarations audited for axiom dependencies (zero `sorry`). Flawed intermediate claims discovered along the way were publicly retracted rather than glossed over.
+### 5. Large-scale microstructure and auditing theory can be machine-checked and self-correcting
+- **Traditional workflow vs. formal frontier:** Multi-hundred-page economic monographs are traditionally checked only by manual reading, though recent Lean 4 libraries have begun formalizing Brownian/Ito finance, asset-pricing theorems, AMMs, and classical welfare/social choice (Degenne et al. 2025; Coelho 2026; Pusceddu & Bartoletti 2024).
+- **What this suite adds:** Core discrete-time, algebraic, spectral, rational-interval, and econometric-cancellation arguments across asymmetric-information microstructure and auditing games are kernel-verified in Lean 4 (zero `sorry`, 100% axiom-audited, continuous-time SPDE/Ito/HJB boundaries explicitly marked), paired with a permanent public ledger of retracted intermediate claims.
 - **`v31.5` anchor:** **`53` Lean 4 modules (`52` active), `31,894` lines (`1,516,054` B, patched `#43-#45`), `1,920` proofs, `196/196` mutations killed**; SEC `N-CSR` Broad **`90.32%`** (`10,557/11,688`, `3/8` verified Manski `< 0`, `6/8` row LP `< 0`, `7/8` hybrid / `8/8` pure candset common-`b` LP `< 0`, `0/296` `N-PORT-P othInd`); `claims_registry_v32.json` (`7` active, `132` bindings, `7` negative controls rejected). ([Full explanation](docs/finding-5-verification.html))
 
 ## How the results are verified (in short)

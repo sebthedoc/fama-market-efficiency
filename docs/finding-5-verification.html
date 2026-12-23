@@ -269,13 +269,14 @@ Build status  : 0 errors, 0 warnings across all 53 standalone modules</div>
       </table>
     </div>
 
-    <h2 id="boundary">5. Exact Formalization Boundary (What Lean 4 Does Not Cover)</h2>
+    <h2 id="boundary">5. Exact Formalization Boundary &amp; Prior Formal-Methods Context</h2>
     <p>
-      Claiming &ldquo;Lean&nbsp;4 proved the entire 570-page monograph&rdquo; would be factually inaccurate. The exact boundary is:
+      Claiming &ldquo;Lean&nbsp;4 proved the entire 570-page monograph&rdquo; or claiming to be the first formalization in economics or finance would be factually inaccurate. The exact scope and prior-art boundary is:
     </p>
     <ul>
       <li><strong>Inside Lean 4:</strong> algebraic identities, monotonicity proofs, spectral/eigenvalue criteria, matrix coercivity, combinatorial/group-demeaning cancellation, rational interval arithmetic, constructive Taylor bounds, discrete Euler-Kalman-Girsanov bridges, and logical dependency chains.</li>
       <li><strong>Outside Lean 4 (analytic + <code>mpmath.iv</code>):</strong> infinite-dimensional continuous-time stochastic calculus, nonlinear SPDEs, It&ocirc;-HJB PDE verification, Fujisaki-Kallianpur-Kunita filtering, and infinite-horizon KS-SPDE ergodicity bounds.</li>
+      <li><strong>Prior formal-finance &amp; formal-economics work:</strong> Continuous-time Brownian motion, the <em>L</em><sup>2</sup> It&ocirc; integral, Girsanov&rsquo;s theorem, Black-Scholes replication, and the Fundamental Theorem of Asset Pricing are formalized externally in Lean&nbsp;4 by Degenne et&nbsp;al. (2025), Coelho (2026, <code>formal-mathfin</code>), and Coelho et&nbsp;al. (2026); DeFi automated market makers are formalized in Lean&nbsp;4 by Pusceddu &amp; Bartoletti (2024); and social-choice, auction, and welfare theorems appear in <code>LeanEconomics</code>, <code>MathEconLib</code>, <code>EconCSLib</code>, and the Isabelle/HOL Archive of Formal Proofs (Nipkow; Parsert &amp; Kaliszyk; Caminati et&nbsp;al.). What distinguishes our 53-module suite is its target domain: asymmetric-information market microstructure (dynamic Kyle-Back entry, capacity-cost tangency, invisible rent) coupled with regulatory auditing games, rational partition certificates, and partial-identification series demeaning.</li>
     </ul>
 
     <h2 id="retractions">6. Public Self-Correction &amp; Retraction Ledger</h2>
