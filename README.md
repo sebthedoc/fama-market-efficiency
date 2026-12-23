@@ -2,25 +2,26 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565265.svg)](https://doi.org/10.5281/zenodo.25565265)
 
-
 **From Hypothesis to Quantitative Theory**
 
 For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark model of costly information. Grossman and Stiglitz (1980), Kyle (1985, 1989), and Garleanu and Pedersen (2018) derived foundational closed-form pricing and error formulas inside specific Gaussian equilibrium models. What remained open was a unified, model-free and dynamic quantitative boundary across arbitrary cancelling contracts, strategic timing and entry limits, capacity-cost collapse cliffs, and off-equilibrium order-flow stealth.
 
-*The Price of Being Right* builds directly on both foundations to develop a **unified, quantitative theory** of the limits of market efficiency, presented as an open **578-page monograph** (157 unique references), supported by **31,893 core lines of Lean 4 code** (46,795 total including cited modules; **1,914 syntactic `theorem`/`lemma` declarations** across 53 core files, **1,897 active**; **4,570 kernel theorem constants across 71 built targets**, zero `sorry`; `lake build` emits 186 Mathlib module-system advisory hints, `consider adding module`) covering algebraic and finite-state cores with continuous-time stochastic premises taken as explicit hypotheses, outward-rounded interval arithmetic, and evidence summaries from three real-world market settings alongside 120 listed studies (110 distinct DOIs, author-coded and unblinded).
+*The Price of Being Right* builds directly on both foundations to develop a **unified, quantitative theory** of the limits of market efficiency, presented as an open **578-page monograph** (157 unique references), supported by **31,893 core lines of Lean 4 code** (46,795 total including cited modules; **1,897 active core theorems**, zero `sorry`) covering algebraic and finite-state cores with continuous-time stochastic premises taken as explicit hypotheses, outward-rounded interval arithmetic, and evidence summaries from three real-world market settings alongside 120 listed studies (110 distinct DOIs, author-coded and unblinded).
 
 This theory shows that while perfectly efficient markets cannot exist in reality, Fama's deeper insight survives in a sharper form: remaining inefficiency is not merely a temporary friction waiting to be traded away, but the measurable price of sustaining information production itself. Because information is costly, capacity is bounded, noise is persistent, and verification takes time, real markets face hard, calculable limits on how informative prices can become, when active pricing collapses abruptly, and how much strategic behavior stays invisible inside public order flow. In short, markets are not magically right; they are at most as accurate as the incentives, capacity, and verification behind them allow.
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Edition:** `v32.0` (578 pp., 23 December 2026)
 - **Download:** [`monograph/the-price-of-being-right-v32.0.pdf`](monograph/the-price-of-being-right-v32.0.pdf) (also bundled at [`docs/the-price-of-being-right-v32.0.pdf`](docs/the-price-of-being-right-v32.0.pdf))
+- **Repository:** [github.com/sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right)
+- **Zenodo DOI:** [`10.5281/zenodo.25565265`](https://doi.org/10.5281/zenodo.25565265)
 - **Read more:** [Explore the full site](https://sebthedoc.github.io/the-price-of-being-right/) (main results, empirical evidence, methodology, and reviews, tracker-free; source in [`docs/`](docs/))
 
 > **Call for Community Review:** This is an open research project with **zero external human peer-referee reports so far** (`[human-ref] = 0`: independent external human peer-referee reports, distinct from Lean 4 checks, numerical certificates, and AI-assisted audits). Mathematicians, financial economists, econometricians, and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/the-price-of-being-right/issues) or at `sebastian.sonntag@tuni.fi`.
 
 | **578 pp.** | **31,893 core lines** | **1,914 core decls** | **3 markets** |
 | :---: | :---: | :---: | :---: |
-| Single unified monograph PDF (575 pp. unified arXiv LaTeX) | Algebraic & finite-state Lean 4 cores (`modules/`, 53 files, 0 `sorry`); +26 cited files (46,795 lines total) | 1,897 active; 4,570 kernel theorem constants across 71 built targets (186 `lake build` module-system advisory hints) | Kalshi, Polymarket, and SEC mutual-fund filings (raw pipelines unshipped) |
+| Single unified monograph PDF (575 pp. unified arXiv LaTeX) | Algebraic & finite-state Lean 4 cores (`modules/`, 53 files, 0 `sorry`); +26 cited files (46,795 lines total) | 1,897 active core theorems; zero `sorry` (details below) | Kalshi, Polymarket, and SEC mutual-fund filings (raw pipelines unshipped) |
 
 ## From a famous paradox to quantitative laws
 
@@ -52,7 +53,7 @@ Read more: [`docs/implications.html`](docs/implications.html).
 ### 2. Public order flow alone can be mathematically blind (building on Back, 1992)
 - **Common intuition (prior result: Back, 1992):** A common intuition holds that enough order-flow data reveals strategic trading. In continuous-time equilibrium, however, Kyle (1985) and Back (1992) already proved that informed equilibrium order flow is a Brownian motion ("inconspicuous trading").
 - **What Theorem A adds:** Building directly on Kyle (1985) and Back (1992), Theorem A characterizes the off-equilibrium deviation fiber under fixed capacity with positive rent where public order flow stays *statistically indistinguishable* from background noise (exact zero KL divergence and zero total-variation distance), and proves that delayed mark-based verification decays exponentially with lag.
-- **`v32.0` anchor:** `T4P-G3` **`800/800 PASS`** on `[9/50, 11/50]` (`gap = 0/1`, `max D_ub.b = -2.154e-11`, partition contiguity and sign of supplied bounds checked via `RationalPartitionG3.lean` `#53` + Python mirror; upstream `mpmath.iv` tile generator unshipped); `T4P-G4` first certified integer horizon **`H_{0,star}* = 160`** (`L_0* = 80.0`, `H = 159` outer UB `= +1.03010751307057e-9 > 0`, uncertified; `r_loc = 0`, `lam_min >= 100.005487`). ([Full explanation](docs/finding-2-invisibility.html))
+- **`v32.0` anchor:** `T4P-G3` **`800/800 PASS`** on `[9/50, 11/50]` (`gap = 0/1`, `max D_ub.b = -2.154e-11`, partition contiguity and sign of supplied bounds checked via `RationalPartitionG3.lean` `#53` + Python mirror; upstream `mpmath.iv` tile generator unshipped); `T4P-G4` first certified integer horizon **$H_{0,\mathrm{star}} = 160$** (`L_0* = 80.0`, `H = 159` outer UB `= +1.03010751307057e-9 > 0`, uncertified; `r_loc = 0`, `lam_min >= 100.005487`). ([Full explanation](docs/finding-2-invisibility.html))
 
 ### 3. Costly trading capacity obeys an exact cubic scaling law and collapse cliff
 - **Prior benchmarks:** Standard single-asset Kyle-Back models without rented capacity adjust smoothly, whereas known discontinuous market crashes relied on portfolio-insurance hedging nonlinearities, runs, or cross-market feedback loops (Gennotte & Leland 1990; Bernardo & Welch 2004; Veldkamp 2006; Cespa & Foucault 2014).
@@ -67,7 +68,7 @@ Read more: [`docs/implications.html`](docs/implications.html).
 ### 5. Large-scale microstructure and auditing theory can be machine-checked and self-correcting
 - **Traditional workflow vs. formal frontier:** Multi-hundred-page economic monographs are traditionally checked only by manual reading, though recent Lean 4 libraries have begun formalizing Brownian/Ito finance, asset-pricing theorems, AMMs, and classical welfare/social choice (Degenne et al. 2025; Coelho 2026; Pusceddu & Bartoletti 2024).
 - **What this suite adds:** Core discrete-time, algebraic, spectral, rational-interval, and econometric-cancellation arguments across asymmetric-information microstructure and auditing games are kernel-verified in Lean 4 (zero `sorry`, 100% axiom-audited, continuous-time SPDE/Ito/HJB boundaries explicitly marked), paired with a permanent public ledger of retracted intermediate claims.
-- **`v32.0` anchor:** **`53` core Lean 4 modules (`31,893` lines, `1,516,054` B, patched `#43-#45`) + `26` cited Lean files (`18` standalone building cleanly via `lake build`, including `FV1993.lean` + `8` non-building multi-file reference snapshots; `46,795` lines total), `1,914` syntactic `theorem`/`lemma` declarations (`1,897` active), `4,570` kernel theorem constants across `71` built targets (`lake build` emits `186` Mathlib module-system advisory hints, `consider adding module`), `196/196` mutations (historical/unshipped suite)**; SEC `N-CSR` Broad **`90.32%`** (`10,557/11,688`; Style `76.66%`, `6,693/8,731`; both linkage gates `< 95%`/`< 90%` fail, `overall_pass: false`); `1/8` Manski `[p5, p95]` strictly `< 0` (`broad_bond_only_10Y: [-1.6311, -0.0595]`); `SERIES-FE` tests within-portfolio fee subtraction; `0/296` `N-PORT-P othInd` in cached sample; `claims_registry_v32.json` (`7` active, `132` bindings, `7` negative controls rejected). ([Full explanation](docs/finding-5-verification.html))
+- **`v32.0` anchor:** **`53` core Lean 4 modules (`31,893` lines, `1,516,054` B, patched `#43-#45`) + `26` cited Lean files (`18` standalone building cleanly via `lake build`, including `FV1993.lean` + `8` non-building multi-file reference snapshots; `46,795` lines total), `1,914` syntactic `theorem`/`lemma` declarations (`1,897` active), `4,570` kernel theorem constants across `71` built targets (zero `sorry`), `196/196` mutations (historical/unshipped suite)**; SEC `N-CSR` Broad **`90.32%`** (`10,557/11,688`; Style `76.66%`, `6,693/8,731`; both linkage gates `< 95%`/`< 90%` fail, `overall_pass: false`); `1/8` Manski `[p5, p95]` strictly `< 0` (`broad_bond_only_10Y: [-1.6311, -0.0595]`); `SERIES-FE` tests within-portfolio fee subtraction; `0/296` `N-PORT-P othInd` in cached sample; `claims_registry_v32.json` (`7` active, `132` bindings, `7` negative controls rejected). ([Full explanation](docs/finding-5-verification.html))
 
 ## How the results are verified (in short)
 
@@ -107,7 +108,7 @@ Just like human research, the vast majority of the effort was invisible scaffold
 
 | **19,049 hrs** | **Multi-layer** | **Lean 4** | **9-day sprint** |
 | :---: | :---: | :---: | :---: |
-| Exact total: 19,049 h 34 min of parallel agent-hours | Dozens of research leads coordinating specialist sub-swarms (up to ~300 concurrent agents) | 53 core modules (31,893 lines) + 26 cited files (46,795 total), 1,914 core decls (1,897 active), 0 `sorry` | Continuous Dec 14 to 22 push (4,769+ internal sprint commits; 26 public commits on main) |
+| Exact total: 19,049 h 34 min of parallel agent-hours | Dozens of research leads coordinating specialist sub-swarms (up to ~300 concurrent agents) | 53 core modules (31,893 lines) + 26 cited files (46,795 total), 1,914 core decls (1,897 active), 0 `sorry` | Continuous Dec 14 to 22 push (4,769+ internal sprint commits) |
 
 ## About the author
 
@@ -116,7 +117,6 @@ Just like human research, the vast majority of the effort was invisible scaffold
 Alongside his research in artificial intelligence, Sebastian has a long-standing interest in financial markets and quantitative economics. He has long been fascinated by the Efficient Market Hypothesis, the tension between how fast markets absorb information and what remains fundamentally hard or costly to price, which motivated turning this project into a unified theory with Lean 4 algebraic and finite-state cores.
 
 Contact: `sebastian.sonntag@tuni.fi` · Repository: [sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right)
-
 
 ## Acknowledgements
 
