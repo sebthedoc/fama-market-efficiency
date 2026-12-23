@@ -95,7 +95,7 @@ Just like human research, the vast majority of the effort was invisible scaffold
 
 | **15,769 hrs** | **Multi-layer** | **Lean 4** | **9-day sprint** |
 | :---: | :---: | :---: | :---: |
-| Exact total: 15,769 h 4 min across 3 machines (3,328 h 28 m + 3,537 h 21 m + 8,903 h 15 m) | Dozens of research leads coordinating specialist sub-swarms | 53 modules (52 active), 31,894 lines, 1,920 proofs, 0 `sorry` | Continuous Dec 14 to 22 push (4,769+ git commits) |
+| Exact total: 15,769 h 4 min of parallel agent-hours | Dozens of research leads coordinating specialist sub-swarms | 53 modules (52 active), 31,894 lines, 1,920 proofs, 0 `sorry` | Continuous Dec 14 to 22 push (4,769+ git commits) |
 
 ## About the author
 
