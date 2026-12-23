@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency"
+message: "If you use this monograph, its Lean 4 formalizations, or verification artifacts, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Sonntag
+    given-names: Sebastian
+    email: sebastian.sonntag@tuni.fi
+    affiliation: Tampere University
+version: "v31.5"
+date-released: "2026-12-23"
+repository-code: "https://github.com/sebthedoc/fama-market-efficiency"
+url: "https://github.com/sebthedoc/fama-market-efficiency"
+license: Apache-2.0
+keywords:
+  - market efficiency
+  - information economics
+  - microstructure
+  - Lean 4
+  - interval arithmetic

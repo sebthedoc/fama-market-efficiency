@@ -113,4 +113,10 @@ Alongside his research in artificial intelligence, Sebastian has a long-standing
 
 Contact: `sebastian.sonntag@tuni.fi` · Repository: [sebthedoc/fama-market-efficiency](https://github.com/sebthedoc/fama-market-efficiency)
 
+## License & Citation
+
+- **Code & Lean 4 formalizations (`lean/`, `verification/`):** [Apache License 2.0](LICENSE) (Copyright 2026 Sebastian Sonntag; matches Mathlib4).
+- **Monograph PDFs, docs, and reviews (`monograph/`, `docs/`, `reviews/`, `README.md`):** [CC BY 4.0](LICENSE-DOCS) (Creative Commons Attribution 4.0 International, matching standard arXiv licensing).
+- **Citation:** See [`CITATION.cff`](CITATION.cff) (or use GitHub's *Cite this repository* button).
+
 *`main` starts from a single consolidated public commit chain. Prior development history, internal working files, and earlier draft reports are preserved in a private archive and are not part of the public repository.*
