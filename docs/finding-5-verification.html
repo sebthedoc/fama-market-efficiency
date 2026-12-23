@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Finding 5: Machine-Checked Verification | The Price of Being Right</title>
-  <meta name="description" content="Complete technical chapter on the 53-module Lean 4 verification suite (31,894 lines, 1,920/1,920 declarations audited for axiom dependencies, 196/196 mutations killed), cohort table, #40-#53 module specifications, interval arithmetic discipline, verification boundary, and public retraction ledger.">
+  <meta name="description" content="Complete technical chapter on the 53-module Lean 4 verification suite (31,893 lines, 1,920/1,920 declarations audited for axiom dependencies, 196/196 mutations killed), cohort table, #40-#53 module specifications, interval arithmetic discipline, verification boundary, and public retraction ledger.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,7 +26,7 @@
     <p class="kicker">Core Finding 5 of 5 · <a href="index.html">&larr; Overview</a> · <a href="results-lean.html">Lean 4 Subpage</a></p>
     <h1>Large-scale economic theory can be machine-checked and self-correcting</h1>
     <p class="lead">
-      In a 570-page monograph combining stochastic control, spectral theory, convex duality, interval arithmetic, and econometrics, manual reading alone reliably misses sign slips, omitted hypotheses, and floating-point artifacts. This project demonstrates a four-layer verification protocol culminating in <strong>53 historical standalone Lean&nbsp;4 modules</strong> (52 active, 31,894 lines, 1,920/1,920 declarations audited for axiom dependencies, zero <code>sorry</code>, 196/196 mutation tests killed), strict outward-rounded <code>mpmath.iv</code> enclosures, and a permanent public ledger of retracted intermediate claims.
+      In a 570-page monograph combining stochastic control, spectral theory, convex duality, interval arithmetic, and econometrics, manual reading alone reliably misses sign slips, omitted hypotheses, and floating-point artifacts. This project demonstrates a four-layer verification protocol culminating in <strong>53 historical standalone Lean&nbsp;4 modules</strong> (52 active, 31,893 lines, 1,920/1,920 declarations audited for axiom dependencies, zero <code>sorry</code>, 196/196 mutation tests killed), strict outward-rounded <code>mpmath.iv</code> enclosures, and a permanent public ledger of retracted intermediate claims.
     </p>
 
     <nav class="subnav" aria-label="Core findings">
@@ -57,7 +57,7 @@
         <div class="stat-label">Historical Lean 4 modules (active count)</div>
       </div>
       <div class="stat">
-        <div class="stat-value">31,894</div>
+        <div class="stat-value">31,893</div>
         <div class="stat-label">Total lines (31,433 active; 1,516,054 B)</div>
       </div>
       <div class="stat">
@@ -103,7 +103,7 @@ Build status  : 0 errors, 0 warnings across all 53 standalone modules</div>
           <tr>
             <td><strong>All verified (<code>#1</code>-<code>#53</code>, patched <code>#43</code>-<code>#46</code>)</strong></td>
             <td class="num">53</td>
-            <td class="num">31,894</td>
+            <td class="num">31,893</td>
             <td class="num">1,516,054</td>
             <td class="num">1,920</td>
             <td><span class="badge badge-ok">1,920 / 1,920 (100.0%)</span></td>
@@ -296,7 +296,7 @@ Build status  : 0 errors, 0 warnings across all 53 standalone modules</div>
           <tr>
             <td>Naive 1-pole stealth benchmark (<code>0.40</code> / <code>2.81</code>)</td>
             <td>Omitted multi-pole <em>H</em><sup>2</sup> and nonlinear odd-Hermite deviations</td>
-            <td><code>z<sub>B</sub><sup>*</sup> = 7.6436</code>; <code>F<sub>chaos</sub>* &isin; [8.8599, 8.9011]</code></td>
+            <td><code>z<sub>B</sub><sup>*</sup> = 7.6436</code>; <code>F<sub>chaos</sub>* &isin; [8.8598, 8.9012]</code></td>
           </tr>
           <tr>
             <td>Omitted Wiener-chaos terms (wrong-way Jensen bias)</td>

@@ -1,5 +1,5 @@
 name = "fama"
-defaultTargets = ["Fama"]
+defaultTargets = ["Fama", "FamaCited"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,82 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Fama"
+srcDir = "modules"
+roots = [
+  "AstraUnrest00352Core",
+  "AstraUnrest00411Core",
+  "BenchmarkMismatchBias",
+  "BiExpContract",
+  "BlindSpotMinimax",
+  "CoerciveEnergyBall",
+  "CondCrossCov",
+  "ConverseEnvelopeCore",
+  "DgpMatchingGap",
+  "DiscreteVilleThermo",
+  "DuncanKailathCausal",
+  "EndToEndDiscreteMarket",
+  "FiniteHorizonH2",
+  "FiniteHorizonZeroShift",
+  "FiniteTimingSeparation",
+  "FiniteTimingValue",
+  "FullADichotomy",
+  "FullChaosJensen",
+  "G24LegendreCore",
+  "GlobalPhaseBoundary",
+  "H2EllipticalReversal",
+  "H2GlobalMinimax",
+  "HeatNonCommute",
+  "HockeyStickPhase",
+  "KalmanGirsanovQuadBridge",
+  "KernelContinuityCore",
+  "LawIVCapCore",
+  "Lemma34Measure",
+  "LocalFisherDeterrence",
+  "MandateSignReversal",
+  "MurphyDecomposition",
+  "NarrowCBand",
+  "NonGaussianOrderParam",
+  "NovikovTailBound",
+  "OddMinimaxCeiling",
+  "OuterRigidityCore",
+  "PathGatedDichotomy",
+  "PathGatedFinite",
+  "PortableKernelInvariance",
+  "PublicChargeCore",
+  "PurePDClawback",
+  "RationalPartitionG3",
+  "SecondOrderPocket",
+  "SeriesConsistentCancel",
+  "TerminalSpliceCore",
+  "TightFiniteZCore",
+  "TripleCrossCov",
+  "VisibleHJBCoercive",
+  "Wave39UnrestCore",
+  "WhittleKailathChernoff",
+  "WindowCouplingCore",
+  "WindowCouplingV2",
+  "ZakaiTheoremCBridge"
+]
+
+[[lean_lib]]
+name = "FamaCited"
+srcDir = "cited/standalone"
+roots = [
+  "EvidenceDecayCore",
+  "F11ZeroCashTrap",
+  "G24SymmetricBound",
+  "G25AffineDensity",
+  "InvisibleRentCore",
+  "Law2Six",
+  "LawICore",
+  "LawIIFlowBridge",
+  "LawIIICeilingLimit",
+  "LawIIIGeneralN",
+  "LawIIIMixedLimit",
+  "LawIIIMonotonicity",
+  "LawIIIPoisson",
+  "LawIIISPE",
+  "Lemma10Star",
+  "ReversalBasic",
+  "SmallBondRegret"
+]

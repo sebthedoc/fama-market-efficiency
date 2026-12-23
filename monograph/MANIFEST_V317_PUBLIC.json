@@ -1,8 +1,8 @@
 {
-  "edition": "v316",
-  "version_label": "v31.6",
+  "edition": "v317",
+  "version_label": "v31.7",
   "build_date": "2026-12-23",
-  "generated_utc": "2026-12-23T08:03:37.947476+00:00",
+  "generated_utc": "2026-12-23T08:47:11.183780+00:00",
   "note": "Public release manifest. Only the three files listed under public_files are shipped directly in monograph/. Build inputs, standalone intermediate PDFs, and extracted text digests are separated under private_build_provenance.",
   "framing": "ONE unified open monograph (GitHub + arXiv; zero journal-paper splitting)",
   "human_ref": 0,
@@ -11,8 +11,8 @@
   "pages": {
     "cover": 1,
     "part1": 183,
-    "part2": 386,
-    "unified_total": 570
+    "part2": 391,
+    "unified_total": 575
   },
   "cover_bbox_xmax_pt": 554.9,
   "cover_bbox_limit_pt": 560.0,
@@ -21,7 +21,9 @@
   "tarball_check": {
     "members": 2,
     "dot_underscore": 0,
-    "pax_headers": 0
+    "pax_headers": 0,
+    "users_path": 0,
+    "file_url": 0
   },
   "part2_text_checks": {
     "pipe4": 0,
@@ -39,17 +41,28 @@
     "finnish_stopwords": 0,
     "glued_12dec_columns": 0
   },
+  "v317_patches": [
+    "Astra P0 #1: Theorem A.1 (A4) & item 2 explicit integrability E int_0^H |x_t p_t| dt < inf and F_t^pub = F_t^Q v F_t^U conditioning",
+    "Fable P0 F1 (DO_NOT_WEAKEN): Self-contained Disclosure Reversal Addendum (Theorems DR0-DR6) in Section 45 (+2/3 unattained supremum at finite Delta > 0 under observed pure entry; limsup = 1/3 as k -> 0; vanishes under symmetric mixed entry)",
+    "Astra #2: Law III Agg_n = n*pi_n aggregate profit descent (not intensity), C_2 domain n >= 2",
+    "Astra #4: Outward-rounded [8.85, 8.91] alongside [8.859884939418731, 8.901141471325144]; r_2 outward-rounded approximation",
+    "Astra #5: N-CEN 90.32% reworded as achieved deterministic coverage under stated zero-heuristic rules (not a global SEC XML ceiling)",
+    "Fable F3: 1/8 Manski [p5, p95] strictly < 0 (broad_bond_only_10Y), overall_pass: false",
+    "Fable F13: H=159 max_outer_D_ub_159_b = +1.03010751307057e-9 > 0 (not certified; does not prove failure)",
+    "Fable F17: T4PP-G1 Ledger v3.2 leads with 93.4827% definite-sign (noting 99.0739% non-OPEN)",
+    "Fable F15: Lean line count updated 31,894 -> 31,893"
+  ],
   "public_files": {
-    "monograph/the-price-of-being-right-v31.6.pdf": {
-      "bytes": 5344025,
-      "pages": 570,
-      "sha256": "3fd675764944f08e9a4448ab45c0bea427217d108f7334959e9cb519ddab0ecd"
+    "monograph/the-price-of-being-right-v31.7.pdf": {
+      "bytes": 5441770,
+      "pages": 575,
+      "sha256": "1e5be795fc800b5315095c17b67da29831b4da360baccde52411407a722b9cdc"
     },
     "monograph/arxiv-clean-src.tar.gz": {
       "bytes": 265782,
       "sha256": "3fb1f47587ec497c48e59b122bd71e4adc44a87747b80a65356e4012da5be24e"
     },
-    "monograph/MANIFEST_V316_PUBLIC.json": {
+    "monograph/MANIFEST_V317_PUBLIC.json": {
       "note": "This manifest file (self-hash omitted)."
     }
   },
@@ -75,15 +88,15 @@
   "private_build_provenance": {
     "note": "Private build-machine inputs and intermediate artifacts NOT shipped inside monograph/.",
     "bibliography": {
-      "merged_bib": "wave154-v316-build/_work/merged_v316.bib",
+      "merged_bib": "wave158-v317-build/_work/merged_v317.bib",
       "unique_keys": 154,
       "duplicates_removed": 0
     },
     "inputs": {
-      "base_md": "wave154-v316-build/part2_v31_base.md",
-      "base_md_sha256": "c1871881391640178d5a9d50270217905a2e8b6d0eb21ce1cac340aba53b7c5f",
-      "cover_tex": "wave154-v316-build/cover_v31_final.tex",
-      "cover_tex_sha256": "74ac82f9d34d420b651ded22b582dd36f4135f51d8500b6070c5d8db62a49872",
+      "base_md": "wave158-v317-build/part2_v31_base.md",
+      "base_md_sha256": "cbaf535cea7a38bcc0ae4855e9a6e518c220dbbb4142ef8640c471fbfa50dde9",
+      "cover_tex": "wave158-v317-build/cover_v31_final.tex",
+      "cover_tex_sha256": "ab899f63e2425d470b726b425dd1c71592c4c1e3134f6f4ec7061212e7de8f26",
       "deltas": [
         {
           "path": "wave80-v27-biexp-delta/V27_WAVE60_BIEXP_DELTA.md",
@@ -181,65 +194,74 @@
           "sha256": "bc906bfc0247e693970f051d8b543ba5e4c26fc4a68717cd2a25310be57204ff"
         },
         {
-          "path": "wave154-v316-build/V31_T4P_DICHOTOMY_AND_NARROWC_DELTA.md",
+          "path": "wave158-v317-build/V31_T4P_DICHOTOMY_AND_NARROWC_DELTA.md",
           "bytes": 4285,
           "sha256": "49d1d8cb8b74f3d1dba1e4a5210a81ccb650993e1d968c5f6bb763853a293cd0"
         },
         {
-          "path": "wave154-v316-build/V31_T4P_H2_FINITEH_AND_G3_FINAL_DELTA.md",
-          "bytes": 4344,
-          "sha256": "a623e8ced0e65126228853ae24d5bb4580295c1abc4f63bf7ad1b72a30262cc6"
+          "path": "wave158-v317-build/V31_T4P_H2_FINITEH_AND_G3_FINAL_DELTA.md",
+          "bytes": 4342,
+          "sha256": "677028e5671d202b7ff33f3dae379d318df48a6250aa22a7cbc5507c745babcf"
         },
         {
-          "path": "wave154-v316-build/V31_T4P_CHAOS_IV_DELTA.md",
-          "bytes": 2525,
-          "sha256": "a458b0fadd0e3b17cd634c1712481f46b1f16deba7ea055331b699a967fda689"
+          "path": "wave158-v317-build/V31_T4P_CHAOS_IV_DELTA.md",
+          "bytes": 2558,
+          "sha256": "b414a03487b53a916755d8737ea04751ef81c4114ba934d8236baa70a125ec83"
         },
         {
-          "path": "wave154-v316-build/V31_T4PP_NCSR_205_DELTA.md",
-          "bytes": 4472,
-          "sha256": "75a8a1c3140ae5871320433456e503781e51a705b1de9d6a148ff4af6729c490"
+          "path": "wave158-v317-build/V31_T4PP_NCSR_205_DELTA.md",
+          "bytes": 4531,
+          "sha256": "c29be4ad2d5f40dbd62cd8dae2efced4a52b0fbcf78209dd497b3be456b4fc5e"
         },
         {
-          "path": "wave154-v316-build/V31_T4PP_DGP_CTFILTER_PORTABLE_KS_DELTA_final.md",
+          "path": "wave158-v317-build/V31_T4PP_DGP_CTFILTER_PORTABLE_KS_DELTA_final.md",
           "bytes": 4927,
-          "sha256": "678d0374410a91bbd332c763c8eb399d14c3bcfcbc7a2b7f7f5350582b96f820"
+          "sha256": "158f965a17fb1241bbf87f83300b2f7231d198376586ddd4aad44776cca32e8c"
         },
         {
-          "path": "wave154-v316-build/V31_LEAN_45_DELTA_fixed.md",
+          "path": "wave158-v317-build/V31_LEAN_45_DELTA_fixed.md",
           "bytes": 2041,
           "sha256": "efe0adb328c0e16616631dc98a4a7a746c4f086519ec406928e8628979b14e6f"
         },
         {
-          "path": "wave154-v316-build/V31_FINAL_W125_DELTA.md",
-          "bytes": 24617,
-          "sha256": "61a1e0c525ad1a24bd88a5bda7cc1fcb2ea76afe9f9038ae91a39a7479235d6d"
+          "path": "wave158-v317-build/V31_FINAL_W125_DELTA.md",
+          "bytes": 25804,
+          "sha256": "637195e5cf53e2e6794c796460336018b0fa97f92880d643c7337535f38aa92d"
+        },
+        {
+          "path": "wave158-v317-build/V317_DISCLOSURE_REVERSAL_ADDENDUM.md",
+          "bytes": 52313,
+          "sha256": "044d660a61909e204d64de0912edbc8dc922216b7344673ae313864ef1399ce2"
         }
       ]
     },
     "intermediate_files": {
-      "umbrella-astra-v316-2026-12-23.pdf": {
-        "bytes": 5344025,
-        "pages": 570,
-        "sha256": "3fd675764944f08e9a4448ab45c0bea427217d108f7334959e9cb519ddab0ecd"
+      "umbrella-astra-v317-2026-12-23.pdf": {
+        "bytes": 5441770,
+        "pages": 575,
+        "sha256": "1e5be795fc800b5315095c17b67da29831b4da360baccde52411407a722b9cdc"
       },
-      "umbrella-arxiv-clean-v316-2026-12-23.pdf": {
+      "umbrella-arxiv-clean-v317-2026-12-23.pdf": {
         "bytes": 1647271,
         "pages": 183,
         "sha256": "d81a0a90086dd2d66113283d92218ad21b617a2c6d98f87833a69675343b4b18"
       },
-      "umbrella-astra-v316-part2-standalone.pdf": {
-        "bytes": 3070024,
-        "pages": 386,
-        "sha256": "ef8f782b0419c958d8d33cd20f66f0f86d90a2cec47e7e0f11763ea9413a4e7d"
+      "umbrella-astra-v317-part2-standalone.pdf": {
+        "bytes": 3147343,
+        "pages": 391,
+        "sha256": "87af16c68339cc444ae7b30d80f6f553a90d93548f8707401fb44f41b77c69b8"
       },
-      "txt/p1_v316.txt": {
+      "arxiv-clean-src.tar.gz": {
+        "bytes": 265782,
+        "sha256": "3fb1f47587ec497c48e59b122bd71e4adc44a87747b80a65356e4012da5be24e"
+      },
+      "txt/p1_v317.txt": {
         "bytes": 608447,
         "sha256": "b541cc410341edcc6645727562a62a6f42f9293f91944f1524618a59998a764c"
       },
-      "txt/p2_v316.txt": {
-        "bytes": 1894661,
-        "sha256": "e63bf6e91d11733717af642127401dad7f051bde9a830bb8b976b36e70c4e759"
+      "txt/p2_v317.txt": {
+        "bytes": 1954565,
+        "sha256": "32b5e5d6273320af4494dea2e336b0390bae2099ead3021a72350dcfe0f71e76"
       }
     }
   }

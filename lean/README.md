@@ -1,6 +1,15 @@
 # Lean 4 Formalization (`lean/`)
 
-All 53 Lean 4 modules under `modules/` target `leanprover/lean4:v4.36.0` (see `lean-toolchain`) and the pinned Mathlib revision in `lake-manifest.json` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, `inputRev = "v4.36.0"`).
+All Lean 4 files in this directory target `leanprover/lean4:v4.36.0` (see `lean-toolchain`) and the pinned Mathlib revision in `lake-manifest.json` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, `inputRev = "v4.36.0"`).
+
+## Layout and Counts
+
+| Directory | Library Target | Files | Lines | Bytes | Notes |
+| --- | --- | ---: | ---: | ---: | --- |
+| `modules/` | `Fama` | 53 | 31,893 | 1,516,054 | Core standalone modules (`#1`-`#53`; `#43`-`#45` patched). Zero `sorry`/`admit`/`axiom`/`native_decide`. |
+| `cited/standalone/` | `FamaCited` | 17 | 10,562 | 497,409 | 16 additional Mathlib-only modules cited in the monograph plus `ReversalBasic.lean` (disclosure reversal `f_1` core). Zero `sorry`/`admit`/`axiom`/`native_decide`. |
+| `cited/multifile/` | *(reference snapshot)* | 8 | 4,236 | 209,631 | 8 cited modules that import upstream `Fama.*` modules from the full private library. Zero `sorry`/`admit`/`axiom`/`native_decide`; not in `defaultTargets`. |
+| **Total** | | **78** | **46,691** | **2,223,094** | All 70 standalone modules (`Fama` + `FamaCited`) build cleanly via `lake build`. |
 
 ## Setup and Verification
 
@@ -10,20 +19,29 @@ From inside `lean/`:
 # Fetch prebuilt Mathlib oleans matching lake-manifest.json
 lake exe cache get
 
-# Type-check any individual module under modules/
-lake env lean modules/<file>.lean
-```
+# Build all 70 standalone modules (53 core + 17 cited standalone)
+lake build
 
-For example:
-
-```bash
+# Type-check any individual standalone module
 lake env lean modules/RationalPartitionG3.lean
-lake env lean modules/FullADichotomy.lean
-lake env lean modules/FiniteHorizonZeroShift.lean
-lake env lean modules/DuncanKailathCausal.lean
+lake env lean cited/standalone/LawICore.lean
+lake env lean cited/standalone/ReversalBasic.lean
 ```
 
-> Note: `modules/` contains the 53 standalone formalization files (`1,516,054` bytes total). Modules #43–#45 (`FullADichotomy.lean`, `FiniteHorizonZeroShift.lean`, `DuncanKailathCausal.lean`) are the patched versions.
+## Multi-file Cited Modules (`cited/multifile/`)
+
+The 8 files under `cited/multifile/` are preserved verbatim from the full development library so that every cited theorem file is inspectable in the public snapshot. Each compiled with exit code 0 on Lean 4.36.0 against the full upstream `Fama.*` tree (with 0 `sorry`, 0 `admit`, 0 `axiom`, 0 `native_decide`). They are excluded from `defaultTargets` because the following internal `Fama.*` imports are not bundled in this public snapshot:
+
+- `cited/multifile/M5/BandThmAKalmanFam.lean` imports `Fama.M5.BandThmAKalman2`
+- `cited/multifile/M5/SpectralGap.lean` imports `Fama.M5.ThmQpp`
+- `cited/multifile/Theorem2.lean` imports `Fama.Gap`
+- `cited/multifile/ThmJ/Cap.lean` imports `Fama.ThmJ.{Base, Equilibrium, Limit, Lemma3, Staircase, Phi, Mandate, MandateUniq}`
+- `cited/multifile/ThmJ/G2TopoFree.lean` imports `Fama.M5.G2Sandwich`, `Fama.ThmJ.{G2Branch, G2Branch2, G2Topo, G2TopoN, G2TopoEq, G2TopoSphere}`
+- `cited/multifile/ThmJ/G2TopoSharp.lean` imports `Fama.M5.G2Sandwich`, `Fama.ThmJ.{G2Branch, G2Branch2, G2Topo, G2TopoN, G2TopoEq, G2TopoSphere, G2TopoFree}`
+- `cited/multifile/ThmJ/KyleEquilibrium.lean` imports `Fama.ThmJ.BackOptimality`
+- `cited/multifile/ThmJ/KyleLimit.lean` imports `Fama.ThmJ.KyleEquilibrium`
+
+Two other `.lean` strings appearing in the v31.6 PDF text are not standalone project files: `Real.lean` (a Mathlib file path) and `maxiLawICore.lean` (a PDF two-column extraction merge adjacent to `LawICore.lean`). The ephemeral negative mutation-test file `w56_fd_mut_30b9x4uj.lean` is intentionally not shipped.
 
 ## Exact Rational Partition Check (G3)
 

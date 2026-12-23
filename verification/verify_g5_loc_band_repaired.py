@@ -923,7 +923,8 @@ def main():
                 "pass": box_ok,
             })
         all_ok = (n_pass == n_boxes)
-        print(f"  [{name}] {n_pass}/{n_boxes} contiguous rational boxes PASS | worst dUB/eps.hi = {nstr_ceil(worst_dUB_pe_hi, 12)}")
+        band_status = "CERTIFIED_PASS" if all_ok else "NOT_CERTIFIED_AS_SHIPPED"
+        print(f"  [{name}] {band_status} | {n_pass}/{n_boxes} contiguous rational boxes PASS | worst dUB/eps.hi = {nstr_ceil(worst_dUB_pe_hi, 12)}")
         return {
             "band_lo_rat": f"{q_lo.numerator}/{q_lo.denominator}",
             "band_hi_rat": f"{q_hi.numerator}/{q_hi.denominator}",
@@ -973,13 +974,15 @@ def main():
         mp.iv.mpf("0"),
         require_all_pass=False,
     )
-    band_r1["status"] = "CONDITIONAL_ON_W97_TW35"
-    band_r1["unconditional_status"] = "CONDITIONAL_ON_W97_TW35"
+    band_r1["status"] = "NOT_CERTIFIED_AS_SHIPPED"
+    band_r1["unconditional_status"] = "NOT_CERTIFIED_AS_SHIPPED"
+    band_r1["conditional_premise"] = "CONDITIONAL_ON_W97_TW35"
     band_r1["qualifier"] = (
-        "Conditional on Wave-97 Tw=3.5s unproved non-Gaussian closed-loop tail decay weight "
-        "e_tail_factor_35 = exp(-2*alpha_e*Tw)/alpha_e and T_half=Tw=3.5s premise; "
-        "NOT an unconditional CERTIFIED_PASS. Under the repaired open-loop L_off=26.0 canonical-Q "
-        "washout bound, Regime I does NOT pass unconditionally."
+        "NOT_CERTIFIED_AS_SHIPPED: Even with the Wave-97 Tw=3.5s unproved non-Gaussian closed-loop "
+        "tail decay weight e_tail_factor_35 = exp(-2*alpha_e*Tw)/alpha_e and T_half=Tw=3.5s premise "
+        "applied, Regime I passes 0/20 boxes under the repaired open-loop L_off=26.0 canonical-Q "
+        "washout bound (worst dUB/eps.hi > 0). Reported strictly as a non-certified diagnostic; "
+        "only Regime II is an unconditional CERTIFIED_PASS."
     )
 
     elapsed = round(time.time() - t0, 4)
@@ -987,9 +990,12 @@ def main():
         "task": "wave143-g5-patch-and-registry",
         "repaired_from": "wave130-g5-loc-band/verify_g5_loc_band.py",
         "repair_basis": "wave135-carbon-v313-audit (M1, M2, P2-G5-3)",
-        "status": "CERTIFIED_PASS",
-        "regime_II_status": "UNCONDITIONAL CERTIFIED_PASS",
-        "regime_I_status": "CONDITIONAL_ON_W97_TW35",
+        "status": "CERTIFIED_PASS_REGIME_II_ONLY",
+        "overall_all_regimes_pass": bool(band_r2["all_boxes_pass"] and band_r1["all_boxes_pass"]),
+        "regime_II_status": "CERTIFIED_PASS",
+        "regime_II_unconditional_status": "UNCONDITIONAL",
+        "regime_I_status": "NOT_CERTIFIED_AS_SHIPPED",
+        "regime_I_conditional_premise": "CONDITIONAL_ON_W97_TW35",
         "dps_mp": 125,
         "dps_iv": 90,
         "workers": WORKERS,
@@ -1041,6 +1047,10 @@ def main():
         },
         "elapsed_s": elapsed,
     }
+    print(
+        f"  Summary: Regime II = {band_r2['status']} ({band_r2['n_boxes_pass']}/{band_r2['n_boxes']} boxes < 0, unconditional) | "
+        f"Regime I = {band_r1['status']} ({band_r1['n_boxes_pass']}/{band_r1['n_boxes']} boxes < 0)"
+    )
     if args.json_out and not args.no_write:
         with open(args.json_out, "w", encoding="utf-8") as fh:
             json.dump(payload, fh, indent=2)

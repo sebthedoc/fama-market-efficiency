@@ -31,7 +31,7 @@
     <p class="kicker">Open Research Ladder &amp; Binary Progress Scorecard</p>
     <h1>From Proved Theorem to Portable Law</h1>
     <p class="lead">
-      <strong>AI-referee standing (<code>v27/v28</code>: Tier&nbsp;4; <code>v31/v31.3</code>: <code>READY_WITH_MINOR_FIXES</code>; zero human referee):</strong> a unified, machine-verified quantitative theory of the limits of market efficiency backed by <strong>53 standalone Lean&nbsp;4 modules written</strong> (52 active in the build, <strong>31,894 total lines</strong>, <strong>1,920/1,920</strong> declarations audited for axiom dependencies, <strong>196/196</strong> mutations killed, zero <code>sorry</code>), outward-rounded <code>mpmath.iv</code> interval arithmetic, and three real-world market tests. This page lays out the two harder tiers we are actively working toward, <strong>Tier&nbsp;4+ (&ldquo;No Loopholes&rdquo;)</strong> and <strong>Tier&nbsp;4++ (&ldquo;A Portable Law Like Black-Scholes&rdquo;)</strong>: with a strict binary scorecard of what passes, what is partially closed, and what remains open.
+      <strong>AI-referee standing (<code>v27/v28</code>: Tier&nbsp;4; <code>v31/v31.3</code>: <code>READY_WITH_MINOR_FIXES</code>; zero human referee):</strong> a unified, machine-verified quantitative theory of the limits of market efficiency backed by <strong>53 standalone Lean&nbsp;4 modules written</strong> (52 active in the build, <strong>31,893 total lines</strong>, <strong>1,920/1,920</strong> declarations audited for axiom dependencies, <strong>196/196</strong> mutations killed, zero <code>sorry</code>), outward-rounded <code>mpmath.iv</code> interval arithmetic, and three real-world market tests. This page lays out the two harder tiers we are actively working toward, <strong>Tier&nbsp;4+ (&ldquo;No Loopholes&rdquo;)</strong> and <strong>Tier&nbsp;4++ (&ldquo;A Portable Law Like Black-Scholes&rdquo;)</strong>: with a strict binary scorecard of what passes, what is partially closed, and what remains open.
     </p>
     <p class="hero-meta">
       <strong>Current standing:</strong> AI-graded Tier&nbsp;4 on v27/v28; v31/v31.3 audits <code>READY_WITH_MINOR_FIXES</code> (v31.5, 570&nbsp;pp.) &middot;
@@ -55,7 +55,7 @@
       </div>
       <div class="stat">
         <div class="stat-value">53 modules</div>
-        <div class="stat-label">31,894 Lean 4 lines &middot; 1,920/1,920 axioms &middot; 196/196 muts</div>
+        <div class="stat-label">31,893 Lean 4 lines &middot; 1,920/1,920 axioms &middot; 196/196 muts</div>
       </div>
       <div class="stat">
         <div class="stat-value">H<sub>0</sub>* = 160</div>
@@ -81,7 +81,7 @@
         </div>
         <div>
           <div class="claim-label now">What it means in market theory</div>
-          <p>A unified quantitative monograph (v31.5: <strong>570&nbsp;pp.</strong>, 154 unique refs) backed by <strong>53 Lean&nbsp;4 modules</strong> (52 active, <strong>31,894 lines</strong>, <strong>1,920 proofs</strong>, 0 <code>sorry</code>, <strong>196/196</strong> mutations killed), 50&ndash;90 digit outward-rounded <code>mpmath.iv</code> certificates, and empirical checks across Kalshi, Polymarket, and 205 SEC <code>N-CSR</code> trusts, with narrow assumptions and open gaps disclosed honestly.</p>
+          <p>A unified quantitative monograph (v31.5: <strong>570&nbsp;pp.</strong>, 154 unique refs) backed by <strong>53 Lean&nbsp;4 modules</strong> (52 active, <strong>31,893 lines</strong>, <strong>1,920 proofs</strong>, 0 <code>sorry</code>, <strong>196/196</strong> mutations killed), 50&ndash;90 digit outward-rounded <code>mpmath.iv</code> certificates, and empirical checks across Kalshi, Polymarket, and 205 SEC <code>N-CSR</code> trusts, with narrow assumptions and open gaps disclosed honestly.</p>
         </div>
       </div>
     </div>
@@ -144,7 +144,7 @@
             <td><strong><code>T4P-G2</code></strong></td>
             <td><strong>Nonlinear / Wiener-chaos lower bounds</strong><br>Certify higher-order stealth attacks in outward-rounded arithmetic, including finite amplitude.</td>
             <td><span class="badge badge-ok">2/3 + Hotfix 0 PASS</span><br><span class="badge badge-open">FULL-TAPE OPEN</span></td>
-            <td><strong>2/3 + Hotfix&nbsp;0 PASS (scoped <code>[0, 1]</code> 2-sided; cold-start full-tape <code>[OPEN]</code>; <code>dps=60/65</code>):</strong> (1)&nbsp;<code>tanh(0.30)</code> in <code>[7.7693935552, 7.7734766866]</code> (69,264 leaves, clears prior benchmark by <code>+0.000691</code>); (2)&nbsp;<code>F<sub>chaos</sub>*</code> 2D Krawczyk in <code>[8.8598849394, 8.9011414713]</code> (width <code>0.041257 &le; 0.05</code>, 60,324 leaves, <code>&rho;<sub>final</sub>&nbsp;=&nbsp;0.6602</code>); (3)&nbsp;<strong><code>T4P-G2(1)</code> localized <code>[0, 1]</code> stationary two-sided impulse (<code>fin_amp</code> Hotfix&nbsp;0, double-independently audited at <code>dps=65</code>):</strong> <strong><code>z<sub>fin</sub>.a = 7.64367770 &gt; z<sub>B</sub>* = 7.64361910</code></strong> (strict margin <strong><code>+5.860e-5</code></strong> after restoring the exact <em>O</em>(&epsilon;<sub>lin</sub><sup>2</sup>) LQR concavity loss and exact <em>L</em><sup>2</sup> Cauchy&ndash;Schwarz cross-cost, plus <code>(1+t)</code> Chernoff lower tail; <code>1,154</code> leaves at <code>&epsilon;<sub>lin</sub>=1.5e-6, &epsilon;<sub>ch</sub>=&minus;1e-7</code>; Novikov verified). Cold-start full-tape <code>(Q<sub>[0,H]</sub>, M<sub>S</sub>)</code> finite-amplitude nonlinear LB remains <code>[OPEN]</code>.</td>
+            <td><strong>2/3 + Hotfix&nbsp;0 PASS (scoped <code>[0, 1]</code> 2-sided; cold-start full-tape <code>[OPEN]</code>; <code>dps=60/65</code>):</strong> (1)&nbsp;<code>tanh(0.30)</code> in <code>[7.7693935552, 7.7734766866]</code> (69,264 leaves, clears prior benchmark by <code>+0.000691</code>); (2)&nbsp;<code>F<sub>chaos</sub>*</code> 2D Krawczyk in <code>[8.8598849394, 8.9011414714]</code> (width <code>0.041257 &le; 0.05</code>, 60,324 leaves, <code>&rho;<sub>final</sub>&nbsp;=&nbsp;0.6602</code>); (3)&nbsp;<strong><code>T4P-G2(1)</code> localized <code>[0, 1]</code> stationary two-sided impulse (<code>fin_amp</code> Hotfix&nbsp;0, double-independently audited at <code>dps=65</code>):</strong> <strong><code>z<sub>fin</sub>.a = 7.64367770 &gt; z<sub>B</sub>* = 7.64361910</code></strong> (strict margin <strong><code>+5.860e-5</code></strong> after restoring the exact <em>O</em>(&epsilon;<sub>lin</sub><sup>2</sup>) LQR concavity loss and exact <em>L</em><sup>2</sup> Cauchy&ndash;Schwarz cross-cost, plus <code>(1+t)</code> Chernoff lower tail; <code>1,154</code> leaves at <code>&epsilon;<sub>lin</sub>=1.5e-6, &epsilon;<sub>ch</sub>=&minus;1e-7</code>; Novikov verified). Cold-start full-tape <code>(Q<sub>[0,H]</sub>, M<sub>S</sub>)</code> finite-amplitude nonlinear LB remains <code>[OPEN]</code>.</td>
           </tr>
           <tr>
             <td><strong><code>T4P-G3</code></strong></td>
@@ -226,7 +226,7 @@
 
     <div class="mono-block">Lean 4 Combined Baseline (#1–#53, v4.36.0, incl. patched #43–#46):
   Modules:   53 standalone (#1–#42 baseline + patched #43–#46 + #47–#53)
-  Size:      31,894 lines (1,516,054 bytes; 52 active: 31,433 lines)
+  Size:      31,893 lines (1,516,054 bytes; 52 active: 31,433 lines)
   Proofs:    1,920 / 1,920 (100.0%) #print axioms strictly subset of {propext, Classical.choice, Quot.sound}
   Mutations: 196 / 196 killed (#46: 6/6, #48: 6/6, #49: 7/7, #50: 7/7, #51: 6/6, #52: 6/6, #53: 7/7 + 6/6 Py G3) · Forbidden tokens: 0 · Compile err/warn: 0/0</div>
 
@@ -238,7 +238,7 @@
       </p>
 
       <div class="notice" role="note">
-        <strong>Non-financial-advice disclaimer &amp; epistemic standing:</strong> Academic synthesis of proved theorems, outward-rounded <code>mpmath.iv</code> certificates, and audited public filings (23&nbsp;Dec&nbsp;2026). Nothing here constitutes financial, investment, legal, tax, or fiduciary advice. <strong>Tier&nbsp;4 was assigned by AI referee models on v27/v28</strong> (pre-canonical audits by Carbon on v31 and Fable&nbsp;5.2 on v31.3 both returned <code>READY_WITH_MINOR_FIXES</code>; v31.5 canonical round pending; zero human referee reports; v31.5, 570&nbsp;pp., <strong>53 Lean&nbsp;4 modules</strong>, 52 active, 31,894 lines, <strong>1,920/1,920 declarations axiom-audited</strong>, <strong>196/196 mutations killed</strong>, 0&nbsp;<code>sorry</code>); <strong>Tier&nbsp;4+ and Tier&nbsp;4++ are NOT yet achieved</strong>, with open items marked <span class="badge badge-open">OPEN</span> or <span class="badge badge-bad">FAIL</span>.
+        <strong>Non-financial-advice disclaimer &amp; epistemic standing:</strong> Academic synthesis of proved theorems, outward-rounded <code>mpmath.iv</code> certificates, and audited public filings (23&nbsp;Dec&nbsp;2026). Nothing here constitutes financial, investment, legal, tax, or fiduciary advice. <strong>Tier&nbsp;4 was assigned by AI referee models on v27/v28</strong> (pre-canonical audits by Carbon on v31 and Fable&nbsp;5.2 on v31.3 both returned <code>READY_WITH_MINOR_FIXES</code>; v31.5 canonical round pending; zero human referee reports; v31.5, 570&nbsp;pp., <strong>53 Lean&nbsp;4 modules</strong>, 52 active, 31,893 lines, <strong>1,920/1,920 declarations axiom-audited</strong>, <strong>196/196 mutations killed</strong>, 0&nbsp;<code>sorry</code>); <strong>Tier&nbsp;4+ and Tier&nbsp;4++ are NOT yet achieved</strong>, with open items marked <span class="badge badge-open">OPEN</span> or <span class="badge badge-bad">FAIL</span>.
       </div>
 
       <div class="stat-row">
@@ -369,7 +369,7 @@
       <div class="claim-card">
         <div class="claim-title">For Regulators &amp; Enforcement</div>
         <p style="margin:0; font-size:0.95rem;">
-          <strong>Why cash caps fail &amp; why monitoring beats rare extremes.</strong> Under limited liability, blocking multi-pole linear-Gaussian deviations at Witness&nbsp;5 requires tail multipliers <code>z<sub>B</sub>* = 7.6436</code> (<code>z<sub>B</sub>*/B &approx; 109.7</code>, trigger probability <code>p<sub>0</sub> = 0.0091</code>), and even higher under nonlinear attacks (<code>[7.7693, 7.7735]</code> and <code>[8.8599, 8.9011]</code>). Knowing when bounded cash fines succeed vs. when non-pecuniary sanctions or active enforcement are structurally required replaces guesswork with arithmetic.
+          <strong>Why cash caps fail &amp; why monitoring beats rare extremes.</strong> Under limited liability, blocking multi-pole linear-Gaussian deviations at Witness&nbsp;5 requires tail multipliers <code>z<sub>B</sub>* = 7.6436</code> (<code>z<sub>B</sub>*/B &approx; 109.7</code>, trigger probability <code>p<sub>0</sub> = 0.0091</code>), and even higher under nonlinear attacks (<code>[7.7693, 7.7735]</code> and <code>[8.8598, 8.9012]</code>). Knowing when bounded cash fines succeed vs. when non-pecuniary sanctions or active enforcement are structurally required replaces guesswork with arithmetic.
         </p>
       </div>
       <div class="claim-card">
