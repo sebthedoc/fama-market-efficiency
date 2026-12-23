@@ -6,7 +6,7 @@ For more than fifty years, financial economics has rested on two foundational pi
 
 *The Price of Being Right* builds directly on both foundations to develop a **unified, quantitative theory** of the limits of market efficiency, presented as an open **570-page monograph** (154 unique references), backed by **53 Lean 4 modules** (31,894 historical lines, 1,920 machine-checked theorems & lemmas, zero `sorry`), outward-rounded interval arithmetic, and evidence from three real-world market settings alongside 120 verified empirical and foundational studies.
 
-> **Download Monograph PDF (v31.5, 570 pp.):** [`./monograph-v315.pdf`](./monograph-v315.pdf)
+> **Download Monograph PDF (v31.5, 570 pp.):** [`./the-price-of-being-right-v31.5.pdf`](./the-price-of-being-right-v31.5.pdf)
 >
 > **arXiv Preprint:** Forthcoming; the arXiv identifier and link will be added here upon posting.
 
@@ -77,7 +77,7 @@ Key unresolved items remain explicitly open (details on [Main Results](./results
 | **Lean 4 formalizations** | 53 standalone Lean 4 modules (`leanprover/lean4:v4.36.0`), rational partition checker (`lean/check_g3_800_lean.py`), and module #53 audit ledger. |
 | **Verification artifacts** | Shipped JSON/JSONL certificates and checkers in `verification/` (`claims_registry_v32.json`, `validate_claims_registry.py`, `g3_800_canonical_tiles.jsonl`, `g1_ledger_v32.json`, `w120_repro_g2_quadfix.json`, `verify_g5_loc_band_repaired.py`, `w133_ncen_probe.json`). Empirical raw-data and full-pipeline scripts are not yet included in the public snapshot. |
 | **Reviews & prompts** | Canonical `v31.5` referee prompt with SHA-256 digest and archived pre-canonical `v31.3-v31.4` audits (`reviews/precanonical-audits-v313-v314/`). |
-| **Public companion site** | This static, tracker-free companion site of 17 HTML pages (`docs/`) for journalists, economists, and researchers from neighboring fields, including `docs/monograph-v315.pdf`. |
+| **Public companion site** | This static, tracker-free companion site of 17 HTML pages (`docs/`) for journalists, economists, and researchers from neighboring fields, including `docs/the-price-of-being-right-v31.5.pdf`. |
 
 ---
 

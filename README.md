@@ -10,7 +10,7 @@ This theory shows that while perfectly efficient markets cannot exist in reality
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Edition:** `v31.5` (570 pp., 23 December 2026)
-- **Download:** [`monograph/umbrella-astra-v315-2026-12-23.pdf`](monograph/umbrella-astra-v315-2026-12-23.pdf) (also bundled at [`docs/monograph-v315.pdf`](docs/monograph-v315.pdf))
+- **Download:** [`monograph/the-price-of-being-right-v31.5.pdf`](monograph/the-price-of-being-right-v31.5.pdf) (also bundled at [`docs/the-price-of-being-right-v31.5.pdf`](docs/the-price-of-being-right-v31.5.pdf))
 - **Read more:** [Explore the full site](docs/index.html) (covering main results, empirical evidence, methodology, and reviews, tracker-free)
 
 > **Call for Community Review:** This is an open research project with **zero external human peer-referee reports so far** (`[human-ref] = 0`: independent external human peer-referee reports, distinct from Lean 4 checks, numerical certificates, and AI-assisted audits). Mathematicians, financial economists, econometricians, and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/fama-market-efficiency/issues) or at `sebastian.sonntag@tuni.fi`.
@@ -87,11 +87,11 @@ python3 -B verification/verify_g5_loc_band_repaired.py --no-write
 
 | Directory | Contents |
 |---|---|
-| [`monograph/`](monograph/) | Compiled `v31.5` PDFs (`umbrella-astra-v315-2026-12-23.pdf`, 570 pp.; `umbrella-astra-v315-part2-standalone.pdf`, 386 pp.; `umbrella-arxiv-clean-v315-2026-12-23.pdf`, Part I, 183 pp.), Part I LaTeX source archive (`arxiv-clean-src.tar.gz`; Part II source is not yet included), and release manifest (`MANIFEST_V315_PUBLIC.json`). |
+| [`monograph/`](monograph/) | The unified `v31.5` monograph PDF ([`the-price-of-being-right-v31.5.pdf`](monograph/the-price-of-being-right-v31.5.pdf), 570 pp.), LaTeX source archive (`arxiv-clean-src.tar.gz`, Part I source), and release manifest (`MANIFEST_V315_PUBLIC.json`). |
 | [`lean/`](lean/) | All 53 standalone Lean 4 modules (`#1-#53`) under `lean/modules/`, `lakefile.toml`, `lake-manifest.json`, pinned `lean-toolchain` (`leanprover/lean4:v4.36.0`), exact rational partition checker (`check_g3_800_lean.py`), and module #53 audit ledger (`audit_w130_lean53.json`). No `.lake/` build caches are committed. |
 | [`verification/`](verification/) | Shipped JSON/JSONL certificates and checkers (`claims_registry_v32.json`, `validate_claims_registry.py`, `g3_800_canonical_tiles.jsonl`, `w121_g3_800_summary.json`, `g1_ledger_v32.json`, `w120_repro_g2_quadfix.json`, `verify_g5_loc_band_repaired.py`, `w143_g5_loc_band_repaired.json`, `upstream/`, `w133_ncen_probe.json`). Empirical raw-data pipelines are not yet included in the public snapshot. |
 | [`reviews/`](reviews/) | Canonical `v31.5` referee prompt (`prompts/REFEREE_PROMPT_V315.md` with `.sha256`), archived pre-canonical audits (`precanonical-audits-v313-v314/`), and all three `v31.5` referee reports (`v315-canonical-round/`). |
-| [`docs/`](docs/) | Static, tracker-free companion site (`.nojekyll`, CSS, HTML pages, Markdown guides, and bundled `docs/monograph-v315.pdf`). |
+| [`docs/`](docs/) | Static, tracker-free companion site (`.nojekyll`, CSS, HTML pages, Markdown guides, and bundled `docs/the-price-of-being-right-v31.5.pdf`). |
 
 ## How this was done
 
