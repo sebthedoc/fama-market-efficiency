@@ -4,9 +4,11 @@
 
 **From Hypothesis to Quantitative Theory**
 
-For more than fifty years, financial economics has rested on two pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) model of costly information. Grossman and Stiglitz (1980), Kyle (1985, 1989) and Gârleanu and Pedersen (2018) derived closed-form pricing and error formulas inside particular Gaussian equilibrium models. What those models do not supply is a set of bounds that survive a change of model: bounds over arbitrary cancelling contracts, over strategic entry and the timing of trade, over the cost of execution capacity, and over what an outside observer can verify from public order flow.
+For more than fifty years, financial economics has rested on two foundational pillars: Fama's (1970) Efficient Market Hypothesis and Grossman and Stiglitz's (1980) landmark model of costly information. Grossman and Stiglitz (1980), Kyle (1985, 1989), and Gârleanu and Pedersen (2018) derived foundational pricing and error formulas inside specific Gaussian equilibrium models. What remained open was how far such limits hold as quantitative boundaries: across arbitrary cancelling contracts, strategic timing and entry, capacity-cost collapse thresholds, and off-equilibrium order-flow stealth.
 
-This monograph treats the remaining inefficiency as a budget. Price error must stay large enough to pay for the information, the trading capacity and the verification that limit it. Each result is a lower bound that holds in every equilibrium of a stated class of economy.
+If prices cannot be fully informative when information is costly, how inefficient must they be? This monograph gives lower bounds that hold in every equilibrium of a stated class of economy. When traders pay to acquire information, they need a reason to do so: if information is valued only for the trades it supports, what can be earned from price errors must cover what is spent on finding them. This gives a lower bound on residual error.
+
+That residual error persists for structural reasons, not because markets are slowly clearing it out. A moving fundamental observed through channels of finite capacity leaves a positive error floor even when information is free. Informed trading moves prices against the trader and erodes the reward to entry, so that when research is costly, faster trading can leave a single insider in the market and, with a randomly dated announcement, one third of prior uncertainty unresolved. Building on inconspicuous trading in Kyle (1985) and Back (1992), some off-equilibrium strategies with positive rent leave public order flow with exactly the law of pure noise, while evidence from a later mark decays exponentially with the delay. And when spending on rented capacity passes an explicit threshold, a fold bifurcation switches active price discovery off and the pricing error jumps to the uninformed baseline.
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Edition:** `v35.3`, 584 pp.
@@ -25,11 +27,11 @@ This monograph treats the remaining inefficiency as a budget. Price error must s
 
 ## From a famous paradox to quantitative laws
 
-Grossman and Stiglitz (1980) identified a classic paradox: if prices revealed everything, nobody could earn back the cost of the research that makes them revealing, so nobody would do it. When traders pay for information, the value they can extract from price errors has to cover that cost. Under the conditions of Law I, this gives a lower bound on the error that remains.
+Starting from Fama's (1970) Efficient Market Hypothesis, Grossman and Stiglitz (1980) identified a classic paradox: if market prices reflected all information instantaneously, nobody could earn back the cost of doing research, so nobody would do it. In their static CARA-normal model (and in later dynamic or asset-management models such as Kyle 1985, 1989 and Gârleanu and Pedersen 2018), equilibrium error was solved inside specific parametric structures.
 
-The error that remains has identifiable sources. A moving fundamental observed through finite capacity is never tracked exactly. Strategic entry is costly, so faster trading need not drive the error to zero. Execution capacity has a price, and above a spending threshold active price discovery stops. Public order flow can be exactly uninformative about some off-equilibrium deviations, and a later verification mark loses force the longer it is delayed.
+What remained open was a **set of quantitative limit laws across regimes**: lower bounds for equilibria with cancelling contracts under the instrumental-value hypothesis, non-commuting limits when fast trading meets costly strategic entry, capacity-driven cubic scaling and collapse thresholds, and statistical limits on detecting off-equilibrium stealth from public order flow.
 
-> **What remains of the Efficient Market Hypothesis?** Free, instant perfection does not survive. The deeper idea, that remaining inefficiency reflects the real costs of information, capacity, noise and verification, becomes sharper: it can be stated as bounds, each with its own model and assumptions.
+> **What remains of the Efficient Market Hypothesis?** The dogma of free, instant perfection does not survive. Its deeper core, that remaining inefficiency reflects real costs of information, capacity, noise and verification, becomes stronger and sharper. Markets are not magically right: in the economies studied here, they are *at most* as accurate as the resources and incentives sustaining information production allow.
 
 ## Four laws
 
