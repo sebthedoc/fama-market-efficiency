@@ -11,7 +11,7 @@ This theory shows that while perfectly efficient markets cannot exist in reality
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Edition:** `v31.5` (570 pp., 23 December 2026)
 - **Download:** [`monograph/umbrella-astra-v315-2026-12-23.pdf`](monograph/umbrella-astra-v315-2026-12-23.pdf) (also bundled at [`docs/monograph-v315.pdf`](docs/monograph-v315.pdf))
-- **Companion site:** [`docs/index.html`](docs/index.html) (17 HTML pages, tracker-free)
+- **Read more:** [Explore the full site](docs/index.html) (17 pages covering main results, empirical evidence, methodology, and reviews, tracker-free)
 
 > **Call for Community Review:** This is an open research project with **zero external human peer-referee reports so far** (`[human-ref] = 0`: independent external human peer-referee reports, distinct from Lean 4 checks, numerical certificates, and AI-assisted audits). Mathematicians, financial economists, econometricians, and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/fama-market-efficiency/issues) or at `sebastian.sonntag@tuni.fi`.
 
