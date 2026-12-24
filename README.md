@@ -87,34 +87,6 @@ When execution capacity is rented at a constant level in a stationary Gaussian m
 3. **Cube-root scaling, $V_1^3 = V_0^2 V_\infty$.** Here $V_1$ is the error at the peak of the capacity envelope, $V_0$ the uninformed error and $V_\infty$ the competitive floor. A thousandfold reduction of the floor relative to $V_0$ lowers $V_1$ only tenfold.
 4. **Fold bifurcation at $F_c$.** With mean reversion, above the spending threshold $F_c$ no active equilibrium exists and the error returns to $V_0$. The minimum solvent error rises continuously up to the threshold and then jumps. This is a constant-capacity result: committed time-varying capacity keeps $F_c$ and the fold but removes the floor.
 
-## Further results
-
-- New in `v40.0`: no round trips for `N >= 2` on a moving fundamental, so the transition equilibrium exists if and only if the survival-weighted no-trade gap exceeds `2k` (Theorem 7.84, Corollary 7.85).
-- New in `v40.0`: a floor on the surplus of every equilibrium with capacity on demand, and the equilibrium variance floor reduced to a statement about profiles, proved under bounded co-movement ratios (Section 10.13).
-- Added in `v39.0`: push decoys with exact Bayesian mixture pricing reach `V <= C F / ln(1/F)` for every `a >= 0`; these are prescribed profiles, and no decoy or silent-state profile is an equilibrium (Section 10.12).
-- Added in `v39.0`: independent private signals at generic costs: an exact `K -> K+1` best-response dimension law, a joint floor, and numerical equilibrium candidates in which the research share has either sign and `N = 4, 5` insiders can earn positive net rent (convergence of the hierarchy observed, not proved; Section 7.14).
-- Added in `v39.0`: the round-trip form is tridiagonal, and `Q <= 0` is proved for every lot-corner transition path and below an explicit capacity threshold for a moving fundamental.
-- Added in `v39.0`: the threshold-ceiling lattice study is complete (11 of 11 runs; floating point).
-- Added in `v38.0`: the transition proposition `jbs:prop:path` is corrected: the round-trip condition `Q <= 0` is necessary and sufficient.
-- Added in `v38.0`: question (O2) has a negative answer under private randomisation, and a rule reading its phase from order flow removes the need for a public burst schedule.
-- Added in `v38.0`: a verification theorem for Law I on access schedules and the sharp constant `K(q) = L(q_min)` for every finite state space (Section 1.7).
-- Added in `v38.0`: independent private signals in closed form on a one-parameter family of costs, and existence for the transition system near the largest capacity rent (Section 7.13).
-- Added in `v38.0`: closed loops without delay for bounded Lipschitz rules, unique in law, as weak solutions (Section 10.10).
-- Added in `v37.0`: in continuous time with power utility and an Ornstein-Uhlenbeck forecast (the Kim-Omberg economy), Law I fails at every horizon when risk aversion exceeds one and the shocks are sufficiently negatively correlated, by up to 2.23 times the quadratic benchmark in the benchmark case.
-- Added in `v37.0`: with a mean-reverting fundamental (`a > 0`) and capacity on demand, public periodic Gaussian bursts leave no positive error floor across all adapted profiles. In `v38.0` a rule that reads its phase from order flow attains the same rate without a public schedule.
-- Added in `v37.0`: the capacity collapse bound follows from the innovations theorem alone for order rules of linear growth, closed loops exist at every reaction delay `tau > 0`, and Lipschitz rules obey a sharp Fisher bound.
-- Added in `v37.0`: the trading-stage gap equation of the batch economy has a monotone left side `D_N`, so its equilibrium is unique; with private own desks, research accounts for 26 to 97 per cent of the excess over the floor (numerical, 25 entry points).
-- Added in `v37.0`: the Poisson-pool price-error floor under hidden entry, `L_inf(1) > 0.611`, is interval-certified (Certificate A.43).
-- A joint budget theorem places research cost, rented capacity and entry in one economy, where the floor strictly exceeds the sum of the single-cost floors.
-- One batch equilibrium with research, capacity, a deadline and free entry is solved in the symmetric linear class. On a grid of 27 parameter points its error is 1.017 to 2.588 times the joint floor (median 1.477), so the floor is not attained. The grid values are numerical, without an interval certificate.
-- The instrumental-value hypothesis of Law I is derived from preferences where it can be, and the cases where it fails are stated (by a factor of 2.20 in a crash-warning example with exponential utility).
-- With capacity rented on demand, the capacity fold persists (for deterministic-shape posteriors, with `k` replaced by `2k/π`) while the competition floor changes.
-- Under hidden entry every equilibrium has a positive price-error floor (0.272 of prior variance when the entry cost equals the profit ceiling).
-- Order flow can be exactly uninformative about off-equilibrium deviations, and delayed verification loses power exponentially in the lag.
-- At the benchmark calibration the long-horizon value of a secret audit date with a single bond is certified to lie in [0.0073977, 0.0109828], a bracket ratio of 1.485x (previously 2.27). The lower end is an interval certificate that takes the two-account bond theorem (Theorem F.49) as given.
-- Exact discrete equilibrium with one insider and a binary value exists in one auction at any public belief, and in two auctions with a position limit in the first.
-- Extensions treat noisy private signals and nonlinear strategies, time-varying capacity, jumps, two delayed marks, and identification from prices and order flow.
-
 ## Scope and open problems
 
 - Uniqueness in the strategic and capacity laws is mainly within linear or affine strategy classes (for one insider it extends to certain smooth Markov pricing rules and discrete-time classes), and the one-insider result requires that entry be publicly observed.
