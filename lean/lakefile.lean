@@ -133,3 +133,11 @@ lean_lib FamaV390 where
     `RoundTripCertificateCore,
     `ReversePinskerBinaryCore,
     `CubicInsiderCapCore]
+
+/-- Two cores added in edition v40.0. Each imports only Mathlib. -/
+@[default_target]
+lean_lib FamaV400 where
+  srcDir := "v400_cores"
+  roots := #[
+    `ReversePinskerSimplexCore,
+    `JacobiLotCornerCore]

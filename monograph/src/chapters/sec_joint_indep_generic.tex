@@ -46,8 +46,11 @@ reduces to an inequality in the trade share \(y_t\) alone
 every solution, for every capacity rent, every number of insiders and
 every batch length (Theorem~\ref{igr:thm:lot}). With a moving
 fundamental it holds below an explicit capacity
-(Proposition~\ref{igr:prop:prim}) and on all 958 random paths computed;
-a proof for all capacities is open.
+(Proposition~\ref{igr:prop:prim}) and on all 958 random paths computed
+here. Section~\ref{mru:sec} shows that this certificate is false on some
+one-insider solutions with a moving fundamental, and proves the weaker
+scalar bound, which suffices, on every solution with two or more
+insiders at every capacity.
 
 \subsection{Independent private signals at generic costs}\label{igr:sec:indep}
 
@@ -705,6 +708,13 @@ Lemma~\ref{igr:lem:L}(ii) and (iii), with
 (G4); for \(N\ge2\) one may use \(\mathcal L_c\ge c\ge c^2\) directly.
 \end{proof}
 
+For \(N\ge2\) the capacity condition of this proposition is not needed
+for the conclusion: every solution is an equilibrium against all orders
+and capacities, at every capacity (Theorem~\ref{mru:thm:N2}). The
+proposition remains the statement about the gap certificate itself, and
+for \(N=1\) its threshold \(y^\circ\) is improved to \(y^\sharp\) in
+Corollary~\ref{mru:cor:N1}.
+
 \begin{remark}[frequent batches]\label{igr:rem:cont}
 In the formal limit \(\Delta\to0\) with capacity \(T\) fixed, the system
 becomes \(\beta=NT(1-\psi)\), \(\lambda=\beta\gamma/\sigma^2\),
@@ -779,11 +789,16 @@ fundamental. The step of the lot proof that fails when \(\iota>0\) is
 persistence: after a violation the gap falls, \(\vartheta_{t+2}\) falls
 with it, and the threshold in (G4) moves in the favourable direction, so
 a single violation is not excluded by that argument. No violation was
-found. Uniqueness of the solution and the club's choice of report quality
+found on the paths of Numerical result~\ref{igr:num:rt}; a one-insider
+solution that violates (G1) at small capacity rent is computed in
+Numerical result~\ref{mru:num:G1}, so for a moving fundamental the gap
+certificate is not a route to a theorem without a capacity condition.
+Uniqueness of the solution and the club's choice of report quality
 along the transition remain open. The inequality
 \(\kappa_t\le\frac14\) held on all computed paths with a margin that can
-be as small as \(10^{-5}\); it is not proved outside the frequent-batch
-limit of Remark~\ref{igr:rem:cont}. The programs and their stored output (353 checks) are distributed with
+be as small as \(10^{-5}\); it is proved for two or more insiders on
+every solution (Theorem~\ref{mru:thm:N2}) and for one insider in the
+ranges of Corollary~\ref{mru:cor:N1}. The programs and their stored output (353 checks) are distributed with
 this edition in
 \nolinkurl{verification/generators/v390_indep_generic_rt}.
 \end{remark}

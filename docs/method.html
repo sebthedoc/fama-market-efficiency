@@ -27,7 +27,7 @@
   <main>
 <p class="kicker">Methodology, infrastructure and verification</p>
 <h1>How It Was Built</h1>
-<p class="lead">A 741-page monograph with a formal development and numerical certificates raises two questions: how was so much research, formalization and auditing coordinated, and why should a sceptical reader trust it? This page answers both and says plainly where the trust should stop.</p>
+<p class="lead">A 769-page monograph with a formal development and numerical certificates raises two questions: how was so much research, formalization and auditing coordinated, and why should a sceptical reader trust it? This page answers both and says plainly where the trust should stop.</p>
 <div class="toc"><p class="toc-title">On this page</p><ol>
 <li><a href="#swarm">The research swarm</a></li>
 <li><a href="#harness">Orchestration harness</a></li>
@@ -39,7 +39,7 @@
 <div class="stat-row">
 <div class="stat"><div class="stat-value">19,049+ hrs</div><div class="stat-label">Parallel agent-hours</div></div>
 <div class="stat"><div class="stat-value">Dec 14 to 23</div><div class="stat-label">Around-the-clock effort, 2026</div></div>
-<div class="stat"><div class="stat-value">131</div><div class="stat-label">Lean 4 modules, 70,301 lines</div></div>
+<div class="stat"><div class="stat-value">133</div><div class="stat-label">Lean 4 modules, 72,953 lines</div></div>
 <div class="stat"><div class="stat-value">0</div><div class="stat-label">External human referee reports</div></div>
 </div>
 
@@ -86,14 +86,14 @@
 <li>Certificate A.43 (hidden-entry constants, including <em>L</em><sub>&infin;</sub>(1) &gt; 0.611): program and output in <code>verification/generators/v370_hidden_poisson/</code>.</li>
 <li>Chapter 3 enclosures: programs for the ratio bound, the Poisson pool and DR6 are included. No program is included for the sixteen-interval bisection of &pi;<sub>1</sub>/&pi;<sub>2</sub>, the six constant orderings of Remark B.5 or the ball-arithmetic count certificates of Appendix I.</li>
 <li>The reproduction programs reuse the numerical routines of the original generators, so they are not independent implementations. They certify numerics, not the analytic reductions.</li>
-<li>The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in <code>verification/generators/v360_*</code> with their saved outputs, and those for the sections added in v37.0 to v39.0 in <code>verification/generators/v370_*</code>, <code>v380_*</code> and <code>v390_*</code> (they need numpy, scipy and mpmath).</li>
-<li>The structured claims register is checked against the LaTeX source and the Lean tree by <code>validate_claims_v390.py</code>. GitHub Actions runs the fast checks, the Lean scan and the Lean build on every push.</li>
+<li>The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in <code>verification/generators/v360_*</code> with their saved outputs, and those for the sections added in v37.0 to v40.0 in <code>verification/generators/v370_*</code>, <code>v380_*</code>, <code>v390_*</code> and <code>v400_*</code> (they need numpy, scipy and mpmath).</li>
+<li>The structured claims register is checked against the LaTeX source and the Lean tree by <code>validate_claims_v400.py</code>. GitHub Actions runs the fast checks, the Lean scan and the Lean build on every push.</li>
 <li>Empirical raw data and extraction pipelines are not distributed.</li>
 </ul>
 <pre class="mono-block">python3 -B verification/generators/ob_bond/cert_ob_0073977.py
 python3 -B lean/check_g3_800_lean.py
 python3 -B verification/validate_claims_registry.py
-python3 -B verification/validate_claims_v390.py
+python3 -B verification/validate_claims_v400.py
 python3 -B verification/verify_g5_loc_band_repaired.py --no-write
 cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build</pre>
 <p>Generators and records: <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification">verification/</a>.</p>
@@ -112,7 +112,7 @@ cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build</pre>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v39.0.</span>
+      <span>Sebastian Sonntag, Tampere University. Edition v40.0.</span>
       <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span>
     </div>
   </footer>

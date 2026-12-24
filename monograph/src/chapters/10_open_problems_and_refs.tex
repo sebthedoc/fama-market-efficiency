@@ -502,9 +502,12 @@ second order in \(a\) (Numerical result~\ref{rc:num:kappa}), and the
 computations at \(a=\tfrac14\) put the threshold surplus above it in
 all eleven runs of a mesh, domain, seed and time-step study, pooling to
 \(0.56006\) (s.e.\ \(0.00002\)) against \(0.55848\) (Numerical
-result~\ref{tz:num:mesh}). Open: an interval certificate or a proof for
-that excess, the value of \(a\) at which the sign changes, and a
-mechanism for it. Under privately
+result~\ref{tz:num:mesh}). A scan in \(a\) at the same rent puts the
+sign change of the gap near \(a_*\approx0.15\) to \(0.16\), with the
+third digit depending on the extrapolation in the time step (Numerical
+result~\ref{fb:num:astar}). Open: an interval certificate or a proof for
+the excess, a proof that the gap has one zero, the dependence of \(a_*\)
+on \(k\), and a mechanism. Under privately
 adapted capacity with Bayesian pricing there is no positive floor across
 all adapted profiles: for a two-state fundamental the least variance at
 profit \(F\) is \(C_WF^2/\ln(1/F)\) to leading order
@@ -522,13 +525,25 @@ Proposition~\ref{df:prop:family} for deterministic push schedules), while
 no decoy or burst profile with silent mispriced states is an equilibrium
 of the capacity game and every rational-coin equilibrium of the push
 decoy has negative profit (Corollary~\ref{df:cor:silent},
-Theorem~\ref{df:thm:coin}).
+Theorem~\ref{df:thm:coin}). The negative sign belongs to the restricted
+coin game. With all strategies allowed, every price rule leaves the
+trader a positive payoff, every equilibrium with a price rule that is
+square integrable on Brownian paths earns at least \(F_c(2k/\pi)\), no
+stationary equilibrium has a constant-impact linear price, and the
+equilibrium floor is reduced to a statement about profiles and proved
+under bounds on public co-movement ratios
+(Theorems~\ref{ef:thm:centred}, \ref{ef:thm:pos} and~\ref{ef:thm:comove},
+Corollaries~\ref{ef:cor:linear} and~\ref{ef:cor:reduce}).
 Open: the lower bound \(V\ge cF/\ln(1/F)\) (or \(cF/\ln^m(1/F)\)) for all
 privately adapted profiles with a Gaussian fundamental
 (Remark~\ref{df:rem:missing}, Section~\ref{df:sec:open}); whether the
-capacity game on demand has any equilibrium with positive profit for a
-Gaussian fundamental; a positive floor for memoryless rules
-\(x_t=\varphi(e_t)\) (Section~\ref{cl:sec:open}); and a matching
+capacity game on demand has any equilibrium for a Gaussian fundamental,
+whether the supremum of the surplus over centred profiles is attained,
+and whether a surplus bounded away from zero forces a variance bounded
+away from zero (Section~\ref{ef:sec:open}); a positive floor for
+memoryless rules \(x_t=\varphi(e_t)\), now reduced to a bound on the
+dispersion of the conditional impact (Section~\ref{cl:sec:open},
+Corollary~\ref{ef:cor:memoryless}); and a matching
 construction for a symmetric chain with more than two states
 (Theorem~\ref{ca:thm:Nstate}).
 Open as well: equilibria outside the stationary linear class,
@@ -575,12 +590,20 @@ a solution is an equilibrium if and only if the tridiagonal round-trip
 recursion of Theorem~\ref{igr:thm:chain} stays positive, and every
 solution in the lot corner (\(\Sigma=s=0\)) satisfies the gap certificate
 and is an equilibrium at every capacity rent
-(Theorems~\ref{igr:thm:gap} and~\ref{igr:thm:lot}), while for a moving
-fundamental the certificate is proved near the largest admissible rent
-(Corollary~\ref{ji:cor:all}) and below an explicit capacity threshold
-(Proposition~\ref{igr:prop:prim}); open are uniqueness, a club optimum
-and free entry along the transition, and a proof of the gap certificate
-for all capacities when \(\iota>0\). For independent private signals
+(Theorems~\ref{igr:thm:gap} and~\ref{igr:thm:lot}). For a moving
+fundamental with two or more insiders the scalar bound
+\(\kappa_t\le\frac14\) holds on every solution, so every solution is an
+equilibrium at every capacity rent and an equilibrium exists if and only
+if \(\bar\gamma^0>2k\) (Theorem~\ref{mru:thm:N2},
+Corollary~\ref{mru:cor:exist}). With one insider the gap certificate is
+false on computed solutions when \(\iota>0\) (Numerical
+result~\ref{mru:num:G1}), and the scalar bound is proved when
+\(\alpha^2q^2\le\frac12\) and below the capacity of
+Corollary~\ref{mru:cor:N1}. Open are the one-insider case at large
+capacity with frequent batches, which is reduced to the persistence
+property of Proposition~\ref{mru:prop:red}, uniqueness of the solution
+(reduced to (U1) and (U2) of Section~\ref{mru:sec:planar}), and a club
+optimum and free entry along the transition. For independent private signals
 Section~\ref{ji:sec} gives a closed-form three-state equilibrium on a
 one-parameter family of costs and Section~\ref{igr:sec} constructs the
 exact best-response hierarchy (which adds one private state per step and

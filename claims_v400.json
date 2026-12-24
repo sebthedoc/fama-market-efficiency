@@ -1,6 +1,6 @@
 {
- "schema_version": "3.90",
- "edition": "v39.0",
+ "schema_version": "4.00",
+ "edition": "v40.0",
  "title": "The Price of Being Right: claims register",
  "sources": {
   "ledger": "chapters/00_front_and_intro.tex",
@@ -2753,9 +2753,9 @@
    "labels": [
     "lean:sec:v38"
    ],
-   "statement": "Three single-file Lean 4.36.0 cores in library FamaV380 of the 128-module lakefile (46 theorem/lemma declarations, 63 audited declarations, axioms propext, Classical.choice, Quot.sound only): strict monotonicity and unique root of the gap equation (jmc:thm:mono), algebra of the dynamic excess sign theorem (ld:thm:sign(i)-(iii),(v)), and the dual relaxation inequality of the hidden-entry floor (hf:thm:floor) with Vbar >= 1/3 for z >= 1.045.",
+   "statement": "Three single-file Lean 4.36.0 cores in library FamaV380 of the repository lakefile (46 theorem/lemma declarations, 63 audited declarations, axioms propext, Classical.choice, Quot.sound only): strict monotonicity and unique root of the gap equation (jmc:thm:mono), algebra of the dynamic excess sign theorem (ld:thm:sign(i)-(iii),(v)), and the dual relaxation inequality of the hidden-entry floor (hf:thm:floor) with Vbar >= 1/3 for z >= 1.045.",
    "key_hypotheses": [
-    "Registered in the 128-module lakefile as library FamaV380",
+    "Registered in the repository lakefile as library FamaV380",
     "Derivation of the gap equation, Riccati properties and probabilistic inputs of the hidden-entry floor are hypotheses"
    ],
    "evidence_class": "lean-core",
@@ -2846,11 +2846,12 @@
    ],
    "not_claimed": [
     "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
-    "Lower bound inside deterministic push schedules carries factor rbar_1"
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
    ],
    "open": [
     "Lower bound V >= c F / ln^m(1/F) across all privately adapted profiles (within-block variation isolated in df:rem:missing)",
-    "Whether the on-demand capacity game has any positive-profit equilibrium for a Gaussian fundamental"
+    "Whether the on-demand capacity game has any equilibrium for a Gaussian fundamental (every equilibrium has positive surplus, FAMA-H057)"
    ],
    "record_type": "headline",
    "curation": "curated-from-ledger",
@@ -2979,11 +2980,11 @@
     "FAMA-H049"
    ],
    "not_claimed": [
-    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max",
-    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit"
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max, and it is false on computed one-insider solutions (FAMA-H059)",
+    "The inequality kappa_t <= 1/4 is proved for N >= 2 on every solution in FAMA-H059; this record does not prove it"
    ],
    "open": [
-    "Proof of Q <= 0 for all capacities when iota > 0",
+    "Q <= 0 for one insider with iota > 0 at large capacity and frequent batches",
     "Uniqueness, club report choice and free entry along the transition"
    ],
    "record_type": "headline",
@@ -3040,7 +3041,7 @@
     "Transfer sweep was regex-guided and targeted, not a full line-by-line re-proof"
    ],
    "open": [
-    "Interval-certified bound or analytic mechanism locating the sign change in a"
+    "Interval-certified bound or analytic mechanism for the sign change in a (located numerically near 0.15 to 0.16 in FAMA-H060)"
    ],
    "record_type": "headline",
    "curation": "curated-from-ledger",
@@ -3064,9 +3065,9 @@
    "labels": [
     "lean:sec:v39"
    ],
-   "statement": "Three single-file Lean 4.36.0 cores in namespace FamaV390 against Mathlib v4.36.0 (53 theorem declarations, 50 public declarations audited to propext, Classical.choice, Quot.sound only): RoundTripCertificateCore (jbs:prop:path(d)), ReversePinskerBinaryCore (ld:thm:log(iii), lv:lem:two, lv:prop:bin), and CubicInsiderCapCore (ji:thm:limit), bringing the distributed formal development to 131 modules.",
+   "statement": "Three single-file Lean 4.36.0 cores in namespace FamaV390 against Mathlib v4.36.0 (53 theorem declarations, 50 public declarations audited to propext, Classical.choice, Quot.sound only): RoundTripCertificateCore (jbs:prop:path(d)), ReversePinskerBinaryCore (ld:thm:log(iii), lv:lem:two, lv:prop:bin), and CubicInsiderCapCore (ji:thm:limit). Registered as the fifth library FamaV390 of the repository lakefile.",
    "key_hypotheses": [
-    "Built as library FamaV390 of the 131-module lakefile (Lean 4.36.0, Mathlib v4.36.0)",
+    "Each module compiles individually against Mathlib v4.36.0; the recorded full build covers the first three libraries",
     "Asymptotic limits of ji:thm:limit and parts (o),(n) of jbs:prop:path are not derived in Lean"
    ],
    "evidence_class": "lean-core",
@@ -3104,21 +3105,361 @@
     }
    ],
    "lean_proves": "Two-square dissipation identity, series summability, Q <= 0, strictness Q < 0 for theta_t != 0 and two-date necessary condition; two-state KL <= L(q_min) chi^2 with sharpness and symmetric binary report bound; rational combination and cubic sign cutoff N <= 3 on the closure family.",
-   "prose_gap": "The monograph, typeset earlier, describes these cores as compiled outside the 128-module build; this repository builds them with it. Parts (o),(n) of jbs:prop:path, n >= 3 states in lv:thm:K, tau -> infinity limit derivations in ji:thm:limit, and Sections 7.14 and 10.12 are not formalised.",
+   "prose_gap": "Parts (o),(n) of jbs:prop:path, tau -> infinity limit derivations in ji:thm:limit, and Section 10.12 are not formalised. The n >= 3 case of lv:thm:K and the algebra of Section 7.14.2 are formalised in FAMA-H061.",
    "depends_on": [
     "FAMA-H046",
     "FAMA-H048",
     "FAMA-H049"
    ],
    "not_claimed": [
-    "No claim that the monograph text was typeset after the repository integration",
-    "Nothing newly proved in Sections 7.14 or 10.12 is formalised"
+    "Nothing of Section 7.14.1 or Section 10.12 is formalised"
    ],
    "open": [],
    "record_type": "headline",
    "curation": "curated-from-ledger",
    "numbers": {
     "lean:sec:v39": "15.9"
+   },
+   "statement_ids": [],
+   "chapter_files": []
+  },
+  {
+   "id": "FAMA-H057",
+   "ledger_row": "Mimicry and the surplus of every equilibrium",
+   "title": "Every equilibrium with capacity on demand earns a surplus bounded below, and none has a constant-impact linear price",
+   "labels": [
+    "ef:sec",
+    "ef:lem:law",
+    "ef:thm:mimic",
+    "ef:thm:centred",
+    "ef:cor:linear",
+    "ef:thm:pos",
+    "ef:num:mimic"
+   ],
+   "statement": "A strategy with the public forecast functional of a profile produces the same law of order flow, and its payoff against the price rule of the profile is its covariance with the fundamental minus rent minus a finite constant. Against every price rule that is square integrable on Brownian paths a centred strategy earns its own profile surplus, so every equilibrium with such a price rule has surplus at least F_c(2k/pi), and a centred equilibrium attains the supremum over centred profiles. Every price rule leaves an explicit positive payoff Pi_min. No stationary equilibrium has a linear price with constant impact.",
+   "key_hypotheses": [
+    "Capacity on demand with proportional rent kappa|x|",
+    "Stationary Ornstein-Uhlenbeck fundamental, a > 0, 2k < V_0",
+    "Strategies defined by laws, private randomisation allowed",
+    "Square integrability of the price rule on Brownian paths for the bound F_c(2k/pi); none for Pi_min"
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Ledger L: analytic; centred deviations against three price rules and the positive-payoff strategy against five, in floating-point simulation.",
+   "lean_modules": [],
+   "lean_proves": "",
+   "prose_gap": "No Lean module.",
+   "depends_on": [
+    "FAMA-H052",
+    "FAMA-H039"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value"
+   ],
+   "open": [
+    "Existence of an equilibrium of the capacity game on demand",
+    "Value and attainment of the supremum of the surplus over centred profiles"
+   ],
+   "record_type": "headline",
+   "curation": "curated-from-ledger",
+   "numbers": {
+    "ef:sec": "10.13",
+    "ef:lem:law": "10.99",
+    "ef:thm:mimic": "10.100",
+    "ef:thm:centred": "10.101",
+    "ef:cor:linear": "10.102",
+    "ef:thm:pos": "10.103",
+    "ef:num:mimic": "10.114"
+   },
+   "statement_ids": [
+    "FAMA-S:ef:lem:law",
+    "FAMA-S:ef:thm:mimic",
+    "FAMA-S:ef:thm:centred",
+    "FAMA-S:ef:cor:linear",
+    "FAMA-S:ef:thm:pos",
+    "FAMA-S:ef:cor:reduce",
+    "FAMA-S:ef:thm:comove",
+    "FAMA-S:ef:prop:modulus",
+    "FAMA-S:ef:thm:energy",
+    "FAMA-S:ef:prop:rent",
+    "FAMA-S:ef:prop:flux",
+    "FAMA-S:ef:cor:memoryless",
+    "FAMA-S:ef:prop:reflect",
+    "FAMA-S:ef:num:mimic",
+    "FAMA-S:ef:num:filter"
+   ],
+   "chapter_files": [
+    "sec_law4_eq_floor.tex"
+   ]
+  },
+  {
+   "id": "FAMA-H058",
+   "ledger_row": "Conditional equilibrium floor and the within-block term",
+   "title": "Equilibrium variance floor reduced to a profile statement and proved under bounded co-movement ratios",
+   "labels": [
+    "ef:cor:reduce",
+    "ef:thm:comove",
+    "ef:prop:modulus",
+    "ef:thm:energy",
+    "ef:prop:rent",
+    "ef:prop:flux",
+    "ef:cor:memoryless",
+    "ef:prop:reflect",
+    "ef:num:filter",
+    "ca:thm:impact"
+   ],
+   "statement": "Every stationary equilibrium satisfies V >= v_*(F_*) >= (v_*(F_*)/c_0) Pi, where v_*(F) is the least variance of stationary profiles with surplus at least F. For stationary profiles with x e >= 0, V >= 2k(1 - V/V_0)/(27 s^2 r^2) with the public impact-rent ratio r, with a rate bound in three further ratios and an L^{2q} form of ca:thm:impact. The error has a universal mean-square modulus, the within-block term of df:rem:missing is bounded by the root mean square surprise order, and V E[R^2] >= c_0^2 (1 - V/V_0)^2/(27 s^2). Memoryless rules obey an exact flux identity and floors in the conditional impact.",
+   "key_hypotheses": [
+    "Stationary profile with x e >= 0 and the hypotheses of ca:lem:tanaka",
+    "s = 1 for centred profiles and s = 2 otherwise",
+    "Finite mean-square surprise order for the energy bound"
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Ledger L: analytic; 87 resolved lattice-filter runs of memoryless rules in floating point.",
+   "lean_modules": [],
+   "lean_proves": "",
+   "prose_gap": "No Lean module.",
+   "depends_on": [
+    "FAMA-H057",
+    "FAMA-H052",
+    "FAMA-H047"
+   ],
+   "not_claimed": [
+    "The floor is conditional: v_*(F_*) > 0 is not proved and no equilibrium argument bounds the ratio r",
+    "The energy bound is not uniform in the surprise order",
+    "For memoryless rules the dispersion of the impact is measured, not bounded",
+    "The numerical check of ef:thm:comove(b) is a consistency check, not an independent test"
+   ],
+   "open": [
+    "Whether a surplus bounded away from zero forces a variance bounded away from zero",
+    "A bound on the conditional impact of memoryless rules",
+    "A bound on the within-block term uniform in the surprise order"
+   ],
+   "record_type": "headline",
+   "curation": "curated-from-ledger",
+   "numbers": {
+    "ef:cor:reduce": "10.104",
+    "ef:thm:comove": "10.105",
+    "ef:prop:modulus": "10.107",
+    "ef:thm:energy": "10.108",
+    "ef:prop:rent": "10.109",
+    "ef:prop:flux": "10.110",
+    "ef:cor:memoryless": "10.111",
+    "ef:prop:reflect": "10.113",
+    "ef:num:filter": "10.115",
+    "ca:thm:impact": "I.11"
+   },
+   "statement_ids": [
+    "FAMA-S:ef:cor:reduce",
+    "FAMA-S:ef:thm:comove",
+    "FAMA-S:ef:prop:modulus",
+    "FAMA-S:ef:thm:energy",
+    "FAMA-S:ef:prop:rent",
+    "FAMA-S:ef:prop:flux",
+    "FAMA-S:ef:cor:memoryless",
+    "FAMA-S:ef:prop:reflect",
+    "FAMA-S:ef:num:filter",
+    "FAMA-S:ca:thm:impact"
+   ],
+   "chapter_files": [
+    "app_complements_a.tex",
+    "sec_law4_eq_floor.tex"
+   ]
+  },
+  {
+   "id": "FAMA-H059",
+   "ledger_row": "Round trips with a moving fundamental",
+   "title": "Scalar round-trip bound on every transition solution for N >= 2, and failure of the gap certificate for N = 1",
+   "labels": [
+    "mru:sec",
+    "mru:lem:forms",
+    "mru:lem:viol",
+    "mru:cor:weaker",
+    "mru:thm:N2",
+    "mru:cor:exist",
+    "mru:prop:N1",
+    "mru:cor:N1",
+    "mru:prop:red",
+    "mru:prop:planar",
+    "mru:num:N1",
+    "mru:num:G1",
+    "mru:num:uniq"
+   ],
+   "statement": "The gap certificate (G1) at a batch implies kappa_t <= 1/4 there. For N >= 2 the scalar bound holds on every solution for all primitives, so Q < 0, every solution with the capacity condition is an equilibrium against all orders and capacities, and an equilibrium exists iff the survival-weighted no-trade gap exceeds 2k: the capacity cap of igr:prop:prim and the threshold of ji:cor:all are removed. For N = 1 the bound is proved when alpha^2 q^2 <= 1/2, below an explicit capacity, and in two ranges of the next trade share, and is otherwise reduced to a three-batch persistence property. The transition is a planar injective recursion.",
+   "key_hypotheses": [
+    "Batch transition system jbs:eq:path with a >= 0, iota >= 0, q < 1",
+    "N >= 2 for the unconditional theorem",
+    "Report quality fixed along the path"
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Ledger L: analytic; 657,977 random one-step states and 1,320 random economies in floating point.",
+   "lean_modules": [],
+   "lean_proves": "",
+   "prose_gap": "No Lean module.",
+   "depends_on": [
+    "FAMA-H054",
+    "FAMA-H049",
+    "FAMA-H046"
+   ],
+   "not_claimed": [
+    "For N = 1 with iota > 0 the gap certificate (G1) is false on a computed solution (floating point, two solvers, no interval enclosure)",
+    "The persistence property (P) is observed on 37,470 states and proved only for y_{t+1} >= b*(alpha^2 q)",
+    "Uniqueness of the transition solution is reduced to (U1) and (U2), neither proved",
+    "The pivot test for a tridiagonal form is textbook; prior work on round trips under given time-varying impact is cited"
+   ],
+   "open": [
+    "The scalar bound for one insider at large capacity and frequent batches",
+    "Uniqueness of the transition solution",
+    "Club report choice and free entry along the transition"
+   ],
+   "record_type": "headline",
+   "curation": "curated-from-ledger",
+   "numbers": {
+    "mru:sec": "7.15",
+    "mru:lem:forms": "7.81",
+    "mru:lem:viol": "7.82",
+    "mru:cor:weaker": "7.83",
+    "mru:thm:N2": "7.84",
+    "mru:cor:exist": "7.85",
+    "mru:prop:N1": "7.86",
+    "mru:cor:N1": "7.87",
+    "mru:prop:red": "7.88",
+    "mru:prop:planar": "7.91",
+    "mru:num:N1": "7.89",
+    "mru:num:G1": "7.90",
+    "mru:num:uniq": "7.92"
+   },
+   "statement_ids": [
+    "FAMA-S:mru:lem:forms",
+    "FAMA-S:mru:lem:viol",
+    "FAMA-S:mru:cor:weaker",
+    "FAMA-S:mru:thm:N2",
+    "FAMA-S:mru:cor:exist",
+    "FAMA-S:mru:prop:N1",
+    "FAMA-S:mru:cor:N1",
+    "FAMA-S:mru:prop:red",
+    "FAMA-S:mru:num:N1",
+    "FAMA-S:mru:num:G1",
+    "FAMA-S:mru:prop:planar",
+    "FAMA-S:mru:num:uniq"
+   ],
+   "chapter_files": [
+    "sec_joint_moving_rt.tex"
+   ]
+  },
+  {
+   "id": "FAMA-H060",
+   "ledger_row": "Sign change of the threshold gap",
+   "title": "Threshold rules cross F_c(k/3) near a = 0.15 to 0.16 at k = 1/10",
+   "labels": [
+    "fb:sec",
+    "fb:prop:closed",
+    "fb:prop:band",
+    "fb:num:gap",
+    "fb:num:astar"
+   ],
+   "statement": "At unit volatilities and k = 1/10 the extrapolated gap between the best threshold rule found and F_c(k/3) is negative for a <= 0.15 and positive for a >= 0.17, with a zero at 0.156 (statistical s.e. 0.002) from steps h, 2h, 4h and 0.152 (0.003) from h/2, h, 2h.",
+   "key_hypotheses": [
+    "Discrete-time exact Bayes lattice filter with control variate and three-step Richardson extrapolation",
+    "Two-parameter family of threshold rules, fresh paths for every reported value"
+   ],
+   "evidence_class": "numeric",
+   "evidence_note": "Ledger L: floating-point lattice computation; the two propositions on the benchmark are elementary.",
+   "lean_modules": [],
+   "lean_proves": "",
+   "prose_gap": "No Lean module.",
+   "depends_on": [
+    "FAMA-H055",
+    "FAMA-H050",
+    "FAMA-H044"
+   ],
+   "not_claimed": [
+    "No interval certificate, no proof of continuity in a or of uniqueness of the zero",
+    "Between a = 0.15 and 0.19 the sign depends on the step extrapolation",
+    "The pairs (M, L) at a = 0.13, 0.14, 0.16, 0.17 are interpolated, not optimised",
+    "One value of k"
+   ],
+   "open": [
+    "An analytic mechanism for the sign change",
+    "Dependence of the crossing on k"
+   ],
+   "record_type": "headline",
+   "curation": "curated-from-ledger",
+   "numbers": {
+    "fb:sec": "10.14",
+    "fb:prop:closed": "10.116",
+    "fb:prop:band": "10.117",
+    "fb:num:gap": "10.118",
+    "fb:num:astar": "10.119"
+   },
+   "statement_ids": [
+    "FAMA-S:fb:prop:closed",
+    "FAMA-S:fb:prop:band",
+    "FAMA-S:fb:num:gap",
+    "FAMA-S:fb:num:astar"
+   ],
+   "chapter_files": [
+    "sec_law4_fc_bifurcation.tex"
+   ]
+  },
+  {
+   "id": "FAMA-H061",
+   "ledger_row": "Two new Lean 4 cores",
+   "title": "Simplex reverse Pinsker constant and the Jacobi lot-corner algebra",
+   "labels": [
+    "lean:sec:v40"
+   ],
+   "statement": "Two single-file Lean 4.36.0 cores against Mathlib v4.36.0 in namespaces FamaV400.SimplexPinsker and FamaV400.JacobiLot (78 theorem declarations, 77 public declarations audited to propext, Classical.choice, Quot.sound only): ReversePinskerSimplexCore (lv:thm:K on every finite state space with equality cases and minimality) and JacobiLotCornerCore (igr:thm:chain, igr:lem:id, igr:thm:gap, igr:lem:L, igr:thm:lot), bringing the distributed formal development to 133 modules.",
+   "key_hypotheses": [
+    "Built as library FamaV400 of the repository lakefile against Mathlib v4.36.0 (the monograph, typeset earlier, describes the two files as compiled outside the five-library build)",
+    "Every theorem about paths is conditional on a Path structure of which no instance is constructed"
+   ],
+   "evidence_class": "lean-core",
+   "evidence_note": "Ledger L: two standalone Lean 4 cores (78 theorem declarations, standard axioms only).",
+   "lean_modules": [
+    {
+     "path": "lean/v400_cores/ReversePinskerSimplexCore.lean",
+     "declarations": [
+      "kl_le_L_qmin_mul_chi2",
+      "kl_eq_iff",
+      "isLeast_L_qmin"
+     ]
+    },
+    {
+     "path": "lean/v400_cores/JacobiLotCornerCore.lean",
+     "declarations": [
+      "no_round_trip_iff",
+      "Qform_neg_of_hseq_pos",
+      "exists_profitable",
+      "Qform_neg_of_certificate",
+      "G1_iff_G2",
+      "G2_iff_G3",
+      "no_round_trip_of_gap",
+      "Lc_strictly_decreasing",
+      "failure_persists",
+      "lot_rho_le_one",
+      "lot_corner"
+     ]
+    }
+   ],
+   "lean_proves": "KL <= L(q_min) chi^2 on every finite simplex with at least two states, its equality cases and minimality of the constant; the tridiagonal identity and pivot test for finitely supported orders, strict negativity under the certificate for summable series, the transition identities, equivalence of the gap certificates, the shape lemma and the lot-corner theorem at iota = 0.",
+   "prose_gap": "Existence of a solution of jbs:eq:path, the capacity condition, the step from no profitable round trip to equilibrium (jbs:prop:path(n)), the extension of the exact test beyond finitely supported orders, the verification theorem lv:thm:ver, and everything in Sections 7.15, 10.13 and 10.14 are not formalised.",
+   "depends_on": [
+    "FAMA-H048",
+    "FAMA-H054",
+    "FAMA-H056"
+   ],
+   "not_claimed": [
+    "No instance of the Path structure is constructed",
+    "Nothing newly proved in this edition is formalised"
+   ],
+   "open": [],
+   "record_type": "headline",
+   "curation": "curated-from-ledger",
+   "numbers": {
+    "lean:sec:v40": "15.10"
    },
    "statement_ids": [],
    "chapter_files": []
@@ -4460,9 +4801,14 @@
     "For every \\(n\\ge2\\) and every \\(P\\), \\(\\KL(P\\Vert q)\\le L(m)\\,\\chi^2(P\\Vert q)\\).",
     "For \\(P\\ne q\\) equality holds exactly when \\(P=q(\\cdot\\mid\\{i\\}^c)\\) for a state with \\(q_i=m\\)."
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
-   "lean_modules": [],
+   "evidence_class": "lean-core",
+   "evidence_note": "Chapter 15 names this statement as supported by a Lean module; the module checks a core, not the whole statement.",
+   "lean_modules": [
+    {
+     "path": "lean/v400_cores/ReversePinskerSimplexCore.lean",
+     "declarations": []
+    }
+   ],
    "prose_gap": "See parent headline record.",
    "depends_on": [
     "FAMA-S:lv:lem:two"
@@ -8346,13 +8692,16 @@
     "ji:cor:all"
    ],
    "statement": "There is \\(k_*<\\bar\\gamma^0/2\\) such that for every \\(k\\in(k_*,\\bar\\gamma^0/2)\\) the system has a solution, and every solution is an equilibrium. The rent per insider is positive, so every fixed charge \\(f\\) up to it can be paid. The report costs \\(\\chi\\rho_\\Delta(s)\\), the capacity rent is \\(k\\), the fixed charge is \\(f\\), the deadline rate is \\(\\nu\\), and the prior error \\(P_0=s+g_0\\) is any value with [truncated]",
-   "key_hypotheses": [],
+   "key_hypotheses": [
+    "For \\(N\\ge2\\) the threshold \\(k_*\\) is not needed: the conclusion holds for every \\(k<\\bar\\gamma^0/2\\) (Corollary 7.85)."
+   ],
    "evidence_class": "analytic-prose",
    "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
    "lean_modules": [],
    "prose_gap": "See parent headline record.",
    "depends_on": [
-    "FAMA-S:jbs:prop:path"
+    "FAMA-S:jbs:prop:path",
+    "FAMA-S:mru:cor:exist"
    ],
    "parent_headlines": [
     "FAMA-H049"
@@ -8589,9 +8938,14 @@
     "Let \\(q<1\\), \\(\\lambda_t>0\\) bounded and \\(\\theta_t\\in(0,1]\\), and put \\[ \\kappa_t=\\frac{c_1\\,\\theta_{t+1}^2\\,\\lambda_t}{4\\,\\lambda_{t+1}},\\qquad h_1=1,\\quad h_{t+1}=1-\\frac{\\kappa_t}{h_t}.",
     "If \\(h_t\\le0\\) for some \\(t\\), there is a profitable round trip supported on the first \\(t+1\\) batches."
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
-   "lean_modules": [],
+   "evidence_class": "lean-core",
+   "evidence_note": "Chapter 15 names this statement as supported by a Lean module; the module checks a core, not the whole statement.",
+   "lean_modules": [
+    {
+     "path": "lean/v400_cores/JacobiLotCornerCore.lean",
+     "declarations": []
+    }
+   ],
    "prose_gap": "See parent headline record.",
    "depends_on": [
     "FAMA-S:jbs:prop:path"
@@ -8600,8 +8954,8 @@
     "FAMA-H054"
    ],
    "not_claimed": [
-    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
-    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max, and it is false on computed one-insider solutions (FAMA-H059)",
+    "The inequality kappa_t <= 1/4 is proved for N >= 2 on every solution in FAMA-H059; this record does not prove it"
    ]
   },
   {
@@ -8619,9 +8973,14 @@
    "key_hypotheses": [
     "Let \\((g_t,A_t,\\tau)\\) be a solution of 7.34 in the sense of Proposition 7.33, and put \\[ \\varepsilon_t=2\\tau z_t,\\quad r_t=\\frac{\\varepsilon_t}{\\phi_t},\\quad \\eta_t=\\frac{y_t}{N\\phi_t},\\quad [truncated]"
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
-   "lean_modules": [],
+   "evidence_class": "lean-core",
+   "evidence_note": "Chapter 15 names this statement as supported by a Lean module; the module checks a core, not the whole statement.",
+   "lean_modules": [
+    {
+     "path": "lean/v400_cores/JacobiLotCornerCore.lean",
+     "declarations": []
+    }
+   ],
    "prose_gap": "See parent headline record.",
    "depends_on": [
     "FAMA-S:jbs:prop:path"
@@ -8630,8 +8989,8 @@
     "FAMA-H054"
    ],
    "not_claimed": [
-    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
-    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max, and it is false on computed one-insider solutions (FAMA-H059)",
+    "The inequality kappa_t <= 1/4 is proved for N >= 2 on every solution in FAMA-H059; this record does not prove it"
    ]
   },
   {
@@ -8649,9 +9008,14 @@
    "key_hypotheses": [
     "If they hold for all \\(t\\), then \\(\\mathcal Q(x)<0\\) for every \\(x\\ne0\\), and the solution with the capacity condition is an equilibrium against all orders and capacities."
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
-   "lean_modules": [],
+   "evidence_class": "lean-core",
+   "evidence_note": "Chapter 15 names this statement as supported by a Lean module; the module checks a core, not the whole statement.",
+   "lean_modules": [
+    {
+     "path": "lean/v400_cores/JacobiLotCornerCore.lean",
+     "declarations": []
+    }
+   ],
    "prose_gap": "See parent headline record.",
    "depends_on": [
     "FAMA-S:igr:lem:id",
@@ -8662,8 +9026,8 @@
     "FAMA-H054"
    ],
    "not_claimed": [
-    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
-    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max, and it is false on computed one-insider solutions (FAMA-H059)",
+    "The inequality kappa_t <= 1/4 is proved for N >= 2 on every solution in FAMA-H059; this record does not prove it"
    ]
   },
   {
@@ -8682,17 +9046,22 @@
     "Let \\(N\\ge1\\) and \\(0<c\\le1\\).",
     "If \\(N=1\\) and \\(y\\le\\min\\{\\tfrac15,\\tfrac12\\sqrt{1-q}\\}\\), then \\(\\mathcal L_q(y)\\ge q^3\\)."
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
-   "lean_modules": [],
+   "evidence_class": "lean-core",
+   "evidence_note": "Chapter 15 names this statement as supported by a Lean module; the module checks a core, not the whole statement.",
+   "lean_modules": [
+    {
+     "path": "lean/v400_cores/JacobiLotCornerCore.lean",
+     "declarations": []
+    }
+   ],
    "prose_gap": "See parent headline record.",
    "depends_on": [],
    "parent_headlines": [
     "FAMA-H054"
    ],
    "not_claimed": [
-    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
-    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max, and it is false on computed one-insider solutions (FAMA-H059)",
+    "The inequality kappa_t <= 1/4 is proved for N >= 2 on every solution in FAMA-H059; this record does not prove it"
    ]
   },
   {
@@ -8710,9 +9079,14 @@
    "key_hypotheses": [
     "Let \\(\\iota=0\\), that is \\(\\Sigma=0\\) and \\(s=0\\), with \\(a\\ge0\\), \\(q<1\\) and \\(N\\ge1\\)."
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
-   "lean_modules": [],
+   "evidence_class": "lean-core",
+   "evidence_note": "Chapter 15 names this statement as supported by a Lean module; the module checks a core, not the whole statement.",
+   "lean_modules": [
+    {
+     "path": "lean/v400_cores/JacobiLotCornerCore.lean",
+     "declarations": []
+    }
+   ],
    "prose_gap": "See parent headline record.",
    "depends_on": [
     "FAMA-S:igr:lem:L",
@@ -8724,8 +9098,8 @@
     "FAMA-H054"
    ],
    "not_claimed": [
-    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
-    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max, and it is false on computed one-insider solutions (FAMA-H059)",
+    "The inequality kappa_t <= 1/4 is proved for N >= 2 on every solution in FAMA-H059; this record does not prove it"
    ]
   },
   {
@@ -8755,8 +9129,8 @@
     "FAMA-H054"
    ],
    "not_claimed": [
-    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
-    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max, and it is false on computed one-insider solutions (FAMA-H059)",
+    "The inequality kappa_t <= 1/4 is proved for N >= 2 on every solution in FAMA-H059; this record does not prove it"
    ]
   },
   {
@@ -8787,8 +9161,393 @@
     "FAMA-H054"
    ],
    "not_claimed": [
-    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
-    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max, and it is false on computed one-insider solutions (FAMA-H059)",
+    "The inequality kappa_t <= 1/4 is proved for N >= 2 on every solution in FAMA-H059; this record does not prove it"
+   ]
+  },
+  {
+   "id": "FAMA-S:mru:lem:forms",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "lemma",
+   "number": "7.81",
+   "title": "forms of \\(K_t\\)",
+   "chapter_file": "sec_joint_moving_rt.tex",
+   "labels": [
+    "mru:lem:forms"
+   ],
+   "statement": "On a solution, for every \\(t\\ge1\\): *[(a)] \\(\\displaystyle K_t=\\frac{u_{t+1}\\psi_t}{1-r_{t+1}}=u_{t+1}\\bigl(\\psi_t+\\rho_tr_t\\bigr)\\), and therefore \\begin{equation} 1-K_t=u_{t+1}\\bigl[\\eta_t+r_t(1-\\rho_t)\\bigr]-\\eta_{t+1}. \\end{equation} *[(b)] \\(\\displaystyle K_t^2=\\alpha^2q^2\\,\\vartheta_{t+1}\\,\\theta_{t+1}^4\\, \\frac{y_t}{y_{t+1}\\phi_{t+1}} =\\alpha^2q\\,\\rho_t\\,\\theta_{t+1}^2\\,\\frac{u_{t+1}\\eta_t}{\\eta_{t+1}}\\). [truncated]",
+   "key_hypotheses": [],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:igr:lem:id"
+   ],
+   "parent_headlines": [
+    "FAMA-H059"
+   ],
+   "not_claimed": [
+    "For N = 1 with iota > 0 the gap certificate (G1) is false on a computed solution (floating point, two solvers, no interval enclosure)",
+    "The persistence property (P) is observed on 37,470 states and proved only for y_{t+1} >= b*(alpha^2 q)",
+    "The pivot test for a tridiagonal form is textbook; prior work on round trips under given time-varying impact is cited",
+    "Uniqueness of the transition solution is reduced to (U1) and (U2), neither proved"
+   ]
+  },
+  {
+   "id": "FAMA-S:mru:lem:viol",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "lemma",
+   "number": "7.82",
+   "title": "what a violation forces",
+   "chapter_file": "sec_joint_moving_rt.tex",
+   "labels": [
+    "mru:lem:viol"
+   ],
+   "statement": "Let \\(K_t>1\\) on a solution. Then *[(i)] \\(\\rho_t>1\\): the gap certificate fails at \\(t\\); *[(ii)] \\(y_{t+1}>y_t\\), and more precisely \\(\\eta_{t+1}>N\\eta_t\\); *[(iii)] \\(\\phi_{t+1}<\\alpha^2q^2\\,\\vartheta_{t+1}\\,\\theta_{t+1}^4\\), in particular \\(y_{t+1}>1-\\alpha^2q^2\\); *[(iv)] \\(r_{t+1}>r_t\\) if \\(\\tau>0\\).",
+   "key_hypotheses": [
+    "Let \\(K_t>1\\) on a solution."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:mru:lem:forms"
+   ],
+   "parent_headlines": [
+    "FAMA-H059"
+   ],
+   "not_claimed": [
+    "For N = 1 with iota > 0 the gap certificate (G1) is false on a computed solution (floating point, two solvers, no interval enclosure)",
+    "The persistence property (P) is observed on 37,470 states and proved only for y_{t+1} >= b*(alpha^2 q)",
+    "The pivot test for a tridiagonal form is textbook; prior work on round trips under given time-varying impact is cited",
+    "Uniqueness of the transition solution is reduced to (U1) and (U2), neither proved"
+   ]
+  },
+  {
+   "id": "FAMA-S:mru:cor:weaker",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "corollary",
+   "number": "7.83",
+   "title": "the scalar bound is the weaker certificate",
+   "chapter_file": "sec_joint_moving_rt.tex",
+   "labels": [
+    "mru:cor:weaker"
+   ],
+   "statement": "On a solution, (G1) at \\(t\\) implies \\(\\kappa_t\\le\\frac14\\) at \\(t\\). In particular \\(\\kappa_t\\le\\frac14\\) for all \\(t\\) on every solution in the lot corner (Theorem 7.76), and whenever \\(1-y_{t+1}\\ge q(1-y_t)\\).",
+   "key_hypotheses": [],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:igr:thm:lot"
+   ],
+   "parent_headlines": [
+    "FAMA-H059"
+   ],
+   "not_claimed": [
+    "For N = 1 with iota > 0 the gap certificate (G1) is false on a computed solution (floating point, two solvers, no interval enclosure)",
+    "The persistence property (P) is observed on 37,470 states and proved only for y_{t+1} >= b*(alpha^2 q)",
+    "The pivot test for a tridiagonal form is textbook; prior work on round trips under given time-varying impact is cited",
+    "Uniqueness of the transition solution is reduced to (U1) and (U2), neither proved"
+   ]
+  },
+  {
+   "id": "FAMA-S:mru:thm:N2",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "theorem",
+   "number": "7.84",
+   "title": "the scalar bound for \\(N\\ge2\\)",
+   "chapter_file": "sec_joint_moving_rt.tex",
+   "labels": [
+    "mru:thm:N2"
+   ],
+   "statement": "Let \\(N\\ge2\\), \\(q<1\\), \\(\\iota\\ge0\\) and \\(a\\ge0\\). On every solution of the transition system \\(\\kappa_t\\le\\frac14\\) for all \\(t\\ge1\\). Hence \\(\\mathcal Q(x)<0\\) for every \\(x\\ne0\\), and every solution that satisfies the capacity condition is an equilibrium against all orders and capacities: at every capacity rent, every prior gap \\(g_0\\), every batch length, every deadline rate and every report quality.",
+   "key_hypotheses": [
+    "Let \\(N\\ge2\\), \\(q<1\\), \\(\\iota\\ge0\\) and \\(a\\ge0\\)."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:igr:thm:chain",
+    "FAMA-S:jbs:prop:path",
+    "FAMA-S:mru:lem:forms",
+    "FAMA-S:mru:lem:viol"
+   ],
+   "parent_headlines": [
+    "FAMA-H059"
+   ],
+   "not_claimed": [
+    "For N = 1 with iota > 0 the gap certificate (G1) is false on a computed solution (floating point, two solvers, no interval enclosure)",
+    "The persistence property (P) is observed on 37,470 states and proved only for y_{t+1} >= b*(alpha^2 q)",
+    "The pivot test for a tridiagonal form is textbook; prior work on round trips under given time-varying impact is cited",
+    "Uniqueness of the transition solution is reduced to (U1) and (U2), neither proved"
+   ]
+  },
+  {
+   "id": "FAMA-S:mru:cor:exist",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "corollary",
+   "number": "7.85",
+   "title": "existence of the unseasoned equilibrium, \\(N\\ge2\\)",
+   "chapter_file": "sec_joint_moving_rt.tex",
+   "labels": [
+    "mru:cor:exist"
+   ],
+   "statement": "Let \\(N\\ge2\\), \\(a,\\Sigma,\\nu,\\sigma>0\\) and \\(s\\in(0,\\Sigma/2a)\\). An equilibrium of the batch economy with prior gap \\(g_0\\), report quality \\(s\\) and capacity rent \\(k\\), symmetric, linear and Markov, exists if and only if \\(\\bar\\gamma^0>2k\\), where \\(\\bar\\gamma^0\\) is the survival-weighted no-trade gap. Every solution of the transition system with the capacity condition is such an equilibrium, and the rent per [truncated]",
+   "key_hypotheses": [
+    "Let \\(N\\ge2\\), \\(a,\\Sigma,\\nu,\\sigma>0\\) and \\(s\\in(0,\\Sigma/2a)\\)."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:ji:cor:all",
+    "FAMA-S:ji:thm:exist",
+    "FAMA-S:mru:thm:N2"
+   ],
+   "parent_headlines": [
+    "FAMA-H059"
+   ],
+   "not_claimed": [
+    "For N = 1 with iota > 0 the gap certificate (G1) is false on a computed solution (floating point, two solvers, no interval enclosure)",
+    "The persistence property (P) is observed on 37,470 states and proved only for y_{t+1} >= b*(alpha^2 q)",
+    "The pivot test for a tridiagonal form is textbook; prior work on round trips under given time-varying impact is cited",
+    "Uniqueness of the transition solution is reduced to (U1) and (U2), neither proved"
+   ]
+  },
+  {
+   "id": "FAMA-S:mru:prop:N1",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "7.86",
+   "title": "where a violation can sit",
+   "chapter_file": "sec_joint_moving_rt.tex",
+   "labels": [
+    "mru:prop:N1"
+   ],
+   "statement": "Let \\(N=1\\) and \\(K_t>1\\) on a solution. Then: *[(i)] \\(P_t>\\phi_{t+1}(e+y_{t+1})/e\\) and \\(y_{t+1}>1-eP_t\\ge1-\\alpha^2q^2\\); *[(ii)] \\(\\phi_{t+1}^2<P_t(1-2y_t)\\); *[(iii)] \\(\\displaystyle 1-2y_t<\\frac{e^2P_t}{\\bigl(1+\\sqrt{1-(2-e)eP_t}\\bigr)^2}\\); *[(iv)] if \\(e\\ge1/\\sqrt2\\), then \\(y_{t+1}<b^*(e)\\), the smaller root of \\[ g_e(b)=-(4e^3+1)\\,b^2+(4e^3+e^2-e+1)\\,b-e^2,\\qquad b^*(1)=\\tfrac{5-\\sqrt5}{10}=0.2764\\ldots \\]",
+   "key_hypotheses": [
+    "Let \\(N=1\\) and \\(K_t>1\\) on a solution."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:mru:lem:forms",
+    "FAMA-S:mru:lem:viol"
+   ],
+   "parent_headlines": [
+    "FAMA-H059"
+   ],
+   "not_claimed": [
+    "For N = 1 with iota > 0 the gap certificate (G1) is false on a computed solution (floating point, two solvers, no interval enclosure)",
+    "The persistence property (P) is observed on 37,470 states and proved only for y_{t+1} >= b*(alpha^2 q)",
+    "The pivot test for a tridiagonal form is textbook; prior work on round trips under given time-varying impact is cited",
+    "Uniqueness of the transition solution is reduced to (U1) and (U2), neither proved"
+   ]
+  },
+  {
+   "id": "FAMA-S:mru:cor:N1",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "corollary",
+   "number": "7.87",
+   "title": "one insider: proved ranges",
+   "chapter_file": "sec_joint_moving_rt.tex",
+   "labels": [
+    "mru:cor:N1"
+   ],
+   "statement": "Let \\(N=1\\). On a solution \\(\\kappa_t\\le\\frac14\\) at \\(t\\) in each of the following cases. *[(a)] \\(\\alpha^2q^2\\le\\frac12\\), that is \\((a+\\nu)\\Delta\\ge\\frac12\\ln2\\): then for all \\(t\\), on every solution, at every capacity rent. *[(b)] \\(y_{t+1}\\le1-\\alpha^2q^2\\vartheta_{t+1}\\), or \\(y_{t+1}\\ge b^*(\\alpha^2q)\\) when \\(\\alpha^2q\\ge1/\\sqrt2\\). *[(c)] \\(y_t\\le y^\\sharp\\), where \\[ [truncated]",
+   "key_hypotheses": [
+    "Let \\(N=1\\)."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:igr:prop:prim",
+    "FAMA-S:mru:prop:N1"
+   ],
+   "parent_headlines": [
+    "FAMA-H059"
+   ],
+   "not_claimed": [
+    "For N = 1 with iota > 0 the gap certificate (G1) is false on a computed solution (floating point, two solvers, no interval enclosure)",
+    "The persistence property (P) is observed on 37,470 states and proved only for y_{t+1} >= b*(alpha^2 q)",
+    "The pivot test for a tridiagonal form is textbook; prior work on round trips under given time-varying impact is cited",
+    "Uniqueness of the transition solution is reduced to (U1) and (U2), neither proved"
+   ]
+  },
+  {
+   "id": "FAMA-S:mru:prop:red",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "7.88",
+   "title": "reduction for one insider",
+   "chapter_file": "sec_joint_moving_rt.tex",
+   "labels": [
+    "mru:prop:red"
+   ],
+   "statement": "Let \\(N=1\\). Suppose that for any three consecutive states of the forward recursion with \\(\\psi_t>0\\) and \\(\\psi_{t+1}>0\\), \\begin{equation}\\tag{P} K_t>1\\quad\\Longrightarrow\\quad K_{t+1}>1 . \\end{equation} Then \\(\\kappa_t\\le\\frac14\\) for all \\(t\\) on every solution, for all primitives. Property P holds whenever \\(g_e(y_{t+1})\\ge0\\).",
+   "key_hypotheses": [
+    "Let \\(N=1\\).",
+    "Suppose that for any three consecutive states of the forward recursion with \\(\\psi_t>0\\) and \\(\\psi_{t+1}>0\\), \\begin{equation}\\tag{P} K_t>1\\quad\\Longrightarrow\\quad K_{t+1}>1 ."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:mru:prop:N1"
+   ],
+   "parent_headlines": [
+    "FAMA-H059"
+   ],
+   "not_claimed": [
+    "For N = 1 with iota > 0 the gap certificate (G1) is false on a computed solution (floating point, two solvers, no interval enclosure)",
+    "The persistence property (P) is observed on 37,470 states and proved only for y_{t+1} >= b*(alpha^2 q)",
+    "The pivot test for a tridiagonal form is textbook; prior work on round trips under given time-varying impact is cited",
+    "Uniqueness of the transition solution is reduced to (U1) and (U2), neither proved"
+   ]
+  },
+  {
+   "id": "FAMA-S:mru:num:N1",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "numresult",
+   "number": "7.89",
+   "title": "one insider",
+   "chapter_file": "sec_joint_moving_rt.tex",
+   "labels": [
+    "mru:num:N1"
+   ],
+   "statement": "(a) Among \\(657\\,977\\) random admissible one-step states (\\(N\\in\\{1,2,3,6\\}\\), \\(1-\\alpha^2\\) and \\(1-q\\) from \\(10^{-5}\\) to \\(0.95\\), cost parameter over fourteen decades, pre-trade gap up to \\(10^7\\iota\\)), \\(92\\,463\\) one-insider states have \\(K_t>1\\). On the \\(37\\,470\\) of them whose next state is admissible, P holds without exception, and \\((K_{t+1}-1)/(K_t-1)\\ge1.037\\). Statements (i) to (iv) of Lemma 7.82 [truncated]",
+   "key_hypotheses": [],
+   "evidence_class": "numeric",
+   "evidence_note": "Stated in the text as a numerical result.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:mru:lem:viol",
+    "FAMA-S:mru:prop:N1"
+   ],
+   "parent_headlines": [
+    "FAMA-H059"
+   ],
+   "not_claimed": [
+    "For N = 1 with iota > 0 the gap certificate (G1) is false on a computed solution (floating point, two solvers, no interval enclosure)",
+    "The persistence property (P) is observed on 37,470 states and proved only for y_{t+1} >= b*(alpha^2 q)",
+    "The pivot test for a tridiagonal form is textbook; prior work on round trips under given time-varying impact is cited",
+    "Uniqueness of the transition solution is reduced to (U1) and (U2), neither proved"
+   ]
+  },
+  {
+   "id": "FAMA-S:mru:num:G1",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "numresult",
+   "number": "7.90",
+   "title": "a solution that violates (G1)",
+   "chapter_file": "sec_joint_moving_rt.tex",
+   "labels": [
+    "mru:num:G1"
+   ],
+   "statement": "Let \\(N=1\\), \\(\\Delta=1\\), \\(a=\\frac12\\ln2\\) (so \\(\\alpha^2=\\frac12\\)), \\(\\nu=-\\ln0.999\\), \\(\\sigma=1\\), \\(\\Sigma=6a\\), \\(s=1\\) (so \\(\\iota=1\\)), \\(g_0=10^5\\) and \\(\\tau=5\\cdot10^{-5}\\), that is \\(T=10^4\\) and capacity rent \\(k=3.52\\cdot10^{-9}\\). The solution has \\(\\gamma_5=801.4767\\), \\(y_5=0.29209988\\), \\(y_6=0.29626856\\) and \\[ \\rho_5-1=\\frac{c_1\\theta_6\\phi_5g_5}{g_6}-1=+0.0013878 , \\] so (G1) fails at \\(t=5\\); [truncated]",
+   "key_hypotheses": [
+    "Let \\(N=1\\), \\(\\Delta=1\\), \\(a=\\frac12\\ln2\\) (so \\(\\alpha^2=\\frac12\\)), \\(\\nu=-\\ln0.999\\), \\(\\sigma=1\\), \\(\\Sigma=6a\\), \\(s=1\\) (so \\(\\iota=1\\)), \\(g_0=10^5\\) and \\(\\tau=5\\cdot10^{-5}\\), that is \\(T=10^4\\) and capacity rent [truncated]",
+    "With \\(4\\tau^2S/(N^2\\iota)=10^{-6}\\) the largest value of \\(\\rho_t-1\\) over all solutions is \\begin{center} \\begin{tabular}{lccccc} \\hline \\(\\alpha^2\\) & 0.1 & 0.3 & 0.5 & 0.7 & 0.9\\\\ \\hline \\(q=0.99\\) & \\(-0.0050\\) & \\(-0.0064\\) & [truncated]"
+   ],
+   "evidence_class": "numeric",
+   "evidence_note": "Stated in the text as a numerical result.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:igr:thm:chain"
+   ],
+   "parent_headlines": [
+    "FAMA-H059"
+   ],
+   "not_claimed": [
+    "For N = 1 with iota > 0 the gap certificate (G1) is false on a computed solution (floating point, two solvers, no interval enclosure)",
+    "The persistence property (P) is observed on 37,470 states and proved only for y_{t+1} >= b*(alpha^2 q)",
+    "The pivot test for a tridiagonal form is textbook; prior work on round trips under given time-varying impact is cited",
+    "Uniqueness of the transition solution is reduced to (U1) and (U2), neither proved"
+   ]
+  },
+  {
+   "id": "FAMA-S:mru:prop:planar",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "7.91",
+   "title": "the planar recursion",
+   "chapter_file": "sec_joint_moving_rt.tex",
+   "labels": [
+    "mru:prop:planar"
+   ],
+   "statement": "Fix the primitives, \\(s\\) and \\(\\tau>0\\), and put \\(\\chi=4\\tau^2S/N^2\\). On a solution \\(r_t^2=\\chi y_t/(\\gamma_t\\phi_t^3)\\), and \\((\\gamma_{t+1},y_{t+1})=F(\\gamma_t,y_t)\\), where \\(F\\) is defined on \\(\\{\\psi>0\\}\\) by \\(\\gamma'=\\alpha^2\\phi\\gamma+\\iota\\), \\(\\vartheta=\\alpha^2\\phi\\gamma/\\gamma'\\), and \\(y'\\) the unique solution in \\((0,1)\\) of \\[ \\frac{r'}{(1+\\eta')(1-r')}=\\frac{q\\,\\vartheta\\,\\phi\\,r}{\\psi},\\qquad [truncated]",
+   "key_hypotheses": [
+    "Fix the primitives, \\(s\\) and \\(\\tau>0\\), and put \\(\\chi=4\\tau^2S/N^2\\)."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:igr:lem:id",
+    "FAMA-S:igr:thm:lot"
+   ],
+   "parent_headlines": [
+    "FAMA-H059"
+   ],
+   "not_claimed": [
+    "For N = 1 with iota > 0 the gap certificate (G1) is false on a computed solution (floating point, two solvers, no interval enclosure)",
+    "The persistence property (P) is observed on 37,470 states and proved only for y_{t+1} >= b*(alpha^2 q)",
+    "The pivot test for a tridiagonal form is textbook; prior work on round trips under given time-varying impact is cited",
+    "Uniqueness of the transition solution is reduced to (U1) and (U2), neither proved"
+   ]
+  },
+  {
+   "id": "FAMA-S:mru:num:uniq",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "numresult",
+   "number": "7.92",
+   "title": "evidence for uniqueness",
+   "chapter_file": "sec_joint_moving_rt.tex",
+   "labels": [
+    "mru:num:uniq"
+   ],
+   "statement": "(a) In \\(1320\\) random economies the map \\(y\\mapsto y'-y\\) on the stationary curve has one sign change, and the stationary state is a saddle of \\(F\\) with real multipliers \\(0<\\mu_{\\mathrm s}<1<\\mu_{\\mathrm u}\\). (b) In \\(320\\) pairs of an economy and an initial gap (from \\(\\gamma_1=1.001\\,\\iota\\) to \\(3000\\) times the long-run excess over \\(\\iota\\)), the exit of the orbit as a function of \\(y_1\\) on a grid of [truncated]",
+   "key_hypotheses": [],
+   "evidence_class": "numeric",
+   "evidence_note": "Stated in the text as a numerical result.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H059"
+   ],
+   "not_claimed": [
+    "For N = 1 with iota > 0 the gap certificate (G1) is false on a computed solution (floating point, two solvers, no interval enclosure)",
+    "The persistence property (P) is observed on 37,470 states and proved only for y_{t+1} >= b*(alpha^2 q)",
+    "The pivot test for a tridiagonal form is textbook; prior work on round trips under given time-varying impact is cited",
+    "Uniqueness of the transition solution is reduced to (U1) and (U2), neither proved"
    ]
   },
   {
@@ -11667,7 +12426,8 @@
    ],
    "not_claimed": [
     "Lower bound inside deterministic push schedules carries factor rbar_1",
-    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
    ]
   },
   {
@@ -11697,7 +12457,8 @@
    ],
    "not_claimed": [
     "Lower bound inside deterministic push schedules carries factor rbar_1",
-    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
    ]
   },
   {
@@ -11728,7 +12489,8 @@
    ],
    "not_claimed": [
     "Lower bound inside deterministic push schedules carries factor rbar_1",
-    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
    ]
   },
   {
@@ -11758,7 +12520,8 @@
    ],
    "not_claimed": [
     "Lower bound inside deterministic push schedules carries factor rbar_1",
-    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
    ]
   },
   {
@@ -11787,7 +12550,8 @@
    ],
    "not_claimed": [
     "Lower bound inside deterministic push schedules carries factor rbar_1",
-    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
    ]
   },
   {
@@ -11815,7 +12579,8 @@
    ],
    "not_claimed": [
     "Lower bound inside deterministic push schedules carries factor rbar_1",
-    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
    ]
   },
   {
@@ -11845,7 +12610,8 @@
    ],
    "not_claimed": [
     "Lower bound inside deterministic push schedules carries factor rbar_1",
-    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
    ]
   },
   {
@@ -11876,7 +12642,8 @@
    ],
    "not_claimed": [
     "Lower bound inside deterministic push schedules carries factor rbar_1",
-    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
    ]
   },
   {
@@ -11908,7 +12675,8 @@
    ],
    "not_claimed": [
     "Lower bound inside deterministic push schedules carries factor rbar_1",
-    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
    ]
   },
   {
@@ -11937,7 +12705,8 @@
    ],
    "not_claimed": [
     "Lower bound inside deterministic push schedules carries factor rbar_1",
-    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
    ]
   },
   {
@@ -11968,7 +12737,8 @@
    ],
    "not_claimed": [
     "Lower bound inside deterministic push schedules carries factor rbar_1",
-    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
    ]
   },
   {
@@ -12001,7 +12771,8 @@
    ],
    "not_claimed": [
     "Lower bound inside deterministic push schedules carries factor rbar_1",
-    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
    ]
   },
   {
@@ -12033,7 +12804,661 @@
    ],
    "not_claimed": [
     "Lower bound inside deterministic push schedules carries factor rbar_1",
-    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "The negative profit of df:thm:coin belongs to the restricted coin game, not to the capacity game with all strategies"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:lem:law",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "lemma",
+   "number": "10.99",
+   "title": "the forecast functional determines the law of the flow",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:lem:law"
+   ],
+   "statement": "Let $x$ and $x'$ be two strategies, possibly on different probability spaces, with flows $Q$ and $Q'$, and let $\\hat x$ be a progressively measurable functional with $\\E[x_t\\mid\\FQ_t]=\\hat x_t(Q)$ and $\\E[x'_t\\mid\\mathcal F^{Q'}_t]=\\hat x_t(Q')$ for almost every $t$, almost surely. Then $Q$ and $Q'$ have the same law on $C[0,H]$ for every $H$.",
+   "key_hypotheses": [
+    "Let $x$ and $x'$ be two strategies, possibly on different probability spaces, with flows $Q$ and $Q'$, and let $\\hat x$ be a progressively measurable functional with $\\E[x_t\\mid\\FQ_t]=\\hat x_t(Q)$ and $\\E[x'_t\\mid\\mathcal F^{Q'}_t]=\\hat [truncated]"
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:thm:mimic",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "theorem",
+   "number": "10.100",
+   "title": "mimicry principle",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:thm:mimic"
+   ],
+   "statement": "Let $(x,\\mathfrak p)$ be a profile with forecast functional $\\hat x$ for which $\\kappa_{\\rm pub}=\\lim_{H\\to\\infty}H^{-1}\\int_0^H\\E[\\hat x_t(Q)\\,\\mathfrak p_t(Q)]\\,dt$ exists and is finite, and let $x'$ mimic it. Then \\begin{equation} J(x';\\mathfrak p)=\\bigl\\langle\\E[x'_t\\mu_t]-\\vk\\,\\E|x'_t|\\bigr\\rangle-\\kappa_{\\rm pub}. \\end{equation} The price rule enters only through the constant $\\kappa_{\\rm pub}$. If [truncated]",
+   "key_hypotheses": [
+    "Let $(x,\\mathfrak p)$ be a profile with forecast functional $\\hat x$ for which $\\kappa_{\\rm pub}=\\lim_{H\\to\\infty}H^{-1}\\int_0^H\\E[\\hat x_t(Q)\\,\\mathfrak p_t(Q)]\\,dt$ exists and is finite, and let $x'$ mimic it.",
+    "If $(x,\\mathfrak p)$ is an equilibrium, then $x$ maximises $\\langle\\E[x'_t\\mu_t]-\\vk\\,\\E|x'_t|\\rangle$ among the strategies that mimic it."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:ef:lem:law"
+   ],
+   "parent_headlines": [
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:thm:centred",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "theorem",
+   "number": "10.101",
+   "title": "centred strategies do not see the price",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:thm:centred"
+   ],
+   "statement": "Let $\\mathfrak F_{\\rm cen}$ be the supremum of the surplus $\\langle\\E[x_te_t-\\vk|x_t|]\\rangle$ over centred profiles. * Let $\\mathfrak p$ be any price rule that is square integrable on Brownian paths, and let $x'$ be a centred profile. Then $J(x';\\mathfrak p)=\\langle\\E[x'_t\\mu_t]-\\vk\\,\\E|x'_t|\\rangle$, which is the surplus of $x'$ under its own Bayesian price. Hence $\\sup_{x'}J(x';\\mathfrak p)\\ge\\mathfrak F_{\\rm [truncated]",
+   "key_hypotheses": [
+    "Let $\\mathfrak F_{\\rm cen}$ be the supremum of the surplus $\\langle\\E[x_te_t-\\vk|x_t|]\\rangle$ over centred profiles.",
+    "If that supremum is not attained, there is no centred equilibrium."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:la:thm:univ"
+   ],
+   "parent_headlines": [
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:cor:linear",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "corollary",
+   "number": "10.102",
+   "title": "no constant-impact linear price under a proportional rent",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:cor:linear"
+   ],
+   "statement": "In the setting of Section 10.13.2, that is, with the proportional rent $\\vk|x|$, $\\vk>0$, and the stationary mean-reverting fundamental ($a>0$), no stationary equilibrium has a price rule of the form $dp=-ap\\,dt+\\lambda\\,dQ$ with a constant $\\lambda>0$. In particular no stationary Gaussian linear profile is an equilibrium of this game.",
+   "key_hypotheses": [
+    "In the setting of Section 10.13.2, that is, with the proportional rent $\\vk|x|$, $\\vk>0$, and the stationary mean-reverting fundamental ($a>0$), no stationary equilibrium has a price rule of the form $dp=-ap\\,dt+\\lambda\\,dQ$ with a [truncated]"
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:la:thm:br"
+   ],
+   "parent_headlines": [
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:thm:pos",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "theorem",
+   "number": "10.103",
+   "title": "positive payoff against every price rule",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:thm:pos"
+   ],
+   "statement": "For $\\theta>\\vk$ and $T>0$ let $\\pi_\\theta(T)=\\Pp(|\\xi|>\\theta)$ with $\\xi\\sim N(0,V_0(1-e^{-2aT}))$, and put \\[ \\Pi_{\\min}=\\sup_{\\theta>\\vk,\\ T>0}\\ \\frac{\\sz\\,(\\theta-\\vk)\\,\\pi_\\theta(T)^2}{2\\sqrt T}>0 . \\] For every price rule $\\mathfrak p$, $\\sup_{x'}J(x';\\mathfrak p)\\ge\\Pi_{\\min}$. Every equilibrium has $\\Pi\\ge\\Pi_{\\min}$, and every stationary equilibrium has $V\\le V_0(1-\\Pi_{\\min}^2/\\cz^2)$.",
+   "key_hypotheses": [
+    "For $\\theta>\\vk$ and $T>0$ let $\\pi_\\theta(T)=\\Pp(|\\xi|>\\theta)$ with $\\xi\\sim N(0,V_0(1-e^{-2aT}))$, and put \\[ \\Pi_{\\min}=\\sup_{\\theta>\\vk,\\ T>0}\\ \\frac{\\sz\\,(\\theta-\\vk)\\,\\pi_\\theta(T)^2}{2\\sqrt T}>0 ."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:cor:reduce",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "corollary",
+   "number": "10.104",
+   "title": "reduction",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:cor:reduce"
+   ],
+   "statement": "For $F>0$ let $v_*(F)$ be the infimum of $V$ over stationary profiles with $\\Pi\\ge F$, and put $F_*=F_c(2k/\\pi)$. Every stationary equilibrium whose price rule is square integrable on Brownian paths satisfies \\[ V\\ \\ge\\ v_*(F_*)\\ \\ge\\ \\frac{v_*(F_*)}{\\cz}\\,\\Pi . \\] If $v_*(F_*)>0$, the capacity game with capacity on demand has the linear variance floor $V\\ge\\underline\\kappa_{\\rm eq}\\Pi$ with $\\underline\\kappa_{\\rm [truncated]",
+   "key_hypotheses": [
+    "For $F>0$ let $v_*(F)$ be the infimum of $V$ over stationary profiles with $\\Pi\\ge F$, and put $F_*=F_c(2k/\\pi)$."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:ef:thm:centred",
+    "FAMA-S:ef:thm:pos",
+    "FAMA-S:la:thm:univ"
+   ],
+   "parent_headlines": [
+    "FAMA-H058",
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "For memoryless rules the dispersion of the impact is measured, not bounded",
+    "The energy bound is not uniform in the surprise order",
+    "The floor is conditional: v_*(F_*) > 0 is not proved and no equilibrium argument bounds the ratio r",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value",
+    "The numerical check of ef:thm:comove(b) is a consistency check, not an independent test"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:thm:comove",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "theorem",
+   "number": "10.105",
+   "title": "floors from co-movement ratios",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:thm:comove"
+   ],
+   "statement": "Let a stationary profile satisfy $xe\\ge0$ and the hypotheses of Lemma I.7 for the thresholds used below. Let $s=1$ if the profile is centred and $s=2$ otherwise. * If $\\Pi\\ge0$ and $\\E R>0$, then \\[ V\\ \\ge\\ \\frac{2k\\,(1-V/V_0)}{27\\,s^2r^2}. \\] * If $\\Pi\\ge F>0$ and $\\eta<1$, then, with $m=\\E[xe]=\\sz^2\\E\\lambda$ the revenue, \\[ V\\ \\ge\\ \\frac{4k\\,(1-\\eta)\\,\\rho_G\\ \\E\\lambda}{\\Sigma+r_2(\\Sigma-2aV)}\\,F \\ \\ge\\ [truncated]",
+   "key_hypotheses": [
+    "Let a stationary profile satisfy $xe\\ge0$ and the hypotheses of Lemma I.7 for the thresholds used below.",
+    "Let $s=1$ if the profile is centred and $s=2$ otherwise."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:ca:lem:tanaka"
+   ],
+   "parent_headlines": [
+    "FAMA-H058",
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "For memoryless rules the dispersion of the impact is measured, not bounded",
+    "The energy bound is not uniform in the surprise order",
+    "The floor is conditional: v_*(F_*) > 0 is not proved and no equilibrium argument bounds the ratio r",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value",
+    "The numerical check of ef:thm:comove(b) is a consistency check, not an independent test"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:prop:modulus",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "10.107",
+   "title": "mean-square modulus of the error",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:prop:modulus"
+   ],
+   "statement": "For every stationary profile and $s<t$, \\[ \\E(e_t-e_s)^2\\ \\le\\ 6\\,\\Sigma\\,(t-s)\\Bigl(1+\\frac{a(t-s)}4\\Bigr). \\]",
+   "key_hypotheses": [
+    "For every stationary profile and $s<t$, \\[ \\E(e_t-e_s)^2\\ \\le\\ 6\\,\\Sigma\\,(t-s)\\Bigl(1+\\frac{a(t-s)}4\\Bigr)."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H058",
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "For memoryless rules the dispersion of the impact is measured, not bounded",
+    "The energy bound is not uniform in the surprise order",
+    "The floor is conditional: v_*(F_*) > 0 is not proved and no equilibrium argument bounds the ratio r",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value",
+    "The numerical check of ef:thm:comove(b) is a consistency check, not an independent test"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:thm:energy",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "theorem",
+   "number": "10.108",
+   "title": "the within-block term, energy form",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:thm:energy"
+   ],
+   "statement": "Let a stationary profile have $V>0$ and $X_2^2=\\E(x_t-\\hat x_t)^2<\\infty$, and let $g$ be the odd extension of $e\\mapsto(e-\\vk/2)^+$, as in Remark 10.92. For $s<t$ and $T=t-s$, \\begin{equation} \\Bigl|\\E\\int_s^t\\bigl(g(e_r)-g(e_s)\\bigr)\\,dI_r\\Bigr| \\ \\le\\ \\frac{2}{3\\sz}\\,\\sqrt{6\\Sigma\\bigl(1+\\tfrac{aT}4\\bigr)}\\ T^{3/2}\\,X_2 . \\end{equation} If moreover $V\\le4\\vk^2/e$ (with $e$ here the base of the natural logarithm), [truncated]",
+   "key_hypotheses": [
+    "Let a stationary profile have $V>0$ and $X_2^2=\\E(x_t-\\hat x_t)^2<\\infty$, and let $g$ be the odd extension of $e\\mapsto(e-\\vk/2)^+$, as in Remark 10.92.",
+    "For $s<t$ and $T=t-s$, \\begin{equation} \\Bigl|\\E\\int_s^t\\bigl(g(e_r)-g(e_s)\\bigr)\\,dI_r\\Bigr| \\ \\le\\ \\frac{2}{3\\sz}\\,\\sqrt{6\\Sigma\\bigl(1+\\tfrac{aT}4\\bigr)}\\ T^{3/2}\\,X_2 ."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:df:prop:frozen",
+    "FAMA-S:ef:prop:modulus"
+   ],
+   "parent_headlines": [
+    "FAMA-H058",
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "For memoryless rules the dispersion of the impact is measured, not bounded",
+    "The energy bound is not uniform in the surprise order",
+    "The floor is conditional: v_*(F_*) > 0 is not proved and no equilibrium argument bounds the ratio r",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value",
+    "The numerical check of ef:thm:comove(b) is a consistency check, not an independent test"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:prop:rent",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "10.109",
+   "title": "variance against the public rent rate",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:prop:rent"
+   ],
+   "statement": "Let a stationary profile satisfy $xe\\ge0$ and the hypotheses of Lemma I.7, and let $s$ be as in Theorem 10.105. Then \\[ V\\cdot\\E R^2\\ \\ge\\ \\frac{\\cz^2\\,(1-V/V_0)^2}{27\\,s^2}. \\] In particular $V\\ge\\cz^2(1-V/V_0)^2/(27s^2\\bar M^2)$ for every such profile with $|x|\\le\\bar M$, whatever its surplus.",
+   "key_hypotheses": [
+    "Let a stationary profile satisfy $xe\\ge0$ and the hypotheses of Lemma I.7, and let $s$ be as in Theorem 10.105."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:ca:lem:tanaka",
+    "FAMA-S:ef:thm:comove"
+   ],
+   "parent_headlines": [
+    "FAMA-H058",
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "For memoryless rules the dispersion of the impact is measured, not bounded",
+    "The energy bound is not uniform in the surprise order",
+    "The floor is conditional: v_*(F_*) > 0 is not proved and no equilibrium argument bounds the ratio r",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value",
+    "The numerical check of ef:thm:comove(b) is a consistency check, not an independent test"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:prop:flux",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "10.110",
+   "title": "flux identity",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:prop:flux"
+   ],
+   "statement": "Let a stationary profile have an error with density $\\nu$, and assume the hypotheses of Lemma I.7 for the functions $e\\mapsto(e-e_0)^+$, $e_0\\in\\mathbb R$. Then for almost every $e_0$ \\begin{equation} \\E\\bigl[\\bigl(\\lambda_t(x_t-\\hat x_t)+a\\,e_t\\bigr)\\efone\\{e_t>e_0\\}\\bigr]=\\tfrac12\\,D(e_0)\\,\\nu(e_0). \\end{equation} For a memoryless profile the left side is $\\int_{e_0}^\\infty(\\Lambda_1\\varphi-\\Xi+a\\,e)\\,\\nu\\,de$, so [truncated]",
+   "key_hypotheses": [
+    "Let a stationary profile have an error with density $\\nu$, and assume the hypotheses of Lemma I.7 for the functions $e\\mapsto(e-e_0)^+$, $e_0\\in\\mathbb R$."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:ca:lem:tanaka"
+   ],
+   "parent_headlines": [
+    "FAMA-H058",
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "For memoryless rules the dispersion of the impact is measured, not bounded",
+    "The energy bound is not uniform in the surprise order",
+    "The floor is conditional: v_*(F_*) > 0 is not proved and no equilibrium argument bounds the ratio r",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value",
+    "The numerical check of ef:thm:comove(b) is a consistency check, not an independent test"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:cor:memoryless",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "corollary",
+   "number": "10.111",
+   "title": "memoryless floors",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:cor:memoryless"
+   ],
+   "statement": "Let a stationary memoryless profile satisfy $e\\varphi(e)\\ge0$ and the hypotheses of Theorem 10.105. Put \\[ r_\\varphi=\\frac{\\operatorname*{ess\\,sup}_e\\Lambda_1(e)}{\\E\\lambda},\\qquad \\underline\\rho=\\frac{\\operatorname*{ess\\,inf}_{|e|>\\vk}\\Lambda_1(e)}{\\E\\lambda},\\qquad \\bar r_2=\\frac{\\operatorname*{ess\\,sup}_{|e|>\\vk}\\Lambda_2(e)}{\\E\\lambda^2}. \\] If $\\Pi\\ge0$ and $\\varphi\\ne0$, then [truncated]",
+   "key_hypotheses": [
+    "Let a stationary memoryless profile satisfy $e\\varphi(e)\\ge0$ and the hypotheses of Theorem 10.105.",
+    "If $\\Pi\\ge F>0$ and $\\eta<1$, then \\[ V\\ \\ge\\ \\frac{4k\\,(1-\\eta)\\,\\underline\\rho\\ \\E\\lambda}{\\Sigma+\\bar r_2(\\Sigma-2aV)}\\,F ."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:ef:thm:comove"
+   ],
+   "parent_headlines": [
+    "FAMA-H058",
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "For memoryless rules the dispersion of the impact is measured, not bounded",
+    "The energy bound is not uniform in the surprise order",
+    "The floor is conditional: v_*(F_*) > 0 is not proved and no equilibrium argument bounds the ratio r",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value",
+    "The numerical check of ef:thm:comove(b) is a consistency check, not an independent test"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:prop:reflect",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "10.113",
+   "title": "properties of the reflection curve",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:prop:reflect"
+   ],
+   "statement": "For every $L>0$ the equation for $V_L$ has exactly one solution in $(0,\\min\\{L^2/3,V_0\\})$. The pair $(V_L,\\lambda_L)$ satisfies the innovations identity, and $\\Pi_L$ is the payoff of reflection at $\\pm L$ against the linear price rule with impact $\\lambda_L$ (Theorem 10.26). At $a=0$ the curve is the score envelope: $V_L=L^2/3$ and $\\Pi_L=\\cz(1-\\vk/\\sqrt{3V_L})=\\Phi_{k/3}(V_L)$. For $a>0$ the variance at zero [truncated]",
+   "key_hypotheses": [
+    "For every $L>0$ the equation for $V_L$ has exactly one solution in $(0,\\min\\{L^2/3,V_0\\})$.",
+    "For $a>0$ the variance at zero surplus is strictly below the score floor, $V_\\vk<2k/3$."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:la:thm:br"
+   ],
+   "parent_headlines": [
+    "FAMA-H058",
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "For memoryless rules the dispersion of the impact is measured, not bounded",
+    "The energy bound is not uniform in the surprise order",
+    "The floor is conditional: v_*(F_*) > 0 is not proved and no equilibrium argument bounds the ratio r",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value",
+    "The numerical check of ef:thm:comove(b) is a consistency check, not an independent test"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:num:mimic",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "numresult",
+   "number": "10.114",
+   "title": "deviations that do not see the price",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:num:mimic"
+   ],
+   "statement": "(a) Centred deviations. A Gaussian linear strategy $x'=\\beta_1(\\mu-m')$ with its own Kalman–Bucy mean $m'$ is simulated ($3000$ paths, step $2\\times10^{-3}$, horizon $60$ after a burn-in of $15$) against three price rules driven by its flow: the linear rule of the Gaussian profile with gain $\\beta_0$, the same rule with the impact multiplied by $1+0.8\\sin(2\\pi t/3)$, and a nonlinear rule $2\\tanh(S/2)+0.3S$ of a [truncated]",
+   "key_hypotheses": [
+    "For $(\\beta_0,\\beta_1)=(0.6,0.6)$, $(0.6,1.5)$, $(0.6,0.973)$ and $(2.5,0.8)$ the value predicted by Theorem 10.101(i) is $0.4410$, $0.4449$, $0.4656$ and $0.4615$, and the twelve simulated payoffs differ from it by at most $0.0075$ [truncated]"
+   ],
+   "evidence_class": "numeric",
+   "evidence_note": "Stated in the text as a numerical result.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:ef:thm:centred",
+    "FAMA-S:ef:thm:pos"
+   ],
+   "parent_headlines": [
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value"
+   ]
+  },
+  {
+   "id": "FAMA-S:ef:num:filter",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "numresult",
+   "number": "10.115",
+   "title": "memoryless rules in the exact lattice filter",
+   "chapter_file": "sec_law4_eq_floor.tex",
+   "labels": [
+    "ef:num:filter"
+   ],
+   "statement": "The model is the discrete-time exact Bayes model of Numerical result 10.66 with one step $h=\\min\\{10^{-3},0.02/M_{\\rm eff}\\}$, where $M_{\\rm eff}$ is a slope scale of the rule, on a lattice of mesh $0.01$ ($0.005$ for thresholds below $0.2$) on $[-6,6]$, horizons $120$ to $400$ after a burn-in of $30$, and $40$ blocks for standard errors. For the linear rule it returns $V=0.7811$ and $\\Pi=0.4657$ against the exact [truncated]",
+   "key_hypotheses": [
+    "For the linear rule it returns $V=0.7811$ and $\\Pi=0.4657$ against the exact $0.7808$ and $0.4655$.",
+    "For the $32$ barrier runs in which the impact varies by less than $10$ per cent the closure of Definition 10.112 reproduces $V$ within $0.8$ per cent and $\\Pi$ within $0.0041$, over the range $V\\in[0.006,0.40]$ and $\\Pi\\in[-2.73,0.52]$.",
+    "In the remaining $19$ runs the error grows with the dispersion of the impact, to $2.1$ per cent in $V$ and $0.0097$ in $\\Pi$ at a coefficient of variation of $0.26$, and the closure overstates the surplus there."
+   ],
+   "evidence_class": "numeric",
+   "evidence_note": "Stated in the text as a numerical result.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:ef:prop:modulus",
+    "FAMA-S:ef:prop:rent",
+    "FAMA-S:ef:thm:comove",
+    "FAMA-S:tz:num:mesh"
+   ],
+   "parent_headlines": [
+    "FAMA-H058",
+    "FAMA-H057"
+   ],
+   "not_claimed": [
+    "Existence of an equilibrium is not proved",
+    "For memoryless rules the dispersion of the impact is measured, not bounded",
+    "The energy bound is not uniform in the surprise order",
+    "The floor is conditional: v_*(F_*) > 0 is not proved and no equilibrium argument bounds the ratio r",
+    "The inconspicuous-trade identity is due to Kyle and Back; the law-uniqueness lemma is a classical method",
+    "The negative profit of df:thm:coin concerns the restricted coin game only",
+    "The non-existence of a constant-impact linear price needs the proportional rent and a > 0; linear equilibria exist under quadratic costs with a fixed value",
+    "The numerical check of ef:thm:comove(b) is a consistency check, not an independent test"
+   ]
+  },
+  {
+   "id": "FAMA-S:fb:prop:closed",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "10.116",
+   "title": "closed form",
+   "chapter_file": "sec_law4_fc_bifurcation.tex",
+   "labels": [
+    "fb:prop:closed"
+   ],
+   "statement": "If $V_0>2k'$, the maximum is attained only at $V_1=(2k'V_0^2)^{1/3}$ and $F_c(k')=\\cz\\bigl(1-(2k'/V_0)^{1/3}\\bigr)^{3/2}$.",
+   "key_hypotheses": [
+    "If $V_0>2k'$, the maximum is attained only at $V_1=(2k'V_0^2)^{1/3}$ and $F_c(k')=\\cz\\bigl(1-(2k'/V_0)^{1/3}\\bigr)^{3/2}$."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H060"
+   ],
+   "not_claimed": [
+    "Between a = 0.15 and 0.19 the sign depends on the step extrapolation",
+    "No interval certificate, no proof of continuity in a or of uniqueness of the zero",
+    "One value of k",
+    "The pairs (M, L) at a = 0.13, 0.14, 0.16, 0.17 are interpolated, not optimised"
+   ]
+  },
+  {
+   "id": "FAMA-S:fb:prop:band",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "10.117",
+   "title": "the bound as an idealised hard band",
+   "chapter_file": "sec_law4_fc_bifurcation.tex",
+   "labels": [
+    "fb:prop:band"
+   ],
+   "statement": "For $k'=k/3$ and $L>\\vk$, $\\Phi_{k/3}(L^2/3)=\\sz\\sqrt{\\Sigma-2aL^2/3}\\,(1-\\vk/L)$. Hence $F_c(k/3)$ is the maximum of the right side over admissible $L$, attained at $L_c^3=3\\vk\\Sigma/(2a)$.",
+   "key_hypotheses": [
+    "For $k'=k/3$ and $L>\\vk$, $\\Phi_{k/3}(L^2/3)=\\sz\\sqrt{\\Sigma-2aL^2/3}\\,(1-\\vk/L)$."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H060"
+   ],
+   "not_claimed": [
+    "Between a = 0.15 and 0.19 the sign depends on the step extrapolation",
+    "No interval certificate, no proof of continuity in a or of uniqueness of the zero",
+    "One value of k",
+    "The pairs (M, L) at a = 0.13, 0.14, 0.16, 0.17 are interpolated, not optimised"
+   ]
+  },
+  {
+   "id": "FAMA-S:fb:num:gap",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "numresult",
+   "number": "10.118",
+   "title": "the gap on fresh paths",
+   "chapter_file": "sec_law4_fc_bifurcation.tex",
+   "labels": [
+    "fb:num:gap"
+   ],
+   "statement": "The pooled gaps $G=\\Pi_{M,L}-F_c(k/3)$ are as follows. Standard errors are in the last digit shown, in units of $10^{-5}$; $V$ is the variance of the error. \\begin{center}\\small \\begin{tabular}{@{}rrrrrrr@{}} \\toprule $a$ & $M$ & $L$ & $F_c(k/3)$ & $10^5G$ at step $h$ & $10^5G$ extrapolated & $V$\\\\ \\midrule 0.03 & 6.73 & 2.309 & 0.77161 & $-191\\,(3)$ & $-151\\,(5)$ & 2.560\\\\ 0.06 & 9.16 & 1.820 & 0.71554 & [truncated]",
+   "key_hypotheses": [],
+   "evidence_class": "numeric",
+   "evidence_note": "Stated in the text as a numerical result.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:tz:num:mesh"
+   ],
+   "parent_headlines": [
+    "FAMA-H060"
+   ],
+   "not_claimed": [
+    "Between a = 0.15 and 0.19 the sign depends on the step extrapolation",
+    "No interval certificate, no proof of continuity in a or of uniqueness of the zero",
+    "One value of k",
+    "The pairs (M, L) at a = 0.13, 0.14, 0.16, 0.17 are interpolated, not optimised"
+   ]
+  },
+  {
+   "id": "FAMA-S:fb:num:astar",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "numresult",
+   "number": "10.119",
+   "title": "location of the sign change",
+   "chapter_file": "sec_law4_fc_bifurcation.tex",
+   "labels": [
+    "fb:num:astar"
+   ],
+   "statement": "A weighted linear fit of the extrapolated gap over $a\\in\\{0.13,\\dots,0.17\\}$ has its zero at \\[ a_*=0.156\\quad(statistical standard error 0.002), \\] with $\\chi^2=1.1$ on $3$ degrees of freedom and slope $0.014$. A quadratic fit over $a\\in[0.10,0.20]$ gives $0.156$ $(0.002)$. The zero depends on the treatment of the time step: \\begin{center}\\small \\begin{tabular}{@{}lll@{}} \\toprule estimator & points used & zero of [truncated]",
+   "key_hypotheses": [],
+   "evidence_class": "numeric",
+   "evidence_note": "Stated in the text as a numerical result.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H060"
+   ],
+   "not_claimed": [
+    "Between a = 0.15 and 0.19 the sign depends on the step extrapolation",
+    "No interval certificate, no proof of continuity in a or of uniqueness of the zero",
+    "One value of k",
+    "The pairs (M, L) at a = 0.13, 0.14, 0.16, 0.17 are interpolated, not optimised"
    ]
   },
   {
@@ -19259,10 +20684,17 @@
    "evidence_class": "analytic-prose",
    "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
    "lean_modules": [],
-   "prose_gap": "Whole statement rests on the prose proof or the stated computation.",
+   "prose_gap": "See parent headline record.",
    "depends_on": [],
-   "parent_headlines": [],
-   "not_claimed": []
+   "parent_headlines": [
+    "FAMA-H058"
+   ],
+   "not_claimed": [
+    "For memoryless rules the dispersion of the impact is measured, not bounded",
+    "The energy bound is not uniform in the surprise order",
+    "The floor is conditional: v_*(F_*) > 0 is not proved and no equilibrium argument bounds the ratio r",
+    "The numerical check of ef:thm:comove(b) is a consistency check, not an independent test"
+   ]
   },
   {
    "id": "FAMA-S:ca:thm:public",
@@ -21568,6 +23000,28 @@
     "FAMA-H049",
     "FAMA-H056",
     "FAMA-S:ji:thm:limit"
+   ]
+  },
+  {
+   "path": "lean/v400_cores/ReversePinskerSimplexCore.lean",
+   "library": "FamaV400",
+   "theorem_lemma_count": 33,
+   "used_by": [
+    "FAMA-H061",
+    "FAMA-S:lv:thm:K"
+   ]
+  },
+  {
+   "path": "lean/v400_cores/JacobiLotCornerCore.lean",
+   "library": "FamaV400",
+   "theorem_lemma_count": 45,
+   "used_by": [
+    "FAMA-H061",
+    "FAMA-S:igr:thm:chain",
+    "FAMA-S:igr:lem:id",
+    "FAMA-S:igr:thm:gap",
+    "FAMA-S:igr:lem:L",
+    "FAMA-S:igr:thm:lot"
    ]
   }
  ]

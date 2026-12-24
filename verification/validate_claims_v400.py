@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate claims_v390.json and LEAN_PROSE_BRIDGE.md. Exit code 0 means every check passed."""
+"""Validate claims_v400.json and LEAN_PROSE_BRIDGE.md. Exit code 0 means every check passed."""
 import argparse
 import json
 import re
@@ -7,17 +7,18 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REGISTER = HERE if (HERE / "claims_v390.json").is_file() else HERE.parent
+REGISTER = HERE if (HERE / "claims_v400.json").is_file() else HERE.parent
 REPO = HERE.parent
 V380_CORE_FILES = ("GapMonotonicityCore.lean", "ExcessSignCore.lean", "HiddenEntryRelaxationCore.lean")
 V390_CORE_FILES = ("RoundTripCertificateCore.lean", "ReversePinskerBinaryCore.lean", "CubicInsiderCapCore.lean")
+V400_CORE_FILES = ("ReversePinskerSimplexCore.lean", "JacobiLotCornerCore.lean")
 
 
 def default_src():
     repo = REPO / "monograph" / "src"
     if repo.is_dir():
         return repo
-    found = sorted(HERE.parents[1].glob("*-v390-monograph"))
+    found = sorted(HERE.parents[1].glob("*-v400-monograph"))
     return found[-1] if found else repo
 
 
@@ -109,6 +110,10 @@ def resolve_lean_file(lean_root, v380_cores, v390_cores, rel_path):
         alt = v380_cores / rel_path.split("lean/v380_cores/", 1)[1]
         if alt.is_file():
             return alt
+    if rel_path.startswith("lean/v400_cores/") and v390_cores is not None:
+        alt = v390_cores.parent / "v400_cores" / rel_path.split("lean/v400_cores/", 1)[1]
+        if alt.is_file():
+            return alt
     if rel_path.startswith("lean/v390_cores/") and v390_cores is not None:
         alt = v390_cores / rel_path.split("lean/v390_cores/", 1)[1]
         if alt.is_file():
@@ -124,7 +129,7 @@ def resolve_lean_file(lean_root, v380_cores, v390_cores, rel_path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dir", default=str(REGISTER), help="directory holding claims_v390.json and LEAN_PROSE_BRIDGE.md")
+    ap.add_argument("--dir", default=str(REGISTER), help="directory holding claims_v400.json and LEAN_PROSE_BRIDGE.md")
     ap.add_argument("--src", default=str(default_src()),
                     help="monograph source directory; theorem numbers are checked only if it holds a built main.aux")
     ap.add_argument("--lean-root", default=str(default_lean()))
@@ -138,7 +143,7 @@ def main():
     v380_cores = Path(a.v380_cores).resolve() if a.v380_cores else (lean_root / "v380_cores")
     v390_cores = Path(a.v390_cores).resolve() if a.v390_cores else (lean_root / "v390_cores")
     errors = []
-    doc = json.loads((out / "claims_v390.json").read_text())
+    doc = json.loads((out / "claims_v400.json").read_text())
     check_schema(doc, SCHEMA, "$", errors)
 
     records = doc["headlines"] + doc["statements"] + doc["open_problems"]
@@ -155,7 +160,7 @@ def main():
     md = (out / "LEAN_PROSE_BRIDGE.md").read_text()
     mentioned += [("LEAN_PROSE_BRIDGE.md", p, []) for p in re.findall(r"`(lean/[^`]+\.lean)`", md)]
     for owner, path, decls in mentioned:
-        if a.seeded_external_lean and not (path.startswith("lean/v380_cores/") or path.startswith("lean/v390_cores/")):
+        if a.seeded_external_lean and not path.startswith(("lean/v380_cores/", "lean/v390_cores/", "lean/v400_cores/")):
             n_path += 1
             continue
         file = resolve_lean_file(lean_root, v380_cores, v390_cores, path)
@@ -178,10 +183,18 @@ def main():
     for fname in V390_CORE_FILES:
         if (v390_cores and (v390_cores / fname).is_file()):
             on_disk.add("lean/v390_cores/" + fname)
+    for fname in V400_CORE_FILES:
+        if v390_cores and (v390_cores.parent / "v400_cores" / fname).is_file():
+            on_disk.add("lean/v400_cores/" + fname)
     listed = {m["path"] for m in doc["lean_inventory"]}
     errors += ["module missing from inventory: %s" % p for p in sorted(on_disk - listed)]
-    if len(listed) != 131:
-        errors.append("expected 131 Lean modules in inventory, got %d" % len(listed))
+    lakefile = (lean_root / "lakefile.lean").read_text()
+    if "lean_lib FamaV400" not in lakefile or any("`%s" % f[:-5] not in lakefile for f in V400_CORE_FILES):
+        errors.append("lakefile does not build library FamaV400")
+    errors += ["%s: library should be FamaV400" % m["path"] for m in doc["lean_inventory"]
+               if m["path"].startswith("lean/v400_cores/") and m["library"] != "FamaV400"]
+    if len(listed) != 133:
+        errors.append("expected 133 Lean modules in inventory, got %d" % len(listed))
 
     if not (src / "main.tex").is_file():
         errors.append("monograph source not found; pass --src")
@@ -242,22 +255,22 @@ def main():
             errors += ["statement missing from register: %s (%s)" % (x, name) for x in env.findall(tex) if x not in have]
 
     process = ("Wa" + "ve", "UNVER" + "IFIED")
-    for name in ("claims_v390.json", "LEAN_PROSE_BRIDGE.md"):
+    for name in ("claims_v400.json", "LEAN_PROSE_BRIDGE.md"):
         text = (out / name).read_text()
         errors += ["%s: process word %s" % (name, w) for w in process if w in text]
         if "A.41" in text:
             errors.append("%s: stale certificate number A.41" % name)
 
     home, dashes = "/" + "Users/", ("\u2014", "-" * 3)
-    public = [out / "claims_v390.json", out / "LEAN_PROSE_BRIDGE.md", Path(__file__).resolve()]
-    public += [p for p in (HERE / "build_claims_v390.py", HERE / "headline_data.py") if p.is_file()]
+    public = [out / "claims_v400.json", out / "LEAN_PROSE_BRIDGE.md", Path(__file__).resolve()]
+    public += [p for p in (HERE / "build_claims_v400.py", HERE / "headline_data.py") if p.is_file()]
     for file in public:
         name, text = file.name, file.read_text()
         if home in text:
             errors.append("%s: home-directory path leak" % name)
         if dashes[0] in text:
             errors.append("%s: em dash" % name)
-        if name == "claims_v390.json" and (dashes[1] in text or "\\u2014" in text):
+        if name == "claims_v400.json" and (dashes[1] in text or "\\u2014" in text):
             errors.append("%s: TeX or escaped em dash" % name)
 
     for e in errors:

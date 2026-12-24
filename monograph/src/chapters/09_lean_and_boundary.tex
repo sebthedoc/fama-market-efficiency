@@ -13,10 +13,10 @@ filtering error requires a stochastic integral.
 The build distributed with this edition uses Lean 4.36.0 and Mathlib
 v4.36.0 at revision\par
 \noindent\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.\par
-It has 128 modules in four Lake libraries. Three further single-file
+It has 131 modules in five Lake libraries. Two further single-file
 modules, added in this edition, are compiled outside this build and are
-described in Section~\ref{lean:sec:v39}; the counts of this section do
-not include them, and together with them the edition has 131 modules.
+described in Section~\ref{lean:sec:v40}; the counts of this section do
+not include them, and together with them the edition has 133 modules.
 \begin{center}
 \begin{tabular}{lrrrr}
 \hline
@@ -26,16 +26,18 @@ Library & Modules & Lines & Bytes & Declarations\\
 \texttt{FamaCited} (cited, single file) & 18 & 10,651 & 499,968 & 537\\
 \texttt{FamaMultifile} (cited, multi-file) & 36 & 14,220 & 704,988 & 813\\
 \texttt{FamaV380} (Section~\ref{lean:sec:v38}) & 3 & 735 & 32,113 & 46\\
+\texttt{FamaV390} (Section~\ref{lean:sec:v39}) & 3 & 1,013 & 44,147 & 53\\
 \hline
-Built & 128 & 69,288 & 3,286,421 & 3,906\\
+Built & 131 & 70,301 & 3,330,568 & 3,959\\
 \hline
 \end{tabular}
 \end{center}
 Lines are newline counts. The last column counts the source declarations
-that begin with the keyword \texttt{theorem} or \texttt{lemma} (3,024
+that begin with the keyword \texttt{theorem} or \texttt{lemma} (3,077
 \texttt{theorem} and 882 \texttt{lemma} declarations in all; 2,085 and
 425 in \texttt{Fama}, 462 and 75 in \texttt{FamaCited}, 455 and 358 in
-\texttt{FamaMultifile}, 22 and 24 in \texttt{FamaV380}), private
+\texttt{FamaMultifile}, 22 and 24 in \texttt{FamaV380}, 53 and none in
+\texttt{FamaV390}), private
 ones included, after comments have been removed. It was recomputed from
 the distributed source files for this edition. A declaration in this
 sense need not correspond to a separate economic proposition: the count
@@ -59,30 +61,33 @@ source that did not compile on its own, because the 28 dependencies were
 missing. They are now part of the build.
 
 From the \texttt{lean} directory, \texttt{lake exe cache get} retrieves
-the matching Mathlib objects and \texttt{lake build} builds the four
-libraries (the three modules of \texttt{FamaV380} are described in
-Section~\ref{lean:sec:v38}). A clean build of the 125 modules of the
-first three libraries completes with no error (18,502 jobs, reusing the
-18,249 Mathlib targets), and each of the three modules of
-\texttt{FamaV380} imports only Mathlib and compiles with no error under
-the same toolchain. The 125-module build log contains 148 compiler messages
+the matching Mathlib objects and \texttt{lake build} builds the five
+libraries (the modules of \texttt{FamaV380} and \texttt{FamaV390} are
+described in Sections~\ref{lean:sec:v38} and~\ref{lean:sec:v39}). The
+recorded clean build is that of the 125 modules of the first three
+libraries, which completes with no error (18,502 jobs, reusing the
+18,249 Mathlib targets); each of the six modules of \texttt{FamaV380}
+and \texttt{FamaV390} imports only Mathlib and compiles with no error
+under the same toolchain. The 125-module build log contains 148 compiler messages
 with a source position (unused variables and \texttt{simp} arguments,
 deprecated names, proof simplification hints), none of them in the 13
 modules of Section~\ref{lean:sec:standalone} and one in the five modules
 of Section~\ref{lean:sec:process} (an unused section variable
 \texttt{IsProbabilityMeasure P} in \texttt{LawIIIPriceProcess},
 line~611), together with Lake's advisory hints about the Mathlib module
-system. All 128 built modules can be imported into one environment, since
-\texttt{FamaV380} lives in its own namespace and shares no module or
-declaration name with the other three libraries.
+system. All 131 built modules can be imported into one environment, since
+\texttt{FamaV380} and \texttt{FamaV390} live in their own namespaces and
+share no module or declaration name with each other or with the other
+three libraries.
 
-A scan of the 128 built source files with comments and string literals
+A scan of the 131 built source files with comments and string literals
 removed finds no \texttt{sorry}, \texttt{admit}, \texttt{sorryAx},
 \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by},
 \texttt{extern} or \texttt{opaque}, and no declaration of an
 \texttt{axiom}. A transitive environment audit over every one of the
 9,744 constants of the first three libraries, together with
-\texttt{\#print axioms} on the 63 declarations of \texttt{FamaV380},
+\texttt{\#print axioms} on the 63 declarations of \texttt{FamaV380} and
+the 50 public declarations of \texttt{FamaV390},
 finds zero user axiom declarations and reaches only \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}. All 955
 \texttt{\#print axioms} lines in the 125-module build log likewise report
@@ -988,12 +993,12 @@ output and
 the Lean inequalities for supplied constants have distinct premises.
 Neither extends the localization estimate to arbitrary amplitudes.
 
-\section{The \texttt{FamaV380} library (three cores added in the preceding edition)}
+\section{The \texttt{FamaV380} library (three cores added two editions ago)}
 \label{lean:sec:v38}
 
-Three single-file modules were written in the preceding edition and are
-now registered in \texttt{lakefile.lean} as the fourth Lake library
-\texttt{FamaV380} of the 128-module build. Each imports only Mathlib
+Three single-file modules were written two editions ago and are
+registered in \texttt{lakefile.lean} as the fourth Lake library
+\texttt{FamaV380} of the 131-module build. Each imports only Mathlib
 v4.36.0 under Lean 4.36.0.
 \begin{center}
 \begin{tabular}{lrrl}
@@ -1045,17 +1050,15 @@ the identification of the two branches with the piecewise floor, and
 its monotonicity.
 \end{description}
 
-\section{Three cores added in this edition, compiled outside the build}
+\section{The \texttt{FamaV390} library (three cores added in the preceding edition)}
 \label{lean:sec:v39}
 
-Three further single-file modules were written for this edition to
-certify finite and algebraic results introduced or corrected in the
-preceding edition. Each imports only Mathlib and was compiled by itself
-with Lean 4.36.0 against a built Mathlib v4.36.0. They are not yet listed
-in the \texttt{lakefile} of Section~\ref{lean:sec:build}, so the
-statement that one \texttt{lake build} compiles everything applies to the
-128 modules there and not to these three. Together with them the edition
-has 131 modules.
+Three single-file modules were written for the preceding edition to
+certify finite and algebraic results introduced or corrected one edition
+earlier. Each imports only Mathlib and was compiled by itself
+with Lean 4.36.0 against a built Mathlib v4.36.0. They are now registered
+in the \texttt{lakefile} of Section~\ref{lean:sec:build} as the fifth
+Lake library \texttt{FamaV390} of the 131-module build.
 \begin{center}
 \begin{tabular}{lrrl}
 \hline
@@ -1075,7 +1078,7 @@ declarations (definitions and theorems): 46 use \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}, three use
 \texttt{propext} and \texttt{Quot.sound}, and one uses \texttt{propext}.
 All declarations are in the namespace \texttt{FamaV390}, which shares no
-module name or declaration name with the 128 built modules. The files,
+module name or declaration name with the other 128 built modules. The files,
 \texttt{build.sh}, the audit file and \texttt{axioms.log} are distributed
 in \nolinkurl{lean/v390_cores}.
 
@@ -1102,9 +1105,10 @@ $c_1\theta_{t+1}^2\lambda_t\le4\lambda_{t+1}$, and constant coefficients
 satisfy the certificate automatically. Not formalized: optimality of the
 profile orders at fixed capacity (part~(o)), the equivalence between
 $\mathcal Q\le0$ and equilibrium against joint order-and-capacity
-deviations (part~(n)), the transition system \eqref{jbs:eq:path} itself,
-and the tridiagonal recursion and lot-corner gap certificate of
-Section~\ref{igr:sec}.
+deviations (part~(n)), and the transition system \eqref{jbs:eq:path}
+itself. The tridiagonal recursion and the lot-corner gap certificate of
+Section~\ref{igr:sec} are the subject of \texttt{JacobiLotCornerCore}
+(Section~\ref{lean:sec:v40}).
 \item[\texttt{ReversePinskerBinaryCore}.] Two finite-state information
 inequalities of Sections~\ref{ld:sec} and~\ref{lv:sec}
 (\texttt{kl\_le\_L\_min\_mul\_chi2}, \texttt{L\_min\_le\_of\_bound},
@@ -1118,9 +1122,11 @@ less likely state (Theorem~\ref{ld:thm:log}(iii),
 Lemma~\ref{lv:lem:two}). Second, for the symmetric binary report with
 posteriors $\tfrac12\pm d$, $d\in(0,\tfrac12]$, and $\tau\ge0$,
 $\tau(1-e^{-I(d)})\le2\tau d^2$, with equality when $\tau>0$ if and only
-if $d=\tfrac12$ (Proposition~\ref{lv:prop:bin}). Not formalized: the
-$n\ge3$ simplex theorem (Theorem~\ref{lv:thm:K}), the ``equality only
-if'' uniqueness clause of Lemma~\ref{lv:lem:two} at interior posteriors,
+if $d=\tfrac12$ (Proposition~\ref{lv:prop:bin}). Not formalized in this
+module: the $n\ge3$ simplex theorem (Theorem~\ref{lv:thm:K}) and the
+``equality only if'' uniqueness clause of Lemma~\ref{lv:lem:two} at
+interior posteriors, both of which are now proved in
+\texttt{ReversePinskerSimplexCore} (Section~\ref{lean:sec:v40}),
 and the power-series representation of $I(d)$ (the proof works directly
 from the closed-form Kullback--Leibler divergence).
 \item[\texttt{CubicInsiderCapCore}.] The finite algebra of the
@@ -1142,5 +1148,115 @@ equation \eqref{ji:eq:c} and Lyapunov system, and the multi-state
 equilibria outside the closure family (Section~\ref{igr:sec}).
 \end{description}
 \endgroup
+
+\section{Two cores added in this edition, compiled outside the build}
+\label{lean:sec:v40}
+
+Two further single-file modules were written for this edition. They
+certify one theorem of Chapter~\ref{sec:law} and the finite and algebraic
+content of Section~\ref{igr:sec:rt}, both of which were prose only in
+the preceding edition. Each imports only Mathlib and was compiled by
+itself with Lean 4.36.0 against a built Mathlib v4.36.0, with no error
+and no warning. They are not listed in the \texttt{lakefile} of
+Section~\ref{lean:sec:build}, so the statement that one
+\texttt{lake build} compiles everything applies to the 131 modules there
+and not to these two. Together with them the edition has 133 modules.
+\begin{center}
+\begin{tabular}{lrrl}
+\hline
+Module & Lines & Bytes & Statements of the text\\
+\hline
+\texttt{ReversePinskerSimplexCore} & 1,067 & 47,440 & Theorem~\ref{lv:thm:K}\\
+\texttt{JacobiLotCornerCore} & 1,585 & 70,604 & Thm.~\ref{igr:thm:chain}, \ref{igr:thm:gap}, \ref{igr:thm:lot}, Lem.~\ref{igr:lem:id}, \ref{igr:lem:L}\\
+\hline
+\end{tabular}
+\end{center}
+The two files contain 78 \texttt{theorem} declarations (46 public and 32
+\texttt{private}) across 2,652 lines and contain no \texttt{sorry},
+\texttt{admit}, \texttt{axiom} or \texttt{native\_decide}. An audit file
+(\texttt{AxiomAudit.lean}) runs \texttt{\#print axioms} on all 77 public
+declarations (definitions, one structure and theorems): each of them
+uses \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
+and no other axiom. The declarations are in the namespaces
+\texttt{FamaV400.SimplexPinsker} and \texttt{FamaV400.JacobiLot}, which
+share no module name or declaration name with the 131 built modules. The
+files, \texttt{build.sh}, the audit file and \texttt{axioms.log} are
+distributed in \nolinkurl{lean/v400_cores}. No error in the printed
+statements of the text was found during the formalisation.
+
+\begingroup
+\renewcommand{\_}{\textunderscore\allowbreak}
+\sloppy
+\begin{description}
+\item[\texttt{ReversePinskerSimplexCore}.] Theorem~\ref{lv:thm:K} for
+every finite state space with at least two states
+(\texttt{kl\_le\_L\_qmin\_mul\_chi2}, \texttt{kl\_eq\_iff},
+\texttt{isLeast\_L\_qmin}). For a prior $q$ with all $q_i>0$ and
+$q_{\min}=\min_iq_i$, and every $P$ in the simplex,
+$\mathrm{KL}(P\Vert q)\le L(q_{\min})\,\chi^2(P\Vert q)$ with
+$L(x)=-(1-x)\log(1-x)/x$; equality holds if and only if $P=q$ or $P$ is
+the prior conditioned on the complement of a state of least prior
+probability; and $L(q_{\min})$ is the least constant valid for all $P$.
+The proof follows the text (a maximiser on the simplex, then two cases)
+with two changes: the second-order condition is replaced by a
+perturbation that uses strict convexity, and the two-state lemma is
+proved in strict form in the interior through the sign of a second
+derivative, which gives the equality case. Assumed: nothing beyond the
+finite-dimensional statement, with $\log0=0$ as in Mathlib, which agrees
+with the convention $0\log0=0$. Not formalized: the verification theorem
+(Theorem~\ref{lv:thm:ver}) in which the constant is used, and every
+statement of Section~\ref{lv:sec} about the continuous-time research
+problem.
+\item[\texttt{JacobiLotCornerCore}.] The algebra of
+Section~\ref{igr:sec:rt}. Part one is the pivot criterion for a
+tridiagonal form and the identity that writes the round-trip form
+$\mathcal Q$ in post-trade gap displacements (Theorem~\ref{igr:thm:chain};
+\texttt{sum\_term\_eq}, \texttt{Qform\_of\_support}, \texttt{kappa\_eq},
+\texttt{hseq\_succ}). For order sequences of finite support,
+$\mathcal Q\le0$ for all of them if and only if $h_t>0$ for all $t$
+(\texttt{no\_round\_trip\_iff}), with strict negativity for $x\ne0$
+(\texttt{Qform\_neg\_of\_hseq\_pos}) and an explicit profitable round
+trip at the first $h_t\le0$ (\texttt{exists\_profitable}); and the
+certificate \eqref{igr:eq:super} gives $\mathcal Q\le0$, and
+$\mathcal Q<0$ for $x\ne0$, for every $x$ whose series converges
+(\texttt{Qform\_neg\_of\_certificate}). Part two takes a structure
+\texttt{Path} that packages the hypotheses $0<\alpha\le1$, $0<q<1$,
+$S>0$, $\iota\ge0$, $\tau>0$, $N\ge1$, $g_0>0$, $z_t>0$, $A_t\ge0$ and
+the price, gap, value and first-order equations of
+\eqref{jbs:eq:path}, and proves from it Lemma~\ref{igr:lem:id}(a) to (c)
+(\texttt{Path.lemma\_a}, \texttt{Path.signs}, \texttt{Path.lemma\_b},
+\texttt{Path.four\_kappa}, \texttt{Path.recursion},
+\texttt{Path.rr\_ratio}), the equivalence of (G1) to (G4) and its
+consequences (Theorem~\ref{igr:thm:gap}; \texttt{Path.G1\_iff\_G2},
+\texttt{Path.G2\_iff\_G3}, \texttt{Path.G4},
+\texttt{Path.rho\_le\_one\_of\_share},
+\texttt{Path.no\_round\_trip\_of\_gap}), the three parts of
+Lemma~\ref{igr:lem:L} (\texttt{Lc\_strictly\_decreasing},
+\texttt{Lc\_div\_sq\_antitone}, \texttt{Lc\_ge\_of\_le},
+\texttt{Lc\_one\_ge}) and the lot-corner theorem at $\iota=0$
+(Theorem~\ref{igr:thm:lot}; \texttt{Path.failure\_persists},
+\texttt{Path.lot\_rho\_le\_one}, \texttt{Path.lot\_corner}). In
+Lemma~\ref{igr:lem:L}(i) the text checks a numerical inequality case by
+case for small $N$; the module proves one polynomial inequality in
+$\sqrt N$ that is valid for every real $N\ge1$. What the module assumes
+and leaves out is the following. Every theorem about paths is
+conditional on a \texttt{Path}, and no instance of \texttt{Path} is
+constructed: existence of a solution of \eqref{jbs:eq:path}
+(Theorem~\ref{ji:thm:exist}) is not formalized. \texttt{Path} omits the
+capacity condition, $\upsilon_t>0$ and boundedness of $A_t$, none of
+which the lot argument uses. The step from the absence of a profitable
+round trip to equilibrium against all orders and capacities
+(Proposition~\ref{jbs:prop:path}(n)) is not formalized. The exact test
+is proved for finitely supported sequences only; the lot theorem covers
+every $x$ whose series converges, and that the series converges for
+every $x$ with $\langle x^2\rangle<\infty$ is the boundedness argument of
+Proposition~\ref{jbs:prop:path}, which is not formalized.
+Proposition~\ref{igr:prop:prim}, the remarks and the numerical results of
+Section~\ref{igr:sec} are not covered.
+\end{description}
+\endgroup
 None of the results newly added in this edition
-(Sections~\ref{igr:sec} and~\ref{df:sec}) has a Lean core.
+(Sections~\ref{mru:sec}, \ref{ef:sec} and~\ref{fb:sec}) has a Lean core.
+In particular the scalar bound for two or more insiders
+(Theorem~\ref{mru:thm:N2}), which is an elementary argument on the same
+\texttt{Path} structure, is prose only.

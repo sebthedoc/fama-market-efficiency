@@ -1,0 +1,464 @@
+% ===== module mru: round trips on the transition path with a moving fundamental (follows module igr) =====
+\begingroup\sloppy
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\section[Round trips with a moving fundamental]{Round trips on a transition path with a moving fundamental: the scalar bound, the failure of the gap certificate, and uniqueness}\label{mru:sec}
+
+A solved transition path is an equilibrium only if no insider can profit from a round trip:
+pushing the price while the price coefficient is high and unwinding after it has fallen.
+For the lot corner this was excluded on every solution by the gap certificate (G1) of
+Theorem~\ref{igr:thm:gap}. For a moving fundamental the same certificate was available only below a
+capacity threshold (Proposition~\ref{igr:prop:prim}), and the stronger-looking scalar bound
+\(\kappa_t\le\frac14\) was observed and not proved. This section settles the relation
+between the two tests and most of the question. The scalar bound is not the stronger test:
+it is implied by (G1) batch by batch, and it survives where (G1) does not. With two or more
+insiders it holds on every solution, for all primitives, by a three-line argument, so the
+capacity threshold disappears. With one insider (G1) is false on solutions with a moving
+fundamental when the capacity rent is small; the scalar bound still holds on all computed
+paths, it is proved in an explicit range, and the general case is reduced to one statement
+about three consecutive batches.
+
+Round trips under time-varying price impact are a known source of price manipulation
+\citep{hubermanstanzl2004,gatheral2010,alfonsischiedslynko2012,fruthschonebornurusov2014,alfonsiacevedo2014}.
+In that literature the impact function, or the depth and resilience of the book, is given:
+\citet{fruthschonebornurusov2014} characterise when time-dependent liquidity admits
+profitable round trips, and \citet{alfonsiacevedo2014} do so for general book shapes. Here
+the coefficient is the equilibrium price coefficient of a solved transition path, and the
+question is whether that path itself excludes them. In equilibrium with stochastic
+liquidity the comparison is \citet{collindufresnefos2016}. The discrete-time existence
+result for several insiders of \citet{choilarsen2026} has a constant fundamental and fixed
+dates and does not cover a moving fundamental with rented capacity. The test of positive
+definiteness of a tridiagonal form by the signs of its pivots, used through
+Theorem~\ref{igr:thm:chain}, is textbook linear algebra; what is claimed here is the bound
+on the pivots along every solution. The literature search behind these sentences was
+targeted and read the two nearest papers at the level of their abstracts; it is not a
+proof of novelty.
+
+\subsection{Setting}\label{mru:sec:setting}
+
+Notation is that of the transition system \eqref{jbs:eq:path} and of Lemma~\ref{igr:lem:id}:
+\(N\ge1\) insiders, \(a\ge0\), \(\alpha=e^{-a\Delta}\le1\), \(q=e^{-\nu\Delta}<1\), \(c_1=q\alpha^2\),
+\(S=\sigma^2\Delta\), \(\iota\ge0\), \(\gamma_t=\alpha^2g_{t-1}+\iota\), \(\phi_t=g_t/\gamma_t\),
+\(y_t=1-\phi_t\), \(z_t=b_t/N\), \(\theta_t=1-y_t(N-1)/N\), \(\tau=1/(2T\Delta)\), and
+\begin{gather*}
+ \eta_t=\frac{y_t}{N\phi_t},\qquad u_t=1+\eta_t=\frac{\theta_t}{\phi_t},\qquad
+ \varepsilon_t=2\tau z_t,\qquad r_t=\frac{\varepsilon_t}{\phi_t},\\
+ \psi_t=1-\eta_t-r_t,\qquad
+ \vartheta_{t+1}=\frac{\alpha^2g_t}{\gamma_{t+1}},\qquad
+ \rho_t=q\,\vartheta_{t+1}\,\phi_t\,u_{t+1}.
+\end{gather*}
+A \emph{solution} is a solution of the transition system in the sense of
+Proposition~\ref{jbs:prop:path}: \(A_t\ge0\) bounded and \(\upsilon_t>0\). Unless the
+contrary is said, \(\tau>0\), so that \(r_t>0\). At \(\tau=0\) (unbounded capacity)
+\(r_t=0\) for all \(t\); the statements below that divide by \(r_t\) or \(z_t\), or assert
+a strict inequality between \(r_{t+1}\) and \(r_t\), are then void or hold with equality,
+and Theorem~\ref{mru:thm:N2} holds unchanged, since its proof uses only
+Lemma~\ref{mru:lem:forms}(a), (b) and Lemma~\ref{mru:lem:viol}(i), (ii). By Lemma~\ref{igr:lem:id}, on a solution
+\(\psi_t>0\), hence \(\eta_t<1\) and \(r_t<1-\eta_t\), for every \(t\). Write
+\[
+ K_t=4\kappa_t=\frac{c_1\theta_{t+1}^2\lambda_t}{\lambda_{t+1}},\qquad
+ \Psi_t=1-\psi_t=\eta_t+r_t\in(0,1).
+\]
+By Theorem~\ref{igr:thm:chain}(ii), \(K_t\le1\) for all \(t\) implies \(\mathcal Q(x)<0\) for every
+\(x\ne0\), and then a solution with the capacity condition is an equilibrium against all
+orders and capacities. The gap certificate (G1) at \(t\) is \(\rho_t\le1\)
+(Theorem~\ref{igr:thm:gap}, form (G2)).
+
+\subsection{The scalar bound in four forms}
+
+\begin{lemma}[forms of \(K_t\)]\label{mru:lem:forms}
+On a solution, for every \(t\ge1\):
+\begin{enumerate}
+\item[(a)] \(\displaystyle K_t=\frac{u_{t+1}\psi_t}{1-r_{t+1}}=u_{t+1}\bigl(\psi_t+\rho_tr_t\bigr)\),
+and therefore
+\begin{equation}\label{mru:eq:one}
+ 1-K_t=u_{t+1}\bigl[\eta_t+r_t(1-\rho_t)\bigr]-\eta_{t+1}.
+\end{equation}
+\item[(b)] \(\displaystyle K_t^2=\alpha^2q^2\,\vartheta_{t+1}\,\theta_{t+1}^4\,
+\frac{y_t}{y_{t+1}\phi_{t+1}}
+=\alpha^2q\,\rho_t\,\theta_{t+1}^2\,\frac{u_{t+1}\eta_t}{\eta_{t+1}}\).
+\item[(c)] With \(K^0_t=u_{t+1}(1-\eta_t)\) and \(\mathsf t_t=r_t/(1-\eta_t)\in(0,1)\),
+\(K_t=K^0_t\bigl(1-\mathsf t_t+\mathsf t_t\rho_t\bigr)\): the number \(K_t\) is a convex
+combination of its value without a capacity cost and \(\rho_t\) times that value.
+\item[(d)] The following are equivalent: \(K_t\le1\);
+\(\Psi_{t+1}\le u_{t+1}\Psi_t\);
+\(z_{t+1}\phi_{t+1}\ge q\,\vartheta_{t+1}\theta_{t+1}^2z_t\);
+\(y_{t+1}\phi_{t+1}/\theta_{t+1}^4\ge\alpha^2q^2\vartheta_{t+1}y_t\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The first expression is Lemma~\ref{igr:lem:id}(c). The second formula there,
+\(r_{t+1}/(1-r_{t+1})=\rho_tr_t/\psi_t\), gives \(1-r_{t+1}=\psi_t/(\psi_t+\rho_tr_t)\).
+Then \(K_t=u_{t+1}(1-\eta_t)-u_{t+1}r_t(1-\rho_t)\), and
+\(1-u_{t+1}(1-\eta_t)=u_{t+1}\eta_t-\eta_{t+1}\).
+(b) By the Bayes conditions \(\lambda_t^2=y_t\phi_t\gamma_t/S\), and
+\(\gamma_t/\gamma_{t+1}=\vartheta_{t+1}/(\alpha^2\phi_t)\), so
+\(\lambda_t^2/\lambda_{t+1}^2=y_t\vartheta_{t+1}/(\alpha^2y_{t+1}\phi_{t+1})\); this is the
+first form. For the second, \(y=N\eta\phi\) and \(\theta=\phi u\) give
+\(\theta_{t+1}^4y_t/(y_{t+1}\phi_{t+1})=\theta_{t+1}^2u_{t+1}^2\,\eta_t\phi_t/\eta_{t+1}\).
+(c) is (a) rewritten. (d) By (a), \(K_t\le1\) reads \(u_{t+1}(1-\Psi_t)\le u_{t+1}-\Psi_{t+1}\).
+By (a) and \(r=\varepsilon/\phi\), \(K_t=u_{t+1}\rho_tr_t/r_{t+1}
+=q\vartheta_{t+1}\theta_{t+1}^2z_t/(\phi_{t+1}z_{t+1})\). The last form is (b).
+\end{proof}
+
+In the form \(\Psi_{t+1}\le u_{t+1}\Psi_t\) the bound says that the share
+\(\Psi_t=1-2c_1\lambda_tA_{t+1}\) of the gap that an insider does not leave for later may
+grow from one batch to the next by at most the factor \(1+\eta_{t+1}\).
+
+\begin{lemma}[what a violation forces]\label{mru:lem:viol}
+Let \(K_t>1\) on a solution. Then
+\begin{enumerate}
+\item[(i)] \(\rho_t>1\): the gap certificate fails at \(t\);
+\item[(ii)] \(y_{t+1}>y_t\), and more precisely \(\eta_{t+1}>N\eta_t\);
+\item[(iii)] \(\phi_{t+1}<\alpha^2q^2\,\vartheta_{t+1}\,\theta_{t+1}^4\), in particular
+\(y_{t+1}>1-\alpha^2q^2\);
+\item[(iv)] \(r_{t+1}>r_t\) if \(\tau>0\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Suppose \(\rho_t\le1\). By \eqref{mru:eq:one} and \(K_t>1\),
+\(\eta_{t+1}>u_{t+1}\eta_t+u_{t+1}r_t(1-\rho_t)\ge u_{t+1}\eta_t\). Then
+Lemma~\ref{mru:lem:forms}(b) gives
+\(K_t^2<\alpha^2q\,\rho_t\,\theta_{t+1}^2\le\alpha^2q<1\), a contradiction; here
+\(\alpha^2\le1\) because \(a\ge0\).
+(ii) By (i), \(u_{t+1}>1/(q\vartheta_{t+1}\phi_t)\ge1/\phi_t=1+N\eta_t\).
+(iii) Lemma~\ref{mru:lem:forms}(b) with \(K_t>1\) and \(y_t<y_{t+1}\).
+(iv) \(r_{t+1}/(1-r_{t+1})=\rho_tr_t/\psi_t>r_t/\psi_t>r_t/(1-r_t)\), because
+\(\psi_t<1-r_t\).
+\end{proof}
+
+\begin{corollary}[the scalar bound is the weaker certificate]\label{mru:cor:weaker}
+On a solution, (G1) at \(t\) implies \(\kappa_t\le\frac14\) at \(t\). In particular
+\(\kappa_t\le\frac14\) for all \(t\) on every solution in the lot corner
+(Theorem~\ref{igr:thm:lot}), and whenever \(1-y_{t+1}\ge q(1-y_t)\).
+\end{corollary}
+
+So the two sufficient conditions of Theorem~\ref{igr:thm:chain}(ii) and Theorem~\ref{igr:thm:gap} are ordered, and
+the order is the reverse of what the margins on computed lot paths suggest: there the
+margin of (G1) is of first order in \(\Delta\) and that of \(K_t\le1\) of second order, yet
+the set of paths on which \(K_t\le1\) holds is the larger one.
+
+\subsection{Two or more insiders}
+
+\begin{theorem}[the scalar bound for \(N\ge2\)]\label{mru:thm:N2}
+Let \(N\ge2\), \(q<1\), \(\iota\ge0\) and \(a\ge0\). On every solution of the transition
+system \(\kappa_t\le\frac14\) for all \(t\ge1\). Hence \(\mathcal Q(x)<0\) for every
+\(x\ne0\), and every solution that satisfies the capacity condition is an equilibrium
+against all orders and capacities: at every capacity rent, every prior gap \(g_0\), every
+batch length, every deadline rate and every report quality.
+\end{theorem}
+\begin{proof}
+Suppose \(K_t>1\). By Lemma~\ref{mru:lem:viol}(i) and (ii), \(\rho_t>1\) and
+\(\eta_t/\eta_{t+1}<1/N\). By Lemma~\ref{mru:lem:forms}(b), with
+\(\rho_t=q\vartheta_{t+1}\phi_tu_{t+1}\le u_{t+1}\),
+\[
+ 1<K_t^2=\alpha^2q\,\rho_t\,\theta_{t+1}^2\,\frac{u_{t+1}\eta_t}{\eta_{t+1}}
+ <\frac{\theta_{t+1}^2u_{t+1}^2}{N}
+ =\frac{(1+\eta_{t+1})^4}{N\,(1+N\eta_{t+1})^2},
+\]
+because \(\theta=u\phi=(1+\eta)/(1+N\eta)\). So
+\(\sqrt N\,(1+Nx)<(1+x)^2\) at \(x=\eta_{t+1}\). The function
+\(x\mapsto\sqrt N(1+Nx)-(1+x)^2\) is concave, equals \(\sqrt N-1>0\) at \(x=0\) and
+\(\sqrt N(1+N)-4>0\) at \(x=1\) for \(N\ge2\), so it is positive on \([0,1]\). Hence
+\(\eta_{t+1}>1\), which contradicts \(\psi_{t+1}>0\). The consequences are
+Theorem~\ref{igr:thm:chain}(ii) and part (n) of Proposition~\ref{jbs:prop:path}.
+\end{proof}
+
+The argument uses one fact about the next batch, \(\eta_{t+1}<1\), which is the positivity
+of the continuation value. With several insiders a fall of the price coefficient by more
+than the factor \(c_1\theta_{t+1}^2\) would need a trade share at \(t+1\) that no symmetric
+profile can have. For one insider the same computation ends with \(2(1+x)>(1+x)^2\), which
+is true, and no contradiction arises in one step.
+
+\begin{corollary}[existence of the unseasoned equilibrium, \(N\ge2\)]\label{mru:cor:exist}
+Let \(N\ge2\), \(a,\Sigma,\nu,\sigma>0\) and \(s\in(0,\Sigma/2a)\). An equilibrium of the
+batch economy with prior gap \(g_0\), report quality \(s\) and capacity rent \(k\), symmetric,
+linear and Markov, exists if and only if \(\bar\gamma^0>2k\), where \(\bar\gamma^0\) is the
+survival-weighted no-trade gap. Every solution of the transition system with the capacity
+condition is such an equilibrium, and the rent per insider is positive.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{ji:thm:exist}(ii) gives a bounded solution with the capacity condition
+if and only if \(\bar\gamma^0>2k\); Theorem~\ref{mru:thm:N2} makes every solution an
+equilibrium. Positivity of the rent is the last step of the proof of
+Corollary~\ref{ji:cor:all}, which uses only \(\mathcal Q(x)<0\).
+\end{proof}
+
+This removes the threshold \(k_*\) of Corollary~\ref{ji:cor:all} and the capacity cap
+\(T\le(\sigma/N)\sqrt{y^\circ/(\gamma_{\max}\Delta)}\) of Proposition~\ref{igr:prop:prim} for
+\(N\ge2\): with two or more insiders the transition path with a moving fundamental is an
+equilibrium at every capacity. What the corollary does not give is uniqueness of the
+solution, and it takes the report quality \(s\) as fixed along the path.
+
+\subsection{One insider}
+
+Let \(N=1\), so \(\theta_t=1\), \(u_t=1/\phi_t\), \(y_t<\frac12\) on a solution, and put
+\(e=\alpha^2q\) and \(P_t=q\vartheta_{t+1}\le q\).
+
+\begin{proposition}[where a violation can sit]\label{mru:prop:N1}
+Let \(N=1\) and \(K_t>1\) on a solution. Then:
+\begin{enumerate}
+\item[(i)] \(P_t>\phi_{t+1}(e+y_{t+1})/e\) and \(y_{t+1}>1-eP_t\ge1-\alpha^2q^2\);
+\item[(ii)] \(\phi_{t+1}^2<P_t(1-2y_t)\);
+\item[(iii)] \(\displaystyle 1-2y_t<\frac{e^2P_t}{\bigl(1+\sqrt{1-(2-e)eP_t}\bigr)^2}\);
+\item[(iv)] if \(e\ge1/\sqrt2\), then \(y_{t+1}<b^*(e)\), the smaller root of
+\[
+ g_e(b)=-(4e^3+1)\,b^2+(4e^3+e^2-e+1)\,b-e^2,\qquad
+ b^*(1)=\tfrac{5-\sqrt5}{10}=0.2764\ldots
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) By Lemma~\ref{mru:lem:forms}(b), \(K_t>1\) reads \(y_{t+1}\phi_{t+1}<eP_ty_t\), that is
+\(P_t>y_{t+1}\phi_{t+1}/(ey_t)\), and \(\rho_t>1\) reads \(P_t>\phi_{t+1}/\phi_t\). The
+first bound decreases in \(y_t\), the second increases, and they agree at
+\(y_t=y_{t+1}/(e+y_{t+1})\), where both equal \(\phi_{t+1}(e+y_{t+1})/e\). The second
+statement is Lemma~\ref{mru:lem:viol}(iii).
+(ii) By Lemma~\ref{mru:lem:forms}(c) and \(\rho_t>1\), \(1<K_t<K^0_t\rho_t
+=P_t(1-2y_t)/\phi_{t+1}^2\).
+(iii) Put \(\mathsf s=\sqrt{P_t(1-2y_t)}\). By (ii), \(y_{t+1}>1-\mathsf s\), and
+\(y_{t+1}<\frac12\). The map \(y\mapsto y(1-y)\) increases on \((0,\frac12)\), so
+\((1-\mathsf s)\mathsf s<y_{t+1}\phi_{t+1}<eP_ty_t=e(P_t-\mathsf s^2)/2\), that is
+\((2-e)\mathsf s^2-2\mathsf s+eP_t>0\). The roots are
+\(\mathsf s_\pm=(1\pm\sqrt{1-(2-e)eP_t})/(2-e)\). Since
+\((2-e)\sqrt{P_t}-1\le\sqrt{1-(2-e)eP_t}\) (square it: \(2P_t\le2\sqrt{P_t}\)),
+\(\mathsf s<\sqrt{P_t}\le\mathsf s_+\). So \(\mathsf s<\mathsf s_-=eP_t/(1+\sqrt{1-(2-e)eP_t})\).
+(iv) Since \(\iota=\gamma_{t+1}(1-\vartheta_{t+1})\),
+\(\vartheta_{t+2}=\alpha^2\phi_{t+1}/(\alpha^2\phi_{t+1}+1-\vartheta_{t+1})\), and with
+\(\alpha^2=e/q\), \(P_{t+1}=eq\phi_{t+1}/(e\phi_{t+1}+q-P_t)\). Its derivative in
+\(q\) has the sign of \(e\phi_{t+1}-P_t<0\), and it increases in \(P_t\); with (i),
+\[
+ P_{t+1}>\frac{e\phi_{t+1}}{e\phi_{t+1}+1-P_t}
+ >\frac{e^2\phi_{t+1}}{e^2\phi_{t+1}+y_{t+1}(e-\phi_{t+1})} .
+\]
+By Lemma~\ref{mru:lem:forms}(b) at \(t+1\) and \(y(1-y)\le\frac14\),
+\(K_{t+1}\ge2\sqrt{eP_{t+1}y_{t+1}}\), and \(eP_{t+1}y_{t+1}\ge\frac14\) follows from the
+last display when \(g_e(y_{t+1})\ge0\). The quadratic \(g_e\) is concave with
+\(g_e(0)<0\) and \(g_e(\frac12)=(2e-1)(2e^2-1)/4\ge0\), so \(g_e\ge0\) on
+\([b^*(e),\frac12]\). Suppose \(y_{t+1}\ge b^*(e)\). Then \(K_{t+1}>1\), by
+Lemma~\ref{mru:lem:viol}(ii) \(y_{t+2}>y_{t+1}\ge b^*(e)\), and by induction \(K_s>1\) and
+\(y_s\) increases for all \(s\ge t\). By Lemma~\ref{mru:lem:forms}(d),
+\(\Psi_{s+1}>u_{s+1}\Psi_s\ge u_{t+1}\Psi_s\), so \(\Psi_s\) grows geometrically. This
+contradicts \(\Psi_s<1\).
+\end{proof}
+
+\begin{corollary}[one insider: proved ranges]\label{mru:cor:N1}
+Let \(N=1\). On a solution \(\kappa_t\le\frac14\) at \(t\) in each of the following cases.
+\begin{enumerate}
+\item[(a)] \(\alpha^2q^2\le\frac12\), that is \((a+\nu)\Delta\ge\frac12\ln2\): then for
+all \(t\), on every solution, at every capacity rent.
+\item[(b)] \(y_{t+1}\le1-\alpha^2q^2\vartheta_{t+1}\), or \(y_{t+1}\ge b^*(\alpha^2q)\) when
+\(\alpha^2q\ge1/\sqrt2\).
+\item[(c)] \(y_t\le y^\sharp\), where
+\[
+ y^\sharp=\frac12\Bigl[1-\frac{e^2q}{\bigl(1+\sqrt{1-(2-e)eq}\bigr)^2}\Bigr],\qquad e=\alpha^2q .
+\]
+\end{enumerate}
+Consequently a one-insider solution with a moving fundamental is an equilibrium against
+all orders and capacities if \(T\le\sigma\sqrt{y^\sharp/(\gamma_{\max}\Delta)}\), with
+\(\gamma_{\max}=\max(g_0,\Sigma/(2a)-s)\). As \(\Delta\to0\),
+\(y^\sharp=\sqrt{\nu\Delta}\,(1+o(1))\).
+\end{corollary}
+\begin{proof}
+(a) By Proposition~\ref{mru:prop:N1}(i) a violation needs \(y_{t+1}>1-\alpha^2q^2\ge\frac12\).
+(b) is (i) and (iv). (c) The right side of (iii) increases in \(P_t\le q\). The capacity
+statement uses \(y_t\le\gamma_{\max}T^2\Delta/\sigma^2\) from the proof of
+Proposition~\ref{igr:prop:prim}, and \(1-(2-e)eq=\nu\Delta\,(1+o(1))\).
+\end{proof}
+
+Proposition~\ref{igr:prop:prim} has \(y^\circ=\min\{\frac15,\frac12\sqrt{1-q}\}\) in the place of
+\(y^\sharp\). The new threshold has no absolute cap, it is twice the old one for frequent
+batches, and it tends to \(\frac12\), which no solution exceeds, as \(\alpha^2q^2\)
+decreases to \(\frac12\). A cap remains for one insider with frequent batches.
+
+\begin{proposition}[reduction for one insider]\label{mru:prop:red}
+Let \(N=1\). Suppose that for any three consecutive states of the forward recursion with
+\(\psi_t>0\) and \(\psi_{t+1}>0\),
+\begin{equation}\label{mru:eq:P}\tag{P}
+ K_t>1\quad\Longrightarrow\quad K_{t+1}>1 .
+\end{equation}
+Then \(\kappa_t\le\frac14\) for all \(t\) on every solution, for all primitives. Property
+\eqref{mru:eq:P} holds whenever \(g_e(y_{t+1})\ge0\).
+\end{proposition}
+\begin{proof}
+Under \eqref{mru:eq:P} a violation at \(t\) gives \(K_s>1\) for all \(s\ge t\), and the last
+four lines of the proof of Proposition~\ref{mru:prop:N1}(iv) apply. The second statement is
+the first half of that proof.
+\end{proof}
+
+In the threshold form of Theorem~\ref{igr:thm:gap}, \eqref{mru:eq:P} is the following inequality. Let
+\(y_1\) be the smaller root of \(y_1(1-y_1)=eP_{t+1}y_{t+1}\) when
+\(eP_{t+1}y_{t+1}<\frac14\). Then \(K_{t+1}>1\) if and only if
+\[
+ y_1-\eta_{t+1}+r_{t+1}\Bigl(\frac{P_{t+1}\phi_{t+1}}{1-y_1}-1\Bigr)>0 ,
+\]
+provided \(y_{t+2}<\frac12\), which holds on a solution because \(\psi_{t+2}>0\) but
+does not follow from \(\psi_{t+1}>0\) alone. The open case is \(1-eP_t<y_{t+1}<b^*(e)\). The margin is of the order of \(K_t-1\),
+so the exact value of \(K_t\) cannot be discarded in a proof.
+
+\begin{numresult}[one insider]\label{mru:num:N1}
+(a) Among \(657\,977\) random admissible one-step states (\(N\in\{1,2,3,6\}\),
+\(1-\alpha^2\) and \(1-q\) from \(10^{-5}\) to \(0.95\), cost parameter over fourteen
+decades, pre-trade gap up to \(10^7\iota\)), \(92\,463\) one-insider states have
+\(K_t>1\). On the \(37\,470\) of them whose next state is admissible, \eqref{mru:eq:P}
+holds without exception, and \((K_{t+1}-1)/(K_t-1)\ge1.037\). Statements (i) to (iv) of
+Lemma~\ref{mru:lem:viol} and (i) to (iii) of Proposition~\ref{mru:prop:N1} hold on all
+violating states, and the automatic case of \eqref{mru:eq:P} on \(20\,087\).
+(b) On the stable manifold of the stationary state in \(396\) random one-insider economies
+the largest value of \(4\kappa_t-1\) is \(-2.1\cdot10^{-6}\) and the smallest pivot of the
+tridiagonal test is \(0.501\). The supremum is approached in the far field
+\(\gamma_t/\iota\to\infty\), where \(4\kappa_t\to1-\eta_{\mathrm L}^2\) with
+\(\eta_{\mathrm L}\) the stationary value of the lot without a capacity cost.
+\end{numresult}
+
+\subsection{The gap certificate fails with a moving fundamental}
+
+Theorem~\ref{igr:thm:lot} proves (G1) on every solution when \(\iota=0\).
+Remark~\ref{igr:rem:scope} observes that the persistence step of that proof is lost when
+\(\iota>0\); in the computations of Section~\ref{igr:sec} no violation had been found. One
+exists.
+
+\begin{numresult}[a solution that violates (G1)]\label{mru:num:G1}
+Let \(N=1\), \(\Delta=1\), \(a=\frac12\ln2\) (so \(\alpha^2=\frac12\)),
+\(\nu=-\ln0.999\), \(\sigma=1\), \(\Sigma=6a\), \(s=1\) (so \(\iota=1\)),
+\(g_0=10^5\) and \(\tau=5\cdot10^{-5}\), that is \(T=10^4\) and capacity rent
+\(k=3.52\cdot10^{-9}\). The solution has \(\gamma_5=801.4767\), \(y_5=0.29209988\),
+\(y_6=0.29626856\) and
+\[
+ \rho_5-1=\frac{c_1\theta_6\phi_5g_5}{g_6}-1=+0.0013878 ,
+\]
+so (G1) fails at \(t=5\); it fails at \(t=3,4,5,6\), with \(\rho_t-1=+0.00014\),
+\(+0.00085\), \(+0.00139\), \(+0.000005\). Two independent computations agree to
+\(2\cdot10^{-8}\): forward shooting on the planar recursion of Section~\ref{mru:sec:planar}, and the
+block-tridiagonal Newton solver used for the computed paths of Section~\ref{mod:jbs}, with
+first-order residual
+\(8\cdot10^{-15}\). On the same path \(4\kappa_t-1\le-0.163\), the smallest pivot of
+Theorem~\ref{igr:thm:chain} is \(0.705\), and the path is an equilibrium. At this
+\(\tau\), \(\rho_t>1\) while \(\gamma_t\) lies between about \(285\,\iota\) and
+\(7600\,\iota\), so (G1) fails on every solution with \(\gamma_1\ge285\,\iota\); and in this
+economy some solution violates (G1) for every \(\tau<0.191\). With
+\(4\tau^2S/(N^2\iota)=10^{-6}\) the largest value of
+\(\rho_t-1\) over all solutions is
+\begin{center}
+\begin{tabular}{lccccc}
+\hline
+\(\alpha^2\) & 0.1 & 0.3 & 0.5 & 0.7 & 0.9\\
+\hline
+\(q=0.99\) & \(-0.0050\) & \(-0.0064\) & \(-0.0078\) & \(-0.0090\) & \(-0.0099\)\\
+\(q=0.999\) & \(+0.0042\) & \(+0.0029\) & \(+0.0014\) & \(+0.0001\) & \(-0.0008\)\\
+\(q=0.9999\) & \(+0.0052\) & \(+0.0038\) & \(+0.0023\) & \(+0.0010\) & \(+0.0001\)\\
+\hline
+\end{tabular}
+\end{center}
+In \(1320\) random economies (G1) fails on some solution in \(19\) of the \(396\) with one
+insider and in none of the \(924\) with two to \(25\) insiders, where the largest
+\(\rho_t-1\) is \(-0.0046\).
+\end{numresult}
+
+The mechanism is the one that Remark~\ref{igr:rem:scope} anticipated. Far from the long-run gap the path
+is close to the stationary lot, where \(\rho=q\theta\) is just below one when the deadline
+is far. As the gap approaches its long-run level the fresh innovation \(\iota\) is a
+growing part of \(\gamma_t\), the insider trades a larger share of it, \(y_t\) rises, and
+\(\rho_t=q\vartheta_{t+1}\phi_t/\phi_{t+1}\) crosses one for a few batches before the
+factor \(\vartheta_{t+1}\) pulls it down. The violation needs a patient market
+(\(1-q\) of the order of \(10^{-3}\) or less per batch), a fundamental that reverts
+within a few batches, cheap capacity, and a prior gap of several hundred times \(\iota\).
+The numbers are floating point; no interval enclosure of the path was computed.
+
+So for a moving fundamental (G1) cannot be the route to a theorem without a capacity
+condition, and Lemma~\ref{mru:lem:viol}(i) explains why the scalar bound can: it fails
+only where (G1) fails and, in addition, the price coefficient collapses.
+
+\subsection{Uniqueness at a given report quality}\label{mru:sec:planar}
+
+\begin{proposition}[the planar recursion]\label{mru:prop:planar}
+Fix the primitives, \(s\) and \(\tau>0\), and put \(\chi=4\tau^2S/N^2\). On a solution
+\(r_t^2=\chi y_t/(\gamma_t\phi_t^3)\), and \((\gamma_{t+1},y_{t+1})=F(\gamma_t,y_t)\), where
+\(F\) is defined on \(\{\psi>0\}\) by \(\gamma'=\alpha^2\phi\gamma+\iota\),
+\(\vartheta=\alpha^2\phi\gamma/\gamma'\), and \(y'\) the unique solution in \((0,1)\) of
+\[
+ \frac{r'}{(1+\eta')(1-r')}=\frac{q\,\vartheta\,\phi\,r}{\psi},\qquad
+ r'=\frac{\sqrt{\chi y'/\gamma'}}{(1-y')^{3/2}},\quad \eta'=\frac{y'}{N(1-y')} .
+\]
+Conversely, if \(\iota>0\), an orbit of \(F\) from \(\gamma_1=\alpha^2g_0+\iota\) with \(\psi_t>0\) for all
+\(t\) and \(\inf_ty_t>0\) is a solution, with
+\(A_t=\theta_t\phi_t(1-r_t)/(2\lambda_t)\). Moreover:
+\begin{enumerate}
+\item[(i)] \(F\) is injective, with inverse given by \(g=(\gamma'-\iota)/\alpha^2\) and
+\(y\) the unique root of \(\phi r=C(1-\eta-r)\), \(r=\sqrt{\chi y/g}/\phi\), where \(C\) is
+the left side of the display divided by \(q(\gamma'-\iota)/\gamma'\). Two solutions at the
+same \(\tau\) that agree in \((g_t,y_t)\) at one date agree at all dates. Solutions at a
+given \(\tau\) and \(g_0\) are in one-to-one correspondence with the initial trade shares
+\(y_1\) whose orbit stays admissible.
+\item[(ii)] Let \(\iota>0\) and \(a>0\). An orbit that is not a solution fails in one of two ways:
+\(\psi_t\le0\) at a finite date, or \(\inf_ty_t=0\), in which case \(A_t\) is unbounded.
+\item[(iii)] The capacity condition is
+\[
+ k=\frac{2\tau^2S}{N}\,\av{\eta_t} .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The recursion is the second and third formulas of Lemma~\ref{igr:lem:id}(c) with part (b) of that
+lemma. Let \(y'_0\in(0,1)\) be the point at which \(r'=1\). On \((0,y'_0)\) the left
+side of the display increases from \(0\) to \(+\infty\), because \(r'/(1+\eta')\) is
+proportional to \(\sqrt{y'}/(\sqrt{\phi'}\,\theta')\), which increases, and \(1/(1-r')\)
+increases; on \([y'_0,1)\) it is negative or undefined, and the right side is positive. For the converse,
+define \(A_t\) by the formula; the first-order condition and the value recursion are
+equivalent to the two identities used, \(A_t\ge0\),
+\(\upsilon_t=\theta_t(1-\psi_t)/(2z_t)>0\), and \(A_t\) is bounded because
+\(\lambda_t^2=y_t\phi_t\gamma_t/S\) is bounded below when \(\inf y_t>0\)
+(\(\gamma_t\ge\iota>0\), \(\phi_t>1/(N+1)\)). For \(\iota=0\) and \(\tau>0\) the converse
+is empty: \(\inf_ty_t>0\) would give \(\gamma_{t+1}=\alpha^2\phi_t\gamma_t\to0\)
+geometrically, while \(r_t<1\) gives \(y_t<\gamma_t\phi_t^3/\chi\to0\). The lot corner is
+covered by Theorem~\ref{igr:thm:lot} instead. (i) In the inverse, \(\phi r\) increases in \(y\)
+from \(0\), and \(1-\eta-r\) decreases on \((0,\frac N{N+1})\) from \(1\) to \(-r<0\)
+(at \(y=\frac N{N+1}\), \(\eta=1\)), so it crosses zero strictly inside the interval and
+the root is unique. (ii) If
+\(\psi_t>0\) for all \(t\) and \(\inf_ty_t=0\) while \(A_t\) were bounded, then, since
+\(\gamma_t\le\max(\gamma_1,\iota/(1-\alpha^2))\) is bounded for \(a>0\) and therefore
+\(\lambda_t^2=y_t\phi_t\gamma_t/S\to0\) along a subsequence, \(\lambda_tA_t=\theta_t\phi_t(1-r_t)/2\) would tend to zero along it,
+which forces \(r_t\to1\) there; but \(r_t^2\le\chi y_t(N+1)^3/\iota\to0\).
+(iii) \((\tau z_t)^2\gamma_t=\tau^2b_t^2\gamma_t/N^2\) and \(b_t^2\gamma_t=Sy_t/\phi_t\).
+\end{proof}
+
+By (i) and (iii), uniqueness of the transition solution \((g_t,A_t,\tau)\) at a given rent
+\(k\) is equivalent to two statements: (U1) for each \(\tau\) and \(g_0\) exactly one
+initial share \(y_1\) has an admissible orbit; (U2) along the resulting family the map
+\(\tau\mapsto\tau^2\av{\eta_t}\) is injective. Neither is proved here. The map \(F\) is not
+monotone for a product order in any of thirty pairs of coordinates that were tried (the
+sign of \(\partial y'/\partial\gamma\) changes), so the comparison argument that gives
+(U1) for scalar recursions does not apply directly. Lemma~\ref{mru:lem:viol} and
+Theorem~\ref{mru:thm:N2} give a first barrier on the upper side: an orbit with \(K_t>1\) at
+some date leaves through \(\psi\le0\) at the next date if \(N\ge2\).
+
+\begin{numresult}[evidence for uniqueness]\label{mru:num:uniq}
+(a) In \(1320\) random economies the map \(y\mapsto y'-y\) on the stationary curve has one
+sign change, and the stationary state is a saddle of \(F\) with real multipliers
+\(0<\mu_{\mathrm s}<1<\mu_{\mathrm u}\). (b) In \(320\) pairs of an economy and an initial
+gap (from \(\gamma_1=1.001\,\iota\) to \(3000\) times the long-run excess over \(\iota\)),
+the exit of the orbit as a function of \(y_1\) on a grid of \(207\) values switches once,
+from \(y_t\to0\) to \(\psi_t\le0\), and never back. (c) Forward shooting on \(y_1\) and
+backward iteration of \(F^{-1}\) from the stable direction give the same orbit to
+\(6\cdot10^{-15}\). (d) In \(12\) economies the rent \(k=2\tau^2S\av{\eta_t}/N\) along the
+shot solution increases with \(\tau\) as \(\chi\) runs over seven decades, by a factor of
+at least \(1.035\) between consecutive grid values.
+\end{numresult}
+
+\subsection{Scope}\label{mru:sec:scope}
+
+Proved: Lemmas~\ref{mru:lem:forms} and~\ref{mru:lem:viol},
+Corollary~\ref{mru:cor:weaker}, Theorem~\ref{mru:thm:N2},
+Corollary~\ref{mru:cor:exist}, Propositions~\ref{mru:prop:N1}, \ref{mru:prop:red}
+and~\ref{mru:prop:planar}, and Corollary~\ref{mru:cor:N1}. For two or more insiders the
+round-trip question on the transition path is closed for all primitives. For one insider
+it is closed when \(\alpha^2q^2\le\frac12\) and below the capacity
+\(\sigma\sqrt{y^\sharp/(\gamma_{\max}\Delta)}\); beyond that it rests on property
+\eqref{mru:eq:P}, which is proved for \(y_{t+1}\ge b^*(\alpha^2q)\) and observed, not
+proved, for \(1-\alpha^2q^2\vartheta_{t+1}<y_{t+1}<b^*(\alpha^2q)\). The failure of (G1)
+with a moving fundamental is a computed fact with two independent solvers, not an
+interval-certified one. Uniqueness of the transition solution is reduced to (U1) and (U2)
+and supported by computation only; the stationary case is Theorem~\ref{jmc:thm:mono}. The club's choice
+of report quality along the transition is not addressed. The programs and their stored
+output (35 checks) are distributed with this edition in
+\nolinkurl{verification/generators/v400_moving_rt_uniq}.
+\par\endgroup

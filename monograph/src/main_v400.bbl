@@ -1,4 +1,4 @@
-\begin{thebibliography}{193}
+\begin{thebibliography}{207}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -31,6 +31,18 @@ Rui Albuquerque, Shiyun Song, and Chen Yao.
 \newblock \emph{Journal of Financial Economics}, 138\penalty0 (3):\penalty0
   700--724, 2020.
 \newblock \doi{10.1016/j.jfineco.2020.07.002}.
+
+\bibitem[Alfonsi and Acevedo(2014)]{alfonsiacevedo2014}
+Aur{\'e}lien Alfonsi and Jos{\'e} Infante~Acevedo.
+\newblock Optimal execution and price manipulations in time-varying limit order books.
+\newblock \emph{Applied Mathematical Finance}, 21\penalty0 (3):\penalty0 201--237, 2014.
+\newblock \doi{10.1080/1350486x.2013.845471}.
+
+\bibitem[Alfonsi et~al.(2012)Alfonsi, Schied, and Slynko]{alfonsischiedslynko2012}
+Aur{\'e}lien Alfonsi, Alexander Schied, and Alla Slynko.
+\newblock Order book resilience, price manipulation, and the positive portfolio problem.
+\newblock \emph{SIAM Journal on Financial Mathematics}, 3\penalty0 (1):\penalty0 511--533, 2012.
+\newblock \doi{10.1137/110822098}.
 
 \bibitem[Amendinger et~al.(2003)Amendinger, Becherer, and Schweizer]{amendingerbechererschweizer2003}
 J{\"u}rgen Amendinger, Dirk Becherer, and Martin Schweizer.
@@ -166,6 +178,12 @@ Peter Bank, H.~Mete Soner, and Moritz Vo{\ss}.
   215--239, 2017.
 \newblock \doi{10.1007/s11579-016-0178-4}.
 
+\bibitem[Barger and Donnelly(2021)]{bargerdonnelly2021}
+Weston Barger and Ryan Donnelly.
+\newblock Insider trading with temporary price impact.
+\newblock \emph{International Journal of Theoretical and Applied Finance}, 24\penalty0 (2):\penalty0 2150006, 2021.
+\newblock \doi{10.1142/s0219024921500060}.
+
 \bibitem[Bash et~al.(2013)Bash, Goeckel, and Towsley]{bashgoeckeltowsley2013}
 Boulat~A. Bash, Dennis Goeckel, and Don Towsley.
 \newblock Limits of reliable communication with low probability of detection on {AWGN} channels.
@@ -245,6 +263,12 @@ Shreya Bose and Ibrahim Ekren.
 \newblock arXiv:2008.06377, 2020.
 \newblock \doi{10.48550/arXiv.2008.06377}.
 
+\bibitem[Boulatov and Bernhardt(2015)]{boulatovbernhardt2015}
+Alex Boulatov and Dan Bernhardt.
+\newblock Robustness of equilibrium in the {K}yle model of informed speculation.
+\newblock \emph{Annals of Finance}, 11\penalty0 (3--4):\penalty0 297--318, 2015.
+\newblock \doi{10.1007/s10436-015-0264-2}.
+
 \bibitem[Brendle(2006)]{brendle2006}
 Simon Brendle.
 \newblock Portfolio selection under incomplete information.
@@ -283,6 +307,12 @@ Felix~E. Browder.
 \newblock On continuity of fixed points under deformations of continuous
   mappings.
 \newblock \emph{Summa Brasiliensis Mathematicae}, 4:\penalty0 183--191, 1960.
+
+\bibitem[Brunick and Shreve(2013)]{brunickshreve2013}
+Gerard Brunick and Steven Shreve.
+\newblock Mimicking an {I}t{\^o} process by a solution of a stochastic differential equation.
+\newblock \emph{The Annals of Applied Probability}, 23\penalty0 (4):\penalty0 1584--1628, 2013.
+\newblock \doi{10.1214/12-AAP881}.
 
 \bibitem[Budish et~al.(2015)Budish, Cramton, and Shim]{budishcramtonshim2015}
 Eric Budish, Peter Cramton, and John Shim.
@@ -329,6 +359,12 @@ Umut {\c{C}}etin and Albina Danilova.
   Modelling}.
 \newblock Springer, New York, 2018.
 \newblock \doi{10.1007/978-1-4939-8835-8}.
+
+\bibitem[{\c{C}}etin and Danilova(2021)]{cetindanilova2021}
+Umut {\c{C}}etin and Albina Danilova.
+\newblock On pricing rules and optimal strategies in general {K}yle--{B}ack models.
+\newblock \emph{SIAM Journal on Control and Optimization}, 59\penalty0 (5):\penalty0 3973--3998, 2021.
+\newblock \doi{10.1137/20M1319267}.
 
 \bibitem[{\c{C}}etin and Larsen(2024)]{cetinlarsen2024}
 Umut {\c{C}}etin and Kasper Larsen.
@@ -382,6 +418,12 @@ Minh Chau and Dimitri Vayanos.
   2275--2306, 2008.
 \newblock \doi{10.1093/rfs/hhl029}.
 
+\bibitem[Chigansky(2006)]{chigansky2006}
+Pavel Chigansky.
+\newblock On filtering of {M}arkov chains in strong noise.
+\newblock \emph{IEEE Transactions on Information Theory}, 52\penalty0 (9):\penalty0 4267--4272, 2006.
+\newblock \doi{10.1109/TIT.2006.880042}.
+
 \bibitem[Choi and Larsen(2026)]{choilarsen2026}
 Jin~Hyuk Choi and Kasper Larsen.
 \newblock Existence and convergence of discrete-time {K}yle models with
@@ -389,6 +431,12 @@ Jin~Hyuk Choi and Kasper Larsen.
 \newblock arXiv:2607.15057, 2026.
 \newblock \doi{10.48550/arXiv.2607.15057}.
 \newblock URL \url{https://arxiv.org/abs/2607.15057}.
+
+\bibitem[Choi et~al.(2023)Choi, Kwon, and Larsen]{choikwonlarsen2023}
+Jin~Hyuk Choi, Heeyoung Kwon, and Kasper Larsen.
+\newblock Trading constraints in continuous-time {K}yle models.
+\newblock \emph{SIAM Journal on Control and Optimization}, 61\penalty0 (3):\penalty0 1494--1512, 2023.
+\newblock \doi{10.1137/21M1446617}.
 
 \bibitem[Chung et~al.(2020)Chung, Lee, and R{\"o}sch]{chungleerosch2020}
 Kee~H. Chung, Albert~J. Lee, and Dominik R{\"o}sch.
@@ -619,6 +667,12 @@ Thierry Foucault, Johan Hombert, and Ioanid Ro{\c{s}}u.
   2016.
 \newblock \doi{10.1111/jofi.12302}.
 
+\bibitem[Fruth et~al.(2014)Fruth, Sch{\"o}neborn, and Urusov]{fruthschonebornurusov2014}
+Antje Fruth, Torsten Sch{\"o}neborn, and Mikhail Urusov.
+\newblock Optimal trade execution and price manipulation in order books with time-varying liquidity.
+\newblock \emph{Mathematical Finance}, 24\penalty0 (4):\penalty0 651--695, 2014.
+\newblock \doi{10.1111/mafi.12022}.
+
 \bibitem[Fujisaki et~al.(1972)Fujisaki, Kallianpur, and Kunita]{fujisakikallianpurkunita1972}
 Masatoshi Fujisaki, Gopinath Kallianpur, and Hiroshi Kunita.
 \newblock Stochastic differential equations for the non linear filtering
@@ -650,6 +704,12 @@ Jorge~I. Galdos.
 \newblock \emph{IEEE Transactions on Information Theory}, 25\penalty0
   (4):\penalty0 452--462, 1979.
 \newblock \doi{10.1109/TIT.1979.1056065}.
+
+\bibitem[Gatheral(2010)]{gatheral2010}
+Jim Gatheral.
+\newblock No-dynamic-arbitrage and market impact.
+\newblock \emph{Quantitative Finance}, 10\penalty0 (7):\penalty0 749--759, 2010.
+\newblock \doi{10.1080/14697680903373692}.
 
 \bibitem[Gennotte(1986)]{gennotte1986}
 Gerard Gennotte.
@@ -711,6 +771,12 @@ Dongning Guo, Shlomo Shamai, and Sergio Verd{\'u}.
   (4):\penalty0 1261--1282, 2005.
 \newblock \doi{10.1109/TIT.2005.844072}.
 
+\bibitem[Gy{\"o}ngy(1986)]{gyongy1986}
+I.~Gy{\"o}ngy.
+\newblock Mimicking the one-dimensional marginal distributions of processes having an {I}t{\^o} differential.
+\newblock \emph{Probability Theory and Related Fields}, 71\penalty0 (4):\penalty0 501--516, 1986.
+\newblock \doi{10.1007/BF00699039}.
+
 \bibitem[Hasbrouck(1991)]{hasbrouck1991}
 Joel Hasbrouck.
 \newblock Measuring the information content of stock trades.
@@ -760,6 +826,12 @@ Shiyang Huang and Bart~Zhou Yueshen.
   2021.
 \newblock \doi{10.1287/mnsc.2020.3669}.
 
+\bibitem[Huberman and Stanzl(2004)]{hubermanstanzl2004}
+Gur Huberman and Werner Stanzl.
+\newblock Price manipulation and quasi-arbitrage.
+\newblock \emph{Econometrica}, 72\penalty0 (4):\penalty0 1247--1275, 2004.
+\newblock \doi{10.1111/j.1468-0262.2004.00531.x}.
+
 \bibitem[Huddart et~al.(2001)Huddart, Hughes, and Levine]{huddarthugheslevine2001}
 Steven Huddart, John~S. Hughes, and Carolyn~B. Levine.
 \newblock Public disclosure and dissimulation of insider trades.
@@ -771,6 +843,12 @@ Zhen Huo and Naoki Takayama.
 \newblock Rational expectations models with higher-order beliefs.
 \newblock \emph{Review of Economic Studies}, 92\penalty0 (5):\penalty0 3138--3173, 2025.
 \newblock \doi{10.1093/restud/rdae096}.
+
+\bibitem[Khasminskii and Zeitouni(1996)]{khasminskiizeitouni1996}
+Rafail Khasminskii and Ofer Zeitouni.
+\newblock Asymptotic filtering for finite state {M}arkov chains.
+\newblock \emph{Stochastic Processes and their Applications}, 63\penalty0 (1):\penalty0 1--10, 1996.
+\newblock \doi{10.1016/0304-4149(96)00060-9}.
 
 \bibitem[K{\"u}hn and Lorenz(2025)]{kuhnlorenz2025}
 Christoph K{\"u}hn and Christopher Lorenz.
@@ -1187,6 +1265,12 @@ Arend~Jan Stam.
 Christophe Stricker and Marc Yor.
 \newblock Calcul stochastique d{\'e}pendant d'un param{\`e}tre.
 \newblock \emph{Zeitschrift f{\"u}r Wahrscheinlichkeitstheorie und verwandte Gebiete}, 45\penalty0 (2):\penalty0 109--133, 1978.
+
+\bibitem[Subrahmanyam(1998)]{subrahmanyam1998}
+Avanidhar Subrahmanyam.
+\newblock Transaction taxes and financial market equilibrium.
+\newblock \emph{The Journal of Business}, 71\penalty0 (1):\penalty0 81--118, 1998.
+\newblock \doi{10.1086/209737}.
 
 \bibitem[Thomas et~al.(2022)Thomas, Zhang, and Zhu]{thomaszhangzhu2022}
 Jacob~K. Thomas, Frank Zhang, and Wei Zhu.

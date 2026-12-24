@@ -13,11 +13,12 @@ All Lean 4 files in this directory target `leanprover/lean4:v4.36.0` (see `lean-
 | `cited/multifile/Fama/` | `FamaMultifile` | 36 | 14,220 | 704,988 | 8 cited modules and the 28 `Fama.*` modules they import. |
 | `v380_cores/` | `FamaV380` | 3 | 735 | 32,113 | Mathlib-only cores added in edition v38.0. |
 | `v390_cores/` | `FamaV390` | 3 | 1,013 | 44,147 | Mathlib-only cores added in edition v39.0. |
-| **Total** | | **131** | **70,301** | **3,330,568** | Zero `sorry`/`admit`/`axiom`/`native_decide`. |
+| `v400_cores/` | `FamaV400` | 2 | 2,652 | 118,044 | Mathlib-only cores added in edition v40.0. |
+| **Total** | | **133** | **72,953** | **3,448,612** | Zero `sorry`/`admit`/`axiom`/`native_decide`. |
 
-The 131 files hold 3,959 `theorem` and `lemma` source declarations (3,077 and 882).
+The 133 files hold 4,037 `theorem` and `lemma` source declarations (3,155 and 882).
 
-All five libraries are default targets in `lakefile.lean`. A recorded full `lake build` of the first three (125 modules) finished with exit code 0 (18,502 jobs, Mathlib reused), and importing those 125 modules into one environment produced no duplicate declaration names. GitHub Actions builds all 131 and runs the axiom audits of the v38.0 and v39.0 cores.
+All six libraries are default targets in `lakefile.lean`. A recorded full `lake build` of the first three (125 modules) finished with exit code 0 (18,502 jobs, Mathlib reused), and importing those 125 modules into one environment produced no duplicate declaration names. GitHub Actions builds all 133 and runs the axiom audits of the v38.0, v39.0 and v40.0 cores. The monograph PDF, typeset before `FamaV400` was added, describes its two files as compiled outside the build.
 
 ## Setup and Verification
 
@@ -27,7 +28,7 @@ From inside `lean/`:
 # Fetch prebuilt Mathlib oleans matching lake-manifest.json
 lake exe cache get
 
-# Build all 131 modules
+# Build all 133 modules
 lake build
 
 # Type-check any individual module

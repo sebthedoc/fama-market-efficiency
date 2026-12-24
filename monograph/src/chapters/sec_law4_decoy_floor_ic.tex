@@ -431,6 +431,14 @@ $q\le F/c_2$. This gives the bound with
 $C=6E^2/c_2=6\cdot16\,\vk^2\cdot192/(\sz\sqrt\Sigma\,\ln2)$.
 \end{proof}
 
+Logarithmic factors also appear in the error of filters for slowly
+switching finite-state chains observed in white noise, where the optimal
+error is of order $\varepsilon\ln(1/\varepsilon)$ in the switching rate
+$\varepsilon$ \citep{khasminskiizeitouni1996,chigansky2006}; there the
+logarithm is the delay in detecting a switch and multiplies the error,
+whereas here it divides the variance and comes from the likelihood
+budget of a rare decoy.
+
 \begin{remark}[constants]\label{df:rem:const}
 The constant of the proof is far from the truth, because the proof gives
 the harvest half of the budget, the build a quarter, and takes
@@ -835,6 +843,15 @@ profiles of this section the honest branch only pays for tracking. The
 same argument applies to the mirror decoy: its decoy cycles earn the
 harvest and its honest cycles do not.
 
+The negative sign in Theorem~\ref{df:thm:coin} is specific to the coin
+game, in which the only choice of the trader is the frequency of fake
+cycles inside one prescribed family. It is not a statement about the
+capacity game with all strategies. There every price rule leaves the
+trader a positive payoff, so every equilibrium has a positive surplus
+(Theorems~\ref{ef:thm:centred} and~\ref{ef:thm:pos}): at the price rule
+of an equilibrium of the coin game the trader has a profitable deviation
+outside the family.
+
 \begin{remark}[a benchmark for the hold, and where the rent goes]\label{df:rem:back}
 Could a different decoy, in which both branches trade optimally, keep a
 sublinear rate in equilibrium? The following computation suggests that it
@@ -974,8 +991,10 @@ $\liminf_{F\downarrow0}\ln(1/F)\,F^{-1}\inf\{V:\Pi\ge F\}$, for which the
 numerical optimum inside the push family gives about $1.8$ at the
 benchmark, and whether a combination of a mirror and a push improves it.
 \item \emph{Equilibrium.} Whether the capacity game with capacity on
-demand has an equilibrium with $\Pi>0$ at all when the fundamental is
-Gaussian, and what its variance is. By
+demand has an equilibrium at all when the fundamental is Gaussian, and
+what its variance is. If one exists its surplus is positive and bounded
+below by an explicit constant (Section~\ref{ef:sec}); existence remains
+open. By
 Proposition~\ref{df:prop:zero} the price must react to orders in every
 state in which the error exceeds $\vk$, and
 Theorem~\ref{ca:thm:impact} then gives a linear floor whenever the

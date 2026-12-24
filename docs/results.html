@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Main Results | The Price of Being Right</title>
-  <meta name="description" content="The four laws, disclosure reversal, stealth, verification timing and open problems of The Price of Being Right, edition v39.0.">
+  <meta name="description" content="The four laws, disclosure reversal, stealth, verification timing and open problems of The Price of Being Right, edition v40.0.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
   <main>
 <p class="kicker">Results synthesis</p>
 <h1>Main Results</h1>
-<p class="lead">The headline results of <em>The Price of Being Right</em>, edition v39.0, with the conditions under which each holds. Scope conditions are part of the statement.</p>
+<p class="lead">The headline results of <em>The Price of Being Right</em>, edition v40.0, with the conditions under which each holds. Scope conditions are part of the statement.</p>
 <nav class="subnav" aria-label="Core findings">
 <a href="finding-1-competition.html">1. Competition (Law III)</a>
 <a href="finding-2-invisibility.html">2. Invisibility (Theorem A)</a>
@@ -36,8 +36,8 @@
 <a href="finding-5-verification.html">5. Verification</a>
 </nav>
 <div class="stat-row">
-<div class="stat"><div class="stat-value">741 pp.</div><div class="stat-label">Monograph, v39.0</div></div>
-<div class="stat"><div class="stat-value">131 modules</div><div class="stat-label">Lean 4, 70,301 lines, 0 sorry</div></div>
+<div class="stat"><div class="stat-value">769 pp.</div><div class="stat-label">Monograph, v40.0</div></div>
+<div class="stat"><div class="stat-value">133 modules</div><div class="stat-label">Lean 4, 72,953 lines, 0 sorry</div></div>
 <div class="stat"><div class="stat-value">1.485x</div><div class="stat-label">Certified audit bracket ratio (previously 2.27)</div></div>
 <div class="stat"><div class="stat-value">0 human ref.</div><div class="stat-label">No external human review yet</div></div>
 </div>
@@ -55,11 +55,15 @@
 <h2>Further results</h2>
 <ul><li>A better public report can raise terminal pricing error by up to two thirds of prior variance.</li></ul>
 <ul>
-<li>New in v39.0: privately randomised push decoys with exact retraction reach variance <em>V</em> &le; <em>CF</em> / ln(1/<em>F</em>) at profit <em>F</em> for every <em>a</em> &ge; 0, so no lower bound linear in <em>F</em> holds even for a Brownian fundamental (Section 10.12; prescribed profiles).</li>
-<li>New in v39.0: no decoy or silent-state burst profile is an equilibrium of the capacity game, and every rational-coin equilibrium of the push decoy has negative profit.</li>
-<li>New in v39.0: independent private signals at generic costs. The exact best response adds one private state per step, and its gain falls geometrically to rounding error in all 34 tested economies (observed, not proved; Section 7.14).</li>
-<li>New in v39.0: the round-trip condition <em>Q</em> &le; 0 is proved for every lot-corner transition path at every capacity rent, and below an explicit capacity threshold for a moving fundamental.</li>
-<li>New in v39.0: the threshold-ceiling lattice study is complete, 11 of 11 runs, pooled 0.56006 (s.e. 0.00002) against <em>F</em><sub>c</sub>(<em>k</em>/3) = 0.55848 (floating point, no interval certificate).</li>
+<li>New in v40.0: with <em>N</em> &ge; 2 insiders there are no profitable round trips on a moving fundamental, for all primitives (Theorem 7.84, Section 7.15). With <em>N</em> = 1 this is proved only in explicit ranges.</li>
+<li>New in v40.0: every equilibrium of the on-demand capacity game whose price rule is square integrable on Brownian paths earns surplus at least <em>F</em><sub>c</sub>(2<em>k</em>/&pi;), 0.4656 at the benchmark, and no stationary equilibrium has a constant-impact linear price (Section 10.13; no equilibrium is shown to exist).</li>
+<li>New in v40.0: threshold rules cross <em>F</em><sub>c</sub>(<em>k</em>/3) near <em>a</em><sub>*</sub> &asymp; 0.15 to 0.16 (Section 10.14; numerical only).</li>
+<li>New in v40.0: two more Lean 4 cores, the sharp reverse Pinsker constant on every finite simplex and the Jacobi lot-corner algebra (the latter conditional on an assumed transition path).</li>
+<li>Added in v39.0: privately randomised push decoys with exact retraction reach variance <em>V</em> &le; <em>CF</em> / ln(1/<em>F</em>) at profit <em>F</em> for every <em>a</em> &ge; 0, so no lower bound linear in <em>F</em> holds even for a Brownian fundamental (Section 10.12; prescribed profiles).</li>
+<li>Added in v39.0: no decoy or silent-state burst profile is an equilibrium of the capacity game, and every rational-coin equilibrium of the push decoy has negative profit.</li>
+<li>Added in v39.0: independent private signals at generic costs. The exact best response adds one private state per step, and its gain falls geometrically to rounding error in all 34 tested economies (observed, not proved; Section 7.14).</li>
+<li>Added in v39.0: the round-trip condition <em>Q</em> &le; 0 is proved for every lot-corner transition path at every capacity rent, and below an explicit capacity threshold for a moving fundamental.</li>
+<li>Added in v39.0: the threshold-ceiling lattice study is complete, 11 of 11 runs, pooled 0.56006 (s.e. 0.00002) against <em>F</em><sub>c</sub>(<em>k</em>/3) = 0.55848 (floating point, no interval certificate).</li>
 <li>Added in v38.0, correction: the transition proposition (<code>jbs:prop:path</code>, Proposition 7.33) of the two preceding editions was false as stated. A bounded solution of the transition system with the capacity condition is an equilibrium against all orders and capacities if and only if the round-trip form <em>Q</em> is nonpositive; if <em>Q</em> takes a positive value the payoff is unbounded. No published number is withdrawn.</li>
 <li>Added in v38.0: question (O2) is decided in the negative. For a mean-reverting Gaussian fundamental, privately randomised decoy bursts reach variance <em>V</em> &le; <em>CF</em> / &radic;(ln(1/<em>F</em>)) at profit <em>F</em>, so no lower bound linear in <em>F</em> holds (Section 10.11; prescribed profiles, not equilibria; the order of the least variance is open).</li>
 <li>Added in v38.0: a verification theorem for Law I on access schedules, and the sharp constant <em>K</em>(<em>q</em>) = <em>L</em>(<em>q</em><sub>min</sub>) for every finite state space (Section 1.7).</li>
@@ -102,6 +106,9 @@
 <tr><td>Transition equilibrium (Proposition 7.33, corrected)</td><td>Equilibrium against all orders and capacities if and only if the round-trip form Q is nonpositive.</td><td>Analytic; published paths checked in floating point</td><td>Q &le; 0 proved for all lot-corner paths, and for a moving fundamental below an explicit capacity threshold; open beyond it.</td></tr>
 <tr><td>Decoy bursts (Sections 10.11, 10.12)</td><td>Push decoys reach variance of order F / ln(1/F) for a &ge; 0; no decoy profile is an equilibrium.</td><td>Analytic; checks numerical</td><td>Prescribed profiles; a matching lower bound over all privately adapted profiles is open.</td></tr>
 <tr><td>Independent signals at generic costs (Section 7.14)</td><td>Best response adds one private state per step; joint floor holds.</td><td>Analytic; hierarchy numerical</td><td>Convergence of the hierarchy observed, not proved.</td></tr>
+<tr><td>Moving-fundamental round trips (Section 7.15)</td><td>No profitable round trips for <em>N</em> &ge; 2.</td><td>Analytic; no Lean module</td><td><em>N</em> = 1 only in explicit ranges.</td></tr>
+<tr><td>Surplus of every equilibrium (Section 10.13)</td><td>Surplus at least <em>F</em><sub>c</sub>(2<em>k</em>/&pi;) under capacity on demand.</td><td>Analytic; simulation checks</td><td>Square-integrable price rule; existence open.</td></tr>
+<tr><td>Threshold sign change (Section 10.14)</td><td>Gap to <em>F</em><sub>c</sub>(<em>k</em>/3) changes sign near <em>a</em> = 0.15 to 0.16.</td><td>Numerical only</td><td>One value of <em>k</em>; no certificate.</td></tr>
 <tr><td><a href="empirical.html">Empirical diagnostics</a></td><td>Two prediction venues and 205 fund trusts.</td><td>Descriptive</td><td>Data-quality gate not met.</td></tr>
 </tbody>
 </table></div>
@@ -110,7 +117,7 @@
 <ul>
 <li>Uniqueness in the strategic and capacity laws is mainly within linear or affine strategy classes (for one insider it extends to certain smooth Markov pricing rules and discrete-time classes), and the one-insider result requires that entry be publicly observed.</li>
 <li>The linear one-shot equilibrium is locally unique in a weighted norm with computer-assisted radius 0.10 for one insider and 0.045 for two. Uniqueness outside that ball is open for two or more insiders.</li>
-<li>There is no positive Law IV floor across all adapted profiles for a mean-reverting fundamental, and with private randomisation none linear in the profit, for a mean-reverting or a Brownian fundamental. Whether <em>F</em> / ln(1/<em>F</em>) bounds the variance from below across all privately adapted profiles, whether memoryless rules have a positive floor, and whether the on-demand capacity game has a positive-profit equilibrium are open.</li>
+<li>There is no positive Law IV floor across all adapted profiles for a mean-reverting fundamental, and with private randomisation none linear in the profit, for a mean-reverting or a Brownian fundamental. Whether <em>F</em> / ln(1/<em>F</em>) bounds the variance from below across all privately adapted profiles, whether memoryless rules have a positive floor, and whether the on-demand capacity game has a equilibrium at all are open.</li>
 <li>Under hidden entry, existence is proved in capped strategy classes and, without a cap, only for one potential insider and a single auction.</li>
 <li>For binary values, the duopoly rent order one third comes from a formal expansion. The proved rate is one sixth, under two one-sided structural hypotheses.</li>
 <li>For Gaussian noise trades and one insider, exact discrete existence beyond the Gaussian value is proved only for the binary cases above. Three or more auctions, two auctions without a first-auction position limit, general laws and convergence as the period length vanishes are open.</li>
@@ -126,14 +133,14 @@
 
 <div class="card-grid">
 <a class="nav-card" href="implications.html"><h3>Implications &rarr;</h3><p>What follows outside the models, and what does not.</p></a>
-<a class="nav-card" href="results-lean.html"><h3>Lean 4 &rarr;</h3><p>The 131 modules and their scope.</p></a>
+<a class="nav-card" href="results-lean.html"><h3>Lean 4 &rarr;</h3><p>The 133 modules and their scope.</p></a>
 <a class="nav-card" href="method.html"><h3>Reproducibility &rarr;</h3><p>Commands, records and known gaps.</p></a>
 </div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v39.0.</span>
+      <span>Sebastian Sonntag, Tampere University. Edition v40.0.</span>
       <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span>
     </div>
   </footer>

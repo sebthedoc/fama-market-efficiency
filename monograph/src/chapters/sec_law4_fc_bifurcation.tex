@@ -1,0 +1,223 @@
+% ===== module fb: threshold rules against F_c(k/3), where the sign of the surplus gap changes (follows module ef) =====
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\section[Where threshold rules cross \texorpdfstring{$F_c(k/3)$}{Fc(k/3)}]{Threshold rules against \texorpdfstring{$F_c(k/3)$}{Fc(k/3)}: where the sign of the surplus gap changes}\label{fb:sec}
+
+Section~\ref{tz:sec:mesh} ended with a sign that is not explained. The
+bound $F_c(k/3)$ is proved for profiles whose pricing error has a
+deterministic shape (Theorem~\ref{la:thm:gauss}(ii)). Threshold rules
+under the exact Bayesian price are outside that class. To second order
+in the mean reversion rate $a$ they stay below the bound
+(Proposition~\ref{rc:prop:second}, Numerical result~\ref{rc:num:kappa}),
+and at $a=\frac14$ they exceed it by $0.00158$
+(Numerical result~\ref{tz:num:mesh}). The gap therefore changes sign
+between, and Section~\ref{tz:sec:mesh} left open where. This section
+measures the gap between the best threshold rule found and $F_c(k/3)$ as
+a function of $a$. In a lattice filter computation at unit volatilities
+and $k=\frac1{10}$ the gap is negative for $a\le0.15$, positive for
+$a\ge0.17$, and changes sign near $a_*\approx0.15$ to $0.16$. The result
+is numerical. No existence, uniqueness or monotonicity statement about
+$a_*$ is proved, and the third digit depends on how the time step is
+extrapolated.
+
+\subsection{Setting and two elementary facts about the benchmark}\label{fb:sec:setting}
+
+The model is that of Section~\ref{tz:sec}:
+$d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$, $dQ=x\,dt+\sz\,dB$ with $a>0$, the
+price $p_t=\E[\mu_t\mid\mathcal F^Q_t]$, the error $e=\mu-p$, and the
+\emph{threshold rule}
+\[
+ x_t=\varphi_{M,L}(e_t),\qquad \varphi_{M,L}(e)=M\operatorname{sign}(e)\,(|e|-L)_+ .
+\]
+With $\vk=\sqrt{2k}$ the surplus of a rule is the long-run average
+$\Pi=\lim_{T\to\infty}T^{-1}\int_0^T\E[x_te_t-\vk|x_t|]\,dt$. As in
+Section~\ref{la:sec:od}, $V_0=\Sigma/(2a)$, $\cz=\sz\sqrt\Sigma$ and, for
+$k'>0$,
+\[
+ \Phi_{k'}(V)=\sz\sqrt{\Sigma-2aV}\,\Bigl(1-\sqrt{2k'/V}\Bigr),
+ \qquad F_c(k')=\max_{2k'\le V\le V_0}\Phi_{k'}(V).
+\]
+
+\begin{proposition}[closed form]\label{fb:prop:closed}
+If $V_0>2k'$, the maximum is attained only at $V_1=(2k'V_0^2)^{1/3}$ and
+$F_c(k')=\cz\bigl(1-(2k'/V_0)^{1/3}\bigr)^{3/2}$.
+\end{proposition}
+
+\begin{proof}
+For $2k'<V<V_0$,
+\[
+ \Phi_{k'}'(V)=\frac{\sz}{2\sqrt{\Sigma-2aV}}
+ \Bigl(\Sigma\sqrt{2k'}\,V^{-3/2}-2a\Bigr).
+\]
+The bracket decreases strictly and vanishes exactly at
+$V^{3/2}=V_0\sqrt{2k'}$. This point lies in $(2k',V_0)$. There
+$\sqrt{2k'/V_1}=V_1/V_0=(2k'/V_0)^{1/3}$, and
+$\Sigma-2aV_1=\Sigma(1-V_1/V_0)$.
+\end{proof}
+
+This is the formula used since Section~\ref{la:sec:od}; it is restated with
+its proof because the next statement depends on where the maximum sits.
+
+\begin{proposition}[the bound as an idealised hard band]\label{fb:prop:band}
+For $k'=k/3$ and $L>\vk$,
+$\Phi_{k/3}(L^2/3)=\sz\sqrt{\Sigma-2aL^2/3}\,(1-\vk/L)$. Hence
+$F_c(k/3)$ is the maximum of the right side over admissible $L$,
+attained at $L_c^3=3\vk\Sigma/(2a)$.
+\end{proposition}
+
+\begin{proof}
+$\sqrt{2(k/3)/(L^2/3)}=\sqrt{2k}/L$. The map $L\mapsto L^2/3$ is
+increasing, so the maximiser is $L_c^2=3V_1$, and $V_1^3=2kV_0^2/3$ gives
+the formula.
+\end{proof}
+
+Proposition~\ref{fb:prop:band} reads $F_c(k/3)$ as the surplus of an
+idealised hard band: an error uniform on $[-L,L]$, with variance
+$L^2/3$, and no loss from fluctuation of the conditional revenue. A
+threshold rule with finite $M$ under the exact price has neither
+property. Its variance can lie below $L^2/3$, which raises its surplus,
+and its conditional revenue fluctuates, which lowers it. The expansion
+of Proposition~\ref{rc:prop:second} with the constant of Numerical
+result~\ref{rc:num:kappa} indicates that the second effect dominates for
+small $a$. That expansion is formal and is not used below. The
+constant-impact closure of Definition~\ref{ef:def:closure} has the first
+effect only and gives the sign of the excess at $a=\frac14$
+(Numerical result~\ref{ef:num:filter}(f)), with an overstated size.
+
+\subsection{Method}\label{fb:sec:method}
+
+Take $\Sigma=\sz=1$ and $k=\frac1{10}$, and define for each $a$
+\[
+ G_{M,L}(a)=\Pi_{M,L}(a)-F_c(k/3).
+\]
+The filter is the exact Bayes recursion of the discrete-time model with
+step $h$, as in Numerical result~\ref{tz:num:mesh}, on a lattice of mesh
+$0.0125$ in a window of half width $8$ that follows the posterior mean.
+Steps $h$, $2h$, $4h$ with $h=2.5\times10^{-4}$ share one noise path, and
+the extrapolated value is
+$\Pi^{\rm ext}=\tfrac13\bigl(8\Pi(h)-6\Pi(2h)+\Pi(4h)\bigr)$, which
+removes error terms of order $h$ and $h^2$ if the expansion in $h$
+holds. The variance balance (the stationary mean of
+$\Sigma-2av_t-c_t^2/\sz^2$ is zero, with $v_t$ the posterior variance
+and $c_t$ the conditional revenue) serves as a control variate with a
+cross-fitted slope. Standard errors come from $60$ time blocks.
+
+The pair $(M,L)$ was chosen by repeated quadratic fits in
+$(\log M,\log L)$ on one screening path of length $1200$ for each
+$a\in\{0.03,0.06,0.10,0.15,0.20,0.25\}$. Every value reported below was
+then recomputed on fresh random paths: two of length $6000$ at those six
+values, and two of length $3000$ at $a\in\{0.13,0.14,0.16,0.17\}$, where
+$(M,L)$ is interpolated by a cubic in $\log a$ and not optimised.
+Independent runs are pooled with inverse-variance weights. Fresh paths
+remove the selection bias of the screening values.
+
+\subsection{Results}\label{fb:sec:results}
+
+\begin{numresult}[the gap on fresh paths]\label{fb:num:gap}
+The pooled gaps $G=\Pi_{M,L}-F_c(k/3)$ are as follows. Standard errors
+are in the last digit shown, in units of $10^{-5}$; $V$ is the variance
+of the error.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$a$ & $M$ & $L$ & $F_c(k/3)$ & $10^5G$ at step $h$ & $10^5G$ extrapolated & $V$\\
+\midrule
+0.03 & 6.73 & 2.309 & 0.77161 & $-191\,(3)$ & $-151\,(5)$ & 2.560\\
+0.06 & 9.16 & 1.820 & 0.71554 & $-173\,(3)$ & $-130\,(4)$ & 1.624\\
+0.10 & 11.58 & 1.531 & 0.66631 & $-122\,(3)$ & $-77\,(5)$ & 1.163\\
+0.13 & 14.79 & 1.419 & 0.63812 & $-92\,(4)$ & $-37\,(7)$ & 0.974\\
+0.14 & 15.51 & 1.386 & 0.62978 & $-73\,(4)$ & $-20\,(5)$ & 0.924\\
+0.15 & 16.79 & 1.361 & 0.62187 & $-64\,(3)$ & $-12\,(4)$ & 0.882\\
+0.16 & 16.82 & 1.328 & 0.61432 & $-53\,(4)$ & $+8\,(6)$ & 0.846\\
+0.17 & 17.41 & 1.302 & 0.60712 & $-34\,(5)$ & $+19\,(6)$ & 0.814\\
+0.20 & 19.31 & 1.237 & 0.58722 & $+12\,(3)$ & $+71\,(4)$ & 0.729\\
+0.25 & 20.27 & 1.144 & 0.55848 & $+106\,(3)$ & $+155\,(4)$ & 0.632\\
+\bottomrule
+\end{tabular}
+\end{center}
+The value at $a=0.25$ agrees with the $+0.00158$ of
+Numerical result~\ref{tz:num:mesh}, which was obtained at
+$(M,L)=(20,1.15)$ on other paths.
+\end{numresult}
+
+\begin{numresult}[location of the sign change]\label{fb:num:astar}
+A weighted linear fit of the extrapolated gap over
+$a\in\{0.13,\dots,0.17\}$ has its zero at
+\[
+ a_*=0.156\quad(\text{statistical standard error }0.002),
+\]
+with $\chi^2=1.1$ on $3$ degrees of freedom and slope $0.014$. A
+quadratic fit over $a\in[0.10,0.20]$ gives $0.156$ $(0.002)$. The zero
+depends on the treatment of the time step:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+estimator & points used & zero of the gap\\
+\midrule
+finest step $h=2.5\times10^{-4}$, not extrapolated & $0.17,\ 0.20$ & $0.192\ (0.002)$\\
+finest step $h/2=1.25\times10^{-4}$, not extrapolated & $0.15,\ 0.20$ & $0.171\ (0.002)$\\
+extrapolated from $h,2h,4h$ & $0.13$ to $0.17$ & $0.156\ (0.002)$\\
+extrapolated from $h/2,h,2h$ & $0.15,\ 0.20$ & $0.152\ (0.003)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Parentheses are statistical standard errors. The values on independent
+paths of length $4000$ with all steps halved are
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$a$ & $10^5G$ at step $h/2$ & $10^5G$ extrapolated\\
+\midrule
+0.03 & $-175\,(5)$ & $-153\,(7)$\\
+0.06 & $-145\,(5)$ & $-116\,(6)$\\
+0.10 & $-102\,(6)$ & $-81\,(7)$\\
+0.15 & $-32\,(4)$ & $-2\,(5)$\\
+0.20 & $+43\,(5)$ & $+70\,(6)$\\
+0.25 & $+137\,(5)$ & $+170\,(5)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The unextrapolated zeros move down as the step is halved, towards the
+extrapolated values. At $a=0.15$ the extrapolated gap on the half-step
+path is $-2\,(5)\times10^{-5}$, which does not determine a sign. The
+location is therefore read as $a_*\approx0.15$ to $0.16$, and the third
+digit is not claimed. Between $a=0.15$ and $a=0.19$ the sign of the gap
+depends on whether and how the step is extrapolated: without
+extrapolation at step $h$ the gap is still negative at $a=0.17$.
+\end{numresult}
+
+\subsection{Checks and limits}\label{fb:sec:limits}
+
+\begin{enumerate}[label=(\alph*)]
+\item Widening the window to half width $12$, or halving the mesh,
+changes the surplus by less than $2\times10^{-6}$ on a common path
+($a=0.03$ and $a=0.25$).
+\item Multiplying $M$ by $3$ or $9$ at fixed $L$ lowers the surplus at
+each of the six screening values, so the computation gives no support
+for approaching a hard barrier.
+\item The variance-balance residual is within two standard errors of
+zero in $24$ of the $26$ runs that enter the tables. The two exceptions
+are at $3.5$ and $2.9$ standard errors.
+\item The screening path gave a positive gap $+23\times10^{-5}$ at
+$a=0.15$; the fresh paths give $-12\,(4)\times10^{-5}$. Screening values
+should not be used to locate the zero.
+\item The maximisation is numerical and covers only the two-parameter
+family $(M,L)$. A better member would raise the gap and lower $a_*$. The
+positive values at $a\ge0.17$ therefore show, at the accuracy of the
+discretisation, that threshold rules exceed $F_c(k/3)$. The negative
+values show only that the rules found do not.
+\item The values of $(M,L)$ at $a\in\{0.13,0.14,0.16,0.17\}$ are
+interpolated and not optimised.
+\item There is no interval certificate, no error bound for the limits in
+the time step and the mesh, no proof that the surplus of the closed loop
+is continuous in $a$, and no proof that the gap has only one zero. The
+expression \emph{sign change} refers to this gap; no change of the
+qualitative dynamics is claimed. The benchmark is one value of $k$ at
+unit volatilities; how $a_*$ depends on $k$ was not computed.
+\end{enumerate}
+The programs and their stored outputs are distributed with this edition
+in \nolinkurl{verification/generators/v400_fc_bifurcation}.
+\par\endgroup
