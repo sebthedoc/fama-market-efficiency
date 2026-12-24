@@ -1,0 +1,8 @@
+pairs: 36 22
+inf w/N(w)^2 on [.005,60] >= 5.13048 near w=1.0856; so c >= 2.5652 general, 10.2610 centred
+w<=.005: w/N^2 >= 42.43
+variance only, share .4: w >= 0.22839, frontier 0.04111 general, 0.16444 centred
+variance only, share .5: w >= 0.39530, frontier 0.04941 general, 0.19765 centred
+variance only, share .6: w >= 0.65944, frontier 0.05275 general, 0.21102 centred
+variance only, share .7: w >= 1.13058, frontier 0.05088 general, 0.20350 centred
+hidden order, V/(k share^2)=2s^2/(3(1-1/s)^2), least at s=2: 32/3

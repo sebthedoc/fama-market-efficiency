@@ -1,0 +1,11 @@
+fail 0.91 0.1978018423355956
+charge 0.10  surplus 0.84166  p* 0.83030  hidden 0.83172
+charge 0.20  surplus 0.76307  p* 0.75789  hidden 0.73931
+charge 0.50  surplus 0.52950  p* 0.61007  hidden 0.46207
+charge 0.70  surplus 0.36801  p* 0.53533  hidden 0.27724
+charge 0.90  surplus 0.18500  p* 0.50000  hidden 0.09241
+grid 0.05 0.9 86
+second differences: positive up to charge 0.29  min -3.40544487074379
+sign pattern [(0.06, 0.523), (0.12, 0.229), (0.18, 0.113), (0.24, 0.045), (0.3, -0.002), (0.36, -0.042), (0.42, -0.078), (0.48, -0.117), (0.54, -0.161), (0.6, -0.219), (0.66, -0.3), (0.72, -0.428), (0.78, -0.661), (0.84, -1.817)]
+chord at 0.7 between 0.5 and 0.9: 0.35725, equilibrium 0.36801
+least convex-consistent bound at 0.5 from (0,eta0),(0.9): 0.51351, equilibrium 0.52950

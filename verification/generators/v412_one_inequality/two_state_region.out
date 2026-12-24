@@ -1,0 +1,31 @@
+points kept 108 dropped 0 largest duality difference 5.7e-04
+V=0.2 R=1.2912
+  1/T=0.00  m=0.8431  m/W0=1.000  Lambda=2.2103  Lambda/R=1.712  accounts/R=1.376
+  1/T=0.05  m=0.8374  m/W0=0.993  Lambda=1.8767  Lambda/R=1.453  accounts/R=1.358
+  1/T=0.10  m=0.8294  m/W0=0.984  Lambda=1.7700  Lambda/R=1.371  accounts/R=1.332
+  1/T=0.25  m=0.8047  m/W0=0.954  Lambda=1.6204  Lambda/R=1.255  accounts/R=1.254
+  1/T=0.50  m=0.7671  m/W0=0.910  Lambda=1.5141  Lambda/R=1.173  accounts/R=1.139
+  1/T=1.00  m=0.7052  m/W0=0.836  Lambda=1.4262  Lambda/R=1.105  accounts/R=1.000
+  1/T=2.00  m=0.6147  m/W0=0.729  Lambda=1.3634  Lambda/R=1.056  accounts/R=1.000
+  1/T=4.00  m=0.5073  m/W0=0.602  Lambda=1.3252  Lambda/R=1.026  accounts/R=1.000
+  1/T=8.00  m=0.4001  m/W0=0.474  Lambda=1.3056  Lambda/R=1.011  accounts/R=1.000
+V=0.5 R=0.6232
+  1/T=0.00  m=0.9005  m/W0=1.000  Lambda=1.0161  Lambda/R=1.630  accounts/R=1.301
+  1/T=0.05  m=0.8985  m/W0=0.998  Lambda=0.9048  Lambda/R=1.452  accounts/R=1.295
+  1/T=0.10  m=0.8956  m/W0=0.995  Lambda=0.8622  Lambda/R=1.383  accounts/R=1.287
+  1/T=0.25  m=0.8857  m/W0=0.984  Lambda=0.8013  Lambda/R=1.286  accounts/R=1.259
+  1/T=0.50  m=0.8685  m/W0=0.964  Lambda=0.7557  Lambda/R=1.213  accounts/R=1.210
+  1/T=1.00  m=0.8379  m/W0=0.930  Lambda=0.7151  Lambda/R=1.147  accounts/R=1.127
+  1/T=2.00  m=0.7897  m/W0=0.877  Lambda=0.6820  Lambda/R=1.094  accounts/R=1.001
+  1/T=4.00  m=0.7214  m/W0=0.801  Lambda=0.6576  Lambda/R=1.055  accounts/R=1.000
+  1/T=8.00  m=0.6355  m/W0=0.706  Lambda=0.6411  Lambda/R=1.029  accounts/R=1.000
+V=0.8 R=0.2152
+  1/T=0.00  m=0.6277  m/W0=1.000  Lambda=0.2808  Lambda/R=1.305  accounts/R=1.144
+  1/T=0.05  m=0.6265  m/W0=0.998  Lambda=0.2678  Lambda/R=1.245  accounts/R=1.140
+  1/T=0.10  m=0.6256  m/W0=0.997  Lambda=0.2623  Lambda/R=1.219  accounts/R=1.136
+  1/T=0.25  m=0.6242  m/W0=0.994  Lambda=0.2534  Lambda/R=1.178  accounts/R=1.132
+  1/T=0.50  m=0.6232  m/W0=0.993  Lambda=0.2460  Lambda/R=1.143  accounts/R=1.128
+  1/T=1.00  m=0.6186  m/W0=0.985  Lambda=0.2393  Lambda/R=1.112  accounts/R=1.111
+  1/T=2.00  m=0.6091  m/W0=0.970  Lambda=0.2334  Lambda/R=1.085  accounts/R=1.077
+  1/T=4.00  m=0.6022  m/W0=0.959  Lambda=0.2277  Lambda/R=1.058  accounts/R=1.053
+  1/T=8.00  m=0.5426  m/W0=0.864  Lambda=0.2251  Lambda/R=1.046  accounts/R=1.000

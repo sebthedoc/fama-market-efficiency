@@ -1,0 +1,12 @@
+monograph/the-price-of-being-right-v41.0.pdf
+monograph/core-text/the-price-of-being-right-v41.2-core-text.pdf
+monograph/new-results/the-price-of-being-right-v41.2-new-results.pdf
+monograph/parts/the-price-of-being-right-v41.0-part1.pdf
+monograph/parts/the-price-of-being-right-v41.0-part2.pdf
+monograph/parts/the-price-of-being-right-v41.0-part3.pdf
+monograph/parts/the-price-of-being-right-v41.0-part4.pdf
+monograph/parts/the-price-of-being-right-v41.0-part5.pdf
+monograph/parts/the-price-of-being-right-v41.0-part6.pdf
+monograph/parts/the-price-of-being-right-v41.0-part7.pdf
+monograph/parts/the-price-of-being-right-v41.0-part8.pdf
+monograph/parts/the-price-of-being-right-v41.0-part9.pdf

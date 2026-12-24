@@ -1,0 +1,8 @@
+s=1.20 V/h^2=0.4800 hidden order 0.1667 | one-parameter score 0.2870 | best found 0.2646 (starts: [0.2646, 0.2646, 0.2646]) | C centred: attained 0.1311 best 0.2081
+s=1.30 V/h^2=0.5633 hidden order 0.2308 | one-parameter score 0.3226 | best found 0.2984 (starts: [0.2984, 0.2984, 0.2984]) | C centred: attained 0.1597 best 0.2065
+s=1.40 V/h^2=0.6533 hidden order 0.2857 | one-parameter score 0.3611 | best found 0.3321 (starts: [0.3321, 0.3321, 0.3321]) | C centred: attained 0.1752 best 0.2036
+s=1.57 V/h^2=0.8216 hidden order 0.3631 | one-parameter score 0.4179 | best found 0.3874 (starts: [0.3874, 0.3874, 0.3874]) | C centred: attained 0.1838 best 0.1961
+  phi' at x=0,.25,..3: [0.138, 0.151, 0.194, 0.276, 0.411, 0.605, 0.814, 0.986, 1.004, 1.025, 1.019, 1.166, 1.166]
+s=1.80 V/h^2=1.0800 hidden order 0.4444 | one-parameter score 0.4829 | best found 0.4552 (starts: [0.4552, 0.4552, 0.4552]) | C centred: attained 0.1778 best 0.1821
+s=2.00 V/h^2=1.3333 hidden order 0.5000 | one-parameter score 0.5461 | best found 0.5058 (starts: [0.5058, 0.5058, 0.5058]) | C centred: attained 0.1660 best 0.1680
+s=2.50 V/h^2=2.0833 hidden order 0.6000 | one-parameter score 0.6454 | best found 0.6018 (starts: [0.6018, 0.6018, 0.6018]) | C centred: attained 0.1328 best 0.1332

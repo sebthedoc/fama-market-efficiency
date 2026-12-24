@@ -1,6 +1,20 @@
 # Changelog
 
-Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims_v411.json).
+Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims_v411.json); those of v41.2 in [`claims_v412.json`](claims_v412.json).
+
+## v41.2, 24 December 2026
+
+This edition has 1317 + 90 + 219 pages: the complete book of 1317 pages (unchanged since v41.0, also in nine parts), a core text of 90 pages with its proof files, and 219 pages of new results.
+
+Added since v41.1:
+
+- A core text of 90 pages, the place to start: the main line of the theory, with the files that hold its proofs.
+- How much rivalry destroys of the price's accuracy, and other noise, several channels and several assets.
+- Discovery paid by the nat of information, and learners, also one who knows what the price will do.
+- Markets where the value is seen later, and a sharp score under a proportional charge.
+- One inequality behind several of the laws, its region and when it is exact, noise with caps, and what a delay is worth.
+- The proofs are in the texts and each was checked by an AI reader that had not written it. This is not human peer review, and none of these results is checked in Lean. Some proofs are computer-assisted: that of Theorem N11.6, and those of the cube-root constants in the core text (Corollary CH.9 and Theorems CH.11 to CH.13, cited as CC.17 and CC.41). Two tables are evaluated in exact rational arithmetic. Propositions N5.7, N5.8(iii) and N11.7 use a constant from Theorem N11.6.
+- A register (`claims_v412.json`) and check programs (`verification/generators/v412_*`).
 
 ## v41.1, 24 December 2026
 

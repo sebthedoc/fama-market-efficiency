@@ -1,8 +1,8 @@
 {
-  "title": "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency (Edition v41.1)",
+  "title": "The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency (Edition v41.2)",
   "upload_type": "publication",
   "publication_type": "workingpaper",
-  "description": "Open working monograph, edition v41.1: the book of v41.0 (1317 pp.), unchanged, and 147 pages of new results with full proofs (checked by AI readers, not by human referees, not in Lean), with LaTeX source and a structured claims register (112 headline, 1123 statement and 33 open-problem records; 63 statements of the book are computer-assisted, in whole or in one item). If prices cannot be fully informative when information is costly, how inefficient must they be? The monograph gives lower bounds that hold in every equilibrium of a stated class of economy. Includes about 76,000 lines of Lean 4 (algebraic and finite-state cores) with no sorry, admit, native_decide or declared axiom. No external human peer-referee reports to date.",
+  "description": "Open working monograph, edition v41.2: the complete book of 1317 pages (unchanged since v41.0, also in nine parts), a core text of 90 pages with its proof files, and 219 pages of new results (checked by AI readers, not by human referees, not in Lean), with LaTeX source and a structured claims register (112 headline, 1123 statement and 33 open-problem records; 63 statements of the book are computer-assisted, in whole or in one item). If prices cannot be fully informative when information is costly, how inefficient must they be? The monograph gives lower bounds that hold in every equilibrium of a stated class of economy. Includes about 76,000 lines of Lean 4 (algebraic and finite-state cores) with no sorry, admit, native_decide or declared axiom. No external human peer-referee reports to date.",
   "creators": [
     {
       "name": "Sonntag, Sebastian",
