@@ -1,0 +1,23 @@
+eta free, T, k: max rel err 1.3936016706246638e-10 3.787930888781299e-10 2.347771681288092e-10 | largest 2nd difference of W_k (2k<V0) 0 | equilibrium identities 2.579084636930416e-15 | rent subsidy 2.4863477589408897e-16
+2k=1.69 V0: second derivative of W_k at .98: 22.820658613142975
+  b=2 c=1 V/v0=0.02: W0 formula 0.244928 sdp 0.244928 eta +14.4072 curve
+  b=2 c=1 V/v0=0.1: W0 formula 0.381062 sdp 0.381062 eta +3.7633 curve
+  b=2 c=1 V/v0=0.3: W0 formula 0.478353 sdp 0.478353 eta +0.9371 curve
+  b=2 c=1 V/v0=0.5: W0 formula 0.500000 sdp 0.500000 eta -0.0000 curve
+  b=2 c=1 V/v0=0.7: W0 formula 0.477892 sdp 0.477892 eta -0.9910 curve
+  b=2 c=1 V/v0=0.9: W0 formula 0.316228 sdp 0.316228 eta -6.3246 line
+  b=2 c=1 V/v0=0.98: W0 formula 0.141421 sdp 0.141421 eta -14.1421 line
+  b=0.6 c=1 V/v0=0.02: W0 formula 0.382831 sdp 0.382831 eta +7.0611 curve
+  b=0.6 c=1 V/v0=0.1: W0 formula 0.609838 sdp 0.609838 eta +1.9062 curve
+  b=0.6 c=1 V/v0=0.3: W0 formula 0.762536 sdp 0.762536 eta +0.2862 curve
+  b=0.6 c=1 V/v0=0.5: W0 formula 0.707107 sdp 0.707107 eta -0.8485 line
+  b=0.6 c=1 V/v0=0.7: W0 formula 0.547723 sdp 0.547723 eta -1.0954 line
+  b=0.6 c=1 V/v0=0.9: W0 formula 0.316228 sdp 0.316228 eta -1.8974 line
+  b=0.6 c=1 V/v0=0.98: W0 formula 0.141421 sdp 0.141421 eta -4.2426 line
+eig K [-1.71342825e-17  4.71250000e-02] eig P [0.1748343 0.2447282]
+  period 0.2 V,m,X simulated [0.18134375 0.20155644 0.23830235] formula 0.18134375000000008 0.2015564437074637 0.2383023473739496
+  period 0.05 V,m,X simulated [0.18134375 0.20155644 0.23830235] formula 0.18134375000000008 0.2015564437074637 0.2383023473739496
+  period 0.0125 V,m,X simulated [0.18134375 0.20155644 0.23830235] formula 0.18134375000000008 0.2015564437074637 0.2383023473739496
+two states: Gamma(0)= 0.9241388730152593
+singular values of eight best-score curvatures [2.80312772e+00 3.75961683e-01 3.34322177e-02 3.15797403e-03
+ 2.95467510e-04 2.66201126e-05 2.41806062e-06 9.11365203e-08]

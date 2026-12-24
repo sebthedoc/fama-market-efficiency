@@ -1,0 +1,8 @@
+A J= 1.0 V(true)=0.9749 V(filter)=0.9975 <c_t^2>/c^2=0.997 horizon=60 x 400 paths (Gaussian floor 1)
+A J= 2.0 V(true)=0.9427 V(filter)=0.9580 <c_t^2>/c^2=0.995 horizon=60 x 400 paths (Gaussian floor 1)
+A J= 4.0 V(true)=0.6018 V(filter)=0.5959 <c_t^2>/c^2=0.992 horizon=60 x 400 paths (Gaussian floor 1)
+A J= 8.0 V(true)=0.2332 V(filter)=0.2399 <c_t^2>/c^2=0.976 horizon=28 x 400 paths (Gaussian floor 1)
+B  master inequality on the Gaussian set, and frontier at s=c/T
+ violations of frontier: 0
+C  one block: contraction lower bound, two-point-mixture belief
+ min(contraction - bound) = -2.539080057317733e-13

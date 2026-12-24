@@ -1,0 +1,7 @@
+a 0.0 tau 0.7526 value 1.29684 programme: value 1.29684 S<1e-3 at 0.725 h(3)=1.0000
+a 0.5 tau 0.4621 value 1.25992 programme: value 1.25991 S<1e-3 at 0.442 h(3)=1.0000
+eq for tau, a=0: 0.7526207478964287
+n 20 revenue 0.6139 +- 0.0083 rho*int w 0.8939 flow variance/time 1.0074
+n 80 revenue 0.8223 +- 0.0098 rho*int w 0.8939 flow variance/time 1.0075
+n 320 revenue 0.8678 +- 0.0100 rho*int w 0.8939 flow variance/time 1.0083
+two values, constant rate: share 0.47261

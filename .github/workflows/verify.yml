@@ -343,14 +343,14 @@ jobs:
       - name: Install Python verification dependencies
         run: python3 -m pip install -r verification/requirements.txt
 
-      - name: Certificate F.56 single-bond lower bound (~4 min)
+      - name: Certificate 8.92 single-bond lower bound (~4 min)
         run: python3 -B verification/generators/ob_bond/cert_ob_0073977.py
 
-      - name: Certificate A.43 hidden-entry floor constants
+      - name: Certificate 2.10 hidden-entry floor constants
         run: python3 -B verification/generators/v370_hidden_poisson/cert_hidden_poisson.py
 
-      - name: Chapter 3 ratio bound
+      - name: Part 2 ratio bound
         run: python3 -B verification/generators/ch3_ratio_bound/verify_ratio_bound.py
 
-      - name: Chapter 3 Poisson separation (~2 min)
+      - name: Part 2 Poisson separation (~2 min)
         run: python3 -B verification/generators/ch3_poisson_separation/verify_poisson_separation.py

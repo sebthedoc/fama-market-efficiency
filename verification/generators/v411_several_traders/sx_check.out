@@ -1,0 +1,36 @@
+ok   random markets: uni 0.00e+00
+ok   random markets: pay 4.14e-13
+ok   random markets: symm 3.59e-15
+ok   random markets: ricc 1.12e-11
+ok   random markets: ratio 0.00e+00
+ok   random markets: stat 0.00e+00
+ok   random markets: maj 0.00e+00
+ok   random markets: herf 0.00e+00
+ok   random markets: law1 0.00e+00
+ok   pay ratio > N/(2N-1) smallest excess -3.33e-16
+ok   only one first-order solution in which nobody loses 7 solutions in all, equilibrium [0.85463 1.45077 0.46308]
+ok   simulation: error, pay of trader 1 0.2184/0.2175  0.2091/0.2082
+ok   deviation half pays less 0.1674<0.2091
+ok   deviation more pays less 0.1799<0.2091
+ok   deviation cap pays less 0.2006<0.2091
+ok   deviation cubic pays less 0.2069<0.2091
+ok   deviation pulse pays less 0.0584<0.2091
+ok   deviation constant pays less 0.1990<0.2091
+
+Table, Sigma=s=1, a=1/2 (V0=1,c0=1): capacity N error pay/joint-best commitment-error best-pay
+   1   1 V=0.7245 b=0.7245 total=0.3347 ratio=1.0000   joint V=0.7245 W=0.3347
+   1   2 V=0.6697 b=0.8582 total=0.3281 ratio=0.9802   joint V=0.7245 W=0.3347
+   1   3 V=0.6516 b=0.9058 total=0.3229 ratio=0.9647   joint V=0.7245 W=0.3347
+   1  10 V=0.6277 b=0.9721 total=0.3136 ratio=0.9368   joint V=0.7245 W=0.3347
+   1 inf V=0.6180 total=0.3090 ratio=0.9231
+  10   1 V=0.2903 b=0.2903 total=0.7202 ratio=1.0000   joint V=0.2903 W=0.7202
+  10   2 V=0.1334 b=0.6977 total=0.6062 ratio=0.8416   joint V=0.2903 W=0.7202
+  10   3 V=0.1155 b=0.8145 total=0.5575 ratio=0.7740   joint V=0.2903 W=0.7202
+  10  10 V=0.0998 b=0.9503 total=0.4980 ratio=0.6914   joint V=0.2903 W=0.7202
+  10 inf V=0.0951 total=0.4756 ratio=0.6604
+ 100   1 V=0.0975 b=0.0975 total=0.9037 ratio=1.0000   joint V=0.0975 W=0.9037
+ 100   2 V=0.0148 b=0.6700 total=0.6601 ratio=0.7304   joint V=0.0975 W=0.9037
+ 100   3 V=0.0124 b=0.8015 total=0.5955 ratio=0.6590   joint V=0.0975 W=0.9037
+ 100  10 V=0.0105 b=0.9477 total=0.5234 ratio=0.5792   joint V=0.0975 W=0.9037
+ 100 inf V=0.0100 total=0.4975 ratio=0.5505
+RESULT: all pass

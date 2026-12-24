@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565264.svg)](https://doi.org/10.5281/zenodo.25565264)
 
-> Edition `v41.0` (24 December 2026): one complete book and nine parts that can each be read alone. arXiv still shows an earlier version.
+> Edition `v41.1` (24 December 2026): the complete book and nine parts of `v41.0`, unchanged, and a separate text of new results. arXiv still shows an earlier version.
 
 **From Hypothesis to Quantitative Theory**
 
@@ -13,9 +13,9 @@ If prices cannot be fully informative when information is costly, how inefficien
 That residual error persists for structural reasons, not because markets are slowly clearing it out. A moving fundamental observed through channels of finite capacity leaves a positive error floor even when information is free. Informed trading moves prices against the trader and erodes the reward to entry, so that when research is costly, faster trading can leave a single insider in the market and, with a randomly dated announcement, one third of prior uncertainty unresolved. Building on inconspicuous trading in Kyle (1985) and Back (1992), some off-equilibrium strategies with positive rent leave public order flow with exactly the law of pure noise, while evidence from a later mark decays exponentially with the delay. And when spending on capacity rented at a constant level, for a mean-reverting value, passes an explicit threshold, a fold bifurcation switches active price discovery off and the pricing error jumps to the uninformed baseline.
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
-- **Edition:** `v41.0`, 1317 pp., 24 December 2026.
+- **Book:** edition `v41.0`, 1317 pp., 24 December 2026.
 - **Download:** [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) (7,886,146 bytes)
-- **SHA-256:** `1f100e092f20477cc857a7aec626721575f889b5743ba27432ed6d242acf513c` (all files: [`SHA256SUMS`](SHA256SUMS))
+- **SHA-256:** `1f100e092f20477cc857a7aec626721575f889b5743ba27432ed6d242acf513c` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
 
 | Part | Title | Pages | PDF |
 |---:|---|---:|---|
@@ -30,13 +30,25 @@ That residual error persists for structural reasons, not because markets are slo
 | 9 | Measurement | 56 | [PDF](monograph/parts/the-price-of-being-right-v41.0-part9.pdf) |
 
 - **Repository:** [github.com/sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right)
-- **Zenodo DOI:** concept [`10.5281/zenodo.25565264`](https://doi.org/10.5281/zenodo.25565264) (latest archived edition); Zenodo assigns the version DOI of `v41.0` after the release, so it is not printed here
-- **arXiv:** no identifier of `v41.0` yet; an arXiv copy shows an earlier version
+- **Zenodo DOI:** concept [`10.5281/zenodo.25565264`](https://doi.org/10.5281/zenodo.25565264) (latest archived edition); `v41.0`: [`10.5281/zenodo.25613552`](https://doi.org/10.5281/zenodo.25613552). Zenodo assigns the version DOI of `v41.1` after the release.
+- **arXiv:** no identifier of `v41.0` or `v41.1` yet; an arXiv copy shows an earlier version
 - **Companion site:** [sebthedoc.github.io/the-price-of-being-right](https://sebthedoc.github.io/the-price-of-being-right/) (tracker-free; source in [`docs/`](docs/))
 - **References:** 288 entries in the bibliography.
 - **Source and claims:** [LaTeX source](monograph/) · [`llms.txt`](llms.txt) · [`claims_v410.json`](claims_v410.json) (112 headline, 1123 statement and 33 open-problem records) · [`LEAN_PROSE_BRIDGE.md`](LEAN_PROSE_BRIDGE.md)
 
 Edition history: [`CHANGELOG.md`](CHANGELOG.md).
+
+## New results after v41.0 (edition v41.1)
+
+A separate text of 147 pages with full proofs: [`monograph/new-results/the-price-of-being-right-v41.1-new-results.pdf`](monograph/new-results/the-price-of-being-right-v41.1-new-results.pdf). The book and its nine parts are unchanged.
+
+- A lone trader with Gaussian news: one concave problem in the error path gives what every equilibrium earns and which error it leaves.
+- The price of accuracy, the payment of a sponsor, and the total cost of a right price.
+- For a trader **with commitment**, the accounts of all convex scores describe exactly what can be attained, for finite chains and for Gaussian news. This is not a statement about equilibrium.
+- An exact equilibrium of several traders with lasting news, and how many enter when correcting must be paid.
+- Traders who must learn, the price path read from outside, the error with a quadratic cost, and traders who bear risk.
+
+The proofs are in the text and each was checked by an AI reader that had not written it. This is not human peer review, and none of these results is checked in Lean. One proof, of Theorem N11.6, is computer-assisted. Register: [`claims_v411.json`](claims_v411.json) (152 numbered statements). Check programs: [`verification/generators/v411_README.md`](verification/generators/v411_README.md).
 
 ## How to Review This Work
 
@@ -144,7 +156,7 @@ About 76,000 lines of Lean 4 in seven libraries, with 4,132 theorem and lemma de
 - The reproduction programs reuse the numerical routines of the original generators, so they are not independent implementations. They certify numerics. The analytic reductions are proved in the text, except the three-pole lower bound of Certificate 8.22.
 - The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in `verification/generators/v360_*` with their saved outputs; those for later sections are in `verification/generators/v370_*`, `v380_*`, `v390_*` and `v400_*`. Apart from Certificate 2.10 they are numerical checks, not interval certificates. They need `numpy`, `scipy` and `mpmath`; some also need a C compiler, and the programs that load `winfilt.c` (in `v400_fc_bifurcation` and `v410_threshold_sign`) need macOS.
 - Empirical raw data and extraction pipelines are not distributed.
-- <!--M5-->Long runs of the compiled programs in `verification/generators/v400_fc_bifurcation/`, repeated on a second machine (macOS): `bracket.py`, `bracket2.py` and `confirm.py` ran to the end and reproduce the saved output, `bracket2.py` up to the order of the lines. The repeat of `optimise.py` and of the programs after it was still running at the time of release.<!--/M5-->
+- Long runs of the compiled programs in `verification/generators/v400_fc_bifurcation/`, repeated on a second machine (macOS): `bracket.py`, `bracket2.py` and `confirm.py` ran to the end and reproduce the saved output, `bracket2.py` up to the order of the lines. The repeat of `optimise.py` and of the programs after it was still running at the time of release.
 
 Python 3.12 or later, two environments. `verification/requirements.txt` serves every program except those that use `sympy`. For `v410_filter_linear/v1_symbolic.py`, `v410_one_insider/verify_np.py`, `v410_one_insider/verify_np2.py`, `v410_uniqueness/uq_certificates.py`, `v410_uniqueness/uq_rent_certificates.py` (under `verification/generators/`) make a second environment from `verification/requirements-sympy.txt`, because `sympy` 1.14.0 does not accept `mpmath` 1.4.1:
 
@@ -171,7 +183,7 @@ cd lean && lake exe cache get && lake build
 | [`monograph/`](monograph/) | The `v41.0` PDF and its LaTeX source (`src/`). |
 | [`lean/`](lean/) | The Lean 4 tree, about 76,000 lines. |
 | [`verification/`](verification/) | Certificate generators (`generators/`), records and checkers. |
-| [`docs/`](docs/) | Static, tracker-free companion site for `v41.0`, with a copy of the complete book. |
+| [`docs/`](docs/) | Static, tracker-free companion site for `v41.1`, with a copy of the complete book. |
 
 ## How this was done
 

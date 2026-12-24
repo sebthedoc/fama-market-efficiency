@@ -1,6 +1,21 @@
 # Changelog
 
-Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json).
+Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims_v411.json).
+
+## v41.1, 24 December 2026
+
+The book and its nine parts are unchanged. Added:
+
+- A separate text of new results with full proofs (`monograph/new-results/the-price-of-being-right-v41.1-new-results.pdf`, 147 pages):
+  - A lone trader with Gaussian news: one concave problem in the error path gives what every equilibrium earns and which error it leaves.
+  - The price of accuracy, the payment of a sponsor, and the total cost of a right price.
+  - For a trader **with commitment**, the accounts of all convex scores describe exactly what can be attained, for finite chains and for Gaussian news. This is not a statement about equilibrium.
+  - An exact equilibrium of several traders with lasting news, and how many enter when correcting must be paid.
+  - Traders who must learn, the price path read from outside, the error with a quadratic cost, and traders who bear risk.
+- The proofs are in the text and each was checked by an AI reader that had not written it. This is not human peer review, and none of these results is checked in Lean. One proof, of Theorem N11.6, is computer-assisted.
+- A register of its statements (`claims_v411.json`) and check programs (`verification/generators/v411_*`).
+
+Wording repaired: two sentences of the README, the notes of the continuous-integration workflow, the description of the Lean build, a comment in `lean/lakefile.lean`.
 
 ## v41.0 (Ledger M, N, O), 24 December 2026
 

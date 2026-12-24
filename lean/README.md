@@ -19,7 +19,7 @@ All Lean 4 files in this directory target `leanprover/lean4:v4.36.0` (see `lean-
 
 The 136 files hold 4,132 `theorem` and `lemma` source declarations.
 
-All seven libraries are default targets in `lakefile.lean`. A full build of this tree was run on 24 December 2026 on macOS (arm64) with leanprover/lean4:v4.36.0, from the Lean sources staged at working commit 446c4bf0: `lake build` completed successfully (18528 jobs, Mathlib taken from its prebuilt cache, all project modules compiled from source). An axiom check of every declaration in each of the 136 modules (10,646 constants) found only `propext`, `Classical.choice` and `Quot.sound`. GitHub Actions is configured to build all 136 and to run the axiom audits of the v38.0, v39.0 and v40.0 cores.
+All seven libraries are default targets in `lakefile.lean`. A full build of this tree was run on 24 December 2026 on macOS (arm64) with leanprover/lean4:v4.36.0, from the Lean sources of edition v41.0: `lake build` completed successfully (18528 jobs, Mathlib taken from its prebuilt cache, all project modules compiled from source). An axiom check of every declaration in each of the 136 modules (10,646 constants) found only `propext`, `Classical.choice` and `Quot.sound`. GitHub Actions is configured to build all 136 and to run the axiom audits of the v38.0, v39.0 and v40.0 cores.
 
 ## Setup and Verification
 

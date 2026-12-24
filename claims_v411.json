@@ -1,0 +1,1385 @@
+{
+ "edition": "v41.1",
+ "date": "2026-12-24",
+ "document": "monograph/new-results/the-price-of-being-right-v41.1-new-results.pdf",
+ "scope": "Numbered statements of the new results after v41.0. The book's statements are in claims_v410.json.",
+ "evidence_classes": {
+  "proved": "proof in the document, checked by an AI reader that had not written it; not human peer review and not checked in Lean",
+  "floating point": "computed in floating point; an illustration, not part of a proof",
+  "proved with computer assistance": "as proved; five inequalities of the proof are checked by interval arithmetic. N5.7, N5.8(iii) and N11.7 use a constant from that theorem"
+ },
+ "records": [
+  {
+   "id": "oc:thm:main",
+   "number": "N1.1",
+   "kind": "theorem",
+   "title": "one problem for every weight",
+   "section": "One problem for every weight on time",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item Every strategy with its Bayesian price has $\\Pi_h\\le J_h(S)$ for all $h<E$, where $S_t=\\E(\\mu_t-p_t)^2$ is its error path, and $S\\in\\cS$. Every $S\\in\\cS$ is the error path of the hidden order $x=\\beta(\\mu-p)$, $\\beta=\\sigma\\sqrt{h_S}/S$, for which equality holds. \\item $J$ is concave and has at most one maximiser in $\\cS$. \\item Let $\\theta\\le0$, for instance $\\theta=0$. In every equilibrium with a price rule in $\\cP_2$ the trader earns $M$, and the error path is the maximiser $S$ of $J$, at every date. The price solves $dp=-ap\\,dt+\\sqrt{h_S}\\,dI$ from $p_0$, with a Brownian motion $I$ of the public: it is the same Gaussian process, in law, in every such equilibrium. If $J$ has no maximiser there is no such equilibrium. \\item Let $\\theta\\le0$ be constant and let $w$ be as in the definition of $W_w$. Then $W_w$ is concave, and the mean error in every equilibrium of \\textup{(iii)} is the only place where the maximum of $W_w(v)-\\theta v\\int w\\,dt$ is attained by a path. \\end{enumerate}"
+  },
+  {
+   "id": "oc:prop:euler",
+   "number": "N1.2",
+   "kind": "proposition",
+   "title": "the first-order condition is the trader's own",
+   "section": "One problem for every weight on time",
+   "evidence": "proved",
+   "statement_latex": "Let $S\\in\\cS$ have a harvest that is bounded, and bounded away from zero, on every $[0,h]$, $h<E$. Put $\\lambda=\\sqrt{h_S}/\\sigma$, $\\beta=\\sigma^2\\lambda/S$ and $A=w\\bigl(\\frac1\\lambda-\\frac{\\sigma^2}{TS}\\bigr)$. Suppose that $A\\ge0$ is absolutely continuous, that $A_hS_h\\to0$ as $h\\uparrow E$, and \\begin{equation}\\label{oc:eq:euler} A'=2aA-\\frac{w\\beta^2}T+2w\\theta . \\end{equation} Then $S$ is the maximiser of $J$, and $x=\\beta(\\mu-p)$ with $dp=-ap\\,dt+\\lambda\\,dQ$ is an equilibrium. This holds for $\\theta$ of either sign."
+  },
+  {
+   "id": "oc:cor:lot",
+   "number": "N1.3",
+   "kind": "corollary",
+   "title": "one fact, free trading, any end",
+   "section": "One problem for every weight on time",
+   "evidence": "proved",
+   "statement_latex": "Let $\\Sigma=a=\\theta=0$, $T=\\infty$ and $\\int w^2dt<\\infty$. The maximiser is \\[ S_t=S_0\\Bigl(1-\\frac{\\int_0^tw^2ds}{\\int_0^Ew^2ds}\\Bigr),\\qquad M=\\sigma\\Bigl(S_0\\int_0^Ew^2dt\\Bigr)^{1/2}, \\] and the mean error at the end is $S_0(1-\\int w^3dt/\\int w^2dt)$. For an exponential end this is $\\frac13S_0$, for a fixed end $0$."
+  },
+  {
+   "id": "oc:cor:long",
+   "number": "N1.4",
+   "kind": "corollary",
+   "title": "the long run",
+   "section": "One problem for every weight on time",
+   "evidence": "proved",
+   "statement_latex": "Let $a,\\Sigma>0$, let $\\theta\\le0$ be constant and let payoffs be $\\liminf_H\\Pi_H/H$ with $w=1$. In every equilibrium with a price rule in $\\cP_2$ the payoff is $\\sup_{0<V\\le V_0}(W_T(V)-\\theta V)$, and $\\frac1H\\int_0^HS\\,dt$ converges to the only place in $[0,V_0]$ where the continuous extension of $W_T(V)-\\theta V$ is largest. If $T<\\infty$ and $\\theta=0$ this is Corollary~N21.4. If $T=\\infty$ and $\\theta=0$ the place is $0$."
+  },
+  {
+   "id": "oc:prop:none",
+   "number": "N1.5",
+   "kind": "proposition",
+   "title": "free trading and lasting news",
+   "section": "One problem for every weight on time",
+   "evidence": "proved",
+   "statement_latex": "Let $T=\\infty$, $\\Sigma>0$, $\\theta=0$, $E=\\infty$, let $w_t\\to0$ and $\\int w\\,dt<\\infty$. Then $J$ has no maximiser, and there is no equilibrium with a price rule in $\\cP_2$."
+  },
+  {
+   "id": "oc:num",
+   "number": "N1.6",
+   "kind": "numerical result",
+   "title": "",
+   "section": "One problem for every weight on time",
+   "evidence": "floating point",
+   "statement_latex": "Floating point, $\\sigma=S_0=1$, concave optimisation on a grid of 1500 points; the first-order condition (N1.3) holds with a mean relative error below $3\\cdot10^{-4}$. Mean error at the end (exponential with $\\nu=1$, or fixed with $E=1$) for capacity $T$, for one fact ($\\Sigma=a=0$) and for moving news ($\\Sigma=1$, $a=\\frac12$): \\begin{center}\\small \\begin{tabular}{@{}lrrrr@{}} \\toprule $T$ & one fact, exponential & one fact, fixed & news, exponential & news, fixed\\\\ \\midrule $\\infty$ & 0.333 & 0.000 & none & none\\\\ 10 & 0.406 & 0.095 & 0.372 & 0.148\\\\ 3 & 0.526 & 0.282 & 0.568 & 0.380\\\\ 1 & 0.727 & 0.618 & 0.798 & 0.712\\\\ \\bottomrule \\end{tabular} \\end{center} ``None'' means that the problem has no maximiser; for the fixed end and $a=\\frac12$ the plan without the constraint $S>0$ would make the error negative before the end. For one fact and an end that is exponential with rate $1$ or $10$ with equal chances, and free trading, Corollary~N1.3 gives $0.481\\,S_0$."
+  },
+  {
+   "id": "sy:thm:id",
+   "number": "N2.1",
+   "kind": "theorem",
+   "title": "exchange identity",
+   "section": "Equilibrium as a saddle point",
+   "evidence": "proved",
+   "statement_latex": "Let $x$ be a strategy, $y=x-\\hat x$ and $dQ'=y\\,dt+\\sz\\,dB$. Then $y$, with the flow $Q'$, is a centred strategy, and \\begin{equation}\\label{sy:eq:id} \\Pi_H(x)=S_H(y)+\\E\\int_0^H\\bigl(C(x-\\hat x)-C(x)\\bigr)dt . \\end{equation}"
+  },
+  {
+   "id": "sy:thm:eq",
+   "number": "N2.2",
+   "kind": "theorem",
+   "title": "every equilibrium earns the hidden surplus",
+   "section": "Equilibrium as a saddle point",
+   "evidence": "proved",
+   "statement_latex": "Let $C(x)=x^2/(2T)$ with $0<T\\le\\infty$, where $T=\\infty$ means $C=0$. \\begin{enumerate}[label=(\\roman*)] \\item Every strategy has $\\Pi_H(x)=S_H(x-\\hat x)-\\frac1{2T}\\E\\int_0^H\\hat x^2dt\\le\\mathfrak F^H$, and its long-run surplus is at most $\\Fc$. \\item Let $(x,\\pr)$ be an equilibrium on $[0,H]$ with $\\pr\\in\\cP_2$. Then $\\Pi_H=\\mathfrak F^H$. If $T<\\infty$, then $\\hat x=0$ almost everywhere: the public cannot forecast the orders. In the long-run game $\\Pi=\\Fc$, and if $\\Fc<\\infty$ and $T<\\infty$ the average of $\\E\\hat x^2$ over $[0,H]$ tends to $0$ along some sequence $H\\to\\infty$. \\item The price of such an equilibrium is worst for the trader: \\[ \\sup_{x'}J(x';\\pr)=\\min_{\\pr'\\in\\cP_2}\\sup_{x'}J(x';\\pr'), \\] on $[0,H]$ and in the long run, and this number is $\\mathfrak F^H$, or $\\Fc$. \\end{enumerate}"
+  },
+  {
+   "id": "sy:prop:quad",
+   "number": "N2.3",
+   "kind": "proposition",
+   "title": "only the quadratic cost",
+   "section": "Equilibrium as a saddle point",
+   "evidence": "proved",
+   "statement_latex": "Let $C$ be convex and even on $\\mathbb R$ with $C(0)=0$. Then $\\E C(X-\\E X)\\le\\E C(X)$ for all bounded random variables $X$ if and only if $C(x)=\\alpha x^2$ with $\\alpha\\ge0$."
+  },
+  {
+   "id": "sy:thm:val",
+   "number": "N2.4",
+   "kind": "theorem",
+   "title": "value without a ceiling",
+   "section": "Equilibrium as a saddle point",
+   "evidence": "proved",
+   "statement_latex": "Let $|\\mu|\\le D$, and let $L\\ge0$ be such that $\\E C(X-\\E X)\\le\\E C(X)+L|\\E X|$ for all square integrable $X$. This holds with $L=0$ for free trading and quadratic costs, and with $L=\\vk$ for $C(x)=\\vk|x|$. Then for $H<\\infty$ and every $N\\ge D+L$ \\[ \\min_{|\\pr|\\le N}\\ \\sup_xJ_H(x;\\pr)=\\inf_{\\pr\\in\\cP_2}\\ \\sup_xJ_H(x;\\pr)=\\sup_x\\ \\inf_{|\\pr|\\le N}J_H(x;\\pr)=\\mathfrak F^H . \\]"
+  },
+  {
+   "id": "sy:prop:lr",
+   "number": "N2.5",
+   "kind": "proposition",
+   "title": "the long run",
+   "section": "Equilibrium as a saddle point",
+   "evidence": "proved",
+   "statement_latex": "For every cost $C$ as above, $\\sup_x\\inf_\\pr J(x;\\pr)=\\Fc$ in the long-run game, where the infimum is over the rules that are bounded on every $[0,H]$."
+  },
+  {
+   "id": "sy:cor:saddle",
+   "number": "N2.6",
+   "kind": "corollary",
+   "title": "when an equilibrium is a saddle point",
+   "section": "Equilibrium as a saddle point",
+   "evidence": "proved",
+   "statement_latex": "Let $C$ be any cost as above and $H<\\infty$, and suppose that the first two members in Theorem~N2.4 are equal to $\\mathfrak F^H$. \\begin{enumerate}[label=(\\roman*)] \\item The price $\\pr\\in\\cP_2$ of an equilibrium is worst for the trader if and only if $\\Pi_H=\\mathfrak F^H$. \\item A centred strategy with a Bayesian price rule in $\\cP_2$ is an equilibrium if and only if it attains $\\mathfrak F^H$ and its price rule attains the infimum. \\end{enumerate}"
+  },
+  {
+   "id": "sy:prop:sil",
+   "number": "N2.7",
+   "kind": "proposition",
+   "title": "who saves",
+   "section": "Equilibrium as a saddle point",
+   "evidence": "proved",
+   "statement_latex": "If $\\hat x_t=m>0$, the saving rate at $t$, given the public record, is $\\vk\\bigl(m-2\\,\\E[\\min(x_t^+,m)\\mid\\FQ_t]\\bigr)$, and similarly for $m<0$. It lies between $-\\vk m$ and $\\vk m$. An order contributes positively only if it is below half of the forecast. Silence contributes the full $\\vk m$, and so does every sale."
+  },
+  {
+   "id": "sy:num:two",
+   "number": "N2.8",
+   "kind": "numerical result",
+   "title": "two states",
+   "section": "Equilibrium as a saddle point",
+   "evidence": "floating point",
+   "statement_latex": "Floating point, for the solutions of Section~5.22, long-run averages, in the units of Theorem~N3.5. For $p>p^*$ only the low type trades; the high type is silent, and there the saving arises. \\begin{center}\\small \\begin{tabular}{@{}rrrrr@{}} \\toprule $\\kappa$ & $\\Gamma-\\Fc$ & saving & shortfall & saving less shortfall\\\\ \\midrule 0.5 & 0.0674 & 0.1083 & 0.0408 & 0.0674\\\\ 0.2 & 0.0238 & 0.0382 & 0.0144 & 0.0238\\\\ 0.1 & 0.0099 & 0.0156 & 0.0057 & 0.0099\\\\ 0.05 & 0.0040 & 0.0062 & 0.0022 & 0.0040\\\\ \\bottomrule \\end{tabular} \\end{center} The first and the last column are computed in different ways, on a finite grid."
+  },
+  {
+   "id": "sy:prop:batch",
+   "number": "N2.9",
+   "kind": "proposition",
+   "title": "discrete dates",
+   "section": "Equilibrium as a saddle point",
+   "evidence": "proved",
+   "statement_latex": "Let there be finitely many dates, flows $Q_n=x_n+z_n$ with independent noise $z_n\\sim N(0,s^2)$, independent of the trader's information when she chooses $x_n$, and $\\E x_n^2<\\infty$. \\begin{enumerate}[label=(\\roman*)] \\item If the price at date $n$ is a function of $Q_1,\\dots,Q_{n-1}$ only, then (N2.1) holds with $\\hat x_n=\\E[x_n\\mid Q_1,\\dots,Q_{n-1}]$, and so does Theorem~N2.2, for bounded price rules. The flow of a centred strategy is not noise here, so square integrability on noise is not enough. Rules that are linear in past flows, as in Gaussian equilibria, also work, because all means then exist and the price is still public before the order. \\item If the price at date $n$ may depend on $Q_n$ as well, the only strategy that no price rule can punish, that is, with $\\E[x_n\\mid Q_1,\\dots,Q_n]=0$ for all $n$, is $x=0$. If $\\E\\mu^2<\\infty$, the zero-sum game over all real-valued rules has the value $0$, for every cost. So an equilibrium with a positive profit is not a saddle point. \\end{enumerate}"
+  },
+  {
+   "id": "co:lem:M",
+   "number": "N3.1",
+   "kind": "lemma",
+   "title": "",
+   "section": "How much can a forecast save?",
+   "evidence": "proved",
+   "statement_latex": "If $T$ is a random variable with $\\E T=m$ and $\\E T^2\\le w$, then $|\\E p(T)|\\le M+2\\varepsilon c|m|$ and $\\E p'(T)\\ge\\frac32(1-w)$."
+  },
+  {
+   "id": "co:thm:all",
+   "number": "N3.2",
+   "kind": "theorem",
+   "title": "a forecast saves at most $12.9$ per cent of the charge at a given error",
+   "section": "How much can a forecast save?",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item For all $\\zeta,C_0>0$ there is a function $\\omega$ with $\\omega(u)\\to0$ as $u\\to0$ such that every profile with $1-\\Pi/\\cz\\le C_0u$, centred or not, satisfies \\[ \\liminf_{H\\to\\infty}\\Bigl[\\frac{r_H}u-\\theta\\Bigl(\\frac{V_H}{V_*}+\\zeta\\Bigr)^{-1/2}\\Bigr]\\ge-\\omega(u). \\] \\item Every profile has $\\Pi/\\cz\\le1-(\\frac32\\theta^{2/3}-o(1))u$, with $\\frac32\\theta^{2/3}>1.368$ and $o(1)$ uniform. \\item Let $\\epsilon=o(u\\cz)$. As $u\\to0$, every equilibrium and every $\\epsilon$-equilibrium of the long-run game satisfies \\[ (0.477-o(1))\\Bigl(\\frac{2kV_0^2}3\\Bigr)^{1/3}\\le\\liminf_{H\\to\\infty}V_H\\le\\limsup_{H\\to\\infty}V_H\\le(1.639+o(1))\\Bigl(\\frac{2kV_0^2}3\\Bigr)^{1/3}. \\] \\end{enumerate} No condition on tails, on the shape of the public belief, or on the price rule is assumed."
+  },
+  {
+   "id": "co:thm:strict",
+   "number": "N3.5",
+   "kind": "theorem",
+   "title": "an equilibrium that beats every hidden strategy",
+   "section": "How much can a forecast save?",
+   "evidence": "proved",
+   "statement_latex": "For every $\\kappa\\in(0,1)$ every free-boundary solution has $\\Gamma>\\Fc$."
+  },
+  {
+   "id": "co:thm:small",
+   "number": "N3.6",
+   "kind": "theorem",
+   "title": "small charge",
+   "section": "How much can a forecast save?",
+   "evidence": "proved",
+   "statement_latex": "Let $\\kappa\\to0$. \\begin{enumerate}[label=(\\roman*)] \\item For the solutions constructed in the proof of Theorem~5.209, $\\ \\Gamma=\\Fc+o(\\eta_0-\\Fc)$. \\item There are profiles, with bounded rates for each $\\kappa$ and exact Bayesian prices, with $\\Pi\\ge\\Fc+(\\varrho-o(1))(\\eta_0-\\Fc)$, where \\[ \\varrho=1-\\frac1{\\eta_0}\\int\\frac{g_0(p)}{\\max(p,1-p)}\\,\\nu_0(dp)>0 . \\] \\end{enumerate}"
+  },
+  {
+   "id": "co:num",
+   "number": "N3.7",
+   "kind": "numerical result",
+   "title": "",
+   "section": "How much can a forecast save?",
+   "evidence": "floating point",
+   "statement_latex": "Floating point, computed anew from the equations of Lemma~5.207. The column $\\Pi$ is the payoff from the stationary law, by quadrature. \\begin{center}\\small \\begin{tabular}{@{}rrrrrr@{}} \\toprule $\\kappa$ & $\\Gamma$ & $\\Pi$ & $\\Fc$ & $\\Gamma/\\Fc$ & $(\\Gamma-\\Fc)/(\\eta_0-\\Fc)$\\\\ \\midrule 0.5 & 0.52950 & 0.52960 & 0.46207 & 1.1459 & 0.146\\\\ 0.2 & 0.76307 & 0.76323 & 0.73931 & 1.0321 & 0.129\\\\ 0.1 & 0.84166 & 0.84183 & 0.83173 & 1.0120 & 0.108\\\\ 0.05 & 0.88193 & 0.88209 & 0.87793 & 1.0046 & 0.087\\\\ 0.02 & 0.90681 & 0.90694 & 0.90566 & 1.0013 & 0.062\\\\ 0.01 & 0.91534 & 0.91546 & 0.91490 & 1.0005 & 0.048\\\\ \\bottomrule \\end{tabular} \\end{center} The last column tends to $0$, as Theorem~N3.6(i) says, but slowly."
+  },
+  {
+   "id": "ds:thm:main",
+   "number": "N4.1",
+   "kind": "theorem",
+   "title": "every equilibrium",
+   "section": "One fact, a random end: every equilibrium leaves the same share",
+   "evidence": "proved",
+   "statement_latex": "Let $(x,\\pr)$ be an equilibrium with $\\pr\\in\\cP_2$, let $\\hat x=\\E[x\\mid\\FQ]$, and let $I$ be the innovation, $\\sz\\,dI=dQ-\\hat x\\,dt$. \\begin{enumerate}[label=(\\roman*)] \\item The profit is $\\kappa\\,G_{\\max}$. \\item With $Z_t=\\sz\\int_0^t\\lambda_s\\,dI_s$, almost surely $v=h(Z_\\infty)$ and $p_t=H(t,Z_t)$ for every $t$. So the price process has the same law in every equilibrium, and $V_t=\\E(v-p_t)^2$ is the same function of $t$. \\item The mean error at the announcement is $\\phi^*\\Sigma_0$, with $\\phi^*$ from Corollary~2.62. It is at least $\\frac13\\Sigma_0$, with equality if and only if the value is Gaussian. In the Gaussian case $V_t=\\Sigma_0e^{-2\\nu t}$ at every date. \\end{enumerate}"
+  },
+  {
+   "id": "ds:thm:uni",
+   "number": "N4.2",
+   "kind": "theorem",
+   "title": "no public order",
+   "section": "One fact, a random end: every equilibrium leaves the same share",
+   "evidence": "proved",
+   "statement_latex": "Let $(x,\\pr)$ be an equilibrium as in Theorem~N4.1 with $\\int_0^\\infty e^{-\\nu t}\\,\\E|\\hat x_t(v-p_t)|\\,dt<\\infty$. Then $\\hat x=0$, $\\pr_t(Q)=H(t,\\int_0^t\\lambda\\,dQ)$ almost surely on Brownian paths, for almost every $t$, and the joint law of $(v,Q)$ is that of the equilibrium of Theorem~2.60."
+  },
+  {
+   "id": "ds:num",
+   "number": "N4.5",
+   "kind": "numerical result",
+   "title": "check",
+   "section": "One fact, a random end: every equilibrium leaves the same share",
+   "evidence": "floating point",
+   "statement_latex": "Simulation with $10^5$ paths and $1500$ steps, $\\nu=\\sz=\\Sigma_0=1$. Gaussian value: profit $0.994\\,G_{\\max}$ and share $0.331$. Two values: $0.793$ and $0.471$, where the formulas give $0.798$ and $0.473$. In a third run a Gaussian insider adds the public order $1$ until time $1$ and the price ignores it. She earns $0.999$ in units of $G_{\\max}$ if she trades as before, and $1.233$ and $1.469$ (standard error $0.004$) if she first sells one or two units more per unit of time. This illustrates Theorem~N4.2."
+  },
+  {
+   "id": "pa:prop:coin",
+   "number": "N5.1",
+   "kind": "proposition",
+   "title": "with a coin",
+   "section": "The price of accuracy",
+   "evidence": "proved",
+   "statement_latex": "Suppose that the initial public information may contain a coin that is independent of everything else. Then $W_\\psi$ is concave on the set where it is finite, for every cost, all news and any number of traders."
+  },
+  {
+   "id": "pa:thm:switch",
+   "number": "N5.2",
+   "kind": "theorem",
+   "title": "switching costs vanish",
+   "section": "The price of accuracy",
+   "evidence": "proved",
+   "statement_latex": "Let $\\mathcal S$ be the set of $(V,\\Pi)$ for which there are profiles, with this start and $\\E\\int_0^Hx^2dt=e^{o(H)}$, whose averages of error and of surplus for the cost $\\psi$ converge to $V$ and $\\Pi$. $\\mathcal S$ is convex. So $W_\\psi$, taken over profiles with this start and this condition on the effort, is concave at error exactly $V$. For quadratic cost the condition on the effort holds whenever the surplus stays bounded below."
+  },
+  {
+   "id": "pa:prop:rent",
+   "number": "N5.3",
+   "kind": "proposition",
+   "title": "capacity rented in advance",
+   "section": "The price of accuracy",
+   "evidence": "proved",
+   "statement_latex": "In dimension one $W_0$ and $W_T$ are strictly concave on $(0,V_0)$. $W_k(V)=c(V)(1-\\sqrt{2k/V})$ is concave on $(0,V_0)$ if and only if $2k\\le V_0$. If $2k>V_0$, $W_k$ is negative and is strictly convex near $V_0$."
+  },
+  {
+   "id": "pa:prop:eta",
+   "number": "N5.5",
+   "kind": "proposition",
+   "title": "closed forms",
+   "section": "The price of accuracy",
+   "evidence": "proved",
+   "statement_latex": "For $0<V<V_0$ in dimension one \\begin{align*} \\text{free trading:}&& \\eta_0&=-\\frac{a\\s^2}{c(V)}<0,\\\\ \\text{capacity $T$ fixed in advance:}&& \\eta_T&=\\frac{\\s^2\\Sigma}{2TV^2}-\\frac{a\\s^2}{c(V)},\\\\ \\text{capacity rented in advance:}&& \\eta_k&=\\frac{\\s^2}{c(V)}\\Bigl(\\frac{\\sqrt{2k}\\,\\Sigma}{2V^{3/2}}-a\\Bigr)=\\frac{a\\s^2}{c(V)}\\Bigl(\\Bigl(\\frac{V_1}V\\Bigr)^{3/2}-1\\Bigr),\\quad V_1^3=2kV_0^2 . \\end{align*} As $V\\to0$, $\\eta_T\\sim\\s^2\\Sigma/(2TV^2)$ and $\\eta_k\\sim\\cz\\sqrt{2k}/(2V^{3/2})$: a perfectly right price has an infinite price."
+  },
+  {
+   "id": "pa:prop:two",
+   "number": "N5.6",
+   "kind": "proposition",
+   "title": "free trading, order two",
+   "section": "The price of accuracy",
+   "evidence": "proved",
+   "statement_latex": "Let $g''+bg'+dg=\\sqrt q\\,\\dot W$, $b,d>0$, $D(\\mu)=\\mu^2+b\\mu+d$, $v_0=q/(2bd)$, and let $\\mu_0=\\frac12(\\sqrt{b^2+4d}-b)$. \\begin{enumerate}[label=(\\roman*)] \\item For $\\mu\\ge\\mu_0$, at $V=2\\mu q/D(\\mu)^2$, a decreasing function of $\\mu$ with values in $(0,V_L]$, $V_L=\\mu_0q/(2d^2)<v_0$, \\[ W_0(V)=\\s\\,\\frac{2\\mu\\sqrt q}{D(\\mu)},\\qquad\\eta=\\frac{\\s}{\\sqrt q}\\,\\frac{(\\mu^2-d)\\,D(\\mu)}{3\\mu^2+b\\mu-d} . \\] \\item For $V_L\\le V<v_0$, $W_0(V)=\\s\\sqrt{2b\\,(v_0-V)}$ and $\\eta=-\\s^2b/W_0(V)$. \\end{enumerate} $\\eta$ is positive exactly for $V<V_*=2q/(\\sqrt d\\,(b+2\\sqrt d)^2)$, and $\\eta\\sim\\frac13\\,\\s\\,2^{2/3}q^{1/6}\\,V^{-2/3}$ as $V\\to0$."
+  },
+  {
+   "id": "pa:prop:demand",
+   "number": "N5.7",
+   "kind": "proposition",
+   "title": "proportional charge",
+   "section": "The price of accuracy",
+   "evidence": "proved",
+   "statement_latex": "Let $a>0$, $4ak\\le\\Sigma$, let the public's coin be allowed, and let $\\eta$ be a price of accuracy for $W_\\vk$ at $V$. \\begin{enumerate}[label=(\\roman*)] \\item $W_\\vk$ is concave, $W_\\vk\\ge0$ on $(0,V_0)$, and $W_\\vk(V)\\to0$ as $V\\to0$. \\item $\\displaystyle\\eta\\le\\frac{W_\\vk(V)}V\\le8.5\\,\\frac{\\cz}k\\,\\ln\\Bigl(\\mathrm e+\\frac kV\\Bigr)$. \\item If $9k/\\pi<V_0$, then $\\displaystyle\\liminf_{V\\to0}\\eta\\ \\ge\\ \\sup_V\\frac{W_\\vk(V)}V\\ \\ge\\ \\frac\\pi{27k}\\,c\\Bigl(\\frac{9k}\\pi\\Bigr)$. \\item $\\int_0^{\\hat V}\\eta\\,dV=W_\\vk(\\hat V)\\le\\cz$ for the error $\\hat V$ at the peak. \\end{enumerate}"
+  },
+  {
+   "id": "pa:prop:total",
+   "number": "N5.8",
+   "kind": "proposition",
+   "title": "what a perfectly right price costs in all",
+   "section": "The price of accuracy",
+   "evidence": "proved",
+   "statement_latex": "In dimension one let the news be Gaussian with $a>0$ and let the public start from the stationary law and see only the flow. The trader commits to a rule; the public knows the rule. She may use private draws and orders of any finite size, with $\\E\\int_0^Hx^2dt<\\infty$ for every $H$. No public coin is used. Let $\\psi$ be convex and even with $\\psi(0)=0$, and let $W^*$ be the largest surplus over all rules. Let $P_\\psi(v)$ be the least constant payment per unit of time, up to an $\\varepsilon$, with which some rule whose long-run error is at most $v$ leaves her with $W^*$. We call $\\lim_{v\\to0}P_\\psi(v)$ the \\emph{total cost} of a right price. It is a rate per unit of time, it is measured against the best surplus with commitment, and it is approached, not claimed to be reached. \\begin{enumerate}[label=(\\roman*)] \\item If $\\liminf_{x\\to\\infty}\\psi(x)/x^2=0$, then $P_\\psi(v)\\le W^*\\le\\cz$ for every $v>0$. \\item If $\\liminf_{x\\to\\infty}\\psi(x)/x^2=q\\in(0,\\infty]$, then $\\liminf_{v\\to0}v\\,P_\\psi(v)\\ge q\\,\\cz^2$, so the total cost of removing the error is infinite. \\item For the proportional charge with $4ak\\le\\Sigma$, $P_\\vk(v)\\to W^*$ as $v\\to0$: a price as near to right as one likes costs exactly the trader's best surplus, and the last stretch costs nothing in the limit. For committed capacity $P_T(v)=W_T(\\hat V)-W_T(v)\\sim\\cz^2/(2Tv)$ as $v\\to0$. \\end{enumerate}"
+  },
+  {
+   "id": "pa:prop:least",
+   "number": "N5.9",
+   "kind": "proposition",
+   "title": "the least payment",
+   "section": "The price of accuracy",
+   "evidence": "proved",
+   "statement_latex": "Let the bills be $F$. The least payment per unit of time for which some profile with error $V$ is solvent is $(F-W_\\psi(V))^+$, up to an $\\varepsilon$. Where solvency binds, one more unit of accuracy costs $\\eta$. If the trader must be as well off as at the peak $\\hat V$, the least payment is $W_\\psi(\\hat V)-W_\\psi(V)=\\int_V^{\\hat V}\\eta\\,dv$, which is at most $\\eta(V)(\\hat V-V)$."
+  },
+  {
+   "id": "pa:thm:sponsor",
+   "number": "N5.10",
+   "kind": "theorem",
+   "title": "paying for accuracy works",
+   "section": "The price of accuracy",
+   "evidence": "proved",
+   "statement_latex": "In dimension one let the public start from the belief $N(p_0,V)$, let the trader have the capacity $T$, let $0<V<V_0$ and $\\eta=\\eta_T(V)$. Let a sponsor pay her $\\eta\\,(\\bar v-e_t^2)$ per unit of time, with a constant $\\bar v$, settled when the value has become known (a negative payment is a tax). Then \\begin{enumerate}[label=(\\roman*)] \\item the rule $x=\\beta e$, $\\beta=c(V)/V$, with the filter price is an equilibrium with stationary error $V$, among all strategies for which the payoff is defined; \\item no profile earns her more with the same contract, and every profile that earns as much has the long-run error $V$; \\item with $\\bar v=V+(W_T(\\hat V)-W_T(V))/\\eta$, for $\\eta\\ne0$, she is as well off as without the sponsor, who then pays $W_T(\\hat V)-W_T(V)$. If capacity is rented at the rate $k$ and she chooses it, the same holds with $W_k$ and $\\eta_k$, for $2k<V<V_0$, $4ak<\\Sigma$. \\end{enumerate}"
+  },
+  {
+   "id": "pa:lem:rent",
+   "number": "N5.11",
+   "kind": "lemma",
+   "title": "",
+   "section": "The price of accuracy",
+   "evidence": "proved",
+   "statement_latex": "Against the price rule in (i), with $T=c(V)/\\sqrt{2kV}$, no strategy earns more after the rent than $x=\\beta e$ with this $T$."
+  },
+  {
+   "id": "pa:thm:finite",
+   "number": "N5.14",
+   "kind": "theorem",
+   "title": "quadratic scores and one logarithm",
+   "section": "The price of accuracy",
+   "evidence": "proved",
+   "statement_latex": "Let $(A,Q_0^{1/2})$ be controllable, $\\ell\\ne0$, and let the public see only the flow. Suppose that $\\T_0$ has a law with finite entropy and covariance given the initial information. The closure of the set of long-run averages $(V,m,X)$ of $e^2$, $xe$, $x^2$ along horizons on which they converge to finite limits, $V>0$, is the closure of \\[ \\mathcal A=\\bigl\\{(\\ell^\\top P\\ell,m,X):\\ P\\succ0,\\ K=AP+PA^\\top+Q_0\\succeq0,\\ m^2\\le\\s^2\\ell^\\top K\\ell,\\ X\\ge\\s^2\\tr(P^{-1}K)\\bigr\\}, \\] a convex set. In dimension one it is $\\{0<V\\le V_0,\\ |m|\\le c(V),\\ VX\\ge c(V)^2\\}$."
+  },
+  {
+   "id": "sa:thm:tax",
+   "number": "N6.1",
+   "kind": "theorem",
+   "title": "",
+   "section": "Does a payment for accuracy fix the error in every equilibrium?",
+   "evidence": "proved",
+   "statement_latex": "Let $\\eta=-h\\le0$ and $\\pr\\in\\cP_2$, and let $\\Phi_H(0)<\\infty$, which holds for all news if $T<\\infty$. \\begin{enumerate}[label=(\\roman*)] \\item For all news, every equilibrium on $[0,H]$ has the payoff $\\Phi_H(h)$. If $T<\\infty$, its orders are centred. \\item If $h>0$, or if $T<\\infty$, the total error of every equilibrium on $[0,H]$ is a subgradient of the convex function $\\Phi_H$ at $h$. So for all $h$ outside a countable set, which depends on the news, the cost and $H$ only, all equilibria on $[0,H]$ have the same average error. It does not decrease in $h$. \\item In the Gaussian market with $\\mu_0$ normal and $T<\\infty$, let $\\hat V\\le V<V_0$ and $\\eta=\\eta_T(V)$. In every long-run equilibrium the payoff is $W_T(V)-\\eta V$ and the average error over $[0,H]$ converges to $V$ as $H\\to\\infty$. For free trading the same holds for $0<V<V_0$ and $\\eta=\\eta_0(V)=-a\\s^2/c(V)$. From the start $N(p_0,V)$ an equilibrium exists. \\end{enumerate}"
+  },
+  {
+   "id": "sa:thm:mirror",
+   "number": "N6.2",
+   "kind": "theorem",
+   "title": "",
+   "section": "Does a payment for accuracy fix the error in every equilibrium?",
+   "evidence": "proved",
+   "statement_latex": "Let the market be Gaussian and $T<\\infty$. \\begin{enumerate}[label=(\\roman*)] \\item If $x=\\beta e$ is a stationary linear equilibrium with the error $V$, then either $\\beta=c(V)/V$, $\\lambda=c(V)/\\s^2$ and $\\eta_T(V)=\\eta$, or $\\beta=-c(V)/V$, $\\lambda=-c(V)/\\s^2$ and $m(V)=\\eta$. The first kind exists for every real $\\eta$, and it is the only one with $\\lambda\\ge0$. \\item If $\\eta>\\max(\\eta_*,T/2)$, there are exactly three stationary linear equilibria: that of the first kind, with the error $V$, and two of the second kind, with errors $V<V^-<V^+<V_0$. Each is an equilibrium against all strategies with $\\E\\int_0^Hx^2dt<\\infty$ for every $H$, and its price rule is in $\\cP_2$. The payoff in the second kind is $-c(V^\\pm)-c(V^\\pm)^2/(2TV^\\pm)-\\eta V^\\pm$, which is less than $W_T(V)-\\eta V$. \\end{enumerate}"
+  },
+  {
+   "id": "sa:thm:rebate",
+   "number": "N6.5",
+   "kind": "theorem",
+   "title": "rebate on the squared order",
+   "section": "Does a payment for accuracy fix the error in every equilibrium?",
+   "evidence": "proved",
+   "statement_latex": "In the Gaussian market with $\\mu_0$ normal let the trader have the fixed capacity $T<\\infty$, let $0<V<V_0$ and \\[ T'=\\frac{V_0\\,c(V)}{V^2} . \\] Let the sponsor see her orders and pay $rx^2-f$ per unit of time, with $r=\\frac1{2T}-\\frac1{2T'}$ and a fixed fee $f$. Then every long-run equilibrium with $\\pr\\in\\cP_2$ has the payoff $W_{T'}(V)-f$ and an average error that converges to $V$. One exists. If $f$ leaves her as well off as without the sponsor, the sponsor's net bill is $W_T(\\hat V)-W_T(V)$. The rebate is positive exactly if $V<\\hat V$."
+  },
+  {
+   "id": "tc:thm:central",
+   "number": "N7.1",
+   "kind": "theorem",
+   "title": "a right price costs the entropy of the news",
+   "section": "The total cost of a right price, and the information it needs",
+   "evidence": "proved",
+   "statement_latex": "Assume the following. \\begin{enumerate}[label=(C\\arabic*)] \\item \\emph{The value} $g$ is a measurable process with $\\int_0^\\Delta\\E g_t^2dt<\\infty$ and positive average variance, whose law is unchanged by a shift of time by $\\Delta$. It may be stationary, or it may change at known dates. \\item \\emph{The record.} The public sees the flow $dQ=x\\,dt+\\s\\,dB$ and nothing else, and the price is its conditional mean of $g$. The noise is a Brownian motion. At each date its later increments are independent of the value, past and future, and of all that the trader knows by then. \\item \\emph{The trader} knows the value at each date, and possibly more. She commits to a rule, which the public knows. The rule may react to the past flow and use private draws. Orders have no upper limit, and $\\E\\int_0^Hx^2dt<\\infty$ for every $H$. \\item \\emph{The bill} for the order $x$ is $x^2/(2T)$ per unit of time. The number $T$ is her trading capacity: a unit bought at the rate $x$ costs $x/(2T)$ on average, so $T$ is the rate of trading at which a unit costs half a unit of money. $T$ is fixed. \\end{enumerate} Let $W^*$ be the least upper bound of the long-run surplus per unit of time, revenue less bill, over all rules. Let $P(v)$ be the least constant payment per unit of time, up to an $\\varepsilon$, with which a rule whose long-run mean squared error (the upper limit of the averages) is at most $v$ leaves her with $W^*$. Then \\[ \\lim_{v\\to0}P(v)\\ =\\ W^*+\\frac{\\s^2\\,\\h}T , \\] where $\\h$ is the entropy of the value per unit of time, in nats. Both sides are infinite if $\\h=\\infty$. Nothing is claimed about error zero, about a trader who cannot commit, or about several traders."
+  },
+  {
+   "id": "tc:lem:lin",
+   "number": "N7.2",
+   "kind": "lemma",
+   "title": "the order $\\beta(g-\\hat g)$",
+   "section": "The total cost of a right price, and the information it needs",
+   "evidence": "proved",
+   "statement_latex": "For every $\\varepsilon>0$ there is a rule with error $V(\\beta)$, effort $\\limsup H^{-1}\\E\\int x^2\\le2\\s^2i(\\beta)+\\varepsilon$ and revenue at least $\\beta V(\\beta)-\\varepsilon$."
+  },
+  {
+   "id": "tc:thm:rate",
+   "number": "N7.3",
+   "kind": "theorem",
+   "title": "",
+   "section": "The total cost of a right price, and the information it needs",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item For all $v>0$, $0<\\theta<1$ and every $\\beta$ with $V(\\beta)=v$, \\[ R(v)\\ \\le\\ i(\\beta)\\ \\le\\ \\frac{R(\\theta v)}{1-\\theta} . \\] \\item $\\lim_{v\\to0}R(v)=\\lim_{\\beta\\to\\infty}i(\\beta)=\\h$. \\end{enumerate}"
+  },
+  {
+   "id": "tc:thm:main",
+   "number": "N7.4",
+   "kind": "theorem",
+   "title": "",
+   "section": "The total cost of a right price, and the information it needs",
+   "evidence": "proved",
+   "statement_latex": "Let $b<\\infty$. \\begin{enumerate}[label=(\\roman*)] \\item The total cost is finite if and only if $b=0$ or $\\h<\\infty$. (That it is infinite for $b>0$ and $\\h=\\infty$ holds for $b=\\infty$ too.) \\item If it is finite, it is at most $W^*+16\\,b\\,\\s^2\\h$, where $0\\cdot\\infty=0$. \\end{enumerate}"
+  },
+  {
+   "id": "tc:prop:burst",
+   "number": "N7.5",
+   "kind": "proposition",
+   "title": "one burst per date",
+   "section": "The total cost of a right price, and the information it needs",
+   "evidence": "proved",
+   "statement_latex": "If $\\bar b=\\limsup_{x\\to\\infty}\\psi(x)/x^2<\\infty$ and $\\h<\\infty$, the total cost is at most $W^*+2\\,\\bar b\\,\\s^2\\h$."
+  },
+  {
+   "id": "tc:thm:quad",
+   "number": "N7.6",
+   "kind": "theorem",
+   "title": "quadratic bill",
+   "section": "The total cost of a right price, and the information it needs",
+   "evidence": "proved",
+   "statement_latex": "Let $\\psi(x)=x^2/(2T)$. For all news, every $v\\in(0,\\sup_\\beta V(\\beta))$, $0<\\varepsilon<1$ and $0<\\theta<1$ \\[ (1-\\varepsilon)\\frac{\\s^2}T\\,R(v)-\\frac{Tv}{2\\varepsilon}\\ \\le\\ -U(v)\\ \\le\\ \\frac{\\s^2}T\\,\\frac{R(\\theta v)}{1-\\theta} . \\] The total cost is $W^*+\\s^2\\h/T$."
+  },
+  {
+   "id": "tc:cor:news",
+   "number": "N7.7",
+   "kind": "corollary",
+   "title": "",
+   "section": "The total cost of a right price, and the information it needs",
+   "evidence": "proved",
+   "statement_latex": "Let $\\psi=x^2/(2T)$. In (ii) to (v) the trader does not foresee $g$: given $\\G_t$, the later values depend on the past of $g$ only. As $v\\to0$: \\begin{enumerate}[label=(\\roman*)] \\item \\emph{Redraws at known dates.} If the value is drawn anew at each multiple of $\\Delta$ from a law with finite entropy $H_0$ on a countable set, and is constant between, the total cost is $W^*+\\s^2H_0/(T\\Delta)$. For a fair coin this is $W^*+\\s^2\\ln2/(T\\Delta)$. If the law is normal with variance $v_0$, the total cost is infinite and $P(v)\\sim\\frac{\\s^2}{2T\\Delta}\\ln\\frac1v$. \\item \\emph{Unforeseen jumps.} Let $g$ be a nonconstant function of a stationary irreducible finite chain with $N$ jumps of $g$ per unit of time in the mean. Then $P(v)\\sim\\frac{\\s^2N}T\\ln\\frac1v$. \\item \\emph{Diffusion.} For $dg=-ag\\,dt+\\sqrt\\Sigma\\,dW$, $P(v)\\sim\\s^2\\Sigma/(2Tv)$. \\item \\emph{Smooth Gaussian news.} If $g$ has $j-1$ derivatives, the last of which is driven by white noise of strength $q$ in a stable linear equation, $R(v)\\sim r_jq^{1/(2j-1)}v^{-1/(2j-1)}$ with constants $r_1=\\frac12$, $r_2=\\frac23$, and $P(v)\\sim(\\s^2/T)R(v)$. For $j=2$ this is $\\frac{2\\s^2}{3T}(q/v)^{1/3}$. \\item \\emph{Gaussian news in general.} Let $g$ be stationary, Gaussian and mean-square continuous. The total cost is finite if and only if the spectral measure is singular, and then it is $W^*$. If the density satisfies $f(\\omega)\\asymp|\\omega|^{-1-2\\mathsf H}$ for large $|\\omega|$, $\\mathsf H>0$, and is bounded elsewhere, $P(v)\\asymp v^{-1/(2\\mathsf H)}$. \\end{enumerate}"
+  },
+  {
+   "id": "tc:prop:exp",
+   "number": "N7.8",
+   "kind": "proposition",
+   "title": "",
+   "section": "The total cost of a right price, and the information it needs",
+   "evidence": "proved",
+   "statement_latex": "Let $g$ be stationary. \\begin{enumerate}[label=(\\roman*)] \\item \\emph{Capacity $T$ given: total cost and price of accuracy.} If $R(v)\\sim rv^{-\\alpha}$, $\\alpha>0$, then $-U(v)\\asymp v^{-\\alpha}$. If moreover $-W_T(v)\\sim Cv^{-\\alpha}$ and $W_T$ is concave, the price of accuracy is $\\eta_T\\sim\\alpha Cv^{-\\alpha-1}$. \\item \\emph{Capacity $T$ given: floor from solvency.} Every rule with a nonnegative surplus has $\\s^2R(V)\\le2T^2V$. The rule of Lemma~N7.2 with $\\beta<2T$ has a positive surplus, and its error satisfies $\\s^2i(\\beta)=\\frac{\\beta^2}2V(\\beta)$. So as $T\\to\\infty$ the least error of a solvent trader has the order \\begin{center}\\small \\begin{tabular}{lcccc} news & finite entropy, $\\h>0$ & jumps & smooth, order $j$ & diffusion\\\\\\hline floor & $T^{-2}$ & $T^{-2}\\ln T$ & $T^{-2+1/j}$ & $T^{-1}$ \\end{tabular} \\end{center} \\item \\emph{Capacity rented in advance at the rate $k$: total cost.} For $v<2k$ \\[ 2\\s\\sqrt{kR(v)}\\Bigl(1-\\sqrt{\\tfrac v{2k}}\\Bigr)\\le-U_k(v)\\le2\\s\\sqrt{k\\,i(\\beta)},\\qquad V(\\beta)=v . \\] \\item \\emph{Capacity rented in advance: floor.} No rule with $V<2k$ is solvent, unless it sends no orders in the limit, and every error in $(2k,\\sup_\\beta V(\\beta))$ is reached with a positive surplus. So the floor is $2k$ for all news with $\\sup_\\beta V(\\beta)>2k$. \\end{enumerate}"
+  },
+  {
+   "id": "tc:prop:above",
+   "number": "N7.9",
+   "kind": "proposition",
+   "title": "bills above the square",
+   "section": "The total cost of a right price, and the information it needs",
+   "evidence": "proved",
+   "statement_latex": "Let $\\psi(x)=\\kappa|x|^p$ with $p>2$. \\begin{enumerate}[label=(\\roman*)] \\item For all news $-U(v)\\ge(1-\\varepsilon)\\kappa(2\\s^2R(v))^{p/2}-C\\,v^{p/(2p-2)}$, where $C$ depends on $\\varepsilon,p,\\kappa$ only. For Gaussian news of finite dimension this is the right order. \\item Let $g$ be a fair coin $\\pm1$, tossed at the known dates $k\\Delta$ and constant between. If the trader learns each toss at its date and not before, $-U(v)\\asymp v^{-(p-2)/2}$, and the total cost is infinite. \\item If she learns each toss one period earlier, the total cost is finite. \\end{enumerate} In \\textup{(ii)} and \\textup{(iii)} the value is the same, and $R$ is bounded by $\\ln2/\\Delta$ in both."
+  },
+  {
+   "id": "il:lem:id",
+   "number": "N8.1",
+   "kind": "lemma",
+   "title": "",
+   "section": "The gain from a secret at small public error, and the least rate of learning",
+   "evidence": "proved",
+   "statement_latex": "Let $s<t$ and let $\\psi\\in L^2$ be $\\T$-measurable. Then $\\E\\int_s^ty_r\\psi\\,dr=\\s\\,\\E[\\psi(I_t-I_s)]$, hence $|\\E\\int_s^ty_r\\psi\\,dr|\\le\\s\\sqrt{t-s}\\,\\|\\psi\\|_2$. If $\\psi$ is a function of a $\\T$-measurable $v$ with finitely many values, then with $\\hat\\psi_r=\\E[\\psi\\mid\\F_r]$ \\[ \\E\\int_s^ty_r\\psi\\,dr\\le\\s\\Bigl(2\\,I(v;\\F_t\\mid\\F_s)\\ \\E\\int_s^t(\\psi-\\hat\\psi_r)^2dr\\Bigr)^{1/2}. \\]"
+  },
+  {
+   "id": "il:thm:low",
+   "number": "N8.2",
+   "kind": "theorem",
+   "title": "",
+   "section": "The gain from a secret at small public error, and the least rate of learning",
+   "evidence": "proved",
+   "statement_latex": "Let $g$ be mean-square continuous. For $\\beta>0$ let $V(\\beta)$ be the error of the rule $x=\\beta g$ with $\\F=\\F^Q$. It is a limit, not only a lower limit; $V(\\cdot)$ is continuous and nonincreasing and tends to $0$ as $\\beta\\to\\infty$. Let $V_+=\\lim_{\\beta\\to0}V(\\beta)$. For $V\\ge V_+$ the bound below is trivial: the rate $\\beta^2V(\\beta)/(2\\s^2)$ tends to $0$ with $\\beta$, so $R(V)=0$. For $0<V<V_+$ there is a $\\beta$ with $V(\\beta)=V$. The rule then gains $\\beta V$, its public learns at the rate $i(V)=\\beta^2V/(2\\s^2)$, and \\[ S_0(V)\\ \\ge\\ \\beta V=\\s\\sqrt{2V\\,i(V)}\\ \\ge\\ \\s\\sqrt{2V\\,R(V)} . \\]"
+  },
+  {
+   "id": "il:cor:crit",
+   "number": "N8.3",
+   "kind": "corollary",
+   "title": "",
+   "section": "The gain from a secret at small public error, and the least rate of learning",
+   "evidence": "proved",
+   "statement_latex": "The effort of the linear rule at error $V$ is $(1+o(1))\\,2\\s^2R(V)$ if and only if $i(V)\\sim R(V)$. This is so whenever (N8.1) holds, in particular in Theorems~N8.6 and~N8.7. It fails for the secret of Theorem~N8.8, where $i(V)/R(V)\\to3\\cdot2^{-4/3}=1.1905\\ldots$"
+  },
+  {
+   "id": "il:prop:chain",
+   "number": "N8.4",
+   "kind": "proposition",
+   "title": "chaining",
+   "section": "The gain from a secret at small public error, and the least rate of learning",
+   "evidence": "proved",
+   "statement_latex": "Let $\\bar\\kappa$ be nondecreasing with $\\kappa\\le\\bar\\kappa$. For every action, every $\\F$ and every $\\tau>0$ \\[ \\Pi\\le\\s\\bigl(\\sqrt V+D\\sqrt{\\bar\\kappa(\\tau)}\\bigr)\\Bigl(\\frac{2\\phi(\\bar\\kappa(\\tau))}\\tau\\Bigr)^{1/2} +\\frac{\\s D}{\\sqrt2}\\sum_{j\\ge1}\\Bigl(\\frac{\\bar\\kappa(u_j)\\,\\phi(\\bar\\kappa(u_j))}{u_j}\\Bigr)^{1/2},\\qquad u_j=2^{-j}\\tau . \\]"
+  },
+  {
+   "id": "il:cor:dini",
+   "number": "N8.5",
+   "kind": "corollary",
+   "title": "when the gain vanishes",
+   "section": "The gain from a secret at small public error, and the least rate of learning",
+   "evidence": "proved",
+   "statement_latex": "If $\\int_0^1\\bar\\kappa(u)\\sqrt{\\ln(\\mathrm e/\\bar\\kappa(u))}\\,u^{-3/2}du<\\infty$ for such a $\\bar\\kappa\\le1$ with $\\bar\\kappa(0+)=0$, then $S_0(V)\\to0$ as $V\\to0$."
+  },
+  {
+   "id": "il:thm:jump",
+   "number": "N8.6",
+   "kind": "theorem",
+   "title": "",
+   "section": "The gain from a secret at small public error, and the least rate of learning",
+   "evidence": "proved",
+   "statement_latex": "Let the mean number $N$ of jumps of $g$ per unit time be finite and positive. \\begin{enumerate}[label=(\\roman*)] \\item $S_0(V)\\le(1+o(1))\\,\\s\\sqrt{2NV\\ln(1/V)}$. \\item Suppose that the jumps have a $\\T$-intensity $\\lambda_t$ with $\\sup_t\\E[\\lambda_t\\ln^+\\lambda_t]<\\infty$. Then $R(V)=(1+o(1))N\\ln(1/V)$, and \\[ S_0(V)=(1+o(1))\\,\\s\\sqrt{2VR(V)}=(1+o(1))\\,\\s\\sqrt{2NV\\ln(1/V)} . \\] The linear rule attains this. \\end{enumerate} In particular this holds for every nonconstant function $g$ of a stationary irreducible finite chain with rates $\\lambda_{ij}$ and stationary law $\\mu$, with $N=\\sum_i\\mu_i\\sum_{j:g(j)\\ne g(i)}\\lambda_{ij}$."
+  },
+  {
+   "id": "il:thm:ito",
+   "number": "N8.7",
+   "kind": "theorem",
+   "title": "",
+   "section": "The gain from a secret at small public error, and the least rate of learning",
+   "evidence": "proved",
+   "statement_latex": "Let $g_t=g_0+\\int_0^tb_u\\,du+\\int_0^t\\varsigma_u\\,dW_u$ with a $\\G$-Brownian motion $W$ that is $\\T$-adapted, $\\varsigma\\ge0$ and $b$ $\\T$-progressive, $(g,b,\\varsigma)$ jointly stationary, $\\E[b^2+\\varsigma^2]<\\infty$ and $\\E\\varsigma>0$. \\begin{enumerate}[label=(\\roman*)] \\item $\\limsup_{V\\to0}S_0(V)\\le\\s\\,\\E\\varsigma_0$. \\item If also $\\E(\\varsigma_u-\\varsigma_0)^2\\le Cu$ for $u\\le1$, then $2VR(V)\\to(\\E\\varsigma_0)^2$ and $S_0(V)\\to\\s\\,\\E\\varsigma_0$ as $V\\to0$. So (N8.1) holds, and the linear rule attains it. \\end{enumerate}"
+  },
+  {
+   "id": "il:thm:smooth",
+   "number": "N8.8",
+   "kind": "theorem",
+   "title": "",
+   "section": "The gain from a secret at small public error, and the least rate of learning",
+   "evidence": "proved",
+   "statement_latex": "Let $b,c,q>0$ and let the secret be $\\theta=(g,w)$, the stationary solution of $dg=w\\,dt$, $dw=(-cg-bw)\\,dt+\\sqrt q\\,dW$. As $V\\to0$ \\[ S_0(V)=(1+o(1))\\,\\s\\,2^{2/3}q^{1/6}V^{1/3},\\qquad R(V)=(1+o(1))\\,\\tfrac23q^{1/3}V^{-1/3}. \\] Hence $\\displaystyle\\lim_{V\\to0}\\frac{S_0(V)}{\\s\\sqrt{2VR(V)}}=\\frac{\\sqrt3}2\\,2^{2/3}=1.3747\\ldots$"
+  },
+  {
+   "id": "il:thm:rough",
+   "number": "N8.9",
+   "kind": "theorem",
+   "title": "",
+   "section": "The gain from a secret at small public error, and the least rate of learning",
+   "evidence": "proved",
+   "statement_latex": "Let $g$ be a stationary Gaussian process with spectral density $f(\\omega)$, $c_1|\\omega|^{-1-2\\mathsf H}\\le f(\\omega)\\le c_2|\\omega|^{-1-2\\mathsf H}$ for $|\\omega|\\ge1$, bounded for $|\\omega|\\le1$, where $0<\\mathsf H<\\frac12$. Then $R(V)<\\infty$ and $S_0(V)=\\infty$ for every $V>0$."
+  },
+  {
+   "id": "il:prop:hol",
+   "number": "N8.10",
+   "kind": "proposition",
+   "title": "",
+   "section": "The gain from a secret at small public error, and the least rate of learning",
+   "evidence": "proved",
+   "statement_latex": "Let $g$ be a stationary worth with $\\E(g_{r+u}-g_r)^2\\le C_g^2u^{2\\mathsf H}$ and $\\frac12<\\mathsf H\\le1$. Then $S_0(V)\\le C\\,\\s\\,V^{\\frac12-\\frac1{4\\mathsf H}}$ with $C$ depending on $C_g$ and $\\mathsf H$. For a Gaussian worth as in Theorem~N8.9 but with $\\frac12<\\mathsf H<1$ this order is exact."
+  },
+  {
+   "id": "il:thm:stable",
+   "number": "N8.11",
+   "kind": "theorem",
+   "title": "",
+   "section": "The gain from a secret at small public error, and the least rate of learning",
+   "evidence": "proved",
+   "statement_latex": "Let $1<\\alpha<2$, let $\\theta$ be the symmetric $\\alpha$-stable motion on the circle $[-1,1)$ with uniform start, and $g=\\1_{\\{\\theta\\in(0,1)\\}}$. There are $0<c<C$ such that for small $V$ \\[ c\\,\\s\\,V^{1-\\alpha/2}\\le S_0(V)\\le C\\,\\s\\,V^{1-\\alpha/2}\\sqrt{\\ln(1/V)} . \\] The lower bound also holds, with $c$ depending on $\\varkappa$, for the gain $\\Pi-\\varkappa\\,\\overline{\\E|x|}$ under a charge $\\varkappa<1$. If the public may see the flow alone and there is no charge, the linear rule still gains $c\\,\\s\\,V^{1-\\alpha/2}(\\ln(1/V))^{-(\\alpha-1)/2}$."
+  },
+  {
+   "id": "cl:thm:sdp",
+   "number": "N9.1",
+   "kind": "theorem",
+   "title": "",
+   "section": "The largest gain from a Gaussian secret at a given public error",
+   "evidence": "proved",
+   "statement_latex": "For $0<V\\le v_0$ \\[ S_0(V)^2=\\s^2\\max\\bigl\\{\\ell^\\top K\\ell:\\ P\\succeq0,\\ K=AP+PA^\\top+Q\\succeq0,\\ \\ell^\\top P\\ell\\le V\\bigr\\}. \\]"
+  },
+  {
+   "id": "cl:lem:rank",
+   "number": "N9.2",
+   "kind": "lemma",
+   "title": "",
+   "section": "The largest gain from a Gaussian secret at a given public error",
+   "evidence": "proved",
+   "statement_latex": "Let $V<v_0$ and suppose that $K\\ell\\ne0$ for a maximiser $(P,K)$. Then $K$ has rank one."
+  },
+  {
+   "id": "cl:cor:dual",
+   "number": "N9.3",
+   "kind": "corollary",
+   "title": "dual form",
+   "section": "The largest gain from a Gaussian secret at a given public error",
+   "evidence": "proved",
+   "statement_latex": "For $0<V<v_0$ \\[ S_0(V)^2=\\s^2\\min\\bigl\\{\\lambda V+\\tr(Z'Q):\\ \\lambda\\ge0,\\ Z'\\succeq\\ell\\ell^\\top,\\ A^\\top Z'+Z'A\\preceq\\lambda\\,\\ell\\ell^\\top\\bigr\\}. \\]"
+  },
+  {
+   "id": "cl:thm:schur",
+   "number": "N9.4",
+   "kind": "theorem",
+   "title": "",
+   "section": "The largest gain from a Gaussian secret at a given public error",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item For every $f$ as in Section~N9.1 and every $b\\in\\mathcal B$ that is square integrable on the axis with $\\sup|b|<1$ there is a rule, linear in the secret and of finite effort, whose public sees the flow alone, with error $\\mathsf V(b)$ and gain $\\s\\,\\mathsf G(b)$. \\item If $f$ is rational, then for $0<V<v_0$, with the supremum over the $b$ in (i), \\[ S_0(V)=\\s\\,\\sup\\{\\mathsf G(b):\\ \\mathsf V(b)\\le V\\}. \\] \\end{enumerate}"
+  },
+  {
+   "id": "cl:cor:one",
+   "number": "N9.5",
+   "kind": "corollary",
+   "title": "one factor",
+   "section": "The largest gain from a Gaussian secret at a given public error",
+   "evidence": "proved",
+   "statement_latex": "Let $k$ be continuous on $[0,\\infty)$, $\\mu>0$ and $V=2\\mu\\,\\hat k(\\mu)^2$. For every $\\varepsilon>0$ there are linear rules with error at most $V+\\varepsilon$ and gain at least $\\s\\,|k(0)-2\\mu\\hat k(\\mu)|-\\varepsilon$, with a public that sees the flow alone. If $k(0)=0$ the gain is $\\s\\sqrt{2V\\mu}$."
+  },
+  {
+   "id": "cl:thm:order",
+   "number": "N9.6",
+   "kind": "theorem",
+   "title": "",
+   "section": "The largest gain from a Gaussian secret at a given public error",
+   "evidence": "proved",
+   "statement_latex": "$S_0(V)=(1+o(1))\\,\\s\\sqrt{G_j}\\;q^{\\frac1{2(2j-1)}}\\,V^{\\frac{j-1}{2j-1}}$ as $V\\to0$, where $G_j=\\max\\{K_{11}:P\\succeq0,\\ K=NP+PN^\\top+e_je_j^\\top\\succeq0,\\ P_{11}\\le1\\}$ and $N$ is the $j\\times j$ shift, $Ne_i=e_{i-1}$. $G_1=1$, $G_2=2^{4/3}$, and $G_3=4\\,(3/2)^{-4/5}=2.8919\\ldots$"
+  },
+  {
+   "id": "cl:thm:upper",
+   "number": "N9.7",
+   "kind": "theorem",
+   "title": "",
+   "section": "The largest gain from a Gaussian secret at a given public error",
+   "evidence": "proved",
+   "statement_latex": "Assume (A). Let $w\\in L^2(0,\\delta)$ with $\\int w=1$ and $\\hat w(\\omega)=\\int_0^\\delta w(u)e^{-i\\omega u}du$. Then for all $V>0$ \\[ S_0(V)\\ \\le\\ \\s\\,\\|w\\|_2\\sqrt V+\\s\\sum_i\\int_{-\\infty}^\\infty\\sqrt{f_i(\\omega)}\\,|1-\\hat w(\\omega)|\\,\\frac{d\\omega}{2\\pi}. \\] In particular $\\sum_i\\int\\sqrt{f_i}\\,d\\omega<\\infty$ gives $S_0(0+)=0$."
+  },
+  {
+   "id": "cl:thm:power",
+   "number": "N9.8",
+   "kind": "theorem",
+   "title": "power tails",
+   "section": "The largest gain from a Gaussian secret at a given public error",
+   "evidence": "proved",
+   "statement_latex": "Let $f(\\omega)=c\\,(1+\\omega^2)^{-\\mathsf H-\\frac12}$, $c,\\mathsf H>0$. As $V\\to0$, \\begin{enumerate}[label=(\\roman*)] \\item if $\\mathsf H>\\frac12$: $S_0(V)\\asymp\\s V^{\\frac12-\\frac1{4\\mathsf H}}\\asymp\\s\\sqrt{VR(V)}$; \\item if $\\mathsf H=\\frac12$: $S_0(V)\\to\\s\\sqrt c$; \\item if $\\mathsf H<\\frac12$: $S_0(V)=\\infty$ for every $V>0$. \\end{enumerate}"
+  },
+  {
+   "id": "cl:thm:zero",
+   "number": "N9.9",
+   "kind": "theorem",
+   "title": "the value at zero error",
+   "section": "The largest gain from a Gaussian secret at a given public error",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item Let $k$ be locally absolutely continuous on $(0,\\infty)$ with $\\int_0^1\\delta^{-1/2}\\|k'\\|_{L^2(\\delta,\\infty)}\\,d\\delta<\\infty$. Then $k(0+)$ exists and $S_0(0+)=\\s\\,|k(0+)|$. \\item For every $f$, $S_0(0+)\\ge\\dfrac{\\s\\ln2}{2\\pi}\\limsup_{\\epsilon\\to0}\\,\\epsilon\\,\\bigl|\\{\\omega:\\sqrt{f(\\omega)}>\\epsilon\\}\\bigr|$, with $|\\cdot|$ the length. So $S_0(V)=\\infty$ for all $V>0$ if $\\omega\\sqrt{f(\\omega)}\\to\\infty$ as $\\omega\\to\\infty$. \\item If $\\omega\\sqrt{f(\\omega)}\\to\\ell_0\\in[0,\\infty)$, then $S_0(0+)\\ge\\s\\ell_0$. \\end{enumerate}"
+  },
+  {
+   "id": "cl:thm:refute",
+   "number": "N9.10",
+   "kind": "theorem",
+   "title": "",
+   "section": "The largest gain from a Gaussian secret at a given public error",
+   "evidence": "proved",
+   "statement_latex": "Let $\\Lambda$ be large. \\begin{enumerate}[label=(\\roman*)] \\item Let $s_j=j^{-4}$. Then $S_0(0+)=0$, but $\\displaystyle\\limsup_{V\\to0}\\ \\frac{S_0(V)^2}{\\s^2\\sup_{V'\\le V}V'R(V')}=\\infty$. \\item Let $s_j=1$. Then $\\E(g_{t+u}-g_t)^2\\le Cu$ for all $u>0$ and $\\sup_{V>0}VR(V)<\\infty$, but $S_0(V)=\\infty$ for every $V>0$. \\end{enumerate}"
+  },
+  {
+   "id": "cl:prop:path",
+   "number": "N9.11",
+   "kind": "proposition",
+   "title": "the secret is the path of the worth",
+   "section": "The largest gain from a Gaussian secret at a given public error",
+   "evidence": "proved",
+   "statement_latex": "Theorem~N9.10 remains true, for large $\\Lambda$, if the secret is only the path of the innovation $W$ of $g$, as in Section~1, and the public sees the flow alone."
+  },
+  {
+   "id": "cl:thm:jd",
+   "number": "N9.12",
+   "kind": "theorem",
+   "title": "",
+   "section": "The largest gain from a Gaussian secret at a given public error",
+   "evidence": "proved",
+   "statement_latex": "Let $g=c+J$. Let $c$ satisfy the hypotheses of Theorem~N8.7, $dc=\\mathsf a\\,dt+\\varsigma\\,dW$ with $\\E\\varsigma>0$, except that $g$, $\\mathsf a$ and $\\varsigma$ are jointly stationary instead of $c$, $\\mathsf a$ and $\\varsigma$. Let $J$ be $\\T$-adapted, right-continuous and piecewise constant, with jump sizes in a finite set and a number $\\mathsf n_u$ of jumps in $[t,t+u]$ whose law does not depend on $t$, with $\\E\\mathsf n_u=Nu$ and $\\E\\mathsf n_u^2\\le Cu$ for $u\\le1$. Then $\\limsup_{V\\to0}S_0(V)\\le\\s\\,\\E\\varsigma$. If also $\\E(\\varsigma_u-\\varsigma_0)^2\\le Cu$ and $W$ is a Brownian motion for $\\G_t\\vee\\s(J)$, then \\[ S_0(V)\\to\\s\\,\\E\\varsigma,\\qquad 2VR(V)\\to(\\E\\varsigma)^2,\\qquad V\\to0 . \\]"
+  },
+  {
+   "id": "fd:thm:comp",
+   "number": "N10.1",
+   "kind": "theorem",
+   "title": "comparison",
+   "section": "When does a lone trader's error vanish with the charge?",
+   "evidence": "proved",
+   "statement_latex": "Suppose that against every price rule of a class $\\mathcal P$ the trader can earn at least $\\Phi_k$ up to any $\\eta>0$, and let $\\Phi_0=\\liminf_{k\\to0}\\Phi_k$. Consider equilibria with prices in $\\mathcal P$. \\begin{enumerate}[label=(\\roman*)] \\item \\emph{(Floor.)} If $W_0(\\underline V)<\\Phi_0$ for some $\\underline V>0$, there are $k_0,\\gamma>0$ such that $\\liminf_HV_H>\\underline V$ in every equilibrium with $k\\le k_0$, in every $\\varepsilon$-equilibrium with $k\\le k_0$, $\\varepsilon\\le\\gamma$, and in every profile with $\\Pi\\ge\\Phi_0-2\\gamma$ at any charge. Such a $\\underline V$ exists if and only if $W_0(0+)<\\Phi_0$. \\item \\emph{(No error.)} If $W^+_0(V)<\\Phi_0$ for every $V>0$, then $\\limsup_HV_H\\to0$ along every sequence of equilibria with $k\\to0$, of $\\varepsilon$-equilibria with $k,\\varepsilon\\to0$, and of profiles with $\\liminf\\Pi\\ge\\Phi_0$. \\item $\\Fk\\to\\Fz$ if $\\Fz=\\sup_VW_0(V)$, and always $\\liminf_{k\\to0}\\Fk\\ge\\Fz$. If $\\mathcal P$ consists of the rules with $\\E\\int_0^H\\pp_t(\\s\\beta)^2dt<\\infty$ for a Brownian motion $\\beta$ and all $H$, one may take $\\Phi_k=\\Fk$, for every worth. \\end{enumerate}"
+  },
+  {
+   "id": "fd:thm:gauss",
+   "number": "N10.3",
+   "kind": "theorem",
+   "title": "limit of the error",
+   "section": "When does a lone trader's error vanish with the charge?",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item The problem $\\max\\{\\ell^\\top K\\ell:\\ P\\succeq0,\\ K=AP+PA^\\top+Q_0\\succeq0\\}$ has exactly one solution $(P_*,K_*)$, and $K_*$ has rank one. Moreover $\\Fz=\\sup W_0=\\s\\sqrt{\\ell^\\top K_*\\ell}>0$. \\item Let $V_*=\\ell^\\top P_*\\ell$. For every $\\delta>0$ there are $k_0,\\gamma>0$ such that \\[ V_*-\\delta\\le\\liminf_HV_H\\le\\limsup_HV_H\\le V_*+\\delta \\] in every equilibrium with $k\\le k_0$, in every $\\varepsilon$-equilibrium with $k\\le k_0$, $\\varepsilon\\le\\gamma$, and in every profile, with any public that sees at least the flow, with $\\Pi\\ge\\Fz-\\gamma$. The price rule may be any real-valued functional of the flow. \\item $V_*=0$ if and only if the news has one source and $\\Re\\hat k(i\\omega)$ does not change sign on the real line, that is, one of the functions $\\pm k(|u|)$ is positive definite. This is equivalent to $W_0(0+)=\\sup W_0$. \\end{enumerate}"
+  },
+  {
+   "id": "fd:prop:guard",
+   "number": "N10.5",
+   "kind": "proposition",
+   "title": "what the trader can secure",
+   "section": "When does a lone trader's error vanish with the charge?",
+   "evidence": "proved",
+   "statement_latex": "For the worths of this section and every real-valued price rule the supremum of the payoffs is at least $\\Fk$."
+  },
+  {
+   "id": "fd:prop:two",
+   "number": "N10.6",
+   "kind": "proposition",
+   "title": "order two",
+   "section": "When does a lone trader's error vanish with the charge?",
+   "evidence": "proved",
+   "statement_latex": "Let $g''+bg'+cg=\\sqrt q\\,\\dot W$ with $b,c>0$, and $D(\\mu)=\\mu^2+b\\mu+c$. For $\\mu\\ge\\sqrt c$ \\[ W_0(V)=\\s\\,\\frac{2\\mu\\sqrt q}{D(\\mu)}\\qquad\\text{at}\\qquad V=\\frac{2\\mu q}{D(\\mu)^2}, \\] and $V$ runs once through $(0,V_*]$. At $\\mu=\\sqrt c$ \\[ \\Fz=\\frac{2\\s\\sqrt q}{b+2\\sqrt c},\\qquad V_*=\\frac{2q}{\\sqrt c\\,(b+2\\sqrt c)^2},\\qquad\\frac{V_*}{v_0}=\\frac{2\\zeta}{(1+\\zeta)^2},\\quad\\zeta=\\frac b{2\\sqrt c} . \\] So the error that remains is at most one half of the variance of the worth, with equality for $\\zeta=1$. In an equilibrium with charge $k$ the error is at least the $V$ at which $W_0(V)=\\Fk$."
+  },
+  {
+   "id": "fd:cor:dich",
+   "number": "N10.10",
+   "kind": "corollary",
+   "title": "the dichotomy",
+   "section": "When does a lone trader's error vanish with the charge?",
+   "evidence": "proved",
+   "statement_latex": "In each of the following cases $W_0(0+)<\\Phi_0$, and the error of every equilibrium with prices in $\\mathcal P$ stays above a positive number that does not depend on $k\\le k_0$. \\begin{center}\\small\\begin{tabular}{@{}p{54mm}p{36mm}p{25mm}p{28mm}@{}} worth & $W_0(0+)$ & $\\Phi_0$ & $\\mathcal P$\\\\\\hline L\\'evy news, jumps, Gaussian part $\\Sigma_c\\ge0$ & $\\le\\s\\sqrt{\\Sigma_c}$, Prop.~6.4 & $\\ge\\s\\sup\\mathsf g$, Prop.~6.6 & real-valued\\\\ stationary irreducible finite chain, not constant & $0$, Thm.~N8.6 & $>0$, Lemma~N10.11 & square integrable\\\\ $\\alpha$-stable with a step, Thm.~N8.11 & $0$ & $>0$, Lemma~N10.11 & square integrable\\\\ Gaussian, two sources of news or $\\Re\\hat k$ of both signs & $\\s\\sqrt{\\ell^\\top Q_0\\ell}$ & $\\s\\sqrt{\\ell^\\top K_*\\ell}$ & real-valued \\end{tabular}\\end{center} For Gaussian worths with one source and $\\Re\\hat k$ of one sign, $W_0(0+)=\\sup W_0$ and $W_0^+(V)<\\sup W_0$ for every $V>0$, and the error of every equilibrium tends to zero with $k$."
+  },
+  {
+   "id": "fd:lem:pos",
+   "number": "N10.11",
+   "kind": "lemma",
+   "title": "",
+   "section": "When does a lone trader's error vanish with the charge?",
+   "evidence": "proved",
+   "statement_latex": "Let the secret be stationary, and let $g$ be bounded, continuous in mean square, with $\\E\\Var(g_T\\mid\\G^\\circ_0)>0$ for some $T>0$, where $\\G^\\circ$ is the filtration of the secret. Then $\\Fz>0$."
+  },
+  {
+   "id": "gp:thm:quote",
+   "number": "N11.1",
+   "kind": "theorem",
+   "title": "no surprise beats any quote",
+   "section": "No surprise earns more than it would against any public quote",
+   "evidence": "proved",
+   "statement_latex": "For every profile, every public quote $q$ and almost every date \\begin{equation}\\label{gp:eq:quote} \\E[x(\\mu-p)]=\\E[y(\\mu-q)],\\qquad \\E(\\mu-q)^2\\ge\\E(\\mu-p)^2 . \\end{equation} Hence for all $s<t$ \\begin{equation}\\label{gp:eq:surplus} \\E\\int_s^t\\bigl(x(\\mu-p)-\\psi(x)\\bigr)dr\\ \\le\\ \\E\\int_s^t\\bigl(y(\\mu-q)-\\varphi(y)\\bigr)dr \\end{equation} for every public quote $q$. The right side does not depend on $q$; the choice of $q$ matters only for how it is bounded."
+  },
+  {
+   "id": "gp:lem:linear",
+   "number": "N11.2",
+   "kind": "lemma",
+   "title": "profit against a linear quote",
+   "section": "No surprise earns more than it would against any public quote",
+   "evidence": "proved",
+   "statement_latex": "Let $\\lambda_r>0$ be deterministic, bounded on $[0,H]$, and let $dr_t=-ar_t\\,dt+\\lambda_t\\sz\\,dI_t$ with $r_0=p_0$. Put $g=\\mu-r$. For $w_t>0$ deterministic, bounded and of bounded variation, with $w/\\lambda$ nonincreasing and continuously differentiable, \\[ \\E\\int_0^Hw_t\\,x_te_t\\,dt\\ \\le\\ \\int_0^Hw_t\\Bigl(\\frac{\\Sigma-2a\\,\\E g_t^2}{2\\lambda_t}+\\frac{\\lambda_t\\sz^2}2\\Bigr)dt+\\frac{w_0}{2\\lambda_0}\\,\\E e_0^2 . \\]"
+  },
+  {
+   "id": "gp:thm:committed",
+   "number": "N11.3",
+   "kind": "theorem",
+   "title": "Laws I and IV from one quote",
+   "section": "No surprise earns more than it would against any public quote",
+   "evidence": "proved",
+   "statement_latex": "Let the cost be $x^2/(2T)$. With several traders of capacities $T_j$ let $T=\\sum_jT_j$; then $\\sum_jx_j^2/(2T_j)\\ge x^2/(2T)$, so the bounds hold for the total surplus. The quote $q=\\theta r+(1-\\theta)p$ with $0\\le\\theta\\le1$ and constant impact gives \\begin{equation}\\label{gp:eq:theta} m-\\frac X{2T}\\ \\le\\ \\theta\\,c(V)+\\frac{(1-\\theta)^2}2\\,TV . \\end{equation} Hence, for every law of news with \\textup{(N1)} and \\textup{(N2)}: \\begin{enumerate}[label=(\\roman*)] \\item with $\\theta=0$, bills $D$ need $TV\\ge2D$ (Law~I in this market); \\item with $\\theta=1-c(V)/(TV)$, if $c(V)\\le TV$, the surplus is at most $c(V)-c(V)^2/(2TV)$; \\item if capacity is rented at the rate $k>0$, no surplus is positive unless $V>2k$, and with $\\theta=1-\\sqrt{2k/V}$ \\[ m-\\frac X{2T}-kT\\ \\le\\ c(V)\\Bigl(1-\\sqrt{\\frac{2k}V}\\Bigr)\\qquad\\text{for every }T>0 . \\] \\end{enumerate} All three constants are exact: with Gaussian news a linear profile attains them, (i) at the error with $c(V)=TV$, (ii) at every such $V$, and (iii) at every $V>2k$ with $c(V)>0$ and the best $T$. For $c(V)>TV$ the factor $\\frac12$ in (i) cannot be lowered for all news with \\textup{(N1)} and \\textup{(N2)}: the two-state chain with $x=Te$ and large $T$ attains $\\frac12TV$. For Gaussian news the surplus there is at most $c(V)-c(V)^2/(2TV)<\\frac12TV$."
+  },
+  {
+   "id": "gp:cor:lot",
+   "number": "N11.4",
+   "kind": "corollary",
+   "title": "the ceiling in the lot",
+   "section": "No surprise earns more than it would against any public quote",
+   "evidence": "proved",
+   "statement_latex": "Let $\\Sigma=a=0$, $\\E e_0^2=\\Sigma_0$, trading free, and let the value be announced at an independent exponential time of rate $\\nu>0$. (Lemma~N11.2 does not use $\\Sigma>0$.) The total expected profit of any number of traders is at most $G_{\\max}=\\sz\\sqrt{\\Sigma_0/(2\\nu)}$, and this is attained by a sole insider if the value is Gaussian. So if each of a deterministic number of entrants recovers an entry cost above $\\frac12G_{\\max}$, there is at most one."
+  },
+  {
+   "id": "gp:thm:block",
+   "number": "N11.5",
+   "kind": "theorem",
+   "title": "one block",
+   "section": "No surprise earns more than it would against any public quote",
+   "evidence": "proved",
+   "statement_latex": "Let $S=\\sz^2\\tau$ and suppose $\\gamma=\\kappa\\sqrt{S/(2\\pi)}<h$. With $z=(|\\nu|-h+\\gamma)^+$ \\begin{equation}\\label{gp:eq:block} \\E\\int_s^t\\bigl(xe-\\vk|x|\\bigr)dr\\ \\le\\ \\E\\Bigl[bz+\\frac{z^2}{2\\kappa}\\Bigr]+\\frac\\kappa2\\int_0^S\\Pp(|\\beta_u|>b)\\,du , \\end{equation} where $\\beta$ is a Brownian motion that starts at zero."
+  },
+  {
+   "id": "gp:thm:demand",
+   "number": "N11.6",
+   "kind": "theorem",
+   "title": "capacity on demand; computer-assisted",
+   "section": "No surprise earns more than it would against any public quote",
+   "evidence": "proved with computer assistance",
+   "statement_latex": "Assume $4ak\\le\\Sigma$, and let $\\cz=\\sz\\sqrt\\Sigma$, $V=\\liminf_HV_H$ and $\\Pi=\\liminf_H\\Pi_H$, where $V_H$ and $\\Pi_H$ are the means of $\\E e^2$ and of $\\E[xe-\\vk|x|]$ on $[0,H]$, and $\\E e_0^2<\\infty$. \\begin{enumerate}[label=(\\roman*)] \\item If the news also satisfies \\textup{(N3)}, then \\[ \\Pi\\le C\\,\\frac{\\cz}k\\,V\\ln\\Bigl(\\mathrm e+\\frac kV\\Bigr),\\qquad V\\ge\\frac{k\\varpi}{2C\\ln(\\mathrm e+C/\\varpi)},\\quad\\varpi=\\frac\\Pi\\cz>0, \\] with $C=8.5$, and $C=3.2$ for centred profiles. As $V/k\\to0$ the first bound holds with $4+o(1)$ in place of $C$, and $1+o(1)$ for centred profiles. \\item For news with a variance only, $\\displaystyle\\Pi\\le2\\,\\cz\\Bigl(\\frac Vk\\ln\\Bigl(\\mathrm e+\\frac kV\\Bigr)\\Bigr)^{1/2}$, and as $V/k\\to0$ with $1+o(1)$ in place of $2$. \\item If the news also satisfies \\textup{(N3)} and $\\Pi\\ge0.4\\,\\cz$, then $V\\ge0.024\\,h^2$, and $V\\ge0.0238\\,h^2$ for centred profiles. \\end{enumerate}"
+  },
+  {
+   "id": "gp:prop:fv",
+   "number": "N11.7",
+   "kind": "proposition",
+   "title": "one block, orders of finite variation",
+   "section": "No surprise earns more than it would against any public quote",
+   "evidence": "proved",
+   "statement_latex": "In the setting of Section~5.15 the bound (N11.4) holds with the left side $\\E\\bigl[\\int_s^te\\,dX-\\vk\\int_s^td\\operatorname{TV}(X)\\bigr]$. Hence Theorem~N11.6 holds for the orders of Theorem~5.137, with the same constants. Under \\textup{(N1)} to \\textup{(N3)} and $4ak\\le\\Sigma$, for every $H$ with $V_H>0$ and $L_H=\\ln(\\mathrm e+k/V_H)$, \\begin{equation}\\label{gp:eq:fvH} \\Pi_H\\le C\\,\\frac{\\cz}k\\,V_H\\max\\{L_H,3.46\\}+\\frac{\\sz}H\\sqrt{\\frac{k(v_0+k)}{12\\,\\Sigma}}, \\end{equation} with $C=8.5$, and $C=3.2$ if $X$ is centred."
+  },
+  {
+   "id": "gp:prop:two",
+   "number": "N11.8",
+   "kind": "proposition",
+   "title": "an obstruction",
+   "section": "No surprise earns more than it would against any public quote",
+   "evidence": "proved",
+   "statement_latex": "Let $\\underline w(\\bar Q)$ be a number such that $V\\ge\\underline w(\\bar Q)$ in every long-run market with \\textup{(N1)}, \\textup{(N2)}, given $a>0$, $\\sz$, $\\Sigma=2a$, and $X\\le\\bar QV$. Then for $\\bar Q=T^2$ and $T$ large $\\underline w(T^2)\\le(8a\\sz^2\\ln T+2)\\,T^{-2}$, while the floor of Law~II is $w(T^2/\\sz^2,a,\\Sigma)=(1+o(1))\\,\\sz\\sqrt\\Sigma/T$. So no argument that uses the news only through \\textup{(N1)} and \\textup{(N2)} gives Law~II, or Law~II with any smaller positive constant."
+  },
+  {
+   "id": "cm:thm:main",
+   "number": "N12.1",
+   "kind": "theorem",
+   "title": "",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "A law $m$ is approached if and only if \\begin{equation}\\label{cm:eq:n} \\tfrac1{2\\sigma^2}\\E_m\\bigl[F''_\\pi[b]\\bigr]+\\E_m[\\nabla F(\\pi)\\cdot\\pi L]\\le0\\qquad\\text{for every convex score }F . \\end{equation} The set $\\mathcal M$ of these laws is convex and compact, and $\\E_m|b|^2\\le K_0$ on it, with $K_0$ depending on $L$ and $\\sigma$ only. Every limit of occupation laws of orders with finite mean square is in $\\mathcal M$ too."
+  },
+  {
+   "id": "cm:lem:orders",
+   "number": "N12.2",
+   "kind": "lemma",
+   "title": "",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item Let $y_i(\\pi)$ be bounded and Lipschitz with $\\sum_i\\pi_iy_i(\\pi)=0$. The order $x=y_\\theta(\\pi)$ is well defined, and $b_i=\\pi_iy_i(\\pi)$. \\item For a bounded order and a bounded Lipschitz function $r(\\pi,b)$, $\\E\\,r(\\pi_t,b_t)$ is a Lipschitz function of the starting belief, uniformly in $t$, with a constant that depends on $r$ and on the bound of the order. \\item Let $\\rho=\\alpha\\rho^1+(1-\\alpha)\\rho^2$ with $\\rho^1,\\rho^2$ in the interior of $\\Delta$ and $0<\\alpha<1$. For each $\\epsilon>0$ there is a bounded order of duration at most $\\epsilon$, started at the belief $\\rho$, and an event $A$ of the public record with $|\\Pp(A)-\\alpha|\\le\\epsilon$, such that at its end $\\pi$ is within $\\epsilon$ of $\\rho^1$ on $A$ and of $\\rho^2$ off $A$, except with probability $\\epsilon$. \\end{enumerate}"
+  },
+  {
+   "id": "cm:lem:convex",
+   "number": "N12.3",
+   "kind": "lemma",
+   "title": "",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "The set $\\mathcal A$ of approached laws is convex and compact."
+  },
+  {
+   "id": "cm:lem:value",
+   "number": "N12.4",
+   "kind": "lemma",
+   "title": "the value function is a score",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "Let $r(\\pi,b)$ be bounded and Lipschitz, $\\lambda>0$, and let $W(\\rho)$ be the supremum of $\\E\\int_0^\\infty e^{-\\lambda t}r(\\pi_t,b_t)\\,dt$ over bounded orders from the belief $\\rho$. \\begin{enumerate}[label=(\\roman*)] \\item $W$ is concave in the interior of $\\Delta$. \\item $\\limsup_{\\lambda\\to0}\\sup_\\rho\\lambda W(\\rho)\\le\\max_{\\mathcal A}\\E_mr$. \\item For every $\\eta>0$ there is a convex score $F$ with \\[ r(\\pi,b)-\\tfrac1{2\\sigma^2}F''_\\pi[b]-\\nabla F(\\pi)\\cdot\\pi L\\le\\sup_\\rho\\lambda W(\\rho)+\\eta(1+|b|)\\qquad\\text{for all }(\\pi,b). \\] One may take $F=-W^s_\\epsilon$, where $W^s(\\pi)=W((1-s)\\pi+s\\pi^*)$ and the index $\\epsilon$ is a smoothing by convolution, with small $s$ and then small $\\epsilon$. \\end{enumerate}"
+  },
+  {
+   "id": "cm:thm:gap",
+   "number": "N12.5",
+   "kind": "theorem",
+   "title": "no gap",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "Let $r(\\pi,b)$ be continuous with $|r|\\le K(1+|b|)$. The supremum of the long-run means of $r$ over orders, with or without a bound on $|x|$, is \\[ \\max_{m\\in\\mathcal M}\\E_mr=\\inf_{F\\text{ convex score}}\\ \\sup_{\\pi,b}\\Bigl\\{r(\\pi,b)-\\tfrac1{2\\sigma^2}F''_\\pi[b]-\\nabla F(\\pi)\\cdot\\pi L\\Bigr\\}. \\] This covers revenue with a proportional charge, $r=\\sum_ib_ig_i-\\varkappa\\min_{\\hat x}\\sum_i|b_i+\\pi_i\\hat x|$, and any price $\\omega$ of error. If $r$ is bounded and Lipschitz, the scores of Lemma~N12.4, made from the value function, reach the infimum in the limit."
+  },
+  {
+   "id": "cm:thm:set",
+   "number": "N12.7",
+   "kind": "theorem",
+   "title": "exact set",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "For a law $m$ on $[-1,1]\\times\\mathbb R$ the following are equivalent. \\begin{enumerate}[label=(\\roman*)] \\item $m$ is approached. \\item $\\frac1{2\\sigma^2}\\E_m[c^2F'']\\le a\\,\\E_m[pF']$ for every convex score $F$. \\item $\\E_mp=0$, and $\\E_m[c^2;\\,p\\in dy]\\le2a\\sigma^2J(y)\\,dy$ as measures. \\end{enumerate} Along any orders that approach $m$, the lower limit of the mean of $x^2$ is at least $2a\\sigma^2\\int_{-1}^1J(y)(1-y^2)^{-1}dy$."
+  },
+  {
+   "id": "cm:lem:play",
+   "number": "N12.8",
+   "kind": "lemma",
+   "title": "rules that are played directly",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "Let $0<s<1$, and let $c\\ge0$ on $[-s,s]$ be positive inside and zero at $\\pm s$, with $c^2$ Lipschitz. The order $x=\\frac{c(p)}{1-p^2}(\\mu-p)$ is well defined and bounded, and $p$ stays in $[-s,s]$ if it starts there. Its law converges to the density $\\lambda=2a\\sigma^2J/c^2$, where $J'=-y\\lambda$ and $J(\\pm s)=0$, and $\\E x^2\\to2a\\sigma^2\\int J(1-y^2)^{-1}dy$."
+  },
+  {
+   "id": "cm:cor:numbers",
+   "number": "N12.9",
+   "kind": "corollary",
+   "title": "the attainable set in numbers",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "Up to closure, a triple $(V,m,X)$ of error, revenue and effort is attained by orders without a private coin if and only if there is a law $\\Lambda$ on $[-1,1]$ with mean $0$, second moment $1-V$ and density $\\lambda$ of its absolutely continuous part, such that \\[ |m|\\le\\sigma\\int\\sqrt{2aJ\\lambda}\\,dy,\\qquad X\\ge2a\\sigma^2\\int\\frac{J}{1-y^2}\\,dy . \\]"
+  },
+  {
+   "id": "cm:lem:cost",
+   "number": "N12.10",
+   "kind": "lemma",
+   "title": "what a unit of revenue costs",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "Given $p$ and $c$, the least mean of $|x|$ over orders with these $p,c$ is $|c|/(1+|p|)$. It is reached if only the type whose level is farther from the price trades. If orders have to be centred, it is $|c|$. The least mean of $x^2$ is $c^2/(1-p^2)$, by the centred order."
+  },
+  {
+   "id": "cm:thm:dual",
+   "number": "N12.11",
+   "kind": "theorem",
+   "title": "proportional charge: no gap and an attained score",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "Let $\\beta$ be as above. Then \\begin{equation}\\label{cm:eq:dual} \\Gamma(\\omega)=\\min_F\\ \\sup_{|p|<1,\\,c\\ge0}\\Bigl\\{\\beta(p)c-\\tfrac12c^2F''(p)+apF'(p)+\\omega p^2\\Bigr\\}, \\end{equation} over even convex $F\\in C^1[-1,1]$ with $F''>0$ continuous on $(-1,1)$ and integrable. The minimum is attained by the score whose slope $v=F'$ is the solution of \\begin{equation}\\label{cm:eq:ode} \\frac{\\beta(y)^2}{2v'(y)}=\\Gamma-\\omega y^2-a\\,y\\,v(y),\\qquad v(0)=0, \\end{equation} where $\\Gamma$ is the least number for which the solution exists on $[0,1)$. This $\\Gamma$ is $\\Gamma(\\omega)$. The best law is played by $c=\\beta/F''$; it uses every budget in full. The best score is not in $C^2[-1,1]$: $F''(y)\\sim\\frac{\\beta(1)}{2\\sqrt a}(1-|y|)^{-1/2}$ at the ends. So over $C^2$ scores (N12.5) is an infimum that is not attained."
+  },
+  {
+   "id": "cm:thm:quad",
+   "number": "N12.12",
+   "kind": "theorem",
+   "title": "quadratic cost",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "Let the cost be $x^2/(2T)$, and let $\\ell(p)=\\frac{1+p}2\\ln(1+p)+\\frac{1-p}2\\ln(1-p)$, so $\\ell''=1/(1-p^2)$. Then the statement holds with \\[ c-\\frac{c^2}{2T(1-p^2)}\\quad\\text{in place of }\\beta c,\\qquad F=G-\\ell/T,\\ G\\text{ convex}, \\] \\[ \\frac1{2G''}=\\Gamma-\\omega y^2-a\\,y\\,G'+\\frac aT\\,y\\artanh y . \\] $\\Gamma(\\omega)$ is the least $\\Gamma$ for which the solution with $G'(0)=0$ exists on $[0,1)$. At this $\\Gamma$, $c=1/G''\\sim T(1-p^2)$ at the ends: near certainty the best order is that of a price taker, $T(\\mu-p)$. The best score $F$ itself need not be convex: $F''<0$ exactly where $c>T(1-p^2)$."
+  },
+  {
+   "id": "cm:thm:quadn",
+   "number": "N12.13",
+   "kind": "theorem",
+   "title": "effort, and no gap for quadratic cost",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item Along any orders whose occupation laws tend to $m$, the lower limit of the mean of $x^2$ is at least $2\\sigma^2\\E_mh(\\pi)$. For every $m\\in\\mathcal M$ there are bounded orders for which the mean of $x^2$ tends to $2\\sigma^2\\E_mh(\\pi)$. \\item Let the cost be $\\varkappa|x|+x^2/(2T)$ with $\\varkappa\\ge0$, let $\\omega$ be a price of error, and let \\[ \\phi(\\pi,b)=\\max_{\\hat x}\\Bigl\\{\\sum_ib_ig_i-\\omega\\operatorname{Var}_\\pi(g)-\\varkappa\\sum_i|b_i+\\pi_i\\hat x|-\\frac{\\hat x^2}{2T}\\Bigr\\}. \\] The supremum of the long-run surplus over orders is \\[ \\max_{m\\in\\mathcal M}\\E_m\\Bigl[\\phi-\\frac{\\sigma^2}Th\\Bigr]=\\inf_{G\\text{ convex score}}\\ \\sup_{\\pi,b}\\Bigl\\{\\phi-\\frac{\\sigma^2}Th-\\frac1{2\\sigma^2}G''_\\pi[b]-\\nabla G\\cdot\\pi L\\Bigr\\}. \\] With $F=G-\\frac{\\sigma^2}T\\ell$ the expression in braces is, in the interior of $\\Delta$, \\[ \\phi-\\frac{e}{2T}-\\frac1{2\\sigma^2}F''_\\pi[b]-\\nabla F\\cdot\\pi L , \\] so there is no gap for the original problem with scores $F$ for which $F+\\frac{\\sigma^2}T\\ell$ is convex and smooth. \\end{enumerate}"
+  },
+  {
+   "id": "cm:lem:held",
+   "number": "N12.14",
+   "kind": "lemma",
+   "title": "held orders",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "In Theorem~N12.1 the approaching orders may be chosen of the form $x_t=X_k$ for $t_k\\le t<t_{k+1}$, where $X_k$ is a bounded function of the values and the flow up to $t_k$. For such an order the flow up to $t$ is a function of the innovation $I$ up to $t$."
+  },
+  {
+   "id": "cm:lem:shrink",
+   "number": "N12.15",
+   "kind": "lemma",
+   "title": "shrinking a belief",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "Let a held order with $|x|\\le K$ have the belief $\\pi$ and the loading $b$, and let $0<s<1$. There is an order with $|x|\\le2K$ that is never forecast, $\\hat x=0$, started from the public belief $(1-s)\\pi_0+s\\pi^*$, for which the law of the process of belief and loading is that of \\[ \\pi^s=(1-s)\\pi+s\\pi^*,\\qquad b^s=(1-s)b . \\]"
+  },
+  {
+   "id": "cm:thm:commit",
+   "number": "N12.16",
+   "kind": "theorem",
+   "title": "commitment has a value",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item For every $\\varkappa\\in(0,1)$ and every free-boundary solution $\\mathfrak F<\\Gamma_{\\rm eq}<\\Gamma_{\\rm c}$. If both types trade on $(1-q^*,q^*)$, $q^*>\\frac12$, then \\[ \\Gamma_{\\rm c}-\\Gamma_{\\rm eq}\\ \\ge\\ \\varkappa\\,\\E_{\\rm eq}\\Bigl[\\frac{|p|}{1+|p|}\\,c\\,;\\ |p|<2q^*-1\\Bigr]>0 . \\] \\item The share $(\\Gamma_{\\rm c}-\\mathfrak F)/(\\varkappa\\eta_0)$ of the charge that commitment recovers is nondecreasing in $\\varkappa$. As $\\varkappa\\to0$ it tends to $\\varrho=1-\\eta_0^{-1}\\E_0[c/(1+|p|)]$, the mean being under the best law without a charge. This is the constant of Theorem N3.6(ii). \\end{enumerate}"
+  },
+  {
+   "id": "cm:prop:eta",
+   "number": "N12.17",
+   "kind": "proposition",
+   "title": "",
+   "section": "The accounts of convex scores, and the value of commitment",
+   "evidence": "proved",
+   "statement_latex": "In two states let $V(\\omega)$ be the error of the best law of Theorem~N12.11 or N12.12 at the price $\\omega\\ge0$ of error. Then $V(\\cdot)$ is continuous and strictly decreasing from the place $V(0)$ of the peak to $0$, $W$ is differentiable and strictly concave on $(0,V(0))$, and \\[ \\eta(V(\\omega))=W'(V(\\omega))=\\omega . \\] So the price of error $\\omega$ is the price of accuracy."
+  },
+  {
+   "id": "cg:thm:main",
+   "number": "N13.1",
+   "kind": "theorem",
+   "title": "complete",
+   "section": "Completeness for Gaussian news",
+   "evidence": "proved",
+   "statement_latex": "A law is approached if and only if it is in $\\cM$. The set $\\cM$ is convex and compact. Limits of occupation laws of orders with finite mean square are in $\\cM$ as well, if the fourth moments of the starting laws are bounded along the sequence. The approaching orders can be chosen bounded, never forecast, and functions of the current value and the past flow only."
+  },
+  {
+   "id": "cg:thm:gap",
+   "number": "N13.2",
+   "kind": "theorem",
+   "title": "the exact effort, the best surplus, and the dual form for bounded rates",
+   "section": "Completeness for Gaussian news",
+   "evidence": "proved",
+   "statement_latex": "Let \\begin{equation}\\label{cg:eq:h} h(\\pi)=\\tfrac12\\Sigma\\int\\Bigl|\\partial\\ln\\frac{d\\pi}{d\\gamma}\\Bigr|^2d\\pi\\in[0,\\infty], \\end{equation} half of $\\Sigma$ times the Fisher information of the belief relative to $\\gamma$. \\begin{enumerate}[label=(\\roman*)] \\item Along orders whose occupation laws tend to $m$ the lower limit of the mean of $x^2$ is at least $2\\sigma^2\\E_mh$, and for every $m\\in\\cM$ this value is reached in the limit by bounded orders. \\item Let the cost be $\\varkappa|x|+x^2/(2T)$, $\\varkappa\\ge0$, $0<T\\le\\infty$, let $\\omega\\ge0$ be a price of error, and let \\[ \\phi(\\pi,b)=\\sup_{\\hat x}\\bigl\\{b(\\mu)-\\omega\\Var_\\pi(\\mu)-\\varkappa\\,|b+\\hat x\\pi|(\\mathbb R)-\\hat x^2/(2T)\\bigr\\}. \\] The supremum of the long-run surplus over orders is $\\max_{m\\in\\cM}\\E_m[\\phi-\\sigma^2h/T]$, with $\\sigma^2h/T=0$ for $T=\\infty$, also where $h=\\infty$. \\item Let $r(\\pi,b)=R(\\pi(f),b(f))$ with $f=(f^1,\\dots,f^N)$, $f^i\\in C_c^\\infty$, and $R$ bounded and Lipschitz. Then \\[ \\max_{m\\in\\cM}\\E_mr=\\inf_F\\ \\sup_{(\\pi,b)}\\Bigl\\{r-\\frac1{2\\sigma^2}\\sum\\Phi_{ij}b(g_i)b(g_j)-\\sum\\Phi_i\\pi(Ag_i)+\\zeta\\,\\pi(Aw)\\Bigr\\} \\] where the infimum is over convex scores, and over $\\zeta\\ge0$ for one linear score $w(\\mu)=e^{\\theta\\mu^2}$ with a fixed $0<\\theta<1/(2V_0)$. The supremum is over $\\pi$ with $\\pi(\\mu^2w)<\\infty$ and linear functionals $b$ on $\\cD$ with $b(1)=0$. Scores that approach the infimum are obtained from minus the value functions of finite chains, plus small multiples of squares $\\pi(\\varphi)^2$. \\end{enumerate}"
+  },
+  {
+   "id": "cg:thm:triple",
+   "number": "N13.3",
+   "kind": "theorem",
+   "title": "error, revenue, effort",
+   "section": "Completeness for Gaussian news",
+   "evidence": "proved",
+   "statement_latex": "The closure of the set of $(V,m,X)$, $V>0$, that belong to laws in $\\cM$ and orders that approach them is \\[ \\{0<V\\le V_0,\\ |m|\\le c(V),\\ VX\\ge c(V)^2\\},\\qquad c(V)^2=\\sigma^2(\\Sigma-2aV). \\] The first two bounds are the account of $\\pi(\\mu)^2$, the third is the account of the relative entropy $D(\\pi\\|\\gamma)$."
+  },
+  {
+   "id": "cg:lem:bound",
+   "number": "N13.4",
+   "kind": "lemma",
+   "title": "the loading is controlled",
+   "section": "Completeness for Gaussian news",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item For every order, $f\\in\\cD$ and $H>0$, $\\ \\E_{m_H}b(f)^2\\le2\\sigma^2\\E_{m_H}|\\pi(f)\\pi(Af)|+\\sigma^2\\E\\pi_H(f)^2/H$, and the last term is at most $\\sigma^2\\|f\\|^2/H$. \\item Let $m\\in\\cM$. Then $\\E_m\\pi=\\gamma$, $b$ extends to a linear map from $\\cD$ to $L^2(m)$ with $\\E_mb(f)^2\\le2\\sigma^2\\E_m|\\pi(f)\\pi(Af)|$, $b(1)=0$ almost surely, by the same cutoff, and (N13.2) holds for all convex scores. The same is true for $f(\\mu)=\\mu$, and $\\E_mb(\\mu)^2\\le2a\\sigma^2\\E_m\\pi(\\mu)^2$. \\item $\\cM$ is convex and compact, limits of occupation laws of orders with finite mean square and starting laws with bounded fourth moments are in $\\cM$, and $\\pi(\\mu)^2$, $\\pi(\\mu^2)$ and $b(\\mu)$ are uniformly integrable along such occupation laws and pass to the limit. \\end{enumerate}"
+  },
+  {
+   "id": "cg:lem:held",
+   "number": "N13.5",
+   "kind": "lemma",
+   "title": "held orders",
+   "section": "Completeness for Gaussian news",
+   "evidence": "proved",
+   "statement_latex": "In the definition of approached laws the orders may be taken constant on intervals $[t_k,t_{k+1})$, with values that are bounded functions of the coin, the value and the flow up to $t_k$, and the starting laws with compact support. For such an order $Q$ is an adapted functional of $I$."
+  },
+  {
+   "id": "cg:lem:smooth",
+   "number": "N13.6",
+   "kind": "lemma",
+   "title": "smoothing a belief",
+   "section": "Completeness for Gaussian news",
+   "evidence": "proved",
+   "statement_latex": "Let a held order with $|x|\\le K$ and a starting law with compact support have the belief $\\pi$ and the loading $b$, and let $\\tau>0$. There is an order that is a function of the current value and the past flow, is bounded by $2K$, is never forecast, and for which the law of the process of belief and loading is that of $(\\pi P_\\tau,bP_\\tau)$. It is \\begin{equation}\\label{cg:eq:ytau} y^\\tau=\\frac{d(bP_\\tau)}{d(\\pi P_\\tau)}(\\mu_t),\\qquad (\\pi,b)\\text{ evaluated at the innovation }I=Q/\\sigma . \\end{equation}"
+  },
+  {
+   "id": "cg:lem:convex",
+   "number": "N13.7",
+   "kind": "lemma",
+   "title": "",
+   "section": "Completeness for Gaussian news",
+   "evidence": "proved",
+   "statement_latex": "The set $\\cA$ of approached laws is convex and compact."
+  },
+  {
+   "id": "cg:lem:chain",
+   "number": "N13.8",
+   "kind": "lemma",
+   "title": "a grid that nearly commutes with the news",
+   "section": "Completeness for Gaussian news",
+   "evidence": "proved",
+   "statement_latex": "Let $\\tau>0$ and $\\delta\\in(0,1)$. For small $\\mathsf h>0$ there are points $x_i=i\\mathsf h$, $|i|\\le N$, $N\\mathsf h\\approx\\ln(1/\\mathsf h)$, functions $\\kappa_i\\in\\cD$, $\\kappa_i\\ge0$, $\\sum\\kappa_i=1$, and an irreducible chain on the points with rate matrix $L$ and stationary law $\\pi^*$, such that the following holds with constants that do not depend on $\\mathsf h$. Write $\\pi\\kappa=(\\pi(\\kappa_i))_i$. \\begin{enumerate}[label=(\\roman*)] \\item $\\min_i\\pi_i^*\\ge\\delta\\mathsf h^4$, and the fourth moment of $\\pi^*$ is bounded. \\item For every $i$ and $u$ \\[ A\\kappa_i(u)-\\sum_j\\kappa_j(u)L_{ji}\\ \\le\\ 2\\delta\\,\\kappa_i(u)+\\varepsilon_i(u), \\] where $\\varepsilon_i\\ge0$ and $\\mathsf h^{-4}\\sum_i\\varepsilon_i(u)\\le o(1)\\,w(u)$ uniformly in $u$, as $\\mathsf h\\to0$, for each $w=e^{\\theta u^2}$ with $\\theta>0$. \\item For $f\\in C_c^\\infty$ let $\\kappa f=\\sum_if(x_i)\\kappa_i$. Then $\\|\\kappa f-P_\\tau f\\|\\to0$ and $\\|A\\kappa f\\|$ is bounded as $\\mathsf h\\to0$, and $\\|P_\\tau f-f\\|\\to0$ with $\\|AP_\\tau f\\|\\le\\|Af\\|$ as $\\tau\\to0$. Also $\\sum_ix_i^4\\kappa_i(u)\\le C(1+u^4)$. \\item Started from the same point of a bounded set, the chain and $\\mu$ can be coupled on $[0,\\mathsf T]$ so that they stay close, with an error in probability of at most $\\delta\\mathsf T+o(1)$, uniformly in the point. \\end{enumerate}"
+  },
+  {
+   "id": "cg:lem:imitate",
+   "number": "N13.9",
+   "kind": "lemma",
+   "title": "the trader imitates the chain",
+   "section": "Completeness for Gaussian news",
+   "evidence": "proved",
+   "statement_latex": "Let $r$ be as in Theorem~N13.2(iii), $\\lambda>0$, and for a law $q$ on the grid let $W^{\\mathsf h}(q)$ be the supremum of $\\E\\int_0^\\infty e^{-\\lambda t}R(\\sum p_if(x_i),\\sum\\beta_if(x_i))\\,dt$ over bounded orders in the market whose secret is the chain, with belief $p$ and loading $\\beta$. Let $W(q)$ be the same supremum of $\\E\\int_0^\\infty e^{-\\lambda t}r\\,dt$ with the secret $\\mu$, $\\mu_0\\sim\\sum q_i\\delta_{x_i}$. Then for each $K$, as first $\\mathsf h\\to0$ and then $\\delta\\to0$, \\[ \\sup\\bigl\\{W^{\\mathsf h}(q)-W(q):\\ \\textstyle\\sum q_ix_i^4\\le K\\bigr\\}\\ \\text{has an upper limit of at most }0 . \\]"
+  },
+  {
+   "id": "cg:lem:erg",
+   "number": "N13.10",
+   "kind": "lemma",
+   "title": "",
+   "section": "Completeness for Gaussian news",
+   "evidence": "proved",
+   "statement_latex": "With $W$ as above, $\\limsup_{\\lambda\\to0}\\,\\sup\\{\\lambda W(q):\\sum q_ix_i^4\\le K\\}\\le\\max_\\cA\\E r$ for every $K$, where $q$ runs through all laws with finite support."
+  },
+  {
+   "id": "cg:lem:fisher",
+   "number": "N13.11",
+   "kind": "lemma",
+   "title": "the Fisher information",
+   "section": "Completeness for Gaussian news",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item $h$ is convex and lower semicontinuous, $h(\\pi P_\\tau)\\le e^{-2a\\tau}h(\\pi)$, and $h(\\pi P_\\tau)\\le C_\\tau(1+\\pi(\\mu^2))$. \\item Let $\\mathsf e(\\pi,b)=\\int(db/d\\pi)^2d\\pi$, so that $\\mathsf e(\\pi,b)\\le\\E[y^2\\mid\\F]$, with equality if the order is a function of the current value and the past flow. For every order with finite mean square and $\\E D(\\pi_0\\|\\gamma)<\\infty$ \\begin{equation}\\label{cg:eq:ent} \\E D(\\pi_H\\|\\gamma)-\\E D(\\pi_0\\|\\gamma)=\\E\\int_0^H\\Bigl(\\frac{\\mathsf e(\\pi,b)}{2\\sigma^2}-h(\\pi)\\Bigr)dt . \\end{equation} For all starts the lower bound in Theorem~N13.2(i) holds. \\end{enumerate}"
+  },
+  {
+   "id": "gc:thm:scale",
+   "number": "N14.1",
+   "kind": "theorem",
+   "title": "which combinations matter",
+   "section": "Gaussian news with a proportional charge",
+   "evidence": "proved",
+   "statement_latex": "Let $a>0$. \\begin{enumerate}[label=(\\roman*)] \\item The map $\\mu\\mapsto\\mu/\\sqrt{V_0}$, $t\\mapsto at$, $Q\\mapsto Q\\sqrt a/\\sigma$, $x\\mapsto x/(\\sigma\\sqrt a)$ carries the market $(\\Sigma,a,\\sigma,\\vk)$ to the market $(2,1,1,\\vk/\\sqrt{V_0})$. It is one to one on rules, on price rules and on equilibria. It divides the error by $V_0$, and the revenue, the bill and the surplus by $c_0/\\sqrt2$. \\item Hence for every family of rules that the map respects (all rules, hidden rules, linear rules, and equilibria with the stationary start, an infinite horizon and no bound on the size of orders) \\[ \\frac V{V_0},\\qquad\\frac{\\text{surplus}}{c_0},\\qquad\\frac{\\E|x|}{\\sigma\\sqrt a} \\] range over sets that depend on the four parameters only through \\[ \\frac{\\vk}{\\sqrt{V_0}}=\\vk\\sqrt{\\frac{2a}\\Sigma}. \\] In particular the error does not depend on the volume of noise $\\sigma$, and it depends on persistence only through $V_0$. The error at the peak of $W_\\vk$ and the largest profit are $V_0$ and $c_0$ times functions of this one number. \\item The whole curve is $W_\\vk(V)=c_0\\,w_\\alpha(V/\\vk^2)$ with $\\alpha=a\\vk^2/\\Sigma=\\vk^2/(2V_0)$. \\end{enumerate}"
+  },
+  {
+   "id": "gc:lem:tell",
+   "number": "N14.2",
+   "kind": "lemma",
+   "title": "an announcement costs little",
+   "section": "Gaussian news with a proportional charge",
+   "evidence": "proved",
+   "statement_latex": "Let $x$ be an order on $[s,s+T]$ and let $\\theta$ be a function of what the trader knows at the date $s$ and of a coin that is independent of the news and of the noise after $s$. Let $J=I(\\theta;Q\\mid\\F_s)$ be the mean information that the flow in the block carries about $\\theta$. If $\\theta$ is announced at the date $s$ and the trader sends the same orders, the bill is the same, the error is at no date larger, and the revenue in the block falls by at most $\\sigma(2J\\,\\E\\int_s^{s+T}e^2dt)^{1/2}$."
+  },
+  {
+   "id": "gc:lem:near",
+   "number": "N14.3",
+   "kind": "lemma",
+   "title": "playing on a nearby value",
+   "section": "Gaussian news with a proportional charge",
+   "evidence": "proved",
+   "statement_latex": "Let the trader play an order that is a function of the past of a process $\\nu$, of the flow and of a coin, where $\\varphi=\\mu-\\nu$ is known to her, $\\varphi_t=\\varphi_s+\\int_s^t\\psi\\,dr$. Then the revenues from $\\mu$ and from $\\nu$ in a block of length $T$ differ by at most \\[ \\sigma\\sqrt T\\Bigl(\\E\\varphi_{s+T}^2+2\\int_s^{s+T}(\\E\\varphi^2\\,\\E\\psi^2)^{1/2}dt\\Bigr)^{1/2}, \\] and $(\\E\\Var(\\mu\\mid\\F))^{1/2}\\le(\\E\\Var(\\nu\\mid\\F))^{1/2}+(\\E\\varphi^2)^{1/2}$. Terms of $\\varphi$ that the public knows may be left out."
+  },
+  {
+   "id": "gc:thm:limit",
+   "number": "N14.4",
+   "kind": "theorem",
+   "title": "the limit curve",
+   "section": "Gaussian news with a proportional charge",
+   "evidence": "proved",
+   "statement_latex": "As $a\\to0$, $\\Lambda_a(\\omega)\\to\\Lambda_0(\\omega)$ for every $\\omega>0$, and $w_a(v)\\to w(v)$ for every $v>0$. In the original units \\[ \\frac{W_\\vk(V)}{c_0}\\longrightarrow w\\Bigl(\\frac V{\\vk^2}\\Bigr)\\qquad\\text{as }\\ \\vk^2/V_0\\to0\\ \\text{ with }\\ V/\\vk^2\\ \\text{ fixed.} \\]"
+  },
+  {
+   "id": "gc:prop:low",
+   "number": "N14.5",
+   "kind": "proposition",
+   "title": "explicit hidden rules",
+   "section": "Gaussian news with a proportional charge",
+   "evidence": "proved",
+   "statement_latex": "For all orders and for hidden orders \\[ w(v)\\ \\ge\\ w^{\\rm hid}(v)\\ \\ge\\ \\underline w(v):=\\begin{cases}1-(3v)^{-1/2},&v\\ge\\frac34,\\\\[2pt]\\frac49v,&v\\le\\frac34.\\end{cases} \\] In the original units, for persistent news, a trader can earn $c_0(1-\\vk/\\sqrt{3V})$ at the error $V\\ge\\frac34\\vk^2$."
+  },
+  {
+   "id": "gc:thm:up",
+   "number": "N14.6",
+   "kind": "theorem",
+   "title": "explicit upper bounds",
+   "section": "Gaussian news with a proportional charge",
+   "evidence": "proved",
+   "statement_latex": "Let $a\\ge0$, $\\vartheta=1$ for hidden rules and $\\vartheta=\\frac12$ for all rules. Put $\\mathsf f(s)=\\frac14s(3-s)^2$ for $s\\le1$, $\\mathsf f(s)=1$ for $s\\ge1$, and for $\\epsilon\\ge0$ \\[ B(\\epsilon,v)=\\sup_{S,\\lambda>0}\\Bigl\\{\\frac3{2\\lambda}\\Bigl[1-\\frac{v+\\epsilon S}{\\lambda^2}-a(v+\\epsilon S)-\\epsilon\\Bigr]-\\Bigl(\\frac{2\\epsilon}S\\,\\mathsf f\\bigl(\\tfrac v{\\lambda^2}\\bigr)\\Bigr)^{1/2}\\Bigr\\}^+ . \\] A rule with the error $v$ and revenue $1-\\epsilon$ has a volume of at least $\\vartheta B(\\epsilon,v)$. Hence its surplus is at most \\[ \\overline w_a(v)=\\sup\\bigl\\{1-\\epsilon-\\vartheta B(\\epsilon,v):\\ 1-\\epsilon\\le\\sqrt{1-2av}\\bigr\\}. \\] If only an error of at most $v$ is required, as in $W_\\vk$, or if the means do not converge, the bound is $\\sup_{v'\\le v}\\overline w_a(v')$. For $a=0$ this is $\\overline w_0(v)$."
+  },
+  {
+   "id": "gc:cor:exact",
+   "number": "N14.7",
+   "kind": "corollary",
+   "title": "hidden orders, exact up to a small term",
+   "section": "Gaussian news with a proportional charge",
+   "evidence": "proved",
+   "statement_latex": "For $v\\ge12$ \\[ 1-\\frac1{\\sqrt{3v}}\\ \\le\\ w^{\\rm hid}(v)\\ \\le\\ 1-\\frac1{\\sqrt{3v}}+\\frac{3.6}{(3v)^{3/2}},\\qquad w(v)\\le1-\\frac1{2\\sqrt{3v}}+\\frac{3.6}{(3v)^{3/2}} . \\]"
+  },
+  {
+   "id": "sx:thm:eq",
+   "number": "N15.2",
+   "kind": "theorem",
+   "title": "several traders, exact",
+   "section": "Several traders and lasting news: an exact equilibrium",
+   "evidence": "proved",
+   "statement_latex": "Let $\\alpha>0$, or $\\alpha=0$ and $N\\ge2$. There is exactly one stationary linear equilibrium. Its error is the only root $V\\in(0,V_0)$ of \\begin{equation}\\label{sx:eq:V} \\Phi(A)=\\frac{c(V)}V,\\qquad A=\\frac{c(V)}V+\\frac{\\alpha\\sigma^2}{c(V)} , \\end{equation} and $\\beta_i=\\beta(T_i,A)$, $\\lambda=c(V)/\\sigma^2$. With $b_i=\\beta_i/T_i\\in(0,1)$, trader $i$ earns \\begin{equation}\\label{sx:eq:pay} \\pi_i=\\beta_iV\\Bigl(1-\\frac{b_i}2\\Bigr)=AV(1-b_i). \\end{equation} If $\\alpha=0$ and $N=1$ there is none."
+  },
+  {
+   "id": "sx:prop:free",
+   "number": "N15.3",
+   "kind": "proposition",
+   "title": "free trading",
+   "section": "Several traders and lasting news: an exact equilibrium",
+   "evidence": "proved",
+   "statement_latex": "With $T_i=\\infty$ for all $i$ there is no stationary linear equilibrium if $N\\ge2$, and none if $N=1$ and $\\alpha>0$."
+  },
+  {
+   "id": "sx:cor:sym",
+   "number": "N15.4",
+   "kind": "corollary",
+   "title": "closed form",
+   "section": "Several traders and lasting news: an exact equilibrium",
+   "evidence": "proved",
+   "statement_latex": "Let $r=0$ and $T_i=\\mathcal T/N$, with $N\\ge2$ if $a=0$. With $v=V/V_0$ (and $v=0$ if $a=0$) the error is the only root of \\begin{equation}\\label{sx:eq:sym} \\frac{c(V)}{\\mathcal TV}=b,\\qquad b=1-\\frac{1-v}{N(2-v)-(1-v)} . \\end{equation} The traders together earn $c(V)(1-b/2)=W_{\\mathcal T}(V)$."
+  },
+  {
+   "id": "sx:thm:comp",
+   "number": "N15.5",
+   "kind": "theorem",
+   "title": "what competition does to the error",
+   "section": "Several traders and lasting news: an exact equilibrium",
+   "evidence": "proved",
+   "statement_latex": "Consider the equilibria of Theorem~N15.2. \\begin{enumerate}[label=(\\roman*)] \\item The error falls if a trader is added, if a capacity grows, if a trader is split into two with the same total capacity, or if capacity is moved from a larger trader to a smaller one without reversing their order. It falls if the traders become less patient. \\item Let $r=0$ and $a>0$. For every way to divide the capacity $\\mathcal T$, \\[ V_{\\mathrm{take}}<V\\le V_{\\mathrm{joint}},\\qquad \\tfrac12\\max W_{\\mathcal T}<\\sum_i\\pi_i\\le W_{\\mathcal T}(V)\\le\\max W_{\\mathcal T}. \\] On the right of the first chain equality holds only for $N=1$. \\item For $N$ equal traders, $r=0$ and $a>0$, the total pay falls strictly in $N$ at fixed $\\mathcal T$, and for $N\\ge2$ it is more than $\\frac N{2N-1}\\max W_{\\mathcal T}$. This constant is the best one for each $N$. \\end{enumerate}"
+  },
+  {
+   "id": "sx:cor:many",
+   "number": "N15.6",
+   "kind": "corollary",
+   "title": "many small traders",
+   "section": "Several traders and lasting news: an exact equilibrium",
+   "evidence": "proved",
+   "statement_latex": "Let $\\mathcal T$ be fixed, $r=0$, and let $\\mathcal H=\\sum_iT_i^2/\\mathcal T^2<1$ be the concentration of capacity. Then \\[ 1-\\frac{\\mathcal H}{2(1-\\sqrt{\\mathcal H})}\\ \\le\\ \\frac{B_\\Sigma}{\\mathcal T}<1,\\qquad V_{\\mathrm{take}}<V\\le\\frac{\\mathcal T}{B_\\Sigma}\\,V_{\\mathrm{take}} . \\] As $\\mathcal H\\to0$ the error tends to $V_{\\mathrm{take}}$ and the total pay to $\\frac12c(V_{\\mathrm{take}})=\\frac12\\mathcal TV_{\\mathrm{take}}$."
+  },
+  {
+   "id": "sx:cor:cheap",
+   "number": "N15.7",
+   "kind": "corollary",
+   "title": "cheap trading",
+   "section": "Several traders and lasting news: an exact equilibrium",
+   "evidence": "proved",
+   "statement_latex": "Let $r=0$, $N\\ge2$, $T_i=\\tau t_i$ and $\\tau\\to\\infty$. Then $V\\to0$, and trader $i$ earns in the limit $c_0(1-b_i^0)$, where $b_i^0=\\beta(t_i,A^0)/t_i$ and $A^0$ is the positive root of $A^0=\\sum_i\\beta(t_i,A^0)$. With equal capacities each earns $c_0/(2N-1)$, and the share $\\frac{N-1}{2N-1}$ of the revenue is spent on trading in the limit; at every finite capacity the share is larger."
+  },
+  {
+   "id": "en:lem:rival",
+   "number": "N16.1",
+   "kind": "lemma",
+   "title": "",
+   "section": "Who comes when correcting must be paid",
+   "evidence": "proved",
+   "statement_latex": "In Theorem~N15.2 with $r=0$, keep the capacity of one trader and change the others in any way that lowers the error. Then her pay falls. In particular it falls if a trader is added or if a rival's capacity grows."
+  },
+  {
+   "id": "en:thm:given",
+   "number": "N16.2",
+   "kind": "theorem",
+   "title": "entry with a given capacity",
+   "section": "Who comes when correcting must be paid",
+   "evidence": "proved",
+   "statement_latex": "Somebody enters if and only if $\\varphi\\le\\pi_1=\\max W_T$. Then the number of entrants is the largest $N$ with $\\pi_N\\ge\\varphi$, and it is the only equilibrium number. \\begin{enumerate}[label=(\\roman*)] \\item The error satisfies $V_N>2\\varphi/T$, and for $N\\ge2$ \\[ 1<\\frac{V_N}{2\\varphi/T}<\\frac{(N+1)(2N-1)}{2N(N-1)}\\cdot\\frac{(2N+1)^2}{4N(N+1)} . \\] \\item As $\\varphi\\to0$ with $T$ fixed, $N\\varphi\\to\\frac12c_0$ and $V_N/(2\\varphi/T)\\to1$. \\item No set of traders with the capacity $T$ each, whatever their strategies and whatever the price rule, covers its bill at a long-run error below $2\\varphi/T$. If $2\\varphi/T<V_0$ and $n=c(V)/(TV)$ is a whole number at $V=2\\varphi/T$, then $n$ traders who commit to the orders $T(\\mu-p)$ just cover their bill at this error. \\end{enumerate}"
+  },
+  {
+   "id": "en:prop:bill",
+   "number": "N16.3",
+   "kind": "proposition",
+   "title": "what the bill could have bought",
+   "section": "Who comes when correcting must be paid",
+   "evidence": "proved",
+   "statement_latex": "Let $g=2\\varphi/(TV_N)<1$. The entrants' bill is $\\frac12c(V_N)\\bigl(\\frac g{b_N}+b_N\\bigr)$. The least bill for the same error is $c(V_N)\\sqrt g$, if the number of traders may be any positive real number. If entry leaves no profit, then $g=b_N(2-b_N)$: the error is $1/(1-(1-b_N)^2)$ times the least error that the market can pay for, and the bill is the square root of this factor times the least bill. For $N\\ge2$ the factor is at most $\\frac{(2N-1)^2}{4N(N-1)}$, which is $1+\\frac1{4N(N-1)}$."
+  },
+  {
+   "id": "en:thm:rent",
+   "number": "N16.4",
+   "kind": "theorem",
+   "title": "entry with rented capacity",
+   "section": "Who comes when correcting must be paid",
+   "evidence": "proved",
+   "statement_latex": "Let $0<2k<V_0$, and let $N$ traders have entered. \\begin{enumerate}[label=(\\roman*)] \\item There is exactly one stationary linear equilibrium. All rent the same capacity, and the error is the only root $V_N$ of \\begin{equation}\\label{en:eq:rent} \\sqrt{\\frac{2k}V}=1-\\frac{1-v}{N(2-v)-(1-v)},\\qquad v=\\frac V{V_0}. \\end{equation} Each earns $W_k(V_N)/N$ before the fee. The share $\\sqrt{2k/V_N}$ of the revenue $c(V_N)$ goes into rent and trading, in equal parts. For $N\\ge2$ this share is more than $\\frac23$. \\item $V_N$ falls strictly in $N$, from $V_1$ towards $2k$. For $N\\ge2$, whatever the variance and the speed of the Gaussian news and the noise, \\begin{equation}\\label{en:eq:bounds} 2k<V_N<2k\\Bigl(\\frac{2N-1}{2N-2}\\Bigr)^2 . \\end{equation} The upper bound is the limit of $V_N$ as $k\\to0$, in the sense that the ratio tends to one. \\item Somebody enters if and only if $\\varphi\\le W_k(V_1)=c_0(1-V_1/V_0)^{3/2}$. Then the only equilibrium number is the largest $N$ with $W_k(V_N)\\ge N\\varphi$. \\end{enumerate}"
+  },
+  {
+   "id": "en:cor:small",
+   "number": "N16.5",
+   "kind": "corollary",
+   "title": "small costs",
+   "section": "Who comes when correcting must be paid",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item Let $k\\to0$ with $\\varphi<c_0$ fixed. The number of entrants is, for small $k$, the largest $N$ with $N(2N-1)\\varphi\\le c_0$, unless there is equality for this $N$. For $N\\ge2$ the error is $2k\\bigl(\\frac{2N-1}{2N-2}\\bigr)^2(1+o(1))$, for $N=1$ it is $(2kV_0^2)^{1/3}$. \\item Let $\\varphi\\to0$ with $k$ fixed, $\\omega=2k/V_0<1$. Then \\[ N\\sim\\sqrt{\\frac{c_0(1-\\omega)^{3/2}}{(2-\\omega)\\,\\varphi}},\\qquad \\frac{V_N}{2k}-1\\sim\\frac{2(1-\\omega)}{(2-\\omega)N}, \\] and all fees together tend to zero, as the square root of $\\varphi$. \\end{enumerate}"
+  },
+  {
+   "id": "en:prop:planner",
+   "number": "N16.6",
+   "kind": "proposition",
+   "title": "the planner",
+   "section": "Who comes when correcting must be paid",
+   "evidence": "proved",
+   "statement_latex": "Let capacity be rented and let $N$ traders enter as in Theorem~N16.4. \\begin{enumerate}[label=(\\roman*)] \\item The least bill with which any profile holds the long-run error at $V_N$ is $\\varphi+c(V_N)\\sqrt{2k/V_N}$. The entrants spend exactly $(N-1)\\varphi$ more. Nothing else is wasted: at the error they leave, rivals rent and trade at the least cost. \\item The least error that the market can pay for is the root $V_{\\min}<V_1$ of $W_k(V)=\\varphi$, if $\\varphi<W_k(V_1)$. It needs one trader, who commits. Entry leaves a larger error. As $\\varphi\\to0$ with $k$ fixed, $V_{\\min}/2k-1\\sim2\\varphi/c(2k)$, while for entry the excess is of the order $\\sqrt\\varphi$. \\end{enumerate}"
+  },
+  {
+   "id": "en:prop:public",
+   "number": "N16.7",
+   "kind": "proposition",
+   "title": "capacity in public",
+   "section": "Who comes when correcting must be paid",
+   "evidence": "proved",
+   "statement_latex": "Let $N\\ge2$. As $k\\to0$ the pay of a trader before rent tends to $c_0(1-b_i^0)$ of Corollary~N15.7, which depends only on the ratios of the capacities. In the game with this limit pay, a symmetric equilibrium in positive capacities has \\[ kT=\\frac{2(N-1)^2\\,c_0}{(2N-1)(2N^2-2N+1)} . \\] The error in Corollary~N15.4 at these capacities is, as $k\\to0$, larger than with unseen capacity by the factor $1+\\frac1{2N(N-1)}$."
+  },
+  {
+   "id": "kl:thm:prod",
+   "number": "N17.1",
+   "kind": "corollary",
+   "title": "two rates, steady data",
+   "section": "Correctors who must learn: two rates",
+   "evidence": "proved",
+   "statement_latex": "For every use of the data and all orders as above \\begin{equation}\\label{kl:eq:prod} V\\ \\ge\\ v(r_K)+v(r_T)-\\frac{v(r_K)\\,v(r_T)}{V_0}, \\end{equation} where the last term is $0$ for $a=0$. For $a>0$ this says \\begin{equation}\\label{kl:eq:share} 1-\\frac V{V_0}\\ \\le\\ \\Bigl(1-\\frac{v(r_K)}{V_0}\\Bigr)\\Bigl(1-\\frac{v(r_T)}{V_0}\\Bigr)=\\frac{r_K}{a+r_K}\\cdot\\frac{r_T}{a+r_T}. \\end{equation} Orders $x=\\beta(\\hat\\mu-p)$, $\\hat\\mu=\\E[\\mu\\mid\\mathcal Y]$, attain equality for every $\\beta>0$."
+  },
+  {
+   "id": "kl:thm:max",
+   "number": "N17.3",
+   "kind": "theorem",
+   "title": "two rates, any learning",
+   "section": "Correctors who must learn: two rates",
+   "evidence": "proved",
+   "statement_latex": "For all $\\mathcal Y$ and all orders as in the setting \\begin{equation}\\label{kl:eq:max} V\\ \\ge\\ \\max\\{v(r_K),v(r_T)\\}=v(\\min\\{r_K,r_T\\}). \\end{equation} The same holds for the mean error of $n$ assets with independent values and noises of these laws, if $r_K$ and $r_T$ are totals divided by $n$, and learning and orders may be joint for all assets. For $a>0$ and $r>0$ there are, for each $\\epsilon>0$ and all large $n$, ways of learning and trading with $r_K,r_T\\le r+\\epsilon$ and a mean error of at most $v(r)+\\epsilon$. So (N17.4) cannot be improved for all $n$ together."
+  },
+  {
+   "id": "kl:prop:bunch",
+   "number": "N17.4",
+   "kind": "proposition",
+   "title": "bunching helps",
+   "section": "Correctors who must learn: two rates",
+   "evidence": "proved",
+   "statement_latex": "Let $a=0$ and let one asset be traded. For every $\\delta>0$ the traders can learn at the dates $k\\delta$ only, and trade in short bursts right after, with rates $r_K,r_T$ and an error as close as one wishes to \\begin{equation}\\label{kl:eq:bunch} \\Sigma\\,\\delta\\,\\Bigl(\\frac1{e^{2r_K\\delta}-1}+\\frac1{e^{2r_T\\delta}-1}+\\frac12\\Bigr) =v(r_K)+v(r_T)-\\frac{\\Sigma\\delta}2+O(\\delta^2). \\end{equation} So (N17.2) is false for learning that is not steady. For $r_K=r_T=r$ the least value of (N17.5) is $1.609\\,v(r)$, where steady data give $2\\,v(r)$ and (N17.4) gives $v(r)$. If the traders' budget is a mean precision $\\mathsf R$ instead of a rate, bunching also helps: the first-order gain is again $\\Sigma\\delta/2$."
+  },
+  {
+   "id": "kl:cor:cost",
+   "number": "N17.5",
+   "kind": "corollary",
+   "title": "",
+   "section": "Correctors who must learn: two rates",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item For any learning and any orders whose costs are covered \\begin{equation}\\label{kl:eq:cost} D\\ \\le\\ c(V)-\\Bigl(\\chi+\\frac{\\sigma^2}T\\Bigr)\\frac{\\Sigma-2aV}{2V},\\qquad\\text{so}\\qquad V\\ \\ge\\ \\Bigl(\\chi+\\frac{\\sigma^2}T\\Bigr)\\frac{c(V)}{2\\sigma^2}. \\end{equation} \\item For steady data that leave the variance $s$ \\[ D\\ \\le\\ c(V)-\\frac{c(V)^2}{2T(V-s)}-\\chi\\,\\frac{\\Sigma-2as}{2s}, \\] and every $D\\ge0$, $s$ and $V$ with $0<s<V<V_0$ that satisfy this occur. \\end{enumerate}"
+  },
+  {
+   "id": "kl:thm:sep",
+   "number": "N17.7",
+   "kind": "theorem",
+   "title": "",
+   "section": "Correctors who must learn: two rates",
+   "evidence": "proved",
+   "statement_latex": "The bound (N17.2) holds with the pooled rate $r_K$, and it is attained although no trader sees another's data: with \\[ A_i(t)=\\int_{-\\infty}^te^{-(a+\\mathsf Rs)(t-u)}s\\sqrt{\\mathsf R_i}\\,dY_i(u),\\qquad x_i=\\beta\\Bigl(A_i-\\frac{\\mathsf R_i}{\\mathsf R}\\,p\\Bigr), \\] $\\sum_ix_i=\\beta(\\hat\\mu-p)$, where $\\hat\\mu$ is the estimate from all data. For $N$ traders with equal precision and equal capacity $T/N$ the trading cost of this rule is \\[ \\sum_i\\frac{\\E x_i^2}{2T/N}=\\frac{\\beta^2}{2T}\\Bigl(G+(N-1)\\frac{\\Sigma-2as}{2(a+\\mathsf Rs)}\\Bigr),\\qquad G=V-s, \\] against $\\beta^2G/(2T)$ if they pool their data."
+  },
+  {
+   "id": "pp:lem:pay",
+   "number": "N18.2",
+   "kind": "lemma",
+   "title": "",
+   "section": "The most volatile fair price",
+   "evidence": "proved",
+   "statement_latex": "Let $p=\\E[\\mu\\mid\\FQ]$ be the Bayesian price of a strategy with $\\E\\int_0^hx^2dt<\\infty$ for $h<E$, and let $\\sigma I$ be the innovation of the flow. Then $(\\theta,p)$ is a fair price path, $dp=\\hat\\alpha^Q\\,dt+G^s\\,dI$ with $|G^s|=G$, and at almost every date \\[ \\E[x(\\mu-p)\\mid\\FQ]=\\sigma\\,G^s . \\] So revenue is $\\sigma\\,\\E\\int wG^s\\,dt\\le\\sigma\\,\\E\\int wG\\,dt$, with equality if and only if the price never falls when the flow surprises upwards."
+  },
+  {
+   "id": "pp:thm:fact",
+   "number": "N18.3",
+   "kind": "theorem",
+   "title": "one fact, any law, any end",
+   "section": "The most volatile fair price",
+   "evidence": "proved",
+   "statement_latex": "Let the news be one fact $v$ with any law of finite variance, let trading be free and $0<\\int_0^Ew^2dt<\\infty$. Among all fair price paths there is one, and in law only one, with the greatest weighted mean volatility $\\E\\int_0^EwG\\,dt$. It is the martingale \\[ p_t=\\E[\\mathsf h(b_{\\tau(E)})\\mid b_s,\\,s\\le\\tau(t)],\\qquad \\tau(t)=\\int_0^tw^2ds , \\] where $b$ is a Brownian motion and $\\mathsf h$ is the nondecreasing function for which $\\mathsf h(b_{\\tau(E)})$ has the law of $v$. The price in every equilibrium with a rule in $\\cP_2$ is this path, and such an equilibrium exists. Its profit is $\\sigma$ times the greatest weighted mean volatility."
+  },
+  {
+   "id": "pp:thm:main",
+   "number": "N18.4",
+   "kind": "theorem",
+   "title": "the price path of a lone trader",
+   "section": "The most volatile fair price",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item The supremum of $\\Phi$ over all fair price paths is $F_w$. \\item Let $F_w<\\infty$. In every equilibrium with a price rule in $\\cP_2$ the price path is fair and has $\\Phi=F_w$. So among all fair price paths with the same news it has the greatest $\\Phi$. If trading is free, it has the greatest mean volatility $\\E\\int_0^EwG\\,dt$. \\item Let the news be Gaussian, $d\\mu=-a\\mu\\,dt+\\sqrt\\Sigma\\,dW$ with $\\mu_0\\sim N(p_0,S_0)$. Then the price has the same law in all fair price paths with the greatest $\\Phi$, and so the law of the price is the same in all equilibria of \\textup{(ii)}. \\end{enumerate}"
+  },
+  {
+   "id": "pp:prop:two",
+   "number": "N18.5",
+   "kind": "proposition",
+   "title": "lasting news, free trading",
+   "section": "The most volatile fair price",
+   "evidence": "proved",
+   "statement_latex": "Let the news be Gaussian with $\\Sigma>0$, $T=\\infty$, $E=\\infty$, $\\int w\\,dt<\\infty$. There is a fair price path with the greatest mean volatility, and its law is unique. There is a date $\\tau<\\infty$ with $p=\\mu$ from $\\tau$ on, and on $[0,\\tau)$ $G^2=Cw^2e^{-4at}$. If $w$ is continuous at $\\tau$, then $G^2\\to\\Sigma$ at $\\tau$. No equilibrium with a price rule in $\\cP_2$ shows this path."
+  },
+  {
+   "id": "eq2:thm:long",
+   "number": "N19.1",
+   "kind": "theorem",
+   "title": "one error, and an equilibrium",
+   "section": "The error in equilibrium with a quadratic cost",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item $f$ has exactly one maximiser $P^*$, and $K(P^*)=uu^\\top$ has rank one. We choose the sign of $u$ with $\\ell^\\top u>0$. \\item If the public starts with $\\theta_0\\sim N(\\hat\\theta_0,P^*)$, there is a long-run equilibrium with \\[ x=\\sigma\\,u^\\top P^{*-1}(\\theta-\\hat\\theta),\\qquad d\\hat\\theta=A\\hat\\theta\\,dt+\\sigma^{-1}u\\,dQ,\\qquad p=\\ell^\\top\\hat\\theta . \\] \\item Let $\\theta_0$ have, given the initial information, a law with finite entropy and covariance. In every long-run equilibrium with a price rule in $\\cP_2$ the trader earns $f(P^*)=\\max_VW_T(V)$, and the average of $\\E(\\mu-p)^2$ over $[0,H]$ converges to $V^*=\\ell^\\top P^*\\ell$, the only error at which $W_T$ has its maximum. The average covariance matrix of $\\theta-\\E[\\theta\\mid\\FQ]$ converges to $P^*$. \\end{enumerate}"
+  },
+  {
+   "id": "eq2:thm:path",
+   "number": "N19.2",
+   "kind": "theorem",
+   "title": "every weight, several sources",
+   "section": "The error in equilibrium with a quadratic cost",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item Every strategy has $\\Pi_h\\le J_h(P)$, where $P_t$ is the mean covariance of $\\theta$ given the flow up to $t$. $J$ is concave, and hidden orders earn every number below $M$. \\item In every equilibrium with a price rule in $\\cP_2$ the trader earns $M$, and $P$ is a maximiser of $J$. The volatility of the price is not random and is the same function of time in all of them. \\item There is at most one maximiser if $Q_0$ is nondegenerate, or if $w$ is strictly decreasing. Then the error $\\ell^\\top P_t\\ell$ is the same in all equilibria, at every date. \\item Let $w$ be strictly decreasing. If $K$ has a rank above one on a set of dates of positive measure for the maximiser, there is no equilibrium with a rule in $\\cP_2$. \\end{enumerate}"
+  },
+  {
+   "id": "eq2:thm:states",
+   "number": "N19.3",
+   "kind": "theorem",
+   "title": "states",
+   "section": "The error in equilibrium with a quadratic cost",
+   "evidence": "proved",
+   "statement_latex": "In a long-run equilibrium with a price rule in $\\cP_2$ the trader earns the number (N19.6). \\begin{enumerate}[label=(\\roman*)] \\item For every $n$, each limit of the laws of belief and loading along $H\\to\\infty$ is a maximiser of (N19.6). The average error therefore approaches the interval $[V_-,V_+]$ of the numbers $\\E_m\\operatorname{Var}_\\pi(g)$ over the maximisers $m$. This is the set where $W_T$ has its maximum. \\item For two states the maximiser is unique, and the average error converges to one number $V^*$. In the notation of Theorem~N12.12 ($\\sigma=1$, values $\\pm1$, $\\omega=0$) the law of the price has the density $\\lambda=2aJ/c^2$ with $c=1/G''$, $J=\\exp(-\\int_0^{|y|}2az\\,c^{-2}dz)$ up to a factor, and $V^*=1-\\int y^2\\lambda\\,dy$. \\end{enumerate}"
+  },
+  {
+   "id": "eq2:num",
+   "number": "N19.4",
+   "kind": "numerical result",
+   "title": "",
+   "section": "The error in equilibrium with a quadratic cost",
+   "evidence": "floating point",
+   "statement_latex": "Floating point, $\\sigma=1$, $\\operatorname{Var}\\mu=1$. Smooth news: $d\\mu=(v-\\mu)dt$, $dv=-v\\,dt+2\\,dW$. Two sources: independent, with the rates $0.2$ and $3$ and the variances $\\frac12$. Two states: values $\\pm1$, $a=1$. \\begin{center}\\small \\begin{tabular}{@{}lcccccc@{}} \\toprule & \\multicolumn{2}{c}{smooth} & \\multicolumn{2}{c}{two sources} & \\multicolumn{2}{c}{two states}\\\\ $T$ & profit & error & profit & error & profit & error\\\\ \\midrule 1 & 0.315 & 0.722 & 0.373 & 0.789 & 0.379 & 0.797\\\\ 10 & 0.661 & 0.513 & 1.105 & 0.406 & 0.812 & 0.461\\\\ 100 & 0.871 & 0.500 & 1.603 & 0.218 & 0.911 & 0.394\\\\ \\bottomrule \\end{tabular} \\end{center} The smaller eigenvalue of $K$ is below $2\\cdot10^{-10}$, and (N19.3) and (N19.4) hold up to $5\\cdot10^{-6}$. With growing capacity the error stays near one half for the smooth news, and it stays large for two states; for two sources without smoothness it keeps falling over this range."
+  },
+  {
+   "id": "rk:prop:res",
+   "number": "N20.1",
+   "kind": "proposition",
+   "title": "",
+   "section": "Correctors who bear risk",
+   "evidence": "proved",
+   "statement_latex": "Let the gain be $dG=xe\\,dt-\\frac{x^2}{2T}dt+\\vr x\\,dZ$ with a Brownian motion $Z$ independent of all else, and let the trader judge $G$ by $-\\frac1\\gamma\\ln\\E e^{-\\gamma G}$. Then every strategy is judged as if $\\vr=0$ and the capacity were $T'$ with $1/T'=1/T+\\gamma\\vr^2$. In particular no strategy has a positive long-run certainty equivalent unless $c(V)<2T'V$. For free trading this reads $V>\\frac12\\gamma\\vr^2c(V)$."
+  },
+  {
+   "id": "rk:prop:var",
+   "number": "N20.2",
+   "kind": "proposition",
+   "title": "steadier gains at smaller errors",
+   "section": "Correctors who bear risk",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item The rule $x=\\beta e$, $\\beta=c(V)/V$, with its fair price has gains of trade $\\int xe\\,dt$ whose variance per unit of time tends to $\\dfrac{2c(V)^2V}{\\Sigma-aV}$. This tends to $0$ with $V$. \\item If $a=0$, then against the price $dp=\\lambda\\,dQ$, $\\lambda=\\sqrt\\Sigma/\\s$, every strategy with $\\E e_H^4=o(H)$ whose average of $e^2$ converges in $L^1$ to $V$ has gains of trade of variance $2\\s^2V$ per unit of time, whatever it does. \\item With free trading $\\sup\\mathrm{CE}=c_0$ for every $\\gamma>0$. The supremum is approached by the rules in \\textup{(i)} as $V\\to0$. \\end{enumerate}"
+  },
+  {
+   "id": "rk:thm:cara",
+   "number": "N20.3",
+   "kind": "theorem",
+   "title": "equilibrium with constant absolute risk aversion",
+   "section": "Correctors who bear risk",
+   "evidence": "proved",
+   "statement_latex": "Let $T<\\infty$ and $\\gamma>0$. Let $V_\\infty$ be the solution of $c(V)=TV$ and, for $a>0$, let $\\hat V$ be the error of the risk-neutral trader, the peak of $W_T$. \\begin{enumerate}[label=(\\roman*)] \\item There is exactly one $V_\\gamma$ with $V_\\infty<V_\\gamma$ and \\begin{equation}\\label{rk:eq:fix} \\frac{c^2}{2TV^2}=a\\,\\omega+\\gamma\\,\\omega^2(\\Sigma-aV),\\qquad\\omega=\\s^2\\Bigl(\\frac1c-\\frac1{TV}\\Bigr),\\quad c=c(V). \\end{equation} The rule $x=\\beta e$, $\\beta=c/V$, with its fair price and the start $N(p_0,V_\\gamma)$ is an equilibrium among strategies with $|x|\\le C(1+|e|)$, $C$ arbitrary. Its certainty equivalent is $\\omega(\\Sigma-aV)>0$. It is the only stationary linear equilibrium: in every other solution of the first-order condition she earns less than zero, and silence earns zero. \\item $V_\\gamma$ decreases in $\\gamma$, from $\\hat V$ as $\\gamma\\to0$ (from $\\infty$ if $a=0$) to $V_\\infty$ as $\\gamma\\to\\infty$. \\item If $a=0$, $\\displaystyle V_\\gamma=\\frac{c_0}T+\\frac{c_0}{\\s\\sqrt{2\\gamma T}}$ . \\end{enumerate}"
+  },
+  {
+   "id": "rk:thm:pos",
+   "number": "N20.4",
+   "kind": "theorem",
+   "title": "the cost of undoing in secret",
+   "section": "Correctors who bear risk",
+   "evidence": "proved",
+   "statement_latex": "Let $a\\ge0$ and $s=m/c(V)\\in[0,1]$, $c(V)>0$. For every strategy \\begin{equation}\\label{rk:eq:main} X\\,I\\ \\ge\\ 4\\s^4\\,k^2,\\qquad k\\ \\ge\\ 1-\\sqrt{1-s^2}-\\frac{a\\sqrt{VI}}{c(V)}\\,s , \\end{equation} when the bound on $k$ is not negative. If $a=0$, $XI\\ge4\\s^4(1-\\sqrt{1-s^2})^2$. For every $V\\in(0,V_0)$ (any $V>0$ if $a=0$) and $s\\in(0,1]$ there are strategies with error tending to $V$, $m\\to s\\,c(V)$, $I\\to0$ and $XI\\to4\\s^4(1-\\sqrt{1-s^2})^2$."
+  },
+  {
+   "id": "rk:cor:bill",
+   "number": "N20.5",
+   "kind": "corollary",
+   "title": "Law IV with a charge on the position",
+   "section": "Correctors who bear risk",
+   "evidence": "proved",
+   "statement_latex": "Let $A=2\\s^2\\sqrt{\\chi/T}$. \\begin{enumerate}[label=(\\roman*)] \\item \\emph{Free trading, $T=\\infty$.} For every $\\chi$ and every $V\\in(0,V_0)$ the best surplus with error $V$ after the charge is $c(V)$, as without risk. Position risk alone neither lowers profits nor puts a floor under the error. \\item \\emph{$T<\\infty$, $a=0$.} For every strategy and $\\theta\\in[0,1]$ \\[ m-\\frac X{2T}-\\frac\\chi2I\\ \\le\\ \\sqrt{c_0^2+(1-\\theta)A^2}-\\sqrt{1-\\theta}\\,A-\\theta\\,\\frac{c_0^2}{2TV} . \\] In particular the surplus is at most $\\sqrt{c_0^2+A^2}-A$, at every error. This is approached when $T,\\chi\\to\\infty$ with $\\chi/T$ fixed. \\item For $a>0$ the bound $\\sqrt{c(V)^2+A^2}-A$ holds after adding $2\\s^2a\\sqrt{2V/(c(V)T)}$, for strategies with a nonnegative surplus. \\end{enumerate}"
+  },
+  {
+   "id": "core:thm:II",
+   "number": "N21.1",
+   "kind": "theorem",
+   "title": "Law II, one Gaussian value",
+   "section": "Facts used",
+   "evidence": "proved",
+   "statement_latex": "Let the news be Gaussian and independent of the noise, and let the public see the order flow and nothing else after the start. Let the strategies be causal: orders may depend on the past in any way but not on future news or noise. The noise is independent of the value, the news and the private information of the traders taken together, and $\\mathbb E\\int_0^Hx^2dt<\\infty$. Let $\\mathbb E\\mu_0^2<\\infty$. Then \\[ V\\cdot\\bigl(\\text{average of }\\mathbb E(x-\\mathbb E[x\\mid\\mathcal F])^2\\bigr)\\ \\ge\\ \\sigma_z^2\\,(\\Sigma-2aV) . \\] In particular $V>0$ if the effort is finite. If the unforeseen part of the orders is limited by the error, so that its average square is at most $\\bar QV$, then \\[ V\\ \\ge\\ w:=\\frac{\\Sigma}{a+\\sqrt{a^2+\\bar Q\\Sigma/\\sigma_z^2}} . \\] Orders $x=\\beta(\\mu-p)$ with constant $\\beta$ attain equality in the first bound, and in the second for $\\beta^2=\\bar Q$.",
+   "note": "A fact used by several sections, stated with its proof or the reference to the book."
+  },
+  {
+   "id": "core:lem:linear",
+   "number": "N21.2",
+   "kind": "lemma",
+   "title": "revenue against a linear quote",
+   "section": "Facts used",
+   "evidence": "proved",
+   "statement_latex": "Assume \\textup{(N1)} and \\textup{(N2)} and $\\mathbb E(\\mu_0-p_0)^2<\\infty$. If the long-run averages $V$ of $\\mathbb E(\\mu-p)^2$ and $m$ of $\\mathbb E[x(\\mu-p)]$ exist and are finite, then \\[ m\\ \\le\\ \\frac{\\Sigma-2aV}{2\\lambda}+\\frac{\\lambda\\sigma_z^2}2\\quad\\text{for every }\\lambda>0,\\qquad\\text{so}\\qquad m\\le c(V):=\\sigma_z\\sqrt{(\\Sigma-2aV)^+}. \\]",
+   "note": "A fact used by several sections, stated with its proof or the reference to the book."
+  },
+  {
+   "id": "sw:thm:gauss",
+   "number": "N21.3",
+   "kind": "theorem",
+   "title": "",
+   "section": "Facts used",
+   "evidence": "proved",
+   "statement_latex": "For Gaussian news and $0<V<V_0$ \\[ W_0(V)=c(V),\\qquad W_T(V)=c(V)-\\frac{c(V)^2}{2TV},\\qquad W_k(V)=c(V)\\Bigl(1-\\sqrt{\\frac{2k}V}\\Bigr). \\] All suprema are attained, for instance by orders $x=\\beta(\\mu-p)$ with $\\beta=c(V)/V$.",
+   "note": "A fact used by several sections, stated with its proof or the reference to the book."
+  },
+  {
+   "id": "sw:cor:peak",
+   "number": "N21.4",
+   "kind": "corollary",
+   "title": "given capacity: the error is at the peak",
+   "section": "Facts used",
+   "evidence": "proved",
+   "statement_latex": "Let the news be Gaussian with $a>0$, let $\\mu_0$ be normal, and let one trader have the capacity $T<\\infty$, fixed in advance. Let the public see only the flow. In every long-run equilibrium whose price rule is square integrable on Brownian paths, the surplus is $\\max_VW_T(V)$, and $V_H$ converges to the only error at which $W_T$ has its maximum. If the given capacity is the one that maximises $\\max_VW_T(V)-kT$, with $2k<V_0$, this error is $(2kV_0^2)^{1/3}$, where $V_0=\\Sigma/(2a)$.",
+   "note": "A fact used by several sections, stated with its proof or the reference to the book."
+  }
+ ]
+}

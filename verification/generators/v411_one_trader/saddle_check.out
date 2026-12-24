@@ -1,0 +1,11 @@
+(A) largest error of the identity 4.0998990722407314e-05 ; least surplus gain from hiding 0.04199574994484112
+(B) T 0.5 equilibrium beta 0.37609 surplus 0.188043  best linear commitment beta 0.34896 0.189306
+(B) T 1.0 equilibrium beta 0.54369 surplus 0.271845  best linear commitment beta 0.49171 0.275083
+(B) T 4.0 equilibrium beta 0.81361 surplus 0.406803  best linear commitment beta 0.74317 0.409716
+(B) T 1000000.0 equilibrium beta 1.0 surplus 0.5  best linear commitment beta 1.0 0.5
+(C) kappa 0.5 Gamma-F 0.067430 saving 0.108251 shortfall 0.040747 saving-shortfall 0.067504
+(C) kappa 0.2 Gamma-F 0.023763 saving 0.038178 shortfall 0.014271 saving-shortfall 0.023907
+(C) kappa 0.1 Gamma-F 0.009938 saving 0.015639 shortfall 0.005545 saving-shortfall 0.010093
+(C) kappa 0.05 Gamma-F 0.004001 saving 0.006178 shortfall 0.002028 saving-shortfall 0.004150
+(C) kappa 0.02 Gamma-F 0.001154 saving 0.001750 shortfall 0.000464 saving-shortfall 0.001286
+(C) kappa 0.01 Gamma-F 0.000440 saving 0.000662 shortfall 0.000105 saving-shortfall 0.000557

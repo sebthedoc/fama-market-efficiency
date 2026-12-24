@@ -142,7 +142,7 @@ lean_lib FamaV400 where
     `ReversePinskerSimplexCore,
     `JacobiLotCornerCore]
 
-/-- Two cores added in edition v41.0. Each imports only Mathlib. -/
+/-- Three cores added in edition v41.0. Each imports only Mathlib. -/
 @[default_target]
 lean_lib FamaV410 where
   srcDir := "v410_cores"

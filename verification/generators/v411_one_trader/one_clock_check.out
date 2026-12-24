@@ -1,0 +1,7 @@
+inf J=0.7071 end=0.3333 res=6.7e-05 Amin=0.71 | J=1.0000 end=0.0000 res=1.2e-05 Amin=1 | none | none
+10.0 J=0.6293 end=0.4062 res=4.6e-06 Amin=0.021 | J=0.8336 end=0.0951 res=4.3e-06 Amin=0.74 | J=0.9191 end=0.3724 res=4.2e-06 Amin=0.0027 | J=0.9926 end=0.1481 res=2.0e-04 Amin=0.62
+3.0 J=0.5105 end=0.5264 res=1.9e-06 Amin=0.0074 | J=0.6364 end=0.2824 res=3.4e-06 Amin=0.46 | J=0.6669 end=0.5676 res=2.2e-06 Amin=0.002 | J=0.7161 end=0.3799 res=9.2e-06 Amin=0.39
+1.0 J=0.3309 end=0.7269 res=1.5e-06 Amin=0.0029 | J=0.3774 end=0.6180 res=1.7e-06 Amin=0.22 | J=0.3818 end=0.7977 res=7.7e-07 Amin=0.0013 | J=0.3989 end=0.7119 res=6.6e-06 Amin=0.19
+grid 400 T=1 news exp (np.float64(0.3817681531030358), np.float64(0.7976725837019678), np.float64(8.81660491718376e-06))
+grid 3000 T=1 news exp (np.float64(0.38177382847749564), np.float64(0.7976727111399616), np.float64(4.744799454227429e-06))
+mixture 0.4810706886536724

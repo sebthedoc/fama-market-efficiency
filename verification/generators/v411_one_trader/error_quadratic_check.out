@@ -1,0 +1,11 @@
+smooth Var mu 1.0
+  T     1 profit 0.31529 error 0.72156 eig K [1.310100e-12 4.411793e-01] minY 3.4e-02 eq.residuals 9.0e-07 7.2e-12
+  T    10 profit 0.66118 error 0.51293 eig K [9.107620e-12 7.527354e-01] minY 9.1e-02 eq.residuals 2.4e-06 1.4e-11
+  T   100 profit 0.87061 error 0.50038 eig K [1.857613e-10 8.824185e-01] minY 1.2e-01 eq.residuals 4.5e-06 1.1e-10
+two sources Var mu 1.0
+  T     1 profit 0.37283 error 0.78891 eig K [-6.900536e-13  2.162099e-01] minY 5.0e-02 eq.residuals 3.7e-07 2.1e-12
+  T    10 profit 1.10509 error 0.40614 eig K [5.943532e-12 1.361014e+00] minY 1.3e-01 eq.residuals 7.7e-07 3.0e-12
+  T   100 profit 1.60327 error 0.21785 eig K [1.171646e-11 2.244448e+00] minY 1.7e-01 eq.residuals 4.1e-06 1.1e-12
+two states T 1.0 profit 0.37914 check 0.37914 error 0.79733
+two states T 10.0 profit 0.81198 check 0.81198 error 0.46074
+two states T 100.0 profit 0.91078 check 0.91078 error 0.39435

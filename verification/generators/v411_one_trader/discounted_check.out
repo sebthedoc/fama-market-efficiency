@@ -1,0 +1,8 @@
+(A) gauss profit/Gmax 0.9938 theory 1  share 0.3312 theory 0.3333
+(A) bin profit/Gmax 0.7928 theory 0.7979  share 0.4709 theory 0.4726
+(B) binary, correlation of the driving normal with the monotone one 1 : profit/Gmax 0.7979
+(B) binary, correlation of the driving normal with the monotone one 0.9 : profit/Gmax 0.7181
+(B) binary, correlation of the driving normal with the monotone one 0.5 : profit/Gmax 0.3989
+(C) steering 0 profit/Gmax 0.999 +- 0.0036
+(C) steering 1.0 profit/Gmax 1.2334 +- 0.0038
+(C) steering 2.0 profit/Gmax 1.4689 +- 0.0042
