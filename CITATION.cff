@@ -11,11 +11,13 @@ version: "v40.1"
 date-released: "2026-12-24"
 repository-code: "https://github.com/sebthedoc/the-price-of-being-right"
 url: "https://github.com/sebthedoc/the-price-of-being-right"
-# The DOI currently resolves to an earlier archived edition, not to v40.1.
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25565265"
-    description: "Earlier archived snapshot, not v40.1"
+    value: "10.5281/zenodo.25591132"
+    description: "Version DOI, v40.1"
+  - type: doi
+    value: "10.5281/zenodo.25565264"
+    description: "Concept DOI, resolves to the latest archived edition"
 license:
   - Apache-2.0
   - CC-BY-4.0

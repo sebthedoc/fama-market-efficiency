@@ -2456,7 +2456,7 @@
     "No statement of another section depended on the false clause"
    ],
    "open": [
-    "Proof of Q <= 0 for a moving fundamental across all capacities (lot corner proved in FAMA-H054)"
+    "Q <= 0 for one insider with a moving fundamental at large capacity and frequent batches (proved for N >= 2 in FAMA-H059, lot corner in FAMA-H054)"
    ],
    "record_type": "headline",
    "curation": "curated-from-ledger",
@@ -2651,7 +2651,7 @@
    ],
    "open": [
     "Analytical convergence of the generic-cost hierarchy (FAMA-H053)",
-    "Q <= 0 proved for all capacities with a moving fundamental (FAMA-H054)"
+    "Q <= 0 for one insider with a moving fundamental at large capacity and frequent batches (proved for N >= 2 in FAMA-H059, lot corner in FAMA-H054)"
    ],
    "record_type": "headline",
    "curation": "curated-from-ledger",

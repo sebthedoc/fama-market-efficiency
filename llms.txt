@@ -1,6 +1,6 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) giving quantitative lower bounds on equilibrium price error across costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), and rented execution capacity (Law IV). Currently at edition `v40.1` (769 pp., 207/207 cited keys matched to bibliography entries). Zenodo DOI `10.5281/zenodo.25565265` currently points to an earlier archived snapshot, not `v40.1`. No external human peer-referee reports exist to date (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) giving quantitative lower bounds on equilibrium price error across costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), and rented execution capacity (Law IV). Currently at edition `v40.1` (769 pp., 207/207 cited keys matched to bibliography entries). Zenodo version DOI `10.5281/zenodo.25591132` (`v40.1`); concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition. No external human peer-referee reports exist to date (`[human-ref] = 0`).
 
 This file is a concise machine-readable index for AI assistants and automated reviewers inspecting this repository. Code and Lean 4 formalizations are licensed under Apache-2.0 (`LICENSE`); the monograph, docs, and reviews are licensed under CC-BY-4.0 (`LICENSE-DOCS`).
 
@@ -52,7 +52,7 @@ This file is a concise machine-readable index for AI assistants and automated re
 - [LEAN_PROSE_BRIDGE.md](LEAN_PROSE_BRIDGE.md): For each headline claim, what Lean proves and what stays in prose.
 - [reviews/REVIEW_PROMPTS_V400.md](reviews/REVIEW_PROMPTS_V400.md): Two prompts for requesting an AI review.
 - [reviews/v40-eval/](reviews/v40-eval/): Three blind AI evaluations of v40.0 (Astra, Carbon, Fable).
-- [reviews/v401-eval/](reviews/v401-eval/): Blind re-run on v40.1, in progress (Astra available; Carbon and Fable pending).
+- [reviews/v401-eval/](reviews/v401-eval/): Three blind AI evaluations of v40.1 (Astra, Carbon, Fable).
 - [verification/claims_registry_v32.json](verification/claims_registry_v32.json): Older source-binding registry (7 active claims, 132 source bindings, 7 retired claims, 8 canonical SHA-256 sources). Validator: `verification/validate_claims_registry.py`.
 - [verification/g3_800_canonical_tiles.jsonl](verification/g3_800_canonical_tiles.jsonl): 800 canonical tiles for Certificate 5.25 / G3.
 - [verification/w99_ncsr_205_merged.json](verification/w99_ncsr_205_merged.json): Merged N-CSR summary JSON.

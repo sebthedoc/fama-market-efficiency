@@ -1,6 +1,6 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565265.svg)](https://doi.org/10.5281/zenodo.25565265)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565264.svg)](https://doi.org/10.5281/zenodo.25565264)
 
 **From Hypothesis to Quantitative Theory**
 
@@ -15,12 +15,10 @@ That residual error persists for structural reasons, not because markets are slo
 - **Download:** [`monograph/the-price-of-being-right-v40.1.pdf`](monograph/the-price-of-being-right-v40.1.pdf) (4,955,305 bytes)
 - **SHA-256:** `cb0e6a4b839f845c0b5da7f410957fa09d0913d091518017a95be9c13f945615`
 - **Repository:** [github.com/sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right)
-- **Zenodo DOI:** [`10.5281/zenodo.25565265`](https://doi.org/10.5281/zenodo.25565265)
+- **Zenodo DOI:** version [`10.5281/zenodo.25591132`](https://doi.org/10.5281/zenodo.25591132) (`v40.1`); concept [`10.5281/zenodo.25565264`](https://doi.org/10.5281/zenodo.25565264) (latest archived edition)
 - **Companion site:** [sebthedoc.github.io/the-price-of-being-right](https://sebthedoc.github.io/the-price-of-being-right/) (tracker-free; source in [`docs/`](docs/))
 - **References:** 207/207 cited keys verified to match one bibliography entry each.
 - **Source and claims:** [LaTeX source](monograph/src/) · [`llms.txt`](llms.txt) · [`claims_v400.json`](claims_v400.json) (61 headline, 681 statement and 30 open-problem records) · [`LEAN_PROSE_BRIDGE.md`](LEAN_PROSE_BRIDGE.md)
-
-> **Zenodo DOI notice:** DOI [`10.5281/zenodo.25565265`](https://doi.org/10.5281/zenodo.25565265) currently resolves to an earlier archived snapshot, not `v40.1`. Until a new Zenodo version is deposited for `v40.1`, verify the edition and SHA-256 digests directly against the GitHub Release and [`MANIFEST_V400_PUBLIC.json`](MANIFEST_V400_PUBLIC.json).
 
 > **New in `v40.0` (Ledger L).**
 > 1. **Round trips with a moving fundamental (Section 7.15, Theorem 7.84).** With `N >= 2` insiders there are no profitable round trips on any transition solution, for all primitives: the capacity cap of `v39.0` is removed. With `N = 1` this is proved only in explicit ranges, and the older gap certificate fails on a computed solution (floating point).
