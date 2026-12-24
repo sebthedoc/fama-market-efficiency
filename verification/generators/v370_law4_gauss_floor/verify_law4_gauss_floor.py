@@ -15,6 +15,9 @@ Usage:  python3 verify_law4_gauss_floor.py            (A-D, then E)
         python3 verify_law4_gauss_floor.py --skipsim  (A-D only)
         python3 verify_law4_gauss_floor.py --quicksim (short E, for a smoke test)
 """
+import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
 import sys, math, time
 import numpy as np
 from scipy import integrate, optimize, sparse

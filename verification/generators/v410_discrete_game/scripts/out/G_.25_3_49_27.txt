@@ -1,0 +1,4 @@
+time: command terminated abnormally
+real 110.12
+user 34.30
+sys 0.18

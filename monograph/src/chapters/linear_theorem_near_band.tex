@@ -1,0 +1,191 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\section[The linear theorem near the hidden band]{The linear theorem near the hidden band}\label{fh:sec}
+
+\subsection{Results}
+
+Section~\ref{fg:sec:lin} linearised the equilibrium conditions at $a=0$ in the initial law and left a discrepancy about the edges. The units are $\Sigma=\sz=1$, and $L=L(\vk)$, $q=r(L-\vk)$ as there.
+\begin{enumerate}[label=(\alph*)]
+\item With the edge values of the belief held at zero the edges are exactly differences of nondecreasing processes, as the formal edge condition says (Theorem~\ref{fh:thm:fixed}). We therefore read the part proportional to $dQ$ in Numerical result~\ref{fg:num:lin} as a boundary layer of the truncation; the numbers support this (Section~\ref{fh:sec:edge}), but it is not proved for the schemes. For the solution of Theorem~\ref{fh:thm:lin}, whose edge values are only square integrable in time, finite variation of the edges is not shown.
+\item The natural unknowns are impact and forecast, in a mean square norm. In it the linearised equilibrium problem is coercive if $rL^2\le1$, so its weak form has exactly one solution for each first-order change of the initial law (Theorem~\ref{fh:thm:lin}). Section~\ref{fh:sec:decay} states the estimate that decay needs. For small $rL^2$ it is proved in Theorem~\ref{gh:thm:decay}.
+\item Tilted uniform laws give hidden profiles, but the tilt cannot move with the flow, and with a fixed tilt $\theta\ne0$ none is an equilibrium (Theorem~\ref{fh:thm:tilt}(i) and Proposition~\ref{fg:prop:exp}).
+\end{enumerate}
+The theorem in (b) is about the linear problem. It does not give an equilibrium of the game.
+
+\subsection{The edges}\label{fh:sec:edge}
+
+\begin{theorem}[edge values held fixed]\label{fh:thm:fixed}
+Let $Q$ be a Brownian motion, and let $k$ solve $dk=k''dt+k'dQ$ on $(-L,L)$ with $k(\pm L)=0$ and bounded $k_0$. Let $b^+_t/(2L)$ and $-b^-_t/(2L)$ be the net mass lost through $L$ and through $-L$ up to $t$, counted with the sign of $k$. Then $b^\pm$ are continuous and each is the difference of two nondecreasing processes, so they have no part proportional to $dQ$. For $0<s_0\le s<s+h\le T$
+\begin{equation}\label{fh:eq:h74}
+ \E\,(b^\pm_{s+h}-b^\pm_s)^2\le C(s_0,T,L)\,\sup|k_0|^2\,h^{7/4}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $k_0\ge0$, $k_t(z)\,dz$ is the law, given $Q$, of $Y_t-Q_t$ on survival, where $Y$ is a Brownian motion independent of $Q$, with initial density $k_0$ and killed when $Y-Q$ leaves $(-L,L)$. This is \eqref{fg:eq:lin} in the fixed frame, where it is $\partial_t\pi=\frac12\pi''$ between the moving edges. The loss at an edge is the conditional probability of having been killed there, which is nondecreasing, and continuous because $Y-Q$ given $Q$ hits the edge at a time without atoms. Linearity gives the first claim.
+
+For \eqref{fh:eq:h74} take two such particles $Y^1,Y^2$, independent given $Q$. The second moment of the loss in $(s,s+h]$ is the probability that both are killed at the edge in that time. Their distances $x=(x_1,x_2)$ from the edge form a Brownian motion with covariance matrix $\bigl(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\bigr)$. After a linear map that makes it a standard one, the quadrant becomes a wedge of angle $\frac{2\pi}3$, whose positive harmonic function with zero boundary values grows like $|x|^{3/2}$. So the density at time $s\ge s_0$ of both being alive is at most $C|x|^{3/2}$ near the corner, and both are killed within $h$ with a probability of at most $Ce^{-c|x|^2/h}$. The integral of the product is $Ch^{7/4}$.
+\end{proof}
+
+The reason for the result is a cancellation. Near an edge at which $k$ has the value $m$, transport by $dQ$ moves the mass $m\,dQ$ across a fixed line, and the edge moves by the same amount. If $k$ inside does not match its edge value, the mass in the layer between them is moved by $dQ$ too, and is lost through the edge in the short time in which the layer is crossed. In the exact system this time is positive and the loss is smooth in the sense of \eqref{fh:eq:h74}. In a truncation at $n$ modes the layer has width of order $1/n$ and is crossed in a time of order $n^{-2}$; if the correction is made at once, the loss appears as a term with $dQ$.
+
+\begin{numresult}\label{fh:num:edge}
+Floating point, $r=1$, $\vk=0.5$.
+
+(i) \emph{Cosine scheme of Section~\ref{fg:sec:lin}.} The coefficient of $dQ$ in the common shift, for the mean state that starts from $L^{-1/2}\cos(\pi z/L)$. This function does not match the edge values.
+\begin{center}\small
+\begin{tabular}{rccccc|c}
+$n$ & $t=0$ & $0.001$ & $0.01$ & $0.05$ & $0.2$ & width mode, $o=1$\\\hline
+10 & $-0.842$ & $-0.780$ & $-0.403$ & $0.002$ & $0.105$ & $0.226$\\
+20 & $-0.884$ & $-0.696$ & $-0.175$ & $0.006$ & $0.040$ & $0.083$\\
+30 & $-0.883$ & $-0.559$ & $-0.101$ & $0.005$ & $0.024$ & $0.049$
+\end{tabular}
+\end{center}
+The figures reported before are those at $t=0$. At each fixed later time shown up to $0.01$ the coefficient falls as $n$ grows, and for the slowest mode, which matches the edge values, it falls faster than $1/n$.
+
+(ii) \emph{Exact test.} The linearised tilt, $k=z/(2L)$, $\hat x=1$, $\lambda_1=0$, has $k$ constant in time and edges that move at the speed $-1$ (Section~\ref{fh:sec:tilt}). Both schemes reproduce the drift to rounding. The error of the $dQ$ terms of $k$, that is, of the projected derivative of the truncated $k$ against $\hat x/(2L)$, is $0.083,0.063,0.046$ in $L^2$ of the band for cosines and $0.110,0.085,0.063$ in the norm of $H^{-1}$ for sines, with $n=10,20,40$. The $dQ$ part of the half-width, which is $-L$ times the integral of this error over the band, is $0.576$, $0.623$, $0.652$ for sines and does not tend to zero. We read this as the same layer; it is not proved.
+
+(iii) \emph{Independent scheme.} Here $k$ is given by its moments against $\sin(j\pi(z+L)/2L)$. The edge values are the controls, and the edges are found from mass and price, without the flux. No cost is added. The rate at which the width returns:
+\begin{center}\small
+\begin{tabular}{rrccc}
+$r$ & $\vk$ & sines, $n=8/16/24$ & cosines, extrapolated & rate \eqref{fg:eq:m}\\\hline
+$1$ & 0.5 & 1.572 / 1.671 / 1.704 & 1.77 & 1.31\\
+$0.1$ & 0.1 & 0.565 / 0.582 / 0.589 & 0.603 & 0.570\\
+$0.01$ & 0.02 & 0.1628 / 0.1607 / 0.1606 & 0.162 & 0.159\\
+$0.001$ & 0.001124 & 0.0921 / 0.0733 / 0.0684 & 0.0632 & 0.0627
+\end{tabular}
+\end{center}
+At the largest $n$ the sines differ from the extrapolated cosines by 1 to 8 per cent. The second moment decays in all runs.
+\end{numresult}
+
+\subsection{The norm and the linear theorem}
+
+\emph{Unknowns.} The controls are the perturbations of impact and of the forecast, $u=(\lambda_1,\hat x)$, adapted to $\FQ$, with $\|u\|^2=\E\int_0^\infty e^{-rt}(\lambda_1^2+\hat x^2)\,dt<\infty$. They fix the edge values $k(\pm L)=\frac12(\sigma\pm\hat x)$, $\sigma=(\lambda_1-o/L)/L$. The state is $k$, with the price $d\zeta=\lambda_1dQ-\hat x\,dt$. The edges are
+\[
+ o=-L\int k\,dz,\qquad c=\zeta-K,\quad K=\int zk\,dz,\qquad b^\pm=c\pm o .
+\]
+So mass and price give the edges, and no trace of $k'$ is needed. With edge values in mean square $k$ is the solution in the weak sense, tested against functions that vanish at $\pm L$. Let $\mathcal D=\langle k,(-\partial^2)^{-1}k\rangle$, with zero values at $\pm L$: this is the norm of $H^{-1}$.
+
+\emph{The equation.} Multiply \eqref{fg:eq:back} by the state $(k',b'^\pm)$ of a second control $u'$ that starts from zero. For smooth solutions the terms at the edges combine to \eqref{fh:eq:weak}, up to the term $-\frac1{2L}\E\int e^{-rt}\hat x'\int C\,dz\,dt$, which comes from the bracket of $C\,dQ$ with $-\frac{\hat x'}{2L}dQ$. This term is zero: with $dM'=\hat x'dQ$, $M'_0=0$, the drift of $e^{-rt}M'\int w_1dz$ is $e^{-rt}\bigl(M'[C-w_1']+\hat x'\int C\,dz\bigr)$, where $[f]=f(L)-f(-L)$, and $[C-w_1']=0$ since $C-w_1'=\zeta$ at both edges. So
+\begin{equation}\label{fh:eq:weak}
+ a(s,s'):=\E\int_0^\infty e^{-rt}\Bigl[\hat x'\,\zeta+\frac q{2L}\bigl(b^+b'^++b^-b'^-\bigr)\Bigr]dt=0\qquad\text{for all }u',
+\end{equation}
+where $s$ is the state of $u$. Conversely, let $w_1$ be smooth and satisfy the equation in \eqref{fg:eq:back} and smooth fit. Then \eqref{fh:eq:weak} for all $u'$ gives both conditions of indifference, since the edge values of $k'$ can be prescribed freely by $u'$: equal values at the two edges, with $\hat x'=0$, show that $C-w_1'-\zeta$ is the same at both, and unequal values that it is zero. We call $u$ a \emph{solution of the linearised problem} if \eqref{fh:eq:weak} holds. This is the weak form of indifference and smooth fit at the edges. It contains the filter, indifference and smooth fit to first order. It does not contain the inequalities of the trader's problem inside and outside the band, nor values on flows whose law is singular to that of a Brownian motion.
+
+\begin{lemma}[identities]\label{fh:lem:id}
+Let $L=1$, $j=\frac13\int(z^3-z)k$, $m=\int(1-z^2)k$, $y=K-\frac13\hat x$, $M=m+\frac23o$. Then
+\begin{gather*}
+ dm=2\lambda_1dt+2y\,dQ,\qquad dj=2y\,dt+M\,dQ,\qquad d\zeta=\lambda_1dQ-3(K-y)\,dt,\\
+ d\mathcal D=\Bigl(-\int k^2+\tfrac16\hat x^2+\tfrac12o^2-o\lambda_1\Bigr)dt+dN,
+\end{gather*}
+$N$ a martingale, and $\mathcal D\ge\frac38m^2$.
+\end{lemma}
+\begin{proof}
+For $g(\pm1)=0$, $d\int gk=\bigl(-[g'k]+\int g''k\bigr)dt-\bigl(\int g'k+\frac{\hat x}2\int g\bigr)dQ$. Insert $g=1-z^2$ and $g=\frac13(z^3-z)$ with $[zk]=\sigma=\lambda_1-o$, $[k]=\hat x$, $\int k=-o$. For $\mathcal D$ let $-\psi''=k$, $\psi(\pm1)=0$. The drift is $2\int k''\psi$ in the weak sense plus the bracket of the noise $k'-\frac12\hat x$. Here
+$2\int k''\psi=-2[\psi'k]-2\int k^2$ with $\psi'(\pm1)=-\frac12(K\mp o)$, which gives $K\hat x-o\sigma-2\int k^2$. The bracket is $\int(k+\frac12o-\frac12\hat xz)^2=\int k^2-\frac12o^2-\hat xK+\frac16\hat x^2$. The last claim is the Cauchy inequality, as $m=2\langle1,(-\partial^2)^{-1}k\rangle$ and $\langle1,(-\partial^2)^{-1}1\rangle=\frac23$.
+\end{proof}
+
+No flux at the edges enters these identities; this is what makes the norm work.
+
+\begin{theorem}[the linear problem]\label{fh:thm:lin}
+Let $rL^2\le1$ (in general units $rL^2\le\Sigma$). There is $\alpha>0$ such that $a(s,s)\ge\alpha\|u\|^2$ for every control $u$ whose state $s$ starts from zero. For all initial data $(k_0,\zeta_0)$, measurable at time $0$, with $\E(\mathcal D_0+\zeta_0^2)<\infty$ the linearised problem has exactly one solution, and $\|u\|^2+\E\int e^{-rt}\bigl(\int k^2+|b|^2+\zeta^2\bigr)dt\le C\,\E(\mathcal D_0+\zeta_0^2)$. For $k_0\in L^2$ the edges at time $0$ are given by $o_0=-L\int k_0$ and $c_0=\zeta_0-\int zk_0$. If $z$ is measured from the Bayesian price at time $0$, then $\zeta_0=0$.
+\end{theorem}
+
+\emph{In plain words.} Start from the exact equilibrium with the hidden band and disturb the initial belief a little. To first order, the disturbances of the impact, of the public forecast, of the belief and of the edges satisfy a linear problem. The theorem says that this problem, in a weak form, has exactly one solution of finite size when announcements are rare enough compared with the time the value needs to cross the band. The size is measured in mean square with discounting. The result does not show that the disturbed game has an equilibrium: the terms of second order are left out, and so are the trader's inequalities away from the edges.
+
+\begin{proof}
+Scale to $L=1$.
+
+\emph{The state is bounded by the control.} Integrate $e^{-rt}\mathcal D$. By Lemma~\ref{fh:lem:id}, with $\tilde k=k+\frac12o$,
+\[
+ \E\int e^{-rt}\Bigl(\int\tilde k^2+r\mathcal D\Bigr)dt\le\E\mathcal D_0+\E\int e^{-rt}\bigl(\tfrac16\hat x^2-o\lambda_1\bigr)dt .
+\]
+As $o=\frac32(M-m)$, $M=-\int(z^2-\frac13)\tilde k$ and $m^2\le\frac83\mathcal D$, $o^2$ is at most $C(\int\tilde k^2+\mathcal D)$, and the last term is absorbed. The equation for $\zeta$ gives $\E\int e^{-rt}\zeta^2\le C(\|u\|^2+\E\zeta_0^2)$.
+
+\emph{The state exists.} It exists and is unique for every $u$ with $\|u\|<\infty$, among states with $\E\int e^{-rt}\int k^2dt<\infty$. Project the weak equation, with edge values $\frac12(\lambda_1+\int k\pm\hat x)$, on the first $n$ eigenfunctions of $-\partial^2$ with zero values at $\pm1$. This is a linear equation in $\R^n$. The projection commutes with $(-\partial^2)^{-1}$ and does not increase the bracket, so the drift of $\mathcal D$ is at most that in Lemma~\ref{fh:lem:id}, and the projected states obey the same bound. The equation is linear, so their weak limits solve it. Conversely, let $k$ be any solution in this space. For its first $n$ coefficients the drift of $\mathcal D$ is that of Lemma~\ref{fh:lem:id} up to terms that vanish as $n\to\infty$, since the projections of $k$ converge in mean square. So Lemma~\ref{fh:lem:id} and the bound hold for $k$. Applied to the difference of two solutions, whose control and initial value are zero, the bound gives uniqueness. So $a$ is a bounded bilinear form in $u,u'$.
+
+\emph{Coercivity.} Let the state start from zero. From $d\zeta^2$ we have $2\E\int e^{-rt}\hat x\zeta=\E\int e^{-rt}(\lambda_1^2-r\zeta^2)$. With $q/L=rY$, $Y=\tanh(\sqrt r)/\sqrt r$,
+\[
+ 2a(s,s)=\E\int_0^\infty e^{-rt}\bigl[\lambda_1^2-r\zeta^2+2rY\bigl(o^2+(\zeta-K)^2\bigr)\bigr]dt .
+\]
+$Y$ decreases in $r$ and $2Y\ge1.52$ for $r\le1$. So we may replace $2rY$ by $\beta=\frac{51}{50}r$. Let $\eta=\zeta-\frac32j$; then $d\eta=-3K\,dt+(\lambda_1-\frac32M)\,dQ$. Put
+\[
+ \Phi=\beta\Bigl(-\tfrac13\eta^2+g\,m^2-\tau\,\mathcal D\Bigr),\qquad\tau=\tfrac{11}{25},\quad g=\tfrac38\tau+\epsilon,\quad\epsilon=\tfrac{17}{200}.
+\]
+As $\Phi_0=0$ and $\E e^{-rt}|\Phi_t|$ is integrable, $\E\int e^{-rt}(d\Phi-r\Phi\,dt)=0$, and we may add this to $2a$. By Lemma~\ref{fh:lem:id} the integrand is then at least $\beta$ times the sum of an odd form
+\[
+ \bigl(1-\tfrac{50}{51}\bigr)\zeta^2+K^2-3Kj+\tau\!\int\!k_{\rm odd}^2-\tfrac32\tau(K-y)^2+4gy^2
+\]
+and an even form
+\[
+ \tfrac{50}{51r}\lambda_1^2-\tfrac13\bigl(\lambda_1-\tfrac32M\bigr)^2+4g\lambda_1m+\tau o\lambda_1+o^2-r\epsilon\,m^2+\tau\!\int\!k_{\rm even}^2-\tfrac\tau2o^2 .
+\]
+Here the terms $-2\zeta K$ of the cost and $2\zeta K$ of $\Phi$ cancel, $\frac r3\eta^2\ge0$ was dropped, and $-rgm^2+r\tau\mathcal D\ge-r\epsilon m^2$ was used. Decompose $j=-\frac2{15}K+j_\perp$ along $z$. By orthogonality $\int k_{\rm odd}^2\ge\frac32K^2+\frac{1575}8j_\perp^2$ and $\int k_{\rm even}^2\ge\frac12o^2+\frac{45}8M^2$. So the two forms are bounded below by those with the matrices, in $(\zeta,K,j_\perp,y)$ and $(\lambda_1,M,o)$,
+\[
+\begin{pmatrix}\frac1{51}&&&\\&\frac75&-\frac32&\frac32\tau\\&-\frac32&\frac{1575}8\tau&0\\&\frac32\tau&0&4\epsilon\end{pmatrix},\qquad
+\begin{pmatrix}\frac{50}{51r}-\frac13&\frac{1+4g}2&\frac\tau2-\frac{4g}3\\\cdot&\frac{45}8\tau-\frac34-r\epsilon&\frac23r\epsilon\\\cdot&\cdot&1-\frac49r\epsilon\end{pmatrix}.
+\]
+The second decreases in $r$ as a quadratic form, so $r=1$ is the worst case. The leading minors are $\frac1{51},\frac7{255},\frac{1587}{680},\frac{18231}{340000}$ and, at $r=1$, $\frac{11}{17},\frac{26}{425},\frac{875093}{38250000}$. All are positive, so both matrices are positive definite. Since $\hat x=3(K-y)$, the sum controls $\lambda_1^2+\hat x^2$.
+
+\emph{Existence and uniqueness.} The state is the sum of the state of $u$ from zero and that of the initial data with zero control, for which $\zeta=\zeta_0$ at all times. The second is bounded as above, so it adds a bounded linear functional of $u'$ to \eqref{fh:eq:weak}. The Lax--Milgram theorem gives exactly one $u$.
+\end{proof}
+
+\begin{remark}\label{fh:rem:lin}
+(i) The bound $rL^2\le1$ comes from this choice of $\Phi$. In terms of the charge the condition is $\vk\sqrt{r/\Sigma}\le1-\tanh1\approx0.238$. It covers small charges, since $rL^2\to0$ as $\vk\to0$. It excludes the case $r=1$, $\vk=0.5$ of the tables, where $rL^2=1.91$; there the numerical solution shows no sign of failure.
+
+(ii) $\alpha$ depends on $r$. In the argument it is of order $r$ as $r\to0$ with $L$ fixed.
+
+(iii) Equation \eqref{fh:eq:weak} was derived from \eqref{fg:eq:back} for smooth solutions. That the solution $u$ yields values $w_1$ for which \eqref{fg:eq:back} holds with traces at the edges is not shown.
+\end{remark}
+
+\subsection{Decay: the missing estimate}\label{fh:sec:decay}
+
+Theorem~\ref{fh:thm:lin} bounds the solution with the weight $e^{-rt}$. That excludes growth of the second moments at the rate $r$ or faster in the mean. It does not give decay. By uniqueness the solution started at a later time continues the first one, so it is a linear feedback of the state. Decay, up to a common shift of price and band, would follow from
+\begin{equation}\label{fh:eq:missing}
+ \E\int_0^\infty\bigl(\lambda_1^2+\hat x^2+o^2+(c-\zeta)^2+\mathcal D\bigr)dt\le C\,\E\mathcal D_0
+\end{equation}
+without the weight; a common shift, that is, $\zeta_0$, does not enter the left side. For a linear Markov feedback a bound of this kind implies exponential decay in mean square. For small $rL^2$ it is proved in Theorem~\ref{gh:thm:decay}, with $C$ depending on $r$; in general we do not have it. The numerical schemes satisfy it in every case computed, with a rate of about $3\sqrt r/L$ in the mean for small $r$, which is much larger than $r$. The coercive form cannot give it as it stands, since \eqref{fh:eq:weak} carries the discount and test states cannot be reweighted in time.
+
+\subsection{Tilted uniform laws}\label{fh:sec:tilt}
+
+Let $e_0$ have the density $c\,e^{\theta e}$ on $[\alpha,\beta]$, $\alpha<0<\beta$, with mean zero, let the price be $p_0+Q_t-\theta t$, and let $e$ be reflected at $\alpha$ and $\beta$. Then $e_t$ is independent of $\FQ_t$ with its initial law, by Proposition~\ref{fg:prop:exp}. This is a hidden profile with constant impact and public forecast $\hat x=\theta$. It solves \eqref{fg:eq:belief} with $h=c\,e^{\theta^2t+\theta z}$ and $db^\pm=-\theta\,dt$.
+
+\begin{theorem}\label{fh:thm:tilt}
+\begin{enumerate}[label=(\roman*)]
+\item Let the order be as in Theorem~\ref{fv:thm:learn} with $a=0$, let all trade take place at public, continuous edges, and let the belief at each time have the density $c_te^{\theta_tv}$ between them, with $\theta$ a continuous process. Then $\theta$ is constant in time.
+\item Let $\theta\ne0$. Suppose the best reply to the price rule $p_0+Q_t-\theta t$ is reflection of $e$ in a band $[\alpha,\beta]$ with a value that is $C^2$. Then $\alpha+\beta$ has the sign of $\theta$. The mean of the law $c\,e^{\theta e}$ on $[\alpha,\beta]$ is then not zero, so the tilted profile is not an equilibrium.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) On an open set of types that wait, \eqref{fv:eq:filter} reads $d\pi=\frac12\pi''dt-\hat x\,\pi\,(dQ-\hat x\,dt)$, so $\pi$ is a public factor times a solution $f$ of $\partial_tf=\frac12f''$, without noise. So on such a set and for a short time $\log f$ has the form $\theta_tv+\text{(function of }t)$ and solves $\partial_t\log f=\frac12(\log f)''+\frac12((\log f)')^2=\frac12\theta_t^2$, which does not depend on $v$. Hence $\theta$ does not change.
+
+(ii) Let $\theta>0$. Along any order $de=dW-dB-dX+\theta\,dt$, so $v=w'$ satisfies $v''+\theta v'-rv=0$ on $[\alpha,\beta]$, $v(\beta)=\beta-\vk$, $v(\alpha)=\alpha+\vk$ and $v'=1$ at both edges. Multiply by $2v'$ and integrate:
+\[
+ r\bigl[(\beta-\vk)^2-(\alpha+\vk)^2\bigr]=2\theta\int_\alpha^\beta v'^2de>0 .
+\]
+If $\beta<\vk$, then $v(\beta)<0$ and $v(\beta)<-|v(\alpha)|\le v(\alpha)$. As $v'=1$ at both ends, $v$ has an interior minimum with a negative value, where $v''=rv<0$, a contradiction. $\beta=\vk$ is excluded by the inequality. So $\beta>\vk$ and $\beta-\vk>|\alpha+\vk|\ge-\alpha-\vk$, that is, $\alpha+\beta>0$. With $\theta>0$ and $\alpha+\beta\ge0$ the mean of $c\,e^{\theta e}$ is larger than the midpoint, hence positive. $\theta<0$ follows by reflection.
+\end{proof}
+
+Proposition~\ref{fg:prop:exp} constructs the best reply and shows that the assumption in (ii) holds for all $r,\vk,\theta$; the identity here gives the sign without the explicit solution.
+
+\begin{remark}\label{fh:rem:family}
+(i) \emph{The parameters of a finite-dimensional family are frozen.} The argument in (i) is general. While types wait, the flow acts on the belief only through a public factor and through the edges. If the belief is $u_t(v)=\sum_ic_ie^{\theta_iv+\theta_i^2t/2}$ up to a factor, the $\theta_i$ and the ratios of the $c_i$ are frozen. For $\cosh$ this gives $\cosh(\theta(v-v_0))$ with a centre $v_0$ that does not move with the price. The edges can react, by $d\beta^\pm=dQ-\partial_v\log u_t(\beta^\pm)\,dt$, and with these edges \eqref{fg:eq:belief} is solved (a formal verification). So there are explicit profiles with moving edges, impact that reacts to the flow, and a belief of fixed form.
+
+(ii) \emph{They do not tend to the matched band (formal).} $\partial_v\log u$ increases in $v$ for a sum of exponentials, so the width of such a band never grows. When the band is far from $v_0$ the belief is close to a single tilt. A uniform law as limit, as in the numerical solution of the linear problem, needs edges that add new mass with a density of their own choice. This is the flux without a rate, and it is what these families lack. We have not proved that no sum of exponentials gives an equilibrium; only single tilts are excluded.
+\end{remark}
+
+\begin{numresult}\label{fh:num:tilt}
+Floating point. Edges of the best reply in Theorem~\ref{fh:thm:tilt}(ii), solved from its four conditions. For $r=1$, $\vk=0.5$ and $\theta=0.1,0.2,0.4,0.8$ the centre of the band is $0.068$, $0.135$, $0.271$, $0.544$. A band of the same width in which the tilted law has mean zero has the centre $-0.064$, $-0.127$, $-0.251$, $-0.486$.
+\end{numresult}
+
+\subsection{Open}
+\begin{enumerate}[label=(H\arabic*)]
+\item Estimate \eqref{fh:eq:missing} when $rL^2$ is not small, and coercivity for $rL^2>1$.
+\item The step from the linear to the nonlinear problem. The noise $k'dQ$ loses a derivative, and the edges enter the domain of $k$; the norm of Theorem~\ref{fh:thm:lin} controls edges and impact only in mean square.
+\item The Gaussian game, with mean reversion as a source in the density.
+\end{enumerate}
+\par\endgroup

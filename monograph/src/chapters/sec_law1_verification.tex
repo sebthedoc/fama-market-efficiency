@@ -191,6 +191,9 @@ The optimal wealth process is unique, and \(\pi^*\) is unique up to
 \(dt\otimes dP\)-null sets.
 \end{theorem}
 
+\paragraph{Remark (in words).}
+The exponential quadratic formulas are the true value functions on every finite schedule of access, under two inequalities that are automatic when risk aversion exceeds one. A state price density built from the candidate makes every wealth process a supermartingale and the candidate wealth a martingale, so no strategy does better. No integrability is imposed on strategies beyond a finite square integral. Stopping rules for buying access, consumption and several assets are not covered.
+
 \begin{proof}
 Write \(f=f^{\mathcal A}\) and \(c_*=c\) on \(\mathcal A\), \(c_*=0\) off
 it. Define \(\zeta\) with \(\zeta_{0-}=1\) by
@@ -380,6 +383,9 @@ For \(P\ne q\) equality holds exactly when \(P=q(\cdot\mid\{i\}^c)\) for
 a state with \(q_i=m\).
 \end{theorem}
 
+\paragraph{Remark (in words).}
+On every finite state space, relative entropy is at most a constant times the chi-square divergence, and the constant is the one given by the report that excludes a least likely state. At a maximiser all positive likelihood ratios but possibly one are equal, and a single scalar function then has the right sign. It improves the classical bound with constant one only through the smallest prior probability; it gives nothing uniform over priors.
+
 \begin{proof}
 Put \(L=L(m)\) and \(F(P)=\KL-L\chi^2\). Since \(\sum q_i(\ell_i-1)=0\),
 \begin{equation}\label{lv:eq:k}
@@ -534,7 +540,9 @@ likelihood-ratio bounds \citep[Theorem~28]{sasonverdu2016}
 \citep{binette2019}, sharp relative-entropy bounds under ordered
 \(\chi^2\) constraints \citep{sason2026}, and the distinct two-point
 logarithmic Sobolev constant \((1-2p)/\log((1-p)/p)\) for entropy against
-a Dirichlet form \citep{diaconissaloffcoste1996}; the sharp constant
+a Dirichlet form \citep{diaconissaloffcoste1996}; the joint range of two \(f\)-divergences over all pairs of distributions
+\citep{harremoesvajda2011}, which for this pair yields the constant~\(1\)
+and carries no information on the minimal reference mass; the sharp constant
 \(L(q_{\min})=-(1-q_{\min})\log(1-q_{\min})/q_{\min}\) for
 \(\KL\le L(q_{\min})\chi^2\) was not found in that search.
 \par\endgroup

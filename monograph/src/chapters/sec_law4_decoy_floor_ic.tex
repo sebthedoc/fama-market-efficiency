@@ -55,9 +55,7 @@ Inside the class of two-world profiles the likelihood budget obeys an
 exact identity (Proposition~\ref{df:prop:acct}), and for deterministic
 push schedules these give a lower bound of the same order
 $1/\lambda$ as the construction
-(Proposition~\ref{df:prop:family}). A lower bound of the form
-$V\ge cF/\ln^m(1/F)$ for all profiles is not proved; the missing step is
-stated in Remark~\ref{df:rem:missing}.
+(Proposition~\ref{df:prop:family}). The lower bound of this order for all profiles is Corollary~\ref{vc:cor:sharp}, proved in Section~\ref{vc:sec}; Remark~\ref{df:rem:missing} says which step the methods of this section leave out.
 \item \emph{Incentives.} No decoy profile is a best response to its own
 price rule. A price rule with a state in which the price does not react
 to orders while the error exceeds $\vk$ gives the trader an unbounded
@@ -87,7 +85,10 @@ $\gamma_0\le V_0=\Sigma/(2a)$ when $a>0$. The trader's information is a
 filtration $(\dfG_t)$ to which $\mu$, $Q$ and her private randomisation
 are adapted and in which $W$ and $B$ are Brownian motions. A
 \emph{profile} is a $\dfG$-progressive order rate $x$ with
-$\E\int_0^Hx_t^2\,dt<\infty$ for every $H$, priced by $p$. We write
+$\E\int_0^Hx_t^2\,dt<\infty$ for every $H$, priced by $p$. Its variance and
+profit are $V=\limsup_HV_H$ and $\Pi=\liminf_H\Pi_H$. An upper bound for
+this $V$ also holds for $\liminf_HV_H$, the variance of
+Section~\ref{vc:sec}, and a lower bound proved there holds for this $V$. We write
 $\hat x_t=\E[x_t\mid\FQ_t]$ and $I_t=\sz^{-1}(Q_t-\int_0^t\hat x_s\,ds)$
 for the innovation, which is an $\FQ$-Brownian motion
 \citep{fujisakikallianpurkunita1972}.
@@ -408,6 +409,16 @@ $a=0$ no bound $V\ge\underline\kappa F$ with $\underline\kappa>0$ holds
 for all privately adapted profiles.
 \end{corollary}
 
+In words: to earn a small surplus $F$ the market has to put up with an error of
+order $F/\ln(1/F)$ at most, for small $F$ less than any fixed multiple of $F$. The trader
+misleads the market in a small fraction $q$ of the cycles and earns only in
+those. Because this is rare, the market needs evidence of the size $\ln(1/q)$
+before it believes it, and until then it takes her orders for noise. Hence the
+surplus is of order $q\ln(1/q)$ and the error of order $q$. The order cannot be
+improved if $4ak\le\Sigma$ (Corollary~\ref{vc:cor:sharp}). The corollary is about a prescribed
+strategy: against the same price rule the trader would earn more by misleading
+the market in every cycle (Proposition~\ref{df:prop:fake}).
+
 \begin{proof}
 Put $E=4\vk$, $c_1=2E^2/(\Sigma\ln^22)$ and
 $T_b=T_h=T_r=T=c_1/\lambda$. Let $\lambda_0\ge8$ be so large that
@@ -486,13 +497,15 @@ $(2|u+v|-\vk)^+\le\tfrac12(4|u|-\vk)^++\tfrac12(4|v|-\vk)^+$ and, for a
 standard normal $Z$ and $c\ge0$, $\E(|Z|-c)^+\le e^{-c^2/2}$.
 \end{proof}
 
-The second inequality says that an error above $\vk$ that was below
-$\vk/4$ a time $T$ earlier has mass at most
-$2\sqrt{\Sigma T}\exp(-\vk^2/(32\Sigma T))$. No strategy, with any
+The second inequality says that if the error is at most $\vk/4$ in every
+state at some time, then a time $T$ later its mean excess over $\vk$ is at
+most $2\sqrt{\Sigma T}\exp(-\vk^2/(32\Sigma T))$. No strategy, with any
 private randomisation and any manipulation of the price, creates errors
 of size $\vk$ faster than a diffusion with variance rate $4\Sigma$ would.
-A state of probability $\pi$ in which the error exceeds $\vk$ needs a
-time of order at least $\vk^2/(\Sigma\ln(1/\pi))$ to form. The push
+If the error is at most $\vk/8$ in every state, an event of small
+probability $\pi$ on which it exceeds $\vk$ needs a time of order at least
+$\vk^2/(\Sigma\ln(1/\pi))$ to form: apply the proposition to
+$\phi(e)=(|e|-\vk/2)^+$ and use $\Pp(|e_t|>\vk)\le2\vk^{-1}\E\phi(e_t)$. The push
 decoy forms it in that time.
 
 \begin{lemma}[Gaussian coupling]\label{df:lem:coupling}
@@ -675,11 +688,12 @@ bound of the second term by the variance and a power of
 $\ln(1/V)$, uniform over profiles, is the missing step. The
 It\^o--Tanaka identity of Lemma~\ref{ca:lem:tanaka} controls the
 corresponding quantity weighted by the price impact, which is small
-exactly in the states that matter here. We therefore state the order
-$F/\ln(1/F)$ as a conjecture for the infimum over all privately adapted
-profiles; what is proved is the upper bound, the two general
-inequalities, and the lower bound of
-Proposition~\ref{df:prop:family} inside the family.
+exactly in the states that matter here. What this section proves is the
+upper bound, the two general inequalities, and the lower bound of
+Proposition~\ref{df:prop:family} inside the family. The lower bound for all
+privately adapted profiles is proved by another route in
+Section~\ref{vc:sec} (Corollary~\ref{vc:cor:sharp}, stated for
+$4ak\le\Sigma$).
 \end{remark}
 
 \begin{remark}[why a power $F^{1+\varsigma}$ is not to be expected]\label{df:rem:power}
@@ -705,7 +719,9 @@ $x'$ against $\mathfrak p$ is
 \]
 A profile $x$ with its Bayesian price rule $\mathfrak p$ is an
 \emph{equilibrium} if $J(x;\mathfrak p)\ge J(x';\mathfrak p)$ for every
-admissible $x'$. This is the equilibrium notion of the capacity game with
+strategy $x'$, that is, for every progressive order rate that is square
+integrable on bounded intervals, on any filtered space that carries $\mu$,
+$W$ and $B$ as in the setting. This is the equilibrium notion of the capacity game with
 capacity on demand: the market prices by Bayes' rule given the strategy
 it expects, and the trader, who takes the price rule as given, has no
 profitable deviation.
@@ -743,16 +759,34 @@ Theorem~\ref{df:thm:push}.
 \end{corollary}
 
 \begin{proof}
-Each of the four profiles has bounded time-averaged second moment, so
-$J(x;\mathfrak p)>-\infty$. In each of them there are intervals on which the gain is zero, no
-harvest is prescribed and no switching rule reads the order flow: the
-silent rises of the three calendar profiles, and the ramp of the
-clockless rule, whose length is deterministic and at whose end the
-counter $\zeta$ is reset. There the
-price rule does not depend on the order flow, and the error has a
-conditionally Gaussian component of positive variance, so
-$\E(|e_t|-\vk)^+>0$. For the push decoy there is a second and larger set:
-on $\mathcal W_j\cap[\theta_j,\infty)$ one has $\beta=0$ and $\eta=0$, so
+The theorem that describes each profile bounds its payoff from below, so
+$J(x;\mathfrak p)>-\infty$. Let $\mathcal Z$ be the set of times with
+$\beta_t=0$ for the burst schedule, the union of the sets
+$[jP,jP+T_R)\setminus\mathfrak B$, $j\ge1$, for the mirror decoy, the union
+of the builds and returns of the cycles $j\ge1$ without $\mathfrak B$ for
+the push decoy, and the union of the ramps for the clockless rule. The
+first three sets are deterministic. The fourth is $\FQ$-predictable: the
+length of a ramp is known when it starts. On $\mathcal Z$ the gain is zero
+and no harvest is prescribed. The price of a calendar profile is a
+functional of the integrals of $\beta\gamma$ and of $\eta$ or $\Delta_j$
+against $Q$, whose integrands vanish on $\mathcal Z$. For the clockless rule
+no switch reads $\zeta$ during a ramp, and $\zeta$ is reset at its end. So
+orders on $\mathcal Z$ change no price, at any time.
+
+It remains to see that $m>0$. In the ramps $e_t$ is $N(0,\gamma_t)$ given
+$\FQ_t$, the cycles are independent with a finite mean length, and
+$m>0$ by the renewal reward theorem. In a calendar profile let $r$ be the
+start of a rise in $\mathcal Z$ and $t$ a time in it. The order rate is zero
+on $[r,t]$, so $e_t=A+N$ with
+$N=\sqrt\Sigma\int_r^te^{-a(t-s)}dW_s$ independent of $A$. Since $N$ is
+symmetric and $u\mapsto(|u|-\vk)^+$ is even and convex,
+$\E(|e_t|-\vk)^+\ge\E(|N|-\vk)^+>0$, a function of $t-r$ alone. Complete
+rises last at least a fixed time and fill a positive share of
+$\mathcal Z$ in every cycle or period, so $m>0$.
+
+For the push decoy there is a second set, on which the error is large:
+on $\mathcal W_j\cap[\theta_j,\infty)$ in cycles with $\theta_j\ge jP+T_b$, an
+event of positive probability, one has $\beta=0$ and $\eta=0$, so
 neither $\hat Y$ nor $\ell_j$ reacts to orders, while $w_j=\tfrac12$ and
 the conditional mean of $|e|$ is at least $\tfrac12Ee^{-aT_h}>\vk$ in
 both branches of the coin: the price is too high by
@@ -770,15 +804,19 @@ noise.
 \begin{proposition}[the coin is not incentive compatible]\label{df:prop:fake}
 In the push decoy of Theorem~\ref{df:thm:push}, let $G_1$ and $G_0$ be
 the expected profits of one cycle $j\ge1$ in the decoy branch and in the
-honest branch. They do not depend on the other coins, and with
-$2\varepsilon^2<4k/\pi$:
+honest branch. They do not depend on the other coins. They depend on $j$
+through the position of the bursts in the cycle, unless $P$ is a multiple
+of the burst period; we write $G_1^{(j)}$, $G_0^{(j)}$ where this matters.
+With $2\varepsilon^2<4k/\pi$, for every $j\ge1$:
 \begin{enumerate}[label=(\roman*)]
 \item $G_0=\int_{\rm cycle}\beta\sqrt\gamma\,(\sqrt\gamma-\vk\sqrt{2/\pi})\,dt<0$;
 \item $G_1\ge M\bigl(\tfrac12Ee^{-aT_h}-\vk\bigr)\bigl(1-e^{-\lambda/8}\bigr)\bigl(T_h(1-2\Sigma h_0)-2h_0\varepsilon^2\bigr)-\rho$,
-where $\rho\to0$ as $\varepsilon\to0$ and then $h_0\to0$;
+where $\rho\to0$ as $h_0\to0$ for each fixed $\varepsilon$;
 \item the strategy that sets $c_j=1$ in every cycle and otherwise follows
-the profile has payoff $G_1/P$ against the price rule of the profile,
-while the profile has payoff $(qG_1+(1-q)G_0)/P$.
+the profile has payoff $\liminf_n(nP)^{-1}\sum_{j\le n}G_1^{(j)}$ against
+the price rule of the profile, while the profile has payoff
+$\liminf_n(nP)^{-1}\sum_{j\le n}(qG_1^{(j)}+(1-q)G_0^{(j)})$. If $P$ is a
+multiple of the burst period, these are $G_1/P$ and $(qG_1+(1-q)G_0)/P$.
 \end{enumerate}
 For the parameters of Corollary~\ref{df:cor:log} the deviation
 multiplies the profit by more than $1/q$.
@@ -797,7 +835,12 @@ decoy branch the harvest flow is
 $M\dfone\{t<\theta_j\}(r_j|\delta_j|-\vk)$ and the estimates of the proof
 of Theorem~\ref{df:thm:push} apply under $\Pp^h$ without the factor $q$;
 this is (ii). The price rule is a functional of $Q$ and does not depend
-on how the coins are drawn, so (iii) follows by averaging.
+on how the coins are drawn, so (iii) follows by averaging; the incomplete
+last cycle contributes a bounded amount. Every cycle contains a complete
+descent, so $G_0^{(j)}\le-g$ with $g>0$ independent of $j$. The payoff of
+the profile is therefore at most $q$ times the payoff of the deviation
+minus $(1-q)g/P$. It is positive for the parameters of
+Corollary~\ref{df:cor:log}, which gives the last claim.
 \end{proof}
 
 \paragraph{The coin game.} Suppose now that the market knows that the
@@ -838,10 +881,11 @@ The mechanism is the indifference condition of a mixed strategy. A rare
 decoy is profitable because it is rare. A trader who can choose when to
 fake does so more often, the market's prior rises, and the budget
 $\lambda$ shrinks until the harvest only pays for the push. What she
-earns in equilibrium is what the honest branch earns, and in the
+earns in an equilibrium of the coin game is at most what the honest branch earns, and in the
 profiles of this section the honest branch only pays for tracking. The
-same argument applies to the mirror decoy: its decoy cycles earn the
-harvest and its honest cycles do not.
+same incentive is present in the mirror decoy, whose decoy cycles earn the
+harvest and whose honest cycles do not. We do not prove a theorem for it,
+because there the error of one cycle carries over to the next.
 
 The negative sign in Theorem~\ref{df:thm:coin} is specific to the coin
 game, in which the only choice of the trader is the frequency of fake
@@ -977,15 +1021,12 @@ has the likelihood rate $g^2/(4\ln^22\,\Sigma)$ for a push of speed $g$.
 
 \subsection{What is open now}\label{df:sec:open}
 
+The order $F/\ln(1/F)$ is settled: the upper bound is
+Corollary~\ref{df:cor:log}, and the lower bound for every privately adapted
+profile is Corollary~\ref{vc:cor:sharp}, stated for $4ak\le\Sigma$. Two
+questions remain.
+
 \begin{enumerate}[label=(Q\arabic*)]
-\item \emph{The lower bound for all profiles.} Whether
-$V\ge cF/\ln(1/F)$ holds for every privately adapted profile with a
-Gaussian fundamental. The upper bound is Corollary~\ref{df:cor:log}; the
-missing estimate is the second term in Remark~\ref{df:rem:missing}. A
-bound for profiles $x_t=\varphi(\nu_t,e_t)$ that depend on the private
-state only through the current error would be a natural first case,
-since the filtering equation for the law $\nu_t$ of $e_t$ involves the
-strategy only through $\E[x_t\mid\FQ_t,e_t]$.
 \item \emph{The constant.} The value of
 $\liminf_{F\downarrow0}\ln(1/F)\,F^{-1}\inf\{V:\Pi\ge F\}$, for which the
 numerical optimum inside the push family gives about $1.8$ at the
@@ -994,13 +1035,17 @@ benchmark, and whether a combination of a mirror and a push improves it.
 demand has an equilibrium at all when the fundamental is Gaussian, and
 what its variance is. If one exists its surplus is positive and bounded
 below by an explicit constant (Section~\ref{ef:sec}); existence remains
-open. By
-Proposition~\ref{df:prop:zero} the price must react to orders in every
-state in which the error exceeds $\vk$, and
-Theorem~\ref{ca:thm:impact} then gives a linear floor whenever the
-impact is bounded below; whether the impact is bounded below in every
-equilibrium is not known. Theorem~\ref{df:thm:coin} and
+open, except for an approximate equilibrium at a small rent
+(Theorem~\ref{dx:thm:main}). By
+Proposition~\ref{df:prop:zero} there is no set of times on which the price
+is insensitive to orders and the average excess of the error over $\vk$ is
+positive. This does not bound the impact from below, and whether
+the impact is bounded below in every equilibrium is not known;
+Theorem~\ref{ca:thm:impact} would then give a linear floor under its other
+hypotheses, among them an upper bound on the impact. A positive floor
+that needs no bound on the impact is Corollary~\ref{vc:cor:stat}, for $a>0$
+and $2k<V_0$. Theorem~\ref{df:thm:coin} and
 Remark~\ref{df:rem:back} suggest that private randomisation does not
-lower the variance of an equilibrium.
+lower the variance of an equilibrium. For $a>0$ and $\mu_0\sim N(0,V_0)$, if an equilibrium exists and $k\le V_0/15$, its long-run variance is of order $k^{1/3}$ (Theorem~\ref{cr:thm:cube}).
 \end{enumerate}
 \par\endgroup

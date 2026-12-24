@@ -1,0 +1,23 @@
+ok   hidden order, L=1.57 vk: ratio in [0.183804,0.183804], V/k=1.6433
+     18/ratio, 56/ratio: 97.93017872214827 304.67166713557236
+ok   first-piece constant s_tau^2 < k/100
+dt=0.004: E Z_v=0.3281, E int G dY=0.3279, difference 0.0001 (se 0.0024)
+ok   identity (id)
+ok   E int e dS = -0.0139 (se 0.0023) with E TV(X^p)=0.139 <= E TV(X)=0.348
+ok   public exponential martingale has mean 1.0008 (se 0.0011)
+ok   step 1: surplus 0.1879 <= sigma_z E Z_v 0.3281
+ok   block bound 2.2116
+dt=0.001: E Z_v=0.3361, E int G dY=0.3381, difference -0.0020 (se 0.0024)
+ok   identity (id)
+ok   E int e dS = -0.0061 (se 0.0024) with E TV(X^p)=0.147 <= E TV(X)=0.367
+ok   public exponential martingale has mean 1.0020 (se 0.0011)
+ok   step 1: surplus 0.1975 <= sigma_z E Z_v 0.3361
+ok   block bound 2.2038
+dt=0.00025: E Z_v=0.3401, E int G dY=0.3418, difference -0.0018 (se 0.0024)
+ok   identity (id)
+ok   E int e dS = -0.0050 (se 0.0024) with E TV(X^p)=0.148 <= E TV(X)=0.372
+ok   public exponential martingale has mean 0.9998 (se 0.0011)
+ok   step 1: surplus 0.2023 <= sigma_z E Z_v 0.3401
+ok   block bound 2.2012
+ok   E int e dS extrapolated to dt=0: -0.0011 (se 0.0029); slope in sqrt(dt) -0.196
+failures: 0

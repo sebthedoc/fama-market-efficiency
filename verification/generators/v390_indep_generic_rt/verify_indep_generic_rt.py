@@ -119,7 +119,8 @@ def taskA_scan(arg):
             r, k, chi, out = eq_point(m, tau, T, 16)
         except Exception:
             continue
-        if abs(out[-1]['eps']) > 1e-10: continue
+        if abs(out[-1]['eps']) > 1e-10:
+            print(f'  scan: N={N} tau={tau} T={T:.3f} not converged, left out', flush=True); continue
         net = r['U'] - k*T - chi*tau
         if net > best[0]: best = (net, T)
     return dict(N=N, tau=tau, best=best)
@@ -227,7 +228,7 @@ def partB_algebra():
     kap = 0.99*0.99**2*th[1:]**2*lam[:-1]/(4*lam[1:])
     check('synthetic violating path fails the chain test', not chain(kap)[2])
     # (ii) one-step equivalence: rho_t <= 1 iff L_c(y_t) >= alpha^2 q c^2
-    ok = 0; nfail = 0
+    ok = 0; nfail = 0; ntest = 0
     for i in range(4000):
         N = int(rng.integers(1, 7)); q = rng.uniform(0.3, 0.9999); vt = rng.uniform(0.2, 1.0); al2 = rng.uniform(0.5, 1.0)
         y = rng.uniform(0.001, N/(N+1)*0.999); phi = 1-y; eta = y/(N*phi); r = rng.uniform(0.001, 0.999)*(1-eta)
@@ -237,9 +238,9 @@ def partB_algebra():
         yp = brentq(fn, 1e-14, 1-1e-12, xtol=1e-15)
         c = q*vt; lhs = Lc(y, c, N); rhs = al2*q*c*c
         if abs(lhs/rhs-1) < 1e-9: continue
-        ok += ((rho(yp) <= 1) == (lhs >= rhs)); nfail += rho(yp) > 1
-    check('one-step equivalence of the gap certificate with L_c(y) >= alpha^2 q c^2', ok >= 3990 and ok + 0 == ok)
-    print(f" one-step equivalence: {ok} of 4000 random states agree ({nfail} violate the certificate)")
+        ntest += 1; ok += ((rho(yp) <= 1) == (lhs >= rhs)); nfail += rho(yp) > 1
+    check('one-step equivalence of the gap certificate with L_c(y) >= alpha^2 q c^2', ok == ntest and ntest >= 3990 and nfail > 0)
+    print(f" one-step equivalence: {ok} of {ntest} random states agree ({nfail} violate the certificate)")
     # (iii) the failure set of L_c is upward closed, and the simple bounds
     up = True; b2 = True; b1 = True
     for N in list(range(1, 13)) + [20, 50, 200]:
@@ -290,14 +291,15 @@ if __name__ == '__main__':
         check('closure eps = 0', abs(r['eps']) < 1e-12); check('closure cancellation', r['h2'] < 1e-6)
         check('off closure: gain positive and no cancellation', r['eps_off'] > 1e-8 and r['h2_off'] > 1e-4)
     print(" A2 best-response hierarchy on a grid (gain eps_K of the best response to the K-th profile)")
-    worstK = 0
+    worstK = 0; lowfac = 1e9
     for r in jA2.get():
         e = r['eps']; worstK = max(worstK, r['Kconv'] or 99)
         print(f"  N={r['N']} tau={r['tau']} T={r['T']}: eps_1..8=" + " ".join(f"{x:.0e}" for x in e[:8]) + f" | K(eps<1e-12)={r['Kconv']} "
               f"V={r['V']:.6f} k={r['k']:.5f} chi={r['chi']:.5f} net={r['net']:+.5f} res={r['res']:.0e}")
         check('hierarchy converges', r['Kconv'] is not None and abs(e[-1]) < 1e-13); check('hierarchy residuals', r['res'] < 1e-9)
         check('gains nonnegative', min(e) > -1e-13)
-    print(f"  largest K needed for eps < 1e-12 on the grid: {worstK}")
+        lowfac = min(lowfac, min(x/y for x, y in zip(e[:-1], e[1:]) if y > 1e-13))
+    print(f"  largest K needed for eps < 1e-12 on the grid: {worstK}; least factor per step while the gain exceeds 1e-13: {lowfac:.1f}")
     print(" A3 solved equilibria at prescribed generic costs")
     for r in jA3.get():
         print(f"  N={r['N']} (k,chi)=({r['k0']:.6g},{r['chi0']:.6g}): tau={r['tau']:.10f} T={r['T']:.10f} V={r['V']:.10f} lam={r['lam']:.10f} "

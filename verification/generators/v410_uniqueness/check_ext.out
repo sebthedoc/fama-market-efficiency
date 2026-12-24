@@ -1,0 +1,13 @@
+a=0: solved 48 of 48, elasticity of k min 0.41068 max 1.99015
+N=1 q=0.50 chi/gamma_1=0.1  gamma_1=1e+03  k/gamma_1=0.01994805 elasticity=1.6330653811888287
+N=1 q=0.50 chi/gamma_1=0.1  gamma_1=1e+05  k/gamma_1=0.01992556 elasticity=1.6334213131861075
+N=1 q=0.50 chi/gamma_1=0.1  gamma_1=1e+07  k/gamma_1=0.01992534 elasticity=1.6334250140177595
+N=1 q=0.50 chi/gamma_1=10   gamma_1=1e+03  k/gamma_1=0.30450069 elasticity=0.5766328438618582
+N=1 q=0.50 chi/gamma_1=10   gamma_1=1e+05  k/gamma_1=0.30424391 elasticity=0.5765273595010952
+N=1 q=0.50 chi/gamma_1=10   gamma_1=1e+07  k/gamma_1=0.30424134 elasticity=0.5765263110087901
+N=1 q=0.95 chi/gamma_1=0.1  gamma_1=1e+03  k/gamma_1=0.00459293 elasticity=1.5640413497596497
+N=1 q=0.95 chi/gamma_1=0.1  gamma_1=1e+05  k/gamma_1=0.00399133 elasticity=1.659091464627925
+N=1 q=0.95 chi/gamma_1=0.1  gamma_1=1e+07  k/gamma_1=0.00398150 elasticity=1.6621826970561766
+N=1 q=0.95 chi/gamma_1=10   gamma_1=1e+03  k/gamma_1=0.08832833 elasticity=0.8198192878595401
+N=1 q=0.95 chi/gamma_1=10   gamma_1=1e+05  k/gamma_1=0.08603960 elasticity=0.8323688102193043
+N=1 q=0.95 chi/gamma_1=10   gamma_1=1e+07  k/gamma_1=0.08601639 elasticity=0.8325062226322746

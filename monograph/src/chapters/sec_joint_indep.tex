@@ -14,9 +14,9 @@ insider's private desk is a refinement of one common source, so that
 research signals are nested. What happens to the budget when desks are
 independent? The natural conjecture is that a symmetric linear
 equilibrium lives on three states: the public posterior, the insider's
-own estimate and her forecast of the average rival estimate. The
+own estimate and the insider's forecast of the average rival estimate. The
 conjecture is false in general (Theorem~\ref{ji:thm:closure}). An
-insider's forecast of a rival's estimate is spanned by her own estimate
+insider's forecast of a rival's estimate is spanned by the insider's own estimate
 at exactly one trading intensity, and it is not spanned at all when
 nobody trades. At that intensity the game has an exact stationary
 equilibrium against all order processes and all capacities, but only at
@@ -44,9 +44,9 @@ that Proposition~\ref{jbs:prop:path}(n)
 states. Corollary~\ref{ji:cor:all} shows that for rents in an interval
 below the existence threshold every solution satisfies it, which gives
 a proved equilibrium in which research, capacity, entry and the deadline
-all carry a cost and the prior error exceeds the long-run error. For two or
-more insiders this holds at every rent below the existence threshold
-(Corollary~\ref{mru:cor:exist}).
+all carry a cost and the prior error exceeds the long-run error. By a
+different argument this holds at every rent below the existence threshold and
+for every number of insiders (Corollary~\ref{np:cor:exist}).
 
 \subsection{Independent private signals}\label{ji:sec:indep}
 
@@ -102,6 +102,13 @@ and, with \(\Gamma=\E(\mu-m_i)^2\) and \(\Omega=\E e_i^2\),
 where \(dp=-ap\,dt+\lambda\,dY\).
 \end{theorem}
 
+\paragraph{Remark (in words).}
+When every insider has an independent signal, each of them must guess what the others
+believe. Usually the own estimate does not say all that can be known about this. If it is to do so, only
+one trading intensity is possible, and then all the quantities of the market follow from the root of one equation. The
+theorem uses correct filtering and pricing only. Whether trading at this intensity is in the insiders'
+interest is the subject of Theorem~\ref{ji:thm:br}.
+
 \begin{proof}
 \emph{Necessity.} Put \(u=\mu-p\), \(\varepsilon_i=\mu-m_i\),
 \(\delta_j=e_j-c\,e_i\) and \(\varsigma=\E\varepsilon_ie_j\). By
@@ -154,11 +161,40 @@ covariance
  R=\begin{pmatrix}\Gamma&nc\Gamma\\ nc\Gamma&
  n(1-c)(1+nc)\Omega\end{pmatrix},
 \]
-which solves the filtering Riccati equation by the identities above; its
+which solves the filtering Riccati equation
+\[
+ FR+RF^\top+Q=(RH^\top+M_c)R_o^{-1}(RH^\top+M_c)^\top
+\]
+by the identities above. Here the state is \((u,S)\), which is closed because
+\(\sum_{j\ne i}\varepsilon_j=nu-S\); the observations are the own signal and
+the flow net of the terms that insider \(i\) knows, with loadings
+\(H=\operatorname{diag}(1,\beta)\) and noise covariance
+\(R_o=\operatorname{diag}(1/\tau,\sigma^2)\); and the drift matrix \(F\), the
+covariance \(M_c\) between state noise and observation noise, and the state
+noise covariance \(Q\) are
+\[
+\begin{gathered}
+ F=\begin{pmatrix}-a&-\lambda\beta\\ \tau\Gamma n&
+ -a-\tau\Gamma+g\beta(n-1-nc)-n\lambda\beta\end{pmatrix},\qquad
+ M_c=\begin{pmatrix}0&-\lambda\sigma^2\\0&n\sigma^2(g-\lambda)\end{pmatrix},\\
+ Q=\begin{pmatrix}\Sigma+\lambda^2\sigma^2&-\lambda\sigma^2n(g-\lambda)\\
+ -\lambda\sigma^2n(g-\lambda)&\Gamma^2\tau n+n^2(g-\lambda)^2\sigma^2\end{pmatrix};
+\end{gathered}
+\] its
 gains are \(\tau\Gamma(1,nc)^{\top}\) on the signal and
 \((g-\lambda)(1,nc)^{\top}\) on the flow, and its error dynamics are
 stable: the matrix \(A_e\) of \eqref{ji:eq:Ae} below has negative trace
-\(-(\kappa+d)\) and positive determinant \(\kappa d+h^2\). Hence
+\(-(\kappa+d)\) and positive determinant \(\kappa d+h^2\).
+
+The price is the public posterior. For \(S_{\rm tot}=\sum_je_j\) the pair
+\((u,S_{\rm tot})\) is a linear system driven by \(W\), the signal noises and
+the noise flow, observed through \(dY=\beta S_{\rm tot}\,dt+\sigma\,dB\), with
+stationary covariance
+\(\bigl(\begin{smallmatrix}\Gamma+\Omega&N\Omega\\N\Omega&N(1+nc)\Omega\end{smallmatrix}\bigr)\).
+The gains of its filter given \(Y\) are \(\beta N\Omega/\sigma^2-\lambda=0\)
+for \(u\) and \(\beta N(1+nc)\Omega/\sigma^2+N(g-\lambda)=0\) for
+\(S_{\rm tot}\), by \eqref{ji:eq:B}. So \(\E[u\mid Y]=0\), that is,
+\(p=\E[\mu\mid Y]\). By the filter of insider \(i\) above,
 \(\E[S\mid y_i,Y]=nc\,e_i\) on the path, and by symmetry among the rivals
 \(\E[e_j\mid y_i,Y]=c\,e_i\).
 \end{proof}
@@ -169,9 +205,9 @@ and it is false without trading: if \(\beta=0\), \eqref{ji:eq:C} reads
 \(\tau\Gamma=0\). A rival's estimate weights past signals with a kernel
 that differs from the smoothing kernel of insider \(i\), so
 \(\E[e_j\mid y_i,Y]\) needs a further statistic, and the rival's order
-would then have to depend on it (compare \citealp{huotakayama2025}, who
-note that finite-state ARMA representations for higher-order beliefs can
-fail under endogenous information aggregation).
+would then have to depend on it (compare \citealp[Proposition~10]{huotakayama2025}, who prove for an example
+with an endogenous aggregate signal that the equilibrium admits no
+finite-state representation).
 \end{corollary}
 
 \begin{proof}
@@ -231,6 +267,13 @@ capacity rent at which independent research has an own-forecast
 equilibrium. The payoff before research costs is
 \(\beta\Omega(1-2\xi)>0\).
 \end{theorem}
+
+\paragraph{Remark (in words).}
+At one rent of capacity for each precision, the profile of Theorem~\ref{ji:thm:closure} is a
+full equilibrium of the trading stage: no other orders and no other capacity do better, however they use the past. At any other rent
+this profile is not an equilibrium. The theorem does not say that there is none at such a rent.
+Section~\ref{igr:sec} computes candidates there, with the most that a change of orders and capacity can gain.
+
 \begin{proof}
 Put \(\tau_c=\xi/\beta\) and consider the gain \(\av{xv-\tau_cx^2}\). The
 Hamilton--Jacobi--Bellman equation has the quadratic solution
@@ -294,7 +337,9 @@ Let \(\varrho\) be the positive root of
 \]
 
 \begin{theorem}\label{ji:thm:G}
-The value of insider \(i\) is differentiable in the own precision, and at
+Let the filter of a deviating insider be stationary for the chosen precision
+from time \(0\). Then the value of insider \(i\) is differentiable in the own
+precision, and at
 the equilibrium precision the gain from a finer signal and the loss from
 a coarser one are both
 \[
@@ -303,6 +348,15 @@ a coarser one are both
 \]
 A symmetric equilibrium with unobserved research requires \(\chi=G\).
 \end{theorem}
+
+\paragraph{Remark (in words).}
+With independent signals a slightly better signal gains as much as a slightly worse one loses.
+So only one price of precision fits a given precision, and there is no interval of equilibria as there is when all
+insiders read one source. The formula multiplies the squared weight of the own estimate in the orders by the
+cost parameter of capacity and by the change of the filtering error. The theorem concerns small changes of precision that
+nobody else observes, with orders and capacity adjusted. It does not show that large changes do not pay. That is
+checked on a grid only.
+
 \begin{proof}
 A deviator with precision \(\tau'\) faces the hidden state \((u,S)\),
 which is two dimensional, so its filter and control problem are finite.
@@ -391,6 +445,14 @@ insiders who pay for their own research (this restriction is specific to
 the own-forecast closure family; at generic costs outside it, positive
 net rents occur numerically for \(N=4\) and \(N=5\), Section~\ref{igr:sec}).
 \end{theorem}
+
+\paragraph{Remark (in words).}
+If the private signals become very precise, the pricing error goes to zero, but it stays
+about twice the error of all signals pooled. The research bill does not vanish in comparison with the trading gains, and what
+remains is positive for two or three insiders and negative for four or more. This is a result about the family of
+Theorem~\ref{ji:thm:closure}, whose capacity rent and research cost are tied to the precision. It is not a limit on the number of
+insiders at other costs.
+
 \begin{proof}
 By \eqref{ji:eq:c}, \(u^2F\sim\tau\Sigma\) with \(c\to\frac1{N+1}\) and
 \(F\to(N+1)^2/(4N)\), which gives the limits of \(\Gamma\), \(\Omega\),
@@ -423,10 +485,10 @@ In the limit of Theorem~\ref{ji:thm:limit} the floor problem is free of
 \(N=2\), and \(V/\underline V=1.3340\) with research part \(-0.030\) for
 \(N=3\). At these two precise-research closure points pooled research is
 finer than at the floor, so the whole excess there is the pricing gap
-(at generic costs outside the closure family the research part can be of
-either sign, reaching \(+0.07\), though the pricing gap
+(at the generic costs computed outside the closure family the research part is of
+either sign, between \(-0.21\) and \(+0.11\), though the pricing gap
 remains the dominant component; Numerical
-result~\ref{igr:num:generic}(c)). At \(a=\frac14\),
+result~\ref{igr:num:generic}(c), (d)). At \(a=\frac14\),
 \(\Sigma=\sigma=1\), \(\nu=\frac12\), on the precisions
 \(\tau\in\{0.05,0.3,1.3,6,30\}\) and \(N\in\{2,3,5,10\}\), the net
 payoff is positive at \(\tau\in\{1.3,6,30\}\) for \(N=2\) (research
@@ -495,7 +557,7 @@ Let \(\gamma^0_t\) be the no-trade path, \(\gamma^0_1=\alpha^2g_0+\iota\),
 \(\bar\gamma^0=\av{\gamma^0_t}\).
 
 \begin{theorem}[existence]\label{ji:thm:exist}
-(i) For every \(\tau>0\) the system has a solution with
+Let \(N\ge1\). (i) For every \(\tau>0\) the system has a solution with
 \(0<\inf_ty_t\), \(y_t<\frac N{N+1}\) and
 \(0\le A_t\le\bar A_\tau=1/(4\tau(1-c_1))\). It satisfies
 \(\tau z_t\le\phi_t/2\) and
@@ -503,6 +565,14 @@ Let \(\gamma^0_t\) be the no-trade path, \(\gamma^0_1=\alpha^2g_0+\iota\),
 (ii) A bounded solution \((g_t,A_t,T)\) that also satisfies
 \eqref{ji:eq:cap} exists if and only if \(\bar\gamma^0>2k\).
 \end{theorem}
+
+\paragraph{Remark (in words).}
+For a given report the equations of a market that has not settled can be solved together with
+the choice of capacity exactly if the gap that would be there without trade, averaged with the chance that the market is still
+open, exceeds twice the rent of capacity. A narrower gap cannot pay the rent. The theorem does not say
+that a solution is an equilibrium or that there is only one. Both are proved later in this
+chapter (Corollaries~\ref{np:cor:exist} and~\ref{uq:cor:all}).
+
 \begin{proof}
 (i) Truncate at \(t\le K\) with \(A_{K+1}=0\). On the box
 \(y_t\in[0,\frac N{N+1}]\), \(A_t\in[0,\bar A_{\tau}]\) let \(G_t\) be
@@ -572,9 +642,9 @@ solution is an equilibrium. The rent per insider is positive, so every
 fixed charge \(f\) up to it can be paid. The report costs
 \(\chi\rho_\Delta(s)\), the capacity rent is \(k\), the fixed charge is
 \(f\), the deadline rate is \(\nu\), and the prior error \(P_0=s+g_0\)
-is any value with \(\bar\gamma^0>2k\). For \(N\ge2\) the threshold
-\(k_*\) is not needed: the conclusion holds for every
-\(k<\bar\gamma^0/2\) (Corollary~\ref{mru:cor:exist}).
+is any value with \(\bar\gamma^0>2k\). The threshold \(k_*\) is not
+needed: for every \(N\ge1\) the conclusion holds for every
+\(k\in(0,\bar\gamma^0/2)\) (Corollary~\ref{np:cor:exist}).
 \end{corollary}
 \begin{proof}
 If \(\tau\) stays bounded, \(\tau z_t\) stays below \(\frac12\) by a
@@ -619,13 +689,15 @@ sufficient and not necessary.
 \begin{remark}[scope]\label{ji:rem:scope2}
 The report quality \(s\) is given. Existence of a club optimum over
 \(s\) and of the free-entry number along the transition is not proved,
-and solutions need not be unique. For \(k\) away from
+and the solution is unique at every \(\tau\) and at every rent below
+\(\bar\gamma^0/2\) (Theorems~\ref{uq:thm:U1} and~\ref{uq:thm:rent}). For \(k\) away from
 \(\bar\gamma^0/2\), existence is proved here and \eqref{jbs:eq:cert} is a
 sufficient test on the computed path; Section~\ref{igr:sec} gives an
 exact tridiagonal recursion for \(\mathcal Q\le0\) and proves
 \(\mathcal Q<0\) for every solution in the lot corner
-(Theorems~\ref{igr:thm:chain}, \ref{igr:thm:gap} and~\ref{igr:thm:lot}), and Theorem~\ref{mru:thm:N2}
-proves it for every solution with two or more insiders. The programs for this section,
+(Theorems~\ref{igr:thm:chain}, \ref{igr:thm:gap} and~\ref{igr:thm:lot}), and
+Theorems~\ref{mru:thm:N2} and~\ref{np:thm:N1} prove it for every solution, with two or more
+insiders and with one. The programs for this section,
 with their output (285 checks), and the round-trip check of the
 lot-corner paths of Section~\ref{jbs:sec:embed} are distributed with
 this edition in the directories

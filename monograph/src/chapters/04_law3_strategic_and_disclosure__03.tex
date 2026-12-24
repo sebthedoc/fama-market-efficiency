@@ -1,0 +1,175 @@
+\section{Observable entry: the one-insider window and the classification}\label{sec:law3-entry}
+
+Three equilibrium concepts of the entry game must be kept apart:
+(i) pure-strategy Nash equilibrium of simultaneous entry;
+(ii) subgame-perfect equilibrium (SPE) of sequential, irrevocable,
+publicly registered entry; (iii) mixed-strategy Nash equilibrium of
+simultaneous entry, symmetric or supported on a subset of the pool.
+The continuation payoff of an entrant who faces \(n-1\) rivals is
+\(\pi_n(\Delta)-k\).
+
+\paragraph{Definition (monopoly window).}
+The \emph{monopoly window} is the set of \((k,\Delta)\) with
+\begin{equation}\label{eq:law3-window}
+ \pi_2(\Delta)<k<\pi_1(\Delta).
+\end{equation}
+By the duopoly ceiling it contains every \((k,\Delta)\) with
+\(\tfrac{C_2}2\sigma\sqrt{\Sigma_0\Delta}\le k<\pi_1(\Delta)\),
+uniformly in the pool size.
+
+\paragraph{Theorem E (one insider under pure and sequential entry).}
+Let \(N\ge2\) and let \((k,\Delta)\) lie in the monopoly window
+\eqref{eq:law3-window}. Then every pure Nash equilibrium of
+simultaneous entry and the unique SPE of sequential entry, for every
+order of moves, has exactly one insider, and the normalized
+lifetime-weighted price error is
+\[
+ \frac{\bar V}{\Sigma_0}=f_1(q)=\frac13+\frac{11}9\nu\Delta+O(\Delta^2)\ \xrightarrow[\Delta\downarrow0]{}\ \frac13 ,
+\]
+independently of \(z\in(0,1)\) and of \(N\). For every
+\(0<k<G_{\max}\) let \(\hat\Delta(k)\) be the supremum of the
+\(\Delta_0>0\) such that \(\pi_2(\Delta)<k<\pi_1(\Delta)\) for all
+\(\Delta\le\Delta_0\). Then \(\hat\Delta(k)>0\) and
+\[
+ \hat\Delta(k)\sim\frac{1}{\Sigma_0}\Bigl(\frac{2k}{C_2\sigma}\Bigr)^2\quad(k\downarrow0),
+\]
+so that \(\hat\Delta(k)=\Theta(k^2)\).
+
+\paragraph{Remark (in words).}
+When auctions are frequent, two insiders who know the same value compete
+their profit away, while one insider keeps a profit bounded away from
+zero. Any entry cost between the two profits therefore admits one
+insider and no more. That insider has no rival and lets the price
+learn slowly, so that on average over the life of the information a third
+of the initial error variance remains, whatever the entry cost is in the window. The
+theorem is about entry that is pure or observed in sequence. It does not
+cover independent random entry, in which two insiders can meet, and the share
+\(\frac13\) is a limit for frequent auctions.
+
+\begin{proof}
+A pure profile with \(n\) entrants is a Nash equilibrium if and only if
+\(\pi_n\ge k\) for the entrants and \(\pi_{n+1}\le k\) for the
+outsiders. In the window \(\pi_1>k\) excludes \(n=0\), and
+\(\pi_n\le\pi_2<k\) excludes \(n\ge2\), by rent descent. Under
+sequential entry, backward induction gives entry by a mover if and
+only if the count after entry, \(m\), satisfies \(\pi_m>k\) given
+optimal later play; in the window this holds for \(m=1\) only. The
+error is \(f_1\) by Theorem U. For the last statement,
+\(\pi_1(\Delta)\to G_{\max}>k\) and
+\(\pi_2(\Delta)<\tfrac{C_2}2\sigma\sqrt{\Sigma_0\Delta}\to0\), so
+\(\hat\Delta(k)>0\). As \(k\downarrow0\) the right inequality of the
+window holds on a fixed neighbourhood of \(\Delta=0\), and
+\(\pi_2(\Delta)/\sqrt\Delta\to\tfrac{C_2}2\sigma\sqrt{\Sigma_0}\) gives
+the asymptotic form of \(\hat\Delta(k)\).
+\end{proof}
+
+\paragraph{Remark (the sufficient interval is one-sided).}
+The explicit bound
+\(\Delta\le\bar\Delta(k):=\allowbreak(2k/(C_2\sigma))^2/\allowbreak\Sigma_0\) secures only
+the left inequality of the window. The right inequality
+\(k<\pi_1(\Delta)\) can fail at \(\Delta=\bar\Delta(k)\): in units
+\(\nu=\Sigma_0=\sigma=1\), \(k=0.3\) gives \(\pi_1=0.612>k\), while
+\(k=0.5\) gives \(\pi_1=0.4927<k\) and \(k=0.6,\allowbreak 0.69\) give
+\(\pi_1=0.4306,\allowbreak 0.3763<k\). The threshold \(\hat\Delta(k)\) of the
+theorem is the correct one; no closed form for it is known, and the
+exact window in \(\Delta\) at given \(k\) is described by the nested
+roots of Theorem~\ref{cs:thm:cs} (Part~2). At unit parameters and \(\Delta=2^{-6}\), define
+\(\bar c=\nu\pi_2(\Delta)\) by exact duopoly break-even. For a pool of
+at least 26, the largest pure equilibrium count is \(1,\allowbreak 2,\allowbreak 2,\allowbreak 6,\allowbreak 26\)
+at \(c/\bar c=1.5,\allowbreak 0.99,\allowbreak 0.5,\allowbreak 0.1,\allowbreak 0.01\), respectively.
+
+\paragraph{Theorem T(E) (classification of observable-entry equilibria).}
+Fix \(k>0\), \(\Delta>0\) and a pool of \(N\ge2\) identical potential
+entrants. In the simultaneous game partition the players into certain
+entrants \(C=\{p_i=1\}\) with \(|C|=c\), mixers
+\(I=\{0<p_i<1\}\) with \(|I|=s\), and outsiders \(O=\{p_i=0\}\).
+\begin{enumerate}
+\item \emph{High cost.} If \(k>\pi_1(\Delta)\), the unique equilibrium
+ in all three concepts has \(n=0\) and \(\bar V/\Sigma_0=1\).
+\item \emph{Monopoly window.} If \(\pi_2(\Delta)<k<\pi_1(\Delta)\),
+ the unique SPE has \(n=1\); there are \(N\) pure Nash equilibria, all
+ with \(n=1\); and there are exactly \(2^N-1-N\) mixed Nash equilibria,
+ indexed by the active subsets \(I\) of size
+ \(m\in\{2,\dots,N\}\). The members of \(I\) enter independently with
+ the unique probability \(p_m(k,\Delta)\in(0,1)\) solving
+ \[
+  \mathbb E\bigl[\pi_{1+\mathrm{Bin}(m-1,\,p_m)}(\Delta)\bigr]=k ,
+ \]
+ and all outsiders stay out. The unique anonymous mixed equilibrium is
+ \(m=N\).
+\item \emph{Interior regions.} If
+ \(\pi_{m+1}(\Delta)<k<\pi_m(\Delta)\) with \(2\le m\le N-1\), the
+ unique SPE and all \(\binom Nm\) pure Nash equilibria have \(n=m\) and
+ \(\bar V/\Sigma_0=f_m(q)\). The mixed Nash equilibria are exactly the
+ profiles given by a partition \((C,I,O)\) with
+ \[
+  0\le c\le m-1,\qquad s\ge2,\qquad m+1\le c+s\le N,
+ \]
+ where all mixers use the unique root
+ \(p_{c,s}\in(0,1)\) of
+ \(\mathbb E[\pi_{1+c+\mathrm{Bin}(s-1,p)}]=k\). The total number of
+ Nash equilibria is
+ \[
+  \#\mathrm{NE}(N,m)=\binom Nm+\sum_{c=0}^{m-1}\ \sum_{s=\max(2,\,m+1-c)}^{N-c}\binom Nc\binom{N-c}s ,
+ \]
+ which equals \(2^N-1\) at \(m=1\), and \(7,27,81\) at
+ \((N,m)=(3,2),(4,2),(5,2)\).
+\item \emph{Low cost.} If \(k<\pi_N(\Delta)\), the unique equilibrium
+ in all three concepts has \(n=N\) and \(\bar V/\Sigma_0=f_N(q)\).
+\item \emph{Ties.} If \(k=\pi_m(\Delta)\) with \(1\le m\le N\), both
+ SPE and pure Nash equilibria support \(n\in\{m-1,m\}\), and
+ simultaneous entry admits in addition continua of single-mixer
+ equilibria (\(c=m-1\), \(s=1\), arbitrary \(p_i\in(0,1)\)). At the top
+ tie \(k=\pi_1\) there are \(N+1\) pure Nash equilibria and no interior
+ symmetric mixed equilibrium; at an interior tie
+ \(k=\pi_m\), \(2\le m\le N-1\), there are \(\binom{N+1}m\) pure Nash
+ equilibria, a unique interior symmetric mixed equilibrium,
+ \(m\binom Nm\) single-mixer continua, and the mixed profiles with
+ \(c\le m-2\), \(s\ge3\), \(c+s\ge m+1\); at the bottom tie
+ \(k=\pi_N\) there are \(N+1\) pure Nash equilibria and no interior
+ symmetric mixed equilibrium.
+\end{enumerate}
+
+\begin{proof}
+Items 1 and 4 and the pure and sequential parts of items 2 and 3 follow
+from rent descent as in Theorem E. Consider a Nash equilibrium of the
+simultaneous game in the region \(\pi_{m+1}<k<\pi_m\), \(m\ge1\), with
+\(s\ge1\). If \(c\ge m\), any player outside \(C\) faces at least
+\(m\) rivals and earns at most \(\pi_{m+1}-k<0\) from entry, which
+contradicts \(s\ge1\); thus \(c\le m-1\). If \(s=1\), the lone mixer
+faces exactly \(c\le m-1\) rivals and earns
+\(\pi_{c+1}-k\ge\pi_m-k>0\), which contradicts indifference; thus
+\(s\ge2\). If \(c+s\le m\), a mixer faces a total count of at most
+\(m\) with certainty and earns at least \(\pi_m-k>0\); thus
+\(c+s\ge m+1\). For two mixers \(i,j\), let \(Z\) be the number of
+entrants other than \(i\) and \(j\) and \(\varphi(a):=\pi_{1+a}\),
+which is strictly decreasing. The two indifference conditions give
+\[
+ (p_j-p_i)\,\mathbb E\bigl[\varphi(Z)-\varphi(Z+1)\bigr]=0 ,
+\]
+so \(p_i=p_j=:p_{c,s}\). By summation by parts
+\(G_{c,s}(p):=\mathbb E[\pi_{1+c+\mathrm{Bin}(s-1,p)}]\) is strictly
+decreasing in \(p\), with
+\(G_{c,s}(0)=\pi_{c+1}>k>\pi_{c+s}=G_{c,s}(1)\), so the root
+\(p_{c,s}\in(0,1)\) exists and is unique. Conversely, at such a profile
+a certain entrant faces stochastically fewer rivals than a mixer and
+has strictly positive payoff, and an outsider who entered would face
+stochastically more rivals than a mixer and has strictly negative
+payoff. Counting the admissible partitions gives the formula; item 2 is
+the case \(m=1\), where \(c=0\). The tie cases follow by the same
+argument with weak inequalities.
+\end{proof}
+
+\paragraph{Remark (sign of the mixed error in interior regions).}
+In the monopoly window the comparison between the mixed and the pure
+error has a definite sign in the fast-trading limit (Section~\ref{sec:mixed-limits}). In
+the interior regions it does not, at finite \(\Delta\). At
+\(\Delta=2^{-4}\), unit parameters and the midpoint cost
+\(k=(\pi_m+\pi_{m+1})/2\): for \((N,m)=(3,2)\) the pure and sequential
+error is \(0.113943\), the symmetric mixed error (\(c=0,s=3\)) is
+\(0.128256\) and the partially mixed error (\(c=1,s=2\)) is
+\(0.178547\); for \((N,m)=(4,3)\) the pure error is \(0.086573\) and
+the symmetric mixed error (\(c=0,s=4\)) is \(0.086072\), which is
+lower. At fixed \(z\in(0,1)\) every sufficiently small \(\Delta\) lies
+in the monopoly window, because \(\pi_2(\Delta)=O(\sqrt\Delta)\).
+

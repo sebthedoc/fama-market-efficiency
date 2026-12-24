@@ -1,0 +1,24 @@
+{
+ "program": "outer_g4_window.py",
+ "v": "0.20",
+ "H": ">= 100",
+ "r0": "0.001",
+ "counts": {
+  "INFEAS_P": 2,
+  "PROFIT_BELOW_B": 505,
+  "INFEAS_SIG": 3,
+  "D_NEG": 1737,
+  "OPEN": 0
+ },
+ "evaluated": 4490,
+ "max_D_upper": "-1.81191642514e-6",
+ "worst_cell": [
+  "0.93980719662",
+  "0.940169218948",
+  "0.098020513944",
+  "0.0983807527958"
+ ],
+ "limited": false,
+ "PASS": true,
+ "seconds": 33.2
+}

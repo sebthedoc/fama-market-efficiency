@@ -1,0 +1,8 @@
+r 1 vk 0.5 theta 0.1: best reply [-1.3141, 1.4491] centre +0.0675; zero mean needs centre -0.0636 (ok 1)
+r 1 vk 0.5 theta 0.2: best reply [-1.2476, 1.5177] centre +0.1351; zero mean needs centre -0.1269 (ok 1)
+r 1 vk 0.5 theta 0.4: best reply [-1.1163, 1.6575] centre +0.2706; zero mean needs centre -0.2515 (ok 1)
+r 1 vk 0.5 theta 0.8: best reply [-0.8594, 1.9480] centre +0.5443; zero mean needs centre -0.4862 (ok 1)
+r 0.1 vk 0.1 theta 0.1: best reply [-0.5504, 2.4176] centre +0.9336; zero mean needs centre -0.0733 (ok 1)
+r 0.1 vk 0.1 theta 0.2: best reply [0.3813, 3.3534] centre +1.8673; zero mean needs centre -0.1464 (ok 1)
+r 0.1 vk 0.1 theta 0.4: best reply [2.2419, 5.2303] centre +3.7361; zero mean needs centre -0.2910 (ok 1)
+r 0.1 vk 0.1 theta 0.8: best reply [5.9571, 9.0099] centre +7.4835; zero mean needs centre -0.5674 (ok 1)

@@ -1,0 +1,234 @@
+% piece of app_complements_a
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb{P}}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal{F}^Q}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\ent}{}\renewcommand{\ent}{\mathsf{h}}
+\section{Several assets: correlation, shared costs and contagion}
+\label{ca:sec:multi}
+
+This section extends the collapse of Chapter~\ref{sec:cap} to several
+assets with correlated fundamentals. Each asset is traded by its own
+insider on its own pricing error; strategies that trade one asset on
+information about another are not considered, and the results are
+confined to this class. Correlation of the fundamentals alone does not
+transmit a collapse: at given intensities it lowers every error
+variance, and no asset can earn more than the stand-alone maximum $F_c$
+(Theorems~\ref{ca:thm:relief} and~\ref{ca:thm:eigen}). A collapse can
+spread through a shared overhead (Proposition~\ref{ca:prop:overhead}) or
+through a capacity cost with a negative cross term, for which
+Theorem~\ref{ca:thm:synergy} gives the exact condition and
+Corollary~\ref{ca:cor:three} a three-asset cascade. Equilibrium
+existence with reoptimised intensities under correlation is not treated.
+
+Let $\mu\in\mathbb R^n$ be an Ornstein--Uhlenbeck vector with common
+rate $a>0$ and $d\langle\mu\rangle=\Sigma\,\mathsf R\,dt$, where
+$\mathsf R$ is a correlation matrix and $\Sigma>4ak$. The order flows
+have independent noises of intensity $\sz$. Asset $i$ is traded at the
+rate $x_i=b_ie_i$ with $b_i\ge0$, and the market maker conditions on all
+order flows. The error covariance $\mathsf V$ is the stabilising
+solution of
+\begin{equation}\label{ca:eq:care}
+ -2a\mathsf V+\Sigma\mathsf R-\sz^{-2}\,\mathsf V\mathsf B^2\mathsf V=0,
+ \qquad\mathsf B=\operatorname{diag}(b_1,\dots,b_n).
+\end{equation}
+With its capacity chosen optimally, asset $i$ earns
+$b_i\mathsf V_{ii}(1-\sqrt{2k/\mathsf V_{ii}})$ if this is positive and it
+participates, and otherwise $0$. Let $r(b)$ be the positive root of
+$2av+b^2v^2/\sz^2=\Sigma$, the stand-alone variance at intensity $b$.
+
+\begin{theorem}[correlation lowers the error variance]\label{ca:thm:relief}
+For every intensity profile, $\mathsf V_{ii}\le r(b_i)$ and asset $i$
+earns at most $\max\{0,\Phi(\mathsf V_{ii})\}\le F_c$, whatever the
+equilibrium concept. For $n=2$, correlation $\rho\ne0$ and $b_1,b_2>0$ the inequality
+$\mathsf V_{11}<r(b_1)$ is strict. At fixed intensities, the exit of
+another asset does not decrease $\mathsf V_{ii}$.
+\end{theorem}
+
+\begin{proof}
+The $(i,i)$ entry of \eqref{ca:eq:care} is
+$2a\mathsf V_{ii}+\sz^{-2}\sum_jb_j^2\mathsf V_{ij}^2=\Sigma$. Dropping
+the terms $j\ne i$ gives $\mathsf V_{ii}\le r(b_i)$ and
+$b_i\mathsf V_{ii}\le c(\mathsf V_{ii})$, so a positive profit is at most
+$c(\mathsf V_{ii})(1-\sqrt{2k/\mathsf V_{ii}})=\Phi(\mathsf V_{ii})$. For $n=2$ the
+off-diagonal entry reads
+$\mathsf V_{12}\,(2a+(b_1^2\mathsf V_{11}+b_2^2\mathsf V_{22})/\sz^2)
+=\rho\Sigma$, so $\mathsf V_{12}\ne0$. The last claim is the monotonicity
+of the conditional variance in the information set: an asset that exits
+has $b_j=0$, and its order flow is then noise.
+\end{proof}
+
+\begin{theorem}[eigenmode decoupling]\label{ca:thm:eigen}
+Let $b_i=b>0$ for all $i$ and
+$\mathsf R=\sum_j\lambda_ju_ju_j^\top$ in an orthonormal basis. Then
+$\mathsf V=\sum_jv(\lambda_j\Sigma)\,u_ju_j^\top$, where $v(S)$ is the
+nonnegative root of $2av+b^2v^2/\sz^2=S$. In particular:
+\begin{enumerate}
+\item[(1)] for equicorrelation $\rho$ among three assets,
+ $\mathsf V_{ii}=\tfrac13v(\Sigma(1+2\rho))+\tfrac23v(\Sigma(1-\rho))$;
+\item[(2)] for the star with $\rho_{12}=\rho_{13}=\rho$, $\rho_{23}=0$
+ and $0<|\rho|<1/\sqrt2$,
+ \[
+  \mathsf V_{\rm hub}
+  =\tfrac12\bigl[v(\Sigma(1+\rho\sqrt2))+v(\Sigma(1-\rho\sqrt2))\bigr]
+  <\mathsf V_{\rm leaf}=\tfrac12\mathsf V_{\rm hub}+\tfrac12v(\Sigma)
+  <v(\Sigma);
+ \]
+\item[(3)] for two assets and a common intensity chosen to maximise the
+ profit per asset, the maximal profit per asset decreases strictly in
+ $|\rho|$ on $[0,1)$, from $F_c$ at $\rho=0$ to the limit $F_c/\sqrt2$
+ as $|\rho|\to1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $\mathsf B=b\,\mathsf I$, equation \eqref{ca:eq:care} is solved by a
+function of $\mathsf R$, eigenvalue by eigenvalue, and the root $v$ is
+the stabilising one. The function
+$v(S)=\sz^2(\sqrt{a^2+b^2S/\sz^2}-a)/b^2$ is strictly concave. (1) The
+eigenvalues are $1+2\rho$, with eigenvector $(1,1,1)/\sqrt3$, and
+$1-\rho$ twice. (2) The eigenvalues are $1$, with eigenvector
+$(0,1,-1)/\sqrt2$, and $1\pm\rho\sqrt2$, with eigenvectors
+$(1,\pm1/\sqrt2,\pm1/\sqrt2)/\sqrt2$; the inequalities are strict
+concavity. (3) Here
+$\mathsf V_{ii}=\tfrac12[v(\Sigma(1+\rho))+v(\Sigma(1-\rho))]$ decreases
+strictly in $|\rho|$ at every fixed $b$, and the profit
+$b(\mathsf V_{ii}-\sqrt{2k\mathsf V_{ii}})$ increases in $\mathsf V_{ii}$
+wherever it is positive; comparing at the maximising intensity of the
+larger $|\rho|$ gives the strict monotonicity. As $|\rho|\to1$,
+$\mathsf V_{ii}\to v(2\Sigma)/2$, which is the stand-alone root
+$r(\sqrt2\,b)$, so the profit tends to $1/\sqrt2$ times the stand-alone
+profit at intensity $\sqrt2\,b$.
+\end{proof}
+
+\begin{proposition}[domino through a shared overhead]
+\label{ca:prop:overhead}
+Let $n$ uncorrelated assets share an overhead $F_s$ equally among the
+active ones, each with an own fixed cost $f<F_c$. With $m$ assets active
+each of them is viable if and only if $F_s\le m(F_c-f)$. Hence, if
+$(n-1)(F_c-f)<F_s\le n(F_c-f)$, all $n$ assets are viable together and
+the exit of any one leaves no viable asset.
+\end{proposition}
+
+\begin{proof}
+An uncorrelated asset earns at most $F_c$ and attains it, and its share
+of the costs with $m$ active is $f+F_s/m$. After one exit the remaining
+$m\le n-1$ assets each face $F_s/m\ge F_s/(n-1)>F_c-f$.
+\end{proof}
+
+Let now two uncorrelated assets have the joint capacity cost
+$kT_1+kT_2+k_{12}T_1T_2$, each insider bearing its own linear term and
+the whole cross term. An insider who takes the other's capacity $T_j$ as
+given faces the capacity price $k+k_{12}T_j$, so a symmetric active
+equilibrium has an effective price $k_e$ with
+\[
+ k_e=k+k_{12}\,T^*(k_e),\qquad\text{that is}\qquad
+ \gamma(k_e)=k_{12},\quad\gamma(k_e):=\frac{k_e-k}{T^*(k_e)},
+\]
+where $T^*$ and $F_c$ are the functions of the capacity price of
+Section~\ref{ca:sec:welfare}, and each asset then earns $F_c(k_e)$.
+Assets are viable when $F_c(k_e)\ge F$ for the fixed cost $F$ per asset.
+
+\begin{theorem}[domino through capacity synergy]\label{ca:thm:synergy}
+On $(0,k)$ the function $\gamma$ is negative and has a unique minimiser
+$k_\dagger$; it decreases on $(0,k_\dagger]$ and increases on
+$[k_\dagger,k]$. For $\gamma(k_\dagger)\le k_{12}<0$ let $k_e$ be the
+root of $\gamma=k_{12}$ in $[k_\dagger,k)$, the upper-branch root. Let
+$F>F_c(k)$, so that neither asset is viable alone. Then both assets are
+viable at the upper-branch root if and only if
+\[
+ F\le F_c(k_\dagger)\qquad\text{and}\qquad
+ \gamma(k_\dagger)\le k_{12}\le\gamma(k_F),\quad F_c(k_F)=F .
+\]
+If $F>F_c(k_\dagger)$, no coupling
+$k_{12}\in[\gamma(k_\dagger),0)$ makes both assets viable at the
+upper-branch root. For $k_{12}>0$ the equilibrium price is unique and
+exceeds $k$, so the exit of one asset raises the largest fixed cost that
+the other can cover.
+\end{theorem}
+
+\begin{proof}
+Let $X=(4ak_e/\Sigma)^{1/3}$ and let $X_0$ be its value at $k_e=k$. By
+the formula for $T^*$, $-\gamma$ is a positive multiple of
+$(X_0^3-X^3)X^2(1-X)^{-1/2}$. With $t=X/X_0\in(0,1)$ its logarithmic
+derivative in $X$ is $-\mathsf q(t)/X$, where
+\[
+ \mathsf q(t)=\frac{3t^3}{1-t^3}-2-\frac{X_0t}{2(1-X_0t)} .
+\]
+One has $\mathsf q(0)=-2$ and $\mathsf q\to+\infty$ as $t\to1$. A point
+with $\mathsf q\ge0$ has $t^3\ge2/5$, hence $t^2>1/2>X_0/2$, and for
+such $t$ the inequality $1-t^3\le3(1-t)\le3(1-X_0t)$ gives
+\[
+ \mathsf q'(t)=\frac{9t^2}{(1-t^3)^2}-\frac{X_0}{2(1-X_0t)^2}
+ \ge\frac{t^2-X_0/2}{(1-X_0t)^2}>0 .
+\]
+So $\mathsf q$ has exactly one zero, negative before it and positive
+after it, which gives the unimodality of $\gamma$. For the threshold
+statement, $F_c$ decreases in the price, so the upper-branch root is
+viable if and only if $k_e\le k_F$. If $F\le F_c(k_\dagger)$ then
+$k_F\ge k_\dagger$, both prices lie on the branch where $\gamma$
+increases, and $k_e\le k_F$ is $k_{12}\le\gamma(k_F)$. If
+$F>F_c(k_\dagger)$ then $F_c(k_e)\le F_c(k_\dagger)<F$ for every
+upper-branch root. For $k_{12}>0$ the function
+$k_e-k-k_{12}T^*(k_e)$ increases in $k_e$ and has a single root, above
+$k$; after an exit the survivor faces the price $k<k_e$.
+\end{proof}
+
+\begin{remark}[the lower branch]\label{ca:rem:lower}
+For $\gamma(k_\dagger)<k_{12}<0$ the equation $\gamma=k_{12}$ has a
+second root $k_e^-\in(0,k_\dagger)$, at which capacities are larger and
+the effective price lower. Theorem~\ref{ca:thm:synergy} concerns the
+upper-branch root only. On the lower branch viability holds if and only
+if $k_e^-\le k_F$, and since $\gamma$ decreases there this can hold also
+when $F>F_c(k_\dagger)$: every coupling with
+$\gamma(k_F)\le k_{12}<0$ and $k_F<k_\dagger$ has $F_c(k_e^-)\ge F$. The
+condition $F\le F_c(k_\dagger)$ cannot be omitted from the theorem. At
+$a=0.3$, $\Sigma=\sz=1$, $k=0.05$ a numerical evaluation gives
+$F_c(k)=0.474684$, $k_\dagger=0.021200$,
+$\gamma(k_\dagger)=-0.004942$ and $F_c(k_\dagger)=0.593073$; for
+$F=0.62$ one finds $k_F=0.016937$ and $\gamma(k_F)=-0.004813$, and the
+coupling $k_{12}=-0.004877$ lies between $\gamma(k_\dagger)$ and
+$\gamma(k_F)$ although its upper-branch root $0.024302$ has
+$F_c=0.575894<F$. These digits are floating-point evaluations.
+\end{remark}
+
+\begin{corollary}[three assets]\label{ca:cor:three}
+Let three uncorrelated assets be coupled pairwise with the same
+$k_{12}<0$, each insider bearing its own linear term and its two cross
+terms, and let $2k_{12}\ge\gamma(k_\dagger)$. Let $k_e^{(3)}$ and
+$k_e^{(2)}$ be the roots in $[k_\dagger,k)$ of $\gamma=2k_{12}$ and
+$\gamma=k_{12}$, the effective prices with three and with two active
+assets. Then $k_e^{(3)}<k_e^{(2)}<k$ and
+$F_c(k_e^{(3)})>F_c(k_e^{(2)})>F_c(k)$. If
+\[
+ F_c\bigl(k_e^{(2)}\bigr)<F\le F_c\bigl(k_e^{(3)}\bigr),
+\]
+all three assets are viable together at the upper-branch root, and after
+the exit of any one of them neither two assets at their upper-branch
+root nor a single asset is viable.
+\end{corollary}
+
+\begin{proof}
+With $m$ active assets an insider faces the price
+$k+(m-1)k_{12}T^*$, so the symmetric equilibrium solves
+$\gamma(k_e)=(m-1)k_{12}$. On $[k_\dagger,k]$ the function $\gamma$
+increases from $\gamma(k_\dagger)$ to $0$, and
+$\gamma(k_\dagger)\le2k_{12}<k_{12}<0$ orders the roots. $F_c$ decreases
+in the price.
+\end{proof}
+
+The restriction to the roots in $[k_\dagger,k)$ is essential in
+Corollary~\ref{ca:cor:three}. On $(0,k_\dagger)$ the function $\gamma$
+decreases, so the root of $\gamma=2k_{12}$ there is larger than the root
+of $\gamma=k_{12}$, the three-asset threshold is the smaller of the two,
+and the cascade described does not occur between lower-branch roots. At
+the parameters of Remark~\ref{ca:rem:lower} and $k_{12}=-0.0022$ a
+numerical evaluation gives the upper-branch thresholds
+$F_c(k_e^{(3)})=0.546576>F_c(k_e^{(2)})=0.499499$ and the lower-branch
+thresholds $0.652620<0.768187$.
+
+\endgroup
+

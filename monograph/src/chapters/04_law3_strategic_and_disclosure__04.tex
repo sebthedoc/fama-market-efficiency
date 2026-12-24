@@ -1,0 +1,413 @@
+\section{Non-commuting fast-trading limits}\label{sec:mixed-limits}
+
+\paragraph{Theorem (fixed-\(z\) limit of mixed entry).}
+Fix \(\nu,\sigma,\Sigma_0>0\), \(z=k/G_{\max}\in(0,1)\) and
+\(m\ge2\) mixers. For all sufficiently small \(\Delta\) the economy
+lies in the monopoly window uniformly in the pool size, and
+\[
+ \frac{k-\pi_2(\Delta)}{\pi_1(\Delta)-\pi_2(\Delta)}\le\bigl(1-p_m(k,\Delta)\bigr)^{m-1}\le\frac{k}{\pi_1(\Delta)} .
+\]
+Consequently
+\[
+ \lim_{\Delta\downarrow0}p_m(k,\Delta)=1-z^{\frac1{m-1}},
+\]
+and the normalized lifetime-weighted error of the mixed equilibrium
+with \(m\) mixers converges to
+\begin{equation}\label{eq:law3-VN}
+ V_m(z):=z^{\frac m{m-1}}+\frac m3\,z\bigl(1-z^{\frac1{m-1}}\bigr)
+ =\frac m3\,z-\frac{m-3}3\,z^{\frac m{m-1}},\qquad
+ V_\infty(z):=\lim_{m\to\infty}V_m(z)=z\Bigl(1-\frac{\ln z}3\Bigr).
+\end{equation}
+In particular \(V_2(z)=(z^2+2z)/3\) and \(V_3(z)=z\). For \(m=2\), with
+\(\varepsilon(\Delta):=\pi_2(\Delta)/G_{\max}=\tfrac{C_2}2\sqrt{2\nu\Delta}\,(1+O(\Delta))\),
+\[
+ p_2(k,\Delta)=(1-z)+(1-z)\,\varepsilon(\Delta)+O(\Delta),\qquad
+ \frac{\bar V_{\mathrm{mix},2}(k,\Delta)}{\Sigma_0}=\frac{z^2+2z}3-\frac{2(1-z^2)}3\,\varepsilon(\Delta)+O(\Delta).
+\]
+
+\begin{proof}
+Let \(x=(1-p_m)^{m-1}\) be the probability that no other mixer enters.
+Indifference reads
+\(k=x\,\pi_1+(1-x)\,\mathbb E[\pi_{1+X}\mid X\ge1]\), and
+\(0<\pi_{1+j}\le\pi_2\) for \(j\ge1\) gives the sandwich. Since
+\(\pi_1\to G_{\max}\) and \(\pi_2\to0\), \(x\to z\). The count \(n\) is
+\(\mathrm{Bin}(m,p_m)\), and
+\[
+ \frac{\bar V_{\mathrm{mix},m}}{\Sigma_0}=(1-p_m)^m+m\,p_m(1-p_m)^{m-1}f_1(q)+\sum_{n=2}^m\binom mn p_m^n(1-p_m)^{m-n}f_n(q).
+\]
+With \(f_1\to\tfrac13\) and \(0<f_n\le f_2=O(\Delta)\) for \(n\ge2\)
+the limit is \(z^{m/(m-1)}+\tfrac m3z(1-z^{1/(m-1)})\). For
+\(m\to\infty\), \(z^{1/(m-1)}=1-\ln(1/z)/(m-1)+O(m^{-2})\), the count
+converges to a Poisson variable with mean \(\ln(1/z)\), and
+\(V_m(z)\to z(1-\tfrac13\ln z)\).
+\end{proof}
+
+\paragraph{Proposition (monotonicity and crossovers).}
+Let \(\Delta V_m(z):=V_m(z)-\tfrac13\) be the gap to the pure and
+sequential limit.
+\begin{enumerate}
+\item For every \(m\ge2\) and \(z\in(0,1)\),
+ \[
+  V_m'(z)=\frac m3\Bigl(1-\frac{m-3}{m-1}\,z^{\frac1{m-1}}\Bigr)>\frac23,\qquad
+  V_\infty'(z)=\frac{2-\ln z}3>\frac23 .
+ \]
+ Since \(V_m(0)=0\) and \(V_m(1)=1\), there is a unique
+ \(z^*(m)\in(0,1)\) with \(V_m(z^*(m))=\tfrac13\); the gap is negative
+ on \((0,z^*(m))\) and positive on \((z^*(m),1)\), and it ranges over
+ \((-\tfrac13,+\tfrac23)\) for every \(m\in\{2,3,\dots,\infty\}\).
+\item \(V_m(z)\) is strictly increasing in \(m\) at every fixed
+ \(z\in(0,1)\), and \(z^*(m)\) is strictly decreasing in \(m\).
+\item The crossovers are
+ \[
+ \begin{gathered}
+  z^*(2)=\sqrt2-1=0.4142135623730950\ldots,\qquad z^*(3)=\frac13,\\
+  z^*(\infty)=-\frac1{W_{-1}(-e^{-3})}=0.2219636840630690\ldots,
+ \end{gathered}
+ \]
+ where \(W_{-1}\) is the lower real branch of the Lambert function.
+\end{enumerate}
+
+\begin{proof}
+Item 1 is a direct differentiation; the bound holds because
+\(\tfrac{m-3}{m-1}z^{1/(m-1)}<\tfrac{m-3}{m-1}\) for \(m\ge4\), while
+\(V_3'=1\) and the bracket exceeds \(1\) for \(m=2\). For item 2 put
+\(t=1/(m-1)\in(0,1]\), \(a=\ln(1/z)>0\) and \(u=at\). Then
+\[
+ \frac{V_m(z)}z=\frac13+\frac23e^{-at}+\frac{1-e^{-at}}{3t},\qquad
+ 3t^2\frac{d}{dt}\Bigl(\frac{V_m(z)}z\Bigr)=e^{-u}\bigl(1+u-e^u\bigr)-2ut\,e^{-u}<0 ,
+\]
+because \(e^u>1+u\). Since \(t\) decreases in \(m\), \(V_m(z)\)
+increases in \(m\). For item 3, \(V_2(z)=\tfrac13\) reads
+\(z^2+2z=1\); \(V_3(z)=z\); and \(z(3-\ln z)=1\) with \(w=3-\ln z>3\)
+gives \((-w)e^{-w}=-e^{-3}\).
+\end{proof}
+
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\hline
+\(m\) & \(z^*(m)\) & \(V_m(0.1)\) & \(V_m(0.5)\) & \(V_m(0.9)\) & \(\Delta V_m(0.25)\) & \(\Delta V_m(0.5)\) & \(\Delta V_m(0.75)\)\\
+\hline
+2 & 0.414214 & 0.070000 & 0.416667 & 0.870000 & \(-0.145833\) & \(+0.083333\) & \(+0.354167\)\\
+3 & 0.333333 & 0.100000 & 0.500000 & 0.900000 & \(-0.083333\) & \(+0.166667\) & \(+0.416667\)\\
+4 & 0.300267 & 0.117861 & 0.534383 & 0.910353 & \(-0.052497\) & \(+0.201050\) & \(+0.439527\)\\
+5 & 0.282315 & 0.129177 & 0.553035 & 0.915598 & \(-0.034518\) & \(+0.219701\) & \(+0.451364\)\\
+10 & 0.250053 & 0.152672 & 0.586480 & 0.924441 & \(-0.000059\) & \(+0.253146\) & \(+0.471720\)\\
+20 & 0.235532 & 0.164675 & 0.601501 & 0.928203 & \(+0.016350\) & \(+0.268168\) & \(+0.480532\)\\
+50 & 0.227282 & 0.171917 & 0.610029 & 0.930285 & \(+0.025923\) & \(+0.276696\) & \(+0.485450\)\\
+100 & 0.224605 & 0.174334 & 0.612795 & 0.930953 & \(+0.029069\) & \(+0.279462\) & \(+0.487032\)\\
+\(\infty\) & 0.221964 & 0.176753 & 0.615525 & 0.931608 & \(+0.032191\) & \(+0.282191\) & \(+0.488587\)\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Corollary (the limits do not commute).}
+Let \(V(k,\Delta)\) be the equilibrium normalized lifetime-weighted
+error under observable entry with a pool of \(N\ge2\).
+\begin{enumerate}
+\item Under pure Nash or sequential entry,
+ \(\lim_{k\downarrow0}\lim_{\Delta\downarrow0}V=\tfrac13\) and
+ \(\lim_{\Delta\downarrow0}\lim_{k\downarrow0}V=0\). The discontinuity
+ is the jump of size \(\tfrac13\) across \(k=\pi_2(\Delta)\). With a
+ pool of one the two limits agree at \(\tfrac13\).
+\item Under symmetric or subset mixing both iterated limits are \(0\),
+ with the convention \(p_m=1\) when \(k\le\pi_m(\Delta)\), where no
+ interior mixing probability exists. Taking \(\Delta\downarrow0\) at
+ fixed \(z\in(0,1)\) leaves the non-vanishing value
+ \(V_m(z)\in(0,1)\), which sweeps \((0,1)\) as \(z\) varies. Along the
+ joint limit \(k\downarrow0\), \(\Delta=o(k^2)\) the mixed error tends
+ to \(0\) uniformly in \(2\le m\le N\) and in \(N\). Indeed, with
+ \(x=(1-p_m)^{m-1}\le\kappa:=k/\pi_1\le e^{-1}\) and
+ \((m-1)p_m\le\ln(1/x)\), the probability of no entrant is at most
+ \(\kappa\), that of exactly one is
+ \(mp_mx\le2x\ln(1/x)\le2\kappa\ln(1/\kappa)\), and \(f_n\le f_2\) for
+ \(n\ge2\). So the error is at most
+ \(\kappa+2\kappa\ln(1/\kappa)+f_2\) (if \(k\le\pi_m\), it is
+ \(f_m\le f_2\)).
+\item The set of limiting errors of observable-entry Nash equilibria at
+ fixed \(z\in(0,1)\) and pool size \(N\) is
+ \[
+  \mathcal V_N^{\mathrm{NE}}(z)=\bigl\{\tfrac13\bigr\}\cup\bigl\{V_m(z):m=2,\dots,N\bigr\}.
+ \]
+\end{enumerate}
+Symmetric mixing gives a strictly lower limiting error than pure or
+sequential entry if and only if \(z<z^*(N)\), and a strictly higher one
+if and only if \(z>z^*(N)\). Larger pools raise the mixed error at
+every fixed \(z\).
+
+\paragraph{Theorem (joint-scaling phases).}
+Let \(k\downarrow0\) and \(\Delta\downarrow0\) along
+\(\Delta=c\,k^\alpha\), equivalently \(k=\tilde c\,\Delta^\beta\) with
+\(\beta=1/\alpha\) and \(\tilde c=c^{-1/\alpha}\), and put
+\(c_\Delta^*(n):=1/c_{\pi,n}^2=n^2/(C_n^2\sigma^2\Sigma_0)\) for
+\(n\ge2\). Write \(n^*\) for the pure and sequential count and \(V\)
+for the corresponding error; for the symmetric mixed equilibrium of the
+whole pool write \(p_N\) and \(V^{\mathrm{mix}}\).
+\begin{enumerate}
+\item \(\alpha>2\), that is \(\Delta=o(k^2)\). Then \(n^*=1\)
+ eventually and \(V\to\tfrac13\), while
+ \(V^{\mathrm{mix}}\sim Nk/(3G_{\max})=\Theta(k)\to0\).
+\item \(\alpha=2\) and \(0<c<c_\Delta^*(2)\), that is
+ \(\tilde c>c_{\pi,2}\). Then \(n^*=1\) eventually and
+ \(V\to\tfrac13\), while
+ \(V^{\mathrm{mix}}\sim N(\tilde c-c_{\pi,N})\sqrt\Delta/(3G_{\max})=\Theta(\sqrt\Delta)\);
+ for \(N=2\),
+ \(1-p_2\sim(\tilde c-c_{\pi,2})\sqrt\Delta/G_{\max}\).
+\item \(\alpha=2\) and \(c=c_\Delta^*(2)\) (knife edge). Because
+ \(a_2<0\),
+ \(k-\pi_2\sim-a_2\,c_{\pi,2}\,\nu\,\Delta^{3/2}>0\), so \(n^*=1\) and
+ \(V\to\tfrac13\). For \(N=2\),
+ \(1-p_2=\Theta(\Delta^{3/2})=\Theta(k^3)\) and
+ \(V^{\mathrm{mix}}\sim f_2(q)=\nu\,c_\Delta^*(2)\,k^2/(1-\bar r_2)=\Theta(\Delta)\);
+ for \(N\ge3\), \(p_N<1\) and
+ \(V^{\mathrm{mix}}\sim N(c_{\pi,2}-c_{\pi,N})\sqrt\Delta/(3G_{\max})\).
+\item \(\alpha=2\) and \(c_\Delta^*(2)<c<c_\Delta^*(N)\) (\(N\ge3\)).
+ Then \(n^*\ge2\) eventually and \(V=f_{n^*}(q)=\Theta(\Delta)\),
+ while the mixed equilibrium remains interior and
+ \(V^{\mathrm{mix}}\sim N(\tilde c-c_{\pi,N})\sqrt\Delta/(3G_{\max})=\Theta(\sqrt\Delta)\),
+ a strictly slower rate. At the upper edge \(c=c_\Delta^*(N)\) one has
+ \(\pi_N<k\) because \(a_N<0\). So \(n^*=N-1\) eventually and
+ \(V=f_{N-1}(q)\sim\nu\Delta/(1-\bar r_{N-1})\), while the mixed
+ equilibrium stays interior with
+ \(1-p_N\sim-a_Nc_{\pi,N}\nu\Delta/\bigl((N-1)(c_{\pi,N-1}-c_{\pi,N})\bigr)\)
+ and \(V^{\mathrm{mix}}\sim\nu\Delta/(1-\bar r_N)\).
+\item \(\alpha=2\) and \(c>c_\Delta^*(N)\). Then \(n^*=N\) and
+ \(p_N=1\) eventually, and
+ \(V=V^{\mathrm{mix}}=f_N(q)\sim\nu\Delta/(1-\bar r_N)\).
+\item \(0<\alpha<2\), that is \(k=o(\sqrt\Delta)\). For finite \(N\),
+ \(n^*=N\), \(p_N=1\) and \(V=f_N(q)=\Theta(\Delta)=\Theta(k^\alpha)\).
+ For an infinite pool under pure entry,
+ \(n^*\sim(\sigma\sqrt{\Sigma_0}/\tilde c)^{2/3}\Delta^{(1-2\beta)/3}\to\infty\) and
+ \(V\sim\nu\Delta\).
+\end{enumerate}
+
+\begin{proof}
+All items follow from the expansions of the fast-trading corollary and
+the theorem on the fixed-\(z\) limit of mixed entry:
+\(\pi_n(\Delta)=c_{\pi,n}\sqrt\Delta(1+a_n\nu\Delta+\cdots)\) decides
+on which side of each threshold \(k\) lies, the sandwich for
+\((1-p_N)^{N-1}\) gives the mixing probability, and
+\(V^{\mathrm{mix}}=(1-p_N)^N+Np_N(1-p_N)^{N-1}f_1+O(f_2)\) gives the
+error. At the knife edge the leading terms of \(k-\pi_2\) cancel and
+the sign is decided by \(a_2=-5.1889167\); at unit parameters
+\(k-\pi_2\sim4.7650058\,\Delta^{3/2}\), so \(1-p_2\) is of order
+\(\Delta^{3/2}\) and the mixed error is dominated by the duopoly term
+\(p_2^2f_2(q)\). For the infinite pool the count and the
+error are given, with explicit bounds, by
+Theorem~\ref{uj:six} and the corollary following it.
+
+The mixing probability is obtained as follows, with the pool \(N\) fixed.
+Whenever entry is mixed, that is, for \(\pi_N<k<\pi_1\),
+\(x=(1-p_N)^{N-1}\le k/\pi_1\to0\), so \(p_N\to1\). The indifference
+condition reads \(x=(k-E_1)/(\pi_1-E_1)\) with
+\(E_1=\mathbb E[\pi_{1+X}\mid X\ge1]\), \(X\sim\mathrm{Bin}(N-1,p_N)\). Since
+\(\mathbb P(X=N-1\mid X\ge1)\to1\) and \(\pi_{1+j}\le\pi_2=O(\sqrt\Delta)\) for
+\(j\ge1\), \(E_1=\pi_N+o(\sqrt\Delta)\). Hence
+\(x\sim(k-\pi_N)/G_{\max}\) when \(k-\pi_N\) is of order \(\sqrt\Delta\) or
+larger.
+
+At the edge \(c=c_\Delta^*(N)\), \(N\ge3\), put \(y:=1-p_N\). Indifference
+reads
+\(k-\pi_N=\sum_{i=1}^{N-1}\binom{N-1}iy^i(1-y)^{N-1-i}(\pi_{N-i}-\pi_N)\),
+where all terms are nonnegative, \(y\to0\) and
+\(k-\pi_N\sim-a_Nc_{\pi,N}\nu\Delta^{3/2}\). The term \(i=1\) gives
+\(y=O(\Delta)\). The other terms are then \(o(\Delta^{3/2})\), so
+\((N-1)y(\pi_{N-1}-\pi_N)\sim k-\pi_N\). The error of the mixed
+equilibrium is \(f_N(q)+O(\Delta^2)\).
+\end{proof}
+
+\subsection{Rent bounds uniform in the number of insiders and the clock}\label{sec:law3-uniform}
+
+For \(n\ge2\) let \(r=r_n^*(q)\) and define
+\[
+ R_n(q):=\frac{\sqrt{n\,r(1-r)}}{1-q\sqrt r},\qquad\text{so that}\qquad
+ \pi_n(\Delta)=\sigma\sqrt{\Sigma_0\Delta}\;q\;n^{-3/2}R_n(q).
+\]
+We use that \(g_n'>0\) at the root, that \(r_n^*(q)\) increases in \(q\)
+from \(1/(n+1)\) to \(\bar r_n<1\), and that \(\pi_n\) decreases strictly
+in \(n\).
+
+\paragraph{The two endpoints.}
+\begin{lemma}[monotonicity in $q$]\label{uj:monq}
+For each $n\ge2$, $R_n$ is strictly increasing on $[0,1]$ and $R_n(0)=n/(n+1)$.
+\end{lemma}
+\begin{proof}
+With $r'(q)=1/g_n'(r)$,
+\[
+ \frac{d}{dq}\ln R_n=\frac{1-2r+qr^{3/2}}{2r(1-r)(1-q\sqrt r)\,g_n'(r)}+\frac{\sqrt r}{1-q\sqrt r}.
+\]
+By \eqref{eq:law3-root}, $qr^{3/2}=((n+1)r-1)/(1+(n-1)r)$, hence
+$1-2r+qr^{3/2}=2(n-1)r(1-r)/(1+(n-1)r)>0$. Both terms are positive.
+The value at $0$ is $\sqrt{n\cdot\frac1{n+1}\cdot\frac n{n+1}}$.
+\end{proof}
+
+\begin{lemma}[the endpoint $q=1$]\label{uj:end}
+Let $s_n=\sqrt{\bar r_n}$. Then $s_n$ is the unique root in $(0,1)$ of
+\begin{equation}\label{uj:h}
+ h_n(s):=(n-1)(s^4+s^3)+ns^2-s-1=0,
+\end{equation}
+it decreases strictly in $n$, $s_n<n^{-1/2}$ for $n\ge3$, and
+\begin{equation}\label{uj:Rs}
+ R_n(1)=\rho(s_n),\qquad \rho(s):=(1+s)\sqrt{\frac{1+s^3}{1-s^3}} .
+\end{equation}
+Consequently $R_n(1)$ decreases strictly in $n$, with limit $1$.
+\end{lemma}
+\begin{proof}
+At $q=1$, \eqref{eq:law3-root} reads $(n-1)s^5+s^3-(n+1)s^2+1=0$, and the left side
+equals $(s-1)h_n(s)$. Since $h_n$ is convex on $[0,\infty)$ with $h_n(0)=-1$ and
+$h_n(1)=3n-4>0$, it has one root in $(0,1)$. As $\partial h_n/\partial n=s^4+s^3+s^2>0$,
+that root decreases in $n$. Next $h_n(n^{-1/2})=n^{-2}(n-1-\sqrt n)>0$ for $n\ge3$.
+Equation \eqref{uj:h} says $(n-1)s^2(1+s+s^2)=1+s-s^2$, so
+\[
+ ns^2=\frac{(1+s)(1+s^3)}{1+s+s^2}.
+\]
+Inserting this in $R_n(1)^2=ns^2(1+s)/(1-s)$ and using
+$(1-s)(1+s+s^2)=1-s^3$ gives \eqref{uj:Rs}. The function $\rho$ increases on
+$(0,1)$, $\rho(0)=1$, and $s_n\to0$.
+\end{proof}
+
+\paragraph{The uniform bound.}
+Here \(\rho(s_2)/\sqrt2=C_2=1.8366090637847936\ldots\), the duopoly constant.
+\begin{theorem}[uniform in $(n,q)$]\label{uj:main}
+For all $n\ge2$ and all $\Delta>0$,
+\begin{equation}\label{uj:sharp}
+ \frac{n}{n+1}<R_n(q)<\rho(s_n),
+\end{equation}
+and therefore
+\begin{equation}\label{uj:two}
+ c_{\rm lo}\;\sigma\sqrt{\Sigma_0\Delta}\,q\,n^{-3/2}<\pi_n(\Delta)<
+ c_{\rm hi}\;\sigma\sqrt{\Sigma_0\Delta}\,q\,n^{-3/2},
+\end{equation}
+\[
+ c_{\rm lo}=\tfrac23,\qquad c_{\rm hi}=\sqrt2\,C_2=2.59735\ldots
+\]
+Both constants are best possible: they are the limits of $R_2(q)$ as
+$q\downarrow0$ and $q\uparrow1$. Moreover, with $a:=2C_2-\sqrt2=2.25900\ldots$,
+\begin{equation}\label{uj:rate}
+ -\frac1{n+1}<R_n(q)-1<\frac{a}{\sqrt n}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+\eqref{uj:sharp} is Lemma~\ref{uj:monq} together with Lemma~\ref{uj:end}. Then
+$n/(n+1)\ge2/3$ and $\rho(s_n)\le\rho(s_2)$ give \eqref{uj:two} and sharpness.
+For \eqref{uj:rate} only the upper side needs an argument. For $n=2$,
+$\rho(s_2)=1+a/\sqrt2$. The function $x\mapsto\sqrt{(1+x)/(1-x)}$ is convex and
+increasing on $[0,1)$, so $G(s):=\sqrt{(1+s^3)/(1-s^3)}$ is convex with $G(0)=1$.
+Hence $(\rho(s)-1)/s=(G(s)-1)/s+G(s)$ is increasing. For $n\ge3$,
+$\rho(s_n)<\rho(n^{-1/2})$ and
+$\sqrt n\,(\rho(n^{-1/2})-1)\le\sqrt3\,(\rho(3^{-1/2})-1)<1.6<a$.
+\end{proof}
+
+\begin{remark}[the factor $q$ cannot be dropped from the lower bound]
+No $c>0$ satisfies $\pi_n(\Delta)\ge c\,n^{-3/2}\sqrt\Delta$ for all $q\in(0,1)$:
+by \eqref{uj:two} the ratio $\pi_n n^{3/2}/\sqrt\Delta$ is of exact order $q$, which
+tends to $0$ as $\Delta\to\infty$. The upper bound remains true without $q$.
+On any range $\Delta\le\Delta_1$ the lower constant without $q$ is
+$\tfrac23e^{-\nu\Delta_1}$. The case $n=1$ is genuinely excluded:
+$\pi_1(\Delta)$ has a positive finite limit as $\Delta\downarrow0$.
+\end{remark}
+
+\paragraph{The unlimited pool.}
+Let the pool be unlimited, entry pure (or sequential), an indifferent insider
+entering: $n^*=\max\{n:\pi_n(\Delta)\ge k\}$, which is well defined by rent
+descent. Put
+\[
+ K:=\frac{k}{\sigma\sqrt{\Sigma_0\Delta}\,q},\qquad x:=K^{-2/3}.
+\]
+\begin{theorem}[non-asymptotic count and error]\label{uj:six}
+If $x\ge4$ (that is, $K\le1/8$), then
+\begin{equation}\label{uj:count}
+ x-2<n^*\le x+\frac{2\sqrt2\,a}{3}\sqrt x,
+\end{equation}
+and the price error $V=f_{n^*}(q)=(1-q)/(1-q\,r_{n^*}^*(q))$ satisfies
+\begin{equation}\label{uj:V}
+ \nu\Delta\Bigl(1-\frac{\nu\Delta}2\Bigr)\le V\le\nu\Delta\,\frac{n^*}{n^*-1}.
+\end{equation}
+\end{theorem}
+The bounds of Theorems~\ref{uj:main} and~\ref{uj:six} are formalized in
+the Lean module \texttt{UniformScalingCore}
+(Section~\ref{lean:sec:standalone}, in the record of the complete book).
+\begin{proof}
+The condition $\pi_n\ge k$ reads $R_n(q)\,n^{-3/2}\ge K$. Since
+$R_2(q)>2/3$ and $(2/3)2^{-3/2}>1/8$, $n^*\ge2$. From $\pi_{n^*+1}<k$ and
+\eqref{uj:sharp},
+\[
+ \frac{n^*+1}{n^*+2}(n^*+1)^{-3/2}<K,\quad\text{so}\quad
+ x^{3/2}<(n^*+2)(n^*+1)^{1/2}\le(n^*+2)^{3/2},
+\]
+which is the left side of \eqref{uj:count}. From $\pi_{n^*}\ge k$ and \eqref{uj:rate},
+$n^{*3/2}\le(1+a/\sqrt{n^*})\,x^{3/2}$. As $(1+u)^{2/3}\le1+2u/3$,
+$n^*\le x+\frac{2a}{3}\,x/\sqrt{n^*}$. For $x\ge4$ we have $n^*>x-2\ge x/2$,
+which gives the right side. For \eqref{uj:V}: $0<r_{n^*}^*(q)<1$ gives
+$V\ge1-q\ge\nu\Delta(1-\nu\Delta/2)$. If $n^*\ge3$ then
+$r_{n^*}^*(q)<\bar r_{n^*}<1/n^*$ by Lemma~\ref{uj:end}, and $1-q\le\nu\Delta$
+gives the upper bound. Finally $x\ge4$ forces $n^*\ge3$, since $n^*>x-2\ge2$.
+\end{proof}
+
+\begin{corollary}[the phase $0<\alpha<2$]
+Let $k=\tilde c\,\Delta^\beta$ with $\tilde c>0$ and $\beta=1/\alpha>1/2$. Then as
+$\Delta\downarrow0$,
+\[
+ n^*\sim\Bigl(\frac{\sigma\sqrt{\Sigma_0}}{\tilde c}\Bigr)^{2/3}\Delta^{(1-2\beta)/3}\to\infty,
+ \qquad V\sim\nu\Delta .
+\]
+An explicit range on which Theorem~\ref{uj:six} applies is
+\[
+ \Delta\le\min\Bigl\{\frac1\nu,\ \Bigl(\frac{\sigma\sqrt{\Sigma_0}}{8e\,\tilde c}\Bigr)^{1/(\beta-1/2)}\Bigr\}.
+\]
+\end{corollary}
+\begin{proof}
+On that range $1/q\le e$, so $K=\tilde c\,\Delta^{\beta-1/2}/(\sigma\sqrt{\Sigma_0}\,q)\le1/8$.
+Now $x\to\infty$ and $q\to1$; apply \eqref{uj:count} and \eqref{uj:V}.
+\end{proof}
+
+\begin{corollary}[finite pool]
+For a pool of $N\ge2$, if $K\le\frac{N}{N+1}N^{-3/2}$ then $\pi_N>k$, so
+$n^*=N$ and $p_N=1$, and
+$1-q\le V=V^{\rm mix}=f_N(q)\le(1-q)/(1-\bar r_2)$. Hence $V=\Theta(\Delta)$ with
+explicit constants, and $V\sim\nu\Delta/(1-\bar r_N)$ as $\Delta\downarrow0$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{uj:main} gives $\pi_N>k$. Use $0<r_N^*(q)<\bar r_N\le\bar r_2$ and
+continuity of $r_N^*$ at $q=1$.
+\end{proof}
+
+\begin{remark}[ties]
+If $\pi_{n^*}=k$ then $n^*-1$ is also a pure equilibrium count. The two
+asymptotic statements are unchanged, and \eqref{uj:count} holds after subtracting
+one from its left side.
+\end{remark}
+
+\paragraph{Remark (position relative to Holden and Subrahmanyam).}
+In their finite-horizon linear auction equilibria, \citet{holdensubrahmanyam1992} show that with a fixed number
+\(N\ge2\) of identically informed traders, information is revealed
+almost immediately as the interval between auctions shrinks. In the
+present notation this is the statement \(f_n(q)=O(\Delta)\) for fixed
+\(n\ge2\), and it is an input here, not a result: the rate constant
+\(1/(1-\bar r_n)\) and the uniform bound \(f_n\le2.130\,\nu\Delta\) are
+its quantitative form in the exponential-lifetime economy. Their
+analysis takes the number of informed traders as given. What this
+section adds is the entry stage: with a cost \(k\) and observable
+counts, the fast-trading limit of the price error is \(\tfrac13\) under
+pure and sequential entry (one insider, because the second insider's
+rent is \(O(\sqrt\Delta)\)), it is \(V_m(z)\) under mixing, and under
+pure or sequential entry it is \(0\) once the cost eventually falls
+below the duopoly rent \(\pi_2(\Delta)\sim c_{\pi,2}\sqrt\Delta\). The
+conclusion ``competition among insiders makes prices efficient as
+trading becomes continuous'' therefore holds along paths with
+\(k=o(\sqrt\Delta)\), and more generally with
+\(\limsup k/\sqrt\Delta<c_{\pi,2}\), and fails along paths with
+\(\Delta=o(k^2)\) under pure or sequential entry. \citet{fosterviswanathan1993} contain
+the one-period entry count with observable entry and the vanishing of
+fixed-\(N\) profits as the number of auctions grows; they give no bound
+uniform in \(N\) at a finite clock. \citet{kyle1989} analyzes costly information acquisition in a single-period market with strategic demand schedules and linear equilibria. Here entrants submit market orders repeatedly after the count becomes public.
+
+A targeted literature search for the bounds of
+Section~\ref{sec:law3-uniform} found the model and the qualitative
+statements recalled above in \citet{holdensubrahmanyam1992} and
+\citet{fosterviswanathan1993}. It found no earlier statement of the
+two-sided bound \eqref{uj:two} with constants valid for every \(n\ge2\)
+and every \(\Delta>0\), of the reduction of the endpoint \(q=1\) to the
+quartic \eqref{uj:h}, or of the rate \eqref{uj:rate}. We are
+not aware of an earlier source for these three statements. The fact that the rent of identically
+informed insiders vanishes as trading becomes frequent is not claimed.
+

@@ -1,0 +1,15 @@
+_linalg.py:2366: RuntimeWarning: divide by zero encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+_linalg.py:2366: RuntimeWarning: overflow encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+_linalg.py:2366: RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+ODE side: {'gamma': 0.423965, 'Psi': 0.228154, 'M0': 0.093096, 'A': -0.748744, 'B': 0.822488, 'logC0': -0.09548}
+     N  |var-gamma|   |mean0-M0|  |dmean-Psi|  |logC0 err|    |A err|    |B err|
+   100    2.937e-03    8.521e-04    5.825e-04    1.691e-03  1.201e-02  5.768e-03
+   200    1.465e-03    5.799e-04    2.921e-04    5.598e-04  3.138e-03  2.919e-03
+   400    7.314e-04    3.047e-04    1.463e-04    9.597e-04  2.509e-03  1.473e-03
+   800    3.655e-04    1.277e-04    7.318e-05    4.213e-04  1.378e-03  7.413e-04
+  1600    1.827e-04    2.330e-06    3.660e-05    1.621e-05  6.247e-04  3.724e-04
+  3200    9.135e-05    5.095e-05    1.830e-05    7.853e-05  3.021e-04  1.869e-04
+PASS (max error at N=3200: 3.021e-04)

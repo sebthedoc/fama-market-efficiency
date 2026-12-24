@@ -1,0 +1,199 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\FF}{}\renewcommand{\FF}{\mathbb F}
+\providecommand{\Eo}{}\renewcommand{\Eo}{\mathbb E_0}
+\providecommand{\Lab}{}\renewcommand{\Lab}{\mathcal E}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\QQ}{}\renewcommand{\QQ}{\mathbf Q}
+\section[Existence with a split record]{Existence with a split record}\label{mh:sec}
+
+\subsection{Results}
+
+Section~\ref{kh:sec} showed how Bayes' rule can be lost in a limit: information is sent through trades that vanish from the limit flow. Here the lost information is made part of the game.
+
+The game is the relaxed market of Definition~\ref{ge:def:relax}, in the setting with resets: a split record is a public noise in the sense of that definition, and the profile follows the labels. For the Gaussian fundamental on a finite horizon, existence is Theorem~\ref{ge:thm:relax}, and approximate equilibria of the ordinary game are Theorem~\ref{ge:thm:fulleps}, there without a public device. New here are reset laws of any shape with a square integrable density, the infinite horizon with discount, and a proof through compactness of the belief in the type variable.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{The game.} With a ceiling $N$ on the order rate, what is lost is not a free message. It is trade in opposite directions in fast alternation, and the charge is paid for it. In the limit the public sees the flow \emph{split} into parts, as if it came through several venues. The venues are a picture: read them as time slots in a fast rotation that is publicly known. The split record is the limit of such rotations, so this is the closure of the ordinary game and not a new institution. We restate this game in Section~\ref{mh:sec:game}.
+\item \emph{Existence.} For every ceiling $N$, every $a\ge0$ and every reset law with a square integrable density the game with a split record has an equilibrium (Theorem~\ref{mh:thm:exist}). Here the value is kept in a bounded interval by reflection, which is a change of the game. A bound on the densities of the flow is not a hypothesis: it follows from the ceiling. The proof is a limit of finite games.
+\item \emph{Imitation.} A deviator can use every venue as the equilibrium types do, and pays the same charge. That is why the incentive condition survives the limit (Section~\ref{mh:sec:imit}).
+\item \emph{Return to the ordinary game.} Each equilibrium with a split record gives $\varepsilon$-equilibria of the ordinary game with full record and ceiling $N$, for every $\varepsilon>0$ (Theorem~\ref{mh:thm:back}). If the split is trivial it is an exact one.
+\item \emph{Open.} The limit $N\to\infty$. There messages become free, and the bound on densities that the proof uses is lost (Section~\ref{mh:sec:N}).
+\end{enumerate}
+In (b) and (d) the public has a randomising device that is independent of the fundamental. Theorem~\ref{sg:thm:back} removes it from (d).
+
+\subsection{The game}\label{mh:sec:game}
+
+Units $\Sigma=\sz=1$. By resets it is enough to treat one piece with discount $r$, as in Section~\ref{kh:sec:set}. The fundamental is $d\mu=-a\mu\,dt+dW$ on $I=[-R,R]$ with reflection at $\pm R$, $a\ge0$, and $\mu_0$ has the density $\nu\in L^2(I)$. (Section~\ref{kh:sec} stopped $\mu$ at $\pm R$ instead; here orders are valued at the current $\mu_t$ and no martingale is needed.) Let $\mathcal A^*$ be the forward operator. Rates lie in $[-N,N]$, and the charge is $\vk$ per unit traded.
+
+\emph{Labels.} Let $\Lab$ be the set of measurable $e:I\to[-N,N]$ with the weak* topology of $L^\infty$; it is compact and metrisable. A label is a rule ``type $v$ trades at the rate $e(v)$''. The map $(e,v)\mapsto e(v)$ has a jointly measurable version, the limit of averages of $e$ over small intervals around $v$ where it exists; we use it.
+
+\begin{definition}\label{mh:def:game}
+A \emph{split record} is a probability space with a filtration $\FF$ and a measure $\Pp_0$, the law of the record if there is no trade, under which the record is independent of the fundamental, with
+\begin{enumerate}[label=(\roman*)]
+\item a predictable process $\vartheta_t$ of probability measures on $\Lab$, the shares of the venues in the noise;
+\item a continuous orthogonal martingale measure $\QQ(dt,de)$ with intensity $\vartheta_t(de)\,dt$: for bounded predictable $\psi$, $\int\psi\,d\QQ$ is a continuous martingale with bracket $\int\!\int\psi^2\vartheta_t(de)dt$. The flow is $Q_t=\QQ([0,t]\times\Lab)$, a Brownian motion under $\Pp_0$.
+\end{enumerate}
+An \emph{order} is an $\FF$-predictable function $y_t(e,v)\in[-N,N]$: the rate of type $v$ in venue $e$. Its unnormalised law $q^y$ is the solution in $L^2(I)$ of
+\begin{equation}\label{mh:eq:Z}
+ dq^y=\mathcal A^*q^y\,dt+\int_\Lab y_t(e,\cdot)\,q^y\,\QQ(dt,de),\qquad q^y_0=\nu .
+\end{equation}
+The \emph{profile} is the order $y_t(e,v)=e(v)$; write $q$ for its law. The price is $p_t=\int vq_t/\int q_t$. The payoff is
+\begin{equation}\label{mh:eq:J}
+ J(y)=\Eo\int_0^\infty e^{-rt}\int_\Lab\int_I\bigl[(v-p_t)\,y_t(e,v)-\vk|y_t(e,v)|\bigr]q^y_t(v)\,dv\,\vartheta_t(de)\,dt .
+\end{equation}
+The split record is an \emph{equilibrium} if $J(y)\le J(\text{profile})$ for every order $y$.
+\end{definition}
+
+\begin{remark}\label{mh:rem:game}
+(i) \emph{Each order has its own law.} The density $\ell^y$ with $d\ell^y=\ell^y\int y_t(e,\mu_t)\,\QQ(dt,de)$ defines the law $\Pp^y$ of fundamental and record on finite horizons. By Girsanov's theorem, under $\Pp^y$ the flow in venue $e$ is $y_t(e,\mu_t)\vartheta_t(de)dt$ plus the noise
+$\mathbf B(dt,de)=\QQ(dt,de)-y_t(e,\mu_t)\vartheta_t(de)dt$, an orthogonal martingale measure with the same intensity. The brackets of $\mathbf B$ with $W$ vanish. So $B=\mathbf B(\cdot\times\Lab)$ is a Brownian motion, independent of $W$, for the filtration that contains fundamental, record and labels. The order is $X_t=\int_0^t\!\int y\,\vartheta\,ds$, and $\int v\,q^y/\int q^y$ is the conditional mean of $\mu_t$ given $\FF_t$ under $\Pp^y$. In particular $p$ is the Bayesian price of the profile.
+
+(ii) \emph{Trivial split.} If $\vartheta_t$ is a point mass, the record is the flow and a public randomisation, and the game is the ordinary one with ceiling $N$ and full record.
+
+(iii) \emph{More general orders do not help.} If the rate depends on private randomisation or on the past of $\mu$, replace it by its conditional mean given $\mu_t=v$, $\FF_{t}$ and $e$. The equation \eqref{mh:eq:Z} for the law of $(\mu_t,\text{record})$ is linear in $yq$ and does not change, and the charge does not rise.
+
+(iv) \emph{Off the path.} All orders have laws that are absolutely continuous with respect to $\Pp_0$ on finite horizons, and $\int q>0$. So the price is defined for every deviation without a choice of versions.
+\end{remark}
+
+\emph{The example of Section~\ref{kh:sec}.} For $x^n_t=\mu\operatorname{sgn}(\sin nt)$ the limit has two labels $e_\pm(v)=\pm v$ with shares $\frac12$. The total order is zero and $Q$ is a Brownian motion independent of $\mu$. But \eqref{mh:eq:Z} is driven by $\QQ(e_+)-\QQ(e_-)$, a Brownian motion that is independent of $Q$ under $\Pp_0$. The information that the flow has lost is in the split, and Bayes' rule holds for the pair. The charge $\vk|v|$ per unit of time is still paid.
+
+\subsection{Existence}
+
+\begin{theorem}\label{mh:thm:exist}
+For every $N<\infty$, $a\ge0$, $r>0$, $\vk>0$ and $\nu\in L^2(I)$ the game with a split record has an equilibrium.
+\end{theorem}
+
+\emph{In plain words.} The value is redrawn at random times and stays in a bounded interval, the future is discounted, and the trader may not trade faster than a ceiling. The public sees more than the total flow: it sees the flow split into streams, each with a known rule that says how every type trades in it. For every ceiling this game has an equilibrium in which all types follow the rules. The splitting is needed because orders that change direction very fast can inform the public and yet vanish from the total flow. The theorem does not say that the split is trivial. So it does not give an exact equilibrium of the game in which only the total flow is seen, and it says nothing without a ceiling.
+
+The proof has three steps: finite games, compactness, and passage to the limit.
+
+\begin{lemma}[finite games]\label{mh:lem:fin}
+Let time be a grid $t_k=kh$, $k<K$. In period $k$ a type $v$ chooses a rate $x\in[-N,N]$. The public sees only in which of finitely many intervals (cells) the increment $xh+\Delta B$ lies. The price in period $k$ is the conditional mean given the cells of periods $0,\dots,k-1$, and the payoff is $\sum_ke^{-rt_k}h[(v_k-p_k)x_k-\vk|x_k|]$. This game has an equilibrium in mixed rates $\kappa_k(dx\mid v,\text{public history})$.
+\end{lemma}
+\begin{proof}
+There are finitely many public histories. For each, a measurable kernel $v\mapsto\kappa(dx\mid v)$ is an element of the compact convex metrisable space of Young measures on $I\times[-N,N]$. Let $\Lambda(x,g)$ be the probability of the cell $g$ given $x$, divided by that for $x=0$; it is positive and continuous in $x$. The beliefs
+\begin{equation}\label{mh:eq:disc}
+ q_{k+1}=P^*_h\Bigl[q_k\int\Lambda(x,g)\,\kappa_k(dx\mid\cdot)\Bigr],\qquad q_0=\nu,
+\end{equation}
+depend continuously on the kernels, into $C(I)$ for $k\ge1$, because the transition density of $\mu$ is continuous. As $\int q_k>0$, so do the prices, and by backward induction the values $U_k(v,\text{history})$ of the best reply, uniformly in $v$. The best replies are the kernels that for almost every $v$ are carried by the maximisers of
+\[
+ x\mapsto h\bigl[(v-p_k)x-\vk|x|\bigr]+e^{-rh}\sum_g\Pp(g\mid x)\,(P_hU_{k+1})(v,g).
+\]
+This set is convex and not empty, and its graph is closed: it is given by the equation that the integral over $v$ and $\kappa$ of $U_k$ minus this expression is zero. The theorem of Kakutani, Fan and Glicksberg gives a fixed point. All histories have positive probability, and the principle of one-step deviations shows that it is an equilibrium against all strategies.
+\end{proof}
+
+\begin{lemma}[compactness]\label{mh:lem:comp}
+Let $h\to0$, $Kh\to\infty$, and let the cells be so fine that $\hat g=\Eo[\Delta B\mid\text{cell}]$ satisfies $\Eo(\Delta B-\hat g)^2\le\delta_hh$, $\delta_h\to0$. For any kernels with rates in $[-N,N]$, consider under $\Pp_0$ the belief $q^h$, continued by $P^*$ between grid times. On each $[0,H]$ its laws are tight in the space of paths with values in $L^2(I)$, with uniform distance; all limits are continuous. Moreover $\Eo\sup_{t\le H}\|q^h\|^m$ and $\Eo\sup_{t\le H}(\int q^h)^{-m}$ are bounded for each $m$, uniformly in $h$.
+\end{lemma}
+\begin{proof}
+Write $e_k(v)=\int x\,\kappa_k(dx\mid v)$. From $\Lambda(x,g)=\Eo[\exp(x\Delta B-\frac12x^2h)\mid g]$,
+\begin{equation}\label{mh:eq:Lam}
+ \int\Lambda\,d\kappa_k=1+e_k\hat g+\rho_k,\qquad\Eo[\rho_k\mid\text{past}]=0,\quad\Eo[\rho_k^2\mid\text{past}]\le Ch^2 .
+\end{equation}
+So $q^h$ is $P^*_t\nu$ plus a discrete stochastic convolution of $P^*$ with martingale differences whose conditional variance is at most $Ch\|q^h\|^2$. As $P^*_t$ maps $L^2$ into the Sobolev space $H^s$ with norm $Ct^{-s/2}$, $0<s<\frac12$, and $t^{-s}$ is integrable, the factorisation method bounds moments of the convolution in $C^{\gamma}([0,H];H^s)$ for some $\gamma>0$, apart from jumps at the grid times that tend to zero uniformly in probability. $H^s$ is compact in $L^2$. The mass $\int q^h$ is a positive martingale. Its ratio over one period is a mean of $\Lambda(x,g)$ over $x$ and $v$ with weights known from the past. By Jensen's inequality, for the function $z^{-m}$ and for the conditional mean given $g$, the conditional mean of the ratio to the power $-m$ is at most $\sup_{|x|\le N}\Eo\exp(-mx\Delta B+\frac m2x^2h)\le e^{C_mN^2h}$. So $(\int q^h)^{-m}$ is a submartingale with bounded mean on $[0,H]$, for every $m$, and Doob's inequality bounds the supremum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mh:thm:exist}]
+Take equilibria of the finite games with $h$, cells and $K$ as in Lemma~\ref{mh:lem:comp}. Let $e^h_t=e_k\in\Lab$ on $[t_k,t_{k+1})$, a function of the public history, $\vartheta^h_t=\delta_{e^h_t}$, and $\QQ^h(\psi)_t=\sum_{t_{k+1}\le t}\psi(e_k)\hat g_k$ for $\psi$ in a countable dense set of $C(\Lab)$.
+
+\emph{Limit of the record.} $\vartheta^h(de)dt$ is tight, as $\Lab$ is compact; the $\QQ^h(\psi)$ are tight, with continuous limits; for $q^h$ use Lemma~\ref{mh:lem:comp}. Take a joint limit in law $(\vartheta,\QQ,q)$ under $\Pp_0$, and let $\FF$ be the filtration it generates, made right continuous. The brackets of the $\QQ^h(\psi)$ converge to $\int\!\int\psi\psi'\vartheta(de)dt$, and martingales with bounded moments stay martingales in the limit for $\FF$. So $\QQ$ is a martingale measure as in Definition~\ref{mh:def:game}.
+
+\emph{Equation for $q$.} For smooth $\varphi$ in the domain of $\mathcal A$ let $m^\varphi=\int\varphi q_t-\int\varphi\nu-\int_0^t\!\int(\mathcal A\varphi)q$. By \eqref{mh:eq:Lam} the terms $\rho_k$ add up to a martingale with variance $O(h)$. The map $(e,f)\mapsto\int\varphi ef\,dv$ is jointly continuous on $\Lab\times L^2(I)$, as $f$ converges strongly and $e$ weakly*. Hence in the limit $m^\varphi$ is a martingale with
+\[
+ \langle m^\varphi\rangle=\int\!\!\int\Bigl(\int\varphi eq_t\Bigr)^2\vartheta_t(de)dt,\qquad\langle m^\varphi,\QQ(\psi)\rangle=\int\!\!\int\psi(e)\Bigl(\int\varphi eq_t\Bigr)\vartheta_t(de)dt .
+\]
+So the bracket of $m^\varphi-\int\!\int(\int\varphi eq)\,d\QQ$ is zero, and $q$ solves \eqref{mh:eq:Z} for the profile. The price is a continuous function of $q$, since $\int q>0$.
+
+\emph{Payoff of the profile.} In the finite games it is, up to $o(1)$,
+\[
+ \Eo\int e^{-rt}\int\Bigl[(v-p^h_t)\,e^h_t(v)-\vk\!\int|x|\,\kappa^h_t(dx\mid v)\Bigr]q^h_t\,dv\,dt .
+\]
+The first part converges, by joint continuity and the moment bounds. The charge is at least $\vk\int|e^h|q^h$, and $(e,f)\mapsto\int|e|f$, $f\ge0$, is lower semicontinuous. So the upper limit of these payoffs is at most $J(\text{profile})$.
+
+\emph{Deviations.} First let $y_t(e,v)$ be continuous in $(e,v)$ and a continuous functional of the record up to $t-\delta$, for some $\delta>0$, with values in $[-N,N]$. In the finite game the deviator can use the rate $y_{t_k}(e_k,v)$ computed from the record there, because $e_k$ is known from the public history and the equilibrium. The law $q^{y,h}$ satisfies \eqref{mh:eq:disc} with this rate and is tight together with the record. Its limits solve \eqref{mh:eq:Z}, which is linear in $q^y$ and has only one solution for a given $\QQ$. So the payoffs converge to $J(y)$, and $J(y)\le J(\text{profile})$.
+
+A general order $y$ is a limit of such $y_j$ in $L^2(\Pp_0\otimes dt\otimes\vartheta\otimes dv)$ and almost everywhere, since $\FF$ is generated by the record. From \eqref{mh:eq:Z},
+\[
+ \Eo\|q^{y_j}_t-q^y_t\|^2\le C\,\Eo\int_0^t\!\int\|(y_j-y)\,q^y_s\|^2\vartheta_s(de)ds+C\int_0^t\Eo\|q^{y_j}_s-q^y_s\|^2ds ,
+\]
+and the first term tends to zero by dominated convergence. By Gronwall's lemma $J(y_j)\to J(y)$; parts after a large $H$ are small by the discount. So the limit is an equilibrium.
+\end{proof}
+
+\begin{remark}\label{mh:rem:exist}
+(i) What replaces strong convergence of the densities of the flow in Theorem~\ref{kh:thm:close} is strong convergence \emph{in the type variable}. The fundamental diffuses, so the belief is compact in $L^2(I)$, whatever the strategy is. In the flow variable convergence is in law only. The price of this is the larger record.
+
+(ii) The same argument shows that limits of $\varepsilon_n$-equilibria of the ordinary game with ceiling $N$, $\varepsilon_n\to0$, are equilibria with a split record.
+
+(iii) \emph{Free messages.} One can add a second public process $dY=m\,dt+dB'$, with $B'$ an independent noise and $m\in[-K,K]$ chosen by the trader without charge. Labels are then pairs of rules for $x$ and $m$. The proof is the same, so this game has an equilibrium too, with a split record of $(Q,Y)$. The bound $K$ on the speed of information plays the part of $N$.
+\end{remark}
+
+\subsection{Imitation}\label{mh:sec:imit}
+
+The hard point in a game with messages is that a deviator might gain by sending the messages of another type. What is used here is only this:
+\begin{enumerate}[label=(\roman*)]
+\item the label $e_t$ is public, so in the approximating game a deviator can condition on it at each time;
+\item in venue $e$ the deviator may use any rate in $[-N,N]$, in particular $e(v')$ for another type $v'$, and pays $\vk|e(v')|$ like that type;
+\item the law of a deviation is absolutely continuous with respect to $\Pp_0$ with moments that are bounded uniformly in $h$.
+\end{enumerate}
+Theorem~\ref{kh:thm:neutral} is not used. If messages were free in the limit game and cost something in the approximating ones, a further argument would be needed.
+
+This is also why the game with \emph{free} messages is not the closure for a fixed ceiling. Trade in fast alternation costs $\vk\int|y|\vartheta(de)$ and moves nothing: it is a public expense. A costly signal can be credible where a free one is not. If the split were free for a deviator, the gain from imitation would be larger than in every approximating game, and the incentive condition need not survive. So information lost from the flow must be put back together with its cost.
+
+\subsection{Back to the ordinary game}
+
+\begin{theorem}\label{mh:thm:back}
+Let $\varepsilon>0$. From an equilibrium with a split record one obtains an $\varepsilon$-equilibrium of the ordinary game with ceiling $N$, full record of the flow, a public randomisation that is drawn step by step, and exact Bayesian prices.
+\end{theorem}
+
+\emph{In plain words.} The equilibrium with a split flow can be imitated when the public sees only the total flow. Time is cut into very short slots, and each slot plays the part of one stream. The timetable is public. For any given tolerance the slots can be made so short that no strategy under the same ceiling gains more than the tolerance, while the price is the correct estimate from the whole flow. The public also needs a random device that is independent of the value and is used step by step. The result gives approximate equilibria only: it does not say that they converge to an equilibrium when the tolerance goes to zero.
+\begin{proof}
+\emph{A common space.} After an extension of the space, $\QQ$ is the image of a white noise $\mathbf W(dt,du)$ on $[0,\infty)\times[0,1]$ under a predictable map $u\mapsto E_t(u)\in\Lab$, whose law under $du$ is $\vartheta_t$. Let $\mathbb G$ be the filtration of the extended record. The added noise is independent of $\FF$, and $q$ does not depend on it. By projection as in Remark~\ref{mh:rem:game}(iii), orders $y_t(u,v)$ that are $\mathbb G$-predictable gain no more than orders for $\FF$. So the profile is still optimal.
+
+\emph{Construction.} Regard $E_t(u)(v)$ as a function in $L^2$ of all its variables. Averages over cells $[t_{k-1},t_k)\times[\frac{i-1}m,\frac im)$, used in the next period $[t_k,t_{k+1})$, give $\mathbb G_{t_k}$-measurable labels $E^h_{k,i}$ that converge to $E$ in $L^2(\Pp_0\otimes dt\otimes du\otimes dv)$ on finite horizons when $h\to0$ and $m\to\infty$ slowly. Divide period $k$ into $m$ slots of equal length and let all types follow $E^h_{k,i}$ in slot $i$. Under $\Pp_0$ the flow in slot $i$ is a Brownian motion on an interval of length $h/m$, and $\mathbf W$ on the cell $i$ of period $k$ is a white noise of the same total mass. We identify the two by an isometry of the $L^2$ spaces of slot and cell that takes constants to constants. So each is a function of the other, and the increment of the flow over the slot is $\mathbf W$ of the cell. What $\mathbb G_{t_k}$ contains besides $\mathbf W$ is drawn by the public device at $t_k$, given the past; it is not announced earlier. This is an ordinary profile. The estimate at the end of the proof of Theorem~\ref{mh:thm:exist} shows that its belief at grid times converges to $q$ in mean square. Slots act in sequence and venues at once. In the mild form of \eqref{mh:eq:Z} this shifts the times in $P^*$ by at most $h$, and the effect vanishes with $h$ because $P^*$ is strongly continuous. Within a period the price moves by $O(\sqrt h)$ in the mean, up to the drift of the fundamental. So the Bayesian price given the full flow converges to $p$, and the payoff to $J(\text{profile})$.
+
+\emph{Deviations.} Let $y^h$ be deviations in these ordinary games that attain the supremum up to $h$. Within a period $y^h$ may react to earlier slots of the same period, so it need not be close to an order for $\mathbb G$. Regard $(u,y^h_t(\cdot))$ as a label in $[0,1]\times\Lab$, and take a limit in law jointly with all of $\mathbb G_\infty$, which is the same for all $h$. This is stable convergence: $\Eo[F(y^h)Z]$ converges for bounded continuous $F$ and every bounded $\mathbb G_\infty$-measurable $Z$, where $F$ may depend on the shares, the noise and the belief of the deviation. By the argument for Theorem~\ref{mh:thm:exist} the limit has shares $\Theta_{t,u}(dy)du$ and a noise $\mathbf W^2(dt,du,dy)$ with first marginal $\mathbf W$. The limit $q^y$ is driven by $y$, the price is the old $p$, and the upper limit of the payoffs is at most the payoff of $y$ there.
+
+\emph{Projection.} Let $\bar q_t=\Eo[q^y_t\mid\mathbb G_\infty]$ and define $\bar y_t(u,v)$ by $\bar y\,\bar q=\Eo[\int y\,q^y\,\Theta_{t,u}(dy)\mid\mathbb G_\infty]$. Two facts are used. They hold before the limit at grid times, and they pass to it because $\mathbb G_\infty$ is fixed.
+\begin{enumerate}[label=(\roman*)]
+\item Given $\mathbb G_t$, the past of the deviation up to $t$ is independent of $\mathbb G_\infty$: the deviator does not know the future of the noise or of the device. So $\bar q$ and $\bar y$ are adapted to $\mathbb G$.
+\item The part of $\mathbf W^2$ that is orthogonal to $\mathbf W$ is orthogonal to every $\mathbb G$-martingale. Such a martingale is an integral against $\mathbf W$ plus a part orthogonal to $\mathbf W$. For the first part take integrands that are constant on a fixed coarse grid, which are dense. For the second part let $\zeta$ be an integral over period $k$ of a function of the deviation against the flow. It is a functional of $\mathbf W$ in this period and of $\mathbb G_{t_k}$. By the representation theorem, given $\mathbb G_{t_k}$ it is a constant plus an integral of a $\mathbb G$-predictable process against $\mathbf W$, whatever the order of the slots. The device adds nothing between grid times. So $\zeta$ is orthogonal to the second part.
+\end{enumerate}
+Hence $\bar q$ solves \eqref{mh:eq:Z} for the order $\bar y$, driven by $\mathbf W$. Since $p$ is $\mathbb G$-adapted, the gross gain is unchanged, and by Jensen's inequality the charge does not rise. So the payoff is at most $J(\bar y)\le J(\text{profile})$. For small $h$ the gain from deviating is less than $\varepsilon$.
+\end{proof}
+
+\begin{proposition}[when the split is redundant; formal]\label{mh:prop:red}
+In an equilibrium let $\omega_t(v)$ be the value of type $v$, and suppose that it has a response $Y_t(e,v)$ to the flow in venue $e$: $\omega(v)$ is a semimartingale with $d\langle\omega(v),\QQ(\psi)\rangle=\int\psi Y(e,v)\vartheta(de)dt$, and the principle of optimality holds in the form of It\^o's formula. Then for $\vartheta_t$-almost all $e$ and almost all $v$
+\[
+ e(v)\ \text{maximises}\ x\mapsto x\,\bigl(v-p_t+Y_t(e,v)\bigr)-\vk|x|\quad\text{on }[-N,N].
+\]
+If $Y_t(e,\cdot)$ is the same for $\vartheta_t$-almost all $e$, and the set of types with $|v-p_t+Y_t(v)|=\vk$ has measure zero, then $\vartheta_t$ is a point mass.
+\end{proposition}
+\begin{proof}
+The first claim is the first-order condition for \eqref{mh:eq:J}; we do not show that values have the decomposition assumed, and in this sense the proposition is formal. If $Y$ does not depend on $e$, the maximiser is $0$ or $\pm N$, the same for all $e$, except on a null set of types.
+\end{proof}
+
+So venues matter only if values react to them in different ways. A split into venues in which prices move but no value reacts differently is impossible, apart from types that are indifferent. This is a condition of the kind (L$'$) in Section~\ref{kh:sec:lemma}, in terms of \emph{responses} instead of levels. We cannot verify it from the data of the game. Proposition~\ref{kh:prop:band} does not decide it either: it concerns a message at one time in the linear problem without ceiling.
+
+\subsection{The limit without a ceiling}\label{mh:sec:N}
+
+Take equilibria for ceilings $N\to\infty$. By the argument of Lemma~\ref{kh:lem:apriori}, with an additional term from the reflection, the variation of orders and the mean square of impact remain bounded; we do not carry this out. What fails is Lemma~\ref{mh:lem:comp}: its constants grow like $\exp(CN^2)$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Concentration.} The energy $\int\!\int y^2\vartheta\,dt$ may concentrate at single times. The belief then jumps, at a cost that tends to zero. This is the burst of Proposition~\ref{kh:prop:burst}, and here messages are free. Theorem~\ref{kh:thm:neutral} needs finite values and concerns the value of a type, not imitation. Whether it suffices for the incentive condition in the limit is not shown.
+\item \emph{Unbounded energy.} Only the traded amount is bounded, not the energy. The laws of different types can become singular to each other and to $\Pp_0$ in the limit. Then the price is no longer defined for all deviations by a density, and the moments used for the convergence of payoffs are lost.
+\end{enumerate}
+So for $N\to\infty$ the missing estimate is a bound, uniform in $N$, on the energy of equilibrium orders, or a formulation that does without a dominating measure. For every finite $N$ existence holds in the game with a split record; exact equilibria of the ordinary game remain open (M2).
+
+\begin{remark}[relation to the hidden band]
+For a reset law that matches, the equilibrium of Theorem~\ref{fe:thm:reset} has no ceiling and is singular. The equilibria of Theorem~\ref{mh:thm:exist} have a ceiling. We do not claim that they converge to it, nor that the split is trivial there. If $\vk<R$, every equilibrium has trade: without trade the price is $\E\mu_t$ and does not react to the record, and since $\max(R-p_t,R+p_t)\ge R>\vk$, a set of types of positive mass gains by trading at the rate $N$. If $\vk>2R$ there is no trade in any equilibrium.
+\end{remark}
+
+\subsection{Open}
+\begin{enumerate}[label=(M\arabic*)]
+\item A bound on the energy that does not depend on $N$.
+\item Equilibria with ceiling and a trivial split, that is, exact equilibria of the ordinary game with full record.
+\item An equilibrium in which the split is used in an essential way.
+\end{enumerate}
+\par\endgroup

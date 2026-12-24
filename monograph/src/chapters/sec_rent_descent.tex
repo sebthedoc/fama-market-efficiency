@@ -272,6 +272,13 @@ Let \(n=1\). By Corollary~\ref{rd:cor:bound}(1),
 \]
 \end{proof}
 
+In words: each further insider lowers the profit of every insider: with \(n+1\)
+insiders in place of \(n\) it is below \(\sqrt{n/(n+1)}\) times what it was. This is what makes the number of entrants a simple matter:
+insiders enter one after another until the next one would not recover the cost.
+The theorem is about the equilibrium in continuous time with signals that are
+not identical. It does not by itself give the ordering at a positive interval
+between auctions.
+
 \begin{remark}[real \(n\)]
 The right side of \eqref{rd:eq:closed} is defined for real \(n\ge2\), and
 the proof uses only that \(b_n\) increases and \(y_n\) decreases with
@@ -380,8 +387,8 @@ ordered.
 
 \subsection{Numerical verification}
 
-A numerical check in the companion repository, in 40-digit arithmetic,
-covers the following.
+A numerical check in 40-digit arithmetic covers the following. Its
+program is not distributed with this edition, and no proof uses it.
 \begin{enumerate}
 \item The closed form \eqref{rd:eq:closed} against direct integration of
  \eqref{bl:eq:xi} and \eqref{bl:eq:pic} at 30 pairs \((n,\rho)\),

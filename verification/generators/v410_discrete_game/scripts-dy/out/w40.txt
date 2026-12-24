@@ -1,0 +1,1 @@
+n 40 paths 3000 T 20: rebirth rate 0.9283+-0.0011; max |mean psi-1.5(1-x^2)| 0.065; Var w/t at t=6,11,20: 0.0694 0.0696 0.0675 (rel. error 0.03)

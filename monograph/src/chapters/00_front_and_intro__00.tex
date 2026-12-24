@@ -1,0 +1,117 @@
+% ======================================================================
+% 00_front_and_intro.tex (Edition v41.0)
+% Front matter and introduction: title block, abstract, executive
+% overview, formal-to-informal boundary, roadmap, notation, claims ledger.
+% Requires only: amsmath, booktabs, hyperref.
+% ======================================================================
+
+% Ragged-right paragraph cell for p{} columns (no array package needed).
+\providecommand{\FrontCell}{\raggedright\hspace{0pt}}
+
+\begin{center}
+  {\LARGE The Price of Being Right\par}
+  \vspace{0.6ex}
+  {\large A Quantitative Theory of the Limits of Market Efficiency\par}
+  \vspace{0.8ex}
+  {\normalsize Edition v41.0\par}
+  % DATE
+  \vspace{1.6ex}
+  {\large Sebastian Sonntag\par}
+  \vspace{0.4ex}
+  Tampere University\par
+  \href{mailto:sebastian.sonntag@tuni.fi}{\texttt{sebastian.sonntag@tuni.fi}}\par
+  \vspace{1.6ex}
+  {\small
+  Repository: \url{https://github.com/sebthedoc/the-price-of-being-right}\par
+  Companion site: \url{https://sebthedoc.github.io/the-price-of-being-right/}\par
+  Archive DOI (all editions, resolves to the latest deposited one):
+  \href{https://doi.org/10.5281/zenodo.25565264}{\texttt{10.5281/zenodo.25565264}}\par
+  % v41.0: add here the version DOI of this edition and the arXiv identifier
+  % when they exist.
+  \footnotesize (Edition v40.1 is archived under \href{https://doi.org/10.5281/zenodo.25591132}{\texttt{10.5281/zenodo.25591132}}.)\par}
+\end{center}
+
+\vspace{1ex}
+
+\section*{Abstract}\label{front:abstract}
+
+A price can be right only if someone is paid to make it right. In a market the
+payment comes from the error itself: whoever trades on information earns the
+difference between price and value, and trading removes it. How wrong must
+prices remain? Grossman and Stiglitz showed that when information is costly the answer is not zero. This book gives lower bounds on the mean square error, each for a stated
+class of models.
+
+Where information is bought only for the trades it supports,
+the squared error per unit of risk, times the buyers' risk tolerance, is at least twice the
+spending on information. Where the value moves and orders respond to the error with
+bounded strength, noise leaves an error even if information is free. Where entry is
+observed, trade is linear and frequent, and the entry cost supports one insider but
+not two, a third of the initial variance remains at a random announcement date. Where trading capacity is rented in
+advance, the error is at least twice the rent, and informed trade collapses above a
+largest charge.
+
+This edition asks how these four laws are related. In two special cases of one market it
+shows which of five assumptions each law uses, and what does not follow.
+It also studies capacity rented at the moment of use. With one informed trader, a one-dimensional
+stationary Gaussian value and a small rent, which makes the charge proportional to the amount traded, the long-run error in every equilibrium is of the order of the
+cube root of the rent. When the news can also jump, this is no longer so: with one informed trader the error of every
+equilibrium stays above a positive level however small the rent is. This is proved for news with
+stationary independent increments, finite variance and a given law of the jumps. Exact equilibria are open for this news.
+Under a ceiling on the order rate and over a finite horizon approximate ones exist, for a mean-reverting value and under conditions on the
+news and on the initial law. For a small rent, a long horizon and a ceiling that is not too low, the error of every
+sufficiently accurate one is above a number that depends on neither the rent nor the ceiling.
+For the stationary Gaussian value too only approximate equilibria are known. For a
+Brownian value and one initial law an exact equilibrium is given in closed form.
+
+None of the bounds is a law of all markets. The proofs are in
+prose; algebraic cores are checked in Lean~4 and some constants by interval
+arithmetic. No independent human referee has examined the results.
+
+
+\section*{How to review this work}\label{front:review}
+
+This monograph has about 1{,}200 pages in nine parts and a record, and it is distributed with about 76{,}000 lines of Lean~4 (75{,}918 lines, comments and blank lines included, all registered in the seven libraries of the repository's
+\texttt{lakefile.lean}; Section~\ref{front:boundary}) and with the programs that produce its interval
+certificates and numerical tables. A review that reads only the PDF in
+a plain chat window will, in practice, read the abstract, this overview
+and the claims tables, and it cannot check a proof or run a program. A
+technical review needs a local checkout of the repository, or an agent
+harness that can open files and execute commands in one. The entry
+points are the following.
+\begin{itemize}
+\item \texttt{llms.txt}: a short map of what is proved, what is
+ certified by computation and what is open.
+\item \texttt{monograph/src/}: the full \LaTeX{} source of the chapters,
+ the appendices and the bibliography.
+\item \texttt{claims\_v410.json}: the headline claims in structured
+ form, each with its evidence class and the place in the source that
+ carries it. The register is generated from the claims ledger of
+ Section~\ref{front:ledger}, in the record at the end of the book; where the two differ, the ledger of this
+ edition governs.
+\item \texttt{LEAN\_PROSE\_BRIDGE.md}: for each Lean~4 module, what the
+ kernel checks and what remains an analytic proof in prose.
+\item \texttt{Makefile}: local checks in one command each (document
+ consistency, a scan of the Lean sources, the Lean build, and the
+ certificate programs).
+\end{itemize}
+Three facts bear on any assessment. No statement here has been examined
+by an independent human referee. Every law is a lower bound in a stated
+model and is conditional on the hypotheses listed with it in
+Section~\ref{front:ledger}; where a hypothesis is known to fail, the
+ledger says so (for Law~I see Sections~\ref{lp:sec} and~\ref{ld:sec};
+for the floor $2k$ of Law~IV see Sections~\ref{la:sec:od},
+\ref{gf:sec}, \ref{cl:sec}, \ref{df:sec} and~\ref{ef:sec}). One proposition of editions before v38.0 was false as stated and was corrected in Edition v38.0; its
+round-trip condition is characterised by an exact scalar recursion, and is
+proved for all lot-corner paths and for a
+moving fundamental with any number of insiders at every capacity
+(Proposition~\ref{jbs:prop:path}, Sections~\ref{igr:sec},
+\ref{mru:sec} and~\ref{np:sec}, and Tables~\ref{front:tab:ledgerJ},
+\ref{front:tab:ledgerK} and~\ref{front:tab:ledgerL}). And the concept DOI
+\texttt{10.5281/zenodo.25565264} resolves to the latest deposited
+edition, which need not be this one. The edition number on the title page
+and the checksums published with the repository release identify this
+text.
+
+% ======================================================================
+
+% ======================================================================

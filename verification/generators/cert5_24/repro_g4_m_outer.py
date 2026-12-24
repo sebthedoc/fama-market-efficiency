@@ -31,6 +31,9 @@ Usage
   python3 -B repro_g4_m_outer.py --workers 12     # about 40 CPU-minutes
 """
 import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
+import sys
 sys.dont_write_bytecode = True
 
 import argparse

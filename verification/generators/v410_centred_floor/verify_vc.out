@@ -1,0 +1,7 @@
+majorant |e|-2d<=|G|<=|e|: True
+identity E int G(e)dI = E Z(t,mu_t) - (Sigma/2) E int Z_mm(r,mu_r)dr, a=0, exact mixture prices
+  honest tracking only       left +0.32475 right +0.32451 diff +0.00023 (se 0.00136) True; block surplus +0.14191 <= sz*left +0.32475 True
+  rare push and harvest      left +0.21521 right +0.21638 diff -0.00117 (se 0.00135) True; block surplus -0.01329 <= sz*left +0.21521 True
+  fair coin, strong push     left +0.20858 right +0.20779 diff +0.00079 (se 0.00136) True; block surplus -0.30309 <= sz*left +0.20858 True
+  no tracking, no push       left +0.00066 right +0.00016 diff +0.00050 (se 0.00091) True; block surplus -0.03954 <= sz*left +0.00066 True
+failures: 0

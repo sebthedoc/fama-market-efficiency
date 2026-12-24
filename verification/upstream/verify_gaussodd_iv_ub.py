@@ -45,6 +45,9 @@ What this script strictly certifies in mpmath.iv (dps = 80):
 
 ZERO Monte Carlo noise. Strictly self-contained inside wave60-gaussodd-iv-ub/.
 """
+import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
 
 import math
 import os

@@ -1,0 +1,105 @@
+\section{Batch clearing and quote staleness}
+\paragraph{Definition (two quote conventions).}
+At a clearing date $t_n=n\Delta$, $\Delta>0$, let $m_n$ be the
+conditional mean of the stationary OU fundamental given batch
+observations through $t_n$. Write $v_p(\Delta)=E(\mu_{t_n}-m_n)^2$
+in stationarity. Between clearings assume no new public information
+and future OU shocks independent of the past. At elapsed time $s$
+the propagated quote is $e^{-as}m_n$ and the frozen quote is $m_n$.
+\paragraph{Theorem (time-averaged error).}
+Put $u=a\Delta$ and $D=M-v_p(\Delta)$. The respective mean
+squared errors averaged uniformly over a batch are
+\[
+ V_P=M-D\mathcal A(2u),\qquad
+ V_F=M+D(1-2\mathcal A(u)).
+\]
+Their difference is $D\int_0^1(1-e^{-ut})^2\,dt =D(u^2/3-u^3/4+O(u^4))$ near zero.
+If $v_p$ is nondecreasing with $v_p(0+)<M$, both infima equal
+$v_p(0+)$ and neither is attained at positive spacing.
+\paragraph{Proof.}
+Orthogonality gives $E m_n^2=D$. The propagated prediction error
+has variance $M-De^{-2as}$ and is orthogonal to $m_n$.
+Indeed $\mu_{t_n+s}=e^{-as}\mu_{t_n}+\eta_s$ with independent
+innovation variance $M(1-e^{-2as})$. The residual is orthogonal
+to the quote by conditional expectation. Freezing therefore adds
+$D(1-e^{-as})^2$. Average in $s$ and integrate
+$(1-e^{-ut})^2=u^2t^2-u^3t^3+O(u^4)$ uniformly for $0\le t\le1$.
+Since $\mathcal A(2u)<1$ for $u>0$ and $0\le D\le M-v_p(0+)$,
+$V_F\ge V_P>v_p(0+)$ under the stated assumptions.
+Both converge to the lower endpoint. \hfill$\square$
+\paragraph{Remark (loss of monotonicity).}
+The strictly decreasing function $\mathcal A$ crosses $1/2$ at
+the unique positive root $u_c$ of $1-e^{-u}=u/2$, since
+$\mathcal A(u)=(1-e^{-u})/u$ decreases from one to zero by its
+integral representation. Beyond it the derivative
+$-v_p'(\Delta)(1-2\mathcal A(u))-2aD\mathcal A'(u)$
+is negative for sufficiently steep increases of $v_p$.
+Thus $V_F$ need not be monotone in the spacing even when $v_p$ is, and
+the infimum statement of the theorem does not rely on such monotonicity.
+\paragraph{Assumption (cost per clearing).}
+Let $k_{\max}>k$ be the endpoint of strict entry feasibility for
+fixed $f$. A cost $c>0$ per batch raises the capacity rate to
+$k+c/\Delta$. For $\Delta\le c/(k_{\max}-k)$ specify no entry and
+error $M$. Otherwise assume $v_p(\Delta)=v_0(k+c/\Delta)$.
+\paragraph{Remark (entry convention).}
+This posterior rule and inactivity at indifference are assumptions.
+The threshold exists since substitution at the maximizer gives
+$\max j=\sigma\sqrt\Sigma(1-(2k/M)^{1/3})^{3/2}$ for $2k<M$,
+strictly decreasing to zero at $M/2$. For $f=0$ set $k_{\max}=M/2$.
+\paragraph{Theorem (optimal spacing).}
+Write $v_i=v_0^{(i)}(k)$ for $i=1,2$, $D_0=M-v_0(k)$ and $x_0=\sqrt{v_1/(aD_0)}$.
+For all sufficiently small $c>0$ each criterion has a unique
+global minimizer. Both satisfy $\Delta^*=x_0\sqrt c+O(c)$ and
+\[
+ \Delta_F^*-\Delta_P^*=-\frac{v_1}{3D_0}c+O(c^{3/2}).
+\]
+For $c\ge u_c(k_{\max}-k)/a$, no active frozen quote improves on the no-entry value.
+\paragraph{Proof.}
+Set $s=\sqrt c$, $\Delta=xs$. On compact subintervals of $x>0$,
+Taylor expansion for either error yields
+\begin{align*}
+ \frac{V(xs)-v_0(k)}s&=F_0(x)+sF_1(x)+O(s^2),\\
+ F_0(x)&=v_1/x+aD_0x,\\
+ F_1(x)&=v_2/(2x^2)-av_1-\lambda a^2D_0x^2,
+\end{align*}
+with $\lambda=2/3$ for propagation and $1/3$ for freezing.
+Indeed the multiplier of $M-v_p$ is $-1+u-\lambda u^2+O(u^3)$
+by integrating the exponential series, and $v_p=v_0(k)+sv_1/x+s^2v_2/(2x^2)+O(s^3)$.
+For $x\ge x_->0$, $s<x_-(k_{\max}-k)$ ensures entry.
+The lower root is smooth by $j'(v_0)>0$. On a compact interval
+all mixed derivatives through three in $s$ and two in $x$ are
+bounded for small $s$, so Taylor's integral remainder gives the
+same order after up to two $x$ derivatives.
+
+For $x\le x_-$ on the active branch, either error is at least
+$v_0(k+s/x_-)$ by monotonicity of the entry floor.
+On the active branch $V_F\ge V_P\ge v_p$ and $M-v_p\le D_0$.
+Thus for $x\ge x_+$ decreasing $\mathcal A$ bounds either error below by
+$M-D_0\mathcal A(2ax_+s)$. Choose $x_-<x_0<x_+$ so that
+$v_1/x_-$ and $aD_0x_+$ both exceed $F_0(x_0)+1$.
+After subtracting $v_0(k)$ and dividing by $s$, these bounds tend
+to $v_1/x_-$ and $aD_0x_+$, while inactivity costs $D_0/s$ and
+the candidate tends to $F_0(x_0)$. Hence the minimum on the compact
+interval is global and interior. There $F_0''\ge2v_1/x_+^3>0$
+ensures strict convexity for small $s$. The implicit function theorem at $F_0'(x_0)=0$ gives
+\[
+ \Delta^*=sx_0-s^2 F_1'(x_0)/F_0''(x_0)+O(s^3).
+\]
+Here $F_0'=aD_0-v_1/x^2$, and differentiating the stationary
+equation at $s=0$ gives $x'(0)=-F_1'(x_0)/F_0''(x_0)$.
+The derivative difference for $F_1$ is $2a^2D_0x_0/3$,
+so division by $2v_1/x_0^3$ gives $v_1/(3D_0)$. For the large-cost claim
+every active spacing has $a\Delta>u_c$, so $V_F\ge M$. \hfill$\square$
+\paragraph{Remark (formal scope).}
+Lean checks the discrete probability and supermartingale inequalities
+in \texttt{DiscreteVilleThermo} and algebraic implications from
+evidence bounds to bond and regret constraints in
+\texttt{EvidenceDecayCore} and \texttt{SmallBondRegret}.
+The filtering equation, continuous stochastic calculus, delayed
+variance dynamics, cycle optimization, Gaussian observation laws
+and batch asymptotics here rely on analytic arguments.
+
+\ifdefined\MechanismStandalone
+  \end{document}
+\fi
+

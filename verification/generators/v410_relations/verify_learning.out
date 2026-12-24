@@ -1,0 +1,25 @@
+ok   betting inequality, non-public events, 20000 cases max excess -3.2e-07
+ok   faint coin inequality 1.3e-15
+ok   information of a faint coin = half the variance removed 2.1e-06
+ok   information <= effort/2, loads 1,0 0.58594 <= 0.58594
+ok     gap formula effort - information -0.00000, formula 0.00000
+ok   information <= effort/2, loads 1,0.7 0.38587 <= 0.81293
+ok     gap formula effort - information 0.42706, formula 0.42707
+ok   information <= effort/2, loads 0.5,2 0.26953 <= 0.96186
+ok     gap formula effort - information 0.69234, formula 0.69234
+ok   batch shares 1,-1,0.5 0.3673<=0.5504, 0.4496<=0.4496
+ok   batch shares 2,0.3,0.5 0.4831<=0.6033, 0.3967<=0.3967
+ok   batch shares 3,-0.2,0.2 0.0749<=0.6851, 0.3149<=0.3149
+ok   batch shares 0.2,-4,0.7 0.0133<=0.7847, 0.2153<=0.2153
+ok   identity, flow only, loads 1,0 learned 0.58594 explained 0.58594; variance 0.87568 vs 0.87567
+ok     with a public bit: strict inequality learned 0.59629 > explained 0.56972; variance 0.88819 > 0.85303
+ok   identity, flow only, loads 1,0.7 learned 0.38587 explained 0.38587; variance 0.59614 vs 0.59613
+ok     with a public bit: strict inequality learned 0.41930 > explained 0.37737; variance 0.64847 > 0.58434
+ok   identity, flow only, loads 0.5,2 learned 0.26953 explained 0.26952; variance 0.45485 vs 0.45484
+ok     with a public bit: strict inequality learned 0.31473 > explained 0.25205; variance 0.52073 > 0.41883
+ok   identity, flow and signal, order 1,0.7, value 1,0, rho 1.0 learned 0.501957 = flow 0.201574 + signal 0.300383 (diff -6.4e-14); bound 0.7732; variance 0.737903 vs 0.737903
+ok   identity, flow and signal, order 0.5,1.5, value 1,0.8, rho 0.5 learned 0.264350 = flow 0.079883 + signal 0.184467 (diff 3.3e-13); bound 0.8919; variance 0.420355 vs 0.420355
+ok   identity, flow and signal, order 0,1, value 1,-0.6, rho 2.0 learned 0.492724 = flow 0.044318 + signal 0.448406 (diff -1.1e-13); bound 1.0489; variance 0.726277 vs 0.726277
+ok   identity, flow and signal, order 1,0.7, value 1,0.4, rho 0.0 learned 0.282558 = flow 0.282558 + signal 0.000000 (diff 3.7e-15); bound 0.5538; variance 0.439413 vs 0.439413
+ok   floor solves the quadratic 
+failures 0

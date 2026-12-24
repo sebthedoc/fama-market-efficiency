@@ -1,0 +1,125 @@
+% Front text of Part 1, The four laws: abstract and introduction. Input after the common sheet and the common opening.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+
+\section*{Abstract}
+
+If being right about a price must be paid for, how wrong must the price stay? We give four laws, each in a stated model. (I) If information is worth only the trades it supports, and buyers do not overpay, the squared price error per unit of risk, times their risk tolerance, is on average at least twice the spending. (II) If Gaussian news keeps moving the value and orders respond to the error with bounded strength, even free information leaves an error. (III) If entry costs less than one insider would earn but more than each of two would, exactly one enters, and with frequent auctions one third of the initial variance remains at the announcement. This assumes an exponential announcement time, a Gaussian fact known to all insiders, observed, non-random entry and linear strategies. (IV) If trade rents its capacity in advance and pays its bills, the error is at least twice the rent, and above a largest fixed charge informed trade stops. In two special cases of one market we show which of five assumptions each law uses; none is idle. We know no principle implying all four. No independent human referee has examined the proofs.
+
+\section*{Introduction}
+
+\subsection*{The problem}
+
+\citet{grossmanstiglitz1980} showed that prices cannot be fully informative if information is costly, because then nobody would pay for it. This settles whether an error must remain. It leaves open how large the error must be, and in models that are solved in closed form the answer comes with the equilibrium of that model. This part asks for lower bounds that need less. Given what is spent on information, on trading capacity or on being in the market at all, how small can the error of the price be, whatever strategies are used within stated limits?
+
+There are several bills, and they do not act in the same way. Information can cost money. It can be free and still leave an error, because news arrives while orders are still being sent. Learning a fact can cost so much that only one trader finds it worthwhile, and a single trader is in no hurry to reveal it. The capacity to trade can cost money even for somebody who knows everything. To each of these corresponds one of the four laws. They were found separately, in models that differ, and each has its own chapter. The later chapters ask how they are related.
+
+Why does it matter which bill is at work? An error in a price need not show that somebody is irrational. It can be what pays for the information, or what is left because the public learns at a finite rate. The laws keep these cases apart, each in its own model, and so they say which bound a change in a market moves. If less is spent on information by buyers with the same risk tolerance, the bound of Law~I falls. The floor of Law~II does not contain this spending: with the same news, the same public signal and the same bound on the response of orders it stays where it is. If capacity is rented in advance, a lower rent lowers the bound of Law~IV. These three are statements about bounds in models, and that a bound falls does not say that the error falls with it. Law~III is about an equilibrium. If not one but two insiders know the same Gaussian fact and trade on it, then in the model of that law, with its affine Markov strategies, the average error over the life of the fact tends to zero as auctions become frequent, and not to one third of the initial variance.
+
+\subsection*{The idea}
+
+Three facts carry most of the part.
+
+\emph{The error is the revenue.} With a quadratic cost of trading or of risk, somebody who sees an error $e$ and has the capacity or risk tolerance $T$ gains at most $\frac12Te^2$ per unit of time. If bills $D$ are to be paid out of such gains, the mean squared error times $T$ is at least $2D$. This is all there is to Law~I in a market with fixed capacity, and its general form is an account of the same kind.
+
+\emph{Profit teaches.} In a market whose price is the best estimate from the order flow, an order that earns money moves the price towards the value. So the revenue from trading is limited by the noise and by the rate at which news renews the uncertainty: at the long-run error $V$ it is at most $c(V)=\sz\sqrt{\Sigma-2aV}$. This holds for any news with the variance rate $\Sigma$ (Corollary~\ref{lb:cor:var}), and it bounds what the market can pay for, whatever the contract.
+
+\emph{Teaching costs.} Conversely, if the public sees nothing but the order flow and the order rate has a finite mean square, the public stays well informed only if the orders keep surprising it, and with Gaussian news the mean square of these surprises must be at least $c(V)^2/V$ (Corollary~\ref{lb:cor:ent}). For news that jumps between two levels the least mean square is known exactly too, and for small errors it is much smaller (Theorem~\ref{ej:thm:two}). If orders respond to the error only with bounded strength, a small error calls forth small orders, and small orders teach too little to keep the error small.
+
+The last two facts are two sides of what the public learns from orders. For orders whose rate has a finite mean square, and noise that is independent of the secret and of what the traders know, taken together, the information that the flow gives about a secret equals the mean square of the part of the surprise that the secret explains, added up over time and divided by twice the variance rate of the noise. A public with other sources learns at least that much (Theorem~\ref{lb:thm:main}), and for a noisy public signal of the value the extra term is known exactly (Theorem~\ref{lb:thm:two}). This identity is Duncan's, extended to feedback by Kadota, Zakai and Ziv, and we claim no novelty for it.
+
+\subsection*{The four laws in words}
+
+\emph{Law I, the cost of information.} The price must stay wrong enough to pay for the information that is bought. In numbers, buyers together spend no more on information than half of their risk tolerance times the squared error of the price, measured per unit of risk. The error is an error in the expected return, namely the part that public information does not reveal, and the comparison is one of averages, given what is public. The law has three conditions, and all of them concern the buyers. First, information is worth to a buyer only the trades that it supports: the gain is at most half of the buyer's tolerance times the squared error that the information removes, measured in the same way. Second, buyers judge the information correctly, and their fees cover its cost. Third, at each date a buyer may decline to buy without losing later rights; if access is sold as a bundle, only the average over the life of the contract is bounded. This is Theorem~M in Chapter~\ref{sec:law}. It holds for any payoff, and it uses no model of order flow and no Gaussian law.
+
+The first of these conditions is a theorem for a price taker with a quadratic objective whose report changes neither the risk of the payoff nor the buyer's need to hedge it, also under convex constraints on the portfolio. It holds to first order at short horizons for smooth utilities. For other preferences the constant can fail, and the chapter says by how much: by a computed factor of $2.20$ in an example with exponential utility, for logarithmic utility by a factor of up to $2$ if the forecast is measured against public risk and without bound if it is measured against informed risk (Table~\ref{lp:tab:summary}).
+
+\emph{Law II, the noise floor.} Even free information leaves an error, if Gaussian news keeps moving the value and orders respond to the error with bounded strength. For one asset whose value is drawn back towards its mean ($a>0$) the long-run mean squared error is at least
+\[
+ w=\frac{\Sigma}{a+\sqrt{a^2+\kappa\Sigma}},\qquad \kappa=\rho+\frac{\bar Q}{\sz^2},
+\]
+where $\rho$ is the precision of a public signal and $\bar Q$ bounds the mean square of the surprise in the orders relative to the mean squared error. That bound is a hypothesis, (B1) and (B2) in Chapter~\ref{sec:mu}, where the law is Theorem~MU. The general theorem also assumes that the filter is regular. For linear Gaussian news with a stable drift that moves the value in every direction, and orders that depend causally on the past and have a finite mean square, this is not needed, and for several assets the exact floor under this bound is known (Theorem~\ref{cc:thm:lawtwo}). With news that jumps the floor changes. If independent jumps are added to Gaussian news, the floor of the Gaussian part survives, under a regularity assumption on the filter given the jumps (Theorem~\ref{jn:thm:genie}). If the value only jumps between two levels, the floor above fails and a lower one takes its place (Corollary~\ref{ej:cor:lawtwo}).
+
+\emph{Law III, the strategic law.} If learning a fact pays for one insider but not for two, one insider enters and is in no hurry: with frequent auctions, about one third of the initial variance is still there when the fact is announced. More exactly, the fact can be learned at a cost and is announced at a random time. If the cost lies strictly between what each of two insiders would earn and what one would earn, exactly one enters, and the share of one third is the limit as auctions become frequent. This holds for a Gaussian fact, Gaussian noise, an announcement time that is exponential and independent of it, insiders who all know the fact exactly, entry that is observed and is decided at the start without randomisation, simultaneously or in sequence, and trading strategies in the affine Markov class. For auctions at intervals $\Delta$ and the announcement rate $\nu$ the share is $\frac13+\frac{11}9\nu\Delta+O(\Delta^2)$ (Theorem~E in Section~\ref{sec:law3-entry}). As the auctions become more frequent the profit of two competing insiders tends to zero, and so every cost below the limit profit of one insider falls into this window. If entrants may randomise, there are also equilibria in which two or more enter with positive probability, and the order in which the entry cost and the time between auctions go to zero then matters (Section~\ref{sec:mixed-limits}). One statement remains for a fact with any law of finite variance and for all strategies that do not foresee the noise: if every entrant recovers a cost of more than half of what a sole insider earns when the fact is Gaussian with the same variance, and the number of entrants is not random, it is at most one (Proposition~\ref{ol:prop:lot}).
+
+\emph{Law IV, the cost of capacity.} If informed trade must rent its capacity in advance and pay all its bills, the error is at least twice the rent, and if fixed charges are too high, informed trade stops. So while informed trade takes place at the rent $k$, the long-run error is at least $2k$, and beyond a largest fixed charge no informed trade is solvent and the error jumps to the variance $V_0$ of the value. The capacities are constant, the cost of trading is quadratic, the long-run averages are assumed to converge, and the bounds use of the news only that it is a martingale with the variance rate $\Sigma$. This is Theorem~CAP with its consequences in Chapter~\ref{sec:cap}. For $a>0$ and $4ak<\Sigma$ the largest charge is
+\[
+ F_c=\sz\sqrt\Sigma\,(1-V_1/V_0)^{3/2}\quad\text{at the error}\quad V_1=(2kV_0^2)^{1/3},
+\]
+and it can be borne if the news is Gaussian and the traders know the value. The two halves of the law differ in strength. That there is a largest charge and a jump holds for every way of paying for capacity, because it uses only $c(V)$. The floor $2k$ belongs to the contract: it is lost if capacity is rented at the moment of use (Theorem~\ref{gf:thm:zero} in Part~4, for $a>0$ and $2k<V_0$). A weaker bound remains there. If the public sees only the order flow and $4ak\le\Sigma$, then under (P1) to (P3) of the next section a market that covers a positive fixed charge still has an error above a positive level, which depends on the charge (Theorem~\ref{ol:thm:which}; its constant is computer-assisted).
+
+\subsection*{How the laws are related}
+
+The main result about all four laws is Theorem~\ref{ol:thm:which}. It concerns two special cases of one market. In the first the value moves for ever and capacity is rented; this is the case for Laws~I, II and~IV. In the second, for Law~III, the value is one fact, trading is free, and the fact is announced at an exponential time. The assumptions fall into five groups.
+\begin{enumerate}[label=(P\arabic*)]
+\item \emph{Learning.} The public sees and remembers the order flow, in noise that is independent of the value, the news and the private information, all together. Orders have a finite mean square rate. At most one more public signal, of finite precision, is available, and the price is the best estimate.
+\item \emph{News.} Nobody knows the news in advance, and the news and the initial value are Gaussian.
+\item \emph{Solvency.} Expected trading revenue covers all bills, and there is no sponsor.
+\item \emph{Capacity contract.} The cost of trading is quadratic, and capacity is rented before the value is seen. In the second case it is free.
+\item \emph{Own interest.} Traders maximise their own net gain, and enter if and only if it covers the entry cost.
+\end{enumerate}
+
+\emph{What the theorem proves.} Each law, in the form that it takes in these two cases, follows with its constant from a named subset of the five, Law~II with one further hypothesis. Law~I uses (P1), (P3) and the quadratic cost. Law~II uses (P1), (P2) and the response bound, which is not one of the five; solvency with a quadratic cost can replace that bound at the price of a weaker constant (Corollary~\ref{ol:cor:laws}(ii)). The bounds of Law~IV use (P1), (P3), (P4) and only the variance rate of the news, and that the largest charge can be borne uses the Gaussian news of (P2) and a public without the extra signal. For Law~III, that exactly one insider enters uses all five, with free trading, and also the clock, the auctions, the observed entry and the affine Markov strategies of its model, again for a public without the extra signal. In addition no assumption is idle: for each of the five there is a market in which the other four hold and one line of the theorem fails (Proposition~\ref{ol:thm:indep}).
+\begin{enumerate}[label=--]
+\item Without (P1), let the value be published. The error is zero, and the floor of Law~II fails.
+\item Without (P2), let the fact be one of two numbers, each with probability one half. There is then an equilibrium in which one insider leaves $0.47$ of the initial variance and not one third.
+\item Without (P3), let a sponsor pay most of the rent. The error can be below $2k$, and Law~I fails too.
+\item Without (P4), let capacity be rented at the moment of use and let order rates have a ceiling. The market can bear a larger fixed charge than $F_c$, with strategies that are best replies up to an error that can be made as small as one likes.
+\item Without (P5), let two insiders share the order of one. Both can cover an entry cost at which Law~III has a single insider.
+\end{enumerate}
+
+This tells which laws survive a change of the market. A law remains true if the change affects only assumptions that it does not use. If a sponsor pays part of the bills, for example, the noise floor under the response bound remains, while the bounds of Laws~I and~IV can fail. With news that jumps it is the other way round: the bounds of Laws~I and~IV for committed capacity remain, and the noise floor can fail (Proposition~\ref{ol:prop:limits}(ii)).
+
+\emph{What it does not prove.} It is not one principle from which the four laws follow, and we do not have one. That assumptions imply theorems explains nothing by itself; the theorem is a map of which law depends on what. It does not say that any single law needs all five, or that the list is the shortest possible. Law~I for a general payoff is a separate theorem and is not about order flow at all (Remark~\ref{ol:rem:I}). The bound for capacity rented at the moment of use and the number of insiders in Law~III have proofs of their own, outside the learning identity (Remarks~\ref{lb:rem:excess} and~\ref{lb:rem:batch}).
+
+\emph{What the comparison adds.} Three results are more than a table.
+\begin{enumerate}[label=--]
+\item \emph{An exact set of errors.} In the Gaussian market let the public see only the order flow, let the traders know the value, and consider profiles whose long-run averages converge. An error $V$ with $0<V<V_0$ can then be financed by the capacity $T$ with bills $D$, paid on top of the quadratic cost of trading, if and only if
+\[
+ TV\ge2D\quad\text{and}\quad|c(V)-TV|\le\sqrt{TV\,(TV-2D)} .
+\]
+The first condition is Law~I. The second limits the error from both sides, and the best choice of $T$ gives Law~IV (Theorem~\ref{ol:thm:frontier}, which also treats traders who learn from research).
+\item \emph{One inequality for every even convex cost of trading that vanishes at zero} (Theorem~\ref{ol:thm:convex}). For a quadratic cost it is Law~I in this market, and for a charge proportional to the order it is the bound that takes the place of the floor $2k$. The two contracts of Law~IV differ in the norm of the order that is charged: the mean square, or the mean size.
+\item \emph{How much self-interest Law III needs.} If insiders decide on entry by their own profit but give the profits of the others a weight of at most one half when they trade, there is still exactly one of them in the symmetric linear equilibria, provided that auctions are frequent enough for the given entry cost (Corollary~\ref{cw:cor:law}). The same weight is enough if a common owner also decides on entry (Proposition~\ref{cw:prop:owner}(iv)).
+\end{enumerate}
+
+\subsection*{A map of this part}
+
+Each of the first four chapters can be read by itself.
+\begin{enumerate}[label=--]
+\item Chapter~\ref{sec:law} proves Law~I. Sections~\ref{lp:sec}, \ref{ld:sec} and~\ref{lv:sec} derive its first condition from preferences and find where it fails.
+\item Chapter~\ref{sec:mu} proves Law~II. Section~\ref{cc:sec} has several assets, and Section~\ref{ej:sec} has news that jumps between finitely many values.
+\item Chapter~\ref{sec:strategic} proves Law~III.
+\item Chapter~\ref{sec:cap} proves Law~IV.
+\item Chapter~\ref{ch:relations} contains the relations: the exact set of errors (Section~\ref{ol:sec}), what the public learns (Sections~\ref{lb:sec} and~\ref{ls:sec}), the five assumptions (Section~\ref{ol:sec:princ}) and the role of self-interest (Section~\ref{cw:sec}). A reader who wants the main result can begin here, with the statements above.
+\item The remaining chapters extend Law~II: to a balance that holds path by path and to jumps, and to orders that depend causally on the past. The appendix proves the regularity of the filter for bounded nonlinear and for unbounded linear order flow of a scalar state.
+\end{enumerate}
+If this part is read alone, the results of other parts that it uses stand before the first chapter. Several comparisons in Chapters~\ref{sec:strategic} and~\ref{sec:cap} point to later parts: hidden entry and other laws of the value to Part~2, other contracts for capacity to Parts~4 and~5. The statement about jumps in this part is about given trading rules. What a trader chooses is another question, which Part~6 answers for one informed trader who rents capacity at the moment of use: news that jumps, with stationary independent increments and finite variance, keeps the error of every equilibrium above a positive level at all small rents (Theorem~\ref{jl:thm:main}).
+
+\subsection*{Related work}
+
+That costly information and informative prices exclude each other is due to \citet{grossmanstiglitz1980}, and in their model, as in that of \citet{garleanupedersen2018}, the error is known in closed form. Law~I is a different kind of statement. It does not model the choice of how much information to buy, as \citet{verrecchia1982} does, but bounds the error for whatever was bought.
+
+The bound behind Law~II is known in information theory. For one asset it is the causal rate-distortion bound of \citet{gorbunovpinsker1974}. For several assets the programme that gives the floor is that of \citet{tanakaskoglundugrinovskii2017}, and Corollary~\ref{cc:cor:conj} proves their conjecture that no causal scheme does better than linear Gaussian sensors. For stable mean reversion and nonsingular noise the result may also be within reach by assembling published work, and we claim no priority in that case. What is economic in Law~II is why the rate is limited: orders respond to the error. The information balance itself goes back to \citet{duncan1970} and \citet{kadotazakaiziv1971}.
+
+Law~III stands on the model of \citet{kyle1985}. Its case with one insider is the case of a constant value in the random-deadline model of \citet{caldenteystacchetti2010}, and the finite-horizon model with several insiders is that of \citet{holdensubrahmanyam1992}. A targeted search found no earlier proof that affine Markov equilibria of the model with a random deadline are symmetric (Theorem~\ref{thm:law3-affine}).
+
+For Law~IV and the exact set of errors, relations between the informativeness of prices and the losses of noise traders are known for one-period models with penalties \citep{carrecollindufresnegabriel2022}, and quadratic penalties have been studied in continuous time \citep{cetin2025}. We are not aware of an earlier description of the errors that a given trading capacity can finance. Weights on the profits of rivals are standard in the study of overlapping ownership \citep{lopezvives2019}. We are not aware of an earlier analysis of their effect on how many informed traders enter. The searches behind these sentences were targeted and not exhaustive, and the chapters say for which results no search was made.
+
+\subsection*{What is not known}
+
+\begin{enumerate}[label=--]
+\item \emph{A common principle.} We have no single statement that implies the four laws, and no single inequality that gives both the exact set of errors and the bound for capacity rented at the moment of use with sharp constants. A shorter list of assumptions may do.
+\item \emph{Law I.} For general preferences the exact constant is known only in the classes that Chapter~\ref{sec:law} treats.
+\item \emph{Law II.} If the news has a Gaussian part and jumps that arrive at a fixed rate, the sharp floor is not known, and jumps that are caused by trading are not treated. The balance along each path is proved for bounded rules and for linear ones, and not for unbounded nonlinear rules or, in this form, for several assets.
+\item \emph{Law III.} Uniqueness is proved in the affine Markov class. Outside it, uniqueness is proved only in further special classes, most of them for one insider. Announcement times that are not exponential are open. If entry is hidden and auctions are frequent, the window for a single insider disappears; Part~2 has floors that hold for every equilibrium with hidden entry, but existence without a limit on orders is known only for one potential insider and one auction.
+\item \emph{Law IV.} Uniqueness is proved for stationary linear equilibria with committed capacity. For capacity rented at the moment of use the largest charge is known only to lie between two bounds.
+\item \emph{Size.} No part of this estimates the error of prices in a real market. The laws give lower bounds in models, and a test of one of them is also a test of its model.
+\end{enumerate}
+
+\subsection*{Status}
+
+The theorems that this introduction describes are proved in the text of this part, or in the part that is named. Some results, among them the constant in the bound for capacity rented at the moment of use, are computer-assisted, and others are numerical. They are marked where they stand. For a few statements of this part a proof assistant has checked a formal version, which can be weaker than the statement printed here; the record at the end of the complete book lists what was checked. Independent human referees have not examined the proofs.
+\par\endgroup

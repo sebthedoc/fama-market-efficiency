@@ -1,0 +1,62 @@
+== part A
+A. weak limit of prices against price of the weak limit
+   L2 distance 0.0688, L2 norm of the price of the limit 0.2100
+[ok] mean of m equals one 
+[ok] p^b formula on [-1,-0.8] diff +0.0034
+[ok] p^b formula on [0.5,0.7] diff +0.0004
+[ok] p^b formula on [2,2.2] diff -0.0092
+[ok] prices do not converge to the price of the limit 
+failures: 0
+== part B0
+B. binomial game
+   N=6 M=1.0: it 1: J 0.00000 gain 4.9e-01; it 10: J 0.41606 gain 1.1e-02; it 100: J 0.42653 gain 1.2e-04; it 1000: J 0.42665 gain 1.2e-06; it 4000: J 0.42665 gain 7.5e-08
+[ok] gain of a deviation small 7.48e-08
+[ok] J of best reply = M E^R int g 0.426649 0.426649
+[ok] rate has the best-reply form except on small weight weight 0.0000
+   measure of ceiling binding: silent law 0.618 (bound 5.7e-05), own law 0.570
+[ok] binding measure above the bound 
+[ok] error above the floor last 1.0412 floor 0.6910
+failures: 0
+== part B1
+B. binomial game
+   N=10 M=1.0: it 1: J 0.00000 gain 4.9e-01; it 10: J 0.41413 gain 1.1e-02; it 100: J 0.42480 gain 1.2e-04; it 1000: J 0.42492 gain 1.2e-06; it 4000: J 0.42492 gain 7.9e-08
+[ok] gain of a deviation small 7.86e-08
+[ok] J of best reply = M E^R int g 0.424925 0.424925
+[ok] rate has the best-reply form except on small weight weight 0.0000
+   measure of ceiling binding: silent law 0.626 (bound 5.5e-05), own law 0.568
+[ok] binding measure above the bound 
+[ok] error above the floor last 1.0356 floor 0.7129
+failures: 0
+== part B2
+B. binomial game
+   N=10 M=2.0: it 1: J 0.00000 gain 9.9e-01; it 10: J 0.60838 gain 3.1e-02; it 100: J 0.63842 gain 3.8e-04; it 1000: J 0.63879 gain 4.1e-06; it 4000: J 0.63879 gain 3.4e-07
+[ok] gain of a deviation small 3.38e-07
+[ok] J of best reply = M E^R int g 0.638794 0.638794
+[ok] rate has the best-reply form except on small weight weight 0.0000
+   measure of ceiling binding: silent law 0.521 (bound 4.1e-13), own law 0.398
+[ok] binding measure above the bound 
+[ok] error above the floor last 0.6607 floor 0.1429
+failures: 0
+== part C
+C. fine digits as a lottery
+   delta=4.0: |E[Lambda D]| = 5.258e-01
+   delta=2.0: |E[Lambda D]| = 1.421e-02
+   delta=1.0: |E[Lambda D]| = 1.022e-04
+   delta=0.5: |E[Lambda D]| = 5.304e-09
+[ok] vanishes with delta 
+failures: 0
+== part D
+D. finite-rank approximation of the filter, labels depending on the past noise
+   cells 8: rms error 0.5471 (rms of v-1: 0.8666)
+   cells 16: rms error 0.3845 (rms of v-1: 0.8631)
+   cells 32: rms error 0.2810 (rms of v-1: 0.8829)
+   cells 64: rms error 0.2084 (rms of v-1: 0.9097)
+   cells 128: rms error 0.1508 (rms of v-1: 0.8974)
+[ok] error decreases with the cells 
+   kernel of size 0.1250: rms of the double integral 0.401, formula 0.401
+   kernel of size 0.0312: rms of the double integral 0.404, formula 0.399
+failures: 0
+== part E
+E. truncated linear rule: centring correction in a one-period check of the entropy bound
+[ok] entropy bound for clipped functions 
+failures: 0

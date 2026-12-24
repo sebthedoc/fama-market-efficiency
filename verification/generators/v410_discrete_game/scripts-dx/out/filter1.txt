@@ -1,0 +1,1 @@
+posterior mean - linear price 9.4e-04 (price moved -1.54); L1(posterior, f_t) 9.8e-04; L1(f_t, closed form) 1.5e-05; L1(f_t, fbar) 2.1e-02; min f_t/g 0.490

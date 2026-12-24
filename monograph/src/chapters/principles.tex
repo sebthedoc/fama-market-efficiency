@@ -1,0 +1,227 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\cQ}{}\renewcommand{\cQ}{\mathcal Q}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\providecommand{\veF}{}\renewcommand{\veF}{\mathcal F}
+\providecommand{\veG}{}\renewcommand{\veG}{\mathcal G}
+\section[The principles]{The principles behind the four laws}\label{ol:sec:princ}
+
+\subsection{Five principles}
+
+In two special cases of one market, Laws I, III and IV follow from five statements, in the strategy classes and with the constants of Theorem~\ref{ol:thm:which} and, for Law~III, with the further data listed below. Law~II as stated in Theorem~MU needs one more hypothesis, the response bound \textup{(B1)}, \textup{(B2)}, which comes with the regularity of the filter that Law~II assumes. From the five alone it follows only with solvency in place of that bound and with a weaker constant. The number of entrants in Law~III rests on the batch inequality of Lemma~\ref{fl:lem:batch} (Part~3), not on the learning law. Law~I is meant here for the payoff of this market.
+
+The first special case, for Laws~I, II and~IV, is the long-run market of Section~\ref{ol:sec}, in which the value moves and capacity is rented. The second, for Law~III, is the lot: the value is fixed ($\Sigma=a=0$), trading is free, and the value is announced at an independent exponential time. The lot has further data that are not among the five statements:
+\begin{enumerate}[label=(\alph*)]
+\item a clock, the rate $\nu$ of the announcement;
+\item batches, auctions at intervals $\Delta$ with noise variance $\sigma^2\Delta$ each;
+\item observable entry, pure and simultaneous or sequential, at a cost that we write $k_{\mathrm e}$ here. The chapter on Law~III writes $k$, which is the rent of capacity in this section.
+\end{enumerate}
+
+\begin{enumerate}[label=(P\arabic*)]
+\item\label{ol:P1} \emph{Learning.} The public sees and remembers the whole flow $dQ=x\,dt+\sz\,dW$, where $W$ is a Brownian motion and the order rate $x$ has a finite mean square on every horizon, $\E\int_0^Hx_t^2dt<\infty$. Apart from the flow it has at most the public signal $dD=\sqrt\rho\,\mu\,dt+dB^D$ of finite precision $\rho$, and it learns nothing else about the value or about $W$. The pair $(W,B^D)$ is a two-dimensional Brownian motion and is independent of the value, the news and what traders know from outside the market, all three together. Orders depend on the past only, and what the public knows at the start is known to the traders and belongs to what they know from outside the market. The price is the conditional
+mean of the value given this record.
+\item\label{ol:P2} \emph{News.} The value moves by $d\mu=-a\mu\,dt+dM$, where $M$ is a martingale with variance rate $\Sigma$, so that nobody knows news in advance. The news and the initial value are Gaussian. In a lot $\Sigma=a=0$ and only the initial value counts.
+\item\label{ol:P3} \emph{Solvency.} Expected trading revenue covers all bills. Nobody else contributes.
+\item\label{ol:P4} \emph{Capacity contract.} An order rate $x$ on the capacity $T$ costs $x^2/(2T)$. Capacity is constant in time, is rented at the rate $k$ and is committed before the value is seen. If $k=0$, capacity is unlimited and trading is free.
+\item\label{ol:P5} \emph{Own interest.} Each trader chooses the orders and the capacity that maximise what that trader receives net of what that trader pays, given the price rule and the strategies of the others, and enters if and only if the result covers the entry cost that the trader pays.
+\end{enumerate}
+None of them mentions a bound on the pricing error, a number of traders or a share. (P3) says that there is no sponsor, and (P5) does not imply it, because it speaks of what the trader pays. One could word (P5) so that each trader pays all bills that the trader causes, and drop (P3). We keep them apart, because Law~I, the bounds of Law~IV and the solvency form of Law~II hold for every solvent profile, whether or not anyone optimises.
+
+(P1) is used through what the public learns from orders. For every public record the information it gains is at least the mean square of the part of the unexpected orders that the secret explains, divided by $2\sz^2$, and exactly this if it sees only the flow (Theorem~\ref{lb:thm:main}). If it also has the signal $D$, one more term makes the statement exact (Theorem~\ref{lb:thm:two}). For orders of finite variation without such a rate only the inequality and, under a moment condition, the variance half remain (Theorems~\ref{ls:thm:main} and~\ref{ls:thm:var}); the exact statement and the entropy half can fail (Theorem~\ref{ls:thm:free}). With the news in (P2) this gives the two halves of the learning law \eqref{ol:eq:law},
+\[
+ m^2\le c(V)^2\le GX .
+\]
+Two bounds stay outside the identity. The excess bound of Section~\ref{ol:sec:convex} is needed when the charge is proportional to the order. The batch inequality is (P1) for trade at discrete dates: for perfectly informed traders in a lot, if an auction lowers the error from $S$ to $S-h$, the expected profit $m$ in it satisfies
+\begin{equation}\label{ol:eq:batch}
+ \frac{m^2}{\sigma^2\Delta}\Bigl(\frac1h+\frac1{S-h}\Bigr)\le1 .
+\end{equation}
+Its proof uses only that the noise is independent of the orders and that the price is the conditional mean. With $m=\Delta\,\mathsf m$, $h=-\Delta\,S'$ and $\Delta\to0$ it becomes $\mathsf m^2\le-\sigma^2S'$, the left half for a lot in the path form \eqref{ol:eq:constraint}. So the count and the left half are the same consequence of (P1), at discrete dates and in continuous time, in the two parts of Proposition~\ref{lb:prop:coin}. We prove each in its own setting and do not derive one from the other by a limit.
+
+\begin{theorem}[which principles give which law]\label{ol:thm:which}
+In the two special cases above the following hold, with the constants shown. In the long-run market the profiles are regular in the sense of Section~\ref{ol:sec}, except in the last line, where $V$ and the surplus are lower limits.
+\begin{center}\small
+\begin{tabular}{p{0.25\linewidth}p{0.24\linewidth}p{0.42\linewidth}}
+\hline
+Law & Principles & Constant\\
+\hline
+I, cost of information & P1, P3, quadratic cost of P4 & $TG\ge2D$, as in Theorem~M. The slack is at least $(c(V)-TG)^2/(TG)$ with P2\\
+II, noise floor of Theorem~MU & P1, P2, and (B1), (B2) & $w(\rho+\bar Q/\sz^2,a,\Sigma)$, as in Theorem~MU\\
+II, without a response bound & P1, P2, P3, quadratic cost of P4 & $\bar Q$ replaced by $(1+\sqrt{1-b})^2T^2$ with $b=2D/(TV)$, at most $4T^2$, sharp for $b=0$\\
+III, exactly one insider & P1, P2, P3, P5, and P4 with free trading & every $k_{\mathrm e}$ in $(\pi_2(\Delta),\pi_1(\Delta))$, for pure or sequential entry, in the affine Markov class\\
+III, at most one insider & P1, P3 & $k_{\mathrm e}>\frac12\pi_1(\Delta)$, deterministic count, any strategies\\
+III, share $\frac13$, given one insider & P1, P2, P5, and P4 with free trading & $\frac13$, in the limit of continuous trading in the affine Markov class, and in continuous time for the smooth Markov pricing rules of Theorem~\ref{dn:thm:unique} (Part~2)\\
+IV, collapse & P1, P3 & $F\le c(V)$, every contract\\
+IV, committed: bounds & P1, P3, P4 & $V\ge2k$, $F\le F_c$, and $V=V_1$ if $F=F_c$, with $V_1^3=2kV_0^2$\\
+IV, committed: attained & P1, P2, P3, P4 & if traders know the value, every $F\le F_c$ is financed, and $F_c$ is the threshold\\
+IV, committed: equilibrium & all five & a sole insider who knows the value has the error $V_1$ in the only stationary linear equilibrium\\
+IV, on demand: bound & P1, P2, P3, rent on demand for P4 & $V\ge k\varpi/(262\ln(\mathrm e+131/\varpi))$, $\varpi=F/\cz>0$, if $4ak\le\Sigma$\\
+\hline
+\end{tabular}
+\end{center}
+The lines on Law~III, and in Law~IV the lines `attained', `equilibrium' and `on demand', are for a public without the signal $D$, $\rho=0$. The other lines hold for every $\rho\ge0$; for $\rho>0$ the charge $F_c$ is not reached, because the signal lowers $c(V)$. The lines on Law~IV that contain $F_c$ or $V_1$ assume $a>0$ and $\Sigma>4ak$, as in Corollary~\ref{ol:cor:peak}(ii). Where the table has \textup{(P1)} without \textup{(P2)}, Law~IV uses of \textup{(P2)} only that the news is a martingale with variance rate $\Sigma$, and Law~I uses nothing of it. In the first line on Law~III, \textup{(P3)} serves only to make $k_{\mathrm e}$ the full cost of entry.
+\end{theorem}
+
+\paragraph{Remark (in words).}
+Each line names principles that are enough for the law in that line, with the constant shown. Learning from noisy orders, (P1), is in every line: it defines the price and limits how fast the price can learn. The bounds of Laws~I and~IV hold for every solvent market, and that of Law~II for every market with a bounded response.
+Own interest, (P5), is needed only where the table says what traders do and not what they can afford: the count of insiders, the share $\frac13$ and the choice of the error $V_1$. The theorem collects results that are proved separately. It does not say that a line
+fails without a principle it names; for that see Proposition~\ref{ol:thm:indep}, which gives one failing line for each principle.
+
+\begin{proof}
+Law~I without the slack uses $m^2\le GX$ only. That is the Cauchy--Schwarz inequality for $m=\E[x\hat e]$, where $\hat e$ is the public error about the traders' best estimate; it uses the price rule in (P1). The slack, Law~II, and Law~IV for committed
+capacity are Corollary~\ref{ol:cor:laws}. For the bound in Law~IV itself the left half is enough: $D\le m-m^2/(2TG)$ and $kT+m^2/(2TG)\ge m\sqrt{2k/G}$ give $F\le m(1-\sqrt{2k/G})$, and $m\le c(V)$. The left half does not use that the news is Gaussian. The same holds for
+the collapse. The bound on $F$ is at most $F_c$, with equality only at $V_1$, by Corollary~\ref{ol:cor:peak}(ii). With Gaussian news Theorem~\ref{ol:thm:frontier}(ii) attains it, and smaller $F$ at the same profile. The equilibrium is the theorem on competition and entry in the chapter on Law~IV, for one insider. For Law~III, (P5) with observable entry is the setting of Theorem~U and of the entry stage in Section~\ref{sec:law3-entry}, where the count is proved, and the share is Corollary~\ref{ol:cor:peak}(i), or the limit of Theorem~U. The bound without (P5) is
+Proposition~\ref{ol:prop:lot}, which holds for a value with any law; a charge for trading only lowers the profit. Capacity on demand is Theorem~\ref{ve:thm:sub}(ii) of Part~5, and also Corollary~\ref{ol:cor:convex} below with a slightly different constant.
+\end{proof}
+
+The response bound in the second line is the hypothesis (B1), (B2) of Theorem~MU, together with the regularity of the filter that Law~II assumes. The bound limits only the part of the orders that the public does not expect, and alone it gives no floor (Remark~\ref{ls:rem:rate}); here the finite mean square in (P1) takes the place of the regularity. The response bound is not one of the five principles, and the third line shows that solvency can take its place at the price of a factor between one and four.
+
+\begin{remark}[what the list explains]\label{ol:rem:explain}
+The assumptions of a model imply its theorems, so a list of them is not in itself an explanation. This one says three things that the four separate proofs do not.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{What the laws share.} (P1) is the only principle that every line of the table uses. It is also the one that defines the price, and Theorem~M, the general form of Law~I for any payoff and date by date, needs neither (P1) nor (P2) and stands on its own (Remark~\ref{ol:rem:I}).
+\item \emph{Which statement survives when the market changes.} A statement stays true when a principle that its line does not use is given up. With news that jumps the bounds of Laws~I and~IV for committed capacity remain, while the noise floor fails and the threshold need not be attained. With a sponsor the noise floor of Theorem~MU remains, and for $\rho=0$ also the share $\frac13$ of a sole insider, while Laws~I and~IV fail, and the number of insiders may change.
+If traders do not act in their own interest, Laws~I and~II and the bounds of Law~IV remain, while the count of Law~III fails. If trading in the lot is charged, at most one insider remains for $k_{\mathrm e}>\frac12\pi_1$, while the share is no longer $\frac13$. For a small capacity almost nothing is revealed: for a linear Gaussian profile that is solvent with the capacity $T$, solvency and $m^2\le GX$ give $\int_0^\infty e^{-\nu t}X\,dt\le4T^2\Sigma_0/\nu$, where $\Sigma_0$ is the initial variance, so the share is at least $1-4T^2\Sigma_0/(\nu\sigma^2)$.
+\item \emph{Why the constants differ between contracts.} The two forms of Law~IV differ only in the norm of the order that is charged, and one inequality covers every convex cost (Theorem~\ref{ol:thm:convex}). This is the strongest link between laws in this section.
+\end{enumerate}
+This is a map of dependence. It does not explain why the four laws hold together. It is not one statement from which they follow, and we do not have such a statement.
+\end{remark}
+
+\subsection{The contract decides which norm of the order is charged}
+
+Let capacity be rented at the rate $k$ and let $\vk=\sqrt{2k}$. If $T$ is chosen once, before the value is seen, the least cost of an order process is
+\[
+ \inf_T\Bigl\{\frac{\av{x^2}}{2T}+kT\Bigr\}=\vk\,\av{x^2}^{1/2}.
+\]
+If $T$ is chosen at each moment, after the value is seen, it is $\av{\inf_T\{x^2/(2T)+kT\}}=\vk\,\av{|x|}$. So the two contracts charge the same price for two norms:
+\begin{equation}\label{ol:eq:norms}
+ \Pi=m-\vk\,\|x\|_{2}\quad\text{(committed)},\qquad \Pi=m-\vk\,\|x\|_{1}\quad\text{(on demand)} .
+\end{equation}
+The learning law bounds $\|x\|_2$ from below by $c(V)/\sqrt G$. It says nothing about $\|x\|_1$, which is small for orders that are rare and large. This is why the exact floor $2k$ holds for the first contract and only a logarithmic bound is proved for the second.
+
+\subsection{One inequality for every convex cost}\label{ol:sec:convex}
+
+Let $\psi:\mathbb R\to[0,\infty]$ be even, convex and lower semicontinuous with $\psi(0)=0$: the cost per unit time of the order rate $x$. The surplus rate is $xe-\psi(x)$. The quadratic cost gives the pointwise bound $xe-\psi(x)\le\psi^*(e)$, which is Law~I. For a proportional cost $\psi^*$ is zero
+up to the charge and infinite above it, and there is no pointwise bound. The next theorem contains both. The error is cut at a level $h$. Below the level the cost pays, by convex duality. The idea is that above it the public would learn too fast. The theorem contains Law~I with its exact constant and the logarithmic bound for capacity on demand, and the level $h$ shows why they differ.
+
+The setting is that of Section~\ref{ve:sec} with \textup{(N1)} and \textup{(N2)}. These follow from (P1) and (P2). Let $y=x-\E[x\mid\veF]$, where $\veF$ is the public filtration, and
+\[
+ \varphi(u)=\psi(u/2),\qquad\varphi^*(q)=\sup_u\{uq-\varphi(u)\} .
+\]
+If $\psi$ is quadratic, or if the profile is centred ($\E[x\mid\veF]=0$), put $\varphi=\psi$ instead.
+
+\begin{theorem}[general convex cost]\label{ol:thm:convex}
+Let $0<w<h$, and let $\tau=t-s$, $\nu$, $N_r$, $A$, $\mathsf q$, $\beta_\theta$ be as in Proposition~\ref{ve:prop:block} for these $h,w$. Then for all $\eta,\ell,\theta>0$ there are random variables $g_r\ge0$ with $\E g_r^2\le\mathsf q$ such that
+\begin{equation}\label{ol:eq:convex}
+\begin{aligned}
+ \E\int_s^t\bigl(xe-\psi(x)\bigr)dr\ \le{}&\int_s^t\E\,\varphi^*\bigl(\min\{|e_r|+g_r,\,h\}\bigr)\,dr\\
+ &+\sz\Bigl\{\frac{\eta\tau}2\,\mathsf q+\frac1\eta\Bigl[(\ell+\beta_\theta)\Pp(A)+e^{-\ell-1}+\frac{4\theta}{w^2}\E[\nu^2;A]\Bigr]\Bigr\}.
+\end{aligned}
+\end{equation}
+For $h=\infty$ the statement is $\E\int_s^t(xe-\psi(x))\,dr\le\int_s^t\E\varphi^*(e_r)\,dr$.
+\end{theorem}
+
+\paragraph{Remark (in words).}
+One inequality covers every cost of trading that is even, convex and zero at zero. Errors below a chosen level are paid for by the cost itself. Errors above the level cannot be exploited for long, because the public would learn too much from the orders. For a quadratic cost no level is needed, and the inequality is Law I. For a charge proportional to the order it is the logarithmic bound for capacity rented at the moment of use. In the long run (Corollary~\ref{ol:cor:convex}) it bounds the surplus by the error, with explicit constants. It is an upper bound and is not sharp in general, and it does not give the exact set of errors for a quadratic cost.
+
+\begin{proof}
+\emph{The cost of the public part.} As $\psi$ is even and convex, $\psi\bigl(\frac12(x-\hat x)\bigr)\le\frac12\psi(x)+\frac12\psi(\hat x)$ with $\hat x=\E[x\mid\veF]$, and $\E\psi(\hat x)\le\E\psi(x)$ by Jensen's inequality. So $\E\varphi(y)\le\E\psi(x)$. For a quadratic $\psi$
+$\E\psi(y)\le\E\psi(x)$ holds directly, and for centred profiles $y=x$. Also $\E[xe]=\E[ye]$. Hence $\E[xe-\psi(x)]\le\E[ye-\varphi(y)]$, and the case $h=\infty$ is the definition of $\varphi^*$.
+
+\emph{The cut.} Let $\alpha_r$, $v$, $m=h-w/2$ and $K(u)=\operatorname{sign}(u)(|u|-m)^+$ be as in the proof of Proposition~\ref{ve:prop:block}, where $K$ is written $G$. There $e_r=\E[\alpha_r(\nu-N_r)\mid\veG_r]$. Put
+\[
+ \mathsf G_r=K(\alpha_r(v-N_r)),\qquad q_r=e_r-\E[\mathsf G_r\mid\veG_r].
+\]
+Since $|v-\nu|\le w/2$, $|\alpha_r(\nu-N_r)-\mathsf G_r|\le\frac w2+m=h$, so $|q_r|\le h$. Also $|q_r|\le|e_r|+g_r$ with $g_r=\E[|\mathsf G_r|\mid\veG_r]$, and $\E g_r^2\le\E\mathsf G_r^2\le\mathsf q$, as in Step~3 there. As $y_r$ is
+$\veG_r$-measurable,
+\[
+ \E[y_re_r-\varphi(y_r)]=\E[y_rq_r-\varphi(y_r)]+\E[y_r\mathsf G_r]\le\E\varphi^*(q_r)+\E[y_r\mathsf G_r] ,
+\]
+and $\varphi^*$ is even and nondecreasing on $[0,\infty)$.
+
+\emph{The excess.} Steps~2 and~3 of the proof of Proposition~\ref{ve:prop:block} bound $\E\int_s^ty_r\mathsf G_r\,dr$ by the second line of \eqref{ol:eq:convex}. They do not use the cost of the orders.
+\end{proof}
+
+\begin{remark}[the two known cases]\label{ol:rem:cases}
+For $\psi(x)=x^2/(2T)$ and $h=\infty$ the theorem is $\Pi\le\frac12TV$, Law~I with the exact constant. For $\psi(x)=\vk|x|$ take $h=\vk/2$, or $h=\vk$ for centred profiles: $\varphi^*=0$ on $[0,h]$, the first line vanishes, and what is left is
+Proposition~\ref{ve:prop:block}.
+\end{remark}
+
+\begin{corollary}[surplus and error for a convex cost]\label{ol:cor:convex}
+Assume also \textup{(N3)}. Let $h>0$ with $8ah^2\le\Sigma$ and $\varphi^*(h)<\infty$. For every profile, with $V$ and $\Pi$ the lower limits of the means of $\E e^2$ and $\E[xe-\psi(x)]$ and $V>0$,
+\[
+ \Pi\ \le\ \sup_{Z\ge0:\ \E Z^2\le4.01V}\E\,\varphi^*\bigl(\min\{Z,h\}\bigr)+66\,\cz\,\frac V{h^2}\ln\Bigl(\mathrm e+\frac{2h^2}V\Bigr) .
+\]
+The first term is at most $2.01\,\varphi^*(h)\sqrt V/h$. If $\varphi^*(q)/q^2$ is nondecreasing, it is at most $4.01\,\varphi^*(h)V/h^2$.
+\end{corollary}
+
+\begin{proof}
+Use the blocks and the parameters of Theorem~\ref{ve:thm:sub} with $2h^2$ in the place of $k$ there. The condition $4ak\le\Sigma$ becomes $8ah^2\le\Sigma$, and the second line contributes at most $131\,\cz\frac V{2h^2}L$ with $L=\ln(\mathrm e+2h^2/V)$ if $L\ge\frac{13}2$. If $L$ is smaller, this
+quantity exceeds $\cz$, and $\Pi\le\cz$ by Lemma~\ref{ve:lem:budget}, since $\psi\ge0$. For the first line, Lemma~\ref{ve:lem:news}(ii) with $\mathsf s^2\le h^2/(32L)$, $\epsilon=e^{-L}\le V/(2h^2)$ and $\epsilon'\le\epsilon\,e^{-(1.94^2-1)L}$ gives
+$\sqrt{\mathsf q}\le\sqrt{v_s}+4\mathsf s\sqrt{\epsilon'}\le\sqrt{v_s}+10^{-3}\sqrt V$. The function $(\sqrt u+\sqrt{u'})^2$ is concave, so after averaging over blocks and their phase the mean of $(|e|+g)^2$ is at most $(2+10^{-3})^2V<4.01V$. The mean over time and states of $\varphi^*(\min\{Z,h\})$ is an expectation for one random variable
+$Z$ on the product space. Take limits along horizons on which the mean error tends to $V$; the supremum is a concave, hence continuous, function of the bound on $\E Z^2>0$. The first piece of the horizon is bounded as before \eqref{ve:eq:master}. For the last claims, convexity and $\varphi^*(0)=0$ give
+$\varphi^*(\min\{Z,h\})\le\varphi^*(h)Z/h$, and in the second case $\varphi^*(\min\{Z,h\})\le\varphi^*(h)Z^2/h^2$.
+\end{proof}
+
+\begin{corollary}[a cost of trading is what ties profit to error]\label{ol:cor:iff}
+Let $\psi$ be as above, and for $V>0$ let $\mathsf S(V)$ be the supremum of $\Pi$ over all profiles whose long-run error is at most $V$, where error and surplus are the lower limits in Corollary~\ref{ol:cor:convex}.
+\begin{enumerate}[label=(\roman*)]
+\item If the news satisfies \textup{(N1)} to \textup{(N3)} and $\psi$ is not identically zero, the positive part of $\mathsf S(V)$ tends to $0$ as $V\to0$.
+\item If the news and the initial value are Gaussian with variance rate $\Sigma>0$, as in \textup{(P2)}, and $\psi$ is identically zero, $\mathsf S(V)$ does not tend to $0$ as $V\to0$: $\mathsf S(V)\ge c(V)\to\cz$ for $0<V<V_0$.
+\end{enumerate}
+\end{corollary}
+
+\paragraph{Remark (in words).}
+If trading costs anything at all, in the sense that the convex cost is not zero everywhere, the surplus that can be earned in the long run disappears as the error goes to zero. If trading is free and Gaussian news keeps coming, it does not: errors as small as one likes go with revenue close to its upper limit. So a cost of trading is what ties profit to error. The first claim is for news with Gaussian tails, and the speed at which the surplus disappears depends on the cost. The second is about rules of trade that are given and does not say that a trader would choose them.
+
+\begin{proof}
+(i) Convexity gives $\vk>0$ and $x_0\ge0$ with $\psi(x)\ge\vk(|x|-x_0)$. So $\varphi^*(h)<\infty$ for $h\le\vk/2$. Fix such an $h$ with $8ah^2\le\Sigma$ in Corollary~\ref{ol:cor:convex}. The bound there is nondecreasing in $V$ and tends to zero. If a profile has the error $0$, the proof of that corollary along horizons with $V_H\to0$ holds with any fixed $V'>0$ in place of $V_H$, since
+the estimates are nondecreasing in the error. So its surplus is at most the bound at $V'$ for every $V'>0$, hence at most $0$.
+(ii) By Theorem~\ref{ol:thm:chain} the linear profile with loading $c(V)/V$ has the long-run error $V$ and the revenue $c(V)$ from every Gaussian start.
+\end{proof}
+
+In (ii) the news must not die out. If the value is constant in time ($a=0$), \textup{(N1)} to \textup{(N3)} hold, but the long-run surplus is at most zero even if trading is free.
+
+So capacity on demand needs no further principle, only its own contract in the place of (P4), and one inequality covers every convex cost. Two reservations are necessary. First, \eqref{ol:eq:convex} is an upper bound and is not exact at finite $h$. For the quadratic cost it returns Law~I but not the
+exact frontier, for which the right half of the learning law is needed. Second, its excess term uses Theorem~\ref{lb:thm:B} with an event and a code length, while the right half rests on the identity of Theorem~\ref{lb:thm:main}. We do not have one inequality that gives both the frontier and the bound for capacity on demand with sharp constants.
+
+\subsection{None of the five can be dropped}
+
+\begin{proposition}[independence]\label{ol:thm:indep}
+For each of \textup{(P1)} to \textup{(P5)} there is a market in which the other four hold and one line of the table in Theorem~\ref{ol:thm:which} fails. The lines are the noise floor of Theorem~MU for \textup{(P1)}, the share $\frac13$ for \textup{(P2)}, the floor $2k$ of Law~IV and Law~I for \textup{(P3)}, the threshold $F_c$ of Law~IV for committed capacity for \textup{(P4)}, and the count of Law~III for \textup{(P5)}.
+In the market for \textup{(P4)} orders have a ceiling, the horizon is long but finite, and the best replies in \textup{(P5)} are approximate, with an error that can be made as small as one likes.
+\end{proposition}
+
+\paragraph{Remark (in words).}
+None of the five assumptions is idle for the table as a whole. For each there is a market in which the other four hold and one line fails. If the value is published, the error is zero. If the fact is one of two numbers, an equilibrium leaves \(0.47\) of the variance and not one third. If a sponsor pays part of the rent, the error falls below twice the rent. If capacity is rented at the moment of use, a larger fixed charge can be borne, here with a ceiling on orders, a finite horizon and best replies up to a small error. If two insiders share the order of one, both can enter. No single law is shown to need all five.
+
+\begin{proof}
+Except in the last case a single trader can learn the value. Put $s=\rho=0$, let $a>0$ in the cases without \textup{(P1)}, \textup{(P3)} and \textup{(P4)}, and write $V_1(k)=(2kV_0^2)^{1/3}$ and
+\[
+ F_*(\kappa)=\cz\Bigl(1-\bigl(2\kappa/V_0\bigr)^{1/3}\Bigr)^{3/2}\qquad(0<2\kappa<V_0),
+\]
+so that $F_*(k)=F_c$ is the largest surplus in Corollary~\ref{ol:cor:peak}(ii). For $a>0$ and $\Sigma>4ak$ the strategic equilibrium of the sole insider with committed capacity has the error $V_1(k)$ and the surplus $F_*(k)$, and its order is a best reply among all adapted strategies and
+constant capacities (the theorem on competition and entry in the chapter on Law~IV, with $N=1$, and the remark after it). Call it the monopoly equilibrium.
+
+\emph{Without (P1).} Let $a>0$, and let the value be published continuously. Then no signal of finite precision describes what the public knows, whatever is called the noise. The price is the value, no order earns anything, and with a positive entry cost nobody rents or enters. So (P2) to (P5) hold. There are no orders, so the response bound of Law~II holds with $\bar Q=0$. The error is $V=0$, while the floor
+$w(\rho,a,\Sigma)$ is positive for every finite $\rho$; for $\rho=0$ it is $V_0$. Law~II fails.
+
+\emph{Without (P2).} Consider the lot in continuous time with $k=0$ in (P4), noise as in (P1), and the value $\pm1$ with probability $\frac12$ each. By Theorem~\ref{ng:thm:ct} there is an equilibrium with a positive profit, in which the order is a best reply. Take an entry cost below this profit. By Corollary~\ref{ng:cor:binary} the mean error at the announcement is
+the share $1-4(\sqrt2-1)/\pi=0.4726\ldots$ of the initial variance, and not $\frac13$. Its price rule is the only one that a smooth Markov equilibrium can have for this value (Corollary~\ref{dn:cor:general} in Part~2).
+
+\emph{Without (P3).} Let a sponsor pay the part $k-k'$ of the rent $k$, with $0<k'<4k^3/V_0^2$ and $k'<k$, $4ak'<\Sigma$. The trader pays the rent $k'$. The monopoly equilibrium for $k'$ satisfies (P5) for an entry cost of at most $F_*(k')$. Its error is $V_1(k')=(2k'V_0^2)^{1/3}<2k$. The floor of Law~IV fails, and so does Law~I, since the bills are at least $kT$
+and $TV<2kT$.
+
+\emph{Without (P4).} Let capacity be rented on demand at the rate $k$, with $2k<V_0$. By Theorem~\ref{ge:thm:fulleps} the market on $[0,H]$ with the ceiling $|x|\le M$ has an $\varepsilon$-equilibrium at its exact Bayesian price for every $\varepsilon>0$. By Proposition~\ref{ge:prop:share} its surplus per unit time is at least $F_*(2k/\pi)-\delta-\varepsilon/H$ if
+$H$ and $M$ are large. As $2/\pi<1$, $F_*(2k/\pi)>F_*(k)$. Take an entry cost $F$ per unit time strictly between, and $\delta$, $\varepsilon/H$ small. The trader enters and is solvent. With committed capacity \eqref{ol:eq:account}, integrated over $[0,H]$, gives the surplus at most $F_*(k)+\sz(\E e_0^2/H)^{1/2}$ per unit time, which is less than $F$ for large $H$, so that by Law~IV the
+market closes. The threshold of Law~IV fails.
+
+\emph{Without (P5).} In the lot in batches let two traders each send half of the order of the sole insider. If $\pi_2(\Delta)<k_{\mathrm e}\le\frac12\pi_1(\Delta)$, both recover $k_{\mathrm e}$, and (P1) to (P4) hold with free trading. Such $k_{\mathrm e}$ exist for small $\Delta$, because $\pi_2(\Delta)\to0$ and $\pi_1(\Delta)\to G_{\max}$. There are two insiders in the window of Law~III.
+\end{proof}
+
+In the case of (P5) less than the full principle is enough: Section~\ref{cw:sec} shows how much own interest the count needs. The proposition says that no member of the list is idle for the table as a whole. It does not say that any single law needs all five, or that five are needed: statements can be joined or split, for example (P1) into the noise and the price rule, and a different list may do. The noise in Law~II is the noise that the public cannot see through. If the public also observes a part of $W$, the flow net of that part is a market in which all five hold, with a lower $\sz$, and Law~II holds there with that lower value. In the case of (P4) the floor $2k$ also fails, by Theorem~\ref{gf:thm:zero} (Part~4), but the profiles there are solvent and not known to be equilibria. In the case of (P2) the floor of Law~II fails
+as well for the two-state chain with price-taking orders (Proposition~\ref{ol:prop:limits}(ii)).
+\par\endgroup

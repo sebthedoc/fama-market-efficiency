@@ -1,0 +1,34 @@
+h=0.015625 n=1 avg=2.655563 rate=2.655563 worst=9.1e-14 at p=0.5621 nbad=0/51 x0=5.7116
+h=0.015625 n=2 avg=2.633277 rate=2.610991 worst=3.7e-14 at p=0.7545 nbad=0/51 x0=4.0261
+h=0.015625 n=3 avg=2.467283 rate=2.135295 worst=9.9e-14 at p=0.9858 nbad=0/51 x0=3.1931
+h=0.015625 n=4 avg=2.310025 rate=1.838250 worst=9.4e-14 at p=0.9321 nbad=0/51 x0=2.6984
+h=0.015625 n=5 avg=2.174513 rate=1.632466 worst=9.9e-14 at p=0.9972 nbad=0/51 x0=2.3701
+h=0.015625 n=6 avg=2.058989 rate=1.481372 worst=9.3e-14 at p=0.9238 nbad=0/51 x0=2.1350
+h=0.015625 n=16 avg=1.451679 rate=0.901316 worst=9.5e-14 at p=0.6789 nbad=0/51 x0=1.2808
+h=0.015625 n=32 avg=1.103756 rate=0.670130 worst=8.9e-14 at p=0.9739 nbad=0/51 x0=0.9531
+h=0.015625 n=48 avg=0.941872 rate=0.582492 worst=9.6e-14 at p=0.9964 nbad=0/51 x0=0.8285
+h=0.015625 n=64 avg=0.845533 rate=0.537711 worst=9.6e-14 at p=0.9953 nbad=0/51 x0=0.7645
+h=0.015625 n=80 avg=0.781003 rate=0.511852 worst=8.8e-14 at p=0.9858 nbad=0/51 x0=0.7274
+h=0.015625 n=96 avg=0.734638 rate=0.495991 worst=2.7e-02 at p=0.9981 nbad=1/51 x0=0.7046
+h=0.015625 n=112 avg=0.699732 rate=0.485971 worst=8.4e-02 at p=0.9981 nbad=2/51 x0=0.6902
+h=0.015625 n=128 avg=0.672556 rate=0.479559 worst=1.2e-01 at p=0.9981 nbad=3/51 x0=0.6810
+h=0.015625 n=144 avg=0.650853 rate=0.475456 worst=1.5e-01 at p=0.9981 nbad=3/51 x0=0.6751
+h=0.015625 n=160 avg=0.633165 rate=0.472856 worst=1.6e-01 at p=0.9981 nbad=4/51 x0=0.6713
+h=0.015625 n=176 avg=0.618508 rate=0.471241 worst=1.8e-01 at p=0.9981 nbad=4/51 x0=0.6690
+h=0.015625 n=192 avg=0.606189 rate=0.470270 worst=1.8e-01 at p=0.9981 nbad=4/51 x0=0.6676
+h=0.015625 n=208 avg=0.595709 rate=0.469716 worst=1.9e-01 at p=0.9981 nbad=4/51 x0=0.6668
+h=0.015625 n=220 avg=0.588829 rate=0.469479 worst=1.9e-01 at p=0.9981 nbad=4/51 x0=0.6664
+least two-sided regret over pure conjectures at p=0.990: 2.373e-04 at (0.00,-0.80) sd
+least two-sided regret over pure conjectures at p=0.996: 0.000e+00 at (0.00,-1.07) sd
+least two-sided regret over pure conjectures at p=0.998: 5.936e-03 at (0.10,-1.07) sd
+dev n=16 best-reply rate against the frozen price rule 0.469482
+dev n=32 best-reply rate against the frozen price rule 0.470320
+dev n=48 best-reply rate against the frozen price rule 0.473947
+dev n=64 best-reply rate against the frozen price rule 0.479532
+dev n=80 best-reply rate against the frozen price rule 0.484195
+dev n=96 best-reply rate against the frozen price rule 0.487678
+dev n=112 best-reply rate against the frozen price rule 0.490201
+dev n=128 best-reply rate against the frozen price rule 0.490998
+dev n=144 best-reply rate against the frozen price rule 0.490901
+dev n=160 best-reply rate against the frozen price rule 0.490455
+ALLSTAGES two-sided check: max gain 1.91e-01, bad nodes 425 of 11220; largest wrong-side gain 1.91e-01 at p=0.9981 order -8.90 sd stage 220

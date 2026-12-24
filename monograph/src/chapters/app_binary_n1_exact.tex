@@ -327,6 +327,14 @@ integrable gains, earns more. In it the insider plays an equilibrium
 \(\mu\) of \(\Gamma_K(\ell_0;qW^+,qW^-)\) in the first auction and the
 orders \eqref{be:eq:ab} at belief \(\ell_1=L_\mu(y_1)\) in the last.
 \end{theorem}
+
+In words, for Theorem~\ref{be:thm:last} and this theorem: for a fact with
+two values the last auction has exactly one equilibrium in pure
+strategies at every belief of the market, given by one equation. With two
+auctions, and orders bounded in the first, an exact equilibrium exists.
+In it the insider may randomise in the first auction, and the bound on
+the first order is not removed. Three or more auctions are not covered.
+
 \begin{proof}
 By Theorem~\ref{be:thm:last}(iii), \(qW^\pm\) are continuous and bounded
 by \(4\cosh(x/2)\), so Theorem~\ref{be:thm:stage} applies.
@@ -505,13 +513,49 @@ derivatives,
 \E\bigl[p(A+x)-p(A+\lambda(x))\bigr]
 =\kappa^2\Bigl(\frac18\,\E\,p'(2+2Z_1)+\frac38\,\E\,p''(2+2Z_1)\Bigr)+O(\kappa^3).
 \]
-Direct Gaussian quadrature of \(p'(u)=-2\lgs(u)\bar\lgs(u)\) and
-\(p''(u)=2\lgs(u)\bar\lgs(u)(2\lgs(u)-1)\) gives
-\(\tfrac18\E\,p'(2+2Z_1)+\tfrac38\E\,p''(2+2Z_1)
-=-0.028100+0.024946=-0.003154<0\), so the difference is strictly negative
-for all sufficiently small \(\kappa>0\). Both expectations extend to
-analytic functions of real \(\kappa\), so they can coincide only on a
-discrete set.
+The bracket is negative. Since \(p'=-2\lgs\bar\lgs\) and
+\(p''=2\lgs\bar\lgs(2\lgs-1)\), it equals
+\(\tfrac12\E[\lgs\bar\lgs(3\lgs-2)(2+2Z_1)]\). Write the density of
+\(2+2Z_1\) at \(2z\) as \(\tfrac12\varphi(z)e^{z-1/2}\), average over
+\(z\) and \(-z\), and use \(\sech''=\sech-2\sech^3\) and
+\(\E\sech''(Z)=\E[(Z^2-1)\sech Z]\). This gives
+\[
+\frac18\,\E\,p'(2+2Z_1)+\frac38\,\E\,p''(2+2Z_1)
+=\frac{e^{-1/2}}{32}\,\E\bigl[(3Z^2-2)\sech Z\bigr],\qquad Z\sim N(0,1).
+\]
+The function \((1+z^2/2)\sech z\) decreases in \(|z|\), because
+\((1+z^2/2)\sinh z-z\cosh z\) vanishes at \(0\) and has the derivative
+\(\tfrac{z^2}2\cosh z\ge0\). By Chebyshev's association inequality
+\[
+\frac{\E[Z^2\sech Z]}{\E\sech Z}\le
+\frac{\E[Z^2/(1+Z^2/2)]}{\E[1/(1+Z^2/2)]}=\frac{2(1-J)}J,\qquad
+J:=\E\frac1{1+Z^2/2}=\sqrt\pi\,e\,\operatorname{erfc}(1).
+\]
+A lower bound for \(J\) follows from Laplace's continued fraction
+\[
+\sqrt\pi\,e^{x^2}\operatorname{erfc}(x)=
+\cfrac{1}{x+\cfrac{1/2}{x+\cfrac{1}{x+\cfrac{3/2}{x+\cfrac{2}{x+\cdots}}}}}
+\qquad(x>0),
+\]
+whose partial numerators after the first are \(\tfrac12,1,\tfrac32,2,\tfrac52,\dots\).
+All its terms are positive, so its convergents lie alternately above and
+below the value. At \(x=1\) the first six are
+\(1,\tfrac23,\tfrac45,\tfrac{14}{19},\tfrac{10}{13},\tfrac{130}{173}\).
+The sixth is a lower bound, so \(J\ge\tfrac{130}{173}>\tfrac34\). Hence
+the ratio is below \(\tfrac23\) and the bracket is negative (numerically
+it is \(-0.003154\)). So the difference is strictly negative for all
+sufficiently small \(\kappa>0\). Both expectations are
+real-analytic in \(\kappa\) on \((0,\infty)\). For the second, put
+\(q(\lambda)=\E\,p(2+2Z_1+\lambda)\), so that \(0\le q\le2\), and write it as
+\[
+\E\,q(\lambda(x))=\int_{\R}\frac{q(\lambda(w))}{\kappa\sqrt{2\pi}}
+\exp\Bigl(-\frac{(w-\kappa^2/2)^2}{2\kappa^2}\Bigr)dw .
+\]
+The integral converges locally uniformly for complex \(\kappa\) with
+\(|\arg\kappa|<\pi/4\), hence is holomorphic there; the first expectation is
+treated in the same way. Analyticity at \(\kappa=0\) is not claimed. The
+difference is analytic on the interval \((0,\infty)\) and negative near
+\(0\), so its zeros form a discrete subset of \((0,\infty)\).
 \end{proof}
 
 Rapid oscillation of an order in the public history thus turns into
@@ -628,8 +672,8 @@ belief and is globally optimal over all real orders at stages
 \subsection{Numerical verification and status}\label{be:sec:num}
 
 The following double-precision checks (trapezoidal quadrature over \(Z\)
-on \([-9,9]\) or \([-10,10]\) with step at most \(0.03\); programs in the
-companion repository) test the analytical formulas and probe
+on \([-9,9]\) or \([-10,10]\) with step at most \(0.03\); the programs are
+not distributed with this edition) test the analytical formulas and probe
 \textup{(O1)}--\textup{(O3)}.
 
 \begin{numresult}[last auction]\label{be:num:last}

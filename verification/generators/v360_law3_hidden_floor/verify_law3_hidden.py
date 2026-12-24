@@ -6,6 +6,9 @@
 3  symmetric and asymmetric three-player hidden-entry profiles (one auction, quadrature)
 4  one-auction equilibria with one potential insider against the floor
 """
+import sys
+if not __debug__:
+    sys.exit("run without -O: the tests of this program are assert statements")
 import numpy as np
 from mpmath import mp, iv, mpf, log, sqrt, findroot
 

@@ -1,0 +1,662 @@
+\section{Analytic boundary cases}\label{sec:law3-boundary}
+
+The theorems on entry so far rest on observable entry. This section collects
+what is proved when that premise is removed or weakened, and states
+the boundary of what is proved.
+
+\subsection{Hidden entry: collapse of the one-insider window}
+
+\paragraph{Proposition (unanticipated second entrant).}
+Against the pricing rule of the observable monopoly, the optimal
+unanticipated second entrant earns
+\[
+ \frac{\pi_{\mathrm{dev}}(\Delta)}{\pi_1(\Delta)}=\frac{r\bigl(1-\sqrt{2(1-r)}\bigr)}{2r-1},\qquad r=r_1^*(q),
+\]
+and as \(D=\nu\Delta\downarrow0\),
+\[
+ \frac{\pi_{\mathrm{dev}}(\Delta)}{\pi_1(\Delta)}=1-2\sqrt D+2D+D^{3/2}+O(D^2).
+\]
+The set of normalized costs at which the pure one-insider profile
+survives hidden entry is
+\[
+ W_{\mathrm{hid}}(\Delta)=\Bigl[\frac{\pi_{\mathrm{dev}}}{G_{\max}},\frac{\pi_1}{G_{\max}}\Bigr]
+ =\Bigl[1-2\sqrt D+\tfrac12D+O(D^{3/2}),\ 1-\tfrac32D+O(D^2)\Bigr],
+\]
+of width \(2\sqrt{\nu\Delta}-2\nu\Delta+O(\Delta^{3/2})\to0\), while
+the observable window has width tending to \(1\). The two lower
+thresholds \(\pi_{\mathrm{dev}}\) and \(\pi_2\) cross exactly once, numerically at
+\[
+ \nu\Delta^*=0.3383704133761107\ldots .
+\]
+The uniqueness of the crossing is computer-assisted (a rational bisection in the
+proof; no program is distributed). The hidden window is wider for
+\(\nu\Delta>\nu\Delta^*\) and narrower for \(\nu\Delta<\nu\Delta^*\).
+
+\begin{proof}
+Use the deviation value derived in the next proposition with \(M=1\).
+Then \(1-q r^{3/2}=2(1-r)\) and the profit ratio reduces to
+\(r/(1+\sqrt{2(1-r)})\). Rationalization and the expansion
+\(r=1-2D+10D^2+O(D^3)\) give the formulas. For uniqueness, \(r/(1+\sqrt{2(1-r)})\)
+increases in \(q\), as does \(\pi_1/\pi_2\). Here is a rational
+check of the latter assertion. On each interval
+\([u,v]=[j/16,(j+1)/16]\), \(0\le j<16\), bound
+\(\sqrt{r_1^*(u)}\) from below by \(a\) and
+\(\sqrt{r_2^*(v)}\) from above by \(b\). Start with
+\([7/10,1]\) and \([1/2,3/4]\), respectively, and bisect 24 times,
+retaining the right half if the midpoint \(x\) satisfies
+\((n+1)x^2-1<q x^3(1+(n-1)x^2)\), the left otherwise.
+Using the lower and upper endpoints respectively gives in all 16 cases
+\[
+ \frac a{1-ua}-\frac b{1-vb}
+ \left(1+\frac{2b^4(1+b^2)}{3+2b^2-9b^4}\right)>\frac3{100}.
+\]
+This bounds the log ratio derivative from below by the derivative
+formula above, since \(Q_2\) decreases on the relevant range.
+The deviation ratio to duopoly starts at \(3/(4\sqrt2)<1\)
+as \(q\downarrow0\) and diverges as \(q\uparrow1\). Bisection gives
+the stated crossing.
+\end{proof}
+
+\paragraph{Remark (no blanket statement about hidden entry).}
+At \(\Delta=2^{-2},2^{-4},2^{-6},2^{-10},2^{-16},2^{-20}\) and unit
+parameters, \(\pi_{\mathrm{dev}}/\pi_1=0.445,\,0.627,\,0.782,\,0.939,\,0.992,\,0.998\).
+For fast trading the hidden one-insider window disappears and the
+one-insider conclusion of Theorem E is lost; for
+\(\nu\Delta>\nu\Delta^*\) hiding entry stabilizes the monopoly instead.
+At small \(\Delta\) the conclusion of Theorem E therefore requires
+observability for every normalized cost below
+\(\pi_{\mathrm{dev}}/G_{\max}=1-2\sqrt{\nu\Delta}+O(\Delta)\); at large
+\(\Delta\) it does not.
+
+\paragraph{Proposition (hiding margins and the deviator's Riccati equation).}
+In the observable-entry equilibrium with \(n\ge1\) insiders, let
+\(r=r_n^*(q)\), let \(L_n\) be the immediate profit forgone by an
+insider who withholds one period of trade and \(G_n\) the gain from the
+information so retained, and \(M_n=L_n-G_n\). Then
+\[
+ b=\beta\lambda=(1-r)/n,\qquad A=\alpha\lambda=\frac{(n+1)r-1}{2nr}\in(0,1/2),
+\]
+\[
+ 1-\frac{G_n}{L_n}=\frac{(1-r)\bigl(1+(n-1)r\bigr)}{2n^2r^2},\qquad
+ \frac{M_n\sqrt{\Sigma_{t-1}}}{s w^2}=\frac{(1-r)^{3/2}\bigl(1+(n-1)r\bigr)}{2n^3r^{3/2}} ,
+\]
+where \(w=v-p_{t-1}\ne0\) and \(s=\sigma\sqrt\Delta\). The
+second-order condition \(1-A>\tfrac12\) holds for all
+\(n\ge1\) and \(D>0\). For \(n=1\),
+\[
+ 1-\frac{G_1}{L_1}=D-D^2+O(D^3),\qquad \frac{M_1\sqrt{\Sigma_{t-1}}}{s w^2}=\sqrt2\,D^{3/2}\bigl(1+O(D)\bigr),
+\]
+so both margins vanish with \(D\). For \(n\ge2\), \(r\to\bar r_n<1\)
+and the relative margin stays of order one:
+\(0.319386,\ 0.576193,\ 0.705518,\ 0.780327,\ 0.915084\) at
+\(n=2,3,4,5,10\), tending to \(1\) as \(n\to\infty\).
+
+An unanticipated additional insider who enters an observable
+equilibrium of \(M\ge1\) incumbents faces the residual factor
+\(r_M=r_M^*(q)\), and has continuation curvature \(A_d\)
+and scaled order coefficient \(b_d\) given by
+\[
+ A_d(1-A_d)=q r_M^{3/2}/4,\quad A_d=(1-\sqrt{1-q r_M^{3/2}})/2,\quad
+ b_d=\lambda_M\beta_{\rm dev}=\frac{r_M(1-2A_d)}{2(1-A_d)} .
+\]
+In particular at \(r_1=0.6,\ q\simeq0.43033148\), the incumbent has
+\(b=0.4,\ A=1/6\), while \(A_d\simeq0.0527864,\ b_d\simeq0.283282\).
+Conversely, a lone insider facing prices for \(M\) insiders has
+\(A_d(1-A_d)=q/(4\sqrt{r_M})\), which has a real solution if and
+only if \(q\le\sqrt{r_M}\), that is
+\[
+ D\ge D_{\mathrm{crit}}(M):=-\tfrac12\ln r_{\mathrm{crit}}(M),\qquad
+ (M+1)r_{\mathrm{crit}}-1-r_{\mathrm{crit}}^2\bigl(1+(M-1)r_{\mathrm{crit}}\bigr)=0 ,
+\]
+where \(r_{\mathrm{crit}}\) is the root in \((0,1]\) of
+\((M-1)r^2+Mr-1=0\), the other factor of this cubic being \(1-r\). Here
+\(D_{\mathrm{crit}}(1)=0\), \(D_{\mathrm{crit}}(2)=0.440687\),
+\(D_{\mathrm{crit}}(3)=0.635098\), \(D_{\mathrm{crit}}(4)=0.767977\)
+and \(D_{\mathrm{crit}}(5)=0.870370\). Below \(D_{\mathrm{crit}}(M)\)
+the best response of the lone insider against frozen beliefs is
+unbounded.
+
+\begin{proof}
+Withholding changes the conditional mean gap from \(rw\) to
+\((r+b)w\), leaving the noise variance unchanged. Thus
+\[
+ L_n=brw^2/\lambda,\quad
+ G_n=A[(r+b)^2-r^2]w^2/\lambda,\quad
+ M_n=(1-A)b^2 w^2/\lambda
+\]
+by \(b=(1-2A)r\). Substituting the impact identity gives the margins
+and the monopoly expansion gives their limits.
+
+Write \(r=r_M\), and let \(d=r\) with all incumbents present or
+\(d=1\) when the deviator trades alone. Maximizing the quadratic in
+Theorem U with incoming residual \(dw\) gives
+\[
+ b_d=\frac{d(1-2A_d)}{2(1-A_d)},\quad
+ \lambda_t H_t=\frac{d^2}{4(1-A_d)},\quad
+ A_d=q\lambda_t H_{t+1}=\frac{qd^2}{4\sqrt r(1-A_d)} .
+\]
+Finite-horizon iteration from zero increases to the smaller fixed
+point when real. Without a real root it must reach or exceed one
+in finitely many steps (a bounded increasing iteration below one
+would have a fixed point or diverge at the pole), giving unbounded
+gains. Substitution of \(q=\sqrt r\) gives the displayed threshold:
+the sign of \(g_M(r)-\sqrt r\) is the sign of
+\((1-r)((M-1)r^2+Mr-1)\).
+For \(d=r\) the optimal residual multiplier is \(r/[2(1-A_d)]\).
+Its square times \(q/\sqrt r\) is \(A_d/(1-A_d)<1\).
+The gap second moment obeys this squared residual recursion with
+additive noise variance \(\lambda_t^2s^2\). Hence its discounted
+sum weighted by \(1/\lambda_t\) converges by geometric summation,
+giving admissibility and a vanishing terminal value. Summing the
+constant terms as in Theorem U gives
+\[
+ \pi_{\rm dev}=q\left[\frac{r^2\Sigma_0}{4(1-A_d)\lambda_1}
+ +\frac{A_d\lambda_1s^2}{1-q\sqrt r}\right],\qquad
+ \frac{\pi_{\rm dev}}{\pi_M}=
+ \frac{Mr(1-q r^{3/2})}{4(1-A_d)(1-r)} .
+\]
+\end{proof}
+
+\paragraph{Remark (who gains from hiding).}
+For one incumbent the hidden entrant earns \(0.535575\,\pi_1\) at
+\(D=1/8\), which is \(1.609181\,\pi_2\) there and \(5.088925\,\pi_2\)
+at \(D=1/64\): the hidden second entrant does strictly better than an
+observable duopolist. For two incumbents the hidden third entrant earns
+\(0.349916\,\pi_2\) at \(D=1/8\), which is \(0.731993\,\pi_3\) there
+and \(0.925809\,\pi_3\) at \(D=1/64\), below an observable triopolist.
+As \(M\to\infty\) the ratio \(\pi_{\mathrm{dev}}/\pi_M\) tends to
+\(\tfrac14\), the static Cournot best-response factor. In the
+one-period benchmark an unobserved extra entrant earns exactly one
+quarter of an incumbent's profit, so that at unit parameters the static
+hidden monopoly window in cost is \([\tfrac18,\tfrac12]\) against
+\([\tfrac{\sqrt2}6,\tfrac12]\) under observable entry.
+
+\subsection{Hidden entry: bounds for every symmetric two-player equilibrium}
+
+\paragraph{Proposition (uniform bounds, \(N=2\)).}
+Consider any symmetric dynamic hidden-entry equilibrium with a pool of
+two, exact Bayesian market making, entry decisions independent of the
+value, and arbitrary (nonlinear, mixed, path-dependent) trading
+strategies. Let \(p\) be the entry probability and
+\(\bar V^{\mathrm{hid}}\) the lifetime-weighted price error. Then, for
+every \(\Delta>0\) and with no convergence assumption:
+\begin{enumerate}
+\item \(p\le\min\bigl(1,\ G_\Delta/(2G_{\max}z)\bigr)\le\min\bigl(1,\tfrac1{2z}\bigr)\).
+ In particular \(p\) is bounded away from \(1\) uniformly in \(\Delta\)
+ whenever \(z>\tfrac12\).
+\item
+ \(\displaystyle\frac{\bar V^{\mathrm{hid}}}{\Sigma_0}\ \ge\ (1-p)^2\ \ge\ \Bigl(1-\frac{G_\Delta}{2G_{\max}z}\Bigr)_+^2\ \xrightarrow[\Delta\downarrow0]{}\ \Bigl(1-\frac1{2z}\Bigr)_+^2 .\)
+\end{enumerate}
+
+\begin{proof}
+(1) Entry is individually rational, so the expected gross profit of
+the informed is at least \(k\,\mathbb E[n]=2kp\); by Lemma M it is at
+most \(G_\Delta\). (2) Write \(p_t=\mathbb E[v\mid\mathcal F_t]\).
+Then \(\mathbb E[p_t^2]=\mathbb E[v\,p_t]=\mathbb E[v\,p_t\mathbf 1_{n\ge1}]\),
+because on \(\{n=0\}\) the order flow is pure noise, independent of
+\(v\), and entry is independent of \(v\). By the Cauchy--Schwarz
+inequality
+\(\mathbb E[p_t^2]\le\sqrt{\Sigma_0\,\mathbb P(n\ge1)}\,\sqrt{\mathbb E[p_t^2]}\),
+so \(\mathbb E[p_t^2]\le\Sigma_0\,\mathbb P(n\ge1)\) and
+\(\Sigma_t=\Sigma_0-\mathbb E[p_t^2]\ge\Sigma_0(1-p)^2\) for every
+\(t\). Averaging over the lifetime and using (1) gives the claim.
+\end{proof}
+
+\paragraph{Proposition (integral lower bound on entry).}
+In the setting of the previous proposition with \(p<1\), let
+\(\pi':=p(2-p)/(1-p)\), \(m_a:=(\mathbb E|\mathcal N(0,1)|^a)^{1/a}\)
+and
+\[
+ \tilde F_E(\pi'):=\sup_{\substack{\tilde b>0,\ \tau_{\max}>0,\ \rho>1\\ \rho(\rho-1)\tau_{\max}\tilde b^2<1}}
+ \sqrt2\,\tilde b\int_0^{\tau_{\max}}e^{-\tau}\Bigl[1-m_\rho\,m_{\rho'}\,\pi'^{1/\rho'}\bigl(1-\rho(\rho-1)\tau\tilde b^2\bigr)^{-\frac{\rho+1}{2\rho}}\Bigr]d\tau ,
+\]
+with \(\rho'=\rho/(\rho-1)\). Along any sequence of such equilibria
+with \(\Delta\downarrow0\), every limit point \(\bar p<1\) of the entry
+probabilities satisfies \(\tilde F_E(\bar\pi')\le z\), where
+\(\bar\pi'=\bar p(2-\bar p)/(1-\bar p)\). Since
+\(\tilde F_E(\pi')\to+\infty\) as \(\pi'\downarrow0\), the number
+\[
+ p_{\min}(z):=\inf\bigl\{p\in(0,1):\tilde F_E\bigl(p(2-p)/(1-p)\bigr)\le z\bigr\}
+\]
+(with \(p_{\min}(z)=1\) if the set is empty) is positive for every \(z>0\), and
+every limit point of the entry probabilities is at least \(p_{\min}(z)\). Pure
+no-entry is never a hidden-entry equilibrium. Moreover, for every \(\Delta\),
+\[
+ \frac{\bar V^{\mathrm{hid}}}{\Sigma_0}\le1-\frac{1-q}{2\nu\Delta\,q}\,z^2(2p)^2 ,
+\]
+so every limit of the left side as \(\Delta\downarrow0\) is at most
+\(1-2z^2p_{\min}(z)^2\).
+
+\begin{proof}
+Normalize \(V=v/\sqrt{\Sigma_0}\), \(P_j=p_j/\sqrt{\Sigma_0}\).
+Under the law conditional on the focal player's absence,
+\(\|P_j\|_{\rho'}\le m_{\rho'}(\pi')^{1/\rho'}\):
+indeed \(P_j=E[V{\bf1}_{n>0}\mid\mathcal F_j]\) under the full law,
+so apply Jensen and divide by the absence probability. Deviate by
+ordering \(s\tilde b\sqrt D\,V\) each round through \(jD\le\tau_{\max}\),
+where \(s=\sigma\sqrt\Delta\). Under absence, shifting the standardized
+noise draws \(Z_i\) produces precisely the deviation flows, including
+the rival's responses to history. The likelihood ratio is
+\(L_j=\exp(\tilde b\sqrt D V\sum_{i\le j}Z_i-jD\tilde b^2 V^2/2)\).
+Conditioning on \(V\) and integrating the Gaussian density gives
+\[
+ \|VL_j\|_\rho=m_\rho(1-\rho(\rho-1)jD\tilde b^2)^{-(\rho+1)/(2\rho)} .
+\]
+H\"older bounds the deviation's expected \(VP_j\) by the product of
+these norms. As absence is optimal, the resulting lower bound on
+normalized profit, the displayed integral with right Riemann sums of
+mesh \(D\), cannot exceed \(z\). Pass to any converging subsequence
+of entry probabilities for each fixed test, then take the supremum.
+At \(p=0\) prices are zero even under finite noise shifts, allowing
+arbitrarily large gains. For the limiting divergence first fix
+\(\tau_{\max}=1\) and arbitrarily large \(\tilde b\), then take
+\(\rho>1\) sufficiently close to one and let \(p\downarrow0\).
+So every limit point below \(1\) passes all limiting tests and is therefore at
+least \(p_{\min}(z)\); a limit point equal to \(1\) is so trivially.
+Finally Lemma M and Cauchy--Schwarz give
+\((2kp)^2\le s^2 q\sum q^j h_j/(1-q)\).
+Summation by parts gives \(\bar V^{\rm hid}=\Sigma_0-\sum q^j h_j\),
+and \(e^D-1\ge D\) completes the bound.
+\end{proof}
+The table gives numerical estimates from the limiting tests.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\hline
+\(z\) & \(p_{\min}(z)\) & \(\min(1,\tfrac1{2z})\) & \((1-\tfrac1{2z})_+^2\) & \(1-2z^2p_{\min}^2\) & \(V_2(z)\)\\
+\hline
+0.05 & 0.25901 & 1.00000 & 0.00000 & 0.99967 & 0.03417\\
+0.10 & 0.19304 & 1.00000 & 0.00000 & 0.99926 & 0.07000\\
+0.25 & 0.07824 & 1.00000 & 0.00000 & 0.99924 & 0.18750\\
+0.50 & 0.01282 & 1.00000 & 0.00000 & 0.99992 & 0.41667\\
+0.60 & 0.00542 & 0.83333 & 0.02778 & 0.99998 & 0.52000\\
+0.75 & 0.00126 & 0.66667 & 0.11111 & 1.00000 & 0.68750\\
+0.90 & 0.00023 & 0.55556 & 0.19753 & 1.00000 & 0.87000\\
+0.95 & 0.00013 & 0.52632 & 0.22438 & 1.00000 & 0.93417\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Remark (static and revealed-count variants).}
+In the one-period game with noise variance \(\sigma_l^2\), any
+square-integrable profile with exact Bayesian pricing and symmetric
+entry probability \(p\) satisfies
+\(2p\,\Pi(p)=\mathbb E[n\,x(v-P)]=\mathbb E[uP]\le\sigma_l\sqrt{\Sigma_0}\,\sqrt{p(2-p)}\),
+where \(u\) is the noise order. If entry is simultaneous and
+unobserved at the entry decision but the count is announced before
+trading, the game is the simultaneous game of Theorem T(E), and its
+symmetric mixed equilibrium has the fast-trading limit
+\(V_2(z)=(z^2+2z)/3\).
+
+\paragraph{Theorem (hidden entry: rent--error frontier, entry bounds and floor).}
+The theorems cited by number in this statement are in Part~2, with their
+proofs. Let entry be hidden, with any pool, any \(\Delta>0\) and arbitrary
+admissible trading strategies, and let \(U\) be one minus the
+normalized lifetime-weighted price error. Write \(\Phi_{\mathrm f}\)
+for the frontier function, denoted \(\Phi\) in the appendix. (i) The
+total informed profit satisfies \(\Pi/G_{\max}\le\Phi_{\mathrm f}(U)\), where
+\(\Phi_{\mathrm f}(U)=\inf_{c>-1}\sqrt{2I_0(c)(1+cU)}\),
+\(I_0(c)=(c-\ln(1+c))/c^2\); \(\Phi_{\mathrm f}\le1\) with equality only at
+\(U=\tfrac23\), that is at the error \(\tfrac13\), and the bound is
+sharp as \(\Delta\downarrow0\) (Theorem~\ref{he:thm:frontier}, Part~2).
+(ii) No-entry is never an equilibrium, and for
+\(\pi_2<k<\pi_{\mathrm{dev}}\) or \(k>\pi_1\) no equilibrium in the
+linear class has a deterministic number of entrants
+(Theorem~\ref{he:thm:nopure}). (iii) In every equilibrium
+\(\mathbb E[n]\,z\le\min\{\Phi_{\mathrm f}(U),G_\Delta/G_{\max}\}<1\) for every
+\(\Delta\), and in symmetric equilibria the entry probability is
+bounded away from zero as \(\Delta\downarrow0\), also in the Poisson
+pool (Theorem~\ref{he:thm:entry}). (iv) In every equilibrium the
+normalized error is at least \(V_{\min}(z)>0\), a function of
+\(z=k/G_{\max}\) alone, with \(V_{\min}(0.5)=0.0228\) and
+\(V_{\min}(1)=0.1314\) (Theorem~\ref{he:thm:floor}). The same
+hypotheses give the larger closed-form floor \(L_*(z)\), with
+\(L_*(0.5)=0.0243\) and \(L_*(1)=0.2721\), and \(L_*(z)\ge\tfrac13\) for
+\(z\ge1.0449\) (Theorem~\ref{hf:thm:floor}). (v) For two
+potential insiders a symmetric equilibrium with endogenous entry
+probability exists when orders and deviations are confined to a
+compact class of capped Lipschitz strategies
+(Theorem~\ref{dh2:thm:exist}). (vi) For one potential insider and a
+single auction a trading equilibrium in unrestricted order functions
+exists for every entry probability (Theorem~\ref{hu:thm:one}). (vii) In
+every symmetric entry-rational profile with two potential insiders and
+\(z>\tfrac12\) the normalized error is at least
+\(\bigl((4z^2-1)/(4z^2+1)\bigr)^2\), which is larger than the limit
+\((1-\tfrac1{2z})^2\) of the proposition on uniform bounds; the full
+floor \(L_2(z)\) of Corollary~\ref{hu:cor:floor} exceeds \(\tfrac13\)
+for \(z\ge0.743\) by numerical evaluation
+(Section~\ref{hu:sec:bandnum}). The proofs are in
+Appendix~\ref{app:hidden_entry}. Existence in unrestricted strategies
+for two or more potential insiders or for more than one auction,
+the limit of the error and the comparison with observable mixed entry
+remain open (Section~\ref{he:sec:status}).
+
+\subsection{The Poisson pool under hidden entry}
+
+Let \(N\to\infty\) with \(Np_N\to\mu\), so that the count is Poisson.
+Normalize \(w:=v/\sqrt{\Sigma_0}\sim\mathcal N(0,1)\) and time
+\(\tau=\nu t\); let \(\hat p_\tau\) be the normalized price,
+\(E_P(\tau):=\mathbb E[\hat p_\tau^2]\in[0,1]\), which is nondecreasing,
+and
+\[
+ U:=1-V^{\mathrm{hid},\infty}(z)=\int_0^\infty e^{-\tau}E_P(\tau)\,d\tau .
+\]
+By the Slivnyak--Mecke formula the law of the other entrants as seen by
+a potential entrant is the unconditional law. For a deterministic odd
+measurable deviation \(\tilde u(\tau,w)\) put
+\[
+ B(\tau,w):=\int_0^\tau\tilde u(s,w)^2\,ds,\qquad
+ \mu_1(\tau):=\mathbb E_w[w\,\tilde u(\tau,w)],\qquad
+ I_1:=\int_0^\infty e^{-\tau}\mu_1(\tau)\,d\tau .
+\]
+The results of this subsection are necessary conditions. They apply to
+any continuous-time profile in which informed order rates are adapted
+and square integrable, the price is the conditional mean of \(w\) given
+the flow, the deviation flow law is absolutely continuous with respect
+to the equilibrium flow law with the Girsanov density used below, and
+no potential entrant gains more than \(k\) by entering. Existence of
+such an equilibrium is not proved, and neither is its identification
+with the limit of finite-pool equilibria as \(\Delta\downarrow0\).
+
+\paragraph{Theorem (weighted outer bound).}
+Let \(\lambda(\tau)\ge0\) and \(\omega(\tau)>0\) be nonincreasing
+deterministic functions with
+\(\int_0^\infty e^{-\tau}\omega(\tau)\,d\tau=1\), put
+\(\Lambda_1:=\int_0^\infty e^{-\tau}\lambda(\tau)\,d\tau\) and
+\[
+ \mathcal V(\tau;\lambda):=\mathbb E_w\bigl[\tilde u(\tau,w)^2e^{B(\tau,w)}\bigr]-2\lambda(\tau)\mu_1(\tau)+\lambda(\tau)^2 .
+\]
+In every Poisson-pool hidden-entry equilibrium with normalized cost
+\(z\),
+\[
+ z\ \ge\ \sqrt2\,I_1-\sqrt2\,\Lambda_1\,U-\sqrt{2U}\,\sqrt{\int_0^\infty e^{-\tau}\,\frac{\mathcal V(\tau;\lambda)}{\omega(\tau)}\,d\tau}\ .
+\]
+
+\begin{proof}
+A potential entrant who uses \(\tilde u\) must not gain more than
+\(k\). Its expected trade against the value contributes
+\(\sqrt2\,I_1\) in units of \(G_{\max}\). The loss from the price is
+controlled by a change of measure from the equilibrium law \(P\) to
+the law \(Q\) with the deviator present: with \(L_\tau\) the Girsanov
+density, \(\mathbb E_P[L_\tau^2\mid w]=e^{B(\tau,w)}\), and
+\[
+ \mathbb E_Q[\tilde u\,\hat p_\tau]=\lambda(\tau)E_P(\tau)+\mathbb E_P\bigl[(\tilde uL_\tau-\lambda(\tau)w)\hat p_\tau\bigr]
+ \le\lambda(\tau)E_P(\tau)+\sqrt{E_P(\tau)\,\mathcal V(\tau;\lambda)} .
+\]
+Since \(E_P\) is nondecreasing and \(\lambda,\omega\) are
+nonincreasing, Chebyshev's sum inequality under the probability measure
+\(e^{-\tau}d\tau\) gives
+\(\int e^{-\tau}\lambda E_P\le\Lambda_1U\) and
+\(\int e^{-\tau}\omega E_P\le U\). The Cauchy--Schwarz inequality
+applied to
+\(\sqrt{\omega E_P}\cdot\sqrt{\mathcal V/\omega}\) completes the proof.
+\end{proof}
+
+\paragraph{Theorem (tail-split outer bound).}
+Conditionally on \(w\) the density has the exact log-normal
+law \(L_\tau=\exp(sZ-\tfrac12s^2)\) with \(s=s(\tau,w):=\sqrt{B(\tau,w)}\)
+and \(Z\sim\mathcal N(0,1)\). For any cutoff \(z_0(\tau)\in\mathbb R\)
+put
+\[
+ \mathcal V_{\mathrm{in}}(\tau;\lambda,z_0):=\mathbb E_w\bigl[\tilde u^2e^{s^2}\Phi(z_0-2s)-2\tilde u\,\lambda\,w\,\Phi(z_0-s)\bigr]+\lambda^2 ,
+\]
+and, with \(\Phi_t=\Phi(s-z_0)\), \(\phi_t=\phi(s-z_0)\),
+\[
+\begin{gathered}
+ m_+(\tau):=\tfrac12\mathbb E_w\bigl[|\tilde u|\Phi_t\bigr],\qquad
+ T_{\mathrm{DV}}(\tau;z_0):=2m_+(\tau)\sqrt{2D^+_{\mathrm{KL}}(\tau)},\\
+ D^+_{\mathrm{KL}}(\tau):=\frac{\tfrac12\mathbb E_w\bigl[|\tilde u|\bigl(\Phi_t(\ln|\tilde u|+\tfrac12s^2)+s\phi_t\bigr)\bigr]}{m_+(\tau)}-\ln m_+(\tau) .
+\end{gathered}
+\]
+Then, with \(I_{\mathrm{tail}}:=\int_0^\infty e^{-\tau}T_{\mathrm{DV}}(\tau;z_0)\,d\tau\),
+\[
+ z\ \ge\ \sqrt2\,(I_1-I_{\mathrm{tail}})-\sqrt2\,\Lambda_1\,U-\sqrt{2U}\,\sqrt{\int_0^\infty e^{-\tau}\,\frac{\mathcal V_{\mathrm{in}}(\tau;\lambda,z_0)}{\omega(\tau)}\,d\tau}\ .
+\]
+
+\begin{proof}
+Split \(L_\tau=L_\tau\mathbf 1_{Z\le z_0}+L_\tau\mathbf 1_{Z>z_0}\).
+On the main region the Cauchy--Schwarz step of the previous proof
+applies with \(\mathcal V_{\mathrm{in}}\), whose Gaussian integrals are
+explicit. On the tail put \(A:=|\tilde u|L_\tau\mathbf 1_{Z>z_0}\), so
+that the term is at most \(\mathbb E_P[A\,|\hat p_\tau|]\). Since
+\(\tilde u\) is odd in \(w\), \(A\) is unchanged when \(w\) and the noise
+path change sign. Hence \(\mathbb E_PA=2m_+\), and if \(m_+>0\) the
+density \(f:=A/(2m_+)\) satisfies
+\(\mathbb E_P[f\ln f]+\ln2=D^+_{\mathrm{KL}}\). No symmetry of the price
+is used. By Jensen's inequality \(\hat p_\tau\) is dominated by \(w\) in
+the convex order, so
+\(\mathbb E_P[e^{\theta|\hat p_\tau|}]\le2e^{\theta^2/2}\) for all
+\(\theta\ge0\), and the Donsker--Varadhan variational formula gives
+\(\mathbb E_P[f|\hat p_\tau|]\le\sqrt{2D^+_{\mathrm{KL}}}\). The tail
+term is therefore at most \(T_{\mathrm{DV}}\), which is zero if
+\(m_+=0\). The time integration is as before.
+\end{proof}
+
+\paragraph{Corollary (separation near the top; interval-certified).}
+Let \(V_\infty(z)=z(1-\tfrac13\ln z)\) be the observable-entry Poisson
+limit of \eqref{eq:law3-VN}. For every Poisson-pool hidden-entry
+equilibrium,
+\[
+ V^{\mathrm{hid},\infty}(z)<V_\infty(z)\qquad\text{for all }z\in[0.97227,\,1].
+\]
+
+\begin{proof}
+Solving the tail-split bound for \(U\) with an explicit
+piecewise-constant odd deviation (nine time bins on \([0,12]\), five
+bins in \(|w|\)) gives a lower bound on \(U\), hence an upper bound
+\(V_{\mathrm{UB}}(z)\) on \(V^{\mathrm{hid},\infty}(z)\). The
+inequality \(V_{\mathrm{UB}}(z)<V_\infty(z)\) is verified in
+outward-rounded interval arithmetic at 50 digits on \(1387\)
+contiguous cells covering \([0.97227,1]\), with a proved enclosure of
+the complementary error function (alternating series with Leibniz
+remainder below a switch point, enveloping asymptotic series above it)
+and a proved remainder for the small-mass branch of the tail term. The
+weighted bound alone, whose integrals are elementary for
+piecewise-constant deviations, certifies the same inequality on
+\([0.97573,1]\).
+\end{proof}
+
+\paragraph{Remark (why separation holds near \(z=1\), and where it stops).}
+As \(z\uparrow1\),
+\(1-V_\infty(z)=\tfrac23(1-z)+O((1-z)^2)\to0\), while a hidden-entry
+equilibrium keeps \(U>0\) at \(z=1\): against a market maker who
+learned nothing a single hidden entrant would earn more than the cost.
+The certified values are \(V_{\mathrm{UB}}=0.98196338,\,0.98270996,\,0.98344192\)
+against \(V_\infty=0.98659955,\,0.99331661,\,1\) at
+\(z=0.98,\,0.99,\,1\). The certified interval is the top \(2.77\) per
+cent of \((0,1]\). For interior costs the method cannot separate: at
+\(z=0.5\) the certified bound is \(0.88428590\) against
+\(V_\infty(0.5)=0.61552453\), and even the idealized variant in which
+the log-normal factor \(e^B-1\) is replaced by the Gaussian
+relative-entropy factor \(B\) gives \(0.78578\) at \(z=0.5\) and
+exceeds \(V_\infty\) at \(z=0.10,\,0.25,\,0.50,\,0.75\). The slack of
+the time-weighting step is small (\(0.327195\) against the exact
+maximum \(0.325338\) over nondecreasing \(E_P\) at \(z=0.5\)), so the
+obstruction lies in bounding the response to a single non-adaptive
+deviation by the aggregate constraint on \(E_P\) alone. Whether
+\(V^{\mathrm{hid},\infty}(z)<V_\infty(z)\) on \((0,0.97227)\) is open.
+
+\subsection{One-shot Bayesian entry with proportional trading cost}
+
+Let \(v\sim\mathcal N(0,1)\) and \(Z\sim\mathcal N(0,1)\) be
+independent, let two entrants submit orders \(x_1,x_2\) with
+\(X=x_1+x_2\), let the market maker observe \(Y=X+Z\) and set
+\(P=\mathbb E[v\mid Y]\), and let trading cost \(\kappa|x|\) with
+\(\kappa=\sqrt{2k}\). The per-player net profit of a symmetric profile
+is
+\[
+ J=\tfrac12\bigl(\mathbb E[PZ]-\kappa\,\mathbb E|X|\bigr),
+\]
+since \(\mathbb E[(v-P)X]=\mathbb E[PZ]=:G\).
+
+\paragraph{Proposition (variance bound).}
+Let \(Z\) be independent of \((v,x_1,x_2)\), with
+\((v-P)x_i\in L^1\). Put
+\(r_v:=\mathbb E[\operatorname{Var}(v\mid Y)]\) and
+\(D_Z:=\mathbb E[\operatorname{Var}(Z\mid Y)]\), the minimum
+mean-square error of \(X\) from \(Y\). Then
+\[
+ G\le\sqrt{D_Z(1-D_Z)} .
+\]
+
+\begin{proof}
+First, \(G=\mathbb E[P\,\mathbb E[Z\mid Y]]\le\sqrt{(1-r_v)(1-D_Z)}\)
+by the Cauchy--Schwarz inequality, because
+\(\mathbb E[P^2]=1-r_v\) and
+\(\mathbb E[\mathbb E[Z\mid Y]^2]=1-D_Z\). Second,
+\(\operatorname{Cov}(v,Z)=0\) and the law of total covariance give
+\(G=-\mathbb E[\operatorname{Cov}(v,Z\mid Y)]\le\sqrt{r_vD_Z}\). The
+first bound is decreasing and the second increasing in \(r_v\), and
+they coincide at \(r_v=1-D_Z\).
+\end{proof}
+
+\paragraph{Proposition (certified bracket).}
+At \(k=0.05\), so that \(\kappa=\sqrt{0.1}\), the supremum of \(J\)
+over all profiles satisfies
+\[
+ 0.15478670330680\ \le\ \sup J\ \le\ 0.19308511\ <\ 0.20 .
+\]
+The lower bound is attained by an explicit odd piecewise-linear order
+rule with seven segments, whose value is enclosed in
+\([0.15478670330680,\,0.15480742111463]\) by interval arithmetic at 50
+digits. The upper bound is the Legendre dual built on the variance
+bound; its core inequality is formalized in the Lean module
+\texttt{G24LegendreCore}. An entry fee of \(0.20\) therefore exceeds
+the net profit of every profile. Both bounds are computer-assisted. The
+order rule is \(x_1=x_2=X(v)/2\) with \(X\) odd, linear between the points
+\((0,0)\), \((0.46,0)\), \((0.75,0.3526)\), \((1,0.6379)\),
+\((1.5,1.1367)\), \((2,1.56)\), \((3,2.3419)\), \((4,3.079)\) and of slope
+\(0.7\) beyond \(v=4\). For the upper bound let
+\(h(y)=\operatorname{sign}(y)(|y|-T)_+\) and
+\(\psi(x)=\mathbb E(h(x+Z)-x)^2\), so that \(D_Z\le\mathbb E\psi(X)\). Since
+\(\sqrt{D(1-D)}\le\tfrac12(\sqrt{1+\lambda^2}-\lambda)+\lambda D\) for
+\(\lambda>0\),
+\[
+ 2J\le\tfrac12\bigl(\sqrt{1+\lambda^2}-\lambda\bigr)
+ +\sup_{x\ge0}\{\lambda\psi(x)-\kappa x\} .
+\]
+At \(T=1.236\) and \(\lambda=0.351\) the right side is at most
+\(2\times0.19308511\): \(\psi\) increases on \([0,\infty)\) with
+\(\psi'(x)\le2x\) and \(\psi\le1+T^2\), so only
+\(\kappa/(2\lambda)\le x\le\lambda(1+T^2)/\kappa\) needs computation, and
+interval arithmetic on \(4{,}000\) cells covers it.
+
+\paragraph{Remark (barrier of the dual).}
+No dual that uses only \(G\le\sqrt{D_Z(1-D_Z)}\) can fall below
+\(0.19010768\): the symmetric three-point order distribution on
+\(\{-2.1670,0,2.1670\}\) with outer masses \(0.06293\) has
+\(D_Z=0.319963\), \(\mathbb E|X|=0.272736\) and relaxed value
+\(0.19010769\), although its actual value under the monotone coupling
+with \(v\) is \(0.10192848\). Closing the bracket requires a bound on
+\(-\mathbb E[\operatorname{Cov}(v,Z\mid Y)]\) that uses the Gaussian law
+of \(v\); this is open, as are the uniqueness and oddness of the
+maximizer.
+
+\paragraph{Proposition (a joint-profit maximiser at a frozen price is not an equilibrium).}
+Let \((x^*,x^*)\) be a symmetric pure profile with differentiable price
+\(P(y)=\mathbb E[v\mid2x^*(v)+Z=y]\) and
+\(\mathbb E[P'(Y)\mid v]>0\) on \(\{x^*(v)>0\}\). A player who best
+responds to \(x^*\) with a positive order satisfies
+\[
+ v-\mathbb E[P(Y)\mid v]-x_i\,\mathbb E[P'(Y)\mid v]=\kappa ,
+\]
+while a maximizer of the joint profit
+\(\mathbb E[(v-P(2x+Z))\,2x]-2\kappa\,\mathbb E|x|\) at the same price
+function satisfies the same equation with \(2x\) in place of \(x_i\).
+Hence at any smooth interior symmetric profile that maximizes joint
+profit against its own price function held fixed, each active type
+strictly gains by trading more, by the wedge
+\(x^*(v)\,\mathbb E[P'(Y)\mid v]>0\). The maximizer of \(J\) itself
+also moves the Bayesian price function, so its first-order condition
+carries a further term; for it the profitable deviation is established
+only numerically, below.
+
+\begin{proof}
+Differentiate
+\(\mathbb E[(v-P(x_i+x^*(v)+Z))x_i\mid v]-\kappa x_i\) in \(x_i\), and
+\(\mathbb E[(v-P(2x+Z))2x\mid v]-2\kappa x\) in \(x\).
+\end{proof}
+
+\noindent At the piecewise-linear rule of the lower bound the expected
+individual gain from deviation is \(0.0370\) per player and the mean
+wedge is \(0.1097\) (numerical values).
+
+\subsection{Boundary of the proved theory}
+
+\paragraph{Remark (open problems).}
+\begin{enumerate}
+\item (The results cited in this list are in Part~2.) For the dynamic hidden-entry game with unobserved count and
+ Bayesian mixture pricing, Appendix~\ref{app:hidden_entry} proves
+ existence of a symmetric equilibrium with endogenous entry
+ probability only in a compact class of capped Lipschitz strategies
+ with capped deviations (Theorem~\ref{dh2:thm:exist}) and, without a
+ cap, for one potential insider and a single auction at each entry
+ probability (Theorem~\ref{hu:thm:one}), and proves
+ bounds that hold for every equilibrium (Theorems~\ref{he:thm:entry}
+ and~\ref{he:thm:floor}, Corollary~\ref{hu:cor:floor}). Existence in
+ unrestricted strategies for two or more potential insiders or for more
+ than one auction, an equilibrium at a prescribed cost for one potential
+ insider, uniqueness, the existence and the value of the \(\Delta\downarrow0\)
+ limit of the price error, both iterated limits and all joint-scaling
+ paths remain open; Section~\ref{he:sec:status} gives the exact status.
+\item Numerical evidence, which proves nothing, indicates a boundary
+ between fine and coarse clocks. At \(D=1/8\) and exogenous entry
+ probability \(0.8\) with at most two entrants, a lone entrant gains
+ from withholding trade in the first period (ex-ante gain at least
+ \(0.00658\pm0.00026\)), which is consistent with
+ \(1-G_1/L_1=\Theta(D)\); duopolists lose from every tested deviation.
+ At \(D=1/4\) with entry probability at most \(0.8\), and at
+ \(D\ge1/2\), twelve tested deviations gain at most \(3\times10^{-4}\);
+ this bounds exploitability from below over the tested class only.
+ Numerically computed two-player stationary profiles in linear
+ strategies at \(z=0.5\) have errors between \(0.23\) and \(0.30\) on
+ the grids examined, below \(V_2(0.5)=0.416667\), but at these entry
+ probabilities the profiles admit large profitable deviations when
+ \(\Delta\) is small (Section~\ref{he:sec:num}) and are not evidence
+ about equilibrium values; the comparison in the limit is open.
+\item Uniqueness in Theorem U beyond the affine Markov class (the symmetric
+ gap-Markov profiles with history-independent pricing error of
+ Proposition~\ref{nu:thm:levy-cramer} are linear; for \(n=1\),
+ Theorem~\ref{dn:thm:unique} proves uniqueness among smooth Markov pricing
+ rules that support a classical value function in continuous time, and
+ Section~\ref{dn:sec:dt} treats three discrete-time classes; pricing rules
+ that depend on the path of the order flow, and \(n\ge2\), are open);
+ non-exponential lifetimes; a closed form for \(\hat\Delta(k)\); exact
+ existence
+ of an entry equilibrium for infinite pools with unequal costs; the sharp growth of unrestricted nonlinear static profits
+ as the entry probability tends to zero.
+\item The bridge from the price-taking floor of Law II to the capacity
+ bound of the auction model is not formal.
+\end{enumerate}
+
+\paragraph{Remark (computer-assisted statements of this chapter).}
+The statements of this chapter that rest on machine computation are
+labelled where they are stated. They are the sharp ratio bound of
+Section~\ref{sec:law3-descent} (interval arithmetic on sixteen
+intervals), the monotonicity of \(\pi_1/\pi_2\) used for the uniqueness
+of the crossing \(\nu\Delta^*\) in Section~\ref{sec:law3-boundary} and for the
+infimum in Theorem~\ref{cs:thm:filter}(3) (Part~2)
+(rational bisection on sixteen intervals), the separation corollary for
+the Poisson pool (interval arithmetic on \(1{,}387\) cells) and the
+certified bracket for one-shot entry with proportional cost. Two further
+computations enter Part~2: the enclosure of the ratios
+\(R_{i,j}\), \(i\le40\), reported in Section~\ref{sec:dr6} (Part~2), on which the
+proof of Theorem DR6 does not depend, and the two orderings of constants
+of Remark~\ref{cs:rem:constants} used in Section~\ref{sec:dr5} (Part~2). The
+programs for the sharp ratio bound, the \(1{,}387\)-cell Poisson-pool
+separation and the \(i\le40\) enclosure of Section~\ref{sec:dr6} (Part~2) are
+distributed in \texttt{verification/\allowbreak generators}, in
+\texttt{ch3\_ratio\_bound}, \texttt{ch3\_poisson\_\allowbreak separation} and \texttt{ch3\_dr6}
+(Table~\ref{tab:vt:shipped}, Part~8) and have been rerun from the distributed
+copies with all printed decimals matching the recorded outputs (in the
+Poisson-pool check a floating-point optimizer proposes the witness and
+outward-rounded interval arithmetic certifies the inequalities for that
+witness); the two programs for the lower and the upper bound of the
+proportional-cost one-shot bracket are in
+\texttt{verification/\allowbreak generators/\allowbreak sec4\_4\_scope\_constants}.
+No program is distributed for the
+sixteen-interval rational bisection of \(\pi_1/\pi_2\) in
+Section~\ref{sec:law3-boundary} (whose brackets, \(24\) bisections and
+threshold \(3/100\) are specified in the text) or for the two orderings
+of constants of Remark~\ref{cs:rem:constants}.
+

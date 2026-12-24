@@ -1,0 +1,238 @@
+% Part 7: results used from other parts. Statements and the two proofs are cut from the chapter files; numbers are those of the home part.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\veG}{}\renewcommand{\veG}{\mathcal G}
+\providecommand{\veF}{}\renewcommand{\veF}{\mathcal F}
+\providecommand{\veone}{}\renewcommand{\veone}{\mathbf 1}
+\providecommand{\dfone}{}\renewcommand{\dfone}{\mathbf 1}
+\providecommand{\dfG}{}\renewcommand{\dfG}{\mathcal G}
+
+\section*{Results used from other parts}
+
+Other parts state these results for a market. The words translate as follows. The \emph{trader} or \emph{insider} is the agent, and the \emph{fundamental} $\mu$ is the secret, here a number. The \emph{order rate} $x$ is the action. The \emph{order flow} $Q$ is the public record. The \emph{price} $p$ is the public estimate of $\mu$ and also the terms, so the terms are fair with $\vartheta=1$. The \emph{news} is what the secret does next, and the \emph{surplus} or \emph{profit} is the gain. A \emph{profile} is a strategy together with the estimate that belongs to it. It is \emph{centred} if the public expects no action, $\E[x\mid\veF]=0$. The number $k$ is the price of trading capacity, positive unless zero is allowed explicitly, and it enters only through the charge $\vk=\sqrt{2k}$ per unit of action.
+
+Each result keeps the number that it has in its home part. The first two are printed with their proofs. The others are proved in the part that is named and are used here as stated.
+
+\subsection*{The revenue bound and the inequality for one block, with proofs}
+
+Home: Section~\ref{ve:sec}. Lemma~\ref{ve:lem:budget} is used for Corollary~\ref{ob:cor:book}. Proposition~\ref{ve:prop:block} is the first form of Theorem~\ref{ob:thm:gen}, and Step 3 of its proof is used in Proposition~\ref{wa:prop:block}.
+
+\input{front/block_inequality.tex}
+
+\subsection*{A continuous secret whose volatility reacts to the noise, without proof}
+
+Home: Section~\ref{ve:sec}, where it is proved. It is mentioned in Remark~\ref{ob:rem:hyp} as a case without (O2), and nothing here depends on it. The setting is the one above without (N1) and (N2), with $k>0$, and the terms are the public estimate. $V_H$ and $\Pi_H$ are the means of $\E e^2$ and $\E[xe-\vk|x|]$ over $[0,H]$, and $v_0=\E e_0^2$. The number $c>0$ in $\tau$ is universal.
+
+{\renewcommand{\thetheorem}{\ref{ve:prop:semi}}\def\theHtheorem{imported.ve:prop:semi}%
+\begin{proposition}[continuous news with a general volatility and drift]
+Let $d\mu=(-a\mu+\gamma_t)\,dt+\vartheta_t\,dW$ with $\veG$-progressive $\gamma,\vartheta$, $|\gamma|\le\Gamma$, $\vartheta^2\le\Sigma$, where $W$ and
+$B$ are $\veG$-Brownian motions with $\langle W,B\rangle=0$, and let $4ak\le\Sigma$. For $L\ge\ln(\mathrm e+k/V_H)$ and a
+universal constant $C$,
+\[
+ \Pi_H\le C\sz V_H\sqrt L\Bigl(\frac{\sqrt{\Sigma L}}k+\frac{\sqrt\Gamma}{k^{3/4}}\Bigr)+\frac{C\sz}H\sqrt{\tau(v_0+k)},\qquad
+ \tau=c\min\Bigl\{\frac k{\Sigma L},\frac{\sqrt k}\Gamma\Bigr\} .
+\]
+\end{proposition}}\addtocounter{theorem}{-1}
+
+
+\subsection*{The exact law for two states, without proof}
+
+Home: Section~\ref{ca:sec:tele}, where it is proved. It is used to show that the constant in the upper bound on the gain cannot be improved, in Corollary~\ref{wk:cor:two} and in the example of the bookmaker.
+
+\emph{Setting.} $N=2$ is the number of states: $\mu$ is a Markov chain with the values $\Delta$ and $-\Delta$, $\Delta>0$, and jumps from each to the other at the rate $\nu>0$. Put $a=2\nu$ and $\Sigma=2a\Delta^2=4\nu\Delta^2$. The record is $dQ=x\,dt+\sz\,dB$ with a standard Brownian motion $B$, and $x_t$ depends only on what has happened up to $t$ and on private coins. The chain, $B$ and the coins are jointly independent. The public sees $Q$ and a public random variable drawn at time zero, which may depend on $\mu_0$ but, given $\mu_0$, not on $B$ or on later switches. Both belong to $\FQ$ here. $p=\E[\mu\mid\FQ]$, $e=\mu-p$, $q=\Pp(\mu=\Delta\mid\FQ)$, $c=\E[xe\mid\FQ]$, $V=\E e^2$ and $\Pi=\E[xe-\vk|x|]$. A profile is \emph{stationary and admissible} if $(\mu,x,q)$ is jointly stationary, $\E x^2<\infty$ and $x$ is nonanticipating.
+
+{\renewcommand{\thetheorem}{\ref{ca:thm:tele}}\def\theHtheorem{imported.ca:thm:tele}%
+\begin{theorem}[balance, finite inequality and exact law]
+Let $N=2$ and $\vk<2\Delta$. Every stationary admissible profile
+satisfies
+\begin{equation*}\tag*{(\ref{ca:eq:fkk})}
+ \E c^2=\sz^2(\Sigma-2aV).
+\end{equation*}
+If moreover $\Pi\ge F>0$, then with $F_{\rm e}=F/(1-\vk/(2\Delta))$ and
+for all $0<\theta<\varepsilon<1/2$,
+\begin{equation*}\tag*{(\ref{ca:eq:three})}
+ F_{\rm e}\le\sz\sqrt{\frac{2\Sigma\theta}{1-2\theta}}
+ +\sz\sqrt{\frac{aV\ln(\varepsilon/\theta)}{1-\varepsilon}}
+ +\sz\sqrt{\frac{\Sigma V}{4\Delta^2\varepsilon(1-\varepsilon)}} .
+\end{equation*}
+Consequently, as $F\downarrow0$,
+\[
+ \inf_{\Pi\ge F}V=\bigl(1+o(1)\bigr)\,\frac{C_WF^2}{\ln(1/F)},
+ \qquad C_W=\frac{1}{2a\sz^2\,(1-\vk/(2\Delta))^2},
+\]
+where the infimum is over stationary admissible profiles.
+\end{theorem}}\addtocounter{theorem}{-1}
+
+
+\emph{The rule that attains the law.} For $M>0$ the agent uses
+\[
+ x=M\ \text{ if }\mu=\Delta,\ q\le\tfrac12;\qquad
+ x=-M\ \text{ if }\mu=-\Delta,\ q>\tfrac12;\qquad
+ x=0\ \text{ otherwise.}
+\]
+With $\epsilon=a\sz^2/M^2$ and
+\[
+ J_0=\int_4^\infty\frac{e^{-\epsilon u}}{\sqrt{1-4/u}}\,du,\qquad
+ J_1=\int_4^\infty\frac{e^{-\epsilon u}}{u\sqrt{1-4/u}}\,du,\qquad
+ J_x=\tfrac12\Bigl(J_0-\frac{e^{-4\epsilon}}{\epsilon}\Bigr),
+\]
+it has
+\[
+ V=4\Delta^2\frac{J_1}{J_0},\qquad
+ \Pi=M\,\frac{2\Delta J_1-\vk J_x}{J_0}.
+\]
+Here $J_x$ comes from $\E|x|=MJ_x/J_0$. The rule and the formulas do not use $\vk>0$, so they hold for $\vk=0$ too, with $\Pi=2\Delta MJ_1/J_0$. Letting $M\to\infty$ gives the upper bound on the least error in the theorem, for $0\le\vk<2\Delta$.
+
+\subsection*{The push decoy, without proof}
+
+Home: Section~\ref{df:sec}, where the lemmas and the theorem are proved. It is used for the upper bound on the least error in Theorem~\ref{wa:thm:sharp}, that is for the claim that the order $F/\ln(1/F)$ is attained. No upper bound on the gain uses it.
+
+\emph{Setting.} $a\ge0$, $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ and $dQ=x\,dt+\sz\,dB$, where $B$ is independent of $(\mu_0,W)$. The public sees $Q$ alone, $p=\E[\mu\mid\FQ]$, $e=\mu-p$, and $A(v)=\Sigma-2av$. The initial law is $\mu_0\sim N(p_0,\gamma_0)$ with $\gamma_0>0$, and $\gamma_0\le\Sigma/(2a)$ if $a>0$. $V_H$ and $\Pi_H$ are the means of $\E e^2$ and $\E[xe-\vk|x|]$ over $[0,H]$.
+
+\emph{Tracker.} Fix $\varepsilon>0$ and $0<h_0\le1/(4\Sigma)$ with
+$2\varepsilon^2<\gamma_0$ and $4a\varepsilon^2<\Sigma$. The gain
+$\beta_t\in\{0,\sz\varepsilon^{-2}h_0^{-1/2}\}$ and the variance
+$\gamma_t$ are the deterministic functions defined by
+\[
+ \dot\gamma=A(\gamma)-\frac{\beta^2\gamma^2}{\sz^2},
+\]
+with $\beta$ switched on at time zero and whenever $\gamma$ reaches
+$2\varepsilon^2$ from below, and switched off when $\gamma$ reaches
+$\varepsilon^2$. Let $\mathfrak B=\{t:\beta_t>0\}$ and
+$\psi_t=\beta_t^2\gamma_t/\sz^2$. The public estimate is
+\begin{equation*}\tag*{(\ref{df:eq:Yhat})}
+ d\hat Y_t=-a\hat Y_t\,dt+\frac{\beta_t\gamma_t}{\sz^2}\,dQ_t,\qquad\hat Y_0=p_0 .
+\end{equation*}
+By Lemma~\ref{gf:lem:descent} (whose proof uses only $a\ge0$) each
+descent after the first lasts at most $2h_0\varepsilon^2$ and costs at
+most $N_*=4\sqrt{2/\pi}\,\vk\sz\varepsilon\sqrt{h_0}$; each rise lasts
+between $\varepsilon^2/\Sigma$ and $\varepsilon^2/(\Sigma-4a\varepsilon^2)$;
+and $\gamma_t\le2\varepsilon^2$ after the first descent. A \emph{burst} is a period with $\beta>0$.
+
+{\renewcommand{\thetheorem}{\ref{df:lem:descent}}\def\theHtheorem{imported.df:lem:descent}%
+\begin{lemma}[one descent]
+Over one complete descent from $2\varepsilon^2$ to $\varepsilon^2$,
+\[
+ \ln2\ \le\int\psi_t\,dt\ \le\ \ln2+2\Sigma h_0,\qquad
+ \int\frac{\beta_t^2}{\sz^2}\,dt\ \le\ \frac{1+4\Sigma h_0}{2\varepsilon^2},\qquad
+ \int\beta_t\,dt\le2\sz\sqrt{h_0}.
+\]
+\end{lemma}}\addtocounter{theorem}{-1}
+
+
+\emph{Coins and decoy orders.} Time is divided into cycles
+$[jP,(j+1)P)$, $j\ge0$, and $\varepsilon$ is so small that the first
+descent ends before time $P$. At the start of cycle $j\ge1$ the trader
+draws a private coin $c_j\in\{0,1\}$ with $\Pp(c_j=1)=q\in(0,1)$,
+independent of everything else; $c_0=0$. Let
+$\lambda=\ln((1-q)/q)$. A \emph{decoy order} for cycle $j$ is a bounded
+process $\Delta_j$, a nonanticipating functional of the path of $Q$, that
+vanishes outside cycle $j$. With it come the \emph{offset}
+\begin{equation*}\tag*{(\ref{df:eq:delta})}
+ \dot\delta_j=-a\delta_j-\frac{\beta\gamma}{\sz^2}\,\Delta_j,\qquad\delta_j(jP)=0 ,
+\end{equation*}
+and the log-likelihood ratio and posterior weight
+\begin{equation*}\tag*{(\ref{df:eq:ell})}
+ \ell_j(t)=-\lambda+\int_{jP}^t\frac{\Delta_j}{\sz^2}\,dQ-\int_{jP}^t\frac{\Delta_j^2}{2\sz^2}\,ds,
+ \qquad w_j(t)=\frac1{1+e^{-\ell_j(t)}} ,
+\end{equation*}
+both functionals of $Q$, frozen after the cycle. The decoy order is
+\emph{retracted} if $\delta_j((j+1)P)=0$ almost surely. The order rate
+of a \emph{two-world profile} is, for $t$ in cycle $j$,
+\begin{equation*}\tag*{(\ref{df:eq:x})}
+ x_t=\beta_t\bigl(\mu_t-\hat Y_t-c_j\delta_j(t)\bigr)+c_j\,\Delta_j(t),
+\end{equation*}
+with every decoy order retracted.
+
+{\renewcommand{\thetheorem}{\ref{df:lem:two}}\def\theHtheorem{imported.df:lem:two}%
+\begin{lemma}[two-world posterior]
+For a two-world profile there is a weak solution of the closed loop with
+$dQ=x\,dt+\sz\,dB$, coins independent of $(\mu_0,W,B)$ and
+$B$ independent of $(\mu_0,W)$. In it, for every $t$ in a cycle
+$j\ge1$:
+\begin{enumerate}[label=(\roman*)]
+\item given $\FQ_t$ the coins are independent, and
+$\Pp(c_i=1\mid\FQ_t)=w_i(t)$ for $i\le j$;
+\item given $\FQ_t$ and the coins, $\mu_t\sim N\bigl(\hat Y_t+c_j\delta_j(t),\gamma_t\bigr)$;
+\item $p_t=\hat Y_t+w_j(t)\,\delta_j(t)$, and with $r_j=1-w_j$,
+\[
+ \E[e_t^2\mid\FQ_t]=\gamma_t+w_jr_j\,\delta_j^2,\qquad
+ \E[x_te_t\mid\FQ_t]=\beta_t\gamma_t+w_jr_j\,\Delta_j\delta_j ;
+\]
+\item $\E[|x_t|\mid\FQ_t]\ge\beta_t\sqrt{2\gamma_t/\pi}$,
+$\E[|x_t|\mid\FQ_t]\le\beta_t\sqrt{2\gamma_t/\pi}+w_j|\Delta_j|$, and
+$\E[|x_t|\mid\FQ_t]=w_j|\Delta_j|$ when $\beta_t=0$;
+\item for every coin sequence $h$ with $\Pp(c=h)>0$ on the cycles up to
+$t$, under $\Pp^h=\Pp(\,\cdot\mid c=h)$ the process
+$\bar I^h=\sz^{-1}(Q-\int h_j\Delta_j\,ds)$ is an $\FQ$-Brownian motion,
+and in a cycle with $h_j=1$
+\begin{equation*}\tag*{(\ref{df:eq:ell1})}
+ d\ell_j=\frac{\Delta_j^2}{2\sz^2}\,dt+\frac{\Delta_j}{\sz}\,d\bar I^h .
+\end{equation*}
+\end{enumerate}
+\end{lemma}}\addtocounter{theorem}{-1}
+
+
+\emph{Construction.} Let $q\in(0,\tfrac12)$, $E>0$ and
+$T_b,T_h,T_r>0$ with $P=T_b+T_h+T_r$. Cycle $j$ consists of a
+\emph{build} $[jP,jP+T_b)$, a \emph{hold} $[jP+T_b,jP+T_b+T_h)$ and a
+\emph{return} $[jP+T_b+T_h,(j+1)P)$. The decoy order is
+\[
+ \Delta_j=\beta\,u_j+\eta,\qquad\beta\eta=0 ,
+\]
+with a deterministic bias $u_j$ equal to $u_1^{(j)}>0$ in the build, to
+zero in the hold and to $-u_2^{(j)}<0$ in the return, where
+\begin{align*}
+ u_1^{(j)}&=\frac{E}{\Psi_b},&\Psi_b&=\int_{\rm build}e^{-a(jP+T_b-s)}\psi_s\,ds,\\
+ u_2^{(j)}&=\frac{E\,e^{-a(T_h+T_r)}}{\Psi_r},&\Psi_r&=\int_{\rm return}e^{-a((j+1)P-s)}\psi_s\,ds .
+\end{align*}
+Since $\beta\eta=0$, \eqref{df:eq:delta} reads
+$\dot\delta_j=-a\delta_j-\psi u_j$, a deterministic equation, and the
+choice of $u_1,u_2$ gives $\delta_j(jP+T_b)=-E$,
+$\delta_j(t)=-Ee^{-a(t-jP-T_b)}$ in the hold, and $\delta_j((j+1)P)=0$:
+the push is retracted. The harvest is
+\[
+ \eta_t=-M\,\dfone\{t\in\mathcal W_j,\ t<\theta_j\},\qquad
+ M=\sz\sqrt{\frac{\lambda}{2T_h}},\qquad\theta_j=\inf\{t\ge jP:\ell_j(t)\ge0\},
+\]
+with the window $\mathcal W_j=[jP+T_b,jP+T_b+T_h)\setminus\mathfrak B$.
+The likelihood cost of the build is the deterministic number
+\[
+ \Lambda_b=\frac12\int_{\rm build}\frac{\beta^2u_j^2}{\sz^2}\,ds .
+\]
+
+{\renewcommand{\thetheorem}{\ref{df:thm:push}}\def\theHtheorem{imported.df:thm:push}%
+\begin{theorem}[push decoy]
+Let $a\ge0$, $q\in(0,\tfrac12)$, $\lambda=\ln((1-q)/q)$, and let
+$E,T_b,T_h,T_r>0$ satisfy
+\begin{equation*}\tag*{(\ref{df:eq:cond})}
+ E\,e^{-aT_h}>2\vk,\qquad
+ \Lambda^*:=\frac{E^2e^{2aT_b}}{4\ln^22\,\Sigma\,T_b}<\frac\lambda4 .
+\end{equation*}
+For every $\delta_0>0$ there are tracking parameters
+$(\varepsilon,h_0)$ for which the push decoy satisfies
+\begin{align}
+ \limsup_{H\to\infty}V_H&\le q\,E^2e^{2aT_b}+\delta_0,\tag*{(\ref{df:eq:V})}\\
+ \liminf_{H\to\infty}\Pi_H&\ge q\,\sz\sqrt{\frac{\lambda T_h}{2}}\;
+ \frac{\tfrac12Ee^{-aT_h}-\vk}{P}\,\bigl(1-e^{-\lambda/8}\bigr)-\delta_0 .\tag*{(\ref{df:eq:Pi})}
+\end{align}
+\end{theorem}}\addtocounter{theorem}{-1}
+
+
+\emph{Four facts from its proof.} The proof of Theorem~\ref{wa:thm:sharp} changes the harvest, the sign of the push and the cycles in which it is made, and uses the following steps. They hold for all $E,T_b,T_h,T_r>0$ and for all small $\varepsilon$ and $h_0$, they do not use \eqref{df:eq:cond}, and they do not depend on the harvest except through its bound in (P3).
+\begin{enumerate}[label=(P\arabic*)]
+\item As $\varepsilon\to0$ and $h_0\to0$, the upper limit of $\Lambda_b$ is at most $\Lambda^*$.
+\item A cycle contains at most $1+\Sigma P/\varepsilon^2$ descents. With $\int\beta\,dt\le2\sz\sqrt{h_0}$ for each of them, the integral of $\beta\sqrt\gamma$ over a cycle tends to zero as $h_0\to0$ with $\varepsilon$ fixed. So do the integrals of $\beta|u_j|$, which are at most $6\sz\sqrt{h_0}\,Ee^{aT_b}/\ln2$ over the build and $6\sz\sqrt{h_0}\,E/\ln2$ over the return.
+\item If the harvest has $|\eta|\le M$, then in a decoy cycle and up to the end of the hold $\ell_j=-\lambda+D+N$ with a drift $D\le\Lambda_b+M^2T_h/(2\sz^2)$ and a continuous martingale $N$ with $\langle N\rangle\le2\Lambda_b+M^2T_h/\sz^2$.
+\item The part of the hold without bursts has measure at least $T_h(1-2\Sigma h_0)-2h_0\varepsilon^2$.
+\end{enumerate}
+
+\subsection*{References that are only pointers}
+
+Sections~\ref{wa:sec} and~\ref{ob:sec:watched} also mention the following, and nothing in this part depends on them. Section~\ref{cr:sec} uses Theorem~\ref{ob:thm:gen} to show how wrong prices stay in every equilibrium of a market; its inequality \eqref{cr:eq:R} is the bound by the mean squared error alone for a secret whose news has Gaussian tails. Section~\ref{vc:sec} contains the first proof of such a bound for a Gaussian secret.
+\par\endgroup

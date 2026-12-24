@@ -1,0 +1,44 @@
+% Results that Part 6 uses from other parts. Input after p6.tex.
+% No \label here: every number is that of the home part. All home results are in Part 5.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\veG}{}\renewcommand{\veG}{\mathcal G}
+\providecommand{\veF}{}\renewcommand{\veF}{\mathcal F}
+\providecommand{\veone}{}\renewcommand{\veone}{\mathbf 1}
+\providecommand{\geR}{}\renewcommand{\geR}{\mathsf R}
+\providecommand{\geH}{}\renewcommand{\geH}{\mathcal H}
+\providecommand{\geone}{}\renewcommand{\geone}{\mathbf 1}
+\providecommand{\srG}{}\renewcommand{\srG}{\mathcal G}
+\providecommand{\srA}{}\renewcommand{\srA}{\mathcal A}
+\providecommand{\srP}{}\renewcommand{\srP}{\mathfrak p}
+\providecommand{\srF}{}\renewcommand{\srF}{\mathfrak F}
+\providecommand{\FF}{}\renewcommand{\FF}{\mathbb F}
+\providecommand{\Eo}{}\renewcommand{\Eo}{\mathbb E_0}
+\providecommand{\Lab}{}\renewcommand{\Lab}{\mathcal E}
+\providecommand{\QQ}{}\renewcommand{\QQ}{\mathbf Q}
+\providecommand{\Imported}[2]{\par\medskip\noindent\emph{#1~\ref{#2}.}\ }
+\section*{Results used from Part 5}
+
+The game and the revenue bound stand here because the statements of Section~\ref{jl:sec} need them. Both come from Part~5. The other results that this part uses are printed after the last section, under the heading ``Further results used from Part 5''.
+
+\subsection*{The game}
+
+These are the definitions behind the words of Section~\ref{jl:sec}. A \emph{strategy} is a filtered probability space with filtration $\mathcal G$ that carries the value $\mu$, the noise $B$, a $\mathcal G$-Brownian motion, and a $\mathcal G$-progressive order rate $x$ with $\E\int_0^Hx_t^2dt<\infty$ for every $H$. In Section~\ref{jl:sec} the news after a time $s$ and the noise after $s$ are jointly independent of $\mathcal G_s$ and of each other; where the news is of another kind, the section says what the trader cannot foresee. Private randomisation is part of $\mathcal G$, and different strategies may live on different spaces. The flow is $dQ=x\,dt+\sz\,dB$, $Q_0=0$. Trading capacity is rented on demand at the rent $k\ge0$, and the least cost of the rate $x$ is $\vk|x|$ with $\vk=\sqrt{2k}$.
+
+A \emph{price rule} $\mathfrak p$ is a real-valued progressively measurable functional on the space of continuous paths. Against it a strategy earns
+\[
+ J(x;\mathfrak p)=\liminf_{H\to\infty}\frac1H\,\E\int_0^H\bigl(x_t(\mu_t-\mathfrak p_t(Q))-\vk|x_t|\bigr)dt ,
+\]
+with the value $-\infty$ if the expectation is not defined. On a finite horizon $J_H$ is the expectation of the integral over $[0,H]$. A \emph{profile} is a strategy with its Bayesian price rule, $\mathfrak p_t(Q)=\E[\mu_t\mid\FQ_t]$. It is \emph{centred} if $\E[x_t\mid\FQ_t]=0$ for almost every $t$, and then $Q/\sz$ is a Brownian motion. It is an \emph{equilibrium} if no strategy earns more against its price rule, and an $\varepsilon$-equilibrium if none earns more than $\varepsilon$ in addition. A price rule is \emph{square integrable on Brownian paths} if $\int_0^H\E\,\mathfrak p_t(\sz\beta)^2dt<\infty$ for every $H$ and a Brownian motion $\beta$. For a profile, $V_H$ and $\Pi_H$ are the averages over $[0,H]$ of the error variance and of the surplus, $V=\liminf V_H$ and $\Pi=\liminf\Pi_H$.
+
+\subsection*{The revenue bound, with proof}
+
+The setting with conditions (N1) and (N2), which Sections~\ref{jl:sec}, \ref{jo:sec} and~\ref{jc:sec} cite, and Lemma~\ref{ve:lem:budget}, which their proofs use, are printed here in full. They come from Section~\ref{ve:sec}.
+
+\input{front/p6_revenue.tex}
+\par\endgroup

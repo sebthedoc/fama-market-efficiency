@@ -1,0 +1,1116 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\Rr}{}\renewcommand{\Rr}{\mathbb R}
+\providecommand{\geR}{}\renewcommand{\geR}{\mathsf R}
+\providecommand{\geH}{}\renewcommand{\geH}{\mathcal H}
+\providecommand{\geA}{}\renewcommand{\geA}{\mathcal A}
+\providecommand{\geC}{}\renewcommand{\geC}{\mathcal R}
+\providecommand{\geF}{}\renewcommand{\geF}{\mathbb F}
+\providecommand{\geone}{}\renewcommand{\geone}{\mathbf 1}
+\providecommand{\geph}{}\renewcommand{\geph}{\mathsf A}
+\section[Existence under a ceiling]{Existence of equilibrium under a ceiling on the order rate, by public record}\label{ge:sec}
+
+\subsection{What is asked and what is proved}
+
+Section~\ref{ce:sec} shows that on a finite horizon a rent that is linear
+in the order rate leaves no tame equilibrium: waiting is free, and it can
+be repeated until nothing is earned. Here the order rate is bounded,
+$|x|\le M$. The question is whether an equilibrium then exists, and the
+answer depends on what the market maker records. In every statement below
+the market maker prices at the exact conditional mean of the fundamental
+given the stated record, and the trader sees the fundamental and the
+whole flow.
+
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Finite partition.} If at each time the record tells only in
+which of countably many cells the past flow lies, an equilibrium exists
+(Theorem~\ref{ge:thm:part}).
+\item \emph{Current flow, rounded history, moving averages.} An equilibrium
+exists if the record consists of the exact current flow, finitely many
+exact moving averages of the past flow, and a rounded history of any
+fineness (Theorem~\ref{ge:thm:rec}). Such records increase to the full
+one.
+\item \emph{Exact grid.} If past values of the flow are stored without
+rounding, the argument breaks down, and
+Proposition~\ref{ge:prop:fail} shows where. An equilibrium exists when a
+public lottery is drawn at each stored date (Theorem~\ref{ge:thm:lot}).
+Without a lottery there is an $\varepsilon$-equilibrium for every
+$\varepsilon>0$ (Theorem~\ref{ge:thm:grideps}).
+\item \emph{Full record.} An equilibrium exists in a relaxed market in
+which the flow may be split into labelled streams
+(Theorem~\ref{ge:thm:relax}). In the original game there is an
+$\varepsilon$-equilibrium for every $\varepsilon>0$, with the exact
+Bayesian price (Theorem~\ref{ge:thm:fulleps}). If $k>0$ and $4ak\le\Sigma$, then for all $M$ above any fixed $M_0>0$ and all small $\varepsilon$ the error of these profiles stays above a floor that does
+not depend on $M$ (Corollary~\ref{ge:cor:limit}). Whether an exact
+equilibrium exists is open; Section~\ref{ge:sec:missing} says what is
+missing.
+\item \emph{Profit.} Let $a>0$. For horizons and ceilings above thresholds that do not depend on each other, the profit per unit of time in these equilibria is at least the best Gaussian linear
+value up to any given error (Proposition~\ref{ge:prop:share}).
+\item \emph{Error and ceiling.} In all these equilibria the pricing error
+has a floor that does not depend on the record
+(Proposition~\ref{ge:prop:floor}). Theorem~\ref{cg:thm:ceil} says that the ceiling must bind. We compute its shadow price, show
+that a best reply trades at the ceiling or not at all except on the margin, and that the ceiling
+binds with positive conditional probability after every date (Theorem~\ref{ge:thm:bind}).
+\end{enumerate}
+
+Existence under a bound on a linearly costly action is known for
+Brownian reputation games whose public state is a single number
+\citep{faingoldsannikov2011}. Here the public state is the conditional
+law of a real-valued fundamental, and the price depends on the recorded
+path. We are not aware of an earlier existence result for an insider
+market with a bounded order rate.
+
+\subsection{Setting and coordinates}\label{ge:sec:setting}
+
+The setting is that of Section~\ref{ce:sec:setting} on a horizon
+$H<\infty$: $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$, $\vk\ge0$, and
+$\mu_0$ Gaussian or constant and independent of $(W,B)$. A strategy is
+now required to satisfy $|x|\le M$. We write $C$ for constants that
+depend only on $M,H,a,\Sigma,\sz$, the law of $\mu_0$ and displayed
+exponents.
+
+A \emph{record} is a process $r$ with values in a Polish space that is
+progressive for the filtration $\FQ$ of the flow. At time $t$ the market
+maker sees $r_t$; put $\geC_t=\sigma(r_t)$. The fields $\geC_t$ need not
+increase with $t$: a market maker may forget. The Bayesian price of a strategy
+is $p_t=\E[\mu_t\mid\geC_t]$. It has a version $\mathfrak p(t,r_t)$ that is measurable in $(t,r)$: take the conditional mean of $\mu_t$ given the pair $(t,r_t)$ for $dt$ times the law of the strategy.
+All strategies have equivalent laws of the flow, so this function defines the price for every other strategy as well. An
+\emph{equilibrium for the record $r$} is a strategy $x$, $|x|\le M$, that
+maximises $J_H(\cdot\,;\mathfrak p)$ over all strategies with rate
+bounded by $M$ on any probability space, where $\mathfrak p$ is its own
+Bayesian price.
+
+Let $\geR$ be the reference law under which $\mu$ has its law and
+$\beta=Q/\sz$ is a Brownian motion independent of $\mu$, and let
+$\geH$ be the augmented filtration of $(\mu,Q)$. Let $\geA$ be the set of
+$\geH$-progressive $n\in L^2(dt\otimes\geR)$ such that
+\[
+ |n_t|\le M\Lambda_t,\qquad \Lambda_t=1+\sz^{-2}\int_0^tn_s\,dQ_s .
+\]
+
+\begin{lemma}[coordinates]\label{ge:lem:coord}
+\begin{enumerate}[label=(\roman*)]
+\item The strategies on $\geH$ with $|x|\le M$ correspond to the elements
+of $\geA$ by $n=\Lambda x$, with law $\Lambda_H\geR$, and $\Lambda>0$. For
+$q\ge1$ or $q\le0$, $\E^\geR\Lambda_t^q\le\exp(\tfrac12q(q-1)M^2t/\sz^2)$, and
+$\E^\geR|\Lambda_t-\Lambda_s|^2\le C|t-s|$.
+\item $\geA$ is convex and weakly compact, and its weak topology is
+metrisable. If $n^j\to n$ weakly in $\geA$, then for every $t$
+$\Lambda^j_t\to\Lambda_t$ weakly in $L^2(\geR)$.
+\item For every strategy on any space with $|x|\le M$ there is an element of
+$\geA$ that has the same Bayesian price for every record and, against
+every price rule in $L^2(dt\otimes\geR)$, at least the same payoff.
+\item The Bayesian price of $n\in\geA$ is
+\begin{equation}\label{ge:eq:price}
+ p_t=\frac{\E^\geR[\Lambda_t\mu_t\mid\geC_t]}{\E^\geR[\Lambda_t\mid\geC_t]},
+\end{equation}
+and $\E^\geR|p_t|^q\le C_q$ for every $q\ge1$, every record, every $t\le H$
+and every $n\in\geA$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $n\in\geA$, then $\Lambda\ge0$ by continuity, and up to its first
+zero $\Lambda$ is the stochastic exponential of
+$\sz^{-1}\int(n/\Lambda)d\beta$ with a bounded integrand, which does not
+reach zero in finite time. The converse is Girsanov's theorem. For the
+moments write $\Lambda^q$ as the exponential martingale of
+$q\sz^{-1}\int x\,d\beta$ times
+$\exp(\tfrac12q(q-1)\sz^{-2}\int x^2dt)$. The last bound is It\^o's
+isometry.
+
+(ii) The map $n\mapsto\Lambda$ is affine and continuous, and the
+constraint is convex and closed, so $\geA$ is convex and closed in a
+separable Hilbert space; it is bounded by (i). For fixed $t$ the map
+$n\mapsto\Lambda_t$ is affine and continuous into $L^2(\geR)$, hence weakly
+continuous.
+
+(iii) Let the strategy live on $(\Omega',\mathcal G,\Pp)$, and let
+$\geR'=\Lambda_H^{-1}\Pp$, $n=\Lambda x$. Under $\geR'$ the pair $(W,\beta)$ is a
+$\mathcal G$-Brownian motion independent of $\mu_0$, and $\geH$ is its
+filtration together with $\mu_0$. So $\mathcal G_t$ and $\geH_H$ are
+conditionally independent given $\geH_t$, and the projection
+$n^\circ_t=\E^{\geR'}[n_t\mid\geH_t]$ satisfies
+$\E^{\geR'}[\Lambda_t\mid\geH_t]=1+\sz^{-2}\int_0^tn^\circ dQ$; to see this,
+test against bounded $\geH_t$-measurable variables and use their
+representation by stochastic integrals. Hence $n^\circ\in\geA$. The price
+\eqref{ge:eq:price} uses only the projection of $\Lambda$ on $\geH$, the
+revenue is linear in $n$, and the cost does not increase, by Jensen's
+inequality.
+
+(iv) Formula \eqref{ge:eq:price} is Bayes' rule. Put
+$m=\E^\geR[\Lambda_t\mid\geC_t]$. Conditional Jensen gives
+$|p_t|^q\le m^{-1}\E^\geR[\Lambda_t|\mu_t|^q\mid\geC_t]$ and
+$m^{-1}\le\E^\geR[\Lambda_t^{-1}\mid\geC_t]$. So
+$\E^\geR|p_t|^q\le\E^\geR[m^{-1}\Lambda_t|\mu_t|^q]$, and H\"older's
+inequality with (i) and the Gaussian moments of $\mu_t$ gives the claim.
+\end{proof}
+
+In these coordinates the payoff against a price rule
+$\mathfrak p\in L^2(dt\otimes\geR)$ is
+\begin{equation}\label{ge:eq:J}
+ J(n;\mathfrak p)=\E^\geR\int_0^H\bigl(n_t(\mu_t-\mathfrak p_t)-\vk|n_t|\bigr)dt .
+\end{equation}
+
+\subsection{A general theorem and the finite-partition record}
+
+\begin{definition}[compact record]\label{ge:def:compact}
+A record is \emph{compact} if for almost every $t$, for every weakly
+convergent sequence $n^j\to n$ in $\geA$ and for $i=0,1$,
+\[
+ \E^\geR[\Lambda^j_t\mu_t^i\mid\geC_t]\ \longrightarrow\ \E^\geR[\Lambda_t\mu_t^i\mid\geC_t]
+ \qquad\text{in $\geR$-probability.}
+\]
+\end{definition}
+
+\begin{theorem}[existence for compact records]\label{ge:thm:gen}
+For every compact record and every $M<\infty$ there is an equilibrium
+with $|x|\le M$. Its rate is adapted to $(\mu,Q)$, without private
+randomisation, and it is a best reply among all strategies with
+$|x|\le M$ on any space.
+\end{theorem}
+
+\begin{proof}
+For $n\in\geA$ let $\mathsf p(n)$ be the price \eqref{ge:eq:price}. Let
+$n^j\to n$ weakly. For almost every $t$ numerator and denominator
+converge in probability, and the limit of the denominator is positive. So
+$\mathsf p(n^j)_t\to\mathsf p(n)_t$ in probability, and by the moment bound of
+Lemma~\ref{ge:lem:coord}(iv) in $L^2(\geR)$. The same bound allows
+dominated convergence in $t$. Hence
+\begin{equation}\label{ge:eq:strong}
+ n\longmapsto\mathsf p(n)\ \text{ is continuous from $\geA$, weak, to $L^2(dt\otimes\geR)$, strong.}
+\end{equation}
+Let $\Phi(n)$ be the set of maximisers of $J(\cdot\,;\mathsf p(n))$ on
+$\geA$. The functional \eqref{ge:eq:J} is concave and weakly upper
+semicontinuous, so $\Phi(n)$ is nonempty, convex and weakly compact. Its
+graph is closed: let $n^j\to n$, $\bar n^j\in\Phi(n^j)$ and
+$\bar n^j\to\bar n$ weakly. The product of a weakly and a strongly
+convergent sequence converges, and $-\E\int|\cdot|$ is weakly upper
+semicontinuous, so for every $n'\in\geA$
+\[
+ J(\bar n;\mathsf p(n))\ge\limsup_jJ(\bar n^j;\mathsf p(n^j))
+ \ge\lim_jJ(n';\mathsf p(n^j))=J(n';\mathsf p(n)).
+\]
+By the theorem of Kakutani, Fan and Glicksberg
+\citep{fan1952,glicksberg1952} there is $n\in\Phi(n)$. The strategy
+$x=n/\Lambda$ is a best reply to its own Bayesian price within $\geA$, and by
+Lemma~\ref{ge:lem:coord}(iii) among all strategies.
+\end{proof}
+
+\begin{theorem}[finite-partition record]\label{ge:thm:part}
+For each $t$ let the market maker see only which cell of a partition
+$A_1(t),A_2(t),\dots$ of the set of flow paths on $[0,t]$ has occurred.
+The partition may be finite or countable; it may change with time, and
+earlier cells may be forgotten. The indicators
+$\geone_{A_i(t)}$ are assumed progressive. Then for every $M<\infty$ an equilibrium
+with $|x|\le M$ exists.
+\end{theorem}
+
+\begin{proof}
+Let $A=A_i(t)$ with $\geR(A)>0$. On $A$ the conditional expectations in
+Definition~\ref{ge:def:compact} are
+$\geR(A)^{-1}\E^\geR[\Lambda^j_t\mu_t^i\geone_A]$. These are scalar products of
+$\Lambda_t^j$ with fixed elements $\mu_t^i\geone_A$ of $L^2(\geR)$, and they
+converge by Lemma~\ref{ge:lem:coord}(ii). There are countably many cells,
+so the convergence holds almost surely, and Theorem~\ref{ge:thm:gen}
+applies.
+\end{proof}
+
+The proof uses no regularity of the partition and no smoothing by noise,
+and $\Sigma=0$ is allowed. What it needs is that the record at time $t$
+takes countably many values.
+
+\subsection{Records with exact components}
+
+Exact observation of a continuous variable is harmless if the noise keeps
+moving that variable until the moment it is observed. Let
+$c_t$ be a progressive process with values in a countable set, and let
+\begin{equation}\label{ge:eq:S}
+ S_t=\int_0^t\ell(t,u)\,dQ_u\in\Rr^d,\qquad
+ \int_s^t\ell(t,u)\ell(t,u)^{\!\top}du\ \text{ positive definite for all }s<t ,
+\end{equation}
+with $\ell$ jointly measurable and $\ell(t,\cdot)\in L^2([0,t];\Rr^d)$; then $S$ has a progressive version.
+
+\begin{theorem}[rounded histories and moving averages]\label{ge:thm:rec}
+The record $r_t=(c_t,S_t)$ is compact. Hence an equilibrium with
+$|x|\le M$ exists for each of the following records.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Current flow:} $r_t=Q_t$.
+\item \emph{Rounded grid:} the exact current flow $Q_t$ together with the values of
+$Q$ at finitely many grid dates before $t$, each rounded down to a multiple of
+$\delta>0$.
+\item \emph{Moving averages:} $Q_t$ and $\int_0^te^{-c_i(t-u)}dQ_u$,
+$i\le d$, with distinct $c_i>0$, with or without a rounded grid.
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} Suppose that the trader has a ceiling on her order rate and that the market maker does not keep the whole past flow. He may see exactly where the flow stands now, and some moving averages of it, but older values only after rounding. Then an equilibrium exists, however fine the rounding is. Exact numbers do no harm if the noise still moves them until the moment they are read: then no plan of the trader can be tied to their last digits, and prices depend continuously on her plan. The rounded part takes countably many values and does no harm either. The theorem does not cover a record that stores past values without rounding. It does not say that the equilibria converge as the rounding becomes finer.
+
+\begin{proof}
+Fix $t$ and a value $c$ of $c_t$. It suffices that
+$\E^\geR[\Lambda_t^j\mu_t^i\geone\{c_t=c\}\mid S_t]$ converges in $L^1(\geR)$, since the
+conditional expectations given $(c_t,S_t)$ are, on $\{c_t=c\}$, these
+variables divided by $\geR(c_t=c\mid S_t)$. For $s<t$ put
+$\zeta_s=\E^\geR[\geone\{c_t=c\}\mid\FQ_s]$. As $s\uparrow t$,
+$\zeta_s\to\geone\{c_t=c\}$ in every $L^q$, because $\FQ_{t-}=\FQ_t$. With
+Lemma~\ref{ge:lem:coord}(i) and H\"older's inequality,
+\[
+ \sup_j\E^\geR\bigl|\Lambda^j_t\mu_t^i\geone\{c_t=c\}-\Lambda^j_s\mu_t^i\zeta_s\bigr|\longrightarrow0
+ \qquad(s\uparrow t).
+\]
+So it is enough to treat $X^j=\Lambda^j_s\mu_t^i\zeta_s$ for a fixed $s<t$.
+Write $S_t=S'+S''$ with $S'=\int_0^s\ell(t,u)dQ_u$. Under $\geR$ the
+variable $S''$ is independent of $\sigma(\mu)\vee\FQ_s$ and Gaussian with a
+bounded continuous density $g$. If $\bar g$ is the density of $S_t$, then
+\[
+ \E^\geR[X^j\mid S_t=y]=\bar g(y)^{-1}\,\E^\geR\bigl[\Lambda^j_s\,\mu_t^i\zeta_s\,g(y-S')\bigr].
+\]
+For each $y$ this is the scalar product of $\Lambda_s^j$ with a fixed
+element of $L^2(\geR)$, so it converges by
+Lemma~\ref{ge:lem:coord}(ii). The variables are bounded in
+$L^{3/2}(\geR)$, so they converge in $L^1$.
+
+The examples satisfy \eqref{ge:eq:S}: the functions $1,e^{c_1u},\dots,e^{c_du}$ are
+linearly independent on every interval, and a rounded history has
+countably many values.
+\end{proof}
+
+For nested grids and $\delta=2^{-m}$ the fields of (ii) increase to
+$\FQ_t$. So there is an equilibrium for records arbitrarily close to the
+full one. In example (ii) the price is a function
+$P(t,c,Q_t)$ of time, the rounded history and the current flow.
+
+\subsection{Exact values at grid dates}\label{ge:sec:grid}
+
+Let $0=t_0<t_1<\dots<t_N=H$, $N\ge2$, and let the \emph{exact grid record} be
+$r_t=(Q_{t_1},\dots,Q_{t_k},Q_t)$ for $t\in I_k=(t_k,t_{k+1}]$. A stored
+value does not satisfy \eqref{ge:eq:S}: once it is stored the noise no longer
+moves it, and the trader can condition on its finest digits.
+
+\begin{proposition}[the price is not weakly continuous]\label{ge:prop:fail}
+Let $\Sigma>0$. For the exact grid record, and for the full record, there are
+$n^j\to n$ weakly in $\geA$ whose Bayesian prices converge weakly, but
+not to the Bayesian price of $n$.
+\end{proposition}
+
+\begin{proof}
+Let $\chi_j=\geone\{Q_{t_1}/\delta_j\bmod1<\tfrac12\}$, $\delta_j\to0$, and
+let the trader be silent up to $t_1$ and then, on $\{\chi_j=1\}$ only, trade
+at the rate $b=M\operatorname{sign}(\mu_{t_1}-\E\mu_{t_1})$. Let $\Lambda^b$
+be the density of the rate $b\geone\{t>t_1\}$. Then
+$\Lambda^j=1+\chi_j(\Lambda^b-1)$. By the Riemann--Lebesgue lemma
+$\chi_j\to\tfrac12$ weakly also after multiplication by any fixed
+integrable variable, so $n^j\to n=\tfrac12b\Lambda^b\geone\{t>t_1\}$ weakly,
+with density $\Lambda=\tfrac12(1+\Lambda^b)$. Let $m=\E^\geR[\Lambda^b_t\mid\geC_t]$,
+let $p^b$ be the Bayesian price of $\Lambda^b$ and $p^0=\E\mu_t$. The
+prices of $n^j$ are $\chi_jp^b+(1-\chi_j)p^0$ and converge weakly to
+$\tfrac12(p^b+p^0)$. The price of $n$ is $(mp^b+p^0)/(m+1)$. The two differ
+where $m\ne1$ and $p^b\ne p^0$. For the exact grid and $t\in I_1$, by symmetry,
+$m=e^{-M^2(t-t_1)/2\sz^2}\cosh(M(Q_t-Q_{t_1})/\sz^2)$, and $p^b-p^0$ is a positive
+multiple of $\tanh(M(Q_t-Q_{t_1})/\sz^2)$, so this is almost everywhere. For
+the full record $m$ and $p^b$ are the same functions of $Q_t-Q_{t_1}$,
+because $b$ is constant in time.
+\end{proof}
+
+So the graph argument of Theorem~\ref{ge:thm:gen} is not available. The
+phenomenon is that of dynamic games with almost perfect information, in
+which equilibria may converge to a profile that can only be played with a
+public lottery \citep{harrisrenyrobson1995}; for conditions under which
+the lottery can be dispensed with there, see \citet{barelliduggan2021}.
+In the \emph{exact grid record with lotteries} a variable $U_k$, uniform on
+$[0,1]$ and independent of $\mu$, of $B$ and of everything before, is announced
+to all at $t_k$, $1\le k<N$, and
+$r_t=(Q_{t_1},U_1,\dots,Q_{t_k},U_k,Q_t)$ on $I_k$.
+
+\begin{theorem}[exact grid with lotteries]\label{ge:thm:lot}
+Let $\Sigma>0$. For the exact grid record with lotteries an equilibrium
+with $|x|\le M$ exists. On $I_k$ its rate depends on $r_{t_k}$, on $U_k$, and on
+$\mu$ and $Q-Q_{t_k}$ since $t_k$.
+\end{theorem}
+
+The proof solves the game backwards in the public belief. Let $\gamma_k$
+be the law of $\mu_{t_k}$ and let $\mathcal L_k$ be the set of probability
+densities $\ell$ with respect to $\gamma_k$ with
+$\|\ell\|=\int(1+|m|)\ell(m)\gamma_k(dm)<\infty$, with this norm. Consider the period
+$I_k$ alone, started from $\mu_{t_k}\sim\gamma_k$ under $\geR$, with flow
+$b_t=Q_t-Q_{t_k}$, density $\Lambda$ equal to one at $t_k$ and strategy set
+$\geA_k$. For a belief $\ell$ at $t_k$ and $n\in\geA_k$ let
+\begin{align*}
+ \mathsf p[\ell,n]_t&=\E^\geR[\ell(\mu_{t_k})\Lambda_t\mu_t\mid b_t]\,/\,\E^\geR[\ell(\mu_{t_k})\Lambda_t\mid b_t],\\
+ \ell^+[\ell,n](y)(m)&=\frac{\E^\geR[\ell(\mu_{t_k})\Lambda_{t_{k+1}}\mid\mu_{t_{k+1}}=m,\ b_{t_{k+1}}=y]}
+ {\E^\geR[\ell(\mu_{t_k})\Lambda_{t_{k+1}}\mid b_{t_{k+1}}=y]}
+\end{align*}
+be the price and the belief handed on.
+
+\begin{lemma}[one period]\label{ge:lem:one}
+Let $\Sigma>0$.
+\begin{enumerate}[label=(\roman*)]
+\item $|\mathsf p[\ell,n]_t|\le Ce^{C|b_t|}\|\ell\|$ and $\|\ell^+[\ell,n](y)\|\le Ce^{C|y|}\|\ell\|$.
+\item If $\ell^j\to\ell$ in $\mathcal L_k$ and $n^j\to n$ weakly in $\geA_k$, then
+$\mathsf p[\ell^j,n^j]\to\mathsf p[\ell,n]$ in $L^2(dt\otimes\geR)$ and
+$\ell^+[\ell^j,n^j](b_{t_{k+1}})\to\ell^+[\ell,n](b_{t_{k+1}})$ in $\mathcal L_{k+1}$ in
+probability.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $\tau=t-t_k$. We claim that for every real $q$
+\begin{equation}\label{ge:eq:bridge}
+ \E^\geR[\Lambda_t^q\mid\mu,\ b_t=y]\le C_qe^{C_q|y|}.
+\end{equation}
+Given $\mu$ and $b_t=y$ the flow $b$ is a Brownian bridge,
+$db_s=(y-b_s)(t-s)^{-1}ds+\sz d\beta^\circ_s$, with $\beta^\circ$ a
+Brownian motion in the enlarged filtration, and
+$|y-b_s|/(t-s)\le|y|/\tau+\sz|G_s|/(t-s)$ with a standard bridge $G$ that ends at
+time $t$. So
+$|\int x\,db-\sz\int x\,d\beta^\circ|\le M|y|+M\sz\int|G_s|(t-s)^{-1}ds$.
+The variables $G_s(t-s)^{-1/2}$ are Gaussian with variance at most one
+and $\int_{t_k}^t(t-s)^{-1/2}ds=2\sqrt\tau$, so by Jensen's inequality the last
+integral has exponential moments of all orders, bounded for
+$\tau\le H$. Since $x$ is bounded, the stochastic integral has them
+too, which proves \eqref{ge:eq:bridge}. Given $\mu_{t_k}=m$ and
+$b_t=y$, \eqref{ge:eq:bridge} with $q=2$ and the Cauchy--Schwarz inequality give
+$\E^\geR[\Lambda_t|\mu_t|\mid m,y]\le Ce^{C|y|}(1+|m|)$, and with $q=-1$ and Jensen's
+inequality $\E^\geR[\Lambda_t\mid m,y]\ge C^{-1}e^{-C|y|}$. Integrate
+against $\ell\,d\gamma_k$ and divide.
+
+(ii) Since $\E^\geR[\Lambda_t(1+|\mu_t|)\mid\mu_{t_k}]\le C(1+|\mu_{t_k}|)$,
+replacing $\ell^j$ by $\ell$, and then $\ell$ by $\ell\wedge K$, changes the
+numerators and denominators by little in $L^1(\geR)$, uniformly in $j$. For a bounded
+$\ell$ the proof of Theorem~\ref{ge:thm:rec} applies: for $s<t$ the
+increment $b_t-b_s$ has a bounded density given $\geH_s$, and so has the
+pair $(b_t-b_s,\ \mu_t-e^{-a(t-s)}\mu_s)$ because $\Sigma>0$; the conditional expectations
+of $\ell\Lambda^j_s\mu^i_t$ converge pointwise as scalar products of $\Lambda_s^j$ with
+fixed elements of $L^2$. With the weight $1+|m|$ the numerators of
+$\ell^+$ are bounded in $L^{3/2}$, so they converge in the $L^1$ space with that weight.
+The denominators converge to positive limits. The $L^2$ convergence of prices
+follows from (i), as $e^{C|b_t|}$ has all moments.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ge:thm:lot}]
+\emph{Continuation values.} Let $\mathcal W_k$ be the set of functions
+$w\ge0$ on $\Rr$ with Lipschitz constant $M(H-t_k)$, with locally uniform
+convergence. We construct for $k=N,\dots,1$ a correspondence
+$\mathcal V_k$ from $\mathcal L_k$ to $\mathcal W_k$ with nonempty convex
+compact values and closed graph, and
+\begin{equation}\label{ge:eq:Vb}
+ w(m)\le C_k(1+|m|)\|\ell\|\qquad(w\in\mathcal V_k(\ell)).
+\end{equation}
+Let $\mathcal V_N=\{0\}$. Given $\mathcal V_{k+1}$ and $\ell\in\mathcal L_k$,
+$0\le k<N$, a \emph{stage equilibrium at $\ell$} is a pair $(n,w)$, where $n\in\geA_k$, $w$ is
+measurable, $w(y,\cdot)\in\mathcal V_{k+1}(\ell^+[\ell,n](y))$ for almost every
+$y$, and $n$ maximises over $\geA_k$
+\[
+ J_k(n';p,w)=\E^\geR\Bigl[\int_{I_k}\bigl(n'(\mu-p)-\vk|n'|\bigr)dt
+ +\Lambda'_{t_{k+1}}w\bigl(b_{t_{k+1}},\mu_{t_{k+1}}\bigr)\Bigr],\qquad p=\mathsf p[\ell,n].
+\]
+
+\emph{A stage equilibrium exists.} By (i) of the lemma and
+\eqref{ge:eq:Vb} all admissible $w$ lie in the set $\mathcal X$ of
+measurable $w$ with $w(y,\cdot)\in\mathcal W_{k+1}$ and
+$w(y,m)\le Ce^{C|y|}(1+|m|)\|\ell\|$. It is convex and weakly compact in $L^2$ of the
+$\geR$-law of $(b_{t_{k+1}},\mu_{t_{k+1}})$. On $\geA_k\times\mathcal X$ let
+$\Phi(n,w)$ be the set of $(\bar n,\bar w)$ such that $\bar n$ maximises
+$J_k(\cdot\,;\mathsf p[\ell,n],w)$ and
+$\bar w(y,\cdot)\in\mathcal V_{k+1}(\ell^+[\ell,n](y))$ almost everywhere. The
+values are convex and, by measurable selection, nonempty. For the closed graph let
+$(n^j,w^j)\to(n,w)$ and $(\bar n^j,\bar w^j)\to(\bar n,\bar w)$ weakly.
+Prices converge strongly. The terminal term is the scalar product of
+$w^j$ with $\E^\geR[\bar\Lambda^j_{t_{k+1}}\mid b_{t_{k+1}},\mu_{t_{k+1}}]$, which
+converges strongly in $L^2$ by the proof of Lemma~\ref{ge:lem:one}(ii).
+So $\bar n$ is optimal, as in Theorem~\ref{ge:thm:gen}. Along a subsequence
+$\ell^+[\ell,n^j](y)\to\ell^+[\ell,n](y)$ for almost every $y$, and convex
+combinations of the tails of $(\bar w^j)$ converge almost everywhere to
+$\bar w$. As $\mathcal V_{k+1}$ has closed graph, locally bounded
+compact values and convex values,
+$\bar w(y,\cdot)\in\mathcal V_{k+1}(\ell^+[\ell,n](y))$. The fixed point theorem gives a stage
+equilibrium.
+
+\emph{Its value.} Let $v(m)$ be the supremum of the payoff of type $\mu_{t_k}=m$ in the
+stage problem. An optimal $n$ is optimal for almost every type. By staying silent $v\ge0$. Type $m'$ can copy the
+strategy of type $m$ as a function of $(W,b)$; the two fundamentals differ by
+$e^{-a(t-t_k)}(m'-m)$, so $v$ has Lipschitz constant
+$M(t_{k+1}-t_k)+M(H-t_{k+1})$. The bound \eqref{ge:eq:Vb} for $v$ follows from
+(i) of the lemma. Let $\mathcal V^0_k(\ell)$ be the set of these $v$. It is relatively
+compact by \eqref{ge:eq:Vb} and the theorem of Arzel\`a and Ascoli. Its graph
+is closed: if $\ell^j\to\ell$ and $(n^j,w^j)$ are stage equilibria at $\ell^j$ with
+values $v^j\to v$, then along a subsequence $(n^j,w^j)\to(n,w)$, and the
+closing argument shows that $(n,w)$ is a stage equilibrium at $\ell$. For
+bounded $\varphi\ge0$ the number $\int\varphi v^jd\gamma_k$ is the maximum of the payoff
+weighted by $\varphi(\mu_{t_k})$; upper semicontinuity along $n^j$ and convergence along
+the fixed competitor $n$ show that it tends to $\int\varphi v_{(n,w)}d\gamma_k$. So
+$v=v_{(n,w)}$, since $\gamma_k$ has full support for $k\ge1$. Let
+$\mathcal V_k(\ell)$ be the closed convex hull of $\mathcal V_k^0(\ell)$. Each of its
+elements is the mean of a probability on the compact set
+$\mathcal V^0_k(\ell)$, and weak limits of such probabilities are carried
+by the limit set, so $\mathcal V_k$ has closed graph.
+
+\emph{Assembly.} Start with a stage equilibrium for $k=0$ and $\ell=1$.
+At $t_k$, $k\ge1$, given the public history, the belief $\ell_k$ and the
+promised value $w_k\in\mathcal V_k(\ell_k)$, use $U_k$ to draw a
+stage equilibrium at $\ell_k$ whose value has mean $w_k$. The set of stage equilibria with
+their values is closed, so the probability and its realisation by a uniform
+variable can be chosen measurably in $(\ell_k,w_k)$. This defines a strategy. By the
+Markov property of $\mu$ and the independence of $\mu$ and $(Q,U)$ under $\geR$,
+\[
+ \ell_{k}(m)=\E^\geR[\Lambda_{t_k}\mid\mu_{t_k}=m,\ r_{t_k}]/\E^\geR[\Lambda_{t_k}\mid r_{t_k}]
+\]
+by induction, and $\mathsf p[\ell_k,n]$ is the Bayesian price on $I_k$.
+
+\emph{Optimality.} Under any strategy with $|x|\le M$ the public
+histories have a law equivalent to that under $\geR$, so the beliefs and
+promises are defined almost surely. Backward induction over $k$ gives that
+after the lottery at $t_k$ the largest continuation payoff of the trader
+is $v(\mu_{t_k})$ for the drawn stage equilibrium: the largest payoff from
+$t_{k+1}$ on, before $U_{k+1}$ is seen, is $w(b_{t_{k+1}},\mu_{t_{k+1}})$. The
+strategy attains these values. Strategies on larger spaces are covered by
+projection as in Lemma~\ref{ge:lem:coord}(iii).
+\end{proof}
+
+The lottery is needed only to make the set of continuation values convex.
+It can be replaced by the fine digits of the stored flow, at an
+arbitrarily small loss.
+
+\begin{theorem}[exact grid without lotteries]\label{ge:thm:grideps}
+Let $\Sigma>0$. For the exact grid record and every $\varepsilon>0$ there is a
+strategy $x$, $|x|\le M$, such that no strategy with rate bounded by $M$ earns
+more than $J_H(x;\mathfrak p)+\varepsilon$ against the exact Bayesian price rule
+$\mathfrak p$ of $x$.
+\end{theorem}
+
+\begin{proof}
+Take the equilibrium of Theorem~\ref{ge:thm:lot} and replace $U_k$ by
+$U_k^\delta=(Q_{t_k}/\delta+\theta_k)\bmod1$ with constants $\theta_k$. Under $\geR$, for
+almost every $\theta$ all almost sure identities survive the substitution, by
+Fubini's theorem. The recursion for the beliefs uses only the realised
+value of the lottery, so beliefs and prices are the old ones evaluated at
+$U^\delta$, and they are exactly Bayesian for the exact grid record. Let
+$V_k(\cdot,U_k,\mu_{t_k})$ be the value after the lottery and $w_k$ its mean over $U_k$,
+both functions of the public history, and
+$\Delta_k=V_k(\cdot,U^\delta_k,\mu_{t_k})-w_k(\cdot,\mu_{t_k})$. In each period a
+strategy earns, including the promise $w_{k+1}$, at most $V_k$, with equality for $x$. Summation gives
+for every strategy $x'$ with density $\Lambda'$
+\[
+ J_H(x')\le V_0+\sum_{k=1}^{N-1}\E^\geR[\Lambda'_{t_k}\Delta_k],
+\]
+with equality for $x$, where $V_0$ is the equilibrium payoff in the game
+with lotteries. So the gain of a deviation is at most
+$2\sum_k\sup_{\Lambda'}|\E^\geR[\Lambda'_{t_k}\Delta_k]|$, and it remains to show that for suitable
+$\theta$ this tends to zero as $\delta\to0$.
+
+As a function $D(h,q,u,m)$ of the earlier public history, $q=Q_{t_k}$, the lottery and the
+fundamental, $D=V_k-w_k$ is square integrable for the law with independent uniform
+lotteries, and its mean over $u$ vanishes. Approximate it there in $L^2$ by a
+bounded continuous $\tilde D$ of compact support in $(h,q,m)$, also with mean zero in
+$u$. The average over $\theta$ of the squared $L^2(\geR)$ error with $U^\delta$ in place of $U$ is
+the error with $U$. So for each $\delta$ there is $\theta$ outside the exceptional null set for which the sum over $k$ of the squared errors is at most twice its mean. For $\tilde D$ replace $\Lambda'_{t_k}$ by
+$\Lambda'_s$, $s<t_k$, with an error $C\sqrt{t_k-s}$. Given
+$\sigma(\mu)\vee\FQ_s$ the variable $Q_{t_k}$ has a density whose $L^1$ modulus
+of continuity depends only on $t_k-s$. On an interval of
+length $\delta$ in $q$ the function $\tilde D(h,q,(q/\delta+\theta_k)\bmod1,m)$ has
+an integral $o(\delta)$ uniformly, since $\tilde D$ is uniformly continuous and has mean zero in
+$u$. So its conditional expectation given $\sigma(\mu)\vee\FQ_s$ tends to
+zero uniformly, and the bound does not involve $\Lambda'$.
+\end{proof}
+
+\subsection{The full record: a relaxed market}\label{ge:sec:full}
+
+Under the full record the past can be read to the last digit at every
+date. Orders may then oscillate, ever faster, with a public phase, and
+the impact of flow on price may oscillate with the same phase. In the limit the
+flow in one phase and the flow in another are different public signals. We
+describe this limit by labels.
+
+Let $\geph$ be the set of measurable functions $a:\Rr\to[-M,M]$ modulo null
+sets with the weak-$*$ topology of $L^\infty(\Rr)$. It is compact and metrisable. A label
+$a\in\geph$ is an order schedule: type $m$ trades at the rate $a(m)$. Here and below $a(m)$ is the version $\limsup_jj\int_m^{m+1/j}a(m')\,dm'$, which is jointly
+measurable in $(a,m)$.
+
+\begin{definition}[relaxed market]\label{ge:def:relax}
+A \emph{public noise} is a filtration $\geF$ on a space with probability $\geR$, an $\geF$-predictable
+process $q_t$ of probabilities on $\geph$, and a continuous orthogonal
+martingale measure $\mathcal M$ on $[0,H]\times\geph$ for $\geF$ with intensity $q_t(da)dt$
+\citep{elkarouimeleard1990}, all independent of $\mu$. The flow is
+$Q_t=\sz\mathcal M([0,t]\times\geph)$, a Brownian motion times $\sz$. Let
+$\mathbb G_t=\geF_t\vee\sigma(\mu_s:s\le t)$. A relaxed strategy is a
+$\mathbb G$-predictable $x(t,a)$ with $|x|\le M$. Its law is
+$\Lambda_H\geR$ with
+\[
+ \Lambda=\mathcal E\Bigl(\sz^{-1}\int\!\!\int x(s,a)\,\mathcal M(ds,da)\Bigr),
+\]
+so the flow has the rate $\int x(t,a)q_t(da)$, and against an $\geF$-adapted price $p$ its payoff is
+\[
+ J(x;p)=\E^\geR\int_0^H\!\!\int\Lambda_t\bigl(x(t,a)(\mu_t-p_t)-\vk|x(t,a)|\bigr)q_t(da)\,dt .
+\]
+A relaxed equilibrium is a public noise and a relaxed strategy $x$ that maximises
+$J(\cdot\,;p)$ over relaxed strategies, where $p_t=\E[\mu_t\mid\geF_t]$ under $\Lambda_H\geR$.
+\end{definition}
+
+If $q_t$ is a point mass for almost every $t$ and $\geF$ is the filtration
+of $Q$, this is the original game with the full record. If $q_t$ is a
+point mass and $\geF$ is larger, it is the original game with additional
+public lotteries.
+
+\begin{theorem}[relaxed equilibrium for the full record]\label{ge:thm:relax}
+Let $\Sigma>0$. For every $M<\infty$ there is a relaxed equilibrium in which $\geF$ is generated by
+$(q,\mathcal M)$ and the trader of type $\mu_t$ follows the labels, $x^*(t,a)=a(\mu_t)$.
+\end{theorem}
+
+\emph{In plain words.} Let the order rate have a ceiling and let the market see the whole flow. The theorem gives an equilibrium in a changed market. There the flow comes in several labelled streams, and everybody sees the labels. A label is a rule that says how fast each type of trader trades in this stream, and in equilibrium every type does what the label says. The labels stand for orders that change direction ever faster in a publicly known rhythm: in the limit such a rhythm is invisible in the total flow, but the public has used it. If there is only one label at each time and no other public signal, this is an equilibrium of the original market. Whether that can be achieved is open.
+
+The proof passes to the limit in games with coin-tossing noise. For these
+existence is elementary, and full observation of the flow is a finite record.
+
+\begin{lemma}[binomial games]\label{ge:lem:bin}
+Let $h=H/N$ with $M\sqrt h<\sz$, let $\xi_1,\dots,\xi_N$ be independent signs with
+probability $\tfrac12$ under $\geR$, independent of $\mu$, and
+$\mu_k=\mu_{kh}$. A strategy is a sequence $x_k\in[-M,M]$, $0\le k<N$, of functions of
+$(\mu_0,\dots,\mu_k,\xi_1,\dots,\xi_k)$, with density
+$\Lambda_{k+1}=\Lambda_k(1+\sz^{-1}\sqrt h\,x_k\xi_{k+1})$. The flow increments
+$\sz\sqrt h\,\xi_{k+1}$ then have conditional mean $x_kh$. The market maker sees
+$\xi_1,\dots,\xi_k$ and sets $p_k=\E[\mu_k\mid\xi_1,\dots,\xi_k]$. The game with payoff
+$h\,\E\sum_k(x_k(\mu_k-p_k)-\vk|x_k|)$ has an equilibrium with
+$x_k=a_k(\mu_k)$, where $a_k\in\geph$ depends on $\xi_1,\dots,\xi_k$ only.
+\end{lemma}
+
+\begin{proof}
+With $n_k=\Lambda_kx_k$ the density is linear in $n$, and the pairs form a
+convex weakly compact set as before. The record is finite, so
+prices are continuous in the weak topology, and the proof of Theorem~\ref{ge:thm:gen} applies.
+Given an equilibrium, put $\ell_k=\E^\geR[\Lambda_k\mid\mu_k,\xi_1,\dots,\xi_k]$ and
+$a_k(\mu_k)=\E^\geR[n_k\mid\mu_k,\xi_1,\dots,\xi_k]/\ell_k$. By the Markov
+property and induction the strategy $a_k(\mu_k)$ has the same $\ell_k$, hence the
+same prices, and by Jensen's inequality at least the same payoff. (For $k=0$ and constant $\mu_0$ the
+function $a_0$ is a number.)
+\end{proof}
+
+Write the noise of the $N$th game in the form of Definition~\ref{ge:def:relax}:
+$q^N_t$ is the point mass at $a_k$ for $t\in[kh,(k+1)h)$ and
+$\mathcal M^N_t(f)=\sqrt h\sum_{(k+1)h\le t}f(a_k)\xi_{k+1}$ for $f\in C(\geph)$. We say that
+$(q^N,\mathcal M^N)\to(q,\mathcal M)$ in law if for all $f_1,\dots,f_r\in C(\geph)$ the
+processes $\mathcal M^N(f_i)$ and $\int_0^\cdot\!\int f_i\,dq^N_sds$ converge
+jointly in law, uniformly in time. For bounded or linearly growing measurable $g$ let
+\[
+ \psi_t(g)=\E^\geR[\Lambda_tg(\mu_t)\mid\geF_H]
+\]
+be the unnormalised public expectation when the trader follows the labels, so that
+$p_t=\psi_t(\mathrm{id})/\psi_t(1)$.
+
+\begin{lemma}[continuity of the filter]\label{ge:lem:chaos}
+Let $\Sigma>0$, let $\gamma_t$ be the law of $\mu_t$, with norm $\|\cdot\|$ on $L^2(\gamma_t)$, and let
+$v_t(m)=\E^\geR[\Lambda_t\mid\mu_t=m,\ \geF_H]$ when the trader follows the labels, so that
+$\psi_t(g)=\int gv_t\,d\gamma_t$. For $s<t$ let $T_{s,t}w(m)=\E[w(\mu_s)\mid\mu_t=m]$.
+\begin{enumerate}[label=(\roman*)]
+\item $v_t=\sum_{j\ge0}v^{(j)}_t$ with $v^{(0)}=1$,
+\begin{equation}\label{ge:eq:chaos}
+ v^{(j)}_t=\sz^{-1}\int_0^t\!\int T_{s,t}\bigl(a\,v^{(j-1)}_s\bigr)\,\mathcal M(ds,da),\qquad
+ \E^\geR\|v^{(j)}_t\|^2\le\frac{(M^2t/\sz^2)^j}{j!}.
+\end{equation}
+\item For every $\delta>0$ there are a partition of $[0,H]$ into finitely many cells, finitely many functions
+$f\in C(\geph)$, functions $h_i(t,m)$, $i\le n$, of polynomial growth in $m$ and continuous in $t>0$ in mean square, and polynomials $P_{i,I}$ such that for every public noise
+\[
+ \tilde v_t=\sum_ic_i(t)\,h_i(t,\cdot),\qquad c_i(t)=P_{i,I}\ \text{ for $t$ in the cell $I$,}
+\]
+evaluated at the increments of the $\mathcal M(f)$ over the cells before $I$, satisfies
+$\sup_{t\le H}\E^\geR\|v_t-\tilde v_t\|^2\le\delta$. The same $\tilde v$ serves the binomial games for all large $N$.
+\item If $(q^N,\mathcal M^N)\to(q,\mathcal M)$ in law, for binomial games or for public noises, then $\psi^N_t(g)\to\psi_t(g)$ in law, jointly for finitely
+many $t$ and $g\in L^2(\gamma_t)$, jointly with $(q^N,\mathcal M^N)$ and with any further variables that converge jointly with $(q^N,\mathcal M^N)$.
+\item Let $\phi:\geph\to\geph$ be Borel and let $v^\phi$ be the filter when the trader follows $\phi(a)$ instead
+of $a$ in the same public noise. If the distance of $a$ and $\phi(a)$ is at most $\eta$ for all $a$, then
+$\sup_t\E^\geR\|v_t-v_t^\phi\|^2$ tends to zero as $\eta\to0$, uniformly over all public noises.
+\item $\E^\geR|\psi_t(g)-\psi_{t'}(g)|^2$, for continuous $g$ of polynomial growth, and $\E^\geR|p_t-p_{t'}|^2$ tend to zero as
+$|t-t'|\to0$, uniformly over all public noises, and for the binomial games as $|t-t'|+1/N\to0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Condition $\Lambda_t=1+\sz^{-1}\int_0^t\!\int\Lambda_sa(\mu_s)\,\mathcal M(ds,da)$ on $\mu_t$ and on the public noise, which is independent of
+$\mu$. Given $\mu_s$, the variable $\mu_t$ is independent of $\mu$ before $s$, so
+\[
+ v_t=1+\sz^{-1}\int_0^t\!\int T_{s,t}(a\,v_s)\,\mathcal M(ds,da) .
+\]
+Iterate. In the binomial game the same holds with sums over grid dates. For all estimates we use the following isometry. Let $A_{s,a}$ be
+non-random operators from $L^2(\gamma_s)$ to $L^2(\gamma_t)$ and $X$ a predictable process with $X_s\in L^2(\gamma_s)$. Then
+\begin{equation}\label{ge:eq:opiso}
+ \E^\geR\Bigl\|\int_0^t\!\int A_{s,a}X_s\,\mathcal M(ds,da)\Bigr\|^2
+ =\E^\geR\int_0^t\!\int\|A_{s,a}X_s\|^2q_s(da)\,ds
+ \le\int_0^t\sup_a\|A_{s,a}\|^2\,\E^\geR\|X_s\|^2ds ,
+\end{equation}
+however the labels depend on the past. The operator $T_{s,t}$ is a contraction and multiplication by $a$ has norm at most $M$, which gives the
+bound in (i).
+
+(ii) A uniform approximation of the kernels $\E[a_1(\mu_{s_1})\cdots a_j(\mu_{s_j})g(\mu_t)]$ would not be enough, because $a_2$ may depend on the noise before
+$s_2$: the iterated integral of a uniformly small function of $(s_1,a_1,s_2,a_2)$ need not be small. We approximate the operators instead. By (i) the series may be cut at a fixed $j$. For
+$0<s<t$ the pair $(\mu_s,\mu_t)$ is Gaussian with a correlation $r(s,t)\in(0,1)$ that is continuous. With the normalised Hermite polynomials
+$h_i(t,\cdot)$ of $\gamma_t$, $T_{s,t}h_i(s,\cdot)=r(s,t)^ih_i(t,\cdot)$. Take cells of length at most $\eta$. For $s$ in a cell $I$ and $t$ in a cell $I'$ put
+\[
+ \tilde T_{s,t}w=\sum_{i<n}r_{I,I'}^{\,i}\Bigl(\int h_i(s,\cdot)w\,d\gamma_s\Bigr)h_i(t,\cdot)
+\]
+if $I$ is not the first cell and $I'$ comes after $I$ and is not its neighbour, where $r_{I,I'}$ is the value of $r$ at the left ends, and $\tilde T_{s,t}=0$ otherwise. All $\tilde T_{s,t}$
+are contractions. For fixed $\eta$ the correlations of the first kind are bounded below one, by a margin that is fixed before $n$ is chosen. So for $n$ large, and after a refinement of the cells, $\|T_{s,t}-\tilde T_{s,t}\|$ is uniformly small there. The excluded pairs $(s,t)$ are those
+of the first partition, also after the refinement; in particular $\tilde T_{s,t}=0$ when $s$ and $t$ lie in one cell. For given $t$ the remaining $s$ have measure at most $4\eta$. If $\tilde v^{(j)}$ is defined by
+\eqref{ge:eq:chaos} with $\tilde T$, then
+\[
+ v^{(j)}_t-\tilde v^{(j)}_t=\sz^{-1}\int\!\!\int(T-\tilde T)_{s,t}(a\,v^{(j-1)}_s)\,d\mathcal M
+ +\sz^{-1}\int\!\!\int\tilde T_{s,t}\bigl(a\,(v^{(j-1)}_s-\tilde v^{(j-1)}_s)\bigr)\,d\mathcal M ,
+\]
+and \eqref{ge:eq:opiso} and induction over $j$ show that the difference is small, uniformly in $t$ and in the noise. In
+$\tilde v^{(j)}$ the labels enter only through
+\[
+ f_{ii'}(s,a)=\int a\,h_i(s,\cdot)h_{i'}(s,\cdot)\,d\gamma_s,\qquad i,i'<n .
+\]
+On $s\ge\eta$ these are continuous in $s$, uniformly in $a$, because $h_ih_{i'}$ times the density of $\gamma_s$ moves continuously in $L^1(\Rr)$,
+and they are continuous in $a$ by the definition of the topology. Replace $s$ in them by the left end of its cell. This changes the $n\times n$ matrices, hence the
+operators, by little uniformly in $a$, and \eqref{ge:eq:opiso} applies again. By induction the coefficients of $\tilde v^{(j)}_t$ in the $h_i(t,\cdot)$ are constant in $t$
+on each cell, and they are sums of products of increments $\mathcal M(f)(I_1)\cdots\mathcal M(f')(I_j)$ with $I_1<\dots<I_j$. In the binomial game the same
+computation holds with $s,t$ rounded down to multiples of $h$, up to an error that vanishes with $h$.
+
+(iii) By (ii), $\psi_t(g)=\int gv_td\gamma_t$ is in $L^2(\geR)$ close to $\int g\tilde v_td\gamma_t$, uniformly in $N$, and this is a
+fixed continuous functional of the processes that converge.
+
+(iv) In the construction of (ii) for the followers of $\phi(a)$ the integrators are $\mathcal M(f_{ii'}(s,\phi(\cdot)))$. For fixed $\delta$, $n$ and cells,
+$|f_{ii'}(s,a)-f_{ii'}(s,\phi(a))|$ is small, uniformly in $a$ and in the finitely many dates $s$, if $\eta$ is small. By \eqref{ge:eq:opiso} the two approximations are
+then close, uniformly over the noises.
+
+(v) For public noises $\E|\Lambda_t-\Lambda_{t'}|^4\le C|t-t'|^2$, and for the binomial games, whose densities jump at the grid dates,
+$\E|\Lambda_t-\Lambda_{t'}|^4\le C(|t-t'|+h)^2$, by the Burkholder--Davis--Gundy inequality. With the fourth moments of $g(\mu_t)$, the mean-square continuity of
+$g(\mu_t)$ and the moments of $\Lambda$ this gives the first claim. The second follows with the moments of $1/\psi_t(1)$, bounded
+as in Lemma~\ref{ge:lem:coord}(iv); for the binomial games this holds for large $N$, when $M\sqrt h/\sz$ is bounded away from one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ge:thm:relax}]
+\emph{Limit.} Take equilibria of the binomial games. For a countable dense set of $f$
+the processes $\mathcal M^N(f)$ are martingales with jumps $O(\sqrt h)$ and
+brackets $\int\!\int f^2dq^Nds$, which are Lipschitz in time. So the laws are tight, and along a
+subsequence $(q^N,\mathcal M^N)\to(q,\mathcal M)$ in law. The limits of $\mathcal M^N(f)$ are continuous martingales
+for the filtration $\geF$ generated by the limit, with brackets $\int\!\int f_if_jdq\,ds$, so $\mathcal M$ is a
+martingale measure with intensity $q$. Independence of $\mu$ is
+preserved. Let $x^*(t,a)=a(\mu_t)$. Its Bayesian price given $\geF_t$ is
+$p_t=\psi_t(\mathrm{id})/\psi_t(1)$ by independence of $\mu$ and the public noise. By
+Lemma~\ref{ge:lem:chaos} the prices $p^N_t$ converge to $p_t$ in law, jointly with
+the noise.
+
+\emph{Payoff of the followers.} We show
+$J(x^*;p)\ge\limsup_NJ^N$, where $J^N$ is the equilibrium payoff in the $N$th
+game, up to $o(1)$ equal to
+\[
+ \E^\geR\int_0^H\!\!\int\bigl(\psi^N_t(a\,\mathrm{id})-p^N_t\psi^N_t(a)-\vk\psi^N_t(|a|)\bigr)q^N_t(da)\,dt .
+\]
+Here $\psi_t^N(ag)=\int a\,g\,v_t^N\,d\gamma_t$, and $|\int a\,g\,w\,d\gamma_t|\le M\|g\|\,\|w\|$ for every label $a$, also for one that
+depends on the past noise. So Lemma~\ref{ge:lem:chaos}(ii) approximates $\psi^N_t(ag)$ in $L^2(q^N_t(da)dt\otimes\geR)$, uniformly in $N$, by the finite sums
+$\sum_ic_i(t)\int a\,g\,h_i(t,\cdot)\,d\gamma_t$. The integrals are continuous in $(t,a)$ for $t>0$, and the $c_i(t)$ are polynomials of increments of $\mathcal M^N$ before the cell of $t$.
+Replace $p^N_t$ by its values at finitely many dates, with an error in
+$L^2$ that is small for a fine set of dates and all large $N$, by Lemma~\ref{ge:lem:chaos}(v). What remains are expectations of
+continuous functionals of the converging variables with bounded moments, so the
+first two terms converge. For the cost let $\vartheta_1,\vartheta_2,\dots$ be dense in the unit ball of
+$C_0(\Rr)$. Then $\psi_t(|a|)=\sup_l\max_{i\le l}\psi_t(\vartheta_ia)$, and the term with each finite maximum converges. Indeed, with $\tilde v$ in place of $v$ the maximum is a continuous function $\Psi(c(t),t,a)$ of the finitely
+many coefficients, the date and the label, and $c$ is constant on each cell. On compact sets of $c$ it is uniformly approximated by finite sums of products of functions of $c$ and of
+$(t,a)$, and the $c_i$ have bounded moments. So the cost in the limit is at most the limit inferior of the costs.
+
+\emph{Deviations.} Let $x'$ be a \emph{simple} relaxed strategy: on each of
+finitely many intervals $(s_l,s_{l+1}]$,
+$x'(t,a)=G_l(Y_l,a)$, where $Y_l$ is a finite vector of values of $\mu$, of
+$\mathcal M(f_i)$ and of $\int\!\int f_idq\,ds$ at dates up to $s_l$, and $G_l$ is
+continuous with $|G_l|\le M$. In the $N$th game the trader can use
+$x'^N_k=G_l(Y_l^N,a_k)$, because $a_k$ is known to her at $kh$. The logarithm of
+its density is
+$\sz^{-1}\int\!\int x'^Nd\mathcal M^N-\tfrac12\sz^{-2}\int\!\int(x'^N)^2dq^Ndt+O(\sqrt h)$ in probability, and on each
+interval $G_l$ is approximated uniformly on compact sets by finite sums $\sum_ic_i(Y_l)f_i(a)$. So
+$\Lambda'^N$ converges in law jointly with $(\mu,q^N,\mathcal M^N,p^N)$, and all its moments
+are bounded. Discretising $\Lambda'^N$, $\mu$ and $p^N$ in time as before gives
+$J^N(x'^N;p^N)\to J(x';p)$. Since $J^N\ge J^N(x'^N;p^N)$,
+\[
+ J(x^*;p)\ \ge\ J(x';p)
+\]
+for every simple $x'$. The simple strategies generate the predictable
+$\sigma$-field of $\mathbb G$ on $[0,H]\times\Omega\times\geph$, so every relaxed strategy
+is a limit of simple ones in $L^2(q_t(da)dt\otimes\geR)$, and $J(\cdot\,;p)$ is
+continuous for this convergence among strategies bounded by $M$. Hence $x^*$ is a best reply.
+\end{proof}
+
+\subsection{The full record: approximate equilibria of the original game}
+
+A relaxed market can be imitated in the original one. The labels take turns
+in a fast fixed rotation, and lotteries are read off from fine digits of the flow.
+
+\begin{theorem}[$\varepsilon$-equilibria for the full record]\label{ge:thm:fulleps}
+Let $\Sigma>0$ and let the market maker see the whole past flow. For every $M<\infty$ and
+$\varepsilon>0$ there is a strategy $x$ adapted to $(\mu,Q)$ with $|x|\le M$ such that, against
+its exact Bayesian price rule $\mathfrak p_t(Q)=\E[\mu_t\mid\FQ_t]$,
+\[
+ J_H(x';\mathfrak p)\le J_H(x;\mathfrak p)+\varepsilon
+ \qquad\text{for every strategy with }|x'|\le M .
+\]
+\end{theorem}
+
+\emph{In plain words.} Let the order rate have a ceiling, let the horizon be finite and let the value move. Then for every $\varepsilon>0$ there is a strategy, which depends on $\varepsilon$, such that no other strategy under the same ceiling earns more than $\varepsilon$ in addition, although the market sees the whole
+flow and prices it exactly. The proof starts from an equilibrium of a market in which the flow comes in labelled streams. The streams are then replaced by short time slots, one for each label. The
+public can compute the timetable of the slots from the past flow, and fine digits of the flow supply any random draw it needs. The theorem does not say that these strategies converge as $\varepsilon\to0$, or that a limit is an equilibrium.
+
+\begin{proof}
+Start from the relaxed equilibrium of Theorem~\ref{ge:thm:relax}. The \emph{gain} of a profile is the
+largest payoff against its Bayesian price minus its own. We change the relaxed equilibrium in steps
+that keep the gain below $C\varepsilon$. We use repeatedly that $|J(x';p)-J(x';\tilde p)|\le C\|p-\tilde p\|_{L^2(dt\otimes\geR)}$
+uniformly in $x'$.
+
+\emph{Step 1: finitely many labels.} Divide $\geph$ into finitely many Borel sets
+$A_1,\dots,A_L$ such that for $a\in A_i$ both $a$ and $|a|$ are within $\eta$, in a metric for
+$\geph$, of $a_i$ and $|a_i|$, where $a_i\in A_i$ is fixed. This is possible because $a\mapsto|a|$ is Borel, though not continuous. In the same public noise let the trader
+follow $a_i$ on $A_i$. This is the map $\phi$ of Lemma~\ref{ge:lem:chaos}(iv) with $\phi=a_i$ on $A_i$, so as $\eta\to0$ the filters converge in $L^2$, and by
+the bounds of Lemma~\ref{ge:lem:coord}(iv) so do the prices. Revenue and cost of the followers contain the current label in $\int a\,g\,v_td\gamma_t$ and $\int|a|\,v_td\gamma_t$. With $\tilde v$ in place of $v$ these
+change little when $a$ is replaced by $a_i$ and $|a|$ by $|a_i|$, uniformly on $A_i$ and in $t\ge\eta_0>0$. So the payoff of the
+followers converges.
+For small $\eta$ the gain is at most $\varepsilon$. Let $\rho_i(t)=q_t(A_i)$.
+On an extension of the space by independent noise there are independent Brownian motions
+$Z^1,\dots,Z^L$ with $\mathcal M(dt,A_i)=\sqrt{\rho_i}\,dZ^i$. From now on a market is given by weights
+$\rho$ and $Z$, a filtration $\geF$ for which $Z$ is a Brownian motion, and strategies $x=(x_i)$ with
+\[
+ \Lambda=\mathcal E\Bigl(\sz^{-1}\sum_i\int x_i\sqrt{\rho_i}\,dZ^i\Bigr),\qquad
+ J(x;p)=\E^\geR\int_0^H\Lambda\sum_i\rho_i\bigl(x_i(\mu-p)-\vk|x_i|\bigr)dt ,
+\]
+and the profile is $x_i=a_i(\mu_t)$. Independent noise added to $\geF$ does not
+raise the largest payoff, by projection.
+
+\emph{Step 2: simple weights.} If $\sqrt{\rho^m}\to\sqrt\rho$ in $L^2(dt\otimes\geR)$ with the same $Z$ and $\geF$,
+then by Gronwall's inequality the densities converge in $L^2$ uniformly over all strategies, the prices
+converge in $L^2$, and all payoffs converge uniformly. So we may assume that
+$\rho$ is constant on $[s_k,s_{k+1})$ for a partition $0=s_0<\dots<s_K=H$, equal there to an
+$\geF_{s_k}$-measurable $\rho_k$ with values in a finite set $\mathcal S$ of vectors with positive
+entries, and that $\rho_0$ is not random (the first interval may be taken short).
+
+\emph{Step 3: continuous lotteries.} Let $\kappa_k(Z_{\cdot\wedge s_k},\rho_0,\dots,\rho_{k-1};\cdot)$
+be the conditional law of $\rho_k$ on $\mathcal S$. Consider the market whose public information is $Z$ and
+independent uniform variables $U_k$ announced at $s_k$, and in which $\rho_k$ is drawn from
+$\kappa_k$ by means of $U_k$, dividing $[0,1]$ into intervals in a fixed order. The law of
+$(\mu,Z,\rho)$ is the old one. Every strategy of the new market can be
+copied in the old one with private randomisation that draws $U_k$ from its conditional law given $Z_{\cdot\wedge s_k}$,
+$\rho_0,\dots,\rho_k$ and the earlier draws. Private randomisation is worthless by projection, so the gain has not increased.
+Now replace $\kappa_k$ by kernels that are continuous functions of the values of $Z$ at finitely many
+dates up to $s_k$ and close to $\kappa_k$ in $L^1$. With the same $U_k$ the weights change only on an event of small probability, and Step 2 applies.
+We have a market $\mathsf m$ with $\rho_k=F_k(Z,\rho_0,\dots,\rho_{k-1},U_k)$, $F_k$ almost everywhere continuous, and gain at most
+$C\varepsilon$.
+
+\emph{Step 4: one flow.} In the original game divide each $[s_k,s_{k+1})$ into steps of length of order $1/N$
+and each step into consecutive pieces with lengths proportional to $\rho^N_{k,1},\dots,\rho^N_{k,L}$. Let
+$\iota_t=i$ on the $i$th piece,
+\[
+ Z^{i,N}=\int(\rho^N_i)^{-1/2}\geone\{\iota=i\}\,d\beta,\quad
+ U^N_k=(Q_{s_k}/\delta_N)\bmod1,\quad
+ \rho^N_k=F_k(Z^N,\rho^N_0,\dots,\rho^N_{k-1},U^N_k),
+\]
+with $\delta_N\to0$, and let $x^N_t=a_{\iota_t}(\mu_t)$. All these objects are functions of
+$(\mu,Q)$ up to time $t$. The martingales $Z^{i,N}$ are orthogonal with brackets converging to $t$ uniformly.
+For each $\eta>0$ the law of $U^N_k$ given $\sigma(\mu)\vee\FQ_{s_k-\eta}$ tends to the uniform law, uniformly,
+because $Q_{s_k}$ has a smooth conditional density, and $Z^N$ moves little on $[s_k-\eta,s_k]$. By the martingale central limit theorem and induction
+over $k$, $(\mu,Z^N,U^N,\rho^N)\to(\mu,Z,U,\rho)$ in law, the limit being the noise of
+$\mathsf m$. With $\mathcal M^N_i=\int\geone\{\iota=i\}d\beta$ and labels $a_{\iota_t}$ this is a public noise in the sense of
+Definition~\ref{ge:def:relax}, for the filtration of $Q$, with $q^N_t$ the point mass at $a_{\iota_t}$, and it converges in law to the noise of $\mathsf m$, with $q_t=\sum_i\rho_i(t)\delta_{a_i}$. By
+Lemma~\ref{ge:lem:chaos}(ii) and (iii) the Bayesian prices $p^N$ of $x^N$ given $\FQ_t$ converge in law, jointly at finitely many dates, to the price $p$ of $\mathsf m$. The payoff of the followers
+converges as in the proof of Theorem~\ref{ge:thm:relax}; the cost now converges too, since on the finite set $\{a_1,\dots,a_L\}$ the function $a\mapsto\int|a|h_i(t,\cdot)d\gamma_t$ is continuous. So
+$J_H(x^N;p^N)$ converges to the payoff of the profile in $\mathsf m$.
+
+\emph{Step 5: deviations.} Let $x'^N$ be strategies on $\geH$, $|x'^N|\le M$, that come within $1/N$ of the
+largest payoff against $p^N$, with densities $\Lambda'^N$ and $n^N=\Lambda'^Nx'^N$. Put
+\[
+ X_i^N=\int\geone\{\iota=i\}n^Ndt,\qquad C^N_i=\int\geone\{\iota=i\}|n^N|dt .
+\]
+Together with $\Lambda'^N$ they are tight in $C([0,H])$. Take a joint limit
+$(\mu,Z,U,p,\Lambda',X,C)$ and let $\mathbb G'$ be its filtration, with $U_k$ revealed at $s_k$. Then $Z$ and $W$ are
+$\mathbb G'$-Brownian motions, and $U_k$ is independent of $\sigma(\mu)\vee\mathbb G'_{s_k-}$. Indeed $x'^N$ is adapted to
+$(\mu,Q)$, so up to $s_k-\eta$ the processes $\Lambda'^N,X^N,C^N$ are functions of $\sigma(\mu)\vee\FQ_{s_k-\eta}$, given which $U_k^N$ is nearly uniform; let first $N\to\infty$ and then $\eta\to0$. The prices converge jointly with these processes, and their limit is
+a function of $(Z,U)$, because by Lemma~\ref{ge:lem:chaos}(ii) $\psi^N_t(\mathrm{id})$ and $\psi^N_t(1)$ are, up to an error that is small uniformly in $N$, fixed continuous functionals of the public noise, and the limit of $\psi_t^N(1)$ is positive. From
+$|X^N_i(t)-X_i^N(s)|\le C_i^N(t)-C^N_i(s)\le M\int_s^t\geone\{\iota=i\}\Lambda'^Ndu$ we get
+$X_i=\int n_idt$ with $|n_i|\le M\rho_i\Lambda'$ and $dC_i\ge|n_i|dt$. Passing to the limit in the martingales
+$\Lambda'^N\mathcal M^N_i-\sz^{-1}X_i^N$ and $\Lambda'^NW$ gives
+$\langle\Lambda',\mathcal M_i\rangle=\sz^{-1}X_i$ and $\langle\Lambda',W\rangle=0$. Replacing $\mu-p^N$ by step functions in
+time, with an error that is small in $L^2$ uniformly in $N$,
+\[
+ \lim_NJ_H(x'^N;p^N)\ \le\ \E^\geR\int_0^H\sum_i\bigl(n_i(\mu-p)-\vk|n_i|\bigr)dt .
+\]
+Let $\mathbb G$ be the filtration of $(\mu,Z,U)$, $n^\circ_i=\E^\geR[n_i\mid\mathbb G_t]$ and
+$\Lambda^\circ_t=\E^\geR[\Lambda'_t\mid\mathbb G_t]$. A bounded
+$\mathbb G_t$-measurable $Y$ is the sum of $\E[Y\mid\mu_0]$, of integrals with respect to $W$ and $Z$, and of
+jumps $D_k$ at $s_k$ with $\E[D_k\mid\mathbb G_{s_k-}\vee\sigma(\mu)]=0$. Since $\Lambda'$ is continuous and $U_k$ is independent of
+$\sigma(\mu)\vee\mathbb G'_{s_k-}$, $\E[\Lambda'_{s_k}D_k]=0$. Hence
+\[
+ \Lambda^\circ_t=1+\sz^{-1}\sum_i\int_0^t\rho_i^{-1/2}n_i^\circ\,dZ^i ,
+\]
+as one sees by testing against $Y$. So $x_i=n_i^\circ/(\rho_i\Lambda^\circ)$ is a strategy in $\mathsf m$, bounded by $M$, and by Jensen's
+inequality its payoff is at least the right side above. Therefore the
+limit superior of the largest payoffs against $p^N$ is at most the
+largest payoff in $\mathsf m$, and for large $N$ the gain of $x^N$ is at
+most $C\varepsilon$. Lemma~\ref{ge:lem:coord}(iii) covers strategies on other spaces.
+\end{proof}
+
+\begin{remark}[fine records do not suffice]\label{ge:rem:fine}
+The approximate equilibria do not come from the equilibria of
+Theorem~\ref{ge:thm:rec} for finer and finer records. In such an equilibrium the price uses a rounded history, while
+the trader may condition on digits that the record omits. The conditional mean given the full
+flow can then differ from the price by an amount that we cannot show to vanish as the
+record is refined. The binomial games avoid this because there the whole flow is a finite record. The
+oscillation of Proposition~\ref{ge:prop:fail} is not excluded in Theorem~\ref{ge:thm:fulleps}; it is
+used, and its speed grows as $\varepsilon\to0$.
+\end{remark}
+
+\begin{corollary}[markets with a high ceiling]\label{ge:cor:limit}
+Let $\Sigma>0$, $k>0$ and $4ak\le\Sigma$, where $k$ is the rent, $\vk=\sqrt{2k}$. For every $M_0>0$ there is $\underline V>0$ that depends only on
+$(M_0,H,a,\Sigma,\sz,k)$ and the law of $\mu_0$ such that, for every $M\ge M_0$ and
+$0<\varepsilon\le\frac12\mathfrak F^{H,M_0}$, the game with the full record and the ceiling $M$ has
+$\varepsilon$-equilibria, and each of them has mean error $V_H\ge\underline V$.
+\end{corollary}
+
+\begin{proof}
+Existence is Theorem~\ref{ge:thm:fulleps}. By
+Corollary~\ref{ge:cor:size} $\mathfrak F^{H,M_0}>0$. By Lemma~\ref{ge:lem:coord}(iv) and
+Theorem~\ref{ce:thm:mm}(i) the largest payoff against the price rule of an $\varepsilon$-equilibrium is at least
+$\mathfrak F^{H,M}\ge\mathfrak F^{H,M_0}$, so its own payoff is at least
+$\frac12\mathfrak F^{H,M_0}$. Theorem~\ref{vc:thm:rate}(i), which holds for every profile, bounds the payoff by an
+expression in $V_H$, $H$ and the parameters. Choose there $L=\max\{\ln(\mathrm e+k/V_H),L_0\}$ with $L_0$ so large that the first term is at most
+$\frac14\mathfrak F^{H,M_0}$. The remaining term tends to zero with $V_H$ and does not contain $M$.
+\end{proof}
+
+\subsection{What is missing for an exact equilibrium}\label{ge:sec:missing}
+
+By Definition~\ref{ge:def:relax} an equilibrium of the original game with
+the full record is the same as a relaxed equilibrium in which $q_t$ is a point mass for almost every $t$ and
+the price is adapted to $\FQ$, after projection of the strategy on the filtration of $(\mu,Q)$, which changes neither the price nor optimality. Theorem~\ref{ge:thm:relax} gives neither property. Two things can go wrong
+as $\varepsilon\to0$ in Theorem~\ref{ge:thm:fulleps}.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Splitting.} The labels may keep rotating ever faster, and $q_t$ is not a point mass. Replacing the labels by their
+average $\bar a=\int a\,q_t(da)$ leaves the total rate unchanged but not the news: the
+belief is moved by $\int\psi_t(ag)\,\mathcal M(dt,da)$ and not by $\psi_t(\bar ag)\,dQ_t/\sz$. By Jensen's inequality the squared covariance of the averaged schedule with $\mu$ is, at the same belief, at
+most the average of the squares, so the averaged schedule reveals no more and in general less.
+\item \emph{Lotteries.} Even when $q_t$ is a point mass, $\geF$ may contain public randomness that is not a function of the
+flow.
+\end{enumerate}
+A proof of exact existence would need a purification of both, for example a selection of best replies that depends
+on the public belief in an equicontinuous way. A small strictly convex cost makes the reply to a given price unique, but it does not make beliefs converge strongly, and the
+example of Proposition~\ref{ge:prop:fail} is unaffected by it. We have no example of a ceiling
+game without an exact equilibrium. In the relaxed equilibrium itself both effects may be absent; we do
+not know.
+
+\subsection{The error floor}
+
+\begin{proposition}[error floor under a ceiling]\label{ge:prop:floor}
+Let $|x|\le M$, let the market maker use any record, with or without
+lotteries, and let $v_t=\E(\mu_t-p_t)^2$, $V_H=H^{-1}\int_0^Hv_tdt$ and
+$b=2a+M^2/\sz^2$. Then for all $t\le H$
+\begin{gather}\label{ge:eq:floor}
+ v_t\ \ge\ \frac\Sigma b+\Bigl(\operatorname{Var}\mu_0-\frac\Sigma b\Bigr)e^{-bt},\\
+ \Bigl(\frac{M^2}{\sz^2}+2a\Bigr)V_H+\frac{v_H}H\ \ge\ \Sigma+\frac{\operatorname{Var}\mu_0}H .\notag
+\end{gather}
+This holds for every profile, in equilibrium or not. In particular it holds, with constants independent of the grid, of
+the rounding and of $\varepsilon$, in all equilibria and $\varepsilon$-equilibria above, and also in the relaxed equilibria.
+\end{proposition}
+
+\begin{proof}
+Let $\bar{\mathcal F}_t$ be generated by the whole flow and the lotteries up to $t$,
+$\hat\mu_t=\E[\mu_t\mid\bar{\mathcal F}_t]$ and $\gamma_t=\E(\mu_t-\hat\mu_t)^2$. As $\geC_t\subset\bar{\mathcal F}_t$, $v_t\ge\gamma_t$. A
+lottery is independent of $\mu$ and of the past and does not move $\hat\mu$. The filtering
+equation gives
+\[
+ \gamma_t'=\Sigma-2a\gamma_t-\sz^{-2}\,\E\operatorname{Cov}(x_t,\mu_t\mid\bar{\mathcal F}_t)^2
+ \ge\Sigma-b\gamma_t ,
+\]
+since the squared covariance is at most $M^2\operatorname{Var}(\mu_t\mid\bar{\mathcal F}_t)$. In the
+relaxed market the last term is the integral over $q_t(da)$ of such squares, with
+the same bound. Gronwall's inequality gives the first claim. For the second integrate the
+differential inequality and use $\gamma\le v$ and $\gamma_0=\operatorname{Var}\mu_0$.
+\end{proof}
+
+The floor $\Sigma/b$ vanishes like $M^{-2}$. For equilibria and $\varepsilon$-equilibria with the full record
+the floor of Corollary~\ref{ge:cor:limit}, which comes from the trader's profit, does not depend on $M$.
+
+\subsection{How the ceiling defeats waiting}
+
+Theorem~\ref{ce:thm:wait} remains true, but its deviation multiplies the order rate
+by $1+\varepsilon L_t/\rho_t>1$. If the rate is at the ceiling, this is not
+allowed, and waiting need not be free. Coarsening the record alone does not have this effect
+(Theorem~\ref{cg:thm:market}): it is the ceiling, not the record, that removes the
+obstruction to an equilibrium that waiting creates. Which existence statement then follows still depends on the record. By Theorem~\ref{cg:thm:ceil} the payoff
+in equilibrium is the shadow value of the ceiling along silent paths, and the ceiling binds on a set of positive measure. The
+next theorem identifies the shadow value, and adds the form of the best reply, the cost of
+waiting up to any date, and two quantitative statements on the binding set. For a price rule
+$\mathfrak p\in L^2(dt\otimes\geR)$ let $V_t$ be the largest payoff that the trader can still earn from $t$ on, given
+$\geH_t$.
+
+\begin{theorem}[the shadow price of the ceiling]\label{ge:thm:bind}
+Let $\vk\ge0$, let $\mathfrak p\in L^2(dt\otimes\geR)$ be any price rule, let $x$ be a best reply with
+$|x|\le M$, and put $\mathcal E=\E^\geR\int_0^He_t^2dt$. There is a process $Z\in L^2(dt\otimes\geR)$, the
+sensitivity of $V$ to the flow, such that with $y_t=e_t+Z_t/\sz$ and $g_t=(|y_t|-\vk)^+$ the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item Almost everywhere $x_t=M\operatorname{sign}y_t$ where $|y_t|>\vk$, and $x_t=0$ where $|y_t|<\vk$.
+\item $\displaystyle J_H(x;\mathfrak p)=M\,\E^\geR\int_0^Hg_t\,dt$. A trader who is silent up to a stopping time
+$\tau$ and then plays optimally loses exactly $M\,\E^\geR\int_0^\tau g_tdt$.
+\item If $\Sigma>0$, then $V_t>0$ almost surely for every $t<H$. So $J_H(x;\mathfrak p)>0$, and given
+$\geH_t$ the ceiling binds on a set of dates in $(t,H]$ of positive measure with positive conditional
+probability.
+\item $\displaystyle(dt\otimes\geR)(|x|=M)\ \ge\ \frac{J_H(x;\mathfrak p)^2}{6M^2\mathcal E}\,e^{-6M^2H/\sz^2}$.
+\end{enumerate}
+All this applies to every equilibrium for every record of this section, the full record included if an equilibrium exists.
+\end{theorem}
+
+\emph{In plain words.} The trader may not trade faster than a ceiling. At each moment one more unit of flow has a value to her: the present error plus its effect on her later prospects. The theorem says that she trades at the ceiling when this value exceeds the charge and not at all when it is smaller. Her whole profit is the sum of the excess over the charge, times the ceiling, along the paths that would arise without her orders. Waiting until some date costs her exactly the part of the sum up to that date. So a ceiling makes waiting costly. The bound on how often the ceiling is reached becomes very small when the ceiling is high.
+
+\begin{proof}
+Under $\geR$ the filtration $\geH$ is that of $\mu_0$ and the Brownian motion $(\beta,W)$. Let $(V,Z,Z^W)$ be the
+square integrable solution of the backward equation
+\begin{gather*}
+ dV_t=-f(t,Z_t)\,dt+Z_t\,d\beta_t+Z^W_t\,dW_t,\qquad V_H=0,\\
+ f(t,z)=\max_{|u|\le M}\{u(e_t+z/\sz)-\vk|u|\}=M(|e_t+z/\sz|-\vk)^+ .
+\end{gather*}
+The driver is Lipschitz in $z$, so the solution exists and is unique
+\citep{elkarouipengquenez1997}. (With public lotteries the equation has a further martingale that is constant between
+the dates $t_k$. It is orthogonal to $(\beta,W)$, does not enter the driver, and only adds a nonnegative term on the left in (iv).) Under a strategy $u$ the process $\beta$ has the drift $u/\sz$, so
+\[
+ V_t=\E^u\Bigl[\int_t^H(u_se_s-\vk|u_s|)ds\Bigm|\geH_t\Bigr]
+ +\E^u\Bigl[\int_t^H\bigl(f(s,Z_s)-u_sy_s+\vk|u_s|\bigr)ds\Bigm|\geH_t\Bigr],
+\]
+and the last integrand is nonnegative and vanishes for the maximiser. (The stochastic integrals are martingales
+under $\E^u$ because the density has all moments and $Z,Z^W\in L^2$, so that their maximal functions are integrable.) So $V$ is the value, and $x$ is a best reply if and only if the
+integrand vanishes along $x$, which is (i). With $u=0$ up to $\tau$ we get $\E^\geR V_\tau=\E V_0-\E^\geR\int_0^\tau f\,ds$, and
+$f=Mg$, $V_H=0$; this is (ii).
+
+(iii) Let $u_s=M\operatorname{sign}(e_s)\geone\{|e_s|>\vk+1\}$ for $s>t$. Its payoff flow is at least
+$M\geone\{|e_s|>\vk+1\}$. Under $\geR$, given $\geH_t$ and the whole flow, $\mu_s$ is Gaussian with positive
+variance, so this event has positive conditional probability for each $s>t$, also under the equivalent law of $u$. Hence $V_t>0$. By (ii) started at $t$,
+$\E^\geR[\int_t^HMg\,ds\mid\geH_t]=V_t>0$, and $|x|=M$ where $g>0$ by (i).
+
+(iv) It\^o's formula for $V^2$ and $f\le M|e|+M|Z|/\sz$ give
+\[
+ \E^\geR V_t^2+\tfrac12\E^\geR\int_t^HZ^2ds\le\sz^2\mathcal E+\frac{3M^2}{\sz^2}\int_t^H\E^\geR V_s^2ds .
+\]
+By Gronwall's inequality, with $\theta=3M^2H/\sz^2$,
+$\E^\geR\int_0^HZ^2\le2\sz^2\mathcal E(1+\theta e^\theta)\le2\sz^2\mathcal Ee^{2\theta}$, and
+$\E^\geR\int_0^Hg^2\le2\mathcal E+4\mathcal Ee^{2\theta}\le6\mathcal Ee^{2\theta}$. By (ii), (i) and the
+Cauchy--Schwarz inequality
+$J_H^2\le M^2\,(dt\otimes\geR)(|x|=M)\cdot6\mathcal Ee^{2\theta}$.
+\end{proof}
+
+\begin{corollary}[size of the shadow price]\label{ge:cor:size}
+Let $\Sigma>0$ and $M_0>0$. In every equilibrium with ceiling $M\ge M_0$, for any record,
+$J_H\ge\mathfrak F^{H,M}\ge\mathfrak F^{H,M_0}$, with the centred value of Theorem~\ref{ce:thm:mm}, and
+$\mathfrak F^{H,M_0}>0$. For the full record also
+$J_H\le\sz\sqrt{H(\operatorname{Var}\mu_0+\Sigma H)}$, so there
+$\E^\geR\int_0^Hg_tdt$ is exactly of order $1/M$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{ge:lem:coord}(iv) the equilibrium price rule is square
+integrable on Brownian paths, so Theorem~\ref{ce:thm:mm}(i) gives the first bound; the centred value increases with the ceiling. With public lotteries apply that theorem to the price
+averaged over the lotteries: a strategy that ignores them earns the same against both. For the positivity of the centred value
+let $\varphi(m)=\operatorname{sign}(m)\geone\{|m|>\vk+1\}$ and apply Lemma~\ref{ce:lem:centring} to
+$\xi_t=\epsilon\varphi(\mu_t-\E\mu_t)$. The correction is
+$\E[\xi_t\mid\FQ_t]$ under the centred law, whose density is $1+O(\epsilon)$ in $L^2$. As $\E\varphi(\mu_t-\E\mu_t)=0$ and
+$\mu$ is independent of the flow under $\geR$, the correction is $O(\epsilon^2)$ in $L^2$, and it is at most $\epsilon$. So the rate is bounded by
+$2\epsilon\le M_0$ and the surplus is at least $\epsilon\,\E\int_0^H\geone\{|\mu_t-\E\mu_t|>\vk+1\}dt-O(\epsilon^2)>0$ for small $\epsilon$.
+For the upper bound let $\lambda_t=\sz^{-2}\operatorname{Cov}(x_t,\mu_t\mid\FQ_t)$. Then
+$J_H\le\E\int x_te_tdt=\sz^2\E\int\lambda_tdt$, and by the filtering equation
+$\sz^2\E\int_0^H\lambda^2dt=\operatorname{Var}\hat\mu_H+2a\int_0^H\operatorname{Var}\hat\mu_tdt\le\operatorname{Var}\mu_0+\Sigma H$.
+\end{proof}
+
+So with a high ceiling each unit of capacity is worth little, of order $1/M$, to a silent trader, but the
+whole of it is worth the entire equilibrium payoff: silence up to $H$ costs $J_H$ for every $M$. The bound in (iv)
+is far from sharp for large $M$, and we do not know how often the ceiling binds as $M\to\infty$.
+
+\subsection{Profit on long horizons}
+
+Corollary~\ref{ge:cor:size} gives a positive profit but not its size. The next two statements compare it with the best Gaussian linear profile.
+
+\begin{lemma}[linear rules as limits of bounded centred strategies]\label{ge:lem:lin}
+Let $\Sigma>0$, let $\mu_0$ be constant or Gaussian, and let $b_t\ge0$ be bounded and measurable on $[0,T]$. Let $x^\infty_t=b_te_t$ be the Gaussian
+linear strategy with its own Bayesian price, $\gamma_t=\E e_t^2$. There are centred strategies $x^K$ with bounded rates such that $S_T(x^K)\to S_T(x^\infty)$ as
+$K\to\infty$. Hence
+\[
+ \lim_{M\to\infty}\mathfrak F^{T,M}\ \ge\ \int_0^T\bigl(b_t\gamma_t-\vk b_t\sqrt{2\gamma_t/\pi}\bigr)dt .
+\]
+\end{lemma}
+
+\begin{proof}
+The price of $x^\infty$ is a linear functional $\mathsf q_t[Q]$ of the flow, $dp=-ap\,dt+b_t\gamma_t\sz^{-2}dQ$, and $Q/\sz$ is a Brownian motion. Let $\Pp^\infty$ be the law of
+$(\mu,Q)$; given $\FQ_t$ the law of $\mu_t$ is $N(\mathsf q_t[Q],\gamma_t)$. Let $\mathrm c_K(z)=\max(-K,\min(z,K))$ and
+$\xi^K_t=b_t\mathrm c_K(\mu_t-\mathsf q_t[Q])$, and let $x^K=\xi^K-m^K$ be the centred strategy of Lemma~\ref{ce:lem:centring}, with law $\Pp^K$. Then
+$|x^K|\le2K\sup b$. Under $\Pp^K$ the law of $\mu$ and the law of $Q$ are the same as under $\Pp^\infty$, so the moments of
+$\mu_t$ and $\mathsf q_t[Q]$ are bounded in $K$. Let $h_t$ be the relative entropy of $\Pp^K$ with respect to $\Pp^\infty$ on $\geH_t$. By Girsanov's theorem
+\[
+ h_t=\frac1{2\sz^2}\E^K\int_0^t(x_s^K-b_se_s)^2ds,\qquad e=\mu-\mathsf q[Q].
+\]
+Here $x^K-be=(\xi^K-be)-m^K$, and $\E^K(\xi_s^K-b_se_s)^2\le\delta_K\to0$ uniformly in $s$ by the moment bounds. For $m^K$ note that
+$m^K_s=\E^K[\xi^K_s\mid\FQ_s]$, while $\E^\infty[\xi^K_s\mid\FQ_s]=0$ by symmetry. The function
+$z\mapsto b_s\mathrm c_K(z-\mathsf q_s)$ has Lipschitz constant $b_s$, so its exponential moments under $N(\mathsf q_s,\gamma_s)$ satisfy
+$\ln\E e^{\theta\xi}\le\frac12\theta^2b_s^2\gamma_s$ for all real $\theta$. By the entropy inequality $|m_s^K|^2\le2b_s^2\gamma_sD_s$, where $D_s$ is the relative entropy of the law of $\mu_s$ given
+$\FQ_s$ under $\Pp^K$ with respect to that under $\Pp^\infty$. The flow has the same law under both, so $\E^KD_s\le h_s$ by the
+chain rule. Therefore
+\[
+ h_t\le\sz^{-2}\int_0^t\bigl(\delta_K+2b_s^2\gamma_sh_s\bigr)ds ,
+\]
+and $h_T\to0$ by Gronwall's inequality. So $x^K-be\to0$ in $L^2(dt\otimes\Pp^K)$, and $\Pp^K\to\Pp^\infty$ in total variation by Pinsker's inequality. As
+$b(e\mu-\vk|e|)$ is bounded in $L^2$ under all these laws, $S_T(x^K)\to S_T(x^\infty)$. The integral is $S_T(x^\infty)$, because $\E[e\mu]=\gamma$ and
+$\E|e|=\sqrt{2\gamma/\pi}$.
+\end{proof}
+
+\begin{proposition}[guaranteed profit, uniformly in the horizon]\label{ge:prop:share}
+Let $a>0$, $\Sigma>0$, $V_0=\Sigma/(2a)$, and suppose $u=(4k/(\pi V_0))^{1/3}<1$. For every $\delta>0$ there are $M_1$ and
+$H_1$, depending only on $(\delta,a,\Sigma,\sz,k)$, such that for all $M\ge M_1$, all $H\ge H_1$ and every constant or Gaussian law of $\mu_0$
+\[
+ \mathfrak F^{H,M}\ \ge\ H\bigl(F_c(2k/\pi)-\delta\bigr),\qquad F_c(2k/\pi)=\sz\sqrt\Sigma\,(1-u)^{3/2}.
+\]
+So with a ceiling $M\ge M_1$ and a horizon $H\ge H_1$ the trader can earn at least $H(F_c(2k/\pi)-\delta)$, up to any $\eta>0$, against every real-valued price rule. In every such game an equilibrium, for any record, earns at least $H(F_c(2k/\pi)-\delta)$, and an $\varepsilon$-equilibrium at least
+$H(F_c(2k/\pi)-\delta)-\varepsilon$.
+\end{proposition}
+
+\begin{proof}
+If $\delta\ge F_c(2k/\pi)$ there is nothing to prove, since $\mathfrak F^{H,M}\ge0$. Let $\delta<F_c(2k/\pi)$. A Gaussian linear rule that holds the posterior variance
+at $\gamma=gV_0$, $0<g<1$, has the gain $b=\sz\sqrt{\Sigma(1-g)}/\gamma$, and with $\vk=\sqrt{2k}$ it earns per unit of time
+\[
+ b\gamma-\vk b\sqrt{2\gamma/\pi}=\sz\sqrt\Sigma\,\sqrt{1-g}\,\bigl(1-u^{3/2}g^{-1/2}\bigr).
+\]
+The only critical point in $(0,1)$ is $g=u$, where the value is $\sz\sqrt\Sigma(1-u)^{3/2}=F_c(2k/\pi)$; this holds for every $u<1$. Let $\gamma_*=uV_0$ and $b_*$ be the variance and the gain there. First let $\mu_0$ be constant. Be silent until the date $t_*$ at which $\operatorname{Var}\mu_{t}=\gamma_*$, and use the gain $b_*$ from
+then on. The posterior variance stays at $\gamma_*$, so the rule earns $F_c(2k/\pi)$ per unit of time after $t_*$. Fix $T$ with
+$t_*/T\le\delta/(4F_c(2k/\pi))$. By Lemma~\ref{ge:lem:lin} there are $M_1$ and a centred strategy on $[0,T]$ with rate at most $M_1$ and surplus at least
+$T(F_c(2k/\pi)-\frac12\delta)$.
+
+For a general $\mu_0$ and $H\ge T$ divide $[0,H]$ into blocks of length $T$ and a silent remainder. In the block that starts at $s$ apply this
+strategy to the news $\mu_t-e^{-a(t-s)}\mu_s$ and to the flow since $s$. These are, under $\geR$, independent of $\geH_s$ and of the other
+blocks. The density of the strategy is the product of the densities of the blocks, so the same independence holds under the law of the
+strategy. So the flow stays centred, and since the rate $x_t$ is independent of $\mu_s$ and $\E x_t=0$, $\E[x_t\mu_t]=\E[x_t(\mu_t-e^{-a(t-s)}\mu_s)]$. The surplus of the
+blocks adds up to at least $(H-T)(F_c(2k/\pi)-\frac12\delta)$, which is at least $H(F_c(2k/\pi)-\delta)$ if $H\ge H_1=\max\{T,2TF_c(2k/\pi)/\delta\}$. The last claims follow from
+Proposition~\ref{sr:prop}(i). With public lotteries apply it to the price averaged over the lotteries, which
+exists by Lemma~\ref{ge:lem:coord}(iv), as in Corollary~\ref{ge:cor:size}.
+\end{proof}
+
+The thresholds for $M$ and $H$ do not depend on each other, so the long horizon and the high ceiling may be taken in any
+order, and $\varepsilon$ may grow in proportion to $H$.
+
+\subsection{Numerical checks}\label{ge:sec:num}
+
+\begin{numresult}\label{ge:num}
+The program for this section works in floating point with a fixed seed; no proof depends on it.
+(a) In Proposition~\ref{ge:prop:fail} with $a=\tfrac14$, $\Sigma=\sz=1$, $\mu_0=0$, $M=1.5$, $t_1=1$, $t=2$,
+the weak limit of the prices and the price of the weak limit differ by $0.069$ in $L^2$; the
+latter has norm $0.210$. (b) Binomial games with $a=\tfrac14$, $\Sigma=\sz=1$, $H=1$, $\vk=0.447$, $\operatorname{Var}\mu_0=1$ and the
+fundamental on a grid of $61$ points were solved by averaging best replies. For $(N,M)=(6,1)$, $(10,1)$, $(10,2)$ the payoffs are
+$0.4266$, $0.4249$, $0.6388$, and the best deviation gains less than $4\times10^{-7}$. The payoff equals $M$ times the
+mean shadow price under silence to within $10^{-10}$, and the ceiling binds on $0.62$, $0.63$, $0.52$ of the dates and paths of a silent
+trader. At the last date the error variance is $1.041$, $1.036$, $0.661$, against floors
+$0.691$, $0.713$, $0.143$ from the discrete form of Proposition~\ref{ge:prop:floor}. (c) The effect of a mean-zero function of the
+digits $Q/\delta\bmod1$ on a trader with the constant rate $1.5$ falls from $0.53$ at $\delta=4$ to $0.014$ at $\delta=2$ and $1.0\times10^{-4}$ at $\delta=1$. (d) In a game with $256$ coin tosses and labels that depend on the past noise, the approximate filter of Lemma~\ref{ge:lem:chaos}(ii) with $10$ Hermite modes and
+$8,16,32,64,128$ cells has the mean-square error $0.55$, $0.38$, $0.28$, $0.21$, $0.15$, against a norm of $0.9$ of $v_t-1$; the square-root rate is that of the omitted neighbouring cells.
+\end{numresult}
+
+\subsection{What is open now}
+
+\begin{enumerate}[label=(X\arabic*)]
+\item \emph{Exact equilibria for the full record, and for the exact grid without lotteries.} See
+Section~\ref{ge:sec:missing}.
+\item \emph{Uniqueness.} Nothing is known about the number of equilibria for any record.
+\item \emph{Large ceilings.} The limits of error and of the binding set as $M\to\infty$. For coarse records the
+error floor that is uniform in $M$ is not claimed here.
+\item \emph{Infinite horizon.} The compactness of $\geA$ and the bounds of
+Lemma~\ref{ge:lem:coord} depend on $H$. Equilibria with a ceiling on an infinite horizon are not covered in this section. With discounting, equilibria with a split record are in Section~\ref{mh:sec}, for a value kept in a bounded interval, and approximate ones for the full record in Corollary~\ref{sg:cor:market}; for long-run averages the question is open. The approximate equilibrium of Theorem~\ref{dx:thm:main} has an infinite horizon, but its order rate is not bounded, so it is not a profile of the game with a ceiling.
+\end{enumerate}
+\par\endgroup

@@ -1,0 +1,1339 @@
+\section{Overview}\label{front:overview}
+% ======================================================================
+
+\paragraph{What the book asks.}
+Suppose that a price were always right. Then nobody could earn anything by finding
+out what an asset is worth, and nobody would pay for finding out. This is the
+argument of \citet{grossmanstiglitz1980}. It shows that some error must remain when information is costly. It
+does not say how much, except in the model in which it is made. The book asks how
+large the error has to be, what it depends on, and which assumptions the answer
+needs. The error is measured by its mean square throughout, unless a law says otherwise.
+
+\paragraph{The idea.}
+Follow the money. An informed trader buys when the price is too low and sells when
+it is too high, so trading revenue is a product of two things: how wrong the
+price is and how much is traded. The revenue has to pay for the research, for the
+trading and for entry. But the orders also carry information. The public sees them, mixed
+with noise, and moves the price towards the value. The trader therefore uses up
+the error that pays the bills. A lower bound on the error follows
+whenever bills have to be paid. A second bound follows from the noise: to keep the public
+well informed about a value that keeps moving, orders must keep surprising it.
+
+\paragraph{Why it matters.}
+Whether markets are efficient is usually asked as a question with the answer yes
+or no. In the models of this book it becomes a question of amount, with units: an
+error variance on one side, and a research cost, a rent, an entry cost or a
+charge on the other. This allows one to ask what a change of the rules does. A public report
+can make the final price worse, because it can drive out the trader who would have
+revealed the rest (Theorems DR0 to~DR6). A ceiling on the order rate
+and a charge on orders are different instruments: with capacity on demand, the ceiling forces a positive
+error on every solvent profile, and without a ceiling some solvent
+profiles that trade have an error as small as one likes (Theorems~\ref{pq:thm:ceiling}
+and~\ref{pq:thm:zero}). These are statements about models. The book does
+not estimate the error of any actual market, and the test that it designs has not
+been run.
+
+\paragraph{What is new in this edition, and where it is proved.}
+The four laws themselves are in Chapters~\ref{sec:law}, \ref{sec:mu},
+\ref{sec:strategic} and~\ref{sec:cap}. The table lists the main additions of this edition.
+The conditions are abbreviated; the theorems have them in full.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.23\linewidth}p{0.50\linewidth}p{0.19\linewidth}@{}}
+\toprule
+Question & Answer & Proof \\
+\midrule
+\FrontCell How are the laws related? &
+\FrontCell For two special cases of one market, a table shows which of five
+assumptions each law uses. For each assumption there is a market in which the other four hold and one line of the
+table fails. No single statement is known from which the four laws follow. &
+\FrontCell Theorem~\ref{ol:thm:which}, Proposition~\ref{ol:thm:indep}, p.~\pageref{ol:sec:princ} \tabularnewline
+\addlinespace[2pt]
+\FrontCell Which errors can a trading capacity finance? &
+\FrontCell The exact set, for Gaussian news, quadratic trading costs and long-run averages that converge. &
+\FrontCell Theorem~\ref{ol:thm:frontier}, p.~\pageref{ol:thm:frontier} \tabularnewline
+\addlinespace[2pt]
+\FrontCell How wrong do prices stay when trading costs little? &
+\FrontCell Capacity on demand at the rent $k$, stationary Gaussian fundamental with variance $V_0$, $k\le V_0/15$: in every
+equilibrium the long-run error is between $1.7\cdot10^{-4}$ and $3.26$ times $(kV_0^2)^{1/3}$. &
+\FrontCell Theorem~\ref{cr:thm:cube}, p.~\pageref{cr:thm:cube} \tabularnewline
+\addlinespace[2pt]
+\FrontCell Is this different when the news can jump? &
+\FrontCell Yes. Same game, one informed trader, news with stationary independent increments, finite variance and jumps: for a given law of the jumps the long-run
+error of every equilibrium stays above a positive level as $k\to0$. Under a ceiling on the order rate approximate equilibria over a finite horizon exist if $a>0$ and the news has a continuous part or infinitely many jumps, for a class of initial laws, for small $k$ and long horizons with a floor
+that does not depend on the ceiling. Exact equilibria are open. &
+\FrontCell Theorem~\ref{jl:thm:main}, p.~\pageref{jl:thm:main}; Theorem~\ref{je:thm:main}, p.~\pageref{je:thm:main} \tabularnewline
+\addlinespace[2pt]
+\FrontCell What can an informed trader secure? &
+\FrontCell In the same game with $a>0$, against every price rule, as nearly as she likes the best surplus that is possible with
+orders the public cannot forecast. &
+\FrontCell Theorem~\ref{sr:thm}, p.~\pageref{sr:thm} \tabularnewline
+\addlinespace[2pt]
+\FrontCell How small can the error be at a given profit? &
+\FrontCell In the same game with $4ak\le\Sigma$, the least error at a small surplus $F$ is of the exact order $F/\ln(1/F)$, over all privately
+adapted profiles. &
+\FrontCell Corollary~\ref{vc:cor:sharp}, p.~\pageref{vc:cor:sharp} \tabularnewline
+\addlinespace[2pt]
+\FrontCell Do equilibria exist with a proportional charge? &
+\FrontCell Yes in closed form for a Brownian fundamental, a random announcement date and one uniform initial
+law; yes for a fundamental with two states; approximately for a stationary Gaussian fundamental and a small rent. &
+\FrontCell Theorems~\ref{fe:thm:eq}, \ref{dq:thm:exist} and~\ref{dx:thm:main}, p.~\pageref{fe:thm:eq} \tabularnewline
+\addlinespace[2pt]
+\FrontCell Is the batch market with several insiders determinate? &
+\FrontCell At every rent at which a symmetric linear Markov equilibrium with trade exists there is
+exactly one, for every number of insiders (computer-assisted in part). &
+\FrontCell Corollary~\ref{uq:cor:all}, p.~\pageref{uq:cor:all} \tabularnewline
+\addlinespace[2pt]
+\FrontCell Does the noise floor hold beyond one asset and Gaussian news? &
+\FrontCell For several assets with linear Gaussian news the floor is attained; for news that jumps between two values there is another, lower floor. Both
+need a bound on the response of orders. &
+\FrontCell Theorem~\ref{cc:thm:lawtwo}, Corollary~\ref{ej:cor:lawtwo}, p.~\pageref{cc:thm:lawtwo} \tabularnewline
+\bottomrule
+\end{tabular}
+\end{center}
+Tables~\ref{front:tab:ledgerM} to~\ref{front:tab:ledgerO} list all additions with their
+hypotheses, the kind of evidence and what is not claimed.
+
+\paragraph{What is not known.}
+No exact equilibrium is known for a stationary Gaussian fundamental with capacity on
+demand. The statements about every equilibrium of that game are conditional on there being one; the
+bounds on profit and error for given profiles are not. In the cube-root law
+the exponent is settled, and the constants are far apart. With one informed trader and news with stationary independent increments, finite variance and jumps, the
+error does not vanish with the rent in any equilibrium. Approximate equilibria over a finite horizon are known under a ceiling on the order rate, if $a>0$ and the news has a continuous part or infinitely many jumps, for a class of initial laws
+(Theorem~\ref{je:thm:main}), but it is not known whether there is an exact one,
+and the floor that is proved is small. The number of insiders in Law~III is
+exact only for observed entry and linear strategies. Chapter~\ref{ch:open-problems} lists the open problems.
+No result has been examined by an independent human referee.
+
+\paragraph{The nine parts.}
+\input{front/common_opening.tex}
+
+Numbers of chapters, sections, theorems and equations begin with the number of the part. A former chapter is a group of
+sections inside a part, marked with a letter (1A, 1B); its appendices stand at the end of the part. Each part opens with
+its own abstract and introduction. The symbols, words and kinds of evidence that the parts share stand once, on the sheet
+before Part~1. Where a part is read alone, the results that it takes from other parts are printed with it; in this book
+they are not repeated, and the number given leads to them.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{The nine parts and the record.}\label{front:tab:nine}
+\begin{tabular}{@{}p{0.06\linewidth}p{0.28\linewidth}p{0.58\linewidth}@{}}
+\toprule
+Part & Title & Question \\
+\midrule
+1 & \FrontCell The four laws & \FrontCell How wrong must a price stay if being right has to be paid for? \tabularnewline
+2 & \FrontCell Strategic trade & \FrontCell What remains of ``one insider, one third of the error'' when entry is hidden, signals differ, strategies are not linear or values are not Gaussian? \tabularnewline
+3 & \FrontCell A market that pays all its bills & \FrontCell What does the error become when research, capacity and entry are paid from the same revenue? \tabularnewline
+4 & \FrontCell Contracts for trading capacity & \FrontCell Which rules on trading capacity force an error on a market that only has to cover its costs? \tabularnewline
+5 & \FrontCell The cost of trading & \FrontCell How wrong do prices stay when traders act in their own interest and trading costs little? \tabularnewline
+6 & \FrontCell News that jumps & \FrontCell Does cheap trading make prices right? \tabularnewline
+7 & \FrontCell The watched agent & \FrontCell How much can someone gain from a moving secret while others watch through noise and set fair terms? \tabularnewline
+8 & \FrontCell Audits and penalties & \FrontCell What can a penalty enforce when the evidence is noisy and the trader knows when it is taken? \tabularnewline
+9 & \FrontCell Measurement & \FrontCell What can data say about these errors? \tabularnewline
+R & \FrontCell The record & \FrontCell Claims ledger, the Lean modules, satellite results and open problems. \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Where to start.}
+A reader who wants the argument can read the introduction to Part~1 and then
+Chapter~\ref{ch:relations}. A reader who has one question can go to its part, which can be read
+alone; the parts need not be read in order. A reader who wants to check a claim should begin with its row in
+Section~\ref{front:ledger}, in the record, and follow the reference to the proof.
+
+\paragraph{Summary of results.}
+If prices cannot be fully informative when information is costly, how
+inefficient must they be? Fama's hypothesis and the Grossman--Stiglitz
+paradox pose the question; closed-form answers exist inside particular
+Gaussian equilibrium models. This monograph gives lower bounds that hold
+in every equilibrium of a stated class of economy. Each bound is
+conditional: it is a lower bound under the hypotheses of its own model,
+which the claims ledger lists, and none is a law of all markets. The remaining
+inefficiency is a budget: price error must stay large enough to pay for the
+information, the trading capacity and the verification that limit it.
+Four laws quantify the budget, each in its own model. (I) In
+price-taking economies with any cancelling contracts, if information is valued only for the trades it
+supports (the instrumental-value hypothesis (IV)) and buyers hold
+date-by-date purchase rights, the buyers' aggregate risk tolerance times
+the squared Sharpe ratio of the price error is at least twice the
+expenditure on information. The hypothesis is derived from preferences
+where it can be: it is an identity for quadratic objectives and an
+inequality under convex portfolio constraints, it holds to first order
+for smooth utilities at short horizons, and it fails in named classes,
+by a factor of $2.20$ in a crash-warning example with exponential
+utility, and for logarithmic utility by a factor of up to $2$ when the
+forecast is measured against public risk and without bound when it is
+measured against informed risk; news about the buyer's own exposure
+adds an exact hedging excess. In continuous time, for power utility
+($\gamma\ne1$) with a persistent Ornstein--Uhlenbeck forecast,
+intertemporal hedging generates an exact datewise excess of first order
+in the remaining horizon: for $\gamma>1$ the bound holds strictly when
+forecast and return shocks are nonnegatively correlated, and fails at
+every horizon when they are negatively correlated with
+$4\kappa|\rho|>\sigma(1-\rho^2)$, reaching $2.23$ times the quadratic
+benchmark; for discrete reports the aggregate public form requires the
+public-covariance normalisation, where logarithmic utility has the
+prior-dependent sharp constant $K(q)=L(q_{\min})\in[\log 2,1)$, now
+proved for every finite state space; the optimality of the candidate
+value functions on access schedules is proved by a verification theorem. (II) Even free information leaves a positive
+error floor whenever a moving fundamental is observed through channels
+of finite capacity. (III) With Gaussian values, under observable entry at a research cost $k$
+strictly inside the monopoly window $\pi_2<k<\pi_1$, between the
+two-insider and the one-insider profit, and with continuation play in
+the affine Markov class, every pure-strategy Nash equilibrium and every
+sequential subgame-perfect equilibrium has exactly one strategic
+insider, and with an exponentially distributed announcement date one
+third of prior variance is still unresolved at the announcement in the
+limit of continuous trading. (IV) In a stationary Gaussian market in
+which fixed charges are paid out of trading revenue there is a largest
+sustainable charge, and active price discovery ends discontinuously
+there: for every way of paying for execution capacity the error
+variance jumps by an amount that is bounded below. When capacity is
+rented at a constant committed level the threshold, the fold at which
+the two solvent states merge and the jump are explicit, and the
+time-averaged error has a competition floor of twice the marginal
+capacity cost. That floor belongs to the contract. With capacity rented
+on demand the best reply to a linear price is a barrier policy (value
+$0.5747$ against $0.3922$ committed at the benchmark), the collapse
+bound holds for all order rules of linear growth from the innovations
+theorem alone without filter regularity or convergence of averages (with closed loops existing unconditionally at every positive reaction delay
+$\tau>0$ and, for bounded Lipschitz rules, without delay and uniquely in
+law), the fold persists with the capacity cost $k$ replaced by
+$2k/\pi$ for strategies whose posterior has a deterministic shape, and
+for a Brownian fundamental the static floor falls from $2k$ to $2k/3$;
+for $a>0$ there is no positive floor across all adapted profiles, since
+periodic public schedules of Gaussian linear bursts achieve
+$V=F/\ell_G+O(F^2)$ (the exact optimum in the Gaussian linear and
+deterministic-shape classes). The public schedule is not needed, since a
+rule that reads its phase from the order flow attains the same rate, and
+no lower bound linear in the charge holds once strategies may be
+privately randomised: mirror and push decoy profiles reach
+$V\le CF/\sqrt{\ln(1/F)}$ ($a>0$) and, with exact push retraction for
+every $a\ge0$, $V\le CF/\ln(1/F)$ (matching the lower bound inside
+deterministic push schedules), though no decoy or silent-state burst
+profile is an equilibrium of the capacity game and every rational-coin
+equilibrium of the push decoy has negative profit. For $4ak\le\Sigma$ the order $F/\ln(1/F)$ is also a lower bound across all privately adapted profiles (Corollary~\ref{vc:cor:sharp}); whether memoryless rules have a positive floor remains open. Further results
+show that a better public report can raise terminal pricing error by up
+to two thirds of prior variance, that order flow can be exactly
+uninformative about off-equilibrium deviations, and that delayed
+verification loses power exponentially in the lag. A joint budget
+theorem places research cost, rented capacity and entry in one economy,
+where the floor strictly exceeds the sum of the single-cost floors. One
+batch equilibrium with research, capacity, a deadline and free entry is
+solved in the symmetric linear class, with monotonicity and uniqueness
+of the trading-stage gap equation proved for all parameters (four
+entrants at the benchmark, report error $s^*$ confirmed to 60 digits,
+all residuals below $10^{-50}$); on a grid of 27 parameter points its
+club error is between $1.017$ and $2.588$ times the joint floor, with
+median $1.477$, so the floor is of the right order and is not attained,
+and while competing vendors and open desks concentrate the excess in
+under-provided research, under private own desks ($\Delta=0.01$)
+research accounts for $26$ to $97$ per cent of the excess (median near
+one half) and the trading gap for the rest. With independent private
+signals a three-state equilibrium in closed form exists on a
+one-parameter family of costs (on that closure family precise-research
+net rent is positive only for $N\le3$ and the excess over the floor is
+almost entirely the pricing gap), while at generic costs the exact best
+response adds one private state per step in a hierarchy whose
+best-response gain falls geometrically to rounding error across all 34
+tested economies (the limits are numerical candidate equilibria at
+generic costs: convergence is unproved and optimality of the precision is
+checked only on a finite grid; in them the pricing gap remains dominant,
+the research share can have either sign, and $N=4$ or $5$ insiders can
+earn positive net rent). For the transition from an
+unseasoned prior the equilibrium system has a solution, and a solution
+is an equilibrium exactly when a tridiagonal quadratic form of round
+trips is nonpositive (a condition omitted in Editions v36.0 and v37.0 and
+restored in Edition v38.0), which is now proved for every solution in the
+lot corner at every capacity rent, and for a moving fundamental with any
+number of insiders at every capacity rent.
+Four extensions show how far the strategic law survives noisy private
+signals and nonlinear strategies, that the capacity fold survives
+committed time-varying capacity while the floor $2k$ does not, which
+part of the noise floor survives jumps, how two delayed marks combine,
+and how the disclosure prediction could be tested (a plan, not yet run).
+The uniqueness statements of the strategic and capacity laws are within
+linear or affine strategy classes (in the strategic law symmetry among
+insiders is a result, not an assumption), and the one-insider result requires that entry
+be publicly observed.
+Outside Gaussianity the one third becomes a functional of the law that
+is never smaller than $\tfrac13$ and equals it only for the normal law,
+and an identification chapter states which primitives prices, order flow
+and further records determine. New sections and appendices prove
+statements that were numerical or open. With dispersed signals rent
+descent holds in continuous time for every number of insiders; under
+hidden entry the informed rent is bounded by a function of the price
+error, every equilibrium has a positive error floor (in closed form and
+without symmetry, $0.2721$ of prior variance when the entry cost equals
+the profit ceiling and at least $\tfrac13$ from $1.0450$ times the
+ceiling, with the Poisson-pool floor $L_\infty(1)>0.611$ certified in
+outward-rounded interval arithmetic), and existence is
+proved in a class of capped strategies and, without a cap, only for one
+potential insider and a single auction; and for a secret audit date
+the minimax equality, the existence of the long-horizon limit and, under
+a split budget and deterministic gain schedules, a positive first-order
+value of the mark in that limit are proved.
+The capacity-law profile is an equilibrium against all adapted order
+rates when capacity is committed, and with capacity that reacts to the
+path a profitable deviation exists; filter
+regularity holds, for a scalar state, for bounded nonlinear order flow and for unbounded
+linear order flow with a history-dependent loading; the linear one-shot
+equilibrium is locally unique in a ball of a weighted norm, of
+computer-assisted radius $0.10$ for one insider and $0.045$ for two, while
+uniqueness outside that ball is open for two or more insiders; and for every value law of finite
+variance and every auction interval an explicit profile with exact
+Bayesian pricing is an approximate equilibrium whose error is of the
+order of the interval, while for a binary value exact one-insider
+equilibria exist for one auction at every belief and for two auctions
+with a first-auction position limit. When the trader rents execution capacity as she needs it and the
+fundamental is Gaussian, mean reverting and started in its stationary law, every equilibrium keeps a long-run price
+error of order $k^{1/3}$ at a marginal capacity cost $k\le V_0/15$, although no exact equilibrium
+of that game is known and only an approximate one is proved, for small rent. With a
+ceiling on the order rate and a finite horizon, equilibria exist when the market maker prices on one of
+several coarse records of the order flow, and approximate ones when the record is complete. With a
+proportional charge, a Brownian fundamental, a random announcement date and a
+uniform initial error of the one half-width that belongs to the charge, an exact
+equilibrium is given in closed form, in which the orders are singular in time.
+For orders sent at a rate, the information that the public gains about the secret is at least
+the mean square of the part of the unexpected orders that the secret explains, divided by
+twice the variance rate of the noise, with equality when the public sees only the order flow.
+For orders of finite variation the inequality remains; the equality can fail.
+Algebraic and finite-state cores are machine-checked in Lean~4; selected inequalities
+are certified by outward-rounded interval arithmetic; the remaining
+arguments are analytic proofs in prose; the empirical material is
+descriptive.
+
+\paragraph{The question.}
+\citet{grossmanstiglitz1980} showed that a price which revealed
+everything would leave no reward for the research that makes it
+revealing. \citet{fama1970,fama1991} drew the constructive conclusion: the
+right question is how much inefficiency is needed to pay for the
+information that is produced. Within specific parametric structures the
+answer is known in closed form \citep{grossmanstiglitz1980,kyle1985,kyle1989,garleanupedersen2018}. What those models do not supply
+is a set of bounds that survive a change of model: bounds over all
+equilibria with arbitrary cancelling contracts, over strategic entry and
+the timing of trade, over the cost of execution capacity, and over what
+an outside observer can verify from public order flow.
+
+\paragraph{The idea: inefficiency as a priced budget.}
+The monograph treats market efficiency as an engineered quantity with a
+bill of materials. Three inputs are scarce: information, which costs
+money to produce; execution capacity, which costs money to hold and to
+use; and verification, which takes time and loses evidentiary force
+while it waits. Each input sets a price on accuracy, and the residual
+price error is the amount that remains unpaid. Every headline result is
+therefore a floor: a lower bound on a precisely defined error that holds
+in every equilibrium of its class. The floors are stated in decreasing
+order of generality of the economy and increasing order of strength of
+the conclusion.
+
+\paragraph{Law I: the cost of information.}
+Let $\delta_t$ be the part of the price error, measured as a Sharpe
+ratio, that the public record does not reveal; let $T^I_t$ be the
+aggregate risk tolerance of the units that buy information; and let
+$C_t$ be the money flow spent on it. In any price-taking economy
+satisfying the four hypotheses of instrumental value, true valuation,
+self-funding and participation, with date-by-date purchase rights,
+\begin{equation}\label{front:eq:lawI}
+  \operatorname{E}\bigl[\,T^I_t\,|\delta_t|^2 \,\big|\, \mathcal{F}^{\mathrm{pub}}_t\bigr]
+  \;\ge\; 2\,\operatorname{E}\bigl[\,C_t \,\big|\, \mathcal{F}^{\mathrm{pub}}_t\bigr]
+  \qquad\text{almost surely.}
+\end{equation}
+Mispricing times risk tolerance is at least twice what is spent on
+being right. The inequality needs no Gaussian structure and allows
+resale, delegation and bundling of information. Quadratic-value
+price-taking economies attain equality; the CARA-normal economies of
+\citet{grossmanstiglitz1980} and of \citet{garleanupedersen2018} attain
+the corresponding exponential bound
+($\rho_{\mathrm{info}}=e^{2C/T^I}-1\ge 2C/T^I$) and match
+\eqref{front:eq:lawI} to first order. The first hypothesis carries the
+weight, and Section~\ref{lp:sec} derives it from primitives. For a
+quadratic objective it is an identity, and under convex portfolio
+constraints an inequality. For exponential utility with Gaussian
+signals it holds strictly when the forecast is measured against
+informed risk and fails against public risk. It fails for skewed news
+at a nonzero public premium (the fee is $2.20$ times the bound in a
+crash-warning example), for logarithmic utility (by a factor of up to
+$2$, which is sharp, against public risk for reports that exclude
+states, and without bound against informed risk for reports that
+confirm an unlikely state; Remark~\ref{lp:rem:logunits}), and for news
+about the buyer's own exposure, where the exact excess is
+$\operatorname{E}|\gamma|^2/(2\tau)-\operatorname{E}[\delta\cdot\gamma]$
+for a hedging increment $\gamma$. Section~\ref{ld:sec} extends this to
+continuous time for power utility ($\gamma\ne1$) and a persistent
+Ornstein--Uhlenbeck forecast: intertemporal hedging generates an exact
+deterministic datewise excess of first order in the remaining horizon
+(additive over access schedules), so Law~I holds strictly when
+$\gamma>1$ and $\rho\ge0$ and fails at every horizon when $\gamma>1$,
+$\rho<0$ and $4\kappa|\rho|>\sigma(1-\rho^2)$ (reaching $2.23$ times
+the benchmark at $\gamma=5,\rho=-0.9$), while subscribers with memory
+incur an $O(\ell^2)$ lapse loss that supports only the bundled law; for
+discrete reports on a finite state space the aggregate public form
+requires the public covariance, where logarithmic utility has the
+prior-dependent sharp constant $K(q)=L(q_{\min})$ ($K(q)\ge\log 2$),
+proved for every finite state space (Theorem~\ref{lv:thm:K}).
+Section~\ref{lv:sec} also proves the verification theorem that the
+dynamic results assumed: on every access schedule with horizon below
+the explosion time the candidate value function is the value function
+(Theorem~\ref{lv:thm:ver}).
+Law~I is thus a conditional bound whose constant $\tfrac12$ is exact in
+the quadratic and logarithmic-diffusive classes and requires an
+effective-tolerance or prior-dependent adjustment elsewhere.
+
+\paragraph{Law II: the free-information floor.}
+A moving fundamental with dissipation rate $a$ and innovation variance
+$s^2$, observed through public channels of total capacity $\kappa$,
+cannot be tracked to arbitrary precision even at zero cost. The public
+mean squared error $\bar V$ satisfies
+\begin{equation}\label{front:eq:lawII}
+  \bar V \;\ge\; \max\Bigl\{\,2\,\operatorname{E}\bigl[C/T^I\bigr],\; w(\kappa,a,s^2)\Bigr\},
+  \qquad
+  w(\kappa,a,s^2)=\frac{s^2}{a+\sqrt{a^2+\kappa s^2}} ,
+\end{equation}
+so the cost floor of Law~I and a noise floor that survives free
+information combine by a maximum.
+In information-theoretic terms the second term is the causal
+rate-distortion bound for an Ornstein--Uhlenbeck source
+\citep{gorbunovpinsker1974,kostinahassibi2019,nakahira2025}, with the
+information rate supplied by the public record and by the unpredictable
+part of orders. The economic content is that the second part is
+proportional to the current error, because price takers trade on it.
+
+\paragraph{Law III: strategic entry.}
+When insiders are strategic and decide whether to pay a research cost
+$k$, competition does not drive error to zero. Suppose entry is observed,
+$k$ lies strictly inside the monopoly window $\pi_2<k<\pi_1$ between the
+two-insider and the one-insider profit, and trading after entry follows
+the equilibrium of the affine Markov class. Then every
+simultaneous pure-strategy Nash equilibrium and every sequential
+subgame-perfect equilibrium has exactly one insider; symmetric
+mixed-strategy equilibria coexist for two or more potential entrants.
+Individual profit $\pi_n$ and aggregate profit $n\pi_n$ are strictly
+decreasing in the number $n$ of insiders for every auction spacing
+$\Delta>0$. With a single insider and an exponentially distributed
+announcement date, the share of prior variance still unresolved at the
+announcement tends to $\tfrac13$ as $\Delta\to 0$, whereas with two
+insiders it tends to $0$. The order of the limits in $k$ and $\Delta$
+therefore matters: faster trading can lock in one third of prior
+uncertainty instead of removing it. Uniqueness of the continuation
+equilibrium is within the affine Markov class with identically informed
+insiders, where every equilibrium is symmetric
+(Theorem~\ref{thm:law3-affine}); Chapters~\ref{ch:beyond-linear}
+and~\ref{ch:nongaussian} examine the restrictions that remain.
+
+\paragraph{Law IV: the fold and the capacity-cost floor.}
+Fixed charges of informed trading are paid out of trading revenue, and
+revenue is bounded by the rate at which a Bayesian price absorbs
+information: $\Pi\le\sigma_z\sqrt{\Sigma-2aV}$ for every nonanticipating
+strategy and every way of paying for capacity. Solvency at an aggregate
+charge $F$ therefore forces $V\le V_0(1-F^2/(\sigma_z^2\Sigma))$, there
+is a largest sustainable charge, and the error variance jumps when the
+charge crosses it (Theorem~\ref{la:thm:univ}; proved without filter
+regularity or average convergence for all rules of linear growth, and
+with unconditional closed-loop existence at every reaction delay
+$\tau>0$, in Theorems~\ref{rc:thm:univ} and~\ref{rc:thm:delay}). This is the robust part
+of the law. Its sharp form depends on the capacity contract, and the
+committed constant contract is the one solved in full.
+Suppose insiders rent a constant execution capacity $T$ at flow cost $f+kT$ and pay
+$x^2/(2T)$ to trade at rate $x$, in a stationary market whose
+fundamental has innovation variance $\Sigma$ and mean reversion $a$, with
+noise-trader volatility $\sigma_z$. Write $V_0=\Sigma/(2a)$ for the
+uninformed error variance and $V_\infty=2k$ for the competitive floor.
+The information spending that a time-averaged error $V$ can fund is
+\begin{equation}\label{front:eq:Phi}
+  \Phi(V)=\sigma_z\sqrt{\Sigma-2aV}\,\Bigl(1-\sqrt{2k/V}\Bigr),
+\end{equation}
+and every constant-capacity profile that funds spending $F$ has
+$V\ge v^*(F)=\min\{V\ge 2k:\Phi(V)=F\}$. The envelope $\Phi$ peaks at an
+error $V_1$ that obeys the cubic law $V_1^3=V_0^2\,V_\infty$, and the
+peak value is the largest spending the market can sustain,
+\begin{equation}\label{front:eq:fold}
+  F_c \;:=\; \max_{2k\le V\le V_0}\Phi(V)
+  \;=\; \sigma_z\sqrt{\Sigma}\,\Bigl(1-(V_\infty/V_0)^{1/3}\Bigr)^{3/2}.
+\end{equation}
+Two consequences follow. A thousandfold reduction of the competitive
+floor relative to $V_0$ lowers $V_1$ only tenfold. And for $a>0$ a
+spending requirement above $F_c$ admits no active equilibrium: price
+discovery switches off and the error is $V_0$. The approach to the
+threshold is not silent in general. The minimum solvent error $v^*(F)$
+rises continuously from $2k$ at $F=0$ to $V_1$ at $F=F_c$, and only then
+jumps by $V_0-V_1$ to $V_0$; the two active roots of $\Phi(V)=F$ merge
+at $V_1$ in a fold. Under free entry at a fee $f$ per insider the
+realised error climbs a staircase $V_N$ as insiders leave one at a time,
+with $V_N\ge v^*(Nf)$, and reaches $V_1$ when one insider remains. Only
+a fixed monopolist shows no change beforehand: its error stays at $V_1$
+for every fee up to $F_c$ and then moves to $V_0$ at once. Constant
+capacity is essential for the floor: Chapter~\ref{ch:dynamic-capacity}
+shows that committed time-varying capacity keeps $F_c$ and the fold but
+removes the floor $2k$, and that privately state-contingent capacity
+raises the threshold above $F_c$. With capacity rented on demand
+(Section~\ref{la:sec:od}) the linear profile is no longer a best reply:
+the best reply to a linear price is a barrier policy, worth $0.5747$
+against $0.3922$ at the benchmark. In the class of strategies whose
+posterior has a deterministic shape the fold survives exactly with $k$
+replaced by $2k/\pi$, and for a Brownian fundamental the static floor
+is $2k/3$. The floor $2k$ is therefore a property of one contract: for $a>0$ with
+capacity on demand, periodic public schedules of Gaussian linear bursts
+drive the average variance to zero as $V=F/\ell_G+O(F^2)$, which is
+optimal across both Gaussian linear and deterministic-shape profiles
+(Theorems~\ref{gf:thm:zero} and~\ref{gf:thm:rigid}).
+Section~\ref{cl:sec} removes the public schedule: a rule whose phase is
+read from the order flow has the same rate
+(Theorem~\ref{cl:thm:clockless}), and the constant $1/\ell_G$ is exact
+for all linear profiles whose gain is adapted to the order flow
+(Theorem~\ref{cl:thm:ray}). Across privately randomised profiles there
+is no lower bound linear in $F$, for any $a\ge0$: a mirror decoy profile
+attains $V\le CF/\sqrt{\ln(1/F)}$ for $a>0$
+(Theorem~\ref{cl:thm:decoy}, Corollary~\ref{cl:cor:o2}), and a push decoy
+with exact cycle retraction attains $V\le CF/\ln(1/F)$ for every $a\ge0$
+(Theorem~\ref{df:thm:push}, Corollary~\ref{df:cor:log}), matching the
+lower bound for deterministic push schedules
+(Proposition~\ref{df:prop:family}). None of these burst or decoy
+profiles is an equilibrium of the capacity game: silent mispriced states
+permit unbounded deviations, faking in every cycle multiplies profit by
+more than $1/q$, and every equilibrium of the rational-coin game has
+negative profit (Corollary~\ref{df:cor:silent},
+Proposition~\ref{df:prop:fake}, Theorem~\ref{df:thm:coin}). That
+negative sign is specific to the coin game, in which the trader chooses
+only the frequency of fake cycles. In the capacity game with all
+strategies every price rule leaves the trader a positive payoff, and
+every equilibrium has a surplus of at least $F_c(2k/\pi)$, because against every
+price rule she can trade so that her order flow looks like noise and
+the price has mean zero against her orders
+(Theorems~\ref{ef:thm:mimic}, \ref{ef:thm:centred}, \ref{ef:thm:pos}
+and~\ref{sr:thm}). Under the proportional rent and a stationary
+mean-reverting fundamental no equilibrium has a linear price with constant impact (Corollary~\ref{ef:cor:linear}). The equilibrium floor $V\ge\underline\kappa_{\rm eq}\Pi$
+holds in every equilibrium if $a>0$ and $2k<V_0$ (Corollary~\ref{vc:cor:stat}, through the reduction to
+profiles in Corollary~\ref{ef:cor:reduce}). An earlier bound for stationary profiles assumes bounds on two
+public co-movement ratios (Theorem~\ref{ef:thm:comove}). For $4ak\le\Sigma$ the bound $V\ge cF/\ln(1/F)$ holds
+across all privately adapted profiles (Corollary~\ref{vc:cor:sharp}). What remains open is whether the
+capacity game on demand has an exact equilibrium for a stationary Gaussian fundamental (for a small rent
+Theorem~\ref{dx:thm:main} gives an approximate one) and whether memoryless rules have a positive floor
+(Sections~\ref{cl:sec:open}, \ref{df:sec:open} and~\ref{ef:sec:open}). Without reaction delay,
+closed loops exist and are unique in law for bounded Lipschitz rules,
+and with public price history for rules of linear growth
+(Theorem~\ref{tz:thm:loop}); an eleven-run mesh, domain, seed and
+halved-step study at the benchmark finds the threshold surplus above
+$F_c(k/3)=0.55848$ in every run, pooling at $(M,L)=(20,1.15)$ to
+$0.56006$ (s.e.\ $0.00002$), or $+0.00158$ ($0.28$ per cent), without an
+interval certificate (Numerical result~\ref{tz:num:mesh}).
+
+\paragraph{Extensions.}
+\begin{itemize}
+\item \emph{Joint budget theorem} (Chapter~\ref{ch:joint}). In one
+  Gaussian economy with costly research, rented constant capacity and a
+  fixed cost of presence, every regular solvent profile satisfies an
+  exact budget identity, and the joint floor strictly exceeds the sum of
+  the information-cost and capacity-cost floors. For a Brownian
+  fundamental the ratio of the joint floor to that sum is at most the
+  root $y_\star=1.9051661\ldots$ in $(1,\infty)$ of $y^3=(y^2-1)^2$
+  (so $r_\star=\sqrt{y_\star}=1.3802775\ldots$ satisfies
+  $r_\star^4-r_\star^3-1=0$, the second smallest Pisot number), and
+  this constant is attained (Theorem~\ref{fl:thm:C}); the budget identity
+  extends to batch auctions with an announcement deadline
+  (Theorem~\ref{fl:thm:A}). The strategic part is restricted to
+  stationary linear profiles with a common report. Section~\ref{mod:jbs}
+  solves one equilibrium of the batch economy with research, capacity,
+  a deadline and free entry: the trading stage reduces to one scalar
+  equation, each strategy is optimal against all admissible deviations,
+  and the equilibrium lies on the budget surface. At the benchmark four
+  insiders enter, the club report error $s^*$ is computed in 60-digit arithmetic (Numerical result~\ref{jmc:num:s}),
+  and all residuals are below $10^{-50}$; Section~\ref{jmc:sec} proves
+  monotonicity and uniqueness of the trading-stage gap equation for all
+  parameters (Theorem~\ref{jmc:thm:mono}). On a grid of 27
+  parameter points the club equilibrium error is $1.017$ to $2.588$
+  times the joint floor at the binding charge (median $1.477$). Under
+  the club and competing vendors, and at 23 of 25 points under open desks, the excess is under-provision of research, whereas with private own desks
+  ($\Delta=0.01$) research accounts for $26$ to $97$ per cent of the
+  excess (median near one half) and the trading gap for the rest
+  (Numerical result~\ref{jmc:num:verdict}). Uniqueness of the club's
+  report choice and entry count remains computed, not proved.
+  Section~\ref{ji:sec} treats independent private signals: an
+  equilibrium in which each insider trades on the own forecast error
+  closes in three states and exists for exactly one capacity rent and
+  one research cost at given primitives
+  (Theorems~\ref{ji:thm:closure}, \ref{ji:thm:br} and~\ref{ji:thm:G});
+  on that closure family, in the limit of precise research, net rent is
+  positive only for $N\le3$, the error is $1.20$ ($N=2$) and $1.33$
+  ($N=3$) times the floor, and the excess is the pricing gap
+  (Theorem~\ref{ji:thm:limit}, Numerical result~\ref{ji:num:share}).
+  Section~\ref{igr:sec} removes the cost restriction: the exact best
+  response to a $K$-state profile adds one private state
+  (Proposition~\ref{igr:prop:br}), distance from equilibrium is measured
+  without truncation error by the single best-response gain
+  $\varepsilon_K$ (Theorem~\ref{igr:thm:eps}), and in all 34 tested
+  economies the best-response hierarchy converges geometrically to
+  rounding error (Numerical results~\ref{igr:num:hier}
+  and~\ref{igr:num:generic}), showing that at generic costs the floor
+  still holds (Proposition~\ref{igr:prop:floor}) and the pricing gap
+  remains dominant, while the research share can be positive (up to $0.07$) and $N=4$ or $5$ insiders can earn positive net rent.
+  For the unseasoned transition, existence of a solution of the
+  equilibrium system is proved (Theorem~\ref{ji:thm:exist}), a solution
+  is an equilibrium if and only if the tridiagonal round-trip recursion
+  of Theorem~\ref{igr:thm:chain} stays positive (Proposition~\ref{jbs:prop:path},
+  corrected in Edition v38.0), and the gap certificate proves
+  $\mathcal Q<0$ for every lot-corner solution at every capacity rent
+  (Theorems~\ref{igr:thm:gap} and~\ref{igr:thm:lot}). For a moving
+  fundamental the scalar bound
+  $\kappa_t\le\tfrac14$ holds on every solution, for two or more insiders
+  (Theorem~\ref{mru:thm:N2}) and for one (Theorem~\ref{np:thm:N1}). So every
+  solution with the capacity condition is an equilibrium at every capacity
+  rent, and a symmetric linear Markov equilibrium with trade exists if and only if
+  $\bar\gamma^0>2k$, also without mean reversion and in the lot (Corollary~\ref{np:cor:exist}); the earlier
+  capacity threshold (Corollary~\ref{ji:cor:all},
+  Proposition~\ref{igr:prop:prim}) is no longer needed. The proof for one
+  insider does not go through the gap certificate (G1), which fails on computed
+  solutions with a moving fundamental (Numerical result~\ref{mru:num:G1}). If
+  $\gamma_1=\alpha^2g_0+\iota>0$, the transition path is unique at every capacity cost parameter and at every rent
+  below $\bar\gamma^0/2$, for every number of insiders
+  (Corollary~\ref{uq:cor:all}; for two or more insiders the proof is
+  computer-assisted in part).
+\item \emph{Beyond the linear class} (Chapter~\ref{ch:beyond-linear}).
+  With signal correlation $\rho<1$ the continuous-time game reduces,
+  under the time change $t=1-e^{-2\nu T}$, to the fixed-horizon
+  equilibrium of \citet{backcaowillard2000}, yielding the closed-form
+  path and the one-insider error $1-2\rho/3$; the zero-cost iterated
+  limit $\tfrac13$ is special to $\rho=1$. These order-of-limits
+  statements compare the discrete model at $\rho=1$ with the
+  continuous-time game at $\rho<1$, which is the limit of the discrete
+  games. Existence and uniqueness of the discrete equilibrium in the
+  symmetric linear class are proved for every $\Delta>0$. The
+  continuous-time rent is the incomplete-gamma profit formula of
+  \citet[Corollary~3]{backcaowillard2000} in the new clock, and rent
+  descent $\sqrt{n+1}\,\pi_{n+1}^c<\sqrt n\,\pi_n^c$ holds for every
+  $n\ge1$ and $\rho\in(0,1)$ (Theorem~\ref{rd:thm:descent}); in discrete
+  time descent is proved only for intervals below a threshold that is
+  not explicit. Nonlinear deviations from the linear equilibrium are
+  unprofitable. Nonlinear equilibria of the one-shot game are excluded
+  to first order and, among symmetric pure strategies, in an explicit
+  ball of a weighted $C^2$ norm (Appendix~\ref{app:nonlinear_uniqueness}):
+  of radius $5.4\times10^{-6}$ for two insiders by an explicit two-point
+  estimate (Theorem~\ref{nu:thm:main}), and of radius $0.045$ for two
+  insiders ($0.10$ for one, $0.0026$ for ten) by a computer-assisted
+  estimate in the same norm (Theorem~\ref{mr:thm:radii}). Outside that
+  ball uniqueness is open for $n\ge2$; the saturation argument that
+  settles one insider does not extend, and its substitute is a sharp
+  inequality that every continuous symmetric equilibrium satisfies
+  (Theorem~\ref{mt:thm:main}).
+\item \emph{Outside Gaussianity} (Chapter~\ref{ch:nongaussian}). The
+  one-insider continuous-time limit is solved for every law: the residual
+  error is $\phi^*\ge\tfrac13$, with equality only for the normal law,
+  and sharp bounds on the rent factor and on $\phi^*$ over symmetric
+  laws are given (Section~\ref{mod:md}). Rent descent is proved for the
+  binary one-shot game and is numerical elsewhere. At a positive auction
+  interval the one-insider values are attained, up to $O(\Delta)$, by
+  exact-pricing $\varepsilon$-equilibria for every law with finite
+  variance; for a binary value with one insider, exact discrete
+  equilibria exist for one auction at every public belief and for two
+  auctions with a first-auction position limit, while existence on
+  longer horizons and convergence of exact equilibria as $\Delta\to0$
+  are open. The binary duopoly rent is of order $\Delta^{1/3}$ by a formal
+  expansion; it is proved to be $O(\Delta^{1/6})$ for equilibria that
+  satisfy two one-sided structural hypotheses
+  (Corollary~\ref{bd:cor:A}), and the fourth-order balance of the
+  expansion is proved, with an explicit remainder, for profiles with a
+  constant signal size (Theorem~\ref{bd:thm:B};
+  Appendix~\ref{app:nongaussian_limits}).
+\item \emph{Identification} (Chapter~\ref{ch:identification}). Public
+  prices and order flow determine three numbers of the stationary economy
+  and no cost parameter; the further observations that do are named.
+\item \emph{Dynamic Law~IV} (Chapter~\ref{ch:dynamic-capacity}). The
+  fold is robust to committed capacity schedules and adjustment costs;
+  the floor is not. With capacity on demand (Section~\ref{la:sec:od})
+  the collapse at a largest sustainable charge holds for every capacity
+  technology, the exact best reply to a linear price is a barrier
+  policy, and the static floors are $2k$ (committed), $4k/\pi$ (linear
+  rule on demand) and $2k/3$ (best profile of deterministic shape, Brownian
+  fundamental), whereas for $a>0$ public Gaussian burst schedules achieve
+  zero floor at rate $V=F/\ell_G+O(F^2)$ (Section~\ref{gf:sec}) and the
+  collapse bound and first-order Fisher regularity hold for Lipschitz
+  rules of linear growth without classical density assumptions
+  (Section~\ref{rc:sec}). The schedule can be replaced by a rule
+  adapted to the order flow, privately randomised mirror and push decoys
+  drive the variance to $O(F/\sqrt{\ln(1/F)})$ and $O(F/\ln(1/F))$ for
+  $a\ge0$ while failing equilibrium incentive compatibility
+  (Sections~\ref{cl:sec} and~\ref{df:sec}), and loops without delay
+  exist (Section~\ref{tz:sec}). Every equilibrium of the game with
+  capacity on demand has a surplus bounded below by an explicit positive
+  constant, and its variance floor is reduced to a statement about
+  profiles (Section~\ref{ef:sec}); threshold rules with constant slope and threshold cross the bound
+  $F_c(k/3)$ near $a_*\approx0.15$ to $0.16$ at the benchmark rent, in a
+  lattice computation (Section~\ref{fb:sec}); both signs are proved in
+  limiting regimes of $ak/\Sigma$ (Section~\ref{ts:sec}).
+\item \emph{Jumps and multiple marks} (Chapter~\ref{ch:jumps-marks} and Section~\ref{mm:sec:marks}).
+  Independent jumps leave the diffusion floor in place but their
+  variance is not part of the universal floor; with two delayed marks
+  the decay rate is set by the earlier delay.
+\item \emph{Analysis plan for a test} (Chapter~\ref{ch:prereg}). An analysis
+  plan with simulated power. It reports no empirical result and is not
+  yet locked. The disclosure arm tests Theorem~DR1 jointly with the entry
+  institution and a proxy for the marginal market; under the bound of
+  Theorem~DR6 it needs at least 12{,}800 events and detects only
+  near-total exit. The tick-size arm rests on
+  Corollary~\ref{cs:cor:tick} of Appendix~\ref{app:delta_cs} through two
+  assumptions that are not theorems (a bridge from the tick to the
+  auction interval or to a levy on rent, and a proxy for the set of
+  markets the corollary names); its power table is still to be
+  regenerated.
+\end{itemize}
+
+\paragraph{Appendices.}
+The appendices contain proofs that the chapters state and use, and
+results that have no chapter of their own. Each appendix stands at the end of its part.
+\begin{itemize}
+\item \emph{Hidden entry} (Appendix~\ref{app:hidden_entry}). When the
+  market maker does not observe the number of insiders, the total
+  informed rent satisfies $\Pi/G_{\max}\le\Phi(1-\bar V)$ for a function
+  $\Phi\le1$ of the normalized price error $\bar V$ that equals one only
+  at $\bar V=\tfrac13$; no-entry is never an equilibrium; and in every
+  equilibrium the error is at least $V_{\min}(k/G_{\max})>0$
+  (Theorems~\ref{he:thm:frontier}, \ref{he:thm:nopure}
+  and~\ref{he:thm:floor}). Section~\ref{hf:sec} sharpens this floor to a
+  closed form $L_*(z)$, $z=k/G_{\max}$, that needs no symmetry and only
+  that the market maker does not see entry: $L_*(1)=0.272112$ against
+  $V_{\min}(1)=0.1314$, and $L_*(z)\ge\tfrac13$ for $z\ge1.044908$, with
+  the Poisson-pool floor $L_\infty(1)>0.611$ certified in
+  outward-rounded interval arithmetic (Theorem~\ref{hf:thm:floor},
+  Certificate~\ref{hf:cert:poisson}). A symmetric equilibrium with endogenous entry
+  probability is shown to exist for two potential insiders when orders
+  and deviations are confined to a compact class of capped Lipschitz
+  strategies (Theorem~\ref{dh2:thm:exist}). For one potential insider and
+  a single auction a trading equilibrium in unrestricted order functions
+  exists for every entry probability (Theorem~\ref{hu:thm:one}). For
+  symmetric pools the floor is raised: with two potential insiders the
+  error is at least $\bigl((4z^2-1)/(4z^2+1)\bigr)^2$ at the normalized
+  cost $z=k/G_{\max}>\tfrac12$, and the full bound, evaluated
+  numerically, exceeds $\tfrac13$ for $z\ge0.743$
+  (Corollary~\ref{hu:cor:floor}, Theorem~\ref{hu:thm:band}). Existence in
+  unrestricted strategies for two or more potential insiders or for more
+  than one auction, and the limit of the error as $\Delta\to0$, are open.
+\item \emph{The auction interval} (Appendix~\ref{app:delta_cs}). The
+  monopoly rent is strictly decreasing in $\Delta$, every oligopoly rent
+  is strictly unimodal, and every fixed-count error is strictly
+  increasing; the sign of the effect of a longer interval on the error
+  is determined except in two cases of duplication, and the insider
+  count and the rent curves are identified from moments observed before
+  the change (Theorems~\ref{cs:thm:rent-shape}, \ref{cs:thm:cs}
+  and~\ref{cs:thm:ident}). Two orderings of constants are
+  interval-certified.
+\item \emph{Local uniqueness} (Appendix~\ref{app:nonlinear_uniqueness}).
+  The linearized equilibrium operator of the one-shot game has two bands
+  in the Hermite basis, which gives the local uniqueness statement above
+  (Theorems~\ref{nu:thm:hermite-bidiag} and~\ref{nu:thm:main}). An exact
+  splitting of the nonlinear remainder gives a uniqueness criterion on
+  balls of the same norm (Theorem~\ref{mr:thm:criterion}), with
+  computer-assisted radii from $0.10$ ($n=1$) to $0.0026$ ($n=10$)
+  (Theorem~\ref{mr:thm:radii}). For $n\ge2$ the loss-saturation route to
+  global uniqueness fails exactly; a conservation law and a sharp
+  inequality replace its envelope step (Theorem~\ref{mt:thm:main}), and
+  global uniqueness stays open. For the
+  dynamic game two propositions treat restricted classes for every number
+  of insiders. For one insider in continuous time the linear rule is the
+  only pricing rule that is smooth, Markov in the price and supports a
+  classical value function (Theorem~\ref{dn:thm:unique}); for a value law
+  of finite variance the rule of Theorem~\ref{ng:thm:ct} is the only one of
+  that kind (Corollary~\ref{dn:cor:general}). In discrete time three classes
+  with price-dependent or nonlinear orders contain only the linear
+  equilibrium (Theorems~\ref{dn:thm:condaffine} and~\ref{dn:thm:psiaffine},
+  Corollary~\ref{dn:cor:gap}). Path-dependent pricing rules and the dynamic
+  game with several insiders outside the affine class remain open.
+\item \emph{Non-Gaussian fundamentals at a positive interval}
+  (Appendix~\ref{app:nongaussian_limits}): the approximate-equilibrium
+  theorem for one insider (Theorem~\ref{n1:thm:main}), a bound on the
+  rent of the binary game by the price error
+  (Corollary~\ref{br:cor:pif}), conditional bounds for the binary
+  duopoly, the sharper one being $\pi_2=O(\Delta^{1/6})$ under one-sided
+  hypotheses (Corollary~\ref{bd:cor:A}), a formal expansion of its rate,
+  a proof of the fourth-order balance of that expansion for profiles
+  with a constant signal size (Theorem~\ref{bd:thm:B}), and for one
+  insider with a binary value, exact equilibria for one auction at every
+  belief and for two auctions with a first-auction position limit,
+  together with $\varepsilon\to0$ stability at fixed $\Delta$ and the
+  obstructions for $T\ge3$ (Theorems~\ref{be:thm:last}
+  and~\ref{be:thm:two}, Propositions~\ref{be:prop:weak}
+  and~\ref{be:prop:meas}).
+\item \emph{Law~IV against all deviations} (Appendix~\ref{app:law4}).
+  With capacity committed at time zero, as a constant, as an
+  $\mathcal F_0$-measurable random level or as a deterministic schedule,
+  the stationary linear profile is a best response among all adapted
+  order rates, with an exact formula for the loss of any other rate
+  (Theorems~\ref{ad:thm:A} and~\ref{ad:thm:B},
+  Corollary~\ref{ad:cor:nash}). A capacity that reacts to the pricing
+  error yields a strictly higher payoff
+  (Proposition~\ref{ad:prop:reactive}). The concavification behind the
+  continuum bound of Section~\ref{sec:cap-continuum} is proved
+  analytically for all parameters (Theorem~\ref{fr2:T:conc}), and the
+  single-crossing storage certificate holds analytically for all
+  $\theta\in[0,1)$ up to the closed-form threshold
+  $\beta^\dagger(\theta)$ (Theorem~\ref{fr2:T:sharp}; at the benchmark
+  $\theta=1/10$, $B\le 9.0164302058\ldots$, superseding the
+  computer-assisted certificate on $[4.7434165,\,9]$), while the range
+  $\beta>\beta^\dagger(\theta)$ with a larger entropy coefficient remains
+  open.
+\item \emph{The secret audit date} (Appendix~\ref{app:secret_audit}).
+  For the single-bond problem of Chapter~\ref{sec:timing}: the minimax
+  equality and an optimal bond at every finite horizon
+  (Theorems~\ref{sa:thm:duality} and~\ref{sa:thm:saddle}), the existence
+  of the long-horizon limit of the deterrence gain
+  (Theorem~\ref{ml:thm:limit}), its strictly negative value for the
+  empty bond in closed form (Theorem~\ref{ml:thm:zero}), and analytic
+  bounds valid for all parameters. The value of the limit for a positive
+  bond is not known. A one-sided transfer inequality
+  $\mathfrak D_\infty\ge\mathfrak D_h-\mathsf K_{\mathrm{tr}}/h$ holds with a
+  constant that evaluates in floating point to about $1.1$ at the
+  benchmark (Theorem~\ref{tk:thm:main}, Numerical
+  result~\ref{tk:num:K}), against $10^4$ in the existence proof. It is
+  conditional: no finite-horizon value of the single-bond problem has
+  been computed, and the finite-horizon certificates of
+  Chapter~\ref{sec:timing} concern a different object
+  (Remark~\ref{tk:rem:scope}).
+  A bond with two accounts, an all-or-nothing test of order flow and a
+  test of one smoothed mark residual, gives a lower bound on the limit
+  for all parameters (Theorem~\ref{ob:thm:main}). At the benchmark its
+  right-hand side is certified in outward-rounded interval arithmetic to
+  be at least $0.0073977$ (Certificate~\ref{ob:num:bench}, computed
+  lower endpoint $0.007399624127$, taking Theorem~\ref{ob:thm:main} as
+  given), above the earlier certified lower endpoint $0.0048387$ of
+  Certificate~\ref{vt:st:22}; with the unchanged certified upper endpoint
+  $0.0109828$ the certified bracket ratio falls from $2.27$ to $1.485$.
+\item \emph{Filter regularity} (Appendix~\ref{app:filter_reg}). The
+  regular filter assumption of Section~\ref{sec:pathwise} and
+  the pathwise entropy balance are proved for bounded nonlinear order
+  flow with bounded derivatives and public feedback, for a scalar state
+  with a Brownian component and no jumps (Theorems~\ref{fr1:T:reg}
+  and~\ref{fr1:T:bal}). They are also proved for the unbounded linear
+  rule $\mathsf T_t(\mu_t-p_t)$ with a history-dependent loading and
+  price such that $\mathsf T_t^2(1+p_t^2)$ is integrable in time on
+  almost every path, for a scalar linear
+  state with diffusion coefficient $S\ge0$, no jumps and an initial law
+  $\Gamma_0*N(0,v_0)$ with $v_0>0$ and $\Gamma_0$ of Gaussian tails; the filter is then a Gaussian convolution
+  whose variance solves a Riccati equation along the observed path
+  (Theorems~\ref{lf:T:rep}, \ref{lf:T:reg} and~\ref{lf:T:exp}), and the
+  closed loop with the Bayesian price exists for a bounded loading and
+  a Gaussian prior (Proposition~\ref{lf:P:loop}). The sum of a linear
+  and a bounded nonlinear channel, jumps combined with a
+  history-dependent loading or with a nonlinear channel, and nonlinear
+  channels with zero diffusion are not covered.
+\item \emph{Supplementary results} (Appendix~\ref{app:supplement}). A
+  first-order law for a mark at a secret uniform date under a split
+  budget, proved for deterministic gain schedules
+  (Theorem~\ref{ha:thm:unif}); first-order values for nonlinear
+  deviations in the stationary deterrence problem; a strict-matching
+  robustness table for the fund data (Section~\ref{ha:app:ncsr}); and discontinuous partially
+  revealing equilibria in a multi-asset noisy rational expectations
+  economy (Theorems~\ref{ha:thm:cut}, \ref{ha:thm:cutlarge}
+  and~\ref{ha:thm:fr}, Section~\ref{ha:app:ree}).
+\item \emph{Further supplementary results, second group}
+  (Appendix~\ref{app:complements},
+  Sections~\ref{cb:sec:mark}--\ref{cb:sec:ceil}). A deviation that does
+  not raise the causal conditional variance cannot pay, while one that
+  lowers the smoothing variance can
+  (Theorem~\ref{cb:thm:causal}, Corollary~\ref{cb:cor:deflation}); a
+  criterion for continuous cuts in the multi-asset economy
+  (Proposition~\ref{cb:prop:qc}); the $2^N$ fixed points of policy
+  iteration in the Kyle model and a computer-assisted count of their
+  unstable directions (Proposition~\ref{cb:prop:fp},
+  Theorem~\ref{cb:thm:count}); floors and ceilings for capital in error
+  that learns, under an assumed sandwich, and a fixed-fee hurdle
+  (Theorems~\ref{cb:thm:floor}, \ref{cb:thm:ceiling}
+  and~\ref{cb:thm:ff}); the error time of a learning market
+  (Theorems~\ref{cb:thm:decoy} and~\ref{cb:thm:inf}); and an exact
+  first-order sanction ceiling against bounded odd directions
+  (Theorem~\ref{cb:thm:ceil}).
+\item \emph{Further supplementary results}
+  (Appendix~\ref{app:complements}). With privately adapted capacity and
+  a two-state fundamental the pricing-error variance has no positive
+  floor and its least value at profit $F$ is $C_WF^2/\ln(1/F)$ to
+  leading order if the charge is smaller than the distance of the two values (Theorem~\ref{ca:thm:tele}); the rate of the capacity
+  ceiling (Theorem~\ref{ca:thm:ceiling}); publicly observed capacities
+  (Theorem~\ref{ca:thm:obs}); the Law~II relation for a scalar
+  Ornstein--Uhlenbeck state under causal feedback without filter
+  regularity (Theorem~\ref{ca:thm:ent}); welfare thresholds at the fold
+  and contagion across assets (Theorems~\ref{ca:thm:planner}
+  and~\ref{ca:thm:synergy}).
+\end{itemize}
+
+\paragraph{Results added in Edition v41.0.}
+The statements, with their hypotheses, are in Tables~\ref{front:tab:ledgerM},
+\ref{front:tab:ledgerN} and~\ref{front:tab:ledgerO}. All concern stated models.
+\begin{itemize}
+\item \emph{Capacity on demand, Gaussian fundamental.} Let the fundamental be mean reverting and
+  start in its stationary law. Every equilibrium has a
+  long-run price error between $1.7\cdot10^{-4}$ and $3.26$ times $(kV_0^2)^{1/3}$
+  when $k\le V_0/15$ (Theorem~\ref{cr:thm:cube}). To leading order as $k\to0$ the
+  two constants are $0.120$ and $2.348$ times $(2kV_0^2/3)^{1/3}$
+  (Theorem~\ref{ck:thm:eq}); the lower bound with explicit remainder that is behind the first of them
+  (Theorem~\ref{ck:thm:main}) has content only for $k/V_0<2.7\cdot10^{-4}$. These are statements about equilibria that exist, and
+  none is known to exist in this game. For small rent there is an approximate one
+  (Theorem~\ref{dx:thm:main}).
+\item \emph{Capacity on demand, news that jumps.} With one informed trader, let the news have stationary independent increments, finite
+  variance and jumps, with or without a Gaussian part. There is a positive number, which depends on the mean reversion and on
+  the law of the news, such that for all small $k$ every equilibrium has a long-run error above it
+  (Theorem~\ref{jl:thm:main}). It tends to zero if the jumps become small. The price must be a functional of the order flow. For finite
+  chains such a floor is Theorem~\ref{ns:thm:floor}.
+\item \emph{News that jumps, existence under a ceiling.} Let $a>0$, and let the news be square integrable with jumps and with a continuous part or
+  infinitely many jumps in finite time, and let the initial law have a bounded density with respect to the stationary law.
+  Payoffs are averages over a finite horizon, or discounted if the large jumps have an exponential moment. Then approximate
+  equilibria exist under every ceiling on the order rate. If the charge is small, the view long and the ceiling not too low, the error of every
+  sufficiently accurate one is above a number that depends on neither the charge nor the ceiling (Theorem~\ref{je:thm:main}). Exact
+  equilibria of the ordinary game are open.
+\item \emph{Around the exact equilibrium, and existence.} Other initial laws (Section~\ref{fg:sec}), the linear theorem near
+  the hidden band (Section~\ref{fh:sec}), decay and the Gaussian linear problem (Section~\ref{gh:sec}), existence by
+  compactness (Section~\ref{kh:sec}) and with a split record (Sections~\ref{mh:sec}, \ref{sg:sec}). For an initial law that does
+  not match, an exact equilibrium of the game without a ceiling is not known to exist.
+\item \emph{What a trader can secure.} Let $a>0$. Against every real-valued price rule she can
+  come as close as she likes to the largest surplus of a centred profile, one whose orders the public
+  cannot forecast (Theorem~\ref{sr:thm}). An explicit strategy comes as close as one likes to the smaller
+  amount $F_c(2k/\pi)$, if $4k<\pi V_0$ (Theorem~\ref{sr:thm:explicit}).
+\item \emph{Profit and error.} For $4ak\le\Sigma$ the surplus of any privately
+  adapted profile is at most of order $V\ln(\mathrm e+k/V)$, so the order
+  $F/\ln(1/F)$ of the least error at surplus $F$ is exact
+  (Corollary~\ref{vc:cor:sharp}). The bounds hold for orders of finite variation
+  too (Theorem~\ref{vf:thm:main}).
+\item \emph{Existence.} With a ceiling on the order rate and a finite horizon, equilibria exist for
+  compact public records and for stored grids with public lotteries, and
+  $\varepsilon$-equilibria for the full record (Section~\ref{ge:sec}). For a
+  two-state fundamental the game without a ceiling has an equilibrium at every
+  rent $0<2k<V_0$ (Theorem~\ref{dq:thm:exist}).
+\item \emph{An exact equilibrium with a proportional charge.} For a Brownian
+  fundamental, a randomly timed announcement or discounting, and a uniform initial
+  error of the half-width that belongs to the charge, the price rule with constant
+  impact and the order that keeps the error in a band are an equilibrium
+  (Theorem~\ref{fe:thm:eq}); with public resets the same holds for long-run averages
+  (Theorem~\ref{fe:thm:reset}). Neither the proportional charge nor the band without
+  trade is new. No uniqueness is claimed for the price rule, and existence for the
+  stationary Gaussian fundamental with capacity on demand remains open.
+\item \emph{Orders that are singular in time.} For a Brownian fundamental and a uniform initial
+  error such an order can be hidden from the public completely (Theorem~\ref{fv:thm:hide}).
+\item \emph{Learning from orders.} For orders with a rate of finite mean square, the
+  information that the public gains about the secret is at least the mean square of the part of the
+  unexpected orders that the secret explains, divided by $2\sigma_z^2$, with equality if the public sees
+  only the order flow (Theorem~\ref{lb:thm:main}). For orders of finite variation the inequality and,
+  under a moment condition, the bound that comes from the variance remain
+  (Theorems~\ref{ls:thm:main} and~\ref{ls:thm:var}); the bound that comes from entropy can fail
+  (Theorem~\ref{ls:thm:free}).
+  Chapter~\ref{ch:relations} states how the four laws are related.
+\end{itemize}
+
+\input{chapters/changelog_v410.tex}
+\input{register/changelog_parts.tex}
+
+\paragraph{Where the budget binds.}
+Three families of results locate the budget in settings that matter for
+market design.
+\begin{itemize}
+\item \emph{Disclosure.} A public report that is better in the
+  Blackwell order can raise the terminal pricing error, because it can
+  remove the entrant whose trading would have revealed the rest.
+  Theorems DR0--DR6 give the exact size of the effect: the supremum of
+  the increase is $\tfrac23$ of prior variance, not attained at any
+  finite $\Delta>0$; it is $\tfrac13$ when $k\to 0$ jointly with
+  $\Delta\to 0$; and in that joint limit it vanishes under symmetric
+  independent mixed entry.
+\item \emph{Invisibility and verification timing.} Building on the
+  inconspicuous-trading results of \citet{kyle1985} and \citet{back1992}, there is
+  a family of off-equilibrium strategies with positive rent under which
+  public order flow has exactly the law of pure noise (zero
+  Kullback--Leibler divergence and zero total-variation distance). A
+  verifier who relies on a later mark sees evidence that decays as
+  $e^{-aD}$ in the lag $D$, so the bond needed to deter grows as
+  $e^{aD}$.
+\item \emph{Market design and automation.} A converse for batch-auction
+  mechanisms bounds what a change of trading clock can buy, and a
+  duty-cycle benchmark gives the exact error-minimising silence length
+  for trading desks that share a cost structure.
+\end{itemize}
+
+\paragraph{A common framework.}
+The four laws, the disclosure reversal, order-flow stealth and the
+decay of delayed evidence are statements about one object, the
+decomposition \eqref{front:eq:decomp} of the squared price error, and
+they share one form: a lower bound on a named leg of that error over
+every equilibrium of a stated class. They are proved in different
+economies with different error measures (a squared Sharpe ratio in
+Law~I, a variance or a share of prior variance in Laws~III and~IV), so
+the synthesis is a taxonomy. Chapter~\ref{ch:joint} proves one joint
+statement, for research cost, rented capacity and entry; the deadline
+auction of Law~III is not part of that economy. The results also depend
+on one another. Law~II takes the cost floor of Law~I and joins it to a
+noise floor by a maximum. Law~III determines how many informed traders
+the cost of research admits, and the disclosure theorems are its
+comparative statics in the precision of public news: a better report
+lowers the profit from research and can remove an entrant. Law~IV prices
+the capacity through which an entrant's information reaches the price.
+The stealth theorem then shows that public order flow carries no
+evidence about whether the paid-for trading takes place, so a contract
+or a regulator has to rely on a later mark, and the decay theorem
+prices that reliance: evidence falls as $e^{-aD}$ in the lag $D$ and
+the deterring bond rises as $e^{aD}$. Two kinds of constraint recur
+throughout. Solvency constraints (Laws~I, III and~IV) say
+that whoever makes the price accurate is paid out of the price error.
+Observability constraints (Law~II, stealth and evidence decay) say what
+no payment can buy, because the record that would be needed does not
+contain it. Chapter~\ref{ch:relations} states which assumptions each of the four laws uses in one
+market. We have no single statement from which the four laws follow.
+
+\paragraph{What is new relative to the literature.}
+Each comparison below states what the earlier work establishes and
+what is added here; novelty is claimed to our knowledge.
+\begin{itemize}
+\item \citet{grossmanstiglitz1980} prove that fully revealing
+  prices are incompatible with costly information and compute the
+  equilibrium degree of inefficiency in one CARA-normal economy.
+  Law~I is an inequality over all price-taking equilibria satisfying
+  (IV), (TV), (SF) and (IR) with date-by-date purchase rights, without
+  Gaussian structure and with resale, delegation and bundling allowed.
+  Their economy attains the exponential CARA-normal counterpart of the
+  bound (which dominates \eqref{front:eq:lawI} and agrees with it to
+  first order), so the relation they compute between error and spending
+  is the extreme Gaussian case of the class and not a property of one
+  isolated model. The proof decomposes the slack into five nonnegative
+  terms characterizing equality, and explicit examples show that
+  date-by-date exit rights and public measurability of spending cannot
+  be dropped from the pointwise form.
+\item \citet{kyle1985} and \citet{back1992} show that a single insider
+  trades inconspicuously on the equilibrium path and that the price
+  reaches the value at a known terminal date. Two things are added.
+  The number of insiders is an outcome of an entry stage, not a
+  primitive. And inconspicuousness extends off the equilibrium path:
+  for every bounded deterministic filter gain keeping the shadow
+  variance positive (and, at fixed capacity, every publicly predictable
+  linear slope with square-integrable rate) there is a strategy
+  whose order flow has exactly the law of noise, and the family
+  contains deviations with positive rent, so conduct cannot be verified
+  from order flow at any sample size.
+\item \citet{holdensubrahmanyam1992} show that a fixed number
+  $N\ge 2$ of identically informed insiders reveal their information
+  almost immediately as the auction interval shrinks. That result is
+  an input here ($f_2=O(\Delta)$). The addition is that $N$ is chosen:
+  with observed entry and $k$ in the window $\pi_2<k<\pi_1$ the second
+  insider does not enter, so the fast-trading limit of the unresolved
+  share is $\tfrac13$ and not $0$. Efficiency through competition holds
+  along paths with $k=o(\sqrt{\Delta})$ and fails along paths with
+  $\Delta=o(k^2)$.
+\item \citet{caldenteystacchetti2010} analyse the single insider
+  facing a random announcement date; the constant $\tfrac13$ belongs to
+  that monopoly limit and is not claimed. What is added is its role:
+  entry selects the monopoly outcome, and the exact disclosure bounds
+  follow from it, namely $\tfrac23=1-\tfrac13$ over all parameters, not
+  attained at any finite $\Delta$, and $\tfrac13$ as $k\to 0$.
+\item \citet{cetin2025} solves the finite-horizon problem of one
+  insider with a static value and an exogenous quadratic penalty $c$ on
+  the trading rate; the terminal error vanishes as $c\downarrow 0$.
+  Setting $T=1/c$ and $k=f=0$ identifies the execution cost used here
+  with that penalty. Law~IV makes capacity a rented input at marginal
+  price $k>0$ in a stationary market with any number of insiders. The
+  error then has the floor $2k$ that entry approaches and does not
+  cross, the cubic law $V_1^3=V_0^2V_\infty$ and the finite spending
+  threshold $F_c$. The two analyses quantify different experiments and
+  neither contains the other.
+\end{itemize}
+The closed forms of these papers are recovered as equality cases or
+used as inputs. What they do not provide, and what the laws supply, is
+the quantifier: a bound that holds for every equilibrium of a class and
+therefore cannot be removed by choosing preferences, noise or contracts
+inside it.
+
+\paragraph{Standing of the extensions.}
+Targeted literature searches were made for the main results of
+Chapters~\ref{ch:joint}, \ref{ch:beyond-linear}, \ref{ch:nongaussian},
+\ref{ch:dynamic-capacity}, \ref{ch:jumps-marks}
+and~\ref{ch:identification} and for Theorem~\ref{thm:law3-affine}. They
+covered informed trading with random horizons and with several insiders,
+information acquisition and trading costs, filtering bounds and the entropy
+power inequality, periodic and ergodic control, inspection and detection,
+and the identification of informed trading from prices and order flow.
+
+The searches found the following, which is attributed where it is used and
+is not claimed. In Chapter~\ref{ch:beyond-linear}: the existence and
+convergence theorem of \citet{choilarsen2026} on a fixed horizon, of which
+the discrete-time results here are the counterpart for a geometric deadline;
+the continuous-time equilibrium, elementary duopoly path and
+incomplete-gamma profit formula of \citet{backcaowillard2000}
+(Theorem~1, equation~(42$'$), Corollary~1 and Corollary~3, transferred
+by the time change $t=1-e^{-2\nu T}$); concurrent work on correlated
+many-insider trading with quadratic costs
+\citep{armiliocampicetin2026}; and uniqueness of the one-shot
+equilibrium with one insider
+\citep{mclennan2017,monteirotourky2026}. In
+Chapter~\ref{ch:nongaussian}: the one-insider equilibrium with a random
+horizon for a general value law \citep{cetin2018,cetindanilova2018}, of
+which Theorem~\ref{ng:thm:ct} is a representation in Gaussian coordinates,
+and the binary equilibrium and its rent \citep{backbaruch2004}. In
+Chapter~\ref{ch:dynamic-capacity}: the general principle that periodic
+controls can beat steady states when the static problem is not concave
+\citep{colonius1988,carlsonhaurieleizarowitz1991}. In
+Chapter~\ref{ch:jumps-marks}: the entropy power inequality
+\citep{shannon1948,stam1959}, the separation of jumps from diffusion at
+high frequency \citep{aitsahaliajacod2008,mancini2009}, the fixed-point
+smoother \citep{rauchtungstriebel1965,meditch1967} and the concavity of the
+parallel sum \citep{andersonduffin1969}. In
+Chapter~\ref{ch:identification}: entry-threshold bounds
+\citep{bresnahanreiss1991}, repeated measurements
+\citep{kotlarski1967} and joint identification from returns and order flow
+across episodes \citep{backcrottyli2018}.
+
+To our knowledge the following are new: the joint budget theorem
+(Theorem~\ref{jt:thm:joint}); the random-deadline reading and
+order-of-limits results for two or more insiders
+(Theorem~\ref{bl:thm:edges}), the proof of rent descent
+(Theorem~\ref{rd:thm:descent}), and the spectrum of
+Theorem~\ref{bl:thm:rigid}; the symmetry theorem
+(Theorem~\ref{thm:law3-affine}); the extremal property of the normal law
+(Corollary~\ref{ng:cor:extremal}); the dynamic-capacity results
+(Theorems~\ref{dy:thm:hjb}, \ref{dy:thm:frontier} and~\ref{dy:thm:sc}); the
+jump floor and its two limits (Theorems~\ref{jn:thm:genie},
+\ref{jn:thm:epi} and~\ref{jn:thm:sharp}); the two-mark evidence law
+(Theorems~\ref{mm:thm:exact} and~\ref{mm:thm:uniform},
+Corollary~\ref{mm:cor:law}); and the inversion, equivalence and
+point-identification theorems (Theorems~\ref{id:thm:lot},
+\ref{id:thm:equiv} and~\ref{id:thm:point}).
+
+Targeted web searches were made for
+Sections~\ref{mod:fl} and~\ref{mod:rd} and for
+Appendices~\ref{app:hidden_entry}, \ref{app:nonlinear_uniqueness}
+and~\ref{app:secret_audit}. Beyond the works cited in those sections,
+they identified the Poisson-pool device of \citet{myerson1998} and
+earlier models of uncertain informed presence
+\citep{chakrabortyyilmaz2004jet,backcrottyli2018,rossitinn2021,banerjeebreondrish2020}
+for Appendix~\ref{app:hidden_entry}; concurrent correlated-signal
+trading with quadratic costs \citep{armiliocampicetin2026} for
+Section~\ref{mod:rd}; and insider-trading penalty models
+\citep{demarzofishmanhagerty1998,carrecollindufresnegabriel2022,cetin2025,qiaoxia2026}
+together with classical tools used in
+Appendix~\ref{app:secret_audit} (composite-testing duality
+\citealp{cvitanickaratzas2001}, inspection games
+\citealp{avenhausvonstengelzamir2002}, and the subadditivity lemma of
+\citealp{fekete1923}). No prior statement of the main theorems of
+Appendices~\ref{app:hidden_entry} (including Sections~\ref{hu:sec:one}
+and~\ref{hu:sec:band}), \ref{app:nonlinear_uniqueness}
+(for $n\ge2$, including the shift-and-translation radii of
+Section~\ref{mr:sec:macro} and the saturation inequality of
+Section~\ref{mt:sec:mt}) and~\ref{app:secret_audit} (including the
+two-account bond of Section~\ref{ob:sec}), or of Section~\ref{mod:fl},
+was found in those targeted searches. For $n=1$ in
+Appendix~\ref{app:nonlinear_uniqueness}, global uniqueness in the
+one-shot game is already established by \citet{mclennan2017} and
+\citet{monteirotourky2026}. For the one-insider dynamic uniqueness
+results of Sections~\ref{dn:sec:ct} and~\ref{dn:sec:dt}, a targeted
+search covering \citet{back1992}, \citet{backbaruch2004},
+\citet{caldenteystacchetti2010}, \citet{cetin2018} and
+\citet{cetindanilova2018} found no earlier statement of the
+deterministic-clock bijection on $[0,\tau_\infty)$, the reduction of
+Markov-in-$(t,p)$ rules without an impact bound, derived
+transversality, or the discrete-time exponential-family rigidity
+statements (Remark~\ref{dn:rem:lit}); the Robbins--Tweedie identity
+itself is due to \citet{robbins1956} (see \citealp{efron2011}).
+
+Targeted literature searches were also made for the uniform rent bounds
+of Section~\ref{sec:law3-uniform}, for Section~\ref{mod:md} and for
+Appendices~\ref{app:delta_cs}, \ref{app:nongaussian_limits},
+\ref{app:law4}, \ref{app:filter_reg} and~\ref{app:supplement}, and for
+three results added to the appendices: the conservation law and sharp
+inequality for $n$ identically informed insiders in the one-shot game
+(Appendix~\ref{app:nonlinear_uniqueness}), the discontinuous equilibria
+with several assets, and the count law for the fixed points of policy
+iteration in the multi-round auction game. They found the following,
+which is attributed where it is used and is not claimed: the model and
+the qualitative fast-trading results of
+\citet{holdensubrahmanyam1992} behind Section~\ref{sec:law3-uniform}
+and Appendix~\ref{app:delta_cs}; the batch-auction interval as a design
+variable in \citet{budishcramtonshim2015}; for
+Appendix~\ref{app:nongaussian_limits}, existence of discrete-time
+equilibria in mixed strategies for finitely supported laws
+\citep{kuhnlorenz2025} and the continuous-time theory for general laws
+\citep{kramkovxu2022,boseekren2020}; concavification
+\citep{kamenicagentzkow2011} for Appendix~\ref{app:law4}; the classical
+regularity theory of the filtering equations
+\citep{pardoux1979,rozovskylototsky2018,aronson1967,aronson1968}, of
+which the first part of Appendix~\ref{app:filter_reg} is a
+model-specific verification with explicit constants and not an
+extension, together with conditionally Gaussian filtering
+\citep{liptsershiryaev2001,liptsershiryaev2001b} and the
+Gaussian-convolution filtering representation for linear systems with
+arbitrary non-Gaussian initial laws \citep{makowski1986} behind the
+second part; for
+Appendix~\ref{app:supplement}, the enforcement literature
+\citep{demarzofishmanhagerty1998,eeckhoutpersicotodd2010} and the
+existence and uniqueness theory for noisy rational expectations
+equilibria outside the normal case \citep{breondrish2015}; and the
+analysis of \citet{cetinlarsen2024}, who show that the equilibrium of
+the multi-round auction game is stable for one and two rounds and
+unstable for three or more. No prior statement of the main theorems of
+these sections and appendices, or of the three added results, was found
+in those searches. In Appendix~\ref{app:filter_reg} novelty is claimed,
+to our knowledge, only for the explicit adapted envelope, the
+unbounded history-dependent loading combined with the pathwise Riccati
+variance and clauses (R1)--(R7), and the entropy balance and noise floor
+that follow from them.
+
+No separate search has been made for the remaining additions to the
+appendices: the improved conditional exponent and constant-signal
+fourth-order balance for the binary duopoly and the exact discrete
+one-insider binary results for one and two auctions
+(Appendix~\ref{app:nongaussian_limits}); the sharpened transfer constant
+(Appendix~\ref{app:secret_audit}); and the complements collected at the
+end of the appendices, other than the two named above. No priority is
+claimed for the results of this paragraph. Each section
+and appendix states what it takes from earlier work: among others the binary
+constants of \citet{backbaruch2004} in Section~\ref{mod:md}, the
+one-insider uniqueness results of \citet{mclennan2017} and
+\citet{monteirotourky2026} and the necessary conditions of
+\citet{back1992} and \citet{cetin2018} in
+Appendix~\ref{app:nonlinear_uniqueness}, the completion of squares of
+linear-quadratic control in Appendix~\ref{app:law4}, and the one-asset
+construction of \citet{palvolgyiventer2015} (see also the revised
+three-author draft of P\'alv\"olgyi, Venter and Yang, 2023) in
+Section~\ref{ha:app:ree}. A
+targeted search is not an exhaustive one: it covers the works returned by
+the queries used and the works those cite, two of the closest papers are
+preprints of 2026, and an earlier statement in a literature that was not
+searched cannot be excluded. None of the proofs in these chapters and
+appendices has had independent review.
+
+For four blocks added in Edition v36.0 (Sections~\ref{lp:sec},
+\ref{hf:sec}, \ref{la:sec:od} and~\ref{mod:jbs}) a targeted
+search of preprints and publisher records from 2023 to 2026 was made.
+It found, and the sections cite where they are used: for the value of
+information, \citet{cabralescurellogossnerserrano2026},
+\citet{breugem2026}, \citet{mingyang2020}, \citet{ernstmostovyi2025}
+and \citet{kadanmanela2026}; for informed trading in continuous time,
+\citet{qiaozhang2025}, \citet{ekrennikitopoulosvy2026},
+\citet{dengluowang2026}, \citet{dengheluowang2026},
+\citet{nakamura2026} and \citet{kellertseng2023}; for an unobserved
+number of informed traders, \citet{cetinlin2026}; and for information
+acquisition before strategic trading, \citet{viswanathanxing2026}. For
+the four sections added in Edition v37.0 (Sections~\ref{ld:sec},
+\ref{jmc:sec}, \ref{gf:sec} and~\ref{rc:sec}), targeted checks
+attribute the full- and partial-information dynamic power-utility
+solutions to \citet{kimomberg1996}, \citet{wachter2002},
+\citet{detemple1986}, \citet{gennotte1986}, \citet{brennan1998},
+\citet{xia2001}, \citet{brendle2006}, \citet{hondakamimura2011} and
+\citet{colanerietal2021}, kink-induced interval multiplicity in
+information choice to \citet{hellwigveldkamp2009}, and the innovations
+representation to \citet{fujisakikallianpurkunita1972}. For the four
+sections added in Edition v38.0 (Sections~\ref{lv:sec},
+\ref{ji:sec}, \ref{tz:sec} and~\ref{cl:sec}) and the two added in Edition v39.0 (Sections~\ref{igr:sec} and~\ref{df:sec}), a targeted
+search made for Edition v39.0 found and attributes: dissimulation, wrong-way
+manipulation and randomisation by informed traders
+\citep{huddarthugheslevine2001,chakrabortyyilmaz2004jet,chakrabortyyilmaz2004jfm,backbaruch2004,yangzhu2020}
+and covert-communication square-root laws \citep{bashgoeckeltowsley2013}
+for the decoy mechanisms (alongside regenerative limits from
+\citealp{asmussen2003}); classical $\chi^2$ and minimal-mass reverse
+Pinsker inequalities \citep{makurzheng2020,sasonverdu2016,binette2019,sason2026}
+(distinguished from the two-point log-Sobolev constant of
+\citealp{diaconissaloffcoste1996}) for Section~\ref{lv:sec}; weak
+feedback existence by change of measure \citep{benes1971}, circular
+control-observation coupling \citep{georgioulindquist2013} and
+conditional mean-field Kyle--Back equations \citep{masunzhou2017} for
+Section~\ref{tz:sec}; and higher-order belief dynamics
+\citep{fosterviswanathan1996,pearlmansargent2005,bernhardtseilertaub2010,huotakayama2025}
+together with Browder's continuation theorem \citep{browder1960} for
+Sections~\ref{ji:sec} and~\ref{igr:sec}. None of these works was found
+to contain the sublinear variance rates $F/\sqrt{\ln(1/F)}$ and
+$F/\ln(1/F)$, the sharp finite-space constant $L(q_{\min})$ for
+$\mathrm{KL}\le L(q_{\min})\chi^2$, uniqueness in law of the undelayed
+threshold pricing loop, or the closed-form three-state closure intensity
+and lot-corner gap certificate; the searches were not exhaustive, and no
+wider priority is claimed. For the three sections added in Edition v40.0 a further targeted search (about fifteen web and Crossref queries and a
+partial reading of five papers, without MathSciNet, zbMATH or citation
+chasing) found and attributes: the inconspicuous-trade identity
+\citep{kyle1985,back1992,kuhnlorenz2025}, general pricing rules and
+robustness of the linear equilibrium
+\citep{cetindanilova2021,boulatovbernhardt2015}, linear equilibria under
+quadratic costs or terminal constraints
+\citep{subrahmanyam1998,bargerdonnelly2021,cetin2025,choikwonlarsen2023},
+and the unrelated mimicking theorems
+\citep{gyongy1986,brunickshreve2013} for Section~\ref{ef:sec};
+no-manipulation conditions under given, possibly time-varying, impact
+\citep{hubermanstanzl2004,gatheral2010,alfonsischiedslynko2012,fruthschonebornurusov2014,alfonsiacevedo2014}
+for Section~\ref{mru:sec}; and logarithmic factors in the filtering of
+slowly switching chains \citep{khasminskiizeitouni1996,chigansky2006}
+for the rate $F/\ln(1/F)$. Several of these were read only at the level
+of an abstract or a search summary. None was found to contain a lower
+bound on the surplus of every equilibrium against arbitrary price rules,
+or the scalar bound on every solution of the transition system with two
+or more insiders; this is a statement about a limited search and no
+wider priority is claimed.
+For the sections added in Edition v41.0 searches by topic, author and
+title, without MathSciNet, zbMATH or citation chasing, found and
+attribute: the identity between information and the mean square of the
+surprise in orders \citep{duncan1970,kadotazakaiziv1971}; the value of
+side information \citep{kelly1956,barroncover1988} and, for insiders in
+continuous time, the link between logarithmic gain and information
+\citep{amendingerimkellerschweizer1998,ankirchnerdereichimkeller2006};
+the scalar causal rate--distortion bound and the reduction to Gaussian
+reproductions \citep{gorbunovpinsker1974}, and the matrix programme for
+linear Gaussian sensors \citep{tanakaskoglundugrinovskii2017}; the rate
+function of a two-state signal in discrete time
+\citep{stavroukourtellarischaralambous2015}; the band without trade and
+the orders of the loss under small proportional costs for a single
+investor \citep{shrevesoner1994,janecekshreve2004}; in one period, a zone
+without trade under a linear penalty and a frontier between the
+post-trade standard deviation of prices and the losses of noise traders
+\citep{carrecollindufresnegabriel2022}, and the characterisation of
+equilibrium as the least expected gain of an insider who observes the
+noise trade \citep{rochetvila1994}; stationary equilibria with a
+two-point value and a random announcement date
+\citep{backbaruch2004,cetin2018}; orders that depend on the type and leave
+the law of a Poisson order flow unchanged \citep{cetinxing2013}; and
+collusion among informed traders and weights on rivals' profits
+\citep{collamele2010,goldsteinxiongyang2025,banerjeemalikovprokopev2026,lopezvives2019};
+delayed revelation, also at vanishing cost of trading, by a monopolist with
+Gaussian news in several dimensions or under high dividend growth \citep{sadzikwoolnough2021}; and news at Poisson dates with many strategic traders \citep{duzhu2017}.
+We are not aware of an earlier result in which jumps in the news keep the pricing error of a market with one informed
+trader above a positive level as the cost of trading vanishes.
+We are not aware of an earlier existence theorem, exact or approximate, for an informed player with a private moving state whose public record is a noisy path with
+unrestricted dependence on its history; the two devices of our proof are known, controls in measure form with a public noise larger than the observed one
+from mean field games with common noise \citep{carmonadelaruelacker2016} and doing without a public lottery, as in repeated games
+\citep{fudenbergmaskin1991}.
+The exponents of the cube-root law are not new as scaling laws. We are
+not aware of an earlier statement of this kind about the error of a price
+that learns from the same trades, of an earlier bound on what an informed
+trader can secure against every price rule in continuous time, or of an
+earlier closed-form equilibrium of a continuous-time model of insider
+trading with a charge proportional to the amount traded.
+In discrete time, \citet{demeyer2010}, building on \citet{demeyersaley2003}, determines under the conditions stated there what an informed player obtains in a zero-sum exchange game: the value grows like the square root of the number of periods, with a constant given by the largest covariance of the liquidation value with a standard normal variable, and the price tends to a function of a Brownian motion. The originals of
+\citet{kadotazakaiziv1971}, \citet{demeyersaley2003},
+\citet{shrevesoner1994}, \citet{janecekshreve2004} and
+\citet{backbaruch2004} were not read, and what is said of them follows
+later accounts. Several of the other works were read only in part, in a
+preprint version or in abstract, and the searches were not exhaustive.
+
+\paragraph{What survives of the efficient-markets hypothesis.}
+In the economies studied here the claim that prices are right for free does not survive. Its core
+does, in a sharper form: remaining inefficiency reflects the real cost
+of information, capacity, noise and verification, and each of these
+costs enters an explicit inequality. In these models prices are at most as accurate as
+the resources and incentives that sustain information production allow.
+
+\paragraph{Standing of the results.}
+Every law is a conditional lower bound in a stated model. Law~I rests
+on a value hypothesis that is a theorem in some preference classes and
+false in others, including power utility ($\gamma>1,\rho<0$) at positive
+horizons (Sections~\ref{lp:sec}, \ref{ld:sec} and~\ref{lv:sec}). The one third of Law~III
+requires observed entry; under hidden entry only inequalities are
+proved. The floor $2k$ of Law~IV belongs to committed constant
+capacity, and the part of that law that holds for every capacity
+technology is the collapse at a largest sustainable charge
+(Sections~\ref{la:sec:od}, \ref{gf:sec} and~\ref{rc:sec}); with
+private randomisation the average error at a small charge $F$ can be
+made of order $F/\ln(1/F)$ for prescribed profiles ($a\ge0$), though no
+decoy profile is an equilibrium (Sections~\ref{cl:sec}
+and~\ref{df:sec}); no exact equilibrium of the game with capacity on demand and a stationary Gaussian fundamental is
+known, and what is proved about one is conditional on its existence
+(Section~\ref{ef:sec}); for a small rent an approximate equilibrium is
+known (Theorem~\ref{dx:thm:main}). The joint floor is a solvency bound, and the solved
+equilibria with all costs lie above it by factors that depend on the
+research institution (Sections~\ref{mod:jbs}, \ref{jmc:sec},
+\ref{ji:sec} and~\ref{igr:sec}).
+The four laws and the disclosure theorems are proved analytically. Their
+deterministic and algebraic cores are machine-checked in Lean~4, and
+several sharp constants are certified by interval arithmetic at stated
+calibrations. No statement in this monograph has been examined by an
+independent human referee.
+Section~\ref{front:boundary} states exactly which kind of evidence
+supports which kind of claim, and Section~\ref{front:ledger} lists the
+claims with their scope conditions and open ends.
+
+% ======================================================================

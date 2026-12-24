@@ -1,11 +1,11 @@
-% ===== module hf: the unconditional hidden-entry floor (section of Appendix A) =====
+% ===== module hf: the unconditional hidden-entry floor =====
 \begingroup
 \providecommand{\E}{}\renewcommand{\E}{\mathbb E}
 \providecommand{\Prob}{}\renewcommand{\Prob}{\mathbb P}
 \providecommand{\Gmax}{}\renewcommand{\Gmax}{G_{\max}}
 \providecommand{\Vbar}{}\renewcommand{\Vbar}{\bar V}
 \providecommand{\cH}{}\renewcommand{\cH}{\mathcal H}
-\section{The price error that hidden entry cannot remove}\label{hf:sec}
+\section{A floor for every equilibrium with unobserved entry}\label{hf:sec}
 
 The value one third of the fast-trading price error belongs to markets
 in which the number of informed traders is public. When the market
@@ -16,7 +16,7 @@ with unobserved costly entry the normalized price error is at least
 $L_*(z)$, where $z=k/\Gmax$ is the entry cost in units of the largest
 possible informed profit. The floor has a closed form,
 $L_*(z)=1-\cH_*/z^2$ for $z\ge e_*$, with $\cH_*=0.727888\ldots$ and
-$e_*=0.969013\ldots$. It exceeds one third once $z\ge1.0449\ldots$, and
+$e_*=0.969013\ldots$. It exceeds one third once $z>1.0449\ldots$, and
 it is strictly larger than the universal floor $V_{\min}$ of
 Theorem~\ref{he:thm:floor}(1) at every cost: at $z=1$ it is $0.272$
 against $0.131$.
@@ -146,7 +146,7 @@ $\Pi/\Gmax\le\inf_c\sqrt{2I_0(c)(A+cU)}=\sqrt A\,\Phi(U/A)$.
 
 This is Proposition~\ref{hu:prop:front}, with the same proof.
 
-\subsection{The unconditional floor}
+\subsection{The floor}
 
 For $e\in[0,1]$ let $u_+(e)$ be the largest $u$ with $\Phi(u)=e$, as in
 Section~\ref{hu:sec:band}, so that $u_+$ decreases from $1$ to $2/3$,
@@ -184,7 +184,7 @@ the enclosures are distributed with this edition in
 \nolinkurl{verification/generators/v360_law3_hidden_floor} and
 \nolinkurl{verification/generators/v370_hidden_poisson}.
 
-\begin{theorem}[unconditional floor]\label{hf:thm:floor}
+\begin{theorem}[floor under hidden entry]\label{hf:thm:floor}
 Under (H1) to (H3), for every $\Delta>0$, $\Vbar\ge L_*(z)>0$, where
 \[
  L_*(z)=\begin{cases}1-u_+(z), & 0<z\le e_*,\\[1mm]
@@ -205,6 +205,18 @@ $e=z$ and equals $z^2u_+(z)$; for $z\ge e_*$ it is $\cH_*$. Positivity
 holds because $u_+(z)<1$ and $\cH_*<e_*^2$. Monotonicity is immediate
 from the formula.
 \end{proof}
+
+In words: if the market maker cannot see whether anybody has paid for the
+fact, the price stays wrong by at least an amount that depends only on how
+costly the fact is. Trading more often does not lower this amount. The reason
+is a budget. Whoever enters must recover the cost from trading, and trading
+gains are limited by what the price learns. When nobody has entered, the price
+still reacts to the noise and learns nothing, so all learning is done in the
+cases in which somebody has. A nearly correct price would then need entry
+almost always and fast learning, and fast learning leaves too little gain to
+pay for the entry. The theorem does not say that an equilibrium exists, nor
+that the error comes down to $L_*(z)$ in any equilibrium, and at low costs the
+bound is small.
 
 \begin{corollary}\label{hf:cor:third}
 Every equilibrium with unobserved entry has $\Vbar\ge1/3$ if
@@ -233,8 +245,13 @@ drops to $1.0449$.
 $L_*$ is the exact value of the following relaxation: minimise $1-U$
 over $U\le A\le1$ and $m\ge A$ subject to $zm\le\sqrt A\,\Phi(U/A)$. No
 argument that uses only Lemma~\ref{hf:lem:two},
-Proposition~\ref{hf:prop:front} and (H3) can give a larger floor
-without information on the pool. It is not claimed that any
+Proposition~\ref{hf:prop:front} and (H3) can give a larger floor that
+holds for every $\Delta>0$ without information on the pool: as
+$\Delta\downarrow0$ the frontier is approached by sequences $(a_t)$ that
+satisfy the constraints of the lemma
+(Theorem~\ref{he:thm:frontier}(5), scaled by $A$). At a fixed $\Delta$
+the lemma gives more, for instance $\Vbar\ge1-q$, because
+$U\le q\sum_ta_t\le q$. It is not claimed that any
 equilibrium attains $L_*$.
 \end{remark}
 
@@ -262,8 +279,11 @@ pool, $N=\infty$) has $\Vbar\ge L_N(z)$, and
 Repeat the proof of Theorem~\ref{hf:thm:floor} with $\E n=M_N(A)$ in
 place of $\E n\ge A$. For $0<A<1$ put $b=1-A$ and $x=1/N$; then
 $M_N=(1-b^x)/x$ is decreasing in $x$, hence increasing in $N$, with
-limit $M_\infty$. A larger $M_N$ lowers $u_+$ and shrinks the admitted
-set. $M_1(A)=A$.
+limit $M_\infty$. At $A=1$ one has $M_N(1)=N$, which also increases in
+$N$, and $A=1$ is not admitted for $N=\infty$, since a Poisson pool has
+$A<1$. A larger $M_N$ lowers $u_+$ and shrinks the admitted
+set. $M_1(A)=A$, so $L_1=L_*$ by the proof of
+Theorem~\ref{hf:thm:floor}.
 \end{proof}
 
 Symmetry matters. A pool in which one player enters with positive
@@ -295,11 +315,11 @@ $L_\infty(1)$ (Certificate~\ref{hf:cert:poisson}). The columns $L_2$
 and $L_3$ agree with Table~\ref{hu:tab:band}.}\label{hf:tab:floors}
 \end{table}
 
-\begin{certificate}[unconditional and Poisson-pool floor enclosures]\label{hf:cert:poisson}
+\begin{certificate}[enclosures for the floor and for the Poisson-pool floor]\label{hf:cert:poisson}
 Outward-rounded interval arithmetic (\texttt{mpmath.iv} at 60-digit
 working precision, using closed forms of $I_0,I_1,I_2$ on $(-1,-\tfrac12)$
 and nonnegative power series with geometric tail bounds on $[-\tfrac12,0]$)
-certifies the unconditional floor constants
+certifies the constants of the floor $L_*$
 \[
 \begin{aligned}
  \cH_* &\in [0.727888370309505729,\,0.727888370309505730],\\

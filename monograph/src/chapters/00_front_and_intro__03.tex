@@ -1,0 +1,166 @@
+\section{Notation, units and conventions}\label{front:notation}
+% ======================================================================
+
+\paragraph{The error object.}
+For a square-integrable fundamental $\mu$, nested records
+$\mathcal{F}^{\mathrm{pub}}\subseteq\mathcal{F}^{\mathrm{or}}$ (public
+and oracle), posterior means
+$m_{\mathrm{pub}}=\operatorname{E}[\mu\mid\mathcal{F}^{\mathrm{pub}}]$ and
+$m_{\mathrm{or}}=\operatorname{E}[\mu\mid\mathcal{F}^{\mathrm{or}}]$, and
+a price $p$ that is measurable with respect to the public record and an
+independent randomisation, orthogonality gives
+\begin{equation}\label{front:eq:decomp}
+  \operatorname{E}|p-\mu|^2 \;=\;
+  \underbrace{\operatorname{E}|p-m_{\mathrm{pub}}|^2}_{S\ \text{(selection)}}
+  +\underbrace{\operatorname{E}|m_{\mathrm{pub}}-m_{\mathrm{or}}|^2}_{R\ \text{(revelation)}}
+  +\underbrace{\operatorname{E}|\mu-m_{\mathrm{or}}|^2}_{F\ \text{(filtering)}} .
+\end{equation}
+The word \emph{mispricing} always refers to a named component: Law~I
+bounds the revelation leg $R$ (its oracle form covers $R+F$); Laws~II
+and~IV bound the public error $R+F$; Law~III bounds the revelation flow
+and the per-lot level error; the market-selection results concern $S$.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Core symbols. Where a letter is reused, the scope column
+disambiguates.}\label{front:tab:notation}
+\begin{tabular}{@{}p{0.23\linewidth}p{0.50\linewidth}p{0.17\linewidth}@{}}
+\toprule
+Symbol & Meaning & Scope \\
+\midrule
+\FrontCell $\mathcal{F}^{\mathrm{pub}}_t\subseteq\mathcal{G}^u_t\subseteq\mathcal{F}_t$ &
+\FrontCell public information; information of unit $u$; oracle
+information (join of all private information) &
+\FrontCell Laws I--II \tabularnewline
+\FrontCell $m_t$, $m^{\mathrm{pub}}_t$, $\delta_t$ &
+\FrontCell Sharpe vector of the price error against $\mathcal{F}_t$; its
+public projection; incremental error $m_t-m^{\mathrm{pub}}_t$ &
+\FrontCell Laws I--II \tabularnewline
+\FrontCell $A_u$, $\tau_u=1/A_u$, $T^I_t$ &
+\FrontCell absolute risk aversion and tolerance of unit $u$; aggregate
+tolerance $\sum_{u\in I_t}\tau_u$ of the informed buyer set $I_t$ &
+\FrontCell Laws I--II \tabularnewline
+\FrontCell $C_t$ &
+\FrontCell money flow cost of information &
+\FrontCell Law I \tabularnewline
+\FrontCell $\bar V$; $V$ &
+\FrontCell mean squared public error $\operatorname{E}|\delta|^2$;
+time-averaged error or posterior variance &
+\FrontCell Law II; Laws II, IV \tabularnewline
+\FrontCell $a$, $\Sigma$, $s^2$, $\sigma_z$ &
+\FrontCell dissipation (mean-reversion) rate; innovation covariance of
+the fundamental and its scalar form; noise-trader volatility &
+\FrontCell Laws II--IV \tabularnewline
+\FrontCell $\rho$, $\bar Q$, $\kappa$ &
+\FrontCell public record capacity; general capacity bound of the price channel (a
+uniform bound on $T^2$); total channel capacity
+$\kappa=\rho+\bar Q/\sigma_z^2$ &
+\FrontCell Law II \tabularnewline
+\FrontCell $w(\kappa,a,s^2)$ &
+\FrontCell free-information floor $s^2/(a+\sqrt{a^2+\kappa s^2})$ &
+\FrontCell Law II \tabularnewline
+\FrontCell $\Delta$, $\nu$, $q=e^{-\nu\Delta}$ &
+\FrontCell auction spacing; rate of the exponential announcement date;
+per-auction survival factor &
+\FrontCell Law III, DR \tabularnewline
+\FrontCell $n$, $N$, $M$ &
+\FrontCell number of active insiders; insider count; size of the pool of
+potential entrants &
+\FrontCell Law III, DR \tabularnewline
+\FrontCell $\pi_n$, $b_n$, $f_n$ &
+\FrontCell per-insider profit with $n$ insiders, $\pi_n=b_n\sqrt{s}$;
+unresolved share of variance at the announcement, with $f_0=1$ &
+\FrontCell Law III, DR \tabularnewline
+\FrontCell $S$, $s$, $D(s)$, $\mathcal{R}(S)$ &
+\FrontCell prior variance of the fact; variance left by the public
+report ($0<s\le S$, smaller is better); terminal loss $s\,f_{n(s)}$;
+largest increase of $D$ under a Blackwell improvement within $(0,S]$ &
+\FrontCell DR \tabularnewline
+\FrontCell $k$ &
+\FrontCell research cost per fact (Law III, DR); marginal cost of
+capacity (Law IV) &
+\FrontCell as stated \tabularnewline
+\FrontCell $T$, $f$, $x$ &
+\FrontCell execution capacity; fixed capacity fee; trading rate, with
+execution cost $x^2/(2T)$ &
+\FrontCell Law IV \tabularnewline
+\FrontCell $F$, $\Phi$, $v^*(F)$, $F_c$ &
+\FrontCell information spending; fundable-spending envelope
+\eqref{front:eq:Phi}; capacity floor; fold threshold
+\eqref{front:eq:fold} &
+\FrontCell Law IV \tabularnewline
+\FrontCell $V_0$, $V_1$, $V_\infty$ &
+\FrontCell uninformed variance $\Sigma/(2a)$; error at the peak of
+$\Phi$; competitive floor $2k$ &
+\FrontCell Law IV \tabularnewline
+\FrontCell $H$, $D$, $\tau$ &
+\FrontCell time horizon; verification lag; standard deviation of the
+noise in the verification mark &
+\FrontCell verification \tabularnewline
+\FrontCell $\mathrm{KL}$, $\mathrm{TV}$ &
+\FrontCell Kullback--Leibler divergence; total-variation distance, on
+path space unless stated &
+\FrontCell throughout \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reused letters.}
+Several letters carry different meanings in different chapters; the
+table at the end of this section lists them
+(page~\pageref{front:globalnotation}). In the capacity results $T$ is a
+tolerance or a capacity and $H$ is a horizon; where a section uses $T$
+for a time it says so. $F$ is the filtering leg in
+\eqref{front:eq:decomp} and information spending in Law~IV. $S$ is the
+selection leg in \eqref{front:eq:decomp} and the prior variance in the
+disclosure theorems. $k$ is a research cost in Law~III and a capacity
+cost in Law~IV.
+
+\paragraph{Units.}
+Laws~I and~II normalise price volatility to one, so the price error is a
+Sharpe ratio and $|\delta|^2$ is a squared Sharpe ratio per unit time.
+The strategic results are stated in the unit in which each is proved:
+the innovation rate on the Kyle--Back side and the price residual on the
+Cournot side. The conversion is
+$m_{\mathrm{price}}=\sigma\,m_{\mathrm{Sharpe}}$ with $\sigma$ the price
+volatility, and floors are not compared across the two sides without it.
+Law~IV and the disclosure theorems measure error as a variance of the
+fundamental.
+
+\paragraph{Conventions.}
+\begin{itemize}
+\item A \emph{floor} is a lower bound for the error that holds for every profile,
+  or every equilibrium, of the stated class. It is not a property of one selected
+  equilibrium. A theorem about every equilibrium does not say that there is one.
+\item \emph{Capacity on demand}: capacity is rented at the moment of use at the rate $k$. The least cost of
+  an order rate $x$ is then $\varkappa|x|$ with $\varkappa=\sqrt{2k}$, a charge proportional to the amount
+  traded. In this game $c_0=\sigma_z\sqrt\Sigma$ bounds the surplus from above, and $V_0=\Sigma/(2a)$.
+\item An \emph{equilibrium} is exact. An approximate one is called an $\varepsilon$-equilibrium. A
+  profile or an order is \emph{centred} if the public forecast of the order rate is zero at every date.
+  A \emph{stationary} profile is one with initial public information whose joint law does not depend on
+  time; an equilibrium of the game from time zero is not stationary, and statements about it concern
+  long-run averages. A best reply is \emph{tame} if it satisfies the integrability conditions of
+  Section~\ref{ce:sec} or~\ref{cg:sec}.
+\item In Chapter~\ref{ch:dynamic-capacity} the letter $u$ is a small parameter of order $(k/V_0)^{1/3}$:
+  $(4k/(\pi V_0))^{1/3}$ in Sections~\ref{cr:sec} and~\ref{sr:sec}, $(2k/(3V_0))^{1/3}$ in
+  Sections~\ref{cu:sec} to~\ref{ck:sec}, and in Section~\ref{dx:sec} the share $V/V_0$.
+\item Hypotheses carry fixed names where abbreviated: (IV) instrumental
+  value, (TV) true valuation, (SF) self-funding, (IR) participation,
+  and (UL) unbundled lots.
+\item \emph{Certified} is reserved for an interval enclosure of class C.
+  \emph{Proved} without qualification means class A. \emph{Open} means
+  unproved.
+\item A statement headed \emph{Numerical result} is a computation
+  without proof, and one headed \emph{Formal result} is an asymptotic
+  expansion without control of the remainder. Neither is counted as
+  proved.
+\item Logarithms are natural. Inequalities between random variables hold
+  almost surely.
+\item The benchmark calibration used for certificates is
+  \[(a,\Sigma,\sigma_z,k,f)=(0.3,\;1,\;1,\;0.05,\;0.20).\]
+\end{itemize}
+
+\input{chapters/front_notation_table.tex}
+
+% ======================================================================

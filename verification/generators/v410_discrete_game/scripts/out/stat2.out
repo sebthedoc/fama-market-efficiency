@@ -1,0 +1,4 @@
+continuous candidate: V=1.05436 Pi(from law)=0.475785 Gamma=0.475783 r=1.26266 Elam=0.62715 ER=0.33845  innov check E lam^2=0.47282 vs 2a(2-V)=0.47282, min x+ in I 0.4003
+h=0.25      V=1.11362 Pi=0.41519 r=1.16095 Elam=0.61856 ER=0.33558 pre-trade var=1.21777
+h=0.0625    V=1.07796 Pi=0.45608 r=1.22207 Elam=0.62267 ER=0.33587 pre-trade var=1.10632
+h=0.015625  V=1.06311 Pi=0.46971 r=1.24994 Elam=0.62493 ER=0.33721 pre-trade var=1.07040

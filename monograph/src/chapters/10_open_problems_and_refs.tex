@@ -155,7 +155,7 @@ Section~\ref{ha:app:ree}.
 
 Appendix~\ref{app:complements} proves the following. With privately
 adapted capacity and a two-state fundamental the least pricing-error
-variance at net profit $F$ is $C_WF^2/\ln(1/F)$ to leading order
+variance at net profit $F$ is $C_WF^2/\ln(1/F)$ to leading order if the charge is smaller than the distance of the two values
 (Theorem~\ref{ca:thm:tele}), with a lower bound of the same order for a
 symmetric chain (Theorem~\ref{ca:thm:Nstate}); for the Gaussian
 fundamental there are floors in restricted classes and a public-clock
@@ -297,14 +297,14 @@ Theorem~\ref{tk:thm:main} has a constant of order one at the benchmark
 (floating point), but no finite-horizon value of the single-bond
 problem has been computed to which it could be applied, and the
 finite-horizon certificates of Chapter~\ref{sec:timing} concern one
-sanction and causal linear deviations and are not transferred
+sanction and stationary causal linear deviations with invisible order flow and are not transferred
 (Remark~\ref{tk:rem:scope}). The best lower bound on the limit at the
 benchmark, $0.0073977$ from the two-account bond of
 Theorem~\ref{ob:thm:main}, is certified by enclosing the inputs of that
 theorem in outward-rounded interval arithmetic
 (Certificate~\ref{ob:num:bench}, taking Theorem~\ref{ob:thm:main} as
 given), narrowing the certified bracket $[0.0048387,0.0109828]$ of
-Certificate~5.22 to $[0.0073977,0.0109828]$
+Certificate~\ref{vt:st:22} to $[0.0073977,0.0109828]$
 (Remark~\ref{ob:rem:status}). The first-order law of
 Theorem~\ref{ha:thm:unif} gives a slope at zero sanction and no bound
 at a fixed positive sanction.
@@ -331,6 +331,9 @@ general filtering theory.
 The list is grouped by law. Each item names the place where the partial
 result and the exact status are stated.
 
+\paragraph{A limit against a charge.}
+Compare, with exact Bayesian pricing, the pricing error in equilibrium under a cap on the order rate and under a charge per unit that reduces trading by the same amount. The statements of Chapter~\ref{ch:empirical} about this comparison are for models with constant price impact, and no empirical test has been carried out.
+
 \paragraph{Laws I and II and the filtering bounds.}
 \begin{enumerate}
 \item \emph{Scope of the continuous-time converse.}
@@ -340,11 +343,12 @@ couplings with zero relative entropy against pure noise and smooth drift
 perturbations with equal quadratic variation, and determine when a bound
 on expected variance can replace a pathwise cap.
 \item \emph{Filter regularity.}
-For a scalar Ornstein--Uhlenbeck state the expected-value relation of
-Law~II needs no regular filter under causal feedback
-(Theorem~\ref{ca:thm:ent}); the pathwise balance and the vector case
-do.
-The regular filter assumption is proved in three cases: for linear
+For a scalar Ornstein--Uhlenbeck state, and for several assets with Gaussian
+news and a stable drift, the averaged relation of Law~II needs no regular
+filter under causal feedback (Theorems~\ref{ca:thm:ent}
+and~\ref{cc:thm:lawtwo}); the pathwise balance does, and so do the vector
+results with jumps.
+The regular filter assumption is proved, for a scalar state, in three cases: for linear
 channels with constant loadings and compound Poisson jumps
 (Section~\ref{sec:filter-regularity}); for bounded nonlinear channels
 with a Brownian state component (Theorems~\ref{fr1:T:reg}
@@ -465,7 +469,8 @@ given rent factor \(\kappa^2<\tfrac35\), the infimum of \(\kappa\) at
 given kurtosis and bounds without symmetry (Section~\ref{mod:md}).
 \item \emph{The auction interval.}
 The sign of the effect of a longer interval in the two cases of
-duplication that Theorem~\ref{cs:thm:cs} leaves unsigned; a proof by
+duplication that Theorem~\ref{cs:thm:cs} leaves unsigned (among incumbents the
+sign is known for short intervals when the count rises by two or more); a proof by
 hand of the two orderings of constants that are interval-certified
 (Remark~\ref{cs:rem:constants}); the case of a scheduled announcement
 (Section~\ref{cs:sec:open}).
@@ -485,8 +490,9 @@ With committed capacity the Law~IV profile is optimal against all
 adapted order rates (Appendix~\ref{app:law4}). With capacity rented on
 demand the best response to a linear price rule is a barrier policy
 (Theorem~\ref{la:thm:br}), so the linear profile is not an equilibrium;
-the equilibrium that pairs the barrier policy with its own Bayesian
-price is not constructed, and the largest sustainable charge
+for a mean-reverting Gaussian fundamental the equilibrium that pairs a barrier policy with its own
+Bayesian price is not constructed (for a Brownian fundamental and one uniform initial law see
+Theorem~\ref{fe:thm:eq}), and the largest sustainable charge
 \(\mathfrak F\) is located only in
 \([F_c(2k/\pi),\sigma_z\sqrt\Sigma]\) (Theorem~\ref{la:thm:univ}; the
 collapse bound holds without filter regularity for all rules of linear
@@ -497,7 +503,7 @@ and with public price history for rules of linear growth
 (Theorem~\ref{tz:thm:loop}); whether the order flow of such a loop is a
 functional of the driving noises, and whether the loop is strict for
 rules of linear growth, are open (Remark~\ref{tz:rem:open}).
-\(F_c(k/3)\) is a ceiling for threshold profiles to
+\(F_c(k/3)\) is a ceiling for threshold profiles with constant slope and threshold to
 second order in \(a\) (Numerical result~\ref{rc:num:kappa}), and the
 computations at \(a=\tfrac14\) put the threshold surplus above it in
 all eleven runs of a mesh, domain, seed and time-step study, pooling to
@@ -506,11 +512,15 @@ result~\ref{tz:num:mesh}). A scan in \(a\) at the same rent puts the
 sign change of the gap near \(a_*\approx0.15\) to \(0.16\), with the
 third digit depending on the extrapolation in the time step (Numerical
 result~\ref{fb:num:astar}). Open: an interval certificate or a proof for
-the excess, a proof that the gap has one zero, the dependence of \(a_*\)
-on \(k\), and a mechanism. Under privately
+the excess at \(a=\tfrac14\), a proof that the gap has exactly one zero,
+and a proof of the negative sign for small \(a\) without a bound on the
+stiffness. By scaling \(a_*\) is proportional to \(\Sigma/k\)
+(Proposition~\ref{ts:prop:scale}), an exact necessary criterion for the
+positive sign is Proposition~\ref{ts:prop:crit}, and both signs are proved
+in limiting regimes (Corollary~\ref{ts:cor:change}). Under privately
 adapted capacity with Bayesian pricing there is no positive floor across
 all adapted profiles: for a two-state fundamental the least variance at
-profit \(F\) is \(C_WF^2/\ln(1/F)\) to leading order
+profit \(F\) is \(C_WF^2/\ln(1/F)\) to leading order if the charge is smaller than the distance of the two values
 (Theorem~\ref{ca:thm:tele}), while for the Gaussian fundamental with
 \(a>0\) public schedules of Gaussian linear bursts achieve
 \(V=F/\ell_G+O(F^2)\), which is optimal in both the Gaussian linear and
@@ -527,20 +537,14 @@ of the capacity game and every rational-coin equilibrium of the push
 decoy has negative profit (Corollary~\ref{df:cor:silent},
 Theorem~\ref{df:thm:coin}). The negative sign belongs to the restricted
 coin game. With all strategies allowed, every price rule leaves the
-trader a positive payoff, every equilibrium with a price rule that is
-square integrable on Brownian paths earns at least \(F_c(2k/\pi)\), no
-stationary equilibrium has a constant-impact linear price, and the
-equilibrium floor is reduced to a statement about profiles and proved
-under bounds on public co-movement ratios
-(Theorems~\ref{ef:thm:centred}, \ref{ef:thm:pos} and~\ref{ef:thm:comove},
+trader a positive payoff, every equilibrium earns at least
+\(F_c(2k/\pi)\) (Theorem~\ref{sr:thm}), no equilibrium has a constant-impact linear price in the game from time zero with a mean-reverting fundamental, and every equilibrium has a positive error floor if \(2k<V_0\)
+(Corollary~\ref{vc:cor:stat}; see also Theorems~\ref{ef:thm:centred}, \ref{ef:thm:pos} and~\ref{ef:thm:comove} and
 Corollaries~\ref{ef:cor:linear} and~\ref{ef:cor:reduce}).
-Open: the lower bound \(V\ge cF/\ln(1/F)\) (or \(cF/\ln^m(1/F)\)) for all
-privately adapted profiles with a Gaussian fundamental
-(Remark~\ref{df:rem:missing}, Section~\ref{df:sec:open}); whether the
-capacity game on demand has any equilibrium for a Gaussian fundamental,
-whether the supremum of the surplus over centred profiles is attained,
-and whether a surplus bounded away from zero forces a variance bounded
-away from zero (Section~\ref{ef:sec:open}); a positive floor for
+For \(4ak\le\Sigma\) the lower bound \(V\ge cF/\ln(1/F)\) holds for all privately adapted profiles with a Gaussian fundamental, and with it a surplus bounded away from zero forces a variance bounded away from zero (Corollaries~\ref{vc:cor:sharp} and~\ref{vc:cor:stat}). Open: whether the
+capacity game on demand has any exact equilibrium for a stationary Gaussian fundamental
+(for a small rent Theorem~\ref{dx:thm:main} gives an approximate one),
+whether the supremum of the surplus over centred profiles is attained (Section~\ref{ef:sec:open}); a positive floor for
 memoryless rules \(x_t=\varphi(e_t)\), now reduced to a bound on the
 dispersion of the conditional impact (Section~\ref{cl:sec:open},
 Corollary~\ref{ef:cor:memoryless}); and a matching
@@ -553,6 +557,33 @@ equilibrium statement for a non-Gaussian martingale fundamental
 capacity jointly, the exact frontier with a finite adjustment or
 switching cost (Chapter~\ref{ch:dynamic-capacity}), and the restrictions
 that permit equilibrium with correlated trading clocks.
+\par\smallskip\emph{Status at Edition v41.0.} For the game with capacity on demand, proved:
+the lower bound $V\ge cF/\ln(1/F)$ for all privately adapted profiles when
+$4ak\le\Sigma$ (Corollary~\ref{vc:cor:sharp}); an error of order $k^{1/3}$ in every
+equilibrium for $k\le V_0/15$ (Theorem~\ref{cr:thm:cube}); for one informed trader and news with stationary independent increments, finite variance and
+jumps an error in every equilibrium that stays above a positive level as $k\to0$ (Theorem~\ref{jl:thm:main}), and under a ceiling, for $a>0$ and
+news with a continuous part or infinitely many jumps, approximate equilibria over a finite horizon for a class of initial laws, with such a floor if the rent is small, the horizon long and the ceiling not too low (Theorem~\ref{je:thm:main}); with a ceiling,
+equilibria for compact records and $\varepsilon$-equilibria for the full record
+(Section~\ref{ge:sec}); an approximate equilibrium for small rent
+(Theorem~\ref{dx:thm:main}); an exact equilibrium with a proportional charge for a
+Brownian fundamental, a random announcement date and one uniform initial law
+(Theorem~\ref{fe:thm:eq}). Open: an exact equilibrium for the stationary Gaussian
+fundamental, with or without a ceiling on the full record, and uniqueness; for news with stationary independent increments, finite variance and jumps, exact equilibria, approximate ones without a ceiling or for long-run averages,
+and the limit of the error as $k\to0$; and which case holds for continuous news with varying volatility when the condition of Theorem~\ref{jo:thm:vol} fails.
+\item \emph{The Gaussian game with a charge per unit.}
+Whether an exact equilibrium exists, with order rates or with orders of finite variation, and approximate equilibria of
+arbitrary accuracy at a fixed charge without a ceiling (Theorems~\ref{dx:thm:main} and~\ref{cr:thm:eps}); the constant of
+the cube-root law for all equilibria (Theorem~\ref{cr:thm:cube}).
+\item \emph{News that jumps, one informed trader.}
+Exact equilibria, with a ceiling on the order rate or without; approximate ones without a ceiling, and under a ceiling
+for long-run averages, for $a=0$, and for finitely many jumps in finite time without a continuous part
+(Theorem~\ref{je:thm:main}); the limit of the error as the charge vanishes (Theorem~\ref{jl:thm:main}), and its order
+when jumps are frequent (Theorem~\ref{jv:thm:count}); continuous news with a varying volatility when the condition of
+Theorem~\ref{jo:thm:vol} fails, or when the volatility depends on the Brownian motion that drives the news.
+\item \emph{News that jumps, several informed traders.}
+Exact equilibria with trade; whether a large error can be kept at a fixed discount rate (Theorem~\ref{jc:thm:disc}); for
+rivals who react with a delay, a floor for the error, and accurate prices in exact equilibria
+(Theorems~\ref{jd:thm:floor} and~\ref{jd:thm:sym}).
 \item \emph{The continuum bound.}
 Theorem~\ref{fr2:T:sharp} settles the concave storage certificate with
 fixed entropy coefficient \(\sigma_z^2/B\) on the kinked range
@@ -591,19 +622,16 @@ recursion of Theorem~\ref{igr:thm:chain} stays positive, and every
 solution in the lot corner (\(\Sigma=s=0\)) satisfies the gap certificate
 and, with the capacity condition, is an equilibrium at every capacity rent
 (Theorems~\ref{igr:thm:gap} and~\ref{igr:thm:lot}). For a moving
-fundamental with two or more insiders the scalar bound
-\(\kappa_t\le\frac14\) holds on every solution, so every solution with the capacity condition is an
-equilibrium at every capacity rent and an equilibrium exists if and only
-if \(\bar\gamma^0>2k\) (Theorem~\ref{mru:thm:N2},
-Corollary~\ref{mru:cor:exist}). With one insider the gap certificate is
-false on computed solutions when \(\iota>0\) (Numerical
-result~\ref{mru:num:G1}), and the scalar bound is proved when
-\(\alpha^2q^2\le\frac12\) and below the capacity of
-Corollary~\ref{mru:cor:N1}. Open are the one-insider case at large
-capacity with frequent batches, which is reduced to the persistence
-property of Proposition~\ref{mru:prop:red}, uniqueness of the solution
-(reduced to (U1) and (U2) of Section~\ref{mru:sec:planar}), and a club
-optimum and free entry along the transition. For independent private signals
+fundamental the scalar bound
+\(\kappa_t\le\frac14\) holds on every solution, for two or more insiders
+(Theorem~\ref{mru:thm:N2}) and for one (Theorem~\ref{np:thm:N1}), so every solution with the
+capacity condition is an equilibrium at every capacity rent, and a symmetric linear Markov
+equilibrium with trade exists if and only if \(\bar\gamma^0>2k\), also without mean reversion and in
+the lot (Corollary~\ref{np:cor:exist}). The solution is unique at every cost parameter
+\(\tau\) and at every rent \(k<\bar\gamma^0/2\), for every number of insiders
+(Corollary~\ref{uq:cor:all}); the proof is computer-assisted for \(N=2\) and \(N=3\) at a given \(\tau\) and
+for \(N\ge2\) at a given rent. Open are a club optimum and free entry along the transition, and equilibria outside the
+symmetric linear Markov class. For independent private signals
 Section~\ref{ji:sec} gives a closed-form three-state equilibrium on a
 one-parameter family of costs and Section~\ref{igr:sec} constructs the
 exact best-response hierarchy (which adds one private state per step and
@@ -652,25 +680,26 @@ deviations, which would raise that bound
 and~\ref{ob:rem:status}). Minimax equality
 under random pricing rules and simultaneous moves is not addressed.
 \item \emph{Adapted gains and the secret date.}
-Theorem~5.14 for gain schedules adapted to order flow that are not
+Theorem~\ref{vt:st:14} for gain schedules adapted to order flow that are not
 piecewise constant in time (Remark~\ref{sa:rem:obstruction}); the
 first-order law of Theorem~\ref{ha:thm:unif} for such schedules, and
 the value of \(G(v)-R_H(v,z)\) at a fixed positive \(z\)
 (Remark~\ref{ha:rem:unifscope}); the order of the small-signal and
 long-horizon limits.
 \item \emph{Nonlinear deviations.}
-A finite-amplitude deterrence threshold for nonlinear deviations beyond
-the margin of Certificate~\ref{ha:cert:nonlin}, and a finite-horizon
+A finite-amplitude deterrence threshold for nonlinear deviations, or one
+such deviation that requires a sanction above $z_B^\ast$ of
+Section~\ref{ha:app:dev} (Remark~\ref{ha:cert:nonlin}), and a finite-horizon
 version from a non-stationary start; the first-order value of
 Remark~\ref{ha:rem:tangent} is not a threshold, and neither is the
 first-order ceiling of Theorem~\ref{cb:thm:ceil}. A proof or refutation
-of the tail-decay hypothesis of Remark~5.26(2), and an analytic argument
-that replaces the finite-horizon test of Certificate~5.24 and decides
-horizons below \(160\) (Remark~5.27).
+of the tail-decay hypothesis of Remark~\ref{vt:st:26}(2), and an analytic argument
+that replaces the computation in Certificate~\ref{vt:st:24} and decides
+horizons below \(100\) (Remark~\ref{vt:st:27}).
 \item \emph{Invisible strategies and marks.}
 Global optimality of time-varying gains in the invisible family
 (Chapter~\ref{sec:timing}); a sufficient funded mark sanction; repeated
-deviations under two delayed marks (Chapter~\ref{ch:jumps-marks}).
+deviations under two delayed marks (Section~\ref{mm:sec:marks}).
 \end{enumerate}
 
 \paragraph{Several assets.}
@@ -728,7 +757,7 @@ classification rule for the insider count with controlled error are
 open. Under hidden entry the appendix gives inequalities and no
 inversion for the number of insiders
 (Chapter~\ref{ch:identification}).
-\item \emph{The pre-registered test.}
+\item \emph{The planned test.}
 Four items stand before the plan of Chapter~\ref{ch:prereg} can be
 locked: the open slots of the tick-size arm (size control under a
 proportional tick effect, the refutation rule as registered, the count
@@ -750,9 +779,11 @@ Connect the observation filtration to the innovation representation,
 prove the martingale conditions for likelihood changes, and verify
 the ergodic HJB inequality over the stated adapted class. Derive
 formally the interval enclosures supplied to the rational partition
-theorem, and regenerate independently the tiles of Certificate~5.25 and
-the recorded items of Certificate~5.24
-(Section~\ref{lean:sec:intervals}). The results listed at the end of
+theorem, and recompute the tiles of Certificate~\ref{vt:st:25} and
+the enclosures of Certificates~\ref{vt:st:23} and~\ref{vt:st:24} with an independent
+implementation
+(Section~\ref{lean:sec:intervals}). Extend Certificate~\ref{vt:st:24} to a random audit date
+with the two ends of the horizon. The results listed at the end of
 Section~\ref{lean:sec:scope} have no formal counterpart.
 \item \emph{Priority.}
 Targeted literature searches have been made for the sections and
@@ -787,7 +818,7 @@ unique Gaussian minimum of \(\phi^*\)), while
 Chapter~\ref{ch:dynamic-capacity} shows that committed time-varying
 capacity preserves the fold \(F_c\) and breaks the static floor \(2k\).
 Law~II, its jump extensions and multi-mark decay law
-(Chapter~\ref{ch:jumps-marks}), the exact equality of informed order
+(Chapter~\ref{ch:jumps-marks} and Section~\ref{mm:sec:marks}), the exact equality of informed order
 flow with noise, and the observational equivalence of public price and
 order flow across cost structures (Chapter~\ref{ch:identification})
 bound what the public record can carry or identify at any price. The
@@ -802,7 +833,13 @@ while existence is known only in a capped strategy class and, without
 a cap, for one potential insider and a single auction. The Law~IV
 profile is an equilibrium against all adapted order rates when capacity
 is committed, and it admits a profitable deviation when capacity can
-react to the state. For the secret audit date
+react to the state. In the game with capacity on demand and a stationary
+Gaussian fundamental every equilibrium has a long-run error of order
+\(k^{1/3}\) when \(k\le V_0/15\) (Theorem~\ref{cr:thm:cube}), but only an approximate
+equilibrium is known (Theorem~\ref{dx:thm:main}). With one informed trader, if the news has stationary independent increments, finite variance and jumps, the
+error of every equilibrium stays above a positive level as \(k\to0\) (Theorem~\ref{jl:thm:main}). Under a ceiling approximate equilibria over a finite horizon exist if \(a>0\) and the news has a continuous part or infinitely many jumps, for a class of initial laws (Theorem~\ref{je:thm:main}); exact ones are open. Chapter~\ref{ch:relations}
+states which assumptions each of the four laws uses in one market; it gives
+no single statement from which they follow. For the secret audit date
 the single-bond problem has a minimax value at each horizon and a
 long-horizon limit whose value is not known.
 

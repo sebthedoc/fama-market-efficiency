@@ -13,13 +13,10 @@ filtering error requires a stochastic integral.
 The build distributed with this edition uses Lean 4.36.0 and Mathlib
 v4.36.0 at revision\par
 \noindent\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.\par
-The accompanying repository registers all 133 modules in the six
-libraries of its \texttt{lakefile.lean} and builds them in continuous
-integration. The sixth library, \texttt{FamaV400}, holds the two
+The accompanying repository registers 75,918 lines of Lean~4 in the seven libraries of its \texttt{lakefile.lean}, comments and blank lines included. The seventh, \texttt{FamaV410}, holds the cores added in Edition v41.0. The sixth library, \texttt{FamaV400}, holds the two
 single-file modules added in Edition v40.0, which
 Section~\ref{lean:sec:v40} describes. The counts of this section cover
-the 131 modules of the first five libraries; together with those two the
-edition has 133 modules.
+the first five libraries (70,301 lines).
 \begin{center}
 \begin{tabular}{lrrrr}
 \hline
@@ -63,11 +60,14 @@ definitions only. The 8 targets and their 28 dependencies are all part
 of the build.
 
 From the \texttt{lean} directory, \texttt{lake exe cache get} retrieves
-the matching Mathlib objects and \texttt{lake build} builds the six
-libraries (the modules of \texttt{FamaV380}, \texttt{FamaV390} and
-\texttt{FamaV400} are described in Sections~\ref{lean:sec:v38},
-\ref{lean:sec:v39} and~\ref{lean:sec:v40}). The
-recorded clean build is that of the 125 modules of the first three
+the matching Mathlib objects and \texttt{lake build} builds the seven
+libraries (the modules of \texttt{FamaV380}, \texttt{FamaV390},
+\texttt{FamaV400} and \texttt{FamaV410} are described in Sections~\ref{lean:sec:v38},
+\ref{lean:sec:v39}, \ref{lean:sec:v40} and~\ref{lean:sec:v410}). For this edition all 136 modules were compiled from source in one build, which
+completed with no error (18,528 jobs, Mathlib from its prebuilt objects), and
+an axiom check of the 10,646 constants of these modules found only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The
+counts of compiler messages that follow come from an earlier build, that of the 125 modules of the first three
 libraries, which completes with no error (18,502 jobs, reusing the
 18,249 Mathlib targets); each of the six modules of \texttt{FamaV380}
 and \texttt{FamaV390} imports only Mathlib and compiles with no error
@@ -329,7 +329,7 @@ linear equilibria with a common report
 (\texttt{StationaryEquil.characterize}); observational equivalence and
 explicit pairs of equilibria with the same public law and different
 \((k,V,N)\) (\texttt{observational\_equivalence},
-\texttt{non\_identifiability\_witness}, also for the Law~IV economy); the
+\texttt{non\_identifiability\_witness}, also for the economy in which traders know the value); the
 sharp solvency set (\texttt{solvency\_identified\_set\_sharp}); point
 identification from one activity variable
 (\texttt{point\_identification\_from\_activity}); the inversion of the
@@ -583,7 +583,7 @@ Module & Content\\
 \texttt{SeriesConsistentCancel} & Demeaning within a series removes a common benchmark exactly, pointwise and in panel regression residuals.\\
 \texttt{SingleBondBoundCore} & Residual inequalities, polynomial positivity and a transfer-norm bound that give the lower bound \(0.00352\) for the single-bond problem of Chapter~\ref{sec:timing}, with the enclosures as hypotheses.\\
 \texttt{SingleBondBoundSharpCore} & Tightened positivity, transfer-norm and exponential bounds that give the lower bound \(0.00411\) for the same problem, with the enclosures as hypotheses.\\
-\texttt{SingleBondBracketCore} & Maximization of the clipping slack, properties of a smooth detector and certified arithmetic for a bracket from \(0.00436\) to \(0.0114\), the upper end under a supplied bound. The three single-bond modules precede the bound of Certificate~5.22, which is not formalized.\\
+\texttt{SingleBondBracketCore} & Maximization of the clipping slack, properties of a smooth detector and certified arithmetic for a bracket from \(0.00436\) to \(0.0114\), the upper end under a supplied bound. The three single-bond modules precede the bound of Certificate~\ref{vt:st:22}, which is not formalized.\\
 \texttt{TerminalSpliceCore} & Exponential decay of variance and mean differences; a relative entropy and total variation bound for a terminal splice.\\
 \texttt{TightFiniteZCore} & Pathwise domination by a clipped forfeiture and the algebra of a converse bound for finite penalties.\\
 \texttt{TripleCrossCov} & Determinant criterion for a \(3\times3\) correlation matrix; a hinge bound that is strictly increasing in the conditional variance.\\
@@ -797,28 +797,36 @@ the \(f_1\) core and the one-period bound
 \texttt{R\_FV\_case3\_le}. &
 Entry at indifference requires a tie convention. A limit of finite
 pools need not describe the game with infinitely many potential entrants.\\
-Certificate 5.25, interval tiling &
+Certificate \ref{vt:st:25}, interval tiling &
 Lean (\texttt{RationalPartitionG3}) proves the rational partition
 criterion. The 800 tile records, the exact Python checker and the
 outward-rounded interval generator are distributed. From the
-distributed generator 35 of the 800 tiles have been regenerated and
+distributed generator all 800 tiles have been regenerated and
 are identical to the record. &
-The per-tile enclosure premise must hold on each entire tile.
-A sign check on stored endpoints cannot establish that premise, and
-765 tiles have not been regenerated
-(Section~\ref{lean:sec:intervals}).\\
-Certificate 5.24, finite horizon &
-The distributed numerical certificate records \(H=160\) as the first
-certified integer horizon for the stated bound. The check at
+The class is that of stationary causal linear deviations with invisible
+order flow. The per-tile enclosure premise must hold on each entire tile.
+A sign check on stored endpoints cannot establish that premise: it is the output
+of the generator
+(Section~\ref{lean:sec:intervals}). The reduction of the class to the computed
+objective is Theorem~\ref{rq:thm:criterion}, proved in prose.\\
+Certificate \ref{vt:st:24}, windows of length \(H\ge100\) &
+Two outward-rounded programs verify the hypotheses of
+Theorem~\ref{rq:thm:window} for all \(H\ge100\) in one run. An earlier test, of a
+different sanction, records \(H=160\) as its first certified integer horizon outside a small
+box around the recommended strategy. Its check at
 \(H=159\) and \(H=160\) has been rerun from the distributed generator. &
-The outer upper bound at \(159\) is positive. The test leaves the
-sign of the underlying objective there undecided. The inner-region and
-tangency items rest on recorded runs.\\
-Certificate 5.23, nonlinear localization &
-The distributed outward-rounded calculation includes the localization
-verifier and its inputs, and has been rerun (20 of 20 boxes pass). &
-The filtering estimates justify the remainder majorant. The
-certificate applies only within its specified amplitude band.\\
+One target \(v=0.20\), one sanction for each \(H\), an audit at the centre of the window. The reduction of the class to the computed
+objective is proved in prose. In the earlier test the outer upper bound at \(159\) is positive, which leaves the
+sign of the underlying objective there undecided. Its inner-region and
+tangency items rest on recorded runs, use recalibration equations that differ from
+the first-order conditions, and prove nothing about that box.\\
+Certificate \ref{vt:st:23}, nonlinear localization &
+Two distributed outward-rounded programs enclose the first-order slope and the
+constants of the remainder (20 of 20 boxes pass). The localization
+verifier of earlier editions has been rerun too, but is not used. &
+The formulas for the slope and the bounds on the remainder are
+derived in prose (Theorem~\ref{r23:n:main2}). The certificate
+applies only within its specified amplitude band.\\
 \end{longtable}
 \endgroup
 
@@ -893,9 +901,10 @@ the reconstruction has been shown to be unique.
 \section{Interval certificates and reproducibility}
 \label{lean:sec:intervals}
 
-For Certificate~5.25 let \(I_j=[a_j,b_j]\) and let \(u_j\) be the stored
-upper
-endpoint. The module \texttt{RationalPartitionG3} contains the theorem
+Certificate~\ref{vt:st:25} concerns stationary causal linear deviations with
+invisible order flow. For it let \(I_j=[a_j,b_j]\), let \(u_j\) be the stored
+upper endpoint, and let \(D(x)\) be the largest net gain at the target \(x\) over
+the cells of the deviation class that the program decides by the sign of the gain. The module \texttt{RationalPartitionG3} contains the theorem
 \begin{center}
 \texttt{checkChain\_enclosure\_neg\_real},
 \end{center}
@@ -905,52 +914,58 @@ contiguous tiles with the prescribed endpoints cover
 \[
   \forall j\ \forall x\in I_j,\qquad D(x)\le u_j ,
 \]
-the strict inequalities \(u_j<0\) give \(D(x)<0\) on the union.
+the strict inequalities \(u_j<0\) give \(D(x)<0\) on the union. The other cells are
+treated by the interval generator: near the recommended strategy, where the gain
+is zero, by the second derivatives, and elsewhere because the cell contains no
+deviation or because the profit in it, relative to the recommended strategy, is below
+minus the expected sanction of that strategy.
 The exact rational checker in the \texttt{lean} directory, run from the
 repository root, checks the rational data in
 \texttt{verification/\allowbreak g3\_800\_canonical\_tiles.jsonl}.
 
 The programs that compute the enclosures in \texttt{mpmath.iv} are
 distributed with this edition for the continuum bound of
-Section~\ref{sec:cap-continuum}, Certificates~5.22 to~5.25,
-Certificate~\ref{ob:num:bench}, and three of the interval checks of
-Chapter~\ref{sec:strategic} (Table~\ref{tab:vt:shipped}); no program is
+Section~\ref{sec:cap-continuum}, Certificates~\ref{vt:st:22} to~\ref{vt:st:25},
+Certificate~\ref{ob:num:bench}, three of the interval checks of
+Chapter~\ref{sec:strategic} (Table~\ref{tab:vt:shipped}), the six constant
+orderings of Remark~\ref{cs:rem:constants} and the ball-arithmetic count
+certificates of Appendix~\ref{app:complements}; no program is
 distributed for the sixteen-interval rational bisection of
-\(\pi_1/\pi_2\) in Section~\ref{sec:law3-boundary}, the six constant
-orderings of Remark~\ref{cs:rem:constants}, or the ball-arithmetic count
-certificates of Appendix~\ref{app:complements}. Their
+\(\pi_1/\pi_2\) in Section~\ref{sec:law3-boundary}. Their
 status differs by certificate.
 \begin{itemize}
-\item \emph{Section~\ref{sec:cap-continuum}, Certificates~5.22 and 5.23,
+\item \emph{Section~\ref{sec:cap-continuum}, Certificates~\ref{vt:st:22} and \ref{vt:st:23},
   Certificate~\ref{ob:num:bench}, and three checks of
   Chapter~\ref{sec:strategic}.} The generators
   were rerun from the distributed copies and reproduce the recorded
   values: the continuum bound with no undecided cell, the three
-  constants of Certificate~5.22, the two-account lower bound
+  constants of Certificate~\ref{vt:st:22}, the two-account lower bound
   \(0.0073977\) of Certificate~\ref{ob:num:bench} (computed lower
   endpoint \(0.007399624127\), \(224\)\,s, taking
   Theorem~\ref{ob:thm:main} as given and using a positive-term series
   with explicit geometric remainder for \(\operatorname{erf}\)), all 20
-  boxes of Certificate~5.23, and the ratio bound on 16 intervals, the
+  boxes of the earlier verifier of Certificate~\ref{vt:st:23}, and the ratio bound on 16 intervals, the
   Poisson separation on 1,387 cells and the \(i\le40\) enclosure of
-  Section~\ref{sec:dr6}. The proportional-cost one-shot bracket of
-  Chapter~\ref{sec:strategic} belongs to the distributed generator in
-  \texttt{verification/\allowbreak generators/\allowbreak sec4\_4\_scope\_constants}
-  and is reported from its recorded run.
-\item \emph{Certificate~5.24.} The check at \(H=159\) and \(H=160\)
+  Section~\ref{sec:dr6}. The two programs for the lower and the upper
+  bound of the proportional-cost one-shot bracket of
+  Chapter~\ref{sec:strategic} are in
+  \texttt{verification/\allowbreak generators/\allowbreak sec4\_4\_scope\_constants}.
+\item \emph{Certificate~\ref{vt:st:24}.} The two programs for all \(H\ge100\) are new in this
+  edition. The final run left no cell undecided. In the earlier test at \(H=160\), the check at \(H=159\) and \(H=160\)
   (items 1 and 4) was rerun and agrees with the record in all 11
   compared fields. The margin that this check takes as input, and items
   2 and 3 (the Hessian bound over 8,347 boxes and the tangency), rest on
   recorded runs of the original generator and were not rerun from the
-  distributed copies.
-\item \emph{Certificate~5.25.} The tile reproduction driver in the
+  distributed copies. Items 2 and 3 use recalibration equations that differ from
+  the first-order conditions by terms of relative size \(e^{-aH}\). The
+  certificate does not use the earlier test.
+\item \emph{Certificate~\ref{vt:st:25}.} The tile reproduction driver in the
   directory
   \texttt{verification/\allowbreak generators/\allowbreak cert5\_25}
-  recomputes tiles. In all, 35 distinct tiles have been regenerated
+  recomputes tiles. All 800 tiles have been regenerated
   from the distributed copy and agree with the record field by field,
-  apart from the elapsed time: 11 in an earlier sample and 24 in a
-  later sample, 12 below tile 438 and 12 above it. The other 765 tiles
-  have not been regenerated. The record was produced in two batches
+  apart from the elapsed time: 11 in an earlier sample, 24 in a
+  later sample, 12 below tile 438 and 12 above it, and the other 765 in a later run. The record was produced in two batches
   with different quadrature exponents of the generator. Tiles 0 to 437
   are reproduced with \texttt{te\_comp}\({}=3\) and
   \texttt{te\_hess}\({}=4\), tiles 438 to 799 with
@@ -970,7 +985,7 @@ status differs by certificate.
   which only the output is preserved. The eight tiles of the earlier
   sample that lie in the later batch were compared at
   \texttt{te\_hess}\({}=8\) on the fields of the Hessian step only. A
-  full regeneration with these settings is estimated at about 38.9
+  full regeneration with these settings had been estimated at about 38.9
   processor hours, by interpolation of the sampled per-tile times on
   one machine, with an uncertainty of perhaps 15 per cent; the elapsed
   times stored in the record sum to 63.0 hours.
@@ -981,16 +996,19 @@ same method and are not an independent implementation. The programs
 certify numerical enclosures. The analytic steps from an enclosure to
 the object of a definition are implemented in the programs and are not
 proved by them, and no party independent of the author has rerun them.
+For the upper bound of Certificate~\ref{vt:st:22} these steps are written out after
+the certificate, and for Certificates~\ref{vt:st:23}, \ref{vt:st:24} and~\ref{vt:st:25} in
+Appendix~\ref{rq:ch}. For the three-pole lower bound of Certificate~\ref{vt:st:22} they are not.
 
-For Certificate~5.24 the upper endpoint at \(H=159\) is
-\(1.03010751307057\times10^{-9}\). For Certificate~5.23 the 20 boxes
+In the earlier test printed with Certificate~\ref{vt:st:24} the upper endpoint at \(H=159\) is
+\(1.03010751307057\times10^{-9}\). For Certificate~\ref{vt:st:23} the 20 boxes
 cover
-\([1.5,2.5]\times10^{-13}\). At the central amplitude the reported
-outward bound is
+\([1.5,2.5]\times10^{-13}\). At the central amplitude the
+outward bound of the verifier of earlier editions, which the certificate implies, is
 \[
  \begin{aligned}\mathrm{UB}(2\times10^{-13})
- &\le 0.0109828038513762880167850
- \\ &< 0.0109828038513763 .\end{aligned}
+ &\le 0.0109828038513762635
+ \\ &< 0.0109828038513762754 .\end{aligned}
 \]
 The distributed localization verifier evaluates the numerical bound. Its
 output and
@@ -1002,7 +1020,7 @@ Neither extends the localization estimate to arbitrary amplitudes.
 
 Three single-file modules were written for Edition v38.0 and are
 registered in \texttt{lakefile.lean} as the fourth Lake library
-\texttt{FamaV380} of the 133-module build. Each imports only Mathlib
+\texttt{FamaV380} of the build. Each imports only Mathlib
 v4.36.0 under Lean 4.36.0.
 \begin{center}
 \begin{tabular}{lrrl}
@@ -1062,7 +1080,7 @@ certify finite and algebraic results introduced or corrected in Edition
 v38.0. Each imports only Mathlib and was compiled by itself
 with Lean 4.36.0 against a built Mathlib v4.36.0. They are registered
 in the \texttt{lakefile} of Section~\ref{lean:sec:build} as the fifth
-Lake library \texttt{FamaV390} of the 133-module build.
+Lake library \texttt{FamaV390} of the build.
 \begin{center}
 \begin{tabular}{lrrl}
 \hline
@@ -1161,9 +1179,7 @@ certify one theorem of Chapter~\ref{sec:law} and the finite and algebraic
 content of Section~\ref{igr:sec:rt}, both of which were prose only in Edition v39.0. Each imports only Mathlib and was compiled by
 itself with Lean 4.36.0 against a built Mathlib v4.36.0, with no error
 and no warning. In the accompanying repository they are registered in
-\texttt{lakefile.lean} as the sixth Lake library, \texttt{FamaV400}, so
-that one \texttt{lake build} compiles all 133 modules, and continuous
-integration runs that build and the axiom audit of these two cores. The
+\texttt{lakefile.lean} as the sixth Lake library, \texttt{FamaV400}, so that one \texttt{lake build} compiles them with the rest, and continuous integration runs that build and the axiom audit of these two cores. The
 separate compilation is the record reported in this section; the counts
 of Section~\ref{lean:sec:build} cover the other 131 modules.
 \begin{center}
@@ -1245,9 +1261,9 @@ Lemma~\ref{igr:lem:L}(i) the text checks a numerical inequality case by
 case for small $N$; the module proves one polynomial inequality in
 $\sqrt N$ that is valid for every real $N\ge1$. What the module assumes
 and leaves out is the following. Every theorem about paths is
-conditional on a \texttt{Path}, and no instance of \texttt{Path} is
-constructed: existence of a solution of \eqref{jbs:eq:path}
-(Theorem~\ref{ji:thm:exist}) is not formalized. \texttt{Path} omits the
+conditional on a \texttt{Path}, and this module constructs no instance of \texttt{Path}:
+existence of a solution of \eqref{jbs:eq:path} is proved in
+\texttt{TransitionPathCore} (Section~\ref{lean:sec:v410}). \texttt{Path} omits the
 capacity condition, $\upsilon_t>0$ and boundedness of $A_t$, none of
 which the lot argument uses. The step from the absence of a profitable
 round trip to equilibrium against all orders and capacities
@@ -1260,8 +1276,41 @@ Proposition~\ref{igr:prop:prim}, the remarks and the numerical results of
 Section~\ref{igr:sec} are not covered.
 \end{description}
 \endgroup
-None of the results newly added in Edition v40.0
-(Sections~\ref{mru:sec}, \ref{ef:sec} and~\ref{fb:sec}) has a Lean core.
-In particular the scalar bound for two or more insiders
-(Theorem~\ref{mru:thm:N2}), which is an elementary argument on the same
-\texttt{Path} structure, is prose only.
+Of the results added in Edition v40.0, those of Sections~\ref{ef:sec}
+and~\ref{fb:sec} have no Lean core. The scalar bound for two or more insiders
+(Theorem~\ref{mru:thm:N2}) was prose only in that edition; the next section
+describes its formal proof.
+
+\section{The \texttt{FamaV410} library (cores added in Edition v41.0)}
+\label{lean:sec:v410}
+
+The first two cores of this library concern the transition system. They use the \texttt{Path}
+structure of \texttt{JacobiLotCornerCore}, that is, the price, gap, value and
+first-order equations of \eqref{jbs:eq:path} with $\tau>0$ and $0<q<1$. They are
+registered as the seventh Lake library, \texttt{FamaV410}. They contain no
+\texttt{sorry}, \texttt{admit}, \texttt{axiom} or \texttt{native\_decide}, and
+their theorems use \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} and no other axiom.
+
+\texttt{JacobiNTwoCore} concerns round trips. For $N\ge2$ it proves
+$\kappa_t\le\frac14$ on every solution, and $\mathcal Q(x)<0$ for every $x\ne0$ with
+finite survival-weighted second moment if $A$ is bounded
+(Theorem~\ref{mru:thm:N2}). It also proves parts (i) and~(ii) of
+Lemma~\ref{mru:lem:viol} and the first sentence of
+Corollary~\ref{mru:cor:weaker}.
+
+\texttt{TransitionPathCore} concerns existence. For every $N\ge1$, every $\tau>0$ and
+every $g_0>0$ there is a solution of the transition system with bounded $A$, also in the
+lot corner. So the theorems about paths in this section and in
+Section~\ref{lean:sec:v40} are not empty.
+
+What is not formalised is the following: the case $\tau=0$; the capacity condition, and
+with it existence at a given rent (Corollary~\ref{mru:cor:exist}); the step from
+$\mathcal Q<0$ to equilibrium against all orders and capacities
+(Proposition~\ref{jbs:prop:path}(n)); uniqueness of the solution
+(Corollary~\ref{uq:cor:all}); and the results for one insider
+(Section~\ref{np:sec}). Apart from the identity of Section~\ref{lean:sec:identity}, no other result added in Edition v41.0 has a Lean core.
+
+\section{An information identity in discrete time}\label{lean:sec:identity}
+
+The module \texttt{InformationIdentity} (Lean 4.36.0, Mathlib v4.36.0) proves an information identity in discrete time. For every horizon, Gaussian noise $\mathcal N(0,v)$ with $v\ne0$, independent of $\theta$, and every square integrable strategy whose order at a date is a function of $\theta$ and earlier noise, the information about $\theta$ in the flow, plus the sum over dates of the mean divergence of the conditional law of the increment from $\mathcal N(\mathbb E[x_n\mid\text{past flow}],v)$, equals the sum of $\mathbb E\,(x_n-\mathbb E[x_n\mid\text{past flow}])^2/(2v)$. The build has no \texttt{sorry} and no new axiom. The limits are these: the public record is the flow alone, time is discrete, no limit to continuous time is taken, and neither value, news nor pricing error appears. It is therefore not Theorem~\ref{lb:thm:main} and it does not formalise the entropy half of the learning law. It is a discrete form of Duncan's identity, and no novelty is claimed.

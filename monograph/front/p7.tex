@@ -1,0 +1,94 @@
+% Front text of Part 7, The watched agent: abstract and introduction. Input after the common sheet and the common opening.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+
+\section*{Abstract}
+
+An agent knows a changing secret and gains by acting on it. Others see the actions through noise, estimate its worth, and set terms at which public information alone is not worth acting on. How much can any strategy gain per unit of time if that estimate is nearly right on average? The noise is Gaussian and independent of what the secret does next. Let $V$ be the long-run mean squared error of the estimate. If the secret is a Markov chain with finitely many states, the gain is at most of order $\sqrt{V\ln(1/V)}$. This needs no cost of action, and the leading constant is best possible for two states with equal rates. If the secret is a diffusion, the gain is at most of order $V\ln(1/V)$, provided that each unit of action costs a fixed charge, that public information falls short of it by a margin, that short moves of the secret change its worth by at most a small fraction of the charge, and that drift and volatility satisfy stated bounds. This can fail when a short move is worth more than the charge and the public sees other signals. No independent human referee has examined the proofs.
+
+\section*{Introduction}
+
+\subsection*{The problem}
+
+Someone knows a secret that keeps changing, and gains by acting on it. The actions are not hidden completely: others see them, mixed with noise, and learn from them. The more the agent acts, the more the others know, and the terms they offer follow what they know. Can the agent go on gaining for ever while the others are almost always nearly right?
+
+Two answers seem plausible. One says no: if the others are nearly right, there is nearly nothing left to gain. The other says yes: a secret that moves brings new information all the time, the agent has it first, and a clever strategy may act mostly when the others are wrong, or mislead them first and collect later. This part gives conditions under which the first answer is right, for every strategy, and a case in which the second one is right.
+
+An example is a match with a hidden state, for instance whether a key player is fit. One person knows the state and bets on it. The bookmaker sees all bets in one flow, which also contains the bets of people who know nothing, and quotes odds that follow the best estimate. How wrong must the odds stay if the informed person is to gain a given amount per week? In the language of repeated games, a long-run player with a changing private type faces observers who monitor the actions imperfectly and respond with their current conditional expectation. In the language of information theory, the actions are the input of a channel with Gaussian noise. The output informs the public, and the agent would like to act without being informative.
+
+The model is this. The public record is $dQ=x\,dt+S\,dB$, where $x$ is the action, $B$ is a Brownian motion and $S$ is an invertible matrix with operator norm $\sz$. The secret is $\theta_t$ and a unit of action is worth $g(\theta_t)$. The agent pays the terms $o_t$, which are public, and a charge $\vk\ge0$ per unit of action, and so gains at the rate $x\cdot(g(\theta)-o)-\vk|x|$. The public knows the record and possibly more, but nothing that the agent does not know. Its estimate $\hat g$ is the conditional expectation of $g(\theta)$. Two long-run averages are compared: the gain $\Pi$, and the mean squared error $V$ of $\hat g$. Both are lower limits of averages over $[0,H]$ as $H\to\infty$.
+
+Two conditions are used in every bound.
+\begin{enumerate}[label=--]
+\item \emph{Fair terms.} The terms differ from the public estimate by at most a fraction $1-\vartheta$ of the charge, $|\hat g-o|\le(1-\vartheta)\vk$ with $0\le\vartheta\le1$, as in \eqref{wa:eq:fair}. Public information alone is then not worth acting on, and $\vartheta\vk$ is the margin by which it falls short. If the terms equal the estimate, $\vartheta=1$. Without such a condition the bounds are false (Remark~\ref{wa:rem:fair}).
+\item \emph{The noise does not know the news.} Within any stretch of time, the noise $B$ remains a Brownian motion for someone who has all the information of the agent and is also told the value of the secret at the end of the stretch. This is condition (W) of Section~\ref{wa:sec:set}. It holds if the agent's information consists of the secret with whatever drives it, the noise and private coins, and these three are independent. It excludes a secret that reacts to the noise.
+\end{enumerate}
+Nothing is assumed about the strategy except that it uses only what the agent knows and that $|x|^2$ has a finite integral in the mean over bounded times. It may be randomised, it may depend on the whole past, and it may contain actions whose only purpose is to mislead. It need not be optimal or part of an equilibrium. The worth $g(\theta_t)$ is assumed to have a second moment that is bounded on bounded time intervals.
+
+\subsection*{The idea}
+
+Cut time into short blocks and look at one of them.
+
+\emph{One value for the block.} Within the block the secret moves, and what it does next is not known even to the agent. Value every action of the block by the state of the secret at the end of the block. What the secret still does after the action averages out, so the mean gain does not change, or changes by an amount that the charge pays for.
+
+\emph{A family of bets.} For each possible end value there is a bet that the public itself could keep a record of: it gains what the actions would bring if this value were the right one, measured against what the public expected. Each of these bets is a martingale for the public and earns nothing on average. The agent's gain is the gain of one bet of the family, the one that belongs to the true end value. So the agent gains only by knowing which member of the family to hold. Knowing this is worth something, but only a limited amount: the exponential of a bet has mean at most one, and by Jensen's inequality the mean of the right bet is controlled by the logarithm of a probability.
+
+\emph{Finitely many states.} Here the logarithm is an amount of information: what the public learns in the block about the state at its end. The gain of a block is at most $\sz$ times the square root of twice this information times the squared error in the block, with a small correction for the moves of the state within it. Over many blocks the public cannot learn more about the state than the state brings in as news. A state that is left at a rate of at most $\lambda$ brings in little entropy in a short block, of order at most $\lambda\tau\ln(1/(\lambda\tau))$ if its length is $\tau$. The right choice of $\tau$ gives the bound. No charge is needed.
+
+\emph{Continuous secrets.} A diffusion brings in more information, the better it is known, and the argument above gives no small bound. Now the charge helps. An action adds to the gain only while the public is wrong by more than a fixed fraction of the charge. If the secret cannot move by a comparable amount within the block, except with small probability, the public must have been wrong already at the start of the block, and by the mean squared error this is rare. The logarithm in the bound is the price of choosing the right bet at such a rare moment.
+
+\subsection*{The main theorems in words}
+
+\emph{Finitely many states} (Theorem~\ref{wk:thm:main}). Let the secret be a Markov chain, also with respect to everything the agent knows, with $n\ge2$ states and constant transition rates. Let $\lambda>0$ be the largest rate at which a state is left, and $\mathsf D>0$ the largest difference in worth between two states. Assume fair terms and that the noise does not know the news. Here the charge may be zero, in which case the terms are the public estimate, and $\vartheta$ may be zero. Then, if $0<V\le e^{-3}\mathsf D^2$, the long-run gain of every strategy is at most
+\[
+ \Bigl(1-\frac{\vartheta\vk}{\mathsf D}\Bigr)^+\sz\sqrt{2\lambda V\Bigl(\ln\frac1{\bar u}+\ln\ln\frac1{\bar u}+2+1.2\ln(n-1)\Bigr)},\qquad\bar u=\frac V{\mathsf D^2}.
+\]
+If $V=0$ there is no gain. The theorem also has a form for every $V$ and for finite horizons. For two states with equal rates and fair terms $o=\hat g$, the constant $\sqrt2$ in front of $\sqrt{\lambda V\ln(1/V)}$ is best possible as $V\to0$ when $\vk<\mathsf D$ (Corollary~\ref{wk:cor:two}). When $\vk\ge\mathsf D$ nothing can be gained.
+
+\emph{Continuous secrets} (Theorem~\ref{wa:thm:diff}). Let the secret be a diffusion in $\R^d$, let $\vartheta\vk>0$ and put $h=\vartheta\vk/2$. Assume fair terms and that the noise does not know the news, and in addition:
+\begin{enumerate}[label=--]
+\item the drift is a deterministic function of time and of the secret, and Lipschitz in the secret with a constant $K$; the volatility may be random and private, but the variance rate in every direction is at most $\Sigma$;
+\item the size of the drift has an exponential moment, uniformly over short times, as stated in (D2), and the mean of $|\theta_t|$ is bounded by a constant $\mathsf R$ for all $t$;
+\item there is a length $r>0$ such that $g$ changes by at most $h/32$ between any two points at a distance of at most $r$.
+\end{enumerate}
+Then, if $V>0$, the long-run gain of every strategy is at most
+\[
+ C_d\,\frac{\sz\,\mathsf a}h\,V\Bigl[\ln\Bigl(\mathrm e+\frac{h^2}V\Bigr)+\ln\Bigl(1+\frac{\mathsf R}r\Bigr)\Bigr],
+\]
+where $C_d$ depends only on the dimension $d$ and is not computed, and $\mathsf a$ depends on $\Sigma$, on $K$, on the bound for the drift in (D2) and on $r$. If $V=0$ there is no gain. The third condition is the one that decides. It holds for every uniformly continuous $g$ with some $r$. It compares a short move of the secret with the charge, and says nothing about how large the secret is or how much it is worth.
+
+The two bounds differ in kind. In the first the gain may be of order $\sqrt V$ up to a logarithm, and in the second it is of order $V$ up to a logarithm. Both orders are attained under stated conditions. For a scalar stationary Ornstein--Uhlenbeck secret that is driven independently of the noise, a scalar action, a positive charge, a uniformly continuous $g$ whose range exceeds it, fair terms $o=\hat g$, and a public that sees only the record, the least error at a small gain $F$ is of exact order $F/\ln(1/F)$ (Theorem~\ref{wa:thm:sharp}). For an irreducible chain that is independent of the noise, with a scalar action, a $g$ that does not change in time, fair terms $o=\hat g$, a public that sees only the record, and a direct transition that is worth more than the charge, it is of exact order $F^2/\ln(1/F)$ (Theorem~\ref{wa:thm:chainsharp}). The jump makes the difference: after it the public is wrong at once, while the estimate of a continuous secret has to be pushed away first.
+
+The condition on short moves is not only a feature of the proof. Let the secret be a Brownian motion on an interval, reflected at the ends, and let $g$ jump from zero to one at the midpoint. The terms are the public estimate. For every charge $0<\vk<1$ there is a fixed gain that is possible with an error as small as one likes (Theorem~\ref{wa:thm:fail}). In this example the public sees the record and, except in short windows, the secret itself. The windows are chosen shorter for a smaller error.
+
+Section~\ref{wa:sec} contains the results described here, first those for finitely many states and then those for continuous secrets. Section~\ref{ob:sec:watched} contains the version for a gain that is linear in a secret whose news averages out, with explicit constants for each block.
+
+\subsection*{Related work}
+
+Bounds on what an informed player gains through the public's learning are classical. In zero-sum repeated games with incomplete information on one side, \citet{neyman2013} bounds the expected total variation of the uninformed player's beliefs by $\sqrt{2k\,\mathsf H(p)}$, where $k$ is the number of stages and $\mathsf H(p)$ the entropy of the prior, and from this the gain from the information. \citet{demeyer2010} finds the limit of related variations, defined by the one-period value of the game, for a class of exchange games, and with it the order of the value. In reputation models \citet{gossner2011} bounds equilibrium payoffs by relative entropy and its chain rule. These bound a player's payoff through the initial uncertainty, the length of play or the patience of the players, and, when the type is redrawn over time, the rate of redrawing \citep{ekmekci2012}. In zero-sum repeated games where the state follows a Markov chain that only one player observes, the uniform value is known to exist \citep{renault2006,neyman2008}, and \citet{hornerrosenbergsolanvieille2010} compute it in a two-state example for some parameters.
+
+The step in Theorem~\ref{wk:thm:main} in which what the public learns is bounded by an entropy that telescopes over blocks belongs to this family. What is compared is different: the gain of an arbitrary strategy, not of an equilibrium, with the error that the public estimate has under this strategy. We are not aware of an inequality that bounds the gain of every strategy by the error of the public estimate, be it with a charge on action or, for finitely many states, without one.
+
+Two neighbouring links are known and should not be confused with this one. In a market with a scoring rule \citep{hanson2003} a participant is paid the change in the score, and with the quadratic rule the expected payment is, up to the scale of the rule, the amount by which the participant lowers the mean squared error of the quote. There the link between gain and error is an identity, built into the payment. In covert communication over a Gaussian channel \citep{bashgoeckeltowsley2013} the question is how much can be sent while a warden cannot tell whether anything is sent. That limits what is detected, not what the sender gains.
+
+The search behind these remarks was by topic, author and title. It does not show that no precedent exists.
+
+\subsection*{What is not known}
+
+\begin{enumerate}[label=--]
+\item \emph{Jumps in worth of middle size.} The bound for diffusions allows $g$ to jump by $h/32$, and the counterexample needs a jump that is larger than the charge. Between the two we have no result.
+\item \emph{The record alone.} In the counterexample the public sees more than the record. Whether the bound also fails when the public sees the record alone is open.
+\item \emph{Chains with small steps.} If $h=\vartheta\vk/2$ is positive, $g$ does not change in time and every direct transition changes $g$ by at most $h/8$, the error at a small gain $F$ is at least of order $F^{4/3}(\ln(1/F))^{-2/3}$ (Corollary~\ref{wa:cor:small}). The exact order is not known, nor is the order when the largest step lies between $h/8$ and the charge.
+\item \emph{Constants.} For two states with unequal rates and for more than two states the best constant is not known. For diffusions $C_d$ is not computed.
+\item \emph{Several dimensions.} The upper bounds on the gain hold for vector actions. That the orders are attained is proved for scalar actions only.
+\item \emph{Outside the model.} Secrets that react to the noise, noise that is not additive and Gaussian, costs that are small for small actions if the secret is a diffusion, and agents who gain from what others believe are not covered. The results say how gain and error are related under one strategy. They do not say how large the error is when the agent acts in the best way; for this one needs an equilibrium argument.
+\end{enumerate}
+
+\subsection*{How this part is built}
+
+This part can be read without the others. Results of other parts that it uses are printed in full under the heading ``Results used from other parts'', with all hypotheses. Two of them, the revenue bound and the inequality for one block, are printed with their proofs. The others are used for the sharpness of the bounds and for comparison, not for Theorems~\ref{wk:thm:main} and~\ref{wa:thm:diff}. Numbers marked as numerical results are floating-point computations without a certificate. No statement of this part has been checked in a proof assistant. Independent human referees have not examined the proofs.
+\par\endgroup

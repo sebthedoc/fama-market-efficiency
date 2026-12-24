@@ -1,0 +1,651 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\cfG}{}\renewcommand{\cfG}{\mathcal G}
+\providecommand{\cfone}{}\renewcommand{\cfone}{\mathbf 1}
+\section[A floor from positive dependence]{Profit forces pricing error when orders lean with the error}\label{cf:sec}
+
+\subsection{What is asked and what is proved}
+
+Corollary~\ref{ef:cor:reduce} reduces the variance floor in equilibrium
+to one question about profiles: can a surplus bounded away from zero be
+earned at a variance tending to zero? Sections~\ref{ve:sec} and~\ref{vc:sec} answer it in the
+negative for every profile, with a logarithm in the bound. This section gives a third argument, which has no logarithm and, unless the surplus is a very small share of $\cz$, a better constant. It holds for every profile whose surprise order leans with the pricing
+error, in the sense that
+\begin{equation}\label{cf:eq:dep}
+ \E\bigl[(x_t-\hat x_t)\,\cfone\{e_t>s\}\bigm|\FQ_t\bigr]\ \ge\ 0
+ \qquad\text{for all }s\in\mathbb R,
+\end{equation}
+for almost every $t$, almost surely. We call such a profile
+\emph{dependent}. Conditionally on the public information, \eqref{cf:eq:dep}
+is positive expectation dependence of the order on the error
+\citep{wright1987}. It places no bound on the order size or the price
+impact, allows private randomisation, and does not require centring.
+
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Floor.} Every dependent profile with $\Pi\ge0$ satisfies
+$V\ge0.078\,k\,(\Pi/\cz)^2$, and every centred one
+$V\ge0.31\,k\,(\Pi/\cz)^2$ (Theorem~\ref{cf:thm:dep}). A centred profile
+with $xe\ge0$ is dependent, and so is every rule in which the expected
+order given the public information and the error is a nondecreasing
+function of the error (Lemma~\ref{cf:lem:class}).
+\item \emph{All profiles.} Without \eqref{cf:eq:dep}, and again for $\Pi\ge0$, a bound of the same form holds
+with a constant that depends on the mean square of the part of the order
+that violates it, if that is finite (Theorem~\ref{cf:thm:all}). This removes the logarithm
+and the restriction on $V$ from Theorem~\ref{ef:thm:energy}.
+\item \emph{What decoys do.} Push decoys violate \eqref{cf:eq:dep} with a
+violating part of bounded mean square. On profiles with such a bound the
+least variance at surplus $F$ lies between constant multiples of $F^2$
+and $F/\ln(1/F)$ (Proposition~\ref{cf:prop:decoy}).
+\item \emph{Equilibrium.} Every equilibrium that is dependent
+has a linear floor with an explicit constant (Corollary~\ref{cf:cor:eq}).
+Existence of an exact equilibrium is not proved (Theorem~\ref{dx:thm:main} gives an approximate one for a small rent), and \eqref{cf:eq:dep} is not
+derived from the best-reply condition
+(Remark~\ref{cf:rem:reply}).
+\end{enumerate}
+
+The idea is to follow the public expectation $u_t$ of a smooth majorant of the
+profitable part of the error. The surplus is paid by the diffusion
+coefficient of $u$. A logarithmic test function bounds that coefficient,
+relative to $u$, by the upward drift of $u$. For a dependent profile the
+orders push $u$ down, so only news and price volatility push it up, and
+the volatility of the price has the fixed budget
+$\sz^2\E\lambda^2\le\Sigma$. Rare and very large orders gain nothing,
+because the argument never sees their size.
+
+\subsection{Setting}
+
+The notation is that of Section~\ref{ef:sec:setting}, except that $a\ge0$ is
+allowed, stationarity is not assumed, and $\mu_0$ is any
+$\cfG_0$-measurable variable of finite variance. Thus
+$\E\int_0^Hx_t^2dt<\infty$ for every $H$,
+$e=\mu-p$, $y=x-\hat x$, $\lambda=\sz^{-2}\E[xe\mid\FQ]=\sz^{-2}\E[ye\mid\FQ]$,
+$dI=dB+\sz^{-1}y\,dt$ and
+\begin{equation}\label{cf:eq:de}
+ de=-ae\,dt-\lambda y\,dt+\sqrt\Sigma\,dW-\sz\lambda\,dB .
+\end{equation}
+Put $V_H=H^{-1}\E\int_0^He_t^2dt$, $\Pi_H=H^{-1}\E\int_0^H(x_te_t-\vk|x_t|)dt$,
+$V=\liminf_HV_H$ and $\Pi=\liminf_H\Pi_H$; for a stationary profile these
+are the quantities of Section~\ref{ef:sec:setting}. Since
+$dp=-ap\,dt+\sz\lambda\,dI$ with $p$ square integrable, and
+$\E e_t^2=\E\mu_t^2-\E p_t^2$, every profile satisfies
+\begin{equation}\label{cf:eq:budget}
+ \E\int_0^H\sz^2\lambda_t^2\,dt=\Sigma H-2aHV_H-\E e_H^2+\E e_0^2\ \le\ \Sigma H+\E e_0^2 .
+\end{equation}
+Equations \eqref{cf:eq:de} and \eqref{cf:eq:budget} are the innovations
+representation \eqref{ca:eq:de} without stationarity.
+
+\begin{lemma}[sufficient conditions]\label{cf:lem:class}
+A profile is dependent in each of the following cases.
+\begin{enumerate}[label=(\roman*)]
+\item It is centred and $xe\ge0$.
+\item $\E[x_t\mid\FQ_t,e_t]=\varphi_t(e_t)$, where $\varphi_t$ is
+$\FQ_t$-measurable in its parameters and nondecreasing in $e$. This
+includes every memoryless rule $x=\varphi(e)$ with nondecreasing
+$\varphi$.
+\end{enumerate}
+If a profile is dependent, then $\lambda\ge0$, and
+$\E[y\,f(e)\mid\FQ]\ge0$ for every nondecreasing $f$ for which $y\,f(e)$
+is integrable.
+\end{lemma}
+
+\begin{proof}
+(i) For $s\ge0$ the order is nonnegative on $\{e>s\}$. For $s<0$, since
+$\hat x=0$, $\E[x\cfone\{e>s\}\mid\FQ]=-\E[x\cfone\{e\le s\}\mid\FQ]\ge0$.
+(ii) Under the conditional law of $e$ the covariance of two nondecreasing
+functions is nonnegative (Chebyshev's association inequality). For the
+last statement, bounded nondecreasing $f$ are
+$f(-\infty)$ plus a mixture of the functions $\cfone\{e>s\}$ and
+$\cfone\{e\ge s\}$, and $\E[y\mid\FQ]=0$; the second kind is a limit of
+the first. For general $f$ truncate at $\pm n$ and use dominated
+convergence. The case $f(e)=e$ is $\lambda\ge0$.
+\end{proof}
+
+\subsection{The projected majorant}
+
+For $m>0$ let $g_m(e)=0$ for $e\le0$ and
+\[
+ g_m(e)=\frac{4e^3}{27m^2}\quad(0\le e\le\tfrac32m),\qquad g_m(e)=e-m\quad(e\ge\tfrac32m).
+\]
+
+\begin{lemma}[majorant]\label{cf:lem:g}
+$g_m$ is convex and continuously differentiable with Lipschitz
+derivative. For $e\ge0$, with $C=6(4/27)^{2/3}<1.68$,
+\[
+ (e-m)^+\le g_m\le e,\quad g_m\le\frac{e^2}{4m},\quad 0\le g_m'\le\min\Bigl\{1,\frac{2e}{3m}\Bigr\},
+\]
+\[
+ (g_m')^2\le\frac{2g_m}{m},\quad g_m''\le C\,m^{-4/3}g_m^{1/3},
+\]
+the last one for $e\ne\frac32m$.
+\end{lemma}
+
+\begin{proof}
+Take $m=1$; the general case is $g_m(e)=m\,g_1(e/m)$. At $e=\frac32$ both
+branches have value $\frac12$ and slope $1$, which gives convexity,
+$g_1\ge e-1$ and $g_1'\le1$, hence $g_1\le e$. On $[0,\frac32]$:
+$g_1/e^2=\frac4{27}e\le\frac29$, $g_1'/e=\frac49e\le\frac23$,
+$(g_1')^2/g_1=\frac43e\le2$, and $g_1''=\frac89e=C\,g_1^{1/3}$ since
+$\frac89=6\cdot\frac4{27}$. On $e\ge\frac32$: $(e-1)/e^2\le\frac14$,
+$1/e\le\frac23$, $1/(e-1)\le2$ and $g_1''=0$.
+\end{proof}
+
+Fix $m$ and put, for the signs $\pm$,
+\[
+ u^\pm_t=\E[g_m(\pm e_t)\mid\FQ_t]\ge0,\qquad
+ \ell_t=\E[g_m'(|e_t|)\mid\FQ_t] .
+\]
+
+\begin{lemma}[projection]\label{cf:lem:proj}
+For every profile, $du^\pm=b^\pm dt+\theta^\pm dI$ with
+\begin{align}
+ \sz\theta^\pm&=\E[y\,g_m(\pm e)\mid\FQ]\mp\sz^2\lambda\,\E[g_m'(\pm e)\mid\FQ],\label{cf:eq:theta}\\
+ b^\pm&=\E\bigl[\mp(ae+\lambda y)\,g_m'(\pm e)+\tfrac12(\Sigma+\sz^2\lambda^2)\,g_m''(\pm e)\bigm|\FQ\bigr].\label{cf:eq:b}
+\end{align}
+Here $b^\pm$ is integrable on $[0,H]\times\Omega$ and
+$\int_0^H(\theta^\pm)^2dt<\infty$ almost surely. In particular
+\begin{equation}\label{cf:eq:sum}
+ \E\bigl[y\,(g_m(e)-g_m(-e))\bigm|\FQ\bigr]=\sz(\theta^+-\theta^-)+\sz^2\lambda\,\ell .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $h(e)=g_m(\pm e)$. It is $C^1$ with bounded Lipschitz derivative, and
+the bracket of $e$ has density $\Sigma+\sz^2\lambda^2>0$, so It\^o's
+formula holds with $h''$ defined almost everywhere
+\citep[Section~3.7]{karatzasshreve1991}: $dh(e)=\beta\,dt+dM$, where
+$\beta=-(ae+\lambda y)h'+\frac12(\Sigma+\sz^2\lambda^2)h''$ and
+$dM=h'(\sqrt\Sigma\,dW-\sz\lambda\,dB)$. By \eqref{cf:eq:budget},
+$\lambda$ is square integrable on $[0,H]\times\Omega$, and so are $e$ and
+$y$. Since $h'$ and $h''$ are bounded, $\beta$ is integrable and $M$ is a
+square-integrable martingale. Put $b=\E[\beta\mid\FQ]$. For $s<t$,
+$\E[u_t-u_s-\int_s^tb\,dr\mid\FQ_s]=\E[h(e_t)-h(e_s)-\int_s^t\beta\,dr\mid\FQ_s]=0$,
+so $N=u-u_0-\int b\,dr$ is an $\FQ$-martingale. Bounded
+$\FQ$-martingales are stochastic integrals of $I$
+\citep{fujisakikallianpurkunita1972} and hence continuous. Approximating
+$N_H$ in $L^1$ by bounded variables and using the maximal inequality shows
+that $N$ is continuous, and localisation gives
+$N=\int\theta\,dI$ for some $\theta$ with $\int_0^H\theta^2dt<\infty$.
+
+To identify $\theta$ let $\rho$ be bounded and $\FQ$-progressive, let
+$\mathcal R=\int\rho\,dI$, and stop at the first time $\tau$ at which
+$|\mathcal R|$ or $|N|$ reaches $n$. The expectation of $u\mathcal R$ at
+$\tau\wedge H$ is
+$\E\int_0^{\tau\wedge H}(\mathcal R\,b+\rho\,\theta)\,dt$. It equals the
+expectation of $h(e)\mathcal R$ there: this holds at discrete stopping times by
+conditioning, and in the limit because $u$ and $e$ are continuous and
+$\sup_{t\le H}|e_t|$ is square integrable. With
+$dI=dB+\sz^{-1}y\,dt$ and $d\langle M,B\rangle=-\sz\lambda h'dt$ the
+latter is
+$\E\int_0^{\tau\wedge H}\bigl(\mathcal R\,\beta+\rho\,[\sz^{-1}y\,h(e)-\sz\lambda\,h']\bigr)dt$;
+the stochastic integrals have mean zero because $\mathcal R$ and $\rho$
+are bounded and $h(e)\le|e|$ is square integrable. Since
+$\E\int\mathcal R\,b=\E\int\mathcal R\,\beta$, the choice
+$\rho=\operatorname{sign}(\theta-\theta')$ with
+$\theta'=\E[\sz^{-1}y\,h(e)-\sz\lambda h'\mid\FQ]$ gives
+$\E\int_0^{\tau\wedge H}|\theta-\theta'|\,dt=0$. Let $n\to\infty$: $\theta=\theta'$, which is
+\eqref{cf:eq:theta}. For \eqref{cf:eq:sum} subtract and use
+$g_m'(e)+g_m'(-e)=g_m'(|e|)$.
+\end{proof}
+
+\begin{lemma}[the surplus is a projection]\label{cf:lem:pi}
+Let $m=\vk$ if the profile is centred and $m=\vk/2$ otherwise. Then
+$\E[xe-\vk|x|\mid\FQ]\le\E[y\,(g_m(e)-g_m(-e))\mid\FQ]$.
+\end{lemma}
+
+\begin{proof}
+For all real $y,e$ one has $ye-m|y|\le y\,(g_m(e)-g_m(-e))$. If $ye\ge0$
+this is $|e|-m\le g_m(|e|)$. If $ye<0$ it is
+$-|y|(|e|+m)\le-|y|\,g_m(|e|)$, which holds since $g_m(|e|)\le|e|$. If the
+profile is centred, take $y=x$, $m=\vk$. Otherwise
+$\E[xe\mid\FQ]=\E[ye\mid\FQ]$ and
+$\E[|x|\mid\FQ]\ge\frac12\E[|y|\mid\FQ]$, as in
+Remark~\ref{df:rem:missing}.
+\end{proof}
+
+\subsection{The floor for dependent profiles}
+
+\begin{theorem}[floor for dependent profiles]\label{cf:thm:dep}
+Let $a\ge0$ and let a profile satisfy \eqref{cf:eq:dep} and $\Pi\ge0$.
+Then
+\begin{equation}\label{cf:eq:dep-floor}
+ V\ \ge\ \frac{m^2}{K^2}\Bigl(\frac{\Pi}{\cz}\Bigr)^2,\qquad
+ K=\min_{\zeta>0}\Bigl\{\sqrt{\frac{3C}{\mathrm e}}\;\zeta^{1/6}+\frac1{2\sqrt\zeta}\Bigr\}+\frac23\ <\ 2.53,
+\end{equation}
+where $\mathrm e$ is the base of the natural logarithm. Explicitly,
+\[
+ V\ge0.31\,k\Bigl(\frac\Pi\cz\Bigr)^2\ \text{ if the profile is centred,}\qquad
+ V\ge0.078\,k\Bigl(\frac\Pi\cz\Bigr)^2\ \text{ in general.}
+\]
+No bound on $x$, on $\lambda$ or on the private information is assumed.
+\end{theorem}
+
+\emph{In plain words.} Suppose that, given what the public knows, orders lean towards the error: the trader tends to buy when the price is too low and to sell when it is too high. Then a profit forces an error, and the error is at least a fixed multiple of the charge times the square of the profit share. The reason is that such orders always push the error back. Large errors can then come only from news and from the movement of the price itself, and both have a limited budget. The size of the orders plays no role. The theorem does not say that a trader will behave in this way. It says nothing about strategies that push the price in the wrong direction first.
+
+
+\begin{proof}
+Fix $H$, write $\langle Z\rangle=H^{-1}\E\int_0^HZ_t\,dt$, and let $o(1)$
+stand for terms that vanish as $H\to\infty$ for the given profile and the
+parameters chosen below. By \eqref{cf:eq:budget}
+$\langle\sz^2\lambda^2\rangle\le\Sigma+o(1)$.
+
+\emph{Drift.} The functions $g_m'(e)$ and $-g_m'(-e)$ are nondecreasing in
+$e$, and $\lambda\ge0$. By Lemma~\ref{cf:lem:class} the term with $y$ in
+\eqref{cf:eq:b} is nonpositive for both signs, and the term with $a$ is
+nonpositive because $\pm e\,g_m'(\pm e)\ge0$. By Lemma~\ref{cf:lem:g} and
+Jensen's inequality
+\begin{equation}\label{cf:eq:driftbound}
+ b^\pm\ \le\ \tfrac12C\,m^{-4/3}(\Sigma+\sz^2\lambda^2)\,(u^\pm)^{1/3}.
+\end{equation}
+
+\emph{Logarithmic test function.} Let $u=u^\pm$, $U=\zeta m$,
+$\varepsilon\in(0,U)$, and let $\phi(0)=0$,
+$\phi'(v)=-\ln^+(U/(v+\varepsilon))$. Then $\phi$ is $C^1$ with bounded
+Lipschitz derivative, $\phi''(v)=1/(v+\varepsilon)$ for
+$v<U-\varepsilon$ and $\phi''(v)=0$ for $v>U-\varepsilon$, and
+$-U\le\phi\le0$. Apply It\^o's formula to $\phi(u)$ up to
+$H\wedge\tau_n$, where $\tau_n$ reduces the stochastic integral; the set
+$\{u=U-\varepsilon\}$ does not contribute, since $\theta=0$ there for
+almost every $t$ by the occupation times formula. As $\phi'$ is bounded
+and $b$ is integrable,
+\[
+ \tfrac12\,\E\int_0^{H\wedge\tau_n}\frac{\theta^2}{u+\varepsilon}\cfone\{u+\varepsilon<U\}\,dt
+ \ \le\ U+\E\int_0^Hb^+\ln^+\frac{U}{u+\varepsilon}\,dt .
+\]
+Let $n\to\infty$ and then $\varepsilon\downarrow0$, by monotone convergence
+on the left. On the right use \eqref{cf:eq:driftbound} and
+$v^{1/3}\ln^+(U/v)\le(3/\mathrm e)U^{1/3}$. Hence
+\begin{equation}\label{cf:eq:S}
+ S^\pm:=\Bigl\langle\frac{(\theta^\pm)^2}{u^\pm}\cfone\{0<u^\pm<U\}\Bigr\rangle
+ \ \le\ \frac{6C}{\mathrm e}\,\Sigma\,m^{-4/3}U^{1/3}+o(1).
+\end{equation}
+On $\{u^\pm=0\}$ one has $\pm e\le0$ almost surely given $\FQ$, and
+$\theta^\pm=0$.
+
+\emph{Small $u$.} Since $g_m(e)+g_m(-e)=g_m(|e|)\le e^2/(4m)$,
+$\langle u^+\rangle+\langle u^-\rangle\le V_H/(4m)$. By the
+Cauchy--Schwarz inequality, twice,
+\[
+ \sz\sum_\pm\bigl\langle|\theta^\pm|\cfone\{u^\pm<U\}\bigr\rangle
+ \le\sz\sqrt{2\max_\pm S^\pm}\,\sqrt{\frac{V_H}{4m}}
+ \le\sqrt{\frac{3C}{\mathrm e}}\;\zeta^{1/6}\,\frac{\cz\sqrt{V_H}}m+o(1).
+\]
+
+\emph{Large $u$.} Let $A^\pm=\{u^\pm\ge U\}$. The functions $g_m(e)$,
+$-g_m(-e)$ and $e-g_m(e)+g_m(-e)$ are nondecreasing in $e$, because
+$0\le g_m'\le1$. By Lemma~\ref{cf:lem:class} the variables
+$\pm\E[y\,g_m(\pm e)\mid\FQ]$ are nonnegative and their sum is at most
+$\E[ye\mid\FQ]=\sz^2\lambda$. Therefore
+\[
+ \begin{aligned}
+ \sum_\pm\bigl\langle\pm\E[y\,g_m(\pm e)\mid\FQ]\,\cfone_{A^\pm}\bigr\rangle
+ &\le\sz^2\langle\lambda\cfone_{A^+\cup A^-}\rangle\\
+ &\le\sz\sqrt{\Sigma+o(1)}\,\Bigl(\frac{V_H}{4mU}\Bigr)^{1/2}
+ =\frac1{2\sqrt\zeta}\,\frac{\cz\sqrt{V_H}}m+o(1),
+ \end{aligned}
+\]
+by Markov's inequality for $u^+$ and $u^-$.
+
+\emph{Sum.} By Lemma~\ref{cf:lem:pi},
+$\Pi_H\le\langle\E[y\,g_m(e)\mid\FQ]\rangle-\langle\E[y\,g_m(-e)\mid\FQ]\rangle$.
+Split each term according to $A^\pm$. On the complement of $A^\pm$ insert
+\eqref{cf:eq:theta}. The terms with $\lambda$ are nonnegative and add up
+to at most
+\[
+ \sz^2\langle\lambda\,\ell\rangle\le\sz\sqrt{\Sigma+o(1)}\,\langle g_m'(|e|)^2\rangle^{1/2}
+ \le\frac23\,\frac{\cz\sqrt{V_H}}m+o(1).
+\]
+Altogether $\Pi_H\le K_\zeta\,\cz\sqrt{V_H}/m+o(1)$, where
+$K_\zeta$ is the bracket in \eqref{cf:eq:dep-floor} plus $\frac23$. Let
+$H\to\infty$ along a sequence on which $V_H\to V$, and minimise over
+$\zeta$. At $\zeta=1.15$ the value is below $2.53$, and
+$2/2.53^2>0.31$, $1/(2\cdot2.53^2)>0.078$. All error terms are finite
+since $V_H$ is bounded along the sequence (if $V=\infty$ there is nothing
+to prove).
+\end{proof}
+
+\begin{remark}[constants and sharpness]\label{cf:rem:const}
+The exponent $3$ in $g_m$ is a choice: with $e^{2.4}$ in place of $e^3$
+the same proof gives $K=2.384$ and $0.35\,k$ in the centred case. The
+order $\Pi^2$ is not claimed to be sharp for small $\Pi$. The Gaussian
+bursts of Theorem~\ref{gf:thm:zero} have orders $\beta_te_t$ and are
+centred and dependent, so for $a>0$ and small $F$ the least variance of dependent profiles at
+surplus $F$ is at most $F/\ell_G+O(F^2)$. The lower bound at small surplus is improved to the order $F/\ln(1/F)$, for all
+profiles, in Theorem~\ref{vc:thm:rate}; the exact order for dependent profiles is open. For a surplus bounded away from zero, the case that matters for
+equilibria, the theorem gives a positive floor.
+\end{remark}
+
+\begin{corollary}[rules that are monotone in the error]\label{cf:cor:mono}
+Let the expected order given $\FQ_t$ and $e_t$ be a nondecreasing function
+of $e_t$, as for the linear, barrier and step rules of
+Section~\ref{ef:sec:num}, with any dependence on the public history, and let $\Pi\ge0$. Then
+$V\ge0.078\,k\,(\Pi/\cz)^2$.
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{cf:lem:class}(ii) and Theorem~\ref{cf:thm:dep}.
+\end{proof}
+
+For memoryless rules this is a floor without the ratio of conditional to
+mean impact on which Corollary~\ref{ef:cor:memoryless} depends. It does
+not decide question (O3) of Remark~\ref{cl:rem:o3}, which asks for a floor
+that does not vanish with the surplus.
+
+\subsection{All profiles: the part of the order that violates dependence}
+
+For a general profile write $y=y_1+y_2$ with progressive $y_1$, $y_2$ that
+are square integrable on every $[0,H]\times\Omega$ and satisfy
+\begin{equation}\label{cf:eq:split}
+ \E[y_1\mid\FQ]=0,\qquad\lambda\,\E[y_1\cfone\{e>s\}\mid\FQ]\ge0\quad(s\in\mathbb R).
+\end{equation}
+The \emph{violation} $\mathfrak D$ of the profile is the infimum of
+$\limsup_H\langle y_2^2\rangle^{1/2}$ over such decompositions. It is $0$
+for a dependent profile, and $y_1=0$ shows that
+$\mathfrak D\le\limsup_H\langle(x-\hat x)^2\rangle^{1/2}$.
+
+\begin{theorem}[floor for all profiles]\label{cf:thm:all}
+Let $a\ge0$, let $m=\vk$ if the profile is centred and $m=\vk/2$
+otherwise, and suppose $\Pi\ge0$ and $\mathfrak D<\infty$. Put
+$\omega=m\,\mathfrak D/\cz$. Then
+\[
+ V\ \ge\ \frac{m^2}{10+8\,\omega}\Bigl(\frac\Pi\cz\Bigr)^2 .
+\]
+\end{theorem}
+
+\emph{In plain words.} A trader may first push the price the wrong way in order to profit later. The theorem splits her surprise orders into a part that leans with the error and a rest. If the rest has a bounded mean square, a profit still forces an error of the order of the squared profit, with a constant that becomes worse as the rest grows. The reason is that wrong-way orders can create large errors only at a speed limited by their size. The bound is weak for a trader who sends very large wrong-way orders. For her Theorem~\ref{vc:thm:rate} is the right statement, since it does not depend on the size of the orders at all.
+
+
+\begin{proof}
+Use the notation of the previous proof and a decomposition with
+$D^2=\limsup_H\langle y_2^2\rangle<\infty$. In \eqref{cf:eq:b} the part of
+the drift with $y_1$ is nonpositive by \eqref{cf:eq:split}, for the lower
+sign because $-g_m'(-e)$ is nondecreasing and $\E[y_1\mid\FQ]=0$. By the
+Cauchy--Schwarz inequality and $(g_m')^2\le2g_m/m$,
+\[
+ b^\pm\le\tfrac12Cm^{-4/3}(\Sigma+\sz^2\lambda^2)(u^\pm)^{1/3}
+ +|\lambda|\,\E[y_2^2\mid\FQ]^{1/2}\Bigl(\frac{2u^\pm}m\Bigr)^{1/2}.
+\]
+Take now $\phi_\varepsilon(0)=0$,
+$\phi_\varepsilon'(v)=-\ln\bigl(1+U/(v+\varepsilon)\bigr)$ with $U=4m$.
+Then $\phi_\varepsilon\le0$, $\phi_\varepsilon'$ is bounded,
+$-\phi_\varepsilon(v)\le2\sqrt{Uv}$ because $\ln(1+z)\le\sqrt z$, and
+$\phi_\varepsilon''(v)=\frac1{v+\varepsilon}-\frac1{v+\varepsilon+U}$
+increases to $\psi(v)=U/(v(v+U))$ as $\varepsilon\downarrow0$. It\^o's
+formula, localised as before, gives
+\[
+ S^\pm:=\bigl\langle(\theta^\pm)^2\psi(u^\pm)\cfone\{u^\pm>0\}\bigr\rangle
+ \le2\Bigl\langle(b^\pm)^+\ln\Bigl(1+\frac U{u^\pm}\Bigr)\Bigr\rangle+o(1).
+\]
+Let $\kappa_1=\sup_{v>0}v^{1/3}\ln(1+1/v)$ and
+$\kappa_2=\sup_{v>0}v^{1/2}\ln(1+1/v)$. Then
+$\kappa_1<1.13$ and $\kappa_2<0.805$. To see this let $q\in\{\frac13,\frac12\}$ and
+$f(w)=w^{-q}\ln(1+w)$, $w=1/v$. The sign of $f'(w)$ is that of
+$h(w)=\frac{w}{q(1+w)}-\ln(1+w)$, which vanishes at zero, increases up to
+$w=q^{-1}-1$ and decreases afterwards, so $f$ has its maximum at the only
+positive zero $w^*$ of $h$. There $f(w^*)=(w^*)^{1-q}/(q(1+w^*))$, which is
+decreasing in $w^*>q^{-1}-1$. Since $h(15.7)>0$ for $q=\frac13$ and
+$h(3.92)>0$ for $q=\frac12$, $\kappa_1\le3\,(15.7)^{2/3}/16.7<1.13$ and
+$\kappa_2\le2\sqrt{3.92}/4.92<0.805$. With
+$\langle|\lambda|\,\E[y_2^2\mid\FQ]^{1/2}\rangle\le(\sqrt\Sigma/\sz)D+o(1)$
+and $\omega_D=mD/\cz$,
+\[
+ S^\pm\le\frac{2\Sigma}m\Bigl(4^{1/3}C\kappa_1+2\sqrt2\,\kappa_2\,\omega_D\Bigr)+o(1).
+\]
+Further $1/\psi(u)=u+u^2/U$, and
+$g_m(e)^2+g_m(-e)^2=g_m(|e|)^2\le e^2$, so
+$\sum_\pm\langle1/\psi(u^\pm)\rangle\le V_H/(4m)+V_H/(4m)=V_H/(2m)$. Hence
+\[
+ \sz\sum_\pm\langle|\theta^\pm|\rangle\le\sz\sqrt{2\max_\pm S^\pm}\,\sqrt{\frac{V_H}{2m}}
+ \le\frac{\cz\sqrt{V_H}}m\sqrt{2\cdot4^{1/3}C\kappa_1+4\sqrt2\,\kappa_2\,\omega_D}+o(1).
+\]
+By Lemma~\ref{cf:lem:pi} and \eqref{cf:eq:sum},
+$\Pi_H\le\sz\langle|\theta^+|+|\theta^-|\rangle+\sz^2\langle|\lambda|\ell\rangle$,
+and the last term is at most $\frac23\cz\sqrt{V_H}/m+o(1)$ as before. The
+two constants under the root are below $6.03$ and $4.56$, so
+$\Pi\le K(\omega_D)\cz\sqrt V/m$ with
+$K(\omega)=\frac23+\sqrt{6.03+4.56\,\omega}$. For $A\ge6.03$ one has
+$(\frac23+\sqrt A)^2\le\frac49+\bigl(1+\tfrac{4}{3\sqrt{6.03}}\bigr)A$, which gives
+$K(\omega)^2\le10+8\omega$. Take the infimum over decompositions.
+\end{proof}
+
+With $\mathfrak D\le X_2=\limsup_H\langle(x-\hat x)^2\rangle^{1/2}$ the
+theorem gives, for every profile with $\Pi\ge0$ and with $m=\vk/2$,
+\[
+ V\ \ge\ \frac{\vk^2\,\Pi^2}{\cz\,(40\,\cz+16\,\vk X_2)} .
+\]
+Like Theorem~\ref{ef:thm:energy} this is of order $1/X_2$ for
+large $X_2$, but it has no logarithm and no restriction on $V$, and on $\Pi$ only $\Pi\ge0$.
+
+\begin{corollary}[right-way orders without centring]\label{cf:cor:sign}
+Let $xe\ge0$, $\Pi\ge0$ and
+$\hat X=\limsup_H\langle\hat x^2\rangle^{1/2}<\infty$. Then the bound of
+Theorem~\ref{cf:thm:all} holds with $m=\vk/2$ and $\mathfrak D$ replaced by
+$\hat X$.
+\end{corollary}
+
+\begin{proof}
+Only the drift bound changes. Since $xe\ge0$, $\lambda\ge0$
+and $\mp\lambda x\,g_m'(\pm e)\le0$. The remaining part of the term with
+$y=x-\hat x$ is $\pm\lambda\hat x\,\E[g_m'(\pm e)\mid\FQ]
+\le|\lambda|\,|\hat x|\,(2u^\pm/m)^{1/2}$. This is the bound used in the
+proof of Theorem~\ref{cf:thm:all} with $\E[y_2^2\mid\FQ]^{1/2}$ replaced
+by $|\hat x|$, and the rest of that proof is unchanged.
+\end{proof}
+
+\subsection{Push decoys and the best possible general statement}
+
+\begin{proposition}[decoys have bounded violation]\label{cf:prop:decoy}
+Let $a\ge0$. There are constants $\bar D,C',F_0>0$, depending on
+$(a,\Sigma,\sz,k)$, such that for every $F\in(0,F_0)$ there is a push
+decoy with $\Pi\ge F$, $V\le C'F/\ln(1/F)$ and $\mathfrak D\le\bar D$.
+Consequently, with $v(F;\bar D)$ the infimum of $V$ over profiles with
+$\Pi\ge F$ and $\mathfrak D\le\bar D$,
+\[
+ c\,F^2\ \le\ v(F;\bar D)\ \le\ \frac{C'F}{\ln(1/F)}\qquad(0<F<F_0),
+\]
+with $c=\dfrac{k}{2\cz^2\,(10+4\vk\bar D/\cz)}$.
+\end{proposition}
+
+\begin{proof}
+The lower bound is Theorem~\ref{cf:thm:all} (for a centred profile the
+constant is larger). The notation $M$, $n_b$, $\Psi_b$, $\Lambda_b$ is that of the push
+decoy in Section~\ref{df:sec}. For the upper bound take the parameters of the proof
+of Corollary~\ref{df:cor:log}: $E=4\vk$, $T_b=T_h=T_r=T=c_1/\lambda_q$ with
+$\lambda_q=\ln((1-q)/q)$, and $P=3T$. Couple the tracking precision to $q$ by
+$\varepsilon^2=E^2q/4$, and choose $h_0=h_0(q)$ last, as small as needed.
+
+\emph{Rate.} As $q\to0$, $\varepsilon^2/T\to0$, so the numbers of descents
+in build and return tend to infinity, $n_b\varepsilon^2/(\Sigma T)\to1$,
+and $\Lambda_b\le\lambda_q/4$ for small $q$, exactly as in the proof of
+Theorem~\ref{df:thm:push}. There
+$V\le qE^2e^{2aT}+2\varepsilon^2\le3qE^2$ for small $q$, and all losses in
+the harvest and in the bursts vanish as $h_0\to0$ with $\varepsilon$
+fixed. The leading term of \eqref{df:eq:Pi} is at least
+$2c_2q\lambda_q$, so $\Pi\ge c_2q\lambda_q$ for $h_0(q)$ small. The rest
+of the proof of Corollary~\ref{df:cor:log} gives $V\le C'F/\ln(1/F)$.
+
+\emph{Decomposition.} In cycle $j$ let $n=\mu-\hat Y-c_j\delta_j$, which
+given $\FQ_t$ and the coins is $N(0,\gamma_t)$
+(Lemma~\ref{df:lem:two}(ii)). Then $x=\beta n+c_j\Delta_j$, $\hat x=w_j\Delta_j$ and
+$e=n+(c_j-w_j)\delta_j$. Put $y_1=(1-c_j)\beta n\,\cfone\{\lambda_t\ge0\}$,
+where $\lambda_t=\sz^{-2}\E[xe\mid\FQ_t]$. On $\{c_j=0\}$ the error is $n$
+plus a public number, and $n$ is centred given $\FQ_t$, so
+$\E[y_1\mid\FQ]=0$ and $\E[y_1\cfone\{e>s\}\mid\FQ]\ge0$: this is
+\eqref{cf:eq:split}. The rest is
+\[
+ y_2=c_j(\beta n+\Delta_j)-w_j\Delta_j+(1-c_j)\beta n\,\cfone\{\lambda_t<0\}.
+\]
+As $w_j\Delta_j=\E[c_j(\beta n+\Delta_j)\mid\FQ]$, its mean square is at most
+$3$ times the sum of
+$2\E[c_j\beta^2n^2]+2\E[c_j\Delta_j^2]$ (twice, once for $\hat x$) and
+$\E[\beta^2n^2\cfone\{\lambda_t<0\}]$.
+
+\emph{First term.} $\E[c_j\beta^2n^2]=q\,\beta^2\gamma=q\,\sz^2\psi$, and by
+Lemma~\ref{df:lem:descent} each descent contributes at most
+$\ln2+2\Sigma h_0\le2$ to $\int\psi$. A cycle meets at most
+$2+\Sigma P/\varepsilon^2$ descents. The long-run average is at most
+$2q\sz^2(2/P+\Sigma/\varepsilon^2)$, which tends to $8\sz^2\Sigma/E^2$
+as $q\to0$.
+
+\emph{Second term.} Over a cycle, $\int\Delta_j^2$ is at most
+$2\sz^2\Lambda_b$ in the build, $M^2T=\sz^2\lambda_q/2$ in the hold and, by the
+same estimate as for $\Lambda_b$, at most $\sz^2\lambda_q/2$ in the return for
+small $q$. The average is at most
+$\frac32q\sz^2\lambda_q/P=q\sz^2\lambda_q^2/(2c_1)\to0$.
+
+\emph{Third term.} By Lemma~\ref{df:lem:two}(iii),
+$\sz^2\lambda_t=\beta\gamma+w_jr_j\Delta_j\delta_j$, which can be negative
+only in the bursts of the build, where $\Delta_j=\beta u_1$. There it
+requires $w_j\ge\gamma/(u_1|\delta_j|)\ge\varepsilon^2/(u_1Ee^{aT})$. Since
+$u_1=E/\Psi_b\le Ee^{aT}/(n_b\ln2)$ and $n_b\varepsilon^2\ge\Sigma T/2$ for
+small $q$, this is at least $c_4/\lambda_q$ with $c_4>0$ independent of $q$. By
+Bayes' rule and the exponential martingale inequality for $\ell_j$ given
+$c_j=1$, whose drift in the build is at most $\lambda_q/4$ and whose
+martingale part has bracket at most $\lambda_q/2$,
+\[
+ \Pp(w_j\ge c_4/\lambda_q)\le\frac{\lambda_q}{c_4}\,\E[w_j\cfone\{w_j\ge c_4/\lambda_q\}]
+ =\frac{\lambda_q\,q}{c_4}\,\Pp(w_j\ge c_4/\lambda_q\mid c_j=1)\le\frac{\lambda_q\,q}{c_4}\,e^{-\lambda_q/4}
+\]
+for small $q$, because the event forces the martingale part above
+$\lambda_q/2$. As $\E[n^2\mid\FQ]\le\gamma$ on $\{c_j=0\}$, the average of
+the third term is at most
+$2\sz^2(2/P+\Sigma/\varepsilon^2)\,\lambda_qq\,e^{-\lambda_q/4}/c_4\to0$.
+
+\emph{The decoys are not dependent.} Dependence implies $\lambda\ge0$. Near the end
+of the build $|\delta_j|\ge E/2$, $\gamma\le2\varepsilon^2$ and
+$u_1\ge E/(2(n_b+2))$ for small $q$, so $\lambda_t<0$ in a burst as soon as
+$w_jr_j>8\varepsilon^2(n_b+2)/E^2$. The right side is asymptotic to
+$8\Sigma T/E^2=16/(\lambda_q\ln^22)$ and tends to zero. Given the coin, $\ell_j$ is Gaussian
+with positive variance in the build, so $w_j$ is near $\frac12$ with
+positive probability.
+
+The violation is therefore bounded as $q\to0$. The first descent after
+time zero does not affect long-run averages.
+\end{proof}
+
+\begin{remark}[what a floor for all profiles can be]\label{cf:rem:best}
+A lower bound $V\ge\omega(\Pi)$ valid for all profiles must satisfy
+$\omega(F)\le C'F/\ln(1/F)$ for small $F$ (Corollary~\ref{df:cor:log}),
+and the proposition shows that this restriction remains when the
+violation is bounded. The quadratic bound of Theorem~\ref{cf:thm:all} is
+compatible with it. What this method lacks for a bound over all
+profiles is one estimate: the term
+$2\langle|\lambda|\,\E[|y_2|\,g_m'(\pm e)\mid\FQ]\,\ln(1+U/u^\pm)\rangle$,
+the rate at which violating orders push the error past $m$ weighted with
+the logarithm of its public probability, has to be bounded without
+$\mathfrak D$. The quadratic bound answers question (R2) on every class on
+which $\mathfrak D$ is uniformly bounded. It does not give the order $F/\ln(1/F)$, not even there or for
+dependent profiles.
+Section~\ref{vc:sec} proves that order for all profiles by a different method, and so answers (R2) without a condition on $\mathfrak D$.
+\end{remark}
+
+\begin{remark}[an impact bound needs no sign condition]\label{cf:rem:impact}
+Part (a) of Theorem~\ref{ef:thm:comove} has a version for all stationary
+profiles. Let the hypotheses of Lemma~\ref{ca:lem:tanaka} hold for the
+threshold used, let $\varrho=1-V/V_0$ ($\varrho=1$ if $a=0$), and suppose
+$0<\mathcal M=\E[|\lambda|\,\E[|x|\mid\FQ]]<\infty$. Since
+$|e-g(e)|\le\kappa_0$ and $\E[\lambda ye]=\sz^2\E\lambda^2$,
+\eqref{ca:eq:tanaka} gives
+$\tfrac12\Sigma\,\Pp(|e|>\kappa_0)\ge\tfrac12\Sigma\varrho-2\kappa_0\mathcal M$,
+and $\kappa_0=\Sigma\varrho/(6\mathcal M)$ yields
+\[
+ V\ \ge\ \frac{\Sigma^2\varrho^3}{108\,\mathcal M^2},
+\]
+whatever the surplus and the direction of the orders. A small variance
+needs a large rent rate weighted by the impact: the impact, the order
+rate, or both must be large when capacity is rented.
+\end{remark}
+
+\subsection{Consequences for equilibria}
+
+\begin{corollary}[dependent equilibria]\label{cf:cor:eq}
+Let $a>0$ and $2k<V_0$, and put $F_*=F_c(2k/\pi)$. Let $V$ and $\Pi$ be the lower limits of $V_H$ and $\Pi_H$. Consider an
+equilibrium of the capacity game with capacity on demand.
+\begin{enumerate}[label=(\alph*)]
+\item If it satisfies \eqref{cf:eq:dep}, then
+$V\ge0.078\,k\,(F_*/\cz)^2$ and $V\ge0.078\,k\,F_*\cz^{-2}\,\Pi$.
+\item If it is centred and satisfies \eqref{cf:eq:dep}, in particular if
+it is centred with $xe\ge0$, the constant is $0.31$.
+\item If $\mathfrak D<\infty$, then $V\ge\frac{k}{2(10+4\vk\mathfrak D/\cz)}\,(F_*/\cz)^2$. This is so if
+$\limsup_H\langle(x-\hat x)^2\rangle<\infty$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+$\Pi\ge F_*$ by Proposition~\ref{cr:prop:guard}. Insert this into
+Theorems~\ref{cf:thm:dep} and~\ref{cf:thm:all}, once or, for the linear
+form, for one of the two factors $\Pi$. In (c) use $\mathfrak D\le\limsup_H\langle(x-\hat x)^2\rangle^{1/2}$.
+\end{proof}
+
+At the benchmark $\sz=\Sigma=1$, $a=\frac14$, $k=\frac1{10}$ the floors in
+(a) and (b) are $0.0016$ and $0.0067$. The corollary is conditional: no
+exact equilibrium is known to exist. Part (c) bounds the variance of an equilibrium by
+its violation and is not uniform. A uniform bound without $\mathfrak D$ is Corollary~\ref{vc:cor:stat}, with explicit
+constants in Section~\ref{cr:sec}.
+
+\begin{remark}[dependence is not derived from the best reply]\label{cf:rem:reply}
+At a fixed time, let the orders be rearranged so that they are nondecreasing in
+the error under the public conditional law, with their conditional law
+unchanged. This leaves $\hat x$ and the rent as they are and does not
+lower $\E[xe\mid\FQ]$ (Hardy--Littlewood). A violating order therefore
+has no current benefit. Its only possible use is its effect on later
+prices, since the rearranged orders raise the current impact $\lambda$. The
+best-reply condition does not rule that use out in any way we can prove.
+Against a given price rule it can be profitable. Let $\mu$ be constant,
+let the price move by $\Lambda_1dQ$ up to a public date and by
+$\Lambda_2dQ$ afterwards, with constants $\Lambda_2<\Lambda_1$. To raise the error
+from $e_0\ge0$ to $e_1$ before that date by wrong-way orders costs
+$(e_1^2-e_0^2)/(2\Lambda_1)+\vk(e_1-e_0)/\Lambda_1$ when it is done quickly, and
+trading it down quickly to $\vk$ afterwards earns $(e_1-\vk)^2/(2\Lambda_2)$. The
+difference grows without bound in $e_1$. Such a price rule is no
+equilibrium rule, since the trader has no best reply to it, but the
+example shows that dependence has to come from the joint structure of
+belief and best reply. For a centred equilibrium the question is
+whether every maximiser of the centred profile problem of
+Theorem~\ref{ef:thm:centred}(iv) is dependent.
+\end{remark}
+
+\subsection{Numerical checks}\label{cf:sec:num}
+
+The program that accompanies this section uses floating point and is no
+certificate. It confirms the constants of the proofs on fine grids; it
+compares \eqref{cf:eq:theta} and \eqref{cf:eq:b}, for a smooth test
+function, with a one-step Bayes computation for four asymmetric posteriors
+and non-centred rules, two of them not dependent, with errors below
+$10^{-5}$ at step $2.5\times10^{-5}$ that shrink linearly in the step; it
+finds the bound \eqref{cf:eq:driftbound} satisfied for $4000$ random
+nondecreasing rules; and it evaluates a two-world posterior in the build
+phase of a push decoy, where \eqref{cf:eq:dep} fails at every tested
+weight from $10^{-4}$ to $10^{-1}$. In a stationary lattice filter with
+six centred and non-centred rules at the benchmark, the averages obey
+\eqref{cf:eq:S} and the theorem with wide margins. The tested rules have
+$\Pi$ at least $6$ times below the bound $K\cz\sqrt V/m$, so the
+constant is far from sharp there.
+
+\subsection{Relation to the literature}
+
+The projection formula is the filtering theorem of
+\citet{fujisakikallianpurkunita1972}, and expectation dependence is due
+to \citet{wright1987}, who used it for portfolio choice. That an informed
+trader may trade against her information in order to profit later is known
+\citep{chakrabortyyilmaz2004jet}. We are not aware of a lower bound on the
+pricing error by the surplus that holds for all strategies whose orders
+lean with the error, without a bound on order size or price impact. The
+search behind this sentence was a targeted one and is no proof of
+novelty.
+
+\subsection{What is open now}
+
+\begin{enumerate}[label=(S\arabic*)]
+\item The best constant $c$ in $V\ge c\,k\,(\Pi/\cz)^2$ for all profiles with $\Pi\ge0$. Theorem~\ref{ve:thm:sub}(ii) with the constant of
+Proposition~\ref{cr:prop:C}(i) gives $c=0.0021$ without $\mathfrak D$. For dependent profiles Theorem~\ref{cf:thm:dep} has $0.078$.
+\item The order of the least variance of dependent profiles at small
+surplus $F$, between $F/\ln(1/F)$ (Theorem~\ref{vc:thm:rate}) and $F$.
+\item Whether an equilibrium, or every maximiser of the centred profile
+problem, must be dependent.
+\end{enumerate}
+\par\endgroup

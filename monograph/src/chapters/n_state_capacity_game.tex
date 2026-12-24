@@ -1,0 +1,279 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\section[Many states and the Gaussian limit]{The capacity game with many states, and what is left of the mechanism for a Gaussian fundamental}\label{ns:sec}
+
+\subsection{Results}
+\begin{enumerate}[label=(\alph*)]
+\item For every finite chain the equilibrium conditions reduce to one system driven by the
+order flow, for the belief and the vector of the types' values. A solution is an equilibrium (Theorem~\ref{ns:thm:ver}). At a face of the
+simplex the exponent $\frac12$ and an explicit coefficient return (Proposition~\ref{ns:prop:face}).
+\item Without rent the system is linear in dual variables; this is what becomes of Dawson's integral (Proposition~\ref{ns:prop:dual}).
+\item For a finite chain the error of every equilibrium, if there is one, stays away from zero as $k\to0$. For the binomial chains below the bound is of the order of the squared jump size, up to a
+logarithm (Theorem~\ref{ns:thm:floor}). For chains that approximate the Gaussian fundamental it is small if $k$ is small and there are many states, in whatever order; what depends on the order is the error divided by $(kV_0^2)^{1/3}$ (Theorem~\ref{ns:thm:many}).
+\item For a Gaussian fundamental, centred profiles in which the shape of the error law is constant in time and the impact is never negative are the linear ones, and none is an equilibrium (Theorem~\ref{ns:thm:shape}).
+For a Brownian fundamental every shape is possible; the uniform one has the least rent and its edges carry all trade. It is the candidate for the limit $k\to0$ (Section~\ref{ns:sec:band}).
+\end{enumerate}
+Existence for three or more states and for the Gaussian game is open.
+
+\subsection{The system driven by the flow}
+
+Let $\mu$ be an irreducible Markov chain on $\mu_1<\dots<\mu_n$ with generator $A$ that the trader observes but cannot foresee, as in \eqref{dg:eq:noforesight}. Write $\pi$ for the public
+belief, $p=\sum\pi_i\mu_i$, $x_i$ for the rate of type $i$, $\hat x=\sum\pi_ix_i$, $(AW)_i=\sum_jA_{ij}W_j$ and $A^*$ for the transpose.
+
+\begin{theorem}[verification]\label{ns:thm:ver}
+On the space of paths with $Q/\sz$ a Brownian motion let $\pi$, $x_i$, $W_i$, $\epsilon_i$, $\Lambda_i$ be $\FQ$-progressive, $\Gamma$ a constant, with
+\begin{align}
+ d\pi_i&=(A^*\pi)_i\,dt+\sz^{-2}\pi_i(x_i-\hat x)\,(dQ-\hat x\,dt),\label{ns:eq:pi}\\
+ dW_i&=\bigl(\Gamma-(AW)_i\bigr)dt-(\mu_i-p-\vk\epsilon_i)\,dQ-d\Lambda_i,\label{ns:eq:W}
+\end{align}
+where $W_i$ is bounded, $\Lambda_i$ is continuous, nondecreasing, $\Lambda_i(0)=0$, $|\epsilon_i|\le1$, and $\epsilon_i=\operatorname{sign}x_i$ where $x_i\ne0$. Suppose that there is a strategy with
+$x_t=x_{\mu_t}(t,Q)$, finite energy on finite horizons, for which $\pi$ is the conditional law of $\mu_t$ given the flow and $\int1_{\{\mu_t=\mu_i\}}d\Lambda_i=0$ for all $i$. Then this strategy and the
+price rule $p$ are an equilibrium with surplus $\Gamma$.
+\end{theorem}
+
+\emph{In plain words.} The value jumps between finitely many levels. The state of the market is the public probability of each level, and each level has a number that says how good the trader's prospects are. Suppose that these quantities move with the flow as the two equations prescribe, and that the prospects fall by a push only at times that the trader's own strategy avoids. Then the strategy and the price are an equilibrium, and the constant in the equations is her surplus per unit of time. The theorem is a test for a candidate. For two levels a solution is known. For three or more levels none has been proved to exist.
+\begin{proof}
+For a strategy with finite energy the joint law of $(\mu,Q)$ is absolutely continuous on finite horizons with respect to that of silence, so \eqref{ns:eq:W} holds along its flow, with $dQ=x\,dt+\sz dB$. Let $I_t$ be the index of $\mu_t$. The switches of
+$\mu$ add $(AW)_{I}\,dt$ and a martingale, so
+\[
+ \bigl(x(\mu-p)-\vk|x|\bigr)dt+dW_{I}=\Gamma\,dt-\vk\bigl(|x|-\epsilon_{I}x\bigr)dt+dM-1_{\{I=i\}}d\Lambda_i ,
+\]
+summed over $i$ in the last term. The integrand of $dB$ is bounded and $W$ is bounded, so $M$ is a martingale. Hence the long-run payoff is at most $\Gamma$, with equality for the given strategy.
+\end{proof}
+
+For two states this is Theorem~\ref{dg:thm:ver}, and there $\pi$ is a function of $W_2-W_1$. The theorem is not tied to Markov solutions. In \eqref{ns:eq:W} waiting costs nothing except through $\Lambda$. Taking $x=0$ gives
+$\Gamma=\lim T^{-1}\E\sum_i\int_0^T1_{\{\mu_t=\mu_i\}}d\Lambda_i$ under silence, as in Theorem~\ref{dq:thm:silence}: \emph{in every such equilibrium the surplus is the rate of loss under silence, so some $\Lambda_i$ must
+grow if $\Gamma>0$, on paths that the profile avoids}.
+
+\begin{proposition}[the faces]\label{ns:prop:face}
+Let a Markov solution be given near a point in the relative interior of the face $\pi_i=0$, with $b_i=\sum_{j\ne i}\pi_jA_{ji}>0$ there. Suppose that near this point $W_i=\mathcal A\bigl(\sqrt{\pi_i},(\pi_j)_{j\ne i}\bigr)$, where $\mathcal A(r,\cdot)$ is $C^2$ up to $r=0$ and
+$\partial_r\mathcal A<0$ at $r=0$, that $\pi_i(x_i-\hat x)=O(\sqrt{\pi_i})$, and that
+\[
+ x_j\ (j\ne i)\ \text{and hence}\ \hat x\ \text{are bounded.}
+\]
+Then
+\begin{equation}\label{ns:eq:face}
+ x_i-\hat x=\pm\sz\,\sqrt{\frac{4b_i}{\pi_i}}\;(1+o(1)).
+\end{equation}
+Under silence $\sqrt{\pi_i}$ is near the face a reflected process of dimension one, and $\Lambda_i$ grows there; under the profile, given $\mu=\mu_i$, it has dimension five and never meets the face.
+\end{proposition}
+\begin{proof}
+The condition $\int1_{\{\mu_t=\mu_i\}}d\Lambda_i=0$ of Theorem~\ref{ns:thm:ver} gives $\int\pi_i\,d\Lambda_i=0$ under the profile, so $\Lambda_i$ does not grow while $\pi_i>0$. Let $G^2$ be the rate of the bracket of $\pi_i$. Put $r=\sqrt{\pi_i}$, so $G^2=O(r^2)$. In the equation for $W_i$ the terms of order $r^{-1}$ are
+$\partial_r\mathcal A\,\bigl[\frac{b_i}{2r}-\frac{G^2}{8r^3}\bigr]$. All others are bounded: $\partial_r^2\mathcal A$ has the factor $G^2/r^2$, the mixed derivatives have $G/r$, and the drift $-\sz^{-2}\pi_i(x_i-\hat x)\hat x$ is $O(r)$. As $\partial_r\mathcal A$ is bounded away from zero, $G^2=4b_i\pi_i(1+o(1))$, and $G^2=\pi_i^2(x_i-\hat x)^2/\sz^2$. A process with drift $b$ and bracket $4b\pi$ is a squared Bessel process of dimension
+$\delta=1$ in the time $bt$. Given $\mu=\mu_i$ the drift is $b_i+\pi_i(x_i-\hat x)^2/\sz^2=5b_i$ to leading order, which gives $\delta=5$.
+\end{proof}
+
+\subsection{No rent: a linear dual problem}
+
+\begin{proposition}[centred optimum, equilibrium and duality at $\vk=0$]\label{ns:prop:dual}
+Let $\vk=0$, $\sz=1$. Let $v$ be concave, homogeneous of degree one and $C^3$ inside the cone over the simplex, and let it solve there the equation of the centred problem
+\begin{equation}\label{ns:eq:cen}
+ \sup_{g:\ \sum g_i=0}\bigl\{\langle g,\mu\rangle+\tfrac12D^2v[g,g]\bigr\}+\langle A^*\pi,\nabla v\rangle=F ,
+\end{equation}
+with $D^2v$ negative definite on $\{\sum g_i=0\}$ and maximiser $g$.
+\begin{enumerate}[label=(\roman*)]
+\item $W=\nabla v$, $x_i=g_i/\pi_i$, $\Gamma=F$ satisfy \eqref{ns:eq:pi}, \eqref{ns:eq:W} inside the simplex, with $\hat x=0$: without rent the centred optimum satisfies the equations of an equilibrium.
+\item There $dW=(F-AW)\,dt-(\mu-p)\,dQ$. If $A\psi_j=-a_j\psi_j$ is a basis with $\psi_0=1$, $\psi_1=\mu$, $a_1=a$, and $W=\sum w_j\psi_j$, then
+\[
+ dw_1=a\,w_1\,dt-dQ,\qquad dw_j=a_j\,w_j\,dt\quad(j\ge2).
+\]
+As a function of $(w_1,\dots,w_{n-1})$ the belief solves the linear system
+\begin{equation}\label{ns:eq:lin}
+ \tfrac12\,\partial_1^2\pi+\sum_{j\ge1}a_jw_j\,\partial_j\pi=A^*\pi .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) By homogeneity $D^2v\,\pi=0$. The first-order condition is $\mu_i+(D^2v\,g)_i=\text{const}$, and the product with $\pi$ shows that the constant is $p$. As $(D^2v\,g)_i=\sum_jg_j\partial_jW_i$, this is the $dQ$ term in \eqref{ns:eq:W}. Extend \eqref{ns:eq:cen} to the cone by homogeneity:
+with total mass $M$, $\langle g,\mu\rangle+\frac12D^2v[g,g]+\langle A^*\pi,\nabla v\rangle=FM$ for the maximiser, where $g$ scales with $M$. Differentiate in $\pi_i$. Because of the constraint, the derivative of $g$ satisfies $\sum_j\partial_ig_j=0$, so its contribution $\sum_j\partial_ig_j\,(\mu+D^2v\,g)_j=p\sum_j\partial_ig_j$ vanishes. What is left is
+$\frac12D^2W_i[g,g]+\langle A^*\pi,\nabla W_i\rangle+(AW)_i=F$, the $dt$ term. (ii) The first statement is (i) with $Q$ a Brownian motion, as $\hat x=0$; the constant function absorbs $p$ and $F$. As $D^2v$ is negative definite, $\pi\mapsto(w_1,\dots,w_{n-1})$ is a local diffeomorphism, and
+\eqref{ns:eq:lin} is It\^o's formula for $\pi(w)$ compared with \eqref{ns:eq:pi}.
+\end{proof}
+
+For $n=2$, \eqref{ns:eq:lin} is an ordinary equation with the solution $s=2\Gamma\mathsf D(\eta)$ of \eqref{dq:eq:dawson}. For $n\ge3$ one direction carries the noise and all others are
+deterministic and unstable. The process $W$ stays bounded only because of the pushes $\Lambda_i$ at the faces $\pi_i=0$, where $\pi$ does not depend on $W_i$. So \eqref{ns:eq:lin} is a linear free-boundary
+problem in $n-1$ variables with $n$ free faces, the dual of a singular control problem. With $\vk>0$ the terms $\vk\epsilon_i$ depend on the free regions and linearity is lost, except where trade is centred with only two types.
+
+\subsection{The error as the rent vanishes}
+
+\begin{theorem}[a floor for every finite chain]\label{ns:thm:floor}
+Let $\mu$ be a chain on $n$ points with greatest exit rate $R$ and diameter $D=\mu_n-\mu_1$. For a profile with record from time $0$ let $\Pi_H$ and $V_H$ be the averages over $[0,H]$ of the surplus and of the error variance, $\Pi=\liminf\Pi_H$, $V=\liminf V_H$. Every profile with $\Pi>0$ has $V>0$ and
+\begin{equation}\label{ns:eq:floor}
+ V\,\log\Bigl(1+\frac{nD^2}V\Bigr)\ \ge\ \frac{\Pi^2}{4\,\sz^2R}.
+\end{equation}
+An equilibrium, if there is one, has $\Pi\ge\mathfrak F_{\rm cen}(k)$, the centred supremum, which is nonincreasing in $k$ and positive for small $k$. So the error variance of equilibria is bounded away from zero as $k\to0$. The same holds for all profiles with $\Pi\ge\mathfrak F_{\rm cen}(k)-\rho(k)$, for any $\rho(k)>0$ with $\rho(k)\to0$ as $k\to0$. This class is not empty.
+\end{theorem}
+\emph{In plain words.} Suppose the value can take only finitely many levels and jumps between them. If one informed trader earns a positive profit, the price must be wrong by a definite amount on average, however cheap trading is. The reason is that profit needs information to flow into the price, and a value that moves only by rare jumps supplies little of it once the price is nearly right. For a small charge the profit in equilibrium cannot be small, because the trader can always hide her orders in the noise, whatever the price rule is. So the error does not vanish with the charge. The theorem does not say that an equilibrium exists for three or more levels, and its lower bound is not sharp.
+
+\begin{proof}
+Let $x_i$ be the conditional mean of the rate given the flow and $\mu_t=\mu_i$; private information of other kinds enters the filter and the revenue only through it. Let $G_i=\pi_i(x_i-\hat x)/\sz$, so that $G_i\,d\nu$, with the innovation Brownian motion $\nu$, is the martingale part of $\pi_i$. For $\varepsilon>0$ let $h(\pi)=-\sum(\pi_i+\varepsilon)\log(\pi_i+\varepsilon)$, a bounded smooth function on the simplex. It\^o's formula gives
+\[
+ \frac1H\E\int_0^H\sum_i\frac{G_i^2}{\pi_i+\varepsilon}\,dt\le-\frac2H\E\int_0^H\sum_i(A^*\pi)_i\log(\pi_i+\varepsilon)\,dt+\frac{2\operatorname{osc}h}H\le2R\log\frac{1+\varepsilon}\varepsilon+\frac{2\operatorname{osc}h}H ,
+\]
+since $\sum_i(A^*\pi)_i=0$, the sum of the positive parts is at most $R$, and the logarithm varies by at most $\log\frac{1+\varepsilon}\varepsilon$. Now $\Pi_H\le\frac1H\E\int\sum\pi_ix_i(\mu_i-p)dt=\frac\sz H\E\int\sum G_i(\mu_i-p)dt$, and by the Cauchy--Schwarz inequality
+\[
+ \Pi_H\le\sz\Bigl(2R\log\bigl(1+\tfrac1\varepsilon\bigr)+\tfrac{2\operatorname{osc}h}H\Bigr)^{1/2}\bigl(V_H+\varepsilon nD^2\bigr)^{1/2}.
+\]
+Let $H\to\infty$ along a sequence with $V_H\to V$. If $V>0$ take $\varepsilon=V/(nD^2)$. If $V=0$ let $\varepsilon\to0$; the right side tends to zero, which contradicts $\Pi>0$. 
+
+\emph{Equilibria.} For $\Pi\ge\mathfrak F_{\rm cen}$ we show that the trader can earn any number below $\mathfrak F_{\rm cen}$ against every real-valued price rule. A Bayesian price is bounded under the law of its own profile, but not necessarily on all paths of the flow that a deviation can produce. So the bound does not follow at once from the fact that a centred order has mean zero against a bounded price. The proof is that of Theorem~\ref{sr:thm}, with one change. Proposition~\ref{sr:prop} and Lemma~\ref{sr:lem:density} hold for the chain with the same proofs. They use of the fundamental only that it is independent of the noise and is not foreseen, and that it has bounded second moments; in the lemma the compensated jump martingales of the chain take the place of $W$. As the switches are not foreseen, their rates are the same under both laws. By Girsanov's theorem the density then has no part along these martingales, so it is continuous and solves the same equation. Here $\mathfrak F_{\rm cen}$ is the supremum of $\Pi$ over the centred profiles of this chain. Let $S^*<\mathfrak F_{\rm cen}$ and $\eta>0$, take a centred profile with $\Pi>S^*$, and let $m_0$ be its initial law. It need not be stationary, and it need not be the law of $\mu_0$ in the game. As in that proof there are arbitrarily large $T$ and a bounded centred strategy $\bar x$ on $[0,T]$ for the chain started from $m_0$ with surplus at least $T(S^*-\eta)$.
+
+The change is the private start. At the start $s$ of a block the trader draws a state from $m_0$, independent of everything else, and runs from it a chain $\tilde\mu$ of her own with generator $A$, independent of $\mu$ until the two meet; from then on $\tilde\mu=\mu$. Given everything before $s$, $\tilde\mu$ is a chain with generator $A$ started from $m_0$, independent of the noise and not foreseen. She applies $\bar x$ to $\tilde\mu$ and to the flow since $s$. So the order of the block is independent of the past and centred, and the flow is $\sz$ times a Brownian motion. Let $J$ be the number of switches of the two chains before they meet. The chain is irreducible, so the time until they meet has an exponential tail that does not depend on the two starting states, and $\E(1+J)^2\le C$ with $C$ independent of $T$. The difference $\mu-\tilde\mu$ is at most $D$ in modulus, constant between these switches and zero after the meeting. With $x\,dt=dQ-\sz\,dB$, whatever the size of the orders,
+\[
+ \Bigl|\E\int_s^{s+T}(\mu_t-\tilde\mu_t)x_t\,dt\Bigr|=\Bigl|\E\int_s^{s+T}(\mu_t-\tilde\mu_t)\,dQ_t\Bigr|\le2D\,\E\Bigl[(1+J)\sup_{t\le T}|Q_{s+t}-Q_s|\Bigr]\le4D\,\sz\sqrt{CT},
+\]
+by the Cauchy--Schwarz inequality and Doob's inequality. This is at most $\eta T$ if $T$ is large. Without prices the block therefore earns at least $T(S^*-2\eta)$. The rest is the proof of Theorem~\ref{sr:thm} from the paragraph on the price rule on, with $\tilde\mu$ in the place of $\zeta_i$ and $\nu$. As $\mu$ is bounded, the factor $|\nu_r|+\vk$ in \eqref{sr:eq:piece} is replaced by $\max_i|\mu_i|+\vk$, and the term with $\mu_s$ does not occur. The true chain in the block depends on the past, but after this bound only $|n''-n|$ is left, which is a function of the past flow and of variables of the block that are independent of the past under $\mathsf R$. The surplus before the change may differ from block to block, through the law of $\mu_s$. It is at least $T(S^*-2\eta)$ in each of them. The trader earns at least $S^*-3\eta$ in the long run. Let $\eta\to0$ and $S^*\to\mathfrak F_{\rm cen}$.
+
+$\mathfrak F_{\rm cen}(k)>0$ for small $k$: the bounded centred strategy $x=\beta(\mu-p)$ earns the average of $\E[\beta e^2-\vk\beta|e|]$. The error $\E e_t^2$ does not depend on $k$ and is bounded from below for $t\ge1$: in the last unit of time the chain switches or stays with probabilities bounded from below, and with a bounded rate the flow cannot tell these cases apart with certainty. So the average is positive for small $\vk$.
+\end{proof}
+
+\paragraph{Binomial chains.} Let $\mu$ be the sum of $N$ independent two-state processes $\pm\sqrt{V_0/N}$, each switching at rate $a/2$ each way, $n=N+1$. Then $\E\mu_0\mu_t=V_0e^{-at}$, the jump size is $d=2\sqrt{V_0/N}$, $R=aN/2$, that is $R\,d^2=2aV_0=\Sigma$, and $nD^2=4N(N+1)V_0$. The floor
+\eqref{ns:eq:floor} reads
+\[
+ V\log\Bigl(1+\frac{4N(N+1)V_0}V\Bigr)\ge\frac{d^2}4\,\frac{\Pi^2}{\sz^2\Sigma}.
+\]
+As $N\to\infty$ the process converges to the stationary Ornstein--Uhlenbeck process.
+
+\begin{theorem}[many states]\label{ns:thm:many}
+Let $c_0=\sz\sqrt\Sigma$ and $q=2k/V_0<1$. For the $N$-th binomial chain consider the profiles with $\Pi\ge\mathfrak F_{\rm cen}(k)-\frac12qc_0$; an equilibrium is one of them, if there is one. Let $\overline V_N(k)$ be the supremum of $\limsup V_H$ and $\underline V_N(k)$ the infimum of $\liminf V_H$ over this class. Then
+\begin{equation}\label{ns:eq:many}
+ \limsup_{N\to\infty}\overline V_N(k)\le V_0\Bigl(1-\bigl[(1-q^{1/3})^{3/2}-\tfrac12q\bigr]_+^2\Bigr).
+\end{equation}
+So $\overline V_N(k)\to0$ when $k\to0$ and $N\to\infty$ jointly, and the iterated limits are zero in either order. For fixed $N$, however, $\liminf_{k\to0}\underline V_N(k)>0$. Hence $\underline V_N(k)/(kV_0^2)^{1/3}$ tends to infinity as $k\to0$ with $N$ fixed, while
+\[
+ \limsup_{k\to0}\ \limsup_{N\to\infty}\ \frac{\overline V_N(k)}{(kV_0^2)^{1/3}}\ \le\ 3\cdot2^{1/3}.
+\]
+\end{theorem}
+
+\emph{In plain words.} With finitely many states the price error does not vanish when the rent does. For the chains considered here, sums of many small independent switches, the remaining error becomes small as the number of states grows. The theorem says that the error is small whenever the rent is small and the states are many, whichever limit is taken first. What depends on the order is the comparison with the cube root of the rent. For a fixed number of states the error is far larger than that cube root when the rent is tiny. If the number of states grows first, the error is at most a constant times it. The statement concerns every profile that earns nearly the centred supremum. It does not say that an equilibrium exists.
+
+\begin{proof}
+Since $A\mu=-a\mu$, the innovations identity over $[0,H]$ gives $\Pi\le\sz(\Sigma-2a\limsup V_H)^{1/2}$, that is $\limsup V_H\le V_0(1-\Pi^2/c_0^2)$. We bound $\mathfrak F^N_{\rm cen}(k)$ from below. The strategy $x=\beta e$ with fixed $\beta$ is bounded and centred and earns at least $\beta\gamma_N-\vk\beta\sqrt{\gamma_N}$ if
+$\gamma_N$ is the long-run filtering error of $\mu$ observed through $\beta\mu\,dt+\sz dB$. This error is at least the error $V^N_{T_0}$ of a filter that also knows $\mu_{t-T_0}$. For fixed $T_0$ the chains started from their stationary law converge weakly, jointly with their initial value, to the Ornstein--Uhlenbeck process, the likelihood is a
+continuous functional of the path for a given observation, and it has mean one before and in the limit, so it is uniformly integrable, also after multiplication by $\mu_t^2$. The conditional moments given the observation and the initial value therefore converge, and $V^N_{T_0}$ tends to the error $\gamma(T_0)$ of the Kalman filter started from zero. As $T_0\to\infty$, $\gamma(T_0)\to\bar\gamma$, where $\beta^2\bar\gamma^2/\sz^2=\Sigma-2a\bar\gamma$. So $\liminf_N\gamma_N\ge\bar\gamma$. As $\gamma\mapsto\beta(\gamma-\vk\sqrt\gamma)$ increases where it is positive,
+$\liminf_N\mathfrak F^N_{\rm cen}(k)\ge\beta\bar\gamma(1-\vk\bar\gamma^{-1/2})=c_0(1-w)^{1/2}(1-(q/w)^{1/2})$ with $w=\bar\gamma/V_0$, and $\beta$ can be chosen so that $w=q^{1/3}$. This gives \eqref{ns:eq:many}, whose right side is at most $(3q^{1/3}+q)V_0$. For the joint limit let $k_j\to0$, $N_j\to\infty$; the lower bound for a fixed $w$ is uniform in small $k$, and $w$ is arbitrary. The statement for fixed $N$ is Theorem~\ref{ns:thm:floor}.
+\end{proof}
+
+A heuristic reading is that the error is of the order of the larger of
+$(kV_0^2)^{1/3}$ and $d^2$, up to logarithms, with a change at $d^2\approx(kV_0^2)^{1/3}$; this is not proved. The Gaussian game itself needs no condition on prices for the contrast with two states: against every price rule the trader earns at least $F_c(2k/\pi)$, so $V\to0$ as $k\to0$ for every equilibrium, if there is one. For small $k$ an approximate equilibrium is known (Theorem~\ref{dx:thm:main}); an exact one is open.
+
+\begin{numresult}[three states]\label{ns:num:three}
+Floating point; no equilibrium is certified. The equations \eqref{ns:eq:pi}, \eqref{ns:eq:W} for a Markov solution are solved by marching in time on the triangle of beliefs, with a small quadratic cost added for stability. On two states, where the solution is known, the same code overstates $V$ by
+$5$ to $7$ per cent at these settings, so only the first digit and the order of the values are reliable. Table~\ref{ns:tab:three} compares three fundamentals with the same $V_0$ and $a$. The solutions found show the following. (a) At every face the
+rate of the excluded type grows: at $\kappa=0.1$, in units with $a=\sz=1$, near certainty of the middle state the rate at $\pi_3=0.024$ is $9.1$, against $9.0$ from \eqref{ns:eq:face}. (b) Near a vertex only the types that are there excluded trade, each towards its own value; the type believed to be true is silent. (c) The middle type buys or sells according to the
+sign of its error, and has a region of silence.
+\end{numresult}
+
+\begin{table}[ht]\centering
+\caption{Error variance $V/V_0$ as the rent falls, $\kappa=\sqrt{2k/V_0}$. Uniform: three equally likely states with equal rates between all pairs. Marching code, floating point, bias of a few per cent; the empty cell was not computed; the last column is the solution of Section~\ref{dq:sec}.}\label{ns:tab:three}
+\begin{tabular}{@{}ccccc@{}}\toprule
+$\kappa$ & 3 states, binomial & 3 states, uniform & 2 states, same code & 2 states, exact equations\\\midrule
+$0.1$ & 0.374 & 0.406 & 0.464 & 0.4406\\
+$0.03$ & 0.340 & 0.380 & 0.430 & 0.4057\\
+$0.01$ & 0.329 & & 0.419 & 0.3933\\\bottomrule
+\end{tabular}\end{table}
+
+In these computations the error is smaller with three states than with two, and smaller if jumps go to neighbours only. At the smallest charge computed it is still about a third of $V_0$ for three states. This is numerical evidence; the limit $k\to0$ is not computed.
+
+\subsection{The Gaussian fundamental: error laws of constant shape}\label{ns:sec:band}
+
+Now $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$; $a=0$ is a Brownian fundamental, for which $V_0$ is infinite. Let $e=\mu-p$. If a profile keeps the conditional law of $e_t$ given the flow equal to a fixed law $f(e)\,de$, we say that it has \emph{constant shape}. In this section the record starts at minus infinity, or at time $0$ with a public signal after which $\mu_0-p_0$ has the density $f$.
+
+\begin{theorem}[constant shape]\label{ns:thm:shape}
+Let $f$ be a positive $C^2$ density on an open interval $J$, bounded or not, with mean zero, finite variance $V$ and finite Fisher information, $\int f'^2/f<\infty$. If an end of $J$ is finite, let $1/f$ not be integrable there.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Brownian fundamental, $a=0$.} For every such $f$ the feedback
+\begin{equation}\label{ns:eq:shape}
+ x(e)=-\sz\sqrt\Sigma\,\frac{f'(e)}{f(e)},\qquad dp=\lambda\,dQ,\quad\lambda=\sqrt\Sigma/\sz ,
+\end{equation}
+has finite energy, and given the flow $\mu_t-p_t$ has the density $f$ at every time: the shape is constant, trade is centred and impact is constant.
+\item \emph{Gaussian stationary fundamental, $a>0$.} If the equation of the filter has a solution of constant shape with rates $x_t(e)$ and an impact $\lambda_t\ge0$, then $J=\R$, $f$ is Gaussian, the impact is $\lambda=\sz^{-1}(\Sigma-2aV)^{1/2}$ and $x_t(e)-\hat x_t=\sz^2\lambda\,e/V$.
+\item No equilibrium of the Gaussian game is centred and of constant shape, with $f$ in the class above and $\lambda_t\ge0$.
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} Suppose that the public's uncertainty about the trader's advantage always has the same shape. If the value is a Brownian motion, every reasonable shape is possible, and the price then moves in fixed proportion to the order flow. If the value returns to its mean, only the bell curve survives, and with it the familiar linear strategy, up to a part of the orders that the public can forecast. With a proportional rent the linear strategy without such a part is not an equilibrium. So an equilibrium of the Gaussian game must either let the shape of the uncertainty change with time or contain orders that the public can forecast, unless the impact is sometimes negative or the shape is outside the class of the theorem.
+
+The impact is defined by $\sz^2\lambda_t=\E[x_te_t\mid\FQ_t]$. So $\lambda_t\ge0$ says that the public never expects the trader to lose on her current order before rent. Without it (ii) gives $\lambda_t^2$ only, and the sign could change with time.
+\begin{proof}
+\emph{The equation.} Let $I$ be the innovation, $dQ=\hat x\,dt+\sz dI$, $dp=-ap\,dt+\sz\lambda\,dI$ with $\lambda=\sz^{-2}\int xef\,de$. The function $\sqrt f$ has a square integrable derivative, so it has a limit at each end of $J$. The limit is zero: at an infinite end because $f$ is integrable, at a finite end because $1/f$ is not. Hence $\int f'=0$. The conditional density $\pi_t(v)=f(v-p_t)$ has by It\^o's formula the martingale part $-\sz\lambda f'\,dI$, and by the filtering equation $\sz^{-1}(x-\hat x)f\,dI$. So $x-\hat x=-\sz^2\lambda f'/f$. The $dt$ terms agree if and only if
+\[
+ \tfrac12\sz^2\lambda^2f''=\tfrac12\Sigma f''+a(ef)' ,
+\]
+where the drift $-ap$ of the price has cancelled against that of $\mu$. For $a=0$ this is $\sz^2\lambda^2=\Sigma$ for any $f$, and $\int f'=0$ gives $\hat x=0$. So \eqref{ns:eq:shape} solves the equation. We now show directly that it has the properties in (i), without using the equation.
+
+\emph{The error in (i).} Write $s=(\log f)'$ and
+$\beta=(W-B)/\sqrt2$, $\beta'=(W+B)/\sqrt2$, two independent Brownian motions. Under \eqref{ns:eq:shape}
+\begin{equation}\label{ns:eq:e}
+ de=\Sigma\,s(e)\,dt+\sqrt{2\Sigma}\,d\beta,\qquad dp=-\Sigma\,s(e)\,dt+\sqrt{\Sigma/2}\,(d\beta'-d\beta).
+\end{equation}
+The scale function of $e$ has the derivative $1/f$. It is unbounded at both ends: at a finite end by assumption, at an infinite end because $R^2\le\int_c^{c+R}f\int_c^{c+R}\frac1f$, and likewise on the left. So $e$ does not leave $J$ \citep[Section~5.5]{karatzasshreve1991}. As $s$ is $C^1$, $e$ is the
+strong solution, a functional of $(e_0,\beta)$.
+Let $P^n$ be the semigroup of $e$ killed at the ends of a compact interval $J_n\subset J$. Its generator is $\Sigma f^{-1}(f\varphi')'$ with zero boundary values, so $\int\varphi\,P^n_t\psi\,f=\int\psi\,P^n_t\varphi\,f$ for bounded continuous $\varphi,\psi\ge0$. Let $J_n\uparrow J$. As $e$ does not leave $J$,
+$P^n_t\varphi\uparrow P_t\varphi$, and the identity holds for the semigroup $P$ of $e$. With $\psi=1$, $f$ is invariant. So if $e_0$ has the density $f$ and $t$ is fixed, the reversed path $\hat e_u=e_{t-u}$, $0\le u\le t$, has the law of $e$. The energy is $\E x_t^2=\sz^2\Sigma\int f'^2/f<\infty$.
+
+\emph{The price in (i).} For $0\le u\le t$ insert $\beta$ from the first equation of \eqref{ns:eq:e} into the second:
+\[
+ p_t-p_{t-u}=\sqrt{\Sigma/2}\,(\beta'_t-\beta'_{t-u})-\tfrac12\Bigl[e_t-e_{t-u}+\Sigma\int_{t-u}^ts(e_v)\,dv\Bigr].
+\]
+The bracket is $-\bigl[\hat e_u-\hat e_0-\Sigma\int_0^us(\hat e_v)\,dv\bigr]=-\sqrt{2\Sigma}\,\hat\beta_u$. Since $\hat e$ has the law of $e$, $\hat\beta$ is a Brownian motion independent of $\hat e_0=e_t$. Put $\hat\beta'_u=\beta'_t-\beta'_{t-u}$, a Brownian motion. It is independent of $e$, and so of $(e_t,\hat\beta)$. Therefore
+\begin{equation}\label{ns:eq:back}
+ p_t-p_{t-u}=\sqrt{\Sigma/2}\,(\hat\beta'_u+\hat\beta_u),\qquad0\le u\le t ,
+\end{equation}
+is $\sqrt\Sigma$ times a Brownian motion, and this whole path is independent of $e_t$. All this holds conditionally on $p_0$, given which $e_0$ has the density $f$ and is independent of $(W,B)$. As $dp=\lambda\,dQ$, the flow on $[0,t]$ and $p_0$ carry the information of $p$ on $[0,t]$. So $e_t$ has the density $f$ given this information,
+$\E[\mu_t\mid\FQ_t]=p_t+\int ef=p_t$ and $\hat x_t=\int xf=0$. If the record starts at minus infinity, apply this from the time $-T$ and let $T\to\infty$. This proves (i).
+
+\emph{(ii) and (iii).} For $a>0$ integrate the equation once: $\frac12(\Sigma-\sz^2\lambda_t^2)f'+aef=C$. The left side is integrable over $J$, so $C=0$ if $J$ is unbounded. If $J$ is bounded, its integral is zero because $\int f'=\int ef=0$, so again $C=0$. The factor $\Sigma-\sz^2\lambda_t^2$ is not zero, so $f$ is a multiple of $e^{-ae^2/(\Sigma-\sz^2\lambda_t^2)}$. This does not vanish at a finite end, so $J=\R$. The factor is then
+positive, $f$ is Gaussian and $2aV=\Sigma-\sz^2\lambda_t^2$. So $\lambda_t^2$ is constant, and $\lambda_t\ge0$ gives (ii). In (iii)
+$\hat x=0$, so $dp=-ap\,dt+\lambda\,dQ$ with a constant $\lambda\ge0$. For $\lambda>0$ Corollary~\ref{ef:cor:linear} applies. For $\lambda=0$ there is no trade and the payoff is zero, while every price rule leaves the trader a positive payoff (Theorem~\ref{ef:thm:pos}).
+\end{proof}
+
+By (ii) constant shape also allows $x_t=\hat x_t(Q)+\sz^2\lambda e/V$ with a forecast $\hat x\ne0$. The price is then not a linear functional of the flow and (iii) says nothing; this case is open. We have not found the family \eqref{ns:eq:shape} stated; it rests on classical facts about filtering and diffusions. For a fixed value, \citet{cho2003} shows that in Kyle--Back models with path dependent price rules price pressure is constant for a risk neutral insider; see also \citet{back1992} and, on the laws that allow a linear price in one period, \citet{bagnoliviswanathanholden2001}. By \eqref{ns:eq:back} the price, seen backwards from any time, is a Brownian motion that starts independently of the present error.
+
+\begin{proposition}[least rent at a given error]\label{ns:prop:uniform}
+In case (i) the surplus is $\sz\sqrt\Sigma\,(1-\vk\int|f'|)$, where $\int|f'|\ge2\max f$ with equality for unimodal $f$, and for every density with variance $V$
+\[
+ 2\max f\ \ge\ \frac1{\sqrt{3V}},
+\]
+with equality only for the uniform law on $[-B,B]$, $B=\sqrt{3V}$. The infimum is approached by smooth densities $f_j$ that converge to the uniform one. They can be chosen so that $x_j\to0$ inside the band; trade is then concentrated at the edges, where the rates are unbounded. The bound on $\max f$ is elementary and well known.
+\end{proposition}
+\begin{proof}
+$\E|x|=\sz\sqrt\Sigma\int|f'|$ by \eqref{ns:eq:shape}, and $\E xe=-\sz\sqrt\Sigma\int ef'=\sz\sqrt\Sigma$. Among densities bounded by $M$ the variance is least for the uniform law of height $M$, for which $V=1/(12M^2)$. The rest is clear.
+\end{proof}
+
+\paragraph{The candidate as $k\to0$.} With mean reversion the innovations identity lowers the revenue to $\sz\sqrt\Sigma\,(1-V/V_0)^{1/2}$. Balancing the loss $V/(2V_0)$ against the least rent $\vk/\sqrt{3V}$ of Proposition~\ref{ns:prop:uniform} gives
+\begin{equation}\label{ns:eq:const}
+ V^{3/2}=\frac{\vk V_0}{\sqrt3},\qquad V=(2/3)^{1/3}\,(kV_0^2)^{1/3},\qquad \Pi=\sz\sqrt\Sigma\,\Bigl(1-\frac32\,\frac V{V_0}+o(V/V_0)\Bigr).
+\end{equation}
+For centred equilibria this is the exact constant (Theorem~\ref{cv:thm:error}), and for others under a condition on the public belief (Theorems~\ref{xc:thm:main} and~\ref{xt:thm:reduce}). The best reply gives the same number: against $dp=-ap\,dt+\lambda\,dQ$ it is to keep $|e|$ in a band by pushes at the edges (Theorem~\ref{la:thm:br}), and with $\sz\lambda\to\sqrt\Sigma$ smooth fit yields $B^3=3\vk V_0(1+o(1))$, so $V=B^2/3$ is \eqref{ns:eq:const}. So to leading order
+three things agree: the band is the best reply to a linear price; for a Brownian fundamental the band, as the limit of the $f_j$, makes the Bayesian price linear and the error uniform; and the band has the least rent. This is the Gaussian form of the two-state mechanism: \emph{the types at the edge of the band are those of whom the market is nearly certain that they are
+absent, and they trade at rates without bound}. A type inside waits.
+
+\paragraph{The obstruction, informally.} For $a>0$ the three properties are incompatible. On a sharp band the density has jumps at the edges. There the terms $\frac12\sz^2\lambda^2f''$ and $\frac12\Sigma f''$ of the proof of Theorem~\ref{ns:thm:shape} must cancel, which forces $\sz^2\lambda^2=\Sigma$ exactly, while the innovations identity demands $\sz^2\E\lambda^2=\Sigma-2aV$. The relative defect is
+$V/V_0$, of the same order as the terms that fix $B$. This suggests looking for an equilibrium with small $k$ as a perturbation of the uniform band in which the shape of the error law and the impact move with the flow. Section~\ref{dx:sec} builds an approximate equilibrium in this way. Centred trade with constant shape and $\lambda_t\ge0$ is excluded by Theorem~\ref{ns:thm:shape}, and a sharp band has no order rate. No finite set of state variables is known to
+be closed: the natural state is the pair of functions $f_t(e)$ and $W_t(e)$, driven by the flow through
+\begin{align}
+ d\pi_t(v)&=\bigl[\tfrac12\Sigma\pi''+a(v\pi)'\bigr]dt+\sz^{-2}\pi\,(x-\hat x)(dQ-\hat x\,dt),\notag\\
+ dW_t(v)&=\bigl[\Gamma-\tfrac12\Sigma W''+avW'\bigr]dt-\bigl(v-p_t-\vk\epsilon_t(v)\bigr)dQ-d\Lambda_t(v),\label{ns:eq:gauss}
+\end{align}
+the form of \eqref{ns:eq:pi}, \eqref{ns:eq:W} for a diffusion. The game is invariant under $\mu_t\mapsto\mu_t+ce^{-at}$, $p_t\mapsto p_t+ce^{-at}$, so only the shapes in the variable $e=v-p_t$ matter. Whether \eqref{ns:eq:gauss} has a stationary solution is open. For the linear price rule $W$ depends on $e$ only, $\epsilon_t(v)=(e-\lambda W'(e))/\vk$, which rises
+from $-1$ to $1$ across the band.
+
+\begin{numresult}[band and filter]\label{ns:num:band}
+Floating point. The band that is the exact best reply to $dp=-ap\,dt+\lambda dQ$, with $\sz^2\lambda^2=\Sigma-2aV$ and $V$ the variance it generates, has $V/(kV_0^2)^{1/3}=0.8782,\ 0.8759,\ 0.8741,\ 0.8737$ for $k/V_0=10^{-3},10^{-4},10^{-6},10^{-8}$, against $(2/3)^{1/3}=0.8736$, which is approached from above. This pair is not an equilibrium. A numerical filter for $a=0$ and $f$ proportional
+to $\cos^2$ on an interval, which is in the class of Theorem~\ref{ns:thm:shape}(i) because $1/f$ is not integrable at the ends, keeps the shape within $3\times10^{-4}$ in $L^1$, and its mean agrees with $\lambda Q$ within $10^{-4}$, over a period in which the price moves by its natural scale.
+\end{numresult}
+
+\subsection{Open}
+\begin{enumerate}[label=(N\arabic*)]
+\item Equilibria for three or more states, that is, a solution of \eqref{ns:eq:pi}, \eqref{ns:eq:W}; for $\vk=0$, regularity of the dual free-boundary problem.
+\item Profiles of constant shape that are not centred, Theorem~\ref{ns:thm:shape}(ii) with $\hat x\ne0$, and those whose impact changes sign.
+\item A lower bound without the logarithm in \eqref{ns:eq:floor}, and an upper bound of order $d^2$ for the limit $k\to0$.
+\item A stationary solution of \eqref{ns:eq:gauss}. Section~\ref{dx:sec} corrects the uniform band at the next order in $V/V_0$ and obtains an approximate equilibrium, not a solution.
+\end{enumerate}
+\par\endgroup

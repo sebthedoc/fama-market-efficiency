@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Finding 5: Machine-checked verification | The Price of Being Right</title>
-  <meta name="description" content="Finding 5: Machine-checked verification: statement, evidence and scope in edition v40.1.">
+  <title>What is checked, and how | The Price of Being Right</title>
+  <meta name="description" content="Kinds of evidence behind the results.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,12 +13,13 @@
       <a class="brand" href="index.html">The Price of Being Right</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="index.html">Overview</a>
-        <a class="active" href="results.html">Main Results</a>
+        <a href="results.html">Nine parts</a>
         <a href="implications.html">Implications</a>
         <a href="empirical.html">Empirical</a>
         <a href="literature.html">Literature</a>
         <a href="results-lean.html">Lean 4</a>
         <a href="method.html">How It Was Built</a>
+        <a href="history.html">Changes</a>
         <a href="reviews.html">Reviews</a>
         <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
       </nav>
@@ -26,55 +27,16 @@
   </header>
 
   <main>
-<p class="kicker">Core Finding 5 of 5 &middot; <a href="index.html">&larr; Overview</a> &middot; <a href="results.html">Main Results</a></p>
-<h1>What has been verified, and what has not</h1>
-<p class="lead">The monograph separates four kinds of evidence and says which one carries each claim. Cores are kernel-checked, selected constants are interval-certified, the rest is prose, and nothing has been refereed by an independent human.</p>
-<nav class="subnav" aria-label="Core findings">
-<a href="finding-1-competition.html">1. Competition (Law III)</a>
-<a href="finding-2-invisibility.html">2. Invisibility (Theorem A)</a>
-<a href="finding-3-collapse.html">3. Collapse (Law IV)</a>
-<a href="finding-4-tails-and-stealth.html">4. Stealth and tails</a>
-<a class="active" href="finding-5-verification.html">5. Verification</a>
-</nav>
-<div class="toc"><p class="toc-title">On this page</p><ol>
-<li><a href="#totals">Lean 4 totals</a></li>
-<li><a href="#boundary">The formal boundary</a></li>
-<li><a href="#certificates">Interval certificates</a></li>
-<li><a href="#review">Review</a></li>
-</ol></div>
-<h2 id="totals">1. Lean 4 totals</h2>
-<div class="stat-row">
-<div class="stat"><div class="stat-value">133</div><div class="stat-label">Modules</div></div>
-<div class="stat"><div class="stat-value">72,953</div><div class="stat-label">Lines</div></div>
-<div class="stat"><div class="stat-value">4,037</div><div class="stat-label">Theorem and lemma declarations</div></div>
-<div class="stat"><div class="stat-value">0</div><div class="stat-label">sorry, admit, native_decide or declared axiom</div></div>
-</div><p>One lake build compiles all 133 modules. Recorded transitive audits (9,744 constants of the first 125 modules; 63 declarations of the three FamaV380 cores; 50 of the three FamaV390 cores; 77 of the two FamaV400 cores) reach only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Full listing on <a href="results-lean.html">Lean 4</a>.</p><p>The two FamaV400 cores cover the sharp reverse Pinsker constant on every finite simplex (<code>ReversePinskerSimplexCore</code>) and the Jacobi lot-corner round-trip algebra (<code>JacobiLotCornerCore</code>). The second does not prove that a transition path exists. Sections 7.15, 10.13 and 10.14 are not formalised.</p>
-<h2 id="boundary">2. The formal boundary</h2>
-<p>The kernel checks algebra, finite-state and discrete-time arguments, rational-interval bookkeeping and tile contiguity. Continuous-time stochastic analysis enters formal statements as explicit hypotheses. A Lean tag certifies a core, not a theorem as a whole.</p>
-<h2 id="certificates">3. Interval certificates</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Certificate</th><th>Status from the distributed copy</th></tr></thead>
-<tbody>
-<tr><td>Section 4.4, 5.22, 5.23</td><td>Rerun; recorded values reproduced</td></tr>
-<tr><td>5.24, items 1 and 4</td><td>Recomputed</td></tr>
-<tr><td>5.24, items 2 and 3</td><td>Recorded runs only</td></tr>
-<tr><td>5.25</td><td>35 of 800 tiles regenerated</td></tr>
-<tr><td>F.56</td><td>Generator and record included; rerun</td></tr>
-</tbody>
-</table></div><p>Commands on <a href="method.html#reproduce">How It Was Built</a>.</p>
-<h2 id="review">4. Review</h2>
-<p>AI agents refereed one another during the work. This is not human peer review, and <code>[human-ref] = 0</code>. See <a href="reviews.html">Reviews</a>.</p>
-<div class="card-grid" style="grid-template-columns:1fr 1fr;">
-<a class="nav-card" href="finding-4-tails-and-stealth.html"><h3>&larr; Stealth and tails</h3><p>Certificates and tails.</p></a>
-<a class="nav-card" href="index.html"><h3>&larr; Overview</h3><p>Back to the summary.</p></a>
-</div>
+<h1>What is checked, and how</h1>
+<p>Most proofs are in prose; some statements are computer-assisted, so that a computation is part of the proof. About 76,000 lines of Lean 4 check algebraic and finite-state cores, not the continuous-time
+theorems. Interval arithmetic proves stated inequalities at stated parameters. No independent human referee has examined the
+proofs.</p>
+<p><a href="results-lean.html">The Lean tree &rarr;</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/LEAN_PROSE_BRIDGE.md"><code>LEAN_PROSE_BRIDGE.md</code></a></p>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
-      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
-    </div>
+    <p>Sebastian Sonntag, Tampere University. Edition v41.0, 24 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
   </footer>
 </body>
 </html>

@@ -1,0 +1,25 @@
+ok   least error, dual value and ratio (exact)
+ok   four derivatives (exact)
+ok   cross product and differences (exact)
+ok   derivative of kappa (exact)
+ok   single-trader law
+  a=0.01 l=0.25: cap 2.023 charge 1.130
+  a=0.01 l=1: cap 2.217 charge 1.466
+  a=0.01 l=4: cap 2.299 charge 1.911
+  a=0.01 l=8: cap 2.239 charge 2.026
+  a=0.1 l=0.25: cap 1.953 charge 1.148
+  a=0.1 l=1: cap 2.164 charge 1.525
+  a=0.1 l=4: cap 2.370 charge 2.094
+  a=0.1 l=8: cap 2.885 charge 2.735
+  a=0.5 l=0.25: cap 1.901 charge 1.199
+  a=0.5 l=1: cap 2.179 charge 1.690
+  a=0.5 l=4: cap 3.160 charge 2.980
+  a=0.5 l=8: cap 5.313 charge 5.204
+  a=2 l=0.25: cap 1.910 charge 1.306
+  a=2 l=1: cap 2.394 charge 2.054
+  a=2 l=4: cap 5.335 charge 5.216
+  a=2 l=8: cap 9.768 charge 9.702
+ok   cap above charge in 16 of 16
+  outside traders 1.687 3.148
+ok   1.687 and 3.15
+failures 0

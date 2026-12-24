@@ -1,0 +1,14 @@
+PASS A0: self-test of the Bernstein routines
+PASS A1: n(t+1) <= n(1-n kappa) | degree 11, 1 triangles, open 0
+PASS A2: cone inequality (numerator) | degree 13, 7 triangles, open 0
+PASS A2: cone inequality (denominator) | degree 9, 1 triangles, open 0
+PASS A3: (1-h)Q-kappa (numerator) | degree 6, 1 triangles, open 0
+PASS A3: (1-h)Q-kappa (denominator) | degree 4, 1 triangles, open 0
+PASS A4: M+kappa_low (numerator) | degree 9, 1 triangles, open 0
+PASS A4: M+kappa_low (denominator) | degree 5, 1 triangles, open 0
+PASS A5: psi-r/(1+n), numerator | degree 2, 1 triangles, open 0
+PASS A6: 2-n^2-3r-2rn | degree 2, 1 triangles, open 0
+PASS B1: (I) and (II) exclude each other, N=3 | 102 boxes
+PASS B2: n(t+1) < n(t) at the edge, N=3 | 64 boxes
+PASS B3: G(1.3723) < 0 for N=3
+failures: 0 | seconds: 3

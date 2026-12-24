@@ -1,0 +1,563 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\vcG}{}\renewcommand{\vcG}{\mathcal G}
+\providecommand{\vcone}{}\renewcommand{\vcone}{\mathbf 1}
+\providecommand{\vcR}{}\renewcommand{\vcR}{\mathsf R}
+\section[The sharp rate and the vanishing ceiling]{Profit forces pricing error for every strategy, and the error survives when trading limits disappear}\label{vc:sec}
+
+\subsection{What is asked and what is proved}
+
+Does the pricing error vanish in equilibrium when the ceiling on the
+trader's order rate is removed? It does not. The reason is an inequality between surplus and error that holds for every privately adapted
+profile. It is the lower bound that belongs to
+Corollary~\ref{df:cor:log}, and the
+answer about the ceiling follows. Theorem~\ref{ve:thm:sub} has the inequality with an explicit constant. The proof here is a different one. It
+covers news whose volatility reacts to the noise (Proposition~\ref{ve:prop:semi}). For orders that lean with the error Section~\ref{cf:sec} has a third argument.
+
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Rate.} There is a universal constant $C$ with
+\[
+ \Pi\ \le\ C\,\frac{\cz}{k}\,V\ln\Bigl(\mathrm e+\frac kV\Bigr)
+\]
+for every profile (Theorem~\ref{vc:thm:rate}). With the push decoys of
+Corollary~\ref{df:cor:log} the least variance at surplus $F$ is of exact
+order $F/\ln(1/F)$ as $F\downarrow0$ (Corollary~\ref{vc:cor:sharp}).
+\item \emph{Equilibrium.} Every equilibrium has a long-run error variance
+bounded below by a positive constant that depends only on
+$(a,\Sigma,\sz,k)$ (Corollary~\ref{vc:cor:stat}). This answers question
+(R2) of Section~\ref{ef:sec:open}.
+\item \emph{Vanishing ceiling.} On a finite horizon, every equilibrium of
+the game with $|x|\le M$, $M\ge M_0$, has an average error variance above a positive
+constant that does not depend on $M$; here $M_0>0$ is any fixed number (Theorem~\ref{vc:thm:ceiling}).
+\item \emph{Coarser records.} If the market maker prices on less than the
+full flow, the same holds up to one term, the revenue of the publicly
+predictable part of the orders (Proposition~\ref{vc:prop:coarse}). That
+term is not bounded here.
+\item \emph{What best reply gives.} Expected discounted future orders are
+nondecreasing in the fundamental, given the public history
+(Proposition~\ref{vc:prop:mono}). The corresponding statement for the current order, that the part of it which the public did not forecast leans with the error, is condition \eqref{cf:eq:dep} of Section~\ref{cf:sec}. It is not derived, and the floors of this section do not use it.
+\end{enumerate}
+
+Part (c) is a statement about equilibria that exist. Existence with the
+full record is not proved here; approximate equilibria exist by Theorem~\ref{ge:thm:fulleps}, and
+Corollary~\ref{ge:cor:limit} gives them the same floor.
+
+The missing step in Remark~\ref{df:rem:missing} was the change of the
+profitable signal $G(\mu_r-p_r)$ inside a short block, in which price
+pushes of unknown size appear. The idea is not to follow the
+error. Fix the value $m$ of the fundamental instead. For fixed $m$ the
+integral $\int G(m-p_r)\,dI_r$ is a public martingale, whatever moves the
+price. The private fundamental is inserted for $m$ at the end, and only
+news moves it. The orders never enter the correction terms.
+
+\subsection{Setting}
+
+The notation is that of Section~\ref{ef:sec:setting}, and Section~\ref{cf:sec} uses the same:
+$d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$, $\Sigma>0$,
+$\E\mu_0^2<\infty$; $dQ=x\,dt+\sz\,dB$ with a $\vcG$-progressive rate $x$,
+$\E\int_0^Hx^2dt<\infty$; $p=\E[\mu\mid\FQ]$, $e=\mu-p$, $y=x-\hat x$,
+$dI=dB+\sz^{-1}y\,dt$, $\cz=\sz\sqrt\Sigma$, $\vk=\sqrt{2k}$. Private
+randomisation is allowed. The initial public information $\FQ_0$ may be any sub-$\sigma$-field of $\vcG_0$, for example the
+past flow of a stationary profile: the proofs use only that $I$ is an $\FQ$-Brownian motion. We assume $4ak\le\Sigma$, which is the standing
+regime $2k\le V_0$ if $a>0$ and no condition if $a=0$. For a horizon $H$
+put
+\[
+ V_H=\frac1H\,\E\int_0^He_t^2\,dt,\qquad
+ \Pi_H=\frac1H\,\E\int_0^H(x_te_t-\vk|x_t|)\,dt .
+\]
+$C,C_1,\dots$ denote positive universal constants, which may change from
+line to line; $C$ is at least one.
+
+\emph{The signal.} Let $\delta=\vk/4$, so $\delta^2=k/8$. Let
+$\chi\in C^\infty(\mathbb R)$ be nondecreasing with $\chi=0$ on
+$(-\infty,0]$ and $\chi=1$ on $[1,\infty)$, and for $j\ge1$ let
+\[
+ G_j(z)=\operatorname{sign}(z)\,\delta\,\chi\bigl(|z|/\delta-j\bigr),\qquad G=\sum_{j\ge1}G_j .
+\]
+Then $G_j$ is smooth, vanishes on $\{|z|\le j\delta\}$, and
+$|G_j^{(i)}|\le C\delta^{1-i}$ for $0\le i\le3$. If
+$n\le|z|/\delta<n+1$ then $|G(z)|/\delta=(n-1)^++\chi(|z|/\delta-n)\vcone\{n\ge1\}$,
+hence $|z|-2\delta\le|G(z)|\le|z|$. As $2\delta=\vk/2$, the argument of
+Lemma~\ref{cf:lem:pi} (see also Remark~\ref{df:rem:missing}) gives
+\begin{equation}\label{vc:eq:surplus}
+ \E[xe-\vk|x|\mid\FQ]\ \le\ \E[y\,G(e)\mid\FQ].
+\end{equation}
+
+\subsection{One block}
+
+\begin{proposition}[surplus of a block]\label{vc:prop:block}
+Let $\bar V>0$, let $L\ge\ln(\mathrm e+\delta^2/\bar V)$, and put
+\[
+ \tau=\frac{\delta^2}{64\,\Sigma L}.
+\]
+For every profile and all $s\le t\le s+\tau$,
+\[
+ \E\int_s^t(x_re_r-\vk|x_r|)\,dr\ \le\ C\,\frac{\sz\sqrt\tau}{\delta}\,\bigl(\E e_s^2+\bar V\bigr)\sqrt L .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: a frame in which only news moves the fundamental.} Put
+$\alpha_r=e^{-a(r-s)}$ and $\nu_r=\alpha_r^{-1}\mu_r-p_s$ for $r\in[s,t]$. Then
+$\nu_s=e_s$, $d\nu=\alpha_r^{-1}\sqrt\Sigma\,dW$, and
+\begin{equation}\label{vc:eq:frame}
+ \mu_r=\alpha_r(p_s+\nu_r),\qquad p_r=\alpha_r\bigl(p_s+\E[\nu_r\mid\FQ_r]\bigr).
+\end{equation}
+Since $4ak\le\Sigma$ and $L\ge1$, $a\tau\le1/2048$, so
+$1\le\alpha_r^{-2}\le2$. Hence $\nu_r=e_s+\xi_r$, where $\xi$ is a Gaussian
+martingale independent of $\vcG_s$ with $\E\xi_t^2\le2\Sigma\tau=\delta^2/(32L)$.
+
+\emph{Step 2: large deviations are rare for every strategy.} Let
+$D=\sup_{s\le r\le t}|\nu_r|$ and
+$S=D+\sup_{s\le u\le t}\E[D\mid\FQ_u]$. By \eqref{vc:eq:frame}
+\begin{equation}\label{vc:eq:S}
+ |\alpha_u(p_s+\nu_r)-p_u|=\alpha_u\bigl|\nu_r-\E[\nu_u\mid\FQ_u]\bigr|\le S
+ \qquad(s\le u,r\le t).
+\end{equation}
+On $\{S\ge\delta\}$ one has $S\le2(S-\delta/2)$, and
+$(S-\frac\delta2)^+\le(D-\frac\delta4)^++\sup_u\E[(D-\frac\delta4)^+\mid\FQ_u]$.
+Doob's inequality in $L^2$ and $D\le|e_s|+\xi^*$, $\xi^*=\sup|\xi|$, give
+\[
+ \E[S^2;S\ge\delta]\le36\,\E\bigl[(D-\tfrac\delta4)^{+2}\bigr]
+ \le72\,\E e_s^2+72\,\E\bigl[(\xi^*-\tfrac\delta4)^{+2}\bigr].
+\]
+With $\varsigma^2=\delta^2/(32L)$, the reflection principle gives
+$\Pp(\xi^*>z)\le4e^{-z^2/(2\varsigma^2)}$, so the last expectation is at
+most $8\varsigma^2e^{-\delta^2/(32\varsigma^2)}=\frac{\delta^2}{4L}e^{-L}\le\bar V$. Therefore
+\begin{equation}\label{vc:eq:w}
+ \E[S^2;S\ge\delta]\le\delta^2b,\qquad b:=72\,\delta^{-2}(\E e_s^2+\bar V),\qquad
+ \Pp(S\ge j\delta)\le\min\{1,b/j^2\}\quad(j\ge1).
+\end{equation}
+No property of the orders was used.
+
+\emph{Step 3: public integrals at a fixed value.} For $m\in\mathbb R$ and
+$j\ge1$ let
+\[
+ Z_j(r,m)=\int_s^rG_j\bigl(\alpha_u(p_s+m)-p_u\bigr)\,dI_u .
+\]
+The integrand is $\FQ$-adapted and bounded, and $I$ is an $\FQ$-Brownian
+motion. The integrand and its first three derivatives in $m$ are bounded by
+$C\delta^{1-i}$. So $Z_j$ has a version that is twice continuously
+differentiable in $m$, with derivatives given by the integrals of the
+derivatives \citep[Chapter~3]{kunita1990}. In the filtration $\vcG$ the
+process $I$ is a semimartingale with $d\langle I,\nu\rangle=0$, because
+$B$ and $W$ are independent $\vcG$-Brownian motions. There the field has the additional drift density
+$\sz^{-1}G_j(\cdot)\,y$, which is smooth in $m$ with $m$-derivatives bounded by $C\delta^{1-i}|y|/\sz$, and $|y|$ is
+integrable in time. So the It\^o--Wentzell formula applies in $\vcG$ to
+$Z_j(r,\nu_r)$ \citep[Section~3.3]{kunita1990}. This and \eqref{vc:eq:frame} give
+\begin{equation}\label{vc:eq:wentzell}
+ dZ_j(r,\nu_r)=G_j(\mu_r-p_r)\,dI_r+\partial_mZ_j(r,\nu_r)\,d\nu_r
+ +\tfrac12\alpha_r^{-2}\Sigma\,\partial_{mm}Z_j(r,\nu_r)\,dr .
+\end{equation}
+The formula has no further bracket term, because $\langle I,\nu\rangle=0$. The movement of the price does not appear, since for
+fixed $m$ the price only enters as an integrand. By Step 4 below
+$\partial_mZ_j(r,\nu_r)$ is square integrable, so the integral against
+$\nu$ has mean zero and
+\begin{equation}\label{vc:eq:identity}
+ \E\int_s^tG_j(e_r)\,dI_r=\E Z_j(t,\nu_t)-\tfrac12\Sigma\,\E\int_s^t\alpha_r^{-2}\,\partial_{mm}Z_j(r,\nu_r)\,dr .
+\end{equation}
+
+\emph{Step 4: size.} Let $\Xi=Z_j(r,\cdot)/(\delta\sqrt\tau)$, or
+$\Xi=\delta\,\partial_{mm}Z_j(r,\cdot)/\sqrt\tau$, or
+$\Xi=\partial_mZ_j(r,\cdot)/\sqrt\tau$. For fixed $m$, $\Xi(m)$ and
+$\delta\,\Xi'(m)$ are integrals of bounded integrands on an interval of
+length at most $\tau$, so by the exponential martingale inequality
+$\E e^{c\Xi(m)^2}$ and $\E e^{c(\delta\Xi'(m))^2}$ are at most $2$ for a universal $c>0$. For
+$i\in\mathbb Z$ let $X_i=\sup\{|\Xi(m)|:i\delta\le m\le(i+1)\delta\}$. Since
+$X_i\le\delta^{-1}\int_{i\delta}^{(i+1)\delta}(|\Xi|+\delta|\Xi'|)\,dm$, Jensen's inequality gives
+$\E e^{cX_i^2}\le2$ after a change of $c$. Hence
+\[
+ \Theta=\sup_i\bigl(cX_i^2-2\ln(2+|i|)\bigr)^+\quad\text{satisfies}\quad
+ \E e^\Theta\le1+\sum_i\frac2{(2+|i|)^2}\le5 .
+\]
+The point $\nu_r$ lies in a cell with $|i|\le S/\delta+1$. With $J=S/\delta$,
+\[
+ |\Xi(\nu_r)|\le C\bigl(\sqrt{\ln(3+J)}+\sqrt\Theta\bigr).
+\]
+In particular $\Xi(\nu_r)$ has finite second moment. By \eqref{vc:eq:S}, if
+$S<j\delta$, then for every $m$ in a neighbourhood of $\nu_r$ the integrand of $\Xi(m)$
+vanishes on $[s,r]$, so $\Xi(\nu_r)=0$. (For rational $m$ an integral
+vanishes almost surely on the event that its integrand vanishes; use the
+continuity in $m$.) Therefore, with $\pi_j=\Pp(S\ge j\delta)$ and
+Jensen's inequality under $\Pp(\,\cdot\mid S\ge j\delta)$,
+\[
+ \E|\Xi(\nu_r)|\le C\,\E\bigl[\sqrt{\ln(3+J)};J\ge j\bigr]+C\,\pi_j\sqrt{\ln(5/\pi_j)} .
+\]
+Sum over $j$. The first terms add up to at most
+$C\,\E[J\sqrt{\ln(3+J)};J\ge1]\le C\,\E[J^2;J\ge1]\le Cb$. The function
+$q\mapsto q\sqrt{\ln(5/q)}$ is increasing on $[0,1]$. By
+\eqref{vc:eq:w} the second terms add up to at most
+$C\sum_j\min\{1,b/j^2\}\sqrt{\ln(5/\min\{1,b/j^2\})}$. If $b\le1$ this is at
+most $Cb\sqrt{\ln(5/b)}$, since $\sum_jj^{-2}\sqrt{1+\ln j}<\infty$. If $b>1$ it is at most $C\sqrt b\le Cb$, by comparison
+with an integral. As $b\ge72\bar V/\delta^2$, $\ln(5/b)\le L$ if $b\le1$. So
+\begin{equation}\label{vc:eq:size}
+ \sum_{j\ge1}\E|\Xi_j(\nu_r)|\le C\,b\sqrt L
+\end{equation}
+for each of the three choices of $\Xi$ and every $r\in[s,t]$.
+
+\emph{Step 5: conclusion.} By \eqref{vc:eq:identity}, \eqref{vc:eq:size}
+and $\alpha_r^{-2}\le2$,
+\[
+ \sum_j\Bigl|\E\int_s^tG_j(e_r)\,dI_r\Bigr|
+ \le C\,b\sqrt L\,\Bigl(\delta\sqrt\tau+\Sigma\tau\cdot\frac{\sqrt\tau}\delta\Bigr)\le C\,b\sqrt L\,\delta\sqrt\tau,
+\]
+because $\Sigma\tau\le\delta^2/64$. Further
+$\sz\,\E\int_s^tG_j(e)\,dI=\E\int_s^ty\,G_j(e)\,dr$, since $G_j(e)$ is
+bounded and $\vcG$-adapted. As $\sum_{j\le n}|G_j(e)|\le|e|$ and $ye$ is
+integrable, dominated convergence gives
+$\E\int_s^ty\,G(e)\,dr\le C\sz\,b\sqrt L\,\delta\sqrt\tau$. Insert
+\eqref{vc:eq:surplus} and the definition of $b$.
+\end{proof}
+
+\subsection{The rate for all profiles}
+
+\begin{theorem}[rate for all profiles]\label{vc:thm:rate}
+Let $4ak\le\Sigma$. There is a universal constant $C$ such that every
+profile satisfies the following.
+\begin{enumerate}[label=(\roman*)]
+\item If $V_H=0$ then $\Pi_H\le0$. If $V_H>0$, then for every $L\ge\ln(\mathrm e+k/V_H)$, with $v_0=\E e_0^2$,
+\[
+ H\,\Pi_H\ \le\ \sz\Bigl(\frac{k\,(v_0+k)}{512\,\Sigma L}\Bigr)^{1/2}+C\,\frac{\cz}k\,L\,H\,V_H .
+\]
+\item With $V=\liminf_HV_H$ and $\Pi=\liminf_H\Pi_H$, in particular for
+every stationary profile,
+\[
+ \Pi\ \le\ C\,\frac{\cz}k\,V\ln\Bigl(\mathrm e+\frac kV\Bigr),
+\]
+and $\Pi\le0$ if $V=0$.
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} A steady profit needs a steady error. The profit per unit of time is at most a multiple of the error, up to a
+logarithm, and no way of hiding, randomising or misleading changes this. In a short block of time news alone seldom moves the value by
+more than the charge. If the error is small when the block begins, an order that is worth its charge is therefore rarely possible, and on a rare event
+a trader who knows more than the public can gain only a little. The theorem does not say how large the profit or the error is.
+It uses that the news is continuous, and for a value that jumps between two levels it is false (Remark~\ref{vc:rem:jump}).
+
+\begin{proof}
+(i) Let $V_H>0$ (if $V_H=0$ then $e=0$ and $\Pi_H\le0$). Take $\bar V=V_H$; since $\delta^2\le k$,
+$L$ is admissible in Proposition~\ref{vc:prop:block}. For $\theta\in(0,\tau]$ cut
+$[0,H]$ into $[0,\theta\wedge H]$ and blocks that start at $\theta+i\tau<H$,
+$i\ge0$, and have length at most $\tau$. On the first piece the surplus
+is at most
+\[
+ \E\int_0^\theta\sz^2\lambda\,dt\le\sz\sqrt\theta\,\Bigl(\E\int_0^\theta\sz^2\lambda^2dt\Bigr)^{1/2}
+ \le\sz\sqrt{\tau(v_0+\Sigma\tau)}
+\]
+by Lemma~\ref{ve:lem:budget}, and $\tau=k/(512\Sigma L)$, $\Sigma\tau\le k$. Average the
+bounds for the other blocks over $\theta$ uniform on $(0,\tau]$:
+$\tau^{-1}\int_0^\tau\sum_i\E e_{\theta+i\tau}^2\,d\theta=\tau^{-1}HV_H$, and there are at
+most $H/\tau+1$ blocks, of which $H/\tau$ on average. The blocks contribute at most
+$C\sz\sqrt L\,HV_H/(\delta\sqrt\tau)=8C\cz L\,HV_H/\delta^2$.
+
+(ii) Choose $H_n\to\infty$ with $V_{H_n}\to V$. If $V>0$ take
+$L=\ln(\mathrm e+k/V_{H_n})$, divide by $H_n$ and let $n\to\infty$. If $V=0$ the
+right side tends to zero.
+\end{proof}
+
+The function $V\mapsto V\ln(\mathrm e+k/V)$ is concave, as the perspective of
+$u\mapsto\ln(\mathrm e+ku)$, and surplus and variance are averages. So a profile that switches publicly between regimes, on any number of time scales, cannot
+have a larger ratio of $\Pi$ to $V\ln(\mathrm e+k/V)$ than the best of its regimes. Theorem~\ref{ve:thm:sub} gives a second proof with
+an explicit constant.
+
+A charge on trading matters here; the model of \citet{chauvayanos2008}, which has none, is compared at the end of Section~\ref{ve:sec}.
+
+\begin{corollary}[the order $F/\ln(1/F)$ is exact]\label{vc:cor:sharp}
+There is a universal $c>0$ such that every profile with $\Pi>0$ satisfies
+\[
+ V\ \ge\ \frac{c\,k\,\Pi/\cz}{\ln(\mathrm e+\cz/\Pi)} .
+\]
+For fixed $(a,\Sigma,\sz,k)$ there are constants $0<c'\le C'$ and $F_0>0$
+such that for $0<F<F_0$
+\[
+ \frac{c'F}{\ln(1/F)}\ \le\ \inf\{V:\ \Pi\ge F\}\ \le\ \frac{C'F}{\ln(1/F)},
+\]
+where the infimum is over all privately adapted profiles.
+\end{corollary}
+
+\begin{proof}
+Put $\varpi=\Pi/\cz$; $\varpi\le1$ by Lemma~\ref{ve:lem:budget}. The right side
+of Theorem~\ref{vc:thm:rate}(ii) increases in $V$. If
+$V<\varepsilon k\varpi/\ln(\mathrm e+1/\varpi)$ with $\varepsilon\le1$, it is below
+\[
+ C\cz\,\frac{\varepsilon\varpi}{\ln(\mathrm e+1/\varpi)}\,
+ \ln\Bigl(\mathrm e+\frac{\ln(\mathrm e+1/\varpi)}{\varepsilon\varpi}\Bigr)
+ \le C_1\cz\,\varpi\,\varepsilon\bigl(1+\ln(1/\varepsilon)\bigr),
+\]
+which is less than $\Pi$ for a small universal $\varepsilon$. This is a
+contradiction. The lower bound in the second statement follows by
+monotonicity in $\Pi$, and the upper bound is Corollary~\ref{df:cor:log}.
+\end{proof}
+
+For $4ak>\Sigma$ the lower bound holds too, with $k$ replaced by $\Sigma/(4a)$: lowering the charge does not lower the surplus of a profile and does not change its variance.
+
+This settles the order: the logarithm that private randomisation
+gains is all that it can gain. The two parts of the accounting in
+Remark~\ref{df:rem:missing}, the speed at which errors form and the
+Gaussian bound on what can be earned on a rare event, are both used in
+the proof, the first as Step 2 and the second as Step 4.
+
+\begin{corollary}[equilibria without a ceiling]\label{vc:cor:stat}
+Let $a>0$ and $2k<V_0$. Every equilibrium of the capacity game with capacity
+on demand satisfies, with $V=\liminf_HV_H$,
+\[
+ V\ \ge\ \frac{c\,k\,F_*/\cz}{\ln(\mathrm e+\cz/F_*)}>0,\qquad F_*=F_c(2k/\pi).
+\]
+In the notation of
+Corollary~\ref{ef:cor:reduce}, $v_*(F)>0$ for every $F>0$, and all these
+equilibria have the linear floor $V\ge\underline\kappa_{\rm eq}\Pi$ with
+$\underline\kappa_{\rm eq}>0$.
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{cr:prop:guard} gives $\Pi\ge F_*$. Use Corollary~\ref{vc:cor:sharp} and the argument of Corollary~\ref{ef:cor:reduce}.
+\end{proof}
+
+No exact equilibrium is known to exist in that Gaussian game, and
+Section~\ref{ce:sec} excludes large classes. For a small rent there is an approximate one (Theorem~\ref{dx:thm:main}). The next statement concerns
+games in which bounded rates remove that obstruction.
+
+\subsection{The vanishing ceiling}
+
+\begin{theorem}[error survives the removal of the ceiling]\label{vc:thm:ceiling}
+Let $H>0$, $\Sigma>0$, $4ak\le\Sigma$, and let $\mu_0$ be Gaussian or
+constant. For every $M_0>0$ there is $\underline V>0$, depending only on $M_0$,
+$(H,a,\Sigma,\sz,k)$ and the law of $\mu_0$, such that for every $M\ge M_0$ every
+equilibrium of the finite-horizon game with the full record and the
+ceiling $|x|\le M$ satisfies
+\[
+ V_H\ \ge\ \underline V .
+\]
+With $v_0$ the variance of $\mu_0$ and $F_M=\mathfrak F^{H,M}/H$, which is nondecreasing in $M$, one may take for $\underline V$ the solution $V$ of
+\[
+ F_{M_0}=2C\,\frac{\cz}k\,V\max\Bigl\{\ln\Bigl(\mathrm e+\frac kV\Bigr),\ L_0\Bigr\},\qquad
+ L_0=\frac{\sz^2k(v_0+k)}{128\,\Sigma\,H^2F_{M_0}^2}.
+\]
+\end{theorem}
+
+\emph{In plain words.} Suppose that the trader may not trade faster than some limit, and let the limit be raised without end. One might expect that prices become right. They do not. With a higher limit the trader can still do everything she could do before, so her guaranteed profit does not fall. By Theorem~\ref{vc:thm:rate} a profit needs an error. So one positive number bounds the average error from below for all limits above a given one. The charge and the horizon are fixed throughout. The theorem does not say that equilibria exist, that their errors converge, or how large the error is, and the bound may be far below the true error.
+
+
+\begin{proof}
+\emph{The surplus is bounded below.} Let $x$ be an equilibrium and
+$\mathfrak p$ its price rule. By
+Proposition~\ref{sr:prop}(i) the best payoff against $\mathfrak p$ is at least
+$\mathfrak F^{H,M}$. So $H\Pi_H\ge\mathfrak F^{H,M}\ge\mathfrak F^{H,M_0}$ for
+$M\ge M_0$.
+
+\emph{Positivity.} Let $\theta>\vk$, $0<T<H$ and let $\pi>0$ be the probability that the news of an
+interval of length $T$ exceeds $\theta$ in modulus. By the proof of Theorem~\ref{ef:thm:pos}, for every
+$\varepsilon>0$ and every price rule some strategy with $|x|\le\varepsilon$ earns on $[0,H]$ at least
+$(H-T)\,\varepsilon(\theta-\vk)(\pi-\varepsilon\sqrt T/(2\sz))$. Take $\varepsilon\le M_0$ so small that this is positive.
+By Theorem~\ref{ce:thm:mm}(i), $\mathfrak F^{H,M_0}>0$.
+
+\emph{The error.} As $\Pi_H>0$, $V_H>0$. Apply Theorem~\ref{vc:thm:rate}(i) with
+$L=\max\{\ln(\mathrm e+k/V_H),L_0\}$. The first term on its right side is at
+most $\frac12HF_{M_0}$ by the choice of $L_0$. Hence
+$\frac12F_{M_0}\le C\frac{\cz}kV_HL$. The right side is increasing in $V_H$ and vanishes
+at zero.
+\end{proof}
+
+The ceiling alone gives only a floor of order $M^{-2}$. The floor here
+comes from the trader's profit, which a larger ceiling cannot lower. As
+trading limits disappear, prices do not become right. The floor may also be chosen the same for all $H\ge H_0$, for any fixed $H_0>0$: with $T=H_0/2$ the positivity step
+bounds $F_{M_0}$ below by a positive number for all these $H$, and $L_0$ decreases in $H$ and in $F_{M_0}$. The theorem does
+not assert that the errors converge, and it does not provide the
+equilibria.
+
+\begin{remark}[other games with the same floor]\label{vc:rem:other}
+The proof of the lower bound uses the equilibrium only through its
+surplus. It applies to every game in which the market maker prices at
+the conditional mean given a flow $dQ=x\,dt+\sz\,dB$ and in which the
+trader is guaranteed a surplus that does not vanish: ceilings on
+capacity, ceilings that depend on the state, or convex costs that are at
+least $\vk|x|$. If the market observes
+$x\,dt+\sz\,dB+\sigma'dB'$ with an independent noise $B'$ and the payoff is
+$\E\int(xe-\vk|x|)$, only $\sz^2$ changes to $\sz^2+\sigma'^2$.
+\end{remark}
+
+\begin{remark}[a fundamental that jumps]\label{vc:rem:jump}
+Step 2 of Proposition~\ref{vc:prop:block} uses Brownian news: a separation of
+size $\delta$ needs a time of order $\delta^2/\Sigma$ up to a logarithm. For the two-state
+fundamental the theorem is false: if the charge $\vk$ is smaller than the distance of the two values, the least variance of stationary profiles is
+of the smaller order $F^2/\ln(1/F)$ (Theorem~\ref{ca:thm:tele}). The
+conclusion about ceilings still holds, by Proposition~\ref{vc:prop:two}.
+\end{remark}
+
+\begin{proposition}[two states: a floor that does not depend on the ceiling]\label{vc:prop:two}
+Let $\mu$ be the symmetric two-state chain with values $\pm\Delta$ and $\E[\mu_t\mid\mu_s]=e^{-a(t-s)}\mu_s$, independent of $B$, and let
+$\vk<\Delta$. For $T,\varepsilon>0$ put $r_T=\frac12(1-e^{-aT})$ and
+\[
+ \Phi=\varepsilon(\Delta-\vk)\Bigl(r_T-\frac{\varepsilon\sqrt T}{2\sz}\Bigr).
+\]
+Against every price rule some strategy with $|x|\le\varepsilon$ has a long-run average payoff of at least $\Phi$. So for every
+$M_0>0$ there is $\underline V>0$ such that every equilibrium with a ceiling $M\ge M_0$, or with none, has $V=\liminf_HV_H\ge\underline V$.
+\end{proposition}
+
+\begin{proof}
+Follow the proof of Theorem~\ref{ef:thm:pos} with
+$\psi(e)=\operatorname{sign}(e)\vcone\{|e|\ge\Delta\}$. The payoff flow of $x'=\varepsilon\psi(e')$ is at least
+$\varepsilon(\Delta-\vk)\vcone\{|e'|\ge\Delta\}\ge0$. Fix $t\ge T$. Under the comparison measure of that proof, which removes the
+orders on $[t-T,t]$, the flow up to $t$ and $\mu_{t-T}$ are independent of the jumps of the chain after $t-T$. Given these, $\mu_t$ takes each of its two values with
+probability at least $r_T$, and at least one of the values has distance $\Delta$ or more from the price, whatever the price is. So
+$|e'_t|\ge\Delta$ has probability at least $r_T$ under that measure, and at least $r_T-\varepsilon\sqrt T/(2\sz)$ under the law
+of the strategy, by Pinsker's inequality. This is the first claim. Take $\varepsilon\le M_0$ so small that $\Phi>0$. In equilibrium $\Pi\ge\Phi$, and
+Theorem~\ref{ve:thm:var}, where $4ak\le\Sigma$ means $\vk\le\Delta$, contains no bound on the rate and gives $\underline V$. For stationary profiles so does \eqref{ca:eq:three} with $F=\Phi$, with a better number. 
+\end{proof}
+
+At $\Delta=\sqrt2$, $a=\frac14$, $\Sigma=\sz=1$, $k=\frac1{10}$ this gives, certified in interval arithmetic, $\Pi\ge0.032$ and, for stationary profiles, $V\ge1.7\cdot10^{-4}$ for every ceiling
+$M\ge0.148$.
+
+\begin{remark}[an example without a ceiling]\label{vc:rem:two}
+A test case without a ceiling is the free-boundary solution of
+Definition~\ref{dg:def:fb}, which exists (Theorem~\ref{dq:thm:exist}) and gives an equilibrium
+(Theorem~\ref{dg:thm:ver}). By (S2) and symmetry $x_+\ge0\ge x_-$, so the
+order is nondecreasing in the error given the public belief, and
+\eqref{cf:eq:dep} holds exactly. Theorem~\ref{cf:thm:dep} still does not
+apply, because its drift bound also uses Brownian news. At the benchmark with values $\pm\sqrt2$, the
+certified solution of Theorem~\ref{fb4:thm:main} has $\Pi=0.4758$ and $V=1.054$. Optimised numerically over
+$\theta$ and $\varepsilon$, \eqref{ca:eq:three} gives $V\ge0.058$ at this surplus. The case is consistent
+with the pattern that error survives without a ceiling, and
+dependent orders can be a best reply. It is no evidence that they must be.
+\end{remark}
+
+\subsection{Coarser records}
+
+Suppose now that the market maker prices at
+$q_t=\E[\mu_t\mid\mathcal R_t]$, where $\mathcal R_t\subset\FQ_t$ is a coarser
+record, for example a finite partition, or the flow at the grid
+dates before $t$ together with $Q_t$. The family $\mathcal R_t$ need not
+increase in $t$. Let $p=\E[\mu\mid\FQ]$ be the price that the full record
+would give for the same strategy, and let the superscript $q$ denote
+error and surplus at the price $q$.
+
+\begin{proposition}[coarser records]\label{vc:prop:coarse}
+For every strategy
+\[
+ V_H^q=V_H+\frac1H\E\int_0^H(p-q)^2dt,\qquad \Pi_H^q=\Pi_H+\mathcal U_H,\qquad
+ \mathcal U_H=\frac1H\E\int_0^H\hat x\,(p-q)\,dt .
+\]
+Consequently Theorem~\ref{vc:thm:rate}(i) holds with $V_H^q$ in place of
+$V_H$ and $\Pi_H^q-\mathcal U_H$ in place of $\Pi_H$. If the strategy is an equilibrium of the
+game with the record $\mathcal R$ and ceiling $M\ge M_0$, and
+$\mathcal U_H\le(1-\vartheta)\Pi_H^q$ for some $\vartheta\in(0,1]$, then $V_H^q$ is at
+least the constant of Theorem~\ref{vc:thm:ceiling} with $F_{M_0}$
+replaced by $\vartheta F_{M_0}$. In particular $\vartheta=1$ if $\hat x=0$.
+\end{proposition}
+
+\begin{proof}
+$q$ is $\FQ$-measurable, so $\E[(\mu-q)^2]=\E e^2+\E(p-q)^2$ and
+$\E[x(\mu-q)]=\E[xe]+\E[\hat x(p-q)]$. For
+Theorem~\ref{vc:thm:rate}(i) with $L\ge\ln(\mathrm e+k/V_H^q)$, repeat its proof with
+$\bar V=V_H^q\ge V_H$ in Proposition~\ref{vc:prop:block}. The price $q$ is a price
+rule on the flow, so
+Proposition~\ref{sr:prop}(i) gives $\Pi_H^q\ge F_{M_0}$, and
+$\Pi_H\ge\vartheta F_{M_0}$.
+\end{proof}
+
+\begin{remark}[the missing term]\label{vc:rem:coarse}
+$\mathcal U_H$ is the revenue of the orders $\hat x$ that an outsider who
+sees the whole flow could send, at a price that ignores part of the
+flow. For a fixed ceiling $|\mathcal U_H|\le M\,(H^{-1}\E\int(p-q)^2dt)^{1/2}$, which vanishes
+under refinement if the prices of the equilibria at the two records
+approach each other. A bound that is uniform in $M$ and in the grid is
+not proved. It is a property of the coarse record and not of
+the information of the trader: with the full record the term is zero.
+Since $V^q_H\ge V_H$, a small error at the coarse record forces
+$\Pi_H$ to be small, so that nearly all of the surplus would have to
+be of this kind.
+\end{remark}
+
+\subsection{What best reply says about the direction of orders}
+
+\begin{proposition}[future orders increase in the fundamental]\label{vc:prop:mono}
+Let $|x|\le M$ and let $x$ be a best reply on $[0,H]$ to a price rule $\mathfrak p$
+that is square integrable along every flow with rates bounded by $M$.
+For $t<H$ let $N_t=\E[\int_t^He^{-a(r-t)}x_r\,dr\mid\vcG_t]$. Then there
+is a version of
+$\bar N(\mu)=\E[N_t\mid\FQ_t,\mu_t=\mu]$ such that, for almost every public
+history and almost all $\mu<\mu'$ under the conditional law of $\mu_t$,
+$\bar N(\mu)\le\bar N(\mu')$. In particular
+$\E[(N_t-\E[N_t\mid\FQ_t])\,\vcone\{e_t>z\}\mid\FQ_t]\ge0$ for all $z$.
+\end{proposition}
+
+\begin{proof}
+After $t$ the payoff of a continuation depends on the past only through
+the public history $h$ and $\mu_t$, because
+$\mu_r=e^{-a(r-t)}\mu_t+\zeta_r$ with news $\zeta$ after $t$ that is
+independent of $\vcG_t$, as is the noise after $t$. For a continuation
+strategy $\kappa$ that uses $h$, news, noise and private randomisation the payoff is
+$A_h(\kappa)+\mu_t\,N_h(\kappa)$, where $N_h(\kappa)$ is its expected discounted
+order flow and $A_h(\kappa)$ collects the terms without $\mu_t$: both do
+not depend on $\mu_t$. Let $U_h(\mu)$ be the supremum over $\kappa$; it
+is convex as a supremum of affine functions. A regular version of the conditional law of the
+equilibrium continuation given $(\FQ_t,\mu_t=\mu)$ is itself such a
+strategy, with private memory used as randomisation. It attains $U_h(\mu)$ for almost every
+$(h,\mu)$, since otherwise replacing it there by an almost optimal
+measurable selection would raise the payoff. So $\bar N(\mu)$ is a
+subgradient of $U_h$ at $\mu$, and subgradients of a convex function are nondecreasing. The last statement is
+Chebyshev's association inequality.
+\end{proof}
+
+\begin{remark}[orders against the error]\label{vc:rem:foc}
+Let $\kappa\ge0$ be the multiplier of Theorem~\ref{cg:thm:ceil} for an
+equilibrium with $|x|\le M$, so $\kappa=xe-\vk|x|+\sz^{-1}xZ$, where $Z$ is the
+sensitivity to the noise of the trader's remaining value. Dividing by $|x|$ gives, almost everywhere on $\{x\ne0\}$,
+\[
+ \operatorname{sign}(x)\,(e+\sz^{-1}Z)\ \ge\ \vk,\qquad\text{hence}\qquad
+ \sz^{-1}|Z|\ \ge\ \vk+|e|\quad\text{on }\{xe<0\},
+\]
+with equality in the first relation where $|x|<M$. (With a coarser record $e$ is the error at
+that record's price.) An order against the error is therefore sent only when one unit of flow changes
+the remaining value by at least the capacity cost plus the error. This limits when \eqref{cf:eq:dep}
+can fail. It gives no bound on the violation that is uniform in
+$M$: the payoff is linear in the order, so the condition does not restrict the size of the order,
+and no bound on $Z$ uniform in $M$ is known.
+\end{remark}
+
+Proposition~\ref{vc:prop:mono} is condition \eqref{cf:eq:dep} for the order flow over all remaining
+time instead of the current order. The two differ for a trader who first
+pushes the price and later harvests, and nothing proved here excludes
+this in equilibrium. Theorem~\ref{vc:thm:rate} shows that it cannot
+remove the error. What \eqref{cf:eq:dep} would still add is the explicit
+constant of Theorem~\ref{cf:thm:dep}.
+
+\subsection{Numerical check}
+
+The identity \eqref{vc:eq:identity} is the step that carries the proof. The
+accompanying program tests it, with $a=0$ and $G$ in place of
+$G_j$, on two-world profiles whose posterior is an exact Gaussian mixture:
+tracking alone, a rare and a frequent private coin with a wrong-way push
+followed by a harvest, and a coin with a harvest and no tracking. The two
+sides agree within three standard errors in all four cases. This is a
+floating-point simulation with $60$ time steps and is no certificate. A second program tests it for single $G_j$, with
+$a>0$ and a nonzero initial price. An explicit constant is in Theorem~\ref{ve:thm:sub}.
+
+\subsection{Relation to the literature}
+
+The It\^o--Wentzell formula and the exponential bounds are classical
+\citep{kunita1990}. Equilibria of Kyle models under a terminal trading constraint are
+constructed by \citet{choikwonlarsen2023}; the constraint there is not a
+bound on the order rate. We are not aware of a lower bound on the pricing error in terms of
+the surplus that holds for all strategies, or of a statement on the
+limit of equilibria as a rate ceiling is removed. The search behind this
+sentence was a targeted one and is no proof of novelty.
+
+\subsection{What is open now}
+
+\begin{enumerate}[label=(U\arabic*)]
+\item Existence of an equilibrium with the full record under a rate
+ceiling.
+\item A bound on $\mathcal U_H$ for equilibria with coarser records, uniform in
+the ceiling and in the grid.
+\item The constant: $\liminf_{F\downarrow0}\ln(1/F)\,F^{-1}\inf\{V:\Pi\ge F\}$,
+question (Q1) of Section~\ref{df:sec:open}. Section~\ref{ve:sec} gives explicit but crude bounds.
+\item Whether a uniform positive floor for memoryless rules holds as the
+surplus tends to zero (question (O3)).
+\end{enumerate}
+\par\endgroup

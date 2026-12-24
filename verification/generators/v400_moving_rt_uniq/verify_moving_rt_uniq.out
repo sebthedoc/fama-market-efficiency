@@ -15,6 +15,8 @@ A. One-step identities and implications on random admissible states
   [ok] A N = 1: K > 1 iff-part y' phi' < alpha^2 q^2 vth y 
   [ok] A K > 1 implies eta' > N eta 
   [ok] A N = 1: K > 1 implies q vth > phi'(e+y')/e, y' > 1 - e q vth, and the lower bound on q vth' 
+  [ok] A K > 1 implies phi' < alpha^2 q^2 vth theta'^4 
+  [ok] A N = 1: K > 1 and next state admissible implies the bound on 1 - 2y (37470 states) 
   [ok] A N = 1: automatic persistence, e q vth' y' > 1/4 when g_e(y') >= 0 (20087 states) 
   [ok] A N = 1: K <= 1 below the explicit cap y^sharp (103709 states with y' < 1/2) 
   [ok] A N = 1: violation persists on 37470 three-batch states failures 0, smallest (K_t+1 - 1)/(K_t - 1) = 1.0375
@@ -37,19 +39,19 @@ C. Counterexample to the gap certificate (G1) with a moving fundamental
   [ok] C1 (G1) fails on the solution: rho_t > 1 
   [ok] C2 kappa_t <= 1/4 on the same path 
   [ok] C3 agreement with the block-Newton solver of the earlier edition (stored: +0.0013878074 at t = 5, y = 0.2920998777, 0.2962685632) 
-   manifold: sup(rho - 1) = +0.0013899, violated for gamma_t between 286.4 and 7574.0 (iota = 1; stationary gamma = 1.4141); sup(4kappa - 1) = -0.16305; smallest pivot 0.7019
+   manifold: sup(rho - 1) = +0.0013903, violated for gamma_t between 285.4 and 8142.0 (iota = 1; stationary gamma = 1.4141); sup(4kappa - 1) = -0.16305; smallest pivot 0.7019
   [ok] C4 manifold confirms the violation and Q < 0 
    capacity rent of the counterexample: k = 3.5232e-09  (T = 1/(2 tau Delta) = 1e4; no-trade bound gammabar0/2 = 50.9491)
    (G1) fails on some solution for chi < 0.1464, that is tau < 0.1913 (T > 2.613) in this economy
   [ok] C5 threshold located 
    region of violation, one insider, chi = 1e-6: sup(rho - 1) on the manifold
-     q = 0.99: al2=0.1: -4.98e-03  al2=0.3: -6.38e-03  al2=0.5: -7.81e-03  al2=0.7: -9.02e-03  al2=0.9: -9.88e-03
-     q = 0.999: al2=0.1: +4.24e-03  al2=0.3: +2.85e-03  al2=0.5: +1.39e-03  al2=0.7: +1.08e-04  al2=0.9: -8.43e-04
-     q = 0.9999: al2=0.1: +5.17e-03  al2=0.3: +3.77e-03  al2=0.5: +2.31e-03  al2=0.7: +1.02e-03  al2=0.9: +6.10e-05
+     q = 0.99: al2=0.1: -4.92e-03  al2=0.3: -6.38e-03  al2=0.5: -7.80e-03  al2=0.7: -9.02e-03  al2=0.9: -9.88e-03
+     q = 0.999: al2=0.1: +4.30e-03  al2=0.3: +2.85e-03  al2=0.5: +1.39e-03  al2=0.7: +1.08e-04  al2=0.9: -8.43e-04
+     q = 0.9999: al2=0.1: +5.22e-03  al2=0.3: +3.77e-03  al2=0.5: +2.31e-03  al2=0.7: +1.02e-03  al2=0.9: +6.10e-05
    block-Newton solver: residual 7.5e-15, (G1) margin +0.0013878074, 4kappa-1 -0.163153, smallest pivot 0.7051
   [ok] C6 live cross-check with the block-Newton solver 
 D. Uniqueness: numerical evidence
   [ok] D single crossing in y_1 (320 pairs (economy, gamma_1), 207 initial shares each) undecided orbits per scan: max 1
   [ok] D rent k increasing in the cost parameter on 12 economies x 9 values of chi smallest ratio of consecutive rents 1.035
 
-checks: 35, failures: 0
+checks: 37, failures: 0

@@ -1,0 +1,245 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\providecommand{\Wm}{}\renewcommand{\Wm}{\mathbb W}
+\section[Existence by compactness]{Existence by compactness, and what stops it}\label{kh:sec}
+
+\subsection{Results}
+
+Near the hidden band we could not close an argument by contraction (Section~\ref{gh:sec:fixed}). Here we try compactness, which needs only that the equilibrium conditions survive limits.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{What closes.} If the laws of the flow converge strongly, limits of approximate equilibria, also of games with ceilings that tend to infinity, are equilibria against all orders with a bounded rate, although the prices converge only weakly (Theorem~\ref{kh:thm:close}). Here the fundamental is stopped at $\pm R$ (Section~\ref{kh:sec:set}), which is a change of the game. All conditions are linear in the price except for its product with the public forecast. For centred orders this product is absent.
+\item \emph{What does not close.} Bayes' rule can be lost in the limit. A trader can tell the public a finite amount through trades that vanish in the limit (Proposition~\ref{kh:prop:burst}). This happens even along approximate equilibria with errors that tend to zero (Proposition~\ref{kh:prop:eps}).
+\item \emph{Smoothness of the filter does not repair this in general.} Equicontinuity of prices as functionals of the flow would be enough, but the filter does not preserve it (Proposition~\ref{kh:prop:cont}).
+\item \emph{What optimality adds.} If values are finite, a price rule cannot react so that a cheap burst raises the value of a type (Theorem~\ref{kh:thm:neutral}). So in the limit of short duration a burst in an equilibrium leaves the values of almost all types unchanged, if the fundamental is constant during the burst and the energy is bounded. It is not known whether it then leaves the price unchanged (Section~\ref{kh:sec:lemma}).
+\end{enumerate}
+Existence for a reset law that does not match is therefore not proved here. Strong compactness is the main missing step, but not the only one (Section~\ref{kh:sec:lemma}).
+
+\subsection{Setting}\label{kh:sec:set}
+
+At public Poisson times of rate $r$ the fundamental is drawn anew from a law $\nu$, and the price starts again. By the argument of Theorem~\ref{fe:thm:reset} the game splits into independent pieces with discount $r$; we treat one piece. Between resets $\mu$ is a martingale with values in $[-R,R]$: a Brownian motion with volatility $\sqrt\Sigma$ that stops when it reaches $\pm R$, where $R$ is large. This bound is a change of the game. It makes every Bayesian price bounded by $R$, and we use it only for that. Remark~\ref{kh:rem:a} treats $a>0$.
+
+An order is as in Definition~\ref{fv:def:game}, with $\E\int e^{-rt}d\TV(X)<\infty$. Let $\Wm$ be the law of $\sz B$, and suppose that the law of the flow has a density $M_t$ with respect to $\Wm$ on each $[0,t]$. A price rule is an adapted functional $p$ with $|p|\le R$, defined up to null sets of $\Wm\otimes dt$. A \emph{rate deviation} is an order $dX'=x'dt$ with $x'$ bounded. Its flow has a law equivalent to $\Wm$ on finite horizons, so its payoff
+\[
+ J(X';p)=\E\int_0^\infty e^{-rt}\bigl[(\mu_t-p_t(Q'))x'_t-\vk|x'_t|\bigr]dt
+\]
+is defined without a choice of versions. An \emph{$\varepsilon$-equilibrium against rates} is an order $X$ with $p_t=\E[\mu_t\mid\FQ_t]$ almost surely such that $J(X;p)\ge J(X';p)-\varepsilon$ for all rate deviations.
+
+\begin{lemma}[bounds for every candidate]\label{kh:lem:apriori}
+For every order with its Bayesian price, $dp=\lambda(dQ-\hat x\,dt)$,
+\[
+ \sz^2\,\E\int_0^\infty e^{-rt}\lambda_t^2\,dt\le R^2,\qquad \E\int_0^\infty e^{-rt}e_t\,dX_t=\sz^2\,\E\int_0^\infty e^{-rt}\lambda_t\,dt\le\frac{\sz R}{\sqrt r} .
+\]
+For every $\varepsilon$-equilibrium against rates $\vk\,\E\int e^{-rt}d\TV(X)\le\sz R/\sqrt r+\varepsilon$.
+\end{lemma}
+\begin{proof}
+$p$ is a martingale with $|p|\le R$ and $d\langle p\rangle=\sz^2\lambda^2dt$; this is the first bound. The equality is \eqref{fv:eq:learn} with the weight $e^{-rt}$: by Theorem~\ref{fv:thm:learn}(i) the dual predictable projection of $\int e\,dX$ is $\sz^2\int\lambda\,dt$, so a bounded public weight may be inserted. The proof there uses of the fundamental only that its martingale part is orthogonal to $B$, so it holds for the stopped Brownian motion. The next step is Cauchy's inequality. The last claim compares with $X'=0$, whose payoff is zero.
+\end{proof}
+
+\subsection{A closure theorem}
+
+\begin{theorem}\label{kh:thm:close}
+Let $X^n$ be orders with Bayesian prices $p^n$ such that for every rate deviation $X'$
+\begin{equation}\label{kh:eq:hyp}
+ \limsup_{n\to\infty}\bigl[J(X';p^n)-J(X^n;p^n)\bigr]\le0 .
+\end{equation}
+Suppose the densities converge strongly: $M^n_t\to M_t$ in $L^2(\Wm)$ for each $t$. Then along a subsequence $(\mu,B,Q^n,X^n)$ converges in law, uniformly on compact time sets, to some $(\mu,B,Q,X)$, and $p^n\to p$ weakly* in $L^\infty(\Wm\otimes dt)$. $X$ is an order of finite variation, $p$ is its Bayesian price, and $(X,p)$ is an equilibrium against rates.
+\end{theorem}
+\emph{In plain words.} One way to find an equilibrium is to take approximate ones and pass to the limit. The theorem says when this works. If the probability laws of the order flow settle down in a strong sense, the limit is an equilibrium: its price is the correct conditional mean, and no order with a bounded rate earns more. The prices themselves need to converge only on average. The strong convergence is an assumption. It can fail, because a trader can send information by trades that become invisible in the limit. So the theorem reduces the question of existence and does not answer it. The value is kept in a bounded range, which changes the game.
+
+Condition \eqref{kh:eq:hyp} holds for $\varepsilon_n$-equilibria against rates with $\varepsilon_n\to0$. It also holds for equilibria of games with full record and a ceiling $N_n\to\infty$ on the rate, since each $X'$ is admissible there for large $n$. It is not uniform in $X'$.
+\begin{proof}
+\emph{Compactness.} The laws $M^n\Wm$ of $Q^n$ converge in total variation, and the law of $\sz B$ is fixed. So $X^n=Q^n-\sz B$ is tight in the uniform topology. By \eqref{kh:eq:hyp} with $X'=0$ and Lemma~\ref{kh:lem:apriori}, $\vk\,\E\int e^{-rt}d\TV(X^n)\le\sz R/\sqrt r+o(1)$. By lower semicontinuity of the variation the limit $X$ satisfies $\E\int e^{-rt}d\TV(X)\le\liminf\E\int e^{-rt}d\TV(X^n)$. Increments of $B$ and $\mu$ that are independent of the past stay so in the limit. Adapted functionals form a weakly* closed set, so $p$ is adapted.
+
+\emph{Bayes' rule.} For bounded continuous $\Psi$ on paths up to $t$ and bounded $\psi$ on $[0,H]$,
+\[
+ \int\psi_t\,\E[\mu_t\Psi_t(Q^n)]\,dt=\int\psi_t\,\E^{\Wm}[M^n_t\,p^n_t\,\Psi_t]\,dt .
+\]
+On the right $M^n$ converges strongly and $p^n$ weakly*, so the product converges to $M_tp_t$. The left side converges by convergence in law. Hence $p_t=\E[\mu_t\mid\FQ_t]$ under the limit.
+
+\emph{Revenue on the path.} Under $\Wm$ let $dM^n=\theta^ndQ$. The process $N^n=M^np^n$ is a $\Wm$-martingale, $dN^n=\nu^ndQ$, and It\^o's formula gives $M^n\lambda^n=\nu^n-p^n\theta^n$. On $[0,H]$, $\theta^n\to\theta$ strongly in $L^2(\Wm\otimes dt)$. $N^n\to Mp$ weakly in $L^2(\Wm\otimes dt)$; averaging over $t\in[H,H+1]$ and conditioning on $\FQ_H$ gives $N^n_H\to M_Hp_H$ weakly in $L^2(\Wm)$, so $\nu^n\to\nu$ weakly. Thus
+\[
+ \E\int_0^He^{-rt}\lambda^n_tdt=\E^{\Wm}\int_0^He^{-rt}(\nu^n-p^n\theta^n)\,dt\ \longrightarrow\ \E\int_0^He^{-rt}\lambda_t\,dt .
+\]
+By Lemma~\ref{kh:lem:apriori} the parts after $H$ are uniformly small. With the lower semicontinuity of the charge, $J(X;p)\ge\limsup J(X^n;p^n)$.
+
+\emph{Deviations.} Let $X'$ have the rate $x'$, a bounded functional of $\mu$, of private randomisation and of the past flow. The law of $(\mu,Q')$ on $[0,H]$ has a density $Z'$ in $L^2$ with respect to the product of the law of $\mu$ and $\Wm$. So $\E\int_0^He^{-rt}p^n_t(Q')x'_tdt$ is the integral of $p^n$ against a fixed function in $L^1(\Wm\otimes dt)$, and $J(X';p^n)\to J(X';p)$. With \eqref{kh:eq:hyp},
+\[
+ J(X;p)\ge\limsup_nJ(X^n;p^n)\ge\lim_nJ(X';p^n)=J(X';p).
+\]
+\end{proof}
+
+\begin{remark}\label{kh:rem:close}
+(i) No continuity of the price in the flow is used. Weak convergence is enough because deviations with a rate have smooth laws, and because on-path revenue is linear in impact.
+
+(ii) For centred orders $M^n=1$ and the hypothesis holds. This is why Theorem~\ref{fv:thm:exist} could be proved. In an equilibrium nothing forces orders to be centred.
+
+(iii) The conclusion concerns deviations with bounded rates. It extends to all rates of finite energy by truncation. For a singular deviation the price must be given on null sets of $\Wm$. If $p$ has a version that is continuous on paths, smoothing as in Remark~\ref{fv:rem:def}(iv) extends the conclusion to all orders of finite variation.
+\end{remark}
+
+\subsection{Invisible bursts}
+
+The step that decides is the product $M^np^n$: price times the density of the flow, or, in terms of innovations, price times forecast. If both converge only weakly, the limit of the product is not the product of the limits.
+
+\begin{proposition}[Bayes' rule is lost]\label{kh:prop:burst}
+Let $\sz=1$, let $\mu=\pm1$ be constant with $\E\mu=\tanh h$, $h\ne0$, and $\beta>0$. Let $X^n$ trade the amount $\mu\beta/n$ at a constant rate in $[0,n^{-2}]$ and nothing later. Then $\TV(X^n)=\beta/n\to0$ and $Q^n\to B$ uniformly. For $t>n^{-2}$ the Bayesian price is
+\[
+ p^n_t=\tanh\bigl(h+\beta\,nQ_{n^{-2}}\bigr),
+\]
+and under $\Wm$ it converges weakly* to the constant $\E\tanh(h+\beta\xi)$, $\xi\sim N(0,1)$, which differs from $\E[\mu\mid B]=\tanh h$.
+\end{proposition}
+\begin{proof}
+The signal is the increment $Q_{n^{-2}}=\mu\beta/n+B_{n^{-2}}$, with signal to noise ratio $\beta$. This gives the formula. Under $\Wm$ the variable $nQ_{n^{-2}}$ is standard normal and asymptotically independent of every fixed functional of the path. Finally
+$\frac12[\tanh(h+x)+\tanh(h-x)]=\tanh h\,(1-\tanh^2x)/(1-\tanh^2h\tanh^2x)$ is strictly between $0$ and $\tanh h$ for $x\ne0$.
+\end{proof}
+
+The information is $\int x^2dt$, of order $\beta^2$; the amount traded is $\int|x|dt$, of order $\beta/n$. The charge bounds the second and says nothing about the first. A bound on the rate removes bursts but not the effect. With $x^n_t=\mu\operatorname{sgn}(\sin nt)$ the orders $\int x^ndt$ vanish uniformly, while $\int x^ndQ$ converges under $\Wm$ to $\mu$ times a Brownian motion independent of $Q$. The public learns $\mu$ at a fixed speed from a flow whose limit is pure noise. There the charge is paid at a positive rate; for bursts the charge vanishes in the limit.
+
+\begin{proposition}[also along approximate equilibria]\label{kh:prop:eps}
+Let $\sz=1$ and $\vk>2R$, and let $\mu$ be constant with values $\pm R$ and $\E\mu=R\tanh h$, $h\ne0$. Take the orders of Proposition~\ref{kh:prop:burst} with $\mu/R$ in place of $\mu$, and as price the explicit functional
+\[
+ p^n_t=R\tanh\bigl(h+\beta\,nQ_{t\wedge n^{-2}}\bigr),
+\]
+which is a version of the Bayesian price and is defined and bounded by $R$ on all paths. These are $\varepsilon_n$-equilibria against all orders of finite variation, with $\varepsilon_n=C/n$. Their weak limit, no trade with the limit price, violates Bayes' rule.
+\end{proposition}
+\begin{proof}
+$|\mu-p|\le2R<\vk$ on all paths, so every order earns at most zero, and $X^n$ earns at least $-(2R+\vk)\,\TV(X^n)$. The limit is computed as before.
+\end{proof}
+
+So no closure theorem can hold for approximate equilibria in general without an extra hypothesis. In this example the values are zero for every belief, so the trader does not mind what the public thinks. That is the mechanism to be excluded.
+
+\subsection{Can the smooth filter restore continuity?}
+
+\begin{proposition}\label{kh:prop:cont}
+\begin{enumerate}[label=(\roman*)]
+\item If the functionals $M^n_t$ and $p^n_t$ are bounded and equicontinuous on compact sets of paths in the uniform norm, uniformly for $t\le H$, and $(M^n_t)^2$ is uniformly integrable under $\Wm$, then Theorem~\ref{kh:thm:close} applies.
+\item The filter does not preserve this property. For two types $\mu=\pm1$ and the bounded smooth feedback $x_t=\mu\,\psi(Q_t-Q_{t-1})$ for $t\ge1$, with $x=0$ before and $\psi(y)=y$ near zero, no version of the Bayesian price is continuous in the uniform norm.
+\item It preserves it for feedback on the current belief. Let $\mu$ be a chain with finitely many states and let the rates be $x_i(\pi_t)$ with $x_i\in C^3$. Then $\pi_t$ has a version that is continuous in the uniform norm, with a modulus on bounded sets that depends only on $H$ and the $C^3$ norms.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\Wm$ is tight, so by the Arzel\`a--Ascoli theorem a subsequence of $M^n_t$ converges uniformly on compact sets of large measure; uniform integrability gives $L^2$. For different $t$ use a countable dense set and the martingale property.
+
+(ii) The likelihood ratio of the types is $\exp(2\int\psi(Q_t-Q_{t-1})\,dQ_t)$. For smooth paths, whose neighbourhoods have positive measure, a continuous version would have to be continuous along them, for instance with $H\le2$, with the integral in the sense of Stratonovich up to a bounded continuous correction. Take a path $\eta_t=\omega^{-1/2}\sin\omega t$ with $\omega=2\pi j+\frac\pi2$, so that $\eta_{t-1}=-\omega^{-1/2}\cos\omega t$. It tends to zero uniformly, but
+\[
+ \int_1^H(\eta_t-\eta_{t-1})\,d\eta_t=O(\omega^{-1})+\int_1^H\cos^2\omega t\,dt\to\frac{H-1}2\ne0 .
+\]
+By the Wong--Zakai theorem and the support theorem the ratio takes, with positive probability in every uniform neighbourhood of zero, values near those of both paths.
+
+(iii) In the form of Stratonovich the filter is $d\pi=b(\pi)dt+G(\pi)\circ dQ$ with a \emph{single} vector field $G$, and $b,G\in C^2$ on the simplex. Let $\Phi_q$ be the flow of $G$. By the method of Doss and Sussmann $\pi_t=\Phi_{Q_t}(y_t)$, where $y$ solves an ordinary differential equation with coefficients that are continuous in $Q_t$. This is a continuous functional of the path, with the modulus stated.
+\end{proof}
+
+So the answer to the question is in two parts. The noise $B$ makes the filter smooth in the \emph{order}, not in the \emph{flow}. As a functional of the flow the price is as regular as the feedback, and it is regular in the uniform norm only if the feedback acts through the current state. A fixed point in an equicontinuous set therefore needs feedback on the belief with a uniform bound on its derivatives in the belief. For the band this means edges that are smooth functions of the belief, with bounds that hold for every candidate. We have no such bound; Theorem~\ref{gh:thm:decay} gives one, in mean square, only for the linear problem.
+
+\subsection{What optimality excludes}
+
+Let a price rule with $|p|\le R$ be given. Let $\mathcal V_t(v)$ be the supremum of the payoffs after $t$, discounted to $t$, of orders with a rate of finite energy, for a trader with $\mu_t=v$ after a given flow, and let $\bar{\mathcal V}_{t,h}(v)$ be the mean of $\mathcal V_{t+h}(\mu_{t+h})$ over the law of $\mu_{t+h}$ given $\mu_t=v$, for a fixed flow up to $t+h$. These suprema are essential suprema, over the flow and the value jointly. Two continuations can be pasted along an event that is known at the time, so the family of payoffs is directed upwards, and some sequence of continuations has payoffs that increase to the value almost surely. Put $\kappa=2R+\vk$. Values can be infinite: if $p=0$ on all paths and $R>\vk$, a type stopped at $R$ gains without bound. So finiteness is a hypothesis.
+
+\begin{theorem}[bursts cannot raise a value]\label{kh:thm:neutral}
+Let $v,t$ be such that $\mathcal V_t(v)<\infty$ almost surely. For all $h,c>0$, almost surely,
+\begin{equation}\label{kh:eq:up}
+ \Wm\Bigl(e^{-rh}\,\bar{\mathcal V}_{t,h}(v)\ge\mathcal V_t(v)+c\Bigm|\FQ_t\Bigr)\le\exp\Bigl(-\frac{c^2}{2\sz^2\kappa^2h}\Bigr).
+\end{equation}
+If an order attains $\mathcal V_t(v)$ and trades in $[t,t+h]$ an amount of mean $\delta$, then along it, with the actual fundamental,
+\begin{equation}\label{kh:eq:down}
+ \E\bigl[e^{-rh}\,\mathcal V_{t+h}(\mu_{t+h})\bigm|\FQ_t,\mu_t=v\bigr]\ge\mathcal V_t(v)-\kappa\delta .
+\end{equation}
+\end{theorem}
+\emph{In plain words.} In a very short time a trader can imitate almost any movement of the order flow by a small trade. Suppose that some such movement made her future much more valuable. Then she would produce it at a small cost and gain at once, so her value before the movement would already have been higher. Hence, if values are finite, a price rule cannot react to short movements of the flow in a way that raises her value much, except with a tiny probability. And if she trades little in an optimal way, her value cannot fall much on average. The theorem is about her value. It does not say that the price stays the same.
+
+\begin{proof}
+Let $A$ be the event on the left of \eqref{kh:eq:up} and $\alpha>0$ its probability. The law of the flow on $[t,t+h]$ conditioned on $A$ has relative entropy $\log\frac1\alpha$ with respect to $\Wm$. So it is the law of $\sz B+\int y\,ds$ for an adapted $y$ with $\E\int y^2ds=2\sz^2\log\frac1\alpha$. A trader who sends the rate $y$ in this time trades at most $(2\sz^2h\log\frac1\alpha)^{1/2}$ in the mean, at a cost of at most $\kappa$ per unit, and is in $A$ afterwards. Since $y$ does not react to $\mu$ after $t$, the flow is independent of $\mu_{t+h}$ given $\mu_t=v$, and the continuation is worth $\bar{\mathcal V}_{t,h}(v)$ in the mean. So
+\[
+ \mathcal V_t(v)\ge\mathcal V_t(v)+c-\kappa\bigl(2\sz^2h\log\tfrac1\alpha\bigr)^{1/2},
+\]
+and $\mathcal V_t(v)$ can be subtracted because it is finite. For \eqref{kh:eq:down}, the gain in $[t,t+h]$ is at most $\kappa\delta$, and what follows is worth at most $\mathcal V_{t+h}(\mu_{t+h})$.
+\end{proof}
+
+The two parts do not concern the same quantity. An optimal order can react to $\mu$ after $t$, and then $\mathcal V_{t+h}(\mu_{t+h})$ along it need not have the mean $\bar{\mathcal V}_{t,h}(v)$. They agree if $\mu$ is constant on $[t,t+h]$.
+
+\begin{corollary}[bursts]\label{kh:cor:burst}
+Let $\mu$ be constant during $[t,t+h]$ and let values be finite. Let an order that is optimal for almost every type trade there an amount of mean $\delta$ with energy $\E\int x^2ds\le K$, both means taken over types too. If $h\to0$ and $\delta\to0$ with $K$ fixed, then the change $D=e^{-rh}\mathcal V_{t+h}(\mu_t)-\mathcal V_t(\mu_t)$ tends to zero in mean, over types and along the flow that they send. So along a subsequence of $h$, for almost every type the mean of $|D|$ along its flow tends to zero.
+\end{corollary}
+\begin{proof}
+By \eqref{kh:eq:up} the mean of $e^{\alpha D^+}$ under $\Wm$ stays bounded for $\alpha=h^{-1/2}$. Given $\FQ_t$ and the type, the law of the flow has relative entropy at most $1/(2\sz^2)$ times the conditional mean of $\int x^2ds$. So the entropy inequality, averaged over the past and the types, gives $\E D^+\le h^{1/2}(K/(2\sz^2)+C)$. Given $\FQ_t$ and the type, $\mathcal V_t$ is finite, so \eqref{kh:eq:down} bounds the conditional mean of $D^-$ by that of $D^+$ plus $\kappa$ times the conditional mean of the trade. Averaging, $\E D^-\le\E D^++\kappa\delta$. So $\E|D|\to0$.
+\end{proof}
+
+In short:
+\begin{center}
+\emph{in the limit of short duration, a burst of bounded energy in an equilibrium leaves the value of almost every type unchanged, if the fundamental is constant during the burst and values are finite.}
+\end{center}
+Informally, a burst like that of Proposition~\ref{kh:prop:burst} moves the price towards the sender's type. In a game with trade this should lower the value of that type, since types above the price want it to fall and those below want it to rise, and then the burst would not be sent. But the theorem controls values and not the price itself.
+
+Near the hidden band one can say more. We use the scale $\Sigma=\sz=L=1$ and the linear problem of Section~\ref{fh:sec}. A \emph{neutral message} is an initial perturbation $s_0$ for which the change $w_1$ of the values is zero, that is, for which the form in \eqref{fh:eq:weak} vanishes for the solution $s$ and all states $s'$ with any initial values.
+
+\begin{proposition}\label{kh:prop:band}
+There are $r_0,C$ such that for $r\le r_0$ every neutral message satisfies $\zeta_0^2\le C\,r\,\mathcal D_0$.
+\end{proposition}
+\begin{proof}
+Take $s'=s$. As $2\E\int e^{-rt}\hat x\zeta=\zeta_0^2+\E\int e^{-rt}(\lambda_1^2-r\zeta^2)$, twice the form is $\zeta_0^2+\E\int e^{-rt}\mathcal Q\,dt$ with the integrand $\mathcal Q$ of the proof of Theorem~\ref{fh:thm:lin}. There $\mathcal Q\,dt+d\Phi-r\Phi\,dt$ has a nonnegative mean, so $\E\int e^{-rt}\mathcal Q\ge\Phi_0$, and $\Phi_0\ge-Cr(\zeta_0^2+j_0^2+\mathcal D_0)\ge-C'r(\zeta_0^2+\mathcal D_0)$, since $j_0^2\le C\mathcal D_0$. If the form is zero, $\zeta_0^2\le C'r(\zeta_0^2+\mathcal D_0)$.
+\end{proof}
+
+So, in the linear problem, a neutral message can move the price at most by $\sqrt r$ times the change of the belief. It is not excluded.
+
+\subsection{The missing lemma}\label{kh:sec:lemma}
+
+\emph{Statement.} Let $(X^n,p^n)$ be exact equilibria of approximating games, for instance with coarser public records or with ceilings on the rate, whose parameters tend to those of the game of Section~\ref{kh:sec:set}.
+\begin{center}
+(L)\quad\emph{The densities $M^n_t$ of the flow are relatively compact in $L^2(\Wm)$, for each $t$.}
+\end{center}
+(L) alone does not give existence. The argument needs three more facts:
+\begin{enumerate}[label=(\Alph*)]
+\item[(E)] the approximating games have exact equilibria, or $\varepsilon_n$-equilibria with $\varepsilon_n\to0$;
+\item[(R)] their revenues are bounded uniformly and converge to the revenue of the limit order at the limit price;
+\item[(D)] each deviation with a bounded rate is available in them up to an error that vanishes, so that \eqref{kh:eq:hyp} holds.
+\end{enumerate}
+With (L), (E), (R) and (D) the proof of Theorem~\ref{kh:thm:close} gives an equilibrium against rates. For games with full record (R) follows from (L), as shown there. For coarser records $p^n$ is the conditional mean given the coarser record; it is still bounded, and the step on Bayes' rule is the same for $\Psi$ that depend on the record. In the limit these $\Psi$ must generate the whole flow, as they do for the flow on grids of dates whose mesh tends to zero. But the revenue is that of the approximating game, and (R) has to be checked in each case. If the approximating games use public lotteries, their outcomes belong to the public record in the limit too: (L) is then required for the joint law of flow and lotteries, and the limit is an equilibrium with a public randomisation.
+
+With a finite ceiling the loss of (L) can be repaired by a larger record. For a Gaussian fundamental on a finite horizon this is the relaxed market, with existence in Theorem~\ref{ge:thm:relax} and approximate equilibria of the ordinary game in Theorem~\ref{ge:thm:fulleps}; for general reset laws see Section~\ref{mh:sec}. What follows concerns the ordinary game and the limit without a ceiling.
+
+\emph{What can go wrong} with (L) is this: energy $\int(\hat x^n)^2dt$ that is unbounded, concentrates in short times or oscillates fast, with the trade it needs tending to zero or cancelling. A sufficient condition with economic content is
+\begin{center}
+(L$'$)\quad\emph{in a limit of equilibria, information that leaves the value of every type unchanged leaves the price and the forecast unchanged.}
+\end{center}
+This is meant to cover two cases. Information sent in bursts costs nothing in the limit. Information sent by oscillation at bounded rates costs a charge that stays positive, although the limit flow does not show it; for such leaks Corollary~\ref{kh:cor:burst} says nothing. That (L$'$) implies (L) is a formal statement: it presumes a description of all limits as equilibria of a game with additional channels of communication, free or charged, which we have not proved.
+
+\emph{Can it fail?}
+\begin{enumerate}[label=(\roman*)]
+\item For profiles that are not equilibria, yes (Proposition~\ref{kh:prop:burst}).
+\item For approximate equilibria, yes, if the charge is so large that nobody trades (Proposition~\ref{kh:prop:eps}).
+\item For exact equilibria of the market we have neither a proof nor an example. In a wider class of games it can fail along exact equilibria (Theorem~\ref{sg:thm:ex}). In the example of (ii) the only exact equilibrium has no trade, and (L) holds.
+\end{enumerate}
+
+\subsection{Which bounds hold for every candidate}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+bound & status\\\hline
+total variation & proved (Lemma~\ref{kh:lem:apriori})\\
+impact in mean square & proved, for every profile (Lemma~\ref{kh:lem:apriori})\\
+impact above, pointwise & false for profiles (Prop.~\ref{kh:prop:burst}); open for equilibria\\
+impact away from zero & false: if $\vk>2R$ nobody trades\\
+speed of values in the flow & proved upwards, for finite values (Theorem~\ref{kh:thm:neutral})\\
+bounded band of no trade & trivial, as $|\mu-p|\le2R$; no bound uniform in $R$\\
+energy of the forecast, bounded & open\\
+strong compactness of the forecast in energy & open; this is (L)
+\end{tabular}
+\end{center}
+An upper bound on impact alone would not be enough for (L), since oscillation at bounded rates also destroys strong convergence.
+
+\begin{remark}[mean reversion]\label{kh:rem:a}
+For $a>0$, with $\mu$ bounded by the same device, $p$ and $N^n=M^np^n$ have additional drifts that are bounded by $C$ and $CM^n$ and converge weakly. We expect the proof of Theorem~\ref{kh:thm:close} to go through with these terms, but have not written it out. The examples do not involve the drift.
+\end{remark}
+
+\subsection{Open}
+\begin{enumerate}[label=(K\arabic*)]
+\item (L) for exact equilibria, or an equilibrium with a neutral message that moves the price. For existence (E), (R) and (D) are needed as well.
+\item A bound on the derivatives of the edges in the belief, which would give the equicontinuous set of Proposition~\ref{kh:prop:cont}(iii) for finitely many types.
+\item Removal of the bound $R$, and deviations that are singular.
+\end{enumerate}
+\par\endgroup

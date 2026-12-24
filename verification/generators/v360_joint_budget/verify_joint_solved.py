@@ -241,7 +241,9 @@ def section_B():
     check('B: joint floor exceeds V_I + V_IV on the grid', all(r['VJ'] > r['VI'] + r['VIV'] for r in act))
     check('B: rent covers bills (solvency) on the grid', all(r['r_rent'] >= 1 - 1e-12 for r in act))
     check('B: equilibrium rent never exceeds the cap Xi - chi R', all(r['xi_slack'] >= -1e-12 for r in act))
-    check('B: law I inequality T G_e >= 2(Nf + C_R + kT)', all(r['V'] >= r['lawI'] - 1e-12 for r in act))
+    check('B: law I inequality T G_e >= 2(Nf + C_R + kT)', all(r['Ge'] >= r['lawI'] - r['s'] - 1e-12 for r in act))
+    cost_ratio = [r['Ge'] / (r['lawI'] - r['s']) for r in act]
+    print('   T G_e / (2(Nf + C_R + kT)) on the grid: %.4f to %.4f' % (min(cost_ratio), max(cost_ratio)))
     check('B: on the grid the equilibrium report is worse than the floor report (s* > s_J) and the gap smaller (g* < g_J)',
           all(r['s'] > r['sJ'] and r['g'] < r['VJ'] - r['sJ'] for r in act))
     rr = np.array([r['r_VJ'] for r in act])

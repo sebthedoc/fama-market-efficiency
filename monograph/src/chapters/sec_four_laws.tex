@@ -10,15 +10,15 @@
 
 Theorem~\ref{jt:thm:joint} joins the costs of information, capacity and
 entry in continuous time and without a deadline. This section places
-them, together with the announcement deadline of
-Chapter~\ref{sec:strategic}, in one economy with batch auctions. Three
+them, together with the announcement deadline of Law~III
+(Part~1, Chapter~\ref{sec:strategic}), in one economy with batch auctions. Three
 questions are answered. First, the revenue cap and the budget identity
 of part~A survive batching and a deadline: an orthogonality argument
 gives a per-batch revenue cap and a sharpened capacity inequality that
 use neither the form of the strategies nor a Gaussian law
 (Lemma~\ref{fl:lem:batch}), and survival-weighted averaging gives one
-budget identity (Theorem~\ref{fl:thm:A}), which is attained when the
-prior error equals the long-run error (Theorem~\ref{fl:thm:B}). Second,
+budget identity (Theorem~\ref{fl:thm:A}). In a Gaussian market whose
+prior error equals the long-run error, all its slack terms can vanish except the surplus (Theorem~\ref{fl:thm:B}). Second,
 the superadditivity of part~C3 is quantified for a Brownian fundamental:
 the joint floor is \(\VI\,y(y^2+3)/4\), where \((y-1/y)^3=4\VIV/\VI\)
 and \(\VI\), \(\VIV\) are the two single-cost floors, and it never
@@ -31,8 +31,8 @@ the prior variance, and a capacity rent \(k\) moves the peak of the
 solvency envelope up by \(\sqrt{2k\Sigma_0/3}\) to leading order
 (Theorem~\ref{fl:thm:E}). The floors of this section are solvency
 bounds. No equilibrium is solved in this section (Sections~\ref{mod:jbs}
-and~\ref{jmc:sec} solve the seasoned batch equilibrium and compute an
-unseasoned path with all four costs active), and for
+and~\ref{jmc:sec} solve the batch equilibrium of a seasoned market, one whose initial error
+equals its long-run error, and compute a path of an unseasoned one with all four costs active), and for
 a moving fundamental with a prior error above the long-run error the
 bound is not shown to be sharp.
 
@@ -42,7 +42,7 @@ bound is not shown to be sharp.
 \(\sigma_z\) of Definition~\ref{jt:def:market} is written \(\sigma\), as
 in Chapter~\ref{sec:strategic}. The brackets \(\av{\cdot}\) denote
 survival-weighted averages over batches, defined below, and \(H\) denotes
-an innovation rate; in the earlier sections of this chapter \(\av{\cdot}_H\) is
+an innovation rate; in Sections~\ref{jt:sec:model} to~\ref{jt:sec:scope} \(\av{\cdot}_H\) is
 a time average over a horizon \(H\). The letter \(Q\) is the variance of
 an increment of the fundamental, and order flow is \(\zeta_t\).
 
@@ -135,8 +135,10 @@ With perfectly informed insiders, a constant value and \(s_t=0\), one has
 constraint \(\sigma\sqrt{\Delta\,h_jS_j/S_{j-1}}\) in the batch form of
 Theorem~J3 (Section~\ref{sec:law3-floor}), which is proved there by a
 different argument. The research error inside the cap and the second
-bound are added here. Linear Gaussian profiles satisfy the first bound
-with equality.
+bound are added here. Gaussian profiles whose aggregate order is a
+nonnegative multiple of \(\hat\mu_t-\alpha p_{t-1}\) satisfy the first bound with
+equality. If insiders weight different private signals in another way, the
+inequality is in general strict.
 
 \begin{proposition}[averaged innovation]\label{fl:prop:H}
 \(\displaystyle \Delta H=Q+\alpha^2(1-q)P_0-(1-\alpha^2q)V\).
@@ -167,6 +169,17 @@ every term on the right being nonnegative. Consequently
  \qquad T\,G_e\ge2(Nf+C_R+kT).
 \end{equation}
 \end{theorem}
+
+\paragraph{Remark (in words).}
+The identity says where the gains go when trade takes place in batches and an
+announcement may end the market. What is left of the gains after the cheapest possible capacity,
+the fixed charges and the research is the surplus plus three kinds of waste: research bought above
+its cost, capacity of the wrong size, and orders that are spread badly. None of them is negative, so
+the fixed charges and the least cost of the research are together at most \(\Xi\), from which the rent of capacity is already deducted. The gap that counts is \(G_e\) and not \(G\), because a part of
+the gap after a batch comes from the noise orders of that batch, on which nobody can trade. The
+theorem asks for solvency only. It does not ask for optimal, linear or Gaussian behaviour, and it
+does not say that the bound is attained.
+
 \begin{proof}
 The map \((h,G)\mapsto\sqrt{hG/(h+G)}\) is concave on the nonnegative
 quadrant, because \(hG/(h+G)\) is concave and positively homogeneous of
@@ -234,7 +247,7 @@ terms on the right of \eqref{fl:eq:identity} except \(\Pi\) vanish and
 \]
 then \(\Xi-\chi\rho_\Delta(s)=\Psi_\Delta(V,s)\) at \(G=g\),
 \(H=H(V)\). Hence every solvent profile with \(P_0\le V\), error \(V\)
-and stationary research error \(s=s_\Delta(R)\) at which {\rm(M)} holds
+and stationary research error \(s\), so that \(R=\rho_\Delta(s)\), at which {\rm(M)} holds
 satisfies \(\Psi_\Delta(V,s)\ge Nf\).
 \item[(iii)] Let \(\VJ^\Delta=\inf\{s+g:\Psi_\Delta(s+g,s)\ge Nf\}\). If
 {\rm(M)} holds at every \((V,s)\) with \(V\le\VJ^\Delta\) and
@@ -246,6 +259,16 @@ Section~\ref{jt:sec:model} exceeds \(Nf\) at some point
 \(\Delta\).
 \end{enumerate}
 \end{theorem}
+
+\paragraph{Remark (in words).}
+If the error at the start equals the long-run error, the announcement rate drops out of the bound,
+and insiders who share one report can waste nothing: every slack term of the budget identity is zero
+except the surplus. Under condition (M) no profile with the same error and the same research can carry
+larger fixed charges. The condition says that the gap exceeds \(2k\) by enough to cover what one batch reveals. For the
+floor it holds when batches are short, if the market in continuous time can pay its bills with
+something to spare. The theorem needs Gaussian research with a constant error. It does not say what the floor is for
+long batches, or when the initial error exceeds the long-run error, and it solves no equilibrium.
+
 \begin{proof}
 (i) Let each insider submit \(b\,(\hat\mu_t-\alpha p_{t-1})/N\) with
 \(b^2=\sigma^2\Delta\cdot\Delta H/(g(g+\Delta H))\), \(H=H(V)\). The
@@ -295,7 +318,7 @@ frequent batches, with or without a deadline.
 Part~C3 of Theorem~\ref{jt:thm:joint} states that the joint floor
 exceeds the sum of the two single-cost floors. For a Brownian
 fundamental the excess can be computed. Let \(a=0\) and
-\(0\le F<\bar c\) in the continuous-time economy of this chapter, with
+\(0\le F<\bar c\) in the continuous-time economy of Section~\ref{jt:sec:model}, with
 \(\theta=\chi\sqrt\Sigma/\sigma\), \(\varphi=F/\bar c\) and
 \(\kappa=2k\) as in part~C4, and write \(\VI=\VI(F)=\sqrt{\theta/(1-\varphi)}\),
 \(\VIV=\VIV(F)=\kappa/(1-\varphi)^2\) and \(\VJ=\VJ(F)\). Define
@@ -340,6 +363,16 @@ increasing on \((0,\beta_\star]\) and strictly decreasing on
 that is \(\beta<16/(5\sqrt5)\). This is the boundary of part~D3.
 \end{enumerate}
 \end{theorem}
+
+\paragraph{Remark (in words).}
+For a Brownian value the joint floor is known as soon as two numbers are known: the
+floor when only research is costly and the floor when only capacity is, both with the same fixed
+charges. How much the two bills aggravate each other depends on the ratio of these numbers alone. The
+effect is largest when the capacity floor is about two thirds of the research floor, and the joint
+floor is then \(1.905\) times the sum. When one of the bills is much smaller than the other, the ratio
+tends to one, but by (C3) the small bill still adds much more than its own floor. The theorem says
+nothing about a mean-reverting value or about batches of positive length.
+
 \begin{proof}
 (C1) In \eqref{jt:eq:closed}, \(\omega^3=4\kappa\theta\) and
 \(\omega/(2\sqrt{(1-\varphi)\theta})=(\kappa/(2(1-\varphi)^{3/2}\theta^{1/2}))^{1/3}=z\),
@@ -380,7 +413,7 @@ definition, is formalized in Lean~4 in the file
 \texttt{VJ\_eq\_ystar\_iff} are the sharp bound and its equality case,
 \texttt{not\_VJ\_le\_1905} is the failure of the constant \(1.905\), and
 \texttt{universal\_superadditivity} contains the bound with \(1.90517\)
-(Chapter~\ref{ch:lean-boundary}).
+(Chapter~\ref{ch:lean-boundary}, in the record of the complete book).
 \end{remark}
 
 The fixed charge enters only through \(1-\varphi\): it raises \(\VI\)
@@ -397,6 +430,15 @@ batch interval \(\Delta\). Then, with \(y\) as in \eqref{fl:eq:y},
  =\Sigma\Bigl(\frac{y^2}{(1-\varphi)(y^2-1)}-\frac12\Bigr)>\frac\Sigma2 .
 \]
 \end{theorem}
+
+\paragraph{Remark (in words).}
+Trading in batches instead of continuously raises the least error that a solvent market can have. For short
+batches the increase is proportional to the variance of the news that arrives in one interval, and the factor is
+always more than one half. It grows with the ratio of the capacity gap to its lower limit \(2k\). Less research is needed for a
+given error just after a batch, but one batch also earns less, and the second effect is larger. The
+theorem gives only the slope at zero, for a Brownian value and a seasoned market. It gives no bound on the
+increase for a batch interval of given length.
+
 \begin{proof}
 With \(\delta=\Sigma\Delta\) and \(g=V-s\), \eqref{fl:eq:Psi} reads
 \(\Psi_\Delta=\bar c\,[\sqrt{g/(g+\delta)}-\sqrt{\kappa/g}]-\chi\Sigma/(s(s+\delta))\).
@@ -407,6 +449,13 @@ minimizer \((s_{\mathrm J},g_{\mathrm J})\) is unique and nondegenerate
 \(h''>0\) at the minimizer), with multiplier
 \(\lambda=\partial_g\Psi=\partial_s\Psi>0\), where
 \(\lambda=2\chi\Sigma/s^3\) and \(\bar c/(2g)=\lambda\sqrt{g/\kappa}\).
+Minimizers for \(\delta\downarrow0\) converge to
+\((s_{\mathrm J},g_{\mathrm J})\): since \(\partial_g\Psi>0\) there, points near
+\((s_{\mathrm J},g_{\mathrm J})\) are feasible for small \(\delta\), so the upper limit of
+the floors is at most \(\VJ\); the constraint and this bound keep
+\((s,g)\) in a compact subset of \((0,\infty)\times(\kappa,\infty)\), on which
+\(\Psi_\Delta\to\Psi\) uniformly; and every limit point is
+feasible at \(\delta=0\), hence is the unique minimizer.
 By the implicit function theorem the minimizer and the floor are
 differentiable in \(\delta\) at \(0\), and
 \(d\VJ^\Delta/d\delta=-\partial_\delta\Psi/\lambda
@@ -436,7 +485,8 @@ Theorem~J3 with the lifetime-weighted error
 \(V=\Sigma_0-\int_0^\infty e^{-\nu t}h\,dt\) held fixed. The function
 \(\mathcal G\) is concave, as the value of a concave programme whose
 constraints are linear in \((h,V)\); put
-\(\bar{\mathcal G}(V)=\sup_{V'\ge V}\mathcal G(V')\). For
+\(\bar{\mathcal G}(V)=\sup\{\mathcal G(V'):V\le V'<\Sigma_0,\ V'>0\}\) for \(0\le V<\Sigma_0\) and
+\(\bar{\mathcal G}(\Sigma_0)=0\). For
 \(\vartheta>-1\) let
 \[
  I_1=\int_0^1\frac{w\,dw}{(1+\vartheta w)^2},\quad
@@ -489,6 +539,15 @@ As \(\Delta\downarrow0\) the right side tends to
 \]
 \end{enumerate}
 \end{theorem}
+
+\paragraph{Remark (in words).}
+A fact that will be announced at a random time can be sold only once: what the flow
+has revealed early cannot be earned on later. For each average error over the life of the fact,
+\(\mathcal G(V)\) is the most that the flow can pay. It is largest at one third of the initial
+variance, which is the average error that a single insider with frequent auctions leaves. If capacity has a small rent,
+the error at which most is left for fixed charges is larger, by about \(\sqrt{2k\Sigma_0/3}\). This is a
+bound on revenue. It does not say which error insiders who compete will choose.
+
 \begin{proof}
 (E1) The programme is concave with linear constraints, so the
 Karush--Kuhn--Tucker conditions are sufficient. With \(w=e^{-\nu t}\)
@@ -585,9 +644,9 @@ class (with uniqueness of the trading stage and non-club research
 institutions established in Section~\ref{jmc:sec}), proves that it lies
 on the budget surface, and computes
 equilibria of the deadline lot with a capacity rent and of one economy
-with all four costs active; for the lot there is no existence
-proof, and for the last existence is proved at a given report quality only
-(Corollaries~\ref{ji:cor:all} and~\ref{mru:cor:exist}).
+with all four costs active; for the lot existence is proved at every
+capacity rent below an explicit threshold, and for the last the same is
+proved at a given report quality only (Corollary~\ref{np:cor:exist}).
 \item Theorem~\ref{fl:thm:C} uses \(a=0\) and continuous trading. No
 analogue of \(y_\star\) is claimed for \(a>0\) or for \(\Delta>0\);
 whether \(\VJ\le y_\star(\VI+\VIV)\) holds for \(a>0\) is open.
@@ -596,8 +655,9 @@ start and condition {\rm(M)}, which fails for coarse batches. The exact
 floor without {\rm(M)} is open; \eqref{fl:eq:J} remains a valid bound.
 \item Capacities and precision rates are constant, research cost is
 linear in precision, and costs and revenue are survival-weighted flows.
-\item The closed form \eqref{jt:eq:closed} and the bound of Theorem~J3 at
-a constant value are results of earlier chapters. The batch inequalities
+\item The closed form \eqref{jt:eq:closed} is part~C4 of
+Theorem~\ref{jt:thm:joint}, and the bound of Theorem~J3 at a constant
+value is proved in Part~1 (Section~\ref{sec:law3-floor}). The batch inequalities
 with a research error, the reduction to the single ratio \(\beta\), the
 constant \(y_\star\), the batch derivative and the parametric envelope
 are added here. We know of no earlier statement of them; no systematic

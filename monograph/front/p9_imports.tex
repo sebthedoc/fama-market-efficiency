@@ -1,0 +1,180 @@
+% Results that Part 9 uses from other parts. Input after p9.tex.
+% No \label here: every number is that of the home part.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\hmu}{}\renewcommand{\hmu}{\hat\mu}
+\providecommand{\Unnumbered}[1]{\par\medskip\noindent\emph{#1.}\ }
+
+\section*{Results used from other parts}
+
+Each result keeps the number that it has in its home part, where it is proved. The proofs of Sections~\ref{id:sec:lot} to~\ref{id:sec:map} use the first two groups. The analysis plan uses the first and the third. The last group is named in the text and used in no proof of this part. Where only a portion of a result is printed, the heading says so.
+
+\subsection*{The market with an announcement (Part 1)}
+
+Home: Sections~\ref{sec:law3-model} to~\ref{sec:law3-entry}.
+
+\emph{Setting.} One fact $v\sim N(0,\Sigma_0)$ is announced at a random time $L\sim\mathrm{Exp}(\nu)$ independent of $v$. Batch auctions take place at the times $\Delta,2\Delta,\dots$, so auction $t$ takes place with probability $q^t$, $q=e^{-\nu\Delta}$. The noise orders of an auction are independent and Gaussian with variance $\sigma^2\Delta$. A competitive market maker sets the price $p_t$ equal to the conditional expectation of $v$ given the past and present aggregate flow, $p_0=0$, and $\Sigma_t=\E(v-p_t)^2$. From a pool of $N$ identical potential insiders $n$ enter at the birth of the fact, each at the cost $k>0$, and then know $v$ exactly. Entry is \emph{observable} if $n$ is public before the first auction.
+
+\emph{Assumption A.} (A1) The value is Gaussian and the lifetime exponential. (A2) All insiders hold the same information. (A3) Entry takes place at birth and is observable. (A4) Strategies are $x_{i,t}=\beta_t(v-p_{t-1})$ with deterministic coefficients. Insiders maximise expected trading gains, taking the pricing rule and the rivals' strategies as given, and choose their orders before the current noise is drawn. Deviations are adapted, square integrable at each date and have absolutely summable expected absolute gains, weighted by survival. Continuation values are finite.
+
+For $n\ge1$ let $r_n^*(q)$ be a root of $(n+1)r-1=q\,r^{3/2}(1+(n-1)r)$, and put
+\[
+ \begin{gathered}
+ \Theta(r,q)=\frac{q\sqrt{r(1-r)}}{1-q\sqrt r},\qquad
+ \pi_n(\Delta)=\frac{\sigma\sqrt{\Sigma_0\Delta}}n\,\Theta(r_n^*(q),q),\\
+ f_n(q)=\frac{1-q}{1-q\,r_n^*(q)},\quad f_0=1,\qquad
+ G_{\max}=\sigma\sqrt{\frac{\Sigma_0}{2\nu}} .
+ \end{gathered}
+\]
+The number $f_n$ is the expected squared error of the last price before the announcement, as a share of $\Sigma_0$.
+
+\Unnumbered{Theorem U (Section~\ref{sec:law3-model})}
+Under Assumption A with $n\ge1$ insiders the root equation has exactly one root $r=r_n^*(q)$ in $(\frac1{n+1},1)$. In the only equilibrium of the class (A4), $\Sigma_t=\Sigma_0r^t$ for $t\ge0$, and each insider's expected profit is $\pi_n(\Delta)$. The proof also gives, conditionally on reaching auction $t$,
+\[
+ p_t-p_{t-1}=\lambda_ty_t,\qquad n\lambda_t\beta_t=1-r,\qquad \sigma^2\Delta\,\lambda_t^2=r(1-r)\Sigma_{t-1},\qquad\lambda_t>0,
+\]
+where $y_t$ is the aggregate flow. These are the relations inverted in Theorem~\ref{id:thm:lot}.
+
+\begin{imported}{Theorem}{thm:law3-affine}
+Let insiders use strategies $x_{i,t}=\beta_{i,t}(v-p_{t-1})+\gamma_{i,t}p_{t-1}+c_{i,t}$ with deterministic coefficients that may differ between insiders, everything else being as in Assumption~A. For every $n\ge1$ and $q\in(0,1)$ there is exactly one equilibrium in this class, and it is that of Theorem~U.
+\end{imported}
+
+\Unnumbered{Rent descent (Section~\ref{sec:law3-descent})}
+For all $n\ge1$ and $\Delta>0$, $\pi_n(\Delta)>\pi_{n+1}(\Delta)>0$. Also $1=f_0>f_1>f_2>\cdots$ at every $q\in(0,1)$.
+
+\Unnumbered{Theorem T(E), the portion used (Section~\ref{sec:law3-entry})}
+Let $k,\Delta>0$, let the pool have $N\ge2$ members, and let entry be observable. Pure entry means a pure Nash equilibrium of simultaneous entry. Sequential entry means the subgame-perfect equilibrium when entry is sequential, irrevocable and publicly registered.
+\begin{enumerate}[label=(\roman*)]
+\item If $k$ equals no $\pi_m(\Delta)$, $1\le m\le N$, then all pure equilibria and the unique sequential one have the same number of entrants, the largest $m\le N$ with $\pi_m(\Delta)>k$, or $0$ if there is none. If $k=\pi_m(\Delta)$, both $m-1$ and $m$ occur.
+\item If $\pi_2(\Delta)<k<\pi_1(\Delta)$, then for each set of $m\in\{2,\dots,N\}$ potential insiders there is exactly one equilibrium in which they enter independently with probabilities in $(0,1)$ and the others stay out. They use the same probability $p$, the unique solution of $\E[\pi_{1+\mathrm{Bin}(m-1,p)}(\Delta)]=k$. The same indifference condition holds in every equilibrium in which $m\ge2$ players mix and nobody else enters.
+\end{enumerate}
+
+\subsection*{The stationary market (Part 3)}
+
+Home: Chapter~\ref{ch:joint}. Used in Sections~\ref{id:sec:public}, \ref{id:sec:add} and~\ref{id:sec:map}.
+
+\emph{Setting} (Definitions~\ref{jt:def:market} to~\ref{jt:def:profile}). Let $a\ge0$ and $\Sigma,\sz,\chi,k>0$, $f\ge0$, and
+\[
+ d\mu=-a\mu\,dt+\sqrt\Sigma\,dW^\mu,\qquad dQ=x\,dt+\sz\,dW,\qquad x=\sum_{i=1}^Nx_i,\qquad p_t=\E[\mu_t\mid\mathcal Q_t],
+\]
+where $\mathcal Q$ is the filtration of the flow and of the public information at time zero. Research consists of finitely many channels $dY_j=\sqrt{\rho_j}\,\mu\,dt+dB_j$, each of which may be observed by any set of insiders. $W^\mu$, $W$ and the $B_j$ are independent Brownian motions, independent of the initial data, given which $\mu_0$ is Gaussian with a deterministic variance; $\E\mu_0^2<\infty$. The pooled precision is $R=\sum_j\rho_j$, and the research expenditure per unit of time is $C_R\ge\chi R$. Insider $i$ rents a constant capacity $T_i>0$ at the rate $kT_i$, pays $x_i^2/(2T_i)$ for execution and $f$ for being present, and uses an order rate that is progressive and adapted to the flow, to the channels observed and to the initial information, with $\E\int_0^Hx_i^2dt<\infty$ for every $H$. A profile is \emph{regular} if the long-run averages $V$ of $\E(\mu-p)^2$, $m_i$ of $\E x_i(\mu-p)$ and $X_i$ of $\E x_i^2$ exist and are finite and $\E(\mu_H-p_H)^2/H\to0$. It is \emph{solvent} if
+\[
+ \Pi=\sum_i\Bigl(m_i-\frac{X_i}{2T_i}-kT_i-f\Bigr)-C_R\ \ge0 .
+\]
+Write $\kappa=2k$, $A(v)=\Sigma-2av$, $c(v)=\sz\sqrt{A(v)}$, $V_0=\Sigma/(2a)$ ($\infty$ if $a=0$) and $\rho(s)=A(s)/s^2$ for $0<s<V_0$. A report of precision $\rho(s)$ has the stationary error $s$, and $s(R)$ is the inverse of $\rho$.
+
+\begin{imported}{Theorem}{jt:thm:joint}
+\emph{(the portions used)}
+\begin{enumerate}
+\item[A.] In a regular solvent profile $R>0$, $V-s(R)>2k$, $V<V_0$, $0<\sum_im_i\le c(V)$, and
+\[
+ Nf+\chi R\le c(V)\Bigl(1-\sqrt{\frac{2k}{V-s(R)}}\Bigr).
+\]
+\item[B.] Let $s>0$, $s+2k<V<V_0$, $N\ge1$, and let the initial information be stationary for $(s,V-s)$. There is a regular profile in which $N$ insiders share one channel of precision $\rho(s)$ and trade linearly on their common estimate, with the error $V$, research expenditure $\chi\rho(s)$, price impact $\lambda=c(V)/\sz^2$ and
+$\Pi=c(V)\bigl(1-\sqrt{2k/(V-s)}\bigr)-\chi\rho(s)-Nf$.
+\item[D1.] \emph{(from this part of the theorem)} Let $a>0$ and $\Sigma>4ak$, and put
+\[
+ F_{\mathrm c}=\sup_{0<s<V_0-2k}\Bigl\{\sz\bigl(A(s)^{1/3}-(4ak)^{1/3}\bigr)^{3/2}-\chi\frac{A(s)}{s^2}\Bigr\}.
+\]
+For stationary initial information a regular solvent profile with total fixed charge $F=Nf$ exists if and only if $F\le F_{\mathrm c}$. If $\Sigma\le4ak$, none exists.
+\item[E1.] Let $a>0$. For $N\ge1$ insiders who share a report with error $s\in(0,V_0)$, the game below has an active stationary linear equilibrium if and only if $A(s)>4ak$. It is unique and symmetric, and optimal for each insider against all admissible order rates and all capacities. Its error is $V_N(s)=s+g_N(s)$, where $g=g_N(s)$ is the unique root in $(\kappa,A(s)/(2a))$ of
+\[
+ \sqrt{\frac g\kappa}-1=\frac{\hat q}{2[Na+(N-1)\hat q]},\qquad\hat q=\frac{A(s)-2ag}g,
+\]
+and the operating profit of all insiders together is $c(V_N)(1-\sqrt{\kappa/g_N})$.
+\end{enumerate}
+\end{imported}
+
+\emph{Stationary initial information} (Definition~\ref{jt:def:stationary}) for $(s,g)$ means that the public knows $p_0$ and the insiders know $p_0$ and $\hmu_0$ at time zero, with $\mu_0-\hmu_0\sim N(0,s)$ independent of $(p_0,\hmu_0)$ and $\hmu_0-p_0\sim N(0,g)$ independent of $p_0$. Section~\ref{id:sec:public} adds that $p_0$ has its stationary law.
+
+\emph{The game of E1} (Definition~\ref{jt:def:trading}). The insiders share one channel, with common estimate $\hmu$ and stationary initial information. A stationary linear profile has $x_i=b_i(\hmu-p)$ with $b_i\ge0$ and capacities $T_i$, and $dp=-ap\,dt+\lambda\,dQ$. The price is Bayesian: with $b=\sum_ib_i$ and $g=\E(\hmu-p)^2$, $\lambda=bg/\sz^2$ and $2(a+\lambda b)g=A(s)+\lambda^2\sz^2$. A deviation of insider $i$ is a capacity and an admissible order rate, or inactivity, while $\lambda$ and the rivals' rules stay fixed. The payoff is the upper limit of the average of $\E[x_i(\mu-p)-x_i^2/(2T)]$, less $kT$. The equilibrium is active if $b>0$.
+
+\begin{imported}{Proposition}{jt:prop:eq}
+\emph{(the portion used)} In the equilibrium of E1, with $g=g_N(s)$ and $V=s+g$, $b_i=b/N$, $b=c(V)/g$, $\lambda=c(V)/\sz^2$ and $T_i=b_i\sqrt{g/(2k)}$.
+\end{imported}
+
+\emph{The research club} (Definition~\ref{jt:def:club}, $a>0$, $f>0$). First $N$ insiders enter from an unbounded pool of identical ones, publicly, each paying $f$ per unit of time. Then they commission one common report, choose its error $s$ to maximise their joint operating profit less $\chi\rho(s)$, or buy none, and share its cost equally. Then they play the game of E1, and play its active equilibrium whenever there is one. The value per member is
+\[
+ u_N=\frac1N\max\Bigl\{0,\sup_{0<s<V_0-2k}\bigl[c(V_N(s))\bigl(1-\sqrt{\kappa/g_N(s)}\bigr)-\chi\rho(s)\bigr]\Bigr\}.
+\]
+An equilibrium with free entry has $u_N\ge f>u_{N+1}$. By parts (E2) and (E3) of Theorem~\ref{jt:thm:joint}, $u_N$ is strictly decreasing in $N$ while it is positive, so $f$ determines $N$.
+
+\Unnumbered{Theorem A of Chapter~\ref{sec:cap} (Part 1)}
+Let capacities be fixed and the total informed order rate be $x_t=b_te_t$, where the slope $b_t$ is publicly predictable, the rate is admissible and $e_t$ is the error of the Bayesian price. Then $Q/\sz$ is a Brownian motion in the public filtration. Proposition~\ref{id:prop:public} uses the same argument with $\hmu-p$ in place of $e$.
+
+\Unnumbered{Theorem (competition and entry) of Chapter~\ref{sec:cap} (Part 1), the portion used} Let $a>0$, $\Sigma>4ak$ and let $N\ge1$ insiders observe $\mu$. The positive stable linear equilibrium is unique and symmetric, and its error $V_N$ solves $\sqrt{V/(2k)}-1=q(V)/(2[Na+(N-1)q(V)])$ with $q(V)=(\Sigma-2aV)/V$. It is used in Corollary~\ref{id:cor:lawfour}.
+
+\subsection*{Results behind the analysis plan (Part 2)}
+
+Home: Appendix~\ref{app:delta_cs}. The setting is that of the first group, with entry observable and pure or sequential, a pool of $N\ge2$ and a common cost $k$. Put $D=\nu\Delta$, $\hat\pi_n(D)=\pi_n(\Delta)/G_{\max}$, and let $V(\Delta)=f_{n}(e^{-D})$ at the number $n$ of entrants. A change of the interval from $\Delta_0$ to $\Delta_1>\Delta_0$ leaves $(\Sigma_0,\sigma,\nu,k,N)$ unchanged. Subscripts $0$ and $1$ denote values before and after, $\Delta V=V(\Delta_1)-V(\Delta_0)$, $\Delta n=n_1-n_0$. No tie means that $k$ equals no $\pi_m$, $1\le m\le N$, at the intervals concerned.
+
+\begin{imported}{Theorem}{cs:thm:rent-shape}
+\emph{(without the derivative formula)} For fixed $\sigma,\Sigma_0,\nu>0$, $\pi_1(\Delta)$ decreases strictly from $G_{\max}$ to $0$ on $(0,\infty)$. For every $n\ge2$ there is a unique $D_n^{\max}\in(0,\frac12)$ such that $\pi_n$ increases strictly for $\nu\Delta<D_n^{\max}$ and decreases strictly for $\nu\Delta>D_n^{\max}$, with limits $0$ at both ends.
+\end{imported}
+
+\begin{imported}{Lemma}{cs:lem:fn-mono}
+\emph{(parts 1 and 2)} For a fixed number $n\ge0$ of insiders and every $h>0$, the expected squared error of the price at the lead time $h$ before the announcement, given $L>h$, is $\Sigma_0f_n(e^{-\nu\Delta})$. For $n\ge1$ this is strictly increasing in $\Delta$.
+\end{imported}
+
+\emph{Constants} (Remark~\ref{cs:rem:constants}; the enclosures are certified by interval arithmetic). $D_2^{\max}=0.18748\ldots$, $f_2(e^{-1/2})=0.52255\ldots$, and $D_{\mathrm{cross},2}=0.24470\ldots$ is the solution of $f_2(e^{-D})=\frac13$.
+
+\begin{imported}{Theorem}{cs:thm:cs}
+\emph{(the portions used)} Let there be no tie at $\Delta_0$ or $\Delta_1$.
+\begin{enumerate}
+\item[(2a)] If $n_0=0$, then $n_1=0$ and $\Delta V=0$.
+\item[(2b)] If $n_0\ge1$ and $n_1\le n_0$, then $\Delta V>0$.
+\item[(2c)] If $n_0=1<n_1$, then $D_0<D_2^{\max}$, and $\Delta V<0$ whenever $D_1\le D_{\mathrm{cross},2}$. For larger $D_1$ both signs occur.
+\end{enumerate}
+\end{imported}
+
+\begin{imported}{Theorem}{cs:thm:ident}
+\emph{(portions of parts 1 and 2)} Let there be no tie at $\Delta_0$, and let $D_0=\nu\Delta_0$, $\Sigma_0$ and the error share $V_0=V(\Delta_0)$ be known from before the change. Then $(D_0,V_0)$ determines $n_0$. Every lengthening of the interval has $\Delta V>0$ and $\Delta n\le0$ if either $V_0\in[f_2(e^{-1/2}),1)$, or $n_0=1$ and $D_0\ge D_2^{\max}$. The second part is computer-assisted through the constants.
+\end{imported}
+
+\begin{imported}{Theorem}{cs:thm:filter}
+\emph{(items 2a and 2d)} For markets as in Theorem~\ref{cs:thm:ident} with a common cost and no ties, whose pools have at least $\underline N\ge2$ members with $\underline N$ known, let $k_{\mathrm{UB}}$ be the infimum of $\pi_{n_0}(\Delta_0)$ over the markets with $n_0\ge1$. A market with $V_0=1$ has $n_0=n_1=0$ and $\Delta V=0$. A market with $n_0=1$, $\pi_2(\Delta_1)>k_{\mathrm{UB}}$ and $D_1\le D_{\mathrm{cross},2}$ has $n_1\ge2$ and $\Delta V<0$.
+\end{imported}
+
+The next three are from Section~\ref{cs:sec:armT}, on tests based on a trading friction. A tick size is not a primitive of the model. The two assumptions say how a tick might act, and no theorem supplies either.
+
+\begin{imported}{Assumption}{cs:ass:clock}
+\emph{(clock bridge)} A wider binding tick acts on a market as an increase of the effective clearing interval, $\Delta_0\to\Delta_1>\Delta_0$, with $(\Sigma_0,\sigma,\nu,k,N)$ unchanged. The size of the increase need not be known.
+\end{imported}
+
+\begin{imported}{Assumption}{cs:ass:tax}
+\emph{(rent-tax bridge)} A wider binding tick acts on a market, at an unchanged interval $\Delta_0$, as a proportional levy at a rate $\theta\in(0,1)$ on each insider's realised trading profit, losses being scaled by the same factor, with $(\Sigma_0,\sigma,\nu,k,N)$ unchanged.
+\end{imported}
+
+\begin{imported}{Corollary}{cs:cor:tick}
+\emph{(without its last sentence)} Let a market satisfy the hypotheses of Theorem~\ref{cs:thm:ident} and lie in
+\[
+ \mathcal P=\bigl\{V_0\in[f_2(e^{-1/2}),1)\bigr\}\cup\bigl\{n_0=1\text{ and }D_0\ge D_2^{\max}\bigr\}.
+\]
+\begin{enumerate}
+\item Under Assumption~\ref{cs:ass:clock}, with no tie at $\Delta_1$, $\Delta V>0$ and $\Delta n\le0$, whatever the size of the increase.
+\item Under Assumption~\ref{cs:ass:tax}, with $k\ne(1-\theta)\pi_m(\Delta_0)$ for all $m$, $\Delta V\ge0$ and $\Delta n\le0$, and $\Delta V>0$ exactly when an insider exits.
+\item If both act together, with $k\ne\pi_m(\Delta_1)$ and $k\ne(1-\theta)\pi_m(\Delta_1)$ for all $m$, $\Delta V>0$ and $\Delta n\le0$.
+\end{enumerate}
+If $n_0\ge1$ and the net rent of a sole insider after the change is below $k$, then in all three cases $\Delta V=1-V_0>0$ and $\Delta n=-n_0$.
+\end{imported}
+
+\emph{Disclosure} (Sections~\ref{sec:dr-setting} to~\ref{sec:dr34}). Now the variance of the fact is $S$, and everyone first sees a Gaussian report that leaves the variance $s\in(0,S]$. The market of the first group is then played with $\Sigma_0=s$, so $\pi_n=b_n\sqrt s$ with $b_n$ independent of $s$. The loss is $D(s)=s\,f_n$ for $n$ insiders, and $s_i=(k/b_i)^2$.
+
+\Unnumbered{Theorem DR1(a) (Section~\ref{sec:dr1})}
+Let entry be observable and pure or sequential, at a common cost $k$, and compare reports $s$ at which $k\ne\pi_n$ for all $n$. The number of insiders is the number of $i\le N$ with $s>s_i$. Between thresholds $D$ increases in $s$. As $s$ rises through $s_i$, $D$ jumps down by $s_i(f_{i-1}-f_i)$. So a better report that crosses $s_i$ removes the $i$th insider and raises the loss by this amount at the threshold.
+
+\Unnumbered{Theorem DR6(a) (Section~\ref{sec:dr6})}
+For observable pure entry at a common cost, the supremum over all $\sigma,\nu,\Delta,k,S>0$ and all pools of the largest rise of the loss caused by a better report, divided by $S$, is $\frac23$, and it is not attained.
+
+\Unnumbered{Theorems DR3 and DR4, the portions used (Section~\ref{sec:dr34})}
+Let $\pi_2<k<\pi_1$, let the pool be finite with $N\ge2$, let entry be by independent randomisation, and let the number of entrants be public before trading. With $N=2$ the symmetric mixed equilibrium enters with probability $(\pi_1-k)/(\pi_1-\pi_2)$. Its loss is continuous in $s$ at both ends of the window, so there is no jump, but for all small $\Delta$ it still falls in $s$ just below $s_2$. For $N\ge2$, as $k\to0$ and $\Delta\to0$ inside the window, the loss as a share of $s$ tends to zero in the equilibria with two or more mixers.
+
+\subsection*{Named for comparison and used in no proof of this part}
+
+\emph{Law~I} (Theorem~M, Chapter~\ref{sec:law}, Part~1) and \emph{Law~II} (Theorem~MU, Chapter~\ref{sec:mu}, Part~1). Section~\ref{id:sec:laws12} reads their inequalities as bounds on unobserved quantities, under their hypotheses. For Law~I these are that a report is worth to its buyer at most risk tolerance times half the squared forecast improvement, that buyers do not pay more than the report is worth to them, and that payments cover its cost. For Law~II they are linear Gaussian news, the two channels of observation described there, and the two restrictions (B1) and (B2) on informed orders.
+
+\emph{Theorem~\ref{he:thm:floor}} (Part~2) bounds the error from below when entry is hidden. It does not give the number of insiders.
+
+\emph{Propositions~\ref{tp:prop:static} and~\ref{tp:prop:changes}} (Part~4) are the statements behind the untested prediction of Section~\ref{sec:emp-interpretation}. They concern two simple models in which the price impact is constant by hypothesis. All conditions are in Section~\ref{tp:sec}.
+\par\endgroup

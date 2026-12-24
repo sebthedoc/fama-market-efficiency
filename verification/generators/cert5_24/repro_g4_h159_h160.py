@@ -49,6 +49,9 @@ Usage
   python3 -B repro_g4_h159_h160.py --m-outer 7.503043057e-9
 """
 import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
+import sys
 sys.dont_write_bytecode = True
 
 import argparse
@@ -837,7 +840,12 @@ def main():
     print(f"smallest H in [{h_lo}, {h_hi}] with negative outer UB: {H_min} (scan monotone: {monotone})")
     print(f"split holds iff m_outer in ({mp.nstr(m_crit_160, 12)}, {mp.nstr(m_crit_159, 12)})")
     print(f"SPLIT 159 > 0 > 160: {'PASS' if split_ok else 'FAIL'}; runtime {result['runtime_sec']}s; wrote {args.out}")
-    sys.exit(0 if split_ok else 1)
+    # A difference from the record or from the printed constants is a failure, except that a
+    # different --m-outer legitimately changes the two outer bounds.
+    compare_ok = cmp_ok is not False or args.m_outer != M_OUTER_RECORDED
+    if not (compare_ok and printed_ok):
+        print("FAIL: differs from the record or from the printed constants")
+    sys.exit(0 if (split_ok and compare_ok and printed_ok) else 1)
 
 
 if __name__ == "__main__":

@@ -38,11 +38,12 @@ files = sorted((root / "modules").glob("*.lean")) + sorted((root / "cited" / "st
     + sorted((root / "cited" / "multifile").rglob("*.lean")) \
     + sorted((root / "v380_cores").glob("*Core.lean")) \
     + sorted((root / "v390_cores").glob("*Core.lean")) \
-    + sorted((root / "v400_cores").glob("*Core.lean"))
+    + sorted((root / "v400_cores").glob("*Core.lean")) \
+    + sorted(f for f in (root / "v410_cores").glob("*.lean") if f.name != "AxiomAudit.lean")
 pat = re.compile(r"\b(sorry|admit|axiom|native_decide)\b")
 hits = [(f, n, line.strip()) for f in files
         for n, line in enumerate(strip_comments(f.read_text(encoding="utf-8")).splitlines(), 1) if pat.search(line)]
 print("Scanned %d Lean files; forbidden hits outside comments: %d" % (len(files), len(hits)))
 for f, n, line in hits[:20]:
     print("  %s:%d: %s" % (f.relative_to(root.parent), n, line))
-sys.exit(1 if hits or len(files) != 133 else 0)
+sys.exit(1 if hits or len(files) != 136 else 0)

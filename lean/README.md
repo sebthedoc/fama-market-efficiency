@@ -8,17 +8,18 @@ All Lean 4 files in this directory target `leanprover/lean4:v4.36.0` (see `lean-
 
 | Directory | Library Target | Files | Lines | Bytes | Notes |
 | --- | --- | ---: | ---: | ---: | --- |
-| `modules/` | `Fama` | 71 | 43,682 | 2,049,352 | Core modules. |
+| `modules/` | `Fama` | 71 | 43,678 | 2,049,107 | Core modules. |
 | `cited/standalone/` | `FamaCited` | 18 | 10,651 | 499,968 | Mathlib-only modules cited in the monograph, including `ReversalBasic.lean` (disclosure reversal `f_1` core) and `FV1993.lean` (Foster-Viswanathan one-period bounds). |
 | `cited/multifile/Fama/` | `FamaMultifile` | 36 | 14,220 | 704,988 | 8 cited modules and the 28 `Fama.*` modules they import. |
 | `v380_cores/` | `FamaV380` | 3 | 735 | 32,113 | Mathlib-only cores added in edition v38.0. |
 | `v390_cores/` | `FamaV390` | 3 | 1,013 | 44,147 | Mathlib-only cores added in edition v39.0. |
-| `v400_cores/` | `FamaV400` | 2 | 2,652 | 118,044 | Mathlib-only cores added in edition v40.0. |
-| **Total** | | **133** | **72,953** | **3,448,612** | Zero `sorry`/`admit`/`axiom`/`native_decide`. |
+| `v400_cores/` | `FamaV400` | 2 | 2,652 | 118,009 | Mathlib-only cores added in edition v40.0. |
+| `v410_cores/` | `FamaV410` | 3 | 2,969 | 144,794 | Mathlib-only cores added in edition v41.0. |
+| **Total** | | **136** | **75,918** | **3,593,126** | Zero `sorry`/`admit`/`axiom`/`native_decide`. |
 
-The 133 files hold 4,037 `theorem` and `lemma` source declarations (3,155 and 882).
+The 136 files hold 4,132 `theorem` and `lemma` source declarations.
 
-All six libraries are default targets in `lakefile.lean`. A recorded full `lake build` of the first three (125 modules) finished with exit code 0 (18,502 jobs, Mathlib reused), and importing those 125 modules into one environment produced no duplicate declaration names. GitHub Actions builds all 133 and runs the axiom audits of the v38.0, v39.0 and v40.0 cores.
+All seven libraries are default targets in `lakefile.lean`. A full build of this tree was run on 24 December 2026 on macOS (arm64) with leanprover/lean4:v4.36.0, from the Lean sources staged at working commit 446c4bf0: `lake build` completed successfully (18528 jobs, Mathlib taken from its prebuilt cache, all project modules compiled from source). An axiom check of every declaration in each of the 136 modules (10,646 constants) found only `propext`, `Classical.choice` and `Quot.sound`. GitHub Actions is configured to build all 136 and to run the axiom audits of the v38.0, v39.0 and v40.0 cores.
 
 ## Setup and Verification
 
@@ -28,7 +29,7 @@ From inside `lean/`:
 # Fetch prebuilt Mathlib oleans matching lake-manifest.json
 lake exe cache get
 
-# Build all 133 modules
+# Build all 136 modules
 lake build
 
 # Type-check any individual module
@@ -54,7 +55,7 @@ The remaining 28 files are their dependencies.
 
 ## Exact Rational Partition Check (G3)
 
-From the repository root, run the exact-rational mirror of module #53 (`RationalPartitionG3.lean`):
+From the repository root, run the exact-rational mirror of `RationalPartitionG3.lean`:
 
 ```bash
 python3 -B lean/check_g3_800_lean.py
@@ -64,9 +65,10 @@ By default this checks `verification/g3_800_canonical_tiles.jsonl` (800 canonica
 
 ## Certificate Generators
 
-Generator scripts for the Section 4.4 certificates and Certificates 5.22 to 5.25 are in `verification/generators/`. Limits:
+Programs for the Section 1.26 certificates and Certificates 8.22 to 8.25 are in `verification/generators/`. State of the reruns from the distributed copies (Table 8.1 of the monograph lists Certificates 8.22 to 8.25):
 
-- **5.25:** `35` of the `800` tiles have been regenerated from the published copy and agree with the record in every field except elapsed time (11 in an earlier sample, 24 in a later one); tiles 0 to 437 use `te_comp=3`, `te_hess=4` and tiles 438 to 799 use `te_comp=6`, `te_hess=8` (the later-batch settings are inferred from these matches). The other `765` tiles have not been regenerated.
-- **5.24, items 2 and 3:** these rest on recorded runs of the original programs and were not rerun from the published copies.
-- The `repro_*` scripts reuse the numerical routines of the original generators, so they are not independent implementations.
-- The programs certify numerics, not the analytic reductions from the enclosures to the objects in the definitions.
+- **Section 1.26, 8.22 and 8.23:** rerun, same values. Certificate 8.23 is carried by `cert5_23/remainder_823.py`, which runs `verify_slope_823.py` first.
+- **8.24:** carried by `outer_g4_window.py` and `inner_g4_window.py` in `cert5_24/`, rerun with the same values. Of the earlier test at horizon 160, items 1 and 4 were rerun. Items 2 and 3 rest on recorded runs only; their recalibration equations are not the first-order conditions, and the certificate does not use them.
+- **8.25:** all 800 tiles have been regenerated with the distributed generator and agree with the record in every field except elapsed time. Tiles 0 to 437 use `te_comp=3`, `te_hess=4` and tiles 438 to 799 use `te_comp=6`, `te_hess=8`; the later-batch settings are inferred from the matches.
+- The reruns use the same programs, and the `repro_*` scripts reuse the numerical routines of the original generators, so none of them is an independent implementation.
+- The programs certify numerics. The analytic reductions from the enclosures to the objects in the definitions are proved in the text (for Certificates 8.23 to 8.25 in an appendix of Part 8), except the three-pole lower bound of Certificate 8.22.

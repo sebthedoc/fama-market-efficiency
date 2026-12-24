@@ -1,0 +1,471 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\cuF}{}\renewcommand{\cuF}{\mathcal G^\circ}
+\section[Centred threshold rules reach the cube-root constant]{Centred threshold rules reach \texorpdfstring{$F_c(k/3)$}{Fc(k/3)} to leading order}\label{cu:sec}
+
+Theorem~\ref{sr:thm} bounds the surplus of every equilibrium
+from below by the best surplus $\mathfrak F_{\rm cen}$ of a centred
+profile. The value used in Theorem~\ref{ef:thm:centred} is that of the linear rule,
+$F_c(2k/\pi)$. This section gives a better family with an explicit
+error term. Put
+\[
+ u=\Bigl(\frac{2k}{3V_0}\Bigr)^{1/3},\qquad
+ V_*=uV_0=\Bigl(\frac{2kV_0^2}3\Bigr)^{1/3},\qquad
+ \cz=\sz\sqrt\Sigma,\qquad\vk=\sqrt{2k},
+\]
+so that $F_c(k/3)=\cz(1-u)^{3/2}$ and $V_*=V_1(k/3)$ is the variance at
+which that maximum sits. This $u$ is not the one of Sections~\ref{cr:sec} and~\ref{sr:sec}, which has $4/\pi$ in place of $2/3$ because it belongs to the linear rule. Sections~\ref{cu:sec} to~\ref{xt:sec} use the present one. The result is
+$\mathfrak F_{\rm cen}\ge\cz(1-\frac32u-\frac{11}{10}u^2)$ for every
+$u<1$ (Theorem~\ref{cu:thm:main}). The profile is a threshold rule that
+reacts to the error against a reference price with constant impact, not
+against the true price. The reference error is then an autonomous
+diffusion with a known stationary law, no fixed point has to be solved,
+and the difference between the two prices is controlled by an entropy
+balance.
+
+\subsection{The profile}\label{cu:sec:profile}
+
+By the change of units of Proposition~\ref{ts:prop:scale} take
+$\Sigma=\sz=\cz=1$ until Theorem~\ref{cu:thm:main}. Let $a>0$,
+$V_0=1/(2a)$ and $\mu_0\sim N(0,V_0)$. Let $\varphi$ be odd,
+nondecreasing, bounded and Lipschitz, not identically zero, and
+\[
+ \rho(y)=\frac1Z\exp\Bigl(-\int_0^y\varphi-\frac{a y^2}2\Bigr),\qquad
+ v=\int y^2\rho .
+\]
+Let $y$ be the strong solution of
+\begin{equation}\label{cu:eq:y}
+ dy=-(ay+\varphi(y))\,dt+dW-dB,\qquad y_0=\mu_0,
+\end{equation}
+and put $Q^\circ_t=\int_0^t\varphi(y_s)ds+B_t$. Let $\cuF$ be the
+completed filtration of $Q^\circ$ and, for a function $f$,
+$\hat f_t=\E[f(y_t)\mid\cuF_t]$; write $\hat y$ for $f(y)=y$. The
+\emph{centred threshold strategy} is
+\begin{equation}\label{cu:eq:x}
+ x_t=\varphi(y_t)-\hat\varphi_t,\qquad
+ dQ=x\,dt+dB=dQ^\circ-\hat\varphi\,dt .
+\end{equation}
+Let $q$ solve $dq=-aq\,dt+dQ^\circ$, $q_0=0$. Then $y=\mu-q$. So $y$ is the
+error against the reference price $q$, which has constant impact $1$ and is
+a functional of $Q^\circ$. The strategy is nonanticipating and
+$|x|\le2\sup|\varphi|$.
+
+\begin{lemma}[accounting]\label{cu:lem:acc}
+The strategy \eqref{cu:eq:x} is a centred profile with its Bayesian price
+$p_t=\E[\mu_t\mid\mathcal F^Q_t]$, and
+\[
+ \E[x_t(\mu_t-p_t)]=\E[y_t\varphi(y_t)]-\E[\hat\varphi_t\hat y_t],\qquad
+ \E|x_t|\le\E|\varphi(y_t)|+\E|\hat\varphi_t| .
+\]
+As $t\to\infty$, $\E|\varphi(y_t)|\to\int|\varphi|\rho$ and
+$\E[y_t\varphi(y_t)]\to1-av$.
+\end{lemma}
+
+\begin{proof}
+$Q$ is adapted to $\cuF$, so
+$\E[x_t\mid\mathcal F^Q_t]=\E[\E[x_t\mid\cuF_t]\mid\mathcal F^Q_t]=0$, and
+$\E[x_tp_t]=0$. Since $q_t$ is $\cuF_t$-measurable,
+$\E[x_tq_t]=0$ and
+$\E[x_t\mu_t]=\E[(\varphi(y_t)-\hat\varphi_t)y_t]$. The diffusion
+\eqref{cu:eq:y} has generator $f''-(\varphi+ay)f'$, stationary density $\rho$
+and a drift towards zero of size at least $a|y|$. Its law converges to $\rho$ in
+total variation and its fourth moments are bounded, so expectations of
+functions of at most quadratic growth converge. Integration by parts
+gives $\int y(\varphi+ay)\rho=1$.
+\end{proof}
+
+At $a=0$ with $y_0\sim\rho$ the filter gives $\hat\varphi=\hat y=0$ by
+Theorem~\ref{la:thm:score}. For $a>0$ the next lemma replaces that
+theorem.
+
+\subsection{An entropy balance for the correction}\label{cu:sec:entropy}
+
+Let $\pi_t$ be the conditional law of $y_t$ given $\cuF_t$. For a
+density $\pi$ let $J(\pi)=\int(\pi')^2/\pi$ and
+\[
+ I(\pi)=\int\pi g^2,\qquad g=\frac{\pi'}\pi+\varphi+ay ,
+\]
+the Fisher information of $\pi$ relative to $\rho$. Write
+$\langle f\rangle_T=\frac1T\int_0^T\E f_t\,dt$.
+
+\begin{lemma}[entropy balance]\label{cu:lem:ent}
+$\displaystyle\limsup_{T\to\infty}\bigl\langle I(\pi)+\hat\varphi^2\bigr\rangle_T\le a^2v .$
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We show that for every $T$
+\begin{equation}\label{cu:eq:J}
+ \int_0^T\E J(\pi_t)\,dt\le2aT+\int_0^T\E[\varphi(y_t)^2-\hat\varphi_t^2]\,dt .
+\end{equation}
+The conditional law of $\mu_t$ given $\cuF_t$ is a translate of $\pi_t$,
+so it has the same differential entropy $H(\pi_t)$ and the same $J$. Let
+$P_s$ be the transition kernel of $\mu$ and $h>0$. The conditional law of
+$\mu_{t+h}$ given $\cuF_t$ is $\bar\pi_tP_h$, with $\bar\pi_t$ that
+translate. The law of $\mu_{t+h}$ is $N(0,V_0)$, so the chain rule for
+mutual information gives
+\[
+ \E H(\bar\pi_tP_h)-\E H(\pi_{t+h})
+ =\mathsf I\bigl(\mu_{t+h};(Q^\circ_s-Q^\circ_t)_{t\le s\le t+h}\mid\cuF_t\bigr)
+ \le\tfrac12\int_t^{t+h}\E(\varphi(y_s)-\hat\varphi_s)^2ds .
+\]
+The inequality replaces $\mu_{t+h}$ by the whole path of $\mu$ up to
+$t+h$. Given that path, $Q^\circ$ has the nonanticipating drift
+$\varphi(\mu_s-q_s)$ and a Brownian noise independent of $\mu$, and the
+right side is the formula of \citet{duncan1970} in the form with feedback
+of \citet{kadotazakaiziv1971}. The conditioning on $\cuF_t$ is a
+difference of two such formulas: the information between the path of $\mu$
+up to $t+h$ and $Q^\circ$ up to $t+h$, minus that between the same path and
+$Q^\circ$ up to $t$. The second equals the information between the paths up to
+$t$, because the increments of $W$ after $t$ are independent of
+everything up to $t$. All these quantities are finite because $\varphi$ is
+bounded. In particular $\E H(\pi_t)$ is finite for every $t$: it is at
+most $H(\pi_0)$ and at least $H(\pi_0)$ minus the information between the
+two paths up to $t$. De
+Bruijn's identity \citep{stam1959} for $P_s$, which contracts by $e^{-as}$
+and adds an independent Gaussian variable, gives
+\[
+ H(\bar\pi_tP_h)-H(\bar\pi_t)=-ah+\tfrac12\int_0^hJ(\bar\pi_tP_s)\,ds .
+\]
+It holds down to $s=0$: the entropy of $X+\sqrt sN$ is at least that of
+$X$, and it is upper semicontinuous along weakly convergent laws with
+bounded second moments. Add both displays over the grid
+$t=0,h,\dots,T-h$ and use
+$\E H(\pi_T)\le\frac12\ln(2\pi\mathrm e V_0)=H(\pi_0)$, which holds because
+conditioning lowers entropy:
+\[
+ \int_0^T\E J\bigl(\bar\pi_{[t]}P_{t-[t]}\bigr)dt
+ \le2aT+\int_0^T\E(\varphi(y_t)-\hat\varphi_t)^2dt ,
+\]
+where $[t]$ is the last grid point before $t$. Let $h\to0$. The filter
+has a weakly continuous version
+\citep{fujisakikallianpurkunita1972}, so
+$\bar\pi_{[t]}P_{t-[t]}\to\bar\pi_t$ weakly. $J$ is lower semicontinuous
+for weak convergence (proof of Corollary~\ref{tz:cor:fisher}), and Fatou's
+lemma gives \eqref{cu:eq:J}.
+
+\emph{Step 2.} For almost every $t$, $\E J(\pi_t)<\infty$, and
+integration by parts gives
+$I(\pi_t)=J(\pi_t)-2\pi_t(\varphi'+a)+\pi_t((\varphi+ay)^2)$. The boundary
+terms vanish because $J(\pi_t)$ and the second moment of $\pi_t$ are
+finite, as in Step~5 of the proof of Theorem~\ref{rc:thm:fisher}. Average over
+$[0,T]$, insert \eqref{cu:eq:J}, and let $T\to\infty$. The law of $y_t$
+tends to $\rho$ in total variation with bounded fourth moments, so
+\[
+ \limsup_T\langle I(\pi)+\hat\varphi^2\rangle_T
+ \le2a+\int\bigl[\varphi^2-2(\varphi'+a)+(\varphi+ay)^2\bigr]\rho .
+\]
+By parts, $\int(\varphi+ay)^2\rho=\int(\varphi'+a)\rho$, and
+$\int y\varphi\rho=1-av$. The first identity therefore also reads
+$\int\varphi^2\rho=\int(\varphi'+a)\rho-2a(1-av)-a^2v$. The right side
+equals $2a-2a(1-av)-a^2v=a^2v$.
+\end{proof}
+
+The relation between Shannon and Fisher information behind Step~1 is
+that of \citet{mayerwolfzakai1984}. Only an inequality is needed here,
+and the proof asks for no smoothness of the filter density. As a remark
+that is not proved or used here: with enough smoothness one expects the
+identity $\E I+\E\hat\varphi^2=a^2v$ in a stationary state.
+
+\begin{lemma}[from information to the mean]\label{cu:lem:stein}
+Let $R>0$ with $\varphi(R)>0$, $\tau_R=\frac{R^2}2+\frac R{\varphi(R)}$ and
+$t_R^2=\int(|y|-R)_+^2\rho$. Then
+\[
+ \limsup_{T\to\infty}\bigl\langle|\hat\varphi\,\hat y|\bigr\rangle_T
+ \le\tfrac12\tau_Ra^2v+a\sqrt v\,t_R .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\chi(y)=\max(-R,\min(y,R))$ and
+$\tau(y)=\rho(y)^{-1}\int_y^\infty\chi\rho$. This is an even function,
+$\tau'=(\varphi+ay)\tau-\chi$. For $s\ge y\ge0$,
+$\rho(s)\le\rho(y)e^{-\varphi(y)(s-y)}$. Hence
+$0\le\tau(y)\le R/\varphi(R)$ for $y\ge R$, and
+$\tau(y)\le R^2/2+R/\varphi(R)$ for $0\le y\le R$. If $J(\pi)<\infty$ and
+$\pi$ has a second moment, integration by parts gives
+$\pi(\chi)=\pi((\varphi+ay)\tau)-\pi(\tau')=\int\pi\,\tau g$, so
+$|\pi(\chi)|\le\tau_RI(\pi)^{1/2}$. Therefore
+$|\hat\varphi\hat y|\le\tau_R|\hat\varphi|I(\pi)^{1/2}
++|\hat\varphi|\,\pi((|y|-R)_+)$. The first term is at most
+$\frac12\tau_R(I(\pi)+\hat\varphi^2)$. Use Lemma~\ref{cu:lem:ent}, and the
+Cauchy--Schwarz inequality for the second term.
+\end{proof}
+
+\subsection{The surplus}\label{cu:sec:surplus}
+
+\begin{theorem}[surplus of centred threshold rules]\label{cu:thm:main}
+Restore the units.
+\begin{enumerate}
+\item[(a)] Let $L>0$, $\alpha=aL^2/\Sigma$ and
+$\bar v=\int_0^1s^2e^{-\alpha s^2/2}ds\big/\int_0^1e^{-\alpha s^2/2}ds
+\le\frac13$. For the rules
+$\varphi_M(y)=\operatorname{sign}(y)\min\{M(|y|-L)_+,ML\}$ the long-run
+surplus $\Pi_M$ of the strategy \eqref{cu:eq:x} and the limits $V_M$ of its
+average error variance satisfy, as $M\to\infty$,
+\begin{align}
+ \liminf_M\frac{\Pi_M}\cz&\ \ge\ (1-\alpha\bar v)\Bigl(1-\frac\vk L\Bigr)
+ -\frac{\alpha^2\bar v}4-\frac\vk L\,\alpha\sqrt{\bar v},\label{cu:eq:bound}\\
+ \bar v\Bigl(1-\frac{\alpha^2}2\Bigr)\ \le\ \liminf_M\frac{V_M}{L^2}
+ &\ \le\ \limsup_M\frac{V_M}{L^2}\ \le\ \bar v\Bigl(1+\frac\alpha4\Bigr)
+ \qquad(\alpha\le1).\label{cu:eq:var}
+\end{align}
+For each $M$ the rates are bounded by
+$2ML$. ($\Pi_M$ and $V_M$ are read as lower limits and as any limit points of
+time averages.)
+\item[(b)] For $0<u<1$,
+\[
+ \mathfrak F_{\rm cen}\ \ge\ \cz\Bigl(1-\frac32u-\frac{11}{10}u^2\Bigr),
+\]
+and the bound is approached by centred strategies with bounded rates.
+Hence $\mathfrak F_{\rm cen}\ge F_c(k/3)-2u^2\cz$. Along rules with
+$L^2=3V_*$ and $M$ large enough, as $u\to0$,
+\[
+ \cz-\Pi\le(1+o(1))\bigl(\cz-F_c(k/3)\bigr),\qquad
+ V=(1+o(1))V_* .
+\]
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} The trader watches the error against a reference price that moves with the flow at a constant rate. She does nothing while this error is inside a band, pushes hard at the edges, and subtracts what the market would forecast. The error is then nearly uniform on
+the band. A wider band means fewer orders and a larger error. At the best width the charge takes a share $u$ of the ideal surplus and the error takes $u/2$, so $\frac32u$ is lost, up to a term of order $u^2$. The subtraction costs only a term of this small order, because the market can learn little about the position inside the band. The theorem gives a strategy
+whose orders are hidden. It does not say that this strategy is an equilibrium.
+
+\begin{proof}
+(a) Take units with $\Sigma=\sz=1$ and $L=1$, so $a=\alpha$, and write
+$\kappa=\vk/L$. Let $\rho_M$, $v_M$ be $\rho$, $v$ for $\varphi_M$. As
+$M\to\infty$, $\rho_M$ converges to the density proportional to
+$e^{-\alpha y^2/2}$ on $[-1,1]$, with Gaussian and then exponential tails of width
+$O(M^{-1/2})$ outside, so $v_M\to\bar v$ and
+$\int(|y|-1)|\varphi_M|\rho_M\to0$. Since
+$\int|y||\varphi_M|\rho_M=1-\alpha v_M$, also
+$\int|\varphi_M|\rho_M\to1-\alpha\bar v$. By
+Lemma~\ref{cu:lem:ent} the average of $|\hat\varphi|$ is asymptotically at
+most $\alpha\sqrt{v_M}$. In Lemma~\ref{cu:lem:stein} take
+$R=1+M^{-1/4}$: then $\varphi_M(R)=M^{3/4}$ for $M\ge1$,
+$\tau_R\to\frac12$ and $t_R\to0$. With Lemma~\ref{cu:lem:acc},
+\[
+ \Pi_M\ge1-\alpha v_M-\bigl(\tfrac12\tau_R\alpha^2v_M+\alpha\sqrt{v_M}\,t_R\bigr)
+ -\kappa\Bigl(\int|\varphi_M|\rho_M+\alpha\sqrt{v_M}\Bigr),
+\]
+and the limit is \eqref{cu:eq:bound}.
+
+For the variance, $\mathcal F^Q\subset\cuF$ gives
+$V\ge\langle\E(y-\hat y)^2\rangle=v_M-\langle\hat y^2\rangle$, and the proof of
+Lemma~\ref{cu:lem:stein} gives
+$\limsup\langle\hat y^2\rangle\le2\tau_R^2\alpha^2v_M+2t_R^2$. The right side
+tends to $\frac12\alpha^2\bar v$. For the upper
+side let $m$ be the average of $\E[xe]$. By
+Theorem~\ref{rc:thm:univ}(iii), whose proof uses only
+$\E\int_0^Tx^2dt<\infty$, $m^2\le1-2\alpha V$, and
+$m\ge1-\alpha v_M-\frac12\tau_R\alpha^2v_M-o(1)$ as $M\to\infty$. For
+$\alpha\le1$ and large $M$ the right side is at least
+$1-\frac13-\frac1{12}-o(1)>0$, and squaring gives
+$V\le v_M(1+\frac12\tau_R\alpha)+o(1)$, with limit $\bar v(1+\frac14\alpha)$.
+
+(b) Take $L^2=3V_*$. Then $\alpha=3aV_*/\Sigma=\frac32u$, and
+$\vk^2=2k=3u^3V_0=u^2L^2$ gives $\kappa=u$. By \eqref{cu:eq:bound} and
+$\bar v\le\frac13$ the loss is at most
+\[
+ \alpha\bar v+\kappa+\frac{\alpha^2\bar v}4+\kappa\alpha\sqrt{\bar v}
+ \le\frac32u+\Bigl(\frac3{16}+\frac{\sqrt3}2\Bigr)u^2
+ <\frac32u+\frac{11}{10}u^2 .
+\]
+Next, $(1-u)^{3/2}\le1-\frac32u+\frac34u^2$ on $[0,1]$. For
+$u\le\frac34$ this is Taylor's formula, since the second derivative of the
+left side is $\frac34(1-u)^{-1/2}\le\frac32$. For $u\ge\frac34$ the left
+side is at most $\frac18$ and the right side at least $\frac14$. So the bound is at least $F_c(k/3)-2u^2\cz$. The last
+claims follow from this and \eqref{cu:eq:var}, since $\alpha\to0$,
+$\bar v\to\frac13$ and $L^2/3=V_*$.
+\end{proof}
+
+The cap $ML$ on the rule is chosen after $u$. The theorem is not uniform in $k$ at a
+fixed bound on the rates.
+
+\begin{remark}[which rule is meant]\label{cu:rem:rule}
+The rule reacts to $y=\mu-q$, the error against the reference price, and
+subtracts the public forecast of its own order. It is not a function of the
+true error $e=\mu-p$ alone. The theorem therefore says nothing about the
+supremum over the memoryless rules of Section~\ref{ts:sec}, whose behaviour at
+large stiffness stays open there. For the bound on equilibria this does not
+matter: any centred strategy may be used.
+\end{remark}
+
+\begin{corollary}[error at a given profit]\label{cu:cor:front}
+Let $w_n\to1$ and $k_n/V_{0,n}\to0$ (or $a_n=0$) with
+$(k_n/V_{0,n})^{1/3}=o(1-w_n)$. There are centred profiles, with bounded
+rates if $a_n>0$, that have $\Pi_n\ge w_n\cz$ and
+\[
+ V_n=(1+o(1))\,\frac{2k_n/3}{(1-w_n)^2}.
+\]
+At the maximum of Theorem~\ref{cu:thm:main}(b), where $1-w=\frac32u(1+o(1))$,
+the error is
+$V_*=\frac{2k}3u^{-2}=(1+o(1))\frac94\cdot\frac{2k/3}{(1-w)^2}$.
+\end{corollary}
+
+\begin{proof}
+For $a=0$ use Theorem~\ref{la:thm:env}. For $a>0$ take
+$\vk/L=(1-\epsilon_n)(1-w_n)$. Then
+$\alpha/(1-w_n)$ is of order
+$a\vk^2/(\Sigma(1-w_n)^3)$, a multiple of $(k_n/V_{0,n})(1-w_n)^{-3}\to0$. By
+\eqref{cu:eq:bound} the loss is $(1-\epsilon_n)(1-w_n)+O(\alpha)$, which is at most
+$1-w_n$ if $\epsilon_n\to0$ slowly, and
+$V\to\frac{L^2}3(1+o(1))$ with $L^2/3=\frac{2k}3(1-\epsilon_n)^{-2}(1-w_n)^{-2}$. The last
+line is $2k/3=u^3V_0$.
+\end{proof}
+
+The factor $\frac94$ is the effect of mean reversion. At the maximum only
+two thirds of the lost share is rent; the other third is the revenue that
+an error of size $V_*$ costs. In terms of the rent share
+$r=\vk\E|x|/\cz$ the relation is $V=(1+o(1))(2k/3)/r^2$ in both cases.
+
+\subsection{Consequences for equilibria}\label{cu:sec:eq}
+
+For a profile and a horizon $H$ let $V_H$, $m_H$ and $r_H$ be the averages
+over $[0,H]$ of $\E e_t^2$, $\E[x_te_t]/\cz$ and $\vk\E|x_t|/\cz$, and
+$\Pi_H=\cz(m_H-r_H)$. The surplus is $\Pi=\liminf_H\Pi_H$. The price starts at
+$p_0=0$, so $\E e_0^2=V_0$, and $V_H\le V_0$. No profile is assumed to be stationary.
+
+\begin{theorem}[what the threshold rules give alone]\label{cu:thm:eq}
+Let $0<u<1$ and $\epsilon\ge0$, measured like the surplus per unit of time.
+Every equilibrium and every $\epsilon$-equilibrium of the long-run game has
+$\Pi\ge\cz(1-\frac32u-\frac{11}{10}u^2)-\epsilon$ and
+\[
+ \limsup_{H\to\infty}V_H\ \le\ \bigl(3u+\tfrac{11}5u^2\bigr)V_0+\frac{2\epsilon}\cz V_0 .
+\]
+As $u\to0$ with $\epsilon=o(u\cz)$ the right side is
+$3\,(1+o(1))(2kV_0^2/3)^{1/3}$.
+\end{theorem}
+
+\begin{proof}
+Against every real-valued price rule the trader can earn at least
+$\mathfrak F_{\rm cen}$ in the long run, up to any $\eta>0$
+(Theorem~\ref{sr:thm}). So $\Pi\ge\mathfrak F_{\rm cen}-\epsilon$, and Theorem~\ref{cu:thm:main}(b)
+gives the first claim. Let
+$\xi=\frac32u+\frac{11}{10}u^2+\epsilon/\cz$. If $\xi\ge\frac12$ the second claim
+is trivial, because $V_H\le V_0$. If $\xi<\frac12$, then
+$\Pi\ge(1-\xi)\cz>0$, and Theorem~\ref{rc:thm:univ}(iii), whose proof uses only
+$\E\int_0^Hx^2dt<\infty$, gives
+$\limsup V_H/V_0\le1-(1-\xi)^2\le2\xi$.
+\end{proof}
+
+The leading constant is $3$ and not $1$: the revenue bound alone cannot
+exclude that an equilibrium loses its share $\frac32u$ entirely through
+error and pays no rent. In the unit $(kV_0^2)^{1/3}$ the constant is
+$3(2/3)^{1/3}\approx2.62$. It becomes $1$ when the lower bound on the
+error is available. Consider the following statement for a class
+$\mathcal C$ of profiles that is defined without reference to $k$. All
+averages in it are over the same horizon.
+
+\medskip\noindent
+(H$'$) \emph{If $k_n/V_{0,n}\to0$, $a_nH_n(k_n/V_{0,n})^{1/3}\to\infty$ and
+profiles in $\mathcal C$ have $\Pi_{H_n}/\cz\to1$, then
+$V_{H_n}(1-\Pi_{H_n}/\cz)^2\ge(1-o(1))\,2k_n/3$.}
+\medskip
+
+\begin{theorem}[both halves]\label{cu:thm:both}
+Assume (H$'$) for a class $\mathcal C$. As $k/V_0\to0$, every
+$\epsilon$-equilibrium in $\mathcal C$ with $\epsilon=o(u\cz)$ satisfies
+\[
+ \liminf_{H\to\infty}V_H,\ \limsup_{H\to\infty}V_H
+ =(1+o(1))\Bigl(\frac{2kV_0^2}3\Bigr)^{1/3},\qquad
+ 1-\frac\Pi\cz=(1+o(1))\,\frac32\Bigl(\frac{2k}{3V_0}\Bigr)^{1/3}.
+\]
+\end{theorem}
+
+\begin{proof}
+Take a sequence of such equilibria with $u=u_n\to0$ and drop the index $n$. For
+each $n$ let $H$ be any horizon so large that $\Pi_H\ge\Pi-u^2\cz$ and
+$aHu\ge1/u$. Write $m=m_H$, $r=r_H$ and
+$\xi=1-\Pi_H/\cz=(1-m)+r$. Theorem~\ref{cu:thm:eq} gives
+$\xi\le(\frac32+o(1))u$. The bound of
+Theorem~\ref{rc:thm:univ}(iii) at the horizon $H$ is
+\[
+ m^2\le1-\frac{V_H}{V_0}+\frac1{2aH},\qquad \frac1{2aH}=O(u^2).
+\]
+With $m\ge1-\xi$ it gives $V_H\le(3+o(1))V_*$, and with $z=V_H/V_*$ it gives
+$1-m\ge\frac12uz-O(u^2)$.
+
+Judge the same profile over the same horizon at the rent $s^2k$ with
+$s=u^{-1/2}$. Order flow, price and error do not change, the charge per
+unit traded becomes $s\vk$, and the loss share becomes
+$\xi_s=(1-m)+sr$. Since $1-m\ge-O(u^2)$ and $r\ge0$,
+$-O(u^2)\le\xi_s\le2u^{1/2}$ for small $u$. Also $s^2k/V_0=O(u^2)\to0$, and
+the condition on the horizon holds for the larger rent. So (H$'$)
+applies and gives $V_H\xi_s^2\ge(1-o(1))2s^2k/3$. The right side is of order
+$u^2V_0$, so $|\xi_s|$ is at least of order $u$, and hence $\xi_s>0$. Taking roots,
+\[
+ \sqrt{V_H}\,\Bigl(r+\frac{1-m}s\Bigr)\ge(1-o(1))\sqrt{\frac{2k}3}.
+\]
+Here $(1-m)/s\le\xi/s=O(u^{3/2})$, while
+$\sqrt{2k/(3V_H)}\ge(3^{-1/2}-o(1))\sqrt{2k/(3V_*)}=(3^{-1/2}-o(1))u$. Hence
+$r\ge(1-o(1))\sqrt{2k/(3V_H)}=(1-o(1))uz^{-1/2}$, and
+\[
+ \tfrac32+o(1)\ \ge\ \frac\xi u\ \ge\ \tfrac12z+(1-o(1))z^{-1/2}-O(u).
+\]
+The function $\frac12z+z^{-1/2}$ is strictly convex on $(0,\infty)$ and has its
+minimum $\frac32$ only at $z=1$. Hence $z\to1$ and $\xi/u\to\frac32$. The
+horizon was arbitrary among the large ones. Choosing it close to the
+lower limit of $V_H$, to the upper limit of $V_H$, or to the lower limit of
+$\Pi_H$ gives the three claims.
+\end{proof}
+
+Theorem~\ref{ck:thm:H} proves (H$'$) for the class of all centred profiles, so
+the conclusion holds for every centred $\epsilon$-equilibrium. For the class
+of all profiles that theorem has the constant $k/6$ in place of $2k/3$, and
+(H$'$) itself is open. Theorem~\ref{cu:thm:both} shows that
+(H$'$) in this form, without a term for the mean reversion, is enough:
+changing the charge on paper separates the rent from the lost revenue. No
+statement here says that an equilibrium exists, and this is open. Centred
+$\epsilon$-equilibria with $\epsilon=o(u\cz)$ exist by Theorem~\ref{dx:thm:main}, so the
+conclusion for them is not empty.
+
+\subsection{Numerical checks}\label{cu:sec:num}
+
+\begin{numresult}[bound and filter]\label{cu:num:check}
+All values are floating point. (a) The right side of
+\eqref{cu:eq:bound} at $L^2=3V_*$, by quadrature:
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$u$ & $k/V_0$ & $F_c(k/3)/\cz$ & bound \eqref{cu:eq:bound} & ratio of losses & $\bar vL^2/V_*$\\
+\midrule
+0.4 & $9.6\times10^{-2}$ & 0.464758 & 0.328568 & 1.25445 & 0.9224\\
+0.2 & $1.2\times10^{-2}$ & 0.715542 & 0.681998 & 1.11792 & 0.9606\\
+0.1 & $1.5\times10^{-3}$ & 0.853815 & 0.845482 & 1.05700 & 0.9801\\
+0.05 & $1.9\times10^{-4}$ & 0.925945 & 0.923868 & 1.02805 & 0.9900\\
+0.025 & $2.3\times10^{-5}$ & 0.962735 & 0.962217 & 1.01392 & 0.9950\\
+0.01 & $1.5\times10^{-6}$ & 0.985038 & 0.984955 & 1.00554 & 0.9980\\
+0.001 & $1.5\times10^{-9}$ & 0.998500 & 0.998500 & 1.00055 & 0.9998\\
+\bottomrule
+\end{tabular}
+\end{center}
+(b) The exact Bayes filter of the discrete-time version of
+\eqref{cu:eq:y} on a lattice, $L=1$, $M=10$, one path of length $200$ per
+row, steps $2\times10^{-4}$ and $4\times10^{-4}$ on the same noise and linear
+extrapolation in the step, block standard errors of the extrapolated values in parentheses, all in units of $a^2v$:
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$u$ & $k/V_0$ & $\E\hat\varphi^2$ & $\E I$ & $\E(I+\hat\varphi^2)$ & $\E\hat\varphi\hat y$\\
+\midrule
+0.4 & $9.6\times10^{-2}$ & $0.27\,(0.03)$ & $0.82\,(0.09)$ & $1.09\,(0.12)$ & $0.26\,(0.03)$\\
+0.2 & $1.2\times10^{-2}$ & $0.29\,(0.06)$ & $0.55\,(0.10)$ & $0.85\,(0.16)$ & $0.25\,(0.05)$\\
+0.1 & $1.5\times10^{-3}$ & $0.38\,(0.06)$ & $0.58\,(0.10)$ & $0.96\,(0.16)$ & $0.31\,(0.05)$\\
+0.05 & $1.9\times10^{-4}$ & $0.36\,(0.09)$ & $0.50\,(0.12)$ & $0.86\,(0.21)$ & $0.28\,(0.07)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In (a) the ratio of losses, $(1-{}$bound$)/(1-F_c(k/3)/\cz)$, tends to $1$
+at the rate $O(u)$, as in Theorem~\ref{cu:thm:main}(b). In (b)
+the expected stationary form of Lemma~\ref{cu:lem:ent}, an identity,
+predicts $1$ in the fifth column, and the lemma itself at most $1$. The step correction
+matters at small $u$, where the discretisation error in $\E I$ is comparable
+with $a^2v$. The error in the fifth column is the sum of the errors of its two
+terms. The runs test the lemma and not the limit $M\to\infty$, which is
+covered by the proof.
+\end{numresult}
+\par\endgroup

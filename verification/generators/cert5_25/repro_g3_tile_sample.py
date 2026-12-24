@@ -63,6 +63,9 @@ Usage
   python3 -B repro_g3_tile_sample.py --tiles all --workers 6   # all 800: about 63 CPU-hours
 """
 import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
+import sys
 sys.dont_write_bytecode = True
 
 import argparse

@@ -20,9 +20,10 @@ order flow is one record; a later noisy observation of the fundamental
 (a \emph{mark}) is another. This chapter asks how much of an informed
 trader's rent each record can remove, and how the answer depends on
 when the mark is taken. The answer has three parts. A charge computed
-from order flow alone removes nothing in the long run, because some
-profitable strategies generate order flow with exactly the law of the
-recommended one. A mark taken at a known date removes nothing either,
+from order flow alone cannot bring the long-run rent below $G(v)$, the
+gain of the best strategy whose order flow has exactly the law of the
+recommended one; an explicit charge of this kind, if the cap is large
+enough, attains $G(v)$. A mark taken at a known date does not lower this limit,
 because the trader can return to the recommended behaviour shortly
 before that date and the evidence in the mark decays exponentially in
 the length of the return. What remains is a problem about marks taken
@@ -36,7 +37,8 @@ are kept separate.
 
 \VTsection{Setting}\label{sec:timing:setting}
 
-\paragraph{Definition 5.1 (market).}
+\refstepcounter{theorem}\label{vt:st:1}%
+\paragraph{Definition \thetheorem (market).}
 Fix $a,\Sigma,\sigma,T,k,\tau>0$, $f\ge0$ and a horizon $H>0$; here
 $\sigma=\sigma_z$ is the volatility of noise trading. On a filtered
 probability space carrying independent standard Brownian motions
@@ -62,11 +64,13 @@ $u\in(0,\Sigma/(2a))$ put
  b_u=\frac{\sigma^2l_u}{u},\qquad
  J(u)=\sigma^2l_u-\frac{\sigma^4l_u^2}{2Tu}-kT .
 \]
-Thus $J(u)=\sigma\sqrt{A(u)}-\sigma^2A(u)/(2Tu)-kT$ is the stationary
-profit rate of Chapter~\ref{sec:cap} at capacity $T$ and error
-variance $u$.
+Thus $J(u)=\sigma\sqrt{A(u)}-\sigma^2A(u)/(2Tu)-kT$. This is the
+stationary profit rate at capacity $T$ when the strategy keeps the error
+variance at $u$ (Lemma~\ref{vt:st:8} with a constant gain $l_u$ and
+$v_0=u$).
 
-\paragraph{Definition 5.2 (posted price, payoff, recommended strategy).}
+\refstepcounter{theorem}\label{vt:st:2}%
+\paragraph{Definition \thetheorem (posted price, payoff, recommended strategy).}
 A \emph{gain schedule} is a measurable $l:[0,H]\to[0,L]$. It defines
 the posted price $p$ and the variance path $V$ by
 \[
@@ -81,7 +85,8 @@ The payoff of an admissible $x$ is
 When $V_t>0$ on $[0,H]$, the \emph{recommended strategy} is
 $x^0_t=\sigma^2l_tV_t^{-1}(\mu_t-p_t)$.
 
-\paragraph{Lemma 5.3 (shape of $J$).}
+\refstepcounter{theorem}\label{vt:st:3}%
+\paragraph{Lemma \thetheorem (shape of $J$).}
 $J$ is differentiable on $(0,\Sigma/(2a))$ with
 \[
  J'(u)=-\frac{a}{l_u}+\frac{\sigma^2\Sigma}{2Tu^2},
@@ -114,12 +119,14 @@ $\Sigma=\sigma^2l_w^2+2aw$ and $\sigma^2/w=b_w/l_w$,
 Multiplying by $Tl_w/a$ gives \eqref{eq:vt:foc}.
 \end{proof}
 
-\paragraph{Assumption 5.4 (standing).}
+\refstepcounter{theorem}\label{vt:st:4}%
+\paragraph{Assumption \thetheorem (standing).}
 The numbers $\underline v,v_0,v,L$ satisfy
 $0<\underline v<v_0<v<w$, $b_v<T$, $J(v)>f$ and $L\ge l_{v_0}$. Since
 $l_u$ is strictly decreasing, $L\ge l_{v_0}>l_v>l_w$.
 
-\paragraph{Definition 5.5 (mechanisms with a terminal mark and the
+\refstepcounter{theorem}\label{vt:st:5}%
+\paragraph{Definition \thetheorem (mechanisms with a terminal mark and the
 rent).}
 The terminal mark is $Y_H=\mu_H+\tau\zeta$. For $C,z\ge0$ a mechanism
 $(l,F_{\mathrm{flow}},F_{\mathrm{mark}})$ belongs to
@@ -154,10 +161,11 @@ Let $m$ be the reference filter with the gain of the maximiser,
  h=\frac{b_w^2}{4aT}.
 \]
 
-\paragraph{Theorem 5.6 (public charge identity).}
+\refstepcounter{theorem}\label{vt:st:6}%
+\paragraph{Theorem \thetheorem (public charge identity).}
 Let $p$ be any $\mathcal F^Q$-adapted process with
 $\mathbb E\int_0^Hp_t^2\,dt<\infty$, progressively measurable by the
-convention of Definition~5.1, and let $x$ be admissible. Then
+convention of Definition~\ref{vt:st:1}, and let $x$ be admissible. Then
 almost surely
 \begin{multline}\label{eq:vt:charge}
  \int_0^H\Bigl[x_t(\mu_t-p_t)-\frac{x_t^2}{2T}-kT\Bigr]dt
@@ -222,8 +230,9 @@ and using $\mathbb Ey_0^2=\mathbb E\mu_0^2=v_0$ gives
 \eqref{eq:vt:chargeE}.
 \end{proof}
 
-\paragraph{Proposition 5.7 (constant gain: the flow charge).}
-Let Assumption~5.4 hold, so that $l_v>l_w$. Let $l_t\equiv l_v$ and
+\refstepcounter{theorem}\label{vt:st:7}%
+\paragraph{Proposition \thetheorem (constant gain: the flow charge).}
+Let Assumption~\ref{vt:st:4} hold, so that $l_v>l_w$. Let $l_t\equiv l_v$ and
 $dU_t=-aU_t\,dt+dQ_t$, $U_0=0$. Then
 $p=l_vU$, $m=l_wU$, and for every admissible $x$, almost surely,
 \begin{equation}\label{eq:vt:BH}
@@ -261,7 +270,8 @@ $\mathbb EB_H^+=\tfrac12\mathbb E|B_H|\le\tfrac12
 \VTsection{Outer rigidity of the recommended payoff}
 \label{sec:timing:rigidity}
 
-\paragraph{Lemma 5.8 (invisible filters).}
+\refstepcounter{theorem}\label{vt:st:8}%
+\paragraph{Lemma \thetheorem (invisible filters).}
 Let $\tilde l:[0,H]\to[0,L]$ be measurable and let $\tilde W$ solve
 $\dot{\tilde W}_t=A(\tilde W_t)-\sigma^2\tilde l_t^2$,
 $\tilde W_0=v_0$, with $\inf_{t\le H}\tilde W_t>0$. Let
@@ -287,8 +297,7 @@ $\mathbb E_0[\mu_t\mid\mathcal F^Q_t]$, and
 $\Pi(x^0;l)=\int_0^H\pi^0_t\,dt$ with
 $\pi^0_t=\sigma^2l_t-\sigma^4l_t^2/(2TV_t)-kT$.
 Part (2) is the inconspicuous-trading property of \citet{kyle1985} and
-\citet{back1992}, in the form of the order-flow stealth theorem of
-Chapter~\ref{sec:cap}; it is restated here for a filter gain $\tilde l$
+\citet{back1992}, stated and proved here for a filter gain $\tilde l$
 that need not be the posted one.
 
 \begin{proof}
@@ -304,7 +313,7 @@ $d\tilde m_t=-(a+\tilde l_t\alpha_t)\tilde m_t\,dt
 $Q=\tilde Q-\int\alpha\tilde m$, is adapted to the filtration of
 $\tilde Q$. The two filtrations coincide; here and in (2) the
 filtrations are the completed right-continuous ones of
-Definition~5.1, for which the Kalman--Bucy theorem and the Brownian
+Definition~\ref{vt:st:1}, for which the Kalman--Bucy theorem and the Brownian
 property of the innovation are stated. The pair $(\mu,\tilde Q)$ is
 a linear Gaussian signal and observation with bounded deterministic
 coefficients, so the Kalman--Bucy theorem (\citealp[Chapter~10]{liptsershiryaev2001}) applies: the conditional law is Gaussian with mean
@@ -337,7 +346,8 @@ The last statement is the case $\tilde l=l$, $\tilde W=V$,
 $\tilde m=p$.
 \end{proof}
 
-\paragraph{Theorem 5.9 (deficit identity and coercivity).}
+\refstepcounter{theorem}\label{vt:st:9}%
+\paragraph{Theorem \thetheorem (deficit identity and coercivity).}
 Let $l$ be a gain schedule with $\underline v\le V_t\le v$. For almost
 every $t\in[0,H]$,
 \begin{multline}\label{eq:vt:deficit}
@@ -388,15 +398,16 @@ Substituting, the coefficient of $(v-V_t)$ is
  =\frac{\sigma^2\Sigma}{2Tv^2}-\frac{a}{l_v}=J'(v),
 \]
 which proves \eqref{eq:vt:deficit}. Now integrate over $[0,H]$ and use
-Lemma~5.8 for $\Pi(x^0;l)=\int_0^H\pi^0_tdt$. The function $V$ is
+Lemma~\ref{vt:st:8} for $\Pi(x^0;l)=\int_0^H\pi^0_tdt$. The function $V$ is
 absolutely continuous, so
 $\int_0^H\dot V_tdt=V_H-v_0\ge\underline v-v_0$; since $b_v<T$ the
 third term integrates to at least $-K_0(v)$. The last term is
-nonnegative. By Lemma~5.3, $J'(v)>0$, and $v-V_t\ge0$. This gives
+nonnegative. By Lemma~\ref{vt:st:3}, $J'(v)>0$, and $v-V_t\ge0$. This gives
 \eqref{eq:vt:coercive}.
 \end{proof}
 
-\paragraph{Corollary 5.10 (constant gain).}
+\refstepcounter{theorem}\label{vt:st:10}%
+\paragraph{Corollary \thetheorem (constant gain).}
 For $l\equiv l_v$, $V_t=v+(v_0-v)e^{-2at}\in[v_0,v)$ and
 \[
  HJ(v)-\Pi(x^0;l_v)=\frac{\sigma^4l_v^2}{4aTv}\log\frac{V_H}{v_0}
@@ -405,7 +416,7 @@ For $l\equiv l_v$, $V_t=v+(v_0-v)e^{-2at}\in[v_0,v)$ and
 
 \begin{proof}
 The Riccati equation reads $\dot V_t=2a(v-V_t)$, which gives $V_t$.
-By Lemma~5.8,
+By Lemma~\ref{vt:st:8},
 $J(v)-\pi^0_t=\frac{\sigma^4l_v^2}{2T}(V_t^{-1}-v^{-1})
 =\frac{\sigma^4l_v^2}{2Tv}\cdot\frac{v-V_t}{V_t}
 =\frac{\sigma^4l_v^2}{4aTv}\cdot\frac{d}{dt}\log V_t$.
@@ -415,16 +426,18 @@ Integrate over $[0,H]$ and use $V_H<v$.
 \VTsection{Terminal marks: the splice and the limit law}
 \label{sec:timing:terminal}
 
-\paragraph{Definition 5.11 (the splice).}
+\refstepcounter{theorem}\label{vt:st:11}%
+\paragraph{Definition \thetheorem (the splice).}
 Fix a gain schedule $l$ with $\underline v\le V_t\le v$ and $D\in(0,H)$.
 Put $t_s=H-D$, $\tilde l_t=l_w$ for $t\le t_s$ and $\tilde l_t=l_t$
 for $t>t_s$. Let $W$ and $m^s$ be the variance and filter of
-Lemma~5.8 for $\tilde l$, and
+Lemma~\ref{vt:st:8} for $\tilde l$, and
 $x^s_t=\sigma^2\tilde l_tW_t^{-1}(\mu_t-m^s_t)$. The trader earns at
 the maximiser's rate until $t_s$ and adopts the posted gain for the
 last $D$ units of time, without resetting the private filter.
 
-\paragraph{Lemma 5.12 (properties of the splice).}
+\refstepcounter{theorem}\label{vt:st:12}%
+\paragraph{Lemma \thetheorem (properties of the splice).}
 Let $t_0(v)=\frac1{2a}\log\frac{w-v_0}{w-v}$ and assume $H-D\ge t_0(v)$.
 Then:
 \begin{enumerate}
@@ -434,7 +447,7 @@ Then:
  0\le W_t-V_t\le(w-\underline v)e^{-2a(t-t_s)} .
  \]
  In particular $W_t\ge\min\{v_0,\underline v\}=\underline v>0$ on
- $[0,H]$, so Lemma~5.8 applies to $x^s$.
+ $[0,H]$, so Lemma~\ref{vt:st:8} applies to $x^s$.
 \item Under $x^s$, $Q/\sigma$ is an $\mathcal F^Q$-Brownian motion on
  $[0,H]$; the law of $Q_{[0,H]}$ is the same under $x^s$ and $x^0$.
 \item $m^s_t-p_t=(m^s_{t_s}-p_{t_s})e^{-a(t-t_s)}$ on $[t_s,H]$ and
@@ -456,7 +469,7 @@ $\underline v\le V_{t_s}\le v$ and $W_{t_s}<w$. Hence
 $0\le W_{t_s}-V_{t_s}\le w-\underline v$, and $W_t\ge V_t\ge
 \underline v$ on $[t_s,H]$.
 
-(2) Lemma~5.8(2) for $\tilde l$ and for $l$: under either strategy
+(2) Lemma~\ref{vt:st:8}(2) for $\tilde l$ and for $l$: under either strategy
 $Q/\sigma$ is a Brownian motion on $[0,H]$, and a continuous process
 that is a Brownian motion in its own filtration has Wiener law.
 
@@ -468,7 +481,7 @@ $\mathbb E_s(m^s_{t_s}-p_{t_s})^2=\sigma^2\int_0^{t_s}
 e^{-2a(t_s-r)}(l_w-l_r)^2dr\le\sigma^2L^2/(2a)$, because
 $0\le l_r\le L$ and $0<l_w\le L$.
 
-(4) By Lemma~5.8(3) the expected profit rate of $x^s$ against the
+(4) By Lemma~\ref{vt:st:8}(3) the expected profit rate of $x^s$ against the
 posted price is
 $\sigma^2\tilde l_t-\sigma^4\tilde l_t^2/(2TW_t)-kT$. On $[0,t_s]$
 this equals $J(w)-\frac{\sigma^4l_w^2}{2Tw}\cdot\frac{w-W_t}{W_t}
@@ -479,8 +492,9 @@ $-\sigma^4L^2/(2T\underline v)-kT$ since $l_t\ge0$, $l_t\le L$ and
 $W_t\ge\underline v$.
 \end{proof}
 
-\paragraph{Lemma 5.13 (evidence in a terminal mark).}
-Under the hypotheses of Lemma~5.12, let $P_s$ and $P_0$ be the laws of
+\refstepcounter{theorem}\label{vt:st:13}%
+\paragraph{Lemma \thetheorem (evidence in a terminal mark).}
+Under the hypotheses of Lemma~\ref{vt:st:12}, let $P_s$ and $P_0$ be the laws of
 $(Q_{[0,H]},Y_H)$ under $x^s$ and $x^0$. Then
 \[
  \operatorname{TV}(P_s,P_0)\le C_{\mathrm{TV}}\,e^{-aD},\qquad
@@ -489,10 +503,10 @@ $(Q_{[0,H]},Y_H)$ under $x^s$ and $x^0$. Then
 \]
 
 \begin{proof}
-By Lemma~5.8(1) and the independence of $\zeta$, conditionally on
+By Lemma~\ref{vt:st:8}(1) and the independence of $\zeta$, conditionally on
 $Q_{[0,H]}$ the mark is $N(p_H,V_H+\tau^2)$ under $x^0$ and
 $N(m^s_H,W_H+\tau^2)$ under $x^s$. The two laws of $Q_{[0,H]}$
-coincide by Lemma~5.12(2), so the chain rule for relative entropy and
+coincide by Lemma~\ref{vt:st:12}(2), so the chain rule for relative entropy and
 the Gaussian formula give, with
 $u=(W_H-V_H)/(V_H+\tau^2)\ge0$,
 \[
@@ -500,7 +514,7 @@ $u=(W_H-V_H)/(V_H+\tau^2)\ge0$,
  u-\log(1+u)+\frac{(m^s_H-p_H)^2}{V_H+\tau^2}\Bigr].
 \]
 For $u\ge0$, $u-\log(1+u)\le u^2/2$, and $V_H+\tau^2\ge\tau^2$. By
-Lemma~5.12(1) and (3),
+Lemma~\ref{vt:st:12}(1) and (3),
 \[
  \operatorname{KL}(P_s\Vert P_0)\le
  \frac{(w-\underline v)^2}{4\tau^4}e^{-4aD}
@@ -511,8 +525,9 @@ Pinsker's inequality $\operatorname{TV}\le(\operatorname{KL}/2)^{1/2}$
 completes the proof.
 \end{proof}
 
-\paragraph{Theorem 5.14 (terminal marks do not reduce the long-run rent).}
-Let Assumption~5.4 hold and $z\ge0$.
+\refstepcounter{theorem}\label{vt:st:14}%
+\paragraph{Theorem \thetheorem (terminal marks do not reduce the long-run rent).}
+Let Assumption~\ref{vt:st:4} hold and $z\ge0$.
 \begin{enumerate}
 \item \emph{Lower bound.} For every $C\ge0$ and every $D\in(0,H)$ with
  $H-D\ge t_0(v)$,
@@ -539,10 +554,20 @@ Let Assumption~5.4 hold and $z\ge0$.
  $C\ge\max_{v\in I}C_{\mathrm{flow}}(v)$.
 \end{enumerate}
 
+In words: a mark whose date is known adds nothing in the long run,
+however large the sanction attached to it, as long as that sanction is
+fixed per unit of time. The trader deviates until shortly before the date
+and then returns to the recommended filter. The order flow keeps the
+recommended law all the time, and what the mark still shows of the
+deviation fades exponentially in the length of the return. The return
+costs a few units of time out of a long horizon. The theorem does not
+cover a date that the trader does not know, nor a sanction that grows
+exponentially with the length of the return.
+
 \begin{proof}
 (1) If $\mathcal M_H(v,C,z)$ is empty the infimum is $+\infty$. Fix a
 mechanism in the class. The supremum over $x$ is at least the value at
-$x^s$, so the bracket in Definition~5.5 is at least
+$x^s$, so the bracket in Definition~\ref{vt:st:5} is at least
 \[
  \Pi(x^s;l)-\Pi(x^0;l)
  -\bigl(\mathbb E_sF_{\mathrm{flow}}-\mathbb E_0F_{\mathrm{flow}}\bigr)
@@ -550,27 +575,27 @@ $x^s$, so the bracket in Definition~5.5 is at least
 \]
 The flow term vanishes: $F_{\mathrm{flow}}$ is a function of
 $Q_{[0,H]}$, whose law is the same under $x^s$ and $x^0$
-(Lemma~5.12(2)). The mark term is at most
+(Lemma~\ref{vt:st:12}(2)). The mark term is at most
 $Hz\operatorname{TV}(P_s,P_0)\le HzC_{\mathrm{TV}}e^{-aD}$, because
 $0\le F_{\mathrm{mark}}\le Hz$ is a function of $(Q_{[0,H]},Y_H)$
-(Lemma~5.13). By Lemma~5.12(4) and \eqref{eq:vt:coercive},
+(Lemma~\ref{vt:st:13}). By Lemma~\ref{vt:st:12}(4) and \eqref{eq:vt:coercive},
 $\Pi(x^s;l)-\Pi(x^0;l)\ge(H-D)J(w)-K_w-DC_{\mathrm{loss}}
 -HJ(v)-K_0(v)$. Dividing by $H$ and taking the infimum over
 mechanisms gives \eqref{eq:vt:lower}.
 
 (2) Consider $l\equiv l_v$, $F_{\mathrm{flow}}=B_H^+$,
 $F_{\mathrm{mark}}=0$. The schedule is admissible: $l_v\le L$ and
-$V_t\in[v_0,v)\subset[\underline v,v]$ by Corollary~5.10. By
+$V_t\in[v_0,v)\subset[\underline v,v]$ by Corollary~\ref{vt:st:10}. By
 \eqref{eq:vt:BH}, $B_H$ is a measurable function of $Q_{[0,H]}$, and
-$0\le B_H^+\le C_{\mathrm{flow}}(v)H\le CH$ by Proposition~5.7(i).
+$0\le B_H^+\le C_{\mathrm{flow}}(v)H\le CH$ by Proposition~\ref{vt:st:7}(i).
 Under $x^0$, $Q/\sigma$ is an $\mathcal F^Q$-Brownian motion
-(Lemma~5.8) and $U$ is $\mathcal F^Q$-adapted, so
-Proposition~5.7(iii) and Corollary~5.10 give
+(Lemma~\ref{vt:st:8}) and $U$ is $\mathcal F^Q$-adapted, so
+Proposition~\ref{vt:st:7}(iii) and Corollary~\ref{vt:st:10} give
 \[
  \Pi(x^0;l_v)-\mathbb E_0B_H^+\ge HJ(v)-K_v-\beta_v\sqrt H .
 \]
 The right-hand side is at least $fH$ by hypothesis, so the mechanism
-lies in $\mathcal M_H(v,C,z)$. By Proposition~5.7(ii),
+lies in $\mathcal M_H(v,C,z)$. By Proposition~\ref{vt:st:7}(ii),
 $\sup_x(\Pi(x;l_v)-\mathbb E_xB_H^+)\le HJ(w)+hv_0$. Subtracting and
 dividing by $H$ gives \eqref{eq:vt:upper}.
 
@@ -583,11 +608,12 @@ continuous functions of $v$ on $I$ and the threshold on $H$ in (2) is
 bounded on $I$ because $\min_I(J-f)>0$.
 \end{proof}
 
-\paragraph{Corollary 5.15 (the mark budget grows exponentially in the
+\refstepcounter{theorem}\label{vt:st:15}%
+\paragraph{Corollary \thetheorem (the mark budget grows exponentially in the
 lag).}
-Under Assumption~5.4, suppose a mechanism in $\mathcal M_H(v,C,z)$
+Under Assumption~\ref{vt:st:4}, suppose a mechanism in $\mathcal M_H(v,C,z)$
 leaves rent at most $\varepsilon H$, meaning that the bracket in
-Definition~5.5 is at most $\varepsilon H$. Then for every $D\in(0,H)$
+Definition~\ref{vt:st:5} is at most $\varepsilon H$. Then for every $D\in(0,H)$
 with $H-D\ge t_0(v)$,
 \[
  z\ge\frac{e^{aD}}{C_{\mathrm{TV}}}\Bigl[G(v)-\varepsilon
@@ -595,18 +621,19 @@ with $H-D\ge t_0(v)$,
 \]
 
 \begin{proof}
-The proof of Theorem~5.14(1) bounds the bracket of each mechanism in
+The proof of Theorem~\ref{vt:st:14}(1) bounds the bracket of each mechanism in
 the class from below by $H$ times the right-hand side of
 \eqref{eq:vt:lower}. Rearranging gives the claim.
 \end{proof}
 
-\paragraph{Remark 5.16 (reading and scope).}
+\refstepcounter{theorem}\label{vt:st:16}%
+\paragraph{Remark \thetheorem (reading and scope).}
 A trader who stops exploiting $D$ units of time before a known audit
 date forgoes a fraction $D/H$ of the gain, while the evidence left in
 the mark is of order $e^{-aD}$. A sanction that deters must therefore
-have size of order $e^{aD}$ times the gain. This is a necessary
+have size at least of order $e^{aD}$ times the gain. This is a necessary
 condition; no sufficient funded sanction is constructed here.
-Theorem~5.14 is proved for deterministic gain schedules (see Theorem~\ref{sa:thm:adapted} for adapted step schedules), Gaussian
+Theorem~\ref{vt:st:14} is proved for deterministic gain schedules (see Theorem~\ref{sa:thm:adapted} for adapted step schedules), Gaussian
 priors, a Gaussian mark with noise independent of every strategy, and
 an additive split of the sanction. If the split is dropped and the
 sanction is any measurable function $F$ of $(Q_{[0,H]},Y_H)$ with
@@ -614,21 +641,22 @@ $0\le F\le H(C+z)$, the flow budget can be spent on the mark and the
 lower bound \eqref{eq:vt:lower} acquires the term
 $-(C+z)\,C_{\mathrm{TV}}e^{-aD}$ in place of
 $-z\,C_{\mathrm{TV}}e^{-aD}$, by the same proof; the limit in
-Theorem~5.14(3) is unchanged. Two related directions lie outside the
-scope of this chapter. First, for publicly observable gain schedules
+Theorem~\ref{vt:st:14}(3) is unchanged.
+
+Two related cases are treated in the appendices. First, for publicly observable gain schedules
 $l_t$ adapted to $\mathcal F^Q$ that keep $\underline v\le V_t\le v$
-almost surely, the upper bound of Theorem~5.14(2) uses only the constant
+almost surely, the upper bound of Theorem~\ref{vt:st:14}(2) uses only the constant
 schedule $l\equiv l_v$ and the lower bound carries over, with the same constants, when the schedule is piecewise
 constant in time and the bound $\underline v\le V_t\le v$ holds on
 every path (Theorem~\ref{sa:thm:adapted}); for schedules that vary
 continuously in time the extension requires strong solutions of a
-path-dependent closed loop and is not proved (whereas the pathwise cap of Proposition~5.7(i) uses constant
-$l_v$ and does not hold for arbitrary time-varying gains). Second, when the terminal mark is replaced by a mark at a secret date
+path-dependent closed loop and is not proved. (The pathwise cap of Proposition~\ref{vt:st:7}(i) uses the constant gain
+$l_v$ and does not hold for arbitrary time-varying gains.) Second, when the terminal mark is replaced by a mark at a secret date
 $S\sim\mathrm{Unif}(0,H)$ under the strictly additive split budget
 $F=F_{\mathrm{flow}}+F_{\mathrm{mark}}$ with
-$C\ge\max_IC_{\mathrm{flow}}$, the conclusion of Theorem~5.14(3)
+$C\ge\max_IC_{\mathrm{flow}}$, the conclusion of Theorem~\ref{vt:st:14}(3)
 changes: the mark has a positive first-order value. With $R_H(v,z)$ the
-rent of Definition~5.5 for the record $(Q_{[0,H]},S,Y_S)$,
+rent of Definition~\ref{vt:st:5} for the record $(Q_{[0,H]},S,Y_S)$,
 \[
  \lim_{z\downarrow0}\ \limsup_{H\to\infty}\ \sup_{v\in I}
  \Bigl|\frac{G(v)-R_H(v,z)}{z}-M(v)\Bigr|=0 ,
@@ -636,7 +664,7 @@ rent of Definition~5.5 for the record $(Q_{[0,H]},S,Y_S)$,
 where $M(v)$ is the expected total variation distance between the
 stationary two-sided smoother laws of the mark under $x^w$ and under
 $x^0$ (Theorem~\ref{ha:thm:unif} of Appendix~\ref{app:supplement},
-proved there for deterministic gain schedules under Assumption~5.4 on a
+proved there for deterministic gain schedules under Assumption~\ref{vt:st:4} on a
 compact interval $I$; $M(0.20)=0.2557$ at the benchmark with
 $\tau=0.10$). The limit in $H$ is taken first. The statement gives the
 slope at $z=0$ and no bound at a fixed positive $z$. Once the
@@ -646,7 +674,8 @@ reserve $C_{\mathrm{flow}}(v)$ for order flow alone and multi-pole or
 nonlinear deviations compete directly, leading to the single-bond
 minimax problem of the next section.
 
-\paragraph{Remark 5.17 (benchmark values).}
+\refstepcounter{theorem}\label{vt:st:17}%
+\paragraph{Remark \thetheorem (benchmark values).}
 At the benchmark calibration $a=0.3$, $\Sigma=\sigma=1$, $k=0.05$,
 $f=0.20$, $v_0=0.160384346142429$ (the lower root of $J=f$ at
 $T=7.50667866457336$), one has $w=0.436726246587029$,
@@ -662,8 +691,9 @@ illustrate the theorem and are not interval certificates.
 \VTsection{The unrestricted single-bond minimax problem}
 \label{sec:timing:bond}
 
-\paragraph{Definition 5.18 (single bond with a secret audit date).}
-Fix $v$ as in Assumption~5.4 and the constant gain $l\equiv l_v$. Let
+\refstepcounter{theorem}\label{vt:st:18}%
+\paragraph{Definition \thetheorem (single bond with a secret audit date).}
+Fix $v$ as in Assumption~\ref{vt:st:4} and the constant gain $l\equiv l_v$. Let
 $S$ be uniform on $(0,H)$, independent of everything else and
 unobserved by the trader, and let the audit record be
 $\mathcal A=(Q_{[0,H]},S,Y_S)$ with $Y_S=\mu_S+\tau\zeta$. For
@@ -681,8 +711,9 @@ probability vector $\lambda$ on finitely many admissible strategies
 $x^1,\dots,x^n$ write $P^{\mathcal A}_\lambda=\sum_i\lambda_iP^{\mathcal
 A}_{x^i}$ for the mixture of the laws of the audit record.
 
-\paragraph{Proposition 5.19 (elementary structure).}
-Under Assumption~5.4:
+\refstepcounter{theorem}\label{vt:st:19}%
+\paragraph{Proposition \thetheorem (elementary structure).}
+Under Assumption~\ref{vt:st:4}:
 \begin{enumerate}
 \item $0\le R^{\mathrm{sb}}_H(v,C)\le\sup_xg_H(x)\le
  G(v)+C_{\mathrm{flow}}(v)+(hv_0+K_v)/H$;
@@ -695,9 +726,9 @@ Under Assumption~5.4:
 \begin{proof}
 (1) Taking $x=x^0$ in the supremum gives $\Phi_H(F)\ge0$ for every $F$,
 and $F=0$ gives $R^{\mathrm{sb}}_H\le\sup_xg_H(x)$. By
-\eqref{eq:vt:chargeE} and Proposition~5.7(i),
+\eqref{eq:vt:chargeE} and Proposition~\ref{vt:st:7}(i),
 $\Pi(x;l_v)\le HJ(w)+hv_0+C_{\mathrm{flow}}(v)H$, and
-$\Pi(x^0;l_v)\ge HJ(v)-K_v$ by Corollary~5.10.
+$\Pi(x^0;l_v)\ge HJ(v)-K_v$ by Corollary~\ref{vt:st:10}.
 
 (2) Monotonicity holds because $\mathcal F_H(C)\subset\mathcal
 F_H(C')$ for $C\le C'$. For each admissible $x$ the map
@@ -712,40 +743,41 @@ convexity.
 
 (3) For $C=0$ the only bond is $F=0$ and
 $R^{\mathrm{sb}}_H(v,0)=\sup_xg_H(x)$. Let $x^w$ be the strategy of
-Lemma~5.8 with $\tilde l\equiv l_w$, for which
+Lemma~\ref{vt:st:8} with $\tilde l\equiv l_w$, for which
 $\tilde W_t=w+(v_0-w)e^{-2at}\ge v_0$. The computation in the proof of
-Lemma~5.12(4) with $t_s=H$ gives $\Pi(x^w;l_v)\ge HJ(w)-K_w$, and
+Lemma~\ref{vt:st:12}(4) with $t_s=H$ gives $\Pi(x^w;l_v)\ge HJ(w)-K_w$, and
 \eqref{eq:vt:coercive} gives $\Pi(x^0;l_v)\le HJ(v)+K_0(v)$. Hence
 $\sup_xg_H\ge G(v)-(K_0(v)+K_w)/H$.
 \end{proof}
 
 \paragraph{Theorem (limit, duality and the empty bond; proofs in
 Appendix~\ref{app:secret_audit}).}
-Under Assumption~5.4, for every $C\ge0$:
+Under Assumption~\ref{vt:st:4}, for every $C\ge0$:
 (i) $\mathfrak D_\infty(v,C)=\lim_{H\to\infty}\mathfrak D_H(v,C)$
 exists, is concave, nondecreasing and $1$-Lipschitz in $C$, and does
 not depend on $v_0$ (Theorem~\ref{ml:thm:limit},
 Corollary~\ref{ml:cor:prop});
 (ii) at every finite $H$ an optimal bond exists and the inequality
-\eqref{eq:vt:weak} of Theorem~5.20 below is an equality after the
+\eqref{eq:vt:weak} of Theorem~\ref{vt:st:20} below is an equality after the
 infimum over mixtures
 (Theorems~\ref{sa:thm:duality} and~\ref{sa:thm:saddle});
 (iii) $\mathfrak D_\infty(v,0)<0$, with $R^{\mathrm{sb}}_\infty(v,0)$ in
 closed form (Theorem~\ref{ml:thm:zero}), $\mathfrak D_\infty(v,C)>0$
 for $C>C_{\mathrm{flow}}(v)$ (Theorem~\ref{sa:thm:small}), and
-$\mathfrak D_\infty(v,C)\to G(v)$ exponentially fast as $C\to\infty$
+$\mathfrak D_\infty(v,C)\to G(v)$ at least at an exponential rate as $C\to\infty$
 (Corollary~\ref{sa:cor:trunc}).
 The one-sided rate of (i) holds with a constant that evaluates in
 floating point to about $1.1$ at the benchmark
 (Theorem~\ref{tk:thm:main}, Numerical result~\ref{tk:num:K}). No
 finite-horizon value of the single-bond problem has been computed, and
-Certificate~5.24 is not one, so no certificate of this chapter is
+Certificate~\ref{vt:st:24} is not one, so no certificate of this chapter is
 transferred to the limit by it (Remark~\ref{tk:rem:scope}).
 A bond with an all-or-nothing flow account and a test of one smoothed
 mark residual gives a lower bound for $\mathfrak D_\infty(v,C)$ for all
 parameters (Theorem~\ref{ob:thm:main}).
 
-\paragraph{Theorem 5.20 (shortfall plus detectability).}
+\refstepcounter{theorem}\label{vt:st:20}%
+\paragraph{Theorem \thetheorem (shortfall plus detectability).}
 For every $C\ge0$ and every finitely supported $\lambda$,
 \begin{equation}\label{eq:vt:weak}
  \mathfrak D_H(v,C)\le\sum_i\lambda_i\bigl(G(v)-g_H(x^i)\bigr)
@@ -773,7 +805,8 @@ and the total variation of the joint laws is the expected total
 variation of the conditional laws.
 \end{proof}
 
-\paragraph{Remark 5.21 (what the inequality does and does not give).}
+\refstepcounter{theorem}\label{vt:st:21}%
+\paragraph{Remark \thetheorem (what the inequality does and does not give).}
 Inequality \eqref{eq:vt:weak} is the weak half of a minimax relation:
 every deviation, or mixture of deviations, bounds the deterrence gain
 from above by its payoff shortfall relative to $G(v)$ plus $C$ times
@@ -790,19 +823,24 @@ the best response to it over all admissible strategies.
 \VTsection{Interval certificates at the benchmark calibration}
 \label{sec:timing:cert}
 
-The statements in this section are numerical. Each is the output of a
+The statements in this section are computer-assisted. Each is the output of a
 computation in outward-rounded interval arithmetic and is recorded with
 its exact scope. They are certificates and not theorems of this
-chapter: the analytic reductions that connect each computed enclosure
-to the objects of Definitions~5.5 and 5.18 are implemented in the
-generating programs and are not reproduced as proofs here. The
+chapter: each rests on the output of a program. The analytic reductions that
+connect the computed enclosures to the objects of Definitions~\ref{vt:st:5}
+and~\ref{vt:st:18} are proved after Certificate~\ref{vt:st:22} for its upper bound,
+and in Appendix~\ref{rq:ch} for Certificates~\ref{vt:st:23}, \ref{vt:st:24}
+and~\ref{vt:st:25}. The reduction of the three-pole lower bound in
+Certificate~\ref{vt:st:22} is implemented in the generating program and is not
+reproduced as a proof. The
 generating programs are distributed with this edition
-(Table~\ref{tab:vt:shipped}); Remark~5.26 states which of them have been
+(Table~\ref{tab:vt:shipped}); Remark~\ref{vt:st:26} states which of them have been
 rerun from the distributed copies and which rest on recorded runs.
-The benchmark calibration is that of Remark~5.17 with $\tau=0.10$,
+The benchmark calibration is that of Remark~\ref{vt:st:17} with $\tau=0.10$,
 $C=0.05$ and $I=[0.18,0.22]$.
 
-\paragraph{Certificate 5.22 (single-bond bracket).}
+\refstepcounter{theorem}\label{vt:st:22}%
+\paragraph{Certificate \thetheorem (single-bond bracket).}
 Combining the three-state upper enclosure below with the two-account
 lower enclosure of Certificate~\ref{ob:num:bench}
 (Appendix~\ref{app:secret_audit}) gives
@@ -814,21 +852,22 @@ lower enclosure of Certificate~\ref{ob:num:bench}
  \mathfrak D_H(v,0.05)\le0.0109828038513763 .
 \end{aligned}
 \end{equation}
-The upper bound is an instance of Theorem~5.20 at $v=0.22$ in the
+The upper bound is an instance of Theorem~\ref{vt:st:20} at $v=0.22$ in the
 stationary limit. The deviation is linear and Gaussian with invisible
 order flow: $x_t=c^\top(Z_t-\hat Z_t)$ for a three-dimensional state
 $Z$ whose first coordinate is $\mu$ and whose other coordinates are
 stable filters of $\mu$, with $\hat Z$ the conditional mean given
 $\mathcal F^Q$. Its filtering Riccati equation is enclosed by a
-Krawczyk interval Newton step, positive definiteness and stability are
+Krawczyk interval Newton step (the reduction is written out after the
+statement), positive definiteness and stability are
 verified by leading minors and the Routh--Hurwitz conditions, and the
 limiting detectability is enclosed by a monotone Riemann sum with
 $200{,}000$ panels at 80 decimal digits, giving the interval
 $[0.0109825604327477405,\ 0.0109828038513762754]$ for the right-hand
-side of \eqref{eq:vt:weak}. Within the same family, deviations with a
-two-dimensional state give the weaker enclosure
-$\mathfrak D\le0.0109924682367044$. An earlier explicit bond built from
-a smoothed three-pole detector with a cubic correction gives the
+side of \eqref{eq:vt:weak}. One deviation of the same family with a
+two-dimensional state gives the weaker enclosure
+$\mathfrak D\le0.0109924682367044$. A second explicit bond, built from
+a smoothed three-pole detector with a cubic correction, gives the
 certified lower bound $0.0048386700609468$ (ratio $2.27$). The larger
 lower bound $0.0073977$ in \eqref{eq:vt:bracket} (computed lower
 endpoint $0.007399624127$, ratio $1.485$) comes from the two-account
@@ -838,51 +877,174 @@ right-hand side in outward-rounded interval arithmetic, using a
 positive-term interval series with an explicit geometric remainder for
 $\operatorname{erf}$.
 
-\paragraph{Certificate 5.23 (a nonlinear deviation improves the upper
+\emph{From \eqref{eq:vt:weak} to the computed upper bound.} Here
+$\Sigma=\sigma=1$. The state is $Z=(\mu,\xi_1,\xi_2)$ with
+$d\xi_i=g_i(\mu-\xi_i)\,dt$, $\xi_i(0)=0$, and
+\[
+ (g_1,g_2)=(2.049553,\,4.391544),\qquad
+ c=(2.043184,\,-0.114606,\,0.144133)^\top .
+\]
+Write $dZ=FZ\,dt+e_1\,dW^\mu$ and let $P_t$ solve
+$\dot P=FP+PF^\top+e_1e_1^\top-Pcc^\top P$, $P_0=v_0e_1e_1^\top$. With
+$d\hat Z=F\hat Z\,dt+P_tc\,dQ$, $\hat Z_0=0$, and $x=c^\top(Z-\hat Z)$, the
+proof of Lemma~\ref{vt:st:8} applies word for word: $\hat Z$ is the
+conditional mean of $Z$ given $\mathcal F^Q$, $P_t$ is the conditional
+covariance and $Q$ is a Brownian motion. Hence
+$\mathbb E[x_t(\mu_t-p_t)]=e_1^\top P_tc$ and
+$\mathbb Ex_t^2=c^\top P_tc$. The solution $P_t$ exists for all $t$, because
+$0\le P_t\le\bar P_t$ with $\bar P$ the solution of the linear equation without
+the last term, which is bounded. The matrix $F$ is stable and $(F,e_1)$ is
+controllable, so $P_t$ converges exponentially to the positive definite
+stabilising solution $P$ of the algebraic equation, and
+\[
+ g_H(x)\to J_x-J(v),\qquad J_x=e_1^\top Pc-\frac{c^\top Pc}{2T}-kT .
+\]
+So the shortfall in \eqref{eq:vt:weak} tends to $J(w)-J_x$. For the last term
+put $L=e_1^\top Pc$ and $A=F-Pcc^\top$. In the stationary limit
+$\operatorname{Cov}(\mu_t,dQ_s)=k_x(t-s)\,ds$ with $k_x(r)=Le^{-ar}$ for
+$r>0$ and $k_x(-r)=c^\top e^{Ar}Pe_1$ for $r>0$. Under $x^0$ the kernel is
+$k_v(r)=l_ve^{-ar}$, $k_v(-r)=l_ve^{-(1/v-a)r}$. Since $Q$ is a Brownian motion
+under both strategies, the law of $Y_S$ given $(Q_{[0,H]},S)$ is Gaussian with
+mean $\int k(S-s)\,dQ_s$ and variance $V=1/(2a)+\tau^2-\Vert k\Vert_2^2$, up to
+errors that decay exponentially in the distance of $S$ from $0$ and $H$. By the
+last statement of Theorem~\ref{vt:st:20} the total variation tends to
+\[
+ \mathbb E\,\operatorname{TV}\bigl(N(D,V_x),N(0,V_v)\bigr),\qquad
+ D\sim N\bigl(0,\Vert k_x-k_v\Vert_2^2\bigr).
+\]
+This is the total variation distance of two centred Gaussian laws in the plane.
+Let $\lambda_1\ge\lambda_2$ be the eigenvalues of the first covariance relative to
+the second. Then $(1-\lambda_1)(1-\lambda_2)=-\Vert k_x-k_v\Vert_2^2/V_v<0$, so
+$\lambda_1>1>\lambda_2$, and $R=\log(\lambda_1\lambda_2)=\log(V_x/V_v)$ is positive
+here ($V_x\approx0.2471$, $V_v\approx0.1278$; the program verifies the sign). The
+distance equals
+$q(\lambda_1-1,1-\lambda_2)-q(1-\lambda_1^{-1},\lambda_2^{-1}-1)$, where
+\[
+ q(\alpha,\beta)=\frac2\pi\int_0^{\arctan\sqrt{\alpha/\beta}}
+ \exp\Bigl(-\frac{R}{2(\alpha\cos^2\theta-\beta\sin^2\theta)}\Bigr)d\theta .
+\]
+The integrand is decreasing in $\theta$, so left and right Riemann sums enclose
+the integral. The program encloses $P$, the three norms and these sums.
+
+\refstepcounter{theorem}\label{vt:st:23}%
+\paragraph{Certificate \thetheorem (a nonlinear deviation improves the upper
 bound).}
 Let $\mathrm{UB}(\epsilon)$ denote the right-hand side of
-\eqref{eq:vt:weak} for the deviation of Certificate~5.22 perturbed by
-a cubic, innovation-centred term of amplitude $\epsilon$ that is
-switched on and off periodically. For $\epsilon=2\times10^{-13}$ the
+\eqref{eq:vt:weak} for the deviation of Certificate~\ref{vt:st:22} perturbed by
+a bounded odd nonlinear function of the error of its linear filter, minus its linear
+projection, with amplitude $\epsilon$, switched on and off periodically. The exact
+definition is Definition~\ref{r23:def}. Then
+\begin{gather*}
+ \frac{\mathrm{UB}(\epsilon)-\mathrm{UB}(0)}\epsilon\le-2.20\times10^{-4}
+ \quad(1.5\times10^{-13}\le\epsilon\le2.5\times10^{-13}),\\
+ \mathrm{UB}(2\times10^{-13})-\mathrm{UB}(0)\le-4.4\times10^{-17} .
+\end{gather*}
+This is Corollary~\ref{r23:n:num}. It takes as given the output of two programs in
+interval arithmetic, one for the slope at $\epsilon=0$ and one for the constants of the
+remainder in Theorem~\ref{r23:n:main2}, on $20$ subintervals of the band.
+
+The verifier of earlier editions gives weaker numbers, which these inequalities
+imply. For $\epsilon=2\times10^{-13}$ its
 enclosure of the increment has upper endpoint
-$-1.19832150939892132\times10^{-17}$, and therefore
+$-1.19832150939892132\times10^{-17}$. Added to the upper endpoint
+$0.0109828038513762754$ of Certificate~\ref{vt:st:22}, this gives
 \[
- \mathrm{UB}(2\times10^{-13})\le0.0109828038513762880167850
- <0.0109828038513763 .
+ \mathrm{UB}(2\times10^{-13})\le0.0109828038513762635
+ <0.0109828038513762754 .
 \]
 On the amplitude band $[1.5\times10^{-13},2.5\times10^{-13}]$, divided
 into $20$ contiguous rational subintervals, the enclosure of
 $(\mathrm{UB}(\epsilon)-\mathrm{UB}(0))/\epsilon$ has upper endpoint at
 most $-3.622407792157997\times10^{-5}$ on every subinterval. The
-localization penalty included in the enclosure at
+localization penalty included in that enclosure at
 $\epsilon=2\times10^{-13}$ is at most $4.093951744620624\times10^{-18}$.
-The improvement is in the eighteenth decimal place. Its content is
-qualitative: within the stated band, linear Gaussian deviations are
-not optimal for the right-hand side of \eqref{eq:vt:weak}.
+The penalty is a quantity of that verifier and has no counterpart in the proof. The
+certificate does not use that verifier: its bounds on the remainder have no written
+derivation, and terms of second order in the perturbation were found that they leave
+out.
+The improvement is in the seventeenth decimal place. Its content is
+qualitative: within the stated band, this nonlinear perturbation lowers the
+right-hand side of \eqref{eq:vt:weak} relative to the one linear deviation of
+Certificate~\ref{vt:st:22}, whose parameters are rounded to six decimals. It
+does not show that linear Gaussian deviations are not optimal: in floating
+point, a change of those parameters lowers the right-hand side by a larger
+amount.
 
-\paragraph{Certificate 5.24 (finite horizon: $H=160$).}
-Fix $v=0.20$. Consider the sanction calibrated against the Hardy class
-$H^2(\mathbf C_+)$ of causal linear deviations (the letter $H$ in
-$H^2$ is not the horizon), with stationary
-parameters enclosed by a Krawczyk step as
+\refstepcounter{theorem}\label{vt:st:24}%
+\paragraph{Certificate \thetheorem (every window of length at least $100$).}
+Fix $v=0.20$. The class consists of the stationary
+causal linear deviations whose kernel lies in the Hardy class
+$H^2(\mathbf C_+)$ (the letter $H$ in $H^2$ is not the horizon) and whose
+order flow is invisible, that is, $Q/\sigma$ is a Brownian motion in its own
+filtration, as in Lemma~\ref{vt:st:8} (Definition~\ref{rq:def:class}). The audit date
+is the centre of a window of length $H$, and the sanction uses the order flow only
+within distance $H/2$ of that date. It is the sanction of
+Section~\ref{rq:sec:window}: it takes $z$ per unit of time when a score, formed from
+the mark and two exponentially weighted integrals of the order flow in the window,
+exceeds $\kappa$. Its parameters $\alpha,\kappa,z$ are calibrated for each $H$ by the
+equations of Proposition~\ref{rq:prop:tangentH}. Let
+$\Delta_H$ denote the net gain per unit of time of a
+deviation in the class over the recommended strategy, against the sanction calibrated
+for $H$. The averaging over a uniform audit
+date on $[0,H]$ and the effects of the two ends of the horizon are not part of
+$\Delta_H$. Then, for every real $H\ge100$,
+\[
+ \Delta_H<0\quad\text{for every deviation of the class other than the recommended
+ strategy.}
+\]
+For the recommended strategy itself $\Delta_H=0$.
+
+This is Theorem~\ref{rq:thm:window} with $H_0=100$ and $r_0=0.001$. Two programs
+verify its hypotheses in interval arithmetic with $40$ decimal digits. One run
+covers all $H\ge100$, because $H$ enters only through $e^{-aH}$ and
+$e^{-(1/v-a)H}$, which are given to the programs as intervals that begin at $0$.
+\begin{enumerate}
+\item \emph{Outside the box} of half-width $0.001$ around the recommended strategy in
+ the two parameters of the reduced objective, $2{,}247$ cells cover the region of the
+ search. On $1{,}737$ of them the enclosure of $\Delta_H$ is negative, with largest
+ upper endpoint $-1.81191642514\times10^{-6}$. On $505$ the profit, relative to the
+ recommended strategy, is below minus the expected sanction of that strategy. The
+ other $5$ contain no deviation of the class. No cell is undecided.
+\item \emph{Inside the box}, on a subdivision into $8{,}248$ boxes with none
+ undecided, the largest eigenvalue of the matrix of second derivatives of the reduced
+ objective is at most $-100.025$. The two numbers in the third assumption of the theorem
+ are at most $-37.4$ and $-3.9\times10^{-4}$.
+\item \emph{Calibration.} The parameters are enclosed by a Krawczyk step. At $H=160$
+ they are
+ \begin{gather*}
+ \alpha=0.1210231057633431742\ldots,\qquad \kappa=11.0164909322697990\ldots,\\
+ z=7.6436190997027717\ldots,
+ \end{gather*}
+ and the enclosures of both components of the gradient of the reduced objective at
+ the recommended strategy contain $0$ and have width below $10^{-34}$. That the gradient
+ is exactly $0$ is Proposition~\ref{rq:prop:tangentH}.
+\end{enumerate}
+The certificate rests on the output of these two programs. The number $100$ was chosen
+and is not a threshold: smaller $H$ were not tried, and no failure of deterrence is
+asserted for them.
+
+\emph{An earlier test at $H=160$.} The test of earlier editions concerned
+a different sanction, the stationary one ($H=\infty$) with its kernels cut at the distance
+$H/2$. Its parameters are enclosed by a Krawczyk step as
 \begin{gather*}
  \alpha_B^\ast=0.1210231057633431742339,\qquad
  \kappa^\ast=11.01649093226979901706,\\
- z_B^\ast=7.643619099702771732195,
+ z_B^\ast=7.643619099702771732195 .
 \end{gather*}
-and let $\Delta_H$ denote the net gain
-of a deviation in that class over the recommended strategy on
-$[0,H]$, recalibrated at horizon $H$. The test splits the class into
-an inner region around the recommended strategy and its complement.
+Write $\Delta^{\mathrm c}_H$ for the net gain against this sanction. The test splits the
+class into the box of half-width $0.001$ and its complement.
 The recorded results at 60 decimal digits are:
 \begin{enumerate}
-\item \emph{Outer region.} The enclosure of $\sup \Delta_H$ over the outer
- region has its upper endpoint at $-1.58492297383659\allowbreak\times10^{-10}<0$ for
+\item \emph{Outer region.} Cells of the outer region are left out if they contain
+ no deviation of the class or if the profit in them, relative to the recommended
+ strategy, is below minus the expected sanction of that strategy. On the others the enclosure of
+ $\sup \Delta^{\mathrm c}_H$
+ has its upper endpoint at $-1.58492297383659\allowbreak\times10^{-10}<0$ for
  $H=160$ and $+1.03010751307057\allowbreak\times10^{-9}>0$ for $H=159$.
-\item \emph{Inner region.} On a subdivision into $8{,}347$ boxes with
- none undecided, the Hessian of $\Delta_{160}$ has largest eigenvalue at
+\item \emph{Inner region (recorded, not used).} On a subdivision into $8{,}347$ boxes with
+ none undecided, the Hessian of the program's inner objective has largest eigenvalue at
  most $-100.005487617269079$.
-\item \emph{Tangency.} The recalibrated first-order conditions are
+\item \emph{Tangency (recorded, not used).} The recalibration equations of that program are
  enclosed with residuals of magnitude at most $9.03\times10^{-42}$
  and contraction factor $1.079847255\times10^{-41}$, with no
  residual local radius.
@@ -892,127 +1054,273 @@ The recorded results at 60 decimal digits are:
  (covariance), on $618$ boxes with none undecided.
 \end{enumerate}
 Thus $H=160$ is the smallest integer horizon at which this sufficient
-test certifies $\Delta_H<0$ on the whole class away from the recommended
-strategy. At $H=159$ the outer enclosure contains positive values, so
-the test is undecided there: the sign of $\sup \Delta_{159}$ is not
-determined, and no failure of deterrence is asserted for any
-$H<160$.
+test certifies $\Delta^{\mathrm c}_H<0$ for the stationary sanction on the outer region. The
+program does not carry two effects of the cut: the change of the expected sanction
+of the recommended strategy and the change of the variance of the flow statistic.
+The following bound covers both, and the cells left out for their profit.
 
-\paragraph{Certificate 5.25 (the stationary objective on the whole
+\emph{The effect of the cut.} Write $\Delta^{\mathrm c}_\infty$ for the net gain with uncut
+kernels, $l=l_v<0.939$, $d=1/v-a=4.7$ and $E=e^{-aH}<1.43\times10^{-21}$. The
+sanction $z_B^\ast<7.65$ is charged on a fixed event of a centred Gaussian pair
+$(X,y)$. Here $X=\int k^\ast dQ$ with $\Vert k^\ast\Vert_2=1$ and
+$y=Y-\int k_0\,dQ$. At distance $r$ from the audit date, $k^\ast$ is a multiple of
+$e^{-ar}$ in the past and a multiple of $e^{-dr}$ in the future, and $k_0$ is
+$le^{-ar}$ and $le^{-dr}$. Let $k_x$ be the covariance density of $\mu$ at the
+audit date with $dQ$. In the past it is $Le^{-ar}$ with $L=\mathbb E[x_t\mu_t]$.
+Since $Q$ is a Brownian motion, $\Vert k_x\Vert_2^2\le1/(2a)$, so $|L|\le1$. Put
+$C=\operatorname{Cov}(X,y)$ and $V=\operatorname{Var}y$. Then
+$V\le((2a)^{-1/2}+\Vert k_0\Vert_2)^2+\tau^2<6.47$, and $V-C^2\ge\tau^2$ because $\zeta$ is
+independent of $(\mu,Q)$. The covariance matrix of $(X,y)$ therefore has its
+smallest eigenvalue at least $\tau^2/(1+V)>1/750$. The cut removes the kernels at
+distances above $H/2$. It lowers $\operatorname{Var}X$ by at most $E$, and it
+changes $C$ and $V$ by at most
+\[
+ \frac{1+l}{\sqrt{2a}}\,E+e^{-375}<2.51\,E,\qquad
+ \frac{2l+l^2}{2a}\,E+e^{-375}<4.6\,E .
+\]
+So the covariance matrix changes by less than $6E$ in the Frobenius norm. If two
+centred Gaussian laws have covariance matrices $\Sigma_1$ and $\Sigma_2$, and
+$M=\Sigma_1^{-1/2}(\Sigma_2-\Sigma_1)\Sigma_1^{-1/2}$ has Frobenius norm at most
+$\tfrac12$, then their total variation distance is at most $\tfrac12\Vert M\Vert$,
+by Pinsker's inequality and $m-\log(1+m)\le m^2$ for $|m|\le\tfrac12$. Here
+$\Vert M\Vert\le750\cdot6E$. The probability of the event changes by at most
+$2250\,E$, for the deviation and for the recommended strategy alike, and
+\[
+ |\Delta^{\mathrm c}_{160}-\Delta^{\mathrm c}_\infty|\le2\cdot7.65\cdot2250\,E<5\times10^{-17}
+\]
+for every deviation of the class.
+
+\emph{Cells that are not left out.} The endpoint in item 1 is an upper bound for
+$\Delta^{\mathrm c}_\infty$ plus a nonnegative transfer term. So
+$\Delta^{\mathrm c}_\infty\le-1.58\times10^{-10}$ on these cells, and $\Delta^{\mathrm c}_{160}<0$.
+
+\emph{Cells left out for their profit.} Let $\mathsf B>0.0696$ be the expected
+sanction of the recommended strategy with uncut kernels. Put
+$I=\int_0^\infty e^{-dr}k_x(r)\,dr$ over the future part and $g=(L,I)^\top$. The
+largest gain in profit at given $g$ is $\Gamma(g)=L-g^\top P^{-1}g/(2T)-J(v)-kT$ with
+\[
+ P=\int_0^\infty e^{Fr}(e_1e_1^\top-gg^\top)e^{F^\top r}dr,\qquad
+ F=\begin{pmatrix}-a&0\\1&-d\end{pmatrix}.
+\]
+Since $P$ is concave in $g$, and $g^\top P^{-1}g$ is jointly convex in $(g,P)$ and
+decreasing in $P$, the function $\Gamma$ is concave on the convex set where $P$ is
+positive definite. The parameters of every deviation lie in that set. Let $\mathsf p(g)$ be the
+probability of the event with uncut kernels, so that
+$\Delta^{\mathrm c}_\infty\le\Gamma+\mathsf B-z_B^\ast\mathsf p$. On these cells
+$\Gamma+\mathsf B<10^{-30}$, because the program compares with the upper end of an
+interval for $-\mathsf B$. The same holds outside the rectangle that the cells
+cover. If $\Gamma(g)+\mathsf B\le-5\times10^{-17}$, then
+$\Delta^{\mathrm c}_{160}<-z_B^\ast\mathsf p(g)<0$. Otherwise move from $g$ on the straight
+line towards the point $g_0$ of the recommended strategy, where $\Gamma=0$, to the
+point $g'$ with $\Gamma(g')=-\mathsf B+10^{-30}$. By concavity
+$|g-g'|\le7.2\times10^{-16}\,|g-g_0|$. The box contains no such point, because
+$\Gamma>-0.005$ at its four corners and hence in the box. So $g'$ lies in the outer region.
+Its cell is not left out for the profit. It is not left out as a cell without
+deviations either: such a cell contains no point with $P$ positive definite and
+$V>C^2$, while $P(g')$ is positive definite, so that $g'$ belongs to a deviation
+of the class. The bound of item 1 is a bound at every point of the cell. Hence
+$z_B^\ast\mathsf p(g')\ge1.58\times10^{-10}$. The entries $C$ and $V$ are affine in
+$g$, so the covariance matrices at $g$ and $g'$ differ by at most
+$7.5\cdot7.2\times10^{-16}$ in the Frobenius norm. By the bound above
+$z_B^\ast\mathsf p(g)\ge1.58\times10^{-10}-1.6\times10^{-11}$, and again
+$\Delta^{\mathrm c}_{160}<0$.
+
+All bounds decrease in $H$. So $\Delta^{\mathrm c}_H<0$ holds on the outer region for every
+$H\ge160$.
+
+For the inner region nothing is concluded about this sanction. Items 2 and 3 were meant to cover it,
+and they have a defect. The recalibration equations of that program differ from the first-order
+conditions of the sanction for the window, by terms of relative size $e^{-aH}$.
+For the recorded parameters the gradient of the net gain at the recommended
+strategy is therefore not zero but about $5\times10^{-20}$ (floating point), so
+that some deviation next to that strategy has a positive net gain, of order
+$10^{-41}$. The gradient for the stationary sanction with cut kernels is not zero
+either. With the calibration of Proposition~\ref{rq:prop:tangentH} it is zero.
+Certificate~\ref{vt:st:25} does not use the equations of items 2 and 3.
+
+The kernel energy used in the earlier test contains a cross term that
+vanishes for the sanction above, because its two kernels have disjoint
+supports; without that term the two endpoints of item 1 are
+$-2.5599\times10^{-10}$ at $H=160$ and $+9.1683\times10^{-10}$ at $H=159$
+(high-precision evaluation, not an interval enclosure), with the same first
+horizon. At $H=159$ the outer enclosure contains positive values, so
+the earlier test is undecided there.
+
+The restriction to invisible order flow cannot be removed. For all causal
+linear deviations the claim of the certificate is false. Take the recommended strategy and
+subtract from it a small multiple $\epsilon$ of a filter of past order flow.
+The payoff changes at second order in $\epsilon$ and the probability of the
+sanction at first order, so for one sign of $\epsilon$ the trader gains
+whenever the first-order term is not zero. At $v=0.20$ one such deviation has a
+net gain of about $0.0034$ (floating point; Remark~\ref{vt:st:26}(3)).
+
+\refstepcounter{theorem}\label{vt:st:25}%
+\paragraph{Certificate \thetheorem (the stationary objective on the whole
 interval).}
-The stationary counterpart of the outer bound in Certificate~5.24 is
-recorded for every $v\in[9/50,11/50]$. The interval is covered without
-gaps or overlaps by $800$ tiles of width $1/20000$; on each tile the
-stored upper endpoint of the enclosure is negative, the largest being
-$-2.154087429\times10^{-11}$, and no box is undecided.
+The stationary counterpart of Certificate~\ref{vt:st:24} is
+recorded for every $v\in[9/50,11/50]$. The class is the same: stationary causal
+linear deviations with kernel in $H^2(\mathbf C_+)$ that leave the law of the
+order flow unchanged. For each $v$ the sanction is the one calibrated against
+this class at that $v$ (Proposition~\ref{rq:prop:tangent}), and $D$ denotes the stationary net gain of a deviation
+per unit of time over the recommended strategy. The interval is covered without
+gaps or overlaps by $800$ tiles of width $1/20000$. On each tile the program
+divides the region of the two parameters of the reduced objective into cells. In
+a box of half-width $0.0015$ around the recommended strategy, where $D=0$, it
+encloses the matrix of second derivatives of $D$ and finds it negative definite.
+Every cell outside that box is excluded in one of three ways: it contains no
+deviation of the class, or the profit in it, relative to the recommended strategy, is
+below minus the expected sanction of that strategy, or the
+enclosure of $D$ on it is negative. The stored upper endpoint bounds $D$ on the
+cells of the third kind. It is negative on every tile, the largest being
+$-2.154087429\times10^{-11}$, and no cell is undecided. On the tiles for which
+the record is correct Theorem~\ref{rq:thm:criterion} gives $D\le0$ on the whole class,
+with equality only at the recommended strategy.
+
+For all causal linear deviations this claim is false as well, for the reason
+given after Certificate~\ref{vt:st:24}: at $v=0.20$ a small deviation that
+changes the law of the order flow has a net gain of about $0.0034$ against the
+same sanction (floating point).
+
+The reduction of the class to the objective in two parameters is
+Theorem~\ref{rq:thm:criterion}. What the certificate takes as given is the output of
+the program on the $800$ tiles (Remark~\ref{rq:rem:25}).
 
 \begin{table}[ht]
 \centering
 \caption{Interval checks: the program that recomputes each enclosure
 (the generator), as distributed with this edition, and the status of its
-most recent run from the distributed copy.}\label{tab:vt:shipped}
+most recent run from the distributed copy. A rerun confirms the computed values.
+The reductions are proved in the text, except for the three-pole lower bound.}\label{tab:vt:shipped}
 \small
 \begin{tabular}{@{}p{0.28\linewidth}p{0.36\linewidth}p{0.29\linewidth}@{}}
 \toprule
 \VTCell Statement & \VTCell Generator & \VTCell Status \tabularnewline
 \midrule
-\VTCell Two-state upper bound $0.0109924682367044$ (5.22) &
+\VTCell Two-state upper bound $0.0109924682367044$ (\ref{vt:st:22}) &
 \VTCell two-state bound program in \texttt{verification/\allowbreak generators/\allowbreak cert5\_22} &
 \VTCell rerun; same value \tabularnewline
 \addlinespace
-\VTCell Three-state upper bound $0.0109828038513763$ (5.22) &
+\VTCell Three-state upper bound $0.0109828038513763$ (\ref{vt:st:22}) &
 \VTCell three-state bound program in the same directory &
 \VTCell rerun; same value \tabularnewline
 \addlinespace
-\VTCell Lower bound $0.0048386700609468$ (5.22) &
+\VTCell Lower bound $0.0048386700609468$ (\ref{vt:st:22}) &
 \VTCell lower-bound program in the same directory &
 \VTCell rerun; same value \tabularnewline
 \addlinespace
-\VTCell Two-account lower bound $0.0073977$ (5.22, Certificate~\ref{ob:num:bench}) &
+\VTCell Two-account lower bound $0.0073977$ (\ref{vt:st:22}, Certificate~\ref{ob:num:bench}) &
 \VTCell two-account bond certificate in \texttt{verification/\allowbreak generators/\allowbreak ob\_bond} &
 \VTCell rerun ($224\,$s); lower endpoint $0.007399624127$ \tabularnewline
 \addlinespace
-\VTCell Nonlinear improvement and band $[1.5,2.5]\times10^{-13}$ (5.23) &
+\VTCell Nonlinear improvement on the band $[1.5,2.5]\times10^{-13}$ (\ref{vt:st:23}) &
+\VTCell slope program and program for the remainder in \texttt{verification/\allowbreak generators/\allowbreak cert5\_23} &
+\VTCell rerun; same values, $20$ of $20$ subintervals pass \tabularnewline
+\addlinespace
+\VTCell The same, verifier of earlier editions (\ref{vt:st:23}) &
 \VTCell localization verifier in \texttt{verification/\allowbreak generators/\allowbreak cert5\_23}, with its inputs &
 \VTCell rerun; $20$ of $20$ subintervals pass \tabularnewline
 \addlinespace
-\VTCell Horizon $H=160$ and $H=159$ (5.24, item 1 and item 4) &
+\VTCell Every window with $H\ge100$ (\ref{vt:st:24}) &
+\VTCell programs for the outer and the inner region with the calibration for the window,
+in \texttt{verification/\allowbreak generators/\allowbreak cert5\_24} &
+\VTCell rerun ($4$ min); same values, no undecided cell \tabularnewline
+\addlinespace
+\VTCell Earlier test at $H=160$ and $H=159$ (\ref{vt:st:24}, its items 1 and 4) &
 \VTCell horizon reproduction driver in \texttt{verification/\allowbreak generators/\allowbreak cert5\_24} &
 \VTCell rerun; all compared fields identical \tabularnewline
 \addlinespace
-\VTCell Inner region and tangency (5.24, items 2 and 3) &
+\VTCell Earlier test, inner region and tangency (\ref{vt:st:24}, its items 2 and 3) &
 \VTCell inner-region program in the same directory &
-\VTCell recorded run only; not rerun from the distributed copy \tabularnewline
+\VTCell recorded run only; its recalibration equations are not the first-order
+conditions of the text, and the certificate does not use it \tabularnewline
 \addlinespace
-\VTCell $800$ tiles on $[9/50,11/50]$ (5.25) &
+\VTCell $800$ tiles on $[9/50,11/50]$ (\ref{vt:st:25}) &
 \VTCell tile reproduction driver in \texttt{verification/\allowbreak generators/\allowbreak cert5\_25}; tile records
 \texttt{verification/\allowbreak g3\_800\_canonical\_\allowbreak tiles.jsonl};
 exact rational checker in the \texttt{lean} directory &
-\VTCell $35$ of $800$ tiles regenerated and identical to the record
-($11$ in an earlier sample, $24$ in a later one); the other $765$ not
-regenerated \tabularnewline
+\VTCell all $800$ tiles regenerated and identical to the record \tabularnewline
 \addlinespace
-\VTCell Chapter~\ref{sec:strategic} ratio bound ($16$ intervals), Poisson separation ($1{,}387$ cells), and $R_{i,j}$ ($i\le40$) &
-\VTCell programs in \texttt{verification/\allowbreak generators/\allowbreak ch3\_ratio\_bound}, \texttt{ch3\_poisson\_\allowbreak separation} and \texttt{ch3\_dr6} &
-\VTCell rerun; all printed decimals identical to the recorded output \tabularnewline
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Remark 5.26 (exact boundaries of the certificates).}
+\refstepcounter{theorem}\label{vt:st:26}%
+\paragraph{Remark \thetheorem (exact boundaries of the certificates).}
 \begin{enumerate}
-\item \emph{Certificate 5.22.} All four constants (the two upper
+\item \emph{Certificate \ref{vt:st:22}.} All four constants (the two upper
  enclosures, the three-pole lower bound $0.0048387$ and the two-account
  lower bound $0.0073977$ of Certificate~\ref{ob:num:bench}) have been
  recomputed from the distributed generators. The programs certify
- numerics, not analytic theorems: the earlier lower bound implements
+ numerics, not analytic theorems. The reduction of the three-state bound is
+ written out after the certificate. The three-pole lower bound implements
  its best-response reduction inside the generator without a written
  prose proof, while Certificate~\ref{ob:num:bench} encloses the
  right-hand side of Theorem~\ref{ob:thm:main} (proved in
  Appendix~\ref{app:secret_audit}), taking that theorem as given and
  enclosing $\operatorname{erf}$ by a positive-term series with an
  explicit geometric remainder. The ratio of the two ends of
- \eqref{eq:vt:bracket} is $1.485$ (against $2.27$ with the earlier
+ \eqref{eq:vt:bracket} is $1.485$ (against $2.27$ with the three-pole
  lower bound $0.0048387$). The limit
  $\lim_H\inf_I\mathfrak D_H$ exists (Corollary~\ref{ml:cor:prop}), so
  the lower and upper limits in \eqref{eq:vt:bracket} coincide; its value
  is not known.
-\item \emph{Certificate 5.23.} The verifier takes as an input the
- three-state constant $0.0109828038513763$, and the inequality
- is unconditional given that input. The conclusion holds only on the
+\item \emph{Certificate \ref{vt:st:23}.} The reduction is proved in
+ Section~\ref{r23:sec}. The verifier of earlier editions takes as an input the
+ three-state constant $0.0109828038513763$ and the upper end of an enclosure of
+ the first-order slope of the perturbation, read from a stored record. Both are
+ recomputed by distributed programs: the constant by the three-state program of
+ Certificate~\ref{vt:st:22}, and the slope by \nolinkurl{verify_slope_823.py} in
+ the directory of the verifier, which evaluates it in outward-rounded interval
+ arithmetic and finds at most $-0.00043240027$, and at most $-0.00043227061$ when
+ time lags of $44$ and more are left out, in agreement with the record. The
+ formulas for the slope are derived in Proposition~\ref{r23:n:slope}. The proof uses the
+ output of the slope program and of the program for the remainder, and nothing else from
+ the verifier. The conclusion is stated only on the
  stated amplitude band. On the band
  $[0.8\times10^{-11},1.2\times10^{-11}]$, none of the $20$
- subintervals is certified: the upper endpoint of the enclosure is
- positive, at most $+1.715957526226360\times10^{-4}$, when the
+ subintervals is certified. In the verifier of earlier editions the upper endpoint of the
+ enclosure is positive, at most $+1.715957526226360\times10^{-4}$, when the
  off-phase washout is bounded in open loop. A negative increment on
  that band, with upper endpoint $-6.099\times10^{-16}$ at
- $\epsilon=10^{-11}$, follows only under an additional hypothesis that
+ $\epsilon=10^{-11}$, follows from that verifier only under an additional hypothesis that
  has not been proved: a closed-loop exponential tail-decay weight for
- the non-Gaussian filtering error over a window of length $3.5$. That
- band is therefore open.
-\item \emph{Certificate 5.24.} Items 1 and 4 have been recomputed from
- the distributed copy; items 2 and 3 rest on the recorded run of the
- original generator. The certificate concerns one
- calibration, one target variance $v=0.20$, one sanction, and
- deviations in $H^2(\mathbf C_+)$. It says nothing about nonlinear
- deviations (for these see Certificate~\ref{ha:cert:nonlin}: in the stationary
- problem a nonlinear deviation requires a sanction above $z_B^\ast$, by a
- certified margin of $5.86\times10^{-5}$), about
- deviations from a non-stationary start outside the
- transient terms included in the enclosure, or about other
- calibrations. The threshold $160$ is a property of the test.
-\item \emph{Certificate 5.25.} The exact checker establishes that the
+ the non-Gaussian filtering error over a window of length $3.5$. The bound of
+ Theorem~\ref{r23:n:main2} does not use this hypothesis. With $p=12$ it is negative on
+ that band in an evaluation with $50$ digits that is not interval arithmetic (end of
+ Section~\ref{r23:sec}). So nothing is certified on that band.
+\item \emph{Certificate \ref{vt:st:24}.} The certificate rests on the output of its two
+ programs, which have been rerun from the distributed copy with the same values. Of the earlier test, items 1 and 4 have been recomputed from
+ the distributed copy. Its items 2 and 3 rest on the recorded run of the
+ original generator, with recalibration equations that differ from the first-order
+ conditions, and are not used. The certificate concerns one
+ calibration, one target variance $v=0.20$, one sanction for each $H$, and
+ stationary causal linear deviations with invisible order flow. It does not
+ extend to linear deviations with visible order flow. Adding a small multiple
+ $\epsilon$ of a filter of past order flow to the recommended strategy changes
+ the payoff at second order in $\epsilon$ and the probability of the sanction at
+ first order, so one sign of $\epsilon$ gains whenever that first-order term is
+ not zero. At $v=0.20$, in floating
+ point, the deviation
+ $x_t=b_v(\mu_t-p^0_t)-0.01\int_{-\infty}^te^{-a(t-s)}\,dQ_s$, where $p^0$ is
+ the price path that the same $\mu$ and $W^z$ give without the deviation, has a
+ net gain of about $+0.0034$ against the stationary sanction. With the realised
+ price $p$ in place of $p^0$ the net gain is about $+0.0005$. The certificate says nothing about nonlinear
+ deviations (Section~\ref{ha:app:dev}), about
+ deviations from a non-stationary start, about an audit date that is random in
+ $[0,H]$ or near an end of the horizon, or about other
+ calibrations. The thresholds $100$ and $160$ are properties of the tests.
+\item \emph{Certificate \ref{vt:st:25}.} The exact checker establishes that the
  tiles cover the interval and that every stored endpoint is negative.
  It does not establish that each stored endpoint bounds the objective
- on its whole tile; that premise is the output of the interval
- generator. The generator is distributed, but a full regeneration of
- the $800$ tiles has not been carried out. Reproduction status: $35$
- distinct tiles have been regenerated from the distributed copy and are
+ on the cells it is stored for, or that the remaining cells are excluded; these
+ premises are the output of the interval generator. The certificate concerns
+ stationary causal linear deviations with invisible order flow only. The generator is distributed. All $800$
+ tiles have been regenerated from the distributed copy and are
  identical to the record in every field except the elapsed time. Of
  these, $11$ come from an earlier sample (tiles $0$, $217$, $400$,
  $438$, $480$, $540$, $582$, $600$, $651$, $700$, $799$) and $24$ from
  a later sample spread over the interval, $12$ on each side of tile
- $438$. The other $765$ tiles have not been regenerated. The record
+ $438$, and the other $765$ from a later run. The record
  was produced in two batches with different quadrature exponents of the
  generator: tiles $0$ to $437$ are reproduced with
  \texttt{te\_comp}${}=3$ and \texttt{te\_hess}${}=4$, tiles $438$ to
@@ -1030,8 +1338,8 @@ regenerated \tabularnewline
  of the later batch are inferred from the sampled matches and from the
  defaults of the original program, since part of the record was
  produced by parallel runs whose driver scripts are not in the archive
- and of which only the output is preserved. A full regeneration with
- these settings is estimated at about $38.9$ processor-hours,
+ and of which only the output is preserved. Before the run, a full regeneration with
+ these settings was estimated at about $38.9$ processor-hours,
  extrapolated from the sampled tiles on one machine and uncertain by
  perhaps $15$ per cent; the elapsed times stored in the record sum to
  $63.0$ hours.
@@ -1041,7 +1349,8 @@ regenerated \tabularnewline
  independent of its authors.
 \end{enumerate}
 
-\paragraph{Remark 5.27 (open problems).}
+\refstepcounter{theorem}\label{vt:st:27}%
+\paragraph{Remark \thetheorem (open problems).}
 (a) The exact value of the single-bond deterrence gain
 $\mathfrak D_\infty(v,C)$ for $C>0$, and an explicit optimal bond; the
 existence of the limit, the existence of an optimal bond at each finite
@@ -1055,19 +1364,24 @@ Theorem~\ref{ob:thm:main} brings the certified ratio to $1.485$ at the
 benchmark (Certificate~\ref{ob:num:bench}, taking
 Theorem~\ref{ob:thm:main} as given), and the range of $C$
 in which it is positive has not been determined. (c) A proof or refutation of the tail-decay hypothesis
-of Remark~5.26(2), or a nonlinear deviation certified at amplitudes
+of Remark~\ref{vt:st:26}(2), or a nonlinear deviation certified at amplitudes
 where the improvement is not negligible. (d) An analytic argument that
-replaces the finite-horizon test of Certificate~5.24 and decides
-horizons below $160$. (e) Under a secret uniform audit date and a split budget, the
+replaces the computation in Certificate~\ref{vt:st:24} and decides
+horizons below $100$, and the same statement for an audit date that is random in $[0,H]$, with the
+two ends of the horizon. Certificates~\ref{vt:st:24} and~\ref{vt:st:25} leave
+a further question open: which sanction, if any, also deters the causal linear
+deviations that change the law of the order flow, and at what cost. The one
+calibrated in these certificates does not. (e) Under a secret uniform audit date and a split budget, the
 first-order law of Theorem~\ref{ha:thm:unif} for gain schedules adapted
 to public order flow (including discontinuous ones), and the value of
 $G(v)-R_H(v,z)$ at a fixed positive $z$. (f) A finite-amplitude
-threshold for nonlinear deviations beyond the margin of
-Certificate~\ref{ha:cert:nonlin}: the first-order value $7.7712$ of
+threshold for nonlinear deviations, or one such deviation that requires a
+sanction above $z_B^\ast$ (Remark~\ref{ha:cert:nonlin}): the first-order value $7.7712$ of
 Remark~\ref{ha:rem:tangent} is not a threshold, and neither is the
 first-order ceiling of Theorem~\ref{cb:thm:ceil}. (g) The sign of
-Theorem~5.9 for deviations whose conditional variance has a martingale
+Theorem~\ref{vt:st:9} for deviations whose conditional variance has a martingale
 part; for those without one it is Theorem~\ref{cb:thm:causal}, and
 Corollary~\ref{cb:cor:deflation} shows that the smoothing variance can
-fall while the payoff rises.
+fall while the payoff rises. (h) A written proof of the reduction that
+the program for the three-pole lower bound of Certificate~\ref{vt:st:22} implements.
 \par\endgroup

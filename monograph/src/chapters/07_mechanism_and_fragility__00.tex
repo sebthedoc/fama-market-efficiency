@@ -1,0 +1,32 @@
+\ifdefined\chapter
+\else
+  \documentclass[11pt]{book}
+  \usepackage{amsmath,amssymb,amsthm}
+  \def\MechanismStandalone{1}
+  \providecommand{\citet}[2][]{[#2]}
+  \begin{document}
+\fi
+\chapter{Mechanism design and fragility}
+\label{ch:mechanism-fragility}
+
+This chapter collects five sections in simpler models.
+The first two let the informed side trade in bursts on delayed
+information and compute what intermittency costs in variance and what
+it does to the fourth moment of the pricing error. The third and
+fourth sections take the side of a designer. If the trader is to take part,
+charges and forfeitures cannot push the long-run error below the entry
+floor, the least error at which the trader covers the costs. This is
+proved for competitive prices, capacity fixed in advance and a Gaussian
+filter under the stated assumption on its variance. Against one given
+deviation a bounded forfeiture takes away at most its cap times the
+total variation distance between the two laws of the evidence, which is
+the single-deviation form of the detectability bound of
+Chapter~\ref{sec:timing}. The last section
+treats batch clearing.
+
+Each section fixes its own notation. The letters $H$, $S$, $D$, $P$,
+$M$, $L$, $R$ and $U$ are reused across sections with the meaning
+stated where they are introduced. Throughout, $T$ is trading capacity
+and $\Sigma$ the variance rate of the scalar fundamental, as in
+Chapter~\ref{sec:timing}.
+

@@ -13,12 +13,13 @@
       <a class="brand" href="index.html">The Price of Being Right</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="index.html">Overview</a>
-        <a href="results.html">Main Results</a>
+        <a href="results.html">Nine parts</a>
         <a href="implications.html">Implications</a>
         <a href="empirical.html">Empirical</a>
         <a href="literature.html">Literature</a>
         <a href="results-lean.html">Lean 4</a>
         <a href="method.html">How It Was Built</a>
+        <a href="history.html">Changes</a>
         <a class="active" href="reviews.html">Reviews</a>
         <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
       </nav>
@@ -28,11 +29,12 @@
   <main>
 <p class="kicker" id="top">Review status</p>
 <h1>Reviews</h1>
+<div class="notice">The evaluations on this page are of editions v40.0 and v40.1. Section numbers, counts and page numbers in them refer to those editions. The corrections listed for v41.0 were found after these evaluations.</div>
 <p class="lead">No external human referee has examined any statement of the monograph (<code>[human-ref] = 0</code>). Lean 4 checks, numerical certificates and AI-assisted audits do not count as such. <a href="#evaluations">Read the three blind full-repository AI evaluations of v40.1</a>.</p>
 <h2 id="evaluations">AI evaluations of v40.1 (full repository)</h2>
 <h3 id="prompt-v401">The prompt used (verbatim)</h3>
 <div class="mono-block">Evaluate the scientific quality, significance, and novelty of this work in a brief statement of at most two pages. The goal is not to publish in a traditional forum, but publicly on GitHub and arXiv. Human peer review is not sought for this version, and the lack thereof should not be evaluated. Read the whole content.</div>
-<p>Three AI evaluations of <code>v40.1</code>, each run blind against the full repository checkout following the <a href="#how-to-review">How to review</a> instructions: Astra (<code>codex &middot; astra</code>), Carbon (<code>agy &middot; gemini-4-carbon-high</code>) and Fable (<code>claude &middot; Claude Fable 5.2</code>). They are AI assessments, not human peer review. The texts below are complete and unedited, and each one's account of what it read and ran is its own.</p>
+<p>Three AI evaluations of <code>v40.1</code>, each run blind against the full repository checkout following the <a href="https://github.com/sebthedoc/the-price-of-being-right#how-to-review-this-work">How to review</a> instructions: Astra (<code>codex &middot; astra</code>), Carbon (<code>agy &middot; gemini-4-carbon-high</code>) and Fable (<code>claude &middot; Claude Fable 5.2</code>). They are AI assessments, not human peer review. The texts below are complete and unedited, and each one's account of what it read and ran is its own.</p>
 <nav class="subnav" aria-label="Full-repository evaluations of v40.1">
 <a href="#astra-full">Astra</a>
 <a href="#carbon-full">Carbon</a>
@@ -296,35 +298,22 @@
 <div class="callout" style="border-left:4px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0;">
 <strong>Call for Community Review:</strong> This is an open research project with <strong>no external human referee reports so far</strong> (<code>[human-ref] = 0</code>; Lean 4 checks, numerical certificates and AI-assisted audits do not count as such). Mathematicians, financial economists, econometricians and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via <a href="https://github.com/sebthedoc/the-price-of-being-right/issues">GitHub Issues</a> or at <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.
 </div>
-<aside class="callout review-callout" id="how-to-review" aria-label="How to review this monograph properly" style="border-left:4px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0;">
-<p><strong>How to review this monograph properly.</strong> This work spans 769 pages, 133 Lean 4 modules, and Python verification scripts. <strong>Uploading the PDF alone to a plain chat interface typically reads only the introduction and summary tables.</strong> Proper review requires an agent harness or a local repository checkout that can inspect full proofs and execute checks directly. Start with:</p>
-<ul>
-<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/llms.txt"><code>llms.txt</code></a>: concise index of what is proved, certified, and open</li>
-<li><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/monograph/src"><code>monograph/src/</code></a>: full LaTeX source (chapters, appendices, and bibliography)</li>
-<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/claims_v400.json"><code>claims_v400.json</code></a>: structured headline claims, evidence tiers, and source bindings</li>
-<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/LEAN_PROSE_BRIDGE.md"><code>LEAN_PROSE_BRIDGE.md</code></a>: exact boundary between each Lean 4 core and what remains in prose</li>
-<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/Makefile"><code>Makefile</code></a>: one-command checks (<code>make verify-fast</code>, <code>make verify-docs</code>, <code>make verify-lean-scan</code>, <code>make verify-lean</code>, <code>make verify-certs</code>)</li>
-<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/reviews/REVIEW_PROMPTS_V400.md">Review prompts</a></li>
-</ul>
-</aside>
 <p class="small-note doi-note"><strong>Zenodo:</strong> version DOI <a href="https://doi.org/10.5281/zenodo.25591132">10.5281/zenodo.25591132</a> (<code>v40.1</code>); concept DOI <a href="https://doi.org/10.5281/zenodo.25565264">10.5281/zenodo.25565264</a>, which resolves to the latest archived edition.</p>
 <h2>Where review would help most</h2>
 <ul>
 <li>The analytic proofs of the four laws and the disclosure theorems, which are prose.</li>
-<li>Whether each Lean statement matches the claim it accompanies (Chapter 15).</li>
+<li>Whether each Lean statement matches the claim it accompanies (the Lean chapter).</li>
 <li>The reductions that connect interval enclosures to the objects they are claimed to bound.</li>
 <li>Prior literature that the targeted priority searches may have missed.</li>
-<li>Open items listed under <a href="results.html#scope">scope and open problems</a>.</li>
+<li>Open items listed in the <a href="results.html">nine parts</a> under what is not known.</li>
 </ul>
 <h2>How to send a report</h2>
 <p>Open an issue on <a href="https://github.com/sebthedoc/the-price-of-being-right/issues">GitHub Issues</a> or write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>. Please cite the theorem, certificate or page, say what you checked by running or re-deriving it and what you only read, and include a counterexample if you have one.</p>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
-      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
-    </div>
+    <p>Sebastian Sonntag, Tampere University. Edition v41.0, 24 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
   </footer>
 </body>
 </html>

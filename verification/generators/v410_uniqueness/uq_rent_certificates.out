@@ -1,0 +1,16 @@
+I1 descending, N>=3                                  PASS  boxes 48250, discarded by constraints 4866, depth 23, smallest certified bound 2.8e-06
+I2 descending, N=2, outside the corner               PASS  boxes 332778, discarded by constraints 50899, depth 30, smallest certified bound 2.1e-08
+I3 descending, N=2, corner n<=1/50, r<=3/10          PASS  boxes 4800, discarded by constraints 0, depth 0, smallest certified bound 0.018
+I4 ascending, N=2                                    PASS  boxes 1133, discarded by constraints 110, depth 13, smallest certified bound 0.0045
+I0 self-test: false statement is not certified       PASS
+S1 step form equals square plus remainder                                   PASS
+S2 1+b-rho(...) equals F                                                    PASS
+S3 decomposition of r F/y used in I1-I4                                     PASS
+S4 a-b, and extra terms for N=2                                             PASS
+S5 lower barrier for r: T, H and their monotonicity                         PASS
+S6 ascending, N>=3: four polynomials, 122 coefficients, none negative       PASS
+S7 N=2: discriminant of the barrier step negative on [0,1/8]                PASS
+S8 N=2, ascending: lower bound for the bracket                              PASS
+S10 corner: exact minus bound = two nonnegative terms                       PASS
+S9 N=1: remainder and its slack                                             PASS
+failures: 0   (8 s)

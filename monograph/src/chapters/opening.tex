@@ -1,0 +1,57 @@
+\begingroup\sloppy
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\section[What prices can learn, and what it costs]{What prices can learn from orders, and what it costs}\label{om:sec}
+
+Someone knows more about the value of an asset than the public does, and trades on it. The market sees the orders mixed with noise, and sets the price at its best estimate. How wrong must the price remain? This section states what the book proves about this question and points to the proofs. It has no result of its own.
+
+\paragraph{Learning.} Let orders be sent at a rate with finite mean square. Take the part of the orders that the public did not expect and that the secret explains. If the public sees nothing but the order flow, what it learns about the secret, measured as information, equals the mean square of this part, added up over time and divided by twice the variance rate of the noise. If it has other sources, it learns at least that much (Theorem~\ref{lb:thm:main}), and for a noisy public signal of the value the extra term is known exactly (Theorem~\ref{lb:thm:two}). Two bounds follow.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \emph{Profit teaches.} Whoever earns money by trading moves the price towards the value, so revenue is limited by the noise and by how fast news renews the uncertainty (Corollary~\ref{lb:cor:var}). This holds for any news with a variance rate.
+\item \emph{Teaching costs.} A public that sees only the order flow cannot be kept well informed without orders that surprise it, and with Gaussian news the mean square of these orders grows at least like the inverse of the error as the error becomes small (Corollary~\ref{lb:cor:ent}). For news that jumps between two values the greatest lower bound is known exactly, and for small errors it is much smaller (Theorem~\ref{ej:thm:two}).
+\end{itemize}
+With quadratic trading costs and bills that must be paid, the two bounds determine exactly which long-run errors a given trading capacity can finance in the Gaussian market, for trading whose long-run averages converge (Theorem~\ref{ol:thm:frontier}).
+
+\paragraph{Five principles.} The laws are statements about two special cases of one market: a long-run market in which the value keeps moving and trading capacity is rented, and a lot whose value is fixed and is announced at a random time. The assumptions fall into five groups.
+\begin{enumerate}[label=(P\arabic*),itemsep=1pt,topsep=2pt]
+\item \emph{Learning.} The public sees and remembers the order flow, mixed with noise that is independent of the value, the news and what traders know, taken together. The price is its best estimate.
+\item \emph{News.} Nobody knows news in advance, and the news is Gaussian.
+\item \emph{Solvency.} Expected trading revenue covers all bills, and there is no sponsor.
+\item \emph{Capacity contract.} Trading faster costs more, quadratically, and capacity is rented before the value is seen. In the lot trading is free.
+\item \emph{Own interest.} Each trader does what is best for that trader, and enters if and only if it pays.
+\end{enumerate}
+
+\paragraph{The laws.} Errors are mean square errors of the price, $k$ is the rent of trading capacity and $V_0$ is the error without informed trade. The table is for a public that sees only the order flow. Theorem~\ref{ol:thm:which} has the constants, all conditions, and the lines that allow a noisy public signal.
+\begin{center}\footnotesize
+\begin{tabular}{p{0.56\linewidth}p{0.36\linewidth}}
+\hline
+What the law says & What it uses\\
+\hline
+I. Error times capacity is at least twice the bills, in this market. & P1, P3, quadratic cost\\
+II. Even free information leaves a positive error. & P1, P2, a bound on the response of orders to the error\\
+III. If entry costs more than each of two insiders would earn, but less than one would, exactly one enters. With frequent trade one third of the initial variance then remains at the announcement. & all five, free trading, linear strategies\\
+IV. Rented capacity needs an error of at least $2k$, and there is a largest fixed charge that the market can bear. At this charge the error is $V_1=(2kV_0^2)^{1/3}$. & P1, P3, P4 and the variance rate of the news; that the charge can be borne uses P2\\
+IV, capacity rented at the moment of use. The floor $2k$ is lost, but if the rent is not too high a positive charge still forces a positive error. & P1, P2, P3, this contract\\
+\hline
+\end{tabular}
+\end{center}
+A statement survives a change of the market if the change concerns only principles that it does not use. With news that jumps, for instance, the bounds in Laws~I and~IV for committed capacity remain and the noise floor of Law~II fails (Proposition~\ref{ol:prop:limits}(ii)). That proposition is about a given trading rule. What a trader chooses is another question: if capacity is rented at the moment of use and there is one informed trader, news that jumps, with stationary independent increments and finite variance, keeps the error of every equilibrium above a positive level however small the rent is (Theorem~\ref{jl:thm:main}).
+
+\paragraph{What fails without each principle.} For each principle there is a market in which the other four hold and one of the statements fails (Proposition~\ref{ol:thm:indep}).
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Without P1, let the value be published. The error is zero, and the floor of Law~II fails.
+\item Without P2, let the value of the lot be one of two numbers, each with probability one half. One insider then leaves $0.47$ of the initial variance, and not one third.
+\item Without P3, let a sponsor pay most of the rent. The error can be below $2k$, and Law~I fails too.
+\item Without P4, let capacity be rented at the moment of use and let order rates have a ceiling. The market can bear a larger fixed charge than Law~IV allows, with strategies that are best replies up to an error as small as one likes.
+\item Without P5, let two insiders share the order of one. Both can cover an entry cost at which Law~III has a single insider.
+\end{itemize}
+Full self-interest is more than the count in Law~III needs. If insiders decide on entry by their own profit, but give the profits of the others a weight of at most one half when they trade, the count is still one if trade is frequent enough for the given entry cost (Corollary~\ref{cw:cor:law}). The same weight is enough if a common owner also decides on entry (Proposition~\ref{cw:prop:owner}(iv)).
+
+\paragraph{What the list does not explain.} It does not explain why the four laws hold together, and we have no single statement from which they follow.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item The learning identity gives two bounds and not the laws. The bounds behind capacity rented at the moment of use and behind the number of insiders have their own proofs (Remarks~\ref{lb:rem:excess} and~\ref{lb:rem:batch}).
+\item Without the bound on the response of orders, solvency gives only a weaker floor than Law~II (Corollary~\ref{ol:cor:laws}(ii)).
+\item Law~I for any payoff and at each date is a separate theorem, not about order flow (Remark~\ref{ol:rem:I}).
+\item One inequality for every convex cost of trading contains Law~I in this market with its exact constant, and also the bound for capacity rented at the moment of use (Theorem~\ref{ol:thm:convex}). It is an upper bound on profit and does not give the exact set of errors.
+\end{itemize}
+No principle on the list is idle, but another list may be shorter. All of this concerns the markets described here, and none of it is a law of every market.
+\par\endgroup

@@ -1,0 +1,2 @@
+steps 1500: Var Q_T/T 1.0029 (1), kurtosis 2.990 (3), corr of increments -0.0040 (0 +- 0.0041), E e^2/(L_T^2/3) 0.9965 (1), R2 of e, e^2 on past flow / pure noise 0.70 1.06 (about 1)
+steps 6000: Var Q_T/T 0.9993 (1), kurtosis 2.996 (3), corr of increments 0.0013 (0 +- 0.0041), E e^2/(L_T^2/3) 0.9984 (1), R2 of e, e^2 on past flow / pure noise 0.77 1.12 (about 1)

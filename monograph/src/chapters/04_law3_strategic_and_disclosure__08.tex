@@ -1,0 +1,101 @@
+\section{Theorem DR1: the sharp jump}\label{sec:dr1}
+
+Write \(D(s):=s\,f_{n(s)}\) for the loss as a function of the variance
+left by the report, at fixed \(\Delta\) and \(k\), with
+\(n(s)=\#\{i\le N:\ s>s_i\}\) also at the thresholds, where the last
+buyer is indifferent and stays out, and
+\[
+ \mathcal R(S):=\sup_{0<s_b<s_a\le S}\bigl[D(s_b)-D(s_a)\bigr]\ \ge0
+\]
+for the largest increase of the loss caused by a Blackwell improvement
+of the report within \((0,S]\).
+
+\paragraph{Theorem DR1 (the sharp jump).}
+Let the entry count be that of Lemma DR0\('\).
+\begin{enumerate}
+\item[(a)] \(D\) is increasing in \(s\) on each interval on which
+ \(n(s)\) is constant, and at each threshold \(s_i\) it jumps down, as
+ \(s\) rises, by \(s_i(f_{i-1}-f_i)\). In particular, if \(N\ge2\), an
+ improvement of the report across \(s_2\) raises the loss by an amount
+ that tends to \(s_2(f_1-f_2)\) as the improvement shrinks to the
+ threshold.
+\item[(b)] \(\mathcal R(S)\ge s_2(f_1-f_2)\) if \(N\ge2\) and
+ \(s_2<S\).
+\item[(c)] \(\mathcal R(S)\le\max\{s_1,\ s_2f_1\mathbf 1[s_2\le S],\ S f_2\}\).
+\item[(d)] Let \(k\to0\) and \(\Delta\to0\) jointly in any manner, at
+ fixed \(S\). Then \(\limsup\mathcal R(S)/S\le\tfrac13\). If
+ \(N\ge2\) and \(\Delta=k^2/(B^2\kappa S)\) with \(\kappa\in(0,1)\) fixed, then
+ \(\mathcal R(S)/S\to\kappa/3\); for \(\kappa>1\),
+ \(\mathcal R(S)/S\to0\). Consequently
+ \(\sup_\kappa\lim\mathcal R(S)/S=\tfrac13\), approached as
+ \(\kappa\uparrow1\).
+\end{enumerate}
+
+\begin{proof}
+(a) On an interval of constant count \(D(s)=s\,f_n\) is linear with
+positive slope. At \(s_i\) the count goes from \(i-1\) to \(i\) as
+\(s\) rises, so \(D\) drops from \(s_if_{i-1}\) to \(s_if_i\).
+
+(b) Take \(s_a=s_2(1+\eta)\) and \(s_b=s_2(1-\eta)\) with \(\eta>0\)
+so small that \(s_a\le S\), \(s_a<s_3\) and \(s_b>s_1\). Then
+\(n(s_a)=2\), \(n(s_b)=1\) and
+\(D(s_b)-D(s_a)=s_2[(1-\eta)f_1-(1+\eta)f_2]\to s_2(f_1-f_2)\).
+
+(c) Let \(s_b<s_a\le S\) with counts \(n_b\le n_a\). If
+\(n_b=n_a=n\), then \(D(s_b)-D(s_a)=(s_b-s_a)f_n<0\). If \(n_b=0\),
+then either \(n_a=0\), which is the case just treated, or
+\(D(s_b)=s_b\le s_1\). If \(n_b=1<n_a\), then
+\(s_b\le s_2<s_a\le S\) and \(D(s_b)\le s_2f_1\). If \(n_b\ge2\), then
+\(D(s_b)\le s_bf_2\le S f_2\). In every case
+\(D(s_b)-D(s_a)\le D(s_b)\).
+
+(d) By Lemma DR0(d), \(s_1/S=(k/b_1)^2/S\to0\); also \(f_2\to0\) and
+\(f_1\to\tfrac13\), so (c) gives the first claim. With
+\(\Delta=k^2/(B^2\kappa S)\) and \(b_2^2=B^2\Delta(1+o(1))\),
+\(s_2/S\to\kappa\). For \(\kappa<1\), (b) gives
+\(\mathcal R/S\ge(s_2/S)(f_1-f_2)\to\kappa/3\) and (c) gives the same
+upper limit. For \(\kappa>1\), \(s_2>S\) eventually, the middle term
+of (c) is absent and \(\mathcal R/S\le\max\{s_1/S,f_2\}\to0\).
+\end{proof}
+
+In words: a better report can make the final price worse, because it can
+remove an insider. Two insiders with frequent auctions leave almost no error;
+one insider leaves about a third of what the report has left open. When the
+report becomes just good enough to drive out the second insider, the error
+jumps by that third. If the cost of the fact is close to zero and auctions are
+frequent, no other jump matters: with several insiders the error is small
+before and after, and the last insider leaves only when almost nothing is left
+to know. The theorem does not say that better reports are usually harmful. Between
+the thresholds a better report always lowers the error, and the jump is
+largest only when the threshold lies close to the prior variance.
+
+\paragraph{Corollary DR1\('\) (two reports).}
+Let \(N\ge2\) and \(s_2<S\).
+For small \(\eta>0\) the two Gaussian reports with posterior variances
+\(s_2(1-\eta)\) and \(s_2(1+\eta)\) are Blackwell-ordered: the better
+one garbles to the worse one by adding independent Gaussian noise.
+Their difference in precision tends to zero with \(\eta\), and the
+difference of their terminal losses tends to
+\(s_2(f_1-f_2)\), which converges to \(\kappa S/3\) along
+\(\Delta=k^2/(B^2\kappa S)\) with \(\kappa\in(0,1)\) fixed and \(k\to0\).
+
+\paragraph{Remark (normalization, and the scope of the figure \(\tfrac13\)).}
+The loss measured against the remaining variance \(s\) would give
+\(f_1-f_2\to\tfrac13\) trivially and would exaggerate a small
+denominator at small \(s\). The normalization by the prior variance
+\(S\) makes the bound a fraction of what is at stake before the
+report. The figure \(\tfrac13\) is a statement about \(k\to0\): then
+\(s_1/S\to0\) and the step from one buyer to none carries no mass.
+Without that restriction the supremum is \(\tfrac23\) (Theorem DR6),
+reached at the exit step; the bound (c) is consistent with it, since
+its first term is below \(S\) whenever the exit step lies in \((0,S)\)
+(for \(s_1\ge S\) nobody enters and \(\mathcal R(S)=0\)), but is not sharp. Theorem DR1 is a
+statement under observed entry. Under hidden entry the one-insider
+window narrows for \(\nu\Delta<0.33837\). In the fast-trading limit
+the boundary \(k=\pi_{\mathrm{dev}}\), its lower end in \(k\) and its upper
+end in \(s\), sits at \(s=(k/b_{\mathrm{dev}})^2=O(k^2)\), with
+\(b_{\mathrm{dev}}:=\pi_{\mathrm{dev}}/\sqrt s\to\sigma/\sqrt{2\nu}\) and
+\(\pi_{\mathrm{dev}}\) the profit of an unexpected second entrant
+(Proposition~\ref{he:prop:dev}),
+and since the loss never exceeds \(s\), any jump there is \(O(k^2)\).
+

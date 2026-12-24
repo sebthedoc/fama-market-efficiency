@@ -1,0 +1,234 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\section[The Gaussian game at the next order]{The Gaussian capacity game for small rent: the uniform band corrected at the next order}\label{dx:sec}
+
+\subsection{Result}
+
+The setting is that of Section~\ref{ef:sec:setting}: a stationary Gaussian fundamental, $a>0$, $\mu_0\sim N(0,V_0)$, record from time $0$, payoffs as long-run averages $\liminf_H H^{-1}\int_0^H$. The uniform band is the candidate for
+$k\to0$, but for $a>0$ it does not have a linear Bayesian price, and the defect is of the order $V/V_0$ of the terms that fix the band (Section~\ref{ns:sec:band}). We show that the defect can be removed at that order. The price is kept \emph{exactly} linear and the shape of the error law moves with the flow.
+
+Let $u=u(k/V_0)$ be the small root of
+\begin{equation}\label{dx:eq:u}
+ 3u^3(1-u)=2k/V_0,\qquad\text{so } u=\Bigl(\frac{2k}{3V_0}\Bigr)^{1/3}(1+O(u)).
+\end{equation}
+Sections~\ref{cu:sec}, \ref{cv:sec} and~\ref{ck:sec} use the letter $u$ for $\bar u=(2k/(3V_0))^{1/3}$ itself. Here $u=\bar u+\frac13\bar u^2+O(\bar u^3)$, so $\frac32u$ and $\frac32\bar u$ differ by $\frac12\bar u^2+O(\bar u^3)$, which is inside all error terms below.
+
+\begin{theorem}[an approximate equilibrium]\label{dx:thm:main}
+There are absolute constants $C$ and $u_0>0$ such that for $u\le u_0$ the Gaussian game has a centred profile $(x,\mathfrak p)$, with $\mathfrak p$ its exact Bayesian price rule, and a deterministic time $T_0$ with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item For $t\ge T_0$ the price is $dp=-ap\,dt+\lambda\,dQ$ on every path, with $\sz^2\lambda^2=\Sigma(1-u)$, and $\operatorname{Var}(\mu_t\mid\FQ_t)=uV_0$.
+\item $J(x;\mathfrak p)\ge\cz\bigl(1-\tfrac32u-C\,u^{3/2}\log\tfrac1u\bigr)$.
+\item $J(x';\mathfrak p)\le\cz\bigl(1-\tfrac32u+C\,u^2\bigr)$ for every strategy $x'$.
+\end{enumerate}
+So no deviation gains more than $C\cz u^{3/2}\log\frac1u=O\bigl(\cz(k/V_0)^{1/2}\log(V_0/k)\bigr)$, which is $o\bigl(\cz(k/V_0)^{1/3}\bigr)$, and the error variance is $(2/3)^{1/3}(kV_0^2)^{1/3}(1+O(u))$.
+\end{theorem}
+
+\emph{In plain words.} If the charge is small, there is a strategy that is almost a best reply to the price it produces. Except at the start and in rare pauses, the trader keeps the error nearly
+uniform on a band. She hides at all times, so the market learns only from a flow that looks like noise. The shape of the error law is corrected a little so that the
+exact price is linear in the flow. Against a linear price the best payoff can be computed, and the profile reaches it up to a term that is small even
+compared with what the charge costs her.
+
+The profile is not an equilibrium: its price is linear and it trades inside the band, where the best reply waits (Corollary~\ref{ef:cor:linear} and its proof). An exact equilibrium of the Gaussian game remains open. In the language of Section~\ref{cv:sec} the profile is a centred $\epsilon$-equilibrium with $\epsilon=C\cz u^{3/2}\log\frac1u$ per unit of time, on an infinite horizon and with an exact Bayesian price. This $\epsilon$ is of smaller order than the loss $\frac32u\cz$, but
+it is tied to $k$: for a fixed $k$ nothing is proved about smaller $\epsilon$. The constants $C$ and $u_0$ are not computed, so no explicit rent is named below which the theorem applies. The order rate grows linearly in the error and is not bounded. So the profile does not belong to the game with a ceiling on the rate of Section~\ref{ge:sec}.
+
+The error variance agrees with what is proved by other routes: Theorem~\ref{cv:thm:error} and Theorem~\ref{ck:thm:eq}(ii) give $(1+o(1))(2kV_0^2/3)^{1/3}$ for every centred $\epsilon$-equilibrium with $\epsilon=o(u\cz)$. The present theorem shows that there are such profiles. The rest of the section proves it.
+
+\subsection{Units and the linear equation for the shape}
+
+Choose the units of value, time and flow so that $\Sigma=\sz=1$ and $uV_0=1$. Then
+\begin{equation}\label{dx:eq:units}
+ a=\frac u2,\quad \cz=1,\quad \lambda=(1-u)^{1/2},\quad \vk=\sqrt3\,u\lambda .
+\end{equation}
+Let $g$ be the density of $N(0,1)$ and $P_\tau$ the Ornstein--Uhlenbeck semigroup with generator $\mathcal L=a(\partial^2-e\partial)$,
+\[
+ P_\tau\varphi(e)=\E\varphi\bigl(\rho e+\sqrt{1-\rho^2}\,Z\bigr),\qquad \rho=e^{-a\tau},\ Z\sim N(0,1).
+\]
+We look for a price $dp=-ap\,dt+\lambda dQ$ and write the conditional density of $e_t=\mu_t-p_t$ as $f_t=g\,h_t$. Let $S_t(e)$ be adapted to the flow with $\int S_t=\int eS_t=0$, and put
+\begin{equation}\label{dx:eq:x}
+ df_t=\bigl[a(f_t'+ef_t)'+\lambda S_t'\bigr]dt+S_t\,dQ,\qquad x_t(e)=\frac{S_t(e)-\lambda f_t'(e)}{f_t(e)} .
+\end{equation}
+By It\^o's formula $\pi_t(v)=f_t(v-p_t)$ satisfies
+\begin{equation}\label{dx:eq:zakai}
+ d\pi=\bigl[\tfrac12\pi''+a(v\pi)'\bigr]dt+x_t(v-p_t)\,\pi\,dQ ,
+\end{equation}
+because $1-\lambda^2=2a$ and the terms $\pm\lambda S'$ cancel. This is the filtering equation with $\hat x=\int x_tf_t=0$. Further $\int ex_tf_t=\lambda$, and $\int ef_t=0$ is preserved. So any choice of $S$ that keeps $f_t$ positive gives a centred profile with an exactly linear price; what must be chosen is $S$.
+
+\paragraph{The target.} For $0<\delta\le\frac12$ let $f_b$ be the density of $Y+\delta Z$, with $Y$ uniform on $[-b,b]$ and independent of $Z$, and $b^2=3(1-\delta^2)$, so that $f_b$ has variance $1$. Let $h_b=f_b/g$, and
+\[
+ \bar h=(1-\varsigma)h_b+\varsigma,\qquad \bar f=g\bar h=(1-\varsigma)f_b+\varsigma g,\qquad \bar S=-\frac a\lambda\,g\,\bar h'=-\frac a\lambda(\bar f'+e\bar f).
+\]
+Then $\int\bar S=0$, and $\int e\bar S=-\frac a\lambda(\int e^2\bar f-1)=0$, and $\lambda\bar S'+a(\bar f'+e\bar f)'=0$: with $S=\bar S$ the density $\bar f$ is the rest point of the drift. We take
+\begin{equation}\label{dx:eq:par}
+ \delta=u^{1/4},\qquad \varsigma=A\,u^{1/2}\log\tfrac1u ,
+\end{equation}
+with a large absolute constant $A$, and $S_t=c_t\bar S$ with $c_t\in[0,1]$ adapted, of bounded variation, $c=0$ at the start $t=0$, where $h=1$. In terms of $h$ \eqref{dx:eq:x} is $dh=[\mathcal Lh-c\,\mathcal L\bar h]dt-\frac a\lambda c\,\bar h'dQ$, with the solution
+\begin{equation}\label{dx:eq:h}
+ h_t=1+(1-\varsigma)\Bigl[c_th_b-\int_{[0,t]}P_{t-r}h_b\,dc_r\Bigr]-\frac{a(1-\varsigma)}\lambda\int_0^tc_r\,P_{t-r}h_b'\,dQ_r .
+\end{equation}
+The kernel is smooth in $r$ and $c$ has bounded variation, so by partial integration the last term is defined for every continuous path. For deterministic $c$ the last term is Gaussian. In the profile below $c$ depends on the flow through stopping times, and the probability estimates are made for the field in which $c$ is not stopped. Below, $C$ and $c'$ are absolute constants that may change, and $u$ is small.
+
+\subsection{Bounds for the kernel}
+
+\begin{lemma}\label{dx:lem:kernel}
+Let $\rho=e^{-a\tau}$, $\theta^2=\delta^2/(1-\delta^2)$, $\omega=1-\rho^2+\theta^2$, $b'=b/(1-\delta^2)\le2$, and let $\phi_\omega$ be the centred Gaussian density of variance $\omega$.
+\begin{enumerate}[label=(\alph*)]
+\item $h_b=M*\phi_{\theta^2}$ with $M(z)=\frac{\sqrt{2\pi(1-\delta^2)}}{2b}\,e^{(1-\delta^2)z^2/2}\,1_{\{|z|\le b'\}}$. Hence $P_\tau h_b(e)=(M*\phi_\omega)(\rho e)$ and $P_\tau h_b'(e)=\int\phi_\omega(\rho e-z)\,dM(z)$. In particular $0\le P_\tau h_b\le C$, $|h_b^{(j)}|\le C\delta^{-j}$, $\int|h_b'|\le C$, and
+$P_\tau h_b(e)+|P_\tau h_b'(e)|\le Ce^{-\rho^2e^2/16}$ if $\rho|e|\ge5$.
+\item $|P_\tau h_b(e)-1|\le C\rho^2(1+e^2)$. If $\varphi$ is bounded and orthogonal to $1$ and $e$ in $L^2(g)$, then $|P_\tau\varphi(e)|\le C\sup|\varphi|\,\min(1,\rho^2(1+e^2))$.
+\item $\int_0^\infty|P_\tau h_b'(e)|^2d\tau\le\frac Ca\log\frac1\delta$ for all $e$, and for $m=|e|e^{-as}\ge5$ the integral over $[0,s]$ is at most $\frac Cae^{-m^2/8}$.
+\item $\int_0^\infty|\partial_eP_\tau h_b'(e)|^2d\tau\le\frac Ca\Bigl[\log\frac1\delta+\sum_\pm\frac1{\delta^2+(e\mp b')^2}\Bigr]$.
+\item $\int_0^\infty(P_\tau h_b(e)-1)_+\,d\tau\le C/a$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For $y\in[-b,b]$ complete the square: $\frac{e^2}2-\frac{(e-y)^2}{2\delta^2}=\frac{y^2}{2(1-\delta^2)}-\frac1{2\theta^2}\bigl(e-\frac y{1-\delta^2}\bigr)^2$. Put $z=y/(1-\delta^2)$. The formula for $P_\tau$ follows since the variances add. $M$ is bounded and of bounded variation, uniformly in $\delta\le\frac12$; $\omega\le\frac43$; and for
+$\rho|e|\ge5$, $|z|\le2$ one has $(\rho|e|-2)^2\ge(\frac35\rho e)^2$, where half of the exponent absorbs $\omega^{-1/2}$.
+
+(b) Let $K_\rho(e,y)=(1-\rho^2)^{-1/2}\exp\bigl\{[\rho ey-\frac12\rho^2(e^2+y^2)]/(1-\rho^2)\bigr\}$, so $P_\tau\varphi(e)=\int K_\rho(e,y)\varphi(y)g(y)dy$. For $\rho\le\frac12$ and $\rho|e|\le1$ the exponent is at most $2|y|$, and Taylor's formula gives
+\begin{equation}\label{dx:eq:mehler}
+ |K_\rho-1-\rho ey|\le C\rho^2(1+e^2)(1+y^4)e^{2|y|},\qquad |\partial_eK_\rho-\rho y|\le C\rho^2(1+|e|)(1+y^4)e^{2|y|}.
+\end{equation}
+As $h_b-1$ and $\varphi$ are orthogonal to $1$ and $e$, the claims follow in this range. Otherwise $\rho^2(1+e^2)\ge\frac14$ and boundedness suffices.
+
+(c) $h_b'$ is odd, and orthogonal to $e$ because $f_b$ has variance $1$. For $\rho\ge\frac12$ we use $|P_\tau h_b'|\le C\omega^{-1/2}\le C(a\tau+\delta^2)^{-1/2}$, whose square integrates to $\frac Ca\log\frac1\delta$. For $\rho\le\frac12$ and $\rho|e|\ge1$ we use $|P_\tau h_b'|\le Ce^{-\rho^2e^2/16}$, and for $\rho\le\frac12$, $\rho|e|\le1$ the bound
+$C\rho^2(1+e^2)$ from \eqref{dx:eq:mehler} and $\int|h_b'|\le C$ with Gaussian tails. With $d\tau=-d\rho/(a\rho)$ both parts give $C/a$. The last claim is (a), since $\rho|e|\ge m$ for $\tau\le s$.
+
+(d) $\partial_eP_\tau h_b'(e)=\rho\int\phi_\omega'(\rho e-z)\,dM(z)$. The measure $dM$ has atoms at $\pm b'$ and a bounded density between them. For $\rho\ge\frac12$ this gives the bound $C\omega^{-1}\sum_\pm e^{-(\rho e\mp b')^2/(4\omega)}+C\omega^{-1/2}$. If $|e|\le4$, then $(\rho e\mp b')^2\ge\frac12(e\mp b')^2-(1-\rho)^2e^2$ and
+$(1-\rho)^2e^2\le C\omega$, and $\int\omega^{-2}e^{-d^2/(4\omega)}d\omega\le C/(\theta^2+d^2)$ over $\omega\ge\theta^2$. If $|e|>4$, either $\rho|e|\ge3$ and the exponentials are at most $e^{-1/(4\omega)}$, or $\omega\ge\frac7{16}$. For $\rho\le\frac12$ argue as in (c) with the second bound in \eqref{dx:eq:mehler}.
+
+(e) By (a) and (b), $(P_\tau h_b-1)_+\le C\min(1,\rho^2(1+e^2))$, and it vanishes if $\rho|e|$ exceeds a constant.
+\end{proof}
+
+\subsection{The profile}\label{dx:sec:profile}
+
+\paragraph{Start.} On $[0,T_0]$ the trader uses $x=\lambda_1e/V_t$ with a constant $\lambda_1$, the conditional law of $e$ is $N(0,V_t)$, and $\dot V=1-2aV-\lambda_1^2$; we choose $T_0=1/u$ and $\lambda_1$ so that $V$ falls from $V_0$ to $1$. This is the linear Gaussian filter, and the profile is centred. From now on time is counted from $T_0$, where $h=1$.
+
+\paragraph{Cycles.} Put $T=u^{-4}$, $w=u^{-2}$, $t_j=jT$, and let $R=(\varkappa_0\varsigma a)^{-1}$ with a small absolute constant $\varkappa_0$; $R\le u^{-3/2}$ for small $u$. In the cycle $[t_j,t_{j+1})$ let $c$ rise linearly from $0$ to $1$ in the time $R$ and then stay at $1$. At the time $\sigma_j\le t_{j+1}-w$ it jumps to $0$, where it stays until $t_{j+1}$. Here $\sigma_j$ is the first time in the cycle at which
+\begin{equation}\label{dx:eq:stop}
+ |N^j_t(e)|\ge\frac\varsigma{16}\min\Bigl(1,\frac1{|e|e^{-a(t-t_j)}}\Bigr)\quad\text{or}\quad|\partial_eN^j_t(e)|\ge1\quad\text{for some }e ,
+\end{equation}
+or $t_{j+1}-w$ if there is none before, and $N^j_t=-\frac{a(1-\varsigma)}\lambda\int_{t_j}^{t}c_rP_{t-r}h_b'\,dQ_r$ is the noise of the cycle. Since $c$ returns to zero, \eqref{dx:eq:h} reads
+\[
+ h_t=1+\sum_{j:t_j\le t}Y^j_t,\qquad Y^j_t=(1-\varsigma)\Bigl[c_t1_{\{t<t_{j+1}\}}h_b-\int_{[t_j,t\wedge t_{j+1})}P_{t-r}h_b\,dc_r\Bigr]+N^j_t ,
+\]
+with $N^j_t=P_{t-\sigma_j}N^j_{\sigma_j}$ for $t\ge\sigma_j$.
+
+\begin{lemma}[positivity on every path]\label{dx:lem:pos}
+For all $t$ and $e$ and every path, $\varsigma/2\le h_t(e)\le C$ and $|\partial_eh_t(e)|\le C/\delta$.
+\end{lemma}
+\begin{proof}
+Let $m_j=|e|e^{-a(t-t_j)}$, and $n_j=(1+|e|)e^{-a(t-\sigma_j)}$ if $t\ge\sigma_j$, $n_j=\infty$ otherwise. We claim
+\begin{equation}\label{dx:eq:Y}
+ Y^j_t(e)\ge-(1-\varsigma)-\frac\varsigma8,\qquad |Y^j_t(e)|\le C\min\Bigl(1,\frac1{m_j},n_j^2\Bigr).
+\end{equation}
+First bound: the terms with $h_b\ge0$ and with the downward jump are nonnegative, and by Lemma~\ref{dx:lem:kernel}(e) the rising part contributes at least $-(1-\varsigma)\bigl(1+\varkappa_0\varsigma a\cdot C/a\bigr)$, where $C\varkappa_0\le\frac1{16}$ by the choice of $\varkappa_0$. The noise is at most $\varsigma/16$ up to $\sigma_j$ by continuity, and afterwards
+because $P$ is a contraction for the supremum. Second bound: boundedness is clear. If $m_j\ge5$, then $\rho|e|\ge m_j$ for all kernels that occur, and (a) bounds the terms with $h_b$; the noise is at most $\varsigma/m_j$ up to $\sigma_j$, and afterwards, with $B_j=e^{a(\sigma_j-t_j)}\ge1$ and $\rho=e^{-a(t-\sigma_j)}$,
+\[
+ |N^j_t(e)|\le\varsigma\,\E\min\Bigl(1,\frac{B_j}{|\rho e+\sqrt{1-\rho^2}Z|}\Bigr)\le\varsigma\Bigl(\frac{2B_j}{\rho|e|}+\Pp\bigl(|Z|>\tfrac12\rho|e|\bigr)\Bigr)\le\frac{C\varsigma}{m_j},
+\]
+as $B_j/(\rho|e|)=1/m_j$ and $\rho|e|\ge m_j$. If $t\ge\sigma_j$, the terms with $h_b$ are $(1-\varsigma)\int(P_{t-\sigma_j}h_b-P_{t-r}h_b)dc_r$ over the rising part, at most $Cn_j^2$ by (b). $N^j_{\sigma_j}$ is odd and orthogonal to $e$, so (b) applies to it as well.
+
+Fix $t$ and $e$. If $|e|<1$, all cycles but the last have $n_j\le2e^{-aw}$, with a further factor of at most $e^{-aw}$ for each step back. If $|e|\ge1$, then $n_j\le2e^{-aw}m_{j'}$ for $j<j'$, and $m_{j+1}\ge e^{aw}m_j$. Let $j^*$ be the last $j$ with $m_j\le e^{aw/2}$, or the first cycle if there is none. The cycles after $j^*$ contribute at most $C\sum1/m_j\le Ce^{-aw/2}$, those before
+it at most $C\sum n_j^2\le Ce^{-aw}$. As $aw=1/(2u)$, all but one of the $Y^j$ add up to at most $Ce^{-1/(4u)}\le\varsigma/8$ in absolute value. By \eqref{dx:eq:Y}, $h_t\ge1-(1-\varsigma)-\frac\varsigma4\ge\frac\varsigma2$, and $h_t\le C$.
+
+For the derivative, $\partial P_\tau=\rho P_\tau\partial$ gives $|\partial_eY^j_t|\le C\delta^{-1}$, with the additional factor $e^{-a(t-\sigma_j)}$ for $t\ge\sigma_j$, and the sum over past cycles is geometric.
+\end{proof}
+
+\begin{lemma}[early stops are rare]\label{dx:lem:stop}
+If $Q$ is a Brownian motion and $A$ is large enough, $\Pp(\sigma_j<t_{j+1}-w)\le u^2$.
+\end{lemma}
+\begin{proof}
+Let $t_j=0$ and let $N$ be the Gaussian field with $c$ not stopped, $0\le s\le T$. By Lemma~\ref{dx:lem:kernel}(c) its standard deviation is at most $C(u\log\frac1u)^{1/2}$, and at most $Cu^{1/2}e^{-m^2/16}$ where $m=|e|e^{-as}\ge5$. By (d) that of $\partial_eN$ is at most $Cu^{1/2}/\delta=Cu^{1/4}$, and for $m\ge5$ it has a factor $e^{-c'm^2}$ as well, because in the formula for $\partial_eP_\tau h_b'$ one then has $|\rho e-z|\ge\frac35\rho|e|$ as in (a).
+Use the coordinates $(s,y)$ with $e=\sinh y$. The bounds $(1+|e|)\rho\,|P_\tau h_b^{(i)}(e)|\le C\delta^{-i}$ for $i=2,3$ (by (a), as the kernels decay in $\rho|e|$) and $|\partial_\tau P_\tau h_b^{(i)}|\le C\delta^{-i-2}$ show that both fields have $L^2$ increments of at most $Cu^{-K}(|\Delta s|^{1/2}+|\Delta y|)$ for $|\Delta s|,|\Delta y|\le1$, with an
+absolute $K$. The logarithm of the weight $\min(1,1/m)$ is Lipschitz in $(s,y)$. So the standard bound for suprema of Gaussian fields applies on each unit cell: if $v$ bounds the standard deviation there, the probability that a level $\ell\ge v$ is exceeded is at most $C(u^{-K}/v)^{K}e^{-\ell^2/(4v^2)}$. The cells with $|y|\le as+3$ number at most $u^{-K}$; there
+$\ell^2/v^2\ge c'A^2\log\frac1u$ for the first field and $\ell^2/v^2\ge c'u^{-1/2}$ for the second. In the cells with $|y|\approx as+i$, $i\ge3$, the exponent has the further factor $e^{c'e^{2i}}$, and the sum over $i$ converges. For large $A$ the total is at most $u^2$.
+\end{proof}
+
+\begin{lemma}[the filter]\label{dx:lem:filter}
+There is a strategy with $x_t=x_t(e_t)$ given by \eqref{dx:eq:x}, it has finite energy on finite horizons, its flow is a Brownian motion, and $f_t=gh_t$ is the conditional density of $\mu_t-p_t$ given $\FQ_t$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{dx:lem:pos}, $|x_t(e)|\le C_u(1+|e|)$ on every path: indeed $x=-\frac a\lambda c\,\bar h'/h+\lambda e-\lambda h'/h$. Let $Q$ be a Brownian motion under $\mathbb W$ and $\mu$ an independent copy of the fundamental. Since $p$ is a linear functional of $Q$, $\sup_{t\le H}(|\mu_t|+|p_t|)$ has a Gaussian tail, and
+$Z_t=\exp(\int_0^tx\,dQ-\frac12\int_0^tx^2dr)$ is a martingale by Novikov's criterion on short intervals \citep[Section~3.5]{karatzasshreve1991}. Under $Z\cdot\mathbb W$ we have $dQ=x\,dt+dB$ with a Brownian motion $B$ independent of $\mu$. This is the strategy.
+
+Let $q_t(v)dv=\E_{\mathbb W}[Z_t;\mu_t\in dv\mid\FQ_t]$. Both $q$ and $\pi_t(v)=f_t(v-p_t)$ solve the linear equation \eqref{dx:eq:zakai} under $\mathbb W$, with the same initial value. We show $q=\pi$. Stop when $|p|$ reaches a level $r$; then $|x_t(v-p_t)|\le C_{u,r}(1+|v|)$. On a short interval $[0,\epsilon]$ the conditional second moment of $Z_t$ given $\mu_t=v$ is at most
+$Ce^{C\epsilon v^2}$, while $\mu_t$ has a density with a Gaussian tail, so $\E_{\mathbb W}\int q_t^2dv$ is bounded; for $\pi$ this is clear. Let $\varpi=q-\pi$ and $G_t(v)=\exp(-Lt(1+v^2))$. The energy identity, after the usual mollification in $v$, is
+\[
+ \frac d{dt}\E_{\mathbb W}\!\int\!\varpi^2G=\E_{\mathbb W}\!\int\Bigl[-\varpi'^2G+\varpi^2\bigl(\tfrac12G''+aG-avG'+x^2G-L(1+v^2)G\bigr)\Bigr]dv .
+\]
+Since $G''\le4L^2t^2v^2G$ and $-vG'=2Ltv^2G$, the bracket is nonpositive for $t\le\epsilon$ if $L$ is large and then $\epsilon$ is small, both depending on $u$ and $r$ only. So $\varpi=0$ on $[0,\epsilon]$. Repeat this from $\epsilon$ on, with $\pi_\epsilon$ as the initial law, and let $r\to\infty$.
+
+Hence $\E_{\mathbb W}[Z_t\mid\FQ_t]=\int\pi_t=1$, so $Q$ is a Brownian motion under $Z\cdot\mathbb W$ too, and $\pi_t$ is the conditional density. The energy is finite because $\E e_t^2$ is bounded on finite horizons.
+\end{proof}
+
+\subsection{Payoffs: proof of Theorem~\ref{dx:thm:main}}
+
+\emph{(i)} The price is linear by construction. The conditional variance has the martingale part $\int e^2S_t\,dQ=0$, as $\bar S$ is odd, and the drift $1-\lambda^2-2a\operatorname{Var}=2a(1-\operatorname{Var})$. It starts at $1$ and stays there.
+
+\emph{(ii)} The surplus at time $t$ is $\E\int x_tef_t-\vk\,\E\int|x_t|f_t=\lambda-\vk\,\E\int|c_t\bar S-\lambda f_t'|\,de$. By Lemma~\ref{dx:lem:pos} the integral is always at most $C/\delta$, so the surplus lies in $[-1,1]$. The times in $[t_j,t_j+R+w]\cup[t_{j+1}-w,t_{j+1}]$ are a fraction of at most $Cu^2$, and
+early stops have probability at most $u^2$. At all other times $c_t=1$ and
+\[
+ h_t=\bar h+N^j_t+r_t ,
+\]
+where $r_t$ collects $1-\int P_{t-r}h_b\,dc_r$ over the rising part of the cycle, and the past cycles. By Lemma~\ref{dx:lem:kernel}(b) and \eqref{dx:eq:Y}, and $\partial P_\tau=\rho P_\tau\partial$, the remainder satisfies $\int g(|r_t'|+|e||r_t|)de\le Ce^{-c'/u}$. The derivative and the size of the noise satisfy, by (c) and (d) and since $Q$ is a Brownian motion,
+\[
+ \E\int g\bigl(|\partial_eN^j_t|+|e||N^j_t|\bigr)de\le C\sqrt a\int g\Bigl[(1+|e|)\bigl(\log\tfrac1\delta\bigr)^{1/2}+\sum_\pm\frac1{\delta+|e\mp b'|}\Bigr]de\le C\sqrt u\,\log\tfrac1u .
+\]
+Further $\int|\bar S|\le Cu$, and since $f_b$ is even and unimodal
+\[
+ \int|\bar f'|\le(1-\varsigma)\,2f_b(0)+\varsigma\,2g(0)\le\frac1b+\varsigma\le\frac1{\sqrt3}+C\delta^2+\varsigma .
+\]
+So $\E\int|x_t|f_t\le\lambda/\sqrt3+C\sqrt u\log\frac1u$ by \eqref{dx:eq:par}, and with \eqref{dx:eq:units} the surplus is at least
+\[
+ \lambda-u\lambda^2-Cu^{3/2}\log\tfrac1u=1-\tfrac32u-O\bigl(u^{3/2}\log\tfrac1u\bigr).
+\]
+The start $[0,T_0]$ does not change long-run averages.
+
+\emph{(iii)} From $T_0$ on, the price is that of Theorem~\ref{la:thm:br} with $\eta=a$ and $D=1+\lambda^2=2-u$. This price is one functional of the flow, defined on every path. The cycles and pauses belong to the trader's own rule and not to the price, so a deviation whose flow would have triggered a pause does not change the price functional. On $[0,T_0]$ the price is linear as well, with the constant impact $\lambda_1$, so Lemma~\ref{ad:lem:moment}
+applies there: a strategy has finite energy, and its error at $T_0$ has a finite second moment. Part (a) of Theorem~\ref{la:thm:br} then gives $J(x';\mathfrak p)\le\Gamma^{\rm od}$ with, by \eqref{la:eq:gamma},
+\[
+ \Gamma^{\rm od}=\max_{L>\vk}\frac{D(L-\vk)}{2\lambda\,\mathcal E(L)},\qquad \mathcal E'=1+\frac{2a}DL\,\mathcal E\ \Rightarrow\ \mathcal E(L)\ge L+\frac{u}{3D}L^3 .
+\]
+With $r=\vk/L$ and $z=uL^2/(3D)$ the quotient $(L-\vk)/\mathcal E$ is at most $(1-r)/(1+z)\le1-(r+z)+(r+z)^2$. The minimum of $r+z$ over $L$ is at $L^3=3D\vk/(2u)=\frac{3\sqrt3}2D\lambda$, where $L=\sqrt3+O(u)$ and $r+z=\frac32u+O(u^2)$. As $(1-r)/(1+z)$ stays below $1-c'$ when $r+z$ is not small, and $D/(2\lambda)=1+O(u^2)$, we get
+$\Gamma^{\rm od}\le1-\frac32u+Cu^2$. The last statements of the theorem follow with \eqref{dx:eq:u}. \qed
+
+\begin{corollary}[a second route to the lower bound]\label{dx:cor:floor}
+$\mathfrak F_{\rm cen}\ge\cz(1-\frac32u-Cu^{3/2}\log\frac1u)$. So every equilibrium of the Gaussian game, if there is one, has at least this surplus, and $\limsup_{H\to\infty}V_H\le(3+o(1))\,uV_0$ as $k\to0$.
+\end{corollary}
+\begin{proof}
+The profile is centred and has finite energy on finite horizons, so it belongs to the class that defines $\mathfrak F_{\rm cen}$. Its rate is not bounded; this is allowed in Theorem~\ref{sr:thm}, by Proposition~\ref{sr:prop}(ii) and Lemma~\ref{sr:lem:density}. That theorem gives every equilibrium the surplus $\mathfrak F_{\rm cen}$, with no condition on the price rule. The bound on the error follows from
+Theorem~\ref{rc:thm:univ}(iii), as in the proof of Theorem~\ref{cu:thm:eq}.
+\end{proof}
+
+Both bounds are weaker than what is proved elsewhere. Theorem~\ref{cv:thm:value} has the error term $\frac{11}{10}\bar u^2$ in place of $Cu^{3/2}\log\frac1u$, and Proposition~\ref{cv:prop:general}(ii) has $2.348$ in place of $3$. The corollary is kept as an independent derivation of the leading term.
+
+\subsection{Numerical illustration, and what is open}
+
+\begin{numresult}[size of the gain]\label{dx:num:gain}
+Floating point, units \eqref{dx:eq:units}, without cycles and with $c=1$ throughout. The weight $\varsigma$ is set to four standard deviations of the noise at the worst $e$, and $\delta$ is the best of a short list. The best reply is $\Gamma^{\rm od}$ from \eqref{la:eq:root}. The entries are not bounds.
+\begin{center}\begin{tabular}{@{}rrrrr@{}}\toprule
+$u$ & best reply & profile & gain$/u$ & gain$/u^{3/2}$\\\midrule
+$10^{-1}$ & 0.85968 & 0.84389 & 0.158 & 0.50\\
+$10^{-2}$ & 0.98510 & 0.98422 & 0.088 & 0.88\\
+$10^{-3}$ & 0.99850 & 0.99846 & 0.039 & 1.24\\
+$10^{-4}$ & 0.99985 & 0.99985 & 0.016 & 1.59\\
+$10^{-5}$ & 0.99999 & 0.99998 & 0.006 & 1.92\\\bottomrule
+\end{tabular}\end{center}
+A separate grid filter for $u=0.1$, $\delta=0.35$, $\varsigma=0.5$, which does not use \eqref{dx:eq:h}, was run with a simulated fundamental on two seeds. Its mean differs from the linear price by $0.9\times10^{-3}$ and $2.4\times10^{-3}$ while the price moves by $1.54$ and $0.83$, and its density differs from $f_t$ by $1.0\times10^{-3}$ and $2.7\times10^{-3}$ in $L^1$.
+\end{numresult}
+
+\paragraph{Reading.} The error law is nearly uniform on a band of half-width $\sqrt{3uV_0}$, with edges blurred over a relative width $u^{1/4}$ and with a Gaussian component of small weight $\varsigma$. The blur gives finite rates. The Gaussian component is what the market must believe possible so that the shape may move with the flow and the density stays positive.
+
+\paragraph{Open.}
+\begin{enumerate}[label=(X\arabic*)]
+\item An exact equilibrium for small $k$, and $\epsilon$-equilibria with $\epsilon\to0$ at a fixed $k$. An exact equilibrium cannot have a constant-impact linear price (Corollary~\ref{ef:cor:linear}), so impact must react to the flow, or trade must not be centred.
+\item The best exponent of the gain. Here $S$ does not react to the present shape $f_t$; whether a feedback improves $\frac32$ is not known.
+\item Whether equilibria, if they exist, are close to this profile.
+\end{enumerate}
+\par\endgroup

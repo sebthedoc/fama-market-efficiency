@@ -1,0 +1,35 @@
+% Common to the complete book and to the nine parts: numbering by part.
+% The chapter counter is the part number (R for the record). The former chapters are group headings 3A, 3B, ...
+% (plain 3 if a part has one group); they do not reset sections, theorems, equations, tables or figures.
+\providecommand{\FrontCell}{\raggedright\hspace{0pt}}
+\makeatletter
+\newcounter{grp}
+\newif\ifonegroup
+\renewcommand{\thegrp}{\thechapter\ifonegroup\else\Alph{grp}\fi}
+\providecommand{\theHgrp}{}
+\renewcommand{\theHgrp}{\theHchapter.g\arabic{grp}}
+\def\@chapter[#1]#2{\refstepcounter{grp}%
+  \protected@edef\grp@label{\thegrp}\typeout{\@chapapp\space\grp@label.}%
+  \addcontentsline{toc}{chapter}{\protect\numberline{\grp@label}#1}%
+  {\let\thechapter\grp@label\chaptermark{#1}}%
+  \addtocontents{lof}{\protect\addvspace{10\p@}}\addtocontents{lot}{\protect\addvspace{10\p@}}%
+  {\let\thechapter\grp@label\@makechapterhead{#2}}\@afterheading}
+\newcommand{\appendixgroups}{\def\@chapapp{\appendixname}}
+\newcommand{\resetpartcounters}{%
+  \setcounter{grp}{0}\setcounter{section}{0}\setcounter{theorem}{0}\setcounter{equation}{0}%
+  \setcounter{table}{0}\setcounter{figure}{0}\setcounter{footnote}{0}}
+\newcommand{\setpart}[1]{\setcounter{chapter}{#1}\resetpartcounters\def\@chapapp{\chaptername}}
+% in the complete book
+\renewcommand{\thepart}{\arabic{part}}
+\newcommand{\bookpart}[2]{\setpart{#1}\setcounter{part}{\numexpr#1-1\relax}\part{#2}\markboth{\MakeUppercase{Part #1. #2}}{}}
+\newcommand{\bookrecord}{\setpart{10}\renewcommand{\thechapter}{R}\part*{The record}\addcontentsline{toc}{part}{The record}\markboth{THE RECORD}{}}
+% Front text and imported statements of a part carry their own numbers (n.0.m), so that they never shift a number of the book.
+\newenvironment{frontnumbering}{%
+  \def\thesection{\thechapter.0.\arabic{section}}\def\thetheorem{\thechapter.0.\arabic{theorem}}%
+  \def\theequation{\thechapter.0.\arabic{equation}}\def\thetable{\thechapter.0.\arabic{table}}\def\thefigure{\thechapter.0.\arabic{figure}}%
+  \def\theHsection{front.\theHchapter.\arabic{section}}\def\theHtheorem{front.\theHchapter.\arabic{theorem}}%
+  \def\theHequation{front.\theHchapter.\arabic{equation}}\def\theHtable{front.\theHchapter.\arabic{table}}\def\theHfigure{front.\theHchapter.\arabic{figure}}%
+  \resetpartcounters}{\par\resetpartcounters}
+% An imported statement: \begin{imported}{Theorem}{its:label} ... \end{imported}. It prints the number of the complete book.
+\newenvironment{imported}[2]{\par\addvspace{\medskipamount}\noindent{\bfseries #1~\ref{#2}.}\ \itshape}{\par\addvspace{\medskipamount}}
+\makeatother

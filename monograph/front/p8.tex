@@ -1,0 +1,103 @@
+% Front text of Part 8, Audits and penalties: abstract and introduction. Input after the common sheet and the common opening.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+
+\section*{Abstract}
+
+A designer recommends how an informed trader should trade. The trader would gain by trading less aggressively, which leaves the price less accurate. The designer sees the order flow, which is noisy, and one noisy observation of the true value, and may charge a penalty up to a cap that grows in proportion to time. What can the penalty enforce? In a linear Gaussian model whose price response does not depend on the order flow, let the observation come at the known end of the period. Then no such penalty lowers the long-run gain from deviating below the gain from the best deviation that leaves no trace in the order flow. The trader deviates until shortly before the date and then complies, and the evidence fades exponentially. If the date is uniformly random and secret, the observation can have value. For one penalty based on all the evidence we prove that the long-run value of the best penalty exists for every cap. The value itself is not known. At one set of parameters computer-assisted bounds enclose its worst case over an interval of targets, with a ratio of 1.485 between the ends. No independent human referee has examined the proofs.
+
+\section*{Introduction}
+
+\subsection*{The problem}
+
+Somebody is supposed to behave in a certain way and would gain by behaving otherwise. The behaviour cannot be seen. What can be seen is a record in which it is mixed with noise, and now and then an auditor takes a closer look, which is noisy too. Penalties can depend on this evidence only, and they cannot be arbitrarily large. How much of the gain from misbehaving can they take away?
+
+In a static problem the answer is a matter of statistics: a bounded penalty takes away at most its cap times a number between zero and one, the total variation distance, which says how well the evidence separates the two kinds of behaviour. When behaviour extends over time, something else matters as well: whether the agent knows when the closer look is taken. A firm that knows the date of the inspection can clean up the day before. This part asks how much that is worth to the agent, in a model where the question has an exact meaning, and what a secret date changes.
+
+The agent is an informed trader. The value of an asset is a mean-reverting process $\mu$, driven by a Brownian motion with variance rate $\Sigma$ and drawn back to its mean at the rate $a>0$. The trader sees $\mu$ and trades at the rate $x$ with capacity $T$, at the cost $x^2/(2T)$ and a fixed cost $kT$ per unit of time. The public sees the order flow $Q$, which is $x$ plus Brownian noise of size $\sigma$. The designer posts a price that moves with the order flow by a rule set in advance, and recommends a strategy for which the posted price is the best estimate of $\mu$ and its error variance is at most a target $v$. The function $J(u)$ is the profit per unit of time from holding the error variance at $u$ in this way. It is largest at a value $w$. The target is smaller than $w$: the designer wants a more accurate price than the trader does. So a trader who holds back earns more, and the difference is
+\[
+ G(v)=J(w)-J(v)>0 .
+\]
+The designer may charge the trader. A charge can depend on the order flow and on a \emph{mark}, a noisy observation $Y=\mu+\tau\zeta$ of the value at one date. The \emph{rent} is what the best deviation earns beyond the recommended strategy, after charges and per unit of time, under the charge that makes this smallest. In the theorem on a known date the designer chooses the response of the price together with the charge. A rent of zero would mean full enforcement.
+
+\subsection*{The idea}
+
+\emph{What the order flow can do.} Suppose that the trader trades so that the uncertainty about $\mu$ of somebody who sees the order flow and knows the strategy is $w$ instead of $v$. The price rule stays as it is. Then the order flow is Brownian motion of the same size as before. Its law is exactly the recommended one, and no charge that depends on the order flow alone can tell the two apart. Other deviations do show, and against them a charge on the flow is useful: without any charge the long-run rent is larger than $G(v)$ (Theorem~\ref{ml:thm:zero}, for a constant response of the price), and an explicit charge of at most $C_{\mathrm{flow}}(v)$ per unit of time (Proposition~\ref{vt:st:7}) brings it down to $G(v)$ in the long run. No charge on the order flow brings it lower.
+
+\emph{What a mark at a known date can do.} The trader deviates until $D$ units of time before the date and then returns gradually to the recommended behaviour: the recommended response is adopted at once, but the trader keeps a private estimate of what the order flow reveals. The order flow keeps the recommended law throughout. The value moves on and forgets, so what the mark still reveals about the earlier deviation is of order $e^{-aD}$. The trader gives up only the gain of the last $D$ units of time. Over a long horizon this is a negligible share, while the evidence can be made as weak as one likes.
+
+\emph{What a secret date can do.} Against a date that may be any moment there is no time to clean up. The mark can then have value. How much depends on how well one look can separate the two laws and on how the trader reshapes the deviation in response. This is a game between a test and a deviation, and most of this part is about its value.
+
+\subsection*{The main theorems in words}
+
+\emph{A mark at a known date} (Theorem~\ref{vt:st:14}). The assumptions are these.
+\begin{enumerate}[label=--]
+\item The target lies above the initial error variance $v_0>0$ and below the trader's own optimum, $v_0<v<w$. At the target the recommended order rate per unit of error, $b_v$, is smaller than the capacity $T$, and the profit $J(v)$ exceeds the outside option $f$. These conditions, with $0<\underline v<v_0$ and a ceiling $L$ on the price response that is large enough, are Assumption~\ref{vt:st:4}.
+\item The response of the price to the flow is a deterministic function of time between zero and $L$, and it keeps the error variance of the recommended strategy between $\underline v$ and $v$.
+\item The mark is taken at the end of the horizon $H$. Its noise is Gaussian with $\tau>0$ and independent of every strategy.
+\item The charge is the sum of two accounts, both nonnegative. One depends on the order flow only and is at most $CH$. The other depends on the order flow and the mark and is at most $zH$. Neither account may be spent on the other.
+\item The recommended strategy, after the expected charge, earns at least $f$ per unit of time.
+\end{enumerate}
+The trader may use every strategy that depends on the past and on private randomisation and has a finite expected integral of $x^2$. Let the horizon $H$ grow while $C$ and $z$ stay fixed. Then for every $C\ge0$ and every finite $z\ge0$ the rent does not fall below $G(v)$ in the limit. If in addition $C\ge C_{\mathrm{flow}}(v)$, an explicit number, the rent converges to $G(v)$. So the mark adds nothing, whatever the size of $z$. The shortfall below $G(v)$ at a finite horizon is at most of order $(\log H+z)/H$. The convergence is uniform on a compact interval of targets on which the first assumption holds, if $C$ is at least the largest $C_{\mathrm{flow}}(v)$ on it.
+
+The limit is the same if the two accounts are merged into one charge between zero and $(C+z)H$ (Remark~\ref{vt:st:16}). It is also the same if the response of the price may depend on past order flow, provided that it is constant between the points of a time grid and that the bounds on the variance hold on every path (Theorem~\ref{sa:thm:adapted}). For responses that change continuously with the flow this is not proved. To push the rent below $G(v)$ by a fixed amount, $z$ must be at least of order $e^{aD}$ for every length $D$ of the return that is a small share of the horizon (Corollary~\ref{vt:st:15}). This condition is necessary. We do not construct a penalty that suffices and that the trader would accept.
+
+\emph{A secret date: the long-run value exists} (Theorem~\ref{ml:thm:limit}). Assumption~\ref{vt:st:4} holds, and $\tau>0$. The response of the price is the constant that belongs to $v$. The date is uniform on the whole horizon, independent of everything else, and the trader does not know it. There is one charge, a function of the order flow, the date and the mark, with values between zero and $CH$. No participation constraint is imposed here. The trader may randomise privately. Then for every $C\ge0$ the smallest rent converges as $H\to\infty$. If $R_H$ is the smallest rent at the horizon $H$, the limit is
+\[
+ R_\infty=\inf_{h>0}\Bigl(R_h+\frac{\mathsf K}h\Bigr)
+\]
+with a constant $\mathsf K$ that depends on the parameters, on $v$ and on $C$, but not on $h$ or $H$. So the smallest rent at any finite horizon $h$ is at least the limit minus $\mathsf K/h$. No rate in the other direction is proved.
+
+The \emph{deterrence gain} $\mathfrak D_H(v,C)$ is $G(v)$ minus this rent at the horizon $H$. Its long-run value $\mathfrak D_\infty(v,C)$ is concave and nondecreasing in $C$ and grows at most as fast as $C$ (Corollary~\ref{ml:cor:prop}). It is negative without a charge. It is positive exactly above a break-even size of $C$, which is at most $C_{\mathrm{flow}}(v)$ (Corollary~\ref{ml:cor:breakeven}). As $C$ grows it approaches $G(v)$ at least at an exponential rate (Corollary~\ref{sa:cor:trunc}), and below an explicit size of $C$ it is strictly smaller than $G(v)$ (Theorem~\ref{sa:thm:upper}). At every finite horizon an optimal charge exists. It takes the whole cap where a least favourable deviation is more likely than compliance, and nothing where it is less likely (Theorem~\ref{sa:thm:saddle}). This least favourable element is a limit of deviations, and we do not know whether a strategy of the trader produces it.
+
+\emph{How large the value is at one benchmark} (Certificate~\ref{vt:st:22}). Take $a=0.3$, $\Sigma=\sigma=1$, $k=0.05$, $f=0.20$, $\tau=0.10$ and $C=0.05$, with $T$ and $v_0$ as in Remark~\ref{vt:st:17}. Then
+\[
+ 0.0073977\ \le\ \lim_{H\to\infty}\ \inf_{0.18\le v\le0.22}\mathfrak D_H(v,0.05)\ \le\ 0.0109828038513763 .
+\]
+For comparison, $G(0.22)$ is about $0.078$ and $G(0.18)$ about $0.132$ (floating point). The upper end comes from a deviation at $v=0.22$, so at that target the long-run rent under the best penalty of this size is still more than five sixths of $G(v)$.
+
+This bracket is computer-assisted. The lower end evaluates, in outward-rounded interval arithmetic, a bound that is proved for all parameters under Assumption~\ref{vt:st:4} (Theorem~\ref{ob:thm:main}). The computation takes that theorem as given. The upper end is an interval enclosure of the inequality in Theorem~\ref{vt:st:20} for one linear deviation. The step from that inequality to the computed quantities is written out after Certificate~\ref{vt:st:22}. The programs for both ends have been rerun with the same results. Nobody independent of the author has checked them.
+
+Two further certificates concern a different question, whether one sanction, calibrated on the stationary causal linear deviations that leave the law of the order flow unchanged, deters all deviations in that class. For all causal linear deviations the answer is no. A small deviation that changes the law of the order flow costs the trader an amount of second order and lowers the probability of the sanction at first order, and at $v=0.20$ one such deviation has a net gain of about $0.0034$ per unit of time (floating point). Within the class the answer is yes. Certificate~\ref{vt:st:24} proves this at $v=0.20$ for a sanction that sees the order flow in a window of any length $H\ge100$ around the audit date and is calibrated for that length. Certificate~\ref{vt:st:25} is the stationary version on the whole interval of targets, divided into $800$ pieces. The reductions to computed quantities are proved in Appendix~\ref{rq:ch}, and the computations themselves are taken from programs. All $800$ have been recomputed and agree with the record. The bracket above does not use either certificate.
+
+Certificate~\ref{vt:st:23} shows that one nonlinear perturbation lowers the upper bound in the seventeenth decimal place; it is of qualitative interest only. Its reduction to computed quantities is proved in Section~\ref{r23:sec}.
+
+\subsection*{A map}
+
+\begin{enumerate}[label=--]
+\item Chapter~\ref{sec:timing} contains the model, the charge on the order flow, the theorem on a known date, the problem with one penalty and a secret date, and the certificates.
+\item Chapter~\ref{ch:mechanism-fragility} collects five sections in simpler models, each with its own notation. Two are on a trader who is active only part of the time. One shows that charges and forfeitures cannot push the long-run error below the level at which entry pays if the trader is to take part, for competitive prices, capacity fixed in advance, and a Gaussian filter whose variance has no random part. One bounds what a bounded forfeiture can enforce against one given deviation, by total variation. One is on clearing in batches.
+\item The chapter on two delayed marks computes how much two marks reveal about a deviation that ended before both of them, and, for marks with independent noise, how to divide a budget for precision between an early and a late one. The decay is set by the earlier one (Corollary~\ref{mm:cor:law}). The case in which the trader deviates again between the marks is not treated.
+\item Appendix~\ref{app:secret_audit} contains the proofs for one penalty and a secret date: duality and the form of an optimal penalty, bounds for all parameters, the existence of the limit, a comparison of finite and infinite horizons with a better constant, and the penalty with two accounts that gives the lower end of the bracket. It also contains the theorem on a known date for price responses that depend on past order flow.
+\item Appendix~\ref{app:supplement} returns to separate accounts. With a secret uniform date, deterministic price responses and a flow account of at least $C_{\mathrm{flow}}(v)$ on a compact interval of targets, a small mark account lowers the long-run rent below $G(v)$ by $M(v)$ per unit of its size to first order, where $M(v)$ is an explicit total variation distance (Theorem~\ref{ha:thm:unif}). The horizon goes to infinity first and the size of the account to zero afterwards. The theorem gives no useful bound for an account of practical size.
+\item Section~\ref{ha:app:dev} and Section~\ref{cb:sec:ceil} are on nonlinear deviations. A computer-assisted example in earlier editions, which was said to show that a sanction calibrated on linear deviations is too small, is withdrawn (Remark~\ref{ha:cert:nonlin}): the program combined the payoff of one deviation with the record law of another. A first-order version of the problem, in a reduced form with two Gaussian variables and for bounded odd deviations, is solved exactly. That the model reduces to this form is not derived.
+\end{enumerate}
+
+\subsection*{Related work}
+
+Penalties for insider trading and their optimal enforcement are studied by \citet{demarzofishmanhagerty1998}, \citet{carrecollindufresnegabriel2022}, \citet{cetin2025} and \citet{qiaoxia2026}. \citet{eeckhoutpersicotodd2010} study random crackdowns, and \citet{avenhausvonstengelzamir2002} survey inspection games, in which an inspector and an inspected party choose their actions strategically. Continuous-time models of agency and inspection \citep{sannikov2008,varasmarinovicskrzypacz2020} have hidden effort or costly reviews of a state. Here the deviation is hidden behind a record whose law does not change, and the question is what a bounded penalty can do when it may use that record and one delayed or secret look.
+
+That an informed trader can hide in the noise is a classical property of equilibrium in the models of \citet{kyle1985} and \citet{back1992}. In control engineering \citet{baipasqualettigupta2017} bound how much an attack can degrade the estimate of a Kalman filter at a given level of stealthiness, where stealthiness is measured by how well any detector that reads every measurement can tell that an attack is in progress. They do not treat marks that are taken after the deviation has ended.
+
+Most of the tools are classical: duality for tests of composite hypotheses \citep{cvitanickaratzas2001}, the lemma on subadditive sequences \citep{fekete1923}, and the filter and smoother for linear Gaussian systems. We are not aware of an earlier statement of the first-order law for a secret date (Theorem~\ref{ha:thm:unif}), of the bond with two accounts and its bound (Theorem~\ref{ob:thm:main}), or of the results on two delayed marks (Theorems~\ref{mm:thm:exact}, \ref{mm:thm:uniform} and~\ref{mm:thm:alloc}). A search does not show that none exists.
+
+\subsection*{What is not known}
+
+\begin{enumerate}[label=--]
+\item \emph{The value.} The exact long-run value of the best penalty with a secret date is known only for $C=0$. For $C>0$ no explicit optimal penalty is known at any horizon.
+\item \emph{Bounds away from the benchmark.} There are bounds for all parameters under Assumption~\ref{vt:st:4}, but no sharp bracket. The two-account bound holds for all of them, and the sizes $C$ at which it is positive have not been determined.
+\item \emph{Finite horizons.} The bracket is a statement about the limit. No numerical lower bound for the deterrence gain at a finite horizon has been computed, and no rate is known at which the smallest rent comes down to its limit if it lies above it.
+\item \emph{Participation with a secret date.} The problem with one penalty has no participation constraint. What the trader must be paid to accept the penalty is not part of its solution.
+\item \emph{Price responses that depend on the flow.} With a known date they are covered if they are constant between the points of a time grid. With a secret date they are not covered.
+\item \emph{Separate accounts of positive size.} With a secret date the slope at size zero is known. The value at a given positive size is not.
+\item \emph{Linear deviations that change the law of the order flow.} The sanction of Certificates~\ref{vt:st:24} and~\ref{vt:st:25} does not deter them. We do not know which sanction, if any, does, or what it would cost.
+\item \emph{Large nonlinear deviations.} We do not know what size of penalty, if any, deters all of them in the stationary problem of Section~\ref{ha:app:dev}. The first-order values in that section and in Section~\ref{cb:sec:ceil} are not thresholds for actual deviations.
+\item \emph{Outside the model.} The value is Gaussian and mean-reverting, the noise in the mark is independent of the trader, and there is one trader. If the value did not revert to a mean, the argument that evidence fades would not apply as it stands.
+\end{enumerate}
+
+Remark~\ref{vt:st:27} and Remark~\ref{ml:rem:status} state the open problems precisely.
+
+\subsection*{How this part is built}
+
+This part can be read without the others. The proofs of its theorems are contained in it and use, besides, only published results that are cited. One remark, on the level at which entry pays, uses a theorem of Part~1, and one open problem is set against two results of Part~4. These are printed with their hypotheses under the heading ``Results named from other parts''. The script $\mathcal F_H(C)$, with a horizon and a size, is the set of possible penalties (Definition~\ref{vt:st:18}) and not information. Certificates are interval computations, and each says what it takes as given. The proof assistant Lean has checked algebraic steps behind the charge on the order flow, the payoff deficit and the decay of evidence, with the stochastic analysis as hypotheses. It has not checked any theorem of this part in full, and the bracket is not formalised. Numerical results, and other numbers marked as floating point, are not certified. Independent human referees have not examined the proofs.
+\par\endgroup

@@ -1,0 +1,322 @@
+% Results that Part 3 compares itself with. Written by front/make_p3_imports.py from the chapter files; do not edit by hand.
+% No \label here: every number is that of the home part.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\section*{Results used from other parts}
+
+No proof in this part uses a theorem of another part. The results below are named in the text and are printed so that the comparisons can be checked. All of them are proved in Part~1. Each keeps its letters from there, and some letters mean something else in this part. This is said at each place.
+
+\subsection*{The four laws in one line each}
+
+\begin{enumerate}[label=--]
+\item \emph{Law I, the cost of information.} If buyers of information pay for it out of what it brings them, the squared error of the public forecast, multiplied by the risk tolerance of the buyers, is on average at least twice the cost of the information. In this part capacity takes the place of risk tolerance.
+\item \emph{Law II, the noise floor.} A public that learns about a moving value through noise, at a finite rate, keeps a positive error. This part uses no statement of Law~II. The ceiling $c(V)$ on revenue takes its place, and Lemma~\ref{jt:lem:cap} proves it here. The home of Law~II is Chapter~\ref{sec:mu}.
+\item \emph{Law III, the strategic law.} One insider who knows a fact that will be announced at a random time trades slowly. With frequent auctions a third of the initial variance remains, as an average over the life of the fact.
+\item \emph{Law IV, rented capacity.} If each insider rents a constant trading capacity in advance, the long-run squared error of a solvent market is at least $2k$, and the total of the fixed charges that a market can carry is limited.
+\end{enumerate}
+
+\subsection*{Law I (proved in Part 1)}
+
+Home: Chapter~\ref{sec:law}. It is compared with the inequality $2(Nf+C_R+kT)\le T(V-s(R))$ in Theorem~\ref{jt:thm:joint} and with its form in batches in Theorem~\ref{fl:thm:A}. In the statement $V$ is a conditional error at one date, not a long-run average, $T^I$ is a risk tolerance and $C$ the cost of producing the reports. The section named above says for which preferences the assumption on value holds.
+
+\paragraph{Definition (forecast increments).}
+Let \(m\) be a square-integrable vector of excess drifts
+in units of identity return covariance. Write \(\mathcal F=\mathcal
+F_t^{\mathrm{pub}}\) for public information, including observed prices,
+and \(\mathcal G^u\supseteq\mathcal F\) for the information available to
+unit \(u\) with its report. All expectations use the true law. Set
+\[
+ m^0=\mathbb E[m\mid\mathcal F],\qquad
+ \delta=m-m^0,\qquad
+ \delta^u=\mathbb E[\delta\mid\mathcal G^u],\qquad
+ V=\mathbb E[|\delta|^2\mid\mathcal F].
+\]
+A report is complete for the decision if \(\delta^u=\delta\) on
+participation. Let \(b_u\) be the purchase indicator and
+\(w_u=b_u\tau_u\), where risk tolerance \(\tau_u>0\) and \(b_u\) are
+\(\mathcal G^u\)-measurable. Write \(T^I=\sum_u w_u\). Payments \(p^u\)
+and gains \(g^u\) include the indicator. Assume
+\(\mathbb E[w_u|\delta|^2]<\infty\), \(\mathbb E|p^u|<\infty\),
+\(\mathbb E|g^u|<\infty\), \(\mathbb E|R|<\infty\) and
+\(\mathbb E|C|<\infty\) for each unit, and (when the set of units is
+infinite) absolute integrability of the sums and integrals below.
+
+\paragraph{Assumption (instrumental value and financing).}
+Assume that the monetary gain satisfies
+\(g^u\le w_u|\delta^u|^2/2\). Buyers value the report under the true
+law and finance production through receipts \(R\) satisfying
+\(\sum_u p^u\ge R\ge C\ge0\). The value bound restricts preferences,
+trading opportunities and the outside option. In particular a separate
+hedging benefit can invalidate it.
+
+\paragraph{Theorem M (Law I).}
+Assume instrumental value and financing. For a separable purchase at
+each date, refusal leaves all future rights intact. Suppose participation
+implies \(p^u\le g^u\) in the buyer's information, with both flows
+measurable there. Then almost surely at each such date
+\begin{equation*}\tag*{(\ref{eq:lawone-public})}
+ 2C\le\sum_u w_u|\delta^u|^2,\qquad
+ 2\mathbb E[C\mid\mathcal F]\le
+ \mathbb E[T^I|\delta|^2\mid\mathcal F].
+\end{equation*}
+The conditional conclusion also holds for realized fees satisfying
+\(\mathbb E[p^u\mid\mathcal G^u]\le g^u\) with measurable gains.
+If instead a buyer purchases access over \([0,H]\) with irreversible
+exit, assume additive undiscounted values and individual rationality
+\(\mathbb E\int_0^H p_t^u\,dt\le\mathbb E\int_0^H g_t^u\,dt\).
+Then
+\begin{equation*}\tag*{(\ref{eq:lawone-bundle})}
+ 2\mathbb E\int_0^H C_t\,dt
+ \le\mathbb E\int_0^H T_t^I|\delta_t|^2\,dt .
+\end{equation*}
+The same statement holds for a sum over trading dates.
+
+\subsection*{Law IV: rented capacity (proved in Part 1)}
+
+Home: Chapter~\ref{sec:cap}. The bound of Theorem~CAP is the limit of the bound in part A of Theorem~\ref{jt:thm:joint} when research becomes free. The equation of the last theorem below becomes \eqref{jt:eq:gap} if $\Sigma$ is replaced by $A(s)=\Sigma-2as$ and $V$ by the gap $g$. The threshold $F_c$ below is for free research. It is the first term of $W_1$ in part D at $s=0$, and it is not the $F_{\mathrm c}$ of part D, which also pays for research. In the statements $\Pi$ is counted before the fixed charges, so solvency reads $\Pi\ge F$. In the game all insiders know $\mu$. $E$ is the expectation, and $\langle\,\cdot\,\rangle_H$ the average over $[0,H]$.
+
+\paragraph{Definition (market and technology).}
+The fundamental $\mu$ and cumulative public order flow $Q$ satisfy
+\[
+ d\mu_t=-a\mu_t\,dt+dM_t,\qquad
+ dQ_t=x_t\,dt+\sigma_z\,dW_t,\qquad x_t=\sum_{i=1}^N x_{i,t}.
+\]
+Here $a\ge0$, $\sigma_z>0$, $Q_0=0$, and $M$ is a square-integrable
+martingale with predictable bracket $\Sigma t$, $\Sigma>0$.
+The Brownian motion $W$ is independent of $(\mu_0,M)$.
+Write $\mathcal Q_t$ for the augmented observation filtration and set
+\[
+ p_t=E[\mu_t\mid\mathcal Q_t],\quad e_t=\mu_t-p_t,\quad
+ v_t=E[e_t^2\mid\mathcal Q_t],\quad c_t=E[x_te_t\mid\mathcal Q_t].
+\]
+Insider $i$ rents constant capacity $T_i>0$ at rate $kT_i$, $k>0$,
+and pays $x_{i,t}^2/(2T_i)$ for execution. Let $T=\sum_iT_i$.
+The fixed participation charge is $f\ge0$ per insider per unit time,
+so the aggregate charge is $F=Nf$. Inactivity costs zero.
+
+\paragraph{Assumption (information and averaging).}
+The initial second moment is finite. Rates are progressive and locally
+square integrable in time and expectation in a filtration preserving
+the driving martingales. Assume the innovations representation for the
+conditional mean. For $\langle Z\rangle_H=H^{-1}E\int_0^H Z_t\,dt$ put
+\[
+ V_H=\langle e^2\rangle_H,\quad m_H=\langle xe\rangle_H,\quad
+ \Pi_H=m_H-\sum_i\frac{\langle x_i^2\rangle_H}{2T_i}-kT .
+\]
+Denote finite limits by $V,m,\Pi$. Solvency means $\Pi\ge F$.
+Assume $E[e_H^2]/H\to0$ when $a=0$. For $a>0$ this follows from
+$E[e_H^2]\le E[\mu_H^2]\le\max\{E[\mu_0^2],\Sigma/(2a)\}$.
+
+\paragraph{Theorem CAP (rented-capacity envelope).}
+Write $A(V)=\Sigma-2aV$, $c(V)=\sigma_z\sqrt{A(V)}$ and
+$V_0=\Sigma/(2a)$ for $a>0$, with $V_0=\infty$ for $a=0$.
+Every solvent active profile with constant capacities for which the
+limits $V,m,\Pi$ exist satisfies
+\[
+ 2k\le V<V_0,\qquad
+ F\le\Pi\le\Phi(V):=c(V)\left(1-\sqrt{2k/V}\right).
+\]
+The bound holds without Gaussianity. In the Gaussian market with
+informed observation of $\mu$, every finite variance in this interval
+admits a profile earning $\Phi(V)$.
+
+\paragraph{Definition (fixed-cost threshold).}
+Suppose $\Sigma>4ak$ and $a>0$. Define the competitive limit
+$V_\infty=2k$, the peak variance $V_1$ and the maximal sustainable
+aggregate fixed charge $F_c$ by
+\[
+ V_1=(V_0^2V_\infty)^{1/3},\qquad
+ F_c=\Phi(V_1)=\sigma_z\sqrt{\Sigma}\,(1-V_1/V_0)^{3/2}.
+\]
+
+\paragraph{Assumption (linear game).}
+In the Gaussian market, insiders simultaneously choose constant,
+privately committed capacities and stationary linear rates $x_i=b_i e$.
+Each maximizes average profit holding rivals' feedback rules and the
+price rule $dp=-ap\,dt+\lambda\,dQ$ fixed. The market maker prices
+competitively on the equilibrium path. Entry costs are sunk for incumbents.
+
+\paragraph{Theorem (competition and entry).}
+For $\Sigma>4ak$, the unique positive stable linear equilibrium for
+$N\ge1$ ($N\ge2$ if $a=0$) is symmetric. Define $q(V)=A(V)/V$.
+Its variance $V_N$ solves
+\[
+ \sqrt{V_N/(2k)}-1=\frac{q(V_N)}{2[Na+(N-1)q(V_N)]}.
+\]
+At $V=V_N$, $b_i=c(V)/(NV)$, $\lambda=c(V)/\sigma_z^2$,
+$T_i=b_i\sqrt{V/(2k)}$ and operating profit per insider is
+$\pi_N=\Phi(V_N)/N$. Moreover $V_N\downarrow2k$.
+
+\subsection*{Law III: one fact with a deadline (proved in Part 1)}
+
+Home: Chapter~\ref{sec:strategic}. Part (E2) of Theorem~\ref{fl:thm:E} says that the maximum of the revenue envelope is the profit of a single insider with frequent auctions, and that the error there is $\Sigma_0/3$. This is the last statement of this subsection. Part (E3) bounds the profit in this economy. In the statements $k$ is the cost of learning the fact and not the rent of capacity, which is free. $N$ is the number of potential and $n$ the number of actual insiders.
+
+\paragraph{Definition (lot, clock, insiders).}
+A \emph{lot} is one fact \(v\sim\mathcal N(0,\Sigma_0)\) that is
+announced at a random time \(L\sim\mathrm{Exp}(\nu)\) independent of
+\(v\). Trading takes place in batch auctions at times
+\(\Delta,2\Delta,\dots\); auction \(t\) takes place with probability
+\(q^t\), where
+\[
+ q=e^{-\nu\Delta}\in(0,1),\qquad D:=\nu\Delta .
+\]
+Noise traders submit independent Gaussian orders of volatility
+\(\sigma\) per unit time, so that the noise in one auction has variance
+\(\sigma^2\Delta\). A competitive Bayesian market maker sets the price
+equal to the conditional expectation of \(v\) given the history of
+aggregate order flow. There are \(n\ge0\) insiders, each of whom knows
+\(v\) exactly. Write \(p_t\) for the price after auction \(t\) and
+\(\Sigma_t=\mathbb E[(v-p_t)^2]\).
+
+\paragraph{Definition (entry).}
+There is a pool of \(N\ge1\) identical potential insiders. Each may pay
+a cost \(k>0\) at the birth of the lot to learn \(v\); when the cost
+arises from a research flow \(c\) over the life of the lot,
+\(k=c\,\mathbb E L=c/\nu\). Entry is decided once, at birth, and there
+is no timing option. Entry is \emph{observable} if the realized count
+\(n\) is public before the first auction, and \emph{hidden} if the
+market maker does not observe it.
+
+\paragraph{Assumption A (scope of the equilibrium analysis).}
+(A1) The value is Gaussian and the lifetime is exponential.
+(A2) All insiders hold the same information.
+(A3) Entry takes place at birth and, unless stated otherwise, is
+observable.
+(A4) We seek symmetric, translation-invariant linear Markov equilibria
+\(x_{i,t}=\beta_t(v-p_{t-1})\) with deterministic, possibly time-dependent
+coefficients. In particular there is no separate order proportional to
+the price level. Insiders maximize expected trading gains, taking the
+pricing rule and rival strategies as given. Orders are chosen before
+the current independent noise draw. Admissible deviations are adapted,
+square integrable at each finite date and have absolutely summable
+survival-weighted expected absolute gains. Equilibrium continuation
+values are finite at every state. Symmetry and the absence of a
+price-level term are no restriction among affine Markov equilibria (Theorem~\ref{thm:law3-affine}).
+
+\paragraph{Definition (root function and primitives).}
+For an integer \(n\ge1\) put
+\[
+ g_n(r):=\frac{(n+1)r-1}{r^{3/2}\bigl(1+(n-1)r\bigr)},\qquad
+ r\in\Bigl(\tfrac1{n+1},1\Bigr],
+\]
+and let \(r_n^*(q)\) denote a root of the \emph{root equation}
+\begin{equation*}\tag*{(\ref{eq:law3-root})}
+ (n+1)r-1=q\,r^{3/2}\bigl(1+(n-1)r\bigr),\qquad\text{that is,}\quad g_n(r)=q .
+\end{equation*}
+Define
+\[
+ \Theta(r,q):=\frac{q\sqrt{r(1-r)}}{1-q\sqrt r},\qquad
+ \mathrm{Agg}_n(\Delta):=\sigma\sqrt{\Sigma_0\Delta}\;\Theta\bigl(r_n^*(q),q\bigr),\qquad
+ \pi_n(\Delta):=\frac{\mathrm{Agg}_n(\Delta)}{n},
+\]
+the \emph{normalized lifetime-weighted price error}
+\[
+ f_n(q):=(1-q)\sum_{t\ge0}q^t\bigl(r_n^*(q)\bigr)^t=\frac{1-q}{1-q\,r_n^*(q)},\qquad f_0(q):=1,
+\]
+and the fast-trading constants
+\[
+ G_{\max}:=\sigma\sqrt{\frac{\Sigma_0}{2\nu}},\qquad z:=\frac{k}{G_{\max}} .
+\]
+Starting the time index of \(f_n\) at \(t=1\) multiplies \(f_n\) by
+\(r_n^*\) and changes no limit as \(\Delta\downarrow0\).
+
+\paragraph{Theorem U (equilibrium of one lot).}
+Under Assumption A with \(n\ge1\) insiders, equation
+\eqref{eq:law3-root} has exactly one root
+\(r_n^*(q)\in(\tfrac1{n+1},1)\), and the only equilibrium in this symmetric linear
+Markov class has
+\[
+ \Sigma_t=\Sigma_0\,\bigl(r_n^*(q)\bigr)^t,\qquad t=0,1,2,\dots,
+\]
+aggregate expected insider profit \(\mathrm{Agg}_n(\Delta)\) and
+per-insider expected profit \(\pi_n(\Delta)\). In the monopoly case
+\(n=1\), with \(r=r_1^*(q)\in(\tfrac12,1)\) the root of
+\(2r-1=q\,r^{3/2}\), the price-impact and intensity coefficients satisfy
+\[
+ \lambda_t=\sqrt{\frac{(1-r)\Sigma_0}{\sigma^2\Delta}}\;r^{t/2},\qquad
+ \lambda_t\beta_t=1-r,\qquad
+ \alpha_t\lambda_t=\frac{2r-1}{2r},
+\]
+where \(\alpha_t\) multiplies the squared post-trade gap in the
+continuation value, including survival to the next auction.
+
+\paragraph{Corollary (fast-trading limit for one insider).}
+As \(\Delta\downarrow0\),
+\[
+ r_1^*(q)=1-2D+10D^2+O(D^3),\quad
+ \pi_1(\Delta)=G_{\max}\Bigl(1-\tfrac32\nu\Delta+O(\Delta^2)\Bigr),\qquad
+ f_1(q)=\frac13+\frac{11}9\nu\Delta+O(\Delta^2).
+\]
+
+\subsection*{Law III for all strategies (proved in Part 1)}
+
+Home: Section~\ref{sec:law3-floor}. The constraint in the batch form of Theorem~J3 is compared with the first bound of Lemma~\ref{fl:lem:batch}, and the constraint of the continuous form is the one in \eqref{fl:eq:env}. The setting is the one of the last subsection with any number of informed traders and any value law of finite positive variance. $G$ is a profit here, $\Lambda^*$ and $M^*$ are not used in this part, and $S_j$, $h_j$ are the variance left after auction $j$ and its decrease in that auction.
+
+\paragraph{Lemma M (model-free profit ceiling).}
+Let \(v\) have finite variance \(\Sigma_0>0\), let survival across each
+period of length \(\Delta\) from birth have constant probability
+\(q=e^{-\nu\Delta}\in(0,1)\) independently of trading (so auction
+\(t\ge1\) occurs with probability \(q^t\)), and let centered noise
+orders \(u_t\) of variance \(\sigma^2\Delta\) be independent across
+auctions and of \(v\) and prior history. For any number of informed
+traders, any observability of entry, and any strategies whose orders
+at each auction \(t\) are square-integrable, with the current noise draw
+\(u_t\) independent of \(v\), the history and these orders taken
+together, and with absolutely summable survival-weighted
+gains \(\sum_{t\ge1}q^t E[|X_t(v-p_t)|]<\infty\), against a Bayesian
+market maker the total expected profit of the informed on one lot is at
+most
+\[
+ G_\Delta:=\sigma\sqrt{\Sigma_0\Delta}\,\frac{q}{\sqrt{1-q^2}},\qquad
+ \frac{G_\Delta}{G_{\max}}=\sqrt{\frac{2\nu\Delta}{e^{2\nu\Delta}-1}}
+ =1-\frac{\nu\Delta}{2}+\frac{(\nu\Delta)^2}{24}+O(\Delta^3)<1 .
+\]
+
+Let \(G\ge0\) be aggregate expected trading profit on a lot before
+research costs, \(\bar L=\operatorname{E}L=1/\nu\) (the mean lot lifetime), and \(\tilde r=G^2/(\sigma^2\Sigma_0\bar L)\).
+Measure trading intensity by the energy of the unpredictable component
+of informed flow in noise units. In batches this is
+\[
+ e= \sum_{j\ge1}q^j E[m_j^2],\qquad
+ m_j=(X_j-E[X_j\mid\mathcal F_{j-1}])/(\sigma\sqrt\Delta),
+\]
+where \(\mathcal F\) is public flow history. In continuous time use
+\(dY_t=b_t\,dt+dW_t\) in noise units with independent Brownian noise,
+\(m_t=b_t-E[b_t\mid\mathcal F_t]\) and
+\(e=E\int_0^L m_t^2dt\). Assume nonanticipative orders, independent
+lifetime, square integrability on compact horizons, and the usual
+innovation representation of the observation filtration (the
+compensated observation is Brownian and represents its martingales).
+The price is the conditional mean before announcement. For discovery
+rate \(\Lambda^*\), write \(M^*=\Lambda^*e\).
+
+\paragraph{Theorem J3 (strategic floor).}
+For either clock and any value distribution of finite positive variance
+\(\Sigma_0\), every admissible profile satisfies \(\tilde r\le1/2\) (by
+Lemma M in batches, since \(G\le G_\Delta<G_{\max}\) and
+\(G_{\max}^2=\tfrac12\sigma^2\Sigma_0\bar L\), and by its continuous-time
+limit \(G\le G_{\max}\)) and
+\[
+ e\ge\Psi^*(G)\ge-\ln(1-\tilde r)\ge\tilde r ,
+\]
+where \(\Psi^*(G)\) is defined for each clock as the minimum value of
+the corresponding variational problem below. Put \(S_0=\Sigma_0\). In
+batches,
+\[
+ \Psi^*(G):=\min\Bigl\{\sum_{j\ge1}q^j\,\frac{h_j}{S_j}:\ 
+ S_j=S_{j-1}-h_j,\ 
+ G\le\sigma\sqrt\Delta\sum_{j\ge1}q^j\sqrt{\frac{h_j S_j}{S_{j-1}}}\Bigr\}.
+\]
+In continuous time, with \(w(t)=e^{-\nu t}\),
+\[
+ \Psi^*(G):=\min\Bigl\{\int_0^\infty w(t)\,\frac{h(t)}{S(t)}\,dt:\ 
+ S(t)=\Sigma_0-\int_0^t h(u)\,du,\ 
+ G\le\sigma\int_0^\infty w(t)\sqrt{h(t)}\,dt\Bigr\}.
+\]
+In both formulas the minimization runs over \(h\ge0\) with \(S\ge0\),
+with zero cost for \(0/0\) and infinite cost for positive numerator
+over zero. Both variational bounds are sharp over value laws and
+schedules: finite minima are attained and realized by linear Gaussian
+schedules with deterministic coefficients. In continuous time
+\(\Psi^*(G_{\max})=2\).
+\par\endgroup

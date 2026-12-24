@@ -1,0 +1,127 @@
+\section{Silent errors, resets and aggregation}
+\paragraph{Proposition (silent OU segment).}
+Let the silent interval have length $h>0$, initial variance $l\ge0$
+and $\beta=0$. Define $\mathcal A(x)=\int_0^1e^{-xt}\,dt$,
+$v_\infty=S/(2a)$, $d=l-v_\infty$ and $x=2ah$.
+At a uniform silent time the random variance $V$ satisfies
+\[
+ m=EV=v_\infty+d\mathcal A(x),\qquad
+ EV^2=m^2+d^2[\mathcal A(2x)-\mathcal A(x)^2].
+\]
+For centered Gaussian errors conditional on phase and variance,
+with active variance $v$ and active fraction $p$, error kurtosis is
+\[
+ \kappa_e=3\frac{pv^2+(1-p)EV^2}{(pv+(1-p)m)^2}.
+\]
+\paragraph{Proof.}
+Solve the silent variance equation to get $V=v_\infty+d e^{-xU}$
+for uniform $U$ on $[0,1]$. Integrate the first two powers and use
+the conditional Gaussian fourth moment. For fixed $m>0$ and fixed
+phase laws the limit as $p\downarrow0$ is $3EV^2/m^2$.
+For $l=0$ this limit tends to four as $h\downarrow0$ because
+$V/(Sh)=(1-e^{-xU})/x=U+O(x)$ uniformly, so the ratio tends to
+$3(1/3)/(1/2)^2=4$. If $m=o(pv)$ and $EV^2=o(pv^2)$,
+the numerator is $3pv^2(1+o(1))$ and denominator $p^2v^2(1+o(1))$. \hfill$\square$
+\paragraph{Proposition (continuous periodic path).}
+Suppose a silent arc rises from $l>0$ to $u$ and a continuous
+active arc returns to $l$ without exceeding $u$. Let $m$ be the mean
+variance over the silent arc and $p$ the active fraction of the cycle.
+If total net revenue is positive, then
+\[
+ m\ge(l+u)/2>2k/\pi,\qquad
+ \text{cycle mean variance}\ \ge(1-p)m .
+\]
+\paragraph{Proof.}
+The active integrand $\beta\sqrt v(\sqrt v-\alpha)$ forces
+$u>\alpha^2$. The rising silent path is concave since
+$\ddot v=-2a\dot v\le0$, hence lies above its chord.
+Integrating $l+(u-l)t/h$ over the silent interval and dividing by
+$h$ gives $(l+u)/2>u/2>2k/\pi$. Active variance is nonnegative.
+For constant $\beta$ the right side is locally Lipschitz in $v$,
+so a trajectory reaching a zero of the drift would be constant
+by uniqueness. A returning arc must therefore decrease throughout. \hfill$\square$
+\paragraph{Proposition (short reset).}
+On a decreasing pulse from fixed $u$ to $l$, $0<l<u$, of duration
+$\epsilon$, put $D_\epsilon=\int E x_t^2\,dt$ over the pulse. Then
+\[
+ D_\epsilon=\sigma_z^2\left[\log(u/l)+
+       \int_0^\epsilon(S/v_t-2a)\,dt\right].
+\]
+Fixed capacity costs tend to $\sigma_z^2\log(u/l)/(2T)$.
+Optimal pulse-constant capacity costs $\sqrt{2k\epsilon D_\epsilon}$, which tends to zero.
+\paragraph{Proof.}
+Use $E x_t^2=\beta_t^2v_t$ and integrate $E x_t^2/\sigma_z^2=S/v_t-2a-(\log v_t)'$.
+The integral in brackets has modulus at most $(S/l+2a)\epsilon$.
+The cost $D_\epsilon/(2T)+kT\epsilon$ is minimized at
+$T=\sqrt{D_\epsilon/(2k\epsilon)}$ by the square identity above
+for sufficiently small $\epsilon$ since the limiting energy is positive.
+Fully adjustable capacity can choose this constant as well.
+These limits concern fixed endpoints and a single pulse. \hfill$\square$
+\paragraph{Theorem (fixed reset fee in the linear ramp model).}
+Assume a silent ramp of variance $St$ from zero, a constant active
+variance $v>0$, active revenue $\Pi>C>0$ and one fee $R>0$ per
+cycle of length $L$. Put $r=R/\Pi$ and $b=1-C/\Pi$. At break-even $p=1-b+r/L$ and $L\ge r/b$.
+The unique minimum of $V(L)=vp+S(1-p)^2L/2$ occurs at
+\[
+ L_*=\frac{\sqrt{r^2+2vr/S}}{b},\qquad
+ V(L_*)=v(1-b)+Sb(\sqrt{r^2+2vr/S}-r)<v .
+\]
+\paragraph{Proof.}
+Break-even means $p\Pi L=CL+R$, with $p\le1$ exactly for $L\ge r/b$.
+Integrating $St$ up to $(1-p)L$ and dividing by $L$ yields the
+silent term. Substitution gives $v(1-b)-Sbr+Sb^2L/2+(vr+Sr^2/2)/L$.
+Its derivative is $Sb^2/2-(vr+Sr^2/2)/L^2$, strictly increasing
+with unique zero $L_*>r/b$. At that zero the two variable terms
+are equal and sum to $Sb\sqrt{r^2+2vr/S}$. Strict decrease from
+$V(r/b)=v$ gives the strict bound. With $v,\Pi,S,R$ fixed,
+$p_*$ tends to $r/\sqrt{r^2+2vr/S}>0$ as $C\downarrow0$.
+If $R=o(C^2)$, $L_*\asymp\sqrt r$ and $r/L_*\asymp\sqrt r$,
+so extra duty and silent cost in variance units are $o(C)$. \hfill$\square$
+\paragraph{Remark (ramp boundary).}
+This calculation assumes zero reversion on the silent ramp and
+instantaneous phase changes with the specified fee.
+\paragraph{Theorem (correlated desk clocks).}
+Let $S_N=\sum_{i=1}^N B_iG_i$, where the $G_i$ are independent
+copies of $G$ independent of the entire clock vector.
+The Bernoulli clocks have common mean $0<p<1$ and pairwise
+correlation $\rho_c\in[0,1]$. Write $\kappa_{\rm ex}=\kappa-3$ for excess kurtosis. Then
+\[
+ \kappa_{\rm ex}(S_N)=\frac{\kappa_G/p-3}{N}
+ +3(1-1/N)\rho_c\frac{1-p}{p}.
+\]
+For independent centered Gaussian noise $\eta$ of variance $n$,
+\[
+ \kappa_{\rm ex}(S_N+\eta)
+ =\left(\frac{Npv}{Npv+n}\right)^2\kappa_{\rm ex}(S_N).
+\]
+\paragraph{Proof.}
+Only fourth powers and pairs of squares survive centering and
+independence. Each unordered pair has six arrangements and
+$E B_iB_j=p^2+\rho_cp(1-p)$ by the correlation definition. Thus $E S_N^2=Npv$ and
+\[
+ E S_N^4=Np\kappa_Gv^2+
+ 3N(N-1)[p^2+\rho_cp(1-p)]v^2 .
+\]
+Divide by $(Npv)^2$ and subtract three. For $A=Npv$,
+$E(S_N+\eta)^4=E S_N^4+6An+3n^2$ by independence. Subtracting
+$3(A+n)^2$ leaves $E S_N^4-3A^2$, proving attenuation.
+For $S_N/N+\eta$ replace $n$ by $N^2n$ in the attenuation factor.
+If all desks share one $G$, the raw kurtosis instead equals
+$\kappa_G E K^4/(E K^2)^2$ for $K=\sum_i B_i$, requiring higher
+joint clock moments in general. \hfill$\square$
+\paragraph{Corollary (order of limits).}
+For fixed $v,\kappa_G$, $p\asymp C$, $N\asymp C^{-\xi}$,
+$\xi>0$, and $\rho_c\asymp C^\gamma$, $\gamma\ge0$, the noiseless
+excess is of order $C^{\min(\xi,\gamma)-1}$ as $C\downarrow0$.
+Independent clocks correspond to $\gamma=\infty$.
+For $n\asymp C^\beta$ add $2\max(0,\nu-\beta)$ to the exponent,
+where $\nu=1-\xi$ for the sum and $\nu=1+\xi$ for the average.
+\paragraph{Proof.}
+The clock terms scale as $C^{\xi-1}$ and $C^{\gamma-1}$
+when present, both positive for small $C$. Signal variance scales
+as $Npv$ or $pv/N$, so the attenuation is of order
+$(1+C^{\beta-\nu})^{-2}$. For one desk the observed excess equals
+$p v^2(\kappa_G-3p)/(n+pv)^2$. For one desk, fixed $n>0$ gives excess tending to zero, whereas
+$n=\lambda\sqrt p$, $\lambda>0$, gives limit $\kappa_Gv^2/\lambda^2$.
+All statements use observations resolving the active phase. \hfill$\square$
+

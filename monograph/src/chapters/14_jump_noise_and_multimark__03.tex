@@ -1,0 +1,97 @@
+% piece of 14_jump_noise_and_multimark
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\F}{}\renewcommand{\F}{\mathcal F}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\section{What Poisson jumps add: entropy power}
+Let now $L$ be compound Poisson with rate $\lambda$, jump law $\nu$ and
+$\E|J|^2<\infty$, and let $\Sigma\succeq0$. Split
+$\lambda\nu=\sum_i\lambda_i\nu_i$ into finitely many components. If $\nu_i$
+has a density and finite entropy put
+$N_i=e^{2h(\nu_i)/d}/(2\pi e)$, and $N_i=0$ otherwise. Define
+\[
+ \Phi(v)=d\sum_i\lambda_i\,v\log\Big(1+\frac{dN_i}{v}\Big).
+\]
+Assume the filter regularity of Law II with forward operator
+$\mathcal L^*\pi+\lambda(\nu*\pi-\pi)$, including finiteness of the jump term
+in the entropy It\^o formula.
+\begin{theorem}[Jump-strengthened floor]\label{jn:thm:epi}
+Under (B1), (B2),
+\begin{equation}\label{jn:eq:epi}
+ s^2+\Phi(V_H)\le V_H\Big(2a+\kappa V_H+\tfrac{2(h_H-h_0)}H\Big),
+\end{equation}
+and $\liminf_HV_H\ge v_J$, the unique positive root of
+$v(2a+\kappa v)-\Phi(v)=s^2$ (when $s^2>0$ or some $\lambda_iN_i>0$).
+One has $v_J\ge w(\kappa,a,s^2)$, strictly if some $\lambda_iN_i>0$.
+\end{theorem}
+
+\paragraph{Remark (in words).}
+A jump whose size is spread out makes the public less certain, by an
+amount that the entropy power inequality bounds from below. This has to
+be learned back as well, and so the floor rises. This lower bound depends on
+the frequency of the jumps and on the entropy of their size, not on
+their variance: jumps of a few known sizes add nothing to this bound, however
+large they are.
+\begin{proof}
+The observations are continuous, so the jumps enter the filter only through
+the forward operator. They add to $\dot h_t$ the term
+\[
+ \Gamma_t=-\lambda\,\E\!\int(\nu*\pi_t-\pi_t)\log\pi_t
+ =\sum_i\lambda_i\,\E\big[h(\nu_i*\pi_t)-h(\pi_t)
+   +\mathrm{KL}(\nu_i*\pi_t\,\|\,\pi_t)\big]\ge0,
+\]
+because adding an independent variable cannot lower entropy. The
+de Bruijn balance of Law II becomes
+\[
+ 2\dot h_t=-2a+I_t+2\Gamma_t-\rho\,\E U_t
+ -\sigma_z^{-2}\E\big|\E[x_t\mid\mu_t,\F_t]-\E[x_t\mid\F_t]\big|^2,
+\]
+with $I_t=\E[b_t^\top\Sigma b_t]$, $b_t=\nabla\log\pi_t(\mu_t)$. The score
+pairing $\E[\delta b^\top\mid\F]=I_d$ is an integration by parts in space and
+does not see the dynamics, so $s^2\le V_H\,H^{-1}\int_0^HI_t\,dt$.
+By the Shannon--Stam entropy power inequality \citep{shannon1948,stam1959}, applied to $X\sim\pi_t$
+and an independent $J_i\sim\nu_i$, and by
+$N(\pi_t)\le(\det\mathrm{Cov}\,\pi_t)^{1/d}\le U_t/d$,
+\[
+ h(\nu_i*\pi_t)-h(\pi_t)\ge\frac d2\log\Big(1+\frac{dN_i}{U_t}\Big).
+\]
+The right side is convex in $U_t$, so Jensen over dates and histories gives
+$2H^{-1}\int_0^H\Gamma_t\,dt\ge\Phi(V_H)/V_H$. Integrate the balance and
+insert the pairing bound and $J_H\le\bar QV_H/\sigma_z^2$ to get
+\eqref{jn:eq:epi}. Finite jump variance and stability bound $\E|\mu_t|^2$,
+hence $\sup h_t$. Finally $\Phi$ is increasing and concave with
+$\Phi(0+)=0$, so $f(v)=v(2a+\kappa v)-\Phi(v)-s^2$ is convex, nonpositive
+near zero, negative near zero under the stated condition, and tends to
+infinity. It has one positive root and is negative below it.
+\end{proof}
+\begin{corollary}[Pure jumps]
+With $\Sigma=0$ (and the regularity above) a jump component with a density
+and finite entropy, so that $\lambda_iN_i>0$, still forces $\liminf V_H>0$: $2a+\kappa v\ge\Phi(v)/v$ fails for small $v$.
+\end{corollary}
+
+\begin{remark}[Verified filter regularity]\label{jn:rem:verified}
+For a scalar state ($d=1$), Section~\ref{sec:filter-regularity} (Theorem~\ref{fr:thm:jump} and
+Remarks~\ref{fr:rem:jumps}--\ref{fr:rem:scope}) verifies the
+filter-regularity hypothesis above on every finite horizon, for every
+compound Poisson jump law with $\E|J|^2<\infty$ and for $\Sigma\succeq0$
+(including pure jumps $\Sigma=0$), whenever the initial state law is a
+Gaussian convolution $\Gamma_0*N(0,V_0)$ with $V_0\succ0$ and finite
+second moment and the order flow is either $\F$-adapted (with the
+histories of $(D,Q)$ and $(D,B^z)$ coinciding, for instance $x\equiv0$)
+or linear with constant loading $x_t=T(\mu_t-p_t)$ ($p_t$ public, with
+the histories of $(D,Q)$ and $(D,Q+T\int p)$ coinciding). Conditioning on the
+path of $L$ in Theorem~\ref{jn:thm:genie} likewise yields a Gaussian
+filter under such channels, in any dimension when the initial state is
+Gaussian with positive definite covariance. For $d\ge2$ filter regularity of
+the model with jumps is otherwise an assumption, also in
+Theorem~\ref{jn:thm:epi} and the pure-jump corollary. In the presence of jumps, filter
+regularity remains an assumption for nonlinear strategic order flow,
+history-dependent loadings, jumps of infinite activity or infinite
+variance, and initial laws without a Gaussian convolution factor when
+$\Sigma=0$. Without jumps and for a scalar state,
+Appendix~\ref{app:filter_reg} proves it for bounded nonlinear order
+flow when $\Sigma>0$ and for history-dependent loadings of the linear
+rule when $\Sigma\ge0$.
+\end{remark}
+
+\endgroup

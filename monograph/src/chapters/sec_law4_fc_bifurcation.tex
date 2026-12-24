@@ -6,20 +6,22 @@
 \providecommand{\cz}{}\renewcommand{\cz}{c_0}
 \section[Where threshold rules cross \texorpdfstring{$F_c(k/3)$}{Fc(k/3)}]{Threshold rules against \texorpdfstring{$F_c(k/3)$}{Fc(k/3)}: where the sign of the surplus gap changes}\label{fb:sec}
 
-Section~\ref{tz:sec:mesh} ended with a sign that is not explained. The
+The
 bound $F_c(k/3)$ is proved for profiles whose pricing error has a
-deterministic shape (Theorem~\ref{la:thm:gauss}(ii)). Threshold rules
-under the exact Bayesian price are outside that class. To second order
+deterministic shape (Theorem~\ref{la:thm:gauss}(ii)). Threshold rules,
+here always with a constant slope and a constant threshold,
+under the exact Bayesian price, are outside that class. To second order
 in the mean reversion rate $a$ they stay below the bound
 (Proposition~\ref{rc:prop:second}, Numerical result~\ref{rc:num:kappa}),
 and at $a=\frac14$ they exceed it by $0.00158$
 (Numerical result~\ref{tz:num:mesh}). The gap therefore changes sign
-in between, and Section~\ref{tz:sec:mesh} left open where. This section
+in between, at a point that the mesh study of Section~\ref{tz:sec:mesh}
+does not locate. This section
 measures the gap between the best threshold rule found and $F_c(k/3)$ as
 a function of $a$. In a lattice filter computation at unit volatilities
 and $k=\frac1{10}$ the gap is negative for $a\le0.15$, positive for
 $a\ge0.17$, and changes sign near $a_*\approx0.15$ to $0.16$. The result
-is numerical. No existence, uniqueness or monotonicity statement about
+is numerical and concerns this two-parameter family only. No existence, uniqueness or monotonicity statement about
 $a_*$ is proved, and the third digit depends on how the time step is
 extrapolated.
 

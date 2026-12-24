@@ -1,39 +1,35 @@
 import Mathlib
 
 /-!
-# End-to-End Discrete-Time Stochastic Filtering-Market Game
+# A one-period binary market: Bayes price and a floor on its squared error
 
-A complete, self-contained formalization over Mathlib's `MeasureTheory.Measure`,
-`ProbabilityTheory`, and `condExp` APIs proving a strict positive equilibrium
-pricing-error floor from first principles with ZERO imported analytic equilibrium
-hypotheses.
+What the module contains.
 
-## Structure
-1. **Probability space `(Ω, MeasurableSpace, μ)`**: Binary fundamental
-   `θ ∈ {-1, +1}` and noisy public order signal `Y ∈ Bool` on `Ω := Bool × Bool`,
-   realized as a genuine Mathlib `MeasureTheory.Measure Ω` with `[IsProbabilityMeasure]`.
-2. **Exact Bayes posterior update & conditional expectation pricing**:
-   Proves `μ[θ | signalSigma] =ᵐ[μ] marketPrice q` directly via
-   `MeasureTheory.ae_eq_condExp_of_forall_setIntegral_eq`, together with
-   exact Bayes' rule, martingale unbiasedness, and forecast-error orthogonality.
-3. **Variance-reduction identity & finite-KL divergence balance**:
-   Proves the exact Law of Total Variance decomposition
-   `Var(θ | Y) = ∫ (θ - p_q)² dμ = 1 - (2q - 1)² = 4q(1 - q)`, defines the
-   exact KL divergence `D_KL(μ_q ‖ μ_{1/2})` as a finite sum over `Ω`, and
-   proves Gibbs' inequality (`I(q) ≥ 0`, equality iff `q = 1/2`) and the
-   exact binary Pinsker inequality (`I(q) ≥ (1/2)(2q - 1)² = (1/2)(1 - V(q))`).
-4. **Endogenous equilibrium best response & strict positive pricing-error floor**:
-   For any information cost `C > 0` and noise-order volatility `σ_z > 0`, defines
-   the net payoff `U(α; C) = α² - C · I_bin(α)` for private precision `α ∈ [0, 1)`,
-   with noisy public precision `x = α / √(1 + σ_z²)`. Proves:
-   - existence of a global best response `α* ∈ [0, 1)` (no assumed equilibrium!),
-   - upper bound `α* ≤ tanh(2/C) < 1`,
-   - exact strict positive conditional variance floor
-     `∫ (θ - μ_q*[θ | Y])² dμ_q* ≥ V_floor(C, σ_z) > 0`,
-   - strict comparative statics in both `C` and `σ_z`,
-   - discrete-time sequential log-odds update lemma and multi-period floor corollary.
-5. **Semantic witnesses**: concrete numerical parameter instances proved directly
-   in Lean.
+1. A four-point probability space: a fundamental `θ ∈ {-1, +1}` with a uniform prior and one
+   binary signal `Y` of accuracy `q`. The price `2 P(θ = +1 | Y) - 1` is proved to be a version
+   of the conditional expectation `μ[θ | Y]`; Bayes' rule, the law of total variance
+   `E[(θ - p)²] + E[p²] = 1` and `E[(θ - p)²] = 4q(1-q)` follow.
+2. `klDiv q`, the Kullback-Leibler divergence of the joint law from the law at `q = 1/2`
+   (the mutual information of `θ` and `Y`), and the bound `klDiv q ≥ (2q - 1)²/2`.
+3. A one-agent maximisation of the postulated payoff `U(α; C) = α² - C · binaryKL α` over the
+   precision `α ∈ [0, 1)`. A maximiser exists and every maximiser is at most `tanh(2/C) < 1`.
+4. With the accuracy of the public signal defined as `q = (1 + α/√(1 + σ²))/2`, the squared
+   pricing error at any maximiser is at least `1 - tanh(2/C)²/(1 + σ²) > 0`. This lower bound
+   is increasing in `C` and in `σ`.
+
+What it does not contain.
+
+* The payoff `U` is assumed. It is not derived from trading gains against the price, and there
+  is no market clearing, no order flow and no strategic interaction.
+* The noise parameter `σ` is not a random variable on the probability space; it enters only
+  through the definition of the signal accuracy.
+* Uniqueness of the maximiser is not proved, and it need not be interior. By `binaryKL_ge_half_sq`, `U(α; C) ≤ 0 = U(0; C)`
+  when `C ≥ 2`, so `α = 0` is a maximiser there and the price carries no information.
+* `discrete_time_uniform_floor` applies the one-period bound separately to each of `T` markets
+  with one signal each. Information does not accumulate across periods, so it says nothing about
+  sequential learning. `seqLogOdds` is a definition with its one-step recursion and is not tied
+  to a probability model.
+* The comparative statics concern the lower bound, not the equilibrium error itself.
 -/
 
 set_option autoImplicit false
@@ -455,7 +451,7 @@ theorem klDiv_eq_zero_iff {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
     rw [klDiv_eq_binary]
     norm_num
 
-/-! ## Section 4: Equilibrium Best Response & Strict Positive Pricing-Error Floor -/
+/-! ## Section 4: Maximiser of the Postulated Payoff & Pricing-Error Floor -/
 
 /-- Informed trader's net payoff as a function of private precision `α ∈ [0, 1)`
     and marginal KL information cost `C > 0`:
@@ -463,7 +459,7 @@ theorem klDiv_eq_zero_iff {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
 noncomputable def traderPayoff (C α : ℝ) : ℝ :=
   α ^ 2 - C * binaryKL α
 
-/-- Explicit closed-form upper bound on equilibrium private precision:
+/-- Explicit closed-form upper bound on the maximising private precision:
     `α_cap(C) = tanh(2/C) = (exp(4/C) - 1) / (exp(4/C) + 1) ∈ (0, 1)`. -/
 noncomputable def alphaCap (C : ℝ) : ℝ :=
   (Real.exp (4 / C) - 1) / (Real.exp (4 / C) + 1)
@@ -521,7 +517,7 @@ theorem traderPayoff_strictAntiOn_tail {C : ℝ} (hC : 0 < C) :
     rw [(hasDerivAt_traderPayoff (by linarith [hx.1]) hx.2).deriv]
     exact traderPayoff_deriv_neg_of_gt_cap hC hx.1 hx.2
 
-/-- **No-overshooting theorem**: ANY best response `α* ∈ [0, 1)` maximizing
+/-- **No-overshooting theorem**: ANY maximiser `α* ∈ [0, 1)` of
     `traderPayoff C` over `[0, 1)` must satisfy `α* ≤ alphaCap C < 1`. -/
 theorem bestResponse_le_alphaCap {C α_star : ℝ} (hC : 0 < C)
     (hmem : α_star ∈ Ico 0 1)
@@ -535,7 +531,7 @@ theorem bestResponse_le_alphaCap {C α_star : ℝ} (hC : 0 < C)
   have hle := hmax (alphaCap C) hcap_mem
   linarith
 
-/-- **Existence of equilibrium best response**: for every `C > 0`, there EXISTS
+/-- **Existence of a maximiser**: for every `C > 0`, there EXISTS
     a global maximizer `α* ∈ [0, alphaCap C]` of `traderPayoff C` over all of `[0, 1)`. -/
 theorem exists_bestResponse {C : ℝ} (hC : 0 < C) :
     ∃ α_star ∈ Ico 0 1,
@@ -577,13 +573,13 @@ lemma effectiveAccuracy_bounds {α σ_z : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
       _ < 1 := hα1
   constructor <;> linarith
 
-/-- Explicit, strictly positive equilibrium pricing-error floor:
+/-- Explicit, strictly positive pricing-error floor:
     `V_floor(C, σ_z) = 1 - alphaCap(C)² / (1 + σ_z²)`. -/
 noncomputable def varianceFloor (C σ_z : ℝ) : ℝ :=
   1 - (alphaCap C) ^ 2 / (1 + σ_z ^ 2)
 
-/-- Equivalent additive decomposition showing BOTH information-cost and noise-trading
-    frictions contribute strictly positive terms to the floor. -/
+/-- Equivalent additive decomposition of the floor into two nonnegative terms, one in `σ_z`
+    and one in the cap on the precision. -/
 theorem varianceFloor_decomp (C σ_z : ℝ) :
     varianceFloor C σ_z = (σ_z ^ 2 + (1 - (alphaCap C) ^ 2)) / (1 + σ_z ^ 2) := by
   unfold varianceFloor
@@ -621,7 +617,7 @@ theorem varianceFloor_strictMono_C {C₁ C₂ σ_z : ℝ} (hC₁ : 0 < C₁) (hl
   have := div_lt_div_of_pos_right hsq hden
   linarith
 
-/-- Comparative static 2: `V_floor(C, σ_z)` is strictly increasing in noise volatility `σ_z > 0`. -/
+/-- Comparative static 2: `V_floor(C, σ_z)` is strictly increasing in the parameter `σ_z > 0`. -/
 theorem varianceFloor_strictMono_sigma {C σ₁ σ₂ : ℝ} (hC : 0 < C)
     (hσ₁ : 0 < σ₁) (hlt : σ₁ < σ₂) :
     varianceFloor C σ₁ < varianceFloor C σ₂ := by
@@ -635,10 +631,10 @@ theorem varianceFloor_strictMono_sigma {C σ₁ σ₂ : ℝ} (hC : 0 < C)
   linarith
 
 /-- **Main End-to-End Theorem**:
-    For ANY marginal KL information cost `C > 0` and noise-order volatility `σ_z > 0`:
-    1. There EXISTS an equilibrium best response `α* ∈ [0, 1)` maximizing the
+    For ANY marginal KL information cost `C > 0` and parameter `σ_z > 0`:
+    1. There EXISTS a maximiser `α* ∈ [0, 1)` of the
        trader's net payoff `U(α; C) = α² - C · I_bin(α)`.
-    2. For ANY such equilibrium best response `α*`, the induced probability space
+    2. For ANY such maximiser `α*`, the induced probability space
        `μ := marketMeasure (effectiveAccuracy α* σ_z)` satisfies:
        - `IsProbabilityMeasure μ`,
        - exact conditional expectation pricing `μ[θ | signalSigma] =ᵐ[μ] marketPrice q*`,
@@ -694,7 +690,7 @@ theorem seqLogOdds_succ {T : ℕ} (priorLogOdds q : ℝ) (s : Fin (T + 1) → Bo
   ring
 
 /-- Multi-period corollary: at every discrete time step `t ∈ Fin T`, any sequence of
-    equilibrium best responses under cost `C > 0` and noise `σ_z > 0` enforces the
+    maximisers under cost `C > 0`, with parameter `σ_z > 0`, enforces the
     uniform strict positive conditional pricing-error floor `varianceFloor C σ_z > 0`. -/
 theorem discrete_time_uniform_floor {T : ℕ} {C σ_z : ℝ} (hC : 0 < C)
     (α : Fin T → ℝ)

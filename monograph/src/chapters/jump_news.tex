@@ -1,0 +1,228 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\jlw}{}\renewcommand{\jlw}{\mathsf w}
+\section[News that jumps]{News that jumps: prices stay wrong however cheap trading is}\label{jl:sec}
+
+\subsection{The result}
+
+For a one-dimensional mean-reverting value with Gaussian news of constant volatility that starts from its stationary law the pricing error of every equilibrium vanishes with the charge, like its cube root (Theorem~\ref{cr:thm:cube}). Here the news still has stationary independent increments but has jumps as well, and there is one informed trader. Then the average error of an equilibrium does not vanish, for a given law of the jumps. A trader who learns of a jump gains by releasing the news slowly, and without a charge this gain is still there. If the price were nearly right on average over time she would have to give it up.
+
+For a fundamental with finitely many values such a floor is Theorem~\ref{ns:thm:floor}. There every positive surplus forces an error. With a continuous part of the news this is no longer so, since an accurate price leaves the trader up to $\sz\sqrt{\Sigma_c}$, where $\Sigma_c$ is the variance rate of that part. What has to be shown is that she can earn more. The value here may be unbounded and may have infinitely many small jumps, and no condition of integrability is placed on the price rule.
+
+\emph{Setting.} The fundamental is $d\mu=-a\mu\,dt+dL$ with $a\ge0$, $\E\mu_0^2<\infty$, and
+\[
+ L=\sqrt{\Sigma_c}\,W+J ,
+\]
+where $W$ is a Brownian motion and $J$ an independent martingale L\'evy process without Gaussian part, with jump measure $\nu\ne0$ and $\Sigma_J=\int x^2\nu(dx)<\infty$. The first example is $J_t=d\,(N_t-Rt)$ with a Poisson process $N$ of rate $R$: one jump size. We allow $\Sigma_c=0$, and write $\Sigma=\Sigma_c+\Sigma_J$. The trader's filtration $\mathcal G$ is such that $(W,J,B)$ has increments after $s$ that are independent of $\mathcal G_s$, with $W,J,B$ independent. So (N1) and (N2) of Section~\ref{ve:sec} hold. Strategies, price rules, payoffs and equilibria are those of the game stated under the results used from Part~5, with capacity rented on demand and with this fundamental. The price is a functional of the flow, and in a profile it is $\E[\mu_t\mid\FQ_t]$. A strategy brings its own probability space, private randomisation included. A profile is centred if $\E[x_t\mid\FQ_t]=0$ for almost every $t$, and the \emph{best centred surplus} $\mathfrak F_{\rm cen}(k)$ is the supremum of $\Pi$ over the centred profiles with this fundamental. $V_H$ and $\Pi_H$ are the averages of error variance and surplus on $[0,H]$, $V=\liminf V_H$, $\Pi=\liminf\Pi_H$, $\vk=\sqrt{2k}$.
+
+\begin{theorem}[a floor that does not depend on the charge]\label{jl:thm:main}
+There are $k_0>0$, $\underline V>0$ and $\gamma>0$, which depend only on $(a,\Sigma_c,\nu)$, such that for all $0\le k\le k_0$ and all $\sz>0$ every equilibrium has
+\[
+ \liminf_{H\to\infty}V_H\ \ge\ \underline V .
+\]
+The same holds for every profile whose surplus $\Pi$ is at least the best centred surplus minus $\gamma\sz$, and there are such profiles. It also holds for every $\varepsilon$-equilibrium with $\varepsilon\le\gamma\sz$ per unit of time. The price rule may be any real-valued functional of the flow.
+\end{theorem}
+
+\emph{In plain words.} Let the news have stationary independent increments and finite variance. If it can jump, one informed trader keeps prices wrong however cheap trading is. Suppose the price were nearly right on average. Then each jump would have to enter the price
+almost at once. But in a short time the order flow has no room for a jump of fixed size, so she would earn only on the continuous part of the news. She can earn more: she waits for a block of time and releases its news in the next block, along a path of orders that
+looks like noise. This works against every price rule. So in equilibrium the price is not nearly right. The theorem does not say that an equilibrium exists. Its number is not sharp and depends on the law of the jumps. It is about one trader, and about jumps that the public must learn from the flow.
+
+\emph{The public must learn from the flow alone.} Suppose instead that the jumps are public when they occur. Then the game that remains has the Gaussian news $\sqrt{\Sigma_c}\,W$, and for $a>0$ the error of every equilibrium vanishes with the charge: given the path of $J$, Proposition~\ref{cr:prop:guard}(ii) and Lemma~\ref{ve:lem:budget} apply to the other part of the fundamental. (If $\Sigma_c=0$, only $\mu_0$ is left to learn, and its weight decays.) Proposition~\ref{jl:prop:up} holds for a better informed market too, but Proposition~\ref{jl:prop:low}(iii) does not.
+
+\begin{corollary}[for which news the error of equilibria vanishes]\label{jl:cor:levy}
+Let $a>0$, and let the news be a square integrable martingale L\'evy process that is not zero.
+\begin{enumerate}[label=(\roman*)]
+\item If it has no jumps and $\mu_0\sim N(0,V_0)$, $V_0=\Sigma/(2a)$, then every equilibrium has $\limsup_HV_H\le3.26\,(kV_0^2)^{1/3}$ for $0<k\le V_0/15$.
+\item If it has jumps, however small and rare, there are $k_0>0$ and $\underline V>0$, which depend on $a$ and on the law of the news, such that every equilibrium has $\liminf_HV_H\ge\underline V$ for $0\le k\le k_0$.
+\end{enumerate}
+\end{corollary}
+
+Both are statements about every equilibrium, if there is one. The constant $3.26$ in (i) is that of Theorem~\ref{cr:thm:cube}, which rests on evaluations in interval arithmetic; (ii) uses no computer. Part (i) is about this game: one asset, one-dimensional news and mean reversion. It is not a statement about Gaussian news in other markets. With jumps a small error is possible too: orders $x=\beta(\mu-p)$ have $V\le\sz\sqrt\Sigma/\beta$ by Lemma~\ref{ve:lem:budget}, if the public observes $\beta\mu\,dt+\sz\,dB$. But for large $\beta$ they give up profit, and for $k\le k_0$ they are then not an equilibrium. Existence is discussed in Section~\ref{jl:sec:exist}. The proof has two halves. An accurate price lets the trader earn only on the continuous part of the news (Proposition~\ref{jl:prop:up}). An explicit centred strategy earns strictly more (Proposition~\ref{jl:prop:low}).
+
+\emph{The whole picture.} All of this is about one informed trader. For her, jumps in L\'evy news keep the error of every equilibrium above a positive level at all small charges. A volatility that varies, independently of $W$, does the same if waiting pays in the sense of Theorem~\ref{jo:thm:vol}: for $a=0$ whenever it is not constant in time, for $a>0$ if it varies fast enough. (There the price rule is assumed to be square integrable on Brownian paths.) With two or more traders who know the same news, equilibrium puts almost no limit on the error, as far as $\varepsilon$-equilibria for long-run averages show. At every positive charge and for every $\varepsilon>0$ there are some with an error as small as one likes, with jumps or without (Theorem~\ref{jc:thm:any}). For $a>0$ and L\'evy news with a symmetric law there are others in which the traders wait together, and the error can be brought as close as one likes to any number from $0$ to $V_0$ (Theorem~\ref{jc:thm:silent}). With discounting at a fixed rate the accurate ones remain. Silence with errors above the charge per unit $\vk$ is then no $\varepsilon$-equilibrium for small $\varepsilon$ (Theorem~\ref{jc:thm:disc}), and whether a large error can be kept in another way is open. All these profiles with several traders need rivals who react at once. If the rivals react after a delay, however short, these profiles fail (Remark~\ref{jc:rem:delay}). What holds then is open. For a value with two states and rates that are constant within a period, two or more traders can make the price accurate as the charge vanishes. This is shown only for $\varepsilon$-equilibria whose $\varepsilon$, though it tends to zero, is much larger than what the traders earn, and only if a deviator cannot time her trades within the period (Theorem~\ref{jd:thm:sym}, Proposition~\ref{jd:prop:sched}). Neither a floor for the error nor accurate prices in exact equilibria are known under delay.
+
+\subsection{An accurate price leaves only the continuous part}
+
+For a block $[s,s+\tau]$ let $\xi=\int_s^{s+\tau}e^{a(r-s)}dL_r=\xi^c+\xi^J$ be the news and its two parts, and put
+\[
+ s_c^2=\E(\xi^c)^2=\Sigma_c\,\frac{e^{2a\tau}-1}{2a},\qquad \tau_a=\frac{1-e^{-2a\tau}}{2a}\le\tau,\qquad r(\tau)=3^{1/4}\bigl(\E|\xi^J|^{4/3}\bigr)^{3/4},
+\]
+with the obvious limits for $a=0$.
+
+\begin{lemma}[jumps are small in $L^{4/3}$]\label{jl:lem:q}
+$r(\tau)/\sqrt\tau\to0$ as $\tau\to0$.
+\end{lemma}
+\begin{proof}
+Let $\eta>0$. The compensated jumps of size at most $\eta$ contribute to the $L^2$ norm of $\xi^J$, and so to its $L^{4/3}$ norm, at most $e^{a\tau}\bigl(\tau\int_{|x|\le\eta}x^2\nu(dx)\bigr)^{1/2}$. The larger jumps form a compound Poisson process with a finite rate $\lambda$ and jumps $X_i$ in $L^2$, the weights $e^{a(r-s)}\le e^{a\tau}$ included. By H\"older's inequality for sums, $\E|\sum_{i\le n}X_i|^{4/3}\le n^{4/3}\E|X_1|^{4/3}$, and a Poisson variable $n$ with mean $\lambda\tau$ has $\E n^{4/3}\le\E n^2=\lambda\tau+\lambda^2\tau^2$. So their norm is $O(\tau^{3/4})$, and the compensator is $O(\tau)$. Divide by $\sqrt\tau$, let $\tau\to0$ and then $\eta\to0$.
+\end{proof}
+
+\begin{proposition}[revenue of an accurate price]\label{jl:prop:up}
+For every profile, every $k\ge0$ and every $\tau>0$
+\begin{equation}\label{jl:eq:up}
+ \Pi\ \le\ \sz\,\frac{\sqrt{\tau_a}}\tau\Bigl[\sqrt{V+s_c^2}+r(\tau)\Bigr].
+\end{equation}
+So a sequence of profiles with $V\to0$ has $\limsup\Pi\le\sz\sqrt{\Sigma_c}$. The market may see more than the flow.
+\end{proposition}
+\begin{proof}
+\emph{One block.} Let $I$ be the innovation, $y=x-\hat x$ and $\varphi_r=e^{-a(r-s)}$. As in the proof of Lemma~\ref{ve:lem:budget},
+\[
+ \E\int_s^{s+\tau}xe\,dr=\E\int_s^{s+\tau}ye\,dr=\sz\,\E\bigl[(e_s+\xi)\,\mathcal I\bigr],\qquad\mathcal I=\int_s^{s+\tau}\varphi\,dI .
+\]
+As $I$ is a Brownian motion and $\varphi$ is deterministic, $\mathcal I\sim N(0,\tau_a)$. The variables $e_s$ and $\xi^c$ are orthogonal, so $\E[(e_s+\xi^c)\mathcal I]\le\sqrt{\tau_a}\sqrt{\E e_s^2+s_c^2}$. For the jumps use H\"older's inequality with the exponents $\frac43$ and $4$, and $\E\mathcal I^4=3\tau_a^2$: $\E[\xi^J\mathcal I]\le\sqrt{\tau_a}\,r(\tau)$. Neither $\xi$ and $\mathcal I$ nor $e_s$ and $\mathcal I$ need be independent.
+
+\emph{Average over blocks.} Let $\varrho$ be the expected surplus rate and $A(s,t)=\int_s^t\varrho$. By Fubini's theorem
+\[
+ \tau\int_0^H\varrho=\int_0^{H-\tau}A(s,s+\tau)\,ds+\int_0^\tau A(0,s)\,ds+\int_{H-\tau}^HA(s,H)\,ds .
+\]
+By the second bound of Lemma~\ref{ve:lem:budget} and $\E e_s^2\le\E\mu_s^2\le\E\mu_0^2+\Sigma s$ the last two terms are at most of order $\sqrt H$. In the first insert the bound for one block. The square root is concave, so the mean of $\sqrt{\E e_s^2+s_c^2}$ over $[0,H-\tau]$ is at most $\bigl(\frac H{H-\tau}V_H+s_c^2\bigr)^{1/2}$. Divide by $\tau H$ and let $H\to\infty$ along a sequence with $V_H\to V$.
+
+If $V\to0$ choose $\tau$ with $\tau\to0$ and $V/\tau\to0$, for instance $\tau=\sqrt V$, or any $\tau\to0$ if $V=0$. Then $\sqrt{\tau_a}\,s_c/\tau\to\sqrt{\Sigma_c}$, and Lemma~\ref{jl:lem:q} gives the last claim.
+\end{proof}
+
+The reason is one of scales. In a short time $\tau$ the flow can carry a signal of size $\sqrt\tau$. The jumps have a variance of order $\tau$ in this time too, but for jumps of a given size it is concentrated on an event of probability of order $\tau$. There the flow does not have the room to follow it.
+
+\subsection{Waiting earns more}
+
+For a square integrable $X$ with mean zero let $\jlw(X)=\sup\E[XG]$ over all couplings with $G\sim N(0,1)$. The supremum is attained by the increasing coupling. For this coupling the event $\{G>z\}$ collects the largest values of $X$, so
+\begin{equation}\label{jl:eq:w}
+ \jlw(X)=\int_{-\infty}^\infty\E[X;G>z]\,dz=\int_{-\infty}^\infty\sup_{\Pp(E)=\Pp(G>z)}\E[X;E]\,dz ,
+\end{equation}
+where the events may use an independent uniform variable. For Gaussian $X$, $\jlw(X)=\sqrt{\E X^2}$.
+
+The functional and the coupling are known. \citet{demeyer2010} shows that $\jlw$ is attained by the increasing coupling and that it gives, to leading order, what an informed player gains in a repeated exchange game about one fixed value. There the price tends to the conditional mean of an increasing function of a Brownian motion. In continuous time an informed trader who steers a Brownian flow to such a final value is the construction of \citet{back1992}. Below it is used in every block for the news of the block before. In the works named here the value is fixed and there is no charge.
+
+\begin{lemma}[a rare large part]\label{jl:lem:gain}
+There are universal $c,C>0$ such that the following holds. Let $X=\sigma G'+Y$ with $\sigma\ge0$, $G'\sim N(0,1)$ and an independent $Y$ with mean zero, and let $A$ be an event that depends on $Y$ only, with $\E[Y;A]\ge0$ and $\Pp(A)\le c$. Then
+$\jlw(X)\ge\sigma+c\,\E[Y;A]-C\sigma\,\Pp(A)$.
+\end{lemma}
+\begin{proof}
+Let $\bar\Phi=1-\Phi$ and let $\phi$ be the normal density. For $E=\{G'>z\}$ the integrand in \eqref{jl:eq:w} is at least $\sigma\phi(z)$, because $Y$ has mean zero. This gives $\jlw(X)\ge\sigma$. For $|z|\le1$ use a better event. Put $q=\Pp(A)$, $\Delta(b)=\bar\Phi(b-1)-\bar\Phi(b)$, let $b\ge z$ solve $\bar\Phi(b)+q\Delta(b)=\bar\Phi(z)$, and let
+\[
+ E=\{G'>b\}\ \text{off }A,\qquad E=\{G'>b-1\}\ \text{on }A .
+\]
+Then $\Pp(E)=\bar\Phi(z)$. As $\E Y=0$, $\E[Y;E]=\Delta(b)\,\E[Y;A]$. For small $q$ we have $0\le b-z\le C_1q$, hence $\Delta(b)\ge c_1$ and $\E[G';E]=(1-q)\phi(b)+q\phi(b-1)\ge\phi(z)-C_2q$. Integrate over $z$.
+\end{proof}
+
+\begin{proposition}[an explicit centred strategy]\label{jl:prop:low}
+For $\tau>0$ let $\zeta=\int_0^\tau e^{-a(\tau-u)}dL_u$ and
+\[
+ \mathsf g(\tau)=\frac{1-e^{-a\tau}}{a\tau}\ \jlw\Bigl(\frac\zeta{\sqrt\tau}\Bigr),
+\]
+with first factor $1$ for $a=0$.
+\begin{enumerate}[label=(\roman*)]
+\item The supremum $\mathfrak F_{\rm cen}(k)$ of the surplus over centred profiles is at least $\sz\bigl(\mathsf g(\tau)-2\vk\sqrt{2/(\pi\tau)}\bigr)$.
+\item There is $c>0$, depending on $(a,\Sigma_c,\nu)$, with $\mathsf g(\tau)\ge\sqrt{\Sigma_c}+c\sqrt\tau$ for all small $\tau$.
+\item For every real-valued price rule the trader has strategies whose payoff is arbitrarily close to the bound in (i), or above it.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) \emph{The strategy.} Divide time into blocks of length $\tau$. In the first block she does not trade. In the block that starts at $s=i\tau$ she trades on the news of the block before, $\zeta_i=\mu_s-e^{-a\tau}\mu_{s-\tau}$, which has the law of $\zeta$. Let $Z\sim N(0,\tau)$ be coupled increasingly with $\zeta_i$: a function of $\zeta_i$, and of private randomisation if the law of $\zeta$ has atoms. With $I_r=(Q_{s+r}-Q_s)/\sz$ she trades at the rate
+\begin{equation}\label{jl:eq:bridge}
+ x_{s+r}=\sz\,\frac{Z-I_r}{\tau-r}\qquad(0\le r<\tau).
+\end{equation}
+Given $Z$ the process $I$ is a Brownian bridge from $0$ to $Z$. So without this condition it is a Brownian motion on $[0,\tau]$. Given $I$ up to $r$, $Z\sim N(I_r,\tau-r)$. Hence the order is centred, the flow is $\sz$ times a Brownian motion, and its exact Bayesian price is known: the part that comes from $\zeta_i$ is $e^{-ar}\,\E[\zeta_i\mid I_r]$, an increasing function of $I_r$. Stop the trade at $\tau-\epsilon$ in every block. The order stays centred and has finite energy, since $\E x_{s+r}^2=\sz^2/(\tau-r)$. Let $\epsilon\to0$ at the end.
+
+\emph{Its surplus.} At $t=s+r$ the fundamental is $e^{-ar}(\zeta_i+e^{-a\tau}\mu_{s-\tau})$ plus news of the current block. The order depends on $\zeta_i$, private randomisation and the noise of the block, so only $\zeta_i$ enters the revenue. As $\E[I_r\mid Z]=rZ/\tau$, $\E[x_t\mid Z]=\sz Z/\tau$, and the price has mean zero against a centred order. The revenue of a block is
+\[
+ \frac{\sz}\tau\E[\zeta Z]\int_0^\tau e^{-ar}dr=\sz\,\tau\,\mathsf g(\tau) .
+\]
+The volume is $\sz\sqrt{2/\pi}\int_0^\tau(\tau-r)^{-1/2}dr=2\sz\sqrt{2\tau/\pi}$. Divide by $\tau$.
+
+(ii) Replace $L$ by $-L$ if needed, so that $\nu((2\delta,\infty))=\lambda>0$ for some $\delta>0$. Write $\zeta/\sqrt\tau=\sigma_\tau G'+Y$, where $Y$ is the jump part. Here $\sigma_\tau^2=\Sigma_c\,\tau_a/\tau$, so $\sigma_\tau\ge\sqrt{\Sigma_c}\,(1-a\tau)$ for small $\tau$. Let $A=\{\sqrt\tau\,Y\ge\delta\}$. A jump larger than $2\delta$ contributes at least $\frac32\delta$ for small $\tau$, and the rest of $\sqrt\tau\,Y$ is independent of the jumps larger than $2\delta$ and tends to zero in probability. So $\Pp(A)\ge\frac12\lambda\tau$ for small $\tau$, while $\Pp(A)\le\Sigma_J\tau/\delta^2$ by Chebyshev's inequality. Also $\E[Y;A]\ge\delta\,\Pp(A)/\sqrt\tau\ge\frac12\delta\lambda\sqrt\tau$. By Lemma~\ref{jl:lem:gain} $\jlw(\zeta/\sqrt\tau)\ge\sqrt{\Sigma_c}+c\sqrt\tau-C'\tau$. The first factor of $\mathsf g$ is at least $1-\frac12a\tau$.
+
+(iii) If the price rule is square integrable on Brownian paths, then $\E[x_t\,\mathfrak p_t(Q)]=0$, because the flow of the strategy is $\sz$ times a Brownian motion and the order is centred. So the strategy itself earns the surplus found in (i), up to $\epsilon$. For any real-valued rule the order times the price need not be integrable, and the order is changed as in the proof of Proposition~\ref{sr:prop}(i), once in each block.
+
+\emph{One block.} Let $m$ be the law of $\zeta$. A block is the game of Proposition~\ref{sr:prop} on $[0,\tau]$ with the fundamental $e^{-ar}\zeta$ and no further news: the case $\Sigma=0$ of that setting, with the start $\zeta$. Let $\eta>0$, and let $\tau S$ be the surplus of a block of the strategy in (i), stopped at $\tau-\epsilon$. By part (ii) of that proposition there is a centred order $\bar x_r(\zeta,\beta)$ with $|\bar x|\le K$ and surplus at least $\tau(S-\eta)$. It is a functional of $\zeta$ and of the flow $\sz\beta$ of the block, so private randomisation is not needed, also if $m$ has atoms.
+
+Let $s=i\tau$, $i\ge1$, and let $\mathsf R$ be the law under which $Q/\sz$ is a Brownian motion independent of $\mu_0$ and $L$. Write $\omega$ for the flow up to $s$ and $\beta$ for $(Q_{s+\cdot}-Q_s)/\sz$. Under $\mathsf R$ the variables $\omega,\zeta_i,\beta$ are independent, so a conditional mean given the flow is an integral over $m(dz)$ with $(\omega,\beta)$ fixed. Let $\Lambda(z)$ be the density of $\bar x(z,\cdot)$, $d\Lambda=\sz^{-1}\Lambda\bar x\,d\beta$, $\Lambda_0=1$, and $n=\Lambda\bar x$. For $0<\rho<1$ and a number $N_i$ let $D$ be the set where $|\mathfrak p_{s+r}(\omega,\beta)|>N_i$. Put $\Delta=\sz^{-1}\int n\mathbf 1_Dd\beta$ and let $\sigma'(z)$ be the first time with $|\Delta|\ge\rho/4$. Then let
+\begin{gather*}
+ n'=n\mathbf 1_{D^c}\mathbf 1\{r<\sigma'\},\qquad c_r=\int n'_r(z)\,m(dz),\qquad C=\sz^{-1}\int c\,d\beta,\\
+ n''=(1-\rho)(n'-c)\mathbf 1\{r<\theta\},\qquad \Lambda''=1+\sz^{-1}\int n''d\beta,\qquad x''=n''/\Lambda'',
+\end{gather*}
+where $\theta$ is the first time with $|C|\ge\rho/4$ or $K\int\Lambda_r(z)\mathbf 1\{\sigma'(z)\le r\}\,m(dz)\ge\rho K/4$. It is a stopping time of the flow. By the computation in the proof of Proposition~\ref{sr:prop}(i), carried out for fixed $\omega$, $\Lambda''\ge\rho/2$, $|x''|\le K$, $x''=0$ on $D$ and $\int n''_r(z)\,m(dz)=0$.
+
+\emph{All blocks.} Let $\Lambda''_i$ be $\Lambda''$ at the end of block $i$, with $z=\zeta_i$. The products $\prod_{j\le i}\Lambda''_j$ are consistent densities with respect to $\mathsf R$. They define a law on $[0,\infty)$ under which $x''$ is the rate of $Q$. Under it $L$ keeps its law, the noise is independent of $L$, and neither is foreseen. As $\int\Lambda''_r(z)\,m(dz)=1$, the flow is $\sz$ times a Brownian motion under this law. The densities of the blocks before $s$, and $\mu_{s-\tau}$, are functions of $\mu_0$, of $L$ up to $s-\tau$ and of $\omega$. Under $\mathsf R$ these are independent of $(\zeta_i,\beta)$. Integrating over $\zeta_i$ first gives $\E[x''_t\mu_{s-\tau}]=0$ and $\E[x''_t\,\mathfrak p_t(Q)]=0$. The last mean exists because $|x''\mathfrak p|\le KN_i$. The order is independent of the news of its own block. So only $\zeta_i$ enters the revenue, as in (i).
+
+\emph{The loss.} In block $i$ the mean surplus up to $s+r$ is $\E^{\mathsf R}\int_0^r(e^{-au}\zeta_in''_u-\vk|n''_u|)du$, because the flow before $s$ has the same law under both measures. It differs from that of $\bar x$, for every $r\le\tau$, by at most
+\[
+ C_1\bigl(\rho\,C_2+\|n''-(1-\rho)n\|\bigr),\qquad C_1=\sqrt\tau\,\bigl(\sqrt{\E\zeta^2}+\vk\bigr),\quad C_2^2=K^2\tau e^{K^2\tau/\sz^2},
+\]
+with the norm of $L^2(dr\otimes\mathsf R)$. The constants are the same in all blocks. First choose $\rho$ with $C_1C_2\rho\le\eta\tau/2$. For this $\rho$ the norm tends to zero as $N_i\to\infty$, by the proof of Proposition~\ref{sr:prop}(i), since $\mathfrak p$ is finite. Choose $N_i$ so that it is at most $\eta\tau/(2C_1)$. Then every full block earns at least $\tau(S-2\eta)$, and a part of a block at least $-C_1C_2-\eta\tau$. So the long-run payoff is at least $S-2\eta$. Let $\eta\to0$ and $\epsilon\to0$. No private start is needed, and $a=0$ is allowed.
+\end{proof}
+
+For Gaussian news the same strategy earns $\sz\sqrt\Sigma\,(1-O(a\tau))$ without a charge: waiting brings nothing, and costs something if $a>0$. With jumps the gain is of the order of $\sqrt\tau$ at least, and the loss of the order of $\tau$.
+
+\subsection{Proof of the theorem}
+
+\begin{proof}[Proof of Theorem~\ref{jl:thm:main}]
+Let $\gamma_0=\sup_\tau\mathsf g(\tau)-\sqrt{\Sigma_c}$. It is positive by Proposition~\ref{jl:prop:low}(ii), and finite because $\mathsf g\le\sqrt\Sigma$. Fix $\tau_0$ with $\mathsf g(\tau_0)\ge\sqrt{\Sigma_c}+\frac34\gamma_0$ and $k_0$ with $2\sqrt{2k_0}\sqrt{2/(\pi\tau_0)}\le\frac14\gamma_0$. For $k\le k_0$ the centred supremum is at least $\sz(\sqrt{\Sigma_c}+\frac12\gamma_0)$. An equilibrium earns at least as much as every other strategy against its own price rule. So $\Pi\ge\sz(\sqrt{\Sigma_c}+\frac12\gamma_0)$ in every equilibrium, by Proposition~\ref{jl:prop:low}(iii). With $\gamma=\frac14\gamma_0$ all profiles in the theorem, the $\varepsilon$-equilibria included, have $\Pi\ge\sz(\sqrt{\Sigma_c}+\frac14\gamma_0)$, and by the definition of a supremum there are such profiles.
+
+Choose $\tau_1$ so small that $\sqrt{\tau_a}\,s_c/\tau\le\sqrt{\Sigma_c}+\frac1{16}\gamma_0$ and $r(\tau)/\sqrt\tau\le\frac1{16}\gamma_0$ at $\tau=\tau_1$. By \eqref{jl:eq:up} and $\sqrt{V+s_c^2}\le\sqrt V+s_c$,
+\[
+ \sqrt{\Sigma_c}+\tfrac14\gamma_0\le\sqrt{V/\tau_1}+\sqrt{\Sigma_c}+\tfrac18\gamma_0 ,
+\]
+so $V\ge\underline V:=\tau_1\gamma_0^2/64$. None of the numbers depends on $\sz$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{jl:cor:levy}]
+A martingale L\'evy process without jumps is a multiple of a Brownian motion, and Theorem~\ref{cr:thm:cube} applies. Otherwise $\nu\ne0$, and Theorem~\ref{jl:thm:main} applies, with $\Sigma_c=0$ allowed.
+\end{proof}
+
+\begin{proposition}[a bound from above]\label{jl:prop:cap}
+Let $a>0$ and $V_0=\Sigma/(2a)$. Every profile with $\Pi\ge0$ has
+\[
+ \limsup_{H\to\infty}V_H\ \le\ V_0\Bigl(1-\frac{\Pi^2}{\sz^2\Sigma}\Bigr).
+\]
+So every equilibrium has $\limsup_HV_H\le V_0\bigl(1-\mathsf g_k^2/\Sigma\bigr)$ with $\mathsf g_k=\sup_\tau\bigl(\mathsf g(\tau)-2\vk\sqrt{2/(\pi\tau)}\bigr)^+$. As $k\to0$ this bound tends to $V_0\bigl(1-\sup_\tau\mathsf g(\tau)^2/\Sigma\bigr)$, which is less than $V_0\,\Sigma_J/\Sigma$.
+\end{proposition}
+\begin{proof}
+Let $c=\E[ye\mid\FQ]$. The revenue on $[0,H]$ is $\E\int_0^Hc\,dt$. By the Cauchy--Schwarz inequality and the first bound of Lemma~\ref{ve:lem:budget},
+\[
+ \Pi_H\le\Bigl(\frac1H\E\int_0^Hc^2dt\Bigr)^{1/2}\le\sz\Bigl(\Sigma-2aV_H+\frac{\E e_0^2}H\Bigr)^{1/2}.
+\]
+If $\Pi_H\ge0$ this gives $V_H\le V_0\bigl(1-\Pi_H^2/(\sz^2\Sigma)\bigr)+\E e_0^2/(2aH)$. If $\Pi>0$, then $\Pi_H$ is positive for large $H$ and $\liminf\Pi_H^2=\Pi^2$. If $\Pi=0$, drop the square. In an equilibrium $\Pi\ge\sz\mathsf g_k$ by Proposition~\ref{jl:prop:low}(iii) and because silence earns zero. For each $\tau$ the term with $\vk$ vanishes as $k\to0$, so $\mathsf g_k$ increases to $\sup\mathsf g$. By Proposition~\ref{jl:prop:low}(ii) this is larger than $\sqrt{\Sigma_c}$, and $\Sigma-\Sigma_c=\Sigma_J$.
+\end{proof}
+
+\begin{remark}\label{jl:rem:scope}
+(i) \emph{The floor depends on the jumps.} It tends to zero if the jumps become small at a fixed variance rate. If they keep their shape and come at a rate of at least $a>0$, it falls no faster than their mean square, for charges that are small enough for the given jumps (Proposition~\ref{jv:prop:scale}). For $a>0$ the error itself then has to become small as well: the news of a block approaches a Gaussian variable with the same variance, so $\sup\mathsf g$ approaches $\sqrt\Sigma$, and the bound of Proposition~\ref{jl:prop:cap} tends to zero as first $k\to0$ and then the jumps shrink. The order of the limits matters, as in Theorem~\ref{ns:thm:many}.
+
+(ii) \emph{Other news.} Proposition~\ref{jl:prop:up} uses only (N1), (N2) and a splitting of the news of a block into a part with variance at most $s_c^2$, orthogonal to $e_s$, and a part that is $o(\sqrt\tau)$ in $L^{4/3}$, uniformly in $s$. The strategy uses independent increments. The corollary is a statement about L\'evy news only. Theorem~\ref{jo:thm:jumps} gives a floor for jumps whose rate and size are random or depend on the state, under the conditions stated there. For continuous news with a stationary volatility that varies independently of $W$, Theorem~\ref{jo:thm:vol} gives one if waiting pays. For $a=0$ this is so whenever the volatility is not constant in time, and for two levels if they switch at a rate above a multiple of $a$ that depends on the levels. If waiting does not pay, we do not know whether the error vanishes with the charge.
+
+(iii) \emph{What is not claimed.} The floor is not sharp. For pure jumps of one size $d$ and $a>0$ there is a better one, $c\min\{d^2,V_0\}$ with a universal $c>0$, for all jump rates and all $\vk\le c'd\min\{1,R/a\}$ (Theorem~\ref{jv:thm:count}). For two states the error of every equilibrium converges as $k\to0$ (Theorem~\ref{jv:thm:two}). For L\'evy news with jumps we do not know whether it does. The theorem concerns averages over long horizons, with the record starting at time zero.
+
+(iv) \emph{One trader.} The proof compares the surplus of an equilibrium with that of a strategy the trader could use instead. With several traders this step fails, because the others react to the change. The bound on the revenue still holds, for their joint surplus (Remark~\ref{jc:rem:scope}). With two or more traders no floor that is independent of the charge holds for all $\varepsilon$-equilibria: for $a=0$, $\Sigma_c>0$, jumps with $\int|x|\nu(dx)<\infty$ and a uniform start there are some, for every $\varepsilon>0$, with the error variance $2k/3$ at every time (Theorem~\ref{jc:thm:main}).
+\end{remark}
+
+\begin{numresult}\label{jl:num:floor}
+Floating point, $\sz=1$, $k=0$, one jump size $d$ at rate $R$. The column $\hat V$ is a floor: the $V$ at which the bound \eqref{jl:eq:up}, with the best $\tau$, equals the largest $\mathsf g$ on a grid of block lengths. In place of $\sqrt{\tau_a}\,r(\tau)$ the program uses a sharper upper bound for the covariance of $\xi^J$ and $\mathcal I$, from the exact tail probabilities of $N$. With $r(\tau)$ as it stands the floors are $5$ to $21$ times smaller. The number $\underline V$ that the proof of Theorem~\ref{jl:thm:main} constructs is smaller by many orders of magnitude, because it fixes one short $\tau$ by hand. The last column is the bound of Proposition~\ref{jl:prop:cap} in the limit $k\to0$, relative to $V_0$, with the same $\mathsf g$.
+\begin{center}\small
+\begin{tabular}{@{}rrrr|cccc|cc|c@{}}
+$a$ & $\Sigma_c$ & $R$ & $d$ & best $\tau$ & $\max\mathsf g$ & $\sqrt{\Sigma_c}$ & $\sqrt\Sigma$ & $\hat V$ & $\hat V/V_0$ & upper\\\hline
+1 & 1 & 1 & 1 & 0.044 & 1.273 & 1.000 & 1.414 & $7.1\cdot10^{-4}$ & $7.1\cdot10^{-4}$ & $0.19$\\
+0.5 & 1 & 1 & 1 & 0.078 & 1.309 & 1.000 & 1.414 & $1.1\cdot10^{-3}$ & $5.6\cdot10^{-4}$ & $0.14$\\
+0.5 & 1 & 0.1 & 3 & 0.104 & 1.155 & 1.000 & 1.378 & $1.1\cdot10^{-3}$ & $5.9\cdot10^{-4}$ & $0.30$\\
+0.5 & 1 & 10 & 0.3 & 0.024 & 1.346 & 1.000 & 1.378 & $1.9\cdot10^{-4}$ & $1.0\cdot10^{-4}$ & $0.05$\\
+0.5 & 1 & 100 & 0.1 & 0.008 & 1.403 & 1.000 & 1.414 & $3.0\cdot10^{-5}$ & $1.5\cdot10^{-5}$ & $0.02$\\
+0.5 & 0.1 & 1 & 1 & 0.248 & 0.825 & 0.316 & 1.049 & $2.6\cdot10^{-3}$ & $2.4\cdot10^{-3}$ & $0.38$\\
+0.5 & 0.01 & 1 & 1 & 0.331 & 0.710 & 0.100 & 1.005 & $2.6\cdot10^{-3}$ & $2.6\cdot10^{-3}$ & $0.50$
+\end{tabular}
+\end{center}
+Here $V_0=\Sigma/(2a)$. So the two bounds are far apart, by a factor of more than a hundred in every row. Every row has a Gaussian part. For pure jumps, counting them gives more than the blocks used here: for $a=0.5$, $\Sigma_c=0$, $R=d=1$ the floor is $0.034\,V_0$ in place of $0.0022\,V_0$ (Numerical result~\ref{jv:num:count}). A simulation of the strategy \eqref{jl:eq:bridge} with its exact price, for $a=0.5$, $\Sigma_c=R=d=1$, $\tau=0.3$, gives the revenue $1.201$. The formula gives $1.207$, and $1.196$ if the trade is stopped at $0.99\,\tau$ as in the simulation. A second program, with $4\cdot10^5$ paths and no time step in the flow, gives $1.196$ with standard error $0.002$. The continuous part alone would give at most $1$.
+\end{numresult}
+
+\subsection{Existence, and what is open}\label{jl:sec:exist}
+
+The theorem is about every equilibrium, and we do not prove that one exists for this news in the game without a ceiling on the order rate. For two states, a fundamental that only jumps, an equilibrium exists whenever $0<2k<V_0$ (Theorem~\ref{dq:thm:exist}). As $k\to0$ the error of every equilibrium tends to $0.386\,V_0$ (Theorem~\ref{jv:thm:two}), the limit found in Theorem~\ref{dq:thm:limit} for the solution constructed there. That chain is not a L\'evy process, but it shows the same effect in a solved game. Theorem~\ref{ns:thm:floor} gives a floor for all finite chains, and Theorem~\ref{jv:thm:count} one for pure jumps of one size at any rate. The existence theorem for approximate equilibria under a ceiling (Theorem~\ref{ge:thm:fulleps}) is stated for a Gaussian fundamental on a finite horizon. For news with jumps Theorem~\ref{je:thm:main} gives $\varepsilon$-equilibria for every $\varepsilon>0$ under every ceiling, if $a>0$, if either $\Sigma_c>0$ or $\nu$ is infinite, and if the initial law has a bounded density with respect to the stationary law. Payoffs there are averages over a finite horizon or discounted, and with discounting the large jumps must have an exponential moment. If the charge is small, the view long and the ceiling not too low, the error of every sufficiently accurate one is above a number that depends on neither the charge nor the ceiling. Exact equilibria of the ordinary game are open, with a ceiling or without. The class of near-optimal profiles in Theorem~\ref{jl:thm:main} is not empty in any case.
+\begin{enumerate}[label=(J\arabic*)]
+\item Exact equilibria for news with jumps, with a ceiling on the order rate or without. Approximate ones without a ceiling, and under a ceiling for $a=0$, for $\Sigma_c=0$ with finitely many jumps in finite time, and for long-run averages.
+\item For L\'evy news with jumps, the limit of the error as $k\to0$. For pure jumps of one size, whether the error is of the order $d^2$ of the floor when jumps are frequent. For rare jumps next to a Gaussian part, the order of the floor.
+\item Continuous news with varying volatility when the condition of Theorem~\ref{jo:thm:vol} fails, and a volatility that depends on $W$.
+\item Two or more traders: exact equilibria for news that jumps, a floor or accurate prices in exact equilibria when rivals react with a delay, and a large error at a fixed discount rate (Remarks~\ref{jc:rem:open} and~\ref{jc:rem:delay}).
+\end{enumerate}
+
+\emph{Literature.} We are not aware of an earlier result in which jumps in the news keep the pricing error of a market with a single informed trader above a positive level as the cost of trading vanishes. With Gaussian news received repeatedly, a monopolist's one-dimensional information can end up fully in prices in the limit of continuous trading. In the infinite-horizon model of \citet{chauvayanos2008}, where the trader learns the growth rate of dividends, it is revealed within a time that tends to zero. With a random deadline \citep{caldenteystacchetti2010} the trader releases it gradually up to a date determined in equilibrium, and from then on prices follow the value. \citet{sadzikwoolnough2021} study one informed trader with diffusion news and a quadratic cost of trading, in linear Markov equilibria. With two-dimensional private information whose components revert at different rates, the market's error about the value in a stationary equilibrium stays above a positive bound however small the cost. With one-dimensional information this can happen too, when the private information grows fast enough. Their model has no jumps, so a lasting error as the cost vanishes can have other sources. News that arrives at Poisson dates has been studied for many strategic traders without noise trade, where the price of each round reveals the average signal \citep{duzhu2017}. The search was targeted and not exhaustive.
+\par\endgroup

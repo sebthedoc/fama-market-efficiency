@@ -35,20 +35,8 @@ Assume that the monetary gain satisfies
 law and finance production through receipts \(R\) satisfying
 \(\sum_u p^u\ge R\ge C\ge0\). The value bound restricts preferences,
 trading opportunities and the outside option. In particular a separate
-hedging benefit can invalidate it. Section~\ref{lp:sec} derives the
-bound from preferences and information structures, states the classes
-in which it is a theorem, and gives the exact excess where it fails:
-Law~I is a conditional bound, exact in the quadratic class. Outside it the constant \(\tfrac12\) can fail: by a factor of \(2.20\) in an
-example with exponential utility, and for logarithmic utility by a
-factor of up to \(2\) against public risk and without bound against
-informed risk. Section~\ref{ld:sec} extends the analysis to continuous
-time for power utility with a persistent Ornstein--Uhlenbeck forecast
-(where intertemporal hedging produces a first-order excess over the
-horizon, failing the law when \(\gamma>1\) and \(\rho<0\) with
-\(4\kappa|\rho|>\sigma(1-\rho^2)\), by up to \(2.23\) at the benchmark)
-and establishes that the public covariance is the unique admissible
-common normalisation for discrete reports, with prior-dependent sharp
-constant \(K(q)\in[\log 2,1)\) for logarithmic utility.
+hedging benefit can invalidate it. The remark after Theorem~M says when
+it is a theorem and how far it can fail.
 
 \paragraph{Lemma (quadratic value and projection).}
 For a price taker with no hedging demand, objective
@@ -92,6 +80,17 @@ Then
 \end{equation}
 The same statement holds for a sum over trading dates.
 
+\paragraph{Remark (in words).}
+A better forecast is worth at most half the risk tolerance of its user
+times the squared improvement. Whatever the forecast costs has to be paid
+out of these gains. So the squared improvements that the buyers obtain,
+weighted by their tolerance, must be at least twice the cost, and the
+public error with the same weights must be at least as large in the mean.
+The argument is accounting and completes one square; it uses no
+rule for how prices are formed. The theorem does not say that a report whose cost meets
+the bound is bought, and it does not bound the error at a date at which
+nothing is paid for.
+
 \paragraph{Proof.}
 The first inequality sums the payment and value bounds. The conditional slack in \eqref{eq:lawone-public} decomposes as follows.
 \[
@@ -110,6 +109,24 @@ requires and suffices for complete active reports, exact instrumental
 value, binding participation in the stated information,
 \(\sum_u p^u=R\) and \(R=C\), almost surely. For bundled access take
 expectations and integrate the identity before applying participation.
+
+\paragraph{Remark (when the value bound is a theorem).}
+Law~I is a conditional bound, exact in the quadratic class.
+Section~\ref{lp:sec} derives the bound on \(g^u\) from preferences and
+information structures, states the classes in which it is a theorem, and
+gives the exact excess where it fails. Outside the quadratic class the
+constant \(\tfrac12\) can fail: by a factor of \(2.20\) in an example
+with exponential utility, and for logarithmic utility by a factor of up
+to \(2\) against public risk and without bound against informed risk.
+Section~\ref{ld:sec} treats continuous time, for power utility with
+a persistent Ornstein--Uhlenbeck forecast. Intertemporal hedging then
+produces an excess of first order in the horizon, and the law fails when
+\(\gamma>1\), \(\rho<0\) and \(4\kappa|\rho|>\sigma(1-\rho^2)\), by a
+factor that reaches \(2.23\) at \(\gamma=5\), \(\rho=-0.9\), \(\kappa=0.30\) and
+\(\sigma=0.25\). The same section shows that on a finite state space the public
+covariance is the one common normalisation for discrete reports that always
+exists, with a sharp constant \(K(q)\in[\log 2,1)\) for logarithmic
+utility that depends on the prior.
 
 
 \paragraph{Remark (the cost of exit).}
@@ -216,12 +233,14 @@ clearing price in the excess payoff \(m\). With measurable tolerances,
 no hedging demand and expected gains covering costs,
 \[
  2\mathbb E C\le \mathbb E\sum_i\tilde\tau_i|z_i|^2
- \le\mathbb E\big[(\textstyle\sum_i\tilde\tau_i)|m|^2\big].
+ \le\mathbb E\big[(\textstyle\sum_i\tilde\tau_i)|m|^2\big],
 \]
+where the second inequality assumes that each \(\tilde\tau_i\) is
+\(\mathcal G_i\)-measurable.
 \paragraph{Proof.}
 Complete the square at the realized price, irrespective of how the
 order affects it, and condition on each trader's information. The
-outside option zero gives an oracle comparison. Subtracting the public
+outside option zero compares the trader with one who does not trade at all. Subtracting the public
 portfolio requires that portfolio to be available on the same terms.
 For one-sided fills with volume shares \(a_k\) and prices \(p_k\),
 cash expenditure uses \(\bar p=\sum_k a_kp_k\). For any common forecast
@@ -263,6 +282,23 @@ This is the information price in \citet[September 2016 working paper, Propositio
 \citet{grossmanstiglitz1980} attain the exponential equality at
 indifference with zero public excess mean. At positive cost the linear
 inequality is strict.
+
+\paragraph{Remark (relation to information choice).}\label{pos:rem:choice}
+In the competitive literature the amount of information is an equilibrium
+choice: of whether to buy a signal \citep{grossmanstiglitz1980}, of the
+precision bought at a cost \citep{verrecchia1982}, with wealth effects
+\citep{peress2004} and with its effect on risk sharing \citep{peress2010}.
+A related line bounds or prices attention instead: rational inattention
+imposes a limit on Shannon information flow \citep{sims2003,sims2005}, and
+\citet{vannieuwerburghveldkamp2010} and \citet{kacperczykvannieuwerburghveldkamp2016} study
+how investors allocate limited learning capacity across assets and risks.
+Law~I solves no choice problem. It is a participation inequality that
+holds for whatever information buyers did acquire: the fee paid cannot
+exceed the instrumental value delivered. It therefore constrains the
+equilibria of such models under the hypotheses of Theorem~M and does not
+replace them; in the CARA--normal case the exponential form of the
+constraint holds with equality at the indifference condition with zero public excess mean of
+\citet{grossmanstiglitz1980}.
 
 \paragraph{Lemma (jump risk).}
 For exponential utility with tolerance \(\tau\), independent Brownian

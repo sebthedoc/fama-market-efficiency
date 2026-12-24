@@ -26,6 +26,9 @@ Deliverables computed and certified here:
       0.0109828038513763 at some (R, eps^*), printing the exact achieved
       thresholds, comparison ratios M_2^{KS} / M_2^{var}, and [OPEN] gaps.
 """
+import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
 
 import math
 import os

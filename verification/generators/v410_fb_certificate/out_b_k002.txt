@@ -1,0 +1,20 @@
+kappa^2 = 1/25, a = 1/4, m = sqrt 2; binary64 intervals, outward by one ulp per operation
+newton 0: step 4.47e-03
+newton 1: step 7.92e-06
+newton 2: step 1.55e-11
+newton 3: step 5.83e-15
+det C in [-2.882981e+00, -2.882981e+00]
+centre: Gamma 0.57198035183530704  Delta1 -5.1244795366132436  s 0.45012863742857784
+  face 1: (CF)_1 in [+9.672366e-10, +1.032764e-09] at +delta, [-1.032763e-09, -9.672364e-10] at -delta
+  face 2: (CF)_2 in [+8.779650e-10, +1.122033e-09] at +delta, [-1.122035e-09, -8.779666e-10] at -delta
+  face 3: (CF)_3 in [+9.517739e-10, +1.048226e-09] at +delta, [-1.048226e-09, -9.517739e-10] at -delta
+POINCARE-MIRANDA: all six face conditions hold => a zero of F within 1e-09 of the centre
+Gamma  in [0.571980350835, 0.571980352835]
+Delta1 in [-5.124479537613, -5.124479535613]
+p*     in [0.797384208866, 0.797384210667]
+tube at r = 0: degree 5, r0 = 1/256, eps = 0.0666 16.9 57.8
+II: 146 pieces, h >= 0.625249, S <= -0.003639 below 0.387629, S'' <= -2.783474 above, S+2kappa >= 0.201524
+I : 32 pieces, g >= 0.282251
+ALL SIGN CONDITIONS VERIFIED
+error variance V in [0.917258806, 0.917259148]
+surplus from the invariant law in [0.571980231, 0.571980472]

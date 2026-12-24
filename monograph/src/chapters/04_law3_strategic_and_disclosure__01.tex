@@ -1,0 +1,423 @@
+\section{The one-lot economy}\label{sec:law3-model}
+
+\paragraph{Definition (lot, clock, insiders).}
+A \emph{lot} is one fact \(v\sim\mathcal N(0,\Sigma_0)\) that is
+announced at a random time \(L\sim\mathrm{Exp}(\nu)\) independent of
+\(v\). Trading takes place in batch auctions at times
+\(\Delta,2\Delta,\dots\); auction \(t\) takes place with probability
+\(q^t\), where
+\[
+ q=e^{-\nu\Delta}\in(0,1),\qquad D:=\nu\Delta .
+\]
+Noise traders submit independent Gaussian orders of volatility
+\(\sigma\) per unit time, so that the noise in one auction has variance
+\(\sigma^2\Delta\). A competitive Bayesian market maker sets the price
+equal to the conditional expectation of \(v\) given the history of
+aggregate order flow. There are \(n\ge0\) insiders, each of whom knows
+\(v\) exactly. Write \(p_t\) for the price after auction \(t\) and
+\(\Sigma_t=\mathbb E[(v-p_t)^2]\).
+
+\paragraph{Definition (entry).}
+There is a pool of \(N\ge1\) identical potential insiders. Each may pay
+a cost \(k>0\) at the birth of the lot to learn \(v\); when the cost
+arises from a research flow \(c\) over the life of the lot,
+\(k=c\,\mathbb E L=c/\nu\). Entry is decided once, at birth, and there
+is no timing option. Entry is \emph{observable} if the realized count
+\(n\) is public before the first auction, and \emph{hidden} if the
+market maker does not observe it.
+
+\paragraph{Assumption A (scope of the equilibrium analysis).}
+(A1) The value is Gaussian and the lifetime is exponential.
+(A2) All insiders hold the same information.
+(A3) Entry takes place at birth and, unless stated otherwise, is
+observable.
+(A4) We seek symmetric, translation-invariant linear Markov equilibria
+\(x_{i,t}=\beta_t(v-p_{t-1})\) with deterministic, possibly time-dependent
+coefficients. In particular there is no separate order proportional to
+the price level. Insiders maximize expected trading gains, taking the
+pricing rule and rival strategies as given. Orders are chosen before
+the current independent noise draw. Admissible deviations are adapted,
+square integrable at each finite date and have absolutely summable
+survival-weighted expected absolute gains. Equilibrium continuation
+values are finite at every state. Symmetry and the absence of a
+price-level term are restrictions of convenience only:
+Theorem~\ref{thm:law3-affine} shows that every affine Markov equilibrium
+has both properties.
+
+\paragraph{Definition (root function and primitives).}
+For an integer \(n\ge1\) put
+\[
+ g_n(r):=\frac{(n+1)r-1}{r^{3/2}\bigl(1+(n-1)r\bigr)},\qquad
+ r\in\Bigl(\tfrac1{n+1},1\Bigr],
+\]
+and let \(r_n^*(q)\) denote a root of the \emph{root equation}
+\begin{equation}\label{eq:law3-root}
+ (n+1)r-1=q\,r^{3/2}\bigl(1+(n-1)r\bigr),\qquad\text{that is,}\quad g_n(r)=q .
+\end{equation}
+Define
+\[
+ \Theta(r,q):=\frac{q\sqrt{r(1-r)}}{1-q\sqrt r},\qquad
+ \mathrm{Agg}_n(\Delta):=\sigma\sqrt{\Sigma_0\Delta}\;\Theta\bigl(r_n^*(q),q\bigr),\qquad
+ \pi_n(\Delta):=\frac{\mathrm{Agg}_n(\Delta)}{n},
+\]
+the \emph{normalized lifetime-weighted price error}
+\[
+ f_n(q):=(1-q)\sum_{t\ge0}q^t\bigl(r_n^*(q)\bigr)^t=\frac{1-q}{1-q\,r_n^*(q)},\qquad f_0(q):=1,
+\]
+and the fast-trading constants
+\[
+ G_{\max}:=\sigma\sqrt{\frac{\Sigma_0}{2\nu}},\qquad z:=\frac{k}{G_{\max}} .
+\]
+Starting the time index of \(f_n\) at \(t=1\) multiplies \(f_n\) by
+\(r_n^*\) and changes no limit as \(\Delta\downarrow0\).
+
+\paragraph{Theorem U (equilibrium of one lot).}
+Under Assumption A with \(n\ge1\) insiders, equation
+\eqref{eq:law3-root} has exactly one root
+\(r_n^*(q)\in(\tfrac1{n+1},1)\), and the only equilibrium in this symmetric linear
+Markov class has
+\[
+ \Sigma_t=\Sigma_0\,\bigl(r_n^*(q)\bigr)^t,\qquad t=0,1,2,\dots,
+\]
+aggregate expected insider profit \(\mathrm{Agg}_n(\Delta)\) and
+per-insider expected profit \(\pi_n(\Delta)\). In the monopoly case
+\(n=1\), with \(r=r_1^*(q)\in(\tfrac12,1)\) the root of
+\(2r-1=q\,r^{3/2}\), the price-impact and intensity coefficients satisfy
+\[
+ \lambda_t=\sqrt{\frac{(1-r)\Sigma_0}{\sigma^2\Delta}}\;r^{t/2},\qquad
+ \lambda_t\beta_t=1-r,\qquad
+ \alpha_t\lambda_t=\frac{2r-1}{2r},
+\]
+where \(\alpha_t\) multiplies the squared post-trade gap in the
+continuation value, including survival to the next auction.
+
+\paragraph{Remark (in words).}
+In equilibrium every auction leaves the same share \(r\) of the error
+variance. A trader who moves the price more today earns more today and has less left to
+earn tomorrow, and the share balances the two. Everything about the
+equilibrium follows from this one number: the path of the error, the
+price impact and the profit. The uniqueness here is within symmetric
+linear Markov profiles. The theorem does not exclude other equilibria,
+and it takes the number of insiders as given.
+
+\begin{proof}
+Write \(s=\sigma\sqrt\Delta\), \(w=v-p_{t-1}\), \(u_t\sim N(0,s^2)\).
+Condition throughout on reaching auction \(t\). Projection of the
+jointly Gaussian value and flow gives
+\[
+ p_t=p_{t-1}+\lambda_t(n\beta_t w+u_t),\quad
+ \lambda_t=\frac{n\beta_t\Sigma_{t-1}}{n^2\beta_t^2\Sigma_{t-1}+s^2},
+ \quad r_t=\frac{\Sigma_t}{\Sigma_{t-1}}=1-n\lambda_t\beta_t,
+ \quad s^2\lambda_t^2=r_t(1-r_t)\Sigma_{t-1}.
+\]
+Zero or negative impact allows unbounded expected gains by a single
+order followed by abstention at a nonzero gap. Thus \(\lambda_t>0\)
+and \(0<r_t<1\). Following the profile from any gap gives a quadratic
+\(H_t w^2+C_t\) since future gaps are linear in the initial gap plus
+independent centered noise. Each period's conditional expected gain
+is \(\beta_j r_j\) times the squared incoming gap, so both coefficients
+are nonnegative and finite by admissibility. Put
+\(b_t=\lambda_t\beta_t,\ d_t=r_t+b_t,\ \alpha_t=qH_{t+1},\
+A_t=\lambda_t\alpha_t\). A current order \(y\) gives
+\[
+ y(d_tw-\lambda_ty)+\alpha_t[(d_tw-\lambda_ty)^2+\lambda_t^2s^2]
+ +qC_{t+1}.
+\]
+Such deviations followed by the profile are admissible since the new
+gap is Gaussian with finite variance and the subsequent linear dynamics
+bound absolute gain moments by a constant multiple of their on-path
+bounds (the noise contribution is unchanged and the initial second
+moment changes by a finite factor). Finiteness forces \(A_t<1\)
+since at equality the linear term is nonzero for \(w\ne0\).
+Optimality and evaluation give
+\[
+ b_t=(1-2A_t)r_t=\frac{1-r_t}{n},\quad
+ A_t=A(r_t):=\frac{(n+1)r_t-1}{2nr_t},\;
+ \lambda_t H_t=r_t^2(1-A_t),\quad
+ C_t=A_t\lambda_t s^2+qC_{t+1}.
+\]
+Since \(A_t=\lambda_t\alpha_t\ge0\), one has \(r_t\ge\tfrac1{n+1}\), and
+\(A(r)<1/2\) for \(r<1\). Eliminating impacts yields
+\[
+ F(r_t)=qB(r_{t+1}),\quad
+ F(r)=\frac{A(r)}{\sqrt{1-r}},\quad
+ B(r)=\frac{\sqrt r(1+(n-1)r)}{2n\sqrt{1-r}},\quad F/B=g_n .
+\]
+Equality \(r_t=\tfrac1{n+1}\) would give \(0=F(r_t)=qB(r_{t+1})>0\), so
+\(r_t>\tfrac1{n+1}\) and \(0<A_t<1/2\).
+Both functions increase strictly. By the derivative lemma below,
+a path starting below the unique root decreases and one starting
+above increases. An interior limit must solve the root equation and
+the lower endpoint has \(F=0<B\). To exclude convergence \(r_t\to1\), proceed in three steps.
+(i) Since \(A_t\to1/2\), the impact ratio
+\(\lambda_{t+1}/\lambda_t=q r_{t+1}^2(1-A_{t+1})/A_t\) tends to
+\(q<1\), whereas \(\Sigma_t/\Sigma_{t-1}=r_t\to1\). Choosing
+\(\rho_1,\rho_2\) with \(q^2<\rho_1<\rho_2<1\), for all sufficiently
+large \(t\) we have \(\lambda_t^2\le c_1\rho_1^t\) and
+\(\Sigma_{t-1}\ge c_2\rho_2^t\) with \(c_1,c_2>0\). By the impact
+identity \(s^2\lambda_t^2=r_t(1-r_t)\Sigma_{t-1}\), this geometric
+bound gives \(1-r_t=O((\rho_1/\rho_2)^t)\), hence
+\(\sum_{t\ge1}(1-r_t)<\infty\) and
+\(\Sigma_t=\Sigma_0\prod_{j=1}^t r_j\downarrow\Sigma_\infty>0\).
+(ii) From \(q\lambda_t H_{t+1}=A_t\) and
+\(\lambda_t H_t=r_t^2(1-A_t)\),
+\[
+ \frac{qH_{t+1}}{H_t}=\frac{A_t}{r_t^2(1-A_t)}=1+O(1-r_t),
+\]
+so summability of \(1-r_t\) implies that \(q^{t-1}H_t\) converges to a
+strictly positive limit.
+(iii) By the finite-continuation-value clause of Assumption A4,
+\(H_1w^2+C_1\) is finite at every state \(w\), so
+\(H_1\Sigma_0+C_1=\sum_{j\ge1}q^{j-1}\beta_j r_j\Sigma_{j-1}<\infty\).
+Its tail \(q^{t-1}(H_t\Sigma_{t-1}+C_t)\) therefore tends to zero.
+Since \(C_t\ge0\) and \(\Sigma_{t-1}\to\Sigma_\infty>0\), this forces
+\(q^{t-1}H_t\to0\), contradicting (ii).
+
+Conversely take the constant root and the positive impacts above.
+The recursion holds with \(C_t=A\lambda_t s^2/(1-q\sqrt r)\).
+Orders have constant second moment \(s^2(1-r)/(n^2r)\), so
+Cauchy--Schwarz gives admissibility. Iterating the quadratic maximum
+bounds every finite partial expected payoff by the initial value,
+since the terminal value is nonnegative. Under the candidate the
+discounted terminal expectation decays as \(O((q\sqrt r)^t)\), also
+from any fixed initial gap by the linear gap recursion. Taking limits
+therefore verifies optimality over all admissible deviations.
+Aggregate expected gains conditional on reaching \(t\) are
+\(n\beta_t r\Sigma_{t-1}=s\sqrt{r(1-r)\Sigma_{t-1}}\).
+Summing with weights \(q^t\) gives the claimed profits.
+\end{proof}
+
+\subsection{Theorem U without the symmetry assumption}\label{sec:law3-affine}
+
+Consider the class of \emph{affine Markov strategies}: insider \(i\) uses
+\[
+ x_{i,t}=\beta_{i,t}(v-p_{t-1})+\gamma_{i,t}p_{t-1}+c_{i,t}
+\]
+with deterministic coefficients. Nothing is assumed about equality of the
+coefficients across insiders, their signs, or stationarity; this is every
+strategy that is affine in the state \((v,p_{t-1})\). Orders precede the
+current noise draw, the market maker prices at the conditional
+expectation, and admissible deviations and continuation values are as in
+Assumption A4. Since \(p_0=0\), the coefficient \(\gamma_{i,1}\)
+multiplies zero and we set \(\gamma_{i,1}=0\).
+
+\begin{theorem}[affine Markov equilibria are symmetric]\label{thm:law3-affine}
+In this class, for every \(n\ge1\) and \(q\in(0,1)\) there is exactly one
+equilibrium: for all \(i\) and \(t\),
+\[
+ \gamma_{i,t}=c_{i,t}=0,\qquad
+ \beta_{i,t}=\beta_t=\frac{1-r^*}{n\lambda_t},\qquad \Sigma_t=\Sigma_0(r^*)^t,
+\]
+where \(r^*=r_n^*(q)\) and
+\(\lambda_t^2=r^*(1-r^*)\Sigma_{t-1}/(\sigma^2\Delta)\). No asymmetric
+linear Markov branch exists, for any \(n\ge2\), and each insider earns
+\(\pi_n(\Delta)\).
+\end{theorem}
+
+\noindent\emph{Proof.} Existence, including optimality against all
+admissible deviations, is Theorem~U: a deviator there may use any adapted
+strategy, and the rivals' symmetric profile belongs to the class. The
+rest is necessity. Put \(s^2=\sigma^2\Delta\).
+
+\paragraph{Step 1: filter and positive impact.}
+Write $B_t=\sum_i\beta_{i,t}$ and
+$\eta_{i,t}(p)=\gamma_{i,t}p+c_{i,t}$. The market maker knows the public part
+$\sum_i\eta_{i,t}(p_{t-1})$ and removes it from the flow, so
+\[
+ p_t=p_{t-1}+\lambda_t\Bigl(\sum_ix_{i,t}+u_t-\sum_i\eta_{i,t}(p_{t-1})\Bigr),
+ \qquad\lambda_t=\frac{B_t\Sigma_{t-1}}{B_t^2\Sigma_{t-1}+s^2},
+\]
+and, with $r_t=\Sigma_t/\Sigma_{t-1}$,
+\begin{equation}\label{ua:eq:filter}
+ r_t=1-\lambda_tB_t=\frac{s^2}{B_t^2\Sigma_{t-1}+s^2},\qquad
+ s^2\lambda_t^2=r_t(1-r_t)\Sigma_{t-1}.
+\end{equation}
+On the profile $w_{t+1}=r_tw_t-\lambda_tu_t$. If $\lambda_t<0$, the current
+gain is a strictly convex function of the own order and a large order followed
+by abstention is unboundedly profitable. If $\lambda_t=0$ the gain is linear in
+the order with slope $w_t$, with the same conclusion. Hence $\lambda_t>0$,
+$B_t>0$, $0<r_t<1$, and every $\Sigma_t$ is positive.
+
+\paragraph{Step 2: price-level terms and intercepts vanish.}
+Fix $i$ and suppress the index. The value of following the profile from date
+$t$ is a sum of expected quadratics in the gap, absolutely convergent and
+finite by Assumption~A4, so it has the form
+\[
+ V_t(w;v)=H_tw^2+J_t(v)w+C_t(v),
+\]
+where $v$ is known to the insider and $p_{t-1}=v-w$. Put
+$\eta_t(v):=\gamma_tv+c_t$, $b_t=\lambda_t\beta_t$,
+$d_t=r_t+b_t$, $a_t=qH_{t+1}$, $A_t=\lambda_ta_t$, $j_t(v)=qJ_{t+1}(v)$.
+An order $y=z+\eta_t(v-w)$ with surprise part $z$ moves the gap to
+$d_tw-\lambda_tz-\lambda_tu_t$, and its value is
+\[
+ \bigl(z+\eta_t(v)-\gamma_tw\bigr)(d_tw-\lambda_tz)
+ +a_t\bigl[(d_tw-\lambda_tz)^2+\lambda_t^2s^2\bigr]
+ +j_t(v)(d_tw-\lambda_tz)+q\,C_{t+1}(v).
+\]
+A finite maximum requires $A_t\le1$, and the profile order $z=\beta_tw$ must be
+a stationary point:
+\begin{equation}\label{ua:eq:foc}
+ \bigl(d_t-2b_t+\lambda_t\gamma_t-2A_tr_t\bigr)w
+ -\lambda_t\bigl(\eta_t(v)+j_t(v)\bigr)=0 .
+\end{equation}
+For $t\ge2$ the pair $(v,w)$ has a nondegenerate Gaussian law because
+$0<\Sigma_{t-1}<\Sigma_0$, so \eqref{ua:eq:foc} is an identity in $(v,w)$. Hence
+$\eta_t(v)+j_t(v)=0$. Evaluating the profile gives
+\[
+ J_t(v)=r_t\bigl(\eta_t(v)+qJ_{t+1}(v)\bigr)=0\qquad(t\ge2).
+\]
+Therefore $j_t\equiv0$ for every $t\ge1$, and then $\eta_t\equiv0$ for $t\ge2$,
+that is $\gamma_t=c_t=0$. At $t=1$ we have $w=v$ and $\gamma_1=0$, so
+\eqref{ua:eq:foc} reads $(d_1-2b_1-2A_1r_1)v-\lambda_1c_1=0$ for all $v$, whence
+$c_1=0$. No transversality condition is used.
+
+\paragraph{Step 3: one linear recursion per insider.}
+With $\gamma=c=0$, \eqref{ua:eq:foc} and the value recursion give
+\begin{equation}\label{ua:eq:ind}
+ b_{i,t}=r_t(1-2A_{i,t}),\qquad
+ \lambda_tH_{i,t}=b_{i,t}r_t+A_{i,t}r_t^2=r_t^2(1-A_{i,t}).
+\end{equation}
+Abstaining forever yields zero, so $V_{i,t}\ge0$ at every gap, whence
+$H_{i,t}\ge0$ and $C_{i,t}\ge0$. Together with the second order condition,
+\begin{equation}\label{ua:eq:box}
+ 0\le A_{i,t}\le1 .
+\end{equation}
+Since $A_{i,t}=q\lambda_tH_{i,t+1}$, the second identity in \eqref{ua:eq:ind} at
+$t+1$ gives
+\begin{equation}\label{ua:eq:rec}
+ A_{i,t}=\kappa_t\,(1-A_{i,t+1}),\qquad
+ \kappa_t:=q\,r_{t+1}^2\frac{\lambda_t}{\lambda_{t+1}}
+ =q\,r_{t+1}^{3/2}\sqrt{\frac{1-r_t}{1-r_{t+1}}}>0 .
+\end{equation}
+The coefficient $\kappa_t$ is the same for all insiders.
+
+\paragraph{Step 4: the aggregate path is the symmetric one.}
+Summing $b_{i,t}$ and using $\lambda_tB_t=1-r_t$,
+\begin{equation}\label{ua:eq:sum}
+ S_t:=\sum_iA_{i,t}=\frac{(n+1)r_t-1}{2r_t},\qquad
+ S_t=\kappa_t\,(n-S_{t+1}).
+\end{equation}
+In particular $r_t\ge\frac1{n+1}$. With
+\[
+ F(r)=\frac{(n+1)r-1}{2nr\sqrt{1-r}},\quad
+ G(r)=\frac{\sqrt r\,(1+(n-1)r)}{2n\sqrt{1-r}},\quad
+ g_n=\frac FG=\frac{(n+1)r-1}{r^{3/2}(1+(n-1)r)},
+\]
+\eqref{ua:eq:sum} reads $F(r_t)=qG(r_{t+1})$. This is the recursion of the
+symmetric case.
+
+\begin{lemma}\label{ua:lem:path}
+$r_t=r^*$ for every $t$.
+\end{lemma}
+\begin{proof}
+By the derivative lemma of Section~\ref{sec:law3-descent}, $g_n=q$ has one root $r^*$ in
+$(\frac1{n+1},1)$, with $g_n<q$ below it and $g_n>q$ above it on that interval.
+$G$ increases strictly. If $r_t<r^*$ then $qG(r_{t+1})=g_n(r_t)G(r_t)<qG(r_t)$,
+so $r_{t+1}<r_t$. The decreasing sequence has a limit
+$\ell\in[\frac1{n+1},r^*)$ with $F(\ell)=qG(\ell)$, which is impossible. If
+$r_t>r^*$ the path increases from that date, and a limit $\ell<1$ is impossible
+for the same reason. It remains to exclude $r_t\to1$. Put
+$H_t=\sum_iH_{i,t}$ and $C_t=\sum_iC_{i,t}$. By \eqref{ua:eq:ind} and
+\eqref{ua:eq:sum}, $\lambda_tH_t=r_t^2(n-S_t)>0$, $q\lambda_tH_{t+1}=S_t$ and
+$S_t\to n/2$.
+(i) $\lambda_{t+1}/\lambda_t=q\,r_{t+1}^2(n-S_{t+1})/S_t\to q$ while
+$\Sigma_t/\Sigma_{t-1}\to1$. Take $q^2<\rho_1<\rho_2<1$. Then
+$\lambda_t^2=O(\rho_1^t)$, $\Sigma_{t-1}^{-1}=O(\rho_2^{-t})$, so by
+\eqref{ua:eq:filter} $1-r_t=O((\rho_1/\rho_2)^t)$ is summable and
+$\Sigma_t\to\Sigma_\infty>0$.
+(ii) $qH_{t+1}/H_t=S_t/(r_t^2(n-S_t))=1+O(1-r_t)$, so $q^{t-1}H_t$ has a
+strictly positive limit.
+(iii) Finiteness of the value at date 1 means
+$H_1\Sigma_0+C_1=\sum_{j\ge1}q^{j-1}(1-r_j)\Sigma_{j-1}r_j/\lambda_j<\infty$
+with nonnegative terms, so its tail
+$q^{t-1}(H_t\Sigma_{t-1}+C_t)$ vanishes. As $C_t\ge0$ and
+$\Sigma_{t-1}\to\Sigma_\infty>0$, $q^{t-1}H_t\to0$, contradicting (ii).
+\end{proof}
+
+\paragraph{Step 5: no asymmetric mode.}
+Now $\kappa_t=\kappa:=q\,(r^*)^{3/2}<1$. For two insiders $i,k$ put
+$\delta_t=A_{i,t}-A_{k,t}$. By \eqref{ua:eq:rec}, $\delta_t=-\kappa\,\delta_{t+1}$,
+so for every $T>t$, by \eqref{ua:eq:box},
+\[
+ |\delta_t|=\kappa^{T-t}|\delta_T|\le\kappa^{T-t}\longrightarrow0 .
+\]
+Hence $A_{i,t}=S_t/n$ for all $i$, and $b_{i,t}=(1-r^*)/n$ by \eqref{ua:eq:ind}.
+This proves Theorem~\ref{thm:law3-affine}. \qed
+
+\begin{remark}[the would-be asymmetric branch]
+Solving the first-order conditions while ignoring the bound
+\(0\le A_{i,t}\le1\) gives the formal paths
+\(\delta_t=\delta_1(-1/\kappa)^{t-1}\) with \(\delta_1\ne0\). They
+alternate in sign and grow geometrically, so some insider violates the
+second-order condition or has a negative continuation value in finite
+time. They are not equilibria. With a last date \(T\) one has
+\(A_{i,T}=0\) for all \(i\) and equality follows by backward induction;
+the infinite horizon replaces the common terminal condition by the bound
+and \(\kappa<1\). For \(n\ge2\), \(r^*\to\bar r_n<1\) as
+\(\Delta\downarrow0\), so \(\kappa\to\bar r_n^{3/2}<1\) and the
+contraction that removes asymmetry does not weaken as trading speeds up.
+Not covered are strategies that depend on history beyond
+\((v,p_{t-1})\), nonlinear or randomized strategies, random coefficients,
+heterogeneous information and non-exponential lifetimes.
+Earlier results on several informed traders are of a different kind.
+\citet{holdensubrahmanyam1992} and \citet{fosterviswanathan1993} restrict
+attention to symmetric linear strategies on a finite horizon.
+\citet{bagnoliviswanathanholden2001} give conditions on the distributions
+under which linear equilibria exist in one-shot and multi-agent
+market-making models, and do not address symmetry across traders on an
+infinite horizon. \citet{bernhardttaub2008} and
+\citet{lambertostrovskypanov2018} solve linear equilibria with several
+informed traders in static or finite-horizon settings, where asymmetry comes
+from heterogeneous signals. A targeted search found no earlier proof that
+the affine Markov equilibria of the geometric-deadline game are symmetric;
+we are not aware of an earlier proof of Theorem~\ref{thm:law3-affine}.
+\end{remark}
+
+\citet{backcaowillard2000} study continuous trading with correlated
+signals. Their nonexistence result for identical information concerns symmetric linear equilibria \citep[Theorem~1 and footnote~10]{backcaowillard2000}. The positive auction interval here permits a linear
+equilibrium even with several perfectly informed traders. The monopoly
+case \(n=1\) is the constant-value case of the random-deadline model of
+\citet{caldenteystacchetti2010}, and the finite-horizon counterpart of
+the case \(n\ge2\) is \citet{holdensubrahmanyam1992}. Theorem U combines
+the two: a geometric deadline with \(n\) identically informed traders,
+for which the recursion has a stationary solution in closed form. Later
+random-horizon models of informed trading that we know of have a single
+informed trader \citep{backbaruch2004,collindufresnefos2016,cetin2018,corcueradinunno2018}.
+
+\paragraph{Lemma M (model-free profit ceiling).}
+Let \(v\) have finite variance \(\Sigma_0>0\), let survival across each
+period of length \(\Delta\) from birth have constant probability
+\(q=e^{-\nu\Delta}\in(0,1)\) independently of trading (so auction
+\(t\ge1\) occurs with probability \(q^t\)), and let centered noise
+orders \(u_t\) of variance \(\sigma^2\Delta\) be independent across
+auctions and of \(v\) and prior history. For any number of informed
+traders, any observability of entry, and any strategies whose orders
+at each auction \(t\) are square-integrable, with the current noise draw
+\(u_t\) independent of \(v\), the history and these orders taken
+together, and with absolutely summable survival-weighted
+gains \(\sum_{t\ge1}q^t E[|X_t(v-p_t)|]<\infty\), against a Bayesian
+market maker the total expected profit of the informed on one lot is at
+most
+\[
+ G_\Delta:=\sigma\sqrt{\Sigma_0\Delta}\,\frac{q}{\sqrt{1-q^2}},\qquad
+ \frac{G_\Delta}{G_{\max}}=\sqrt{\frac{2\nu\Delta}{e^{2\nu\Delta}-1}}
+ =1-\frac{\nu\Delta}{2}+\frac{(\nu\Delta)^2}{24}+O(\Delta^3)<1 .
+\]
+\begin{proof}
+Write \(X_t\) for total informed orders at auction \(t\); square
+integrability gives \(X_t(v-p_t)\in L^1\). For integrable lifetime
+gains, total expected profit is \(\sum_{t\ge1}q^t E[X_t(v-p_t)]\).
+Bayesian orthogonality to \(X_t+u_t\) and independence of fresh noise
+\(u_t\) from \((v,p_{t-1},X_t)\) give
+\[
+ E[X_t(v-p_t)]=E[u_t(p_t-p_{t-1})]\le s\sqrt{h_t},
+ \quad h_t=E[(p_t-p_{t-1})^2],\quad s=\sigma\sqrt\Delta .
+\]
+The conditional means on the surviving path form an \(L^2\)-bounded
+martingale, so \(\sum_{t\ge1}h_t\le\Sigma_0\). Cauchy--Schwarz against
+\((q^t)_{t\ge1}\) gives the ceiling. Substitution of \(q\) and Taylor
+expansion give the ratio, strictly below one by strict convexity of the
+exponential.
+\end{proof}
+

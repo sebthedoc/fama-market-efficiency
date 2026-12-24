@@ -9,13 +9,14 @@
 \providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
 \providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
 \providecommand{\cz}{}\renewcommand{\cz}{c_0}
-\section{Order rules of linear growth, and the ceiling for threshold profiles}\label{rc:sec}
+\section{Order rules of linear growth, and the ceiling for profiles with a fixed threshold}\label{rc:sec}
 
 Section~\ref{la:sec:od} states its robust results for \emph{profiles},
 which by definition have an innovations representation, and its
 filtering equation for profiles with a classical conditional density.
-The two regularity appendices verify the clauses (R1) to (R7) of
-Section~\ref{sec:filter-regularity} for bounded nonlinear and for
+The proofs in Appendix~\ref{app:filter_reg} verify the regularity
+conditions on the filter, the clauses (R1) to (R7) of
+Section~\ref{sec:filter-regularity}, for bounded nonlinear and for
 unbounded linear order flow. The penalised barrier rules
 $x=M\,\mathrm{sign}(e)(|e|-L)_+$ of Section~\ref{la:sec:od} are
 unbounded and nonlinear and are covered by neither. This section does
@@ -43,7 +44,8 @@ proved and what is not.
 
 Third, it examines whether the bound $F_c(k/3)$ of
 Theorem~\ref{la:thm:gauss}(ii), proved for profiles of deterministic
-shape, is a ceiling for threshold profiles. An expansion in the
+shape, is a ceiling for threshold profiles, that is, for the barrier rules
+above with constant $M$ and $L$. An expansion in the
 mean-reversion rate around the exact profiles of
 Theorem~\ref{la:thm:score} reduces the question, for small $a$, to one
 number, the stationary variance of the conditional revenue in the
@@ -117,6 +119,13 @@ If $\liminf_{H\to\infty}\Pi_H\ge F>0$, then $F\le\cz$ and
 No density of the conditional law, no regularity of $\eta$ and no
 convergence of time averages is assumed.
 \end{theorem}
+
+In words: in every closed loop whose order rule grows at most linearly, the price
+learns through its innovations, and the trading revenue is limited by how fast it
+can learn. If $a>0$, a positive fixed charge therefore keeps the long-run error
+below the level without information by a definite amount. The theorem takes the
+loop as given. Its existence is the subject of Theorem~\ref{rc:thm:delay} and
+Section~\ref{tz:sec}.
 
 \begin{proof}
 (i) The state is a semimartingale $\mu_t=\mu_0-a\int_0^t\mu_s\,ds
@@ -218,14 +227,12 @@ without delay obeys Theorem~\ref{rc:thm:univ}, and loops with every
 delay $\tau>0$ exist. The lattice filters of Numerical
 results~\ref{la:num:filter} and~\ref{rc:num:bench} are exact Bayesian
 filters of a model in discrete time, in which the loop exists trivially.
-The obstruction is removed in Section~\ref{tz:sec}, by comparing
+Section~\ref{tz:sec} removes this obstruction by comparing
 likelihood ratios under one reference measure: for $a\ge0$ the loop
 without delay exists, is unique in law and is the limit of the delayed
 loops for every bounded Lipschitz rule, and, with public price history,
 for every rule that is linear plus bounded Lipschitz, the barrier rules
-included (Theorem~\ref{tz:thm:loop}). The sentence above that existence
-is not proved for any nonlinear rule describes the state of this section
-alone.
+included (Theorem~\ref{tz:thm:loop}).
 \end{remark}
 
 \subsection{First-order regularity for Lipschitz rules}\label{rc:sec:fisher}
@@ -447,7 +454,7 @@ Continuity of the entropy, the integrals that contain $f_t''$, the
 clause (R6) and the pointwise boundary terms are not proved.
 \end{itemize}
 The full set (R1) to (R7), and with it the pathwise entropy balance of
-Chapter~\ref{ch:mechanism-fragility}, therefore remains an assumption
+Section~\ref{sec:pathwise}, therefore remains an assumption
 for unbounded nonlinear rules. The method of this section cannot supply
 the second derivative for a rule with a kink: the second variation of
 $\Lambda$ along the shift contains $h''$, which for a barrier rule is a
@@ -659,7 +666,7 @@ small-$\varepsilon$ regime) gives a best surplus below $F_c(k/3)$ by
 $0.0009$, $0.0014$, $0.0019$ and $0.0023$ (in units of $\cz$) at
 $a=0.002$, $0.005$, $0.01$ and $0.02$ with $k=\frac1{10}$,
 $\Sigma=\sz=1$. To second order in the mean-reversion rate,
-$F_c(k/3)$ is not reached by threshold profiles. This is a statement
+$F_c(k/3)$ is not reached by threshold profiles with constant $M$ and $L$. This is a statement
 about an expansion and not a theorem: the remainder is not bounded, and
 profiles with $\tilde M>\tilde M_c$ are outside its range.
 
@@ -730,7 +737,7 @@ second derivatives and clauses (R4) to (R7); the entropy balance\\[2pt]
 $F_c(k/3)$ as a ceiling for threshold profiles &
 holds when $V\ge\bar L^2/3$ (Prop.~\ref{rc:prop:band}) &
 not reached to second order in $a$
-(Num.~\ref{rc:num:kappa}); exceeded at the benchmark by computation ($+0.00158$ pooled at $M=20$, $L=1.15$ across refined meshes, wider lattices, fresh paths and halved step, Num.~\ref{tz:num:mesh}); no certificate and no analytic mechanism\\
+(Num.~\ref{rc:num:kappa}); exceeded at the benchmark by computation ($+0.00158$ pooled at $M=20$, $L=1.15$ across refined meshes, wider lattices, fresh paths and halved step, Num.~\ref{tz:num:mesh}); no certificate there; exact necessary criterion in Prop.~\ref{ts:prop:crit}\\
 \bottomrule
 \end{tabular}
 \end{center}

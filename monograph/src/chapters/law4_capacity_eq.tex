@@ -1,0 +1,956 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\efG}{}\renewcommand{\efG}{\mathcal G}
+\providecommand{\efone}{}\renewcommand{\efone}{\mathbf 1}
+\providecommand{\Rr}{}\renewcommand{\Rr}{\mathbb R}
+\providecommand{\ceR}{}\renewcommand{\ceR}{\mathsf R}
+\section[Waiting and existence]{Waiting, evasive equilibria, and an explicit equilibrium of the capacity game}\label{ce:sec}
+
+\subsection{What is asked and what is proved}
+
+Section~\ref{ef:sec} gives conditions that every equilibrium of the capacity game with
+capacity on demand satisfies and leaves open whether one exists (question (R1) of
+Section~\ref{ef:sec:open}). The difficulty is the cost. It is linear in
+the order rate, so a trader who gains from an order is indifferent
+between sending it now and sending it a moment later. If waiting is free
+at every instant, then waiting to the end is free, and nothing is ever
+earned. This argument can break down. The main case is that the trader's own equilibrium flow avoids
+histories that a silent trader would reach; Section~\ref{cg:sec} lists the other ways. This section makes the
+argument exact and follows both branches. The conclusion is not that a rent linear in the order rate excludes
+equilibrium. It excludes equilibria that are well behaved under silence, in a
+sense made precise below. Theorem~\ref{ce:thm:class} and Proposition~\ref{cg:prop:two} give two examples of
+the others, neither with a Gaussian fundamental.
+
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Waiting identity} (Theorem~\ref{ce:thm:wait}). Every strategy
+$x$ has explicit deviations whose payoff against any price rule is
+$J+\varepsilon(J-J^{\rm w})$, where $J^{\rm w}$ is the payoff of staying
+silent for a while and then following $x$.
+\item \emph{A finite horizon} (Theorem~\ref{ce:thm:finite},
+Corollary~\ref{ce:cor:lg}). A best reply with a positive payoff cannot be
+tame. With a Gaussian fundamental no equilibrium has a bounded order rate, or a rate of
+linear growth in the fundamental and the price, or any rate with uniform Gaussian tails.
+Nothing is assumed about the price except that it is Bayesian.
+\item \emph{A conditional statement for the game started in a stationary regime, with
+initial public information} (Theorem~\ref{ce:thm:stat}). An equilibrium cannot be a geometrically
+ergodic feedback profile that stays stable under silence and under scaled orders. The only profiles
+with their own Bayesian price for which these conditions are verified are
+the Gaussian linear ones, which Corollary~\ref{ef:cor:linear} already
+excludes.
+\item \emph{The centred problem} (Theorems~\ref{ce:thm:cen}
+and~\ref{ce:thm:mm}). On a finite horizon the supremum of the surplus over
+centred strategies with bounded rates, if positive, is not attained; it is positive for the
+Gaussian fundamental. With a ceiling on
+the rate it is attained, and it equals the infimum over all price rules of the largest payoff of the trader. We do not
+show that a price rule attains this infimum.
+\item \emph{An explicit equilibrium in a different game} (Theorem~\ref{ce:thm:class}). Let
+the fundamental be static on a finite horizon and $\vk>0$. If its law satisfies two exact
+conditions, namely mass $1-2\vk/D_*$ in all at the end points of its range,
+whose length $D_*$ satisfies $2\vk<D_*\le4\vk$, and the remaining mass centred at the midpoint, there is an
+equilibrium in closed form, verified
+against all admissible strategies. Such laws are exceptional. Within the class of centred
+equilibria whose price is a function of time and cumulative flow these
+are the only ones with trade, and for a Brownian fundamental the class
+contains none (Theorem~\ref{ce:thm:bm}).
+\end{enumerate}
+The game of (e) is not the game of Section~\ref{ef:sec}: its fundamental
+is a random variable that does not move within a period.
+Existence of an equilibrium in the game of Section~\ref{ef:sec} is open. For a small rent that game has an
+$\epsilon$-equilibrium with an exact Bayesian price, where $\epsilon$ is of smaller order than the loss (Theorem~\ref{dx:thm:main}).
+
+A linear cost on the insider is not new in Kyle-type models: a one-period equilibrium with such a cost and a no-trade zone is given by \citet{carrecollindufresnegabriel2022}.
+
+\subsection{Setting}\label{ce:sec:setting}
+
+The notation is that of Section~\ref{ef:sec:setting}, now also on a
+finite horizon $H$ and with $a\ge0$. The fundamental is
+$d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$, $\E\mu_0^2<\infty$; $\Sigma=0$, $a=0$
+is a static fundamental. A strategy on $[0,H]$ is a space
+$(\Omega,\efG,\Pp)$ with $\mu_0\in\efG_0$, independent
+$\efG$-Brownian motions $W,B$ and a $\efG$-progressive rate $x$ with
+$\E\int_0^Hx_t^2dt<\infty$, and $dQ=x\,dt+\sz\,dB$. Against a price rule
+$\mathfrak p$ put
+\[
+ e_t=\mu_t-\mathfrak p_t(Q),\qquad \varrho_t=x_te_t-\vk|x_t|,\qquad
+ J_H(x;\mathfrak p)=\E\int_0^H\varrho_t\,dt,
+\]
+with value $-\infty$ if the expectation is not defined. An equilibrium of
+the finite-horizon game is a strategy that maximises
+$J_H(\cdot\,;\mathfrak p)$ over all strategies, where $\mathfrak p$ is its
+own Bayesian price rule. The \emph{silent density} of $x$ is
+\[
+ L_t=\exp\Bigl(-\frac1{\sz}\int_0^tx_s\,dB_s-\frac1{2\sz^2}\int_0^tx_s^2ds\Bigr),
+\]
+a positive continuous local martingale with
+$dL=-L\,x\,\sz^{-1}dB$.
+
+\subsection{The waiting identity}
+
+Let $\sigma\le H$ be a stopping time with $L\le n$ on $[0,\sigma]$. The
+strategy \emph{wait until $\sigma$, then follow $x$}, written
+$\mathsf w_\sigma x$, is the process $x_t\efone\{t>\sigma\}$ on
+$\Omega$ under the probability $\ceR^\sigma=L_\sigma\Pp$. By Girsanov's
+theorem $B+\sz^{-1}\int_0^{\cdot\wedge\sigma}x\,ds$ is a
+$(\ceR^\sigma,\efG)$-Brownian motion independent of $W$, the law of
+$\mu$ is unchanged, and the flow, as a process on $\Omega$, is still $Q$.
+The strategy is admissible because
+$\E^{\ceR^\sigma}\int_\sigma^Hx^2dt\le n\,\E\int_0^Hx^2dt$.
+
+\begin{theorem}[waiting identity]\label{ce:thm:wait}
+Let $\mathfrak p$ be any price rule, $x$ a strategy with
+$\E\int_0^H|x_te_t|\,dt<\infty$, $\sigma$ a stopping time with $L\le n$ on
+$[0,\sigma]$, and $0<\varepsilon\le1/(2n)$. With
+$\rho_t=1+\varepsilon-\varepsilon L_{t\wedge\sigma}$ let $x^\varepsilon$ be the
+process
+\[
+ x^\varepsilon_t=x_t\Bigl(1+\varepsilon\,\frac{L_t}{\rho_t}\,\efone\{t\le\sigma\}\Bigr)
+ \qquad\text{under }\ \Pp^\varepsilon=\rho_H\Pp .
+\]
+Then $x^\varepsilon$ is an admissible strategy, and
+\begin{equation}\label{ce:eq:wait}
+ J_H(x^\varepsilon;\mathfrak p)=J_H(x;\mathfrak p)
+ +\varepsilon\bigl(J_H(x;\mathfrak p)-J_H(\mathsf w_\sigma x;\mathfrak p)\bigr).
+\end{equation}
+Consequently, if $x$ is a best reply to $\mathfrak p$, then so is
+$\mathsf w_\sigma x$ for every such $\sigma$.
+\end{theorem}
+
+\emph{In plain words.} Compare any strategy with staying silent for a while and following it afterwards. The trader can change her orders slightly so that her payoff moves in proportion to the difference between the two. If staying silent first were worse, this change would earn more than the strategy itself. So if the strategy is a best reply, waiting first is as good. This holds against every price rule. It rests on one property of the cost: it doubles when the order doubles. The change raises some orders above their old size, so the argument does not apply to a trader who is at a ceiling. The waiting time must end before silence has become too much more likely than her own strategy, judged by the noise so far.
+
+\begin{proof}
+The process $\rho$ is a bounded martingale with values in
+$[\tfrac12,1+\varepsilon]$ and mean one, and
+$d\rho=\varepsilon L\,x\,\sz^{-1}\efone\{t\le\sigma\}dB$. Under
+$\Pp^\varepsilon$ the process $B$ has the drift
+$\varepsilon Lx\,\efone\{t\le\sigma\}/(\sz\rho)$, so $Q$ has the rate
+$x^\varepsilon$ and a new Brownian motion $B^\varepsilon$ independent of
+$W$. The bracket multiplying $x$ is at most $2$ because
+$\varepsilon L\le\tfrac12\le\rho$, hence $x^\varepsilon$ is square
+integrable under $\Pp^\varepsilon$. It has the sign of $x$, and $Q$, $\mu$
+and hence $e$ are the same processes as before. The payoff flow is
+therefore $\varrho_t$ times the bracket, and since
+$\rho_t(1+\varepsilon L_t/\rho_t)=1+\varepsilon$ for $t\le\sigma$,
+\[
+ J_H(x^\varepsilon;\mathfrak p)
+ =(1+\varepsilon)\E\int_0^\sigma\varrho\,dt+\E\Bigl[\rho_\sigma\int_\sigma^H\varrho\,dt\Bigr]
+ =(1+\varepsilon)J_H(x;\mathfrak p)-\varepsilon\,\E\Bigl[L_\sigma\int_\sigma^H\varrho\,dt\Bigr].
+\]
+The last expectation is $J_H(\mathsf w_\sigma x;\mathfrak p)$. If $x$ is
+a best reply, \eqref{ce:eq:wait} gives
+$J_H(\mathsf w_\sigma x)\ge J_H(x)$.
+\end{proof}
+
+The trader can carry out the deviation: since
+$L_t=\exp(-\sz^{-2}\int_0^tx\,dQ+\tfrac12\sz^{-2}\int_0^tx^2ds)$, it is a functional of her
+own orders and of the flow. The law of any randomisation in $\efG_0$ is unchanged because
+$\rho_0=1$. The integrability of $x_te_t$ is automatic when $J_H(x;\mathfrak p)$ is finite, because
+$x$ is square integrable. In terms of the pair (density, density times rate) with respect to
+the silent law, the identity is the linearity of the payoff along a ray, and
+this structure returns in Theorem~\ref{ce:thm:mm}.
+Only the linearity of $\vk|x|$ on each half-line is used, and the case
+$\vk=0$ is included. The deviation is an extrapolation: the law of $x$ is
+moved away from the law of the waiting strategy. Change of measure and
+relative entropy appear in the insider problem with quadratic penalties
+\citep{cetin2025}; there the cost is strictly convex and
+\eqref{ce:eq:wait} fails.
+
+\subsection{Tame best replies do not exist on a finite horizon}
+
+Let $\sigma_n=H\wedge\inf\{t:L_t\ge n\}$ and
+$\mathcal V_t=\E[\int_t^H\varrho_s\,ds\mid\efG_t]$. A strategy is
+\emph{tame} against $\mathfrak p$ if $\E\int_0^H|x_te_t|\,dt<\infty$ and the
+family $\{L_{\sigma_n}\mathcal V_{\sigma_n}^+\}_{n\ge1}$ is uniformly
+integrable.
+
+\begin{theorem}[no tame best reply]\label{ce:thm:finite}
+Let $\mathfrak p$ be any price rule and let $x$ be tame against it. If
+$J_H(x;\mathfrak p)>0$, then $x$ is not a best reply to $\mathfrak p$.
+\end{theorem}
+
+\begin{proof}
+If $x$ is a best reply, Theorem~\ref{ce:thm:wait} gives
+$\E[L_{\sigma_n}\mathcal V_{\sigma_n}]\ge J_H(x;\mathfrak p)$ for all $n$. The
+path of $L$ is continuous on $[0,H]$, so $\sigma_n=H$ for all large $n$
+almost surely, and then $\mathcal V_{\sigma_n}=0$. Uniform integrability
+gives $\limsup_n\E[L_{\sigma_n}\mathcal V_{\sigma_n}]\le0$, a
+contradiction.
+\end{proof}
+
+\begin{corollary}[Gaussian tails]\label{ce:cor:lg}
+Let $\Sigma>0$, $a\ge0$ and let $\mu_0$ be Gaussian or constant. No
+equilibrium of the finite-horizon game satisfies
+\begin{equation}\label{ce:eq:tails}
+ \sup_{t\le H}\E\exp(\alpha x_t^2)<\infty\qquad\text{for some }\alpha>0 .
+\end{equation}
+In particular there is no equilibrium with
+\begin{enumerate}[label=(\roman*)]
+\item a bounded order rate;
+\item $|x_t|\le C(1+|\mu_t|+|p_t|)$, which includes every rule $x_t=\varphi(e_t)$ of
+linear growth with its own Bayesian price;
+\item $|x_t|\le C(1+\sup_{s\le t}|\mu_s|+\sup_{s\le t}|Q_s|)$.
+\end{enumerate}
+\end{corollary}
+
+\emph{In plain words.} With a finite horizon, a Gaussian value and a charge proportional to the order rate, no equilibrium has orders of moderate size: neither bounded ones nor ones that grow at most linearly with the value, the price and the past flow. The reason is waiting. If a strategy is a best reply, then staying silent for a while and following it afterwards is as good. For orders of moderate size this can be repeated until the horizon is reached, and then nothing is earned. But a trader can always earn something. The corollary does not say that there is no equilibrium. One with very large orders on rare paths is not excluded. Nor does it apply under a ceiling, because the comparison uses orders slightly above her own.
+
+\begin{proof}
+\emph{The payoff is positive.} The proof of Theorem~\ref{ef:thm:pos} on
+$[0,H]$, with a fixed $T\in(0,H)$ and
+$\xi\sim N(0,\Sigma\int_0^Te^{-2as}ds)$, gives a strategy with a
+nonnegative payoff flow that is positive in the mean on $[T,H]$. So
+$J_H>0$ in every equilibrium.
+
+\emph{The special cases.} The price is a conditional mean of $\mu_t$, so
+by Jensen's inequality
+$\sup_t\E\exp(\alpha p_t^2)\le\sup_t\E\exp(\alpha\mu_t^2)<\infty$ for small
+$\alpha$. This gives (ii), and it shows that $e_t$ has uniform Gaussian tails in
+every case. In (iii) Gronwall's inequality bounds $\sup_{t\le H}|Q_t|$ by a
+multiple of $1+\sup_{t\le H}|\mu_t|+\sup_{t\le H}|B_t|$.
+
+\emph{Entropy.} Let $\sigma_n$ be as above, $\ceR^n=L_{\sigma_n}\Pp$ and
+\[
+ h_n(t)=\E\bigl[L_{t\wedge\sigma_n}\ln L_{t\wedge\sigma_n}\bigr]
+ =\frac1{2\sz^2}\,\E^{\ceR^n}\int_0^{t\wedge\sigma_n}x_s^2\,ds\ \le\ln n .
+\]
+The variable $x_s^2\efone\{s<\sigma_n\}$ is $\efG_s$-measurable, and
+the relative entropy of $\ceR^n$ with respect to $\Pp$ on $\efG_s$ is $h_n(s)$. The entropy inequality
+gives
+\[
+ \alpha\,\E^{\ceR^n}\bigl[x_s^2;\,s<\sigma_n\bigr]\le h_n(s)+K,\qquad
+ K=\sup_{s\le H}\ln\E\exp(\alpha x_s^2),
+\]
+so $h_n'\le(2\alpha\sz^2)^{-1}(h_n+K)$ and
+\begin{equation}\label{ce:eq:ent}
+ h_n(t)\le K\bigl(e^{t/(2\alpha\sz^2)}-1\bigr)\qquad\text{for all }n .
+\end{equation}
+Therefore $\{L_{t\wedge\sigma_n}\}_n$ is uniformly integrable, $L$ is a
+martingale on $[0,H]$, and $\E[L_H\ln L_H]<\infty$ by Fatou's lemma. With
+the convex function $\Phi_0(l)=l\ln l+e^{-1}\ge0$ Jensen's inequality gives
+$\Phi_0(L_{\sigma_n})\le\E[\Phi_0(L_H)\mid\efG_{\sigma_n}]$, so
+$\{L_{\sigma_n}\ln L_{\sigma_n}\}_n$ is uniformly integrable.
+
+\emph{Tameness.} Let $A=\int_0^H|x_te_t|\,dt$. By Jensen's inequality in time
+and the tails of $x$ and $e$, $\E e^{\alpha'A}<\infty$ for some
+$\alpha'>0$. Since $\mathcal V^+_{\sigma_n}\le\E[A\mid\efG_{\sigma_n}]$, the
+family $\exp(\alpha'\mathcal V^+_{\sigma_n})$ is dominated by conditional expectations of
+$e^{\alpha'A}$ and is uniformly integrable. Young's
+inequality $\alpha'lv\le l\ln l-l+e^{\alpha'v}$ with $l=L_{\sigma_n}$,
+$v=\mathcal V^+_{\sigma_n}$ shows that $x$ is tame, and
+Theorem~\ref{ce:thm:finite} applies.
+\end{proof}
+
+The corollary needs neither stationarity nor centring, allows any private
+randomisation, and assumes nothing about the price on or off the
+equilibrium path beyond Bayes' rule. Section~\ref{cg:sec} extends it to
+coarsened records and to discounting.
+
+\begin{remark}[what admissibility excludes]\label{ce:rem:adm}
+Strategies are square integrable rates. At $\vk=0$ with a static
+Gaussian value the Kyle--Back equilibrium \citep{kyle1985,back1992} has
+$x_t=(v-p_t)/(\lambda(H-t))$ and $\E x_t^2$ of order $(H-t)^{-1}$, which is not
+integrable up to $H$. It is not a strategy here, and the absence of an equilibrium
+in Theorem~\ref{ce:thm:finite} at $\vk=0$ reflects the class of
+strategies as well as the argument of waiting. For $\vk>0$ the exclusions
+in Theorem~\ref{ce:thm:bm} and in the necessity part of
+Theorem~\ref{ce:thm:class} rest on the monotonicity of cumulative orders and do not
+use the square integrability of the candidate.
+\end{remark}
+
+Indifference of a trader to the timing of her orders is familiar from the insider game
+without costs \citep{back1992}. We are not aware of a statement that holds it, under a
+proportional charge, against an arbitrary price rule and without a value function, nor of an earlier result that excludes tame
+equilibria of an insider game under a charge proportional to the order rate. With charges quadratic in
+the rate equilibria exist \citep{subrahmanyam1998,cetin2025}.
+
+The content of Theorem~\ref{ce:thm:finite} is that an equilibrium must be
+\emph{evasive}: the family $L_{\sigma_n}\mathcal V^+_{\sigma_n}$ keeps
+mass at infinity, which means that a silent trader reaches, with positive
+probability or with unbounded value, histories that the equilibrium
+order flow avoids. Section~\ref{ce:sec:explicit} shows that this does
+occur.
+
+\subsection{Stationary equilibria}\label{ce:sec:stat}
+
+For the stationary game the horizon is not available as a date at which
+waiting ends. Its role is taken by ergodicity: under permanent silence
+the advantage of the trader over the market cannot grow for ever.
+The game of this subsection is the one with initial public information in
+Section~\ref{ef:sec:setting}, started in the stationary law. In the game from time zero no
+equilibrium is stationary, and the theorem below says nothing about it.
+
+\begin{definition}[ergodic feedback class]\label{ce:def:tame}
+A stationary profile belongs to the class $\mathfrak E$ if the following
+hold for some constants $C,c>0$.
+\begin{enumerate}[label=(T\arabic*)]
+\item There is a right-continuous strong Markov process $\zeta$ with a
+Polish state space, stationary law $\pi$ and natural filtration $\efG$,
+such that $x_t=\varphi(\zeta_t)$, $e_t=\epsilon(\zeta_t)$, and the
+increments of $B$ and $W$ on $[s,t]$ are functionals of $\zeta$ on
+$[s,t]$; the Markov property holds with respect to the right-continuous filtration. For every Borel function $\theta$ with values in $[0,2]$ the
+stochastic exponential of
+$\int\sz^{-1}(\theta(\zeta)-1)\varphi(\zeta)\,dB$ is a positive martingale under the law
+$\Pp_z$ of the profile from the state $z$. It defines a law $\Pp^\theta_z$, under which
+the rate is $\theta(\zeta)\varphi(\zeta)$, $\zeta$ is Markov, and
+$e_t=\epsilon(\zeta_t)$ still holds.
+\item There is $U\ge1$ with $\pi(U)<\infty$,
+$|\varphi|^4+(\epsilon\varphi)^2\le CU$, such that
+$U(\zeta_t)-\int_0^t(C-cU(\zeta_s))\,ds$ is a local supermartingale under
+$\Pp^\theta_z$ for every $\theta$ and $z$.
+\item With $\varrho=\epsilon\varphi-\vk|\varphi|$ there is an integrable function
+$r_0$ on $[0,\infty)$ with $|\E_z\varrho(\zeta_t)-\Pi|\le r_0(t)\sqrt{U(z)}$. Let $w$ and $\kappa$ be the functions
+that this allows to define at the start of the proof below. If $\pi(\kappa\ne0)>0$, then for all large $j$ the function
+$g=|\kappa|\,\efone\{|\kappa|\le j\}$ is recurrent: for every $K$ there is
+$T_0$ with $\E_z\int_0^{T_0}g(\zeta_t)\,dt\ge\tfrac12T_0\,\pi(g)$ on $\{U\le K\}$.
+\end{enumerate}
+\end{definition}
+
+Condition (T1) says that the profile is a feedback of a state from which
+the noise can be read off. The state may contain the posterior law of the
+market and private memory. Condition (T2) asks that a trader who scales
+her orders by a factor between zero and two, silence included, keeps the
+state stable, and (T3) is an ergodicity condition on the profile itself. It holds if
+$\E_zg(\zeta_t)$ converges to $\pi(g)$ at a geometric rate, uniformly over Borel $g$ with $|g|\le\sqrt U$, but it is
+stated for the two functions that are used, because uniform convergence over all Borel functions is too much to ask when
+the state contains a posterior law. Already for a Gaussian profile whose posterior variance $\gamma_t$ is kept as a
+state variable, $\gamma_t$ approaches its stationary value without reaching it.
+
+\begin{theorem}[conditional non-existence, stationary game]\label{ce:thm:stat}
+Let $a>0$ and $\vk\ge0$. In the game with initial public information (Section~\ref{ef:sec:setting}), no stationary profile of the class $\mathfrak E$ with $\Pi>0$ is an equilibrium. Every equilibrium of that game has $\Pi>0$: the proof of Theorem~\ref{ef:thm:pos} applies with $\mathcal F_0$, because the noise and the news after time zero are independent of $\efG_0\supset\mathcal F_0$. So the class $\mathfrak E$ contains no equilibrium.
+\end{theorem}
+
+\emph{In plain words.} Consider a market that runs for ever in a steady state. Suppose that the trader's orders follow a fixed rule, and that the market stays stable if she trades less, not at all, or up to twice as much. Such a rule cannot be an equilibrium. A best reply must be indifferent to the size of every order. Then silence costs her nothing at any moment, so her prospects would have to improve for ever while she waits, and stability rules this out. The theorem is conditional. Among profiles with a correct price its assumptions have been verified only for linear rules, which are excluded by another argument too.
+
+\begin{proof}
+\emph{Relative value.} By (T3) and $|\varrho|\le C_1\sqrt U$ the function
+$w(z)=\int_0^\infty(\E_z\varrho(\zeta_t)-\Pi)\,dt$ is defined and
+$|w|\le C_2\sqrt U$. Under $\Pp_z$ the process
+$N_t=w(\zeta_t)-w(\zeta_0)+\int_0^t(\varrho_s-\Pi)\,ds$ is a square integrable
+martingale. The bracket of $N$ with the continuous martingale $B$ is
+absolutely continuous by the Kunita--Watanabe inequality, and it is an additive
+functional of $\zeta$. By Lebesgue's theorem its density is almost
+everywhere the limit superior of its forward difference quotients, which is measurable with
+respect to the germ field at $t$. By the zero--one law of a strong
+Markov process it is of the form $\mathsf z(\zeta_t)$. Put
+\[
+ \kappa=\varrho+\sz^{-1}\varphi\,\mathsf z .
+\]
+Under $\Pp_z^\theta$ the noise $B$ has the drift
+$\sz^{-1}(\theta-1)\varphi$, so by Girsanov's theorem
+\begin{equation}\label{ce:eq:pdl}
+ w(\zeta_t)-w(\zeta_0)-\int_0^t\Bigl(\Pi-\varrho
+ +(\theta-1)\,\sz^{-1}\varphi\,\mathsf z\Bigr)(\zeta_s)\,ds
+\end{equation}
+is a local $\Pp_z^\theta$-martingale. By (T2) and optional stopping
+$\E^\theta_zU(\zeta_S)\le U(z)+CT$ for stopping times $S\le T$, and
+$w^2\le C_2^2U$, so the variables $w(\zeta_S)$ are uniformly integrable.
+
+\emph{Step 1: in an equilibrium $\kappa=0$ $\pi$-almost everywhere.}
+Suppose $\pi(\kappa\ne0)>0$. For $j$ large let
+$h=\operatorname{sign}(\kappa)\efone\{|\kappa|\le j\}$, so that
+$g=h\kappa\in[0,j]$ and $\pi(g)>0$. Take $\theta=1+\varepsilon h$, whose
+payoff flow is $(1+\varepsilon h)\varrho$. Add the integral of this flow
+less $\Pi$ to \eqref{ce:eq:pdl}: the integrand becomes $\varepsilon g$,
+which is bounded. Localise, take expectations and pass to the limit:
+\[
+ \E^\theta\int_0^T\bigl((1+\varepsilon h)\varrho-\Pi\bigr)dt
+ =\varepsilon\,\E^\theta\int_0^Tg(\zeta_t)\,dt+\E w(\zeta_0)-\E^\theta w(\zeta_T),
+\]
+with $\zeta_0\sim\pi$. The boundary terms are bounded in $T$. It remains
+to bound $T^{-1}\E^\theta\int_0^Tg$ from below. By (T2),
+$\E^\theta U(\zeta_t)\le\pi(U)+C/c$ for all $t$, so
+$\Pp^\theta(U(\zeta_t)\le K)\ge\tfrac12$ for some $K$ and all $t$ and
+$\varepsilon\le1$. By (T3) there is $T_0$ with
+$\E_z\int_0^{T_0}g\,dt\ge\tfrac12T_0\pi(g)$ on $\{U\le K\}$. The relative
+entropy of $\Pp_z$ with respect to $\Pp^\theta_z$ on $[0,T_0]$ is at most
+$\varepsilon^2(2\sz^2)^{-1}\E_z\int_0^{T_0}\varphi^2dt\le C_3\varepsilon^2$ on
+$\{U\le K\}$, so by Pinsker's inequality
+$\E^\theta_z\int_0^{T_0}g\,dt\ge\tfrac12T_0\pi(g)-C_4\varepsilon$ there.
+For small $\varepsilon$ the average of $g$ under $\Pp^\theta$ is at least
+$\tfrac18\pi(g)$, and the deviation earns
+$\Pi+\tfrac18\varepsilon\pi(g)$ or more.
+
+\emph{Step 2: silence.} Let $\kappa=0$ $\pi$-almost everywhere, start
+from $\pi$ and take $\theta=0$. The integrand of \eqref{ce:eq:pdl} is
+$\Pi-\kappa$. Under $\Pp$ one has $\kappa(\zeta_t)=0$ for almost every
+$t$, almost surely, and by mutual absolute continuity the same holds
+under $\Pp^0$. Therefore
+$\E^0w(\zeta_T)=\E w(\zeta_0)+\Pi T$ for every $T$. The left side is
+bounded in $T$ by (T2), so $\Pi=0$.
+\end{proof}
+
+The function $\kappa$ is the net marginal value of scaling the current
+order. Step 1 says that a best reply is indifferent to the size of every order
+it sends. Step 2 says that the trader is then compensated for every
+missed payoff by an improvement of her state, for ever, which stability
+excludes. For $a=0$ the error of a silent trader is not stable, (T2) fails for
+$\theta=0$ and the argument gives nothing; this is the case in which
+$\Gamma^{\rm od}\to D/(2\lambda)$ is an unattained supremum
+(Remark~\ref{la:rem:brnum}).
+
+\begin{example}[members of the class]\label{ce:ex:class}
+Let the price rule be linear, $dp=-ap\,dt+\lambda\,dQ$, and
+$x=\varphi(e)$ with $\varphi$ locally Lipschitz, of linear growth and $e\varphi(e)\ge0$. Take
+$\zeta=(\mu,p)$ and $U=1+\mu^4+K e^4$. Since
+$de=-(ae+\lambda\theta\varphi(e))dt+\sqrt\Sigma\,dW-\lambda\sz\,dB$, the
+drift of $e^4$ is at most $-4ae^4+6(\Sigma+\lambda^2\sz^2)e^2$ for every
+$\theta\ge0$, which gives (T2). The pair is a nondegenerate diffusion and
+(T3) is the standard consequence of (T2) and local minorisation. For
+linear $\varphi$ with the matching impact this is a Gaussian linear profile with its own Bayesian price, at its stationary
+posterior variance. It is a member of $\mathfrak E$, but
+Corollary~\ref{ef:cor:linear} already excludes it. For nonlinear $\varphi$, such as a barrier
+policy of finite gain, the linear price is not the Bayesian price, so these pairs are
+not profiles; the argument shows only that they are not best replies to a linear rule, which is also known.
+No nonlinear profile with its own Bayesian price has been shown to be a
+member. There the state contains the posterior law, and (T2) and (T3) are open. The theorem is conditional on them.
+\end{example}
+
+\begin{remark}[the long-run average forgives a growing gain]\label{ce:rem:grow}
+Stationarity in Theorem~\ref{ce:thm:stat} is not a convenience. Against
+the linear rule of Theorem~\ref{la:thm:br} use the barrier policy $x^{M}$ with
+$M=j$ on the $j$th of a sequence of blocks whose lengths grow so fast
+that each block is close to its stationary regime. By \eqref{la:eq:br}
+the average loss tends to zero, so this policy attains
+$\Gamma^{\rm od}$, while no stationary order rate does. With the
+long-run average criterion a best reply may therefore exist in rates that
+grow without bound over time, and equilibria of that kind are not
+excluded here.
+\end{remark}
+
+\subsection{The centred problem on a finite horizon}\label{ce:sec:cen}
+
+By Theorem~\ref{ef:thm:centred} a centred equilibrium maximises the
+surplus over centred profiles. We examine that maximisation itself on
+$[0,H]$. Let $\ceR$ be a probability under which $\mu$ has its law,
+$\beta=Q/\sz$ is a Brownian motion, and $\mu$, $\beta$ and a randomisation
+variable are independent; $\efG$ is generated by them. (For a strategy on
+another space take $\ceR=L_H\Pp$ and its own $\efG$; only the
+independence of $\mu$ and $\beta$ and the fact that $\beta$ is a
+$\efG$-Brownian motion are used.) A strategy with
+bounded rate has a density $\Lambda$ with respect to $\ceR$,
+$d\Lambda=\sz^{-2}\Lambda x\,dQ$, and its flow is centred if and only if
+$\E^\ceR[\Lambda_tx_t\mid\FQ_t]=0$; then
+$\E^\ceR[\Lambda_t\mid\FQ_t]=1$. For a centred strategy the surplus is
+\[
+ S_H(x)=\E\int_0^H(x_t\mu_t-\vk|x_t|)\,dt .
+\]
+
+\begin{lemma}[centring]\label{ce:lem:centring}
+Let $\xi$ be a bounded $\efG$-progressive process under $\ceR$. There is
+exactly one bounded $\FQ$-progressive process $m$ such that
+$x=\xi-m$ is a centred strategy.
+\end{lemma}
+
+\begin{proof}
+For bounded $\FQ$-progressive $m$ let $\Lambda^m$ be the density of the
+rate $\xi-m$ and
+$\Psi(m)_t=\E^\ceR[\Lambda^m_t\xi_t\mid\FQ_t]/\E^\ceR[\Lambda^m_t\mid\FQ_t]$.
+In the quotient all $\FQ$-measurable factors of $\Lambda^m_t$ cancel, and
+\[
+ \Psi(m)_t=\frac{\E^\ceR[\xi_tA_t\exp(\sz^{-2}\int_0^t\xi m\,ds)\mid\FQ_t]}
+ {\E^\ceR[A_t\exp(\sz^{-2}\int_0^t\xi m\,ds)\mid\FQ_t]},\qquad
+ A_t=\exp\Bigl(\tfrac1{\sz^2}\int_0^t\xi\,dQ-\tfrac1{2\sz^2}\int_0^t\xi^2ds\Bigr).
+\]
+If $|\xi|\le K$, the derivative of $\Psi$ in the direction $\delta$ is a
+conditional covariance and is at most
+$2K^2\sz^{-2}\int_0^t|\delta_s|ds$ pathwise. So $\Psi$ is a Volterra
+contraction and has one fixed point $m$. For it
+$\E^\ceR[\Lambda(\xi-m)\mid\FQ]=0$, which is centring.
+\end{proof}
+
+\begin{theorem}[no maximiser among bounded rates]\label{ce:thm:cen}
+Let $x$ be a centred strategy on $[0,H]$ with bounded rate and
+$S_H(x)>0$. For every $\delta>0$ there are centred strategies
+$x^\varepsilon$ with bounded rates and
+\[
+ \liminf_{\varepsilon\downarrow0}\ \varepsilon^{-1}\bigl(S_H(x^\varepsilon)-S_H(x)\bigr)
+ \ \ge\ S_H(x)-\delta .
+\]
+Hence the supremum $\mathfrak F^H$ of $S_H$ over centred strategies with
+bounded rates, if it is positive, is not attained by such a strategy. It is positive if
+$\mu_t$ is Gaussian with positive variance for some $t<H$.
+\end{theorem}
+
+\begin{proof}
+Let $L=1/\Lambda$ be the silent density and $y_n=(L\wedge n)\,x$, which is
+bounded and vanishes where $x$ does. Apply Lemma~\ref{ce:lem:centring}
+to $\xi=x+\varepsilon y_n$; the correction is $\varepsilon c_n+o(\varepsilon)$
+in every $L^p(\Pp)$, because it vanishes at $\varepsilon=0$ and all
+coefficients are bounded. The density of the new strategy with respect
+to $\Pp$ is $1+\varepsilon\ell_n+o(\varepsilon)$ with
+\[
+ \ell_n(t)=\frac1{\sz}\int_0^t(y_n-c_n)\,dB,\qquad
+ c_n(t)=\E[\,y_n(t)+x_t\ell_n(t)\mid\FQ_t].
+\]
+Put $\varrho^0=x\mu-\vk|x|$. The one-sided derivative of the surplus is
+\[
+ D_n=\E\int_0^H\Bigl[(y_n-c_n)\bigl(\mu-\vk\operatorname{sign}x\bigr)\efone\{x\ne0\}
+ -\bigl(c_n\mu+\vk|c_n|\bigr)\efone\{x=0\}+\ell_n\varrho^0\Bigr]dt .
+\]
+Since $x$ is bounded, $L$ has moments of all orders and $y_n\to Lx$ in
+$L^2(dt\otimes\Pp)$. For the limit direction the pair $\ell=1-L$, $c=0$
+solves the linear system: $d\ell=\sz^{-1}Lx\,dB$, and
+$\E[Lx+x(1-L)\mid\FQ]=\hat x=0$. The system is linear with bounded
+coefficients, so Gronwall's inequality gives $\ell_n\to1-L$ and
+$c_n\to0$ in $L^2$. Therefore
+\[
+ D_n\ \longrightarrow\ \E\int_0^H\bigl[L\varrho^0+(1-L)\varrho^0\bigr]dt=S_H(x).
+\]
+Choose $n$ with $D_n\ge S_H(x)-\delta$.
+
+For the last statement let $\theta>\vk$, $\psi(y)=\operatorname{sign}(y)\efone\{|y|>\theta\}$ and apply
+Lemma~\ref{ce:lem:centring} to $\xi=\varepsilon\psi(\mu_t-\E\mu_t)$. Since $\E\psi(\mu_t-\E\mu_t)=0$
+and the density differs from one by $O(\varepsilon)$ in $L^2$, the
+correction is $O(\varepsilon^2)$, and the surplus is
+$\varepsilon\,\E\int_0^H(|\mu_t-\E\mu_t|-\vk)\efone\{|\mu_t-\E\mu_t|>\theta\}\,dt+O(\varepsilon^2)>0$.
+\end{proof}
+
+The direction of improvement is again away from silence, and it raises
+the largest order rate. With a ceiling on the rate a maximiser exists,
+and it has a dual description. (A ceiling on the capacity $K$ is a
+different constraint: it admits larger rates at a quadratic cost.)
+
+In the one-period model in which the insider observes the noise, the equilibrium is known to minimise the insider's expected gain over incentive compatible price schedules \citep{rochetvila1994}.
+
+\begin{theorem}[minimax with a ceiling]\label{ce:thm:mm}
+For $M>0$ let $\mathfrak F^{H,M}$ be the supremum of $S_H$ over centred
+strategies with $|x|\le M$, and let $\mathcal P$ be the set of all real-valued
+price rules on $[0,H]$. Then
+\begin{enumerate}[label=(\roman*)]
+\item $\mathfrak F^{H,M}$ is attained, and
+$\displaystyle\inf_{\mathfrak p\in\mathcal P}\ \sup_{|x|\le M}J_H(x;\mathfrak p)=\mathfrak F^{H,M}$;
+\item if $\mathfrak F^{H,M}>0$, then
+$\mathfrak F^{H,M}<\mathfrak F^{H}=\lim_{M'\to\infty}\mathfrak F^{H,M'}$;
+\item a centred strategy with $|x|\le M$ and its Bayesian price rule $\mathfrak p$ are an
+equilibrium of the game with ceiling $M$ if and only if $x$ attains
+$\mathfrak F^{H,M}$ and $\mathfrak p$ attains the infimum in (i).
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} Let the trader have a ceiling on her order rate. Compare two numbers. The first is the most she can earn with orders that are balanced, so that the public never expects a purchase or a sale. The second is the least profit to which a market maker can hold her by a choice of the price rule. They are equal. Balanced orders are safe against every price rule, and some price rules come as close as one likes to holding her to that profit. If this number is positive, it is smaller than what she could earn without a ceiling, so a ceiling always costs her something. An equilibrium with balanced orders exists exactly if one correct price rule attains the minimum. Whether this happens is open.
+
+\begin{proof}
+(i) Write $n=\Lambda x$ and let $\mathcal A$ be the set of pairs
+$(\Lambda,n)$ of $\efG$-progressive processes in $L^2(dt\otimes\ceR)$ with
+$\Lambda_t=1+\sz^{-2}\int_0^tn\,dQ$ and $|n|\le M\Lambda$. These are the
+densities of the strategies with $|x|\le M$: from $|n|\le M\Lambda$ the
+process $\Lambda$ is the stochastic exponential of
+$\sz^{-2}\int(n/\Lambda)\,dQ$ and stays positive. A strategy on a larger space is
+replaced by its projection on $\efG$, which by Jensen's inequality does
+not lower the payoff. The set $\mathcal A$ is convex, and closed because
+the stochastic integral is continuous on $L^2$ and the constraint is
+convex and closed. It is bounded, since $\E\Lambda_t^2\le e^{M^2t/\sz^2}$. Hence it
+is weakly compact. Causality is part of the definition of
+$\mathcal A$ and is not lost in weak limits. Let $\mathcal P_2$ be the set of price rules
+that are square integrable on Brownian paths on $[0,H]$. For $\mathfrak p\in\mathcal P_2$,
+\[
+ J_H=\E^\ceR\int_0^H\bigl(n_t(\mu_t-\mathfrak p_t(Q))-\vk|n_t|\bigr)dt
+\]
+is concave and weakly upper semicontinuous in $(\Lambda,n)$ and affine
+and continuous in $\mathfrak p\in L^2(dt\otimes\ceR)$. Sion's minimax theorem
+\citep[Theorem~4.2]{sion1958} gives
+$\inf_{\mathfrak p}\max_{\mathcal A}J_H=\max_{\mathcal A}\inf_{\mathfrak p}J_H$. The
+inner infimum is $-\infty$ unless $\E^\ceR[n_t\mid\FQ_t]=0$, that is,
+unless the strategy is centred, and then it is $S_H$. The outer maximum
+is attained. This is the claim with $\mathcal P_2$ in place of $\mathcal P$. Since
+$\mathcal P_2\subset\mathcal P$, the infimum over $\mathcal P$ is not larger, and by
+Proposition~\ref{sr:prop}(i), whose proof does not use the present theorem, it is not smaller.
+
+(ii) The limit is the definition of $\mathfrak F^H$. A strategy that
+attains $\mathfrak F^{H,M}$ is improved by
+Theorem~\ref{ce:thm:cen} by one with a bounded rate.
+
+(iii) The Bayesian price rule of a centred strategy is in $\mathcal P_2$, and
+$J_H(x;\mathfrak p)=S_H(x)\le\mathfrak F^{H,M}\le\sup_{|x'|\le M}J_H(x';\mathfrak p)$.
+Equality of the outer terms is the equilibrium condition.
+\end{proof}
+
+Duality is used in Kyle models without cost by
+\citet{backcocquemasekrenlioui2021} and \citet{chhaibi2022}, where the
+pricing rule is obtained from a Kantorovich potential of a transport
+problem posed at the terminal date. Here the multiplier of the constraint $\hat x=0$ is a price
+rule for the same reason, but it need not be the Bayesian price of the
+maximiser, and part (iii) says that this is all that separates the centred
+problem from an equilibrium.
+
+\begin{remark}[what blocks a fixed-point proof with a ceiling]\label{ce:rem:fix}
+With a ceiling the set $\mathcal A$ is convex and weakly compact and the set
+of best replies to a given price rule is a nonempty convex closed subset of it. A
+fixed point would follow if the graph of the best-reply correspondence were closed. The
+payoff contains the product $\hat x'\,\mathfrak p$ of a reply and the Bayesian price
+of a belief, and both converge only weakly: beliefs $x^j$ that oscillate ever faster in time or in past
+flow have price rules that converge weakly but not strongly. This is a
+genuine loss of information in the limit and not a defect of the
+topology chosen here.
+What a ceiling does give, for coarse records and approximately for the full record, is in Section~\ref{ge:sec}.
+\end{remark}
+
+\begin{proposition}[relaxed centred maximiser]\label{ce:prop:relax}
+Admit order processes $X$ that are continuous, $\efG$-adapted and of
+integrable variation, with $Q=X+\sz B$ and cost $\vk\int|dX|$, and
+define the revenue as the right side of
+\begin{equation}\label{ce:eq:rev}
+ \E\int_0^H\mu\,dX=\E[\mu_HQ_H]+a\int_0^H\E[\mu_tQ_t]\,dt ,
+\end{equation}
+which is an identity for processes of the class below with $\E\int|\mu|\,|dX|<\infty$. The supremum of
+revenue minus cost over the processes for which $Q/\sz$ is a Brownian
+motion in its own filtration is attained.
+\end{proposition}
+
+\begin{proof}
+Integration by parts, $X=Q-\sz B$ and the independence of $\mu$ and $B$
+give \eqref{ce:eq:rev}. Its right side is bounded over the class because
+the laws of $\mu$ and $Q$ are
+fixed. So the variations of a maximising sequence are bounded in mean.
+The laws of $(\mu,W,B,Q)$ are tight, since each marginal is fixed. In a
+weak limit, realised almost surely with uniform convergence, $W$ and $B$ are
+independent Brownian motions in the limit filtration, $Q/\sz$ is
+a Brownian motion in its own, and $X=Q-\sz B$ is a uniform limit, so its variation is at
+most the limit inferior of the variations. The right side of
+\eqref{ce:eq:rev} converges because $\mu$ and $Q$ have uniformly
+integrable squares.
+\end{proof}
+
+Together with Theorem~\ref{ce:thm:cen} this describes the centred
+problem on a finite horizon: a maximiser exists once orders may be
+singular in time, and none has a bounded rate. Whether the relaxed supremum equals
+$\mathfrak F^H$ is not decided here.
+
+\begin{remark}[a formal computation for the stationary problem]\label{ce:rem:hermite}
+The value $F_c(2k/\pi)$ of the best Gaussian profile appears to be a
+strict lower bound for $\mathfrak F_{\rm cen}$. Let $x=\beta e$ be a Gaussian
+linear profile with posterior variance $\gamma$, impact
+$\lambda=\beta\gamma/\sz^2$ and $\eta=a+\lambda\beta$, and perturb it by
+$\varepsilon H_3(e/\sqrt\gamma)$, $H_3(z)=z^3-3z$. To first order the flow
+stays centred and the revenue does not change. By the filtering equation \eqref{la:eq:ks}
+the mean posterior shape acquires the fourth Hermite component with
+coefficient $-\varepsilon\lambda/(4\eta\sqrt\gamma)$. With
+$\E[\operatorname{sign}(N)H_3(N)]=\E[|N|H_4(N)]=-2/\sqrt{2\pi}$ the first-order
+change of the surplus is
+\[
+ \frac{2\vk}{\sqrt{2\pi}}\Bigl(1-\frac{\lambda\beta}{4(a+\lambda\beta)}\Bigr)\varepsilon\ >\ 0,
+\]
+$0.2899\,\varepsilon$ at the benchmark. This linearisation of the
+stationary filter is formal: long-run control of the remainder is not
+proved.
+\end{remark}
+
+\subsection{An explicit equilibrium}\label{ce:sec:explicit}
+
+We now take $a=0$ and a finite horizon, so that $\mu_t=\mu_0+\sqrt\Sigma\,W_t$ with
+$\Sigma\ge0$. A profile is \emph{Markovian in the flow} if its price is
+\begin{equation}\label{ce:eq:harm}
+ p_t=P(t,Q_t),\qquad P(t,y)=\E f\bigl(y+\sz(\beta_H-\beta_t)\bigr),
+\end{equation}
+with $f$ Borel of polynomial growth. For a centred profile the price is a
+martingale and $Q/\sz$ a Brownian motion, so \eqref{ce:eq:harm} says only that $p_t$ depends on
+the flow through $(t,Q_t)$, and $f(Q_H)=\E[\mu_H\mid\FQ_H]$. Let $F$ be
+a primitive of $f$.
+
+\begin{lemma}[pointwise bound]\label{ce:lem:point}
+Let $\vk>0$, let the price rule be \eqref{ce:eq:harm} and
+$G_0=\E F(\sz\beta_H)$. For a strategy $x$ let $X=\int x\,dt$. If $f$ is
+bounded, or if $x$ is centred, then
+\[
+ J_H(x;P)=G_0+\E\Bigl[\mu_HQ_H-F(Q_H)-\vk\int_0^H|x|\,dt\Bigr]
+ \le G_0+\E\,\Psi(\mu_H,\sz B_H),
+\]
+\[
+ \Psi(v,b)=\sup_{y\in\Rr}\bigl\{vy-F(y)-\vk|y-b|\bigr\} .
+\]
+If $x$ is a best reply, then equality holds, and almost surely $X$ is
+monotone on $[0,H]$ and $y=Q_H$ attains the supremum in
+$\Psi(\mu_H,\sz B_H)$.
+\end{lemma}
+
+\begin{proof}
+The function $G(t,y)=\E F(y+\sz(\beta_H-\beta_t))$ solves the heat equation
+and $G_y=P$, so It\^o's formula gives $\int_0^HP(t,Q_t)\,dQ=F(Q_H)-G_0$.
+Under either hypothesis $\int P\,dB$ has mean zero, and since $\mu$ is a
+martingale orthogonal to $B$,
+$\E\int\mu\,dX=\E[\mu_HX_H]=\E[\mu_HQ_H]$. The bound uses
+$\int|x|\,dt\ge|X_H|=|Q_H-\sz B_H|$.
+
+For the reverse inequality let $\delta,j>0$. Stay silent on
+$[0,H-\delta]$, then trade at a constant rate the amount
+$\xi$, $|\xi|\le j$, that maximises
+$vy-F(y)-\vk|y-b|$, $y=b+\xi$, at $v=\mu_{H-\delta}$, $b=\sz B_{H-\delta}$. The flow is
+$\sz B$ plus a bounded path, all moments are finite, and as
+$\delta\to0$ and then $j\to\infty$ the payoff tends to
+$G_0+\E\Psi$, by continuity of $F$ and monotone convergence. So a best
+reply attains $\E\Psi$, both inequalities are equalities almost surely,
+and $\int|x|\,dt=|X_H|$ means that $X$ is monotone.
+\end{proof}
+
+\begin{theorem}[Brownian fundamental]\label{ce:thm:bm}
+Let $\vk>0$, $a=0$, $\Sigma>0$. The finite-horizon game has no centred equilibrium
+that is Markovian in the flow.
+\end{theorem}
+
+\emph{In plain words.} Let the value move like a Brownian motion up to a fixed date, with a charge proportional to the order rate. Then there is no equilibrium in which orders are balanced and the price depends only on time and on the total flow so far. In such an equilibrium a trader would only buy or only sell, and buying more would have to be as good as stopping, for almost every final value. That cannot hold for two different values at once. Equilibria with other price rules, or with unbalanced orders, are not excluded.
+
+\begin{proof}
+Suppose there is one and $\Pp(X_t>0)>0$ for some $t<H$. Condition on
+$\efG_t$ on this event. Then $(\mu_H,\sz B_H)$ has a positive density on
+$\Rr^2$, and by Lemma~\ref{ce:lem:point} $Q_H\ge\sz B_H+X_t$ attains
+$\Psi(\mu_H,\sz B_H)$. Put $k_v(y)=(v-\vk)y-F(y)$ and
+$K_v(b)=\sup_{y\ge b}k_v(y)$. For almost every $(v,b)$ the supremum
+$K_v(b)$ is attained at some $y\ge b+X_t$. Hence $K_v$ is constant on
+$[b,b+X_t]$ for almost every $b$, and, being monotone and continuous, on
+$\Rr$. So for almost every $v$ the function $k_v$ has a finite maximum
+that is attained on a set unbounded above. Take two such values $v<v'$
+and maximisers $y_j\to\infty$ of $k_v$: then
+$k_{v'}(y_j)=\max k_v+(v'-v)y_j\to\infty$, a contradiction. Thus
+$X\le0$, by symmetry $X\ge0$, and $x=0$. The price is then the constant
+$\E\mu_0$ and the payoff is zero, while
+$\E(|\mu_H-\E\mu_0|-\vk)^+>0$ makes a late trade profitable.
+\end{proof}
+
+\begin{theorem}[static fundamental: all equilibria of the class]\label{ce:thm:class}
+Let $\vk>0$, $a=\Sigma=0$ and let $\mu_t=v$ be a random variable with law $\nu$ and
+finite second moment. The centred equilibria of the finite-horizon game that are Markovian in
+the flow are the following and no others.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{No trade}, $x=0$ and $p=\E v$, if and only if
+$|v-\E v|\le\vk$ almost surely.
+\item \emph{Two trading types.} There are values $v_-<v_+$ with
+\[
+ 2\vk<D_*:=v_+-v_-\le4\vk,\qquad\nu\{v_-,v_+\}=1-\frac{2\vk}{D_*}=:s,
+\]
+$\nu$ has atoms at both, and the rest of $\nu$ lies in
+$[v_+-2\vk,\,v_-+2\vk]$ with conditional mean $\tfrac12(v_++v_-)$. Let
+$q=\nu\{v_+\}/s$ and let $c$ be defined by $\Pp(\sz\beta_H>c)=q$. With
+$\ell=D_*-2\vk$ and
+\[
+ z_t=\frac{Q_t-c}{\sz\sqrt{H-t}},
+\]
+the price and the order rates are
+\begin{equation}\label{ce:eq:eq}
+ p_t=v_-+\vk+\ell\,\Phi(z_t),\qquad
+ x_t=\frac{\sz}{\sqrt{H-t}}\times
+ \begin{cases}\ \ \phi(z_t)/\Phi(z_t),&v=v_+,\\-\phi(z_t)/\Phi(-z_t),&v=v_-,\\\ \ 0,&\text{otherwise,}\end{cases}
+\end{equation}
+where the projection of the rate on the filtration of $(v,Q)$ is unique.
+\end{enumerate}
+In particular, if $\nu$ has no atoms and is not carried by
+$[\E v-\vk,\E v+\vk]$, for instance if $v$ is Gaussian, the class
+contains no equilibrium.
+\end{theorem}
+
+\emph{In plain words.} The value is drawn once and trading ends at a fixed date. The theorem lists all equilibria in which orders are balanced and the price depends only on time and total flow. Either nobody trades, because no value is farther than the charge from the mean. Or exactly two values trade, the highest and the lowest. One buys so that the total flow ends above a certain level, the other sells so that it ends below, and the price stops one charge short of the true value. All other values stay silent. This needs one definite probability of silence. Such laws are exceptional, and a Gaussian value has no equilibrium of this kind. Equilibria outside the class are not excluded.
+
+\begin{proof}
+\emph{Sufficiency in (ii).} Under the law of \eqref{ce:eq:eq} the flow of
+type $v_+$ is $\sz\beta$ conditioned on $\{\sz\beta_H>c\}$, that of $v_-$
+is $\sz\beta$ conditioned on $\{\sz\beta_H<c\}$, and that of the others is
+$\sz\beta$. The conditioning is the $h$-transform with $h=\Phi(z_t)$,
+whose drift is the rate in \eqref{ce:eq:eq}, and
+$\E[\int_0^Hx^2dt\mid v_+]=2\sz^2\ln(1/q)<\infty$, twice $\sz^2$ times the relative entropy.
+The densities on the path space are $q^{-1}\efone\{Q_H>c\}$,
+$(1-q)^{-1}\efone\{Q_H<c\}$ and $1$, and
+$sq\cdot q^{-1}\efone\{Q_H>c\}+s(1-q)(1-q)^{-1}\efone\{Q_H<c\}+1-s=1$, so
+$Q/\sz$ is a Brownian motion. On $\{Q_H>c\}$ the posterior puts mass $s$ on
+$v_+$ and $1-s$ on the rest, so
+$\E[v\mid\FQ_H]=sv_++(1-s)\tfrac12(v_++v_-)=v_+-(1-s)\tfrac12D_*=v_+-\vk$, and it is
+$v_-+\vk$ on $\{Q_H<c\}$. Hence the Bayesian price is \eqref{ce:eq:eq},
+with $f=v_+-\vk$ above $c$ and $f=v_-+\vk$ below.
+
+Since $f$ is bounded, Lemma~\ref{ce:lem:point} bounds the payoff of
+every admissible strategy, conditionally on $v$, by $G_0+\E\Psi(v,\sz B_H)$. It remains to see that
+\eqref{ce:eq:eq} attains it. For $v=v_+$ the function
+$(v-\vk)y-F(y)$ has slope $\ell>0$ below $c$ and slope $0$ above, and
+$(v+\vk)y-F(y)$ is increasing. So the maximisers in $\Psi(v_+,b)$ are
+all $y\ge\max(b,c)$. The strategy has $x>0$, hence
+$\int|x|\,dt=Q_H-\sz B_H$, and $Q_H>c$. The case
+$v_-$ is symmetric. For the other types $|v-f|\le\vk$ everywhere, so $y=b$ is
+optimal, and silence attains it.
+
+\emph{Necessity.} Condition on $v$. If $\Pp(X_t>0\mid v)>0$ for some $t$, the proof of
+Theorem~\ref{ce:thm:bm} with $v$ fixed shows that $k_v$ attains a finite
+maximum on a set unbounded above, and this can hold for at most one
+value, $v_+$. Likewise at most one value $v_-$ sells. A value cannot do
+both: $(v+\vk)y-F(y)=k_v(y)+2\vk y$ would be unbounded. If only one of the two exists,
+$\hat x$ is not zero. If none exists, $x=0$, $p=\E v$, and by
+Lemma~\ref{ce:lem:point} this is an equilibrium if and only if $y=b$
+attains $\Psi(v,b)$ for all $b$, that is (i).
+
+Let both exist, with masses $\theta_\pm>0$, $s=\theta_++\theta_-$. Let
+$\mathcal A_+$ be the set of maximisers of $k_{v_+}$. Type
+$v_+$ has $Q_H\in\mathcal A_+$ almost surely, because
+$K_{v_+}$ is constant. Its flow is absolutely continuous with respect to
+$\sz\beta$, since $Q$ is centred, and $f=v_+-\vk$ almost everywhere on
+$\mathcal A_+$. For $v_-$ the corresponding set is $\mathcal A_-$ with
+$f=v_-+\vk$. If $v_+-\vk=v_-+\vk$, then centring and the form of the
+posterior mean make $f$, and hence the price, constant; but
+$\sz^2\,d\langle p\rangle/dt=\E[xe\mid\FQ]^2$ and
+$\E[xe\mid\FQ]=\vk\E[|x|\mid\FQ]$ in that case, so $x=0$, which is
+excluded. Hence the two sets are disjoint up to null sets. Let $\Lambda^\pm$
+be the path densities of the two types. The others have density one, so centring gives
+$\theta_+\Lambda^++\theta_-\Lambda^-=s$, with disjoint supports in
+$\{Q_H\in\mathcal A_\pm\}$. Therefore
+$\Lambda^\pm=(s/\theta_\pm)\efone\{Q_H\in\mathcal A_\pm\}$, and
+$\mathcal A_+\cup\mathcal A_-$ is everything up to a null set. On $\mathcal A_-$ the slope of $k_{v_+}$
+is $\ell=v_+-v_--2\vk$. If $\ell<0$, $k_{v_+}$ is nonincreasing and
+attains its maximum at arbitrarily large $y$, so it is constant and
+$\mathcal A_-$ is null, which is impossible. So $\ell>0$, $k_{v_+}$ is
+nondecreasing, and $\mathcal A_+$ is a half-line $[c,\infty)$ with
+$\Pp(\sz\beta_H>c)=\theta_+/s$. Let $\bar m$ be the conditional
+mean of the other types. The Bayes values
+$sv_\pm+(1-s)\bar m=v_\pm\mp\vk$ give by subtraction $s=1-2\vk/D_*$ and then
+$\bar m=\tfrac12(v_++v_-)$. For a type that does not trade $y=b$ must attain
+$\Psi(v,b)$ for almost every $b$, which is $|v-f|\le\vk$ almost everywhere, that is
+$v_+-2\vk\le v\le v_-+2\vk$. This interval is nonempty only if
+$D_*\le4\vk$. Finally, given $\Lambda^\pm$ the law of the flow of each
+type, and with it the projected rate, is determined.
+\end{proof}
+
+The equilibrium is easy to read. The trading types buy or sell at rates
+that make the flow end on their side of $c$. The price stops
+$\vk$ short of the value they know, so they are indifferent about the
+speed at which they trade. This permanent gap is what the rent requires
+and it can be sustained by Bayes' rule because a mass $2\vk/D_*$ of
+types stays silent and dilutes the news. A silent trader of type $v_+$ would end on the wrong side of
+$c$ with probability $1-q$, and there the equilibrium density $L$ is
+infinite: the profile is evasive in the sense of
+Theorem~\ref{ce:thm:finite}.
+
+The conditions on $\nu$ in (ii) are two equalities. Laws that satisfy them are
+exceptional, and within the class the equilibrium does not persist under a general small change of the law. At
+$\vk=0$ the silent mass is zero, the bound $D_*\le4\vk$ disappears, and \eqref{ce:eq:eq} with $s=1$ is the
+known equilibrium for a binary value \citep{back1992,backbaruch2004}. For a binary value and $\vk>0$ the class contains no
+equilibrium with trade, since $s=1$ would be needed.
+
+\begin{corollary}[an infinite-horizon version]\label{ce:cor:renew}
+Let $\mu_t=v_j$ for $t\in[jH,(j+1)H)$, with $v_j$ independent of each
+other, of $B$ and of the past, with a law $\nu$ as in
+Theorem~\ref{ce:thm:class}(ii). The profile that repeats
+\eqref{ce:eq:eq} with $Q$ replaced by its increment since $jH$ is an
+equilibrium of the infinite-horizon capacity game with this fundamental,
+against all strategies of Section~\ref{ef:sec:setting}.
+\end{corollary}
+
+\begin{proof}
+The value $v_j$ is independent of the flow before $jH$, so the Bayesian price in
+a block uses the flow of that block only. Conditionally on $\efG_{jH}$ and
+$v_j$ the payoff of any strategy in block $j$ is bounded by
+Lemma~\ref{ce:lem:point}, and the profile attains the bound in every
+block. For the lower limit of the averages it is enough to bound a deviation at the
+times $jH$. In the profile the payoff flow is nonnegative, because the trading types
+trade only where their error is at least $\vk$, so an unfinished block does not lower its average.
+\end{proof}
+
+\begin{proposition}[what the equilibrium decides]\label{ce:prop:values}
+In the equilibria of Theorem~\ref{ce:thm:class}(ii) put
+$u=c/(\sz\sqrt H)$, and let $\Pi$, $V$, $X_2^2$, $\E\lambda$ denote averages over $[0,H]$.
+\begin{enumerate}[label=(\roman*)]
+\item $\Pi=s\,\ell\,\sz\,\phi(u)/\sqrt H>0$, and $\Pi$ is the largest
+surplus of all centred strategies: the supremum over centred profiles is
+attained.
+\item $V\ge\tfrac12\ell\vk$. For the symmetric case $u=0$ with the
+silent mass at the midpoint, $V=h\,(h+\vk)-h^2(1-2/\pi)$ with $h=\ell/2$.
+\item $V\ge\underline\kappa\,\Pi$ with
+$\underline\kappa=\vk\sqrt{2\pi H}/(2s\sz)$.
+\item $X_2^2=2\sz^2s\,H^{-1}\bigl(q\ln\tfrac1q+(1-q)\ln\tfrac1{1-q}\bigr)
+\le2\sz^2s\ln2/H$.
+\item The impact is $\lambda_t=\ell\phi(z_t)/(\sz\sqrt{H-t})$ and the
+public rent rate is $R_t=2\sz^2\lambda_t/D_*$. The analogue of the co-movement ratio
+of \eqref{ef:eq:ratios}, with averages over the horizon in place of stationary means, is
+\[
+ r=\frac{\E[\lambda R]}{\E\lambda\,\E R}
+ =\int_0^1\frac{e^{u^2t/(1+t)}}{\sqrt{1-t^2}}\,dt ,
+\]
+which equals $\pi/2$ at $u=0$ and tends to infinity as $q\to0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) With $F(c)=0$ one has
+$F(y)=(v_+-\vk)(y-c)+\ell(c-y)^+$. Type $v_+$ earns
+$G_0+\max k_{v_+}=\ell\,\E(c-\sz\beta_H)^+$, type $v_-$ earns
+$\ell\,\E(\sz\beta_H-c)^+$. With $\E(u-N)^+=u\Phi(u)+\phi(u)$ and
+$\E(N-u)^+=\phi(u)-u(1-\Phi(u))$ the average with weights $s(1-\Phi(u))$
+and $s\Phi(u)$ is $s\ell\sz\sqrt H\phi(u)$. The price is bounded, so by
+the argument of Theorem~\ref{ef:thm:centred}(i) a centred strategy earns
+its own surplus against it, which is at most the equilibrium payoff.
+
+(ii) The variance of $v$ given the whole flow is at least that of the
+mixture of the mass $s$ at $v_\pm$ and the mass $1-s$ at mean distance $D_*/2$, which is
+$s(1-s)D_*^2/4=\ell\vk/2$. In the symmetric case
+$\operatorname{Var}v=s(h+\vk)^2=h(h+\vk)$,
+$\E(p_t-\E v)^2=h^2\,\E(2\Phi(z_t)-1)^2=h^2\tfrac2\pi\arcsin(t/H)$, and
+$\int_0^1\tfrac2\pi\arcsin=1-\tfrac2\pi$.
+(iii) follows from (i), (ii) and $\phi(u)\le1/\sqrt{2\pi}$.
+(iv) is the entropy identity in the proof of
+Theorem~\ref{ce:thm:class}.
+
+(v) The first formula is $\lambda=\partial_yP$. Type $v_+$ has the
+conditional weight $sq\cdot\Phi(z_t)/q$, so its part of $R$ is
+$s\sz\phi(z_t)/\sqrt{H-t}$, and that of $v_-$ is the same. This gives
+$R=2s\sz\phi(z_t)/\sqrt{H-t}$ and $s/\ell=1/D_*$. Hence
+$r=\overline{\E\lambda^2}/(\overline{\E\lambda})^2$. Since $\lambda_t$ is
+a martingale, $\E\phi(z_t)/\sqrt{H-t}=\phi(u)/\sqrt H$, and a Gaussian
+integral gives
+\[
+ \E\frac{\phi(z_t)^2}{H-t}=\frac{1}{2\pi\sqrt{H^2-t^2}}\,
+ \exp\Bigl(-\frac{u^2H}{H+t}\Bigr).
+\]
+Divide the time average by $\phi(u)^2/H$. As $q\to0$, $u\to\infty$ and
+the integral diverges.
+\end{proof}
+
+Part (v) shows, in a different game, that being an equilibrium need not bound the ratio $r$.
+This says nothing about the game of Section~\ref{ef:sec}, where question (R2) is answered by Corollary~\ref{vc:cor:stat}. The linear floor
+(iii) holds with a constant that does not depend on $q$ at fixed $s$, $H$, $\vk$ and $\sz$, so a large $r$ is not by itself
+a sign of a vanishing variance. Part (iv) gives the uniform energy bound
+that the route of Section~\ref{ef:sec} to a lower bound of the order $F/\ln(1/F)$ lacks, in this family. None of
+these statements transfers to the Gaussian fundamental.
+
+\subsection{Numerical checks}\label{ce:sec:num}
+
+\begin{numresult}\label{ce:num}
+The program for this section checks the statements in floating point, with fixed seeds.
+(a) For $(D_*,u)=(3,0)$, $(4,0)$, $(3,0.8)$ at $\vk=\sz=H=1$ the simulated
+payoffs of both trading types agree with
+Proposition~\ref{ce:prop:values} within sampling error ($20\,000$ paths each), and
+quadrature reproduces the energy and the ratio $r$, which is $1.571$,
+$2.280$, $7.627$, $68.6$ at $u=0,1,2,3$. (b) For $(D_*,u)=(3,0)$ five deviations earn no more than the
+bound of Lemma~\ref{ce:lem:point}, up to sampling error. With $e$ the error of the price and $v$ the type they are the rates $1$,
+$3\operatorname{sign}e$, $5\operatorname{sign}(e)(|e|-\vk)^+$, $15\operatorname{sign}v$ after $t=0.9$ while $Q_t<c$, and
+$4\cos12t$. (c) For an Ornstein--Uhlenbeck
+fundamental ($a=\tfrac14$, $\Sigma=1$, $\vk=0.447$), the price rule $dp=-ap\,dt+0.8\,dQ$, $p_0=0$, $H=2$, $\sz=1$, $\mu_0$ from its stationary law and the rule
+$x=4\operatorname{sign}(e)(|e|-0.8)^+$, the payoff is $1.6718$, waiting until $L$ reaches $4$
+gives $1.5929$, and the deviation with $\varepsilon=\tfrac18$ earns
+$1.6807$ against $1.6816$ from \eqref{ce:eq:wait} (standard error
+$0.0085$). (d) Let the static fundamental be $\pm1$ with equal probability, $\vk=0.3$, $\sz=H=1$, and $x=\mu-\E[\mu\mid\FQ]$, a centred bounded
+strategy with surplus $0.4726$. The difference quotient of
+Theorem~\ref{ce:thm:cen} is $0.2878$, $0.3996$ and $0.4638$ at $n=3,10,100$ and
+$\varepsilon=8\times10^{-4}$.
+\end{numresult}
+
+\subsection{What is open now}\label{ce:sec:open}
+
+\begin{enumerate}[label=(W\arabic*)]
+\item \emph{Existence for the Ornstein--Uhlenbeck fundamental.} Whether the game of Section~\ref{ef:sec} has an
+equilibrium is open. Theorem~\ref{dx:thm:main} gives an approximate one for a small rent; it is not an equilibrium. An equilibrium of the game from time zero is not stationary. In the game with initial public information, a stationary equilibrium with positive surplus, if there is one, violates at least one of (T1) to (T3).
+On a finite horizon an equilibrium must violate \eqref{ce:eq:tails}. Whether an
+evasive equilibrium exists for this fundamental is not known; for a two-state fundamental see
+Proposition~\ref{cg:prop:two}. For $a=0$ and $\vk>0$ an equilibrium in order rates on a finite horizon cannot be centred with a price that depends on $(t,Q_t)$ only (Theorem~\ref{ce:thm:bm}); with orders that are singular in time and a random announcement date there is one (Theorem~\ref{fe:thm:eq}).
+\item \emph{Singular orders.} For $a=0$ there are exact equilibria in orders that are singular in time: with a uniform initial error of the matching half-width and a random announcement date or discounting (Theorem~\ref{fe:thm:eq}), and with public resets for long-run averages (Theorem~\ref{fe:thm:reset}). Not decided: singular equilibria for a deterministic horizon or for the mean-reverting Gaussian fundamental, and equilibria in rates that are not square integrable. Proposition~\ref{ce:prop:relax} suggests this larger class.
+\item \emph{Membership.} Conditions under which the exact Bayesian filter of a nonlinear
+feedback satisfies (T2) and (T3), for instance for bounded rates. A proof cannot go through convergence in total
+variation of the filter if the state retains quantities that converge without being reached; weak convergence would
+suffice for (T3) if $|\kappa|$ is lower semicontinuous.
+\item \emph{The stationary centred problem.} Attainment of
+$\mathfrak F_{\rm cen}$ in the long-run average. The direction of
+Theorem~\ref{ce:thm:cen} improves a stationary profile on every finite
+block. To repeat it from block to block one needs that the effect of a
+perturbation on the later centring correction is summable, which is a
+stability property of the linearised filter.
+\item \emph{The game with a ceiling.} Whether the Bayesian price of some
+centred maximiser attains the infimum in Theorem~\ref{ce:thm:mm}(i).
+\end{enumerate}
+\par\endgroup

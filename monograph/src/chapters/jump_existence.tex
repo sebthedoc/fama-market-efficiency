@@ -1,0 +1,255 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FF}{}\renewcommand{\FF}{\mathbb F}
+\providecommand{\Eo}{}\renewcommand{\Eo}{\mathbb E_0}
+\providecommand{\Lab}{}\renewcommand{\Lab}{\mathcal E}
+\providecommand{\bb}{}\renewcommand{\bb}{\bar b}
+\providecommand{\Ps}{}\renewcommand{\Ps}{P^{*}}
+\providecommand{\Ug}{}\renewcommand{\Ug}{\mathcal U}
+\providecommand{\Fl}{}\renewcommand{\Fl}{\mathfrak h}
+\section[News with jumps: approximate equilibria under a ceiling]{News with jumps: approximate equilibria under a ceiling, and a floor for their error}\label{je:sec}
+
+\subsection{Result}
+
+The fundamental is $d\mu=-a\mu\,dt+dL$, $a>0$, with
+\[
+ L=\sqrt{\Sigma_c}\,W+J,
+\]
+$J$ a square integrable L\'evy martingale of pure jumps with L\'evy measure $\Pi\ne0$. (Section~\ref{jl:sec} writes $\nu$ for this measure and $\Pi$ for the surplus. In this section $\nu$ is an initial density, and $N$ is the ceiling on the order rate.) The flow is $dQ=dX+\sz\,dB$, the price is the conditional mean of $\mu_t$ given the public record, orders have rates $|x|\le N$, and the charge is $\vk$ per unit traded. Let $m$ be the stationary law of $\mu$. The law of $\mu_0$ has a bounded density with respect to $m$; it may be $m$ itself.
+
+\emph{Payoff criterion.} Payoffs and errors are means over time with a weight $w$ of total mass one:
+\[
+ \mathcal J=\E\int_0^\infty w_t\bigl[(\mu_t-p_t)x_t-\vk|x_t|\bigr]dt,\qquad \mathcal V=\E\int_0^\infty w_t(\mu_t-p_t)^2dt .
+\]
+We take $w=\frac1T1_{[0,T]}$, a finite horizon with $\rho=1/T$, or $w=re^{-rt}$, discounting with $\rho=r$. In both cases $\rho$ small means a long view. In the second case we assume in addition that $\int_{|z|>1}e^{\lambda|z|}\Pi(dz)<\infty$ for some $\lambda>0$. Long-run averages are the formal limit $\rho\to0$; we prove nothing for $\rho=0$.
+
+\begin{theorem}\label{je:thm:main}
+Let $\Sigma_c>0$, or let $J$ have infinitely many jumps in finite time. There are $\vk_0,\rho_0,\varepsilon_0,\delta>0$ and $N_0$ such that for all $0<\vk\le\vk_0$, $\rho\le\rho_0$ and $N\ge N_0$:
+\begin{enumerate}[label=(\roman*)]
+\item the market with a split record has an equilibrium;
+\item for every $\varepsilon>0$ the market with the full, unsplit record has an $\varepsilon$-equilibrium with exact Bayesian prices, pure orders and no public device;
+\item in every equilibrium of \textup{(i)}, and in every $\varepsilon$-equilibrium of \textup{(ii)} with $\varepsilon\le\varepsilon_0$, $\mathcal V\ge\delta$, and there is trade.
+\end{enumerate}
+The numbers $\vk_0,\rho_0,\varepsilon_0,\delta$ do not depend on $N$. Parts \textup{(i)} and \textup{(ii)} hold for all $\vk>0$, $\rho>0$ and $N>0$.
+\end{theorem}
+
+\emph{In plain words.} Suppose that a mean-reverting value has news that jumps and that also has a continuous part or infinitely many jumps in finite time, and that one informed trader has a ceiling on her rate of trade. Under the further conditions stated above on the start and, with discounting, on large jumps, the market has approximate equilibria, as accurate as one likes, and exact ones if the record is split. If trading is cheap, the view is long and the ceiling is not too low, prices are wrong by at least a fixed amount, on average over time, in all of them that are accurate enough. With nearly right prices the trader could earn only on the continuous part of the news, and she earns more by hiding a jump in flow that looks like noise. The amount does not depend on the ceiling. The theorem does not give exact equilibria of the ordinary market, and it says nothing about the limit without a ceiling.
+
+Exact equilibria of the ordinary market are open. Kyle--Back models in which the value may jump have been treated through conditions that characterise an equilibrium when the value is paid once, at a release time \citep{corcueradinunno2018}. We are not aware of an earlier existence result, exact or approximate, for news with jumps when the value is paid as it goes and trading is charged. The bound $\delta$ is explicit up to a small loss, by \eqref{je:eq:floor} and Remark~\ref{je:rem:sharp}. It depends only on $a$ and the law of the news, and not on $\vk$, $\rho$, $N$ or $\sz$. For the game without a ceiling, with long-run averages and every real-valued price rule, a floor for every equilibrium is Theorem~\ref{jl:thm:main}; existence is not shown there. Part (iii) needs neither of the two alternatives in the first line: it holds for all $\Pi\ne0$ and for every profile that is an $\varepsilon$-equilibrium. If $\Pi=0$ the bound is zero.
+
+Parts (i) and (ii) follow from Section~\ref{sg:sec} after its hypothesis on the state has been weakened (Section~\ref{je:sec:state}). Part (iii) has two halves. A bound from above says that small errors limit the surplus (Section~\ref{je:sec:up}). An explicit order that no price rule can resist earns more than that limit (Section~\ref{je:sec:low}).
+
+\subsection{The state: compactness and what is enough}\label{je:sec:state}
+
+Hypothesis \textup{(H1)} of Section~\ref{sg:sec} asks that $P_t$ be compact on $L^2(m)$. For news with jumps this can fail, also when $\Sigma_c>0$. Let the tail $m([x,\infty))$ be regularly varying and $f_n=1_{[n,2n]}/m([n,2n])^{1/2}$. Then $f_n\to0$ weakly in $L^2(m)$. For $e^{-at}v\in[1.2n,1.8n]$ and $n$ large $P_tf_n(v)\ge\frac12m([n,2n])^{-1/2}$, since the noise has finite variance. So
+\[
+ \|P_tf_n\|^2\ge\tfrac14\,\frac{m(e^{at}[1.2n,1.8n])}{m([n,2n])}\ge c>0 ,
+\]
+and $P_t$ is not compact. A weaker condition is enough.
+\begin{enumerate}[label=(H1$'$)]
+\item $S$ is Polish, $m$ is a probability measure that is invariant for $P_t$, and $P_t$ is strongly continuous on $L^2(m)$. For $t>0$ and $m$-almost every $v$ the law $P_t(v,\cdot)$ has a density with respect to $m$. The initial density $\nu$ is bounded.
+\end{enumerate}
+
+\begin{proposition}\label{je:prop:weak}
+Theorems~\ref{sg:thm:exist} and~\ref{sg:thm:back} hold with \textup{(H1$'$)} in place of \textup{(H1)}. For a finite horizon they hold without \textup{(H4)}, with $e^{-rt}$ replaced by $1_{[0,T]}$ in \eqref{sg:eq:J}.
+\end{proposition}
+\begin{proof}
+\emph{(a) Bounded sets.} Let $f_n\to f$ weakly* in $L^\infty(m)$ and $t>0$. By invariance $\int P_t(v,dw)m(dv)=m(dw)$, so for almost every $w$ the transition density $v\mapsto p_t(v,w)$ is in $L^1(m)$. Hence $\Ps_tf_n(w)=\int p_t(v,w)f_n(v)m(dv)$ converges for almost every $w$, and in $L^2(m)$ by boundedness. So $\Ps_t$ maps bounded sets of $L^\infty(m)$ to relatively compact sets of $L^2(m)$. With truncation, $\Ps_t(\bb_{y_n}f)\to\Ps_t(\bb_yf)$ in norm for each fixed $f\in L^2(m)$ if $y_n\to y$ in $\Lab$.
+
+\emph{(b) Beliefs are bounded in the mean, type by type.} Under $\Pp_0$, for each $p$ and $H$,
+\begin{equation}\label{je:eq:pt}
+ \sup_{t\le H}\ \operatorname*{ess\,sup}_v\ \Eo|q_t(v)|^p\le C(p,H,N) .
+\end{equation}
+In the finite games write $\|\cdot\|_p$ for the norm in $L^p(\Pp_0)$ at fixed $v$. The factor $1+\bb\cdot\hat g+\rho$ in \eqref{sg:eq:disc} has conditional $p$-th moment at most $1+Ch$. By Minkowski's inequality $\|q_{k+1}\|_p\le(1+Ch)\Ps_h\|q_k\|_p$, and $\Ps_h1=1$.
+
+The same bound holds for $q^y$, for every order $y$ with any split record. Since $b$ is bounded and $\Ps$ is positive, $|\Ps_{t-s}(\bb_{y_s(e)}q^y_s)|\le C\,\Ps_{t-s}|q^y_s|$ for every part $e$. So in the mild form of \eqref{sg:eq:Z} the stochastic integral has, at almost every $v$, a bracket of at most $C\int_0^t(\Ps_{t-s}|q^y_s|(v))^2ds$, whatever the shares are. For $p\ge2$ and $n_t=\operatorname{ess\,sup}_v\|q^y_t(v)\|_p$, Burkholder's and Minkowski's inequalities and $\Ps1=1$ give $n_t^2\le C+C\int_0^tn_s^2ds$. To have $n_t<\infty$, apply this to the iterates of the equation, which start from the bounded function $\Ps_t\nu$: by induction they satisfy $n_t^2\le Ce^{Ct}$. They converge to $q^y$ in mean square, so the bound passes to $q^y$ by Fatou's lemma.
+
+\emph{(c) Where \textup{(H1)} was used.} Step 1 of the proof of Theorem~\ref{sg:thm:exist}: there are finitely many histories, all beliefs are bounded by a constant, and (a) replaces compactness. Step 2: by Burkholder's inequality at fixed $v$ and $\|\Ps_{jh}D_k\|_p\le\Ps_{jh}\|D_k\|_p\le Ch^{1/2}$, the processes $Z=h^{-\alpha}Y$ satisfy $\|Z_s(v)\|_p\le C$ for almost every $v$. So $\Eo\int_0^H\|Z_s1_{|Z_s|>K}\|^p_{L^2(m)}ds\to0$ as $K\to\infty$, uniformly in $h$. The operator $\mathcal R$ maps $\{|Z|\le K\}$ to a relatively compact set of $C([0,H];L^2(m))$, because $\Ps_\eta$ does so with $\{|f|\le K\}$ by (a). The errors of discretisation contain $(\Ps_{u+h}-\Ps_u)f$ with $|f|\le K$, which tends to zero uniformly in $f$ for $u\ge\eta$, as $\Ps_h\to1$ uniformly on compact sets. This gives tightness. Step 3 uses only that $q$ converges strongly, and Step 4 only the last statement of (a) for the fixed process $q^y$. The proof of Theorem~\ref{sg:thm:back} uses the same facts, with (b) for the laws $q^{y^h}$ of the deviations. Step 5 uses (b) for split records. For a finite horizon Step 5 is not needed.
+\end{proof}
+
+\begin{lemma}\label{je:lem:state}
+Let $m$ be the stationary law of $\mu$. If $\Sigma_c>0$ or $\Pi(\R)=\infty$, then \textup{(H1$'$)} holds for bounded initial densities. If $\Sigma_c=0$ and $\Pi(\R)<\infty$ it fails.
+\end{lemma}
+\begin{proof}
+$P_t(v,\cdot)$ is the law of $e^{-at}v+Z_t$, $Z_t=\int_0^te^{-a(t-s)}dL_s$. Strong continuity on $L^2(m)$ follows from continuity for bounded continuous functions.
+
+\emph{$Z_t$ has a density.} This is clear if $\Sigma_c>0$. Let $\Sigma_c=0$ and $\Pi(\R)=\infty$. The L\'evy measure of $Z_t$ is $\Pi_t=\int_0^t\Pi(e^{as}\,\cdot)\,ds$. It is infinite, and it has a density because $s\mapsto e^{-as}z$ maps Lebesgue measure on $[0,t]$ to a measure with a density for each $z\ne0$. For $\epsilon>0$ let $K_\epsilon=\Pi_t(|z|>\epsilon)<\infty$. The jumps larger than $\epsilon$ form an independent compound Poisson summand of $Z_t$. Its law is $e^{-K_\epsilon}\delta_0$ plus a measure with a density. So the singular part of the law of $Z_t$ has mass at most $e^{-K_\epsilon}$, for every $\epsilon$, and $K_\epsilon\to\infty$ as $\epsilon\to0$.
+
+\emph{Densities with respect to $m$.} As $m$ is the law of $e^{-at}M+Z_t$ with $M\sim m$ independent of $Z_t$, it has a Lebesgue density $\varrho$. Let $B=\{\varrho=0\}$. By invariance $\int P_t(v,B)\,m(dv)=m(B)=0$, so $P_t(v,B)=0$ for $m$-almost every $v$. Outside $B$ Lebesgue measure is absolutely continuous with respect to $m$, and $P_t(v,\cdot)$ has a Lebesgue density. Hence $P_t(v,\cdot)$ has a density with respect to $m$ for $m$-almost every $v$.
+
+\emph{Finitely many jumps.} If $\Pi(\R)=\lambda<\infty$ and $\Sigma_c=0$, then $P_t(v,\cdot)$ has an atom of mass at least $e^{-\lambda t}$ for every $v$. But $m$ has none: its L\'evy measure $\int_0^\infty\Pi(e^{as}\,\cdot)\,ds$ is infinite and has a density, so $m$ has a density by the first argument.
+\end{proof}
+
+In the last case the fundamental follows a known curve between rare jumps, and the difficulty is that of a constant state with infinitely many values. Existence is open there. It is restored by any $\Sigma_c>0$, or by a finite chain in place of $\mu$, for which nothing has to be checked. For finite chains a floor for every equilibrium of the game without a ceiling is Theorem~\ref{ns:thm:floor}. Reflection is not needed.
+
+\begin{lemma}\label{je:lem:mom}
+Let $w=re^{-rt}$ and let $\Pi$ have the exponential moment assumed above. Then \textup{(H4)} holds for the market, and $\E|p_t|\le C(1+t)$, with $C$ depending on $N$, under the law of every order, also of the order $x=0$, for every split record.
+\end{lemma}
+\begin{proof}
+Let $f(v)=\cosh(\lambda'v)$ with $\lambda'\le\lambda/2$ small, so that $f\in L^2(m)$. Let $\Pp^q$ be the law of state and record under the profile and $\Pp^y$ that under an order. Under $\Pp^q$ the belief is the conditional law of $\mu_t$, so $\E^q\pi_t(f)=\E f(\mu_t)\le\sup\nu\int f\,dm$, as $m$ is invariant. The two drifts of the flow differ by at most $2N$ in every part of the record, so by Girsanov's theorem the entropy of $\Pp^y$ relative to $\Pp^q$ up to $t$ is at most $2N^2t/\sz^2$. For $X\ge1$ the entropy inequality is $\E^y\log X\le\log\E^qX$ plus this entropy. With $X=\pi_t(f)$ it gives $\E^y\log\pi_t(f)\le C(1+t)$. By Jensen's inequality $\lambda'|p_t|\le\log2\pi_t(f)$. The moments of $\mu$ do not depend on the order. The constant enters \textup{(H4)} and integrability only, never the floor.
+\end{proof}
+
+\subsection{One functional of the news}
+
+For a random variable $Z$ with finite variance let
+\[
+ \Ug(Z)=\sup\{\E[ZG]:\ G\sim N(0,1)\}
+\]
+over all joint laws. The supremum is attained when $G$ is an increasing function of $Z$ (and of a randomisation at atoms). For $\E Z=0$ it is the functional $\mathsf w$ of Section~\ref{jl:sec}. It does not change when a constant is added to $Z$, and $\Ug(Z+Z')\ge\Ug(Z)$ for $Z'$ independent of $Z$. Let $F_Z$ be the distribution function, $\phi,\Phi$ density and distribution function of $N(0,1)$ and $I=\phi\circ\Phi^{-1}$, a concave function. Then
+\begin{equation}\label{je:eq:U}
+ \Ug(Z)=\int_{\R}I(F_Z(z))\,dz .
+\end{equation}
+The news of a block of length $\tau$ is $Z_\tau=\int_0^\tau e^{-a(\tau-s)}dL_s$. Put
+\[
+ \tau_a=\frac{1-e^{-2a\tau}}{2a},\qquad g_\tau=\frac{e^{2a\tau}-1}{2a}.
+\]
+
+\begin{lemma}[jumps help]\label{je:lem:gain}
+As $\tau\to0$, $\Ug(Z_\tau)=\sqrt{\Sigma_c\tau}+o(\sqrt\tau)$. If $\Pi\ne0$, there is $c>0$ such that for small $\tau$
+\[
+ \Ug(Z_\tau)\ge\sqrt{\Sigma_c\tau_a}+c\,\tau\sqrt{\log(1/\tau)} .
+\]
+\end{lemma}
+\begin{proof}
+\emph{Above.} The Gaussian part contributes at most $\sqrt{\Sigma_c\tau_a}$. The compensated jumps of size at most $\eta$ contribute at most $(\tau\int_{|z|\le\eta}z^2\Pi(dz))^{1/2}$. The others are a sum $\xi$ over jumps with $\E\xi^2\le C_\eta\tau$ that vanishes outside an event $A$ of probability at most $C_\eta\tau$, plus a constant. By H\"older's inequality $\E[\xi G]\le(\E\xi^2)^{1/2}(\E G^4)^{1/4}\Pp(A)^{1/4}\le C_\eta\tau^{3/4}$. Let $\tau\to0$ and then $\eta\to0$.
+
+\emph{Below, $\Sigma_c>0$.} We may keep only the Gaussian part $Y\sim N(0,s^2)$, $s^2=\Sigma_c\tau_a$, and the jumps with size in some $[\eta,K]$, $\eta>0$, say positive, of total rate $\lambda>0$, without compensation. Let $\xi$ be their contribution and $q=\Pp(\xi>0)=1-e^{-\lambda\tau}$; for small $\tau$, $\xi\ge\eta/2$ if $\xi>0$. As $I$ is concave, $I(F_{Y+\xi}(z))\ge\E\,I(F_Y(z-\xi))$ for every $z$, and the integral of the right side is $s$. For $z\in[\eta/8,3\eta/8]$ the tail $1-F_{Y+\xi}(z)$ is between $q/2$ and $2q$, so $I(F_{Y+\xi}(z))\ge c'q\sqrt{\log(1/q)}$. The right side is $O(e^{-c''/\tau})$ there, since $z$ and $z-\xi$ are at a distance of at least $\eta/8$ from $0$. Integrate over this interval. If $\Sigma_c=0$, use the same with $s=0$: $\Ug(\xi)\ge\int_0^{\eta/2}I(1-q)\,dz$.
+\end{proof}
+
+\subsection{Small errors limit the surplus}\label{je:sec:up}
+
+Let $\mathcal S=\E\int w_t(\mu_t-p_t)x_tdt$ be the surplus before the charge.
+
+\begin{proposition}\label{je:prop:up}
+For every profile with its Bayesian price, with a split record or not, and every $\tau\le1$,
+\[
+ \mathcal S\le\sz\,\frac{\sqrt{g_\tau}}\tau\Bigl[e^{-a\tau}\sqrt{\mathcal V}+\Ug(Z_\tau)\Bigr]+C\rho ,
+\]
+where $C$ depends on $\sz$, $a$, the variance of $L$ and the bound on $\nu$, and not on $N$, $\vk$, $\tau$ or the profile.
+\end{proposition}
+\begin{proof}
+Let $\lambda_t(e)$ be the response of the price to the flow in part $e$ of the record; without a split there is one part. Then $dp=-ap\,dt+dM$, where $M$ is the integral of $\lambda$ against the innovations, and
+\[
+ f_t:=\E[(\mu_t-p_t)x_t]=\sz^2\,\E\!\int\lambda_t(e)\vartheta_t(de).
+\]
+The total innovation $\bar I_t$ is $\sz$ times a Brownian motion for the public filtration $\FF$ under the law of the profile. Fix $t$ and put
+\[
+ A=p_{t+\tau}-e^{-a\tau}p_t=\int_t^{t+\tau}e^{-a(t+\tau-s)}dM_s,\qquad G=\int_t^{t+\tau}e^{a(t+\tau-s)}d\bar I_s .
+\]
+$G$ is normal with variance $\sz^2g_\tau$ and independent of $\FF_t$, and $\E[AG]=\int_t^{t+\tau}f_sds$. Also $A$ is the conditional mean, given $\FF_{t+\tau}$, of
+\[
+ \mu_{t+\tau}-e^{-a\tau}p_t=e^{-a\tau}(\mu_t-p_t)+Z ,
+\]
+where $Z$ has the law of $Z_\tau$. Since $G$ is $\FF_{t+\tau}$-measurable,
+\[
+ \int_t^{t+\tau}f_sds=\E\bigl[(e^{-a\tau}(\mu_t-p_t)+Z)G\bigr]\le\sz\sqrt{g_\tau}\,\bigl[e^{-a\tau}(\E(\mu_t-p_t)^2)^{1/2}+\Ug(Z_\tau)\bigr].
+\]
+Divide by $\tau$ and integrate over $t$ with the weight $w$, for $t\le T-\tau$ in the case of a finite horizon. On the right use Jensen's inequality. On the left stands $\int w^\tau_sf_sds$ with $w^\tau_s=\frac1\tau\int_{(s-\tau)^+}^sw$. For the finite horizon $w^\tau=w$ except within $\tau$ of the ends, where both are at most $\rho$. For discounting $w^\tau_s=\frac{e^{r\tau}-1}{r\tau}w_s$ for $s\ge\tau$, a constant factor of at least one, and both weights are at most $2\rho$ before $\tau$. The error is at most $C\rho\int|f_s|ds$ over intervals of length $\tau$, and
+\[
+ \int_t^{t+\tau}|f_s|ds\le\sz^2\tau^{1/2}\Bigl(\E\int_t^{t+\tau}\!\!\int\lambda_s(e)^2\vartheta_s(de)ds\Bigr)^{1/2}\le C\bigl(\E A^2\bigr)^{1/2}\le C .
+\]
+If $T<2\tau\le2$, the same estimate on $[0,T]$ gives $\mathcal S\le C\rho$ directly.
+\end{proof}
+
+The proof bounds the old error and the news separately. The continuous part of the news can be put under one root with the error.
+
+\begin{remark}[a sharper bound]\label{je:rem:sharp}
+Write $Z_\tau=Z^c_\tau+Z^J_\tau$ for the continuous and the jump part. In the proof the continuous part of $Z$ is news after $t$, so it is orthogonal to $\mu_t-p_t$, and it has variance $\Sigma_c\tau_a$. The Cauchy--Schwarz inequality for the sum of these two and the definition of $\Ug$ for the jump part give
+\begin{equation}\label{je:eq:sharp}
+ \mathcal S\le\sz\,\frac{\sqrt{g_\tau}}\tau\Bigl[\sqrt{e^{-2a\tau}\mathcal V+\Sigma_c\tau_a}+\Ug(Z^J_\tau)\Bigr]+C\rho .
+\end{equation}
+\end{remark}
+
+With $\tau\to0$ after $\mathcal V\to0$ and $\rho\to0$, Lemma~\ref{je:lem:gain} gives $\limsup\mathcal S\le\sz\sqrt{\Sigma_c}$: with small errors the surplus is that of the continuous part of the news alone.
+
+\subsection{An order that no price rule can resist}\label{je:sec:low}
+
+\begin{proposition}\label{je:prop:low}
+Let $\tau>0$ and $\eta>0$. There are $N_0$ and an order with $|x|\le N_0$, a function of $\mu$, the past flow and private randomisation, such that against every price rule that is admissible in Definition~\ref{sg:def:split} or in the ordinary game
+\[
+ \E\int w_t(\mu_t-p_t)x_tdt\ \ge\ (1-C_\tau\rho)\Bigl[\sz\,\Ug(Z_\tau)\,\frac{1-e^{-a\tau}}{a\,\tau^{3/2}}-\eta\Bigr].
+\]
+\end{proposition}
+\begin{proof}
+\emph{Couplings.} Let $\xi$ have the law of $Z_\tau$ and $\gamma=N(0,\sz^2\tau)$. Divide the values of $\xi$ (with a randomisation at atoms) into $n$ quantile cells of probability $\frac1n$, and the line into the corresponding quantile intervals $C_i$ of $\gamma$. Let $M_\theta$ be the Ornstein--Uhlenbeck semigroup on the line that leaves $\gamma$ invariant, and
+\[
+ G_i=(1-\theta)\,M_\theta(n1_{C_i})+\theta .
+\]
+Then $G_i\ge\theta$, $G_i$ is bounded with a bounded derivative, $\int G_id\gamma=1$, and $\frac1n\sum_iG_i=1$. If $\xi$ is in cell $i$, let $D$ have the law $G_id\gamma$. Then $D$ has the law $\gamma$, and as $\theta\to0$ and $n\to\infty$, $\E[\xi D]\to\sz\sqrt\tau\,\Ug(Z_\tau)$.
+
+\emph{The order.} In block $j\ge1$, $[j\tau,(j+1)\tau)$, let $i$ be the cell of the news $Z^{(j)}=\mu_{j\tau}-e^{-a\tau}\mu_{(j-1)\tau}$ of the block before. With $y$ the flow since $j\tau$ and $s$ the time since then, trade at the rate
+\[
+ x=h_i(s,y)=\sz^2\,\partial_y\log u_i(s,y),\qquad u_i(s,y)=\E\,G_i\bigl(y+\sz B_{\tau-s}\bigr).
+\]
+In block $0$ do not trade. Since $|\partial_yu_i|\le\E|G_i'|$ and $u_i\ge\theta$, the rate is bounded by $N_0=\sz^2\max_i\sup|G_i'|/\theta$.
+
+\emph{It is centred.} By Doob's transform the density of the flow in the block given cell $i$, with respect to noise, is $u_i(s,y_s)$. The cells are independent from block to block, so given the past the law of the flow is the mixture $\frac1n\sum_iu_i=1$. So the flow is exactly noise, and $\E[x_t\mid\mathcal F^Q_t]=\frac{\sz^2}n\sum_i\partial_yu_i=0$. With a split record use this $x$ in every part. Its conditional mean given $\mu_t$ and $\FF_t$ is an order in the sense of Definition~\ref{sg:def:split}, with the same surplus, a charge that is not larger, and the same bound $N_0$. The density of the record then depends on the record only through the total flow, so the record has the law $\Pp_0$, and $\E[x_t\mid\FF_t]=0$.
+
+\emph{The price is integrable.} It is $\FF_t$-measurable. For discounting use Lemma~\ref{je:lem:mom}. For a finite horizon let $q_t$ be the law of the profile that the public expects. Then $|p_t|\le\|v\|_{L^2(m)}\|q_t\|_{L^2(m)}/\int q_t\,dm$. Under $\Pp_0$, which is the law of the record here, \eqref{sg:eq:Z} gives $\Eo\|q_t\|^2\le e^{Ct}\|\nu\|^2$, since $\Ps_t$ is a contraction, and $\int q_t\,dm$ is an exponential martingale with a bounded integrand, so its inverse has a bounded second moment. Hence $\Eo|p_t|$ is bounded on $[0,T]$. The bound may depend on $N$ and $T$; it is used only to see that a mean is zero. As $x$ is bounded and $\E[x_t\mid\FF_t]=0$, $\E[p_tx_t]=0$ for every price rule.
+
+\emph{What it earns.} During block $j$, $\mu_{j\tau+s}=e^{-as}(e^{-a\tau}\mu_{(j-1)\tau}+Z^{(j)})$ plus later news. Only $Z^{(j)}$ depends on $x$. Given the cell, $h_i(s,y_s)$ is a martingale, by the property of Doob's transform, so its mean is constant in $s$ and equals $\E[D\mid i]/\tau$. So $\E[\mu_{j\tau+s}x_{j\tau+s}]=e^{-as}\,\E[\xi D]/\tau$, which is positive and periodic in time, with the mean $\E[\xi D](1-e^{-a\tau})/(a\tau^2)$. The weights change by a factor $1-O(\rho\tau)$ within a block or are constant, and the first block and an incomplete last one have weight $O(\rho\tau)$.
+\end{proof}
+
+The order costs at most $\vk N_0$ per unit of time, whatever the ceiling $N\ge N_0$ is.
+
+\subsection{Proof of the theorem, and the size of the floor}
+
+Let
+\[
+ \mathfrak L=\sup_{\tau>0}\Ug(Z_\tau)\frac{1-e^{-a\tau}}{a\,\tau^{3/2}},\qquad
+ \Fl=\sup_{0<\tau\le1}e^{a\tau}\Bigl[\frac{\tau\,\mathfrak L}{\sqrt{g_\tau}}-\Ug(Z_\tau)\Bigr].
+\]
+
+\begin{proposition}\label{je:prop:floor}
+If $\Pi\ne0$, then $\mathfrak L>\sqrt{\Sigma_c}$ and $\Fl>0$. For every $\eta>0$ there are $\vk_0,\rho_0,\varepsilon_0,N_0$ such that for $\vk\le\vk_0$, $\rho\le\rho_0$, $\varepsilon\le\varepsilon_0$, $N\ge N_0$, every $\varepsilon$-equilibrium, with a split record or not, satisfies
+\begin{equation}\label{je:eq:floor}
+ \sqrt{\mathcal V}\ \ge\ \Fl-\eta .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{je:lem:gain}, for small $\tau$
+\[
+ \Ug(Z_\tau)\frac{1-e^{-a\tau}}{a\tau^{3/2}}\ge\bigl(\sqrt{\Sigma_c}+c\sqrt{\tau\log(1/\tau)}\bigr)(1-O(\tau))>\sqrt{\Sigma_c} .
+\]
+Since $\Ug(Z_\tau)/\sqrt\tau\to\sqrt{\Sigma_c}$ and $\tau/\sqrt{g_\tau}=\sqrt\tau(1+O(\tau))$, the bracket in $\Fl$ is $\sqrt\tau(\mathfrak L-\sqrt{\Sigma_c}+o(1))$, which is positive for small $\tau$.
+
+Choose the block in Proposition~\ref{je:prop:low} so that the order there earns at least $\sz\mathfrak L-\eta'$ before the charge, for $\rho$ small. It is admissible for $N\ge N_0$. In an $\varepsilon$-equilibrium the surplus $\mathcal S$ is at least the net payoff, and
+\[
+ \mathcal S\ge\sz\mathfrak L-\eta'-\vk N_0-\varepsilon .
+\]
+With Proposition~\ref{je:prop:up}, for a fixed $\tau$ that nearly attains $\Fl$,
+\[
+ \sz\,\frac{\sqrt{g_\tau}}\tau\bigl[e^{-a\tau}\sqrt{\mathcal V}+\Ug(Z_\tau)\bigr]\ge\sz\mathfrak L-\eta'-\vk N_0-\varepsilon-C\rho .
+\]
+Solve for $\sqrt{\mathcal V}$ and let the small terms be small.
+\end{proof}
+
+\emph{The sharper floor.} With \eqref{je:eq:sharp} in place of Proposition~\ref{je:prop:up} the same proof gives \eqref{je:eq:floor} with $\Fl$ replaced by
+\begin{equation}\label{je:eq:flsharp}
+ \Fl'=\sup_{0<\tau\le1}e^{a\tau}\Bigl[\Bigl(\frac{\tau\,\mathfrak L}{\sqrt{g_\tau}}-\Ug(Z^J_\tau)\Bigr)_+^2-\Sigma_c\tau_a\Bigr]_+^{1/2}.
+\end{equation}
+It is positive too, since $\Ug(Z^J_\tau)=o(\sqrt\tau)$ by Lemma~\ref{je:lem:gain} and the inner bracket is $\tau(\mathfrak L^2-\Sigma_c+o(1))$. So the larger of $\Fl$ and $\Fl'$ is a floor.
+
+\begin{proof}[Proof of Theorem~\ref{je:thm:main}]
+(i) and (ii): the market has $A=[-N,N]$, $b=x/\sz$, $g=(v-p)x-\vk|x|$ with $|v|\in L^2(m)$ and $|p|\le C\|\pi\|$, and is affine and concave in $x$. Use Lemma~\ref{je:lem:state}, Proposition~\ref{je:prop:weak} and, for discounting, Lemma~\ref{je:lem:mom}. This holds for all $\vk$, $\rho$ and $N$. (iii) is Proposition~\ref{je:prop:floor} with $\eta=\Fl/2$, $\delta=\Fl^2/4$. For small parameters $\mathcal S>0$, so there is trade.
+\end{proof}
+
+\begin{remark}
+(i) \emph{The floor does not depend on the noise $\sz$.} It is a property of the news. It is small. In units of the stationary standard deviation of $\mu$, with $a=1$ and jumps $\pm1$ at total rate $1$, a computation in floating point gives $\Fl'\approx0.028$, $0.039$, $0.051$, $0.059$ for $\Sigma_c=1$, $0.5$, $0.2$, $0.05$, and $\Fl\approx0.0073$, $0.0129$, $0.0219$, $0.0343$. The surplus $\mathfrak L$ exceeds $\sqrt{\Sigma_c}$ by the factors $1.29$, $1.51$, $1.97$, $3.34$. The numbers are lower bounds for the error, not estimates of it.
+
+(ii) \emph{Where the floor comes from, informally.} If prices were nearly right, the trader could earn only from the continuous part of the news, because a jump would be in the price at once. But the trader can also wait and hide a jump in one block of flow that looks like noise. That earns more. So prices that are nearly right are not consistent with optimal trade.
+
+(iii) \emph{What is not claimed.} The equilibria depend on $N$, and we do not pass to $N\to\infty$; the floor is uniform in $N$, and it holds for equilibria without a ceiling if there are any with Bayesian prices and square integrable rates for which the order above is admissible and the price is integrable under the law of noise. Theorem~\ref{jl:thm:main} does without these conditions, for long-run averages. Exact equilibria of the ordinary game with full record are not shown to exist. The statement concerns the error averaged over time with the weight $w$, not the error at each time.
+\end{remark}
+
+\subsection{Open}
+\begin{enumerate}[label=(E\arabic*)]
+\item Existence for $\Sigma_c=0$ and finitely many jumps in finite time. The floor holds there.
+\item Long-run averages, $\rho=0$.
+\item Heavy tails without exponential moments under discounting. There a deviation might move the price so far that \textup{(H4)} fails.
+\end{enumerate}
+\par\endgroup

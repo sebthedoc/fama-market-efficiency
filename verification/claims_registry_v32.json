@@ -10,12 +10,6 @@
   "created_wave": "wave143-g5-patch-and-registry",
   "dont_write_bytecode": true,
   "canonical_sources": {
-    "g2_quadfix": {
-      "path": "verification/w120_repro_g2_quadfix.json",
-      "bytes": 9176,
-      "sha256": "111595126df7835b8cd9ab9c9a9953bf019ffb587b629fbdc61c3a553cdbbdeb",
-      "description": "Independent dps=65 audit of wave117-g2-finamp-quadfix (T4P-G2(1) Hotfix 0)"
-    },
     "g3_800": {
       "path": "verification/w121_g3_800_summary.json",
       "bytes": 16220,
@@ -63,145 +57,6 @@
     }
   },
   "claims": [
-    {
-      "claim_id": "CLM-G2-QUADFIX-01",
-      "title": "T4P-G2(1) finite-amplitude quadratic-fix margin clears z_B* under all variants",
-      "category": "G2_FINAMP_QUADFIX",
-      "domain": "Point H=1.0, eps_lin=1.5e-6, eps_ch=-1e-7; 2-pole exact tangent & Novikov 400-box region",
-      "filtration_horizon_scope": "dps=65, workers=1, single-point finite-amplitude check with 400-box Novikov verification",
-      "quantifier": "pointwise",
-      "status": "PASS_WITH_MINOR_NOTES",
-      "certified_values": {
-        "z_B_star_ref": "7.643619099702771732195",
-        "z_fin_w117_L1_lb": "7.64367796291801705",
-        "z_fin_w117_L1_margin": "5.88632152453e-5",
-        "z_fin_true_L2_lb": "7.643677702388546",
-        "z_fin_true_L2_margin": "5.86026857743e-5",
-        "z_fin_true_L2_ch1pt_lb": "7.64367770238848146",
-        "z_fin_true_L2_ch1pt_margin": "5.86026857097e-5",
-        "z_fin_Linf_lb": "7.64367629118793958",
-        "z_fin_Linf_margin": "5.71914851678e-5",
-        "dG_cross_ub_w117_L1": "7.3115859973575254e-13",
-        "dG_cross_ub_true_L2": "7.43061285085105575e-13",
-        "dG_cross_ub_Linf": "8.07534132302086359e-13",
-        "quad_loss_iv_a": "-2.19193246890912334e-11",
-        "novikov_400_boxes_max_r_ub": "0.956108427251",
-        "novikov_400_boxes_min_1_minus_r2_lb": "0.0858566753403",
-        "novikov_holds": true,
-        "all_split_normal_sound": true,
-        "e_tail_ub_sound": true,
-        "clears_zB_star_all_variants": true,
-        "hs_comb_ub_match": true
-      },
-      "source_bindings": [
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "z_B_star_ref",
-          "claim_field": "z_B_star_ref"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_5_core_inequalities.z_fin_w117_L1_iv.a",
-          "claim_field": "z_fin_w117_L1_lb"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_5_core_inequalities.z_fin_w117_L1_margin",
-          "claim_field": "z_fin_w117_L1_margin"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_5_core_inequalities.z_fin_true_L2_iv.a",
-          "claim_field": "z_fin_true_L2_lb"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_5_core_inequalities.z_fin_true_L2_margin",
-          "claim_field": "z_fin_true_L2_margin"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_5_core_inequalities.z_fin_true_L2_ch1pt_lb",
-          "claim_field": "z_fin_true_L2_ch1pt_lb"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_5_core_inequalities.z_fin_true_L2_ch1pt_margin",
-          "claim_field": "z_fin_true_L2_ch1pt_margin"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_5_core_inequalities.z_fin_Linf_iv.a",
-          "claim_field": "z_fin_Linf_lb"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_5_core_inequalities.z_fin_Linf_margin",
-          "claim_field": "z_fin_Linf_margin"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_2_sylvester_and_cross.dG_cross_ub_w117_L1",
-          "claim_field": "dG_cross_ub_w117_L1"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_2_sylvester_and_cross.dG_cross_ub_true_L2",
-          "claim_field": "dG_cross_ub_true_L2"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_2_sylvester_and_cross.dG_cross_ub_Linf",
-          "claim_field": "dG_cross_ub_Linf"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_1_exact_2pole.quad_loss_iv.a",
-          "claim_field": "quad_loss_iv_a"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_4_tails_and_novikov.novikov_400_boxes_max_r_ub",
-          "claim_field": "novikov_400_boxes_max_r_ub"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_4_tails_and_novikov.novikov_400_boxes_min_1_minus_r2_lb",
-          "claim_field": "novikov_400_boxes_min_1_minus_r2_lb"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_4_tails_and_novikov.novikov_holds",
-          "claim_field": "novikov_holds"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_3_split_normal_and_hs_sum.all_split_normal_sound",
-          "claim_field": "all_split_normal_sound"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_4_tails_and_novikov.e_tail_ub_sound",
-          "claim_field": "e_tail_ub_sound"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_5_core_inequalities.clears_zB_star_all_variants",
-          "claim_field": "clears_zB_star_all_variants"
-        },
-        {
-          "source_id": "g2_quadfix",
-          "json_path": "checks_3_split_normal_and_hs_sum.hs_comb_ub_match",
-          "claim_field": "hs_comb_ub_match"
-        }
-      ],
-      "open_obligations": [
-        "F1_MINOR_TERM3_CROSS_L1_VS_L2: upstream verify_g2_quadfix.py:209 uses L^1 mean f1(aH)=0.136061 instead of true Cauchy-Schwarz L^2 norm f2(aH)=0.155248 (non-fatal; margin shifts from +5.886e-5 to +5.860e-5).",
-        "F2_MINOR_CHERNOFF_LOWER_TAIL_FACTOR: upstream verify_g2_quadfix.py:220 omits (1+t) factor in Chernoff lower tail (non-fatal; ~1e-14 relative to hs_lin vs margin +5.86e-5)."
-      ],
-      "retired_supersessions": [],
-      "notes": "Independently reproduced in wave120-repro-g2-quadfix (total_time_s=5.75). All corrected variants clear z_B* by >= +5.719e-5."
-    },
     {
       "claim_id": "CLM-G3-CONTINUUM-800",
       "title": "T4P-G3 800-tile gap-free continuum exclusion on [9/50, 11/50]",
@@ -1070,6 +925,12 @@
       ],
       "reason": "Retired W130 canonical-Q drift discrepancy bound falsified by Carbon W135 [P1-G5-1] (omitted open-loop e^{-34a} washout mean shift). Superseded by W143 repaired spectral-projector canonical-Q bound (drift_disc_ab.hi = 2.66916247590468e-18, total loc penalty = 4.093951744620624e-18 << 1.6077e-17).",
       "superseded_by": "CLM-G5-LOC-BAND-01"
+    }
+  ],
+  "withdrawn": [
+    {
+      "id": "CLM-G2-QUADFIX-01",
+      "reason": "Certificate 8.101 of the drafts is withdrawn: the program combined the payoff of one deviation with the record law of another."
     }
   ]
 }

@@ -1,0 +1,798 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\section[Round trips with one insider]{Round trips with one insider on a moving fundamental: the scalar bound on every solution}\label{np:sec}
+
+Section~\ref{mru:sec} left one case open. With two or more insiders the bound
+\(\kappa_t\le\frac14\) holds on every solution of the transition system
+(Theorem~\ref{mru:thm:N2}). With one insider it was reduced to a statement about three
+consecutive batches, property \eqref{mru:eq:P} of Proposition~\ref{mru:prop:red}: if the
+price coefficient falls too fast from one batch to the next, it falls too fast again. This
+section proves that property for all primitives. After such a fall the share \(\Psi_t\) of
+the gap that the insider does not leave for later would grow geometrically from batch to
+batch, and it is below one on every solution. It follows that for every number of insiders a
+solution of the transition system with the capacity condition is an equilibrium against all
+orders and capacities, with no cap on capacity.
+
+Three further points are settled. The step from an equilibrium back to a solution of the
+system, which the existence statement needs in one direction, is proved for every number of
+insiders (Proposition~\ref{np:prop:conv}). A solution exists also when the fundamental does not
+revert or does not move, \(a=0\) or \(\iota=0\), and with the capacity condition it exists exactly
+when \(\bar\gamma^0>2k\) (Proposition~\ref{np:prop:exist}). And for one insider there is exactly one
+transition path at a given capacity cost parameter, for all \(a\ge0\) and \(\iota\ge0\)
+(Theorem~\ref{np:thm:U1}). Sections~\ref{uq:sec} to~\ref{uq:sec:ext} prove the same for every number
+of insiders, and uniqueness at a given rent.
+
+The difficulty recorded in Section~\ref{mru:sec} was that the margin of the reduced
+inequality is of the order of \(K_t-1\). It disappears once the right variables are held
+fixed. For given \(\eta_t\), \(y_{t+1}\) and \(q\vartheta_{t+1}\) the parameter
+\(e=\alpha^2q\), the ratio \(r_{t+1}/\eta_{t+1}\) and a lower bound for
+\(q\vartheta_{t+2}\,e\,y_{t+1}\) all increase in \(K_t\), and the inequality, once it holds at
+the smallest admissible \(K_t\), holds at every larger one. At the smallest value it is
+elementary.
+
+Existence proofs for discrete-time linear equilibria with a fixed last date proceed by
+backward recursion from that date and verify the second-order condition along the recursion:
+see \citet{kyle1985}, \citet{choilarsen2026} for several insiders and \citet{kwonchoi2025}
+for one trader with a trading target. With quadratic trading costs a linear equilibrium is
+characterised in a single auction and in continuous time by \citet{bargerdonnelly2021}. Here
+there is no last date, the fundamental moves, capacity is rented, and the second-order
+condition is a statement about an infinite path. We are not aware of an
+earlier result that excludes profitable round trips on every solution of such a system, or
+that shows its solution to be unique; the search was targeted and not exhaustive.
+
+\subsection{Three facts for every number of insiders}\label{np:sec:facts}
+
+Let \(N\ge1\), in the notation of Section~\ref{mru:sec:setting}. The first fact is needed when
+the fundamental does not revert and still moves, \(a=0\) and \(\iota>0\), a case in which the
+no-trade gap grows without bound.
+
+\begin{lemma}[bounded gap]\label{np:lem:gamma}
+Let \(N\ge1\), \(q<1\), \(a\ge0\), \(\iota\ge0\) and \(\tau\ge0\). On every solution of the
+transition system \(\gamma_t\) and \(\lambda_t\) are bounded.
+\end{lemma}
+\begin{proof}
+Since \(\lambda_t^2=y_t\phi_t\gamma_t/S\le\gamma_t/(4S)\), it suffices to bound
+\(\gamma_{t+1}=\alpha^2\phi_t\gamma_t+\iota\). This is immediate if \(\alpha<1\) or
+\(\iota=0\). Let \(\alpha=1\), so \(c_1=q\), and \(\iota>0\). Put
+\[
+ y_*=\min\Bigl\{\frac{1-\sqrt q}4,\ \frac1{2(N+1)}\Bigr\}
+\]
+and recall \(r_t^2=\chi y_t/(\gamma_t\phi_t^3)\) with \(\chi=4\tau^2S/N^2\)
+(Lemma~\ref{igr:lem:id}(b)). If \(y_t\le y_*\), then \(\phi_t\ge\frac12\),
+\(\eta_t\le2y_*\le\frac12(1-\sqrt q)\) and \(r_t^2\le8\chi y_*/\gamma_t\). So there is
+\(G>0\) such that
+\begin{equation}\label{np:eq:small}
+ y_t\le y_*,\quad\gamma_t\ge G\qquad\Longrightarrow\qquad\psi_t=1-\eta_t-r_t\ge\sqrt q .
+\end{equation}
+
+\emph{One step.} Let \eqref{np:eq:small} apply at \(t\). By Lemma~\ref{mru:lem:forms}(a),
+\(K_t=u_{t+1}\psi_t/(1-r_{t+1})\ge\sqrt q\), so
+\(\lambda_{t+1}=q\,\theta_{t+1}^2\lambda_t/K_t\le\sqrt q\,\lambda_t\). With
+\(\gamma_{t+1}\ge\phi_t\gamma_t\) this gives
+\[
+ y_{t+1}\phi_{t+1}=\frac{S\lambda_{t+1}^2}{\gamma_{t+1}}
+ \le\frac{q\,S\lambda_t^2}{\phi_t\gamma_t}=q\,y_t .
+\]
+If \(y_{t+1}\ge\frac12\), then, as \(\phi_{t+1}>\frac1{N+1}\), the left side would exceed
+\(\frac1{2(N+1)}\ge y_*\ge y_t\), a contradiction. So \(\phi_{t+1}>\frac12\), then
+\(y_{t+1}\le2qy_t\le2y_*\), then \(\phi_{t+1}\ge1-2y_*\ge\frac12(1+\sqrt q)\ge\sqrt q\), and
+finally \(y_{t+1}\le\sqrt q\,y_t\).
+
+\emph{Many steps.} Suppose \(\gamma_t\ge2G\) and \(y_t\le y_*\) at some \(t\). As long as the
+hypotheses of \eqref{np:eq:small} hold at \(t,\dots,s-1\),
+\(y_s\le q^{(s-t)/2}y_*\) and
+\[
+ \gamma_s\ge\gamma_t\prod_{j=t}^{s-1}(1-y_j)
+ \ge2G\Bigl(1-\frac{y_*}{1-\sqrt q}\Bigr)\ge G ,
+\]
+so they hold at \(s\), and by induction for ever. Then \(\lambda_s\to0\) and
+\(A_{s+1}=\psi_s/(2q\lambda_s)\ge1/(2\sqrt q\,\lambda_s)\to\infty\), which contradicts the
+boundedness of \(A\). Hence \(\gamma_t\ge2G\) implies \(y_t>y_*\) and
+\(\gamma_{t+1}\le(1-y_*)\gamma_t+\iota\), while \(\gamma_t<2G\) implies
+\(\gamma_{t+1}<2G+\iota\). By induction
+\(\gamma_t\le\max\{\gamma_1,\,2G+\iota,\,\iota/y_*\}\).
+\end{proof}
+
+\begin{definition}[equilibrium on the transition path]\label{np:def:eq}
+A \emph{symmetric linear Markov equilibrium} with prior gap \(g_0\) is a Bayes consistent
+symmetric linear Markov profile \((b_t,\lambda_t,g_t)_{t\ge1}\) in the sense of
+Section~\ref{jbs:sec:embed}, with one capacity \(T>0\) for every insider and orders
+\(z_tw_t\), \(z_t=b_t/N\), that satisfy \(\av{z_t^2\gamma_t}<\infty\), such that no insider has a
+deviation of Definition~\ref{jbs:def:dev} with a strictly larger payoff.
+\end{definition}
+
+Neither the sign of \(b_t\) nor any property of a value function is assumed. The requirement
+\(T>0\) is that of Definition~\ref{jbs:def:profile}.
+
+\begin{proposition}[every equilibrium solves the system]\label{np:prop:conv}
+Let \(N\ge1\), \(q<1\), \(a\ge0\), \(\Delta>0\) and \(\gamma_1>0\).
+\begin{enumerate}
+\item[(a)] Let \((b_t,\lambda_t,g_t)_{t\ge1}\) be a Bayes consistent symmetric linear Markov
+profile with one capacity \(T>0\) for every insider and \(\av{z_t^2\gamma_t}<\infty\), and
+suppose that no insider has a deviation of Definition~\ref{jbs:def:dev} with the same capacity
+\(T'=T\) and a strictly larger payoff. Put \(\tau=1/(2T\Delta)\). Then \(b_t>0\) for all \(t\),
+and there is a sequence \(A_t\) with \(0\le A_t\le1/(4\tau(1-c_1))\) such that
+\((g_t,A_t,\tau)\) satisfies \eqref{jbs:eq:path} with \(\upsilon_t>0\).
+\item[(b)] Let \(k>0\). A symmetric linear Markov equilibrium at rent \(k\) with capacity \(T\)
+satisfies the hypotheses of (a), hence its conclusions, and in addition the capacity condition
+\(2kT^2=\av{z_t^2\gamma_t}/\Delta^2\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Everything up to the last paragraph proves (a). It compares the profile only with deviations
+that keep the capacity \(T\), so the charge \(kT\) cancels and \(k\) plays no role. The choice of
+capacity is used only in the last paragraph, which proves (b).
+
+\emph{The coefficient \(A_t\).} Bayes consistency gives
+\(y_t=\lambda_tb_t\in[0,1)\), \(\theta_t=1-y_t(N-1)/N>0\), \(\theta_t-\lambda_tz_t=\phi_t>0\),
+and \(\gamma_t>0\) for all \(t\) by induction. Under the profile
+\(w_{s+1}=\alpha\phi_sw_s-\alpha\lambda_su_s+\xi_{s+1}\), and the expected flow of an insider
+at \(s\) is \((z_s\phi_s-\tau z_s^2)\,\E w_s^2\), as in the proof of
+Lemma~\ref{jbs:lem:br}. For \(s\ge t\) put \(\pi_{t,s}=\prod_{j=t}^{s-1}\alpha\phi_j\). Given
+the insider's information at \(t\), \(w_s\) has second moment
+\(\pi_{t,s}^2w_t^2+\mathsf v_{t,s}\), where \(\mathsf v_{t,s}\) is a number, and
+\(\gamma_s=\pi_{t,s}^2\gamma_t+\mathsf v_{t,s}\). Define
+\[
+ A_t=\sum_{s\ge t}q^{s-t}\pi_{t,s}^2\,(z_s\phi_s-\tau z_s^2),\qquad
+ C_t=\sum_{s\ge t}q^{s-t}\mathsf v_{t,s}\,(z_s\phi_s-\tau z_s^2).
+\]
+Both series converge absolutely:
+\(|z\phi-\tau z^2|\le(\tau+\frac12)z^2+\frac12\), the weights \(\pi_{t,s}^2\gamma_t\) and
+\(\mathsf v_{t,s}\) are at most \(\gamma_s\), \(\sum_sq^{s}z_s^2\gamma_s<\infty\) by assumption,
+and \(\gamma_s\) is at most the no-trade gap, which grows at most linearly. So the
+continuation payoff from \(t\) on, before rent and up to the factor \((1-q)/\Delta\), is
+\(A_tw_t^2+C_t\). Splitting off the first term gives the first line of \eqref{jbs:eq:path}. As
+\(z\phi-\tau z^2\le\phi^2/(4\tau)\le1/(4\tau)\) and \(q^{s-t}\pi_{t,s}^2\le c_1^{s-t}\),
+\(A_t\le1/(4\tau(1-c_1))\).
+
+\emph{\(A_t\ge0\).} Suppose \(A_t<0\). For \(M>0\) consider the deviation, with capacity \(T\),
+that follows the profile except that all orders from \(t\) on are zero on the event
+\(\{|w_t|>M\}\). It is admissible, because \(w_t\) is known to the insider at \(t\). From \(t\) on
+it earns zero on that event, so it changes the payoff by a positive multiple of
+\(\E\bigl[(-A_tw_t^2-C_t)\,;\,|w_t|>M\bigr]\). This is positive for large \(M\), because \(w_t\) is
+Gaussian with variance \(\gamma_t>0\). This contradicts the optimality of the orders at
+capacity \(T\).
+
+\emph{The first-order condition.} Consider the deviation, at capacity \(T\), that places \((z_t+h)w_t\) at \(t\) and
+\(z_sw_s\) at the resulting gaps \(w_s\) at \(s\ne t\). The second moment of \(w_s\) for \(s>t\)
+changes by \(\pi_{t+1,s}^2\) times the change at \(t+1\), and
+\(\pi_{t+1,s}^2\le\gamma_s/\gamma_{t+1}\), so the deviation is admissible. Its payoff is an
+affine function, with positive slope, of
+\[
+ \theta_t(z_t+h)-(\lambda_t+\tau)(z_t+h)^2+c_1A_{t+1}\bigl(\theta_t-\lambda_t(z_t+h)\bigr)^2 .
+\]
+This is a polynomial in \(h\) with quadratic coefficient \(-\upsilon_t\) and linear
+coefficient \(\theta_t(1-2c_1\lambda_tA_{t+1})-2\upsilon_tz_t\). It is maximal at \(h=0\), so
+\(\upsilon_t\ge0\) and the second line of \eqref{jbs:eq:path} holds. If \(\upsilon_t=0\), that
+line and \(\theta_t>0\) give \(2c_1\lambda_tA_{t+1}=1\), so \(\lambda_t>0\) and
+\(\upsilon_t=\lambda_t+\tau-\frac12\lambda_t>0\), a contradiction. So \(\upsilon_t>0\).
+
+\emph{The sign of \(b_t\).} By \eqref{jbs:eq:bayes}, \(\lambda_t\) and \(z_t\) have the sign of
+\(b_t\). If \(b_t\le0\), then \(\lambda_t\le0\), so
+\(2\upsilon_tz_t=\theta_t(1-2c_1\lambda_tA_{t+1})\ge\theta_t>0\) because \(A_{t+1}\ge0\). This
+contradicts \(z_t\le0\).
+
+\emph{Capacity, part (b).} In an equilibrium no deviation has a strictly larger payoff, in
+particular none with \(T'=T\), so (a) applies. Now keep the orders and change the capacity to \(T'\). The payoff is a constant minus
+\(\av{z_t^2\gamma_t}/(2T'\Delta^2)\), minus \(kT'\), and it is maximal at \(T'=T>0\). Its derivative
+vanishes there, which is the capacity condition.
+\end{proof}
+
+\begin{remark}[the profile without trade]\label{np:rem:notrade}
+The condition \(T>0\) in Definition~\ref{np:def:eq} matters. If no insider rents capacity or
+trades, then \(\lambda_t=0\), and an insider who deviates to a capacity \(T'\) earns at most
+\(\av{\gamma^0_t}T'/2-kT'\), with equality for \(x_t=T'\Delta\,w_t\), where \(\gamma^0_t\) is the
+no-trade gap. So the profile without trade is self-enforcing if and only if
+\(\bar\gamma^0\le2k\). Statements that an equilibrium exists if and only if
+\(\bar\gamma^0>2k\) refer to equilibria with trade.
+\end{remark}
+
+\begin{proposition}[existence with or without mean reversion and innovations]\label{np:prop:exist}
+Let \(N\ge1\), \(q<1\), \(a\ge0\), \(\iota\ge0\), \(\gamma_1>0\), \(\Delta>0\) and \(S>0\). Let
+\(\gamma^0_1=\gamma_1\), \(\gamma^0_{t+1}=\alpha^2\gamma^0_t+\iota\) be the no-trade gap and
+\(\bar\gamma^0=\av{\gamma^0_t}\), which is finite because \(\gamma^0_t\le\gamma_1+(t-1)\iota\) and
+\(q<1\).
+\begin{enumerate}
+\item[(i)] For every \(\tau>0\) the transition system has a solution.
+\item[(ii)] Let \(k>0\). A solution that satisfies the capacity condition \eqref{ji:eq:cap}
+exists if and only if \(\bar\gamma^0>2k\).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The proof is that of Theorem~\ref{ji:thm:exist} with bounds on \(\gamma_t\) at each fixed date in
+place of bounds that are uniform in \(t\).
+
+(i) Truncate at \(t\le L\) with \(A_{L+1}=0\), on the box \(y_t\in[0,\frac N{N+1}]\),
+\(A_t\in[0,\bar A_\tau]\), \(\bar A_\tau=1/(4\tau(1-c_1))\), with
+\(\gamma_{t+1}=\alpha^2(1-y_t)\gamma_t+\iota\). At each date, for every point of the box and every
+\(L\),
+\begin{equation}\label{np:eq:mM}
+ m_t:=\gamma_1\Bigl(\frac{\alpha^2}{N+1}\Bigr)^{t-1}\le\gamma_t\le M_t:=\gamma_1+(t-1)\iota .
+\end{equation}
+Let \(\mathcal G_t\) be the left side of \eqref{ji:eq:foc} minus one. It is continuous,
+\(\mathcal G_t=-1\) at \(y_t=0\), and \(\mathcal G_t>0\) at \(y_t=\frac N{N+1}\), where the second
+term of \eqref{ji:eq:foc} is one and the third is positive. The map that projects
+\(y_t-\mathcal G_t\) and the right side of the value recursion on their intervals has a fixed
+point (Brouwer). There \(\mathcal G_t=0\), so \(2\tau z_t\le\phi_t\), and the right side of the value
+recursion equals \(\theta_t(\phi_t-2\tau z_t)/(2\lambda_t)\ge0\) and is at most
+\(\frac1{4\tau}+c_1\bar A_\tau=\bar A_\tau\), as in the proof of Theorem~\ref{ji:thm:exist}(i). So the
+projections are inactive. Since \(A_{t+1}\le\bar A_\tau\), \(1/\phi_t\le N+1\),
+\(\lambda_t^2\le y_tM_t/S\) and \(z_t^2=Sy_t/(N^2\gamma_t\phi_t)\le S(N+1)y_t/(N^2m_t)\), every term
+on the left of \eqref{ji:eq:foc} vanishes as \(y_t\to0\), uniformly in \(L\). Hence
+\(y_t\ge\delta_t>0\) with \(\delta_t\) independent of \(L\ge t\). A diagonal subsequence
+converges, and the equations pass to the limit. In the limit \(0\le A_t\le\bar A_\tau\),
+\(\delta_t\le y_t<\frac N{N+1}\), because \(\mathcal G_t>0\) at the right end, and
+\(\mathcal G_t=0\), which is the second line of \eqref{jbs:eq:path}. Its right side is positive,
+because \(1-2c_1\lambda_tA_{t+1}\ge\eta_t>0\), and \(z_t>0\), so \(\upsilon_t>0\).
+
+(ii) \emph{Necessity.} On a solution \(\gamma_t\le\gamma^0_t\) and \(r_t<1\), that is
+\(\tau z_t<\phi_t/2<\frac12\). So \(k/2=\av{(\tau z_t)^2\gamma_t}<\bar\gamma^0/4\).
+
+\emph{Sufficiency.} At the fixed points of (i) put
+\[
+ \mathcal H_L=(1-q)\sum_{t\le L}q^{t-1}(\tau z_t)^2\gamma_t-\frac k2(1-q^L).
+\]
+Since \((\tau z_t)^2\gamma_t=\tau^2Sy_t/(N^2\phi_t)\le\tau^2S/N\), one has \(\mathcal H_L<0\) at every
+fixed point with \(\tau=\tau_1\) if \(\tau_1^2<kN/(2S)\). Choose a date \(t_1\), which depends only on
+\(k\) and the path \(\gamma^0\), with \((1-q)\sum_{t\le t_1}q^{t-1}\gamma^0_t>2k\). As
+\(\tau\to\infty\), uniformly over the fixed points with \(L>t_1\) and for \(t\le t_1\):
+\(z_t\le1/(2\tau)\), so \(y_t/\phi_t\le N^2M_t/(4\tau^2S)\to0\), hence \(\gamma_t\to\gamma^0_t\),
+\(\lambda_t\to0\), \(A_{t+1}\le\bar A_\tau\to0\), and \(\tau z_t\to\frac12\) by \eqref{ji:eq:foc}. So
+there is \(\tau_2>\tau_1\), independent of \(L\), with \(\mathcal H_L>0\) at every fixed point with
+\(\tau=\tau_2\) and \(L>t_1\).
+
+On \([\tau_1,\tau_2]\) use the fixed box with \(\bar A_{\tau_1}\). For \(\tau\ge\tau_1\) the
+projections are inactive in this box as well, since the right side of the value recursion is at
+most \(\frac1{4\tau}+c_1\bar A_{\tau_1}\le\bar A_{\tau_1}\). Backward induction from \(A_{L+1}=0\) with
+\(A_t\le\frac1{4\tau}+c_1A_{t+1}\) then gives \(A_t\le\bar A_\tau\), so the fixed points are the same
+as in the box of height \(\bar A_\tau\). By Browder's continuation theorem \citep{browder1960} the
+fixed points contain a connected set that meets \(\tau=\tau_1\) and \(\tau=\tau_2\), so
+\(\mathcal H_L=0\) at one of them. The lower bounds \(\delta_t\) can be chosen uniformly on
+\([\tau_1,\tau_2]\), with \(\bar A_{\tau_1}\) and \(\tau_2\) in the bounds of (i). Along a diagonal
+subsequence \(\tau\) converges to some \(\tau^*\in[\tau_1,\tau_2]\), and the limit solves the system at
+\(\tau^*>0\). The summands are at most \(\gamma_t/4\le M_t/4\), and \(\sum_tq^{t-1}M_t<\infty\), so
+dominated convergence gives \eqref{ji:eq:cap}.
+\end{proof}
+
+For \(\iota=0\) these solutions have \(\inf_ty_t=0\). This does not contradict the proof of
+Proposition~\ref{mru:prop:planar}, where the converse is called empty for \(\iota=0\): that remark
+concerns orbits with \(\inf_ty_t>0\), while here \(A_t\) is bounded although \(y_t\to0\).
+
+\subsection{One insider: coordinates}\label{np:sec:coord}
+
+Let \(N=1\), \(q<1\), \(a\ge0\), \(\iota\ge0\), \(\tau>0\), in the notation of
+Section~\ref{mru:sec:setting}. Then \(\theta_t=1\), \(u_t=1/\phi_t\),
+\(\eta_t=y_t/\phi_t\). Put \(e=\alpha^2q<1\) and \(P_t=q\vartheta_{t+1}\in(0,q]\). Consider
+three consecutive states of the forward recursion \(F\) of Proposition~\ref{mru:prop:planar} at
+\(t\), \(t+1\), \(t+2\) with \(\psi_t>0\) and \(\psi_{t+1}>0\); then \(y_{t+2}\in(0,1)\) exists.
+Lemma~\ref{mru:lem:forms}(a), (b) is stated for solutions and holds for such states: the
+formulas for \(r_t^2\) and \(\lambda_t^2\) are definitions in terms of
+\((\gamma_t,y_t)\), the equation that defines \(F\) is the second formula of
+Lemma~\ref{igr:lem:id}(c), and the proof of (a) and (b) uses nothing else. The proof of
+Lemma~\ref{mru:lem:viol}(i) uses only (a), (b), \(\alpha\le1\) and \(q<1\). Write
+\[
+ \eta=\eta_t,\quad w=y_{t+1},\quad \beta=1-w,\quad K=K_t,\quad P=P_t,\quad
+ x=\frac{r_{t+1}}{\eta_{t+1}} .
+\]
+From \(\psi_t>0\) and \(\psi_{t+1}>0\), \(0<\eta<1\), \(0<w<\frac12\), and
+\(\psi_{t+1}>0\) is the inequality
+\begin{equation}\label{np:eq:adm}
+ \frac w\beta\,(1+x)<1 .
+\end{equation}
+
+\begin{lemma}[one step]\label{np:lem:one}
+\(r_t/\eta_t=2\tau/\lambda_t\), hence \(x=(K/e)\,r_t/\eta\), and
+\begin{gather}
+ \psi_t=K\bigl(1-w(1+x)\bigr),\qquad
+ K^2=\frac{eP\,\eta}{(1+\eta)\,w\beta}, \label{np:eq:step}\\
+ x=\frac{P\,\bigl(\beta-(1-\eta)/K\bigr)}{w\,\bigl(P-\beta(1+\eta)\bigr)}
+ \quad\text{if }P\ne\beta(1+\eta). \label{np:eq:x}
+\end{gather}
+If \(K\ge1\), then \(P>\beta(1+\eta)\) and \(K\ge(1-\eta)/\beta\).
+\end{lemma}
+\begin{proof}
+Lemma~\ref{igr:lem:id}(b) and \(\lambda_t^2=y_t\phi_t\gamma_t/S\) give
+\(r_t^2/\eta_t^2=4\tau^2S/(\gamma_ty_t\phi_t)=4\tau^2/\lambda_t^2\), and
+\(K=e\lambda_t/\lambda_{t+1}\). The first formula of \eqref{np:eq:step} is
+Lemma~\ref{mru:lem:forms}(a), \(K=\psi_t/(\beta(1-r_{t+1}))\), with
+\(\beta r_{t+1}=wx\). The second is Lemma~\ref{mru:lem:forms}(b) with
+\(y_t=\eta/(1+\eta)\). Insert \(\psi_t=1-\eta-\eta ex/K\) in the first formula:
+\[
+ x\Bigl(Kw-\frac{e\eta}K\Bigr)=K\beta-(1-\eta).
+\]
+By the second formula \(e\eta/K=Kw\beta(1+\eta)/P\), which gives \eqref{np:eq:x}. If
+\(K\ge1\), the proof of Lemma~\ref{mru:lem:viol}(i) applies with \(K^2\ge1\) in place of
+\(K^2>1\), because under the assumption \(\rho_t\le1\) it ends in
+\(K^2\le\alpha^2q\,\rho_t\le e<1\). So \(\rho_t=P/(\beta(1+\eta))>1\), and \(x\ge0\) in
+\eqref{np:eq:x} gives the last claim.
+\end{proof}
+
+\begin{lemma}[the next step]\label{np:lem:next}
+Let \(M=eP_{t+1}w\).
+\begin{enumerate}
+\item[(i)] If \(M>\frac14\), then \(K_{t+1}>1\).
+\item[(ii)] If \(M\le\frac14\), let \(c\in(0,\frac12]\) be the smaller root of
+\(c(1-c)=M\). If \(c\,(1+x/e)>\frac w\beta(1+x)\), then \(K_{t+1}>1\).
+\item[(iii)] If \(P>e\beta\), then
+\(\displaystyle M\ge m:=\frac{e^2w\beta}{e\beta+1-P}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let \(y=y_{t+2}\) and \(K'=K_{t+1}\). By \eqref{np:eq:step} at \(t+1\),
+\(K'^2=M/(y(1-y))\), which gives (i). The defining equation of \(F\) places \(y\) where \(r_{t+2}<1\). The first formula of
+\eqref{np:eq:step} and \(r_{t+2}/\eta_{t+2}=2\tau/\lambda_{t+2}\) need no more than that, so they
+hold at \(t+1\): \(r_{t+2}/\eta_{t+2}=K'x/e\), and
+\begin{equation}\label{np:eq:psi}
+ \psi_{t+1}=K'(1-y)-\frac{K'^2yx}{e}
+ =\sqrt{\frac{M(1-y)}y}-\frac{Mx}{e(1-y)} .
+\end{equation}
+The right side decreases in \(y\in(0,1)\). Suppose \(K'\le1\) in (ii). Then
+\(y(1-y)\ge M=c(1-c)\), so \(y\ge c\), and \eqref{np:eq:psi} at \(y=c\) gives
+\(\psi_{t+1}\le1-c-cx/e\). Since \(\psi_{t+1}=1-\frac w\beta(1+x)\), this contradicts the
+hypothesis of (ii). (iii) From
+\(\vartheta_{t+2}=\alpha^2\beta/(\alpha^2\beta+1-\vartheta_{t+1})\) and \(\alpha^2=e/q\),
+\(P_{t+1}=eq\beta/(e\beta+q-P)\). At fixed \(e\), \(\beta\), \(P\) its derivative in \(q\)
+has the sign of \(e\beta-P<0\), so its value is at least the value at \(q=1\).
+\end{proof}
+
+No condition \(y_{t+2}<\frac12\) is needed in Lemma~\ref{np:lem:next}, because
+\eqref{np:eq:psi} is monotone on the whole interval \((0,1)\).
+
+\subsection{Reduction to the smallest value of \texorpdfstring{\(K_t\)}{K}}
+
+Fix \((\eta,w,P)\) with \(0<\eta<1\), \(0<w<\frac12\) and \(\beta(1+\eta)<P<1\), and regard
+\begin{equation}\label{np:eq:ofK}
+ e(K)=\frac{K^2w\beta(1+\eta)}{\eta P},\qquad
+ x(K)=\frac{P(\beta-(1-\eta)/K)}{w(P-\beta(1+\eta))},\qquad
+ m(K)=\frac{e(K)^2w\beta}{e(K)\beta+1-P}
+\end{equation}
+as functions of \(K\ge K_0:=\max\{1,(1-\eta)/\beta\}\). All three are non-decreasing, and
+\(e\) and \(m\) are strictly increasing. Write \(e_0,x_0,m_0\) for the values at \(K_0\).
+
+\begin{lemma}[monotonicity in \(K\)]\label{np:lem:mono}
+Let \(e_0\le1\) and
+\begin{equation}\label{np:eq:cz}
+ c_0:=\frac w\beta\cdot\frac{e_0(1+x_0)}{e_0+x_0} .
+\end{equation}
+Suppose that either \(m_0>\frac14\), or \(c_0<\frac12\) and \(m_0>c_0(1-c_0)\). Then for
+every \(K\ge K_0\) with \(e(K)\le1\) and every \(M\ge m(K)\), the hypothesis of
+Lemma~\ref{np:lem:next}(i) or that of Lemma~\ref{np:lem:next}(ii) holds.
+\end{lemma}
+\begin{proof}
+Assume \(M\le\frac14\). Then \(m_0\le m(K)\le\frac14\), and the second alternative holds.
+For \(m\le\frac14\) let \(\mathsf c(m)\) be the smaller root of \(\mathsf c(1-\mathsf c)=m\);
+it increases in \(m\). Put \(\nu_0=\mathsf c(m_0)/e_0\) and \(\nu=\mathsf c(m(K))/e(K)\).
+Since
+\[
+ \frac{\mathsf c(m(K))}{e(K)}=\frac{e(K)w\beta}{(e(K)\beta+1-P)\,(1-\mathsf c(m(K)))}
+\]
+is non-decreasing in \(K\), \(\nu\ge\nu_0\). The second alternative gives
+\(\mathsf c(m_0)>c_0\), that is
+\begin{equation}\label{np:eq:atzero}
+ \nu_0(e_0+x_0)>\frac w\beta(1+x_0) .
+\end{equation}
+As \(e_0\le1\), this implies \(\nu_0>w/\beta\). With \(e=e(K)\ge e_0\) and
+\(x=x(K)\ge x_0\),
+\[
+ \nu(e+x)-\frac w\beta(1+x)\ \ge\
+ \Bigl[\nu_0(e_0+x_0)-\frac w\beta(1+x_0)\Bigr]
+ +\nu_0(e-e_0)+\Bigl(\nu_0-\frac w\beta\Bigr)(x-x_0)>0 .
+\]
+The left side is \(\mathsf c(m(K))(1+x/e)-\frac w\beta(1+x)\), and
+\(\mathsf c(M)\ge\mathsf c(m(K))\).
+\end{proof}
+
+It remains to verify the hypothesis of Lemma~\ref{np:lem:mono} at \(K_0\). There are two
+cases: \(K_0=1\) when \(\eta\ge w\), and \(K_0=(1-\eta)/\beta>1\) when \(\eta<w\).
+
+\subsection{The endpoint \texorpdfstring{\(K_0=1\)}{K0=1}}
+
+\begin{lemma}\label{np:lem:A}
+Let \(0<w<\frac12\), \(w\le\eta<1\), \(\beta(1+\eta)<P<1\), and let
+\(\frac w\beta(1+x_0)<1\). Then \(m_0>c_0(1-c_0)\), and \(m_0>\frac14\) if
+\(c_0\ge\frac12\).
+\end{lemma}
+\begin{proof}
+\emph{Variables.} Put \(g=\beta(1+\eta)\). Then \(1-w^2\le g<P<1\). Define
+\[
+ v=\frac gP\in(g,1),\qquad \mathsf t=\frac{1-g}{w^2}\in(0,1],\qquad
+ \mathsf s=\frac{1-v}{1-g}\in(0,1),\qquad \delta=1-v=w^2\mathsf t\mathsf s,
+\]
+and \(A=1-w\mathsf t\). Since \(\beta\eta=g-\beta=wA\),
+\[
+ \eta=\frac{wA}\beta,\qquad e_0=\frac{wv}{\eta}=\frac{v\beta}A,\qquad
+ 1-P=\frac{v-g}v=\frac{w^2\mathsf t(1-\mathsf s)}v .
+\]
+By \eqref{np:eq:ofK}, \(x_0=(\eta-w)/(w\delta)\). Hence \(1+x_0=(\eta-wv)/(w\delta)\) and
+\(e_0+x_0=(e_0w\delta+\eta-w)/(w\delta)\). With \(e_0\eta=wv\), multiplication of numerator
+and denominator of \eqref{np:eq:cz} by \(\eta\) and division by \(\eta-wv=\eta(1-e_0)\) give
+\begin{equation}\label{np:eq:czX}
+ c_0=\frac{wv}{X},\qquad X=A-\beta\delta>0 ;
+\end{equation}
+indeed \(e_0w\delta+\eta-w=(1-e_0)(\eta(1+e_0)-w)\) and
+\(\beta(\eta(1+e_0)-w)=wA+\beta wv-\beta w=wX\). Here \(e_0=wv/\eta<1\) because \(v<1\) and
+\(\eta\ge w\), and \(X>0\) because \(\eta(1+e_0)>w\).
+
+\emph{The constraint.} The hypothesis \(\frac w\beta(1+x_0)<1\) reads
+\(\eta-wv<\beta\delta\), that is \(\eta-w<(1-2w)\delta\). Since
+\(\eta-w=w^2(1-\mathsf t)/\beta\),
+\begin{equation}\label{np:eq:t}
+ 1-\mathsf t<\beta(1-2w)\,\mathsf t\,\mathsf s,\qquad\text{hence}\quad
+ \mathsf t>\frac1{1+\beta(1-2w)}>\frac12 .
+\end{equation}
+
+\emph{The main inequality.} In these variables
+\begin{equation}\label{np:eq:mz}
+ m_0=\frac{e_0^2w\beta}{e_0\beta+1-P}
+ =\frac{v^3\beta^3w}{A\,\bigl[v^2\beta^2+Aw^2\mathsf t(1-\mathsf s)\bigr]},
+\end{equation}
+so \(m_0>c_0(1-c_0)\) is equivalent to
+\begin{equation}\label{np:eq:main}
+ \beta X^2-A(X-wv)>\frac{A^2(X-wv)\,w^2\mathsf t(1-\mathsf s)}{v^2\beta^2} .
+\end{equation}
+Insert \(X=A-\beta\delta\) and \(X-wv=A-w-(1-2w)\delta\) on the left and use
+\(\delta=w^2\mathsf t\mathsf s\):
+\[
+ \beta X^2-A(X-wv)=w^2\mathsf t\Bigl[A\bigl(1-\mathsf s+2w\beta\mathsf s\bigr)
+ +\beta^3w^2\mathsf t\,\mathsf s^2\Bigr].
+\]
+The last term is positive. So \eqref{np:eq:main} follows from
+\(1-\mathsf s+2w\beta\mathsf s\ge A(X-wv)(1-\mathsf s)/(v^2\beta^2)\), that is from
+\begin{equation}\label{np:eq:suff}
+ (1-\mathsf s)\,\bigl[A(X-wv)-v^2\beta^2\bigr]\le2w\beta^3v^2\,\mathsf s .
+\end{equation}
+Now
+\begin{equation}\label{np:eq:bracket}
+ A(X-wv)-v^2\beta^2=w\bigl[1-2\mathsf t-w(1-\mathsf t-\mathsf t^2)\bigr]
+ +\delta\bigl[2\beta^2-A(1-2w)\bigr]-\beta^2\delta^2 .
+\end{equation}
+The first bracket has \(\mathsf t\)-derivative \(-2+w(1+2\mathsf t)<0\) and equals
+\(-w/4\) at \(\mathsf t=\frac12\), so it is negative by \eqref{np:eq:t}. Since
+\(A\ge\beta\), the second is at most \(2\beta^2-\beta(1-2w)=\beta\). Hence the left side of
+\eqref{np:eq:suff} is at most \((1-\mathsf s)\beta w^2\mathsf t\mathsf s\), and
+\eqref{np:eq:suff} follows from \(w\mathsf t(1-\mathsf s)\le2\beta^2v^2\). This holds:
+\(2\beta^2\ge\frac12\ge w\), and
+\(v^2\ge1-2w^2\mathsf t\mathsf s\ge1-\frac12\mathsf t\mathsf s\ge\mathsf t(1-\mathsf s)\).
+
+\emph{The case \(c_0\ge\frac12\).} As \(x_0\ge0\) and \(e_0\le1\), \(c_0\le w/\beta\), so
+\(w\ge\frac13\). Then \(\beta(1-2w)\le\frac29\), and \eqref{np:eq:t} gives
+\(\mathsf t>\frac9{11}\). By \eqref{np:eq:mz}, with \(h=w/\beta\le1\), \(m_0>\frac14\) is
+equivalent to
+\begin{equation}\label{np:eq:quarter}
+ 4vw\beta>A+\frac{A^2h^2\mathsf t(1-\mathsf s)}{v^2} .
+\end{equation}
+Here \(4vw\beta\ge4w\beta-w^2\mathsf t\mathsf s\), because \(4w\beta\le1\). Also
+\((1-\mathsf s)/v^2\le1-\mathsf s/2\), because \(v\ge1-\mathsf s/4\) and
+\((1-\frac{\mathsf s}2)(1-\frac{\mathsf s}4)^2\ge(1-\frac{\mathsf s}2)^2\ge1-\mathsf s\). So
+\eqref{np:eq:quarter} follows from
+\[
+ 4w\beta-w^2\mathsf t\mathsf s-A-A^2h^2\mathsf t\bigl(1-\tfrac{\mathsf s}2\bigr)>0 ,
+\]
+which is affine in \(\mathsf s\); it suffices to take \(\mathsf s=0\) and \(\mathsf s=1\).
+Divide by \(\mathsf t\), use \(4w\beta-1=-(1-2w)^2\), \(1/\mathsf t<\frac{11}9\) and
+\(A\le1-\frac{9w}{11}\). The two expressions are larger than
+\[
+ w-\tfrac{11}9(1-2w)^2-k(w)^2\quad(\mathsf s=0),\qquad
+ w\beta-\tfrac{11}9(1-2w)^2-\tfrac12k(w)^2\quad(\mathsf s=1),
+\]
+with \(k(w)=\frac w{1-w}(1-\frac{9w}{11})=\frac{9w}{11}-\frac2{11}+\frac2{11(1-w)}\), a
+convex function with \(k(\frac13)=\frac4{11}\) and \(k(\frac12)=\frac{13}{22}\). On
+\([\frac13,\frac12]\) it lies below its chord, \(0<k(w)\le(15w-1)/11\). With the chord in
+place of \(k\), both expressions are concave quadratics in \(w\). Their values at
+\(\frac13\) and \(\frac12\) are \(\frac{640}{9801}\) and \(\frac{73}{484}\) for
+\(\mathsf s=0\), and \(\frac{199}{9801}\) and \(\frac{73}{968}\) for \(\mathsf s=1\), all
+positive.
+\end{proof}
+
+\subsection{The endpoint \texorpdfstring{\(K_0=(1-\eta)/\beta\)}{K0>1}}
+
+\begin{lemma}\label{np:lem:B}
+Let \(0<\eta<w<\frac12\), \(\beta(1+\eta)<P<1\) and \(e_0<1\). Then \(x_0=0\),
+\(c_0=w/\beta\), and \(m_0>\frac14\) if \(w\ge\frac13\), while \(c_0<\frac12\) and
+\(m_0>c_0(1-c_0)\) if \(w<\frac13\).
+\end{lemma}
+\begin{proof}
+By \eqref{np:eq:ofK}, \(x_0=0\) and
+\(e_0P=(1-\eta)^2(1+\eta)w/(\beta\eta)\). The right side decreases in \(\eta\) and equals
+\(p:=1-w^2\) at \(\eta=w\), so \(e_0P>p\). Since \(P<1\) and \(e_0<1\), \(p<e_0<1\). Write
+\(e=e_0\). From \(1-P<1-p/e\),
+\[
+ m_0>\frac{e^2w\beta}{e\beta+1-p/e}.
+\]
+
+\emph{Case \(w<\frac13\).} \(c_0(1-c_0)=w(1-2w)/\beta^2\), and it suffices that
+\[
+ H(e)=e^2\beta^3-(1-2w)\Bigl(e\beta+1-\frac pe\Bigr)\ge0\qquad\text{on }[p,1].
+\]
+\(H\) is convex in \(e\), and with \(\beta^2=1-2w+w^2\),
+\[
+ H(1)=w^3,\qquad H'(1)=2\beta^3-(1-2w)(\beta+p)=-w\beta(1-4w).
+\]
+So \(H(e)\ge H(1)-H'(1)(1-e)\). If \(w\le\frac14\), \(H'(1)\le0\) and \(H(e)\ge w^3\). If
+\(w>\frac14\), then \(1-e\le w^2\) gives \(H(e)\ge w^3(1-\beta(4w-1))>0\).
+
+\emph{Case \(w\ge\frac13\).} It suffices that \(4e^2w\beta>e\beta+1-p/e\), that is
+\[
+ J(w,e)=4w\beta\,e^3-\beta e^2-e+1-w^2>0\qquad\text{for }e\in[\tfrac34,1].
+\]
+Since \(4w\beta\ge\frac89\), \(J\ge J_0(w,e):=\frac89e^3-\beta e^2-e+1-w^2\), which is
+concave in \(w\). It suffices to take \(w=\frac13\) and \(w=\frac12\). For any \(e_*>0\),
+\[
+ J_0(w,e)=J_0(w,e_*)+\partial_eJ_0(w,e_*)(e-e_*)
+ +(e-e_*)^2\bigl[\tfrac89(e+2e_*)-\beta\bigr].
+\]
+For \(w=\frac13\), \(e_*=\frac9{10}\): \(J_0=\frac{218}{2250}\), \(\partial_eJ_0=-\frac1{25}\),
+and the last bracket is positive, so \(J_0>\frac{218}{2250}-\frac1{25}\cdot\frac1{10}>0\). For
+\(w=\frac12\), \(e_*=\frac56\): \(J_0=\frac{163}{1944}\)
+and \(\partial_eJ_0=\frac1{54}\), the last bracket is positive, and
+\(J_0>\frac{163}{1944}-\frac1{54}\cdot\frac1{12}>0\).
+\end{proof}
+
+\subsection{Results}
+
+\begin{theorem}[persistence]\label{np:thm:P}
+Let \(N=1\), \(q<1\), \(a\ge0\), \(\iota\ge0\) and \(\tau>0\). For three consecutive states
+of the forward recursion with \(\psi_t>0\) and \(\psi_{t+1}>0\),
+\[
+ K_t\ge1\quad\Longrightarrow\quad K_{t+1}>1 .
+\]
+In particular property \eqref{mru:eq:P} holds.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{np:lem:one}, \(\beta(1+\eta)<P\le q<1\), \(K\ge K_0\), and \(e=e(K)\),
+\(x=x(K)\) in \eqref{np:eq:ofK}. So \(e_0\le e<1\), and \(x_0\le x\) with
+\eqref{np:eq:adm} gives \(\frac w\beta(1+x_0)<1\). If \(\eta\ge w\) then \(K_0=1\) and
+Lemma~\ref{np:lem:A} applies; if \(\eta<w\) Lemma~\ref{np:lem:B} applies. Either way the
+hypothesis of Lemma~\ref{np:lem:mono} holds. Since \(P>\beta>e\beta\),
+Lemma~\ref{np:lem:next}(iii) gives \(M\ge m(K)\), and Lemma~\ref{np:lem:mono} with
+Lemma~\ref{np:lem:next}(i), (ii) gives \(K_{t+1}>1\).
+\end{proof}
+
+The recursion \(F\) determines the next state only when \(\tau>0\). At \(\tau=0\) every
+solution has \(r_t=0\) for all \(t\), and the same implication holds on it: by
+Lemma~\ref{igr:lem:id}(a), \(2\lambda_sA_s=\theta_s\phi_s>0\) for all \(s\), so \(\psi_s>0\),
+Lemma~\ref{mru:lem:forms}(a) reads \(K_t=u_{t+1}\psi_t=(1-\eta)/\beta\), and the proof goes
+through unchanged with \(x=0\) at every date.
+
+\begin{theorem}[the scalar bound for one insider]\label{np:thm:N1}
+Let \(N=1\), \(q<1\), \(a\ge0\), \(\iota\ge0\) and \(\tau\ge0\). On every solution of the
+transition system \(\kappa_t<\frac14\) for all \(t\ge1\), and \(\mathcal Q(x)<0\) for every
+\(x\ne0\). Hence every solution with \(\tau>0\) that satisfies the capacity condition is an
+equilibrium against all orders and capacities: at every capacity rent, every prior gap, every
+batch length, every deadline rate and every report quality.
+\end{theorem}
+
+\paragraph{Remark (in words).}
+One insider cannot gain from a round trip on any solution either. Here one step of the recursion does
+not decide, and the whole future is needed. If price impact fell too fast once, it would fall too fast in every later batch, and the share of
+the gap that is not left for later would grow until it exceeded one. Together with Theorem~\ref{mru:thm:N2} this
+covers every number of insiders. The quality of the report is given, as before.
+
+\begin{proof}
+Suppose \(K_t\ge1\). On a solution \(\psi_s>0\) for all \(s\), so Theorem~\ref{np:thm:P},
+or the paragraph after it if \(\tau=0\), gives \(K_s>1\) for all \(s>t\). By
+Lemma~\ref{mru:lem:viol}(ii), \(y_s\) is increasing for \(s>t\), and by
+Lemma~\ref{mru:lem:forms}(d),
+\[
+ \Psi_{s+1}>u_{s+1}\Psi_s\ge u_{t+2}\Psi_s\qquad(s>t),\qquad u_{t+2}=1/\phi_{t+2}>1 .
+\]
+So \(\Psi_s\to\infty\), which contradicts \(\Psi_s<1\). This proves the bound. By
+Lemma~\ref{np:lem:gamma} the \(\lambda_t\) and \(\gamma_t\) are bounded, so
+Theorem~\ref{igr:thm:chain}(ii) gives \(\mathcal Q<0\), and part (n) of
+Proposition~\ref{jbs:prop:path} gives the equilibrium.
+\end{proof}
+
+\begin{corollary}[existence for every number of insiders]\label{np:cor:exist}
+Let \(N\ge1\), \(\Delta,\nu,\sigma,k>0\) and \(g_0\ge0\), and let one of the following hold:
+\begin{enumerate}
+\item[(A)] \(a>0\), \(\Sigma>0\) and \(0<s<\Sigma/2a\), so that \(\iota>0\);
+\item[(B)] \(a=0\), \(\Sigma>0\) and \(s>0\), so that \(\iota=\Sigma\Delta\);
+\item[(C)] \(a,\Sigma,s\ge0\) with \(\iota(s)=0\), and \(g_0>0\). The main example is the lot, \(\Sigma=s=0\). The
+others are the lot with an imperfect report, \(\Sigma=a=0\) and \(s>0\), and an uninformative report,
+\(a>0\) and \(s=\Sigma/2a\).
+\end{enumerate}
+A symmetric linear Markov equilibrium of the batch economy of Section~\ref{jbs:sec:embed} with
+prior gap \(g_0\), report quality \(s\) and capacity rent \(k\), in the sense of
+Definition~\ref{np:def:eq}, exists if and only if \(\bar\gamma^0>2k\). Such equilibria are exactly the solutions of the transition system with the
+capacity condition, and the rent per insider is positive in each of them.
+\end{corollary}
+\begin{proof}
+A solution with the capacity condition is an equilibrium by Theorem~\ref{mru:thm:N2} for
+\(N\ge2\) and by Theorem~\ref{np:thm:N1} for \(N=1\); it satisfies
+\(\av{z_t^2\gamma_t}<\infty\) by the capacity condition. An equilibrium is such a solution by
+Proposition~\ref{np:prop:conv}(b). In all three cases \(\gamma_1=\alpha^2g_0+\iota>0\), so by
+Proposition~\ref{np:prop:exist}(ii) a solution with the capacity condition exists if and only if
+\(\bar\gamma^0>2k\). In case (B) the proof of Proposition~\ref{jbs:prop:path}, on which the first step
+rests, takes the boundedness of \(\gamma_t\) from Lemma~\ref{np:lem:gamma}. In case (C) the report error \(s\) plays no role in the
+proofs: \(\mu_t-\hat\mu_t\) has mean zero and is independent of the insiders' information and of prices, and
+\(w_t\) depends on \(s\) only through \(\iota\) and \(g_0\). The proof that the rent is positive in Corollary~\ref{ji:cor:all} uses only
+\(\mathcal Q(x)<0\) for \(x\ne0\).
+\end{proof}
+
+So the threshold \(k_*\) of Corollary~\ref{ji:cor:all} and the capacity cap of
+Corollary~\ref{mru:cor:N1} are not needed for one insider either, and no restriction on
+primitives is left in the round-trip question on the transition path at a given report
+quality.
+
+\begin{corollary}[a barrier]\label{np:cor:barrier}
+Let \(N=1\) and \(\tau>0\). An orbit of the planar recursion \(F\) of Proposition~\ref{mru:prop:planar} with
+\(K_t\ge1\) at some date is not a solution. It reaches \(\psi_s\le0\) at a finite date
+\(s\), and \(K\) exceeds one at every date strictly between \(t\) and \(s\).
+\end{corollary}
+\begin{proof}
+As long as \(\psi>0\) at both dates concerned, Theorem~\ref{np:thm:P} propagates \(K>1\).
+If \(\psi\) stayed positive for ever, the proof of Theorem~\ref{np:thm:N1} would give a
+contradiction, since it uses only \(\psi_s>0\).
+\end{proof}
+
+\begin{remark}[what the proof uses]\label{np:rem:uses}
+The condition \(\psi_{t+1}>0\) cannot be dropped at the endpoint: for
+\(w\to0\), \(\mathsf t=\frac14\) and \(\mathsf s\to0\) the difference of the two sides of
+\eqref{np:eq:main} is negative to leading order in \(w\), and \eqref{np:eq:t} excludes this
+corner. The sign that appears in the reduction of Section~\ref{mru:sec}, that of
+\(P_{t+1}\phi_{t+1}/(1-c)-1\), is not needed: at fixed \(x\) and \(e\) the expression in
+Lemma~\ref{np:lem:next}(ii) increases in \(c\) with slope \(1+x/e>0\). The proof uses
+\(\alpha^2\le1\) through \(e<1\), and the discount factor \(q<1\) through \(P<1\).
+\end{remark}
+
+\subsection{Uniqueness of the transition path for one insider at a given cost parameter}\label{np:sec:unique}
+
+Statement (U1) of Section~\ref{mru:sec:planar} asks whether a cost parameter \(\tau\) and a prior
+gap determine the path. The recursion \(F\) is not monotone in the coordinates
+\((\gamma_t,y_t)\). It is monotone in \((\gamma_t,A_t)\), where \(A_t\) is the value coefficient,
+and in \(\ln A_t\) it expands. So two solutions that differ once drift apart without bound.
+
+Let \(N=1\) and \(\tau>0\). With \(A'=A_{t+1}\) and the index \(t\) dropped,
+Lemma~\ref{igr:lem:id} gives
+\begin{equation}\label{np:eq:batch}
+ \eta+r+\psi=1,\quad
+ \lambda=\sqrt{\frac{y\phi\gamma}S},\quad r=\frac{2\tau\eta}\lambda,\quad
+ \psi=2e\lambda A',\quad A=\frac{\phi(1-r)}{2\lambda},\quad g=\phi\gamma .
+\end{equation}
+
+\begin{lemma}[one batch in the coordinates \((\gamma,A')\)]\label{np:lem:batch}
+For every \(\gamma>0\) and \(A'>0\) the first equation of \eqref{np:eq:batch} has exactly one root
+\(y\in(0,\frac12)\). The functions \(A\) and \(g\) of \((\gamma,A')\) so defined are positive and
+continuously differentiable. With
+\begin{equation}\label{np:eq:D}
+ D=\eta+r+\tfrac12(\psi-r)(1-2y)>0,
+\end{equation}
+their logarithmic derivatives are
+\begin{gather*}
+ E_A:=\frac{\partial\ln A}{\partial\ln A'}=\frac{\psi\,(\frac12+yr)}{D(1-r)},\qquad
+ E_\gamma:=\frac{\partial\ln A}{\partial\ln\gamma}
+ =\frac{-2\eta y+r(2\eta-4y)+2yr^2}{2D(1-r)},\\
+ \frac{\partial\ln g}{\partial\ln A'}=\frac{y\psi}D,\qquad
+ \frac{\partial\ln g}{\partial\ln\gamma}=1+\frac{y(\psi-r)}{2D},
+\end{gather*}
+and \(0<E_A<1\), \(E_\gamma<0\), \(\partial\ln g/\partial\ln A'>0\),
+\(\partial\ln g/\partial\ln\gamma>0\).
+\end{lemma}
+\begin{proof}
+Let \(n=d\ln\eta\), \(l=d\ln\lambda\), \(\mathsf G=d\ln\gamma\), \(\mathsf h=d\ln A'\). From
+\(\eta=y/\phi\), \(d\ln y=\phi n\) and \(d\ln\phi=-yn\), so
+\(l=\frac12\bigl((1-2y)n+\mathsf G\bigr)\), \(d\ln r=n-l\), \(d\ln\psi=l+\mathsf h\).
+
+\emph{The root.} At fixed \((\gamma,A')\) the sum \(\eta+r+\psi\) has derivative
+\(\eta+r+(\psi-r)\,l/n=D\) with respect to \(\ln\eta\), and
+\(D\ge\eta+\frac12r>0\) for \(y<\frac12\). The sum tends to \(0\) as \(y\to0\) and exceeds
+\(\eta=1\) at \(y=\frac12\). So there is one root, and it is a smooth function of
+\((\gamma,A')\). At the root \(\psi>0\), hence \(0<r<1-\eta\).
+
+\emph{The derivatives.} Differentiating the first equation of \eqref{np:eq:batch},
+\(nD+\frac12(\psi-r)\mathsf G+\psi\mathsf h=0\). Moreover
+\(d\ln A=-yn-\frac r{1-r}(n-l)-l\) and \(d\ln g=-yn+\mathsf G\). Taking
+\((\mathsf G,\mathsf h)=(0,1)\) and \((1,0)\) gives the four formulas; for \(E_\gamma\) one uses
+\(l=n(\eta+r)/(r-\psi)\) when \(\psi\ne r\), then \(\psi=1-\eta-r\) and \(\eta\phi=y\), and
+continuity when \(\psi=r\).
+
+\emph{The signs.} The numerator of \(E_\gamma\) is convex in \(r\). It equals \(-2\eta y<0\) at
+\(r=0\) and \(-2\eta^2\phi<0\) at \(r=1-\eta\), so it is negative between. Next,
+\[
+ D(1-r)(1-E_A)=2y\eta+r\bigl(2y-\tfrac12\eta\bigr)-yr^2
+\]
+is concave in \(r\). It is positive at \(r=0\), and at \(r=1-\eta\) it equals
+\(\eta\bigl(\frac12+2\eta-\frac12\eta^2\bigr)/(1+\eta)>0\). So \(E_A<1\). Finally
+\(2D+y(\psi-r)=2\eta+2r+(\psi-r)\phi\ge2\eta+r>0\).
+\end{proof}
+
+\begin{theorem}[one transition path at a given cost parameter]\label{np:thm:U1}
+Let \(N=1\), \(q<1\), \(a\ge0\), \(\iota\ge0\), \(\tau>0\) and \(\gamma_1>0\). The transition
+system has exactly one solution.
+\end{theorem}
+
+\paragraph{Remark (in words).}
+For one insider the starting gap and the cost of capacity determine the whole path. Two paths that differ at the
+start would drift apart by a growing factor, while every solution stays within fixed bounds. The capacity is given here
+through \(\tau\). That a given rent also leaves only one path is Corollary~\ref{uq:cor:all}.
+
+\begin{proof}
+Existence is Proposition~\ref{np:prop:exist}(i). Let two solutions with the same
+\(\gamma_1\) be given, the second marked by a tilde. On a solution \(\psi_t>0\) and
+\(r_t<1\), so \(A_t>0\) for all \(t\), and \(A_t=A(\gamma_t,A_{t+1})\),
+\(g_t=g(\gamma_t,A_{t+1})\) in the notation of Lemma~\ref{np:lem:batch}. If \(A_t=\tilde A_t\) and
+\(\gamma_t=\tilde\gamma_t\), then \(A_{t+1}=\tilde A_{t+1}\) because \(E_A>0\), and
+\(\gamma_{t+1}=\tilde\gamma_{t+1}\). So if \(A_1=\tilde A_1\) the solutions coincide. Suppose
+\(A_1>\tilde A_1\) and put
+\[
+ \mathsf a_t=\ln\frac{A_t}{\tilde A_t},\qquad \mathsf G_t=\ln\frac{\gamma_t}{\tilde\gamma_t}.
+\]
+
+\emph{Monotonicity.} Integrate along the segment between
+\((\ln\tilde\gamma_t,\ln\tilde A_{t+1})\) and \((\ln\gamma_t,\ln A_{t+1})\), which lies in the
+domain of Lemma~\ref{np:lem:batch}:
+\begin{equation}\label{np:eq:avg}
+ \mathsf a_t=\bar E_A\,\mathsf a_{t+1}+\bar E_\gamma\,\mathsf G_t,\qquad
+ 0<\bar E_A<1,\quad\bar E_\gamma<0,
+\end{equation}
+where bars denote averages over the segment. Suppose \(\mathsf a_t>0\) and
+\(\mathsf G_t\ge0\). Then \(\mathsf a_{t+1}\ge\mathsf a_t/\bar E_A>\mathsf a_t\), and, since
+\(g\) increases in both arguments, \(g_t\ge\tilde g_t\) and \(\mathsf G_{t+1}\ge0\). By induction
+from \(t=1\) this holds for all \(t\).
+
+\emph{Uniform expansion.} It remains to find \(d>0\) and \(t_1\) with \(\bar E_A\le1-d\) for
+\(t\ge t_1\), and to bound \(\mathsf a_t\). Then
+\(\mathsf a_t\ge(1-d)^{-(t-t_1)}\mathsf a_{t_1}\) for \(t\ge t_1\) is a contradiction. By
+definition \(A_t\) is bounded on a solution, say by \(\bar A\) on both, and
+\begin{equation}\label{np:eq:Alow}
+ A_t=\frac{\phi_t(\eta_t+\psi_t)}{2\lambda_t}>\frac{y_t}{2\lambda_t}
+ =\frac{\phi_tr_t}{4\tau} .
+\end{equation}
+
+\emph{Case \(\iota>0\).} By Lemma~\ref{np:lem:gamma},
+\(\underline\gamma:=\min\{\gamma_1,\iota\}\le\gamma_t\le\bar\gamma\) on both solutions. As \(y\to0\) the three terms of \(\eta+r+\psi\) tend to zero uniformly for
+\(\underline\gamma\le\gamma\le\bar\gamma\), \(A'\le\bar A\), so \(y_t\) is bounded below by a positive
+constant, and by \eqref{np:eq:Alow} so is \(A_t\). Hence \(\mathsf a_t\) is bounded, and all
+segments lie in one compact rectangle in \((\ln\gamma,\ln A')\), on which the continuous function
+\(E_A<1\) has a maximum below one.
+
+\emph{Case \(\iota=0\).} Then \(\gamma_{t+1}=\alpha^2\phi_t\gamma_t\), and \(\gamma_t\) decreases to
+a limit. The limit is zero: this is clear if \(\alpha<1\), and if \(\alpha=1\) and the limit is
+positive, then \(\phi_t\to1\), so \(y_t\), \(\eta_t\), \(r_t\) and \(\lambda_t\) tend to zero, and
+\(\psi_t=2e\lambda_tA_{t+1}\) as well, which contradicts \(\eta_t+r_t+\psi_t=1\). Consider the root
+of Lemma~\ref{np:lem:batch} for \(\gamma\to0\), uniformly in \(A'\le\bar A\). As
+\(\lambda^2\le\gamma/(4S)\), \(\lambda\to0\), so \(\psi=2e\lambda A'\to0\),
+\(\eta=r\lambda/(2\tau)\to0\) and \(r\to1\). By \eqref{np:eq:Alow}, \(\liminf_tA_t\ge1/(4\tau)\) on
+both solutions, so \(\mathsf a_t\) is bounded and from some date on all segments lie in
+\(\{1/(8\tau)\le A'\le\bar A\}\) with \(\gamma\) tending to zero uniformly on them. Since
+\(1-r=\eta+\psi\) and \(\eta=r\lambda/(2\tau)\),
+\[
+ E_A=\frac{\frac12+yr}{D}\cdot\frac{\psi}{\eta+\psi}
+ =\frac{\frac12+yr}{D}\cdot\frac{eA'}{eA'+r/(4\tau)}
+ \ \longrightarrow\ \frac{eA'}{eA'+1/(4\tau)}\le\frac{e\bar A}{e\bar A+1/(4\tau)}<1
+\]
+uniformly, because \(D\to\frac12\).
+\end{proof}
+
+For one insider, therefore, statement (U1) holds for all \(a\ge0\) and \(\iota\ge0\). For
+\(a>0\) and \(\iota>0\) it holds for every \(N\ge1\) by Theorem~\ref{uq:thm:U1}, whose proof is
+different, and for \(N\ge2\) also when \(\iota=0\) (Theorem~\ref{uq:thm:iota0}) or \(a=0\)
+(Theorem~\ref{uq:thm:a0}). Uniqueness of the equilibrium at a given
+capacity rent \(k\) needs in addition statement (U2): that
+\(\tau\mapsto2\tau^2S\av{\eta_t}\), which is a function of \(\tau>0\)
+by Theorem~\ref{np:thm:U1}, is injective. That is proved in Theorem~\ref{uq:thm:rent} for \(a>0\) and
+\(\iota>0\), and in Corollary~\ref{uq:cor:all} for every \(N\ge1\), \(a\ge0\) and \(\iota\ge0\).
+
+\begin{remark}[several insiders]\label{np:rem:N}
+The argument does not carry over as it stands; Theorems~\ref{uq:thm:U1}, \ref{uq:thm:iota0}
+and~\ref{uq:thm:a0} treat \(N\ge2\) by other ones. For general \(N\), with the same definition,
+\(2(1+N\eta)D=1-(N-1)\eta+3N\eta^2+4N\eta r\). At \(r=0\) the discriminant in \(\eta\) is
+\(N^2-14N+1\), so \(D>0\) for all admissible values if \(N\le13\), while \(D<0\) for some if
+\(N\ge14\), where the root of the batch equation need not be unique.
+\end{remark}
+
+\subsection{Scope}
+
+All statements of this section are proved, by hand, with no computer-assisted step. The
+programs check the polynomial identities exactly and test Theorem~\ref{np:thm:P}, the two
+endpoint lemmas and the signs in Lemma~\ref{np:lem:batch} in floating point; they are checks and
+not part of the proof. For a given report quality the transition path is now an equilibrium
+whenever it satisfies the capacity condition, for every \(N\ge1\). Statements (U1) and (U2) are proved for every
+\(N\ge1\), \(a\ge0\) and \(\iota\ge0\) (Corollary~\ref{uq:cor:all}). For one insider the proofs use no
+computation. For \(\iota>0\), (U1) is computer-assisted when \(N=2\) or \(N=3\). For every \(\iota\ge0\), (U2) is
+computer-assisted when \(N\ge2\) (Remarks~\ref{uq:rem:cert} and~\ref{uq:rem:rentcert}). Open on the
+transition path is the club's choice of report quality with free entry. Equilibria outside the symmetric linear Markov class are not excluded. The failure of the
+gap certificate (G1) for one insider is unaffected: \(\kappa_t\le\frac14\) holds where (G1) does
+not.
+\par\endgroup

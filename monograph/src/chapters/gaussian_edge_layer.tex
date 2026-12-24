@@ -1,0 +1,162 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\section[The edge layer]{The edge layer of the Gaussian band: no finite rates in the limit problem}\label{dz:sec}
+
+\subsection{Results}
+
+An equilibrium order rate can be finite and nonzero only where the trader is indifferent. The question here is whether the band of the Gaussian game can have zones of such indifference at its edges.
+\begin{enumerate}[label=(\alph*)]
+\item Indifference on a zone does not restrict impact or forecast locally, and it does not conflict locally with a Bayesian belief (Lemma~\ref{dz:lem:zone}).
+\item The conflict is global. The limit problem $u\to0$ of Definition~\ref{dz:def:limit} has no stationary solution with finite rates. Zones of any thickness that stays fixed in units of the band are excluded; zones that become thin as $u\to0$ are not covered. With measures admitted, the uniform belief with all trade at the two edges is the only solution (Theorem~\ref{dz:thm:none}).
+\item For fixed small $u$ every centred equilibrium, if there is one, trades on average mostly near the edges of the best-reply band (Theorem~\ref{dz:thm:near}). Whether one exists at fixed $u$ is not decided.
+\item In a centred equilibrium with positive surplus whose values solve \eqref{ns:eq:gauss} with a loss rate $s$ and satisfy the growth and martingale conditions of Proposition~\ref{dz:prop:lower}, the belief cannot have a positive density everywhere.
+\end{enumerate}
+The units are those of \eqref{dx:eq:units}: $\Sigma=\sz=1$, $uV_0=1$, $a=u/2$; $L=\sqrt3$.
+
+\emph{The value equation.} The equation \eqref{ns:eq:gauss} is explained in Section~\ref{ns:sec:band}. It is used here with these meanings. A trader who knows that the value is $v$ is called the type $v$. $\Gamma$ is the long-run payoff per unit of time, and $W_t(v)$ is what the type $v$ can expect from time $t$ on beyond this average. $\epsilon_t(v)\in[-1,1]$ is the gain from one more unit bought, before the charge and after its effect on later gains, in units of the charge. $\Lambda_t(v)$ is nondecreasing in $t$ and adds up what the type loses by staying silent; if it has a rate, $d\Lambda_t(v)=s_t(v)\,dt$. A type buys only where $\epsilon=1$, sells only where $\epsilon=-1$, and trades only where $\Lambda$ does not grow.
+
+\subsection{What indifference on a zone means}
+
+\begin{lemma}\label{dz:lem:zone}
+Let $W$ solve the value equation \eqref{ns:eq:gauss}, smoothly in $v$, and let the types $v$ in an open interval $I$ be indifferent to buying during $[s,t]$: $\epsilon=1$ and $d\Lambda=0$ on $I$. (If the zone moves, $[s,t]$ ends when it leaves $I$.) Then on $I\times[s,t]$
+\begin{equation}\label{dz:eq:zone}
+ dW'=\bigl[-\tfrac12W'''+a(vW')'\bigr]dt-dQ,\qquad \partial_tW''=-\tfrac12W''''+a(vW'''+2W''),
+\end{equation}
+so $W''$ receives no noise. The price enters only through $p_t=v-\vk+Z_t(v)$, where $Z$ is the $dQ$ coefficient of $W$; if this holds for one $v\in I$, it holds for all.
+\end{lemma}
+\begin{proof}
+On $I$ the $dQ$ coefficient of $W$ is $Z=-(v-p-\vk)$. Differentiate the equation once and twice in $v$: $p$ and $\vk$ do not depend on $v$.
+\end{proof}
+
+So indifference fixes the price process through the values of one type. A Bayesian belief must reproduce this process, which gives two scalar conditions on the rates at each time: the $dQ$ part fixes the impact, $\int(v-p)x\pi\,dv=\sz^2\lambda$, and the $dt$ part fixes the forecast, $\int x\pi\,dv=\hat x$. On the zone the rate is a function of $v$, free up to its sign and the positivity of the belief. There is no local conflict.
+
+\subsection{The limit problem}
+
+As $u\to0$, on the fast time scale, the mean reversion disappears from the belief, the price is $p=Q$ up to the order $a$, and we write $W=\frac12e^2+aU$, $\Gamma=1-a\gamma$, $\vk\epsilon=a\zeta$, $\lambda=1-a\ell$, $\hat x=a\eta$ and $d\Lambda=as\,dt$. Insert this in \eqref{ns:eq:gauss} with $dp=-ap\,dt+\lambda(dQ-\hat x\,dt)$, where $U$ is a function of $e=v-p$ and $dU=D\,dt+Z\,dQ$ at fixed $e$. The terms of order one cancel. At order $a$ the $dQ$ terms give
+$Z=\zeta-\ell e+U'$, and the $dt$ terms give $D=-\gamma+ve-pe-\eta e-s+\ell-U''+Z'=\zeta'-\gamma+e^2-\eta e-s$. This is \eqref{dz:eq:U} below. We do not assume that the belief is near the uniform one, nor that trade sits at the edges.
+
+\begin{definition}\label{dz:def:limit}
+A \emph{stationary solution of the limit problem} consists of a number $\gamma$ and of processes, jointly stationary and adapted to a two-sided Brownian motion $Q$: a probability density $f_t(e)$ of bounded variation with $\int ef=0$, a finite signed measure $g_t$, scalars $\eta,\ell$, and functions $U\in C^2$, $\zeta\in C^1$, $s$ of $e$, with
+\begin{align}
+ df&=[f''+g']\,dt+(f'+g)\,dQ\quad\text{as distributions in }e,\qquad \int dg=0,\quad\int e\,dg=1,\label{dz:eq:f}\\
+ dU&=[\zeta'-\gamma+e^2-\eta e-s]\,dt+(\zeta-\ell e+U')\,dQ,\label{dz:eq:U}\\
+ &|\zeta|\le2\sqrt3,\quad s\ge0,\qquad \zeta\,dg=2\sqrt3\,d|g|,\quad s\,f=0.\label{dz:eq:comp}
+\end{align}
+It has \emph{finite rates} if $dg_t=x_tf_t\,de$. We assume:
+\begin{enumerate}[label=(H\arabic*)]
+\item $\E\int e^2f<\infty$ and $\E|g|(\R)<\infty$;
+\item It\^o's formula holds for $\int fU$, and for $\int f_nU$ with the functions $f_n$ of the proof below; the boundary terms $f\zeta$, $fU'$, $f'U$, $gU$ at $e=\pm\infty$ vanish;
+\item $\int fU$ is integrable and bounded above, and each $\int f_nU$ is integrable and bounded below.
+\end{enumerate}
+\end{definition}
+
+Here $\int dg=0$ and $\int e\,dg=1$ say that the price is the Bayesian one, $p=Q$, to leading order. The process $s$ is the loss of a type that stays outside the region of indifference, and \eqref{dz:eq:comp} is optimality. The impact and the forecast at the next order, $\ell$ and $\eta$, are arbitrary adapted processes.
+
+\paragraph{What the definition leaves out.} It describes limits, as $u\to0$, of equilibria whose rates, trade zones and values converge on the scale of the band. It does not cover equilibria whose rates blow up as $u\to0$, in particular zones whose thickness tends to zero; equilibria for which $(W-\frac12e^2)/a$ has no finite stationary limit; equilibria whose rates grow over time; and values without the integrability in (H2) and (H3). That equilibria for small $u$ converge to such a solution is not proved.
+
+\begin{theorem}\label{dz:thm:none}
+Every stationary solution of the limit problem has
+\[
+ \gamma=3,\qquad f_t=\frac1{2L}1_{[-L,L]},\qquad g_t=\frac1{2L}(\delta_L-\delta_{-L}) .
+\]
+In particular there is none with finite rates.
+\end{theorem}
+
+\emph{In plain words.} Look at the Gaussian game when the charge is very small, on the scale of the trader's band. In the limit the belief, the trades and the values satisfy a simpler system. This system has only one stationary solution of the kind defined here: the error is uniform on the band and all trade happens exactly at the two edges. There the trader's order has no finite rate. So a zone near the edge in which she trades at a finite rate cannot survive in the limit if its thickness stays a fixed part of the band. The theorem does not cover zones that become thinner as the charge falls, and it does not decide whether equilibria exist at a fixed small charge.
+
+\begin{proof}
+\emph{Reference values.} Let $\zeta_0(e)=3e-e^3/3$ for $|e|\le L$ and $\zeta_0=\pm2\sqrt3$ beyond, and $s_0=(e^2-3)_+$. Then $\zeta_0\in C^1$, $\zeta_0'=3-e^2+s_0$, $|\zeta_0|<2\sqrt3$ for $|e|<L$ and $s_0>0$ for $|e|>L$. With $\gamma=3$, $\eta=\ell=0$ and $U_0'=-\zeta_0$ this solves \eqref{dz:eq:U}, constant in time. For a bounded $C^2$ function $\varphi$ with bounded derivatives
+\[
+ d\int\varphi f=\Bigl[\int\varphi''f-\int\varphi'\,dg\Bigr]dt+dM .
+\]
+Here $\int\varphi f$ is bounded and the drift is integrable by (H1), so $M$ is dominated on finite intervals by an integrable variable and is a true martingale. By stationarity the drift has mean zero. Take $\varphi=\varphi_R$ equal to $U_0$ for $|e|\le R$, with $\varphi_R'$ and $\varphi_R''$ bounded uniformly in $R$, and let $R\to\infty$. By (H1) and dominated convergence $\E[-\int\zeta_0'f+\int\zeta_0\,dg]=0$, that is
+\begin{equation}\label{dz:eq:p2}
+ 3=\E\Bigl[\int e^2f+\int\zeta_0\,dg-\int s_0f\Bigr].
+\end{equation}
+
+\emph{Pairing with the values of the solution.} If $(f,g)$ satisfies \eqref{dz:eq:f}, the drift of $\int fU$ is
+\[
+ \int f(\zeta'-\gamma+e^2-\eta e-s)+\int(f''+g')U+\int(f'+g)(\zeta-\ell e+U').
+\]
+The terms with $U$ cancel, $\int f\zeta'+\int f'\zeta=0$, $\int ef=0$ and $\int e(f'+g)=-1+1=0$. So $\eta$ and $\ell$ disappear and the drift is
+\begin{equation}\label{dz:eq:p1}
+ \mathcal D(f,g)=-\gamma+\int e^2f+\int\zeta\,dg-\int sf .
+\end{equation}
+Two cases are needed. First, for the solution's own $(f,g)$ the drift is $-\gamma+\int e^2f+2\sqrt3\,|g|(\R)$, which is integrable. Since $\int fU$ is bounded above, the local martingale $-M$ is bounded below by an integrable variable on finite intervals, so it is a supermartingale and $\E M_t\ge0$. By stationarity $t\,\E\mathcal D=-\E M_t\le0$:
+\begin{equation}\label{dz:eq:p4}
+ \gamma\ \ge\ \E\Bigl[\int e^2f+2\sqrt3\,|g|(\R)\Bigr].
+\end{equation}
+Second, let $f_n$ be even, unimodal, smooth densities of compact support that converge to the uniform density on $[-L,L]$, with $\int e^2f_n\to1$ and $\max f_n\to1/(2L)$, and $g_n=-f_n'$. They are constant solutions of \eqref{dz:eq:f}. The drift is bounded above and $\int f_nU$ is bounded below, so now $M$ is a supermartingale and $\E\mathcal D\ge0$:
+\begin{equation}\label{dz:eq:p3}
+ \gamma\le\int e^2f_n+2\sqrt3\int|f_n'|\ \longrightarrow\ 1+\frac{2\sqrt3}{L}=3 .
+\end{equation}
+
+\emph{Equality.} By \eqref{dz:eq:p2}, \eqref{dz:eq:p4} and \eqref{dz:eq:p3}
+\[
+ 0\ \ge\ \gamma-3\ \ge\ \E\Bigl[\int\bigl(2\sqrt3\,d|g|-\zeta_0\,dg\bigr)+\int s_0f\Bigr]\ \ge\ 0 .
+\]
+Hence $\gamma=3$, $f=0$ for $|e|>L$, and $g$ has no mass in $|e|<L$. For $|e|>L$ the first equation of \eqref{dz:eq:f} reads $0=g'dt+g\,dQ$ as distributions, so $g=0$ there. Thus $g$ lives on $\{-L,L\}$, and $\int dg=0$, $\int e\,dg=1$ give $g=(\delta_L-\delta_{-L})/(2L)$. A finite rate would make $g$ absolutely continuous, which is impossible.
+
+\emph{The belief.} The uniform density $f_0$ satisfies \eqref{dz:eq:f} with the same $g$. So $h=f-f_0$, which is supported in $[-L,L]$, satisfies $dh=h''dt+h'dQ$ as distributions on $\R$. By It\^o's formula $k_t(v)=h_t(v-Q_t)$ satisfies $dk=\frac12k''dt$, without noise. So $k_t$ is the convolution of $k_0$ with a Gaussian density, which is real analytic. As $k_t$ has compact support, it vanishes for $t>0$, and by stationarity $h=0$.
+\end{proof}
+
+The first part of the proof is a monotonicity argument: two solutions of a linear pair with complementary constraints are compared by pairing the belief of each with the values of the other. It does not use closeness to the band. The solution found is a reflecting control. A martingale hypothesis on the solution's own values cannot simply be dropped, since a stationary integrable process can have a drift with nonzero mean if its stochastic integral is a strict local martingale; the one-sided bounds in (H3) suffice.
+
+\subsection{Fixed small $u$}
+
+\begin{theorem}[a centred equilibrium trades on average mostly near the edges]\label{dz:thm:near}
+Let $u$ be small and suppose that the Gaussian game has a centred equilibrium with order rate $x$ and surplus $\Pi$. Let $e^\circ=\mu-p^\circ$, where $p^\circ$ is the linear price rule of Theorem~\ref{dx:thm:main} applied to its flow, $L^*$ the edge of the best reply to $p^\circ$, and $w$ the function of Lemma~\ref{la:lem:fb}. Then
+\begin{equation}\label{dz:eq:near}
+ \limsup_{H\to\infty}\frac1H\E\int_0^H\Bigl[\frac a\lambda(|e^\circ|-L^*)_+(|e^\circ|+L^*-\vk)+|x|\bigl(\vk-\operatorname{sign}(x)(e^\circ-\lambda w'(e^\circ))\bigr)\Bigr]dt\le Cu^{3/2}\log\tfrac1u .
+\end{equation}
+In particular the average of $|x|\,1_{\{|e^\circ|\le L^*-\delta\}}$ is at most $C\delta^{-2}u^{1/2}\log\frac1u$ for $0<\delta<L^*$.
+\end{theorem}
+
+\emph{In plain words.} Suppose that the Gaussian game with a small charge has an equilibrium in which the public cannot forecast the orders. Measure the error from the linear price of the approximate equilibrium. Then on average the trader does nearly all her trading close to the edges of the band that is optimal against that linear price, and the error is seldom far outside it. The reason is that such an order earns the same against every price, so it is almost a best reply to the linear price as well, and trading well inside the band would waste a known amount. The theorem does not say that such an equilibrium exists.
+
+\begin{proof}
+Let $\mathfrak p$ be the equilibrium price rule and $x^\circ$ the centred strategy of Theorem~\ref{dx:thm:main}. Both flows are Brownian motions, and both price rules are square integrable on Brownian paths. By Theorem~\ref{ef:thm:centred}(i) a centred strategy earns the same against $\mathfrak p$ and $\mathfrak p^\circ$. So
+\[
+ J(x;\mathfrak p^\circ)=J(x;\mathfrak p)=\Pi\ge J(x^\circ;\mathfrak p)=J(x^\circ;\mathfrak p^\circ)\ge\Gamma^{\rm od}-Cu^{3/2}\log\tfrac1u .
+\]
+By \eqref{la:eq:br} the left side of \eqref{dz:eq:near} is $\Gamma^{\rm od}-J(x;\mathfrak p^\circ)$, since from $T_0$ on the price is linear and $e^\circ$ has bounded second moments: $Q$ is a Brownian motion and $p^\circ$ a stable linear functional of it. For the last statement let $\nu(e)=e-\lambda w'(e)$. In the proof of Lemma~\ref{la:lem:fb},
+$\nu(L^*)=\vk$, $\nu'(L^*)=0$ and $\nu''=-\lambda w'''\le-c'ue$ on $[0,L^*]$, so $\vk-\nu(e)\ge c'u(L^*-e)^2$ there. A purchase at $e<0$ costs at least $\vk$. Divide by $c'u\delta^2$.
+\end{proof}
+
+The distance is measured from the linear price $p^\circ$ of the flow, not from the equilibrium price. The bound has content only for $\delta$ well above $u^{1/4}(\log\frac1u)^{1/2}$, since the average of $|x|$ is itself of order one. It is the only statement proved here for a fixed $u$.
+
+\paragraph{How thick can a zone be at fixed $u$? (Formal.)} One can magnify the edge. With
+$\xi=(e-L)/d$ and time $d^2\tau$ the equations become those of Definition~\ref{dz:def:limit} on a line with the running term $e^2-3$ replaced by $2L\xi$, and the public terms $\eta,\ell$ drop out in the same way. Let $w,\,\omega\ge0,\,\sigma\ge0$ be the scaled values, the gap $2\sqrt3-\zeta$ and the loss $s$, and let the index $0$ denote the sharp edge. If the mean position of the edge is the same, the pairing gives
+\[
+ \text{drift of }\int(w-w_0)(f-f_0)\,d\xi\ =\ \int\bigl[\sigma f_0+\omega\,g_0+\sigma_0f+\omega_0\,g\bigr]d\xi\ \ge0 ,
+\]
+with equality only for the sharp edge. So at no scale $d\ll1$ on which the leading terms dominate do we find a balance that keeps a zone of positive thickness. This suggests that near the band there may be no exact equilibrium with finite rates, and that the natural class contains orders of finite variation, for which the sharp band is the limit
+solution. It is not a proof: at fixed $u$ the neglected terms are small but not zero.
+
+\subsection{No lower bound on the density}
+
+\begin{proposition}\label{dz:prop:lower}
+Suppose that a centred equilibrium has values $W$ that solve \eqref{ns:eq:gauss} with $d\Lambda_t(v)=s_t(v)dt$, $s\ge0$, $s\,\pi=0$ for the conditional density $\pi$. Let the $dQ$ and $dW$ terms of $W_t(\mu_t)$ be martingales under silence and $\E|W_t(\mu_t)|=o(t)$ there. Then $\Gamma$ is the long-run average of $\E s_t(\mu_t)$ under silence. If $\Gamma>0$, then $\pi$ vanishes on a set of values of positive measure, with positive probability.
+\end{proposition}
+\begin{proof}
+Under silence $Q$ is a Brownian motion independent of $\mu$, and It\^o's formula for $W_t(\mu_t)$ gives $\E W_H(\mu_H)-\E W_0(\mu_0)=\Gamma H-\E\int_0^Hs_t(\mu_t)dt$. In a centred equilibrium $Q$ has the same law. If $\pi_t(v)>0$ for almost all $v$ and $t$, almost surely, then $s=0$ almost everywhere, hence almost surely along $(\mu_t,Q)$ under silence, and $\Gamma=0$.
+\end{proof}
+
+For the band and the linear price $s=\frac a\lambda(e^2-L^{*2}-\vk(|e|-L^*))_+$. Under silence $e$ has variance $(1+\lambda^2)/(2a)$, so $\E s\to1$ as $u\to0$: the whole surplus is the loss of silent types at distances of the order $u^{-1/2}$, far outside the band. An equilibrium must make the market certain that no type is there. The profile of Theorem~\ref{dx:thm:main} does the opposite, since its density is at least
+$\frac12\varsigma g$. So a uniform Gaussian lower bound on the density, which makes that construction work, is not available in an equilibrium of the proposition. In the limit problem this is the statement $s_0f=0$.
+
+This concerns a lower bound on the density of the belief. It is not a statement about tails of the order rate, such as the exclusion, on a finite horizon, of equilibria with $\sup_t\E\exp(\alpha x_t^2)<\infty$. The two are consistent, and we do not derive either from the other.
+
+\subsection{Open}
+\begin{enumerate}[label=(Z\arabic*)]
+\item A proof for fixed small $u$ that no equilibrium with finite rates exists near the band, or an example. Theorem~\ref{dz:thm:near} and the limit theorem are the two ends; a compactness argument between them, which must also exclude the cases left out by Definition~\ref{dz:def:limit}, is missing.
+\item Existence when orders of finite variation are admitted.
+\item Equilibria that are not centred at leading order, or far from the band. Definition~\ref{dz:def:limit} does not cover them.
+\end{enumerate}
+\par\endgroup

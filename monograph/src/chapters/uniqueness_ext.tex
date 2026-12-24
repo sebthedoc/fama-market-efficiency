@@ -1,0 +1,87 @@
+\begingroup\sloppy
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\section[Uniqueness without mean reversion]{Uniqueness without mean reversion, and one insider without news}\label{uq:sec:ext}
+
+Theorems~\ref{uq:thm:U1} and~\ref{uq:thm:rent} assume \(a>0\) and \(\iota>0\), and Theorem~\ref{uq:thm:iota0} assumes \(N\ge2\). This section removes the three restrictions.
+Two facts from Section~\ref{np:sec} are used. For all \(N\ge1\), \(a\ge0\), \(\iota\ge0\), \(\gamma_1>0\) the transition system has a solution at every \(\tau>0\), and it has a solution with the capacity condition at rent \(k>0\) if and only if \(\bar\gamma^0>2k\) (Proposition~\ref{np:prop:exist}).
+For \(N=1\) the solution at given \(\tau\) is unique, also when \(a=0\) or \(\iota=0\) (Theorem~\ref{np:thm:U1}).
+
+A solution is a path with \(y_t>0\), \(\psi_t>0\) and \(A_t\) bounded. As in Lemma~\ref{uq:lem:compact}, \(0\le A_t\le1/(4\tau(1-c_1))\). Units are \(\iota=1\) when \(\iota>0\).
+
+\subsection{No mean reversion: \(a=0\)}
+
+For \(a>0\) the bound \(\gamma_t\le\max(\gamma_1,1/(1-\alpha^2))\) was used in Lemma~\ref{uq:lem:compact} and nowhere else. It is lost at \(\alpha=1\). The following bound replaces it.
+
+\begin{lemma}\label{uq:lem:gapbound}
+Let \(\iota=1\) and let \((\alpha^2,q,\chi)\) range over a compact subset of \((0,1]\times(0,1)\times(0,\infty)\). There is \(\Gamma\) such that
+\(\gamma_t\le\max(\gamma_1,\Gamma+1)\) for all \(t\) and every solution.
+\end{lemma}
+\begin{proof}
+It is enough that \(\gamma_{t+1}\ge\gamma_t\) implies \(\gamma_t\le\Gamma\), since \(\gamma_{t+1}\le\gamma_t+1\). Suppose \(\gamma_{t+1}\ge\gamma_t=\gamma>\Gamma\). Because
+\(\gamma_{t+1}=\alpha^2\phi_t\gamma+1\), \((1-\alpha^2\phi_t)\gamma\le1\), so \(y_t\le1/\gamma\) and \(n_t\le2/\gamma\) if \(\Gamma\ge2\). Then \(\eta_t\le2/\gamma\) and
+\(r_t^2=\chi n_t(1+n_t)^2/\gamma\le8\chi/\gamma^2\), so \(\psi_t\ge1-C/\gamma\) with a uniform \(C\). Let \(w_t=y_t\phi_t\gamma_t=S\lambda_t^2\), so \(w_t\le1\). By \eqref{uq:eq:step}
+\(\psi_t\le q\lambda_t/\lambda_{t+1}\), and for \(\Gamma\) large \(w_{t+1}\le q^2(1-C/\Gamma)^{-2}w_t\le q\,w_t\). With \(y\phi=n/(1+n)^2\) and \(\gamma_{t+1}\ge\gamma_t\),
+\[
+ \frac{n_{t+1}}{(1+n_{t+1})^2}\le q\,\frac{n_t}{(1+n_t)^2}\le\frac{2q}\Gamma .
+\]
+The function \(n/(1+n)^2\) increases on \([0,1]\) and is at least \(N/(1+N)^2\) on \([1,N]\). So for \(\Gamma\) large \(n_{t+1}<n_t\), hence \(\phi_{t+1}>\phi_t\) and
+\(\gamma_{t+2}=\alpha^2\phi_{t+1}\gamma_{t+1}+1\ge\gamma_{t+1}\). By induction \(\gamma_s>\Gamma\), \(\psi_s\ge1-C/\Gamma\) and \(w_s\le q^{s-t}\) for all \(s\ge t\). So \(\lambda_s\to0\), and
+\(\psi_s=2c_1\lambda_sA_{s+1}\to0\) because \(A\) is bounded. This is a contradiction.
+\end{proof}
+
+\begin{theorem}\label{uq:thm:a0}
+Let \(a=0\), \(\iota>0\), \(0<q<1\), \(N\ge1\), \(g_0\ge0\). For every \(\tau>0\) the transition system has exactly one solution. Its gap is monotone and converges to the unique stationary gap. The rent \(k(\tau)\) increases strictly with
+\(dk/d\tau>0\), and at every rent \(0<k<\frac12\bar\gamma^0\) there is exactly one solution with the capacity condition. There is none for \(k\ge\frac12\bar\gamma^0\).
+\end{theorem}
+\begin{proof}
+\emph{Statement (U1).} Existence is Proposition~\ref{np:prop:exist}(i), in place of Theorem~\ref{ji:thm:exist}(i), which assumes \(a>0\). With Lemma~\ref{uq:lem:gapbound}, Lemma~\ref{uq:lem:compact} holds on compact subsets of \((0,1]\times(0,1)\times(0,\infty)\times[0,\infty)\), with the same proof. In the rest of the proof of
+Theorem~\ref{uq:thm:U1}, \(\alpha<1\) enters only as follows. In Lemma~\ref{uq:lem:fix}, \(1/(1-\alpha^2)\) is read as \(\infty\). There \(c_1=\alpha^2q<1\) still holds, and as \(n\to0\), \(r^2=\chi n(1+n)^2(1-\alpha^2\phi)\to0\), so
+\(F(0+)=1\). In \eqref{uq:eq:nbound} and in Lemma~\ref{uq:lem:N2}(iii) the strict inequalities follow from \(q<1\) and \(\alpha\le1\). The counting step moves only \(g_0\).
+
+\emph{Statement (U2).} For \(N\ge2\), Lemma~\ref{uq:lem:suff} and Lemmas~\ref{uq:lem:rmono} to~\ref{uq:lem:trap} use \(\alpha\le1\), \(q<1\) and Lemma~\ref{uq:lem:compact} only. At a stationary state \(1-\vartheta^*=1-\alpha^2\phi^*>0\) also for \(\alpha=1\). The constraints in Proposition~\ref{uq:prop:F} are
+\(v\le\alpha^2\phi\le\phi\) for ascending and \(\kappa\le\min\{1,\phi/v\}\) for descending solutions, both valid at \(\alpha=1\). So \(dk/dh>0\). For \(N=1\), Proposition~\ref{uq:prop:rentN1} needs \(4\kappa_t\le1\), which is Theorem~\ref{np:thm:N1}; that theorem covers \(a=0\).
+
+\emph{Range.} \(k\) is continuous and strictly increasing, so it is a bijection onto its image, which by Proposition~\ref{np:prop:exist}(ii) is \((0,\frac12\bar\gamma^0)\). Here \(\bar\gamma^0=\av{\gamma_1+t-1}<\infty\).
+\end{proof}
+
+\subsection{One insider without news: \(\iota=0\)}
+
+\begin{theorem}\label{uq:thm:N1iota0}
+Let \(N=1\), \(\iota=0\), \(a\ge0\), \(0<q<1\), \(g_0>0\). Then \(k(\tau)\) increases strictly, and at every rent \(0<k<\frac12\bar\gamma^0\) there is exactly one solution with the capacity condition. There is none for \(k\ge\frac12\bar\gamma^0\).
+\end{theorem}
+\begin{proof}
+At given \(\tau\) the solution is unique by Theorem~\ref{np:thm:U1}. Take \(\iota_j\downarrow0\) and \(\alpha_j\uparrow\alpha\) with \(\alpha_j<1\). The convergence argument in the proof of Theorem~\ref{uq:thm:iota0} does not use \(N\ge2\). It gives convergence of the solutions at every date, uniformly for \(\tau\) in compact sets, and
+\(k_j(\tau)\to k(\tau)\). For each \(j\), \(4\kappa_t\le1\) by Theorem~\ref{np:thm:N1}, and Proposition~\ref{uq:prop:rentN1} applies. In its notation the coefficient \(\beta+a\) in \eqref{uq:eq:strict} is
+\[
+ \mathsf A-Z=\frac{1-r}{nr}+\frac{3n}r+3-Z>2,\qquad\text{because } Z<1+\frac nr .
+\]
+The lower bound in \eqref{uq:eq:strict} increases in this coefficient, so
+\[
+ \frac{dk_j}{dh}\ge(1-q)\,\chi\,(1+n_1)\,\frac{2y_1^2}{1+2y_1} .
+\]
+The right side has a positive limit, locally uniformly in \(\tau\), so \(k(\tau_2)>k(\tau_1)\) for \(\tau_2>\tau_1\). \(k\) is continuous as a locally uniform limit, and Proposition~\ref{np:prop:exist}(ii) gives the range.
+\end{proof}
+
+\begin{corollary}\label{uq:cor:all}
+For all \(N\ge1\), \(a\ge0\), \(\iota\ge0\), \(0<q<1\) and \(g_0\ge0\) with \(\gamma_1=\alpha^2g_0+\iota>0\), the transition system has exactly one solution at every \(\tau>0\). With the capacity condition it has exactly one solution at every rent \(0<k<\frac12\bar\gamma^0\), and none at \(k\ge\frac12\bar\gamma^0\).
+In each of the cases (A), (B) and (C) of Corollary~\ref{np:cor:exist} there is exactly one symmetric linear Markov equilibrium in the sense of Definition~\ref{np:def:eq} at every rent \(0<k<\frac12\bar\gamma^0\), and none at \(k\ge\frac12\bar\gamma^0\).
+\end{corollary}
+
+\paragraph{Remark (in words).}
+This is the final statement about a market that has not settled. For a given report there is
+exactly one symmetric linear Markov equilibrium with trade if the average gap without trade exceeds twice the rent of capacity, and none
+otherwise. The value may move or stand still, with or without mean reversion, and the number of insiders is
+arbitrary. Equilibria that are asymmetric, not linear or not Markov are not excluded, and the choice of the report is not
+part of the statement.
+
+\begin{proof}
+Theorems~\ref{uq:thm:U1}, \ref{uq:thm:rent}, \ref{uq:thm:iota0}, \ref{uq:thm:a0} and~\ref{uq:thm:N1iota0}, and Theorem~\ref{np:thm:U1} for \(N=1\), \(\iota=0\) at a given \(\tau\). By Corollary~\ref{np:cor:exist} the equilibria are exactly the solutions with the capacity condition; the step from equilibrium to solution is Proposition~\ref{np:prop:conv}(b), with \(\psi_t>0\) from Lemma~\ref{igr:lem:id}(a).
+\end{proof}
+
+Parts of this corollary are computer-assisted. For \(\iota>0\), uniqueness at a given \(\tau\) uses the certificates of Remark~\ref{uq:rem:cert} when \(N=2\) or \(N=3\). Uniqueness at a given rent uses those of Remark~\ref{uq:rem:rentcert} when \(N\ge2\). For \(N=1\) no computation is used.
+
+\begin{numresult}\label{uq:num:ext}
+Floating point, by collocation on the stable manifold with \(260\) bits. For \(a=0\) and \(48\) random economies with \(N\in\{1,2,3,10\}\) the elasticity of \(k\) in \(\tau\) lies between \(0.41\) and \(1.99\). For \(N=1\) and \(\gamma_1/\iota=10^3,10^5,10^7\) at fixed
+\(\chi/\gamma_1\), \(k/\gamma_1\) and the elasticity converge, and the elasticity stays positive.
+\end{numresult}
+\par\endgroup

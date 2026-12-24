@@ -11,16 +11,16 @@
 \providecommand{\VJ}{}\renewcommand{\VJ}{V_{\mathrm J}}
 \providecommand{\FcJ}{}\renewcommand{\FcJ}{F_{\mathrm c}}
 \noindent
-The cost-of-information bound of Chapter~\ref{sec:law} and the
-rented-capacity envelope of Chapter~\ref{sec:cap} were each proved with
-the other cost set to zero. In a market that faces both, three bills
+The cost-of-information bound of Part~1 (Law~I, Chapter~\ref{sec:law})
+and its rented-capacity envelope (Law~IV, Chapter~\ref{sec:cap}) are each
+proved with the other cost set to zero. In a market that faces both, three bills
 are paid before an informed order reaches the price: someone produces
 the information, someone holds the capacity to execute, and each trader
 covers the fixed cost of being present. All three are paid out of the
 rent that the remaining pricing error leaves to informed orders, and
 that rent is capped because the fundamental keeps moving and order flow
-is noisy. This chapter puts the three costs and the cap in one
-continuous-time economy. The dynamic results require a Gaussian
+is noisy. Sections~\ref{jt:sec:model} to~\ref{jt:sec:scope} put the three
+costs and the cap in one continuous-time economy. The dynamic results require a Gaussian
 Ornstein--Uhlenbeck fundamental, linear Gaussian research channels with
 a cost linear in precision, constant committed capacities and long-run
 average payoffs; the equilibrium part is restricted to stationary
@@ -42,7 +42,7 @@ rate, which caps the revenue available to pay any of these costs.
 Bounds proved in separate models cannot be added. Each is derived with the
 other costs set to zero, and it is not clear in advance whether a market that
 faces all of them is constrained by the largest of the separate bounds, by
-their sum, or by something else. The purpose of this chapter is to answer the
+their sum, or by something else. The purpose here is to answer the
 question inside one economy. The answer is that the long-run pricing error
 \(V\) of every regular solvent profile satisfies
 \begin{equation}\label{jt:eq:intro}
@@ -76,8 +76,8 @@ Section~\ref{jt:sec:model} defines the economy. Section~\ref{jt:sec:theorem} sta
 the theorem. Sections~\ref{jt:sec:proofA} to~\ref{jt:sec:proofE} prove it.
 Section~\ref{jt:sec:verification} reports the numerical and formal checks and
 Section~\ref{jt:sec:scope} lists what is not proved. Section~\ref{mod:fl}
-adds batch auctions and the announcement deadline of
-Chapter~\ref{sec:strategic} to the economy, and gives the sharp constant
+adds batch auctions and the announcement deadline of Law~III (Part~1,
+Chapter~\ref{sec:strategic}) to the economy, and gives the sharp constant
 in the superadditivity statement C3 for a Brownian fundamental.
 
 \section{The economy}\label{jt:sec:model}
@@ -332,7 +332,8 @@ and the aggregate operating profit is
 \(N\pi_N(s)=c(V_N)\bigl(1-\sqrt{\kappa/g_N}\bigr)\). Both \(g_N(s)\) and
 \(N\pi_N(s)\) are strictly decreasing in \(N\), \(g_N(s)\downarrow\kappa\),
 and \(g_1(s)^3=\kappa\,(A(s)/2a)^2\).
-\item[(E2)] Let \(u_N\) be the per-member value of the research club with
+\item[(E2)] In (E2) to (E4) let \(\Sigma>4ak\); if \(\Sigma\le4ak\), no active
+trading equilibrium exists for any report, and nobody enters. Let \(u_N\) be the per-member value of the research club with
 \(N\) members. Then \(u_1=\max\{0,\FcJ\}\), \(u_N\) is strictly decreasing in
 \(N\) while positive, and \(u_N=0\) for all
 \[
@@ -356,10 +357,23 @@ For \(N^*=1\) the pair \((V^*,s^*)\) is a maximizer of \(\Psi\) on
 \end{enumerate}
 \end{theorem}
 
+\paragraph{Remark (in words).}
+Part~A says how wrong the price must be when the gains from informed trade have to
+pay for research, for capacity and for presence. The error has two pieces: what all the
+research together leaves unknown, and a further gap that the insiders know about and do not
+trade away, because closing it would not pay the bills. The reason is that the gains have a
+ceiling \(c(V)\), that rented capacity takes a larger share of the gains when the gap is
+narrower, and that nothing can be earned on what nobody knows. Parts~B to~D say that the bound
+can be reached if the initial information is the stationary one, that the least possible error is larger than the sum of the floors with only
+research or only capacity costly, and when no market can pay its bills. Part~E lets the insiders
+act in their own interest. The bound does not say that a market comes near the floor: it asks for
+solvency and not for optimal behaviour. Part~E covers one common report, linear stationary
+profiles and \(a>0\), and nothing else.
+
 Three comments on the statement. First, \eqref{jt:eq:J} contains each
 single-cost bound as a limit. With free research (\(\chi\downarrow0\),
-\(R\to\infty\)) it becomes the rented-capacity bound
-\(F\le c(V)(1-\sqrt{2k/V})\) of Chapter~\ref{sec:cap}. With free capacity (\(k\downarrow0\)) it becomes
+\(R\to\infty\), \(\chi R\to0\)) it becomes the rented-capacity bound
+\(F\le c(V)(1-\sqrt{2k/V})\) of Law~IV (Theorem~CAP in Chapter~\ref{sec:cap}). With free capacity (\(k\downarrow0\)) it becomes
 the information-cost bound \(F+\chi\rho(s)\le c(V)\), \(V\ge s\). The
 inequality \(2(Nf+C_R+kT)\le T(V-s(R))\) is the cost-of-information bound in
 its original form, with capacity in the role of risk tolerance and with the
@@ -376,9 +390,9 @@ market sits relative to the floor. It lies on the surface
 \(\Psi(V,s)=N^*u_{N^*}\), where four of the five slack terms vanish, but
 strategic insiders choose a point of that surface that is in general not the
 one with the smallest \(V\). The trading stage of part E is the linear game
-of Chapter~\ref{sec:cap} with the report's innovation rate \(A(s)\) in place
+of Law~IV (Part~1, Chapter~\ref{sec:cap}) with the report's innovation rate \(A(s)\) in place
 of \(\Sigma\) and the trading gap \(g\) in place of the pricing error:
-\eqref{jt:eq:gap} is the equilibrium equation of that chapter after this
+\eqref{jt:eq:gap} is the equilibrium equation of that game after this
 substitution, and the first term of \(W_1\), evaluated at \(s=0\), is its
 threshold \(F_c\). What part E adds is the proof of optimality against all
 admissible order rates and the research choice of the club.
@@ -520,7 +534,7 @@ use that \(\VJ\) is nondecreasing in \(F\).
 
 \begin{definition}[Stationary initial information]\label{jt:def:stationary}
 Given \(s>0\) and \(g>0\), the initial information is \emph{stationary} if
-there are random variables \(p_0\), \(\hmu_0\) with
+there are square-integrable random variables \(p_0\), \(\hmu_0\) with
 \(\cQ_0=\sigma(p_0)\), \(\cG^i_0=\bG_0=\sigma(p_0,\hmu_0)\), such that
 \(\mu_0-\hmu_0\sim\mathcal N(0,s)\) is independent of \(\bG_0\) and
 \(\hmu_0-p_0\sim\mathcal N(0,g)\) is independent of \(p_0\).
@@ -1011,15 +1025,18 @@ separately in \texttt{JointFourLawsCore.lean}
 (Remark~\ref{fl:rem:ystar}).
 
 \paragraph{Numerical checks.}
-A numerical suite (70 checks, all passing)
+A numerical suite (70 checks, all passing; the program is in
+\nolinkurl{verification/generators/v410_joint_theorem})
 verifies part B by solving the stationary Lyapunov equation of the linear
 system and, independently, the algebraic Riccati equation of the market
-maker's two-dimensional filter (residuals below \(2\cdot10^{-14}\) over 204
+maker's two-dimensional filter (residuals below \(2\cdot10^{-13}\) over 204
 parameter draws). It tests part A on 1200 random heterogeneous linear
 profiles with a common report and on 900 profiles in which two or three
 insiders hold independent private channels and the market maker runs the
-exact multi-dimensional filter; no violation of \eqref{jt:eq:J} occurs and the
-identity \eqref{jt:eq:identity} holds to \(10^{-15}\). It compares
+exact multi-dimensional filter. Of these, 640 and 724 pay for their research
+when there is no fixed charge; no violation of \eqref{jt:eq:J} occurs among them. The
+identity \eqref{jt:eq:identity} is tested on the 1200 profiles and holds to
+\(10^{-15}\). It compares
 \eqref{jt:eq:closed} with direct minimization at 50 digits, tests D3 on both
 sides of the boundary, checks C1 to C3 and D1 for \(a>0\), verifies the best
 response of Proposition~\ref{jt:prop:eq} by brute-force optimization over slopes
@@ -1074,8 +1091,8 @@ the binding aggregate charge \(Nu_N\).}\label{jt:tab:club}
 
 \begin{remark}[Entry can raise the pricing error]\label{jt:rem:nonmonotone}
 In Table~\ref{jt:tab:club} the equilibrium error falls from \(N=1\) to \(N=2\)
-and rises thereafter, towards the unconditional variance \(V_0=2\) as \(N\)
-approaches \(\bar N\). Competition drives the trading gap \(g_N\) to its
+and rises thereafter, to \(1.7750\) at \(N=\bar N\); with one more insider no
+report is bought and the error is \(V_0=2\). Competition drives the trading gap \(g_N\) to its
 lower limit \(\kappa\), but it also erodes the rent that finances the
 report, and the club responds by buying less research. The same pattern
 appears for \(\chi=0.005\) (minimum at \(N=3\), \(\bar N=270\)) and
@@ -1139,17 +1156,17 @@ fundamental research are studied with other information structures by
 \citet{biaisfoucaultmoinas2015}, \citet{foucaulthombertrosu2016},
 \citet{dugastfoucault2018}, \citet{baldaufmollner2020} and
 \citet{huangyueshen2021}. None of these states a budget identity over
-adapted strategies or the superadditive floor of this chapter.
+adapted strategies or the superadditive floor of Theorem~\ref{jt:thm:joint}.
 Markets for non-rival information are studied by
 \citet{admatipfleiderer1986,admatipfleiderer1988} and \citet{veldkamp2006}.
 In \citet{admatipfleiderer1988} a monopolistic seller of information to
-traders in a static Kyle market sells to a single buyer, because
-competition among buyers would dissipate the rent. None of these papers
+risk-averse traders in a static Kyle market sells to a limited number of
+them, which depends on their risk aversion, because competition among
+buyers dissipates the rent. None of these papers
 treats a research club in a continuous-time market with a moving
-fundamental and rented capacity, and the finite bound on the number of
-active members in part~E of Theorem~\ref{jt:thm:joint} is, to our
-knowledge, not in them. A targeted search found no prior statement of
-parts~A to~E.
+fundamental and rented capacity, and we did not find in them the finite bound on the number of
+active members in part~E of Theorem~\ref{jt:thm:joint}. We are not aware of an earlier
+statement of parts~A to~E; the search was targeted and not exhaustive.
 \end{enumerate}
 
 \endgroup

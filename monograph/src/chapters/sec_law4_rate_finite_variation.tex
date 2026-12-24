@@ -1,0 +1,229 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\veG}{}\renewcommand{\veG}{\mathcal G}
+\providecommand{\veF}{}\renewcommand{\veF}{\mathcal F}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\providecommand{\vfone}{}\renewcommand{\vfone}{\mathbf 1}
+\section[Profit and error for orders of finite variation]{Profit forces pricing error also when orders have no rate}\label{vf:sec}
+
+\subsection{What is proved}
+
+With capacity on demand the charge is $\vk$ times the amount traded. The contract therefore admits orders that have no rate, for example trade only at the instants when the error touches the edge of a band. Such an order can be hidden so well that the flow is
+pure noise in law (Theorem~\ref{fv:thm:hide}). Can it also escape the bounds of Section~\ref{ve:sec}, which were proved for rates of finite energy? It cannot. Those proofs do not need a rate: they weigh the order by its amount and never use its square, except to know
+that some integrals are finite.
+\begin{enumerate}[label=(\alph*)]
+\item The explicit rate and its version for news with a variance only hold for continuous orders of finite variation, with the constants $131$, $38$, $16$ and $9$, also if the part of the order that the public can predict is singular in time (Theorem~\ref{vf:thm:main}).
+\item On a finite horizon the error term is of order $1/H$, uniformly over all profiles with a given initial error, and it is explicit.
+\item The constants $56$ and $18$ of Section~\ref{cr:sec}, the frontier near full profit and the cube-root law carry over as well (Theorem~\ref{vf:thm:sharp}, Corollary~\ref{vf:cor:cube}).
+\item If a jump of the order is paid at the price after the jump, jumps change nothing. If it is paid at the price before the jump, no such bound can hold (Proposition~\ref{vf:prop:jumps}).
+\end{enumerate}
+No smoothing of the order and no moment condition as in Theorem~\ref{fv:thm:close} is used.
+
+\subsection{Setting}
+
+The setting is that of Section~\ref{ve:sec} except for the order. $B$ is a $\veG$-Brownian motion, $\FQ_t\subset\veF_t\subset\veG_t$, $p=\E[\mu\mid\veF]$, $e=\mu-p$, and (N1), (N2) hold, with (N3) where it is said. We take right-continuous versions with left limits. The order $X$ is a continuous $\veG$-adapted process with $X_0=0$ and
+\begin{equation}\label{vf:eq:class}
+ \E\TV_H(X)<\infty,\qquad \E\int_0^H(|\mu|+|p|)\,d\TV(X)<\infty\qquad\text{for all }H,
+\end{equation}
+where $\TV$ is the total variation, and $Q=X+\sz B$. This contains Definition~\ref{fv:def:game}, and it contains the rates of Section~\ref{ve:sec}. Put
+\[
+ \Pi_H=\frac1H\,\E\Bigl[\int_0^He\,dX-\vk\TV_H(X)\Bigr],\qquad V_H=\frac1H\,\E\int_0^He^2dt,\qquad v_0=\E e_0^2<\infty .
+\]
+
+\emph{Condition \textup{(N1)}.} The filtration $\veG$ is everything the trader uses, private randomisation included, and $X$ must be adapted to it. It is not enough that $B$ is independent of the fundamental, or a Brownian motion for the public. In the game of Section~\ref{fv:sec} (N1) holds: $W$ and $B$ are independent $\veG$-Brownian motions, so their
+increments after $r$ are jointly independent of $\veG_r$, and adding the path of $\mu$ up to $t$ adds only increments of $W$. The order may react to past noise in any way.
+
+\emph{The innovation.} Let $X^p$ be the dual predictable projection of $X$ on $\veF$, that is, the $\veF$-predictable process of integrable variation with $\E\int\varphi\,dX=\E\int\varphi\,dX^p$ for all bounded $\veF$-predictable $\varphi$, and $Y=X-X^p$. We call $X$ centred if $X^p=0$.
+
+\begin{lemma}\label{vf:lem:innov}
+\begin{enumerate}[label=(\roman*)]
+\item $X^p$ is continuous, and $I=\sz^{-1}(Q-X^p)=B+\sz^{-1}Y$ is an $\veF$-Brownian motion, whether or not $X^p$ has a rate.
+\item $\E\int\varphi\,d\TV(X^p)\le\E\int\varphi\,d\TV(X)$ for every $\veF$-predictable $\varphi\ge0$. So with $h=\vk/2$, or $h=\vk$ if $X$ is centred, $h\,\E\int\varphi\,d\TV(Y)\le\vk\,\E\int\varphi\,d\TV(X)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) A predictable process of finite variation jumps only at predictable times, and at such a time $T$ its jump is $\E[\Delta X_T\mid\veF_{T-}]=0$. For bounded $\veF$-predictable $\varphi$, $\E\int\varphi\,d(Q-X^p)=\sz\E\int\varphi\,dB=0$. So $Q-X^p$ is a continuous
+$\veF$-martingale. Its bracket is that of $Q$, namely $\sz^2t$, since $X$ and $X^p$ are continuous and of finite variation. Use L\'evy's theorem.
+(ii) Write $X=X^+-X^-$ with increasing processes and $\TV(X)=X^++X^-$. Then $X^p=(X^+)^p-(X^-)^p$, so $d\TV(X^p)\le d(X^+)^p+d(X^-)^p=d\TV(X)^p$. The last claim follows from $\TV(Y)\le\TV(X)+\TV(X^p)$.
+\end{proof}
+
+\subsection{One block}
+
+Fix $s<t=s+\tau$. Let $\alpha_r=e^{-a(r-s)}$, $R=\alpha_t^{-1}\mu_t$, $\nu=R-p_s=e_s+\xi$ and $N_r=\E[\nu\mid\veF_r]$, as in Proposition~\ref{ve:prop:block}. By (N2) $\E[R\mid\veG_r]=\alpha_r^{-1}\mu_r$ and $N_r=\alpha_r^{-1}p_r-p_s$, so
+\begin{equation}\label{vf:eq:e}
+ \E[\alpha_r(\nu-N_r)\mid\veG_r]=e_r .
+\end{equation}
+
+\emph{Two truncations.} The square integrability of a rate made all integrals finite. In its place we cut twice. Let $\mathsf m_r=\E[|\mu_r|\mid\veF_r]$. It has left limits and is locally bounded, since $e^{ar}|\mu_r|$ is a submartingale. The public set
+\[
+ D_n=\{r\in(s,t]:\ \mathsf m_s\le n,\ \mathsf m_{r-}\le n\}
+\]
+is $\veF$-predictable and increases to $(s,t]$. Let $K_r=\E[|R|\mid\veG_r]$ and $\rho_j=\inf\{r\ge s:K_r>j\}$. This time is private, and $\rho_j>t$ for large $j$. Paths of $\mathsf m$, $K$ and $N$ have at most countably many jumps, which neither $X$ nor $X^p$ charges, so left limits may be used in all integrals.
+
+\begin{lemma}\label{vf:lem:trunc}
+\begin{enumerate}[label=(\roman*)]
+\item $\E\int_{D_n}|e|\,d\TV(X^p)\le2n\,\E\TV_t(X)$ and $\E\int_{D_n}e\,dX^p=0$. Hence $\E\int_{D_n}e\,dX=\E\int_{D_n}e\,dY$, and as $n\to\infty$ this tends to $\E\int_s^te\,dX$.
+\item $\E\int_{D_n\cap(s,\rho_j]}|\nu-N|\,d\TV(Y)<\infty$, and for bounded $\veF$-predictable $\varphi$
+\[
+ \E\int_{D_n\cap(s,\rho_j]}\varphi\,\alpha(\nu-N)\,dY=\E\int_{D_n\cap(s,\rho_j]}\varphi\,e\,dY\ \longrightarrow\ \E\int_{D_n}\varphi\,e\,dY\qquad(j\to\infty).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $X^p$ is adapted to $\veF$, so in integrals against it $|\mu|$ may be replaced by $\mathsf m$ and $\mu$ by $p$, first for $|\mu|$, then for $\mu$. As $|e|\le|\mu|+\mathsf m$, the first claim follows with Lemma~\ref{vf:lem:innov}(ii), and it makes the second legitimate. The limit is dominated by \eqref{vf:eq:class}.
+(ii) $Y$ is adapted to $\veG$, so in integrals against $\TV(Y)$ the variable $|R|$ may be replaced by $K$, which is at most $j$ on $(s,\rho_j]$ up to left limits. On $D_n$ $|\alpha_r^{-1}p_r|\le e^{a\tau}n$. So the integral of $|\nu-N|=|R-\alpha^{-1}p|$ is finite. Now \eqref{vf:eq:e} gives the equality, as the integrator and
+$(s,\rho_j]$ are $\veG$-adapted. The limit is dominated, since $\E\int_{D_n}|e|\,d\TV(Y)<\infty$ by (i) and \eqref{vf:eq:class}.
+\end{proof}
+
+The clause $D_n$ is needed because $\E\int|\mu|\,d\TV(X^p)$ may be infinite under \eqref{vf:eq:class}. The clause $\rho_j$ is needed because the conditional mean of the later value $|\mu_t|$ may fail to be integrable against $\TV(X)$, for news whose conditional variance is random.
+
+\begin{proposition}[one block, orders of finite variation]\label{vf:prop:block}
+Proposition~\ref{ve:prop:block} holds with the left side $\E[\int_s^te\,dX-\vk\int_s^td\TV(X)]$, with the same right side. So does the bound of Theorem~\ref{ob:thm:gen}(ii), for $e$, $\nu$, $N$ as here, $\varrho=0$ and $\vartheta=1$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1.} Let $w$, $m=h-w/2$, $G$ and the grid point $v$ be as in Proposition~\ref{ve:prop:block}. There $|\alpha_r(\nu-N_r)-G(\alpha_r(v-N_r))|\le h$ was shown for each $r$ and each outcome. Integrate this against $dY$ over $D_n\cap(s,\rho_j]$, and use
+Lemma~\ref{vf:lem:trunc}(ii) with $\varphi=1$:
+\begin{equation}\label{vf:eq:step1}
+ \E\int_{D_n\cap(s,\rho_j]}e\,dY\le h\,\E\int_{D_n}d\TV(Y)+\E\int_{D_n\cap(s,\rho_j]}G(\alpha(v-N))\,dY .
+\end{equation}
+
+\emph{Step 2.} For $i\in\mathbb Z$ let $Z_i(r)=\int_s^r\vfone_{D_n}G(\alpha(wi-N))\,dI$, and $\ell_i=\eta Z_i-\frac12\eta^2\langle Z_i\rangle$. The integrands are $\veF$-predictable and $I$ is an $\veF$-Brownian motion, so $\E e^{\ell_i(t)}\le1$. In the filtration
+$\veG_r\vee\sigma(\mu_t)$ we have $dI=dB+\sz^{-1}dY$, $B$ is a Brownian motion by (N1), $v$ is known at time $s$ and $\rho_j$ is a stopping time. The integrand is dominated by $|\nu-N|$, which is bounded in $L^2$. Hence
+\begin{equation}\label{vf:eq:id}
+ \sz\,\E Z_v(t\wedge\rho_j)=\E\int_{D_n\cap(s,\rho_j]}G(\alpha(v-N))\,dY .
+\end{equation}
+\emph{The private truncation can be removed}, because $\E\sup_r|Z_v(r)|<\infty$. Indeed $e^{\ell_i}$ is a positive supermartingale from one, so $\E\sup_re^{\ell_i(r)/2}\le2$. With weights $w_i=e^{-\beta_\theta-\theta i^2}$ and Jensen's inequality,
+$\frac12\E\sup_r\ell_v(r)\le\ln2+\E\ln(1/w_v)<\infty$, and $\eta\sup_rZ_v\le\sup_r\ell_v+\frac12\eta^2\langle Z_v\rangle$. The same holds for $-Z_v$. So the left side of \eqref{vf:eq:id} tends to $\sz\E Z_v(t)$.
+Let $j\to\infty$ in \eqref{vf:eq:step1}, and use Lemmas~\ref{vf:lem:trunc} and~\ref{vf:lem:innov}(ii):
+\[
+ \E\int_{D_n}e\,dX-\vk\,\E\int_{D_n}d\TV(X)\le\sz\,\E Z_v(t) .
+\]
+
+\emph{Step 3.} From here on the order does not occur. The bound of $\E Z_v$ in Step 3 of Proposition~\ref{ve:prop:block}, and in Steps 3 and 4 of Theorem~\ref{ob:thm:gen}, uses only $\E e^{\ell_i}\le1$, the variables $\nu$ and $N$, and that the integrand is at most $(|\nu-N|-h+w)^+$. The factor $\vfone_{D_n}$ only lowers it. The bounds do not contain $n$. Let $n\to\infty$.
+\end{proof}
+
+\begin{lemma}[budget]\label{vf:lem:budget}
+There is an $\veF$-predictable $g$ with $\E\int_0^H\varphi e\,dX=\E\int_0^H\varphi g\,dt$ for all bounded $\veF$-predictable $\varphi$, although $X$ need not have a rate, and
+\[
+ \sz^{-2}\,\E\int_0^Hg^2dt\le\Sigma H-2aHV_H-\E e_H^2+v_0,\qquad
+ \E\int_s^te\,dX\le\sz\sqrt{\tau(\E e_s^2+s_\tau^2)} .
+\]
+In particular $\Pi_H\le\cz\bigl(1+v_0/(\Sigma H)\bigr)^{1/2}\le\cz+\sz v_0/(2\sqrt\Sigma\,H)$.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi$ be bounded and $\veF$-predictable. We claim
+\begin{equation}\label{vf:eq:cov}
+ \sz\,\E\Bigl[R\int_{D_n}\varphi\alpha\,dI\Bigr]=\E\int_{D_n}\varphi\,e\,dX .
+\end{equation}
+Up to $\rho_j$ replace $\sz dI$ by $dY+\sz dB$. The part with $B$ has mean zero by (N1), as $R$ is known at time $s$ in the larger filtration. In the part with $Y$ write $\alpha R=\alpha(\nu-N)+p$. The first term gives $\E\int_{D_n\cap(s,\rho_j]}\varphi e\,dY$ by Lemma~\ref{vf:lem:trunc}(ii). The second,
+$\E\int_{D_n\cap(s,\rho_j]}\varphi p\,dY$, has a bounded integrand and tends to $\E\int_{D_n}\varphi p\,dY=0$. The left side converges in $L^1$, because $R$ and $\sup_r|\int_s^r\varphi\alpha\vfone_{D_n}dI|$ are square integrable. This and Lemma~\ref{vf:lem:trunc}(i) prove \eqref{vf:eq:cov}.
+
+For the second bound take $\varphi=1$ and replace $R$ by $\nu$, which changes nothing since $p_s$ is known in $\veF_s$. Then use the Cauchy--Schwarz inequality, $\E\nu^2\le\E e_s^2+s_\tau^2$ and $\alpha\le1$, and let $n\to\infty$. For the first take $s=0$, $t=H$, and let
+$P_r=e^{ar}p_r$, a square integrable $\veF$-martingale, have the integrand $\kappa$ in its projection on $I$. As $R=e^{aH}\mu_H$, the left side of \eqref{vf:eq:cov} is $\sz\E\int_{D_n}\varphi\alpha\kappa\,dr$. So $g=\sz e^{-ar}\kappa$ has the first property on $D_n$. The second moment of $g$ is bounded as in Lemma~\ref{ve:lem:budget}, from
+$\E P_r^2-\E P_q^2\ge\E\int_q^r\kappa^2$ and (N2). So $n\to\infty$ is allowed. The last claim is the Cauchy--Schwarz inequality.
+\end{proof}
+
+\subsection{The bounds}
+
+\begin{theorem}[orders of finite variation]\label{vf:thm:main}
+Let $X$ be a continuous order with \eqref{vf:eq:class}, let $a\ge0$, $4ak\le\Sigma$, $v_0<\infty$, and let $L_H=\ln(\mathrm e+k/V_H)$. If $V_H=0$ then $\Pi_H\le0$. Otherwise the following holds for every $H>0$.
+\begin{enumerate}[label=(\roman*)]
+\item Under \textup{(N1)} to \textup{(N3)}, with $C_*=131$, and $C_*=38$ if $X$ is centred,
+\[
+ \Pi_H\le C_*\frac{\cz}k\,V_H\max\Bigl\{L_H,\frac{13}2\Bigr\}+\frac{\sz}H\sqrt{\frac{k(v_0+k)}{104\,\Sigma}} .
+\]
+\item Under \textup{(N1)} and \textup{(N2)}, with $C_{**}=16$, and $C_{**}=9$ if $X$ is centred,
+\[
+ \Pi_H\le C_{**}\,\cz\sqrt{\frac{V_HL_H}k}+\frac{\sz}H\Bigl(\frac{v_0}{2\sqrt\Sigma}+\sqrt{\frac{k(v_0+k)}{81\,\Sigma}}\Bigr) .
+\]
+\end{enumerate}
+More generally, in (i) for every $L\ge\max\{L_H,\frac{13}2\}$
+\[
+ \Pi_H\le C_*\frac{\cz}k\,V_HL+\frac{\sz}H\sqrt{\frac{k(v_0+k)}{16\,\Sigma L}} .
+\]
+The last terms depend on the profile only through $v_0$. With $V=\liminf_HV_H$ and $\Pi=\liminf_H\Pi_H$ the statements of Theorem~\ref{ve:thm:sub}(ii) and the bounds and the floor of Theorem~\ref{ve:thm:var} hold with the same constants.
+\end{theorem}
+
+\emph{In plain words.} Trading without a rate, for instance only at the edges of a band, can make the order flow look like pure noise. It still earns no profit without leaving the price wrong. The bounds for orders with a rate hold with the same constants, because their proof weighs each order by its size and never needs a speed. The theorem needs a continuous order whose total variation has a finite mean, and a Bayesian price. It does not cover jumps paid at the old price, and it does not show that an equilibrium exists.
+
+\begin{proof}
+If $V_H=0$ then $e_t=0$ for almost all $t$, hence for all $t<H$ by right-continuity, and $\int e\,dX=0$. Let $V_H>0$. By Proposition~\ref{vf:prop:block} and Lemma~\ref{vf:lem:budget} the inequality \eqref{ve:eq:master} holds: Lemma~\ref{ve:lem:news} and the average over the cuts do not contain the order. (i) is then the computation in
+Theorem~\ref{ve:thm:sub}(i), for every $L$ as stated. The first display is the case $L=\max\{L_H,\frac{13}2\}$, with $16L\ge104$.
+
+(ii) If $C_{**}^2V_HL_H\ge k$, the first term is at least $\cz$, and Lemma~\ref{vf:lem:budget} suffices. Otherwise $V_H\le k/C_{**}^2\le k/81$, and the choices in the proof of Theorem~\ref{ve:thm:var}, with $s_\tau^2=V_H$, bound the first term of \eqref{ve:eq:master} by $C_{**}\cz(V_HL_H/k)^{1/2}$. In the last term
+$\tau\le s_\tau^2/\Sigma\le k/(81\Sigma)$ and $s_\tau^2\le k$.
+
+For the long run let $H\to\infty$ along a sequence with $V_H\to V$. In (i) the maximum is removed as in Theorem~\ref{ve:thm:sub}(ii), which uses only $\Pi\le\cz$ and the bound for finite $H$.
+\end{proof}
+
+\begin{theorem}[the sharper constants and the frontier]\label{vf:thm:sharp}
+Assume \textup{(N1)} to \textup{(N3)} and $4ak\le\Sigma$. For orders as in Theorem~\ref{vf:thm:main}, Proposition~\ref{cr:prop:C} and Theorem~\ref{cr:thm:front} hold with the same constants. In particular $C_*=56$, and $C_*=18$ if $X$ is centred, and for every $H$ with $V_H>0$
+\[
+ \Pi_H\le C_*\frac{\cz}k\,V_H\max\Bigl\{L_H,\frac{11}2\Bigr\}+\frac{\sz}H\sqrt{\frac{k(v_0+k)}{100\,\Sigma}} .
+\]
+\end{theorem}
+
+\begin{proof}
+The proof of Proposition~\ref{cr:prop:C} starts from the block bound of Theorem~\ref{ob:thm:gen}(ii), which holds by Proposition~\ref{vf:prop:block}, and from Lemma~\ref{ve:lem:budget}, whose place Lemma~\ref{vf:lem:budget} takes. After that the order does not occur. For finite $H$ there is the additional last term of \eqref{ve:eq:master}. With the parameters there $s_\tau^2\le0.0576\,k/6.2<k/100$, in the general case even less, and
+$\tau\le s_\tau^2/\Sigma$. In Theorem~\ref{cr:thm:front} replace $\E|x|$ by the mean variation per unit of time. The same order is judged at a higher charge, which again needs no rate.
+\end{proof}
+
+\begin{corollary}[the cube-root law in the wider class]\label{vf:cor:cube}
+Let $\mu$ be the Ornstein--Uhlenbeck process, $a>0$, $\mu_0\sim N(0,V_0)$, $V_0=\Sigma/(2a)$, and $k\le V_0/15$. Every equilibrium in the sense of Definition~\ref{fv:def:game} satisfies the inequalities of Theorem~\ref{cr:thm:cube} with the same constants. Whether there is such an equilibrium is open.
+\end{corollary}
+
+\begin{proof}
+The strategy of Theorem~\ref{sr:thm} has a bounded rate on $[0,H]$ and trades only where the price is below a level that is fixed in each block. So it is admitted as a deviation, and $\Pi\ge F_c(2k/\pi)$ by Corollary~\ref{sr:cor}(iii). The comparison there is with centred strategies that have rates. This is enough, because a lower bound on the best payoff in the wider class is all that is needed. (The strategy of Proposition~\ref{cr:prop:guard} also trades at large prices, where the integrability in
+Definition~\ref{fv:def:game} may fail.) The rest of the proof of Theorem~\ref{cr:thm:cube} uses Lemma~\ref{vf:lem:budget} and Theorem~\ref{vf:thm:sharp}.
+\end{proof}
+
+\subsection{Jumps}
+
+\begin{proposition}[orders that jump]\label{vf:prop:jumps}
+Let $X$ be right-continuous with left limits, adapted to $\veG$, with \eqref{vf:eq:class}. A first block trade is allowed: $X_{0-}=0$, the jump $X_0$ counts in $\TV_H(X)$ and in the revenue, and $v_0=\E e_0^2$ is the error after it.
+\begin{enumerate}[label=(\roman*)]
+\item If a jump is paid at the price after it, so that the revenue is $\E\int(\mu_t-p_t)\,dX_t$ with $p_t=\E[\mu_t\mid\veF_t]$, Theorems~\ref{vf:thm:main} and~\ref{vf:thm:sharp} hold. The constants for centred orders hold if the continuous part of $X$ is centred.
+\item If a jump is paid at the price $p_{t-}$ before it, $\Pi_H$ is not bounded by any function of $V_H$ and the parameters.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The jumps of $X$ are the jumps of $Q$. So $X^d=\sum\Delta X$, which includes $X_0$, is adapted to $\veF$, and with $X^c=X-X^d$ the process $X^c+\sz B=Q-X^d$ is too. The public thus sees the flow of the continuous order $X^c$ and possibly more, as Section~\ref{ve:sec} allows. The price and the error are the same. As $X^d$ is $\veF$-adapted,
+$\E\int e\,dX^d=0$: the public knows the jump when it is paid. The charge on $X$ is at least that on $X^c$. Apply the theorems to $X^c$.
+(ii) Let the only trade be a jump of size $n\operatorname{sign}(e_{r-})\vfone\{|e_{r-}|>\vk\}$ at a fixed time $r<H$. It earns $n\,\E(|e_{r-}|-\vk)^+$, which is unbounded in $n$ if $\Pp(|e_{r-}|>\vk)>0$. For every $n>0$ the public sees whether there is a jump, and its sign, so the error does not depend on $n$. For Gaussian news and $r>0$ the condition holds for all parameters.
+\end{proof}
+
+\subsection{The hidden order}
+
+The order of Theorem~\ref{fv:thm:hide} is centred, continuous and singular in time. The market sees pure noise. Still its profit and its error obey the bounds:
+\begin{equation}\label{vf:eq:hide}
+ \Pi=\cz\Bigl(1-\frac{\vk}{\mathsf L}\Bigr),\qquad V=\frac{\mathsf L^2}3,\qquad\text{so}\qquad V=\frac{2k}{3(1-\varpi)^2},\quad\varpi=\frac\Pi\cz ,
+\end{equation}
+where $\mathsf L$ is the half-width of the band. The frontier of Theorem~\ref{vf:thm:sharp} asks for $V\ge1.82\cdot10^{-3}\,k(1-\varpi)^{-2}$ when $\varpi\ge0.4$. The hidden order has the same dependence on $\varpi$ with the factor $\frac23$, and the linear rule has $\frac4\pi$. So hiding halves the error at a given profit, roughly, and does not remove it.
+Since the law of the flow is not changed at all, no bound that measures how much the flow departs from noise could show this. The information in the flow about the path of the fundamental is infinite here (Theorem~\ref{fv:thm:info}), so a bound that charges for it says nothing. The proof above uses neither.
+It asks what public martingales can earn when one of them is picked with private knowledge of a single number, the value $\mu_t$ at the end of a block, rounded to a grid.
+
+\emph{Best constant.} In the wider class
+\[
+ \frac{k\,\Pi}{\cz V\ln(\mathrm e+k/V)}=0.183\ldots\qquad\text{for the hidden order with }\mathsf L=1.57\,\vk,\ V=1.643\ldots\,k .
+\]
+So the best constant in Theorem~\ref{vf:thm:sharp} is at least $0.183$ there, against $0.104$ from the linear rule. For centred orders $18$ is at most about $98$ times too large, and in general $56$ is at most about $305$ times too large. For $a=0$ we have not shown that rates of finite energy come close to $0.183$.
+
+\subsection{What is not covered}
+
+Proposition~\ref{ve:prop:semi}, on news whose volatility reacts to the noise, rests on Section~\ref{vc:sec} and is not extended here. Neither are the statements on several traders and several assets. Under a ceiling on the rate the wider class is not admitted, so there is nothing to extend. Theorem~\ref{vf:thm:main} is a statement about profiles with a Bayesian
+price. It does not say that an equilibrium exists.
+
+\begin{numresult}\label{vf:num}
+Floating point, with a discretised reflection, for the hidden order plus a singular public order, $0.3$ times the running maximum of the innovation. The accompanying program compares the two sides of \eqref{vf:eq:id} and of the block bound, and tests $\E\int e\,dX^p=0$. All these quantities have a discretisation error of the order of the square root of the step. For $\E\int e\,dX^p$ the extrapolation to step zero agrees with zero. The two sides of \eqref{vf:eq:id} share their error: in this scheme they differ by a sum against the noise with mean zero, so their agreement does not test the passage to the limit. The program also evaluates the ratio $0.183$ in interval arithmetic. The simulation is no certificate.
+\end{numresult}
+\par\endgroup

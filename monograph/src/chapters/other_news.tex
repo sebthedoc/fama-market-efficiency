@@ -1,0 +1,121 @@
+% ===== module jo: news beyond Levy processes (follows module jl) =====
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\jlw}{}\renewcommand{\jlw}{\mathsf w}
+\section[Other news]{Beyond L\'evy news: random jumps, and volatility that varies}\label{jo:sec}
+
+Theorem~\ref{jl:thm:main} is about news with independent increments. This section treats two other kinds: jumps whose rate and size are random or depend on the state, and continuous news whose volatility varies. The first behaves as before. The second shows that jumps are not the only reason for prices to stay wrong: it is enough that the pace of the news varies fast compared with the rate at which news loses its value. Whether this is also necessary is open.
+
+Throughout $d\mu=-a\mu\,dt+dL$, $a\ge0$, $\E\mu_0^2<\infty$, $L$ is a square integrable $\mathcal G$-martingale, and (N1) and (N2) of Section~\ref{ve:sec} hold. The charge, the game and the notation $\mathcal I$, $\tau_a$ and $\mathfrak F_{\rm cen}(k)$ are those of Section~\ref{jl:sec}. The price rules of equilibria are assumed to be square integrable on Brownian paths, so that a centred order earns its surplus against them.
+
+\subsection{Trading on the last block, for any martingale news}
+
+\begin{lemma}\label{jo:lem:block}
+Let $\zeta_i=\mu_{i\tau}-e^{-a\tau}\mu_{(i-1)\tau}$, and let $Z_i\sim N(0,\tau)$ be $\mathcal G_{i\tau}$-measurable and independent of $\mathcal G_{(i-1)\tau}\vee\sigma(B_u:u\le i\tau)$. This holds if $Z_i$ is a function of the path of $\mu$ up to $i\tau$, of $\mathcal G_{(i-1)\tau}$ and of fresh private randomisation, and is $N(0,\tau)$ given $\mathcal G_{(i-1)\tau}$. In block $i\ge1$, which is $[i\tau,(i+1)\tau]$, let the trader follow \eqref{jl:eq:bridge} with $Z=Z_i$. Then the flow is $\sz$ times a Brownian motion, the order is centred, and
+\[
+ \mathfrak F_{\rm cen}(k)\ \ge\ \sz\,\frac{1-e^{-a\tau}}{a\tau^2}\ \liminf_{n\to\infty}\frac1n\sum_{i=1}^n\E[\zeta_iZ_i]-2\sz\vk\sqrt{\frac2{\pi\tau}} .
+\]
+\end{lemma}
+\begin{proof}
+$Z_i$ is independent of $\mathcal G_{(i-1)\tau}$, which contains $Z_{i-1},Z_{i-2},\dots$. So the $Z_i$ are independent, and $Z_i$ is independent of the flow up to $i\tau$ and, by (N1), of the later noise. Hence the flow in each block is a Brownian motion that is independent of the flow before, and the order is centred, as in Proposition~\ref{jl:prop:low}. In block $i$ the fundamental is $e^{-ar}(\zeta_i+e^{-a\tau}\mu_{(i-1)\tau})$ plus later news. The later news has mean zero given $\mathcal G_{i\tau}$ and the noise. The order in block $i$ is a function of $Z_i$ and the noise of the block, so it is independent of $\mu_{(i-1)\tau}$ and has mean zero. The rest is the computation there. As there, the trade is first stopped at $\tau-\epsilon$ in every block, so that the rates are square integrable, and $\epsilon\to0$ at the end.
+\end{proof}
+
+\subsection{Jumps with a random rate or size}
+
+\begin{theorem}\label{jo:thm:jumps}
+Let $L=\sqrt{\Sigma_c}\,W+J$, where $W$ is a $\mathcal G$-Brownian motion and $J$ a purely discontinuous martingale whose jumps have the predictable intensity $K_t(dx)\,dt$. Assume
+\begin{enumerate}[label=(\roman*)]
+\item $\int x^2K_t(dx)\le\Sigma_J$, $K_t(\{|x|>\eta\})\le\bar K_\eta<\infty$, and $\sup_{t,\omega}\int_{|x|\le\eta}x^2K_t(dx)\to0$ as $\eta\to0$;
+\item for some $\delta>0$ and one of the two signs, $\liminf_HH^{-1}\E\int_0^HK_t(\{\pm x>2\delta\})\,dt>0$.
+\end{enumerate}
+Then there are $k_0>0$ and $\underline V>0$, which do not depend on $\sz$, such that $\liminf_HV_H\ge\underline V$ in every equilibrium with $k\le k_0$ whose price rule is square integrable on Brownian paths.
+\end{theorem}
+
+\emph{In plain words.} The rate and size of jumps may depend on the past. If jumps of one sign and at least a certain size keep arriving on average, and small jumps carry little variance, the error of every equilibrium with a square integrable price rule stays above a positive number at small charges. The reason is as before: an accurate price leaves only the continuous part of the news to earn on, and waiting earns more. It gives no formula for the floor and no existence.
+
+The rate may depend on the state, on the past of the news, or on another process that is independent of the noise, and so may the sizes. It may not depend on the order flow: this would violate (N1). Irreducible finite chains with at least two states are included, with $\Sigma_c=0$, if $e^{at}\mu_t$ is a martingale, in particular the two states of Section~\ref{dq:sec}.
+
+\begin{proof}
+\emph{Above.} Proposition~\ref{jl:prop:up} uses only that the news of a block is $\xi^c+\xi^J$ with $\E(\xi^c)^2=s_c^2$, orthogonal to $e_s$, and $r(\tau)=o(\sqrt\tau)$ uniformly in $s$. For the last point let $\eta>0$. The compensated jumps of size at most $\eta$ have an $L^2$ norm $o_\eta(1)\sqrt\tau$. The sum of the larger ones has an $L^2$ norm $O(\sqrt\tau)$ and vanishes outside an event of probability at most $C\bar K_\eta\tau$, so by H\"older's inequality its $L^{4/3}$ norm is $O(\tau^{3/4})$; its compensator is $O(\tau)$.
+
+\emph{Below.} Let the sign in (ii) be positive. Let $Z_i$ be coupled increasingly with $\zeta_i$ under the conditional law given $\mathcal G_{(i-1)\tau}$. This is admissible in Lemma~\ref{jo:lem:block}. We bound $\E[\zeta_iZ_i]/\sqrt\tau=\E[X G]$, $X=\zeta_i/\sqrt\tau$, $G=Z_i/\sqrt\tau$, from below. Write $\zeta_i=\sqrt\tau\,\sigma_\tau G'+Y$ with $G'\sim N(0,1)$ from $W$, $\sigma_\tau^2=\Sigma_c\tau_a/\tau$, and $Y$ from $J$. Now $G'$ and $Y$ may be dependent, because the rate of the jumps may depend on $W$. But $Y$ comes from a purely discontinuous martingale and a bounded function of $G'$ is a stochastic integral with respect to $W$. The two are orthogonal, given $\mathcal G_{(i-1)\tau}$: for bounded $f$
+\begin{equation}\label{jo:eq:orth}
+ \E[Y f(G')\mid\mathcal G_{(i-1)\tau}]=0 .
+\end{equation}
+Let $M$ be the number of jumps larger than $2\delta$ in the block before, $[(i-1)\tau,i\tau]$, and $A=\{M\ge1\}$. Then $\Pp(A\mid\mathcal G_{(i-1)\tau})\le C\tau$. As in Lemma~\ref{jl:lem:gain}, for $|z|\le1$ let $E=\{G'>b\}$ off $A$ and $E=\{G'>b-1\}$ on $A$, where $b\ge z$ is $\mathcal G_{(i-1)\tau}$-measurable and makes the conditional probability of $E$ equal to that of $\{G>z\}$. Then $0\le b-z\le C\tau$, and
+\[
+ \E[G';E]\ge\phi(b)-(|b|+1)\Pp(A)\ge\phi(z)-C\tau,\qquad
+ \E[Y;E]=\E[Y;A\cap H_b],\quad H_b=\{b-1<G'\le b\},
+\]
+where conditional means are meant, and \eqref{jo:eq:orth} was used for $\{G'>b\}$. For $|z|>1$ take $E=\{G'>z\}$. By \eqref{jl:eq:w} it remains to bound the last mean from below.
+
+Let $Y=Y_1+Y_2$, where $Y_1\ge\frac32\delta M$ is the sum of the jumps larger than $2\delta$, with their weights, and $Y_2$ is the rest with all compensators. The martingale part $Y_2'$ of the rest has no common jumps with $M$. By It\^o's formula for $(Y_2')^2M$ its mean is $O(\tau^2)$. So $\E[|Y_2|;A]\le(\E[(Y_2')^2M]\,\Pp(A))^{1/2}+C\tau\,\Pp(A)=O(\tau^{3/2})$. Next, $\mathbf 1_{H_b}$ has the continuous martingale $m_r=\Pp(H_b\mid\mathcal G_r)$, a function of $r$ and the path of $W$ in the block, which is orthogonal to the jumps. Hence
+\[
+ \E[M;H_b]=\E\int m_rK_r(\{x>2\delta\})\,dr\ \ge\ \epsilon\,\Bigl(\E\int K_r(\{x>2\delta\})\,dr-\bar K_{2\delta}\int\Pp(m_r<\epsilon)\,dr\Bigr).
+\]
+Here $m_r$ is close to $0$ or $1$ near the end of the block, but at each fixed fraction $u<1$ of the block it is positive, with a bound from below that is uniform for $b\in[-1,2]$, small $\tau$ and $W$ in a compact set. So $\frac1\tau\int\Pp(m_r<\epsilon)\,dr$ tends to zero with $\epsilon$ by dominated convergence, uniformly in $\tau$ and $b$. Fix $\epsilon$ so small that the last term is at most half of the lower limit in (ii), times $\tau$.
+
+Collect the terms, integrate over $|z|\le1$, divide $Y$ by $\sqrt\tau$, and take the mean over the blocks. For small $\tau$ the mean of $\E[\zeta_iZ_i]/\tau$ is in the lower limit at least $\sqrt{\Sigma_c}+c\sqrt\tau-C\tau$, with $c>0$. The factor $(1-e^{-a\tau})/(a\tau)$ costs $O(\tau)$. So $\mathfrak F_{\rm cen}(0)>\sz\sqrt{\Sigma_c}$, with a gap that is a multiple of $\sz$, and the proof of Theorem~\ref{jl:thm:main} applies.
+\end{proof}
+
+\subsection{Continuous news with varying volatility}
+
+Let now $dL=\vartheta_t\,dW$ with $0\le\vartheta\le\bar\vartheta$, where $\vartheta$ is a stationary process independent of $W$, and $(\vartheta,W)$ is independent of $B$ and of private randomisation in the sense of (N1). Assume that $\omega(h)=\sup_{|s-t|\le h}\E|\vartheta_s^2-\vartheta_t^2|$ tends to zero with $h$. The trader observes $\mu$ and therefore $\vartheta^2$. This contains volatilities that jump between a few levels.
+
+\begin{proposition}[an accurate price]\label{jo:prop:up}
+If a sequence of profiles has $V\to0$, then $\limsup\Pi\le\sz\,\E\vartheta_0$.
+\end{proposition}
+\begin{proof}
+An accurate price shows the volatility too. Let $\beta>0$ and divide $[s-h,s]$ into steps of length $\beta$. Let $T_s$ be the sum of the squared increments of $p$ over the steps, divided by $h$. It is $\FQ_s$-measurable. The same sum for $\mu$ differs from $\vartheta_s^2$ in mean by at most $\epsilon(h,\beta)=C(\sqrt{\beta/h}+h)+\omega(h)$. An increment of $\mu$ over a step has the norm $O(\sqrt\beta)$. So, on average over $s$,
+\[
+ \E|T_s-\vartheta_s^2|\le\epsilon(h,\beta)+C\bigl(\sqrt{V/\beta}+V/\beta\bigr).
+\]
+This tends to zero if $h\to0$, $\beta/h\to0$ and $V/\beta\to0$. Let $\hat\vartheta_s^2=\E[\vartheta_s^2\mid\FQ_s]$. As $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$,
+\begin{equation}\label{jo:eq:hat}
+ \E\hat\vartheta_s\le\E\sqrt{T_s}+\sqrt{\E|T_s-\vartheta_s^2|}\le\E\vartheta_s+2\sqrt{\E|T_s-\vartheta_s^2|} .
+\end{equation}
+Consider the block $[s,s+\tau]$ as in Proposition~\ref{jl:prop:up}. Given $\FQ_s$, $\mathcal I\sim N(0,\tau_a)$, so $\E[\xi\mathcal I\mid\FQ_s]\le\sqrt{\tau_a}\,(\E[\xi^2\mid\FQ_s])^{1/2}$, and
+$\E[\xi^2\mid\FQ_s]\le e^{2a\tau}\bigl(\tau\hat\vartheta_s^2+\int_0^\tau\E[|\vartheta_{s+r}^2-\vartheta_s^2|\mid\FQ_s]dr\bigr)$. Hence $\E[\xi\mathcal I]\le e^{a\tau}\tau\,(\E\hat\vartheta_s+\sqrt{\omega(\tau)})$, while $\E[e_s\mathcal I]\le\sqrt{\tau\,\E e_s^2}$. Divide by $\tau$, average over $s$, and let $\tau\to0$ with $V/\tau\to0$.
+\end{proof}
+
+\begin{theorem}[when waiting pays]\label{jo:thm:vol}
+Let
+\[
+ \mathsf g_\vartheta(\tau)=\frac{1-e^{-a\tau}}{a\tau}\;\E\Bigl(\frac1\tau\int_0^\tau\vartheta_u^2e^{-2a(\tau-u)}du\Bigr)^{1/2}.
+\]
+If $\mathsf g_\vartheta(\tau)>\E\vartheta_0$ for some $\tau>0$, there are $k_0>0$ and $\underline V>0$, independent of $\sz$, with $\liminf_HV_H\ge\underline V$ in every equilibrium with $k\le k_0$ whose price rule is square integrable on Brownian paths. The condition holds in the following cases.
+\begin{enumerate}[label=(\roman*)]
+\item $a=0$, and $\vartheta$ is not constant in time.
+\item $\E\bigl(\frac1\tau\int_0^\tau\vartheta^2\bigr)^{1/2}-\E\vartheta_0\ge c\,\tau^\beta$ for small $\tau$, with $c>0$ and $\beta<1$, as for a rough volatility.
+\item The volatility switches between two levels $\vartheta_1\ne\vartheta_2$ at the rate $\rho$ each way, and $\rho>\rho_*\,a$, with
+\[
+ \rho_*=\frac{\vartheta_1+\vartheta_2}{2\Delta},\qquad\Delta=\int_0^1\sqrt{u\vartheta_1^2+(1-u)\vartheta_2^2}\,du-\frac{\vartheta_1+\vartheta_2}2>0 .
+\]
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} The news is continuous, but it is lively at some times and quiet at others, and the trader sees which. The noise in the flow does not change, so in a lively time she cannot hide all she knows, and in a quiet time she has room to spare. If she waits for a block of time and releases its news evenly, she uses this room. Waiting has a price when the value returns to its mean, since old news fades. If waiting still pays, the error of every equilibrium covered stays above a positive number at all small charges. The theorem gives cases in which it pays. It does not say what happens if waiting does not pay, or how large the error is.
+
+The proof gives no number for $\underline V$.
+\begin{proof}
+The trader observes $\vartheta$. Given its path, $\zeta_i$ is normal with mean zero and variance $S_i=\int\vartheta_u^2e^{-2a(i\tau-u)}du$ over the block before. So $Z_i=\sqrt\tau\,\zeta_i/\sqrt{S_i}$, with an independent normal variable where $S_i=0$, is $N(0,\tau)$ and independent of $\mathcal G_{(i-1)\tau}$, of $\vartheta$ and of $B$. It is admissible in Lemma~\ref{jo:lem:block}, with $\E[\zeta_iZ_i]=\sqrt\tau\,\E\sqrt{S_i}$. Hence $\mathfrak F_{\rm cen}(k)\ge\sz(\mathsf g_\vartheta(\tau)-2\vk\sqrt{2/(\pi\tau)})$. If the first claim failed, there would be charges $k_n\to0$ and equilibria with $V^{(n)}\to0$ and $\liminf\Pi^{(n)}\ge\sz\mathsf g_\vartheta(\tau)>\sz\E\vartheta_0$, against Proposition~\ref{jo:prop:up}. All bounds there are multiples of $\sz$.
+
+(i) For $a=0$, $\bigl(\frac1\tau\int_0^\tau\vartheta^2\bigr)^{1/2}\ge\frac1\tau\int_0^\tau\vartheta$, and equality for every $\tau$ would make $\vartheta$ constant in time. (ii) For small $\tau$ the factors with $a$ change $\mathsf g_\vartheta$ by $O(\tau)$. (iii) The volatility switches once in the block with probability $\rho\tau+O(\tau^2)$, at a uniform time, and the mean of $\vartheta$ over the block is then $\frac12(\vartheta_1+\vartheta_2)$ on average. So $\E(\frac1\tau\int\vartheta^2)^{1/2}=\E\vartheta_0+\rho\Delta\tau+O(\tau^2)$. The variance is discounted by $1-a\tau+O(\tau^2)$, and the first factor is $1-\frac12a\tau+O(\tau^2)$. So $\mathsf g_\vartheta(\tau)=\E\vartheta_0+\tau(\rho\Delta-a\,\E\vartheta_0)+O(\tau^2)$. The strict concavity of the root in the mixture gives $\Delta>0$.
+\end{proof}
+
+\begin{remark}\label{jo:rem:vol}
+(i) \emph{What it means.} With a varying volatility the flow, whose capacity is constant, is too small in busy times and too large in quiet ones. A trader who may wait carries news from busy to quiet times. An accurate price does not let her. If $a>0$, news loses value while it waits, and the strategy used here gains only if the pace varies fast enough. A jump is the extreme case: all the news of a moment arrives at once.
+
+(ii) \emph{Diffusive volatility.} If $\vartheta^2$ is a diffusion with $d\langle\vartheta^2\rangle=b_t^2dt$ and $\vartheta$ is bounded away from zero, a formal expansion gives $\mathsf g_\vartheta(\tau)-\E\vartheta_0\approx\tau\bigl(\frac1{48}\E[b^2\vartheta^{-3}]-a\,\E\vartheta_0\bigr)$. So the same alternative appears.
+
+(iii) \emph{What is not shown.} The threshold in (iii) of the theorem belongs to one strategy and is not sharp. If the condition fails for all $\tau$ we do not know whether the error vanishes with the charge. The volatility was assumed independent of $W$.
+\end{remark}
+
+\begin{numresult}\label{jo:num:vol}
+Monte Carlo, floating point, $a=0$. For levels $0.5$ and $1.5$, $\Delta=0.0833$ and $\rho_*=12.0$. With $\rho=1$ the gain divided by $\tau$ is $0.079$ at $\tau=0.1$ and $0.069$ at $\tau=0.4$. For $\ln\vartheta$ an Ornstein--Uhlenbeck process the formula of the remark gives $0.062$ and the simulation $0.061$ at $\tau=0.05$. For a rough $\ln\vartheta$ with exponent $0.1$ the gain grows like $\tau^{0.21}$, against $\tau^{0.2}$ expected. The last two examples are not bounded, so the theorem applies to them only after a truncation at a high level. For $a=1$ and the levels $0.5$ and $1.5$ a second program gives $\mathsf g_\vartheta-\E\vartheta_0=0.0053$ (standard error $0.0003$) for $\rho=18$, $\tau=0.02$, and $-0.0065$ $(0.0003)$ for $\rho=11$, $\tau=0.03$. Just above the threshold only short blocks gain, and the gain is small.
+\end{numresult}
+\par\endgroup

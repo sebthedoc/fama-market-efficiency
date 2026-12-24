@@ -1,0 +1,1473 @@
+\section{Claims ledger}\label{front:ledger}
+% ======================================================================
+
+Tables~\ref{front:tab:ledgerA}--\ref{front:tab:ledgerO} list the principal claims. Each row gives the statement with the conditions under
+which it holds, the evidence class, and what is not claimed or remains
+open. Scope conditions are part of the statement: a row read without its
+conditions is not a claim of this monograph.
+Tables~\ref{front:tab:ledgerH} to~\ref{front:tab:ledgerL} are arranged by the edition
+that added the results. Where a later table settles a question of an earlier one, the
+later table governs.
+
+{\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{0.11\linewidth}p{0.40\linewidth}p{0.09\linewidth}p{0.31\linewidth}@{}}
+\caption{Claims ledger, Laws I--IV.}\label{front:tab:ledgerA}\\
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \tabularnewline
+\midrule
+\endfirsthead
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \tabularnewline
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\FrontCell Law I\\ Theorem M &
+\FrontCell Inequality \eqref{front:eq:lawI} under (IV), (TV), (SF), (IR)
+when buyers hold date-by-date purchase rights. If quitting forfeits
+later access, only the integrated form
+$\operatorname{E}\int_0^H T^I_t|\delta_t|^2\,dt\ge
+2\operatorname{E}\int_0^H C_t\,dt$ holds. Writing $T^I_t V_t\ge 2C_t$
+requires $\mathcal{F}^{\mathrm{pub}}_t$-measurable $T^I_t$ and $C_t$. &
+\FrontCell A; algebraic core L &
+\FrontCell The CARA-normal exponential equality case is due to
+Grossman--Stiglitz and G\^{a}rleanu--Pedersen. The power-utility (CRRA)
+divergence bound in incomplete markets is one-sided.
+The joint risk and liquidity form is proved given both capacity
+premises. The CRRA--R\'enyi--Sibson duality and horse-betting identity are
+due to \citet{gollruschendorf2001}, \citet{amendingerbechererschweizer2003}
+and \citet{bleulerlapidothpfister2020}. \tabularnewline
+\addlinespace[2pt]
+\FrontCell Law II\\ Theorem MU &
+\FrontCell Bound \eqref{front:eq:lawII} in the Gaussian scope under the
+independence premise. Rates: $1/T$ under flow clearing, $1/T^2$ under
+stock clearing. The flow bound uses the uniform capacity bound $\bar Q$;
+the second moment $\operatorname{E}[T^2]$ may replace it only when $T$ is
+deterministic or $\operatorname{Cov}(T^2,|\delta|^2)\le 0$. Limiting
+forms hold along one minimising sequence of horizons. &
+\FrontCell A; algebraic core L &
+\FrontCell The Gaussian trace identity is Mitter--Newton \citeyearpar{mitternewton2005}
+with Cauchy--Schwarz, the scalar floor is the causal rate-distortion bound
+of \citet{gorbunovpinsker1974}, and the matrix programme for linear
+Gaussian sensors is that of
+\citet{tanakaskoglundugrinovskii2017}; none is claimed. That no other
+causal scheme does better, which those authors conjecture, is proved in
+Corollary~\ref{cc:cor:conj}. On every finite interval the reduction to Gaussian
+reproductions is already Theorem~1 of \citet{gorbunovpinsker1974}, without
+stability of \(A\) or \(\Sigma\succ0\); the proof adds the passage to the
+stationary matrix programme. For stable \(A\) and \(\Sigma\succ0\) the result
+can also be assembled from \citet{tanakakimparrilomitter2017} and
+\citet[Lemma~5]{cuvelierogdentanaka2025}, and no priority is claimed in
+that case. What is added is the capacity bridge from trading behaviour to the
+information rate. \tabularnewline
+\addlinespace[2pt]
+\FrontCell Law III\\ Theorems E, J3, SL &
+\FrontCell Under observed entry with $\pi_2<k<\pi_1$: exactly one insider
+in every pure-strategy Nash and every sequential subgame-perfect
+equilibrium. Strict descent $\pi_{n+1}<\pi_n$ and
+$(n+1)\pi_{n+1}<n\pi_n$ for all $n\ge 1$, $\Delta>0$. Normalised
+aggregate profit is bounded by $C_2=1.8366090638$ for all $n\ge 2$;
+$\sup\pi_3/\pi_2=\sqrt{3/8}$. One-insider unresolved share
+$f_1\to\tfrac13$ as $\Delta\to 0$. &
+\FrontCell A; descent and $C_2$ L; $\sqrt{3/8}$ C &
+\FrontCell The constant $\tfrac13$ follows in one line from \citet[Theorem~3, equation~(10)]{caldenteystacchetti2010} with a constant value;
+the qualitative content of Theorem~E is due to \citet{holdensubrahmanyam1992} and \citet{fosterviswanathan1993}. Uniqueness is within the affine Markov class with identically informed insiders; symmetry is proved there.
+Under hidden entry only bounds, existence in a capped strategy class
+and, for one potential insider and a single auction, existence without
+a cap are proved (Table~\ref{front:tab:ledgerF}). \tabularnewline
+\addlinespace[2pt]
+\FrontCell Law IV\\ Theorem CAP &
+\FrontCell $V\ge v^*(F)\ge 2k$ for every constant-capacity (not time-varying) profile
+funding $F$, with pre-committed constant capacity, public capacity
+information, an ergodic objective and Gaussian noise. Cubic law
+$V_1^3=V_0^2V_\infty$; no active equilibrium for $a>0$ and $F>F_c$. With
+unequal capacities, equality requires equal $\lambda_i/T_i$ across
+active insiders. &
+\FrontCell A; algebraic core L &
+\FrontCell In the stationary game with committed capacity,
+best-response optimality holds against all square-integrable adapted
+rates; it fails when capacity may react to the state
+(Appendix~\ref{app:law4}). Equilibrium uniqueness is within stationary
+linear profiles. Under private-adapted capacity with Bayesian pricing,
+the floor is zero: for $a>0$, $V=F/\ell_G+O(F^2)$ by Gaussian bursts
+(Theorem~\ref{gf:thm:zero}) and $O(F/\ln(1/F))$ ($a\ge0$, prescribed) by
+push decoys (Sections~\ref{cl:sec}, \ref{df:sec};
+Tables~\ref{front:tab:ledgerJ}--\ref{front:tab:ledgerL}). \tabularnewline
+\end{longtable}}
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Claims ledger, disclosure reversal. Setting: one Gaussian fact
+with prior variance $S$, a public report leaving variance $s$, an
+exponential announcement date, observed entry at cost $k$, auctions
+spaced $\Delta$ apart. All rows are conditional on the one-lot
+equilibrium in the affine Markov class.}\label{front:tab:ledgerB}
+\begin{tabular}{@{}p{0.09\linewidth}p{0.49\linewidth}p{0.10\linewidth}p{0.19\linewidth}@{}}
+\toprule
+Result & Statement & Evidence & Not claimed; open \\
+\midrule
+\FrontCell DR0 &
+\FrontCell Loss and entry count. With $n$ buyers $D=s\,f_n$, where
+$f_0=1$, $f_1\to\tfrac13$ and $f_2=O(\Delta)$ as $\Delta\to 0$. The
+count is the step function $n(s)=\#\{i\le M: s>s_i\}$ with thresholds
+$s_i=(k/b_i)^2$. &
+\FrontCell A; monotone $b_n$ L &
+\FrontCell Finite pools, limits of finite pools and infinite pools are
+separate statements. \tabularnewline
+\addlinespace
+\FrontCell DR1 &
+\FrontCell A report that improves across $s_2$ removes the second buyer
+and raises the loss by $s_2(f_1-f_2)$. As $k\to 0$ and $\Delta\to 0$
+jointly, $\limsup\mathcal{R}(S)/S\le\tfrac13$, with $\tfrac13$ approached
+when $s_2/S\uparrow 1$. &
+\FrontCell A &
+\FrontCell $\tfrac13$ is the supremum under $k\to 0$, not an absolute
+bound. \tabularnewline
+\addlinespace
+\FrontCell DR2 &
+\FrontCell With dispersed second-buyer cost $\sqrt{\Delta}\,H$,
+$H\sim F$ with density $h$, the expected loss tends to
+$s\,[1-F(B\sqrt{s})]/3$; a better report raises it exactly where
+$x\,h(x)>2[1-F(x)]$, $x=B\sqrt{s}$. &
+\FrontCell A; numerical support &
+\FrontCell Atomless cost distributions. \tabularnewline
+\addlinespace
+\FrontCell DR3 &
+\FrontCell Two buyers, independent randomised entry, $\pi_2<k<\pi_1$:
+exactly three Nash equilibria, two pure and one mixed with
+$p=(\pi_1-k)/(\pi_1-\pi_2)$. On the mixed branch $D$ is continuous in
+$s$ and the reversal vanishes as $k\to 0$. &
+\FrontCell A &
+\FrontCell A better report still raises the loss locally; only the size
+of the increase vanishes. \tabularnewline
+\addlinespace
+\FrontCell DR4 &
+\FrontCell Finite pool $M\ge 2$: every equilibrium is either a pure
+monopoly or a set of $m\in\{2,\dots,M\}$ mixers using a common
+probability $p_m$, and every such set is an equilibrium. &
+\FrontCell A; numerical support &
+\FrontCell An infinite pool is treated only as a limit of finite
+pools. \tabularnewline
+\addlinespace
+\FrontCell DR5 &
+\FrontCell Planner's clock with welfare $W=\lambda s f_n+nk$:
+$\lim_{\Delta\to 0}W=\lambda s/3+k$ and
+$\inf_{\Delta>0}W=2k+c_2k^2(1+o(1))$ as $k\to 0$. Entry at equality is
+fixed by a tie-breaking rule or by a premium of order $o(k^2)$, the
+cost being an infimum. &
+\FrontCell A; parts numerical &
+\FrontCell Waiting costs and frictions other than the loss are outside
+$W$. \tabularnewline
+\addlinespace
+\FrontCell DR6 &
+\FrontCell Over all parameters and pool sizes
+$\sup\mathcal{R}(S)/S=\tfrac23$, approached as $\Delta\downarrow 0$ with
+$k\to\sigma\sqrt{S/(2\nu)}$ and not attained at any finite $\Delta>0$. &
+\FrontCell A; inputs checked numerically &
+\FrontCell The one-period Gaussian benchmark gives $\tfrac12$. \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Claims ledger, verification timing, mechanism design,
+automation, and empirical diagnostics.}\label{front:tab:ledgerC}
+\begin{tabular}{@{}p{0.13\linewidth}p{0.43\linewidth}p{0.09\linewidth}p{0.25\linewidth}@{}}
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\FrontCell Invisibility\\ Theorem A &
+\FrontCell In the linear-Gaussian economy, for every bounded
+deterministic filter gain keeping shadow variance positive (Lemma~\ref{vt:st:8};
+and at fixed capacity, every publicly predictable slope with
+square-integrable rate, Chapter~\ref{sec:cap}), normalised order flow is
+an innovation Brownian motion ($\mathrm{KL}=\mathrm{TV}=0$ against pure
+noise). When $\operatorname{E}\int_0^H p_t^2\,dt<\infty$, the public
+price cancels from expected profit. &
+\FrontCell A; scalar profit inequalities L &
+\FrontCell Equilibrium inconspicuousness is \citet{kyle1985} and \citet{back1992}.
+Global optimality of time-varying gains is open. \tabularnewline
+\addlinespace[2pt]
+\FrontCell Verification timing: evidence decay &
+\FrontCell Under the posted-gain splice of length $D$ before a terminal
+mark ($H-D\ge t_0(v)$, Assumption~\ref{vt:st:4}),
+$\mathrm{TV}(P_s,P_0)\le C_{\mathrm{TV}}e^{-aD}$ (Lemma~\ref{vt:st:13}; exact
+two-sided asymptotics are in Chapter~\ref{ch:jumps-marks}). Leaving rent
+at most $\varepsilon H$ requires
+$z\ge C_{\mathrm{TV}}^{-1}e^{aD}[G(v)-\varepsilon-O((1+D)/H)]$
+(Corollary~\ref{vt:st:15}), and for $C\ge C_{\mathrm{flow}}(v)$, fixed $z\ge0$,
+$\lim_{H\to\infty}R_H(v,C,z)=G(v)$ (Theorem~\ref{vt:st:14}). &
+\FrontCell A; algebraic core L &
+\FrontCell A necessary condition on $z$ only; no sufficient funded mark
+sanction is constructed. The first-order value of a secret-date mark
+under a split budget is proved for deterministic gains
+(Theorem~\ref{ha:thm:unif}); flow-adapted gains are open. \tabularnewline
+\addlinespace[2pt]
+\FrontCell Verification timing: finite horizon &
+\FrontCell At the benchmark calibration with $v=0.20$, for every $H\ge100$, a sanction that sees the order flow
+in a window of length $H$ around the audit date, calibrated for that $H$, makes the net gain of every stationary
+causal linear deviation with invisible order flow negative, the
+recommended strategy excepted. An earlier test of a second sanction, outside a small box, has the upper bound
+$-1.58492297383659\times 10^{-10}$ at $H=160$. At $H=159$ its enclosure has upper
+endpoint $+1.03010751307057\times 10^{-9}>0$ and is undecided. &
+\FrontCell C, reduction proved in prose; zero-shift step L &
+\FrontCell Not a proof that deterrence fails for $H<100$, and not a
+statement at other calibrations, for a random audit date or near the ends of the horizon. \tabularnewline
+\addlinespace[2pt]
+\FrontCell Mechanism design: converse &
+\FrontCell Batch auctions with spacing $\Delta$ and a price frozen
+between clearings: with $\mathcal{A}(u)=(1-e^{-u})/u$,
+$V_F=M+(M-v_p(\Delta))(1-2\mathcal{A}(a\Delta))$. Monotonicity in
+$\Delta$ fails beyond the unique positive root
+$u_c=1.59362426\ldots$ of $\mathcal{A}(u)=\tfrac12$. For informative
+nondecreasing $v_p$ the infimum lies at zero spacing. &
+\FrontCell A; C &
+\FrontCell The non-monotonicity concerns frozen quotes only; the
+propagated-quote error $V_P$ is monotone when $v_p$ is. \tabularnewline
+\addlinespace[2pt]
+\FrontCell Duty-cycle fragility &
+\FrontCell Duty-cycle benchmark for a desk that trades in bursts: with
+$p(L)=(1-b)+r/L$ and
+$V(L)=v\,p(L)+\tfrac{S}{2}(1-p(L))^2L$ on $L\ge r/b$, the unique
+minimiser is $L^*=\sqrt{r^2+2vr/S}\,/\,b$, with
+$V(L^*)=v(1-b)+Sb\bigl(\sqrt{r^2+2vr/S}-r\bigr)<v$. &
+\FrontCell A &
+\FrontCell A benchmark and scaling law. Prior work establishes fragility
+from correlated algorithmic rules \citep{kleinbergraghavan2021};
+endogenous clock correlation is open. \tabularnewline
+\addlinespace[2pt]
+\FrontCell Empirical diagnostics &
+\FrontCell Three settings: 1,521 Kalshi events, 321 matched Polymarket
+events, shareholder reports (SEC Form N-CSR) of 205 mutual-fund trusts.
+Deterministic benchmark linkage reaches $90.32\%$ of broad rows
+($10{,}557/11{,}688$) and $76.66\%$ of style rows ($6{,}693/8{,}731$),
+below the gates of $95\%$ and $90\%$, so the gate is not met. Of
+eight worst-case \citep{manski1990} intervals for the within-fund fee
+slope ($[P_5,P_{95}]$ support), one lies strictly below zero
+($[-1.6311,\,-0.0595]$, broad bond-only, ten years); seven contain
+zero. &
+\FrontCell E &
+\FrontCell Descriptive only. Sign results under added linkage
+restrictions are not headline claims. \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Claims ledger, extensions. Targeted literature search for the main
+results of each row, except the improved binary duopoly exponent and the
+two-auction exact binary result, for which no separate search was made;
+prior work is attributed in the chapters; no independent
+review.}\label{front:tab:ledgerD}
+\begin{tabular}{@{}p{0.13\linewidth}p{0.41\linewidth}p{0.10\linewidth}p{0.26\linewidth}@{}}
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\FrontCell Joint Budget Law &
+\FrontCell For every regular solvent profile,
+$V\ge s(R)+2k/(1-(Nf+\chi R)/c(V))^2$; the joint floor exceeds
+$V_{\mathrm I}+V_{\mathrm{IV}}$, and for $a=0$ by at most the factor
+$y_\star$, the root in $(1,\infty)$ of $y^3=(y^2-1)^2$ (sharp). Gaussian Ornstein--Uhlenbeck
+fundamental, linear research cost, constant capacities, long-run
+averages. &
+\FrontCell A; algebraic core L; numerical checks &
+\FrontCell Equilibrium part: stationary linear profiles and one common
+report. The constant $y_\star$ is proved for $a=0$ and continuous
+trading only. A targeted search found no prior statement of the
+theorem; a targeted web search found no prior statement for
+Section~\ref{mod:fl}. \tabularnewline
+\addlinespace
+\FrontCell Beyond Linear &
+\FrontCell Signal correlation $\rho<1$: unique discrete equilibrium in the
+symmetric linear class for every $\Delta>0$, convergence to the
+continuous-time closed forms, one-insider error $1-2\rho/3$; rent in
+closed form and rent descent
+$\sqrt{n+1}\,\pi_{n+1}^c<\sqrt n\,\pi_n^c$ for all $n$; the
+zero-cost iterated limits fail to commute at $\rho=1$ only. Linear best
+response to a linear profile. First-order rigidity of the one-shot game
+and local uniqueness in a weighted \(C^2\) ball, of radius \(0.10\)
+(\(n=1\)), \(0.045\) (\(n=2\)), down to \(0.0026\) (\(n=10\)), the
+radii computer-assisted
+(Appendix~\ref{app:nonlinear_uniqueness}). &
+\FrontCell A; parts L, numerical &
+\FrontCell Rent descent is proved in continuous time for all $n$ and
+$\rho<1$, and in discrete time for $\Delta<\Delta_0(N,\rho)$; at a
+given $\Delta>0$ it is numerical, as is the crossover near the corner.
+Global uniqueness beyond the linear class is open. The continuous-time
+closed form and rent formula follow from
+\citet[Theorem~1, Corollaries~1 and~3]{backcaowillard2000} under
+$t=1-e^{-2\nu T}$. Fixed-horizon counterpart: \citet{choilarsen2026};
+concurrent correlated-signal quadratic-cost model:
+\citet{armiliocampicetin2026}.
+\tabularnewline
+\addlinespace
+\FrontCell Outside Gaussianity &
+\FrontCell One-insider continuous-time limit for an arbitrary law:
+rent $\kappa G_{\max}$ with $\kappa\le1$, error $\phi^*\ge\tfrac13$,
+equalities only for the normal law. Binary one-shot rent descent. At
+$\Delta>0$: explicit exact-pricing $\varepsilon$-equilibria with rent
+and error within $4\nu\Delta$ and $5\nu\Delta$ of the limits (the
+latter for $\nu\Delta\le\tfrac1{10}$). Sharp bounds on $\kappa$,
+$\phi^*$ over symmetric laws. &
+\FrontCell A; bounds L; formal; numerical &
+\FrontCell Binary dynamic equilibria for $n\ge2$ are numerical and
+existence is open. Duopoly rate $\Delta^{1/3}$ is formal; proved:
+information bound, conditional $O(\Delta^{1/6})$, and constant-signal
+fourth-order balance. For $n=1$, the $\Delta\to0$ limit is proved for
+$\varepsilon$-equilibria ($\varepsilon=O(\Delta)$); exact discrete
+existence holds for the binary law at $T=1$ (all beliefs) and capped
+$T=2$ (Theorems~\ref{be:thm:last}, \ref{be:thm:two}). Continuous-time
+existence and binary rent: \citet{cetin2018,backbaruch2004}. \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Claims ledger, extensions (continued). Targeted literature search
+for the main results of each row; prior work is attributed in the chapters;
+no independent review.}\label{front:tab:ledgerE}
+\begin{tabular}{@{}p{0.13\linewidth}p{0.41\linewidth}p{0.10\linewidth}p{0.26\linewidth}@{}}
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\FrontCell Identification &
+\FrontCell Public prices and flow identify $(a,\sigma_z,\lambda)$ and no
+cost parameter; further records give point or set identification. &
+\FrontCell A; algebra L &
+\FrontCell Population statements inside the model class; no estimator, no
+data. Entry bounds and the two-anchor formula are known principles; a
+targeted search found no prior statement of the other results. \tabularnewline
+\addlinespace
+\FrontCell Dynamic Law IV &
+\FrontCell Committed schedules and adjustment costs keep $F_c$, $V_1$
+and the fold; the minimum solvent average variance falls to
+$F/\ell_t$, so the floor $2k$ fails; contingent capacity raises the
+threshold. &
+\FrontCell A; numerical checks &
+\FrontCell The static floor is restored under constant capacity only
+within the Gaussian linear class. Exact frontier for finite adjustment
+or switching cost is open. \tabularnewline
+\addlinespace
+\FrontCell Jumps &
+\FrontCell With independent jumps the diffusion floor survives; for
+compound Poisson jumps an entropy-power term is added; jump variance is
+not part of the universal floor. &
+\FrontCell A; deterministic core L &
+\FrontCell Filter regularity is proved, for a scalar state, for constant-loading linear
+channels and Gaussian-convolved initial laws under finite jump variance,
+including pure jumps (Section~\ref{sec:filter-regularity}); it is also
+proved for bounded nonlinear order flow with public feedback when the
+state has a Brownian component and no jumps
+(Appendix~\ref{app:filter_reg}). Without jumps it is proved for the
+linear rule with a history-dependent, possibly unbounded loading
+(Theorem~\ref{lf:T:reg}). It remains an assumption for a
+history-dependent loading or a nonlinear channel combined with jumps,
+for mixed linear and nonlinear channels and for infinite-activity
+jumps.
+Trading-triggered jumps and jump announcements are outside scope;
+sharpness at a fixed rate is open. \tabularnewline
+\addlinespace
+\FrontCell Multi-Mark Timing &
+\FrontCell Exact divergence for two correlated delayed marks after one
+deviation episode; $\mathrm{TV}\sim (s\sqrt K/\pi)e^{-aD_1}$;
+necessary mark budget and precision allocation. &
+\FrontCell A; numerical checks &
+\FrontCell Necessary conditions only; repeated deviation not
+treated. \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
+\caption{Claims ledger, final sections of Chapters~\ref{ch:joint},
+\ref{ch:beyond-linear} and~\ref{ch:nongaussian} and
+Appendices~\ref{app:hidden_entry} and~\ref{app:delta_cs}. Targeted literature
+search for the main results of each row; prior work is attributed in the
+chapters and appendices; no independent
+review.}\label{front:tab:ledgerF}\\
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endfirsthead
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\FrontCell Four laws in one economy (Section~\ref{mod:fl}) &
+\FrontCell Budget identity for batch auctions with research, capacity
+and a deadline (Theorem~\ref{fl:thm:A}); for $a=0$ and continuous
+trading the joint floor is at most $y_\star(V_{\mathrm I}+V_{\mathrm{IV}})$,
+$y_\star=1.9051661\ldots$ ($\sqrt{y_\star}$ the second smallest Pisot
+number), attained (Theorem~\ref{fl:thm:C}). &
+\FrontCell A; algebra of the constant L &
+\FrontCell No analogue of $y_\star$ for $a>0$ or $\Delta>0$. Sharpness of
+the budget bound with prior error above the long-run error is open. All
+floors of Section~\ref{mod:fl} are solvency bounds;
+Sections~\ref{mod:jbs} and~\ref{jmc:sec} solve the seasoned batch
+equilibrium in the symmetric linear class and compute an unseasoned
+equilibrium path with all four costs active; Section~\ref{ji:sec}
+proves existence for the transition system and states when its
+solutions are equilibria. \tabularnewline
+\addlinespace
+\FrontCell Rent descent (Section~\ref{mod:rd}) &
+\FrontCell For signal correlation $\rho\in(0,1)$ the continuous-time
+rent equals the incomplete-gamma formula of
+\citet[Corollary~3]{backcaowillard2000} under $t=1-e^{-2\nu T}$ and
+obeys $\sqrt{n+1}\,\pi_{n+1}^c<\sqrt n\,\pi_n^c$ for every $n\ge1$
+(Theorems~\ref{rd:thm:closed} and~\ref{rd:thm:descent}). &
+\FrontCell A &
+\FrontCell Discrete descent at a given $\Delta>0$ and a lower bound on
+the threshold $\Delta_0(N,\rho)$ are open. Symmetric linear class
+only. Aggregate-profit descent is noted numerically in Table~I of
+\citet{backcaowillard2000}; no proof was found there. \tabularnewline
+\addlinespace
+\FrontCell Monopoly laws (Section~\ref{mod:md}) &
+\FrontCell For symmetric laws: bounds on the residual error at a given
+rent factor $\kappa$, on $\kappa$ and $\phi^*$ at a given first absolute
+moment, and at kurtosis between $1$ and $3$
+(Theorems~\ref{md:thm:kappa}, \ref{md:thm:km}, \ref{md:thm:phim}
+and~\ref{md:thm:kurt}). &
+\FrontCell A &
+\FrontCell The infimum of $\phi^*$ at $\kappa^2<\tfrac35$ and bounds
+without symmetry are open. The two-point constants are those of
+\citet{backbaruch2004}. \tabularnewline
+\addlinespace
+\FrontCell Hidden entry (Appendix~\ref{app:hidden_entry}) &
+\FrontCell For every pool, every $\Delta>0$ and all admissible
+strategies: $\Pi/G_{\max}\le\Phi(1-\bar V)$, with $\Phi\le1$ and equality
+only at $\bar V=\tfrac13$; no-entry is never an equilibrium; in every
+equilibrium $\operatorname{E}[n]\,k<G_{\max}$ and
+$\bar V\ge V_{\min}(k/G_{\max})>0$. For two potential insiders a
+symmetric equilibrium exists when orders and deviations lie in a compact
+class of capped Lipschitz strategies (Theorems~\ref{he:thm:frontier},
+\ref{he:thm:nopure}, \ref{he:thm:entry}, \ref{he:thm:floor}
+and~\ref{dh2:thm:exist}). For one potential insider and a single
+auction a trading equilibrium in unrestricted order functions exists for
+every entry probability (Theorem~\ref{hu:thm:one}). In symmetric
+entry-rational profiles of a pool $N$,
+$\bar V\ge L_N(z)\ge(1-p_{\max}(z;N))^N$, which for $N=2$ and
+$z>\tfrac12$ equals $\bigl((4z^2-1)/(4z^2+1)\bigr)^2$
+(Corollary~\ref{hu:cor:floor}). &
+\FrontCell A; algebra of $\Phi$ and $V_{\min}$ L; numerical &
+\FrontCell Existence in unrestricted strategies for two or more potential
+insiders, for more than one auction and at a prescribed cost,
+uniqueness, the limit of the error as $\Delta\to0$ and the comparison
+with observable mixed entry are open. The values of $L_N$ and the
+thresholds $0.743$ ($N=2$) and $0.662$ ($N=3$) above which it exceeds
+$\tfrac13$ are numerical evaluations. Deterministic counts are excluded in the linear class
+only. The floor is not shown to be sharp. Poisson pool follows
+\citet{myerson1998}; related uncertain-presence models include
+\citet{backcrottyli2018}, \citet{chakrabortyyilmaz2004jet} and
+\citet{rossitinn2021}. \tabularnewline
+\addlinespace
+\FrontCell Auction interval (Appendix~\ref{app:delta_cs}) &
+\FrontCell $\pi_1(\Delta)$ strictly decreasing; $\pi_n(\Delta)$,
+$n\ge2$, strictly unimodal with peak at $\nu\Delta<\tfrac12$; $f_n$
+strictly increasing in $\Delta$; signed effect of a longer interval on
+the error; identification of the count and the rent curves from moments
+observed before the change (Theorems~\ref{cs:thm:rent-shape},
+\ref{cs:thm:cs}, \ref{cs:thm:ident} and~\ref{cs:thm:filter}). &
+\FrontCell A; monopoly part L; two constant orderings C &
+\FrontCell Two cases of duplication are not signed. Population moments
+only. Tick size enters through two assumptions that are not theorems
+(Corollary~\ref{cs:cor:tick}); no model with a discrete price grid.
+\tabularnewline
+\end{longtable}
+\endgroup
+
+\begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
+\caption{Claims ledger,
+Appendices~\ref{app:nonlinear_uniqueness}--\ref{app:complements}.
+Targeted literature search for the main results of each row. No
+separate search was made for the following additions: the improved
+binary exponent and the exact discrete one- and two-auction binary
+results (non-Gaussian limits), the sharpened transfer constant (secret
+audit date), and the complements other than the multi-asset equilibria
+and the count law for policy iteration. No independent
+review.}\label{front:tab:ledgerG}\\
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endfirsthead
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\FrontCell Local uniqueness (Appendix~\ref{app:nonlinear_uniqueness}) &
+\FrontCell One-shot game, $n\ge1$ (new local theorem targets $n\ge2$;
+global uniqueness for $n=1$ is
+\citealp{mclennan2017,monteirotourky2026}): the linearized equilibrium operator
+has two bands in the Hermite basis, and the linear equilibrium is the
+only symmetric pure-strategy equilibrium in a ball of a weighted $C^2$
+norm with explicit radius ($5.4\times10^{-6}$ for $n=2$)
+(Theorems~\ref{nu:thm:hermite-bidiag} and~\ref{nu:thm:main}), and in the
+closed ball of the same norm of radius $0.10$, $0.045$, $0.025$, $0.016$,
+$0.011$, $0.008$, $0.0044$, $0.0026$ for $n=1,2,3,4,5,6,8,10$
+(Theorems~\ref{mr:thm:criterion} and~\ref{mr:thm:radii}). For $n\ge2$
+every symmetric equilibrium has noise-trader loss strictly below the
+universal bound $\tfrac12$, and every continuous symmetric equilibrium
+satisfies $\Gamma^2(\mathbb{E}\Psi^2)^{(n-1)/(n+1)}\ge n^{2n/(n+1)}/(n+1)^2$
+with equality only at the linear one (Proposition~\ref{mt:prop:nosat},
+Theorem~\ref{mt:thm:main}). &
+\FrontCell A; small radii evaluated in double precision; large radii
+computer-assisted (binary64 with rounding errors bounded a priori, not a
+formally verified library); numerical search for nonlinear equilibria &
+\FrontCell Global uniqueness for $n\ge2$ (equivalent to an unproved
+moment inequality, Corollary~\ref{mt:cor:equiv}; numerical evidence
+only). A two-point Lipschitz estimate on the larger ball. Nothing outside that ball: perturbations that grow at
+infinity, neighbourhoods in $L^2$ or Sobolev norms, asymmetric and mixed
+profiles. For the dynamic game: restricted classes only. With one insider these are
+smooth Markov pricing rules that support a classical value function in
+continuous time (Theorem~\ref{dn:thm:unique}) and three discrete-time
+classes (Section~\ref{dn:sec:dt}); pricing rules that depend on the path of
+the order flow, non-classical value functions, and every class beyond
+Proposition~\ref{nu:thm:levy-cramer} for $n\ge2$ are open. \tabularnewline
+\addlinespace
+\FrontCell Non-Gaussian limits (Appendix~\ref{app:nongaussian_limits}) &
+\FrontCell One insider, any law of finite variance, any $\Delta>0$: an
+explicit profile with exact Bayesian pricing is an
+$\varepsilon$-equilibrium with
+$\varepsilon\le4\nu\Delta\,\kappa G_{\max}$
+(Theorem~\ref{n1:thm:main}). Binary game:
+$\pi_n\le(\sigma/n)\sqrt{2\ln2\,f_n/\nu}$ for every profile that is a
+function of type and public history (Corollary~\ref{br:cor:pif}).
+Binary duopoly: $\pi_2=O(\Delta^{1/6})$ for every symmetric Markov
+equilibrium that satisfies two one-sided hypotheses
+(Corollary~\ref{bd:cor:A}); for a constant signal size $d$ the common
+marginal incentive of the two types is
+$d^{2}S_2+(1-q)d^{-4}S_e$ up to an explicit remainder
+(Theorem~\ref{bd:thm:B}), no equilibrium has a constant $d\le0.2$
+(Corollary~\ref{bd:cor:noflat}), and the constant-signal family has
+rent $0.88009\,(1-q)^{-1/6}(1+O((1-q)^{1/3}))$
+(Corollary~\ref{bd:cor:frozenlaw}). Binary one-insider game at fixed
+$\Delta>0$: unique pure equilibrium in closed form at the last auction
+for every belief, exact equilibrium for two auctions with a
+first-auction position limit, and $\varepsilon\to0$ stability
+(Theorems~\ref{be:thm:last} and~\ref{be:thm:two},
+Propositions~\ref{be:prop:closed}--\ref{be:prop:strong}). &
+\FrontCell A; formal; numerical &
+\FrontCell Existence of exact discrete equilibria for $T\ge3$, the
+infinite horizon, uncapped $T=2$ and general non-Gaussian laws, and
+convergence of exact equilibria as $\Delta\to0$ (weak continuity of the
+Bayes map fails, Proposition~\ref{be:prop:weak}; backward induction
+reduces to (O1)--(O3) of Remark~\ref{be:rem:obst}). The
+duopoly rate $\Delta^{1/3}$ is a formal expansion for equilibria; the
+proved bound $O(\Delta^{1/6})$ assumes existence and two one-sided
+hypotheses, which are verified on a computed branch only. The
+constant-signal profiles are not equilibria; the step to equilibria is
+a linear-response estimate that is numerical
+(Proposition~\ref{bd:prop:reduction}). The constants of
+Corollary~\ref{bd:cor:frozenlaw} use quadrature values of three
+integrals. \tabularnewline
+\addlinespace
+\FrontCell Law IV, all deviations (Appendix~\ref{app:law4}) &
+\FrontCell With capacity committed at time zero the stationary linear
+profile is optimal against every adapted order rate and is the only
+stationary linear equilibrium; a capacity that reacts to the pricing
+error raises the payoff by $(1-\sqrt{2/\pi})\,b_i\sqrt{2kV_N}$. The
+concavification of the continuum bound holds for all parameters, and the
+concave storage certificate holds analytically for all
+$\theta\in[0,1)$ and kinked
+$\beta\in(\sqrt{1-\theta},\,\beta^\dagger(\theta)]$
+(Theorems~\ref{ad:thm:A}, \ref{ad:thm:B}, \ref{fr2:T:conc}
+and~\ref{fr2:T:sharp}, Proposition~\ref{ad:prop:reactive}). &
+\FrontCell A; numerical &
+\FrontCell Equilibria outside the stationary linear class (the best
+response with reactive capacity against a linear price rule is the
+barrier policy of Theorem~\ref{la:thm:br} in Section~\ref{la:sec:od};
+the equilibrium pairing that policy with its own Bayesian price remains
+open); schedules with uncountably many
+values. For the concave storage certificate, the case
+$\beta>\beta^\dagger(\theta)$ with a larger entropy coefficient and the
+stochastic-filter verification remain open. \tabularnewline
+\addlinespace
+\FrontCell Secret audit date (Appendix~\ref{app:secret_audit}) &
+\FrontCell Single-bond problem under Assumption~\ref{vt:st:4}: minimax equality and
+an optimal bond at every finite horizon; the limit
+$\mathfrak D_\infty(v,C)$ of the deterrence gain exists, is negative at
+$C=0$ and positive for $C>C_{\mathrm{flow}}(v)$
+(Theorems~\ref{sa:thm:duality}, \ref{ml:thm:limit}, \ref{ml:thm:zero}
+and~\ref{sa:thm:small}). A lower bound on the limit from a
+two-account bond, for all parameters (Theorem~\ref{ob:thm:main}); at
+the benchmark its right-hand side is certified in outward-rounded
+interval arithmetic to be at least $0.0073977$, taking
+Theorem~\ref{ob:thm:main} as given (Certificate~\ref{ob:num:bench}). &
+\FrontCell A; C; numerical &
+\FrontCell The value of $\mathfrak D_\infty(v,C)$ for $C>0$; an explicit
+optimal bond; the reverse rate of convergence in the horizon. The
+forward transfer $\mathfrak D_\infty\ge\mathfrak D_h-\mathsf
+K_{\mathrm{tr}}/h$ is proved with a constant of about $1.1$ at the
+benchmark in floating point (Theorem~\ref{tk:thm:main}); no
+finite-horizon value $\mathfrak D_h$ has been computed, so it gives no
+new bound on the limit. The earlier analytic
+bounds differ by a factor of five to ten at the benchmark; the
+two-account lower bound $0.0073977$ narrows the certified bracket ratio
+from $2.27$ (Certificate~\ref{vt:st:22}) to $1.485$. A bound at a finite horizon
+and a comparison step restricted to adapted deviations are open
+(Remark~\ref{ob:rem:status}). \tabularnewline
+\addlinespace
+\FrontCell Filter regularity (Appendix~\ref{app:filter_reg}) &
+\FrontCell Scalar state with a Brownian component, no jumps, bounded
+order-flow drift with bounded derivatives and public feedback: the
+regular filter assumption and the pathwise entropy balance hold
+(Theorems~\ref{fr1:T:reg} and~\ref{fr1:T:bal}). Scalar linear state
+with $S\ge0$, no jumps, initial law $\Gamma_0*N(0,v_0)$ with $v_0>0$ and
+$\Gamma_0$ of Gaussian tails, linear rule
+$\mathsf T_t(\mu_t-p_t)$ with history-dependent loading and price
+such that $\mathsf T_t^2(1+p_t^2)$ is integrable in time on almost every path: the filter is
+a Gaussian convolution with a Riccati variance, and the regular filter
+assumption, the pathwise balance and the Ville inequality hold
+(Theorems~\ref{lf:T:rep} and~\ref{lf:T:reg}); the balance holds in
+expectation under $\operatorname{E}\int_0^T|c_t|^2(1+V_t)\,dt<\infty$,
+in particular for bounded loadings (Theorem~\ref{lf:T:exp},
+Corollary~\ref{lf:C:bdd}). The closed loop with the Bayesian price
+exists for a bounded loading and a Gaussian prior
+(Proposition~\ref{lf:P:loop}). &
+\FrontCell A &
+\FrontCell The sum of a linear and a bounded nonlinear channel; jumps
+with a history-dependent loading or a nonlinear channel; nonlinear
+channels with zero diffusion; mixing laws without Gaussian tails under
+a history-dependent loading; the vector case. Existence of the closed
+loop with the Bayesian price for unbounded loadings, non-Gaussian
+priors and bounded nonlinear rules. \tabularnewline
+\addlinespace
+\FrontCell Supplement (Appendix~\ref{app:supplement}) &
+\FrontCell Secret uniform audit date with a split budget and
+deterministic gains: the mark has first-order value $M(v)z$, limit in
+the horizon first (Theorem~\ref{ha:thm:unif}). Multi-asset noisy
+rational expectations: a continuum of discontinuous partially revealing
+equilibria; none is fully revealing (Theorems~\ref{ha:thm:cut},
+\ref{ha:thm:cutlarge} and~\ref{ha:thm:fr}; Section~\ref{ha:app:ree}). &
+\FrontCell A; C; E &
+\FrontCell No bound at a fixed positive sanction; gains adapted to order
+flow. No certificate for a nonlinear deviation of positive amplitude
+(Remark~\ref{ha:cert:nonlin}); the first-order value $7.7712$ is not a threshold. \tabularnewline
+\addlinespace
+\FrontCell Further results, second group
+(Appendix~\ref{app:complements}) &
+\FrontCell Causal variance at or below the recommended level cannot
+pay; smoothing variance can be lowered at a gain
+(Theorem~\ref{cb:thm:causal}, Corollary~\ref{cb:cor:deflation}). Kyle
+policy iteration: $2^N$ fixed points, transfer form of the Jacobian,
+and $U=J_{++}$ for runs of at most $25$
+(Proposition~\ref{cb:prop:fp}, Theorems~\ref{cb:thm:det}
+and~\ref{cb:thm:count}). Error time at most $2L/k+O(1)$ with one-sided
+decoys, infinite for a one-point window under strong feedback
+(Theorems~\ref{cb:thm:decoy} and~\ref{cb:thm:inf}). Exact first-order
+sanction ceiling (Theorem~\ref{cb:thm:ceil}). &
+\FrontCell A; C &
+\FrontCell The count for longer runs. The learning floors rest on an
+assumed sandwich. $Z^\ast=226.13$ is a floating-point first-order
+value and not a threshold. \tabularnewline
+\addlinespace
+\FrontCell Further supplement (Appendix~\ref{app:complements}) &
+\FrontCell Two-state fundamental, privately adapted capacity: least
+variance $C_WF^2/\ln(1/F)$ at profit $F$ if the charge is smaller than the distance of the two values
+(Theorem~\ref{ca:thm:tele}). Capacity ceiling $B$: excess variance of
+order $B^{-1/2}$ with explicit constant (Theorem~\ref{ca:thm:ceiling}).
+Observed capacities, $a=0$: unique symmetric equilibrium, variance
+ratio $1+1/(2N(N-1))$ (Theorem~\ref{ca:thm:obs}). Scalar
+Ornstein--Uhlenbeck state: Law~II under causal feedback without filter
+regularity (Theorem~\ref{ca:thm:ent}). Contagion through capacity
+synergy: exact condition (Theorem~\ref{ca:thm:synergy}). &
+\FrontCell A &
+\FrontCell A lower bound on the order of the least variance for a Gaussian
+fundamental (the floor is zero, Theorem~\ref{gf:thm:zero}); matching
+constructions for more than two states; switching points at a finite
+ceiling; asymmetric capacity-stage equilibria for $N\ge3$; the vector
+and pathwise forms of the Law~II statement; cross-asset strategies. The
+welfare criterion is an assumption. \tabularnewline
+\end{longtable}
+\endgroup
+
+\begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
+\caption{Claims ledger, sections added in Edition v36.0
+(Sections~\ref{lp:sec}, \ref{hf:sec}, \ref{la:sec:od}
+and~\ref{mod:jbs}, updated with the certified enclosures of
+Certificate~\ref{hf:cert:poisson}). N marks
+numbers obtained by floating-point or multiprecision computation
+without an interval certificate. Each section was read once by a second
+automated reader, which reported no error in a statement and whose
+corrections of hypotheses and wording are incorporated. Targeted
+literature search only. No independent human
+review.}\label{front:tab:ledgerH}\\
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endfirsthead
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\FrontCell Law~I from primitives (Section~\ref{lp:sec}) &
+\FrontCell One buyer, risk tolerance $\tau$, forecast increment
+$\Delta$ in units of informed risk. The bound
+$V_{\mathrm{info}}\le\tfrac\tau2\operatorname{E}|\Delta|^2$ is an
+identity for the unconstrained quadratic objective and an inequality
+under closed convex constraints (Theorem~\ref{lp:thm:quad}). Exponential
+utility, conditionally Gaussian payoff: exact variational fee
+(Theorem~\ref{lp:thm:cara}); $\tfrac\tau2\log\det(I+\Omega)$ for
+Gaussian signals (Corollary~\ref{lp:cor:gauss}). Smooth utility at
+horizon $h$: the bound holds up to an explicit term of order $h^{3/2}$
+and remainder $Kh^2$ (Theorem~\ref{lp:thm:smooth}). Failures: ratio
+$2.20$ in the crash-warning example (Example~\ref{lp:ex:crash}); for
+logarithmic utility in a complete market the supremum of the ratio is
+exactly $2$ against public risk (Theorem~\ref{lp:thm:log}) and infinite
+against informed risk (Remark~\ref{lp:rem:logunits}); exposure news adds
+$H=\operatorname{E}|\gamma|^2/(2\tau)-\operatorname{E}[\delta\cdot\gamma]$
+in the quadratic class (Theorem~\ref{lp:thm:hedge}). &
+\FrontCell A; examples N &
+\FrontCell Law~I is not a theorem for all preferences. The Gaussian
+exponential fee is that of Grossman--Stiglitz; the divergence and
+Fisher bounds are standard. The symmetric binary inequality of
+Example~\ref{lp:ex:binary} is proved in Proposition~\ref{lv:prop:bin}.
+No general bound for
+state-dependent variance or for non-Gaussian exposure news under
+exponential utility. \tabularnewline
+\addlinespace
+\FrontCell Hidden-entry floor (Section~\ref{hf:sec}) &
+\FrontCell Random-deadline auction, entry at cost $k$ not observed by
+the market maker and independent of value and noise, $z=k/G_{\max}$.
+Every entry-rational profile, with any pool, any strategies and any
+$\Delta>0$, has normalized error at least $L_*(z)$, where
+$L_*(z)=1-\mathcal H_*/z^2$ for $z\ge e_*=0.969013$ and
+$\mathcal H_*=0.727888$ (Theorem~\ref{hf:thm:floor}). Certified:
+$L_*(1)=0.272111629690494271$, $L_*(z)\ge\tfrac13$ for
+$z\ge z_{1/3}=1.044907917217712823$ (Corollary~\ref{hf:cor:third}), and
+$L_\infty(1)\in[0.611575234269656379,\,0.611575234269656381]$, so
+$L_\infty(1)>0.611$ (Certificate~\ref{hf:cert:poisson});
+$L_*>V_{\min}$ everywhere (Proposition~\ref{hf:prop:vmin}). Symmetric
+pools: $L_*=L_1\le L_2\le\dots\le L_\infty$
+(Proposition~\ref{hf:prop:pool}). &
+\FrontCell A; $\mathcal H_*$, $L_*(1)$, $z_{1/3}$, $L_\infty(1)$ C;
+other table cells N &
+\FrontCell Existence of an equilibrium for two or more potential
+insiders without a cap; the limit of the error as $\Delta\to0$;
+whether $\tfrac13$ is exceeded for $z<1.0449$ without symmetry;
+attainment of $L_*$ and $L_N$. Other cells of Table~\ref{hf:tab:floors}
+are grid evaluations without interval certificates.
+\tabularnewline
+\addlinespace
+\FrontCell Law~IV with capacity on demand (Section~\ref{la:sec:od}) &
+\FrontCell Stationary Gaussian market, $a>0$, $2k<V_0$, cost
+$\sqrt{2k}\,|x|$ after optimal renting. For every capacity technology
+$\Pi\le\sigma_z\sqrt{\Sigma-2aV}$, and the least solvent variance jumps
+by at least $V_0\mathfrak F^2/(\sigma_z^2\Sigma)$ at the largest
+sustainable charge $\mathfrak F$ (Theorem~\ref{la:thm:univ}). Best
+reply to a linear price: reflection at a barrier $L^*$, value
+$\Gamma^{\mathrm{od}}$ in closed form up to one root
+(Theorem~\ref{la:thm:br}); benchmark $L^*=1.4231$,
+$\Gamma^{\mathrm{od}}=0.5747$ against $0.3922$ committed. Posteriors of
+deterministic shape, $a>0$: the fold holds exactly with $k\to2k/\pi$,
+$V_1^3=(4k/\pi)V_0^2$ (Theorem~\ref{la:thm:gauss}). Brownian
+fundamental: exact non-Gaussian profiles with surplus
+$\sigma_z\sqrt\Sigma\,(1-\sqrt{2k}\int|\rho'|)$ and static floor $2k/3$
+(Theorems~\ref{la:thm:score}, \ref{la:thm:env}). &
+\FrontCell A; benchmark and threshold profiles N &
+\FrontCell The value of $\mathfrak F$ beyond
+$F_c(2k/\pi)\le\mathfrak F\le\sigma_z\sqrt\Sigma$; the equilibrium of
+the barrier policy with its own Bayesian price; the measure-valued
+control equation is formal; attainment of the time-sharing constant
+$\tfrac92k$ at $a=0$ requires filter stability after a dump (proved as a
+lower bound for deterministic shapes in Section~\ref{gf:sec}, where
+public Gaussian bursts also settle the $a>0$ floor at zero; see
+Table~\ref{front:tab:ledgerI}). \tabularnewline
+\addlinespace
+\FrontCell Solved joint equilibrium (Section~\ref{mod:jbs}) &
+\FrontCell Batch economy of Section~\ref{mod:fl} with a common report,
+rented capacity, a deadline and free entry; symmetric stationary linear
+profiles. These are the roots of one scalar gap equation; an active
+one exists if and only if $V_0-s>2k$; each strategy is optimal against
+all admissible orders and capacities (Proposition~\ref{jbs:prop:eq});
+the equilibrium lies on the budget surface with four slack terms zero
+(Proposition~\ref{jbs:prop:surface}). Benchmark: $N^*=4$,
+$V^*=1.0571$, residuals below $10^{-50}$
+(Numerical result~\ref{jbs:num:benchmark}). On 27 grid points, 25 with
+entry, $V^*$ is $1.017$, $1.477$ and $2.588$ times the joint floor at
+the binding charge (minimum, median, maximum;
+Numerical result~\ref{jbs:num:grid}). The lot of Law~III is the
+transient of the same recursion (Proposition~\ref{jbs:prop:path}, in its corrected form: a solution of the transition system
+is an equilibrium if and only if the round-trip form $\mathcal Q$ is
+nonpositive; see Table~\ref{front:tab:ledgerJ}). &
+\FrontCell A; equilibrium values and grid N &
+\FrontCell Uniqueness of the gap root is proved in
+Section~\ref{jmc:sec} (Table~\ref{front:tab:ledgerI}); uniqueness of the
+club's report choice and entry count, asymmetric, nonstationary or
+nonlinear equilibria remain open (existence for the transition system
+at a given report quality is Theorem~\ref{ji:thm:exist}); floors are located on a 600-point scan. The four laws are not four
+faces of one closed-form floor: research is degenerate in the lot
+corner. \tabularnewline
+\end{longtable}
+\endgroup
+
+\begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
+\caption{Claims ledger, sections added in Edition v37.0 (plus the
+certified enclosures added to Section~\ref{hf:sec} in
+Table~\ref{front:tab:ledgerH}). N marks numbers obtained by
+floating-point or multiprecision computation without an interval
+certificate. Each section had an independent automated second read,
+whose mathematical and expository corrections are incorporated. Targeted
+literature search only. No independent human
+review.}\label{front:tab:ledgerI}\\
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endfirsthead
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\FrontCell Dynamic Law~I and discrete normalisation
+(Section~\ref{ld:sec}) &
+\FrontCell Kim--Omberg Ornstein--Uhlenbeck market-price-of-risk economy,
+power utility ($\gamma>0,\gamma\ne1$) of terminal wealth, Assumption~\ref{ld:ass:wp}.
+Exact datewise access value $g(t;u)=(2\gamma)^{-1}(1+\rho\sigma C)^2u/(1-uC)$,
+additive over finite-interval schedules (Theorem~\ref{ld:thm:add},
+Corollary~\ref{ld:cor:date}), equal to $(\gamma/2)\widetilde{\operatorname{Var}}(\pi^I)$
+(Proposition~\ref{ld:prop:var}). Excess ratio $1+h=(1+\rho\sigma C)^2/(1-uC)$
+has $\operatorname{sign}h=\operatorname{sign}(1-\gamma)\operatorname{sign}(u+2\rho\sigma+\rho^2\sigma^2C)$
+and is first order in remaining horizon (Theorem~\ref{ld:thm:sign}):
+for $\gamma>1$, Law~I holds strictly at all horizons if $\rho\ge0$, and
+fails at all horizons if $\rho<0$ and $4\kappa|\rho|>\sigma(1-\rho^2)$
+at stationary variance ($1+h=2.23$ at $\gamma=5,\rho=-0.9,\theta\to\infty$).
+Elementary bundle fee $1-e^{-\Gamma(T)}$ (Proposition~\ref{ld:prop:bundle});
+$O(\ell^2)$ subscriber lapse loss (Proposition~\ref{ld:prop:lapse}).
+Discrete reports on a finite state space: public form of Theorem~M
+requires the public covariance, $|\delta_S|^2_{N_0}=\chi^2(P_S\Vert q)$
+(Proposition~\ref{ld:prop:norm}, Corollary~\ref{ld:cor:normM}); sharp
+logarithmic-utility constant $K(q)\in[L(q_{\min}),1)$ with
+$L(x)=-(1-x)\log(1-x)/x\ge\log2$, and $K(q)=L(q_{\min})$ for two states
+(Theorem~\ref{ld:thm:log}). &
+\FrontCell A; table and $n\ge3$ search N &
+\FrontCell Full- and partial-information HJB/duality solutions follow
+\citet{kimomberg1996}, \citet{brendle2006} and \citet{colanerietal2021}.
+Verification of HJB optimality on multi-segment schedules, assumed in
+Assumption~\ref{ld:ass:wp}, and $K(q)=L(q_{\min})$ for $n\ge3$ states,
+numerical in Numerical result~\ref{ld:num:K}, are now theorems
+(Table~\ref{front:tab:ledgerJ}). Terminal wealth only (no intermediate
+consumption), scalar forecast, price-taking buyer. No
+single normalisation admits a finite constant for both exponential and
+logarithmic discrete buyers. \tabularnewline
+\addlinespace
+\FrontCell Joint budget uniqueness and non-club research
+(Section~\ref{jmc:sec}) &
+\FrontCell Seasoned batch economy of Section~\ref{mod:jbs}, $a>0$,
+$\nu\ge0$, $k>0$, $N\ge1$, $V_0-s>2k$. Strict monotonicity
+$\partial D_N/\partial g\ge(1-1/(2N))\iota(s)/\gamma^2>0$ on
+$(g_\circ,V_0-s)$ proves a unique trading-stage equilibrium $g_N(s)$,
+strictly decreasing in $N,\nu$ and increasing in $k$
+(Theorem~\ref{jmc:thm:mono}, Corollary~\ref{jmc:cor:cs}). Benchmark club
+optimum confirmed to 60 digits, $s^*=0.753108905878465567\ldots$, with
+interval sign bracket at $s^*\pm10^{-20}$ (Numerical
+result~\ref{jmc:num:s}). Nested-source institutions: competing vendors
+match the club (Proposition~\ref{jmc:prop:vendor}); open desks buy less
+research than the club for $N\ge2$ (Proposition~\ref{jmc:prop:open});
+private own desks satisfy $G_+\le\chi|\rho_\Delta'(s)|\le L$
+(Theorem~\ref{jmc:thm:G}), with frequent-batch limit $L\to\Xi_G/N$ and
+$G_+/L\to(2M_0/r)^2<1$ for $N\ge2$, $=1$ for $N=1$
+(Theorem~\ref{jmc:thm:limit}, Corollary~\ref{jmc:cor:short}). At
+$\Delta=0.01$ on 25 entry points, own-desk research is $26$ to $97\%$ of
+the excess over the floor (median near $50\%$; Numerical
+result~\ref{jmc:num:verdict}). &
+\FrontCell A; $s^*$ sign bracket C; tables and own-desk existence N &
+\FrontCell Nested readings of one common source only; independent
+private signals are treated in Section~\ref{ji:sec}
+(Table~\ref{front:tab:ledgerJ}). Analytical uniqueness of the club's $s^*$ and
+$N^*$, analytical existence of own-desk equilibria, continuous-time desk
+game, and asymmetric or mixed desk equilibria are open (no symmetric
+own-desk equilibrium with $N\ge2$ found at $\Delta=0.1$ on the scan).
+Kink multiplicity follows \citet{hellwigveldkamp2009}. \tabularnewline
+\addlinespace
+\FrontCell Law~IV Gaussian zero floor and shape rigidity
+(Section~\ref{gf:sec}) &
+\FrontCell Stationary Gaussian fundamental ($a>0,2k<V_0$), capacity on
+demand, exact Bayesian pricing. Concave ray certificate on
+$(v,\int|\rho'|)$ (Lemma~\ref{gf:lem:ray}) and cheap descent of cost
+$O(\sqrt{v_{\mathrm{lo}}h_0})$ independent of $v_{\mathrm{hi}}$
+(Lemma~\ref{gf:lem:descent}). Public periodic four-phase Gaussian linear
+bursts achieve $\Pi\ge F$ at $V\le F/\ell_G+CF^2$, and $1/\ell_G$ is
+exact across all deterministic-$\beta$ Gaussian linear profiles; no
+positive floor $\phi(0+)>0$ holds on any class containing these profiles,
+whatever posterior functional is used (Theorem~\ref{gf:thm:zero},
+Corollary~\ref{gf:cor:nocert}). For centred deterministic-shape profiles
+higher cumulants decay as $e^{-nat}$, so $\limsup_H(\Pi_H-\ell_GV_H)\le0$
+for $a>0$, while for $a=0$, $V\ge9kF/(2\sigma_z\sqrt\Sigma)$
+(Theorem~\ref{gf:thm:rigid}). &
+\FrontCell A; burst table and grid-filter barrier runs N &
+\FrontCell Profile statements under exact pricing (no equilibrium). Uses
+a public uniformly random phase. The three questions originally left open here are settled or reduced in Section~\ref{cl:sec}
+(Table~\ref{front:tab:ledgerJ}): the public phase is not needed, the
+constant for random posterior shapes is zero (there is no bound
+$V\ge c_{\mathrm{lo}}F$), and a positive floor remains possible only
+for memoryless rules. The barrier run ($\Pi/V=1.886$ vs
+$\ell_G=1.079$) has no bound on the grid error. \tabularnewline
+\addlinespace
+\FrontCell Law~IV innovations-only collapse, Lipschitz Fisher bound and
+threshold ceiling (Section~\ref{rc:sec}) &
+\FrontCell Measurable rules $|\eta(e)|\le\ell_0+\ell_1|e|$, delay
+$\tau\ge0$. Innovations representation, variance balance and collapse
+bound $\limsup_H V_H\le V_0(1-F^2/c_0^2)$ hold in every closed loop
+without filter-density or average-convergence hypotheses
+(Theorem~\ref{rc:thm:univ}); closed loops exist uniquely for every
+$\tau>0$ (Theorem~\ref{rc:thm:delay}). Under Assumption~\ref{rc:A}
+($\eta$ Lipschitz, slope $\ell=\mathrm{Lip}(\eta)/\sigma_z$), $\pi_t$
+has an absolutely continuous density with finite entropy, sharp Fisher
+bound $\operatorname{E}J_t\le1/\gamma_t$ and floor
+$\operatorname{E}V_t\ge\gamma_t$ (Theorem~\ref{rc:thm:fisher}). Band
+rules with $V\ge\bar L^2/3$ obey $\Pi\le F_c(k/3)$
+(Proposition~\ref{rc:prop:band}). Formal small-$a$ expansion around
+score profiles requires $\kappa_2<4/45$ to beat $F_c(k/3)$, whereas
+computed $\kappa_2\ge0.1322>4/45$ and diverges at $\tilde M_c=196$
+(Proposition~\ref{rc:prop:second}, Numerical result~\ref{rc:num:kappa}). &
+\FrontCell A; small-$a$ expansion formal + N; benchmark extrapolation N &
+\FrontCell Innovations theorem is \citet{fujisakikallianpurkunita1972}.
+Existence of the closed loop without delay is now proved
+(Section~\ref{tz:sec}, Table~\ref{front:tab:ledgerJ}). Second
+derivatives at kinks, clauses (R4)--(R7) and the pathwise entropy
+balance remain open (Remark~\ref{rc:rem:status}). On whether
+$F_c(k/3)$ is a ceiling at $a=\tfrac14$: the 3-step extrapolation at
+$(M,L)=(20,1.15)$ gives $0.55950\,(0.00007)$ vs $0.55848$ (Numerical
+result~\ref{rc:num:bench}), and the half-mesh and fresh-seed runs asked
+for there are reported in Numerical result~\ref{tz:num:mesh}. \tabularnewline
+\end{longtable}
+\endgroup
+
+\begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
+\caption{Claims ledger, Edition v38.0: one correction, one open
+question decided in the negative, and the four sections added there
+(Sections~\ref{lv:sec}, \ref{ji:sec}, \ref{tz:sec} and~\ref{cl:sec},
+updated with the post-audit remark fixes, completed mesh table,
+targeted literature search and Lean cores of Edition v39.0; see
+Table~\ref{front:tab:ledgerK}). N marks numbers obtained by
+floating-point computation without an interval certificate. No
+independent human review.}\label{front:tab:ledgerJ}\\
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endfirsthead
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\FrontCell Correction: the transition proposition
+(Proposition~\ref{jbs:prop:path}) &
+\FrontCell Earlier editions stated that every bounded
+solution of the transition system \eqref{jbs:eq:path} with the capacity
+condition is an equilibrium, and that concavity of the insider's problem
+did not use stationarity. Both statements are false when the price
+coefficients $\lambda_t$ vary: a round trip that buys at a low
+coefficient and sells at a high one can have unbounded payoff. Correct
+statement: such a solution is an equilibrium against all orders and
+capacities if and only if the round-trip form $\mathcal Q$ of
+\eqref{jbs:eq:Q} is nonpositive; the certificate
+$c_1\lambda_t/\lambda_{t+1}\le2-\theta_t^2$ for all $t$ is sufficient
+(strictness uses $\theta_t\ne0$, automatic on Bayes consistent paths),
+$c_1\theta_{t+1}^2\lambda_t\le4\lambda_{t+1}$ is necessary, and
+stationary coefficients satisfy the certificate. A synthetic path
+violating the condition is given after the proposition. &
+\FrontCell A; part~(d) core L;
+certificate on the published paths N &
+\FrontCell The numerical paths published earlier are not withdrawn: the
+certificate holds on all lot-corner paths (including $\Delta=0.005$, now
+proved for all lot-corner solutions in Theorem~\ref{igr:thm:lot};
+Table~\ref{front:tab:ledgerK}), the nine paths of
+Table~\ref{jbs:tab:lot} and the full-cost path (Numerical
+results~\ref{jbs:num:lot}, \ref{jbs:num:full}, \ref{igr:num:rt}). No
+statement of another section depended on the false clause. \tabularnewline
+\addlinespace
+\FrontCell Negative answer to question (O2) of Section~\ref{gf:sec:open}
+(Section~\ref{cl:sec}) &
+\FrontCell Earlier editions asked whether $V\ge c_{\mathrm{lo}}F$
+for all adapted profiles with exact Bayesian pricing and capacity on
+demand ($a>0$). It does not hold: a privately randomised mirror-decoy
+profile has $\Pi\ge F$ and $V\le CF/\sqrt{\ln(1/F)}$ for small $F$
+(Theorem~\ref{cl:thm:decoy}, Corollary~\ref{cl:cor:o2}; sharpened to
+$CF/\ln(1/F)$ for $a\ge0$ in Section~\ref{df:sec},
+Table~\ref{front:tab:ledgerK}), so
+$\liminf_{F\downarrow0}F^{-1}\inf\{V:\Pi\ge F\}=0$ and the constant of
+question (O1) is zero. Without private randomisation the rate
+$V\le F/\ell_G+CF^2$ is attained by a rule whose phase is read from the
+order flow, from every initial variance
+(Theorem~\ref{cl:thm:clockless}), and $1/\ell_G$ is exact for linear
+profiles with gains adapted to the order flow
+(Theorem~\ref{cl:thm:ray}). &
+\FrontCell A; burst-cycle checks N &
+\FrontCell Prescribed profiles under exact pricing, not equilibria of
+the capacity game (proved not to be equilibria in
+Corollary~\ref{df:cor:silent}). Remarks~\ref{cl:rem:v0}
+and~\ref{cl:rem:clockdecoy} were audited and corrected in Edition v39.0
+(flow $f=-\varkappa|\alpha|\le0$ at $V_0$; failure of coin independence
+of $(Y,\hat Y)$ under order-flow-triggered switches). Dissimulation and
+wrong-way manipulation precedents:
+\citet{huddarthugheslevine2001,chakrabortyyilmaz2004jet,chakrabortyyilmaz2004jfm,backbaruch2004,yangzhu2020};
+covert-communication analogy: \citet{bashgoeckeltowsley2013}. \tabularnewline
+\addlinespace
+\FrontCell Law~I verification and the sharp discrete constant
+(Section~\ref{lv:sec}) &
+\FrontCell Economy of Section~\ref{ld:sec}, horizon $T<\theta^*$. For
+every access schedule the candidate
+$W^{1-\gamma}e^{f^{\mathcal A}}/(1-\gamma)$ dominates the expected
+utility of every strategy, with equality at the candidate policy
+(Theorem~\ref{lv:thm:ver}); the last clause of
+Assumption~\ref{ld:ass:wp} is thereby a theorem and the additivity and
+fee formulas hold without it (Corollary~\ref{lv:cor:add}). For every
+finite state space $\mathrm{KL}(P\Vert q)\le L(q_{\min})\chi^2(P\Vert q)$,
+so $K(q)=L(q_{\min})$, with the cases of equality
+(Theorem~\ref{lv:thm:K}, Corollary~\ref{lv:cor:K}; nontrivial for
+$\chi^2<q_{\min}/(1-q_{\min})$). The binary inequality
+$\tau(1-e^{-I(d)})\le2\tau d^2$ of Example~\ref{lp:ex:binary}
+(Proposition~\ref{lv:prop:bin}). &
+\FrontCell A; two-state and binary cores L &
+\FrontCell The value before any observation needs $1-u_0C(T)>0$, which
+is a restriction only for $\gamma<1$ with access at date $0$. Horizons
+at or beyond $\theta^*$, intermediate consumption, several forecasts and
+countable state spaces are not covered. Related $f$-divergence and
+reverse Pinsker bounds:
+\citet{makurzheng2020,sasonverdu2016,binette2019,sason2026}. \tabularnewline
+\addlinespace
+\FrontCell Joint budget with independent private signals; existence
+along the transition (Section~\ref{ji:sec}) &
+\FrontCell Continuous time, $N$ insiders with independent signals of
+precision $\tau$. Exactly one profile in which each trades on the own
+forecast error has Bayesian filtering and pricing, in closed form
+(Theorem~\ref{ji:thm:closure}); it is optimal against all orders and
+capacities if and only if $k=2\xi^2\Omega$ (Theorem~\ref{ji:thm:br}),
+and unobserved research requires $\chi=G$ (Theorem~\ref{ji:thm:G}). It
+lies above the joint floor (Proposition~\ref{ji:prop:floor}); on this
+own-forecast closure family, as $\tau\to\infty$, $V/s_p\to2$ and the net
+payoff has the sign of $-6N^3+22N^2-N+1$, positive for $N\le3$ only
+(Theorem~\ref{ji:thm:limit}). Batch transition system: a solution
+exists for every capacity parameter, and with the capacity condition if
+and only if $\bar\gamma^0>2k$ (Theorem~\ref{ji:thm:exist}); for $k$ near
+$\bar\gamma^0/2$ every solution is an equilibrium with positive rent
+(Corollary~\ref{ji:cor:all}). &
+\FrontCell A; cubic sign core L; shares
+and certificate margins N &
+\FrontCell The closed-form equilibrium, the $N\le3$ precise-research
+cutoff and the nonpositive precise-research share belong to the
+one-parameter own-forecast closure family only and do not hold at
+generic costs (Section~\ref{igr:sec}, Table~\ref{front:tab:ledgerK}).
+Along the transition the report quality is given: a club optimum and free
+entry remain open; uniqueness is Corollary~\ref{uq:cor:all} (lot-corner equilibrium for all rents
+is now Theorem~\ref{igr:thm:lot}). Related higher-order belief dynamics:
+\citet{fosterviswanathan1996,pearlmansargent2005,bernhardtseilertaub2010,huotakayama2025}. \tabularnewline
+\addlinespace
+\FrontCell Law~IV loops without delay and the benchmark ceiling
+(Section~\ref{tz:sec}) &
+\FrontCell Rules $\eta(e)=\sigma_z(\beta e+g(e))$ with $g$ bounded
+Lipschitz. The price map has at most one fixed point and the delayed
+prices converge to it, with likelihoods converging in $L^1$
+(Theorem~\ref{tz:thm:fp}). Closed loops without delay exist, are unique
+in law and are the limit of the delayed loops; for bounded rules
+($\beta=0$) in the strict sense, otherwise with public price history
+(Theorem~\ref{tz:thm:loop}). The Fisher bound
+$\operatorname{E}J_t\le1/\gamma_t$ and the floor
+$\operatorname{E}V_t\ge\gamma_t$ pass to the limit
+(Corollary~\ref{tz:cor:fisher}). For continuous rules of linear growth
+limit loops exist by compactness, without uniqueness, and obey the
+collapse bound (Proposition~\ref{tz:prop:relaxed}). Benchmark
+$a=\tfrac14$, $k=\tfrac1{10}$: eleven runs over three meshes, three
+widths, five seeds, halved time step and three further rules give
+extrapolated surplus $0.55886$ to $0.56008$, pooling at $(20,1.15)$ to
+$0.56006$ (s.e.\ $0.00002$), $+0.00158$ above $F_c(k/3)=0.55848$
+(Numerical result~\ref{tz:num:mesh}). &
+\FrontCell A; 11-run mesh, domain, seed and step study N &
+\FrontCell The construction is weak; whether the order flow is a
+functional of the driving noises, and strictness for $\beta\ne0$, are
+open (Remark~\ref{tz:rem:open}; compare
+\citealp{benes1971,georgioulindquist2013,masunzhou2017}). The excess
+over $F_c(k/3)$ is a lattice computation without an interval
+certificate; for $M=30$ and $M=40$ its sign rests on the extrapolation.
+No analytic mechanism is known, and the formal small-$a$ expansion has
+the opposite sign. \tabularnewline
+\addlinespace
+\FrontCell Three Lean cores in \texttt{FamaV380}
+(Section~\ref{lean:sec:v38}) &
+\FrontCell Kernel-checked: strict monotonicity and unique root of the
+gap equation of Theorem~\ref{jmc:thm:mono}; the algebra of
+Theorem~\ref{ld:thm:sign}(i)--(iii),(v); the relaxation inequality of
+Theorem~\ref{hf:thm:floor} in dual form, with $\bar V\ge\tfrac13$ for
+$z\ge1.045$. 46 \texttt{theorem}/\texttt{lemma} declarations (63 audited
+declarations), axioms \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound} only. &
+\FrontCell L &
+\FrontCell Registered as library \texttt{FamaV380} in the 133-module
+\texttt{lakefile}. The derivation of the gap equation, the properties of
+the Riccati solution and the probabilistic inputs of the hidden-entry
+floor are hypotheses. \tabularnewline
+\end{longtable}
+\endgroup
+
+\begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
+\caption{Claims ledger, Edition v39.0: push decoys and decoy
+non-equilibrium (Section~\ref{df:sec}), independent private signals at
+generic costs and the round-trip theorem on transition paths
+(Section~\ref{igr:sec}), completed 11-run benchmark ceiling study,
+post-audit fixes and prior-art sweep, and the three Lean cores of
+Section~\ref{lean:sec:v39}. Rows are updated where Edition v40.0 changes
+their status (Table~\ref{front:tab:ledgerL}). N marks numbers obtained
+by floating-point computation without an interval certificate. Both
+theory sections had an independent automated second read that reported
+no error in a statement, and its minor corrections are incorporated.
+Targeted literature search only; no independent human
+review.}\label{front:tab:ledgerK}\\
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endfirsthead
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\FrontCell Push decoys, logarithmic rate for $a\ge0$, and decoy
+non-equilibrium (Section~\ref{df:sec}) &
+\FrontCell Gaussian Ornstein--Uhlenbeck or Brownian fundamental
+($a\ge0$), capacity on demand, exact Bayesian two-component mixture
+pricing with exact cycle-end retraction and no disclosure burst
+(Lemma~\ref{df:lem:two}). Push decoys attain $\Pi\ge F$ at
+$V\le CF/\ln(1/F)$ for small $F$ with explicit constant
+$C=18432\,\varkappa^2/(\sigma_z\sqrt\Sigma\ln2)$, settling $a=0$ in the
+negative (Theorem~\ref{df:thm:push}, Corollary~\ref{df:cor:log}). For
+all privately adapted profiles: diffusion speed limit on error creation
+and Gaussian-coupling bound on harvest against a frozen signal
+(Propositions~\ref{df:prop:speed}, \ref{df:prop:frozen}); in two-world
+profiles $\operatorname{E}^1\int(1-w)\,d\Lambda\le\lambda+2\ln2$ and
+deterministic push schedules satisfy the matching lower bound
+$\mathcal V_j/\mathcal P_j\ge\varkappa^2\bar r_1/(4\sigma_z\sqrt\Sigma(\lambda+2\ln2))$
+as $\bar\gamma\to0$ (Propositions~\ref{df:prop:acct},
+\ref{df:prop:family}). Incentives: any silent mispriced state yields
+unbounded payoff, ruling out equilibrium for all four burst/decoy
+profiles (Proposition~\ref{df:prop:zero}, Corollary~\ref{df:cor:silent});
+always faking gains by $>1/q$ (Proposition~\ref{df:prop:fake}); every
+equilibrium of the rational-coin game, in which the trader chooses only
+the frequency of fake cycles inside one family, has negative profit
+$J(q^*;q^*)\le G_0/P<0$ (Theorem~\ref{df:thm:coin}). &
+\FrontCell A; 16-filter price check, closed-loop MC and reduced-diffusion
+rate checks N &
+\FrontCell Sublinear rates are properties of prescribed profiles under
+exact Bayesian pricing, not equilibrium outcomes. A lower bound
+$V\ge cF/\ln^m(1/F)$ across all privately adapted profiles is not proved in
+Section~\ref{df:sec} (the missing within-block variation
+$\operatorname{E}\int(g(e_r)-g(e_s))\,dI_r$ is
+isolated in Remark~\ref{df:rem:missing}); for $4ak\le\Sigma$ it is
+Corollary~\ref{vc:cor:sharp}, with $m=1$. Proposition~\ref{df:prop:family}
+carries $\bar r_1$ and assumes deterministic push bias. The negative
+profit of the coin game is not a property of the capacity game: there
+every equilibrium has a positive surplus
+(Table~\ref{front:tab:ledgerL}). Whether the on-demand capacity game has
+any exact equilibrium for a stationary Gaussian fundamental is open; for a small rent
+Theorem~\ref{dx:thm:main} gives an approximate one. \tabularnewline
+\addlinespace
+\FrontCell Independent private signals at generic costs
+(Section~\ref{igr:sec:indep}) &
+\FrontCell Continuous-time stationary economy of Section~\ref{ji:sec:indep},
+$N\ge2$. Exact best response to a $K$-state symmetric linear profile is
+an LQG filter-and-control rule of private dimension $K+1$
+(Proposition~\ref{igr:prop:br}). Profile optimality holds iff the single
+exact best-response gain $\varepsilon=0$, forcing non-minimality in
+dimension $K+1$; under Hurwitz price response with
+$\operatorname{Re}H(\nu/2+i\omega)\ge0$, the objective is jointly
+concave in $(x,T)$ and profile orders lie within $\sqrt{2T\varepsilon}$
+of the best response (Theorem~\ref{igr:thm:eps}). The joint floor
+$V\ge\underline V(F)$ holds for every symmetric profile satisfying
+$k=\langle x_i^2\rangle/(2T^2)$, with equality in the revenue-cost step
+iff $x_i\propto m_i-p$ (Proposition~\ref{igr:prop:floor}). Across all 34
+tested economies $\varepsilon_K$ falls geometrically (by $10$ to
+$1.2\cdot10^4$ per state) to rounding error; generic-cost equilibrium
+candidates show positive research shares at most tested points (up to $+0.07$) and
+positive net rents for $N=4,5$, narrowing two closure-family statements
+of Section~\ref{ji:sec} (Numerical results~\ref{igr:num:hier},
+\ref{igr:num:generic}). &
+\FrontCell A; 34-economy hierarchy and 7 generic-cost candidates N &
+\FrontCell Geometric convergence $\varepsilon_K\to0$ is observed in 34
+economies, not proved analytically; infinite dimensionality of the
+generic equilibrium statistic is a parameter-count heuristic
+(Remark~\ref{igr:rem:count}), not a theorem; large precision deviations
+are checked on a 13-point grid with re-optimised capacity, and one-state
+exclusion uses a three-start sign-restricted search; uniqueness is open. \tabularnewline
+\addlinespace
+\FrontCell Round-trip recursion and lot-corner equilibrium for all rents
+(Section~\ref{igr:sec:rt}) &
+\FrontCell Batch transition system \eqref{jbs:eq:path}. In post-trade
+gap displacements the round-trip form $\mathcal Q$ is tridiagonal, so
+$\mathcal Q\le0$ iff the scalar chain recursion
+$h_1=1$, $h_{t+1}=1-\kappa_t/h_t$ ($\kappa_t=c_1\theta_{t+1}^2\lambda_t/(4\lambda_{t+1})$)
+stays positive (Theorem~\ref{igr:thm:chain}). On any solution of
+\eqref{jbs:eq:path}, the gap certificate
+$g_{t+1}\ge c_1\theta_{t+1}\phi_tg_t$ reduces to an explicit inequality
+$\mathcal L_c(y_t)\ge\alpha^2qc^2$ in the trade share $y_t$ alone, free
+of capacity cost, and implies $\mathcal Q<0$ (Lemma~\ref{igr:lem:id},
+Theorem~\ref{igr:thm:gap}, Lemma~\ref{igr:lem:L}). In the lot corner
+($\Sigma=s=0$, $a\ge0$, $q<1$, $N\ge1$) every solution satisfies the gap
+certificate for all $t$, proving equilibrium at every capacity rent $k$,
+insider count, batch length and prior variance
+(Theorem~\ref{igr:thm:lot}). For a moving fundamental ($a>0,\iota>0$)
+the certificate holds whenever $T\le(\sigma/N)\sqrt{y^\circ/(\gamma_{\max}\Delta)}$
+(Proposition~\ref{igr:prop:prim}) and holds on all 26 benchmark and 958
+random paths tested, whereas \eqref{jbs:eq:cert} fails on 72 random
+paths (Numerical result~\ref{igr:num:rt}). &
+\FrontCell A; 26 benchmark paths and 958 random economies N &
+\FrontCell Status changed in Edition v40.0
+(Table~\ref{front:tab:ledgerL}): for a moving fundamental the capacity
+cap is removed for $N\ge2$ by a proof of $\kappa_t\le\tfrac14$ on every
+solution, and for $N=1$ the gap certificate is false on computed
+solutions, so the statement that it held on all paths tested is limited
+to the paths of Numerical result~\ref{igr:num:rt}. Edition v41.0
+settles $N=1$ (Theorem~\ref{np:thm:N1}) and uniqueness of transition paths
+(Corollary~\ref{uq:cor:all}). Still open: club report choice and free entry along
+the transition. \tabularnewline
+\addlinespace
+\FrontCell Completed 11-run ceiling table, remark repairs and transfer
+sweep (Sections~\ref{tz:sec:mesh}, \ref{cl:sec}, \ref{jbs:sec:embed}) &
+\FrontCell Numerical result~\ref{tz:num:mesh} incorporates all 11
+completed lattice-filter runs, adding quarter-mesh $0.00625$ on $[-8,8]$
+($0.56007\pm0.00004$) and halved time step $h=1.25\times10^{-4}$
+($0.56001\pm0.00005$, unextrapolated $\Pi(h)=0.55977$); pooled
+$(M,L)=(20,1.15)$ is $0.56006$ (s.e.\ $0.00002$), $+0.00158$ above
+$F_c(k/3)=0.55848$. Audited repairs in Remark~\ref{cl:rem:v0}
+($f=-\varkappa|\alpha|\le0$), Remark~\ref{cl:rem:clockdecoy} (coin
+dependence of order-flow switches), Proposition~\ref{jbs:prop:path}(d)
+($\theta_t\ne0$ in strictness) and Remark~\ref{sa:rem:obstruction}(3).
+Targeted sweep across chapters found no further unproved transfer of a
+stationary argument to time-varying coefficients. &
+\FrontCell A; 11-run lattice study N &
+\FrontCell Threshold excess over $F_c(k/3)$ remains an uncertified
+discrete-time lattice computation without an analytic mechanism for the
+sign change between $a\to0$ and $a=\tfrac14$. The transfer sweep was
+regex-guided and targeted, not a full line-by-line re-proof of earlier
+chapters. \tabularnewline
+\addlinespace
+\FrontCell Three new Lean~4 cores
+(Section~\ref{lean:sec:v39}) &
+\FrontCell Kernel-checked in namespace \texttt{FamaV390}:
+\texttt{RoundTripCertificateCore} (Proposition~\ref{jbs:prop:path}(d):
+exact two-square dissipation identity, series summability,
+$\mathcal Q\le0$, strictness $\mathcal Q<0$ for $\theta_t\ne0$, two-date
+necessary condition); \texttt{ReversePinskerBinaryCore}
+(Theorem~\ref{ld:thm:log}(iii), Lemma~\ref{lv:lem:two},
+Proposition~\ref{lv:prop:bin}: two-state $\mathrm{KL}\le L(q_{\min})\chi^2$
+with sharpness and symmetric binary report inequality);
+\texttt{CubicInsiderCapCore} (Theorem~\ref{ji:thm:limit}: exact rational
+combination and cubic numerator sign cutoff at $N\le3$). 53
+\texttt{theorem} declarations (1,013 lines), 50 public declarations
+audited to \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound} only. Now registered as the fifth library
+\texttt{FamaV390} of the 133-module \texttt{lakefile}. &
+\FrontCell L &
+\FrontCell Each module compiles individually against Mathlib v4.36.0;
+the recorded full build covers the first three libraries. Not
+formalised: parts~(o) and~(n) of Proposition~\ref{jbs:prop:path}, the
+derivation of the $\tau\to\infty$ asymptotic inputs of
+Theorem~\ref{ji:thm:limit}, and Section~\ref{df:sec}. The $n\ge3$ case
+of Theorem~\ref{lv:thm:K} and the algebra of Section~\ref{igr:sec:rt}
+are formalised in Edition v40.0 (Table~\ref{front:tab:ledgerL}). \tabularnewline
+\end{longtable}
+\endgroup
+
+\begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
+\caption{Claims ledger, Edition v40.0: what every equilibrium of the
+capacity game obeys (Section~\ref{ef:sec}), round trips with a moving
+fundamental (Section~\ref{mru:sec}), the sign change of the threshold
+gap (Section~\ref{fb:sec}), and two new Lean cores
+(Section~\ref{lean:sec:v40}). N marks numbers obtained by floating-point
+computation without an interval certificate. Sections~\ref{ef:sec}
+and~\ref{mru:sec} each had one independent automated second read, which
+reported no error in a statement and whose corrections of hypotheses
+and wording are incorporated; Section~\ref{fb:sec} had none. Targeted
+literature search only; no independent human
+review.}\label{front:tab:ledgerL}\\
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endfirsthead
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\FrontCell Mimicry and the surplus of every equilibrium
+(Section~\ref{ef:sec}) &
+\FrontCell Capacity on demand, proportional rent $\varkappa|x|$,
+stationary Ornstein--Uhlenbeck fundamental ($a>0$, $2k<V_0$), strategies
+defined by laws with private randomisation. A strategy with the public
+forecast functional of a profile produces the same law of order flow,
+and its payoff against the price rule of the profile is its covariance
+with the fundamental minus rent minus a finite constant
+(Lemma~\ref{ef:lem:law}, Theorem~\ref{ef:thm:mimic}). Against every
+price rule that is square integrable on Brownian paths a centred
+strategy earns its own profile surplus (Theorem~\ref{ef:thm:centred}).
+Against every real-valued price rule the trader can earn
+$\mathfrak F_{\rm cen}$ up to any $\eta>0$, so every equilibrium
+has $\Pi\ge\mathfrak F_{\rm cen}\ge F_c(2k/\pi)$
+($0.4656$ at the benchmark), and a centred equilibrium attains
+$\mathfrak F_{\rm cen}$ (Theorems~\ref{sr:thm}
+and~\ref{ef:thm:centred}). A simple slow strategy earns
+$\Pi_{\min}>0$ against every price rule ($0.02915$ at the benchmark;
+Theorem~\ref{ef:thm:pos}). No equilibrium has a linear price
+with constant impact (Corollary~\ref{ef:cor:linear}). &
+\FrontCell A; simulation against eight price rules N &
+\FrontCell Existence of an exact equilibrium is not proved (for a small rent
+Theorem~\ref{dx:thm:main} gives an approximate one), and neither is
+attainment or the value of $\mathfrak F_{\rm cen}$. The inconspicuous
+trade identity is that of \citet{kyle1985} and \citet{back1992}, and
+Lemma~\ref{ef:lem:law} is a classical method. The negative profit of
+Theorem~\ref{df:thm:coin} concerns the restricted coin game only.
+Corollary~\ref{ef:cor:linear} needs the proportional rent and $a>0$;
+linear equilibria exist under quadratic costs with a fixed value. \tabularnewline
+\addlinespace
+\FrontCell Conditional equilibrium floor and the within-block term
+(Section~\ref{ef:sec}) &
+\FrontCell Every equilibrium satisfies
+$V\ge v_*(F_*)\ge(v_*(F_*)/c_0)\,\Pi$, where $V=\liminf_HV_H$ and $v_*(F)$ is the
+infimum of this error over profiles with surplus at least $F$
+(Corollary~\ref{ef:cor:reduce}). For stationary profiles with $xe\ge0$:
+$V\ge2k(1-V/V_0)/(27s^2r^2)$ with the public ratio
+$r=\operatorname{E}[\lambda R]/(\operatorname{E}\lambda\operatorname{E}R)$,
+a rate bound in three further ratios, and an $L^{2q}$ form of
+Theorem~\ref{ca:thm:impact} (Theorem~\ref{ef:thm:comove}). Mean-square
+modulus $\operatorname{E}(e_t-e_s)^2\le6\Sigma(t-s)(1+a(t-s)/4)$ for
+every profile; the within-block term of Remark~\ref{df:rem:missing} is
+bounded by the root mean square surprise order; and
+$V\operatorname{E}R^2\ge c_0^2(1-V/V_0)^2/(27s^2)$
+(Propositions~\ref{ef:prop:modulus}, \ref{ef:prop:rent},
+Theorem~\ref{ef:thm:energy}). Memoryless rules: exact flux identity and
+floors in the conditional impact (Proposition~\ref{ef:prop:flux},
+Corollary~\ref{ef:cor:memoryless}). &
+\FrontCell A; 87 resolved lattice-filter runs N &
+\FrontCell In Edition v40.0 the floor was conditional on $v_*(F_*)>0$. This is now
+proved for $a>0$ and $2k<V_0$ (Corollary~\ref{vc:cor:stat}), and the lower bound of order $F/\ln(1/F)$ is
+proved for $4ak\le\Sigma$ (Corollary~\ref{vc:cor:sharp}). No equilibrium argument
+bounds $r$ (Remark~\ref{ef:rem:supply}), and the energy bound is not uniform in the
+surprise order. For memoryless rules the dispersion of the impact is measured
+(coefficient of variation at most $0.26$), not bounded; the least
+variance at positive surplus in the scan is $0.0690$ against the
+reflection value $0.0662$. Two under-resolved runs are discarded. The
+check of Theorem~\ref{ef:thm:comove}(b) is a consistency check. \tabularnewline
+\addlinespace
+\FrontCell Round trips with a moving fundamental
+(Section~\ref{mru:sec}) &
+\FrontCell Batch transition system \eqref{jbs:eq:path}, $a\ge0$,
+$\iota\ge0$, $q<1$. The gap certificate (G1) at $t$ implies
+$\kappa_t\le\tfrac14$ at $t$, and a violation of the scalar bound forces
+four explicit inequalities (Lemmas~\ref{mru:lem:forms},
+\ref{mru:lem:viol}, Corollary~\ref{mru:cor:weaker}). For $N\ge2$,
+$\kappa_t\le\tfrac14$ on every solution for all primitives, hence
+$\mathcal Q<0$, every solution with the capacity condition is an
+equilibrium against all orders and capacities, and an equilibrium exists
+if and only if $\bar\gamma^0>2k$ (Theorem~\ref{mru:thm:N2},
+Corollary~\ref{mru:cor:exist}): the capacity cap of
+Proposition~\ref{igr:prop:prim} and the threshold of
+Corollary~\ref{ji:cor:all} are removed for $N\ge2$. For $N=1$ the bound
+is proved when $\alpha^2q^2\le\tfrac12$, when $y_t\le y^\sharp$, and in
+two ranges of $y_{t+1}$ (Proposition~\ref{mru:prop:N1},
+Corollary~\ref{mru:cor:N1}), and reduced to a three-batch persistence
+property (Proposition~\ref{mru:prop:red}). The transition is a planar
+injective recursion (Proposition~\ref{mru:prop:planar}). &
+\FrontCell A; $657{,}977$ random states, $1320$ economies N &
+\FrontCell For $N=1$ with a moving fundamental, (G1) is false: a
+computed solution violates it at four batches while remaining an
+equilibrium (Numerical result~\ref{mru:num:G1}); Edition v41.0 certifies this in
+interval arithmetic for every $g_0\ge798$ at the same primitives
+(Theorem~\ref{gc:thm:main}). It also proves $\kappa_t\le\tfrac14$ for $N=1$ on every
+solution (Theorem~\ref{np:thm:N1}), without the persistence property as a hypothesis, and
+uniqueness of the transition solution when $\gamma_1>0$ (Corollary~\ref{uq:cor:all},
+computer-assisted in part). The club's choice of report
+quality along the transition is not addressed. \tabularnewline
+\addlinespace
+\FrontCell Sign change of the threshold gap (Section~\ref{fb:sec}) &
+\FrontCell $\Sigma=\sigma_z=1$, $k=\tfrac1{10}$, threshold rules
+$M\operatorname{sign}(e)(|e|-L)_+$ under the exact Bayesian price of the
+discrete-time lattice model. On fresh paths the extrapolated gap between
+the best rule found and $F_c(k/3)$ is $-0.00151$ at $a=0.03$, $-0.00012$
+at $a=0.15$, $+0.00019$ at $a=0.17$ and $+0.00155$ at $a=0.25$, with a
+zero at $a_*=0.156$ (statistical s.e.\ $0.002$) from steps $h,2h,4h$ and
+$0.152$ ($0.003$) from $h/2,h,2h$ (Numerical results~\ref{fb:num:gap},
+\ref{fb:num:astar}). &
+\FrontCell N &
+\FrontCell Numerical only: no interval certificate, no proof of
+continuity in $a$ or of uniqueness of the zero. Between $a=0.15$ and
+$0.19$ the sign depends on the step extrapolation (unextrapolated zeros
+$0.192$ at $h$ and $0.171$ at $h/2$). The pairs $(M,L)$ at
+$a=0.13,0.14,0.16,0.17$ are interpolated, not optimised; a better rule
+would lower $a_*$. One value of $k$. No analytic mechanism. \tabularnewline
+\addlinespace
+\FrontCell Two new Lean~4 cores (Section~\ref{lean:sec:v40}) &
+\FrontCell Kernel-checked in namespaces \texttt{FamaV400.SimplexPinsker}
+and \texttt{FamaV400.JacobiLot}: \texttt{ReversePinskerSimplexCore}
+(Theorem~\ref{lv:thm:K} for every finite state space: the bound, its
+equality cases and minimality of $L(q_{\min})$);
+\texttt{JacobiLotCornerCore} (Theorem~\ref{igr:thm:chain} for finitely
+supported orders and under the certificate, Lemma~\ref{igr:lem:id},
+Theorem~\ref{igr:thm:gap}, Lemma~\ref{igr:lem:L} and
+Theorem~\ref{igr:thm:lot}). 78 \texttt{theorem} declarations (2,652
+lines), 77 public declarations audited to \texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound} only. Total formal
+distribution of that edition: 72,953 lines, all registered in the six-library
+\texttt{lakefile.lean} of the repository (these two as
+\texttt{FamaV400}) and built in its continuous integration. &
+\FrontCell L &
+\FrontCell The recorded axiom check compiled each file individually
+against Mathlib v4.36.0. Every theorem about paths is conditional on a
+\texttt{Path} structure of which no instance is constructed: existence
+of a solution, the capacity condition, the step from no profitable
+round trip to equilibrium, and the extension of the exact test beyond
+finitely supported orders are not formalised. Nothing of
+Sections~\ref{mru:sec}, \ref{ef:sec} or~\ref{fb:sec} is formalised. \tabularnewline
+\end{longtable}
+\endgroup
+
+\input{chapters/ledger_v410.tex}
+\input{register/ledger_parts.tex}
+
+\paragraph{Reading the ledger.}
+Three rules prevent the most likely misreadings. First, a Lean tag on a
+row certifies the algebraic or finite-state core named in the evidence
+column, under the stochastic hypotheses stated with the theorem; it does
+not certify the theorem as a whole. Second, an interval certificate
+speaks for its box and calibration only, and an undecided enclosure is
+neither a pass nor a failure. Third, the empirical row neither supports
+nor refutes any theorem: its own acceptance gate is not met, and it is
+reported for completeness.
+
+\paragraph{Sources and reproduction.}
+The formal development, the certificates and their checkers, and the
+compiled text are available at
+\url{https://github.com/sebthedoc/the-price-of-being-right}, with a
+companion site at
+\url{https://sebthedoc.github.io/the-price-of-being-right/}. Archived
+editions are listed under the concept DOI
+\href{https://doi.org/10.5281/zenodo.25565264}{\texttt{10.5281/zenodo.25565264}},
+which resolves to the latest one; Edition v40.1 has the version DOI
+\href{https://doi.org/10.5281/zenodo.25591132}{\texttt{10.5281/zenodo.25591132}}.
+% v41.0: add the version DOI and the arXiv identifier of this edition here.
+Errors, counterexamples and referee reports are invited at the
+repository or at
+\href{mailto:sebastian.sonntag@tuni.fi}{\texttt{sebastian.sonntag@tuni.fi}}.
+

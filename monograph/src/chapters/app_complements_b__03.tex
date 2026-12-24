@@ -1,0 +1,297 @@
+% piece of app_complements_b
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\section{Fixed points of policy iteration in the multi-round Kyle model}
+\label{cb:sec:kyle}
+
+In the discrete model of \citet{kyle1985} with $N$ auctions the linear
+equilibrium is the fixed point of a map that sends a trading policy to
+the insider's best response against the prices it induces. This section
+finds all fixed points of that map and counts the unstable directions
+at each of them. There are exactly $2^N$ fixed points, one for each
+sign pattern, and only one satisfies the second-order conditions
+(Proposition~\ref{cb:prop:fp}). The characteristic polynomial of the
+Jacobian is a product of scalar transfer factors
+(Theorem~\ref{cb:thm:det}), the parity of the number of unstable
+directions is given by a sign (Proposition~\ref{cb:prop:parity}), and
+the number itself equals the number of adjacent pairs of positive signs
+whenever no run of positive signs is longer than $25$
+(Theorem~\ref{cb:thm:count}). The last statement is computer-assisted:
+it rests on the two ball-arithmetic computations of
+Certificates~\ref{cb:cert:circle} and~\ref{cb:cert:witness}. No rule is
+proved for longer runs. Instability of the iteration at the equilibrium
+for $N\ge3$ is due to \citet{cetinlarsen2024}; the equilibrium
+recursion is that of \citet{kyle1985}, formalised in the target
+\texttt{KyleEquilibrium} of Chapter~\ref{ch:lean-boundary} in the record of the complete book. A targeted
+literature search found no earlier classification of the fixed points,
+no transfer form of the characteristic polynomial and no count of the
+unstable directions; the search was not exhaustive, and these
+statements are made without a claim of priority beyond it.
+
+Normalise the time step, the noise variance and the prior variance of
+the value to one. For a policy $\beta\in\R^N$ let
+\[
+ x_n=\beta_n^2\Sigma_{n-1},\qquad
+ \Sigma_n=\frac{\Sigma_{n-1}}{1+x_n},\qquad\Sigma_0=1,\qquad
+ \lambda_n=\beta_n\Sigma_n .
+\]
+The insider's best response is computed backwards from $\alpha_N=0$ by
+\[
+ \beta_n'=\frac{1-2\alpha_n\lambda_n}
+ {2\lambda_n(1-\alpha_n\lambda_n)},\qquad
+ \alpha_{n-1}=\frac{1}{4\lambda_n(1-\alpha_n\lambda_n)},
+\]
+and $\mathsf T\beta=\beta'$, defined where every $\lambda_n$ and every
+$1-\alpha_n\lambda_n$ is nonzero. The second-order condition of the
+insider at step $n$ is $\lambda_n(1-\alpha_n\lambda_n)>0$. Put
+\[
+ u_n=\alpha_n\lambda_n,\qquad Y(u)=\frac{1-2u}{2(1-u)},\qquad
+ y_n=Y(u_n).
+\]
+
+\begin{proposition}[all fixed points]\label{cb:prop:fp}
+At a fixed point of $\mathsf T$, $u_N=0$, $u_n<\frac12$ and
+$x_n=y_n/(1-y_n)$ for every $n$, and for $n<N$ the number $u_n$ is the
+unique root $t<\frac12$ with the sign
+$s_n=\operatorname{sign}(\beta_n\beta_{n+1})$ of
+\begin{equation}\label{cb:eq:root}
+ 8\,(1-2u_{n+1})\,t^2(1-t)=1-2t .
+\end{equation}
+Conversely every sign vector in $\{+,-\}^N$ is the sign vector of
+exactly one fixed point. Thus $\mathsf T$ has exactly $2^N$ fixed
+points, and the only one that satisfies all second-order conditions is
+the one with every $\beta_n>0$, which is the equilibrium of
+\citet{kyle1985}.
+\end{proposition}
+
+\begin{proof}
+At a fixed point $\beta_n\lambda_n=Y(u_n)=y_n$, while by definition
+$\beta_n\lambda_n=x_n/(1+x_n)\in(0,1)$. Hence $x_n=y_n/(1-y_n)$, and
+$0<Y(u_n)<1$ forces $u_n<\frac12$. Then
+$\lambda_n^2=y_n(1-y_n)\Sigma_{n-1}$ and
+$\Sigma_n=(1-y_n)\Sigma_{n-1}$, so
+$\lambda_n^2/\lambda_{n+1}^2=y_n/(y_{n+1}(1-y_{n+1}))$. The recursion
+for $\alpha$ gives $u_n=\lambda_n/(4\lambda_{n+1}(1-u_{n+1}))$, whose
+sign is $s_n$ because $1-u_{n+1}>\frac12$. Squaring and using
+$y_{n+1}(1-y_{n+1})=(1-2u_{n+1})/(4(1-u_{n+1})^2)$ gives
+$4(1-2u_{n+1})u_n^2=Y(u_n)$, which is \eqref{cb:eq:root}. On $(0,\frac12)$
+the quotient $t^2/Y(t)$ increases from $0$ to $\infty$. On
+$(-\infty,0)$ its logarithmic derivative is
+$2/t+1/((1-t)(1-2t))<0$, so it decreases from $\infty$ to $0$. Since
+$1-2u_{n+1}>0$, the root of each sign is unique. Conversely, given a
+sign vector of $\beta$, define $u_n$ backwards from $u_N=0$ by
+\eqref{cb:eq:root} with signs $s_n$, then $y_n$, $x_n$, $\Sigma_n$ and
+$\beta_n=\pm\sqrt{x_n/\Sigma_{n-1}}$ with the prescribed signs. The
+computation above, read backwards, shows by induction from $n=N$ that
+$\alpha_n\lambda_n=u_n$, hence $\beta_n'=y_n/\lambda_n=\beta_n$.
+Finally $1-u_n>\frac12$, so the second-order condition at step $n$ is
+$\lambda_n>0$, that is $\beta_n>0$.
+\end{proof}
+
+Fix a fixed point and write $w=(s_1,\dots,s_{N-1})$ for its word of
+signs. For a complex number $\mu$ let
+\[
+ \ell_n=\mu y_n+1-2y_n,\qquad c_n=(1-2y_n)(1-y_n),
+\]
+and define polynomials in $\mu$ by $(S_N,X_N)=(1,\frac12)$ and, for
+$n<N$,
+\begin{equation}\label{cb:eq:transfer}
+ S_n=\ell_nS_{n+1}-2y_nc_nX_{n+1},\qquad
+ X_n=y_n\ell_nS_{n+1}+c_n\ell_nX_{n+1}.
+\end{equation}
+With $\tau_n=X_n/S_n$, a rational function of $\mu$, and
+$H_n=\ell_n-2y_nc_n\tau_{n+1}$, the recursion reads
+\begin{equation}\label{cb:eq:tau}
+ S_n=H_nS_{n+1},\qquad
+ \tau_n=\frac{\ell_n\,(y_n+c_n\tau_{n+1})}{H_n},\qquad\tau_N=\tfrac12 .
+\end{equation}
+The polynomial $S_1$ has degree $N-1$ and leading coefficient
+$\prod_{n<N}y_n>0$.
+
+\begin{theorem}[transfer form of the Jacobian]\label{cb:thm:det}
+Let $\mathsf J$ be the Jacobian of $\mathsf T$ at a fixed point. Then
+\[
+ \det(\mu I-\mathsf J)=\mu\,\frac{S_1(\mu)}{\prod_{n<N}y_n}
+ =\mu\prod_{n<N}\frac{H_n(\mu)}{y_n}.
+\]
+\end{theorem}
+
+\begin{proof}
+Use the relative variations $p_n=\delta\beta_n/\beta_n$, which change
+$\mathsf J$ by a similarity, together with
+$q_n=\delta\log\Sigma_n$, $L_n=\delta\log|\lambda_n|$ and, for $n<N$,
+$a_n=\delta\log|\alpha_n|$. At the fixed point $x_n/(1+x_n)=y_n$,
+$u_n/(1-u_n)=1-2y_n$ and $u_n/((1-u_n)(1-2u_n))=c_n/y_n$, so the
+linearisation is $q_0=0$,
+\[
+ q_n=(1-y_n)q_{n-1}-2y_np_n,\qquad
+ L_n=(1-2y_n)p_n+(1-y_n)q_{n-1},
+\]
+\[
+ a_{n-1}=(1-2y_n)a_n-2y_nL_n\quad(n<N),\qquad a_{N-1}=-L_N,
+\]
+and the eigenvalue equations are $\mu p_N+L_N=0$ and
+\[
+ \mu p_n+L_n+\frac{c_n}{y_n}\,(a_n+L_n)=0\qquad(n<N).
+\]
+At $n=N$ no variation of $\alpha_N=0$ enters, because $\alpha_N$ is
+fixed. The equations for $q$ and $a$ have unit pivots, so
+$\det(\mu I-\mathsf J)$ is the product of the pivots obtained for
+$p_N,p_{N-1},\dots,p_1$ by elimination in this order. Since
+$L_N=\frac12q_{N-1}$, the pivot of $p_N$ is $\mu$, and
+$a_{N-1}=-\frac12q_{N-1}=-(1-\tau_N)q_{N-1}$. Suppose
+$a_n=-(1-\tau_{n+1})q_n$. Substituting $q_n$ and $L_n$, the equation
+for $p_n$ becomes
+\[
+ \frac{1}{y_n}\Bigl[H_n\,p_n
+ +(1-y_n)(y_n+c_n\tau_{n+1})\,q_{n-1}\Bigr]=0 ,
+\]
+where $y_n(1-2y_n)+c_n=1-2y_n$ was used; so the pivot is $H_n/y_n$.
+Solving for $p_n$ and inserting into the equation for $a_{n-1}$ gives
+\[
+ a_{n-1}=-\Bigl[(1-y_n)\bigl(1-(1-2y_n)\tau_{n+1}\bigr)
+ -\frac{2y_nc_n\tau_{n+1}(y_n+c_n\tau_{n+1})}{H_n}\Bigr]q_{n-1}
+ =-(1-\tau_n)\,q_{n-1},
+\]
+because $(1-y_n)(1-(1-2y_n)\tau_{n+1})=1-(y_n+c_n\tau_{n+1})$ and
+$H_n+2y_nc_n\tau_{n+1}=\ell_n$, so that the bracket is
+$1-\ell_n(y_n+c_n\tau_{n+1})/H_n$. Hence
+$\det(\mu I-\mathsf J)=\mu\prod_{n<N}H_n/y_n=\mu S_1/\prod_{n<N}y_n$
+for every $\mu$ at which no $H_n$ vanishes, and for all $\mu$ by
+continuity.
+\end{proof}
+
+Let $U$ be the number of eigenvalues of $\mathsf J$ outside the closed
+unit disc, counted with multiplicity, and let $J_{++}$ be the number of
+indices $n\le N-2$ with $s_n=s_{n+1}=+$.
+
+\begin{proposition}[parity]\label{cb:prop:parity}
+$S_1>0$ on $[1,\infty)$. If $S_1(-1)\ne0$, then
+$(-1)^U=(-1)^{N-1}\operatorname{sign}S_1(-1)$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu\ge1$ and $\tau\in[0,1]$, and write $y,c,\ell$ for
+$y_n,c_n,\ell_n$ with $n<N$, so that $y\in(0,1)$, $y\ne\frac12$ and
+$\ell\ge1-y>0$. The number $H=\ell-2yc\tau$ is positive: if
+$y<\frac12$, then $c>0$ and $H\ge(1-y)-2yc=(1-y)(1-2y+4y^2)$; if
+$y>\frac12$, then $c<0$ and $H\ge\ell$. Moreover
+$\tau'=\ell(y+c\tau)/H$ lies in $[0,1]$: $y+c\tau\ge\min\{y,y+c\}>0$
+because $y+c=1-2y+2y^2$, and $H-\ell(y+c\tau)$ is affine in $\tau$
+with the values $\ell(1-y)$ at $\tau=0$ and $2y^2(1-y)\mu$ at
+$\tau=1$. By induction from $\tau_N=\frac12$, every $\tau_n$ lies in
+$[0,1]$ and every $H_n$ is positive, so $S_1=\prod_{n<N}H_n>0$. The
+polynomial $S_1$ is real with positive leading coefficient and degree
+$N-1$, its nonreal roots come in conjugate pairs of equal modulus, and
+it has no root in $[1,\infty)$. So $U$ has the parity of the number of
+roots in $(-\infty,-1)$, which is determined by the sign of $S_1$ at
+$-1$ relative to its sign $(-1)^{N-1}$ at $-\infty$.
+\end{proof}
+
+The two certificates below were produced with a ball-arithmetic library
+(complex and real balls given by a midpoint and a radius, with outward
+rounding of every operation). In both, the roots $u_n$ of
+\eqref{cb:eq:root} are enclosed between consecutive points of a dyadic
+grid by exact integer evaluation of the sign of the cubic.
+
+\begin{certificate}[half-plane conditions on the unit circle]
+\label{cb:cert:circle}
+Let $\mathcal W_{25}$ be the set of sign words of any finite length in
+which every run of consecutive $+$ has length at most $25$. For every
+$N\ge2$, every fixed point with word $w\in\mathcal W_{25}$, every $\mu$
+with $|\mu|=1$ and every $n<N$:
+\[
+ \operatorname{Re}H_n(\mu)>0\ \text{ if }s_n=s_{n+1}=+,\qquad
+ \operatorname{Re}\bigl(H_n(\mu)\,\bar\mu\bigr)>0\ \text{ otherwise},
+\]
+where the first alternative requires $n\le N-2$, and $\tau_{n+1}(\mu)$
+is finite.
+
+\emph{Computation.} Every word of $\mathcal W_{25}$, read from $n=N-1$
+downwards, is a concatenation of blocks $(+^r,-)$ with $0\le r\le25$,
+followed by an incomplete block. A state is the pair
+$(u_{n+1},\tau_{n+1})$ at the start of a block; it is $(0,\frac12)$ at
+$n=N-1$, and otherwise $u_{n+1}$ is a negative root. The inequality
+$1/d-1/D=1+d-d^2\le\frac54$ for a positive root, with $d=1-2u_n$ and
+$D=1-2u_{n+1}$, shows that every negative root reached lies in
+$(-3,0)$; the program also checks this. The interval $(-3,0)$ is
+divided into cells of length $2^{-7}$, and the upper half of the unit
+circle into closed arcs, each enclosed in a square complex ball. For
+each arc, a disc for $\tau$ is attached to each cell and enlarged until
+the family of discs is mapped into itself by all blocks; at every step
+of every block, started from every cell and from $(0,\frac12)$, the
+program verifies the half-plane condition of that step, the lower bound
+$|H_n|>0$ over the disc, and the enclosure of the image of the disc
+under \eqref{cb:eq:tau}. An arc on which a test is not decided is
+bisected, with cells of length $2^{-9}$ and $2^{-11}$ on short arcs.
+The computation, at $100$ bits with roots on the grid $2^{-64}$,
+terminates with $89$ arcs and $69{,}605$ disc updates, every test
+passed. The lower half of the circle follows by complex conjugation.
+\end{certificate}
+
+\begin{certificate}[a word with a run of length 26]
+\label{cb:cert:witness}
+Let $N=81$ and $w=(+^{26},-,+^{26},-,+^{26})$, so that $J_{++}=75$. The
+coefficients of the polynomial $S_1$, of degree $80$, are enclosed at
+$384$ bits from \eqref{cb:eq:transfer}, with roots on the grid
+$2^{-344}$. The Schur--Cohn recursion, in which every comparison of the
+moduli of the two extreme coefficients is decided strictly by the
+enclosures, shows that $S_1$ has exactly $6$ roots in the open unit
+disc and none on the unit circle. Hence $U=74$. The same computation
+gives $U=J_{++}$ for each of the $26$ words $+^a$ and each of the $676$
+words $(+^a,-,+^b)$ with $1\le a,b\le26$.
+\end{certificate}
+
+\begin{theorem}[count of unstable directions; computer-assisted]
+\label{cb:thm:count}
+At every fixed point whose word of signs has no run of $+$ longer than
+$25$, for every $N$,
+\[
+ U=J_{++},
+\]
+and $\mathsf J$ has no eigenvalue on the unit circle. The bound $25$
+cannot be replaced by $26$: for $N=81$ and
+$w=(+^{26},-,+^{26},-,+^{26})$ one has $J_{++}=75$ and $U=74$.
+\end{theorem}
+
+In words: repeating best replies to the latest prices has many fixed
+points, one for each pattern of signs, and only one of them is the
+equilibrium. The number of directions in which the repetition moves away
+from a fixed point can be read off its pattern, as long as no run of plus
+signs is longer than $25$. With a run of $26$ the rule can fail. The
+theorem concerns the iteration and says nothing about how traders behave.
+
+
+\begin{proof}
+By \eqref{cb:eq:tau}, $S_1=\prod_{n<N}H_n$ as rational functions of
+$\mu$. By Certificate~\ref{cb:cert:circle} every $H_n$ is finite and
+nonzero on the unit circle, with winding number $0$ around the origin
+when $s_n=s_{n+1}=+$ (its values lie in a half-plane) and winding
+number $1$ otherwise (it is $\mu$ times a function with values in a
+half-plane). The winding number of the polynomial $S_1$ is the sum,
+$N-1-J_{++}$, and equals the number of its roots in the open disc; it
+has no root on the circle. So $S_1$ has $J_{++}$ roots outside the
+closed disc, and by Theorem~\ref{cb:thm:det} these are the eigenvalues
+of $\mathsf J$ outside it, the remaining factor $\mu$ contributing the
+eigenvalue $0$. The second statement is
+Certificate~\ref{cb:cert:witness}.
+\end{proof}
+
+\begin{remark}\label{cb:rem:kyle}
+Proposition~\ref{cb:prop:fp}, Theorem~\ref{cb:thm:det} and
+Proposition~\ref{cb:prop:parity} are proved by hand; the identity of
+Theorem~\ref{cb:thm:det} was in addition compared with a
+finite-difference Jacobian of $\mathsf T$ at $200$ digits. Both
+certificates were computed twice with identical output; the programs are
+distributed with this edition in \nolinkurl{verification/generators/v410_count_law}. Neither the
+programs nor the library have been verified in a proof assistant. For the equilibrium, $w=+^{N-1}$ and
+$J_{++}=N-2$: Theorem~\ref{cb:thm:count} gives $U=N-2$ for $N\le26$ and
+Certificate~\ref{cb:cert:witness} for $N=27$, in agreement with the
+instability for $N\ge3$ proved by \citet{cetinlarsen2024}. For words
+with longer runs only the parity of Proposition~\ref{cb:prop:parity} is
+available, and the fixed points that attract the iteration are not
+classified.
+\end{remark}
+
+\endgroup

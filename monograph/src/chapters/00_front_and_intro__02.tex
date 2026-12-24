@@ -1,0 +1,488 @@
+\section{Evidence classes and roadmap}\label{front:evidence}
+% ======================================================================
+
+\subsection{What each kind of evidence supports}\label{front:boundary}
+
+Four kinds of evidence appear in this monograph. They are not
+interchangeable, and a claim is only as strong as the weakest kind on
+its dependency path. The letter in parentheses is the tag used in the
+roadmap and in the claims ledger.
+
+\paragraph{Lean~4 kernel proofs (L).}
+The formal development distributed with this edition consists of 75,918
+lines of Lean~4, comments and blank lines included. Of these, 70,301 lines belong to the first five libraries of the repository build:
+the core library (43,682 lines), the cited single-file modules (10,651
+lines), the multi-file library (14,220 lines; 8 cited targets and the 28
+modules they import), the three modules of \texttt{FamaV380} (735 lines;
+Section~\ref{lean:sec:v38}) and the three modules of \texttt{FamaV390}
+added in Edition v39.0 (1,013 lines;
+Section~\ref{lean:sec:v39}). The built source
+contains 3,959 \texttt{theorem} and \texttt{lemma} declarations (3,077
+\texttt{theorem} and 882 \texttt{lemma}), 2,510 of them in the core
+modules. The toolchain is \nolinkurl{leanprover/lean4:v4.36.0} with
+Mathlib v4.36.0. The recorded clean \texttt{lake build} is that of the
+first three libraries (18,502 jobs), which import into one
+environment with zero collisions; the six Mathlib-only modules of
+\texttt{FamaV380} and \texttt{FamaV390} each compile without error under
+the same toolchain and live in their own namespaces. No source file
+contains \texttt{sorry}, \texttt{admit} or \texttt{native\_decide}
+outside comments or declares an \texttt{axiom}, and the transitive audit
+over all 9,744 constants of the first three libraries together with
+\texttt{\#print axioms} on the 63 declarations of \texttt{FamaV380} and
+the 50 public declarations of \texttt{FamaV390} shows only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Two further modules, added in Edition v40.0, form the sixth library,
+\texttt{FamaV400}: the accompanying repository registered all 72,953 lines of that edition in its six-library \texttt{lakefile.lean}. Edition v41.0 adds a seventh library, \texttt{FamaV410} (round trips with two or more insiders; existence of solutions of the transition system; an information identity in discrete time, Section~\ref{lean:sec:identity}), so that 75,918 lines are registered (Section~\ref{lean:sec:v410}). The two modules of \texttt{FamaV400} are single files (2,652 lines, 78
+\texttt{theorem} declarations in namespaces
+\texttt{FamaV400.SimplexPinsker} and \texttt{FamaV400.JacobiLot}) that
+import only Mathlib; for the record reported here they were compiled one
+by one under the same toolchain and Mathlib version. They contain no \texttt{sorry},
+\texttt{admit}, \texttt{axiom} or \texttt{native\_decide}, and
+\texttt{\#print axioms} on all 77 public declarations shows the same
+three axioms. They formalise the sharp reverse Pinsker constant
+$\mathrm{KL}(P\Vert q)\le L(q_{\min})\chi^2(P\Vert q)$ on every finite
+state space, with its equality cases (Theorem~\ref{lv:thm:K}), and the
+algebra of the round-trip section (Section~\ref{igr:sec:rt}): the
+tridiagonal pivot test, the transition identities, the equivalence of
+the gap certificates and the lot-corner theorem, all conditional on a
+solution of the transition system that these two modules assume and do not construct
+(Theorems~\ref{igr:thm:chain}, \ref{igr:thm:gap}
+and~\ref{igr:thm:lot}); Section~\ref{lean:sec:v40} states what is
+assumed and left out in each. In \texttt{FamaV410} the bound on round trips
+for two or more insiders (Section~\ref{mru:sec}) and the existence of a solution at
+every $\tau>0$ are proved. Sections~\ref{ef:sec} and~\ref{fb:sec} have no Lean core,
+and neither has any other section added in Edition v41.0.
+Chapter~\ref{ch:lean-boundary} lists what each module proves. Five of
+the core modules (2,266 lines, 78 declarations) start from random
+variables or finite probability spaces: they derive the root equation of
+Law~III and the static equilibrium conditions of Law~IV from a
+discrete-time price process, a one-period discrete form of the joint
+budget, and the jump-floor inequality on a finite history space, each
+under the hypotheses stated in Section~\ref{lean:sec:process}.
+\begin{itemize}
+\item \emph{What the kernel checks.} Algebraic identities and
+  inequalities; finite-state and discrete-time arguments; spectral and
+  rational-interval bookkeeping; the strict monotonicity
+  $\pi_1>\pi_2>\cdots>0$ of insider profit, given the Bellman root
+  equation; cancellation identities used in the empirical accounting;
+  and, for the tiled certificates, the contiguity of a rational
+  partition together with the sign of the bounds supplied to it.
+\item \emph{The thirteen modules added to the core library.} Thirteen
+  modules that were formerly separate files are core modules of the
+  build. They cover the algebraic cores of the joint budget theorem, of
+  Theorem~DR6, of the bundled form of Law~I, of the game behind Theorems
+  U and CAP, of the jump floor, of the non-Gaussian bounds, of the
+  rigidity and binary results, of the uniform rent bounds, of the
+  identification chapter, of the comparative statics in the auction
+  interval, of the one-ratio law for the joint floor and of the
+  hidden-entry frontier. Each takes the filtering formulas, or the model
+  inputs, as definitions or hypotheses; Section~\ref{lean:sec:standalone}
+  states these inputs module by module.
+\item \emph{Multi-file targets.} The eight cited multi-file targets and
+  their 28 dependencies are part of the build. Where they treat a general
+  continuous fixed-point problem, Brouwer's theorem on a box is a named
+  premise.
+\item \emph{What the kernel does not check.} Continuous-time stochastic
+  analysis. It\^{o} calculus, nonlinear filtering, Girsanov changes of
+  measure, Hamilton--Jacobi--Bellman and stochastic partial differential
+  equations enter every formal statement as explicit hypotheses. In
+  particular the Brownian statement that order flow has zero divergence
+  from noise is proved in prose; the formal module covers only the
+  scalar profit inequalities around it. The numerical enclosures consumed
+  by the partition checker are hypotheses of the formal theorem, not
+  conclusions of it. A formal statement can also be weaker than the
+  result it accompanies: Chapter~\ref{ch:lean-boundary} records each such
+  case.
+\end{itemize}
+
+\paragraph{Interval certificates (C).}
+Selected inequalities, constants and phase boundaries are verified in
+outward-rounded interval arithmetic (\texttt{mpmath.iv}) at 50 to 90
+significant digits.
+\begin{itemize}
+\item \emph{What a certificate establishes.} The sign of a stated
+  function on a stated box of parameters at a stated calibration. An
+  enclosure whose upper endpoint is negative proves negativity on that
+  box.
+\item \emph{What it does not establish.} Anything outside the box, any
+  parameter-uniform theorem, and any failure: an enclosure that
+  straddles zero is undecided. The certificates, their checkers and the
+  programs that generate the enclosures for the continuum bound of
+  Section~\ref{sec:cap-continuum}, Certificates~\ref{vt:st:22} to~\ref{vt:st:25},
+  Certificate~\ref{ob:num:bench}, and three of the interval checks of
+  Chapter~\ref{sec:strategic} (the ratio bound on sixteen intervals, the
+  Poisson-pool separation on 1,387 cells and the $i\le40$ check of
+  Section~\ref{sec:dr6}) are distributed with this edition, and so are
+  those for the six constant
+  orderings of Remark~\ref{cs:rem:constants} and the ball-arithmetic
+  count certificates of Appendix~\ref{app:complements}; no program
+  is distributed for the sixteen-interval rational bisection of
+  $\pi_1/\pi_2$ in Section~\ref{sec:law3-boundary}. Among the
+  distributed programs, not every enclosure has been regenerated. For
+  Certificate~\ref{vt:st:25}, all 800 tiles have been regenerated and are
+  identical to the record. Two items of the earlier test printed with Certificate~\ref{vt:st:24},
+  which that certificate does not use, and the
+  proportional-cost one-shot bracket rest on recorded runs
+  (Section~\ref{lean:sec:intervals}). The regeneration programs reuse
+  the routines of the original ones, and no independent party has rerun
+  them. The programs for the enclosures $\mathcal H_*<0.72790$,
+  $L_*(1)=0.272111629690494271\ldots$,
+  $z_{1/3}=1.044907917217712823\ldots$ and
+  $L_\infty(1)\in[0.611575234269656379,\,0.611575234269656381]$ of
+  Section~\ref{hf:sec} (Certificate~\ref{hf:cert:poisson}) and the
+  programs behind the numerical statements of Sections~\ref{lp:sec},
+    \ref{ld:sec}, \ref{lv:sec}, \ref{mod:jbs}, \ref{jmc:sec},
+  \ref{ji:sec}, \ref{igr:sec}, \ref{mru:sec}, \ref{la:sec:od},
+  \ref{gf:sec}, \ref{rc:sec}, \ref{tz:sec}, \ref{cl:sec}, \ref{df:sec},
+  \ref{ef:sec} and~\ref{fb:sec} are distributed with this edition. Apart
+  from those enclosures in Section~\ref{hf:sec} (and the interval sign
+  bracket for $s^*$ in Numerical result~\ref{jmc:num:s}), the numbers of
+  these sections are floating-point or multiprecision computations and
+  not interval certificates. For the sections added in Edition v41.0 the letter C in
+  Tables~\ref{front:tab:ledgerM} to~\ref{front:tab:ledgerO} marks the statements that rest on interval
+  arithmetic; their other numerical results are floating point.
+\end{itemize}
+
+\paragraph{Analytic proofs in prose (A).}
+Theorems M, MU, E, J3, SL, CAP, DR1--DR6 (with Lemmas DR0 and DR0$'$)
+and Theorem~A, with their
+extensions and counterexamples, are proved in conventional mathematical
+prose. The strategic law is self-contained in this respect: Theorem~U
+(the one-lot equilibrium in the affine Markov class), Lemma~M (the
+model-free profit ceiling), Theorem~J3 (the strategic floor) and
+Theorem~SL (slow trading) are stated and proved inline in
+Chapter~\ref{sec:strategic}, where the results that use them appear.
+Some theorems are complete only given named inputs (for example, the
+disclosure theorems take the one-lot equilibrium of Theorem~U as
+given, and uniqueness there is within the affine Markov class), and
+each such dependence is printed beside the statement. These proofs have been
+re-derived and cross-checked with machine assistance, which is weaker
+than refereeing and is not counted as such.
+
+\paragraph{Empirical diagnostics (E).}
+Summaries from two prediction-market venues and from mutual-fund
+regulatory filings are descriptive. No theorem depends on
+them, they are not tests of the theory, and the principal data-quality
+gate of the fund-filing study is not met
+(see Table~\ref{front:tab:ledgerC}).
+
+\paragraph{Human peer review.}
+None, for every claim. Novelty statements are
+made relative to the literature actually read and carry the qualifier
+\emph{to our knowledge}. Unproved statements are marked open (O) where
+they occur.
+
+\subsection{Roadmap}\label{front:roadmap}
+
+Tables~\ref{front:tab:roadmap}, \ref{front:tab:roadmapX} and~\ref{front:tab:roadmapB}
+list the blocks of the monograph part by part, with the principal results of each and the
+evidence class that carries them. Where one block of an earlier arrangement is now divided
+between parts, each piece keeps the tags of the whole block. Seventeen sections were added in Editions v36.0 to v40.0 (four in each
+of v36.0, v37.0 and v38.0, two in v39.0 and three in v40.0):
+Sections~\ref{lp:sec}, \ref{ld:sec} and~\ref{lv:sec} in
+Chapter~\ref{sec:law},
+Sections~\ref{mod:jbs}, \ref{jmc:sec}, \ref{ji:sec}, \ref{igr:sec}
+and~\ref{mru:sec} in Chapter~\ref{ch:joint},
+Sections~\ref{la:sec:od}, \ref{gf:sec}, \ref{rc:sec}, \ref{tz:sec},
+\ref{cl:sec}, \ref{df:sec}, \ref{ef:sec} and~\ref{fb:sec} in
+Chapter~\ref{ch:dynamic-capacity}, and
+Section~\ref{hf:sec} in Chapter~\ref{ch:hidden-floor}. Their claims
+are listed in Tables~\ref{front:tab:ledgerH}, \ref{front:tab:ledgerI},
+\ref{front:tab:ledgerJ}, \ref{front:tab:ledgerK}
+and~\ref{front:tab:ledgerL}; the three sections added in Edition v40.0 are Sections~\ref{mru:sec}, \ref{ef:sec} and~\ref{fb:sec}. The results of this edition are listed in Tables~\ref{front:tab:ledgerM} to~\ref{front:tab:ledgerO}.
+
+{\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{0.20\linewidth}p{0.55\linewidth}p{0.13\linewidth}@{}}
+\caption{Roadmap, Parts 1 to 3. Evidence tags: L (Lean~4 kernel), C (interval
+certificate), A (analytic proof in prose), E (empirical diagnostic),
+O (contains open statements); \emph{formal} marks an expansion without control of the
+remainder.}\label{front:tab:roadmap}\\
+\toprule
+Block & Principal content & Evidence \tabularnewline
+\midrule
+\endfirsthead
+\toprule
+Block & Principal content & Evidence \tabularnewline
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{Part 1. The four laws}} \tabularnewline
+\addlinespace[1pt]
+\FrontCell Foundations &
+\FrontCell Error decomposition $\operatorname{E}|p-\mu|^2=S+R+F$
+\eqref{front:eq:decomp}; hypotheses (IV), (TV), (SF), (IR); units and
+conversions &
+\FrontCell A \tabularnewline
+\addlinespace[1pt]
+\FrontCell Law I: cost of information &
+\FrontCell Theorem~M and its integrated form; extensions to strategic
+traders, public prices, joint risk and liquidity capacity, log and power
+(CRRA) utility, and ancillary-benefit bounds; examples on irreversible
+exit and non-public fees &
+\FrontCell A, L \tabularnewline
+\addlinespace[1pt]
+\FrontCell Law II: noise floor &
+\FrontCell Theorem~MU; flow and stock clearing rates; sharp Gaussian
+matrix constant $(\operatorname{tr}\Sigma^{1/2})^2$ &
+\FrontCell A, L \tabularnewline
+\addlinespace[1pt]
+\FrontCell Law III: strategic entry &
+\FrontCell Theorems E, J3, SL and affine uniqueness; profit descent and
+uniform bounds in $(n,q)$; classification of mixed-entry equilibria;
+non-commuting limits in research cost and auction spacing &
+\FrontCell A, L, C, O \tabularnewline
+\addlinespace[1pt]
+\FrontCell Law IV: capacity cost &
+\FrontCell Theorem~CAP; envelope $\Phi$, floor $v^*(F)$, competition
+floor $2k$; cubic law and fold threshold $F_c$; bounded
+variable-capacity continuum bound (analytic storage certificate up to
+$\beta^\dagger(\theta)$; at $\theta=1/10$, $B\le 9.0164302058\ldots$);
+comparison with \citet{cetin2025} &
+\FrontCell A, L, C, O \tabularnewline
+\addlinespace[1pt]
+\FrontCell Relations between the laws &
+\FrontCell Which errors a trading capacity can finance; what the public
+learns from orders; which of five assumptions each law uses, and what does
+not follow from them; insiders who weigh each other's profits &
+\FrontCell A \tabularnewline
+\addlinespace[1pt]
+\FrontCell Pathwise second law &
+\FrontCell Pathwise entropy balance and verified non-Gaussian filter classes (mixtures, Bene\v{s}, compound Poisson jumps) &
+\FrontCell A, C \tabularnewline
+\addlinespace[1pt]
+\FrontCell Jumps &
+\FrontCell Diffusion and entropy-power floors with jumps (regularity verified for a scalar state with linear channels) &
+\FrontCell A, L, O \tabularnewline
+\addlinespace[1pt]
+\FrontCell Appendix~\ref{app:filter_reg}. Filter regularity &
+\FrontCell Regular filter and pathwise entropy balance, for a scalar state, for bounded
+nonlinear order flow with a Brownian state component, and for the
+unbounded linear rule with a history-dependent loading (diffusion
+coefficient $S\ge0$) &
+\FrontCell A, O \tabularnewline
+\addlinespace[1pt]
+\FrontCell Causal feedback &
+\FrontCell Law~II under causal feedback &
+\FrontCell A, O \tabularnewline
+\addlinespace[1pt]
+\multicolumn{3}{@{}l}{\emph{Part 2. Strategic trade}} \tabularnewline
+\addlinespace[1pt]
+\FrontCell Disclosure reversal &
+\FrontCell Lemmas DR0, DR0$'$ and Theorems DR1--DR6: a Blackwell-better
+report can raise terminal pricing error; exact suprema $\tfrac23$ and
+$\tfrac13$; removal under mixed entry; the planner's trading clock &
+\FrontCell A, L \tabularnewline
+\addlinespace[1pt]
+\FrontCell Beyond the linear class &
+\FrontCell Heterogeneous signals; discrete existence, uniqueness and
+convergence; continuous-time closed form (from
+\citealp{backcaowillard2000} by time change); orders of limits; nonlinear
+deviations, first-order rigidity and local uniqueness; binary value;
+rent descent for every $n$ in continuous time
+(Section~\ref{mod:rd}) &
+\FrontCell A, L, O, numerical \tabularnewline
+\addlinespace[1pt]
+\FrontCell Outside Gaussianity &
+\FrontCell Binary and general-law fundamentals; the one-insider
+continuous-time residual-error bound $\phi^*\ge\tfrac13$ and sharp
+bounds on $\kappa,\phi^*$ (Section~\ref{mod:md}); exact-pricing
+$\varepsilon$-equilibria at $\Delta>0$; binary rent bounds &
+\FrontCell A, L, O, numerical \tabularnewline
+\addlinespace[1pt]
+\FrontCell Appendix~\ref{app:hidden_entry}. Hidden entry &
+\FrontCell Rent--error frontier; entry bounds uniform in $\Delta$;
+positive error floor for every equilibrium, sharpened for symmetric
+pools (with $L_*(1)$ and $L_\infty(1)>0.611$ certified); existence in a
+capped strategy class for two potential insiders and, without a cap, for
+one potential insider and a single auction &
+\FrontCell A, L, C, O, numerical \tabularnewline
+\addlinespace[1pt]
+\FrontCell Appendix~\ref{app:delta_cs}. Auction interval &
+\FrontCell Shape of rents and errors in $\Delta$; signed effect of a
+longer interval; identification of the insider count and rent curves
+from moments observed before the change; the statement behind the
+tick-size arm &
+\FrontCell A, L, C, O \tabularnewline
+\addlinespace[1pt]
+\FrontCell Appendix~\ref{app:nonlinear_uniqueness}. Local uniqueness &
+\FrontCell Hermite form of the linearized equilibrium operator; local
+uniqueness of the linear one-shot equilibrium in a weighted $C^2$ ball,
+with computer-assisted radii of order $10^{-1}$ to $10^{-3}$; the
+saturation argument with $n$ insiders (sharp inequality; global
+uniqueness open);
+restricted uniqueness statements for the dynamic game; for one insider,
+uniqueness among smooth Markov pricing rules in continuous time and in
+three discrete-time classes &
+\FrontCell A, O, numerical \tabularnewline
+\addlinespace[1pt]
+\FrontCell Appendix~\ref{app:nongaussian_limits}. Non-Gaussian limits &
+\FrontCell Exact-pricing $\varepsilon$-equilibria with
+$\varepsilon=O(\Delta)$ for one insider and every law of finite
+variance; rent bounds for the binary game, conditionally
+$O(\Delta^{1/6})$ for the duopoly; formal rate $\Delta^{1/3}$ of the
+binary duopoly rent, with its fourth-order balance proved for
+constant-signal profiles; exact discrete binary $n=1$ equilibria for one
+auction at every belief and two auctions with a first-auction cap &
+\FrontCell A, O, formal, numerical \tabularnewline
+\addlinespace[1pt]
+\FrontCell Several assets &
+\FrontCell discontinuous multi-asset equilibria &
+\FrontCell A, C, E, O \tabularnewline
+\addlinespace[1pt]
+\FrontCell Further results &
+\FrontCell quasi-convex criterion for continuous cuts; fixed points of policy iteration in the Kyle model and their unstable directions &
+\FrontCell A, C, O, numerical \tabularnewline
+\addlinespace[1pt]
+\multicolumn{3}{@{}l}{\emph{Part 3. A market that pays all its bills}} \tabularnewline
+\addlinespace[1pt]
+\FrontCell Joint budget theorem &
+\FrontCell Budget identity for research, capacity and entry; joint floor
+and regime boundaries; club equilibrium; one-ratio law with the sharp
+constant $y_\star$ and batch auctions with a deadline
+(Section~\ref{mod:fl}) &
+\FrontCell A, L, C, numerical \tabularnewline
+\addlinespace[1pt]
+\end{longtable}}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Roadmap, Parts 4 to 7. Tags as in Table~\ref{front:tab:roadmap}.}\label{front:tab:roadmapX}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.55\linewidth}p{0.13\linewidth}@{}}
+\toprule
+Block & Principal content & Evidence \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Part 4. Contracts for trading capacity}} \tabularnewline
+\addlinespace[1pt]
+\FrontCell Capacity that varies &
+\FrontCell Convex rent; time-varying schedules; adjustment costs; contingent-capacity counterexample &
+\FrontCell A, C, O, numerical \tabularnewline
+\addlinespace[1pt]
+\FrontCell Appendix~\ref{app:law4}. Law IV deviations &
+\FrontCell Verification against all adapted order rates under committed
+capacity; profitable deviation with reactive capacity; analytic
+concavification of the continuum bound &
+\FrontCell A, O, numerical \tabularnewline
+\addlinespace[1pt]
+\FrontCell Further supplement &
+\FrontCell Privately adapted capacity with a two-state fundamental; capacity ceiling; observed capacities; welfare at the fold; contagion across assets &
+\FrontCell A, O \tabularnewline
+\addlinespace[1pt]
+\FrontCell Further results &
+\FrontCell Variance deflation under the causal and the smoothing filter; learning capital, fixed fees and occupancy; error time of a learning market &
+\FrontCell A, C, O, numerical \tabularnewline
+\addlinespace[1pt]
+\multicolumn{3}{@{}l}{\emph{Part 5. The cost of trading}} \tabularnewline
+\addlinespace[1pt]
+\FrontCell Capacity on demand &
+\FrontCell The game with capacity on demand: what a trader can secure, profit against error, the cube-root law, equilibria under a ceiling, for two states and with a hidden band, and an approximate equilibrium for a stationary Gaussian fundamental &
+\FrontCell A, C, O, numerical \tabularnewline
+\addlinespace[1pt]
+\multicolumn{3}{@{}l}{\emph{Part 6. News that jumps}} \tabularnewline
+\addlinespace[1pt]
+\FrontCell News that jumps &
+\FrontCell an error floor for L\'evy news that jumps &
+\FrontCell A, C, O, numerical \tabularnewline
+\addlinespace[1pt]
+\FrontCell The sections added to it &
+\FrontCell The size of the error, other news, several informed traders, rivals who react with a delay &
+\FrontCell A, C, O, numerical \tabularnewline
+\addlinespace[1pt]
+\multicolumn{3}{@{}l}{\emph{Part 7. The watched agent}} \tabularnewline
+\addlinespace[1pt]
+\FrontCell The watched agent &
+\FrontCell How much profit from a moving secret the error of the watchers allows &
+\FrontCell A, O, numerical \tabularnewline
+\addlinespace[1pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Roadmap, Parts 8 and 9 and the record. Tags as in Table~\ref{front:tab:roadmap}.}\label{front:tab:roadmapB}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.55\linewidth}p{0.13\linewidth}@{}}
+\toprule
+Block & Principal content & Evidence \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Part 8. Audits and penalties}} \tabularnewline
+\addlinespace[1pt]
+\FrontCell Invisibility and verification timing &
+\FrontCell Theorem~A and Lemma~\ref{vt:st:8} (order flow with the exact law of
+noise); evidence decay under delayed marks; single-bond secret
+verification timing, with the limit and duality theorems of
+Appendix~\ref{app:secret_audit}; finite-horizon deterrence
+certificates &
+\FrontCell A, L, C, O \tabularnewline
+\addlinespace[1pt]
+\FrontCell Mechanism design &
+\FrontCell duty-cycle and correlated-clock fragility benchmarks; batch-auction converse &
+\FrontCell A, C \tabularnewline
+\addlinespace[1pt]
+\FrontCell Two delayed marks &
+\FrontCell exact two-mark divergence, decay law and mark allocation &
+\FrontCell A, L, O \tabularnewline
+\addlinespace[1pt]
+\FrontCell Appendix~\ref{app:secret_audit}. Secret audit date &
+\FrontCell Minimax equality and optimal bond; mispricing identity;
+existence of the long-horizon limit; value of the empty bond; analytic
+bounds for all parameters; one-sided horizon transfer with a constant
+of order one (constant evaluated in floating point); lower bound on
+the limit from a two-account bond (benchmark value interval-certified) &
+\FrontCell A, C, O, numerical \tabularnewline
+\addlinespace[1pt]
+\FrontCell Supplement &
+\FrontCell First-order law for a secret uniform audit date under a split budget; first-order values for nonlinear deviations &
+\FrontCell A, C, E, O \tabularnewline
+\addlinespace[1pt]
+\FrontCell Sanction ceiling &
+\FrontCell first-order sanction ceiling &
+\FrontCell A, C, O, numerical \tabularnewline
+\addlinespace[1pt]
+\multicolumn{3}{@{}l}{\emph{Part 9. Measurement}} \tabularnewline
+\addlinespace[1pt]
+\FrontCell Identification &
+\FrontCell What prices, order flow and further records determine about
+the primitives &
+\FrontCell A \tabularnewline
+\addlinespace[1pt]
+\FrontCell Empirical diagnostics &
+\FrontCell Prediction-market and fund-filing summaries; benchmark
+linkage and worst-case partial identification bounds &
+\FrontCell E \tabularnewline
+\addlinespace[1pt]
+\FrontCell Analysis plan for a test &
+\FrontCell Disclosure and tick-size sign test: design, decision rule,
+simulated power (disclosure arm recomputed under the bound of
+Theorem~DR6; tick-size arm recomputed with its comparison leg); not
+locked, not run &
+\FrontCell plan \tabularnewline
+\addlinespace[1pt]
+\FrontCell Strict matching &
+\FrontCell strict-matching fund sample &
+\FrontCell A, C, E, O \tabularnewline
+\addlinespace[1pt]
+\multicolumn{3}{@{}l}{\emph{Part R. The record}} \tabularnewline
+\addlinespace[1pt]
+\FrontCell Formal verification &
+\FrontCell Module-by-module statement of what is kernel-checked and
+under which hypotheses &
+\FrontCell L \tabularnewline
+\addlinespace[1pt]
+\FrontCell Satellites &
+\FrontCell Shot-noise occupancy law of mispricing; renewal-arrival
+filtering floor; price-error floor with a Kalman-gain criterion under
+market selection; free-index participation rule at entry &
+\FrontCell A \tabularnewline
+\addlinespace[1pt]
+\FrontCell Open problems &
+\FrontCell Statements not proved, with the partial results available &
+\FrontCell O \tabularnewline
+\addlinespace[1pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ======================================================================

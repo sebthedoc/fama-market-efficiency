@@ -1,0 +1,59 @@
+self-test passed: exp excess 2.0e-14 (relative), log excess 4.1e-15, asinh error/bound 0.03, 300 Gaussian cells bounded
+n=1 r=0.10: Upsilon_0 <= 2.168496877;  C_S <= 0.3743925 (interior sup near x=2.098)
+   boxes: L1=8.12 Y1=14.12 L=36.63 Ly=42.63 hz=0.01 Zm=7.080; analytic tail <= 1.003e-04
+   B table (899, 1416) in 49s
+   cells using the global majorant: 1436024
+   ||M|| <= 3.7629641 + 1.00e-04;  C_Q <= 3.9666182
+   chi_1(0.10) <= 0.9413468  ->  PASS   [51s]
+n=2 r=0.045: Upsilon_0 <= 3.000000000;  C_S <= 0.8962455 (interior sup near x=0.806)
+   boxes: L1=10.49 Y1=20.83 L=39.24 Ly=61.35 hz=0.01 Zm=5.780; analytic tail <= 1.401e-04
+   B table (1254, 1156) in 44s
+   cells using the global majorant: 3549446
+   ||M|| <= 8.6264744 + 1.40e-04;  C_Q <= 8.9149493
+   chi_2(0.045) <= 0.9365709  ->  PASS   [47s]
+n=3 r=0.025: Upsilon_0 <= 4.051956698;  C_S <= 1.6482227 (interior sup near x=0.314)
+   boxes: L1=12.41 Y1=27.49 L=43.16 Ly=80.50 hz=0.01 Zm=5.000; analytic tail <= 1.200e-04
+   B table (1587, 1000) in 41s
+   cells using the global majorant: 6095198
+   ||M|| <= 13.5393768 + 1.20e-04;  C_Q <= 13.8425125
+   chi_3(0.025) <= 0.9059750  ->  PASS   [46s]
+n=4 r=0.016: Upsilon_0 <= 5.181260916;  C_S <= 2.5885015 (interior sup near x=0.002)
+   boxes: L1=14.07 Y1=34.14 L=45.08 Ly=96.15 hz=0.0125 Zm=4.475; analytic tail <= 1.007e-04
+   B table (1614, 716) in 27s
+   cells using the global majorant: 6209450
+   ||M|| <= 19.5905572 + 1.01e-04;  C_Q <= 19.9118376
+   chi_4(0.016) <= 0.9326410  ->  PASS   [34s]
+n=5 r=0.011: Upsilon_0 <= 6.448556148;  C_S <= 3.5871827 (interior sup near x=0.002)
+   boxes: L1=15.56 Y1=40.79 L=47.56 Ly=112.30 hz=0.0125 Zm=4.088; analytic tail <= 1.427e-04
+   B table (1918, 654) in 28s
+   cells using the global majorant: 8484866
+   ||M|| <= 25.1459388 + 1.43e-04;  C_Q <= 25.4611620
+   chi_5(0.011) <= 0.9214920  ->  PASS   [35s]
+n=6 r=0.008: Upsilon_0 <= 7.978358965;  C_S <= 4.6094264 (interior sup near x=0.002)
+   boxes: L1=16.91 Y1=47.42 L=50.66 Ly=129.93 hz=0.0125 Zm=3.788; analytic tail <= 1.492e-04
+   B table (2227, 606) in 33s
+   cells using the global majorant: 11034218
+   ||M|| <= 31.4683516 + 1.49e-04;  C_Q <= 31.7814346
+   chi_6(0.008) <= 0.9482444  ->  PASS   [43s]
+n=8 r=0.0044: Upsilon_0 <= 11.897011830;  C_S <= 6.6914938 (interior sup near x=0.002)
+   boxes: L1=19.34 Y1=60.70 L=57.10 Ly=167.45 hz=0.0125 Zm=3.338; analytic tail <= 1.262e-04
+   B table (2855, 534) in 25s
+   cells using the global majorant: 16875482
+   ||M|| <= 43.8505728 + 1.26e-04;  C_Q <= 44.1261353
+   chi_8(0.0044) <= 0.9405025  ->  PASS   [38s]
+n=10 r=0.0026: Upsilon_0 <= 17.021550961;  C_S <= 8.7978764 (interior sup near x=0.002)
+   boxes: L1=21.49 Y1=73.97 L=63.00 Ly=205.23 hz=0.0125 Zm=3.025; analytic tail <= 1.837e-04
+   B table (3484, 484) in 26s
+   cells using the global majorant: 23477660
+   ||M|| <= 58.3126637 + 1.84e-04;  C_Q <= 58.5540576
+   chi_10(0.0026) <= 0.9425894  ->  PASS   [38s]
+
+summary (upper bounds)
+  n= 1 r=0.10    Upsilon0=2.1684969 C_S=0.374393 ||M||=3.762964 C_Q=3.966618 chi=0.941347  PASS
+  n= 2 r=0.045   Upsilon0=3.0000000 C_S=0.896245 ||M||=8.626474 C_Q=8.914949 chi=0.936571  PASS
+  n= 3 r=0.025   Upsilon0=4.0519567 C_S=1.648223 ||M||=13.539377 C_Q=13.842512 chi=0.905975  PASS
+  n= 4 r=0.016   Upsilon0=5.1812609 C_S=2.588502 ||M||=19.590557 C_Q=19.911838 chi=0.932641  PASS
+  n= 5 r=0.011   Upsilon0=6.4485561 C_S=3.587183 ||M||=25.145939 C_Q=25.461162 chi=0.921492  PASS
+  n= 6 r=0.008   Upsilon0=7.9783590 C_S=4.609426 ||M||=31.468352 C_Q=31.781435 chi=0.948244  PASS
+  n= 8 r=0.0044  Upsilon0=11.8970118 C_S=6.691494 ||M||=43.850573 C_Q=44.126135 chi=0.940503  PASS
+  n=10 r=0.0026  Upsilon0=17.0215510 C_S=8.797876 ||M||=58.312664 C_Q=58.554058 chi=0.942589  PASS

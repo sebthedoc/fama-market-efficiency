@@ -26,6 +26,9 @@ Settings: workers = 1, sys.dont_write_bytecode = True.
 Never fabricate bounds.
 """
 import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
+import sys
 sys.dont_write_bytecode = True
 
 import json

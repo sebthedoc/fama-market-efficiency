@@ -1,0 +1,65 @@
+1. rules x = M(1-p^2/s^2)(mu-p): stationary error V, effort X, bound 2aF(1-V)
+   s=0.50 M=3     V=0.771672 X=0.249252 identity 0.249252 bound 0.248560 X/bound=1.00278 revenue 0.2179
+   ok   effort above the bound, identity
+   s=0.50 M=30    V=0.750501 X=0.274055 identity 0.274055 bound 0.274045 X/bound=1.00004 revenue 0.0476
+   ok   effort above the bound, identity
+   s=0.50 M=300   V=0.750008 X=0.274644 identity 0.274644 bound 0.274644 X/bound=1.00000 revenue 0.0073
+   ok   effort above the bound, identity
+   s=0.50 M=3000  V=0.750000 X=0.274653 identity 0.274653 bound 0.274653 X/bound=1.00000 revenue 0.0010
+   ok   effort above the bound, identity
+   s=0.50 M=30000 V=0.750000 X=0.274653 identity 0.274653 bound 0.274653 X/bound=1.00000 revenue 0.0001
+   ok   effort above the bound, identity
+   s=0.90 M=3     V=0.432744 X=0.770754 identity 0.770754 bound 0.738271 X/bound=1.04400 revenue 0.4847
+   ok   effort above the bound, identity
+   s=0.90 M=30    V=0.210712 X=1.261811 identity 1.261811 bound 1.256554 X/bound=1.00418 revenue 0.2144
+   ok   effort above the bound, identity
+   s=0.90 M=300   V=0.190617 X=1.322962 identity 1.322962 bound 1.322870 X/bound=1.00007 revenue 0.0510
+   ok   effort above the bound, identity
+   s=0.90 M=3000  V=0.190011 X=1.324961 identity 1.324961 bound 1.324960 X/bound=1.00000 revenue 0.0084
+   ok   effort above the bound, identity
+   s=0.90 M=30000 V=0.190000 X=1.324997 identity 1.324997 bound 1.324997 X/bound=1.00000 revenue 0.0012
+   ok   effort above the bound, identity
+   s=0.99 M=3     V=0.378587 X=0.896536 identity 0.896536 bound 0.841049 X/bound=1.06597 revenue 0.5197
+   ok   effort above the bound, identity
+   s=0.99 M=30    V=0.088301 X=1.847627 identity 1.847627 bound 1.798712 X/bound=1.02719 revenue 0.2720
+   ok   effort above the bound, identity
+   s=0.99 M=300   V=0.029104 X=2.435600 identity 2.435600 bound 2.418255 X/bound=1.00717 revenue 0.1178
+   ok   effort above the bound, identity
+   s=0.99 M=3000  V=0.020386 X=2.608290 identity 2.608290 bound 2.607467 X/bound=1.00032 revenue 0.0379
+   ok   effort above the bound, identity
+   s=0.99 M=30000 V=0.019911 X=2.619909 identity 2.619909 bound 2.619899 X/bound=1.00000 revenue 0.0074
+   ok   effort above the bound, identity
+2. linear rule x = T(mu-p) against the bound as V -> 0
+   T=1       V=5.8296e-01 X=0.5830 bound 0.4960 ratio 1.1754
+   ok   linear rule above the bound
+   T=10      V=3.0078e-02 X=3.0078 bound 2.4006 ratio 1.2530
+   ok   linear rule above the bound
+   T=1000    V=7.6588e-06 X=7.6588 bound 6.5829 ratio 1.1634
+   ok   linear rule above the bound
+   T=100000  V=1.2264e-09 X=12.2640 bound 10.9527 ratio 1.1197
+   ok   linear rule above the bound
+3. Law II floor: root of 2aF(1-V) = Q V, against the linear rule with T^2 = Q and the Gaussian floor
+   Q=1      floor 0.547959  linear rule 0.582962  Gaussian news, same variance rate 0.618034
+   ok   floor <= linear rule
+   Q=4      floor 0.271061  linear rule 0.307917  Gaussian news, same variance rate 0.390388
+   ok   floor <= linear rule
+   Q=100    floor 0.024995  linear rule 0.030078  Gaussian news, same variance rate 0.095125
+   ok   floor <= linear rule
+   Q=10000  floor 0.000454  linear rule 0.000535  Gaussian news, same variance rate 0.009950
+   ok   floor <= linear rule
+4. Monte Carlo of the closed loop, s=0.9, M=3
+   simulated V 0.4336 X 0.7704; quadrature V 0.4327 X 0.7708
+   ok   simulation within 1 per cent
+5. two states, asymmetric rates: linear programme over belief laws, checked against the symmetric closed form
+   symmetric V=0.60 LP 0.23575 closed form 0.23575
+   symmetric V=0.20 LP 0.64567 closed form 0.64561
+   symmetric V=0.05 LP 1.06277 closed form 1.06156
+   ok   LP against closed form
+   rates 0.1, 0.4, V=0.30: R=0.23583, belief support [0.066 0.069 0.847]
+   rates 0.1, 0.4, V=0.10: R=0.49552, belief support [0.019 0.944 0.946]
+6. one-bit secret: total effort cannot exceed 2 ln 2 = 1.386294
+   t=0.5: effort 0.40269, twice the information 0.40269
+   t=2: effort 1.00014, twice the information 1.00014
+   t=12: effort 1.38475, twice the information 1.38475
+   ok   effort equals twice the information
+failures 0

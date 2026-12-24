@@ -1,0 +1,19 @@
+h=0.015625 n=1 avg=3.900000 rate=3.900000 worst=9.9e-14 at p=0.5389 nbad=0/81 x0=6.8783
+h=0.015625 n=2 avg=3.538276 rate=3.176551 worst=3.0e-14 at p=0.8754 nbad=0/81 x0=4.8626
+h=0.015625 n=3 avg=3.227638 rate=2.606362 worst=1.0e-13 at p=0.6332 nbad=0/81 x0=3.9250
+h=0.015625 n=4 avg=2.983639 rate=2.251643 worst=9.8e-14 at p=0.9509 nbad=0/81 x0=3.3512
+h=0.015625 n=5 avg=2.787853 rate=2.004709 worst=8.0e-14 at p=0.8914 nbad=0/81 x0=2.9597
+h=0.015625 n=6 avg=2.626877 rate=1.821994 worst=9.9e-14 at p=0.9842 nbad=0/81 x0=2.6743
+h=0.015625 n=16 avg=1.823018 rate=1.112237 worst=9.9e-14 at p=0.9973 nbad=0/81 x0=1.6008
+h=0.015625 n=32 avg=1.377794 rate=0.826550 worst=9.3e-14 at p=0.9636 nbad=0/81 x0=1.1816
+h=0.015625 n=48 avg=1.172506 rate=0.717569 worst=2.2e-01 at p=0.9981 nbad=8/81 x0=1.0233
+h=0.015625 n=64 avg=1.050627 rate=0.661299 worst=4.2e-01 at p=0.9981 nbad=13/81 x0=0.9420
+h=0.015625 n=80 avg=0.968986 rate=0.628293 worst=5.6e-01 at p=0.9981 nbad=16/81 x0=0.8944
+h=0.015625 n=96 avg=0.910244 rate=0.607585 worst=6.6e-01 at p=0.9981 nbad=18/81 x0=0.8646
+h=0.015625 n=112 avg=0.865916 rate=0.594069 worst=7.2e-01 at p=0.9981 nbad=19/81 x0=0.8452
+h=0.015625 n=128 avg=0.831298 rate=0.585031 worst=7.6e-01 at p=0.9981 nbad=19/81 x0=0.8322
+h=0.015625 n=144 avg=0.803551 rate=0.578892 worst=8.0e-01 at p=0.9981 nbad=20/81 x0=0.8234
+h=0.015625 n=160 avg=0.780848 rate=0.574680 worst=8.2e-01 at p=0.9981 nbad=20/81 x0=0.8173
+h=0.015625 n=176 avg=0.761957 rate=0.571770 worst=8.3e-01 at p=0.9981 nbad=20/81 x0=0.8131
+h=0.015625 n=192 avg=0.746014 rate=0.569751 worst=8.4e-01 at p=0.9981 nbad=20/81 x0=0.8102
+ALLSTAGES two-sided check: max gain 8.43e-01, bad nodes 2614 of 15552; largest wrong-side gain 8.43e-01 at p=0.9981 order -9.27 sd stage 192

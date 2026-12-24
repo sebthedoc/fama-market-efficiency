@@ -1,0 +1,3 @@
+kappa=0.447214 Gamma=0.475783 p*=0.693119 residual=5.7e-15 |A'(0)|=6.735089 loss rate under silence=0.475785 ok
+kappa=0.200000 Gamma=0.571980 p*=0.797384 residual=5.0e-15 |A'(0)|=7.434315 loss rate under silence=0.571983 ok
+failures: 0

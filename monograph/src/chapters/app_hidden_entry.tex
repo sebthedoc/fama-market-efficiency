@@ -1,7 +1,7 @@
 \chapter{Hidden entry}\label{app:hidden_entry}
 
-Chapter~\ref{sec:strategic} solves the one-lot auction when the number of
-insiders is public before trading. Section~\ref{sec:law3-boundary} records
+Part~1 (Chapter~\ref{sec:strategic}) solves the one-lot auction when the number of
+insiders is public before trading. Its Section~\ref{sec:law3-boundary} records
 three facts about the case in which entry is hidden: the one-insider
 window collapses in fast trading, a pool of two obeys two elementary
 bounds, and a continuous-time Poisson pool obeys outer bounds. It lists
@@ -40,7 +40,7 @@ closed. Section~\ref{hf:sec} removes the symmetry assumption from the
 floor: in every equilibrium in which the market maker does not observe
 entry, with any pool and any strategies, the error is at least a
 closed-form function $L_*(z)$ that exceeds the universal floor
-$V_{\min}(z)$ at every cost and exceeds $\tfrac13$ for $z\ge1.0449$
+$V_{\min}(z)$ at every cost and exceeds $\tfrac13$ for $z\ge1.045$
 (Theorem~\ref{hf:thm:floor}).
 
 Uncertainty about whether a trader is informed is studied by
@@ -301,6 +301,18 @@ The function $\Phi$ has the following properties.
  monopoly equilibrium \eqref{he:eq:known} is such a profile.
 \end{enumerate}
 \end{theorem}
+
+In words: the total profit of all insiders is limited by how much the
+error of the price has fallen. Nothing is earned if nothing is learned,
+and nothing if everything is learned at once, because an order that
+reveals the fact immediately is filled at its true value. The largest
+possible profit goes with an average error of one third of the prior
+variance. Only the fact that the price is a best estimate is used, so the
+bound holds for any number of insiders, any strategies, and hidden or
+observed entry. By item 5 it cannot be improved when trading is fast. It
+does not say that equilibria with several insiders or with hidden entry
+reach it.
+
 The peak $\Phi(2/3)=1$, the positivity $V_{\min}(z)>0$ and the
 threshold $1/\ln3$ of Corollary~\ref{he:cor:third} are formalized in the
 Lean module \texttt{HiddenEntryFrontierCore}, with the frontier
@@ -559,8 +571,10 @@ Let entry be hidden.
   F(x):=\sup_{\substack{b,\bar\tau>0,\ \rho>1\\ \rho(\rho-1)\bar\tau b^2<1}}
   \sqrt2\,b\int_0^{\bar\tau}e^{-\tau}\Bigl[1-m_\rho m_{\rho'}\,x^{1/\rho'}\bigl(1-\rho(\rho-1)b^2\tau\bigr)^{-\frac{\rho+1}{2\rho}}\Bigr]d\tau ,
  \]
- which is nonnegative and nonincreasing with $F(0+)=\infty$, and
- $x_{\min}(z):=\inf\{x>0:F(x)\le z\}>0$. Along any sequence of
+ which is nonnegative and nonincreasing with $F(0+)=\infty$ and
+ $F(x)\le4\sqrt2\,(1-x)^{3/2}$ for $\tfrac12\le x<1$. Hence
+ $x_{\min}(z):=\inf\{x>0:F(x)\le z\}$ satisfies $0<x_{\min}(z)<1$ for
+ every $z>0$, so that $\ln(1-x_{\min}(z))$ below is finite. Along any sequence of
  symmetric equilibria with $p_\Delta<1$ and $\Delta\downarrow0$ at
  fixed $k=z\,\Gmax$,
  \[
@@ -630,6 +644,24 @@ unrestricted as $\rho\downarrow1$, so the tests are unbounded at
 $x=0$; each test is continuous in $x$, which gives $F(0+)=\infty$,
 excludes the limit point $0$ and shows $x_{\min}(z)>0$. An equilibrium
 with $p_\Delta=1$ satisfies $p_\Delta\ge p_{\min}$ trivially.
+
+It remains to bound $F$ near $1$. Let $\tfrac12\le x<1$, put
+$\delta=1-x^{1/\rho'}$, where $1/\rho'=(\rho-1)/\rho$, and
+$\kappa=(\rho^2-1)b^2/2$. H\"older's inequality gives
+$m_\rho m_{\rho'}\ge\E\zeta^2=1$, convexity gives
+$(1-c)^{-a}\ge1+ac$ for $c\in[0,1)$ and $a>0$, and $x^{1/\rho'}\ge x$.
+Hence the bracket in a test is at most $\delta-x\kappa\tau$, and the
+integral of a test is at most
+$\min\{\delta,\delta^2/(2x\kappa)\}\le\delta^{3/2}/(2x\kappa)^{1/2}$.
+Multiplying by $\sqrt2\,b$ removes $b$:
+\[
+ \text{value of a test}\ \le\ \frac{\sqrt2\,\delta^{3/2}}{\sqrt{x(\rho^2-1)}} .
+\]
+Now $\delta\le1-x$ and, by the mean value theorem,
+$\delta\le(1-x)/(\rho'x)\le2(\rho-1)(1-x)$. Use the second bound for
+$\rho\le2$ and the first for $\rho>2$: in both cases
+$\delta^{3/2}(\rho^2-1)^{-1/2}\le(2(1-x))^{3/2}$, and
+$\sqrt{2/x}\le2$, which gives $F(x)\le4\sqrt2\,(1-x)^{3/2}$.
 \end{proof}
 
 For $N=2$, parts (2) and (3) are the proposition on the integral lower
@@ -710,6 +742,15 @@ $V_{\min}(z):=1-U_{\max}(z)$.
  $\E[n]\,z\to1$.
 \end{enumerate}
 \end{theorem}
+
+In words: if insiders must recover an entry cost, the price cannot become
+too accurate. Recovering the cost takes profit, profit is limited by how
+much is learned and how quickly, and too small an error leaves too little
+profit. The floor depends only on the cost relative to the largest
+possible profit, and not on how often trade takes place. The theorem does
+not say that an equilibrium exists or that the floor is attained, and the
+floor goes to zero with the cost.
+
 \begin{proof}
 (1) By Theorem~\ref{he:thm:entry}(1), $\E[n]\,z\le\Phi(U)$. If
 $\E[n]\ge1$ then $zU\le z\le\Phi(U)$. If $\E[n]<1$, Lemma
@@ -861,8 +902,8 @@ stay away from one; this is not proved.
 
 \subsection{Numerical illustration}\label{he:sec:num}
 
-All numbers in this subsection come from a numerical check in the
-companion repository. The values of $\Phi$, of the floors and of the
+All numbers in this subsection come from a floating-point computation
+whose program is not distributed with this edition. The values of $\Phi$, of the floors and of the
 thresholds are evaluations of the formulas above. The statements about
 computed profiles are numerical observations and are not theorems.
 
@@ -1310,6 +1351,14 @@ $W^*=\max_{\xi\in\mathcal X}W(\xi;\varsigma,p)$: $W^*=k$ if $0<p<1$,
 $W^*\le k$ if $p=0$, $W^*\ge k$ if $p=1$.
 \end{enumerate}
 \end{theorem}
+
+In words: if the size of an order is bounded, a symmetric equilibrium
+with hidden entry exists, both at any prescribed probability of entry and
+at any prescribed cost. With bounded orders, profits depend continuously
+on what the others do, so a fixed-point theorem applies. The bound on
+orders is not removed here, and the theorem says nothing about what the
+equilibrium looks like.
+
 \begin{proof}
 \emph{Reference measure.} Let $\Prob_0$ make
 $v\sim\mathcal N(0,\Sigma_0)$ and $y_j$ independent
@@ -1531,8 +1580,8 @@ which is the bound of Lemmas~\ref{he:lem:M} and~\ref{he:lem:U} before
 the relaxation to $\Phi$.
 
 \subsection{Numerical illustration, \texorpdfstring{$T=2,3,4$}{T = 2, 3, 4}}
-The numbers below come from a numerical check in the companion
-repository with $\Sigma_0=\sigma=\nu=1$ and orders
+The numbers below come from a floating-point computation, whose program is
+not distributed with this edition, with $\Sigma_0=\sigma=\nu=1$ and orders
 \[
  x_t=s\,(v-p_{t-1})\bigl[\vartheta_{0,t}+\vartheta_{1,t}(\chi_{t-1}-p)+\vartheta_{2,t}(v-p_{t-1})^2\bigr].
 \]
@@ -1772,6 +1821,14 @@ conditions of Definition~\ref{he:def:eq} for $N=1$ and $T=1$, against
 all real orders.
 \end{theorem}
 
+In words: with one auction and one possible insider there is an order
+rule, increasing in the fact, that is a best reply among all real orders
+to the prices it creates. It is found as a limit of equilibria with
+bounded orders, which works because the orders obey an explicit bound
+that does not depend on the cap. The cost of entry is the one that this
+equilibrium produces and is not chosen in advance.
+
+
 Definition~\ref{he:def:eq} also asks that the profile be admissible,
 which for $T=1$ means $\E\,\xi(v)^2<\infty$. The theorem does not
 prove this (Section~\ref{hu:sec:missing}). For $p=1$ the linear order
@@ -1903,8 +1960,8 @@ inequality, and $p^*<1$ implies $p_M<1$ and $W_M=k$ for large $M$.
 
 \paragraph{Numerical illustration.}
 For $\Sigma_0=s=1$ and with the factor $q$ omitted, a damped
-best-response iteration on a grid (a numerical check in the companion
-repository) converges to nondecreasing order functions with
+best-response iteration on a grid (the program is not distributed with this edition)
+converges to nondecreasing order functions with
 $\E\,w=0.908,\ 0.678,\ 0.556$ at $p=0.2,\ 0.5,\ 0.8$, below the bound
 $1/\sqrt p$ of Theorem~\ref{hu:thm:one}(3), and with
 $\xi(1)=1.685,\ 1.345,\ 1.115$ (the grid step in $x$ is $0.005$). At
@@ -1975,7 +2032,7 @@ under oscillating orders of Proposition~\ref{dh2:prop:osc}.
 
 The frontier $\Pi/\Gmax\le\Phi(U)$ of Theorem~\ref{he:thm:frontier}
 holds for every observability of entry. Under hidden entry the price
-does not move when nobody has entered, and Lemma~\ref{he:lem:abs} bounds
+only follows noise when nobody has entered, and Lemma~\ref{he:lem:abs} bounds
 the total price variance by the probability that somebody has. Using
 this bound inside the proof of the frontier gives a stronger
 inequality (Proposition~\ref{hu:prop:front}). For symmetric pools it
@@ -2110,7 +2167,8 @@ floor $L_N$ itself is evaluated numerically in
 Section~\ref{hu:sec:bandnum}.
 
 The argument applies to the Poisson pool with $A=1-e^{-\mu}$ and
-$\mu$ in place of $Np$; that case is not evaluated here.
+$\mu$ in place of $Np$; that case is evaluated in
+Table~\ref{hf:tab:floors}.
 
 \subsection{A sharper lower bound on entry}
 

@@ -1,25 +1,31 @@
 # One-command local reproduction entry points for "The Price of Being Right".
-# Requires: python3 (with mpmath==1.4.1 from verification/requirements.txt for
-# interval checks) and elan/lake for Lean 4 builds (lean/lean-toolchain).
+# Requires: python3 3.12 or later (with the packages pinned in
+# verification/requirements.txt for the interval checks) and elan/lake for Lean 4 builds (lean/lean-toolchain).
 # Always invokes Python with -B to avoid writing __pycache__ directories.
 
 PYTHON ?= python3 -B
 LEAN_DIR ?= lean
 
-.PHONY: help verify-fast verify-lean-scan verify-lean verify-certs verify-docs verify-all
+.PHONY: help verify-fast verify-lean-scan verify-lean verify-certs verify-mr-radii verify-g1 verify-fb4 verify-b14 verify-g5-inputs verify-docs verify-all
 
 help:
 	@echo "Available targets:"
 	@echo "  make verify-fast       Fast checks: claims registry, G3 exact-rational, G5 band, DR6 (< 5 s)"
 	@echo "  make verify-lean-scan  Comment-aware scan for sorry/admit/axiom/native_decide (< 1 s)"
 	@echo "  make verify-lean       lean-scan + lake exe cache get + lake build (5 to 15 min cold)"
-	@echo "  make verify-certs      Tractable interval certificates (~6 to 10 min; excludes 800-tile Cert 5.25)"
+	@echo "  make verify-certs      Tractable interval certificates (~12 to 16 min; excludes 800-tile Cert 5.25)"
+	@echo "  make verify-mr-radii   Macroscopic uniqueness radii, 3 worker processes (~6 min)"
 	@echo "  make verify-docs       Check docs/*.html relative links and local-path hygiene (< 1 s)"
 	@echo "  make verify-all        Run verify-fast, verify-docs, and verify-lean"
+	@echo "  make verify-g1         Gap certificate (G1) violation, interval arithmetic (~5 min)"
+	@echo "  make verify-fb4        Two-state equilibrium certificates, needs a C++17 compiler (~2 min)"
+	@echo "  make verify-b14        Continuum proof of the Law IV theorem (~8 min)"
+	@echo "  make verify-g5-inputs  Regenerate the inputs of the G5 band check (~1 min)"
+	@echo "  make verify-cert525-full JOBS=6   All 800 tiles of Certificate 8.25 (~39 CPU-h)"
 
 verify-fast:
 	$(PYTHON) verification/validate_claims_registry.py
-	$(PYTHON) verification/validate_claims_v400.py
+	$(PYTHON) verification/validate_claims_v410.py
 	$(PYTHON) $(LEAN_DIR)/check_g3_800_lean.py
 	$(PYTHON) verification/verify_g5_loc_band_repaired.py --no-write
 	$(PYTHON) verification/generators/ch3_dr6/verify_dr6_iv.py
@@ -31,7 +37,7 @@ verify-lean: verify-lean-scan
 	cd $(LEAN_DIR) && lake exe cache get && lake build
 
 verify-certs:
-	@echo "Running tractable interval certificates (~6 to 10 min total)."
+	@echo "Running tractable interval certificates (~12 to 16 min total)."
 	@echo "Note: Certificate 5.25 full 800-tile regeneration is NOT included here."
 	$(PYTHON) verification/verify_g5_loc_band_repaired.py --no-write
 	$(PYTHON) verification/generators/ch3_dr6/verify_dr6_iv.py
@@ -39,8 +45,46 @@ verify-certs:
 	$(PYTHON) verification/generators/ch3_poisson_separation/verify_poisson_separation.py
 	$(PYTHON) verification/generators/ob_bond/cert_ob_0073977.py
 	$(PYTHON) verification/generators/v370_hidden_poisson/cert_hidden_poisson.py
+	$(MAKE) verify-mr-radii
+
+verify-mr-radii:
+	mkdir -p build
+	VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+	$(PYTHON) verification/generators/v410_macro_radii/mr_radii_outward.py --out build/mr_radii_outward.json
 
 verify-docs:
 	$(PYTHON) verification/check_docs.py
 
 verify-all: verify-fast verify-docs verify-lean
+
+G1C = verification/generators/v410_g1_certificate
+verify-g1:
+	$(PYTHON) $(G1C)/certify_g1.py
+	$(PYTHON) $(G1C)/check_g1.py
+
+FB4 = verification/generators/v410_fb_certificate
+verify-fb4:
+	mkdir -p build
+	$(CXX) -std=c++17 -O2 -ffp-contract=off -fno-fast-math -o build/fb4_cert_b $(FB4)/cert_b.cpp
+	OMP_NUM_THREADS=1 $(PYTHON) $(FB4)/cert_a.py 1 5 0.475783 -4.65556 0.693119
+	OMP_NUM_THREADS=1 $(PYTHON) $(FB4)/cert_a.py 1 25 0.571980351 -5.1244832 0.797384209
+	build/fb4_cert_b 1 5 0.4758 -4.656 0.6931
+	build/fb4_cert_b 1 25 0.572 -5.12 0.797
+
+verify-b14:
+	$(PYTHON) verification/generators/sec4_4_continuum/verify_b14_continuum.py
+
+verify-g5-inputs:
+	$(PYTHON) verification/upstream/regen_w122_inputs.py
+
+# Full regeneration of Certificate 5.25 (800 tiles, about 40 processor hours).
+# One process and one output file per tile, so an interrupted run resumes where
+# it stopped.  Usage: make verify-cert525-full JOBS=6
+JOBS ?= 6
+CERT525_DIR ?= build/cert525
+
+.PHONY: verify-cert525-full
+verify-cert525-full:
+	mkdir -p $(CERT525_DIR)
+	-seq 0 799 | xargs -P $(JOBS) -I{} sh -c 'f=$(CERT525_DIR)/tile_$$(printf %03d {}).json; test -f $$f || { $(PYTHON) verification/generators/cert5_25/repro_g3_tile_sample.py --tiles {} --workers 1 --record verification/g3_800_canonical_tiles.jsonl --out $$f.tmp >$$f.log 2>&1 && mv $$f.tmp $$f; }'
+	$(PYTHON) verification/generators/cert5_25/check_g3_full.py $(CERT525_DIR) --out $(CERT525_DIR)/summary.json

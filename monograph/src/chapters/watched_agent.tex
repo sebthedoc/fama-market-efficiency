@@ -1,0 +1,384 @@
+% ===== modules wa and wk: the gain of a watched agent =====
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\veG}{}\renewcommand{\veG}{\mathcal G}
+\providecommand{\veF}{}\renewcommand{\veF}{\mathcal F}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\waone}{}\renewcommand{\waone}{\mathbf 1}
+\providecommand{\osc}{}\renewcommand{\osc}{\operatorname{osc}}
+\section[The watched agent: general secrets]{How much can a watched agent gain from a secret?}\label{wa:sec}
+
+\subsection{The question and the answer}
+
+An agent knows a secret that moves, and gains by acting on it. Each action costs a fixed amount per unit. Others see the actions through noise and set fair terms. Must they stay wrong for the agent to go on gaining? The gain is
+$x\,g(\theta_t)$ with a general function $g$ of the secret $\theta$. Section~\ref{ob:sec:watched} treats the case in which it is linear in a secret whose news averages out, with explicit constants.
+
+For a secret with finitely many states the gain is small if the others are nearly right, without any condition on the charge or on the worth of single moves. For a secret that moves continuously, what decides is a threshold: whether one short move of the secret is worth more than the charge. How large the secret is matters much less. For finitely many states the threshold decides only the order. Let $V$ be the long-run mean squared error of the public estimate of $g(\theta)$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{The secret has finitely many states.} Then the gain is at most $\sz\sqrt{2\lambda V\ln(1/V)}$ to leading order, where $\lambda$ is the largest rate at which a state is left. This needs no charge, and $\sqrt2$ is the best constant for two states (Theorem~\ref{wk:thm:main}, Corollary~\ref{wk:cor:two}). If one direct transition is worth more than the charge, the least error at gain $F$ is of exact order $F^2/\ln(1/F)$, and not $F/\ln(1/F)$ (Theorem~\ref{wa:thm:chainsharp}). If every transition is
+worth little compared with the charge, the error must be larger (Corollary~\ref{wa:cor:small}).
+\item \emph{Short moves are worth less than a small fraction of the charge, and the secret moves continuously.} For a diffusion $\theta$ in $\R^d$ and a uniformly continuous $g$ the gain is at most a constant times $V\ln(1/V)$ (Theorem~\ref{wa:thm:diff}). The constant depends on the charge, on $g$ and on $\theta$, and the drift must satisfy the moment condition (D2). Neither linearity nor smoothness nor monotonicity of $g$ is needed. The order is sharp: for an
+Ornstein--Uhlenbeck secret the least error at gain $F$ is of exact order $F/\ln(1/F)$ if the range of $g$ exceeds the charge, and otherwise no gain is possible (Theorem~\ref{wa:thm:sharp}).
+\item \emph{A short move of a continuous secret can be worth more than the charge.} If $g$ may jump by more than the charge, there is no bound in general: for a Brownian secret on an interval and a step function a fixed gain is possible with an error as small as one likes, if the public may see other signals besides the actions (Theorem~\ref{wa:thm:fail}).
+\end{enumerate}
+The charge is therefore needed for diffusions and not for finitely many states. A state that seldom changes brings in little to learn. A diffusion always brings in more, the better it is known.
+
+All upper bounds on the gain assume that public information alone is not worth acting on, condition \eqref{wa:eq:fair}. Without it they are false (Remark~\ref{wa:rem:fair}).
+
+In plain words: someone who keeps acting on a changing secret, and is watched through noise by others who set fair terms, can gain little per unit of time in the long run if the others' estimate of what the secret is worth is nearly right on average. This holds if the secret takes finitely many values. If it is a diffusion, it holds when every unit of action costs a fixed charge, public information falls short of this charge by a margin, small moves of the secret change its worth by less than a small fraction of the charge, and the drift satisfies a moment condition. In both cases the noise must not know what the secret does next.
+
+\emph{Precedents.} Bounds on what an informed player gains through the public's learning are classical: by the variation of the posterior in repeated games with incomplete information \citep{neyman2013,demeyer2010}, and by relative entropy and its chain rule in reputation models \citep{gossner2011}. These bound a player's payoff through the initial uncertainty, the length of play or the patience of the players, and, when the type is redrawn over time, the rate of redrawing \citep{ekmekci2012}. The proof of Theorem~\ref{wk:thm:main}, where what the public learns is bounded by an entropy that telescopes over blocks, belongs to this family.
+We are not aware of an inequality that bounds the gain of every strategy by the error of the public estimate, be it with a charge on action or, for finitely many states, without one.
+
+\subsection{Setting and assumptions}\label{wa:sec:set}
+
+The record is $dQ=x\,dt+S\,dB$ in $\R^m$ with an invertible matrix $S$ and $\sz=\|S\|$ (operator norm); for $m=1$ this is the scalar $\sz$. $B$ is a Brownian motion in the filtration $\veG$ of the agent, the action $x$ is $\veG$-progressive with $\E\int_0^H|x|^2dt<\infty$, and the public filtration satisfies
+$\FQ_t\subset\veF_t\subset\veG_t$. Filtrations satisfy the usual conditions. The secret $\theta$ is $\veG$-adapted with values in a set $\mathsf S$, and the agent gains at the rate
+\[
+ x_t\cdot f_t-\vk|x_t|,\qquad f_t=g(\theta_t)-o_t ,
+\]
+where $g:\mathsf S\to\R^m$ and the terms $o_t$ are public. We assume $\E|g(\theta_t)|^2$ bounded on bounded intervals. Write $\hat g_t=\E[g(\theta_t)\mid\veF_t]$ and $e=g(\theta)-\hat g=f-\hat f$. The charge is positive, $\vk>0$, and for some $\vartheta\in(0,1]$ let
+\begin{equation}\label{wa:eq:fair}
+ |\hat g_t-o_t|\le(1-\vartheta)\vk ,
+\end{equation}
+so public information alone is not worth acting on. Fair terms $o=\hat g$ give $\vartheta=1$. Put $h=\vartheta\vk/2$, and
+\[
+ V_H=\frac1H\E\int_0^H|e_t|^2dt,\quad\Pi_H=\frac1H\E\int_0^H(x\cdot f-\vk|x|)\,dt,
+\]
+$v_0=\E|e_0|^2$, $V=\liminf_HV_H$ and $\Pi=\liminf_H\Pi_H$.
+\begin{remark}[the fairness condition cannot be dropped]\label{wa:rem:fair}
+If $|\hat g-o|>\vk$ on a set of positive measure while the agent is silent, public orders of size $n$ in the direction of $\hat g-o$ there gain an amount proportional to $n$, with no secret. Nor can $\vartheta=0$ be allowed for a diffusion. Let $m=1$ and $o=\hat g-\vk$, so $|\hat g-o|=\vk$. Then buying is free of charge: for $x\ge0$, $xf-\vk|x|=xe$. Let $g(\theta)=\theta$ with
+$d\theta=-a\theta\,dt+\sqrt\Sigma\,dW$, $a\ge0$, a Gaussian $\theta_0$ and a Brownian motion $W$, all independent of $B$, and let $x=N+\beta e$. The part $N$ is public and earns nothing on average, and for $N\to\infty$ the charge on the rare negative orders vanishes. The agent keeps the full revenue of the rule $x=\beta e$, which tends to $\sz\sqrt\Sigma$ as $\beta\to\infty$, while $V\to0$. So the factor $1/\vartheta$ in $1/h$ has to blow up in some form.
+\end{remark}
+
+The one assumption that links secret and noise is
+\begin{enumerate}[label=(W)]
+\item for all $s<t$, $B$ is on $[s,t]$ a Brownian motion in the filtration $\veG_r\vee\sigma(\theta_t)$.
+\end{enumerate}
+It says that the noise does not know the news. It holds if $\veG$ is generated by $B$, by private randomisation and by a process that drives $\theta$, all three independent. It excludes secrets that react to the noise.
+
+\subsection{One block}
+
+The idea of Proposition~\ref{ve:prop:block} was to value all actions of a short block at one variable, the secret at the end of the block. For a nonlinear $g$ we value them at a \emph{function of time} that is known once the end value is known.
+
+\begin{proposition}[one block]\label{wa:prop:block}
+Let $s<t=s+\tau$. Let $v$ be a variable with values in a countable set $\mathsf I$, a function of $\theta_t$, and let $k_i$, $i\in\mathsf I$, be $\veF$-predictable $\R^m$-valued processes on $[s,t]$ with $\int_s^t|k_i|^2dr<\infty$ almost surely for every $i$ and $\E\sup_r|k_v(r)|^2<\infty$. Let $\hat k_r=\E[k_v(r)\mid\veF_r]$ and $0\le\varrho<h$, and suppose
+\begin{equation}\label{wa:eq:val}
+ \bigl|\E[k_v(r)\mid\veG_r]-g(\theta_r)\bigr|\le\varrho/2,\qquad r\in[s,t].
+\end{equation}
+Let $A$ be an event that contains $\{|k_v(r)-\hat k_r|>h-\varrho\}$ for almost every $r$, and $\mathsf q=\sup_r\E[((|k_v(r)-\hat k_r|-h+\varrho)^+)^2]$. Then for all $\eta>0$ and all weights $w_i>0$ with $\sum_iw_i\le1$
+\[
+ \E\int_s^t(x\cdot f-\vk|x|)\,dr\le\sz\Bigl\{\frac{\eta\tau}2\mathsf q+\frac1\eta\Bigl[\Pp(A)\ln\frac1{\Pp(A)}+\E\Bigl[\ln\frac1{w_v};A\Bigr]\Bigr]\Bigr\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $y=x-\E[x\mid\veF]$. By \eqref{wa:eq:fair}, $\E[x\cdot e]=\E[y\cdot e]$ and $\E|y|\le2\E|x|$, $\E[x\cdot f-\vk|x|]\le\E[y\cdot e]-h\E|y|$. By \eqref{wa:eq:val} and the same bound for conditional means given $\veF_r$, $|e_r-\E[k_v(r)-\hat k_r\mid\veG_r]|\le\varrho$. Let
+$G(z)=z(1-(h-\varrho)/|z|)^+$, so $|z-G(z)|\le h-\varrho$. As $y_r$ is $\veG_r$-measurable, $\E[y\cdot e]-h\E|y|\le\E[y_r\cdot G(k_v(r)-\hat k_r)]$.
+
+$dI=dB+S^{-1}y\,dt$ defines an $\veF$-Brownian motion. Let $Z_i=\sz^{-1}\int_s^tS^{\top}G(k_i-\hat k)\cdot dI$. The integrand is $\veF$-predictable and its norm is at most $|G|$, so $\ell_i=\eta Z_i-\frac12\eta^2\langle Z_i\rangle$ has $\E e^{\ell_i}\le1$. By (W) the integral of $S^\top G(k_v-\hat k)$ against $B$ has mean zero, because $v$ is known
+at time $s$ in the larger filtration. So $\sz\E Z_v=\E\int_s^ty\cdot G(k_v-\hat k)\,dr$. The rest is Step 3 of Proposition~\ref{ve:prop:block}: $\ell_v=0$ off $A$, $\E[w_ve^{\ell_v}]\le1$, Jensen's inequality on $A$, and $\E\langle Z_v\rangle\le\tau\mathsf q$.
+\end{proof}
+
+\begin{lemma}\label{wa:lem:A}
+Let $X=e_s$ and suppose $\sup_{r\in[s,t]}|k_v(r)-g(\theta_s)|\le D$ with $D\in L^2$. Let $c\ge0$ with $2z=h-\varrho-2c>0$, and $W=\E\bigl[(|X|+(D-c)^+)^2\bigr]$. Then Proposition~\ref{wa:prop:block} applies with an event $A$ of probability at most $2W/z^2$, and $\mathsf q\le4W$.
+\end{lemma}
+
+\begin{proof}
+Let $X'=|X|+(D-c)^+$ and let $X'_r=\E[X'\mid\veF_r]$ be right-continuous. As $g(\theta_s)-X$ is $\veF_s$-measurable, $|k_v(r)-\hat k_r|\le X'+X'_r+2c$. So $A=\{X'>z\}\cup\{\sup_rX'_r>z\}$ will do. Use Chebyshev's inequality, Doob's inequality for the submartingale $(X'_r)^2$, and $\E(X'+X'_r)^2\le4W$.
+\end{proof}
+
+\subsection{Finitely many states: a bound that is sharp for two states}\label{wk:sec}
+
+Let $\theta$ be a Markov chain in the filtration $\veG$ with $n\ge2$ states, constant transition rates $\lambda_{ij}$ and generator $\mathsf A$, $\lambda=\max_i\sum_j\lambda_{ij}>0$, transition matrices $P_u=e^{u\mathsf A}$, and $\mathsf D=\max_{i,j}|g(i)-g(j)|>0$. No regularity of $g$ is assumed. The values $g(i)$ may even be $\veF$-predictable processes $g_t(i)$ with $|g_t(i)-g_t(j)|\le\mathsf D$.
+
+Proposition~\ref{wa:prop:block} asks how often the public is wrong by more than the charge. For finitely many states no such threshold is needed. The agent's gain is limited by what the public learns, and in the long run the public cannot learn more about the state than the state itself brings in as news. In this subsection $\vk=0$ and $\vartheta=0$ are allowed in \eqref{wa:eq:fair}. For $\tau>0$ let
+\[
+ \mathsf H(\tau)=\max_i\Bigl(-\sum_jP_\tau(i,j)\ln P_\tau(i,j)\Bigr),\qquad \mathsf b(x)=\frac14\Bigl(\frac{e^{4x}-1}{4x}-1\Bigr).
+\]
+$\mathsf H(\tau)$ is the entropy of the state after time $\tau$ for somebody who knows it now.
+
+\begin{theorem}[finite states]\label{wk:thm:main}
+Assume \eqref{wa:eq:fair} and \textup{(W)}. For all $\tau>0$ and $H>0$, with $\bar{\mathsf H}(\tau)=\max_{u\le\tau}\mathsf H(u)$,
+\[
+ \Pi_H\le\Bigl(1-\frac{\vartheta\vk}{\mathsf D}\Bigr)^+\sz\sqrt{2\bigl(V_H+\mathsf D^2\mathsf b(\lambda\tau)\bigr)\Bigl(\frac{\bar{\mathsf H}(\tau)}\tau\Bigl(1+\frac\tau H\Bigr)+\frac{\ln n}H\Bigr)} .
+\]
+Hence $\Pi\le(1-\vartheta\vk/\mathsf D)^+\,\sz\sqrt{2(V+\mathsf D^2\mathsf b(\lambda\tau))\,\mathsf H(\tau)/\tau}$ for every $\tau>0$. If $V=0$ then $\Pi\le0$. If $0<\bar u=V/\mathsf D^2\le e^{-3}$ then
+\begin{equation}\label{wk:eq:simple}
+ \Pi\ \le\ \Bigl(1-\frac{\vartheta\vk}{\mathsf D}\Bigr)^+\sz\sqrt{2\lambda V\Bigl(\ln\frac1{\bar u}+\ln\ln\frac1{\bar u}+2+1.2\ln(n-1)\Bigr)} .
+\end{equation}
+\end{theorem}
+
+\emph{In plain words.} Let the terms be fair and let the noise not know what the state does next. If the public estimate of the worth is nearly right on average, an agent who acts on the state gains little, whatever the strategy. The gain in a short block is at most a multiple of the square root of two numbers multiplied: how wrong the public is, with a small addition for moves of the state within the block, and how much it learns in the block. In the long run it cannot learn more than the state brings in as news, and a state that seldom changes brings in little. The gain may be much larger than the error, since it is of the order of its square root. The theorem does not say that the public is nearly right, or how wrong it is when the agent acts in the best way. It compares the gain of a strategy with the error that this same strategy leaves.
+
+\begin{proof}
+\emph{The charge.} By \eqref{wa:eq:fair}, $\E[x\cdot f-\vk|x|]\le\E[x\cdot e]-\vartheta\vk\,\E|x|$. As $|e|\le\mathsf D$, $\E|x|\ge\E[x\cdot e]/\mathsf D$. So $\Pi_H$ is at most $(1-\vartheta\vk/\mathsf D)$ times the revenue $\mathsf R_H=\frac1H\E\int_0^Hx\cdot e\,dt$ if $\vartheta\vk\le\mathsf D$ and $\mathsf R_H\ge0$, and otherwise it is at most zero.
+
+\emph{One block.} Let $t=s+\tau$, $v=\theta_t$ and $k_i(r)=(P_{t-r}^{-1}g_r)(i)$, so $\E[k_v(r)\mid\veG_r]=g_r(\theta_r)$. Let $\hat k=\E[k_v\mid\veF]$, $y=x-\E[x\mid\veF]$, and $Z_i=\sz^{-1}\int_s^tS^\top(k_i-\hat k)\cdot dI$ with the innovation $dI=dB+S^{-1}y\,dr$ of Proposition~\ref{wa:prop:block}, so $\langle Z_i\rangle\le\int_s^t|k_i-\hat k|^2dr$. As in Proposition~\ref{wa:prop:block}, (W) gives
+\[
+ \E\int_s^tx\cdot e\,dr=\E\int_s^ty\cdot(k_v-\hat k)\,dr=\sz\,\E Z_v .
+\]
+There is no threshold here. For $\eta>0$ the variables $E_i=\exp(\eta Z_i-\frac12\eta^2\langle Z_i\rangle)$ have $\E[E_i\mid\veF_s]\le1$. Let $\pi_{t|s}(i)$ and $\pi_t(i)$ be the probabilities of $\theta_t=i$ given $\veF_s$ and $\veF_t$. Then
+\[
+ \E\Bigl[\frac{\pi_{t|s}(v)E_v}{\pi_t(v)}\Bigr]\le\E\sum_i\pi_{t|s}(i)E_i\le1,\qquad\text{so}\qquad\E\ln E_v\le\E\ln\frac{\pi_t(v)}{\pi_{t|s}(v)}=:\mathsf I_s ,
+\]
+by Jensen's inequality. $\mathsf I_s$ is what the public learns about $\theta_t$ during the block. The best $\eta$ gives
+\begin{equation}\label{wk:eq:block}
+ \E\int_s^tx\cdot e\,dr\le\sz\sqrt{2\,\mathsf I_s\ \E\int_s^t|k_v-\hat k|^2dr} .
+\end{equation}
+
+\emph{The error in the block.} $k_v(r)=g_r(\theta_r)+\zeta_r$ with $\E[\zeta_r\mid\veG_r]=0$. So $k_v-\hat k=e_r+\zeta_r$ and $\E|k_v-\hat k|^2=\E|e_r|^2+\E|\zeta_r|^2$. For fixed $r$ and $r\le q\le t$ the process $(P_{t-q}P_{t-r}^{-1}g_r)(\theta_q)$ is a martingale from $g_r(\theta_r)$ to $k_v(r)$. The function in it is $P_{q-r}^{-1}g_r$, whose largest difference is at most
+$e^{2\lambda(q-r)}\mathsf D$, because $\mathsf A$ changes the largest difference of a function by a factor of at most $2\lambda$. Its variance grows at a rate of at most $\lambda\mathsf D^2e^{4\lambda(q-r)}$. So $\E|\zeta_r|^2\le\frac14\mathsf D^2(e^{4\lambda(t-r)}-1)$, with the mean $\mathsf D^2\mathsf b(\lambda\tau)$ over the block.
+
+\emph{Learning is bounded by news.} Let $\mathcal E_s=\E[-\ln\pi_s(\theta_s)]$, the mean entropy of the public belief. The entropy of $\theta_t$ given $\veF_s$ is at most that of the pair $(\theta_s,\theta_t)$, so $\mathsf I_s\le\mathcal E_s+\mathsf H(\tau)-\mathcal E_t$. Over consecutive blocks this telescopes. With $J=\lceil H/\tau\rceil$ blocks, the last one perhaps shorter,
+$\sum\mathsf I_s\le J\,\bar{\mathsf H}(\tau)+\ln n$, with $\bar{\mathsf H}(\tau)=\max_{u\le\tau}\mathsf H(u)$.
+The Cauchy--Schwarz inequality over the blocks in \eqref{wk:eq:block}, with $J\le H/\tau+1$, gives
+\[
+ H\,\mathsf R_H\le\sz\sqrt{2\Bigl(\Bigl(\frac H\tau+1\Bigr)\bar{\mathsf H}(\tau)+\ln n\Bigr)\,H\bigl(V_H+\mathsf D^2\mathsf b(\lambda\tau)\bigr)} .
+\]
+The mean of $\E|\zeta|^2$ over a shorter block is smaller, since $\mathsf b$ increases. This is the first claim. For the long run take $H$ to be a multiple of $\tau$; rounding $H$ down changes $V_H$ by $O(1/H)$, and $H\,\Pi_H$ exceeds its value at the last multiple of $\tau$ by at most a constant, by \eqref{wk:eq:block}. Then all blocks are full and $\mathsf H(\tau)$ itself appears. For $V=0$ let $\tau\to0$: $\mathsf b(\lambda\tau)\,\mathsf H(\tau)/\tau$ is of order $\tau\ln(1/\tau)$.
+
+\emph{The simple form.} The state changes in time $\tau$ with a probability of at most $1-e^{-\lambda\tau}\le x:=\lambda\tau$. For $x\le\frac12$ this gives $\mathsf H(\tau)\le x\ln(\mathrm e/x)+x\ln(n-1)$. Let $\bar\ell=\ln(1/\bar u)\ge3$ and $x=\bar u/\bar\ell\le0.017$. Then $\mathsf b(x)\le0.512\,x$, and
+\[
+ \Bigl(1+\frac{0.512}{\bar\ell}\Bigr)\bigl(\bar\ell+\ln\bar\ell+1+\ln(n-1)\bigr)\le\bar\ell+\ln\bar\ell+2+1.2\ln(n-1),
+\]
+since $(\ln\bar\ell+1)/\bar\ell$ decreases and is below $0.7$ at $\bar\ell=3$.
+\end{proof}
+
+The charge enters only through the first factor. For finitely many states the bound therefore holds without any charge if the terms are fair. For a Gaussian secret this is false: without a charge the rule $x=\beta e$ gains almost $\sz\sqrt\Sigma$ for large $\beta$, while $V\to0$. The condition \eqref{wa:eq:fair} cannot be dropped (Remark~\ref{wa:rem:fair}).
+
+\subsubsection*{Two states: the constant is exact}
+
+\begin{corollary}\label{wk:cor:two}
+Assume \textup{(W)}. Let $\theta$ switch between two states at the rate $\nu_0$ in each direction, let $g$ differ by $\mathsf D$ between them, and let the terms be the public estimate, $o=\hat g$. Then for all $x>0$
+\[
+ \Pi\le\Bigl(1-\frac\vk{\mathsf D}\Bigr)^+\sz\sqrt{2\nu_0\bigl(V+\mathsf D^2\mathsf b(x)\bigr)\,\frac{\mathsf h((1-e^{-2x})/2)}x},\qquad\mathsf h(p)=-p\ln p-(1-p)\ln(1-p),
+\]
+and $\Pi\le(1+o(1))(1-\vk/\mathsf D)^+\sz\sqrt{2\nu_0V\ln(1/V)}$ as $V\to0$. For $\vk<\mathsf D$ the constant $\sqrt2$ is best possible.
+\end{corollary}
+
+\begin{proof}
+Here $\vartheta=1$, $\lambda=\nu_0$ and $\mathsf H(\tau)=\mathsf h((1-e^{-2\nu_0\tau})/2)$. The second claim is \eqref{wk:eq:simple}. By Theorem~\ref{ca:thm:tele} with $\Delta=\mathsf D/2$, $a=2\nu_0$, there are stationary profiles with $V=(1+o(1))\,\Pi^2/(4\nu_0\sz^2(1-\vk/\mathsf D)^2\ln(1/\Pi))$, and there $\ln(1/\Pi)=(\frac12+o(1))\ln(1/V)$. That theorem assumes $\vk>0$, but the rule in its proof and its error do not depend on $\vk$, so this holds for $\vk=0$ too.
+\end{proof}
+
+This is a second proof of the lower bound in the exact law of Theorem~\ref{ca:thm:tele}. It does not need stationarity, and the public may see more than the flow. For more than two states the order is exact under the condition of Theorem~\ref{wa:thm:chainsharp}, and the best constant is not known. If the chain is stationary with probabilities $\mu_i$, the maximum in $\mathsf H$ may be replaced by the mean with weights
+$\mu_i$, and $\lambda$ in front of the logarithm in \eqref{wk:eq:simple} becomes, to leading order, the mean rate of change $\sum_i\mu_i\sum_j\lambda_{ij}$.
+
+\subsubsection*{When the order is attained, and when it is not}
+
+\begin{theorem}[the order $F^2/\ln(1/F)$ is attained]\label{wa:thm:chainsharp}
+Assume \textup{(W)}. Let $m=1$, let $\theta$ be irreducible and independent of $B$, with constant $g$, let the terms be fair, $o=\hat g$, with $\veF=\FQ$, and let some direct transition change $g$ by more than the charge: $\lambda_{ij}>0$ and $|g(i)-g(j)|>\vk$. There are $0<c<C$ and $F_0>0$, which depend on the chain, $g$, $\vk$ and $\sz$, such that for $0<F<F_0$ the infimum $V_*(F)$ of $V$ over all actions with $\Pi\ge F$ satisfies
+\[
+ c\,\frac{F^2}{\ln(1/F)}\ \le\ V_*(F)\ \le\ C\,\frac{F^2}{\ln(1/F)} .
+\]
+\end{theorem}
+
+\begin{proof}
+The lower bound is \eqref{wk:eq:simple}. For the upper bound let $\kappa>\vk$ be such that the set $\mathsf P$ of pairs with $|g(i)-g(j)|\ge\kappa$ contains a direct transition. Let $M$ be large, $T_0=24\sz^2M^{-2}\ln M$, and let $\mathsf B\ge1$ be a constant. Time is cut into blocks of length $T=T_0/24+T_0/\mathsf B^2$, which start at $t_k$.
+
+\emph{The action.} Let $Y_k=\theta_{t_k}$, and let $\hat Y_{k-1}$ be a public guess of $Y_{k-1}$, defined below. In the first phase, of length $T_0/24$, the agent uses $x=M\operatorname{sign}(g(Y_k)-g(\hat Y_{k-1}))$ if $(\hat Y_{k-1},Y_k)\in\mathsf P$, and $x=0$ otherwise. In the second phase, of length $T_0/\mathsf B^2$, $x=\mathsf BM(Y_k-\hat Y_{k-1})$. So
+nothing is done if the guess is still right. The first phase earns, the second reveals. The guess $\hat Y_k$ is the state whose drift in the second phase is nearest to the observed mean flow there. Different states have drifts that differ by at least $\mathsf BM$, so whatever happened before
+\begin{equation}\label{wa:eq:decode}
+ \Pp(\hat Y_k\ne Y_k\mid\veG_{t_k})\le2\exp\Bigl(-\frac{\mathsf B^2M^2}{8\sz^2}\frac{T_0}{\mathsf B^2}\Bigr)=2M^{-3}.
+\end{equation}
+
+\emph{The error.} In block $k$ the public could use $g(\hat Y_{k-1})$ as its estimate, and $\hat g$ is at least as good. So for $t$ in the block $\E e_t^2\le\mathsf D^2\Pp(\theta_t\ne\hat Y_{k-1})\le\mathsf D^2(2M^{-3}+2\lambda T)$, and $V\le C_1M^{-2}\ln M$.
+
+\emph{The gain of the first phase.} Let $\rho=\Pp(Y_{k-1}\ne\hat Y_{k-1}\mid\FQ_{t_k})$, with $\E\rho\le2M^{-3}$. The event that $\rho>T$ and $Y_k\ne\hat Y_{k-1}$ has probability at most $\E[(\rho+\lambda T);\rho>T]\le CM^{-3}$. Otherwise the public probability at $t_k$ of $Y_k\ne\hat Y_{k-1}$ is at most $(1+\lambda)T$. During the first phase the
+likelihood ratio of any other state against $\hat Y_{k-1}$ is at most $\exp(M^2u/(2\sz^2)+M|B_u|/\sz)$ after time $u$, where $B$ is counted from $t_k$: the drifts are $0$ or $\pm M$. For $u\le T_0/24$ the first term is at most $\frac12\ln M$, and the second is at most $\frac14\ln M$ up to an event whose conditional probability tends to zero. So up to this event the public
+probability of $Y_k\ne\hat Y_{k-1}$ stays below $CTM^{3/4}\to0$. Given $Y_k$ and the past, later jumps in the block are independent of the flow in the block, so the public probability of one is at most $\lambda T$. Hence $\hat g_t=g(\hat Y_{k-1})+o(1)$, uniformly.
+On the event $\{\hat Y_{k-1}=i,\ Y_k=j\}$, $(i,j)\in\mathsf P$, the agent therefore gains at least $M\frac{T_0}{24}(\kappa-\vk-o(1))$ in the first phase in the mean. In the long run this event has the frequency $\mu_i\lambda_{ij}T(1+o(1))$ per block, with the stationary probability $\mu_i>0$, by \eqref{wa:eq:decode}. The events left out have probability $o(T)$ and cost at most $CMT_0$ each.
+
+\emph{The cost of the second phase.} It is at most $\mathsf BMn(\mathsf D+\vk)T_0/\mathsf B^2$ if $Y_k\ne\hat Y_{k-1}$, which has probability at most $2\lambda T$ for large $M$, and zero otherwise. Choose $\mathsf B$, independently of $M$, so large that this is at most half of the gain of the first phase. Then
+\[
+ \Pi\ \ge\ \frac{c_1\,T\cdot MT_0}{T}=c_1MT_0=24c_1\sz^2\,\frac{\ln M}M .
+\]
+Choose $M$ with $24c_1\sz^2M^{-1}\ln M=F$. Then $\ln M=(1+o(1))\ln(1/F)$ and $V\le C_1M^{-2}\ln M\le CF^2/\ln(1/F)$.
+\end{proof}
+
+The source of the square is the jump. After it the public is wrong at once, for a time of order $M^{-2}\ln M$, and an error of fixed size is worth $M$ per unit of time. The logarithm is the evidence the public needs before it believes in a jump that is rare on this time scale. For the symmetric chain with two states Theorem~\ref{ca:thm:tele} has the exact constant.
+
+\begin{corollary}[small jumps cost more]\label{wa:cor:small}
+Assume \eqref{wa:eq:fair} and \textup{(W)} with $\vartheta\vk>0$, let $g$ be constant in time and suppose that every direct transition changes $g$ by at most $h/8$. Then there are $c,F_0>0$, which depend on the chain, $g$, $h$ and $\sz$, such that $V\ge c\,F^{4/3}(\ln(1/F))^{-2/3}$ for every action with $\Pi\ge F$, $0<F<F_0$.
+\end{corollary}
+
+\begin{proof}
+Here the threshold helps. Use Proposition~\ref{wa:prop:block} with $v=\theta_t$, $k_i(r)=(P_{t-r}^{-1}g)(i)$ and $w_i=1/n$. Then $\E[k_v(r)\mid\veG_r]=g(\theta_r)$, so $\varrho=0$. As $\mathsf A1=0$ and $\|\mathsf A\|\le2\lambda$ in the supremum norm, $|k_i(r)-g(i)|\le(e^{2\lambda\tau}-1)\mathsf D\le\frac h8$ for small $\tau$. So $|k_v(r)-g(\theta_s)|\le\frac h4$ unless there are two jumps in the block, which has
+probability at most $(\lambda\tau)^2$. Lemma~\ref{wa:lem:A} applies with $c=z=\frac h4$ and $W\le2\E|e_s|^2+2\mathsf D^2(\lambda\tau)^2$, so $\Pp(A)\le32W/h^2$ and $\mathsf q\le4W$. Use $q\ln(1/q)\le\ell q+e^{-\ell-1}$ with $\ell=\ln(1/V)$, so that the bound of a block is linear in $\E|e_s|^2$. Cut $[0,H]$ into blocks of length $\tau$ after a first piece of length in $(0,\tau]$, and average over that length. This replaces $\E|e_s|^2$ by $V_H$, and the first piece adds $O(1/H)$. With $\tau=\sqrt V$ the mean of $W$ is of order $V$, and with the best $\eta$ one gets $\Pi\le C\tau^{-1/2}V\sqrt{\ln(1/V)}=CV^{3/4}\sqrt{\ln(1/V)}$ for small $V$. For larger $V$ the claim holds if $F_0$ is small. If $V=0$, Theorem~\ref{wk:thm:main} excludes a gain.
+\end{proof}
+
+So the exponent for finitely many states is not universal: it depends on the size of single jumps relative to the charge. We do not know the exact order in Corollary~\ref{wa:cor:small}, nor what happens if the largest single jump lies between $h/8$ and $\vk$.
+
+\begin{remark}[the threshold method for chains]\label{wa:rem:chain}
+The same argument works for all jump sizes, with one jump in place of two and $\lambda\tau$ of order $V/\mathsf D^2$. It gives $\Pi\le C\,\sz\sqrt\lambda\,(\mathsf D/h)\sqrt{V(\ln(h^2/V)+\ln n)}$ for small $V$. This has the right order, but it is weaker than Theorem~\ref{wk:thm:main}: the factor $1/h$ is not needed.
+\end{remark}
+
+\subsection{Diffusions and uniformly continuous gains}
+
+\begin{enumerate}[label=(D\arabic*)]
+\item $\theta$ solves $d\theta=b(t,\theta)\,dt+dM$ in $\R^d$, where $b$ is a deterministic measurable function with $|b(t,\theta)-b(t,\theta')|\le K|\theta-\theta'|$, and $M=\int\varsigma\,dW$ with a $\veG$-Brownian motion $W$ and a $\veG$-progressive matrix $\varsigma$ with $\|\varsigma\varsigma^\top\|\le\Sigma$. The volatility may be random and private.
+\item $\E\exp(|b(u,\theta_s)|/\Gamma)\le2$ for all $s\le u\le s+1/K$, and $\E|\theta_t|\le\mathsf R$ for all $t$.
+\item $g:\R^d\to\R^m$ and there is $r>0$ such that $|g(\theta)-g(\theta')|\le h/32$ whenever $|\theta-\theta'|\le r$.
+\end{enumerate}
+If $g$ is uniformly continuous, (D3) holds for every $h$ with some $r$. If $g$ has the Lipschitz constant $\mathsf l$, $r=h/(32\,\mathsf l)$. Only this one length $r$ is used: $g$ may have jumps of size up to $h/32$, and its behaviour on smaller scales plays no role. The condition is uniform in $\theta$, so $g$ grows at most linearly, and $g(\theta)=\theta^2$ is not covered.
+An Ornstein--Uhlenbeck process with a stationary start satisfies (D1) and (D2).
+
+\begin{theorem}[general gains]\label{wa:thm:diff}
+Assume \eqref{wa:eq:fair}, \textup{(W)} and \textup{(D1)} to \textup{(D3)}. There is a constant $C_d$ that depends only on $d$ such that for every $H>0$ with $V_H>0$, with $\Lambda_H=\ln(\mathrm e+h^2/V_H)+\ln(1+\mathsf R/r)$ and
+$\mathsf a_0=\sqrt\Sigma/r+\sqrt{\Gamma/r}$, $\mathsf a=\mathsf a_0+\sqrt K$,
+\[
+ \Pi_H\ \le\ C_d\,\frac{\sz\,\mathsf a}h\,V_H\Lambda_H+\frac{C_d\,\sz}{H\mathsf a_0}\,\frac{v_0+h^2}h\sqrt{1+\ln(1+\mathsf R/r)} .
+\]
+Hence $\Pi\le C_d\,\sz\mathsf a\,h^{-1}V\bigl[\ln(\mathrm e+h^2/V)+\ln(1+\mathsf R/r)\bigr]$ if $V>0$, and $\Pi\le0$ if $V=0$. The dimension $m$ of the action does not enter.
+\end{theorem}
+
+\emph{In plain words.} A secret that moves continuously brings in more information the better it is known, so learning alone sets no small limit. The charge does, if public information falls short of it by a margin. Acting pays only while the public is wrong by more than this margin, a fixed fraction of the charge. In a short block the secret hardly moves by a distance that is worth so much, so the public must have been wrong when the block began, and if its mean squared error is small this is rare. The bound is the error itself, up to a logarithm and a constant. The theorem needs that short moves of the secret are worth at most a small fraction of the charge, $h/32$, and that the drift is seldom large. It says nothing if short moves can be worth more than that fraction, and the constant is not computed.
+
+\begin{proof}
+Constants $C_d$ may change from line to line. Fix $L\ge1$ with $h^2e^{-L}\le V_H$, let $\Lambda=L+\ln(1+\mathsf R/r)$, and
+\[
+ \tau=\min\Bigl\{\frac{r^2}{1152\,d\,\Sigma L},\ \frac r{8\Gamma L},\ \frac{\ln2}K\Bigr\},\qquad\delta=\frac h{32} .
+\]
+By (D3), $|g(\theta)-g(\theta')|\le\delta(1+|\theta-\theta'|/r)$ for all $\theta,\theta'$.
+
+\emph{The value functions.} For $\bar\theta\in\R^d$ let $\Phi_r(\bar\theta)$, $r\le t$, be the solution of the differential equation $\Phi'=b(r,\Phi)$ that ends in $\bar\theta$ at time $t$. Let $v$ be a point of the grid $w_0\mathbb Z^d$, $w_0=r/(2\sqrt d)$, nearest to $\theta_t$, and $k_v(r')=g(\Phi_{r'}(v))$. For each grid point this is a
+deterministic function of time. Here and below $r$ is the length in (D3) and $r'$ is a time. By Gronwall's inequality, backwards in time, and $e^{K\tau}\le2$,
+\begin{equation}\label{wa:eq:flow}
+ |\theta_{r'}-\Phi_{r'}(v)|\le\frac r2+2\sup_{r'\le u\le t}|M_t-M_u| .
+\end{equation}
+Given $\veG_{r'}$ the last supremum has mean at most $4\sqrt{d\Sigma\tau}$, by Doob's inequality. So the right side has conditional mean at most $\frac r2+8\sqrt{d\Sigma\tau}\le r$, and \eqref{wa:eq:val} holds with $\varrho/2=2\delta$, that is $\varrho=h/8$. This holds at every outcome, which is needed since the actions are not bounded.
+
+\emph{Change within the block.} Let $M^*=\sup_{[s,t]}|M_u-M_s|$ and $B^*=\int_s^t|b(u,\theta_s)|du$. Gronwall's inequality gives $|\theta_{r'}-\theta_s|\le2(B^*+M^*)$. With \eqref{wa:eq:flow}, $|\Phi_{r'}(v)-\theta_s|\le\frac r2+6M^*+2B^*$. So Lemma~\ref{wa:lem:A} applies with
+$D=\delta\bigl(\frac32+(6M^*+2B^*)/r\bigr)$ and $c=2\delta=h/16$, hence $z=\frac38h$, and
+\[
+ (D-c)^+\le\delta\bigl[(6M^*/r-\tfrac14)^++(2B^*/r-\tfrac14)^+\bigr].
+\]
+By the exponential inequality for each coordinate, $\Pp(M^*>u)\le2d\,e^{-u^2/(2d\Sigma\tau)}$. With $a_1=r^2/(72d\Sigma\tau)\ge16L$ the first bracket has second moment at most $\int_{1/4}^\infty2(u-\frac14)2d\,e^{-a_1u^2}du\le2d\,e^{-a_1/16}/a_1\le d\,e^{-L}$. By Jensen's inequality and (D2),
+$\E e^{B^*/(\Gamma\tau)}\le2$. With $a_2=r/(2\Gamma\tau)\ge4L$ the second has second moment at most $4e^{-a_2/4}/a_2^2\le e^{-L}$. So $W\le2\,\E|e_s|^2+C_dh^2e^{-L}$.
+
+\emph{The price of the choice.} Take $w_i=C_d^{-1}(1+|i|)^{-d-1}$ for the grid point $w_0i$. Jensen's inequality on $A$ gives
+\[
+ \E[\ln(1+|i|);A]\le\Pp(A)\ln\Bigl(1+\frac{\E|i|}{\Pp(A)}\Bigr)\le\Pp(A)\ln(1+\E|i|)+\Pp(A)\ln\frac1{\Pp(A)},
+\]
+and $\E|i|\le C_d(1+\mathsf R/r)$. As $q\ln(1/q)\le Lq+e^{-L-1}$, the square bracket in Proposition~\ref{wa:prop:block} is at most $C_d(\Pp(A)\Lambda+e^{-L})$. With $\Pp(A)\le15W/h^2$, $\mathsf q\le4W$ and $\eta=\sqrt{\Lambda/\tau}/h$ the gain of the block is at most
+\begin{equation}\label{wa:eq:lin}
+ C_d\,\sz\,\frac{\sqrt{\tau\Lambda}}h\bigl(\E|e_s|^2+h^2e^{-L}\bigr).
+\end{equation}
+\emph{Sum.} Shorter blocks satisfy the same bound. Cut $[0,H]$ into blocks of length $\tau$ after a first piece of length in $(0,\tau]$, and average over that length. The bound is linear in $\E|e_s|^2$, so
+\[
+ \Pi_H\le C_d\frac\sz h\sqrt{\frac\Lambda\tau}\,\bigl(V_H+h^2e^{-L}\bigr)+\frac{C_d\sz\sqrt{\tau\Lambda}}{Hh}(v_0+h^2) .
+\]
+Take $L=\ln(\mathrm e+h^2/V_H)$. Then $\tau^{-1/2}\le C_d\sqrt L\,\mathsf a$, $\sqrt{\tau L}\le C_d/\mathsf a_0$ and $\Lambda\le L\,(1+\ln(1+\mathsf R/r))$. This is the claim for finite $H$, and $H\to\infty$ gives the second one. For $V=0$ use $L\to\infty$ along horizons with $V_{H_n}\to0$, slowly.
+\end{proof}
+
+\subsection{Diffusions: the order $F/\ln(1/F)$ is attained}
+
+\begin{theorem}[a dichotomy]\label{wa:thm:sharp}
+Assume \textup{(W)}. Let $m=d=1$, $d\theta=-a\theta\,dt+\sqrt\Sigma\,dW$ with $a>0$, $\theta_0\sim N(0,V_0)$, $V_0=\Sigma/(2a)$, $W$ a $\veG$-Brownian motion independent of $B$, $\veF=\FQ$ and fair terms $o=\hat g$. Let $g$ be uniformly continuous, and $\osc g=\sup g-\inf g$.
+\begin{enumerate}[label=(\roman*)]
+\item If $\osc g\le\vk$, no action has a positive gain.
+\item If $\osc g>\vk$, there are $0<c<C$ and $F_0>0$ such that for $0<F<F_0$ the least error at gain $F$, the infimum of $V$ over all actions with $\Pi\ge F$, lies between $cF/\ln(1/F)$ and $CF/\ln(1/F)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $|e|\le\osc g$. (ii) \emph{Lower bound.} Theorem~\ref{wa:thm:diff} with $\vartheta=1$, $K=a$, $\mathsf R=\sqrt{V_0}$ and $\Gamma$ a multiple of $a\sqrt{V_0}$.
+
+\emph{Upper bound.} We use the push decoy of Theorem~\ref{df:thm:push} for the secret $\theta$, with three changes. Take $u$, $\delta_*$, $r_0>0$ and $\kappa>\vk$ such that $|g(y)-g(y+\delta')|\ge\kappa$, with a constant sign, for $|y-u|\le2r_0$ and $|\delta'-\delta_*|\le r_0$. Let $E=|\delta_*|$. In the notation there, the public tracks $\theta$ by $\hat Y$ with a
+variance $\gamma\le2\varepsilon^2$, a private coin with $\Pp(c_j=1)=q$ marks decoy cycles, and in these the estimate is pushed off by $\delta_j$: given $\FQ_t$ and the coins, $\theta_t\sim N(\hat Y_t+c_j\delta_j(t),\gamma_t)$.
+\begin{enumerate}[label=(\arabic*)]
+\item The push has the sign that makes $\delta_j=\delta_*e^{-a(\cdot)}$ in the hold, and it is made only if $|\hat Y_{jP}-u-\delta_*|\le r_0$: the estimate and the secret start near $u+\delta_*$, and in a decoy cycle the push moves the estimate to $u$. This condition is public at the start of the cycle, so $\Delta_j$ is still a bounded nonanticipating functional of the flow, the offset is still retracted, and Lemma~\ref{df:lem:two} applies.
+\item The harvest $\eta=\pm M$ has the sign of $g(\hat Y+\delta_j)-g(\hat Y)$ and takes place only while $|\hat Y_t-u|\le2r_0$ and $\ell_j(t)<-\lambda/2$.
+\item $T_b=T_h=T_r=T=c_1/\lambda$ with $\lambda=\ln((1-q)/q)$, $c_1=6E^2/(\Sigma\ln^22)$ and $M=\sz\sqrt{\lambda/(8T)}$.
+\end{enumerate}
+\emph{Error.} $g(\hat Y)$ is a public estimate, so $\E e^2\le\E(g(\theta)-g(\hat Y))^2\le2\E\omega(|N(0,\gamma)|)^2+2q\,b^2$, where $\omega$ is the modulus of continuity and $b=\sup\{|g(y)-g(y')|:|y-y'|\le2E\}<\infty$. The first term tends to zero with $\varepsilon$. So $V\le3b^2q$ for small $\varepsilon$.
+
+\emph{Harvest.} Let $\bar g(y)=\E g(y+N(0,\gamma))$, which is within $o(1)$ of $g$ as $\varepsilon\to0$. With the posterior weight $w_j$ of the decoy, the mean gain rate given $\FQ_t$ is $w_jM\bigl((1-w_j)|\bar g(\hat Y+\delta_j)-\bar g(\hat Y)|-\vk\bigr)$. In the harvest $w_j\le e^{-\lambda/2}$, so for large $\lambda$ and small $\varepsilon$ this is at least $\frac12w_jM(\kappa-\vk)$, and
+never negative. In a decoy cycle $\ell_j+\lambda$ has up to the end of the hold a drift of at most $\Lambda_b+M^2T/(2\sz^2)\le\frac\lambda{12}+\frac\lambda{16}$ and a martingale part with bracket at most $2\Lambda_b+M^2T/\sz^2\le\frac{7\lambda}{24}$. For this, $\Lambda^*=\lambda e^{2aT}/24$, and the upper limit of $\Lambda_b$ is at most $\Lambda^*$. So $\ell_j$ reaches $-\lambda/2$ with probability at most
+$e^{-\lambda/5}$. The condition at the start of the cycle has in the long run a probability of at least some $p_0>0$ that does not depend on $q$, since $\hat Y-\theta\sim N(0,\gamma)$ at the start of a cycle, and the coin of the cycle is independent of it. Given it, in a decoy cycle $\theta$ stays near $u+\delta_*$, since it moves little in time $3T$, and $\hat Y_t+\delta_j(t)-\theta_t$ is small. As $\delta_j$ is close to $\delta_*$ in the hold, $|\hat Y_t-u|\le2r_0$ throughout the hold with probability close to one.
+Hence a cycle earns in the harvest at least $c\,q\,MT(\kappa-\vk)p_0$, where $MT=\sz\sqrt{c_1/8}$.
+
+\emph{Tracking.} In the bursts $x=\beta n+c_j\beta u_j$ with $n=\theta-\hat Y-c_j\delta_j$. Since $|f|\le C(1+|n|)$, with $C$ depending on $g$ and $E$, the loss is at most $C\beta\sqrt\gamma+C\beta|u_j|$ in the mean. The proof of Theorem~\ref{df:thm:push} shows that the time integral of this over a cycle vanishes as $h_0\to0$ with $\varepsilon$ fixed. So for small $\varepsilon$, and then
+$h_0$, $\Pi\ge c_2q/(3T)=c_3q\lambda$. Choose $q$ with $c_3q\lambda=F$. Then $\lambda\ge\frac12\ln(1/F)$ for small $F$, and $V\le3b^2q=3b^2F/(c_3\lambda)$.
+\end{proof}
+
+For a diffusion the public estimate has to be pushed away before there is anything to earn, and the push must be rare to keep $V$ small. For a chain nature provides the separation, at a fixed rate. This is why one order is $F/\ln(1/F)$ and the other $F^2/\ln(1/F)$.
+
+\subsection{What fails for a general nonlinear gain}
+
+\begin{theorem}[no bound for a gain that jumps]\label{wa:thm:fail}
+Let $\theta$ be a Brownian motion with variance rate $\Sigma$ on $[-1,1]$, reflected at the ends and independent of $B$, $g=\waone_{\{\theta>0\}}$, $0<\vk<1$, and fair terms $o=\hat g$. There is $F>0$ such that for every $\epsilon>0$ there are a public filtration $\veF\supset\FQ$ that satisfies all assumptions of Section~\ref{wa:sec:set} and an action with $\Pi\ge F$ and $V\le\epsilon$.
+\end{theorem}
+
+\begin{proof}
+Let $0<\delta<\frac14$ and $\mathsf T=\mathsf N\delta^2/\Sigma$ with a constant $\mathsf N$. The public sees the flow, and it sees $\theta$ except in dark windows. A window starts when $\theta$ hits $-\delta$ after it has hit $-2\delta$ since the last window ended, and lasts $\mathsf T$. All errors arise in windows. In a window $\theta$ starts at $-\delta$, so without actions the public probability of $\theta_t>0$ after time $u$ is
+\[
+ p_t=\Pr\bigl(N(0,1)\ge(\Sigma u/\delta^2)^{-1/2}\bigr)+o(1),\qquad\delta\to0 .
+\]
+The leading term rises from $0$ towards $\frac12$. Choose $\mathsf N$ such that it equals $\frac12(1-\vk)$ at the end of the window. The function $p(1-p-\vk)$ increases on $[0,\frac12(1-\vk)]$. So there is $\kappa>0$, which depends on $\vk$ only, with $p_t(1-p_t-\vk)\ge3\kappa$ in the second half of the window for all small $\delta$.
+
+In the second half the agent uses $x=M\,\waone_{\{\theta>0\}}$ with $M=\epsilon_0\sz\sqrt\Sigma/\delta$, and otherwise $x=0$. All orders have one sign. Let $\tilde p$ be the public probability of $\theta_t>0$ with this flow. If $\theta_t>0$ the agent gains at the rate $M(1-\tilde p-\vk)$, so given the public record the mean rate is $M\tilde p(1-\tilde p-\vk)$. Since $\E\tilde p=p$,
+\[
+ \E\,\tilde p(1-\tilde p-\vk)=p(1-p-\vk)-\E(\tilde p-p)^2 .
+\]
+The flow of the window carries at most $\epsilon_0^2\mathsf N/4$ nats about $\theta$, so $\E(\tilde p-p)^2\le\epsilon_0^2\mathsf N/8\le\kappa$ by Pinsker's inequality if $\epsilon_0$ is small. The window therefore earns at least $M\cdot\frac12\mathsf T\cdot2\kappa=\epsilon_0\kappa\mathsf N\,\sz\,\delta/\sqrt\Sigma$.
+
+\emph{Frequency.} The mean time from $-2\delta$ to $-\delta$ is $(2\delta-3\delta^2)/\Sigma\ge\delta/\Sigma$. From a point $y$ the mean time to $-2\delta$ is at most $4(|y|+2\delta)/\Sigma$, and at the end of a window $\E|\theta|\le\delta(1+\sqrt{\mathsf N})$. So the time between the starts of two windows has a mean between $\delta/\Sigma$ and
+$C(1+\mathsf N)\delta/\Sigma$. By the renewal theorem $\Pi\ge c\,\epsilon_0\kappa\,\sz\sqrt\Sigma$ with $c>0$ that depends on $\mathsf N$ only, and $V\le\frac14\mathsf T\Sigma/\delta=\frac14\mathsf N\delta\to0$.
+\end{proof}
+
+For $\vk\ge1$ no gain is possible, since $|e|\le1$. So for this secret and this $g$ the threshold is the charge itself. The reflection at the ends keeps $\theta$ on an interval and puts it outside (D1), but it plays no role: all windows lie near zero.
+
+The reason is the scale. Near a jump of $g$ a short move of the secret matters as much as a long one, so the same gain can be had at every scale $\delta$: windows are shorter by $\delta^2$, orders larger by $1/\delta$, and windows more frequent by $1/\delta$. For a continuous $g$ this stops at the scale at which $g$ changes by less than the charge. In the proof the step that fails is
+\eqref{wa:eq:val}: no function of the secret at the end of a block has a conditional mean close to $\waone_{\{\theta_r>0\}}$ at every outcome. In general the bound needs that the secret cannot, in a short time, change the gain by more than a fraction of the charge, except with a small probability that can be bounded. For jumps of $g$ between
+$h/32$ and $\vk$ we have no result. The public filtration in the theorem depends on $\delta$. Whether the bound also fails when the public sees the flow alone is open.
+
+\subsection{Example: a bookmaker with a commission}\label{wa:sec:book}
+
+A match has a hidden state with two values, for instance whether a key player is fit. It changes at rate $\nu_0$ in each direction. One person knows it. A bet on `fit' pays at the rate $\theta-o$ per unit, a bet against it is a negative $x$, and the commission is $\vk<1$ per unit. The bookmaker sees all bets in one flow with noise $\sz$ and quotes the fair odds $o=\pi=\Pp(\theta=1\mid\FQ)$.
+Then $\vartheta=1$, $\lambda=\nu_0$, $\mathsf D=1$. If the quote is only within $(1-\vartheta)\vk$ of $\pi$, Theorem~\ref{wk:thm:main} holds with the factor $1-\vartheta\vk$. The exact formula below and \eqref{ca:eq:three} are for fair odds. If the quote is further off than the commission, anybody can gain, and nothing here applies.
+
+That an insider's gain is tied to the error of the odds is known from scoring rules. In a market with a quadratic scoring rule \citep{hanson2003}, a trader who moves the quote from $q$ to the true probability $p$ is paid the change in the score. The expected payment is $\E[(\omega-q)^2-(\omega-p)^2]=(p-q)^2$ for an outcome $\omega\in\{0,1\}$ with probability $p$, which is the squared error removed. There the link is an identity, built into the payment. Here the bets move the odds only through
+noise and each bet costs a commission, and the question is how much any strategy can gain at a given error.
+
+\emph{How wrong must the odds stay?} Let $\varpi=\Pi/(\sz\sqrt{\nu_0})$ be the insider's gain in units of $\sz\sqrt{\nu_0}$, which no gain exceeds. By Theorem~\ref{ca:thm:tele} the least mean squared error of the odds is, for stationary profiles and as $\varpi\to0$,
+\[
+ V=\bigl(1+o(1)\bigr)\,\frac{\varpi^2}{4(1-\vk)^2\ln(1/\varpi)} .
+\]
+The convergence is slow, since the corrections are logarithmic: in the last row of Table~\ref{wa:tab} the ratio of $V$ to the leading term is still $0.68$.
+
+\emph{How is it attained?} By betting at a constant rate $M$ on the true state while the odds have the wrong favourite, and not at all otherwise. Table~\ref{wa:tab} compares this rule with the upper bounds on the gain at the same error.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llllll}
+\hline
+$M$ & error $V$ & gain of the rule & Corollary~\ref{wk:cor:two} & form \eqref{wk:eq:simple} & bound \eqref{ca:eq:three}\\
+\hline
+$10$ & $5.9\cdot10^{-2}$ & $0.5153$ & $0.7273$ & n/a & *\\
+$100$ & $1.6\cdot10^{-3}$ & $0.1405$ & $0.1597$ & $0.1627$ & $0.2558$\\
+$1000$ & $2.5\cdot10^{-5}$ & $0.0224$ & $0.0243$ & $0.0247$ & $0.0372$\\
+$10000$ & $3.4\cdot10^{-7}$ & $0.0031$ & $0.0033$ & $0.0033$ & $0.0048$\\
+\hline
+\end{tabular}
+\caption{Bookmaker with commission $\vk=0.1$ and $\sz=\nu_0=\mathsf D=1$, gains in units of $\sz\sqrt{\nu_0}$, floating point. The rule is evaluated by the closed forms in the proof of Theorem~\ref{ca:thm:tele}, Corollary~\ref{wk:cor:two} at the best $x$ and rounded up, and \eqref{ca:eq:three} is minimised over its two parameters. n/a: \eqref{wk:eq:simple} is stated for $V\le e^{-3}$ only. A star: the bound is above $1$ and says nothing.}\label{wa:tab}
+\end{table}
+
+\emph{Reading.} The insider can always gain something, but odds that are nearly right leave little. With fair odds and a long-run error of $V=2.5\cdot10^{-5}$ the simple rule earns $2.2$ per cent of $\sz\sqrt{\nu_0}$, and no strategy earns more than $2.5$ per cent of it. The block theorem of Section~\ref{ob:sec:watched}, which uses the charge as a threshold, gives only $66$ per cent there (Corollary~\ref{ob:cor:book}). A reader can use \eqref{wk:eq:simple} by hand: at an error of $10^{-4}$ it gives $0.9\sqrt{2\cdot10^{-4}(9.21+2.22+2)}=0.047$. To cut the
+insider's gain by ten the bookmaker needs an error about a hundred times smaller, up to the logarithm. If there are more than two states, for instance a scoreline, Theorems~\ref{wk:thm:main} and~\ref{wa:thm:chainsharp} give the same order, provided one single change is worth more than the commission.
+
+\begin{numresult}\label{wa:num}
+Floating point, fixed seeds, no certificate. (i) Three states with $g=(0,0.15,1)$, all rates $\frac12$, $\vk=0.25$, $\sz=1$, the action of Theorem~\ref{wa:thm:chainsharp} with $\mathsf B=60$. For $M=10^2,10^3,10^4$ the ratio $V\ln(1/F)/F^2$ is about $6.8$, $6.5$, $6.5$, while $V\ln(1/F)/F$ falls from $0.11$ to $0.0021$. The error between a jump and the start of the next block is included. Second jumps in a block and wrong guesses are left out. At $M=10^3$ the bound \eqref{wk:eq:simple} is about $4.6$ times the gain.
+(ii) The rule of Theorem~\ref{wa:thm:sharp} with $g(\theta)=\sin2\theta$, $a=\Sigma=\sz=1$, $\vk=0.3$, $u=0$, $\delta_*=0.6$, $r_0=0.1$, bursts in the limit of zero length. For $\lambda=20,80,320,1280$ a decoy cycle that passes the gate earns $0.13$, $0.24$, $0.37$, $0.45$, and $V\ln(1/F)/F$, without the tracking error, is $42$, $24$, $16$, $13$.
+(iii) Theorem~\ref{wa:thm:fail} with $\epsilon_0=0.1$, $\Sigma=\sz=1$ and an exact filter on a grid. For $\vk=0.25$, $0.6$, $0.8$ the long-run gain is $9.5\cdot10^{-3}$, $5.9\cdot10^{-4}$, $6\cdot10^{-5}$, the same for $\delta=0.05$, $0.01$ and $0.002$, while $V$ falls in proportion to $\delta$, for $\vk=0.25$ from $0.014$ to $0.0005$.
+\end{numresult}
+
+\subsection{Not covered}
+
+Secrets that react to the noise; terms that public information alone makes attractive; costs without a kink at zero; gains from what others believe; noise that is not additive and Gaussian. In several dimensions the upper bounds hold, but sharpness is proved for scalar actions only. The argument of Theorem~\ref{wk:thm:main} does not improve the constants for diffusions. The public belief about a continuous secret can be made more and more precise, and it takes in information at a rate of order $\Sigma/V$ if it is
+Gaussian. The argument then returns only $\Pi\le\sz\sqrt\Sigma$, as in Lemma~\ref{ve:lem:budget}, and the threshold at the charge is what gives a small bound.
+\par\endgroup

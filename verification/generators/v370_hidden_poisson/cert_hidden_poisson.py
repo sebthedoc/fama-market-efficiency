@@ -23,6 +23,9 @@ explicit monotonicity proofs:
     Combined with a verified interior point evaluation F(A_*) <= sup F, this
     encloses sup F and hence L_inf(1) = 1 - sup F rigorously.
 """
+import sys
+if not __debug__:
+    sys.exit("run without -O: the tests of this program are assert statements")
 from mpmath import mp, iv, mpf
 
 mp.dps = 60

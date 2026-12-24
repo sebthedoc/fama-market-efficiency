@@ -7,14 +7,11 @@ authors:
     given-names: Sebastian
     email: sebastian.sonntag@tuni.fi
     affiliation: Tampere University
-version: "v40.1"
+version: "v41.0"
 date-released: "2026-12-24"
 repository-code: "https://github.com/sebthedoc/the-price-of-being-right"
 url: "https://github.com/sebthedoc/the-price-of-being-right"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25591132"
-    description: "Version DOI, v40.1"
   - type: doi
     value: "10.5281/zenodo.25565264"
     description: "Concept DOI, resolves to the latest archived edition"

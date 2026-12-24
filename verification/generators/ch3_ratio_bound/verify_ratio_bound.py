@@ -29,6 +29,7 @@ from __future__ import annotations
 import sys
 import mpmath as mp
 from mpmath import iv
+if not __debug__: raise SystemExit("run without -O: the tests are assert statements")
 
 # Set 50 decimal digits of working precision for both mp and iv
 mp.mp.dps = 50

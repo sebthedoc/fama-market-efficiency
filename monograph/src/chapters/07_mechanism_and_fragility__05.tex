@@ -1,0 +1,103 @@
+\section{What an audit can enforce}
+\paragraph{Assumption (a pair of observable laws).}
+Fix $v\in[v_0,w]$ and a horizon $H$. Suppose compliance and an
+admissible deviation induce the same law of $X=(Q_{[0,H]},S)$,
+where $S$ is a secret independent audit time.
+The observed mark is $Y=\mu_S+\tau\zeta$ for independent standard
+normal $\zeta$ and $\tau>0$. Let $P_v,P_w$ denote laws of $(X,Y)$.
+Assume the deviation earns the pre-forfeiture gain per unit time
+$G(v)=J(w,T_0)-J(v,T_0)$. This is a payoff hypothesis on the pair.
+Equality of innovation laws alone does not give equality of raw flows.
+A charge depending on individual orders must enter the gain separately.
+\paragraph{Theorem (bounded transfers).}
+For any measurable mark-dependent forfeiture $0\le F\le Hz$,
+$z\ge0$, the largest possible expected transfer difference per
+unit time is $z\,d(v)$, where $d(v)=\sup_A|P_w(A)-P_v(A)|$.
+Any additional transfer depending only on $X$ cancels.
+If regret $R_H(v)$ is the supremum of net gains over admissible
+deviations including compliance, then
+\[
+ R_H(v)\ge [G(v)-z\,d(v)]_+,\qquad
+ G(v)-R_H(v)\le\min(G(v),z\,d(v)).
+\]
+In words: a forfeiture of bounded size takes away at most its size times
+how well the evidence tells the deviation from compliance. The theorem
+concerns one given deviation and does not say that some forfeiture deters
+all of them.
+\paragraph{Proof.}
+With respect to $P_w+P_v$ write the density difference as $h$.
+Since $\int h=0$, the largest absolute integral over a set is
+$\int h_+$, attained on $\{h>0\}$. Thus $\int(F/H)h\le z\int h_+$
+with equality for $F=Hz{\bf1}_{h>0}$. The common marginal makes
+any integrable flow transfer difference zero. Compliance gives zero
+gain and deviation gives at least $G-zd$, proving both inequalities. \hfill$\square$
+\paragraph{Corollary (pointwise and uniform floors).}
+Let $J_0^{-1}$ invert $J(\cdot,T_0)$ on $[v_0,w]$. Exact incentive compatibility requires
+\[
+ v\ge J_0^{-1}\big(\max\{f,J(w,T_0)-z\,d(v)\}\big).
+\]
+For a family of such pairs indexed by $v\in I\subseteq[v_0,w]$
+one may replace $z\,d(v)$ by $\sup_{u\in I}z\,d(u)$ for a common necessary floor.
+\paragraph{Proof.}
+Indeed $R_H=0$ implies $G\le zd$, or
+$J(v,T_0)\ge J(w,T_0)-zd$. Also $J(v,T_0)\ge f$ on this branch.
+The maximum is in $[f,J(w,T_0)]$, so inversion preserves order,
+and increasing the allowance only weakens the bound. \hfill$\square$
+\paragraph{Remark (admissibility).}
+The pair and its gain are assumptions. Maximizing one difference gives no guarantee of
+participation or deterrence against all deviations. For a single
+bond of rate $C$ the same bound holds with $z=C$; this is the case of
+one deviation in Theorem~\ref{vt:st:20} of Chapter~\ref{sec:timing}. The regret
+$R_H(v)$ of this section is defined by the displayed supremum and is
+not the rent $R_H(v,C,z)$ of that chapter, which is an infimum over
+mechanisms.
+\paragraph{Proposition (information in the flow record).}
+Suppose conditional on $X$ the latent mark under law $i=v,w$
+is Gaussian with mean $m_i(X)$ and constant variance $b_i\ge0$.
+Assume $D=m_w(X)-m_v(X)\sim N(0,s^2)$, $s>0$.
+Set $U=\tau^2+b_v$, $W=\tau^2+b_w$ and $L(r)=(r-1-\log r)/2$. The
+order symbols refer to $\tau\to\infty$ with $b_v,b_w,s$ fixed. For the full record,
+\[
+ D_{\rm KL}(P_v\Vert P_w)=L(U/W)+\frac{s^2}{2W}
+ =\frac{s^2}{2\tau^2}+O(\tau^{-4}),\qquad
+ d(v)=\frac{s}{\pi\tau}+O(\tau^{-2}).
+\]
+Retaining only $Y-m_v(X)$ gives centered normal variances $U$
+and $B=W+s^2$. If $B>U$, the corresponding divergence and distance are
+\begin{align*}
+ D_1&=L(U/B)=\frac{(b_w+s^2-b_v)^2}{4\tau^4}+O(\tau^{-6}),\\
+ d_1&=2[\Phi(t_*/\sqrt U)-\Phi(t_*/\sqrt B)],\qquad
+ t_*^2=\frac{UB\log(B/U)}{B-U},
+\end{align*}
+where $\Phi$ is the standard normal distribution function. In particular $d_1=\Theta(\tau^{-2})$.
+\paragraph{Proof.}
+Against the common law of $X$ times Lebesgue measure the joint
+densities are the conditional normal densities. Integrating their
+positive difference or their log ratio weighted by the first gives
+the respective conditional averages. Under compliance the centered
+residual $R=Y-m_v(X)$ has conditional moments $0,U$ of orders one
+and two. The mean log ratio is $[\log(W/U)+E((R-D)^2\mid X)/W-1]/2=L(U/W)+D^2/(2W)$.
+Use $ED^2=s^2$, $1/W=\tau^{-2}+O(\tau^{-4})$ and $L(1+t)=t^2/4+O(t^3)$.
+For a normal density $p_b$ of fixed mean $m$ and variance $b$,
+$\partial_b p_b=p_b((y-m)^2/b-1)/(2b)$ has integral norm at most
+$1/b$. Integrating from $\tau^2$ to $\tau^2+b_i$ bounds the
+distance by $b_i/(2\tau^2)$ since total variation is half the
+integral norm. The triangle inequality thus permits replacing both
+variances by $\tau^2$ with error $O(\tau^{-2})$ uniformly in $D$.
+The resulting densities cross at the midpoint for $D\ne0$, giving
+distance $2\Phi(|D|/(2\tau))-1$, also valid at $D=0$.
+Taylor expansion with bounded third derivative and $E|D|^3<\infty$
+gives $E|D|/(\sqrt{2\pi}\tau)=s/(\pi\tau)$ to leading order.
+Under deviation $R-D$ has constant conditional law $N(0,W)$,
+hence is independent of $D$. Their sum has variance $B$ and is
+Gaussian. Substitution of $t=(U-B)/B$ gives the expansion of $D_1$.
+The log density ratio is $[\log(B/U)-y^2(1/U-1/B)]/2$, positive on $(-t_*,t_*)$,
+giving the displayed distance by integration. Since
+$\log(1+t)\sim t$ at zero, $t_*/\sqrt U\to1$ and
+$\sqrt{B/U}-1\sim(B-U)/(2\tau^2)$. The mean value theorem gives
+$d_1\sim\phi(1)(B-U)/\tau^2$. \hfill$\square$
+\paragraph{Remark (Gaussian boundary).}
+These rates hold for fixed $b_v,b_w,s$ as $\tau\to\infty$.
+For $B=U$ the marginal laws coincide. With date-dependent parameters
+one must average the conditional full-record distances over dates.
+The expansion for a single normal marginal assumes constant parameters.

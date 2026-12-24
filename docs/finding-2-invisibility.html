@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Finding 2: Statistical invisibility (Theorem A) | The Price of Being Right</title>
-  <meta name="description" content="Finding 2: Statistical invisibility (Theorem A): statement, evidence and scope in edition v40.1.">
+  <title>Order flow need not show how someone trades | The Price of Being Right</title>
+  <meta name="description" content="Order flow need not show how someone trades.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,12 +13,13 @@
       <a class="brand" href="index.html">The Price of Being Right</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="index.html">Overview</a>
-        <a class="active" href="results.html">Main Results</a>
+        <a href="results.html">Nine parts</a>
         <a href="implications.html">Implications</a>
         <a href="empirical.html">Empirical</a>
         <a href="literature.html">Literature</a>
         <a href="results-lean.html">Lean 4</a>
         <a href="method.html">How It Was Built</a>
+        <a href="history.html">Changes</a>
         <a href="reviews.html">Reviews</a>
         <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
       </nav>
@@ -26,44 +27,15 @@
   </header>
 
   <main>
-<p class="kicker">Core Finding 2 of 5 &middot; <a href="index.html">&larr; Overview</a> &middot; <a href="results.html">Main Results</a></p>
-<h1>Public order flow alone can be mathematically blind (Theorem A)</h1>
-<p class="lead">A common intuition is that enough order-flow data reveals strategic trading. At fixed capacity there are deviations whose public order flow has exactly the law of pure noise, so any evidence must come from somewhere else, and a later mark loses force with delay.</p>
-<nav class="subnav" aria-label="Core findings">
-<a href="finding-1-competition.html">1. Competition (Law III)</a>
-<a class="active" href="finding-2-invisibility.html">2. Invisibility (Theorem A)</a>
-<a href="finding-3-collapse.html">3. Collapse (Law IV)</a>
-<a href="finding-4-tails-and-stealth.html">4. Stealth and tails</a>
-<a href="finding-5-verification.html">5. Verification</a>
-</nav>
-<div class="toc"><p class="toc-title">On this page</p><ol>
-<li><a href="#theorem">Theorem A</a></li>
-<li><a href="#proof">Why it is true</a></li>
-<li><a href="#decay">Delayed verification</a></li>
-<li><a href="#timing">Known and secret audit dates</a></li>
-<li><a href="#scope">Scope</a></li>
-</ol></div>
-<h2 id="theorem">1. Theorem A</h2>
-<div class="claim-card"><div class="claim-grid"><div><div class="claim-label">Prior result</div><p>Kyle (1985) and Back (1992): informed order flow is inconspicuous on the equilibrium path.</p></div><div><div class="claim-label now">What is added</div><p>The equality of path laws holds off the equilibrium path too, for every publicly predictable linear slope with admissible rate.</p></div></div></div><p>Let <em>x</em><sub>t</sub> = <em>b</em><sub>t</sub> <em>e</em><sub>t</sub>, where <em>e</em><sub>t</sub> is the current pricing gap and <em>b</em><sub>t</sub> is publicly predictable, with each model using its own Bayesian price. Then the laws of the order-flow path alone coincide: the Kullback-Leibler divergence and the total variation distance are zero. One of the models may have no informed trading.</p>
-<h2 id="proof">2. Why it is true</h2>
-<p>Conditional centering: the public's estimate of the gap is zero, so the expected informed rate given past order flow vanishes. Normalised order flow is then the innovations Brownian motion under every such model (the filtering innovations theorem with L&eacute;vy's characterisation).</p><p>Fixed capacity alone does not centre arbitrary orders. Observing prices can reveal the pricing coefficient, and a deviation against a frozen price rule can destroy centering. The statement is about the order-flow path alone.</p>
-<h2 id="decay">3. Delayed verification</h2>
-<p>Under the posted-gain splice of length <em>D</em> before a terminal mark, the total variation between the deviating and the obedient record is at most <em>C</em><sub>TV</sub> <em>e</em><sup>&minus;<em>aD</em></sup> (Lemma 5.13). Leaving rent at most &epsilon;<em>H</em> therefore requires a sanction of order <em>e</em><sup><em>aD</em></sup> (Corollary 5.15). This is a necessary condition; no sufficient funded sanction is constructed. With two correlated delayed marks the earlier delay sets the decay rate (Chapter 11).</p>
-<h2 id="timing">4. Known and secret audit dates</h2>
-<p>With a split budget and deterministic gain schedules, a terminal mark at a known date does not reduce the long-run rent (Theorem 5.14). A mark at a secret uniform date has a positive first-order value (Theorem H.1). The single-bond problem with a secret date is treated in <a href="finding-4-tails-and-stealth.html">Finding 4</a>.</p>
-<h2 id="scope">5. Scope</h2>
-<ul><li>Linear-Gaussian economy with fixed capacity; other data sources break the invisibility.</li><li>Global optimality of time-varying gains is open.</li><li>The Brownian statement is proved in prose; Lean modules cover the scalar profit inequalities around it.</li></ul>
-<div class="card-grid" style="grid-template-columns:1fr 1fr;">
-<a class="nav-card" href="finding-1-competition.html"><h3>&larr; Competition</h3><p>Law III and disclosure.</p></a>
-<a class="nav-card" href="finding-3-collapse.html"><h3>Next: Collapse &rarr;</h3><p>The capacity envelope and its fold.</p></a>
-</div>
+<h1>Order flow need not show how someone trades</h1>
+<p>Kyle (1985) and Back (1992) show that a single informed trader trades inconspicuously on the equilibrium path. In linear Gaussian models there are also deviations from recommended behaviour that leave the law of the order flow unchanged.</p>
+<p>A penalty that reads only the flow cannot see such a deviation. In the audit model of Part 8 with an observation of the value at a known date, no penalty within the cap lowers the long-run gain from deviating below that of the best such deviation.</p>
+<p><a href="results.html#part-8">Part 8: Audits and penalties &rarr;</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/parts/the-price-of-being-right-v41.0-part8.pdf">PDF</a></p>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
-      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
-    </div>
+    <p>Sebastian Sonntag, Tampere University. Edition v41.0, 24 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
   </footer>
 </body>
 </html>

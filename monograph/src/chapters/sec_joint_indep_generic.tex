@@ -24,7 +24,7 @@ profile is a finite linear profile whose distance from equilibrium is one
 number \(\varepsilon_K\), the gain of the exact best response against it,
 and that number is computed without truncation error
 (Theorem~\ref{igr:thm:eps}). In every computed economy \(\varepsilon_K\)
-falls geometrically, by a factor of at least 10 (up to \(10^4\)) per
+falls geometrically, by a factor of at least 8 (up to \(10^4\)) per
 added state, and reaches rounding error at five to fourteen states
 (Numerical result~\ref{igr:num:hier}). Numerical equilibrium candidates at prescribed generic
 capacity rent and research cost are solved in this way
@@ -50,7 +50,7 @@ fundamental it holds below an explicit capacity
 here. Section~\ref{mru:sec} shows that this certificate is false on some
 one-insider solutions with a moving fundamental, and proves the weaker
 scalar bound, which suffices, on every solution with two or more
-insiders at every capacity.
+insiders at every capacity; Section~\ref{np:sec} proves it for one insider.
 
 \subsection{Independent private signals at generic costs}\label{igr:sec:indep}
 
@@ -172,12 +172,12 @@ signal through the transfer function
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-Insider \(i\) knows her own orders and the public state \(\pi\), which
+Insider \(i\) knows the own orders and the public state \(\pi\), which
 is a functional of \(Y\). Subtracting \((x-\tfrac nN\tilde c^\top\pi)\,dt\)
 from the flow leaves
 \(d\tilde Y=\tilde c^\top(\mu,Z_{-i})\,dt+\sigma\,dB\), and
 \((\mu,Z_{-i})\) has drift \(A_0\) and noise covariance \(Q_0\) and is
-not affected by her orders. So \(\hat h\) is the Kalman--Bucy filter with
+not affected by the orders of insider \(i\). So \(\hat h\) is the Kalman--Bucy filter with
 error covariance \(R\), and the innovations
 \(d\nu_1=dy_i-e_1^\top\hat h\,dt\) and
 \(d\nu_2=d\tilde Y-\tilde c^\top\hat h\,dt\) form a Brownian motion with
@@ -209,7 +209,7 @@ This is (i). For (ii) insert
 So the best response to a profile of dimension \(K\) is again a private
 statistic and a public correction, and the statistic has dimension
 \(K+1\): the insider filters \(\mu\) and the \(K\) coordinates of the sum
-of her rivals' statistics. This is the forecasting of forecasts of
+of the rivals' statistics. This is the forecasting of forecasts of
 \citet{fosterviswanathan1996} in the form in which it can be counted.
 
 \begin{theorem}[equilibrium criterion and distance from
@@ -248,6 +248,14 @@ no deviation in orders and capacity together raises the payoff net of
 the rent by more than \(\varepsilon\).
 \end{enumerate}
 \end{theorem}
+
+\paragraph{Remark (in words).}
+A rule that remembers a few numbers may not be an equilibrium. The theorem measures by how much it
+fails: \(\varepsilon\) is the largest gain from any other orders, however they use the past. It can be computed without truncation, because the
+best answer to a rule that remembers \(K\) numbers remembers \(K+1\). Under the condition in (iii) the same
+number bounds the gain from changing orders and capacity together. A small \(\varepsilon\) does not prove that an exact equilibrium
+is near, and \(\varepsilon\) does not bound the gain from changing the precision of research.
+
 \begin{proof}
 (i) is Proposition~\ref{igr:prop:br}(i), including uniqueness. (ii) On
 the path \(x^*\) and the profile order are two causal linear functionals
@@ -292,8 +300,8 @@ in which higher-order forecasts collapse to finite dimension
 \citep{pearlmansargent2005}, frequency-domain representations of
 stationary speculative dynamics \citep{bernhardtseilertaub2010}, and
 finite-state representations for exogenous ARMA signals that can fail
-under endogenous information aggregation \citep{huotakayama2025}, of
-which the order-flow channel here is an instance.
+under endogenous information aggregation \citep{huotakayama2025}, a phenomenon of the same kind as the order-flow channel here, although
+their result concerns a different model and does not imply ours.
 \end{remark}
 
 \subsubsection*{The hierarchy}
@@ -320,7 +328,7 @@ times the first. At twice that capacity the same profile has gains
 between \(0.012\) and \(0.024\) and a ratio of singular values between
 \(0.007\) and \(0.015\). (b) On the grid \(N\in\{2,3,5\}\),
 \(\tau\in\{0.3,1.3,6\}\), \(T\in\{0.5,2,8\}\), the gains
-\(\varepsilon_K\) decrease in every case by a factor between about 20 and
+\(\varepsilon_K\) decrease in every case by a factor between about 10 and
 \(1.2\cdot10^4\) per step; for example at \(N=2\), \(\tau=1.3\), \(T=2\) they are
 \(2\cdot10^{-3}\), \(5\cdot10^{-5}\), \(3\cdot10^{-7}\),
 \(6\cdot10^{-10}\), \(1\cdot10^{-12}\), \(2\cdot10^{-14}\), and at
@@ -367,8 +375,8 @@ payoff \(0.0769955\), correlation \(0.99725\), best gain in dimension one
 (\(\tau=6.2795934\), \(T=8.4474231\), \(V=0.3672962\), net payoff
 \(0.0066337\)).
 (c) The ratio \(V/\underline V\) of the error to the joint floor at the
-total net rent is \(1.211\), \(1.206\), \(1.188\) at the three cost pairs
-with \(N=2\) and \(1.321\) for \(N=3\), and the research part of the
+total net rent is \(1.211\), \(1.206\), \(1.187\) at the three cost pairs
+with \(N=2\) and \(1.320\) for \(N=3\), and the research part of the
 excess is \(0.037\), \(-0.013\), \(0.070\) and \(0.053\). So the excess is
 mostly the pricing gap at generic costs as well, but the sign of the
 research part is not a general property.
@@ -380,7 +388,9 @@ negative for \(N\ge4\) when research is precise
 \(0.0180516\), and for \(N=5\), \(\tau=300\), \(T=0.495\), with
 \(k=0.162384\) and \(\chi=1.9097\cdot10^{-5}\), it is \(0.0097426\); for
 \(N=4\), \(\tau=3\), \(T=60\), with \(k=4.6906\cdot10^{-4}\) and
-\(\chi=0.0523137\), it is \(0.0139385\). All checks of (a) pass at these
+\(\chi=0.0523137\), it is \(0.0139385\). In this order the ratio
+\(V/\underline V\) is \(1.095\), \(1.086\) and \(1.243\), and the research
+part of the excess is \(-0.204\), \(-0.198\) and \(0.104\). All checks of (a) pass at these
 three points. At the two points with \(\tau=300\) the best profile of
 dimension one leaves a gain of \(2.5\cdot10^{-8}\) and \(7.6\cdot10^{-9}\)
 and the correlation with the own estimate is \(0.9999986\) and
@@ -394,7 +404,7 @@ payoff is positive for \(N=3\) and \(N=4\) at every precision and for
 \end{numresult}
 
 \begin{proposition}[the floor holds at generic costs]\label{igr:prop:floor}
-In every symmetric profile, linear or not, in which each insider's
+In every symmetric profile with second moments constant in time, linear or not, in which each insider's
 capacity satisfies \(k=\av{x_i^2}/(2T^2)\), the payoff of an insider
 before research costs is at most
 \(\E[x_i(\mu-p)]\bigl(1-\sqrt{2k/\Omega}\bigr)\), where
@@ -408,7 +418,9 @@ Proposition~\ref{ji:prop:floor} holds for every such profile:
 execution cost and the rent add to
 \(\E x_i^2/(2T)+kT=\sqrt{2k\,\E x_i^2}\ge\E[x_i(\mu-p)]\sqrt{2k/\Omega}\).
 The rest of the proof of Proposition~\ref{ji:prop:floor} uses only
-\(N\,\E[x_i(\mu-p)]=\sigma\sqrt{\Sigma-2aV}\) and \(\Omega\le V-s_p\).
+\(N\,\E[x_i(\mu-p)]\le\sigma\sqrt{\Sigma-2aV}\) and \(\Omega\le V-s_p\). The first holds
+because, with \(\lambda_t\) the coefficient of the price on the innovation of the flow, the left side is
+\(\sigma^2\E\lambda_t\) and \(\Sigma-2aV=\sigma^2\E\lambda_t^2\); it is an equality if \(\lambda_t\) is not random.
 \end{proof}
 
 At generic costs the orders are not proportional to the own estimate
@@ -449,6 +461,14 @@ that is \(c_1\theta_{t+1}^2\lambda_t\le\lambda_{t+1}\). The condition
 \(\kappa_t<1\) is necessary.
 \end{enumerate}
 \end{theorem}
+
+\paragraph{Remark (in words).}
+A round trip can pay if the price is pushed when impact is large and the position is unwound when impact is
+small. The theorem turns a question about all sequences of orders into a recursion with one division per batch: no round
+trip pays exactly if no \(h_t\) falls to zero or below. It is enough that \(\kappa_t\), which compares the impact in two
+consecutive batches, is never above one quarter. The coefficients are given here. Whether they behave this way on an
+equilibrium path is the subject of the results that follow.
+
 \begin{proof}
 Let \(m_t=\theta_t\omega_t-\lambda_tx_t\) be the displacement of the gap
 after trade, with \(m_0=0\). Then \(\omega_t=\alpha m_{t-1}\),
@@ -563,6 +583,13 @@ all orders and capacities. They hold at \(t\) whenever
 \(1-y_{t+1}\ge q\,(1-y_t)\), in particular whenever the trade share does
 not rise from \(t\) to \(t+1\).
 \end{theorem}
+
+\paragraph{Remark (in words).}
+The four conditions say in different variables that the gap left after trade does not shrink too fast from
+one batch to the next. If this holds in every batch, no round trip pays. The form (G4) contains the trade share of the
+present batch and the share of news in the next gap, but not the capacity cost. The conditions are sufficient and not necessary:
+Theorem~\ref{gc:thm:main} gives equilibria on which they fail.
+
 \begin{proof}
 \emph{The certificate.} Take \(\varpi_t=\theta_t\phi_t/2\) in
 \eqref{igr:eq:super}. By Lemma~\ref{igr:lem:id},
@@ -633,7 +660,7 @@ derivatives in \(y\) are
 negative if \(2(N-1)\phi+1<2/(\sqrt N\phi^{3/2})\), and this follows from
 \(2(N-1)/w+1<2w^{3/2}/\sqrt N\). The left side is at most \(3.4\) because
 \(5(N-1)\le6w\) for all \(N\); the right side is \(2\), \(2.82\), \(3.94\)
-for \(N=1,2,3\), where the left side is \(1\), \(2.27\), \(2.77\), and it
+for \(N=1,2,3\), where the left side is \(1\), \(2.26\), \(2.76\), and it
 is at least \(3\sqrt2\) for \(N\ge4\), where \(w\ge3\) and \(w\ge N/2\). An
 interval on which a continuous function stays below \(\varkappa\) and
 decreases cannot end before \(\frac N{N+1}\). (ii) \((1-c\phi)/c^2\) and
@@ -649,7 +676,7 @@ for \(y\le\tfrac15\), where \(\phi^3-y\ge0.312\).
 \end{proof}
 
 \begin{theorem}[the lot corner]\label{igr:thm:lot}
-Let \(\iota=0\), that is \(\Sigma=0\) and \(s=0\), with \(a\ge0\),
+Let \(\iota=0\), for example \(\Sigma=0\) and \(s=0\), with \(a\ge0\),
 \(q<1\) and \(N\ge1\). Every solution of \eqref{jbs:eq:path} in the sense
 of Proposition~\ref{jbs:prop:path} satisfies (G1) for all \(t\). Hence
 every such solution that satisfies the capacity condition is an
@@ -657,6 +684,13 @@ equilibrium against all orders and capacities, at every capacity rent
 \(k\), every number of insiders, every batch length and every prior
 variance.
 \end{theorem}
+
+\paragraph{Remark (in words).}
+If the gap is not renewed by news, no solution of the equilibrium equations leaves room for
+a profitable round trip. If the gap shrank too fast once, it would do so in every later batch, and the share of the gap
+that is traded would have to rise for ever by steps that do not become small, which it cannot. With news this argument fails, and
+so can condition (G1) itself.
+
 \begin{proof}
 Here \(\gamma_{t+1}=\alpha^2g_t\), so \(\vartheta_{t+1}=1\) and \(c=q\) in
 (G4) for every \(t\). Suppose (G2) fails at \(t\). By the proof of
@@ -708,11 +742,11 @@ Lemma~\ref{igr:lem:L}(ii) and (iii), with
 (G4); for \(N\ge2\) one may use \(\mathcal L_c\ge c\ge c^2\) directly.
 \end{proof}
 
-For \(N\ge2\) the capacity condition of this proposition is not needed
-for the conclusion: every solution is an equilibrium against all orders
-and capacities, at every capacity (Theorem~\ref{mru:thm:N2}). The
-proposition remains the statement about the gap certificate itself, and
-for \(N=1\) its threshold \(y^\circ\) is improved to \(y^\sharp\) in
+The upper bound on \(T\) in this proposition is not needed for the
+conclusion: every solution with the capacity condition is an equilibrium against all orders
+and capacities, at every capacity, for \(N\ge2\) by Theorem~\ref{mru:thm:N2} and for \(N=1\) by
+Theorem~\ref{np:thm:N1}. The proposition remains the statement about the gap certificate
+itself, and for \(N=1\) its threshold \(y^\circ\) is improved to \(y^\sharp\) in
 Corollary~\ref{mru:cor:N1}.
 
 \begin{remark}[frequent batches]\label{igr:rem:cont}
@@ -772,7 +806,7 @@ test hold on all: the largest value of \(4\kappa_t-1\) is
 \(-6\cdot10^{-6}\), the largest margin of (G1) is \(-6.6\cdot10^{-4}\) and
 the smallest \(h_t\) is \(0.501\). (d) The recursion for \(h_t\) agrees
 in sign with the largest eigenvalue of the truncated form on 400
-synthetic coefficient sequences, and the equivalence of (G2) and (G4) on
+synthetic coefficient sequences, of which two have a profitable round trip, and the equivalence of (G2) and (G4) on
 4000 random one-step states, of which 84 violate both.
 \end{numresult}
 
@@ -793,12 +827,13 @@ found on the paths of Numerical result~\ref{igr:num:rt}; a one-insider
 solution that violates (G1) at small capacity rent is computed in
 Numerical result~\ref{mru:num:G1}, so for a moving fundamental the gap
 certificate is not a route to a theorem without a capacity condition.
-Uniqueness of the solution and the club's choice of report quality
-along the transition remain open. The inequality
+The solution is unique at every \(\tau\) and at every rent below \(\bar\gamma^0/2\), for every \(N\)
+(Corollary~\ref{uq:cor:all}). The club's choice of report quality
+along the transition remains open. The inequality
 \(\kappa_t\le\frac14\) held on all computed paths with a margin that can
-be as small as \(10^{-5}\); it is proved for two or more insiders on
-every solution (Theorem~\ref{mru:thm:N2}) and for one insider in the
-ranges of Corollary~\ref{mru:cor:N1}. The programs and their stored output (353 checks) are distributed with
+be as small as \(10^{-5}\); it is proved on every solution, for two or more
+insiders in Theorem~\ref{mru:thm:N2} and for one insider in
+Theorem~\ref{np:thm:N1}. The programs and their stored output (353 checks) are distributed with
 this edition in
 \nolinkurl{verification/generators/v390_indep_generic_rt}.
 \end{remark}

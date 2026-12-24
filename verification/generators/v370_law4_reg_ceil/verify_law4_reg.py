@@ -144,3 +144,4 @@ for tag in ('main', 'dx'):
             print('  scan B[%s] M=%g L=%.2f dx=%g: P(dt)=%.5f P(2dt)=%.5f P(4dt)=%.5f  linear %.5f (%.5f)  quadratic %.5f (%.5f)  minus F_c(k/3): %+.5f' % (
                 tag, r['M'], r['L'], r['dx'], r['P1'], r['P2'], r['P4'], r['lin'], r['se_lin'], r['quad'], r['se_quad'], r['quad'] - Fc(k / 3)))
 print('%d of %d checks passed' % (sum(OK), len(OK)))
+raise SystemExit(0 if all(OK) else 1)

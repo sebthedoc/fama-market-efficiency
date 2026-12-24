@@ -1,0 +1,2 @@
+kap 0.1 nz 60 dt 0.002 eps 0.0300001 mode 2: Gam 0.85974 0.85669 0.85975  V/V0 0.40602  Pi(law) 0.90416  innov V 0.59125  nodes without consistent signs 0 of 3721
+kap 0.03 nz 60 dt 0.002 eps 0.0300001 mode 2: Gam 0.93366 0.93082 0.93349  V/V0 0.38033  Pi(law) 0.98148  innov V 0.51835  nodes without consistent signs 2 of 3721

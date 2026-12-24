@@ -1,0 +1,1 @@
+n 10  c-noise after cos(pi z/L), mean state at  t=0: -0.8419  t=0.001: -0.7795  t=0.01: -0.4034  t=0.05: 0.0023  t=0.2: 0.1047 | slow width mode, o=1: 0.2255

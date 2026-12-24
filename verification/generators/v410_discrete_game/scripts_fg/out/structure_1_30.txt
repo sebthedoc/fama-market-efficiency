@@ -1,0 +1,45 @@
+r 1 vk 0.5 L 1.3812 n 30 delta 1e-04; (pi/L)^2 5.173 (4.4934/L)^2 10.583 (pi/2L)^2 1.293
+  even eig [ -1.845 -11.764 -32.46  -63.943] fast -1892
+     mode -1.845: o -2.8718 c-zeta -0.0000 lam1 -5.2920 xhat 0.0000 zeta 0.0000
+     mode -11.764: o 0.7199 c-zeta -0.0000 lam1 0.9508 xhat 0.0000 zeta 0.0000
+  odd eig [-1.6000e-02 -6.4430e+00 -1.9983e+01 -4.4920e+01] fast -1242
+     mode -0.016: o 0.0000 c-zeta -1.3254 lam1 0.0000 xhat 2.0521 zeta 126.5924
+     mode -6.443: o 0.0000 c-zeta -0.8105 lam1 0.0000 xhat -0.5583 zeta -0.0989
+  even perturbation cos(pi z/L), after jump: o 0.0502 lam1 0.8569 ; noise of c -0.2291, of zeta 0.8147
+  odd perturbation, after jump: c -0.0217 zeta -1.3155 xhat -0.9974; noise of o 0.4166
+r 1 vk 0.5 L 1.3812 n 30 delta 1e-05; (pi/L)^2 5.173 (4.4934/L)^2 10.583 (pi/2L)^2 1.293
+  even eig [ -1.843 -11.766 -32.497 -64.079] fast -5532
+     mode -1.843: o -2.8765 c-zeta -0.0000 lam1 -5.2958 xhat 0.0000 zeta 0.0000
+     mode -11.766: o 0.7199 c-zeta -0.0000 lam1 0.9516 xhat 0.0000 zeta 0.0000
+  odd eig [-1.6000e-02 -6.4660e+00 -2.0195e+01 -4.5573e+01] fast -2808
+     mode -0.016: o 0.0000 c-zeta 1.3254 lam1 0.0000 xhat -2.0521 zeta -126.5758
+     mode -6.466: o 0.0000 c-zeta 0.8060 lam1 0.0000 xhat 0.5692 zeta 0.1003
+  even perturbation cos(pi z/L), after jump: o 0.0734 lam1 0.6668 ; noise of c -0.7467, of zeta 0.6012
+  odd perturbation, after jump: c -0.0853 zeta -1.3164 xhat -0.1091; noise of o 0.9072
+r 1 vk 0.5 L 1.3812 n 30 delta 1e-06; (pi/L)^2 5.173 (4.4934/L)^2 10.583 (pi/2L)^2 1.293
+  even eig [ -1.843 -11.765 -32.498 -64.091] fast -17333
+     mode -1.843: o 2.8776 c-zeta 0.0000 lam1 5.2967 xhat 0.0000 zeta -0.0000
+     mode -11.765: o 0.7199 c-zeta -0.0000 lam1 0.9513 xhat 0.0000 zeta 0.0000
+  odd eig [-1.6000e-02 -6.4690e+00 -2.0228e+01 -4.5678e+01] fast -8446
+     mode -0.016: o 0.0000 c-zeta 1.3254 lam1 0.0000 xhat -2.0521 zeta -126.5731
+     mode -6.469: o 0.0000 c-zeta 0.8054 lam1 0.0000 xhat 0.5706 zeta 0.1004
+  even perturbation cos(pi z/L), after jump: o 0.0787 lam1 0.6541 ; noise of c -0.8576, of zeta 0.5802
+  odd perturbation, after jump: c -0.1037 zeta -1.3170 xhat 0.0100; noise of o 0.9333
+r 1 vk 0.5 L 1.3812 n 30 delta 1e-07; (pi/L)^2 5.173 (4.4934/L)^2 10.583 (pi/2L)^2 1.293
+  even eig [ -1.842 -11.765 -32.498 -64.091] fast -54731
+     mode -1.842: o 2.8779 c-zeta 0.0000 lam1 5.2969 xhat 0.0000 zeta -0.0000
+     mode -11.765: o 0.7199 c-zeta -0.0000 lam1 0.9512 xhat 0.0000 zeta 0.0000
+  odd eig [-1.6000e-02 -6.4700e+00 -2.0235e+01 -4.5699e+01] fast -26449
+     mode -0.016: o 0.0000 c-zeta -1.3254 lam1 0.0000 xhat 2.0521 zeta 126.5725
+     mode -6.470: o 0.0000 c-zeta 0.8053 lam1 0.0000 xhat 0.5708 zeta 0.1005
+  even perturbation cos(pi z/L), after jump: o 0.0802 lam1 0.6532 ; noise of c -0.8828, of zeta 0.5768
+  odd perturbation, after jump: c -0.1087 zeta -1.3172 xhat 0.0326; noise of o 0.9317
+r 1 vk 0.5 L 1.3812 n 30 delta 1e-08; (pi/L)^2 5.173 (4.4934/L)^2 10.583 (pi/2L)^2 1.293
+  even eig [ -1.842 -11.764 -32.497 -64.091] fast -173020
+     mode -1.842: o 2.8780 c-zeta 0.0000 lam1 5.2970 xhat 0.0000 zeta -0.0000
+     mode -11.764: o 0.7199 c-zeta -0.0000 lam1 0.9511 xhat 0.0000 zeta 0.0000
+  odd eig [-1.6000e-02 -6.4700e+00 -2.0236e+01 -4.5704e+01] fast -83430
+     mode -0.016: o 0.0000 c-zeta -1.3254 lam1 0.0000 xhat 2.0521 zeta 126.5723
+     mode -6.470: o 0.0000 c-zeta 0.8053 lam1 0.0000 xhat 0.5709 zeta 0.1005
+  even perturbation cos(pi z/L), after jump: o 0.0806 lam1 0.6531 ; noise of c -0.8897, of zeta 0.5761
+  odd perturbation, after jump: c -0.1101 zeta -1.3173 xhat 0.0384; noise of o 0.9303

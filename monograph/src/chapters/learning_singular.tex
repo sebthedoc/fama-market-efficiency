@@ -1,0 +1,290 @@
+\begingroup\sloppy\emergencystretch=1.5em
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\veF}{}\renewcommand{\veF}{\mathcal F}
+\providecommand{\veG}{}\renewcommand{\veG}{\mathcal G}
+\providecommand{\lsP}{}\renewcommand{\lsP}{\mathcal P}
+\providecommand{\lsJ}{}\renewcommand{\lsJ}{\mathcal J}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\section[Learning from orders without a rate]{What the public learns from orders without a rate}\label{ls:sec}
+
+Section~\ref{lb:sec} assumes that orders have a rate with finite mean square. A contract that charges for the amount traded also admits orders of finite variation that have no rate. This section asks which part of the learning law holds for all of them. The answers are these.
+\begin{enumerate}[label=(\alph*)]
+\item The public learns at least what the secret explains of the surprise in the orders. This holds for every order of finite variation and every public record, with no condition on the law of the flow (Theorem~\ref{ls:thm:main}).
+\item Equality holds if beliefs about the secret move only with the public innovation, and for a secret with finitely many values only then. If the public sees only the flow, it is enough that its forecast of the orders has a square integrable rate; the order itself may be singular (Proposition~\ref{ls:prop:rep}). Equality can fail when the forecast has no such rate.
+\item The failure is complete. There is an order with as small a volume as one likes that reveals the value at every moment (Theorem~\ref{ls:thm:free}).
+\item So the variance half of the learning law holds for every order with the moments of Theorem~\ref{ls:thm:var}, with the impact in place of effort. The entropy half does not. It needs a forecast with a square integrable rate, and then it charges for effort measured at a finite resolution in time (Theorem~\ref{ls:thm:ent}).
+\end{enumerate}
+The proofs use standard tools of filtering and of stochastic calculus, and we claim no novelty.
+
+\subsection{Setting}
+
+Let $\veG$ satisfy the usual conditions, let $B$ be a $\veG$-Brownian motion, and let $X$ be a continuous $\veG$-adapted process of finite variation with $\E\TV_H(X)<\infty$ for every $H$. The flow is $Q=X+\sz B$. A \emph{public record} is a filtration $\veF\subset\veG$ that satisfies the usual conditions and to which $Q$ is adapted. If we say that the public sees only the flow on $[s,t]$, then $\veF_r$ is for $r\in[s,t]$ the usual augmentation of $\veF_s\vee\sigma(Q_u-Q_s:s\le u\le r)$.
+
+Let $X^p$ be the dual predictable projection of $X$ on $\veF$: the predictable process of finite variation with $\E\int H\,dX=\E\int H\,dX^p$ for all bounded $\veF$-predictable $H$. It is the public forecast of the orders. As $X$ is continuous, so is $X^p$, and $\E\TV(X^p)\le\E\TV(X)$. Put
+\[
+ Y=X-X^p,\qquad I=\sz^{-1}(Q-X^p)=B+\sz^{-1}Y .
+\]
+For bounded $\veF$-predictable $H$ one has $\E\int H\,dY=0$ and $\E\int H\,dB=0$, so $I$ is a continuous $\veF$-martingale with bracket $t$, an $\veF$-Brownian motion. If $dX=x\,dt$, then $dY=y\,dt$ with $y=x-\E[x\mid\veF]$, as before.
+
+Fix $s<t$ and a variable $v$ in a standard Borel space $\mathsf E$ such that $B$ is on $[s,t]$ a Brownian motion in $\veG_r\vee\sigma(v)$. Let $\pi_r$ be the conditional law of $v$ given $\veF_r$, and let $I(v;\veF_t\mid\veF_s)$ be as in Section~\ref{lb:sec}. All integrals run over $(s,t]$.
+
+\subsection{The explained surprise always has a rate}
+
+\begin{lemma}\label{ls:lem:rate}
+For a Borel set $A\subset\mathsf E$ let $\pi_r(A)$ be the right-continuous version, and let $h_A$ be the density of the bracket $\langle\pi(A),I\rangle$ with respect to $dr$. Then $\E\int h_A^2dr\le\frac14$, and for every bounded $\veF$-predictable $H$
+\begin{equation}\label{ls:eq:rate}
+ \E\int H\,1_{\{v\in A\}}\,dY=\sz\,\E\int H\,h_A\,dr .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\pi(A)$ is a bounded $\veF$-martingale. By the Kunita--Watanabe inequality its predictable bracket with $I$ is absolutely continuous, since $\langle I\rangle_r=r$, and $\E\int h_A^2dr\le\E(\pi_t(A)-\pi_s(A))^2\le\frac14$. Let $N=\int H\,dI$, a square integrable $\veF$-martingale from $s$. Then
+\begin{align*}
+ \sz\,\E\int Hh_A\,dr&=\sz\,\E[\pi_t(A)N_t]=\sz\,\E[1_{\{v\in A\}}N_t]\\
+ &=\E\Bigl[1_{\{v\in A\}}\int H\,dY\Bigr]+\sz\,\E\Bigl[1_{\{v\in A\}}\int H\,dB\Bigr],
+\end{align*}
+and the last term is zero, because $B$ is a Brownian motion in $\veG_r\vee\sigma(v)$.
+\end{proof}
+
+So the projection of $1_{\{v\in A\}}dX$ on the public record is $\pi(A)\,dX^p+\sz h_A\,dr$. Its first part can be singular in time. What the event $\{v\in A\}$ adds to the forecast has a rate, whatever the order is and whatever the law of the flow is.
+
+For the intrinsic form let $\lsP$ be the $\veF$-predictable $\sigma$-field on $(s,t]\times\Omega$. On $\lsP\otimes\mathcal B(\mathsf E)$ let
+\[
+ \mathsf n(C)=\E\int1_C(r,\omega,v)\,dr,\qquad \mathsf m(C)=\E\int1_C(r,\omega,v)\,dY_r .
+\]
+$\mathsf n$ is a finite measure, and $\mathsf m$ is a finite signed measure, of total variation at most $\E\TV(Y)\le2\E\TV(X)$. Define
+\begin{equation}\label{ls:eq:J}
+ \lsJ(v)=\frac1{2\sz^2}\int\Bigl(\frac{d\mathsf m}{d\mathsf n}\Bigr)^2d\mathsf n ,
+\end{equation}
+and $\lsJ(v)=\infty$ if $\mathsf m$ is not absolutely continuous with respect to $\mathsf n$ or the density is not square integrable. If $dX=x\,dr$ with $\E\int x^2dr<\infty$, the density at $(r,\omega,v)$ is $\E[y_r\mid\veF_r,v]$, and $\lsJ(v)$ is the right side of \eqref{lb:eq:main}.
+
+\begin{lemma}[partitions]\label{ls:lem:part}
+If $v$ has finitely many values, then
+$\lsJ(v)=\frac12\,\E\int\sum_i1_{\{\pi_{r-}(i)>0\}}h_i^2/\pi_{r-}(i)\,dr$. In general let finite partitions increase and generate $\mathcal B(\mathsf E)$, and let $v_n$ be the cell of $v$. Then $\lsJ(v_n)$ increases to $\lsJ(v)$, finite or not.
+\end{lemma}
+
+\begin{proof}
+\emph{Finitely many values.} The $\veF$-predictable projection of $1_{\{v=i\}}$ is $\pi_{r-}(i)$, so $\mathsf n(C\times\{i\})=\E\int1_C\pi_{r-}(i)\,dr$, and by \eqref{ls:eq:rate} $\mathsf m(C\times\{i\})=\sz\E\int1_Ch_i\,dr$. A nonnegative martingale stays at zero once it or its left limit is zero, so $h_i=0$ for almost every $r$ with $\pi_{r-}(i)=0$. The density is $\sz\phi_i$ with $\phi_i=h_i/\pi_{r-}(i)$, and the formula follows, with both sides possibly infinite.
+
+\emph{General $v$.} Let $\phi^{(n)}$ be the density of $\sz^{-1}\mathsf m$ with respect to $\mathsf n$ on $\mathcal C_n=\lsP\otimes\sigma(v_n)$. It exists by the first part, and $(\phi^{(n)})$ is a martingale for $\mathsf n$. By Jensen's inequality $\int(\phi^{(n)})^2d\mathsf n$ is nondecreasing. If it stays bounded, $\phi^{(n)}$ converges in $L^2(\mathsf n)$ to some $\phi$, and $\mathsf m(C)=\sz\int_C\phi\,d\mathsf n$ for $C\in\bigcup_n\mathcal C_n$, hence for all $C$ in the generated $\sigma$-field. So $\phi$ is the density in
+\eqref{ls:eq:J}, and the values converge. Conversely, if $\lsJ(v)<\infty$, then $\phi^{(n)}$ is the conditional expectation of $\phi$ given $\mathcal C_n$ and is bounded in $L^2(\mathsf n)$.
+\end{proof}
+
+\subsection{The inequality for every order}
+
+\begin{theorem}[learning, for every order of finite variation]\label{ls:thm:main}
+For every public record
+\begin{equation}\label{ls:eq:main}
+ I(v;\veF_t\mid\veF_s)\ \ge\ \lsJ(v) .
+\end{equation}
+If each martingale $\pi(A)$, $A\in\mathcal B(\mathsf E)$, is on $[s,t]$ its value at $s$ plus a stochastic integral against $I$, there is equality, finite or not. If $v$ has finitely many values, this condition is also necessary for equality.
+\end{theorem}
+
+\paragraph{Remark (in words).}
+Orders need not have a rate: they may be singular in time, like trade that happens only at the edges of a band. Even then the part of the surprise that a secret explains has a rate, and the public learns at least the mean square of it, for every order of finite mean variation and every public record. Equality holds if beliefs about the secret move only with the public innovation. For a secret with finitely many values this is also necessary. The theorem does not say that the public learns only through surprises. A forecast without a square integrable rate can carry information that no surprise shows.
+
+\begin{proof}
+\emph{Finitely many values.} Write $\pi(i)=\pi_s(i)+\int h_i\,dI+N^i$, where $N^i$ is a square integrable $\veF$-martingale orthogonal to $I$ (Kunita and Watanabe). For $\epsilon>0$ let $\eta_\epsilon(z)=(z+\epsilon)\ln(z+\epsilon)$ on $[0,1]$, a smooth convex function. It\^o's formula for the right-continuous bounded martingale $\pi(i)$ gives
+\begin{equation}\label{ls:eq:ito}
+ \E\bigl[\eta_\epsilon(\pi_t(i))-\eta_\epsilon(\pi_s(i))\bigr]
+ =\frac12\,\E\int\frac{h_i^2\,dr+d\langle N^{i,c}\rangle_r}{\pi_{r-}(i)+\epsilon}
+ +\E\sum_{s<r\le t}D_\epsilon\bigl(\pi_r(i),\pi_{r-}(i)\bigr),
+\end{equation}
+where $N^{i,c}$ is the continuous part and $D_\epsilon(z,z')=\eta_\epsilon(z)-\eta_\epsilon(z')-\eta'_\epsilon(z')(z-z')\ge0$. The stochastic integral has mean zero, because $\eta'_\epsilon$ is bounded on $[0,1]$. Let $\epsilon\to0$. With $\eta(z)=z\ln z$ the left side converges to $\E[\eta(\pi_t(i))-\eta(\pi_s(i))]$, by bounded convergence. The sum of these over $i$ is $\E\ln(\pi_t(v)/\pi_s(v))=I(v;\veF_t\mid\veF_s)$. The first term on the right converges by monotone
+convergence, and its part with $h_i^2$ gives $\lsJ(v)$ after summation over $i$, by Lemma~\ref{ls:lem:part}. The other terms are nonnegative. This proves \eqref{ls:eq:main}.
+
+If all $N^i=0$, the $\pi(i)$ are continuous and there is equality. Conversely, equality forces $\E\int1_{\{\pi_{r-}(i)>0\}}\pi_{r-}(i)^{-1}d\langle N^{i,c}\rangle=0$, and by Fatou's lemma $\E\sum D_0(\pi_r(i),\pi_{r-}(i))=0$ over the jumps from positive values, where $D_0(z,z')=z\ln(z/z')-z+z'$ vanishes only for $z=z'$. As $\pi(i)$ stays at zero after reaching it, $N^{i,c}=0$ and $\pi(i)$ has no jumps. So $N^i=0$.
+
+\emph{General $v$.} $I(v_n;\veF_t\mid\veF_s)$ increases to $I(v;\veF_t\mid\veF_s)$ and $\lsJ(v_n)$ to $\lsJ(v)$.
+\end{proof}
+
+Neither the absolute continuity of the law of the flow nor any moment of $X$ beyond $\E\TV(X)<\infty$ is used. The bound $\lsJ(v)\le I(v;\veF_t\mid\veF_s)$ also gives the integrability that finite effort gave before: if $v$ has finitely many values, $\lsJ(v)$ is at most the entropy of $v$.
+
+If the record also contains the signal $dD=\sqrt\rho\,\mu\,dt+dB^D$ and the hypotheses on $(B,B^D)$ of Theorem~\ref{lb:thm:two} hold, the same proof with the projection on both innovations adds $\frac\rho2\E\int\E[\mu_r-p_r\mid\veF_r,v]^2dr$ to $\lsJ(v)$, in the inequality and in the case of equality.
+
+\begin{proposition}[when the forecast has a square integrable rate]\label{ls:prop:rep}
+Let the public see only the flow on $[s,t]$. Let $\eta$ be a variable that generates $\veF_s$ up to null sets, and let the joint law of $\eta$ and $(Q_r-Q_s)_{s\le r\le t}$ be absolutely continuous with respect to the product of the law of $\eta$ and that of $\sz$ times a Brownian motion. Then $X^p=\int\hat x\,dr$ with $\int\hat x^2dr<\infty$ almost surely, every bounded $\veF$-martingale is a stochastic integral against $I$, and $I(v;\veF_t\mid\veF_s)=\lsJ(v)$ for every admitted $v$. Conversely, if $X^p=\int\hat x\,dr$ with $\int\hat x^2dr<\infty$ almost surely, the joint law is absolutely continuous in this sense.
+\end{proposition}
+
+\begin{proof}
+Work on the space of values of $(\eta,Q-Q_s)$. Let $\Pp^0$ be the product law and $\Delta_r$ the density of $\Pp$ with respect to $\Pp^0$ on the past up to $r$. Under $\Pp^0$ every martingale is its initial value plus an integral against $Q$, so $d\Delta=\ell\,dQ$ with $\int\ell^2dr<\infty$, and $\Delta$ is continuous. Under $\Pp$ it stays positive on $[s,t]$. By Girsanov's theorem $Q-\int\sz^2\Delta^{-1}\ell\,dr$ is a $\Pp$-martingale. As the
+decomposition of $Q$ is unique, $X^p=\int\hat x\,dr$ with $\hat x=\sz^2\ell/\Delta$. Let $M$ be a bounded $\Pp$-martingale. Then $M\Delta$ is a $\Pp^0$-martingale, so $d(M\Delta)=k\,dQ$, and by It\^o's formula $M=(M\Delta)/\Delta$ is under $\Pp$ an integral against $dQ$ plus a continuous process of finite variation, that is, an integral against $\sz\,dI$ plus a continuous process of finite variation. The latter is a local martingale and so is zero. Theorem~\ref{ls:thm:main} gives the claim on $I(v;\veF_t\mid\veF_s)$.
+
+\emph{Converse.} Let $\tau_n$ be the first time at which $\int_s^r\hat x^2du$ reaches $n$, or $t$ if there is none, and put $J^n_r=I_r-I_s+\sz^{-1}\int_s^{r\wedge\tau_n}\hat x\,du$. By Novikov's criterion and Girsanov's theorem $J^n$ is an $\veF$-Brownian motion under a probability $\Pp^n$ that is equivalent to $\Pp$ and equal to it on $\veF_s$. So $J^n$ is independent of $\eta$ under $\Pp^n$, and the joint law of $(\eta,\sz J^n)$ under $\Pp$ is absolutely continuous with respect to the product law. On the event that $\int_s^t\hat x^2du<n$,
+$Q-Q_s=\sz J^n$ on $[s,t]$. The probability of this event tends to one. So a null set of the product law has probability zero for $(\eta,Q-Q_s)$.
+\end{proof}
+
+So the condition concerns the forecast and not the order. The hidden order of Theorem~\ref{fv:thm:hide} (Part~5) is singular and has the forecast zero, so for it the identity holds for every admitted $v$. Absolute continuity is sufficient and not necessary: if $X^p$ is a deterministic singular function, the flow has a law singular to that of the noise, but the public sees the same as from $I$, and equality holds. Without a condition equality can fail, as the next theorem shows.
+
+\subsection{A value revealed at no cost}
+
+\begin{theorem}[no volume is needed to teach]\label{ls:thm:free}
+Let $\mu$ be continuous and $\veG$-adapted, with $B$ independent of $\mu$, let $\vartheta:\mathbb R\to(-1,1)$ be continuous and strictly increasing, and let $\varepsilon>0$.
+\begin{enumerate}[label=(\roman*)]
+\item Let $c$ be a continuous, strictly increasing function on $[0,\infty)$ with $c(n)=n$ for all integers $n\ge0$ whose derivative is zero almost everywhere. For the order
+\[
+ X_t=\varepsilon\int_0^t\vartheta(\mu_r)\,dc(r)
+\]
+$\mu_t$ is a function of the flow up to $t$, for every $t>0$. The volume on $[0,n]$ is at most $\varepsilon n$. The order is its own forecast, $X=X^p$, so $Y=0$ and $\lsJ(v)=0$ for every admitted $v$.
+\item Let $0<H<\infty$ and $\E\sup_{r\le H}\mu_r^2<\infty$. There is an order with a bounded rate, of volume at most $\varepsilon H$ on $[0,H]$, for which the average of $\E\Var(\mu_t\mid\veF_t)$ over $[0,H]$ is at most $\varepsilon$, where $\veF$ is generated by the flow.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Remark (in words).}
+A trader can reveal the value at every moment with as little volume as one likes. In the first construction trade runs on a clock that moves only on a set of times of measure zero. The noise contributes nothing there, so the public reads the order exactly. In the second the order has a bounded rate and is sent in short bursts, and the error is small but not zero. Hence no lower bound on the error follows from the volume traded. The constructions are not equilibria: the trader pays for the orders and earns nothing, or little, from them.
+
+\begin{proof}
+(i) Let $0\le a<b$. The measure $dc$ on $(a,b)$ is carried by a Lebesgue null set, so there are open sets $O_n\subset(a,b)$ of full $dc$-measure in $(a,b)$ with $|O_n|\to0$. Then $\int1_{O_n}dQ=X_b-X_a+\sz\int1_{O_n}dB$, and the last term has variance $\sz^2|O_n|\to0$. So $X_b-X_a$ is a function of the flow on $[a,b]$, up to null sets, and $X$ is adapted to the flow. For $t>0$
+\[
+ \varepsilon\,\vartheta(\mu_t)=\lim_{r\uparrow t}\frac{X_t-X_r}{c(t)-c(r)} ,
+\]
+by continuity of $\mu$, and $\vartheta$ is one to one. As $X$ is continuous and $\veF$-adapted, it is its own dual projection.
+
+(ii) Divide $[0,H]$ into intervals of length $\tau$, with $H/\tau$ an integer. In the first part of length $\theta$ of the interval that starts at $j\tau$ trade at the rate $\varepsilon\tau\theta^{-1}\vartheta(\mu_{j\tau})$. The volume is at most $\varepsilon H$. The flow on this part gives $\vartheta(\mu_{j\tau})$ with an independent Gaussian error of variance $\sz^2\theta/(\varepsilon\tau)^2$. For fixed $\tau$ let $\theta\to0$. The error tends to zero in probability, so $\Var(\mu_{j\tau}\mid\veF_{j\tau+\theta})\to0$ in mean, since $\mu_{j\tau}$ is square integrable. After
+$j\tau+\theta$ and before $(j+1)\tau$, $\E\Var(\mu_t\mid\veF_t)\le2\E\Var(\mu_{j\tau}\mid\veF_{j\tau+\theta})+2\E(\mu_t-\mu_{j\tau})^2$. The remaining parts have total length at most $H\theta/\tau$. So the average has an upper limit of at most $2\sup_{|t-r|\le\tau}\E(\mu_t-\mu_r)^2$, which is small for small $\tau$ by continuity of $\mu$ and dominated convergence.
+\end{proof}
+
+In (i) let $\veG$ be generated by $\mu$ and $B$, and take $v=\mu_u$ with $u\in(s,t)$, whose law given $\veF_s$ is not a point. The public learns $v$ completely, and nothing is explained by surprises in the orders. All of the information sits in the part $N^i$ of beliefs that the innovation does not drive. A singular clock is a channel without noise. The noise trade has independent increments of variance $\sz^2dt$, and a set of times of measure zero contains none of it.
+
+If $\E\sup_{r\le H}|\mu_r|<\infty$ for every $H$, the order in (i) satisfies the conditions on orders in Definition~\ref{fv:def:game}, and with the price $p_t=\mu_t$ for $t>0$ it is a profile in the sense of that definition, once the price rule is extended to all continuous paths. The extension is arbitrary off a null set.
+
+\begin{remark}[a rate is not enough]\label{ls:rem:rate}
+What matters is the square integral and not singularity. Let $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $B$ independent of $\mu$, and
+\[
+ x_t=\varepsilon\,(t-j\tau)^{-1/2}\,\vartheta(\mu_{j\tau})\qquad\text{for }j\tau<t\le(j+1)\tau .
+\]
+This order has a rate and a volume of at most $2\varepsilon\sqrt\tau$ per interval, but $\int x^2dt$ diverges at $j\tau$ if $\vartheta(\mu_{j\tau})\ne0$. On $(j\tau+2^{-m-1}\tau,\,j\tau+2^{-m}\tau]$ the integral of $x$ and the standard deviation of the noise are both proportional to $2^{-m/2}$. So the flow just after $j\tau$ contains infinitely many independent observations of $\vartheta(\mu_{j\tau})$ of the same quality, and it reveals $\mu_{j\tau}$ at once. Hence $x$ is public, $y=0$ and
+$\lsJ(v)=0$ for every admitted $v$, while the error is at most $\Sigma\tau$ after time zero. The surprise obeys (B1) and (B2) with $\bar Q=0$, for which, with $a>0$ and $\rho=0$, the noise floor would be $\Sigma/(2a)$. For small $\tau$ the error is below this. So a bound on the surprise alone gives no floor.
+\end{remark}
+
+The order of Theorem~\ref{ls:thm:free}(i) is not an equilibrium. It earns nothing, because $e=0$ after time zero, and pays its charge. It shows what the learning law cannot say. Part (ii) shows that this is not an artefact of singular orders: volume, which is what rent on demand charges for, puts no lower bound on the error. The surprise in (ii) is short and strong, and its mean square is large. So no positive lower bound on the volume, for a given error, can take the place of the entropy half.
+
+\subsection{The variance half: impact in place of effort}
+
+Assume \textup{(N1)} and \textup{(N2)} of Section~\ref{ve:sec}: $\mathrm e^{at}\mu_t$ is a $\veG$-martingale whose news on $[s,t]$ has a mean square of at most $s_{t-s}^2$, and $B$ is on $[0,t]$ a Brownian motion in $\veG_r\vee\sigma(\mu_t)$. Let $p=\E[\mu\mid\veF]$ and $e=\mu-p$. The process $P_t=\mathrm e^{at}p_t$ is a square integrable $\veF$-martingale. Define the \emph{impact} by
+\[
+ \lambda_t=\sz^{-1}\mathrm e^{-at}\,\frac{d\langle P,I\rangle_t}{dt} .
+\]
+If beliefs move only with the innovation, this says $dp=-ap\,dt+\lambda\,(dQ-dX^p)$.
+
+\begin{theorem}[the variance half for every order]\label{ls:thm:var}
+Let $V_H$ be the mean of $\E e^2$ over $[0,H]$, and let $\E\int_0^H(1+\E[|\mu_H|\mid\veG_r]+|\mu_r|+|p_r|)\,d\TV_r(X)<\infty$. For every public record
+\begin{gather}
+ \E\int_0^He\,dX=\sz^2\,\E\int_0^H\lambda\,dt,\label{ls:eq:rev}\\
+ \sz^2\,\frac1H\,\E\int_0^H\lambda^2\,dt\ \le\ \Sigma-2aV_H+\frac{\E e_0^2-\E e_H^2}H .\label{ls:eq:imp}
+\end{gather}
+Hence the mean revenue $m_H$ satisfies $m_H^2\le\sz^2\bigl(\Sigma-2aV_H+(\E e_0^2-\E e_H^2)/H\bigr)$. In \eqref{ls:eq:imp} there is equality if the news on $[s,t]$ has mean square $s_{t-s}^2$ for all $s<t$ and $P$ is an integral against $I$.
+\end{theorem}
+
+\paragraph{Remark (in words).}
+For orders without a rate, effort may be infinite, but the impact of the flow on the price is still a finite quantity. Revenue equals the noise variance times the average impact, and the mean square of the impact is limited by the rate at which news renews the variance. So revenue is at most \(c(V)\), as for ordinary orders, for every order of finite variation that satisfies the stated integrability and for every public record. The theorem says how fast variance is removed. It does not say what removing it costs the trader, and for singular orders no such cost follows.
+
+\begin{proof}
+\emph{Revenue.} Let $U_r=\mathrm e^{ar}\mu_r$ and $\kappa=d\langle P,I\rangle/dr$, so that $\E\int_0^H\kappa^2dr\le\E P_H^2<\infty$. Let $H'$ be bounded, $\veF$-predictable and zero where the left limit of $\E[|\mu_H|\mid\veF_r]$ exceeds $n$. As in Lemma~\ref{ls:lem:rate}, with $U_H$ in place of the indicator,
+\[
+ \sz\,\E\int_0^HH'\kappa\,dr=\sz\,\E\Bigl[U_H\int_0^HH'dI\Bigr]=\E\Bigl[U_H\int_0^HH'dY\Bigr],
+\]
+because $B$ is a Brownian motion in $\veG_r\vee\sigma(\mu_H)$ and $\int H'dY=\sz\int H'dI-\sz\int H'dB$ is in $L^2$. Let $U^K$ be $U_H$ cut at $\pm K$. Since $Y$ is continuous and $\veG$-adapted,
+$\E[U^K\int H'dY]=\E\int H'\,\E[U^K\mid\veG_r]\,dY$. Let $K\to\infty$. The left side converges in $L^1$. On the right the integrand is dominated by a constant times $\zeta_r=\E[|\mu_H|\mid\veG_r]$, on the set where $H'\ne0$. This is integrable for $d\TV(X)$ by assumption. For $d\TV(X^p)$, which is a public measure, $\zeta$ may be replaced by its public projection, which is at most $n$ there. So
+\[
+ \sz\,\E\int_0^HH'\kappa\,dr=\E\int_0^HH'U\,dY=\E\int_0^HH'(U-P)\,dX .
+\]
+For the last step, $P$ is public and bounded by a constant on the set where $H'\ne0$, so $\E\int H'P\,dY=0$, and $U-P$ has the public projection zero, so $\E\int H'(U-P)\,dX^p=0$. The jumps of $P$ do not matter, because $X$ and $X^p$ are continuous. Take $H'_r=\mathrm e^{-ar}$ on the set of level $n$ and let $n\to\infty$. The left side converges because $\kappa\in L^2$, the right side because $\E\int(|\mu|+|p|)\,d\TV(X)<\infty$.
+
+\emph{Variance.} For $s<t$, $\E P_t^2-\E P_s^2\ge\E\int_s^t\kappa^2dr$, with equality if $P$ is an integral against $I$. Also $\mathrm e^{2at}\E\mu_t^2-\mathrm e^{2as}\E\mu_s^2=\mathrm e^{2as}\E(\mathrm e^{a(t-s)}\mu_t-\mu_s)^2\le\mathrm e^{2as}s_{t-s}^2=\int_s^t\mathrm e^{2ar}\Sigma\,dr$. Since $\E e^2=\E\mu^2-\E p^2$, the function $F(t)=\mathrm e^{2at}\E e_t^2$ satisfies $dF\le\mathrm e^{2ar}(\Sigma-\sz^2\E\lambda_r^2)dr$ as measures. Multiply by $\mathrm e^{-2ar}$ and
+integrate by parts: $\E e_H^2-\E e_0^2\le\int_0^H(\Sigma-2a\E e_r^2-\sz^2\E\lambda_r^2)dr$. This is \eqref{ls:eq:imp}. The bound for $m_H$ is Jensen's inequality.
+\end{proof}
+
+For Gaussian news $\E[|\mu_H|\mid\veG_r]\le|\mu_r|+\mathrm{const}$, and the integrability is that of Definition~\ref{fv:def:game}. So the left half of the learning law, $m^2\le c(V)^2$ with $\rho=0$, holds for every order of that definition. Impact is the finite quantity that remains when effort is infinite, and in the case of equality its mean square is $\Sigma/\sz^2-2aV/\sz^2$ whatever the order is. But it does not grow as the error becomes small. It says how fast variance is removed and not what this costs the
+trader. With effort the two are linked by the Cauchy--Schwarz inequality $\sz^4\lambda_t^2\le\Var(\mu_t\mid\veF_t)\,\E[y_t^2\mid\veF_t]$, which has no counterpart for a singular order.
+
+\subsection{The entropy half: effort at a finite resolution}
+
+The entropy half has two steps. News raises the entropy of beliefs, which must be learned back; and what is learned is what the orders explain. The first step concerns the news only and holds for every order. The second needs equality in Theorem~\ref{ls:thm:main}.
+
+\begin{theorem}\label{ls:thm:ent}
+Let $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $\E\mu_0^2<\infty$, where $W$ is a $\veG$-Brownian motion, let $B$ be on $[t,t+\delta]$ a Brownian motion in $\veG_r\vee\sigma(\mu_{t+\delta})$ for all $t\ge0$ and $\delta>0$, and let $V_H\to V\in(0,\infty)$ along some horizons.
+\begin{enumerate}[label=(\roman*)]
+\item For every order, every public record and every $\delta>0$
+\begin{equation}\label{ls:eq:news}
+ \liminf\frac1H\int_0^HI(\mu_{t+\delta};\veF_{t+\delta}\mid\veF_t)\,dt\ \ge\ \frac12\ln\Bigl(1+\frac{s_\delta^2}V\Bigr)-a\delta .
+\end{equation}
+\item Let beliefs about $\mu_{t+\delta}$ move on $[t,t+\delta]$ only with $I$, for all $t$ and $\delta$, for instance by Proposition~\ref{ls:prop:rep}. Let $\lsJ_{t,\delta}$ be \eqref{ls:eq:J} on $(t,t+\delta]$ for $v=\mu_{t+\delta}$, and define the \emph{effort at resolution $\delta$}
+\[
+ X^{(\delta)}=\liminf\frac{2\sz^2}{H\delta}\int_0^H\lsJ_{t,\delta}\,dt .
+\]
+Then $X^{(\delta)}\ge\sz^2\bigl(\delta^{-1}\ln(1+s_\delta^2/V)-2a\bigr)$, and $V\liminf_{\delta\to0}X^{(\delta)}\ge\sz^2(\Sigma-2aV)$. If $dX=x\,dt$, then $X^{(\delta)}\le X_*$ for every $\delta$, where $X_*$ is the lower limit of the mean of $\E y^2$ over $[0,H+\delta]$.
+\item Without the condition in \textup{(ii)} no such bound holds: for the order of Theorem~\ref{ls:thm:free}\textup{(i)}, $\lsJ_{t,\delta}=0$ for all $t$ and $\delta$, and the error is zero, so this case lies outside the assumption $V>0$. If $\mu_r$ is replaced there by its value at the last multiple of $\tau$ before $r$, then still $\lsJ_{t,\delta}=0$, and the average error is positive and at most $\Sigma\tau$ in the long run.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Remark (in words).}
+Gaussian news raises the uncertainty about the value by a known amount in each short time, and the public must learn this back whatever the orders are. If beliefs move only with the public innovation, the learning is paid for by effort measured at a finite resolution in time, a quantity that stays finite for singular orders. This gives the entropy half of the learning law in the limit of fine resolution. Without the condition on beliefs the conclusion fails, and the theorem gives an order that shows it. The first part, that news must be learned back, holds for every order.
+
+\begin{proof}
+(i) Let $Z$ be standard normal and independent of everything else, $\varepsilon>0$, $\mu^\varepsilon_t=\mu_t+\sqrt\varepsilon Z$, and let $g(t)$ be the conditional entropy of $\mu_t^\varepsilon$ given $\veF_t$. The proof of Theorem~\ref{ca:thm:ent} shows, from the properties of $W$ alone, that the conditional entropy of $\mu^\varepsilon_{t+\delta}$ given $\veF_t$ is at least $g(t)-a\delta+\frac12\ln(1+(\varepsilon_\delta-\varepsilon)/(\E e_t^2+\varepsilon))$, with $\varepsilon_\delta=\mathrm e^{2a\delta}\varepsilon+s_\delta^2$. Hence
+\[
+ I(\mu_{t+\delta};\veF_{t+\delta}\mid\veF_t)\ge I(\mu^\varepsilon_{t+\delta};\veF_{t+\delta}\mid\veF_t)\ge g(t)-g(t+\delta)-a\delta+\frac12\ln\Bigl(1+\frac{\varepsilon_\delta-\varepsilon}{\E e_t^2+\varepsilon}\Bigr).
+\]
+The first inequality is data processing, as $Z$ is independent of $\mu$ and $\veF$. Average over $t\in[0,H]$. The terms in $g$ telescope to $\frac1H(\int_0^\delta g-\int_H^{H+\delta}g)$, and
+$\frac12\ln(2\pi\mathrm e\varepsilon)\le g(t)\le\frac12\ln(2\pi\mathrm e(\Var\mu_0+\Sigma t+\varepsilon))$, so the lower limit of this term is at least zero. The logarithm is convex in $\E e_t^2$, so Jensen's inequality applies. Let $H\to\infty$ along the horizons and then $\varepsilon\to0$.
+
+(ii) By Theorem~\ref{ls:thm:main} $\lsJ_{t,\delta}$ is the information in (i). This gives the first bound, and $s_\delta^2/\delta\to\Sigma$ gives the second. If $dX=x\,dt$ and $\E\int_t^{t+\delta}y^2dr<\infty$, then $2\sz^2\lsJ_{t,\delta}=\E\int_t^{t+\delta}\E[y_r\mid\veF_r,\mu_{t+\delta}]^2dr\le\E\int_t^{t+\delta}y_r^2dr$. Integrate over $t\in[0,H]$; each $r\le H+\delta$ is counted for a time of at most $\delta$. If $\E y^2$ is not integrable on some horizon, $X_*=\infty$.
+
+(iii) The first claim is Theorem~\ref{ls:thm:free}(i) with $Y=0$. In the second case the order is still continuous, and by the same proof it is adapted to the flow and reveals $\mu_{j\tau}$ at once after $j\tau$. So $Y=0$. Between $j\tau$ and $(j+1)\tau$ the flow adds only $\sz B$, which is independent of $\mu$, to the values $\mu_0,\dots,\mu_{j\tau}$. So the error there is $\Var(\mu_t\mid\mu_{j\tau})\in(0,\Sigma\tau]$.
+\end{proof}
+
+\begin{remark}[the hidden order]\label{ls:rem:band}
+In Theorem~\ref{fv:thm:hide} everything is explicit. Take $\sz=1$, so $\lambda=\sqrt\Sigma$. Given $\veF_r$ the error is uniform on $[-L,L]$, and $\sz h$ for the current value is the measure $\frac{\sqrt\Sigma}{2L}(\delta_L-\delta_{-L})$ at the edges, which has no density with respect to the belief. For $v=\mu_{t+\delta}$ news smooths it. With $f_\tau$ the uniform density convolved with a normal density of variance $\Sigma\tau$ and $\tau=t+\delta-r$, the belief about $v-p_r$ is $f_\tau$ and $h=-\sqrt\Sigma f_\tau'$. So by de Bruijn's identity
+\[
+ \lsJ_{t,\delta}=\frac12\int_0^\delta\Sigma\int\frac{f_\tau'^2}{f_\tau}\,dz\,d\tau=-\int f_\delta\ln f_\delta\,dz-\ln2L ,
+\]
+which is the entropy that news adds in the time $\delta$, as it must be. For small $\delta$ it is $C\sqrt{\Sigma\delta}/L$ up to exponentially small terms, with $C=-\int\Phi\ln\Phi\,du\approx0.903$ and $\Phi$ the normal distribution function. The effort at resolution $\delta$ is $2C\sqrt\Sigma/(L\sqrt\delta)$. It is finite for every $\delta$ and tends to infinity as $\delta\to0$. The public learns a finite amount about the value at each date and an infinite amount about its path.
+\end{remark}
+
+\subsection{The whole private record}
+
+\begin{corollary}[finite information makes the surprise a rate]\label{ls:cor:path}
+Let $v$ be such that $X$ is on $[s,t]$ adapted to $\veF_r\vee\sigma(v)$, for instance the whole private record. For every public record, if $I(v;\veF_t\mid\veF_s)<\infty$, then $Y=X-X^p$ has on $[s,t]$ a rate $y$, and
+\[
+ \E\int_s^ty_r^2\,dr\ \le\ 2\sz^2\,I(v;\veF_t\mid\veF_s) ,
+\]
+with equality if beliefs about $v$ move only with $I$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{ls:thm:main} and Lemma~\ref{ls:lem:part} $\mathsf m=\sz\phi\,\mathsf n$ with $\phi\in L^2(\mathsf n)$ and $\lsJ(v)=\frac12\E\int\phi(r,\omega,v)^2dr$. Up to sets that are null for both measures, $\lsP\otimes\mathcal B(\mathsf E)$ gives the predictable sets of the filtration $\veF_r\vee\sigma(v)$, because $(a,b]\times(A\cap\{v\in E\})$ with $A\in\veF_a$ generate them. Thus $R_r=Y_r-Y_s-\sz\int_s^r\phi\,du$ is a continuous process of finite variation, adapted to this filtration, with $\E\int H\,dR=0$ for every bounded predictable
+$H$. Take for $H$ a predictable density of $dR$ with respect to its variation. So $R=0$ and $y=\sz\phi$.
+\end{proof}
+
+If the law of the flow is absolutely continuous, the forecast has a square integrable rate as well, by Proposition~\ref{ls:prop:rep}, and Theorem~\ref{fv:thm:info} follows. Without this hypothesis one learns the following. If the public learns a finite amount about the private record, everything singular in the order is in the public forecast. The effort form of the learning law therefore holds for the whole record with the convention that effort is infinite if $Y$ has no rate. For a singular surprise it is true and empty, and for a forecast without a square integrable rate it is an inequality in the direction that puts no floor under effort.
+
+\subsection{What this means for the principles}
+
+\begin{center}\small
+\begin{tabular}{p{0.36\linewidth}p{0.34\linewidth}p{0.18\linewidth}}
+\hline
+Statement & Orders & Record\\
+\hline
+$I\ge\lsJ$: explained surprises teach & all of finite variation & any\\
+Variance half, $m\le c(V)$ & all with the moments of Theorem~\ref{ls:thm:var} & any\\
+News must be learned back, \eqref{ls:eq:news} & all of finite variation & any\\
+$I=\lsJ$ & forecast with a rate in $L^2$ & flow only\\
+Entropy half with $X^{(\delta)}$ & forecast with a rate in $L^2$ & flow only\\
+Entropy half with effort, $c(V)^2\le GX$ & forecast with a rate in $L^2$; empty if the surprise has none & flow only\\
+\hline
+\end{tabular}
+\end{center}
+``Finite variation'' means finite mean variation on every horizon, and ``a rate in $L^2$'' means that its square has almost surely a finite integral over time, as in Proposition~\ref{ls:prop:rep}. Both hold if the order has a rate with $\E\int x^2dt<\infty$. In the last three lines the signal of (P1) can be added with its own term, under the hypotheses of Theorem~\ref{lb:thm:two}.
+
+So the statement that holds for every order the contract allows is the first line, and with it, under the moments stated, the half of the learning law that says that profit teaches. The half that says that teaching costs does not follow from what the public sees and from the news alone. In the form with effort it also uses that orders have a rate with finite mean square; in the form with $X^{(\delta)}$ a square integrable rate of the forecast is enough. A quadratic charge $x^2/(2T)$ that is finite in the mean gives this for a bounded capacity $T$. For
+Law~II it is part of the hypotheses: the bound on the response limits the surprise, and the regularity of the filter excludes a forecast that reveals the value. For rent on demand, where the charge is $\vk$ times the volume, nothing gives it.
+
+For this reason (P1) states that the order rate has a finite mean square on every horizon. For the wider class of orders its formula reads $Q=X+\sz W$ with $X$ adapted and of finite variation, and the rest of it stays. Its consequence is then that the public learns at least what the secret explains, and exactly this if it sees only the flow (and the signal of (P1), with its term) and its forecast of the orders has a square integrable rate.
+
+Of the two bounds in Section~\ref{lb:sec} that stand outside the identity, the excess bound also holds for continuous orders of finite variation, with the same constants (Theorem~\ref{vf:thm:main}). The batch inequality concerns discrete dates and is not affected.
+\par\endgroup

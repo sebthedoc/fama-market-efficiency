@@ -1,0 +1,549 @@
+% piece of app_supplement
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\providecommand{\Nn}{}\renewcommand{\Nn}{\mathcal{N}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\section{A secret uniform audit date}\label{ha:app:audit}
+
+Theorem~\ref{vt:st:14} of Chapter~\ref{sec:timing} shows that a mark at the known
+terminal date does not reduce the long-run rent. This section answers the
+corresponding question for a mark at a secret date: under a split budget,
+the rent falls linearly in the sanction rate $z$ to first order, and the
+slope is an explicit total-variation distance. The result is proved for
+deterministic gain schedules and for the strictly additive split of the
+sanction. The case of gain schedules adapted to public order flow, and
+the single undivided bond of Section~\ref{sec:timing:bond}, are not
+covered. Related problems of enforcement are studied by
+\citet{demarzofishmanhagerty1998} for the regulation of insider trading
+and by \citet{eeckhoutpersicotodd2010} for random crackdowns, and in the
+inspection games surveyed by \citet{avenhausvonstengelzamir2002}; the
+proof below uses the fixed-interval smoother of
+\citet{rauchtungstriebel1965}. A targeted literature search found no
+earlier statement of the two-sided first-order law
+\eqref{ha:eq:twosided} of Theorem~\ref{ha:thm:unif}, and we are not
+aware of one.
+
+\subsection{Setting and statement}
+The market, the posted price, the payoff $\Pi(x;l)$, the recommended
+strategy $x^0$, the functions $l_u,b_u,J$, the maximiser $w$ of $J$ and
+the gain $G(v)=J(w)-J(v)$ are those of Definitions~\ref{vt:st:1}, \ref{vt:st:2} and \ref{vt:st:5} and
+Lemma~\ref{vt:st:3} of Chapter~\ref{sec:timing}:
+\[
+ d\mu_t=-a\mu_t\,dt+\sqrt{\Sigma}\,dW^\mu_t,\quad
+ dQ_t=x_t\,dt+\sigma\,dW^z_t,\quad
+ \mu_0\sim\Nn(0,v_0),
+\]
+\[
+ dp_t=-ap_t\,dt+l_t\,dQ_t,\qquad
+ \dot V_t=\Sigma-2aV_t-\sigma^2l_t^2,\quad V_0=v_0,
+\]
+with $l_u=\sqrt{\Sigma-2au}/\sigma$, $b_u=\sigma^2l_u/u$ and
+$J(u)=\sigma^2l_u-\sigma^4l_u^2/(2Tu)-kT$. Throughout this section
+$a,\Sigma,\sigma,T,k,\tau>0$ and $f\ge0$ are fixed,
+$0<\underline v<v_0$, $L\ge l_{v_0}$, and $I\subset(v_0,w)$ is a compact
+interval such that $b_v<T$ and $J(v)>f$ for every $v\in I$. Thus
+Assumption~\ref{vt:st:4} holds for every $v\in I$. The flow budget satisfies
+$C\ge\max_{v\in I}C_{\mathrm{flow}}(v)$ with
+$C_{\mathrm{flow}}(v)=\sigma^2(l_v-l_w)/2$.
+
+The audit date $S$ is uniform on $(0,H)$, independent of
+$(\mu_0,W^\mu,W^z,\zeta)$ and of the trader's randomisation, and it is
+not observed by the trader. The mark is $Y_S=\mu_S+\tau\zeta$ with
+$\zeta\sim\Nn(0,1)$ independent of every admissible strategy, as in
+Definition~\ref{vt:st:1}. A mechanism $(l,F_{\mathrm{flow}},F_{\mathrm{mark}})$
+consists of a deterministic measurable gain schedule $0\le l_t\le L$ with
+$\underline v\le V_t\le v$ on $[0,H]$, a charge
+$0\le F_{\mathrm{flow}}\le HC$ that is a measurable function of
+$Q_{[0,H]}$ only, and a charge $0\le F_{\mathrm{mark}}\le Hz$ that is a
+measurable function of $(Q_{[0,H]},S,Y_S)$, such that
+$\Pi(x^0;l)-\E_0F\ge fH$ with $F=F_{\mathrm{flow}}+F_{\mathrm{mark}}$.
+The sum is an equality: the flow account may not be spent on the mark.
+This is Definition~\ref{vt:st:5} with the terminal mark $Y_H$ replaced by
+$(S,Y_S)$. The rent is
+\[
+ R_H(v,z)=\inf\frac1H\Bigl[\sup_x\bigl(\Pi(x;l)-\E_xF\bigr)
+ -\bigl(\Pi(x^0;l)-\E_0F\bigr)\Bigr],
+\]
+the infimum over these mechanisms and the supremum over admissible $x$.
+The dependence on $C$ is suppressed.
+
+For $u\in\{w\}\cup I$ put $d_u=a+\sigma^2l_u^2/u$,
+\[
+ g_u(r)=l_ue^{-ar}\mathbf 1_{\{r>0\}}+l_ue^{d_ur}\mathbf 1_{\{r<0\}},
+ \qquad s_u^2=\tau^2+u-\frac{\sigma^2l_u^2}{2d_u}.
+\]
+The function $g_u$ is the kernel of the stationary two-sided smoother of
+$\mu$ at error variance $u$, and $s_u^2-\tau^2$ is its error variance.
+Let $B$ be a two-sided standard Brownian motion,
+$m_u(s)=\sigma\int_{\R}g_u(s-t)\,dB_t$, write $\varphi_q$ for the centred
+Gaussian density with standard deviation $q$, and put
+\[
+ \delta_v(y)=\varphi_{s_w}\bigl(y-m_w(0)\bigr)
+ -\varphi_{s_v}\bigl(y-m_v(0)\bigr),\qquad
+ M(v)=\E\int_{\R}\delta_v(y)^+\,dy .
+\]
+Thus $M(v)=\E\,\TV\bigl(\Nn(m_w(0),s_w^2),\Nn(m_v(0),s_v^2)\bigr)$ is
+the expected total variation distance between the stationary conditional
+laws of the mark, given the same order flow, under the invisible
+deviation at $w$ and under the recommended behaviour at $v$. For
+$\kappa>0$ let $\psi_\kappa(r)=\min\{1,\max\{0,r/\kappa\}\}$ and
+\[
+ M_\kappa(v)=\E\int_{\R}\psi_\kappa\bigl(\delta_v(y)\bigr)\,
+ \delta_v(y)\,dy .
+\]
+
+\begin{theorem}[first-order law for a secret audit date]\label{ha:thm:unif}
+Under the assumptions of this subsection there are constants
+$c,A_1,C_1$ and, for every $\kappa>0$, constants
+$\Lambda_\kappa,C_\kappa$, none depending on $v\in I$, on $z$ or on $H$,
+and for every $z_1<\min_I(J-f)$ a horizon $H_0(z_1)\ge1$, such that for
+all $v\in I$, $0<z\le z_1$ and $H\ge H_0(z_1)$
+\begin{equation}\label{ha:eq:twosided}
+ -\bigl(M(v)-M_\kappa(v)\bigr)-\frac{T\Lambda_\kappa^2}{2}\,z
+ -\frac{C_\kappa}{\sqrt H}\Bigl(1+\frac1z\Bigr)
+ \ \le\ \frac{G(v)-R_H(v,z)}{z}-M(v)
+ \ \le\ \frac{A_1^2}{4c}\,z+\frac{C_1}{zH}.
+\end{equation}
+Moreover $M_\kappa\uparrow M$ uniformly on $I$ as $\kappa\downarrow0$.
+Consequently
+\[
+ \lim_{z\downarrow0}\ \limsup_{H\to\infty}\ \sup_{v\in I}
+ \left|\frac{G(v)-R_H(v,z)}{z}-M(v)\right|=0 .
+\]
+\end{theorem}
+
+In words: when the date is secret, a small sanction on the mark lowers
+the long-run rent in proportion to its size, and the factor is the total
+variation distance that one look can detect between hiding and
+complying. The trader's adjustment to a small sanction is of second
+order, so it does not change the slope.
+
+
+The order of limits is essential to the statement: the horizon tends to
+infinity at fixed $z$, and then $z$ tends to zero. The constants in
+\eqref{ha:eq:twosided} are not small ($\Lambda_\kappa$ is of order
+$1/\kappa$), so the theorem identifies the slope at $z=0$ and gives no
+useful bound at a sanction rate of practical size.
+
+At the benchmark calibration of Remark~\ref{vt:st:17} with $I=[0.18,0.22]$,
+$\underline v=0.10$ and $\tau=0.10$, the hypotheses hold and
+\[
+ M(0.18)=0.28535707,\qquad M(0.20)=0.2557250026,\qquad
+ M(0.22)=0.22779814
+\]
+(quadrature at 30 digits; these are rounded evaluations and not interval
+enclosures). There $s_w^2=0.2612860930$ and $s_{0.20}^2=0.1163829787$. A
+mark at the known terminal date has zero long-run value by
+Theorem~\ref{vt:st:14}(3), whereas a mark at a secret date has the positive
+first-order value $M(v)$ per unit of sanction rate.
+
+\subsection{Facts used from Chapter~\ref{sec:timing}}
+Let $m$ solve $dm_t=-am_t\,dt+l_w\,dQ_t$, $m_0=0$, and put $y=\mu-m$,
+$h=b_w^2/(4aT)$.
+\begin{enumerate}
+\item[(F1)] (Theorem~\ref{vt:st:6}.) For every admissible $x$ and every
+ $\mathcal F^Q$-adapted $p$ with $\E\int_0^Hp_t^2dt<\infty$, taking
+ expectations in \eqref{eq:vt:charge} and dropping $-h\,\E y_H^2$,
+ \[
+ \E\int_0^H\Bigl[x_t(\mu_t-p_t)-\frac{x_t^2}{2T}-kT\Bigr]dt
+ \le HJ(w)+hv_0-\frac{\E\int_0^H(x_t-b_wy_t)^2dt}{2T}
+ +\E\int_0^H(m_t-p_t)\,dQ_t .
+ \]
+\item[(F2)] (Proposition~\ref{vt:st:7} and Corollary~\ref{vt:st:10}.) For $l\equiv l_v$ let
+ $B_H=\int_0^H(m_t-p_t)\,dQ_t$. Then $B_H$ is a measurable function of
+ $Q_{[0,H]}$, $B_H^+\le HC_{\mathrm{flow}}(v)$ on every path,
+ $\E_0B_H^+\le\beta_v\sqrt H$ with
+ $\beta_v=\sigma^2(l_v-l_w)/(2\sqrt{2a})$, and
+ $\Pi(x^0;l_v)\ge HJ(v)-K_v$ with
+ $K_v=\sigma^4l_v^2\log(v/v_0)/(4aTv)$.
+\item[(F3)] (Theorem~\ref{vt:st:9}.) With $c=\min_{v\in I}c(v)>0$ and
+ $K_0=\max_{v\in I}K_0(v)$, every gain schedule with
+ $\underline v\le V_t\le v$ satisfies
+ $\Pi(x^0;l)\le HJ(v)+K_0-c\int_0^H[(v-V_t)+(l_t-l_v)^2]\,dt$.
+\item[(F4)] (Lemma~\ref{vt:st:8}.) For a gain $\tilde l:[0,H]\to[0,L]$ with
+ variance path $\tilde W$ bounded away from zero and filter $\tilde m$,
+ the strategy $x_t=\alpha_t(\mu_t-\tilde m_t)$,
+ $\alpha_t=\sigma^2\tilde l_t/\tilde W_t$, is admissible,
+ $(\mu,\tilde m,Q)$ is jointly Gaussian,
+ $\tilde m_t=\E[\mu_t\mid\mathcal F^Q_t]$,
+ $\tilde W_t=\operatorname{Var}(\mu_t\mid\mathcal F^Q_t)$, $Q/\sigma$ is
+ an $\mathcal F^Q$-Brownian motion on $[0,H]$, and
+ $\E[x_t(\mu_t-p_t)]=\sigma^2\tilde l_t$,
+ $\E x_t^2=\sigma^4\tilde l_t^2/\tilde W_t$ for every adapted
+ square-integrable $p$. For $\tilde l\equiv l_w$ the variance is
+ $W_t=w+(v_0-w)e^{-2at}\in[v_0,w)$, and the resulting strategy $x^w$
+ satisfies $\Pi(x^w;l)\ge HJ(w)-K_w$ for every gain schedule $l$, with
+ $K_w=\sigma^4l_w^2\log(w/v_0)/(4aTw)$ (the computation in the proof of
+ Lemma~\ref{vt:st:12}(4) with $t_s=H$).
+\end{enumerate}
+The constants $K_v$, $\beta_v$, $c(v)$, $K_0(v)$ are continuous in $v$,
+hence bounded on $I$.
+
+\subsection{Two-sided kernels}
+Fix a target $u\in\{w\}\cup I$ and a gain schedule $l$ with
+$0\le l_t\le L$ and $\underline v\le V_t\le u$ on $[0,H]$, and consider
+the strategy of (F4) with $\tilde l=l$, $\tilde W=V$. For $u=v\in I$
+this is the recommended strategy $x^0$ of a mechanism; for $u=w$ and
+$l\equiv l_w$ it is $x^w$. Put $d_r=a+\sigma^2l_r^2/V_r$ (a function of
+time, to be distinguished from the constant $d_u$) and, for
+$s\in[0,H]$,
+\[
+ K_s(t)=\begin{cases}
+ l_te^{-a(s-t)},&0\le t\le s,\\[2pt]
+ l_t\,\dfrac{V_s}{V_t}\,e^{-\int_s^td_r\,dr},&s<t\le H,
+ \end{cases}
+ \qquad K_s(t)=0\ \text{ for }t\notin[0,H].
+\]
+
+\begin{lemma}[fixed-interval smoother]\label{ha:lem:smoother}
+Under the strategy above, the conditional law of $\mu_s$ given
+$Q_{[0,H]}$ is Gaussian with mean $\int_0^HK_s(t)\,dQ_t$ and variance
+$V_s-\sigma^2\int_s^HK_s(t)^2\,dt$.
+\end{lemma}
+
+\begin{proof}
+This is the fixed-interval smoother of \citet{rauchtungstriebel1965} in
+innovation form; the short argument is as follows. By (F4), $(\mu,Q)$ is
+jointly Gaussian and $Q/\sigma$ is a Brownian motion in $\mathcal F^Q$,
+so the closed linear span of $\{Q_t:t\le H\}$ in $L^2$ is
+$\{\int_0^Hc\,dQ:c\in L^2[0,H]\}$ and
+$\E[\mu_s\mid Q_{[0,H]}]=\int_0^HK\,dQ$ for the kernel $K$ determined by
+$\sigma^2\int_0^HKc\,dt=\E[\mu_s\int_0^Hc\,dQ]$ for all $c$. For $c$
+supported in $[0,s]$ the right side equals
+$\E[p_s\int_0^sc\,dQ]=\sigma^2\int_0^sl_te^{-a(s-t)}c_t\,dt$, because
+$p_s=\E[\mu_s\mid\mathcal F^Q_s]=\int_0^sl_te^{-a(s-t)}dQ_t$. For $c$
+supported in $(s,H]$, the increments of $W^z$ after $s$ are independent
+of $\mu_s$, so
+$\E[\mu_s\int_s^Hc\,dQ]=\int_s^Hc_t\alpha_t\,\E[\mu_se_t]\,dt$ with
+$e=\mu-p$ and $\alpha_t=\sigma^2l_t/V_t$. Since $p_s$ is
+$\mathcal F^Q_t$-measurable and $\E[e_t\mid\mathcal F^Q_t]=0$,
+$\E[\mu_se_t]=\E[e_se_t]$. The error solves
+$de_t=-d_te_t\,dt+\sqrt\Sigma\,dW^\mu_t-l_t\sigma\,dW^z_t$, hence
+$\E[e_se_t]=V_s\exp(-\int_s^td_r\,dr)$ and
+$K(t)=\alpha_tV_s\sigma^{-2}\exp(-\int_s^td_r\,dr)=K_s(t)$. The
+conditional variance is deterministic and equals
+$\E(\mu_s-p_s)^2-\E(\int_s^HK_s\,dQ)^2=V_s-\sigma^2\int_s^HK_s^2\,dt$,
+because $\int_s^HK_s\,dQ$ is the projection of $\mu_s-p_s$ on the span
+of the increments of $Q$ after $s$.
+\end{proof}
+
+Put
+\[
+ \Delta_H(u)=\frac1H\int_0^H\bigl[(u-V_t)+(l_t-l_u)^2\bigr]dt .
+\]
+
+\begin{lemma}[kernel perturbation]\label{ha:lem:kernel}
+For every target $u$ and every schedule as above
+\[
+ \frac1H\int_0^H\|K_s-g_u(s-\cdot)\|_{L^2(\R)}^2\,ds
+ \le C_K\bigl(\Delta_H(u)+H^{-1}\bigr),
+\]
+where the constant $C_K$ depends only on
+$(a,\sigma,\underline v,w,L,\min I)$.
+\end{lemma}
+
+\begin{proof}
+Outside $[0,H]$ the difference equals $-g_u(s-t)$. Its squared norm there
+is $l_u^2e^{-2as}/(2a)+l_u^2e^{-2d_u(H-s)}/(2d_u)$, whose average over
+$s\in[0,H]$ is at most $l_u^2(4a^2H)^{-1}+l_u^2(4d_u^2H)^{-1}$. For
+$t\le s$ the difference is $(l_t-l_u)e^{-a(s-t)}$, and integrating in
+$s$ first gives at most $(2a)^{-1}\int_0^H(l_t-l_u)^2dt$. For $t>s$ write
+$D=\int_s^td_r\,dr$ and split the difference as
+\[
+ \frac{V_s}{V_t}(l_t-l_u)e^{-D}
+ +l_u\frac{V_s-V_t}{V_t}e^{-D}
+ +l_u\bigl(e^{-D}-e^{-d_u(t-s)}\bigr).
+\]
+Since $d_r\ge a$ and $d_u\ge a$, both exponentials are at most
+$e^{-a(t-s)}$, and $V_s/V_t\le w/\underline v$. The first term is then
+bounded as for $t\le s$, with the additional factor
+$(w/\underline v)^2$. In the second,
+$|V_s-V_t|\le(u-V_s)+(u-V_t)$ because both variances are at most $u$,
+and $(u-V)^2\le(w-\underline v)(u-V)$, so its contribution is at most
+$2l_u^2(w-\underline v)(a\underline v^2)^{-1}\int_0^H(u-V_t)\,dt$. In
+the third,
+$|e^{-D}-e^{-d_u(t-s)}|\le e^{-a(t-s)}\int_s^tf_r\,dr$ with
+\[
+ f_r=|d_r-d_u|\le\alpha_1|l_r-l_u|+\alpha_2(u-V_r),\qquad
+ \alpha_1=\frac{\sigma^2(L+l_u)}{\underline v},\quad
+ \alpha_2=\frac{\sigma^2l_u^2}{\underline v\,u}.
+\]
+By the Cauchy--Schwarz inequality,
+$(\int_s^tf)^2\le(t-s)\int_s^tf^2$, and
+\[
+ \iint_{\alpha,\beta\ge0}(\alpha+\beta)e^{-2a(\alpha+\beta)}
+ \,d\alpha\,d\beta=\frac1{4a^3}
+\]
+with $\alpha=r-s$, $\beta=t-r$ shows that the integral over $s$ and $t$
+is at most $(4a^3)^{-1}\int_0^Hf_r^2dr$, and
+$f_r^2\le2\alpha_1^2(l_r-l_u)^2+2\alpha_2^2(w-\underline v)(u-V_r)$.
+Adding the pieces with $(x_1+x_2+x_3)^2\le3(x_1^2+x_2^2+x_3^2)$ and
+using $l_u\le l_{\min I}$, $u\ge\min I$ proves the claim.
+\end{proof}
+
+For a target $u$ and a schedule as above write
+$\nu_s=\Nn\bigl(\int_0^HK_s\,dQ,\ \tau^2+V_s-\sigma^2\int_s^HK_s^2dt\bigr)$
+for the conditional law of the mark $Y_s$ given $Q_{[0,H]}$
+(Lemma~\ref{ha:lem:smoother} and the independence of $\zeta$). By (F4),
+$Q=\sigma B$ on $[0,H]$ for a Brownian motion $B$, which is extended to a
+two-sided one; let $\nu^\infty_s=\Nn(m_u(s),s_u^2)$ be the stationary
+law built on the same $B$.
+
+\begin{lemma}[stationary approximation of the mark]\label{ha:lem:stat}
+There is a constant $A_0$, depending only on
+$(a,\sigma,\tau,\underline v,w,L,\min I)$, such that for every target
+$u$ and every schedule as above
+\[
+ \frac1H\int_0^H\E\,\TV\bigl(\nu_s,\nu_s^\infty\bigr)\,ds
+ \le A_0\sqrt{\Delta_H(u)+H^{-1}} .
+\]
+\end{lemma}
+
+\begin{proof}
+For Gaussian laws with variances $q_1\ge q_2\ge\tau^2$, Pinsker's
+inequality and $x-\log(1+x)\le x^2/2$ for $x\ge0$ give
+\[
+ \TV\bigl(\Nn(m_1,q_1),\Nn(m_2,q_2)\bigr)
+ \le\frac12\Bigl[\frac{(q_1-q_2)^2}{2\tau^4}
+ +\frac{(m_1-m_2)^2}{\tau^2}\Bigr]^{1/2}
+ \le c_\tau\bigl(|m_1-m_2|+|q_1-q_2|\bigr)
+\]
+with $c_\tau=\max\{1/(2\tau),1/(2\sqrt2\,\tau^2)\}$. Both variances here
+are at least $\tau^2$. By the It\^o isometry the expected difference of
+the means is at most $\sigma\|K_s-g_u(s-\cdot)\|_{L^2(\R)}$. The
+difference of the variances is at most
+\[
+ (u-V_s)+\sigma^2\|K_s-g_u(s-\cdot)\|_{L^2(\R)}
+ \bigl(\|K_s\|_{L^2(s,\infty)}+\|g_u(s-\cdot)\|_{L^2(s,\infty)}\bigr),
+\]
+and the last factor is bounded by a constant, since
+$0\le K_s(t)\le(w/\underline v)Le^{-a(t-s)}$ for $t>s$. Average over $s$,
+apply Jensen's inequality and Lemma~\ref{ha:lem:kernel}, and note that
+$H^{-1}\int_0^H(u-V_s)\,ds\le((w-\underline v)\Delta_H(u))^{1/2}$.
+\end{proof}
+
+For a schedule $l$ with target $v\in I$, let $\TV_H(l)$ be the total
+variation distance between the laws of $(Q_{[0,H]},S,Y_S)$ under $x^w$
+and under $x^0$.
+
+\begin{lemma}\label{ha:lem:tv}
+With $A_1$ depending only on the quantities named in
+Lemma~\ref{ha:lem:stat} and on $v_0$,
+$|\TV_H(l)-M(v)|\le A_1\sqrt{\Delta_H(v)+H^{-1}}$.
+\end{lemma}
+
+\begin{proof}
+Under both strategies $Q/\sigma$ is a Brownian motion on $[0,H]$ by
+(F4), and $S$ is independent and uniform, so the laws of
+$(Q_{[0,H]},S)$ coincide and $\TV_H(l)$ is the average over $s$ of the
+expected total variation distance between the two conditional laws
+$\nu_s^{(w)}$ and $\nu_s^{(v)}$ of the mark, evaluated on the same path.
+By stationarity of the increments of $B$,
+$M(v)=\E\,\TV(\nu_s^{\infty,(w)},\nu_s^{\infty,(v)})$ for every $s$. The
+triangle inequality gives
+\[
+ \bigl|\TV(\nu_s^{(w)},\nu_s^{(v)})
+ -\TV(\nu_s^{\infty,(w)},\nu_s^{\infty,(v)})\bigr|
+ \le\TV(\nu_s^{(w)},\nu_s^{\infty,(w)})
+ +\TV(\nu_s^{(v)},\nu_s^{\infty,(v)}).
+\]
+Apply Lemma~\ref{ha:lem:stat} to $(u,l)=(v,l)$ and to
+$(u,l)=(w,l_w)$. In the second case the variance is
+$W_t=w+(v_0-w)e^{-2at}$ and
+$\Delta_H(w)=H^{-1}\int_0^H(w-W_t)\,dt\le(w-v_0)/(2aH)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{ha:thm:unif}}
+\emph{Upper bound in \eqref{ha:eq:twosided}: no mechanism does much
+better than $zM(v)$.} Fix a mechanism for $v\in I$ and test the
+deviation $x^w$. By (F4) the law of $Q_{[0,H]}$ under $x^w$ is the Wiener
+law scaled by $\sigma$, as under $x^0$, so the expectations of
+$F_{\mathrm{flow}}$ coincide. This is the step that uses the additive
+split. Since $0\le F_{\mathrm{mark}}\le Hz$ is a function of
+$(Q_{[0,H]},S,Y_S)$,
+$\E_{x^w}F_{\mathrm{mark}}-\E_0F_{\mathrm{mark}}\le Hz\,\TV_H(l)$. With
+(F3), (F4) and Lemma~\ref{ha:lem:tv}, and writing
+$\Delta=\Delta_H(v)$, the bracket in the definition of $R_H$ divided by
+$H$ is at least
+\[
+ G(v)+c\Delta-zM(v)-zA_1\sqrt{\Delta+H^{-1}}-\frac{K_0+K_w}{H}.
+\]
+Since $cq-zA_1\sqrt q\ge-z^2A_1^2/(4c)$ for $q=\Delta+H^{-1}\ge0$, and
+the mechanism is arbitrary,
+\[
+ R_H(v,z)\ge G(v)-zM(v)-\frac{A_1^2z^2}{4c}-\frac{K_0+K_w+c}{H},
+\]
+which is the right inequality of \eqref{ha:eq:twosided} with
+$C_1=K_0+K_w+c$. If no mechanism exists, $R_H=+\infty$ and the
+inequality holds trivially.
+
+\emph{Lower bound in \eqref{ha:eq:twosided}: a mechanism that nearly
+attains $zM(v)$.} Take $l\equiv l_v$, $F_{\mathrm{flow}}=B_H^+$ and
+$F_{\mathrm{mark}}=Hz\phi$ with
+\[
+ \phi=\Psi\bigl(Y_S,\hat m_w(S),\hat m_v(S)\bigr),\qquad
+ \Psi(y,\xi,\xi')=\psi_\kappa\bigl(\varphi_{s_w}(y-\xi)
+ -\varphi_{s_v}(y-\xi')\bigr),
+\]
+where $\hat m_u(s)=\int_0^Hg_u(s-t)\,dQ_t$. The kernel $g_u(s-\cdot)$ is
+of bounded variation on $[0,H]$, so $\hat m_u(s)$ is defined on every
+continuous path by integration by parts and is a measurable function of
+$(Q_{[0,H]},s)$. The schedule is admissible because
+$V_t=v+(v_0-v)e^{-2at}\in[v_0,v)$, and $0\le B_H^+\le HC$ by (F2). By
+(F2) and $0\le\phi\le1$,
+\begin{equation}\label{ha:eq:obedient}
+ \Pi(x^0;l_v)-\E_0F\ge HJ(v)-K_v-\beta_v\sqrt H-Hz\,\E_0\phi
+ \ge H\bigl(J(v)-z\bigr)-K_v-\beta_v\sqrt H ,
+\end{equation}
+so the participation constraint holds for all $v\in I$ and all
+$z\le z_1<\min_I(J-f)$ as soon as
+$H(\min_I(J-f)-z_1)\ge\max_IK_v+\max_I\beta_v\sqrt H$, which defines
+$H_0(z_1)$.
+
+\emph{Step 1: reduction to a reference strategy.} Let $x$ be any
+admissible strategy, $\upsilon_t=x_t-b_wy_t$ and
+$\mathsf e=H^{-1}\E\int_0^H\upsilon_t^2\,dt$. On the same probability
+space let $x^r=b_w(\mu-m^r)$, where $m^r$ is the gain-$l_w$ filter,
+started at zero, of the order flow $Q^r$ generated by $x^r$ with the
+same $W^z$. The strategy $x^r$ does not depend on $x$. The noise cancels
+in $Q-Q^r$, and $x-x^r=\upsilon-b_w(m-m^r)$, so
+\[
+ d(m-m^r)_t=-d_w(m-m^r)_t\,dt+l_w\upsilon_t\,dt,\qquad m_0-m^r_0=0,
+\]
+because $a+l_wb_w=d_w$. Young's convolution inequality gives
+$\|m-m^r\|_{L^2[0,H]}\le(l_w/d_w)\|\upsilon\|_{L^2[0,H]}$ and therefore
+$\|x-x^r\|_{L^2[0,H]}\le(1+b_wl_w/d_w)\|\upsilon\|_{L^2[0,H]}$ on every
+path. The mark $Y_S$ is the same in both systems, since $\mu$, $\zeta$
+and $S$ are exogenous. The function $\Psi$ is Lipschitz in $\xi$ and
+$\xi'$ with constants $(\kappa s_w^2\sqrt{2\pi\mathrm e})^{-1}$ and
+$(\kappa s_v^2\sqrt{2\pi\mathrm e})^{-1}$, because
+$\sup|\varphi_q'|=(q^2\sqrt{2\pi\mathrm e})^{-1}$. Since $S$ is uniform
+and independent of both strategies,
+\begin{align*}
+ \E\bigl|\hat m_u(S)[Q]-\hat m_u(S)[Q^r]\bigr|
+ &\le\frac1H\,\E\int_0^H\!\!\int_0^H|g_u(s-t)|\,|x_t-x^r_t|\,dt\,ds\\
+ &\le\|g_u\|_{L^1(\R)}\Bigl(\frac1H\,\E\|x-x^r\|_{L^2[0,H]}^2\Bigr)^{1/2}.
+\end{align*}
+Hence
+\begin{equation}\label{ha:eq:lip}
+ \bigl|\E_x\phi-\E_{x^r}\phi\bigr|\le\Lambda_\kappa\sqrt{\mathsf e},
+ \qquad
+ \Lambda_\kappa=\frac{1+b_wl_w/d_w}{\kappa\sqrt{2\pi\mathrm e}}
+ \Bigl(\frac{\|g_w\|_{L^1}}{s_w^2}
+ +\max_{v\in I}\frac{\|g_v\|_{L^1}}{s_v^2}\Bigr),
+\end{equation}
+with $\|g_u\|_{L^1}=l_u(1/a+1/d_u)$. By (F1) with $p$ the posted price
+of $l\equiv l_v$, by $B_H\le B_H^+$, and by \eqref{ha:eq:lip},
+\[
+ \frac{\Pi(x;l_v)-\E_xF}{H}\le J(w)+\frac{hv_0}{H}
+ -\frac{\mathsf e}{2T}-z\bigl(\E_{x^r}\phi-\Lambda_\kappa
+ \sqrt{\mathsf e}\bigr)
+ \le J(w)+\frac{hv_0}{H}-z\,\E_{x^r}\phi
+ +\frac{T\Lambda_\kappa^2z^2}{2}.
+\]
+The right side does not depend on $x$. With the first inequality of
+\eqref{ha:eq:obedient},
+\begin{equation}\label{ha:eq:upperR}
+ R_H(v,z)\le G(v)-z\bigl(\E_{x^r}\phi-\E_0\phi\bigr)
+ +\frac{T\Lambda_\kappa^2z^2}{2}
+ +\frac{hv_0+K_v}{H}+\frac{\beta_v}{\sqrt H}.
+\end{equation}
+
+\emph{Step 2: from the reference strategy to the invisible deviation.}
+Apply \eqref{ha:eq:lip} to $x=x^w$. Its filter $m$ is the filter of
+(F4), so $y=\mu-m$ has variance $W_t$ and
+$\upsilon_t=(\sigma^2l_w/W_t-b_w)y_t$, whence
+\[
+ \E\upsilon_t^2=\frac{\sigma^4l_w^2(w-W_t)^2}{w^2W_t}
+ \le\frac{\sigma^4l_w^2(w-v_0)^2}{w^2v_0}\,e^{-4at},
+ \qquad
+ \mathsf e\le\frac{\sigma^4l_w^2(w-v_0)^2}{4aw^2v_0H}.
+\]
+Thus $\E_{x^r}\phi\ge\E_{x^w}\phi-C_2\Lambda_\kappa H^{-1/2}$ with a
+constant $C_2$.
+
+\emph{Step 3: the stationary limit.} Under $x^w$ and under $x^0$ the
+order flow is $\sigma$ times a Brownian motion $B$, extended to a
+two-sided one, and Lemma~\ref{ha:lem:smoother} applies with targets
+$u=w$ and $u=v$. For either strategy,
+\[
+ \E_{x^u}\phi=\frac1H\int_0^H\E\int_{\R}
+ \Psi\bigl(y,\hat m_w(s),\hat m_v(s)\bigr)\,\nu^{(u)}_s(dy)\,ds ,
+\]
+and the same function of $B$ appears under both. Compare this with
+\[
+ P_u=\E\int_{\R}\Psi\bigl(y,m_w(s),m_v(s)\bigr)\,\nu^{\infty,(u)}_s(dy),
+\]
+which does not depend on $s$. Replacing $\nu^{(u)}_s$ by
+$\nu^{\infty,(u)}_s$ costs at most $\E\,\TV(\nu^{(u)}_s,
+\nu^{\infty,(u)}_s)$ because $0\le\Psi\le1$, and the average over $s$ is
+at most $A_0\sqrt{\Delta_H(u)+H^{-1}}$ by Lemma~\ref{ha:lem:stat}. For
+both schedules $l\equiv l_v$ and $l\equiv l_w$ the variance path is
+$u+(v_0-u)e^{-2at}$, so $\Delta_H(u)\le(w-v_0)/(2aH)$. Replacing
+$\hat m_{u'}(s)$ by $m_{u'}(s)$, $u'\in\{w,v\}$, costs at most the
+Lipschitz constant of $\Psi$ times
+$\E|\hat m_{u'}(s)-m_{u'}(s)|\le\sigma\|g_{u'}(s-\cdot)
+\mathbf 1_{\R\setminus[0,H]}\|_{L^2}$, whose square has average over $s$
+at most $\sigma^2l_{u'}^2(2a^2H)^{-1}$ by the first step of the proof of
+Lemma~\ref{ha:lem:kernel}. Hence
+$|\E_{x^u}\phi-P_u|\le C_3(1+\kappa^{-1})H^{-1/2}$ for $u\in\{w,v\}$,
+uniformly on $I$. Finally, by the definitions of $\Psi$ and $\delta_v$
+and stationarity,
+\[
+ P_w-P_v=\E\int_{\R}\psi_\kappa\bigl(\delta_v(y)\bigr)\,\delta_v(y)\,dy
+ =M_\kappa(v).
+\]
+Steps 2 and 3 give
+$\E_{x^r}\phi-\E_0\phi\ge M_\kappa(v)-C_4(1+\kappa^{-1})H^{-1/2}$.
+Inserting this into \eqref{ha:eq:upperR}, dividing by $z$ and collecting
+the terms of order $H^{-1/2}$ (for $H\ge1$) gives the left inequality of
+\eqref{ha:eq:twosided}.
+
+\emph{Step 4: uniform convergence of $M_\kappa$.} For fixed $y$ and
+$\omega$, $\psi_\kappa(\delta)\delta$ increases to $\delta^+$ as
+$\kappa\downarrow0$, so $M_\kappa(v)\uparrow M(v)$ by monotone
+convergence. The maps $r\mapsto r^+$ and $r\mapsto\psi_\kappa(r)r$ are
+Lipschitz with constants $1$ and $2$, so for $v,v'\in I$
+\[
+ |M_\kappa(v)-M_\kappa(v')|\le2\,\E\int_{\R}|\delta_v-\delta_{v'}|\,dy
+ \le4c_\tau\bigl(\sigma\|g_v-g_{v'}\|_{L^2(\R)}+|s_v^2-s_{v'}^2|\bigr),
+\]
+and the same bound holds for $M$. Both functions are therefore
+continuous on $I$, and Dini's theorem gives uniform convergence.
+
+\emph{Conclusion.} In \eqref{ha:eq:twosided} take the supremum over
+$v\in I$, let $H\to\infty$ at fixed $z$ and $\kappa$, then
+$z\downarrow0$, then $\kappa\downarrow0$. \qed
+
+\begin{remark}[status and scope]\label{ha:rem:unifscope}
+(a) The argument does not use the benchmark calibration; it uses
+Assumption~\ref{vt:st:4} uniformly on $I$.
+
+(b) Three hypotheses are essential to the proof. The gain schedule is
+deterministic: Lemma~\ref{ha:lem:smoother} and (F3) are stated for
+deterministic $l$. The split is additive: with a single charge
+$0\le F\le H(C+z)$ the test of $x^w$ no longer gives the upper bound in
+\eqref{ha:eq:twosided}, because the charge $F=HC\,\mathbf 1_E$, with $E$
+an event attaining $\TV_H(l)$, lowers the payoff of $x^w$ relative to
+$x^0$ by $HC\,\TV_H(l)$ even at $z=0$. That case is the single-bond
+problem of Section~\ref{sec:timing:bond}, where Certificate~\ref{vt:st:22} records
+a positive deterrence gain for the undivided bond. The flow budget
+satisfies $C\ge\max_IC_{\mathrm{flow}}$: otherwise the mechanism of the
+lower bound is not available.
+
+(c) The theorem identifies the slope at $z=0$ after $H\to\infty$. It
+does not determine $G(v)-R_H(v,z)$ at a fixed positive $z$. At the
+benchmark, $\Lambda_\kappa=19.81/\kappa$, and at $v=0.20$ the term
+$T\Lambda_\kappa^2z/2$ in \eqref{ha:eq:twosided} is smaller than $M(v)$
+only for $z<1.7\times10^{-4}\kappa^2$. In particular the value at the
+slack $z=C-C_{\mathrm{flow}}(v)$ of the benchmark budget $C=0.05$ is not
+determined by the theorem.
+
+(d) For gain schedules adapted to $\mathcal F^Q$, including
+discontinuous ones, the kernel perturbation argument of
+Lemma~\ref{ha:lem:kernel} has not been carried out, and the statement is
+open.
+\end{remark}
+
+\endgroup

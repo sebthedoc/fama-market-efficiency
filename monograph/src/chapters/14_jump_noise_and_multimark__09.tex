@@ -1,0 +1,114 @@
+% piece of 14_jump_noise_and_multimark
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\KL}{}\renewcommand{\KL}{\operatorname{KL}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\T}{}\renewcommand{\T}{^{\mathsf T}}
+\section{Uniform two-sided bounds and the decay law}
+
+Set $\bar w:=\min\{\Sigma/(2a),\,v+w-\underline v\}\le\Sigma/(2a)$ and define
+\[
+ \kappa_0=\frac{\Sigma}{\bar w}-a\ge a>0,\quad
+ c_r=\frac{\Sigma(w-\underline v)}{2a\underline v^2},\quad
+ c^2=\frac{\sigma^2L^2c_r^2}{2\kappa_0},\quad
+ c_E=(w-\underline v)+\bar wc_r+\frac{\sigma^2L^2c_r}{\kappa_0},
+\]
+\[
+ \bar\alpha=\frac{\sigma^2L}{\underline v},\quad
+ I_*=\frac{\bar\alpha^2}{2a\sigma^2},\quad
+ p_*=\Bigl(\frac1{\underline v}+I_*\Bigr)^{-1},\quad
+ U_*(g)=\Bigl(\frac1{U(g)}+I_*\Bigr)^{-1},
+\]
+where $U'=\Sigma-2aU-\bar\alpha^2U^2/\sigma^2$, $U(0)=0$ (with $U_*(0)=0$), and
+\[
+ \lambda_*=\lambda_{\min}(R)+\frac{p_*U_*(g)}{2\bar w}.
+\]
+Note $\lambda_*>0$ if $g>0$ (every $\rho\in[-1,1]$) or if $|\rho|<1$.
+
+\begin{theorem}[uniform bounds]\label{mm:thm:uniform}
+If $\lambda_*>0$, then with $C_4=c^2/\lambda_*+2c_E^2/\lambda_*^2$ and
+$C_2=c/\sqrt{2\lambda_*}+c_E/\lambda_*$,
+\begin{align}
+ \tfrac12s^2e^{-2aD_1}K\;\le\;\KL(P_s\Vert P_0)&\;\le\;
+ \tfrac12s^2e^{-2aD_1}K+C_4e^{-4aD_1},\label{mm:eq:KLb}\\
+ \Bigl|\TV(P_s,P_0)-\tfrac2\pi\arctan\bigl(\tfrac12se^{-aD_1}\sqrt K\bigr)
+ \Bigr|&\;\le\;C_2e^{-2aD_1}.\label{mm:eq:TVb}
+\end{align}
+Moreover $s^2\le\sigma^2L^2/(2a)$ and $K\le(1+e^{-2ag})/\lambda_*$. The
+constants depend on the marks only through $\lambda_*$, and do not
+depend on $D_1$, $t_s$, $\varrho$ or $H$.
+\end{theorem}
+
+In words: what two marks reveal about a deviation that ended before both
+of them decays exponentially in the time from its end to the earlier
+mark. The later mark changes the constant and not the rate. The bounds
+hold with the same constants for every horizon. They do not cover a
+trader who deviates again between the marks.
+
+\begin{proof}
+\emph{Lower bound on $\Gamma^x$.} $\det\Gamma=\Var(\mu_{t_1}\mid Q)
+\Var(\mu_{t_2}\mid\mu_{t_1},Q)$. Conditionally on $\mathcal F^Q_{t_1}$,
+$\mu_{t_1}$ has variance $W_{t_1}\ge\underline v$; further observations carry
+information at most $I_*$ about it, since conditioning also on the later
+increments of $W^\mu$ only reduces the variance and leaves a linear observation
+with coefficient $\alpha e^{-a\tau}$, $\alpha\le\bar\alpha$. Hence
+$\Var(\mu_{t_1}\mid Q)\ge p_*$. Similarly, given $\mu_{t_1}$ and
+$\mathcal F^Q_{t_2}$, the variance of $\mu_{t_2}$ solves the Riccati equation
+from $0$ with coefficient $\alpha\le\bar\alpha$ and so is at least $U(g)$ by
+comparison; later observations add information at most $I_*$. So
+$\Var(\mu_{t_2}\mid\mu_{t_1},Q)\ge U_*(g)$. Because $W_t<w$ on $[0,t_s]$
+and $0\le W_t-V_t\le(w-\underline v)e^{-2a(t-t_s)}$ on $[t_s,H]$ with
+$V_t\le v$ (Lemma~\ref{vt:st:12}(1)--(2)) while $W_t<\Sigma/(2a)$ throughout, one
+has $W_t\in[\underline v,\bar w]$ and $V_t\in[\underline v,v]$ on
+$[0,H]$. Hence $\tr\Gamma\le2\bar w$,
+$\lambda_{\min}(\Gamma)\ge\det\Gamma/\tr\Gamma\ge p_*U_*(g)/(2\bar w)$, and
+$\lambda_{\min}(S_x)\ge\lambda_*$.
+
+\emph{Differences.} On $[t_s,H]$, $0\le W_t-V_t\le(w-\underline v)
+e^{-2a(t-t_s)}$, $W\in[\underline v,\bar w]$ and $V\in[\underline v,v]$.
+In \eqref{mm:eq:r},
+$a-\Sigma/W^x\le-\kappa_0$, so $r^x_i(t)\le e^{-\kappa_0(t-t_i)}$, and by the
+mean value theorem
+\[
+ |r^s_i-r^0_i|(t)\le e^{-\kappa_0(t-t_i)}\int_{t_i}^t
+ \Sigma\frac{|W_u-V_u|}{\underline v^2}du\le c_re^{-2aD_i}e^{-\kappa_0(t-t_i)} .
+\]
+Hence $N_{ii}\le c^2e^{-4aD_i}$. Inserting these bounds into the entries of
+$\Gamma^s-\Gamma^0=:E$ gives $|E_{ij}|\le c_Ee^{-2aD_1}$, so
+$\|E\|_F\le2c_Ee^{-2aD_1}$.
+
+\emph{KL.} $\tr(S_0^{-1}N)\le(N_{11}+N_{22})/\lambda_*
+\le2c^2e^{-4aD_1}/\lambda_*$. Since $\lambda-1-\log\lambda\le(\lambda-1)^2/
+\lambda$, the covariance term in \eqref{mm:eq:KL} is at most
+$\frac12\tr(S_0^{-1}ES_s^{-1}E)\le\|E\|_F^2/(2\lambda_*^2)$. This is
+\eqref{mm:eq:KLb}.
+
+\emph{TV.} $\TV(P_s,P_0)=\E\,\TV\bigl(N(h_s,S_s),N(h_0,S_0)\bigr)$. Replace
+this inner distance by $\TV\bigl(N(h_0+\Delta e^{-aD_1}u,S_0),N(h_0,S_0)\bigr)$.
+By the triangle inequality the error is at most the distance caused by the mean
+$\eta$ at covariance $S_s$, plus that caused by changing $S_s$ to $S_0$. Pinsker
+bounds the first by $|\eta|/(2\sqrt{\lambda_*})$ and the second by
+$\|E\|_F/(2\lambda_*)$; and $\E|\eta|\le(\tr N)^{1/2}\le\sqrt2\,c\,e^{-2aD_1}$.
+The remaining term is $\E[2\Phi(|X|/2)-1]$, where $\Phi$ here denotes the
+standard normal distribution function and $X=\Delta e^{-aD_1}\sqrt K\sim
+N(0,\theta^2)$, $\theta=se^{-aD_1}\sqrt K$. The bound on $K$ is
+$K\le|u|^2/\lambda_{\min}(S_0)$ with $|u|^2=1+e^{-2ag}$. With $Z$ an independent standard
+normal it equals $\Pr(|Z|\le|X|/2)=\frac2\pi\arctan(\theta/2)$.
+\end{proof}
+
+\begin{corollary}[decay law]\label{mm:cor:law}
+If $\lambda_*$ and $s^2K$ stay bounded away from $0$ as $D_1\to\infty$, then
+\[
+ \KL(P_s\Vert P_0)=\tfrac12s^2K\,e^{-2aD_1}\,(1+O(e^{-2aD_1})),\qquad
+ \TV(P_s,P_0)=\frac{s\sqrt K}{\pi}e^{-aD_1}\,(1+O(e^{-aD_1})).
+\]
+The exponents $2a$ and $a$ are exact, and are set by the \emph{earlier} delay
+alone. The later mark, the noise levels, the correlation and the gap enter only
+through $K=u\T(\Gamma^0+R)^{-1}u$. Pinsker's bound $\sqrt{\KL/2}$ has the right
+rate but overstates the constant by the factor $\pi/2$.
+\end{corollary}
+
+\endgroup

@@ -1,0 +1,14 @@
+(skipped: relaxation too slow)     branches    108  failures 0  smallest margin 0
+A positive                         branches  17073  failures 0  smallest margin 1.56
+F>0, N=2, desc                     branches   2718  failures 0  smallest margin 0.00707
+F>0, N>=3, asc                     branches   4405  failures 0  smallest margin 0.0104
+F>0, N>=3, desc                    branches   5609  failures 0  smallest margin 0.0104
+N=2 desc: outside V                branches   2718  failures 0  smallest margin 0.0395
+asc: zeta<=phi theta X             branches   7107  failures 0  smallest margin 1.05e-09
+k increasing in tau                branches  17073  failures 0  smallest margin 0.00046
+r monotone, asc                    branches   7107  failures 0  smallest margin 1e-09
+r monotone, desc                   branches   8327  failures 0  smallest margin 1e-09
+remainder form nonnegative         branches  17073  failures 0  smallest margin 0.00809
+step identity                      branches  17073  failures 0  smallest margin 9.81e-07
+telescoped sum                     branches  17073  failures 0  smallest margin 1e-07
+failures: 0

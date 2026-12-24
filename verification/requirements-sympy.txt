@@ -1,0 +1,11 @@
+# Second environment, only for the programs that need sympy (sympy 1.14.0 requires mpmath below 1.4):
+#   verification/generators/v410_filter_linear/v1_symbolic.py
+#   verification/generators/v410_one_insider/verify_np.py
+#   verification/generators/v410_one_insider/verify_np2.py
+#   verification/generators/v410_uniqueness/uq_certificates.py
+#   verification/generators/v410_uniqueness/uq_rent_certificates.py
+sympy==1.14.0
+mpmath==1.3.0
+numpy==2.5.5
+scipy==1.18.1
+python-flint==0.9.0

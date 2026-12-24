@@ -29,6 +29,10 @@ Also prints the baseline certified UB (0.011390394112322) and the tightened brac
 
 import mpmath as mp
 
+# The checks below are assert statements: refuse to run when Python strips them (python -O).
+if not __debug__:
+    raise SystemExit("this program checks by assert; run it without -O")
+
 mp.mp.dps = 80
 mp.iv.dps = 80
 

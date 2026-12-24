@@ -1,0 +1,23 @@
+ok   one root; joint profit increases with the weight 
+ok   dynamic best reply reproduces the rule largest relative deviation 2.4e-14
+ok   simulated error ratio 
+ok   simulated joint profit 1.0934 vs 1.0931
+ok   speed bound largest ratio 0.9999
+ok   limit, weight 0.3 profit 0.04909, 0.00049 -> 0.00000; share 0.00034, 0.00000 -> 0.00000
+ok   limit, weight 0.5 profit 0.25775, 0.02632 -> 0.00000; share 0.00857, 0.00009 -> 0.00000
+ok   limit, weight 0.6 profit 0.74691, 0.74536 -> 0.74536; share 0.09152, 0.09091 -> 0.09091
+ok   limit, weight 0.8 profit 0.96816, 0.96825 -> 0.96825; share 0.23091, 0.23077 -> 0.23077
+ok   limit, weight 1 profit 0.99985, 1.00000 -> 1.00000; share 0.33339, 0.33333 -> 0.33333
+kappa* [(0.1, 0.5051), (0.2, 0.5218), (0.3, 0.5556), (0.4, 0.625), (0.5, 1.0)]
+ok   critical weight at z=0.3, nu*Delta=1e-6 0.55554
+ok   exact: 0.0750 < max l < 0.0751 0.075014, tangent bound 0.075024
+ok   exact: factorisation 
+ok   t0 and kappa_0 > 0.602 
+ok   d_n < 0.0655 (n=3), < 0.0501 (n>=4) actual maxima 0.07501 (n=2), 0.03534 (n=3), 0.02645 (n=4)
+     largest d_3 where d_2 < d_3: 0.0
+     two enter at z=0.05 for weights 0.6577 to 0.8836
+     nu*Delta=0.001: max over weights of D_2, D_3, D_4 = [0.07592, 0.03575, 0.02676]
+     nu*Delta=1e-06: max over weights of D_2, D_3, D_4 = [0.07501, 0.03534, 0.02645]
+ok   finite Delta tends to the limit 
+ok   weight 1/2: profit ~ 2.632 (nu Delta)^(1/4) 
+failures 0

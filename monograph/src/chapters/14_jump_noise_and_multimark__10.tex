@@ -1,0 +1,45 @@
+% piece of 14_jump_noise_and_multimark
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\KL}{}\renewcommand{\KL}{\operatorname{KL}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\T}{}\renewcommand{\T}{^{\mathsf T}}
+\section{Necessary mark budget}
+
+Let $\mathcal M^{(2)}_H(v,C,z)$ be the class of Definition \ref{vt:st:5} with
+$F_{\mathrm{mark}}=F_{\mathrm{mark}}(Q_{[0,H]},Y_1,Y_2)\in[0,Hz]$, where $v_0$,
+$\underline v$, $L$ satisfy Assumption \ref{vt:st:4}.
+
+\begin{corollary}[budget scaling]\label{mm:cor:budget}
+If a mechanism in this class leaves rent at most $\varepsilon H$, then
+\begin{equation}\label{mm:eq:budget}
+ z\ge\frac{G(v)-\varepsilon-H^{-1}\bigl[K_0(v)+K_w+(D_2+\varrho)
+ (J(w)+C_{\mathrm{loss}})\bigr]}{\TV(P_s,P_0)},
+\end{equation}
+and $\TV$ may be replaced by either of the upper bounds $\sqrt{\KL/2}$
+(with \eqref{mm:eq:KL}) or the bound
+$\frac2\pi\allowbreak\arctan(\frac12se^{-aD_1}\allowbreak\sqrt K)+\allowbreak C_2e^{-2aD_1}$. Hence if
+$D_1\to\infty$, $(D_2+\varrho)/H\to0$, $\lambda_*$ stays bounded away from
+zero, $s\sqrt K$ converges to a positive limit, and $\varepsilon<G(v)$ is
+fixed,
+\[
+ \boxed{\;\liminf\,z\,e^{-aD_1}\ge\frac{\pi\,(G(v)-\varepsilon)}
+ {\lim s\sqrt K}\;}
+\]
+\end{corollary}
+
+\begin{proof}
+As in the proof of Theorem \ref{vt:st:14}(1): the flow term cancels because the laws of
+$Q$ agree, the mark term is at most $Hz\TV(P_s,P_0)$, and by Lemma \ref{vt:st:12}(4) and
+the coercivity inequality of Theorem \ref{vt:st:9}, the splice now running for $H-t_s=D_2+\varrho$ time units,
+$\Pi(x^s;l)-\Pi(x^0;l)\ge HG(v)-K_0(v)-K_w-(D_2+\varrho)(J(w)+C_{\mathrm{loss}})$.
+Then apply Theorem \ref{mm:thm:uniform}.
+\end{proof}
+
+This is a necessary condition only; no sufficient funded sanction is
+constructed.
+
+\endgroup

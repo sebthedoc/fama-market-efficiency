@@ -1,0 +1,45 @@
+  k 0.02 G/c 0.0200 del/2G 5.57641 s1 0.98775 eta1 -0.00000 Psi 0.98775 Fmax 1.9791
+  k 0.02 G/c 0.0395 del/2G 3.10597 s1 0.98520 eta1 -0.00000 Psi 0.98520 Fmax 1.9792
+  k 0.02 G/c 0.0779 del/2G 1.88729 s1 0.97874 eta1 0.00000 Psi 0.97874 Fmax 1.9794
+  k 0.02 G/c 0.1538 del/2G 1.32471 s1 0.95933 eta1 -0.00000 Psi 0.95933 Fmax 1.9796
+  k 0.02 G/c 0.3036 del/2G 1.11035 s1 0.88993 eta1 -0.00000 Psi 0.88993 Fmax 1.9797
+  k 0.02 G/c 0.5992 del/2G 1.05094 s1 0.85457 eta1 0.25303 Psi 0.56977 Fmax 1.9798
+  k 0.02 G/c 1.1827 del/2G 1.02274 s1 0.84822 eta1 0.85117 Psi -0.39902 Fmax 1.9799
+  k 0.02 G/c 2.3345 del/2G 1.00919 s1 0.83784 eta1 2.03099 Psi -0.51232 Fmax 1.9799
+  k 0.02 G/c 4.6078 del/2G 1.00324 s1 0.82632 eta1 4.35232 Psi -0.24110 Fmax 1.9800
+kap 0.02: Gam with !=1 switch 0, K turned up before touch 0, del<=2Gam 0, Psi nonmonotone 11, zeros 1, Fmax>2: 0.000
+kap 0.10: Gam with !=1 switch 0, K turned up before touch 0, del<=2Gam 0, Psi nonmonotone 11, zeros 1, Fmax>2: 0.000
+kap 0.30: Gam with !=1 switch 0, K turned up before touch 0, del<=2Gam 0, Psi nonmonotone 13, zeros 1, Fmax>2: 0.000
+kap 0.50: Gam with !=1 switch 0, K turned up before touch 0, del<=2Gam 0, Psi nonmonotone 15, zeros 1, Fmax>2: 0.000
+  k 0.70 G/c 0.0200 del/2G 65.06734 s1 0.51121 eta1 -0.00000 Psi 0.51121 Fmax 1.2960
+  k 0.70 G/c 0.0395 del/2G 33.15259 s1 0.50639 eta1 -0.00000 Psi 0.50639 Fmax 1.2960
+  k 0.70 G/c 0.0779 del/2G 16.98595 s1 0.49671 eta1 -0.00000 Psi 0.49671 Fmax 1.2961
+  k 0.70 G/c 0.1538 del/2G 8.80024 s1 0.47690 eta1 -0.00000 Psi 0.47690 Fmax 1.2964
+  k 0.70 G/c 0.3036 del/2G 4.66325 s1 0.43488 eta1 0.00000 Psi 0.43488 Fmax 1.2968
+  k 0.70 G/c 0.5992 del/2G 2.59056 s1 0.33808 eta1 0.00000 Psi 0.33808 Fmax 1.2975
+  k 0.70 G/c 1.1827 del/2G 1.61648 s1 0.07259 eta1 0.05140 Psi 0.03618 Fmax 1.2984
+  k 0.70 G/c 2.3345 del/2G 1.22780 s1 0.03352 eta1 1.26076 Psi -0.65733 Fmax 1.2991
+  k 0.70 G/c 4.6078 del/2G 1.07355 s1 0.00526 eta1 3.67994 Psi -0.38619 Fmax 1.2996
+  k 0.70 G/c 9.0950 del/2G 1.02137 s1 0.00000 eta1 8.37061 Psi -0.32834 Fmax 1.2999
+  k 0.70 G/c 17.9519 del/2G 1.00582 s1 0.00000 eta1 17.43300 Psi -0.30944 Fmax 1.3000
+kap 0.70: Gam with !=1 switch 0, K turned up before touch 0, del<=2Gam 0, Psi nonmonotone 18, zeros 1, Fmax>2: 0.000
+kap 0.80: Gam with !=1 switch 0, K turned up before touch 0, del<=2Gam 0, Psi nonmonotone 21, zeros 1, Fmax>2: 0.000
+kap 0.90: Gam with !=1 switch 0, K turned up before touch 0, del<=2Gam 0, Psi nonmonotone 26, zeros 1, Fmax>2: 0.000
+kap 0.97: Gam with !=1 switch 0, K turned up before touch 0, del<=2Gam 0, Psi nonmonotone 33, zeros 1, Fmax>2: 0.000
+  k 0.99 G/c 0.0200 del/2G 1696.94781 s1 0.04621 eta1 -0.00000 Psi 0.04621 Fmax 1.0059
+  k 0.99 G/c 0.0395 del/2G 859.87851 s1 0.04603 eta1 0.00000 Psi 0.04603 Fmax 1.0059
+  k 0.99 G/c 0.0779 del/2G 435.79323 s1 0.04569 eta1 0.00000 Psi 0.04569 Fmax 1.0060
+  k 0.99 G/c 0.1538 del/2G 220.93859 s1 0.04500 eta1 0.00000 Psi 0.04500 Fmax 1.0060
+  k 0.99 G/c 0.3036 del/2G 112.08686 s1 0.04364 eta1 0.00000 Psi 0.04364 Fmax 1.0060
+  k 0.99 G/c 0.5992 del/2G 56.93980 s1 0.04094 eta1 -0.00000 Psi 0.04094 Fmax 1.0060
+  k 0.99 G/c 1.1827 del/2G 29.00185 s1 0.03554 eta1 0.00000 Psi 0.03554 Fmax 1.0061
+  k 0.99 G/c 2.3345 del/2G 14.85021 s1 0.02455 eta1 0.00000 Psi 0.02455 Fmax 1.0063
+  k 0.99 G/c 4.6078 del/2G 7.68629 s1 0.00087 eta1 -0.00000 Psi 0.00087 Fmax 1.0066
+  k 0.99 G/c 9.0950 del/2G 4.12361 s1 0.00000 eta1 2.23807 Psi -0.04700 Fmax 1.0070
+  k 0.99 G/c 17.9519 del/2G 2.36360 s1 0.00000 eta1 7.83213 Psi -0.02311 Fmax 1.0078
+  k 0.99 G/c 35.4339 del/2G 1.53576 s1 0.00000 eta1 21.79653 Psi -0.01627 Fmax 1.0086
+  k 0.99 G/c 69.9403 del/2G 1.18494 s1 0.00000 eta1 54.30145 Psi -0.01288 Fmax 1.0094
+  k 0.99 G/c 138.0498 del/2G 1.05666 s1 0.00000 eta1 123.05456 Psi -0.01122 Fmax 1.0098
+  k 0.99 G/c 272.4858 del/2G 1.01595 s1 0.00000 eta1 260.14126 Psi -0.01047 Fmax 1.0099
+  k 0.99 G/c 537.8387 del/2G 1.00427 s1 0.00000 eta1 528.77579 Psi -0.01017 Fmax 1.0100
+kap 0.99: Gam with !=1 switch 0, K turned up before touch 0, del<=2Gam 0, Psi nonmonotone 38, zeros 1, Fmax>2: 0.000

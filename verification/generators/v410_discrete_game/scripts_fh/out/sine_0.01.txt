@@ -1,0 +1,4 @@
+r 0.01 vk 0.02 L 1.8252 sine n 8 it 2 res 2e-16: width -0.1628 next even -6.081 odd -2.732 second moment -0.3166; control Hessian [0.9905 0.1387]; shift dep 1.2e-05
+r 0.01 vk 0.02 L 1.8252 sine n 16 it 2 res 1e-16: width -0.1607 next even -6.072 odd -2.731 second moment -0.3164; control Hessian [0.9898 0.1595]; shift dep 5.8e-06
+r 0.01 vk 0.02 L 1.8252 sine n 24 it 2 res 2e-16: width -0.1606 next even -6.069 odd -2.732 second moment -0.3173; control Hessian [0.9896 0.1674]; shift dep 3.9e-06
+   last difference 0.0001

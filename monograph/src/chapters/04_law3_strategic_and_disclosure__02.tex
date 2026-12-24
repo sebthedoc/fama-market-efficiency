@@ -1,0 +1,261 @@
+\section{Rent descent and the duopoly ceiling}\label{sec:law3-descent}
+
+\paragraph{Lemma (derivative structure and uniqueness of the root).}
+For every integer \(n\ge1\) and \(r>0\),
+\[
+ g_n'(r)=\frac{Q_n(r)}{2\,r^{5/2}\bigl(1+(n-1)r\bigr)^2},\qquad
+ Q_n(r):=-3(n^2-1)r^2+(4n-6)r+3 .
+\]
+For every \(q\in(0,1)\) the equation \(g_n(r)=q\) has a unique root
+\(r_n^*(q)\in(\tfrac1{n+1},1)\). At \(q=1\) put \(r_1^*(1):=1\) and,
+for \(n\ge2\), let \(r_n^*(1)=:\bar r_n<1\) be the root on the
+increasing branch of \(g_n\). Moreover \(g_n<q\) on \((0,r_n^*(q))\),
+and \(q\mapsto r_n^*(q)\) is smooth and strictly increasing on
+\([0,1]\), with \(r_n^*(0)=\tfrac1{n+1}\) and
+\((r_n^*)'(q)=1/g_n'(r_n^*(q))\).
+
+\begin{proof}
+Write \(g_n=A/B\) with \(A(r)=(n+1)r-1\) and
+\(B(r)=r^{3/2}(1+(n-1)r)\). Then \(A'=n+1\),
+\(B'=\tfrac12r^{1/2}(3+5(n-1)r)\), and
+\[
+\begin{aligned}
+ A'B-AB'&=\tfrac12r^{1/2}\Bigl[2(n+1)r\bigl(1+(n-1)r\bigr)-\bigl((n+1)r-1\bigr)\bigl(3+5(n-1)r\bigr)\Bigr]\\
+ &=\tfrac12r^{1/2}\bigl[-3(n^2-1)r^2+(4n-6)r+3\bigr]=\tfrac12r^{1/2}Q_n(r).
+\end{aligned}
+\]
+Division by \(B^2=r^3(1+(n-1)r)^2\) gives the identity. For \(n=1\),
+\(Q_1(r)=3-2r>0\) on \((0,1]\), so \(g_1\) increases strictly from
+\(g_1(\tfrac12)=0\) to \(g_1(1)=1\). For \(n\ge2\), \(Q_n\) is a
+strictly concave quadratic with
+\[
+ Q_n\Bigl(\frac1{n+1}\Bigr)=\frac{4n}{n+1}>0,\qquad Q_n(1)=-n(3n-4)<0 ,
+\]
+so \(Q_n\) has a unique root \(r_{m,n}\in(\tfrac1{n+1},1)\), positive
+before it and negative after it. Hence \(g_n\) increases strictly on
+\([\tfrac1{n+1},r_{m,n}]\) from \(0\) to a value
+\(g_n(r_{m,n})>g_n(1)=1\) and decreases strictly on \([r_{m,n},1]\) to
+\(1\). For \(q\in(0,1)\) the level \(q\) is therefore crossed exactly
+once on \((\tfrac1{n+1},1)\), on the increasing branch, at a point
+\(r_n^*(q)<r_{m,n}\). The level \(q=1\) is met on the increasing
+branch at \(\bar r_n:=r_n^*(1)<r_{m,n}\) and again at the endpoint
+\(r=1\), which is excluded by the convention that \(r_n^*\) is the root
+on the increasing branch; this convention makes \(r_n^*\) continuous at
+\(q=1\). The sign of \(g_n-q\) on \((0,r_n^*(q))\) follows from
+monotonicity on the increasing branch together with \(g_n\le0\) on
+\((0,\tfrac1{n+1}]\). The implicit function theorem applies because
+\(g_n'(r_n^*(q))>0\).
+\end{proof}
+
+\paragraph{Lemma (the root falls with the number of insiders).}
+For every integer \(n\ge1\) and every \(r\in(0,1)\),
+\[
+ g_{n+1}(r)-g_n(r)=\frac{2r(1-r)}{r^{3/2}(1+nr)\bigl(1+(n-1)r\bigr)}>0 ,
+\]
+and consequently
+\[
+ \frac1{n+2}<r_{n+1}^*(q)<r_n^*(q)<1\qquad\text{for all }n\ge1,\ q\in(0,1).
+\]
+
+\begin{proof}
+Over the common denominator \(r^{3/2}(1+nr)(1+(n-1)r)\) the numerator
+is
+\[
+ \bigl((n+2)r-1\bigr)\bigl(1+(n-1)r\bigr)-\bigl((n+1)r-1\bigr)(1+nr)=2r-2r^2 .
+\]
+At \(r=r_n^*(q)\) this gives \(g_{n+1}(r_n^*(q))>q\), and the previous
+lemma, applied to \(g_{n+1}\), places \(r_{n+1}^*(q)\) strictly below
+\(r_n^*(q)\).
+\end{proof}
+
+\paragraph{Theorem (rent descent).}
+For every integer \(n\ge1\) and all \(\sigma,\Sigma_0,\nu,\Delta>0\),
+\[
+ \mathrm{Agg}_n(\Delta)>\mathrm{Agg}_{n+1}(\Delta)>0
+ \qquad\text{and}\qquad
+ \pi_n(\Delta)>\pi_{n+1}(\Delta)>0 .
+\]
+In particular \(\pi_1(\Delta)>\pi_2(\Delta)>\cdots>0\) and
+\(\pi_n(\Delta)\le\mathrm{Agg}_1(\Delta)/n\to0\) as \(n\to\infty\), for
+every auction interval.
+
+\begin{proof}
+Fix \(q\in(0,1)\). Differentiating
+\(\Theta(r,q)^2=q^2r(1-r)/(1-q\sqrt r)^2\) in \(r\in(0,1)\) gives
+\[
+ \frac{\partial}{\partial r}\Theta(r,q)^2=\frac{q^2\,h(r,q)}{(1-q\sqrt r)^3},\qquad
+ h(r,q):=1-2r+q\,r^{3/2}.
+\]
+Since \(g_1(r)=(2r-1)/r^{3/2}\), there is the exact identity
+\(h(r,q)=r^{3/2}\bigl(q-g_1(r)\bigr)\). By the first lemma \(g_1\) is
+strictly increasing with \(g_1(r_1^*(q))=q\), so \(h(\cdot,q)>0\) on
+\((0,r_1^*(q))\) and \(r\mapsto\Theta(r,q)\) is strictly increasing on
+\((0,r_1^*(q)]\). By the second lemma
+\(r_{n+1}^*(q)<r_n^*(q)\le r_1^*(q)\), hence
+\(\Theta(r_{n+1}^*,q)<\Theta(r_n^*,q)\). Multiplication by
+\(\sigma\sqrt{\Sigma_0\Delta}\) gives the statement for
+\(\mathrm{Agg}\), and division by \(n+1>n\) the statement for \(\pi\).
+\end{proof}
+
+\paragraph{Theorem (duopoly ceiling).}
+Let \(\bar r_2:=r_2^*(1)\in(\tfrac13,1)\) be the root of
+\(3r-1=r^{3/2}(1+r)\) on the increasing branch and
+\[
+ C_2:=\Theta(\bar r_2,1)=\sqrt{\bar r_2}\,\sqrt{\frac{1+\sqrt{\bar r_2}}{1-\sqrt{\bar r_2}}} .
+\]
+Then for every \(n\ge2\) and all \(\sigma,\Sigma_0,\nu,\Delta>0\),
+\[
+ \mathrm{Agg}_n(\Delta)\le\mathrm{Agg}_2(\Delta)<C_2\,\sigma\sqrt{\Sigma_0\Delta},\qquad
+ \pi_n(\Delta)\le\pi_2(\Delta)<\frac{C_2}{2}\,\sigma\sqrt{\Sigma_0\Delta},
+\]
+with sharp constant
+\(\lim_{\Delta\downarrow0}\mathrm{Agg}_2(\Delta)/(\sigma\sqrt{\Sigma_0\Delta})=C_2\).
+Numerically \(\bar r_2=0.5303650336997734\ldots\) and
+\(C_2=1.8366090637847936\ldots\), so \(C_2/2=0.9183045318923968\ldots\).
+
+\begin{proof}
+For \(n\ge2\) and \(q\in(0,1)\) the two lemmas give
+\(r_n^*(q)\le r_2^*(q)<r_2^*(1)=\bar r_2\). For fixed \(r\in(0,1)\) the
+map \(q\mapsto\Theta(r,q)\) is strictly increasing on \((0,1]\), and
+\(r\mapsto\Theta(r,1)=\sqrt r\sqrt{(1+\sqrt r)/(1-\sqrt r)}\) is
+strictly increasing on \((0,1)\). With the rent-descent theorem,
+\[
+ \Theta(r_n^*(q),q)\le\Theta(r_2^*(q),q)<\Theta(r_2^*(q),1)<\Theta(\bar r_2,1)=C_2 .
+\]
+Sharpness follows from continuity of \(r_2^*\) and of \(\Theta\) at
+\(q=1\).
+\end{proof}
+
+\paragraph{Proposition (logarithmic derivative; the ratio \(\pi_3/\pi_2\)).}
+Put \(\tilde\Theta_n(q):=\Theta(r_n^*(q),q)/q\), extended to \(q=0\) by
+\(r_n^*(0)=\tfrac1{n+1}\). For every \(n\ge1\) and \(q\in[0,1]\) except \((n,q)=(1,1)\), at
+\(r=r_n^*(q)\),
+\[
+ \frac{d}{dq}\ln\tilde\Theta_n(q)=\frac{\sqrt r}{1-q\sqrt r}
+ \Bigl[1+\frac{2(n-1)r^2\bigl(1+(n-1)r\bigr)}{Q_n(r)}\Bigr],\qquad
+ \frac{d}{dq}\ln\tilde\Theta_n(0)=\frac{n(n+3)}{(n+1)^{5/2}} .
+\]
+The ratio \(R(q):=\pi_3(\Delta)/\pi_2(\Delta)=\tfrac23\,\tilde\Theta_3(q)/\tilde\Theta_2(q)\)
+does not depend on \(\sigma,\Sigma_0\) or on \(\Delta\) other than
+through \(q\), and
+\[
+ R(0)=\sqrt{\tfrac38},\qquad
+ \frac{d}{dq}\ln R(0)=\frac9{16}-\frac{10}{9\sqrt3}<0 .
+\]
+
+\begin{proof}
+Differentiate
+\(\ln\tilde\Theta_n=\tfrac12\ln(r(1-r))-\ln(1-q\sqrt r)\) with
+\(r'(q)=1/g_n'(r)\):
+\[
+ \frac{d}{dq}\ln\tilde\Theta_n=\frac{h(r,q)}{2r(1-r)(1-q\sqrt r)\,g_n'(r)}+\frac{\sqrt r}{1-q\sqrt r}.
+\]
+The root equation gives \(q\,r^{3/2}=((n+1)r-1)/(1+(n-1)r)\), hence
+\[
+ h(r,q)=1-2r+\frac{(n+1)r-1}{1+(n-1)r}=\frac{2(n-1)r(1-r)}{1+(n-1)r}.
+\]
+Substituting this and the formula for \(g_n'\) cancels
+\(2r(1-r)(1+(n-1)r)\) and yields the first display. At \(q=0\),
+\(Q_n(\tfrac1{n+1})=\tfrac{4n}{n+1}\) and
+\(1+(n-1)r_n^*(0)=\tfrac{2n}{n+1}\) give the endpoint value. Finally
+\(\tilde\Theta_2(0)=\sqrt2/3\) and \(\tilde\Theta_3(0)=\sqrt3/4\).
+\end{proof}
+
+\paragraph{Proposition (sharp ratio bound; interval-certified).}
+The function \(R\) is strictly decreasing on \([0,1]\). Outer enclosure bounds for its logarithmic derivative are
+\[
+ -2.662177518\le\frac{d}{dq}\ln R(q)\le-0.055038892<0\qquad\text{for all }q\in[0,1].
+\]
+Consequently
+\[
+ \sup_{\Delta>0}\frac{\pi_3(\Delta)}{\pi_2(\Delta)}=\lim_{q\downarrow0}R(q)=\sqrt{\tfrac38}=0.61237243\ldots,\quad
+ \inf_{\Delta>0}\frac{\pi_3(\Delta)}{\pi_2(\Delta)}=R(1)=0.39836486\ldots,
+\]
+and \(\pi_3(\Delta)<\sqrt{3/8}\,\pi_2(\Delta)\) for every \(\Delta>0\).
+
+\begin{proof}
+The closed form of the preceding proposition is evaluated in
+outward-rounded interval arithmetic at 50 significant digits on the
+sixteen contiguous closed intervals \([j/16,(j+1)/16]\),
+\(j=0,\dots,15\), which cover \([0,1]\). On each interval the roots
+\(r_2^*,r_3^*\) are enclosed by using their monotonicity in \(q\) and
+checking the signs of \(g_n-q\) and of \(Q_n\) at the endpoints of the
+enclosure. The resulting enclosure of \(\frac{d}{dq}\ln R\) is
+contained in the stated interval. The proof is thus computer-assisted;
+the inequality \(\pi_3<\pi_2\) itself needs no computation and is the
+rent-descent theorem.
+\end{proof}
+
+\paragraph{Corollary (fast-trading separation of monopoly and oligopoly).}
+As \(\Delta\downarrow0\),
+\[
+ r_1^*(q)=1-2D+10D^2+O(D^3),\quad
+ \pi_1(\Delta)=G_{\max}\Bigl(1-\tfrac32\nu\Delta+O(\Delta^2)\Bigr),\qquad
+ f_1(q)=\frac13+\frac{11}9\nu\Delta+O(\Delta^2),
+\]
+and for each fixed \(n\ge2\), with \(\bar r_n:=r_n^*(1)\) the root of
+\((n+1)r-1=r^{3/2}(1+(n-1)r)\) on the increasing branch,
+\[
+ \pi_n(\Delta)=c_{\pi,n}\sqrt\Delta\,\bigl(1+a_n\nu\Delta+O(\Delta^2)\bigr),\qquad
+ f_n(q)=\frac{\nu\Delta}{1-\bar r_n}+O(\Delta^2),
+\]
+where
+\[
+ c_{\pi,n}:=\frac{C_n}{n}\,\sigma\sqrt{\Sigma_0},\qquad
+ C_n:=\sqrt{\bar r_n}\,\sqrt{\frac{1+\sqrt{\bar r_n}}{1-\sqrt{\bar r_n}}} .
+\]
+For every \(\Delta>0\) the errors are strictly ordered,
+\(1=f_0>f_1>f_2>\cdots>0\), and uniformly in \(n\ge2\)
+\[
+ f_n(q)\le f_2(q)\le\frac{\nu\Delta}{1-\bar r_2}\le2.130\,\nu\Delta .
+\]
+
+\begin{proof}
+The ordering of \(f_n\) follows from the ordering of the roots, because
+\(f_n\) is increasing in \(r_n^*\) and \(r_1^*<1\). For \(n=2\),
+\(r_2^*(q)<\bar r_2\), \(q<1\) and \(1-q\le\nu\Delta\) give the uniform
+bound. The expansion of \(f_1\) follows from that of \(r_1^*\) and
+\(q=1-D+\tfrac12D^2+O(D^3)\):
+\[
+ f_1(q)=\frac{1-\tfrac12D+O(D^2)}{3\bigl(1-\tfrac{25}6D+O(D^2)\bigr)}=\frac13+\frac{11}9D+O(D^2).
+\]
+With \(a_n=-1-(\ln\tilde\Theta_n)^\prime(1)\), the expansions for \(n\ge2\) follow from continuity and smoothness of
+\(r_n^*\) at \(q=1\), where \(r_n^*(1)=\bar r_n<1\).
+\end{proof}
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\hline
+\(n\) & \(\bar r_n\) & \(C_n\) & \(c_{\pi,n}\) & \(1/c_{\pi,n}^2\) & \(a_n\) & \(1/(1-\bar r_n)\)\\
+\hline
+2 & 0.5303650337 & 1.8366090638 & 0.9183045319 & 1.1858412266 & \(-5.1889167\) & 2.129313343\\
+3 & 0.3275820371 & 1.0974607872 & 0.3658202624 & 7.4724752654 & \(-2.7361841\) & 1.487170265\\
+4 & 0.2406595280 & 0.8391426820 & 0.2097856705 & 22.7220943907 & \(-2.1687560\) & 1.316932307\\
+5 & 0.1912767484 & 0.6990274894 & 0.1398054979 & 51.1624695310 & \(-1.9092537\) & 1.236516940\\
+10 & 0.0959436236 & 0.4266757284 & 0.0426675728 & 549.2930737332 & \(-1.4880179\) & 1.106125709\\
+20 & 0.0486003690 & 0.2758417721 & 0.0137920886 & 5257.0235561250 & \(-1.2957525\) & 1.051083023\\
+\hline
+\end{tabular}
+\end{center}
+\noindent The table is computed at unit parameters
+\(\nu=\sigma=\Sigma_0=1\) (so \(G_{\max}=1/\sqrt2\)); for large \(n\),
+\(c_{\pi,n}\,n^{3/2}\to\sigma\sqrt{\Sigma_0}\).
+
+\paragraph{Remark (what is machine-checked).}
+The Lean~4 module \texttt{LawIIIMonotonicity} contains the theorem
+\texttt{pi\_strict\_anti}, which proves
+\(\pi_1>\pi_2>\cdots>0\) for all \(q\in(0,1)\) and all \(n\ge1\), and
+the duopoly ceiling, with no \texttt{sorry} and only the standard
+axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The hypothesis of these formal statements is the
+root equation \(g_n(r_n)=q\). Lean therefore verifies the algebra and
+analysis of this section given the root equation (the core module
+\texttt{LawIIIGameLink},
+Section~\ref{lean:sec:standalone}, in the record of the complete book, also derives the recursion and root
+equation of Theorem~U from its optimality conditions; Gaussian filtering
+and uniqueness in the affine Markov class of
+Theorem~\ref{thm:law3-affine} remain analytic proofs in prose). A second module, \texttt{LawIIICeilingLimit}, proves the
+limit \(\pi_2(\Delta)/\sqrt\Delta\to(C_2/2)\,\sigma\sqrt{\Sigma_0}\).
+The sharp ratio \(\sqrt{3/8}\) rests on interval arithmetic and has no
+Lean proof.
+

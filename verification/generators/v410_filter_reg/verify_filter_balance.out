@@ -1,0 +1,10 @@
+(a) gauge identity max residual (spectral derivatives): 2.50e-11
+(b) pathwise entropy balance, feedback channel h = 1.2 tanh(1.5 (x - m_t)), a=0.5, S=1, b0 = 0.3 tanh
+  dt=2.00e-03 seed= 7  H_T-H_0+int I = +0.24346   int P + M = +0.21353   resid = +2.99e-02   max J = 1.468  max 2I/(l^2 V) = 0.241  max|log f|/(1+x^2) = 1.78
+  dt=2.00e-03 seed=11  H_T-H_0+int I = +0.27795   int P + M = +0.26171   resid = +1.62e-02   max J = 1.197  max 2I/(l^2 V) = 0.236  max|log f|/(1+x^2) = 1.67
+  dt=5.00e-04 seed= 7  H_T-H_0+int I = +0.27630   int P + M = +0.26574   resid = +1.06e-02   max J = 1.335  max 2I/(l^2 V) = 0.232  max|log f|/(1+x^2) = 1.67
+  dt=5.00e-04 seed=11  H_T-H_0+int I = +0.29440   int P + M = +0.29949   resid = -5.09e-03   max J = 1.079  max 2I/(l^2 V) = 0.231  max|log f|/(1+x^2) = 1.53
+  dt=1.25e-04 seed= 7  H_T-H_0+int I = +0.28663   int P + M = +0.28577   resid = +8.64e-04   max J = 1.230  max 2I/(l^2 V) = 0.233  max|log f|/(1+x^2) = 1.61
+  dt=1.25e-04 seed=11  H_T-H_0+int I = +0.23757   int P + M = +0.23939   resid = -1.82e-03   max J = 1.513  max 2I/(l^2 V) = 0.244  max|log f|/(1+x^2) = 2.30
+(c) min over t<=1, |x|<=6 of log r - log(lower envelope) = +0.0010 (must be >= 0)
+ALL CHECKS PASSED

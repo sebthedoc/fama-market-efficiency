@@ -27,7 +27,8 @@ $K$ solves $\min_{K>0}\{x^2/(2K)+kK\}=\vk|x|$, so the net profit flow is
 \]
 Averages are $\langle Z\rangle_H=H^{-1}\E\int_0^HZ_t\,dt$, with
 $V_H=\langle e^2\rangle_H$ and $\Pi_H=\langle w\rangle_H$. A profile is
-\emph{solvent at $F$} if $\liminf_H\Pi_H\ge F$. The variance is
+\emph{solvent at $F$} if $\liminf_H\Pi_H\ge F$. Without a horizon,
+$V=\limsup_HV_H$ and $\Pi=\liminf_H\Pi_H$. The variance at time $t$ is
 $v_t=\E e_t^2=\E[\E(e_t^2\mid\FQ_t)]$.
 
 \paragraph{Facts used from Section~\ref{la:sec:od}.} The first is the
@@ -69,18 +70,20 @@ $\hat x=0$. Then $\E|x_t|=|c_t|\int|\rho_t'|$ and
 \paragraph{The question.} Law~IV with committed capacity has the floor
 $V\ge2k$. With capacity on demand and a linear Gaussian rule the floor at
 zero profit is $4k/\pi$, and for centred deterministic shapes at $a=0$ it
-is $2k/3$ (Section~\ref{la:sec:od}). Section~\ref{la:sec:od} left open
-whether some positive floor survives at a positive $F$ for every
-privately adapted strategy when the fundamental is Gaussian with $a>0$,
-the strategies being allowed to rebuild a non-Gaussian posterior shape.
-We answer that question in three steps: there is no positive floor
+is $2k/3$ (Section~\ref{la:sec:od}). Over all strategies there is no
+floor at all (Theorem~\ref{pq:thm:zero}). The question here is finer: how
+small the error can be at a positive surplus $F$ when the fundamental is
+Gaussian with $a>0$ and the strategy may rebuild a non-Gaussian posterior
+shape. The answer comes in three steps: the least error tends to zero
+with $F$
 (a public schedule of Gaussian linear bursts earns $F$ at
 $V=F/\ell_G+O(F^2)$, optimal in the Gaussian linear class, ruling out any
 certificate on a richer state); for profiles of deterministic shape the
 same Gaussian constant $\ell_G$ is exact because mean reversion removes
-higher cumulants; and what remains open is whether a random posterior
-shape or private timing can improve the linear constant $1/\ell_G$ or the
-order $F$.
+higher cumulants; and what this section leaves open is whether a random
+posterior shape or private timing can improve the linear constant
+$1/\ell_G$ or the order $F$. Private timing improves the order
+(Corollaries~\ref{cl:cor:o2} and~\ref{df:cor:log}).
 
 \subsection{A ray certificate on the pair (variance, total variation)}
 
@@ -106,7 +109,7 @@ Let $k'>0$ and let $v$ be absolutely continuous on $[0,H]$ with
 $v_t\ge0$ on $[0,H]$, $0<v_0<V_0$, and $\dot v=A(v)-y$ almost everywhere
 for some measurable $y\ge0$. Put
 $G(v)=\int_0^v\sz\,\theta_{k'}(u)/(2\sqrt{A(u)})\,du$, which is finite
-and nonnegative on $[0,V_0]$. If a measurable $f$ satisfies
+and nonnegative on $[0,V_0)$, and also at $V_0$ if $a>0$. If a measurable $f$ satisfies
 $f_t\le\sz\sqrt{y_t}\,\theta_{k'}(v_t)$ for almost every $t$, then
 \[
  \int_0^Hf_t\,dt\le\ell(k')\int_0^Hv_t\,dt+G(v_0).
@@ -195,6 +198,14 @@ the profiles of (i). No inequality $V\ge\phi(F)$ with $\phi(0+)>0$ holds
 on $\mathfrak S$, whatever state the proof uses.
 \end{enumerate}
 \end{theorem}
+
+In words: a market with capacity on demand can earn a small surplus $F$ at an
+error proportional to $F$. It trades at the error with the highest surplus per unit
+of error for a small share of the time and keeps the error near zero for the rest by short bursts,
+which cost almost nothing. Among Gaussian linear profiles with a deterministic
+slope the constant $1/\ell_G$ is the best. The theorem does not say that a
+trader would follow the schedule, and strategies with private coins do better
+(Corollary~\ref{df:cor:log}).
 
 \begin{proof}
 (ii) For $\beta_t\ge0$ use \eqref{gf:eq:vdot} with $y=\beta^2v^2/\sz^2$
@@ -303,7 +314,7 @@ solution of \eqref{gf:eq:fp} exists.
 \begin{enumerate}[label=(\roman*)]
 \item If $a>0$, then $\limsup_H\bigl(\Pi_H-\ell_GV_H\bigr)\le0$. Hence
 the least variance at profit $F$ in this class is
-$F/\ell_G(1+o(1))$ as $F\downarrow0$, and it is attained by the Gaussian
+$F/\ell_G(1+o(1))$ as $F\downarrow0$, and it is attained to first order by the Gaussian
 burst profile of Theorem~\ref{gf:thm:zero}.
 \item If $a=0$, then $\limsup_H\bigl(\Pi_H-\ell(k/3)V_H\bigr)\le0$, that
 is $V\ge F/\ell(k/3)=9kF/(2\sz\sqrt\Sigma)$.
@@ -354,8 +365,8 @@ shape is conserved, and the bound $\ell(k/3)$ is the proved limit of what
 a deterministic shape could do (Remark~\ref{la:rem:ray}): at the
 benchmark of Section~\ref{gf:sec:num} the two constants differ by the
 factor $\ell(k/3)/\ell(2k/\pi)=1.9813$ ($6/\pi=1.9099$ at $a=0$). At
-$a>0$ this factor is not available to any deterministic shape, at any
-schedule. To use it, the posterior shape must be rebuilt, which for exact
+$a>0$ this factor is not available to any centred deterministic shape in the
+theorem, at any schedule. To use it, the posterior shape must be rebuilt, which for exact
 Bayesian pricing means a random shape (the noise term of \eqref{gf:eq:ks}
 must not vanish).
 
@@ -419,42 +430,41 @@ of $0.927$, but that requires the shape to return after every dump, which
 is not tested. These runs are evidence, not proof (grid and time-step
 errors are not bounded).
 
-\subsection{What is open}\label{gf:sec:open}
+\subsection{Three questions}\label{gf:sec:open}
 
-The three questions below are stated as they stood when this section was
-written. Sections~\ref{cl:sec} and~\ref{df:sec} answer two of them and
-narrow the third: (O2) is decided in the negative, and with it the
-constant asked for in (O1) is zero, by privately randomised profiles
-whose variance is $O(F/\sqrt{\ln(1/F)})$ (Corollary~\ref{cl:cor:o2}) and
-$O(F/\ln(1/F))$ for all $a\ge0$ (Corollary~\ref{df:cor:log}); the public
-schedule in (O3) is removed (Theorem~\ref{cl:thm:clockless}), which
-leaves (O3) open only for memoryless rules $x_t=\varphi(e_t)$.
+Theorem~\ref{gf:thm:zero} leaves three questions, which
+Sections~\ref{cl:sec} and~\ref{df:sec} take up under the numbers given here.
 
 \begin{enumerate}[label=(O\arabic*)]
-\item \emph{The constant for random shapes.} For a profile with a random
-posterior shape, only the inequality $\Pi\le c(V)$ and, for profiles with
-a public harvest regime of variance at least $2k$, the linear lower bound
-$V\ge2kF/(\sz\sqrt{\Sigma-4ak})$ of Section~\ref{ca:sec:ou} are
-available. At the benchmark the best proved interval for the constant in
-$V=\kappa F$ is $[0.2108,\,0.9266]$. Theorem~\ref{gf:thm:rigid} shows
-that a value below $1/\ell_G$ requires a random shape, and no such
-profile is constructed here. At $a=0$ the conjecture of
+\item \emph{The constant for random shapes.} For profiles with a public
+harvest regime of variance at least $2k$ and revenue as in
+Theorem~\ref{ca:thm:public}(2) the linear lower bound
+$V\ge2kF/(\sz\sqrt{\Sigma-4ak})$ holds. In this class the best proved
+interval for the constant in $V=\kappa F$ at the benchmark is
+$[0.2108,\,0.9266]$. Theorem~\ref{gf:thm:rigid} shows
+that no centred deterministic shape gives a value below $1/\ell_G$, and no such
+profile with a public regime is constructed here. At $a=0$ the conjecture of
 Remark~\ref{la:rem:ray} is $\kappa=9k/(2\sz\sqrt\Sigma)$ (proved as a
 lower bound in Theorem~\ref{gf:thm:rigid}(ii) for deterministic shapes),
 which for attainment requires the shape to return to its score form after
 a dump; the filter-stability statement behind it is not proved.
+Without a public regime there is no positive constant at all: privately
+randomised profiles have $V=O(F/\ln(1/F))$
+(Corollary~\ref{df:cor:log}).
 \item \emph{The rate.} For a two-state fundamental the least variance at
 profit $F$ is of order $F^2/\ln(1/F)$, not $F$
 (Theorem~\ref{ca:thm:tele}). For the Gaussian fundamental, the
-public-regime profiles attain order $F$, and no lower bound of order
-$F^2$ or $F$ is proved for private regimes. Whether private timing of the
-harvest, which lets the revenue $c_t$ be large on rare events, improves
-the order from $F$ is not decided.
-\item \emph{Profiles without public scheduling.} In the class of
-one-regime, time-homogeneous profiles with no public clock the floor is
+public-regime profiles attain order $F$. Private timing of the
+harvest, which lets the revenue $c_t$ be large on rare events, improves this to
+$F/\ln(1/F)$ for all $a\ge0$ (Corollary~\ref{df:cor:log}), and for
+$4ak\le\Sigma$ no profile does
+better than this order (Corollary~\ref{vc:cor:sharp}). The constant is open.
+\item \emph{Profiles without public scheduling.} The profiles of
+Theorem~\ref{gf:thm:zero} alternate regimes on a public schedule. The
+schedule is not needed (Theorem~\ref{cl:thm:clockless}). What remains open is
+the class of memoryless rules $x_t=\varphi(e_t)$. There the floor is
 positive in every class where it is proved (deterministic shape,
-threshold-supported rules). Whether it is positive for all such profiles
-is not decided; the profiles of Theorem~\ref{gf:thm:zero} alternate
-regimes on a public schedule.
+threshold-supported rules), and whether it is positive for all such rules
+is not decided.
 \end{enumerate}
 \par\endgroup

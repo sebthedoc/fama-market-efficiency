@@ -1,22 +1,15 @@
-# Companion site, edition v40.1
+# Companion site, edition v41.0
 
-Static, tracker-free. Start at [`index.html`](index.html).
-
-| Page | Content |
+| Page | Contents |
 |---|---|
-| [Overview](index.html) | Introduction, four laws, implications, highlights |
-| [Main Results](results.html) | Statements, claims ledger, scope and open problems |
-| [Implications](implications.html) | What follows, and what does not |
-| [Empirical](empirical.html) | Descriptive diagnostics |
-| [Literature](literature.html) | Alignment table of 120 study entries |
-| [History](history.html) | Edition history |
-| [Lean 4](results-lean.html) | 133 modules and their scope |
+| [Overview](index.html) | The book, the nine parts, the four laws, corrections |
+| [Nine parts](results.html) | Question, main results and limits of each part |
+| [Implications](implications.html) | What follows, and in which class of model |
+| [Empirical](empirical.html) | Descriptive diagnostics (Part 9) |
+| [Literature](literature.html) | Related work |
+| [Lean 4](results-lean.html) | About 76,000 lines of Lean 4 and their scope |
 | [How It Was Built](method.html) | Method and reproducibility |
-| [Reviews](reviews.html) | Review status and AI evaluations |
-| [1. Competition (Law III)](finding-1-competition.html) | Finding explainer |
-| [2. Invisibility (Theorem A)](finding-2-invisibility.html) | Finding explainer |
-| [3. Collapse (Law IV)](finding-3-collapse.html) | Finding explainer |
-| [4. Stealth and tails](finding-4-tails-and-stealth.html) | Finding explainer |
-| [5. Verification](finding-5-verification.html) | Finding explainer |
+| [Changes](history.html) | What changed, and corrections to v40.1 |
+| [Reviews](reviews.html) | Evaluations of editions v40.0 and v40.1 |
 
-Monograph: [v40.1 PDF, 769 pp.](the-price-of-being-right-v40.1.pdf)
+`the-price-of-being-right-v41.0.pdf` is the complete book. The nine parts are in `../monograph/parts/`.

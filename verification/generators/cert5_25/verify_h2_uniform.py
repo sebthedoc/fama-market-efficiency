@@ -22,6 +22,9 @@ over the entire continuum v in [0.18, 0.22] using strict outward-rounded mpmath.
      using rigorous Cauchy-strip trapezoidal mpmath.iv quadrature (eval_I_basis_iv).
      Every leaf is certified INFEAS_P, PROFIT_BELOW_B, INFEAS_SIG, or D_NEG (D_ub.b < 0).
 """
+import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
 import argparse
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -1451,6 +1454,9 @@ def main():
             print(f"  [{lo}, {hi}]  {reason}")
     else:
         print("\nSTATUS: CERTIFIED UNIFORM OPEN = 0 ACROSS ALL v IN " + f"[{args.v_lo}, {args.v_hi}]")
+    if all_open or not all_cert:
+        print("FAIL: undecided sub-intervals")
+        raise SystemExit(1)
     print("EXIT 0")
 
 

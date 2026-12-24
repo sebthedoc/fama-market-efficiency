@@ -1,0 +1,384 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\cQ}{}\renewcommand{\cQ}{\mathcal Q}
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\section[A common frontier]{Laws I, II and IV in one market: a common frontier}\label{ol:sec}
+
+\subsection{Two bounds with one middle term}
+
+Private information is worth something because the public is wrong. Using it moves the public estimate, and what the public
+learns is lost to the trader. In a common Gaussian market two bounds on learning, one from variance and one from entropy, have the same value. Together with
+solvency they determine exactly which errors a given trading capacity can finance. Let $V$ be the pricing error, $G\le V$ the part of it that is known to a trader who knows the value, or to all research taken
+together, $m$ the trading revenue, $X$ the mean square of the order rate, which we call effort, and let $c(V)^2/\sz^2$ be the rate at which order flow must remove variance to hold the error at $V$. Then
+\begin{equation}\label{ol:eq:law}
+ m^2\ \le\ c(V)^2\ \le\ G\,X .
+\end{equation}
+Without the middle term this is the Cauchy--Schwarz inequality, which we call the outer inequality. The middle term depends on the error alone. The left half says that revenue
+teaches the public. The right half says that with Gaussian news the public cannot be taught without effort, and the least effort is larger the smaller the error is. The halves are separate statements: with news that jumps the first holds and the second fails
+(Proposition~\ref{ol:prop:limits}(ii)).
+
+In this Gaussian market, with quadratic trading costs, \eqref{ol:eq:law} determines exactly which errors can be financed. If the informed side has total capacity $T$ and must pay
+bills $D$ per unit time, rent included, then
+\begin{equation}\label{ol:eq:one}
+ \bigl|\,c(V)-TG\,\bigr|\ \le\ \sqrt{TG\,(TG-2D)} ,
+\end{equation}
+for every profile whose long-run averages converge, and every $V$ with $s<V<V_0$ and $c(V)>0$ that satisfies \eqref{ol:eq:one} is attained (Theorem~\ref{ol:thm:frontier}). Here $s$ is the variance that research leaves, zero if traders know the value, and $V_0$ is the variance without trade. The square root is real only if $TG\ge2D$, which is Law~I in this market.
+The upper side bounds the error from below by solvency alone. This floor is weaker than that of Law~II, which has the further hypotheses \textup{(B1)} and \textup{(B2)} and follows from the right half. Choosing the best $T$ gives Law~IV for committed capacity.
+Along a path the error and the revenue satisfy a concave programme, and a linear equilibrium of a single trader that has a costate attains its maximum (Theorem~\ref{ol:thm:peak}). The residual share $\frac13$ of
+Law~III and the cubic $V_1^3=2kV_0^2$ of Law~IV are two cases.
+
+The three laws do not come from one principle in this way. Law~I uses the outer inequality, Law~IV the left half and the outer inequality, and Law~II the right half. What the frontier adds to them is the region $c(V)>TG$, where prices are more accurate than price-taking orders make them. There the right half shows
+what the extra accuracy costs. Three things do not follow (Section~\ref{ol:sec:limits}): that anyone enters, that at most one trader enters when the entry cost is no more than half of the monopoly profit, and every floor for capacity that is rented on demand.
+
+\subsection{Setting}
+
+The market is that of Definition~\ref{jt:def:market} (Part~3): $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW^\mu$, $a\ge0$, $\Sigma>0$, $dQ=x\,dt+\sz\,dW$, $x=\sum_{i\le N}x_i$,
+$p_t=\E[\mu_t\mid\cQ_t]$, $e=\mu-p$. There are two cases.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Known value.} Traders may know $\mu$. The public also sees $dD=\sqrt\rho\,\mu\,dt+dB^D$ with $\rho\ge0$. Put $s=0$.
+\item \emph{Research.} $\rho=0$, and the traders learn from research as in Definitions~\ref{jt:def:research} and~\ref{jt:def:info}. The conditional variance of
+$\mu$ given all research is constant and equal to $s\in(0,V_0)$, that is $\varsigma_0=s$ and $R=(\Sigma-2as)/s^2$.
+\end{enumerate}
+Here $V_0=\Sigma/(2a)$, or $\infty$ if $a=0$. In case (a) let the orders satisfy Assumption~\ref{ca:ass:two} on every horizon, given the initial public
+information. In case (b) they are adapted to research and past order flow, as in Definition~\ref{jt:def:profile}. A profile is regular if along some sequence of horizons $H\to\infty$ the averages over $[0,H]$ converge to finite limits
+\[
+ V=\av{e^2},\qquad m=\av{xe},\qquad X_i=\av{x_i^2},\qquad X=\av{x^2} .
+\]
+All long-run statements are about these limits. Put
+\[
+ G=V-s,\qquad c(V)=\sz\sqrt{\Sigma-2aV-\rho V^2},\qquad w(\kappa,a,\Sigma)=\frac{\Sigma}{a+\sqrt{a^2+\kappa\Sigma}} .
+\]
+No strategy is assumed linear, and no conditional law is assumed Gaussian.
+
+\begin{theorem}[two bounds with one middle term]\label{ol:thm:chain}
+Every regular profile satisfies $\Sigma-2aV-\rho V^2\ge0$, $G>0$ and \eqref{ol:eq:law}. The right half holds with the lower limit of the averages of $(x-\E[x\mid\cQ])^2$ in place of $X$.
+Both halves are equalities for the profile $x=\beta\,\E[e\mid\text{research},Q]$ with $\beta=c(V)/G$, $s<V<V_0$ and $c(V)>0$, from every Gaussian start.
+\end{theorem}
+
+\paragraph{Remark (in words).}
+To hold the error at $V$ the public must learn as fast as the news arrives, and $c(V)^2/\sz^2$ is the part of this learning that order flow has to supply. The left half says that revenue is paid for in learning: whoever earns $m$ teaches the
+public at least $m^2/\sz^2$. The right half says that learning is paid for in orders: with noise in the flow, the public cannot be taught at this rate by orders with a mean square below $c(V)^2/G$. A trader whose orders are proportional to the error that is known wastes nothing on either
+side, and both halves are then equalities. The theorem concerns long-run averages for one asset with Gaussian news. It says nothing about who trades, and nothing about costs.
+
+\begin{proof}
+\emph{Left half.} Let $c_t=\E[x_te_t\mid\cQ_t]$ and $v_t=\E[e_t^2\mid\cQ_t]$. The filtering theorem of Fujisaki, Kallianpur and Kunita, used as in the proof of
+Lemma~\ref{jt:lem:cap} but with two observation channels, gives $dp=-ap\,dt+\sz^{-1}c_t\,dI+\sqrt\rho\,v_t\,dI^D$ with independent innovations $I$ and
+$I^D$. Subtract the second moments of $p$ from those of $\mu$:
+\begin{equation}\label{ol:eq:account}
+ \frac{d}{dt}\E e_t^2=\Sigma-2a\,\E e_t^2-\rho\,\E v_t^2-\sz^{-2}\,\E c_t^2 .
+\end{equation}
+Average over $[0,H]$ and let $H\to\infty$. The end term $-\E e_H^2/H$ has the favourable sign. Since $\av{v^2}\ge V^2$ and $\av{c^2}\ge\av c^2=m^2$, we get
+$m^2\le\sz^2(\Sigma-2aV-\rho V^2)$.
+
+\emph{Right half, case (a).} This is the limit statement of Theorem~\ref{ca:thm:ent}:
+$V\av{(x-\E[x\mid\cQ])^2}\ge\sz^2(\Sigma-2aV-\rho V^2)$, and $X$ is not smaller than the average on the left. If $\cQ_0$ is not trivial, apply
+\eqref{ca:eq:ent} given $\cQ_0$ and take expectations. The first term on the right of \eqref{ca:eq:ent} equals $(\Sigma+2a\varepsilon)/(\bar V_H+\varepsilon)-2a$,
+which is convex in $\bar V_H$, and the logarithm is concave in $V_{\rm in}$, so Jensen's inequality gives the same bound for the averages.
+
+\emph{Right half, case (b).} Let $\hat\mu$ be the conditional mean of $\mu$ given all research. By the Kalman--Bucy filter
+$d\hat\mu=-a\hat\mu\,dt+\sqrt{\Sigma-2as}\,d\hat W$, where $\hat W$ is a Brownian motion in the research filtration and
+independent of $W$. As $W$ is independent of $\mu$ and of research and orders use only research and past flow, $\mu-\hat\mu$ is independent
+of $\cQ$ given research, so $p_t=\E[\hat\mu_t\mid\cQ_t]$ and the error of the public about $\hat\mu$ has mean square $\E e_t^2-s$, with average $G$. Theorem~\ref{ca:thm:ent}, applied
+to $\hat\mu$ with the diffusion rate $\Sigma-2as$ and with research as the private signals, gives
+\[
+ G\,\av{(x-\E[x\mid\cQ])^2}\ge\sz^2\bigl(\Sigma-2as-2aG\bigr)=\sz^2(\Sigma-2aV) .
+\]
+
+\emph{$G>0$.} If $G=0$, the right side of Theorem~\ref{ca:thm:ent} is $+\infty$, because $\Sigma-2as>0$, and $X<\infty$ is violated.
+
+\emph{Equality.} With $x=\beta\hat e$, $\hat e=\hat\mu-p$, and a Gaussian start, the variance $g_t$ of $\hat e$ solves $g'=\Sigma-2as-2ag-\rho g^2-\sz^{-2}\beta^2g^2$ with $\rho s=0$. It converges to the only positive root, which is $G$, because
+$\sz^{-2}\beta^2G^2=\Sigma-2aV-\rho V^2$. Then $m=\beta G=c(V)$ and $X=\beta^2G=c(V)^2/G$.
+\end{proof}
+
+Both halves are balances of the public filter. The left one counts variance and the right one counts entropy. The left half is the revenue bound
+behind Theorem~\ref{la:thm:univ} (Part~4), and the right half is Law~II in the form of Theorem~\ref{ca:thm:ent}. What is
+new relative to those sections is that the two bounds have the same middle term, so that together they give an exact frontier.
+
+\subsection{The exact frontier}
+
+Insider $i$ holds a constant capacity $T_i>0$ and pays $x_i^2/(2T_i)$ per unit time. Let $T=\sum_iT_i$ and let $D\ge0$ be all other bills per unit time: rent $kT$, research, entry,
+verification. The profile is solvent if $m-\sum_iX_i/(2T_i)\ge D$.
+
+Frontiers between price informativeness and the losses of noise traders are known for one-period insider trading with penalties \citep{carrecollindufresnegabriel2022}, and quadratic penalties have been treated in continuous time \citep{cetin2025}. We are not aware of an earlier description of the pricing errors that a given trading capacity can finance.
+
+\begin{theorem}[one inequality]\label{ol:thm:frontier}
+\begin{enumerate}[label=(\roman*)]
+\item Every solvent regular profile satisfies
+\begin{equation}\label{ol:eq:gamma}
+ D\ \le\ c(V)-\frac{c(V)^2}{2TG}\ =\ \frac{TG}2-\frac{\bigl(c(V)-TG\bigr)^2}{2TG},
+\end{equation}
+which is the same as $TG\ge2D$ together with \eqref{ol:eq:one}.
+\item Conversely, let $s<V<V_0$, $c(V)>0$, $T>0$ and $D\ge0$ satisfy \eqref{ol:eq:gamma}. For every $N$ and every division of $T$ there is a regular
+solvent profile with error $V$, capacity $T$ and bills $D$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Remark (in words).}
+At the error $V$ the most that can be earned is $c(V)$, and earning it costs $c(V)^2/(2TG)$ in execution. What is left is the most that can go to bills. It is largest, $TG/2$, when $c(V)=TG$, and it falls with the distance between the two. A price that is
+too wrong brings in too little revenue; a price that is too accurate takes too many orders to maintain. The errors that can be financed are therefore those for which $c(V)$ is close enough to $TG$, and every one of them occurs in some solvent market. The theorem does not
+say which of them a market reaches: the profiles in (ii) are solvent, and they need not be equilibria.
+
+\begin{proof}
+(i) By the Cauchy--Schwarz inequality $\sum_ix_i^2/T_i\ge x^2/T$. So solvency and \eqref{ol:eq:law} give
+\[
+ D\le m-\frac X{2T}\le c(V)-\frac{c(V)^2}{2TG} .
+\]
+Complete the square, and solve the quadratic inequality for $c(V)$. (ii) Take the profile of Theorem~\ref{ol:thm:chain} and $x_i=(T_i/T)x$. It has
+$m-\sum_iX_i/(2T_i)=c-c^2/(2TG)$.
+\end{proof}
+
+The errors with $c(V)=0$, that is $V=V_0$ or $V=w(\rho,a,\Sigma)$, satisfy \eqref{ol:eq:gamma} for $D=0$ and are attained without trade.
+
+If $c(V)\le TG$, the left half and the outer inequality already give \eqref{ol:eq:gamma}, since $m-m^2/(2TG)$ increases up to $m=TG$. If $c(V)>TG$, which for $s=0$ means $V<w(\rho+T^2/\sz^2,a,\Sigma)$, they give only $TG/2$, with $m=TG$. The right half excludes this: to hold the error at $V$ the effort must be at least $c(V)^2/G$, whatever the traders earn.
+
+\begin{corollary}[Law I in this market, Laws II and IV]\label{ol:cor:laws}
+Let a regular profile be solvent with bills $D$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Law I in this market.} $T\,G\ge2D$. Equality holds only if $c(V)=TG$, and the slack is at least $(c(V)-TG)^2/(TG)$.
+\item \emph{A floor from solvency alone, and Law II.} In case \textup{(a)} put $b=2D/(TV)\in[0,1]$. Then
+\begin{equation}\label{ol:eq:II}
+ V\ \ge\ w\Bigl(\rho+\bigl(1+\sqrt{1-b}\,\bigr)^2\frac{T^2}{\sz^2},\,a,\,\Sigma\Bigr) .
+\end{equation}
+This is the upper side of \eqref{ol:eq:one}; as $b$ depends on $V$, it is implicit, and the explicit consequence has the factor $4$. If, with or without solvency, $\av{(x-\E[x\mid\cQ])^2}\le\bar Q\,V$, which is what \textup{(B1)} and \textup{(B2)} give, then $V\ge w(\rho+\bar Q/\sz^2,a,\Sigma)$. This is Law~II for one asset.
+\item \emph{Law IV.} If the bills are $D=kT+F$ with $k>0$ and $F\ge0$, then $V-s\ge2k$ and
+\[
+ F\le c(V)\Bigl(1-\sqrt{\frac{2k}{V-s}}\Bigr) .
+\]
+For $s=\rho=0$ this is Theorem~CAP. For any other way of paying for capacity, $F\le c(V)$ remains. This part does not use the right half.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) is \eqref{ol:eq:gamma}. (ii) The upper side of \eqref{ol:eq:one} reads $c(V)\le(1+\sqrt{1-b})TV$. Square it: with $\kappa$ the first argument in \eqref{ol:eq:II},
+$\kappa V^2+2aV\ge\Sigma$, and $w$ is the positive root. The second claim is the right half of \eqref{ol:eq:law}, $c(V)^2\le\bar QV^2$, solved in the same way. (iii)
+By the outer inequality and the choice of $T$, $m^2/(2TG)+kT\ge m\sqrt{2k/G}$, with equality at $T=m/\sqrt{2kG}$. So $F\le m(1-\sqrt{2k/G})$. Here $m>0$, since otherwise the surplus is at most $-kT<0$, and $F\ge0$ gives $G\ge2k$. Use $m\le c(V)$. The last claim is $F\le m\le c(V)$.
+\end{proof}
+
+\begin{remark}[constants]\label{ol:rem:const}
+In (i) the constant is that of Theorem~M, with capacity in the role of risk tolerance and with $G$ in the role of the forecast improvement, as in Theorem~\ref{jt:thm:joint}. In
+(ii) the second claim is the noise term of Theorem~MU for $d=1$ with the same constant. The first claim has solvency in place of (B1) and (B2). For $b<1$ it is weaker than the floor with $\bar Q=T^2$. Its factor
+$(1+\sqrt{1-b})^2$ falls from $4$, when there are no bills, to $1$, when Law~I binds. The factor $4$ is sharp: for $D=0$ the profile $x=2T e$ has zero
+surplus and $V=w(\rho+4T^2/\sz^2,a,\Sigma)$. In (iii) the constants are those of Theorem~CAP: the floor $2k$, the cubic $V_1^3=2kV_0^2$ and the
+threshold $F_c$. With $D=kT+Nf+\chi R$ part (iii) is \eqref{jt:eq:J}. We assume that the research error equals $s$ from the start. Part (iii) needs only the left half and the outer inequality, which by Lemma~\ref{jt:lem:info} hold with $G=V-s$ for every initial research error; this gives the joint floor of Theorem~\ref{jt:thm:joint}.
+For free $T$ the exact set of errors is already in Theorem~CAP and Theorem~\ref{jt:thm:joint}, and the slack in (i), at the best capacity, is in the rigidity remark after Theorem~CAP. The frontier at given $T$, its region $c(V)>TG$ and the factor $(1+\sqrt{1-b})^2$ are added here.
+\end{remark}
+
+\begin{corollary}[Law I and the floor from solvency]\label{ol:cor:meet}
+Let $s=0$ and let $T$ be given.
+\begin{enumerate}[label=(\roman*)]
+\item There are bills $D$ and a solvent profile with error $V$ for which Law~I holds with equality if and only if $V=w(\rho+T^2/\sz^2,a,\Sigma)$. This is the floor of Law~II with $\bar Q=T^2$, for price-taking demand.
+\item Let $D>0$ be given, and suppose that solvent profiles exist. Their least error is strictly larger than $w(\rho+4T^2/\sz^2,a,\Sigma)$. It is also strictly larger than $2D/T$, unless
+$2D/T=w(\rho+T^2/\sz^2,a,\Sigma)$.
+\end{enumerate}
+\end{corollary}
+
+\paragraph{Remark (in words).}
+This is about Corollaries~\ref{ol:cor:laws} and~\ref{ol:cor:meet}. Three laws can be read off the exact set. The condition that the range is not empty is Law I in this market. Its upper side gives a floor for the error from solvency alone, which is weaker than the floor of Law II, because traders who only cover their bills may trade up to twice as hard as price takers. With the best capacity at a given rent it gives Law IV. For a given capacity the bound of Law I is reached at exactly one error, the one that price-taking traders produce. For given positive bills the least error is larger than the floor from solvency, and it equals the bound of Law I only in that one case. Nothing here says that anyone enters.
+
+\begin{proof}
+(i) Equality in Law~I forces $c(V)=TV$, whose root is the stated $w$. Conversely take $D=TV/2$ in Theorem~\ref{ol:thm:frontier}(ii). (ii) The least error is attained, because \eqref{ol:eq:gamma} is a closed
+condition, $V\ge2D/T>0$, and $c(V)=0$ is excluded by $D>0$. At this error $b>0$ in \eqref{ol:eq:II}, which gives the first claim. If it equals $2D/T$, Law~I is an equality, and (i) applies.
+\end{proof}
+
+This concerns solvency alone. Under \textup{(B1)} and \textup{(B2)} with $\bar Q=T^2$ put $w=w(\rho+T^2/\sz^2,a,\Sigma)$. The profile $x=Te$ has error $w$ and surplus $\frac12Tw$ before bills. So for every $D\le\frac12Tw$ the larger of the floors of Laws~I and~II, which is $w$, is attained.
+
+\subsection{Along a path: the peak is the single trader}
+
+Let now $\rho=s=0$ and let the market end at an independent exponential time with rate $\nu\ge0$. The capacity path $T_t>0$ is deterministic and bounded on bounded intervals; $T_t=\infty$ means that trading costs nothing.
+Write $V_t=\E e_t^2$, $m_t=\E[x_te_t]$, $V_0^\ast=\E e_0^2$ for the initial error, and
+\[
+ J_H=\int_0^He^{-\nu t}\Bigl(m_t-\frac{m_t^2}{2T_tV_t}\Bigr)dt .
+\]
+By \eqref{ol:eq:account} and $\E c_t^2\ge m_t^2$, and by $m_t^2\le V_t\E x_t^2$, every profile of any number of traders with total capacity $T_t$ has surplus before
+bills at most $J_H$ on $[0,H]$, for a pair with
+\begin{equation}\label{ol:eq:constraint}
+ V_t'+2aV_t+\sz^{-2}m_t^2\le\Sigma .
+\end{equation}
+The constraint is convex in $(V,m)$, and the integrand is concave, because $m^2/V$ is convex. The surplus along a path is thus bounded by the value of a concave programme. The bound is attained if the costate below exists.
+
+A linear equilibrium of a single trader consists of deterministic, locally bounded $\beta_t,\lambda_t\ge0$ with these properties. The price follows $dp=-ap\,dt+\lambda_t\,dQ$ and is the
+conditional mean when $x=\beta_te$, so that $\lambda_t=\beta_tV_t/\sz^2$ and $V_t'=\Sigma-2aV_t-\beta_t^2V_t^2/\sz^2$. And $x=\beta_te$ maximises the trader's
+payoff against this price rule among all adapted strategies with $\E\int_0^Hx^2<\infty$, with the payoff
+$\liminf_H\E\int_0^He^{-\nu t}(xe-x^2/(2T_t))\,dt$, or its mean per unit time if $\nu=0$.
+
+\begin{theorem}[the peak]\label{ol:thm:peak}
+Let $\beta,\lambda,V$ satisfy the filtering conditions above, without the assumption that $\beta e$ is a best reply, and suppose there is a solution $\omega_t\ge0$ of
+\begin{equation}\label{ol:eq:costate}
+ \omega'=(\nu+2a)\,\omega-\frac{\beta^2}T,\qquad \beta=T(1-\lambda\omega),
+\end{equation}
+where for $T=\infty$ this reads $\omega'=(\nu+2a)\omega$, $\lambda\omega=1$. Suppose $e^{-\nu H}\omega_HV_H\to0$; if $\nu=0$ it is enough that $\omega_HV_H/H\to0$ and that the averages converge.
+\begin{enumerate}[label=(\roman*)]
+\item $x=\beta e$ is a best reply, so $(\beta,\lambda,V)$ is a linear equilibrium.
+\item No profile, with any number of traders of total capacity $T_t$, any strategies and the same $\E e_0^2$, has a larger total surplus before bills; for $\nu=0$ this is the upper limit of the mean surplus per unit time.
+\item If $\nu>0$, $\omega>0$ and the total surplus is finite, every profile with the same total surplus has the same error path $V_t$ and the same revenue path $m_t$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Under the rule, $de=(-ae-\lambda x)\,dt+\sqrt\Sigma\,dW^\mu-\lambda\sz\,dW$. Apply It\^o's formula to $\frac12e^{-\nu t}\omega e^2$ and use \eqref{ol:eq:costate} in the form
+$\omega'=(\nu+2a)\omega-T(1-\lambda\omega)^2$:
+\[
+ \begin{aligned}
+ \E\int_0^He^{-\nu t}\Bigl(xe-\frac{x^2}{2T}\Bigr)dt={}&\frac{\omega_0\E e_0^2}2+\int_0^H\frac{e^{-\nu t}\omega}2(\Sigma+\lambda^2\sz^2)\,dt\\
+ &-\E\int_0^He^{-\nu t}\frac{(x-\beta e)^2}{2T}dt-\frac{e^{-\nu H}\omega_H\E e_H^2}2 .
+ \end{aligned}
+\]
+(Localise, and use that $\E\sup_{t\le H}e_t^2<\infty$.) The last two terms are nonpositive for every strategy and vanish in the limit for $x=\beta e$. For $T=\infty$ the term with the square is absent.
+
+(ii) Let $(\hat V,\hat m)$ satisfy \eqref{ol:eq:constraint} with $\hat V_0=V_0^\ast$, and $\Delta=\hat V-V$. With $m=\beta V$, the derivatives of $m-m^2/(2TV)$ are
+$1-\beta/T=\lambda\omega$ in $m$ and $\beta^2/(2T)$ in $V$. By concavity
+\[
+ \Bigl(\hat m-\frac{\hat m^2}{2T\hat V}\Bigr)-\Bigl(m-\frac{m^2}{2TV}\Bigr)\le\lambda\omega(\hat m-m)+\frac{\beta^2}{2T}\Delta .
+\]
+Let $\varsigma_t=\Sigma-\hat V'-2a\hat V-\sz^{-2}\hat m^2\ge0$ be the slack in \eqref{ol:eq:constraint}, which is an equality for $(V,m)$. Since $m/\sz^2=\lambda$,
+$2\lambda(\hat m-m)=-\Delta'-2a\Delta-\sz^{-2}(\hat m-m)^2-\varsigma$. Insert this, integrate by parts and use \eqref{ol:eq:costate}:
+\[
+ \hat J_H-J_H\le\frac12\int_0^He^{-\nu t}\Delta\Bigl(\omega'-(\nu+2a)\omega+\frac{\beta^2}T\Bigr)dt-\frac12e^{-\nu H}\omega_H\Delta_H-R_H
+ \le\frac12e^{-\nu H}\omega_HV_H-R_H,
+\]
+with $R_H=\int_0^He^{-\nu t}\frac{\omega}{2}\bigl(\sz^{-2}(\hat m-m)^2+\varsigma\bigr)dt\ge0$, because $\Delta\ge-V$. Let $H\to\infty$. The equilibrium attains $J_H$, since for it $\E x^2=m^2/V$.
+
+(iii) Equality forces $R_\infty=0$, so $\hat m=m$ and $\varsigma=0$ almost everywhere. Both paths then solve the same linear equation from the same initial value.
+\end{proof}
+
+The multiplier $\omega_t/2$ of the news constraint is the value to the trader of one unit of error. In this programme it is the shadow price that a planner who maximises the total surplus would use.
+Hence a single trader in such an equilibrium, who takes the price rule as given, does what the planner would do. The theorem verifies a costate that is given. We do not show that every linear equilibrium has one.
+
+\begin{corollary}[Law III and Law IV at the peak]\label{ol:cor:peak}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{One lot.} Let $\Sigma=a=0$, $\nu>0$, $T=\infty$ and $\E e_0^2=\Sigma_0$. Then $\lambda_t=\sqrt{2\nu\Sigma_0}\,e^{-\nu t}/\sz$, $V_t=\Sigma_0e^{-2\nu t}$, the largest total profit is
+$G_{\max}=\sz\sqrt{\Sigma_0/(2\nu)}$, and the mean error at the announcement is
+\[
+ \nu\int_0^\infty e^{-\nu t}V_t\,dt=\tfrac13\Sigma_0 .
+\]
+\item \emph{Rented capacity.} Let $\nu=0$, $a>0$, $\Sigma>4ak$ and let capacity be constant and rented at the rate $k$. The largest surplus is attained at the single error $V_1$ with $V_1^3=2kV_0^2$ and equals $F_c$.
+\end{enumerate}
+\end{corollary}
+
+\paragraph{Remark (in words).}
+This is about Theorem~\ref{ol:thm:peak} and Corollary~\ref{ol:cor:peak}. Follow the error over time and ask for the largest total surplus that any group of traders could earn. This is a maximum problem with a concave objective, so a price for one unit of error, if it can be found, proves that a path is best. For a linear equilibrium of a single trader with such a price, the trader's own best reply is also the best that any group could do. Two cases are solved. With one fact and free trading one third of the initial variance is left on average at the announcement. With moving news and rented capacity the error is the cube-root value \(V_1\). The theorem checks a given price of error. It does not show that one always exists.
+
+\begin{proof}
+(i) $\omega=1/\lambda$ solves \eqref{ol:eq:costate}, $V'=-\lambda^2\sz^2$ and $e^{-\nu t}\omega_tV_t$ is a constant times $e^{-2\nu t}$. (Theorem~\ref{ol:thm:peak} does not use $\Sigma>0$.) The profit is
+$\int e^{-\nu t}\lambda_t\sz^2dt=G_{\max}$. This part is Theorem~\ref{fl:thm:E}(E2), obtained here as a case of Theorem~\ref{ol:thm:peak}.
+(ii) By Corollary~\ref{ol:cor:laws}(iii) the surplus is at most $\Phi(V)=\sz\sqrt{\Sigma-2aV}\,(1-\sqrt{2k/V})$, with equality for a suitable $T$. $\Phi'(V)=0$ is
+$\sqrt{2k}\,\Sigma=2aV^{3/2}$, which has one root. The path theorem gives the same equation: at constant $T$ the stationary costate is $\omega=\beta^2/(2aT)$, and with $\lambda\omega=1-\beta/T$, $\beta=c(V)/V$ and the best capacity, for which $\beta/T=\sqrt{2k/V}$, it reads
+$\sqrt{2k/V}\,\Sigma/(2aV)=1$.
+\end{proof}
+
+Between the two lies the market with news, rented capacity and a deadline. If it starts at its stationary error, \eqref{ol:eq:costate} with constant coefficients and $\beta/T=\sqrt{2k/V}$, the
+best constant capacity, gives $2k(\Sigma+\nu V)^2=(\nu+2a)^2V^3$. This is \eqref{jbs:eq:gaplimit} with $N=1$ and $s=0$. It is a first-order condition in $T$ and not a proved maximum: the surplus after rent is not jointly concave in the path and the capacity, and Theorem~\ref{ol:thm:peak} takes the capacity path as given.
+
+\subsection{The lot in batches: a sharp ceiling and the number of insiders}
+
+In batches \eqref{ol:eq:law} is replaced by the batch inequality of Lemma~\ref{fl:lem:batch}. As the auctions become frequent, its first bound tends to the left half of \eqref{ol:eq:law}, and its second to the outer inequality. The results on the number of insiders rest on it.
+
+Consider the lot of Section~\ref{sec:law3-model}, with a value of any law with variance $\Sigma_0$, noise variance $\sigma^2\Delta$ per auction, and $q=e^{-\nu\Delta}$.
+
+\begin{proposition}[the sole insider's profit is the ceiling]\label{ol:prop:lot}
+Let the noise be independent of the value and of what traders know from outside the market, taken together. Let any number of traders use any square-integrable orders that depend on this knowledge and on past auctions only, with absolutely summable gains, whether entry is observed or
+not. Their total expected profit is at most $\pi_1(\Delta)$, the profit of the sole insider in Theorem~U. Hence, if every trader who enters recovers a cost $k$ in expectation, the expected number of entrants is
+at most $\pi_1(\Delta)/k$, and the probability of two or more is at most $\pi_1(\Delta)/(2k)$. If the number is deterministic and $k>\frac12\pi_1(\Delta)$, it is at most one. A profile with total profit $\pi_1(\Delta)$ has the error path of the sole insider.
+\end{proposition}
+
+\paragraph{Remark (in words).}
+In a sequence of auctions about one fact, no group of traders can earn more in total than a single insider earns when the fact is Gaussian with the same variance. The reason is that one auction yields a profit that is limited by how much the error falls in it, and the best way to spread the fall over time is the one the single insider uses. If each entrant must recover a cost of more than half of that profit, and the number of entrants is not random, at most one enters. This holds for every law of the fact with finite variance and every strategy that does not foresee the noise. It does not say that one trader does enter.
+
+\begin{proof}
+Let $S_t=\E(v-p_t)^2$, $r_t=S_t/S_{t-1}$. By Lemma~\ref{fl:lem:batch} with $h_t=S_{t-1}-S_t$ the profit in auction $t$ is at most $\sigma\sqrt{\Delta\,r_t(1-r_t)S_{t-1}}$. Let $r=r_1^*(q)$, the root of $2r-1=qr^{3/2}$, and
+$\mathsf W=\sqrt{r(1-r)}/(1-q\sqrt r)$. We claim that
+\begin{equation}\label{ol:eq:bell}
+ \sqrt{y(1-y)}+q\mathsf W\sqrt y\le\mathsf W\qquad(0\le y\le1).
+\end{equation}
+With $y=\sin^2\phi$ the left side has the derivative $2\cos^2\phi+q\mathsf W\cos\phi-1$, which decreases strictly on $(0,\frac\pi2)$ from a positive to a negative value. So the maximum is at the one zero, where $2y-1=q\mathsf W\sqrt{1-y}$. At $y=r$
+this holds, because $q\mathsf W\sqrt{1-r}=q\sqrt r(1-r)/(1-q\sqrt r)$ and
+\[
+ (2r-1)(1-q\sqrt r)=q\sqrt r(1-r)\iff2r-1=qr^{3/2} .
+\]
+The value there is $\mathsf W$ by definition. Multiply \eqref{ol:eq:bell} at $y=r_t$ by $\sqrt{S_{t-1}}$: the profit in auction $t$ is at most $\sigma\sqrt\Delta\,\mathsf W(\sqrt{S_{t-1}}-q\sqrt{S_t})$. Multiply by
+$q^t$ and sum; the total is at most $q\,\sigma\sqrt{\Sigma_0\Delta}\,\mathsf W=\pi_1(\Delta)$. Equality forces $r_t=r$ in every auction, because the maximiser in \eqref{ol:eq:bell} is unique. The statement on two or more entrants is Markov's inequality.
+\end{proof}
+
+This is smaller than the ceiling $G_\Delta$ of Lemma~M and than the one in Theorem~\ref{fl:thm:E}(E3), and it is attained, for a Gaussian value. It bounds the number of entrants from above only. That one trader does enter needs a condition on entry, as in (P5) of Section~\ref{ol:sec:princ}, and with random entry two may enter.
+
+The next statement is an explicit form of the envelope in Theorem~\ref{fl:thm:E}, which gives the exact set of errors for each profit level.
+
+\begin{proposition}[one third near the top, explicit]\label{ol:prop:third}
+In the lot in continuous time let a profile, with any number of traders and any strategies, have total expected profit at least $zG_{\max}$, $0<z\le1$. Then the mean error at the announcement
+$\bar V=\nu\int_0^\infty e^{-\nu t}V_t\,dt$ satisfies
+\[
+ \Bigl|\frac{\bar V}{\Sigma_0}-\frac13\Bigr|\le\frac{\sqrt2}3\,z\sqrt{1-z^2}+\frac23(1-z^2)\qquad\text{if }z\ge\tfrac1{\sqrt2}.
+\]
+\end{proposition}
+
+\paragraph{Remark (in words).}
+Suppose that trading on one fact earns nearly the largest possible profit. Then the average error at the announcement is close to one third of the initial variance, and the proposition says how close. The reason is geometric: profit measures how well the path of learning lines up with one particular path, and a path that is nearly aligned has nearly the same average error. The bound holds for any number of traders and any strategies, provided that the profit is at least about 71 per cent of the maximum. For smaller profits it says nothing, and the exact set of errors is the envelope in Theorem~\ref{fl:thm:E} (Part~3).
+
+\begin{proof}
+By \eqref{ol:eq:account} $V'=-u^2$ with $u_t=\sz^{-1}(\E c_t^2)^{1/2}$, so $\int u^2\le\Sigma_0$, $\bar V=\Sigma_0-\int e^{-\nu t}u^2dt$, and the profit is at most
+$\sz\int e^{-\nu t}u\,dt$. Let $\varphi=\sqrt{2\nu}\,e^{-\nu t}$, a unit vector in $L^2(0,\infty)$, and write $u=\sqrt{\Sigma_0}(z'\varphi+\zeta)$ with $\zeta\perp\varphi$. Then $z\le z'\le1$ and
+$\|\zeta\|^2\le1-z'^2$. Since $\int e^{-\nu t}\varphi^2=\frac23$ and the part of $e^{-\nu t}\varphi$ orthogonal to $\varphi$ has norm $(\frac12-\frac49)^{1/2}=\frac1{3\sqrt2}$,
+\[
+ \frac{\bar V}{\Sigma_0}-\frac13=\frac23(1-z'^2)-2z'\!\int e^{-\nu t}\varphi\zeta\,dt-\int e^{-\nu t}\zeta^2dt .
+\]
+The middle term is at most $\frac{\sqrt2}3z'\sqrt{1-z'^2}$ in modulus, and the other two together lie between $-\frac13(1-z'^2)$ and $\frac23(1-z'^2)$. The bound decreases in $z'$ for $z'\ge1/\sqrt2$.
+\end{proof}
+
+So the share one third is not only an equilibrium outcome. It is the point at which the set of errors that can finance the cost $k=zG_{\max}$ closes as $z\uparrow1$, as $V_1$ is for $F\uparrow F_c$ in Law~IV. The constant is sharp in this limit: on the envelope $z=1-\frac94\delta^2+O(\delta^3)$ with $\delta=|\bar V/\Sigma_0-\frac13|$, and the bound is then $\delta$ to leading order.
+
+\subsection{What does not follow}\label{ol:sec:limits}
+
+\begin{proposition}[what the two bounds do not give]\label{ol:prop:limits}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Competition.} For $\pi_2(\Delta)<k\le\frac12\pi_1(\Delta)$, two traders who each send half of the sole insider's order both recover $k$. So the count one of Law~III does not follow from solvency there. The upper bound needs that two insiders
+compete. For no $k$ does solvency imply that anyone enters. In the lot in continuous time, for every $\bar V\in(0,\Sigma_0)$ there is a profile with positive profit and mean error $\bar V$, so solvency at a small cost does not give the value $\frac13$ either.
+\item \emph{Gaussian news.} Let $\mu$ be the stationary chain with values $\pm1$ and switching rate $a/2$, so that $\Sigma=2a$, and let $x=T(\mu-p)$. The left half of \eqref{ol:eq:law}
+holds. As $T\to\infty$, $V=O(T^{-2}\ln T)$, so $VX=O(T^{-2}\ln^2T)$ while $c(V)^2\to\sz^2\Sigma$. The right half fails, and so does the floor $w(T^2/\sz^2,a,\Sigma)\sim\sz\sqrt\Sigma/T$ of Law~II.
+\item \emph{Capacity on demand.} Let $a>0$ and $2k<V_0$. If the charge is $\sqrt{2k}\,|x|$, solvency at $F$ does not imply $V\ge\phi(F)$ for any $\phi$ with $\phi(0+)>0$ (Theorem~\ref{gf:thm:zero}). Hence no floor as in Corollary~\ref{ol:cor:laws}(iii) holds.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Remark (in words).}
+Three things do not follow from the two limits on learning. They do not make one insider the only one when the entry cost is at most half of the monopoly profit, because two who share the order of one can both recover it. They need Gaussian news for the second limit: if the value jumps between two levels, a small error can be kept with far less effort. And if capacity is rented at the moment of use, there is no floor of the size of the rent. The examples are rules of trade that cover their costs. They are not shown to be equilibria.
+
+\begin{proof}
+(i) The market sees the same total order, so the price rule and the total profit $\pi_1(\Delta)$ are those of the sole insider. For the second claim take $u^2$ proportional to $e^{-\gamma t}$, with total $\Sigma_0$: $\bar V=\Sigma_0\nu/(\nu+\gamma)$ takes every value
+in $(0,\Sigma_0)$ as $\gamma$ runs through $(0,\infty)$, and a Gaussian linear profile realises this path with profit $\sz\int e^{-\nu t}u\,dt>0$. (ii) $e^{at}\mu_t$ is a martingale and $\mu$ has news of variance rate
+$\Sigma=2a$, so the proof of the left half applies. The public sees $T\mu\,dt+\sz\,dW$ up to a known drift. Estimate $\mu_t$ by the sign of the increment over the last $\tau=4\sz^2T^{-2}\ln T$ time units. A switch in the window has probability at most $a\tau/2$. Without a
+switch the sign is wrong with probability at most $\frac12e^{-T^2\tau/(2\sz^2)}=\frac12T^{-2}$. An error costs $4$, so $V\le(8a\sz^2\ln T+2)T^{-2}$, and $X=T^2V$. (iii) is the cited theorem, part (iii).
+\end{proof}
+
+In case (ii) Law~I and the bounds of Law~IV survive with their constants, because $m^2\le GX$ and the left half do. Only the statements that use the right half are lost: the noise floor and the exactness of Theorem~\ref{ol:thm:frontier}.
+
+\begin{remark}[Law I outside this market]\label{ol:rem:I}
+Theorem~M concerns any payoff, holds date by date and given public information, and does not mention order flow. It is not a consequence of \eqref{ol:eq:law}. It allows a random risk tolerance and private reports, while $T$ here is a constant trading capacity. The constant is the same because both proofs complete the same square, in the form
+$\theta z-\theta^2/(2\tau)\le\tau z^2/2$. What Corollary~\ref{ol:cor:laws}(i) adds is the exact slack when the payoff is earned in this market. The hypothesis of instrumental value becomes a fact here, because the
+trader's gain is given and nothing is hedged. For several assets the vector form of Law~II stands on its own; the two halves are proved here for one asset.
+\end{remark}
+
+\begin{center}\small
+\begin{tabular}{p{0.24\linewidth}p{0.33\linewidth}p{0.33\linewidth}}
+\hline
+Law & What is used & Result\\
+\hline
+I, in this market & outer inequality; right half for the slack & exact constant\\
+II, response bound & right half, (B1), (B2) & constant of Theorem~MU, one asset\\
+Floor from solvency alone & right half, solvency & $4T^2$ for $T^2$, sharp without bills\\
+III, share $\frac13$ & left half and outer inequality along a path, maximal profit & exact, for one trader\\
+III, at most one entrant & batch inequality & deterministic count, $k>\frac12\pi_1$\\
+III, exactly one entrant & & needs entry, and competition if $k\le\frac12\pi_1$\\
+IV, committed & left half and outer inequality, best $T$ & exact constants\\
+IV, any contract & left half & $F\le c(V)$\\
+IV, on demand & & no floor follows from \eqref{ol:eq:law}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Status}
+
+All statements are proved, given Theorem~\ref{ca:thm:ent}, Lemma~\ref{jt:lem:cap}, Lemma~\ref{fl:lem:batch}, Theorem~\ref{fl:thm:E} for the last remark on Proposition~\ref{ol:prop:third}, Theorem~U and Theorem~\ref{gf:thm:zero}. Theorem~\ref{ol:thm:peak} verifies a given solution of
+\eqref{ol:eq:costate}; it does not prove that one exists for every capacity path, and it is a statement about linear equilibria. All averages are long-run averages, and at a finite horizon \eqref{ol:eq:law} can fail by the change of the error over the window. With a deadline and news the right half has not been put in a discounted form, and Theorem~\ref{ol:thm:peak} does not
+need it. The left half and the right half are known separately, from the sections cited here and in part from the literature cited there. A targeted literature search covered the combined statement of Theorem~\ref{ol:thm:frontier}. No separate search was made for Theorem~\ref{ol:thm:peak} and
+Proposition~\ref{ol:prop:lot}, and no priority is claimed for them. For the one-period model the relation between the insider's equilibrium and a maximum problem should be compared with \citet{rochetvila1994}. The program \texttt{verify\_one\_law.py} in \nolinkurl{verification/generators/v410_relations} checks the statements in floating point.
+\par\endgroup

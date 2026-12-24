@@ -140,8 +140,8 @@ check('E: no symmetric desk equilibrium with N>=2 at Delta=0.1 on the scan', not
 
 # ---------------------------------------------------------------- F. document
 sec_tex = '../../../monograph/src/chapters/sec_joint_mono_comp.tex'
-doc_src = open('joint_mono_comp.tex').read() if os.path.exists('joint_mono_comp.tex') else open(sec_tex).read()
-tex = doc_src + open('tables_generated.tex').read()
+source = next((p for p in ('joint_mono_comp.tex', sec_tex) if os.path.exists(p)), None)   # the text is not part of this directory
+tex = (open(source).read() if source else '') + open('tables_generated.tex').read()
 bad_tokens = ('\u2014', '---', '/' + 'Users/', 'Wa' + 've', 'UNVER' + 'IFIED')
 check('F: no em dashes, home paths or process words', all(x not in tex for x in bad_tokens))
 if os.path.exists('joint_mono_comp.tex') and shutil.which('pdflatex'):

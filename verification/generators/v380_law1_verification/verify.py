@@ -1,4 +1,7 @@
 """Numerical checks for law1_hjb_logn.tex. Run: python3 verify.py  (at most 4 processes)."""
+import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
 import os
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ[v] = "1"

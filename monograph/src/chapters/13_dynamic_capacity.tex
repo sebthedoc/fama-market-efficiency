@@ -26,11 +26,20 @@ adjustment or switching costs put a positive price on every burst.
 rent $kK^p$ the floor splits into a zero-profit and a marginal-cost variance,
 the peak obeys $V_1^{2p+1}=2pk\,c(V_1)^{p-1}V_0^{p+1}$, and the Nash variance
 tends to zero as the number of insiders grows. A per-insider entry charge $f$
-restores the original law exactly, with $2k$ replaced by a free-entry floor
+restores the original law exactly when the number of insiders is treated as
+continuous, with $2k$ replaced by a free-entry floor
 $V_e$ ($=4\sqrt{kf}$ for $p=2$).
 (iv) The static threshold does not extend to privately state-contingent
 capacity. An explicit linear Gaussian profile covers fixed charges strictly above
 $F_c$ and sustains variances strictly below the floor.
+
+Sections~\ref{la:sec:od} to~\ref{df:sec} then treat capacity that is rented
+on demand. Theorem~\ref{pq:thm:zero} already shows that no positive floor
+is left there. These sections say how small the error can be at a required
+surplus, and why the profiles that achieve it are not equilibria. Some
+proofs use the verification results of Section~\ref{mod:ad}, which comes
+later. In this chapter up to Section~\ref{la:sec:od}, $W$ is the noise and
+$M$ the news; later $B$ is often the noise and $W$ drives the news.
 \par\medskip
 
 \section{Setting}
@@ -170,6 +179,13 @@ $\Vb^2=\frac{27}{16}k\,c(\Vb)$, $V_m^2=4k\,c(V_m)$ and
 $V_1^5=4k\,c(V_1)\,V_0^3$.
 \end{theorem}
 
+In words: with a convex rent and constant capacity, the surplus as a function
+of the error has one peak, and solvent markets disappear at the peak. The single
+floor $2k$ of linear rent splits into two variances: one at which the profit is
+zero, and one at which the last unit of information stops paying. The cubic law
+becomes a law of degree $2p+1$. All of this concerns stationary Gaussian linear
+profiles. Schedules that vary in time are treated in the next section.
+
 \begin{proof}
 Stationarity gives $m=\beta V=c(V)$ from the filtering equation, and
 Lemma~\ref{dy:lem:cost} (whose Cauchy--Schwarz step is an equality for $x=\beta e$)
@@ -241,11 +257,16 @@ equilibrium $\lambda\sum_ib_i=q(V)$ and $d_i=a+q-\lambda b_i$, so each $b_i$
 solves $G(b):=(a+q)(\theta\hat u-1)+\lambda b(1-\theta\hat u/2)=0$. A root needs
 $\theta\hat u<1$; on $\{\theta\hat u<2\}$, an interval containing $0$,
 $G'=\theta\hat u'(a+q-\lambda b/2)+\lambda(1-\theta\hat u/2)>0$ since
-$\lambda b\le q$. Hence the root is unique and all slopes coincide:
+$\lambda b\le q$. A corner $b_i=0$ needs $\theta\hat u(0)\ge1$, which is
+possible only for $p=1$, where $\hat u=\sqrt{2k/V}$ for every insider; an
+active rival needs $\hat u<1$, and with no active insider $\lambda=0$ and a
+deviation earns without bound. Hence the root is unique and all slopes coincide:
 $\lambda b=q/N$, $d=a+(N-1)q/N$, $\hat u=u_N(V)$, which is the displayed
 equation. Its left side over $Na+(N-\frac12)q$ is decreasing in $V$ from
 $+\infty$; the ratio $(Na+(N-1)q)/(Na+(N-\frac12)q)$ increases in $V$ to $1$
-at $V_0$, where $\theta u_N<1$. This gives existence and uniqueness. At $N=1$
+at $V_0$, where $\theta u_N<1$. This gives existence and uniqueness. For
+$p=1$ the function $u_N$ does not depend on $N$ and the ratio increases with
+$N$, so $V_N$ decreases. At $N=1$
 the equation reads $\theta u=a/(a+q/2)=V/V_0$. As $N\to\infty$ the ratio tends
 to $1$, so $\theta u_N(V_N)\to1$; for $p>1$ this forces $V_N\to0$,
 $c(V_N)\to\sigma_z\sqrt\Sigma$ and
@@ -311,7 +332,7 @@ For each $v>0$, $h_v$ is concave and nondecreasing in $y$. With
 $m^*(v)=\arg\max_{m\ge0}\pi(v,m)\in[0,\infty]$,
 $h_v(y)=\pi(v,\min\{\sigma_z\sqrt y,m^*(v)\})$. In the Gaussian linear class
 the first relation holds with $y=\beta^2v^2/\sigma_z^2$ and
-$\varpi\le\pi(v,\sigma_z\sqrt y)$, with equality for $N=1$ at the
+$\varpi\le\pi(v,\sigma_z\sqrt y)$, with equality for $N=1$ and $\beta\ge0$ at the
 capacity of Lemma~\ref{dy:lem:cost}.
 \end{lemma}
 
@@ -357,6 +378,15 @@ $\beta\equiv c(V_1)/V_1$. Time-varying committed capacity therefore neither
 raises the maximal sustainable fixed charge nor moves the peak variance.
 \end{theorem}
 
+In words: a capacity that varies according to a plan fixed in advance cannot pay
+a larger fixed charge in the long run than a constant one. Whatever a schedule
+earns above the static threshold in one period comes from running down the
+posterior variance, which has to be rebuilt, and a function of that variance
+keeps the account. Over a finite horizon the surplus can exceed the threshold,
+by at most an amount of the order of one over the horizon. The statement is about
+committed schedules only: capacity chosen after seeing the error moves the
+threshold (Theorem~\ref{dy:thm:sc}).
+
 \begin{proof}
 Let $q(v)=\partial_m\pi(v,c(v))\,\sigma_z^2/(2c(v))$ for $V_m<v<V_0$ and
 $q(v)=0$ for $0\le v\le V_m$. This is a supergradient of the concave function
@@ -395,6 +425,13 @@ $\sigma_z^2(v-v'+\Sigma\tau)/(2Kv')+kK^p\tau$, which tends to zero for
 $K=\tau^{-1/(2p)}$.
 \end{proof}
 
+The next theorem says, in words, that commitment alone does not protect a floor.
+If the committed capacity may vary in time, the market can hold the error
+with the highest surplus per unit of error for a part of the time and a very small error for the rest, and
+move between the two at almost no cost. The average error then falls in
+proportion to the surplus that is required. What the theorem does not cover is
+capacity that reacts to private information.
+
 \begin{theorem}[dynamic frontier; the floor fails]\label{dy:thm:frontier}
 Let
 \[
@@ -425,7 +462,7 @@ $2k/(1-F/F_c)^2\ge2k$.
 \end{theorem}
 
 \begin{proof}
-\emph{Tangency.} $\mathcal H(V)/V$ vanishes at both ends and is increasing on
+\emph{Tangency.} $\mathcal H(V)/V$ vanishes at both ends and is nondecreasing on
 $(0,V_m]$. At $V_m$, where $\theta u=1$,
 $\Phi'=\omega uc/V=c/(2V)>c(1-1/\theta)/V=\Phi/V$ since $\theta<2$. So the
 maximum lies in $(V_m,V_0)$, where stationarity of $\Phi/V$ reads
@@ -513,9 +550,12 @@ end: on $(0,F_t)$ the lower branch is the ray $F/\ell_t$ through the origin.
 
 \begin{remark}[relation to the capped bound of Law IV]
 For $p=1$ and a cap $K\le B$, Law IV bounds the average surplus by the common
-tangent $L_B$ of a branch below $2k$ and the static branch. That bound is proved for $2kB/(\sigma_z\sqrt\Sigma)\le\beta^\dagger(4ak/\Sigma)$
-only (Theorem~\ref{fr2:T:sharp}; $B\le9.0164$ at the benchmark parameters). The common tangent itself
-is defined for every $B$. As $B\to\infty$ the
+tangent $L_B$ of a branch below $2k$ and the static branch. Along
+deterministic variance paths that bound holds for every cap
+(Corollary~\ref{fr2:C:det}); the concave storage certificate behind it
+exists for $2kB/(\sigma_z\sqrt\Sigma)\le\beta^\dagger(4ak/\Sigma)$ only
+(Theorem~\ref{fr2:T:sharp}; $B\le9.0164$ at the benchmark parameters). The
+common tangent is defined for every $B>c(2k)/(2k)$. As $B\to\infty$ the
 lower contact point tends to $0$, the lower branch tends to zero, and $L_B$
 tends to the ray $\ell_tV$. Theorem~\ref{dy:thm:frontier} shows that in this limit
 the tangent is the exact frontier, and Theorem~\ref{dy:thm:hjb} that no dynamic
@@ -540,8 +580,12 @@ eventually constant implies $\Pi\le\Phi(V)$ in the Gaussian linear class.
 
 \begin{proof}
 $\Gamma_H\ge0$ and Theorem~\ref{dy:thm:hjb} give the upper bound; constant
-schedules pay no adjustment cost. The last sentence is
-Theorem~\ref{dy:thm:frontier}(a) and Theorem~\ref{dy:thm:const}.
+schedules pay no adjustment cost. For the last sentence, the proof of
+Theorem~\ref{dy:thm:frontier}(a) bounds the average of $\varpi_t-\ell_tv_t$
+before adjustment costs, which are then subtracted. If capacity is constant
+from some time on and $0<V<V_0$, apply Theorem~\ref{dy:thm:const} from that
+time; the earlier flow is bounded above by the revenue and drops out of the
+upper limit.
 \end{proof}
 
 \begin{proposition}[Euler--Lagrange system and its golden rule]\label{dy:prop:EL}
@@ -608,8 +652,10 @@ Between the frictionless ray $\ell_tV$ and the static envelope the exact
 frontier for $0<\gamma<\infty$ or $0<S<\infty$ is the value of a two-state
 problem that we do not solve in closed form. Theorems~\ref{dy:thm:frontier},
 \ref{dy:thm:const} and \ref{dy:thm:adj} bracket it, and
-Proposition~\ref{dy:prop:priced} shows that the breach of the floor requires a
-positive switching rate or unbounded capacity excursions.
+Proposition~\ref{dy:prop:priced} shows that the free impulsive disposal of
+Lemma~\ref{dy:lem:burst} is unavailable when $\gamma>0$ or $S>0$. Whether every
+breach of the floor then needs a positive switching rate or unbounded capacity
+is not decided here.
 \end{remark}
 
 \section{State-contingent capacity: a counterexample to the static threshold}
@@ -635,6 +681,12 @@ $\mu_2=2^{2/3}\Gamma(7/6)/\sqrt\pi\approx0.8309$ and
 $\mu_2^3\approx0.5736$.
 \end{theorem}
 
+In words: a trader who rents capacity after seeing the error can send the same
+orders at a lower cost. The price cannot tell the difference, since capacity is
+not observed, so the variance is unchanged and the surplus is larger. The
+largest fixed charge therefore rises above $F_c$. The profile is one example. It
+is not claimed to be the best use of contingent capacity.
+
 \begin{proof}
 Capacity is neither observed nor priced, so the order flow and the filter
 depend on the rate only. Pathwise, Lemma~\ref{dy:lem:cost} with $s=x_t^2/2$ gives
@@ -653,8 +705,9 @@ $|x|^{\theta}$ with $\theta>1$ and penalizes blocks; for $p=1$ it is linear in
 $|x|$, which is the instantaneous-rental cost of the comparison with
 \citet{cetin2025}, and unbounded rates are then not excluded by cost. For a
 two-state fundamental the question is settled: with privately adapted
-capacity and unrestricted order rates the least variance at net profit
-$F$ is $C_WF^2/\ln(1/F)$ to leading order, so there is no positive floor
+capacity and unrestricted order rates the least variance at
+net profit $F$ is $C_WF^2/\ln(1/F)$ to leading order if the charge is
+smaller than the distance of the two values, so there is no positive floor
 (Theorem~\ref{ca:thm:tele}); for the Gaussian fundamental restricted floors are proved
 (Section~\ref{ca:sec:ou}), and there is no positive floor in general:
 profiles of order $F$ without a public clock
@@ -687,10 +740,11 @@ concave, and a supergradient certificate for the ergodic
 Hamilton--Jacobi--Bellman equation bounds the long-run average by the
 global peak \citep{colonius1988,carlsonhaurieleizarowitz1991}.
 Theorem~\ref{dy:thm:frontier} and Theorem~\ref{dy:thm:hjb} are their
-instances on the variance flow of the filter; the explicit frontier, the
-invariance of $F_c$ and $V_1$, the convex-rent laws and the contingent
-profile of Theorem~\ref{dy:thm:sc} are, to our knowledge, new. A targeted
-search found no prior statement of them.
+instances on the variance flow of the filter. We are not aware of an
+earlier statement of the explicit frontier, the
+invariance of $F_c$ and $V_1$, the convex-rent laws or the contingent
+profile of Theorem~\ref{dy:thm:sc}. A targeted
+search found none.
 \end{remark}
 
 \section{Summary}
@@ -714,8 +768,8 @@ $V_1^{2p+1}=2pk\,c(V_1)^{p-1}V_0^{p+1}$; cubic again with $V_\infty\mapsto
 V_e$ under free entry\\[2pt]
 fold and collapse at $F_c$ &
 $F_c$, square-root fold and jump $V_0-V_1$ unchanged (Cor.~\ref{dy:cor:cliff}) &
-threshold rises to $F_c^{\rm sc}$ under contingent capacity; the fold itself
-persists\\
+threshold rises at least to $F_c^{\rm sc}$ under contingent capacity; in the
+linear class the fold persists\\
 \bottomrule
 \end{tabular}
 \end{center}

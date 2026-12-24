@@ -40,6 +40,7 @@ import mpmath as mp
 from mpmath import iv
 import numpy as np
 from scipy.linalg import solve_continuous_are, solve_continuous_lyapunov
+if not __debug__: raise SystemExit("run without -O: the tests are assert statements")
 
 mp.mp.dps = 55
 iv.dps = 50

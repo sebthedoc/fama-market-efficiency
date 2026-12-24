@@ -1,0 +1,7 @@
+K=b^2F_t/2     max relative error 1.3e-10 PASS
+K second form  max relative error 5.9e-15 PASS
+L_s            max relative error 1.9e-10 PASS
+w              max relative error 1.2e-10 PASS
+T              max relative error 2.5e-10 PASS
+U eq           max relative error 1.3e-10 PASS
+U1             max relative error 2.8e-10 PASS

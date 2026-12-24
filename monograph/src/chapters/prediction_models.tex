@@ -1,0 +1,374 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\sgn}{}\renewcommand{\sgn}{\operatorname{sign}}
+\section{A cap against a charge: two models of what traders do}
+\label{tp:sec}
+
+The floor theorems say which pricing errors are feasible under a rule. They do
+not say how the error responds to the rule. This section first states what they
+give at equal volume, and then treats two simple models that do give a
+response. Both take the price impact as a constant. That is a hypothesis, not
+a result, and none of the statements in
+Sections~\ref{tp:sec:static} and~\ref{tp:sec:dynamic} is a consequence of the
+floor theorems. No test against data has been carried out.
+
+\subsection{What is feasible at equal volume}
+
+The setting is that of Definition~\ref{pq:def:market}. A charge $\phi|x|$ with
+$\phi\ge0$ may be added to the rent. The \emph{informed volume} of a profile is
+$\limsup_HH^{-1}\E\int_0^H|x_t|\,dt$.
+
+\begin{proposition}[equal volume]\label{tp:prop:volume}
+Let $U>0$.
+\begin{enumerate}[label=(\roman*)]
+\item If $|x|\le M$ and the informed volume is at most $U$, then
+\[
+ V\ \ge\ \frac{\sz^2\Sigma}{MU+2a\sz^2}.
+\]
+\item Let $K(T)<\infty$ for arbitrarily large $T$ and let the order rate be
+unrestricted. For every $\delta>0$ there is a solvent active profile, solvent
+also after the charge, with informed volume at most $U$ and $V<\delta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $V<\infty$ and take horizons with $V_H\to V$. Since
+$x^2\le M|x|$, the limit superior of $H^{-1}\E\int_0^Hx^2dt$ is at most $MU$.
+Theorem~\ref{ca:thm:ent} with $\rho=0$ gives $MU\ge\sz^2(\Sigma-2aV)/V$.
+
+(ii) Take the profile in the proof of Theorem~\ref{pq:thm:zero} and add $\phi$
+to the constant $b$ there. Since $|x|\le1$ in the harvest, this covers the
+charge on it, and the harvest still earns at least $g>0$. In a reset
+$\E|x|\le\beta\sqrt r$ and $-\dot r\ge\beta^2r^2/(2\sz^2)$ by
+Lemma~\ref{pq:lem:dump} and its proof, so the volume of one reset is at most
+\[
+ \int_{\varepsilon^2}^\infty\frac{2\sz^2}{\beta}\,r^{-3/2}\,dr
+ =\frac{4\sz^2}{\beta\varepsilon}.
+\]
+A period has $n+1$ resets, and $n$ is fixed before $\beta$. Choose $\beta$ also
+so large that the resets of a period have total volume at most $1$ and total
+charge at most $g/4$. The other costs of the resets are at most $g/2$, so a
+period earns at least $g/4$. The harvest has volume at most $h\le1$ and a
+period lasts at least $1/\varepsilon$. Hence the informed volume is at most
+$2\varepsilon$. The initial reset has finite volume and cost and does not affect
+the averages. Let $\varepsilon$ be small.
+\end{proof}
+
+The proposition compares feasible sets. Equal errors under a cap and a charge
+would not contradict it.
+
+\subsection{A static model}\label{tp:sec:static}
+
+A gap of size $z\ge0$ between value and price appears, where $z$ is random with
+$\E z<\infty$. Identical competitive traders can close it. A trade of size $y$
+closes the amount $y$, each unit traded costs $\phi\ge0$, and the traders can
+trade at most $C\in[0,\infty]$ in total. They trade as long as the remaining
+gap exceeds the charge and capacity is left. The volume is therefore
+$\min\{(z-\phi)^+,C\}$, and the gap left is
+\begin{equation}\label{tp:eq:gap}
+ r_{\phi,C}(z)=
+ \begin{cases}
+ z,&z<\phi,\\
+ \phi,&\phi\le z<\phi+C,\\
+ z-C,&z\ge\phi+C.
+ \end{cases}
+\end{equation}
+A \emph{pure charge} is $C=\infty$ and a \emph{pure cap} is $\phi=0$.
+
+\begin{proposition}[static model]\label{tp:prop:static}
+\begin{enumerate}[label=(\roman*)]
+\item The mean gap left is $\E z$ minus the mean volume. A pure cap and a pure
+charge with the same volume leave the same mean gap.
+\item Let a pure charge and a pure cap have the same volume. Then
+$\E h(\text{gap left})$ is at most as large under the charge, for every convex
+$h$ on $[0,\infty)$.
+\item Let $0<C<\infty$ and let $z$ have no atom at $\phi$ or $\phi+C$. A small
+rise of the charge and a small cut of the cap both raise the mean gap left by
+one per unit of volume lost. The mean squared gap left rises by $2\phi$ per
+unit of volume lost under the charge, and by $2(\phi+m)$ under the cap, where
+$m=\E[z-\phi-C\mid z>\phi+C]$; for the mean square let $\E z^2<\infty$. The
+claims for the charge need
+$\Pp(\phi<z<\phi+C)>0$, those for the cap $\Pp(z>\phi+C)>0$.
+\item Let $0\le C'\le C<\infty$ and $\phi'\ge\phi$ be such that
+$\E r_{\phi,C'}=\E r_{\phi',C}$. Then
+$\E h(r_{\phi,C'})\ge\E h(r_{\phi',C})$ for every convex $h$ on $[0,\infty)$.
+If $C'>0$, a finite $\phi'$ with this property exists.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $h'$ be a nondecreasing selection from the subgradients of $h$. It may be
+infinite at $0$ only, and this causes no difficulty. If the charge named in (ii)
+or (iv) is $0$, the two gaps left are ordered pointwise and have equal means, so
+they coincide almost surely. If it is positive, the gap left under the charge, at which $h'$ is
+evaluated, is $0$ only if $z=0$, and then both gaps are $0$.
+
+(i) The gap left is $z$ minus the volume.
+
+(ii) Let $r_f=\min(z,\phi)$ be the gap left under the charge and
+$0\le r\le z$ the one under the cap. If $z\ge\phi$ then $r_f=\phi$ and
+$h(r)-h(r_f)\ge h'(\phi)(r-r_f)$. If $z<\phi$ then $r\le r_f\le\phi$ and
+$h(r)-h(r_f)\ge h'(r_f)(r-r_f)\ge h'(\phi)(r-r_f)$. Take expectations; the
+right side has mean zero by (i).
+
+(iii) By \eqref{tp:eq:gap}, away from the two kinks, $\partial r/\partial\phi$
+is the indicator of $\{\phi<z<\phi+C\}$, where $r=\phi$, and
+$-\partial r/\partial C$ is the indicator of $\{z>\phi+C\}$, where
+$r=z-C=\phi+(z-\phi-C)$. The volume falls by the same amounts. The difference
+quotients of $r$ are bounded by one, and those of $r^2$ by a constant multiple
+of $1+z$, so expectation and derivative can be interchanged.
+
+(iv) Write $r_c=r_{\phi,C'}$ and $r_f=r_{\phi',C}$. If $z<\phi$, both equal
+$z$. If $\phi\le z\le\phi'+C'$, then $r_c=\max(\phi,z-C')$ and, as $C'\le C$,
+$r_f=\min(z,\phi')$, so $r_c\le r_f\le\phi'$. If $z>\phi'+C'$, then
+$r_c=z-C'\ge\max(\phi',z-C)=r_f\ge\phi'$. In every case
+\[
+ h(r_c)-h(r_f)\ \ge\ h'(r_f)(r_c-r_f)\ \ge\ h'(\phi')(r_c-r_f),
+\]
+the second step because $h'$ is nondecreasing. Moreover
+$|r_c-r_f|\le\max(C-C',\phi'-\phi)$, and $r_c-r_f$ has mean zero. Convex
+functions have an affine lower bound, so the expectations of $h$ exist. If
+$\E h(r_f)=\infty$, the display gives $\E h(r_c)=\infty$. Otherwise take
+expectations.
+
+For the existence, the charge $\phi'$ raises the mean gap by
+$\int_\phi^{\phi'}\Pp(s<z<s+C)\,ds$. This is continuous in $\phi'$ and tends to
+the whole mean volume $\E\min\{(z-\phi)^+,C\}$ as $\phi'\to\infty$, by
+Fubini's theorem. The cap $C'>0$ raises the mean gap by the mean volume less
+$\E\min\{(z-\phi)^+,C'\}$, which is less than the whole mean volume unless that
+is zero. In the latter case take $\phi'=\phi$.
+\end{proof}
+
+\begin{remark}[equality and strictness]\label{tp:rem:equal}
+The order in (iv) need not be strict. If $z=3$ always, $\phi=1$ and $C=1$, then
+$C'=0.5$ and $\phi'=2.5$ both leave the gap $2.5$. For the mean square and small
+changes the order is strict, by (iii), when $\E z^2<\infty$, $z$ has no atom at
+$\phi$ or $\phi+C$, $\Pp(\phi<z<\phi+C)>0$ and
+$\Pp(z>\phi+C)>0$.
+\end{remark}
+
+\begin{remark}[traders outside the cap]\label{tp:rem:outside}
+The proposition needs identical traders who all face the cap. If other traders,
+outside the cap and with a higher charge, close part of the gap that the capped
+traders leave, the order can reverse. With exponential gaps of mean $1$, a group
+with charge $0.2$ and capacity $0.05$ and a second group with charge $2$ and no
+cap, the mean squared gap rises by $1.687$ per unit of volume lost when the cap
+is tightened, and by $3.15$ when both charges are raised by the same amount
+(computed in floating point).
+\end{remark}
+
+\subsection{A dynamic model}\label{tp:sec:dynamic}
+
+News keeps arriving. The pricing error follows
+\begin{equation}\label{tp:eq:sde}
+ de_t=-\lambda x_t\,dt+s\,dW_t ,\qquad \lambda>0,\ s>0,
+\end{equation}
+where $W$ is a Brownian motion for a filtration to which the order rate $x$ is
+adapted. There is no mean reversion of the error apart from trading. The pair
+$(e,x)$ is stationary with $\E|e|^3<\infty$ and $\E|x|<\infty$. Put $V=\E e^2$
+and $U=\E|x|$, the informed volume. Under a cap $|x|\le M$ put
+\[
+ D=\frac{s^2}{2\lambda M}.
+\]
+
+\begin{remark}[constant impact]\label{tp:rem:impact}
+Let $a=0$ in Definition~\ref{pq:def:market}, let the price be $dp=\lambda\,dQ$
+with $\lambda=\sqrt\Sigma/\sz$, and let $x$ be an odd function of $e$ alone,
+with $e_0$ drawn from the stationary density $f$ of \eqref{tp:eq:sde}, so that the
+law of $\mu_0$ depends on the rule. Then
+$s^2=\Sigma+\lambda^2\sz^2=2\Sigma$. In the filtering equation for the
+conditional density of $e$, the coefficient of the innovation at $f$ is
+$\sz^{-2}(xf+\lambda\sz^2f')$. Stationarity without flux is
+$\lambda xf+\tfrac12s^2f'=0$, so the coefficient vanishes, because
+$s^2=2\lambda^2\sz^2$. The constant impact is thus consistent with least
+squares pricing. This is a formal computation; it motivates the model and is
+not used below.
+\end{remark}
+
+\begin{proposition}[least error at a given volume]\label{tp:prop:dynamic}
+\begin{enumerate}[label=(\roman*)]
+\item If $U>0$ and $L=s^2/(2\lambda U)$, then $V\ge L^2/3$. The constant cannot
+be improved over order rates.
+\item If $|x|\le M$ and $U\le bM$ with $0<b\le1$, then
+\[
+ V\ \ge\ D^2\Bigl(\frac1{3b^2}+1+\frac{2b}3\Bigr).
+\]
+Equality holds for the rule $x=M\sgn(e)\,\mathbf 1\{|e|>l\}$ with
+$l=D/b-D$, which trades a share $b$ of the time.
+\item At the volume $U=bM$ the least error under the cap is
+$1+3b^2+2b^3$ times the infimum without a cap.
+\item A linear rule $x=\beta e$, $\beta>0$, has $V=(2/\pi)L^2$ with $L$ as in
+(i), which is $6/\pi$ times the infimum without a cap.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $w$ be even and twice continuously differentiable with $w(0)=0$,
+$w''=(2/s^2)(L^2-e^2)$ for $|e|\le L$ and $w''=0$ for $|e|>L$. Then
+$\tfrac12s^2w''+e^2\ge L^2$ everywhere, and $|w'|\le m$ with
+$m=(2/s^2)(L^3-L^3/3)=4L^3/(3s^2)$. Since $w'$ is bounded and $w$ has linear
+growth, It\^o's formula on $[0,1]$ and stationarity give
+$\E[\tfrac12s^2w''(e)]=\lambda\E[x\,w'(e)]\le\lambda mU$. Hence
+\[
+ V\ \ge\ L^2-\lambda mU=L^2-\tfrac23L^2=\tfrac13L^2,
+\]
+because $\lambda U=s^2/(2L)$. For the last assertion take the rules of (ii)
+with $D/b=L$ fixed and $M\to\infty$. Their volume is $bM=s^2/(2\lambda L)=U$,
+and their error $L^2/3+D^2+2D^3/(3L)$ tends to $L^2/3$.
+
+(ii) Measure $e$ in units of $D$, time in units of $2D^2/s^2$ and put $u=x/M$.
+Then \eqref{tp:eq:sde} reads $de=-u\,dt+\sqrt2\,dW$ with $|u|\le1$ and
+$\E|u|\le b$. Put $l=1/b-1$, $G=l^2+2l+2$ and $c=l(G-l^2/3)\ge0$, and let
+$\gamma$ be the odd function with
+\[
+ \gamma(e)=Ge-\tfrac13e^3\quad(0\le e\le l),\qquad
+ \gamma(e)=e^2+2e+2+c-G\quad(e>l).
+\]
+Both expressions equal $c$ at $l$, and both derivatives equal $2l+2$, so
+$\gamma$ is continuously differentiable. It increases, since $G-e^2\ge2l+2$ on
+$[0,l]$. We claim that for all $e$ and all $|u|\le1$
+\begin{equation}\label{tp:eq:hjb}
+ \gamma'(e)-u\gamma(e)+e^2+c|u|\ \ge\ G .
+\end{equation}
+By symmetry let $e\ge0$; then $-u\gamma+c|u|\ge|u|(c-\gamma)$. If $e\le l$, this
+is nonnegative and $\gamma'+e^2=G$. If $e>l$, it is at least $c-\gamma$, and
+$\gamma'-\gamma+c+e^2=G$. This proves \eqref{tp:eq:hjb}, with equality for
+$u=\sgn(e)\mathbf 1\{|e|>l\}$.
+
+Let $w'=\gamma$. It\^o's formula gives
+$dw(e)=(\gamma'(e)-u\gamma(e))\,dt+\sqrt2\,\gamma(e)\,dW$. On $[0,1]$ one has
+$|e_t|\le|e_0|+1+\sqrt2\sup_{t\le1}|W_t|$, and $w$ and $\gamma'$, $\gamma$ grow
+at most like $1+|e|^3$, so all terms other than the stochastic integral are
+bounded by an integrable variable. The stochastic integral is then a martingale,
+and stationarity gives $\E[\gamma'(e)-u\gamma(e)]=0$. With
+\eqref{tp:eq:hjb}, $V\ge G-c\,\E|u|\ge G-cb$. With $y=1/b=l+1$,
+\[
+ G=y^2+1,\qquad c=(y-1)\,\frac{2y^2+2y+2}3=\frac23(y^3-1),\qquad
+ G-cb=\frac{y^2}3+1+\frac2{3y}.
+\]
+This is the bound in the original units. For the rule stated, the stationary
+density is $1/(2y)$ on $[-l,l]$ and $e^{-(|e|-l)}/(2y)$ outside. It has all
+moments, the share of time with $|e|>l$ is $1/y=b$, so $\E|u|=b$, and
+\eqref{tp:eq:hjb} holds with equality; hence $V=G-cb$.
+
+(iii) Here $L=D/b$ in (i). Divide (ii) by $D^2/(3b^2)$.
+
+(iv) The stationary law is Gaussian with variance $V=s^2/(2\lambda\beta)$, so
+$U=\beta\sqrt{2V/\pi}=\frac{s^2}{2\lambda}\sqrt{\frac{2}{\pi V}}$, that is,
+$V=(2/\pi)L^2$.
+\end{proof}
+
+Without a cap the infimum is approached by trading ever faster outside a band.
+In the limit the error is reflected at $\pm L$ and uniform between. The ratio in
+(iii) is one of least errors. It is close to $1$ when the cap seldom binds, but
+it is not a forecast of what capped traders do.
+
+\begin{proposition}[changes of the cap and of the charge]\label{tp:prop:changes}
+Consider the rules $x=M\sgn(e)\mathbf 1\{|e|>l\}$ with $l\ge0$ in the model
+\eqref{tp:eq:sde}. Put $K=l+D$, $m_1=\E|e|$ and $m_2=\E e^2$. Then
+\begin{equation}\label{tp:eq:mom}
+ m_1=\frac{\tfrac12l^2+lD+D^2}{K},\qquad
+ m_2=\frac{\tfrac13l^3+l^2D+2lD^2+2D^3}{K},\qquad
+ U=\frac{s^2}{2\lambda K}.
+\end{equation}
+We model competitive traders who pay a charge $\phi$ per unit as trading at full
+rate when $|e|>\phi$ and not otherwise, so $l=\phi$. This is a definition and is
+not derived from a best reply. A higher charge raises $l$ and leaves $D$ unchanged; a
+tighter cap raises $D$ and leaves $l$ unchanged.
+\begin{enumerate}[label=(\roman*)]
+\item Equal small rises of $l$ and of $D$ remove the same volume, and
+\[
+ \frac{\partial m_2}{\partial D}-\frac{\partial m_2}{\partial l}
+ =\frac{2D(l+2D)}K>0 .
+\]
+\item For $l>0$ the rise of $m_2$ per unit rise of $m_1$ is larger for a small
+rise of $D$ than for a small rise of $l$.
+\item Let $\eta=\Delta\ln m_2/\Delta\ln m_1$. For a tightening of the cap of any
+size, from any market with $l>0$, $\eta>2$. For a rise of the charge of any
+size, from any market, $\eta<2$.
+\end{enumerate}
+In particular, if from one market with $l>0$ a tighter cap and a higher charge
+raise $m_1$ by the same amount, then $m_2$ is strictly larger under the tighter
+cap.
+\end{proposition}
+
+\begin{proof}
+The stationary density is $1/(2K)$ on $[-l,l]$ and $e^{-(|e|-l)/D}/(2K)$
+outside. Integration gives $m_1$ and $m_2$, and
+$U=M\,\Pp(|e|>l)=MD/K=s^2/(2\lambda K)$.
+
+(i) $U$ depends on $K$ only. In the difference of the derivatives the terms
+from the denominator $K$ cancel, and the numerator of $m_2$ contributes
+$(l^2+4lD+6D^2)-(l^2+2lD+2D^2)$.
+
+(ii) All quantities are homogeneous in $(l,D)$, so let $D=1$. Then
+\begin{align*}
+ K^2\partial_Dm_2&=\tfrac23l^3+4l^2+8l+4, & K^2\partial_Dm_1&=\tfrac12l^2+2l+1,\\
+ K^2\partial_lm_2&=\tfrac23l^3+2l^2+2l, & K^2\partial_lm_1&=\tfrac12l^2+l,
+\end{align*}
+and
+\begin{equation}\label{tp:eq:cross}
+ K^4\bigl(\partial_Dm_2\,\partial_lm_1-\partial_lm_2\,\partial_Dm_1\bigr)
+ =l\Bigl(\tfrac13l^3+\tfrac73l^2+4l+2\Bigr)>0 .
+\end{equation}
+The derivatives of $m_1$ are positive, so
+$\partial_Dm_2/\partial_Dm_1>\partial_lm_2/\partial_lm_1$.
+
+(iii) The ratio $\kappa=m_2/m_1^2$ depends on $l/D$ only. With $D=1$, write
+$\kappa=NK/n^2$ with $n=\tfrac12l^2+l+1$ and
+$N=\tfrac13l^3+l^2+2l+2$. The derivative of $\kappa$ has the sign of
+\[
+ (N'K+N)\,n-2NK\,n'=-\bigl(2l+2l^2+\tfrac13l^3\bigr),
+\]
+so $\kappa$ decreases strictly in $l/D$. Now
+$\Delta\ln m_2=2\,\Delta\ln m_1+\Delta\ln\kappa$. By (ii), $m_1$ increases in $l$
+and in $D$. A tighter cap lowers $l/D$ if $l>0$, so $\Delta\ln\kappa>0$ and
+$\eta>2$. A higher charge raises $l/D$, so $\Delta\ln\kappa<0$ and $\eta<2$.
+
+The last assertion follows from (iii), because the two values of
+$\Delta\ln m_1$ are then equal and positive.
+\end{proof}
+
+\begin{remark}[a single trader]\label{tp:rem:single}
+A single trader starts earlier when the cap tightens. If the error also reverts
+at a rate $a>0$, stationarity gives $\E[xe]=(s^2-2aV)/(2\lambda)$, so a trader
+who faces the constant impact and the charge $\phi$ minimises
+$aV/\lambda+\phi U$. For small $a$, putting the error and volume of
+\eqref{tp:eq:mom} for $a=0$ into this expression leads to
+\begin{equation}\label{tp:eq:single}
+ K^3=D^3+L_0^3,\qquad L_0^3=\frac{3\phi s^2}{4a}.
+\end{equation}
+That the optimal threshold converges to this law is not proved here. Along
+\eqref{tp:eq:single}, (ii) and (iii) of Proposition~\ref{tp:prop:changes} still
+hold: with $q=D/K$ one has $dl/dD=q^2-1\le0$, so $l/D$ falls when $D$ rises,
+a higher charge raises $L_0$ and hence $l$ at fixed $D$, and $dm_1/dD=\partial_Dm_1-(1-q^2)\partial_lm_1>0$ because
+$\partial_Dm_1-\partial_lm_1=D/K$. The cross product \eqref{tp:eq:cross} is
+unchanged when a multiple of the $l$-derivatives is subtracted from the
+$D$-derivatives. Statement (i) does not carry over, since the two changes no
+longer remove the same volume.
+\end{remark}
+
+\begin{remark}[mean reversion: computed cases only]\label{tp:rem:mr}
+Proposition~\ref{tp:prop:changes} is proved without mean reversion of the error.
+Let the error also revert at a rate $a>0$. In units with $s^2=2$ and $D=1$ the
+stationary density of the same rules is proportional to
+$\exp(-\tfrac12ae^2-(|e|-l)^+)$. We computed $\eta$ for small changes at
+$a\in\{0.01,0.1,0.5,2\}$ and $l\in\{0.25,1,4,8\}$. In all $16$ cases $\eta$ was larger for the cap than for the charge. The value $2$ no longer
+separates them: the cap gives $1.90$ at $(a,l)=(0.5,0.25)$ and the charge gives
+$2.09$ at $(0.1,4)$. These are floating-point observations, not a theorem.
+\end{remark}
+
+\subsection{Reading}
+
+In both models a cap removes trade where the error is largest and a charge
+removes it where the error is smaller. For the same rise in the mean absolute
+error the mean squared error is therefore at least as large under the tighter
+cap in the static model, and strictly larger in the dynamic model without mean
+reversion for competitive traders. This depends on constant price impact,
+on traders who are alike and all face the cap, and on news and noise that do not
+respond to the rule. We expect models of arbitrage with limited capital to give
+the same order. A confirmation would therefore support the mechanism and not the
+floor theorems.
+\par\endgroup

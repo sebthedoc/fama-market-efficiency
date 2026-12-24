@@ -53,3 +53,4 @@ top = form_top(0.99, 0.99, lam, th, 200)
 print(f" form_top={top:+.4f} (positive: a profitable round trip exists)")
 fails += not top > 0
 print("failures:", fails)
+raise SystemExit(1 if fails else 0)

@@ -1,0 +1,24 @@
+ok   barrier function: derivatives and the three bounds
+t, V X^2/(4 c0^2): [(0, 0.083333), (0.25, 0.085752), (0.5, 0.092865), (1, 0.118934), (2, 0.187204), (4, 0.244957), (8, 0.249993)]
+ok   closed form against quadrature
+ok   V X^2/c0^2 >= 1/3 on a grid
+ok   series of sinh^2
+cases 114  with A>0: 114  of these with bursts: 108  largest burst factor with A>0: 60
+ok   accounting identity  largest error 1.1e-09
+ok   inequality for each beta on the grid  smallest slack/V 0.4965
+ok   mean square of r within the bound  largest ratio 0.525 in 36 cases
+ok   theorem  smallest V_H / bound 1.984
+V gamma^2/(2k/3), constant b: [1.9097, 1.9097]  6/pi = 1.9099
+ok   minimum at theta=1  value 1.500000 at z=1.0000
+ok   minimum at theta=2  value 0.944941 at z=0.6300
+ok   roots  z- = 0.120615, z+ = 2.347296
+1.5*4^(-1/3) = 0.9449407874211548
+A > 0 guaranteed for u < 0.05679, k/V0 = 1.5u^3 < 2.747e-04
+u, k/V0, least V/V_*: every equilibrium, centred
+  5e-02  1.9e-04  0.0255  0.1280
+  1e-02  1.5e-06  0.1150  0.7613
+  1e-03  1.5e-09  0.1205  0.9327
+  1e-04  1.5e-12  0.1208  0.9795
+  1e-05  1.5e-15  0.1208  0.9933
+  1e-06  1.5e-18  0.1208  0.9980
+failures: 0

@@ -1,5 +1,5 @@
 """
-verify_b14_continuum.py — B14 continuum bound.
+verify_b14_continuum.py: B14 continuum bound.
 
 Upgrades the 7 discrete dual storage certificates (B = 4.80..9.00) to a
 genuine 2D outward-rounded mpmath.iv branch-and-bound continuum proof across
@@ -43,8 +43,8 @@ Proof architecture (ZERO unresolved cells, ZERO gaps in (B, V)):
          - Certifies bitangent validity & monotonicity, and 0 < g_vp(B) < g_lo(B).
          - Region I+IIa (0, 2k]: R = H_low <= L_B(V) identically; E(2k, B) <= -L_{B_a}(2k) < 0.
          - Left bridge bulk I_j x [2k, V_+(B_a) - eps]: 2D B&B with exact L_B(V) >= L_{B_a}(V).
-         - Left MVT/Taylor strip I_j x [V_+(B_a) - eps, V_+(B)]: c_lhs_L < c_rhs.
-         - Right MVT/Taylor strip I_j x [V_+(B), V_+(B_b) + eps]: c_lhs_R < c_rhs.
+         - Left MVT/Taylor strip I_j x [V_+(B_a) - eps, V_+(B)]: excess / (L_B - H_int) < 1.
+         - Right MVT/Taylor strip I_j x [V_+(B), V_+(B_b) + eps]: excess / (L_B - H_int) < 1.
          - Right tail bulk I_j x [V_+(B_b) + eps, V_cut(I_j)]: 2D B&B with exact L_B(V) >= L_{B_b}(V).
          - Uniform analytic tail V >= V_cut(I_j): E <= -1 < 0.
        Exact partition identity: every (B, V) in [4.7434165, 9.00] x (0, inf) is covered.
@@ -313,18 +313,45 @@ def solve_bitangent_pt(B_mp):
     vm_m = V_minus_of_lam(lam_m)
     vp_m = V_plus_of_lam(lam_m)
 
-    eps = mp.mpf("1e-40")
-    lam_iv = iv.mpf([mp.nstr(lam_m - eps, 55), mp.nstr(lam_m + eps, 55)])
-    vm_iv = iv.mpf([mp.nstr(vm_m - eps, 55), mp.nstr(vm_m + eps, 55)])
-    vp_iv = iv.mpf([mp.nstr(vp_m - eps, 55), mp.nstr(vp_m + eps, 55)])
+    # Rigorous enclosure by sign changes (no padding of floating-point roots).
+    # H_int'' < 0 on [2k, 1/2] (certified in [P0]), so for any lam the sign change of
+    # H_int'(V) - lam at the ends of an interval encloses its unique root V_+(lam).
+    # V_-(lam) is explicit: V_-^2 = bmax*Sigma / (2 (lam + 2 a g_lo)).
+    # The intercept gap G(lam) = max(H_int - lam V) - max(H_low - lam V) has
+    # G'(lam) = -(V_+ - V_-) < 0, so G(lam_lo) > 0 > G(lam_hi) encloses its unique root.
+    g_lo_B = g_lo_of(B_iv)
 
-    # Rigorous interval certification at B_iv
+    def pt(x):
+        t = mp.nstr(x, 58)
+        return iv.mpf([t, t])
+
+    def vm_of(lam):
+        return iv.sqrt(bmax_of(B_iv) * BIG_SIGMA / (iv.mpf(2) * (lam + iv.mpf(2) * A_COEF * g_lo_B)))
+
+    def vp_of(lam):
+        v = V_plus_of_lam(mp.mpf(lam.mid))
+        lo, hi = pt(v - mp.mpf("1e-42")), pt(v + mp.mpf("1e-42"))
+        check(lo.a > TWO_K.b and hi.b < mp.mpf("0.5"), "V_+ outside certified concavity range")
+        check((H_int_p_iv(lo) - lam).a > 0, "no sign change at left end of V_+ bracket")
+        check((H_int_p_iv(hi) - lam).b < 0, "no sign change at right end of V_+ bracket")
+        return iv.mpf([lo.a, hi.b])
+
+    def gap(lam):
+        vm, vp = vm_of(lam), vp_of(lam)
+        return (H_int_iv(vp) - lam * vp) - (H_low_iv(vm, B_iv) - lam * vm)
+
+    eps = mp.mpf("1e-30")   # V_+ - V_- is only about 2e-10 at the left end of the B range
+    lam_l, lam_r = pt(lam_m - eps), pt(lam_m + eps)
+    check(gap(lam_l).a > 0, "no sign change at left end of lam bracket")
+    check(gap(lam_r).b < 0, "no sign change at right end of lam bracket")
+    lam_iv = iv.mpf([lam_l.a, lam_r.b])
+    vm_iv = vm_of(lam_iv)
+    vp_iv = iv.mpf([vp_of(lam_r).a, vp_of(lam_l).b])   # V_+ decreases in lam
+
     check((H_int_p_iv(TWO_K) - H_low_p_iv(TWO_K, B_iv)).a > 0, "Upward kink check failed")
     check(tau_B_of(B_iv).b < vm_iv.a, f"V_- <= tau_B at B={mp.nstr(B_mp, 10)}")
     check(vm_iv.b < TWO_K.a, f"V_- >= 2k at B={mp.nstr(B_mp, 10)}")
     check(vp_iv.a > TWO_K.b, f"V_+ <= 2k at B={mp.nstr(B_mp, 10)}")
-    check(iv.mpf(0) in (H_low_p_iv(vm_iv, B_iv) - lam_iv), "H_low'(V_-) != lam")
-    check(iv.mpf(0) in (H_int_p_iv(vp_iv) - lam_iv), "H_int'(V_+) != lam")
     tgt_m = H_low_iv(vm_iv, B_iv) - lam_iv * vm_iv
     tgt_p = H_int_iv(vp_iv) - lam_iv * vp_iv
     check(iv.mpf(0) in (tgt_p - tgt_m), "Bitangent intercept mismatch")
@@ -362,11 +389,13 @@ def solve_V_dip_pt(B_mp):
             hi = mid
         if (hi - lo) < mp.mpf("1e-55"):
             break
-    eps = mp.mpf("1e-40")
-    vd_iv = iv.mpf([mp.nstr(lo - eps, 55), mp.nstr(hi + eps, 55)])
-    d_chk = iv.mpf("1e-30")
-    check(g_exact_int_p_iv(vd_iv - d_chk, B_iv).b < 0, "g' left of V_dip not < 0")
-    check(g_exact_int_p_iv(vd_iv + d_chk, B_iv).a > 0, "g' right of V_dip not > 0")
+    # gamma_exact'(V, B) changes sign across the bracket and gamma_exact'' > 0 on it,
+    # so the bracket contains exactly one zero there.
+    lo_s, hi_s = mp.nstr(lo - mp.mpf("1e-40"), 58), mp.nstr(hi + mp.mpf("1e-40"), 58)
+    vd_iv = iv.mpf([lo_s, hi_s])
+    check(g_exact_int_p_iv(iv.mpf([lo_s, lo_s]), B_iv).b < 0, "g' at left end of V_dip bracket not < 0")
+    check(g_exact_int_p_iv(iv.mpf([hi_s, hi_s]), B_iv).a > 0, "g' at right end of V_dip bracket not > 0")
+    check(g_exact_int_pp_iv(vd_iv, B_iv).a > 0, "g'' not > 0 on V_dip bracket")
     _VD_CACHE[key] = vd_iv
     return vd_iv
 
@@ -566,6 +595,60 @@ def try_direct_subinterval(B_a_mp, B_b_mp, max_splits=2500):
 # [P2] Linear-Bridge C^1 Concave Splice Verification on Subinterval [B_a, B_b]
 # ---------------------------------------------------------------------------
 
+STRIP_CELLS = 0
+
+
+def strip_ratios(enc, eps, n_V=40, db=mp.mpf("0.0025")):
+    """Upper bounds of excess / (L_B - H_int) on the two strips next to V_+(B), for all B of
+    the leaf. The leaf is cut into B-cells of length <= db and each strip into n_V cells."""
+    global STRIP_CELLS
+    Ba, Bb = enc["B_a_mp"], enc["B_b_mp"]
+    n_B = int(mp.ceil((Bb - Ba) / db - mp.mpf("1e-20")))
+    n_B = max(n_B, 1)
+    pts = [Ba + (Bb - Ba) * i / n_B for i in range(n_B)] + [Bb]
+    worst = [mp.mpf(0), mp.mpf(0)]
+    for i in range(n_B):
+        sub = enclose_bitangent_interval(pts[i], pts[i + 1])
+        B_c, vp = sub["B_iv"], sub["vp_iv"]
+        glo, gvp = g_lo_of(B_c), g_exact_int_iv(vp, B_c)
+        span = vp - TWO_K
+        m = (gvp - glo) / span
+        ranges = [
+            ((iv.mpf(enc["bt_a"]["vp"].a) - eps).a, iv.mpf(vp.b).b),   # left strip of the leaf
+            (iv.mpf(vp.a).a, (iv.mpf(enc["bt_b"]["vp"].b) + eps).b),   # right strip of the leaf
+        ]
+        for j, (v0, v1) in enumerate(ranges):
+            v0, v1 = iv.mpf(v0), iv.mpf(v1)
+            nodes = [(v0 + (v1 - v0) * iv.mpf(n) / iv.mpf(n_V)) for n in range(n_V + 1)]
+            nodes[0], nodes[-1] = v0, v1
+            cells = [iv.mpf([nodes[n].a, nodes[n + 1].b]) for n in range(n_V)]
+            M, h = iv.mpf(0), None
+            for V in cells:
+                dp = (m if j == 0 else iv.mpf(0)) - g_exact_int_p_iv(V, B_c)
+                M = iv.mpf(max(M.b, abs(dp).b))
+                hh = (-iv.mpf("0.5") * H_int_pp_iv(V)).a
+                h = hh if h is None else min(h, hh)
+            h = iv.mpf(h)
+            if not h.a > 0:
+                return None
+            for V in cells:
+                d = iv.sqrt(TWO_K / V)
+                g = glo + (gvp - glo) * ((V - TWO_K) / span) if j == 0 else gvp
+                q = g - bmax_of(B_c) / (iv.mpf(2) * V)
+                qi = q_int_iv(V)
+                if not (q.a > 0 and qi.a > 0):
+                    return None
+                # the interior vertex is the admissible one: 2 B g sqrt(2k V) >= s^2
+                if not (iv.mpf(2) * B_c * g * iv.sqrt(TWO_K * V)).a > (SIGMA**2).b:
+                    return None
+                r = SIGMA**2 * (iv.mpf(1) - d) ** 2 * M**2 / (iv.mpf(4) * qi**2 * q * h)
+                if not r.b < 1:
+                    return None
+                worst[j] = max(worst[j], mp.mpf(r.b))
+                STRIP_CELLS += 1
+    return worst
+
+
 def try_bridge_subinterval(B_a_mp, B_b_mp, eps_s="0.012", max_splits=6000):
     enc = enclose_bitangent_interval(B_a_mp, B_b_mp)
     if enc is None:
@@ -595,35 +678,15 @@ def try_bridge_subinterval(B_a_mp, B_b_mp, eps_s="0.012", max_splits=6000):
     if not (V_L_end.a > TWO_K.b):
         return None
 
-    # 1) Uniform MVT/Taylor strip on LEFT: V in [V_+(B_a) - eps, V_+(B_b)]
-    V_near_L = iv.mpf([V_L_end.a, bt_b["vp"].b])
-    d_nL = iv.sqrt(TWO_K / V_near_L)
-    t_nL = (V_near_L - TWO_K) / span_iv
-    g_lin_nL = g_lo_iv + (g_vp_iv - g_lo_iv) * t_nL
-    qt_lin_nL = g_lin_nL - bmax_of(B_iv) / (iv.mpf(2) * V_near_L)
-    qt_ex_nL = g_exact_int_iv(V_near_L, B_iv) - bmax_of(B_iv) / (iv.mpf(2) * V_near_L)
-    if not (qt_lin_nL.a > 0 and qt_ex_nL.a > 0):
+    # 1)-2) Strips next to V_+(B). On the interior branch, with q = G_B' - bmax/(2V) and
+    # q_i = q_int(V), the excess over H_int is A (q - q_i)^2 / q, and A = s^2 (1-d)^2 / (4 q_i^2):
+    #     excess = s^2 (1-d)^2 (q - q_i)^2 / (4 q_i^2 q).
+    # |q - q_i| <= M |V - V_+(B)| with M = sup |G_B'' - gamma'| over the strip, and
+    # L_B - H_int >= h (V - V_+(B))^2 with h = inf(-H_int''/2) over the strip.
+    ratios = strip_ratios(enc, eps)
+    if ratios is None:
         return None
-    diff_p_nL = m_lin_iv - g_exact_int_p_iv(V_near_L, B_iv)
-    max_dp_sq_L = max(abs(diff_p_nL.a), abs(diff_p_nL.b)) ** 2
-    c_lhs_L = (SIGMA**2 * (iv.mpf(1) - d_nL) ** 2 * max_dp_sq_L) / (iv.mpf(4) * qt_lin_nL * qt_ex_nL)
-    c_rhs_L = -iv.mpf("0.5") * H_int_pp_iv(V_near_L)
-    if not (c_lhs_L.b < c_rhs_L.a):
-        return None
-
-    # 2) Uniform MVT/Taylor strip on RIGHT: V in [V_+(B_a), V_+(B_b) + eps]
-    V_near_R = iv.mpf([bt_a["vp"].a, V_R_start.b])
-    d_nR = iv.sqrt(TWO_K / V_near_R)
-    qt_c_nR = g_vp_iv - bmax_of(B_iv) / (iv.mpf(2) * V_near_R)
-    qt_ex_nR = g_exact_int_iv(V_near_R, B_iv) - bmax_of(B_iv) / (iv.mpf(2) * V_near_R)
-    if not (qt_c_nR.a > 0 and qt_ex_nR.a > 0):
-        return None
-    gp_nR = g_exact_int_p_iv(V_near_R, B_iv)
-    max_dp_sq_R = max(abs(gp_nR.a), abs(gp_nR.b)) ** 2
-    c_lhs_R = (SIGMA**2 * (iv.mpf(1) - d_nR) ** 2 * max_dp_sq_R) / (iv.mpf(4) * qt_c_nR * qt_ex_nR)
-    c_rhs_R = -iv.mpf("0.5") * H_int_pp_iv(V_near_R)
-    if not (c_lhs_R.b < c_rhs_R.a):
-        return None
+    ratio_L, ratio_R = ratios
 
     # 3) Left bridge bulk: I_j x [2k, V_+(B_a) - eps] (exact zero-wrapping L_B(V) >= L_{B_a}(V))
     # Exact algebraic cancellation of (V - 2k) eliminates the 0/0 singularity and
@@ -686,8 +749,8 @@ def try_bridge_subinterval(B_a_mp, B_b_mp, eps_s="0.012", max_splits=6000):
         B_a=float(B_a_mp), B_b=float(B_b_mp),
         g_gap_min=float((g_lo_iv - g_vp_iv).a),
         E_2k=float(E_2k_ub.b),
-        ratio_L=float((c_lhs_L / c_rhs_L).b),
-        ratio_R=float((c_lhs_R / c_rhs_R).b),
+        ratio_L=float(ratio_L),
+        ratio_R=float(ratio_R),
         max_e_L=float(max_e_L), sp_L=sp_L,
         max_e_R=float(max_e_R), sp_R=sp_R,
         V_cut=float(V_cut.b),
@@ -801,6 +864,7 @@ def main():
     worst_e2k_p2 = max(r["E_2k"] for r in leaves_p2)
     print(f"  SUBINTERVALS: {len(leaves_p2)} contiguous leaves covering [8.50, 9.00] (0 gaps, 0 unresolved)")
     print(f"  min(g_lo - g_vp) >= {min_gap_p2:+.6f} > 0 | max E(2k) <= {worst_e2k_p2:+.2e}")
+    print(f"  strips: {STRIP_CELLS} cells")
     print(f"  curv_L ratio <= {max_ratL:.5f} < 1 | curv_R ratio <= {max_ratR:.5f} < 1")
     print(f"  max E_bridge_L <= {worst_eL:+.2e} ({tot_spL} 2D splits) | max E_tail_R <= {worst_eR:+.2e} ({tot_spR} 2D splits)")
     sample_idx2 = sorted(set([0, len(leaves_p2) // 3, (2 * len(leaves_p2)) // 3, len(leaves_p2) - 2, len(leaves_p2) - 1]))

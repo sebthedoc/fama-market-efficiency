@@ -7,6 +7,9 @@ of stationary error s.
 
 Everything is float64 except where an `mp` context is passed.
 """
+import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
 import math
 import numpy as np
 from scipy.optimize import brentq, minimize_scalar

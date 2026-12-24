@@ -1,0 +1,125 @@
+% Front text of Part 2, Strategic trade: abstract and introduction. Input after the common sheet and the common opening.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+
+\section*{Abstract}
+
+Suppose a Gaussian fact can be learned at a cost below what a sole insider would earn. If entry is seen by all and not random, insiders know the fact exactly and trade linearly, and auctions are frequent, exactly one insider enters, and about one third of the initial variance remains at the announcement. Part~1 proves this. We ask what is left when these assumptions change. If the market maker does not see who has entered, one third loses its role, but in every equilibrium the error is at least an explicit positive number that depends only on the entry cost relative to the largest possible profit, however often trade takes place. If entry is seen, a better public report can drive out the last insider and raise the final error, by up to two thirds of the initial variance. If signals differ slightly, about one third survives at a fixed cost, but not if the cost vanishes first. For other laws, a continuous-time equilibrium with one insider leaves more than one third. The linear equilibrium is unique in several classes; for two or more independent insiders general uniqueness is open. No independent human referee has examined the proofs.
+
+\section*{Introduction}
+
+\subsection*{The problem}
+
+A company waits for the result of a trial. The result will be published, nobody knows when, and it can be learned earlier at a cost. Whoever has learned it trades on it, in auctions where the orders are mixed with those of people who know nothing. The market maker sees only the total and sets the price at the best estimate. How wrong is the price when the result is published?
+
+One would expect that a low cost brings in many insiders, and that they compete until the price is nearly right. In the model of this part this need not happen. Two insiders who know the same fact race each other. If auctions are frequent, the race is over almost at once and earns almost nothing. So the second insider stays out even when the cost is low. The first one is alone, is in no hurry, and leaves about a third of the uncertainty in the price.
+
+The model is trade in a lot. The fact $v$ is Gaussian with variance $\Sigma_0$ and is announced at an exponential time with rate $\nu$, independent of everything else. Auctions are held at intervals $\Delta$, and the noise orders in each have variance $\sigma^2\Delta$. A pool of $N$ potential insiders decides at the start who pays $k$ and learns $v$. The largest profit that all insiders together can make is less than
+\[
+ G_{\max}=\sigma\sqrt{\Sigma_0/(2\nu)},\qquad\text{and}\quad z=k/G_{\max}
+\]
+is the cost relative to it. The error is the expected squared error of the last price before the announcement, as a share of $\Sigma_0$. Write $\pi_n$ for the profit of each of $n$ insiders before the cost.
+
+Law~III of Part~1 says: if $\pi_2<k<\pi_1$, exactly one insider enters, and the error tends to $\frac13$ as $\Delta\to0$. Every cost with $0<z<1$ satisfies this condition once $\Delta$ is small. The law rests on premises that a reader may well doubt:
+\begin{enumerate}[label=--]
+\item everybody sees how many have entered before trade begins, and entry is not randomised;
+\item all insiders know the fact exactly, so their information is the same;
+\item strategies are affine in the fact and the last price;
+\item the fact is Gaussian.
+\end{enumerate}
+This part changes them, in most sections one at a time. It also asks what a public report and the time between auctions do while the premises hold.
+
+\subsection*{The idea}
+
+\emph{Profit is paid for in learning.} An informed order earns money only if it moves the price towards the fact. So the profit of all insiders together is bounded by a function of the error alone. The bound is zero if nothing is learned and also if everything is learned at once, and it reaches $G_{\max}$ only at the error $\frac13$ (Theorem~\ref{he:thm:frontier}). This holds for any number of insiders, for all admissible strategies, and whether or not entry is seen. It explains the number one third: it is where a single insider with frequent auctions earns the most.
+
+\emph{Hidden entry costs insiders part of the bound.} If the market maker does not see entry, the price also reacts when nobody has entered, and then it only follows noise. Let $A$ be the probability that somebody has entered. All that is learned is learned in these cases, and the bound on profit shrinks accordingly. Yet on average at least $A$ insiders enter, and each must recover $k$. A small error would leave too little profit for that. This gives a floor.
+
+\emph{A report changes the stake.} Profits are proportional to the standard deviation of what is still unknown. A better public report lowers it, and at some point the last insider no longer covers the cost. Just before that point trade would have reduced the error to about one third of what the report leaves. Just after it nobody trades on the fact, and all of it remains. The jump is two thirds.
+
+\emph{Different signals end the race.} If each insider sees the fact with a different error, each knows something that the others do not, and competition no longer destroys all profit as $\Delta\to0$. The profit $\pi_2$ then has a positive limit. Costs below it bring in a second insider.
+
+\emph{Uniqueness is a different question from optimality.} Against linear prices a linear strategy is a best reply among all strategies. This does not exclude an equilibrium in which prices and strategies are both nonlinear. To exclude it one has to study a nonlinear equation for the strategy, and that is much harder.
+
+\subsection*{The main theorems in words}
+
+\emph{Hidden entry} (Theorem~\ref{hf:thm:floor}). Let the fact be Gaussian, and let the time of its announcement be exponential and independent of the fact, the noise, entry and all orders. Assume:
+\begin{enumerate}[label=(H\arabic*)]
+\item the price is the best estimate given the order flow alone, so the market maker does not see entry;
+\item who enters may be random and correlated, but is independent of the fact and of the noise;
+\item all insiders together earn on average at least $k$ for each one who enters. This is true in every equilibrium.
+\end{enumerate}
+Orders are chosen before the noise of the same auction is drawn, are square integrable, and have summable expected gains. Then for every $\Delta>0$ the error is at least $L_*(z)>0$. The function $L_*$ does not depend on $\Delta$, is nondecreasing, and for $z\ge0.9691$ it equals $1-\mathcal H_*/z^2$ with $\mathcal H_*=0.7278\ldots$; for smaller $z$ it is given by the bound on profit described above. So the floor is $0.272$ at $z=1$, and it exceeds one third from $z=1.045$ on. At low costs it is small: $0.024$ at $z=0.5$. The theorem covers equilibria that are mixed, asymmetric or nonlinear, and it does not matter whether the insiders see each other. For symmetric pools there are floors that are at least as high and do not fall as the pool grows (Proposition~\ref{hf:prop:pool}). In the computed table they are higher for all pools of two or more that it shows.
+
+The floor does not say that an equilibrium exists or that the floor is reached. What replaces the single insider is only partly known. The profile in which nobody enters is never an equilibrium. If the pool has at least two members, the profile of Law~III, with one insider for certain, is an equilibrium among linear strategies exactly when $k$ lies between the profit $\pi_{\rm dev}$ of an unexpected second entrant and $\pi_1$. For a fixed cost with $z<1$ this fails once auctions are frequent enough (Theorem~\ref{he:thm:nopure}).
+
+\emph{Public reports} (Theorem~DR6 in Section~\ref{sec:dr6}). Let the fact have variance $S$ before a public Gaussian report about it. After the report $N\ge1$ potential insiders, or infinitely many, decide with a common cost $k$ whether to enter. Entry is seen and not randomised. The insiders then know the fact exactly and play the equilibrium of Part~1. Compare two reports, one of which is the other with noise added. The better report can lead to the larger final error, measured here as the expected squared error itself and not as a share of what the report leaves. The largest possible increase, over all $\sigma$, $\nu$, $\Delta$, $k$, $S$ and $N$, is two thirds of $S$. It is not attained for any $\Delta>0$. For every $N$, $\sigma$, $\nu$ and $S$ it is approached as $\Delta\to0$, with a cost that tends to $\sigma\sqrt{S/(2\nu)}$ and two reports on either side of the point at which the last insider leaves.
+
+If $k$ and $\Delta$ both tend to zero, that point carries no weight. The largest increase is then in the limit at most one third of $S$. For $N\ge2$ one third is approached, at the point at which the second of two insiders leaves, if $\Delta$ is proportional to $k^2$ with a suitable constant (Theorem~DR1). If entrants randomise independently with the same probability, the error itself tends to zero in that limit, as long as $k$ stays between $\pi_2$ and $\pi_1$ (Theorems~DR3 and~DR4). So the effect depends on how entry is coordinated.
+
+\emph{Different signals} (Corollary~\ref{bl:cor:law}). Let insider $i$ see $v+\varepsilon_i$ with independent Gaussian errors of equal variance, so that any two signals have the correlation $\rho<1$. Let the number of insiders be public, entry not randomised, $N\ge2$, and strategies symmetric, linear and Markov. For all $n\ge2$ and $\Delta>0$ there is exactly one equilibrium of this class with finite continuation values (Corollary~\ref{dh:cor:eq}). As $\Delta\to0$, exactly one insider enters if and only if the cost lies between the limit $\pi_2^c(\rho)>0$ of the profit of each of two insiders and $\sqrt\rho\,G_{\max}$. This interval is never empty, and the error is then $1-\frac23\rho$. At a fixed cost $0<k<G_{\max}$ one third therefore comes back as $\rho\to1$. If instead the cost goes to zero first, at fixed $\rho$, all $N$ enter. The error that remains is positive, and it tends to zero as $\rho\to1$. For these limits profits must fall as insiders are added. In continuous time this is proved for every number of insiders (Theorem~\ref{rd:thm:descent}). For $\Delta>0$ it is proved only when $\Delta$ is small, how small depending on $N$ and $\rho$.
+
+\emph{Other laws of the fact} (Theorem~\ref{ng:thm:ct}, Corollary~\ref{ng:cor:extremal}). Let one insider know a fact with any law of finite variance, and let trade be continuous. There is an explicit equilibrium with exact Bayesian prices. In it the insider earns $\kappa\,G_{\max}$ with $\kappa\le1$, and the error is at least $\frac13$. Each holds with equality only for the Gaussian law. For a fact with two equally likely values the error is $0.4726$. For symmetric laws $\kappa$ gives an upper and a lower bound on the error. The upper bound is sharp for every $\kappa$, and the lower bound is attained exactly when $\kappa^2\ge\frac35$ (Theorem~\ref{md:thm:kappa}). At every $\Delta>0$ there is an explicit profile with exact prices to which no strategy with integrable gains can add more than $4\nu\Delta\,\kappa\,G_{\max}$ of profit (Theorem~\ref{ng:thm:discrete}). It is an approximate equilibrium and not an exact one. If the market maker is restricted to the best linear rule, the linear equilibrium of Part~1, its profits and errors, and the limit one third hold for every law with variance $\Sigma_0$ (Proposition~\ref{ng:prop:linear}).
+
+\subsection*{Uniqueness: what is proved and what is open}
+
+The linear equilibrium of Part~1 is the only one among affine Markov strategies. Beyond that class this part proves the following.
+\begin{enumerate}[label=--]
+\item \emph{No profitable deviation.} Against the linear profile no admissible strategy earns more than the linear one, be it nonlinear, randomised or dependent on the past (Proposition~\ref{bl:prop:nodev}). This is optimality, not uniqueness.
+\item \emph{One auction, one insider.} The linear equilibrium is the only one among measurable strategies. This is due to \citet{monteirotourky2026}, who complete work of \citet{mclennan2017}.
+\item \emph{One auction, several independent insiders.} The linear equilibrium is the only symmetric one in pure strategies in a neighbourhood of itself, in a norm that controls two derivatives with weights. The radius is explicit and very small (Theorem~\ref{nu:thm:main}). For two to six, eight and ten insiders, larger radii are computer-assisted, for instance $0.045$ for two (Theorem~\ref{mr:thm:radii}). Without this restriction uniqueness is open, also among continuous symmetric equilibria. A sharp inequality that every continuous symmetric equilibrium satisfies, with equality only for the linear one, does not decide the question (Theorem~\ref{mt:thm:main}).
+\item \emph{One auction, near one insider.} Let $N\ge2$ insiders each count the profits of the others with a weight $c$. There is a number $c_*<1$, the same for all $N$, such that for $c_*\le c\le1$ the game has exactly one continuous symmetric equilibrium, and it is linear (Theorem~\ref{gu:thm:near}). Neither size nor slope of the strategies is restricted. The number $c_*$ is not computed, and independent insiders, $c=0$, are not covered.
+\item \emph{Continuous time, one insider.} The pricing rule is unique among smooth rules in which the price is a Markov process, provided that the insider's value function is a classical solution of its equation (Theorem~\ref{dn:thm:unique}; the class is Definition~\ref{dn:def:class}). For other laws of finite variance there is at most one such rule (Corollary~\ref{dn:cor:general}).
+\item \emph{Repeated auctions, one insider.} Uniqueness is proved in three classes of smooth equilibria in which one number summarises the past for the market maker, under regularity conditions stated there: strategies that depend on the gap between fact and price (Corollary~\ref{dn:cor:gap}); strategies that are affine in the fact with coefficients that depend on the price in any smooth way (Theorem~\ref{dn:thm:condaffine}); and strategies that are affine in a transform of the fact, with a public term that is affine in the state (Theorem~\ref{dn:thm:psiaffine}).
+\item \emph{Repeated auctions, several insiders.} Outside the affine class the only result here is for insiders who all use the same strategy in the gap between fact and price, and it assumes that what remains unknown after each auction is independent of the past (Proposition~\ref{nu:thm:levy-cramer}). The rest is open.
+\end{enumerate}
+
+\subsection*{A map}
+
+\begin{enumerate}[label=--]
+\item \emph{The floor under hidden entry.} Chapter~\ref{ch:hidden-floor}. It comes first because it needs nothing from the other chapters.
+\item \emph{Public reports.} Sections~\ref{sec:dr-setting} to~\ref{sec:dr-lit}. Besides the results above: a second cost that differs across facts, and the time between auctions that a planner would choose.
+\item \emph{Different signals and nonlinear strategies.} Chapter~\ref{ch:beyond-linear}, with the ordering of profits in Section~\ref{mod:rd}.
+\item \emph{Other laws.} Chapter~\ref{ch:nongaussian}, with the sharp bounds in Section~\ref{mod:md}. Appendix~\ref{app:nongaussian_limits} treats auctions at a positive interval, for the most part for a fact with two values.
+\item \emph{More on hidden entry.} Appendix~\ref{app:hidden_entry}. It contains the bound on profit in full, bounds on the number of entrants and the floors for symmetric pools, and Section~\ref{he:sec:status} lists what is known. Existence is proved for two potential insiders when strategies and deviations are restricted to bounded Lipschitz functions (Theorem~\ref{dh2:thm:exist}), and for one potential insider and one auction without a bound on orders, at the cost that the equilibrium itself generates (Theorem~\ref{hu:thm:one}).
+\item \emph{The time between auctions.} Appendix~\ref{app:delta_cs}. With observed entry, a longer interval lowers the profit of a sole insider, while the profit of each of several first rises and then falls. So it can raise or lower the error. The appendix says when, and what can be learned about this from data. Part~9 uses it.
+\item \emph{Uniqueness.} Appendix~\ref{app:nonlinear_uniqueness}, with the result near one insider in Section~\ref{gu:sec:main} and repeated auctions in Section~\ref{dn:sec:overview}.
+\item \emph{Further results.} Section~\ref{ha:app:ree} and the section after it leave the lot and treat competitive markets with several assets: discontinuous equilibria exist under stated conditions, and none reveals everything. Section~\ref{cb:sec:kyle} finds all fixed points of best-reply iteration in the model of \citet{kyle1985} with $N$ auctions. There are $2^N$, and one of them is the equilibrium.
+\end{enumerate}
+
+\subsection*{Related work}
+
+The market is that of \citet{kyle1985}. For a fixed number of at least two insiders with the same information, \citet{holdensubrahmanyam1992} show that information is revealed almost at once as auctions become frequent. A random announcement time with one insider is studied by \citet{caldenteystacchetti2010}, and the one-insider equilibrium of Part~1 is a special case of theirs.
+
+\emph{Hidden entry.} Uncertainty about whether a trader is informed is studied by \citet{chakrabortyyilmaz2004jet}, \citet{backcrottyli2018} and \citet{rossitinn2021}, and acquisition of information that others do not see by \citet{banerjeebreondrish2020}. \citet{cetinlin2026} study a one-period market with a random number of insiders that the liquidity suppliers do not see. We are not aware of an earlier bound on profit by the error, or of an earlier floor on the error, for a random number of insiders.
+
+\emph{Public reports.} That disclosure can reduce what traders spend on their own information is known \citep{diamond1985}, and \citet{fosterviswanathan1993} find that with elliptical beliefs other than normal ones the count of insiders is a step function of the public signal. Disclosure can also have the opposite effect (\citealp{aoyagi2025}; \citealp{banerjeebreondrish2022} for a single trader). With normal beliefs the count does not depend on the value of the signal, but it does depend on the precision of the report, and reports are compared here by their precision. For this comparison the one-period equations of \citet{fosterviswanathan1993} imply that the largest increase is one half, and one sixth if the exit of the last insider is excluded. We derive these two numbers; they are not stated in that paper. We are not aware of the bounds two thirds and one third for repeated auctions. The papers were compared by their statements, not by their proofs.
+
+\emph{Different signals.} The recursion is that of \citet{fosterviswanathan1996}, and the continuous-time solution is that of \citet{backcaowillard2000} after a change of clock. They also show that with identical signals there is no linear equilibrium in continuous time. \citet{choilarsen2026} prove existence and convergence on a fixed horizon. Added here are the random announcement, the ordering of profits, and the consequences for entry.
+
+\emph{Other laws and uniqueness.} The approach to other laws goes back to \citet{back1992}, and the equilibrium for two values is that of \citet{backbaruch2004}. For finitely many auctions with finitely many values of fact and noise, \citet{kuhnlorenz2025} prove existence in mixed strategies. Our noise is Gaussian, and that case is not covered there. For uniqueness see the preceding subsection. We know of no global result for two or more independent insiders.
+
+\emph{Further results.} The construction of discontinuous equilibria follows \citet{palvolgyiventer2015}, in the economy of \citet{chabakauri2022}. That best-reply iteration is unstable for at least three auctions was shown by \citet{cetinlarsen2024}.
+
+The search behind these remarks was by topic, author and title. It does not show that no precedent exists.
+
+\subsection*{What is not known}
+
+\begin{enumerate}[label=--]
+\item \emph{Existence with hidden entry.} For two or more potential insiders and strategies without a bound, existence is open even for one auction. For one potential insider it is open at a prescribed cost, and for more than one auction.
+\item \emph{The error with hidden entry.} Whether it has a limit as $\Delta\to0$ is open, and so is its value. Without symmetry it is not known whether it exceeds one third for $z<1.0449$. We do not know whether the floor $L_*$ can be improved. Numerical values of hidden-entry equilibria at entry probabilities of $0.7$ and above rest on a truncation that a heuristic argument puts in doubt; Section~\ref{he:sec:num} states the resulting conjecture.
+\item \emph{Hidden or observed.} Whether hiding entry makes prices better or worse is open for most costs below $G_{\max}$ when observed entry is randomised.
+\item \emph{Different signals.} Signals of unequal precision, correlated errors, signals that arrive over time, and randomised entry are not treated.
+\item \emph{Other laws with several insiders.} For two insiders and a fact with two values, a formal expansion gives a profit of order $\Delta^{1/3}$. A bound of order $\Delta^{1/6}$ is proved under hypotheses on the equilibrium that are not verified. Existence of such an equilibrium in repeated auctions with Gaussian noise is open. For one insider, repeated auctions at a positive interval and a fact that is not Gaussian, an exact equilibrium is known only in special cases (Appendix~\ref{app:nongaussian_limits}).
+\item \emph{Uniqueness.} The main open case is one auction with two independent insiders. Remark~\ref{gu:rem:gap} gives the inequality that is missing, and Section~\ref{dn:sec:obstruction} what is missing for repeated auctions with one insider. A numerical search found no increasing nonlinear solution; this proves nothing.
+\item \emph{Outside the model.} Announcement times that are not exponential, insiders who choose when to enter, and a price grid are not covered by the theorems on the lot.
+\end{enumerate}
+
+\subsection*{How this part is built}
+
+This part can be read without the others. The results of Part~1 that it uses are printed under the heading ``Results used from other parts'', with all hypotheses. The equilibrium of the lot and the limit of randomised entry are printed with their proofs, because proofs of this part use their steps. ``Law~III'' and ``the strategic law'' always mean the result on one insider described above.
+
+Some letters change their meaning between sections, and each section says what it uses. The most dangerous ones are these. $D$ is the final loss in the sections on public reports, and $\nu\Delta$ in the imported results, in Chapter~\ref{ch:nongaussian} and in most appendices. $\Phi$ is the bound on profit in most of Appendix~\ref{app:hidden_entry} and the normal distribution function in Chapter~\ref{ch:nongaussian}. $\kappa$ is the factor of the profit there, and other quantities elsewhere. In Section~\ref{gu:sec:main} $n$ need not be an integer. $D$ has a third meaning in Section~\ref{bd:sec:d4}, where it is the normalized defect of a constant-signal profile. $g_n(r)$ is the function whose root gives the equilibrium coefficient in the imported results and in Appendix~\ref{app:delta_cs}, while $g_n(\xi)$ in Chapter~\ref{ch:beyond-linear} and Section~\ref{mod:rd} is an incomplete-gamma expression.
+
+The evidence is of different kinds. The rational inequalities at the core of Theorem~DR6 have been checked in Lean, with the ordering of profits and errors as hypotheses; the reduction to them and the entry game have not. For some other results a part of the proof has been checked in Lean; the record lists them. Some constants and ranges are computer-assisted, and the text says which. Programs described as distributed with this edition are in the directory \nolinkurl{verification/generators} of its public files, in the subdirectory that the text names. For several floating-point checks the text says that the program is not distributed; no theorem rests on these checks, and where a printed constant does, the text says so. Results called numerical or formal are not proofs. Independent human referees have not examined the proofs.
+\par\endgroup

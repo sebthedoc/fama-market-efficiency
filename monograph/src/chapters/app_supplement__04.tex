@@ -1,0 +1,422 @@
+% piece of app_supplement
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\providecommand{\Nn}{}\renewcommand{\Nn}{\mathcal{N}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\section{Discontinuous equilibria with several assets}\label{ha:app:ree}
+
+The price function of a noisy rational expectations economy need not be
+unique. For one risky asset, \citet{palvolgyiventer2015} construct a
+continuum of discontinuous equilibria in which the price reveals on
+which side of a linear cut the signal lies. For the multi-asset economy
+with contingent claims of \citet{chabakauri2022}, whose equilibrium with
+continuous prices is unique, the existence of such equilibria is left
+open (in a footnote of that paper). This section constructs them
+(Theorems~\ref{ha:thm:cut} and~\ref{ha:thm:cutlarge}), characterises
+within the class of continuous cuts when they can exist
+(Proposition~\ref{ha:prop:contcut}), and shows that no equilibrium is
+fully revealing (Theorem~\ref{ha:thm:fr}). The linear-cut construction
+is that of \citet{palvolgyiventer2015}; what is added is the reduction
+of the multi-asset problem to one dimension and the conditions under
+which it succeeds. Existence and uniqueness of equilibrium in a
+class of noisy rational expectations models outside the normal case are
+established by \citet{breondrish2015}. A targeted literature search,
+which included the works citing \citet{chabakauri2022}, found no
+construction of discontinuous equilibria with several assets and no
+earlier statement of Theorems~\ref{ha:thm:cut}, \ref{ha:thm:cutlarge}
+and~\ref{ha:thm:fr} or of Proposition~\ref{ha:prop:contcut}.
+The search was not exhaustive.
+
+The notation of this section is that of \citet{chabakauri2022} and is
+independent of all other sections: $w$, $Q$, $z$, $s$, $k$, $h$, $D$,
+$R$ and $\Gamma$ below are not the objects that carry these letters in
+other places.
+
+\subsection{Economy}
+The economy is the complete-market case of
+\citet{chabakauri2022}. There are $N\ge2$ states with probabilities
+$\pi_n(\varepsilon)\propto e^{a_n+b_n\varepsilon}$, the $b_n$ distinct,
+a bond with zero interest rate and $N-1$ Arrow securities. Noise supply
+is $\nu\sim\Nn(0,\Sigma_\nu)$ with $\Sigma_\nu$ positive definite,
+independent of $\varepsilon$. Informed traders (mass $h\in(0,1)$, CARA
+coefficient $\gamma_I$) observe $\varepsilon$; uninformed traders (mass
+$1-h$, coefficient $\gamma_U$) observe prices. The prior of $\varepsilon$
+has density proportional to
+$\sum_je^{a_j+b_j\varepsilon}\,e^{-(\varepsilon-\mu_0)^2/(2\sigma_0^2)}$,
+and clearing is $h\theta_I+(1-h)\theta_U+\nu=0$. Let $\Delta a,\Delta b$
+be the vectors of $a_n-a_N$, $b_n-b_N$ for $n<N$, and
+\[
+ k=\frac h{\gamma_I},\quad c_U=\frac{1-h}{\gamma_U},\quad
+ \Gamma=k+c_U,\quad w=\Sigma_\nu^{-1}\Delta b,\quad
+ Q=\Delta b^\top w>0,\quad \mathsf A=\sigma_0^{-2}+k^2Q .
+\]
+Let $s=k\,\Delta b\,\varepsilon+\nu$ and $z=w^\top s$. A \emph{cut} is a
+measurable function $t:\R\to\R$; it divides each set $\{s=\text{const}\}$
+into the two cells $\{c\,(\varepsilon-t(z))\ge0\}$, $c\in\{+1,-1\}$.
+
+With log price ratios $y_n=\log(q_n/q_N)$, complete markets and CARA
+utility give the demands
+$\theta_{i,n}=\gamma_i^{-1}[\log(\pi^i_n/\pi^i_N)-y_n]$, where $\pi^i$ is
+the posterior of trader type $i$. The informed log odds are
+$\Delta a+\Delta b\,\varepsilon$, so clearing is equivalent to
+\begin{equation}\label{ha:eq:clear}
+ \Gamma y=k\Delta a+s+c_U\ell^U,\qquad
+ \ell^U_n=\log(\pi^U_n/\pi^U_N).
+\end{equation}
+The likelihood of $\varepsilon$ given $s$ is proportional to
+$\exp(k\varepsilon z-k^2Q\varepsilon^2/2)$. If the uninformed know $s$
+and the cell $c$, their posterior state probabilities are therefore
+proportional to
+$e^{a_n}\int_{\mathrm{cell}}e^{-\mathsf Ax^2/2+B_nx}dx$ with
+$B_n=b_n+\mu_0/\sigma_0^2+kz$, which depends on $s$ only through $z$.
+Write $\ell^U_c(z)$ for the resulting log odds, $y(s,c)$ for the
+solution of \eqref{ha:eq:clear}, and
+\[
+ \phi_c(z)=z+c_U\,w^\top\ell^U_c(z),\qquad c\in\{+1,-1\}.
+\]
+
+\begin{definition}\label{ha:def:cuteq}
+A \emph{cut equilibrium} with cut $t$ is the price function
+$(\varepsilon,\nu)\mapsto y(s,c)$ in the case where $(s,c)\mapsto y(s,c)$
+is injective. It is a \emph{linear-cut equilibrium} if
+$t(z)=D-z/(c_UQ)$ for some $D\in\R$, and a \emph{continuous-cut
+equilibrium} if $t$ is continuous.
+\end{definition}
+
+\begin{lemma}\label{ha:lem:reduce}
+A cut equilibrium is a rational expectations equilibrium in which the
+uninformed learn exactly $(s,c)$ from prices, and the price is
+discontinuous across $\{\varepsilon=t(w^\top s)\}$. The map $y$ is
+injective if and only if $\phi_+$ and $\phi_-$ are injective and have
+disjoint ranges.
+\end{lemma}
+
+\begin{proof}
+If $y$ is injective, observing the price is equivalent to observing
+$(s,c)$, the beliefs used to define $y$ are the conditional
+probabilities given the price, demands are optimal given these beliefs,
+and \eqref{ha:eq:clear} is market clearing. Applying $w^\top$ to
+\eqref{ha:eq:clear} gives $w^\top(\Gamma y(s,c)-k\Delta a)=\phi_c(z)$.
+If $\phi_\pm$ are injective with disjoint ranges, then $y$ determines
+$c$ and $z$, hence $\ell^U_c(z)$, hence $s$ by \eqref{ha:eq:clear}.
+Conversely, if $\phi_c(z)=\phi_{c'}(z')$ with $(c,z)\ne(c',z')$, choose
+any $s$ with $w^\top s=z$ and put
+$s'=s+c_U(\ell^U_c(z)-\ell^U_{c'}(z'))$. Then $w^\top s'=z'$ and
+$y(s,c)=y(s',c')$, so $y$ is not injective. Injectivity gives
+$y(s,+)\ne y(s,-)$, which is the discontinuity.
+\end{proof}
+
+\subsection{Linear cuts}
+
+Let $\mathrm R=\bar\Phi/\varphi$ be the Mills ratio of the standard
+normal law, $g=\log\mathrm R$ and $\lambda=-g'$. From
+$\mathrm R'(u)=u\mathrm R(u)-1$, $\lambda(u)=1/\mathrm R(u)-u>0$, and
+$g''=1-\varrho'$ where $\varrho=1/\mathrm R$ is the hazard rate. By the
+inequality of \citet{sampford1953}, $0<\varrho'<1$, so $0<g''<1$: $g$ is
+strictly decreasing and strictly convex. Put
+$u_n=\sqrt{\mathsf A}\,t(z)-B_n/\sqrt{\mathsf A}$, so that
+$u_n-u_N=-d_n$ with $d_n=\Delta b_n/\sqrt{\mathsf A}$. Completing the
+square,
+$\int_t^\infty e^{-\mathsf Ax^2/2+B_nx}dx
+\propto\mathrm R(u_n)\,e^{B_nt}$ and
+$\int_{-\infty}^te^{-\mathsf Ax^2/2+B_nx}dx
+\propto\mathrm R(-u_n)\,e^{B_nt}$ with a factor that does not depend on
+$n$, hence for any cut
+\begin{equation}\label{ha:eq:phi}
+ \phi_c(z)=z+c_U\,w^\top\Delta a+c_UQ\,t(z)
+ +c_U\sum_{n<N}w_n\bigl[g(cu_n)-g(cu_N)\bigr].
+\end{equation}
+
+\begin{theorem}[linear cuts under a sign condition]\label{ha:thm:cut}
+Assume that $w_n\,\Delta b_n\ge0$ for every $n<N$, for some choice of
+the reference state $N$. Then for every $D\in\R$ the linear cut
+$t(z)=D-z/(c_UQ)$ defines a cut equilibrium. Thus there is a continuum
+of rational expectations equilibria, indexed by $D$, in which the
+uninformed learn $s$ and the sign of $\varepsilon-t(z)$ and the price is
+discontinuous.
+\end{theorem}
+
+The condition holds when $N=2$ and when $\Sigma_\nu$ is diagonal. These
+equilibria are partially revealing and differ from the continuous
+equilibrium of the economy.
+
+\begin{proof}
+For the linear cut the terms $z+c_UQ\,t(z)$ in \eqref{ha:eq:phi} sum to
+$c_UQD$, so with $D^\ast=c_U(w^\top\Delta a+QD)$
+\[
+ \phi_c(z)-D^\ast=c_U\sum_{n<N}w_n\bigl[g(cu_n)-g(cu_N)\bigr].
+\]
+If $\Delta b_n>0$ then $u_n<u_N$ and $w_n\ge0$; if $\Delta b_n<0$ both
+inequalities reverse; $\Delta b_n\ne0$ because the $b_n$ are distinct.
+Since $g$ is strictly decreasing, every term is nonnegative for $c=+1$
+and nonpositive for $c=-1$, and $Q=\sum_nw_n\Delta b_n>0$ makes one of
+them nonzero. So $\phi_+>D^\ast>\phi_-$. Finally,
+$du_n/dz=-\rho$ with
+$\rho=\sqrt{\mathsf A}/(c_UQ)+k/\sqrt{\mathsf A}>0$ for every $n$, so
+\[
+ \phi_c'(z)=-c\,\rho\,c_U\sum_{n<N}w_n
+ \bigl[g'(cu_n)-g'(cu_N)\bigr]>0
+\]
+by strict convexity of $g$ and the sign condition.
+Lemma~\ref{ha:lem:reduce} applies.
+\end{proof}
+
+For the linear cut put
+\[
+ F_+(u)=\sum_{n<N}w_n[g(u-d_n)-g(u)],\qquad
+ F_-(u)=\sum_{n<N}w_n[g(u+d_n)-g(u)],
+\]
+so that $\phi_+-D^\ast=c_UF_+(u_N)$ and $\phi_--D^\ast=c_UF_-(-u_N)$,
+where $u_N$ decreases from $+\infty$ to $-\infty$ as $z$ increases. By
+Lemma~\ref{ha:lem:reduce}, the linear cut defines a cut equilibrium if
+$F_+>0>F_-$ on $\R$, $F_+$ is strictly decreasing and $F_-$ is strictly
+increasing. These conditions involve only $(w,\Delta b,\mathsf A)$.
+
+\begin{theorem}[linear cuts at high precision]\label{ha:thm:cutlarge}
+For every positive definite $\Sigma_\nu$ there is $\mathsf A_0$,
+depending only on $w$ and $\Delta b$, such that for
+$\mathsf A\ge\mathsf A_0$ the linear cut defines a cut equilibrium for
+every $D$, without any sign condition.
+\end{theorem}
+
+In words, for Theorems~\ref{ha:thm:cut} and~\ref{ha:thm:cutlarge}: in
+this competitive market with several assets there is a continuum of
+equilibria in which the price jumps and thereby tells the uninformed on
+which side of a cut the signal of the informed lies. This holds under a
+sign condition on the noise, or without it when the informed are precise
+enough. The equilibria of these two theorems do not reveal the signal
+completely.
+
+
+\begin{proof}
+Since $g(u-d)-g(u)=\int_0^d\lambda(u-r)\,dr$ and
+$\sum_nw_nd_n=Q/\sqrt{\mathsf A}$,
+\[
+ F_+(u)=\frac{Q\lambda(u)}{\sqrt{\mathsf A}}
+ +\sum_nw_n\int_0^{d_n}[\lambda(u-r)-\lambda(u)]\,dr
+ \ge\frac{Q\lambda(u)}{\sqrt{\mathsf A}}
+ -\frac{M_2(u)}{2\mathsf A}\sum_n|w_n|\Delta b_n^2,
+\]
+where $M_2(u)=\sup_{|x-u|\le\bar d}g''(x)$ and $\bar d=\max_n|d_n|$,
+because $\lambda'=-g''$. From $\mathrm R'=u\mathrm R-1$ and the
+expansion $\mathrm R(u)=u^{-1}-u^{-3}+3u^{-5}+O(u^{-7})$ as
+$u\to\infty$, one has $\lambda(u)\sim1/u$, $g''(u)\sim1/u^2$ and
+$g'''(u)\sim-2/u^3$ as $u\to\infty$, while $\lambda(u)\sim|u|$,
+$g''(u)\to1$ and $g'''(u)\to0$ as $u\to-\infty$. Hence the ratio
+$M_2/\lambda$ is bounded on $\R$, uniformly for bounded $\bar d$, and
+$F_+>0$ for large $\mathsf A$. Next,
+\[
+ F_+'(u)=-\sum_nw_n\int_{u-d_n}^ug''(x)\,dx
+ \le-\frac{Qg''(u)}{\sqrt{\mathsf A}}
+ +\frac{M_3(u)}{2\mathsf A}\sum_n|w_n|\Delta b_n^2,
+\]
+where $M_3(u)=\sup_{|x-u|\le\bar d}|g'''(x)|$. The ratio $M_3/g''$ is
+bounded by the same asymptotics, so $F_+'<0$ for large $\mathsf A$. The
+argument for $F_-$ is the same with the signs reversed. Because $\bar d$
+decreases in $\mathsf A$, the bounds hold for all $\mathsf A$ beyond a
+threshold.
+\end{proof}
+
+\begin{remark}[an explicit threshold]\label{ha:rem:A0}
+Let $c_2=\sup g''/\lambda$ and $c_3=\sup|g'''|/g''$. Since
+$|(\log\lambda)'|\le c_2$ and $|(\log g'')'|\le c_3$, the proof gives
+$M_2(u)\le c_2e^{c_2\bar d}\lambda(u)$ and
+$M_3(u)\le c_3e^{c_3\bar d}g''(u)$, so the conclusion of
+Theorem~\ref{ha:thm:cutlarge} holds whenever
+\[
+ \sqrt{\mathsf A}>\max\bigl\{c_2e^{c_2\bar d},c_3e^{c_3\bar d}\bigr\}
+ \,\frac{\sum_n|w_n|\Delta b_n^2}{2Q},\qquad
+ \bar d=\frac{\max_n|\Delta b_n|}{\sqrt{\mathsf A}} .
+\]
+Numerically $c_2=0.4895$ and $c_3=0.6071$. These two values are
+numerical evaluations and not proved bounds, so the explicit threshold
+is a numerical statement; the existence of $\mathsf A_0$ in
+Theorem~\ref{ha:thm:cutlarge} does not depend on them.
+\end{remark}
+
+\subsection{Continuous cuts and the role of the sign condition}
+
+For a general cut, write $u=u_N(z)=\sqrt{\mathsf A}\,t(z)
+-B_N(z)/\sqrt{\mathsf A}$ and substitute
+$t=u/\sqrt{\mathsf A}+B_N(z)/\mathsf A$ into \eqref{ha:eq:phi}:
+\begin{equation}\label{ha:eq:phigen}
+ \phi_\pm(z)=\vartheta z+C_0+c_U\,H_\pm\bigl(u(z)\bigr),\qquad
+ H_+(u)=\frac{Qu}{\sqrt{\mathsf A}}+F_+(u),\quad
+ H_-(u)=\frac{Qu}{\sqrt{\mathsf A}}+F_-(-u),
+\end{equation}
+with $\vartheta=1+c_UQk/\mathsf A>0$ and
+$C_0=c_Uw^\top\Delta a+c_UQ(b_N+\mu_0/\sigma_0^2)/\mathsf A$. Let
+$\psi(x)=g(x)-g(-x)=\log(\bar\Phi(x)/\Phi(x))$, an odd and strictly
+decreasing function, and
+\[
+ \Xi(u)=H_+(u)-H_-(u)=\sum_{n<N}w_n\bigl[\psi(u-d_n)-\psi(u)\bigr].
+\]
+From $g'(x)=x-1/\mathrm R(x)$ one obtains the limits used below:
+$g(x+d)-g(x)\to0$ as $x\to+\infty$ and
+$g(x+d)-g(x)-xd\to d^2/2$ as $x\to-\infty$. Hence, with
+$c_0=\sum_nw_nd_n^2/2$,
+\begin{equation}\label{ha:eq:Hlim}
+\begin{aligned}
+ H_+(u)&\to c_0\ \ (u\to-\infty),&\qquad H_+(u)&\to+\infty\ \ (u\to+\infty),\\
+ H_-(u)&\to-\infty\ \ (u\to-\infty),&\qquad H_-(u)&\to c_0\ \ (u\to+\infty),
+\end{aligned}
+\end{equation}
+and $\Xi'(u)\to\pm Q/\sqrt{\mathsf A}$ as $u\to\pm\infty$, while
+$H_-'(u)\to Q/\sqrt{\mathsf A}$ as $u\to-\infty$. Consequently
+$\max\{0,\Xi',-H_-'\}$ vanishes near $-\infty$, the function
+\[
+ \mathcal K(u)=\Xi(u)-\int_{-\infty}^u\max\{0,\Xi',-H_-'\}\,dx
+\]
+is finite and nonincreasing, and
+$K_\infty=\lim_{u\to\infty}\mathcal K(u)\in[-\infty,\infty)$ exists.
+
+\begin{proposition}[continuous cuts]\label{ha:prop:contcut}
+\begin{enumerate}
+\item[(a)] If a continuous-cut equilibrium exists, then $\Xi(u)\ge0$
+ for every $u\in\R$.
+\item[(b)] If $K_\infty>0$, then a continuous-cut equilibrium exists,
+ with $\phi_+>D'>\phi_-$, for every level $D'\in\R$.
+\end{enumerate}
+Both conditions depend only on $(w,\Delta b,\mathsf A)$. Under the sign
+condition of Theorem~\ref{ha:thm:cut} every term of $\Xi$ is
+nonnegative.
+\end{proposition}
+
+\begin{proof}
+(a) By Lemma~\ref{ha:lem:reduce}, $\phi_+$ and $\phi_-$ are injective
+with disjoint ranges. They are continuous by \eqref{ha:eq:phigen},
+hence strictly monotone, and their ranges are disjoint intervals, so
+there is a level $D'$ with either $\phi_-\le D'\le\phi_+$ or
+$\phi_+\le D'\le\phi_-$ on $\R$. Put
+$\beta(z)=(D'-C_0-\vartheta z)/c_U$, a decreasing bijection of $\R$. In
+the second case $H_-(u(z))\ge\beta(z)$ for all $z$, which is impossible
+as $z\to-\infty$ because $H_-$ is bounded above by \eqref{ha:eq:Hlim}.
+In the first case $H_-(u(z))\le\beta(z)\le H_+(u(z))$. As
+$z\to-\infty$, $\beta\to+\infty$, and $H_+$ is bounded on every
+half-line $(-\infty,u_1]$, so $u(z)\to+\infty$. As $z\to+\infty$,
+$\beta\to-\infty$, and $H_-$ is bounded below on every half-line
+$[u_1,\infty)$, so $u(z)\to-\infty$. The function $u$ is continuous
+because $t$ is, so it takes every real value, and
+$\Xi(u)=H_+(u)-H_-(u)\ge0$ for every $u$.
+
+(b) Choose $\iota_0>0$ and a positive integrable function $\eta$ with
+$\iota_0+\int_{\R}\eta<K_\infty$, and put
+\[
+ I(u)=\iota_0+\int_{-\infty}^u\bigl(\max\{0,\Xi',-H_-'\}+\eta\bigr)dx,
+ \qquad\beta(u)=H_-(u)+I(u).
+\]
+Then $\beta'\ge\eta>0$, $\beta(u)\to-\infty$ as $u\to-\infty$ by
+\eqref{ha:eq:Hlim}, and $\beta(u)\to+\infty$ as $u\to+\infty$ because
+$\int^u\Xi'\to\infty$. So $\beta$ is an increasing bijection of $\R$.
+Define the cut through the decreasing bijection
+$z(u)=(D'-C_0-c_U\beta(u))/\vartheta$ and its continuous inverse
+$u(z)$, that is $t(z)=u(z)/\sqrt{\mathsf A}+B_N(z)/\mathsf A$. By
+\eqref{ha:eq:phigen},
+\[
+ \phi_-=D'-c_U\,I(u(z)),\qquad
+ \phi_+=D'+c_U\bigl(\Xi-I\bigr)(u(z)).
+\]
+The function $I$ is positive and strictly increasing in $u$. The
+function $\Xi-I=\mathcal K-\iota_0-\int_{-\infty}^u\eta$ is strictly
+decreasing in $u$ and bounded below by
+$K_\infty-\iota_0-\int_{\R}\eta>0$. Since $u(z)$ is decreasing, both
+$\phi_+$ and $\phi_-$ are strictly increasing in $z$, and
+$\phi_+>D'>\phi_-$. Lemma~\ref{ha:lem:reduce} applies.
+\end{proof}
+
+\begin{corollary}[no continuous cut at low precision]\label{ha:cor:smallA}
+Let $\Lambda(x)=\sum_{n<N}w_n\bigl[x|x|-(x-\Delta b_n)|x-\Delta b_n|
+\bigr]$. If $\Lambda(x_0)<0$ for some $x_0$, in particular if
+$\sum_nw_n\Delta b_n|\Delta b_n|<0$, then for all sufficiently small
+$\mathsf A$ (with $w$ and $\Delta b$ fixed) no continuous-cut
+equilibrium exists.
+\end{corollary}
+
+\begin{proof}
+From $\log\bar\Phi(x)=-x^2/2-\log x+O(1)$ as $x\to\infty$ and oddness,
+$\psi(x)=-x|x|/2+O(\log(2+|x|))$. Therefore
+$2\mathsf A\,\Xi(x/\sqrt{\mathsf A})\to\Lambda(x)$ as
+$\mathsf A\to0$ for every fixed $x$, and $\Xi(x_0/\sqrt{\mathsf A})<0$
+for small $\mathsf A$. Proposition~\ref{ha:prop:contcut}(a) applies. The
+special case is $x_0=0$.
+\end{proof}
+
+A converse holds: if $\min_{\R}\Lambda>0$, then $\min_{\R}\Xi>0$ for all
+sufficiently small $\mathsf A$, with the explicit bound
+\eqref{cb:eq:xilow} (Proposition~\ref{cb:prop:diffuse}).
+
+\begin{numresult}[a three-state example]\label{ha:num:three}
+Let $N=3$, $w=(2,-1)$ and $\Delta b=(1,1.9)$, so that $Q=0.1$, the sign
+condition fails and $\Lambda(0)=-1.61<0$. Evaluation of $F_\pm$ and
+$\Xi$ at 30 digits gives the following.
+\begin{enumerate}
+\item[(i)] At $\mathsf A=1.5628$, $\min F_+=-0.346$ and
+ $\min\Xi=-0.268$: the ranges of $\phi_+$ and $\phi_-$ overlap for the
+ linear cut, and by Proposition~\ref{ha:prop:contcut}(a) no
+ continuous-cut equilibrium exists.
+\item[(ii)] $\min\Xi$ changes sign between $\mathsf A=8.14505$
+ ($\min\Xi=-8.0\times10^{-8}$) and $\mathsf A=8.14515$
+ ($\min\Xi=+4.4\times10^{-7}$). Below this value no continuous-cut
+ equilibrium exists.
+\item[(iii)] For the linear cut, $F_+>0>F_-$ holds from
+ $\mathsf A\approx19.41$, but $F_+$ is not monotone until
+ $\mathsf A\approx29.88$; the linear cut defines a cut equilibrium at
+ $\mathsf A=29.95$ and $\mathsf A=40$ and not at $\mathsf A=29.8$.
+\end{enumerate}
+Between the values in (ii) and (iii) the linear cut fails, but numerical
+quadrature gives $K_\infty=\min\Xi>0$ at $\mathsf A=9$, $11.1$, $15$
+and $25$ (for instance $K_\infty=0.0102$ at $\mathsf A=11.1$), so by
+Proposition~\ref{ha:prop:contcut}(b) continuous-cut equilibria with
+nonlinear cuts exist there. At these four values the equality holds for
+the following reason. Numerically $H_+'\ge0$ on $\R$, although $H_-'$
+takes negative values (its minimum lies between $-0.0190$ and
+$-0.0050$). Since $\Xi'+H_-'=H_+'$, this gives $-H_-'\le\Xi'$ and
+$\max\{0,\Xi',-H_-'\}=\max\{0,\Xi'\}$, and $\Xi'$ changes sign once,
+from negative to positive, at the minimiser $u^\ast$ of $\Xi$; hence
+$\mathcal K=\Xi$ up to $u^\ast$ and $\mathcal K=\Xi(u^\ast)$ beyond it.
+The two sign statements are numerical evaluations on a grid, and the
+equality $K_\infty=\min\Xi$ has not been proved in general.
+Proposition~\ref{cb:prop:qc} proves it whenever $\Xi$ is quasi-convex
+and $H_+'\ge0$ at every point with $H_-'<0$, which covers the case
+described here.
+The explicit threshold of Remark~\ref{ha:rem:A0} is
+$\mathsf A_0\approx329$ here, about eleven times the numerical one.
+\end{numresult}
+
+The sign condition of Theorem~\ref{ha:thm:cut} is thus needed only at
+low precision $\mathsf A$, that is, when the informed trade little or the
+prior is diffuse, and at low precision it cannot simply be dropped.
+
+\subsection{No fully revealing equilibrium}
+
+\begin{theorem}\label{ha:thm:fr}
+In the economy above, no rational expectations equilibrium is fully
+revealing: there is no measurable price function $y(\varepsilon,\nu)$,
+continuous or not, that clears the market with optimal demands and for
+which $\varepsilon$ is almost surely a function of $y$.
+\end{theorem}
+
+\begin{proof}
+If $\varepsilon$ were a function of the price, the posterior of the
+uninformed would be $\pi(\varepsilon)$ and every demand would be
+$\theta_i=\gamma_i^{-1}(\Delta a+\Delta b\,\varepsilon-y)$. Clearing
+would then force
+$y=\Delta a+\Delta b\,\varepsilon+\nu/\Gamma$ almost surely. Given this
+$y$, the conditional law of $\varepsilon$ has a strictly positive
+density on $\R$, because $\nu$ is independent of $\varepsilon$ and has a
+strictly positive Gaussian density on $\R^{N-1}$. So $\varepsilon$ is
+not a function of $y$, a contradiction.
+\end{proof}
+
+The equilibria of Theorems~\ref{ha:thm:cut} and~\ref{ha:thm:cutlarge}
+are therefore partially revealing by necessity. The following questions
+are open: equilibria with discontinuous cut functions, with cuts that
+depend on $s$ beyond $z$, or with countably many cells (the
+almost fully revealing equilibria of \citet{palvolgyiventer2015} for one
+asset); the boundary case $\min\Xi=0$; whether $K_\infty=\min\Xi$
+without the two conditions of Proposition~\ref{cb:prop:qc}, which would make Proposition~\ref{ha:prop:contcut} an
+equivalence; and the incomplete-market case with fewer than $N-1$ risky
+assets.
+\par\endgroup
+

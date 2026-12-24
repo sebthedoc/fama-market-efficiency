@@ -1,0 +1,15 @@
+PASS E_A 
+PASS E_gamma 
+PASS dlng/dlnA 
+PASS dlng/dlngamma 
+PASS E_gamma numerator at r=1-eta 
+PASS D(1-r)(1-E_A) 
+PASS its value at r=1-eta 
+PASS 2(1+N eta)D 
+PASS discriminant 
+PASS one-date deviation 
+PASS a=0 path N=1 q=0.8 chi=0.05 gamma: 2000 -> 3.6471, y -> 0.2742, max K = 0.910823
+PASS a=0 path N=2 q=0.8 chi=0.05 gamma: 2000 -> 2.0349, y -> 0.4914, max K = 0.628655
+PASS a=0 path N=3 q=0.7 chi=2.00 gamma: 2000 -> 3.2422, y -> 0.3084, max K = 0.478847
+PASS a=0 path N=1 q=0.7 chi=20.00 gamma: 2000 -> 8.3727, y -> 0.1194, max K = 0.822820
+failures: 0

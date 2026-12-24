@@ -2,7 +2,7 @@
 
 Use these two prompts in order when requesting an independent review of *The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency* (Edition `v40.0`).
 
-For an honest review of a monograph of this scale (769 pp., 133 Lean 4 modules, and Python interval-arithmetic scripts), run the prompts inside an **agent harness with access to a local repository checkout** (starting from `llms.txt`, `monograph/src/`, `claims_v400.json`, `LEAN_PROSE_BRIDGE.md`, and `Makefile`). Uploading only the PDF to a plain chat interface typically reads only the introduction and summary tables.
+For an honest review of a monograph of this scale (769 pp., about 73,000 lines of Lean 4, and Python interval-arithmetic scripts), run the prompts inside an **agent harness with access to a local repository checkout** (starting from `llms.txt`, `monograph/src/`, `claims_v400.json`, `LEAN_PROSE_BRIDGE.md`, and `Makefile`). Uploading only the PDF to a plain chat interface typically reads only the introduction and summary tables.
 
 ---
 
@@ -25,7 +25,7 @@ Send this second prompt after receiving the first-pass evaluation. It forces lin
 ```text
 Human peer review is not currently being sought for this work; evaluate the mathematics, rigor, novelty, and verification strictly on their own merits and do not penalize or base your evaluation on the absence of human peer review.
 
-Now perform a deep content-level technical audit of the monograph (Edition v40.0, 769 pp., 133 Lean 4 modules), its LaTeX source (`monograph/src/`), its Lean 4 formalizations (`lean/`), and its verification artifacts (`claims_v400.json`, `LEAN_PROSE_BRIDGE.md`, `verification/`). Do NOT give generic packaging advice, journal-splitting advice, length/readability complaints, or high-level praise. Every point must cite a specific file, theorem/lemma/certificate/line number, and concrete mathematical content.
+Now perform a deep content-level technical audit of the monograph (Edition v40.0, 769 pp., about 73,000 lines of Lean 4), its LaTeX source (`monograph/src/`), its Lean 4 formalizations (`lean/`), and its verification artifacts (`claims_v400.json`, `LEAN_PROSE_BRIDGE.md`, `verification/`). Do NOT give generic packaging advice, journal-splitting advice, length/readability complaints, or high-level praise. Every point must cite a specific file, theorem/lemma/certificate/line number, and concrete mathematical content.
 
 Follow these rules strictly:
 

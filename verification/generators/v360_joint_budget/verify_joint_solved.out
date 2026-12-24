@@ -89,39 +89,40 @@ PASS A: joint floor above sum of single-cost floors (benchmark)
 }
 
 == B. grid ==
-sig=0.5 k=0.02 chi=0.005 N=5 s=0.5866 g=0.1024 V=0.6890 | VJ=0.3392 VJb=0.3441 VI=0.1470 VIV=0.0863 | V/VJ=2.031 V/VJb=2.002 V/(VI+VIV)=2.952 rent/bills=1.082 rent/rent_floor=0.424  (0.3s)
-sig=0.5 k=0.02 chi=0.020 N=4 s=0.8528 g=0.1012 V=0.9541 | VJ=0.5106 VJb=0.5277 VI=0.2785 VIV=0.0785 | V/VJ=1.868 V/VJb=1.808 V/(VI+VIV)=2.672 rent/bills=1.226 rent/rent_floor=0.399  (0.4s)
-sig=0.5 k=0.02 chi=0.080 N=3 s=1.1778 g=0.0997 V=1.2775 | VJ=0.8003 VJb=0.8307 VI=0.5090 VIV=0.0705 | V/VJ=1.596 V/VJb=1.538 V/(VI+VIV)=2.204 rent/bills=1.282 rent/rent_floor=0.386  (0.5s)
-sig=0.5 k=0.10 chi=0.005 N=3 s=0.5541 g=0.3444 V=0.8985 | VJ=0.6297 VJb=0.6850 VI=0.1399 VIV=0.2822 | V/VJ=1.427 V/VJb=1.312 V/(VI+VIV)=2.128 rent/bills=1.533 rent/rent_floor=0.711  (0.4s)
-sig=0.5 k=0.10 chi=0.020 N=3 s=0.8534 g=0.3215 V=1.1749 | VJ=0.8720 VJb=0.8869 VI=0.2732 VIV=0.2822 | V/VJ=1.347 V/VJb=1.325 V/(VI+VIV)=2.115 rent/bills=1.100 rent/rent_floor=0.494  (0.5s)
-sig=0.5 k=0.10 chi=0.080 N=2 s=1.1402 g=0.3369 V=1.4771 | VJ=1.2429 VJb=1.2649 VI=0.5008 VIV=0.2610 | V/VJ=1.188 V/VJb=1.168 V/(VI+VIV)=1.939 rent/bills=1.089 rent/rent_floor=0.525  (0.6s)
-sig=0.5 k=0.30 chi=0.005 N=2 s=0.5310 g=0.8259 V=1.3570 | VJ=1.2272 VJb=1.2684 VI=0.1366 VIV=0.7235 | V/VJ=1.106 V/VJb=1.070 V/(VI+VIV)=1.578 rent/bills=1.160 rent/rent_floor=0.774  (0.4s)
-sig=0.5 k=0.30 chi=0.020 N=1 s=0.7506 g=0.8937 V=1.6443 | VJ=1.5235 VJb=1.6165 VI=0.2631 VIV=0.6760 | V/VJ=1.079 V/VJb=1.017 V/(VI+VIV)=1.751 rent/bills=1.187 rent/rent_floor=0.875  (0.6s)
+sig=0.5 k=0.02 chi=0.005 N=5 s=0.5866 g=0.1024 V=0.6890 | VJ=0.3392 VJb=0.3441 VI=0.1470 VIV=0.0863 | V/VJ=2.031 V/VJb=2.002 V/(VI+VIV)=2.952 rent/bills=1.082 rent/rent_floor=0.424  (0.8s)
+sig=0.5 k=0.02 chi=0.020 N=4 s=0.8528 g=0.1012 V=0.9541 | VJ=0.5106 VJb=0.5277 VI=0.2785 VIV=0.0785 | V/VJ=1.868 V/VJb=1.808 V/(VI+VIV)=2.672 rent/bills=1.226 rent/rent_floor=0.399  (1.0s)
+sig=0.5 k=0.02 chi=0.080 N=3 s=1.1778 g=0.0997 V=1.2775 | VJ=0.8003 VJb=0.8307 VI=0.5090 VIV=0.0705 | V/VJ=1.596 V/VJb=1.538 V/(VI+VIV)=2.204 rent/bills=1.282 rent/rent_floor=0.386  (1.3s)
+sig=0.5 k=0.10 chi=0.005 N=3 s=0.5541 g=0.3444 V=0.8985 | VJ=0.6297 VJb=0.6850 VI=0.1399 VIV=0.2822 | V/VJ=1.427 V/VJb=1.312 V/(VI+VIV)=2.128 rent/bills=1.533 rent/rent_floor=0.711  (1.2s)
+sig=0.5 k=0.10 chi=0.020 N=3 s=0.8534 g=0.3215 V=1.1749 | VJ=0.8720 VJb=0.8869 VI=0.2732 VIV=0.2822 | V/VJ=1.347 V/VJb=1.325 V/(VI+VIV)=2.115 rent/bills=1.100 rent/rent_floor=0.494  (1.4s)
+sig=0.5 k=0.10 chi=0.080 N=2 s=1.1402 g=0.3369 V=1.4771 | VJ=1.2429 VJb=1.2649 VI=0.5008 VIV=0.2610 | V/VJ=1.188 V/VJb=1.168 V/(VI+VIV)=1.939 rent/bills=1.089 rent/rent_floor=0.525  (1.7s)
+sig=0.5 k=0.30 chi=0.005 N=2 s=0.5310 g=0.8259 V=1.3570 | VJ=1.2272 VJb=1.2684 VI=0.1366 VIV=0.7235 | V/VJ=1.106 V/VJb=1.070 V/(VI+VIV)=1.578 rent/bills=1.160 rent/rent_floor=0.774  (1.4s)
+sig=0.5 k=0.30 chi=0.020 N=1 s=0.7506 g=0.8937 V=1.6443 | VJ=1.5235 VJb=1.6165 VI=0.2631 VIV=0.6760 | V/VJ=1.079 V/VJb=1.017 V/(VI+VIV)=1.751 rent/bills=1.187 rent/rent_floor=0.875  (1.6s)
 sig=0.5 k=0.30 chi=0.080 : no entry
-sig=1.0 k=0.02 chi=0.005 N=7 s=0.5142 g=0.0955 V=0.6097 | VJ=0.2659 VJb=0.2720 VI=0.0996 VIV=0.0745 | V/VJ=2.293 V/VJb=2.242 V/(VI+VIV)=3.502 rent/bills=1.181 rent/rent_floor=0.384  (0.3s)
-sig=1.0 k=0.02 chi=0.020 N=6 s=0.7690 g=0.0919 V=0.8609 | VJ=0.3971 VJb=0.4066 VI=0.1968 VIV=0.0705 | V/VJ=2.168 V/VJb=2.117 V/(VI+VIV)=3.221 rent/bills=1.227 rent/rent_floor=0.319  (0.4s)
-sig=1.0 k=0.02 chi=0.080 N=5 s=1.1029 g=0.0854 V=1.1883 | VJ=0.6217 VJb=0.6307 VI=0.3717 VIV=0.0664 | V/VJ=1.911 V/VJb=1.884 V/(VI+VIV)=2.713 rent/bills=1.153 rent/rent_floor=0.265  (0.4s)
-sig=1.0 k=0.10 chi=0.005 N=5 s=0.5190 g=0.3024 V=0.8214 | VJ=0.5389 VJb=0.5560 VI=0.0968 VIV=0.2718 | V/VJ=1.524 V/VJb=1.477 V/(VI+VIV)=2.228 rent/bills=1.270 rent/rent_floor=0.520  (0.3s)
-sig=1.0 k=0.10 chi=0.020 N=4 s=0.7531 g=0.3040 V=1.0571 | VJ=0.7088 VJb=0.7377 VI=0.1926 VIV=0.2610 | V/VJ=1.491 V/VJb=1.433 V/(VI+VIV)=2.330 rent/bills=1.370 rent/rent_floor=0.470  (0.4s)
-sig=1.0 k=0.10 chi=0.080 N=3 s=1.0415 g=0.3055 V=1.3469 | VJ=0.9953 VJb=1.0276 VI=0.3653 VIV=0.2496 | V/VJ=1.353 V/VJb=1.311 V/(VI+VIV)=2.190 rent/bills=1.276 rent/rent_floor=0.428  (0.5s)
-sig=1.0 k=0.30 chi=0.005 N=3 s=0.4689 g=0.7728 V=1.2416 | VJ=1.0740 VJb=1.1158 VI=0.0942 VIV=0.7008 | V/VJ=1.156 V/VJb=1.113 V/(VI+VIV)=1.562 rent/bills=1.304 rent/rent_floor=0.726  (0.4s)
-sig=1.0 k=0.30 chi=0.020 N=2 s=0.6696 g=0.7973 V=1.4669 | VJ=1.3075 VJb=1.3646 VI=0.1887 VIV=0.6760 | V/VJ=1.122 V/VJb=1.075 V/(VI+VIV)=1.697 rent/bills=1.282 rent/rent_floor=0.712  (0.5s)
+sig=1.0 k=0.02 chi=0.005 N=7 s=0.5142 g=0.0955 V=0.6097 | VJ=0.2659 VJb=0.2720 VI=0.0996 VIV=0.0745 | V/VJ=2.293 V/VJb=2.242 V/(VI+VIV)=3.502 rent/bills=1.181 rent/rent_floor=0.384  (0.8s)
+sig=1.0 k=0.02 chi=0.020 N=6 s=0.7690 g=0.0919 V=0.8609 | VJ=0.3971 VJb=0.4066 VI=0.1968 VIV=0.0705 | V/VJ=2.168 V/VJb=2.117 V/(VI+VIV)=3.221 rent/bills=1.227 rent/rent_floor=0.319  (1.0s)
+sig=1.0 k=0.02 chi=0.080 N=5 s=1.1029 g=0.0854 V=1.1883 | VJ=0.6217 VJb=0.6307 VI=0.3717 VIV=0.0664 | V/VJ=1.911 V/VJb=1.884 V/(VI+VIV)=2.713 rent/bills=1.153 rent/rent_floor=0.265  (1.3s)
+sig=1.0 k=0.10 chi=0.005 N=5 s=0.5190 g=0.3024 V=0.8214 | VJ=0.5389 VJb=0.5560 VI=0.0968 VIV=0.2718 | V/VJ=1.524 V/VJb=1.477 V/(VI+VIV)=2.228 rent/bills=1.270 rent/rent_floor=0.520  (1.0s)
+sig=1.0 k=0.10 chi=0.020 N=4 s=0.7531 g=0.3040 V=1.0571 | VJ=0.7088 VJb=0.7377 VI=0.1926 VIV=0.2610 | V/VJ=1.491 V/VJb=1.433 V/(VI+VIV)=2.330 rent/bills=1.370 rent/rent_floor=0.470  (1.2s)
+sig=1.0 k=0.10 chi=0.080 N=3 s=1.0415 g=0.3055 V=1.3469 | VJ=0.9953 VJb=1.0276 VI=0.3653 VIV=0.2496 | V/VJ=1.353 V/VJb=1.311 V/(VI+VIV)=2.190 rent/bills=1.276 rent/rent_floor=0.428  (1.5s)
+sig=1.0 k=0.30 chi=0.005 N=3 s=0.4689 g=0.7728 V=1.2416 | VJ=1.0740 VJb=1.1158 VI=0.0942 VIV=0.7008 | V/VJ=1.156 V/VJb=1.113 V/(VI+VIV)=1.562 rent/bills=1.304 rent/rent_floor=0.726  (1.1s)
+sig=1.0 k=0.30 chi=0.020 N=2 s=0.6696 g=0.7973 V=1.4669 | VJ=1.3075 VJb=1.3646 VI=0.1887 VIV=0.6760 | V/VJ=1.122 V/VJb=1.075 V/(VI+VIV)=1.697 rent/bills=1.282 rent/rent_floor=0.712  (1.4s)
 sig=1.0 k=0.30 chi=0.080 : no entry
-sig=2.0 k=0.02 chi=0.005 N=11 s=0.4671 g=0.0890 V=0.5562 | VJ=0.2140 VJb=0.2149 VI=0.0673 VIV=0.0685 | V/VJ=2.599 V/VJb=2.588 V/(VI+VIV)=4.095 rent/bills=1.036 rent/rent_floor=0.321  (0.3s)
-sig=2.0 k=0.02 chi=0.020 N=10 s=0.7155 g=0.0845 V=0.8000 | VJ=0.3160 VJb=0.3161 VI=0.1383 VIV=0.0664 | V/VJ=2.532 V/VJb=2.531 V/(VI+VIV)=3.908 rent/bills=1.004 rent/rent_floor=0.227  (0.4s)
-sig=2.0 k=0.02 chi=0.080 N=8 s=1.0233 g=0.0793 V=1.1026 | VJ=0.4856 VJb=0.4879 VI=0.2680 VIV=0.0622 | V/VJ=2.270 V/VJb=2.260 V/(VI+VIV)=3.339 rent/bills=1.067 rent/rent_floor=0.194  (0.4s)
-sig=2.0 k=0.10 chi=0.005 N=8 s=0.4804 g=0.2821 V=0.7626 | VJ=0.4688 VJb=0.4725 VI=0.0657 VIV=0.2610 | V/VJ=1.627 V/VJb=1.614 V/(VI+VIV)=2.334 rent/bills=1.087 rent/rent_floor=0.409  (0.3s)
-sig=2.0 k=0.10 chi=0.020 N=7 s=0.7207 g=0.2761 V=0.9968 | VJ=0.6020 VJb=0.6055 VI=0.1358 VIV=0.2554 | V/VJ=1.656 V/VJb=1.646 V/(VI+VIV)=2.548 rent/bills=1.072 rent/rent_floor=0.317  (0.4s)
-sig=2.0 k=0.10 chi=0.080 N=5 s=0.9855 g=0.2762 V=1.2618 | VJ=0.8194 VJb=0.8327 VI=0.2643 VIV=0.2435 | V/VJ=1.540 V/VJb=1.515 V/(VI+VIV)=2.485 rent/bills=1.212 rent/rent_floor=0.303  (0.6s)
-sig=2.0 k=0.30 chi=0.005 N=5 s=0.4343 g=0.7223 V=1.1566 | VJ=0.9731 VJb=0.9875 VI=0.0641 VIV=0.6887 | V/VJ=1.189 V/VJb=1.171 V/(VI+VIV)=1.536 rent/bills=1.169 rent/rent_floor=0.569  (0.4s)
-sig=2.0 k=0.30 chi=0.020 N=4 s=0.6429 g=0.7200 V=1.3629 | VJ=1.1579 VJb=1.1655 VI=0.1335 VIV=0.6760 | V/VJ=1.177 V/VJb=1.169 V/(VI+VIV)=1.684 rent/bills=1.069 rent/rent_floor=0.467  (0.5s)
-sig=2.0 k=0.30 chi=0.080 N=2 s=0.8413 g=0.7591 V=1.6004 | VJ=1.4663 VJb=1.4848 VI=0.2607 VIV=0.6472 | V/VJ=1.091 V/VJb=1.078 V/(VI+VIV)=1.763 rent/bills=1.088 rent/rent_floor=0.562  (0.6s)
+sig=2.0 k=0.02 chi=0.005 N=11 s=0.4671 g=0.0890 V=0.5562 | VJ=0.2140 VJb=0.2149 VI=0.0673 VIV=0.0685 | V/VJ=2.599 V/VJb=2.588 V/(VI+VIV)=4.095 rent/bills=1.036 rent/rent_floor=0.321  (0.9s)
+sig=2.0 k=0.02 chi=0.020 N=10 s=0.7155 g=0.0845 V=0.8000 | VJ=0.3160 VJb=0.3161 VI=0.1383 VIV=0.0664 | V/VJ=2.532 V/VJb=2.531 V/(VI+VIV)=3.908 rent/bills=1.004 rent/rent_floor=0.227  (1.0s)
+sig=2.0 k=0.02 chi=0.080 N=8 s=1.0233 g=0.0793 V=1.1026 | VJ=0.4856 VJb=0.4879 VI=0.2680 VIV=0.0622 | V/VJ=2.270 V/VJb=2.260 V/(VI+VIV)=3.339 rent/bills=1.067 rent/rent_floor=0.194  (1.2s)
+sig=2.0 k=0.10 chi=0.005 N=8 s=0.4804 g=0.2821 V=0.7626 | VJ=0.4688 VJb=0.4725 VI=0.0657 VIV=0.2610 | V/VJ=1.627 V/VJb=1.614 V/(VI+VIV)=2.334 rent/bills=1.087 rent/rent_floor=0.409  (1.0s)
+sig=2.0 k=0.10 chi=0.020 N=7 s=0.7207 g=0.2761 V=0.9968 | VJ=0.6020 VJb=0.6055 VI=0.1358 VIV=0.2554 | V/VJ=1.656 V/VJb=1.646 V/(VI+VIV)=2.548 rent/bills=1.072 rent/rent_floor=0.317  (1.2s)
+sig=2.0 k=0.10 chi=0.080 N=5 s=0.9855 g=0.2762 V=1.2618 | VJ=0.8194 VJb=0.8327 VI=0.2643 VIV=0.2435 | V/VJ=1.540 V/VJb=1.515 V/(VI+VIV)=2.485 rent/bills=1.212 rent/rent_floor=0.303  (1.3s)
+sig=2.0 k=0.30 chi=0.005 N=5 s=0.4343 g=0.7223 V=1.1566 | VJ=0.9731 VJb=0.9875 VI=0.0641 VIV=0.6887 | V/VJ=1.189 V/VJb=1.171 V/(VI+VIV)=1.536 rent/bills=1.169 rent/rent_floor=0.569  (1.5s)
+sig=2.0 k=0.30 chi=0.020 N=4 s=0.6429 g=0.7200 V=1.3629 | VJ=1.1579 VJb=1.1655 VI=0.1335 VIV=0.6760 | V/VJ=1.177 V/VJb=1.169 V/(VI+VIV)=1.684 rent/bills=1.069 rent/rent_floor=0.467  (1.5s)
+sig=2.0 k=0.30 chi=0.080 N=2 s=0.8413 g=0.7591 V=1.6004 | VJ=1.4663 VJb=1.4848 VI=0.2607 VIV=0.6472 | V/VJ=1.091 V/VJb=1.078 V/(VI+VIV)=1.763 rent/bills=1.088 rent/rent_floor=0.562  (1.6s)
 PASS B: every grid equilibrium has V >= joint floor at N f
 PASS B: every grid equilibrium has V >= joint floor at binding charge
 PASS B: joint floor exceeds V_I + V_IV on the grid
 PASS B: rent covers bills (solvency) on the grid
 PASS B: equilibrium rent never exceeds the cap Xi - chi R
 PASS B: law I inequality T G_e >= 2(Nf + C_R + kT)
+   T G_e / (2(Nf + C_R + kT)) on the grid: 1.0119 to 1.1826
 PASS B: on the grid the equilibrium report is worse than the floor report (s* > s_J) and the gap smaller (g* < g_J)
 r_sum: min 1.5363 median 2.2282 max 4.0952
 r_VI: min 2.5096 median 6.1242 max 18.0336
@@ -183,13 +184,13 @@ lot k=0.050 N=2: V=0.29040 net rent 0.25139 <= envelope 0.29809 (ratio 0.843); m
 lot k=0.050 N=3: V=0.21545 net rent 0.16982 <= envelope 0.22993 (ratio 0.739); m/cap=0.872
 PASS D: lot equilibria with a capacity rent obey the lot envelope (E4)
 PASS D: value recursion equals accounting payoff along the lot paths
-unseasoned N=1: s=0.48257 V=1.33471 u_N=0.320132 dW/ds=1.9e-08 path residual 7.7e-15 (10s)
-unseasoned N=2: s=0.54397 V=1.05792 u_N=0.113741 dW/ds=1.1e-08 path residual 2.4e-14 (9s)
-unseasoned N=3: s=0.61290 V=1.02266 u_N=0.051287 dW/ds=-4.1e-10 path residual 1.0e-15 (11s)
-unseasoned N=4: s=0.66871 V=1.03315 u_N=0.028060 dW/ds=7.8e-09 path residual 1.5e-14 (9s)
-unseasoned N=5: s=0.71529 V=1.05447 u_N=0.017325 dW/ds=7.4e-09 path residual 5.2e-15 (9s)
-unseasoned N=6: s=0.75545 V=1.07838 u_N=0.011590 dW/ds=7.2e-09 path residual 1.1e-15 (10s)
-unseasoned N=7: s=0.79087 V=1.10235 u_N=0.008206 dW/ds=-1.1e-09 path residual 1.4e-15 (9s)
+unseasoned N=1: s=0.48257 V=1.33471 u_N=0.320132 dW/ds=1.9e-08 path residual 7.7e-15 (22s)
+unseasoned N=2: s=0.54397 V=1.05792 u_N=0.113741 dW/ds=1.1e-08 path residual 2.4e-14 (20s)
+unseasoned N=3: s=0.61290 V=1.02266 u_N=0.051287 dW/ds=-4.1e-10 path residual 1.0e-15 (43s)
+unseasoned N=4: s=0.66871 V=1.03315 u_N=0.028060 dW/ds=7.8e-09 path residual 1.5e-14 (29s)
+unseasoned N=5: s=0.71529 V=1.05447 u_N=0.017325 dW/ds=7.4e-09 path residual 5.2e-15 (32s)
+unseasoned N=6: s=0.75545 V=1.07838 u_N=0.011590 dW/ds=7.2e-09 path residual 1.1e-15 (29s)
+unseasoned N=7: s=0.79087 V=1.10235 u_N=0.008206 dW/ds=-1.1e-09 path residual 1.4e-15 (25s)
 PASS D: unseasoned economy, budget identity of the batch theorem holds at the equilibrium | 3.12e-17
 PASS D: unseasoned economy, all slack terms nonnegative | Pi=0.00954 cap=0.00325 square=6.44e-05 CS=0.00936
 PASS D: averaged-innovation identity Delta H = Q + alpha^2 (1-q) P_0 - (1 - alpha^2 q) V
@@ -275,4 +276,4 @@ PASS D: unseasoned equilibrium error above the batch-theorem floor | V=1.07838 f
 PASS D: with the prior at its long-run value the recursion returns the stationary equilibrium
 PASS D: with Sigma = 0 the stationary research rate vanishes for every s > 0
 
-55 checks, 0 failed, 114 s
+55 checks, 0 failed, 313 s

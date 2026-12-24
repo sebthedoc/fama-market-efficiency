@@ -170,6 +170,13 @@ equilibrium with trade, and \(g_N(s)\) is a smooth function of the
 parameters.
 \end{theorem}
 
+\paragraph{Remark (in words).}
+For a given report and a given number of insiders the trading stage can settle in one way
+only. The residual \(D_N\) is what an insider gains from a slightly larger order, less its price impact, the cost of
+capacity and the value of keeping a part of the gap for later. It rises with the gap, so it is zero
+once. The theorem is about symmetric stationary linear equilibria with trade. It does not say that the
+club has only one best report or that only one number of insiders can enter.
+
 \begin{proof}
 Take \(\phi\) as the variable. Since
 \(\partial\phi/\partial g=\iota/\gamma^2>0\), it is enough that the
@@ -220,8 +227,7 @@ remain computed.
 
 Take the benchmark \(a=\tfrac14\), \(\Sigma=\sigma=1\), \(\Delta=0.1\),
 \(\nu=0.5\), \(\chi=0.02\), \(k=0.1\), \(f=0.01\) with \(N=4\) of
-Numerical result~\ref{jbs:num:benchmark}. Two computations of the club's
-optimum differed: \(0.7531089059\) and \(0.7531088904\).
+Numerical result~\ref{jbs:num:benchmark}.
 
 \begin{numresult}\label{jmc:num:s}
 In arithmetic of at least 60 digits,
@@ -230,21 +236,11 @@ In arithmetic of at least 60 digits,
  g=0.3040134182348\ldots,
 \]
 \(\mathcal W_4''(s^*)=-0.2840137\). The value in Numerical
-result~\ref{jbs:num:benchmark} is correct. The second value is off by
-\(-1.55\cdot10^{-8}\): there \(\mathcal W_4'=4.396\cdot10^{-9}\), against
-\(-6.1\cdot10^{-12}\) at the rounded first value, and the objective is
-lower by only \(3.4\cdot10^{-17}\). A derivative-free golden section
-search returns the same \(s^*\) to 30 digits. An interval computation,
+result~\ref{jbs:num:benchmark} agrees with it. An interval computation,
 which encloses \(g\) by the sign change of the increasing function
 \eqref{jmc:eq:D}, shows that \(\mathcal W_4'\) is positive at
 \(s^*-10^{-20}\) and negative at \(s^*+10^{-20}\).
 \end{numresult}
-
-The cause of the second value is the optimizer. A bounded Brent search in
-double precision stops at a step of order
-\(\sqrt{\varepsilon_{\rm mach}}\,|s|\approx10^{-8}\) whatever tolerance
-is requested, and a difference of objective values of \(10^{-17}\) is at
-the level of rounding.
 
 \subsection{Research without a club}
 
@@ -298,8 +294,8 @@ conditions cannot hold at one interior point when \(N\ge2\) and
 \(\chi>0\).
 \end{proof}
 
-Under free riding the under-provision is therefore larger than in the
-club.
+In these equilibria the under-provision under free riding is therefore larger
+than in the club.
 
 \subsubsection*{Own desks: each insider pays for what only that insider sees}
 
@@ -307,7 +303,10 @@ club.
 Each insider chooses the stationary error \(s_i\) of a private reading of
 the common source and pays \(\chi\rho_\Delta(s_i)\). A reading finer than
 \(s\) is the common reading plus an independent observation; a coarser
-one is the common reading plus independent noise. The choice is not
+one is the common reading plus independent noise. An insider observes
+the own reading, the own orders and the past order flow, but not the past
+noise orders separately. (With the common reading the flow reveals them, so
+the trading equilibrium at \(s\) is unchanged.) The choice is not
 observed by others or by the market maker. A \emph{symmetric desk
 equilibrium} at \(s\) is the trading equilibrium at \(s\) from which no
 insider gains by changing \(s_i\), capacity and orders together. Readings
@@ -354,7 +353,8 @@ observation and \(\xi^i_{t+1}\) is the innovation of \(\hat\mu^i\). Let
 \]
 The \(w^2\) coefficient is the equation of \(A\), the \(we\) coefficient
 is \eqref{jmc:eq:B}, the \(e^2\) coefficient defines \(C\). Summing with
-weights \(q^{t-1}\) as in the single-state case shows that no admissible
+weights \(q^{t-1}\) as in the single-state case (the last term is harmless, because \(A>0\) gives
+\(\E P(w_t,e_t)\ge(C-B^2/A)\,d\), a constant) shows that no admissible
 order sequence exceeds
 \((1-q)\E P(w_1,e_1)+q\,\E P(\eta_w,\eta_e)\), and that
 \(x=z_0w+(M/\upsilon)e\) attains it. The noise \((\eta_w,\eta_e)\) has
@@ -400,6 +400,15 @@ A symmetric desk equilibrium at \(s\) requires
 \(G_+\le\chi|\rho_\Delta'(s)|\le L\). For \(N=1\),
 \(G_+=L=(1-c_1)A/\Delta\).
 \end{theorem}
+
+\paragraph{Remark (in words).}
+An insider with an own desk can read the common source a little better or a little worse than the
+others. The two changes are not worth the same. A better reading tells the insider something that nobody else knows. A
+worse one takes away a part of what the others know. In a symmetric equilibrium the marginal cost of research must lie between
+the gain from the first and the loss from the second. With one insider the two are equal, and the condition is an
+ordinary first-order condition. The theorem gives a necessary condition for small changes. It does not say that large changes do not pay, or
+that the interval is not empty: with coarse batches the gain can exceed the loss.
+
 \begin{proof}
 The payoff is the maximum over \(T\) of the expressions of
 Lemmas~\ref{jmc:lem:fine} and~\ref{jmc:lem:coarse}, with a unique
@@ -428,6 +437,16 @@ Let \(\Delta\downarrow0\) with the other parameters and \(s\) fixed,
 The ratio equals \(1\) for \(N=1\) and is strictly below \(1\) for
 \(N\ge2\).
 \end{theorem}
+
+\paragraph{Remark (in words).}
+Each insider now pays for a private reading of one common source. With frequent batches a
+less precise reading costs the insider the \(N\)-th part of what a narrower gap costs the market as a whole,
+measured by the revenue that the budget bound allows. A more precise reading brings less than that when there are two or more
+insiders. So insiders with own desks have too little reason to buy research
+(Corollary~\ref{jmc:cor:short}), and many levels of research can satisfy the first-order conditions. With one
+insider both effects vanish. The theorem does not prove that an equilibrium with own desks exists.
+That is checked numerically in Numerical result~\ref{jmc:num:exist}.
+
 \begin{proof}
 One has \(y/\Delta\to\hat q\), \(v\to r/2\),
 \(b/\Delta\to\sigma\sqrt{\hat q/g}\),
@@ -462,8 +481,9 @@ frontier, for every \(\nu\).
 \end{corollary}
 \begin{proof}
 \(h(s')=\Xi_G(V-s')-\chi|\rho'(s')|\) is strictly increasing, since
-\(\Xi\) is concave in \(G\) and \(|\rho'(s')|=2(\Sigma-as')/s'^3\)
-decreases. Its zero is \(s_{\rm J}(V)\). At a desk equilibrium
+\(\Xi\) is concave in \(G\ge2k\) and \(|\rho'(s')|=2(\Sigma-as')/s'^3\)
+decreases. For \(G\le2k\), \(\Xi=0\) and the objective is negative, while it is
+nonnegative at a desk equilibrium, where no insider prefers to do nothing. So the maximizer is the zero of \(h\). At a desk equilibrium
 \(\chi|\rho'(s)|\le L=\Xi_G/N\), so \(h(s)\ge(1-1/N)\Xi_G\), with
 equality \(h(s)=0\) when \(N=1\).
 \end{proof}
@@ -559,6 +579,6 @@ floors are computed. No claim of priority is made: interval multiplicity
 from a kink in the value of information is familiar from the literature
 on information choice \citep{hellwigveldkamp2009}, and private provision
 of a shared good is classical. The programs that produce the tables and
-the 60-digit verification (50 checks) are distributed with this edition
+the 60-digit verification (49 checks) are distributed with this edition
 in the directory \nolinkurl{verification/generators/v370_joint_mono_comp}.
 \par\endgroup

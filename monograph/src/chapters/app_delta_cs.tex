@@ -3,12 +3,12 @@
 % ===== module cs =====
 \begingroup
 
-Chapter~\ref{sec:strategic} shows that the auction interval $\Delta$ moves two
+The fast-trading corollary of Section~\ref{sec:law3-descent} (Part~1) shows that the auction interval $\Delta$ moves two
 entry margins in opposite directions when trading is fast: a longer interval
 lowers the rent of a sole insider and raises the rent of each of two insiders
-(Theorem~DR5, Section~\ref{sec:dr5}). The sign of the effect of $\Delta$ on
+(see also Theorem~DR5, Section~\ref{sec:dr5}). The sign of the effect of $\Delta$ on
 the equilibrium pricing error is therefore not determined by the local
-statements of that chapter. This appendix answers three questions for the
+statements of that corollary. This appendix answers three questions for the
 Gaussian one-lot economy with observable entry at a common cost. First, what
 is the global shape of each rent $\pi_n(\Delta)$ and of each fixed-count error
 $f_n$ as a function of $\Delta$ (Theorem~\ref{cs:thm:rent-shape},
@@ -28,12 +28,14 @@ does not rise, and lowers it when a sole insider is joined by others and the
 new interval satisfies $\nu\Delta_1\le D_{\mathrm{cross},2}=0.2447\ldots$;
 outside these cases (a large overshoot after duplication, and duplication
 among two or more incumbents) the sign is given by an explicit inequality
-between two values of $f_n$ and can be either. The count, the noise scale and
+between two values of $f_n$. After a large overshoot it can be either. Among
+incumbents it is positive for short intervals when the count rises by two or
+more, and it can be either when the count rises by one. The count, the noise scale and
 all rent schedules are point-identified from population moments observed
 before the change, and this yields sets of markets, defined before the change,
 on which the sign is known. Section~\ref{cs:sec:armT} states what follows for
-a test based on a friction shock, and it is the source of the arm-T
-prediction of Chapter~\ref{ch:prereg}. Six numerical enclosures
+a test based on a friction shock, and it is the source of the tick-size
+prediction of the analysis plan in Chapter~\ref{ch:prereg} (Part~9). Six numerical enclosures
 (Remark~\ref{cs:rem:constants}) are certified by interval arithmetic and not
 by hand; the statements that depend on them say so. A model with a discrete
 price grid is outside the scope: a tick size enters only through the bridge
@@ -51,12 +53,11 @@ is used here. A targeted literature search found no earlier statement
 of the unimodality of the oligopoly rents in $\Delta$
 (Theorem~\ref{cs:thm:rent-shape}), of the signed comparative statics of
 Theorem~\ref{cs:thm:cs}, or of the identification and margin-separation
-results of Theorems~\ref{cs:thm:ident} and~\ref{cs:thm:filter}. To our
-knowledge they are new.
+results of Theorems~\ref{cs:thm:ident} and~\ref{cs:thm:filter}.
 
 \emph{Notation.} Throughout this appendix $D:=\nu\Delta$ is the dimensionless
 interval, as in the fast-trading corollary of Section~\ref{sec:law3-descent};
-the disclosure sections of Chapter~\ref{sec:strategic} use the letter $D$ for
+the disclosure sections, from Section~\ref{sec:dr-setting} on, use the letter $D$ for
 the loss, which is written $\Sigma_0V$ here. The letter $\tau$ denotes an
 elapsed calendar horizon and is unrelated to the treatment effects
 $\tau_M$ of Chapter~\ref{ch:prereg}. The constants
@@ -257,6 +258,15 @@ Let $\sigma,\Sigma_0,\nu>0$ be fixed.
  \]
 \end{enumerate}
 \end{theorem}
+
+In words: a sole insider prefers frequent auctions, and his profit falls
+steadily as the time between auctions grows. With several insiders each
+one earns little when auctions are very frequent, because they race each
+other, and little when auctions are very rare, because the fact is
+announced first. In between there is exactly one best interval, shorter
+than half the expected time to the announcement. The theorem compares
+markets with a fixed number of insiders who all know the same fact.
+
 
 \begin{proof}
 Recall from the logarithmic-derivative proposition of
@@ -550,7 +560,8 @@ $D_{\mathrm{rate},2}$ are proved above; the six enclosures
 \eqref{cs:eq:enclosures}, the ordering
 $D_2^{\max}<D_{\mathrm{cross},2}$ and the inequality
 $f_1(e^{-D_2^{\max}})<f_2(e^{-1/2})$ rest on this computation (a
-directed-rounding decimal computation in the companion repository, reproduced
+directed-rounding decimal computation, in the directory
+\nolinkurl{verification/generators/v410_delta_statics} distributed with this edition, reproduced
 independently to 14 digits in floating-point arithmetic of 60 digits). They
 are used in Theorem~\ref{cs:thm:cs}(2c), Theorem~\ref{cs:thm:ident}(1,2) and
 Theorem~\ref{cs:thm:filter}(2d), which are computer-assisted to that extent.
@@ -632,16 +643,26 @@ $\Delta V:=V(\Delta_1)-V(\Delta_0)=f_{n_1}(e^{-D_1})-f_{n_0}(e^{-D_0})$.
  \item[(d)] \emph{Higher-order oligopoly duplication ($2\le n_0<n_1$):}
   necessarily $D_0<D_{n_1}^{\max}<\tfrac12$, $\Delta n\ge1$, and both
   $V(\Delta_0)$ and $V(\Delta_1)$ are bounded by $f_2(e^{-D_1})\le2.130\,D_1$,
-  so $|\Delta V|\le2.130\,D_1$. The sign is not determined by the counts: for
-  fixed counts $2\le n_0<n_1$,
+  so $|\Delta V|\le2.130\,D_1$. For fixed counts $2\le n_0<n_1$,
   $f_{n_1}(e^{-D_1})-f_{n_0}(e^{-D_0})=\nu\bigl[\Delta_1/(1-\bar r_{n_1})-\Delta_0/(1-\bar r_{n_0})\bigr]+O(\Delta_1^2)$
-  as $D_0<D_1\to0$, so at a fixed ratio $\ell=\Delta_1/\Delta_0>1$ and all
-  sufficiently small $\Delta_1$ the difference is negative if
-  $\ell<(1-\bar r_{n_1})/(1-\bar r_{n_0})$ and positive if
-  $\ell>(1-\bar r_{n_1})/(1-\bar r_{n_0})$ (this ratio exceeds~$1$).
+  as $D_0<D_1\to0$, so for small $\Delta_1$ the sign is that of $\ell-\ell^*$
+  when $\ell=\Delta_1/\Delta_0$ stays away from
+  $\ell^*=(1-\bar r_{n_1})/(1-\bar r_{n_0})>1$. If $n_1=n_0+1$, both signs
+  occur. If $n_1\ge n_0+2$, the counts force $\ell>\ell^*$, and $\Delta V>0$
+  for all sufficiently small $\Delta_1$: the interval must then grow so much
+  that the error rises although more insiders enter.
  \end{enumerate}
 \end{enumerate}
 \end{theorem}
+
+In words: a longer interval between auctions can make the price worse or
+better. It makes the price worse whenever the number of insiders does not
+rise, because there are fewer chances to trade. It can make the price
+better when the slower market lets a second insider recover the cost. For
+that case the theorem gives a range of intervals on which the error is
+sure to fall, and shows that beyond this range it can also rise. Entry is
+observed and not randomised.
+
 
 \begin{proof}
 By Theorem~\ref{cs:thm:rent-shape}(1), $\hat\pi_1$ is a strictly decreasing
@@ -694,6 +715,24 @@ $f_{n_1}(e^{-D_1})\le f_2(e^{-D_1})\le D_1/(1-\bar r_2)\le2.130\,D_1$
 (fast-trading corollary of Section~\ref{sec:law3-descent}), and
 from the fast-trading expansion $f_n(e^{-D})=D/(1-\bar r_n)+O(D^2)$, in which
 $\bar r_{n_1}<\bar r_{n_0}$.
+
+It remains to see which ratios $\ell=\Delta_1/\Delta_0$ the counts allow. As
+$\Delta\downarrow0$, $\pi_n(\Delta)=c_{\pi,n}\sqrt\Delta\,(1+o(1))$ with
+$c_{\pi,n}=\sigma\sqrt{\Sigma_0}\,n^{-3/2}R_n(1)$, and $R_n(1)$ decreases
+strictly in $n$ (Lemma~\ref{uj:end}). The counts require
+$\pi_{n_0+1}(\Delta_0)<k<\pi_{n_1}(\Delta_1)$, hence
+$\ell\ge(c_{\pi,n_0+1}/c_{\pi,n_1})^2(1+o(1))$. For $n_1\ge n_0+2$ this bound
+exceeds $(n_1/(n_0+1))^3\ge(1+\frac1{n_0+1})^3$. On the other hand
+$\ell^*<1/(1-\bar r_{n_0})$. For $n_0\ge3$ this is less than
+$1+\frac1{n_0-1}\le1+\frac3{n_0+1}$, since $\bar r_{n_0}<1/n_0$; for $n_0=2$
+it is less than $\frac94<(\frac43)^3$, since $\bar r_2<\frac59$. So $\ell$
+stays above $\ell^*$, and since
+$f_{n_1}-f_{n_0}=\nu\Delta_1\bigl[1/(1-\bar r_{n_1})-1/(\ell(1-\bar r_{n_0}))\bigr]+O(\Delta_1^2)$,
+the sign is positive, uniformly in $\ell$. For $n_1=n_0+1$ the only
+restrictions as $\Delta_1\to0$ are $\ell>1$ and, if $N\ge n_0+2$,
+$\ell<(c_{\pi,n_0}/c_{\pi,n_0+2})^2$; the last number exceeds
+$(1+2/n_0)^3>\ell^*$, by the same estimates. So values of $\ell$ on both sides
+of $\ell^*$ are attained.
 \end{proof}
 
 \begin{corollary}[fixed-elapsed-horizon comparative statics]\label{cs:cor:fixed-tau}
@@ -882,6 +921,15 @@ change of the interval. Then:
 \end{enumerate}
 \end{theorem}
 
+In words: from a few quantities measured before the interval changes one
+can recover how many insiders there were, and what any number of insiders
+would earn at any interval. The inputs are the interval relative to the
+expected time to the announcement, the prior variance, the error left at
+the announcement and the variance of the order flow. This works because
+each number of insiders leaves an error of its own. The statement
+concerns exact moments inside the model and not estimates from a sample.
+
+
 \begin{proof}
 \emph{Part 1.} Strict decrease $1=f_0(q_0)>f_1(q_0)>f_2(q_0)>\cdots$ at
 $q_0=e^{-D_0}\in(0,1)$ (fast-trading corollary of
@@ -983,7 +1031,9 @@ recovered from pre-shock observables via Theorem~\ref{cs:thm:ident}.
   \inf_{D_1>0}\frac{\hat\pi_1(D_1)}{\hat\pi_2(D_1)}=\frac{3}{\sqrt2}=2.12132034\ldots,
  \end{equation}
  and diverges as $\frac{\sqrt2}{C_2\sqrt{D_1}}\bigl(1+O(D_1)\bigr)\to+\infty$
- as $D_1\downarrow0$.
+ as $D_1\downarrow0$. The value $3/\sqrt2$ of the infimum uses the monotonicity
+ of $\pi_1/\pi_2$ in $q=e^{-D_1}$, which is computer-assisted
+ (Section~\ref{sec:law3-boundary}).
 \item \emph{Active-only filter without inactive or oligopoly benchmarks.}
  Suppose $\mathcal I$ contains only active monopolies ($n_{0,i}=1$) at common
  unknown cost $k$, and assume that the thinnest observed active monopoly
@@ -997,6 +1047,15 @@ recovered from pre-shock observables via Theorem~\ref{cs:thm:ident}.
  since $\hat\pi_1(D_0)>\hat\pi_1(D_1)>2\hat\pi_2(D_1)$.
 \end{enumerate}
 \end{theorem}
+
+In words: when the entry cost is not observed, markets can still be
+sorted before the change into those where a longer interval must raise
+the error and those where it must lower it. Who entered and who stayed
+out bounds the cost from both sides, and those bounds decide the sign in
+some markets. The others are left unsigned. The cost must be common to
+the markets or have known bounds, the smallest possible pool must be
+known, and entry must be observed and not randomised.
+
 
 \begin{proof}
 \emph{Part 1.} By \eqref{cs:eq:count} and absence of pre-shock ties, every
@@ -1048,7 +1107,7 @@ $\hat\pi_1(D_0)>\hat\pi_1(D_1)>2\hat\pi_2(D_1)$.
 
 This section states what Theorems~\ref{cs:thm:cs}--\ref{cs:thm:filter} imply
 for an empirical test built on an exogenous change in a trading friction
-(arm~T of Chapter~\ref{ch:prereg}), and where the model stops. Write
+(the tick-size test of the analysis plan in Chapter~\ref{ch:prereg}), and where the model stops. Write
 $\overline{\Delta V}_{\mathcal S}$ for the mean of $\Delta V_i$ over a set
 $\mathcal S$ of markets.
 
@@ -1098,15 +1157,15 @@ stand in the way of a signed prediction, even for a change of $\Delta$ itself.
  inactive markets, and negative on $\mathcal M_-$.
 \end{enumerate}
 In the numerical cross-section used to check Theorem~\ref{cs:thm:filter}
-(2{,}400 simulated markets with heterogeneous primitives; companion
-repository), the lowest volume third of a liquid sub-universe had a negative
+(2{,}400 simulated markets with heterogeneous primitives; the program is
+in the directory named in Remark~\ref{cs:rem:constants}), the lowest volume third of a liquid sub-universe had a negative
 mean $\Delta V$, while every market of $\mathcal M_+$ had $\Delta V_i>0$ and
 every market of $\mathcal M_-$ had $\Delta V_i<0$.
 
 \paragraph{A minimum tick size.}
 A discrete price grid with tick $\delta>0$ is not a primitive of the
-continuous-price economy of Section~\ref{cs:sec:setting}, and no result of
-this monograph derives the effect of $\delta$ on its equilibrium. Applying the
+continuous-price economy of Section~\ref{cs:sec:setting}, and we do not
+derive the effect of $\delta$ on its equilibrium. Applying the
 theorems above to a widening of the tick therefore needs an assumption on how
 a binding tick maps to the primitives. Two such maps are considered. Neither
 is a theorem, and other maps are conceivable: a cost proportional to the
@@ -1186,7 +1245,7 @@ and raises the error weakly. The statement on the exit core is
 \eqref{cs:eq:count} with $n_1=0$.
 \end{proof}
 
-Corollary~\ref{cs:cor:tick} is the statement on which arm~T of
+Corollary~\ref{cs:cor:tick} is the statement on which the tick-size test of
 Chapter~\ref{ch:prereg} rests. Its content for a tick-size experiment is
 conditional three times over: on one of the two bridge assumptions, on the
 membership of the pre-named markets in $\mathcal P$ (a population statement
@@ -1200,7 +1259,7 @@ clock bridge against the rent-tax bridge, and not evidence against the model.
 
 \begin{remark}[what is machine-checked]\label{cs:rem:lean}
 A Lean~4 module over Mathlib (\texttt{DeltaComparativeCore}, listed in
-Chapter~\ref{ch:lean-boundary}; no \texttt{sorry}, standard axioms only)
+Chapter~\ref{ch:lean-boundary} of the record of the complete book; no \texttt{sorry}, standard axioms only)
 checks the following ingredients: existence, uniqueness and differentiability
 of the root $r_n^*(q)$; the monopoly identity \eqref{cs:eq:dpi1} and the
 strict decrease of $\hat\pi_1$; the parametrization \eqref{cs:eq:Dx},
@@ -1213,7 +1272,7 @@ inequality to unimodality and the location $D_n^{\max}<\tfrac12$,
 Lemma~\ref{cs:lem:fn-mono}(1,3), the constants of
 Remark~\ref{cs:rem:constants}, and
 Theorems~\ref{cs:thm:cs}--\ref{cs:thm:filter} with their corollaries. A
-numerical check in the companion repository (12{,}000 random transitions
+numerical check by the program of Remark~\ref{cs:rem:constants} (12{,}000 random transitions
 $(z,D_0,D_1)$ over all branches of Theorem~\ref{cs:thm:cs}, the mixed-entry
 statements of Proposition~\ref{cs:prop:mixed} for two, three and five mixers,
 and the reconstruction of $(n_0,G_{\max},k_{\mathrm{LB}},k_{\mathrm{UB}})$ in
@@ -1235,7 +1294,10 @@ The following questions are open.
  ($n_0=1<n_1$, $D_1>D_{\mathrm{cross},2}$) and for duplication among
  incumbents ($2\le n_0<n_1$), Theorem~\ref{cs:thm:cs} gives the sign as an
  explicit inequality between two values of $f_n$; a description of the sign
- regions in the plane $(D_0,D_1)$ in closed form is not available.
+ regions in the plane $(D_0,D_1)$ in closed form is not available. Among
+ incumbents the sign is known for short intervals when the count rises by two
+ or more (positive); for a rise by one, and for longer intervals, only the
+ inequality is available.
 \item \emph{Hand proofs of two orderings.} $D_2^{\max}<D_{\mathrm{cross},2}$
  and $f_1(e^{-D_2^{\max}})<f_2(e^{-1/2})$ are interval-certified only.
 \item \emph{Beyond the maintained hypotheses.} Hidden entry (the count

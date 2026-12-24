@@ -1,0 +1,169 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\veG}{}\renewcommand{\veG}{\mathcal G}
+\providecommand{\veF}{}\renewcommand{\veF}{\mathcal F}
+\providecommand{\veone}{}\renewcommand{\veone}{\mathbf 1}
+\section[A gain that is linear in the secret]{A gain that is linear in the secret: explicit constants for one block}\label{ob:sec:watched}
+
+\subsection{The statement}
+
+This section is about the case in which the gain is linear in a secret whose news averages out. Less is needed of the secret than in Section~\ref{wa:sec}: neither a Markov property nor a diffusion, only one variable for each block that the noise does not know. The constants are explicit, so the theorem can be used for numbers. It bounds the gain in a short block, by the error and by the movement of the secret within the block. The choice of the block length turns this into a bound by the mean squared error alone, as in
+Corollary~\ref{ob:cor:book} and, for a secret whose news has Gaussian tails, in \eqref{cr:eq:R}. The market of Section~\ref{ve:sec} is one case: the agent is a trader and the price is the public estimate. The proof there uses prices only in this role,
+and what it does use can be stated in general.
+
+\emph{Setting.} $B$ is a Brownian motion in the filtration $\veG$ of the agent, $x$ is $\veG$-progressive with $\E\int x^2dt<\infty$, and
+$dQ=x\,dt+\sz\,dB$. The public filtration $\veF$ has
+$\FQ_t\subset\veF_t\subset\veG_t$. Filtrations satisfy the usual conditions, and martingales are right-continuous. The agent gains at the rate
+$x_tf_t-\vk|x_t|$, where $f$ is square integrable and $\veG$-adapted: it is the private value of a unit of action. Let $\hat f=\E[f\mid\veF]$ be its public estimate and
+$e=f-\hat f$ the error. We assume that, for some $\vartheta\in(0,1]$,
+\begin{equation}\label{ob:eq:fair}
+ |\hat f_t|\le(1-\vartheta)\vk ,
+\end{equation}
+so that a person with public information only finds nothing worth doing. If the agent pays exactly the public estimate for each unit, $\hat f=0$ and $\vartheta=1$. Let
+$h=\vartheta\vk/2$, or $h=\vartheta\vk$ if $\E[x\mid\veF]=0$.
+
+\emph{One variable for a block.} On $[s,t]$, $\tau=t-s$, suppose there are $U\in L^2$, an $\veF$-predictable process $g$ with values in $[0,1]$ and a constant
+$\varrho\in[0,h)$ such that
+\begin{enumerate}[label=(O\arabic*)]
+\item $\bigl|e_r-g_r\,\E\bigl[U-\E[U\mid\veF_r]\bigm|\veG_r\bigr]\bigr|\le\varrho$ for $r\in[s,t]$;
+\item $B$ is on $[s,t]$ a Brownian motion in the filtration $\veG_r\vee\sigma(U)$.
+\end{enumerate}
+Let $\nu=U-u_0$ with an $\veF_s$-measurable $u_0\in L^2$, and $N_r=\E[\nu\mid\veF_r]$. For $0<w<h-\varrho$ let
+\[
+ A=\Bigl\{\sup_{s\le r\le t}|\nu-N_r|>h-\varrho-w\Bigr\},\qquad \mathsf q=\sup_{s\le r\le t}\E\bigl[\bigl((|\nu-N_r|-h+\varrho+w)^+\bigr)^2\bigr],
+\]
+and let $\beta_\theta=\ln\sum_{i\in\mathbb Z}e^{-\theta i^2}$ for $\theta>0$.
+
+\begin{theorem}[one block, linear gain]\label{ob:thm:gen}
+Under these assumptions, for all $\eta,\ell,\theta>0$:
+\begin{enumerate}[label=(\roman*)]
+\item
+\[
+ \E\int_s^t(xf-\vk|x|)\,dr\le\sz\Bigl\{\frac{\eta\tau}2\,\mathsf q
+ +\frac1\eta\Bigl[(\ell+\beta_\theta)\Pp(A)+e^{-\ell-1}+\frac{4\theta}{w^2}\E[\nu^2;A]\Bigr]\Bigr\}.
+\]
+\item Let $c\ge0$, $z>0$ with $2c+2z=h-\varrho-w$, and $W=\E[((|\nu|-c)^+)^2]$. Then
+\[
+ \E\int_s^t(xf-\vk|x|)\,dr\le\sz\Bigl\{\max\Bigl(\frac{\eta\tau}2,\frac{\ell+\beta_\theta}{\eta z^2}\Bigr)W
+ +\frac1\eta\Bigl[e^{-\ell-1}+\frac{4\theta}{w^2}\Bigl(1+\frac cz\Bigr)^2W\Bigr]\Bigr\}.
+\]
+\item If $\nu$ takes values in an $\veF_s$-measurable set of at most $n$ points, both bounds hold with $w=0$, with $\ln n$ in place of $\beta_\theta$ and without the terms that contain $\theta$.
+\end{enumerate}
+\end{theorem}
+
+Proposition~\ref{ve:prop:block} is (i) for $f=\mu-p$, $\vartheta=1$, $\varrho=0$, $U=e^{a\tau}\mu_t$, $u_0=p_s$ and $g_r=e^{-a(r-s)}$. Part (ii) is
+sharper. It uses that one and the same large error has to pay for the event $A$ and for the size of the gain on $A$.
+
+\begin{lemma}[joint estimate]\label{ob:lem:joint}
+Let $X\in L^2$, $X_r=\E[X\mid\veF_r]$ and $z>0$. Then $\phi(X)=(2|X|/z-1)^+$ satisfies
+\[
+ \Pp\Bigl(|X|>z\ \text{or}\ \sup_{s\le r\le t}|X_r|>z\Bigr)\le\E\phi(X),\qquad
+ \E\bigl[\bigl((|X-X_r|-2z)^+\bigr)^2\bigr]+z^2\,\E\phi(X)\le\E X^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+$\phi$ is convex in $X$ and at least one where $|X|\ge z$. Let $T$ be the first time with $|X_r|>z$. On $\{T\le t\}$, $\E[\phi(X)\mid\veF_T]\ge\phi(X_T)\ge1$, and on the rest of the event
+$\phi(X)\ge1$. This is the first claim.
+
+For the second, take $z=1$, condition on $\veF_r$, and let $m=X_r$, by symmetry $m\ge0$. It suffices that for all real $x$
+\[
+ D(x)=x^2-2(m-1)^+(x-m)-\bigl((|x-m|-2)^+\bigr)^2-(2|x|-1)^+\ge0 ,
+\]
+since the second term has conditional mean zero. Write $b=(m-1)^+$ and $u=|x-m|$.
+If $u<2$ and $|x|<\frac12$, then $D=x^2-2b(x-m)\ge0$, because $x<m$ if $b>0$. Let $|x|\ge\frac12$. If $u<2$ and $x>0$, $D=(x-1)^2-2b(x-m)$. This is a square if $b=0$, and with $y=x-1$ it is $y^2-2by+2b^2\ge0$ if $b>0$. If $u<2$ and $x<0$ then $x<m$ and
+$D\ge(|x|-1)^2$. Now let $u\ge2$, with any $x$. The last term of $D$ is $-(2|x|-1)$ if $|x|\ge\frac12$ and zero otherwise.
+\begin{enumerate}[label=--]
+\item $x=m+u$: $D=m^2-2m-3+(2m+2-2b)u$. The coefficient of $u$ is $2m+2$ if $m\le1$ and $4$ if $m>1$, so $D\ge m^2+2m+1$, respectively $D\ge m^2-2m+5$, both positive.
+\item $x=m-u\ge0$, so $m\ge2$: $D=m^2-2m-3+4u>0$. If $x<\frac12$, $D\ge m^2+2u-4\ge0$.
+\item $x=m-u<0$: if $m\le1$, $D=2(1-m)u+m^2+2m-3\ge(1-m)^2$. If $m>1$, $D=m^2+2m-3>0$. If $x>-\frac12$ then $u<m+\frac12$, so $m>\frac32$, and $D\ge m^2+2u-4>0$.
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ob:thm:gen}]
+\emph{Step 1: the charge pays for the public part, for $\varrho$ and for rounding.} Let $\hat x=\E[x\mid\veF]$ and $y=x-\hat x$. By \eqref{ob:eq:fair} and
+$\E[xe\mid\veF]=\E[ye\mid\veF]$
+\[
+ \E[xf-\vk|x|]\le\E[ye]-\vartheta\vk\,\E|x|\le\E[ye]-h\,\E|y| ,
+\]
+since $\E|y|\le2\,\E|x|$, and $y=x$ if $\hat x=0$. Let $v=wi$ be the point of $w\mathbb Z$ nearest to $\nu$, $m=h-\varrho-w/2$ and
+$G(u)=\operatorname{sign}(u)(|u|-m)^+$. As $\nu-N_r=U-\E[U\mid\veF_r]$ and $g\le1$,
+\[
+ \bigl|e_r-\E[G(g_r(v-N_r))\mid\veG_r]\bigr|\le\varrho+\tfrac w2+m=h ,
+\]
+so $\E[xf-\vk|x|]\le\E[y_rG(g_r(v-N_r))]$.
+
+\emph{Step 2: public martingales.} $dI=dB+\sz^{-1}y\,dt$ defines an $\veF$-Brownian motion. Let $Z_i=\int_s^tG(g_r(wi-N_r))\,dI_r$ and $\ell_i=\eta Z_i-\frac12\eta^2\langle Z_i\rangle$, so that
+$\E e^{\ell_i}\le1$. By (O2) the integral of $G(g(v-N))$ against $B$ has mean zero in the filtration $\veG_r\vee\sigma(U)$, for which $v$ is known at time $s$. Hence
+$\sz\E Z_v=\E\int_s^ty_rG(g_r(v-N_r))\,dr$.
+
+\emph{Step 3: the choice of $i$.} $|G(g_r(v-N_r))|\le(|\nu-N_r|-h+\varrho+w)^+$, so $\E\langle Z_v\rangle\le\tau\mathsf q$ and $\ell_v=0$ off $A$. With weights
+$w_i=e^{-\beta_\theta-\theta i^2}$, $\E[w_ve^{\ell_v}]\le\sum_iw_i\E e^{\ell_i}\le1$, and Jensen's inequality under $\Pp(\,\cdot\mid A)$ gives
+\[
+ \E[\ell_v;A]\le\Pp(A)\ln\frac1{\Pp(A)}+\E\Bigl[\ln\frac1{w_v};A\Bigr]\le(\ell+\beta_\theta)\Pp(A)+e^{-\ell-1}+\frac{4\theta}{w^2}\E[\nu^2;A] ,
+\]
+because $q\ln(1/q)\le\ell q+e^{-\ell-1}$ and $|i|\le2|\nu|/w$. This is (i).
+
+\emph{Step 4: the joint estimate.} Let $X=\operatorname{sign}(\nu)(|\nu|-c)^+$, so $W=\E X^2$ and $|\nu-X|\le c$. Then
+$|\nu-N_r|\le|X-X_r|+2c$. On $A$ some $|X-X_r|$ exceeds $2z$, so $|X|>z$ or some $|X_r|>z$, and the bracket is bounded in mean by $\int_s^t\E[((|X-X_r|-2z)^+)^2]dr$. By
+Lemma~\ref{ob:lem:joint} the terms $\frac12\eta^2\langle Z_v\rangle$ and $(\ell+\beta_\theta)\Pp(A)$ together are at most
+$\max(\frac12\eta^2\tau,(\ell+\beta_\theta)z^{-2})W$. Finally $|\nu|\le|X|+c$ and $\Pp(A)\le W/z^2$ give
+$\E[\nu^2;A]\le(1+c/z)^2W$. This is (ii).
+
+(iii) Label the points of the set in an $\veF_s$-measurable way, take $v=\nu$ and equal weights. No rounding is needed.
+\end{proof}
+
+\begin{remark}[what the assumptions do]\label{ob:rem:hyp}
+(O1) says that within a block the error is the error about one variable, up to $\varrho$, which the charge pays. (O2) says that the noise does not know that variable. Neither the law of the secret nor
+Markov structure, stationarity or optimality of the actions is used. A cost above $\vk|x|$ only lowers the left side.
+
+\emph{Drift.} Let $f=\mu-\E[\mu\mid\veF]$ with $d\mu=(-a\mu+\gamma)\,dt+dM$ with a $\veG$-progressive $\gamma$, $|\gamma|\le\Gamma$, and a square integrable $\veG$-martingale $M$, and let (O2) hold for $U=e^{a\tau}\mu_t$. Then (O1) holds with $\varrho=2\Gamma\tau e^{a\tau}$, because the drift
+after $r$ contributes at most $\Gamma\tau e^{a\tau}$ to each of the two conditional means. So Theorem~\ref{ob:thm:gen} covers such a drift if the block is so short that $\varrho<h$.
+
+\emph{If (O2) fails} and $B$ has the drift $b$ in the filtration $\veG_r\vee\sigma(U)$, square integrable, the right sides gain the term $-\sz\,\E\int_s^tG(g_r(v-N_r))\,b_r\,dr$, because then $\sz\E Z_v=\E\int_s^t(y_r+\sz b_r)G(g_r(v-N_r))\,dr$. For a secret that moves continuously and whose volatility reacts to
+the noise, Proposition~\ref{ve:prop:semi} does without (O2).
+
+\emph{Which assumptions are needed.} Some bound on the public estimate is: if $|\hat f|>\vk$ on a set of positive measure, public orders in the direction of $\hat f$ gain without limit as they grow, if they change neither $f$ nor what the public knows. The proof uses \eqref{ob:eq:fair} only where $x\ne0$. (O1) is needed for this proof, which uses $|g|\le1$ but not $g\ge0$. (O2) is
+sufficient, and Proposition~\ref{ve:prop:semi} treats a case without it. The conditions $\varrho<h$ and $w<h-\varrho$ keep the threshold in $A$ positive. The square integrability of $x$ and $f$ makes the integrals and conditional means finite.
+\end{remark}
+
+\subsection{The bookmaker again}
+
+In the example of Section~\ref{wa:sec:book} the block theorem gives explicit numbers, which are weaker than those of Corollary~\ref{wk:cor:two}. The state $\theta_t\in\{0,1\}$ switches at rate $\nu_0$ in each direction, and one person sees it. A unit bet on state one pays
+at the rate $\theta_t-o_t$, where $o_t$ is the public quote, bets on state zero are negative $x$, and each unit costs the commission $\vk$. The bookmaker sees the total flow $Q$ of bets, which contains the noise of the other
+customers. Let $\pi=\Pp(\theta=1\mid\veF)$, and suppose that the quote is not far from it: $|o-\pi|\le(1-\vartheta)\vk$.
+
+\begin{corollary}[the informed bettor]\label{ob:cor:book}
+Let $\theta$ be a $\veG$-Markov chain, let \textup{(O2)} hold for $U=\theta_t$ on every block, let $V$ be the lower limit of the mean of $\E(\theta-\pi)^2$ over $[0,H]$ as $H\to\infty$, and $h=\vartheta\vk/2>0$. If $0<V<h^2$ the lower limit of the mean gain per unit of time is at most
+\[
+ \sz\sqrt{\nu_0}\;e^{2V}\,\frac{\sqrt V}h\Bigl(\sqrt{8b}+\frac1{2\mathrm e\sqrt{2b}}\Bigr),\qquad b=\ln\frac{2h^2}V .
+\]
+\end{corollary}
+
+\begin{proof}
+Here $f=\theta-o$ and $e=\theta-\pi$. On a block let $U=e^{2\nu_0\tau}(\theta_t-\frac12)$, $u_0=\E[U\mid\veF_s]$ and $g_r=e^{-2\nu_0(r-s)}$. As $e^{2\nu_0t}(\theta_t-\frac12)$ is a $\veG$-martingale, (O1) holds with
+$\varrho=0$, and $\nu$ has two possible values. Its second moment is at most $\E e_s^2+S^2$ with $S^2=(e^{4\nu_0\tau}-1)/4$. Use Theorem~\ref{ob:thm:gen}(ii), (iii) with $c=0$, $z=h/2$,
+$\ell=\ln(h^2/V)$ and $\eta$ such that the two entries of the maximum are equal. Choose $\tau$ with $S^2=V$, so $\tau^{-1/2}\le\sqrt{\nu_0}\,e^{2V}/\sqrt V$. Cut $[0,H]$ at the times $\phi+i\tau$ with $0<\phi\le\tau$. A last shorter block satisfies the same bound, and by Lemma~\ref{ve:lem:budget} for $\theta-\frac12$, with $a=2\nu_0$ and
+$\Sigma=\nu_0$, the first piece contributes at most a constant: by \eqref{ob:eq:fair} its gain is at most $\E\int xe\,dr$, which is what the proof of that lemma bounds. For fixed parameters the bound of a block is linear in $\E e_s^2$. Average over $\phi$, divide by $H$ and let $H\to\infty$: $\E e_s^2$ is replaced by $V$, and the bound of a block is divided by $\tau$.
+\end{proof}
+
+Whatever the commission, the long-run gain is at most $\sz\sqrt{\nu_0}$, by Lemma~\ref{ve:lem:budget}. This scale grows with the speed $\nu_0$ of the state. For
+$\vartheta\vk=0.1$ and a mean squared error of the public probability of $10^{-5}$ the corollary allows at most $45$ per cent of this scale, and for $10^{-6}$ at most $17$ per cent. Above about $7\cdot10^{-5}$ it says no more than the lemma. A bookmaker is increasingly safe from those who know the state as $V$ tends to zero, however cleverly they bet. The constants are not sharp. The commission matters: it is $h$ that $\sqrt V$ is compared with.
+
+\subsection{What the theorem does not cover}
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Public opportunities.} If public information alone is worth acting on, \eqref{ob:eq:fair} fails, and an agent can gain without any secret.
+\item \emph{Gains from the beliefs themselves.} The gain is $x$ times a private value. An agent who is paid for being believed, for example for a reputation or for misleading others, is not covered. So this is no theorem about deception in general.
+\item \emph{Actions without a cost in proportion to size,} or with a cost that is smaller for small actions. For a quadratic cost $\kappa_2x^2$ and $\hat f=0$ the conclusion is immediate: $xf-\kappa_2x^2\le f^2/(4\kappa_2)$, so the mean gain is at most the mean squared error divided by $4\kappa_2$. With a proportional cost there is no such pointwise bound.
+\item \emph{Other noise.} The noise is additive and Brownian and does not depend on the action.
+\item \emph{Observers who do not use Bayes' rule.} The error is that of the conditional mean. An observer with a larger error may lose more.
+\item \emph{Private values that depend on the past actions} except through public information, and secrets that react to the noise.
+\end{enumerate}
+The bound compares the gain with the error that the strategy itself leaves. It does not say how large that error is; for this an equilibrium argument as in Section~\ref{cr:sec} is needed.
+\par\endgroup

@@ -1,0 +1,8 @@
+delta | (a) max err of formula vs Mehler | (c) sup a*int/log(1/d) | (d) sup ratio | (e) sup a*int | (b) sup |Ph-1|/(rho^2(1+e^2))
+0.35 | 5.2e-14 | 2.271 | 0.489 | 0.087 | 0.23 | ramp min h/varsigma, k0=.05: [1.02  1.023]
+0.10 | 2.0e-13 | 1.875 | 0.886 | 0.133 | 0.39 | ramp min h/varsigma, k0=.05: [1.004 1.005]
+0.03 | 7.0e-13 | 1.783 | 0.969 | 0.139 | 0.49 | ramp min h/varsigma, k0=.05: [0.999 0.999]
+u 1e-01: (best reply -1+1.5u)/u^2 = 0.968
+u 3e-02: (best reply -1+1.5u)/u^2 = 0.973
+u 1e-02: (best reply -1+1.5u)/u^2 = 0.974
+u 1e-03: (best reply -1+1.5u)/u^2 = 0.975

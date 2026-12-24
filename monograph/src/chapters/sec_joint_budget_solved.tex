@@ -8,11 +8,10 @@
 \providecommand{\vr}{}\renewcommand{\vr}{\varrho}
 \section{A solved equilibrium with all costs at once}\label{mod:jbs}
 
-A solvency floor says what no market can beat. It does not say where a
+A solvency floor says what no solvent market of its model can beat. It does not say where a
 market ends up when every participant optimizes. The floors of
 Theorem~\ref{jt:thm:joint} and of Section~\ref{mod:fl} are of the first
-kind, and Section~\ref{fl:sec:scope} records that no equilibrium with all
-four costs is solved. This section solves one. The economy is the batch
+kind. This section solves an equilibrium with all four costs. The economy is the batch
 economy of Section~\ref{fl:sec:economy}: a moving fundamental, noisy
 batches of length \(\Delta\), an announcement rate \(\nu\), a research
 report that costs \(\chi\) per unit of precision rate, capacity rented at
@@ -27,11 +26,12 @@ linear ones. Second, the equilibrium lies exactly on the budget surface
 of Theorem~\ref{fl:thm:A}: four of its slack terms vanish, so the whole
 distance between the equilibrium error and the floor is a movement along
 that surface (Proposition~\ref{jbs:prop:surface}). On a grid of 27
-parameter points the equilibrium error is between \(1.08\) and \(2.60\)
-times the joint floor, and in every case of this club economy the excess
+parameter points, at the 25 where insiders enter, the equilibrium error is between \(1.08\) and \(2.60\)
+times the joint floor, and at all 25, where the insiders buy one report together as a club, the excess
 is under-provision of research, not excess trading rent
-(Section~\ref{jmc:sec} shows that this remains true for competing
-vendors and open desks, whereas with private own desks research accounts
+(Section~\ref{jmc:sec} shows that this remains true for competing vendors and for open desks, where
+each insider pays for research that all insiders see, whereas with own desks,
+where each insider alone sees what that insider pays for, research accounts
 for \(26\) to \(97\) per cent of the excess). Third, the deadline enters the
 equilibrium although it does not enter the seasoned floor: in the limit
 of frequent batches it acts on the insiders' first-order condition like
@@ -222,7 +222,10 @@ state \(w\) is affine in the order sequence, so
 \(\av{x_{i,t}(\mu_t-p_t)}\) is a quadratic functional of that sequence.
 Its homogeneous quadratic part is the same average in the system
 without noise and with \(w_1=0\), which is nonpositive by (i) applied
-with \(\tau=0\), \(n=0\), \(\gamma_1=0\). So the functional is concave.
+with \(\tau=0\), \(n=0\), \(\gamma_1=0\). So the functional is concave if \(q<1\).
+If \(q=1\), the same holds for the average over the first \(K\) periods, up to a term that
+vanishes as \(K\to\infty\) along the linear rules of (i). The averages converge along these rules, which attain the
+supremum at each capacity, so the supremum is again concave in \(T'\).
 The map \((x,T')\mapsto-x^2/(2T'\Delta)\) is jointly concave on
 \(T'>0\). The supremum over order sequences of a jointly concave
 function is concave in \(T'\). The function
@@ -279,6 +282,15 @@ depends on \((\chi,f,\sigma)\) only through \(\chi/\sigma\) and
 \(f/\sigma\).
 \end{enumerate}
 \end{proposition}
+
+\paragraph{Remark (in words).}
+For a given report the whole trading stage is one equation for the gap between what the
+insiders know and what the price knows. An equilibrium with trade exists exactly if the gap that would
+be there without trade, \(V_0-s\), exceeds twice the rent of capacity. Each insider then trades a fixed
+fraction of the current gap and rents a capacity that fits the typical size of the orders, and no other
+orders and no other capacity do better, linear or not. The proposition does not count the roots:
+Theorem~\ref{jmc:thm:mono} shows that there is exactly one. It is about symmetric stationary linear
+profiles and does not exclude equilibria of another kind.
 
 \begin{proof}
 \emph{Necessity.} Let an equilibrium with \(b>0\) be given. Then
@@ -445,8 +457,8 @@ whether or not {\rm(M)} holds.
 Proposition~\ref{jbs:prop:eq}, \(m=\sigma\sqrt{Hg/(g+\Delta H)}=c\). Each
 insider has \(X_i=z^2\gamma/\Delta^2\), \(m_i=zg/\Delta\) and
 \(T_i=z\sqrt{\gamma/(2k)}/\Delta\), so \(X_i=m_i^2/G_e\), the ratios
-\(m_i/T_i\) are equal, and \(rG_eT=\sqrt{2kG_e}\,T=m\). The four
-bracketed terms of \eqref{fl:eq:identity} vanish and
+\(m_i/T_i\) are equal, and \(rG_eT=\sqrt{2kG_e}\,T=m\). The three
+terms after \(\Pi\) in \eqref{fl:eq:identity} vanish and
 \(\Pi=c(1-r)-\chi R-N^*f\). The proof of Theorem~\ref{fl:thm:B}(i)
 shows \(c(1-r)-\chi R=\Psi_\Delta\). Also \(\Pi=\mathcal W_{N^*}(s^*)-N^*f\)
 by definition. (ii) The profile is solvent with \(P_0=V^*\) and
@@ -659,8 +671,9 @@ free-rides on a report that the club can barely finance, and the report
 error is \(2.6\) to \(5.3\) times \(s_{\mathrm J}\); this is the mechanism of
 Remark~\ref{jt:rem:nonmonotone}. Third, the cost-of-information
 inequality \(TG_e\ge2(Nf+C_R+kT)\), evaluated at the research and
-capacity that the equilibrium actually has, is within \(2\) to \(11\)
-per cent of equality. The looseness of the joint floor is therefore not
+capacity that the equilibrium actually has, is within \(1\) to \(19\)
+per cent of equality, and the pricing error is \(2\) to \(11\) per cent
+above the value at which it would be an equality. In these equilibria the distance to the joint floor is therefore not
 a looseness of the budget argument; it is the difference between the
 research that minimizes the error and the research that insiders choose.
 Fourth, the rent exceeds the bills by \(0.4\) to \(53\) per cent, which
@@ -675,10 +688,14 @@ about \(10^{-5}\) at \(\Delta=0.01\) in relative terms.
 
 \subsection{Law III in the same economy}\label{jbs:sec:embed}
 
-The lot of Chapter~\ref{sec:strategic} and of
+The lot of Law~III (Part~1, Chapter~\ref{sec:strategic}) and of
 Theorem~\ref{fl:thm:E} differs from the seasoned market in one respect:
 the public prior error \(P_0\) exceeds the long-run error. Keep the game
-of Section~\ref{jbs:sec:game} and let \(g_0=P_0-s\) be arbitrary. A
+of Section~\ref{jbs:sec:game} and let \(g_0=P_0-s\) be arbitrary. The case \(a=0\),
+\(\Sigma>0\) is allowed here too, with \(Q=\iota(s)=\Sigma\Delta\) and any \(s>0\): the
+fundamental then starts from a Gaussian prior and has no stationary law, and none is needed,
+because only \(w_t\) and \(\mu_t-\hat\mu_t\) enter the payoffs. Values of \(s\) with \(\iota(s)=0\) are allowed
+as well: the report then brings no news after the start, and only the initial gap is traded on. A
 \emph{symmetric linear Markov profile} is a sequence
 \((b_t,\lambda_t,g_t)_{t\ge1}\) with orders \((b_t/N)w_t\) and prices
 \(p_t=\alpha p_{t-1}+\lambda_t\zeta_t\), and it is Bayes consistent if
@@ -743,6 +760,15 @@ insiders with a capacity rent in a lot with prior variance
 \end{enumerate}
 \end{proposition}
 
+\paragraph{Remark (in words).}
+If the market starts with an error that is not its long-run error, orders, price impact and
+gap change from batch to batch, and the equilibrium equations link each batch to the next. A solution
+gives the best orders at the given capacity. It is an equilibrium, with capacity chosen as well, exactly if
+nobody can gain by pushing the price and trading back, because such a gain could be scaled up without bound by
+renting more capacity. The proposition reduces this to the sign of one quadratic form. It does not say that a
+solution exists or that the form has the right sign. The first is Theorem~\ref{ji:thm:exist}, the second
+Theorems~\ref{mru:thm:N2} and~\ref{np:thm:N1}.
+
 \begin{proof}
 The argument of Lemma~\ref{jbs:lem:br}(i) applies period by period:
 with \(n_t=\alpha^2\lambda_t^2S+\iota\),
@@ -761,7 +787,9 @@ finite because \(A\) is bounded, and the bound is attained by
 \(\gamma_t\le\max\{g_0,V_0\}+\iota\); in the corner \(\Sigma=a=0\) of
 part (b), where \(V_0=\infty\), \(\iota=0\) and \(\alpha=1\), one has
 \(\gamma_t=g_{t-1}\le g_0\), because Bayesian updating does not raise
-the gap. This proves (o). It does not settle the choice of capacity:
+the gap; and in the remaining case \(a=0\), \(\iota>0\), it is bounded on every
+solution of \eqref{jbs:eq:path} by Lemma~\ref{np:lem:gamma}, whose proof uses only
+the identities of Lemmas~\ref{igr:lem:id} and~\ref{mru:lem:forms}. This proves (o). It does not settle the choice of capacity:
 the concavity argument of Lemma~\ref{jbs:lem:br}(iii) rests on its
 part~(i) applied with \(\tau=0\) to a stationary price coefficient, and
 with a coefficient \(\lambda_t\) that varies over time concavity of the
@@ -815,8 +843,10 @@ quadratic part at \(x^*\), which is nonnegative, and
 
 \emph{(d).} Let \eqref{jbs:eq:cert} hold; since
 \(\theta_t=1-y_t(N-1)/N>0\) on every Bayes consistent profile
-(\(y_t=b_t^2\gamma_t/(b_t^2\gamma_t+S)<1\)), one has \(\theta_t\ne0\),
-and in particular \(\lambda_t>0\) and \(c_1\lambda_t<2\lambda_{t+1}\). Put
+(\(y_t=b_t^2\gamma_t/(b_t^2\gamma_t+S)<1\)), one has \(\theta_t\ne0\).
+Also \(\lambda_t>0\): the Bayes condition gives \(\lambda_t\) the sign of \(z_t\), and \(z_t\le0\) would make the
+right side of the second equation of \eqref{jbs:eq:path} positive and the left side not. So \eqref{jbs:eq:cert}
+gives \(c_1\lambda_t<2\lambda_{t+1}\). Put
 \(P_t=1/(2\lambda_t)\) and \(m=\theta_t\omega-\lambda_tx\), so that
 \(x=(\theta_t\omega-m)/\lambda_t\), the flow is \(xm\) and the next gap is
 \(\alpha m\). Then
@@ -849,12 +879,15 @@ so (d) applies and the statement agrees with
 Proposition~\ref{jbs:prop:eq}.
 \end{proof}
 
-\paragraph{Correction of earlier editions.}
-In Editions v36.0 and v37.0 Proposition~\ref{jbs:prop:path} asserted
-that every bounded solution of \eqref{jbs:eq:path} with
-\(\upsilon_t>0\) and the capacity condition is an equilibrium, on the
-ground that the concavity argument of Lemma~\ref{jbs:lem:br}(iii) does
-not use stationarity. That assertion was false and is withdrawn. The
+The converse also holds: every symmetric linear Markov equilibrium with positive capacity
+solves \eqref{jbs:eq:path} with a bounded sequence \(A_t\ge0\) and \(\upsilon_t>0\), and
+satisfies the capacity condition (Proposition~\ref{np:prop:conv}).
+
+\paragraph{Why \(\upsilon_t>0\) is not enough.}
+It would be wrong to conclude from \eqref{jbs:eq:path},
+\(\upsilon_t>0\) and the capacity condition alone that a bounded solution
+is an equilibrium. The concavity argument of Lemma~\ref{jbs:lem:br}(iii)
+uses stationarity. The
 condition \(\upsilon_t>0\) gives optimality of the orders at the given
 capacity and nothing more. If the price coefficient falls sharply from
 one batch to the next, an insider can push the price at a high
@@ -864,13 +897,14 @@ trip without bound by renting capacity: with \(\theta=1\) and
 \(\lambda_1=1\), \(\lambda_t=0.1\) for \(t\ge2\) violate the necessary
 condition of (d), since \(0.970>0.4\), and the largest eigenvalue of
 \(\mathcal Q\) truncated to 200 periods, in the weighted norm, is
-\(+1.15\). No computed path of this monograph is affected: the lot-corner
+\(+1.15\). The computed paths of this section pass the test: the lot-corner
 paths of Numerical result~\ref{jbs:num:lot} and Table~\ref{jbs:tab:lot}
 and the unseasoned path of Numerical result~\ref{jbs:num:full} satisfy
 \eqref{jbs:eq:cert}, as reported with each of them, and stationary
-equilibria satisfy it by (d). What changes is the logical status of a
-solved transition path: it is an equilibrium once \(\mathcal Q\le0\) has
-been checked on it, and not before.
+equilibria satisfy it by (d). A
+solved transition path is an equilibrium once \(\mathcal Q\le0\) is
+known to hold on it, and not before. Theorems~\ref{mru:thm:N2}
+and~\ref{np:thm:N1} prove this on every solution.
 
 
 So the seasoned equilibrium of Proposition~\ref{jbs:prop:eq} and the lot
@@ -886,7 +920,7 @@ Theorem~\ref{ji:thm:exist}. On each computed path the certificate
 \eqref{jbs:eq:cert} is evaluated, as Proposition~\ref{jbs:prop:path}(n)
 requires.
 
-\begin{numresult}[the lot corner]\label{jbs:num:lot}
+\begin{numresult}[the lot corner: one fact that does not move]\label{jbs:num:lot}
 Let \(\Sigma=a=0\), \(s=0\), \(\Sigma_0=\sigma=\nu=1\), \(N=1\) and
 \(k=10^{-8}\). At \(\Delta=0.08,0.04,0.02,0.01,0.005\) the solved path
 has survival-weighted error \(V=0.36708\), \(0.35245\), \(0.34365\),
@@ -906,8 +940,8 @@ margin of \eqref{jbs:eq:cert} is \(-0.00010\), Numerical
 result~\ref{igr:num:rt}(a)).
 \end{numresult}
 
-With a capacity rent and several insiders the same solver gives the
-first solved equilibria of the deadline game with a capacity rent, which
+With a capacity rent and several insiders the same solver gives
+equilibria of the deadline game with a capacity rent, which
 Section~\ref{mod:fl} leaves unsolved. Table~\ref{jbs:tab:lot}
 compares them with the solvency envelope of
 Theorem~\ref{fl:thm:E}(E4).
@@ -1009,28 +1043,29 @@ market this makes them less patient and lowers the error
 available to trade the prior down.
 
 \emph{What does not.} (5) Research does not embed in the lot corner:
-for \(\Sigma=0\), \(\rho_\Delta(s)=0\) for every \(s>0\), so a constant
+for \(\Sigma=a=0\), \(\rho_\Delta(s)=0\) for every \(s>0\), so a constant
 value has no stationary research flow and Law~I is degenerate there. All
 four costs are simultaneously active only when \(\Sigma>0\) and
 \(P_0>V\), as in Numerical result~\ref{jbs:num:full}. For a given
-report quality such an equilibrium is proved to exist for rents in an
-interval (Corollary~\ref{ji:cor:all}), and for two or more insiders at every
-rent with \(\bar\gamma^0>2k\) (Corollary~\ref{mru:cor:exist}); with the club's choice of report
+report quality such an equilibrium is proved to exist, for every number of
+insiders, at every rent with \(\bar\gamma^0>2k\) and at no other
+(Corollary~\ref{np:cor:exist}); with the club's choice of report
 and free entry it is available only numerically. (6) The bound of Theorem~\ref{fl:thm:A} is not attained by
 the unseasoned equilibrium even on the budget surface, and the exact
 envelope \eqref{fl:eq:env} is available only for \(\Sigma=0\). An
 envelope that is exact for a moving fundamental with a prior above the
 long-run error remains open. (7) Law~III is of a different logical kind
-from the other three. Laws~I, II and~IV are solvency floors: they hold
-for every solvent profile. The error \(\Sigma_0/3\) of Law~III is the
+from the other three. The bounds that stand here for Laws~I, II and~IV hold for
+every solvent profile. The error \(\Sigma_0/3\) of Law~III is the
 outcome of one insider's optimal patience and is undercut by two
 insiders (Table~\ref{jbs:tab:lot}). What Law~III contributes to a
 solvency statement is the revenue envelope \(\bar{\mathcal G}\), and
 that is what Theorem~\ref{fl:thm:E} uses.
 
-The four laws can therefore be stated for one model, the batch economy
-with prior \(P_0\), and one equilibrium system covers them. They are not
-four faces of one closed-form floor.
+So each of the four laws has a counterpart in one model, the batch economy
+with prior \(P_0\), and one equilibrium system covers these counterparts. They are not
+four faces of one closed-form floor, and the laws in their own generality do not
+follow from this model.
 
 \subsection{Scope}\label{jbs:sec:scope}
 
@@ -1061,11 +1096,11 @@ truncated. Existence of a solution of \eqref{jbs:eq:path} for a given
 report quality is proved in Section~\ref{ji:sec}
 (Theorem~\ref{ji:thm:exist}), and \(\mathcal Q<0\) is proved for every
 solution in the lot corner (Theorem~\ref{igr:thm:lot}), for every
-solution with a moving fundamental and two or more insiders
-(Theorem~\ref{mru:thm:N2}), and for one insider in the ranges of
-Corollary~\ref{mru:cor:N1}; uniqueness
-is not claimed, and existence with the club's choice of report and free
-entry is not proved.
+solution with a moving fundamental, for two or more insiders
+(Theorem~\ref{mru:thm:N2}) and for one (Theorem~\ref{np:thm:N1}).
+The solution is unique at every cost parameter \(\tau\) and at every rent
+\(k<\bar\gamma^0/2\) (Corollary~\ref{uq:cor:all}; computer-assisted in part for two
+or more insiders). Existence with the club's choice of report and free entry is not proved.
 \item Batch models with several informed traders go back to
 \citet{kyle1985}, \citet{holdensubrahmanyam1992} and
 \citet{fosterviswanathan1996}; a random deadline appears in
@@ -1082,6 +1117,10 @@ in one batch game). It was not exhaustive, and no claim of priority is
 made.
 \item The programs that produce the numbers of this section, with
 their output (55 checks), are distributed with this edition in the
-directory \texttt{verification/generators/v360\_joint\_budget}.
+directory \texttt{verification/generators/v360\_joint\_budget}. The
+margins of the round-trip certificate come from the programs in
+\nolinkurl{verification/generators/v380_path_roundtrip},
+\nolinkurl{verification/generators/v380_joint_indep} and
+\nolinkurl{verification/generators/v390_indep_generic_rt}.
 \end{enumerate}
 \par\endgroup

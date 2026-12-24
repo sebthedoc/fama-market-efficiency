@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lean 4 Formal Cores | The Price of Being Right</title>
-  <meta name="description" content="The 133-module Lean 4 tree: counts, axiom audit, scope and file listing.">
+  <title>Lean 4 | The Price of Being Right</title>
+  <meta name="description" content="About 76,000 lines of Lean 4 and their scope.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,12 +13,13 @@
       <a class="brand" href="index.html">The Price of Being Right</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="index.html">Overview</a>
-        <a href="results.html">Main Results</a>
+        <a href="results.html">Nine parts</a>
         <a href="implications.html">Implications</a>
         <a href="empirical.html">Empirical</a>
         <a href="literature.html">Literature</a>
         <a class="active" href="results-lean.html">Lean 4</a>
         <a href="method.html">How It Was Built</a>
+        <a href="history.html">Changes</a>
         <a href="reviews.html">Reviews</a>
         <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
       </nav>
@@ -26,242 +27,164 @@
   </header>
 
   <main>
-<p class="kicker">Formal verification</p>
-<h1>Lean 4 Formal Cores</h1>
-<p class="lead">133 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 in <code>FamaV380</code>, 3 in <code>FamaV390</code> and 2 in <code>FamaV400</code>), 72,953 lines and 4,037 theorem and lemma declarations, with no <code>sorry</code>, <code>admit</code>, <code>native_decide</code> or declared axiom. One lake build compiles all of them. A recorded transitive audit of the 9,744 constants compiled from the first 125 modules, a 63-declaration audit of the <code>FamaV380</code> cores, a 50-declaration audit of the <code>FamaV390</code> cores and a 77-declaration audit of the <code>FamaV400</code> cores reach only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The monograph PDF, typeset before the <code>FamaV400</code> cores joined the build, describes them as compiled separately.</p>
-<div class="stat-row">
-<div class="stat"><div class="stat-value">133</div><div class="stat-label">Modules: 71 core + 18 standalone + 36 multi-file + 8 in FamaV380 to FamaV400</div></div>
-<div class="stat"><div class="stat-value">72,953</div><div class="stat-label">Lines</div></div>
-<div class="stat"><div class="stat-value">4,037</div><div class="stat-label">Theorem and lemma declarations (3,155 and 882)</div></div>
-<div class="stat"><div class="stat-value">9,744</div><div class="stat-label">Compiled constants audited (first 125 modules)</div></div>
-</div>
-<div class="notice">A Lean check certifies the algebraic or finite-state core it names, under the hypotheses of the formal statement. It does not certify a continuous-time theorem as a whole, and a formal statement can be weaker than the result it accompanies. Chapter 15 records each such case.</div>
-
-<h2>Libraries and build</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Library</th><th>Modules</th><th>Lines</th><th>Declarations</th></tr></thead>
-<tbody>
-<tr><td>Fama (core)</td><td class="num">71</td><td class="num">43,682</td><td class="num">2,510</td></tr>
-<tr><td>FamaCited (single file)</td><td class="num">18</td><td class="num">10,651</td><td class="num">537</td></tr>
-<tr><td>FamaMultifile</td><td class="num">36</td><td class="num">14,220</td><td class="num">813</td></tr>
-<tr><td>FamaV380</td><td class="num">3</td><td class="num">735</td><td class="num">46</td></tr>
-<tr><td>FamaV390</td><td class="num">3</td><td class="num">1,013</td><td class="num">53</td></tr>
-<tr><td>FamaV400</td><td class="num">2</td><td class="num">2,652</td><td class="num">78</td></tr>
-<tr><td>Built</td><td class="num">133</td><td class="num">72,953</td><td class="num">4,037</td></tr>
-</tbody>
-</table></div>
-<pre class="mono-block">cd lean
-lake exe cache get
-lake build</pre>
-<p>Toolchain <code>leanprover/lean4:v4.36.0</code> with a pinned Mathlib revision. Layout: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/README.md">lean/README.md</a>.</p>
-
-<h2>What the kernel checks</h2>
-<div class="claim-grid">
-<div class="claim-card"><div class="claim-label now">Machine-checked</div><ul>
-<li>Algebraic identities and inequalities</li><li>Finite-state and discrete-time arguments</li><li>Spectral and rational-interval bookkeeping</li>
-<li>Strict monotonicity of insider profit in the number of insiders, given the Bellman root equation</li>
-<li>Cancellation identities used in the fee accounting</li><li>Contiguity of a rational tile partition and the sign of the bounds supplied to it</li></ul></div>
-<div class="claim-card"><div class="claim-label">Not machine-checked</div><ul>
-<li>It&ocirc; calculus, nonlinear filtering, Girsanov changes of measure</li><li>Hamilton-Jacobi-Bellman and stochastic partial differential equations</li>
-<li>The Brownian statement that order flow has zero divergence from noise (prose)</li>
-<li>The numerical enclosures consumed by the partition checker (hypotheses)</li><li>Human refereeing (none so far)</li></ul></div>
-</div>
-
-<h2>Five modules that start from random variables</h2>
-<p>These derive some of the model inputs from discrete-time processes or finite probability spaces (2,266 lines, 78 declarations).</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Module</th><th>What it derives</th><th>Limit</th></tr></thead>
-<tbody>
-<tr><td><code>LawIIIPriceProcess</code></td><td>The price rule as a conditional expectation, the Bellman equation and the root equation of Law III.</td><td>Symmetric linear profiles; stationarity is assumed.</td></tr>
-<tr><td><code>LawIVPriceProcess</code></td><td>Discrete impact coefficient, filter limit and equilibrium conditions of Law IV.</td><td>Equilibrium is defined on the limit game.</td></tr>
-<tr><td><code>LawIVBridge</code></td><td>Equivalence with the equilibrium defined in <code>LawIVGameLink</code> for symmetric profiles.</td><td>Symmetric trading profiles.</td></tr>
-<tr><td><code>JointBudgetProcess</code></td><td>A one-period discrete form of the joint budget on a finite probability space.</td><td>Parts B to E of the theorem are not covered.</td></tr>
-<tr><td><code>JumpFloorFinite</code></td><td>The jump-floor inequality on a finite history space.</td><td>Score pairing and entropy-power bounds remain hypotheses.</td></tr>
-</tbody>
-</table></div>
-
-<h2>Thirteen modules added to the core build</h2>
-<p>Compiled with the core library. They cover the algebraic cores of the joint budget theorem, Theorem DR6, the bundled form of Law I, the games behind Theorems U and CAP, the jump floor, non-Gaussian bounds, rigidity and binary results, uniform rent bounds, identification, comparative statics in the auction interval, the one-ratio law for the joint floor and the hidden-entry frontier. Each takes filtering formulas or model inputs as definitions or hypotheses.</p>
-<p><code>JointBudgetCore</code>, <code>DR6RationalCore</code>, <code>LawIBundleLink</code>, <code>LawIIIGameLink</code>, <code>LawIVGameLink</code>, <code>LawIIJumpCore</code>, <code>PhiStarLowerBound</code>, <code>BeyondLinearCore</code>, <code>UniformScalingCore</code>, <code>IdentificationCore</code>, <code>DeltaComparativeCore</code>, <code>JointFourLawsCore</code>, <code>HiddenEntryFrontierCore</code>.</p>
-
-<h2>All modules</h2>
-<details class="claim-card"><summary><strong>Core modules</strong>: 71 modules, 43,682 lines, 2,510 declarations</summary>
-<div class="table-wrap"><table>
-<thead><tr><th>File</th><th>Lines</th><th>Theorem and lemma</th></tr></thead>
-<tbody>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/BenchmarkMismatchBias.lean"><code>BenchmarkMismatchBias.lean</code></a></td><td class="num">445</td><td class="num">33</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/BeyondLinearCore.lean"><code>BeyondLinearCore.lean</code></a></td><td class="num">531</td><td class="num">34</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/BiExpContract.lean"><code>BiExpContract.lean</code></a></td><td class="num">558</td><td class="num">24</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/BlindSpotMinimax.lean"><code>BlindSpotMinimax.lean</code></a></td><td class="num">1,217</td><td class="num">72</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/CoerciveEnergyBall.lean"><code>CoerciveEnergyBall.lean</code></a></td><td class="num">398</td><td class="num">26</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/CondCrossCov.lean"><code>CondCrossCov.lean</code></a></td><td class="num">595</td><td class="num">36</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/ConverseEnvelopeCore.lean"><code>ConverseEnvelopeCore.lean</code></a></td><td class="num">223</td><td class="num">11</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/DR6RationalCore.lean"><code>DR6RationalCore.lean</code></a></td><td class="num">267</td><td class="num">27</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/DeltaComparativeCore.lean"><code>DeltaComparativeCore.lean</code></a></td><td class="num">1,050</td><td class="num">54</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/DgpMatchingGap.lean"><code>DgpMatchingGap.lean</code></a></td><td class="num">795</td><td class="num">61</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/DiscreteVilleThermo.lean"><code>DiscreteVilleThermo.lean</code></a></td><td class="num">579</td><td class="num">20</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/DuncanKailathCausal.lean"><code>DuncanKailathCausal.lean</code></a></td><td class="num">520</td><td class="num">29</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/EndToEndDiscreteMarket.lean"><code>EndToEndDiscreteMarket.lean</code></a></td><td class="num">775</td><td class="num">52</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/FiniteHorizonH2.lean"><code>FiniteHorizonH2.lean</code></a></td><td class="num">714</td><td class="num">54</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/FiniteHorizonZeroShift.lean"><code>FiniteHorizonZeroShift.lean</code></a></td><td class="num">601</td><td class="num">34</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/FiniteTimingSeparation.lean"><code>FiniteTimingSeparation.lean</code></a></td><td class="num">747</td><td class="num">39</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/FiniteTimingValue.lean"><code>FiniteTimingValue.lean</code></a></td><td class="num">962</td><td class="num">49</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/FullADichotomy.lean"><code>FullADichotomy.lean</code></a></td><td class="num">578</td><td class="num">44</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/FullChaosJensen.lean"><code>FullChaosJensen.lean</code></a></td><td class="num">567</td><td class="num">46</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/G24LegendreCore.lean"><code>G24LegendreCore.lean</code></a></td><td class="num">382</td><td class="num">22</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/GlobalPhaseBoundary.lean"><code>GlobalPhaseBoundary.lean</code></a></td><td class="num">674</td><td class="num">53</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/H2EllipticalReversal.lean"><code>H2EllipticalReversal.lean</code></a></td><td class="num">547</td><td class="num">33</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/H2GlobalMinimax.lean"><code>H2GlobalMinimax.lean</code></a></td><td class="num">876</td><td class="num">42</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/HeatNonCommute.lean"><code>HeatNonCommute.lean</code></a></td><td class="num">698</td><td class="num">56</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/HiddenEntryFrontierCore.lean"><code>HiddenEntryFrontierCore.lean</code></a></td><td class="num">351</td><td class="num">22</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/HockeyStickPhase.lean"><code>HockeyStickPhase.lean</code></a></td><td class="num">562</td><td class="num">52</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/IdentificationCore.lean"><code>IdentificationCore.lean</code></a></td><td class="num">2,001</td><td class="num">55</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/JointBudgetCore.lean"><code>JointBudgetCore.lean</code></a></td><td class="num">359</td><td class="num">24</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/JointBudgetProcess.lean"><code>JointBudgetProcess.lean</code></a></td><td class="num">676</td><td class="num">27</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/JointFourLawsCore.lean"><code>JointFourLawsCore.lean</code></a></td><td class="num">326</td><td class="num">36</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/JumpFloorFinite.lean"><code>JumpFloorFinite.lean</code></a></td><td class="num">202</td><td class="num">6</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/KalmanGirsanovQuadBridge.lean"><code>KalmanGirsanovQuadBridge.lean</code></a></td><td class="num">585</td><td class="num">35</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/KernelContinuityCore.lean"><code>KernelContinuityCore.lean</code></a></td><td class="num">458</td><td class="num">27</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIBundleLink.lean"><code>LawIBundleLink.lean</code></a></td><td class="num">903</td><td class="num">56</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIIIGameLink.lean"><code>LawIIIGameLink.lean</code></a></td><td class="num">592</td><td class="num">35</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIIIPriceProcess.lean"><code>LawIIIPriceProcess.lean</code></a></td><td class="num">754</td><td class="num">33</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIIJumpCore.lean"><code>LawIIJumpCore.lean</code></a></td><td class="num">593</td><td class="num">40</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIVBridge.lean"><code>LawIVBridge.lean</code></a></td><td class="num">105</td><td class="num">2</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIVCapCore.lean"><code>LawIVCapCore.lean</code></a></td><td class="num">1,401</td><td class="num">53</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIVGameLink.lean"><code>LawIVGameLink.lean</code></a></td><td class="num">1,334</td><td class="num">58</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIVPriceProcess.lean"><code>LawIVPriceProcess.lean</code></a></td><td class="num">529</td><td class="num">10</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/Lemma34Measure.lean"><code>Lemma34Measure.lean</code></a></td><td class="num">321</td><td class="num">11</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LocalFisherDeterrence.lean"><code>LocalFisherDeterrence.lean</code></a></td><td class="num">545</td><td class="num">24</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/MandateSignReversal.lean"><code>MandateSignReversal.lean</code></a></td><td class="num">526</td><td class="num">47</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/MurphyDecomposition.lean"><code>MurphyDecomposition.lean</code></a></td><td class="num">579</td><td class="num">42</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/NarrowCBand.lean"><code>NarrowCBand.lean</code></a></td><td class="num">437</td><td class="num">29</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/NonGaussianOrderParam.lean"><code>NonGaussianOrderParam.lean</code></a></td><td class="num">452</td><td class="num">28</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/NovikovTailBound.lean"><code>NovikovTailBound.lean</code></a></td><td class="num">766</td><td class="num">35</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/OddMinimaxCeiling.lean"><code>OddMinimaxCeiling.lean</code></a></td><td class="num">563</td><td class="num">46</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/OuterRigidityCore.lean"><code>OuterRigidityCore.lean</code></a></td><td class="num">325</td><td class="num">13</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/PathGatedDichotomy.lean"><code>PathGatedDichotomy.lean</code></a></td><td class="num">532</td><td class="num">34</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/PathGatedFinite.lean"><code>PathGatedFinite.lean</code></a></td><td class="num">608</td><td class="num">47</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/PhiStarLowerBound.lean"><code>PhiStarLowerBound.lean</code></a></td><td class="num">365</td><td class="num">31</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/PortableKernelInvariance.lean"><code>PortableKernelInvariance.lean</code></a></td><td class="num">509</td><td class="num">31</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/PublicChargeCore.lean"><code>PublicChargeCore.lean</code></a></td><td class="num">370</td><td class="num">19</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/PurePDClawback.lean"><code>PurePDClawback.lean</code></a></td><td class="num">513</td><td class="num">24</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/RationalPartitionG3.lean"><code>RationalPartitionG3.lean</code></a></td><td class="num">393</td><td class="num">32</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/SecondOrderPocket.lean"><code>SecondOrderPocket.lean</code></a></td><td class="num">904</td><td class="num">71</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/SeriesConsistentCancel.lean"><code>SeriesConsistentCancel.lean</code></a></td><td class="num">485</td><td class="num">33</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/SingleBondBoundCore.lean"><code>SingleBondBoundCore.lean</code></a></td><td class="num">484</td><td class="num">25</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/SingleBondBoundSharpCore.lean"><code>SingleBondBoundSharpCore.lean</code></a></td><td class="num">681</td><td class="num">23</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/SingleBondBracketCore.lean"><code>SingleBondBracketCore.lean</code></a></td><td class="num">481</td><td class="num">30</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/TerminalSpliceCore.lean"><code>TerminalSpliceCore.lean</code></a></td><td class="num">542</td><td class="num">20</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/TightFiniteZCore.lean"><code>TightFiniteZCore.lean</code></a></td><td class="num">657</td><td class="num">41</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/TripleCrossCov.lean"><code>TripleCrossCov.lean</code></a></td><td class="num">705</td><td class="num">40</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/UniformScalingCore.lean"><code>UniformScalingCore.lean</code></a></td><td class="num">886</td><td class="num">40</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/VisibleHJBCoercive.lean"><code>VisibleHJBCoercive.lean</code></a></td><td class="num">522</td><td class="num">37</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/WhittleKailathChernoff.lean"><code>WhittleKailathChernoff.lean</code></a></td><td class="num">577</td><td class="num">35</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/WindowCouplingCore.lean"><code>WindowCouplingCore.lean</code></a></td><td class="num">461</td><td class="num">23</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/WindowCouplingV2.lean"><code>WindowCouplingV2.lean</code></a></td><td class="num">1,063</td><td class="num">56</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/ZakaiTheoremCBridge.lean"><code>ZakaiTheoremCBridge.lean</code></a></td><td class="num">400</td><td class="num">21</td></tr>
-</tbody>
-</table></div></details>
-<details class="claim-card"><summary><strong>Cited single-file modules</strong>: 18 modules, 10,651 lines, 537 declarations</summary>
-<div class="table-wrap"><table>
-<thead><tr><th>File</th><th>Lines</th><th>Theorem and lemma</th></tr></thead>
-<tbody>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/EvidenceDecayCore.lean"><code>EvidenceDecayCore.lean</code></a></td><td class="num">549</td><td class="num">31</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/F11ZeroCashTrap.lean"><code>F11ZeroCashTrap.lean</code></a></td><td class="num">741</td><td class="num">46</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/FV1993.lean"><code>FV1993.lean</code></a></td><td class="num">103</td><td class="num">8</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/G24SymmetricBound.lean"><code>G24SymmetricBound.lean</code></a></td><td class="num">805</td><td class="num">55</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/G25AffineDensity.lean"><code>G25AffineDensity.lean</code></a></td><td class="num">731</td><td class="num">34</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/InvisibleRentCore.lean"><code>InvisibleRentCore.lean</code></a></td><td class="num">774</td><td class="num">34</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/Law2Six.lean"><code>Law2Six.lean</code></a></td><td class="num">157</td><td class="num">12</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawICore.lean"><code>LawICore.lean</code></a></td><td class="num">720</td><td class="num">37</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIFlowBridge.lean"><code>LawIIFlowBridge.lean</code></a></td><td class="num">737</td><td class="num">33</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIICeilingLimit.lean"><code>LawIIICeilingLimit.lean</code></a></td><td class="num">1,016</td><td class="num">35</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIIGeneralN.lean"><code>LawIIIGeneralN.lean</code></a></td><td class="num">551</td><td class="num">29</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIIMixedLimit.lean"><code>LawIIIMixedLimit.lean</code></a></td><td class="num">333</td><td class="num">22</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIIMonotonicity.lean"><code>LawIIIMonotonicity.lean</code></a></td><td class="num">855</td><td class="num">32</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIIPoisson.lean"><code>LawIIIPoisson.lean</code></a></td><td class="num">330</td><td class="num">14</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIISPE.lean"><code>LawIIISPE.lean</code></a></td><td class="num">791</td><td class="num">33</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/Lemma10Star.lean"><code>Lemma10Star.lean</code></a></td><td class="num">655</td><td class="num">21</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/ReversalBasic.lean"><code>ReversalBasic.lean</code></a></td><td class="num">155</td><td class="num">10</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/SmallBondRegret.lean"><code>SmallBondRegret.lean</code></a></td><td class="num">648</td><td class="num">51</td></tr>
-</tbody>
-</table></div></details>
-<details class="claim-card"><summary><strong>Cited multi-file modules</strong>: 36 modules, 14,220 lines, 813 declarations</summary>
-<div class="table-wrap"><table>
-<thead><tr><th>File</th><th>Lines</th><th>Theorem and lemma</th></tr></thead>
-<tbody>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/Algebra.lean"><code>Fama/Algebra.lean</code></a></td><td class="num">254</td><td class="num">27</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/Gap.lean"><code>Fama/Gap.lean</code></a></td><td class="num">182</td><td class="num">13</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/BandThmA.lean"><code>Fama/M5/BandThmA.lean</code></a></td><td class="num">135</td><td class="num">8</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/BandThmAKalman.lean"><code>Fama/M5/BandThmAKalman.lean</code></a></td><td class="num">782</td><td class="num">43</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/BandThmAKalman2.lean"><code>Fama/M5/BandThmAKalman2.lean</code></a></td><td class="num">734</td><td class="num">65</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/BandThmAKalmanFam.lean"><code>Fama/M5/BandThmAKalmanFam.lean</code></a></td><td class="num">797</td><td class="num">49</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/BandThmALimit.lean"><code>Fama/M5/BandThmALimit.lean</code></a></td><td class="num">219</td><td class="num">8</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/BandThmAStoch.lean"><code>Fama/M5/BandThmAStoch.lean</code></a></td><td class="num">259</td><td class="num">10</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/G2Sandwich.lean"><code>Fama/M5/G2Sandwich.lean</code></a></td><td class="num">430</td><td class="num">26</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/SpectralGap.lean"><code>Fama/M5/SpectralGap.lean</code></a></td><td class="num">265</td><td class="num">9</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/ThmQ.lean"><code>Fama/M5/ThmQ.lean</code></a></td><td class="num">115</td><td class="num">3</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/ThmQ0.lean"><code>Fama/M5/ThmQ0.lean</code></a></td><td class="num">351</td><td class="num">14</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/ThmQFull.lean"><code>Fama/M5/ThmQFull.lean</code></a></td><td class="num">175</td><td class="num">8</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/ThmQpp.lean"><code>Fama/M5/ThmQpp.lean</code></a></td><td class="num">376</td><td class="num">18</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/Probability.lean"><code>Fama/Probability.lean</code></a></td><td class="num">204</td><td class="num">17</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/Theorem2.lean"><code>Fama/Theorem2.lean</code></a></td><td class="num">174</td><td class="num">13</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/BackOptimality.lean"><code>Fama/ThmJ/BackOptimality.lean</code></a></td><td class="num">347</td><td class="num">15</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Base.lean"><code>Fama/ThmJ/Base.lean</code></a></td><td class="num">28</td><td class="num">0</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Cap.lean"><code>Fama/ThmJ/Cap.lean</code></a></td><td class="num">363</td><td class="num">14</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Equilibrium.lean"><code>Fama/ThmJ/Equilibrium.lean</code></a></td><td class="num">525</td><td class="num">35</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2Branch.lean"><code>Fama/ThmJ/G2Branch.lean</code></a></td><td class="num">491</td><td class="num">16</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2Branch2.lean"><code>Fama/ThmJ/G2Branch2.lean</code></a></td><td class="num">204</td><td class="num">5</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2Topo.lean"><code>Fama/ThmJ/G2Topo.lean</code></a></td><td class="num">148</td><td class="num">7</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2TopoEq.lean"><code>Fama/ThmJ/G2TopoEq.lean</code></a></td><td class="num">422</td><td class="num">23</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2TopoFree.lean"><code>Fama/ThmJ/G2TopoFree.lean</code></a></td><td class="num">518</td><td class="num">21</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2TopoN.lean"><code>Fama/ThmJ/G2TopoN.lean</code></a></td><td class="num">293</td><td class="num">15</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2TopoSharp.lean"><code>Fama/ThmJ/G2TopoSharp.lean</code></a></td><td class="num">369</td><td class="num">30</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2TopoSphere.lean"><code>Fama/ThmJ/G2TopoSphere.lean</code></a></td><td class="num">500</td><td class="num">24</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/KyleEquilibrium.lean"><code>Fama/ThmJ/KyleEquilibrium.lean</code></a></td><td class="num">926</td><td class="num">61</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/KyleLimit.lean"><code>Fama/ThmJ/KyleLimit.lean</code></a></td><td class="num">822</td><td class="num">50</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Lemma3.lean"><code>Fama/ThmJ/Lemma3.lean</code></a></td><td class="num">152</td><td class="num">8</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Limit.lean"><code>Fama/ThmJ/Limit.lean</code></a></td><td class="num">177</td><td class="num">11</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Mandate.lean"><code>Fama/ThmJ/Mandate.lean</code></a></td><td class="num">443</td><td class="num">17</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/MandateUniq.lean"><code>Fama/ThmJ/MandateUniq.lean</code></a></td><td class="num">269</td><td class="num">7</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Phi.lean"><code>Fama/ThmJ/Phi.lean</code></a></td><td class="num">1,013</td><td class="num">68</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Staircase.lean"><code>Fama/ThmJ/Staircase.lean</code></a></td><td class="num">758</td><td class="num">55</td></tr>
-</tbody>
-</table></div></details>
-<details class="claim-card"><summary><strong>FamaV380 cores</strong>: 3 modules, 735 lines, 46 declarations</summary>
-<div class="table-wrap"><table>
-<thead><tr><th>File</th><th>Lines</th><th>Theorem and lemma</th></tr></thead>
-<tbody>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v380_cores/ExcessSignCore.lean"><code>ExcessSignCore.lean</code></a></td><td class="num">188</td><td class="num">14</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v380_cores/GapMonotonicityCore.lean"><code>GapMonotonicityCore.lean</code></a></td><td class="num">361</td><td class="num">21</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v380_cores/HiddenEntryRelaxationCore.lean"><code>HiddenEntryRelaxationCore.lean</code></a></td><td class="num">186</td><td class="num">11</td></tr>
-</tbody>
-</table></div></details>
-<details class="claim-card"><summary><strong>FamaV390 cores</strong>: 3 modules, 1,013 lines, 53 declarations</summary>
-<div class="table-wrap"><table>
-<thead><tr><th>File</th><th>Lines</th><th>Theorem and lemma</th></tr></thead>
-<tbody>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v390_cores/CubicInsiderCapCore.lean"><code>CubicInsiderCapCore.lean</code></a></td><td class="num">104</td><td class="num">12</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v390_cores/ReversePinskerBinaryCore.lean"><code>ReversePinskerBinaryCore.lean</code></a></td><td class="num">581</td><td class="num">27</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v390_cores/RoundTripCertificateCore.lean"><code>RoundTripCertificateCore.lean</code></a></td><td class="num">328</td><td class="num">14</td></tr>
-</tbody>
-</table></div></details>
-<details class="claim-card"><summary><strong>FamaV400 cores</strong>: 2 modules, 2,652 lines, 78 declarations</summary>
-<div class="table-wrap"><table>
-<thead><tr><th>File</th><th>Lines</th><th>Theorem and lemma</th></tr></thead>
-<tbody>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v400_cores/JacobiLotCornerCore.lean"><code>JacobiLotCornerCore.lean</code></a></td><td class="num">1,585</td><td class="num">45</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v400_cores/ReversePinskerSimplexCore.lean"><code>ReversePinskerSimplexCore.lean</code></a></td><td class="num">1,067</td><td class="num">33</td></tr>
-</tbody>
-</table></div>
-<p><code>ReversePinskerSimplexCore</code> proves KL &le; <em>L</em>(<em>q</em><sub>min</sub>) &chi;<sup>2</sup> on every finite simplex with at least two states, with the equality cases and minimality of the constant. <code>JacobiLotCornerCore</code> proves the Jacobi round-trip algebra and the lot-corner theorem at &iota; = 0. It assumes the transition path: existence of a solution, the capacity condition and the step to equilibrium are not formalised, nor is anything in Sections 7.15, 10.13 and 10.14.</p></details>
+<h1>Lean 4</h1>
+<p class="lead">75,918 lines (comments and blank lines included) and 4,132 theorem and lemma declarations, with no
+<code>sorry</code>, <code>admit</code>, <code>native_decide</code> or declared axiom. Lean certifies algebraic and
+finite-state cores, not the continuous-time theorems, whose stochastic analysis enters as hypotheses.</p>
+<div class="table-wrap"><table><thead><tr><th>Directory</th><th>Contents</th><th>Lines</th></tr></thead><tbody>
+<tr><td><code>lean/modules</code></td><td>Core modules</td><td class="num">43,678</td></tr>
+<tr><td><code>lean/cited</code></td><td>Cited developments</td><td class="num">24,871</td></tr>
+<tr><td><code>lean/v380_cores</code></td><td>Added in v38.0</td><td class="num">735</td></tr>
+<tr><td><code>lean/v390_cores</code></td><td>Added in v39.0</td><td class="num">1,013</td></tr>
+<tr><td><code>lean/v400_cores</code></td><td>Added in v40.0</td><td class="num">2,652</td></tr>
+<tr><td><code>lean/v410_cores</code></td><td>Added in v41.0</td><td class="num">2,969</td></tr>
+</tbody></table></div>
+<p>A full build of this tree was run on 24 December 2026 on macOS (arm64) with leanprover/lean4:v4.36.0, from the Lean sources staged at working commit 446c4bf0: `lake build` completed successfully (18528 jobs, Mathlib taken from its prebuilt cache, all project modules compiled from source). An axiom check of every declaration in each of the 136 modules (10,646 constants) found only `propext`, `Classical.choice` and `Quot.sound`.
+Run <code>make verify-lean-scan</code> and <code>make verify-lean</code>.</p>
+<h2>Files</h2>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>Lines</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/BenchmarkMismatchBias.lean"><code>BenchmarkMismatchBias.lean</code></a></td><td class="num">445</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/BeyondLinearCore.lean"><code>BeyondLinearCore.lean</code></a></td><td class="num">531</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/BiExpContract.lean"><code>BiExpContract.lean</code></a></td><td class="num">558</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/BlindSpotMinimax.lean"><code>BlindSpotMinimax.lean</code></a></td><td class="num">1,217</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/CoerciveEnergyBall.lean"><code>CoerciveEnergyBall.lean</code></a></td><td class="num">398</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/CondCrossCov.lean"><code>CondCrossCov.lean</code></a></td><td class="num">595</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/ConverseEnvelopeCore.lean"><code>ConverseEnvelopeCore.lean</code></a></td><td class="num">223</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/DR6RationalCore.lean"><code>DR6RationalCore.lean</code></a></td><td class="num">267</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/DeltaComparativeCore.lean"><code>DeltaComparativeCore.lean</code></a></td><td class="num">1,050</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/DgpMatchingGap.lean"><code>DgpMatchingGap.lean</code></a></td><td class="num">795</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/DiscreteVilleThermo.lean"><code>DiscreteVilleThermo.lean</code></a></td><td class="num">579</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/DuncanKailathCausal.lean"><code>DuncanKailathCausal.lean</code></a></td><td class="num">520</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/EndToEndDiscreteMarket.lean"><code>EndToEndDiscreteMarket.lean</code></a></td><td class="num">771</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/FiniteHorizonH2.lean"><code>FiniteHorizonH2.lean</code></a></td><td class="num">714</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/FiniteHorizonZeroShift.lean"><code>FiniteHorizonZeroShift.lean</code></a></td><td class="num">601</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/FiniteTimingSeparation.lean"><code>FiniteTimingSeparation.lean</code></a></td><td class="num">747</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/FiniteTimingValue.lean"><code>FiniteTimingValue.lean</code></a></td><td class="num">962</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/FullADichotomy.lean"><code>FullADichotomy.lean</code></a></td><td class="num">578</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/FullChaosJensen.lean"><code>FullChaosJensen.lean</code></a></td><td class="num">567</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/G24LegendreCore.lean"><code>G24LegendreCore.lean</code></a></td><td class="num">382</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/GlobalPhaseBoundary.lean"><code>GlobalPhaseBoundary.lean</code></a></td><td class="num">674</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/H2EllipticalReversal.lean"><code>H2EllipticalReversal.lean</code></a></td><td class="num">547</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/H2GlobalMinimax.lean"><code>H2GlobalMinimax.lean</code></a></td><td class="num">876</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/HeatNonCommute.lean"><code>HeatNonCommute.lean</code></a></td><td class="num">698</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/HiddenEntryFrontierCore.lean"><code>HiddenEntryFrontierCore.lean</code></a></td><td class="num">351</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/HockeyStickPhase.lean"><code>HockeyStickPhase.lean</code></a></td><td class="num">562</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/IdentificationCore.lean"><code>IdentificationCore.lean</code></a></td><td class="num">2,001</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/JointBudgetCore.lean"><code>JointBudgetCore.lean</code></a></td><td class="num">359</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/JointBudgetProcess.lean"><code>JointBudgetProcess.lean</code></a></td><td class="num">676</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/JointFourLawsCore.lean"><code>JointFourLawsCore.lean</code></a></td><td class="num">326</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/JumpFloorFinite.lean"><code>JumpFloorFinite.lean</code></a></td><td class="num">202</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/KalmanGirsanovQuadBridge.lean"><code>KalmanGirsanovQuadBridge.lean</code></a></td><td class="num">585</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/KernelContinuityCore.lean"><code>KernelContinuityCore.lean</code></a></td><td class="num">458</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIBundleLink.lean"><code>LawIBundleLink.lean</code></a></td><td class="num">903</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIIIGameLink.lean"><code>LawIIIGameLink.lean</code></a></td><td class="num">592</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIIIPriceProcess.lean"><code>LawIIIPriceProcess.lean</code></a></td><td class="num">754</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIIJumpCore.lean"><code>LawIIJumpCore.lean</code></a></td><td class="num">593</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIVBridge.lean"><code>LawIVBridge.lean</code></a></td><td class="num">105</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIVCapCore.lean"><code>LawIVCapCore.lean</code></a></td><td class="num">1,401</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIVGameLink.lean"><code>LawIVGameLink.lean</code></a></td><td class="num">1,334</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LawIVPriceProcess.lean"><code>LawIVPriceProcess.lean</code></a></td><td class="num">529</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/Lemma34Measure.lean"><code>Lemma34Measure.lean</code></a></td><td class="num">321</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/LocalFisherDeterrence.lean"><code>LocalFisherDeterrence.lean</code></a></td><td class="num">545</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/MandateSignReversal.lean"><code>MandateSignReversal.lean</code></a></td><td class="num">526</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/MurphyDecomposition.lean"><code>MurphyDecomposition.lean</code></a></td><td class="num">579</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/NarrowCBand.lean"><code>NarrowCBand.lean</code></a></td><td class="num">437</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/NonGaussianOrderParam.lean"><code>NonGaussianOrderParam.lean</code></a></td><td class="num">452</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/NovikovTailBound.lean"><code>NovikovTailBound.lean</code></a></td><td class="num">766</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/OddMinimaxCeiling.lean"><code>OddMinimaxCeiling.lean</code></a></td><td class="num">563</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/OuterRigidityCore.lean"><code>OuterRigidityCore.lean</code></a></td><td class="num">325</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/PathGatedDichotomy.lean"><code>PathGatedDichotomy.lean</code></a></td><td class="num">532</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/PathGatedFinite.lean"><code>PathGatedFinite.lean</code></a></td><td class="num">608</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/PhiStarLowerBound.lean"><code>PhiStarLowerBound.lean</code></a></td><td class="num">365</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/PortableKernelInvariance.lean"><code>PortableKernelInvariance.lean</code></a></td><td class="num">509</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/PublicChargeCore.lean"><code>PublicChargeCore.lean</code></a></td><td class="num">370</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/PurePDClawback.lean"><code>PurePDClawback.lean</code></a></td><td class="num">513</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/RationalPartitionG3.lean"><code>RationalPartitionG3.lean</code></a></td><td class="num">393</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/SecondOrderPocket.lean"><code>SecondOrderPocket.lean</code></a></td><td class="num">904</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/SeriesConsistentCancel.lean"><code>SeriesConsistentCancel.lean</code></a></td><td class="num">485</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/SingleBondBoundCore.lean"><code>SingleBondBoundCore.lean</code></a></td><td class="num">484</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/SingleBondBoundSharpCore.lean"><code>SingleBondBoundSharpCore.lean</code></a></td><td class="num">681</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/SingleBondBracketCore.lean"><code>SingleBondBracketCore.lean</code></a></td><td class="num">481</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/TerminalSpliceCore.lean"><code>TerminalSpliceCore.lean</code></a></td><td class="num">542</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/TightFiniteZCore.lean"><code>TightFiniteZCore.lean</code></a></td><td class="num">657</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/TripleCrossCov.lean"><code>TripleCrossCov.lean</code></a></td><td class="num">705</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/UniformScalingCore.lean"><code>UniformScalingCore.lean</code></a></td><td class="num">886</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/VisibleHJBCoercive.lean"><code>VisibleHJBCoercive.lean</code></a></td><td class="num">522</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/WhittleKailathChernoff.lean"><code>WhittleKailathChernoff.lean</code></a></td><td class="num">577</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/WindowCouplingCore.lean"><code>WindowCouplingCore.lean</code></a></td><td class="num">461</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/WindowCouplingV2.lean"><code>WindowCouplingV2.lean</code></a></td><td class="num">1,063</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/modules/ZakaiTheoremCBridge.lean"><code>ZakaiTheoremCBridge.lean</code></a></td><td class="num">400</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/Algebra.lean"><code>Algebra.lean</code></a></td><td class="num">254</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/Gap.lean"><code>Gap.lean</code></a></td><td class="num">182</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/BandThmA.lean"><code>BandThmA.lean</code></a></td><td class="num">135</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/BandThmAKalman.lean"><code>BandThmAKalman.lean</code></a></td><td class="num">782</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/BandThmAKalman2.lean"><code>BandThmAKalman2.lean</code></a></td><td class="num">734</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/BandThmAKalmanFam.lean"><code>BandThmAKalmanFam.lean</code></a></td><td class="num">797</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/BandThmALimit.lean"><code>BandThmALimit.lean</code></a></td><td class="num">219</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/BandThmAStoch.lean"><code>BandThmAStoch.lean</code></a></td><td class="num">259</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/G2Sandwich.lean"><code>G2Sandwich.lean</code></a></td><td class="num">430</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/SpectralGap.lean"><code>SpectralGap.lean</code></a></td><td class="num">265</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/ThmQ.lean"><code>ThmQ.lean</code></a></td><td class="num">115</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/ThmQ0.lean"><code>ThmQ0.lean</code></a></td><td class="num">351</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/ThmQFull.lean"><code>ThmQFull.lean</code></a></td><td class="num">175</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/M5/ThmQpp.lean"><code>ThmQpp.lean</code></a></td><td class="num">376</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/Probability.lean"><code>Probability.lean</code></a></td><td class="num">204</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/Theorem2.lean"><code>Theorem2.lean</code></a></td><td class="num">174</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/BackOptimality.lean"><code>BackOptimality.lean</code></a></td><td class="num">347</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Base.lean"><code>Base.lean</code></a></td><td class="num">28</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Cap.lean"><code>Cap.lean</code></a></td><td class="num">363</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Equilibrium.lean"><code>Equilibrium.lean</code></a></td><td class="num">525</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2Branch.lean"><code>G2Branch.lean</code></a></td><td class="num">491</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2Branch2.lean"><code>G2Branch2.lean</code></a></td><td class="num">204</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2Topo.lean"><code>G2Topo.lean</code></a></td><td class="num">148</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2TopoEq.lean"><code>G2TopoEq.lean</code></a></td><td class="num">422</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2TopoFree.lean"><code>G2TopoFree.lean</code></a></td><td class="num">518</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2TopoN.lean"><code>G2TopoN.lean</code></a></td><td class="num">293</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2TopoSharp.lean"><code>G2TopoSharp.lean</code></a></td><td class="num">369</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/G2TopoSphere.lean"><code>G2TopoSphere.lean</code></a></td><td class="num">500</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/KyleEquilibrium.lean"><code>KyleEquilibrium.lean</code></a></td><td class="num">926</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/KyleLimit.lean"><code>KyleLimit.lean</code></a></td><td class="num">822</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Lemma3.lean"><code>Lemma3.lean</code></a></td><td class="num">152</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Limit.lean"><code>Limit.lean</code></a></td><td class="num">177</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Mandate.lean"><code>Mandate.lean</code></a></td><td class="num">443</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/MandateUniq.lean"><code>MandateUniq.lean</code></a></td><td class="num">269</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Phi.lean"><code>Phi.lean</code></a></td><td class="num">1,013</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Staircase.lean"><code>Staircase.lean</code></a></td><td class="num">758</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/EvidenceDecayCore.lean"><code>EvidenceDecayCore.lean</code></a></td><td class="num">549</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/F11ZeroCashTrap.lean"><code>F11ZeroCashTrap.lean</code></a></td><td class="num">741</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/FV1993.lean"><code>FV1993.lean</code></a></td><td class="num">103</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/G24SymmetricBound.lean"><code>G24SymmetricBound.lean</code></a></td><td class="num">805</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/G25AffineDensity.lean"><code>G25AffineDensity.lean</code></a></td><td class="num">731</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/InvisibleRentCore.lean"><code>InvisibleRentCore.lean</code></a></td><td class="num">774</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/Law2Six.lean"><code>Law2Six.lean</code></a></td><td class="num">157</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawICore.lean"><code>LawICore.lean</code></a></td><td class="num">720</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIFlowBridge.lean"><code>LawIIFlowBridge.lean</code></a></td><td class="num">737</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIICeilingLimit.lean"><code>LawIIICeilingLimit.lean</code></a></td><td class="num">1,016</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIIGeneralN.lean"><code>LawIIIGeneralN.lean</code></a></td><td class="num">551</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIIMixedLimit.lean"><code>LawIIIMixedLimit.lean</code></a></td><td class="num">333</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIIMonotonicity.lean"><code>LawIIIMonotonicity.lean</code></a></td><td class="num">855</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIIPoisson.lean"><code>LawIIIPoisson.lean</code></a></td><td class="num">330</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/LawIIISPE.lean"><code>LawIIISPE.lean</code></a></td><td class="num">791</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/Lemma10Star.lean"><code>Lemma10Star.lean</code></a></td><td class="num">655</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/ReversalBasic.lean"><code>ReversalBasic.lean</code></a></td><td class="num">155</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/standalone/SmallBondRegret.lean"><code>SmallBondRegret.lean</code></a></td><td class="num">648</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v380_cores/ExcessSignCore.lean"><code>ExcessSignCore.lean</code></a></td><td class="num">188</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v380_cores/GapMonotonicityCore.lean"><code>GapMonotonicityCore.lean</code></a></td><td class="num">361</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v380_cores/HiddenEntryRelaxationCore.lean"><code>HiddenEntryRelaxationCore.lean</code></a></td><td class="num">186</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v390_cores/CubicInsiderCapCore.lean"><code>CubicInsiderCapCore.lean</code></a></td><td class="num">104</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v390_cores/ReversePinskerBinaryCore.lean"><code>ReversePinskerBinaryCore.lean</code></a></td><td class="num">581</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v390_cores/RoundTripCertificateCore.lean"><code>RoundTripCertificateCore.lean</code></a></td><td class="num">328</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v400_cores/JacobiLotCornerCore.lean"><code>JacobiLotCornerCore.lean</code></a></td><td class="num">1,585</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v400_cores/ReversePinskerSimplexCore.lean"><code>ReversePinskerSimplexCore.lean</code></a></td><td class="num">1,067</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v410_cores/InformationIdentity.lean"><code>InformationIdentity.lean</code></a></td><td class="num">863</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v410_cores/JacobiNTwoCore.lean"><code>JacobiNTwoCore.lean</code></a></td><td class="num">903</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v410_cores/TransitionPathCore.lean"><code>TransitionPathCore.lean</code></a></td><td class="num">1,203</td></tr>
+</tbody></table></div>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
-      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
-    </div>
+    <p>Sebastian Sonntag, Tampere University. Edition v41.0, 24 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
   </footer>
 </body>
 </html>

@@ -1,0 +1,261 @@
+% piece of app_complements_b
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\section{Error time of a learning market}\label{cb:sec:errtime}
+
+For how long is a market that learns from its own record in error by
+more than a fixed amount? The record is a diffusion with a feedback
+from the posterior mean, and the error time is the time during which
+the posterior mean lies outside $[-1,1]$. If the prior puts mass
+$e^{-L}$ on a window of acceptable values $\pm t$, $t<1$, and all other
+mass on one side, the expected error time is at most
+$2L/k+O(1)$ with an explicit constant $k$, and $2/k$ is sharp
+(Theorem~\ref{cb:thm:decoy}, Proposition~\ref{cb:prop:sharp}). When the
+feedback is strong enough that $(2\gamma-1)t>1$ and the window is one
+point, the expected error time is infinite
+(Theorem~\ref{cb:thm:inf}), and the error time spent before the window
+is found is not of order $L$ uniformly
+(Theorem~\ref{cb:thm:pre}). An upper bound of the form $2L/k+o(L)$ for
+symmetric windows with mass on both sides, and any bound on a finite
+horizon when $(2\gamma-1)t>1$, are not proved.
+
+Let $\gamma\ge1$, $h=2\gamma-1$, $B>0$, and let $\Pi$ be a probability
+law on $[-B,B]$. Define the posterior weights, mean and variance
+\[
+ \omega_\tau(db)\propto e^{bX_\tau-b^2\tau/2}\,\Pi(db),\qquad
+ m_\tau=\int b\,\omega_\tau(db),\qquad
+ V_\tau=\int b^2\omega_\tau(db)-m_\tau^2 ,
+\]
+and let the record solve
+\[
+ dX_\tau=d\tilde B_\tau-(\gamma-1)\,m_\tau\,d\tau,\qquad X_0=0,
+\]
+with $\tilde B$ a standard Brownian motion. The drift is bounded and
+Lipschitz in $X$, so the solution exists and is unique. For
+$\gamma=1$ the record is pure noise and $m$ is the posterior mean
+$\beta$ of Section~\ref{cb:sec:learn}; for $\gamma>1$ the record is
+pushed against the current posterior mean. The feedback term is taken
+as given: its derivation from a market with relative risk aversion
+$\gamma$, in the setting of the satellite results of
+Section~\ref{sec:satellites}, is not part of this section. The
+\emph{error time} is
+\[
+ \mathcal T=\int_0^\infty\mathbf 1_{\{|m_\tau|>1\}}\,d\tau .
+\]
+For $t\in(0,1)$ put $k=(1-t)(h+t)$. The points $\pm t$ are the
+\emph{window}, with prior weights $a_\pm=\Pi(\{\pm t\})$. Bayes'
+formula and It\^o's formula give, for every atom $b$ of $\Pi$,
+\begin{equation}\label{cb:eq:weights}
+ d\omega_\tau(\{b\})=\omega_\tau(\{b\})\,(b-m_\tau)\,
+ \bigl(d\tilde B_\tau-\gamma m_\tau\,d\tau\bigr),\qquad
+ dm_\tau=V_\tau\bigl(d\tilde B_\tau-\gamma m_\tau\,d\tau\bigr).
+\end{equation}
+
+\begin{theorem}[one-sided decoys]\label{cb:thm:decoy}
+Let $1\le\gamma\le2$, let $\Pi$ be carried by $\{-t\}\cup[t,B]$ with
+$B>1$, and let $a_+\ge a_-$ and $a_+>0$. With $L=-\log(a_++a_-)$,
+\[
+ \frac k2\,\E\,\mathcal T\le-\log a_++\log\frac{B+t}{2t}
+ \le L+\log2+\log\frac{B+t}{2t}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $S=m+t$ and $\Theta=S/\omega(\{t\})$, the $\omega$-integral of
+$b+t\ge0$ divided by the weight of $t$. Then $S>0$, $\Theta\ge2t$ and
+$\Theta_0\le(B+t)/a_+$. For a positive mixture
+$Z=\int c(b)\,e^{bX-b^2\tau/2}\,\Pi(db)$ with tilted mean $\hat b$ one
+has $d\log Z=\hat b\,dX-\frac12\hat b^2\,d\tau$. Applying this to the
+numerator of $\Theta$, whose tilted mean is $m+V/S$, and to its
+denominator, whose tilted mean is $t$, the process $\Psi=\log\Theta$
+has a bounded diffusion coefficient and drift $-\frac12\mathsf D$ with
+\[
+ \mathsf D=\Bigl(m-t+\frac VS\Bigr)\Bigl(hm+t+\frac VS\Bigr)
+ =\varphi(m)+2\gamma m\,\frac VS+\frac{V^2}{S^2},\qquad
+ \varphi(m)=(m-t)(hm+t).
+\]
+We show $\mathsf D\ge k\,\mathbf 1_{\{|m|>1\}}$. Since $m>-t>-1$, the
+indicator is that of $\{m>1\}$. Every point of the support has
+$|b|\ge t$, so $V\ge t^2-m^2=(t-m)S$. For $m\ge t$, $\mathsf D$
+increases in $V\ge0$, so $\mathsf D\ge\varphi(m)\ge0$, and $\varphi$
+increases on $[t,\infty)$ with $\varphi(1)=k$. For $-t<m<t$,
+$\mathsf D$ is a quadratic in $r=V/S$ with roots $t-m$ and $-hm-t$,
+and $r\ge t-m$; the first root is the larger one, because
+$t-m\ge-hm-t$ is $2t\ge-2(\gamma-1)m$, which holds for $m\ge0$ and,
+since $\gamma\le2$ and $|m|<t$, for $m<0$. Hence $\mathsf D\ge0$. So
+$\Psi-\log(2t)\ge0$ is a supermartingale with drift at most
+$-\frac k2\mathbf 1_{\{|m|>1\}}$, and
+$\frac k2\,\E\int_0^{\tau}\mathbf 1_{\{|m|>1\}}\le\Psi_0-\log(2t)$ for
+every $\tau$. The second inequality is $a_+\ge\frac12(a_++a_-)$.
+\end{proof}
+
+\begin{proposition}[the constant $2/k$ is sharp]\label{cb:prop:sharp}
+Let $\gamma\ge1$, $1<b\le B$ and
+$\Pi_L=e^{-L}\delta_t+(1-e^{-L})\delta_b$. Then
+\[
+ \liminf_{L\to\infty}\frac{\E\,\mathcal T}{L}
+ \ge\frac{2}{(b-t)(hb+t)},
+\]
+and the right side tends to $2/k$ as $b\downarrow1$. For
+$1\le\gamma\le2$ Theorem~\ref{cb:thm:decoy} gives
+$\limsup_{L\to\infty}\E\,\mathcal T/L\le2/k$ for these priors.
+\end{proposition}
+
+\begin{proof}
+By \eqref{cb:eq:weights} the log odds $\mathsf y$ of $b$ against $t$
+start at $L+\log(1-e^{-L})$ and satisfy
+$d\mathsf y=(b-t)\,d\tilde B
+-(b-t)\bigl[(\gamma-1)m+\frac{b+t}2\bigr]d\tau$. Since $m\le b$,
+$\mathsf y_\tau\ge\mathsf y_0+(b-t)\tilde B_\tau-\mu\tau$ with
+$\mu=(b-t)(hb+t)/2$. The event $\{m>1\}$ is
+$\{\mathsf y>\operatorname{logit}((1-t)/(b-t))\}$, a fixed level. For
+every $\eta\in(0,1)$ the lower bound stays above this level on
+$[0,(1-\eta)L/\mu]$ with probability tending to one as $L\to\infty$.
+\end{proof}
+
+\begin{lemma}[stationary outer pair]\label{cb:lem:outer}
+Let $\gamma>1$, $b>1$ and $t\in[0,1)$, and let $\pi_b$ be the
+stationary law of $m$ for a prior carried by $\{-b,b\}$ with both
+weights positive. Then $\E_{\pi_b}m^2=b^2/h$ and
+\[
+ k\,\pi_b(|m|>1)\le\frac{k\,b^2}{h}\le b^2-t^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Here $m=b\tanh(bX+c_0)$ with $c_0$ half the prior log odds, so $X$ has
+stationary density proportional to
+$\cosh^{-2(\gamma-1)}(bX+c_0)$. Since
+$\int\operatorname{sech}^{p+2}=\frac p{p+1}\int\operatorname{sech}^p$
+with $p=2(\gamma-1)$, the stationary mean of $\tanh^2(bX+c_0)$ is
+$1/(p+1)=1/h$, and the first inequality is Markov's. The derivative in
+$t$ of $(b^2-t^2)/k(t)$ has the sign of
+$(b^2-t^2)(\gamma-1+t)-t(1-t)(h+t)$, which is at least
+$(1-t^2)(\gamma-1+t)-t(1-t)(h+t)=(\gamma-1)(1-t)^2$. So the quotient is
+at least its value $b^2/h$ at $t=0$.
+\end{proof}
+
+\begin{theorem}[infinite error time when $ht>1$]\label{cb:thm:inf}
+Let $ht>1$, $t<1$, $L>0$, $1<b<\min\{B,ht\}$ and
+$\Pi=(1-e^{-L})\delta_b+e^{-L}\delta_{-t}$. Then
+$\mathcal T=\infty$ almost surely. Hence for $ht>1$ there is no finite
+bound on $\E\,\mathcal T$ that is uniform over priors with window mass
+at least $e^{-L}$.
+\end{theorem}
+
+\begin{proof}
+Let $\mathsf u=\omega(\{b\})$, so that $m=-t+(b+t)\mathsf u$. By
+\eqref{cb:eq:weights},
+$d\mathsf u=(b+t)\,\mathsf u(1-\mathsf u)\,
+(d\tilde B-\gamma m\,d\tau)$. The scale density of this diffusion on
+$(0,1)$ is $\mathsf u^{-p-1}(1-\mathsf u)^{-q-1}$ and its speed density
+is proportional to $\mathsf u^{p-1}(1-\mathsf u)^{q-1}$, where
+\[
+ p=\frac{ht-b}{b+t}>0,\qquad q=\frac{hb-t}{b+t}>0 .
+\]
+So $\mathsf u$ is positive recurrent with invariant law
+$\mathrm{Beta}(p,q)$, which gives positive mass to
+$\{m>1\}=\{\mathsf u>(1+t)/(b+t)\}$. By the ergodic theorem a positive
+fraction of all time is error time.
+\end{proof}
+
+The mechanism is that near $m=-t$ the record drifts upwards at rate
+$(\gamma-1)t$, and the atom $b$ is closer to that drift than the
+window is exactly when $b<ht$.
+
+\begin{theorem}[error time before the window is found]
+\label{cb:thm:pre}
+Let $ht>1$, $t<1$, $b\in(1,\min\{ht,B\})$, $\varepsilon>0$ with
+$d=t+\varepsilon<b$, and
+\[
+ \Pi_L=\tfrac12(1-e^{-L})(\delta_{-d}+\delta_b)+e^{-L}\delta_{-t}.
+\]
+For $M>0$ let
+$\tau_M=\inf\{\tau:\omega_\tau(\{-t\})\ge e^{-M}\omega_\tau(\{-d\})\}$
+and
+$\mathcal T_M=\int_0^{\tau_M}\mathbf 1_{\{|m_\tau|>1\}}\,d\tau
+\le\mathcal T$. Let $\alpha=(hd-b)/(b+d)$, $\beta=(hb-d)/(b+d)$ and
+$\mathsf P(\varepsilon)=\Pr\bigl(\mathsf u>\frac{1+d}{b+d}\bigr)$ for
+$\mathsf u\sim\mathrm{Beta}(\alpha,\beta)$. Then for every $M>0$
+\[
+ \liminf_{L\to\infty}\frac{k\,\E\,\mathcal T_M}{2L}
+ \ge\frac{k\,\mathsf P(\varepsilon)}{(b+t)\,\varepsilon},
+\]
+and the right side tends to infinity as $\varepsilon\downarrow0$.
+\end{theorem}
+
+\begin{proof}
+Since $\tau_M$ and $\mathcal T_M$ decrease in $M$, it suffices to
+prove, for all large $M$, a lower bound that converges to the stated
+one as $M\to\infty$. Let
+$\mathsf y=\log(\omega(\{b\})/\omega(\{-d\}))$ and
+$\mathsf z=\log(\omega(\{-t\})/\omega(\{-d\}))$, so that
+$\mathsf y_0=0$, $\mathsf z_0=-L+\log2-\log(1-e^{-L})$ and
+\begin{align*}
+ d\mathsf z&=\varepsilon\,d\tilde B
+ +\varepsilon\bigl(-(\gamma-1)m+\tfrac{d+t}2\bigr)d\tau,\\
+ d\mathsf y&=(b+d)\,d\tilde B
+ +(b+d)\bigl(-(\gamma-1)m+\tfrac{d-b}2\bigr)d\tau .
+\end{align*}
+Let $m_2(\mathsf y)=-d+(b+d)e^{\mathsf y}/(1+e^{\mathsf y})$ be the
+posterior mean of the pair $\{-d,b\}$. Then
+$m-m_2(\mathsf y)=\omega(\{-t\})(-t-m_2(\mathsf y))$, and
+$|{-t}-m_2|\le b+t$ because $t>0$; so up to $\tau_M$ one has
+$\omega(\{-t\})\le e^{-M}$ and
+$|m-m_2(\mathsf y)|\le\delta_M=(b+d)e^{-M}$. Let $\mathsf y^\pm$ solve
+the autonomous equations obtained by replacing $m$ with
+$m_2(\mathsf y^\pm)\mp\delta_M$, driven by the same $\tilde B$ from
+$\mathsf y^\pm_0=0$. The differences $\mathsf y-\mathsf y^\pm$ are
+absolutely continuous and $m_2$ is increasing, so comparison gives
+$\mathsf y^-\le\mathsf y\le\mathsf y^+$ up to $\tau_M$. In the variable
+$\mathsf u=e^{\mathsf y}/(1+e^{\mathsf y})$ the unperturbed pair is the
+diffusion of Theorem~\ref{cb:thm:inf} with $d$ in place of $t$, with
+invariant law $\mathrm{Beta}(\alpha,\beta)$, $\alpha>0$ because
+$hd>ht>b$, and stationary mean $\E m_2=(d-b)/(h-1)$. The perturbed
+diffusions have invariant laws
+$\mathrm{Beta}(\alpha\pm c_M,\beta\mp c_M)$ with
+$c_M=2(\gamma-1)\delta_M/(b+d)$; for large $M$ they are positive
+recurrent, and their laws do not depend on $L$. Up to $\tau_M$,
+\[
+ \mathsf z_\tau\le\mathsf z_0+\varepsilon\tilde B_\tau
+ +\varepsilon\int_0^\tau\Bigl(-(\gamma-1)m_2(\mathsf y^-)
+ +(\gamma-1)\delta_M+\tfrac{d+t}2\Bigr)d\tau' ,
+\]
+and by the ergodic theorem the right side grows at the almost sure rate
+$\varepsilon\mu_M$, where $\mu_M\to(b-d)/2+(d+t)/2=(b+t)/2$ as
+$M\to\infty$. Hence, for every $\eta\in(0,1)$,
+$\tau_M>T_L=(1-\eta)L/(\varepsilon\mu_M)$ with probability tending to
+one as $L\to\infty$. On $[0,\tau_M]$,
+$\{m_2(\mathsf y^-)>1+\delta_M\}\subset\{m>1\}$. The ergodic theorem
+for $\mathsf y^-$ and Fatou's lemma give
+\[
+ \liminf_{L\to\infty}\frac{\E\,\mathcal T_M}{L}
+ \ge\frac{1-\eta}{\varepsilon\mu_M}\,
+ \Pr\nolimits_{\mathrm{Beta}(\alpha-c_M,\beta+c_M)}
+ \bigl(m_2>1+\delta_M\bigr).
+\]
+Let $\eta\to0$ and $M\to\infty$. As $\varepsilon\downarrow0$,
+$\mathsf P(\varepsilon)$ tends to the positive number
+$\Pr_{\mathrm{Beta}(p,q)}(\mathsf u>\frac{1+t}{b+t})$ of
+Theorem~\ref{cb:thm:inf}.
+\end{proof}
+
+\begin{remark}\label{cb:rem:errtime}
+At $(\gamma,t,b)=(1.5,0.7,1.2)$, where $ht=1.4$ and $k=0.81$, the right
+side of Theorem~\ref{cb:thm:pre} is $0.164$, $0.772$, $6.96$, $68.9$
+and $688$ for $\varepsilon=10^{-1},10^{-2},\dots,10^{-5}$ (floating
+point evaluation of the Beta tail). Under the prior of
+Theorem~\ref{cb:thm:pre} the pair $\{-t,b\}$ is the recurrent pair of
+Theorem~\ref{cb:thm:inf}, so $\E\,\mathcal T$ itself is expected to be
+infinite; this is not proved here, and the theorem is therefore stated
+for the time $\mathcal T_M$ accumulated before the window has gained
+relative weight $e^{-M}$. Lemma~\ref{cb:lem:outer} is a stationary
+inequality only and is not used in the theorems. Two statements are
+not asserted: a finite-horizon upper bound when $ht>1$, and the upper
+bound $2L/k+o(L)$ for symmetric windows with decoys on both sides. The
+results therefore give the negative half of a dichotomy between
+symmetric and asymmetric windows and not the dichotomy.
+\end{remark}
+
+\endgroup

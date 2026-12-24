@@ -1,0 +1,112 @@
+\section{A mechanism-design converse}
+How accurate can prices become if the trader must be willing to take
+part? This section bounds the trader's surplus from above at a given
+long-run error, for a capacity that is fixed in advance, and reads the
+bound as a constraint on a designer who may add transaction charges and a
+terminal forfeiture.
+\paragraph{Definition (competitive market).}
+Let $d\mu_t=-a\mu_t\,dt+\sqrt\Sigma\,dW_t$ be stationary,
+$M=\Sigma/(2a)$, and $dQ_t=\theta_t\,dt+\sigma\,dZ_t$,
+with independent Brownian drivers, $a,\Sigma,\sigma>0$ and
+progressively measurable $\theta$ square integrable on finite
+horizons in time and expectation. Write $\mathcal Q_t$ for the
+public flow filtration and $P_t=E[\mu_t\mid\mathcal Q_t]$.
+Capacity $T>0$ is fixed in advance. With nonnegative transaction
+charges $q_t$, forfeiture $F_H\ge0$, $k>0$ and outside rate $f\ge0$,
+participation requires $\liminf_{H\to\infty}U_H\ge f$, where
+\[
+ U_H=\frac1H E\left[\int_0^H
+ \left(\theta_t(\mu_t-P_t)-\frac{\theta_t^2}{2T}-q_t\right)dt
+ -F_H\right]-kT .
+\]
+Assume all finite-horizon expectations exist. For $0<u<M$ put
+\[
+ A(u)=\Sigma-2au,\qquad
+ J(u,T)=\sigma\sqrt{A(u)}-\frac{\sigma^2 A(u)}{2Tu}-kT .
+\]
+\paragraph{Lemma (entry and deviation endpoints).}
+The unique capacity maximizing $J$ and its value are
+\[
+ T(u)=\sigma\sqrt{\frac{A(u)}{2ku}},\qquad
+ j(u)=\sigma\sqrt{A(u)}(1-\sqrt{2k/u}).
+\]
+Assume $2k<M$ and $0\le f<\max j$. Let $v_0=V_{\rm comm}(k,f)$ be the lower solution of $j(u)=f$.
+Then $v_0\ge2k$ with equality exactly for $f=0$.
+For $T_0=T(v_0)$ the unique maximizer $w$ of $J(\cdot,T_0)$
+lies strictly above $v_0$. Increasing $k$ within strict feasibility
+raises $v_0,w$ and lowers $T_0$.
+\paragraph{Proof.}
+For $B=\sigma^2A(u)/(2u)$ the cost excess above $2\sqrt{Bk}$
+is $(\sqrt{B/T}-\sqrt{kT})^2$, vanishing only at $T(u)$. Differentiation gives
+$2u^{3/2}\sqrt{A(u)}\,j'(u)/\sigma=\Sigma\sqrt{2k}-2au^{3/2}$.
+Thus $j$ increases up to $(M\sqrt{2k})^{2/3}\in(2k,M)$ and
+decreases thereafter. It is negative below $2k$, zero at $2k$
+and tends to zero at $M$. Hence the first crossing is unique
+on the increasing branch, including $f=0$. Since $J_T(u,T(u))=0$,
+$j'=J_u$ there and $\partial_k j=-T(u)$. At $v_0$, $J_u>0$, whereas
+\[
+ J_u=-\frac{a\sigma}{\sqrt{A(u)}}+\frac{\sigma^2\Sigma}{2Tu^2},
+ \qquad
+ J_{uu}=-\frac{a^2\sigma}{A(u)^{3/2}}-\frac{\sigma^2\Sigma}{Tu^3}<0 .
+\]
+Since $J_u\to-\infty$ at $M$, the maximizer is interior.
+Implicit differentiation gives $v_0'(k)=T_0/j'(v_0)>0$.
+Since $T_0^2=\sigma^2(\Sigma/v_0-2a)/(2k)$, $T_0$ decreases strictly.
+At fixed $u$, lowering $T$ raises $J_u$, hence shifts its zero right.
+This comparison applies to deterministic capacity surcharges. \hfill$\square$
+\paragraph{Assumption (variance dynamics).}
+The conditional Gaussian filter has absolutely continuous variance
+$V_t\in[\underline v,M]$, $\underline v>0$, with
+\[
+ \dot V_t=\Sigma-2aV_t-c_t^2/\sigma^2,\qquad
+ c_t=\operatorname{Cov}(\mu_t,\theta_t\mid\mathcal Q_t).
+\]
+Write $[X]_H=H^{-1}E\int_0^H X_t\,dt$ and assume $[V]_H\to v\in(0,M)$.
+\paragraph{Theorem (participation floor).}
+Let $\bar F=\liminf_{H\to\infty}E F_H/H$. Then
+\[
+ \limsup_{H\to\infty}U_H\le J(v,T)-\bar F\le j(v)-\bar F .
+\]
+Participation is impossible if $f+\bar F>\max j$. Otherwise it
+requires $v\ge V_{\rm comm}(k,f+\bar F)\ge v_0$, with the two roots identified at the maximum.
+
+In words: the trader's surplus comes from the error of the price, so a
+price that is too accurate leaves nothing to pay for the capacity.
+Charges and forfeitures are paid out of the same surplus. They can only
+raise the error at which the trader is willing to take part. The theorem
+assumes competitive prices, capacity fixed in advance and a Gaussian
+filter, and it is a necessary condition only.
+\paragraph{Proof.}
+Expected revenue under competitive pricing is $E c_t$.
+By Cauchy--Schwarz and the integrated variance equation,
+\[
+ [c]_H\le\sqrt{[c^2]_H}
+ =\sigma\sqrt{\Sigma-2a[V]_H-E(V_H-V_0)/H}.
+\]
+Conditional Cauchy--Schwarz gives $E[\theta_t^2\mid\mathcal Q_t]\ge c_t^2/V_t$.
+Integrating the equation divided by $V_t$ and using Jensen yields
+\[
+ [\theta^2]_H\ge\sigma^2
+ \left(\frac{\Sigma}{[V]_H}-2a-\frac{E\log(V_H/V_0)}H\right).
+\]
+Both endpoint contributions vanish since their numerators are bounded
+by $M-\underline v$ and $\log(M/\underline v)$ respectively.
+Taking the upper limit of revenue less costs subtracts at least
+the lower limit of each cost. Drop the nonnegative charges to obtain
+the stated payoff ceiling. Thus participation gives $j(v)\ge f+\bar F$,
+which requires feasibility and the asserted lower crossing. \hfill$\square$
+\paragraph{Remark (scope).}
+The Gaussian filter and its absolutely continuous variance equation
+are assumptions on the strategy. A martingale term in the conditional variance would change the
+logarithmic calculation. A price different from the public conditional
+mean introduces $E[\theta_t(E[\mu_t\mid\mathcal Q_t]-P_t)]$
+in revenue. The hypotheses control both terms explicitly.
+The floor $v\ge V_{\rm comm}(k,f+\bar F)$ itself does not need the
+Gaussian assumption when the long-run averages exist: nonnegative
+charges only lower the surplus, so it follows from the rented-capacity
+envelope, Theorem~CAP of Chapter~\ref{sec:cap} in Part~1, which is proved there without
+Gaussianity for constant capacities, a competitive public-mean price, an
+innovations representation, existing long-run limits of the error, the trading
+covariance and the profit and, when $a=0$, $\mathbb E e_H^2/H\to0$. The assumption is used here for the ceiling $J(v,T)$ at a
+capacity fixed in advance.
+

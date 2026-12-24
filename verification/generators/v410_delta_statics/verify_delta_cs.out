@@ -1,0 +1,41 @@
+=== CHECK 1: Exact rational identities and root bounds ===
+  PASS: H_n partial fractions exact for n=1..50; max |D(x)-D|=2.22e-13, max rel |Theta(x)-Theta|=4.15e-12
+
+=== CHECK 2: Outward-rounded 65-digit interval enclosures ===
+  r_bar_2         in [0.530365033699773379, 0.530365033699773379] (width 3.67e-56)
+  C_2             in [1.836609063784793568, 1.836609063784793568] (width 6.85e-55)
+  D_2^max         in [0.187486498195490950, 0.187486498195490950] (width 8.92e-55)
+  pi_hat_2^max    in [0.288313650418694978, 0.288313650418694978] (width 1.00e-54)
+  f_2(e^-D_2^max) in [0.275767560950003850, 0.275767560950003850] (width 1.31e-54)
+  f_1(e^-D_2^max) in [0.498298027476590816, 0.498298027476590816] (width 1.24e-54)
+  1/3 - f_2(D2m)  in [0.057565772383329483, 0.057565772383329483] (width 1.31e-54)
+  D_cross,2       in [0.244703538988403574, 0.244703538988403574] (width 1.07e-54)
+  f_2(e^-1/2)     in [0.522558449889583994, 0.522558449889583994] (width 5.89e-55)
+  f_1(e^-1/2)     in [0.658879480925487487, 0.658879480925487487] (width 4.29e-55)
+
+  Peak table across n = 2, 3, 4, 5, 10, 20:
+    n= 2: D_n^max=0.1874864982, pi_hat_n^max=0.2883136504, pi_unit_n^max=0.2038685373, f_n(e^-D_n^max)=0.2757675610
+    n= 3: D_n^max=0.2652279879, pi_hat_n^max=0.1473517566, pi_unit_n^max=0.1041934263, f_n(e^-D_n^max)=0.3027826420
+    n= 4: D_n^max=0.3058462606, pi_hat_n^max=0.0928608684, pi_unit_n^max=0.0656625498, f_n(e^-D_n^max)=0.3163177670
+    n= 5: D_n^max=0.3315722389, pi_hat_n^max=0.0652048378, pi_unit_n^max=0.0461067830, f_n(e^-D_n^max)=0.3248444675
+    n=10: D_n^max=0.3893317098, pi_hat_n^max=0.0220482027, pi_unit_n^max=0.0155904336, f_n(e^-D_n^max)=0.3444752791
+    n=20: D_n^max=0.4254942426, pi_hat_n^max=0.0075413439, pi_unit_n^max=0.0053325354, f_n(e^-D_n^max)=0.3578356683
+  PASS: All interval enclosures certified with outward rounding.
+
+=== CHECK 3: Global monotonicity, unimodality, and fixed-horizon equivalence ===
+  PASS: max d(ln pi_1)/dD = -0.858793 < 0; unique peak < 0.5 for n>=2; f_n increasing, gamma_n decreasing (gamma_2(0.5*ln(sqrt(2)+1))=2), memoryless lead-time identity verified.
+
+=== CHECK 4: Exhaustive comparative-statics phase portrait & mixed entry ===
+  PASS: 12000 phase transitions verified with 0 violations: {'inactive': 1171, 'weak_exit_or_const': 8209, 'dup_fast': 817, 'dup_overshoot': 20, 'olig_dup': 1783}
+  PASS: Mixed-entry pi_1-exit invariance and N=2 derivative identity verified.
+
+=== CHECK 5: Observable identification & Arm T stratum filter (2,400 markets) ===
+  Recovered [k_LB, k_UB] = [0.249659, 0.250217] enclosing true k = 0.250000
+  S_0 (dead):        count= 711, mean dV=+0.000000, all dV==0: True
+  M_+ (no-dup mono): count=1108, mean dV=+0.050578, min dV=+4.499154e-04 (>0: 100%)
+  M_+^exit (core):   count=  49, mean dV=+0.532004, min dV=+0.290126 (>0: 100%)
+  M_- (DR5 dup):     count= 223, mean dV=-0.256404, max dV=-0.062174 (<0: 100%)
+  Naive bottom-1/3 volume without filter: 85.9% dead markets (dV=0) in full sample; mean dV = -0.041826 (SIGN FLIPPED NEGATIVE!) in liquid sub-universe!
+  PASS: Bounded-heterogeneity filter [k_min=0.2, k_max=0.35] certified: |M_+|=913 (100% dV>0), |M_-|=93 (100% dV<0).
+
+ALL VERIFICATION CHECKS PASSED.

@@ -1,0 +1,155 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\section[Other initial laws]{Other initial laws}\label{fg:sec}
+
+\subsection{Results}
+
+Theorem~\ref{fe:thm:eq} needs an initial error that is uniform with half-width $L(\vk)$. Here $a=0$, the announcement comes at rate $r$, and the initial law is another one.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Proved.} Consider a public band that is symmetric about the price, with a price rule $dp=\lambda\,dQ$. If impact and half-width are smooth deterministic functions of time, the price is Bayesian only if the initial law is uniform, the band is constant and $\lambda=\sqrt\Sigma/\sz$ (Theorem~\ref{fg:thm:det}). The hypotheses of symmetry and of no public drift cannot both be dropped: a truncated exponential law has a Bayesian price with a public drift, constant impact and constant asymmetric edges, but this profile is never an equilibrium (Proposition~\ref{fg:prop:exp}). Whether an equilibrium for another initial law can have deterministic impact and edges in a wider class is open.
+\item \emph{Proved, for a band that is kept fixed.} If the trader keeps a band of constant width about $p_0+(\sqrt\Sigma/\sz)\,Q$, the belief forgets every bounded initial density on the band at an exponential rate and becomes uniform (Theorem~\ref{fg:thm:forget}). This is a profile with a Bayesian price, not an equilibrium.
+\item \emph{Formal, with floating point numbers.} The equilibrium conditions, linearised in the initial law around the matched equilibrium, have a solution that decays. The slowest mode is the width. It returns to $L(\vk)$ at a rate close to $3\sqrt{r\Sigma}/L$ when $r$ is small compared with $\Sigma/L^2$ (Section~\ref{fg:sec:lin}). In the truncated system one feature of the edges does not agree with the formal derivation (Numerical result~\ref{fg:num:lin}); Section~\ref{fh:sec:edge} gives a likely reason. For small $rL^2/\Sigma$ the next two sections prove that the linear problem, in a weak form, has exactly one solution and that it decays (Theorems~\ref{fh:thm:lin} and~\ref{gh:thm:decay}).
+\end{enumerate}
+We have no proof that an equilibrium exists for an initial law that does not match, however close it is.
+
+\subsection{Deterministic impact in a symmetric band}
+
+\begin{theorem}\label{fg:thm:det}
+Let $\lambda\in C^1[0,\infty)$ and $L\in C^2[0,\infty)$ be deterministic and positive, $\mathfrak p_t(Q)=p_0+\int_0^t\lambda_s\,dQ_s$, and let $X$ keep $e=\mu-p$ in $[-L_t,L_t]$ by reflection, where $e_0$ has any law on $[-L_0,L_0]$ given $p_0$. If $p_t=\E[\mu_t\mid\FQ_t]$ for all $t$, then $\lambda_t=\sqrt\Sigma/\sz$, $L_t=L_0$, and $e_0$ is uniform.
+\end{theorem}
+
+\emph{In plain words.} Suppose the trader keeps the pricing error inside a symmetric band, and the price moves in proportion to the order flow. Suppose too that both the width of the band and the factor of proportion follow a timetable fixed in advance. Then the price can be the public's correct estimate only in one case: the error is uniform on the band from the start, the width never changes, and the factor is the one that belongs to a hidden trader. For any other initial law the public could improve on such a price by using the past flow. The theorem does not exclude equilibria for other laws. It says that in them the band or the price must have another form, for instance react to the flow.
+
+\begin{proof}
+Put $D=\Sigma+\lambda^2\sz^2$. The error is a diffusion with generator $\frac12D_t\partial^2$, reflected at $\pm L_t$. In the variable $y=x/L_s$, and after division of the density by $\exp(-L\dot Ly^2/D)$, the forward equation is a Neumann problem on $[-1,1]$ whose coefficients are polynomials in $y$, continuous in time; this uses $L\in C^2$ and $\lambda\in C^1$. Even reflection at the ends makes them Lipschitz in $y$. So for $s>0$ the error has a density $f_s$ that is $C^2$ up to the edges and positive there, with
+\begin{equation}\label{fg:eq:heat}
+ \partial_sf=\tfrac12Df'',\qquad\tfrac12Df'(\pm L)\pm\dot Lf(\pm L)=0,
+\end{equation}
+and the mean rates of buying and selling are $\frac{D}{2\lambda}f_s(L_s)$ and $\frac D{2\lambda}f_s(-L_s)$, by the formula for the boundary local time.
+
+\emph{A fact used twice.} Let $n$ be a solution of \eqref{fg:eq:heat}, not necessarily positive, on $(s,t)$ with $n(\pm L)=0$. Then also $n'(\pm L)=0$. Continued by zero outside the band, $n$ is a weak solution of the heat equation on the whole line, in the clock $\int\frac12D$, and bounded on compact time intervals in $(s,t)$. Such solutions are analytic in $x$; this one vanishes for large $|x|$, so $n=0$.
+
+\emph{Step 1: $f$ is even.} The price is an $\FQ$-martingale, hence so is $Q$, and $Q/\sz$ is a Brownian motion. So $\E X_t=0$ for all $t$, which gives $f_s(L_s)=f_s(-L_s)$. The function $f_s(x)-f_s(-x)$ solves \eqref{fg:eq:heat} and vanishes at the edges, so it is zero.
+
+\emph{Step 2: a second condition.} Let $Z_{s,t}(x)=\E[e_t\mid e_s=x]$, an odd function with $Z'_{s,t}(\pm L_s)=0$. As $\E[e_t\mid\FQ_t]=0$, for every bounded deterministic $\psi$ on $[0,t]$ we have $0=\E[e_t\int\psi\,dQ]=\E[e_t\int\psi\,dX]+\sz\E[e_t\int\psi\,dB]$. By the Markov property and by $dZ_{s,t}(e_s)=Z'_{s,t}(e_s)(\sqrt\Sigma\,dW-\lambda\sz\,dB)$ this says, for all $0<s<t$,
+\[
+ \frac D\lambda f_s(L_s)Z_{s,t}(L_s)=\lambda\sz^2\int Z'_{s,t}f_s\,dx=\lambda\sz^2\Bigl(2f_s(L_s)Z_{s,t}(L_s)-\int Z_{s,t}f'_s\,dx\Bigr).
+\]
+So the odd measure
+\[
+ \nu_s=\tfrac12(\Sigma-\lambda_s^2\sz^2)f_s(L_s)\,(\delta_{L_s}-\delta_{-L_s})+\lambda_s^2\sz^2f_s'\,dx
+\]
+satisfies $\int Z_{s,t}\,d\nu_s=0$ for all $t>s$.
+
+\emph{Step 3.} Let $n_t$, $t>s$, be the solution of \eqref{fg:eq:heat} that starts from $\nu_s$. Then $\int xn_t\,dx=\int Z_{s,t}\,d\nu_s=0$. Differentiate in $t$. With \eqref{fg:eq:heat} and since $n$ is odd, all terms cancel except $-D_tn_t(L_t)$. So $n_t(\pm L_t)=0$ for all $t>s$, hence $n=0$, and $\nu_s=0$ as the weak limit for $t\downarrow s$ (for continuous $\varphi$, $\E[\varphi(e_t)\mid e_s=x]\to\varphi(x)$ uniformly in $x$). Its atoms and its density vanish separately. As $f_s(L_s)>0$, we get $\lambda_s\sz=\sqrt\Sigma$ and $f'_s=0$. By \eqref{fg:eq:heat} $\dot L=0$. This holds for every $s>0$, and $s\downarrow0$ gives the initial law.
+\end{proof}
+
+\begin{corollary}\label{fg:cor:det}
+In the game of Theorem~\ref{fe:thm:eq} let an equilibrium consist of a price rule and a band as in Theorem~\ref{fg:thm:det}, the rule being $p_0+\int\lambda\,dQ$ for all orders. Then it is the equilibrium of Theorem~\ref{fe:thm:eq}, and the initial law is uniform on $[-L(\vk),L(\vk)]$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{fg:thm:det} the rule is $p_0+\lambda Q$ with $\lambda=\sqrt\Sigma/\sz$, the band is constant and the law uniform. Theorem~\ref{fe:thm:eq}(ii) gives $L=L(\vk)$.
+\end{proof}
+
+So an equilibrium with a symmetric band, $dp=\lambda\,dQ$, and an impact and a half-width that are smooth functions of time alone exists only for the matched law. The reason differs between laws. If the initial law is not uniform, the price fails to be Bayesian, and the proof uses only the first moment of the belief. If it is uniform with another half-width, the price of the constant band is Bayesian, but reflection at its edges is not a best reply (Theorem~\ref{fe:thm:eq}(ii)).
+
+\begin{proposition}[a deterministic profile that is not uniform]\label{fg:prop:exp}
+Let $\Sigma=\sz=1$, $\theta>0$ and $\alpha<0<\beta$ with $\int_\alpha^\beta e\,e^{\theta e}de=0$. Let $e_0$ have the density proportional to $e^{\theta e}$ on $[\alpha,\beta]$, let $\mathfrak p_t(Q)=p_0+Q_t-\theta t$, and let $X$ keep $e=\mu-p$ in $[\alpha,\beta]$ by reflection. Then $e_t$ is independent of $\FQ_t$ with the law of $e_0$, and the price is Bayesian. For no $r>0$ and $\vk>0$ is this profile an equilibrium of the game of Theorem~\ref{fe:thm:eq} with this initial law and this price rule on all paths.
+\end{proposition}
+\begin{proof}
+\emph{The price.} With $\beta^1=(W-B)/\sqrt2$, $\beta^2=(W+B)/\sqrt2$ and $K$ the net push, $e_t-e_s=\sqrt2(\beta^1_t-\beta^1_s)-(K_t-K_s)+\theta(t-s)$ and
+\[
+ p_t-p_s=\tfrac1{\sqrt2}(\beta^2_t-\beta^2_s)-\tfrac12\bigl[(e_t-e_s)-(K_t-K_s)+\theta(t-s)\bigr].
+\]
+The reflected process $e$ is stationary and reversible. As in the proof of Theorem~\ref{fv:thm:hide}, reversal from $t$ gives $e_t-e_{t-u}=-\sqrt2\hat\beta^1_u+(K_t-K_{t-u})-\theta u$, so $p_t-p_{t-u}=(\hat\beta^2_u+\hat\beta^1_u)/\sqrt2$, which is independent of $e_t$.
+
+\emph{The best reply.} Against this price $e$ has the generator $w''+\theta w'$ apart from trade. Let $g>0$ solve $g''+\theta g'=rg$ on an interval $[\alpha_*,\beta_*]$ with $g=1$ at both ends and $\int(1-g)=2\vk$; the length $\ell$ exists by continuity. Put $ry=g'+\theta g$, so $y'=g$, and $rw=g+\theta y$, so $w'=y$. Place the interval so that $y(\beta_*)=\beta_*-\vk$; then $y(\alpha_*)=\alpha_*+\vk$. Continue $w$ outside with $w''=1$. At a critical point $g''=rg>0$, so $g<1$ inside and $g'(\alpha_*)<0<g'(\beta_*)$. Hence $|e-w'|\le\vk$ everywhere, with strict inequality inside, and $w''+\theta w'-rw<0$ outside the interval, because its derivative there is $\theta-rw'$, which is negative on the right and positive on the left. Also $w>0$. If $w'$ vanishes at a point of the interval, $w$ has its least value there, and $rw=g>0$. Otherwise $w'(\alpha_*)=y(\alpha_*)>0$, since $ry(\beta_*)>\theta$; the least value is then $w(\alpha_*)-\frac12y(\alpha_*)^2$, on the left, and it is positive because $ry(\alpha_*)<\theta$ gives $rw(\alpha_*)=1+\theta y(\alpha_*)>1+ry(\alpha_*)^2$. So the proof of Theorem~\ref{fe:thm:eq} applies. No order earns more than $\E w(e_0)$, orders come arbitrarily close to it (after a fast initial trade if $e_0$ is outside the interval), and reflection at $\alpha,\beta$ earns it only if $\alpha=\alpha_*$ and $\beta=\beta_*$.
+
+\emph{The centre.} With $\nu=\sqrt{\theta^2/4+r}$ the explicit solution gives
+\[
+ r(\alpha_*+\beta_*)=g'(\alpha_*)+g'(\beta_*)+2\theta=\theta+2\nu\,\frac{\sinh(\theta\ell/2)}{\sinh(\nu\ell)}>0 .
+\]
+If the profile were an equilibrium, $[\alpha,\beta]=[\alpha_*,\beta_*]$ would have a positive centre. As the density increases in $e$, the mean of $e_0$ would exceed the centre, hence be positive. It is zero.
+\end{proof}
+
+\subsection{A band that is kept fixed forgets the initial law}
+
+\begin{theorem}\label{fg:thm:forget}
+Let $\rho=\sqrt\Sigma/\sz$, let $e_0=\mu_0-p_0$ have a bounded density $f_0$ on $[-L,L]$, and let $X$ keep $z=\mu-p_0-\rho Q$ in $[-L,L]$ by reflection. Let $\Pp^U$ be the law under which $e_0$ is uniform.
+\begin{enumerate}[label=(\roman*)]
+\item The conditional density of $z_t$ given $\FQ_t$ is $H_t(z)/\int H_t$, where $H_t(z)=\E^U[2Lf_0(z_0)\mid z_t=z,\FQ_t]$. The law of $Q$ on $[0,t]$ has the density $M_t=\frac1{2L}\int H_t\,dz$ with respect to that of $\sz B$.
+\item For each $t_1>0$ there is $\theta<1$, which depends only on $\Sigma t_1/L^2$, such that for every path of the flow $\sup H_t-\inf H_t\le\theta^{\lfloor t/t_1\rfloor}\,2L\,(\sup f_0-\inf f_0)$.
+\item Almost surely the belief about $z_t$ converges to the uniform law at an exponential rate, uniformly in $z$, and the Bayesian price satisfies $p_t-(p_0+\rho Q_t)\to0$ at an exponential rate.
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} The trader keeps the value within a fixed distance of a reference that moves in proportion to the flow. The public starts with some belief about where in this band the value lies. As time passes, that first belief loses its influence at an exponential rate, on every path of the flow, and the belief becomes uniform on the band. The Bayesian price then agrees with the reference, up to an error that dies out equally fast. The width of the band is the one the trader chose, whether or not it is the width of an equilibrium. So the theorem is about what the public learns, not about what the trader wants.
+
+\begin{proof}
+(i) The law of $(\mu,B)$ has the density $2Lf_0(z_0)$ with respect to $\Pp^U$. Under $\Pp^U$ the variable $z_t$ is uniform and independent of $\FQ_t$, and $Q/\sz$ is a Brownian motion, by Theorem~\ref{fv:thm:hide}. Bayes' formula gives both claims.
+
+(ii) By the proof of Theorem~\ref{fv:thm:hide}, under $\Pp^U$ the reversed path $u\mapsto z_{t-u}$ is reflected in $[-L,L]$ and driven by $\sqrt{2\Sigma}\,\hat\beta$, and $\rho(Q_t-Q_{t-u})=\sqrt{\Sigma/2}\,(\hat\beta'_u+\hat\beta_u)$. Write $\sqrt{2\Sigma}\,\hat\beta=\sqrt{\Sigma/2}\,(\hat\beta+\hat\beta')+\sqrt\Sigma\,\gamma$ with $\gamma=(\hat\beta-\hat\beta')/\sqrt2$. The first term is known from the flow, and $\gamma$ is a Brownian motion independent of the flow and of $z_t$. Start two copies at $z^1>z^2$ with the same flow and with $\gamma^2=-\gamma^1$ until they meet, and let them move together afterwards. Before they meet a push at $L$ acts on $z^1$ and a push at $-L$ on $z^2$, unless both are at the same point, so pushes only reduce $z^1-z^2$, which is at most $2L+2\sqrt\Sigma\,\gamma^1_u$. The copies meet before $t_1$ with a probability of at least $1-\theta:=\Pp(\min_{u\le t_1}\gamma_u\le-L/\sqrt\Sigma)>0$, whatever the flow. By the Markov property of the copies given the flow they are still apart at time $t$ with a probability of at most $\theta^{\lfloor t/t_1\rfloor}$. This bounds the oscillation of $H_t$.
+
+(iii) $M$ is the density process of the law of $Q$, so under the law of the game $M_t$ converges to a limit in $(0,\infty)$ almost surely. The conditional density differs from $\frac1{2L}$ by at most $(\sup H_t-\inf H_t)/(2LM_t)$. The price is $p_0+\rho Q_t+\E[z_t\mid\FQ_t]$.
+\end{proof}
+
+So the answer to the question whether the belief converges is yes for the belief alone. But a fixed band reaches the uniform law of its own half-width $L$, whatever $L$ is. That the limit should be $L(\vk)$ must come from the trader's choice of the edges.
+
+\subsection{The coupled system, linearised}\label{fg:sec:lin}
+
+This section is formal. The units are $\Sigma=\sz=1$.
+
+\emph{The belief between moving edges.} Let the trader keep $\mu$ between public edges $\beta^-_t<\beta^+_t$, let all trade take place there, and let the conditional density $\pi_t(v)$ of $\mu_t$ be continuous up to the edges and positive there. Assume $d\beta^\pm=\rho^\pm dQ+db^\pm$ with $b^\pm$ of finite variation. Compare the terms with $dQ$ in \eqref{fv:eq:filter}, for test functions that do not vanish at an edge, with the local time at the edge. The first gives $g^\pm=\rho^\pm\pi(\beta^\pm)$ for the mean rate of buying at $\beta^+$ and of selling at $\beta^-$, the second $\rho^\pm g^\pm=\frac12(1+(\rho^\pm)^2)\,\pi(\beta^\pm)$. So $(\rho^\pm)^2=1$, and as $g^\pm\ge0$, $\rho^\pm=1$: \emph{both edges follow the flow with the coefficient $\sqrt\Sigma/\sz$, whatever the impact is, and the width has no martingale part.} In the coordinate $z=v-Q$ the system is
+\begin{equation}\label{fg:eq:belief}
+ dh=h''dt+(h'-\hat x\,h)(dQ-\hat x\,dt),\quad db^\pm=-\frac{h'}h(b^\pm)\,dt,\quad \hat x=h(b^+)-h(b^-),
+\end{equation}
+where $h'(b^\pm)dt$ stands for the flux, which need not have a rate, and
+$\lambda=(\beta^+-p)\,\pi(\beta^+)-(\beta^--p)\,\pi(\beta^-)$.
+If $\lambda\ne1$, the edges move against the price by $(1-\lambda)\,dQ$.
+
+\emph{Linearisation.} Let $L=L(\vk)$ and let the initial law differ from the uniform one by $\varepsilon k_0$. Write $h=\frac1{2L}+\varepsilon k$, edges $\pm L+\varepsilon b^\pm$, $o=\frac12(b^+-b^-)$ and price $Q+\varepsilon\zeta$. Then
+\begin{equation}\label{fg:eq:lin}
+\begin{gathered}
+ dk=k''dt+\Bigl(k'-\frac{\hat x}{2L}\Bigr)dQ,\qquad \dot b^\pm=-2L\,k'(\pm L),\qquad\hat x=k(L)-k(-L),\\
+ \zeta=\int zk\,dz+\tfrac12(b^++b^-),\qquad\lambda_1=\frac oL+L\bigl(k(L)+k(-L)\bigr).
+\end{gathered}
+\end{equation}
+The trader's value $w+\varepsilon w_1$, with $w$ from Lemma~\ref{fe:lem:w}, must hold along every flow, so $w_1$ solves the backward equation
+\begin{equation}\label{fg:eq:back}
+ dw_1=(rw_1-w_1''+C')\,dt+C\,dQ,\quad (C-w_1')(\pm L)=\zeta,\quad (C'-w_1'')(\pm L)=\pm q\,b^\pm,\quad q=r(L-\vk).
+\end{equation}
+The first condition at the edges is indifference, the second smooth fit, where $w'''(\pm L)=\pm q$. System \eqref{fg:eq:lin}, \eqref{fg:eq:back} is closed. The edges are the unknown that links the two halves.
+
+\emph{Slow width.} For small $r$ the belief relaxes much faster than the width. Then $k$ is nearly even and $2\lambda_1=-\frac{d}{dt}\frac{(L+o)^2}3$, that is, $\dot o=-3\lambda_1/L$. The two second-order losses are $\frac12\lambda_1^2$ and $\frac q{2L}o^2$. Balancing them over time with discount $r$ gives decay of $o$ at the rate $m>0$ with
+\begin{equation}\label{fg:eq:m}
+ m(m+r)=\frac{9q}{L^3},\qquad m\approx\frac{3\sqrt r}L\quad(r\to0).
+\end{equation}
+A band that is too wide shrinks: impact is above $1$ on average while it does, and the public learns more than the fundamental adds. A band that is too narrow widens with impact below $1$. With $r=2a$, which gives $V_0=\Sigma/r$ in both games, and $L=\sqrt3$, \eqref{fg:eq:m} gives the return rate $\sqrt{6a}$ to leading order for small $a$.
+
+\begin{numresult}\label{fg:num:lin}
+Floating point. System \eqref{fg:eq:lin}, \eqref{fg:eq:back} in $n$ cosine modes, $w_1$ a linear functional of $(k,b^\pm)$. This gives an algebraic Riccati equation, with a cost $\delta(\dot b^\pm)^2$ added and $\delta\to0$. Values for $n=10,20,30$, extrapolated in $1/n$. The last two columns are the decay rates of the odd part in the mean, and of the second moment of the whole perturbation, both after removal of a common shift of price and band.
+\begin{center}\footnotesize
+\begin{tabular}{@{}rrrcccc@{}}
+$r$ & $\vk$ & $L$ & width, $n=10/20/30$ & extrap.\ \eqref{fg:eq:m} & odd & 2nd moment\\\hline
+$1$ & 0.5 & 1.3812 & 1.98 / 1.88 / 1.84 & 1.77 (1.31) & 6.23 & 3.2\\
+$0.1$ & 0.1 & 1.4833 & 0.671 / 0.638 / 0.626 & 0.603 (0.57) & 4.13 & 1.18\\
+$0.01$ & 0.02 & 1.8252 & 0.18 / 0.171 / 0.168 & 0.162 (0.159) & 2.73 & 0.321\\
+$0.001$ & 0.001124 & 1.5000 & 0.0705 / 0.0668 / 0.0656 & 0.0632 (0.0627) & 4.25 & 0.126\\
+$0.0001$ & 0.000112 & 1.5000 & 0.0224 / 0.0212 / 0.0208 & 0.0200 (0.0199) & 4.34 & 0.0400
+\end{tabular}
+\end{center}
+All perturbations decay in the mean and in mean square, for every $n$ and in all five cases. For small $r$ the second moment decays at twice the rate of the width. In the two smallest $r$ the odd part and the next even mode are close to $(\pi/L)^2=4.386$ and $(4.4934/L)^2=8.974$, the values for $\hat x=0$ and $\lambda_1=0$. The error of the truncation looks like $1/n$ and is not bounded rigorously. One feature does not agree with the derivation above: in the truncated system the common shift of the edges keeps a part proportional to $dQ$ as $\delta\to0$. For $r=1$ and the perturbation $L^{-1/2}\cos(\pi z/L)$ its coefficient is $-0.84$, $-0.89$, $-0.89$ for $n=10,20,30$, while \eqref{fg:eq:belief} allows none. We read it as a boundary layer of the truncation (Section~\ref{fh:sec:edge}), but have not proved this. So the table supports the rates, not the regularity of the edges.
+\end{numresult}
+
+\subsection{What is settled and what is not}
+\begin{enumerate}[label=(G\arabic*)]
+\item Settled: with a band symmetric about the price and $dp=\lambda\,dQ$, impact and half-width cannot both be smooth and deterministic in an equilibrium unless the initial law matches. With an asymmetric band and a public drift a Bayesian price with deterministic coefficients exists for truncated exponential laws, and it is not an equilibrium. The general case is open. The system \eqref{fg:eq:belief} covers all these cases formally.
+\item Formal: for laws near the matched one the belief converges to the uniform law of half-width $L(\vk)$, and the width is the last to converge. The step from the linear system to an equilibrium is missing. It needs a norm in which the flux at the edges is controlled, since $b^\pm$ has no rate in general, values that satisfy \eqref{fv:eq:W} on all paths, and an answer to the discrepancy at the edges in Numerical result~\ref{fg:num:lin}. Sections~\ref{fh:sec} and~\ref{gh:sec} supply a mean square norm and, for small $rL^2/\Sigma$, the decay in the linear problem; the step to the game stays open.
+\item Open: laws far from the matched one. If the support is wider than the band the trader wants, types outside it would buy or sell at once, a jump that the class excludes and that the public would see. If it is narrower, the density at the edges of a wider band is zero at first, and \eqref{fg:eq:lin} does not apply near time $0$.
+\end{enumerate}
+\par\endgroup

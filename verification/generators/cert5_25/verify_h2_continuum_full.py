@@ -20,6 +20,9 @@ Upgrades verify_h2_uniform.py with:
      dps=50 for tile workers), workers <= 3.
 """
 import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
+import sys
 sys.dont_write_bytecode = True
 
 import argparse

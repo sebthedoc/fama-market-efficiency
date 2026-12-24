@@ -1,0 +1,40 @@
+% piece of 14_jump_noise_and_multimark
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\KL}{}\renewcommand{\KL}{\operatorname{KL}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\T}{}\renewcommand{\T}{^{\mathsf T}}
+\section{Scope of the two-mark results}
+
+\begin{remark}
+(i) The results cover one deviation episode ending at $t_s$, with both marks
+after it. A trader who knows two calendar audit dates may withdraw before each
+of them and deviate again in between; that repeated-splice problem is not
+treated, and the allocation above need not be optimal against it.
+(ii) If the trader chooses $t_s$ and only one mark exists, its calendar date is
+immaterial (the trader shifts with it); ``early against late'' is a comparison of
+delays after a given end of deviation.
+(iii) Gains are deterministic, priors and mark noise Gaussian, mark noise
+independent of strategies.
+(iv) The constants in Theorem \ref{mm:thm:uniform} are explicit but very loose; for
+numbers use the exact formula \eqref{mm:eq:KL}.
+(v) The single-mark Lemma \ref{vt:st:13} is recovered with a sharper leading constant:
+$K=1/(v+\tau^2)$ in the stationary case, in place of $1/\tau^2$.
+(vi) Related problems differ in what is hidden. Continuous-time agency and
+inspection models \citep{sannikov2008,varasmarinovicskrzypacz2020} have
+hidden effort or costly reviews of a state, not a deviation concealed
+behind an order flow of unchanged law. \citet{baipasqualettigupta2017}
+bound how much an attack can degrade the estimate of a Kalman filter at a
+given level of stealthiness, measured by how well any detector that reads
+every measurement can tell that an attack is in progress. They do not
+treat delayed marks taken after the deviation ends. The smoother and the concavity of the parallel sum used in
+the proofs are classical. A targeted search found no prior statement of
+Theorems~\ref{mm:thm:exact}, \ref{mm:thm:uniform} and~\ref{mm:thm:alloc} or
+of Corollary~\ref{mm:cor:law}.
+\end{remark}
+
+\endgroup
+

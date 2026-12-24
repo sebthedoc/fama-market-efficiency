@@ -1,0 +1,78 @@
+% Common sheet, the same file in every part. No preamble, no labels, no references.
+% Needs amsmath, amssymb, array and booktabs, which the common preamble loads.
+\begingroup
+\setlength{\parskip}{2pt plus 1pt}
+\section*{Common sheet: market, symbols, words, evidence}
+
+This sheet is the same in every part. A definition in a section takes precedence over it.
+
+\paragraph{The market.} One asset has a value $\mu_t$ that moves and, if $a>0$, is drawn back towards zero ($a\ge0$ throughout). Traders who know something about it send orders at the total rate $x_t$. The public sees the order flow $Q$, in which these orders are mixed with noise (some sections let it see more, or less):
+\[
+ d\mu_t=-a\mu_t\,dt+dM_t,\qquad dQ_t=x_t\,dt+\sigma_z\,dW_t .
+\]
+The news $M$ is a martingale with variance rate $\Sigma$. It is Brownian, $dM=\sqrt\Sigma\,dW^\mu$, unless a section allows more: jumps, a random volatility, or a value with finitely many states. The noise $W$ is a Brownian motion independent of the news. The price is the public's best estimate, $p_t=\mathbb E[\mu_t\mid\text{public record up to }t]$, and the error is $e_t=\mu_t-p_t$. An informed order at the rate $x$ earns $xe$ per unit of time before costs. In some sections trade is at discrete dates.
+
+\emph{Trade in a lot} is the other basic market (Parts 1, 2 and 9). The value is one fact $v$ with variance $\Sigma_0$, Gaussian unless a section says otherwise, announced at a random time with rate $\nu$. Auctions are held at intervals $\Delta$, and each is followed by another with probability $q=e^{-\nu\Delta}$. The noise in one auction has variance $\sigma^2\Delta$, and $n$ insiders know $v$.
+
+\emph{Exceptions.} In Law~I the error is that of an expected return, and Law~II allows several assets and one more public signal; there the error is written $\delta$, in Law~II with the opposite sign. In Part~7 there need be no market: the agent's secret has a worth, and $e$ is the error of the watchers' estimate of it. In Part~8 the price is posted by a rule, and it is the public's estimate if the trader follows the recommended orders. In the data of Part~9 it is a price that was observed.
+
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.155\linewidth}>{\raggedright\arraybackslash}p{0.815\linewidth}@{}}
+\toprule
+Symbol & Meaning in the moving market\\
+\midrule
+$a$, $\Sigma$ & rate at which the value returns to its mean; variance of the news per unit of time\\
+$\sigma_z$ & size of the noise in the order flow (written $\sigma$ in lots and in Part~8)\\
+$V$ & long-run mean squared error: the limit, or where a section says so the lower limit, of $V_H=\frac1H\int_0^H\mathbb E\,e_t^2\,dt$; $H$ is the horizon\\
+$V_0=\Sigma/(2a)$ & long-run variance of the value: the error if the public learns nothing ($\infty$ if $a=0$)\\
+$T$, $k$ & trading capacity and its rent: an order rate $x$ on capacity $T$ costs $x^2/(2T)$, and $T$ costs $kT$, both per unit of time. \emph{Committed} capacity is fixed in advance. In a lot $k$ is the cost of learning the fact\\
+$\varkappa=\sqrt{2k}$ & charge per unit traded when capacity is rented \emph{on demand}: the least cost of the rate $x$ is then $\varkappa|x|$\\
+$N$, $F=Nf$ & number of informed traders; their fixed charges per unit of time, $f$ for each\\
+$\Pi$ & surplus: long-run trading gains minus costs, per unit of time\\
+$\lambda$, $\hat x$ & price impact, the move of the price per unit of flow; public forecast of the order rate\\
+$c(V)$, $c_0$ & $c(V)=\sigma_z\sqrt{\Sigma-2aV}$ bounds the trading gains at error $V$; $c_0=c(0)=\sigma_z\sqrt\Sigma$\\
+$\Phi$, $V_1$, $F_c$ & for committed capacity: $\Phi(V)=c(V)(1-\sqrt{2k/V})$ bounds the surplus before fixed charges at error $V$, and is attained if the news is Brownian and the traders know the value. For $a>0$ and $2k<V_0$ its maximum is $F_c=c_0(1-V_1/V_0)^{3/2}$, at $V_1=(2kV_0^2)^{1/3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Words.} A \emph{profile} is a complete prescription of what the informed traders do, with the price that is correct for exactly this behaviour. It need not be in anybody's interest. It is \emph{centred} if $\hat x=0$ at all times.
+
+A profile is \emph{solvent} if the trading gains cover all bills. Where $\Pi$ is counted before the fixed charges this reads $\Pi\ge F$. Where all bills are already deducted (Part~3), or there are no fixed charges, it reads $\Pi\ge0$. Solvency does not say that the traders act in their own interest.
+
+The \emph{price rule} of a profile turns each possible public record into a price. An \emph{equilibrium} is a profile in which no trader gains by changing strategy, while the price rule and the strategies of the others stay as they are. After such a change the price is in general no longer the best estimate. Each section says which strategies are compared. In an \emph{approximate equilibrium}, or $\varepsilon$-equilibrium, no trader can gain more than $\varepsilon$ in this way. The price of the profile itself is still exactly the public's estimate. The number $\varepsilon$ is in the unit of the payoff: per unit of time where the payoff is an average over time, in total where it is a sum over a horizon, a lot or discounted time.
+
+A \emph{floor} is a lower bound for the error that holds for every profile, or every equilibrium, of the class named. A theorem about every equilibrium does not say that there is one; existence is a separate statement.
+
+\paragraph{Letters with a second meaning.} These are the ones most easily confused.
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.91\linewidth}@{}}
+\toprule
+$a$, $\Sigma$ & In Law~II $\Sigma$ is a covariance matrix and $a$ a trace. In lots $\Sigma_t$ is the variance left after auction $t$\\
+$V$, $V_0$ & In Law~I, $V$ is the squared error at one date, given public information. In lots errors are often shares of $\Sigma_0$. Under a ceiling in Part~6 the error is a weighted mean over time. In Part~8, $V_t$ is a path and $V_0$ its initial value, not $\Sigma/(2a)$\\
+$\Pi$ & In Part~8 the total payoff on $[0,H]$. In the section of Part~6 on existence under a ceiling, the jump measure\\
+$F$ & In Part~8 also the sum that the mechanism collects from the trader. A script $\mathcal F$ is always information, $\mathfrak F$ in Parts 4 to 6 a largest surplus\\
+$N$ & In lots the number of potential insiders. In sections on split records, and on jumps under a ceiling, the ceiling on $|x|$, which other sections call $M$\\
+$T$ & Also a time or a horizon, where the section says so. Capacity that varies in time is also written $K$\\
+$\lambda$, $\nu$ & $\lambda$ is also the rate of jumps, or of leaving a state (Parts 1, 7 and 8). $\nu$ is also a law or measure of jumps (Parts 1 and 6) or an initial density (Parts 5 and 6)\\
+$\tau$ & Length of a short block of time in Parts 5 to 7. Risk tolerance in Law~I, cost coefficient $1/(2T\Delta)$ in Part~3, size of the noise in the audit in Part~8\\
+$W$, $B$ & In Parts 4 to 6 $W$ is often the news, and then $B$ is the noise. In Part~7 $B$ is the noise\\
+$\kappa$ & Not $\varkappa$, and redefined often. Among other things it is the public's total information capacity in Law~II, $2k$ in much of Part~3, and $\sqrt{2k/V_0}$ for two states in Part~5\\
+$\rho$ & Precision of a public signal (Law~II) or of research (Part~3), correlation of private signals (Part~2), $1/T$ or the discount rate under a ceiling (Part~6)\\
+$u$, $r$ & $u$ is a noise order in lots, and a small number of order $(k/V_0)^{1/3}$ in Part~5. $r$ is the share of the error left by an auction in lots, and a discount or announcement rate in Parts 5 and 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Evidence.} Every claim is of one of these kinds, and it is only as strong as the weakest kind it rests on.
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item \emph{Proof}: a mathematical proof in the text. No independent human referee has examined these proofs.
+\item \emph{Lean}: the Lean~4 kernel has checked a formal statement. It can be weaker than the theorem it accompanies, and facts of continuous-time stochastic analysis enter it as hypotheses.
+\item \emph{Computer-assisted}, also called \emph{certified}: interval arithmetic with outward rounding proves an inequality for the stated parameters or ranges of parameters, and for no others.
+\item \emph{Numerical}: a computation without a proof. It is not counted as proved, and neither is a \emph{formal result}, an expansion whose remainder is not controlled.
+\item \emph{Open}: not proved. Descriptive data (Part~9) test no theorem.
+\end{itemize}
+\endgroup

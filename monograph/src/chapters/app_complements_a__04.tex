@@ -1,0 +1,213 @@
+% piece of app_complements_a
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb{P}}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal{F}^Q}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\ent}{}\renewcommand{\ent}{\mathsf{h}}
+\section{Publicly observed capacities}\label{ca:sec:obs}
+
+In the linear game of Chapter~\ref{sec:cap} capacities are committed
+privately: a deviation in capacity leaves the rivals' rules and the
+price rule unchanged. This section treats the other polar case. The $N$
+insiders commit to constant capacities $T_i\ge0$ that are observed
+before trading, and the continuation after every capacity vector is the
+stationary linear equilibrium for that vector. The continuation
+equilibrium exists and is unique (Theorem~\ref{ca:thm:cont}). For a
+Brownian fundamental ($a=0$) the payoff of a deviating insider is
+strictly unimodal in its capacity against every rival profile, the
+symmetric equilibrium of the capacity stage is unique and explicit, and
+for two insiders it is the only pure equilibrium with both active
+(Theorem~\ref{ca:thm:obs}). Observability raises the pricing-error
+variance by the factor $1+1/(2N(N-1))$ and raises profits. The
+continuation is restricted to stationary linear Markov equilibria;
+asymmetric equilibria of the capacity stage for $N\ge3$ and the global
+best response for $a>0$ are open.
+
+The market is the Gaussian market of Chapter~\ref{sec:cap} with
+$d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$, execution cost $x_i^2/(2T_i)$ and rent
+$kT_i$. In a stationary linear Markov profile $x_i=\beta_ie$ and the
+price has impact $\lambda$. An insider with $T_i=0$ is inactive and
+earns zero. Write $C=\sz\sqrt\Sigma$ and
+\[
+ \phi(r)=1+r-\sqrt{1+r^2},\qquad R(z)=\frac{z(2-z)}{2(1-z)} .
+\]
+The function $\phi$ is increasing and strictly concave from $[0,\infty)$
+onto $[0,1)$, and it is the inverse of $R:[0,1)\to[0,\infty)$.
+
+\begin{theorem}[continuation equilibrium]\label{ca:thm:cont}
+For every capacity vector with at least one active insider if $a>0$, or
+at least two if $a=0$, there is exactly one stationary linear Markov
+continuation equilibrium with $\lambda>0$. Its variance is the unique
+root in $(0,V_0)$ of
+\begin{equation}\label{ca:eq:cont}
+ \sum_i\phi\bigl(T_i\,\mathsf H(V)\bigr)=\psi(V),\qquad
+ \mathsf H(V)=\frac{V\sqrt{\Sigma-2aV}}{\sz(\Sigma-aV)},\quad
+ \psi(V)=\frac{\Sigma-2aV}{\Sigma-aV}.
+\end{equation}
+With one active insider and $a=0$ there is none.
+\end{theorem}
+
+\begin{proof}
+Let $d_i=a+\lambda\sum_{j\ne i}\beta_j$. Against the rivals' rules and
+the price rule, a slope $\beta$ gives the stationary variance
+$(\Sigma+\lambda^2\sz^2)/(2(d_i+\lambda\beta))$ and a payoff whose
+derivative in $\beta$ has the sign of
+$d_i(1-\beta/T_i)-\lambda\beta^2/(2T_i)$, which decreases in $\beta$. The
+best linear response is therefore the positive root of
+\[
+ T_i=\beta_i+\frac{\lambda\beta_i^2}{2d_i},
+\]
+and by Theorem~\ref{ad:thm:A} it is optimal among all adapted order
+rates. Bayesian pricing gives $\lambda^2\sz^2=\Sigma-2aV$ and
+$\sum_i\beta_i=\lambda\sz^2/V$. Put
+$z_i=\lambda\beta_i/(a+\lambda\sum_j\beta_j)\in[0,1)$. Then
+$d_i=(a+\lambda\sum_j\beta_j)(1-z_i)$, the best-response relation
+becomes $T_i\mathsf H(V)=R(z_i)$, that is
+$z_i=\phi(T_i\mathsf H(V))$, and $\sum_iz_i=\psi(V)$. Conversely a root
+$V$ of \eqref{ca:eq:cont} determines $\lambda$, the $z_i$ and the
+$\beta_i$.
+
+Let $a>0$. The ratio $\alpha_i=T_i\mathsf H/\psi=T_iV/(\sz\sqrt{\Sigma-2aV})$
+increases in $V$, $\psi'<0$, and with $r_i=T_i\mathsf H(V)$
+\[
+ \frac{d}{dV}\frac{\phi(r_i)}{\psi}=\phi'(r_i)\alpha_i'
+ -\frac{\psi'}{\psi^2}\bigl(\phi(r_i)-r_i\phi'(r_i)\bigr)>0
+\]
+for an active insider, by concavity of $\phi$ and $\phi(0)=0$. The sum
+$\sum_i\phi(r_i)/\psi$ runs from $0$ at $V=0$ to $\infty$ at $V=V_0$, so
+it equals $1$ exactly once. For $a=0$ one has $\mathsf H=V/C$ and
+$\psi=1$, and $\sum_i\phi(T_iV/C)$ increases from $0$ to the number of
+active insiders, which exceeds $1$ only if there are at least two.
+\end{proof}
+
+At $a=0$ let $z\in(0,1)$ be the share $\beta_1/\sum_j\beta_j$ of a chosen
+insider. Then $T_1V/C=R(z)$, $\lambda=\sqrt\Sigma/\sz$, and that
+insider's profit $\beta_1V-\beta_1^2V/(2T_1)-kT_1$ is
+\begin{equation}\label{ca:eq:share}
+ \Pi_1=\frac{Cz}{2-z}-kT_1 .
+\end{equation}
+
+\begin{theorem}[global best response and symmetric equilibrium at $a=0$]
+\label{ca:thm:obs}
+Let $a=0$.
+\begin{enumerate}
+\item[(1)] For every rival profile with at least one active rival,
+ $\Pi_1$ is strictly unimodal in $T_1>0$: its derivative changes sign at
+ most once, from positive to negative. A critical point is therefore
+ the unique global maximiser over $T_1>0$.
+\item[(2)] For every $N\ge2$ there is exactly one symmetric equilibrium
+ of the capacity stage with all insiders active. Its variance and
+ profit per insider are
+ \[
+  V_B=\frac{k(2N-1)^2(2N^2-2N+1)}{4N(N-1)^3},\qquad
+  \Pi_B=\frac{C}{2N^2-2N+1},
+ \]
+ and its price impact is $\sqrt\Sigma/\sz$.
+\item[(3)] With privately committed capacities, as in
+ Chapter~\ref{sec:cap}, the symmetric values are
+ $V_A=k(2N-1)^2/(2(N-1)^2)$ and $\Pi_A=C/(N(2N-1))$. Hence
+ \[
+  \frac{V_B}{V_A}=1+\frac{1}{2N(N-1)},\qquad
+  \frac{T_B}{T_A}=\frac{V_A}{V_B},\qquad\Pi_B>\Pi_A .
+ \]
+\item[(4)] For $N=2$ the symmetric equilibrium is the only pure
+ equilibrium of the capacity stage with both insiders active.
+\end{enumerate}
+In (2) and (4) a deviation to $T_1=0$ is assigned the payoff zero; for
+$N=2$ it leaves a single active insider, for whom
+Theorem~\ref{ca:thm:cont} gives no continuation.
+\end{theorem}
+
+In words: if rivals see each other's capacity before trading, each rents less
+than when capacities are private, because the rivals' trading adjusts to what
+they see. In the symmetric equilibrium the pricing error is higher by the factor
+$1+1/(2N(N-1))$, and each insider earns more. The theorem is for a Brownian value
+($a=0$). For more than two insiders it does not exclude asymmetric equilibria.
+
+\begin{proof}
+(1) Put $u=1/V$. By \eqref{ca:eq:cont} the continuation satisfies
+$h(u)=1-z$ with $h(u)=\sum_{j\ne1}\phi(T_j/(Cu))$. The function $h$ is
+strictly decreasing and strictly convex: with $r=b/u$ the second
+derivative of $\phi(b/u)$ in $u$ equals
+$(b/u^3)(2\phi'(r)+r\phi''(r))$, and
+\[
+ 2\phi'(r)+r\phi''(r)
+ =\frac{2(1+r^2)^{3/2}-2r^3-3r}{(1+r^2)^{3/2}}>0,
+\]
+because $4(1+r^2)^3-(2r^3+3r)^2=4+3r^2$. Hence $u(z)=h^{-1}(1-z)$ is
+positive, increasing and convex on $(0,1)$. By $T_1V/C=R(z)$ one has
+$T_1=CR(z)u(z)$, an increasing bijection of $(0,1)$ onto $(0,\infty)$,
+and by \eqref{ca:eq:share}
+\[
+ \frac{(2-z)^2}{C}\,\frac{d\Pi_1}{dz}
+ =2-k\Bigl[(2-z)^2R'(z)\,u(z)+(2-z)^2R(z)\,u'(z)\Bigr].
+\]
+Both $(2-z)^2R(z)$ and $(2-z)^2R'(z)$ increase on $(0,1)$. For the
+first, the logarithmic derivative of $z(2-z)^3/(1-z)$ has numerator
+$2-4z+3z^2>0$. For the second, with $y=1-z$ one has
+$R'(z)=(1+y^2)/(2y^2)$ and
+$\frac{d}{dy}\bigl[(1+y)^2(1+y^2)/(2y^2)\bigr]=(1+y)(y^3-1)/y^3<0$. Since
+$u$ and $u'$ are positive and nondecreasing, the bracket is strictly
+increasing in $z$.
+
+(2) At a symmetric profile $z=1/N$. Differentiating $h(u(z))=1-z$ and
+using $\phi'(R(z))=1/R'(z)$ gives $u'=uR'(z)/((N-1)R(z))$ there, so the
+first-order condition is
+\[
+ V=\frac k2\,(2-z)^2R'(z)\,\frac{N}{N-1},\qquad z=\frac1N,
+\]
+which is $V_B$; the capacity is then $T_B=CR(1/N)/V_B$, and
+\eqref{ca:eq:share} gives $\Pi_B$. By (1) the critical point is the
+global maximiser over $T_1>0$, and $\Pi_B>0$.
+
+(3) With the rivals' rules and the price rule fixed,
+$\partial\Pi_i/\partial T_i=\beta_i^2V/(2T_i^2)-k=0$, and
+$\beta_i/T_i=z/R(z)=2(1-z)/(2-z)$ at $z=1/N$. These are the values of the
+entry staircase corollary of Chapter~\ref{sec:cap}. The ratios follow,
+and $2N^2-2N+1<N(2N-1)$ for $N>1$.
+
+(4) Let $N=2$ and let $w$ be the rival's share, so $z=1-w$. As in (2),
+$u'/u=R'(w)/R(w)$, and the first-order condition of an insider reads
+\[
+ \frac{2V}{k}=G(w),\qquad
+ G(w)=\frac{(1+w)^2(w^2-w+4)}{2w^2(2-w)} .
+\]
+The two insiders face the same $V$, and their rivals' shares are $w$ and
+$1-w$. Since $w^2-w+4$ is symmetric about $\tfrac12$, the equation
+$G(w)=G(1-w)$ reduces to $(1+w)^3(1-w)^2=w^2(2-w)^3$, and the difference
+of the two sides factors as
+\[
+ (1-2w)\bigl(1+3w-4w^2+2w^3-w^4\bigr),\qquad
+ 1+3w-4w^2+2w^3-w^4=1+w(1-w)\bigl((w-\tfrac12)^2+\tfrac{11}{4}\bigr).
+\]
+The second factor is at least $1$ on $[0,1]$, so $w=\tfrac12$, the
+capacities are equal, and the profile is the one in (2).
+\end{proof}
+
+\begin{proposition}[one insider]\label{ca:prop:one}
+Let $a>0$ and $N=1$. The first-order condition for the capacity is the
+same whether the capacity is observed or not. Its solution is the
+monopoly variance $V_1$ of Chapter~\ref{sec:cap}. Global optimality of
+this critical point when the capacity is observed is not proved here.
+\end{proposition}
+
+\begin{proof}
+With slope $\beta$ and impact $\lambda$ the stationary variance is
+$V(\beta,\lambda)=(\Sigma+\lambda^2\sz^2)/(2(a+\lambda\beta))$ and the
+payoff is $(\beta-\beta^2/(2T))V(\beta,\lambda)-kT$. When the capacity is
+observed, $\beta$ and $\lambda$ respond to $T$. The response of $\beta$
+has no first-order effect because $\beta$ is optimal given $\lambda$ and
+$T$. The response of $\lambda$ has none because
+\[
+ \frac{\partial V}{\partial\lambda}
+ =\frac{\lambda\sz^2-\beta V}{a+\lambda\beta}
+\]
+vanishes on the Bayesian relation $\lambda\sz^2=\beta V$. The total
+derivative in $T$ is therefore the partial derivative with $\beta$ and
+$\lambda$ fixed.
+\end{proof}
+
+\endgroup

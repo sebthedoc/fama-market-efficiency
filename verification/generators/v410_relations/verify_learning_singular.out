@@ -1,0 +1,13 @@
+constant C 0.903197
+ok   hidden order Sigma=1 L=1.732 delta=0.01 explained 0.05214612 entropy 0.05214612 C*sqrt 0.05214612
+ok     news bound 0.05215 >= 0.00498
+ok   hidden order Sigma=1 L=1.732 delta=0.3 explained 0.28561588 entropy 0.28561588 C*sqrt 0.28561606
+ok     news bound 0.28562 >= 0.13118
+ok   hidden order Sigma=2 L=1.000 delta=1.0 explained 1.14942731 entropy 1.14942731 C*sqrt 1.27731385
+ok     news bound 1.14943 >= 0.97296
+ok   burst theta=0.0001 volume <= 0.1, error after burst 0.958325, mean square rate 0.911
+ok   burst theta=1e-06 volume <= 0.1, error after burst 0.215237, mean square rate 91.1
+ok   burst theta=1e-08 volume <= 0.1, error after burst 0.005543, mean square rate 9.11e+03
+ok   burst theta=1e-10 volume <= 0.1, error after burst 0.000059, mean square rate 9.11e+05
+ok   error becomes small at fixed volume 
+failures 0

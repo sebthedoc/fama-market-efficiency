@@ -139,6 +139,16 @@ The upper bound is the supremum of \(\phi^*\) at given \(\kappa\), for every
 attained if and only if \(\kappa^2\ge3/5\). Hence \(\phi^*\ge1/3\), with
 equality only for the Gaussian law.
 \end{theorem}
+
+In words: when the law of the fact is symmetric, what the insider earns
+relative to the Gaussian case confines what is learned between two
+explicit bounds. Both bounds rise when the profit falls. The price can be
+expanded in polynomials of the normal variable behind the fact. The first
+term carries the whole profit, and what sits in the higher terms is
+learned later. Neither bound falls below one third. The lower bound is
+not sharp when the rent factor is small, and it is not claimed for laws
+without symmetry.
+
 \begin{proof}
 \(R(\rho)=\kappa^2\rho+\sum_{j\ge3,\,j\text{ odd}}w_j\rho^{\,j}\) with
 \(\sum_{j\ge3}w_j=1-\kappa^2\); bound \(0\le\rho^{\,j}\le\rho^3\). In
@@ -291,38 +301,118 @@ scale), \(Q_2(p)=(2p-1)/\sqrt{2p(1-p)}\) the quantile function of
 \end{theorem}
 \begin{proof}
 Let \(q_\delta\) be the unstandardized quantile map, so
-\(h=\sqrt{\delta/\nu_t}\,q_\delta\). From
-\(P(T>q)=c(\nu_t)q^{-\nu_t}(1+O(q^{-2}))\) and Mills' ratio, uniformly in
-\(\nu_t\in[2,3]\),
-\begin{equation}\label{md:eq:tail}
- q_\delta(x)=B(\nu_t)\,x^{1/\nu_t}e^{x^2/(2\nu_t)}(1+o(1)),\qquad x\to\infty,
-\end{equation}
-with \(B\) continuous and positive. Hence \(\xi q_\delta(\xi)\) has an
-integrable majorant and \(q_\delta\to q_0\) pointwise, which gives the
-first claim.
+\(h=\sqrt{\delta/\nu_t}\,q_\delta\). In the proof \(C\) denotes constants
+that depend neither on \(\nu_t\in[2,3]\) nor on \(\rho\) and may change
+from line to line.
 
-For the second, \(R(\rho)=\int_0^\infty\mu_\delta(dx)\,r_\delta(x,\rho)\),
-where \(\mu_\delta(dx)=2h(x)^2\varphi(x)\,dx\) is a probability measure
-and \(r_\delta(x,\rho)=\E[h(\rho x+\varsigma Z)]/h(x)\),
-\(\varsigma^2=1-\rho^2\), \(Z\sim N(0,1)\). By \eqref{md:eq:tail} and the
-factor \(\delta\), \(\mu_\delta\) gives vanishing mass to bounded sets,
-and \(T=\delta x^2/4\) converges in law under \(\mu_\delta\) to
-\(\mathrm{Exp}(1)\). Put \(\rho=1-\delta w^2\) and \(x=2\sqrt{T/\delta}\).
-Then
-\(\rho x+\varsigma Z=x+\bigl(2\sqrt2\,w\sqrt T\,Z-4w^2T\bigr)/x+o(1/x)\),
-and \eqref{md:eq:tail} gives
+\emph{Uniform tail.} The density of the law is
+\(C_{\nu_t}(1+y^2/\nu_t)^{-(\nu_t+1)/2}\) with \(C_{\nu_t}\) continuous and
+positive. Since \(1-ax\le(1+x)^{-a}\le1\) for \(x\ge0\) and \(a\ge1\),
+integration over \([q,\infty)\) gives, for \(q>0\) and
+\(\nu_t\in[2,3]\),
 \[
- r_\delta\to\E\exp\bigl(\sqrt2\,w\sqrt T\,Z-2w^2T\bigr)=e^{-w^2T},\qquad R(1-\delta w^2)\to\E e^{-w^2T}=\frac1{1+w^2}.
+ c(\nu_t)\,q^{-\nu_t}\Bigl(1-\frac4{q^2}\Bigr)\le P(T_{\nu_t}>q)\le c(\nu_t)\,q^{-\nu_t},
+ \qquad c(\nu_t)=C_{\nu_t}\,\nu_t^{(\nu_t-1)/2},
 \]
-\emph{Domination.} Put \(u^2=1-\rho\in(0,1]\). For large \(x\),
-\eqref{md:eq:tail} and a Gaussian integral
-(\(\varsigma^2\le1<\nu_t\)) give
-\(\E|h(\rho x+\varsigma Z)|\le C\,h(x)\,e^{-x^2u^2/9}\), because
-\(1/\nu_t-\rho^2/(\nu_t-\varsigma^2)=(\nu_t-1)(1-\rho^2)/(\nu_t(\nu_t-\varsigma^2))\ge\tfrac29u^2\)
-for \(\nu_t\in[2,3]\). Since \(x^{2/\nu_t}\le x\) for \(x\ge1\), the
-large-\(x\) part of \(R(1-u^2)\) is at most
-\(C\delta\int x\,e^{-x^2(\delta/(2\nu_t)+u^2/9)}dx\le C'\delta/(\delta+u^2)\),
-and the bounded part is \(O(\delta)\). With \(u=\sqrt\delta\,w\),
+where \(T_{\nu_t}\) has the Student law; the constant is
+\(\nu_t^2(\nu_t+1)/(2(\nu_t+2))\le\tfrac{18}5<4\). Mills' ratio satisfies
+\(\varphi(x)x^{-1}(1-x^{-2})\le1-\Phi(x)\le\varphi(x)x^{-1}\) for
+\(x>0\). On bounded sets of \(q\) the tail \(P(T_{\nu_t}>q)\) is bounded
+below uniformly in \(\nu_t\), so \(q_\delta(x)\to\infty\) uniformly in
+\(\nu_t\) as \(x\to\infty\). Solving
+\(P(T_{\nu_t}>q_\delta(x))=1-\Phi(x)\) for \(q_\delta(x)\),
+\begin{equation}\label{md:eq:tail}
+ q_\delta(x)=B(\nu_t)\,x^{1/\nu_t}e^{x^2/(2\nu_t)}\bigl(1+\eta_{\nu_t}(x)\bigr),\qquad
+ \sup_{\nu_t\in[2,3]}|\eta_{\nu_t}(x)|\to0\quad(x\to\infty),
+\end{equation}
+with \(B(\nu_t)=(\sqrt{2\pi}\,c(\nu_t))^{1/\nu_t}\) continuous and
+positive. On bounded sets of \(x\), \(q_\delta\) is bounded uniformly in
+\(\nu_t\). Hence there are \(X_0\ge1\) and \(C\) such that, for all
+\(\nu_t\in[2,3]\),
+\begin{equation}\label{md:eq:tailbd}
+ |q_\delta(y)|\le C(1+|y|)^{1/\nu_t}e^{y^2/(2\nu_t)}\ (y\in\mathbb R),\qquad
+ q_\delta(x)\ge C^{-1}x^{1/\nu_t}e^{x^2/(2\nu_t)}\ (x\ge X_0).
+\end{equation}
+
+\emph{First claim.} By \eqref{md:eq:tailbd},
+\(|\xi q_\delta(\xi)|\le C(1+|\xi|)^2e^{\xi^2/4}\), which is integrable
+under the normal law, and \(q_\delta\to q_0=Q_2\circ\Phi\) pointwise.
+Hence \(\E[\xi q_\delta(\xi)]\to c_2\) and
+\(\kappa^2=(\delta/\nu_t)\,\E[\xi q_\delta(\xi)]^2\sim c_2^2\delta/2\).
+
+\emph{Where the variance sits.} Since \(h\) is odd,
+\(R(\rho)=\int_0^\infty\mu_\delta(dx)\,r_\delta(x,\rho)\),
+where \(\mu_\delta(dx)=2h(x)^2\varphi(x)\,dx\) is a probability measure
+on \((0,\infty)\)
+and \(r_\delta(x,\rho)=\E[h(\rho x+\varsigma Z)]/h(x)\),
+\(\varsigma^2=1-\rho^2\), \(Z\sim N(0,1)\). By \eqref{md:eq:tail} and
+\(1/\nu_t-\tfrac12=-\delta/(2\nu_t)\), the density of \(\mu_\delta\) is
+\[
+ \frac{2B(\nu_t)^2}{\sqrt{2\pi}\,\nu_t}\,\delta\,x^{2/\nu_t}e^{-\delta x^2/(2\nu_t)}\bigl(1+\eta_{\nu_t}(x)\bigr)^2 .
+\]
+In the variable \(T=\delta x^2/4\), for which \(x\,dx=2\,dT/\delta\) and
+\(x^{2/\nu_t}=x\cdot x^{-\delta/\nu_t}\), the density at a fixed \(T>0\) is
+\[
+ \frac{4B(\nu_t)^2}{\sqrt{2\pi}\,\nu_t}\Bigl(\frac{4T}\delta\Bigr)^{-\delta/(2\nu_t)}e^{-2T/\nu_t}\Bigl(1+\eta_{\nu_t}\bigl(2\sqrt{T/\delta}\bigr)\Bigr)^2
+ \ \longrightarrow\ \frac{2B(2)^2}{\sqrt{2\pi}}\,e^{-T}=e^{-T},
+\]
+because \(c(2)=\tfrac12\), so that \(B(2)^2=\sqrt{2\pi}/2\). The limit is
+a probability density, so by Scheff\'e's lemma the densities converge in
+\(L^1\): under \(\mu_\delta\), \(T\) converges in total variation to an
+\(\mathrm{Exp}(1)\) variable.
+
+\emph{Two bounds on \(r_\delta\).} Let \(\varsigma^2\le1\) and \(p\in\{1,2\}\)
+with \(p\,\varsigma^2\le1\). By \eqref{md:eq:tailbd}, for \(x\ge X_0\) and
+\(Y=\rho x+\varsigma Z\),
+\[
+ \E\Bigl|\frac{h(Y)}{h(x)}\Bigr|^p\le C\,\E\Bigl[\Bigl(\frac{1+|Y|}x\Bigr)^{p/\nu_t}e^{p(Y^2-x^2)/(2\nu_t)}\Bigr]
+ \le C\exp\Bigl(-\frac{x^2}2\,\frac{p\,\varsigma^2(\nu_t-p)}{\nu_t(\nu_t-p\,\varsigma^2)}\Bigr).
+\]
+For the last step, the Gaussian integral of \(e^{pY^2/(2\nu_t)}\) equals
+\((1-p\varsigma^2/\nu_t)^{-1/2}\exp\bigl(p\rho^2x^2/(2(\nu_t-p\varsigma^2))\bigr)\)
+with a prefactor at most \(\sqrt2\), the difference of the exponents is
+the one displayed, and under the
+tilted Gaussian law \(Y\) has mean at most \(2x\) and variance at most
+\(2\), so that
+\((1+|Y|)^{p/\nu_t}x^{-p/\nu_t}\le1+(1+|Y|)/x\) has bounded mean. For
+\(p=1\) and \(u^2=1-\rho\in(0,1]\) one has \(\varsigma^2\ge u^2\) and
+\((\nu_t-1)/(\nu_t(\nu_t-\varsigma^2))\ge(\nu_t-1)/\nu_t^2\ge\tfrac29\),
+hence
+\begin{equation}\label{md:eq:rdom}
+ |r_\delta(x,1-u^2)|\le C\,e^{-x^2u^2/9}\qquad(x\ge X_0).
+\end{equation}
+For \(p=2\) the exponent is not positive, so
+\(\E|h(Y)/h(x)|^2\le C\) whenever \(\varsigma^2\le\tfrac12\) and
+\(x\ge X_0\). For \(0<x<X_0\), \eqref{md:eq:tailbd} gives
+\(h(x)\,\E|h(Y)|\le C\delta\), so this part contributes \(O(\delta)\) to
+\(R(\rho)\), uniformly in \(\rho\in[0,1]\).
+
+\emph{Pointwise limit.} Fix \(w,T>0\) and put \(\rho=1-\delta w^2\),
+\(x=2\sqrt{T/\delta}\). Then \(\varsigma=\sqrt{2\delta}\,w\,(1+O(\delta))\)
+and, for every fixed value of \(Z\),
+\[
+ Y=x+\frac{2\sqrt2\,w\sqrt T\,Z-4w^2T}x+o(1/x),\qquad
+ Y^2-x^2\to4\sqrt2\,w\sqrt T\,Z-8w^2T .
+\]
+By \eqref{md:eq:tail}, whose error is uniform in \(\nu_t\),
+\(h(Y)/h(x)\to\exp(\sqrt2\,w\sqrt T\,Z-2w^2T)\). The second moments are
+bounded, so the ratios are uniformly integrable and
+\[
+ r_\delta\to\E\exp\bigl(\sqrt2\,w\sqrt T\,Z-2w^2T\bigr)=e^{-w^2T}.
+\]
+Since \(r_\delta\) is bounded for \(x\ge X_0\) and the densities of \(T\)
+converge in \(L^1\), \(R(1-\delta w^2)\to\int_0^\infty e^{-T}e^{-w^2T}dT=1/(1+w^2)\).
+
+\emph{Domination.} By \eqref{md:eq:rdom}, and since
+\(x^{2/\nu_t}\le x\) for \(x\ge1\) and
+\(e^{-\delta x^2/(2\nu_t)}\le e^{-\delta x^2/6}\), the part \(x\ge X_0\) of
+\(|R(1-u^2)|\) is at most
+\(C\delta\int_0^\infty x\,e^{-x^2(\delta/6+u^2/9)}dx\le C\delta/(\delta+u^2)\).
+The part \(x<X_0\) is \(O(\delta)\), and
+\(\delta\le2\delta/(\delta+u^2)\) for \(\delta,u\le1\). With
+\(u=\sqrt\delta\,w\) this is the bound
+\(|R(1-\delta w^2)|\le C/(1+w^2)\), and dominated convergence in
+\eqref{md:eq:phi} gives
 \[
  1-\phi^*=\sqrt\delta\int_0^{1/\sqrt\delta}R(1-\delta w^2)\,dw\sim\sqrt\delta\int_0^\infty\frac{dw}{1+w^2}=\frac\pi2\sqrt\delta.\qedhere
 \]
@@ -382,8 +472,8 @@ inequality, association) are classical, \(R\) is the noise stability of
 population form of the Shapiro--Francia statistic for normality. The
 two-point constants are not new (\citealp{backbaruch2004}). For
 Theorems~\ref{md:thm:kappa}--\ref{md:thm:tail} as statements about this
-market a targeted literature search found no earlier source, and to our
-knowledge they are new. The search covered versions of the one-insider
+market we are not aware of an earlier source, and a targeted literature
+search found none. The search covered versions of the one-insider
 model with a non-Gaussian value and the Gaussian correlation identities
 behind the proofs (Mehler's formula; see also the theorem of
 \citealp{price1958}, on functions of correlated Gaussian inputs). As

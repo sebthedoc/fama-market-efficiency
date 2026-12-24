@@ -1,0 +1,38 @@
+% piece of 14_jump_noise_and_multimark
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\F}{}\renewcommand{\F}{\mathcal F}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\section{Discrete time: the Fisher information form}
+\begin{proposition}
+Let $w_\Delta=G_\Delta+Y_\Delta$ with $\sigma>0$,
+$G_\Delta\sim N(0,\sigma^2\Delta)$ and $Y_\Delta$ an independent compound
+Poisson increment of rate $\lambda$ and finite jump variance
+$\E J^2<\infty$.
+Then $J(w_\Delta)^{-1}\ge\sigma^2\Delta$ for all $\Delta$, and
+$J(w_\Delta)^{-1}=\sigma^2\Delta\,(1+o(1))$ as $\Delta\to0$.
+\end{proposition}
+\begin{proof}
+Convolution cannot raise Fisher information, so
+$J(w_\Delta)\le J(G_\Delta)$. Moreover
+$J(w_\Delta)=(\sigma^2\Delta)^{-1}-\E\,\mathrm{Var}(Y_\Delta\mid w_\Delta)
+(\sigma^2\Delta)^{-2}$, and it suffices that some estimator of $Y_\Delta$
+has squared error $o(\Delta)$. Use $\hat Y=w_\Delta1\{|w_\Delta|>\Delta^{1/3}\}$.
+The event $\{|G_\Delta|>\Delta^{1/3}\}$ contributes less than any power of
+$\Delta$ beyond the terms below. If $Y_\Delta=0$ there is otherwise no error.
+If $Y_\Delta\ne0$, an event of probability $O(\Delta)$, the error is
+$G_\Delta^2$ when $|w_\Delta|>\Delta^{1/3}$, and $Y_\Delta^2\le4\Delta^{2/3}$
+when $|w_\Delta|\le\Delta^{1/3}$ and $|G_\Delta|\le\Delta^{1/3}$. The total is
+$O(\Delta^{5/3})$.
+\end{proof}
+\noindent Thus the Bayesian information lower recursion of Law II, fed with
+$J(w_\Delta)^{-1}$, sees only the diffusion as the step shrinks, although
+$\mathrm{Var}(w_\Delta)=(\sigma^2+\lambda\E J^2)\Delta$.
+The estimator $\hat Y$ is the threshold jump selector of \citet{mancini2009},
+and the conclusion agrees with the result of \citet{aitsahaliajacod2008}
+that the Fisher information of discrete samples separates the Brownian
+volatility from jumps of finite activity as $\Delta\to0$. The proposition
+restates this for the information lower bound of Law~II and is not claimed
+as new.
+
+\endgroup

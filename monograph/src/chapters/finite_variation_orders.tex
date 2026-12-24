@@ -1,0 +1,234 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\section[Orders of finite variation]{Orders of finite variation: what the public sees, and what the wider class changes}\label{fv:sec}
+
+\subsection{Results}
+
+With capacity rented on demand the charge is $\vk$ times the amount traded, so orders of finite variation belong to the contract. Section~\ref{dz:sec} shows why they matter: in the limit problem all trade is a reflection at two edges. Whether an equilibrium at a fixed charge needs them is open.
+\begin{enumerate}[label=(\alph*)]
+\item A type-dependent singular order can be hidden completely. In the band profile of a Brownian fundamental the flow is exactly a Brownian motion, and the belief at each time is uniform (Theorem~\ref{fv:thm:hide}). The whole path of the flow nevertheless carries infinite information, in nats, about the whole path of the fundamental (Theorem~\ref{fv:thm:info}).
+\item The identity that links the error variance to the mean square of the impact survives (Theorem~\ref{fv:thm:learn}). If the law of the flow is absolutely continuous with respect to that of the noise, then for the public even a singular order has a finite average rate.
+\item Under a mild moment condition each profile of the wider class is a limit of profiles with finite rates, with exact Bayesian prices, and surplus and error variance converge (Theorem~\ref{fv:thm:close}). Closed bounds relating the two therefore carry over.
+\item On a finite horizon the problem over centred orders of finite variation has an optimum (Theorem~\ref{fv:thm:exist}). In the limit problem the sharp band is the only solution (Theorem~\ref{fv:thm:unique}).
+\item Existence of an equilibrium at fixed small $u$ is open. Section~\ref{fv:sec:open} says what is missing.
+\end{enumerate}
+
+\subsection{The game}
+
+$d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$. The trader's filtration $(\mathcal G_t)$ carries $\mu$ and private randomisation, and $W$, $B$ are independent $\mathcal G$-Brownian motions.
+
+\begin{definition}\label{fv:def:game}
+As in Section~\ref{ef:sec:setting}, a \emph{strategy} is a filtered probability space that carries $(\mu,W,B)$ as above, with the given law of $\mu_0$, and an order $X$; private randomisation is part of it, and different strategies may live on different spaces. An \emph{order of finite variation} is a continuous $\mathcal G$-adapted process $X$, $X_0=0$, with $\E\TV_H(X)<\infty$ for all $H$, where $\TV_H$ is the total variation on $[0,H]$, and $\E\int_0^H(1+|\mu|+|p|)\,d\TV(X)<\infty$. The flow is $Q=X+\sz B$. A \emph{price rule} $\mathfrak p$ is a public functional: real-valued, progressively measurable, defined on \emph{all} continuous paths, and such that the integral below is defined for the orders admitted. The condition involves $p=\mathfrak p(Q)$, so the class of deviations depends on the price rule. The payoff is
+\[
+ J(X;\mathfrak p)=\liminf_{H\to\infty}\frac1H\,\E\Bigl[\int_0^H(\mu_t-\mathfrak p_t(Q))\,dX_t-\vk\TV_H(X)\Bigr].
+\]
+A \emph{profile} is an order with a price rule such that $\mathfrak p_t(Q)=\E[\mu_t\mid\FQ_t]$. It is an \emph{equilibrium} if no order of finite variation, on any such space, earns more against $\mathfrak p$.
+\end{definition}
+
+\begin{remark}\label{fv:rem:def}
+(i) \emph{Singular times.} The integral is a pathwise Stieltjes integral. As $p$ is continuous where we use it, there is no choice of a point of evaluation when $X$ is singular in time.
+
+(ii) \emph{Jumps.} A jump of $X$ is a jump of the flow and is seen at once. If the price after the jump is paid, as in \citet{kyle1985}, then against $dp=-ap\,dt+\lambda dQ$ a jump $\Delta$ earns $\frac12\lambda\Delta^2$ less than the same order sent continuously in a short time. A price rule may treat jumps in many ways, so we exclude them; for a linear price rule this loses nothing.
+
+(iii) \emph{Price rules on all paths.} The laws of the flow under two orders can be mutually singular: if $X$ is the Cantor function of time, a deterministic order, the law of $X+\sz B$ is singular with respect to that of $\sz B$, because $X$ is not in the Cameron--Martin space. A price rule known only up to null sets of the equilibrium flow would leave the payoff of a deviation undefined. The version on null sets is part of the equilibrium, as beliefs off the path are. Bayes' rule does not determine it.
+
+(iv) \emph{The charge.} $\vk\TV$ is the relaxation of rent on demand. By Lemma~\ref{la:lem:red} the cheapest cost of a rate is $\vk|x|$. If $X^n\to X$ uniformly in probability with rates, then $\liminf\E\TV(X^n)\ge\E\TV(X)$, and equality is attained by $X^n_t=n\int_{t-1/n}^tX_r\,dr$ (with $X=0$ before $0$), which is adapted.
+\end{remark}
+
+\subsection{Can a singular order be hidden?}
+
+The bracket of the flow is $\langle Q\rangle_t=\sz^2t$ for every order in the class, so the quadratic structure shows nothing. What can be seen is the predictable compensator. Let $X^p$ be the dual predictable projection of $X$ on $(\FQ_t)$. Then $Q-X^p$ is an $\FQ$-martingale with bracket $\sz^2t$, that is, $\sz$ times a Brownian motion $I$. In particular $Q/\sz$ is a Brownian motion if and only if $X^p=0$; then we call $X$ \emph{centred}.
+
+\begin{theorem}[a completely hidden singular order]\label{fv:thm:hide}
+Let $a=0$, $\lambda=\sqrt\Sigma/\sz$, $L>0$, and let $\mu_0-p_0$ be uniform on $[-L,L]$ given a public $p_0$. There is an order $X$ of finite variation, singular in time, that keeps $e=\mu-p$, $p=p_0+\lambda Q$, in $[-L,L]$ by reflection. For it $Q/\sz$ is a Brownian motion, and given $\FQ_t$ the error $e_t$ is uniform on $[-L,L]$ at every $t$. So $p$ is the Bayesian price. The surplus is $\sz\sqrt\Sigma\,(1-\vk/L)$.
+\end{theorem}
+
+\emph{In plain words.} The value is a Brownian motion, and at the start the pricing error is uniform on a band. The trader trades only when the error reaches an edge, and then just enough to keep it inside. She thereby makes a profit from what she knows. Nevertheless the total order flow is exactly a Brownian motion, as it would be without her, and at each time the public's belief about the error is still uniform on the band. So neither the flow nor the belief shows that she is there. The surplus is the largest possible one, less the fraction charge over half-width. The theorem describes a strategy and a correct price; whether it is a best reply is a separate question.
+
+\begin{proof}
+Let $e$ be the solution of the Skorokhod problem on $[-L,L]$ for $\mu_0-p_0+\sqrt\Sigma W-\lambda\sz B$, and $K=\lambda X$ the upper push minus the lower push. $X$ grows on the null set $\{|e|=L\}$. We reverse time, as for Theorem~\ref{ns:thm:shape}. Let $\beta=(W-B)/\sqrt2$ and $\beta'=(W+B)/\sqrt2$, independent Brownian motions; $e$ and $K$ are functionals of $e_0$ and $\beta$. As $\lambda\sz=\sqrt\Sigma$, we have $e_t-e_r=\sqrt{2\Sigma}\,(\beta_t-\beta_r)-(K_t-K_r)$ and, for $r<t$,
+\begin{equation}\label{fv:eq:rev}
+ p_t-p_r=\sqrt{\Sigma/2}\,(\beta'_t-\beta'_r)-\tfrac12\bigl[(e_t-e_r)-(K_t-K_r)\bigr].
+\end{equation}
+Reflected Brownian motion with uniform start is stationary and reversible. So for fixed $t$ the process $u\mapsto e_{t-u}$, $0\le u\le t$, is a reflected Brownian motion that starts from $e_t$. Its pushes are determined by the boundary local times of the path, which keep their values when the path is reversed. Hence there is a Brownian motion $\hat\beta$, independent of $e_t$, with
+\[
+ e_{t-u}=e_t+\sqrt{2\Sigma}\,\hat\beta_u-(K_t-K_{t-u}),\qquad\text{that is,}\quad e_t-e_{t-u}=-\sqrt{2\Sigma}\,\hat\beta_u+(K_t-K_{t-u}).
+\]
+Insert this in \eqref{fv:eq:rev} with $r=t-u$. The terms with $K$ cancel, and with $\hat\beta'_u=\beta'_t-\beta'_{t-u}$
+\[
+ p_t-p_{t-u}=\sqrt{\Sigma/2}\,\bigl(\hat\beta'_u+\hat\beta_u\bigr),\qquad0\le u\le t .
+\]
+$\beta'$ is independent of $(e_0,\beta)$, so $\hat\beta'$, $\hat\beta$ and $e_t$ are independent. The right side is therefore $\sqrt\Sigma$ times a Brownian motion that is independent of $e_t$. So $Q=(p-p_0)/\lambda$ is $\sz$ times a Brownian motion, and $e_t$ is independent of $\FQ_t$ with the uniform law. For the surplus apply It\^o's formula to $e^2$: $L\lambda\,\E d\TV(X)=\Sigma\,dt$. Hence $\E\int e\,dX=L\,\E\TV(X)=\sz\sqrt\Sigma\,t$.
+\end{proof}
+
+So the public does not detect the order: not in the bracket, not in the law of the flow, and not in the belief at any time. For Poisson noise, \citet{cetinxing2013} construct orders that depend on the type and leave the law of the total flow unchanged. The price of this is paid elsewhere.
+
+\begin{theorem}[infinite information in the path]\label{fv:thm:info}
+Let $\mathcal G$ be generated by $\mu$, a private variable $\theta$ independent of $(W,B,\mu_0)$, and $Q$. If the law of $Q$ on $[0,H]$ is absolutely continuous with respect to that of $\sz B$ and the mutual information of $(\mu,\theta)$ and $Q$ on $[0,H]$ is finite, then $X=\int x\,dt$ with $\int_0^Hx^2dt<\infty$ almost surely. So for a centred order with a singular part this information is infinite.
+\end{theorem}
+
+\emph{In plain words.} An order that is hidden at every single moment can still carry a great deal of information when whole histories are compared. If an order that the public cannot forecast is not spread out at a finite rate, then the complete record of the flow and the complete path of the value share an infinite amount of information. So a model that charges for this total information, or puts a limit on it, rules out the hidden band. A contract that charges only for the amount traded does not. The theorem says nothing about a single secret, such as the value at one time, about which the public may still learn little.
+
+\begin{proof}
+If the information is finite, the conditional law of $Q$ given $(\mu,\theta)$ is almost surely absolutely continuous with respect to the law of $Q$, hence to that of $\sz B$. By Girsanov's theorem $Q$ is then, conditionally, $\sz$ times a Brownian motion plus the integral of a drift that is square integrable in time. Given $(\mu,\theta)$ the process $B$ is still a Brownian motion in the filtration of $Q$, since it is independent of $(W,\mu_0,\theta)$ with increments independent of the past.
+The decomposition of the continuous semimartingale $Q$ is unique, so $X$ is the integral of that drift.
+\end{proof}
+
+For the smooth profiles \eqref{ns:eq:shape} that converge to the band, the information per unit of time is $\frac\Sigma2\int f'^2/f\to\infty$. So a statement that charges for the information about the whole path, or bounds it, excludes singular orders, and the form of the charge as effort, $\int x^2dt$, is empty for them. The contract with rent on demand does not exclude them. The theorem says nothing about a secret, such as a single value of the fundamental, about which the public learns only a finite amount.
+
+\subsection{Learning: what survives}
+
+\begin{theorem}[filter and variance identity]\label{fv:thm:learn}
+Let $X$ be an order in the class for which the law of $Q$ on finite horizons is absolutely continuous with respect to that of $\sz B$, and let $\hat x$ be the forecast, $X^p=\int\hat x\,dt$. For bounded $C^2$ functions $\varphi$ with bounded derivatives put $\pi_t(\varphi)=\E[\varphi(\mu_t)\mid\FQ_t]$ and $A\varphi=\frac\Sigma2\varphi''-av\varphi'$.
+\begin{enumerate}[label=(\roman*)]
+\item The dual predictable projection of $\int\varphi(\mu)\,dX$ is absolutely continuous, $=\int g_t(\varphi)\,dt$, although $X$ may be singular, and
+\begin{equation}\label{fv:eq:filter}
+ d\pi(\varphi)=\pi(A\varphi)\,dt+\sz^{-2}\bigl(g(\varphi)-\hat x\,\pi(\varphi)\bigr)(dQ-\hat x\,dt),\qquad g(1)=\hat x .
+\end{equation}
+\item $dp=-ap\,dt+\lambda\,(dQ-\hat x\,dt)$ with $\sz^2\lambda=g(v)-\hat xp$, and
+\begin{equation}\label{fv:eq:learn}
+ \E\int_0^He\,dX=\sz^2\,\E\int_0^H\lambda\,dt,\qquad \frac{d}{dt}V_t=\Sigma-2aV_t-\sz^2\,\E\lambda_t^2,\quad V_t=\E e_t^2 .
+\end{equation}
+\item With $\Pi$ the lower limit of the average surplus and $V$ the upper limit of the average of $V_t$, $\Pi\le\sz\sqrt{\Sigma-2aV}-\vk\,\liminf H^{-1}\E\TV_H(X)$.
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} The trader may order in bursts so concentrated that no rate exists. The theorem says that the public nevertheless sees an ordinary filtering problem, provided the flow as a whole cannot be told with certainty from pure noise. Averaged over what the public does not know, the orders have a finite rate, and the price moves in proportion to the surprise in the flow. The expected gross profit is the noise variance times the total impact, and the variance of the error changes by what the fundamental adds, less what the public learns. Both formulas are the same as for orders with a rate. They fail for orders whose predictable part is itself concentrated in this way.
+
+\begin{proof}
+The representation property of Brownian motion passes to laws that are absolutely continuous, so $\FQ$-martingales are stochastic integrals with respect to $I=\sz^{-1}(Q-\int\hat x\,dt)$. The process $\pi(\varphi)-\int\pi(A\varphi)dt$ is such a martingale; let $h$ be its integrand. For bounded $\FQ$-predictable $H$ and $N=\int H\,dI$, integration by parts in $\mathcal G$ gives, since $W$ and $B$ are independent,
+\begin{align*}
+ \E\int H\,h\,dt&=\E[\pi_T(\varphi)N_T]-\E\!\int\!N\,\pi(A\varphi)\,dt=\sz^{-1}\,\E\int H\varphi(\mu)\,(dX-dX^p)\\
+ &=\sz^{-1}\Bigl(\E\int H\varphi(\mu)\,dX-\E\int H\,\pi(\varphi)\,\hat x\,dt\Bigr).
+\end{align*}
+So $\E\int H\varphi(\mu)dX=\E\int H(\sz h+\pi(\varphi)\hat x)dt$, which is (i). (ii) follows with $\varphi(v)=v$ by truncation, where $H=1$ gives the first formula of \eqref{fv:eq:learn}, and It\^o's formula for $\E p^2$ the second. (iii) is Jensen's inequality.
+\end{proof}
+
+Part (iii) is the revenue bound of Lemma~\ref{ve:lem:budget}, less the charge. The bound between surplus and the error at which trade takes place is separate and needs no filter. From $(|e|-\vk)^2\ge0$, for every order in the class with $\E\int e^2d\TV(X)<\infty$,
+\begin{equation}\label{fv:eq:lawone}
+ \frac1\vk\,\E\int_0^He^2\,d\TV(X)\ \ge\ 2\,\E\Bigl[\int_0^He\,dX-\frac\vk2\TV_H(X)\Bigr].
+\end{equation}
+
+Equation \eqref{fv:eq:filter} is the filtering equation with reflection. For a band $g_t$ is a measure at the two moving edges, and the orders at the edges enter only through $g$. Inside the band the belief follows the heat flow of the fundamental up to a factor:
+
+\begin{lemma}[types that wait]\label{fv:lem:wait}
+In Theorem~\ref{fv:thm:learn} let $I$ be an open interval of values with $|g_r|(I)=0$ for almost all $r\in[s,t]$. Let $m_s=1$ and $dm=-\sz^{-2}m\,\hat x\,(dQ-\hat x\,dr)$ on $[s,t]$. Then $m>0$ does not depend on $v$, and $\tilde\pi=\pi/m$ satisfies
+$\partial_r\tilde\pi=\frac\Sigma2\tilde\pi''+a(v\tilde\pi)'$ on $I\times[s,t]$, in the sense of distributions in $v$.
+\end{lemma}
+\begin{proof}
+For $\varphi$ with compact support in $I$ equation \eqref{fv:eq:filter} reads $d\pi(\varphi)=\pi(A\varphi)\,dr-\sz^{-2}\hat x\,\pi(\varphi)(dQ-\hat x\,dr)$. The noise of $\pi(\varphi)$ is the multiple $\pi(\varphi)/m$ of that of $m$. So by It\^o's formula $d(\pi(\varphi)/m)=m^{-1}\pi(A\varphi)\,dr$: the noise cancels, and so do the terms $\pm\sz^{-2}\hat x^2\pi(\varphi)/m$.
+\end{proof}
+
+For orders as in Theorem~\ref{fv:thm:learn} we can say: \emph{To the trader the order is singular in time; to the public it has the finite mean rate $\hat x$ and the finite covariance rate $\sz^2\lambda$.}
+
+\begin{theorem}[closure]\label{fv:thm:close}
+Let $a>0$, $\mu_0\sim N(0,V_0)$, record from time $0$, and let $X$ be as in Theorem~\ref{fv:thm:learn} on $[0,H]$ with $\int_0^H\bigl(\int e^{v^2/(2V_0)}|g_t|(dv)\bigr)^2dt<\infty$ and $\int_0^H\hat x^2dt<\infty$ almost surely. Then there are profiles with finite rates of finite energy, with exact Bayesian prices, such that on $[0,H]$
+\[
+ \E\int e^n\,dX^n\to\E\int e\,dX,\qquad\limsup\E\TV(X^n)\le\E\TV(X),\qquad\sup_{t\le H}|V^n_t-V_t|\to0 .
+\]
+\end{theorem}
+
+\emph{In plain words.} Orders of finite variation are more general than orders with a rate. On a finite horizon the extra freedom does not change what can be reached. Under a moment condition, each such order can be approximated by orders with finite rates, each with its own exact Bayesian price, so that profit and price error converge and the amount traded does not grow. The approximation blurs the public belief slightly and mixes in a small part of the initial law. Therefore an inequality between profit and error that has been proved for all orders with rates holds for these more general orders with the same constants. The theorem does not say that best replies or equilibria converge.
+
+\begin{proof}
+\emph{Linear form.} Let $m$ be the density of the law of $Q$ with respect to that of $\sz B$, and $q=m\pi$, $G=mg$. Then $dq=A^*q\,dt+\sz^{-2}G\,dQ$, a linear equation, with $q_0=N:=N(0,V_0)$ and $q(1)=m$.
+
+\emph{Smoothing.} Let $P^*_\epsilon$ be the Ornstein--Uhlenbeck semigroup acting on measures; it commutes with $A^*$ and $P^*_\epsilon N=N$. For $0<\varsigma<1$ put
+\[
+ q'=(1-\varsigma)P^*_\epsilon q+\varsigma\,mN,\qquad G'=(1-\varsigma)P^*_\epsilon G+\varsigma\,G(1)N .
+\]
+As $dm=\sz^{-2}G(1)dQ$ and $A^*N=0$, the pair $(q',G')$ solves the same equation with the same initial value and the same total mass $m$. The law of the flow is unchanged, and $q'\ge\varsigma mN$. With $c=(1-\varsigma)e^{-a\epsilon}$ one has $q'(v)=c\,q(v)$ and $G'(v)=c\,G(v)$, so $p'=cp$ and $\lambda'=c\lambda$. The charge does not grow:
+$|G'|(\R)\le(1-\varsigma)|G|(\R)+\varsigma|G(1)|\le|G|(\R)$, and $\E\int|g|(\R)dt\le\E\TV(X)$.
+
+\emph{Finite rates.} The density of $P^*_\epsilon\delta_y$ with respect to $N$ is the Mehler kernel, at most $C_\epsilon e^{y^2/(2V_0)}$. So $G'$ has a density and $x'=G'/q'$ satisfies
+\[
+ |x'_t(v)|\le\frac{C_\epsilon}\varsigma\int e^{y^2/(2V_0)}|g_t|(dy)+|\hat x_t| ,
+\]
+uniformly in $v$. Stop when the time integral of the square of the right side reaches $n$ and set $G'=0$ afterwards; $q'$ stays positive. Then Novikov's criterion holds, the feedback $x'_t(\mu_t)$ defines a strategy by Girsanov's theorem, and the linear filtering equation with a coefficient bounded in $v$ has the unique solution $q'$, so $q'/q'(1)$ is the conditional law. The amount traded is $\E\int|x'|dt=\E\int|g'|(\R)dt$. Let $n\to\infty$, then
+$\varsigma,\epsilon\to0$. The law of the flow changes only after the stopping time, whose probability of occurring tends to zero. Before it $\lambda'=c\lambda$. After it $\lambda'=0$, and $\E\int\lambda^2dt<\infty$ by \eqref{fv:eq:learn}; this gives the convergence of revenue and of the variance.
+\end{proof}
+
+\begin{corollary}[bounds that carry over]\label{fv:cor:bounds}
+Let $\Pi_H,V_H$ be averages over $[0,H]$. If $V_H\ge\Psi(\Pi_H)$, with $\Psi$ continuous and nondecreasing, holds for all profiles of finite energy with $\mu_0\sim N(0,V_0)$, it holds for all orders in Theorem~\ref{fv:thm:close}, with the same constants.
+\end{corollary}
+\begin{proof}
+$V_H=\lim V^n_H\ge\limsup\Psi(\Pi^n_H)\ge\Psi(\Pi_H)$, since $\liminf\Pi^n_H\ge\Pi_H$.
+\end{proof}
+
+A bound stated only for long-run averages carries over if it has a version for finite $H$ with an error that vanishes as $H\to\infty$ uniformly over profiles. Orders whose \emph{public} part $X^p$ is singular are not covered here; Section~\ref{vf:sec} treats the bounds between profit and error for them directly. For such orders the public sees the singular part itself. That part earns nothing, since $\E\int e\,dX^p=0$, and it can raise or lower the charge. It can also reveal the value. Let $c$ be a continuous, strictly increasing function of time with $c'=0$ almost everywhere, $\vartheta$ a bounded, continuous, strictly increasing function, and $X=\varepsilon\int\vartheta(\mu)\,dc$ with $\varepsilon>0$.
+The measure $dc$ is carried by open sets $O$ of arbitrarily small length, and $\int1_O\,dB$ has variance $|O|$, so the flow shows the increments of $X$ exactly. It then shows $\varepsilon\vartheta(\mu_t)=\lim_{r\uparrow t}(X_t-X_r)/(c(t)-c(r))$, hence $\mu_t$, for every $t>0$. The volume on $[0,H]$ is at most $\varepsilon\sup|\vartheta|\,(c(H)-c(0))$, as small as we like.
+Here $X=X^p$ and the innovation is $B$. For $t>0$ the price is $\mu_t$, which has no covariation with $B$, so $\lambda=0$ while $V_t=0$. So the second formula of \eqref{fv:eq:learn} fails for such orders: the public learns, but not from surprises.
+
+\subsection{Verification}
+
+\begin{theorem}[when reflection is a best reply]\label{fv:thm:ver}
+Let the price and a public state $S$ in a finite-dimensional or function space be defined for all continuous paths by equations driven by $Q$. Let $W_t(v)=\mathcal W(v,S_t)$ be such that It\^o's formula holds along every flow $Q=X+\sz B$ of the class, in the form
+\begin{equation}\label{fv:eq:W}
+ dW_t(v)=\bigl[\Gamma-AW_t(v)\bigr]dt-\bigl(v-p_t-\vk\epsilon_t(v)\bigr)dQ_t-d\Lambda_t(v),
+\end{equation}
+with $|\epsilon|\le1$ and $\Lambda$ nondecreasing. Assume $\E|W_H(\mu_H)|=o(H)$ and true martingales for all orders admitted.
+\begin{enumerate}[label=(\roman*)]
+\item Every order earns at most $\Gamma$.
+\item An order earns $\Gamma$ if it buys only when $\epsilon_t(\mu_t)=1$, sells only when $\epsilon_t(\mu_t)=-1$, and $\int1_{\{v=\mu_t\}}d\Lambda_t(v)=0$. Reflection of $\mu$ in a moving band $[\beta^-_t,\beta^+_t]$ does so if $\epsilon_t(\beta^\pm_t)=\pm1$ and $\Lambda$ grows only outside the band.
+\item If in addition $p_t=\int v\,\pi_t(dv)$, where $\pi$ solves \eqref{fv:eq:filter} for this order and is its conditional law, the pair is an equilibrium.
+\end{enumerate}
+\end{theorem}
+\emph{In plain words.} This is a test for a best reply. Suppose that one can assign to each possible value a number, what the trader can still expect to earn, that moves with the flow by the stated rule whatever orders are sent. Then no order earns more than $\Gamma$ per unit of time, and an order earns exactly this if it buys and sells only where one more unit is worth its charge and is never silent where silence costs something. If the price is also the correct estimate for this order, the two form an equilibrium. The theorem does not provide such numbers.
+
+\begin{proof}
+Insert $dQ=dX+\sz dB$. The terms of $W_t(\mu_t)$ from $dW$ add $AW\,dt$ and a martingale, and
+\[
+ (\mu-p)\,dX-\vk\,d\TV(X)+dW_t(\mu_t)=\Gamma\,dt-\vk\bigl(d\TV(X)-\epsilon_t(\mu_t)\,dX\bigr)-d\Lambda+dM .
+\]
+Integrate, take means and divide by $H$.
+\end{proof}
+
+At an edge where $\epsilon$ is differentiable in $v$ and $|\epsilon|\le1$ on both sides, $\epsilon'=0$: this is smooth fit. If the state contains impact and forecast, $dp=-ap\,dt+\lambda(dQ-\hat x\,dt)$, then \eqref{fv:eq:W} is one equation for $W$ and the free edges; it restricts $\lambda$ and $\hat x$ only through the requirement that its edges are those of the belief. In the proof for finite rates one could use absolute continuity with respect to silence. Here this is not available, which is why \eqref{fv:eq:W} is required along all flows. For the linear price it holds, with
+$W=w(v-p)$ and $w$ from Lemma~\ref{la:lem:fb}.
+
+\subsection{The limit problem, and the centred problem}
+
+\begin{theorem}[uniqueness in the limit problem]\label{fv:thm:unique}
+In the class of Definition~\ref{dz:def:limit} with measures $g_t$ the limit problem has a stationary solution, and every one has $\gamma=3$, $f_t=\frac1{2L}1_{[-L,L]}$ and $g_t=\frac1{2L}(\delta_L-\delta_{-L})$, $L=\sqrt3$.
+\end{theorem}
+\begin{proof}
+Existence: this $(f,g)$ with $\gamma=3$, $U_0,\zeta_0,s_0$ and $\eta=\ell=0$ from the proof of Theorem~\ref{dz:thm:none}. Uniqueness is that theorem.
+\end{proof}
+
+This is a statement about the limit problem. It says nothing about equilibria at a fixed $u$, nor about sequences of equilibria excluded by that definition.
+
+\begin{theorem}[the centred problem is solvable]\label{fv:thm:exist}
+Let $H<\infty$, let $\mu_0$ have finite variance, and let $F_H$ be the supremum of $\sz^2\E\int_0^H\lambda\,dt-\vk\E\TV_H(X)$ over centred orders of finite variation with $\E\TV_H(X)<\infty$ and their Bayesian prices. The supremum is attained. The first term is the revenue $\E\int_0^He\,dX$ by \eqref{fv:eq:learn} whenever $\E\int_0^H|e|\,d\TV(X)<\infty$.
+\end{theorem}
+
+\emph{In plain words.} Consider only orders that the public cannot forecast, on a finite horizon, each with its correct price. Among them there is one with the largest profit after charges. In the class of orders with a finite rate this may fail, because the best orders can become more and more concentrated; here the limit is itself admitted. The proof takes better and better orders and passes to a limit, which is possible because the flow always has the law of the noise. The optimum is a candidate for an equilibrium and no more. An order that the public can forecast might still do better against its price, and the theorem does not exclude this.
+
+\begin{proof}
+Take a maximising sequence $X^n$ in this class. Since the zero order is admitted, and the first term is bounded because $\sz^2\E\int\lambda^2dt\le\Sigma H+\operatorname{Var}\mu_0$ by \eqref{fv:eq:learn}, $\E\TV(X^n)$ is bounded. The flows $Q^n$ and the noises $\sz B$ all have the law of $\sz$ times a Brownian motion, so $(\mu,Q^n,B,X^n)$ is tight in the uniform topology, as $X^n=Q^n-\sz B$. Let $(\mu,Q,B,X)$ be a limit in law. Then $Q/\sz$ is a Brownian motion, and $W$, $B$ are Brownian motions for the filtration generated by the limit, because increments independent of
+the past stay so in the limit. Total variation is lower semicontinuous, so $\E\TV(X)\le\liminf\E\TV(X^n)$. For bounded $\FQ$-predictable $H'$ one has $\E\int H'dX=\E\int H'dQ-\sz\E\int H'dB=0$, so $X$ is centred.
+
+\emph{Revenue.} The prices are functionals $\mathfrak p^n$ of a Brownian path with $d\mathfrak p^n=-a\mathfrak p^ndt+\lambda^ndQ$ and $\E\int(\lambda^n)^2dt$ bounded. Along a subsequence $\lambda^n$ converges weakly in $L^2$ of Wiener measure times $dt$, to $\lambda$ say, and $\mathfrak p^n_t$ weakly to $\mathfrak p_t$ with $d\mathfrak p=-a\mathfrak p\,dt+\lambda dQ$. For bounded continuous $\Psi$ on paths up to $t$, $\E[\mu_t\Psi(Q^n)]=\E[\mathfrak p^n_t\Psi]$ converges to both $\E[\mu_t\Psi(Q)]$
+and $\E[\mathfrak p_t\Psi]$, so $\mathfrak p_t$ is the Bayesian price of the limit. The first terms converge, $\sz^2\E\int\lambda^ndt\to\sz^2\E\int\lambda\,dt$. With the lower semicontinuity of the variation, $X$ attains $F_H$.
+\end{proof}
+
+\subsection{Fixed small rent: what is missing}\label{fv:sec:open}
+
+\begin{enumerate}[label=(F\arabic*)]
+\item \emph{Compactness on the approximate equilibria does not start.} Theorem~\ref{dx:thm:main} gives one profile for each $u$, with a gain of order $u^{3/2}\log\frac1u$. For fixed $u$ this is one $\varepsilon$, not a sequence with $\varepsilon\to0$. As $u\to0$ the limit is the limit problem, which is solved.
+\item \emph{Deviations that are not centred.} Theorem~\ref{fv:thm:exist} gives a candidate: an equilibrium that is centred must be such an optimum, up to the passage to long-run averages. No centred deviation gains against its price, because centred orders do not see the price. Deviations with a forecast do. For them one needs values $W$ satisfying \eqref{fv:eq:W} on all paths, that is, a dual solution for the centred problem whose multiplier for $\hat x=0$ is the price. We do not have it.
+\item \emph{Deviations in the limit.} Weak convergence of price functionals under Wiener measure says nothing about paths that are null for it, and singular deviations can produce such paths. So a limit of $\varepsilon$-equilibria need not be an equilibrium unless the price rules converge on all paths, for instance uniformly on compact sets of paths.
+\item \emph{A fixed point around the band.} An expansion about the uniform band is a natural first step in this class, where the layer of Section~\ref{dz:sec} is no longer needed. The edges of the belief then move with the flow, and nothing proved here gives their motion a rate; a norm for this motion is missing.
+\end{enumerate}
+
+\begin{numresult}\label{fv:num:hide}
+Floating point. Theorem~\ref{fv:thm:hide} with $\Sigma=\sz=1$, $L=\sqrt3$, discretised reflection, horizon $4$. Steps $10^{-3}$, $2.5\cdot10^{-4}$, $6.25\cdot10^{-5}$ with $200000$, $100000$, $40000$ paths. The variance of $Q_4$ divided by $4$ is $0.993$, $0.992$, $0.989$ and its kurtosis $3.01$, $2.98$, $3.00$. The correlation of neighbouring increments is $-0.0004(8)$, $-0.0017(12)$, $-0.0045(19)$. Linear regressions of $e$, $e^2$ and the next order on $43$ features of the past flow explain
+between $0.6$ and $1.2$ times the share expected from pure noise, while the trader's own variable $e^3$ explains a third of the variance of the next order. The amount traded per unit of time is $0.568$, $0.572$, $0.573$, against $1/L=0.577$.
+\end{numresult}
+\par\endgroup

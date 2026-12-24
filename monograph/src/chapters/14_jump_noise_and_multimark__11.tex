@@ -1,0 +1,123 @@
+% piece of 14_jump_noise_and_multimark
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\KL}{}\renewcommand{\KL}{\operatorname{KL}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\T}{}\renewcommand{\T}{^{\mathsf T}}
+\section{Allocation between early noisy and late accurate verification}
+
+Throughout this section $\Gamma=\Gamma^0$ and the criterion is $K$, which orders
+both leading terms of Corollary \ref{mm:cor:law} and the asymptotic budget of
+Corollary \ref{mm:cor:budget}. It therefore ranks designs for large $D_1$, against
+the single-episode splice; it is not a statement about all deviations. Write
+$S=\Gamma+R$ and $b=e^{-ag}$.
+
+\begin{proposition}[value of the second mark and of correlation]\label{mm:prop:rho}
+\begin{equation}\label{mm:eq:schur}
+ K=\frac1{S_{11}}+\frac{(bS_{11}-S_{12})^2}{S_{11}(S_{11}S_{22}-S_{12}^2)}
+ =\frac{b^2}{S_{22}}+\frac{(S_{22}-bS_{12})^2}{S_{22}(S_{11}S_{22}-S_{12}^2)} .
+\end{equation}
+The late mark adds nothing at leading order when $S_{12}=bS_{11}$, that
+is at $\rho^*=(bS_{11}-\Gamma_{12})/(\sigma_1\sigma_2)$, and the early
+mark adds nothing when $S_{12}=S_{22}/b$, at
+$\rho_{**}=(S_{22}/b-\Gamma_{12})/(\sigma_1\sigma_2)$. As a function of
+$\rho\in[-1,1]$, $K$ is quasiconvex (decreasing up to whichever of
+$\rho^*,\rho_{**}$ lies in $(-1,1)$, and monotone if neither does), so
+its maximum over $\rho\in[-1,1]$ is attained at an endpoint. Even at
+$\rho=\pm1$, $K$ stays finite when $g>0$.
+\end{proposition}
+
+\begin{proof}
+\eqref{mm:eq:schur} is the Schur-complement decomposition of $u\T S^{-1}u$. With
+$x=S_{12}$, $x_*=bS_{11}>0$ and $x_{**}=S_{22}/b>0$, one has
+$x_*x_{**}=S_{11}S_{22}$ and the derivative of
+$(x_*-x)^2/(S_{11}S_{22}-x^2)$ is
+$2x_*(x_*-x)(x-x_{**})/(S_{11}S_{22}-x^2)^2$. Since
+$\min\{x_*,x_{**}\}\le\sqrt{S_{11}S_{22}}\le\max\{x_*,x_{**}\}$, on
+$(-\sqrt{S_{11}S_{22}},\sqrt{S_{11}S_{22}})$ this derivative is
+nonpositive below $\min\{x_*,x_{**}\}$ and nonnegative above it, giving
+quasiconvexity in $\rho$. Finiteness follows from $\Gamma\succ0$.
+\end{proof}
+
+The correlation-free intuition ``perfectly correlated noise can be differenced
+away'' fails here: at $\rho=-1$ the combination
+$\sigma_2Y_1+\sigma_1Y_2$ is noise free, but it observes
+$\sigma_2\mu_{t_1}+\sigma_1\mu_{t_2}$, which the verifier still does not know.
+
+\begin{proposition}[early noisy against late accurate]\label{mm:prop:early}
+In the stationary case \eqref{mm:eq:stat}, on the same order-flow record with
+$\varrho=0$, the early mark alone has
+$K_{\mathrm e}=1/(P(g)+\sigma_1^2)$ and the late mark alone
+$K_{\mathrm l}=e^{-2ag}/(v+\sigma_2^2)$. Since $P(g)\le v$, the early mark is at
+least as informative whenever
+\[
+ g\ge\frac1{2a}\log\frac{v+\sigma_1^2}{v+\sigma_2^2};
+\]
+in particular, if $g\ge\frac1{2a}\log(1+\sigma_1^2/v)$ it beats \emph{every}
+late mark, even a noiseless one.
+\end{proposition}
+
+\begin{proof}
+Take the two one-dimensional Gaussian shifts in Theorem \ref{mm:thm:exact}.
+\end{proof}
+
+\begin{theorem}[optimal precision split, independent noise]\label{mm:thm:alloc}
+Let $\rho=0$, $\pi_i=\sigma_i^{-2}$, $\Pi=\operatorname{diag}(\pi_1,\pi_2)$, and
+maximise $K(\pi)=u\T\Pi(I+\Gamma\Pi)^{-1}u$ subject to
+$c_1\pi_1+c_2\pi_2=B$, $\pi\ge0$, where $c_i>0$ is the price of precision for
+mark $i$. Then:
+\begin{enumerate}
+\item $K$ is concave in $\pi$, and $\partial K/\partial\pi_i=y_i^2$ with
+ $y=(I+\Gamma\Pi)^{-1}u$. A split is optimal iff $y_i^2/c_i$ equals a common
+ value for the marks with $\pi_i>0$ and does not exceed it for the others.
+\item With $b_i=B/c_i$: \emph{all on the early mark} iff
+ $\bigl|b(1+b_1\Gamma_{11})-b_1\Gamma_{12}\bigr|\le\sqrt{c_2/c_1}$;
+ \emph{all on the late mark} iff
+ $\bigl|1+b_2\Gamma_{22}-b_2b\,\Gamma_{12}\bigr|\le b\sqrt{c_1/c_2}$;
+ otherwise both marks are bought, with $|y_1|/\sqrt{c_1}=|y_2|/\sqrt{c_2}$.
+\item As $B\to\infty$, $K\to u\T\Gamma^{-1}u<\infty$. If $z=\Gamma^{-1}u$ has no
+ zero entry, the optimal precisions satisfy $\pi_i\sim B|z_i|c_i^{-1/2}/
+ \sum_j|z_j|c_j^{1/2}$.
+\end{enumerate}
+\end{theorem}
+
+In words: a budget for precise marks can be best spent on the early mark
+alone, on the late mark alone, or on both, and the theorem says which.
+Precision goes where one more unit of money adds most to the evidence.
+Even an unlimited budget leaves the evidence finite, because the value
+itself moves and forgets. Noise that is correlated between the marks is
+not covered.
+
+\begin{proof}
+(1) For $\Pi\succ0$, $(\Gamma+\Pi^{-1})^{-1}$ is the parallel sum of $\Pi$ and
+$\Gamma^{-1}$, which is matrix concave in $\Pi$ \citep{andersonduffin1969}; concavity
+extends to the boundary by continuity. Differentiating,
+$\partial_iK=\bigl(e_i\T\Pi^{-1}(\Gamma+\Pi^{-1})^{-1}u\bigr)^2
+=\bigl(e_i\T(I+\Gamma\Pi)^{-1}u\bigr)^2$. The optimality condition is KKT for
+a concave maximisation on a simplex. (2) Evaluate $y$ at the two corners:
+$\Pi=\operatorname{diag}(b_1,0)$ gives $y_1=1/(1+b_1\Gamma_{11})$,
+$y_2=b-\Gamma_{12}b_1y_1$; $\Pi=\operatorname{diag}(0,b_2)$ gives
+$y_2=b/(1+b_2\Gamma_{22})$, $y_1=1-\Gamma_{12}b_2y_2$. (3) As $\Pi\to\infty$,
+$y=\Pi^{-1}z+O(\|\Pi^{-1}\|^2)$; equalise $y_i^2/c_i$.
+\end{proof}
+
+\begin{proposition}[separate bonds]
+If the mark charge is additive, $F_1(Q,Y_1)+F_2(Q,Y_2)$ with $0\le F_i\le Hz_i$,
+the necessary condition becomes $z_1\TV_1+z_2\TV_2\ge$ (the numerator of
+\eqref{mm:eq:budget}), where $\TV_i$ is for the record $(Q,Y_i)$. It is linear, so
+the smallest total $z_1+z_2$ permitted by it puts everything on the mark with
+the larger $\TV_i$; at leading order, the larger of $1/\sqrt{S_{11}}$ and
+$b/\sqrt{S_{22}}$. The necessary condition for a joint charge of the same
+total is never the more demanding one, since
+$\TV(\text{joint})\ge\max_i\TV_i$.
+\end{proposition}
+
+\begin{proof}
+Apply the mark bound to each $F_i$ separately and add; data processing gives the
+last claim.
+\end{proof}
+
+\endgroup

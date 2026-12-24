@@ -1,0 +1,90 @@
+% piece of app_complements_b
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\section{Continuous cuts: the quasi-convex case and the diffuse limit}
+\label{cb:sec:ree}
+
+Section~\ref{ha:app:ree} constructs discontinuous equilibria of a
+multi-asset noisy rational expectations economy and leaves open whether
+its two conditions for continuous cuts, $\Xi\ge0$ (necessary) and
+$K_\infty>0$ (sufficient), coincide. This section proves that they
+coincide up to the boundary case under two verifiable conditions
+(Proposition~\ref{cb:prop:qc}) and completes the low-precision analysis
+of Corollary~\ref{ha:cor:smallA} by a converse
+(Proposition~\ref{cb:prop:diffuse}). Whether $K_\infty=\min\Xi$ holds
+without the two conditions remains open. The notation is that of
+Section~\ref{ha:app:ree}: $\mathsf A$, $Q$, $w$, $\Delta b$, $d_n$,
+$H_\pm$, $\Xi$, $\mathcal K$, $K_\infty$, $\psi$ and $\Lambda$ are as
+defined there.
+
+\begin{proposition}[the quasi-convex case]\label{cb:prop:qc}
+Suppose that $\Xi$ is quasi-convex on $\R$ and that $H_+'(u)\ge0$ at
+every $u$ with $H_-'(u)<0$. Then $K_\infty=\min_{\R}\Xi$. Consequently
+a continuous-cut equilibrium exists if $\min\Xi>0$, and none exists if
+$\min\Xi<0$.
+\end{proposition}
+
+\begin{proof}
+Since $\Xi'(u)\to\pm Q/\sqrt{\mathsf A}$ as $u\to\pm\infty$, the
+continuous function $\Xi$ tends to $+\infty$ at both ends and has a
+minimiser $u^\ast$; by quasi-convexity $\Xi'\le0$ on $(-\infty,u^\ast)$
+and $\Xi'\ge0$ on $(u^\ast,\infty)$. Let $u<u^\ast$. If $H_-'(u)<0$,
+then $H_+'(u)\ge0$ and $\Xi'(u)=H_+'(u)-H_-'(u)>0$, a contradiction; so
+$H_-'(u)\ge0$ and $\max\{0,\Xi',-H_-'\}=0$ at $u$. Let $u>u^\ast$. If
+$H_-'(u)<0$, then $\Xi'(u)\ge-H_-'(u)$; so
+$\max\{0,\Xi',-H_-'\}=\Xi'$ at $u$. Hence
+$\mathcal K(u)=\Xi(u)-\int_{u^\ast}^u\Xi'=\Xi(u^\ast)$ for
+$u\ge u^\ast$, and $K_\infty=\min\Xi$. The two consequences are
+Proposition~\ref{ha:prop:contcut}(b) and~(a).
+\end{proof}
+
+\begin{proposition}[low precision]\label{cb:prop:diffuse}
+Let $c_w=\sum_{n<N}|w_n|\Delta b_n^2$. For every $\mathsf A>0$ and
+$x\in\R$,
+\begin{equation}\label{cb:eq:xilow}
+ 2\mathsf A\,\Xi\bigl(x/\sqrt{\mathsf A}\bigr)\ge2Q|x|-c_w ,
+\end{equation}
+and $2\mathsf A\,\Xi(x/\sqrt{\mathsf A})\to\Lambda(x)$ as
+$\mathsf A\to0$ with $w$ and $\Delta b$ fixed, uniformly for $x$ in
+compact sets. Hence, if $\min_{\R}\Lambda>0$, then $\min_{\R}\Xi>0$ for
+all sufficiently small $\mathsf A$; and if $\min_{\R}\Lambda<0$, no
+continuous-cut equilibrium exists for small $\mathsf A$.
+\end{proposition}
+
+\begin{proof}
+Let $\varrho$ be the hazard rate of the standard normal law and
+$\chi=-\psi'$, so that $\chi(u)=\varrho(u)+\varrho(-u)$ and
+$\psi(u-d)-\psi(u)=\int_0^d\chi(u-r)\,dr$. From $0<\varrho'<1$
+\citep{sampford1953}, $|\chi'|<1$, and $\varrho(u)>\max\{u,0\}$ gives
+$\chi(u)>|u|$. Since $\sum_nw_nd_n=Q/\sqrt{\mathsf A}$,
+\[
+ \Xi(u)=\frac{Q\chi(u)}{\sqrt{\mathsf A}}
+ +\sum_{n<N}w_n\int_0^{d_n}\bigl[\chi(u-r)-\chi(u)\bigr]dr
+ \ge\frac{Q|u|}{\sqrt{\mathsf A}}-\frac{c_w}{2\mathsf A},
+\]
+which is \eqref{cb:eq:xilow} at $u=x/\sqrt{\mathsf A}$. The expansion
+$\psi(u)=-u|u|/2+O(\log(2+|u|))$ of Corollary~\ref{ha:cor:smallA} gives
+$2\mathsf A\,[\psi((x-\Delta b_n)/\sqrt{\mathsf A})
+-\psi(x/\sqrt{\mathsf A})]=x|x|-(x-\Delta b_n)|x-\Delta b_n|
++O(\mathsf A\log(2+C/\sqrt{\mathsf A}))$ uniformly for $|x|\le C$. By
+\eqref{cb:eq:xilow}, $\Xi(x/\sqrt{\mathsf A})>0$ for
+$|x|>c_w/(2Q)$, and on the compact set $|x|\le c_w/(2Q)$ uniform
+convergence gives the first claim. The second is
+Corollary~\ref{ha:cor:smallA}.
+\end{proof}
+
+\begin{remark}\label{cb:rem:ree}
+Proposition~\ref{cb:prop:diffuse} gives $\min\Xi>0$ and not existence:
+existence follows when the two conditions of
+Proposition~\ref{cb:prop:qc} also hold. In the three-state example of
+Numerical result~\ref{ha:num:three}, evaluation on a grid of step
+$0.02$ on $[-30,30]$ at $\mathsf A=9$, $11.1$, $15$ and $25$ finds one
+sign change of $\Xi'$, from negative to positive, and no point with
+$H_-'<0$ and $H_+'<0$. These are the two conditions of
+Proposition~\ref{cb:prop:qc}, so the equality $K_\infty=\min\Xi$
+recorded there at these four values is an instance of the proposition,
+up to the numerical verification of its hypotheses.
+\end{remark}
+
+\endgroup

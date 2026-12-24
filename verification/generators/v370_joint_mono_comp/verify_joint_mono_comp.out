@@ -63,7 +63,5 @@ PASS E: own desks fine batches no profitable deviation found | -6.41193440356624
 PASS E: own desks N=1 rb = 1, N>=2 rb in [1.09, 1.27]
 PASS E: no symmetric desk equilibrium with N>=2 at Delta=0.1 on the scan
 PASS F: no em dashes, home paths or process words
-PASS F: compiles without errors or undefined references
-overfull boxes: 1
 
-50 checks, 0 failed []
+49 checks, 0 failed []

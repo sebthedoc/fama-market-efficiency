@@ -1,0 +1,81 @@
+== 1. explicit equilibrium: payoffs, Bayes, impact ratio, energy
+ok   R=3.0 u=0.0 payoff type +: 0.398527 vs 0.398942 (tol 0.021)
+ok   R=3.0 u=0.0 payoff type -: 0.399893 vs 0.398942 (tol 0.021)
+ok   R=3.0 u=0.0 surplus identity: 0.132981 vs 0.132981 (tol 1e-12)
+ok   R=3.0 u=0.0 terminal set of type +: 0.999700 vs 1.000000 (tol 0.03)
+ok   R=3.0 u=0.0 energy type +: 1.375405 vs 1.386294 (tol 0.12)
+ok   R=3.0 u=0.0 Bayes upper: 0.500000 vs 0.500000 (tol 1e-12)
+ok   R=3.0 u=0.0 centred: 1.000000 vs 1.000000 (tol 1e-12)
+ok   R=4.0 u=0.0 payoff type +: 0.794718 vs 0.797885 (tol 0.033)
+ok   R=4.0 u=0.0 payoff type -: 0.806924 vs 0.797885 (tol 0.033)
+ok   R=4.0 u=0.0 surplus identity: 0.398942 vs 0.398942 (tol 1e-12)
+ok   R=4.0 u=0.0 terminal set of type +: 0.999550 vs 1.000000 (tol 0.03)
+ok   R=4.0 u=0.0 energy type +: 1.385444 vs 1.386294 (tol 0.12)
+ok   R=4.0 u=0.0 Bayes upper: 1.000000 vs 1.000000 (tol 1e-12)
+ok   R=4.0 u=0.0 centred: 1.000000 vs 1.000000 (tol 1e-12)
+ok   R=3.0 u=0.8 payoff type +: 0.930477 vs 0.920207 (tol 0.027)
+ok   R=3.0 u=0.8 payoff type -: 0.120812 vs 0.120207 (tol 0.016)
+ok   R=3.0 u=0.8 surplus identity: 0.096564 vs 0.096564 (tol 1e-12)
+ok   R=3.0 u=0.8 terminal set of type +: 0.999500 vs 1.000000 (tol 0.03)
+ok   R=3.0 u=0.8 energy type +: 3.166716 vs 3.103703 (tol 0.15)
+ok   R=3.0 u=0.8 Bayes upper: 0.500000 vs 0.500000 (tol 1e-12)
+ok   R=3.0 u=0.8 centred: 1.000000 vs 1.000000 (tol 1e-12)
+ok   impact ratio at u=0 is pi/2: 1.570796 vs 1.570796 (tol 1e-09)
+   r(u) for u=0,1,2,3,4,5: [1.571, 2.28, 7.627, 68.635, 1768.247, 129686.903]
+ok   impact ratio by quadrature u=0.0: 1.570796 vs 1.570796 (tol 0.0079)
+ok   energy of type + by quadrature u=0.0: 1.386294 vs 1.386294 (tol 0.014)
+ok   impact ratio by quadrature u=0.8: 1.989637 vs 1.989637 (tol 0.0099)
+ok   energy of type + by quadrature u=0.8: 3.103703 vs 3.103703 (tol 0.031)
+ok   impact ratio by quadrature u=1.0: 2.279832 vs 2.279832 (tol 0.011)
+ok   energy of type + by quadrature u=1.0: 3.682043 vs 3.682043 (tol 0.037)
+ok   impact ratio by quadrature u=2.0: 7.626887 vs 7.626887 (tol 0.038)
+ok   energy of type + by quadrature u=2.0: 7.566369 vs 7.566369 (tol 0.076)
+ok   variance R=2.5: 0.289789 vs 0.289789 (tol 1e-09)
+ok     lower bound ell*vk/2: 0.250000 <= 0.289789
+ok   variance R=3.0: 0.659155 vs 0.659155 (tol 1e-09)
+ok     lower bound ell*vk/2: 0.500000 <= 0.659155
+ok   variance R=4.0: 1.636620 vs 1.636620 (tol 1e-09)
+ok     lower bound ell*vk/2: 1.000000 <= 1.636620
+part 1: failures 0
+== 2. deviations against the explicit price rule stay below the bound
+ok   pointwise bound, v=1.5: 0.398942 vs 0.398942 (tol 0.003)
+ok   pointwise bound, v=-1.5: 0.398942 vs 0.398942 (tol 0.003)
+ok   pointwise bound, v=0.0: -0.000937 vs 0.000000 (tol 0.003)
+ok   constant buy 1, v=1.5: 0.306994 <= 0.403942
+ok   constant buy 1, v=0.0: -1.190593 <= 0.005000
+ok   buy 3 sgn(v-p), v=1.5: 0.391784 <= 0.403942
+ok   buy 3 sgn(v-p), v=0.0: -2.668770 <= 0.005000
+ok   threshold vk, gain 5, v=1.5: 0.384484 <= 0.403942
+ok   threshold vk, gain 5, v=0.0: 0.000000 <= 0.005000
+ok   wait to 0.9 then buy below c, v=1.5: 0.349200 <= 0.403942
+ok   wait to 0.9 then buy below c, v=0.0: 0.000000 <= 0.005000
+ok   noisy round trip, v=1.5: -2.754682 <= 0.403942
+ok   noisy round trip, v=0.0: -2.505302 <= 0.005000
+part 2: failures 0
+== 3. waiting identity J(x^eps)=J+eps(J-J_wait), OU fundamental, linear price rule, barrier rule
+   J=1.6718  J_wait=1.5929  J_eps=1.6807  se=0.0085
+ok   identity: 1.680675 vs 1.681603 (tol 0.034)
+   level n=4.0: J_wait=1.5946 (se 0.0060)
+   level n=16.0: J_wait=1.5331 (se 0.0063)
+   level n=64.0: J_wait=1.4769 (se 0.0064)
+part 3: failures 0
+== 4. centred bounded strategy, two-point static fundamental: derivative along (L^n)x tends to J
+   n=3.0 eps=0.02: J=0.4726, quotient=0.2716 (se 0.0015), mean density 1.0000
+   n=3.0 eps=0.004: J=0.4726, quotient=0.2850 (se 0.0015), mean density 1.0000
+   n=3.0 eps=0.0008: J=0.4726, quotient=0.2878 (se 0.0015), mean density 1.0000
+   n=10.0 eps=0.02: J=0.4726, quotient=0.3614 (se 0.0014), mean density 1.0000
+   n=10.0 eps=0.004: J=0.4726, quotient=0.3929 (se 0.0013), mean density 1.0000
+   n=10.0 eps=0.0008: J=0.4726, quotient=0.3996 (se 0.0013), mean density 1.0000
+   n=100.0 eps=0.02: J=0.4726, quotient=0.3891 (se 0.0012), mean density 1.0000
+   n=100.0 eps=0.004: J=0.4726, quotient=0.4481 (se 0.0009), mean density 1.0000
+   n=100.0 eps=0.0008: J=0.4726, quotient=0.4638 (se 0.0008), mean density 1.0000
+ok   difference quotient near J: 0.463799 vs 0.472625 (tol 0.03)
+part 4: failures 0
+== 5. first-order gain of the cubic Hermite direction at the best Gaussian profile
+ok   E sgn(N)H3(N): -0.797885 vs -0.797885 (tol 1e-09)
+ok   E |N|H4(N): -0.797885 vs -0.797885 (tol 1e-09)
+   gamma=0.7986 beta=0.9705 surplus=0.4656 first-order gain per unit=0.2899
+ok   Gaussian surplus: 0.465578 vs 0.465600 (tol 0.0001)
+ok   gain is positive: 0.000000 <= 0.289871
+part 5: failures 0
+parts with failures: 0

@@ -361,6 +361,9 @@ The coefficients of \(m\) and \(m^2\) in the value function are those of
 permanent access at every date and for every schedule.
 \end{theorem}
 
+\paragraph{Remark (in words).}
+For power utility and a forecast that follows an Ornstein-Uhlenbeck process, the value of any schedule of access is that of permanent access less the sum, over the dates without access, of a deterministic flow that depends only on the buyer's own uncertainty. The reason is that averaging the informed value over that uncertainty solves the uninformed equation up to exactly this term. It covers one asset, consumption at the end and schedules fixed in advance, not access chosen as events unfold.
+
 \begin{proof}
 Backward induction over the finitely many segments. At \(T\) both
 expressions vanish, because \(f^I(T,\cdot)=0\) and \(\Lambda(T)=0\). On
@@ -401,6 +404,9 @@ access under any schedule, and \(h\) does not depend on \(\hat m_t\),
 \(\bar m\) or \(W_t\).
 \end{corollary}
 
+\paragraph{Remark (in words).}
+One more instant of access is worth half the tolerance times the buyer's forecast variance, multiplied by a factor that depends on the remaining horizon, the buyer's uncertainty and risk aversion, and not on the level of the forecast or on wealth. It is the flow of the schedule theorem over a short interval. It is the value to a buyer who will have access afterwards anyway; it is not the value of the whole subscription.
+
 \begin{proof}
 Apply Theorem~\ref{ld:thm:add} to \(\mathcal A=[t,T]\) and
 \(\mathcal A'=[t+dt,T]\) from date \(t\) on.
@@ -429,6 +435,9 @@ excess of that theorem. When \(\varkappa>0\), which is the case
 \(\rho(1-\gamma)>0\), this is the configuration in which that theorem's
 upper bound is attained.
 \end{proposition}
+
+\paragraph{Remark (in words).}
+The flow equals half the risk aversion times the variance of the informed portfolio weight, taken under the buyer's beliefs tilted by the informed value. The excess over the quadratic benchmark splits into a term from that tilt and a term from intertemporal hedging. The first is present even when the forecast is unrelated to returns. The statement is for the quadratic solution of this model and does not extend the law to other dynamics.
 
 \begin{proof}
 Proposition~\ref{ld:prop:gen} and Lemma~\ref{ld:lem:link}.
@@ -540,6 +549,9 @@ horizon.
 In every case \(h\) changes sign at most once in \(\theta\).
 \end{theorem}
 
+\paragraph{Remark (in words).}
+The excess of the value over the quadratic benchmark has the sign of one minus risk aversion times the sign of an explicit expression in the buyer's uncertainty, the correlation and the horizon, and it changes sign at most once as the horizon grows. So the law can hold at short horizons and fail at long ones. It tends to nothing for logarithmic utility. It concerns this Gaussian model and a price taker, not an equilibrium.
+
 \begin{proof}
 \((1+bC)^2-(1-uC)=C(u+2b+b^2C)\) gives \eqref{ld:eq:h}, and
 \(\sgn C=\sgn(1-\gamma)\) by Lemma~\ref{ld:lem:ko}. The function
@@ -632,7 +644,7 @@ instrumental-value hypothesis of Theorem~M holds for buyer \(u\) if and
 only if \(h_u\le0\). It is a theorem for \(\gamma_u>1\) and
 \(\rho\ge0\), and it is false at every horizon for \(\gamma_u>1\),
 \(\rho<0\) and \(4\kappa|\rho|>\sigma(1-\rho^2)\) at the stationary
-variance. For \(\gamma_u>1\) the law holds for all buyers with the
+variance, when that variance is positive. For \(\gamma_u>1\) the law holds for all buyers with the
 constant \(\tfrac12\) replaced by
 \(\tfrac12(1+|\rho|\sigma|C_\infty|)^2\) when \(\rho<0\), with
 \(C_\infty\) evaluated at \(\gamma_u\).
@@ -690,7 +702,8 @@ common to all buyers and \(\mathcal F\)-measurable. With buyer-specific
 norms the right side is
 \(\E[\sum_uw_u|\delta|^2_{N_u}\mid\mathcal F]\), which is not a product
 of tolerance and one public variance.
-\item When the three covariances are nonrandom,
+\item When the three covariances are nonrandom and \(X\) is independent of
+\(\mathcal G^u\) given \(m\),
 \(N_{\mathrm{res}}\preceq N_u\preceq N_0\) and
 \(|x|_{N_{\mathrm{res}}}\ge|x|_{N_u}\ge|x|_{N_0}\). The hypothesis of
 Theorem~M is weakest in residual units and strongest in public units.
@@ -799,13 +812,17 @@ surely, then \(V_{\mathrm{info}}\le\tau\,\psi(\lambda)\,D\), and
 \item For logarithmic buyers with \(\mathcal G^u\)-measurable active
 tolerances \(w_u=b_u\tau_u\) (as in Theorem~M) and reports that are
 coarsenings of a report with posteriors \(P_S\), under the participation
-and financing hypotheses of Theorem~M,
+and financing hypotheses of Theorem~M with the gain
+\(g^u=w_u\KL(P^u\Vert q)\),
 \[
  \E[C\mid\mathcal F]\le K(q)\,\E\Big[\sum_uw_u\chi^2(P^u\Vert q)\,\Big|\,
  \mathcal F\Big]\le K(q)\,\E\big[T^I\chi^2(P_S\Vert q)\mid\mathcal F\big].
 \]
 \end{enumerate}
 \end{theorem}
+
+\paragraph{Remark (in words).}
+For a logarithmic buyer on finitely many states, with the increment measured against public risk, the fee is at most a constant times tolerance times the mean squared increment. The smallest such constant depends only on the public probabilities, lies between the natural logarithm of two and one, and is attained in the limit by rare reports. So the constant one half fails for every prior. In units of the informed risk no constant exists.
 
 \begin{proof}
 The informed buyer holds wealth \((w-\pi)P_S(i)/q_i\) in state \(i\) and
@@ -859,10 +876,14 @@ overall supremum is \(L(q_1)\).
 \(\psi(t)=\int_0^1(1-s)/(1+s(t-1))\,ds\), which is decreasing in \(t\).
 Hence \(\KL=\sum_iq_i(\ell_i-1)^2\psi(\ell_i)\le\psi(\lambda)\chi^2\).
 
-(vi) Each buyer pays at most \(w_u(1-e^{-I_u})\le w_uK(q)D_u\) in
-expectation given \(\mathcal F\); sum, use financing, and apply the
-orthogonal projection of Corollary~\ref{ld:cor:normM} conditionally on
-\(\mathcal G^u\) using the \(\mathcal G^u\)-measurability of \(w_u\).
+(vi) Here the gain of buyer \(u\) in the sense of Theorem~M is the rise
+in expected log wealth given her report, in money units,
+\(g^u=w_u\KL(P^u\Vert q)\). By part~(i) applied to the single posterior,
+\(g^u\le w_uK(q)\chi^2(P^u\Vert q)\), and participation gives
+\(\E[p^u\mid\mathcal G^u]\le g^u\). Condition on \(\mathcal F\), sum, use
+financing, and apply the orthogonal projection of
+Corollary~\ref{ld:cor:normM} conditionally on \(\mathcal G^u\), using the
+\(\mathcal G^u\)-measurability of \(w_u\).
 \end{proof}
 
 \begin{numresult}\label{ld:num:K}
@@ -871,7 +892,7 @@ posteriors, all conditional posteriors \(q(\cdot\mid A)\) and local
 optimisation from random starting points finds no posterior with
 \(\KL/\chi^2>L(q_{\min})\). By part~(iv) of Theorem~\ref{ld:thm:log} a
 counterexample to \(K(q)=L(q_{\min})\) would have to satisfy
-\(\chi^2(P\Vert q)<q_{\min}/(1-q_{\min})\). This search is superseded:
+\(\chi^2(P\Vert q)<q_{\min}/(1-q_{\min})\). This search is no longer needed:
 \(K(q)=L(q_{\min})\) is proved for every finite state space in
 Theorem~\ref{lv:thm:K}.
 \end{numresult}

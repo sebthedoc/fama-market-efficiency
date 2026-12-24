@@ -18,6 +18,7 @@ Run: python3 -B verify_poisson_separation.py      (about 3 to 5 minutes)
 """
 
 import sys
+if not __debug__: raise SystemExit("run without -O: the tests are assert statements")
 sys.dont_write_bytecode = True
 import os
 import importlib.util

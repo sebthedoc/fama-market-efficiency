@@ -1,0 +1,4 @@
+min D 0.464  max E_A 1.000000  min E_A 5.58e-09  max E_gamma -8.97e-08  min dlng/dlngamma 0.900
+identity for 1-E_A: 4.440892098500626e-16
+identity for E_gamma: 4.440892098500626e-16
+FD errors: 5.59828169932608e-10 3.245559376807705e-11 3.9629233228311023e-10

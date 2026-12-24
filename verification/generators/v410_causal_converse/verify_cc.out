@@ -1,0 +1,54 @@
+1. one-step function: convexity, monotonicity, small-step limit (singular BB', unstable F)
+   violations 0 of 4000; least convexity gap 1.67e-05
+   ok   convex and nonincreasing on 4000 draws
+   step 0.1    phi/step 0.554483   limit 0.557576
+   step 0.01   phi/step 0.557153   limit 0.557576
+   step 0.001  phi/step 0.557532   limit 0.557576
+2. converse against periodic linear sensors (time-averaged error, no stationarity)
+   least slack in rate 0.0037, least eigenvalue of L_0(P) -1.1e-07 (both >= 0 up to the transient)
+   ok   periodic sensors obey the converse
+3. a non-Gaussian reproduction: dY = c sign(X)dt + dV, dX = -X dt + dW, grid filter
+   c=1 rate 0.414  error 0.4008  bound 1/(2V)-1 = 0.248
+   ok   rate above the bound
+   c=2 rate 1.265  error 0.2999  bound 1/(2V)-1 = 0.667
+   ok   rate above the bound
+4. Law II, diagonal example: Sigma=I, A=diag(1/4,4), rho=0, kappa=1
+   previous floor 0.447074  exact floor 0.860191  ratio 1.9240  D_c=0.25
+   residual psi-2a-kappa v: 4.4e-16;  kappa_c = 30.0
+   kappa=0: previous 0.470588 exact 2.125000
+   ok   printed 0.4471, 0.8602, 1.92
+   ok   root equation
+5. Law II, correlated example: A=diag(0.3,4), Sigma=[[1,.6],[.6,1]], rho=0.5, Qbar/sz^2=0.5
+   public-only error 1.054280, D_c 0.192523, kappa_c 52.457
+   previous floor 0.400000  exact floor 0.841638  ratio 2.1041
+   P* = [[0.719446, 0.116538], [0.116538, 0.122192]]  eig L_rho(P*) = [-5.74986861e-10  3.10948564e-01]
+   dual certificate: eta 1.9122, m 9.6362, stationarity residual 2.5e-06
+   ok   printed 0.4000, 0.8416
+   ok   dual certificate
+   one order direction C1 = [[-0.76248, -0.01421]]  Riccati residual 1.4e-09
+   ok   Riccati residual
+   capacity used E|x|^2/sz^2 = 0.420819, allowed Qbar tr P/sz^2 = 0.420819
+   filter started at 2I converges to trace 0.841638
+   ok   filter converges to the floor
+   isotropic response x = T(mu - p), same Qbar: error 0.858998
+   table: Qbar/sz^2, previous, exact
+       0  0.408885  1.054280  ratio 2.5784
+    0.25  0.404346  0.927139  ratio 2.2929
+     0.5  0.400000  0.841638  ratio 2.1041
+       1  0.391827  0.729697  ratio 1.8623
+       2  0.377236  0.604784  ratio 1.6032
+       5  0.343253  0.448095  ratio 1.3054
+      10  0.305016  0.349484  ratio 1.1458
+      20  0.258867  0.271071  ratio 1.0471
+      50  0.195097  0.195111  ratio 1.0001
+6. kappa = 0: psi_0 is constant beyond tr P_0, so only the least root is a floor (diagonal example)
+   psi_0(1.000)-2a=0.6429  psi_0(2.000)-2a=0.0333  psi_0(2.125)-2a=0.0000  psi_0(3.000)-2a=0.0000  psi_0(5.000)-2a=0.0000
+7. attaining sensor from other initial covariances (unstable A, singular BB', public record)
+   least eigenvalue of L(P) 6.52e-16; r(P) = 0.737965
+   start    0 I: distance to P 7.4e-14, rate 0.737965
+   ok   same limit from every start
+   start    1 I: distance to P 6.0e-14, rate 0.737965
+   ok   same limit from every start
+   start   30 I: distance to P 9.3e-14, rate 0.737965
+   ok   same limit from every start
+failures 0

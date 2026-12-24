@@ -1,0 +1,255 @@
+% piece of app_complements_a
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb{P}}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal{F}^Q}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\ent}{}\renewcommand{\ent}{\mathsf{h}}
+\section{Privately adapted capacity and a Gaussian fundamental}
+\label{ca:sec:ou}
+
+For the Ornstein--Uhlenbeck fundamental of Chapter~\ref{sec:cap} the
+question of Section~\ref{ca:sec:tele} is not answered in this appendix:
+no floor and no rate is proved here for unrestricted privately adapted
+strategies. Sections~\ref{gf:sec} and~\ref{cl:sec} show that the floor
+is zero and that the least variance at profit $F$ is at most of order
+$F/\sqrt{\ln(1/F)}$, improved to $F/\ln(1/F)$ in Corollary~\ref{df:cor:log}; a matching lower bound on its order is Corollary~\ref{vc:cor:sharp}, for $4ak\le\Sigma$. This section
+proves variance floors in four restricted classes
+(Theorems~\ref{ca:thm:thr}, \ref{ca:thm:leak}, \ref{ca:thm:impact}
+and~\ref{ca:thm:public}) and shows that in the last of them, in which
+the profit is earned in a publicly announced regime, the least variance
+is of exact order $F$ when $a=0$, between $2kF/c_0$ and
+$27kF/(\pi c_0)$ with $c_0=\sz\sqrt\Sigma$
+(Theorem~\ref{ca:thm:clock}). The upper constant is the frontier
+$\tfrac{27}{2}kF/F_c$ of Theorem~\ref{dy:thm:frontier} at $a\downarrow0$
+with $k$ replaced by $2k/\pi$, the replacement that
+Theorem~\ref{dy:thm:sc} finds for contingent capacity.
+
+Let $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$, $\Sigma>0$ and $W$ a
+Brownian motion independent of $B$. A profile is stationary, the rate
+$x$ is nonanticipating and adapted to the insider's information, with
+$\E x^2<\infty$, and the price is the exact Bayesian posterior mean.
+Write $c=\E[xe\mid\FQ]$, $\lambda=c/\sz^2$ and $\hat x=\E[x\mid\FQ]$. The
+innovations representation gives
+\begin{equation}\label{ca:eq:de}
+ de=-ae\,dt-\lambda(x-\hat x)\,dt+\sqrt\Sigma\,dW-\sz\lambda\,dB,
+ \qquad\Sigma=2aV+\sz^2\,\E\lambda^2 ,
+\end{equation}
+the second relation being the innovations identity of
+Chapter~\ref{sec:cap}. The net profit rate is
+$\Pi=\E[xe-\vk|x|]$, as in Section~\ref{ca:sec:tele}.
+
+\begin{lemma}[It\^o--Tanaka identity]\label{ca:lem:tanaka}
+For $\kappa_0>0$ let $g(e)=\operatorname{sign}(e)(|e|-\kappa_0)_+$.
+Assume that the local martingale
+$\int g(e)(\sqrt\Sigma\,dW-\sz\lambda\,dB)$ has mean zero and that
+$\lambda\hat x\,g(e)$ and $\lambda x\,g(e)$ are integrable. Then
+\begin{equation}\label{ca:eq:tanaka}
+ \E\bigl[\lambda(x-\hat x)g(e)\bigr]+a\,\E[e\,g(e)]
+ =\tfrac12\,\E\bigl[(\Sigma+\sz^2\lambda^2)\mathbf 1_{\{|e|>\kappa_0\}}\bigr].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function $f(e)=\tfrac12(|e|-\kappa_0)_+^2$ is continuously
+differentiable with $f'=g$, and $g$ is Lipschitz with derivative
+$\mathbf 1_{\{|e|>\kappa_0\}}$ almost everywhere. The It\^o--Tanaka
+formula applied to $f(e)$ along \eqref{ca:eq:de}, whose martingale part
+has bracket $(\Sigma+\sz^2\lambda^2)\,dt$, and stationarity of $f(e)$
+give the identity.
+\end{proof}
+
+In the three theorems that follow, the hypotheses of
+Lemma~\ref{ca:lem:tanaka} are assumed for the value of $\kappa_0$ used
+in the proof.
+
+\begin{theorem}[threshold-supported strategies]\label{ca:thm:thr}
+Assume $xe\ge0$ and $x=0$ on $\{|e|<\theta\}$ for some $\theta>0$. Let
+$s=1$ if $\hat x=0$ or $\E[g(e)\mid\FQ]=0$ at $\kappa_0=\theta/3$, and
+$s=2$ otherwise. Then
+\[
+ V\ge\frac{\theta^2}{27s^2+2a\theta^2/\Sigma}.
+\]
+If in addition $\theta\ge\vk$, then $V\ge2k/(27s^2+4ak/\Sigma)$.
+\end{theorem}
+
+\begin{proof}
+Take $\kappa_0=\theta/(3s)$. Here $\lambda\ge0$. Where $x\ne0$ one has
+$|e|\ge\theta$ and $x$ has the sign of $e$, so
+$xg(e)\ge(1-\kappa_0/\theta)xe$ and
+$\E[\lambda xg(e)]\ge(1-\kappa_0/\theta)\,\E[\lambda c]
+=(1-\kappa_0/\theta)\sz^2\E\lambda^2$. Next,
+$|\E[g(e)\mid\FQ]|\le\kappa_0$ because $|e-g(e)|\le\kappa_0$ and
+$\E[e\mid\FQ]=0$, and $|\hat x|\le c/\theta=\sz^2\lambda/\theta$ because
+$|x|\le xe/\theta$. Hence
+$|\E[\lambda\hat xg(e)]|\le(s-1)(\kappa_0/\theta)\sz^2\E\lambda^2$.
+Insert both bounds into \eqref{ca:eq:tanaka}, drop the nonnegative drift
+term, bound the right side by
+$\tfrac12\Sigma\,\Pp(|e|>\kappa_0)+\tfrac12\sz^2\E\lambda^2$ and use
+$\sz^2\E\lambda^2=\Sigma-2aV$:
+\[
+ \Pp(|e|>\kappa_0)\ge\Bigl(1-\frac{2s\kappa_0}{\theta}\Bigr)
+ \Bigl(1-\frac{2aV}{\Sigma}\Bigr)=\frac13\Bigl(1-\frac{2aV}{\Sigma}\Bigr).
+\]
+Then $V\ge\kappa_0^2\,\Pp(|e|>\kappa_0)$ gives the first bound, which
+increases in $\theta$; put $\theta^2=2k$ for the second.
+\end{proof}
+
+\begin{remark}\label{ca:rem:thr}
+The hypothesis $\theta\ge\vk$ cannot be replaced by profitability. A
+strategy with a threshold below $\vk$ loses on small errors and may
+still earn a positive profit from large ones, so a positive profit does
+not imply $\theta\ge\vk$.
+\end{remark}
+
+\begin{theorem}[leakage below the threshold]\label{ca:thm:leak}
+Assume $xe\ge0$, $\E\lambda^2>0$, and $\hat x=0$ or
+$\E[g(e)\mid\FQ]=0$. For $\theta>0$ put
+$\varrho=\E[\lambda xe\mathbf 1_{\{|e|<\theta\}}]/(\sz^2\E\lambda^2)$, the
+share of the information flow generated below the threshold. If
+$\varrho<1/2$, then
+\[
+ V\ge\frac{\theta^2(1-2\varrho)^3}
+ {27(1-\varrho)^2+2a\theta^2(1-2\varrho)^3/\Sigma}.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $xg(e)\ge0$ everywhere,
+$\E[\lambda xg(e)]\ge(1-\kappa_0/\theta)\,
+\E[\lambda xe\mathbf 1_{\{|e|\ge\theta\}}]
+=(1-\kappa_0/\theta)(1-\varrho)\sz^2\E\lambda^2$, and as before
+$\Pp(|e|>\kappa_0)\ge[1-2\varrho-2(1-\varrho)\kappa_0/\theta]
+(1-2aV/\Sigma)$. Take $\kappa_0=u\theta$ with
+$u=(1-2\varrho)/(3(1-\varrho))$, which maximises
+$u^2[1-2\varrho-2(1-\varrho)u]$, and use
+$V\ge\kappa_0^2\,\Pp(|e|>\kappa_0)$.
+\end{proof}
+
+\begin{theorem}[bounded price impact]\label{ca:thm:impact}
+Assume $xe\ge0$, $\hat x=0$ or $\E[g(e)\mid\FQ]=0$ at $\kappa_0=\vk$,
+$\underline\lambda\le\lambda\le\bar\lambda$ with
+$\underline\lambda\ge0$, and $\Pi\ge F$. Then
+\[
+ V\ge\frac{4k\,\underline\lambda}{\Sigma+\sz^2\bar\lambda^2}\,F .
+\]
+\end{theorem}
+
+\begin{proof}
+At $\kappa_0=\vk$ one has $xg(e)\ge xe-\vk|x|$ and $xg(e)\ge0$, so
+\eqref{ca:eq:tanaka} gives
+$\underline\lambda F\le\E[\lambda xg(e)]
+\le\tfrac12(\Sigma+\sz^2\bar\lambda^2)\,\Pp(|e|>\vk)$. Use
+$V\ge\vk^2\,\Pp(|e|>\vk)$.
+\end{proof}
+
+\subsection{Publicly announced harvest regimes}
+
+A \emph{public harvest regime} of a profile is an $\FQ$-adapted process
+$\eta$ with values in $\{0,1\}$, jointly stationary with the profile,
+with $p_\eta=\Pp(\eta=1)>0$, such that the regime alone earns at least
+$F>0$:
+\[
+ \E\bigl[(xe-\vk|x|)\mathbf 1_{\{\eta=1\}}\bigr]\ge F .
+\]
+Put $V_\eta=\E[e^2\mid\eta=1]$.
+
+\begin{theorem}[floors with a public harvest regime]\label{ca:thm:public}
+Let a profile have a public harvest regime with $V_\eta\ge\vk^2=2k$.
+\begin{enumerate}
+\item[(1)] $2aV^2-\Sigma V+2kF^2/\sz^2\le0$.
+\item[(2)] If $\E[c^2\mid\eta=1]\le\sz^2(\Sigma-2aV_\eta)$ and
+ $\Sigma>4ak$, then $V\ge2kF/(\sz\sqrt{\Sigma-4ak})$.
+\item[(3)] If $a=0$ and $\E[c^2\mid\eta=1]\le\sz^2\Sigma$, then
+ $V\ge2kF/(\sz\sqrt\Sigma)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\eta$ is public, $F\le\E[xe\mathbf 1_{\{\eta=1\}}]
+=\E[c\,\mathbf 1_{\{\eta=1\}}]$, and $V\ge p_\eta V_\eta\ge2kp_\eta$. For (1),
+$\E[c\,\mathbf 1_{\{\eta=1\}}]\le\sqrt{p_\eta}\,(\E c^2)^{1/2}
+=\sqrt{p_\eta}\,\sz\sqrt{\Sigma-2aV}$ by \eqref{ca:eq:de}, so
+$F^2\le(V/2k)\sz^2(\Sigma-2aV)$. For (2),
+$F\le p_\eta\,\sz\sqrt{\Sigma-2aV_\eta}$, which forces $\Sigma>2aV_\eta$,
+and
+$V\ge p_\eta V_\eta\ge(F/\sz)\,V_\eta/\sqrt{\Sigma-2aV_\eta}$; the right
+side increases in $V_\eta\ge2k$. Part (3) is part (2) at $a=0$.
+\end{proof}
+
+\begin{theorem}[the linear rate is attained]\label{ca:thm:clock}
+Let $a=0$ and $c_0=\sz\sqrt\Sigma$. For every sufficiently small $F>0$
+there is a periodic profile with rates $x_t=\beta_te_t$ and a
+deterministic clock, stationary after a uniform random phase that is
+public, which has a public harvest regime satisfying the hypotheses of
+Theorem~\ref{ca:thm:public}(3), and for which
+\[
+ \Pi\ge F,\qquad V\le\frac{27k}{\pi c_0}\,F+O(F^2).
+\]
+Hence the infimum of $V$ over the profiles with $a=0$ that have a public
+harvest regime with $V_\eta\ge2k$ and
+$\E[c^2\mid\eta=1]\le\sz^2\Sigma$ satisfies
+\[
+ \frac{2k}{c_0}\,F\ \le\ \inf V\ \le\ \frac{27k}{\pi c_0}\,F+O(F^2).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $x_t=\beta_te_t$ with $\beta$ a deterministic function of the clock.
+The phase is public, so given $\FQ_t$ the error is Gaussian with a
+deterministic variance $v$ solving $\dot v=\Sigma-\beta^2v^2/\sz^2$, the
+price is the exact posterior mean, $c=\beta v$, and the net profit rate
+at clock time $t$ is $\beta v-\vk\beta\sqrt{2v/\pi}$. Put
+\[
+ v_2=\frac{9k}{\pi},\qquad\varepsilon=F,\qquad h=F^{10}.
+\]
+
+\emph{Harvest.} Hold $v=v_2$ with $\beta=c_0/v_2$ for a duration $1/F$.
+Since $\vk\sqrt{2/(\pi v_2)}=2/3$, the net profit rate is $c_0/3$.
+Further $v_2\ge2k$ and $c^2=c_0^2=\sz^2\Sigma$, so the regime
+$\eta=\mathbf 1_{\{\text{harvest}\}}$, a function of the public clock,
+satisfies the hypotheses of Theorem~\ref{ca:thm:public}(3).
+
+\emph{Pulse.} Use $\beta=\sz/(\varepsilon\sqrt h)$ until $v=\varepsilon^2$.
+While $v\ge\varepsilon^2$ one has $v^2/(\varepsilon^2h)\ge2\Sigma$, because
+$h\le\varepsilon^2/(2\Sigma)$ for small $F$, so
+$\dot v\le-v^2/(2\varepsilon^2h)$. From any starting value this gives
+$v_t\le2\varepsilon^2h/t$, so the pulse lasts at most $2h$ and its capacity
+cost $\int\vk\beta\sqrt{2v/\pi}\,dt$ is at most
+$4\sqrt{2/\pi}\,\vk\sz\sqrt h$. Its gross profit $\beta v$ is
+nonnegative.
+
+\emph{Period.} One period consists of the harvest, one pulse, then $n$
+repetitions of a silent interval ($\beta=0$, $v$ rising from
+$\varepsilon^2$ to $2\varepsilon^2$ in time $\varepsilon^2/\Sigma$) followed by
+a pulse, then a silent ramp from $\varepsilon^2$ to $v_2$ of duration
+$(v_2-\varepsilon^2)/\Sigma$. Choose $n$ so that the share of the harvest
+in the period is $p_2=(3F/c_0)(1+F)$ up to a relative error $O(F^4)$,
+which is the effect of changing $n$ by one. The period is of order
+$F^{-2}$ and $n$ of order $F^{-4}$. The pulse cost per unit time is
+$O(F^3)$, so $\Pi\ge p_2c_0/3-O(F^3)\ge F$ for small $F$, and the harvest
+alone earns $p_2c_0/3\ge F$. The variance is $p_2v_2$ from the harvest,
+at most $2\varepsilon^2$ from the repetitions and $O(F^2)$ from the ramp
+and the pulses. The lower bound is Theorem~\ref{ca:thm:public}(3).
+\end{proof}
+
+\begin{remark}[what is not proved]\label{ca:rem:ouopen}
+The public measurability of the harvest regime is essential in
+Theorem~\ref{ca:thm:public}: the first line of its proof fails for a
+regime that depends on private information, for instance on a private
+hitting time of the pricing error. For such regimes, and for
+unrestricted privately adapted strategies with an Ornstein--Uhlenbeck
+fundamental, no floor and no rate is proved in this appendix.
+Theorem~\ref{ca:thm:tele}
+shows that for a two-state fundamental the rate is of order
+$F^2/\ln(1/F)$ and not of order $F$. For the Ornstein--Uhlenbeck
+fundamental (including $a=0$) a regime that depends on private
+randomisation gives a variance of order at most $F/\sqrt{\ln(1/F)}$ in
+the mirror decoy (Corollary~\ref{cl:cor:o2}) and $F/\ln(1/F)$ in the push
+decoy (Corollary~\ref{df:cor:log}), so a linear bound of the form of
+Theorem~\ref{ca:thm:public} cannot hold without public measurability.
+\end{remark}
+
+\endgroup

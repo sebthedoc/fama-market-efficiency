@@ -1,0 +1,419 @@
+% Part 4: results used from other parts. Generated from the chapter files; do not edit by hand. No labels: every number is that of the home part.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\vcG}{}\renewcommand{\vcG}{\mathcal G}
+\providecommand{\ent}{}\renewcommand{\ent}{\mathsf h}
+
+\section*{Results used from other parts}
+
+Each result keeps the number that it has in its home part. Law~IV has headings instead of numbers; they are kept as well. All are printed with their hypotheses and proved in the part that is named. One proof is printed too, that of Theorem~CAP, because the proof of Theorem~\ref{la:thm:univ} uses its first display.
+
+\subsection*{Law IV: capacity that is committed and constant}
+
+Home: Chapter~\ref{sec:cap} (Part~1), whose first four sections this is. In this part ``Law~IV'' and ``Chapter~\ref{sec:cap}'' refer to the statements below, and ``the standing regime'' is $\Sigma>4ak$, that is $2k<V_0$ if $a>0$. Here $W$ is the noise and $M$ the news, capacity is $T_i$ (written $K$ in Chapter~\ref{ch:dynamic-capacity} and in Section~\ref{la:sec:od}), and $E$ is the expectation.
+
+\paragraph{Definition (market and technology).}
+The fundamental $\mu$ and cumulative public order flow $Q$ satisfy
+\[
+ d\mu_t=-a\mu_t\,dt+dM_t,\qquad
+ dQ_t=x_t\,dt+\sigma_z\,dW_t,\qquad x_t=\sum_{i=1}^N x_{i,t}.
+\]
+Here $a\ge0$, $\sigma_z>0$, $Q_0=0$, and $M$ is a square-integrable
+martingale with predictable bracket $\Sigma t$, $\Sigma>0$.
+The Brownian motion $W$ is independent of $(\mu_0,M)$.
+Write $\mathcal Q_t$ for the augmented observation filtration and set
+\[
+ p_t=E[\mu_t\mid\mathcal Q_t],\quad e_t=\mu_t-p_t,\quad
+ v_t=E[e_t^2\mid\mathcal Q_t],\quad c_t=E[x_te_t\mid\mathcal Q_t].
+\]
+Insider $i$ rents constant capacity $T_i>0$ at rate $kT_i$, $k>0$,
+and pays $x_{i,t}^2/(2T_i)$ for execution. Let $T=\sum_iT_i$.
+The fixed participation charge is $f\ge0$ per insider per unit time,
+so the aggregate charge is $F=Nf$. Inactivity costs zero.
+
+\paragraph{Assumption (information and averaging).}
+The initial second moment is finite. Rates are progressive and locally
+square integrable in time and expectation in a filtration preserving
+the driving martingales. Assume the innovations representation for the
+conditional mean. For $\langle Z\rangle_H=H^{-1}E\int_0^H Z_t\,dt$ put
+\[
+ V_H=\langle e^2\rangle_H,\quad m_H=\langle xe\rangle_H,\quad
+ \Pi_H=m_H-\sum_i\frac{\langle x_i^2\rangle_H}{2T_i}-kT .
+\]
+Denote finite limits by $V,m,\Pi$. Solvency means $\Pi\ge F$.
+Assume $E[e_H^2]/H\to0$ when $a=0$. For $a>0$ this follows from
+$E[e_H^2]\le E[\mu_H^2]\le\max\{E[\mu_0^2],\Sigma/(2a)\}$.
+
+\paragraph{Theorem CAP (rented-capacity envelope).}
+Write $A(V)=\Sigma-2aV$, $c(V)=\sigma_z\sqrt{A(V)}$ and
+$V_0=\Sigma/(2a)$ for $a>0$, with $V_0=\infty$ for $a=0$.
+Every solvent active profile with constant capacities for which the
+limits $V,m,\Pi$ exist satisfies
+\[
+ 2k\le V<V_0,\qquad
+ F\le\Pi\le\Phi(V):=c(V)\left(1-\sqrt{2k/V}\right).
+\]
+The bound holds without Gaussianity. In the Gaussian market with
+informed observation of $\mu$, every finite variance in this interval
+admits a profile earning $\Phi(V)$.
+
+\paragraph{Remark (in words).}
+Trading revenue has a ceiling that depends only on how wrong the price
+is left. A Bayesian price removes error at a bounded rate, and what
+informed traders earn is the error they are paid to remove, so revenue is
+at most $c(V)$, whatever the strategies are. Capacity and execution take at least the share
+$\sqrt{2k/V}$ of this revenue, and the share grows as the error falls. A
+very accurate price therefore cannot pay for the capacity that would keep it
+accurate, and a very wrong one leaves almost no revenue. What is left for fixed charges is largest in between.
+The theorem compares long-run averages for constant
+capacities. It does not say which solvent error a market selects, and it
+does not say that $2k$ is a floor under other contracts.
+
+\paragraph{Proof.}
+With $\widehat x_t=E[x_t\mid\mathcal Q_t]$, the innovations theorem gives
+$dI_t=(dQ_t-\widehat x_t\,dt)/\sigma_z$ and
+$dp_t=-ap_t\,dt+(c_t/\sigma_z)\,dI_t$.
+Subtract the second-moment equation for $p$ from that for $\mu$.
+Orthogonality of $e_t$ to $p_t$ yields
+\[
+ \langle c^2\rangle_H=\sigma_z^2
+ \left(A(V_H)+\frac{E[e_0^2]-E[e_H^2]}{H}\right),\qquad
+ m_H=\langle c\rangle_H\le\sqrt{\langle c^2\rangle_H}.
+\]
+For $V_H>0$ the exact cost decomposition is
+\[
+ \sum_i\frac{\langle x_i^2\rangle_H}{2T_i}
+ =\frac{m_H^2}{2TV_H}
+ +\sum_i\frac{1}{2T_i}
+ \left\langle\left(x_i-\frac{T_i m_H}{TV_H}e\right)^2\right\rangle_H .
+\]
+Solvency forces $m\ge kT>0$, hence $V>0$: by Cauchy--Schwarz
+across insiders,
+$\langle x^2\rangle_H/(2T)\le\sum_i\langle x_i^2\rangle_H/(2T_i)
+=m_H-kT-\Pi_H$, so the average execution cost is bounded along a solvent
+profile, and $m_H^2\le\langle x^2\rangle_HV_H$. Thus $0<m\le c(V)$ and
+\[
+ \Pi\le m-\frac{m^2}{2TV}-kT
+ \le m(1-\sqrt{2k/V}).
+\]
+The second inequality minimizes the sum of rent and execution cost.
+Its right side must be nonnegative, giving the claim.
+For attainment choose
+\[
+ b=c(V)/V,\qquad T^*(V)=c(V)/\sqrt{2kV},\qquad
+ x_i=(T_i/T^*(V))b e,\qquad \sum_iT_i=T^*(V).
+\]
+The Gaussian filtering equation $\dot v=\Sigma-2av-b^2v^2/\sigma_z^2$
+has stable root $V$. Both cost inequalities bind there.
+\hfill$\square$
+
+\paragraph{Definition (fixed-cost threshold).}
+Suppose $\Sigma>4ak$ and $a>0$. Define the competitive limit
+$V_\infty=2k$, the peak variance $V_1$ and the maximal sustainable
+aggregate fixed charge $F_c$ by
+\[
+ V_1=(V_0^2V_\infty)^{1/3},\qquad
+ F_c=\Phi(V_1)=\sigma_z\sqrt{\Sigma}\,(1-V_1/V_0)^{3/2}.
+\]
+For $0\le F\le F_c$ let $v^*(F)$ be the smallest solution of
+$\Phi(V)=F$ on $[2k,V_0]$, using the continuous endpoint value.
+
+\paragraph{Theorem (active set and collapse).}
+Let $a>0$ and $\Sigma>4ak$. In the Gaussian market the solvent active variances at zero charge are
+$[2k,V_0)$. For $0<F<F_c$ they form the closed interval
+$[V_-(F),V_+(F)]$ between the two roots, with $V_-=v^*$.
+At $F_c$ only $V_1$ remains active and ties inactivity.
+For $F>F_c$ only inactivity is solvent. Selecting activity at equality
+gives a jump of $V_0-V_1$ in the minimum solvent variance as $F$ crosses
+$F_c$, where $V_0=\Sigma/(2a)$ is the stationary variance of $\mu$, that
+is, the pricing error under inactivity.
+
+\paragraph{Remark (boundary regimes).}
+If $\Sigma\le4ak$ the active interval is empty. For $a=0$ the threshold
+$F_c=\sigma_z\sqrt{\Sigma}$ is an unattained supremum. Inverting the
+increasing envelope gives $v^*(F)=2k/(1-F/F_c)^2$ for $0\le F<F_c$.
+Every finite $V\ge v^*(F)$ is feasible in the Gaussian market.
+No finite variance covers $F\ge F_c$.
+
+\paragraph{Assumption (linear game).}
+In the Gaussian market, insiders simultaneously choose constant,
+privately committed capacities and stationary linear rates $x_i=b_i e$.
+Each maximizes average profit holding rivals' feedback rules and the
+price rule $dp=-ap\,dt+\lambda\,dQ$ fixed. The market maker prices
+competitively on the equilibrium path. Entry costs are sunk for incumbents.
+
+\paragraph{Theorem (competition and entry).}
+For $\Sigma>4ak$, the unique positive stable linear equilibrium for
+$N\ge1$ ($N\ge2$ if $a=0$) is symmetric. Define $q(V)=A(V)/V$.
+Its variance $V_N$ solves
+\[
+ \sqrt{V_N/(2k)}-1=\frac{q(V_N)}{2[Na+(N-1)q(V_N)]}.
+\]
+At $V=V_N$, $b_i=c(V)/(NV)$, $\lambda=c(V)/\sigma_z^2$,
+$T_i=b_i\sqrt{V/(2k)}$ and operating profit per insider is
+$\pi_N=\Phi(V_N)/N$. Moreover $V_N\downarrow2k$.
+
+\paragraph{Corollary (entry staircase).}
+For $a>0$ the monopoly equation gives $V_1^3=2kV_0^2$ and $\pi_1=F_c$.
+Since $\Phi$ increases up to $V_1$, the $\pi_N$ decrease strictly to zero.
+With entry at indifference, $\pi_{N+1}<f\le\pi_N$ selects $N$ and
+$V_N\ge v^*(Nf)$, with equality precisely at $f=\pi_N$.
+For $a=0$, substitution gives
+\[
+ V_N=2k\left(1+\frac1{2N-2}\right)^2,\qquad
+ \pi_N=\frac{\sigma_z\sqrt{\Sigma}}{N(2N-1)}\quad(N\ge2).
+\]
+The largest stationary entry charge is then $\pi_2=F_c/6$.
+
+In the staircase $V_1$ is $V_N$ at $N=1$. For $a>0$ it is the peak variance defined before.
+
+\subsection*{Law IV: a cap on capacity that varies in time}
+
+Home: Section~\ref{sec:cap-continuum} (Part~1). It is used in Section~\ref{mod:fr2}, which proves the concavification below for all parameters, and in Section~\ref{ca:sec:ceil}. The home part proves the existence of the storage function $G_B$ with computer assistance at the benchmark; Theorem~\ref{fr2:T:sharp} of this part proves it without a computer. The bounds are for deterministic schedules in the Gaussian linear class.
+
+\paragraph{Definition (two optimizations).}
+Allow the capacity to vary in $[0,B]$. At variance $V>0$ and information
+rate $y\ge0$, define
+\[
+ g_V(y)=\sup_{0<T\le B}
+ \left\{\sigma_z\sqrt y-kT-\frac{\sigma_z^2 y}{2TV}\right\},
+ \qquad h_V=\operatorname{conc}_y g_V ,
+\]
+where $\operatorname{conc}$ denotes the least concave majorant.
+Zero capacity is available at $y=0$. On $A(V)>0$ set $\mathsf H_B(V)=h_V(A(V))$.
+The two concavifications, in $y$ and subsequently in $V$, allow
+different information rates at a given variance and different variances
+at a given mean, respectively.
+
+\paragraph{Lemma (rate envelope).}
+Put $r=2k$, $y_0=rVB^2/\sigma_z^2$, $y_c=r^2B^2/\sigma_z^2$ and
+$g_0=\sigma_z^2/(2rB)$. Then
+\[
+ g_V(y)=
+ \begin{cases}
+ \sigma_z\sqrt y(1-\sqrt{r/V}),&y\le y_0,\\
+ \sigma_z\sqrt y-kB-\sigma_z^2y/(2BV),&y>y_0 .
+ \end{cases}
+\]
+For $V\ge r$, $h_V=g_V$. For $V<r$, replace $g_V$ on $[0,y_c]$
+by $g_0(1-r/V)y$.
+
+\paragraph{Assumption (benchmark).}
+Take $\sigma_z=\Sigma=1$, $a=1/4$, $k=1/10$ and
+$4.7434165\le B\le9$. Write $\eta=1/B$. On the branches containing
+the two contact points define
+\[
+ \mathsf H_l(V)=g_0(1-r/V)A(V),\qquad \mathsf H_i(V)=\Phi(V).
+\]
+Let $L_B(V)=d_B+\ell_B V$ be their common tangent at $u_B<r<w_B$,
+so $\mathsf H_l'(u_B)=\mathsf H_i'(w_B)=\ell_B$ and
+$\mathsf H_l(u_B)-\ell_Bu_B=\mathsf H_i(w_B)-\ell_Bw_B=d_B$.
+Here $A(u_B)\le y_c$ and $A(w_B)\le y_0(w_B)$.
+For $r\le V<2$ define
+\[
+ q_i(V)=\frac{1-\sqrt{r/V}}{2\sqrt{A(V)}},\qquad
+ \gamma(V,B)=q_i(V)+\frac{\eta}{2V}.
+\]
+
+\paragraph{Theorem (two-dimensional continuum).}
+At the benchmark parameters, and for every $B$ in the benchmark
+interval, there is an increasing concave
+$C^1$ function $G_B$ on $(0,\infty)$ such that, for every $V>0$,
+\[
+ R_B(V):=\sup_{y\ge0}\{g_V(y)+
+ (G_B'(V)-\eta/(2V))(A(V)-y)\}\le L_B(V).
+\]
+Equality holds at $u_B,w_B$. Consequently $L_B$ coincides with
+$\operatorname{conc}_V \mathsf H_B$ on $[u_B,w_B]$. The existence of $G_B$ is asserted here at these parameter values only, and
+the proof given with it is computer-assisted. Theorem~\ref{fr2:T:sharp} (Part~4)
+proves it without a computer, for all $\theta=4ak/\Sigma\in[0,1)$ and every
+kinked cap up to $\beta^\dagger(\theta)$. The consequence $\mathsf H_B\le L_B$, with $L_B$
+equal to $\operatorname{conc}_V\mathsf H_B$ on $[u_B,w_B]$, holds for all
+$(\sigma_z,\Sigma,a,k)$ with $\Sigma>4ak$ and every $B>c(2k)/(2k)$ by
+an analytic argument (Theorem~\ref{fr2:T:conc}); the benchmark lower
+limit is this threshold, $\sqrt{22.5}$, rounded up. The problem depends on the
+parameters only through $\theta=4ak/\Sigma$ and
+$\beta=2kB/(\sigma_z\sqrt\Sigma)$, so with entropy coefficient
+$\sigma_z^2/B$ the theorem holds for every market with $\theta=1/10$
+and $0.9486833\le\beta\le1.8$ (Proposition~\ref{fr2:P:scale}).
+
+\paragraph{Remark (scope of the bound).}
+For $\dot V=A(V)-y$, integrating the inequality with storage
+$G_B(V)-(\eta/2)\log V$ bounds average surplus by $L_B$ at the
+average variance up to a vanishing boundary term for bounded storage.
+For this deterministic statement no concave storage function is
+needed, and it holds for every cap and all parameters with the bound
+$\operatorname{conc}_V\mathsf H_B$ at the average variance
+(Corollary~\ref{fr2:C:det}).
+For a stochastic posterior the corresponding entropy storage
+$G_B(V)-\eta h$, with $h$ the posterior differential entropy, requires
+a generator inequality and boundary control. The scalar bound alone
+does not establish these hypotheses for arbitrary filters.
+
+\subsection*{The information bound}
+
+Home: Section~\ref{ca:sec:ent} (Part~1). It is the bound behind Theorem~\ref{pq:thm:ceiling}, Propositions~\ref{pq:prop:strict} and~\ref{pq:prop:N} and Proposition~\ref{tp:prop:volume}, always with $\rho=0$, that is, when the public sees the order flow alone. Definition~\ref{pq:def:market} takes the meaning of ``nonanticipating'' from the assumption.
+
+\emph{Setting.} The order flow is $dQ=x\,dt+\sz\,dB$. Let $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$, $\Sigma>0$ and
+$\E\mu_0^2<\infty$. There is a public record
+$dD=\sqrt\rho\,\mu\,dt+dB^D$ with $\rho\ge0$. Put
+\[
+ Y=(Q/\sz,\,D),\qquad\xi=(x/\sz,\,\sqrt\rho\,\mu),\qquad
+ dY=\xi\,dt+d\tilde B,
+\]
+$\mathcal G_t=\sigma(Y_s,s\le t)$ and $v_t=\Var(\mu_t\mid\mathcal G_t)$.
+Let $\mathcal L_t$ be the $\sigma$-field generated by the paths of
+$\mu$, of $W$ and of any private signal up to time $t$, and
+$\mathcal L=\mathcal L_H$ for a horizon $H>0$.
+
+{\renewcommand{\thetheorem}{\ref{ca:ass:two}}\def\theHtheorem{importedfour.ca:ass:two}%
+\begin{assumption}[causal feedback]
+\begin{enumerate}
+\item[(i)] $\xi_t$ is a measurable function of
+ $(\mathcal L_t,Y_{[0,t]})$, jointly measurable in time.
+\item[(ii)] $(W,\tilde B)$ is a Brownian motion for the filtration
+ generated by $(\mathcal L_t,Y_{[0,t]})$.
+\item[(iii)] $\tilde B$ is a Brownian motion for the filtration generated
+ by $(\mathcal L,Y_{[0,t]})$.
+\item[(iv)] $\E\int_0^H|\xi_t|^2\,dt<\infty$.
+\end{enumerate}
+\end{assumption}}\addtocounter{theorem}{-1}
+
+
+Condition (iii) says that the observation noise is independent of the
+whole private record. It does not exclude a strategy that transmits
+future shocks of the fundamental; condition (ii) does. A private signal
+that reveals the fundamental with a lead satisfies (i), (iii) and (iv)
+and violates (ii), and the conclusion below can then fail, because the
+public error can be a smoothing error and not a filtering error.
+
+{\renewcommand{\thetheorem}{\ref{ca:thm:ent}}\def\theHtheorem{importedfour.ca:thm:ent}%
+\begin{theorem}[finite-horizon floor]
+Let Assumption~\ref{ca:ass:two} hold on $[0,H]$, and put
+$\bar V_H=H^{-1}\int_0^H\E v_t\,dt$, $\tilde x=x-\E[x\mid\mathcal G]$ and
+$V_{\rm in}=\Var\mu_0$. Then for every $\varepsilon>0$
+\begin{equation*}\tag*{(\ref{ca:eq:ent})}
+ \frac1{\sz^2H}\int_0^H\E\tilde x_t^2\,dt+\rho\bar V_H
+ \ \ge\ \frac{\Sigma-2a\bar V_H}{\bar V_H+\varepsilon}
+ -\frac1H\ln\Bigl(1+\frac{V_{\rm in}+\Sigma H}{\varepsilon}\Bigr).
+\end{equation*}
+Consequently, if the assumption holds on every horizon, then along
+horizons with $\bar V_H\to V<\infty$
+\[
+ \liminf_{H\to\infty}\frac1H\int_0^H\E\tilde x_t^2\,dt
+ \ \ge\ \sz^2\,\frac{\Sigma-2aV-\rho V^2}{V},
+\]
+where the right side is read as $+\infty$ if $V=0$.
+\end{theorem}}\addtocounter{theorem}{-1}
+
+
+\subsection*{The least error at a given surplus}
+
+Home: Section~\ref{vc:sec} (Part~5). It is the lower bound that belongs to Corollary~\ref{df:cor:log} of this part. No proof of this part uses it.
+
+\emph{Setting.} The trader's information is a filtration $\vcG$ in which $W$ and $B$ are independent Brownian motions and to which $\mu$ and $Q$ are adapted. Further, $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$, $\Sigma>0$,
+$\E\mu_0^2<\infty$; $dQ=x\,dt+\sz\,dB$ with a $\vcG$-progressive rate $x$,
+$\E\int_0^Hx^2dt<\infty$; $p=\E[\mu\mid\FQ]$, $e=\mu-p$, $y=x-\hat x$,
+$dI=dB+\sz^{-1}y\,dt$, $\cz=\sz\sqrt\Sigma$, $\vk=\sqrt{2k}$. Private
+randomisation is allowed. The initial public information $\FQ_0$ may be any sub-$\sigma$-field of $\vcG_0$, for example the
+past flow of a stationary profile: the proofs use only that $I$ is an $\FQ$-Brownian motion. We assume $4ak\le\Sigma$, which is the standing
+regime $2k\le V_0$ if $a>0$ and no condition if $a=0$. For a horizon $H$
+put
+\[
+ V_H=\frac1H\,\E\int_0^He_t^2\,dt,\qquad
+ \Pi_H=\frac1H\,\E\int_0^H(x_te_t-\vk|x_t|)\,dt .
+\]
+
+A \emph{profile} is such an $x$ with its price. In the second and third statements $V=\liminf_HV_H$ and $\Pi=\liminf_H\Pi_H$.
+
+{\renewcommand{\thetheorem}{\ref{vc:thm:rate}}\def\theHtheorem{importedfour.vc:thm:rate}%
+\begin{theorem}[rate for all profiles]
+Let $4ak\le\Sigma$. There is a universal constant $C$ such that every
+profile satisfies the following.
+\begin{enumerate}[label=(\roman*)]
+\item If $V_H=0$ then $\Pi_H\le0$. If $V_H>0$, then for every $L\ge\ln(\mathrm e+k/V_H)$, with $v_0=\E e_0^2$,
+\[
+ H\,\Pi_H\ \le\ \sz\Bigl(\frac{k\,(v_0+k)}{512\,\Sigma L}\Bigr)^{1/2}+C\,\frac{\cz}k\,L\,H\,V_H .
+\]
+\item With $V=\liminf_HV_H$ and $\Pi=\liminf_H\Pi_H$, in particular for
+every stationary profile,
+\[
+ \Pi\ \le\ C\,\frac{\cz}k\,V\ln\Bigl(\mathrm e+\frac kV\Bigr),
+\]
+and $\Pi\le0$ if $V=0$.
+\end{enumerate}
+\end{theorem}}\addtocounter{theorem}{-1}
+
+
+{\renewcommand{\thetheorem}{\ref{vc:cor:sharp}}\def\theHtheorem{importedfour.vc:cor:sharp}%
+\begin{corollary}[the order $F/\ln(1/F)$ is exact]
+There is a universal $c>0$ such that every profile with $\Pi>0$ satisfies
+\[
+ V\ \ge\ \frac{c\,k\,\Pi/\cz}{\ln(\mathrm e+\cz/\Pi)} .
+\]
+For fixed $(a,\Sigma,\sz,k)$ there are constants $0<c'\le C'$ and $F_0>0$
+such that for $0<F<F_0$
+\[
+ \frac{c'F}{\ln(1/F)}\ \le\ \inf\{V:\ \Pi\ge F\}\ \le\ \frac{C'F}{\ln(1/F)},
+\]
+where the infimum is over all privately adapted profiles.
+\end{corollary}}\addtocounter{theorem}{-1}
+
+
+For $4ak>\Sigma$ the lower bound holds too, with $k$ replaced by $\Sigma/(4a)$: lowering the charge does not lower the surplus of a profile and does not change its variance.
+
+\subsection*{Threshold rules with constant impact}
+
+Home: Section~\ref{ef:sec} (Part~5). The two statements are used in Sections~\ref{fb:sec} and~\ref{ts:sec}. The setting is $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a>0$ and $V_0=\Sigma/(2a)$, $dQ=x\,dt+\sz\,dB$, the charge $\vk|x|$ with $\vk=\sqrt{2k}$, and $\cz=\sz\sqrt\Sigma$. For $k'>0$, $\Phi_{k'}(V)=\sz\sqrt{\Sigma-2aV}\,(1-\sqrt{2k'/V})$. Where the proposition speaks of $a=0$, $V_0=\infty$ and $\Phi_{k'}(V)=\cz(1-\sqrt{2k'/V})$. The home part assumes $2k<V_0$ throughout. The proof of the proposition does not use it, and Section~\ref{ts:sec} applies the proposition without it. The closure is an approximation and not a profile.
+
+{\renewcommand{\thetheorem}{\ref{ef:def:closure}}\def\theHtheorem{importedfour.ef:def:closure}%
+\begin{definition}[constant-impact closure and reflection curve]
+For the barrier rule $\varphi(e)=M\operatorname{sign}(e)(|e|-L)_+$ the
+\emph{closure} is the pair $(V,\Pi)$ computed from the autonomous
+diffusion with constant impact $\lambda$:
+\[
+ \nu(e)\propto\exp\Bigl(-\frac{a\,e^2+\lambda M(|e|-L)_+^2}{D}\Bigr),\qquad D=\Sigma+\sz^2\lambda^2,\qquad
+ \sz^2\lambda^2=\Sigma-2aV,
+\]
+with $V=\int e^2\nu$ and $\Pi=\int(e\varphi-\vk|\varphi|)\nu$. The
+\emph{reflection curve} is its limit $M\to\infty$:
+$\nu_L\propto e^{-ae^2/D}$ on $[-L,L]$, $V_L=\int e^2\nu_L$ with the same
+two relations, and
+$\Pi_L=D(L-\vk)/(2\lambda\,\mathcal E(L))$ with
+$\mathcal E(L)=e^{aL^2/D}\int_0^Le^{-as^2/D}ds$.
+\end{definition}}\addtocounter{theorem}{-1}
+
+
+{\renewcommand{\thetheorem}{\ref{ef:prop:reflect}}\def\theHtheorem{importedfour.ef:prop:reflect}%
+\begin{proposition}[properties of the reflection curve]
+For $a>0$ and every $L>0$ the equation for $V_L$ has exactly one solution in
+$(0,\min\{L^2/3,V_0\})$. The pair $(V_L,\lambda_L)$ satisfies the
+innovations identity, and $\Pi_L$ is the payoff of reflection at $\pm L$
+against the linear price rule with impact $\lambda_L$
+(Theorem~\ref{la:thm:br}). At $a=0$ the curve is the score envelope:
+$V_L=L^2/3$ and $\Pi_L=\cz(1-\vk/\sqrt{3V_L})=\Phi_{k/3}(V_L)$. For
+$a>0$ the variance at zero surplus is strictly below the score floor,
+$V_\vk<2k/3$.
+\end{proposition}}\addtocounter{theorem}{-1}
+
+
+\subsection*{One benchmark}
+
+Section~\ref{cb:sec:mark} uses the numbers $a=0.3$, $\Sigma=\sigma=1$, $v=0.2$ and $T=7.50667866457335721282$ of Remark~\ref{vt:st:17} (Part~8) and restates its own setting. In Part~8 the payoff is net of the rent $kT$; $J_0=J+kT$ is the payoff before rent.
+
+\subsection*{References that are only pointers}
+
+No statement or proof of this part needs the other references to results elsewhere. They say where a subject continues or what a result is compared with. The most frequent ones are these.
+\begin{enumerate}[label=--]
+\item \emph{Equilibria.} Part~5 asks how large the error is when traders act in their own interest under a charge on orders (Sections~\ref{ef:sec} and~\ref{vc:sec}, Theorems~\ref{cr:thm:cube} and~\ref{dx:thm:main}).
+\item \emph{Regularity of the filter.} The conditions (R1) to (R7) in Section~\ref{sec:filter-regularity} and Appendix~\ref{app:filter_reg} (Part~1) are discussed in Section~\ref{rc:sec}, which says which of them are proved for the rules used here. The bounds for the error in this part do not assume them.
+\item \emph{A comparison with an earlier model.} Section~\ref{sec-cap-cetin} (Part~1) compares the charge $\vk|x|$ with the model of \citet{cetin2025}. The charge itself is derived in Lemma~\ref{la:lem:red}.
+\item \emph{The best reply with a common research report.} Lemma~\ref{jt:lem:br} (Part~3) is a relative of Theorem~\ref{ad:thm:A}, which is proved here in full.
+\item \emph{Lots of information.} Sections~\ref{cb:sec:learn} to~\ref{cb:sec:errtime} complement results in the record (Section~\ref{sec:satellites}). Each states its own model.
+\end{enumerate}
+\par\endgroup

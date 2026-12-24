@@ -1,0 +1,57 @@
+ok   root l=0 K=0.01 
+ok   root l=0 K=0.1 
+ok   root l=0 K=0.3162 
+ok   root l=0 K=0.6 
+ok   root l=0 K=0.9 
+ok   no trade l=0 K=1.1 
+ok   no trade l=0 K=1.5 
+ok   root l=0.5 K=0.01 
+ok   root l=0.5 K=0.1 
+ok   root l=0.5 K=0.3162 
+ok   root l=0.5 K=0.6 
+ok   root l=0.5 K=0.9 
+ok   root l=0.5 K=1.1 
+ok   no trade l=0.5 K=1.5 
+ok   root l=1 K=0.01 
+ok   root l=1 K=0.1 
+ok   root l=1 K=0.3162 
+ok   root l=1 K=0.6 
+ok   root l=1 K=0.9 
+ok   root l=1 K=1.1 
+ok   no trade l=1 K=1.5 
+ok   root l=2 K=0.01 
+ok   root l=2 K=0.1 
+ok   root l=2 K=0.3162 
+ok   root l=2 K=0.6 
+ok   root l=2 K=0.9 
+ok   root l=2 K=1.1 
+ok   root l=2 K=1.5 
+ok   root l=4 K=0.01 
+ok   root l=4 K=0.1 
+ok   root l=4 K=0.3162 
+ok   root l=4 K=0.6 
+ok   root l=4 K=0.9 
+ok   root l=4 K=1.1 
+ok   root l=4 K=1.5 
+ok   one period: best of 20001 orders gains nothing 0
+ok   H nonincreasing 0.0
+ok   free-boundary residual kappa=0.4472 [ 0.47578265 -4.65555455  0.55396884]
+ok     waiting type inequality both sides (np.float64(-0.4460087181632145), np.float64(-1.609823385706477e-15))
+ok     g>0, g/sqrt(1-p)->sqrt(2a) 0.7082848881863056
+ok     dynamic programming equation, high type, finite differences 4.5683962396347866e-07
+ok   free-boundary residual kappa=0.2000 [ 0.57198035 -5.12448329  0.45012864]
+ok     waiting type inequality both sides (np.float64(-0.1992219608052287), np.float64(4.6074255521944e-15))
+ok     g>0, g/sqrt(1-p)->sqrt(2a) 0.7083307296230777
+ok     dynamic programming equation, high type, finite differences 3.886909191175292e-07
+ok   centred value 0.44682 
+ok   two-sided check F.25_k1.txt max gain 9.99e-14, bad nodes 0
+ok   two-sided check F.25_k2.txt max gain 9.99e-14, bad nodes 0
+ok   two-sided check F.0625_k2.txt max gain 9.99e-14, bad nodes 0
+ok   two-sided check W_h16_k1.txt max gain 9.99e-14, bad nodes 0
+ok   h=1/64 pure profile FAILS as reported max gain 1.84e-01, bad nodes 465
+ok   best reply to it earns 0.4905 
+ok   invariant-law identities stat2.out ('0.475785', '0.475783', '0.47282', '0.47282')
+ok   invariant-law identities stat2_k2.out ('0.571984', '0.571980', '0.54137', '0.54137')
+ok   Gaussian N=1 surplus 0.43187 and budget bound (0.431871, 0.8559789717043287)
+ok   eight starts agree 
+failures: 0

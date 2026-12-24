@@ -1,0 +1,84 @@
+% piece of 14_jump_noise_and_multimark
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\KL}{}\renewcommand{\KL}{\operatorname{KL}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\T}{}\renewcommand{\T}{^{\mathsf T}}
+\section{The exact divergence}
+
+\begin{theorem}[exact law of the record]\label{mm:thm:exact}
+Under $x\in\{0,s\}$, conditionally on $Q_{[0,H]}$ the pair $Y=(Y_1,Y_2)$ is
+$N(h_x,\Gamma^x+R)$, where
+\[
+ h_{x,i}=\tilde m^x_{t_i}+\int_{t_i}^Hr^x_i(t)\,l_t\,dQ_t,\qquad
+ \Gamma^x_{ii}=W^x_{t_i}-\sigma^2\int_{t_i}^H(r^x_i)^2l_t^2\,dt,
+\]
+\[
+ \Gamma^x_{12}=W^x_{t_2}\,r^x_1(t_2)-\sigma^2\int_{t_2}^Hr^x_1r^x_2l_t^2\,dt .
+\]
+Set
+\[
+ \Delta=\int_0^{t_s}e^{-a(t_s-t)}(l_w-l_t)\,dQ_t,\quad
+ u=\begin{pmatrix}1\\e^{-ag}\end{pmatrix},\quad
+ \eta_i=\int_{t_i}^H(r^s_i-r^0_i)\,l_t\,dQ_t,
+\]
+$s^2=\sigma^2\int_0^{t_s}e^{-2a(t_s-t)}(l_w-l_t)^2dt$,
+$N=\E_s[\eta\eta\T]$ (a deterministic It\^o isometry integral),
+$S_x=\Gamma^x+R$ (positive definite), and $K=u\T S_0^{-1}u$. Then
+\begin{equation}\label{mm:eq:KL}
+\boxed{\;
+\KL(P_s\Vert P_0)=\underbrace{\tfrac12 s^2e^{-2aD_1}K}_{\text{level shift}}
++\underbrace{\tfrac12\tr(S_0^{-1}N)}_{\text{smoothing gain}}
++\underbrace{\tfrac12\bigl[\tr(S_0^{-1}S_s)-2-\log\det(S_0^{-1}S_s)\bigr]}_
+{\text{covariance}}\;}
+\end{equation}
+and all three terms are nonnegative. In particular
+$\KL(P_s\Vert P_0)\ge\frac12s^2e^{-2aD_1}K$ for every $D_1$.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{vt:st:8}, under either strategy $\tilde m^x_t$ and $W^x_t$ are the filter
+and its variance, and $Q/\sigma$ is an $\mathcal F^Q$-Brownian motion. For
+$t\ge t_i$ let $C_t=\Cov(\mu_{t_i},\mu_t-\tilde m^x_t\mid\mathcal F^Q_t)$. The
+Kalman--Bucy fixed-point smoother \citep{rauchtungstriebel1965,meditch1967} gives
+\[
+ \dot C_t=-\Bigl(a+\frac{\sigma^2\tilde l_t^2}{W_t}\Bigr)C_t,\quad
+ C_{t_i}=W_{t_i},\qquad
+ d\,\E[\mu_{t_i}\mid\mathcal F^Q_t]=\frac{C_t\tilde l_t}{W_t}\,dQ_t,
+\]
+\[
+ d\Var(\mu_{t_i}\mid\mathcal F^Q_t)=-\frac{\sigma^2C_t^2\tilde l_t^2}{W_t^2}dt
+\]
+(superscripts omitted). Since $\dot W=\Sigma-2aW-\sigma^2\tilde l^2$, one has
+$\frac d{dt}\log(C/W)=a-\Sigma/W$, so $C_t/W_t=r_i(t)$. On $[t_i,H]$,
+$\tilde l=l$ under both strategies. This gives $h_x$ and the diagonal of
+$\Gamma^x$; the off-diagonal entry follows from the same formulas started from
+$\Cov(\mu_{t_1},\mu_{t_2}\mid\mathcal F^Q_{t_2})=C_{t_2}$. Independence of
+$\zeta$ adds $R$. Positive definiteness of $\Gamma^x$ for $g>0$ is shown in
+Theorem \ref{mm:thm:uniform}, and $R$ is positive semidefinite.
+
+The laws of $Q_{[0,H]}$ coincide (Lemma \ref{vt:st:12}(2)), so
+$\KL(P_s\Vert P_0)=\E_s\KL\bigl(N(h_s,S_s)\Vert N(h_0,S_0)\bigr)$. By Lemma
+\ref{vt:st:12}(3), $\tilde m^s_{t_i}-\tilde m^0_{t_i}=\Delta e^{-aD_i}$, hence
+$h_s-h_0=\Delta e^{-aD_1}u+\eta$. Under $P_s$, $\Delta$ uses the increments of
+$Q$ on $[0,t_s]$ and $\eta$ those on $(t_1,H]$; they are independent and
+centred, $\E\Delta^2=s^2$. The Gaussian divergence formula and the vanishing of
+the cross term give \eqref{mm:eq:KL}. The last term is
+$\frac12\sum(\lambda-1-\log\lambda)\ge0$ over the eigenvalues $\lambda$ of
+$S_0^{-1/2}S_sS_0^{-1/2}$.
+\end{proof}
+
+\paragraph{Stationary closed form.} For $l\equiv l_v$ and $V\equiv v$ (the
+limit of large $t_s$) put $\kappa=\Sigma/v-a$, $\beta=\sigma^2l_v^2=\Sigma-2av$
+and $P(x)=v-\beta(1-e^{-2\kappa x})/(2\kappa)$. Then $r^0_i(t)=e^{-\kappa(t-t_i)}$,
+\begin{equation}\label{mm:eq:stat}
+ \Gamma^0=\begin{pmatrix}P(g+\varrho)&e^{-\kappa g}P(\varrho)\\
+ e^{-\kappa g}P(\varrho)&P(\varrho)\end{pmatrix},\qquad
+ s^2=\frac{\sigma^2(l_w-l_v)^2}{2a}.
+\end{equation}
+(For $v_0\ne v$, $s^2$ and $\Gamma^0$ converge to these as $t_s\to\infty$.)
+
+\endgroup

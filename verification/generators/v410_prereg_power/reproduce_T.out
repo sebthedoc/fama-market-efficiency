@@ -1,0 +1,5 @@
+T 5 power 2400 0.3 0.0 {} 4000 max difference 0.0
+T 27 null_boundary 2400 0.0 0.5 {} 20000 max difference 0.0
+T 28 null_boundary 2400 0.0 1.0 {} 20000 max difference 0.0
+T 35 power 1800 0.15 0.0 {} 4000 max difference 0.0
+PASS

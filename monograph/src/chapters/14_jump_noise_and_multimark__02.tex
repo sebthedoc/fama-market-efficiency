@@ -1,0 +1,61 @@
+% piece of 14_jump_noise_and_multimark
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\F}{}\renewcommand{\F}{\mathcal F}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\section{The part that survives every independent input}
+\begin{theorem}[Diffusion floor]\label{jn:thm:genie}
+Let $\Sigma\succ0$. Assume the filter regularity of Law II for the model
+conditional on the whole path of $L$. Then
+\begin{equation}\label{jn:eq:genie}
+ s^2\le V_H\Big(2a+\rho V_H+J_H+\tfrac{2(h^+_H-h^+_0)^+}{H}\Big),\qquad
+ \sup_Hh^+_H<\infty,
+\end{equation}
+where $h^+$ is the mean entropy of the posterior that also knows $L$, so
+under (B1) and (B2) one has $\liminf_{H\to\infty}V_H\ge w(\kappa,a,s^2)$
+with no distributional or moment condition on $L$. If in addition
+$\E|\mu_t|^2<\infty$ (automatic when $\sup_{s\le t}\E|L_s|^2<\infty$ for every $t$) and the datewise
+hypotheses of Theorem~M hold, then
+\[
+ \liminf_{H\to\infty}V_H\ge\max\Big\{2\liminf_H
+ H^{-1}\!\int_0^H\E[C/T^I]\,dt,\;w(\kappa,a,s^2)\Big\}.
+\]
+\end{theorem}
+
+\paragraph{Remark (in words).}
+Suppose the public were told all jumps in advance. The error could only
+fall, and what remains is a problem with Gaussian news in which Law~II holds, if the jumps are independent of everything else. The
+diffusion part of the news therefore gives the same floor whatever these independent jumps
+are. Without a diffusion part the theorem is empty, and it does not say
+that jumps are harmless: Theorem~\ref{jn:thm:epi} gives what
+they can add.
+\begin{proof}
+Enlarge the information to $\F^+_t=\F_t\vee\sigma(L)$. Let
+$d\bar L=-A\bar L\,dt+dL$, $\bar L_0=0$. Then $\tilde\mu=\mu-\bar L$ is the
+Gaussian-driven state of Law II, $W$ remains a Brownian motion for the
+enlarged filtration by independence, and subtracting the known drift
+$\sqrt\rho\,\bar L\,dt$ from $dD$ returns the record channel for $\tilde\mu$.
+The flow remains adapted to the underlying filtration, in which $L$ is now
+known at time zero. Hence the finite horizon lemma of Law II
+applies to $(\tilde\mu,\F^+)$ and gives
+$s^2\le V^+_H(2a+\rho V^+_H+J^+_H+2(h^+_H-h^+_0)/H)$. Since $h^+_H-h^+_0\le(h^+_H-h^+_0)^+$ and
+$\F_t\subseteq\F^+_t$, projection gives $V_H^+\le V_H$ and $J^+_H\le J_H$.
+This proves \eqref{jn:eq:genie}. The entropy $h^+_t$ is bounded by the Gaussian
+maximum at the second moment of $\tilde\mu_t$, which stability bounds. The
+flow bound $J_H\le\bar QV_H/\sigma_z^2$ of Law II uses only conditional
+projection and (B1), (B2) on $\F$, so it is unchanged. Evaluate at horizons
+along which $V_H$ tends to its lower limit. The cost comparison is datewise
+and does not involve the law of $\mu$.
+\end{proof}
+\begin{remark}
+The same step ($V\ge V^+$) transfers to \eqref{jn:eq:state} every lower bound
+on filtering variance that was proved for the model without $L$ and survives
+conditioning on $L$, including the power-law entry and saturation bounds,
+where $J^+_H\le J_H$ is used together with the moment ratio of $U$.
+Attainment statements do not transfer: they are Gaussian statements.
+The argument needs independence. Jumps triggered by the trading history, and
+jump announcements entering an extra public channel about $W$, are outside
+its scope.
+\end{remark}
+
+\endgroup

@@ -36,6 +36,8 @@ def band_kernel(grid, a, Sigma, h):
     return Kb, hb, decay, s, float(np.abs(v2 / s ** 2 - 1).max()), float(np.abs(m1 - tgt).max() / s)
 
 def run(L, M, T, dt, seed, dx, G, sub=(1, 2, 4), nblk=60, burn=20.0, v0=0.6):
+    if not os.path.exists(os.path.join(HERE, 'latfilt.dylib')):
+        raise RuntimeError('latfilt.dylib is missing; compile it in the directory of this program: cc -O3 -shared -fPIC -o latfilt.dylib latfilt.c')
     lib = ctypes.CDLL(os.path.join(HERE, 'latfilt.dylib'))
     rng = np.random.default_rng(seed)
     grid = np.arange(-G, G + dx / 2, dx); n = grid.size

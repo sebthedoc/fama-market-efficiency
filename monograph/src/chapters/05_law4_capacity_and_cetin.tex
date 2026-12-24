@@ -10,22 +10,24 @@ least upper bound. Below it prices are informative. Above it informed
 trading stops altogether and the pricing-error variance jumps to the
 unconditional variance $V_0$ of the fundamental. The loss of efficiency
 is discontinuous in the cost that causes it. In every capacity contract
-that is solved in this book the market sits on a fold at the threshold:
+that is solved here the market sits on a fold at the threshold:
 the efficient and the inefficient solvent states merge there. For
 contracts that are not solved the jump is proved and the fold is not.
 
 \paragraph{The robust statement.}
-For every nonanticipating strategy and every way of paying for trading
-capacity, the surplus $\Pi$ at pricing-error variance $V$ satisfies
+Let $a>0$. For every nonanticipating strategy whose long-run averages
+exist and every way of paying for trading capacity, the surplus $\Pi$ at
+pricing-error variance $V$ satisfies
 \[
  \Pi\le c(V)=\sigma_z\sqrt{\Sigma-2aV},
  \qquad\text{so that solvency at }F\text{ forces}\qquad
  V\le V_0\Bigl(1-\frac{F^2}{\sigma_z^2\Sigma}\Bigr).
 \]
-An active market is therefore never close to the inactive one. If $\mathfrak F$ denotes the largest sustainable charge under a given
+A market that covers a fixed charge $F>0$ therefore keeps a distance from the
+inactive one, and the distance grows with the charge. If $\mathfrak F$ denotes the largest sustainable charge under a given
 capacity contract, the transition at $\mathfrak F$ is a jump of at
 least $V_0\mathfrak F^2/(\sigma_z^2\Sigma)$
-(Theorem~\ref{la:thm:univ}, and without any filter-regularity or
+(Theorem~\ref{la:thm:univ}, Part~4, and without any filter-regularity or
 average-convergence hypothesis for rules of linear growth,
 Theorems~\ref{rc:thm:univ} and~\ref{rc:thm:delay}). The argument uses the innovations identity
 and nothing about the cost of capacity. With capacity rented at rate
@@ -37,59 +39,14 @@ solvent branches are
 $V_\pm(F)=V_1\pm\sqrt{2(F_c-F)/|\Phi''(V_1)|}+O(F_c-F)$, and the jump is
 $V_0-V_1$.
 
-\paragraph{How robust.}
-The fold survives every change of the capacity contract examined in
-this book. Capacity schedules committed in advance, with or without
-adjustment costs, leave $F_c$, $V_1$ and the jump unchanged
-(Theorem~\ref{dy:thm:hjb}). Convex rent changes the exponent of the
-peak law and keeps the fold (Theorem~\ref{dy:thm:static}). Capacity
-rented on demand, after the trader has seen the pricing error, raises
-the threshold and keeps the fold: exactly, with $k$ replaced by
-$2k/\pi$, for all strategies whose posterior has a deterministic shape
-(Theorem~\ref{la:thm:gauss}), and by computation for threshold
-strategies (Numerical result~\ref{la:num:filter}). For strategies
-outside these classes the value of the threshold is not known; what is
-proved for them is the bound of the preceding paragraph.
-
-\paragraph{The contract-specific statement.}
-The same envelope vanishes at $V=2k$, so with constant committed
-capacity no solvent market has a pricing-error variance below $2k$, and
-free entry drives the variance down to this value. This floor is a
-property of the contract and should be read as such. It becomes
-$4k/\pi$ or $2k/3$ when capacity is rented on demand
-(Theorems~\ref{dy:thm:sc} and~\ref{la:thm:env}), it splits in two under
-convex rent, and it disappears for the time-averaged variance when
-capacity can be scheduled in public bursts
-(Theorem~\ref{dy:thm:frontier}, and for capacity on demand with $a>0$
-through periodic Gaussian linear bursts achieving $V=F/\ell_G+O(F^2)$,
-Theorem~\ref{gf:thm:zero}). No positive floor holds across all
-privately adapted strategies once public burst schedules are admitted
-(Corollary~\ref{gf:cor:nocert}). The schedule can be replaced by a rule
-that reads its phase from the order flow
-(Theorem~\ref{cl:thm:clockless}), and random posterior shapes do improve
-on the linear slope $1/\ell_G$: privately randomised decoy profiles
-attain $V\le CF/\sqrt{\ln(1/F)}$ (Corollary~\ref{cl:cor:o2}) and, with
-exact push retraction for every $a\ge0$, $V\le CF/\ln(1/F)$
-(Corollary~\ref{df:cor:log}), though no decoy profile is an equilibrium
-of the capacity game (Corollary~\ref{df:cor:silent},
-Theorem~\ref{df:thm:coin}). If the game with capacity on demand has an
-equilibrium, its surplus is bounded below by an explicit positive
-constant and its price is not linear with constant impact
-(Section~\ref{ef:sec}); no such equilibrium is known. Whether memoryless
-rules have a positive floor, and whether $F/\ln(1/F)$ is the lower bound
-for all privately adapted profiles, remain open
-(Sections~\ref{cl:sec:open}, \ref{df:sec:open}
-and~\ref{ef:sec:open}). The chapter therefore states the
-threshold and the collapse first, as the law, and the floor second, as
-its sharpest form under one contract.
-
 \paragraph{Order of the chapter.}
 (1) Surplus available to finance entry: the envelope $\Phi$ and the
 bound $\Pi\le c(V)$. (2) The fold: $V_1$, $F_c$, the two branches and
-the jump. (3) Competition and entry: the staircase $\pi_N$, with the
-limit $V_N\downarrow2k$ presented as the committed-capacity floor.
-(4) Stealth of the order flow and the slope mandate. (5) Variable
-capacity: what moves the floor and what does not move the fold.
+the jump. (3) Competition and entry: the staircase $\pi_N$, whose
+limit $V_N\downarrow2k$ is the floor under committed capacity; then
+stealth of the order flow and the slope mandate. (4) Other capacity
+contracts: what moves the floor and what does not move the fold.
+(5) A bound for variable capacity.
 (6) Comparison with \citet{cetin2025}. Law II takes the aggregate
 tolerance of informed traders as given; from here on capacity is
 rented at a positive rate, so the surplus earned on the pricing error
@@ -141,6 +98,18 @@ limits $V,m,\Pi$ exist satisfies
 The bound holds without Gaussianity. In the Gaussian market with
 informed observation of $\mu$, every finite variance in this interval
 admits a profile earning $\Phi(V)$.
+
+\paragraph{Remark (in words).}
+Trading revenue has a ceiling that depends only on how wrong the price
+is left. A Bayesian price removes error at a bounded rate, and what
+informed traders earn is the error they are paid to remove, so revenue is
+at most $c(V)$, whatever the strategies are. Capacity and execution take at least the share
+$\sqrt{2k/V}$ of this revenue, and the share grows as the error falls. A
+very accurate price therefore cannot pay for the capacity that would keep it
+accurate, and a very wrong one leaves almost no revenue. What is left for fixed charges is largest in between.
+The theorem compares long-run averages for constant
+capacities. It does not say which solvent error a market selects, and it
+does not say that $2k$ is a floor under other contracts.
 
 \paragraph{Proof.}
 With $\widehat x_t=E[x_t\mid\mathcal Q_t]$, the innovations theorem gives
@@ -215,6 +184,10 @@ gives a jump of $V_0-V_1$ in the minimum solvent variance as $F$ crosses
 $F_c$, where $V_0=\Sigma/(2a)$ is the stationary variance of $\mu$, that
 is, the pricing error under inactivity.
 
+
+\paragraph{Remark (in words).}
+The surplus bound rises and then falls in the error, so there is a largest fixed charge that informed trade can carry. Below it two solvent error levels bracket the peak and merge like a square root; above it only inactivity is solvent, and the error jumps to the variance of the value. This is for committed capacity, mean reversion and news large enough relative to the rent. It does not say which solvent state a market reaches.
+
 \paragraph{Proof.}
 Differentiation gives
 \[
@@ -259,6 +232,10 @@ At $V=V_N$, $b_i=c(V)/(NV)$, $\lambda=c(V)/\sigma_z^2$,
 $T_i=b_i\sqrt{V/(2k)}$ and operating profit per insider is
 $\pi_N=\Phi(V_N)/N$. Moreover $V_N\downarrow2k$.
 
+
+\paragraph{Remark (in words).}
+With linear strategies and capacity chosen privately, there is exactly one equilibrium with a given number of insiders, it is symmetric, and its error falls towards twice the rent as the number grows. Each insider's linear rule is best among all adapted order rates against the others' rules and the price rule. Entry then gives a staircase of profits. Equilibria outside the stationary linear class are not excluded.
+
 \paragraph{Proof.}
 Set $d_i=a+\lambda\sum_{j\ne i}b_j$ and $D=\Sigma+\lambda^2\sigma_z^2$.
 A deviation to slope $z\ge0$ gives variance $U=D/[2(d_i+\lambda z)]$
@@ -295,7 +272,7 @@ $z_T=T(1-2\lambda h)>0$ one has $T(1-2\lambda h)^2=4hd_i$, so It\^o's
 formula gives
 $(x_{i,t}e_t-x_{i,t}^2/(2T))\,dt+d(he_t^2)
 =(hD-(x_{i,t}-z_Te_t)^2/(2T))\,dt+2he_t(dM_t-\lambda\sigma_z\,dW_t)$
-(the $s=0$ case of Lemma~\ref{jt:lem:br} in Chapter~\ref{ch:joint}).
+(the $s=0$ case of Lemma~\ref{jt:lem:br}, Part~3).
 Averaging on $[0,H]$ bounds the $\limsup$ payoff at capacity $T$ by
 $hD-kT=\max_{z\ge0}\{zU(z)-z^2U(z)/(2T)-kT\}$, attained by
 $x_{i,t}=z_T e_t$. Section~\ref{mod:ad} gives the complete argument and its extensions:
@@ -350,6 +327,10 @@ One model may have zero informed flow. Then
  \|P_1^Q-P_2^Q\|_{\rm TV}=0 .
 \]
 
+
+\paragraph{Remark (in words).}
+If orders are proportional to the pricing error, the public's forecast of the order rate is zero, so the order flow has the law of pure noise and cannot reveal how hard insiders trade. In the corollary below, a lower bound on the response, which must be verified by other means, then lets a payment conditional on compliance sustain a chosen error below the fold point for one insider. Prices, or orders not proportional to the error, can reveal trading.
+
 \paragraph{Proof.}
 Conditional centering gives $\widehat x_t=b_t E[e_t\mid\mathcal Q_t]=0$.
 Hence $Q/\sigma_z$ is the innovations Brownian motion under each law.
@@ -380,6 +361,52 @@ variance by the filtering equation and cannot be an interior monopoly
 optimum, which would require $V_1$. Public flow alone cannot verify
 the constraint across Bayesian models.
 \hfill$\square$
+
+\section{Other capacity contracts}
+The threshold and the collapse are the law. The floor $2k$ is its
+sharpest form under one contract, constant committed capacity. This
+section says what is known when the contract changes.
+
+\paragraph{How robust.}
+The fold survives every change of the capacity contract examined here
+and in Parts~4 and~5. Capacity schedules committed in advance, with or without
+adjustment costs, leave $F_c$, $V_1$ and the jump unchanged
+(Theorem~\ref{dy:thm:hjb}). Convex rent changes the exponent of the
+peak law and keeps the fold (Theorem~\ref{dy:thm:static}). Capacity
+rented on demand, after the trader has seen the pricing error, raises
+the threshold and keeps the fold: exactly, with $k$ replaced by
+$2k/\pi$, for all strategies whose posterior has a deterministic shape
+(Theorem~\ref{la:thm:gauss}), and by computation for threshold
+strategies (Numerical result~\ref{la:num:filter}). For strategies
+outside these classes the value of the threshold is not known; what is
+proved for them is the bound $\Pi\le c(V)$ from the opening of the chapter.
+
+\paragraph{The contract-specific statement.}
+The envelope $\Phi$ of Theorem~CAP vanishes at $V=2k$, so with constant committed
+capacity no solvent market has a pricing-error variance below $2k$, and
+free entry drives the variance down to this value. This floor is a
+property of the contract and should be read as such. It becomes
+$4k/\pi$ or $2k/3$ when capacity is rented on demand
+(Theorems~\ref{dy:thm:sc} and~\ref{la:thm:env}), it splits in two under
+convex rent, and it disappears for the time-averaged variance when
+capacity can be scheduled in public bursts
+(Theorem~\ref{dy:thm:frontier}, and for capacity on demand with $a>0$
+through periodic Gaussian linear bursts achieving $V=F/\ell_G+O(F^2)$,
+Theorem~\ref{gf:thm:zero}). No positive floor holds across all
+privately adapted strategies once public burst schedules are admitted
+(Corollary~\ref{gf:cor:nocert}). The schedule can be replaced by a rule
+that reads its phase from the order flow
+(Theorem~\ref{cl:thm:clockless}), and random posterior shapes do improve
+on the linear slope $1/\ell_G$: privately randomised decoy profiles
+attain $V\le CF/\sqrt{\ln(1/F)}$ (Corollary~\ref{cl:cor:o2}) and, with
+exact push retraction for every $a\ge0$, $V\le CF/\ln(1/F)$
+(Corollary~\ref{df:cor:log}), though no decoy profile is an equilibrium
+of the capacity game (Corollary~\ref{df:cor:silent},
+Theorem~\ref{df:thm:coin}). If the game with capacity on demand has an
+equilibrium, its surplus is bounded below by an explicit positive
+constant and its price is not linear with constant impact
+(Section~\ref{ef:sec}, Part~5); no such equilibrium is known, only an approximate
+one for a small rent (Theorem~\ref{dx:thm:main}). For $4ak\le\Sigma$ the order $F/\ln(1/F)$ is a lower bound for all privately adapted profiles (Corollary~\ref{vc:cor:sharp}). Whether memoryless rules have a positive floor remains open (Sections~\ref{cl:sec:open}, \ref{df:sec:open} and~\ref{ef:sec:open}).
 
 \section{A continuum bound for variable capacity}\label{sec:cap-continuum}
 
@@ -444,16 +471,22 @@ $C^1$ function $G_B$ on $(0,\infty)$ such that, for every $V>0$,
  (G_B'(V)-\eta/(2V))(A(V)-y)\}\le L_B(V).
 \]
 Equality holds at $u_B,w_B$. Consequently $L_B$ coincides with
-$\operatorname{conc}_V \mathsf H_B$ on $[u_B,w_B]$. The existence of $G_B$ is confined to these parameter values, and its
-proof is computer-assisted. The consequence $\mathsf H_B\le L_B$, with $L_B$
+$\operatorname{conc}_V \mathsf H_B$ on $[u_B,w_B]$. The existence of $G_B$ is asserted here at these parameter values only, and
+the proof given with it is computer-assisted. Theorem~\ref{fr2:T:sharp} (Part~4)
+proves it without a computer, for all $\theta=4ak/\Sigma\in[0,1)$ and every
+kinked cap up to $\beta^\dagger(\theta)$. The consequence $\mathsf H_B\le L_B$, with $L_B$
 equal to $\operatorname{conc}_V\mathsf H_B$ on $[u_B,w_B]$, holds for all
 $(\sigma_z,\Sigma,a,k)$ with $\Sigma>4ak$ and every $B>c(2k)/(2k)$ by
 an analytic argument (Theorem~\ref{fr2:T:conc}); the benchmark lower
-limit is this threshold, $\sqrt{22.5}$. The problem depends on the
+limit is this threshold, $\sqrt{22.5}$, rounded up. The problem depends on the
 parameters only through $\theta=4ak/\Sigma$ and
 $\beta=2kB/(\sigma_z\sqrt\Sigma)$, so with entropy coefficient
 $\sigma_z^2/B$ the theorem holds for every market with $\theta=1/10$
 and $0.9486833\le\beta\le1.8$ (Proposition~\ref{fr2:P:scale}).
+
+
+\paragraph{Remark (in words).}
+At one set of market parameters and for every capacity cap in a stated interval, there is an increasing concave storage function that keeps the surplus, after letting capacity and information rates vary, below a common tangent line. So the best average over variances is that tangent between the two contact points. The storage function is established here by interval computations; Theorem~\ref{fr2:T:sharp} (Part~4) proves its existence without them, and the resulting inequality has a separate analytic proof in Theorem~\ref{fr2:T:conc} (Part~4). It does not give the bound for stochastic filters.
 
 \paragraph{Proof (analytic reduction and interval bounds).}
 For $B\le8.5$ let $z_B$ be the first minimum of $\gamma$ to the
@@ -474,8 +507,10 @@ $q=q_i$ gives $R_B=\mathsf H_i$. Both contact equalities follow by tangency.
 
 The following outward-rounded bounds use 50 decimal digits and
 inclusive intervals in $B$ and $V$. The common tangent is enclosed
-by matching the intercepts at equal slope. Their difference has
-slope derivative $w_B-u_B>0$. Differentiating the contacts gives
+by matching the intercepts at equal slope. The derivative of their difference
+in the slope has absolute value $w_B-u_B>0$, so a change of its sign encloses the
+tangent. On the strips described below it is also checked that the vertex of the interior
+branch is the admissible one. Differentiating the contacts gives
 $\ell_B'<0$ and $\partial_B L_B(V)=(V-w_B)\ell_B'$.
 This selects the lower endpoint of a cap interval for a lower bound
 on $L_B$ to the left of both contacts $w_B$, and the upper endpoint
@@ -502,14 +537,16 @@ cancels the apparent singularity in $\Psi_i$ at $r$.
 Near $w_B$ the excess over $\mathsf H_i$ on the interior branch equals
 $A(V)(q-q_i)^2/q$. On strips of width $0.012$ on either side,
 the mean value bound for this excess divided by the quadratic
-Taylor lower bound for $L_B-\mathsf H_i$ is at most $0.01752$ on the left
-and $0.00849$ on the right, with the ratio taken by limit at contact.
+Taylor lower bound for $L_B-\mathsf H_i$ is at most $0.024$ on the left
+and $0.026$ on the right, with the ratio taken by limit at contact. In this
+bound $A(V)=(1-\sqrt{r/V})^2/(4q_i(V)^2)$.
 The remaining bridge and tail bounds are respectively
 $E\le-1.35\times10^{-8}$ and $E\le-2.21\times10^{-8}$.
 For either constant tail, $q$ eventually exceeds half its positive
 limit, $\Psi$ is bounded and $A=1-V/2$, giving a finite cutoff
 beyond which $E\le-1$. The compact bounds comprise 150,804
-two-dimensional subdivisions and 765 one-dimensional subdivisions.
+two-dimensional subdivisions and 765 one-dimensional subdivisions, and
+the two strips are divided into 46,560 cells.
 
 Integrating either continuous nonincreasing positive marginal gives
 the asserted $G_B$. Taking the concave majorant in $y$ preserves an
@@ -532,7 +569,7 @@ does not establish these hypotheses for arbitrary filters.
 
 The benchmark starts strictly above $\sqrt{22.5}$. The affine
 interpolant loses its decreasing slope when
-$\gamma(w_B,B)=g_0$, at $B\simeq9.0164302059$.
+$\gamma(w_B,B)=g_0$, at $B=9.0164302058\ldots$.
 Replacing $\eta$ at contact by $\eta'\ge0$ requires
 $\eta'\le2w_B(g_0-q_i(w_B))$ for a nonincreasing marginal.
 The zero of this upper bound lies in
@@ -547,8 +584,8 @@ that $\gamma(w_B,B)-g_0$ changes sign once at a closed-form threshold
 $\beta^\dagger(\theta)$ and that an increasing concave $C^1$ storage
 certificate with entropy coefficient $\sigma_z^2/B$ exists if and only
 if $\beta\le\beta^\dagger(\theta)$ (at the benchmark $\theta=1/10$, up
-to $B^\dagger=5\beta^\dagger(1/10)=9.0164302059\ldots$;
-Remark~\ref{fr2:N:bdagger}), superseding the restriction of the
+to $B^\dagger=5\beta^\dagger(1/10)=9.0164302058\ldots$;
+Remark~\ref{fr2:N:bdagger}), without the restriction of the
 interval proof above to $\theta=1/10$ and $B\le9$. A larger entropy
 coefficient removes the obstruction on every interval bounded away from
 $V_0$ (Proposition~\ref{fr2:P:free}); the tail is open.
@@ -559,12 +596,12 @@ finite-sum cost inequalities, the scalar profit bound, equilibrium
 root comparisons, the monopoly cubic and the collapse threshold.
 The continuous-time filtering and strategic arguments are analytic
 proofs (see also the module \texttt{LawIVGameLink},
-Section~\ref{lean:sec:standalone}). The continuum bound combines
+Section~\ref{lean:sec:standalone}, in the record of the complete book). The continuum bound combines
 analytic estimates with 50-digit interval arithmetic outside the Lean
 proof. Its generator is distributed with this edition
 (\texttt{verification/\allowbreak generators/\allowbreak
-sec4\_4\_continuum/}) and was rerun from the distributed copy: $150{,}804$
-cells, none undecided. The subdivision is deterministic and is
+sec4\_4\_continuum/}). It reports $150{,}804$ subdivisions and $46{,}560$
+cells on the two strips, none undecided. The subdivision is deterministic and is
 regenerated by the program; the cells are not stored one by one.
 
 \section{Comparison with \c{C}etin (2025)}

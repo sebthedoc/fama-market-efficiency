@@ -1,0 +1,294 @@
+% ===== module xt: what the tail condition is for, and what blocks removing it (follows module xc) =====
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\xcF}{}\renewcommand{\xcF}{\mathcal F}
+\providecommand{\xcx}{}\renewcommand{\xcx}{\mathring x}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\section[The tail condition: what it is for]{The tail condition: what it is for, and what blocks its removal}\label{xt:sec}
+
+Theorem~\ref{xc:thm:main} assumes that the reference error has controlled tails. This section shows that
+the tails enter only through one property: the public belief keeps its shape over times of order $L^2/\Sigma$; its second moment does so automatically
+(Theorem~\ref{xt:thm:reduce}, Lemma~\ref{xt:lem:second}). A formal calculation suggests that nearly optimal profiles need not have controlled tails
+(Remark~\ref{xt:rem:holiday}); then tails cannot be derived from the surplus alone. Two routes to the
+property for all equilibria are examined, and the step where each stops is named. A third subsection asks what a profile would have to look like that does better. If the public belief stays close to the uniform law in Wasserstein distance, outside times that carry
+little time and little order volume, the constant can be beaten at most to second order in the distance, without any further condition on tails or shape (Proposition~\ref{xt:prop:local}). Notation and units are those
+of Section~\ref{xc:sec}; in the proofs space is measured in units of $L$ and time in units of $L^2/\Sigma$, so
+that $a=\frac32u$, $\vk=u$ and $V_*=\frac13$. For a function $g$ write $\hat g_t=\E[g(y_t)\mid\xcF_t]$.
+
+\subsection{Bulk rigidity suffices}\label{xt:sec:reduce}
+
+\begin{definition}[bulk rigidity]\label{xt:def:bulk}
+A family $\mathcal P$ of profiles, with values of $u$ that accumulate only at $0$, is \emph{bulk rigid} if for every bounded continuous
+$g$, every $T>0$ and every $\eta>0$,
+\[
+ \lim_{u\to0}\ \sup_{\mathcal P_u}\ \limsup_{H\to\infty}\frac1H\int_0^H
+ \Pp\Bigl(\sup_{s\le r\le s+T}|\hat g_r-\hat g_s|\ge\eta\Bigr)ds=0 ,
+\]
+where $\mathcal P_u$ are the members with that value of $u$, and space and time are in the units above.
+\end{definition}
+
+The condition concerns only the public belief, and only bounded functions of the error. It says nothing about tails.
+
+\begin{theorem}[reduction]\label{xt:thm:reduce}
+Let $\mathcal P$ be bulk rigid. For every $\zeta>0$ and $B\ge2$ there is $\omega$ with $\omega(u)\to0$ such that every member of
+$\mathcal P$ satisfies
+\begin{enumerate}[label=(\roman*)]
+\item $\displaystyle\frac{r_H}u\ge\Bigl(\frac{V_H}{V_*}+\zeta\Bigr)^{-1/2}-\omega(u)$ for all large $H$ with $Y_H\le BL^2$;
+\item $\displaystyle\frac\Pi\cz\le1-\bigl(\tfrac32-2\zeta-\omega(u)\bigr)u$.
+\end{enumerate}
+Every equilibrium and every $\epsilon$-equilibrium of the long-run game in $\mathcal P$, with $\epsilon=o(u\cz)$, has
+$\liminf_HV_H,\limsup_HV_H=(1+o(1))(2kV_0^2/3)^{1/3}$ and $1-\Pi/\cz=(1+o(1))\frac32u$, uniformly as $u\to0$.
+\end{theorem}
+
+\emph{In plain words.} The conclusion of Theorem~\ref{xc:thm:main} needs only that the bulk of the market's belief keeps its shape for a while. No bound on the tails is required. Whether every equilibrium has this property is open.
+
+\begin{proof}
+We follow the proof of Theorem~\ref{xc:thm:main} and change Steps~1 to~3. We may assume $\zeta<1$. Put $R=\zeta^{-1/2}$, fix $\eta\in(0,\frac14)$, and consider horizons with
+$Y_H\le B$.
+
+\emph{Step 1 (test functions from tightness).} Let $K'=B/\eta$ and let $\mathcal K$ be the set of laws with second moment at most
+$K'$. It is weakly compact. On $\mathcal K$ the first moment is continuous and the second moment is lower semicontinuous, so the variance is lower
+semicontinuous and $\rho(f)=(3\Var f+R^{-2})^{-1/2}$ is upper semicontinuous. For $f\in\mathcal K$ take $\psi$ from
+Lemma~\ref{xc:lem:dual} with $\rho=\rho(f)-\frac\eta4$ (for a law without density through a Gaussian smoothing, as in the proof of
+Theorem~\ref{xc:thm:main}). Replace $\psi$ by $\psi\chi$, where $\chi$ is continuously differentiable, $0\le\chi\le1$, equal to $1$ on $[-A,A]$
+and to $0$ outside $[-2A,2A]$, with $|\chi'|\le2/A$. This changes $\int\psi f$ and $\int\psi'f$ by at most $(1+\sup|\psi'|+2A^{-1})K'/A^2$, which is below
+$\frac\eta4$ for large $A$ uniformly on $\mathcal K$. Now $\psi'$ is bounded and continuous with compact support, $|\psi|\le1$, and the primitive
+$\Psi$ with $\Psi(0)=0$ is bounded by $2A$. The set
+$U_f=\{g\in\mathcal K:|\int\psi g|<\eta,\ \int\psi'g>\rho(f)-\eta,\ \rho(g)<\rho(f)+\eta\}$ is open and contains $f$. Finitely many of them cover
+$\mathcal K$. So there are $\psi_1,\dots,\psi_J$ of this kind and a constant $C_\eta$ with: for every $g\in\mathcal K$ some $j$ has
+\[
+ \Bigl|\int\psi_j\,dg\Bigr|<\eta,\qquad \int\psi_j'\,dg>\rho(g)-2\eta,\qquad |\Psi_j|\le C_\eta .
+\]
+
+\emph{Step 2 (windows from bulk rigidity).} Let $G_s=\{M_2(s)\le K'\}$; the average of $\Pp(G_s^c)$ over $[0,H]$ is at most $Y_H/K'\le\eta$.
+Fix $T\ge1$. For $s\le H-T$ let $j(s)$ be the least index that Step~1 allows for the law $f_s$ on $G_s$, and let
+$\tau\in[s,s+T]$ be the first time at which $|\hat\psi_{j}(r)-\hat\psi_{j}(s)|\ge\eta$ or $|\hat\psi'_{j}(r)-\hat\psi'_{j}(s)|\ge\eta$ for some
+$j\le J$, and $s+T$ if there is none. By Definition~\ref{xt:def:bulk}, applied to the $2J$ functions $\psi_j,\psi_j'$, the average of
+$\Pp(\tau<s+T)$ is at most $\eta$ for small $u$ and large $H$, uniformly in $\mathcal P_u$.
+
+\emph{Step 3 (the frozen test function).} On $G_s$ put $\psi=\psi_{j(s)}$. Before $\tau$, $|\hat\psi_r|<2\eta$ and
+$\hat\psi'_r>\rho(f_s)-3\eta$. It\^o's formula for $\Psi(y)$ on $[s,\tau]$ and $|\Psi|\le C_\eta$ give, as in Step~4 of the proof of
+Theorem~\ref{xc:thm:main},
+\[
+ \E\Bigl[\int_s^{s+T}(|x|+2\eta|\hat x|)\,dr\Bigm|\xcF_s\Bigr]\ge\E[\tau-s\mid\xcF_s]\,(\rho(f_s)-3\eta)-2C_\eta-a\,\E\Bigl[\int_s^{s+T}|y|\,dr\Bigm|\xcF_s\Bigr].
+\]
+No moment of order above two is used.
+
+The rest is Steps~5 and~6 of that proof, with $\E|\hat x|\le\E|x|$, $\rho\le R$, $\E[\tau-s]\ge T(1-\Pp(\tau<s+T))$ and $a\to0$. For (ii) take $B=2$; horizons
+with $Y_H>2$ have $\ell_H+E_H\ge\frac32uY_H\ge3u$ by Lemma~\ref{cv:lem:ref}(ii).
+\end{proof}
+
+\begin{remark}[controlled tails imply bulk rigidity]\label{xt:rem:TK}
+Steps~2 and~3 of the proof of Theorem~\ref{xc:thm:main} show that every family in $\mathcal T_K$ is bulk rigid: on events where the moments of the belief
+are bounded, closeness of finitely many moments controls $\hat g$ for bounded continuous $g$, and Corollary~\ref{xc:cor:rigid} keeps the moments
+still. As $\limsup_HY_H\le K_1L^2$ in $\mathcal T_K$, Theorem~\ref{xt:thm:reduce} with $B=K_1+2$ contains Theorem~\ref{xc:thm:main}. The second moment is automatic for the profiles that matter: if
+$1-\Pi_H/\cz\le(\frac32+\delta)u$, then $Y_H\le(1+\frac23\delta)L^2+o(L^2)$ by Lemma~\ref{cv:lem:ref}(ii).
+\end{remark}
+
+\subsection{The second moment is rigid automatically}\label{xt:sec:second}
+
+\begin{lemma}[second moment]\label{xt:lem:second}
+In the units above, every profile and every $H>0$ satisfy
+\[
+ \frac12\Bigl\langle\frac{\gamma_2^2}{(1+M_2)^2}\Bigr\rangle_H\le\frac{\log(1+M_2(0))}H+2\bigl\langle|\gamma_1|\bigr\rangle_H,\qquad
+ \langle\gamma_1^2\rangle_H=2a\langle\hat y^2\rangle_H+\frac{\E\hat y_H^2}H ,
+\]
+where $\gamma_2$ is the coefficient of $dI$ in $dM_2$. Let $C_0$ be fixed. For profiles with $1-\Pi/\cz\le C_0u$ both $\langle\gamma_1^2\rangle_H$ and
+$\langle\gamma_2^2/(1+M_2)^2\rangle_H$ have an upper limit in $H$ that tends to $0$ as $u\to0$, uniformly, and for every $T>0$ so has
+\[
+ \frac1H\int_0^H\E\sup_{s\le r\le s+T}\bigl|\log(1+M_2(r))-\log(1+M_2(s))\bigr|\,ds .
+\]
+The same holds in probability, on average over $s$, for the changes of $\hat y$, of $M_2$ and of the variance $M_2-\hat y^2$ of the public belief.
+\end{lemma}
+
+\begin{proof}
+For $n=1$, \eqref{xc:eq:chain} with $\gamma_0=0$ and $\hat y_0=0$ gives the identity for $\gamma_1$. For $n=2$ it reads $dM_2=-2(aM_2+\gamma_1)dt+\gamma_2dI$. A fourth moment of $y$ is not needed for this:
+$\E\sup_{t\le H}y_t^2<\infty$ and $\E\int_0^H|y\xcx|dt<\infty$, so $M_2$ plus the integral of its drift is a uniformly integrable martingale of the public filtration, and such a
+martingale is a stochastic integral against $I$ (\citealp{fujisakikallianpurkunita1972}, for square-integrable martingales; the general case follows by approximation in $L^1$ and localisation). As $M_2\ge0$, It\^o's formula gives
+\[
+ d\log(1+M_2)=-\frac{2(aM_2+\gamma_1)}{1+M_2}dt-\frac{\gamma_2^2}{2(1+M_2)^2}dt+\frac{\gamma_2}{1+M_2}dI .
+\]
+Stop the stochastic integral and take expectations. The logarithm is nonnegative and $aM_2\ge0$, so Fatou's lemma gives the inequality. By Lemma~\ref{cv:lem:ref}(ii), $2aY_H+\E y_H^2/H$ is at most twice the loss plus
+a term $O(1/H)$ at fixed $u$. So $\limsup_H\langle\gamma_1^2\rangle_H\le2C_0u$ and $\limsup_H\langle\gamma_2^2/(1+M_2)^2\rangle_H\le4(2C_0u)^{1/2}$. Over a window of length $T$ the logarithm
+moves at most by $2aT$, the integrals of $2|\gamma_1|$ and $\frac12\gamma_2^2/(1+M_2)^2$, and the supremum of the stochastic integral, which Doob's inequality bounds in mean by twice the root of
+the expected integral of $\gamma_2^2/(1+M_2)^2$. Average over $s$. The same argument applies to $d\hat y=-a\hat y\,dt+\gamma_1dI$. As $Y_H$ is bounded in the long run, $M_2(s)$ and $\hat y_s$ are bounded in
+probability on average, and the last claim follows.
+\end{proof}
+
+The next level is not free: the drift of $M_3$ contains $\gamma_2$ itself, and the lemma controls only $\gamma_2/(1+M_2)$. In probability over a bounded window
+this is enough for the drift. For an estimate in mean, which the energy identity for $M_3$ needs, the argument requires slightly more than the average of $M_2$.
+
+\subsection{Do nearly optimal profiles have light tails?}\label{xt:sec:holiday}
+
+\begin{remark}[public holidays]\label{xt:rem:holiday}
+Take a centred profile that nearly attains $\mathfrak F_{\rm cen}$, for instance the rule of Theorem~\ref{cu:thm:main}, and let the trader send no
+order on publicly known intervals of length $D$ (in units of $L^2/\Sigma$) that recur with period $P$. The orders stay centred. On a holiday
+$dy=-ay\,dt+dW-dB$, so $y_t$ is the sum of $e^{-a(t-t_0)}y_{t_0}$ and an independent centred Gaussian variable of variance at least
+$t-t_0$ when $a(t-t_0)\le\frac12$. Hence, if $aD\le\frac12$,
+\[
+ \limsup_H\langle y^{2n}\rangle_H\ \ge\ \frac{(2n-1)!!}{n+1}\,\frac{D^{n+1}}P\,L^{2n}\qquad(n\ge1).
+\]
+This part is proved. On a holiday $\gamma_1=-1$, so by \eqref{xc:eq:chain} with $n=1$ the public mean $\hat y$ performs a random walk, and afterwards it decays
+only at the rate $a$. Hence $\liminf_H\langle\hat y^2\rangle_H\ge L^2D/(2aP)$, and the loss is at least $D/(2P)$. This is proved too, and it makes $D/P=o(u)$
+necessary for a loss within $o(u)$ of the least: for these centred profiles $Y_H$ and $V_H$ are then both $(1+o(1))V_*$ in the long run
+(Proposition~\ref{cv:prop:z}, Theorem~\ref{cv:thm:error}), so that $\langle\hat y^2\rangle_H=o(L^2)$. The holidays also add of order $D^2/P$ to $V_H/L^2$, and the trader, who must start again from a new reference price, spends a volume of order
+$\sqrt D$ per period. If these are the only effects, the loss grows by $O(D/P+u(D^2+\sqrt D)/P)$. With $P=u^{-2}$ and $D=u^{-4/5}$ the profiles then stay
+within $o(u\cz)$ of $\mathfrak F_{\rm cen}$, while $\langle y^4\rangle_H/L^4$ has an upper limit of at least $D^3/P=u^{-2/5}\to\infty$. The estimate of the loss is not proved: it needs
+the filter of Theorem~\ref{cu:thm:main} after each holiday, from a belief that is not stationary. Heuristically the bulk of the belief keeps its shape outside the
+holidays and a time of order one after each, a fraction tending to $0$ because $D/P\to0$, so these profiles are bulk rigid.
+\end{remark}
+
+So, if the estimate of the loss is right, the tail condition is a real restriction among nearly optimal profiles, and no bound on tails follows from the
+surplus alone.
+
+\begin{remark}[bulk rigidity is strictly weaker]\label{xt:rem:strict}
+The converse of Remark~\ref{xt:rem:TK} fails. Take the linear rule $x=\beta(\mu-p)$ with constant belief variance $V_*$, in units with $L=\Sigma=1$, and add public holidays of length $D=1/(2a)$ and
+period $P=D^6$. The belief is $N(\hat y,V)$. Off the holidays $\beta V_*=(1-2aV_*)^{1/2}$, so $\gamma_1=\beta V_*-1=O(a)$. During a holiday $V$ grows to order $D$, and after it
+$V'=1-2aV-\beta^2V^2$ returns $V$ to within any fixed $\varepsilon>0$ of $V_*$ in a bounded time. The integral of $\gamma_1^2$ over a holiday and this return is $O(D)$, and
+$2a\langle\hat y^2\rangle_H=\langle\gamma_1^2\rangle_H-\E\hat y_H^2/H$, so $\limsup_H\langle\hat y^2\rangle_H=O(D/(aP)+a)\to0$, and $\limsup_HY_H\to V_*$. Windows of
+length $T$ that meet no holiday and no return form a share of time that tends to $1$. On them $|V-V_*|\le\varepsilon$ and
+$|\gamma_1|=O(\varepsilon+a)$, so $\hat y$, with $d\hat y=-a\hat y\,dt+\gamma_1dI$, moves by $O(\varepsilon)+o(1)$ in root mean square on average, and $\varepsilon$ is arbitrary. A Gaussian law whose variance is near $V_*$ changes little in total variation when its mean
+and variance change little, so $\hat g$ hardly moves for bounded $g$. So the family is bulk rigid. By the bound of Remark~\ref{xt:rem:holiday} its
+moments of order $2n\ge12$ are at least a constant times $D^{n-5}$ and are unbounded as $u\to0$, so it lies in no $\mathcal T_K$. This linear rule is not nearly optimal, so nothing
+follows about nearly optimal profiles.
+\end{remark}
+
+What the surplus does give is rigidity of the first two moments. By Lemma~\ref{xt:lem:second} $\langle\gamma_1^2\rangle_H$ is $O(u)$ in the long run when the
+loss is $O(u)$. Since $\gamma_1=-1$ whenever the public knows that no orders are sent, these times are a share $O(u)$. What is missing is the same for the rest of the shape of the belief.
+
+\subsection{Route one: best replies of an equilibrium}\label{xt:sec:best}
+
+In the long-run game the payoff is a lower limit of averages. A change of behaviour on a set of times of density zero changes nothing, so an
+equilibrium says nothing about single states. Information on states comes only from deviations that recur with positive density. Against the
+fixed price rule such a deviation can be evaluated only if it keeps the law of the order flow. By Theorem~\ref{ef:thm:mimic} a deviation that keeps the forecast
+functional $\hat x$ keeps the law of the flow, and its payoff is $\langle\E[x'\mu]-\vk\E|x'|\rangle$ minus a constant that does not depend
+on it. The difficulty is to return to equilibrium play after a deviation.
+
+\begin{remark}[splicing, and what it costs]\label{xt:rem:splice}
+Let a deviation that keeps $\hat x$ end at time $s_1$. The trader can draw a fictitious private history from its equilibrium conditional law given the
+flow up to $s_1$, continue it with the true news, and play the equilibrium strategy on it. The value, the flow and the private randomisation then
+have the equilibrium joint law after $s_1$, so rent and price terms are those of equilibrium. Write $p'$ for the trader's own
+forecast of $\mu_{s_1}$ given the flow, $\tilde e$ for the fictitious error at $s_1$ and $Z=\int_{s_1}^\infty e^{-a(t-s_1)}x_t\,dt$. Given the flow up to
+$s_1$, the true $\mu_{s_1}$ is independent of the play after $s_1$. Hence revenue after $s_1$ is that of equilibrium plus
+\[
+ \E\bigl[\E[Z\mid\xcF_{s_1}]\,(p'-p_{s_1})\bigr]-\E[\tilde e\,Z]
+\]
+(formal: $Z$ need not be integrable). The second term is the value that equilibrium play draws from knowing its error at $s_1$. It is of order
+$V_*$ in the units above, of order one, whatever the deviation did. The first vanishes for centred profiles.
+
+Formally, removing one excursion of the reference error of duration $D$ gains of order $aD^2$ through the revenue identity of Lemma~\ref{cv:lem:ref}(ii). So
+splicing excludes, formally, recurring excursions longer than about $a^{-1/2}$, that is $u^{-1/2}L^2/\Sigma$ in time and $u^{-1/4}L$ in space. The
+moments of $\mathcal T_K$, and bulk rigidity, concern the scale $L$. This mismatch is where route one stops: the equilibrium continuation
+draws an information rent of order one from the true error, and a deviation that changes the error must give it up.
+\end{remark}
+
+\subsection{Route two: truncation}\label{xt:sec:trunc}
+
+The moment chain closes because the derivative of a polynomial is a polynomial of lower degree, down to the constant $1$ with $\gamma_0=0$. For a general
+$g$ with bounded derivatives the same computation as in Lemma~\ref{xc:lem:chain} gives
+\begin{equation}\label{xt:eq:general}
+ d\hat g=-\bigl(a\,\E[yg'(y)\mid\xcF]+\Gamma_{g'}\bigr)dt+\Gamma_g\,dI,\qquad
+ \Gamma_h=\E[h(y)\xcx\mid\xcF]-\E[h'(y)\mid\xcF] .
+\end{equation}
+This is proved like Lemma~\ref{xc:lem:chain}. Bulk rigidity asks that $\Gamma_g$ and $\Gamma_{g'}$ be small for bounded $g$. For bounded $g$ the hierarchy $g,g',g'',\dots$ never
+reaches a constant, and the energy estimate at each level returns the next level with a coefficient of order one. For the characteristic function
+$g=e^{i\theta y}$ the hierarchy closes after one step, $\Gamma_{g'}=i\theta\Gamma_g$, but the term $\theta\langle\Im(\bar{\hat g}\,\Gamma_g)\rangle$ in the
+energy has no sign and no small factor.
+
+Truncated polynomials $y^n\chi(y/A)$ close the chain up to a leak from $A<|y|<2A$. In the energy of level $n$ the leak is at most of order (orders of magnitude, not proved)
+\[
+ A^{2n-1}\bigl\langle|\xcx|\,1_{\{|y|>A\}}\bigr\rangle+A^{2n-2}\,\Pp\text{-average of }\{|y|>A\} ,
+\]
+and the number of levels needed grows with the accuracy. So the leak is small only if the volume of surprise orders sent while $|y|>A$, and the time
+spent there, decay faster than every power of $A$. That is again a condition on tails, now weighted by orders, and the surplus controls neither: it bounds the
+time average of $y^2$ and the total volume, not where the volume is sent. A concave function of a nonnegative moment, such as $\sqrt{M_{2n}+v}$, bounds
+$\gamma_{2n}$ on events where $M_{2n}$ is bounded using only the average of $M_{2n}^{1/2}$. The drift term then requires the global average of $|\gamma_{2n-1}|$,
+which involves $\langle|\xcx|\,|y|^{2n-1}\rangle$ and is not controlled either. Changing the profile only where $|y|>AL$ changes the public filter
+everywhere, because the market's forecast of the order depends on the whole profile, and the surplus of the changed profile is not computed by these tools.
+Route two stops at this point. The quantity that would close it is the order volume weighted by powers of the error, $\langle|\xcx|\,|y|^n\rangle$, which bulk rigidity does not need but the
+moment arguments above do. No statement here excludes another argument.
+
+\subsection{Route three: a better profile}\label{xt:sec:better}
+
+By Theorem~\ref{xt:thm:reduce} a family that beats the constant by a fixed factor is not bulk rigid. On a set of times whose density does not vanish, the
+public belief about the reference error must change its shape by a fixed amount within times of order $L^2/\Sigma$. A forecast that is constant over such a window does not
+help (Lemma~\ref{xc:lem:static}). We expect the gain, if any, to come from a forecast that changes on the time scale of the band itself, for instance a
+public signal that alternates the side on which the trader stays silent. We have not found such a profile, and we do not know whether the
+rent it saves exceeds the volume needed to move the public belief that fast.
+
+\subsection{Near the uniform law}\label{xt:sec:local}
+
+The least loss is approached when the public belief is close to the uniform law $U$ on $[-L,L]$. Near $U$ the possible gain can be bounded without any further condition on tails or shape. For a
+law $f$ with a first moment let $d(f)$ be its Wasserstein distance of order one from $U$, in units of $L$, and write $d_t=d(f_t)$ for the public belief $f_t$ about $y_t$.
+
+\begin{proposition}[a gain near the uniform law is of second order]\label{xt:prop:local}
+There are absolute constants $C$ and $\delta_0>0$ such that for $\delta\le\delta_0$, $u\le1$ and every profile, centred or not, with
+\begin{equation}\label{xt:eq:near}
+ \limsup_{H\to\infty}\bigl\langle(1+\E[|x|\mid\xcF])\,1_{\{d_t>\delta\}}\bigr\rangle_H\le\delta^2
+\end{equation}
+in the units above,
+\[
+ 1-\frac\Pi\cz\ \ge\ \Bigl(\frac32-C\delta^2-Cu\Bigr)u .
+\]
+\end{proposition}
+
+\begin{proof}
+It suffices to consider horizons with $\ell_H\le2u$. Then $X_H=\langle|x|\rangle_H$, $Y_H$ and $\E y_H^2/H$ are bounded. Constants $C$ are absolute and may change, and
+$o_H$ stands for terms that tend to $0$ as $H\to\infty$ for the given profile.
+
+\emph{Step 1 (an identity).} Let $\psi(y)=\frac12(3y-y^3)$ for $|y|\le1$ and $\psi(y)=\operatorname{sgn}y$ otherwise. It is continuously differentiable, $|\psi|\le1$, and
+$\psi'=\frac32-\frac32y^2+q$ with $q=\frac32(y^2-1)_+$. Put
+\[
+ m=\E[\psi(y)\mid\xcF],\qquad S_H=\bigl\langle|x|-x\psi(y)\bigr\rangle_H\ge\bigl\langle|x|(1-|\psi(y)|)\bigr\rangle_H\ge0 .
+\]
+It\^o's formula for the primitive of $\psi$ gives $\langle\xcx\psi\rangle_H=\langle\psi'\rangle_H-a\langle y\psi\rangle_H+o_H$. Hence
+\begin{equation}\label{xt:eq:identity}
+ X_H+\tfrac32Y_H=\tfrac32+\langle q\rangle_H+S_H+\langle\hat xm\rangle_H-a\langle y\psi\rangle_H+o_H .
+\end{equation}
+Only the term with the forecast $\hat x$ can lower the right side below $\frac32$ by more than $Cu$.
+
+\emph{Step 2 (the forecast is small).} Let $G=\{d_t\le\delta\}$ and $N_H=\langle|\hat x|1_G\rangle_H$. Fix a smooth $\chi\ge0$ with support in $[-\frac12,\frac12]$ and $\int\chi\,dU=1$. As $\int\chi'dU=\int\chi''dU=0$, on $G$ the
+numbers $\hat\chi-1$, $\E[\chi'\mid\xcF]$ and $\E[\chi''\mid\xcF]$ are at most $C\delta$ in absolute value. By \eqref{xt:eq:general}
+\[
+ d\hat\chi=-\bigl(a\,\E[y\chi'\mid\xcF]+\Gamma_{\chi'}\bigr)dt+\Gamma_\chi dI,\qquad \Gamma_\chi=\E[\chi x\mid\xcF]-\hat x\hat\chi-\E[\chi'\mid\xcF],
+\]
+and the same formula holds for $\Gamma_{\chi'}$. On the support of $\chi$ and $\chi'$ one has $1-|\psi|\ge\frac5{16}$, so $\langle(\chi+|\chi'|)|x|\rangle_H\le CS_H$. On $G$, for small $\delta$, $\hat\chi\ge\frac12$, and therefore
+\[
+ N_H\le C\bigl(\langle\Gamma_\chi^2\rangle_H^{1/2}+S_H+\delta\bigr).
+\]
+The energy identity for $(\hat\chi-1)^2$ gives $\langle\Gamma_\chi^2\rangle_H\le2\langle|\hat\chi-1|\,(a|\E[y\chi'\mid\xcF]|+|\Gamma_{\chi'}|)\rangle_H+o_H$. On $G$ the integrand is at most
+$C\delta(u+\E[|\chi'x|\mid\xcF]+\delta|\hat x|+\delta)$. Off $G$ it is at most $C(1+\E[|x|\mid\xcF])$, which \eqref{xt:eq:near} controls. So
+\[
+ \langle\Gamma_\chi^2\rangle_H\le C(\delta u+\delta S_H+\delta^2N_H+\delta^2)+o_H,\qquad\text{hence}\qquad N_H\le C(\delta+u+S_H)+o_H .
+\]
+
+\emph{Step 3 (conclusion).} As $\int\psi\,dU=0$, $|m|\le\frac32\delta$ on $G$. With \eqref{xt:eq:near} for the times off $G$,
+$|\langle\hat xm\rangle_H|\le C\delta N_H+\delta^2+o_H\le C(\delta^2+\delta u+\delta S_H)+o_H$. For small $\delta$ the term $C\delta S_H$ is at most $\frac12S_H$. So \eqref{xt:eq:identity} gives
+\[
+ X_H+\tfrac32Y_H\ \ge\ \tfrac32+\langle q\rangle_H+\tfrac12S_H-C\delta^2-Cu-o_H ,
+\]
+and $(\ell_H+E_H)/u\ge\frac32Y_H+X_H$, as in Step~6 of the proof of Theorem~\ref{xc:thm:main}.
+\end{proof}
+
+The proof gives more: if such a profile loses at most $\frac32u$, then its excess tail $\langle\frac32(y^2-1)_+\rangle_H$ and its volume away from the edges are $O(\delta^2+u)$ in the long run. The proposition does not say that a
+profile which beats the constant is close to $U$. That is not known, so nothing follows here for all profiles or for all equilibria.
+
+\begin{remark}[where the local argument stops]\label{xt:rem:localstop}
+We could not replace $C\delta^2$ by $0$. For a belief that does not move, Lemma~\ref{xc:lem:static} does so. For a moving belief one has to show that movement of the bulk costs more in the tail
+than the forecast can save, and the only charge for movement in \eqref{xt:eq:identity} is $\langle q\rangle_H$. Formally (\eqref{xt:eq:general} was proved for bounded derivatives, and $q$ is unbounded with a jump in $q'$)
+\[
+ d\hat q=-\bigl(a\,\E[yq'\mid\xcF]+\Gamma_{q'}\bigr)dt+\Gamma_qdI,\qquad q'(y)=3y\,1_{\{|y|>1\}} .
+\]
+Formally, suppose that the bulk moves at a rate of size $\gamma$, that $\Gamma_q$ is of the same size, and that $|\Gamma_{q'}|\le C\gamma$ at all times. It\^o's formula for concave functions of $\hat q$, as in Lemma~\ref{xt:lem:second}, combined with the energy of
+$m$, then gives $\gamma\le C\langle q\rangle$. Movement costs an amount of first order in $\gamma$, whereas over a window it changes $m$ by an amount of order $\gamma$, which with a forecast of order $\delta$ saves only order $\delta\gamma$. This comparison is heuristic.
+
+The obstacle is the bound on $\Gamma_{q'}$. The function $q'$ jumps at $y=\pm1$, so $\Gamma_{q'}$ contains the density of the public belief at the edges and the surprise orders sent there. Orders at the edges have the right sign and
+cost nothing in $S_H$, since $|\psi|=1$ there, and the surplus bounds only their average volume, not their size at one time or their relation to the movement of the bulk. Bursts at the edges could make $|\Gamma_{q'}|$ large
+while the bulk moves little. Then the estimate $\gamma\le C\langle q\rangle$ is lost. A smoother $q$ is not available in this argument: the shape of $\psi$ near the edges is fixed by the requirement that \eqref{xt:eq:identity} be sharp at $U$. What
+is missing is an estimate of the exchange of mass between the edge layer and the tail that does not depend on the size of the orders in the layer.
+\end{remark}
+

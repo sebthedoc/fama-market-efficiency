@@ -1,0 +1,22 @@
+benchmark a=1/4, Sigma=sigma_z=1, k=1/10
+  Phi in [0.46557791001607449749477812189698422, 0.46557791001607449749477812189723074]
+  T0 in [1.0193011037519578012882192140125761, 1.019301103751957801288219214013365]
+  beta in [0.97052654609658442901222069209622284, 0.9705265460965844290122206920970117]
+  gamma in [0.79858908493101606087210359730256735, 0.79858908493101606087210359730286317]
+  gamma >= k/pi (rate increases in v from gamma on)              ok
+  rate at gamma equals Phi (difference contains 0, width<1e-20)  ok
+table: eta, T, N, eps, h, M0; loss bound certified at the printed parameters
+  eta=0.20 T=7.1 N=10 eps=0.1 h=0.1 M0=16.7  (search value 16.60) loss <= 0.18842
+  N1>0, M0>=eps, loss<=eta (interval)                            ok
+  eta=0.10 T=14.2 N=10 eps=0.1 h=0.1 M0=17.7  (search value 17.67) loss <= 0.09823
+  N1>0, M0>=eps, loss<=eta (interval)                            ok
+  eta=0.05 T=28.5 N=20 eps=0.05 h=0.1 M0=18.8  (search value 18.75) loss <= 0.04820
+  N1>0, M0>=eps, loss<=eta (interval)                            ok
+  eta=0.02 T=71.2 N=20 eps=0.05 h=0.1 M0=20.0  (search value 20.00) loss <= 0.01997
+  N1>0, M0>=eps, loss<=eta (interval)                            ok
+private start: cost sigma_z sqrt(V0/(2a)) = 2.0000
+  a=0.25 bound 2.0000 costs ['0.3849', '1.1654', '0.5778', '0.2063']
+  cost below the bound (floating point)                          ok
+  a=1.00 bound 0.5000 costs ['0.0250', '0.2039', '0.2787', '0.1431']
+  cost below the bound (floating point)                          ok
+failures: 0

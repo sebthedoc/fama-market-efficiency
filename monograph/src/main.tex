@@ -1,4 +1,4 @@
-% Edition v40.1
+% Edition v41.0
 \documentclass[11pt,oneside]{book}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -16,7 +16,7 @@
   linkcolor=blue!50!black,
   citecolor=blue!50!black,
   urlcolor=blue!50!black,
-  pdftitle={The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency (Edition v40.1)},
+  pdftitle={The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency (Edition v41.0)},
   pdfauthor={Sebastian Sonntag}
 }
 
@@ -40,78 +40,55 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
 
+\input{preamble_parts.tex}
+
 \begin{document}
 
 \frontmatter
-\input{chapters/00_front_and_intro.tex}
+\input{chapters/00_front_and_intro__00}
+\input{chapters/00_front_and_intro__01}
+\input{chapters/00_front_and_intro__02}
+\input{chapters/00_front_and_intro__03}
 \clearpage
 \tableofcontents
+\clearpage
+\markboth{COMMON SHEET}{}
+\begin{frontnumbering}
+\input{front/common_sheet.tex}
+\end{frontnumbering}
 
 \mainmatter
-\part*{The four laws}\addcontentsline{toc}{part}{The four laws}
-\input{chapters/02_law1_cost_of_info.tex}
-\input{chapters/sec_law1_primitives.tex}
-\input{chapters/sec_law1_dynamic.tex}
-\input{chapters/sec_law1_verification.tex}
-\input{chapters/03_law2_noise_floor.tex}
-\input{chapters/04_law3_strategic_and_disclosure.tex}
-\input{chapters/05_law4_capacity_and_cetin.tex}
-\input{chapters/06_verification_timing.tex}
-\input{chapters/07_mechanism_and_fragility.tex}
-\part*{Extensions}\addcontentsline{toc}{part}{Extensions}
-\input{chapters/11_joint_budget_theorem.tex}
-\input{chapters/sec_four_laws.tex}
-\input{chapters/sec_joint_budget_solved.tex}
-\input{chapters/sec_joint_mono_comp.tex}
-\input{chapters/sec_joint_indep.tex}
-\input{chapters/sec_joint_indep_generic.tex}
-\input{chapters/sec_joint_moving_rt.tex}
-\input{chapters/12_beyond_linear_law3.tex}
-\input{chapters/sec_rent_descent.tex}
-\input{chapters/16_nongaussian_law3.tex}
-\input{chapters/sec_monopoly_laws.tex}
-\input{chapters/13_dynamic_capacity.tex}
-\input{chapters/sec_law4_adaptive.tex}
-\input{chapters/sec_law4_gauss_floor.tex}
-\input{chapters/sec_law4_reg_ceil.tex}
-\input{chapters/sec_law4_tau0.tex}
-\input{chapters/sec_law4_clockless.tex}
-\input{chapters/sec_law4_decoy_floor_ic.tex}
-\input{chapters/sec_law4_eq_floor.tex}
-\input{chapters/sec_law4_fc_bifurcation.tex}
-\input{chapters/14_jump_noise_and_multimark.tex}
-\input{chapters/17_identification_map.tex}
-\part*{Companion: Empirical Diagnostics and Pre-Registration}\addcontentsline{toc}{part}{Companion: Empirical Diagnostics and Pre-Registration}
-\input{chapters/part_companion_note.tex}
-\input{chapters/08_empirical_diagnostics.tex}
-\input{chapters/15_prereg_empirical_protocol.tex}
-\part*{Formal verification, satellites and open problems}\addcontentsline{toc}{part}{Formal verification, satellites and open problems}
-\input{chapters/09_lean_and_boundary.tex}
-\input{chapters/10_open_problems_and_refs.tex}
-
-\appendix
-\part*{Appendices: complements and proofs}\addcontentsline{toc}{part}{Appendices: complements and proofs}
-\input{chapters/app_hidden_entry.tex}
-\input{chapters/sec_law3_hidden_floor.tex}
-\input{chapters/app_delta_cs.tex}
-\input{chapters/app_nonlinear_uniqueness.tex}
-\input{chapters/app_nu_macro.tex}
-\input{chapters/app_nu_mt.tex}
-\input{chapters/app_nu_dynamic.tex}
-\input{chapters/app_nongaussian_limits.tex}
-\input{chapters/app_binary_d4.tex}
-\input{chapters/app_binary_n1_exact.tex}
-\input{chapters/app_law4.tex}
-\input{chapters/app_secret_audit.tex}
-\input{chapters/app_audit_transfer.tex}
-\input{chapters/app_audit_bond.tex}
-\input{chapters/app_filter_reg.tex}
-\input{chapters/app_filter_linear.tex}
-\input{chapters/app_supplement.tex}
-\input{chapters/app_complements_a.tex}
-\input{chapters/app_complements_b.tex}
+\bookpart{1}{The four laws}
+\IfFileExists{front/p1.tex}{\begin{frontnumbering}\input{front/p1.tex}\end{frontnumbering}\clearpage}{}
+\input{parts/p1}
+\bookpart{2}{Strategic trade}
+\IfFileExists{front/p2.tex}{\begin{frontnumbering}\input{front/p2.tex}\end{frontnumbering}\clearpage}{}
+\input{parts/p2}
+\bookpart{3}{A market that pays all its bills}
+\IfFileExists{front/p3.tex}{\begin{frontnumbering}\input{front/p3.tex}\end{frontnumbering}\clearpage}{}
+\input{parts/p3}
+\bookpart{4}{Contracts for trading capacity}
+\IfFileExists{front/p4.tex}{\begin{frontnumbering}\input{front/p4.tex}\end{frontnumbering}\clearpage}{}
+\input{parts/p4}
+\bookpart{5}{The cost of trading}
+\IfFileExists{front/p5.tex}{\begin{frontnumbering}\input{front/p5.tex}\end{frontnumbering}\clearpage}{}
+\input{parts/p5}
+\bookpart{6}{News that jumps}
+\IfFileExists{front/p6.tex}{\begin{frontnumbering}\input{front/p6.tex}\end{frontnumbering}\clearpage}{}
+\input{parts/p6}
+\bookpart{7}{The watched agent}
+\IfFileExists{front/p7.tex}{\begin{frontnumbering}\input{front/p7.tex}\end{frontnumbering}\clearpage}{}
+\input{parts/p7}
+\bookpart{8}{Audits and penalties}
+\IfFileExists{front/p8.tex}{\begin{frontnumbering}\input{front/p8.tex}\end{frontnumbering}\clearpage}{}
+\input{parts/p8}
+\bookpart{9}{Measurement}
+\IfFileExists{front/p9.tex}{\begin{frontnumbering}\input{front/p9.tex}\end{frontnumbering}\clearpage}{}
+\input{parts/p9}
+\bookrecord
+\input{parts/record}
 
 \backmatter
-\input{main_v400.bbl}
+\input{main_v410.bbl}
 
 \end{document}

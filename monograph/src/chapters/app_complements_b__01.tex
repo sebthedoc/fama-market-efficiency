@@ -1,0 +1,297 @@
+% piece of app_complements_b
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\section{Variance deflation under the causal and the smoothing filter}
+\label{cb:sec:mark}
+
+Can a trader in the economy of Chapter~\ref{sec:timing} earn more than
+the recommended profit rate while making the fundamental look better
+known than it should be? Two notions of ``known'' give opposite answers.
+A deviation that keeps the causal conditional variance at or below its
+recommended level cannot pay, in a class that contains every linear
+Gaussian strategy (Theorem~\ref{cb:thm:causal}). A deviation that lowers
+the variance of the two-sided smoother can pay, and it can do so while
+the order flow remains a Brownian motion
+(Proposition~\ref{cb:prop:self}, Corollary~\ref{cb:cor:deflation}).
+Strategies whose conditional variance has a martingale part are not
+covered, and the set of profitable filters is not characterised.
+
+The setting is that of Definition~\ref{vt:st:1} of Chapter~\ref{sec:timing} with
+$\sigma=1$ and with the fundamental written $\theta$. Let $a>0$,
+$\Sigma>0$, $T>0$ and $v\in(0,\Sigma/(2a))$, and put
+\[
+ l(P)=\sqrt{\Sigma-2aP},\qquad l_v=l(v),\qquad b_v=\frac{l_v}{v},\qquad
+ J_0(P)=l(P)-\frac{l(P)^2}{2TP}.
+\]
+The fundamental solves $d\theta=-a\theta\,dt+\sqrt\Sigma\,dW^\theta$
+with $0<\operatorname{Var}\theta_0<\infty$, and order flow is
+$dQ=x\,dt+dW^z$, $Q_0=0$, with independent Brownian motions
+$W^\theta,W^z$. A strategy $x$ is progressively measurable for the full
+filtration with $\E\int_0^tx_s^2\,ds<\infty$ for every $t$. The posted
+price is the filter with the recommended constant gain,
+\[
+ dp_t=-ap_t\,dt+l_v\,dQ_t,\qquad e_t=\theta_t-p_t ,
+\]
+with $p_0$ a constant, and the long-run payoff of $x$ is
+\[
+ G(x)=\limsup_{H\to\infty}\frac1H\,\E\int_0^H
+ \Bigl(e_tx_t-\frac{x_t^2}{2T}\Bigr)dt .
+\]
+Thus $J_0=J+kT$ in the notation of Chapter~\ref{sec:timing}, and
+$J_0(v)$ is the payoff of the recommended strategy $x=b_ve$. Write
+$\E[\,\cdot\,]_H=H^{-1}\E\int_0^H\cdot\,dt$. Throughout the section
+\begin{equation}\label{cb:eq:standing}
+ b_v\le T,\qquad \pi_v=\frac1{l_v}\Bigl(1-\frac{b_v}{T}\Bigr)\ge0,\qquad
+ \lambda=\frac{b_v^2}{2T}-a\pi_v=\frac{\Sigma}{2Tv^2}-\frac a{l_v}>0 .
+\end{equation}
+The number $\lambda$ equals $J'(v)$ of Lemma~\ref{vt:st:3}, so the last condition
+is $v<w$ in the notation of that lemma, and \eqref{cb:eq:standing} is
+part of Assumption~\ref{vt:st:4}.
+
+\begin{theorem}[second moment of the pricing error]\label{cb:thm:second}
+For every strategy $x$ and every $H>0$,
+\[
+ \E\Bigl[ex-\frac{x^2}{2T}\Bigr]_H-J_0(v)
+ =\lambda\bigl(\E[e^2]_H-v\bigr)
+ -\frac1{2T}\,\E\bigl[(x-b_ve)^2\bigr]_H
+ +\frac{\pi_v}{2H}\bigl(\E e_0^2-\E e_H^2\bigr).
+\]
+Hence $\limsup_{H\to\infty}\E[e^2]_H\le v$ implies $G(x)\le J_0(v)$.
+\end{theorem}
+
+\begin{proof}
+The error solves
+$de=(-ae-l_vx)\,dt+\sqrt\Sigma\,dW^\theta-l_v\,dW^z$, and its second
+moment is locally bounded because $x$ is square integrable. It\^o's
+formula gives
+\[
+ \frac d{dt}\,\E\frac{\pi_ve^2}2
+ =-a\pi_v\,\E e^2-\pi_vl_v\,\E[ex]+\frac{\pi_v}2(\Sigma+l_v^2).
+\]
+Since $\pi_vl_v=1-b_v/T$,
+\[
+ ex-\frac{x^2}{2T}=-\frac1{2T}(x-b_ve)^2+\frac{b_v^2}{2T}e^2
+ +\pi_vl_v\,ex .
+\]
+Taking expectations, eliminating $\pi_vl_v\E[ex]$ with the first display
+and averaging over $[0,H]$ gives the identity with $J_0(v)$ replaced by
+$\frac{\pi_v}2(\Sigma+l_v^2)+\lambda v$. These are equal: from
+$\Sigma=l_v^2+2av$ and $b_vv=l_v$,
+\[
+ \frac{\pi_v}2(\Sigma+l_v^2)+\lambda v
+ =\pi_vl_v^2+\frac{b_v^2v}{2T}
+ =l_v-\frac{b_vl_v}{T}+\frac{b_vl_v}{2T}=J_0(v).
+\]
+The last claim follows from $\pi_v\ge0$ and $\lambda>0$.
+\end{proof}
+
+Let $\mathcal F^Q$ be the filtration of $Q$, and for a strategy $x$ put
+\[
+ \hat\theta_t=\E[\theta_t\mid\mathcal F^Q_t],\quad
+ P_t=\operatorname{Var}(\theta_t\mid\mathcal F^Q_t),\quad
+ u_t=\E[x_t\mid\mathcal F^Q_t],\quad
+ I_t=\operatorname{Cov}(\theta_t,x_t\mid\mathcal F^Q_t).
+\]
+The innovation $d\bar W=dQ-u\,dt$ is an $\mathcal F^Q$-Brownian motion.
+The filtering equations of \citet{fujisakikallianpurkunita1972} give
+$d\hat\theta=-a\hat\theta\,dt+I\,d\bar W$ and
+\[
+ dP=(\Sigma-2aP-I^2)\,dt
+ +\bigl(\operatorname{Cov}(\theta^2,x\mid\mathcal F^Q)
+ -2\hat\theta I\bigr)\,d\bar W .
+\]
+
+\begin{definition}\label{cb:def:nomart}
+A strategy $x$ has a \emph{conditional variance without martingale part}
+if $d\hat\theta=-a\hat\theta\,dt+I\,d\bar W$ and $P$ is absolutely
+continuous with $\dot P_t=\Sigma-2aP_t-I_t^2$ for almost every $t$,
+almost surely.
+\end{definition}
+
+This holds in the conditionally Gaussian models of
+\citet[Chapters~11 and~12]{liptsershiryaev2001b}, in which $x$ is
+linear in $\theta$ and in a finite-dimensional state with
+$\mathcal F^Q$-adapted coefficients and the conditional covariance
+solves a Riccati equation path by path. Every linear Gaussian strategy
+of any order and with any time-varying gain is of this kind, with or
+without public feedback.
+
+\begin{theorem}[causal conditional variance]\label{cb:thm:causal}
+Let $x$ have a conditional variance without martingale part. Let
+$q\in(0,1)$ be the root of $\frac T2(1-q)^2=\frac a{l_v}\,q$, and let
+$\bar P$ be a limit point of $\E[P]_H$ along a sequence
+$H_j\to\infty$ on which the limit superior defining $G(x)$ is attained.
+Then $\bar P\le\Sigma/(2a)$ and
+\[
+ G(x)\le M(\bar P),\qquad
+ M(P)=J_0(P)+\frac{q}{2l_v}\bigl(l(P)-l_v\bigr)^2 ,
+\]
+with $M(0)=-\infty$. The function $M$ is strictly concave with
+$M(v)=J_0(v)$ and $M'(v)=\lambda$, so that
+\[
+ G(x)-J_0(v)\le\lambda\,(\bar P-v),
+\]
+and $G(x)\le J_0(v)$ whenever $\bar P\le v$.
+\end{theorem}
+
+In words: a trader who deviates from the recommended rule cannot gain unless the
+public's causal uncertainty rises on average. The argument is concavity: the best
+payoff at a given average variance has slope $\lambda$ at the recommended point.
+It covers every strategy whose conditional variance has no martingale part. It
+does not extend to the variance seen with hindsight: a deviation can lower that
+variance and still pay (Proposition~\ref{cb:prop:self} and
+Corollary~\ref{cb:cor:deflation}).
+
+\begin{proof}
+Put $\tilde x=x-u$, $\tilde\theta=\theta-\hat\theta$,
+$\delta=\hat\theta-p$ and $\pi_u=q/l_v$. The variance $P_0$ is the
+constant $\operatorname{Var}\theta_0>0$, and $\E P_H\le\E\theta_H^2$ is
+bounded in $H$. Averaging $\dot P=\Sigma-2aP-I^2$ gives
+$\E[I^2]_H=\Sigma-2a\,\E[P]_H+o(1)$ as $H\to\infty$, so
+$\bar P\le\Sigma/(2a)$. By the Cauchy--Schwarz inequality
+$I^2\le P\,\E[\tilde x^2\mid\mathcal F^Q]$. Hence
+$\frac d{dt}\log P\ge-2a-\E[\tilde x^2\mid\mathcal F^Q]$, so $P_t>0$ for
+all $t$, and
+\[
+ \E[\tilde x^2]_H\ge\E\Bigl[\frac{I^2}{P}\Bigr]_H
+ =\E\Bigl[\frac\Sigma P-2a\Bigr]_H-\frac{\E\log P_H-\log P_0}{H}
+ \ge\frac{\Sigma}{\E[P]_H}-2a-o(1).
+\]
+The last step uses Jensen's inequality for $1/P$ and
+$\E\log P_H\le\log\E\theta_H^2$. Since $\tilde\theta$ and $\tilde x$
+are conditionally centred and $\delta,u$ are $\mathcal F^Q$-adapted,
+\[
+ \E\Bigl[ex-\frac{x^2}{2T}\Bigr]
+ =\E\Bigl[I-\frac{\tilde x^2}{2T}\Bigr]
+ +\E\Bigl[\delta u-\frac{u^2}{2T}\Bigr].
+\]
+Next, $d\delta=(-a\delta-l_vu)\,dt+(I-l_v)\,d\bar W$. The inequality
+\[
+ \delta u-\frac{u^2}{2T}-a\pi_u\delta^2-\pi_ul_v\,\delta u\le0
+\]
+holds for all real $\delta,u$: its maximum over $u$ is
+$\bigl(\frac T2(1-q)^2-a\pi_u\bigr)\delta^2$, which vanishes by the
+choice of $q$. It\^o's formula for $\pi_u\delta^2/2$ therefore gives
+\[
+ \E\Bigl[\delta u-\frac{u^2}{2T}\Bigr]_H
+ \le\frac{\pi_u}2\,\E\bigl[(I-l_v)^2\bigr]_H+\frac{\pi_u\delta_0^2}{2H}.
+\]
+Adding the two parts, with $1-\pi_ul_v=1-q>0$,
+$\E[I]_H\le(\E[I^2]_H)^{1/2}$ and $l_H=l(\E[P]_H)$,
+\[
+ \E\Bigl[ex-\frac{x^2}{2T}\Bigr]_H
+ \le(1-q)\,l_H+\frac{\pi_u}2\bigl(l_H^2+l_v^2\bigr)
+ -\frac{l_H^2}{2T\,\E[P]_H}+o(1)=M\bigl(\E[P]_H\bigr)+o(1).
+\]
+Passing to the limit along $H_j$ gives $G(x)\le M(\bar P)$. Finally,
+with $l'=-a/l$ and $l''=-a^2/l^3$,
+\[
+ M''(P)=-\frac{\Sigma}{TP^3}-\frac{a^2(1-q)}{l(P)^3}<0,\qquad
+ M'(v)=J_0'(v)=\frac{\Sigma}{2Tv^2}-\frac a{l_v}=\lambda ,
+\]
+and concavity gives $M(P)\le J_0(v)+\lambda(P-v)$.
+\end{proof}
+
+\begin{proposition}[self-centred controls]\label{cb:prop:self}
+Take $\Sigma=1$. Let $y$ be the output of a stable proper causal linear
+filter with transfer function $\mathsf H$ applied to $\theta$, let
+$r=\int y\,dt+W^z$, $\hat y_t=\E[y_t\mid\mathcal F^r_t]$ and
+$x=y-\hat y$. Then $Q$ is a Brownian motion and, in the stationary
+regime, the variance of $\theta_t$ given the whole path of $Q$ is
+\[
+ v_{\mathrm{sm}}=\int_{\R}
+ \frac{1}{\omega^2+a^2+|\mathsf H(i\omega)|^2}\,\frac{d\omega}{2\pi}.
+\]
+If moreover $\mathsf H(s)=b+g/(s+\rho)$ with $\rho>0$ and
+$g+b(\rho-a)\ne0$, and
+\[
+ R=\sqrt{a^2\rho^2+(b\rho+g)^2},\qquad
+ \alpha=\sqrt{a^2+\rho^2+b^2+2R},
+\]
+then
+\[
+ v_{\mathrm{sm}}=\frac{\rho^2+R}{2R\alpha},\qquad
+ K=\frac{R-a\alpha+a^2}{g+b(\rho-a)},\qquad
+ P=\frac{1-K^2}{2a},\qquad
+ G(x)=K-\frac{\alpha-a-\rho}{2T},
+\]
+where $P$ is the stationary causal conditional variance of $\theta$
+given $\mathcal F^Q$ and $K=I$ in the notation above.
+\end{proposition}
+
+\begin{proof}
+$Q=r-\int\hat y\,dt$ is the innovation process of $r$. It is a Brownian
+motion, it generates the filtration of $r$ because the system is linear
+and Gaussian, and $\E[x_t\mid\mathcal F^Q_t]=0$. Since $\theta$ and $r$
+are jointly Gaussian and stationary, smoothing from $Q$ equals
+smoothing from $r$, whose Wiener error spectrum is
+$S_\theta/(1+|\mathsf H|^2S_\theta)$ with
+$S_\theta(\omega)=(\omega^2+a^2)^{-1}$. For the one-pole filter the
+integrand is
+$(\omega^2+\rho^2)/(\omega^4+(\alpha^2-2R)\omega^2+R^2)$, whose
+denominator is $|(i\omega)^2+\alpha\,i\omega+R|^2$. The standard
+integrals $\int\omega^2|\cdot|^{-2}\frac{d\omega}{2\pi}=1/(2\alpha)$ and
+$\int|\cdot|^{-2}\frac{d\omega}{2\pi}=1/(2\alpha R)$ give
+$v_{\mathrm{sm}}$. The canonical spectral factor of
+$1+|\mathsf H|^2S_\theta$ is
+$(s^2+\alpha s+R)/((s+a)(s+\rho))$. With the state
+$(\theta,\xi)$, $\dot\xi=\theta-\rho\xi$, output row $C=(b,g)$ and
+Kalman gain $\kappa=(\kappa_1,\kappa_2)^\top$, the factor equals
+$1+C(s-F)^{-1}\kappa$, that is
+\[
+ \alpha=a+\rho+b\kappa_1+g\kappa_2,\qquad
+ R=a\rho+\kappa_1(b\rho+g)+a g\kappa_2 .
+\]
+Eliminating $\kappa_2$ gives $\kappa_1=K$ and $C\kappa=\alpha-a-\rho$.
+The first diagonal entry of the stationary Riccati equation reads
+$1-2aP-K^2=0$, and $\E(y-\hat y)^2=C\kappa$. Finally $\E[p\,x]=0$
+because $p$ is $\mathcal F^Q$-adapted, so
+$G(x)=\E[\theta(y-\hat y)]-\frac1{2T}\E(y-\hat y)^2
+=K-\frac{\alpha-a-\rho}{2T}$.
+\end{proof}
+
+\begin{corollary}[deflation pays under the smoother]
+\label{cb:cor:deflation}
+Let $\Sigma=1$, $a=0.3$, $v=0.2$ and
+$T=7.50667866457335721282$, the benchmark of Remark~\ref{vt:st:17}, and let
+$v_{\mathrm{sm}}^0=(2\sqrt{a^2+b_v^2})^{-1}$ be the smoothing variance
+under the recommended strategy, which is the case $\mathsf H\equiv b_v$.
+For $(b,g,\rho)=(1.77136,\,20.04064,\,4.16529)$ the strategy of
+Proposition~\ref{cb:prop:self} has
+\[
+ G(x)-J_0(v)=+0.00100,\qquad
+ v_{\mathrm{sm}}-v_{\mathrm{sm}}^0=-0.01245,\qquad
+ P-v=+0.03371 .
+\]
+\end{corollary}
+
+\begin{proof}
+The quantities are algebraic expressions in the stated decimal
+parameters. Their evaluation in ball arithmetic at 200 bits, by the program in
+\nolinkurl{verification/generators/v410_deflation} of the companion repository, gives
+$0.000999960$, $-0.012448377$ and $0.033714537$ with radii below
+$10^{-50}$, and \eqref{cb:eq:standing} holds with $b_v=4.6904$ and
+$\lambda=1.3454$.
+\end{proof}
+
+\begin{remark}\label{cb:rem:mark}
+The three signs are consistent with Theorem~\ref{cb:thm:causal}, whose
+bound here is $\lambda(P-v)=0.0454$: the strategy of
+Corollary~\ref{cb:cor:deflation} raises the causal variance, lowers the
+smoothing variance and earns more than $J_0(v)$, and by
+Proposition~\ref{cb:prop:self} it leaves no trace in the law of the
+order flow. The deficit identity of
+Section~\ref{sec:timing:rigidity} is the corresponding statement for
+recommended strategies of deterministic gain schedules;
+Theorem~\ref{cb:thm:causal} extends its sign to every deviation with a
+conditional variance without martingale part, and the invisibility of
+$x=y-\hat y$ is that of Lemma~\ref{vt:st:8} for a filter with memory. The
+first-order value of a mark at a secret date is governed by the
+two-sided smoother laws of the mark (Theorem~\ref{ha:thm:unif}); the
+corollary shows that the smoothing variance can fall while the payoff
+rises and the law of the order flow is unchanged. No characterisation
+of the filters $\mathsf H$ that earn more than $J_0(v)$ is claimed.
+\end{remark}
+
+\endgroup

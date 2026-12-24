@@ -13,12 +13,13 @@
       <a class="brand" href="index.html">The Price of Being Right</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="index.html">Overview</a>
-        <a href="results.html">Main Results</a>
+        <a href="results.html">Nine parts</a>
         <a href="implications.html">Implications</a>
         <a class="active" href="empirical.html">Empirical</a>
         <a href="literature.html">Literature</a>
         <a href="results-lean.html">Lean 4</a>
         <a href="method.html">How It Was Built</a>
+        <a href="history.html">Changes</a>
         <a href="reviews.html">Reviews</a>
         <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
       </nav>
@@ -26,8 +27,9 @@
   </header>
 
   <main>
-<p class="kicker">Companion to Chapter 13</p>
+<p class="kicker">Companion to Part 9</p>
 <h1>Empirical Diagnostics</h1>
+<div class="notice">In v41.0 this material is in <a href="results.html#part-9">Part 9</a>. The diagnostics are descriptive and test no theorem.</div>
 <p class="lead">Descriptive summaries from two prediction-market venues and from mutual-fund regulatory filings. No theorem depends on them, they are not tests of the theory, and the main data-quality gate of the fund-filing study is not met.</p>
 <div class="notice"><strong>Read first.</strong> Benchmark linkage reaches 90.32% of broad rows against a 95% gate and 76.66% of style rows against a 90% gate. Raw data and extraction pipelines are not distributed. The one empirical artifact in the repository is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/w99_ncsr_205_merged.json"><code>verification/w99_ncsr_205_merged.json</code></a>.</div>
 <div class="stat-row">
@@ -134,17 +136,15 @@
 <li>Binned reliability error is small on both venues (at most 0.0051 in every cohort with more than 300 events). This is average calibration, not a statement about any single price or about profits net of costs.</li>
 <li>On a fixed set of Polymarket markets, squared error is 30.6% lower one day before resolution than one week before. The panel does not identify the cause.</li>
 <li>The apparent square-root horizon law in order-book spreads comes from the tick rule.</li>
-<li>Within a fund, disclosed fees come out of net returns close to one for one at five and ten years on rows with an unambiguous benchmark, and this does not survive worst-case treatment of the remaining rows in seven of eight cells.</li>
+<li>Within a fund, disclosed fees come out of net returns close to one for one at five and ten years on rows with an unambiguous benchmark, and this does not survive worst-case treatment of the remaining rows in seven of eight cells (5 to 95 per cent support; with no assumption on the unlinked rows none of the eight slopes has a determined sign).</li>
 </ol>
 <p>For outside studies of neighbouring mechanisms, see the <a href="literature.html">literature alignment table</a>.</p>
 <p>Causal evidence on the theory is absent. It would need markets in which fundamental variance, research cost or capacity is varied by design.</p>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
-      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
-    </div>
+    <p>Sebastian Sonntag, Tampere University. Edition v41.0, 24 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
   </footer>
 </body>
 </html>

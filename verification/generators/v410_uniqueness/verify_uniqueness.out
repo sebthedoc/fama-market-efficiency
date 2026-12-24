@@ -1,0 +1,14 @@
+PASS J>0 on solutions, N=1                            cases  182795  failures 0  smallest margin 0.0147
+PASS J>0 on solutions, N>=3                           cases  220332  failures 0  smallest margin 1.83
+PASS N=2: 1-q theta < h inside the triangle           cases     437  failures 0  smallest margin 0.0273
+PASS N=2: J>0 outside the triangle                    cases  138900  failures 0  smallest margin 0.201
+PASS N=2: descending inside the triangle              cases     437  failures 0  smallest margin 0
+PASS U2 pointwise: d g_t/d tau >= 0                   cases    6368  failures 0  smallest margin 2.8e-11
+PASS U2 pointwise: d ln(tau^2 eta_t)/d ln tau > 0     cases    6368  failures 0  smallest margin 6.92e-06
+PASS exit side switches at most once                  cases     171  failures 0  smallest margin 0
+PASS g monotone (N=1)                                 cases     901  failures 0  smallest margin 1.4e-12
+PASS g monotone (N>=2)                                cases    5467  failures 0  smallest margin 8.68e-11
+PASS jac                                              cases     300  failures 0  smallest margin 0.0001
+PASS one stationary state                             cases      57  failures 0  smallest margin 0
+PASS tangent stays in the cone                        cases    6368  failures 0  smallest margin 1.07e-12
+total failures 0

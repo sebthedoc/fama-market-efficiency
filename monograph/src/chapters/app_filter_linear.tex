@@ -61,7 +61,7 @@ $a^+=\max(a,0)$. In these sections $\Xi_t$ is the cumulative squared
 size of the coefficients defined in \eqref{lf:eq:int}, $\cA_t$ and
 $\cB_t$ are the statistics of Definition~\ref{lf:D:stat}, and
 $\bar\kappa$ is a bound of the squared loading; the envelope process
-$A_t$ and the modulus $\kappa(\cdot)$ of the preceding sections do not
+$A_t$ and the modulus $\kappa(\cdot)$ of the first part of this appendix do not
 occur.
 
 \subsection{Model}
@@ -254,6 +254,17 @@ Let Assumptions~\ref{lf:A:state} and~\ref{lf:A:obs} hold.
 \item $\bar B$ is an $(\F_t)$ Brownian motion on $[0,T]$.
 \end{enumerate}
 \end{theorem}
+\paragraph{Remark (in words).}
+The initial value is the sum of an arbitrary variable with light tails
+and an independent Gaussian one. If the public knew the first, its
+estimate would be a Kalman filter, even when the intensity of trading
+depends on the whole past of the order flow. The public does not know it,
+so it averages these filters with weights that the data update. All of
+them have the same variance, which falls faster when trading has been
+more intense. The intensity may be unbounded, as long as its square is
+integrable in time on each path. The theorem describes the filter of a
+given solution. It does not show that a solution exists.
+
 The history dependence of the loading enters the filter only through
 the five statistics, and it enters the shape of the conditional law
 given $\xi$ only through the variance $\gamma_t$, which is a functional
@@ -278,7 +289,7 @@ Consequently, simultaneously for $t\le T$,
  P_t=-a+\tfrac S2J_t,\qquad M_t=\int_0^tg_r\cdot d\bar B_r,
 \end{equation}
 with $I_t=\tfrac12|c_t|^2V_t$ and $V_t^{-1}\le J_t\le\gamma_t^{-1}$.
-Moreover the Ville inequality of Chapter~\ref{ch:mechanism-fragility}
+Moreover the Ville inequality of Section~\ref{sec:pathwise}
 applies on $[0,T]$: for $\lambda>0$ and $0<\delta'<1$, with probability
 at least $1-\delta'$ every $(\F_t)$ stopping time $\tau\le T$ satisfies
 \begin{equation}\label{lf:eq:ville}
@@ -288,18 +299,39 @@ at least $1-\delta'$ every $(\F_t)$ stopping time $\tau\le T$ satisfies
 \end{equation}
 \end{theorem}
 
+\paragraph{Remark (in words).}
+For the linear rule the entropy accounts close on every path: the change
+in the public's uncertainty equals what news and drift add, minus what the
+order flow reveals, plus a fluctuation. No bound on the loading and no
+moment condition is needed, and the value may even move without Brownian
+noise. The second statement controls the fluctuation at all stopping
+times at once, with a chosen probability and at the cost of two penalty
+terms. The theorem says nothing about averages, since the fluctuation
+need not have mean zero without a further condition. It needs a Gaussian
+component in the initial law and does not cover jumps.
+
 \begin{theorem}[balance in expectation]\label{lf:T:exp}
 Under the hypotheses of Theorem~\ref{lf:T:reg} assume
 \begin{equation}\label{lf:eq:E}
  \E\int_0^T|c_t|^2(1+V_t)\,dt<\infty .
 \end{equation}
 Then $\E\sup_{t\le T}|H_t|<\infty$, $M$ is a martingale on $[0,T]$,
-$\E\int_0^TJ_t\,dt<\infty$ if $S>0$, and for $t\le T$
+$\E\int_0^TJ_t\,dt<\infty$, and for $t\le T$
 \[
  \E H_t-\E H_0+\int_0^t\E I_r\,dr
  =-at+\frac S2\int_0^t\E J_r\,dr .
 \]
 \end{theorem}
+
+\paragraph{Remark (in words).}
+The balance on each path becomes a balance of averages if the squared
+loading, weighted with one plus the conditional variance, has a finite
+expected integral over time. Then the fluctuation has mean zero and every
+term is finite. Every bounded loading satisfies the condition. This is
+the form in which Law~II uses the balance. The condition is sufficient
+and not necessary: for a Gaussian prior it is enough that the expected
+total information rate is finite. The theorem holds on a fixed finite
+horizon and says nothing about the limit of a long horizon.
 
 \begin{corollary}[Gaussian prior]\label{lf:C:gauss}
 Let $\Gamma_0=\delta_{x_0}$. Then $f_t=\varphi_{\gamma_t}(\cdot-m_t)$
@@ -320,7 +352,7 @@ Let $|c_t|^2\le\bar\kappa$ for a constant $\bar\kappa>0$, with $e$ as in
 Assumption~\ref{lf:A:obs}. Then \eqref{lf:eq:E} holds, so the
 conclusions of Theorems~\ref{lf:T:reg} and~\ref{lf:T:exp} hold without
 further hypotheses, and $2I_t\le\bar\kappa V_t$. If $a\ge0$, the stopped
-scalar noise floor of Chapter~\ref{ch:mechanism-fragility} holds with
+scalar noise floor of Section~\ref{sec:pathwise} holds with
 its constant $\kappa$ equal to $\bar\kappa$ and with $\bar K=0$: for
 every $(\F_t)$ stopping time $\tau\le T$ with $\E\tau>0$,
 \[
@@ -355,6 +387,17 @@ defined through the filter that the observation generates.
  $c_t=(\sqrt\rho,\fc^Q(t,Y))$, $\rho>0$, and $e_t=(0,-\fc^Q(t,Y)m_t)$.
 \end{enumerate}
 \end{proposition}
+
+\paragraph{Remark (in words).}
+When the price is the public's best estimate, the trader's rule depends
+on the price and the price depends on the orders. The first part says
+that in such a market the order flow, seen by the public, is pure noise:
+its increments cannot be predicted from the past. It still carries
+information, because it is correlated with the value. The second part
+says that such a market exists if the loading is bounded and the prior is
+Gaussian. The loading is prescribed. The proposition does not say that
+the trader would choose it, and it leaves existence open for unbounded
+loadings and other priors.
 
 \begin{remark}[how the closed loop fits Assumption~\ref{lf:A:obs}]\label{lf:R:loop}
 In part (i) of Proposition~\ref{lf:P:loop} the intercept $e=-cm$ is an
@@ -931,10 +974,10 @@ and $G_t=\int(m^0_t+\Psi_t\xi)^2w_t(d\xi)\le2n^2+2e^{2|a|T}C_n'$. The
 processes in the definition of $\tau_n$ are continuous and adapted, so
 $\tau_n\uparrow\infty$. Lemma~\ref{lf:L:verify} applies and gives
 \textup{(R1)--(R7)}. The balance \eqref{lf:eq:bal} is then the entropy
-balance theorem of Chapter~\ref{ch:mechanism-fragility}, with
+balance theorem of Section~\ref{sec:pathwise}, with
 $\operatorname{div}b=-a$ and no jump term, and $J\ge1/V$ is part of
 that theorem; $J\le1/\gamma$ is Lemma~\ref{fr:lem:conv}(f). The proof of
-the Ville inequality in Chapter~\ref{ch:mechanism-fragility} uses only
+the Ville inequality in Section~\ref{sec:pathwise} uses only
 the balance and the local square integrability of $g$, which holds
 because $|g_t|\le C_n|c_t|$ on $[0,\tau_n)$ by
 Lemma~\ref{fr:lem:conv}(d) and (e). With
@@ -989,7 +1032,12 @@ monotone convergence applies on the right. The limit identity at
 $\sigma$ has all terms finite. Therefore $M_\sigma$ is integrable with
 mean zero for every stopping time $\sigma\le T$, which makes $M$ a
 martingale; $\sigma=t$ gives the identity in expectation and
-$\sigma=T$ gives $\tfrac S2\E\int_0^TJ<\infty$. \qed
+$\sigma=T$ gives $\tfrac S2\E\int_0^TJ<\infty$. That
+$\E\int_0^TJ<\infty$ also when $S=0$ follows from
+$\tfrac{d}{dt}\gamma_t^{-1}=2a\gamma_t^{-1}+|c_t|^2-S\gamma_t^{-2}$, which
+gives $J_t\le\gamma_t^{-1}\le
+e^{2a^+T}\big(v_0^{-1}+\int_0^T|c_s|^2ds\big)$, an integrable bound by
+\eqref{lf:eq:E}. \qed
 
 \subsection{Proofs of the corollaries and of the closed loop}
 
@@ -1153,20 +1201,20 @@ The following are not covered.
  finite variance as in Theorem~\ref{fr:thm:jump} is expected; the
  filtering equation at each point would have to be derived again, and
  this is not done here. Jumps together with a nonlinear channel are
- covered by no result of this monograph.
+ covered by no result here.
 \item Loadings that depend on private information other than the
  current state, and loadings for which \eqref{lf:eq:int} fails.
 \item Existence of the closed loop with the Bayesian price when the
  loading is unbounded or the prior is not Gaussian
  (Remark~\ref{lf:R:loop}).
 \item The vector state. The scalar variance becomes the solution of a
- matrix Riccati equation driven by $c_tc_t^\top$; the steps are the
- same but are not written out.
+ matrix Riccati equation driven by $c_tc_t^\top$; this case is not
+ written out here.
 \end{enumerate}
 \end{remark}
 
 \begin{remark}[numerical checks]\label{lf:R:num}
-Three numerical checks in the companion repository accompany these
+Three numerical checks distributed with this edition accompany these
 sections. They are consistency checks of the identities and not
 evidence for the analytic clauses. (1) The algebra of
 Lemma~\ref{lf:L:fk}, Step~3, of Lemma~\ref{lf:L:path} and of the

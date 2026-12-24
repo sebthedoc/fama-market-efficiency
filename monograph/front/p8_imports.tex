@@ -1,0 +1,47 @@
+% Results that Part 8 names from other parts. Input after p8.tex.
+% No \label here: every number is that of the home part.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Imported}[2]{\par\medskip\noindent\emph{#1~\ref{#2}.}\ }
+\section*{Results named from other parts}
+
+No proof of a numbered result in this part uses another part. The first result below is used in one remark. The other two are named for comparison in an open problem.
+
+\subsection*{The envelope for rented capacity (proved in Part 1)}
+
+Home: Chapter~\ref{sec:cap}, Theorem~CAP. It is used in the remark on scope that closes the section ``A mechanism-design converse'' of Chapter~\ref{ch:mechanism-fragility}, for the statement that the floor $v\ge V_{\rm comm}(k,f+\bar F)$ does not need the Gaussian assumption. The participation floor itself is proved in that section, under the Gaussian assumption, without this theorem.
+
+\emph{Setting.} The value and the public order flow satisfy
+\[
+ d\mu_t=-a\mu_t\,dt+dM_t,\qquad dQ_t=x_t\,dt+\sigma_z\,dW_t,\qquad x_t=\sum_{i=1}^Nx_{i,t},\qquad Q_0=0,
+\]
+with $a\ge0$, $\sigma_z>0$ and a square-integrable martingale $M$ with predictable bracket $\Sigma t$, $\Sigma>0$. The Brownian motion $W$ is independent of $(\mu_0,M)$, and $\E\mu_0^2<\infty$. The price is $p_t=\E[\mu_t\mid\mathcal Q_t]$, where $\mathcal Q$ is the augmented public filtration, and $e=\mu-p$. The rates $x_i$ are progressive and locally square integrable in time and expectation, in a filtration that preserves the driving martingales. The innovations representation holds for the conditional mean. Trader $i$ rents a constant capacity $T_i>0$ at the rent $kT_i$, $k>0$, and pays $x_{i,t}^2/(2T_i)$ for execution. Put $T=\sum_iT_i$. The fixed charge is $f\ge0$ for each trader, and $F=Nf$. Write $V$, $m$ and $\Pi$ for the limits as $H\to\infty$ of
+\[
+ V_H=\frac1H\,\E\int_0^He_t^2\,dt,\qquad m_H=\frac1H\,\E\int_0^Hx_te_t\,dt,\qquad
+ \Pi_H=m_H-\sum_i\frac1{2T_iH}\,\E\int_0^Hx_{i,t}^2\,dt-kT .
+\]
+If $a=0$, assume $\E e_H^2/H\to0$. A profile is solvent if $\Pi\ge F$.
+
+\emph{Statement.} Put $V_0=\Sigma/(2a)$, and $V_0=\infty$ if $a=0$. Every solvent profile that is active, has constant capacities and for which the finite limits $V$, $m$ and $\Pi$ exist satisfies
+\[
+ 2k\le V<V_0,\qquad F\le\Pi\le\sigma_z\sqrt{\Sigma-2aV}\,\Bigl(1-\sqrt{2k/V}\Bigr).
+\]
+The bound does not need Gaussian news. In the Gaussian market in which the traders observe $\mu$, every finite $V$ in this interval is attained by a profile that earns the right-hand side.
+
+For $a>0$ the right-hand side is the function $j(V)$ of the section named above, with $\sigma_z$ written $\sigma$.
+
+\subsection*{Deviations and the conditional variance (proved in Part 4)}
+
+Open problem (g) in Remark~\ref{vt:st:27} names Theorem~\ref{cb:thm:causal} and Corollary~\ref{cb:cor:deflation}. Neither is used in a proof of this part. Both concern the market of Definition~\ref{vt:st:1} with $\sigma=1$, observed for ever, with the constant price response $l_v$. The initial value has finite positive variance, and the strategy $x$ is progressively measurable for the full filtration and square integrable in expectation over bounded times. Let $e=\mu-p$ be the error of the posted price, and let
+\[
+ G(x)=\limsup_{H\to\infty}\frac1H\,\E\int_0^H\Bigl(e_tx_t-\frac{x_t^2}{2T}\Bigr)dt,\qquad
+ J_0(P)=l_P-\frac{l_P^2}{2TP},
+\]
+so that $J_0=J+kT$ and $J_0(v)$ is the payoff of the recommended strategy. Assume $0<v<\Sigma/(2a)$, $b_v\le T$ and $J'(v)>0$. These hold under Assumption~\ref{vt:st:4}. Let $P_t$ be the conditional variance of $\mu_t$ given the order flow up to $t$, and $I_t$ the conditional covariance of $\mu_t$ and $x_t$. The variance has \emph{no martingale part} if $P$ is absolutely continuous with $\dot P=\Sigma-2aP-I^2$ and the conditional mean $\hat\mu$ satisfies $d\hat\mu=-a\hat\mu\,dt+I\,d\bar W$, where $\bar W$ is the innovation. This is so for every linear Gaussian strategy.
+
+\Imported{Theorem}{cb:thm:causal}
+Let the conditional variance have no martingale part, and let $\bar P$ be a limit point of the averages $H^{-1}\E\int_0^HP_t\,dt$ along a sequence of horizons on which the upper limit in $G(x)$ is attained. Then $G(x)-J_0(v)\le J'(v)(\bar P-v)$. (Part~4 also proves a sharper bound, of which this is the tangent.) In particular, a deviation with $\bar P\le v$ earns no more than the recommended strategy.
+
+\Imported{Corollary}{cb:cor:deflation}
+At $\Sigma=1$, $a=0.3$, $v=0.2$ and the capacity $T$ of Remark~\ref{vt:st:17} there is a strategy of this kind that earns about $0.00100$ per unit of time more than the recommended one, while the variance of the value given the whole order flow, past and future, is lower than under the recommended strategy, by about $0.01245$. Its conditional variance given the past alone is higher, by about $0.03371$. The three numbers come from an evaluation in ball arithmetic.
+\par\endgroup

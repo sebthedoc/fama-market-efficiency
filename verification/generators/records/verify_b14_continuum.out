@@ -27,18 +27,19 @@ Precision: iv.dps = 50, mp.dps = 60 | Outward-rounded 2D branch-and-bound
 [P2] LINEAR-BRIDGE C^1 CONCAVE SPLICE: ALL B in [8.50, 9.00] x V in (0, inf)
   SUBINTERVALS: 83 contiguous leaves covering [8.50, 9.00] (0 gaps, 0 unresolved)
   min(g_lo - g_vp) >= +0.000002 > 0 | max E(2k) <= -8.05e-03
-  curv_L ratio <= 0.01752 < 1 | curv_R ratio <= 0.00849 < 1
+  strips: 46560 cells
+  curv_L ratio <= 0.02395 < 1 | curv_R ratio <= 0.02502 < 1
   max E_bridge_L <= -1.35e-08 (46832 2D splits) | max E_tail_R <= -2.21e-08 (49019 2D splits)
-    [8.50000, 8.50625] gap>=+0.002288 rL=0.0175 rR=0.0037 EL<=-4.56e-05(543) ER<=-2.10e-07(661)
-    [8.66875, 8.67500] gap>=+0.001480 rL=0.0147 rR=0.0052 EL<=-3.49e-05(543) ER<=-3.93e-06(653)
-    [8.84375, 8.85000] gap>=+0.000625 rL=0.0126 rR=0.0070 EL<=-2.34e-05(543) ER<=-3.78e-06(653)
-    [8.99500, 8.99750] gap>=+0.000015 rL=0.0104 rR=0.0085 EL<=-6.02e-05(94) ER<=-3.79e-06(148)
-    [8.99750, 9.00000] gap>=+0.000002 rL=0.0103 rR=0.0085 EL<=-5.97e-05(94) ER<=-3.62e-06(148)
+    [8.50000, 8.50625] gap>=+0.002288 rL=0.0240 rR=0.0018 EL<=-4.56e-05(543) ER<=-2.10e-07(661)
+    [8.66875, 8.67500] gap>=+0.001480 rL=0.0214 rR=0.0072 EL<=-3.49e-05(543) ER<=-3.93e-06(653)
+    [8.84375, 8.85000] gap>=+0.000625 rL=0.0190 rR=0.0158 EL<=-2.34e-05(543) ER<=-3.78e-06(653)
+    [8.99500, 8.99750] gap>=+0.000015 rL=0.0174 rR=0.0248 EL<=-6.02e-05(94) ER<=-3.79e-06(148)
+    [8.99750, 9.00000] gap>=+0.000002 rL=0.0174 rR=0.0250 EL<=-5.97e-05(94) ER<=-3.62e-06(148)
 
 ==============================================================================================
-ALL W40 B14 CONTINUUM VERIFICATIONS PASSED (EXIT 0) in 75.95s
+ALL B14 CONTINUUM VERIFICATIONS PASSED (EXIT 0) in 495.50s
   Domain certified: ALL B in [4.7434165, 9.00] x ALL V in (0, inf)
   Leaves: 53 (P1 direct) + 83 (P2 bridge) = 136
   Total 2D B&B splits: 150804 | 1D splits: 765 | Unresolved cells: 0
-  Assertions passed: 26150
+  Assertions passed: 33388
 ==============================================================================================

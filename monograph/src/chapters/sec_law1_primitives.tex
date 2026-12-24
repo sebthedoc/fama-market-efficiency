@@ -115,10 +115,10 @@ Law I for one buyer is the statement
 \begin{equation}\label{lp:eq:law}
  V_{\mathrm{info}}\le\frac{\tau}{2}\,\E|\Delta|^2 .
 \end{equation}
-The sections below state for each class whether \eqref{lp:eq:law} holds,
+The subsections that follow state for each class whether \eqref{lp:eq:law} holds,
 when it binds, and what replaces it when it fails. Every numbered
 statement of this section is also checked numerically (38 checks, by
-quadrature, by direct optimization and by simulation with a fixed seed);
+quadrature and by direct optimization, at parameters drawn with a fixed seed);
 the program and its output are distributed with this edition in the
 directory \texttt{verification/generators/v360\_law1\_primitives}.
 
@@ -139,6 +139,9 @@ The upper bound holds with equality if and only if
 if and only if the shadow price of the constraint does not respond to
 the signal. In particular it is an identity when \(\Theta=\R^d\).
 \end{theorem}
+
+\paragraph{Remark (in words).}
+A price taker with a quadratic objective and any closed convex set of positions gains from a forecast at most half the tolerance times its mean squared increment. The value is the average gap between a convex function and its tangent, and projection onto the set of positions cannot steepen it. Equality holds exactly when the constraint multiplier does not move with the signal. It assumes a known, common risk of the payoff; it says nothing about reports on volatility or about other preferences.
 
 \begin{proof}
 Completing the square gives
@@ -271,6 +274,9 @@ and it is infinite when the expectation is infinite for every \(\theta\).
 at \(M=0\).
 \end{enumerate}
 \end{theorem}
+
+\paragraph{Remark (in words).}
+With exponential utility and payoffs that are Gaussian given the signal, the fee has an exact formula: the least exponential cost, under weights given by the informed marginal utility, of keeping one position for all signals. The quadratic law is the first term of that cost. The fee is at least the weighted variance of the informed position divided by twice the tolerance. It does not give the quadratic bound in general; skewed news at a nonzero premium can break it.
 
 \begin{proof}
 The Gaussian moment generating function and a completed square give
@@ -406,6 +412,9 @@ Law I holds strictly in units of informed risk and fails strictly, for
 every informative Gaussian report, in units of public risk.
 \end{corollary}
 
+\paragraph{Remark (in words).}
+For Gaussian signals the fee is half the tolerance times the log determinant of one plus the covariance of the forecast, which equals tolerance times the mutual information. It lies strictly below the law when the forecast is measured against the risk that remains after the report, and strictly above it when measured against public risk. The choice of unit therefore decides whether the law holds. It says nothing about non-Gaussian signals.
+
 \begin{proof}
 Restrict to the range of \(\Omega\). Under \(Q\) the increment is
 Gaussian with covariance \((I+\Omega^{-1})^{-1}=\Omega(I+\Omega)^{-1}\),
@@ -434,8 +443,8 @@ Theorem~\ref{lp:thm:cara}(ii), confirmed by direct quadrature of expected
 utility, gives \(V_{\mathrm{info}}=0.231754\). The ratio is \(2.20\). The
 bound of Proposition~\ref{lp:prop:tilt} is \(e^{2}\) times the law. By the
 expansion in that proposition, for small signals \eqref{lp:eq:law} fails
-whenever \(z_0\,\E\delta^3<0\): a buyer who is long values a report whose
-news is negatively skewed by more than its variance.
+whenever \(z_0\,\E\delta^3<0\): a buyer who is long values a report with
+negatively skewed news at more than \(\tfrac{\tau}{2}\E\delta^2\).
 \end{example}
 
 \subsection{Smooth concave utility at a short horizon}
@@ -550,9 +559,10 @@ and \(\pi=G+O(h^2)\). Apply
 Theorem~\ref{lp:thm:smooth}.
 \end{proof}
 
-A prudent buyer (\(u'''>0\)) therefore pays more than the quadratic
-bound when payoff skewness and the third moment of her informed position
-have the same sign, and less otherwise. In the diffusion limit the
+To third order a prudent buyer (\(u'''>0\)) therefore pays more than the quadratic
+bound when the payoff skewness \(\kappa_3\) has the same sign as
+\(\E m_S^3-(\E m_S)^3\), which governs the change that the report brings to the
+third moment of the position, and less when the signs are opposite. In the diffusion limit the
 correction vanishes relative to the leading term at rate \(\sqrt h\),
 which is why the quadratic law is exact in continuous time.
 
@@ -674,8 +684,15 @@ Theorem~\ref{lp:thm:cara}(ii) is the mean, and
 
 Hedging demand therefore invalidates the law only through news about the
 loading of the buyer's wealth on the traded risk. News about the level
-of other income is neutral under exponential utility, and a known
-loading is neutral in both classes.
+of other income that is jointly Gaussian with the forecast is neutral under
+exponential utility (Proposition~\ref{lp:prop:gauss-hedge}(i)), and a known
+loading is neutral in both classes. Without joint normality, news about
+income can break the law: it changes the weighting measure \(Q\) of
+Theorem~\ref{lp:thm:cara}. With \(z_0=0\), \(e_S=0\),
+\(n_S=-\tau|z_S|^2/2\) and \(|\delta|\) equal to \(1\) or \(2\) with a
+symmetric sign, \(Q=P\) and the fee is
+\(\tau\log\E e^{|\delta|^2/2}=1.51\,\tau\), while the bound is
+\(1.25\,\tau\).
 
 \subsection{Information bounds}\label{lp:sec:bounds}
 
@@ -860,8 +877,8 @@ Quadratic objective, convex constraints (Thm.~\ref{lp:thm:quad}) &
 holds & equality iff the constraint multiplier is constant across
 signals\\
 Signal-dependent variance (Prop.~\ref{lp:prop:hetero}) &
-identity iff \(z_0=0\) or constant variance; otherwise can fail at
-\(\Delta=0\) & add \(\tau z_0\E[\delta/v_S]
+identity if \(z_0=0\) or the variance is constant; otherwise can fail,
+even at \(\Delta=0\) & add \(\tau z_0\E[\delta/v_S]
 +\tfrac{\tau}{2}z_0^2(\E v_S^{-1}-(\E v_S)^{-1})\)\\
 Quadratic utility (Prop.~\ref{lp:prop:qu}) & holds strictly &
 factor \((1+z_0^2)^{-1}\)\\

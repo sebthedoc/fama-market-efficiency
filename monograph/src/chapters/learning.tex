@@ -1,0 +1,288 @@
+\begingroup\sloppy\emergencystretch=1.5em
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\veF}{}\renewcommand{\veF}{\mathcal F}
+\providecommand{\veG}{}\renewcommand{\veG}{\mathcal G}
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\providecommand{\bet}{}\renewcommand{\bet}{\mathcal E}
+\section[What the public learns]{What the public learns from orders: one identity}\label{lb:sec}
+
+This section writes the learning bounds used in the four laws in one language and shows which hypotheses each needs. Its main statement compares two quantities: what the public learns about a secret, and the part of the surprise in the orders that the secret explains. The first is at least the second for every public record, and the two are equal if the public sees only the order flow
+(Theorem~\ref{lb:thm:main}). If it also sees the public signal of (P1), the equality has a second term of the same form (Theorem~\ref{lb:thm:two}). Applied to the value it gives the entropy half of the learning law \eqref{ol:eq:law}, applied to a faint coin that is tilted by the value it gives the variance half, and applied to the whole path of the value it gives the effort law for news that jumps. Two learning bounds stay outside: the excess bound of Proposition~\ref{ve:prop:block} (Part~5), which needs an event and a
+code length, and the batch inequality of Lemma~\ref{fl:lem:batch} (Part~3), which is orthogonality at a discrete date.
+
+The identity gives learning bounds and not the laws, which also need the news, solvency, the capacity contract and competition. We claim no novelty for it. The identity between the information carried by the order flow and the mean square of the surprise in orders is due to \citet{duncan1970}, extended to feedback by \citet{kadotazakaiziv1971}. The form for a secret that explains only a part of the orders is a short consequence, and the form with a public signal is the same identity for a channel with two components, a routine extension. The betting argument for the lower bound is a form of the classical bound on the value of side information \citep{kelly1956,barroncover1988}, and for insiders in continuous time the link between logarithmic gain and information is due to \citet{amendingerimkellerschweizer1998} and \citet{ankirchnerdereichimkeller2006}.
+
+\subsection{Fair bets}
+
+Let $\veF_s\subset\veF_t$ be two $\sigma$-fields, the public information at two dates, on a probability space $(\Omega,\mathcal A,\Pp)$. Let $v$ be an $\mathcal A$-measurable variable with values in a standard Borel space $\mathsf E$, and let $\pi_s,\pi_t$ be regular conditional laws of $v$ given $\veF_s$ and $\veF_t$. What the public learns about $v$ is
+\[
+ I(v;\veF_t\mid\veF_s)=\E\int\ln\frac{d\pi_t}{d\pi_s}\,d\pi_t\in[0,\infty],
+\]
+read as $\infty$ if $\pi_t\ll\pi_s$ fails with positive probability. If finite partitions of $\mathsf E$ increase and generate its Borel sets, and $v_n$ is the cell of $v$, then $I(v_n;\veF_t\mid\veF_s)$ increases to $I(v;\veF_t\mid\veF_s)$, also if this is infinite.
+
+Let $w$ be an $\veF_s$-measurable kernel of measures on $\mathsf E$ with $w(\mathsf E)\le1$, the weights. A \emph{family of fair public bets} is a function $\bet_i(\omega)\ge0$ that is $\veF_t\otimes\mathcal B(\mathsf E)$-measurable, with $\E[\bet_i\mid\veF_s]\le1$ for $\Pp(d\omega)\,w(\omega,di)$-almost every $(\omega,i)$, in a jointly measurable version of the conditional expectation. Suppose $\pi_t\ll w$ and let
+$\varrho_t=d\pi_t/dw$, chosen jointly measurable. For a discrete $v$ this is $\varrho_t(i)=\pi_t(i)/w(i)$.
+
+\begin{theorem}[betting inequality]\label{lb:thm:B}
+For every event $A\in\mathcal A$, public or not,
+\begin{equation}\label{lb:eq:B}
+ \E\Bigl[\ln\frac{\bet_v}{\varrho_t(v)}\,;A\Bigr]\ \le\ \Pp(A)\ln\frac1{\Pp(A)} ,
+\end{equation}
+where the left side is well defined in $[-\infty,\infty)$. If $\ln\varrho_t(v)$ is integrable on $A$, this reads
+\[
+ \E[\ln\bet_v;A]\le\E[\ln\varrho_t(v);A]+\Pp(A)\ln\tfrac1{\Pp(A)} .
+\]
+For $A=\Omega$ and $w=\pi_s$ and $\pi_t\ll\pi_s$ this says $\E\ln\bet_v\le I(v;\veF_t\mid\veF_s)$ if the right side is finite, and equality holds for $\bet_i=\frac{d\pi_t}{d\pi_s}(i)$.
+\end{theorem}
+
+\paragraph{Remark (in words).}
+Before the public learns more, somebody who knows a secret chooses one bet from a list that is fair for the public, one bet for each possible value of the secret. The expected logarithm of the winnings is at most what the public ends up learning about the secret. The reason is a change of measure: the winnings divided by the growth of the public's belief in the true value have mean at most one. The bound also holds on any event, public or not, at the price of a small term that depends only on the probability of the event. It says nothing about bets that are unfair to the public.
+
+\begin{proof}
+As $\varrho_t(v)>0$ almost surely, $R=\bet_v/\varrho_t(v)$ is finite, and
+\[
+ \E R=\E\int_{\{\varrho_t>0\}}\frac{\bet_i}{\varrho_t(i)}\,\pi_t(di)=\E\int_{\{\varrho_t>0\}}\bet_i\,w(di)\le\E\int\E[\bet_i\mid\veF_s]\,w(di)\le1 .
+\]
+The first step takes the conditional expectation given $\veF_t$, and the third uses that $w$ is $\veF_s$-measurable. Hence $\E[R;A]\le1$. If $\Pp(A)>0$, Jensen's inequality under $\Pp(\,\cdot\mid A)$ gives $\E[\ln R;A]\le\Pp(A)\ln(\E[R;A]/\Pp(A))$. This is \eqref{lb:eq:B}. In the last case $\bet_i$ is a fair
+bet, because $\E[\pi_t(D)\mid\veF_s]=\pi_s(D)$ for every set $D$, and $R=1$.
+\end{proof}
+
+In words: whoever knows a secret and picks a fair public bet accordingly cannot win more on average, in logarithms, than the public ends up learning about the secret.
+
+Let $dQ=x\,dt+\sz\,dB$, and let $\veG$, $\veF$, $y=x-\E[x\mid\veF]$ and the innovation $I$, with $dI=dB+\sz^{-1}y\,dt$, be as in Section~\ref{ve:sec}. Here $\veF$ may contain more than the flow, but it is contained in $\veG$: a public record is any record that the traders know as well. Fix $s<t$ with $\E\int_s^tx^2dr<\infty$, and a variable $v$ such that $B$ is on $[s,t]$ a Brownian motion in the filtration $\veG_r\vee\sigma(v)$. This is condition \textup{(N1)} for $v$. The filtration $\veG$ may be enlarged, for instance by a public record that the traders do not see, as long as this
+condition still holds. By (P1) it holds for the value, for news that is still to come and for private randomisation, because the noise is independent of the value, the news and the private information together. Independence of each of them alone is not enough. If $\xi=\pm1$ is a fair coin independent of $B$ on $[0,1]$ and the traders know $U=\xi\,\mathrm{sign}(B_1)$, then $U$ and $\xi$ are each independent of $B$, but together they reveal the sign of $B_1$.
+
+\begin{lemma}[a trade is a bet]\label{lb:lem:bridge}
+Let $\mathsf E$ be finite or countable. Let $\phi_i$ be $\veF$-predictable, jointly measurable in $(r,\omega,i)$, with $\int_s^t\phi_i^2dr<\infty$ almost surely for every $i$, and $\E\int_s^t\phi_v^2\,dr<\infty$. Put $Z_i=\int_s^t\phi_i\,dI$. Then $\E\int_s^ty_r\phi_v(r)\,dr=\sz\,\E Z_v$, and
+$\bet_i=\exp(Z_i-\frac12\int_s^t\phi_i^2dr)$ is a family of fair public bets with
+\begin{equation}\label{lb:eq:win}
+ \E\ln\bet_v=\E\int_s^t\Bigl(\frac{\phi_v\,y}{\sz}-\frac{\phi_v^2}2\Bigr)dr .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\phi_v$ is adapted to $\veG_r\vee\sigma(v)$, so $\E\int\phi_v\,dB=0$. This gives the first claim and \eqref{lb:eq:win}. $I$ is an $\veF$-Brownian motion, so $\bet_i$ is the end value of a positive $\veF$-supermartingale that starts at one.
+\end{proof}
+
+\subsection{The identity}
+
+Let $\E[y_r\mid\veF_r,v]$ be the part of the surprise in the order that $v$ explains. As a process it is the conditional expectation of $y$, for the measure $dr\otimes\Pp$, given the product of the $\veF$-predictable $\sigma$-field and $\sigma(v)$; for almost every $r$ this is the conditional expectation at the date $r$.
+
+\begin{theorem}[what is learned is what is explained]\label{lb:thm:main}\label{lb:thm:line}
+For every public record
+\begin{equation}\label{lb:eq:main}
+ I(v;\veF_t\mid\veF_s)\ \ge\ \frac1{2\sz^2}\,\E\int_s^t\E[y_r\mid\veF_r,v]^2\,dr ,
+\end{equation}
+with equality if $\veF_r$ is for $r\in[s,t]$ generated by $\veF_s$ and the flow on $[s,r]$, up to null sets.
+\end{theorem}
+
+\paragraph{Remark (in words).}
+The noise hides an order only in part. At each moment the public compares the order with what it expected, and the part of the difference that the secret accounts for is what gives the secret away. Its mean square, summed over time and divided by $2\sz^2$, is the information gained, no less and, if the flow
+is the only source, no more. The part of the surprise that has other causes teaches nothing about the secret. The theorem does not say that learning is slow, and it bounds the error only together with a statement about the news. It needs orders with a finite mean square; Section~\ref{ls:sec} shows what is left without it.
+
+\begin{proof}
+\emph{Finitely many values, any record.} On $\{\pi_r(i)>0\}$ let $\phi_i(r)=\sz^{-1}\E[1_{\{v=i\}}y_r\mid\veF_r]/\pi_r(i)$, in a predictable version, and $\phi_i=0$ elsewhere. Then $\phi_v=\sz^{-1}\E[y_r\mid\veF_r,v]$. Let $\phi^n_i=\phi_i1_{\{|\phi_i|\le n\}}$. These are bounded, so they define fair bets by Lemma~\ref{lb:lem:bridge}. In \eqref{lb:eq:win} $y$ may be replaced by
+$\sz\phi_v$, because $\phi^n_v$ depends on the public record and $v$ only, and $\phi^n_v\phi_v=(\phi^n_v)^2$. So the bets win $\frac12\E\int_s^t(\phi_v^n)^2dr$. By Theorem~\ref{lb:thm:B} with $w=\pi_s$ this is at most $I(v;\veF_t\mid\veF_s)$, which is finite. Let $n\to\infty$, by monotone convergence.
+
+\emph{Finitely many values, flow only.} The representation theorem of Fujisaki, Kallianpur and Kunita is stated for the filtration of the observations alone, so condition on $\veF_s$. As $\veF_s\subset\veG_s$, under a regular conditional probability given $\veF_s$ the noise is still a Brownian motion for $\veG_r\vee\sigma(v)$ on $[s,t]$, and the drift is square integrable for almost every condition. The theorem then applies to the observations after $s$. The integrands of $\pi(i)$ are the densities of its brackets with the innovation, so they can be taken jointly measurable. Hence the bounded $\veF$-martingale $\pi_r(i)$ is a stochastic integral against $I$. The indicator of $\{v=i\}$ is constant in time and known in $\veG_r\vee\sigma(v)$, so the filter equation gives $d\pi_r(i)=\pi_r(i)\phi_i(r)\,dI$. In particular $\pi(i)$ is continuous. A nonnegative martingale stays at zero after it
+reaches zero, and $\pi_t(v)>0$ almost surely, so $\pi_r(v)>0$ for all $r\in[s,t]$ almost surely. By It\^o's formula
+\[
+ \ln\frac{\pi_t(v)}{\pi_s(v)}=\int_s^t\phi_v\,dI-\frac12\int_s^t\phi_v^2\,dr
+ =\int_s^t\phi_v\,dB+\int_s^t\Bigl(\frac{\phi_vy}{\sz}-\frac{\phi_v^2}2\Bigr)dr .
+\]
+By Jensen's inequality $\E\int\phi_v^2dr\le\sz^{-2}\E\int y^2dr<\infty$. So the integral against $B$ has mean zero, and as before the rest has the mean $\frac12\E\int_s^t\phi_v^2dr$. The mean of the left side is $I(v;\veF_t\mid\veF_s)$.
+
+\emph{General $v$.} Take partitions as above. The left sides for $v_n$ increase to $I(v;\veF_t\mid\veF_s)$. The product $\sigma$-fields of the predictable sets and $\sigma(v_n)$ increase and generate the one for $v$, and $y\in L^2(dr\otimes\Pp)$. So by martingale convergence $\E[y_r\mid\veF_r,v_n]\to\E[y_r\mid\veF_r,v]$ in $L^2(dr\otimes\Pp)$, and the right sides converge. Both the inequality and the equality pass to the limit.
+In the case of equality the information is finite.
+\end{proof}
+
+If the public has another source, it can learn about $v$ without any order, and the inequality can be strict. For the public signal of (P1) the missing part is known exactly. Let $\rho\ge0$, let $\mu$ be $\veG$-progressive with $\E\int_s^t\mu_r^2dr<\infty$, and let
+\[
+ dD=\sqrt\rho\,\mu\,dt+dB^D,\qquad p=\E[\mu\mid\veF],\qquad e=\mu-p .
+\]
+
+\begin{theorem}[the identity with a public signal]\label{lb:thm:two}
+Let $D$ be adapted to $\veG$, and let $(B,B^D)$ be on $[s,t]$ a two-dimensional Brownian motion in the filtration $\veG_r\vee\sigma(v)$. For every public record that contains the flow and $D$
+\begin{equation}\label{lb:eq:two}
+ I(v;\veF_t\mid\veF_s)\ \ge\ \frac1{2\sz^2}\,\E\int_s^t\E[y_r\mid\veF_r,v]^2\,dr+\frac\rho2\,\E\int_s^t\E[e_r\mid\veF_r,v]^2\,dr ,
+\end{equation}
+with equality if $\veF_r$ is for $r\in[s,t]$ generated by $\veF_s$, the flow and $D$ on $[s,r]$, up to null sets.
+\end{theorem}
+
+\paragraph{Remark (in words).}
+The public now also sees a noisy signal of the value. What it learns about a secret is at least the sum of two terms of the same form: the explained part of the surprise in the orders, and the explained part of the error of the price, weighted by the precision of the signal. If the public sees nothing else, this is an equality. The proof is that of Theorem~\ref{lb:thm:main} with two independent noises in place of one. The two noises must form a two-dimensional Brownian motion given the secret and what the traders know. A further public source can only add information, and the theorem does not say how much.
+
+Traders who do not see $D$ or $\mu$ are covered. Then $\veG$ stands for their filtration enlarged by $D$ and $\mu$, and the condition on $(B,B^D)$ is required for the enlarged filtration. It holds if $(B,B^D)$ is a two-dimensional Brownian motion independent of the value, the news and the private information together, and $x$ depends on the past only.
+
+\begin{proof}
+Put $dI^D=dD-\sqrt\rho\,p\,dt=dB^D+\sqrt\rho\,e\,dt$. As $\veF\subset\veG$ and $\E[y\mid\veF]=\E[e\mid\veF]=0$, both $I$ and $I^D$ are continuous $\veF$-martingales, with the brackets of $B$ and $B^D$. By L\'evy's theorem $(I,I^D)$ is a two-dimensional $\veF$-Brownian motion.
+
+\emph{Finitely many values, any such record.} Let $\phi_i$ be as in the proof of Theorem~\ref{lb:thm:main}, and on $\{\pi_r(i)>0\}$ let $\phi^D_i(r)=\sqrt\rho\,\E[1_{\{v=i\}}e_r\mid\veF_r]/\pi_r(i)$, in a predictable version, and $\phi^D_i=0$ elsewhere. Then $\phi^D_v=\sqrt\rho\,\E[e_r\mid\veF_r,v]$. Let $\phi^n_i$ and $\phi^{D,n}_i$ be these functions, each set to zero where its absolute value exceeds $n$. Then
+\[
+ \bet_i=\exp\Bigl(\int_s^t\phi^n_i\,dI+\int_s^t\phi^{D,n}_i\,dI^D-\frac12\int_s^t\bigl((\phi^n_i)^2+(\phi^{D,n}_i)^2\bigr)dr\Bigr)
+\]
+is the end value of a positive $\veF$-martingale that starts at one, so these are fair public bets. The integrands for $i=v$ are bounded and adapted to $\veG_r\vee\sigma(v)$, so their integrals against $B$ and $B^D$ have mean zero, and
+\[
+ \E\ln\bet_v=\E\int_s^t\Bigl(\phi^n_v\frac{y}{\sz}+\phi^{D,n}_v\sqrt\rho\,e-\frac{(\phi^n_v)^2+(\phi^{D,n}_v)^2}2\Bigr)dr=\frac12\,\E\int_s^t\bigl((\phi^n_v)^2+(\phi^{D,n}_v)^2\bigr)dr .
+\]
+For the last step condition on $\veF_r$ and $v$, which replaces $y/\sz$ by $\phi_v$ and $\sqrt\rho\,e$ by $\phi^D_v$. By Theorem~\ref{lb:thm:B} with $w=\pi_s$ this is at most $I(v;\veF_t\mid\veF_s)$, which is finite. Let $n\to\infty$, by monotone convergence.
+
+\emph{Finitely many values, flow and signal only.} As $\E\int_s^t(\sz^{-2}x^2+\rho\mu^2)dr<\infty$, the representation theorem of Fujisaki, Kallianpur and Kunita for two observation channels, applied conditionally on $\veF_s$ as in the proof of Theorem~\ref{lb:thm:main}, makes every bounded $\veF$-martingale on $[s,t]$ its value at $s$ plus stochastic integrals against $I$ and $I^D$. To find the integrands of $\pi(i)$, let $\psi$ be bounded and $\veF$-predictable and $N=\int_s^t\psi\,dI^D$. Since $1_{\{v=i\}}\psi$ is adapted to $\veG_r\vee\sigma(v)$,
+\[
+ \E\bigl[(\pi_t(i)-\pi_s(i))N\bigr]=\E[1_{\{v=i\}}N]=\E\int_s^t\psi\,1_{\{v=i\}}\sqrt\rho\,e\,dr=\E\int_s^t\psi\,\pi_r(i)\,\phi^D_i(r)\,dr ,
+\]
+and in the same way with $I$, $\sz^{-1}y$ and $\phi_i$. Hence $d\pi_r(i)=\pi_r(i)\bigl(\phi_i\,dI+\phi^D_i\,dI^D\bigr)$. As before $\pi_r(v)>0$ on $[s,t]$ almost surely, and as $I$ and $I^D$ have bracket zero, It\^o's formula gives
+\[
+ \ln\frac{\pi_t(v)}{\pi_s(v)}=\int_s^t\phi_v\,dB+\int_s^t\phi^D_v\,dB^D+\int_s^t\Bigl(\phi_v\frac y{\sz}+\phi^D_v\sqrt\rho\,e-\frac{\phi_v^2+(\phi^D_v)^2}2\Bigr)dr .
+\]
+By Jensen's inequality $\E\int_s^t(\phi_v^2+(\phi^D_v)^2)dr\le\E\int_s^t(\sz^{-2}y^2+\rho e^2)dr<\infty$. So the first two integrals have mean zero, and the last has the mean $\frac12\E\int_s^t(\phi_v^2+(\phi^D_v)^2)dr$. The mean of the left side is $I(v;\veF_t\mid\veF_s)$.
+
+\emph{General $v$.} The limit over partitions is that in the proof of Theorem~\ref{lb:thm:main}, used for $y$ and for $e$, which are both in $L^2(dr\otimes\Pp)$.
+\end{proof}
+
+\begin{corollary}[learning is paid for by effort]\label{lb:thm:effort}
+If the public sees only the flow on $[s,t]$, then
+\begin{equation}\label{lb:eq:gap}
+ \frac1{2\sz^2}\,\E\int_s^ty_r^2\,dr-I(v;\veF_t\mid\veF_s)=\frac1{2\sz^2}\,\E\int_s^t\bigl(y_r-\E[y_r\mid\veF_r,v]\bigr)^2dr\ \ge0 .
+\end{equation}
+There is equality if and only if, for almost every $r$, $y_r$ is a function of the public record and of $v$. If the public sees only the flow and the signal $D$ of Theorem~\ref{lb:thm:two}, then
+\begin{equation}\label{lb:eq:gaptwo}
+ I(v;\veF_t\mid\veF_s)\ \le\ \frac1{2\sz^2}\,\E\int_s^ty_r^2\,dr+\frac\rho2\,\E\int_s^te_r^2\,dr ,
+\end{equation}
+and the difference is the sum of the mean squares of $y-\E[y\mid\veF,v]$ and $e-\E[e\mid\veF,v]$ with the same weights.
+\end{corollary}
+
+\paragraph{Remark (in words).}
+The mean square of the surprise in the orders, divided by twice the noise variance, is an upper bound for what the flow can teach about any secret. The gap is the part of the surprise that the secret does not explain, for instance private randomisation or information about something else. There is no gap exactly when the surprise is a function of the public record and the secret. If the public also sees the signal of the value, the price error enters with its own term. The bound is about learning from the flow. A public with another source may learn more than this.
+
+\begin{proof}
+Theorems~\ref{lb:thm:main} and~\ref{lb:thm:two}, and the orthogonality of a conditional expectation.
+\end{proof}
+
+\subsection{Three cases}
+
+\subsubsection*{The value: the entropy half}
+
+\begin{corollary}[the entropy half]\label{lb:cor:ent}
+Let the hypotheses of Theorem~\ref{ca:thm:ent} hold on every horizon, with $\rho\ge0$ and Gaussian news. Let $V_H$ be the mean of $\E e^2$ over $[0,H]$. Along horizons with $V_H\to V<\infty$, let $X_*$ be the lower limit of the mean of $\E y^2$ over $[0,H]$. Then
+\begin{equation}\label{lb:eq:ent}
+ V\,X_*\ \ge\ \sz^2(\Sigma-2aV-\rho V^2),\qquad\text{and}\quad X_*=\infty\ \text{ if }V=0 .
+\end{equation}
+If also the mean of $\E y^2$ is at most $\bar Q\,V_H$ on every horizon, and $\kappa=\rho+\bar Q/\sz^2$ and $a$ are not both zero, then $V\ge w(\kappa,a,\Sigma)=\Sigma/(a+\sqrt{a^2+\kappa\Sigma})$, the noise floor of Law~II.
+\end{corollary}
+
+\paragraph{Remark (in words).}
+For Gaussian news the error \(V\) and the mean square \(X\) of the surprise in the orders satisfy \(VX\ge\sz^2(\Sigma-2aV-\rho V^2)\) in the long run. A price that is nearly right therefore needs orders that surprise a great deal. If instead the surprise is at most proportional to the error, both cannot be small, and the noise floor of Law II follows. The corollary needs Gaussian news, orders with a finite mean square, and a public that sees only the flow and the signal \(D\). It does not hold for a value that jumps between two levels, where less effort is enough.
+
+\begin{proof}
+In the proof of Theorem~\ref{ca:thm:ent}, where the public filtration is written $\mathcal G$, orders and the public signal enter only through a bound of the information that the record on $[t,t+\delta]$ gives on $v=\mu^\varepsilon_{t+\delta}$, the value at $t+\delta$ plus a little independent noise. This $v$ is a function of the private record and of noise independent of everything else, so conditions (i), (iii) and (iv) of Assumption~\ref{ca:ass:two} give the hypotheses of
+Theorem~\ref{lb:thm:two}, and \eqref{lb:eq:gaptwo} is that bound. The other steps there concern the news: Gaussian news raises the entropy of the public belief at a rate of at least $(\Sigma-2aV)/(2V)$, up to end terms and $\varepsilon$, and in the long run this must be learned back. So $X_*/(2\sz^2)+\rho V/2\ge(\Sigma-2aV)/(2V)$, which is \eqref{lb:eq:ent}. Under the last hypothesis $X_*\le\bar QV$. So $V>0$ and $\kappa V^2+2aV\ge\Sigma$, and $w(\kappa,a,\Sigma)$ is
+the only positive $V$ with equality.
+\end{proof}
+
+For traders who know only a research estimate, see the proof of Theorem~\ref{ol:thm:chain}.
+
+\subsubsection*{A faint coin: the variance half}
+
+\begin{proposition}[variance is information about a faint secret]\label{lb:prop:coin}
+Let $\vartheta\in L^2$ be such that $B$ is on $[s,t]$ a Brownian motion in $\veG_r\vee\sigma(\vartheta)$, and let $M_r=\E[\vartheta\mid\veF_r]$.
+\begin{enumerate}[label=(\roman*)]
+\item For every public record
+\begin{equation}\label{lb:eq:coin}
+ \E(M_t-M_s)^2\ \ge\ \frac1{\sz^2}\,\E\int_s^t\E[y_r\vartheta\mid\veF_r]^2\,dr .
+\end{equation}
+If the record contains the flow and the signal $D$, and the hypotheses of Theorem~\ref{lb:thm:two} hold with $\vartheta$ in place of $v$, then $\rho\,\E\int_s^t\E[e_r\vartheta\mid\veF_r]^2dr$ may be added on the right.
+\item For any $\sigma$-fields $\veF_s\subset\veF_t$, any $\vartheta\in L^2$ and any $N\in L^2(\veF_t)$ with $\E[N\mid\veF_s]=0$, $\E[\vartheta N]^2\le\E[N^2]\,\E(M_t-M_s)^2$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Remark (in words).}
+The variance that the public removes about a quantity is at least what the covariance between that quantity and the surprise in the orders accounts for. One can see this as information about a very faint secret: toss a coin that is only slightly tilted by the quantity, and ask what the public learns about the coin. For a small tilt information becomes variance. The bound holds for every public record and every square integrable quantity that leaves the noise a Brownian motion. A second part is plain orthogonality. The inequality goes one way: it does not limit what the public can learn from other sources.
+
+\begin{proof}
+(i) \emph{Bounded $\vartheta$.} Let $|\vartheta|\le K$ and $0<\epsilon<1/(2K)$. Enlarge the space by a coin $b=\pm1$ that is $1$ with probability $\frac12(1+\epsilon\vartheta)$, given everything else. It is a function of $\vartheta$ and of a uniform variable independent of everything else, so $B$ is a Brownian motion in $\veG_r\vee\sigma(\vartheta,b)$ too, and Theorem~\ref{lb:thm:main} applies to $v=b$. The public probabilities of $b$ at $r$ are $\frac12(1\pm\epsilon M_r)$. Since $\E[y_r\mid\veF_r]=0$,
+\[
+ \E[y_r\mid\veF_r,b]=\frac{b\,\epsilon\,\E[y_r\vartheta\mid\veF_r]}{1+b\,\epsilon M_r},\qquad
+ \E\,\E[y_r\mid\veF_r,b]^2=\epsilon^2\,\E\,\frac{\E[y_r\vartheta\mid\veF_r]^2}{1-\epsilon^2M_r^2}\ge\epsilon^2\,\E\,\E[y_r\vartheta\mid\veF_r]^2 .
+\]
+For fixed $K$ Taylor's formula, with a remainder that is uniform in $\omega$, gives $I(b;\veF_t\mid\veF_s)=\frac12\epsilon^2\E(M_t-M_s)^2+O(\epsilon^3)$. Insert both in \eqref{lb:eq:main} for $v=b$, divide by $\frac12\epsilon^2$ and let $\epsilon\to0$. With the signal use \eqref{lb:eq:two}: since $\E[e_r\mid\veF_r]=0$, the two formulas hold for $e$ in place of $y$.
+
+\emph{General $\vartheta$.} Let $\vartheta_K$ be $\vartheta$ cut at $\pm K$. As $K\to\infty$, $\E[\vartheta_K\mid\veF_r]\to M_r$ in $L^2$ for $r=s,t$, and $\E[y\vartheta_K\mid\veF]\to\E[y\vartheta\mid\veF]$ in $L^1(dr\otimes\Pp)$, hence almost everywhere along a subsequence. Use Fatou's lemma on the right side. The same holds for $e$.
+
+(ii) $\E[\vartheta N]=\E[(M_t-M_s)N]$, and the Cauchy--Schwarz inequality.
+\end{proof}
+
+Part (i) also follows directly: $\sz^{-1}\E[y_r\vartheta\mid\veF_r]$ is the integrand in the projection of the martingale $M$ on $I$. The coin shows how this is related to information.
+
+\begin{corollary}[the variance half]\label{lb:cor:var}
+Assume \textup{(N1)} and \textup{(N2)}. Let $c_r=\E[y_re_r\mid\veF_r]$, and let $m_H$ and $V_H$ be the means of $\E[xe]$ and $\E e^2$ over $[0,H]$. For every public record
+\[
+ m_H^2\ \le\ \frac1H\int_0^H\E c_r^2\,dr\ \le\ \sz^2\Bigl(\Sigma-2aV_H+\frac{\E e_0^2-\E e_H^2}H\Bigr).
+\]
+If the record contains the signal $D$ and, in addition, $(B,B^D)$ is on every $[s,t]$ a two-dimensional Brownian motion in $\veG_r\vee\sigma(\mu_t)$, and \textup{(N2)} holds for the field $\veG$ that contains $D$, then $\Sigma-2aV_H$ may be replaced by $\Sigma-2aV_H-\rho V_H^2$.
+\end{corollary}
+
+\paragraph{Remark (in words).}
+Trading revenue is the covariance of the order with the error, and exactly this covariance moves the price. In the long run its square is at most \(\sz^2(\Sigma-2aV)\), where \(V\) is the mean squared error. The proof counts the variance that the public removes in short blocks and lets their length go to zero. Only the variance rate of the news matters, so jumps are allowed, and the public may see more than the order flow. The price must be the conditional mean. The corollary bounds revenue from above. It does not say how much effort is needed to hold an error.
+
+\begin{proof}
+As $\E c_r=\E[x_re_r]$, the first inequality is Jensen's. For the second let $\vartheta=\mathrm e^{a\tau}\mu_{s+\tau}$ on a block $[s,s+\tau]$. By \textup{(N1)} it is admitted in Proposition~\ref{lb:prop:coin}, and by \textup{(N2)} $\E[\vartheta\mid\veG_r]=\mathrm e^{a(r-s)}\mu_r$, so $\E[y_r\vartheta\mid\veF_r]=\mathrm e^{a(r-s)}c_r$. Also $M_s=p_s$, and
+\[
+ \E(M_{s+\tau}-M_s)^2=\E(\vartheta-M_s)^2-\E(\vartheta-M_{s+\tau})^2\le\E e_s^2+s_\tau^2-\mathrm e^{2a\tau}\E e_{s+\tau}^2 .
+\]
+Take $\tau=H/n$, use \eqref{lb:eq:coin} on each block and $\mathrm e^{a(r-s)}\ge1$, and add:
+\[
+ \frac1{\sz^2}\int_0^H\E c_r^2dr\le n\,s_\tau^2+\E e_0^2-\E e_H^2-(\mathrm e^{2a\tau}-1)\sum_{j=1}^n\E e_{j\tau}^2 .
+\]
+As $\mathrm e^{2at}\E p_t^2$ and $\mathrm e^{2at}\E\mu_t^2$ are nondecreasing, $\E e_t^2$ is bounded on $[0,H]$ and has at most countably many discontinuities. So the Riemann sums converge as $n\to\infty$, and $ns_\tau^2\to\Sigma H$. With the signal, $\E[e_r\vartheta\mid\veF_r]=\mathrm e^{a(r-s)}\Var(\mu_r\mid\veF_r)$, so the left side of the last display gains $\rho\int_0^H\E\Var(\mu_r\mid\veF_r)^2dr\ge\rho HV_H^2$, by Jensen's inequality.
+\end{proof}
+
+Only the variance rate of the news enters, so jumps do no harm. For $H\to\infty$ this is the left half of \eqref{ol:eq:law}, with the term $\rho V^2$ if the signal is accounted for. For $\rho=0$ it holds whatever else the public sees.
+
+\subsubsection*{The path of the value: news of any kind}
+
+Let $v$ be the whole path on $[0,H]$ of the state that drives the value, as in Theorem~\ref{ej:thm:general}. Its first claim, that the mean square of $y$ is at least $2\sz^2/H$ times what the public learns about the path, is Corollary~\ref{lb:thm:effort} for this $v$ and $s=0$: the conditions there make $B$ a Brownian motion in the filtration of the whole private record and the flow, and the initial public variable is independent of the path. If the public also sees $D$, and $(B,B^D)$ is a two-dimensional Brownian motion in that filtration, then $e$ is a function of the public record and the path, and \eqref{lb:eq:gaptwo} bounds what is learned about the path by $\frac H{2\sz^2}(X_H+\rho\sz^2V_H)$. So $X_H$ is replaced by $X_H+\rho\sz^2V_H$, as stated there. What
+remains is to find the least rate $R(V)$ at which the public must learn to hold the error at $V$. This is a property of the news alone. For Gaussian news $R(V)=(\Sigma-2aV)/(2V)$, which returns the entropy half. For a value with two states it is of the order $\ln(1/V)$ (Theorem~\ref{ej:thm:two}), which is why the right half of \eqref{ol:eq:law} fails there (Proposition~\ref{ol:prop:limits}(ii)).
+
+So the two halves of the learning law are one comparison, of what is learned with what is explained, for two secrets. The hypotheses differ, because the variance half bounds learning from below and the entropy half bounds it from above.
+
+\subsection{The two bounds outside}
+
+\begin{remark}[the excess bound]\label{lb:rem:excess}
+Step~3 of the proof of Proposition~\ref{ve:prop:block} is Theorem~\ref{lb:thm:B} for the value of the block on a grid of mesh $\ell$ (written $w$ in that proof), $v=\ell i$, for the bets of Lemma~\ref{lb:lem:bridge} with $\phi_i=\eta\,G(\alpha(\ell i-N))$, for deterministic weights $w_i$, and for the event $A$ that the public is far off at some time in the block. $A$ is in general not public, which the theorem allows. Off $A$ no bet is placed. Only the crude bound $\varrho_t(v)\le1/w_v$ by the code
+length $\ln(1/w_v)$ is used, not what the public in fact learns. The rounding, the charge and the tail of the news are separate steps.
+\end{remark}
+
+\begin{remark}[the batch inequality]\label{lb:rem:batch}
+In Lemma~\ref{fl:lem:batch} let $\bar u$ be the noise of the auction scaled to variance one, $\gamma=m_t/(\sigma\sqrt\Delta)$, $d$ the innovation of the price and $e=\hat\mu_t-p_t$. As shown there $\gamma=\E[\bar ud]=-\E[\bar ue]$. Proposition~\ref{lb:prop:coin}(ii) for $\vartheta=\bar u$ and $N=d$ gives $\gamma^2/h_t\le\E\,\E[\bar u\mid\veF_t]^2$, and since $e$ is orthogonal to the public record,
+$\gamma^2/G_t\le1-\E\,\E[\bar u\mid\veF_t]^2$. The sum is the batch inequality. The first share is what the public learns about the noise, and the second is the surprise in the order. This is orthogonality, and the hidden variable is the noise and not the value.
+\end{remark}
+
+For the bounds on profit there is a stronger unification than the one of this section. Theorem~\ref{ol:thm:convex} is one inequality for every convex cost of trading. It contains Law~I with its exact constant, for a quadratic cost, and the logarithmic bound for capacity on demand, for a proportional cost, and the level at which it cuts the error shows why the two differ.
+
+\subsection{Which bound needs what}\label{lb:sec:not}
+
+\begin{center}\small
+\begin{tabular}{p{0.27\linewidth}p{0.17\linewidth}p{0.15\linewidth}p{0.29\linewidth}}
+\hline
+Bound & Public sees only the flow and $D$ & Gaussian news & Used in\\
+\hline
+Variance half, $m\le c(V)$ & no & no & Law~III, share $\frac13$; Law~IV\\
+Entropy half, $c(V)^2\le GX$ & yes & yes & Law~II; exact frontier\\
+Effort law, $X\ge2\sz^2R(V)$ & yes & no & Law~II for news that jumps\\
+Excess bound & no & no, but a tail bound & Law~IV, capacity on demand\\
+Batch inequality & no & no & Law~III, at most one entrant\\
+\hline
+\end{tabular}
+\end{center}
+All five need that the noise is independent of what the traders know, in the joint sense stated above. The variance half, the excess bound and the batch inequality also need that the price is the conditional mean. The other two then hold for any price that is a function of the public record: its error is at least the conditional variance $V$, and $R(V)$ and $\sz^2(\Sigma-2aV-\rho V^2)$, which is $c(V)^2$ where it is positive, do not increase in $V$. Where the second is negative the bound is empty. In the two lines with a yes, the signal $D$ of (P1) enters with its own information, as the term $\rho V^2$ in $c(V)^2$ and as
+$\rho\sz^2V$ added to $X$. A source that is not accounted for can break both bounds. With news of finite variance and no tail bound the excess bound keeps a weaker form (Theorem~\ref{ve:thm:var}). Law~I in this market uses none of
+the five, only the Cauchy--Schwarz inequality.
+
+The identity does not say how fast the news renews the uncertainty, who pays, which size of the order is charged, or who enters. It gives neither existence of an equilibrium, nor the number of entrants, nor a sharp constant in the excess bound.
+A discrete-time form of the information bound behind the identity, for a record that is the flow alone, is machine-checked (Section~\ref{lean:sec:identity}).
+
+\par\endgroup

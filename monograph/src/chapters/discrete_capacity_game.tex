@@ -1,0 +1,1121 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\dgone}{}\renewcommand{\dgone}{\mathbf 1}
+\providecommand{\dgC}{}\renewcommand{\dgC}{\mathcal C}
+\providecommand{\dgG}{}\renewcommand{\dgG}{\mathcal G}
+\providecommand{\dgB}{}\renewcommand{\dgB}{\mathfrak B}
+\providecommand{\lgs}{}\renewcommand{\lgs}{\varsigma}
+\section[Discrete versions of the capacity game]{Discrete versions of the capacity game: existence, and what survives a vanishing period}\label{dg:sec}
+
+\subsection{What is asked and what is proved}
+
+Section~\ref{ef:sec} proves properties of every equilibrium of the
+capacity game with capacity on demand and leaves existence open. This
+section treats games in which trade takes place at dates
+$h,2h,\dots,Nh$. They are different games, and no statement below about
+them is a statement about the continuous-time game unless this is said.
+
+\begin{enumerate}[label=(\alph*)]
+\item \emph{One period.} For every value with finite variance and every
+rent $\vk>0$ there is an equilibrium against all measurable deviations
+(Theorem~\ref{dg:thm:one}). In every equilibrium the order is
+nondecreasing in the value and is zero exactly on the interval
+$|v-Q(0)|\le\vk$. If the value has no atoms the trader does not mix.
+For a two-point value there is exactly one pure equilibrium, given by a
+scalar equation (Theorem~\ref{dg:thm:two}).
+\item \emph{Many periods.} With a fixed or mean-reverting Gaussian
+fundamental, or a finite chain, the $N$-period game with unbounded
+orders has an equilibrium against all measurable deviations, if a public
+random signal is drawn after each price
+(Theorem~\ref{dg:thm:N}). The same holds for the infinite horizon with
+discounting (Theorem~\ref{dg:thm:inf}). For a two-point value and two
+periods the signal is not needed (Corollary~\ref{dg:cor:nosig}).
+In a single stage with a fixed continuation correspondence, and for one period, equilibria on order grids converge, along subsequences, to equilibria without a grid (Corollary~\ref{dg:cor:grid}).
+\item \emph{Vanishing period.} Exact centring is impossible in discrete
+time, so the bound $\Pi\ge\mathfrak F_{\rm cen}$ of
+Theorem~\ref{ef:thm:centred} has no counterpart at a fixed $h>0$
+(Proposition~\ref{dg:prop:nocentre}). In the limit $h\to0$ a form of it is recovered: for a bounded
+fundamental the lower limit of the surplus is at least the best centred
+surplus of bounded rates on the finite horizon
+(Theorem~\ref{dg:thm:liminf}), and for a Gaussian fundamental it is at
+least the value of the linear rules, under a displayed moment condition
+on off-path prices (Proposition~\ref{dg:prop:gauss}). The innovations bound on the surplus
+survives with an explicit correction (Proposition~\ref{dg:prop:budget}).
+Subsequences of equilibria have limits, but the limit may lose three
+things that are listed in Proposition~\ref{dg:prop:compact}; that it is
+an equilibrium in continuous time is not proved.
+\item \emph{A continuous-time game.} For the two-state fundamental the
+conditions for a Markov equilibrium in continuous time reduce to a
+free-boundary problem for ordinary differential equations. A solution
+with the sign conditions of Definition~\ref{dg:def:fb} is an equilibrium
+against all strategies (Theorem~\ref{dg:thm:ver}). A solution exists for every
+rent below $V_0/2$ (Theorem~\ref{dq:thm:exist}); here it is
+computed in floating point. The surplus of the computed discrete
+profiles moves towards its surplus, but at the smallest period these
+profiles are no longer equilibria (Numerical result~\ref{dg:num:two}).
+\end{enumerate}
+
+\paragraph{Prior work.}
+\citet{kuhnlorenz2025} prove existence of a sequential equilibrium, in
+general mixed, in discrete-time Kyle games in which value, noise and
+orders have finite support, and existence for one period with bounded
+orders and noise of bounded support; there is no trading cost.
+\citet{carrecollindufresnegabriel2022} prove existence and uniqueness for
+one period, uniform noise and a general penalty on the order, which
+includes a proportional one. For one period without cost and Gaussian
+noise see Theorems~\ref{hu:thm:one} and~\ref{be:thm:last}, and for two
+auctions with a position limit in the first Theorem~\ref{be:thm:two}. We
+are not aware of an existence result for a discrete Kyle game with
+Gaussian noise, a proportional cost and unbounded orders, in one or in
+several periods. The search was a targeted one and is no proof of
+novelty. The role of public signals in dynamic games is that of
+\citet{harrisrenyrobson1995}; \citet{barelliduggan2021} give conditions
+under which they can be dispensed with, and whether their argument
+applies here was not examined.
+
+\subsection{The discrete game}\label{dg:sec:game}
+
+Fix $h>0$, $s=\sz\sqrt h$ and $\vk>0$. In period $n$ the trader observes
+$\mu_n$ and submits an order $X_n\in\R$; the flow is $y_n=X_n+sZ_n$ with
+$Z_n$ standard normal, independent of everything determined before; the
+price is
+\[
+ P_n=\E[\mu_n\mid H_n],\qquad H_n=(y_1,\zeta_1,\dots,y_{n-1},\zeta_{n-1},y_n),
+\]
+and then a public signal $\zeta_n$, uniform on $[0,1]$ and independent of
+everything else, is drawn. The order may depend on all of $\mu_1,\dots,\mu_n$,
+$Z_1,\dots,Z_{n-1}$, the public history before $y_n$ and private
+randomisation. The gain of period $n$ is $g_n=X_n(\mu_n-P_n)-\vk|X_n|$. For an unbounded fundamental
+$X_nP_n$ need not be integrable, so the payoff is defined with the current noise
+integrated out. Let $Q_n(x)$ be the mean of $P_n$ over $Z_n$ when the order is $x$, given the public history before
+$y_n$, and put
+\begin{equation}\label{dg:eq:payoff}
+ \bar g_n=X_n\bigl(\mu_n-Q_n(X_n)\bigr)-\vk|X_n|,\qquad \text{payoff}=\E\sum_{n\le N}\bar g_n .
+\end{equation}
+The payoff is $-\infty$ if the negative part of the sum is not integrable, or if with positive probability the mean
+$Q_n(X_n)$ does not exist. If the $X_nP_n$ and $X_n\mu_n$ are integrable, it equals $\E\sum g_n$. An
+\emph{equilibrium} is a strategy and price functionals such that the
+prices are the conditional means under the strategy and no strategy has a
+larger payoff against the price functionals. The fundamental is one of
+the following.
+\begin{enumerate}
+\item[(G)] $\mu_{n+1}=\rho\mu_n+\tau\xi_{n+1}$ with $\rho\in(0,1]$,
+$\tau\ge0$, independent standard normal $\xi_n$, and a law of $\mu_1$ with
+finite variance and support $\R$. A fixed value is $\rho=1$, $\tau=0$; the
+sampled fundamental of Section~\ref{ef:sec:setting} is $\rho=e^{-ah}$,
+$\tau^2=V_0(1-\rho^2)$.
+\item[(F)] A Markov chain on a finite set $S\subset\R$ whose transition
+matrix has no zero column, and a law of $\mu_1$ with full support. A fixed
+value on $S$ is included.
+\end{enumerate}
+
+\paragraph{Differences from the continuous-time game.} (D1) The order of a
+period is a block, and its price reacts to the flow of the same period.
+(D2) The payoff is a finite or discounted sum and not a long-run average.
+(D3) Public signals $\zeta_n$ are allowed, where stated. (D4) The trader
+sees the fundamental and trades at the dates only. (D5) In case~(F) the
+fundamental is not Gaussian.
+
+A rent $\vk|x_t|\,dt$ on an order rate that is constant in a period is
+$\vk|X_n|$, so the cost is the same.
+
+\subsection{One period}
+
+Let $\pi$ be the law of $v$, with variance $\sigma_v^2\in(0,\infty)$. A
+strategy is a probability $\sigma$ on $\R^2$ with first marginal $\pi$, the
+law of $(v,X)$. With $\varphi_s$ the $N(0,s^2)$ density put
+\[
+ f(y)=\int\varphi_s(y-x)\,d\sigma,\quad
+ P(y)=\frac1{f(y)}\int v\,\varphi_s(y-x)\,d\sigma,\quad
+ Q(x)=\int P(y)\varphi_s(y-x)\,dy,
+\]
+and $U(v,x)=x(v-Q(x))-\vk|x|$. Equilibrium means that $\sigma$ is carried
+by $\{(v,x):U(v,x)=\sup_{x'}U(v,x')\}$.
+
+\begin{theorem}[one period]\label{dg:thm:one}
+Let $\vk>0$ and let $v$ have finite positive variance.
+\begin{enumerate}[label=(\roman*)]
+\item There is an equilibrium, with $\vk\,\E|X|\le s\sigma_v$ and
+$\E\,U(v,X)\le s\sigma_v$. If $\pi$ is symmetric about zero, there is one
+that is invariant under $(v,x)\mapsto(-v,-x)$.
+\item In every equilibrium larger values submit larger orders: if $(v,x)$
+and $(v',x')$ are optimal pairs and $v<v'$, then $x\le x'$. The functions
+$P$ and $Q$ are nondecreasing. The order zero is optimal for the value $v$
+if and only if $|v-Q(0)|\le\vk$; for $v>Q(0)+\vk$ every optimal order is
+positive and for $v<Q(0)-\vk$ negative.
+\item If $\pi$ has no atoms, every equilibrium is pure: $X=\xi(v)$ almost surely with $\xi$ nondecreasing. For a Gaussian value no
+equilibrium is linear.
+\item There is an equilibrium without trade if and only if
+$|v-\E v|\le\vk$ almost surely, and then every equilibrium
+is without trade.
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} In one auction with noise, a charge per unit traded and any value of finite variance, an equilibrium exists. In every equilibrium higher values send larger orders and prices rise with the order flow. A trader stays out when the value is within the charge of the price of a zero order. There is an equilibrium without trade exactly when no possible value differs from its mean by more than the charge, and then nobody trades in any equilibrium. If the value has no atoms the trader does not need to randomise. For a normally distributed value the order is never a straight line.
+
+
+\begin{proof}
+(i) \emph{Capped orders.} Let $M<\infty$ and let $\Sigma_M$ be the set of
+probabilities on $\R\times[-M,M]$ with first marginal $\pi$, convex and
+weakly compact. If $\sigma_j\to\sigma$ in $\Sigma_M$, then $f_j\to f$ and
+$P_j\to P$ locally uniformly, since $v$ is uniformly integrable under the
+fixed marginal and $x$ stays in a compact set. Further $f_j\ge\varphi_s(|y|+M)$
+and $\int P_j^2f_j\,dy\le\E v^2$. By the Cauchy--Schwarz inequality
+\begin{equation}\label{dg:eq:cs}
+ \int_{|y|>R}|P_j(y)|\varphi_s(y-x)\,dy\le(\E v^2)^{1/2}
+ \Bigl(\int_{|y|>R}\frac{\varphi_s(y-x)^2}{f_j(y)}\,dy\Bigr)^{1/2},
+\end{equation}
+which tends to zero as $R\to\infty$, uniformly in $j$ and in $x$ on
+compact sets, because the integrand on the right is at most a Gaussian
+function times $e^{C|y|}$. So $Q_j\to Q$ and $U_j\to U$ locally uniformly.
+The correspondence that sends $\sigma$ to the set of $\sigma'\in\Sigma_M$
+carried by the maximisers of $U(v,\cdot)$ on $[-M,M]$ has nonempty convex
+values and a closed graph, and the fixed-point theorem of Fan and
+Glicksberg \citep{fan1952,glicksberg1952} gives an equilibrium $\sigma_M$ of
+the capped game.
+
+\emph{The rent bounds the orders.} Since $\E[y(v-P(y))]=0$ and $Z$ is
+independent of $v$,
+\begin{equation}\label{dg:eq:rev}
+ \E[X(v-P)]=\E[(y-sZ)(v-P)]=s\,\E[ZP]\le s\sigma_v .
+\end{equation}
+The payoff of every value is nonnegative, so $\vk\,\E|X|\le s\sigma_v$
+under $\sigma_M$, whatever $M$ is.
+
+\emph{Removal of the cap.} The laws $\sigma_M$ are tight. Let
+$\sigma_M\to\sigma$ along a sequence $M\to\infty$. There is $B$ with
+$\sigma_M(|x|\le B)\ge\frac12$ for all $M$, so $f_M\ge\frac12\varphi_s(|y|+B)$,
+\eqref{dg:eq:cs} is uniform in $M$, and $U_M\to U$ locally uniformly. The
+set of $(v,x)$ with $U_M(v,x)\ge U_M(v,x')$ for all $|x'|\le M$ has full
+$\sigma_M$-measure. A point $(v,x)$ of the support of $\sigma$ is a limit of
+points $(v_M,x_M)$ of such sets, hence $U(v,x)\ge U(v,x')$ for every
+$x'\in\R$. The two bounds pass to the limit by Fatou's lemma. For
+symmetric $\pi$ carry out the argument in the closed convex subset of
+invariant laws, which the correspondence meets by averaging.
+
+(ii) Adding the two optimality inequalities gives $(v'-v)(x'-x)\ge0$. So
+the conditional laws of $X$ given $v$ are ordered, the conditional law
+of $v$ given $y$ increases with $y$ in the likelihood ratio order, and
+$P$ and $Q$ are nondecreasing. Let $v\le Q(0)+\vk$ and $x>0$. Then
+$U(v,x)=x(v-\vk-Q(x))\le x(v-\vk-Q(0))\le0=U(v,0)$; similarly for $x<0$ when
+$v\ge Q(0)-\vk$. If $v>Q(0)+\vk$ then $U(v,x)>0$ for small $x>0$ by
+continuity of $Q$, while $U(v,x)=x(v+\vk-Q(x))\le0$ for $x\le0$ because
+$Q(x)\le Q(0)<v+\vk$.
+
+(iii) By (ii) the sets of optimal orders of different values overlap in at
+most one point, so all but countably many values have only one optimal
+order. By (ii) $X=0$ on the interval $|v-Q(0)|\le\vk$ and $X\ne0$ outside it. A
+linear function vanishes on an interval of positive length only if it is
+zero, and no trade is excluded by (iv) since a Gaussian value is unbounded.
+
+(iv) Without trade $P=Q=\E v$, and (ii) gives the condition. Let
+$|v-\E v|\le\vk$ almost surely and suppose that an equilibrium has trade. Then $P$ is not constant: if it were, $\int(v-\E v)\varphi_s(y-x)\,d\sigma=0$ for all $y$ would give $\E[v-\E v\mid X]=0$, while an order $X>0$ then requires $v=\E v+\vk$ and an order $X<0$ requires $v=\E v-\vk$. So $Q$ is strictly increasing. An order $x>0$ is optimal only if $x(v-\vk-Q(x))\ge0$, hence $Q(0)<Q(x)\le v-\vk\le\E v$; an order $x<0$ requires $Q(0)>\E v$ in the same way. So there are, say, no sellers. Optimality gives
+$x(v-\vk-Q(x))\ge0$ for a buyer with order $x>0$, so $Q(x)\le v-\vk\le\E v$. Hence
+$Q(X)\le\E v$, while $\E Q(X)=\E P(y)=\E v$. So $Q(X)=\E v$ almost surely, and
+$X>0$ almost surely because $Q(0)<\E v$. If the support of $X$ has two
+points, the nondecreasing analytic function $Q$ is constant between them,
+hence everywhere; if it has one point, $P$ is constant. In both cases
+$Q(0)=\E v$, a contradiction.
+\end{proof}
+
+The bound \eqref{dg:eq:rev} replaces the envelope bound of
+Theorem~\ref{hu:thm:env}, which is vacuous at an atom at the top of the
+value law. It is the reason why the rent makes existence easier than in
+the game without cost: the total order is an integrable random variable
+with a bound that does not depend on the strategy.
+
+Uniqueness for a Gaussian value is not proved.
+
+\begin{theorem}[two-point value]\label{dg:thm:two}
+Let $v=m\epsilon$ with $\epsilon=\pm1$, $m>0$, prior log-odds
+$\ell=\ln\frac{\Pp(\epsilon=1)}{\Pp(\epsilon=-1)}$, and $K=\vk/m>0$. Write
+$\lgs(x)=1/(1+e^{-x})$, $\bar\lgs=1-\lgs$, and for $t>0$, with $Z$ standard
+normal and $L=\ell+t/2+\sqrt t\,Z$,
+\[
+ \alpha(t)=\E\,\bar\lgs(L),\quad r(t)=\frac{\E\,\bar\lgs(L)^2}{\alpha(t)}\in(0,1),
+ \quad \kappa(t)=\frac{K}{2\alpha(t)},\quad
+ \mathcal H(t)=\frac{(1-\kappa)^+}{1-r}+\frac{(1-\kappa e^{-\ell})^+}{r}.
+\]
+There is exactly one pure equilibrium. If
+$K\ge\max\{2\lgs(\ell),2\bar\lgs(\ell)\}$ it is no trade. Otherwise the
+equation $t=\mathcal H(t)$ has exactly one root $t^*>0$, and with
+$d=\sqrt{t^*}$ the orders are
+\[
+ X^+=\frac{s}{d}\,\frac{(1-\kappa)^+}{1-r},\qquad
+ X^-=-\frac{s}{d}\,\frac{(1-\kappa e^{-\ell})^+}{r},\qquad X^+-X^-=s\,d .
+\]
+Each order is the unique best reply among all real orders. The root and
+the orders are continuous in $\ell$, and $t^*$ is decreasing in $K$ where it is
+positive. At $\ell=0$ the equation is
+$t=4\bigl(1-Ke^{t/8}/\E\operatorname{sech}(\sqrt t\,Z/2)\bigr)$.
+\end{theorem}
+
+\emph{In plain words.} The value is high or low. Then there is exactly one equilibrium in which the trader does not randomise. If the charge is large compared with the value, nobody trades. Otherwise one equation in one unknown, the informativeness of the order, has one positive solution, and it gives both orders in closed form. A higher charge makes the order flow less informative.
+
+
+\begin{proof}
+Scale to $m=s=1$ and rent $K$. Let the orders be $(b_0,b_1)$ for
+$\epsilon=(-1,1)$ and $d=b_1-b_0$. By Theorem~\ref{dg:thm:one}(ii) $d\ge0$, and if
+$d=0$ then $Q$ is constant, so both orders are zero and no trade is an
+equilibrium, which is the case $K\ge\max(\cdot)$. Let $d>0$. The posterior
+log-odds after $y$ are $\ell+d(y-(b_0+b_1)/2)$, and an order $x\ge0$ of the
+high type earns $x(G(x)-K)$, $G(x)=\E[2\bar\lgs(\ell+d(x+Z-(b_0+b_1)/2))]$.
+The function $2\bar\lgs$ is log-concave and decreasing, hence so is $G$. Where
+$G>K$, the function $G-K$ is log-concave as well: with $G=e^{\theta}$,
+\[
+ (G-K)G''-(G')^2=\theta''\,G(G-K)-K(\theta')^2G\le0 .
+\]
+So $\ln x+\ln(G-K)$ is strictly concave, the best reply is unique, and it is
+positive if and only if $G(0)>K$. At a positive best reply
+$G(b_1)-K=-b_1G'(b_1)$. In equilibrium $G(b_1)=2\alpha(t)$ with $t=d^2$, and
+$-G'(b_1)=2d\,\E[\lgs\bar\lgs(L)]=2d\alpha(1-r)$, so
+$b_1d=(1-\kappa)/(1-r)$. If $b_1=0$ then $G(0)=2\alpha\le K$. The two cases are
+$b_1d=(1-\kappa)^+/(1-r)$. For the low type use
+$\E\,g(\ell-t/2+dZ)=e^\ell\,\E[e^{-L}g(L)]$ and $\lgs(x)e^{-x}=\bar\lgs(x)$, as in
+Theorem~\ref{be:thm:last}: $\alpha$ is replaced by $e^\ell\alpha$ and
+$\E\lgs\bar\lgs$ by $e^\ell\alpha r$, so $-b_0d=(1-\kappa e^{-\ell})^+/r$. Adding gives
+$t=\mathcal H(t)$, and conversely a root $t>0$ defines an equilibrium.
+
+\emph{One root.} By symmetry let $\ell\ge0$. Put
+$c(x)=\operatorname{sech}(x/2)$ and $u(t,\ell)=\E\,c(\ell+\sqrt t\,Z)$. In the
+notation of Section~\ref{be:sec:last}, $r=\frac12-\rho(t,\ell)$, and
+Lemma~\ref{be:lem:rho} says that $r\le\frac12$ and that $r$ is nondecreasing in
+$t$. Further $\alpha=\frac12e^{-\ell/2-t/8}u$, $u_t=\frac12u_{xx}$ and
+$c''=\frac14c-\frac12c^3$, so with $X=\ell+\sqrt t\,Z$
+\[
+ \frac{d}{dt}\ln\alpha=-\frac18+\frac{u_{xx}}{2u}=-\frac{\E\,c(X)^3}{4\,\E\,c(X)}<0 ,
+\]
+and $\kappa$ is strictly increasing, with $\kappa\to\infty$ since $\alpha\to0$.
+Where $\kappa<1$, $\mathcal H$ is a function of $(\kappa,r)$ that is strictly decreasing in $\kappa$ and has
+\[
+ \partial_r\mathcal H=\frac{1-\kappa}{(1-r)^2}-\frac{1-\kappa e^{-\ell}}{r^2}\le0,
+\]
+because $1-\kappa\le1-\kappa e^{-\ell}$ and $r\le\frac12$. Where
+$\kappa\ge1$, $\mathcal H=(1-\kappa e^{-\ell})^+/r$ is a product of
+nonincreasing factors. Thus $\mathcal H$ is continuous and nonincreasing,
+strictly where it is positive, it vanishes for large $t$, and
+$\mathcal H(0+)>0$ if and only if $K<2\lgs(\ell)$. This gives exactly
+one root in that case and none otherwise. Continuity in $\ell$ and
+monotonicity in $K$ follow from the strict monotonicity of
+$t-\mathcal H(t)$, since $\mathcal H$ is continuous in $(t,\ell,K)$ and
+decreasing in $K$. At $\ell=0$, $r=\frac12$ and
+$2\alpha=e^{-t/8}\,\E\operatorname{sech}(\sqrt tZ/2)$.
+\end{proof}
+
+Both types trade, only the type that the market considers unlikely trades,
+or nobody does, according to the size of the rent. Equilibria in which a
+type mixes are not excluded by the theorem.
+
+\subsection{Many periods}
+
+Three things obstruct backward induction. The Bayes map from strategies in
+several periods to prices is not weakly continuous
+(Proposition~\ref{be:prop:weak}). A measurable selection of continuation
+equilibria gives discontinuous continuation values
+(Remark~\ref{be:rem:obst}). And the space of beliefs is infinite
+dimensional for a Gaussian value. The remedy is to work period by
+period with the correspondence of continuation values and to convexify it
+by a public signal. Compactness comes from the rent for the orders and, in
+case (G), from convexity in the fundamental for the values.
+
+\paragraph{Notation.} Write $\pi$ for the public belief on the fundamental before
+a period, $q$ for the belief after its flow, $m_2$ for the second moment,
+and $J(q)=(b+m_2(q))^{1/2}$ for a constant $b\ge1$. Let $\dgB$ be the set of laws with finite
+second moment and support $\R$ in case (G), and of laws with full support
+on $S$ in case (F), with the Wasserstein distance of order two. It is
+Polish, since for a law on $\R$ full support is a countable intersection
+of open conditions. Let $\dgC$ be the set of nonnegative
+convex functions on $\R$ with locally uniform convergence in case (G), and
+$[0,\infty)^S$ in case (F). For $q\in\dgB$ let $m_q(v)$ be
+$\min\{q((v,\infty)),q((-\infty,v))\}$ in case (G) and $q(\{v\})$ in case
+(F). Then
+\begin{equation}\label{dg:eq:pt}
+ G(v)\,m_q(v)\le\int G\,dq\qquad(G\in\dgC),
+\end{equation}
+since a convex function is at least $G(v)$ on one of the two half lines
+bounded by $v$. A \emph{continuation correspondence} is a map $\dgG$ from
+$\dgB$ to subsets of $\dgC$ such that, for a constant $c$,
+\begin{enumerate}
+\item[(A1)] $\dgG(q)\ne\emptyset$ and $\int G\,dq\le c\,J(q)$ for
+$G\in\dgG(q)$;
+\item[(A2)] if $q_j\to q$ in $\dgB$ and $G_j\in\dgG(q_j)$, then $(G_j)$ has
+a convergent subsequence, and every limit point is in $\dgG(q)$.
+\end{enumerate}
+The pre-compactness in (A2) follows from (A1): $m_{q_j}$ is bounded below
+on compact sets for large $j$, so by \eqref{dg:eq:pt} the $G_j$ are locally
+bounded, and locally bounded convex functions are locally equi-Lipschitz.
+
+\paragraph{Stage game.} Fix $\pi\in\dgB$, $\dgG$ and a closed set
+$A\subset\R$ of orders with $0\in A$. A stage profile is a pair
+$(\sigma,\nu)$: $\sigma$ is a law on $\R\times A$ with first marginal $\pi$,
+defining $f$, $P$, $Q$ as above and the posterior
+$q_y=q^\sigma_y$ of $v$; $\nu$ is a kernel from $y\in\R$ to laws on $\dgC$ with
+$\nu_y(\dgG(q_y))=1$ for almost every $y$. With
+$\bar G_y(v)=\int G(v)\,\nu_y(dG)$ put
+\[
+ U(v,x)=x\,(v-Q(x))-\vk|x|+\int\varphi_s(y-x)\,\bar G_y(v)\,dy,\qquad
+ W(v)=\sup_{x\in A}U(v,x).
+\]
+$(\sigma,\nu)$ is a stage equilibrium on $A$ if $U(v,x)=W(v)$ for
+$\sigma$-almost every $(v,x)$.
+
+\begin{proposition}[stage equilibria]\label{dg:prop:stage}
+Let $\dgG$ satisfy (A1) and (A2).
+\begin{enumerate}[label=(\roman*)]
+\item For compact $A$ there is a stage equilibrium. It satisfies
+\begin{equation}\label{dg:eq:stagebound}
+ \int W\,d\pi\le(s+c)J(\pi),\qquad \vk\int|x|\,d\sigma\le(s+c)J(\pi).
+\end{equation}
+\item Let $\pi_j\to\pi$ in $\dgB$, let $A_j$ be closed sets containing $0$
+such that every real $x$ is a limit of points $x_j\in A_j$, and
+let $(\sigma_j,\nu_j)$ be stage equilibria on $A_j$ at $\pi_j$ that
+satisfy \eqref{dg:eq:stagebound}. Along a subsequence $\sigma_j\to\sigma$
+weakly, $\nu_j\to\nu$ as Young measures, and $W_j\to W$ in $\dgC$, where
+$(\sigma,\nu)$ is a stage equilibrium on $\R$ at $\pi$ with value $W$ that
+satisfies \eqref{dg:eq:stagebound}.
+\item Let $\mathcal E(\pi)$ be the set of values $W$ of stage equilibria on $\R$
+that satisfy \eqref{dg:eq:stagebound}. Then $\mathcal E$ satisfies (A1), with $s+c$
+in place of $c$, and (A2).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $A\subset[-M,M]$. For $G\in\dgG(q_y)$, integrating (A1)
+against $f$ on the half line, or atom, used in \eqref{dg:eq:pt} and using
+$\varphi_s(y-x)\ge\varphi_s(|y|+M)$,
+\begin{align*}
+ \varphi_s(|y|+M)\,m_\pi(v)\,G(v)&\le c\,f(y)J(q_y)
+ =c\,f(y)^{1/2}\Bigl(b f(y)+\int v^2\varphi_s(y-x)\,d\sigma\Bigr)^{1/2}\\
+ &\le c\,J(\pi)\,\varphi_s\bigl((|y|-M)^+\bigr).
+\end{align*}
+Hence $G(v)\le B(v,y):=c\,J(\pi)\,m_\pi(v)^{-1}e^{2M^2/s^2+2M|y|/s^2}$ for every
+$\sigma$. The set $\dgC_y=\{G\in\dgC:G\le B(\cdot,y)\}$ is compact. The kernels
+$\nu$ with $\nu_y(\dgC_y)=1$ for almost every $y$ form a convex set that is
+compact and metrizable in the topology of Young measures relative to
+$\varphi_s(y)\,dy$ \citep{balder1984}. On pairs $(\sigma,\nu)$ consider the correspondence with values the pairs
+$(\sigma',\nu')$ such that $\sigma'$ is carried by the maximisers of
+$U_{\sigma,\nu}(v,\cdot)$ on $A$ and $\nu'_y(\dgG(q^\sigma_y))=1$ almost
+everywhere. The values are convex. They are nonempty: $U$ is continuous, and
+$y\mapsto q^\sigma_y$ is continuous into $\dgB$, so by (A2) and the
+measurable selection theorem $y\mapsto\dgG(q^\sigma_y)$ has a measurable
+selection.
+
+\emph{Closed graph.} Let $(\sigma_j,\nu_j)\to(\sigma,\nu)$. As in the proof of
+Theorem~\ref{dg:thm:one}, $Q_j\to Q$ uniformly on $A$, and for every $y$ the
+posteriors converge in $\dgB$, because $v^2$ is uniformly integrable
+under the common marginal. The integrand
+$(y,G)\mapsto\varphi_s(y-x)G(v)$ is dominated on $\dgC_y$ by
+$\varphi_s(y-x)B(v,y)$, which is integrable, so the continuation terms converge, locally
+uniformly in $(v,x)$ by the local Lipschitz bounds. So
+$U_j\to U$ locally uniformly. If $\sigma'_j\to\sigma'$ is carried by the
+maximisers of $U_j$, then $\sigma'$ is carried by those of $U$. Let
+$\nu'_j\to\nu'$ with $\nu'_{j,y}(\dgG(q^{\sigma_j}_y))=1$ and let
+$\delta(y,G)$ be the minimum of $1$ and the distance of $G$ from
+$\dgG(q^\sigma_y)$. By (A2) $\sup\{\delta(y,G):G\in\dgG(q_y^{\sigma_j})\}\to0$ for
+every $y$. Hence $\int\int\delta\,d\nu'_y\,\varphi_s\,dy=0$, and
+$\nu'_y(\dgG(q_y))=1$ almost everywhere because $\dgG(q_y)$ is closed. The
+theorem of Fan and Glicksberg gives a fixed point.
+
+\emph{Bounds.} As in \eqref{dg:eq:rev} the revenue $\int x(v-P)$ is at most
+$s\,J(\pi)$, and the continuation term is at most
+$c\int f\,J(q_y)\,dy\le c\,J(\pi)$ by Jensen's inequality. This gives the
+first bound. Since $W\ge U(\cdot,0)\ge0$, the rent is at most the revenue
+plus the continuation term.
+
+(ii) By \eqref{dg:eq:stagebound} the orders are tight. Let
+$\sigma_j\to\sigma$. Then $f_j\to f$ locally uniformly and
+$q^{\sigma_j}_y\to q^\sigma_y$ in $\dgB$ for every $y$. For a compact set $I$
+of values there are $\eta>0$ and $B$ such that, for large $j$ and $v\in I$, each half line or
+atom in the definition of $m_{\pi_j}(v)$ carries $\sigma_j$-mass at least
+$\eta$ with $|x|\le B$. So $f_j(y)\ge\eta\,\varphi_s(|y|+B)$,
+the estimate \eqref{dg:eq:cs} is uniform in $j$, and $Q_j\to Q$ locally
+uniformly. By the same lower bound and \eqref{dg:eq:pt} the elements of
+$\dgG(q_y^{\sigma_j})$ are bounded on $I$, locally uniformly in $y$, so along a
+subsequence $\nu_j\to\nu$ with $\nu_y(\dgG(q_y))=1$, as in (i).
+
+\emph{No mass escapes in the continuation term.} This is the point where
+unbounded orders matter. By \eqref{dg:eq:pt} and
+\eqref{dg:eq:stagebound}, $W_j$ is locally bounded, uniformly in $j$. For
+$x\in A_j$, $U_j(v,x)\le W_j(v)$ gives
+\[
+ \int\varphi_s(y-x)\,\bar G_{j,y}(v)\,dy\le W_j(v)+|x|\bigl(|v|+|Q_j(x)|+\vk\bigr),
+\]
+which is bounded for $(v,x)$ in compact sets. Let $|x|\le R_0$, and
+choose $x_j^\pm\in A_j$ with $x_j^\pm-x\in\pm[1,2]$, which is possible for
+large $j$, uniformly in $|x|\le R_0$. For $y>R>R_0+2$,
+$\varphi_s(y-x)\le\varphi_s(y-x_j^+)\,e^{-(R-R_0-2)/s^2}$, and similarly for
+$y<-R$ with $x_j^-$. So the part of the continuation term with $|y|>R$ tends to zero as $R\to\infty$,
+uniformly in $j$ and on compact sets, and $U_j\to U$ locally uniformly on
+$\R^2$.
+
+\emph{Optimality.} $W_j$ is a supremum of functions that are convex in $v$,
+so along a subsequence $W_j\to\widetilde W$ in $\dgC$. For $x\in\R$ take
+$A_j\ni x_j\to x$: $\widetilde W(v)\ge U(v,x)$, so $\widetilde W\ge W$. The
+continuous functions $(W_j(v)-U_j(v,x))\wedge1$ vanish $\sigma_j$-almost
+everywhere for $x\in A_j$ and converge locally uniformly, so $\widetilde W=U$
+$\sigma$-almost everywhere. Therefore $(\sigma,\nu)$ is a stage equilibrium
+and $\widetilde W=W$ $\pi$-almost everywhere. Both functions are finite and
+convex, hence continuous, and $\pi$ has support $\R$ in case (G), so they
+are equal. In case (F) every point has positive mass. The bounds pass to
+the limit by Fatou's lemma and continuity of $J$.
+
+(iii) Nonemptiness follows from (i) with $A_j=[-j,j]$ and (ii) with
+$\pi_j=\pi$; the rest is \eqref{dg:eq:stagebound} and (ii) with $A_j=\R$.
+\end{proof}
+
+\begin{theorem}[existence, finitely many periods]\label{dg:thm:N}
+Let $\vk>0$ and let the fundamental be (G) or (F). For every $N$ the
+$N$-period game of Section~\ref{dg:sec:game} with public signals
+$\zeta_1,\dots,\zeta_{N-1}$ has an equilibrium. Orders are unbounded, prices are
+exact conditional means, and the trader's strategy, which depends on
+$\mu_n$, the public history and private randomisation, is optimal among all
+strategies.
+\end{theorem}
+
+\begin{proof}
+Let $\mathsf Kg(v)=\E[g(\mu_{n+1})\mid\mu_n=v]$ and let $\mathsf Tq$ be the
+law of $\mu_{n+1}$ when $\mu_n$ has law $q$. The map $\mathsf T$ is
+continuous from $\dgB$ to $\dgB$ (in case (F) because no column vanishes),
+and $J(\mathsf Tq)\le C_{\mathsf T}J(q)$. Set $\dgG_N(q)=\{0\}$ and, backwards,
+\[
+ \dgG_{n-1}(q)=\{\mathsf KW:\ W\in\mathcal E_n(\mathsf Tq)\},
+\]
+where $\mathcal E_n$ is the correspondence of
+Proposition~\ref{dg:prop:stage}(iii) for $\dgG_n$. We check (A1) and (A2) for
+$\dgG_{n-1}$. Since $\int\mathsf KW\,dq=\int W\,d(\mathsf Tq)$, (A1) holds; in
+particular $\mathsf KW$ is convex, finite $q$-almost everywhere, hence
+everywhere. For (A2) let $q_j\to q$ and $W_j\in\mathcal E_n(\mathsf Tq_j)$. Along
+a subsequence $W_j\to W\in\mathcal E_n(\mathsf Tq)$. In case (F) and for
+$\tau=0$ it is clear that $\mathsf KW_j\to\mathsf KW$. In case (G) with
+$\tau>0$ the functions $\mathsf KW_j$ are locally bounded by (A1) and
+\eqref{dg:eq:pt}, and with $\varphi$ the standard normal density,
+$\varphi(\xi)=\varphi(\xi-1)e^{1/2-\xi}$ gives
+\[
+ \int_R^\infty W_j(\rho v+\tau\xi)\varphi(\xi)\,d\xi\le e^{1/2-R}\,\mathsf KW_j(v+\tau/\rho),
+\]
+and similarly for $\xi<-R$. So the tails are uniformly small and
+$\mathsf KW_j\to\mathsf KW$ locally uniformly.
+
+\emph{Strategies.} In period one play a stage equilibrium for $\dgG_1$ at the
+law of $\mu_1$. After the flow $y$ the public belief is $q_y$; use the signal
+to draw $G=\gamma(y,\zeta_1)$ from $\nu_y$, with $\gamma$ measurable. Then
+$G=\mathsf KW$ with $W\in\mathcal E_2(\mathsf Tq_y)$, and in period two a stage
+equilibrium with value $W$ is played, and so on. The set of
+$(\pi,\sigma,\nu,W)$ that are stage equilibria with
+\eqref{dg:eq:stagebound} is closed, with compact sections, by
+Proposition~\ref{dg:prop:stage}(ii), so the choices can be made measurably in
+$(q_y,G)$. The price $P_n$ is the mean of the public belief, which is
+the conditional law of $\mu_n$ because later play depends on $\mu_n$ and
+the public history only. Every flow density is positive, so prices are
+defined up to null sets after all deviations.
+
+\emph{Optimality.} Let $W_n$ be the value drawn for period $n$. Given all
+that the trader knows before $Z_n$, an order $X_n$ gives an expected gain
+$\bar g_n=X_n(\mu_n-Q_n(X_n))-\vk|X_n|$ and
+\[
+ \bar g_n+\E[W_{n+1}(\mu_{n+1})\mid\cdot\,]=U_n(\mu_n,X_n)\le W_n(\mu_n),
+\]
+with $W_{N+1}=0$ and equality under the prescribed strategy. Let $S_n=\sum_{k\le n}\bar g_k$, let $\mathcal I_n$ be what the
+trader knows before $Z_n$, and consider a strategy for which $S_N$ has an integrable negative part. Then $\E[S_N\mid\mathcal I_n]$ is defined, and
+$\E[S_N\mid\mathcal I_n]\le S_{n-1}+W_n(\mu_n)$: this holds for $n=N$, and it passes from $n+1$ to $n$ by the display, since $S_n$ is
+$\mathcal I_n$-measurable and $W_{n+1}\ge0$. For $n=1$ the payoff is at most $\E W_1(\mu_1)<\infty$. Under the prescribed strategy each
+$W_n(\mu_n)$ is integrable by \eqref{dg:eq:stagebound}, hence so is $\bar g_n$, and the value is attained. Past orders and past noise do not enter
+the continuation problem.
+\end{proof}
+
+\begin{corollary}[no signal for two periods and two points]\label{dg:cor:nosig}
+Let $S$ have two points and $N=2$. There is an equilibrium of the game
+without public signals.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{dg:thm:two} the value $W^\circ_\pi$ of the pure equilibrium of
+the last period is a continuous function of the belief $\pi$. So
+$\dgG_1(q)=\{\mathsf KW^\circ_{\mathsf Tq}\}$ satisfies (A1) and (A2), and
+the kernel $\nu$ in Proposition~\ref{dg:prop:stage} is a point mass.
+\end{proof}
+
+\begin{corollary}[order grids]\label{dg:cor:grid}
+Let the orders be restricted to finite sets $A_j\ni0$ such that every real
+number is a limit of points of $A_j$. In every stage game with a
+fixed correspondence $\dgG$, equilibria on $A_j$ satisfy
+\eqref{dg:eq:stagebound} with constants that do not depend on $j$, and
+every subsequence has a further subsequence that converges to an equilibrium on
+$\R$, with convergence of the values. In particular the mean absolute order
+is bounded uniformly in the grid. The same holds for the one-period game with a value of finite variance.
+\end{corollary}
+\begin{proof}
+This is Proposition~\ref{dg:prop:stage}(i), whose bounds hold for every
+equilibrium on a bounded set, and (ii). For one period, also when $\pi\notin\dgB$, the part of the proof of
+Theorem~\ref{dg:thm:one}(i) that removes the cap applies to equilibria on $A_j$: the bound by the rent uses only $0\in A_j$, and in the last step $x'\in\R$ is
+approximated by points of $A_j$.
+\end{proof}
+
+\begin{theorem}[infinite horizon with discounting]\label{dg:thm:inf}
+Let $\delta\in(0,1)$ and let the payoff be
+$\limsup_{n\to\infty}\E S_n$ with $S_n=\sum_{k\le n}\delta^{k-1}\bar g_k$, where $\E S_n=-\infty$ if the expectation is not defined in the sense of
+\eqref{dg:eq:payoff}.
+The infinite-horizon game with public signals, in case (G) or (F), has an equilibrium that is Markov
+in the public belief and the drawn continuation value.
+\end{theorem}
+
+\emph{In plain words.} Over several auctions, with a value that moves, an equilibrium still exists, with orders of any size and prices equal to the public's best estimate, provided that after each price a random public signal is drawn. The signal lets the market pick among several continuations. This holds for any finite number of auctions and for an infinite number with discounting. The theorems do not say that the signal is needed, or that the equilibrium is unique.
+
+\begin{proof}
+Choose $b$ so large that $J(\mathsf Tq)\le C_bJ(q)$ with $\delta C_b<1$; this is
+possible since $b+\rho^2m_2+\tau^2\le(1+\tau^2/b)(b+m_2)$, and in case (F)
+because $m_2$ is bounded. Put $c=\delta C_bs/(1-\delta C_b)$, so that
+$\delta C_b(s+c)=c$, and let $\dgG^0(q)=\{G\in\dgC:\int G\,dq\le cJ(q)\}$. It
+satisfies (A1), and (A2) by Fatou's lemma. For a correspondence $\dgG$ let
+$\mathcal T\dgG(q)=\{\delta\mathsf KW:W\in\mathcal E_{\dgG}(\mathsf Tq)\}$, with $\mathcal E_{\dgG}$
+that of Proposition~\ref{dg:prop:stage}. By the choice of $c$, $\mathcal T\dgG^0\subset\dgG^0$, with the same constant $c$,
+and $\mathcal T$ is monotone. So $\dgG^k=\mathcal T^k\dgG^0$ is a decreasing
+sequence of correspondences with nonempty compact values, and
+$\dgG^\infty=\bigcap_k\dgG^k$ satisfies (A1) and (A2). Clearly
+$\mathcal T\dgG^\infty\subset\dgG^\infty$. Conversely let
+$G\in\dgG^\infty(q)$. For each $k$ there is a stage equilibrium
+$(\sigma_k,\nu_k)$ for $\dgG^k$ with value $W_k$ and $G=\delta\mathsf KW_k$. The
+proof of Proposition~\ref{dg:prop:stage}(ii) applies along this sequence: a
+limit $\nu$ has $\nu_y(\dgG^k(q_y))=1$ for every $k$, hence
+$\nu_y(\dgG^\infty(q_y))=1$, and
+$G=\delta\mathsf KW$ with $W\in\mathcal E_{\dgG^\infty}(\mathsf Tq)$. So
+$\dgG^\infty=\mathcal T\dgG^\infty$, and strategies are defined recursively as
+in Theorem~\ref{dg:thm:N}. For every strategy and every $n$, $\E S_n\le\E W_1$ by the argument
+given there, because the continuation values are
+nonnegative; so the payoff is at most $\E W_1$. Under the prescribed strategy $\E W_1-\E S_n=
+\delta^{n}\,\E W_{n+1}\le\delta^{n}(s+c)\,\E J(\pi_{n+1})\to0$, where
+$\pi_{n+1}$ is the public belief before period $n+1$, since second moments
+grow at most linearly in $n$. So for this strategy the limit exists and equals $\E W_1$.
+\end{proof}
+
+The scheme of the last proof is that of \citet{abreupearcestacchetti1990};
+what has to be supplied here is the compactness for unbounded orders and
+beliefs in $\dgB$.
+
+\subsection{A vanishing period: which bounds survive}\label{dg:sec:limit}
+
+\begin{proposition}[no centred trade in discrete time]\label{dg:prop:nocentre}
+Let $\E|X_n|<\infty$. If $\E[X_n\mid H_n]=0$, then $X_n=0$ almost surely.
+\end{proposition}
+\begin{proof}
+Condition on the public history before $y_n$. Then
+$0=\E[X_n\tanh(X_n+sZ_n)]=\E[X_n\chi(X_n)]$ with
+$\chi(x)=\E\tanh(x+sZ)$, which is odd and strictly increasing. So
+$X_n\chi(X_n)\ge0$ vanishes only for $X_n=0$.
+\end{proof}
+
+In continuous time a centred strategy leaves the law of the flow unchanged,
+its orders are orthogonal to every price rule, and
+$\Pi\ge\mathfrak F_{\rm cen}$ follows. In discrete time an order enters its own
+price, so no order other than zero is orthogonal to all prices. So the argument for the
+centred bound is not available, and
+the bound does fail at a fixed $h$ in the computed equilibria of the two-state game
+(Numerical result~\ref{dg:num:two}(b)). What survives is a statement about the limit.
+
+\begin{proposition}[budget]\label{dg:prop:budget}
+Let $\mu_n$ be a stationary fundamental with variance $V_0$ and
+$\E[\mu_{n+1}\mid\mu_n,\mu_{n-1},\dots]=\rho\mu_n$, $\rho=e^{-ah}$, observed in a profile
+with $\E X_n^2<\infty$. Let
+$\bar V=\frac1N\sum_n\E(\mu_n-P_n)^2$ and let $V^-_n$ be the error variance
+before the flow of period $n$. The surplus per unit time
+$\Pi_h=\frac1{Nh}\E\sum g_n$ satisfies
+\begin{equation}\label{dg:eq:budget}
+ \Pi_h+\frac{\vk}{Nh}\sum_n\E|X_n|\ \le\ \sz\Bigl(\frac{1-\rho^2}h\,(V_0-\bar V)+\frac{V^-_1-V^-_{N+1}}{Nh}\Bigr)^{1/2}.
+\end{equation}
+In particular, if $\Pi_h\ge0$, the mean variation $\E\sum_n|X_n|$ on a
+fixed horizon $T=Nh$ is at most
+$\sz\vk^{-1}\sqrt{T\,(V_0+2aT\,V_0)}$, for all $h$.
+\end{proposition}
+\begin{proof}
+Let $P_n^-$ be the mean of $\mu_n$ before the flow and $\Delta_n=P_n-P_n^-$. As
+in \eqref{dg:eq:rev}, $\E[X_n(\mu_n-P_n)]=s\,\E[Z_n\Delta_n]\le s(\E\Delta_n^2)^{1/2}$.
+Further $\E\Delta_n^2=V_n^--V_n$ and $V^-_{n+1}-V_0=\rho^2(V_n-V_0)$, so
+$\sum\E\Delta_n^2=V_1^--V^-_{N+1}+(1-\rho^2)\sum(V_0-V_n)$. Use the
+Cauchy--Schwarz inequality for the sum over $n$. The last statement uses
+$1-\rho^2\le2ah$ and $V_1^-\le V_0$.
+\end{proof}
+
+As $h\to0$ the first term under the root tends to $2a(V_0-\bar V)=\Sigma-2a\bar V$, so
+\eqref{dg:eq:budget} is the discrete form of $\Pi\le c(V)$
+(Theorem~\ref{la:thm:univ}), and the bound on the variation is uniform.
+
+\begin{theorem}[lower limit of the surplus, bounded fundamental]\label{dg:thm:liminf}
+Let $\mu_t$, $0\le t\le T$, be a c\`adl\`ag process with $|\mu_t|\le\bar m$ and
+without fixed times of discontinuity, and let the trader observe
+$\mu_n=\mu_{(n-1)h}$ in period $n\le N=T/h$. Let $\mathfrak F_T$ be the
+supremum of $T^{-1}\E\int_0^T(x_t\mu_t-\vk|x_t|)\,dt$ over all bounded order rates
+$x_t=\psi_t(U,\mu,Q)$, progressive in $(\mu,Q)$, with $U$ a private
+randomisation, that are centred, $\E[x_t\mid\FQ_t]=0$, for the flow
+$dQ=x\,dt+\sz\,dB$. Then every family of equilibria of the discrete games,
+with or without public signals, has
+\[
+ \liminf_{h\to0}\Pi_h\ \ge\ \mathfrak F_T .
+\]
+If $\mu$ is a two-state process on $\{-m,m\}$ with symmetric switching and
+$\vk<m$, then $\mathfrak F_T>0$.
+\end{theorem}
+
+\emph{In plain words.} Let the value be bounded and let auctions follow each other faster and faster. Then in the limit the trader earns at least as much as with the best orders of bounded rate that leave the public's forecast of her order at zero, over the same horizon. This holds for every family of equilibria. When the value switches between two levels and the charge is below the level, this amount is positive.
+
+\begin{proof}
+Prices satisfy $|P_n|\le\bar m$ off the equilibrium path as well. Fix a
+centred $x$ with $|x|\le C$ and its law $\Pp$.
+
+\emph{Discretisation.} There are $x^h$ that are constant on the blocks
+$I_n=((n-1)h,nh]$, equal there to a function of $U$, $\mu_{kh}$ and $Q_{kh}$, $k<n$,
+bounded by $C$, with $\E\int_0^T|x-x^h|^2dt\to0$. Indeed $x$ is approximated in $L^2$ by
+finite sums $\sum_kg_k\dgone_{(t_k,t_{k+1}]}(t)$ with $g_k$ bounded continuous
+functions of $U$ and finitely many values of $(\mu,Q)$ at times at most
+$t_k$; move the times down to the grid and use that $(\mu,Q)$ has no fixed
+discontinuities. Define $\Pp^h$ by the Girsanov density that changes the
+drift of $Q$ from $x$ to $x^h$. It leaves the law of $(U,\mu)$ unchanged, and the
+relative entropy of $\Pp$ with respect to $\Pp^h$ is
+$\E\int|x-x^h|^2dt/(2\sz^2)\to0$, so the total variation distance
+$\epsilon_h$ of the two laws tends to zero. Under $\Pp^h$ the sampled
+variables have the law that the order $X_n=hx^h_n$ generates in the
+discrete game.
+
+\emph{Payoff against the equilibrium prices.} All integrands are bounded, so
+with $\Pp$ in place of $\Pp^h$, $x$ in place of $x^h$ and $\mu_t$ in place of
+$\mu_n$ the payoff of $X$ changes by $o(1)$. What remains is
+$\E\int_0^T(x_t\mu_t-\vk|x_t|)\,dt-\sum_n\E\int_{I_n}x_tP_n(Q)\,dt$, where $P_n$ is a
+bounded function of the flows up to $nh$ and of signals independent of
+$(U,\mu,Q)$. For $t\in I_n$ let $M_u=\E[x_t\mid\FQ_u]$, $u\ge t$. Then $M_t=0$, and
+since the flow is centred the filtering equation
+\citep{fujisakikallianpurkunita1972} is
+$dM_u=\sz^{-1}\E[x_tx_u\mid\FQ_u]\,dI_u$ with $I=Q/\sz$. So
+$\E M_{nh}^2\le C^4h/\sz^2$, and
+\begin{equation}\label{dg:eq:leak}
+ \Bigl|\sum_n\E\int_{I_n}x_tP_n\,dt\Bigr|\le T\,\bar m\,C^2\sqrt h/\sz\ \to0 .
+\end{equation}
+The payoff of an equilibrium is at least that of $X$.
+
+\emph{Positivity.} Let $x=\beta(\mu-\hat\mu)$ with $\hat\mu$ the solution of the
+filtering equation of the two-state process. It is bounded and centred, and
+with $p_t$ the conditional probability of $m$, $\E[xe\mid\FQ]=4\beta m^2p(1-p)$ and
+$\E[|x|\mid\FQ]=4\beta mp(1-p)$. The payoff is $4\beta m(m-\vk)\E\int p(1-p)\,dt>0$.
+\end{proof}
+
+The estimate \eqref{dg:eq:leak} is how centring is recovered: the leakage of
+an order into the price of its own period is of size $h^{3/2}$ per period
+and $h^{1/2}$ in total, if prices are bounded. A Gaussian fundamental has
+unbounded prices, and what is missing is a bound on prices along flows that
+the equilibrium does not generate.
+
+\begin{proposition}[Gaussian fundamental, conditional]\label{dg:prop:gauss}
+Let $\mu$ be the stationary Gaussian fundamental of
+Section~\ref{ef:sec:setting}, sampled at step $h$, $T=Nh$ fixed. Suppose a
+family of equilibria has prices with
+\begin{enumerate}
+\item[\textup{(I$_q$)}] $\sup_h\,h\sum_{n\le N}\E\bigl|P_n(sZ_1,\zeta_1,\dots,sZ_{n-1},\zeta_{n-1},sZ_n)\bigr|^q<\infty$ for some $q>2$, where the public signals $\zeta_i$, if present, are independent of the $Z_i$.
+\end{enumerate}
+Then for every $\beta>0$, with $\gamma$ the solution of
+$\gamma'=\Sigma-2a\gamma-\beta^2\gamma^2/\sz^2$, $\gamma(0)=V_0$,
+\[
+ \liminf_{h\to0}\Pi_h\ \ge\ \frac1T\int_0^T\bigl(\beta\gamma-\vk\beta\sqrt{2\gamma/\pi}\bigr)dt .
+\]
+The right side, with the best constant $\beta$, tends to $F_c(2k/\pi)$ as
+$T\to\infty$.
+\end{proposition}
+\begin{proof}
+Let $X_n=\beta h(\mu_n-m_n)$ with $m_n$ the conditional mean of $\mu_n$ given the
+trader's own past flows, and $\gamma_n$ the conditional variance. The flows
+$y_n$ are independent $N(0,s_n^2)$ with $s_n^2=s^2+\beta^2h^2\gamma_n=s^2(1+O(h))$.
+For every $r\ge1$ the density of their law with respect to that of
+$(sZ_n)$ has an $r$-th moment $\prod_n(1+O(h^2))=1+O(h)$, so by
+H\"older's inequality and (I$_q$) $h\sum\E P_n(y)^2$ is bounded.
+Since $\E[X_n\mid y_1,\dots,y_n]=\beta^2h^2\gamma_ns_n^{-2}y_n$ has $L^2$ norm
+$O(h^{3/2})$, $\sum_n|\E X_nP_n|\le O(h^{3/2})\sum_n(\E P_n^2)^{1/2}=O(\sqrt h)$. The
+rest is $\sum_n(\beta h\gamma_n-\vk\beta h\sqrt{2\gamma_n/\pi})$, a Riemann sum
+as $\gamma_n$ follows the Euler form of the Riccati equation up to
+$O(h^2)$ per step. The stationary value of $\gamma$ is as in the proof of
+Theorem~\ref{ef:thm:centred}(ii).
+\end{proof}
+
+Whether equilibria satisfy (I$_q$) is not known.
+
+\begin{proposition}[compactness and what may be lost]\label{dg:prop:compact}
+Let $\mu$ be a stationary process as in Proposition~\ref{dg:prop:budget},
+sampled from a c\`adl\`ag process on $[0,T]$, and let equilibria with $\E X_n^2<\infty$ of the
+games with $h\to0$ be given. Let $X^{h,\pm}_t$ be the sums of positive and
+negative parts of the orders up to $t$, $Q^h$ the cumulated flow and $P^h$
+the price as a step function. The laws of $(\mu,X^{h,+},X^{h,-},Q^h,P^h)$
+are tight for the topology of convergence in $dt$-measure of paths
+\citep{meyerzheng1984}. For every limit
+$(\mu,X^+,X^-,Q,P)$ with $X=X^+-X^-$:
+\begin{enumerate}[label=(\roman*)]
+\item $Q=X+\sz B$ with a Brownian motion $B$ for the filtration generated by
+the limit $(\mu,X^+,X^-,Q,P)$, with respect to which $X$ is adapted and of integrable variation;
+$\E(X^+_T+X^-_T)\le\liminf\E\sum|X_n|$;
+\item $P_t=\E[\mu_t\mid\mathcal H_t]$ for almost every $t$, where
+$\mathcal H$ is generated by $Q$ and $P$, and for every $t<T$ for the right-continuous versions, with $\mathcal H$ made right continuous;
+\item the bound \eqref{dg:eq:budget} and, for bounded $\mu$,
+Theorem~\ref{dg:thm:liminf} hold for the limits of $\Pi_h$ and $\bar V$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Equilibria have $\Pi_h\ge0$, so by Proposition~\ref{dg:prop:budget} the
+increasing processes $X^{h,\pm}$ are bounded in $L^1$. Since
+$\E[P_{n+1}-P_n\mid H_n]=(\rho-1)P_n$ is $O(h)$ in $L^1$, $P^h$ has bounded
+conditional variation. Both facts give tightness. The process
+$Q^h-X^h$ is a random walk with increments independent of the past and
+converges to $\sz B$; independence of increments from the past passes to
+the limit, which is (i) together with Fatou's lemma. For (ii), at almost every
+$t_1<\dots<t_k\le t$ the vectors
+$(\mu_t,P_t,Q_{t_i},P_{t_i})$ converge in law along a subsequence, and for
+bounded continuous $\Phi$ the identity
+$\E[(\mu_t-P_t)\Phi(Q_{t_1},P_{t_1},\dots,Q_{t_k},P_{t_k})]=0$, true for each $h$ up to an
+error that vanishes, passes to the limit because $\mu_t$ and $P_t$ have
+bounded second moments. If $t_j\downarrow t$ are such times, $\mu_{t_j}\to\mu_t$ and $P_{t_j}\to P_t$, and uniform integrability gives (ii) for $t$. In (iii) the surplus
+and the error variance are numbers with convergent subsequences. The rent term on the left of \eqref{dg:eq:budget} passes by Fatou's lemma only, that is, with $\E(X_T^++X_T^-)$ of the limit, which may be
+smaller than the limit of $\E\sum|X_n|$.
+\end{proof}
+
+A limit is thus a rational price system with possibly weaker properties than a
+profile of the continuous-time game:
+\begin{enumerate}[label=(L\arabic*)]
+\item the cumulated order $X$ has bounded variation but may have a
+singular part or jumps, that is, no order rate;
+\item the price is rational for the filtration generated by $Q$ and $P$,
+which may be larger than $\FQ$, so that the price need not be a functional of the
+flow; public signals, or orders that oscillate rapidly in the public
+history (Proposition~\ref{be:prop:weak}), can leave such a trace;
+\item the products $X_nP_n$ need not converge to $\int P\,dX$, so the surplus of the limit need
+not be the limit of the surpluses, and optimality is not inherited.
+\end{enumerate}
+The ratio $r$ of \eqref{ef:eq:ratios} is not controlled either: the bound
+\eqref{dg:eq:budget} controls $\E\lambda^2$ and $\E R$, but not
+$\E[\lambda R]$.
+
+\subsection{The two-state game in continuous time: a free-boundary problem}\label{dg:sec:fb}
+
+Let now $\mu$ switch between $m$ and $-m$ at the rate $a/2$ each way, so that
+$\E\mu_0\mu_t=m^2e^{-at}$ and $V_0=m^2$, and let time be continuous. The
+standing regime $2k<V_0$ is $\vk<m$. Strategies, price rules, payoffs and
+equilibria are those of Section~\ref{ef:sec:setting} with this
+fundamental, which is not Gaussian. The trader cannot foresee the switches: a strategy carries a
+filtration $\mathbb G$, to which $x$, $\mu$ and $B$ are adapted, such that $B$ is a $\mathbb G$-Brownian motion and $\mu$ is a
+Markov chain with respect to $\mathbb G$ with the rates above. That is, for functions $f$ on $\{-m,m\}$,
+\begin{equation}\label{dg:eq:noforesight}
+ f(\mu_t)-\int_0^t\tfrac a2\bigl(f(-\mu_r)-f(\mu_r)\bigr)\,dr\quad\text{is a $\mathbb G$-martingale.}
+\end{equation}
+Independence of $\mu$ and $B$ alone would admit a trader who knows the path of $\mu$ in advance, and
+\eqref{dg:eq:hjb} would not be her equation. Let $p$ be the public probability of $m$, let the types $\pm$ trade at
+rates $x_\pm(p)$ and put
+\[
+ \hat x=px_++(1-p)x_-,\quad g=\frac{p(1-p)(x_+-x_-)}{\sz^2},\quad
+ dp=\tfrac a2(1-2p)\,dt+g(p)\,(dQ-\hat x(p)\,dt),
+\]
+with price $m(2p-1)$, impact $\lambda=2mg$, and errors $E_+=2m(1-p)$ of the high
+type and $-E_-$, $E_-=2mp$, of the low type. With values $W_\pm(p)$ and
+$\Delta=W_+-W_-$ the conditions for optimality are
+\begin{align}
+ &|E_++gW_+'|\le\vk,\quad E_++gW_+'=\vk\text{ where }x_+>0;\qquad
+ W_-(p)=W_+(1-p),\ x_-(p)=-x_+(1-p),\label{dg:eq:foc}\\
+ &\tfrac12\sz^2g^2W_\pm''+\bigl[\tfrac a2(1-2p)-g\hat x\bigr]W_\pm'\mp\tfrac a2\Delta=\Gamma .\label{dg:eq:hjb}
+\end{align}
+
+\begin{definition}[free-boundary solution]\label{dg:def:fb}
+A \emph{free-boundary solution} consists of $\Gamma>0$, $p^*\in[\frac12,1)$, a
+continuous $g$ on $[0,1]$, functions $W_\pm\in C^1(0,1)$, and rates with
+\eqref{dg:eq:foc}, and \eqref{dg:eq:hjb} except at $p^*$ and $1-p^*$, such that
+\begin{enumerate}
+\item[(S1)] $g(p)=g(1-p)>0$ on $(0,1)$, $g$ is $C^1$ except at $p^*,1-p^*$, with
+one-sided derivatives there, and
+$\sz\,g/\sqrt{2a(1-p)}$ is a $C^1$ function of $\sqrt{1-p}$ near $p=1$ with value one at $p=1$;
+\item[(S2)] $x_+\ge0$, $x_+=0$ on $(p^*,1)$, and $x_+$ is Lipschitz on $[1-p^*,p^*]$ and on compact
+subsets of $(0,1-p^*)$ after extension by its one-sided limits;
+\item[(S3)] near $p=1$, $W_+$ is $C^1$ up to $p=1$ and $g^2W_+''$ is bounded, and
+$W_-=A(\sqrt{1-p})$ with $A\in C^2$ up to zero and $A'(0)<0$.
+\end{enumerate}
+\end{definition}
+
+Where both types trade, \eqref{dg:eq:foc} and \eqref{dg:eq:hjb} can be solved: with
+$Y=a\Delta/(2(m-\vk))$,
+\begin{equation}\label{dg:eq:regI}
+ \Delta'=-\frac{2(m-\vk)}g,\qquad
+ \sz^2m\,g=\Gamma-m(1-2p)\,Y,\qquad
+ \hat x=Y-\tfrac12\sz^2g'+\frac{a(1-2p)}{2g}.
+\end{equation}
+Indeed \eqref{dg:eq:foc} gives $W_+'=(\vk-E_+)/g$ and $W_-'=(E_--\vk)/g$, and
+\eqref{dg:eq:hjb} becomes $\sz^2mg+(E_+-\vk)Y-\frac a2\Delta=\Gamma$ and
+$\sz^2mg-(E_--\vk)Y+\frac a2\Delta=\Gamma$ with
+$Y=\frac12\sz^2g'-a(1-2p)/(2g)+\hat x$; subtract and add. On $(p^*,1)$ one has
+$x_+=0$, $\hat x=-\sz^2g/p$, and \eqref{dg:eq:hjb} with the equality for the
+low type is a system for $(g,\Delta,W_+')$. The unknowns are $\Gamma$,
+$\Delta(1)$ and $p^*$; the conditions are equality in \eqref{dg:eq:foc} for
+$x_+$ and the second equation of \eqref{dg:eq:regI} at $p^*$, and
+$\Delta(\frac12)=0$. This is the case $p^*>\frac12$; for $p^*=\frac12$ see Definition~\ref{dq:def:sol} and the proof of Theorem~\ref{dq:thm:exist}. The second condition is smooth fit. Let $\ell=E_++gW_+'-\vk$ on $(p^*,1)$, the amount by which the high type gains or loses on
+a marginal purchase. If $\ell(p^*)=0$, that condition is equivalent to $\ell'(p^*+)=0$, and then
+\begin{equation}\label{dg:eq:smoothfit}
+ \ell''(p^*+)=-\frac{8m(m-\vk)}{p^*(2mp^*-\vk)}<0 .
+\end{equation}
+So she strictly prefers to wait just above $p^*$. To see this let $m=a=\sz=1$, $b=2p-\vk$, $\tau=W_-(1)-W_-(p)$, so that $d\tau/dp=-b/g$,
+and $F=b\,d\Delta/d\tau$. Then $gW_+'=b-F$ and $\ell=2(1-\vk)-F$. On $(p^*,1)$ equation \eqref{dg:eq:hjb} gives
+\[
+ \tfrac12b^2\frac{dF}{d\tau}=K:=(\Gamma-g-\tfrac12\Delta)F+b\Delta ,\qquad
+ \frac{dK}{d\tau}=\frac Fb\Bigl(1-\vk-\frac F2+\frac{2g^2}p\Bigr)\ \text{ where }K=0 .
+\]
+At $F=2(1-\vk)$, $K=0$ is the second equation of \eqref{dg:eq:regI}, and then
+$\ell''=-(b/g)^2\,d^2F/d\tau^2=-2g^{-2}\,dK/d\tau=-8(1-\vk)/(p^*b)$.
+
+\begin{theorem}[verification]\label{dg:thm:ver}
+Let $(\Gamma,p^*,g,W_\pm,x_\pm)$ be a free-boundary solution. Then the
+two-state capacity game in continuous time, started at any $p_0\in(0,1)$ with
+$\Pp(\mu_0=m)=p_0$, has an equilibrium. The trader orders at the rate $x_\pm(p_t)$
+according to her type, the price is $m(2p_t-1)$ with $p$ a functional of
+the order flow, and the surplus is $\Gamma$.
+\end{theorem}
+
+\emph{In plain words.} The value switches between a high and a low level, and the public belief is one number, the probability of the high level. Suppose that certain differential equations for the price impact and for the values of the two types have a solution with the right signs and the right behaviour at the ends. Then the strategy read off from it is an equilibrium against every strategy that does not foresee the switches, and the constant in the equations is the trader's surplus per unit of time. The theorem does not say that a solution exists. That is proved in the next section. It concerns two levels only and says nothing about a Gaussian value.
+
+\begin{proof}
+Write $u=1-p$. Near $u=0$, $g^2=2au(1+O(\sqrt u))/\sz^2$ and
+$x_-=-\sz^2g/(pu)$, so $\hat x$ is bounded, $x_-$ is of order $u^{-1/2}$ and
+$ux_-^2$ is bounded; symmetrically near $p=0$.
+
+\emph{Step 1: the price is a functional of the flow.} Let $Q/\sz$ be a
+Brownian motion. The equation
+\begin{equation}\label{dg:eq:psde}
+ dp=\bigl[\tfrac a2(1-2p)-g\hat x(p)\bigr]dt+g(p)\,dQ
+\end{equation}
+has bounded drift, and $g$ is H\"older continuous of order $\frac12$. The
+drift is Lipschitz off neighbourhoods of $p^*$ and $1-p^*$: on compact subsets of $(0,1)$ this is (S2) with
+$g\in C^1$ piecewise, and near $u=0$ it contains
+$-g\hat x=\sz^2g^2/p$, and by (S1) $g^2$ is $u$ times a $C^1$ function of $\sqrt u$,
+which is Lipschitz in $u$. A strictly increasing change of variable with
+Lipschitz derivative, supported near $p^*$ and $1-p^*$, where $g$ is bounded
+below, removes the discontinuous part of the drift. So
+pathwise uniqueness holds by \citet{yamadawatanabe1971}, weak existence
+holds because the coefficients are bounded and continuous off a set that the
+solution does not charge, and $p=\mathfrak p(Q)$ for a progressive functional
+$\mathfrak p$. The solution stays in $[0,1]$, since at $u=0$ the drift of $u$ is
+$a/2>0$. The set $\{t:p_t\in\{0,1\}\}$ is null: near $u=0$ the bracket of $u$ is at most $Cu\,dt$, so
+$\int_0^\infty y^{-1}L^y_t(u)\,dy\le Ct$ by the occupation formula, and as $L^y$ is right continuous in $y$, $L^0(u)=0$. For the nonnegative semimartingale $u$ one has
+$L^0_t(u)=2\int_0^t\dgone\{u_r=0\}\frac a2\,dr$, since the drift at $u=0$ is $\frac a2$. So the time at $u=0$ is null. The flow of any strategy with $\E\int x^2dt<\infty$ on finite
+horizons has a law absolutely continuous with respect to that of $\sz$ times
+a Brownian motion \citep{liptsershiryaev2001}, so $\mathfrak p(Q)$ is defined for
+it and solves \eqref{dg:eq:psde}.
+
+\emph{Step 2: the profile exists and the price is Bayesian.} Let
+$x^n_\pm=\max(-n,\min(n,x_\pm))$, with $g_n$, $\hat x^n$ formed from them, and let $n$ exceed the bound of $|x_\pm|$ on a neighbourhood of
+$[1-p^*,p^*]$, so that the truncation acts near the ends only. Then $0<g_n\le g$ on $(0,1)$ and $g_n\to g$ uniformly, because $g$ is small where they differ. By Step 1
+applied to $g_n$, which is Lipschitz near the ends, and Girsanov's theorem for
+bounded drifts there are $(\mu,p^n,Q^n,B)$ with $\mu$ and $B$ independent,
+$dQ^n=x^n_\mu(p^n)dt+\sz dB$ and $p^n$ the functional of $Q^n$ given by
+\eqref{dg:eq:psde}. The conditional probability $\pi_t$ of $\{\mu_t=m\}$ given the flow
+solves the filtering equation
+$d\pi=\frac a2(1-2\pi)dt+\sz^{-2}\pi(1-\pi)(x_+^n-x_-^n)(p^n)\,(dQ^n-[\pi x_+^n+(1-\pi)x^n_-](p^n)\,dt)$,
+whose coefficients are Lipschitz in $\pi$ with bounded constants. Since $p^n$
+solves it too, $\pi=p^n$. Hence
+$\E|x_\mu^n(p^n_t)|^2=\E[p^n(x^n_+)^2+(1-p^n)(x_-^n)^2]\le C$ for all $n$ and $t$, and
+in its own filtration $p^n$ has bounded drift and bounded diffusion
+coefficient. So $(\mu,p^n,Q^n)$ is tight; take a limit $(\mu,p,Q)$, on one
+probability space with almost sure convergence. In the filtration of the flow $p$ has bracket $\int\sz^2g^2(p)\,dt$ and drift $\frac a2(1-2p)$, so it
+spends no time at $p^*$, $1-p^*$, $0$ or $1$. Therefore
+$x^n_\mu(p^n_t)\to x_\mu(p_t)$ for almost every $t$, almost surely, and by the
+$L^2$ bound $\int x_\mu^n(p^n)dt\to\int x_\mu(p)dt$ in $L^1$. So
+$dQ=x_\mu(p)dt+\sz dB$ with $B$ a Brownian motion for the limit filtration and
+independent of $\mu$. Property \eqref{dg:eq:noforesight} holds for each $n$ in the filtration of $(\mu,Q^n)$: it holds when $Q^n/\sz$ is a Brownian motion independent of $\mu$, and
+the Girsanov density is a stochastic integral with respect to $Q^n$, which is orthogonal to the switches. It passes to the limit, tested against bounded continuous functions of the past. The stochastic integrals $\int g_n(p^n)dQ^n$ converge to
+$\int g(p)dQ$ \citep{kurtzprotter1991}, so $p$ solves \eqref{dg:eq:psde} for the limit flow. To identify it with $\mathfrak p(Q)$ let
+$\theta_j=\inf\{t:\int_0^tx_\mu(p)^2dr\ge j\}$. By Girsanov's theorem there is an equivalent law on each $[0,T]$ under which $Q_{\cdot\wedge\theta_j}/\sz$, continued by an independent
+Brownian motion after $\theta_j$, is a Brownian motion. Pathwise uniqueness of Step 1 gives $p=\mathfrak p(Q)$ up to $\theta_j$, and $\theta_j\to\infty$ because
+$\E\int_0^Tx_\mu(p)^2dt<\infty$ by Fatou's lemma. Finally
+$\E[(\dgone\{\mu_t=m\}-p_t)\Phi(Q)]=0$ for bounded continuous $\Phi$ of the
+path up to $t$, by passage to the limit, and $m(2p_t-1)=\E[\mu_t\mid\FQ_t]$. Moreover
+$\E x_\mu(p_t)^2\le C$.
+
+\emph{Step 3: no strategy earns more than $\Gamma$.} Let $x$ be any strategy
+and $p=\mathfrak p(Q)$ for its flow. Let $W_\mu$ be $W_\pm$ for $\mu=\pm m$.
+Formally It\^o's formula and \eqref{dg:eq:hjb} give, with $e=\mu-m(2p-1)$,
+\begin{equation}\label{dg:eq:ito}
+ \bigl(xe-\vk|x|\bigr)dt+dW_\mu(p)=\Gamma\,dt-\bigl[\vk|x|-x\,(e+gW_\mu')\bigr]dt+dM-d\Lambda ,
+\end{equation}
+where $M$ is the sum of a stochastic integral with respect to $B$ and of the compensated switches of $\mu$, which is a
+local martingale by \eqref{dg:eq:noforesight}, and the bracket is nonnegative by
+\eqref{dg:eq:foc}. The term $\Lambda$ comes from the ends. Inside $(0,1)$ the
+functions are $C^1$ with bounded second derivatives on compact sets, and
+$p$ does not charge $p^*$, so It\^o's formula holds. The ends are treated one at a time: write $W_\pm$ as a sum of two functions of the same regularity, one of which
+is constant near $p=0$ and the other near $p=1$; the shift by $\epsilon$ below is applied to the first in $u$, and is cut off smoothly away from $u=0$, where all functions are regular. Near $u=0$ apply the formula
+to $W_+$ at $u+\epsilon$ and let $\epsilon\to0$: all terms converge
+boundedly, since $W_+$ is $C^1$ and $g^2W_+''$ is bounded. For $W_-=A(\sqrt u)$ apply it to
+$A(\sqrt{u+\epsilon})$. The drift of $u$ is $\frac a2+O(\sqrt u)$ plus the
+term $-gx$, which is multiplied by $A'/(2\sqrt{u+\epsilon})$, is bounded by $C|x|$ and has
+$\E\int|x|\,dt<\infty$. The drift of $\sqrt{u+\epsilon}$ contains
+\[
+ \frac{a}{4\sqrt{u+\epsilon}}-\frac{2au}{8(u+\epsilon)^{3/2}}=\frac{a\epsilon}{4(u+\epsilon)^{3/2}}\ge0,
+\]
+and all other terms are bounded, up to $C|x|$, and converge for $u>0$. As
+$A'<0$ near zero, the displayed term lowers $W_-$, and for $u$ away from
+zero it vanishes with $\epsilon$. More exactly, it enters multiplied by $A'(\sqrt{u+\epsilon})$, which is between two negative constants near $u=0$ and
+converges to $A'(0)$ where the term concentrates. So
+\eqref{dg:eq:ito} holds with a nondecreasing $\Lambda$. The same holds at $p=0$ by symmetry. Since $W_\pm$ is
+bounded and $gW'_\pm$ is bounded by \eqref{dg:eq:foc}, $M$ is a martingale and
+$\E\int_0^H(xe-\vk|x|)dt\le\Gamma H+2\sup|W_\pm|$. So $J(x;\mathfrak p)\le\Gamma$.
+
+\emph{Step 4: the profile earns $\Gamma$.} For the profile the bracket in
+\eqref{dg:eq:ito} vanishes. By Step 2 the low type has conditional
+probability $u_t$, so, up to the bounded factor $-A'$,
+\[
+ \E\int_0^H\dgone\{\mu_t=-m\}\frac{a\epsilon}{4(u_t+\epsilon)^{3/2}}dt
+ =\E\int_0^H\frac{a\epsilon\,u_t}{4(u_t+\epsilon)^{3/2}}dt\le\frac{a\sqrt\epsilon}4H\to0,
+\]
+and $\Lambda=0$ almost surely. Hence the payoff is $\Gamma$.
+\end{proof}
+
+\begin{remark}[status and meaning]\label{dg:rem:fb}
+(a) A free-boundary solution exists for every $0<2k<V_0$ by Theorem~\ref{dq:thm:exist}, whose proof does not use the numbers of
+Numerical result~\ref{dg:num:two}. The fundamental here has two
+states, and nothing follows for the Gaussian game of
+Section~\ref{ef:sec}. (b) Prices are bounded, so
+Theorem~\ref{ef:thm:centred}(i) applies, whose proof does not use that the
+fundamental is Gaussian, and $\Gamma$ is at least the centred supremum of
+the two-state game. The profile is not centred: near $p=1$ only the low
+type trades. (c) The equilibrium has no inaction band of
+the public state: at every $p$ a type trades. The high type waits for $p>p^*$, where its error is
+$2m(1-p)$. In all computed solutions a type whose error is below $\vk$ waits; at the free boundary of the solution enclosed in
+Theorem~\ref{fb4:thm:main} this error exceeds $\vk$.
+\end{remark}
+
+\begin{remark}[waiting is free inside and costly at the ends]\label{dg:rem:wait}
+Remark~\ref{dq:rem:wait} gives the rates near the ends, and Proposition~\ref{cg:prop:two} the consequence for the waiting identity.
+In \eqref{dg:eq:ito} the bracket vanishes for $x=0$. So a trader who is silent up to $t$ and then follows the profile
+loses, against $\Gamma$ per unit of time, exactly $\E\Lambda_t$. If this were zero for all $t$, permanent silence would earn $\Gamma>0$, although its payoff is zero.
+So $\E\Lambda_t>0$ for some $t$, and this is consistent with equilibrium for the following reason. By Step 2 the profile has finite energy on $[0,t]$, so given the path
+of $\mu$ the law of its flow is absolutely continuous with respect to that of silence, with a density $Z=d\Pp^{\rm eq}/d\Pp^{\rm silence}$. By Step 4 it gives probability zero to the event that $\Lambda_t>0$, that is, that
+the belief is at an end while the type is contrary. Silence gives this event positive probability. The two laws are therefore not equivalent: $Z$
+vanishes on a set that silence charges, and there the loss of waiting is incurred. An argument that writes waiting as a change of measure from the profile uses the reciprocal $L=1/Z$, the density of silence with respect to the profile. Here
+$\E^{\rm eq}[L_t]=\Pp^{\rm silence}(Z_t>0)<1$ for every $t>0$, so $L$ is not a true martingale, and its localised values are not uniformly integrable.
+\end{remark}
+
+\subsection{Numerical statements}\label{dg:sec:num}
+
+The benchmark is $\sz=\Sigma=1$, $a=\frac14$, $k=\frac1{10}$, so
+$\vk=0.44721$ and $V_0=2$. All numbers are floating point results without
+error bounds.
+
+\begin{numresult}[Gaussian fundamental, $N\le3$]\label{dg:num:gauss}
+The game without public signals is solved on the full tree of flow
+histories: at each history the order function on a grid of values is
+iterated to a fixed point of price, continuation value and best reply. The
+fundamental starts from its stationary law, unknown to the market.
+Table~\ref{dg:tab:gauss} gives the surplus per unit time and the mean error
+variance after trade. No value gains more than rounding error from any of $6001$ orders on
+$[-6.9s,6.9s]$ in the first period, or of $603$ orders at each later
+history (for values of conditional weight above $10^{-9}$), with one exception: for $N=3$, $h=\frac14$ the iteration did not
+settle at some later histories and a gain of $2\times10^{-4}$ remains there.
+Orders outside this range were not tested. The case $N=3$ uses a coarse grid.
+All computed equilibria are pure and symmetric, with an inaction band and
+orders that are not linear outside it. For
+$N=1$ eight starting functions, among them a decreasing, a random and
+an oscillating one, lead to the same order function within $10^{-9}$. For $N=1$
+the surplus is $0.43187/\sqrt h$, because
+the period enters only through the scale $s$ of the orders.
+\end{numresult}
+
+\begin{table}[ht]\centering
+\caption{Gaussian fundamental: surplus per unit time $\Pi_h$, mean error
+variance $\bar V$ and ratio $r$ of \eqref{ef:eq:ratios} in the computed
+equilibria.}\label{dg:tab:gauss}
+\begin{tabular}{@{}cccccc@{}}\toprule
+$h$ & $N$ & $\Pi_h$ & $\bar V$ & $r$ & grid (values, flows)\\\midrule
+$1$ & 1 & 0.4319 & 1.2673 & 1.0000 & $385\times209$\\
+$1$ & 2 & 0.4041 & 1.2431 & 1.0023 & $145\times79$\\
+$1$ & 3 & 0.3877 & 1.2191 & 1.0033 & $49\times27$\\
+$1/4$ & 1 & 0.8637 & 1.2673 & 1.0000 & $385\times209$\\
+$1/4$ & 2 & 0.7824 & 1.2541 & 1.0079 & $97\times53$\\
+$1/4$ & 3 & 0.7268 & 1.2395 & 1.0120 & $49\times27$\\
+$1/16$ & 2 & 1.5477 & 1.2607 & 1.0108 & $97\times53$\\
+\bottomrule\end{tabular}\end{table}
+
+These values are not comparable with $F_c(2k/\pi)=0.4656$, which is a
+long-run average in continuous time. The market starts with the full prior
+variance, which the trader exploits in the first periods, so $\Pi_h$ at
+small $Nh$ is large; and by Proposition~\ref{dg:prop:nocentre} the
+constant is not a bound at a fixed $h$: at $h=1$ all computed values
+lie below it. They are consistent with
+\eqref{dg:eq:budget}. The computations reach too few periods to test
+Proposition~\ref{dg:prop:gauss}.
+
+\begin{numresult}[two-state fundamental, many periods]\label{dg:num:two}
+Let $m=\sqrt{V_0}=\sqrt2$ and switching at rate $a/2$ each way, so that the
+autocovariance is that of the Gaussian benchmark.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Pure stage equilibria, and where they fail.} Backward induction in the public belief
+looks for pure stage equilibria. For $h=\frac14$ ($40$ periods, orders up to $7s$) and
+$h=\frac1{16}$ ($100$ periods, orders up to $14s$) it finds one at every node of the belief grid and every
+stage, and no order of either sign on the deviation grids has a gain above rounding error. For
+$h=\frac1{64}$ it finds, after about $90$ periods, profiles that are not
+equilibria: for beliefs $p\ge0.997$ the high type gains up to $0.18$ by a sale of about $9s$. The
+price reads the log-odds as linear in the flow with the slope of the
+current belief, which is steep near $p=1$, so one block of the wrong sign
+resets the belief at a cost that is small with $h$, and the value of a reset
+is not. At $h=\frac1{256}$ gains near one occur. A scan of pure conjectures at
+$p=0.998$, $h=\frac1{64}$, leaves a least gain of $0.006$ on a coarse grid; whether
+the stage equilibrium is mixed there is not decided. By
+Theorem~\ref{dg:thm:N} an equilibrium with public signals exists for every $h$.
+\item \emph{Limit of a vanishing period.} The increment of the value per
+period divided by $h$ converges in the number of periods to the
+stationary surplus $\Pi_h$ in Table~\ref{dg:tab:two}. The centred supremum of the
+two-state game, computed from its (formal) dynamic programming equation, is
+$0.44682$. The equilibrium surplus is below it at $h=\frac14$ and above it
+at $h=\frac1{16}$. The row $h=\frac1{64}$ is the surplus of the computed profile
+with its exact Bayesian prices, not of an equilibrium: the best reply to
+its price rule earns $0.4905$ in the long run, against $0.4697$.
+\item \emph{Free boundary.} The shooting problem has the root
+$\Gamma=0.475783$, $\Delta(1)=-4.6556$, $p^*=0.693119$, reached from three
+starting points. The inequality in \eqref{dg:eq:foc} for the waiting type and the sign conditions
+hold on the computed solution, with
+$x_+\ge0.400$ on $[\frac12,p^*)$, so the order rate of the high type jumps
+to zero at $p^*$. Two checks that are not imposed in the
+solution hold: the surplus computed from the invariant law is $0.475785$,
+and $\E\lambda^2=0.47282=2a(V_0-V)$.
+\item \emph{Comparison.} The differences $\Gamma-\Pi_h$ are $0.0606$,
+$0.0197$ and $0.0061$ at $h=\frac14,\frac1{16},\frac1{64}$, and the variance
+and the ratio $r$ move towards the values of the free-boundary solution. At
+$p=\frac12$ the function $g$ is $0.3334$ at $h=\frac1{64}$ and $0.3364$ in the free-boundary solution (Theorem~\ref{dq:thm:exist}).
+\item \emph{A second rent.} At $\vk=0.2$ the root is
+$\Gamma=0.571980$, $p^*=0.797384$, and the discrete surplus is $0.50301$
+and $0.54965$ at $h=\frac14$ and $\frac1{16}$; at $h=\frac1{64}$ the pure profile fails as in (a).
+\end{enumerate}
+\end{numresult}
+
+\begin{table}[ht]\centering
+\caption{Two-state fundamental, stationary regime: discrete profiles and
+the free-boundary solution. $V$ is the error variance after trade.}\label{dg:tab:two}
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & $\Pi$ & $V$ & $r$ & $\E\lambda$\\\midrule
+$h=1/4$ & 0.41519 & 1.1136 & 1.161 & 0.6186\\
+$h=1/16$ & 0.45608 & 1.0780 & 1.222 & 0.6227\\
+$h=1/64$, not an equilibrium & 0.46971 & 1.0631 & 1.250 & 0.6249\\[2pt]
+free boundary & 0.47578 & 1.0544 & 1.263 & 0.6271\\\bottomrule
+\end{tabular}\end{table}
+
+In this example none of the losses (L1) to (L3) is visible: the order rates
+have a bounded second moment, the price is a functional of the flow and the
+computed surplus moves towards that of the free-boundary solution, which exists by Theorem~\ref{dq:thm:exist}. The ratio $r$ is at most $1.27$ at the benchmark rent and
+$1.40$ at $\vk=0.2$. This is weak evidence: equilibria were verified at
+two period lengths only, and in the free-boundary solution the beliefs with $\max(p,1-p)\ge0.997$, the range in which the pure profile
+fails for $h=\frac1{64}$, have probability $0.081$, so their effect is not negligible.
+
+\subsection{What is open now}\label{dg:sec:open}
+\begin{enumerate}[label=(T\arabic*)]
+\item Whether public signals can be dispensed with for $N\ge3$, or for two periods
+and a Gaussian value; the computations with $N\le3$ and a Gaussian value find pure equilibria without them.
+\item Uniqueness for one period and a Gaussian value, and the exclusion of
+mixed equilibria for a two-point value.
+\item Condition (I$_q$) for equilibria of the Gaussian game, that is, a bound
+on off-path prices that is uniform in the period.
+\item The structure of the stage equilibrium of the two-state game at extreme
+beliefs for small $h$, where the pure profile fails.
+\item Uniqueness of the free-boundary solution of Definition~\ref{dg:def:fb} (it is locally unique at two rents, Proposition~\ref{fb4:prop:unique}). Its existence is Theorem~\ref{dq:thm:exist}.
+\item Whether the limits of Proposition~\ref{dg:prop:compact} are
+equilibria in continuous time, and with it question (R1) of
+Section~\ref{ef:sec:open}, which this section does not answer.
+\end{enumerate}
+\par\endgroup

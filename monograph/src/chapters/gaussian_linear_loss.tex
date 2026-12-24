@@ -1,0 +1,218 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\section[Decay, and the Gaussian linear problem]{Decay, and what the Gaussian linear problem loses for small rent}\label{gh:sec}
+
+\subsection{Results}
+
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Proved, $a=0$.} The estimate \eqref{fh:eq:missing} holds if $rL^2$ is small. The solution of the linearised problem decays, up to a common shift of price and band, at a rate of at least $c\sqrt{r\Sigma}/L$ (Theorem~\ref{gh:thm:decay}). The power is sharp: over a time of order $r^{-1/2}$ a wrong width does not return in the mean (Proposition~\ref{gh:prop:lower}).
+\item \emph{Formal, with floating point numbers, $a>0$.} In the Gaussian game with long-run averages mean reversion takes the place of the discount, with $r=2a$ to leading order. The common shift decays at the rate $a$; this part is exact. The width decays at a rate close to $\sqrt{6a}=\sqrt{3u}$ (Section~\ref{gh:sec:gauss}).
+\item \emph{The inverse is not bounded uniformly in $u$.} This is exact for the common shift. For the width the power of the rate is proved at $a=0$, and the rest of this item is formal. The loss depends on the direction and on where the error enters: up to $u^{-1}$ for the width, $u^{-1/2}$ for the forecast, none for impact and the shape of the belief (Section~\ref{gh:sec:loss}).
+\item \emph{Formal.} Power counting would let a fixed point close with a factor $u^{1/4}$. The norm of Theorem~\ref{fh:thm:lin} does not control the terms that such an argument needs, and we see no way in which a higher order of expansion would help (Section~\ref{gh:sec:fixed}).
+\end{enumerate}
+In the Gaussian case $u$ is the small number of \eqref{dx:eq:u}, to leading order $(2k/(3V_0))^{1/3}$, which is the share $V/V_0$ of the error in the variance of the value. The units are $\Sigma=\sz=1$, with $uV_0=1$ and $a=u/2$ in the Gaussian case. The notation is that of Section~\ref{fh:sec}.
+
+\subsection{Decay at $a=0$}
+
+For a state put $|s|^2=\mathcal D+K^2+o^2$. This is not changed by a common shift, $\zeta\mapsto\zeta+h$, $c\mapsto c+h$. 
+
+\begin{lemma}[any initial price]\label{gh:lem:shift}
+At $a=0$ the state $k=0$, $\zeta=c=h$, $\lambda_1=\hat x=0$ solves \eqref{fh:eq:weak} for every constant $h$. So the controls of the solution of Theorem~\ref{fh:thm:lin} do not depend on $\zeta_0$.
+\end{lemma}
+\begin{proof}
+Scale to $L=1$. Let $Y=\tanh(\sqrt r)/\sqrt r$, so $q=rY$, and let $g$ be as in Step 1 below. For a test state that starts from zero put $\mathcal B=-\int gk'\,dz-Y\zeta'$. The equation for $\ell$ in Step 1 and $d\zeta'=\lambda_1'dQ-\hat x'dt$ give
+$d\mathcal B=\bigl(r\mathcal B+\hat x'+rYc'\bigr)dt+dN$. As $\mathcal B_0=0$, $\E\int e^{-rt}(\hat x'+rYc')dt=0$, which is \eqref{fh:eq:weak} for the state in question. Add this state to the solution of Theorem~\ref{fh:thm:lin}. If $h$ is random and known at time $0$, use conditional expectations.
+\end{proof}
+
+Let $u$ be the solution with initial state $s_0$, not random. The state exists for square integrable controls by projection on finitely many sines: the energy identity of Lemma~\ref{fh:lem:id} holds for the projections up to a term of the right sign and gives a bound that does not depend on their number.
+
+\begin{theorem}[decay]\label{gh:thm:decay}
+There are numbers $r_0\in(0,1]$ and $c,C>0$ such that for $rL^2\le r_0$, in the scale $L=1$,
+\begin{gather*}
+ \E\int_0^\infty\Bigl(\hat x^2+K^2+o^2+\int k^2\Bigr)dt\le Cr^{-1/2}|s_0|^2,\qquad
+ \E\int_0^\infty\lambda_1^2\,dt\le Cr^{1/2}|s_0|^2,\\
+ \E\int_t^\infty|s|^2d\tau\le Cr^{-1/2}e^{-c\sqrt r\,t}\,|s_0|^2 .
+\end{gather*}
+\end{theorem}
+
+\emph{In plain words.} In the linear problem around the hidden band, a small disturbance of the initial belief dies out if announcements are rare. What remains is at most a common shift of the price and the band, which is no disturbance of the game at all. The rate of decay is at least a constant times the square root of the announcement rate. The next proposition shows that this power is right: a band of the wrong width needs that long to return. The reason is that a wrong width costs the trader little per unit of time, while a quick correction would cost more. The statement is about the linear problem with a Brownian value, not about the Gaussian game.
+
+\begin{proof}
+Let $Y=\tanh(\sqrt r)/\sqrt r$, so $q=rY$ and $Y=1+O(r)$. The problem is invariant under a common shift, and by uniqueness the solution restarted at a time $t$ is the same one. All functionals below are those of the restarted problem.
+
+\emph{Step 1: a functional without the shift.} Let
+\[
+ V_t=\E\Bigl[\int_t^\infty e^{-r(\tau-t)}\bigl(\hat x\zeta+rY(c^2+o^2)\bigr)d\tau\Bigm|\FQ_t\Bigr],\qquad
+ X_t=\E\Bigl[\int_t^\infty e^{-r(\tau-t)}\hat x\,d\tau\Bigm|\FQ_t\Bigr],
+\]
+and $\ell=\int g k$ with $g(z)=w'(z)-Yz$, $w'(z)=\sinh(\sqrt rz)/(\sqrt r\cosh\sqrt r)$. Here $g(\pm1)=0$ and $g=\frac r6(z^3-z)+O(r^2)$. By Lemma~\ref{fh:lem:id} and its proof, $w'''=rw'$ gives
+\[
+ d\ell=\bigl(r\ell-(1-Y)\hat x+rYK\bigr)dt+\ell_Q\,dQ,\qquad\ell_Q=-\int g'k .
+\]
+Let $X_Q$ be the integrand of the martingale part of $X$. Put
+\[
+ W=V-\zeta(2\ell-X)-Y\zeta^2-\tfrac12X^2 .
+\]
+From $dV=(rV-\hat x\zeta-rY(c^2+o^2))dt+dN$, $c=\zeta-K$, $dX=(rX-\hat x)dt+X_QdQ$ and $d\zeta=\lambda_1dQ-\hat x\,dt$, all terms with $\zeta$ cancel, and the drift of $W$ is
+\begin{equation}\label{gh:eq:W}
+ rW-\Bigl[\tfrac r2X^2+rY(K^2+o^2)+(Y-\tfrac12)\lambda_1^2+\tfrac12(X_Q-\lambda_1)^2-2\hat x\ell+2\lambda_1\ell_Q\Bigr].
+\end{equation}
+Restart from a state shifted so that $\zeta=0$: then $W=V-\frac12X^2$. By the shift invariance $W$ is a function of the state modulo the shift.
+
+\emph{Step 2: the bracket is positive after a correction.} Let $U=W+r\bigl(\frac34j^2-g_0m^2+\tau\mathcal D\bigr)$ with $\tau=\frac{11}{25}$, $g_0=\frac38\tau+\frac{17}{200}$. As $2\hat x\ell=3r(K-y)j+O(r^2)|\hat x|(\int k^2)^{1/2}$, the terms $yj$ cancel. What remains in $-(\text{drift of }U-rU)$ is, at order $r$, the sum of the two forms of the proof of Theorem~\ref{fh:thm:lin} without $\zeta$ and without the terms in $\lambda_1$, which are positive definite in $K,j_\perp,y$ and in $M,o$. The coefficient of $\lambda_1^2$ is $\frac12+O(r)$, and its products with $m,o,\ell_Q/r$ carry a factor $r$. All other terms are $O(r^2)$. So for small $r$
+\begin{equation}\label{gh:eq:diss}
+ -\frac{d}{dt}\E U\ \ge\ \delta r\,\E\mathcal N+\tfrac14\E\lambda_1^2-r\,\E U,\qquad\mathcal N=\hat x^2+K^2+o^2+\int k^2 .
+\end{equation}
+For $\int k^2$ use a small part of $\tau$, which the strict inequalities allow. By \eqref{gh:eq:diss} $e^{-rt}\E U_t$ does not increase. It tends to zero along a sequence of times, since $|U|\le C_r|s|^2$ and $\E\int e^{-rt}|s|^2dt<\infty$ by Theorem~\ref{fh:thm:lin}. So $U\ge0$.
+
+\emph{Step 3: $U$ is small, $U\le C\sqrt r\,|s|^2$.} It is enough to bound $V$ at $t=0$ for $\zeta_0=0$. By \eqref{fh:eq:weak}, $V_0=F(s,s)=F(s,s^\circ)$ for the state $s^\circ$ of any other control that starts from the same $s_0$, where $F$ is the form in \eqref{fh:eq:weak}. Take $\hat x^\circ=0$ and $\lambda^\circ_1=-\eta m^\circ$, $\eta=\sqrt r$. Then
+\[
+ V_0=rY\,\E\int e^{-rt}(cc^\circ+oo^\circ)\,dt\le rY\Bigl(\E\!\int\!e^{-rt}(c^2+o^2)\Bigr)^{1/2}\Bigl(\E\!\int\!e^{-rt}(c^{\circ2}+o^{\circ2})\Bigr)^{1/2}.
+\]
+The coercivity in Theorem~\ref{fh:thm:lin}, for an initial state that is not zero, gives $r\,\E\int e^{-rt}(c^2+o^2)\le C(V_0+r|s_0|^2)$, the last term from $\Phi_0$. Here $C$ does not depend on $r\le1$, because the two matrices there bound $\zeta^2+K^2+o^2$ uniformly in $r$. Hence $V_0\le Cr\,\E\int e^{-rt}(c^{\circ2}+o^{\circ2})dt+Cr|s_0|^2$.
+
+For the competitor $dm=-2\eta m\,dt+2K\,dQ$, so $4\eta\,\E\int m^2\le m_0^2+4\E\int K^2$. The identity for $\mathcal D$ gives $\E\int\tilde k^2\le\mathcal D_0+\eta\,\E\int o\,m$, with $\tilde k=k+\frac12o$. Here the sign matters: $o=\frac32(M-m)$, so $om=\frac32m(M-m)\le\frac38M^2$, and $M^2\le\frac8{45}\int\tilde k^2$. For $\eta\le1$ the last term is therefore at most $\frac1{15}\E\int\tilde k^2$ and is absorbed. As $K^2\le\frac23\int\tilde k^2$, this gives $\E\int(\tilde k^2+K^2)\le C|s_0|^2$. With $o^2\le C(\int\tilde k^2+m^2)$ it follows that $\E\int(m^2+o^2)\le C\eta^{-1}|s_0|^2$ for $\eta\le1$. The price moves by $d\zeta^\circ=\lambda_1^\circ dQ$, so $\E\int e^{-rt}\zeta^{\circ2}\le r^{-1}\eta^2\,\E\int m^2\le Cr^{-1}\eta|s_0|^2$. With $\eta=\sqrt r$ all these are at most $Cr^{-1/2}|s_0|^2$.
+
+\emph{Step 4.} $|s|^2\le C\mathcal N$, so $U\le C\sqrt r\,|s|^2$ gives $\delta r\mathcal N\ge2c\sqrt r\,U$. For small $r$ the term $rU$ is smaller, and \eqref{gh:eq:diss} yields $\E U_t\le e^{-c\sqrt rt}U_0\le C\sqrt r\,e^{-c\sqrt rt}|s_0|^2$. Integrate \eqref{gh:eq:diss} from $t$ to infinity:
+$\delta r\,\E\int_t^\infty\mathcal N+\frac14\E\int_t^\infty\lambda_1^2\le\E U_t+r\int_t^\infty\E U\le2\E U_t$ for small $r$. All claims follow.
+\end{proof}
+
+\begin{proposition}[the loss is real]\label{gh:prop:lower}
+Let $s_0$ be a uniform law with changed width, $o_0=1$, $k_0=-\frac12$, $\zeta_0=c_0=0$ ($L=1$). There is $c'>0$ such that for small $r$ the solution has
+\[
+ \E\,m_t\le\tfrac12m_0<0\quad\text{for }t\le c'r^{-1/2},\qquad \E\int_0^\infty\int k^2\,dz\,dt\ge c'r^{-1/2} .
+\]
+Moreover $\E\,o_t\ge\frac14$ for all $t\le c'r^{-1/2}$ outside a set of times whose length is bounded uniformly in $r$.
+\end{proposition}
+\begin{proof}
+$m_0=-\frac23$ and $\E m_t=m_0+2\int_0^t\E\lambda_1$. By Theorem~\ref{gh:thm:decay}, $|\int_0^t\E\lambda_1|\le(tCr^{1/2}|s_0|^2)^{1/2}$, which is less than $\frac16$ for $t\le c'r^{-1/2}$. And $m^2\le\frac{16}{15}\int k^2$.
+
+For the width write a bar for the mean. The reflection $z\mapsto-z$, $Q\mapsto-Q$ maps the linearised problem to itself, with $\hat x,\zeta,K$ changing sign and $\lambda_1,o$ unchanged, and it keeps $s_0$. By uniqueness $\bar k$ is even and $\bar{\hat x}=\bar K=0$. The mean solves the same equation without noise, so the bracket is absent in the identity for $\mathcal D$: with $\bar{\mathcal D}$ formed from $\bar k$,
+\[\frac d{dt}\bar{\mathcal D}=-2\int\bar k^2-\bar o(\bar\lambda_1-\bar o)=-2\int\bar{\tilde k}^2-\bar o\bar\lambda_1 .\]
+By Theorem~\ref{gh:thm:decay} $\int_0^\infty|\bar o\bar\lambda_1|dt\le Cr^{-1/4}r^{1/4}=C$. So $\int_0^\infty\bar M^2dt\le C$, and $|\bar M|\le\frac16$ outside a set of bounded length. There, for $t\le c'r^{-1/2}$, $\bar o=\frac32(\bar M-\bar m)\ge\frac32(-\frac16+\frac13)=\frac14$.
+\end{proof}
+
+So a trader who wants to correct the width must move impact away from its level, and does so slowly, since this costs surplus of second order at once while the wrong width costs only at the rate $r$. This is the content of \eqref{fg:eq:m}, now with a proof of the power but not of the constant $3$.
+
+\subsection{The Gaussian game}\label{gh:sec:gauss}
+
+Now $a>0$ and payoffs are long-run averages. The best reply to $dp=-ap\,dt+dQ$ has $w''-aew'=\Gamma$ on $[-L,L]$, $w'(L)=L-\vk$, $w''(L)=1$, so
+\[
+ q:=w'''(L)=a(2L-\vk),
+\]
+which is $r(L-\vk)$ of the discounted problem with $r=2a$, up to the relative order $\vk/L=O(a)$. In both cases $\vk\sim\frac r3L^3$; for the scale of \eqref{dx:eq:units}, $L\to\sqrt3$.
+
+Let $P$ solve $dP=-aP\,dt+dQ$ and $z=v-P$. Write $h=\frac1{2L}+k$, price $P+\zeta$, edges $P\pm L+b^\pm$.
+
+\emph{The belief.} The linear equations are
+\begin{equation}\label{gh:eq:fwd}
+ dk=\Bigl(k''+a(zk)'+\frac a{2L}\Bigr)dt+\Bigl(k'-\frac{\hat x}{2L}\Bigr)dQ,\qquad d\zeta=-a\zeta\,dt+\lambda_1dQ-\hat x\,dt,
+\end{equation}
+with $o=-L\int k$, $c=\zeta-\int zk$, and edge values $k(\pm L)=\frac12(\sigma\pm\hat x)$, $\sigma=(\lambda_1-o/L)/L$. These relations are algebraic: they are mass, price and the formula for impact, and mean reversion does not change them. The source $a/(2L)$ is the residual of the sharp band.
+
+\emph{The trader.} The values satisfy
+\begin{equation}\label{gh:eq:bwd}
+ dw_1=(-w_1''+azw_1'+C')\,dt+C\,dQ,\qquad(C-w_1')(\pm L)=\zeta,\qquad(C'-w_1'')(\pm L)=\pm q\,b^\pm .
+\end{equation}
+
+\begin{proposition}[the common shift]\label{gh:prop:shift}
+The homogeneous system \eqref{gh:eq:fwd}, \eqref{gh:eq:bwd} has the exact solution $k=0$, $\lambda_1=\hat x=0$, $\zeta=b^\pm=he^{-at}$, $w_1=-\zeta w'$, $C=0$.
+\end{proposition}
+\begin{proof}
+The only conditions to check are those on $w_1$. $w'''-azw''=aw'$ gives the equation, $w''(\pm L)=1$ indifference, and $w'''(\pm L)=\pm q$ smooth fit.
+\end{proof}
+
+So mean reversion does more for the shift than the discount: the shift now decays by itself, at the rate $a$. In this solution neither impact nor forecast reacts to the shift.
+
+\emph{Where the coercivity comes from (formal).} Without discount and in the stationary regime,
+\begin{equation}\label{gh:eq:coerc}
+ \E\,\hat x\zeta=\tfrac12\E\lambda_1^2-a\,\E\zeta^2,\qquad\frac q{2L}\bigl((b^+)^2+(b^-)^2\bigr)\approx2a\,(c^2+o^2).
+\end{equation}
+The first is It\^o's formula for $\zeta^2$. These are the two ingredients of the coercive form at $a=0$, with $r=2a$. The duality of \eqref{gh:eq:fwd} and \eqref{gh:eq:bwd} has further terms with a factor $a$ that contain $w_1$ itself, for instance $\frac a2(b'^+w_1'(L)+b'^-w_1'(-L))$. After removal of the shift $w_1$ is of the order $\sqrt a$ times the state, by the analogue of Step 3, so these terms are smaller than \eqref{gh:eq:coerc} by a factor $\sqrt a$. We have not turned this into a proof: the bound on $w_1$ is needed at the edges, where Theorem~\ref{fh:thm:lin} gives no traces.
+
+Formally, then, mean reversion supplies the coercivity: through smooth fit, $w'''=a(w'+zw'')$, where the discount gave $w'''=rw'$, and through the decay of $\zeta$. As in Theorem~\ref{gh:thm:decay} it is a coercivity of order $a$ on the state, and it yields a rate of order $\sqrt a$.
+
+\begin{numresult}\label{gh:num:gauss}
+Floating point. System \eqref{gh:eq:fwd}, \eqref{gh:eq:bwd} without the source, $L=\sqrt3$, in $n$ sine moments, with the exact adjoint of \eqref{gh:eq:bwd} as test system; no regularisation. $G_x\hat x^2dt$ is the cost of a forecast $\hat x$ during $dt$ in the form.
+\begin{center}\footnotesize
+\begin{tabular}{@{}rcccccc@{}}
+$a$ & width rate, $n=8/16/24$ & $\sqrt{6a}$ & 2nd moment & next even & odd & $G_x$, $n=8/16/24$\\\hline
+0.1 & 0.626 / 0.645 / 0.651 & 0.775 & 1.245 & 6.91 & 3.30 & 0.497 / 0.469 / 0.459\\
+0.02 & 0.316 / 0.319 / 0.321 & 0.346 & 0.630 & 6.74 & 2.95 & 0.289 / 0.286 / 0.284\\
+0.005 & 0.175 / 0.169 / 0.169 & 0.173 & 0.333 & 6.72 & 2.99 & 0.148 / 0.155 / 0.156\\
+0.001 & 0.0950 / 0.0828 / 0.0798 & 0.0775 & 0.1576 & 6.73 & 3.10 & 0.0579 / 0.0676 / 0.0706\\
+0.0002 & 0.0626 / 0.0452 / 0.0402 & 0.0346 & 0.0789 & 6.74 & 3.19 & 0.0179 / 0.0254 / 0.0288
+\end{tabular}
+\end{center}
+The columns without $n$ are for $n=24$. For $a\le0.001$ the values still move with $n$: the edge layer of the truncation, of relative size $1/n$, competes with $\sqrt a$. Extrapolated in $1/n$ from the unrounded values at $n=16,24$, $G_x$ is between $0.91$ and $1.03$ times $\sqrt{6a}$ for $a\le0.005$; the rate of the width is between $0.87$ and $0.96$ times it there, and is not converged in $n$ for the two smallest $a$. All perturbations modulo the shift decay in mean square. The part of $o$ proportional to $dQ$ is not a reliable quantity in this scheme: in the exact test of Numerical result~\ref{fh:num:edge}(ii), where it should vanish, it is $0.576$, $0.623$, $0.652$ for $n=10,20,40$ and grows. The rates and $G_x$ do not use it.
+\end{numresult}
+
+\subsection{The loss, direction by direction}\label{gh:sec:loss}
+
+Table~\ref{gh:tab:loss} lists the size of the response, in stationary mean square, to an error of size one. \emph{Drift} and \emph{noise} are errors in the $dt$ and $dQ$ terms of the direction concerned, \emph{edge condition} is an error in the smooth fit \eqref{gh:eq:bwd} for the width, and in \eqref{fh:eq:weak} tested against $\hat x'$ for the forecast.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcccl}
+direction & drift & noise & edge condition & status\\\hline
+common shift $\zeta$ & $u^{-1}$ & $u^{-1/2}$ & & exact (Proposition~\ref{gh:prop:shift})\\
+width $o$ & $u^{-1/2}$ & $u^{-1/4}$ & $u^{-1}$ & power of the rate proved at $a=0$;\\
+&&&&edge condition and $a>0$ formal\\
+forecast $\hat x$ & & & $u^{-1/2}$ & formal, floating point\\
+impact, belief shape & $1$ & $1$ & $1$ & formal, floating point
+\end{tabular}
+\caption{Loss of the inverse for small $u$.}\label{gh:tab:loss}
+\end{table}
+
+The entries $1$ are for the response in the same direction. An error in impact also acts on the width as a drift, with the loss $u^{-1/2}$.
+
+\emph{Width.} The rate is of the order $\sqrt u$, so a drift is amplified by $u^{-1/2}$ and a noise by the square root of this. An error $f$ in smooth fit moves the edges by $f/q$, and $q\approx2aL$. This is a displacement that no feedback removes, because it is the trader's true optimum for the changed condition. This holds for errors that last longer than $u^{-1/2}$.
+
+\emph{Forecast.} A forecast $\hat x$ at one time moves no first moment by itself. Its cost arises because its noise $-\frac{\hat x}{2L}dQ$, with the edge values it needs, changes the width by $L\hat x\,dQ$. To leading order the form \eqref{fh:eq:weak} is $\int(\lambda_1^2+r\,o^2)dt$ on slow even states: the shift that impact causes by $\lambda_1dQ$ is counted in it. With $\dot o=-3\lambda_1/L$ its least value is $\frac{L\sqrt r}3o^2$. The noise $L\hat x\,dQ$ of $o$ then costs $G_x\hat x^2$ with $G_x=\frac{L^3\sqrt r}3$, which is $\sqrt{6a}$ for $r=2a$ and $L=\sqrt3$. For small $a$ the extrapolated numbers in Numerical result~\ref{gh:num:gauss} are close to this value.
+
+The loss $u^{-1/2}$ is that of an error that varies within a time of order $\sqrt u$. To leading order an indifference condition with error $f$ reads $\zeta+G_x\hat x=f$, and $d\zeta=-\hat x\,dt+\dots$. So a slower error is met by the price, $\zeta\approx f$ and $\hat x\approx-\dot f$, and costs less.
+
+\emph{Common shift.} The loss is harmless. The nonlinear problem has the same symmetry, and the shift can be removed exactly by measuring the state from the price.
+
+So the lower bounds are: exact for the shift; proved for the width at $a=0$ (Proposition~\ref{gh:prop:lower}), with the same power; not proved for the forecast.
+
+\subsection{Does a fixed point close?}\label{gh:sec:fixed}
+
+This section is a count of powers, not a proof.
+
+\emph{Residual.} The sharp band leaves the source $\frac a{2L}$ in the density. The linear response has a fast part of size $u$ in belief, impact and forecast. The width is a neutral direction at $a=0$ and is driven by a noise of size $u$ (formal); with the loss $u^{-1/4}$ its size is
+\[
+ |o|\sim u\cdot u^{-1/4}=u^{3/4}.
+\]
+The response is much larger than the residual, but tends to zero.
+
+\emph{Quadratic remainder.} The largest terms are of size $o^2\sim u^{3/2}$ as drifts or as errors of impact in the even part, and $o\,\hat x\sim u^{7/4}$ in the odd part. In smooth fit the term from $w$ carries a factor $a$, as $w''''=O(a)$. Products of $b^\pm$ with derivatives of $w_1$ and $C$ also enter; their size at the edges is not known. If it is $\sqrt a\,o^2$, by the size of $w_1$ in Section~\ref{gh:sec:gauss}, the response of $o$ is at most of order $u^2u^{-1}=u$, as in the first row below. The responses to the other terms are
+\begin{center}\small
+\begin{tabular}{lcl}
+remainder & response & size\\\hline
+drift, impact: $o^2$ & $o\sim u^{3/2}u^{-1/2}$ & $u$\\
+noise: $o^2$ & $o\sim u^{3/2}u^{-1/4}$ & $u^{5/4}$\\
+smooth fit: $a\,o^2$ & $o\sim u\,u^{3/2}u^{-1}$ & $u^{3/2}$\\
+forecast: $o\,\hat x$ & $\hat x\sim u^{7/4}u^{-1/2}$ & $u^{5/4}$
+\end{tabular}
+\end{center}
+Each is smaller than the first response, $u^{3/4}$ for $o$ and $u$ for $\hat x$, by a factor of at least $u^{1/4}$. So by this count the power of $u$ lost is not the obstacle: with the linear response as the first step, which is first order around the sharp band, the iteration would contract like $u^{1/4}$, and no second order would be needed.
+
+\emph{Why it does not close here.} Three things are missing in this norm. We expect that a higher order of expansion supplies none of them, but we have not proved that they are obstacles for every method.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Products.} The norm is a mean square of $\lambda_1,\hat x$ in time. The remainder contains products such as $\hat x\,k\,dQ$ and $o\,\hat x$, whose mean square is not controlled by it.
+\item \emph{The value of the belief at a moving edge.} The equations need $k(\pm L+b^\pm)$. Near an edge the mean square difference $\E|k(L-y)-k(L)|^2$ behaves like $y^{3/2}$ and not like $y^2$, by the exponent in the proof of Theorem~\ref{fh:thm:fixed}, which is for edge values held at zero. For the solution itself neither this exponent nor finite variation of the edges is proved. If the exponent persists, the term depends on $b$ like $|b|^{3/4}$. That is still small, but it is not Lipschitz in $b$, and the map is not a contraction in this form. Straightening the edges turns the term into $o\,k''$ and $o\,k'dQ$, which cost one derivative.
+\item \emph{Infinite time.} In the linear stationary solution $o$ has a variance of order $u^{3/2}$ and no bound. Formally it reaches size one at a rate like $\exp(-c\,u^{-3/2})$. There the expansion around the band says nothing. An exact equilibrium for long-run averages needs price and values there too. A cut-off gives an approximate equilibrium, not an exact one.
+\end{enumerate}
+So no fixed point is closed here. By this count the difficulty is regularity at the edge and the lack of a bound in time, rather than a power of $u$.
+
+\subsection{Open}
+\begin{enumerate}[label=(I\arabic*)]
+\item Traces: a bound for $w_1$ and $C$ at the edges, which would make Section~\ref{gh:sec:gauss} a theorem.
+\item A norm with bounded $o$, $\hat x$ and $k$, for a finite horizon or with resets, where (iii) does not arise. There a fixed point near the matched prior is the natural first target; it would also give equilibria for mismatched priors at $a=0$.
+\item The quasilinear problem in (ii): an estimate for differences that loses no derivative.
+\end{enumerate}
+\par\endgroup

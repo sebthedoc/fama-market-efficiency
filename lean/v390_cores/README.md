@@ -1,9 +1,7 @@
 # Three Lean cores added in Edition v39.0
 
 Single files that import only Mathlib (Lean 4.36.0, Mathlib v4.36.0). In this repository they are
-the `FamaV390` library of `../lakefile.lean`, so `lake build` compiles them with the other 128
-modules (131 in total). The monograph PDF was typeset before this: its Lean chapter describes them as
-compiled one by one, outside the 128-module build.
+the `FamaV390` library of `../lakefile.lean`, so `lake build` compiles them with the rest of the tree.
 
 | Module | Statement of the text |
 |---|---|
@@ -18,4 +16,4 @@ compiled one by one, outside the 128-module build.
 
 The three cores formalize statements of earlier editions. Nothing new in the v39.0 theory sections
 (push decoys, independent signals at generic costs) is formalized. What is assumed and what is proved
-in each module is stated in the final section of the Lean chapter.
+in each module is stated in the section on the `FamaV390` library of the Lean chapter.

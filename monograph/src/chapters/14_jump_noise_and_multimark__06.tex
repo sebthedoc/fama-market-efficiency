@@ -1,0 +1,29 @@
+% piece of 14_jump_noise_and_multimark
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\F}{}\renewcommand{\F}{\mathcal F}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\section{Where Gaussianity gives equality}
+Without jumps, for a scalar state in the stationary Gaussian regime, unit linear response makes
+every inequality tight (Kalman--Bucy): the posterior is Gaussian, the score is
+proportional to the error, and $V=w$. With jumps of finite rate,
+$\Gamma_t>0$ at every date, and equality in the entropy power step would
+require a Gaussian posterior and Gaussian jumps of proportional covariance.
+The bound $v_J$ meets the truth in the two limits of
+Theorem~\ref{jn:thm:sharp}. It is not claimed to be sharp at a fixed finite
+rate, and for non-Gaussian jump shapes $N_i<\mathrm{Var}(J_i)/d$, so
+$\Phi$ stays below the variance even for small frequent jumps. Also open:
+strictness of $\liminf V_H>w$ for lattice jumps at fixed rate, and a
+matrix-valued version of $\Phi$.
+The entropy power inequality has been used for lower bounds in
+discrete-time state estimation and control, where the noise enters once per
+step \citep{nairevans2004,kostinahassibi2019}, and the entropy balance of
+the filter is known for diffusions without jumps
+\citep{mayerwolfzakai1984,mitternewton2005}. A targeted search found no
+earlier combination of the two for a compound Poisson fundamental in
+continuous time, and none of Theorems~\ref{jn:thm:genie}, \ref{jn:thm:epi}
+and~\ref{jn:thm:sharp}; we are not aware of an earlier source for them.
+
+\endgroup
+
+

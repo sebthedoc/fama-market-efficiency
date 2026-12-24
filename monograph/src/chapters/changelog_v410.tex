@@ -1,0 +1,35 @@
+\paragraph{Arrangement of Edition v41.0.}
+Edition v41.0 had not been released when the book was divided. It is issued in nine parts and a record, and the division
+is this edition, not a later one. Parts, chapters, sections, theorems and equations are numbered by part, so the numbers
+differ from those of Edition v40.1. Sections that had been added at the ends of chapters now stand with the question they
+answer. The edition also contains what was added while it was divided: in Part~2 a uniqueness result for insiders with
+large cross-holdings; in Part~5 the exact constant for profiles with controlled tails; in Part~6 sections on the size of the
+error, on other news, on several traders and on delay; in Part~7 the general theorems on the watched agent; and in the
+record a Lean module on the information identity.
+
+\paragraph{Gaps of earlier editions repaired in Edition v41.0.}
+\begin{itemize}
+\item Round trips for two or more insiders (Theorem~\ref{mru:thm:N2}) at $a=0$ with positive innovations: the text did not show that price impact is bounded. The bound is now proved (Lemma~\ref{np:lem:gamma}).
+\item The step from equilibrium to a solution of the transition system, missing in Edition v40.0, is supplied (Proposition~\ref{np:prop:conv}).
+\item Proposition~\ref{be:prop:weak}: analyticity is claimed on $(0,\infty)$ only. The proposition is unchanged.
+\item Theorem~\ref{mr:thm:radii}: the arithmetic is binary64 with rounding errors bounded a priori, and the table is updated.
+\item The header of the Lean module \texttt{EndToEndDiscreteMarket} described a market game that the module does not contain. Headers and docstrings of three modules are corrected; no code changed.
+\item Statements about ``stationary equilibria'' of the capacity game with capacity on demand
+(Theorem~\ref{ef:thm:centred}(iii), Theorem~\ref{ef:thm:pos}, Corollary~\ref{ef:cor:reduce}): the class
+is empty, because the public record starts at time zero. They are now stated for long-run averages
+of every equilibrium, and Corollary~\ref{ef:cor:linear} now covers every equilibrium of the game from time zero,
+and stationary profiles with initial public information.
+\item The integrability condition that Theorem~\ref{ef:thm:centred}(i) places on price rules is not
+needed to bound what the trader can secure (Theorem~\ref{sr:thm}).
+\item Four statements of earlier editions were wrong or wrongly proved and are replaced. (a) Theorem~\ref{cs:thm:cs}(2d) said
+that the counts do not determine the sign when duplication is among incumbents. For short intervals they do when the
+count rises by two or more: the error rises. (b) Filter regularity was said to carry over to several dimensions. It is
+proved for a scalar state, and for Gaussian filters without jumps or conditionally on the jump path; otherwise in
+several dimensions it is an assumption. The averaged noise floor for linear Gaussian news does not need it
+(Theorem~\ref{cc:thm:lawtwo}). (c) The existence of a pure entry equilibrium for single-index profits also needs each
+profit to be non-decreasing in the index, and the statements on infinite pools, recorded without proof, are removed.
+(d) The last sentence of Proposition~\ref{ad:prop:reactive} is true, but its proof was not; it now follows from
+Corollary~\ref{ad:cor:nash}.
+\item Smaller repairs: assumptions that proofs used are now stated, three proofs are completed, and statements that rest
+on a machine computation say so.
+\end{itemize}

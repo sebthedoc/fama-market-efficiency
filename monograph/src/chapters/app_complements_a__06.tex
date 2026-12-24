@@ -1,0 +1,174 @@
+% piece of app_complements_a
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb{P}}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal{F}^Q}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\ent}{}\renewcommand{\ent}{\mathsf{h}}
+\section{Collapse, welfare and policy}\label{ca:sec:welfare}
+
+Chapter~\ref{sec:cap} shows that activity collapses once the fixed
+charge exceeds $F_c$, and that a slope mandate can implement the lower
+root $v^*(F)$. This section asks when it is worth paying to keep the
+market alive. The welfare criterion is assumed and not derived:
+precision is valued at a constant rate, and transfers carry an excess
+cost. Under it, a rescue at the collapse threshold pays if and only if
+the value of precision exceeds an explicit threshold $\omega_c$
+(Proposition~\ref{ca:prop:rescue}); on the committed lower branch the
+marginal return of a subsidy diverges at the fold, with a sign decided
+by $\omega_c/2$ (Proposition~\ref{ca:prop:branch}); a self-financing
+capacity tax cannot rescue (Proposition~\ref{ca:prop:tax}); with $N$
+insiders the threshold falls with $N$
+(Proposition~\ref{ca:prop:social}); and the planner's threshold
+$\omega_{FB}$ is at most $3\sqrt3/8$ of $\omega_c$
+(Theorem~\ref{ca:thm:planner}).
+
+One asset is traded, with $a>0$, $\Sigma>4ak$ and a fixed participation
+cost $F$. Put
+\[
+ V_0=\frac{\Sigma}{2a},\qquad\vartheta=\Bigl(\frac{4ak}{\Sigma}\Bigr)^{1/3}
+ \in(0,1),\qquad c(V)=\sz\sqrt{\Sigma-2aV},\qquad
+ \Phi(V)=c(V)\Bigl(1-\sqrt{2k/V}\Bigr).
+\]
+By Chapter~\ref{sec:cap}, $\Phi$ is maximal at $V_1=\vartheta V_0$ with
+value $F_c=\sz\sqrt\Sigma\,(1-\vartheta)^{3/2}$, a single insider settles
+at $V_1$, and the maximising capacity is
+\[
+ T^*(k)=\frac{c(V_1)}{\sqrt{2kV_1}}
+ =\frac{2a\sz\sqrt{1-\vartheta}}{\sqrt\Sigma\,\vartheta^2},
+ \qquad\frac{dF_c}{dk}=-T^*(k),
+\]
+the last by the envelope theorem. The trading and capacity cost of
+holding the variance $V$ is $C_r(V)=c(V)\sqrt{2k/V}=c(V)-\Phi(V)$.
+
+\begin{assumption}[welfare criterion]\label{ca:ass:welfare}
+Welfare per unit time is
+\[
+ \mathcal W=\omega\,(V_0-V)-C_r(V)-F-\zeta s
+\]
+when the market is active with variance $V$ and receives a subsidy
+$s\ge0$, and $\mathcal W=0$ when it is inactive. Here $\omega>0$ is the
+value of a unit of precision and $\zeta\ge0$ the excess cost of public
+funds.
+\end{assumption}
+
+\begin{proposition}[rescue threshold]\label{ca:prop:rescue}
+If $F>F_c$ the market is inactive. The subsidy $s=F-F_c$ restores
+activity at $V_1$ and changes welfare by
+$\omega(V_0-V_1)-C_r(V_1)-F-\zeta(F-F_c)$. This is positive for all $F$
+sufficiently close to $F_c$ if and only if
+\[
+ \omega>\omega_c:=\frac{c(V_1)}{V_0-V_1}=\sz\sqrt{\frac{2a}{V_0-V_1}} .
+\]
+\end{proposition}
+
+\begin{proof}
+$F_c+C_r(V_1)=c(V_1)$, so the change equals
+$\omega(V_0-V_1)-c(V_1)-(1+\zeta)(F-F_c)$, and
+$c(V_1)^2=2a\sz^2(V_0-V_1)$.
+\end{proof}
+
+\begin{proposition}[committed lower branch]\label{ca:prop:branch}
+Suppose that a planner can select the lower root $v(F)\in(2k,V_1)$ of
+$\Phi(v)=F$, and that a subsidy $s$ moves the market to $v(F-s)$. Then
+\[
+ \frac{d\mathcal W}{ds}=\frac{\omega+C_r'(v)}{\Phi'(v)}-\zeta,\qquad
+ v=v(F-s).
+\]
+As $v\uparrow V_1$ this tends to $+\infty$ if $\omega>\omega_c/2$ and to
+$-\infty$ if $\omega<\omega_c/2$.
+\end{proposition}
+
+\begin{proof}
+Implicit differentiation gives $dv/ds=-1/\Phi'(v)$ with $\Phi'>0$ on
+the lower branch and $\Phi'(V_1)=0$. Further
+$C_r'(V_1)=c'(V_1)=-a\sz^2/c(V_1)=-\omega_c/2$.
+\end{proof}
+
+\begin{proposition}[a self-financing capacity tax cannot rescue]
+\label{ca:prop:tax}
+Tax capacity at a rate $\tau>0$ with $\Sigma>4ak(1+\tau)$, and return
+the revenue as a transfer that the insider takes as given. The largest
+fixed cost that can then be covered,
+\[
+ h(\tau)=F_c\bigl(k(1+\tau)\bigr)+\tau k\,T^*\bigl(k(1+\tau)\bigr),
+\]
+satisfies $h(\tau)<F_c(k)$.
+\end{proposition}
+
+\begin{proof}
+By $dF_c/dk=-T^*$,
+$h'(\tau)=\tau k^2\,(T^*)'(k(1+\tau))$, and $T^*$ decreases in the price
+of capacity because $\vartheta$ increases in it. Hence $h'<0$ and
+$h(0)=F_c(k)$.
+\end{proof}
+
+\begin{proposition}[social thresholds with $N$ insiders]
+\label{ca:prop:social}
+Let $V_N$ be the equilibrium variance of $N$ symmetric insiders with
+privately committed capacities (Chapter~\ref{sec:cap}), and let $F$ be
+the aggregate fixed cost. Then $V_N$ decreases strictly in $N$ to $2k$,
+and the largest covered fixed cost $\Phi(V_N)$ decreases strictly from
+$F_c$ to $0$. For $F>\Phi(V_N)$, keeping the market alive by the least
+subsidy $F-\Phi(V_N)$ is at least as good as closure if and only if
+\[
+ F\le\Phi(V_N)+\frac{\omega(V_0-V_N)-c(V_N)}{1+\zeta}.
+\]
+Such $F$ exist if and only if $\omega>\sz\sqrt{2a/(V_0-V_N)}$, a
+threshold that decreases strictly in $N$.
+\end{proposition}
+
+\begin{proof}
+$V_N$ is the unique root of
+$\sqrt{V/2k}=1+q/(2(Na+(N-1)q))$ with $q=(\Sigma-2aV)/V$; the left side
+increases in $V$, and the right side decreases in $V$ and strictly in
+$N$. The envelope $\Phi$ increases on $[2k,V_1]$. With the least
+subsidy, welfare is
+$\omega(V_0-V_N)-C_r(V_N)-F-\zeta(F-\Phi(V_N))
+=[\omega(V_0-V_N)-c(V_N)]-(1+\zeta)(F-\Phi(V_N))$, and
+$c(V)/(V_0-V)=\sz\sqrt{2a/(V_0-V)}$ increases in $V$.
+\end{proof}
+
+\begin{theorem}[planner]\label{ca:thm:planner}
+Let $S(V)=\omega(V_0-V)-C_r(V)$ on $(0,V_0]$. The cost $C_r$ is
+decreasing, convex on $(0,3V_0/4)$ and concave on $(3V_0/4,V_0)$, and
+$S$ takes a positive value if and only if
+\[
+ \omega>\omega_{FB}:=\frac{2\sz\sqrt{4ak}}{V_0}.
+\]
+In that case the maximiser of $S$ is unique and lies below $V_0/2$. For
+all parameters,
+\[
+ \frac{\omega_{FB}}{\omega_c}=2\vartheta^{3/2}\sqrt{1-\vartheta}
+ \le\frac{3\sqrt3}{8}<1 .
+\]
+\end{theorem}
+
+\begin{proof}
+With $K=\sz\sqrt{4ak}$ one has $C_r(V)=K\sqrt{V_0/V-1}$,
+\[
+ C_r'(V)=-\frac{KV_0}{2V^{3/2}\sqrt{V_0-V}},\qquad
+ C_r''(V)=\frac{KV_0\,(3V_0-4V)}{4V^{5/2}(V_0-V)^{3/2}}.
+\]
+For $V<V_0$, $S(V)>0$ exactly when $\omega\sqrt{V(V_0-V)}>K$, which is
+possible if and only if $\omega V_0/2>K$. Let $\omega>\omega_{FB}$. Then
+$S'(V_0/2)=\omega_{FB}-\omega<0$, $S'(0+)=+\infty$ and $S'$ decreases on
+$(0,3V_0/4)$, so $S$ has a unique critical point $V^*<V_0/2$ there, a
+maximum with $S(V^*)\ge S(V_0/2)>0$. On $[3V_0/4,V_0]$ the function $S$
+is convex, so it is at most $\max\{S(3V_0/4),S(V_0)\}<S(V^*)$, as
+$S(V_0)=0$. The ratio follows from $2k/V_0=\vartheta^3$ and
+$V_0-V_1=V_0(1-\vartheta)$, and $\vartheta^3(1-\vartheta)$ is maximal at
+$\vartheta=3/4$.
+\end{proof}
+
+\begin{remark}\label{ca:rem:monopoly}
+The gross surplus of the single insider's equilibrium, $S(V_1)$, is
+negative exactly when $\omega<\vartheta\omega_c$, because
+$C_r(V_1)=\vartheta c(V_1)$. For $\omega<\omega_c$ the net surplus
+$S(V_1)-F$ is negative at the largest fixed cost $F=F_c$; it need not be
+negative at smaller $F$.
+\end{remark}
+
+\endgroup

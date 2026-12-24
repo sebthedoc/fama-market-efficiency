@@ -1,0 +1,13 @@
+k/V0       B^3/(3 vk V0)  V/(k V0^2)^(1/3)   (2/3)^(1/3)=0.873580
+1e-02 1.08886 0.84617  surplus 0.735087, lam 0.904266, 1-(3/2)V/V0 = 0.726547
+1e-03 1.03761 0.86229  surplus 0.872644, lam 0.955914, 1-(3/2)V/V0 = 0.870656
+1e-04 1.01677 0.86862  surplus 0.939964, lam 0.979634, 1-(3/2)V/V0 = 0.939523
+1e-06 1.00352 0.87255  surplus 0.986933, lam 0.995628, 1-(3/2)V/V0 = 0.986912
+1e-08 1.00075 0.87336  surplus 0.997179, lam 0.999059, 1-(3/2)V/V0 = 0.997178
+filter after t=0.20: |mean-p|=0.0000, L1 distance of the posterior shape from f = 0.0003, V 0.1307 vs 0.1307
+entropy bound, V0=1,a=1: two states, k->0: V>=0.0964 (exact .3855); three states with surplus .99: V>=0.0380
+binomial chain N=4 d^2=1.000 lower bound with surplus sqrt(2): 0.03194
+binomial chain N=8 d^2=0.500 lower bound with surplus sqrt(2): 0.01244
+binomial chain N=16 d^2=0.250 lower bound with surplus sqrt(2): 0.00509
+binomial chain N=64 d^2=0.062 lower bound with surplus sqrt(2): 0.00094
+binomial chain N=256 d^2=0.016 lower bound with surplus sqrt(2): 0.00019

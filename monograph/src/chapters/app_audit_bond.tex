@@ -23,7 +23,7 @@ otherwise, so that it is silent under the recommended strategy in the
 limit. The mark account charges a test of one smoothed mark residual,
 built from order flow before and after the audit date.
 Theorem~\ref{ob:thm:main} bounds the guarantee of this bond from below,
-for all parameters under Assumption~5.4 and against all admissible
+for all parameters under Assumption~\ref{vt:st:4} and against all admissible
 strategies, by an expectation of an infimal convolution of the test
 with a quadratic penalty. The proof compares every strategy, path by
 path, with the strategy that follows the reference filter. It uses no
@@ -34,7 +34,7 @@ Theorem~\ref{ob:thm:main} is certified in outward-rounded interval
 arithmetic to be at least $0.0073977$
 (Certificate~\ref{ob:num:bench}; computed lower bound
 $0.007399624127$), raising the certified lower endpoint from
-$0.0048387$ of Certificate~5.22 and lowering the ratio to the
+$0.0048387$ of Certificate~\ref{vt:st:22} and lowering the ratio to the
 unchanged certified upper endpoint $0.0109828$ from $2.27$ to $1.485$.
 The certificate takes Theorem~\ref{ob:thm:main} as given and encloses
 the inputs of its right-hand side, evaluating $\operatorname{erf}$ by a
@@ -44,8 +44,8 @@ horizon, and the value of the limit and an optimal bond remain unknown
 (Remark~\ref{ob:rem:status}).
 
 The setting and the notation are those of Section~\ref{sa:sec:setting},
-with Assumption~5.4 in force: the posted gain is $l_v$, $p=l_vU$ and
-$m=l_wU$ with $dU_t=-aU_t\,dt+dQ_t$, $U_0=0$ (Proposition~5.7),
+with Assumption~\ref{vt:st:4} in force: the posted gain is $l_v$, $p=l_vU$ and
+$m=l_wU$ with $dU_t=-aU_t\,dt+dQ_t$, $U_0=0$ (Proposition~\ref{vt:st:7}),
 $y=\mu-m$, $d=\mu-p$, $\hat e=x-b_wy$, $\kappa_u=a+l_ub_u=\Sigma/u-a$
 and $s_u^2=\Sigma+\sigma^2l_u^2$. The constant $b_w^2/(4aT)$ of
 Section~\ref{sec:timing:charge} is written $h_w$, as in
@@ -71,7 +71,7 @@ The number $\kappa_0(v)$ is the amount by which the best response to
 the posted gain, when no bond is posted, exceeds $G(v)$.
 
 \begin{lemma}[pathwise bound without a bond]\label{ob:lem:path}
-Let Assumption~5.4 hold. For every admissible $x$, almost surely,
+Let Assumption~\ref{vt:st:4} hold. For every admissible $x$, almost surely,
 \begin{equation}\label{ob:eq:path}
  \int_0^H\Bigl[x_td_t-\frac{x_t^2}{2T}-kT\Bigr]dt
  \le H\bigl(J(w)+\kappa_0(v)\bigr)+P^+\mu_0^2+N_H ,
@@ -166,7 +166,9 @@ because the bracket in \eqref{ob:eq:M} for $\lambda'$ is at least
 $\lambda^2/\lambda'^2$ times the bracket for $\lambda$.
 
 For $\varepsilon>0$ let $r_*=\min_{1\le j\le n}r_j$ and
-$L=L_H=(\log H)/r_*$, and take $H$ so large that $2L<H$. The
+$L=L_H=(\log H)/r_*$, and take $H$ so large that $2L<H$. In this
+section $L$ is this length and not the bound on the gain schedules in
+Assumption~\ref{vt:st:4}. The
 \emph{two-account bond} is
 \begin{equation}\label{ob:eq:bond}
  F_H=\begin{cases}
@@ -182,7 +184,7 @@ $F_H\in\cF_H(C)$.
 \subsection{The guarantee}\label{ob:sec:main}
 
 \begin{theorem}[two-account bond]\label{ob:thm:main}
-Let Assumption~5.4 hold and $C\ge0$. For every kernel $\obk$ as above,
+Let Assumption~\ref{vt:st:4} hold and $C\ge0$. For every kernel $\obk$ as above,
 every $\lambda$ with \eqref{ob:eq:gain} and every measurable
 $\psi:\R\to[0,1]$,
 \begin{equation}\label{ob:eq:main}
@@ -190,7 +192,7 @@ $\psi:\R\to[0,1]$,
  \min\bigl\{\E\,\obM_\lambda(Z_w),\;C-\kappa_0(v)\bigr\}
  -C\,\E\,\psi_\tau(Z_v) .
 \end{equation}
-Moreover, if Assumption~5.4 holds at every point of a compact interval
+Moreover, if Assumption~\ref{vt:st:4} holds at every point of a compact interval
 $I$, then
 \[
  \lim_{H\to\infty}\inf_{v\in I}\fD_H(v,C)\ge\inf_{v\in I}\Bigl[
@@ -198,6 +200,17 @@ $I$, then
  -C\,\E\,\psi_\tau(Z_v)\Bigr].
 \]
 \end{theorem}
+
+In words: the theorem gives a guaranteed long-run value for an explicit
+bond with two parts. One part takes the whole cap when the order flow
+does not look like the recommended one, so that a trader who wants to
+avoid it has to hide. The other part tests the mark against an estimate
+computed from the order flow before and after it. Hiding traders can
+still shift their orders to make the mark look right, and the bound
+accounts for the best such shift. It holds for every deviation, linear or
+not. It is a lower bound for the best bond and is not claimed to be
+sharp.
+
 
 By \eqref{ob:eq:kappa0} and Theorem~\ref{ml:thm:zero},
 $\fD_\infty(v,C)\le C-\kappa_0(v)$ for every bond, so the second entry
@@ -209,7 +222,7 @@ The proof uses three lemmas. The first is the stationary covariance
 structure of mark and order flow under a filter strategy.
 
 \begin{lemma}[variance of the smoothed residual]\label{ob:lem:var}
-Let Assumption~5.4 hold.
+Let Assumption~\ref{vt:st:4} hold.
 \begin{enumerate}
 \item Under the recommended strategy $x^0$,
  $\mu_t-\hat m_t$ is centred Gaussian for every $t\in[0,H]$, and
@@ -231,12 +244,12 @@ Let Assumption~5.4 hold.
  for all $s,t\in[0,H]$.
 \end{enumerate}
 In statement~(1) the convergence is uniform for $v$ in a compact
-interval on which Assumption~5.4 holds (statement~(2) does not depend
+interval on which Assumption~\ref{vt:st:4} holds (statement~(2) does not depend
 on $v$).
 \end{lemma}
 
 \begin{proof}
-(1) By Lemma~5.8 with $\tilde l\equiv l_v$, under $x^0$ the triple
+(1) By Lemma~\ref{vt:st:8} with $\tilde l\equiv l_v$, under $x^0$ the triple
 $(\mu,p,Q)$ is Gaussian, $Q/\sigma$ is a Brownian motion,
 $p_t=l_v\int_0^te^{-a(t-s)}dQ_s$ is the conditional mean of $\mu_t$
 given $\cF^Q_t$, and $d_t=\mu_t-p_t$ is independent of $\cF^Q_t$ with
@@ -292,7 +305,7 @@ every $\vartheta<\min\{a,\kappa_w,r_0,r_*\}$ and a constant $c$
 independent of $H$. This gives the Gaussian law and the covariance
 bound, with $\vartheta$ halved. For the variance, consider first the
 same system started from $\mu_0\sim N(0,w)$. Since
-$A(w)=\sigma^2l_w^2$, Lemma~5.8 with initial variance $w$ and
+$A(w)=\sigma^2l_w^2$, Lemma~\ref{vt:st:8} with initial variance $w$ and
 $\tilde l\equiv l_w$ then has $\tilde W\equiv w$ and
 $\alpha\equiv b_w$, so it describes exactly this system: $Q^w/\sigma$
 is a Brownian motion, $y^w_t$ is independent of $\cF^{Q^w}_t$ with
@@ -312,7 +325,8 @@ The second lemma is the comparison. It is deterministic.
 Let $x$ be admissible with order flow $Q$, let $Q^w$ and $\obe$ be as
 in Lemma~\ref{ob:lem:var}(2), and $\hat e=x-b_wy$. There is a constant
 $c_\varrho$ that depends only on the kernel and on $(b_w,l_w,\kappa_w)$
-such that, on every path, there is a measurable function $\Delta'$ on
+such that, on every path with $\int_0^H\hat e_t^2\,dt<\infty$, hence
+almost surely, there is a measurable function $\Delta'$ on
 $[L,H-L]$ with
 \[
  \mu_t-\hat m_t(Q)=\obe_t-\Delta'_t\quad(L\le t\le H-L),\qquad
@@ -408,17 +422,17 @@ $\mathsf m_*\le C$. For an admissible $x$ put
 \[
  \Theta_H(x)=G(v)-g_H(x)+\frac{\E_xF_H-\E_0F_H}H .
 \]
-By Definition~5.18, $\fD_H(v,C)\ge G(v)-\Phi_H(F_H)=\inf_x\Theta_H(x)$.
+By Definition~\ref{vt:st:18}, $\fD_H(v,C)\ge G(v)-\Phi_H(F_H)=\inf_x\Theta_H(x)$.
 Below, $c$ denotes constants that depend on the parameters and the
 kernel but not on $x$, $H$ or $\varepsilon$, and $o(1)$ denotes
 quantities that tend to $0$ as $H\to\infty$ for fixed $\varepsilon$,
 uniformly in $x$. All such constants and rates are bounded for $v$ in a
-compact interval on which Assumption~5.4 holds, because they are
+compact interval on which Assumption~\ref{vt:st:4} holds, because they are
 continuous functions of $v$ there.
 
 \emph{The recommended strategy.} Under $x^0$ the order flow is $\sigma$
 times a Brownian motion, so $\E_0B_H^2\le(l_v-l_w)^2\sigma^4H/(2a)$ by
-the proof of Proposition~5.7(iii), and
+the proof of Proposition~\ref{vt:st:7}(iii), and
 $P_0(B_H>\varepsilon H)\le c/(\varepsilon^2H)$. Since $S$ and $\zeta$
 are independent of $(\mu,Q)$,
 \[
@@ -442,7 +456,7 @@ Lemma~\ref{sa:lem:energy} with $M=2C$,
 The proof of that lemma also gives $\E\int_0^Hy_t^2\,dt\le c\,(1+H)$.
 Since $U_t=\int_0^te^{-a(t-s)}(x_s\,ds+\sigma\,dW^z_s)$, Young's
 inequality gives $\E\int_0^HU_t^2\,dt\le c\,(1+H)$, and
-$d=y-(l_v-l_w)U$. Consequently the martingale $M_H$ of Theorem~5.6 with
+$d=y-(l_v-l_w)U$. Consequently the martingale $M_H$ of Theorem~\ref{vt:st:6} with
 $p=l_vU$, whose integrands are linear in $(y,U)$, and the martingale
 $N_H$ of Lemma~\ref{ob:lem:path} satisfy
 \begin{equation}\label{ob:eq:mart}
@@ -463,7 +477,7 @@ $-h_wy_H^2$. Since $y_0=\mu_0$, taking expectations gives
 The event $A$ is determined by the whole path, so the last two
 expectations do not vanish in general. By the Cauchy--Schwarz
 inequality and \eqref{ob:eq:mart} each is at most $c\sqrt{1+H}$ in
-absolute value. With $\Pi(x^0;l_v)\ge HJ(v)-K_v$ (Corollary~5.10),
+absolute value. With $\Pi(x^0;l_v)\ge HJ(v)-K_v$ (Corollary~\ref{vt:st:10}),
 \begin{equation}\label{ob:eq:flow1}
  G(v)-g_H(x)\ge-\mathsf q\,\kappa_0(v)-\varepsilon
  +\E\Bigl[\mathbf 1_{A^c}\frac1{2TH}\int_0^H\hat e_t^2\,dt\Bigr]+o(1).
@@ -542,10 +556,10 @@ $\psi:\R\to[0,1]$ equals the optimal transport cost between the laws
 of $X_w$ and $X_v$ for the cost $\mathsf c$. In this weaker form the
 guarantee of the mark account is a transport distance between the
 laws of the noisy smoothed residual under the reference filter and
-under the recommended one. For $\lambda\to\infty$ the cost tends to
+under the recommended one. For $\lambda\downarrow0$ the cost increases to
 $C\,\mathbf 1_{\{z\ne z'\}}$ and the transport cost to $C$ times the
 total variation distance. The bound \eqref{ob:eq:main} itself, with
-the expectation over $\zeta$ inside the infimum, is larger.
+the expectation over $\zeta$ inside the infimum, is at least as large.
 \end{remark}
 
 \begin{remark}[comparison with Theorem~\ref{sa:thm:small}]
@@ -560,8 +574,10 @@ $\tfrac12Tl_w^2\Lambda_w^2c^2$. In \eqref{ob:eq:bond} the flow account
 is all or nothing and costs nothing under the recommended strategy in
 the limit, so the whole cap $C$ is available to the mark; the residual
 is smoothed with order flow from both sides of the audit date; and the
-infimal convolution \eqref{ob:eq:M} is the exact pathwise minimum of
-control cost plus charge for a shift of given $L^2$ size. The price is
+infimal convolution \eqref{ob:eq:M} is the exact pointwise minimum of
+the charge plus a quadratic penalty on the shift, where the penalty is
+a lower bound for the control cost in the sense of
+Lemma~\ref{ob:lem:shift}. The price is
 that the flow account relies on the concentration of $B_H/H$, so that
 the bound is asymptotic, whereas \eqref{sa:eq:small} holds at every
 horizon. The ingredients (a completion of squares, an $L^2$ gain bound
@@ -574,7 +590,7 @@ Theorem~\ref{ob:thm:main}.
 
 \subsection{Benchmark evaluation}\label{ob:sec:num}
 
-The benchmark is that of Remark~5.17 with $\tau=0.10$, $C=0.05$ and
+The benchmark is that of Remark~\ref{vt:st:17} with $\tau=0.10$, $C=0.05$ and
 $I=[0.18,0.22]$. Take $n=2$,
 \begin{gather*}
  (c_0,c_1,c_2)=(0.953,\ 2.39,\ -1.42),\qquad
@@ -605,7 +621,7 @@ once $2x^2/(2n+3)\le\tfrac12$ with explicit geometric remainder at most
 twice the next term, and by $\operatorname{erfc}(x)\le e^{-x^2}$ for
 $x\ge6.5$. The individual steps are enclosed as follows.
 \begin{enumerate}
-\item \emph{Calibration roots and Assumption~5.4.} Monotonicity on
+\item \emph{Calibration roots and Assumption~\ref{vt:st:4}.} Monotonicity on
  $400$ panels and bisection enclose the calibration quantities
  \begin{gather*}
  v_0\in[0.160384346142428825,\,0.160384346142428826],\\
@@ -614,7 +630,7 @@ $x\ge6.5$. The individual steps are enclosed as follows.
  J(w)\in[0.371163821582,\,0.371163821584],
  \end{gather*}
  where the interval for $T$ covers both the exact root and the printed
- $15$-digit literal, and verify Assumption~5.4 on $I$ with
+ $15$-digit literal, and verify Assumption~\ref{vt:st:4} on $I$ with
  $\underline v=0.10$.
 \item \emph{Gain bound, exact rational Sturm count.} Condition
  \eqref{ob:eq:gain} with $\lambda=0.4805$ reduces to the positivity on
@@ -665,7 +681,7 @@ $0.0109828$ to the lower bound in the row.}
 \toprule
 lower bound & value & ratio & standing\\
 \midrule
-three-pole bond, Certificate~5.22 & $0.0048387$ & $2.27$ & interval certificate\\
+three-pole bond, Certificate~\ref{vt:st:22} & $0.0048387$ & $2.27$ & interval certificate\\
 two-account bond, Theorem~\ref{ob:thm:main} & $0.0073977$ & $1.485$ &
  theorem; interval certificate\\
 \bottomrule
@@ -681,7 +697,7 @@ two-account bond, Theorem~\ref{ob:thm:main} & $0.0073977$ & $1.485$ &
  interval arithmetic, taking Theorem~\ref{ob:thm:main} as given and
  using a positive-term interval series with an explicit geometric
  remainder for $\operatorname{erf}$; it does not re-check the proof of
- Theorem~\ref{ob:thm:main} or the upper endpoint of Certificate~5.22.
+ Theorem~\ref{ob:thm:main} or the upper endpoint of Certificate~\ref{vt:st:22}.
  Combined with that upper endpoint $0.0109828038513763$, the certified
  bracket \eqref{eq:vt:bracket} narrows from
  $[0.0048387,\,0.0109828]$ (ratio $2.27$) to
@@ -692,7 +708,7 @@ two-account bond, Theorem~\ref{ob:thm:main} & $0.0073977$ & $1.485$ &
  account uses a law of large numbers, and the proof gives no rate.
  No bound for $\fD_H$ at a finite $H$ follows, and
  Theorem~\ref{tk:thm:main} has nothing to transfer from this section.
-\item \emph{No constraint on participation is used.} Definition~5.18
+\item \emph{No constraint on participation is used.} Definition~\ref{vt:st:18}
  imposes none. For orientation, the expected charge of the bond under
  the recommended strategy is at most $0.00891$ per unit time on $I$
  in the limit, and $J(v)-f\ge0.039$ on $I$ (floating point).
@@ -705,7 +721,7 @@ two-account bond, Theorem~\ref{ob:thm:main} & $0.0073977$ & $1.485$ &
  difference from $0.0074$ is consistent with
  Remark~\ref{ob:rem:anticip}. In the same family, the smallest value
  found against the likelihood-ratio test of a three-state deviation
- of the kind used in Certificate~5.22 is $0.0109827$, the value of
+ of the kind used in Certificate~\ref{vt:st:22} is $0.0109827$, the value of
  that deviation itself in the same floating-point evaluation, so the search gives no indication that mixtures within the
  family lower the upper endpoint.
 \item \emph{Open.} The value of $\fD_\infty(v,C)$ and an optimal bond.

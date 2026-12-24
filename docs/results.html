@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Main Results | The Price of Being Right</title>
-  <meta name="description" content="The four laws, disclosure reversal, stealth, verification timing and open problems of The Price of Being Right, edition v40.1.">
+  <title>Nine parts | The Price of Being Right</title>
+  <meta name="description" content="The questions and main results of the nine parts of edition v41.0.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,12 +13,13 @@
       <a class="brand" href="index.html">The Price of Being Right</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="index.html">Overview</a>
-        <a class="active" href="results.html">Main Results</a>
+        <a class="active" href="results.html">Nine parts</a>
         <a href="implications.html">Implications</a>
         <a href="empirical.html">Empirical</a>
         <a href="literature.html">Literature</a>
         <a href="results-lean.html">Lean 4</a>
         <a href="method.html">How It Was Built</a>
+        <a href="history.html">Changes</a>
         <a href="reviews.html">Reviews</a>
         <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
       </nav>
@@ -26,124 +27,104 @@
   </header>
 
   <main>
-<p class="kicker">Results synthesis</p>
-<h1>Main Results</h1>
-<p class="lead">The headline results of <em>The Price of Being Right</em>, edition v40.1, with the conditions under which each holds. Scope conditions are part of the statement.</p>
-<nav class="subnav" aria-label="Core findings">
-<a href="finding-1-competition.html">1. Competition (Law III)</a>
-<a href="finding-2-invisibility.html">2. Invisibility (Theorem A)</a>
-<a href="finding-3-collapse.html">3. Collapse (Law IV)</a>
-<a href="finding-4-tails-and-stealth.html">4. Stealth and tails</a>
-<a href="finding-5-verification.html">5. Verification</a>
-</nav>
-<div class="stat-row">
-<div class="stat"><div class="stat-value">769 pp.</div><div class="stat-label">Monograph, v40.1</div></div>
-<div class="stat"><div class="stat-value">133 modules</div><div class="stat-label">Lean 4, 72,953 lines, 0 sorry</div></div>
-<div class="stat"><div class="stat-value">1.485x</div><div class="stat-label">Certified audit bracket ratio (previously 2.27)</div></div>
-<div class="stat"><div class="stat-value">0 human ref.</div><div class="stat-label">No external human review yet</div></div>
-</div>
-
-<div class="callout">
-<strong>How the results connect.</strong> The squared price error is decomposed into named parts, and each result is a lower bound on one part over every equilibrium of a stated class. Law II takes the cost floor of Law I and joins it to a noise floor. Law III determines how many informed traders the cost of research admits, and the disclosure theorems are its comparative statics in public news. Law IV prices the capacity through which information reaches the price. The stealth theorem shows that order flow carries no evidence about whether the paid-for trading happens, so a verifier must use a later mark, and the decay theorem prices that reliance. The laws live in different economies with different error measures, so this synthesis is a taxonomy; Chapter 7 proves one joint statement for research cost, rented capacity and entry.
-</div>
-
+<h1>Nine parts</h1>
+<p class="lead">Each part answers one question and can be read alone.</p>
 <h2>Four laws</h2>
-<div class="claim-card" id="law-i"><p class="claim-title">Law I: the cost of information</p><p>In price-taking economies with any cancelling contracts, if information is valued only for the trades it supports (the instrumental-value hypothesis) and buyers hold date-by-date purchase rights, the buyers' aggregate risk tolerance times the squared Sharpe ratio of the price error is at least twice the expenditure on information.</p></div>
-<div class="claim-card" id="law-ii"><p class="claim-title">Law II: the free-information floor</p><p>Even free information leaves a positive error floor whenever a moving fundamental is observed through channels of finite capacity.</p></div>
-<div class="claim-card" id="law-iii"><p class="claim-title">Law III: strategic entry</p><p>With Gaussian values, observable entry at a research cost strictly between the two-insider and the one-insider profit, and continuation play in the affine Markov class, every pure-strategy Nash and sequential subgame-perfect equilibrium has exactly one strategic insider. With an exponentially distributed announcement date, one third of prior variance is still unresolved at the announcement in the limit of continuous trading.</p></div>
-<div class="claim-card" id="law-iv"><p class="claim-title">Law IV: the capacity-cost floor</p><p>When execution capacity is rented at a constant level in a stationary Gaussian market, time-averaged error is bounded below by a capacity envelope with a competition floor of twice the marginal capacity cost, and active price discovery ends discontinuously above an explicit spending threshold. The 2<em>k</em> floor belongs to that contract: with capacity rented on demand the best reply to a linear price is a barrier policy, and the static floor for a Brownian fundamental, within deterministic-shape strategies, falls to 2<em>k</em>/3.</p></div>
-
-<h2>Further results</h2>
-<ul><li>A better public report can raise terminal pricing error by up to two thirds of prior variance.</li></ul>
+<div class="claim-card" id="law-i"><p class="claim-title">Law I: the cost of information</p><p>If information is worth only the trades it supports, buyers trade at its true value, pay for it out of their trading and do not overpay, the squared price error per unit of risk, times the buyers' risk tolerance, is on average at least twice the spending.</p></div>
+<div class="claim-card" id="law-ii"><p class="claim-title">Law II: free information does not remove the error</p><p>If Gaussian news keeps moving the value and orders respond to the error with bounded strength, even free information leaves an error.</p></div>
+<div class="claim-card" id="law-iii"><p class="claim-title">Law III: one insider and one third</p><p>If entry costs less than one insider would earn but more than each of two would, exactly one enters, and with frequent auctions one third of the initial variance remains at the announcement. This assumes an exponential announcement time, a Gaussian fact known to all insiders, observed, non-random entry and linear strategies.</p></div>
+<div class="claim-card" id="law-iv"><p class="claim-title">Law IV: rented capacity</p><p>In a stationary Gaussian market, if trade rents a constant capacity in advance and pays its bills, the long-run error is at least twice the rent per unit of capacity, and above a largest fixed charge informed trade stops.</p></div>
+<p>Each law holds in its own class of model. In two special cases of one market Part 1 shows which of five assumptions each law uses, and none is idle. We know no principle implying all four.</p>
+<h2 id="part-1">Part 1. The four laws</h2>
+<p>If being right about a price must be paid for, how wrong must the price stay?</p>
 <ul>
-<li>With <em>N</em> &ge; 2 insiders there are no profitable round trips on a moving fundamental, for all primitives (Theorem 7.84, Section 7.15). With <em>N</em> = 1 this is proved only in explicit ranges.</li>
-<li>Every equilibrium of the on-demand capacity game whose price rule is square integrable on Brownian paths earns surplus at least <em>F</em><sub>c</sub>(2<em>k</em>/&pi;), 0.4656 at the benchmark, and no stationary equilibrium has a constant-impact linear price (Section 10.13; no equilibrium is shown to exist).</li>
-<li>Threshold rules cross <em>F</em><sub>c</sub>(<em>k</em>/3) near <em>a</em><sub>*</sub> &asymp; 0.15 to 0.16 (Section 10.14; numerical only).</li>
-<li>Two more Lean 4 cores, the sharp reverse Pinsker constant on every finite simplex and the Jacobi lot-corner algebra (the latter conditional on an assumed transition path).</li>
-<li>Privately randomised push decoys with exact retraction reach variance <em>V</em> &le; <em>CF</em> / ln(1/<em>F</em>) at profit <em>F</em> for every <em>a</em> &ge; 0, so no lower bound linear in <em>F</em> holds even for a Brownian fundamental (Section 10.12; prescribed profiles).</li>
-<li>No decoy or silent-state burst profile is an equilibrium of the capacity game, and every rational-coin equilibrium of the push decoy has negative profit.</li>
-<li>Independent private signals at generic costs. The exact best response adds one private state per step, and its gain falls geometrically to rounding error in all 34 tested economies (observed, not proved; Section 7.14).</li>
-<li>The round-trip condition <em>Q</em> &le; 0 is proved for every lot-corner transition path at every capacity rent, and below an explicit capacity threshold for a moving fundamental.</li>
-<li>The threshold-ceiling lattice study is complete, 11 of 11 runs, pooled 0.56006 (s.e. 0.00002) against <em>F</em><sub>c</sub>(<em>k</em>/3) = 0.55848 (floating point, no interval certificate).</li>
-<li>Correction: the transition proposition (<code>jbs:prop:path</code>, Proposition 7.33) of v36.0 and v37.0 was false as stated. A bounded solution of the transition system with the capacity condition is an equilibrium against all orders and capacities if and only if the round-trip form <em>Q</em> is nonpositive; if <em>Q</em> takes a positive value the payoff is unbounded. No published number is withdrawn.</li>
-<li>Question (O2) is decided in the negative. For a mean-reverting Gaussian fundamental, privately randomised decoy bursts reach variance <em>V</em> &le; <em>CF</em> / &radic;(ln(1/<em>F</em>)) at profit <em>F</em>, so no lower bound linear in <em>F</em> holds (Section 10.11; prescribed profiles, not equilibria; the order of the least variance is open).</li>
-<li>A verification theorem for Law I on access schedules, and the sharp constant <em>K</em>(<em>q</em>) = <em>L</em>(<em>q</em><sub>min</sub>) for every finite state space (Section 1.7).</li>
-<li>Independent private signals in closed form on a one-parameter family of costs, and existence for the transition system near the largest capacity rent (Section 7.13).</li>
-<li>Closed loops without delay for bounded Lipschitz rules, unique in law, as weak solutions (Section 10.10); the benchmark surplus study above the ceiling is floating point only.</li>
-<li>In continuous time with power utility and an Ornstein-Uhlenbeck forecast (the Kim-Omberg economy), Law I fails at every horizon when risk aversion exceeds one and the shocks are sufficiently negatively correlated, by up to 2.23 times the quadratic benchmark in the benchmark case.</li>
-<li>With a mean-reverting fundamental and capacity on demand, public periodic Gaussian bursts leave no positive error floor across all adapted profiles. A rule that reads its phase from order flow attains the same rate without a public schedule.</li>
-<li>The capacity collapse bound follows from the innovations theorem alone for order rules of linear growth, closed loops exist at every reaction delay &tau; &gt; 0, and Lipschitz rules obey a sharp Fisher bound.</li>
-<li>The trading-stage gap equation of the batch economy has a monotone left side <em>D</em><sub>N</sub>, so its equilibrium is unique; with private own desks, research accounts for 26 to 97 per cent of the excess over the floor (numerical, 25 entry points).</li>
-<li>The Poisson-pool price-error floor under hidden entry, <em>L</em><sub>&infin;</sub>(1) &gt; 0.611, is interval-certified (Certificate A.43).</li>
-<li>A joint budget theorem places research cost, rented capacity and entry in one economy, where the floor strictly exceeds the sum of the single-cost floors.</li>
-<li>The Law I instrumental-value hypothesis derived from preferences where it can be (with its failure cases), an unconditional price-error floor under hidden entry, Law IV with capacity rented on demand, and one batch equilibrium with research, capacity, deadline and free entry solved in the symmetric linear class. These are prose proofs; a standalone Lean core covers only the dual relaxation behind the hidden-entry floor.</li>
-<li>Order flow can be exactly uninformative about off-equilibrium deviations, and delayed verification loses power exponentially in the lag.</li>
-<li>At the benchmark calibration the long-horizon value of a secret audit date with a single bond is certified to lie in [0.0073977, 0.0109828], a bracket ratio of 1.485x (previously 2.27). The lower end is an interval certificate that takes the two-account bond theorem (Theorem F.49) as given.</li>
-<li>Exact discrete equilibrium with one insider and a binary value exists in one auction at any public belief, and in two auctions with a position limit in the first.</li>
-<li>Extensions treat noisy private signals and nonlinear strategies, time-varying capacity, jumps, two delayed marks, and identification from prices and order flow.</li>
+<li>Four lower bounds, each in a stated model (the four laws).</li>
+<li>In two special cases of one market, which of five assumptions each law uses.</li>
 </ul>
-
-<h2>Claims ledger at a glance</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Result</th><th>Statement</th><th>Evidence</th><th>Scope or open point</th></tr></thead>
-<tbody>
-<tr><td>Law I (Theorem M)</td><td>Aggregate risk tolerance times squared Sharpe ratio of the price error is at least twice the information spending.</td><td>Analytic; Lean core</td><td>CARA-normal equality case is due to prior work.</td></tr>
-<tr><td>Law II (Theorem MU)</td><td>Error at least the larger of the cost floor and the noise floor <em>s</em><sup>2</sup> / (<em>a</em> + &radic;(<em>a</em><sup>2</sup> + &kappa;<em>s</em><sup>2</sup>)).</td><td>Analytic; Lean core</td><td>Gaussian scope under an independence premise.</td></tr>
-<tr><td><a href="finding-1-competition.html">Law III (Theorems E, J3, SL)</a></td><td>One insider in the monopoly window; rent descends strictly in the number of insiders; unresolved share tends to 1/3.</td><td>Analytic; Lean; certificates</td><td>Affine Markov class, observed entry.</td></tr>
-<tr><td><a href="finding-1-competition.html#disclosure">Disclosure reversal (DR0 to DR6)</a></td><td>A better report can raise terminal error; supremum 2/3, and 1/3 under the joint limit.</td><td>Analytic; Lean core</td><td>Conditional on the one-lot equilibrium.</td></tr>
-<tr><td><a href="finding-3-collapse.html">Law IV (Theorem CAP)</a></td><td>Floor 2<em>k</em>, cubic law and fold threshold <em>F</em><sub>c</sub>.</td><td>Analytic; Lean core</td><td>Constant committed capacity.</td></tr>
-<tr><td><a href="finding-2-invisibility.html">Stealth (Theorem A)</a></td><td>Order flow has the exact law of noise: KL = TV = 0.</td><td>Analytic; scalar Lean cores</td><td>Global optimality of time-varying gains is open.</td></tr>
-<tr><td><a href="finding-2-invisibility.html#decay">Verification timing</a></td><td>Evidence in a terminal mark falls as <em>e</em><sup>&minus;<em>aD</em></sup>; the deterring bond grows as <em>e</em><sup><em>aD</em></sup>.</td><td>Analytic; Lean core</td><td>A necessary condition only.</td></tr>
-<tr><td><a href="finding-4-tails-and-stealth.html">Secret audit date</a></td><td>Benchmark long-horizon bracket [0.0073977, 0.0109828].</td><td>Interval certificates</td><td>Exact value unknown.</td></tr>
-<tr><td>Joint budget (Chapter 7)</td><td>Joint floor exceeds the sum of the cost floors; for a Brownian fundamental the ratio is at most 1.9051661, attained.</td><td>Analytic; Lean core</td><td>One batch equilibrium with all costs is solved in the symmetric linear class (numerical values, no interval certificate); the floor is not attained.</td></tr>
-<tr><td>Outside Gaussianity (Chapter 9)</td><td>One-insider continuous-time residual error at least 1/3, equality only for the normal law.</td><td>Analytic; Lean bounds</td><td>Binary dynamic duopoly existence is open.</td></tr>
-<tr><td>Local uniqueness (Appendix C)</td><td>Radius 0.10 (one insider), 0.045 (two), down to 0.0026 (ten).</td><td>Analytic; computer-assisted</td><td>Outside the ball is open for two or more.</td></tr>
-<tr><td>Hidden entry (Appendix A)</td><td>Positive error floor in every equilibrium.</td><td>Analytic; algebra in Lean</td><td>Existence only in restricted classes.</td></tr>
-<tr><td>Law I in continuous time (Section 1.6)</td><td>Exact datewise access value for power utility; the law fails by up to 2.23 at the benchmark under negative correlation.</td><td>Analytic; table numerical</td><td>Terminal wealth only; optimality proved by a verification theorem in Section 1.7 (horizons below the explosion time).</td></tr>
-<tr><td>Zero floor (Section 10.8)</td><td>Public Gaussian bursts leave no positive floor for a mean-reverting fundamental.</td><td>Analytic; burst table numerical</td><td>Profile statements, not equilibria; see Section 10.11.</td></tr>
-<tr><td>Collapse bound (Section 10.9)</td><td>Holds for order rules of linear growth; Fisher bound for Lipschitz rules.</td><td>Analytic</td><td>Zero-delay loops for bounded Lipschitz rules are built in Section 10.10 (weak solutions).</td></tr>
-<tr><td>Batch gap equation (Section 7.12)</td><td>Unique trading-stage equilibrium in the symmetric linear class.</td><td>Analytic; tables numerical</td><td>Uniqueness of report choice and entry count not proved.</td></tr>
-<tr><td>Hidden-entry floor (Section A.6)</td><td>Closed-form floor; Poisson pool above 0.611.</td><td>Analytic; Certificate A.43</td><td>Attainment not shown.</td></tr>
-<tr><td>Transition equilibrium (Proposition 7.33, corrected)</td><td>Equilibrium against all orders and capacities if and only if the round-trip form Q is nonpositive.</td><td>Analytic; published paths checked in floating point</td><td>Q &le; 0 proved for all lot-corner paths; on a moving fundamental for all primitives with <em>N</em> &ge; 2 (Theorem 7.84), and with <em>N</em> = 1 only in explicit ranges.</td></tr>
-<tr><td>Decoy bursts (Sections 10.11, 10.12)</td><td>Push decoys reach variance of order F / ln(1/F) for a &ge; 0; no decoy profile is an equilibrium.</td><td>Analytic; checks numerical</td><td>Prescribed profiles; a matching lower bound over all privately adapted profiles is open.</td></tr>
-<tr><td>Independent signals at generic costs (Section 7.14)</td><td>Best response adds one private state per step; joint floor holds.</td><td>Analytic; hierarchy numerical</td><td>Convergence of the hierarchy observed, not proved.</td></tr>
-<tr><td>Moving-fundamental round trips (Section 7.15)</td><td>No profitable round trips for <em>N</em> &ge; 2.</td><td>Analytic; no Lean module</td><td><em>N</em> = 1 only in explicit ranges.</td></tr>
-<tr><td>Surplus of every equilibrium (Section 10.13)</td><td>Surplus at least <em>F</em><sub>c</sub>(2<em>k</em>/&pi;) under capacity on demand.</td><td>Analytic; simulation checks</td><td>Square-integrable price rule; existence open.</td></tr>
-<tr><td>Threshold sign change (Section 10.14)</td><td>Gap to <em>F</em><sub>c</sub>(<em>k</em>/3) changes sign near <em>a</em> = 0.15 to 0.16.</td><td>Numerical only</td><td>One value of <em>k</em>; no certificate.</td></tr>
-<tr><td><a href="empirical.html">Empirical diagnostics</a></td><td>Two prediction venues and 205 fund trusts.</td><td>Descriptive</td><td>Data-quality gate not met.</td></tr>
-</tbody>
-</table></div>
-
-<h2 id="scope">Scope and open problems</h2>
+<p><strong>Not known or not claimed:</strong> Whether one principle implies all four.</p>
+<p class="small-note">220 pages. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/parts/the-price-of-being-right-v41.0-part1.pdf">Read Part 1 (PDF)</a></p>
+<h2 id="part-2">Part 2. Strategic trade</h2>
+<p>What is left of the one third when the assumptions of Law III change? Linear and Gaussian trade in auctions with a random announcement unless said otherwise.</p>
 <ul>
-<li>Uniqueness in the strategic and capacity laws is mainly within linear or affine strategy classes (for one insider it extends to certain smooth Markov pricing rules and discrete-time classes), and the one-insider result requires that entry be publicly observed.</li>
-<li>The linear one-shot equilibrium is locally unique in a weighted norm with computer-assisted radius 0.10 for one insider and 0.045 for two. Uniqueness outside that ball is open for two or more insiders.</li>
-<li>There is no positive Law IV floor across all adapted profiles for a mean-reverting fundamental, and with private randomisation none linear in the profit, for a mean-reverting or a Brownian fundamental. Whether <em>F</em> / ln(1/<em>F</em>) bounds the variance from below across all privately adapted profiles, whether memoryless rules have a positive floor, and whether the on-demand capacity game has any equilibrium are open.</li>
-<li>Under hidden entry, existence is proved in capped strategy classes and, without a cap, only for one potential insider and a single auction.</li>
-<li>For binary values, the duopoly rent order one third comes from a formal expansion. The proved rate is one sixth, under two one-sided structural hypotheses.</li>
-<li>For Gaussian noise trades and one insider, exact discrete existence beyond the Gaussian value is proved only for the binary cases above. Three or more auctions, two auctions without a first-auction position limit, general laws and convergence as the period length vanishes are open.</li>
-<li>The empirical material is descriptive. No theorem depends on it, and the main data-quality gate of the fund-filing study is not met (benchmark linkage 90.32% of broad rows against a 95% gate).</li>
-<li>No external human referee has examined any statement (<code>[human-ref] = 0</code>). Priority searches were targeted, not exhaustive.</li>
+<li>If the market maker does not see who has entered, every equilibrium still has an error at least an explicit positive number that depends only on the entry cost relative to the largest possible profit.</li>
+<li>If entry is seen, a better public report can drive out the last insider and raise the final error, by up to two thirds of the initial variance.</li>
+<li>If signals differ slightly, about one third survives at a fixed cost, but not if the cost vanishes first.</li>
+<li>The linear equilibrium is unique in several classes.</li>
 </ul>
-
+<p><strong>Not known or not claimed:</strong> General uniqueness for two or more independent insiders.</p>
+<p class="small-note">258 pages. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/parts/the-price-of-being-right-v41.0-part2.pdf">Read Part 2 (PDF)</a></p>
+<h2 id="part-3">Part 3. A market that pays all its bills</h2>
+<p>How large must the error be when one source, the earnings on the price's error, pays for research, for capacity and for presence? Continuous time, Gaussian value, linear Gaussian research, constant capacities.</p>
+<ul>
+<li>If long-run averages exist and gains cover the bills, the mean squared error is at least what the research leaves unknown plus a term that grows with the fixed charges and the research bill, for any strategies that use available information.</li>
+<li>Traders who share one research channel attain the bound if initial information is stationary.</li>
+<li>Games in which traders buy one report together are solved.</li>
+</ul>
+<p><strong>Not known or not claimed:</strong> What happens outside the linear Gaussian research technology and constant capacities.</p>
+<p class="small-note">125 pages. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/parts/the-price-of-being-right-v41.0-part3.pdf">Read Part 3 (PDF)</a></p>
+<h2 id="part-4">Part 4. Contracts for trading capacity</h2>
+<p>Which rules on trading capacity force the price to stay wrong? The question is what a solvent market can do, not what traders choose in equilibrium.</p>
+<ul>
+<li>A cap does: with capacity never above a finite level, every solvent profile has a long-run error at least an explicit positive number.</li>
+<li>A charge paid only while capacity is used does not: there are solvent profiles with errors as small as one likes.</li>
+<li>With a charge proportional to order size, the least error at a small required surplus F is of exact order F/ln(1/F).</li>
+</ul>
+<p><strong>Not known or not claimed:</strong> Nothing here says that traders would choose these profiles.</p>
+<p class="small-note">166 pages. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/parts/the-price-of-being-right-v41.0-part4.pdf">Read Part 4 (PDF)</a></p>
+<h2 id="part-5">Part 5. The cost of trading</h2>
+<p>How wrong do prices stay when trading costs little? A Gaussian mean-reverting value, Gaussian noise, a charge per unit traded, and a price that is the public's best estimate from the order flow.</p>
+<ul>
+<li>For a charge k of at most one fifteenth of the variance of the value, the long-run mean squared error of every equilibrium lies between two constant multiples of the cube root of k times that variance squared (the constants are computer-assisted).</li>
+<li>As k tends to zero the constant is identified for equilibria in which the market never forecasts the orders.</li>
+<li>An exact equilibrium is proved for a Brownian value announced at a random time, with one particular initial law.</li>
+</ul>
+<p><strong>Not known or not claimed:</strong> For the mean-reverting value with the whole flow public only approximate equilibria are known.</p>
+<p class="small-note">259 pages. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/parts/the-price-of-being-right-v41.0-part5.pdf">Read Part 5 (PDF)</a></p>
+<h2 id="part-6">Part 6. News that jumps</h2>
+<p>Does cheap trading make prices right when news jumps? Continuous time, one informed trader, a charge per unit traded.</p>
+<ul>
+<li>If news with independent, stationary increments and finite variance jumps, the long-run average error of every equilibrium stays above a positive number as the charge vanishes, for a given law of the news. The floors are small.</li>
+<li>With two or more traders who know the same news and react at once, approximate equilibria can have accurate prices; for mean-reverting values and symmetric news large errors are also possible.</li>
+</ul>
+<p><strong>Not known or not claimed:</strong> Existence of exact equilibria; anything exact when rivals react late.</p>
+<p class="small-note">77 pages. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/parts/the-price-of-being-right-v41.0-part6.pdf">Read Part 6 (PDF)</a></p>
+<h2 id="part-7">Part 7. The watched agent</h2>
+<p>How much can an agent gain from a changing secret if those who watch estimate its worth nearly correctly? Gaussian noise independent of what the secret does next, and terms at which public information alone is not worth acting on.</p>
+<ul>
+<li>For a finite Markov chain the gain is at most of order the square root of V ln(1/V), where V is the long-run error of the estimate; the leading constant is best possible for two states with equal rates.</li>
+<li>For a diffusion, with a fixed charge per action and stated bounds, the gain is at most of order V ln(1/V).</li>
+</ul>
+<p><strong>Not known or not claimed:</strong> The bound can fail when a short move is worth more than the charge and the public sees other signals.</p>
+<p class="small-note">31 pages. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/parts/the-price-of-being-right-v41.0-part7.pdf">Read Part 7 (PDF)</a></p>
+<h2 id="part-8">Part 8. Audits and penalties</h2>
+<p>What can a penalty enforce on a trader who would rather trade less aggressively? Linear Gaussian model, a price response that does not depend on the flow, one noisy observation of the value.</p>
+<ul>
+<li>If the observation comes at a known end date, no penalty within the cap lowers the long-run gain from deviating below that of the best deviation that leaves no trace in the order flow.</li>
+<li>If the date is random and secret the observation can have value, and for one penalty based on all evidence the long-run value of the best penalty exists for every cap.</li>
+</ul>
+<p><strong>Not known or not claimed:</strong> The value of the best penalty itself.</p>
+<p class="small-note">125 pages. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/parts/the-price-of-being-right-v41.0-part8.pdf">Read Part 8 (PDF)</a></p>
+<h2 id="part-9">Part 9. Measurement</h2>
+<p>What can data say about the pricing error and the rent? A mean-reverting stationary linear market with shared research and constant capacity.</p>
+<ul>
+<li>Public prices and order flow alone identify neither the error nor the rent of capacity, however long the record.</li>
+<li>An exact later reading of the value gives the error; a noisy one needs further conditions.</li>
+</ul>
+<p><strong>Not known or not claimed:</strong> No planned test has been run; the descriptive diagnostics test no theorem.</p>
+<p class="small-note">56 pages. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/parts/the-price-of-being-right-v41.0-part9.pdf">Read Part 9 (PDF)</a></p>
 <h2>Kinds of evidence</h2>
-<div class="claim-card"><p class="claim-title">Lean 4 kernel proofs</p><p>Algebraic and finite-state cores. A Lean check certifies the core it names, not the whole continuous-time theorem.</p></div>
-<div class="claim-card"><p class="claim-title">Interval certificates</p><p>Selected inequalities and constants at stated calibrations, with outward-rounded arithmetic.</p></div>
-<div class="claim-card"><p class="claim-title">Analytic proofs</p><p>The remaining arguments, in prose.</p></div>
-<div class="claim-card"><p class="claim-title">Empirical diagnostics</p><p>Descriptive summaries from two prediction-market venues (1,521 Kalshi events, 321 matched Polymarket events) and shareholder reports of 205 mutual-fund trusts.</p></div>
-
-<div class="card-grid">
-<a class="nav-card" href="implications.html"><h3>Implications &rarr;</h3><p>What follows outside the models, and what does not.</p></a>
-<a class="nav-card" href="results-lean.html"><h3>Lean 4 &rarr;</h3><p>The 133 modules and their scope.</p></a>
-<a class="nav-card" href="method.html"><h3>Reproducibility &rarr;</h3><p>Commands, records and known gaps.</p></a>
-</div>
+<ul>
+<li>Proof: a mathematical proof in the text, not examined by independent human referees.</li>
+<li>Lean: the Lean 4 kernel has checked a formal statement, which can be weaker than the theorem.</li>
+<li>Computer-assisted: interval arithmetic proves an inequality for stated parameters and for no others.</li>
+<li>Numerical: a computation without a proof.</li>
+<li>Open: not proved.</li>
+</ul>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
-      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
-    </div>
+    <p>Sebastian Sonntag, Tampere University. Edition v41.0, 24 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
   </footer>
 </body>
 </html>

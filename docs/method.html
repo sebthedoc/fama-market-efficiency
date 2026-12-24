@@ -13,12 +13,13 @@
       <a class="brand" href="index.html">The Price of Being Right</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="index.html">Overview</a>
-        <a href="results.html">Main Results</a>
+        <a href="results.html">Nine parts</a>
         <a href="implications.html">Implications</a>
         <a href="empirical.html">Empirical</a>
         <a href="literature.html">Literature</a>
         <a href="results-lean.html">Lean 4</a>
         <a class="active" href="method.html">How It Was Built</a>
+        <a href="history.html">Changes</a>
         <a href="reviews.html">Reviews</a>
         <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
       </nav>
@@ -26,96 +27,24 @@
   </header>
 
   <main>
-<p class="kicker">Methodology, infrastructure and verification</p>
-<h1>How It Was Built</h1>
-<p class="lead">A 769-page monograph with a formal development and numerical certificates raises two questions: how was so much research, formalization and auditing coordinated, and why should a sceptical reader trust it? This page answers both and says plainly where the trust should stop.</p>
-<div class="toc"><p class="toc-title">On this page</p><ol>
-<li><a href="#swarm">The research swarm</a></li>
-<li><a href="#harness">Orchestration harness</a></li>
-<li><a href="#evidence">Four evidence classes</a></li>
-<li><a href="#reproduce">Reproducibility</a></li>
-<li><a href="#corrections">Visible limits</a></li>
-<li><a href="#review">Review status</a></li>
-</ol></div>
-<div class="stat-row">
-<div class="stat"><div class="stat-value">~34,900 hrs</div><div class="stat-label">Parallel agent-hours (34,899h 43m across 15,425 runs, ~15.3B tokens)</div></div>
-<div class="stat"><div class="stat-value">Dec 14 to 24</div><div class="stat-label">Around-the-clock effort, 2026</div></div>
-<div class="stat"><div class="stat-value">133</div><div class="stat-label">Lean 4 modules, 72,953 lines</div></div>
-<div class="stat"><div class="stat-value">0</div><div class="stat-label">External human referee reports</div></div>
-</div>
-
-<h2 id="swarm">1. The research swarm</h2>
-<p>The research, proof checking and empirical work took place in an intensive, around-the-clock effort on 14 to 24 December 2026, run as a multi-layer swarm of AI agents on a custom orchestration harness. The author directed the work.</p>
-<ul>
-<li><strong>Research leads</strong> decomposed open problems, coordinated specialist sub-swarms and reconciled conflicting outputs.</li>
-<li><strong>Specialists</strong> searched for proofs, constructed counterexamples, ran high-precision numerics, formalized results in Lean 4 and surveyed the literature.</li>
-<li><strong>Cross-model refereeing.</strong> Agents refereed one another. Models used included Astra 6.2, Astra 6.3, Carbon and Fable 5.2, together with smaller models across the Gemini, Claude and Codex families. This is weaker than human refereeing and is not counted as such.</li>
-<li><strong>Dead ends.</strong> Much of the effort was invisible scaffolding: dead-end branches, failed proof attempts and rejected conjectures that never entered the monograph.</li>
-</ul>
-
-<h2 id="harness">2. Orchestration harness</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Component</th><th>Role</th></tr></thead>
-<tbody>
-<tr><td>Multi-machine distribution</td><td>Spreads Lean builds and interval-arithmetic runs over several machines.</td></tr>
-<tr><td>Hierarchy of leads and workers</td><td>Separates planning from execution.</td></tr>
-<tr><td>Keep-alive and heartbeat</td><td>Restarts stalled queues so that work continues around the clock.</td></tr>
-<tr><td>Human observability</td><td>The author can inspect any branch, proof attempt, log or failure.</td></tr>
-<tr><td>Conversation agent</td><td>A separate interface for steering without polluting the workers' context.</td></tr>
-<tr><td>Provider-agnostic backend</td><td>Routes tasks to different agent tools and model families.</td></tr>
-</tbody>
-</table></div>
-
-<h2 id="evidence">3. Four evidence classes</h2>
-<p>They are not interchangeable. A claim is only as strong as the weakest kind on its dependency path.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Class</th><th>What it establishes</th><th>What it does not</th></tr></thead>
-<tbody>
-<tr><td>Lean 4 kernel proofs</td><td>Algebraic and finite-state cores.</td><td>Continuous-time theorems as a whole.</td></tr>
-<tr><td>Interval certificates (mpmath.iv, 50 to 90 digits)</td><td>The sign of a stated function on a stated box at a stated calibration.</td><td>Anything outside the box; an enclosure that straddles zero is undecided.</td></tr>
-<tr><td>Analytic proofs in prose</td><td>The remaining arguments.</td><td>Independent review: none yet.</td></tr>
-<tr><td>Empirical diagnostics</td><td>Descriptive summaries.</td><td>No theorem depends on them and they are not tests of the theory.</td></tr>
-</tbody>
-</table></div>
-
-<h2 id="reproduce">4. Reproducibility</h2>
-<ul>
-<li>Section 4.4 and Certificates 5.22 and 5.23: the generators were rerun from the distributed copies and reproduce the recorded values.</li>
-<li>Certificate 5.24: items 1 and 4 were recomputed from the distributed copy. Items 2 and 3 rest on recorded runs of the original generator.</li>
-<li>Certificate 5.25: 35 of 800 tiles (35/800) have been regenerated and agree with the record in every field except elapsed time (<code>te_comp</code> 3 and <code>te_hess</code> 4 for tiles 0 to 437, <code>te_comp</code> 6 and <code>te_hess</code> 8 for tiles 438 to 799; the later-batch settings are inferred from the matches). The other 765 tiles have not been regenerated.</li>
-<li>Certificate F.56 (two-account bond, lower bound 0.0073977): the generator <code>cert_ob_0073977.py</code> and its record are included in <code>verification/generators/</code> (computed lower endpoint 0.007399624127, about four minutes, needs mpmath 1.4.1).</li>
-<li>Certificate A.43 (hidden-entry constants, including <em>L</em><sub>&infin;</sub>(1) &gt; 0.611): program and output in <code>verification/generators/v370_hidden_poisson/</code>.</li>
-<li>Chapter 3 enclosures: programs for the ratio bound, the Poisson pool and DR6 are included. No program is included for the sixteen-interval bisection of &pi;<sub>1</sub>/&pi;<sub>2</sub>, the six constant orderings of Remark B.5 or the ball-arithmetic count certificates of Appendix I.</li>
-<li>The reproduction programs reuse the numerical routines of the original generators, so they are not independent implementations. They certify numerics, not the analytic reductions.</li>
-<li>The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in <code>verification/generators/v360_*</code> with their saved outputs, and those for later sections in <code>verification/generators/v370_*</code>, <code>v380_*</code>, <code>v390_*</code> and <code>v400_*</code> (they need numpy, scipy and mpmath).</li>
-<li>The structured claims register is checked against the LaTeX source and the Lean tree by <code>validate_claims_v400.py</code>. GitHub Actions runs the fast checks, the Lean scan and the Lean build on every push.</li>
-<li>Empirical raw data and extraction pipelines are not distributed.</li>
-</ul>
-<pre class="mono-block">python3 -B verification/generators/ob_bond/cert_ob_0073977.py
-python3 -B lean/check_g3_800_lean.py
-python3 -B verification/validate_claims_registry.py
-python3 -B verification/validate_claims_v400.py
-python3 -B verification/verify_g5_loc_band_repaired.py --no-write
-cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build</pre>
-<p>Generators and records: <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification">verification/</a>.</p>
-
-<h2 id="corrections">5. Visible limits</h2>
-<ul>
-<li>On the amplitude band [0.8 &times; 10<sup>&minus;11</sup>, 1.2 &times; 10<sup>&minus;11</sup>] the nonlinear improvement of Certificate 5.23 needs an unproved tail-decay hypothesis, so that band is open.</li>
-<li>The positive broad-index result for bond funds is reported as a benchmark mismatch, not as skill.</li>
-<li>The finite-horizon threshold <em>H</em> = 160 is a property of the test: at <em>H</em> = 159 it is undecided, not failed.</li>
-<li>The fund-linkage gate is not met and is reported as not met.</li>
-</ul>
-
-<h2 id="review">6. Review status</h2>
-<div class="notice">No external human referee report exists (<code>[human-ref] = 0</code>). Report errors or counterexamples via <a href="https://github.com/sebthedoc/the-price-of-being-right/issues">GitHub Issues</a> or at <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>.</div>
+<h1>How it was built</h1>
+<p class="lead">The research, proof checking and empirical work took place in December 2026, run as a multi-layer swarm of AI
+agents on a custom orchestration harness. Research leads coordinated sub-swarms that searched for proofs, constructed
+counterexamples, ran high-precision numerics, formalized results in Lean 4, surveyed the literature and refereed one another.
+Agent refereeing is not human peer review.</p>
+<p>Models used included Astra 6.2, Astra 6.3, Carbon and Fable 5.2, together with smaller models across the Gemini, Claude and
+Codex families. The work up to edition v40.1 took about 34,900 parallel agent-hours; the figure for v41.0 is not counted
+here.</p>
+<p>Verification: proofs in prose, about 76,000 lines of Lean 4 for algebraic and finite-state cores, interval certificates,
+and programs under <code>verification/</code>. Empirical raw data and extraction pipelines are not distributed.</p>
+<p><!--M5-->Long runs of the compiled programs in <code>verification/generators/v400_fc_bifurcation/</code>, repeated on a second machine (macOS): <code>bracket.py</code>, <code>bracket2.py</code> and <code>confirm.py</code> ran to the end and reproduce the saved output, <code>bracket2.py</code> up to the order of the lines. The repeat of <code>optimise.py</code> and of the programs after it was still running at the time of release.<!--/M5--></p>
+<p>No evaluation of v41.0 is claimed, and no independent human referee has examined any statement. Report errors and counterexamples through
+<a href="https://github.com/sebthedoc/the-price-of-being-right/issues">GitHub Issues</a>.</p>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
-      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
-    </div>
+    <p>Sebastian Sonntag, Tampere University. Edition v41.0, 24 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
   </footer>
 </body>
 </html>

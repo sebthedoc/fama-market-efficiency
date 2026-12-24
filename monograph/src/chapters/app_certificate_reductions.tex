@@ -1,0 +1,1137 @@
+\chapter{The reductions behind the interval certificates}\label{rq:ch}
+
+\noindent The programs behind Certificates~\ref{vt:st:23}, \ref{vt:st:24} and~\ref{vt:st:25} compute
+enclosures of explicit functions of a few variables. This chapter proves that these
+enclosures give the statements of the certificates. The proofs do not verify the
+programs: that a program computes what its description says is a premise of each
+certificate.
+
+\section{The reduction behind Certificates~\ref{vt:st:24} and~\ref{vt:st:25}}
+\label{rq:sec}
+
+Throughout $\sigma=\Sigma=1$, and $a,k,f,\tau,T$ are the benchmark values. Fix
+$v$ as in Assumption~\ref{vt:st:4} and write
+\[
+ l=l_v,\qquad b=\frac lv,\qquad d=\frac1v-a=a+\frac{l^2}v,\qquad
+ J_0=l-\frac{l^2}{2Tv},\qquad \mathsf B=J(v)-f=J_0-kT-f>0 .
+\]
+The two expressions for $d$ agree because $l^2=1-2av$.
+
+\subsection{Class, payoff and sanction}
+
+Let $W^\mu,W^z$ be independent two-sided Brownian motions, $\mathcal F_t$ the
+filtration of their increments up to $t$, and
+$\mu_t=\int_{-\infty}^te^{-a(t-s)}\,dW^\mu_s$.
+
+\begin{definition}\label{rq:def:class}
+The class $\mathcal X$ consists of the processes
+\[
+ x_t=\int_{-\infty}^t\varphi_1(t-s)\,dW^\mu_s
+ +\int_{-\infty}^t\varphi_2(t-s)\,dW^z_s,\qquad
+ \varphi_1,\varphi_2\in L^2(0,\infty),
+\]
+for which the increments of $dQ_t=x_t\,dt+dW^z_t$ have the law of the increments of
+a two-sided Brownian motion. Kernels in $L^2(0,\infty)$ are those whose transforms
+lie in $H^2(\mathbf C_+)$.
+\end{definition}
+
+For $x\in\mathcal X$ let $\mathcal Q_t$ be the closed linear span in $L^2$ of the
+variables $\int h\,dQ$ with $h\in L^2(-\infty,t)$. The law of $Q$ gives
+$\mathbb E(\int h\,dQ)^2=\Vert h\Vert_2^2$. The posted price is
+$p_t=l\int_{-\infty}^te^{-a(t-s)}\,dQ_s\in\mathcal Q_t$. The gain per unit of time
+over the recommended strategy is
+\[
+ G_x=\mathbb E\Bigl[x_t(\mu_t-p_t)-\frac{x_t^2}{2T}\Bigr]-J_0 .
+\]
+It does not depend on $t$. The recommended strategy is
+$x^0_t=b(\mu_t-p_t)$ with $p$ its own price.
+
+The audit date is $S=0$, which is no restriction by stationarity, and the mark is
+$Y=\mu_0+\tau\zeta$ with $\zeta$ standard normal and independent of $(W^\mu,W^z)$. For $\alpha,\kappa\in\mathbb R$ and
+$(c_+,c_-)\ne(0,0)$ put
+\begin{align*}
+ \beta^2&=\frac{c_+^2}{2a}+\frac{c_-^2}{2d},\qquad
+ X=\frac1\beta\Bigl(c_+\int_{-\infty}^0e^{as}\,dQ_s
+ +c_-\int_0^\infty e^{-ds}\,dQ_s\Bigr),\\
+ y&=Y-l\int_{-\infty}^0e^{as}\,dQ_s-l\int_0^\infty e^{-ds}\,dQ_s,\qquad
+ s^2=\tau^2+v-\frac{l^2}{2d},\\
+ \mathsf S&=\frac{\alpha(y^2-s^2)}{2s^4}+\frac{\beta yX}{s^2} .
+\end{align*}
+The sanction takes $z>0$ per unit of time on the event
+$R=\{\mathsf S>\kappa\}$. The net gain is
+$D_x=G_x-z\bigl(\mathbb P_x(R)-\mathbb P_{x^0}(R)\bigr)$.
+
+\subsection{Orthogonality and the two parameters}
+
+\begin{lemma}\label{rq:lem:orth}
+Let $x\in\mathcal X$. Then $x_t\perp\mathcal Q_t$ for every $t$, and
+$G_x=\mathbb E[x_t\mu_t]-\mathbb E x_t^2/(2T)-J_0$.
+\end{lemma}
+
+\begin{proof}
+Let $h\in L^2$ vanish outside a bounded interval that ends at $t$ and put
+$\xi=\int h\,dQ$. For $\epsilon>0$ the increment $Q_{t+\epsilon}-Q_t$ is orthogonal
+to $\xi$. Since $\xi$ is $\mathcal F_t$-measurable,
+$\mathbb E[(W^z_{t+\epsilon}-W^z_t)\xi]=0$. Hence
+$\int_t^{t+\epsilon}\mathbb E[x_u\xi]\,du=0$. The process $x$ is continuous in $L^2$,
+because translation is continuous in $L^2(0,\infty)$. Dividing by $\epsilon$ and
+letting $\epsilon\downarrow0$ gives $\mathbb E[x_t\xi]=0$. Such $\xi$ are dense in
+$\mathcal Q_t$. The price $p_t$ belongs to $\mathcal Q_t$, which gives the formula
+for $G_x$.
+\end{proof}
+
+Put
+\[
+ L=\mathbb E[x_t\mu_t],\qquad I(r)=\mathbb E[\mu_0x_r]\ (r>0),\qquad
+ I=\int_0^\infty e^{-dr}I(r)\,dr .
+\]
+
+\begin{lemma}\label{rq:lem:kernel}
+For $x\in\mathcal X$ and $h\in L^2(\mathbb R)$,
+$\mathbb E[\mu_0\int h\,dQ]=\int h(s)k_x(s)\,ds$ with
+$k_x(-r)=Le^{-ar}$ and $k_x(r)=I(r)$ for $r>0$. Moreover
+$\Vert k_x\Vert_2^2\le1/(2a)$.
+\end{lemma}
+
+\begin{proof}
+The process $\mu$ is independent of $W^z$, so for bounded $h$ of bounded support the
+left side is $\int h(s)\mathbb E[\mu_0x_s]\,ds$. For $s=-r<0$,
+$\mu_0=e^{-ar}\mu_{-r}+\int_{-r}^0e^{as'}\,dW^\mu_{s'}$, and the last integral is
+independent of $\mathcal F_{-r}$. This gives $\mathbb E[\mu_0x_{-r}]=Le^{-ar}$. The
+left side is at most $(2a)^{-1/2}\Vert h\Vert_2$ in absolute value, so
+$k_x\in L^2$ with the stated norm, and the identity extends to all $h\in L^2$.
+\end{proof}
+
+For $x^0$ the process $m_t=p_t$ is the stationary filter of
+Lemma~\ref{vt:st:8}, and $x^0_t=b(\mu_t-m_t)$. With $e=\mu-m$ one has
+$de=-(a+lb)e\,dt+dW^\mu-l\,dW^z$ and $a+lb=d>0$. So $e$ is the stationary solution,
+$\operatorname{Var}e_t=(1+l^2)/(2d)=v$, because $2dv=2-2av=1+l^2$, and
+$\mathbb E[e_t\,dQ_s]=e^{-d(t-s)}(bv-l)\,ds=0$ for $s<t$. Hence the increments of $Q$
+are those of a Brownian motion, $x^0\in\mathcal X$, $L=bv=l$, and
+$I(r)=b\,\mathbb E[\mu_0e_r]=bve^{-dr}=le^{-dr}$ and $I=I_0:=l/(2d)$.
+
+\begin{lemma}\label{rq:lem:law}
+For $x\in\mathcal X$ the pair $(X,y)$ is centred Gaussian with
+$\operatorname{Var}X=1$ and
+\begin{gather*}
+ C:=\operatorname{Cov}(X,y)=\frac1\beta\Bigl(\frac{c_+}{2a}(L-l)+c_-(I-I_0)\Bigr),\\
+ V:=\operatorname{Var}y=s^2-\frac la(L-l)-2l(I-I_0),\qquad V-C^2\ge\tau^2 .
+\end{gather*}
+So $\mathbb P_x(R)$ depends on $x$ only through $(L,I)$.
+\end{lemma}
+
+\begin{proof}
+The two parts of $X$ have disjoint supports, so $\operatorname{Var}X=1$ by the
+isometry, without a cross term. Let $k_0=k_{x^0}$, that is, $le^{-ar}$ at $-r$ and
+$le^{-dr}$ at $r$. Then $y=\mu_0+\tau\zeta-\int k_0\,dQ$. By
+Lemma~\ref{rq:lem:kernel}, $\operatorname{Cov}(X,y)=\langle\beta^{-1}k^*,k_x-k_0\rangle$
+with $k^*$ the unnormalised kernel of $X$. This is the formula for $C$. Also
+$V=\tau^2+1/(2a)-2\langle k_0,k_x\rangle+\Vert k_0\Vert^2$. Here
+$\langle k_0,k_x\rangle=lL/(2a)+lI$ and
+$\Vert k_0\Vert^2=l^2/(2a)+l^2/(2d)=lL_0/(2a)+lI_0$ with $L_0=l$. At $x=x^0$ this
+gives $\tau^2+(1-l^2)/(2a)-l^2/(2d)=s^2$, since $1-l^2=2av$. The variable $\zeta$ is
+independent of $Q$ and $\mu$, so the conditional variance of $y$ given $X$ is at least
+$\tau^2$.
+\end{proof}
+
+\subsection{The best payoff at given \texorpdfstring{$(L,I)$}{(L,I)}}
+
+Put $\bar\mu_t=\int_0^\infty e^{-dr}\mu_{t-r}\,dr$, $Z=(\mu,\bar\mu)^\top$ and
+$g=(L,I)^\top$. Then
+\[
+ dZ=FZ\,dt+e_1\,dW^\mu,\qquad F=\begin{pmatrix}-a&0\\1&-d\end{pmatrix},\qquad
+ \mathbb E[Z_tx_t]=g .
+\]
+Let $\hat Z_t$ be the orthogonal projection of $Z_t$ on $\mathcal Q_t$ and
+$P=\operatorname{Var}(Z_t-\hat Z_t)$.
+
+\begin{lemma}\label{rq:lem:P}
+$P=P(L,I)$ is the unique solution of $FP+PF^\top+e_1e_1^\top-gg^\top=0$:
+\[
+ P_{11}=\frac{1-L^2}{2a},\qquad P_{12}=\frac{P_{11}-LI}{a+d},\qquad
+ P_{22}=\frac{2P_{12}-I^2}{2d}.
+\]
+For every $x\in\mathcal X$ the matrix $P$ is positive definite.
+\end{lemma}
+
+\begin{proof}
+For $s<t$ we have $Z_t=e^{F(t-s)}Z_s+\int_s^te^{F(t-u)}e_1\,dW^\mu_u$, so
+$\mathbb E[Z_tx_s]=e^{F(t-s)}g$, and as in Lemma~\ref{rq:lem:kernel}
+$\hat Z_t=\int_{-\infty}^te^{F(t-s)}g\,dQ_s$. Hence
+\[
+ P=\int_0^\infty e^{Fr}(e_1e_1^\top-gg^\top)e^{F^\top r}\,dr .
+\]
+Since $F$ is stable, this is the unique solution of the equation. Its entries
+$(1,1)$, $(1,2)$, $(2,2)$ read $-2aP_{11}+1-L^2=0$,
+$-(a+d)P_{12}+P_{11}-LI=0$ and $2P_{12}-2dP_{22}-I^2=0$.
+
+Suppose $Pw=0$ with $w\ne0$. Then $w^\top(Z_t-\hat Z_t)=0$. By
+Lemma~\ref{rq:lem:orth}, $w^\top g=\mathbb E[x_tw^\top(Z_t-\hat Z_t)]=0$. Multiplying
+the equation by $w^\top$ and $w$ gives $w_1^2=(w^\top g)^2=0$. So $w$ is a multiple
+of $e_2$, $I=0$ and $P_{12}=P_{22}=0$. The entry $(1,2)$ gives $P_{11}=0$. Then
+$\mu_t=\hat\mu_t\in\mathcal Q_t$, so $L=\mathbb E[x_t\mu_t]=0$, and
+$P_{11}=1/(2a)\ne0$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{rq:prop:G}
+Let $\mathcal A=\{(L,I):P(L,I)\text{ is positive definite}\}$ and
+\[
+ E(L,I)=g^\top P^{-1}g=\frac{2aL^2}{1-L^2}
+ +\frac{(P_{11}I-P_{12}L)^2}{P_{11}\det P},\qquad
+ G(L,I)=L-\frac{E(L,I)}{2T}-J_0 .
+\]
+The set of values of $(L,I)$ on $\mathcal X$ is exactly $\mathcal A$. For every
+$x\in\mathcal X$, $G_x\le G(L,I)$. For each point of $\mathcal A$ there is exactly
+one $x\in\mathcal X$ with equality, namely the solution of
+$x_t=c^\top(Z_t-\hat Z_t)$ with $c=P^{-1}g$.
+\end{proposition}
+
+\begin{proof}
+Let $\epsilon_t=Z_t-\hat Z_t$. By Lemma~\ref{rq:lem:orth},
+$\mathbb E[x_t\epsilon_t]=\mathbb E[x_tZ_t]=g$. Therefore
+\[
+ 0\le\mathbb E\bigl(x_t-c^\top\epsilon_t\bigr)^2
+ =\mathbb Ex_t^2-g^\top P^{-1}g .
+\]
+This is the inequality, with equality only if $x_t=c^\top\epsilon_t$. The second form
+of $E$ is the Schur complement formula, with $L^2/P_{11}=2aL^2/(1-L^2)$.
+
+\emph{Existence.} Let $(L,I)\in\mathcal A$, $c=P^{-1}g$ and
+$A=F-gc^\top$. Since $Pc=g$, the equation for $P$ gives
+\[
+ AP+PA^\top=-(e_1e_1^\top+gg^\top).
+\]
+If $A^\top w=\lambda w$ with $w\in\mathbb C^2\setminus\{0\}$, then
+$2\operatorname{Re}\lambda\,w^*Pw=-|e_1^\top w|^2-|g^\top w|^2\le0$. If the right
+side were zero, then $F^\top w=A^\top w+c\,g^\top w=\lambda w$ and $w_1=0$. But
+$F^\top e_2=(1,-d)^\top$ is not a multiple of $e_2$. So $A$ is stable. Define the
+stationary process $\epsilon_t=\int_{-\infty}^te^{A(t-s)}(e_1\,dW^\mu_s-g\,dW^z_s)$,
+$x=c^\top\epsilon$ and $dQ=x\,dt+dW^z$. Its variance is $P$. For $s<t$ the
+covariance of $\epsilon_t$ with $dQ_s$ is
+$e^{A(t-s)}(Pc-g)\,ds=0$, so $x_t$ is orthogonal to the past increments of $Q$ and
+\[
+ \mathbb E\Bigl(\int h\,dQ\Bigr)^2=\Vert h\Vert_2^2
+ +2\int h(t)\,\mathbb E\Bigl[x_t\int_{-\infty}^th\,dQ\Bigr]dt=\Vert h\Vert_2^2
+\]
+for bounded $h$ of bounded support. So $x\in\mathcal X$. The process $Z-\epsilon$
+solves $d(Z-\epsilon)=F(Z-\epsilon)\,dt+g\,dQ$ and is stationary, hence it equals
+$\int_{-\infty}^te^{F(t-s)}g\,dQ_s\in\mathcal Q_t$, while
+$\epsilon_t\perp\mathcal Q_t$. So $\epsilon=Z-\hat Z$ and
+$\mathbb E[x_tZ_t]=Pc=g$.
+
+\emph{Uniqueness.} If $x=c^\top(Z-\hat Z)$ with
+$\hat Z_t=\int_{-\infty}^te^{F(t-s)}g\,dQ_s$, then $Z-\hat Z$ is a stationary solution
+of $d\epsilon=A\epsilon\,dt+e_1\,dW^\mu-g\,dW^z$, and $A$ is stable, so it is the
+process above. That every value of $(L,I)$ lies in $\mathcal A$ is
+Lemma~\ref{rq:lem:P}.
+\end{proof}
+
+At $(l,I_0)$ the matrix $P$ belongs to $x^0=b\,e_1^\top(Z-\hat Z)$, so
+$c=(b,0)^\top$, $E=l^2/v$ and $G(l,I_0)=0$.
+
+\subsection{The region of the search}
+
+Put $\vartheta=kT+f=J_0-\mathsf B$ and
+$\phi(L)=L-aL^2/(T(1-L^2))-\vartheta$ on $(-1,1)$.
+
+\begin{lemma}\label{rq:lem:range}
+The function $\phi$ is strictly concave with $\phi(l)=\mathsf B>0$, $\phi(0)<0$ and
+$\phi(1-)=-\infty$. It has exactly two zeros $L_-<l<L_+$, both in $(0,1)$. If
+$x\in\mathcal X$ and $G_x+\mathsf B\ge0$, then $L\in[L_-,L_+]$, and $I$ lies between
+the two roots of $\det P(L,\cdot)$, which is
+\[
+ c_2I^2+c_1I+c_0,\quad
+ c_2=-\frac{P_{11}}{2d}-\frac{L^2}{(a+d)^2},\quad
+ c_1=\frac{2LP_{11}}{(a+d)^2}-\frac{LP_{11}}{d(a+d)},\quad
+ c_0=\frac{P_{11}^2}{d(a+d)}-\frac{P_{11}^2}{(a+d)^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+$L^2/(1-L^2)=(1-L^2)^{-1}-1$ is strictly convex on $(-1,1)$. At $L=l$,
+$2al^2/(1-l^2)=l^2/v$, so $\phi(l)=J_0-\vartheta=\mathsf B$. The remaining claims on
+$\phi$ follow. By Proposition~\ref{rq:prop:G}, $P_{11}>0$, so $|L|<1$, and
+$G_x+\mathsf B\le\phi(L)$. Finally $\det P>0$ and $c_2<0$.
+\end{proof}
+
+\subsection{The probability of the sanction}
+
+\begin{lemma}\label{rq:lem:prob}
+Let $(X,y)$ be centred Gaussian with $\operatorname{Var}X=1$,
+$\operatorname{Cov}(X,y)=C$, $\operatorname{Var}y=V$ and $V>C^2$, let $\beta>0$ and
+$\varrho:=2\kappa+\alpha/s^2>0$. Put
+\[
+ t=\frac{2\beta C}{s^2}+\frac{\alpha V}{s^4},\qquad
+ \Delta=\frac{\beta^2(V-C^2)}{s^4},\qquad
+ q_{1}=\frac{\sqrt{t^2+4\Delta}+t}2,\qquad q_2=\frac{\sqrt{t^2+4\Delta}-t}2 .
+\]
+Then $q_1,q_2>0$ and $\mathbb P(R)=p(q_1,q_2,\varrho)$ with
+\begin{align*}
+ p(q_1,q_2,\varrho)
+ &=\frac2\pi\int_0^{\arctan\sqrt{q_1/q_2}}e^{-\varrho/(2\omega(\theta))}\,d\theta,
+ \qquad \omega(\theta)=q_1\cos^2\theta-q_2\sin^2\theta,\\
+ &=\frac{\sqrt{q_1}}\pi\int_{-\infty}^\infty
+ \frac{e^{-\varrho(1+u^2)/(2q_1)}}{(1+u^2)\sqrt{q_1+q_2(1+u^2)}}\,du .
+\end{align*}
+Also
+\[
+ \mathbb E(\mathsf S-\kappa)^+=e(q_1,q_2,\varrho):=\frac2\pi
+ \int_0^{\arctan\sqrt{q_1/q_2}}\omega\,e^{-\varrho/(2\omega)}\,d\theta .
+\]
+Both $p$ and $e$ are smooth on $(0,\infty)^3$, strictly increasing in $q_1$ and
+strictly decreasing in $q_2$ and $\varrho$.
+\end{lemma}
+
+\begin{proof}
+The event is $\{2\beta yX/s^2+\alpha y^2/s^4>\varrho\}$. The product of the
+matrix of this form with the covariance matrix has trace $t$ and determinant
+$-\Delta<0$, so its eigenvalues are $q_1$ and $-q_2$, and the form has the law of
+$q_1N_1^2-q_2N_2^2$ with independent standard normal $N_1,N_2$. In polar coordinates
+this is $\varpi\,\omega(\theta)$ with $\theta$ uniform on $[0,2\pi)$ and $\varpi$
+independent of $\theta$ and exponential with mean $2$. For $\omega>0$,
+$\mathbb P(\varpi\omega>\varrho)=e^{-\varrho/(2\omega)}$ and
+$\tfrac12\mathbb E(\varpi\omega-\varrho)^+=\omega e^{-\varrho/(2\omega)}$. The four
+quadrants contribute equally, and $\mathsf S-\kappa$ is half of the form minus
+$\varrho$. The second form of $p$ is the substitution
+$\tan\theta=u\sqrt{q_1/(q_1+q_2(1+u^2))}$, for which $\omega=q_1/(1+u^2)$ and
+$d\theta=\sqrt{q_1}\,(1+u^2)^{-1}(q_1+q_2(1+u^2))^{-1/2}du$. The functions
+$e^{-\varrho/(2\omega)}$ and $\omega e^{-\varrho/(2\omega)}$, extended by $0$ to
+$\omega\le0$, are smooth and nondecreasing in $\omega$, strictly increasing for
+$\omega>0$. This gives the rest.
+\end{proof}
+
+Write $\mathsf p(L,I)$ for $p(q_1,q_2,\varrho)$ with $C,V$ from
+Lemma~\ref{rq:lem:law}, $p_0=\mathsf p(l,I_0)$, and
+\[
+ D(L,I)=G(L,I)-z\bigl(\mathsf p(L,I)-p_0\bigr),\qquad (L,I)\in\mathcal A .
+\]
+
+\begin{corollary}\label{rq:cor:red}
+$D_x\le D(L,I)$ for $x\in\mathcal X$, and $\sup_{\mathcal X}D_x=\sup_{\mathcal A}D$.
+\end{corollary}
+
+\subsection{The calibrated sanction}
+
+Put
+\[
+ G_L=1-\frac l{2aTv^2},\quad c_+=\frac1{G_L},\quad
+ A_0=\frac1{2aG_L^2},\quad K=\frac d{2l^2},\quad \alpha_0=-\frac l{aG_L},\quad
+ c_-(\alpha)=-\frac dl(\alpha-\alpha_0).
+\]
+Then $\beta^2=c_+^2/(2a)+c_-^2/(2d)=A_0+K(\alpha-\alpha_0)^2$. Let
+$p_0(\alpha,\kappa)$ and $e_0(\alpha,\kappa)$ be the functions of
+Lemma~\ref{rq:lem:prob} at $C=0$, $V=s^2$ with this $\beta(\alpha)$.
+
+\begin{proposition}\label{rq:prop:tangent}
+Here $G_L=-(l/a)J'(v)<0$ by Lemma~\ref{vt:st:3} and Assumption~\ref{vt:st:4}. Let
+$(\alpha,\kappa)$ solve
+\begin{equation}\label{rq:eq:saddle}
+ (1-\kappa\mathsf B)p_0-\mathsf Be_0=0,\qquad \partial_\alpha e_0=0,
+\end{equation}
+and let $z=\mathsf B/p_0$. Then $D(l,I_0)=0$ and $\nabla D(l,I_0)=0$.
+\end{proposition}
+
+\begin{proof}
+The first claim is $G(l,I_0)=0$.
+
+\emph{Gradient of $G$.} For $E=g^\top P^{-1}g$ and $c=P^{-1}g$ one has
+$\partial_iE=2c_i-c^\top(\partial_iP)c$. At $(l,I_0)$, $c=(b,0)^\top$,
+$\partial_LP_{11}=-l/a$ and $\partial_IP_{11}=0$. So $\partial_IG=0$ and
+\[
+ \partial_LG=1-\frac1{2T}\Bigl(2b+\frac{lb^2}a\Bigr)
+ =1-\frac{l}{Tv}\cdot\frac{2av+l^2}{2av}=1-\frac l{2aTv^2}=G_L .
+\]
+
+\emph{Gradient of $\mathsf p$.} Let $\mathbb E_0$ refer to $(X,y)$ with $C=0$,
+$V=s^2$, and put $u_1=\mathbb E_0[1_R\,yX]/s^2$,
+$u_2=\mathbb E_0[1_R(y^2-s^2)]/(2s^4)$. Differentiating the Gaussian density in $C$
+and $V$ gives $\partial_C\mathsf p=u_1$ and $\partial_V\mathsf p=u_2$ at $(0,s^2)$.
+Differentiation under the integral is justified because near $(0,s^2)$ the
+derivatives of the density are dominated by an integrable function.
+Since $\mathsf S=\beta yX/s^2+\alpha(y^2-s^2)/(2s^4)$ and
+$e_0+\kappa p_0=\mathbb E_0[1_R\mathsf S]$, the first equation in
+\eqref{rq:eq:saddle} is $z(\beta u_1+\alpha u_2)=1$. Because $(\cdot-\kappa)^+$ is
+Lipschitz and $\mathsf S=\kappa$ is a null set, the second equation is
+$\beta'u_1+u_2=0$ with $\beta'=d\beta/d\alpha$. Put
+$\psi=\beta\beta'=K(\alpha-\alpha_0)$. Then $z u_1(\beta-\alpha\beta')=1$, and for a
+direction with derivatives $C_i,V_i$,
+\[
+ z\,\partial_i\mathsf p=zu_1(C_i-\beta'V_i)
+ =\frac{\beta C_i-\psi V_i}{\beta^2-\alpha\psi}.
+\]
+For $i=I$: $\beta C_I=c_-$ and $V_I=-2l$, and
+$c_-+2l\psi=(\alpha-\alpha_0)(-d/l+2lK)=0$. For $i=L$: $\beta C_L=c_+/(2a)$ and
+$V_L=-l/a$. The numerator is
+$\frac1{2aG_L}+\frac{lK}a(\alpha-\alpha_0)$. The denominator is
+$A_0-K\alpha_0(\alpha-\alpha_0)
+=\frac1{2aG_L^2}+\frac{lK}{aG_L}(\alpha-\alpha_0)$. The quotient is $G_L$.
+\end{proof}
+
+The system \eqref{rq:eq:saddle} has at most one solution, so the sanction calibrated
+by it is well defined once a program has enclosed a solution. To see this, note that
+$\mathbb E_0(\beta yX/s^2+\alpha(y^2-s^2)/(2s^4)-\kappa)^+$ is convex in
+$(\beta,\alpha,\kappa)$ and even in $\beta$, hence nondecreasing in $\beta\ge0$, and
+that $\beta(\alpha)$ is convex. So $e_0$, defined by this expectation for all
+$(\alpha,\kappa)$, is convex. It is strictly convex, because its second derivative along
+a line is positive except perhaps at one point. At a solution
+$1-\kappa\mathsf B>0$. Put $\lambda=e_0/(1-\kappa\mathsf B)$ there. The two equations say
+that the convex function $e_0-\lambda(1-\kappa\mathsf B)$ has gradient zero at the
+solution, where its value is zero. Hence $e_0\ge\lambda(1-\kappa\mathsf B)$ everywhere.
+Two solutions therefore have the same $\lambda$, and by strict convexity they coincide.
+The argument holds unchanged for the window in Proposition~\ref{rq:prop:tangentH}.
+
+The programs write the same constants with $\ell_0=d/(aG_L)$:
+$c_+=a\ell_0/d$, $A_0=a\ell_0^2/(2d^2)$, $\alpha_0=-l\ell_0/d$ and
+$c_-=-2d(\alpha/(2l)+\ell_0/(2d))$.
+
+\subsection{The criterion}
+
+\begin{theorem}\label{rq:thm:criterion}
+Let $v$ satisfy Assumption~\ref{vt:st:4}, let $(\alpha,\kappa)$ solve
+\eqref{rq:eq:saddle} with $\varrho>0$, and $z=\mathsf B/p_0$. Let $\mathcal B$ be a
+rectangle with $(l,I_0)\in\mathcal B\subset\mathcal A$ on which the Hessian matrix of
+$D$ is negative definite. Let finitely many cells cover
+\[
+ \{(L,I):L_-\le L\le L_+,\ I_-\le I\le I_+\}\setminus\mathcal B,
+\]
+where $[I_-,I_+]$ contains the roots of Lemma~\ref{rq:lem:range} for all
+$L\in[L_-,L_+]$, and let each cell $N$ satisfy at least one of
+\begin{enumerate}
+\item $N\cap\mathcal A=\varnothing$, or no point of $N$ satisfies $V>C^2$, $V>0$;
+\item $G+\mathsf B<0$ on $N\cap\mathcal A$;
+\item $D<0$ on $N\cap\mathcal A$.
+\end{enumerate}
+Then $D_x<0$ for every $x\in\mathcal X$ with $x\ne x^0$, and $D_{x^0}=0$.
+\end{theorem}
+
+\begin{proof}
+Let $x\in\mathcal X$ have parameters $(L,I)\in\mathcal A$. If $G(L,I)+\mathsf B<0$,
+then, because $zp_0=\mathsf B$,
+$D_x\le G(L,I)+\mathsf B-z\mathsf p(L,I)<0$. This covers the points outside the
+rectangle of the search by Lemma~\ref{rq:lem:range}, and cells of type 2. Cells of
+type 1 contain no parameters of a member, by Lemmas~\ref{rq:lem:P}
+and~\ref{rq:lem:law}. On cells of type 3, $D_x\le D(L,I)<0$. On the convex set
+$\mathcal B$ the function $D$ is strictly concave, and its value and gradient vanish
+at $(l,I_0)$ by Proposition~\ref{rq:prop:tangent}. So $D<0$ on
+$\mathcal B\setminus\{(l,I_0)\}$. If $(L,I)=(l,I_0)$, then $D_x=G_x\le0$, with
+equality only for the unique maximiser of Proposition~\ref{rq:prop:G}, which is
+$x^0$.
+\end{proof}
+
+\begin{remark}\label{rq:rem:25}
+For Certificate~\ref{vt:st:25} the program verifies the hypotheses of
+Theorem~\ref{rq:thm:criterion} for all $v$ in a tile at once. An interval Newton
+operator of Krawczyk type encloses, for each $v$ in the tile, a solution of
+\eqref{rq:eq:saddle}. The rectangle $\mathcal B$ is one fixed rectangle that contains
+$(l_v,I_0(v))$ for every $v$ in the tile. The cells are bounded with intervals that
+contain the values for all $v$ in the tile. For cells of type 2 the program compares
+an upper bound of $G$ with the upper end of its interval for $-\mathsf B$. For two
+unrelated intervals this would not be enough. Here
+$G+\mathsf B=L-E/(2T)-\vartheta$, and both upper ends contain the same term, minus the
+lower end of the interval for $J_0$. The test is therefore
+$\sup(L-E/(2T))<\vartheta^+$, where $\vartheta^+$ is the upper end of the interval for
+$\vartheta=kT+f$, which does not depend on $v$. It gives assumption (2) of
+Theorem~\ref{rq:thm:criterion} up to the width of that interval and the rounding,
+together of relative size about $10^{-48}$. If the outputs of the program are correct
+on the $800$ tiles, then for every $v\in[9/50,11/50]$ no member of $\mathcal X$ other
+than the recommended strategy has a nonnegative net gain against the sanction
+calibrated at $v$. The stored number bounds $D$ on the cells of type 3 only. What
+remains conditional is the output of the program: its recorded run, and the correct
+rounding of the interval arithmetic.
+\end{remark}
+
+\subsection{A sanction that sees a window of order flow}\label{rq:sec:window}
+
+Now $v=0.20$. Let $H>0$ and $x_H=H/2$, and let the sanction use only the order flow at
+distance less than $x_H$ from the audit date. Put $E_1=e^{-aH}$, $E_2=e^{-dH}$ and, with
+constants $c_+,c_-$ to be fixed,
+\begin{align*}
+ \beta^2&=\frac{c_+^2(1-E_1)}{2a}+\frac{c_-^2(1-E_2)}{2d},\qquad
+ X=\frac1\beta\Bigl(c_+\int_{-x_H}^0e^{as}\,dQ_s
+ +c_-\int_0^{x_H}e^{-ds}\,dQ_s\Bigr),\\
+ y&=Y-l\int_{-x_H}^0e^{as}\,dQ_s-l\int_0^{x_H}e^{-ds}\,dQ_s,\qquad
+ s_H^2=s^2+\frac{l^2E_1}{2a}+\frac{l^2E_2}{2d}.
+\end{align*}
+The score $\mathsf S$, the event $R$ and the net gain $D_{H,x}$ are defined as before
+with these $X,y,\beta$ and with $s_H$ in place of $s$. This $D_{H,x}$ is the net gain
+$\Delta_H$ of Certificate~\ref{vt:st:24}, but with the constants of
+Proposition~\ref{rq:prop:tangentH}, which are calibrated for the window. The
+stationary constants with kernels cut at $x_H$ are a different sanction, and nothing is
+proved here about it. The case $H=\infty$, that is $E_1=E_2=0$, is
+the stationary one. The payoff part $G_x$ does not depend on $H$. For
+$x\in\mathcal X$ put
+\[
+ I'=\int_0^{x_H}e^{-dr}I(r)\,dr+\frac{lE_2}{2d},\qquad\text{so that}\qquad
+ I'-I_0=\int_0^{x_H}e^{-dr}\bigl(I(r)-le^{-dr}\bigr)\,dr .
+\]
+
+\begin{lemma}\label{rq:lem:lawH}
+$(X,y)$ is centred Gaussian with $\operatorname{Var}X=1$,
+\begin{gather*}
+ C=\frac1\beta\Bigl(\frac{c_+(1-E_1)}{2a}(L-l)+c_-(I'-I_0)\Bigr),\\
+ V=s_H^2-\frac{l(1-E_1)}a(L-l)-2l(I'-I_0),\qquad V-C^2\ge\tau^2 .
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+This is the proof of Lemma~\ref{rq:lem:law} with the kernels restricted to
+$[-x_H,x_H]$. The part of $k_0$ outside the window is orthogonal to the kernel of $X$,
+so it contributes nothing to $C$. At $x=x^0$ the variance of $y$ is
+$\tau^2+1/(2a)-l^2(1-E_1)/(2a)-l^2(1-E_2)/(2d)=s_H^2$.
+\end{proof}
+
+\begin{proposition}\label{rq:prop:tangentH}
+Put
+\begin{gather*}
+ A_H=\frac{1-E_1}{2aG_L^2},\quad K_H=\frac{d}{2l^2(1-E_2)},\quad
+ \alpha_H=-\frac{l(1-E_1)}{aG_L},\\
+ c_+=\frac1{G_L},\quad c_-=-2lK_H(\alpha-\alpha_H).
+\end{gather*}
+Then $\beta^2=A_H+K_H(\alpha-\alpha_H)^2$. Let $(\alpha,\kappa)$ solve
+\eqref{rq:eq:saddle} with this $\beta(\alpha)$ and with $s_H$ for $s$, and let
+$z=\mathsf B/p_0$. From here on $\mathsf p(L,I)$ is computed with $s_H$ and with
+$C,V$ from Lemma~\ref{rq:lem:lawH} at $I'=I$, at the points where $V>C^2$. Let
+$D_H=G-z(\mathsf p-p_0)$ at the points of $\mathcal A$ where $V>C^2$. Then $D_H$ and its gradient vanish at
+$(l,I_0)$.
+\end{proposition}
+
+\begin{proof}
+$c_+^2(1-E_1)/(2a)=A_H$ and
+$c_-^2(1-E_2)/(2d)=4l^2K_H^2(\alpha-\alpha_H)^2/(4l^2K_H)$, which gives $\beta^2$. As
+in Proposition~\ref{rq:prop:tangent},
+$z\,\partial_i\mathsf p=(\beta C_i-\psi V_i)/(\beta^2-\alpha\psi)$ with
+$\psi=K_H(\alpha-\alpha_H)$. For $i=I$ the numerator is $c_-+2l\psi=0$. For $i=L$ it is
+\[
+ (1-E_1)\Bigl(\frac{1}{2aG_L}+\frac{l\psi}a\Bigr),
+\]
+and the denominator is $A_H-\alpha_H\psi
+=\frac{1-E_1}{G_L}\bigl(\frac1{2aG_L}+\frac{l\psi}a\bigr)$. The quotient is $G_L$.
+\end{proof}
+
+\begin{lemma}\label{rq:lem:eta}
+Let $x\in\mathcal X$ and $\eta=I'-I$. Then
+\[
+ |\eta|\le\eta_H:=\frac{e^{-dx_H}}{\sqrt{2d}}
+ \Bigl(\frac1{\sqrt{2a}}+\frac l{\sqrt{2d}}\Bigr).
+\]
+Let $e=\mu-\hat\mu$ and $\chi_t=x_t-(L/P_{11})e_t$. Then
+$\mathbb E x_t^2=L^2/P_{11}+\Vert\chi\Vert^2$ with
+$\Vert\chi\Vert^2=\mathbb E\chi_t^2$. If in addition $|L-l|\le r$ with
+$l+r<1$, then $|\eta|\le\epsilon_H(\Vert\chi\Vert+|L-l|)$ with
+\[
+ \epsilon_H=e^{-dx_H}\Bigl(\frac2{d\sqrt{2a}}+\frac1d
+ +l\Lambda\Bigl(\frac{x_H}d+\frac1{d^2}\Bigr)\Bigr),\qquad
+ \Lambda=\frac{4a(l+r)}{(1-(l+r)^2)^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+$\eta=-\int_{x_H}^\infty e^{-dr}(I(r)-le^{-dr})\,dr$. The first bound is the
+Cauchy--Schwarz inequality with $\Vert I\Vert_2\le(2a)^{-1/2}$
+(Lemma~\ref{rq:lem:kernel}) and $\Vert le^{-d\cdot}\Vert_2=l/\sqrt{2d}$.
+
+By Lemma~\ref{rq:lem:orth}, $\mathbb E[x_te_t]=L$, and $\mathbb Ee_t^2=P_{11}$. This
+gives $\chi_t\perp e_t$ and the formula for $\mathbb Ex_t^2$. Put $b'=L/P_{11}$ and
+$d'=a+Lb'$. From $\hat\mu_t=\int_{-\infty}^tLe^{-a(t-s)}\,dQ_s$ we get
+\[
+ de=-d'e\,dt-L\chi\,dt+dW^\mu-L\,dW^z .
+\]
+With $m(r)=\mathbb E[\mu_0\chi_r]$, and because the increments of $W^\mu,W^z$ after
+time $0$ are independent of $\mu_0$,
+\[
+ I(r)=\mathbb E[\mu_0(b'e_r+\chi_r)]
+ =Le^{-d'r}+m(r)-b'L\int_0^re^{-d'(r-u)}m(u)\,du .
+\]
+Here $|m|\le(2a)^{-1/2}\Vert\chi\Vert$ and $0\le b'L/d'<1$, so
+$|I(r)-Le^{-d'r}|\le2(2a)^{-1/2}\Vert\chi\Vert$. The number
+$d'=a(1+L^2)/(1-L^2)$ equals $d$ at $L=l$, and its derivative
+$4aL/(1-L^2)^2$ is at most $\Lambda$ in absolute value for $|L-l|\le r$. Therefore
+$|Le^{-d'r}-le^{-dr}|\le(1+l\Lambda r)|L-l|$. Integrating against $e^{-dr}$ over
+$(x_H,\infty)$ gives the claim.
+\end{proof}
+
+\begin{theorem}\label{rq:thm:window}
+Let $H_0>0$, $r_0>0$, and let $\mathcal B$ and $\mathcal B^+$ be the closed rectangles
+with centre $(l,I_0)$ and half-widths $r_0$ and $r_0^+>r_0+\eta_{H_0}$ in both
+coordinates, with $\mathcal B^+\subset\mathcal A$. For every $H\in[H_0,\infty]$ let
+$(\alpha,\kappa)$ solve the equations of Proposition~\ref{rq:prop:tangentH}, with
+$2\kappa+\alpha/s_H^2>0$. Suppose that for every such $H$:
+\begin{enumerate}
+\item $V>C^2$ on $\mathcal B^+$ for the $C,V$ of Lemma~\ref{rq:lem:lawH} at $I'=I$,
+ and the largest eigenvalue of the Hessian matrix of $D_H$ on $\mathcal B^+$ is less
+ than $-\lambda<0$;
+\item finitely many cells cover the rectangle of the search without the interior of
+ $\mathcal B$. Each cell $N$ satisfies one of: $N\cap\mathcal A=\varnothing$; no pair
+ $(L,I)\in N$, $|\eta|\le\eta_{H_0}$ gives $V>C^2$, $V>0$ at $I'=I+\eta$;
+ $G+\mathsf B<0$ on $N\cap\mathcal A$; or
+ \[
+ G(L,I)-z\bigl(\mathsf p(L,I+\eta)-p_0\bigr)<0\qquad
+ \text{for }(L,I)\in N\cap\mathcal A,\ |\eta|\le\eta_{H_0}
+ \text{ with }V>C^2\text{ at }I'=I+\eta;
+ \]
+\item with $K_G$ a bound for the norm of the Hessian matrix of $G$ on $\mathcal B^+$,
+ $Q=(P_{11}I-P_{12}L)^2/(2TP_{11}\det P)$, $Q\le K_Q(|L-l|^2+|I-I_0|^2)$ on
+ $\mathcal B^+$, $\theta=\lambda/(16K_Q)\le1$ and $\epsilon=\epsilon_{H_0}$ with $r=r_0^+$,
+ \begin{gather*}
+ -\frac\lambda2+2\theta K_Q+K_G(2\epsilon+2\epsilon^2)+4\theta K_Q\epsilon^2<0,\\
+ -\frac\theta{2T}+K_G(\epsilon+2\epsilon^2)+4\theta K_Q\epsilon^2<0 .
+ \end{gather*}
+\end{enumerate}
+Then for every $H\in[H_0,\infty]$ and every $x\in\mathcal X$ with $x\ne x^0$ the net
+gain $D_{H,x}$ against the sanction calibrated for the window $H$ is negative, and
+$D_{H,x^0}=0$.
+\end{theorem}
+
+\begin{proof}
+$\eta_H$ and $\epsilon_H$ are decreasing in $H$; for $\epsilon_H$, the derivative of
+$e^{-dx}(c+l\Lambda(x/d+1/d^2))$ is $-e^{-dx}(dc+l\Lambda x)<0$ for $c\ge0$. So the
+bounds at $H_0$ hold for all $H\ge H_0$. Let $x\in\mathcal X$ have parameters $(L,I)$
+and $I'=I+\eta$. By Lemma~\ref{rq:lem:lawH} and Proposition~\ref{rq:prop:G},
+\begin{equation}\label{rq:eq:DH}
+ D_{H,x}=G_x-z\bigl(\mathsf p(L,I')-p_0\bigr)
+ \le G(L,I)-z\bigl(\mathsf p(L,I')-p_0\bigr).
+\end{equation}
+
+\emph{Outside $\mathcal B$.} If $G(L,I)+\mathsf B<0$, then $zp_0=\mathsf B$ gives
+$D_{H,x}\le G(L,I)+\mathsf B-z\mathsf p(L,I')<0$. This includes all points outside the
+rectangle of the search. The first two kinds of cells contain no parameters of a member,
+since $V-C^2\ge\tau^2$. On cells of the last kind the claim is \eqref{rq:eq:DH}.
+
+\emph{Inside $\mathcal B$.} Then $(L,I)$ and $(L,I')$ lie in $\mathcal B^+$. Since
+$\mathcal B^+\subset\mathcal A$, also $l+r_0^+<1$, as Lemma~\ref{rq:lem:eta} requires. Put
+$\delta=(L-l,I-I_0)$ and $\delta'=(L-l,I'-I_0)$. By Lemma~\ref{rq:lem:eta},
+\[
+ G_x=G(L,I)+Q(L,I)-\frac{\Vert\chi\Vert^2}{2T}.
+\]
+The inequality $G_x\le G(L,I)$ and this identity, with weights $1-\theta$ and $\theta$,
+give
+\[
+ G_x\le G(L,I)+\theta K_Q|\delta|^2-\frac{\theta\Vert\chi\Vert^2}{2T}.
+\]
+By Proposition~\ref{rq:prop:tangentH} and assumption (1),
+$D_H(L,I')\le-\tfrac\lambda2|\delta'|^2$. Since $\partial_IG(l,I_0)=0$,
+$|G(L,I)-G(L,I')|\le K_G|\eta|(|\delta'|+|\eta|)$. So
+\[
+ D_{H,x}\le-\frac\lambda2|\delta'|^2+K_G|\eta|\bigl(|\delta'|+|\eta|\bigr)
+ +\theta K_Q|\delta|^2-\frac{\theta\Vert\chi\Vert^2}{2T}.
+\]
+Now $|\eta|\le\epsilon(\Vert\chi\Vert+|\delta'|)$. Hence
+$\eta^2\le2\epsilon^2(\Vert\chi\Vert^2+|\delta'|^2)$,
+$|\eta||\delta'|\le\epsilon(\Vert\chi\Vert^2+2|\delta'|^2)$ and
+$|\delta|^2\le2|\delta'|^2+2\eta^2$. Collecting terms, the coefficients of
+$|\delta'|^2$ and $\Vert\chi\Vert^2$ are at most the two numbers in assumption (3),
+which are negative. So $D_{H,x}\le0$, with equality only if $\delta'=0$ and
+$\chi=0$. Then $L=l$ and $x=(L/P_{11})e=b(\mu-\hat\mu)$ with
+$\hat\mu_t=\int_{-\infty}^tle^{-a(t-s)}\,dQ_s$, which is $x^0$ by the uniqueness in
+Proposition~\ref{rq:prop:G}.
+\end{proof}
+
+\begin{remark}\label{rq:rem:noL}
+(a) No comparison between the stationary problem and the window is used. The difference
+between $I$ and $I'$ enters the bound of each cell, so there is no segment that could leave
+the certified cells, and no Lipschitz constant. (b) For $x\in\mathcal X$ no term for a
+control in the order flow outside the window and no term for an initial condition occurs:
+the window parts of $X$ and of the price smoother use the same order flow. Such terms are
+needed only for deviations that change the law of the order flow. Among those there are
+deviations with a positive net gain (in floating point, the example after Certificate~\ref{vt:st:24}). (c) The kernel energy $\beta^2$ has no cross term. (d) The theorem
+concerns the stationary problem with an audit at the centre of a window. The random audit
+date on $[0,H]$ and the two ends of the horizon are not treated.
+\end{remark}
+
+\section{The reduction behind Certificate~\ref{vt:st:23}}\label{r23:sec}
+
+Notation is that of the paragraph after Certificate~\ref{vt:st:22}: $\Sigma=\sigma=1$, $Z=(\mu,\xi_1,\xi_2)^\top$,
+$dZ=FZ\,dt+e_1dW^\mu$, $P$ the stabilising solution of the Riccati equation, $L=Pc$, $A=F-Lc^\top$, $L_0=e_1^\top L$,
+$u_0=e_1^\top Pe_1$, $u_c=c^\top Pc$, $J_x=L_0-u_c/(2T)-kT$. The kernels $k_x,k_v$ and the variances $V_x$, $V_v$ are as
+there, $k_D=k_x-k_v$ and $V_D=\Vert k_D\Vert_2^2$. For $r\ge0$ put
+\[
+ K_{ee}(r)=c^\top e^{Ar}L,\qquad K_x(r)=c^\top e^{Ar}Pe_1,\qquad K_F(r)=c^\top e^{Fr}L .
+\]
+Write $\Vert\cdot\Vert_q$ for $L^q$ norms, $\gamma_q$ for the $L^q$ norm of a standard normal variable, and
+$c_q=\sqrt{q(q-1)/2}$. For a square integrable integrand $h$ supported on a time set of length $T_1$ and $q\ge2$,
+It\^o's formula and H\"older's inequality give
+\begin{equation}\label{r23:bdg}
+ \Bigl\Vert\int h\,dW\Bigr\Vert_q\le c_q\sqrt{T_1}\,\sup_t\Vert h_t\Vert_q ,
+\end{equation}
+and if $\int h^2\le\Lambda$ surely, a time change gives $\Vert\int h\,dW\Vert_q\le\gamma_q\sqrt\Lambda$.
+
+\subsection{The deviation}\label{r23:s:dev}
+
+Let $R=\tfrac32\sqrt{u_0}$, $\alpha=(1+u_0/R^2)^{-3/2}$ and $\varphi(e)=e\,e^{-e^2/(2R^2)}-\alpha e$. Then $\varphi$ is odd,
+$|\varphi(e)|\le\psi+\alpha|e|$ with $\psi=Re^{-1/2}$, $|\varphi'|\le\ell=2e^{-3/2}+\alpha$, and for $G\sim N(0,u_0)$
+\begin{equation}\label{r23:proj}
+ \mathbb E\varphi(G)=0,\qquad \mathbb E[G\varphi(G)]=u_0\mathbb E\varphi'(G)=0 .
+\end{equation}
+Let $w:[0,\infty)\to[0,1]$ be measurable with period $78$, zero on the last $34$ units of each period, with integral $42$
+over a period. The first $44$ units are the active phase.
+
+\begin{definition}\label{r23:def}
+Let $(Z,M,\bar Q)$ solve
+\[
+ d\bar Q_t=\bigl(c^\top Z_t+\epsilon w_t\varphi(E^1_t)\bigr)dt+dW^z_t,\qquad
+ dM_t=FM_t\,dt+P_tc\,(d\bar Q_t-c^\top M_t\,dt),\qquad E=Z-M,
+\]
+$M_0=0$, $\bar Q_0=0$, with $E^1$ the first coordinate of $E$. Put $U_t=c^\top E_t+\epsilon w_t\varphi(E^1_t)$,
+$\pi_t(\cdot)=\mathbb E[\,\cdot\mid\mathcal F^{\bar Q}_t]$ and
+\[
+ x^\epsilon_t=U_t-\pi_t(U_t),\qquad dQ_t=x^\epsilon_t\,dt+dW^z_t .
+\]
+The nonlinear term is thus applied to the error of the linear filter $M$ run on the channel $\bar Q$. For $\epsilon=0$,
+$M$ is the conditional mean of $Z$, $\pi_t(U_t)=0$ and $x^0$ is the deviation of Certificate~\ref{vt:st:22}.
+\end{definition}
+
+\begin{lemma}\label{r23:n:adm}
+$x^\epsilon$ is admissible, $\mathcal F^Q\subset\mathcal F^{\bar Q}$, $Q$ is an
+$\mathcal F^{\bar Q}$-Brownian motion, and $\mathbb E[x^\epsilon_t\mid\mathcal F^{\bar Q}_t]=0$.
+\end{lemma}
+
+\begin{proof}
+The system for $(Z,M,\bar Q)$ has globally Lipschitz coefficients with bounded measurable dependence on time. It has a
+unique strong solution with moments of all orders, so $U$ and the optional projection $\pi(U)$ are progressive for the
+filtration of $(\mu_0,W^\mu,W^z)$ and square integrable. This is admissibility. The process $M$ is
+$\mathcal F^{\bar Q}$-adapted, hence $dQ=d\bar Q-(c^\top M_t+\pi_t(U_t))dt$ is adapted to $\mathcal F^{\bar Q}$ and is the
+innovation of the observation $\bar Q$, whose drift is $c^\top M+U$. The innovation is a Brownian motion. The last statement
+is the definition of $x^\epsilon$.
+\end{proof}
+
+The payoff and the law of the record are therefore computed below for one and the same strategy. Equality of the
+filtrations of $Q$ and $\bar Q$ is not needed.
+
+The error solves the autonomous equation
+\begin{equation}\label{r23:E}
+ dE=(F-P_tcc^\top)E\,dt+e_1dW^\mu-P_tc\,dW^z-\epsilon w_tP_tc\,\varphi(E^1)\,dt .
+\end{equation}
+Since $P_t\to P$ exponentially and all averages below are over $S$ uniform on $(0,H)$ with $H\to\infty$, only times with
+$P_t=P$ up to an error tending to zero matter, and we write $P$, $L$, $A$. Let $G$ be the stationary Gaussian solution for
+$\epsilon=0$ with the same noise, $G_t\sim N(0,P)$. With $\Lambda_1=\int_0^\infty|e^{Ar}L|dr$ and
+$f_q=\psi+\alpha\sqrt{u_0}\gamma_q$, \eqref{r23:E} gives, up to a transient,
+\begin{equation}\label{r23:couple}
+ \Vert E_t-G_t\Vert_q\le\epsilon\Lambda_1\sup_s\Vert\varphi(E^1_s)\Vert_q,\qquad
+ \sup_t\Vert E_t-G_t\Vert_2\le\epsilon\theta,\quad\theta=\frac{\Lambda_1f_2}{1-\epsilon\Lambda_1\ell}.
+\end{equation}
+
+\subsection{Forgetting over an off phase}\label{r23:s:off}
+
+On an off phase the channel is linear. Let $P^{\rm d}(t)$ solve the Riccati equation with $P^{\rm d}(0)=0$ and
+$\dot\Phi=(F-P^{\rm d}cc^\top)\Phi$, $\Phi(0)=I$. Given $Z$ at the beginning of the off phase, equal to $z$, and $\bar Q$, the
+law of $Z$ after time $t$ is $N(\Phi(t)z+\hbox{a function of }\bar Q,\ P^{\rm d}(t))$. With
+$W_0=\int_0^\infty e^{A^\top s}cc^\top e^{As}ds$ and $\mathcal K=P^{-1}-W_0+e^{A^\top t}W_0e^{At}$,
+\[
+ \Phi(t)=e^{At}\mathcal K^{-1}P^{-1},\qquad P^{\rm d}(t)=P-e^{At}\mathcal K^{-1}e^{A^\top t}.
+\]
+Two laws $N(m,V)$, $N(m',V)$ have total variation at most $|V^{-1/2}(m-m')|/\sqrt{2\pi}$. Put
+\[
+ \tau_0=\frac{2\sup_t\Vert E_t\Vert_2\,\Vert\Phi(34)\Vert_F}{\sqrt{2\pi\lambda_{\min}(P^{\rm d}(34))}} .
+\]
+
+\begin{lemma}\label{r23:n:forget}
+Let $A_0$ and $b$ be ends of off phases and $S<b-34$. (i) The expected total variation between
+the conditional law of $Z_{A_0}$ given $\mathcal F^{\bar Q}_{A_0}$ and $N(M_{A_0},P)$ is at most $\tau_0$. (ii) The expected
+total variation between the conditional laws of $Y_S$ given $\bar Q_{[0,H]}$ and given $\bar Q_{[0,b]}$ is at most $\tau_0$.
+\end{lemma}
+
+\begin{proof}
+(i) Both laws are mixtures of the same Gaussian kernel. The first is taken over the law of $Z_{A_0-34}$ given
+$\mathcal F^{\bar Q}_{A_0}$, the second over the law that $Z_{A_0-34}$ would have given the same observations if its law given
+$\mathcal F^{\bar Q}_{A_0-34}$ were $N(M_{A_0-34},P)$. The kernel means differ by $\Phi(34)(z-z')$, and
+$\Vert z-M_{A_0-34}\Vert_2\le\sup\Vert E_t\Vert_2$. The second law has covariance $P-PW_{34}P$ and mean
+$M_{A_0-34}+\int_0^{34}Pe^{A^\top s}c\,(c^\top E\,ds+dW^z)$ (time counted from $A_0-34$), with
+$W_{34}=\int_0^{34}e^{A^\top s}cc^\top e^{As}ds$. With $G$ in place of $E$ the second moment of $z'-M_{A_0-34}$ is
+$\operatorname{tr}P$. On the off phase $E-G$ is multiplied by $e^{As}$, so the replacement changes the mean by $PW_{34}(E-G)_{A_0-34}$.
+Since $\Vert PW_{34}\Vert\le0.56$, $\Vert z'-M_{A_0-34}\Vert_2\le(\operatorname{tr}P)^{1/2}+\epsilon\theta$. The supremum in $\tau_0$ is
+taken to be at least this number.
+(ii) Given $(Z_b,\bar Q_{[0,b]})$, the path after $b$ is independent of $Y_S$. So the quantity is at most the expected total
+variation between the joint conditional law of $(Y_S,Z_b)$ given $\bar Q_{[0,b]}$ and the product of its marginals. Given in
+addition $Z_{b-34}=z$, the variables $Z_b$ and $Y_S$ are independent, and the argument of (i) applies with two draws $z,z'$ whose
+second moments about $M_{b-34}$ are at most $\sup\Vert E_t\Vert_2^2$ on average.
+\end{proof}
+
+\subsection{Payoff}\label{r23:s:pay}
+
+\begin{lemma}\label{r23:n:payoff}
+Let $J^\epsilon$ be the long-run average of the payoff rate of $x^\epsilon$. Then
+$J_x-J^\epsilon\le\epsilon^2C_J+\frac T2\varkappa$, with $C_J$ and $\varkappa$ given in the proof.
+\end{lemma}
+
+\begin{proof}
+Since $p$ is $\mathcal F^Q$-adapted, Lemma~\ref{r23:n:adm} gives $\mathbb E[x^\epsilon p]=0$ and
+$\mathbb E[x^\epsilon\mu]=\mathbb E[UE^1]-\mathbb E[\pi(U)\pi(E^1)]$, $\mathbb E(x^\epsilon)^2=\mathbb EU^2-\mathbb E\pi(U)^2$.
+Completing the square in $\pi(U)$,
+\[
+ J^\epsilon\ge\Bigl\langle\mathbb E[UE^1]-\frac{\mathbb EU^2}{2T}-\frac T2\mathbb E\pi(E^1)^2\Bigr\rangle-kT ,
+\]
+where $\langle\cdot\rangle$ is the time average. Let $V_t=\mathbb E[EE^\top]$ and $q_t=\mathbb E[\varphi(E^1)E]$. By
+\eqref{r23:proj}, $\mathbb E[\varphi(G^1)G]=Pe_1\mathbb E\varphi'(G^1)=0$, so by \eqref{r23:couple}
+$|q_t|\le\epsilon\bar q$, $\bar q=\theta(\ell\sup\Vert E\Vert_2+f_2)$. From \eqref{r23:E},
+$V-P=-\epsilon\int_0^\infty w\,e^{Ar}(Lq^\top+qL^\top)e^{A^\top r}dr$ up to a transient, hence
+$\Vert V-P\Vert\le2\epsilon^2\Lambda_2\bar q$ with $\Lambda_2=\int_0^\infty|e^{Ar}L|\,\Vert e^{Ar}\Vert dr$. Therefore
+\[
+ \bigl|\mathbb E[UE^1]-L_0\bigr|\le\epsilon^2(2|c|\Lambda_2+1)\bar q,\qquad
+ \bigl|\mathbb EU^2-u_c\bigr|\le\epsilon^2\bigl(2|c|^2\Lambda_2\bar q+2|c|\bar q+\Vert\varphi(E^1)\Vert_2^2\bigr).
+\]
+It remains to bound $\mathbb E\pi_t(E^1_t)^2$. Let $A_0$ be the last beginning of an active phase before $t$. By Lemma~\ref{r23:n:forget}(i)
+the conditional law of $Z_{A_0}$ and $N(M_{A_0},P)$ have a common part. Realise both by a splitting variable, so that outside
+an event $N$ of probability at most $\tau_0$ the two processes coincide after $A_0$. Enlarging the conditioning by the indicator
+of $N$ increases $\mathbb E\pi_t(Y)^2$, $Y=E^1_t$. On $N$ the contribution is at most
+$\mathbb E[1_NY^2]\le\tau_0^{15/16}\Vert Y\Vert_{32}^2$. Outside $N$ let $\varpi$ be the conditional mean, a functional of
+$\bar Q$, and $\hat\varpi$ its truncation to $[-10,10]$. Let $\mathbb E^{\rm w}$ be the law started from $N(M_{A_0},P)$, let
+$\pi^{\rm w}$ be its conditional expectation and $\kappa=\Vert\pi^{\rm w}_t(Y)\Vert_2$ under that law. Then
+\[
+ \mathbb E[1_{N^c}\hat\varpi^2]\le\mathbb E[1_{N^c}Y\hat\varpi]
+ \le\mathbb E^{\rm w}[\pi^{\rm w}(Y)\hat\varpi]+10\,\mathbb E^{\rm w}[1_N|Y|]
+ \le\kappa\bigl(\mathbb E[1_{N^c}\hat\varpi^2]+100\tau_0\bigr)^{1/2}+10\tau_0^{7/8}\Vert Y\Vert_8 ,
+\]
+so $\mathbb E[1_{N^c}\hat\varpi^2]\le\kappa^2+20\kappa\sqrt{\tau_0}+20\tau_0^{7/8}\Vert Y\Vert_8$, and
+$\mathbb E[1_{N^c}(\varpi^2-\hat\varpi^2)]\le\mathbb E|Y|^{200}/10^{198}$. In Subsection~\ref{r23:s:win} it is shown that $\kappa\le\epsilon\kappa_1$.
+This gives the statement with
+$\varkappa=20\epsilon\kappa_1\sqrt{\tau_0}+20\tau_0^{7/8}\Vert Y\Vert_8+\tau_0^{15/16}\Vert Y\Vert^2_{32}+\mathbb E|Y|^{200}/10^{198}$ and
+\[
+ C_J=(2|c|\Lambda_2+1)\bar q+\frac{2|c|^2\Lambda_2\bar q+2|c|\bar q+\Vert\varphi(E^1)\Vert_2^2}{2T}+\frac T2\kappa_1^2 . \qedhere
+\]
+\end{proof}
+
+\subsection{The window and its density}\label{r23:s:win}
+
+Let $S$ lie in the period $[78m,78m+78)$. Put $A_0=78(m-2)$ and $b=78(m+2)$, so $S-A_0\ge156$, $b-S\ge78$, and the
+perturbation is active in $[A_0,b]$ during a set of length $T_1=4\cdot44=176$, never in $[b-34,b]$. Let $\mathbb P^{\rm w}$
+be the law of the process on $[A_0,b]$ for which the conditional law of $Z_{A_0}$ given the past is $N(M_{A_0},P)$, and
+$\mathbb P_0$ the same with $\epsilon=0$ after $A_0$. Under $\mathbb P_0$, $E$ is the stationary Gaussian process, $E_t$ is independent of
+$\mathcal F^{\bar Q}_t$, and $\nu=\bar Q-\int c^\top M$ is a Brownian motion on $[A_0,b]$ independent of the past. By Girsanov's theorem
+$d\mathbb P^{\rm w}/d\mathbb P_0=D_b$ with
+\[
+ D_t=\exp\Bigl(\epsilon\Xi_t-\tfrac{\epsilon^2}2\langle\Xi\rangle_t\Bigr),\qquad \Xi_t=\int_{A_0}^tw\varphi(E^1)\,dW^z .
+\]
+
+\begin{lemma}\label{r23:n:dens}
+Let $\lambda=3q^2\epsilon^2$ and suppose $4\lambda T_1\alpha^2u_0<1$. Then $\Vert D_t\Vert_q^q$, and
+$\Vert1/\bar D_t\Vert_q^q$ for $\bar D_t=\mathbb E_0[D_t\mid\nu]$, are at most
+$d_q=e^{\lambda T_1\psi^2}(1-4\lambda T_1\alpha^2u_0)^{-1/4}$. With $d$ an upper bound of the $d_q$ that occur,
+\[
+ \Vert D_t-1\Vert_q\le\epsilon X_q,\quad X_q=c_q\sqrt{T_1}\,d\,f_{2q};\qquad
+ \Vert D_t-1-\epsilon\Xi_t\Vert_q\le\epsilon^2Y_q,\quad Y_q=c_q\sqrt{T_1}\,X_{2q}f_{2q}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $D^{-q}=e^{-q\epsilon\Xi-q^2\epsilon^2\langle\Xi\rangle}e^{(q^2+q/2)\epsilon^2\langle\Xi\rangle}$. The square of the first factor is
+a nonnegative supermartingale started at one, so
+$\mathbb E_0D^{-q}\le(\mathbb E_0e^{3q^2\epsilon^2\langle\Xi\rangle})^{1/2}$, and the same holds for $D^q$. Since
+$\langle\Xi\rangle\le\int w^2(2\psi^2+2\alpha^2(E^1)^2)$, Jensen's inequality in time and the Gaussian integral give $d_q$. In
+particular Novikov's condition holds and $D$ is a martingale. The bound for $1/\bar D$ is Jensen's inequality. The other two bounds are
+\eqref{r23:bdg} applied to $D-1=\epsilon\int Dw\varphi\,dW^z$ and $D-1-\epsilon\Xi=\epsilon\int(D-1)w\varphi\,dW^z$.
+\end{proof}
+
+For a variable $Y$ of time $t$ with $\mathbb E_0[Y\mid\nu]=0$ the conditional mean under $\mathbb P^{\rm w}$ is
+$\mathbb E_0[Y(D_t-1)\mid\nu]/\bar D_t$. For $Y=E^1_t$, H\"older's inequality for $\mathbb E_0[(\mathbb E_0[Y(D_t-1)\mid\nu])^2/\bar D_t]$, with $D_t-1$ and $1/\bar D_t$ in $L^4$ and $Y$ in $L^8$, gives $\kappa\le\epsilon\kappa_1$,
+$\kappa_1=d\sqrt{u_0}\gamma_8X_4$, as used in Subsection~\ref{r23:s:pay}.
+
+Let $\tilde d_t$ be the conditional mean of $U_t$ under $\mathbb P^{\rm w}$ and
+$g_t=\mathbb E_0[c^\top E_t\,\Xi_t\mid\nu]$.
+
+\begin{lemma}\label{r23:n:mean}
+$\Vert g_t\Vert_q\le g_q^*:=\Vert K_{ee}\Vert_1f_q+\gamma_q\ell\Vert K_x\Vert_2$ and
+$\Vert\tilde d_t-\epsilon g_t\Vert_q\le\epsilon^2\Delta_q$ with
+$\Delta_q=\sqrt{u_c}\,\gamma_{2q}Y_{2q}+d\sqrt{u_c}\,\gamma_{4q}X_{4q}^2+d\,f_{2q}X_{4q}$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal D_s$ be the Malliavin derivative in $W^z$. For $s<t$, $\mathcal D_sc^\top E_t=-K_{ee}(t-s)$, and
+$\operatorname{Cov}(c^\top E_t,E^1_s)=K_x(t-s)$. For a smooth $\nu$-measurable $V$ of time $t$, duality gives
+\[
+ \mathbb E_0[c^\top E_t\,\Xi_tV]=\mathbb E_0\int w\varphi(E^1_s)\bigl(-K_{ee}(t-s)V+c^\top E_t\,\mathcal D_sV\bigr)ds .
+\]
+The Gaussian variable $c^\top E_t$ is independent of $\nu$ up to $t$, so Gaussian integration by parts in it turns the last
+term into $\mathbb E_0\int wK_x(t-s)\varphi'(E^1_s)\mathcal D_sV\,ds$, which by duality is
+$\mathbb E_0[V\int wK_x(t-s)\varphi'(E^1_s)dW^z_s]$. Hence
+\begin{equation}\label{r23:g}
+ g_t=\mathbb E_0\Bigl[-\int K_{ee}(t-s)w_s\varphi(E^1_s)ds+\int K_x(t-s)w_s\varphi'(E^1_s)dW^z_s\Bigm|\nu\Bigr],
+\end{equation}
+and the first bound follows. For the second, $\mathbb E_0[\varphi(E^1_t)\mid\nu]=0$ and
+\begin{multline*}
+ \tilde d_t-\epsilon g_t=\mathbb E_0[c^\top E_t(D_t-1-\epsilon\Xi_t)\mid\nu]
+ +\mathbb E_0[c^\top E_t(D_t-1)\mid\nu](\bar D_t^{-1}-1)\\
+ +\epsilon w_t\mathbb E_0[\varphi(E^1_t)(D_t-1)\mid\nu]\bar D_t^{-1}.
+\end{multline*}
+Apply H\"older's inequality and Lemma~\ref{r23:n:dens}.
+\end{proof}
+
+\subsection{The total variation}\label{r23:s:tv}
+
+Write $p_1(y\mid\cdot)$ and $p_v(y\mid\cdot)$ for the conditional densities of $Y_S$ under $x^\epsilon$ and under $x^0_v$, the
+recommended strategy. $Q$ is a Brownian motion under both, and $\mathcal F^Q\subset\mathcal F^{\bar Q}$, so by Theorem~\ref{vt:st:20} and
+Jensen's inequality the total variation in \eqref{eq:vt:weak} for given $S$ is at most
+\begin{equation}\label{r23:tv}
+ \mathbb E\,\tfrac12\int\bigl|p_1(y\mid\bar Q)-p_v(y\mid Q)\bigr|dy ,
+\end{equation}
+where $Q$ is read as a functional of $\bar Q$.
+
+\begin{lemma}\label{r23:n:window}
+Replacing in \eqref{r23:tv} the process by its law $\mathbb P^{\rm w}$ on the window, dropping the observations after $b$
+and replacing the kernels on the window by the kernels on the whole line changes the value by at most
+\[
+ \rho=4\tau_0+\frac{10\,e^{-156a}}{\sqrt{2\pi V_v}}+50\,e^{-78\lambda_0}
+ +2\tau_0+\frac{4\,\tau_0^{7/8}\Vert k_v\Vert_1\sup_t\Vert U_t\Vert_8}{\sqrt{2\pi V_v}},
+\]
+where $-\lambda_0$ is the largest eigenvalue of $A$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{r23:n:forget}(ii) costs $\tau_0$, and Lemma~\ref{r23:n:forget}(i) costs $\tau_0$ for each of the two measures compared. Continue the window law beyond $b$
+with $w=0$ there, and condition on all later observations as well. The proof of Lemma~\ref{r23:n:forget}(ii) applies to this law, because $E$
+satisfies \eqref{r23:couple} under it, and the cost is a fourth $\tau_0$. The functional
+$Q$ of $\bar Q$ also changes, because it contains $\pi_t(U_t)$, and $\pi_t$ becomes the conditional expectation $\pi^{\rm w}_t$ of the window law. This is the last pair of
+terms. Let $\mathcal L_t$ be the density of the law of $\bar Q$ up to $t$ with respect to its law under $\mathbb P^{\rm w}$, and $\sigma$ the first time with
+$\mathcal L\ge2$. By optional stopping and convexity
+$\mathbb P(\sigma\le b)\le2\mathbb E^{\rm w}(\mathcal L_\sigma-1)^+\le2\tau_0$. For $t<\sigma$, where $|\mathcal L_t-1|\le1$, and with the coupling of the proof of Lemma~\ref{r23:n:payoff},
+\begin{align*}
+ \mathbb E[1_{t<\sigma}|\pi_t(U_t)-\pi^{\rm w}_t(U_t)|]
+ &\le\mathbb E[1_N|U_t|]+\mathbb E^{\rm w}[1_N|U_t|]+\mathbb E^{\rm w}\bigl[1_{\mathcal L_t\le2}|\mathcal L_t-1|\,|\pi^{\rm w}_t(U_t)|\bigr]\\
+ &\le4\tau_0^{7/8}\sup_t\Vert U_t\Vert_8 .
+\end{align*}
+The mean of $p_v(\cdot\mid Q)$ moves by at most the integral of this against $|k_v|$, and a total variation is at most one on $\{\sigma\le b\}$. The first row of $F$ is $(-a,0,0)$, so
+under both hypotheses the past of $A_0$ enters the conditional mean of $\mu_S$ only through
+$e^{-a(S-A_0)}M^1_{A_0}$ and $e^{-a(S-A_0)}p_{A_0}$. The difference of these has $L^2$ norm at most $4e^{-156a}$, because
+$\Vert M^1-\mu\Vert_2+\Vert\mu\Vert_2+\Vert p\Vert_2\le0.7+1.3+1.3$. A shift of the mean of a normal law of variance $V_v$ by $\delta$ costs at most
+$|\delta|/\sqrt{2\pi V_v}$. The same bound covers the replacement of this offset by the integral of $k_D$ over the past of $A_0$ with respect to
+an independent Brownian motion. The kernels $k_x(-r)$, $k_v(-r)$ decay at least as $e^{-\lambda_0r}$, and the tails beyond $b$ change means and
+variances by the last term.
+\end{proof}
+
+From here on $\mathbb P_0$ and $\mathbb P^{\rm w}$ are continued beyond $b$ with $w=0$ there. The density stays $D_b$, and Lemmas~\ref{r23:n:dens} and~\ref{r23:n:mean} hold
+for all $t\ge A_0$ with the same constants, because $w$ vanishes after $b$. So $\nu$ is a two-sided Brownian motion under $\mathbb P_0$, $m_u=\int k_x(S-s)d\nu_s$, $m_v=\int k_v(S-s)d\nu_s$, $D_*=m_u-m_v\sim N(0,V_D)$, and
+$Y_S\mid\nu\sim N(m_u,V_x)$. Since $dQ=d\nu-\tilde d\,dt$, the corresponding means computed from $Q$ are
+$m_u-\kappa_u$ and $m_v-\kappa_v$ with $\kappa_u=\int k_x(S-s)\tilde d_sds$, $\kappa_v=\int k_v(S-s)\tilde d_sds$. Put
+$\kappa_D=\kappa_u-\kappa_v$. Let $n_u,n_v$ be the densities $N(m_u,V_x)$, $N(m_v,V_v)$ and $n_u^Q,n_v^Q$ those with
+the shifted means. Let $\Psi(D_*,y-m_v)=\operatorname{sgn}(n_u-n_v)$. Then $\Psi=1$ exactly outside the interval with end points
+\[
+ y_\pm(D)=\frac{-V_vD\pm\sqrt{V_xV_v(D^2+(V_x-V_v)\log(V_x/V_v))}}{V_x-V_v},
+\]
+and $|y_\pm'|\le l_1=\frac{V_v+\sqrt{V_xV_v}}{V_x-V_v}$,
+$|y_\pm''|\le l_2=\frac{\sqrt{V_xV_v}}{(V_x-V_v)\sqrt{(V_x-V_v)\log(V_x/V_v)}}$. Let $\Psi^Q=\Psi(D_*-\kappa_D,y-m_v+\kappa_v)$ be the
+sign computed from $Q$.
+
+\begin{lemma}[decomposition]\label{r23:n:decomp}
+With $\delta=p_1-n_u^Q$,
+\[
+ \tfrac12\int|p_1-n_v^Q|dy\le\tfrac12\int\Psi^Q(p_1-n_v^Q)dy+\int\bigl(|\delta|-|n_u^Q-n_v^Q|\bigr)^+dy .
+\]
+\end{lemma}
+
+\begin{proof}
+$p_1-n_v^Q=\delta+(n_u^Q-n_v^Q)$ and $\Psi^Q$ is the sign of the second term. If $\Psi^Q(p_1-n_v^Q)\ge0$ there is equality in the first term.
+Otherwise $|p_1-n_v^Q|=\Psi^Q(p_1-n_v^Q)+2|p_1-n_v^Q|$ and $|p_1-n_v^Q|\le|\delta|-|n_u^Q-n_v^Q|$.
+\end{proof}
+
+\emph{The main term.} Since $Q$ is a Brownian motion under $\mathbb P^{\rm w}$,
+$\mathbb E^{\rm w}\int\Psi^Qn_v^Qdy=\mathbb E_0\int\Psi n_vdy$ exactly. Hence the expectation of the main term is
+$\operatorname{TV}_0+\tfrac12(\mathbb E_0[D_b\Psi^Q]-\mathbb E_0\Psi)$, where $\operatorname{TV}_0$ is the value for $\epsilon=0$, and
+\[
+ \mathbb E_0[D_b\Psi^Q]-\mathbb E_0\Psi=\mathbb E_0[(D_b-1)\Psi]+\mathbb E_0[\Psi^Q-\Psi]+\mathbb E_0[(D_b-1)(\Psi^Q-\Psi)] .
+\]
+The first term is $\epsilon\mathbb E_0[\Xi\Psi]$ up to $\epsilon^2Y_2$. For the second, given $\nu$,
+\[
+ \mathbb E_0[\Psi^Q\mid\nu]=1-2\bigl[\Phi_N(\beta_+)-\Phi_N(\beta_-)\bigr],\qquad
+ \beta_\pm=\frac{y_\pm(D_*-\kappa_D)-D_*-\kappa_v}{\sqrt{V_x}} ,
+\]
+with $\Phi_N$ the normal distribution function, which is twice differentiable in $(\kappa_D,\kappa_v)$. For the third,
+$\Psi^Q\ne\Psi$ requires $Y_S$ to lie within $l_1|\kappa_D|+|\kappa_v|$ of one of two points, on one side of each. Let
+$K_v=\Vert k_v\Vert_1$, $K_u=\Vert k_x\Vert_1$, $K_D=K_u+K_v$ and $G_q=g_q^*+\epsilon\Delta_q$, so
+$\Vert\kappa_v\Vert_q\le\epsilon K_vG_q$ and similarly for the others. Taylor's formula with $|\Phi_N'|\le0.4$, $|\Phi_N''|\le0.242$ gives
+
+\begin{lemma}\label{r23:n:main}
+The expectation of the main term is at most
+$\operatorname{TV}_0+\epsilon\,\mathcal S_S+\epsilon(R_1+R_2+R_3)$, where
+\begin{gather*}
+ \mathcal S_S=\tfrac12\Bigl(\mathbb E_0[\Xi\Psi]+\partial_\eta\mathbb E_0\Psi\bigl(D_*-\eta\!\int\!k_Dg,\ Y_S-m_v+\eta\!\int\!k_vg\bigr)\big|_{\eta=0}\Bigr),
+ \qquad R_1=\tfrac12\epsilon Y_2,\\
+ R_2=\Bigl(\epsilon\frac{2G_2(l_1K_D+K_v)}{\sqrt{2\pi V_x}}\Bigr)^{3/4}X_4,\\
+ R_3=\epsilon G_2^2\Bigl(\frac{0.242(l_1K_D+K_v)^2}{V_x}+\frac{0.4\,l_2K_D^2}{\sqrt{V_x}}\Bigr)+0.8\,\epsilon\Delta_2\frac{l_1K_D+K_v}{\sqrt{V_x}} .
+\end{gather*}
+\end{lemma}
+
+\emph{The crossing term.} Put $r=n_v^Q/n_u^Q$.
+
+\begin{lemma}\label{r23:n:level}
+Let $\Delta_0=\frac12\log(V_x/V_v)$ and $\eta_1=\min(\frac13,\Delta_0/4)$. For every $\eta>0$ and every value of the means,
+the set $\{y:|1-r|\le\eta\}$ has probability at most $C_\ell\eta$ under every normal law of variance $V_x$, where
+\[
+ C_\ell=\max\Bigl(\frac1{\eta_1},\ \frac{6}{\sqrt{2\pi V_xa_0}\,(\sqrt{\Delta_0}+\sqrt{\Delta_0/2})}\Bigr),\qquad
+ a_0=\frac{V_x-V_v}{2V_xV_v}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $\eta>\eta_1$ the bound exceeds one. Otherwise $|1-r|\le\eta$ gives $|\log r|\le\frac32\eta\le\Delta_0/2$. As a function of $y$,
+$-\log r=a_0(y-y_0)^2-\Delta$ with $\Delta=\Delta_0+(m_u^Q-m_v^Q)^2/(2(V_x-V_v))\ge\Delta_0$. The set
+$|a_0(y-y_0)^2-\Delta|\le\frac32\eta$ has length at most
+$2\cdot3\eta/(\sqrt{a_0}(\sqrt{\Delta_0}+\sqrt{\Delta_0/2}))$, and a normal density of variance $V_x$ is at most $1/\sqrt{2\pi V_x}$.
+\end{proof}
+
+\begin{lemma}\label{r23:n:pos}
+Let $X\ge0$ and $\varrho\ge0$ be random variables with $\Vert X\Vert_p\le\mu$, $p\ge2$, and
+$\mathbb P(\varrho\le\eta)\le K'\eta$ for all $\eta>0$. Then for $j>0$, with $K=jK'/2$,
+\[
+ \mathbb E(X-\varrho/j)^+\le c(p)K^{\frac{p-1}{p+1}}\mu^{\frac{2p}{p+1}},\qquad
+ c(p)=\Bigl(\frac2{p-1}\Bigr)^{\frac{p-1}{p+1}}+\Bigl(\frac{p-1}2\Bigr)^{\frac2{p+1}}.
+\]
+\end{lemma}
+
+\begin{proof}
+$(X-\varrho/j)^+\le X1_{X>\eta}+(\eta-\varrho/j)^+$. The first expectation is at most $\mu^p\eta^{1-p}$ and the second is
+$\int_0^\eta\mathbb P(\varrho\le j(\eta-s))ds\le K\eta^2$. Minimise over $\eta$.
+\end{proof}
+
+\begin{lemma}\label{r23:n:cross}
+Let $t_q=K_uG_qd/\sqrt{V_x}$. The expectation of the crossing term is at most $\epsilon(J_1+J_1'+J_2)$ with
+\begin{gather*}
+ \epsilon J_1=c(p)(2C_\ell)^{\frac{p-1}{p+1}}(2d\,\epsilon X_{2p})^{\frac{2p}{p+1}},\qquad
+ \epsilon J_1'=2d\,\epsilon X_4\bigl(10^4\epsilon^2t_8^2+e^{-900}\bigr),\\
+ \epsilon J_2=c(p)C_\ell^{\frac{p-1}{p+1}}(K_p\epsilon t_8)^{\frac{2p}{p+1}}+512\,\epsilon^4t_8^4,\qquad
+ K_p=e^{(p-1)/32}\bigl(\gamma_p+\tfrac{p-1}4\bigr).
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+Split $\delta=(p_1-n_u)+(n_u-n_u^Q)$ and $|n_u^Q-n_v^Q|=|1-r|n_u^Q$ into two halves.
+
+First part. $p_1=n_u(1+a')$ with $1+a'=\mathbb E_0[D_b\mid\nu,Y_S]/\bar D_b$. The measure with density $n_u$ in $y$ over the
+$\mathbb P^{\rm w}$-law of $\nu$ is $\bar D_b\mathbb P_0$, so by Lemma~\ref{r23:n:dens} $\Vert a'\Vert_p\le2d\,\epsilon X_{2p}$ under it. Let $t=\kappa_u/\sqrt{V_x}$ and let
+$z$ be the standardised $y$. If $|t|\le1/100$ and $|z|\le60$, then $n_u^Q\ge\frac12n_u$, and the integrand is at most
+$n_u(|a'|-\frac14|1-r|)^+$. Apply Lemma~\ref{r23:n:level} and Lemma~\ref{r23:n:pos} with $j=4$. On the complement use $|a'|$ and the Cauchy--Schwarz inequality with
+$\mathbb P^{\rm w}(|t|>1/100)\le10^8\mathbb E^{\rm w}t^4$, $\mathbb E^{\rm w}t^4\le\epsilon^4t_8^4$.
+
+Second part. Given $\nu$, $n_u/n_u^Q-1=e^{tz-t^2/2}-1=t\int_0^1(z-st)e^{stz-s^2t^2/2}ds$ with $z$ standard normal under $n_u^Q$, up to the sign
+of $t$. Its $L^p$ norm is at most $|t|e^{(p-1)t^2/2}(\gamma_p+(p-1)|t|)\le K_p|t|$ if $|t|\le\frac14$. Apply Lemma~\ref{r23:n:pos} with $j=2$ given $\nu$, and then
+$\mathbb E^{\rm w}|t|^{2p/(p+1)}\le(\mathbb E^{\rm w}t^4)^{p/(2(p+1))}$. If $|t|>\frac14$ the integral is at most $2$, which has
+expectation at most $2\cdot256\,\mathbb E^{\rm w}t^4$.
+\end{proof}
+
+\subsection{The first-order slope}\label{r23:s:slope}
+
+\begin{lemma}\label{r23:n:chaos}
+Let $\zeta=g+K_F*g$ (causal convolution) and $\mathcal T=\Xi-\int\zeta\,dW^z$. Then
+$\mathcal S_S=\frac12\mathbb E_0[\Psi\mathcal T]$ and $\mathbb E_0[\mathcal T\mid\nu]=0$.
+\end{lemma}
+
+\begin{proof}
+The resolvent identity for $A=F-Lc^\top$ gives $\zeta-K_{ee}*\zeta=g$. A perturbation of $W^z$ at time $s$ changes $d\nu_\tau$ by a unit
+mass at $s$ and by $-K_{ee}(\tau-s)d\tau$ for $\tau>s$. So for a smooth bounded function $\Psi_n(D_*,Y_S-m_v)$, duality gives
+\[
+ \mathbb E_0\Bigl[\Psi_n\int\zeta dW^z\Bigr]
+ =\mathbb E_0\Bigl[\partial_1\Psi_n\int k_D(S-s)(\zeta-K_{ee}*\zeta)_sds-\partial_2\Psi_n\int k_v(S-s)(\zeta-K_{ee}*\zeta)_sds\Bigr] ,
+\]
+which is minus the derivative in Lemma~\ref{r23:n:main} with $\Psi_n$ for $\Psi$. Let $\Psi_n$ be convolutions of $\Psi$ in the second variable. The left
+side converges because $\zeta$ is square integrable, and the right side because, after conditioning on $\nu$, the derivatives are those of the
+explicit function in the display before Lemma~\ref{r23:n:main}. For the last statement, the filtering equation for the martingale $\Xi$ observed through
+$\nu$ has the integrand $\mathbb E_0[c^\top E_t\,\Xi_t\mid\nu]+w_t\mathbb E_0[\varphi(E^1_t)\mid\nu]=g_t$, so
+$\mathbb E_0[\Xi\mid\nu]=\int g\,d\nu$. For $\int\zeta\,dW^z$ the integrand is
+$\zeta_t+\mathbb E_0[c^\top E_t\int_{s<t}\zeta_sdW^z_s\mid\nu]=\zeta_t-(K_{ee}*\zeta)_t=g_t$, because
+$\mathbb E_0[c^\top E_t\,c^\top E_s\mid\nu]=K_{ee}(t-s)$ for conditioning on $\nu$ up to $t$.
+\end{proof}
+
+Let $Z_1=D_*/\sqrt{V_D}$, $Z_2=(Y_S-m_u)/\sqrt{V_x}$. These are independent standard normal and $\Psi$ is a function of them. Put
+\[
+ M_{jk}=\tfrac12\mathbb E[\Psi\,{\rm He}_j(Z_2){\rm He}_k(Z_1)],\quad
+ h_i(s)=\mathcal D_sZ_i,\quad
+ \mathfrak a(s)=\frac{\operatorname{Cov}(E^1_s,Z_2)}{\sqrt{u_0}},\quad
+ \mathfrak b(s)=\frac{\operatorname{Cov}(E^1_s,Z_1)}{\sqrt{u_0}} ,
+\]
+$\varphi(\sqrt{u_0}\,\cdot)=\sum_{n\ge3\ \rm odd}a_n{\rm He}_n/\sqrt{n!}$ with
+\[
+ a_{2k+1}=(-1)^k\sqrt{u_0}\,\alpha\frac{\sqrt{(2k+1)!}}{2^kk!}\Bigl(\frac{u_0}{u_0+R^2}\Bigr)^k .
+\]
+Let $\gamma_1(s)=k_D(S-s)/\sqrt{V_D}$ and $\gamma_2(s)=-k_x(S-s)/\sqrt{V_x}$, the kernels of $Z_1$ and $Z_2-Y_S/\sqrt{V_x}$ with respect to $\nu$, and
+for $s<t$
+\[
+ b(s,t)=\frac1{\sqrt{u_0}}\int_s^tK_x(\tau-s)\gamma_1(\tau)d\tau,\qquad
+ d(s,t)=\gamma_1(s)-\int_s^tK_{ee}(\tau-s)\gamma_1(\tau)d\tau .
+\]
+
+\begin{proposition}[slope]\label{r23:n:slope}
+Write $\bar K_x=K_x/\sqrt{u_0}$. Then
+\begin{align}
+ \mathcal S_S&=\sum_{n}\frac{a_n}{\sqrt{n!}}\Bigl\{\sum_{j=1}^{n+1}M_{j,n+1-j}\int w_s\Bigl[\tbinom n{j-1}\mathfrak a^{j-1}\mathfrak b^{n+1-j}h_2
+ +\tbinom nj\mathfrak a^j\mathfrak b^{n-j}h_1\Bigr]ds\label{r23:switch}\\
+ &\qquad-M_{1n}\int\gamma_2(t)\int_{s<t}w_s\bigl[n\bar K_x(t-s)\,d\,b^{n-1}-K_{ee}(t-s)\,b^n\bigr]ds\,dt\Bigr\},\label{r23:resp}
+\end{align}
+where the term with $j=n+1$ has only its first summand.
+\end{proposition}
+
+\begin{proof}
+$\mathbb E_0[\mathcal T\mid Z_1,Z_2]$ is in $L^2$ and is expanded in the products of ${\rm He}_j(Z_2)$ and ${\rm He}_k(Z_1)$.
+Pairing with $\Psi$, which is bounded, gives
+\[ \mathcal S_S=\sum_{j,k}\frac{M_{jk}}{j!\,k!}\,\mathbb E_0[{\rm He}_j(Z_2){\rm He}_k(Z_1)\mathcal T] . \]
+By Lemma~\ref{r23:n:chaos} the terms with $j=0$ vanish. The term of order $n$ of $\varphi$
+contributes to $\Xi$ an element of the chaos of order $n+1$, so only $j+k=n+1$ occurs, and by duality
+\[
+ \mathbb E_0\Bigl[{\rm He}_j(Z_2){\rm He}_k(Z_1)\int w{\rm He}_n(E^1/\sqrt{u_0})dW^z\Bigr]
+ =n!\int w\bigl[jh_2\mathfrak a^{j-1}\mathfrak b^k+kh_1\mathfrak a^j\mathfrak b^{k-1}\bigr]ds .
+\]
+This is \eqref{r23:switch}. In the part with $\zeta$ the variable $Z_2$ is independent of $\nu$, so duality leaves only $j=1$, with value
+\[ -\int h_2\,\mathbb E_0[\zeta_s{\rm He}_n(Z_1)]\,ds=-\int\gamma_2(t)\,\mathbb E_0[g_t{\rm He}_n(Z_1)]\,dt , \]
+because $h_2=\gamma_2-K_{ee}\star\gamma_2$ (convolution with later times) and
+$I+K_F$ is the inverse of $I-K_{ee}$. Since $g_t$ is measurable for $\nu$ up to $t$, ${\rm He}_n(Z_1)$ may be replaced by its conditional expectation, the Wick power
+$:\!(Z_1^t)^n\!:$ of $Z_1^t=\int_{s\le t}\gamma_1d\nu$. Now $c^\top E_t$ is orthogonal to $Z_1^t$, $\mathcal D_sZ_1^t=d(s,t)$,
+$\operatorname{Cov}(E^1_s,Z_1^t)=\sqrt{u_0}\,b(s,t)$, and duality gives
+\[
+ \mathbb E_0\bigl[c^\top E_t\,\Xi^{(n)}_t:\!(Z_1^t)^n\!:\bigr]
+ =n!\int_{s<t}w_s\bigl[n\bar K_xdb^{n-1}-K_{ee}b^n\bigr]ds .
+\]
+Dividing by $1!\,n!$ gives \eqref{r23:resp}.
+\end{proof}
+
+\emph{Absolute bounds.} (a) For fixed $s$ the bracket in \eqref{r23:switch}, summed against the Hermite products, is the projection of the Wick product
+$:\!(\mathfrak aZ_2+\mathfrak bZ_1)^n(h_2Z_2+h_1Z_1)\!:$, so with $\varrho=(\mathfrak a^2+\mathfrak b^2)^{1/2}$ its contribution is at most
+$\frac12|a_n|\sqrt{n+1}\,\varrho^n(|h_1|+|h_2|)$. (b) $|M_{1n}|\le\frac12\mathbb E|Z_2|\,\mathbb E|{\rm He}_n(Z_1)|\le\sqrt{n!/(2\pi)}$, so the
+contribution of order $n$ to \eqref{r23:resp} is at most
+$\frac{|a_n|}{\sqrt{2\pi}}\iint|\gamma_2|(n|\bar K_xd|\,|b|^{n-1}+|K_{ee}|\,|b|^n)$, and $|b|\le\Vert\bar K_x\Vert_2<1$ because
+$\Vert\gamma_1\Vert_2=1$. (c) $\sqrt{(2k+1)!}/(2^kk!)\le\sqrt{2k+1}$. Hence both series are dominated by geometric series, with ratios
+$\frac{u_0}{u_0+R^2}\sup\varrho^2$ and $\frac{u_0}{u_0+R^2}\Vert\bar K_x\Vert_2^2$, and all sums and integrals may be interchanged.
+
+\begin{corollary}\label{r23:n:avg}
+Let $s_1$ be $C$ times the value of \eqref{r23:switch} and \eqref{r23:resp} for $w\equiv1$ on the whole line, and let
+$s_1^{44}$ be the sum of $C$ times the absolute bounds (a) and (b) over the region where $|S-s|\ge44$ or $|S-t|\ge44$. Then the average of
+$C\mathcal S_S$ over a period of $S$ is at most $\frac7{13}(s_1+s_1^{44})$.
+\end{corollary}
+
+\begin{proof}
+On the whole line \eqref{r23:switch} and \eqref{r23:resp} have the form $\int w_s\chi(S-s)ds$ with $\chi$ integrable, after integration over $t$ at fixed
+$s$ in \eqref{r23:resp}. The average over a period is $\bar w\int\chi$ with $\bar w=42/78$. The window leaves out only $s<A_0$ and the active phases after
+$b$, all at distance at least $78$ from $S$. Average the absolute values in the same way.
+\end{proof}
+
+\subsection{Conclusion}\label{r23:s:concl}
+
+\begin{theorem}\label{r23:n:main2}
+Let $\bar s$ be an upper bound of $s_1+s_1^{44}$, and let the conditions of Lemma~\ref{r23:n:dens} hold for all exponents used. For the deviation $x^\epsilon$
+and every even $p\ge8$,
+\[
+ \frac{\mathrm{UB}(\epsilon)-\mathrm{UB}(0)}{\epsilon}\le\frac7{13}\bar s
+ +C\Bigl(R_1+R_2+R_3+J_1+J_1'+J_2+\frac\rho\epsilon\Bigr)+\epsilon C_J+\frac{T\varkappa}{2\epsilon} .
+\]
+\end{theorem}
+
+\begin{proof}
+$\mathrm{UB}(\epsilon)$ is the upper limit, as $H\to\infty$, of the right-hand side of \eqref{eq:vt:weak} for the single strategy $x^\epsilon$. The shortfall
+rises by at most $J_x-J^\epsilon$ (Lemma~\ref{r23:n:payoff}). Average \eqref{r23:tv} over $S$ and use Lemmas~\ref{r23:n:window}, \ref{r23:n:decomp}, \ref{r23:n:main}, \ref{r23:n:cross} and Corollary~\ref{r23:n:avg}. The periods at the two ends of
+$[0,H]$ have vanishing weight.
+\end{proof}
+
+\begin{corollary}[computer-assisted]\label{r23:n:num}
+With $\bar s=-0.00043227061764524981$, an upper bound of the enclosure computed in interval arithmetic by the
+distributed slope program, and with $p=8$, the increment satisfies
+\begin{gather*}
+ \frac{\mathrm{UB}(\epsilon)-\mathrm{UB}(0)}\epsilon\le-2.20\times10^{-4}\quad(1.5\times10^{-13}\le\epsilon\le2.5\times10^{-13}),\\
+ \mathrm{UB}(2\times10^{-13})-\mathrm{UB}(0)\le-4.4\times10^{-17}.
+\end{gather*}
+These imply the inequalities that Certificate~\ref{vt:st:23} prints from the verifier of
+earlier editions.
+\end{corollary}
+
+The remainder in Theorem~\ref{r23:n:main2} is the sum of terms increasing in $\epsilon$ and of terms constant$/\epsilon$, so on a cell the first are evaluated at the
+right end and the second at the left end. At $\epsilon=2\times10^{-13}$ and $p=8$ the contributions to the quotient are $9.9\times10^{-6}$ from $J_1$,
+$1.1\times10^{-7}$ from $J_2$, $1.7\times10^{-7}$ from the payoff, $1.7\times10^{-8}$ from $\rho$ and less than $3\times10^{-8}$ from the rest, against
+$\frac7{13}\bar s=-2.3276\times10^{-4}$. The bound of the corollary is computed in outward-rounded
+interval arithmetic on $20$ subintervals of the band. Evaluated with $50$ digits and not in interval arithmetic, the
+bound of Theorem~\ref{r23:n:main2} with $p=12$ is at most $-2.3\times10^{-5}$ for $0.8\times10^{-11}\le\epsilon\le1.2\times10^{-11}$. This is an observation and
+not part of the certificate.

@@ -1,0 +1,54 @@
+ok   ve:thm:sub C(6.5) <= 131 general   [130.2672441, 130.2672441]
+ok     uL > 1/131   [0.009812456019, 0.009812456019]
+ok     C(L) decreasing on a grid up to L=106.5   last 101.105
+ok   ve:thm:sub C(5) <= 38 centred   [37.3096197, 37.3096197]
+ok     uL > 1/38   [0.03431829652, 0.03431829652]
+ok     C(L) decreasing on a grid up to L=105.0   last 27.2
+ok   ve:thm:var factor at L=6 <= 16 general   [15.60478948, 15.60478948]
+ok     uL > 1/16^2   [0.01497340306, 0.01497340306]
+ok   ve:thm:var factor at L=5 <= 9 centred   [8.12253579, 8.12253579]
+ok     uL > 1/9^2   [0.03431829652, 0.03431829652]
+ok   cr:prop:C(ii) R(2.53e-3) < 0.399   [0.3973527559, 0.3973527559]
+ok   cr:prop:jump(i) R(1.5e-3) < 0.361   [0.3606447375, 0.3606447375]
+ok   cr:prop:C(i) C(5.5) <= 56 general, with e^(s^2/(4g))   [55.23322392, 55.23322392]
+ok     the same with e^(s^2/2) as in cr:eq:R   [55.32507233, 55.32507233]
+ok     uL > 1/56   [0.0227297476, 0.0227297476]
+ok     decreasing on a grid   last 35.8615
+ok   cr:prop:C(i) C(4.2) <= 18 centred, with e^(s^2/(4g))   [17.07208719, 17.07208719]
+ok     the same with e^(s^2/2) as in cr:eq:R   [17.07208719, 17.07208719]
+ok     uL > 1/18   [0.0656577784, 0.0656577784]
+ok     decreasing on a grid   last 9.07292
+ok   cr:thm:front kappa 4.55e-4, 1.82e-3
+ok   cr:prop:jump kappa 2.7e-4, 1.08e-3
+ok   cr:thm:cube lower 1.7e-4, 6.8e-4   [0.0001721427749, 0.0001721427749] [0.0006885710997, 0.0006885710997]
+ok   cr:thm:cube upper 3.26   [3.251556421, 3.251556421]
+ok     u<0.44, (1-u)^{3/2}>0.41 at k=V0/15   [0.43948051, 0.43948051] [0.4196488886, 0.4196488886]
+ok   cr remark: ve:thm:sub alone gives >= 3.6e-5 (k V0^2)^{1/3}   3.6101e-5 3.701e-5 4.0133e-5 4.6557e-5
+ok   ve:tab long run: right side at V=6.4e-5 < 0.4655   [0.4510628906, 0.4510628906]
+ok   ve:tab centred: right side at V=2.6e-4 < 0.4655   [0.4570085213, 0.4570085213]
+ok   ve:tab ef:thm:pos only: right side at V=2.7e-6 < 0.0291   [0.02816526818, 0.02816526818]
+ok   ve:tab two-state: right side at V=1.7e-5 < 0.4757   [0.4687352943, 0.4687352943]
+ok   ve:tab ceiling H=100: right side at V=2.6e-6 < 0.0280   [0.02741591182, 0.02741591182]
+ok   ve:cor:ceiling (1-T/100) Phi >= 0.0283   [0.02841539565, 0.02841539565]
+ok     F - 0.0003 >= 0.0280
+ok   ve:tab row 3: Pi_min >= 0.0291 (theta=0.9, T=2.52)   [0.02915020465, 0.02915020465]
+ok   ve:tab rows 1,2: F_c(2k/pi) > 0.4655   [0.46557791, 0.46557791]
+ok   sr:tab loss <= 0.20   [0.1884216821, 0.1884216821]
+       at M0-0.2 the loss is 0.213846
+ok   sr:tab loss <= 0.10   [0.09822836361, 0.09822836361]
+       at M0-0.2 the loss is 0.111475
+ok   sr:tab loss <= 0.05   [0.04820262387, 0.04820262387]
+       at M0-0.2 the loss is 0.0558109
+ok   sr:tab loss <= 0.02   [0.01996885381, 0.01996885381]
+       at M0-0.2 the loss is 0.0230118
+ok   vf hidden order ratio 0.183..., 56/r<=305, 18/r<=98   [0.1838044231, 0.1838044231] [304.6716671, 304.6716671] [97.93017872, 97.93017872]
+ok   ve linear rule ratio 0.104... at V=3.07k   [0.1041711076, 0.1041711076] 56/r [537.5770815, 537.5770815] 18/r [172.7926334, 172.7926334]
+ok   vc:prop:two Phi >= 0.032 with eps=0.1477   [0.03226419709, 0.03226419709]
+ok   vc:prop:two ca:eq:three at V=1.7e-4 is violated   [0.0382477777, 0.0382477777] F_e [0.03832370726, 0.03832370726]
+ok   cf:thm:dep K<2.53 at zeta=1.15, C<1.68   [2.526623651, 2.526623651]
+ok     2/2.53^2>0.31, 1/(2 2.53^2)>0.078
+ok   cf:thm:all h(15.7)>0 (q=1/3), h(3.92)>0 (q=1/2)   [0.004950562014, 0.004950562014] [0.0001874044551, 0.0001874044551]
+ok   cf kappa1<1.13, kappa2<0.805, roots 6.03, 4.56   [1.126344437, 1.126344437] [0.8048369867, 0.8048369867] [6.027044314, 6.027044314] [4.553767671, 4.553767671]
+ok   cf benchmark general >= 0.0016   [0.001690749764, 0.001690749764]
+ok   cf benchmark centred >= 0.0067   [0.006719646499, 0.006719646499]
+failures: 0 []

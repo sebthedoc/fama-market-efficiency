@@ -1,0 +1,188 @@
+% ===== module jv: the size of the error (follows module jl) =====
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\jlw}{}\renewcommand{\jlw}{\mathsf w}
+\section[The size of the error]{How wrong prices stay: the limit for two states, and a floor of the size of a jump}\label{jv:sec}
+
+The floor of Theorem~\ref{jl:thm:main} is small. This section gives two sharper results. For two states the error of every equilibrium converges, as the charge vanishes, to one number. For one jump size without a Gaussian part there is a floor of the order of the squared jump, or a fixed share of the variance of the fundamental if jumps are rare. If the jumps come at a rate of at least $a$, the order of the squared jump remains for several jump sizes, also next to a Gaussian part. Rare jumps of several sizes are treated without a Gaussian part.
+
+Bounds on a causal estimation error through mutual information go back to Duncan's identity \citep{duncan1970}. We are not aware of an earlier result in which, for a value with two states, the pricing error of every equilibrium converges to a positive number as the charge vanishes, or of an earlier lower bound of the order of the squared jump when news arrives by a Poisson process.
+
+\subsection{Every equilibrium nearly solves one problem}
+
+Let $\mathfrak F_{\rm cen}(k)$ be the best centred surplus.
+
+\begin{lemma}\label{jv:lem:squeeze}
+Under \textup{(N1)}, \textup{(N2)} every profile has $\Pi\le\mathfrak F_{\rm cen}(0)$. So an equilibrium with $\Pi\ge\mathfrak F_{\rm cen}(k)$ is within $\mathfrak F_{\rm cen}(0)-\mathfrak F_{\rm cen}(k)$ of the best surplus without a charge.
+\end{lemma}
+\begin{proof}
+Let $\mathcal F$ be the public filtration, which may be larger than $\FQ$, and $y=x-\E[x\mid\mathcal F]$. The strategy $y$ produces the flow $\sz I$, where $I$ is the innovation. In the game in which the public sees this flow only it is centred, because $\mathcal F^I\subset\mathcal F$ and $\E[y\mid\mathcal F]=0$. Without a charge its surplus is $\E[y\mu]=\E[xe]$ at each time.
+\end{proof}
+
+If the problem without a charge has only one solution, its error must therefore be the limit of the error of all equilibria. For two states this can be carried out.
+
+\subsection{Two states}
+
+Let $\mu$ switch between $\pm\sqrt{V_0}$ at the rate $a/2$ each way, as in Section~\ref{dq:sec}, with $\eta_0$ and $\vartheta_0=0.38552$ of Theorem~\ref{dq:thm:limit}.
+
+\begin{theorem}[the limit of the error in every equilibrium]\label{jv:thm:two}
+For $n\to\infty$ let $k_n\to0$ and let there be given an equilibrium of the two-state capacity game with charge $k_n$. Then
+\[
+ \frac{\Pi^{(n)}}{\sz\sqrt{aV_0}}\to\eta_0,\qquad \frac1{V_0}\liminf_HV_H^{(n)}\to\vartheta_0,\qquad\frac1{V_0}\limsup_HV_H^{(n)}\to\vartheta_0 .
+\]
+The same holds for every sequence of profiles with $\Pi^{(n)}\to\eta_0\sz\sqrt{aV_0}$. For these the public may see more than the flow. In that case it is not claimed that equilibria have such a surplus.
+\end{theorem}
+
+\emph{In plain words.} Take a value that flips between two levels and let the charge become small. Every equilibrium, however it is built, must then earn nearly the most that any strategy could earn without a charge. That problem has only one solution, so the public's belief has in the long run one particular distribution, and the error tends to 38.6 per cent of the variance. The theorem does not give the error at a given date, says nothing about other news, and does not say that the equilibrium is unique for a positive charge.
+
+Theorem~\ref{dq:thm:limit} gives these limits for the equilibria constructed there. Here the equilibrium may be any one: it need not be stationary, symmetric or centred. For $0<2k<V_0$ there is one by Theorem~\ref{dq:thm:exist}. The statement is about long-run averages, not about the error at a given date. At this surplus Theorem~\ref{ns:thm:floor} gives the floor $0.096\,V_0$, and Proposition~\ref{jl:prop:cap}, whose proof holds for the chain, the upper bound $(1-\frac12\eta_0^2)V_0=0.573\,V_0$. The limit lies between them.
+
+\begin{proof}
+Take $V_0=a=\sz=1$. Let $q$ be the public probability of the high state. In Steps 1 to 4 the public sees only the flow; Step 5 treats the other case.
+
+\emph{Step 1: an identity.} For every profile $dq=\frac12(1-2q)\,dt+G\,dI$ with $G=q(1-q)\,(\E[x\mid+,\FQ]-\E[x\mid-,\FQ])$, and $\E[xe\mid\FQ]=2G$. For $|\eta|\le\eta_0$ let $\Gamma=\eta_0$ and
+\[
+ 2q-1=2\Gamma\,\mathsf D(\eta),\qquad g=\Gamma\,\mathsf D'(\eta),\qquad v'=-2\eta,
+\]
+where $\mathsf D$ is Dawson's integral and the prime of $v$ is the derivative in $q$. This defines $\eta$, $g$ and $v$ as functions of $q\in[0,1]$, since $\mathsf D'>0$ for $|\eta|<\eta_0$ and $2\Gamma\mathsf D(\eta_0)=1$. As $d\eta/dq=1/g$, $v''=-2/g$. From $\mathsf D'=1-2\eta\mathsf D$ we get $g-\frac12(1-2q)\cdot2\eta=\Gamma$. So for every $G$, where $0<q<1$,
+\begin{equation}\label{jv:eq:id}
+ 2G+\tfrac12G^2v''+\tfrac12(1-2q)v'=\Gamma-\frac{(G-g)^2}g .
+\end{equation}
+At $q\in\{0,1\}$ we have $G=0$ for almost every such time, and the left side is $\Gamma$. Near $q=1$ $g^2$ is $2(1-q)$ to leading order, so $v''$ is integrable, $v$ is concave with a bounded derivative, and It\^o's formula holds for $v(q)$ (cut $v''$ off from below and use monotone convergence). Hence, with the charge paid,
+\begin{equation}\label{jv:eq:deficit}
+ \Pi_H=\Gamma-\frac1H\E\int_0^H\frac{(G-g)^2}g\mathbf 1_{\{0<q<1\}}dt-\vk\,\frac1H\E\int_0^H|x|\,dt-\frac{\E v(q_H)-\E v(q_0)}H .
+\end{equation}
+
+\emph{Step 2: equilibria are nearly optimal.} Let $g_m=\min(g,m\,q(1-q))$. The centred rates $x_+=g_m/q$ and $x_-=-g_m/(1-q)$ are bounded by $m$, and $g_m$ is Lipschitz continuous, so by Girsanov's theorem they form a profile with exact Bayesian price. Where $g_m<g$, $q(1-q)<g/m$, and since $g^2\le C q(1-q)$ this gives $g\le C/m$. So the loss in \eqref{jv:eq:deficit} is at most $C/m+\vk m$, and $\mathfrak F_{\rm cen}(k)\ge\Gamma-C\sqrt\vk$. An equilibrium has $\Pi\ge\mathfrak F_{\rm cen}(k)$ by Theorem~\ref{ns:thm:floor}. By \eqref{jv:eq:deficit} $\Pi\le\Gamma$. This is the first limit.
+
+\emph{Step 3: the law of the belief.} Choose any $H_n\to\infty$ with $\Pi^{(n)}_{H_n}\ge\Pi^{(n)}-\frac1n$. Let $\langle\cdot\rangle_n$ be the mean of expectations over $[0,H_n]$ and $\pi_n$ the averaged law of $q$. Then $\langle(G-g)^2/g\rangle_n\to0$. As $g$ is bounded, $\langle|G^2-g^2|\rangle_n\to0$. For $f\in C^2[0,1]$ It\^o's formula gives $\langle\frac12(1-2q)f'+\frac12G^2f''\rangle_n\to0$. So every weak limit $\pi$ of $\pi_n$ has
+\[
+ \int\bigl[(1-2q)f'+g^2f''\bigr]d\pi=0\qquad\text{for all }f\in C^2[0,1].
+\]
+There is only one such $\pi$. It has no mass at $1$: take $f_j'(q)=\chi(j(1-q))$ with $\chi$ smooth, $\chi(0)=1$ and support in $[0,1)$; then $g^2|f_j''|$ is bounded and tends to zero everywhere, and $\pi(\{1\})=0$ follows. The same holds at $0$. Since $f'$ is an arbitrary function in $C^1$, $(g^2\pi)'=(1-2q)\pi$ in the sense of distributions. Inside the interval $g>0$, so this is a linear equation of first order with a one-dimensional space of solutions. This determines $\pi$ up to a factor. It is the stationary law of the solution without a charge.
+
+\emph{Step 4.} The error variance is $4q(1-q)$, which is continuous, so its mean converges to $\int4q(1-q)\,d\pi=\vartheta_0$. The sequence $H_n$ was free apart from a lower bound that depends on $n$, because $\Pi^{(n)}=\liminf_H\Pi^{(n)}_H$. So $\liminf_H$ and $\limsup_H$ have the same limit.
+
+\emph{Step 5: a public that sees more.} Now $dq=\frac12(1-2q)\,dt+G\,dI+dK$ with a martingale $K$ orthogonal to $I$, which may jump, so $[K,I]=0$ because $I$ is continuous, and still $\E[xe\mid\mathcal F]=2G$. Let $\bar g=\max g$. As $v''\le-2/\bar g$, $v(q)+q^2/\bar g$ is concave. So by It\^o's formula $K$ adds to the drift of $v(q)$ a term whose mean over $[0,H]$ is at most $-\E[K]_H/(\bar gH)$, where $[K]$ is the quadratic variation. With this term on the right side of \eqref{jv:eq:deficit} the equality becomes $\le$. If $\Pi^{(n)}\to\Gamma$, then $\E[K]_{H_n}/H_n\to0$ along the sequences of Step 3. In It\^o's formula for $f\in C^2[0,1]$ the part $K$ contributes at most $\frac12\sup|f''|\,\E[K]_{H_n}/H_n\to0$ to the mean. So Steps 3 and 4 hold as before.
+\end{proof}
+
+By It\^o's formula for $(2q-1)^2$ the error is also $V=1-2\langle G^2\rangle$ in these units, up to $O(1/H)$. The accompanying program checks \eqref{jv:eq:id} on the feedbacks $G=cg$: for $c=0.9$ the loss of surplus is $0.0051$ and the error $0.436$, for $c=0.5$ they are $0.185$ and $0.709$ (floating point).
+
+\subsection{One jump size: a floor by counting jumps}\label{jv:sec:count}
+
+Now $d\mu=-a\mu\,dt+d\,(dN-R\,dt)$ with $a>0$ and a Poisson process $N$ of rate $R$: pure jumps of size $d>0$ (for $d<0$ take $-\mu$), $V_0=Rd^2/(2a)$. The public sees only the flow. Let $h(\ell)$ be the entropy, in nats, of a Poisson variable with mean $\ell$. For a cell length $\delta$ put $\ell=R\delta$ and
+\[
+ v_\delta=\frac{1-e^{-2a\delta}}{2a\delta}-\Bigl(\frac{1-e^{-a\delta}}{a\delta}\Bigr)^2\le\frac{(a\delta)^2}{12},\qquad
+ n_\delta=\frac{Rd^2}{2a}\Bigl(\frac{e^{2a\delta}-1}{2a\delta}-1\Bigr).
+\]
+The bound for $v_\delta$ holds because it is the variance of $e^{-aU}$ for $U$ uniform on $[0,\delta]$.
+
+\begin{theorem}[a floor for all jump rates]\label{jv:thm:count}
+For every profile and every $\delta>0$
+\begin{equation}\label{jv:eq:count}
+ \frac\Pi\sz\ \le\ \Bigl[\sqrt{V+n_\delta}+e^{a\delta}d\sqrt{\frac{\ell\,v_\delta}{1-e^{-2a\delta}}}\Bigr]\sqrt{\frac{2h(\ell)}\delta}+e^{a\delta}d\sqrt{R\,v_\delta}.
+\end{equation}
+There are universal constants $c,c'>0$ such that every equilibrium with $\vk\le c'd\,\min\{1,R/a\}$ has
+\[
+ \liminf_HV_H\ \ge\ c\,\min\{d^2,V_0\} .
+\]
+\end{theorem}
+
+\emph{In plain words.} News arrives in jumps of one size. The public can learn about the jumps only through the flow, which carries limited information per unit of time, while the trader earns a definite amount by trading with a delay. So the price cannot be close: the error is at least a constant times the squared jump, or a share of the variance when jumps are rare. The constant is not computed, and the floor is not claimed to be sharp.
+
+\begin{proof}
+\emph{Step 1: split the fundamental.} Divide time into cells of length $\delta$ and let $C$ be the numbers of jumps in the cells. At the end $t$ of a cell write $\mu_t=e^{-at}\mu_0+m_t+D_t$. In $m_t$ each jump has the mean weight of its cell, so $m_t$ is a function of $C$. $D_t$ is the rest. It is a sum over the cells of independent variables with mean zero given $C$, with variance $\ell d^2v_\delta$ for the last cell and a factor $e^{-2a\delta}$ for each cell before. So $\E D_t^2\le\ell d^2v_\delta/(1-e^{-2a\delta})$.
+
+For $r$ in the cell that ends at $t$, news after $r$ has mean zero and is independent of $y_r=x_r-\hat x_r$ by (N1). So
+\[
+ \E[x_re_r]=\E[y_r\mu_r]=e^{a(t-r)}\E[y_r\mu_t]=e^{a(t-r)}\E\bigl[y_r(e^{-at}\mu_0+m_t+D_t)\bigr].
+\]
+
+\emph{Step 2: the small terms.} The part with $\mu_0$ is, integrated over $r$, $\sz\,\E[\mu_0\int e^{-ar}dI]$, which is bounded. For $D$ apply the argument of Lemma~\ref{ve:lem:budget} to the martingale $\E[e^{at}D_t\mid\mathcal G_r]$, $r\le t$, continued over the cells. Its variance grows by at most $e^{2at}\ell d^2v_\delta$ in the cell that ends at $t$. Its projection on the past of $I$ is a martingale $\int\theta\,dI$, and $\int_0^T\E\theta_r^2dr$ is at most the variance at $T$, for every $T$. This variance is at most $S(T)$, the sum of $e^{2at}\ell d^2v_\delta$ over the cells that began before $T$, with $t$ the end of the cell. As $e^{-2ar}$ decreases, partial integration gives $\int e^{-2ar}\E\theta_r^2dr\le\int e^{-2ar}dS(r)$, at most $e^{2a\delta}\ell d^2v_\delta$ for each cell. So the mean of $e^{-2ar}\E\theta_r^2$ over a long time is at most $e^{2a\delta}Rd^2v_\delta$, and the revenue from $D$ is on average at most $\sz e^{a\delta}d\sqrt{Rv_\delta}$.
+
+\emph{Step 3: the main term.} Let $z_r=e^{a(t-r)}(m_t-\E[m_t\mid\FQ_r])$ and $y^C_r=\E[y_r\mid\FQ_r,C]$. Then $e^{a(t-r)}\E[y_rm_t]=\E[y^C_rz_r]$. By (N1) $B$ is a Brownian motion also given $C$. So by Duncan's identity \citep{duncan1970}
+\[
+ \frac1{2\sz^2}\E\int_0^H(y^C_r)^2dr=I(C;Q_{[0,H]})\le\Bigl(\frac H\delta+1\Bigr)h(\ell).
+\]
+Next, $e^{a(t-r)}\mu_t$ is $\mu_r$ plus news with the variance $Rd^2(e^{2a(t-r)}-1)/(2a)$, whose mean over the cell is $n_\delta$. This news is orthogonal to $e_r$. Hence, by Minkowski's inequality, and since taking away conditional means does not raise the norm, the norm of $z_r$ is at most that of $e_r$ plus news, plus $e^{a\delta}(\E D_t^2)^{1/2}$, plus $e^{-ar}(\E\mu_0^2)^{1/2}$. The last term vanishes on average. The Cauchy--Schwarz inequality and $H\to\infty$ along a sequence with $V_H\to V$ give \eqref{jv:eq:count}.
+
+\emph{Step 4: the order for $R\ge a$.} Measure time in units of $1/R$ and values in units of $d$. Then $R=d=1$, $a\le1$ and $\sz$ drops out. By Proposition~\ref{jl:prop:low} with $\tau=1$ an equilibrium has $\Pi/\sz\ge\mathsf g(1)-2\vk\sqrt{2/\pi}$. The number $\mathsf g(1)$ is positive and continuous in $a\in[0,1]$, so for $\vk\le c'$ the right side is at least some universal $\varpi_0>0$. In \eqref{jv:eq:count} let $\delta=\ell\to0$. We have $n_\delta=O(\ell)$, $v_\delta=O(\ell^2)$, $\ell v_\delta/(1-e^{-2a\delta})=O(\ell^2)$, uniformly in $a\le1$, and $h(\ell)\to0$. So the right side is at most $\sqrt{2h(\ell)V/\ell}+o(1)$. Fix $\ell$ so small that the term $o(1)$ is below $\varpi_0/2$. Then $V\ge\varpi_0^2\,\ell/(8h(\ell))$.
+
+\emph{Step 5: the order for $R<a$.} Measure time in units of $1/a$. Then $a=d=1$, $R<1$ and $V_0=R/2$. Put $\Lambda=1+\ln(1/R)$. In Proposition~\ref{jl:prop:low} let $\tau=1$, and let $A$ be the event that the block has a jump, $\Pp(A)=1-e^{-R}$. Couple $\zeta$ with a normal variable $G$ such that $\{G>z\}=A$ for the right $z$, and $G$ and $\zeta$ are independent given $A$ and given its complement. The jumps add at least $e^{-1}$ to $\zeta$ on $A$ and nothing outside $A$. With the normal density $\phi$, $\E[G;A]=\phi(z)=-\E[G;A^c]$, so
+\[
+ \jlw(\zeta)\ge\phi(z)\bigl(\E[\zeta\mid A]-\E[\zeta\mid A^c]\bigr)\ge e^{-1}\phi(z)\ge c_1R\sqrt\Lambda .
+\]
+For $\vk\le c'R$ the charge takes at most half of the resulting surplus, and $\Pi/\sz\ge c_2R\sqrt\Lambda$. In \eqref{jv:eq:count} let $\delta=bR$ with $b\le1$, so $\ell=bR^2$, and put $\Lambda_b=1+\ln\frac1b$. Then $h(\ell)/\delta\le C\Lambda_bR\Lambda$, $n_\delta\le CbR^2$ and $v_\delta\le b^2R^2$, and since $1-e^{-2\delta}\ge c\,\delta$ the terms with $n_\delta$ and $v_\delta$ are together at most
+\[
+ C\sqrt{b\Lambda_b}\,R^{3/2}\sqrt\Lambda+CbR^{3/2}\sqrt{R\Lambda_b\Lambda}+CbR^{3/2}\le C'\sqrt{b\Lambda_b}\,R\sqrt\Lambda .
+\]
+For a small universal $b$ this is at most $\frac12c_2R\sqrt\Lambda$. What remains is $\frac12c_2R\sqrt\Lambda\le\sqrt{2C\Lambda_bR\Lambda\,V}$, so $V\ge c\,R=2c\,V_0$.
+\end{proof}
+
+The minimum is needed, since the long-run error is at most $V_0=Rd^2/(2a)$. If there are many jumps within the memory $1/a$ of the fundamental, $d^2$ is a small share of $V_0$, as it must be, because the news then approaches a Gaussian one. We do not know whether the error is of the order $d^2$ in that case. For rare jumps the floor is a fixed share of $V_0$, if the charge is small against $dR/a$.
+
+Theorem~\ref{ns:thm:floor} is the corresponding bound for finite chains. There the logarithm contains the number of states and the diameter; counting the jumps avoids both.
+
+\begin{numresult}\label{jv:num:count}
+Floating point, $a=0.5$, $d=1$, $k=0$. The column ``cells'' is the $V$ at which \eqref{jv:eq:count}, with the best $\delta$ on a grid, equals the largest $\mathsf g$; the column ``blocks'' uses the bound of Proposition~\ref{jl:prop:up} in the same way, in the form of Numerical result~\ref{jl:num:floor}.
+\begin{center}\small
+\begin{tabular}{@{}rccccc@{}}
+$R$ & $V_0$ & $\max\mathsf g/(d\sqrt R)$ & cells, $V/V_0$ & cells, $V/d^2$ & blocks, $V/V_0$\\\hline
+0.001 & 0.001 & 0.067 & 0.163 & 0.0002 & 0.0001\\
+0.01 & 0.01 & 0.169 & 0.133 & 0.001 & 0.0004\\
+0.1 & 0.1 & 0.378 & 0.085 & 0.009 & 0.0015\\
+0.5 & 0.5 & 0.580 & 0.048 & 0.024 & 0.0022\\
+1 & 1 & 0.667 & 0.034 & 0.034 & 0.0022\\
+3 & 3 & 0.787 & 0.017 & 0.052 & 0.0017\\
+10 & 10 & 0.879 & 0.007 & 0.070 & 0.0009
+\end{tabular}
+\end{center}
+The floor by cells, divided by $\min\{d^2,V_0\}$, lies between $0.034$ and $0.17$ in all rows. The floor by blocks is not a fixed share of $V_0$ for rare jumps.
+\end{numresult}
+\subsection{Several jump sizes, and jumps next to a Gaussian part}\label{jv:sec:marks}
+
+Let $L=\sqrt{\Sigma_c}\,W+J$, where $J$ is a compensated compound Poisson process: jumps come at the rate $R$ and have independent sizes with the law of $X$, $0<s^2=\E X^2<\infty$. So $\Sigma_J=Rs^2$. The public sees only the flow. By the \emph{shape} of the jumps we mean the law of $X/s$. In units of $1/R$ and $s$ the block argument of Section~\ref{jl:sec} has constants that do not depend on $a$, as long as $a\le R$.
+
+\begin{proposition}[a floor of the order of the squared jump]\label{jv:prop:scale}
+There are $c,c'>0$ that depend only on the shape, such that with $\mathsf K=1+\Sigma_c/(Rs^2)$ every equilibrium with $R\ge a$ and $\vk\le c's/\mathsf K$ has
+\[
+ \liminf_HV_H\ \ge\ c\,\mathsf K^{-3}s^2 .
+\]
+\end{proposition}
+\begin{proof}
+Take $R=s=1$. Then $a\le1$ and $\mathsf K=1+\Sigma_c$. Constants depend on the shape only.
+
+\emph{The gain from waiting.} Replace $L$ by $-L$ if needed and choose $\delta_0>0$ and $\lambda>0$ with $\Pp(X>2\delta_0)\ge\lambda$. The proof of Proposition~\ref{jl:prop:low}(ii) holds for $\tau\le\tau_*$ with $\tau_*$ and all constants uniform in $a\le1$. There $\sigma_\tau\le\sqrt{\Sigma_c}\le\sqrt{\mathsf K}$ and $\Pp(A)\le\tau/\delta_0^2$. So
+\[
+ \mathsf g(\tau)\ge\sqrt{\Sigma_c}+c_1\sqrt\tau-C_1\sqrt{\mathsf K}\,\tau,\qquad\tau\le\tau_* .
+\]
+With $\tau_0=c_2/\mathsf K$ and $c_2$ small, $\mathsf g(\tau_0)\ge\sqrt{\Sigma_c}+\gamma$ with $\gamma=c_3\mathsf K^{-1/2}$. For $\vk\le c'/\mathsf K$ the charge $2\vk\sqrt{2/(\pi\tau_0)}$ is at most $\gamma/2$. So by Proposition~\ref{jl:prop:low}(iii) every equilibrium has $\Pi\ge\sz(\sqrt{\Sigma_c}+\frac12\gamma)$.
+
+\emph{The bound for an accurate price.} In \eqref{jl:eq:up} $\sqrt{\tau_a}\,s_c/\tau=\sqrt{\Sigma_c}\,\sinh(a\tau)/(a\tau)\le\sqrt{\Sigma_c}+\sqrt{\mathsf K}\,\tau^2$ for $\tau\le1$. All jumps together are now a compound Poisson process, so the proof of Lemma~\ref{jl:lem:q} gives $r(\tau)\le C_2\tau^{3/4}$ for $\tau\le1$. With $\tau_1=c_4\mathsf K^{-2}$ and $c_4$ small both corrections are small:
+\[
+ \sqrt{\mathsf K}\,\tau_1^2\le\tfrac18\gamma,\qquad r(\tau_1)/\sqrt{\tau_1}\le C_2\tau_1^{1/4}\le\tfrac18\gamma .
+\]
+So $\sqrt{\Sigma_c}+\frac12\gamma\le\sqrt{V/\tau_1}+\sqrt{\Sigma_c}+\frac14\gamma$, and $V\ge\frac1{16}\tau_1\gamma^2=c\,\mathsf K^{-3}$.
+\end{proof}
+
+The case $\Sigma_c=0$, $\mathsf K=1$, is included. So for $R\ge a$ the order $s^2$ does not need the counting of jumps, for any jump sizes with finite variance. Counting gives better constants, and it is needed for rare jumps, where blocks give less than a fixed share of $V_0$. The power $\mathsf K^{-3}$ is what this proof gives and is not claimed to be sharp. That the floor falls with $\mathsf K$ is natural, since the jumps are then hidden in the Gaussian part.
+
+\begin{proposition}[rare jumps of several sizes]\label{jv:prop:marks}
+Let $\Sigma_c=0$, and let $X$ take finitely many values, or countably many with a finite entropy $\mathsf h_X=-\sum_x\Pp(X=x)\ln\Pp(X=x)$. Then \eqref{jv:eq:count} holds with $d$ replaced by $s$ and $h(\ell)$ by $h(\ell)+\ell\,\mathsf h_X$. There are $c,c'>0$ that depend only on the shape, such that every equilibrium with $\vk\le c's\min\{1,R/a\}$ has $\liminf_HV_H\ge c\min\{s^2,V_0\}$, $V_0=Rs^2/(2a)$.
+\end{proposition}
+\begin{proof}
+\emph{The inequality.} Let $C$ be the numbers of jumps of each size in each cell. Given $C$ the ages of the jumps in a cell are independent and uniform. So the split of Step 1 holds as before, with $\ell s^2v_\delta$ for the variance of $D$ in one cell. The compensator is not random and belongs to $m_t$. The entropy of $C$ in one cell is at most that of the number of jumps and their sizes in random order, which is $h(\ell)+\ell\,\mathsf h_X$. Steps 2 and 3 do not change.
+
+\emph{The order.} For $R\ge a$ use Proposition~\ref{jv:prop:scale} with $\Sigma_c=0$. Let $R<a$ and take $a=s=1$. Replace $L$ by $-L$ if needed and choose $x_0>0$ with $p_0=\Pp(X\ge x_0)>0$. Let $A$ be the event that the block $\tau=1$ has exactly one jump, and that its size is at least $x_0$. So $\Pp(A)=p_0Re^{-R}$. As $|\E X|\le1$, $\E[\zeta\mid A]\ge e^{-1}x_0-R\ge x_0/(2e)$ for $R\le R_1=x_0/(2e)$. With the coupling of Step 5 and $\E\zeta=0$, $\jlw(\zeta)\ge\phi(z)\bigl(\E[\zeta\mid A]-\E[\zeta\mid A^c]\bigr)\ge\phi(z)\,x_0/(2e)\ge c_1R\sqrt\Lambda$ for $R\le R_1$. For $R_1\le R\le1$ the same holds with another $c_1$, since $\jlw(\zeta)$ is positive and continuous in $R$. The rest of Step 5 holds with $h(\ell)+\ell\,\mathsf h_X\le(1+\mathsf h_X)\,C\ell(1+\ln\frac1\ell)$, $\ell=bR^2$.
+\end{proof}
+
+We have no such statement for rare jumps next to a Gaussian part. There the counting argument does not apply as it stands: the public is also uncertain about the Gaussian part, and this uncertainty enters the norm of $z$ in Step 3, although it has nothing to do with the jumps.
+
+\begin{numresult}\label{jv:num:marks}
+Floating point, $a=1$, charge $0$. (i) Proposition~\ref{jv:prop:marks} for the sizes $\pm1$ with equal odds, $1$ and $3$ with the odds $4:1$, and $1,-2,5$ with the probabilities $0.6,0.3,0.1$, all scaled to $s=1$. For $R=0.001,0.01,0.1,1,5$ the floor divided by $\min\{s^2,V_0\}$ lies between $0.039$ and $0.18$.
+(ii) Jumps of size $1$ at rate $1$ next to a Gaussian part, by blocks, with the exact largest covariance for the jumps in place of $r(\tau)$. For $\Sigma_c=0,1,4,16,64$ the floor $\hat V$, not divided by $V_0$, is $1.1\cdot10^{-3}$, $7.1\cdot10^{-4}$, $2.6\cdot10^{-4}$, $7.4\cdot10^{-5}$, $1.9\cdot10^{-5}$. It falls more slowly than $\mathsf K^{-3}$ there.
+\end{numresult}\par\endgroup

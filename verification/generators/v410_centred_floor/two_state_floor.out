@@ -1,0 +1,5 @@
+finite inequality: V >= 0.05814 at theta=0.001945, eps=0.2209
+tail and centre only (no outer band, theta=eps): V >= 0.02287
+solution: V=1.0544 of V0=2; orders x_+ >= 0 >= x_- so E[x|F,e] is nondecreasing in e
+ceiling: surplus >= 0.03226 at T=9.35 for every M >= 0.1477; V >= 0.000171
+linear rule: k Pi/(c0 V ln(e+k/V)) = 0.1042 at V/k=3.07

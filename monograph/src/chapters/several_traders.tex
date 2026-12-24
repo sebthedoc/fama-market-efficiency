@@ -1,0 +1,276 @@
+% ===== module jc: several informed traders (follows module jl) =====
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\jlw}{}\renewcommand{\jlw}{\mathsf w}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\section[Several informed traders]{Several informed traders: competition can remove the floor}\label{jc:sec}
+
+One trader and L\'evy news that jumps force a lasting error (Theorem~\ref{jl:thm:main}). With two or more traders who know the same news, $\varepsilon$-equilibria for long-run averages put almost no limit on the error. Accurate prices are possible for all news of this section (Theorem~\ref{jc:thm:any}), but they are not enforced: for $a>0$ and L\'evy news with a symmetric law the traders may also wait together, and then the error is large (Theorem~\ref{jc:thm:silent}). So no theorem of this section is a prediction of the error. With discounting at a fixed rate accurate prices remain possible, and silence with an error above the charge is no longer an $\varepsilon$-equilibrium for small $\varepsilon$ (Section~\ref{jc:sec:disc}). Whether the traders can keep a large error in another way is open.
+
+When the signals of the traders coincide there is no linear equilibrium in continuous time \citep{backcaowillard2000}. That competitors may nevertheless hold back is familiar from repeated games: with long-run average payoffs, agreements that are imperfectly observed can be enforced \citep{radner1986}, while with discounting and continuously arriving noise collusion can be impossible \citep{sannikovskrzypacz2007}. In a repeated Kyle market with discounting and a new value in each period, \citet{dougoldsteinji2025}, in a conference version of July 2024, find collusion through price triggers in some markets, and no such collusion in markets with much noise. We are not aware of an earlier result for news that arrives continuously in time in which several informed traders, by orders that are publicly seen, keep the pricing error arbitrarily small, or keep it at any chosen level.
+
+That competition between traders with the same information reveals it quickly is due to \citet{holdensubrahmanyam1992}. We begin with the simplest case, a value without mean reversion and a uniform start. There the error variance can be $2k/3$.
+
+\subsection{The game}
+
+Let $a=0$ and $\mu=\mu_0+\sqrt{\Sigma_c}\,W+J$ as in Section~\ref{jl:sec}, with $\Sigma_c>0$ and $\int|x|\nu(dx)<\infty$. So $J_t=\sum_{s\le t}\Delta J_s-bt$ with $b=\int x\,\nu(dx)$. There are $N\ge1$ traders. All of them observe $\mu$ and the flow. Trader $i$ sends an order $X^i$ of finite variation, right-continuous, which may have jumps, and the flow is $Q=\sum_iX^i+\sz B$. As in \citet{kyle1985} a jump is paid at the price after it. Trader $i$ earns the long-run average of
+\[
+ \E\Bigl[\int e_t\,dX^i_t-\vk\TV(X^i)\Bigr],\qquad e=\mu-p .
+\]
+The price is the conditional mean of $\mu$ given the flow. The public sees the jumps of the flow, so it sees the two parts of $Q=Q^c+Q^d$, the continuous one and the sum of the jumps.
+
+A strategy is a rule for reacting to $\mu$ and to the flow up to and including the present, as reflection at an edge is. All orders of one instant are executed together, at the price after them. A rule may use the news and the orders of the others at that instant; this is stronger than reacting at once after a trade is paid. A deviation of trader $i$ is any process $X^i$ of the class above, and the others then follow their rules along the path that results. For the rules used below this path exists and is unique for every $X^i$. If trader $i$ reacts to the flow as well, $X^i$ stands for the order that comes out, if there is one. Remark~\ref{jc:rem:instant} treats a deviator who is executed first. The arguments need rivals who react without delay.
+
+For $N=1$ the floor holds in this larger class too. By the argument of Proposition~\ref{vf:prop:jumps}(i) jumps of the order earn nothing on average, because the public sees them when they are paid, and the continuous part obeys Proposition~\ref{jl:prop:up}. That proposition is stated for rates. Its proof holds for continuous orders of finite variation, also singular ones, with the innovation of Lemma~\ref{vf:lem:innov} and the truncation of Lemma~\ref{vf:lem:trunc} in the bound for one block. The strategies of Proposition~\ref{jl:prop:low} have no jumps. So for small $k$ and $\varepsilon\le\gamma\sz$ every $\varepsilon$-equilibrium with one trader has $\liminf_HV_H\ge\underline V$, and $\underline V$ does not depend on $k$.
+
+\begin{theorem}[two traders are enough]\label{jc:thm:main}
+Let $N\ge2$, $\vk>0$, and let $\mu_0-p_0$ be uniform on $[-\vk,\vk]$ given the public $p_0$. For every $\varepsilon>0$ there is an $\varepsilon$-equilibrium with exact Bayesian prices in which, at every time,
+\[
+ \E(\mu_t-p_t)^2=\frac{\vk^2}3=\frac{2k}3 .
+\]
+The surplus of each trader is between $-\varepsilon$ and $0$, and no deviation earns more than $\varepsilon$, also if the deviator is executed first (Remark~\ref{jc:rem:instant}). If orders of one instant are executed together, no deviation earns more than $0$. Without jumps in the news it is an exact equilibrium with surplus $0$.
+\end{theorem}
+\emph{In plain words.} Two traders know the same news. Each trades only when the price is wrong by exactly the charge per unit, so that a trade pays its cost and nothing more, and jumps of the news are announced by small jumps of the order. If one of them stops or tries to profit, the other keeps the price within this band, so there is nothing to gain. The error then has the size of the charge and vanishes with it, also for news that jumps, where a single trader would keep it large. The result shows that such behaviour is stable, up to a small $\varepsilon$ if the news jumps. It does not show that traders will behave so, and rivals must react at once.
+
+The start may also be $\mu_0=M+U$ with $U$ uniform on $[-\vk,\vk]$, independent of $M$ and known to all traders: they announce $M$ by a jump at time zero.
+\begin{proof}
+\emph{The profile.} Let $\lambda=\sqrt{\Sigma_c}/\sz$ and $\theta>0$. The price rule is
+\[
+ p_t=p_0-bt+\lambda Q^c_t+\theta^{-1}Q^d_t .
+\]
+If the news jumps by $x$, the traders together send a jump $\theta x$ of the order. This is the announcement. In addition they keep $|e|\le\vk$ by the least effort: they buy only when $e=\vk$ and sell only when $e=-\vk$. The pushes that a continuous path needs are sent continuously; if $e$ would jump out of the band, the part beyond the edge is sent as a jump. Each order is divided equally among the traders.
+
+In the profile an announcement moves the price by exactly $x$, so $e$ does not jump, and
+\[
+ de=\sqrt{\Sigma_c}\,dW-\lambda\sz\,dB-\lambda\,dX^c,\qquad|e|\le\vk .
+\]
+
+\emph{The price is Bayesian.} This is the profile of Theorem~\ref{fv:thm:hide} with $L=\vk$. Given $Q^c$ up to time $t$, $e_t$ is uniform on $[-\vk,\vk]$. The jumps of the flow show $J$ exactly, and $J$ is independent of $(\mu_0,W,B)$ and so of $(e,Q^c)$. Hence $e_t$ is uniform given the whole flow and has mean zero. Its variance is $\vk^2/3$.
+
+\emph{Deviations.} Let trader $i$ send any order. At least one other trader follows the rule. By the Skorokhod map for right-continuous paths there is a unique least effort of the others that keeps $e$ in the band, whatever the order of $i$ is. So $|e_t|\le\vk$ at every $t$, also just after a jump, and
+\[
+ \int e\,dX^i-\vk\TV(X^i)\le0 .
+\]
+
+\emph{In the profile} the trades at the edges earn exactly $0$, because $e=\pm\vk$ there. The announcements lose at most $2\vk$ per unit on every path, so all traders together lose at most $2\vk\theta\int|x|\nu(dx)$ per unit of time in the mean. Choose $\theta$ with this number at most $\varepsilon$. If there are no jumps, nothing is announced.
+\end{proof}
+
+\begin{corollary}\label{jc:cor:none}
+Let $N\ge2$. No positive lower bound for the total surplus holds in every equilibrium: it is $0$ in an exact equilibrium with Gaussian news. For the news of this section with jumps, no floor that does not depend on the charge holds for all $\varepsilon$-equilibria, however small $\varepsilon>0$ is. For exact equilibria with jumps nothing is shown. For Gaussian news with $a=0$ and resets as in Theorem~\ref{fe:thm:reset}, with new values uniform on $[-\vk,\vk]$, there is an exact equilibrium with error $2k/3$, and not of the order $(kV_0^2)^{1/3}$.
+\end{corollary}
+\begin{proof}
+Only the last claim is new. Between resets the profile is that of the theorem without jumps. A reset is public, and the belief after it is uniform on the band, so $|e|\le\vk$ at all times and the same argument applies.
+\end{proof}
+
+\begin{remark}\label{jc:rem:scope}
+(i) \emph{Why one trader is different.} The rule ``trade when $|e|=\vk$'' is available to a single trader too, and earns her nothing. If she stops, the error leaves the band and she can profit from it. With a second trader who keeps the band, it does not leave. With one trader and announcement at the rate $r$ the same price rule has a band whose half-width is of order $(3\vk\Sigma_c/r)^{1/3}$ for small $\vk$ (Theorem~\ref{fe:thm:eq}, Corollary~\ref{fe:cor:small}). With a rival it is $\vk$. In the profile each trader is indifferent between trading at the edge and silence.
+
+(ii) \emph{Other equilibria.} The theorem says that no floor holds for all $\varepsilon$-equilibria with $N\ge2$. Others are possible: in Theorem~\ref{jc:thm:silent} the traders wait together and the error is large. Proposition~\ref{jl:prop:up} still bounds the total surplus by the error. For $a>0$ the uniform band does not stay uniform (Theorem~\ref{fe:thm:mr}), but accurate prices are possible there too, with announcements in place of the band (Theorem~\ref{jc:thm:any}).
+
+(iii) \emph{What the construction uses.} The others react at once, and orders may jump. With rates of finite energy and no jumps we do not know an equilibrium for $N\ge2$ and news that jumps.
+
+(iv) \emph{Capacity rented in advance.} There an error variance above $2k$ is needed for trade, since the function $\Phi$ of the common sheet is positive only then. Here the charge is paid only when $e^2=2k$, and the mean of $e^2$ over the band is a third of this.
+\end{remark}
+
+\begin{remark}[a deviator who is executed first]\label{jc:rem:instant}
+Suppose instead that orders of one instant are executed one after the other, each at the price after it, and that the others react only after the deviator's orders of that instant are paid. When the news jumps by $x$, she trades against an error of at most $\vk+|x|$. Let her send $\delta_1,\dots,\delta_n$ and let $S_j=\delta_1+\dots+\delta_j$. Since $\sum_jS_j\delta_j\ge\frac12S_n^2$, she earns after the charge at most
+\begin{equation}\label{jc:eq:first}
+ (\vk+|x|)|S_n|-\frac{S_n^2}{2\theta}-\vk|S_n|\ \le\ \frac\theta2x^2 .
+\end{equation}
+In the mean this is at most $\frac12\theta\Sigma_J$ per unit of time, and at all other times the bound $0$ remains. So for small $\theta$ the profile is still an $\varepsilon$-equilibrium, but a deviation may earn up to $\varepsilon$. If the others react after a positive delay the argument fails: she could trade meanwhile in the continuous part of the flow, whose effect on the price is not large.
+\end{remark}
+
+\subsection{Mean reversion, pure jumps and any other news}\label{jc:sec:any}
+
+The band of Theorem~\ref{jc:thm:main} needs a continuous part in the news and $a=0$. If the traders make all their trades by announcements, neither is needed, and the error can be made as small as one likes at a fixed charge. The game is the one above, with
+\[
+ d\mu=-a\mu\,dt+dL,\qquad a\ge0,\qquad \E\mu_0^2<\infty,
+\]
+where $L$ is a square integrable $\mathcal G$-martingale with $d\langle L\rangle\le\bar\Sigma\,dt$, independent of $B$ as in (N1). Pure jumps, jumps of infinite variation, and random rates or volatilities are allowed.
+
+\begin{theorem}[prices can be right for all news]\label{jc:thm:any}
+Let $N\ge2$ and $\vk>0$. For all $\varepsilon>0$ and $\eta\in(0,\vk]$ there is an $\varepsilon$-equilibrium with exact Bayesian prices and
+\[
+ \E(\mu_t-p_t)^2\le\eta^2\qquad\text{at every time }t .
+\]
+The surplus of each trader is between $-\varepsilon$ and $0$, and no deviation earns more than $\varepsilon$, also if the deviator is executed first. If orders of one instant are executed together, or if the news has no jumps, no deviation earns more than $0$.
+\end{theorem}
+\emph{In plain words.} Two or more traders with the same news can keep the price as accurate as one likes, at any positive charge and for all news of this section. They agree on a code: whenever the price is off by a small amount, they send a tiny jump of the order whose size tells the public the value. The code costs almost nothing. A trader who sends a false signal is corrected by the others at the same instant, and the remaining error is too small to pay the charge. So nobody gains by leaving the agreement. The theorem says that accurate prices are possible, not that they will occur, and it fails for this code if the others react late.
+
+\begin{proof}
+\emph{The profile.} Let $\theta>0$. The public keeps a reference value $R$. It decays, $dR=-aR\,dt$, and a jump $\delta$ of the flow moves it by $\delta/\theta$. Put $D=\mu-R$. The traders do nothing while $|D|<\eta/2$. As soon as $|D|\ge\eta/2$, and also at time $0$, they send a jump of total size $\theta D$, in equal shares. If one of them sends something else at that instant, the others send what is missing. After it $R=\mu$ and $D=0$. The price is $p=R+m$, where $m$ is the conditional mean of $D$ given the announcements up to now. As $|D|<\eta/2$ between announcements, $|m|\le\eta/2$, and we take a version of this function of the jumps of the flow that satisfies the bound everywhere. So $|e|=|D-m|\le\eta$.
+
+\emph{The price is Bayesian.} In the profile the continuous part of the flow is $\sz B$, which is independent of the news. The jumps show the announcements and nothing else.
+
+\emph{Deviations.} Let one trader send any order. If the news or her order takes $|D|$ to $\eta/2$ or beyond, the others send at the same instant the jump that makes $D=0$. So $|D|\le\eta/2$ and $|e|\le\eta\le\vk$ after the orders of every instant, which is when they are paid. Hence $\int e\,dX-\vk\TV(X)\le0$ on every path, and no deviation earns more than $0$. If the deviator is executed first, she earns at most $\frac12\theta\bar\Sigma$ per unit of time, as is shown in Remark~\ref{jc:rem:open}(iii).
+
+\emph{The cost.} From one announcement to the next $D$ starts at $0$, and $e^{at}D$ is a martingale in between. So the mean of the sum of $D^2$ over the announcements in $(0,t]$ is at most $\bar\Sigma t$. Each has $|D|\ge\eta/2$, so the sum of $|D|$ has a mean of at most $2\bar\Sigma t/\eta$. An announcement costs at most $(\vk+\eta)\theta|D|$. Choose $\theta$ with $2(\vk+\eta)\theta\bar\Sigma/\eta\le\varepsilon$ and $\theta\bar\Sigma\le\varepsilon$. The cost at time $0$ does not count in the average.
+\end{proof}
+
+For one trader and L\'evy news that jumps no such profile is an $\varepsilon$-equilibrium when $\varepsilon$ and $k$ are small. So competition makes accurate prices possible where one trader makes them impossible. It does not enforce them.
+
+\subsection{Competition does not enforce accurate prices}\label{jc:sec:silent}
+
+\begin{theorem}[every error is possible]\label{jc:thm:silent}
+Let $N\ge2$, $\vk>0$ and $a>0$. Let $L$ be a square integrable martingale L\'evy process with a symmetric law, for instance a Brownian motion, and let $V_0=\Sigma/(2a)$. For every $V_*\in[0,V_0]$ and $\varepsilon>0$ there is a symmetric $\varepsilon$-equilibrium with exact Bayesian prices and
+\[
+ \lim_{H\to\infty}V_H\in[V_*-\varepsilon,V_*+\varepsilon] .
+\]
+The surplus of each trader is between $-\varepsilon$ and $0$.
+\end{theorem}
+
+\emph{In plain words.} Two or more traders who know the same news can agree not to use it. They announce the value, stay silent for a long phase, and watch the flow. If the flow moves with the news by more than chance allows, they make the price right at once, and then nothing is left to earn. So a trader who breaks the silence earns little per unit of time, and the price can stay as wrong as if the public learned nothing. By being silent only in a share of the phases they reach any smaller error. The theorem shows what approximate equilibria for long-run averages allow. It does not say what traders will do, it needs rivals who react at once, and at a fixed discount rate this silence is no longer an approximate equilibrium for small $\varepsilon$ if the error stays above the charge per unit.
+
+\begin{proof}
+\emph{The profile for $V_*=V_0$.} Divide time into phases of length $T$. At the start $S$ of a phase the traders announce $\mu_S$ as in the last proof. Then they are silent: they send no orders, and the price is $p_t=R_t=e^{-a(t-S)}\mu_S$. They watch
+\[
+ Y_t=\int_S^te_r\,dQ^c_r ,\qquad e_r=\int_S^re^{-a(r-u)}dL_u .
+\]
+An alarm occurs at the first time $\varrho$ at which $|Y|=T^{2/3}$ or the flow jumps. Then the traders announce $\mu$ and play the profile of Theorem~\ref{jc:thm:any} with $\eta\le\vk$ until the end of the phase.
+
+\emph{The price is Bayesian.} In the profile $Q^c=\sz B$ is independent of the news. Given $Q^c$, the law of the news after $S$ is symmetric. If the news changes its sign, $e$ and $Y$ change theirs, and the event of no alarm is unchanged. So the conditional mean of $e_t$, given the flow and no alarm before $t$, is $0$. After an alarm the price is that of Theorem~\ref{jc:thm:any}.
+
+\emph{Deviations.} Let one trader send the order $X$. During the silence $e$ does not depend on $X$, and $B$ is a Brownian motion for the deviator. As $dQ^c=dX^c+\sz\,dB$, $Y$ is continuous, $|Y|\le T^{2/3}$ up to $\varrho$, and $\E\int_S^{S+T}e^2dr\le V_0T$,
+\[
+ \E\int_S^{\varrho}e\,dX^c=\E Y_\varrho-\sz\E\int_S^\varrho e\,dB=\E Y_\varrho\le T^{2/3} .
+\]
+Here $\varrho$ is replaced by $S+T$ if there is no alarm. A jump of the order ends the silence, and the others make $D=0$ at that instant. So from the alarm on, the jump included, the last proof applies, and nothing more than $0$ is earned after the charge. So a deviation earns at most $T^{2/3}$ in each phase, whatever happened before, and at most $T^{-1/3}$ per unit of time.
+
+\emph{In the profile} only announcements are paid for. Their cost is as small as one likes, by the choice of $\theta$. So for large $T$ the profile is an $\varepsilon$-equilibrium.
+
+\emph{The error.} By Doob's inequality the probability of an alarm in a phase is at most $\sz^2V_0T/T^{4/3}=\sz^2V_0T^{-1/3}$. Before an alarm the error is $e$, with $\E e_t^2=V_0(1-e^{-2a(t-S)})$ if alarms are disregarded. The variables $e_t^2$ are uniformly integrable, since their laws converge in $L^2$ as $t-S\to\infty$. After an alarm the error is at most $\eta$. So the mean error of a phase is $V_0-o(1)$ as $T\to\infty$. The phases have the same law, so $V_H$ converges.
+
+\emph{Other values.} Let the traders be silent in a fixed share $V_*/V_0$ of the phases, chosen by the calendar, and play Theorem~\ref{jc:thm:any} with a small $\eta$ in the others.
+\end{proof}
+
+\begin{corollary}\label{jc:cor:when}
+\begin{enumerate}[label=(\roman*)]
+\item For one trader and L\'evy news that jumps, the error of every equilibrium stays away from zero as the charge vanishes. For $N\ge2$ traders there are $\varepsilon$-equilibria, for every $\varepsilon>0$, with an error as small as one likes, at every charge.
+\item For one trader and Gaussian news with $a>0$ and $\mu_0\sim N(0,V_0)$ the error of every equilibrium vanishes with the charge. For $N\ge2$ and every charge there are $\varepsilon$-equilibria, for every $\varepsilon>0$, whose error is close to $V_0$.
+\item So for $\varepsilon$-equilibria with $N\ge2$ neither jumps nor a varying volatility are necessary for a lasting error. For L\'evy news the pair ``jumps and one trader'' is sufficient for it and not necessary.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Theorems~\ref{jl:thm:main}, \ref{cr:thm:cube}, \ref{jc:thm:any} and~\ref{jc:thm:silent}. In (i) and (ii) the statements for one trader are those of the capacity game with its admissible orders. The one in (ii) rests, through Theorem~\ref{cr:thm:cube}, on evaluations in interval arithmetic; the other parts do not.
+\end{proof}
+
+The silent traders agree not to use what they know. Each of them would gain by trading. The others see the news and the flow, so over a long phase they notice a gain that is worth having, and then they make the price right, which leaves nothing to earn. One trader has nobody who could do this to her.
+
+\subsection{Rates that depend only on the present belief}\label{jc:sec:markov}
+
+The silent profile uses the past of the flow. We now ask what is left if this is excluded. Take the two states of Section~\ref{dq:sec} with $V_0=\sz=1$, switching at the rate $a/2$ each way, and let $q$ be the public probability of the high state. In a \emph{smooth Markov equilibrium} trader $i$ trades at a rate $x^i_\pm(q)$ in the state $\pm$, and $G=q(1-q)(X_+-X_-)\ge0$, $X_\pm=\sum_ix^i_\pm$, is the response of the belief to the flow, continuous on $(0,1)$. For each trader there are a number $c_i\ge0$ and functions $W^i_\pm\in C^2(0,1)$ that solve her dynamic programming equation for the long-run average, with the rates $x^i_\pm$ as a maximiser over all real rates. The condition $c_i\ge0$ is necessary because a trader may abstain.
+
+\begin{theorem}\label{jc:thm:markov}
+\begin{enumerate}[label=(\roman*)]
+\item For $k=0$ and $N\ge2$ there is no smooth Markov equilibrium. The traders and their shares need not be alike. (For news that arrives once and linear strategies this kind of nonexistence is due to \citet{backcaowillard2000}.)
+\item Let $N\ge3$ and $\vk<(N-2)/(2N-2)$. There is no smooth Markov equilibrium in which, for $q$ near $\frac12$, every trader buys in the high state and sells in the low one.
+\item In such an equilibrium with $N=2$ the values satisfy $c_1+c_2=2\vk\,G(\frac12)$.
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} Suppose that the traders may look only at the news and at the public's present belief, and trade at smooth rates. Each trade moves the price against the later trades of all of them. In a race each trader counts this loss for herself, so that it is counted once for every trader, while the revenue is shared. Without a charge the sums then do not add up, and no such equilibrium exists. With three or more traders the same holds at small charges if all of them trade when the public is most in doubt. The theorem concerns a value with two states and smooth rates. It does not exclude equilibria in which orders jump or depend on the past, and for two traders and a positive charge it leaves the question open.
+
+\begin{proof}
+Fix trader $i$ and omit the index. Let $b=\frac a2(1-2q)$ and $\hat X=qX_++(1-q)X_-$. In the state $\pm$ the belief has the drift $b+G(X_\pm-\hat X)$ and the volatility $G$. Her own rate $x$ enters the dynamic programming equation only through
+\[
+ x\,(e_\pm+GW_\pm')-\vk|x|,\qquad e_+=2(1-q),\quad e_-=-2q .
+\]
+A maximum over all rates exists only if $|e_\pm+GW'_\pm|\le\vk$, and then it is $0$. If $k=0$, then $GW'_\pm=-e_\pm\ne0$, so $G>0$ on $(0,1)$. Under the assumption in (ii) and (iii), $e_++GW_+'=\vk$ and $e_-+GW_-'=-\vk$ near $\frac12$, and again $G>0$ there. By these equations $G$ is in $C^1$.
+
+Let $w=qW_++(1-q)W_-$ and $\Delta=W_--W_+$. Weight the two equations with $q$ and $1-q$ and add them. Since $X_+-\hat X=G/q$ and $X_--\hat X=-G/(1-q)$, the generator applied to $(W_+,W_-)$ becomes that of the diffusion $q$ applied to $w$:
+\begin{equation}\label{jc:eq:w}
+ c=r+b\,w'+\tfrac12G^2w'' ,
+\end{equation}
+where $r(q)$ is her expected surplus rate after the charge. Moreover
+\[
+ w'=-\Delta+qW_+'+(1-q)W_-'=-\Delta+\frac{\vk(2q-1)}G,\qquad \Delta'=W_-'-W_+'=\frac{2-2\vk}G .
+\]
+Now add over the traders. The revenue of all is $2G$, and $U=\sum_iw^i$.
+
+(i) For $k=0$ we have $U''=-2N/G$ and
+\[
+ \sum_ic_i=-(N-2)\,G+b\,U' .
+\]
+At $q=\frac12$, $b=0$, so $\sum c_i=-(N-2)G(\frac12)$. For $N\ge3$ this is negative, against $c_i\ge0$. For $N=2$ it is zero, so $b\,U'=0$ for all $q$ and $U'=0$ for $q\ne\frac12$, against $U''<0$.
+
+(ii), (iii) At $q=\frac12$ the volume is $\frac12(X_+-X_-)=2G$, and $w''=-(2-4\vk)/G$. So
+\[
+ \sum_ic_i=G\,\bigl[2-2\vk-N(1-2\vk)\bigr]\qquad\text{at }q=\tfrac12 .
+\]
+For $N=2$ this is $2\vk G$. For $N\ge3$ it is negative if $\vk<(N-2)/(2N-2)$.
+\end{proof}
+
+For $N=1$ the same computation gives $c=G+b\,w'$, the equation solved in Section~\ref{dq:sec}. With more traders each of them counts the loss of value that her own trade causes, and all of them trade. The loss is then counted $N$ times, and the revenue once. The traders race, and no smooth rates stop the race.
+
+\begin{remark}\label{jc:rem:open}
+(i) \emph{Approximate equilibria.} Theorems~\ref{jc:thm:any} and~\ref{jc:thm:silent} are about $\varepsilon$-equilibria for long-run averages. A deviator may gain in the short run, and the average does not show it. Section~\ref{jc:sec:disc} treats discounting. In a duopoly with discounting and continuous noise \citet{sannikovskrzypacz2007} show that collusion can be impossible. Whether an exact equilibrium with news that jumps exists is open.
+
+(ii) \emph{Markov equilibria with a charge.} Theorem~\ref{jc:thm:markov} leaves $N=2$ with $\vk>0$ open, and for $N\ge3$ profiles in which some trader does not trade near $q=\frac12$. The profile of Theorem~\ref{jc:thm:any} depends only on the present difference between $\mu$ and the reference value and on the public record, but its orders jump. So with orders that may jump, accurate prices are supported by such rules. We do not know whether all equilibria with rules of this kind have a small error.
+
+(iii) \emph{Speed.} The others react without delay. If the deviator is executed first, as in Remark~\ref{jc:rem:instant}, let $x$ be the jump of the news at that instant. In Theorem~\ref{jc:thm:any} the difference $D$ is at most $\frac\eta2+|x|$ before the others react and $|m|\le\frac\eta2$, so the left side of \eqref{jc:eq:first} is not exceeded, and she earns at most $\frac12\theta\bar\Sigma$ per unit of time. In Theorem~\ref{jc:thm:silent} there is in addition the jump that ends the silence, by an alarm or at the start of the next phase. It earns at most $\frac\theta2e^2$ up to the jump of the news at that instant, once in a phase, and the mean of $\sup e^2$ over a phase is finite. So both theorems hold for small $\theta$, chosen after $T$, with deviations that earn at most $\varepsilon$. If the others reacted with a positive delay, a deviator could trade meanwhile in the continuous part of the flow, which does not move the price here. Section~\ref{jd:sec} treats this case for two states.
+\end{remark}
+
+\subsection{Discounting}\label{jc:sec:disc}
+
+Let the payoffs be weighted with $w_t=re^{-rt}$, $r>0$, in place of long-run averages.
+
+\begin{proposition}\label{jc:prop:disc}
+\begin{enumerate}[label=(\roman*)]
+\item Theorem~\ref{jc:thm:any} holds for every $r>0$.
+\item For all $\varepsilon>0$ there is $r_0>0$ such that Theorem~\ref{jc:thm:silent} holds for $r\le r_0$, with the discounted mean of the error variance in place of $\lim V_H$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) If orders of one instant are executed together, $|e|\le\vk$ on every path after them, so a deviation earns at most $0$ with any positive weight. The other bounds are proportional to $\theta$, now with the announcement at time $0$, whose cost and possible gain are at most a multiple of $r\theta(1+\E D_0^2)$, where $D_0$ is the difference before it. Take $\theta$ small.
+
+(ii) In a silent phase that starts at $S$, partial integration gives $\int_S^\varrho w\,dY=w_\varrho Y_\varrho+\int_S^\varrho Y\,|dw|\le w_ST^{2/3}$, since $|Y|\le T^{2/3}$ and $w$ decreases. So a deviation earns before the alarms at most $T^{2/3}\sum_jre^{-rjT}=rT^{2/3}/(1-e^{-rT})$, which tends to $T^{-1/3}$ as $r\to0$ at fixed $T$. The mean error of the phases has the same limit as before. For a value $V_*<V_0$ let the calendar of silent phases be periodic with $\lceil2V_0/\varepsilon\rceil$ phases in a period; the share $V_*/V_0$ is then met up to $\varepsilon/(2V_0)$. So one $r_0$ serves all $V_*$.
+\end{proof}
+
+In (ii) the rate must be small when $\varepsilon$ is small. The next bound shows that this cannot be avoided. It holds for every number of traders and every profile, with any reaction of the others, at once or with a delay. Let
+\[
+ A_i=\int_0^\infty w_t\bigl(e_t\,dX^i_t-\vk\,|dX^i_t|\bigr)
+\]
+be the random payoff of trader $i$ in the profile, $\operatorname{sd}(A_i)$ its standard deviation, and $s^2=\int_0^\infty re^{-3rt/2}\,\E e_t^2\,dt$.
+
+\begin{theorem}[a lasting error needs payoffs at risk]\label{jc:thm:disc}
+Let $\varepsilon\ge0$, and let a profile be an $\varepsilon$-equilibrium for the weight $w$ with $s<\infty$ and $\E A_i^2<\infty$. For every trader $i$ and every $K\in(0,\sz\sqrt r\,]$
+\begin{equation}\label{jc:eq:disc}
+ \E\int_0^\infty re^{-3rt/2}\,(|e_t|-\vk)^+dt\ \le\ \frac\varepsilon K+\frac{\sqrt2\,\bigl(\operatorname{sd}(A_i)+Ks\bigr)}{\sz\sqrt r} .
+\end{equation}
+In an exact equilibrium the left side is at most $\operatorname{sd}(A_i)/(\sz\sqrt r)$.
+\end{theorem}
+\emph{In plain words.} Let the traders discount the future. If the price stays wrong by more than the charge, each of them can add a small order in the right direction. It earns the error at once, and in the noise the others can hardly see it. The only thing that can stop her is that the small change in the flow lowers her later payoff. This is possible only if this payoff varies much with the flow. So a large error lasts only if every trader has much to lose, and the theorem measures how much. It does not say whether traders can arrange this.
+
+\begin{proof}
+Let trader $i$ follow her own rule along the flow that results, and add the rate
+\[
+ z_t=K\,e^{-rt/2}\operatorname{sgn}(e_t)\,\mathbf 1_{\{|e_t|>\vk\}} .
+\]
+All rules, the price rule included, are functions of the news, the flow and private randomisation. In particular the others see her added order only through the flow; if they could see who trades, the argument would fail. The addition only gives the flow the extra drift $z$. So the new law of the news, the flow and all orders is the old one with $B$ replaced by a Brownian motion with drift $z/\sz$. By Girsanov's theorem it has the density $\mathcal Z=\exp(\int\frac z\sz dB-\frac12\int\frac{z^2}{\sz^2}dt)$. Since $\int z^2dt/\sz^2\le\varkappa_1^2:=K^2/(r\sz^2)$ on every path, $\E(\mathcal Z-1)^2\le e^{\varkappa_1^2}-1=:\chi^2$.
+
+With $Y'=\int re^{-3rt/2}(|e|-\vk)^+dt$ the new payoff is at least $\E[\mathcal Z(A_i+KY')]$, because the volume grows by at most $\int|z|dt$, with the weight. By the Cauchy--Schwarz inequality this is at least $\E A_i-\chi\operatorname{sd}(A_i)+K\,\E Y'-K\chi\operatorname{sd}(Y')$, and $\operatorname{sd}(Y')\le s$, since $(Y')^2\le\frac23\int re^{-3rt/2}e_t^2dt$. The gain is at most $\varepsilon$. So
+\[
+ \E Y'\le\frac\varepsilon K+\frac\chi K\operatorname{sd}(A_i)+\chi s .
+\]
+For $\varkappa_1\le1$, $\chi\le\sqrt2\,\varkappa_1$, which is \eqref{jc:eq:disc}. If $\varepsilon=0$ let $K\to0$; then $\chi/K\to1/(\sz\sqrt r)$.
+\end{proof}
+
+\begin{corollary}[no large error without payoffs at risk]\label{jc:cor:disc}
+Fix $r$. In a sequence of $\varepsilon_n$-equilibria with $\varepsilon_n\to0$ and bounded $s$, in which $\operatorname{sd}(A_i)\to0$ for one trader $i$, the left side of \eqref{jc:eq:disc} tends to zero: the error exceeds the charge only by an amount that vanishes. This applies in particular if trader $i$ never trades.
+\end{corollary}
+\begin{proof}
+Put $K=\sqrt{\varepsilon_n}$, or $K\to0$ slowly if $\varepsilon_n=0$.
+\end{proof}
+
+So a lasting error at a fixed rate has to be paid for. Each trader must have a payoff that varies with the flow, so that a trade of hers puts it at risk. If the traders share their orders equally, $\operatorname{sd}(A_i)=\operatorname{sd}(\sum_jA_j)/N$. Then in an exact equilibrium the error in excess of the charge is at most $\operatorname{sd}(\sum_jA_j)/(N\sz\sqrt r)$, and many traders can sustain it only if their joint payoff is very uncertain. As $r\to0$ the bound becomes empty, in agreement with Theorem~\ref{jc:thm:silent}: for given $s$, silence with an error above the charge needs an $\varepsilon$ of at least the order $\sz\sqrt r$.
+
+\begin{remark}\label{jc:rem:delay}
+(i) \emph{What is open.} We do not know whether traders with $N\ge2$ and a fixed rate $r$ can keep a large error by sharing a positive surplus. Theorem~\ref{jc:thm:disc} does not exclude it.
+
+(ii) \emph{Delay.} Let the others react only after a time $h>0$. Theorem~\ref{jc:thm:disc} still holds, but the profiles of Theorems~\ref{jc:thm:main}, \ref{jc:thm:any} and~\ref{jc:thm:silent} fail. In the last two a false announcement moves the price by any amount $y>\vk$ at a cost of order $\theta$, and during the time $h$ the deviator can trade at any rate in the continuous flow, which does not move the price. In the first the weight of the continuous flow in the price is fixed, while that of a jump is $1/\theta$, and the same trade earns a fixed amount as $\theta\to0$. So for these profiles the immediate reaction is essential. Whether other profiles with $N\ge2$ have accurate prices for news that jumps when rivals react with a delay is open.
+\end{remark}
+\par\endgroup

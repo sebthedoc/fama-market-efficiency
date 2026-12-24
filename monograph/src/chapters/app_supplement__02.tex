@@ -1,0 +1,130 @@
+% piece of app_supplement
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\providecommand{\Nn}{}\renewcommand{\Nn}{\mathcal{N}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\section{Deterrence thresholds for particular deviations}\label{ha:app:dev}
+
+Certificate~\ref{vt:st:24} of Chapter~\ref{sec:timing} concerns a sanction
+calibrated against causal linear deviations with invisible order flow, and Remark~\ref{vt:st:26}(3) notes
+that it says nothing about nonlinear ones. This section records what is
+known for nonlinear deviations in the stationary version of the same
+problem: first-order values only. A finite-amplitude certificate stated in
+earlier editions is withdrawn (Remark~\ref{ha:cert:nonlin}).
+
+For probability laws $P,P'$ and $\gamma\ge1$ let
+$E_\gamma(P\|P')=\sup_E\bigl[P(E)-\gamma P'(E)\bigr]$ (the hockey-stick
+divergence; $E_1$ is the total variation distance).
+
+\begin{lemma}\label{ha:lem:thr}
+Let $\mathsf A_0$ and $\mathsf A_x$ be the laws of the audit record under
+recommended behaviour and under a deviation $x$ with excess profit rate
+$g$. Let $0\le\varphi\le z$ be a sanction rate, a measurable function of
+the record, whose mean under $\mathsf A_0$ is at most $\mathsf B$. If
+$\varphi$ deters $x$, that is
+$g\le\E_{\mathsf A_x}\varphi-\E_{\mathsf A_0}\varphi$, then for every
+$\gamma\ge1$
+\[
+ z\,E_{\gamma}(\mathsf A_x\|\mathsf A_0)\ge g-(\gamma-1)\mathsf B .
+\]
+\end{lemma}
+
+\begin{proof}
+$g\le\E_{\mathsf A_x}\varphi-\gamma\,\E_{\mathsf A_0}\varphi
++(\gamma-1)\,\E_{\mathsf A_0}\varphi
+\le zE_{\gamma}(\mathsf A_x\|\mathsf A_0)+(\gamma-1)\mathsf B$,
+since $0\le\varphi/z\le1$.
+\end{proof}
+
+At the benchmark with $v=0.20$ and $\tau=0.10$ the budget for the
+obedient charge is $\mathsf B=J(v)-f=0.069676862997\ldots$ The number
+\[
+ z_B^\ast=7.643619099702771732\ldots,\qquad\text{attained at }
+ \gamma-1=\kappa^\ast=11.0164909322697\ldots,
+\]
+is the stationary sanction size, printed with the earlier test in Certificate~\ref{vt:st:24}. It is calibrated
+against the causal stationary linear Gaussian deviations with kernel in the
+Hardy class $H^2(\mathbf C_+)$ and invisible order flow
+(Lemma~\ref{vt:st:8}): by an analytic frontier computation evaluated at
+high precision it is the smallest sanction size at which the bound of
+Lemma~\ref{ha:lem:thr} permits deterrence of every deviation in that
+class, and $\kappa^\ast$ is the value of $\gamma-1$ at which the frontier
+is attained. Minimality within the class has not been enclosed in
+interval arithmetic. The number is a statement about this linear class
+only: the sanction calibrated in this way does not deter every linear
+deviation with visible order flow (Remark~\ref{vt:st:26}(3)). It is not the minimax value of the sanction problem over all
+admissible deviations. Whether a nonlinear deviation of positive amplitude
+requires strictly more is open (Remark~\ref{ha:cert:nonlin}). (The letter $\kappa^\ast$ is
+the notation of Certificate~\ref{vt:st:24} and is unrelated to the smoothing
+parameter $\kappa$ of Section~\ref{ha:app:audit}.)
+
+\begin{remark}[a withdrawn certificate]\label{ha:cert:nonlin}
+Earlier editions stated here, as an interval certificate, that one
+nonlinear deviation requires $z\ge7.643677702>z_B^\ast$. The statement is
+withdrawn. The deviation was a stationary linear component with a
+two-dimensional state, of size $1.5\times10^{-6}$, plus the impulse
+$-10^{-7}\tanh(0.30\,e_0)$ on a window of length $1$, where $e_0$ is the pricing
+error $\mu_0-p_0$ at time $0$ under the recommended strategy. The program took the
+payoff of the linear component from that strategy, but it took the law of
+the audit record from a different smoother kernel, namely the kernel of the
+recommended strategy plus a multiple of
+\begin{gather*}
+ c_+e^{-ar}\ \text{(past)},\qquad c_-e^{-\kappa_vr}\ \text{(future)},\\
+ c_+=-0.2377\ldots,\qquad c_-=3.1176\ldots,\qquad \kappa_v=1/v-a .
+\end{gather*}
+No stationary strategy with $\E x_t^2<\infty$ and invisible order flow has this
+kernel, and the linear component has invisible order flow. Indeed, $Q$ is then a
+Brownian motion ($\sigma=1$), the kernel at lag $r$ is the covariance density of
+$\mu_0$ and $dQ$, and for $r>0$ the past kernel is $e^{-ar}\E[\mu_0x_0]$ and the future kernel is
+$\E[\mu_0x_r]$, and
+\[
+ \bigl|\E[\mu_0x_r]-\E[\mu_0x_0]\bigr|
+ =\bigl|\E[(\mu_0-\mu_r)x_r]\bigr|
+ \le\bigl(\E(\mu_0-\mu_r)^2\bigr)^{1/2}\bigl(\E x_0^2\bigr)^{1/2}\to0
+ \qquad(r\downarrow0),
+\]
+so the two one-sided limits at $r=0$ agree, which would require $c_+=c_-$.
+In floating point, the smoothed mean under the two-state strategy differs
+from the one under the recommended strategy by $1.247$ times the amount used
+in the program. At the value of $\gamma$ used there, $E_\gamma$ of the linear
+component is $9.85\times10^{-8}$ and not $4.56\times10^{-8}$, and the ratio
+$(g-(\gamma-1)\mathsf B)/E_\gamma$ is $3.54$ and not $7.643$. The impulse is
+too small to make up the difference. Hence this deviation does not show that
+a nonlinear deviation requires a sanction above $z_B^\ast$. Whether one does,
+at a positive amplitude, is open.
+\end{remark}
+
+\begin{remark}[a first-order value that is not a threshold]
+\label{ha:rem:tangent}
+For a one-parameter family of deviations of amplitude $\epsilon$ along a
+direction $\chi$, the ratio of Lemma~\ref{ha:lem:thr} has a formal
+first-order limit as $\epsilon\to0$, in which the likelihood ratio of
+the record is replaced by its tangent score. For odd directions with
+vanishing linear (first-chaos) component this first-order ratio has been
+enclosed in interval arithmetic: for
+$\chi(e)=e\exp(-e^2/(2R^2))$ minus its linear projection, $R=1.84$, the
+enclosure is $[7.771223,\,7.776023]$, and for $\chi(e)=\tanh(0.30\,e)$
+minus its linear projection it is $[7.769393,\,7.773477]$. The
+reduction to the enclosed quantities is implemented in the generating program and is not
+reproduced as a proof here, and the two enclosures are recorded from its
+output without an independent recomputation. The number
+$7.771223$ is therefore a lower bound for a first-order quantity. It is
+not a finite-amplitude statement: turning it into a threshold for an
+actual deviation requires a bound on the law of the full record under a
+nonlinear deviation of positive amplitude, for which the filtering error
+is no longer Gaussian, and no such bound has been obtained for these
+directions (after removal of the linear projection they are unbounded).
+No finite-amplitude statement is available
+(Remark~\ref{ha:cert:nonlin}). Whether the minimal sanction size against all
+admissible deviations lies near $7.6437$, near $7.77$ or elsewhere is
+open. A first-order problem in two Gaussian coordinates, with one
+sanction required to deter every bounded odd direction, is solved
+exactly in Section~\ref{cb:sec:ceil}: at the benchmark its smallest cap
+is about $226.13$ (Theorem~\ref{cb:thm:ceil}, Numerical
+result~\ref{cb:num:zstar}), and for the single linear direction it
+returns $z_B^\ast$. That value is again a first-order one and not a
+threshold for a deviation of positive amplitude.
+\end{remark}
+
+\endgroup

@@ -6,7 +6,7 @@
 \providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
 \providecommand{\Gmax}{}\renewcommand{\Gmax}{G_{\max}}
 \noindent
-The baseline model and theorem are those of Chapter~\ref{sec:strategic}.
+The baseline is the one-lot economy of Section~\ref{sec:law3-model} with Theorem~U, and the ordering of rents in Section~\ref{sec:law3-descent}. Both are proved in Part~1.
 The strategic law of the deadline auction says that a second informed
 trader earns a rent of order \(\sqrt\Delta\) when auctions are
 \(\Delta\) apart, so that fast trading supports exactly one insider over
@@ -685,6 +685,18 @@ For all $n\ge2$, $\rho\in(0,1)$, $\Delta>0$ there is exactly one equilibrium in 
 linear Markov class with finite continuation values. It is $r_t=R(\theta_{t-1})$,
 $R:=1-\mu$ nondecreasing. Inequalities H1 and H2 hold, H1 with $K_t<\frac12$.
 \end{corollary}
+
+In words, for Theorem~\ref{dh:thm:exist} and this corollary: when each
+insider sees the fact with an error of his own, there is exactly one
+linear equilibrium with finite values, for every number of insiders from
+two on, every correlation of the signals strictly between zero and one,
+and every auction interval. One curve describes it: it says how strongly
+insiders trade in an auction, given what the market has already
+learned. The curve exists because a monotone iteration
+converges to it, and every other path is excluded because values along it
+would not stay finite. The corollary says nothing about nonlinear
+strategies or about signals of unequal precision.
+
 \begin{proof}
 Necessity: the recursion theorem, admissibility and Theorem~\ref{dh:thm:unique}. Existence: take
 the curve path. Theorem~\ref{dh:thm:H}(1) gives H1. By Theorem~\ref{dh:thm:long},
@@ -733,6 +745,17 @@ The best response to the equilibrium profile is unique among admissible
 strategies. As \(t\to\infty\), \(S(t)\sim\chi/(n\nu t)\). For \(\rho=1\)
 and \(n\ge2\) there is no equilibrium in the class.
 \end{theorem}
+
+In words: with continuous trade the whole equilibrium can be written down
+through one special function. It gives how far the price moves with the
+order flow, how hard each insider trades, and what each earns. What the
+market does not know falls in the long run like one over time and never
+vanishes at a finite date. The formula needs signals that are not
+identical: with identical signals and two or more insiders there is no
+equilibrium of this class. The theorem concerns continuous time only.
+That the equilibria of the auction game converge to it is
+Corollary~\ref{dh:cor:limit}.
+
 
 \begin{proof}
 \emph{Filtering.} On the path the flow is
@@ -1186,6 +1209,16 @@ count is \(N\) for \(k<\pi_N^c(\rho)\), and
 \(\rho=1\) the baseline gives \(\tfrac13\).
 \end{proof}
 
+In words: when each insider sees the fact with an error of its own, the
+insiders do not compete all their profit away, because each still knows
+something that the others do not. A second insider therefore enters if the fact
+is cheap enough, however fast trading is. At a given positive cost this makes no
+difference once the signals are nearly equal: one insider enters, and about a
+third of the variance remains. If the cost goes to zero first, the whole pool
+enters, and the error that remains tends to zero, not to a third, as the
+signals become equal. The corollary covers linear strategies and entry
+that is observed and not randomised.
+
 \begin{remark}[reading]\label{bl:rem:reading}
 For a given research cost, a
 small amount of signal dispersion does not admit a second insider, and
@@ -1453,7 +1486,9 @@ All computations use units \(\nu=\sigma=\Sigma_0=1\), so that
 (Sections~\ref{bl:sec:hetero}--\ref{bl:sec:limits}), the rigidity
 operator and the one-shot binary auction (Theorem~\ref{bl:thm:rigid} and
 Proposition~\ref{bl:prop:binary}), and the dynamic binary auction. The
-scripts are not part of the public repository.
+scripts are not distributed with this edition and are not in its public
+files, so the numbers can be checked only by a new computation from the
+method stated below. No proof uses them.
 
 \subsection{Heterogeneous signals}
 

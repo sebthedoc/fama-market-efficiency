@@ -659,7 +659,27 @@ At \(\lambda'=2\lambda\) and \(t\le0.02\) the bracket is at most
 \(1.016\), so \(\Lambda_h\ge t\,b_0-1.016\,t^2>0\), and
 \(\Lambda_h\le-t\,b_0+0.24\,I_ht^2<0\) at \(\varepsilon=0\). So the zero
 has \(0<\lambda'<2\lambda\), and
-\(|\lambda'-\lambda|\le1.016\,t/I_e\le0.0502\,t\). For the second claim
+\(|\lambda'-\lambda|\le1.016\,t/I_e\le0.0502\,t\).
+
+Existence and uniqueness of the zero need no quadrature. The constants
+\(I_h=B(\tfrac13,\tfrac12)\) and \(b_0\) are in closed form, so
+\(\Lambda_h(d,0)\le-t\,b_0+0.24\,I_ht^2<0\) for \(t\le0.0196\). By
+Lemma~\ref{bd:lem:F}(b), \(\cD(\ell;\varepsilon)-\cD(\ell;0)\) lies
+between \(0\) and
+\(\tfrac18\sum_{k\ge2}\min\{1,e^{-kt/8}/c\}\le(1+|\ell|/2)/t\), which is
+integrable against \(h\). So \(\Lambda_h\) is continuous in
+\(\varepsilon\), and as \(\varepsilon\uparrow1\) it tends to the integral
+of \(h\) against the limit of \(\cD\). In that limit only the first term
+of the sum in \eqref{bd:eq:Delta} is left, and
+\(2F_s=F''-\tfrac14F\), so the limit of \(\cD\) is
+\[
+\frac1{4c}\Bigl[\Bigl(\frac2t-\frac14\Bigr)F(t,\ell)+\frac{F'(t,\ell)^2}{F(t,\ell)}\Bigr]>0 .
+\]
+Hence \(\Lambda_h\) changes sign on \([0,1)\), exactly once because it is
+strictly increasing. The orders of the two error terms use only that
+\(I_e\) and \(I_Q\) are finite, which is Lemma~\ref{bd:lem:F}(d).
+
+For the second claim
 let \(d\le0.1\). Then \(\varepsilon=\lambda'd^6\) with
 \(|\lambda'/\lambda-1|\le49.1\,d^2\le0.491\), so
 \(1-10.7\,d^2\le(\lambda'/\lambda)^{1/6}\le1+8.2\,d^2\). By
@@ -750,8 +770,8 @@ hypotheses.
 
 \subsection{Numerical verification}\label{bd:sec:num}
 
-A numerical check in the companion repository runs 43 tests of the
-statements of this section, all of which pass. It covers the polynomial
+A numerical check, whose program is not distributed with this edition, runs
+43 tests of the statements of this section, all of which pass. It covers the polynomial
 identities of Lemma~\ref{bd:lem:F} and of the proof of
 Theorem~\ref{bd:thm:B} in exact rational arithmetic, including
 \(c^3/24-c^5/8=4cS_2\) and the constants \(\alpha_k\); the elementary

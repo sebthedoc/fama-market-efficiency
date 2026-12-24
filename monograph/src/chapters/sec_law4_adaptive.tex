@@ -20,7 +20,7 @@ inside a band $|e|<L^*$ and reflection at its edge
 maximal sustainable fixed charge does not depend on the capacity
 technology at all. It follows from the innovations identity alone, with
 a jump in the pricing-error variance of at least $V_0(F/\cz)^2$
-(Theorem~\ref{la:thm:univ}). In every class of profiles solved below
+(Theorem~\ref{la:thm:univ}). Among the stationary profiles of every class solved below
 the surplus has an interior maximum in the variance and the fold of
 Law IV persists, with the threshold moved up
 (Theorems~\ref{la:thm:score}, \ref{la:thm:env} and~\ref{la:thm:gauss}).
@@ -28,14 +28,16 @@ Third, the constant $2k$ is a property of commitment. Under exact
 Bayesian pricing and a Brownian fundamental there is an explicit family
 of non-Gaussian stationary profiles whose static floor is $2k/3$, below
 the $4k/\pi$ of the linear rule with contingent capacity
-(Theorem~\ref{la:thm:env}). Whether some positive floor holds for all
-privately adapted strategies with a Gaussian fundamental is not
-decided in this section, and Proposition~\ref{la:prop:novar} explains
-why no argument based on the posterior variance can decide it
-(Section~\ref{gf:sec} shows that public Gaussian burst schedules drive
-the time-averaged variance to zero as $F/\ell_G+O(F^2)$ for $a>0$, while
-Section~\ref{rc:sec} removes the filter-regularity assumption from the collapse bound, and Theorem~\ref{cl:thm:clockless} decides the
-question in the negative, without a public schedule).
+(Theorem~\ref{la:thm:env}). No positive floor holds for all
+privately adapted strategies: Theorem~\ref{pq:thm:zero} shows this for
+every finite rent. The sections that follow say how fast the error can be
+made small when a surplus $F$ is required: of order $F/\ell_G$ with public
+Gaussian burst schedules for $a>0$ (Section~\ref{gf:sec}), still of order
+$F$ without a public schedule (Theorem~\ref{cl:thm:clockless}), and of
+order $F/\ln(1/F)$ with private coins (Section~\ref{df:sec}).
+Proposition~\ref{la:prop:novar} explains why the argument from the
+posterior variance that works for committed capacity cannot give a floor here, and Section~\ref{rc:sec}
+removes the filter-regularity assumption from the collapse bound.
 
 Throughout, $k>0$, $\vk=\sqrt{2k}$, $\cz=\sz\sqrt\Sigma$,
 $A(V)=\Sigma-2aV$, $c(V)=\sz\sqrt{A(V)}$ and $V_0=\Sigma/(2a)$, as in
@@ -218,6 +220,15 @@ $D(L-\vk)/(2\lambda\mathcal E(L))$, and smooth fit in
 $L$.
 \end{theorem}
 
+In words: against a linear price rule a trader with capacity on demand does not
+trade while the pricing error is small, and at the edge of a band sends just
+enough orders to keep the error inside it. The band arises because each unit of
+order costs $\vk$ whatever its size, so a small error is not worth trading on.
+Steep barrier rules come as close to the best payoff as wished. That payoff is
+larger than the best one with committed capacity whenever the latter is
+positive. The theorem takes the price rule as given. It does not say that the
+barrier rule is an equilibrium with the price that would be correct for it.
+
 \begin{proof}
 (a) By Lemma~\ref{la:lem:fb}, $w\in C^2$ with bounded second derivative.
 It\^o's formula along \eqref{la:eq:state} gives
@@ -257,6 +268,18 @@ $\rho_M$ is at least $Z_0$, and with $y=|e|-L^*$,
  +\frac{\sqrt\pi}{4}\Bigl(\frac{D}{\lambda M}\Bigr)^{3/2}\Bigr).
 \]
 Multiplying by $\eta/\lambda$ gives the claim.
+
+For the statements on reflection let $L>\vk$ and let $e$ be the diffusion
+$de=-\eta e\,dt+\sqrt D\,dB^\circ$ reflected at $\pm L$, the orders being
+the pushing process divided by $\lambda$. Its stationary density is
+$\rho(e)=e^{-\eta e^2/D}/Z$ on $[-L,L]$ with
+$Z=2\int_0^Le^{-\eta s^2/D}ds$. It\^o's formula for $e^2/2$ shows that the
+expected pushing per unit time is $(D/2-\eta\int e^2\rho)/L$, and one
+integration by parts gives $D/2-\eta\int e^2\rho=DL\rho(L)$. An order is
+sent at $|e|=L$ only and in the direction of $e$, so the payoff per unit
+time is $(L-\vk)\,D\rho(L)/\lambda=D(L-\vk)/(2\lambda\mathcal E(L))$. As
+$M\to\infty$ the densities $\rho_M$ converge to $\rho$ with $L=L^*$, and by
+(b) the payoffs converge to $\Gamma^{\rm od}$.
 
 (c) The upper inequality is \eqref{la:eq:gamma}. For the lower one let
 $(z^*e,T^*)$ be the committed optimum, with stationary Gaussian error of
@@ -333,6 +356,13 @@ by at least
 \]
 as the fixed charge crosses $\mathfrak F$.
 \end{theorem}
+
+In words: a fixed charge is paid out of trading revenue, and revenue is limited
+by how fast the price can take in information. A market that pays $F$ is
+therefore better informed than one without trade by a definite amount, and it
+cannot fade out gradually as $F$ rises: when the charge becomes too high,
+trading stops and the error jumps. The theorem does not give the value of the
+largest charge for capacity on demand, only two bounds for it.
 
 \begin{proof}
 The first display of the proof of Theorem~CAP uses the innovations
@@ -427,7 +457,9 @@ Hence, for every function $G$ of the variance alone, the supremum over
 $\varphi$ of $r(\rho,\varphi)+G'(v)(A(v)-c^2/\sz^2)$ at a given revenue
 $c$ equals its value at zero rent, and the certificate method of
 Theorem~\ref{dy:thm:hjb} applied with the state $v$ returns only the
-bound $\Pi\le c(V)$ of Theorem~\ref{la:thm:univ}.
+bound $\Pi\le c(V)$ of Theorem~\ref{la:thm:univ}. For a random posterior,
+where $G(v)$ also has an It\^o term, the same holds if the support of
+$\rho$ is unbounded on both sides.
 \end{proposition}
 
 \begin{proof}
@@ -442,6 +474,20 @@ $|c|$, and for $c=0$ with $\varphi=0$. The conclusion is not an artefact
 of an uncentred rule: with $\hat x_R=\int\varphi_R\rho$ the centred rule
 $\varphi_R-\hat x_R$ has the same revenue, because $\int e\rho=0$, and
 rent at most $2|c|/R$.
+
+If the posterior is random, a function $G(v)$ of class $C^2$ also has the
+It\^o term $G''(v)M^2/(2\sz^2)$, where $M=\int e^2(\varphi-\hat x)\rho$ is
+the noise coefficient in \eqref{la:eq:v}. Assume in addition that the
+support is unbounded on both sides, and let $c>0$. For $R^2>v$ put
+$P_\pm=\int_{\{\pm e>R\}}\rho$, $E_\pm=\int_{\{\pm e>R\}}|e|\rho$ and
+$Q_\pm=\int_{\{\pm e>R\}}(e^2-v)\rho>0$, and take
+\[
+ \varphi_R=\frac{c\,\bigl(Q_-\mathbf 1_{\{e>R\}}-Q_+\mathbf 1_{\{e<-R\}}\bigr)}
+ {E_+Q_-+E_-Q_+}.
+\]
+Then $\int e\varphi_R\rho=c$, $\int(e^2-v)\varphi_R\rho=0$, so $M=0$, and
+$\int|\varphi_R|\rho\le c/R$ because $RP_\pm\le E_\pm$. Hence the It\^o
+term does not help. For $c<0$ replace $\varphi_R$ by its negative.
 \end{proof}
 
 A static account of rent at a given posterior therefore gives nothing:
@@ -461,7 +507,8 @@ noise coefficient of \eqref{la:eq:ks} vanishes if and only if
 \begin{equation}\label{la:eq:score}
  \varphi_t(e)-\hat x_t=-c_t\,\partial_e\ln\rho_t(e).
 \end{equation}
-The posterior density of the error is then deterministic and solves
+The posterior density of the error then solves, path by path (it is
+deterministic when $c_t$ is),
 \begin{equation}\label{la:eq:fp}
  \partial_t\rho=a\,(e\rho)'+\tfrac12\Bigl(\Sigma-\frac{c_t^2}{\sz^2}\Bigr)\rho'' .
 \end{equation}
@@ -476,7 +523,7 @@ Finally $-c\int e\rho'=c\int\rho=c$.
 \end{proof}
 
 A profile is \emph{of deterministic shape} if it satisfies
-\eqref{la:eq:score}, and \emph{centred} if $\hat x=0$. Centred profiles
+\eqref{la:eq:score} with a deterministic $c_t$, and \emph{centred} if $\hat x=0$. Centred profiles
 keep the order flow a Brownian motion, as in the stealth theorem of
 Chapter~\ref{sec:cap}. For a symmetric density the centred rule has the
 least rent among the rules \eqref{la:eq:score}, because
@@ -629,7 +676,7 @@ Let $a>0$ and consider centred profiles of deterministic shape with
 $v_0\le V_0$.
 \begin{enumerate}
 \item[(i)] A stationary one has a Gaussian posterior and a linear rule:
-it is a profile of Theorem~\ref{dy:thm:sc}, and its surplus is
+if $c>0$ it is a profile of Theorem~\ref{dy:thm:sc}, and its surplus is
 $\Phi_{2k/\pi}(V)$.
 \item[(ii)] Along every solution of \eqref{la:eq:fp},
 $\dot v=A(v)-c_t^2/\sz^2$ and the flow of surplus is at most
@@ -639,7 +686,10 @@ $\limsup_H\Pi_H\le F_c(k/3)$.
 orders, then $\limsup_H\Pi_H\le F_c(2k/\pi)$, and this value is attained by the
 stationary linear profile at $V_1(2k/\pi)$.
 \end{enumerate}
-In this class the fold of Law IV therefore survives exactly, with $k$
+Among the stationary profiles of this class the fold of Law IV therefore
+survives exactly (time-dependent profiles keep the threshold, but by
+public bursts their average variance at small charges lies below $V_-(F)$,
+as in Theorem~\ref{dy:thm:frontier}), with $k$
 replaced by $2k/\pi$: the peak variance obeys the cubic
 $V_1^3=(4k/\pi)V_0^2$, the threshold is
 $\cz(1-V_1/V_0)^{3/2}$, the two branches $V_\pm(F)$ merge with a
@@ -732,7 +782,7 @@ the factor $1-\vk/L$, and the gap between $m=\E c_t$ and
 $(\E c_t^2)^{1/2}=c(V)$ caused by fluctuations of the conditional
 revenue. For $a=0$ the second source is absent
 (Theorem~\ref{la:thm:score}). For $a>0$ it is not, and the surplus of
-threshold profiles is obtained by computation.
+threshold profiles with constant $M$ and $L$ is obtained by computation.
 
 \begin{numresult}[threshold profiles under the exact filter]
 \label{la:num:filter}
@@ -793,19 +843,18 @@ $V_0(\mathfrak F/\cz)^2$ (Thm.~\ref{la:thm:univ}) &
 the value of $\mathfrak F$ in $[F_c(2k/\pi),\cz]$; computed
 $\mathfrak F\gtrsim0.55$ at the benchmark (Num.~\ref{la:num:filter})\\[2pt]
 fold and cubic law &
-exact in the class of deterministic shape, $a>0$:
+exact among stationary profiles of deterministic shape, $a>0$:
 $V_1^3=(4k/\pi)V_0^2$ (Thm.~\ref{la:thm:gauss}) &
 single-peaked surplus of threshold profiles, by computation\\[2pt]
 floor $2k$ &
 replaced by $4k/\pi$ (linear rule) and by $2k/3$ (best score profile,
 $a=0$; Thm.~\ref{la:thm:env}); positive floor for threshold-supported
 strategies (Thm.~\ref{ca:thm:thr}) &
-a positive floor for all privately adapted strategies: ruled out when
-public Gaussian burst schedules are admitted ($V=F/\ell_G+O(F^2)$,
-Thm.~\ref{gf:thm:zero}), and also without a public schedule
-(Thm.~\ref{cl:thm:clockless}); open only for memoryless rules
-(Sec.~\ref{cl:sec:open}), and no variance-based certificate can
-prove one (Prop.~\ref{la:prop:novar})\\
+no positive floor over all privately adapted strategies (proved:
+Thm.~\ref{pq:thm:zero}; rates in Thms.~\ref{gf:thm:zero},
+\ref{cl:thm:clockless} and Cor.~\ref{df:cor:log}); open: a floor for
+memoryless rules (Sec.~\ref{cl:sec:open}), which no certificate in the variance
+alone can prove if the posterior is unbounded on both sides (Prop.~\ref{la:prop:novar})\\
 \bottomrule
 \end{tabular}
 \end{center}

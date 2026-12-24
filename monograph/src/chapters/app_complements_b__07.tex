@@ -1,0 +1,161 @@
+% piece of app_complements_b
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\section{A first-order sanction ceiling against odd nonlinear
+deviations}\label{cb:sec:ceil}
+
+Section~\ref{ha:app:dev} leaves open how large a bounded sanction must
+be to deter all nonlinear deviations, and records first-order values
+for particular directions. This section solves a first-order version of
+that problem exactly, in a reduced form with two Gaussian coordinates:
+the set of caps at which one bounded sanction deters every bounded odd
+direction at first order is described by a one-dimensional inequality
+(Theorem~\ref{cb:thm:ceil}). At the benchmark parameters the smallest
+such cap is about $226.13$, thirty times the value $z_B^\ast$ calibrated
+on linear deviations (Numerical result~\ref{cb:num:zstar}). The theorem
+concerns first-order scores only. It gives no threshold for a deviation
+of positive amplitude, and the reduction of the model of
+Chapter~\ref{sec:timing} to the two-coordinate score is not derived
+here.
+
+Let $X,Y$ be independent standard Gaussian variables, $q_1,q_2>0$, and
+for a bounded odd function $g$ let
+\[
+ \Lambda_g(x,y)=q_1\,x\,g(y)
+ +q_2\bigl(y\,g(y)-\E[Yg(Y)]\bigr).
+\]
+The function $\Lambda_g$ plays the role of the first-order likelihood
+score of a deviation in the direction $g$, and $\E[Yg(Y)]$ that of its
+first-order gain. For a cap $Z>0$ and a budget $\mathsf B>0$ let
+$\mathcal C(Z,\mathsf B)$ be the set of measurable
+$F:\R^2\to[0,Z]$ with $\E F(X,Y)\le\mathsf B$ and
+\[
+ \E\bigl[F\,\Lambda_g\bigr]\ge\E[Yg(Y)]\qquad
+ \text{for every bounded odd $g$ with }\E[Yg(Y)]>0 .
+\]
+Let $\mathsf H(a)=Z\,\varphi(\Phi^{-1}(1-a/Z))$ for $0<a<Z$ and
+$\mathsf H(0)=\mathsf H(Z)=0$, where $\varphi$ and $\Phi$ are the
+standard normal density and distribution function. By the
+Neyman--Pearson lemma, $\mathsf H(a)$ is the largest value of
+$|\E[Xf(X)]|$ over measurable $f:\R\to[0,Z]$ with $\E f(X)=a$; it is
+concave, and increasing on $[0,Z/2]$. For $y\ge0$ and
+$0\le\mathsf b\le\mathsf B$ let
+\[
+ p_Z^{\mathsf b}(y)=\inf\bigl\{a\in[0,Z]:\ q_1\mathsf H(a)
+ \ge y\,|1-q_2(a-\mathsf b)|\bigr\},\qquad p_Z=p_Z^{\mathsf B}.
+\]
+
+\begin{theorem}[exact one-dimensional criterion]\label{cb:thm:ceil}
+Let $\mathsf B>0$ and $Z>2(\mathsf B+1/q_2)$. Then
+$\mathcal C(Z,\mathsf B)\ne\emptyset$ if and only if
+\[
+ \E\,p_Z(|Y|)\le\mathsf B .
+\]
+In that case there is $F\in\mathcal C(Z,\mathsf B)$ with
+$\E[F\Lambda_g]=\E[Yg(Y)]$ for all bounded odd $g$. The set
+$\mathcal C(Z,\mathsf B)$ increases with $Z$, so the admissible caps
+form a half-line.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} Let $F\in\mathcal C(Z,\mathsf B)$. Replacing
+$F(x,y)$ by $\frac12(F(x,y)+F(-x,-y))$ preserves all constraints,
+because $\Lambda_g(-x,-y)=\Lambda_g(x,y)$. Then
+$a(y)=\E F(X,y)$ is even, $b_1(y)=\E[XF(X,y)]$ is odd, and with
+$\mathsf b=\E F\le\mathsf B$,
+\[
+ \E[F\Lambda_g]-\E[Yg(Y)]=\E\bigl[g(Y)\,r(Y)\bigr],\qquad
+ r(y)=q_1b_1(y)+q_2\,y\,(a(y)-\mathsf b)-y .
+\]
+The linear functional $g\mapsto\E[g(Y)r(Y)]$ on bounded odd functions
+is nonnegative on the half-space $\{\E[Yg(Y)]>0\}$, hence vanishes on
+the hyperplane $\{\E[Yg(Y)]=0\}$ and is a nonnegative multiple of
+$g\mapsto\E[Yg(Y)]$. As $r$ is odd, $r(y)=\chi y$ almost everywhere
+with $\chi\ge0$. Since $|b_1(y)|\le\mathsf H(a(y))$, for almost every
+$y>0$
+\[
+ q_1\mathsf H(a(y))\ge y\,\bigl|1+\chi-q_2(a(y)-\mathsf b)\bigr| .
+\]
+This implies $a(y)\ge p_Z^{\mathsf b}(y)$: if
+$a(y)\le\mathsf b+1/q_2$, the right side does not increase when $\chi$
+is replaced by $0$, and
+$p_Z^{\mathsf b}(y)\le\mathsf b+1/q_2$ always, because the defining
+inequality holds at $a=\mathsf b+1/q_2<Z$. Taking expectations,
+$\E\,p_Z^{\mathsf b}(|Y|)\le\mathsf b$. Now let
+$\mathsf b<\mathsf b'\le\mathsf B$. On $[0,\mathsf b'+1/q_2]$ the
+function $\mathsf H$ increases, since $\mathsf B+1/q_2<Z/2$, so
+$a\mapsto q_1\mathsf H(a)-y(1-q_2(a-\mathsf b))$ increases there and
+$p_Z^{\mathsf b}(y)$ is its first zero. Raising $\mathsf b$ lowers this
+function, and raising $\mathsf b$ and $a$ by the same amount does not
+lower it. Hence
+\[
+ p_Z^{\mathsf b}\le p_Z^{\mathsf b'}
+ \le p_Z^{\mathsf b}+(\mathsf b'-\mathsf b),
+\]
+so $\mathsf b\mapsto\E\,p_Z^{\mathsf b}(|Y|)-\mathsf b$ is
+nonincreasing on $[0,\mathsf B]$, and
+$\E\,p_Z(|Y|)\le\mathsf B$.
+
+\emph{Sufficiency.} For each $y\ge0$ the set of $a\in[0,Z]$ with
+$q_1\mathsf H(a)\ge y\,|1-q_2(a-\mathsf B)|$ is an interval, by
+concavity of the difference, and contains $p_Z(y)$ and
+$\mathsf B+1/q_2$. The convex combinations
+$(1-\vartheta)p_Z(y)+\vartheta(\mathsf B+1/q_2)$ have mean at most
+$\mathsf B$ at $\vartheta=0$ and above $\mathsf B$ at $\vartheta=1$, so
+some $\vartheta$ gives a measurable $a(|y|)$ in the interval with
+$\E\,a(|Y|)=\mathsf B$. For $y\in\R$ put
+$\beta_1(y)=y\,(1-q_2(a(|y|)-\mathsf B))/q_1$, so that
+$|\beta_1(y)|\le\mathsf H(a(|y|))$, and let $F(\cdot,y)$ be the mixture
+of $Z\mathbf 1_{\{x>c\}}$ and $Z\mathbf 1_{\{x<-c\}}$, with
+$Z(1-\Phi(c))=a(|y|)$, whose weights give
+$\E[XF(X,y)]=\beta_1(y)$. Then $\E F=\mathsf B$ and $r\equiv0$, so
+$\E[F\Lambda_g]=\E[Yg(Y)]$ for every bounded odd $g$. Monotonicity in
+$Z$ is immediate from the definition.
+\end{proof}
+
+\begin{numresult}[the benchmark]\label{cb:num:zstar}
+Let $\mathsf B=0.069676862997311709$, the budget of
+Section~\ref{ha:app:dev}, and
+\[
+ q_1=3.11348261007944622,\qquad q_2=0.519934732255679085 .
+\]
+Then $2(\mathsf B+1/q_2)=3.98599$, and evaluation of
+$\E\,p_Z(|Y|)-\mathsf B$ by quadrature at $30$ digits gives a sign
+change at
+\[
+ Z^\ast=226.12839 ,
+\]
+with $\E\,p_Z(|Y|)=0.0743037$, $0.0703162$ and $0.0659384$ at
+$Z=100$, $200$ and $500$. By Theorem~\ref{cb:thm:ceil}, $Z^\ast$ is the
+infimum of the caps $Z$ with
+$\mathcal C(Z,\mathsf B)\ne\emptyset$. For a single direction the
+Neyman--Pearson lemma gives the smallest cap directly: for $g(y)=y$ it
+is $7.643619099703$, with multiplier $11.01649093227$, and for
+$g=\operatorname{sign}$ it is $206.82776$. These are floating-point
+values and not interval enclosures; two independent implementations
+agree on $Z^\ast$ to $10^{-9}$, and two further ones of lower accuracy
+give $226.128389$ and $226.12840$.
+\end{numresult}
+
+\begin{remark}\label{cb:rem:ceil}
+The value and the multiplier for $g(y)=y$ coincide, to the thirteen
+digits computed, with $z_B^\ast$ and $\kappa^\ast$ of
+Section~\ref{ha:app:dev}. This identifies $(q_1,q_2,\mathsf B)$ as the
+parameters of the stationary benchmark; the two coefficients are taken
+from the computation behind that section and have not been derived
+again here. The single direction $g=\operatorname{sign}$ already
+requires a cap of $206.8$, because $\Lambda_{\operatorname{sign}}$ has
+Gaussian tails. Three cautions apply. The directions are bounded and
+odd, and enter through $\Lambda_g$ alone. The directions of
+Remark~\ref{ha:rem:tangent} have vanishing linear component and are
+unbounded, so they are not among the directions constrained here; the
+enclosures recorded there concern a different first-order ratio, and
+they neither bound $Z^\ast$ nor are bounded by it. And nothing here
+concerns positive amplitudes: whether a
+bounded sanction of any size deters all admissible deviations of
+positive amplitude remains open.
+\end{remark}
+
+\par\endgroup
+

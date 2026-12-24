@@ -1,0 +1,21 @@
+universal constants, upper ends
+ok   general: C(L=6.5) <= 130.26724 <= 131
+ok      u*L at L=6.5 is 0.00981246 > 1/131
+ok   centred: C(L=5) <= 37.30962 <= 38
+ok      u*L at L=5 is 0.0343183 > 1/38
+ok   second moment, general: C <= 15.604789 <= 16
+ok      u*L > 1/C^2
+ok   second moment, centred: C <= 8.1225358 <= 9
+ok      u*L > 1/C^2
+benchmark a=1/4, k=1/10, sigma_z=Sigma=1
+ok   equilibrium, long run, F=0.4655: V >= 6.4e-05 (right side 0.451063 < surplus 0.4655); (c/h,w/h,s/h,theta,l)=['0.277093', '0.0421097', '0.0837079', '0.00122824', '1.50181']
+ok     the same, centred: V >= 0.00026 (right side 0.457009 < surplus 0.4655); (c/h,w/h,s/h,theta,l)=['0.277064', '0.0421121', '0.083693', '0.00122846', '1.50232']
+ok   long run, elementary surplus bound only, F=0.0291: V >= 2.7e-06 (right side 0.0281653 < surplus 0.0291); (c/h,w/h,s/h,theta,l)=['0.269095', '0.025217', '0.0618482', '0.00043964', '4.92938']
+ok   two-state news, F=0.4757: V >= 1.7e-05 (right side 0.468735 < surplus 0.4757); (c/h,w/h,s/h,theta,l)=['0.489071', '0.0616775', '0.0199138', '0.00416879', '3.99112']
+positive payoff bound (floating point): 0.02915 at theta=0.90, T=2.52, rate used eps0=0.2848
+ok   positive payoff with theta=0.9, T=2.52, rate 0.284: Phi >= 0.0290727; horizon 100: surplus >= 0.02834 >= 0.0283 for every M >= 0.284
+ok   vanishing ceiling, H=100, E e_0^2<=2, F=0.0280 (allows epsilon=0.0003): V >= 2.6e-06 (right side 0.0274159 < surplus 0.0280); (c/h,w/h,s/h,theta,l)=['0.267962', '0.0251336', '0.0613326', '0.000437523', '4.99263']
+simulation: two-state fundamental, exact filter, orders with a private coin
+ok   tracking: E Z_v=+0.5484, E int yG=+0.5491, diff -0.0007 (se 0.0017); surplus +0.2495 <= E int yG
+ok   coin: push then harvest: E Z_v=+0.4153, E int yG=+0.4135, diff +0.0018 (se 0.0017); surplus +0.0186 <= E int yG
+failures: 0

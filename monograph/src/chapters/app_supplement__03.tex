@@ -1,0 +1,68 @@
+% piece of app_supplement
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\providecommand{\Nn}{}\renewcommand{\Nn}{\mathcal{N}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\section{Robustness note: strict benchmark matching}\label{ha:app:ncsr}
+
+Table~\ref{tab:emp-active} of Section~\ref{sec:emp-ncsr} reports mean
+net active returns of fund share classes against the additional style
+index of Form N-CSR filings. Those means are computed on all rows,
+including rows that are not uniquely linked to an index and are paired
+by filing order (Section~\ref{sec:emp-linkage}). An earlier parse of a
+separate sample of $110$ filings used a stricter rule: a share class is
+matched to an index only through a shared class identifier, or when its
+trust reports a single additional index whose values agree across the
+trust. No fallback across funds is used. The rule matched $789$ of
+$6{,}511$ share-class by horizon rows, from $29$ trusts.
+Table~\ref{ha:tab:strict} reports the equity and bond rows among them.
+
+\begin{table}[ht]
+\centering
+\caption{Mean net active return against the additional style index
+under strict matching, sample of 110 filings. $n$ rows, $G$ trusts,
+trust-clustered $t$-statistics. The six cells contain $315$ of the $789$
+matched rows; the other $474$ lie outside the equity and bond cells at
+the three horizons and are not tabulated.}\label{ha:tab:strict}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Mandate & Horizon & $n$ & $G$ & Net active (pp) & $t$ \\
+\midrule
+Equity & 1Y & 80 & 13 & $-2.37$ & $-1.35$ \\
+Equity & 5Y & 80 & 13 & $+0.26$ & $+0.40$ \\
+Equity & 10Y & 73 & 13 & $+0.46$ & $+1.17$ \\
+Bond & 1Y & 33 & 4 & $-0.20$ & $-0.18$ \\
+Bond & 5Y & 33 & 4 & $-0.10$ & $-0.17$ \\
+Bond & 10Y & 16 & 3 & $+0.05$ & $+0.11$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+None of the six means differs significantly from zero, whereas
+Table~\ref{tab:emp-active} reports $-2.75$, $-1.71$, $-0.62$ for equity
+and $-1.19$, $-0.89$, $-0.53$ for bonds, all significant. The comparison
+does not refute the main table. The strict sample is a small and
+selected subset of a different and smaller collection of filings, it has
+between $3$ and $13$ clusters per cell, and its confidence intervals are
+wide. The $95\%$ intervals implied by the reported means and
+$t$-statistics, with $G-1$ degrees of freedom, are about $[-6.2,1.4]$,
+$[-1.2,1.7]$ and $[-0.4,1.3]$ for equity at one, five and ten years. The
+first contains the main-table mean $-2.75$; the second and third
+exclude $-1.71$ and $-0.62$. The three bond intervals contain the
+corresponding main-table means. The same rule, applied on
+the same $110$ filings to the broad-based index instead of the style
+index, matches other rows: $1{,}883$ of $6{,}511$. On them the comparison retains a large negative ten-year
+equity mean ($-2.77$, $t=-5.16$, $n=246$, $G=34$). So these filings and this rule are not
+uninformative in general. The two samples differ, but the index matters
+too: for the $93$ equity share classes of $13$ trusts that are matched to
+both indices at ten years, the mean is $-4.03$ against the broad index
+and $+0.34$ against the style index. The conclusion is limited: the negative
+style-index means of Table~\ref{tab:emp-active} have not been shown to
+be robust to the linkage rule, and they should be recomputed on the
+uniquely linked rows of the main panel ($6{,}693$ of $8{,}731$ style
+rows, Table~\ref{tab:emp-linkage}) before they are relied on. Both
+samples contain surviving funds only.
+
+\endgroup

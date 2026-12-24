@@ -24,6 +24,9 @@ Checks performed:
      by the EXACT cross-term corrected (eps_var, eps_cov), OPEN=0).
 """
 import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
+import sys
 sys.dont_write_bytecode = True
 
 import json

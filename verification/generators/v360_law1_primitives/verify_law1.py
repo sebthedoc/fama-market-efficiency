@@ -4,6 +4,9 @@
 Single-threaded, deterministic (fixed seed). Run:  python3 verify_law1.py
 Exit code 0 iff every check passes. Each check prints one line.
 """
+import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")

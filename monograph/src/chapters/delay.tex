@@ -1,0 +1,261 @@
+% ===== module jd: rivals who react with a delay (follows module jc and jv) =====
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\jlw}{}\renewcommand{\jlw}{\mathsf w}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\section[Rivals who react with a delay]{Rivals who react with a delay}\label{jd:sec}
+
+In Section~\ref{jc:sec} prices can be right for all news because the rivals of a deviator react at once. Here they react to the flow only at the start of the next period. Does the floor for the error return? We have no theorem that says so. In the simplest symmetric game it does not for $\varepsilon$-equilibria with $\varepsilon$ measured on the scale of a single trader's surplus: there everybody is delayed and holds a constant rate for each state during a period, and for every $N\ge2$ a steady push makes the price accurate as the charge vanishes (Theorem~\ref{jd:thm:sym}). The traders then earn much less than $\varepsilon$, and the question for exact equilibria is open.
+
+What matters is whether a deviator can time her trades within the period. If she can, by the flow or by a schedule fixed in advance, then $N$ traders with constant rates can sustain only a bounded push, and the error of such approximate equilibria is bounded from below (Theorem~\ref{jd:thm:floor}, Proposition~\ref{jd:prop:sched}). This is not a floor for equilibria: a deviator who sees the flow leaves no exact equilibrium with constant rates (Proposition~\ref{jd:prop:none}).
+
+\subsection{The game}
+
+The value has two states, as in Section~\ref{dq:sec}. We take $V_0=\sz=1$, so that $\mu=\pm1$, with switches at the rate $a/2$ each way, and write $q$ for the public probability of the high state. There are $N\ge1$ traders. All see $\mu$ and the flow. Time is divided into periods of length $\delta_*$.
+
+A \emph{period profile} gives trader $i$ in each period a rate $x^i_+$ in the high state and $x^i_-$ in the low one. The two numbers are functions of the flow up to the start of the period. So within a period she reacts at once to her news, and not at all to the flow. Let $X_\pm=\sum_ix^i_\pm$ and $D=X_+-X_-$. We assume $D\ge0$: orders push the price towards the value. The case $D=0$ is allowed and plays no role. The price is the exact Bayesian one. As $D$ is public, $q$ is a diffusion within a period, with the response $G=D\,q(1-q)$ to the flow.
+
+A \emph{deviation} is any order with rates of finite energy, and it may use the flow without delay. The question is what a trader can do whom nobody answers before the period ends. Payoffs are discounted at the rate $r>0$: trader $i$ has $\E\int_0^\infty e^{-rt}(x^ie-\vk|x^i|)\,dt$. The comparison is not symmetric: the deviator uses the flow and the age of her news at once, while the profile uses neither within a period. This is why exact equilibria cannot exist here (Proposition~\ref{jd:prop:none}). Section~\ref{jd:sec:sym} treats the symmetric game.
+
+\begin{theorem}[a bound for the push in approximate equilibria]\label{jd:thm:floor}
+Suppose that from the start of every period on, given the flow, no trader gains more than $\varepsilon\ge0$ by a deviation. There is a universal $c>0$ such that for $\vk\le c/N^2$ all periods have $D\le\bar D$, and
+\[
+ \liminf_{t\to\infty}\E(\mu_t-p_t)^2\ \ge\ \Bigl(1+\frac{\bar D^2}{8a}\Bigr)^{-1} .
+\]
+If $\tau=\min(\delta_*,1/r)$, $\mathsf m=\frac12-\frac{1-e^{-a\tau}}{2a\tau}$ and $\Lambda=\frac{1+a\tau}{\mathsf m\tau}$, one may take, with a universal $C$,
+\[
+ \bar D=\max\Bigl\{D_1,\ \frac{CN}{\mathsf m\tau}\Bigl(\frac{\sqrt a}r+\frac1{\sqrt a}+N\varepsilon\Bigr)\Bigr\},\qquad
+ D_1=CN\sqrt{\Lambda\ln\bigl(2+N^2\Lambda/a\bigr)} .
+\]
+\end{theorem}
+
+\emph{In plain words.} The value is high or low, and during a period each trader trades at a fixed rate in the direction of the news, without looking at the flow. If all together push hard, the price is accurate. But then one of them can hold back and trade so that the public stays in doubt, and she earns on this doubt until the period ends. The harder the common push, the more she earns. So if nobody can gain more than $\varepsilon$, the push is bounded and the price keeps an error. This is a statement about approximate equilibria with fixed rates, for charges that are small but not too small. It is not a floor for exact equilibria, which do not exist in this class.
+
+In the original units $e^2$ is measured in $V_0$, $\vk$ in $\sqrt{V_0}$ and $D$ in $\sz$. For fixed $\varepsilon$ the statement has content only for charges that are not too small, by the next result. It is not a floor in the limit $k\to0$.
+
+\begin{proposition}[no exact equilibrium]\label{jd:prop:none}
+For $0\le\vk<1$ no period profile is an equilibrium: some trader gains by a deviation from the start of some period on. For fixed $a,\delta_*,r,N,\varepsilon$ no period profile satisfies the assumption of Theorem~\ref{jd:thm:floor} if $\vk$ is small enough.
+\end{proposition}
+
+\subsection{What a deviator can earn}
+
+\begin{lemma}\label{jd:lem:pot}
+Let the state be high during $[t_1,t_2]$, let $\xi=x^i_+$ be the rate that the public expects of trader $i$, and let her trade at the rate $x$ instead, while the others follow the profile. With $u=1-q$ and $\Phi=\frac2D\ln\frac1q\ge0$,
+\[
+ \E\int_{t_1}^{t_2}x\,e\,dt=\E\Phi(q_{t_1})-\E\Phi(q_{t_2})+\E\int_{t_1}^{t_2}\Bigl[Du\Bigl(\frac{2\xi}D-u\Bigr)-\frac{a(u-q)}{Dq}\Bigr]dt .
+\]
+In the low state the same holds with $q$ and $u$ exchanged and $\xi=-x^i_-$.
+\end{lemma}
+\begin{proof}
+Here $e=2u$. The belief has the drift $\frac a2(u-q)+G(x+X_+-\xi-qX_+-uX_-)$ and the volatility $G=Dqu$. As $\Phi'=-2/(Dq)$, $G\Phi'=-2u$ is bounded and the stochastic integral in It\^o's formula for $\Phi(q)$ has mean zero. The term with $x$ is $-2ux=-xe$. The others are collected with $X_+-qX_+-uX_-=uD$ and $\frac12G^2\Phi''=Du^2$.
+\end{proof}
+
+So the revenue of an order is determined by the beliefs through which it leads the public. The bracket is largest near $u=\xi/D$, where it is about $\xi^2/D$. A trader earns most if she keeps the public in doubt, at a level that belongs to her own share of the expected push.
+
+\begin{proof}[Proof of Theorem~\ref{jd:thm:floor}]
+Constants $C,c>0$ are universal and may change from line to line.
+
+\emph{Step 1: the traders.} We fix a period and argue given the flow up to its start. Let $\varrho=1/(4N)$, and let $\rho_iD$ be the larger of $x^i_+$ and $-x^i_-$. As $\sum_i(x^i_+-x^i_-)=D$, $\sum_i\rho_i\ge\frac12$. The traders with $\rho_i<\varrho$ contribute at most $\frac14$, so the sum of $\rho_i$ over the others is at least $\frac14$. Take one of these others, and let her larger push be the one in the high state. We write $\xi=x^i_+$ and $\rho=\rho_i\ge\varrho$.
+
+\emph{Step 2: the deviation.} In the first $\tau$ units of time of the period she does not trade while the state is low. While it is high she steers $\ell=\ln(q/u)$ towards $\ell_*=\ln\frac{1-\varrho}\varrho\ge0$, the point $u=\varrho$. By It\^o's formula
+\[
+ d\ell=D\Bigl(x+\frac D2-\xi\Bigr)dt-a\sinh\ell\,dt+D\,dB .
+\]
+After the $\tau$ units she never trades again. Each time the state becomes high, or is high at the start, there are three stages. We use $D^2\ge CN^2(\Lambda+a)$, which $D\ge D_1$ implies, since $\mathsf m\tau\le\frac12\tau$ and so $\Lambda\ge2a$. In particular $a\sinh\ell_*\le\frac14D^2$.
+
+(a) For the time $D^{-2}$ take $x=\xi-\frac D2$. Then $\ell$ is moved by the noise, which is $O(1)$, and by $-a\sinh\ell$. The latter brings $|\ell|$ from any value below $C+\ln(1+D^2/a)$ plus the noise. The loss is at most $C/D$, and the charge at most $\vk(1+\rho)/D$.
+
+(b) Until $\ell$ meets $\ell_*$ take $x=\xi+\frac D2$ if $\ell<\ell_*$, and $x=\xi-\frac{3D}2$ if $\ell>\ell_*$. The drift of $\ell$ towards $\ell_*$ is at least $\frac12D^2$. So the mean time is at most $C(1+\ln(1+D^2/a))/D^2$. From below she buys and has no loss. From above $u\le\varrho$ falls exponentially with the distance, so the mean of $\int u\,dt$ is at most $C/D^2$, and the loss at most $C/D$. The charge is at most $\vk C(1+\rho)(1+\ln(1+D^2/a))/D$.
+
+(c) Then take $x=100\,D(\ell_*-\ell)-(\frac D2-\xi)+\frac aD\sinh\ell$. Now $\ell-\ell_*$ is an Ornstein--Uhlenbeck process that starts at $0$ and has a variance of at most $\frac1{200}$. Since $|\ln(u/\varrho)|\le|\ell-\ell_*|$, $\E u\ge0.94\,\varrho$ and $\E u^2\le1.13\,\varrho^2$, and
+\[
+ \E\,Du(2\rho-u)\ge D(1.88\,\rho\varrho-1.13\,\varrho^2)\ge\tfrac12D\rho\varrho .
+\]
+The last term of Lemma~\ref{jd:lem:pot} is at least $-Ca/D$ per unit of time, and $\E\Phi\le C/D$ at both ends. The charge per unit of time is at most $\vk D(7+\rho)+C\vk aN/D$. For $\vk\le c/N^2$ it is at most $\frac14D\rho\varrho$.
+
+\emph{Step 3: the gain.} The mean time for which the state is high in the first $\tau$ units is at least $\mathsf m\tau$, whatever the state at the start. The expected number of times it becomes high is at most $1+a\tau$. The discount factor is at least $e^{-1}$ in this time. It decreases, so in the partial integration of Lemma~\ref{jd:lem:pot} it adds only the term $-r\E\int e^{-rt}\Phi\,dt$, which is $O(1/D)$ in stage (c). The losses in Step 2 are at most $C(1+a\tau)(1+\rho)(1+\ln(1+D^2/a))/D$ in all. This is a small part of $\mathsf m\tau D\rho\varrho$ if $D^2\ge CN^2\Lambda\ln(2+D^2/a)$. So for $D\ge D_1$ the deviation earns, from the start of the period on, at least $c\,\mathsf m\tau\,D\rho_i\varrho$. The sum of these numbers over the traders of Step 1 is at least $c\,\mathsf m\tau D/(16N)$.
+
+\emph{Step 4: what she gives up.} By assumption each trader has a payoff of at least $-\varepsilon$ from the start of every period on, given the flow, because she may stop trading. A deviation in one period does not change the past. So the payoff of each trader from there on is at least what she earns by the deviation less $\varepsilon$, and the sum of the payoffs is at least $c\,\mathsf m\tau D/(16N)-N\varepsilon$. It is at most the revenue of all, which is $\E\int e^{-rt}2G\,dt$. Let $v$ be the function in \eqref{jv:eq:id}, divided by $\sqrt a$. In the present units that identity gives $2G+\frac12G^2v''+\frac a2(1-2q)v'\le\eta_0\sqrt a$ for every $G$. Hence the revenue is at most $\eta_0\sqrt a/r+(\max v-\min v)/\sqrt a$, and $\max v-\min v\le\eta_0<1$. This is less than $\sqrt a/r+1/\sqrt a$, which gives the bound for $D$.
+
+\emph{Step 5: the error.} It is $V=4\,\E qu$. For $m=2q-1$, $dm=-am\,dt+2G\,dI$, so $V'=2a(1-V)-4\,\E G^2$. As $qu\le\frac14$, $4G^2\le D^2qu$, and $V'\ge2a-(2a+\frac14\bar D^2)V$.
+\end{proof}
+
+The bound is empty as $\delta_*\to0$, where the rivals react at once, and as $r\to0$. For $\delta_*\ge1/r$ it no longer depends on the delay. For $\varepsilon\le1/N$ it allows a push of the order $N\sqrt{\ln N}$, so an error of the order $1/(N^2\ln N)$.
+
+\begin{proof}[Proof of Proposition~\ref{jd:prop:none}]
+Let $K=\sqrt a/r+1/\sqrt a$, the bound for the sum of the payoffs from any time on (Step 4 above). Suppose that there is an equilibrium, and fix a period and the flow up to its start.
+
+\emph{$D=0$.} The price does not react to the flow in this period. In one of the two states $|e|\ge1>\vk$. A trader who trades there at a large rate and later stops for ever earns as much as she likes.
+
+\emph{$D>0$ and $\vk>0$.} Some trader has $x_+>0$ or $x_-<0$. Let it be $x_+>0$. Let $W$ and $W^-$ be her payoffs from now on, given the flow in the period, in the high and in the low state.
+
+First, the integrand of $W$ against $dB$ is $-(2u-\vk)$ at almost every time in the high state. For if she adds a small rate $z$ that depends on the flow, her rate stays positive, she earns $z(2u-\vk)$ more, and by Girsanov's theorem $W$ gets the drift $z$ times its integrand. If the sum of the two terms were not zero, some $z$ would gain.
+
+Second, $W,W^-\ge0$, because she may stop, and $qW+uW^-\le K$. So $W\le2K$ for $q\ge\frac12$, and $W^-\le K/u$.
+
+Now let the state stay high, and let the noise carry $\ell=\ln(q/u)$ from some $\ell_0\ge0$ to a large $L$ in a short time $h$. This has a positive probability for every $h>0$. Up to terms of order $h$, with a factor that depends on $L$ and $K$, $dW=-(2u-\vk)dB$ and $d\ell=D\,dB$ on the way, so
+\[
+ W(L)\ge W(\ell_0)+\frac\vk D(L-\ell_0)-\frac2D\int_{\ell_0}^\infty\frac{d\ell}{1+e^\ell}-o(1)\qquad(h\to0).
+\]
+For large $L$ this is more than $2K$, a contradiction.
+
+\emph{$D>0$ and $\vk=0$.} While the state is high a trader gives $\ell$ the drift $DX$ by her orders, in addition to the switches. For large $X$ she buys, and loses nothing, as $e\ge0$. Then $\ell$ settles near $\ln(2DX/a)$. If the state becomes low, she sells quickly about $\ell/D$ units, until $q=\frac12$, at $|e|\ge1$, and stops for ever. This gain has no bound as $X\to\infty$.
+
+\emph{Small charges.} Here $D\le\bar D$ by Theorem~\ref{jd:thm:floor}. Use the last deviation with $DX=a\sinh L$, $L=\frac12\ln\frac1\vk$. The push $X$ costs $\vk X\le\sqrt\vk\,a/D$ per unit of time. Take a trader and a state with $\rho_i\ge\varrho$ as in Step 1 there, say the high state, so that $\xi=\rho_iD\ge0$. As $D\le\bar D$, $X\ge\frac D2$ for small $\vk$, so she only buys while the state is high and has no loss. She must also replace her own expected rate $\xi$, at a charge $\vk\xi$. In the profile this charge is paid too, and it is at most $C(K+N\varepsilon)$ over the period, with $C$ depending on $a,\delta_*,r$. So the deviation earns at least $c_1\ln(1/\vk)/\bar D-C(K+N\varepsilon)$, with $c_1>0$ depending on $a,\delta_*,r$, while her payoff in the profile is at most $K+N\varepsilon$. (The case of small $D$ is the same: the gain is larger.)
+\end{proof}
+
+In words: when the flow has made the price nearly right, the gain per unit is below the charge. The trader would stop, but a constant rate makes her go on until the period ends.
+
+\subsection{Many traders can make the price right without reacting}
+
+\begin{proposition}\label{jd:prop:push}
+Let each of $N\ge2$ traders trade at the rate $M/N$ in the high state and $-M/N$ in the low one, at all times, with $M^2\ge a$ and $\vk\le1$. The price is Bayesian. For long-run averages no order, whether it uses the flow with a delay or without, gains more than
+\begin{equation}\label{jd:eq:push}
+ \frac M{2N^2}+2\vk M+\frac a{2M}\Bigl(3+\ln\frac1\vk\Bigr),
+\qquad\text{and}\qquad
+ V\le\frac a{M^2}\Bigl(4\ln\frac{M^2}a+2\Bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{The gain.} The others push at the rate $M'=(1-\frac1N)M$. Since $-\vk|x|\le-\vk x$ and $-\vk|x|\le\vk x$, the payoff rate of an order $x$ is at most $x(2u-\vk)$ in the high state and $x(-2q+\vk)$ in the low one. Let
+\[
+ \Phi_\pm=\frac1M\ln\frac1{q_\pm}\pm\frac\vk{2M}\ln\frac qu,\qquad q_+=q,\ q_-=u .
+\]
+Both functions are nonnegative for $\vk\le1$, and $G\Phi_\pm'$ is bounded. As in Lemma~\ref{jd:lem:pot}, now with the switches of the state included, the payoff up to $H$ is at most $\E\Phi(0)-\E\Phi(H)+\E\int_0^HR\,dt$, where in the high state
+\[
+ R=2u(Mq-M')+\vk M'+\frac a{2M}\Bigl[\frac{q-u}q+(1-\vk)\ln\frac qu-\vk\,\frac{q-u}{2qu}\Bigr],
+\]
+and in the low state $q$ and $u$ are exchanged. The first term is at most $\frac M2(1-\frac{M'}M)^2=M/(2N^2)$. For $q\le\frac12$ the bracket is at most $0$. For $\frac14\le u\le\frac12$ it is at most $1+\ln4$. For $u\le\frac14$ it is at most $1+\ln\frac1u-\frac\vk{4u}\le\ln\frac4\vk$. So it is at most $3+\ln\frac1\vk$. In the profile each trader earns at least $-\vk M/N$, since her revenue is $\frac{M}N\E|e|$.
+
+\emph{The error.} The conditional mean is at least as good as any other estimate from the flow. Estimate the state by the sign of the change of the flow over the last $h$ units of time. The estimate is wrong with a probability of at most $\frac{ah}2+\frac12e^{-M^2h/2}$, and a wrong one costs $4$. Take $h=2M^{-2}\ln(M^2/a)$.
+\end{proof}
+
+Let $\varepsilon>0$ and $M=\varepsilon N^2$. This is a $2\varepsilon$-equilibrium for long-run averages with an error of the order $\ln N/N^4$, if $N$ is large, $\vk N^2$ is small and $\ln\frac1\vk$ is small against $\varepsilon^2N^2/a$. So first $N$ grows, and the charge must be neither too large nor too small. No reaction to the flow is used, so no delay of the rivals matters.
+
+The logarithm is not an artefact. A trader who holds the belief near certainty at a small charge, and trades against it when the state switches, earns of the order $\frac aM\ln\frac1\vk$ per unit of time. For a fixed number of traders and a large $M$ the profile fails already by stage (c) of the proof of Theorem~\ref{jd:thm:floor}, with a gain of about $M/(2N^2)$.
+
+\begin{corollary}[rates that never change]\label{jd:cor:static}
+Consider long-run averages and profiles with constant rates $x^i_\pm$, $D\ge0$, of $N\ge1$ traders. There are a universal $c>0$ and a constant $C_a$ such that for $\vk\le c/N^2$ and $\varepsilon\ge0$ every $\varepsilon$-equilibrium of this kind has
+\[
+ D\le C_a(N+N^2\varepsilon)\quad\text{or}\quad D\le D_1(a,N),
+\]
+and so an error of at least $(1+D^2/(8a))^{-1}$ with this bound for $D$. For fixed $N$ and $\varepsilon$ there is no such profile if $\vk$ is small enough.
+\end{corollary}
+\begin{proof}
+Used for ever, the deviations of Step 2 in the proof of Theorem~\ref{jd:thm:floor} earn on average at least $cD/N$ in the sum over the traders of Step 1 there, if $D\ge D_1$. In the profile a trader earns at least this less $\varepsilon$, and the others at least $-\varepsilon$. All together earn at most $\eta_0\sqrt a$. So $cD/N\le\eta_0\sqrt a+N\varepsilon$. The last claim follows as in Proposition~\ref{jd:prop:none}, with the deviation repeated for ever.
+\end{proof}
+
+Here a deviation meets no answer at any time, which is the case of an infinite delay. For fixed $\varepsilon$ and many traders the first bound for $D$ is of the order $\varepsilon N^2$. The profile of Proposition~\ref{jd:prop:push} reaches this order with $D=2M=2\varepsilon N^2$. So the push $D$ that $N$ traders can sustain without reacting is of the order $\varepsilon N^2$, if $D_1$ does not grow faster.
+
+\begin{numresult}\label{jd:num}
+Floating point, $a=1$, state high throughout, stage (c) of the proof of Theorem~\ref{jd:thm:floor} against the profile of Proposition~\ref{jd:prop:push}. The revenue per unit of time is $1.39$ (standard error $0.06$) for $M=10$, $N=2$, $0.34$ $(0.03)$ for $M=10$, $N=4$, $5.06$ $(0.26)$ for $M=40$, $N=2$, and $1.34$ $(0.13)$ for $M=40$, $N=4$. The numbers $M/(2N^2)$ are $1.25$, $0.31$, $5$ and $1.25$. The volume is $5.7\,D$ per unit of time. The two identities behind $\Phi$ and $R$ were also checked symbolically.
+\end{numresult}
+
+\subsection{The symmetric game}\label{jd:sec:sym}
+
+Now everybody is delayed, the deviator too. We compare two rules for what a trader may do within a period.
+
+\emph{Constant rates.} At the start of a period each trader chooses two numbers $x^i_\pm$, by a function of the flow so far, with randomisation if she likes. She trades at the rate $x^i_+$ or $x^i_-$ according to the present state. Profiles and deviations obey the same rule.
+
+\begin{theorem}[no floor for approximate equilibria with constant rates]\label{jd:thm:sym}
+Let $N\ge2$ and let each trader trade at the rate $\pm M/N$ as in Proposition~\ref{jd:prop:push}, with $M^2\ge2a$, $0<\vk\le1$. For long-run averages no deviation of the same kind gains more than
+\begin{equation}\label{jd:eq:sym}
+ \frac{C\sqrt a}{\ln(M^2/a)}+\frac CM\Bigl(a+\frac1{\delta_*}\Bigr)\Bigl(\ln\frac{M^2}a+\ln\frac e\vk\Bigr)+\vk M ,
+\end{equation}
+with a universal $C$. So for fixed $N\ge2$, $a$ and $\delta_*$ the choice $M=\vk^{-1/2}$ gives $\varepsilon(\vk)$-equilibria of the symmetric game with $\varepsilon(\vk)\to0$ and an error that tends to zero as $\vk\to0$. Here $\varepsilon(\vk)$ is small against $\sqrt a$, the order of what a single trader can earn. It is not small against what the traders earn in the profile, which is only of the order $\sqrt\vk\,\ln\frac1\vk$ for fixed $a$ and $N$.
+\end{theorem}
+\emph{In plain words.} Now a trader who leaves the agreement is as slow as the others: she too must fix her rates at the start of a period. Then two traders who push steadily towards the value make the price accurate as the charge vanishes. One of them can change her rates, but without seeing the flow she cannot hold the public in doubt for long, and her gain tends to zero, though slowly. The gain is small compared with what a single trader could earn. It is not small compared with what the two earn in the agreement. So this is an approximate equilibrium in a weak sense, and the theorem says nothing about exact ones.
+
+\begin{proof}
+Let $\theta=1-\frac1N\ge\frac12$. While the state is high, let the total drift of the flow be $\beta M$, so that the deviator trades at $x=(\beta-\theta)M$ and earns $2xu$ before the charge. The low state is the mirror image. Let $o=u/q$ and $\psi=\ln(1+o)=\ln\frac1q$. By It\^o's formula, with $D=2M$,
+\begin{equation}\label{jd:eq:odds}
+ do=o\bigl(2M^2(1-\beta)dt-2M\,dB\bigr)+\frac a2(1-o^2)dt .
+\end{equation}
+
+\emph{Step 1: constant $\beta\ge\frac12$, start with $o_0\le1$.} By \eqref{jd:eq:odds} $o_t\le o_0E_{0,t}+\frac a2\int_0^tE_{s,t}ds$ with $E_{s,t}=e^{-2\beta M^2(t-s)-2M(B_t-B_s)}$, and $u\le\min(1,o)$. The first term gives, with $\min(1,y)\le\sqrt y$ and $\E\sqrt{E_{0,t}}=e^{-(\beta-\frac12)M^2t}$, a revenue of at most $2(\beta-\frac12)M\int\E\sqrt{E_{0,t}}dt\le2/M$. The second is in law at most $\frac a{4M^2}\Gamma_\beta^{-1}$, where $\Gamma_\beta$ has the gamma law with the parameter $\beta$ (Dufresne's identity, \citealp{dufresne1990}; \citealp[(1.5)]{matsumotoyor2005b}). Put $k_1=\frac a{4M^2}$. For $\frac12\le\beta\le\frac34$, $\E\min(1,k_1/\Gamma_\beta)\le Ck_1^\beta$, and the revenue rate is at most
+\[
+ CM(\beta-\tfrac12)\,k_1^{\beta}\le C\sqrt a\,(\beta-\tfrac12)e^{-(\beta-\frac12)\ln(1/k_1)}\le\frac{C\sqrt a}{\ln(M^2/a)} .
+\]
+The mean falls with $\beta$. So for $\frac34\le\beta\le2$ the rate is at most $CMk_1^{3/4}$. For $\beta\ge2$, $\E\Gamma_\beta^{-1}=(\beta-1)^{-1}$ and it is at most $Ca/M$. All this is at most a multiple of $\sqrt a/\ln(M^2/a)+a/M$.
+
+\emph{Step 2: any start and any $\beta$.} For the function $\psi$ Lemma~\ref{jd:lem:pot} reads
+\[
+ 2xu\,dt=-\frac1Md\psi+2Mu(q-\theta)dt-\frac{a(u-q)}{2Mq}dt+\text{a martingale part}.
+\]
+Let $\lambda=\ln(M^2/a)$. We claim that over a stretch of the high state within one period, given its start,
+\begin{equation}\label{jd:eq:stretch}
+ \E\int2xu\,dt\ \le\ \frac1M\bigl(\psi_{\rm start}-\E\psi_{\rm end}\bigr)+\frac{C(1+\lambda)}M+\frac{C\sqrt a}{\ln(M^2/a)}\E\,|\text{stretch}|+\frac{Ca}M\,\E\,|\text{stretch}| .
+\end{equation}
+The mean $\bar\psi=\E\psi$ satisfies, by Jensen's inequality,
+\begin{equation}\label{jd:eq:psi}
+ \bar\psi'\le-\tfrac a2e^{\bar\psi}+a+2M^2\,\E\,u(q-\beta) .
+\end{equation}
+If $\beta\ge0$, it follows that $\bar\psi_{\rm end}\le\max(\psi_{\rm start},C+\lambda)$. For $0\le\beta<\frac12$ the revenue is at most zero, and \eqref{jd:eq:stretch} follows. For $\beta<0$ the additional term $2M^2|\beta|\E u$ in \eqref{jd:eq:psi} is at most $M$ times the loss $2M(\theta+|\beta|)\E u$, so $\frac1M\bar\psi_{\rm end}\le\frac1M\max(\psi_{\rm start},C+\lambda)-\E\int2xu\,dt$, which is \eqref{jd:eq:stretch} again. For $\beta\ge\frac12$ go first to the time at which $o\le1$. Until then $q\le\frac12\le\theta$, and the identity for $\psi$ gives a revenue of at most $\frac1M$ times the mean decrease of $\psi$. Then use Step 1, and again $\bar\psi_{\rm end}\le C+\lambda$.
+
+\emph{Step 3: long-run averages.} The terms $\psi$ in \eqref{jd:eq:stretch} telescope from period to period while the state stays high. What remains is $\frac1M\psi$ at the time when the state becomes high. There are on average $\frac a2$ such times and at most $\frac1{\delta_*}+a$ stretches per unit of time. A switch comes at a rate that does not depend on the past, so the mean of $\psi$ at these times is its mean in the low state. Let $\bar x$ be the long-run mean of $|x|$. In the low state, with total drift $-\beta'M$, $\ln\frac1q$ has the drift $-\frac{a(u-q)}{2q}+2M^2u(\beta'+q)$. So in both states
+\[
+ \frac a2\,\E\frac1q\ \le\ C(a+M^2)+2M\bar x
+\]
+for the long-run means, and by Jensen's inequality the mean of $\psi$ is at most $C+\ln(1+\frac{M^2}a+\frac{M\bar x}a)$. The deviator pays $\vk\bar x$. Since
+\[
+ \frac{Ca}M\ln\Bigl(1+\frac{M\bar x}a\Bigr)-\vk\bar x\le\frac{Ca}M\ln\frac{C}\vk ,
+\]
+the sum of all terms is at most \eqref{jd:eq:sym}. In the profile each trader earns at least $-\vk M/N$. The error is that of Proposition~\ref{jd:prop:push}.
+\end{proof}
+
+So in this sense two traders are enough. For $N=2$ a deviator can gain an amount of the order $\sqrt a/\ln\frac1\vk$, so the ratio of her gain to what she earns in the profile is unbounded as $\vk\to0$. Three traders do much better: a deviator gains only with $\beta>\theta\ge\frac23$, and Step 1 then gives $C\sqrt a\,(a/M^2)^{1/6}/\ln(M^2/a)$ in place of the first term of \eqref{jd:eq:sym}. The deviation with a stop at the switch, which excludes exact equilibria for a vanishing charge in Proposition~\ref{jd:prop:none}, is available here too. It is the term with $\ln\frac1\vk$ in \eqref{jd:eq:sym}, and it vanishes because $M$ may grow. Against a deviator who sees the flow $M$ may not grow, since she gains $M/(2N^2)$. A shorter delay needs a larger push: the bound is small only if $M\delta_*$ is large against the logarithms.
+
+\emph{Schedules.} Let a deviator now choose at the start of the period two functions of time, or more generally let her rate be a function of time and of her own news in the period. She still does not see the flow.
+
+\begin{proposition}[a schedule does as well as the flow]\label{jd:prop:sched}
+Let a period profile be given and let $\rho_i\ge\varrho=1/(4N)$ in the notation of the proof of Theorem~\ref{jd:thm:floor}. There is a universal $c>0$ such that for $D\ge D_1$ and $\vk\ln(2+D^2/a)\le c/N^2$ trader $i$ earns in one period, by a deviation that does not use the flow of this period, at least $c\,\mathsf m\tau D\rho_i\varrho$.
+\end{proposition}
+\begin{proof}
+Let the larger push be the one in the high state. In the low state she does not trade. Let $h=\epsilon/D^2$ with a small universal $\epsilon$. When the state becomes high she waits for the time $h$ with $x=\xi-\frac D2$, and then repeats a cycle of four stages of length $h$ as long as the state is high. With $x=\xi-\frac D2+y/D$ and the noise put aside, $\ell$ follows
+\begin{equation}\label{jd:eq:ode}
+ z'=y-a\sinh z .
+\end{equation}
+The stages are: push up with $yh=Y=2\ln(1+\frac{4}{ah})+C$; wait with $y=0$; push down with the constant $y$ that brings the solution to $\ell_*$; hold with $y=a\sinh\ell_*$. After the first two stages the solution is near $2\,\mathrm{artanh}(e^{-ah})$, whatever the start was: this is where \eqref{jd:eq:ode} without push leads from infinity in the time $h$. So she knows $z$ without the flow, up to an error that is small if $C$ is large.
+
+\emph{The noise.} As $\sinh$ increases, \eqref{jd:eq:ode} contracts. So $|\ell-z|\le2\sup|D(B_t-B_s)|$ over the time since the start of the cycle, plus the small error above. This has the scale $\sqrt\epsilon$ and Gaussian tails. In the hold stage therefore $u/\varrho$ is near $1$, with moments near $1$ for small $\epsilon$, and the bracket of Lemma~\ref{jd:lem:pot} has a mean of at least $\frac12D\rho\varrho-Ca/D$. In the other stages $u$ is above $2\rho$ only if the noise is large, so the negative part of $Du(2\rho-u)$ has a mean below $\frac1{100}D\varrho^2$ for small $\epsilon$. Hence a cycle has on average at least $\frac1{10}D\rho\varrho-Ca/D$ per unit of time. The potential at the ends contributes at most $C/D$ in each stretch, as in Step 3 there, and the first wait loses at most $\epsilon/D$. In the first push the belief may still be far from $\ell_*$, but there she buys and has no loss, so the potential is used only from the end of this push on. The volume per unit of time is at most $C_\epsilon D(\rho+\ln(2+D^2/a))$.
+\end{proof}
+
+So if deviators may use schedules, Theorem~\ref{jd:thm:floor} holds for a deviator who is as delayed as her rivals, for charges with $\vk\ln\frac1\vk\le c_2$, where $c_2>0$ depends on $a,\delta_*,r,N,\varepsilon$. (A large $D$ costs at least $c\,\vk\mathsf m\tau D$, so $\ln D$ is at most of the order $\ln\frac1\vk$.) But then profiles with constant rates are again smaller than the set of deviations, and equilibria have to be sought among schedules. Whether there are accurate ones is open.
+
+\begin{numresult}\label{jd:num:sym}
+Floating point, $a=1$, state high throughout, steady push. The schedule with the level $u=1/(2N)$, $\epsilon=0.02$ and equal stages earns before the charge $0.26$ (standard error $0.06$) for $M=10$, $N=2$, $1.01$ $(0.24)$ for $M=40$, $N=2$, and $0.15$ $(0.12)$ for $M=40$, $N=4$. One quarter of $M/(2N^2)$, the share of the hold stage, is $0.31$, $1.25$ and $0.31$. These numbers depend on the height of the first push, which the proof leaves free. A second program, with a higher first push, gives $0.43$, $1.48$ and $0.38$ through the identity of Lemma~\ref{jd:lem:pot}. The volume is about $400$ to $550\,D$ per unit of time, so the charge must be very small. For constant rates the simulated mean of $u$ is below $\E\min(1,k_1/\Gamma_\beta)$ in all eight cases tried. For $N=2$ the bound of Step 1, maximised over $\beta$, is $0.194$, $0.097$, $0.063$ and $0.047$ for $M=10,10^2,10^3,10^4$.
+\end{numresult}
+
+\subsection{Bursts after a switch}\label{jd:sec:burst}
+
+Let now the rates depend on the age of the news. After a switch trader $i$ trades at the rate $\pm f_i(\alpha)$, where $\alpha$ is the time since the switch, $f_i\ge0$ does not increase, and the sign is that of $\mu$. Let $F(w)=\int_0^w\sum_if_i$ be the volume of all in the time $w$ after a switch.
+
+\begin{proposition}[a false burst]\label{jd:prop:burst}
+Let $w\le\frac14\min(\delta_*,1/a)$ and $\vk\le\frac1{10}$, and let $\bar V$ be the mean error variance over a period. If $\sqrt{\bar V}\le c\,aw$, some deviation, which does not use the flow of the period, earns in this period at least
+\[
+ \tfrac3{10}\sqrt w-6F(w)-\vk F_i ,
+\]
+where $F_i$ is the mean volume of the deviator in the period under the profile. Trade can be stopped after it. The constant $c>0$ is universal.
+\end{proposition}
+\begin{proof}
+Choose a time $t_0$ at random in the first half of the period. Up to $t_0$ the deviator follows the profile. Her orders have the sign of $e$, so this costs at most the charge $\vk F_i$. Let the state at $t_0$ be the high one, and $\alpha$ its age. On $[t_0,t_0+w]$ she sells at the rate $\sum_jf_j(t-t_0)+\sum_{j\ne i}f_j(\alpha+t-t_0)$. Then the flow has the law that it has if the state switches at $t_0$. As $f_j$ does not increase, this costs at most $(2+\vk)2F(w)$. In addition she buys at the rate $x=\frac1{2\sqrt w}$. If the state really switches she stops.
+
+The probability of a switch in $[t_0,t_0+w]$ is at most $\frac18$. After a true switch at $t_0$ the price is near $-1$: as switches have the density $\frac a2dt$, the mean over $t_0$ of $\frac1w\E\int_{t_0}^{t_0+w}|p+1|dt$ under that law is at most $C\sqrt{\bar V}/(aw)$, which is small. The additional order changes the law of the flow by a relative entropy of $\frac12x^2w=\frac18$, so by at most $\frac14$ in total variation. So with this order the mean of $\int_{t_0}^{t_0+w}(1-p)dt$ is at least $\frac{13}{10}w$. The price does not depend on whether the state really switches, up to the moment when it does. So the order $x$ earns after its charge at least $\frac1{2\sqrt w}\bigl(\frac78\cdot\frac{13}{10}-\frac1{10}\bigr)w\ge\frac3{10}\sqrt w$. If the state is low at $t_0$ she does the mirror image.
+\end{proof}
+
+So in an approximate equilibrium with a small error, if $\varepsilon$ and what a trader earns and pays in the period are small against $\sqrt w$, a switch must be followed by a volume of at least the order $\sqrt w$ in the time $w$, for all $w$ up to the order of $\min(\delta_*,1/a)$. A short burst that just suffices to show the switch, of the length $s$ and a volume of the order $\sqrt{s\ln\frac1{as}}$, does not do: one trader can imitate it, and nobody corrects the price before the next period. Longer or larger pushes are not excluded by this deviation.
+
+\subsection{What is open}\label{jd:sec:open}
+
+\begin{remark}\label{jd:rem:open}
+(i) \emph{Large bursts.} A burst of a large volume $\mathcal W\ge C\sqrt{\min(\delta_*,1/a)}$ in a short time $s$ is not open to imitation. A trader who sees the flow has another deviation: after a true switch she keeps the public in doubt during the burst. Within the burst the belief is nearly one number, with $D=\mathcal W/s$, and a formal count gives a gain of the order $\mathcal W/N^2$ for each switch. We have not proved this. For general orders that depend on the news the belief is a law on the past of the state, no function $\Phi$ of one variable exists, and this is the obstacle to a statement on all orders.
+
+(ii) \emph{Equilibria.} With a deviator who sees the flow, profiles must use the flow too, or there is no exact equilibrium. With delayed deviators and constant rates approximate equilibria in the sense of Theorem~\ref{jd:thm:sym} exist, and the error vanishes; exact ones are open. With schedules, or orders that depend on the age of the news, we know neither an accurate approximate equilibrium for fixed $N$ and small charge nor a floor. So the floor under delay is an open question.
+
+(iii) \emph{Patient traders.} As $r\to0$ the bound of Theorem~\ref{jd:thm:floor} is empty. The rivals may answer a deviation in later periods. The flow shows a gain and not who makes it: if trader $1$ is expected to push, she can gain by keeping the public in doubt, and trader $2$ can imitate this path of the flow at a small cost to herself. We found no rule that punishes the right one and keeps the price exactly Bayesian, and no proof that there is none.
+\end{remark}
+\par\endgroup

@@ -18,15 +18,11 @@ that bound has a parameter-dependent range.
 \providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
 \section{A verification theorem for rented capacity and its sharp boundary}\label{mod:ad}
 
-The theorem on competition and entry of Chapter~\ref{sec:cap} compares
-a stationary linear order rule with other linear rules. The remark
-that follows it there states that the equilibrium rule is optimal
-among all adapted square-integrable order rates at a constant private
-capacity, and refers to the completed-square argument of
-Lemma~\ref{jt:lem:br} in Chapter~\ref{ch:joint}, which is written for
-the game with a common research report. This section gives the
-argument in full for the Law~IV game and determines how far it
-extends. Three questions are answered.
+The competition theorem of Law~IV (Chapter~\ref{sec:cap}) compares a
+stationary linear order rule with other linear rules. This section proves
+in full that the equilibrium rule is optimal among all adapted
+square-integrable order rates at a constant private capacity, and
+determines how far this extends. Three questions are answered.
 \begin{enumerate}
 \item[(a)] Can an insider gain by an order rate that is nonlinear in
 the pricing error, path dependent, randomized, or conditioned on
@@ -47,11 +43,11 @@ The method is the completion of squares of linear-quadratic control;
 no claim of novelty is made for the device. Verification arguments
 of this kind for continuous-time insider trading go back to
 \citet{kyle1985} and \citet{back1992}; see also \citet{backbaruch2004}
-and \citet{caldenteystacchetti2010}. A targeted literature search found
-no earlier statement of Theorems~\ref{ad:thm:A} and~\ref{ad:thm:B} for
+and \citet{caldenteystacchetti2010}. We are not aware of an earlier
+statement of Theorems~\ref{ad:thm:A} and~\ref{ad:thm:B} for
 capacity committed at time zero, or of the profitable deviation with
-reactive capacity (Proposition~\ref{ad:prop:reactive}). As statements
-about this game they are new to our knowledge. The statements concern
+reactive capacity (Proposition~\ref{ad:prop:reactive}). A targeted
+literature search found none. The statements concern
 unilateral deviations against a frozen linear price rule and frozen
 linear feedback of the rivals. Equilibria outside the stationary
 linear class are not excluded (Section~\ref{ad:sec:scope}).
@@ -320,6 +316,14 @@ almost surely and
 is the unique best response.
 \end{enumerate}
 \end{theorem}
+
+In words: against a fixed linear price rule, a trader whose capacity is chosen at
+the start cannot gain by any clever order rate. The payoff of every strategy
+equals the best value for its capacity, minus its mean square distance from one
+linear rule, up to a boundary term. The identity is a completion of squares and
+needs no assumption on how the orders depend on the past. It does not cover
+capacity that reacts to the pricing error, and it says nothing about equilibria
+outside the stationary linear class.
 
 \begin{proof}
 Write $h=h(T)$ and $z=z_T$, both $\cF_0$-measurable, with $0<h<\bar h$. By
@@ -604,11 +608,11 @@ unless $|x|$ is constant almost everywhere on $\Omega\times[0,H]$. More
 generally, for every positive adapted capacity process $T$ the cost
 flow satisfies $x_t^2/(2T_t)+kT_t\ge\sqrt\kappa\,|x_t|$ pointwise, with
 equality if and only if $T_t=|x_t|/\sqrt\kappa$. Hence, once capacity
-may react to the state, a pair of an order rate and a committed
+may react to the state, no pair of an order rate and a committed
 capacity (in the sense of Definition~\ref{ad:def:dev} or
-Definition~\ref{ad:def:schedule}) with finite cost is a best response
-only if $|x_t|=\sqrt\kappa\,T_t$ for almost every $(\omega,t)$, which
-for a constant deterministic capacity means that $|x|$ is constant.
+Definition~\ref{ad:def:schedule}) is a best response: by
+Corollary~\ref{ad:cor:nash}(i) every such pair earns at most
+$\Phi(V_N)/N$, and the reactive pair earns more.
 \end{proposition}
 
 \begin{proof}
@@ -620,10 +624,7 @@ applying it to $s=\av{x^2}_H$ gives the first inequality. The second is the
 Cauchy--Schwarz inequality under the normalized measure on
 $\Omega\times[0,H]$, with its equality case. The pointwise statement is
 the same minimization at $s=x_t^2$, whose minimizer is unique for
-$s>0$; if the pointwise inequality is strict on a set of positive
-measure, replacing $T$ by $|x|/\sqrt\kappa$ leaves the order rate and
-therefore the gain $x_te_t$ unchanged and lowers the average cost
-strictly. The order rate is unchanged, so
+$s>0$. For the reactive pair of the statement the order rate is unchanged, so
 \eqref{ad:eq:state} and the price are unchanged, $e_t\sim N(0,V)$ for all $t$,
 $\E|e_t|=\sqrt{2V/\pi}$, and the average payoff is
 $b_iV-\sqrt\kappa\,b_i\sqrt{2V/\pi}$. Since $P(e_t=0)=0$, the capacity is
@@ -786,7 +787,7 @@ giving $\beta^\dagger(\theta)$ in closed form and constructing an
 increasing $C^1$ concave storage function throughout
 $(\sqrt{1-\theta},\beta^\dagger(\theta)]$. At the benchmark
 $\theta=1/10$ this covers caps up to
-$B^\dagger=5\beta^\dagger(1/10)=9.0164302059\ldots$
+$B^\dagger=5\beta^\dagger(1/10)=9.0164302058\ldots$
 (Remark~\ref{fr2:N:bdagger}), superseding the computer-assisted proof
 on $[4.7434165,9]$ and confirming that $B=9$ lies close to the sharp
 limit of the statement itself. A certificate
@@ -794,12 +795,12 @@ with a larger entropy coefficient exists on every interval that stays
 away from $V_0$ (Proposition~\ref{fr2:P:free}); its extension to the
 tail is open (Remark~\ref{fr2:R:tail}). The concave majorant as
 the value of a problem over distributions of a state variable is the
-device of \citet{kamenicagentzkow2011}; it is used here as a tool. A
-targeted literature search found no earlier treatment of the capped
+device of \citet{kamenicagentzkow2011}; it is used here as a tool. We
+are not aware of an earlier statement of the capped
 capacity problem, of the single crossings of Theorem~\ref{fr2:T:cross}
 or of the closed form of $\beta^\dagger(\theta)$ in
-Theorem~\ref{fr2:T:sharp}. They are specific to this model and, to our
-knowledge, new.
+Theorem~\ref{fr2:T:sharp}. They are specific to this model, and a
+targeted literature search found none.
 
 \subsection{Closed form, common tangent and scaling}
 
@@ -846,8 +847,13 @@ $H_c(V)=c(V)-kB-\sigma_z^2A(V)/(2BV)$.
 the uncapped branch applies when $A(V)\le y_0(V)$, which is
 $T^*(V)\le B$, and for $V<r$ the chord applies when $A(V)\le y_c$,
 which is $c(V)\le rB$. For $V<r$ the chord $y\mapsto g_0(1-r/V)y$ is
-tangent to the concave capped branch at $y_c$, hence majorises it, so
-$h_V(y)\le g_0(1-r/V)y$ for all $y$. For $V\ge r$,
+tangent to the capped branch at $y_c$. It majorises $g_V$: for
+$0<T\le B$ the inequality $\sigma_z\sqrt y\le kT+\sigma_z^2y/(2rT)$ gives
+\[
+ \sigma_z\sqrt y-kT-\frac{\sigma_z^2y}{2TV}
+ \le-\frac{\sigma_z^2y}{2rT}\Bigl(\frac rV-1\Bigr)\le g_0\Bigl(1-\frac rV\Bigr)y .
+\]
+Hence $h_V(y)\le g_0(1-r/V)y$ for all $y$. For $V\ge r$,
 $g_V(y)\le\sigma_z\sqrt y(1-\sqrt{r/V})$, the value with the cap
 removed, and the right side is concave in $y$.
 
@@ -938,10 +944,9 @@ join with equal derivatives by the rate envelope lemma, so the
 supergradient at $A(V)>0$ is the derivative.
 \end{proof}
 
-At the benchmark the left contact lies on $H_l$ for every cap
-examined: a numerical check in the companion repository finds
-$c(u_B)<rB$ for $B$ between the threshold and $40$, with
-$(u_B,w_B)=(0.168858,0.236078)$ at $B=9$.
+The second case never occurs: Lemma~\ref{fr2:L:left} below shows
+$c(u_B)<rB$ for all parameters and every $B>c(r)/r$. At the benchmark with
+$B=9$ one finds $(u_B,w_B)=(0.168858,0.236078)$, rounded.
 
 \begin{corollary}[deterministic storage bound for every cap]\label{fr2:C:det}
 Let $\sigma_z,\Sigma,k,B>0$, $a\ge0$ and $\Sigma>4ak$. Let
@@ -1101,7 +1106,8 @@ For every $\theta\in[0,1)$ there is
 $\beta^\dagger(\theta)\in(\sqrt{1-\theta},2\sqrt{1-\theta})$ such that,
 for $\beta>\sqrt{1-\theta}$, a concave differentiable $G$ satisfying
 \eqref{fr2:eq:cert} exists if and only if $\beta\le\beta^\dagger(\theta)$.
-When it exists, $G$ may be chosen increasing and $C^1$. Moreover
+When it exists, $G$ may be chosen increasing and $C^1$, and for every
+such $G$ equality holds in \eqref{fr2:eq:cert} at $v=u$ and $v=w$. Moreover
 \begin{equation}\label{fr2:eq:closed}
  \beta^\dagger=\frac{2\sqrt{s^2-1}\,(s+1)}{s\,(1+s-s^2)},\qquad
  \theta=\frac{1}{s^2}\Bigl(1-\frac{4(s^2-1)}{(1+s-s^2)^2}\Bigr),
@@ -1113,6 +1119,13 @@ $\beta^\dagger/\sqrt{1-\theta}$ decreases strictly in $\theta$, from
 $1+1/s_0=1.9127\ldots$ at $\theta=0$ to $4/\sqrt5$ as
 $\theta\uparrow1$.
 \end{theorem}
+
+In words: the proof of the bound under a cap uses a concave storage function of
+the posterior variance, and this theorem says exactly when one of the chosen form
+exists. It exists up to an explicit largest cap, given in closed form through one
+parameter $s$, and not beyond. The limit is a limit of this form of certificate.
+The theorem does not say that the bound on the surplus itself fails for larger
+caps.
 
 \begin{lemma}[the left contact is never on the capped branch]\label{fr2:L:left}
 For all $\beta>\sqrt{1-\theta}$ one has $\sqrt{A(u)}<\beta$, so
@@ -1256,7 +1269,9 @@ $A(\kappa-\frac12)^2/d\le(1-A)(\kappa-\frac12)/2\le(1-A)\kappa$, giving
 
 \begin{proof}[Proof of Theorem~\ref{fr2:T:sharp}]
 Necessity follows from Proposition~\ref{fr2:P:rigid},
-Lemma~\ref{fr2:L:left} and Theorem~\ref{fr2:T:cross}. For sufficiency
+Lemma~\ref{fr2:L:left} and Theorem~\ref{fr2:T:cross}. For any multiplier
+$R(v)$ is at least the value at $A(v)$ of the concave majorant of $g_v$,
+which equals $L(v)$ at $v=u$ and $v=w$; this gives the equalities. For sufficiency
 at $\beta<\beta^\dagger$, set $D=L-R$ on $[v_1,\infty)$. By
 Lemmas~\ref{fr2:L:curv} and~\ref{fr2:L:atw}, $D''\ge0$ on
 $[w_*,\infty)$. If $w\le z$, then $w_*=z=v_1$, $D(z)=L(z)-\Phi(z)\ge0$
@@ -1265,9 +1280,16 @@ $[v_1,\infty)$. If $w>z$, then $w_*=w$, and \eqref{fr2:eq:id} gives
 $D(w)=D'(w)=0$, so $D\ge0$ on $[w,\infty)$; on $[v_1,w]$,
 Lemma~\ref{fr2:L:curv} implies that $D'$ first decreases and then
 increases, so $D'\le\max\{D'(v_1),D'(w)\}=0$ because
-$D'(v_1)=\ell-\Phi'(v_1)<0$, whence $D\ge D(w)=0$. By continuity of
-$L$, $z$, $w$, $m$, $v_1$ and $R(v)$ in $\beta$, \eqref{fr2:eq:cert}
-persists at $\beta=\beta^\dagger$, where $v_1=1$ and $m=g_0$.
+$D'(v_1)=\ell-\Phi'(v_1)<0$, whence $D\ge D(w)=0$. Now let
+$\beta\uparrow\beta^\dagger$. Since $\beta^\dagger<2\sqrt{1-\theta}$, the
+minimum point $z$ tends to a limit greater than $1$, and
+$m-g_0=\gamma(w)-g_0\to0$ with $w>z$ near $\beta^\dagger$, so $v_1\to1$ and
+$G'(v)$ tends to $1/(2\beta^\dagger)$, the value of $g_0$ at
+ $\beta^\dagger$, for every $v>0$. For fixed
+$v$ the expression under the supremum in \eqref{fr2:eq:cert} is continuous
+in $(\beta,G'(v))$ for each $y$, so $R(v)$ is lower semicontinuous, and
+$L(v)$ is continuous in $\beta$. Hence \eqref{fr2:eq:cert} holds at
+$\beta=\beta^\dagger$ with $G(v)=g_0v$.
 
 For the closed form \eqref{fr2:eq:closed}, at $\beta=\beta^\dagger$ one
 has $\beta=F(w)$. The tangent to $H_l$ at $u$ gives
@@ -1284,10 +1306,11 @@ dividing by $s+1$ gives
 $KQ^2-2s^2(s-1)Q-s(s^2-s+1)=0$ with
 $K=1-(s-1)^2(s+1)=s(1+s-s^2)$. Here $K>0$ (otherwise
 $(s-1)\sqrt{s+1}\ge1$ and
-$s^2+(s^2-1)Q>(s-1)Q\sqrt{s+1}\cdot\frac{s+1}{s+1}\ge\sqrt{1+sA}$,
+$s^2+(s^2-1)Q>(s^2-1)Q=(s-1)\sqrt{s+1}\cdot\sqrt{s+1}\,Q\ge\sqrt{s+1}\,Q\ge\sqrt{1+sA}$,
 contradicting $\sqrt{1+sA}=s^2+(s^2-1)Q$), so the positive root is
 $Q=(s^2-s+1)/(1+s-s^2)$ and $A=(Q^2-1)(s+1)/s=4(s^2-1)/(1+s-s^2)^2$,
-giving \eqref{fr2:eq:closed}. On $(1,3/2)$ the polynomial $1+s-s^2$ is
+giving \eqref{fr2:eq:closed}. On $(1,(1+\sqrt5)/2)$, where $s$ lies
+because $K>0$, the polynomial $1+s-s^2$ is
 positive with derivative $1-2s<0$, so $A(s)$ increases strictly from
 $0$ at $s=1$ to $\infty$ as $s\uparrow(1+\sqrt5)/2$, crossing $1$ at
 the unique root $s_0=1.0956123120\ldots\in(1,3/2)$ of
@@ -1300,9 +1323,9 @@ $s=s_0$.
 
 \begin{remark}[the benchmark limit]\label{fr2:N:bdagger}
 At the benchmark $\theta=1/10$ ($B=5\beta$, $\eta=1/B$),
-\eqref{fr2:eq:closed} gives $s=1.0866895760\ldots$,
-$\beta^\dagger(1/10)=1.8032860412\ldots$ and
-$B^\dagger=5\beta^\dagger(1/10)=9.0164302059\ldots$, while the unique
+\eqref{fr2:eq:closed} gives $s=1.0866895757\ldots$,
+$\beta^\dagger(1/10)=1.8032860411\ldots$ and
+$B^\dagger=5\beta^\dagger(1/10)=9.0164302058\ldots$, while the unique
 zero of $g_0-q_i(w_B)$ (Theorem~\ref{fr2:T:cross}) lies at
 $B=26.8698859342\ldots$, matching the constants of
 Section~\ref{sec:cap-continuum}. Theorem~\ref{fr2:T:sharp} proves the
@@ -1310,9 +1333,9 @@ certificate without interval arithmetic on the entire kinked benchmark
 range $\sqrt{22.5}<B\le B^\dagger$, where the computer-assisted check of
 Section~\ref{sec:cap-continuum} stopped at $B=9$. Condition
 \eqref{fr2:eq:nec} can still be met above $\beta^\dagger(\theta)$ by choosing
-a larger entropy coefficient $\eta'>\sigma_z^2/B$, and then the
-multiplier $q^*$ yields a certificate on every interval that stays away
-from $V_0$.
+a larger entropy coefficient $\eta'>\sigma_z^2/B$. On an interval
+$(0,V_b]$ with $V_b<V_0$ the multiplier $q^*$ yields a certificate as soon
+as $\eta'\ge\eta_*(V_b)$ (Proposition~\ref{fr2:P:free}).
 \end{remark}
 
 \begin{proposition}[certificate with a free entropy coefficient]\label{fr2:P:free}
@@ -1358,7 +1381,9 @@ one-variable inequality for each parameter point,
 \]
 for which $qA(V)+\sigma_z^2(1-\sqrt{r/V})^2/(4q)\le L_B(V)$ with
 $q=G'(V_b)-\eta'/(2V)>0$ is sufficient, because for $V\ge r$ the
-function $g_V$ is at most its value with the cap removed. At the
+function $g_V$ is at most its value with the cap removed. For $a>0$ a
+certificate for every $V>0$, as in the continuum theorem, needs the same
+inequality also at $V\ge V_0$. At the
 benchmark with $V_b=2w_B$ and $\eta'=\eta_*(V_b)$, a numerical check in
 the companion repository finds the left side below the right by at
 least $0.17$ on the grid examined, for each of seven values of $B$

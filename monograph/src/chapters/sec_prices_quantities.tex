@@ -1,0 +1,408 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\section{Prices against quantities: when does a floor survive capacity on demand?}
+\label{pq:sec}
+
+Capacity rented on demand can be taken in any amount for any short time. A
+regulator or an exchange can restrict it by charging for it or by capping it.
+This section shows that, for the existence of a positive lower bound on the
+pricing error of a solvent market, only the cap matters.
+
+\subsection{Setting}
+
+The fundamental and the public order flow are
+\[
+ d\mu_t=-a\mu_t\,dt+\sqrt\Sigma\,dW_t,\qquad dQ_t=x_t\,dt+\sz\,dB_t,
+\]
+with $a\ge0$, $\Sigma>0$, $\sz>0$, $\E\mu_0^2<\infty$, $Q_0=0$, and
+$(\mu_0,W)$ independent of $B$. Put $p_t=\E[\mu_t\mid\mathcal F^Q_t]$,
+$e_t=\mu_t-p_t$. One informed trader observes $\mu$ and $Q$. Capacity is
+written $T$ and its rent $K(T)$. (In Chapter~\ref{ch:dynamic-capacity} and
+Section~\ref{la:sec:od} the letter $K$ is capacity.) $W$ drives the
+fundamental and $B$ is the noise.
+
+\begin{definition}[rent and profiles]\label{pq:def:market}
+A \emph{rent} is a Borel function $K\colon[0,\infty)\to[0,\infty]$ with $K(0)=0$.
+Its \emph{ceiling} is $\bar T=\sup\{T:K(T)<\infty\}$. A \emph{profile} is a
+pair of an order rate $x$ and a capacity process $T\ge0$, both
+nonanticipating functions of $(\mu,Q)$ (and of private randomness
+independent of $(\mu_0,W,B)$) in the sense of
+Assumption~\ref{ca:ass:two}, with $\E\int_0^Hx_t^2\,dt<\infty$ for every
+$H$ and with the innovations representation of $p$; $T_t=0$ forces $x_t=0$.
+The price is the Bayesian price of this very profile. With
+\[
+ V_H=\frac1H\E\int_0^He_t^2\,dt,\qquad
+ \Pi_H=\frac1H\E\int_0^H\Bigl(x_te_t-\frac{x_t^2}{2T_t}-K(T_t)\Bigr)dt
+\]
+(the middle term is $0$ if $x_t=T_t=0$), the profile is \emph{solvent} if
+$\liminf_H\Pi_H\ge0$ and \emph{active} if $x\ne0$ on a set of positive
+$dt\times d\Pr$ measure. Its pricing error is $V=\liminf_HV_H$.
+\end{definition}
+
+The rent is paid on the capacity in use at each instant; nothing is committed.
+No equilibrium condition is imposed: a profile is a prescribed strategy
+priced correctly, not necessarily a best reply.
+
+\begin{lemma}[reduced cost]\label{pq:lem:psi}
+Let $\psi(x)=\inf_{T>0}\{x^2/(2T)+K(T)\}$ for $x\ne0$ and $\psi(0)=0$. Then
+every profile satisfies $x_t^2/(2T_t)+K(T_t)\ge\psi(x_t)$, and
+$\lim_{|x|\to\infty}\psi(x)/x^2=1/(2\bar T)$, read as $0$ if $\bar T=\infty$
+and as $\psi\equiv\infty$ off $0$ if $\bar T=0$.
+\end{lemma}
+
+\begin{proof}
+The inequality is the definition. Suppose $\bar T>0$. Capacities with finite
+rent are at most $\bar T$, so $\psi(x)\ge x^2/(2\bar T)$. For any $T$ with
+$K(T)<\infty$, $\psi(x)/x^2\le 1/(2T)+K(T)/x^2$; let $|x|\to\infty$ and then
+$T\uparrow\bar T$.
+\end{proof}
+
+\subsection{The two directions}
+
+\begin{theorem}[a ceiling protects a floor]\label{pq:thm:ceiling}
+Let $\bar T<\infty$. Every solvent profile satisfies
+\begin{equation}\label{pq:eq:floor}
+ 2a\sz^2V+4\bar T^2V^2\ \ge\ \sz^2\Sigma .
+\end{equation}
+The constant cannot be improved over all rents with ceiling $\bar T$.
+\end{theorem}
+
+In words: a trader who must cover the costs can spend on orders only what the
+error brings in. With capacity at most $\bar T$ this limits the mean square of the
+order rate to $4\bar T^2V$, so the smaller the error, the weaker the orders. News
+arrives all the time, and to keep the error at $V$ the orders must carry
+information at the rate $(\Sigma-2aV)/(2V)$ nats or more, which grows as $V$ falls. The
+two requirements meet at the root of \eqref{pq:eq:floor}. The bound holds for
+every solvent strategy, private randomisation included, and needs no
+equilibrium. It is a lower bound only: it does not say that a market under a cap
+comes close to it.
+
+\begin{proof}
+Here \eqref{pq:eq:floor} is read as true if $V=\infty$. If $\bar T=0$ then $x=0$, the price learns nothing, $V=\Sigma/(2a)$ (infinite
+if $a=0$), and \eqref{pq:eq:floor} holds. Let $\bar T>0$ and $V<\infty$, and
+take horizons with $V_H\to V$. Put
+$m_H=H^{-1}\E\int_0^Hxe\,dt$ and $q_H=H^{-1}\E\int_0^Hx^2\,dt$. By
+Lemma~\ref{pq:lem:psi} and $K\ge0$, $\Pi_H\le m_H-q_H/(2\bar T)$, so solvency
+gives $q_H\le2\bar T(m_H+o(1))$. The Cauchy--Schwarz inequality gives
+$m_H^2\le q_HV_H$. Hence $q_H\le 2\bar T(\sqrt{q_HV_H}+o(1))$, and therefore
+\begin{equation}\label{pq:eq:power}
+ \limsup q_H\le4\bar T^2V
+\end{equation}
+along the chosen horizons.
+Theorem~\ref{ca:thm:ent} with no public record ($\rho=0$; the record $D$ is then a noise that can be taken independent of everything else, and it changes no conditional mean) holds for every
+causal order rate and gives
+$\liminf_HH^{-1}\E\int_0^H(x-\E[x\mid\mathcal F^Q])^2dt
+\ge\sz^2(\Sigma-2aV)/V$ (infinite if $V=0$). The left side is at most
+the limit inferior of $q_H$ along these horizons, hence at most
+$4\bar T^2V$. This is \eqref{pq:eq:floor}.
+
+For the last assertion let $K=0$ on $[0,\bar T]$ and $K=\infty$ above, and
+let $\mu_0$ be Gaussian and $x=2\bar Te$ with $T=\bar T$, where $p$ is the
+Kalman filter. The surplus is zero pathwise at every horizon, so the profile
+is solvent. The posterior variance solves
+$\dot v=\Sigma-2av-4\bar T^2v^2/\sz^2$ \citep{liptsershiryaev2001} and tends
+to the root $v_*$ of \eqref{pq:eq:floor} with equality.
+For another law of $\mu_0$ put $\beta=2\bar T$, let $r$ solve the same equation with $r_0=\operatorname{Var}\mu_0$, let $m_0=\E\mu_0$ and $dm=-am\,dt+(r\beta/\sz^2)\,dQ$, and trade $x=\beta(\mu-m)$ with $T=\bar T$. Then $\E(\mu_t-m_t)^2=r_t\to v_*$ and $\E e_t^2\le r_t$. Since $m$ is public, $x-\E[x\mid\mathcal F^Q]=\beta e$, so by Theorem~\ref{ca:thm:ent} every limit point $V'$ of $V_H$ satisfies $\beta^2V'\ge\sz^2(\Sigma-2aV')/V'$, that is $V'\ge v_*$. Hence $V_H\to v_*$, and the surplus $\beta H^{-1}\int_0^H(\E e_t^2-r_t)\,dt$ tends to $0$.
+\end{proof}
+
+The next lemma removes the error at almost no cost when capacity is not
+capped. It holds for every law of the current error.
+
+\begin{lemma}[reset]\label{pq:lem:dump}
+Let $0<\varepsilon^2<M$, let $\E e_{t_1}^2\le M$, and let $T>0$, $\beta>0$
+with $\beta^2\varepsilon^4\ge2\sz^2\Sigma$. There are a deterministic time
+$\tau\le2\sz^2/(\beta^2\varepsilon^2)$ and an order rate on
+$[t_1,t_1+\tau]$, used with capacity $T$, such that
+$\E e_t^2\le r_t\le M$ on the interval, $r_{t_1+\tau}=\varepsilon^2$,
+$\E x_te_t\ge0$, and the expected total cost is at most
+\[
+ \frac{\sz^2}{T}\ln\frac{M}{\varepsilon^2}
+ +\frac{2\sz^2K(T)}{\beta^2\varepsilon^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $r$ solve $\dot r=\Sigma-2ar-\beta^2r^2/\sz^2$, $r_{t_1}=M$. While
+$r\ge\varepsilon^2$ the hypothesis gives $-\dot r\ge\beta^2r^2/(2\sz^2)$, so
+$r$ reaches $\varepsilon^2$ at a time $t_1+\tau$ with
+$\tau\le 2\sz^2/(\beta^2\varepsilon^2)$, and
+$\int\beta^2r\,dt\le\int_{\varepsilon^2}^M 2\sz^2\,dr/r
+=2\sz^2\ln(M/\varepsilon^2)$. Define a public estimate by
+$m_{t_1}=p_{t_1}$ and $dm=-am\,dt+(r\beta/\sz^2)\,dQ$, and trade
+$x=\beta(\mu-m)$. This is a linear system with a unique solution, and $m$ is
+a function of $Q$. Since $dQ=\beta(\mu-m)\,dt+\sz\,dB$, the error
+$\eta=\mu-m$ satisfies
+\[
+ d\eta=-(a+r\beta^2/\sz^2)\eta\,dt+\sqrt\Sigma\,dW-(r\beta/\sz)\,dB,
+\]
+and $u=\E\eta^2-r$ solves $\dot u=-2(a+r\beta^2/\sz^2)u$ with
+$u_{t_1}\le0$. Hence $\E\eta^2\le r$. The Bayesian price is at least as
+accurate, so $\E e^2\le\E\eta^2\le r$. Since $m$ is public and $e$ is
+orthogonal to public variables, $\E xe=\beta\E\eta e=\beta\E e^2\ge0$.
+Finally $\E x^2\le\beta^2r$, and integrating $\beta^2r/(2T)+K(T)$ gives the
+cost bound.
+\end{proof}
+
+\begin{theorem}[no rent protects a floor]\label{pq:thm:zero}
+Let $\bar T=\infty$, that is, $K(T)<\infty$ for arbitrarily large $T$; no
+other property of $K$ is used beyond $K(0)=0$. For every $\delta>0$ there is an active profile
+with $\liminf_H\Pi_H>0$ and $\limsup_HV_H<\delta$.
+\end{theorem}
+
+In words: however high the rent, a market that covers its costs can be nearly
+right almost all the time. The trader lets an error build up once per period and
+earns on it. The money then pays for many very short bursts of very large
+orders, which keep the error small for the rest of a long period. With capacity
+$T$ a burst costs about $\sz^2/T$ per unit of information, and its rent is paid
+for so short a time that it does not matter. The theorem does not say that the
+trader would choose this strategy. The surplus of these profiles tends to zero
+with $\delta$, and capacity must cost nothing while it is not used.
+
+\begin{proof}
+The profile is periodic with deterministic phase lengths.
+
+\emph{Constants.} Fix $T_1>0$ with $K(T_1)<\infty$, put $b=1/(2T_1)+K(T_1)$ and $R=2b+2$, let
+$S=\int_0^1\Sigma e^{-2au}du$, $q_0=\Pr(N\ge R/\sqrt S)>0$ with $N$ standard
+normal, and $M_*=1+2\Sigma$. Fix $h\in(0,1]$ with $ah\le\ln2$ and
+$h\le\sz^2q_0/(4M_*)$. None of these depends on $\varepsilon\in(0,1)$,
+where $\varepsilon^2<\Sigma$.
+
+\emph{Phase 1, silence of length $1$.} It starts at a time $t_1$ with
+$\E e_{t_1}^2\le\varepsilon^2$. No order is sent, so the price carries no new
+information and $e_{t_1+1}=e^{-a}e_{t_1}+\xi$ with $\xi\sim N(0,S)$
+independent of the past. Write $t_0=t_1+1$.
+
+\emph{Phase 2, harvest on $[t_0,t_0+h]$.} The trader freezes
+$X=\operatorname{sign}(e_{t_0})\mathbf 1_A$,
+$A=\{|e_{t_0}|\ge R\}$, and trades $x_s=X$ with capacity $T_1$ on $A$ and $0$
+off $A$. Let $q=\Pr(A)$. By symmetry and independence of $\xi$,
+$q\ge\Pr(\xi\ge R,e_{t_1}\ge0)+\Pr(\xi\le-R,e_{t_1}<0)=q_0$. From
+$de=-ae\,dt+\sqrt\Sigma\,dW-(c/\sz)\,dI$, with $I$ the innovation and
+$c_s=\E[x_se_s\mid\mathcal F^Q_s]$, for $u=s-t_0$,
+\[
+ e_s=e^{-au}e_{t_0}+\xi_u-\int_{t_0}^se^{-a(s-r)}\frac{c_r}{\sz}\,dI_r ,
+\]
+where $\xi_u$ has mean zero and is independent of $X$. Silence followed by
+$|x|\le1$ gives $\E e_r^2\le M_*$, since the price is at least as accurate as
+the price at $t_1$ carried forward and $\varepsilon^2+\Sigma(1+h)\le1+2\Sigma$.
+This includes $r=t_0+h$, where the reset starts. Also $c_r^2\le\E[e_r^2\mid\mathcal
+F^Q_r]$, so $\E c_r^2\le M_*$. Hence
+\[
+ \E Xe_s\ge e^{-au}Rq-\sqrt{q}\,\sqrt{M_*u}/\sz .
+\]
+The expected cost per unit time is at most $bq$. Since $e^{-au}\ge1/2$, the
+expected surplus per unit time is at least
+$q(R/2-b)-\sqrt{qM_*h}/\sz\ge q-\sqrt{qq_0}/2\ge q/2$. The harvest therefore
+earns at least $g=hq_0/2>0$ in expectation, whatever the law of $e_{t_1}$.
+
+\emph{Phase 3, reset.} Apply Lemma~\ref{pq:lem:dump} from $M_*$ to
+$\varepsilon^2$.
+
+\emph{Phase 4, maintenance.} Repeat $n=\lceil\Sigma/\varepsilon^3\rceil$
+times: silence of length $\varepsilon^2/\Sigma$, after which
+$\E e^2\le 2\varepsilon^2$, then Lemma~\ref{pq:lem:dump} from
+$M=2\varepsilon^2$ to $\varepsilon^2$. The period then restarts.
+
+\emph{Choice of capacity and intensity.} All resets use the same $T$ and
+$\beta$. Their total cost is at most
+\[
+ \frac{\sz^2}{T}\Bigl(\ln\frac{M_*}{\varepsilon^2}+n\ln2\Bigr)
+ +(n+1)\frac{2\sz^2K(T)}{\beta^2\varepsilon^2}.
+\]
+Choose $T$ so large that the first term is at most $g/4$, which fixes the
+finite number $K(T)$; then choose $\beta$ so large that the second term is at
+most $g/4$, that $\beta^2\varepsilon^4\ge2\sz^2\Sigma$, and that the total
+duration of the resets is at most $1$.
+
+\emph{Averages.} A period lasts $P\ge n\varepsilon^2/\Sigma\ge1/\varepsilon$.
+Silent phases cost nothing and resets have nonnegative revenue, so a period
+earns at least $g-g/2$ in expectation. The integral of $\E e^2$ over a period
+is at most $M_*(2+h)+2\varepsilon^2(n\varepsilon^2/\Sigma+1)$. Hence
+$V_H\le M_*(2+h)\varepsilon+2\varepsilon^2(1+\varepsilon)+o(1)$, because
+$n\varepsilon^2/(\Sigma P)\le1$ and $P\ge1/\varepsilon$. An incomplete last
+period changes $H\Pi_H$ by a bounded amount, so
+$\liminf_H\Pi_H\ge g/(2P)>0$. Before the first period one reset with the same $T$ and
+$\beta$ is run from $M=\max(\operatorname{Var}\mu_0,2\varepsilon^2)$ to
+$\varepsilon^2$; its finite cost does not affect the averages. All order rates are square integrable on finite horizons, so the
+innovations representation applies \citep{liptsershiryaev2001}.
+\end{proof}
+
+\begin{corollary}[prices against quantities]\label{pq:cor:main}
+Let $K$ be a rent with $\bar T>0$. The infimum of $V$ over solvent active
+profiles is positive if and only if $\bar T<\infty$. (A solvent active
+profile always exists: one harvest after a unit silence.) If
+$\bar T<\infty$, it is at least the positive root of
+\eqref{pq:eq:floor} with equality.
+\end{corollary}
+
+\begin{proof}
+The equivalence follows from Theorems~\ref{pq:thm:ceiling}
+and~\ref{pq:thm:zero}. For the parenthesis, run Phases 1 and 2 of the proof
+of Theorem~\ref{pq:thm:zero} once from time $0$, with
+$M_*=\operatorname{Var}\mu_0+2\Sigma$ and $h$ chosen for this $M_*$, and send
+no order afterwards. Only a finite $K(T_1)$ with $T_1>0$ is used. The harvest
+has a positive expected surplus $g'$, so $\Pi_H=g'/H$ for $H\ge1+h$: the
+profile is solvent and active.
+\end{proof}
+
+For $K(T)=kT^2$ one has $\psi(x)=3\cdot4^{-2/3}k^{1/3}|x|^{4/3}$: the rent is
+steeper than linear and the reduced cost of an order is \emph{less} than
+quadratic. For every finite rent, however steep, $\psi(x)/x^2\to0$. A very
+steep $K$ only forces a much larger intensity $\beta$ in the reset.
+
+\subsection{Rent below the ceiling, and several traders}
+
+The bound \eqref{pq:eq:floor} is attained when capacity is free up to the
+ceiling. If $a>0$, a monotone rent that is charged strictly below the ceiling keeps the
+error away from it. Let $v_*$ be the positive root of \eqref{pq:eq:floor} with
+equality.
+
+\begin{proposition}[rent below the ceiling]\label{pq:prop:strict}
+Let $a>0$, let $K$ be nondecreasing with ceiling $\bar T<\infty$, and let
+$K(T_1)>0$ for some $T_1<\bar T$. Then the infimum of $V$ over solvent
+profiles is strictly larger than $v_*$.
+\end{proposition}
+
+\begin{proof}
+All solvent profiles have $V\ge v_*$ by Theorem~\ref{pq:thm:ceiling}.
+Suppose that solvent profiles have $V\to v_*$. For each choose a horizon $H$,
+large enough, and write $q=\langle x^2\rangle_H$, $m=\langle xe\rangle_H$,
+$k=\langle K(T)\rangle_H$ and
+$d=\langle(x^2/2)(1/T-1/\bar T)\rangle_H\ge0$, where
+$\langle\cdot\rangle_H$ is the expected time average, $T\le\bar T$ almost
+everywhere, and the integrand of $d$ is $0$ where $x=0$. The horizons can be
+chosen so that $V_H\to v_*$ and solvency reads
+\[
+ \frac q{2\bar T}+d+k\le m+o(1)\le\sqrt{qV_H}+o(1),
+\]
+and so that, by the finite-horizon inequality \eqref{ca:eq:ent} with $\varepsilon=1/H$, whose error
+term then depends only on $H$, $\Sigma$ and $\operatorname{Var}\mu_0$,
+\[
+ q\ge\sz^2\frac{\Sigma-2av_*}{v_*}-o(1)=4\bar T^2v_*-o(1).
+\]
+The function $f(q)=q/(2\bar T)-\sqrt{qv_*}$ increases strictly for
+$q\ge\bar T^2v_*$ and vanishes at $q_*=4\bar T^2v_*$. The quantity $q$ stays
+bounded by the argument for \eqref{pq:eq:power}, so the first display gives
+$f(q)+d+k\le o(1)$, while the second gives $f(q)\ge -o(1)$. Hence
+$q\to q_*$, $d\to0$ and $k\to0$.
+
+Since $K$ is nondecreasing, $k\ge K(T_1)\,\langle\mathbf 1_{\{T\ge T_1\}}\rangle_H$,
+so this share tends to $0$. On $\{T<T_1\}$ one has
+$1/T-1/\bar T\ge1/T_1-1/\bar T>0$, so
+$\langle x^2\mathbf 1_{\{T<T_1\}}\rangle_H\to0$. Therefore
+\[
+ m\le\sqrt{\langle x^2\mathbf 1_{\{T<T_1\}}\rangle_HV_H}
+ +\sqrt{q\,\langle e^2\mathbf 1_{\{T\ge T_1\}}\rangle_H}.
+\]
+The variables $e_t^2$ are uniformly integrable, uniformly over $t$ and over
+profiles: $e_t^2\le2\mu_t^2+2p_t^2$, $p_t^2\le\E[\mu_t^2\mid\mathcal F^Q_t]$,
+and for $a>0$ the variable $\mu_t$ is $e^{-at}\mu_0$ plus a centred Gaussian
+of variance at most $\Sigma/(2a)$. Hence
+$\langle e^2\mathbf 1_{\{T\ge T_1\}}\rangle_H\to0$ and $m\to0$. But
+$m\ge q/(2\bar T)-o(1)\to2\bar Tv_*>0$, a contradiction.
+\end{proof}
+
+Monotonicity cannot simply be dropped: with $K=1$ on $(0,\bar T)$,
+$K(0)=K(\bar T)=0$ and $K=\infty$ above $\bar T$, the order $x=2\bar Te$ with
+$T=\bar T$ still attains $v_*$. A nondecreasing rent that is positive only at
+$\bar T$ itself does not raise the infimum either, since capacities slightly
+below $\bar T$ are free. Whether Proposition~\ref{pq:prop:strict} holds for
+$a=0$ is not decided here: the variables $\mu_t^2$ are then not uniformly
+integrable.
+
+\begin{proposition}[several traders]\label{pq:prop:N}
+Let $N$ traders observe $\mu$ and $Q$, trader $i$ using an order rate $x_i$
+and a capacity $T_i$ at a rent $K_i$ with ceiling $\bar T_i$, with private
+randomness jointly independent of $(\mu_0,W,B)$. Let $x=\sum_ix_i$, let $p$ be
+the Bayesian price of the whole profile, and let each trader be solvent. If all
+$\bar T_i$ are finite and $S=\sum_i\bar T_i$, then
+\[
+ 2a\sz^2V+4S^2V^2\ge\sz^2\Sigma ,
+\]
+and the constant cannot be improved over all rents with these ceilings. If
+some $\bar T_i=\infty$, the error of a solvent active profile can be made
+arbitrarily small. Hence, when some $\bar T_i>0$, the infimum of $V$ is positive
+if and only if all ceilings are finite.
+\end{proposition}
+
+\begin{proof}
+Traders with $\bar T_i=0$ send no order and can be left out. Put
+$q_i=\langle x_i^2\rangle_H$, $q=\langle x^2\rangle_H$ and
+$m=\langle xe\rangle_H$, and take horizons with $V_H\to V$. Adding the
+solvency conditions gives $\sum_iq_i/(2\bar T_i)\le m+o(1)$; only solvency in
+the aggregate is used. By the Cauchy--Schwarz inequality
+$x^2\le S\sum_ix_i^2/\bar T_i$, hence $q\le2S(m+o(1))\le2S(\sqrt{qV_H}+o(1))$,
+so $\limsup q\le4S^2V$. Theorem~\ref{ca:thm:ent} applied to the aggregate rate
+$x$ gives the bound. It is attained in the limit by $K_i=0$ on $[0,\bar T_i]$,
+$x_i=2\bar T_ie$ and Gaussian $\mu_0$, each trader having zero surplus. If
+$\bar T_i=\infty$, let trader $i$ use the profile of
+Theorem~\ref{pq:thm:zero} and all others send no order at zero capacity.
+\end{proof}
+
+\subsection{Scope and reading}\label{pq:sec:scope}
+
+\begin{remark}[what the statement does not say]\label{pq:rem:scope}
+(i) It concerns solvent profiles with exact Bayesian pricing. It says nothing
+about equilibria, and the profiles of Theorem~\ref{pq:thm:zero} are not
+claimed to be best replies. (ii) Their surplus tends to zero with the error.
+At a fixed charge $F>0$ the least error is a different question.
+(iii) Theorem~\ref{pq:thm:zero} uses $K(0)=0$. Suppose instead that a
+standby charge is paid also when no capacity is used, $K(T)=K_0+kT$ for all
+$T\ge0$ with $K_0>0$. This is a fixed charge plus proportional rent. In the
+Gaussian linear class with public deterministic slopes, $a>0$,
+$2k<\Sigma/(2a)$ and $v_0<\Sigma/(2a)$, Theorem~\ref{gf:thm:zero}(ii) gives
+$V\ge K_0/\ell_G$. For all privately adapted profiles a positive floor
+remains, smaller in order. Since $x^2/(2T)+kT\ge\sqrt{2k}\,|x|$, a solvent
+profile has a surplus of at least $K_0$ before the standby charge, and
+Corollary~\ref{vc:cor:sharp} bounds $V$ from below by a positive number,
+which is of order $K_0/\ln(1/K_0)$ as $K_0\downarrow0$. (For $4ak>\Sigma$ apply
+it with $k$ replaced by $\Sigma/(4a)$: a lower charge does not lower the
+surplus.) By Corollary~\ref{df:cor:log} profiles with an error of this order
+exist for small $K_0$.
+These floors come from the combination: a fixed charge
+$K_0<\sz\sqrt\Sigma$ with no other rent leaves none, as linear orders with a
+small posterior variance and a large capacity show. (iv) The floor in
+\eqref{pq:eq:floor} is sharp only over all rents with a given ceiling.
+Proposition~\ref{pq:prop:strict} shows when rent below the ceiling raises the
+least error; its exact value is not determined here.
+\end{remark}
+
+\paragraph{Economic reading.} The relevant quantity is the rent per unit of
+information removed from the price. With capacity $T$ a large order costs
+about $\sz^2/T$ per nat, whatever the rent $K(T)$, once the order is large
+enough for $K(T)$ to be negligible against $x^2/(2T)$. A higher rent schedule
+changes how short and violent the episodes of trading must be, not what they
+cost in the limit. A hard limit on capacity keeps that
+cost away from zero. A hard limit on the trading rate need not, but it bounds the information itself, and a floor follows without solvency (Proposition~\ref{tp:prop:volume}(i)). A limit on inventory is not modelled here. The floor is a
+floor on the pricing error: a cap guarantees that prices stay somewhat wrong,
+which is what sustains revenue, and a rent on use does not.
+
+The contrast with commitment is essential. When capacity is rented at a
+constant level chosen in advance, the convex rent $kT^p$ does leave a positive
+zero-profit variance for Gaussian linear profiles
+(Theorem~\ref{dy:thm:static}(a)). That floor is destroyed by public schedules
+(Theorem~\ref{dy:thm:frontier}), and for proportional rent on demand by
+Theorem~\ref{gf:thm:zero}, both for $a>0$. The results of this section complete
+these two theorems; the vanishing of the floor is not a new phenomenon. What is
+added is a zero floor for every Borel rent with finite values at arbitrarily
+large capacities, for any $a\ge0$ and with no smallness condition on the rent;
+the floor under a ceiling for all causal private strategies, with an explicit
+constant; and hence the equivalence.
+For committed schedules under a high ceiling and proportional rent, Theorem~\ref{ca:thm:ceiling} gives the
+leading order of the cost of a funded profit inside the Gaussian linear class.
+
+\paragraph{A comparison.} The reset is a relative of capacity per unit cost
+\citep{verdu1990}: what matters is the best ratio of information to cost over
+all input amplitudes, not the cost at a typical amplitude. Here the ratio is
+governed by amplitudes going to infinity.
+
+That information can be bought in short bursts at a vanishing price per
+unit is a familiar mechanism. In models of costly
+dynamic information acquisition, \citet{moscarinismith2001} choose the
+intensity of a diffusion signal at a convex cost, and \citet{zhong2022}
+finds that when the signal process can be chosen freely, at a flow cost that
+depends on its informativeness, information arrives by a Poisson process. These works concern a transmitter or a
+single decision maker and contain no error floor under a
+solvency constraint.
+\par\endgroup

@@ -1,0 +1,357 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\fbEm}{}\renewcommand{\fbEm}{\Theta}
+\section[The free boundary, certified]{The two-state game: certified values and local uniqueness}\label{fb4:sec}
+
+\subsection{Statement}
+
+Theorem~\ref{dq:thm:exist} gives a solution at every rent but no numbers and
+no uniqueness. Here the solution of Numerical result~\ref{dg:num:two}(c) and
+that of a second rent are enclosed, and shown to be locally unique.
+Throughout $a=\frac14$, $\sz=1$, $m=\sqrt2$, and
+$\vk^2\in\{\frac15,\frac1{25}\}$; the first value is the benchmark rent. In
+this section $s=\sqrt{1-p^*}$ and $q=2p-1$; in Section~\ref{dq:sec} the same
+letters denote $2p-1$ and $1/p$.
+
+\begin{theorem}[certified solution, computer assisted]\label{fb4:thm:main}
+For $\vk^2=\frac15$ and for $\vk^2=\frac1{25}$ there is a free-boundary
+solution in the sense of Definition~\ref{dg:def:fb} with $\Gamma$, $p^*$,
+$\Delta(1)$ and $V$ within the bounds of Table~\ref{fb4:tab}. It is locally
+unique in the sense of Proposition~\ref{fb4:prop:unique}. Its order rates are
+\begin{equation}\label{fb4:eq:rates}
+ x_+(p)=\begin{cases}g(p)/(p(1-p)),&0<p<1-p^*,\\ g(p)/p,&1-p^*\le p\le p^*,\\
+ 0,&p^*<p<1,\end{cases}\qquad x_-(p)=-x_+(1-p),
+\end{equation}
+so that the expected order rate $\hat x=px_++(1-p)x_-$ equals $g/(1-p)$
+below $1-p^*$, vanishes on $[1-p^*,p^*]$ and equals $-g/p$ above $p^*$. Here
+$V=\int_0^18p(1-p)\,n(p)\,dp$ is the error variance, $n$ the invariant
+density of the belief.
+\end{theorem}
+
+\emph{In plain words.} For two levels of the rent the solution of the two-state game is computed with guaranteed error bounds. The computation is a proof, provided the programs and the arithmetic they use are correct: every rounding error is enclosed. When the public thinks that both states are fairly likely, both types trade, and their orders cancel on average. Once one state is likely enough, the type whose state it is stops, and only the other type goes on trading. The theorem gives the point at which this happens, the trader's surplus and the average error of the price. It also shows that no second solution of this form lies very close by. It does not exclude other solutions farther away.
+
+\begin{table}[ht]\centering
+\caption{Certified values. The errors are bounds.}\label{fb4:tab}
+\begin{tabular}{@{}llll@{}}\toprule
+ & $\vk^2=\frac15$ & $\vk^2=\frac1{25}$ & error\\\midrule
+surplus $\Gamma$ & $0.47578265279962177621$ & $0.57198035183529936814$ & $10^{-19}$\\
+$p^*$ & $0.69311852726153143150$ & $0.79738420976668126076$ & $10^{-19}$\\
+$\Delta(1)$ & $-4.65555090171552908545$ & $-5.12447953661318323396$ & $10^{-19}$\\
+error variance $V$ & $1.054354919$ & $0.917258977$ & $2\cdot10^{-9}$\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{corollary}\label{fb4:cor:eq}
+The equilibrium that Theorem~\ref{dg:thm:ver} builds on this solution, from
+any $p_0\in(0,1)$, has order rates \eqref{fb4:eq:rates} and surplus $\Gamma$.
+\end{corollary}
+
+Existence at every rent is Theorem~\ref{dq:thm:exist}, proved without
+computation. Uniqueness in the large is not proved, so it is not known that
+the solution enclosed here is the one that proof constructs. Nothing is
+claimed about the Gaussian game or about other equilibria.
+
+\subsection{Reduction to three equations}
+
+Write $u=1-p$, $r=\sqrt u$, $\fbEm=2mp-\vk$, and on $p>p^*$ let $g=rh$ and
+$w=-W_+'(p)$. Consider the system
+\begin{align}
+ rh'&=-h+\frac{2a(1-2r^2)}h+\frac{4r(\Gamma-a\Delta/2)}{\fbEm}
+      -4r^2h\Bigl(\frac m{\fbEm}+\frac1p\Bigr),\label{fb4:eq:h}\\
+ \Delta'&=2rw+\frac{2\fbEm}h,\label{fb4:eq:D}\\
+ rw'&=\frac{4(\Gamma+a\Delta/2-aw/2)}{h^2}+4r^2\Bigl(\frac a{h^2}+\frac1p\Bigr)w
+ \label{fb4:eq:w}
+\end{align}
+in $r$, with $p=1-r^2$, $\fbEm=2m(1-r^2)-\vk$ and initial values
+\begin{equation}\label{fb4:eq:init}
+ h(0)=\sqrt{2a},\qquad\Delta(0)=D,\qquad w(0)=(2\Gamma+aD)/a .
+\end{equation}
+For $q=2p-1$ consider also
+\begin{equation}\label{fb4:eq:Y}
+ \frac{dY}{dq}=-\frac a{2g},\qquad g=\frac\Gamma m+qY .
+\end{equation}
+
+\begin{lemma}[reduction]\label{fb4:lem:red}
+Let $\Gamma>0$, $D\in\R$, $s\in(0,2^{-1/2})$, put $p^*=1-s^2$,
+$q^*=1-2s^2$, let $(h,\Delta,w)$ solve \eqref{fb4:eq:h} to
+\eqref{fb4:eq:init} on $[0,s]$ with $h>0$, let
+$Y(s)=a\Delta(s)/(2(m-\vk))$, let $Y_I$ solve \eqref{fb4:eq:Y} on $[0,q^*]$
+with $Y_I(q^*)=Y(s)$ and $g>0$, and put
+\begin{align*}
+ F_1&=2ms^2-\vk-s\,h(s)w(s),\qquad F_2=s\,h(s)-\frac\Gamma m-q^*Y(s),\qquad F_3=Y_I(0).
+\end{align*}
+If $F=0$ and $S(r)=2mr^2-\vk-rh(r)w(r)$ satisfies $-2\vk\le S\le0$ on
+$[0,s]$, then a free-boundary solution with these $\Gamma$ and $p^*$
+exists, its rates are \eqref{fb4:eq:rates}, and $\Delta(1)=D$.
+\end{lemma}
+
+\begin{proof}
+On $[\frac12,p^*]$ let $g=\Gamma/m+qY_I$ and $\Delta=2(m-\vk)Y_I/a$; on
+$(p^*,1]$ take $g=rh$ and $\Delta$ from the system; extend by
+$g(1-p)=g(p)$, $\Delta(1-p)=-\Delta(p)$. Since $Y_I(0)=0$ and the right side
+of \eqref{fb4:eq:Y} is even in $q$ for odd $Y_I$, the extension is smooth at
+$\frac12$. By $F_2=0$ and the choice of $Y_I(q^*)$, $g$ and $\Delta$ are
+continuous at $p^*$. Define $W_+'=(\vk-E_+)/g$ on $(0,p^*]$, $E_+=2mu$, and
+$W_+'=-w$ on $[p^*,1)$; by $F_1=0$ the two agree at $p^*$. Let $W_+$ be the
+primitive with $W_+(\frac12)=0$ and $W_-(p)=W_+(1-p)$. Near $p=0$,
+$W_+'$ is of order $p^{-1/2}$, so $W_\pm$ are bounded and in $C^1(0,1)$.
+The difference $W_+-W_-$ vanishes at $\frac12$. Its derivative is
+$W_+'(p)+W_+'(1-p)$, which on $[1-p^*,p^*]$ equals
+$-2(m-\vk)/g=\Delta'$, and above $p^*$ equals
+$-w-\fbEm/g=\Delta'$, since $W_+'(1-p)=(\vk-2mp)/g(p)$ and by
+\eqref{fb4:eq:D}. So $W_+-W_-=\Delta$.
+
+\emph{The middle region.} Here $x_+=g/p$, $x_-=-g/u$, so $\hat x=0$ and
+$p(1-p)(x_+-x_-)=g$. By \eqref{fb4:eq:Y},
+$g'=2Y+2q\,dY/dq=2Y-aq/g$ in $p$, so
+$Y+a(1-2p)/(2g)-\frac12g'=0$, which is the relation
+$\hat x=Y-\frac12g'+a(1-2p)/(2g)$ of \eqref{dg:eq:regI}. The other two
+relations of \eqref{dg:eq:regI} hold by construction, and with
+$W_+'=(\vk-E_+)/g$, $W_-'=(E_--\vk)/g$ they are equivalent to
+\eqref{dg:eq:foc} with equality for both types and \eqref{dg:eq:hjb} for
+both types.
+
+\emph{Above $p^*$.} Here $x_+=0$, $x_-=-g/(pu)$, $\hat x=-g/p$ and
+$W_-'=\fbEm/g$, which is the equality of \eqref{dg:eq:foc} for the low
+type. Inserting $W_-''=2m/g-\fbEm g_p/g^2$ in \eqref{dg:eq:hjb} for $W_-$
+gives
+$g_p=2\{mg+a\Delta/2-\Gamma\}/\fbEm+a(1-2p)/g+2g/p$, which is
+\eqref{fb4:eq:h} after $g=rh$, $d/dr=-2r\,d/dp$. Equation \eqref{dg:eq:hjb}
+for $W_+$ is \eqref{fb4:eq:w}. The region $p<1-p^*$ is the mirror image.
+
+\emph{The inequalities.} For $x_+$ equality in \eqref{dg:eq:foc} holds on
+$(0,p^*]$: on $(0,1-p^*)$ because $W_+'(p)=-W_-'(1-p)=(\vk-E_+(p))/g(p)$.
+Above $p^*$, $E_++gW_+'=2mr^2-rhw=S+\vk\in[-\vk,\vk]$. The conditions for
+the low type are the mirror images.
+
+\emph{(S1) to (S3).} $g>0$, it is smooth at $\frac12$, and
+$g/\sqrt{2a(1-p)}=h(r)/\sqrt{2a}$ is $C^1$ in $r$ with value one at $r=0$
+(Lemma~\ref{fb4:lem:end}). The rates \eqref{fb4:eq:rates} are nonnegative.
+Since $g$ is smooth up to the ends of $[1-p^*,p^*]$ and on compact subsets of
+$(0,1-p^*]$, $x_+=g/p$ and $x_+=g/(p(1-p))$ are Lipschitz there, after
+extension by the one-sided limits. Near $p=1$,
+$W_+'$ tends to $-w(0)$ in $p$, $g^2W_+''=rh^2w'/2$ is bounded, and
+$W_-=A(r)$ with $A'(r)=-2r\,W_-'=-2\fbEm/h$, so $A\in C^2$ up to $0$ and
+$A'(0)=-2(2m-\vk)/\sqrt{2a}<0$.
+\end{proof}
+
+\begin{lemma}[smooth fit]\label{fb4:lem:fit}
+At a zero of $F$ one has $S(s)=0$ and $S'(s)=0$.
+\end{lemma}
+
+\begin{proof}
+$S(s)=F_1=0$. In $p$, with $S=E_++gW_+'-\vk$, $S=0$ to the left of $p^*$.
+Let $[\,\cdot\,]$ be the jump at $p^*$, right minus left. Here
+$[\hat x]=-g/p$. Equation \eqref{dg:eq:hjb} holds on both sides and
+$W_\pm'$, $\Delta$, $g$ are continuous, so
+$[\frac12g^2W_\pm'']=g[\hat x]W_\pm'$. On both sides
+$W_-''=2m/g-W_-'g'/g$, so $[\frac12g^2W_-'']=-\frac12gW_-'[g']$. Since
+$W_-'=\fbEm/g\ne0$ at $p^*$, $[g']=-2[\hat x]$. Then
+$[S']=[g']W_+'+g[W_+'']=W_+'([g']+2[\hat x])=0$.
+\end{proof}
+
+This is the equivalence stated at \eqref{dg:eq:smoothfit}, where also
+\begin{equation*}
+ S''(p^*{+})=-\frac{8m(m-\vk)}{p^*(2mp^*-\vk)}<0
+\end{equation*}
+in the variable $p$. So $S<0$ just above $p^*$. The computation reproduces
+this value and checks $S''<0$ on a whole interval $[r_1,s]$ in the variable
+$r$, whence $S<0$ on $[r_1,s)$.
+
+\subsection{The end \texorpdfstring{$p=1$}{p = 1}}
+
+The system \eqref{fb4:eq:h} to \eqref{fb4:eq:w} is singular at $r=0$. Write
+$y=(h,\Delta,w)$ and let $y_N$ be the polynomial of degree $N$ whose
+coefficients are obtained from \eqref{fb4:eq:h} to \eqref{fb4:eq:init} order
+by order: the coefficient of $r^k$ of $h$ enters with the factor $k+2$,
+that of $w$ with the factor $2a(k+1)$ after multiplication by $h^2$. Let
+$E_1,E_2,E_3$ be the residuals of $y_N$ in \eqref{fb4:eq:h},
+\eqref{fb4:eq:D}, \eqref{fb4:eq:w} (left side minus right side). Then
+$E_1,E_3=O(r^{N+1})$ and $E_2=O(r^N)$; after multiplication by $p\fbEm h$,
+$h$ and $ph^2$ they are polynomials, which gives explicit bounds
+$|E_1|\le R_1r^{N+1}$, $|E_2|\le R_2r^N$, $|E_3|\le R_3r^{N+1}$ on $[0,r_0]$.
+Let $G_1=$ (right side of \eqref{fb4:eq:h}) $+2(h-\sqrt{2a})$, $G_2=$ right
+side of \eqref{fb4:eq:D}, $G_3=w+$ (right side of \eqref{fb4:eq:w}). For radii
+$\varepsilon\in(0,\infty)^3$ let
+$\mathcal T=\{|h-h_N|\le\varepsilon_1r^{N+1},\ |\Delta-\Delta_N|\le\varepsilon_2r^{N+1},\
+|w-w_N|\le\varepsilon_3r^{N+1},\ 0\le r\le r_0\}$, and let $L_{ij}$ bound
+$|\partial G_i/\partial y_j|$ on a box containing $\mathcal T$, with
+$y_1=h$, $y_2=\Delta$, $y_3=w$. Here $G_1$ does not depend on $w$, $G_2$ does
+not depend on $\Delta$, and $\partial G_2/\partial w=2r$.
+
+\begin{lemma}[expansion with remainder]\label{fb4:lem:end}
+Suppose $h>0$ and $\fbEm>0$ on the box and
+\begin{align}
+ R_1+L_{11}\varepsilon_1+L_{12}\varepsilon_2&<(N+3)\,\varepsilon_1,\nonumber\\
+ \frac{R_2}{N+1}+\frac{L_{21}\varepsilon_1r_0}{N+2}+\frac{2\varepsilon_3r_0^2}{N+3}&<\varepsilon_2,
+ \label{fb4:eq:tube}\\
+ R_3+L_{31}\varepsilon_1+L_{32}\varepsilon_2+L_{33}\varepsilon_3&<(N+2)\,\varepsilon_3.\nonumber
+\end{align}
+Then \eqref{fb4:eq:h} to \eqref{fb4:eq:init} has exactly one solution in
+$\mathcal T$. It is continuously differentiable in $(\Gamma,D)$. Every
+solution on $(0,r_0]$ with $h\to\sqrt{2a}$, $\Delta\to D$ and $w$ bounded
+coincides with it near $0$; in particular every solution obeying
+\textup{(S1)} and \textup{(S3)}. For $\theta\in\{\Gamma,D\}$ let
+$z=\partial_\theta y_N$ and let $b\in[0,\infty)^3$ satisfy
+\begin{equation}\label{fb4:eq:source}
+ \Bigl|\sum_j\bigl[\partial_jG_i(y)-\partial_jG_i(y_N)\bigr]z_j
+ +\partial_\theta G_i(y)-\partial_\theta G_i(y_N)-\partial_\theta E_i\Bigr|\le b_ir^{\nu_i}
+\end{equation}
+on $[0,r_0]$ for all $y$ in $\mathcal T$, with $\nu=(N+1,N,N+1)$. If $\eta$
+satisfies \eqref{fb4:eq:tube} with $(R,\varepsilon)$ replaced by $(b,\eta)$,
+then $|\partial_\theta y_i-z_i|\le\eta_ir^{N+1}$.
+\end{lemma}
+
+\begin{proof}
+The solutions with the initial values are the fixed points of
+\[
+ (Th)(r)=\sqrt{2a}+r^{-2}\!\int_0^rsG_1\,ds,\quad
+ (T\Delta)(r)=D+\int_0^rG_2\,ds,\quad(Tw)(r)=r^{-1}\!\int_0^rG_3\,ds.
+\]
+Put $e=y-y_N$. Then $(Ty-y_N)_1=r^{-2}\int_0^rs\{G_1(y)-G_1(y_N)-E_1\}$,
+$(Ty-y_N)_2=\int_0^r\{G_2(y)-G_2(y_N)-E_2\}$ and
+$(Ty-y_N)_3=r^{-1}\int_0^r\{G_3(y)-G_3(y_N)-E_3\}$. The mean value theorem
+and integration of the powers of $s$ show that the left sides of
+\eqref{fb4:eq:tube}, divided by $N+3$, $1$ and $N+2$ in the first, second
+and third line, bound $|(Ty-y_N)_i|/r^{N+1}$. So $T$ maps $\mathcal T$ into
+itself, and by the strict inequalities it is a contraction in the norm
+$\max_i\sup_r|e_i(r)|/(\varepsilon_ir^{N+1})$. This gives existence and
+uniqueness, and, $T$ depending smoothly on $(\Gamma,D)$, differentiability.
+The difference $\delta=\partial_\theta y-z$ is the fixed point of the same
+integral operators linearised at $y$, with the source in
+\eqref{fb4:eq:source}, and vanishes at $r=0$; this gives the bound on it.
+In the programs $b_i$ consists of $|\partial_\theta E_i|$ and of bounds on
+the second derivatives $\partial_{jk}G_i$ and $\partial_{\theta j}G_i$ times
+$\varepsilon_k|z_j|$ and $\varepsilon_j$.
+For the last claim of the first part let $\delta$ be the difference of two
+solutions and $M_i(r)=\sup_{(0,r]}|\delta_i|$. As $r\to0$,
+$\partial G_1/\partial h\to1-2a/h(0)^2=0$ and $\partial G_1/\partial\Delta=O(r)$,
+so $M_1\le o(1)(M_1+M_2)$; also $M_2\le o(1)(M_1+M_3)$; and
+$\partial G_3/\partial w\to0$, so $M_3\le C(M_1+M_2)+o(1)M_3$. Hence $M=0$
+for small $r$.
+\end{proof}
+
+\subsection{The computation}
+
+\begin{lemma}[numerical statements, proved in interval arithmetic]
+\label{fb4:lem:num}
+For both rents the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item With $N=40$, $r_0=\frac18$ the conditions of Lemma~\ref{fb4:lem:end}
+hold for all $(\Gamma,D)$ in the box used below, with the derivatives in
+$(\Gamma,D)$ enclosed.
+\item There is a box $X$ of radius $10^{-20}$ around
+$(\Gamma,D,s)$ on which the Krawczyk operator
+$K(X)=\bar x-CF(\bar x)+(I-CJ(X))(X-\bar x)$, $J$ an enclosure of the
+Jacobian over $X$, lies in the interior of $X$, with
+$\|I-CJ(X)\|_\infty<2\cdot10^{-17}$. So $F$ has exactly one zero in $X$
+\citep{krawczyk1969,tucker2011}; it lies in $K(X)$.
+\item For all points of $K(X)$: $h>0$ on $[0,s]$; $g>0$ in the middle region,
+with $g\ge0.277$ at $\vk^2=\frac15$ and $g\ge0.282$ at $\vk^2=\frac1{25}$;
+$S+2\vk>0$ on $[0,s]$; $S<0$ on $[0,r_1]$ and $S''<0$ on $[r_1,s]$, with
+$r_1=\frac{43}{128}$ and $r_1=\frac{131}{512}$; $p^*\in(\frac12,1)$ and $\Gamma>0$.
+\item The invariant density enclosed with the solution gives $V$ of
+Table~\ref{fb4:tab}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof (computer)]
+The integration from $r_0$ to $s$ and in the middle region is a validated
+Taylor method: on each step an a priori box is found by the Picard
+operator, the Taylor polynomial of degree $27$ is evaluated in ball
+arithmetic and the remainder of degree $28$ on the box, at $200$ bits
+\citep{johansson2017}. Derivatives with respect to the three unknowns are
+carried through the recursion; the derivative in $s$ at the end of the
+integration is the right side of the system. At $r=0$ the values come from
+Lemma~\ref{fb4:lem:end}; the errors of the derivatives in $(\Gamma,D)$ obey
+the same contraction, with a source made of the differentiated residual and
+of second derivatives of $G_i$ times $\varepsilon$.
+For (c) the steps are subdivided into eight and $S''$ is obtained from the
+Taylor coefficients of $S$ along the solution. For (d) the density in $r$,
+$\nu=n\,|dp/dr|$, satisfies a linear equation and is integrated together
+with the solution from $r=2^{-30}$; in the middle region $n'/n=a(1-2p)/g^2
+-2g'/g$ in $p$. Two identities that are not used in the construction are
+reproduced within the enclosures: the surplus computed from $n$ equals
+$\Gamma$, and $\int(2mg)^2n=2a(2-V)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fb4:thm:main}]
+Lemma~\ref{fb4:lem:num}(b) gives a zero of $F$, part (c) with
+Lemma~\ref{fb4:lem:fit} gives $-2\vk\le S\le0$ on $[0,s]$, and
+Lemma~\ref{fb4:lem:red} applies. The belief
+$dp=\frac a2(1-2p)\,dt+g(p)\,dI$, with $I$ the innovation, is a regular
+diffusion on $[0,1]$ that does not stick at the ends; its speed density
+$g^{-2}\exp\int_{1/2}^pa(1-2z)g(z)^{-2}dz$ is integrable, being of order
+$(1-p)^{-1/2}$ at $1$, so the normalised density $n$ is its invariant law.
+\end{proof}
+
+\begin{proposition}[local uniqueness]\label{fb4:prop:unique}
+Let $\vk^2$ be one of the two values and $X$ the box of
+Lemma~\ref{fb4:lem:num}(b). Consider the free-boundary solutions in which
+both types trade on $[1-p^*,p^*]$ with equality in \eqref{dg:eq:foc}, and
+with $(\Gamma,\Delta(1),\sqrt{1-p^*})\in X$, where $\Delta=W_+-W_-$. There is
+exactly one, up to a common additive constant in $W_\pm$.
+\end{proposition}
+
+\begin{proof}
+The solution of Theorem~\ref{fb4:thm:main} is in this class. Take any member
+and put $s=\sqrt{1-p^*}$. For $p>p^*$ one has $x_+(p)=0$. For $p'<1-p^*$ this
+gives $x_-(p')=-x_+(1-p')=0$, and $g(p')=p'(1-p')(x_+(p')-x_-(p'))>0$ by (S1), so
+$x_+(p')>0$. Hence $x_-(p)=-x_+(1-p)<0$ above $p^*$, the low type's equality
+holds there, $W_-'=\fbEm/g$, and $\hat x=-g/p$. So
+$(g/r,\Delta,-W_+')$ solves \eqref{fb4:eq:h} to \eqref{fb4:eq:w} on $(0,s]$,
+by the computation in the proof of Lemma~\ref{fb4:lem:red}. By (S1) and (S3)
+$g/r\to\sqrt{2a}$, $W_+'$ is bounded and $\Delta\to\Delta(1)$. By
+Lemma~\ref{fb4:lem:end} with $D=\Delta(1)$, and uniqueness for the regular
+equations away from $r=0$, the triple is the solution of
+\eqref{fb4:eq:h} to \eqref{fb4:eq:init}. Continuity of $W_+'$ at $p^*$ gives
+$F_1=0$. On $[\frac12,p^*]$ both equalities hold, so \eqref{dg:eq:regI}
+holds, and $Y=a\Delta/(2(m-\vk))$ solves \eqref{fb4:eq:Y}. Continuity of $g$
+and $\Delta$ at $p^*$ gives $F_2=0$, and $\Delta(\frac12)=0$, which follows
+from $W_-(p)=W_+(1-p)$, gives $F_3=0$. So
+$(\Gamma,\Delta(1),s)$ is the zero of $F$ in $X$
+(Lemma~\ref{fb4:lem:num}(b)). It determines $g$, $\Delta$, $W_+'$ and the
+rates.
+\end{proof}
+
+The class cannot simply be dropped: Definition~\ref{dg:def:fb} asks
+$x_+=0$ above $p^*$ but not $x_+>0$ below it.
+
+\subsection{Independent check and arithmetic assumptions}
+
+A second program, written separately in C++, proves the existence of a zero and the sign conditions again, with
+other means. Its intervals are pairs of binary64 numbers, and the result of
+every addition, subtraction, multiplication, division and square root is
+widened by one unit in the last place on each side. It integrates
+$(g,\Delta,gw)$ instead of $(h,\Delta,w)$ by a Taylor method of order $10$
+in mean value form, starts from a tube of degree $5$ on $[0,2^{-8}]$, and
+replaces Krawczyk's test by the Poincar\'e--Miranda theorem
+\citep{kulpa1997}: with $C$ an approximate inverse of the Jacobian, proved nonsingular by an
+interval enclosure of its determinant, the
+$i$-th component of $CF$ is positive on one and negative on the other
+$i$-th face of a cube of half width $10^{-9}$. All six conditions hold at
+both rents, so there is a zero in the cube; its enclosures of $\Gamma$,
+$p^*$, $\Delta(1)$ and $V$ (the last one of width $5\cdot10^{-7}$) contain
+the values of Table~\ref{fb4:tab}.
+
+The proofs assume the following. First program: the enclosures of the ball
+arithmetic of FLINT/Arb (through python-flint 0.9.0) and the correct
+execution of Python. Second program: IEEE 754 binary64 arithmetic with
+correctly rounded basic operations and square root, and a compiler that
+does not contract or reassociate floating point operations. Both: that the
+programs implement the statements above. The programs have not been
+formally verified, and the two were written by the same author.
+
+\begin{remark}[what the solution looks like]\label{fb4:rem}
+(a) On $[1-p^*,p^*]$ the order flow has no predictable part,
+$\hat x=0$; the predictable order flow sits entirely in the two outer
+regions. The invariant law puts $0.714$ of its mass in these outer regions at
+$\vk^2=\frac15$ and $0.638$ at $\vk^2=\frac1{25}$. (b) At the free
+boundary the high type stops with a positive rate $g(p^*)/p^*$, while its
+first order slack starts with zero slope (Lemma~\ref{fb4:lem:fit}). Given
+$F_1=0$ the condition $F_2=0$ is this smooth fit, so it is not a fourth
+condition on $\Gamma$, $\Delta(1)$, $p^*$.
+\end{remark}
+\par\endgroup

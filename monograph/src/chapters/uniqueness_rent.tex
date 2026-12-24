@@ -1,0 +1,324 @@
+\begingroup\sloppy
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\section[Uniqueness at a given rent]{Uniqueness at a given rent}\label{uq:sec:rent}
+
+Section~\ref{uq:sec} proves statement (U1): one transition path for each \(\tau\) and \(g_0\). This section proves
+statement (U2) for all \(\tau\): the rent \(k(\tau)=2\tau^2S\av{\eta_t}/N\) increases strictly in \(\tau\). So at each feasible rent the
+transition solution is unique. It also treats \(\iota=0\).
+
+The date by date statement, that \(\tau^2\eta_t\) increases at every \(t\), is not needed and is not proved. Only the discounted sum has to increase.
+Its derivative is written as a sum of quadratic forms plus a telescoping term. The telescoping
+term is a storage function \(\Omega_t\) of the linearised state, and the work is to find one for which every form is nonnegative.
+
+Notation is that of Section~\ref{uq:sec:setting}: \(\iota=1\), \(n,\eta,\phi,\theta,r,\psi,\vartheta,\rho,e,R,R^-,P,Q,c_0\), a prime for \(t+1\). In addition
+\[
+ c=1-\tfrac1N,\quad X=\frac{1-r}r=\frac1{R^-},\quad \zeta=\frac\psi r=(1-\eta)X-\eta,\quad v=\vartheta_{t+1},\quad \mathsf K=1-\frac{(1+n)^2}{N+n} .
+\]
+Then \(1/R=\zeta=\rho X'\), \(1-\theta=cy\), and \(\theta\mathsf K=c\phi-\eta\).
+
+\subsection{The derivative as a sum of forms}
+
+Differentiate the solution in \(h=\ln\tau\) at fixed \(g_0\) (Theorem~\ref{uq:thm:U1}). Let
+\(D_t=\frac12\,d\ln g_t/dh\), so \(D_0=0\), and let \(p_t=-\frac12\,d\ln n_t/dh\). Put \(u_t=y_tp_t\), \(w_t=\vartheta_tD_{t-1}\).
+Since \(d\ln n=d(-\ln\phi)/y\) and \(g_t=\phi_t\gamma_t\), \(D_t=u_t+w_t\). The rent in units of \(\iota\) is
+\(\frac12\av{\chi n_t}\), and \(d\ln\chi/dh=2\), so
+\begin{equation}\label{uq:eq:dk}
+ \frac{dk}{dh}=\av{\chi n_t(1-p_t)} .
+\end{equation}
+
+\begin{lemma}[one step]\label{uq:lem:form}
+Let \(G=G(n,r)\) be any function and
+\[
+ \Omega_t=(1+\eta_t)\,w_t\bigl(2c_0X\,u_t-G\,w_t-1\bigr),\qquad \beta=1-\rho\bigl[(1-v)X'+v(1+G')\bigr],
+\]
+\[
+ a=1+\frac Xn+\frac{(1+X)(1+2n)}N,\qquad b=\frac c2+(1+X)(\eta-c\phi) .
+\]
+Then \(n_t(1-p_t)+q\,\Omega_{t+1}-\Omega_t\) equals \(1+n\) times
+\begin{equation}\label{uq:eq:form}
+ y\Bigl(1-\frac uy-\frac{cw}2\Bigr)^2+(\beta+a)u^2+2(\beta+b)uw+\bigl(\beta+\theta G-\tfrac14c^2y\bigr)w^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+With the source terms of the proof of Theorem~\ref{uq:thm:U2}(c) and \(x=-2u\), the differential of \(\ln A_t\) is
+\(2c_0u-(1-R^-)w-R^-\), and that of \(\ln A_{t+1}\) is \(2Pu-(1-R)(u+w)-R\). The first formula at \(t+1\), with \(w'=v(u+w)\), gives
+\[
+ 2c_0'u'=2Pu-(1-R)(u+w)-R+(1-R'^-)v(u+w)+R'^- .
+\]
+Insert this in \(q\Omega_{t+1}\), use \(qv(1+\eta')=(1+n)\rho\) and \(R'^-=\rho R\), and collect terms. The result is
+\((1+n)(u+w)\bigl[\frac{2P}Ru-1+\beta(u+w)\bigr]\). Adding the other two terms and completing the square gives
+\eqref{uq:eq:form} with \(a=2P/R-1/y\) and \(b=P/R-\theta c_0X-c/2\) (identity S1).
+\end{proof}
+
+\begin{lemma}[what has to be shown]\label{uq:lem:suff}
+Let \(G\) be continuous on the states \(\psi>0\). If the last three terms of \eqref{uq:eq:form} form a nonnegative quadratic form in \((u,w)\) at every
+step of a solution and \(\beta_1+a_1>0\), then \(dk/dh>0\) at that solution.
+\end{lemma}
+\begin{proof}
+\(\Omega_1=0\) because \(D_0=0\). By Lemma~\ref{uq:lem:compact} the states stay in a compact set with \(\psi,y,r\) bounded below, and \(D_t\), \(p_t\) are bounded, so
+\(q^t\Omega_t\to0\). Summing Lemma~\ref{uq:lem:form} with weights \(q^{t-1}\) gives
+\(\sum q^{t-1}n_t(1-p_t)=\sum q^{t-1}(1+n_t)\{\ldots\}_t\). At \(t=1\), \(w=0\), and
+\begin{equation}\label{uq:eq:strict}
+ y\bigl(1-\tfrac uy\bigr)^2+(\beta+a)u^2\ge\frac{(\beta+a)y^2}{1+(\beta+a)y}>0 .\qedhere
+\end{equation}
+\end{proof}
+
+\subsection{One insider}
+
+\begin{proposition}\label{uq:prop:rentN1}
+Let \(N=1\), and suppose \(4\kappa_t\le1\) along the solution. Then \(dk/dh>0\).
+\end{proposition}
+\begin{proof}
+Take \(G=X\). Here \(c=0\), \(\theta=1\), and with \(Z=v\rho\) one has \(\beta=1-\zeta-Z\). The remainder is
+\(\mathsf Au^2+2\mathsf Buw+\mathsf Cw^2-Z(u+w)^2\) with
+\[
+ \mathsf A=\frac{1+3n^2}{nr}-\frac1n+3,\quad \mathsf B=\frac{2n-1}r+2,\quad \mathsf C=1+\frac nr,\quad
+ \mathsf A+\mathsf C-2\mathsf B=\frac{1+2n-r}{nr}>0,
+\]
+\[
+ nr^2\bigl[\mathsf{AC}-\mathsf B^2-(\mathsf A+\mathsf C-2\mathsf B)\bigr]=n\bigl[r\psi+n(4-n-r)\bigr]>0
+\]
+(identity S9). It is positive definite if \(Z<\mathsf C\) and \(Z(\mathsf A+\mathsf C-2\mathsf B)<\mathsf{AC}-\mathsf B^2\). Both hold if \(\rho\le1\).
+Let \(\rho>1\). Then \(n'>n\), since \(\rho=qv(1+n')/(1+n)\). The hypothesis is \((1+n')\psi\le1-r'\), and \(\psi/(1-r')=\psi+\rho r\),
+so \(\rho r\le1-y'-\psi=n+r-y'<n+r-y\), that is \(Z<1+\frac{n^2}{(1+n)r}<\mathsf C\). Because \(n+r<1\) and \(1+2n-r<2(1+n)\),
+\[
+ nr^2(Z-1)(\mathsf A+\mathsf C-2\mathsf B)<\frac{n^2(1+2n-r)}{1+n}<2n^2<n\cdot n(4-n-r) .
+\]
+So the second condition holds as well.
+\end{proof}
+
+\subsection{The trade ratio is monotone in time}
+
+For \(N\ge2\) more has to be known about the path. By Proposition~\ref{uq:prop:mono} \(g_t\) is monotone. Call the solution descending if \(g_0\ge g^*\) and
+ascending if \(g_0\le g^*\). Then \(\gamma_t\) and \(\vartheta_t\) are nonincreasing in the first case and nondecreasing in the second. From the formula for \(r^2\),
+\begin{equation}\label{uq:eq:kapstep}
+ n'(1+n')^2=\Bigl(\frac{r'}r\Bigr)^2\kappa\,n(1+n)^2,\qquad \kappa=\frac{\gamma_{t+1}}{\gamma_t}=\frac{\alpha^2\phi}v .
+\end{equation}
+
+\begin{lemma}\label{uq:lem:rmono}
+Let \(N\ge2\). Then \(r_{t+1}\ge r_t\) for all \(t\) on a descending solution, and \(r_{t+1}\le r_t\) for all \(t\) on an ascending one.
+\end{lemma}
+\begin{proof}
+Fix a state and \(\alpha\), and let \(q\) vary. In \eqref{uq:eq:step} \(c_1=\alpha^2q\) increases in \(q\), and by the proof of Lemma~\ref{uq:lem:E} the
+factor multiplying it decreases in \(n'\). So \(n'\) and \(r'\) increase in \(q\). Now \(r'=r\) means \(\rho=1-\frac\eta{1-r}\), and then \(n'=\nu\) with
+\(\nu(1+\nu)^2=\kappa n(1+n)^2\). So \(r'\le r\) if and only if \(q\le\mathsf Q\), and \(r'\ge r\) if and only if \(q\ge\mathsf Q\), where
+\[
+ \mathsf Q(n,r,\gamma)=\Bigl(1-\frac\eta{1-r}\Bigr)\frac{L}{1+\nu/N},\quad
+ L=(1+n)\Bigl(1+\frac{1+n}{\alpha^2\gamma}\Bigr),\quad \nu(1+\nu)^2=\alpha^2nL .
+\]
+Here \(1/v=1+1/(\alpha^2\phi\gamma)\) was used. \(\mathsf Q\) decreases strictly in \(r\). It decreases strictly in \(\gamma\): \(\nu\) is proportional to a power of \(L\) with
+exponent at most \(1\), so \(L/(1+\nu/N)\) increases in \(L\).
+
+\emph{Claim: where \(0<\mathsf Q<1\), \(\partial\mathsf Q/\partial n<0\).} Put \(\ell=d\ln L/d\ln n\). Then \(\ell=\frac n{1+n}\bigl(2-\frac{1+n}L\bigr)\), and
+with \(\varpi=\eta/(1-r)\)
+\[
+ \frac{\partial\ln\mathsf Q}{\partial\ln n}=-\frac\varpi{1-\varpi}+\ell-\frac{\nu(1+\nu)(1+\ell)}{(1+3\nu)(N+\nu)} .
+\]
+\(\mathsf Q<1\) gives \(\frac1{1-\varpi}>\frac{NL}{N+\nu}\). So the derivative is negative if
+\begin{equation}\label{uq:eq:Lineq}
+ NL\ge(1+\ell)\Bigl(N+\frac{2\nu^2}{1+3\nu}\Bigr).
+\end{equation}
+If \(\nu\le n\): the difference of the two sides increases in \(L\), since \(d\ell/dL=n/L^2\le\frac n{(1+n)^2}\), \(\frac{2\nu^2}{1+3\nu}\le\frac{2n}3\) and \(\frac n{(1+n)^2}\bigl(N+\frac{2n}3\bigr)\le\frac N4+\frac23<N\).
+At the smallest value \(L=1+n\), \(\ell=\frac n{1+n}\) and \eqref{uq:eq:Lineq} is \(Nn^2(1+3\nu)\ge2\nu^2(1+2n)\), true because \(N\ge2\) and \(\nu\le n\).
+If \(\nu>n\): \(\alpha\le1\) gives \(L\ge\nu(1+\nu)^2/n>(1+\nu)^2\), and \(1+\ell\le\frac{1+3n}{1+n}\le\frac{1+3\nu}{1+\nu}\), so the right side of \eqref{uq:eq:Lineq} is at most
+\(N\frac{1+3\nu+\nu^2}{1+\nu}\le N(1+2\nu)\). This proves the claim.
+
+\emph{Descending.} Suppose \(r_{t+1}<r_t\), so \(q<\mathsf Q_t\). As \(\gamma_{t+1}\le\gamma_t\), \eqref{uq:eq:kapstep} gives \(n_{t+1}<n_t\). Then
+\(\mathsf Q(n_t,r_{t+1},\gamma_{t+1})\ge\mathsf Q_t>q\). If \(\mathsf Q_{t+1}\le q<1\), then by the claim \(\mathsf Q(\cdot,r_{t+1},\gamma_{t+1})\) would decrease from
+\(n_{t+1}\) to \(n_t\) and stay below \(q\), a contradiction. So \(q<\mathsf Q_{t+1}\), and by induction \(r_s\) and \(n_s\) decrease for \(s\ge t\).
+The same argument between \((n_t,r_t,\gamma_t)\) and the limit \((n^*,r^*,\gamma^*)\), where \(r^*<r_t\), \(n^*<n_t\), \(\gamma^*\le\gamma_t\), gives \(\mathsf Q^*>q\). But at a stationary state \(\mathsf Q^*=q\).
+
+\emph{Ascending.} Suppose \(r_{t+1}>r_t\), so \(q>\mathsf Q_t\). As \(\gamma_{t+1}\ge\gamma_t\), \(n_{t+1}>n_t\). Raising \(r\) and \(\gamma\) lowers \(\mathsf Q\), and then, as
+\(\mathsf Q<1\), so does raising \(n\) (the claim covers all \(\nu\)). So \(\mathsf Q_{t+1}<q\), the inequality persists, and in the limit \(\mathsf Q^*<q\), a contradiction.
+\end{proof}
+
+\begin{lemma}[two bounds on descending steps]\label{uq:lem:stepbound}
+Let \(N\ge2\). On a descending solution \(n_{t+1}\le Nn_t\) and \((1+n_t)\psi_t\le2\) for all \(t\).
+\end{lemma}
+\begin{proof}
+Suppose \(n'>Nn\). Since \(n'<N\), \(n<1\).
+
+If \(\rho\le1\), then \(\frac{r'}r=\frac1{r+\psi/\rho}\le\frac1{r+\psi}=\frac1{1-\eta}\), and \(\kappa\le1\). So \eqref{uq:eq:kapstep} gives
+\(Nn(1+Nn)^2<n(1+n)^2/(1-\eta)^2\), that is \(\sqrt N\,(1+Nn)(1-\frac nN)<1+n\). But \((1+Nn)(1-\frac nN)=1+n(N-\frac1N-n)\), and
+\(\sqrt N\bigl[1+n(N-\frac1N-n)\bigr]>1+n\) for \(0\le n\le1\): the left side is concave in \(n\) and increases in \(N\), and at \(N=2\) it is \(\sqrt2>1\) at \(n=0\) and \(\frac32\sqrt2>2\) at \(n=1\).
+
+If \(\rho>1\), then \(\psi+\rho r>1-\eta\), and \eqref{uq:eq:nprime} gives \(n'\bigl(\frac{1+n'}{1+n'/N}\bigr)^2<\frac n{(1+n)(1-\eta)^2}\). The left side increases in \(n'\), so
+\(N(1+Nn)^2(1-\frac nN)^2<1+n\). Since \((1+Nn)(1-\frac nN)\ge1\), this gives \(N<1+n<2\), a contradiction.
+
+For the second bound, \(X'\le X\) by Lemma~\ref{uq:lem:rmono}, so \(\psi=r\rho X'\le\rho(1-r)\). With \(\rho\le v\phi(1+\eta')\), \((1+n)\psi\le(1-r)v(1+\eta')\le2\).
+\end{proof}
+
+\begin{lemma}[a bound on ascending solutions]\label{uq:lem:ascbar}
+Let \(N\ge2\). On an ascending solution \(\zeta_t\le\phi_t\theta_tX_t\) for all \(t\).
+\end{lemma}
+\begin{proof}
+Let \(T(n)=\eta/(1-\eta-\phi\theta)\) where the denominator is positive. There, with \(\epsilon=1/N\) and \(B(n)=2(1-\epsilon)+(1-2\epsilon)n-\epsilon n^2>0\), \(T=\epsilon(1+n)^2/B\) increases, because \(2B-(1+n)B'=3-2\epsilon+n>0\).
+Let \(\mathsf j(m)=m(1+m)^2/(1+\epsilon m)\) and \(H=\mathsf j\,(1+T)^2/T\). Then
+\(H=\frac{n(2-\epsilon+n)^2}{\epsilon(1+\epsilon n)B}\) increases as well: \(\frac1n>\frac\epsilon{1+\epsilon n}\) and
+\(2B-(2-\epsilon+n)B'=2+\epsilon-2\epsilon^2+n(1+2\epsilon-2\epsilon^2)>0\) (S5).
+
+Suppose \(\zeta_t>\phi_t\theta_tX_t\). This says \(X>T(n)\) with positive denominator, so \(X=T(n_0)\) for some \(n_0>n\). By Lemma~\ref{uq:lem:rmono} \(X'\ge X\), so \(X'=T(n_1)\) with
+\(n_1\ge n_0\). In \eqref{uq:eq:kapstep} \(r'/r=(1+X)/(1+X')\), and \(v\ge\rho/(\phi(1+\eta'))\), \(\rho=\zeta/X'\), so
+\[
+ \mathsf j(n')\le\frac{nX'(1+X)^2}{\zeta(1+X')^2}<\frac{\mathsf j(n_0)}X\cdot\frac{X'(1+X)^2}{(1+X')^2}=\frac{H(n_0)X'}{(1+X')^2}\le\frac{H(n_1)X'}{(1+X')^2}=\mathsf j(n_1) .
+\]
+The strict step holds because \(n/\zeta\) increases in \(n\) at fixed \(X\) and \(\zeta=\phi\theta X\) at \(n_0\). So \(n'<n_1\) and \(X'>T(n')\): the inequality persists. In the limit
+\(\rho^*=\zeta^*/X^*\ge\phi^*\theta^*\), but at a stationary state \(\rho^*=\alpha^2q\,\phi^*\theta^*<\phi^*\theta^*\).
+\end{proof}
+
+\begin{lemma}[a trap for two insiders]\label{uq:lem:trap}
+Let \(N=2\). On a descending solution there is no \(t\) with \(n_t\le\frac18\) and \(9(1-\vartheta_{t+1})(X_t-1)>n_t\).
+\end{lemma}
+\begin{proof}
+Suppose there is, and put \(\varepsilon=1-v\), \(Z=X-1>n/(9\varepsilon)\). Then \(r<\frac12\).
+
+First, \(n'\le n\). Otherwise \eqref{uq:eq:nprime} with \(t=qv\) and \(\rho\ge t\theta\) gives \((\psi+t\theta r)^2<t\phi\theta^2\). With \(s=\sqrt t\) this is
+\(1-\eta<\theta\sqrt\phi\,s+r(1-\theta s^2)\). The right side increases in \(r\), so
+\(1-\eta<\frac12+\theta\sqrt\phi\,s-\frac12\theta s^2\le\frac12(1+\theta\phi)\), that is \(1-n<\theta\phi=(1+\frac n2)/(1+n)^2\). But
+\((1-n)(1+n)^2-1-\frac n2=\frac n2-n^2-n^3>0\) for \(0<n\le\frac18\).
+
+So \(\rho\le v\theta\), and \(X'=\zeta/\rho\) gives \((1-\varepsilon)\theta(X'-1)\ge(1-\eta)Z-n+\frac y2+\varepsilon\theta\). Also \(1/\varepsilon''=\gamma_{t+2}\le\phi'/\varepsilon+1\) for \(\varepsilon''=1-\vartheta_{t+2}\), and
+\(n'(\phi'+\varepsilon)\le n(\phi+\varepsilon)\). So \(9\varepsilon''(X'-1)>n'\) follows from
+\[
+ 9\varepsilon\bigl[(1-\eta)Z-n+\tfrac y2+\varepsilon\theta\bigr]-n(\phi+\varepsilon)(1-\varepsilon)\theta>0 .
+\]
+With \(9\varepsilon Z>n\) and \(\varepsilon=nz\), the left side divided by \(n^2\) exceeds
+\(\phi^2(1-\frac{n^2}2)-z\bigl(y\theta+9-\frac92\phi\bigr)+z^2\theta(9+n)\), whose discriminant is negative on \([0,\frac18]\) (S7).
+So the hypothesis persists. In the limit \(9\varepsilon^*(X^*-1)\ge n^*\) with \(n^*\le\frac18\), so \(X^*>1\). But \(\zeta^*<\phi^*\theta^*X^*\) at the stationary state, which gives
+\(X^*<T(n^*)=\frac{(1+n^*)^2}{2-n^{*2}}<1\).
+\end{proof}
+
+\subsection{Two or more insiders}
+
+Take
+\begin{equation}\label{uq:eq:Gchoice}
+ \theta G=b+\tfrac14c^2y+\mathsf g,\qquad
+ \mathsf g=\begin{cases}\tfrac12\,y\,(1+X)&N=2,\ \text{descending},\\ 0&\text{otherwise.}\end{cases}
+\end{equation}
+The remainder in \eqref{uq:eq:form} is then \((\beta+a)u^2+2(\beta+b)uw+(\beta+b+\mathsf g)w^2\). Since
+\(a-b=1-\frac c2+\frac Xn+(1+X)\bigl(\frac{1+n}N+c\phi\bigr)>0\), it is nonnegative and \(\beta+a>0\) if
+\begin{equation}\label{uq:eq:Fdef}
+ F:=\beta+b+\mathsf g-\frac{\mathsf g^2}{a-b+\mathsf g}\ge0 .
+\end{equation}
+
+\begin{proposition}\label{uq:prop:F}
+Let \(N\ge2\). At every step of every solution \(F>0\).
+\end{proposition}
+\begin{proof}
+Let first \(\mathsf g=0\). With \(\rho X'=\zeta\) and \(\rho=t\phi(1+\eta')\), \(t=qv\le v\),
+\begin{equation}\label{uq:eq:F}
+ F=1+\frac c2-\theta\mathsf K(1+X)-\zeta+v(1+\mathsf K')\zeta-vt\,\phi E(n'),\quad
+ E(m)=(1+m)\Bigl(\frac{1+m}N+\frac c2+\frac{c^2m}{4(1+m)}\Bigr)
+\end{equation}
+(S2). \(F\) decreases in \(n'\) and in \(t\).
+
+\emph{Ascending, \(N\ge3\).} Here \(v\le\alpha^2\phi\le\phi\), \(r'\le r\), and \eqref{uq:eq:kapstep} gives \(vn'(1+n')^2\le\phi n(1+n)^2\). Both \(E(m)\) and \(1-\mathsf K(m)=(1+m)^2/(N+m)\)
+increase in \(m\), and their quotients by \(m(1+m)^2\) decrease. If \(n'\ge n\), it follows that \(v(1-\mathsf K')\le\phi(1-\mathsf K)\) and \(tE(n')\le vE(n')\le\phi E(n)\). If \(n'\le n\), the same two bounds hold because \(t\le v\le\phi\). Hence
+\[
+ F\ge1+\frac c2-\theta\mathsf K(1+X)-\zeta-\phi(1-\mathsf K)\zeta+v\bigl(2\zeta-\phi^2E(n)\bigr) .
+\]
+Multiplied by \(r\) the right side is linear in \(r\) and in \(v\in[0,\phi]\). By Lemma~\ref{uq:lem:ascbar}
+\(r\ge r_0=\frac{1-\eta-\phi\theta}{1-\phi\theta}\), and \(r<1-\eta\). At the four corners it is a rational function of \((n,N)\) that, after \(n=Nz/(1+z)\), \(N=3+M\), has a
+numerator and a denominator with nonnegative coefficients (S6).
+
+\emph{Ascending, \(N=2\)}, and \emph{descending, \(N\ge3\).} These are certificates I4 and I1. The constraints used are \(\psi>0\), \(\psi'>0\), \eqref{uq:eq:kapstep} with \(q\le1\), and in the first case \(r'\le r\), \(v\le\phi\) and Lemma~\ref{uq:lem:ascbar}. In the second case they are
+\(r'\ge r\), \(\kappa\le\min\{1,\phi/v\}\) and Lemma~\ref{uq:lem:stepbound}. I1 treats \(1/N\) as a real variable in \((0,\frac13]\), so it covers all \(N\ge3\) at once.
+
+\emph{Descending, \(N=2\).} The additional terms of \(F\) are \(\mathsf g-\frac12v\frac{n'}{1+\eta'}(\zeta+\rho)-\mathsf g^2/(a-b+\mathsf g)\), and \(F\) still decreases in \(n'\) and \(t\).
+Certificates I2 and I3 use the constraints of I1 and Lemma~\ref{uq:lem:trap}. I3 covers the corner \(n\le\frac1{50}\), \(r\le\frac3{10}\). Two more facts are used there. First, \(n'\le n\), which is the first step of the proof of Lemma~\ref{uq:lem:trap}
+and holds whenever \(r\le\frac12\) and \(n\le\frac18\). Second, with \(\mathsf d=(1+n)\psi/(1+\eta)\), \(\rho\le v\theta\) and \(\kappa\le\phi/v\) give
+\((r'/r)^2\kappa\le\phi/\bigl[v(r+\mathsf d/v)^2\bigr]\), and \(v(r+\mathsf d/v)^2=(vr+\mathsf d)^2/v\) decreases in \(v\) for \(\mathsf d>rv\). In the corner \(\mathsf d>\frac35>r\), so \(v=1\) is the worst case. I3 does not evaluate \(rF/y\) itself but a lower bound \(rF_r+nF_n\)
+with \(F_r,F_n>0\). The difference is a sum of two nonnegative terms (S10).
+\end{proof}
+
+\begin{remark}[certificates]\label{uq:rem:rentcert}
+S1 to S10 are identities and sign statements for polynomials in exact arithmetic. I1 to I4 prove a positive lower bound for \(rF/y\) by branch and bound in
+interval arithmetic with outward rounding, on \(48250\), \(332778\), \(4800\) and \(1133\) boxes. The descending case with \(N=2\) consists of I2 and I3, together \(337578=332778+4800\) boxes. With the factor \(r/y\) the
+function stays bounded as \(n\to0\), and outside the corner of I3 it also stays away from zero. In that corner it tends to zero as \(n,r\to0\), and I3 proves \(F_r,F_n>0.017\), so that \(rF/y>0.017\,(r+n)\). For \(N\ge3\) two charts are used, \((n,1/N)\) and \((\phi,\eta)\), so that \(N\to\infty\) is a face of a compact box. As a self-test the method is run on a false statement (\(N=2\) with \(\mathsf g=0\)), which it does not certify.
+The program is \nolinkurl{uq_rent_certificates.py} in \nolinkurl{verification/generators/v410_uniqueness}. A second program, \nolinkurl{uq_rent_ball.py}, proves I1 to I4 again in ball arithmetic, on \(88834\), \(1193510\), \(420\) and \(1260\) boxes, and shares no code with the first.
+Besides, the four regions were closed independently with a third program in ball arithmetic, which is not distributed. Theorem~\ref{uq:thm:rent} for \(N\ge2\) rests on I1 to I4, S6 and S7. I1 to I4 evaluate \(rF/y\) in the form given by the identities S2 to S4. I4 also uses S8, a lower bound for one bracket that follows from Lemma~\ref{uq:lem:ascbar}, and I3 uses S10. The case \(N=1\) and Lemmas~\ref{uq:lem:form} to~\ref{uq:lem:ascbar} are proved by hand, with the algebra repeated in S1, S5 and S9.
+\end{remark}
+
+\begin{theorem}[statement (U2)]\label{uq:thm:rent}
+Let \(\iota>0\), \(a>0\), \(0<q<1\), \(g_0\ge0\) and \(N\ge1\). Then \(k(\tau)\) increases strictly from \(0\) to
+\(\frac12\bar\gamma^0\) on \((0,\infty)\), with \(dk/d\tau>0\). For every \(k\in(0,\frac12\bar\gamma^0)\) the transition system with the capacity condition has exactly one solution \((g_t,A_t,\tau)\). For \(k\ge\frac12\bar\gamma^0\) it has none. The solution depends real-analytically on \(k\).
+\end{theorem}
+
+\paragraph{Remark (in words).}
+More expensive capacity goes with less capacity: along the family of paths the rent rises strictly
+with the cost parameter \(\tau\), so each rent belongs to one path only. If the rent is at least half of the average gap that there would be without
+trade, there is no path with trade. The proof adds up the effect over all batches. It does not show that each batch moves in the
+same direction, and it uses a computer when there are two or more insiders.
+
+\begin{proof}
+Lemma~\ref{uq:lem:suff} with Proposition~\ref{uq:prop:rentN1} or~\ref{uq:prop:F} gives \(dk/dh>0\). For \(N=1\) the hypothesis \(4\kappa_t\le1\) of Proposition~\ref{uq:prop:rentN1} holds on every solution by Theorem~\ref{np:thm:N1}. Limits and range are Theorem~\ref{uq:thm:U2}(a). Combine with
+Theorem~\ref{uq:thm:U1} and Corollary~\ref{uq:cor:T}. Analyticity follows from the inverse function theorem.
+\end{proof}
+
+So the threshold \(k_1\) of Theorem~\ref{uq:thm:U2}(b) can be taken to be \(0\).
+
+\subsection{No news about the fundamental: \(\iota=0\)}\label{uq:sec:iota0}
+
+Let \(\iota=0\), \(g_0>0\), \(0<\alpha\le1\). Now \(\gamma_t=\alpha^2g_{t-1}\) and \(\vartheta_t=1\), and \(r^2=\chi n(1+n)^2/\gamma\) with \(\chi=4\tau^2S/N^2\). A solution is a path with \(\psi_t>0\), \(y_t>0\) and \(A_t\) bounded.
+The proof of Theorem~\ref{uq:thm:U1} does not carry over: there is no positive stationary state, \(y_t\to0\), and both the compactness in Lemma~\ref{uq:lem:compact} and the
+counting from \(g_0=g^*\) fail. The scale invariance of the case \(\iota=0\) gives a direct argument instead.
+
+\begin{theorem}\label{uq:thm:iota0}
+Let \(\iota=0\), \(N\ge2\), \(0<\alpha\le1\), \(0<q<1\), \(g_0>0\). For every \(\tau>0\) there is exactly one solution. It satisfies \(n_t\to0\), \(r_t\to1\). The rent \(k(\tau)\) increases strictly, so for every
+\(k\in(0,\frac12\bar\gamma^0)\) there is exactly one solution with the capacity condition.
+\end{theorem}
+\begin{proof}
+\emph{Asymptotics.} \(\gamma_{t+1}=\alpha^2\phi_t\gamma_t\) decreases. If its limit were positive, then \(\prod\phi_t>0\), so \(n_t\to0\) and \(r_t\to0\). Then \(\psi_t\to1\), while
+\(\psi_t=2c_1\lambda_tA_{t+1}\to0\) because \(\lambda_t^2=y_tg_t/S\to0\). So \(\gamma_t\to0\). Since \(r_t<1\), \(n_t<\gamma_t/\chi\to0\), so \(\lambda_t\to0\), \(\psi_t\to0\) and \(r_t\to1\). In particular
+\(\chi n_t/\gamma_t\to1\).
+
+\emph{\(\rho_t<1\).} Here \(\rho=q\phi(1+\eta')\). Suppose \(\rho\ge1\). Then \(n'>Nn\), and since \(n'<N\), \(n<1\). As in \eqref{uq:eq:nprime} with \(t=q\), and with \(\psi+\rho r\ge1-\eta\),
+\(n'\bigl(\frac{1+n'}{1+n'/N}\bigr)^2<\frac n{(1+n)(1-\eta)^2}\). The left side increases in \(n'\), so \(N(1+Nn)^2(1-\frac nN)^2<1+n\). But
+\((1+Nn)(1-\frac nN)=1+n(N-\frac1N-n)\ge1\) and \(N\ge2>1+n\), a contradiction.
+
+\emph{Uniqueness.} Let \(g\ne\tilde g\) be two solutions with the same \(g_0\), and \(R_t=\tilde g_t/g_t\). Exchanging them if necessary, \(\sup_tR_t>1\). Choose \(\delta>0\) with \(1+\delta<\sup_tR_t\).
+For large \(t\) it is impossible that \(R_t>1+\delta\) and \(R_t>R_{t-1}\). Indeed \(R_t/R_{t-1}=\tilde\phi_t/\phi_t\), so the second inequality gives \(\tilde n_t<n_t\), while
+\(\tilde n_t/n_t\) equals \(\tilde\gamma_t/\gamma_t=R_t\phi_t/\tilde\phi_t\) up to a factor that tends to \(1\), and \(\phi_t,\tilde\phi_t\to1\). So \(C=\sup_tR_t\) is finite and attained, at some \(t\ge1\) because \(R_0=1\), and \(\tilde g_{t\pm1}\le Cg_{t\pm1}\). By the monotonicity in Lemma~\ref{uq:lem:E},
+\(\Phi(Cg_{t-1},Cg_t,Cg_{t+1})\le\Phi(\tilde g_{t-1},\tilde g_t,\tilde g_{t+1})=0\). On the other hand multiplying all gaps by \(C\) leaves \(y\), \(\eta\) and \(\theta\phi\) unchanged and divides \(r\) and \(r'\) by \(\sqrt C\). The sign of \(\Phi\) is that of
+\(\frac{1-\eta-sr}{1-sr'}-\frac{1-\eta-r}{1-r'}\) with \(s=C^{-1/2}<1\). The first quotient is monotone in \(s\), and decreasing exactly if \((1-\eta)r'<r\). By \(r'=\rho r/(\psi+\rho r)\) this is \(\rho<1\). So \(\Phi(Cg)>0\), a contradiction.
+
+\emph{Existence and rent.} Let \(\iota_j\downarrow0\), \(\alpha_j\uparrow\alpha\) with \(\alpha_j<1\). The solutions of Theorem~\ref{uq:thm:U1} satisfy \(A_t\le1/(4\tau(1-c_1))\) and have bounded \(\gamma_t\) for each \(t\), so a subsequence converges at every date. Let \(\gamma_t>0\) in the limit, which holds at \(t=1\). If \(y_t=0\), then \(\lambda_t=0\) and \(\psi_t=1\), which contradicts \(\psi_t=2c_1\lambda_tA_{t+1}\). So \(y_t>0\), and
+\(g_t=\phi_t\gamma_t>0\) with \(\phi_t\ge\frac1{N+1}\), so \(\gamma_{t+1}>0\). By induction \(y_t>0\) for all \(t\). Then \(1-r_t=\eta_t+\psi_t\ge\eta_t>0\), so \(A_t=\theta_t\phi_t(1-r_t)/(2\lambda_t)>0\) for all \(t\), and \(\psi_t=2c_1\lambda_tA_{t+1}>0\). So the limit is a solution. As it is unique, the whole sequence converges, uniformly for \(\tau\) in compact sets.
+\(\chi n_t<\gamma_t\) is bounded by a summable majorant with weights \(q^t\), so \(k_j(\tau)\to k(\tau)\). By \eqref{uq:eq:strict} and Proposition~\ref{uq:prop:F}, \(dk_j/dh\) is at least
+\((1-q)\chi(1+n_1)\frac{\mathsf ay_1^2}{1+\mathsf ay_1}\) with \(\mathsf a=\beta_1+a_1\ge\frac{(a-b)^2}{a-b+\mathsf g}\), which has a positive limit, locally uniformly in \(\tau\). So \(k(\tau_2)-k(\tau_1)>0\) for
+\(\tau_1<\tau_2\). The range is Proposition~\ref{np:prop:exist}(ii), which covers \(\iota=0\).
+\end{proof}
+
+\subsection{Consequences for equilibrium}
+
+Statements about the transition system become statements about equilibria through two implications. One is Theorem~\ref{mru:thm:N2}: for \(N\ge2\) every solution with the capacity condition is an equilibrium against all orders and capacities
+(for \(N=1\), Theorem~\ref{igr:thm:chain}(ii) with \(4\kappa_t\le1\) from Theorem~\ref{np:thm:N1}). The other is the converse, which is Proposition~\ref{np:prop:conv}(b), with \(\psi_t>0\) from Lemma~\ref{igr:lem:id}(a):
+\begin{itemize}
+\item[(H)] in every equilibrium that is symmetric, linear and Markov, the gaps, value coefficients and capacity solve the transition system with the capacity condition, with \(y_t>0\), \(\psi_t>0\) and \(A_t\) bounded.
+\end{itemize}
+
+\begin{corollary}\label{uq:cor:eq}
+Let the primitives, the report quality \(s\) and \(g_0\) be as in Theorem~\ref{uq:thm:rent} or~\ref{uq:thm:iota0}, and let \(0<k<\frac12\bar\gamma^0\).
+\begin{enumerate}
+\item[(a)] There is exactly one equilibrium that arises from a solution of the transition system.
+\item[(b)] There is exactly one symmetric, linear, Markov equilibrium at rent \(k\) and report quality \(s\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Theorems~\ref{uq:thm:rent} and~\ref{uq:thm:iota0} with the two implications above. Part (b) uses (H), that is Proposition~\ref{np:prop:conv}(b).
+\end{proof}
+
+Nothing is said about equilibria that are asymmetric, not linear or not Markov, and \(s\) is given. The statement about equilibria in Theorem~\ref{uq:thm:U2}(b) uses Proposition~\ref{np:prop:conv}(b) in the same way.
+
+\begin{numresult}[checks]\label{uq:num:rent}
+Floating point, independent of the certificates. On \(17073\) branches of the stable manifold in random economies (\(N\in\{1,2,3,4,5,10,50\}\), \(1-\alpha^2\) and \(1-q\) down to \(10^{-9}\)) the derivative in \(\ln\tau\) was computed from the linearised system.
+The identity of Lemma~\ref{uq:lem:form}, its sum, the sign of the remainder, \(F>0\), Lemmas~\ref{uq:lem:rmono} to~\ref{uq:lem:trap} and \(dk/d\tau>0\) hold on all of them.
+
+Branches whose relaxation time is too long for time stepping were solved separately, by collocation on the stable manifold with \(260\) bits (\nolinkurl{slow_relaxation.py}). These are \(132\) branches from \(66\) economies, all with \(N=1\) and relaxation times up to about \(10^6\) dates. The elasticity of \(k\) in \(\tau\) lies between \(1.50\) and \(2.00\).
+From \(g_0=0\) and from \(\gamma_1=10\gamma^*\), in the same economies, it lies between \(1.49\) and \(2.00\).
+For \(N\ge2\) relaxation is this slow only at very large \(\chi\). A separate computation solved \(38\) such branches (\(N\in\{2,3,4,10,50\}\), \(\chi\) up to \(10^{14}\)); \(k\) increases on all of them. The smallest elasticity is \(4\cdot10^{-6}\), where \(k\) is close to its upper limit.
+
+The derivative needs care when relaxation is slow. If the stationary value of \(d\ln g_t/d\ln\tau\) is imposed at date \(401\), \(k\) seems to fall in \(\tau\) on ten branches (five economies) whose relaxation times are \(4\cdot10^3\) to \(1.4\cdot10^5\) dates. This is an error of that method: the values of \(k\) are right and the derivative is wrong. The correct elasticities on the ten branches lie between \(1.50\) and \(1.71\).
+A separate computation reproduced the ten false values exactly, by imposing the stationary derivative at date \(401\) and continuing the discounted sum with the last date's value.
+\end{numresult}
+\par\endgroup

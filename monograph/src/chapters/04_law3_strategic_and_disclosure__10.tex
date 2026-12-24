@@ -1,0 +1,101 @@
+\section{Theorem DR2: dispersed second cost}\label{sec:dr2}
+
+\paragraph{Assumption (two buyers with a dispersed cost).}
+Buyer A has cost \(k_A=k_A(\Delta)<\pi_2(\Delta,s)\) for all \(s\) in
+the range considered. Buyer B has cost \(k_B=\sqrt\Delta\,H\), where \(H\) is
+observed by both buyers and the market maker before entry, is
+independent across facts and of \(v\), and has a continuous
+distribution function \(F\) with density \(h\). Any further potential
+buyer has cost above \(\pi_2(\Delta,s)\) on the range, and so cannot
+profitably enter alongside A. The loss is averaged over facts.
+
+\paragraph{Lemma DR2.0.}
+For fixed \(H\ne B_\Delta\sqrt s\) the unique pure equilibrium is: A
+alone if \(H>B_\Delta\sqrt s\), both if \(H<B_\Delta\sqrt s\), where
+\(B_\Delta:=b_2/\sqrt\Delta\to B\). The expected loss is
+\[
+ \bar D_\Delta(s)=s\bigl[f_1+(f_2-f_1)F(B_\Delta\sqrt s)\bigr] .
+\]
+
+\begin{proof}
+A further buyer who entered would be alone, since alongside any rival
+he earns at most \(\pi_2\), below his cost; but then A would join and
+earn \(\pi_2-k_A>0\). So no further buyer enters, A faces at most B,
+and A enters in every equilibrium, since entry pays at least
+\(\pi_2-k_A>0\). B enters facing A if and only if
+\(b_2\sqrt s>\sqrt\Delta H\). Averaging \(s\,f_n\) over \(H\) gives
+the formula; the tie has probability zero.
+\end{proof}
+
+\paragraph{Theorem DR2 (dispersion does not remove the reversal).}
+Let \(0<s_{\min}<S\).
+\begin{enumerate}
+\item[(a)]
+ \(\sup_{s\in[s_{\min},S]}\bigl|\bar D_\Delta(s)-\tfrac13s[1-F(B\sqrt s)]\bigr|\to0\)
+ as \(\Delta\to0\).
+\item[(b)] If \(h\) is continuous on an open interval \(J\) of values
+ \(x=B\sqrt s\), then
+ \(\bar D_\Delta'(s)\to\tfrac13\bigl[1-F(x)-\tfrac12x\,h(x)\bigr]\)
+ uniformly on compact subsets of \(J\). Hence on every compact
+ \(K\subset J\) on which \(x\,h(x)\ne2[1-F(x)]\), for \(\Delta\)
+ small, \(\bar D_\Delta\) is decreasing in \(s\), so that a better
+ report raises the expected loss, at exactly those \(s\) with
+ \[
+  x\,h(x)>2\,[1-F(x)] .
+ \]
+\item[(c)] If \(H\sim U[a,b]\), the adverse set is
+ \(x\in(\max(a,\tfrac23b),b)\); for \(U[0.8,1]\) it is \((0.8,1)\) and
+ carries the whole mass of \(H\). Improving the report from \(x=b\) to
+ \(x=a\) raises the aggregate loss, in the limit, by
+ \(\tfrac{a^2}{3b^2}S_b\) with \(S_b:=b^2/B^2\), which is
+ \(0.2133\,S_b\) for \(a=0.8\), \(b=1\). If
+ \(F(x)=1-e^{-x^\varsigma}\) (Weibull), the adverse set is
+ \(x^\varsigma>2/\varsigma\); for \(\varsigma=4\) it is
+ \(x>2^{-1/4}=0.8409\), of mass \(e^{-1/2}=0.6065\).
+\item[(d)] A point mass \(H\equiv H_0\) gives the jump of Theorem DR1.
+\end{enumerate}
+
+In words: the fall in the number of insiders need not happen at one
+point. If the second buyer's cost is spread out, a better report removes
+the second buyer in some states of the cost and not in others, and the
+expected loss changes smoothly. It still rises with a better report
+wherever enough buyers are on the margin compared with those already
+out. The reason is that the exit of the second buyer takes the market
+from almost no error to an error of about one third. The theorem needs a
+second cost that shrinks like the square root of the auction interval,
+and entry that is observed and not randomised.
+
+\begin{proof}
+(a) \(f_1\to\tfrac13\), \(f_2\to0\) and \(B_\Delta\to B\) by Lemma DR0.
+A continuous distribution function is uniformly continuous, so
+\(F(B_\Delta\sqrt s)\to F(B\sqrt s)\) uniformly on \([s_{\min},S]\).
+
+(b) Differentiating Lemma DR2.0 with \(x=B_\Delta\sqrt s\) and
+\(dx/ds=x/(2s)\),
+\[
+ \bar D_\Delta'(s)=\bigl[f_1-(f_1-f_2)F(x)\bigr]-(f_1-f_2)\,\tfrac12\,x\,h(x),
+\]
+which converges as stated, uniformly on compact subsets of \(J\).
+
+(c) For \(U[a,b]\), \(F=(x-a)/(b-a)\) and \(h=1/(b-a)\) on \((a,b)\),
+so the condition reads \(x>2(b-x)\). For the aggregate change take
+\(s_a=S_b\), where \(F=1\) and \(\bar D\to0\), and \(s_b=a^2/B^2\),
+where \(F=0\) and \(\bar D\to s_b/3\). For the Weibull law
+\(h=\varsigma x^{\varsigma-1}e^{-x^\varsigma}\) and the condition
+reads \(\varsigma x^\varsigma>2\).
+
+(d) With a unit step at \(H_0\), \(\bar D_\Delta(s)=s\,f_2\) for
+\(B_\Delta\sqrt s>H_0\) and \(s\,f_1\) below, and the jump at
+\((H_0/B_\Delta)^2\) is \(s_2(f_1-f_2)\).
+\end{proof}
+
+\paragraph{Remark (conditions of DR2).}
+The statement is conditional on a second cost proportional to
+\(\sqrt\Delta\); that scaling is the reason the dispersion survives
+the limit. For \(U[a,b]\) the density is discontinuous at the
+endpoints of the adverse set, and (b) is applied away from them. The
+adverse region has positive mass without any atom of \(F\), under pure
+observed entry; it does require pure entry (Theorems DR3 and DR4).
+The case of a rival who observes \(H\) privately and registers
+publicly, with endogenous commitment of the first mover, is open.
+

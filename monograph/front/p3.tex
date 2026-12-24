@@ -1,0 +1,109 @@
+% Front text of Part 3, A market that pays all its bills: abstract and introduction. Input after the common sheet and the common opening.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\VJ}{}\renewcommand{\VJ}{V_{\mathrm J}}
+\providecommand{\VI}{}\renewcommand{\VI}{V_{\mathrm I}}
+\providecommand{\VIV}{}\renewcommand{\VIV}{V_{\mathrm{IV}}}
+
+\section*{Abstract}
+
+Someone must pay to learn what an asset is worth, someone must hold capacity to trade on it, and every trader pays for being present. One source pays all three bills: what informed orders earn on the price's remaining error. How large must that error be? We study a continuous-time market with a Gaussian value, Brownian or mean-reverting, linear Gaussian research and constant capacities. If long-run averages exist and gains cover the bills, the mean squared error is at least what the research leaves unknown plus a term that grows with the fixed charges and the research bill. Strategies may be any that use available information. The least error exceeds the sum of the two floors that hold, with the same fixed charges, when only research, or only capacity, is costly. Traders who share one research channel attain the bound if initial information is stationary. For a Brownian value the least error is at most $1.9052$ times that sum, the best constant up to rounding. We also solve games in which traders buy one report together. With mean reversion the cost of research then limits their number even if entry is free. No independent human referee has examined the proofs.
+
+\section*{Introduction}
+
+\subsection*{The problem}
+
+A price can be right only if somebody makes it so, and that costs money. The information has to be produced. The capacity to trade on it has to be held. Each trader has a fixed cost of being present. For the first two costs it is known how each of them alone keeps a price away from the truth: a buyer of information must be able to earn back its cost \citep{grossmanstiglitz1980}, and traders who rent their capacity do not trade away errors that are too small to pay the rent.
+
+A real market has all the bills at once, and it pays them from the same revenue. Informed orders earn only because the price is still wrong. This revenue has a ceiling, because the value keeps moving and the noise in the order flow lets the price learn only at a finite rate. What does the error become when all the bills are due? Bounds that were proved with the other costs set to zero do not answer this. The answer could be the largest of them, their sum, or something else.
+
+It is more than the sum. Each bill makes the others harder to pay.
+
+The model is this. The value $\mu$ is a Gaussian process with $d\mu_t=-a\mu_t\,dt+\sqrt\Sigma\,dW^\mu_t$, $a\ge0$. If $a>0$ it is drawn back to zero and has the long-run variance $V_0=\Sigma/(2a)$. If $a=0$ it is a Brownian motion and $V_0=\infty$. There are $N$ informed traders, called insiders. The public sees the order flow, which is the sum of their orders and noise of size $\sigma_z$, and the price is its best estimate of the value. The bills are as follows.
+\begin{enumerate}[label=--]
+\item \emph{Research.} A research channel observes the value in white noise. There are finitely many, with independent noises. A channel can be used by any number of insiders once it exists. If $R$ is the total precision rate of all channels, research costs at least $\chi R$ per unit of time, $\chi>0$.
+\item \emph{Capacity.} Insider $i$ holds a constant capacity $T_i$, pays the rent $kT_i$ for it, $k>0$, and pays $x^2/(2T_i)$ per unit of time for trading at the rate $x$.
+\item \emph{Presence.} Each insider pays a fixed charge $f\ge0$ per unit of time.
+\end{enumerate}
+A profile is solvent if the long-run trading gains cover all three bills. Nothing else is asked for in the bound. The strategies need not be linear, and they need not be in anybody's interest.
+
+\subsection*{The idea}
+
+\emph{What nobody knows.} All the research together leaves an error of at least
+\[
+ s(R)=\frac{\Sigma}{a+\sqrt{a^2+R\Sigma}}
+\]
+in the long run. On this part of the pricing error no one can earn anything. Only the rest, $G=V-s(R)$, is something that insiders know and the price does not.
+
+\emph{What the flow can pay.} At the long-run error $V$ the insiders together earn at most
+\[
+ c(V)=\sigma_z\sqrt{\Sigma-2aV}
+\]
+per unit of time. More would mean that the flow tells the public more than an error of the size $V$ allows.
+
+\emph{What capacity takes.} Trading at a gap of mean square $G$ with rented capacity costs at least the share $\sqrt{2k/G}$ of the gains. A small gap is expensive to trade on. If $G\le2k$ nothing is left.
+
+These facts fit into one identity. Suppose that everything were done as well as possible at the given error and the given amount of research. What would then be left after the fixed charges and the research is a sum of five terms: the surplus, the money spent on research above its cost, the revenue below the ceiling, the capacity that is too large or too small, and the orders that are spread badly over the insiders or do not follow what they know. The surplus of a solvent profile is not negative, and the facts above say the same of the other four. This gives the bound, and it shows where a given market loses.
+
+Now one sees why the floors do not add up. More research lowers $s(R)$. But its bill has to be paid out of what capacity leaves over, and this needs a wider gap. A narrower gap leaves less for research, and then more is unknown.
+
+\subsection*{The main theorem in words}
+
+Theorem~\ref{jt:thm:joint} has five parts.
+
+\emph{The bound} (part A). Take the market above. The insiders use what they knew at the start, the channels they have access to, and the order flow. Given the most that anyone knew at the start, the initial value is Gaussian with a variance that is not random. The initial value and everything known at the start are together independent of the later news and of all noise. Orders have a finite integral of $\E x_{i,t}^2$ over bounded times. The long-run averages of the squared error, of each insider's gains and of the squared orders exist and are finite. For $a=0$ the expected squared error at time $H$, divided by $H$, tends to zero; for $a>0$ this always holds. If such a profile is solvent, some research is done, $V<V_0$, and
+\[
+ V\ \ge\ s(R)+\frac{2k}{\bigl(1-(Nf+\chi R)/c(V)\bigr)^2} .
+\]
+The first term is what nobody knows. The second is what the insiders know and cannot afford to trade away. The bound holds for insiders with different information, and orders need not be linear in it.
+
+\emph{It is attained} (part B). Let $s>0$ and $s+2k<V<V_0$. Then there is a profile with the error $V$ in which $N$ insiders share one channel that leaves the error $s$, and trade in proportion to the gap between their common estimate and the price. All terms of the identity vanish except the surplus. The initial information has to be the stationary one for $s$ and $V-s$. If it may be chosen so, the bound describes exactly which errors are possible for solvent profiles with $N$ insiders.
+
+\emph{The joint floor} (part C). Minimise over the amount of research. For given total fixed charges $F=Nf$ this gives a floor $\VJ(F)$ for the error of every solvent profile. It is attained, if it is finite and the initial information may be chosen stationary for it. The floor increases with $F$, with the price of research and with the rent. Let $\VI(F)$ be the floor when capacity is free, and $\VIV(F)$ the floor when research is free, both with the charges $F$. Whenever $\VJ(F)$ is finite,
+\[
+ \VJ(F)>\VI(F)+\VIV(F) .
+\]
+For $a=0$ there is a closed formula.
+
+\emph{When there is no such market} (part D). Let $a>0$. If $\Sigma\le4ak$ no profile is solvent. If $\Sigma>4ak$ there is a number $F_{\mathrm c}$ such that, for stationary initial information, a solvent profile exists exactly if $F\le F_{\mathrm c}$. It is positive exactly if research is cheaper than an explicit limit $\chi_{\mathrm c}$. If $F_{\mathrm c}\ge0$, the least possible error does not grow continuously to $V_0$ as the charge passes $F_{\mathrm c}$: it jumps there from $\VJ(F_{\mathrm c})<V_0$ to $V_0$. For $a=0$ the condition is $F<\sigma_z\sqrt\Sigma$.
+
+\emph{Traders with their own interest} (part E). Let $a>0$. Insiders enter, buy one common report, share its cost equally and then trade. The profiles are linear and stationary, with stationary initial information, and the price rule stays fixed if one insider deviates. For a report with error $s$ there is an equilibrium with trade exactly if $\Sigma-2as>4ak$. It is unique in this class, and each insider's orders and capacity are optimal among all admissible ones, not only among linear ones. Competition brings the gap down towards $2k$, but never below. It also uses up the rent that pays for the report. So there is a number of insiders above which no report is worth buying, even if entry is free. In every equilibrium in which someone enters, the error is at least the joint floor.
+
+How much more than the sum is it? For $a=0$ the ratio $\VJ/(\VI+\VIV)$ depends on nothing but $\VIV/\VI$. Its largest value is $1.90516\ldots$, the root above one of $y^3=(y^2-1)^2$, and it is attained at one value of that ratio (Theorem~\ref{fl:thm:C}). For $a>0$ no such bound is proved. An example: with $\Sigma=\sigma_z=1$, $a=1/4$, $k=1/10$, $\chi=1/50$ and no fixed charge, the floor for research alone is $0.139$, the floor for capacity alone is $0.2$, their sum is $0.339$, and the joint floor is $0.631$ (floating point, Section~\ref{jt:sec:verification}).
+
+\subsection*{What the rest of this part does}
+
+\begin{enumerate}[label=--]
+\item \emph{Auctions and a deadline} (Section~\ref{mod:fl}). Trade takes place in batches, and an announcement may end the market. The budget identity survives, for all strategies that use available information and without a Gaussian law (Theorem~\ref{fl:thm:A}). The bound is sharp in a Gaussian market whose initial error equals its long-run error and whose research error is constant, under a condition that holds for short intervals if the market can pay its bills with something to spare (Theorem~\ref{fl:thm:B}). For a value that does not move, a bound on the revenue from one fact with a deadline is given in explicit parametric form for each error (Theorem~\ref{fl:thm:E}).
+\item \emph{An equilibrium with all the costs} (Sections~\ref{mod:jbs} and~\ref{jmc:sec}). In the market with batches, a common report and $a>0$, the trading stage has exactly one symmetric stationary linear equilibrium with trade if $V_0-s>2k$, and none otherwise (Proposition~\ref{jbs:prop:eq}, Theorem~\ref{jmc:thm:mono}). At this equilibrium all terms of the budget identity vanish except the surplus. On a grid of parameters the error with free entry and a report that the insiders buy together, as a club, is between $1.08$ and $2.60$ times the joint floor (numerical).
+\item \emph{Who buys the research} (Section~\ref{jmc:sec}). Competing sellers of reports lead to the same report as a club of buyers, if the buyers agree on the best offer and the club has a best report (Proposition~\ref{jmc:prop:vendor}). If each of two or more insiders pays for research that all can see, the equilibria found here have at most as much research as the club, and less if the club's best choice is an interior point at which the profit is differentiable (Proposition~\ref{jmc:prop:open}).
+\item \emph{Separate research} (Sections~\ref{ji:sec} and~\ref{igr:sec}). If each insider has a private independent signal, everyone must estimate the estimates of the others. If each insider trades in proportion to the gap between the own estimate and the price, and that gap says all that the insider can forecast about the others' estimates, there is an equilibrium of the trading stage at exactly one capacity rent for each precision, and it is explicit up to the root of one equation (Theorem~\ref{ji:thm:br}). For other costs approximate equilibria are computed, together with the most that a deviation in orders could gain (numerical).
+\item \emph{A market that has not settled} (Sections~\ref{ji:sec:trans} and~\ref{igr:sec:rt} to~\ref{gc:sec}). If the initial error is not the long-run error, the price impact changes over time, and an insider might gain by pushing the price and trading back. For a given report and a positive announcement rate this is excluded on every solution of the equilibrium equations, for every number of insiders. A symmetric linear Markov equilibrium with trade exists exactly if $2k$ is less than the survival-weighted average of the mean squared gap that there would be without trade, and then there is only one (Corollaries~\ref{np:cor:exist} and~\ref{uq:cor:all}, which list the cases covered). The proof of uniqueness is computer-assisted when there are two or more insiders. Section~\ref{gc:sec} proves, also with a computer, that a simpler sufficient test for this exclusion can fail at an equilibrium.
+\end{enumerate}
+
+\subsection*{Related work}
+
+That a price cannot be fully right if information is costly goes back to \citet{grossmanstiglitz1980}, and informed trading that is hidden in noise to \citet{kyle1985}. Several neighbouring papers contain one or two of the costs. \citet{banerjeebreondrish2020,banerjeebreondrish2022} study the purchase of information in dynamic models of informed trading, for one trader and a value that does not move, without a cost of capacity. \citet{davilaparlatore2021} study trading costs and the information in prices in competitive markets. \citet{chauvayanos2008} solve the stationary problem of one insider with a moving value and free information; there the error vanishes as trade becomes continuous. \citet{garleanupedersen2013} treat quadratic trading costs for a trader who takes prices as given, \citet{kyleobizhaevawang2018} smooth trading among several traders whose signals have given precision, and \citet{cetin2025} a quadratic penalty for one insider and a value that does not move.
+
+The sale of information, which can be used by many at once, is studied by \citet{admatipfleiderer1986,admatipfleiderer1988} and \citet{veldkamp2006}. In \citet{admatipfleiderer1988} a seller to risk-averse traders in a static market of Kyle's type sells to a limited number of them, which depends on their risk aversion, because competition among buyers uses up the rent. A similar force limits the number of insiders in part E, where the value moves and capacity is rented.
+
+We are not aware of an earlier statement of parts A to E, that is, of a budget identity for arbitrary strategies that use available information, or of a joint floor that exceeds the sum of the separate ones. For the batch game the closest recent paper that we found is \citet{viswanathanxing2026}, where one insider chooses research once, before trading. The searches were targeted and not exhaustive. They do not show that no precedent exists. The sections name further work next to the results that it concerns.
+
+\subsection*{What is not known}
+
+\begin{enumerate}[label=--]
+\item \emph{Other laws.} The bound uses a Gaussian value and linear Gaussian channels, because $s(R)$ comes from the linear filter. The ceiling on revenue does not need this, but without it we have no formula for what research leaves unknown.
+\item \emph{Costs that vary.} Capacities and precisions are constant, and the cost of research is linear in precision. Capacity that reacts to the state of the market is not covered.
+\item \emph{The constant with mean reversion.} For $a>0$ and for batches it is open whether the joint floor is at most $1.90516\ldots$ times the sum of the separate ones.
+\item \emph{A market that has not settled.} If the initial error exceeds the long-run error and the value moves, the bound holds but is not known to be sharp. The choice of the report and free entry are not solved there; the equilibria are for a given report.
+\item \emph{Equilibrium and floor.} Solvency does not say that insiders act in their own interest. The equilibrium error is at least the floor. How far above it lies is known only from computations, for two or more insiders.
+\item \emph{Other equilibria.} The equilibrium theorems for a common report are about linear profiles that are stationary or Markov. Deviations are not restricted, but equilibria of another kind are not excluded.
+\item \emph{Separate research.} For general costs it is not proved that an equilibrium exists or is unique, nor that the computed approximations converge.
+\end{enumerate}
+
+\subsection*{How this part is built}
+
+This part can be read without the others. No proof in it uses a theorem of another part. It does compare its results with three of the four laws of Part~1, and one theorem places the profit and the error of a single insider from Part~1 on its own curve. These statements are printed with all their hypotheses under the heading ``Results used from other parts''. The text also calls the laws by their numbers, and that section begins with one line on each.
+
+Numbers marked as numerical results are floating-point computations without a certificate. The proof assistant Lean has checked the algebra of part A, of the closed formula and of the constant $1.90516\ldots$, and a discrete one-period version of the bound in part A on a finite probability space, where the cost of research is not tied to its precision. It has not checked the continuous-time model, the filtering or the games. Independent human referees have not examined the proofs.
+\par\endgroup

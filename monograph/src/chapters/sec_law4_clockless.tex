@@ -10,10 +10,9 @@
 
 \subsection{What is asked and what is proved}
 
-Why does a market with a Gaussian fundamental and capacity on demand have
-no variance floor, and how cheaply can a small profit be bought with
-pricing error? Theorem~\ref{gf:thm:zero} answered the first question with
-a public calendar: a periodic schedule of Gaussian bursts, run from a
+How cheaply can a small profit be bought with pricing error in a market
+with a Gaussian fundamental and capacity on demand?
+Theorem~\ref{gf:thm:zero} gave a first answer with a public calendar: a periodic schedule of Gaussian bursts, run from a
 uniformly random public phase, earns $F$ at $V=F/\ell_G+O(F^2)$. Two
 points were left open in Section~\ref{gf:sec:open}. The first is whether
 the calendar and the public randomisation are needed. The second,
@@ -54,8 +53,8 @@ that event, has
 \]
 (Theorem~\ref{cl:thm:decoy}, Corollary~\ref{cl:cor:o2}). No inequality
 $V\ge\underline\kappa F$ with $\underline\kappa>0$ holds for all
-privately adapted strategies, and the constant in $V=\kappa F$ asked for
-in (O1) is zero.
+privately adapted strategies: without a public harvest regime the constant
+in $V=\kappa F$ of (O1) is zero.
 \end{enumerate}
 The idea behind (c) is short. A linear lower bound would follow if every
 unit of profit required a unit of public uncertainty, as it does for a
@@ -69,8 +68,8 @@ cost stays of order $q$.
 \subsection{Order-flow-adapted Gaussian linear profiles}
 
 A \emph{public feedback pair} is a pair $(\beta,\alpha)$ of processes
-that are functionals of the path of $Q$, nonanticipating, bounded on
-bounded time intervals, and piecewise constant between an increasing
+that are functionals of the path of $Q$, nonanticipating, bounded on each
+bounded time interval by a constant that does not depend on the path, and piecewise constant between an increasing
 sequence of $\FQ$-stopping times without finite accumulation point. The
 order rate is
 \begin{equation}\label{cl:eq:lin}
@@ -207,9 +206,11 @@ reaches $\sqrt{T_L}$;
 \item $\mathrm R\to\mathrm H$ when $\gamma$ rises to $v_h$; $\zeta$ is
 reset to zero.
 \end{itemize}
-From an initial variance $\gamma_0\ge v_h$ the rule starts in a descent
-that is stopped at $v_h$, and from $\gamma_0<v_h$ it starts in
-$\mathrm R$. No component of $S$ refers to calendar time, and
+From an initial variance $\gamma_0>v_h$ the rule starts in a further regime
+$\mathrm D_0$, which has the gain of $\mathrm D$, passes to $\mathrm H$ with
+$\zeta$ reset to zero when $\gamma$ falls to $v_h$, and never returns. From
+$\gamma_0=v_h$ it starts in $\mathrm H$ and from $\gamma_0<v_h$ in
+$\mathrm R$, with $\zeta=0$. No component of $S$ refers to calendar time, and
 $(\gamma,r,\zeta)$ is a time-homogeneous strong Markov process in the
 filtration of $Q$.
 
@@ -369,7 +370,9 @@ With the harvest window
 $\mathcal W_j=[jP+T_R,(j+1)P-3\tau_D)\setminus\mathfrak B$ and the
 disclosure set $\mathcal D_j=[(j+1)P-3\tau_D,(j+1)P)\setminus\mathfrak B$
 (we take $3\tau_D<T_H$ and $8h_0\varepsilon^2\le\tau_D$, so that
-$\mathcal D_j$ has measure between $\tau_D$ and $3\tau_D$),
+$\mathcal D_j$ has measure between $\tau_D$ and $3\tau_D$, and $\varepsilon$
+so small that each $[jP,(j+1)P-3\tau_D)$ contains a complete descent, so that
+$\tilde K_j\ne0$ almost surely at each time of $\mathcal D_j$),
 \[
  \eta_t=\begin{cases}
  -M\,\cbsign\tilde K_j(t)\,\cbone\{|\tilde K_j(t)|\ge L\}\,\cbone\{t<\theta_j\}, & t\in\mathcal W_j,\\
@@ -804,36 +807,37 @@ do not bound the discretisation error of the latter.
 
 \subsection{What is open now}\label{cl:sec:open}
 
-The four questions below are stated as they stood at the end of this
-section. Section~\ref{df:sec} sharpens (P1) to $O(F/\ln(1/F))$ with a
-matching lower bound for deterministic push schedules, and settles (P3)
-and (P4) in the negative ($a=0$ admits $O(F/\ln(1/F))$ as well, and no
-decoy profile is an equilibrium). Section~\ref{ef:sec} reduces (P2) to a
-bound on the conditional impact of a memoryless rule and reports
-numerical evidence for a positive floor; (P2) remains open.
+Four questions follow from this section. Two of them are answered in
+Section~\ref{df:sec}, one there and in Section~\ref{vc:sec} together, and one
+is open.
 
 \begin{enumerate}[label=(P\arabic*)]
-\item \emph{The order of the least variance.} For privately adapted
-profiles with a Gaussian fundamental and $a>0$ the least variance at
-profit $F$ is at most of order $F/\sqrt{\ln(1/F)}$. No lower bound of
-any positive order is proved for this class. The accounting of
+\item \emph{The order of the least variance.} The accounting of
 Remark~\ref{cl:rem:log} suggests that the decoy family cannot do better
 than a power of $\ln(1/F)$, whereas the two-state jump fundamental of
-Theorem~\ref{ca:thm:tele} has the order $F^2/\ln(1/F)$; whether a
-Gaussian fundamental admits a profile with $V=O(F^{1+\varsigma})$ for
-some $\varsigma>0$, or whether $V\ge cF/\ln^{m}(1/F)$ holds for all
-profiles, is not decided.
+Theorem~\ref{ca:thm:tele} has the order $F^2/\ln(1/F)$. For the Gaussian
+fundamental the order is $F/\ln(1/F)$. The upper bound is
+Corollary~\ref{df:cor:log}. The lower bound for all privately adapted
+profiles is Corollary~\ref{vc:cor:sharp}, stated for $4ak\le\Sigma$. In
+particular, for $4ak\le\Sigma$ no family of profiles with $\Pi\ge F$ has
+$V=O(F^{1+\varsigma})$ with $\varsigma>0$ as $F\downarrow0$.
+Proposition~\ref{df:prop:family} gives the matching lower bound inside
+the family of deterministic push schedules.
 \item \emph{Memoryless rules.} Question (O3) in the form of
 Remark~\ref{cl:rem:o3}: a positive floor for every time-homogeneous rule
-$x_t=\varphi(e_t)$.
+$x_t=\varphi(e_t)$. This is open. Section~\ref{ef:sec} reduces it to a
+bound on the conditional impact of a memoryless rule and reports
+numerical evidence for a positive floor.
 \item \emph{The case $a=0$.} The decoy construction leaves residual
-errors that do not decay when $a=0$. Whether the bound
+errors that do not decay when $a=0$. The construction of
+Section~\ref{df:sec} takes its push back exactly and covers $a=0$. The bound
 $V\ge9kF/(2\sz\sqrt\Sigma)$ of Theorem~\ref{gf:thm:rigid}(ii) for
-deterministic shapes extends to all profiles at $a=0$, or fails by a
-decoy construction with exact disclosure, is open.
-\item \emph{Equilibrium.} All profiles here are prescribed strategies.
-Whether a decoy harvest survives in an equilibrium of the capacity game,
-where the trader's deviation to harvesting in honest cycles has to be
-unprofitable, is not addressed.
+deterministic shapes therefore does not extend to all profiles at $a=0$.
+\item \emph{Equilibrium.} All profiles here are prescribed strategies. In
+an equilibrium of the capacity game the trader's deviation to harvesting
+in honest cycles would have to be unprofitable. For the push decoy it is
+profitable (Proposition~\ref{df:prop:fake}). None of the decoy profiles is an
+equilibrium, because each has times at which the price does not react to
+orders (Corollary~\ref{df:cor:silent}).
 \end{enumerate}
 \par\endgroup

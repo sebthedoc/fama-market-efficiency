@@ -1,0 +1,96 @@
+% Front text of Part 6, News that jumps: abstract and introduction. Input after the common sheet and the common opening.
+% Imported results: p6_imports.tex (the game and the revenue bound) before the sections, p6_imports_after.tex after them.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+
+\section*{Abstract}
+
+One might expect cheap trading to make prices right. This can fail if news jumps. We study a continuous-time market with noise, Bayesian prices, a charge per unit traded, and one informed trader whose news has stationary independent increments and finite variance. If it jumps, then for a given law of the news the long-run average error of every equilibrium stays above a positive number as the charge vanishes. An accurate price would leave her only the profit on the continuous part. She earns more by releasing jumps slowly, hidden in the noise. Our floors are small. Exact equilibria are open. Under a ceiling on the order rate and over finite horizons approximate ones exist, for suitable starting laws and mean-reverting values whose news has a continuous part or infinitely many jumps. With two or more traders who know the same news and react at once, approximate equilibria for long-run averages can have accurate prices, but for mean-reverting values and symmetric news large errors are possible. If rivals react late, we know neither a floor nor accurate prices in exact equilibria. Continuous news with varying volatility can also leave a lasting error. Independent human referees have not examined the proofs.
+
+\section*{Introduction}
+
+\subsection*{Why cheap trading should make prices right}
+
+Someone knows what an asset is worth, and the market does not. While the price is wrong this person can earn the difference, and each order that earns it also moves the price towards the value. Costs of trading protect small errors: nobody corrects a mistake that is worth less than the correction costs. If the costs shrink, this protection goes, and one would expect the errors to go with it.
+
+For one kind of value this is true, in the model of this part. Let the value be a single number that reverts to its mean and is all that the trader knows about later values, let its news be Gaussian with a constant volatility, let the value start from its stationary law, and let there be one informed trader. Then the average error of every equilibrium vanishes with the charge per unit traded. If $k$ is the rent of trading capacity, the error is of the order of the cube root of $k$ (Theorem~\ref{cr:thm:cube}; its constants rest on evaluations in interval arithmetic). This part is about what happens when the news jumps.
+
+The market is that of \citet{kyle1985}, with a value that keeps moving. The value follows $d\mu=-a\mu\,dt+dL$ with $a\ge0$, where $L$ is the news. The trader sees the value and the order flow $dQ=x\,dt+\sz\,dB$, in which $x$ is the rate of the orders and $B$ is noise. The public sees the flow only, and the price $p$ is the conditional mean of the value. The trader pays the charge $\vk=\sqrt{2k}$ per unit traded and wants the long-run average of $x(\mu-p)-\vk|x|$ to be large. The error is the average of $\E(\mu-p)^2$ over a long time.
+
+\subsection*{Why a jump breaks this}
+
+In a short time $\tau$ the noise in the flow has the size $\sz\sqrt\tau$. Continuous news moves the value by an amount that shrinks in the same way, so orders can carry it into the price as it comes. A jump of a given size is different. It is rare in so short a time, but it does not shrink with $\tau$, and a flow that still looks like noise has no room for it. If the price is accurate, the jump must be in it almost at once, and the trader earns next to nothing from it. She is left with the profit on the continuous part of the news (Proposition~\ref{jl:prop:up}).
+
+She can do better by waiting. She lets a block of time pass, looks at the news of the block, and releases it during the next block along a path that the public cannot tell from noise. She can secure this profit against every price rule, and with jumps it is strictly larger than that on the continuous part alone (Proposition~\ref{jl:prop:low}). Before the charge the gain is a fixed amount, and the charge she pays for it vanishes with $\vk$. So when the charge is small, prices that are nearly right are not consistent with optimal trade.
+
+\subsection*{The main result}
+
+Theorem~\ref{jl:thm:main} makes this exact. Its conditions are the following.
+\begin{enumerate}[label=(\alph*)]
+\item There is one informed trader. She sees the value and the flow. She foresees neither later news nor later noise, and she may use private randomisation. Her orders have rates that are square integrable on finite horizons.
+\item The news is a martingale with stationary independent increments and finite variance. It has jumps, and it may have a continuous part, which is then independent of the jumps. It is independent of the noise. The value at the start has a finite variance, and $a=0$ is allowed.
+\item The public sees the flow and nothing else. In particular the jumps are not announced. The price rule may be any real-valued functional of the flow.
+\end{enumerate}
+Fix $a$ and the law of the news. Then there are a positive charge and a positive number such that at this charge and every smaller one, zero included, every equilibrium has a long-run average error of at least this number, whatever the size of the noise. The same holds for every approximate equilibrium in which the possible gain from a deviation per unit of time is small enough compared with $\sz$.
+
+Three limits belong to the statement. It says what every equilibrium must satisfy, and not that there is one. The number depends on the law of the jumps, and it tends to zero when the jumps become small at a fixed variance rate. And it concerns averages over a long time, not the error at a given date. For $a>0$ Theorems~\ref{cr:thm:cube} and~\ref{jl:thm:main} together separate the cases for news with stationary independent increments and finite variance. Without jumps, and with the stationary law at the start, the error of every equilibrium vanishes with the charge. With jumps it does not (Corollary~\ref{jl:cor:levy}).
+
+That the jumps are hidden is essential. If they are announced when they occur, only the Gaussian news is left to trade on, and for $a>0$ the error of every equilibrium vanishes with the charge again.
+
+\subsection*{Two or more traders}
+
+The argument compares the profit of an equilibrium with that of a strategy the trader could use instead. With rivals this step fails, because the rivals answer. In this subsection all traders know the same news, orders may jump, the traders react to the flow and to each other at once, and $\varepsilon$-equilibria are meant for long-run averages unless discounting is mentioned.
+
+Accurate prices are then possible. For two or more traders, every positive charge and every $\varepsilon>0$ there are $\varepsilon$-equilibria with an error as small as one likes at every time, for all martingale news with a bounded variance rate that is independent of the noise, with jumps or without (Theorem~\ref{jc:thm:any}). But they are not enforced. For $a>0$ and news with stationary independent increments, finite variance and a symmetric law, the traders may also wait together. The long-run error can then be brought as close as one likes to any number between zero and the stationary variance of the value (Theorem~\ref{jc:thm:silent}). So neither theorem predicts the error. In both constructions the surplus of each trader lies between $-\varepsilon$ and zero. Rates that depend only on the present belief do not replace these rules: for a value with two states and no charge there is no smooth Markov equilibrium with two or more traders (Theorem~\ref{jc:thm:markov}).
+
+If payoffs are discounted at a fixed rate, the accurate profiles remain (Proposition~\ref{jc:prop:disc}). Silence with errors above the charge per unit is then no $\varepsilon$-equilibrium for small $\varepsilon$, and any error of this size that lasts needs traders whose payoffs are at risk (Theorem~\ref{jc:thm:disc}). Whether they can keep a large error in this way is open. For news that jumps we know no exact equilibrium with two or more traders in which there is trade.
+
+\subsection*{Rivals who react with a delay}
+
+The profiles just described need rivals who react at once. If the rivals react after a delay, however short, these profiles fail, and what holds then is open. Section~\ref{jd:sec} has partial answers for a value with two states and rates that are constant within a period. There two or more traders can make the price accurate as the charge vanishes. This is shown only for $\varepsilon$-equilibria whose $\varepsilon$, though it tends to zero, is much larger than what the traders earn, and only if a deviator cannot time her trades within the period (Theorem~\ref{jd:thm:sym}, Proposition~\ref{jd:prop:sched}). Under delay we know neither a floor for the error nor accurate prices in exact equilibria.
+
+\subsection*{Jumps that depend on the state, and volatility that varies}
+
+With one trader, independent increments are not needed for the floor. The rate and the size of the jumps may be random or depend on the value and on the past of the news, but not on the order flow. Their variance rate must be bounded, and so must the rate of the jumps above any given size. Small jumps must contribute little, uniformly, and jumps of one sign above some size must keep coming on average (Theorem~\ref{jo:thm:jumps}). Irreducible finite chains with at least two states for which $e^{at}\mu_t$ is a martingale are included.
+
+Nor are jumps the only cause of a lasting error. Private information of two dimensions can be another, in a model with a quadratic cost \citep{sadzikwoolnough2021}. In our model a varying volatility can be one. Let the news be continuous, with a bounded stationary volatility that is independent of the Brownian motion that drives the news and of the noise, and that changes little in the mean over short times. The trader sees it. If she may wait, she can carry news from busy to quiet times. If this pays, the error of every equilibrium stays above a positive number at all small charges (Theorem~\ref{jo:thm:vol}). For $a=0$ it pays whenever the volatility is not constant in time. For $a>0$ news loses value while it waits, but for a volatility that switches between two levels waiting still pays if the switches are fast enough compared with $a$. If waiting does not pay, we do not know whether the error vanishes. In both theorems the price rule is assumed to be square integrable on Brownian paths.
+
+\subsection*{How large the error is}
+
+For a value with two states and equal switching rates the limit is known: as the charge vanishes, the error of every equilibrium tends to $0.386$ times the variance of the value (Theorem~\ref{jv:thm:two}).
+
+For news with independent increments we have bounds. Let $a>0$, let the jumps have one size $d$ and come at the rate $R$, and let there be no continuous part. Then there is a floor of the order of $d^2$, or of the variance $V_0$ of the value if that is smaller. It holds for charges with $\vk\le c'd\min\{1,R/a\}$, and the constants are universal (Theorem~\ref{jv:thm:count}). Now let the jumps, still at a finite rate $R$, have several sizes, or let there be a continuous part next to them. If $R\ge a$ there is still a floor of the order of the mean squared jump at small charges. Our constant depends on the shape of the jumps, and it falls as the share of the continuous part grows (Proposition~\ref{jv:prop:scale}). Without a continuous part, and with jump sizes of finitely many values or of finite entropy, there is a floor of the order of the smaller of the mean squared jump and $V_0$ also for rare jumps, at small charges and with constants that depend on the shape (Proposition~\ref{jv:prop:marks}). For $a>0$ there is also a bound from above (Proposition~\ref{jl:prop:cap}).
+
+The two sides are far apart. In an example with $a=1$, a continuous part of variance rate one and unit jumps at rate one, computed in floating point at zero charge, they are $0.0007$ and $0.19$ times the variance of the value (Numerical result~\ref{jl:num:floor}). For news with independent increments and jumps we do not know whether the error converges as the charge vanishes.
+
+\subsection*{Do equilibria exist?}
+
+For one trader and a value with two states, equal switching rates and a symmetric start an exact equilibrium exists whenever $0<2k<V_0$ (Theorem~\ref{dq:thm:exist}). For the news of the main theorem the existence of exact equilibria is open.
+
+Approximate ones exist under a ceiling on the order rate. Let $a>0$, let the news have jumps, and let it also have a continuous part or infinitely many jumps in finite time. Let the law of the value at the start have a bounded density with respect to the stationary law. Payoffs are averages over a finite horizon, or discounted, and with discounting the large jumps must have an exponential moment. Then for every ceiling, every positive charge and every $\varepsilon>0$ there is an $\varepsilon$-equilibrium with exact Bayesian prices. If the charge is small, the view long and the ceiling not too low, the error of all sufficiently accurate ones is above a positive number that depends on neither the charge nor the ceiling (Theorem~\ref{je:thm:main}). We do not remove the ceiling, and for long-run averages no existence is proved. The proof goes through a larger public record, for which exact equilibria exist in a wide class of games with one informed player (Theorems~\ref{sg:thm:exist} and~\ref{sg:thm:back}).
+
+\subsection*{Earlier work}
+
+\citet{kyle1985} and \citet{back1992} describe how an informed trader releases a fixed value. With Gaussian news received repeatedly, a monopolist's one-dimensional information can end up fully in prices in the limit of continuous trading. In the infinite-horizon model of \citet{chauvayanos2008}, where the trader learns the growth rate of dividends, it is revealed within a time that tends to zero. With a random deadline \citep{caldenteystacchetti2010} the trader releases it gradually up to a date determined in equilibrium, and from then on prices follow the value. \citet{sadzikwoolnough2021} study one informed trader with diffusion news and a quadratic cost of trading, in linear Markov equilibria. With two-dimensional private information whose components revert at different rates, the market's error about the value in a stationary equilibrium stays above a positive bound however small the cost. With one-dimensional information this can happen too, when the private information grows fast enough. Their model has no jumps, so a lasting error as the cost vanishes can have other sources. So the contrast between Gaussian news and jumps is a statement about the model of this part, and not about Gaussian news in general. News that arrives at Poisson dates has been studied for many strategic traders without noise trade \citep{duzhu2017}. The functional that measures the gain from waiting, and the coupling that attains it, are those of \citet{demeyer2010} for a fixed value.
+
+That competition between traders with the same information reveals it quickly is due to \citet{holdensubrahmanyam1992}. When their signals coincide there is no linear equilibrium in continuous time \citep{backcaowillard2000}. \citet{dougoldsteinji2025} study collusion among informed speculators in a model, and find in simulations that algorithms which learn by reinforcement sustain collusive profits without agreement or communication.
+
+We are not aware of an earlier result in which jumps in the news keep the pricing error of a market with a single informed trader above a positive level as the cost of trading vanishes. Our searches were targeted and not exhaustive.
+
+\subsection*{What is open}
+
+\begin{enumerate}[label=(\roman*)]
+\item For one trader and news with independent increments that jumps, exact equilibria, with a ceiling on the order rate or without. Approximate ones without a ceiling, and under a ceiling for long-run averages, for $a=0$, and for finitely many jumps in finite time without a continuous part.
+\item For the same news, the limit of the error as the charge vanishes, and its order when jumps are frequent.
+\item Continuous news with a varying volatility when waiting does not pay, or when the volatility depends on the Brownian motion that drives the news.
+\item For two or more traders, exact equilibria with trade for news that jumps, and large errors at a fixed discount rate.
+\item For rivals who react with a delay, a floor for the error, and accurate prices in exact equilibria.
+\item For the general games of Section~\ref{sg:sec}, a game without an exact equilibrium for the unsplit record, constant states with infinitely many values, and several players on one common record.
+\end{enumerate}
+
+\subsection*{How this part is built}
+
+Section~\ref{jl:sec} contains the main theorem and its proof. It comes first. The definition of the game and the revenue bound, which its statements use, are printed before it. The other results of Part~5 that the proofs use are printed after the last section, under the heading ``Further results used from Part 5''. Section~\ref{jv:sec} sharpens the size of the error, and Section~\ref{jo:sec} treats other news. Section~\ref{jc:sec} is about several traders and Section~\ref{jd:sec} about delay. Section~\ref{sg:sec} proves a general existence theorem with split records. Section~\ref{je:sec} applies it to news with jumps under a ceiling and proves a floor there. Tables and simulations are in floating point unless the text says otherwise, and no theorem rests on them.
+\par\endgroup

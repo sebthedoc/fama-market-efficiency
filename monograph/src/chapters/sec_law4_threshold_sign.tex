@@ -1,0 +1,590 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\F}{}\renewcommand{\F}{\mathcal F}
+\providecommand{\tsone}{}\renewcommand{\tsone}{\mathbf 1}
+\section[The sign of the gap for fixed thresholds]{The sign of the gap for fixed thresholds: scaling, mechanism and two proved regimes}\label{ts:sec}
+
+Section~\ref{fb:sec} located by computation a value $a_*$ at which the
+gap between the best threshold rule found and $F_c(k/3)$ changes sign.
+This section proves what can be proved about that change. Throughout, a
+threshold rule is a rule $\varphi_{M,L}$ whose slope $M$ and threshold $L$
+are constants. Every statement on the sign is about this family. None is
+about rules whose slope or threshold depends on time or on the public state,
+or about all strategies. The problem
+has one parameter, $\lambda=ak/\Sigma$ (Proposition~\ref{ts:prop:scale}).
+The sign of the gap is governed by an exact comparison of two quantities,
+a variance deficit and the variance of the conditional revenue
+(Proposition~\ref{ts:prop:crit}). For small $\lambda$ the gap is negative
+for all rules with a constant threshold, not depending on the state, and
+bounded stiffness, and no rule of the family
+beats $F_c(k/3)$ at leading order (Theorem~\ref{ts:thm:small}). For
+$\lambda$ near the end $\frac34$ of the range of $F_c(k/3)$ the gap is
+positive (Theorem~\ref{ts:thm:large}). The location
+$\lambda_*\approx0.0156$ remains numerical.
+
+\subsection{Setting and scaling}\label{ts:sec:setting}
+
+The model and the notation are those of Section~\ref{fb:sec}:
+$\varphi_{M,L}(e)=M\operatorname{sign}(e)(|e|-L)_+$, $\vk=\sqrt{2k}$,
+$\cz=\sz\sqrt\Sigma$, $V_0=\Sigma/(2a)$. The loop is the canonical loop
+without delay of Theorem~\ref{tz:thm:loop}, $\F_t$ is its public
+filtration, $\hat x_t=\E[x_t\mid\F_t]$ and
+$c_t=\E[x_te_t\mid\F_t]\ge0$. The initial state $\mu_0$ has the
+stationary law $N(0,V_0)$. Convergence of time averages is not proved
+for these loops, so the surplus is read as
+\[
+ \bar\Pi_{M,L}=\limsup_{H\to\infty}\frac1H\int_0^H
+ \E\bigl[x_te_t-\vk|x_t|\bigr]dt .
+\]
+
+\begin{proposition}[one parameter]\label{ts:prop:scale}
+Put $\lambda=ak/\Sigma$. The ratios $\bar\Pi_{M,L}/\cz$ and
+$F_c(k/3)/\cz$ depend on the primitives only through $\lambda$,
+$Mk/\cz$ and $L/\sqrt k$. In particular
+\[
+ F_c(k/3)=\cz\bigl(1-(4\lambda/3)^{1/3}\bigr)^{3/2},\qquad0<\lambda<\tfrac34,
+\]
+and the sign of $\sup_{M,L}\bar\Pi_{M,L}-F_c(k/3)$ is a function of
+$\lambda$ alone. The stiffness $\tilde M=ML^2/\cz$ is invariant.
+\end{proposition}
+
+\begin{proof}
+For $s>0$ put $e=se'$, $\mu=s\mu'$, $p=sp'$, $t=(s^2/\Sigma)t'$,
+$Q=(\sz s/\sqrt\Sigma)Q'$ and $x=(\cz/s)x'$. Then
+$d\mu'=-a'\mu'dt'+dW'$ with $a'=as^2/\Sigma$, and $dQ'=x'dt'+dB'$ with
+standard Brownian motions $W'$, $B'$. The rule becomes
+$\varphi_{M',L'}$ with $M'=Ms^2/\cz$, $L'=L/s$, conditional means are
+mapped to conditional means, and
+$xe-\vk|x|=\cz(x'e'-(\vk/s)|x'|)$. Time averages are unchanged by the
+change of clock. Take $s=\sqrt k$. The formula for $F_c$ is
+Proposition~\ref{fb:prop:closed} with $2(k/3)/V_0=4\lambda/3$, and
+$M'L'^2=ML^2/\cz$.
+\end{proof}
+
+A zero $a_*$ found at one $k$ is therefore a zero $a_*=\lambda_*\Sigma/k$
+at every $k$, $\Sigma$ and $\sz$. The value of
+Numerical result~\ref{fb:num:astar} reads $\lambda_*\approx0.0156$. The
+standing regime $2k<V_0$ of Section~\ref{la:sec:od} is $\lambda<\frac14$;
+the function $F_c(k/3)$ is defined and positive for $\lambda<\frac34$.
+
+\subsection{Mechanism: variance deficit against fluctuating revenue}\label{ts:sec:mech}
+
+\begin{proposition}[exact sign criterion]\label{ts:prop:crit}
+Consider a loop, with any order rate $x$ such that $\E\int_0^Tx_t^2\,dt<\infty$
+for every $T$, for which the long-run averages
+$V=\langle\E e^2\rangle$, $m=\langle\E xe\rangle>0$,
+$R=\langle\E|x|\rangle>0$ and $\langle\E c^2\rangle$ exist. Put
+$L_{\rm e}=m/R$ and $\mathcal D=\langle\E c^2\rangle-m^2\ge0$, and
+assume $L_{\rm e}>\vk$ and $L_{\rm e}^2/3<V_0$. Then
+\begin{equation}\label{ts:eq:exact}
+ \Pi=\Bigl(1-\frac{\vk}{L_{\rm e}}\Bigr)
+ \sqrt{\sz^2(\Sigma-2aV)-\mathcal D},
+\end{equation}
+and
+\begin{equation}\label{ts:eq:crit}
+ \Pi>\Phi_{k/3}\bigl(L_{\rm e}^2/3\bigr)
+ \quad\Longleftrightarrow\quad
+ \mathcal D<2a\sz^2\Bigl(\frac{L_{\rm e}^2}3-V\Bigr).
+\end{equation}
+Let $\lambda<\frac34$. Then the inequality on the right is necessary for
+$\Pi>F_c(k/3)$, also without the two assumptions on $L_{\rm e}$. If
+$L_{\rm e}=L_c$ with $L_c^3=3\vk\Sigma/(2a)$, it is also sufficient.
+\end{proposition}
+
+\begin{proof}
+By definition $\Pi=m-\vk R=m(1-\vk/L_{\rm e})$, and
+Theorem~\ref{rc:thm:univ}(ii), whose innovations proof uses only
+$\E\int_0^Tx_t^2\,dt<\infty$, gives
+$\langle\E c^2\rangle=\sz^2(\Sigma-2aV)$, hence
+$m^2=\sz^2(\Sigma-2aV)-\mathcal D$. This is \eqref{ts:eq:exact}. By
+Proposition~\ref{fb:prop:band},
+$\Phi_{k/3}(L_{\rm e}^2/3)=(1-\vk/L_{\rm e})
+\sqrt{\sz^2(\Sigma-2aL_{\rm e}^2/3)}$, and \eqref{ts:eq:crit} follows by
+comparing the radicands. The rest is
+$\Phi_{k/3}(L_{\rm e}^2/3)\le F_c(k/3)$, with equality only at
+$L_{\rm e}=L_c$. If $L_{\rm e}\le\vk$ then $\Pi\le0<F_c(k/3)$. If
+$L_{\rm e}^2/3\ge V_0$ then
+$2a\sz^2(L_{\rm e}^2/3-V)\ge\sz^2(\Sigma-2aV)=\mathcal D+m^2>\mathcal D$, so
+the inequality holds.
+\end{proof}
+
+For a threshold rule $L_{\rm e}\ge L$ is the order-weighted distance at
+which it trades. The gain in \eqref{ts:eq:crit} is the variance that mean
+reversion removes from the uniform law on $[-L_{\rm e},L_{\rm e}]$, less
+what a soft barrier adds. The loss $\mathcal D$ is the variance over time
+and paths of the conditional revenue. For small $\lambda$ and a hard
+barrier the gain is $\frac4{45}\varepsilon^2\cz^2$ with
+$\varepsilon=aL^2/\Sigma$, and \eqref{ts:eq:crit} is the condition
+$\kappa_2<\frac4{45}$ of Proposition~\ref{rc:prop:second}. The criterion
+is exact at every $\lambda$, and it separates the two effects that the
+expansion only orders.
+
+\begin{proposition}[without the fluctuation the sign is always positive]
+\label{ts:prop:closure}
+For every $\lambda\in(0,\frac34)$ the reflection curve of
+Definition~\ref{ef:def:closure} satisfies $\Pi_{L_c}>F_c(k/3)$, where
+$L_c^3=3\vk\Sigma/(2a)$.
+\end{proposition}
+
+\begin{proof}
+On the reflection curve all orders are sent at $|e|=L$ and the
+conditional revenue is the constant $\sz^2\lambda_L=\sz\sqrt{\Sigma-2aV_L}$
+(here $\lambda_L$ is the impact), so
+$\Pi_L=\sz\sqrt{\Sigma-2aV_L}\,(1-\vk/L)$. For $\lambda<\frac34$,
+$L_c>\vk$, because $L_c^3/\vk^3=3\Sigma/(2a\vk^2)=3/(4\lambda)>1$. By
+Proposition~\ref{ef:prop:reflect} $V_L<L^2/3$ for $a>0$. Hence
+$\Pi_{L_c}>\sz\sqrt{\Sigma-2aL_c^2/3}\,(1-\vk/L_c)=F_c(k/3)$ by
+Proposition~\ref{fb:prop:band}.
+\end{proof}
+
+The closure has a positive excess at every $\lambda$, also where the
+computed excess of threshold rules is negative. Two effects outside it can
+make the sign negative. One is the softness of a barrier with finite $M$,
+which raises $V$ above the variance of the reflected law; it is what
+Theorem~\ref{ts:thm:small}(a) uses. The other is the fluctuation
+$\mathcal D$. At the rules computed in Section~\ref{fb:sec} the gain in
+\eqref{ts:eq:crit} is positive in every row, and the sign is negative
+where $\mathcal D$ exceeds it (Numerical result~\ref{ts:num:balance}).
+The closure also limits the method by which
+the negative sign can be proved.
+
+\begin{proposition}[the generator identities for the error alone cannot give the negative sign]
+\label{ts:prop:obst}
+Let a \emph{static model} of $\varphi$ be a random variable $e$ and a
+$\sigma$-field $\mathcal H$ with $\E[e\mid\mathcal H]=0$ such that
+$c=\E[e\varphi(e)\mid\mathcal H]$ and
+$\hat x=\E[\varphi(e)\mid\mathcal H]$ satisfy
+\[
+ \E\Bigl[\tfrac12\Bigl(\Sigma+\frac{c^2}{\sz^2}\Bigr)w''(e)
+ -\Bigl(ae+\frac{c}{\sz^2}(\varphi(e)-\hat x)\Bigr)w'(e)\Bigr]=0
+\]
+for all smooth $w$ such that $w$, $w'$ and $w''$ have polynomial growth. For every
+$\lambda\in(0,\frac34)$ there are a finite $M$ and a static model of
+$\varphi_{M,L_c}$ with $\E[e\varphi-\vk|\varphi|]>F_c(k/3)$.
+\end{proposition}
+
+\begin{proof}
+Take units $\Sigma=\sz=1$, $\mathcal H$ trivial and $c$ constant. For
+$V\in[0,V_0)$ let $\nu^M_V$ be the symmetric density of
+Definition~\ref{ef:def:closure} with $\lambda_V=\sqrt{1-2aV}$ and
+$D_V=1+\lambda_V^2$, and let $g_M(V)$ be its variance. As $M\to\infty$,
+$g_M\to g$ uniformly on compact subsets of $[0,V_0)$, where $g(V)$ is
+the variance of the truncated density. By
+Proposition~\ref{ef:prop:reflect} $g$ is nonincreasing and has a fixed
+point $V_L\in(0,\min\{L^2/3,V_0\})$, so $g(V)-V$ changes sign strictly at
+$V_L$. By the intermediate value theorem $g_M$ has a fixed point
+$V^M\to V_L$. With $e\sim\nu^M_{V^M}$ and $c=\lambda_{V^M}$ the displayed
+identity is the stationary Fokker--Planck equation of the closure, and
+$w=e^2$ gives $1+c^2-2aV^M=2c\,\E[e\varphi]$, that is $\E[e\varphi]=c$.
+By symmetry $\E e=\E\varphi=0$. So this is a static model. As
+$M\to\infty$, $\E[(|e|-L)|\varphi|]=\E[M(|e|-L)_+^2]\to0$, hence
+$\E|\varphi|\to\lambda_{V_L}/L$ and the surplus tends to $\Pi_{L_c}$.
+Proposition~\ref{ts:prop:closure} concludes.
+\end{proof}
+
+An upper bound that proves the negative sign must use more than these
+identities. One candidate is the Gaussian law $N(0,V_0)$ of
+$\mu_t=p_t+e_t$, which this model violates. In it the conditional law of
+$e$ is deterministic, so $e$ is independent of every
+$\mathcal H$-measurable $p$. If $p+e$ were Gaussian, Cram\'er's theorem
+would make $e$ Gaussian, which it is not. Whether a static model with a
+random conditional law can satisfy this further constraint and still
+exceed $F_c(k/3)$ is open. The other candidate is the motion of the
+posterior, which the proof of Theorem~\ref{ts:thm:small} uses through
+identities for products of two conditional expectations.
+
+\subsection{Small \texorpdfstring{$\lambda$}{lambda}: the negative sign}\label{ts:sec:small}
+
+For the stationary density $\rho_{L,M}\propto
+\exp(-\frac M{2\cz}(|e|-L)_+^2)$ of the score profile put
+$\mathsf j=(\int e^2\rho_{L,M})(\int|\rho_{L,M}'|)^2$. By scaling
+$\mathsf j$ is a function of $\tilde M=ML^2/\cz$ only (it is the product
+$\mathsf v\,\mathsf r_0^2$ of Numerical result~\ref{rc:num:kappa}), it is
+continuous on $[0,\infty)$ with $\mathsf j(0)=2/\pi$, and
+$\mathsf j(\tilde M)>\frac13$ for every finite $\tilde M$: a symmetric
+unimodal density has $\int|\rho'|=2\rho(0)=2\max\rho$, and
+$\int e^2\rho\ge1/(12(\max\rho)^2)$ with equality only for uniform
+densities.
+
+\begin{theorem}[threshold rules at small $\lambda$]\label{ts:thm:small}
+\begin{enumerate}
+\item[(a)] For every $K<\infty$ and every
+$\eta<\eta_K:=\min_{0\le\tilde M\le K}(3\,\mathsf j(\tilde M))^{1/3}-1$,
+where $\eta_K>0$, there is $\lambda_{K,\eta}>0$ such that for
+$0<\lambda<\lambda_{K,\eta}$
+\[
+ \cz-\bar\Pi_{M,L}\ \ge\ (1+\eta)\bigl(\cz-F_c(k/3)\bigr)
+ \qquad\text{for all }M>0,\ L\ge0\text{ with }ML^2\le K\cz .
+\]
+In particular $\bar\Pi_{M,L}<F_c(k/3)$ for all these rules.
+\item[(b)] Over all threshold rules $\varphi_{M,L}$ with constant $M$ and $L$,
+\[
+ \liminf_{\lambda\downarrow0}\ \inf_{M>0,\,L\ge0}\
+ \frac{\cz-\bar\Pi_{M,L}}{\cz-F_c(k/3)}\ \ge\ 1 .
+\]
+\item[(c)] If $\lambda_n\downarrow0$ and rules $(M_n,L_n)$ satisfy
+$\bar\Pi_{M_n,L_n}\ge F_c(k/3)$ at $\lambda_n$, then
+$M_nL_n^2/\cz\to\infty$ and $L_n/L_c\to1$.
+\end{enumerate}
+\end{theorem}
+
+In words: when the value reverts slowly, or the rent is small, threshold rules
+whose stiffness $ML^2/\cz$ stays below a bound earn less than the benchmark
+$F_c(k/3)$. Over all threshold rules with constant slope and threshold the shortfall from $\cz$ is, to leading
+order, at least that of the benchmark. Rules that reach the benchmark as
+$\lambda$ falls to zero must therefore have a stiffness that grows without bound.
+
+The constants $\lambda_{K,\eta}$ come from a compactness argument and are
+not explicit. Part (b) says that $F_c(k/3)$ is a ceiling for these
+rules at the leading order $\cz-F_c(k/3)\sim\frac32(4\lambda/3)^{1/3}\cz$.
+Part (c) says that, within the family, an exception at small $\lambda$ can only come from
+barriers whose stiffness grows without bound.
+
+\begin{proof}
+\emph{Step 0: units and the claim.} In Proposition~\ref{ts:prop:scale}
+take $s^3=\vk\Sigma/a$. Then $\Sigma=\sz=\cz=1$ and
+$a=\vk=\delta$ with $\delta^3=a\vk^2/\Sigma=2\lambda$, and
+$1-F_c(k/3)=C_*\delta+O(\delta^2)$ with $C_*=(3/2)^{2/3}
+=3\cdot2^{-2/3}(1/3)^{1/3}$. It suffices to prove the following.
+
+\emph{Claim.} Let $\delta_n\downarrow0$ and let $(M_n,L_n)$ be rules with
+$\lim_n(1-\bar\Pi_n)/\delta_n=C<\infty$. Then along a subsequence
+$M_nL_n^2\to\tilde M\in[0,\infty]$ and
+$C\ge3\cdot2^{-2/3}\,\mathsf j(\tilde M)^{1/3}$, with
+$\mathsf j(\infty)=\frac13$.
+
+If (a) failed there would be such a sequence with $M_nL_n^2\le K$ and
+$C\le(1+\eta)C_*<3\cdot2^{-2/3}\min_{[0,K]}\mathsf j^{1/3}$. If (b)
+failed there would be one with $C<C_*$. (Sequences along which
+$(1-\bar\Pi_n)/\delta_n$ is unbounded violate neither.) Under the
+hypothesis of (c), $C\le C_*$ forces $\tilde M=\infty$ along every
+subsequence; the statement on $L_n$ is proved in Step~6.
+
+\emph{Step 1: averaged law.} Fix $n$ and drop it from the notation. The
+second moments $\E e_t^2$ are bounded in $t$. Choose a horizon $H_n$ such
+that the average payoff over $[0,H_n]$ is at least
+$\bar\Pi_n-\delta_n^2$ and
+$(1+\sup_t\E e_t^2)/H_n\le\delta_n^2/n$. Each boundary term below, divided
+by $H_n$, is then at most $C_w\delta_n^2/n$, where $C_w$ depends on the test
+functions and not on $n$. Let $\E_n$ be the expectation at a time
+drawn uniformly from $[0,H_n]$, independently of the loop. Let $\rho$ be
+the conditional law of $e$ given $\F$, $r=\int|\varphi|\rho$ and
+$V_n=\E_ne^2$. Theorem~\ref{rc:thm:univ}(ii) gives
+$\E_nc^2\le1-2\delta V_n+\delta^2$. Hence
+$\E_nc\le1-\delta V_n+\delta^2$, and from
+$\E_nc-\delta\,\E_n|x|\ge\bar\Pi_n-\delta^2$,
+\begin{equation}\label{ts:eq:loss}
+ V_n+\E_n|x|\le\frac{1-\bar\Pi_n}{\delta_n}+2\delta_n .
+\end{equation}
+So $V_n$ and $\E_nr=\E_n|x|$ are bounded by a constant $C'$. Moreover
+$\E_n(c-1)^2=\E_nc^2-2\E_nc+1\to0$, since $\E_nc\ge\bar\Pi_n-\delta^2\to1$
+and $\limsup\E_nc^2\le1$.
+
+For a bounded smooth $w$ with bounded derivatives write
+$\rho(w)=\int w\rho$, $\nu=\varphi\rho$ (a signed measure) and
+$\nu(w)=\int w\varphi\rho$, so that $\hat x=\nu(1)$. From
+$de=-ae\,dt+dW-c\,dI$, $dI=(x-\hat x)dt+dB$, and the filtering equation
+of \citet{fujisakikallianpurkunita1972} for the semimartingale $w(e_t)$,
+\begin{equation}\label{ts:eq:filt}
+ d\rho_t(w)=\bigl[\tfrac12(1+c^2)\rho(w'')-\delta\rho(ew')
+ -c\nu(w')+c\hat x\rho(w')\bigr]dt
+ +\bigl[\nu(w)-\hat x\rho(w)-c\rho(w')\bigr]dI_t .
+\end{equation}
+
+\emph{Step 2: the gain is of order one.} Let $u=u_n>0$ be the unique
+root of $u\varphi(u)=1$. Since $\varphi$ is nondecreasing on
+$[0,\infty)$, $|\varphi(e)|\le\varphi(u)+|e\varphi(e)|/u$, so
+\begin{equation}\label{ts:eq:r}
+ r\le(1+c)/u_n .
+\end{equation}
+
+(i) $u_n$ is bounded. Otherwise $\E_n[cr]\to0$ along a subsequence, and
+the expectation of \eqref{ts:eq:filt} gives $\E_nw''(e)\to0$ for every
+$w\in C_c^\infty$. The laws of $e$ are tight because $V_n\le C'$, and a
+limit law would satisfy $\int w''d\bar\rho=0$ for all such $w$. No
+probability measure on $\mathbb R$ does.
+
+(ii) $u_n$ is bounded away from $0$. Suppose $u_n\to0$ along a
+subsequence. Since $|\varphi(e)|\ge1/u_n$ for $|e|\ge u_n$,
+$\Pp_n(|e|\ge u_n)\le u_nC'\to0$. Fix $h>0$ and let $w$ be even with
+$w(0)=0$ and $w''(e)=\chi(e/h)$, where $\chi$ is smooth and even,
+$0\le\chi\le1$, $\chi$ is nonincreasing on $[0,\infty)$, $\chi=1$ on
+$[-1,1]$ and $\chi=0$ outside $[-2,2]$. Then $|w'|$ is a nondecreasing
+function of $|e|$ and $|w'(e)|\le\min(|e|,2h)$. Equation \eqref{ts:eq:filt} holds
+for this $w$ of linear growth by the same theorem. Its expectation gives
+\[
+ \tfrac12\E_n\bigl[(1+c^2)\tsone\{|e|\le h\}\bigr]
+ \le\delta\,\E_n[2h|e|]+\E_n\bigl[c\,|\nu(w')-\hat x\rho(w')|\bigr]+o(1).
+\]
+The left side tends to $1$. The last bracket obeys two bounds:
+$|\nu(w')-\hat x\rho(w')|\le4hr$, and, since $|\varphi|$ and $|w'|$ are
+both nondecreasing in $|e|$, Chebyshev's association inequality gives
+$r\,\rho(|w'|)\le\rho(|\varphi||w'|)\le\rho(|\varphi||e|)=c$, so the
+bracket is at most $2c$. Use the first bound on $\{c\le2\}$ and the
+second on $\{c>2\}$: the term is at most
+$8hC'+2\E_n[c^2\tsone\{c>2\}]=8hC'+o(1)$, because $c\to1$ in $L^2$. For
+$h<1/(8C')$ this contradicts the limit $1$.
+
+So $u_n\in[u_-,u_+]$ with $0<u_-<u_+<\infty$. From
+$M_nu_n(u_n-L_n)=1$ and $L_n\le u_n$, $M_n\ge u_+^{-2}$ and $L_n\le u_+$. Pass
+to a subsequence with $M_n\to M\in(0,\infty]$ and $L_n\to L\in[0,u_+]$. If
+$M=\infty$ then $u_n-L_n\to0$ and $L\ge u_->0$. In all cases
+$M_nL_n^2\to\tilde M=ML^2$.
+
+\emph{Step 3: limit of the posteriors.} Let $\nu_n^\pm$ be the parts of
+$\pm\nu_n$ on $\{\pm e>0\}$; they are nonnegative, with total mass
+$r\le(1+c)/u_-$ and $\int|e|\,d(\nu_n^++\nu_n^-)=c$. Together with
+$\E_n\rho(e^2)\le C'$ this makes the laws of $(\rho_n,\nu_n^+,\nu_n^-)$
+tight for weak convergence of finite measures. Let
+$(\rho,\nu^+,\nu^-)$ be a limit in law, $\nu=\nu^+-\nu^-$,
+$\hat\nu=\nu(1)$, and for bounded smooth $w$ with bounded derivatives
+\[
+ \mathsf D_w=\rho(w'')-\nu(w')+\hat\nu\rho(w'),\qquad
+ \mathsf N_w=\nu(w)-\hat\nu\rho(w)-\rho(w').
+\]
+Take the expectation of \eqref{ts:eq:filt}, and of the It\^o formula for
+$\rho_t(w_1)\rho_t(w_2)$. The terms with $\delta\rho(ew')$ tend to zero in $L^1$, because
+$\delta_n\E_n|e|\to0$ and $w'$ is bounded. All other terms are bounded by a
+constant times $(1+c)^2$, which is uniformly integrable because $c\to1$ in
+$L^2$, and $c$ may be replaced by $1$ in the limit. Hence
+\begin{equation}\label{ts:eq:two}
+ \E\mathsf D_w=0,\qquad
+ \E\bigl[\rho(w_1)\mathsf D_{w_2}+\rho(w_2)\mathsf D_{w_1}
+ +\mathsf N_{w_1}\mathsf N_{w_2}\bigr]=0 .
+\end{equation}
+Also $\rho(e)=0$ almost surely, since $\rho_n(e)=0$ and
+$\E_n\rho_n(|e|\tsone\{|e|>R\})\le C'/R$; and
+$|\nu|(\mathbb R)\le2/u_-$ almost surely.
+
+\emph{Step 4: moments of the limit.} If $M<\infty$, then
+$\varphi_n\to\varphi=\varphi_{M,L}$ locally uniformly, so
+$\nu=\varphi\rho$, and $|\hat\nu|\le2/u_-$. Choose $R$ with
+$|\varphi(e)|\ge4/u_-$ for $|e|\ge R$. For even $m\ge2$ apply
+$\E\mathsf D_w=0$ to the even function with $w(0)=0$ and
+$w'(e)=e|e|^{m-2}\chi(e/j)$. Since $\chi$ is nonincreasing in $|e|$,
+$w''\le(m-1)|e|^{m-2}\chi(e/j)$, and
+\[
+ \tfrac12\E\int_{|e|\ge R}|\varphi||e|^{m-1}\chi(e/j)\,d\rho
+ \le(m-1)\E\rho(|e|^{m-2})+(4/u_-)R^{m-1}.
+\]
+Let $j\to\infty$. As $|\varphi(e)|\ge\frac M2|e|$ for $|e|\ge2L$, induction gives
+$\E\rho(|e|^m)\le C_1^m\,(m/2)!$ for even $m$ and some $C_1$, hence
+$\E\int e^{\theta_1e^2}d\rho<\infty$ for some $\theta_1>0$. If
+$M=\infty$, then $|\varphi_n(e)|\ge M_n\epsilon$ for
+$|e|\ge L_n+\epsilon$ and $\E_nr\le C'$ show that $\rho$ is supported
+in $[-L,L]$. For $w$ vanishing on $[-L-\epsilon,L+\epsilon]$, with
+$w'\operatorname{sign}(e)\ge0$ of compact support, $\E\mathsf D_w=0$
+reads $\E\nu(w')=0$, so $\nu$ is supported in $[-L,L]$ as well. In both
+cases \eqref{ts:eq:two} extends to polynomials $w$, by cutting them off
+and dominated convergence.
+
+\emph{Step 5: the noise vanishes and the limit is the score law.} For
+$w=e^m$ write $\mathsf D_m,\mathsf N_m$. Then, for $m\ge1$,
+\[
+ \mathsf D_m=m(m-1)\rho(e^{m-2})-m\nu(e^{m-1})+m\hat\nu\rho(e^{m-1})
+ =-m\,\mathsf N_{m-1},\qquad\mathsf N_0=0 .
+\]
+By \eqref{ts:eq:two} with $w_1=w_2=e^m$,
+$\E\mathsf N_m^2=2m\,\E[\rho(e^m)\mathsf N_{m-1}]$. Induction on $m$ gives
+$\mathsf N_m=0$ almost surely for all $m$. The function
+$\xi\mapsto\int e^{i\xi e}(d\nu-\hat\nu\,d\rho)-i\xi\int e^{i\xi e}d\rho$
+is almost surely real analytic by Step~4, and all its derivatives at $0$ vanish. Hence,
+as distributions,
+\[
+ \rho'=\hat\nu\rho-\nu .
+\]
+If $M<\infty$ then $\rho\propto\exp(\hat\nu e-\frac M2(|e|-L)_+^2)$. The
+mean of this density is strictly increasing in $\hat\nu$ and is zero at
+$\hat\nu=0$, so $\rho(e)=0$ forces $\hat\nu=0$ and $\rho=\rho_{L,M}$. If
+$M=\infty$ then $\varphi_n\to0$ locally uniformly on $(-L,L)$, so
+$\nu=0$ there. The distribution $\rho'$ is a measure, so $\rho$ is a
+density of bounded variation, equal to a multiple of $e^{\hat\nu e}$ on
+$(-L,L)$ and to $0$ outside. Again $\hat\nu=0$, and $\rho$ is uniform on
+$[-L,L]$. In every case $\rho$ is deterministic.
+
+\emph{Step 6: conclusion.} By Fatou's lemma
+$\liminf V_n\ge\int e^2\rho=:V$. By uniform integrability
+$\E_n|x|=\E_n[\nu_n^+(1)+\nu_n^-(1)]\to\E[\nu^+(1)+\nu^-(1)]$, and this is
+$\int|\rho'|=:R_0$, since $\nu^+$ and $\nu^-$ are mutually singular: they are carried by
+$[0,\infty)$ and $(-\infty,0]$, and neither charges $0$, because
+$\nu^\pm=\pm\varphi\rho$ on $\{\pm e>0\}$ if $M<\infty$, and because
+$\nu^\pm$ vanish on $(-L,L)$ with $L>0$ if $M=\infty$. By
+\eqref{ts:eq:loss},
+\[
+ C\ \ge\ V+R_0=V+\tfrac{R_0}2+\tfrac{R_0}2\ \ge\
+ 3\Bigl(\frac{VR_0^2}4\Bigr)^{1/3}=3\cdot2^{-2/3}\,\mathsf j(\tilde M)^{1/3}.
+\]
+This is the claim. In (c), $C\le C_*$ gives $\tilde M=\infty$ and equality
+throughout, so $V=R_0/2$ with $V=L^2/3$ and $R_0=1/L$, that is
+$L^3=\frac32$. In the present units $L_c^3=\frac32$. Every subsequence
+has a further subsequence with this limit.
+\end{proof}
+
+\begin{remark}[what stops the next order]\label{ts:rem:next}
+For a hard barrier the leading orders of $\cz-\bar\Pi$ and $\cz-F_c(k/3)$
+coincide, and the sign is decided at order $\lambda^{2/3}$, where
+\eqref{ts:eq:crit} asks whether $\mathcal D$ exceeds
+$\frac4{45}\varepsilon^2\cz^2$. By Theorem~\ref{ts:thm:small}(c) only rules with $\tilde M\to\infty$ remain.
+For them the negative sign would follow from two estimates that are uniform
+as $\tilde M\to\infty$: an upper bound
+$(\frac4{45}+o(1))\varepsilon^2\cz^2$ for the gain in \eqref{ts:eq:crit}, and a
+lower bound $\mathcal D\ge(\frac4{45}+\eta)\varepsilon^2\cz^2$ with a fixed
+$\eta>0$. The formal expansion gives the first, and Numerical
+result~\ref{rc:num:kappa} suggests the second with a large margin. But the
+linearised filter used there has no stationary second moment beyond
+$\tilde M_c\approx196$, and the compactness argument above gives no rate.
+Neither estimate is proved here, and this route need not be the only one.
+\end{remark}
+
+\subsection{Large \texorpdfstring{$\lambda$}{lambda}: the positive sign}\label{ts:sec:large}
+
+A threshold rule with $L\ge\vk$ never loses on an order, since
+$xe-\vk|x|=|x|(|e|-\vk)\ge0$. The surplus is therefore nonnegative for
+every $\lambda$, while $F_c(k/3)\to0$ as $\lambda\uparrow\frac34$. The next
+theorem gives a positive lower bound for a suitable $M$.
+
+\begin{theorem}[positive sign near $\lambda=\frac34$]\label{ts:thm:large}
+Let $g$ be standard normal, $q=\vk/\sqrt{V_0}=2\sqrt\lambda$,
+$\mathsf Q=\Pp(g>q)$ and $\mathsf G=\E(|g|-q)_+^2$. For
+$M=\mathsf m\,\cz/V_0$ with $\mathsf m>0$, and $L=\vk$, every $t\ge0$
+satisfies
+\begin{equation}\label{ts:eq:B}
+ \frac{\E[x_te_t-\vk|x_t|]}{\cz}\ \ge\ \mathsf B(\lambda,\mathsf m)
+ :=\mathsf m\,\mathsf G-2\mathsf m\Bigl(2\mathsf Q\,\mathsf P
+ +\sqrt{(\mathsf G-4\mathsf Q^2)\,\mathsf P}\Bigr),\qquad
+ \mathsf P=1-\frac{\sqrt{\frac14+\mathsf m^2}-\frac12}{\mathsf m^2}.
+\end{equation}
+For every $\lambda\in[0.735,0.75)$,
+$\mathsf B(\lambda,0.045)>F_c(k/3)/\cz$, by an interval-certified
+evaluation with least margin $5.1\times10^{-5}$. Hence
+$\bar\Pi_{M,L}>F_c(k/3)$ for this rule.
+\end{theorem}
+
+In words: near the upper end of the range, for $\lambda$ from $0.735$ up to
+$0.75$, one explicit threshold rule earns more than $F_c(k/3)$. The bound proved
+for profiles of deterministic shape is therefore not a ceiling for threshold
+rules there. The lower bound on the payoff is proved by hand, and its comparison
+with $F_c(k/3)$ is certified by interval arithmetic. The theorem says nothing
+about smaller $\lambda$, where the place at which the sign changes is known only
+numerically.
+
+\begin{proof}
+Use Proposition~\ref{ts:prop:scale} with $s^2=V_0$, so that
+$\Sigma=\sz=\cz=V_0=1$, $a=\frac12$, $\vk=q$, $M=\mathsf m$. Put
+$\psi(e)=\mathsf m(|e|-q)_+^2$. Then $x_te_t-q|x_t|=\psi(e_t)$,
+$\psi$ is convex and $C^1$, and $\psi'=2\varphi$. Since $e_t=\mu_t-p_t$,
+convexity gives
+\[
+ \E\psi(e_t)\ge\E\psi(\mu_t)-2\E[\varphi(\mu_t)p_t],\qquad
+ \E\psi(\mu_t)=\mathsf m\mathsf G,
+\]
+because $\mu_t$ is standard normal. Let $P_t=\E p_t^2=\E[\mu_tp_t]$ and
+$\beta=\E[g\varphi(g)]=\E\varphi'(g)=2\mathsf m\mathsf Q$. By the
+Cauchy--Schwarz inequality
+\[
+ \E[\varphi(\mu_t)p_t]=\beta P_t+\E[(\varphi(\mu_t)-\beta\mu_t)p_t]
+ \le\beta P_t+\sqrt{(\E\varphi(g)^2-\beta^2)P_t},
+\]
+and $\E\varphi(g)^2=\mathsf m^2\mathsf G$. The rule is Lipschitz with
+constant $\mathsf m$, so Corollary~\ref{tz:cor:fisher} with $v_0=1$ gives
+$1-P_t=\E e_t^2\ge\gamma_t\ge\gamma_\infty$, where $\gamma$ decreases
+from $1$ to $\gamma_\infty=(\sqrt{\frac14+\mathsf m^2}-\frac12)/\mathsf m^2$
+by \eqref{rc:eq:riccati}. Hence $P_t\le\mathsf P$, and \eqref{ts:eq:B}
+follows because its right side decreases in $\mathsf P$. The comparison
+with $F_c(k/3)=(1-(4\lambda/3)^{1/3})^{3/2}$ on $[0.735,0.75]$ is made on
+$400$ intervals of equal length in outward-rounded arithmetic of $100$
+bits; the normal tail is summed as an alternating series with its first
+omitted term as error bound.
+\end{proof}
+
+At $k=\frac1{10}$, $\Sigma=\sz=1$ the interval is $7.35\le a<7.5$. It lies
+in the range where $F_c(k/3)$ is defined, but outside the standing regime
+$\lambda<\frac14$ of Section~\ref{la:sec:od}. The positive sign inside the
+standing regime is numerical (Numerical result~\ref{ts:num:balance}).
+
+\begin{corollary}[the sign changes]\label{ts:cor:change}
+Fix $K\ge0.135$ and let
+$\mathsf D_K(\lambda)=\sup\{\bar\Pi_{M,L}/\cz:ML^2\le K\cz\}-F_c(k/3)/\cz$.
+There is $\lambda_K>0$ with $\mathsf D_K<0$ on $(0,\lambda_K)$, and
+$\mathsf D_K>0$ on $[0.735,0.75)$.
+\end{corollary}
+
+\begin{proof}
+The first part is Theorem~\ref{ts:thm:small}(a), with the uniform factor
+$1+\eta$. The rule of Theorem~\ref{ts:thm:large} has
+$ML^2/\cz=0.045\,\vk^2/V_0=0.18\,\lambda<0.135$.
+\end{proof}
+
+The corollary proves that both signs occur within the family of rules $\varphi_{M,L}$ with $ML^2\le K\cz$. It does not prove that
+$\mathsf D_K$ is continuous, that it has a zero, that there is only one
+change, or where it is. Without the restriction on the stiffness the
+first half is known at leading order only (Theorem~\ref{ts:thm:small}(b)).
+
+\subsection{Numerical statements}\label{ts:sec:num}
+
+\begin{numresult}[the balance on the filter paths]\label{ts:num:balance}
+All values are floating point.
+(a) The two sides of \eqref{ts:eq:crit}, evaluated on the two stored paths
+of length $6000$ per row behind Numerical result~\ref{fb:num:gap}
+($\Sigma=\sz=1$, $k=\frac1{10}$, extrapolated in the step, block jackknife
+standard errors in the last digits):
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$\lambda$ & $a$ & $L_{\rm e}$ & $L_c$ & $V$ & gain $2a(L_{\rm e}^2/3-V)$ & loss $\mathcal D$ & loss$/$gain\\
+\midrule
+0.003 & 0.03 & 2.7876 & 2.8173 & 2.5620 & $0.00169\,(9)$ & $0.00492\,(15)$ & 2.905\\
+0.006 & 0.06 & 2.2288 & 2.2361 & 1.6250 & $0.00370\,(10)$ & $0.00657\,(11)$ & 1.775\\
+0.01 & 0.10 & 1.8935 & 1.8860 & 1.1633 & $0.00635\,(14)$ & $0.00814\,(13)$ & 1.281\\
+0.015 & 0.15 & 1.6620 & 1.6475 & 0.8829 & $0.01132\,(17)$ & $0.01150\,(13)$ & 1.015\\
+0.02 & 0.20 & 1.5171 & 1.4969 & 0.7301 & $0.01484\,(19)$ & $0.01288\,(14)$ & 0.868\\
+0.025 & 0.25 & 1.4166 & 1.3896 & 0.6327 & $0.01812\,(18)$ & $0.01372\,(12)$ & 0.757\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ratio falls through $1$ close to the value $\lambda_*\approx0.0156$ at which
+the gap changes sign. A ratio below $1$ is necessary for a positive gap
+and not sufficient, because the criterion compares $\Pi$ with
+$\Phi_{k/3}(L_{\rm e}^2/3)$ and $L_{\rm e}$ differs from $L_c$ by up to $2$
+per cent. The remaining difference $F_c(k/3)-\Phi_{k/3}(L_{\rm e}^2/3)$ is
+$4\times10^{-5}$ at $\lambda=0.015$ and $1.0\times10^{-4}$ at
+$\lambda=0.02$, against gaps of $-12\times10^{-5}$ and
+$+71\times10^{-5}$.
+
+(b) The excess keeps growing with $\lambda$. Single paths of length $80$
+(mesh $0.00625$, steps $10^{-4}$, $2\cdot10^{-4}$, $4\cdot10^{-4}$) over a
+coarse grid of rules give
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$\lambda$ & $a$ & $M$ & $L$ & $\Pi$ (s.e.) & $F_c(k/3)$ & excess & loss$/$gain\\
+\midrule
+0.10 & 1.0 & 80 & 0.80 & 0.35565 (0.00046) & 0.34208 & $+0.01357$ & 0.453\\
+0.25 & 2.5 & 80 & 0.62 & 0.20507 (0.00028) & 0.16980 & $+0.03527$ & 0.151\\
+0.50 & 5.0 & 80 & 0.48 & 0.10094 (0.00016) & 0.04495 & $+0.05599$ & 0.069\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $(M,L)$ is the best grid point on the same path, so the values carry
+a selection bias, which is small against the excess. At
+$\lambda=\frac1{4}$, the edge of the standing regime, the excess is about a
+fifth of $F_c(k/3)$. A certificate at one point should aim there, and not
+at $\lambda=0.025$, where the gap is $1.6\times10^{-3}$.
+\end{numresult}
+
+\begin{remark}[why the paths are not certified]\label{ts:rem:mc}
+Replacing the filter runs by proved bounds would need explicit constants
+for three limits: the time step, the mesh and the horizon. The comparison
+estimates of Section~\ref{tz:sec} have constants that grow exponentially
+with the horizon, and no mixing rate is known for the
+posterior process, so the average over an infinite horizon cannot be
+bounded from a finite one with them. We have no
+constants that bring the sum of the three errors below the gap. For an
+upper bound over all $(M,L)$, the generator identities for the error alone
+are not enough either (Proposition~\ref{ts:prop:obst}).
+\end{remark}
+\par\endgroup

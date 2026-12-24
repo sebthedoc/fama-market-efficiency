@@ -1,0 +1,191 @@
+\section{Theorem DR5: the trading interval as an instrument}\label{sec:dr5}
+
+\paragraph{Definition (welfare).}
+A producer chooses an action \(a\) before the announcement to minimize
+\(\lambda(a-v)^2\), \(\lambda>0\), using the last public price, so the
+expected loss is \(\lambda\,s\,f_n\). Trading transfers cancel;
+acquisition costs are real. Welfare, to be minimized, with \(n\)
+buyers at clock \(\Delta\) is
+\[
+ W(\Delta;s,k):=\lambda\,s\,f_n(\Delta)+n\,k .
+\]
+Waiting costs and trading frictions other than the loss are not in
+\(W\).
+
+\paragraph{Assumption (entry and the treatment of equality).}
+There are two potential buyers with sequential public purchase; the
+case of a larger pool is item (e) below. Without a subsidy a buyer who
+is indifferent stays out, so the count is \(n=2\) if \(\pi_2>k\),
+\(n=1\) if \(\pi_2\le k<\pi_1\), and \(n=0\) if \(\pi_1\le k\). When a
+planner pays a transfer \(\tau\) per buyer, the exact transfer
+\(\tau=k-\pi_2\) leaves the second buyer indifferent. To implement
+\(n=2\), one of two conventions is adopted and stated: either
+(T1) a subsidized buyer enters at equality, \(\pi_n+\tau\ge k\); or
+(T2) the transfer carries a strictly positive premium,
+\(\tau=k-\pi_2+\varepsilon_k\) with \(0<\varepsilon_k=o(k^2)\), which
+makes entry strictly optimal, and the welfare cost is the infimum over
+such premiums.
+
+\paragraph{Theorem DR5 (delay induces duplication).}
+Let \(s\) be fixed, \(k\) small, and
+\[
+ \chi:=\frac{\lambda\,\nu}{B^2(1-\bar r)} .
+\]
+\begin{enumerate}
+\item[(a)] \emph{Fast trading.}
+ \(\lim_{\Delta\to0}W=\lambda s/3+k\), so
+ \(W-2k\to\lambda s/3-k>0\) for \(k<\lambda s/3\). A planner who can
+ mandate \(n\) and takes \(\Delta\to0\) attains
+ \(\min\{\lambda s,\ \lambda s/3+k,\ 2k\}\), which equals \(2k\) if
+ and only if \(k\le\lambda s/3\).
+\item[(b)] \emph{Delay.}
+ \(\inf_{\Delta>0}W(\Delta;s,k)=2k+\chi\,k^2\,(1+o(1))\) as
+ \(k\to0\), independently of \(s\) at this order. The infimum is
+ approached from above as
+ \(\Delta\downarrow\Delta^*:=\inf\{\Delta:\pi_2>k\}\), where
+ \(\Delta^*=k^2/(B^2s)\,(1+o(1))\).
+\item[(c)] \emph{One clock for all reports.} For
+ \(s\in[s_{\min},S]\) with \(s_{\min}>0\) and one common \(\Delta\),
+ \[
+  \inf_\Delta\max_s\bigl[W(\Delta;s,k)-2k\bigr]=\chi\,k^2\,\frac S{s_{\min}}\,(1+o(1)),
+ \]
+ approached by \(\Delta\) just above \(k^2/(B^2s_{\min})\).
+\item[(d)] \emph{Targeted subsidy.} Let the planner pay each of the
+ two sequential buyers the transfer \(\tau\) of convention (T1) or
+ (T2) when \(\pi_2\le k\), with a mark-up \(\mu\ge0\) for the marginal
+ cost of public funds. Both buyers must be paid. With \(\Delta\)
+ chosen optimally, the infimum of the excess over \(2k\) is, to
+ leading order,
+ \[
+  2\mu k-\frac{\mu^2}\chi\quad\text{if }\mu<\chi k,\qquad\chi k^2\quad\text{if }\mu\ge\chi k .
+ \]
+ Under (T1) the infimum is taken over \(\Delta\); under (T2) it is
+ taken over \(\Delta\) and over the premiums
+ \(0<\varepsilon_k=o(k^2)\), and it is not attained. For a common
+ clock, delay beats the pure subsidy (\(\Delta\to0\), cost
+ \(2\mu k\)) if and only if \(\mu>\chi k\,S/(2s_{\min})\).
+\item[(e)] \emph{Larger pool.} With \(N\ge3\) potential buyers,
+ (a) and (b) hold unchanged.
+\end{enumerate}
+
+In words: very fast trading has a cost for a planner, because it keeps
+the second buyer out and leaves about a third of the error in place. A
+delay just long enough for the second buyer to earn the cost nearly
+removes the error, at the price of paying the cost twice. When the cost
+is small, this duplication is cheaper than the error it removes, and the
+error that the delay itself leaves is of second order in the cost. One
+delay can serve a whole range of reports. The result holds for small
+costs, and welfare here counts no cost of waiting, so the theorem does
+not say which delay a real exchange should choose.
+
+\begin{proof}
+(a) For \(\Delta\to0\), \(\pi_2\le B\sqrt{s\Delta}\to0<k\) and
+\(\pi_1\to G_{\max}>k\) for \(k<G_{\max}\), so \(n=1\) and
+\(f_1\to\tfrac13\). The planner's candidates are \(\lambda s\) for
+\(n=0\), \(\lambda s f_1+k\to\lambda s/3+k\) for \(n=1\), and
+\(2k+\lambda s f_2\to2k\) for \(n=2\).
+
+(b) \emph{Lower bound.} Fix \(\Delta_e=k\), so that \(\Delta_e\to0\)
+and \(\Delta_e/k^2\to\infty\). (i) If \(n\le1\), then
+\(W\ge\lambda sf_1+k>\lambda s/3+k\) for \(n=1\) by Lemma DR0(b), and
+\(W=\lambda s\ge\lambda s/3+k\) for \(n=0\) when
+\(k\le2\lambda s/3\); in both cases \(W-2k\ge\lambda s/3-k\gg k^2\).
+(ii) If \(n=2\) and \(\Delta>\Delta_e\), then
+\(W-2k=\lambda sf_2\ge\lambda s(1-q)\ge\lambda s(1-q_e)\gg k^2\) by
+Lemma DR0(a). (iii) If \(n=2\) and \(\Delta\le\Delta_e\), then
+\(\Delta\in A:=\{\Delta\le\Delta_e:\pi_2>k\}\) and
+\(\Delta\ge\Delta^*=\inf A\). By Lemma DR0(c), with
+\(q^*:=e^{-\nu\Delta^*}\ge q\),
+\[
+ W-2k=\lambda sf_2\ge\frac{\lambda s(1-q)}{1-q_e\,r_2^*(q_e)}\ge\frac{\lambda s(1-q^*)}{1-q_e\,r_2^*(q_e)} ,
+\]
+and as \(k\to0\), \(1-q_e\,r_2^*(q_e)\to1-\bar r\) and
+\(1-q^*\sim\nu\Delta^*\). By Lemma DR0(d),
+\(\pi_2(\Delta)=(B+o(1))\sqrt{s\Delta}\) uniformly on
+\(\Delta\le\Delta_e\), so \(\pi_2<k\) for
+\(\Delta<(1-\epsilon)k^2/(B^2s)\) and \(\pi_2>k\) at
+\(\Delta=(1+\epsilon)k^2/(B^2s)\), for every \(\epsilon>0\) and small
+\(k\); hence \(\Delta^*=(1+o(1))k^2/(B^2s)\) and in region (iii)
+\(W-2k\ge\chi k^2(1-o(1))\). \emph{Upper bound.} Take \(\Delta\in A\)
+with \(\Delta\downarrow\Delta^*\). Then \(n=2\) and
+\(f_2<(1-q)/(1-\bar r)\), so
+\(W-2k\le\lambda s(1-q)/(1-\bar r)\to\chi k^2(1+o(1))\).
+
+(c) Since \(\pi_2\propto\sqrt s\), \(n(s)=2\) for every
+\(s\ge s_{\min}\) whenever \(n(s_{\min})=2\). If
+\(n(s_{\min})\le1\), then \(W-2k\ge\lambda s_{\min}/3-k\gg k^2\) at
+\(s_{\min}\). Otherwise \(\Delta\ge\Delta^*(s_{\min})\), and at
+\(s=S\) the excess is
+\(\lambda S f_2\ge\lambda S\nu\Delta^*(s_{\min})(1-o(1))/(1-\bar r)=\chi k^2(S/s_{\min})(1-o(1))\).
+Taking \(\Delta\) slightly above \(\Delta^*(s_{\min})\) gives an
+excess of at most \(\chi k^2(s/s_{\min})(1+o(1))\) for all \(s\).
+
+(d) Parametrize \(\pi_2=\theta k\) with \(\theta\in[0,1]\), that is
+\(\Delta=\theta^2k^2/(B^2s)\). Then
+\(\lambda sf_2=\chi k^2\theta^2(1+o(1))\), and the cost of the
+transfers is \(2\mu(k-\pi_2+\varepsilon_k)=2\mu k(1-\theta)+o(k^2)\),
+with \(\varepsilon_k=0\) under (T1). Minimizing
+\(\chi k^2\theta^2+2\mu k(1-\theta)\) over \(\theta\in[0,1]\): the
+stationary point is \(\theta=\mu/(\chi k)\) with value
+\(2\mu k-\mu^2/\chi\), admissible if and only if \(\mu<\chi k\);
+otherwise \(\theta=1\) with value \(\chi k^2\). The pure subsidy is
+\(\theta=0\). For a common clock the worst case of delay is
+\(\chi k^2S/s_{\min}\) by (c), which is below \(2\mu k\) if and only
+if \(\mu>\chi kS/(2s_{\min})\). If only the second buyer were paid,
+the first would anticipate \(n=2\), earn \(\pi_2-k<0\), and stay out.
+
+(e) For \(n\ge3\), \(W\ge3k>2k+\chi k^2(1+o(1))\) for small \(k\), so
+any region with \(n\ge3\) is dominated and the bounds of (b) are
+unchanged.
+\end{proof}
+
+\paragraph{Remark (global comparative statics in the interval).}
+Theorem~DR5 is local in \(k\). Appendix~\ref{app:delta_cs} gives the
+global picture for the one-lot economy with observable entry. The
+monopoly rent \(\pi_1(\Delta)\) is strictly decreasing in \(\Delta\),
+every oligopoly rent \(\pi_n(\Delta)\), \(n\ge2\), is strictly unimodal
+with its peak at \(\nu\Delta<\tfrac12\), and every fixed-count error
+\(f_n(e^{-\nu\Delta})\), \(n\ge1\), is strictly increasing in \(\Delta\)
+(Theorem~\ref{cs:thm:rent-shape}, Lemma~\ref{cs:lem:fn-mono}). A longer
+interval therefore raises the error whenever the number of insiders
+does not rise, and lowers it when a sole insider is joined by a second
+and the new interval satisfies \(\nu\Delta\le0.2447\ldots\)
+(Theorem~\ref{cs:thm:cs}). The count, the noise scale and all rent
+curves are identified from moments observed before the change, which
+yields sets of markets on which the sign is known in advance
+(Theorems~\ref{cs:thm:ident} and~\ref{cs:thm:filter}). Two orderings of
+constants in these statements are interval-certified
+(Remark~\ref{cs:rem:constants}).
+
+\paragraph{Remark (numerical complements to DR5).}
+The following are numerical and carry no proof, except where a reference is given. (i) Delay is better
+than fast trading if and only if
+\(\lambda s(\tfrac13-f_2(\Delta^*))>k\), which fails above a
+break-even cost \(k_c<\lambda s/3\); for \(\lambda=\nu=\sigma=s=1\),
+\(k_c=0.1868\). For \(k\ge0.204\sqrt s\), the maximum of \(\pi_2\)
+over \(\Delta\), no clock induces duplication; this part is proved
+(Theorem~\ref{cs:thm:rent-shape} and Remark~\ref{cs:rem:constants}:
+\(\pi_2\) is strictly unimodal in \(\Delta\) with maximum
+\(0.2883136504\ldots\,G_{\max}\) at \(\nu\Delta=0.1874864981\ldots\)). The statement that the
+first-order benchmark \(2k\) is attained up to \(O(k^2)\) is thus a
+statement for \(k\) below \(0.187\) in the unit economy. (ii) Under
+symmetric mixing instead of sequential entry, at \(\Delta\to0\) and
+with \(G=G_{\max}\),
+\[
+ W-2k=\lambda s\Bigl[\tfrac23\tfrac kG+\tfrac13\bigl(\tfrac kG\bigr)^2\Bigr]-\frac{2k^2}G ,
+\]
+so the loss of fast trading is first order in \(k\) and the gain from
+delay is approximately \(\tfrac{2\lambda s}{3G}k\); the minimum over
+\(\Delta\) is still at the corner \(\Delta^*\) with coefficient
+\(\chi\). The case for delay is therefore much weaker under mixing
+than under sequential entry. (iii) With three potential buyers the
+symmetric mixed equilibrium has no clock that pins the count at two,
+while sequential entry has the clock window
+\((\Delta^*,\Delta_3^*)\) with \(\Delta_3^*=k^2/(b_3^2s)\). (iv) Under
+hidden entry the pure one-entrant profile loses its stability window
+in the fast-trading regime, and for mixed hidden entry in the dynamic auction only bounds and
+existence in a capped strategy class are proved, and existence without
+a cap only for one potential insider and a single auction
+(Appendix~\ref{app:hidden_entry}). A welfare statement that includes a waiting cost is
+not made.
+

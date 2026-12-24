@@ -1,0 +1,405 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\dqD}{}\renewcommand{\dqD}{\mathsf D}
+\providecommand{\dqS}{}\renewcommand{\dqS}{\mathcal S}
+\section[The two-state capacity game in continuous time]{The two-state capacity game in continuous time: existence for every rent, and the role of the ends}\label{dq:sec}
+
+\subsection{What is proved}
+
+Section~\ref{dg:sec:fb} reduces the two-state game to a free-boundary problem
+and proves that a solution is an equilibrium. This section solves the problem.
+
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Existence.} For every $a>0$, $\sz>0$ and every rent with $0<2k<V_0$
+the two-state game has an equilibrium against all strategies
+(Theorem~\ref{dq:thm:exist}). The proof is analytic and uses no computation. If $2k\ge V_0$ and the initial law is symmetric, silence is an equilibrium: the price is constant, and the error never exceeds the charge.
+\item \emph{Structure.} Where both types trade, trade is centred and the
+solution is Dawson's integral. Where only the contrary type trades, the
+equations become a regular initial value problem
+(Lemma~\ref{dq:lem:red}). In the computed solutions the first region is empty for rents above a critical value (Numerical result~\ref{dq:num:all}); this is not proved.
+\item \emph{The ends.} Under permanent silence the belief reaches
+certainty, and the surplus equals the rate at which the
+contrary type then loses value, a local time (Theorem~\ref{dq:thm:silence}). The exponent
+$\frac12$ and the coefficient $2a$ are forced (Proposition~\ref{dq:prop:forced}).
+\item \emph{Limits.} A solution for $(a,\sz)$ corresponds to one for unit parameters at the same $k/V_0$, with the same $V/V_0$. As $k\to0$ the
+surplus tends to $0.92414\,\sz\sqrt{aV_0}$ and the error variance to $0.38552\,V_0$, not to zero
+(Theorem~\ref{dq:thm:limit}).
+\end{enumerate}
+Uniqueness is not proved. The results concern a two-state fundamental and say nothing about
+the Gaussian game of Section~\ref{ef:sec}.
+
+We are not aware of an earlier existence proof for a continuous-time insider trading equilibrium in which the privately observed value switches between two states, the trader pays a cost proportional to the order rate, and the rate is not bounded. Stationary equilibria with a two-point value are known without trading costs when the value is fixed and the horizon is random \citep{backbaruch2004,cetin2018}, and switching two-state types with linear effort costs are known from reputation models with capped effort \citep{boardmeyertervehn2013}.
+
+\paragraph{Units.} Let $m=\sqrt{V_0}$ and $\kappa=\vk/m=\sqrt{2k/V_0}\in(0,1)$. If
+$(\Gamma,g,W_\pm,x_\pm)$ solves the problem for $m=a=\sz=1$ and rent $\kappa$, then
+$m\sz\sqrt a\,\Gamma$, $\sqrt a\,g/\sz$, $m\sz W_\pm/\sqrt a$ and $\sz\sqrt a\,x_\pm$ solve
+\eqref{dg:eq:foc} and \eqref{dg:eq:hjb} for $(m,a,\sz,\vk)$ with the same function of $p$. So we take
+$m=a=\sz=1$ and write
+\[
+ u=1-p,\quad s=2p-1,\quad c=1-\kappa,\quad b=2p-\kappa=s+c .
+\]
+Let $\dqD(\eta)=e^{-\eta^2}\int_0^\eta e^{t^2}dt$, so that $\dqD'=1-2\eta\dqD$. Let
+$\eta_0=0.92414$ be the zero of $\dqD'$, which is the maximum point of $\dqD$;
+$\dqD(\eta_0)=1/(2\eta_0)$, and $\dqD(\eta)\ge1/(2\eta)$ for $\eta\ge\eta_0$.
+
+\begin{definition}\label{dq:def:sol}
+A \emph{solution} is a free-boundary solution in the sense of
+Definition~\ref{dg:def:fb}, which admits $p^*=\frac12$. For
+$p^*=\frac12$ the high type trades on $(0,\frac12)$ only and the low type on $(\frac12,1)$ only.
+\end{definition}
+
+Theorem~\ref{dg:thm:ver} and its proof hold for $p^*=\frac12$: the drift of the
+belief then has one jump, at $\frac12$, where $g$ is positive, and Step~1 of that
+proof removes it by the same change of variable.
+
+\subsection{Reduction to an initial value problem}
+
+\begin{lemma}\label{dq:lem:red}
+\emph{(i) Both types trade.} On an interval around $p=\frac12$ on which
+$x_+>0>x_-$, the conditions \eqref{dg:eq:foc}, \eqref{dg:eq:hjb} and the symmetry hold if and
+only if, with $\eta=-\Delta/(2c)$,
+\begin{equation}\label{dq:eq:dawson}
+ s=2\Gamma\dqD(\eta),\qquad g=\Gamma\dqD'(\eta),\qquad x_+=g/p,\quad x_-=-g/u .
+\end{equation}
+In particular $\hat x=0$ there: trade is centred.
+
+\emph{(ii) Only the low type trades.} On $(p^*,1)$ use the
+variable $\tau=W_-(1)-W_-(p)$ and let the dot be $d/d\tau$. Put $q=1/p$, $P=\Gamma-\frac12\Delta$.
+With $x_+=0$ and equality for the low type,
+\eqref{dg:eq:hjb} is equivalent to
+\begin{equation}\label{dq:eq:ivp}
+ \tfrac12b^2\ddot q=P\dot q+q\bigl(1-\tfrac q2\bigr),\qquad
+ \tfrac12b^2\ddot\Delta=P\dot\Delta+\Delta,\qquad b=\frac2q-\kappa,\quad g=\frac{b\dot q}{q^2}.
+\end{equation}
+Condition (S3) with $g(1)=0$ gives $q(0)=1$, $\dot q(0)=0$, $\dot\Delta(0)=1$, and
+$\Delta(0)=-\delta$ is free. The high type does not gain from an order exactly if
+\begin{equation}\label{dq:eq:F}
+ 2c\le F\le2,\qquad F=b\dot\Delta ,
+\end{equation}
+and $F=2c$ is equality for a purchase.
+\end{lemma}
+
+\begin{proof}
+(i) In the present units \eqref{dg:eq:regI} reads $Y=\Delta/(2c)=-\eta$, $dY/dp=-1/g$, $g=\Gamma+sY$ and
+$\hat x=Y-\frac12g'-s/(2g)$. Since $g'=2Y+sY'=2Y-s/g$, $\hat x=0$, and
+$x_\pm$ follow from $g=pu(x_+-x_-)$. Further $ds/d\eta=2g=2(\Gamma-s\eta)$, which is linear, and $\Delta=0$ at
+$s=0$ by symmetry. This gives \eqref{dq:eq:dawson}. The converse is the same computation.
+
+(ii) Equality for the low type is $W_-'=b/g$, so $d\tau/dp=-b/g$ and
+$\dot q=q^2g/b$. As $\hat x=-g/p$, \eqref{dg:eq:hjb} is
+$\frac12g^2W''+[g^2/p-\frac s2]W'\mp\frac12\Delta=\Gamma$ for $W_\pm$. In the variable $q$ this is
+$\frac12b^2\dot q^2W_{qq}+q(1-\frac q2)W_q\mp\frac12\Delta=\Gamma$: the coefficient $g^2/p$ cancels. Insert
+$W_-=W_-(1)-\tau$ to get the first equation, then $W_+$ and the first
+equation to get $\frac12b^2\ddot W_+=P\dot W_++\Gamma+\frac12\Delta$; with $\Delta=W_+-W_-$
+this is the second one. If $W_+$ is $C^1$ in $p$ at $p=1$, then $\dot W_+=W_{+,q}\dot q=0$ at $\tau=0$, so
+$\dot\Delta(0)=1$. Finally $gW_+'=-b\dot W_+=b-F$, so the left side of the condition
+for the high type is $2u+b-F=\kappa+2c-F$, and it lies in $[-\kappa,\kappa]$ if and only if \eqref{dq:eq:F} holds.
+\end{proof}
+
+Conversely, a solution of \eqref{dq:eq:ivp} with these initial data satisfies (S1) and (S3) at $p=1$. It is
+analytic in $\tau$, $\ddot q(0)=(2-\kappa)^{-2}$, hence
+\begin{equation}\label{dq:eq:end}
+ u=\frac{\tau^2}{2(2-\kappa)^2}(1+O(\tau)),\quad g^2=2u\,(1+O(\sqrt u)),\quad
+ W_-=W_-(1)-\sqrt2\,(2-\kappa)\sqrt u+O(u).
+\end{equation}
+
+Write $y=\dot\Delta$, $K=\frac12b^2\dot F$ and, as long as $s\ge0$,
+\[
+ \eta=-\frac\Delta{2c},\qquad L=g+s\eta-\Gamma,\qquad w=y-q .
+\]
+
+\begin{lemma}[three identities]\label{dq:lem:ids}
+Along \eqref{dq:eq:ivp}, where $q<2$ and $\dot q>0$,
+\begin{align}
+ &K=(\Gamma-g-\tfrac12\Delta)F+b\Delta=b\eta(F-2c)-LF,\label{dq:eq:K}\\
+ &\frac{dL}{ds}=\frac Lb+\frac gp+\frac{s(F-2c)}{4cg},\label{dq:eq:L}\\
+ &\tfrac12b^2\dot w=T,\qquad \dot T=\frac{2P}{b^2}T+w\Bigl(1-\frac{y+q}2\Bigr)+\frac{2b\dot q^2}{q^2}.\label{dq:eq:T}
+\end{align}
+\end{lemma}
+\begin{proof}
+$\dot b=-2\dot q/q^2=-2g/b$. So $\frac12b^2\dot F=\frac12b^2(\dot by+b\dot y)=-gF+b(Py+\Delta)$, which is
+\eqref{dq:eq:K}; the second form uses $P=\Gamma+c\eta$, $b=s+c$. From \eqref{dq:eq:ivp},
+$b\dot g=s+\frac{2g}b(P-g)-2g^2/p$, and $\dot s=-2g/b$, so with $P-g=b\eta-L$
+\[
+ \frac{dg}{ds}=-\frac s{2g}+\frac gp-\eta+\frac Lb,\qquad \frac{d\eta}{ds}=\frac F{4cg},
+\]
+and \eqref{dq:eq:L} follows. For \eqref{dq:eq:T} put $T=Py+\Delta-\frac12b^2\dot q$; then $\frac12b^2\dot w=T$, and
+\[
+ \dot T=\tfrac{2P}{b^2}(Py+\Delta)-\tfrac12y^2+y+2b\dot q^2q^{-2}-P\dot q-q(1-\tfrac q2) .
+\]
+Insert $Py+\Delta=T+\frac12b^2\dot q$.
+\end{proof}
+
+\subsection{Existence for every rent}
+
+\begin{theorem}[existence]\label{dq:thm:exist}
+For all $a,\sz>0$ and $0<2k<V_0$ a solution exists. Hence the two-state capacity
+game in continuous time, started from the symmetric law, has an equilibrium. All strategies with square integrable rates on finite horizons that do not foresee the switches, in the sense of \eqref{dg:eq:noforesight}, are admitted as deviations.
+Its surplus is at least $\eta_0(\sqrt{V_0}-\vk)\sz\sqrt a$.
+\end{theorem}
+
+\emph{In plain words.} If the value switches between two levels at equal rates, the game has an exact equilibrium for every charge smaller than the distance from the mean to a level. Here the public belief is a single
+number, so the conditions for an equilibrium become ordinary differential equations with a free boundary, at which one type stops trading. The proof shows that some choice of the two free
+constants meets all conditions. It does not show that the equilibrium is the only one, and it does not carry over to a Gaussian value, for which the belief is a whole distribution.
+
+\begin{proof}
+For $\Gamma>0$, $\delta\ge2\Gamma$ follow \eqref{dq:eq:ivp} up to the \emph{exit time}
+$\tau_e=\inf\{\tau:q=2\text{ or }\Delta=0\}$, or until membership in one of the classes $\mathcal A$, $\mathcal B$ of Step~1 is decided, if that is earlier; later parts of a trajectory are not used. Before it $P\ge\Gamma$ and $\dot q>0$ is increasing. While
+$q\le\frac32$, $\ddot q\ge\frac12q(1-\frac q2)\ge\frac3{16}$, so $q=\frac32$ is reached
+before $\tau=2.4$, with $\dot q>0.4$ there, and $\tau_e<4$. At $\tau=0$, $F=2-\kappa>2c$. A \emph{touch}
+is a time $\tau\le\tau_e$ with $F=2c$. Since $F=by$, $F=2c$ means $y=2cq/(2-\kappa q)$, so at
+a touch $w<0$ if $q<2$ and $w=0$ if $q=2$.
+
+\emph{Step 1: classes.} Let $\mathcal A$ be the set of $(\Gamma,\delta)$ for which $F>2c$ on
+$[0,\tau_e]$, or $w(\tau)>0$ for some $\tau<\tau_e$ with $F>2c$ on $[0,\tau]$. Let
+$\mathcal B$ be the set for which $F(\tau)<2c$ for some $\tau<\tau_e$ with $w<0$ on
+$(0,\tau]$. They are disjoint. Let $\dqS$ be the complement of the union.
+
+\emph{Step 2: points of $\dqS$.} Let $\tau_1$ be the first touch, which exists. We claim that $w<0$ on
+$(0,\tau_1)$, and that $K=0$ at $\tau_1$ if $\tau_1<\tau_e$. First, $w>0$ is impossible before $\tau_1$.
+If $w=0$ at an interior time then $w$ has a local maximum there, so $T=0$, and \eqref{dq:eq:T} gives
+$\dot T=2b\dot q^2/q^2>0$, so $\ddot w>0$, a contradiction. If $\tau_1<\tau_e$ then $w(\tau_1)<0$ and $K\le0$;
+$K<0$ would put the point in $\mathcal B$.
+
+\emph{Step 3: there is only one touch.} Let $\tau_1<\tau_e$, $K=0$. By
+\eqref{dq:eq:K}, $L=0$. Let $s$ decrease from its value $s_1>0$. By \eqref{dq:eq:L},
+$dL/ds>0$ at $s_1$, so $L<0$ just after, and as long as $F\ge2c$,
+$s\ge0$ the function $L\exp(-\int ds/b)$ increases in $s$; so $L$ stays negative. Then
+$K=b\eta(F-2c)-LF>0$ and $F$ increases up to the exit.
+
+\emph{Step 4: topology.} Each exit is transversal: $\dot q>0$, and $\dot\Delta=F/b>0$ where $F\ge2c$. For $\delta>2\Gamma$,
+$T(0)=\Gamma-\frac\delta2<0$, so $w<0$ on an initial interval, uniformly near the point. So
+$\mathcal A$ is open in $\{\delta\ge2\Gamma\}$, and $\mathcal B$ is open in $\{\delta>2\Gamma\}$. For $\delta=2\Gamma$ we have $w=T=0$ at $\tau=0$,
+and by \eqref{dq:eq:T} $T=\frac{2b}3\ddot q(0)^2\tau^3(1+o(1))$, so $w>0$ for small $\tau>0$ and the point lies in $\mathcal A$.
+So $\dqS$ is closed. By Step~3 and compactness of $[0,4]$ the first touch is continuous on $\dqS$: a
+limit of touches is a touch of the limit, and there is only one.
+
+\emph{Step 5: large $\delta$.} Let $\Gamma\le\Gamma_2$. As long as $0\le y\le1$ and $\tau\le1$, $\Delta\le-\delta+1$ and
+\[
+ \tfrac12b^2\dot y=\Gamma y+\Delta(1-\tfrac y2)\le\Gamma_2-\tfrac12(\delta-1),
+\]
+so, as $b\le2$, $y$ falls at a rate of at least $(\delta-1-2\Gamma_2)/4$, and $F\le(2-\kappa)y$ is below $2c$ after a
+time $O(1/\delta)$. In this time $q-1=O(\delta^{-2})$ by Gronwall's lemma, since $P\le\Gamma_2+\delta/2$, and
+$w<0$, $\Delta<0$. So there is $\bar\delta$ with $(\Gamma,\delta)\in\mathcal B$ for all $\delta\ge\bar\delta$, $0<\Gamma\le\Gamma_2$.
+
+\emph{Step 6: the matching function.} On $\dqS$ let $s_1,\eta_1,g_1$ be the values at the touch and
+\[
+ \Psi=s_1-2\Gamma\dqD(\eta_1),
+\]
+a continuous function. We claim that $\Psi=0$ gives a solution. If $\tau_1<\tau_e$, then $L=0$, so $g_1=\Gamma-s_1\eta_1=\Gamma\dqD'(\eta_1)$, and
+$g_1>0$ gives $\eta_1<\eta_0$. So \eqref{dq:eq:dawson} for $0\le\eta\le\eta_1$ continues the functions to
+$p=\frac12$ with $g>0$, and with $\Delta$, $g$, $W_\pm'$ continuous at $p^*=(1+s_1)/2$, because $F=2c$. If $\tau_1=\tau_e$,
+then $s_1=0$ or $\eta_1=0$, and $\Psi=0$ forces both. Then
+$F=2c$ at $q=2$, $y=2$, so $\dot W_+=1=-\dot W_-$ and $W_+'=-W_-'$ at $p=\frac12$. The extension by $W_-(p)=W_+(1-p)$, $g(p)=g(1-p)$
+is therefore $C^1$, and $p^*=\frac12$. In both cases $w\le0$ up to the touch, so
+$2c\le F=by\le bq=2-\kappa q<2$, which is \eqref{dq:eq:F}. By symmetry the
+conditions hold on $(0,\frac12)$, (S1) and (S3) follow from \eqref{dq:eq:end}, and (S2) is clear.
+
+\emph{Step 7: large $\Gamma$.} On $\dqS$, $y\le q\le2$ up to the touch, so $\Delta_1\le-2\Gamma+8$ and $\eta_1\ge(\Gamma-4)/c$. Let
+$\Gamma_2=\eta_0+4$ and $\Gamma\ge\Gamma_2$. Then $\eta_1\ge\eta_0$ and $2\Gamma\dqD(\eta_1)\ge\Gamma/\eta_1$. If
+$\tau_1<\tau_e$, $s_1\eta_1=\Gamma-g_1<\Gamma$, so $\Psi<0$. If $\tau_1=\tau_e$ then $s_1=0$, as $\eta_1>0$, and
+again $\Psi<0$.
+
+\emph{Step 8: small $\Gamma$.} We claim that $s_1>\Gamma/\eta_0$ on $\dqS$ if $\Gamma$ is small; then
+$\Psi>0$, because $\dqD\le1/(2\eta_0)$. Otherwise there are points of $\dqS$ with $\Gamma_n\to0$,
+$s_1^n\to0$, and $\delta_n\le\bar\delta$; let $\delta_n\to\delta$ along a subsequence. If $\delta=0$, then $\Delta$ reaches
+zero, or $F$ its touch, only at $\tau\ge\tau_0>0$, because $s_1^n\to0$; but $\dot\Delta\ge\frac12$ on a fixed interval, so
+$\Delta=0$ is reached at a time $O(\delta_n)$, a contradiction. So $\delta>0$, and the
+limit is a trajectory with $\Gamma=0$ that reaches $s=0$ with $\Delta\le0$, $F=2c$. Let
+$U=pW_++uW_-$. From \eqref{dg:eq:hjb} with $x_+=0$, for any $\Gamma$,
+\begin{equation}\label{dq:eq:U}
+ \tfrac12g^2U''-\tfrac s2U'=\Gamma-\frac{gb}p ,\qquad U'=pW_+'+uW_-'+\Delta .
+\end{equation}
+Let $e(p)=\exp(-\int_{1/2}^p s\,g^{-2}dp')$. Then $(eU')'=2eg^{-2}(\Gamma-gb/p)$. At $p=1$, $e\to0$ and $U'$ is bounded. At $p=\frac12$
+we have $W_+'+W_-'=0$ as in Step~6. So
+\[
+ \Delta(\tfrac12)=U'(\tfrac12)=2\int_{1/2}^1\frac e{g^2}\Bigl(\frac{gb}p-\Gamma\Bigr)dp ,
+\]
+which is positive for $\Gamma=0$. This contradicts $\Delta\le0$.
+
+\emph{Step 9: conclusion.} Take $\Gamma_1$ from Step~8 and the rectangle $\Gamma_1\le\Gamma\le\Gamma_2$, $2\Gamma\le\delta\le\bar\delta$ (in the
+coordinates $\Gamma$ and $(\delta-2\Gamma)/(\bar\delta-2\Gamma)$). Its lower side is in $\mathcal A$, its upper side in $\mathcal B$, and both
+sets are open. By the separation theorem for a rectangle the closed set $\dqS$ has a connected component that
+meets the left and the right side. There $\Psi$ is positive at one point and
+negative at another, so it vanishes at a third. This is a solution, and Theorem~\ref{dg:thm:ver}
+applies. The lower bound is Proposition~\ref{dq:prop:cen} with
+Theorem~\ref{ef:thm:centred}(i), see Remark~\ref{dg:rem:fb}(b).
+\end{proof}
+
+\begin{proposition}[the centred supremum]\label{dq:prop:cen}
+The supremum of the surplus of centred bounded profiles of the two-state game over long
+horizons is $\eta_0(m-\vk)\sz\sqrt a$, with $\eta_0=0.92414$.
+\end{proposition}
+\begin{proof}
+Units as above. For a centred profile $px_+=-ux_-=g$, now with $g$ progressive, the payoff rate given the flow is
+$2g-2\kappa|g|\le2cg^+$ and $dp=-\frac s2dt+g\,d\nu$ with an innovation $\nu$. Let $\eta(p)$ and
+$g_0=\eta_0\dqD'(\eta)$ be given by \eqref{dq:eq:dawson} with $\Gamma=\eta_0$ on all of $[\frac12,1]$, extended
+oddly and evenly. Let $v'=-2\eta$. Then $v''=-2/g_0$ and
+$2g+\frac12g^2v''-\frac s2v'\le g_0+s\eta=\eta_0$ for all $g$, with equality at $g=g_0$. The function $v$ is $C^1$ with
+$v''$ integrable; apply It\^o's formula to $v_n$ with $v_n''=\max(v'',-n)$, for which the bound becomes
+$\eta_0+o(1)$. This is the upper bound. For the lower bound take $g_n=\min(g_0,npu)$, whose rates are
+bounded. The stationary laws converge to that for $g_0$, for which $v$ gives the average $2\E g_0=\eta_0$.
+\end{proof}
+
+At the benchmark this is $0.44682$; the formal equation gave the same number in Numerical result~\ref{dg:num:two}.
+
+\subsection{Silence, and why the ends are as they are}
+
+\begin{theorem}[the surplus is a rate of local time]\label{dq:thm:silence}
+Let the price rule be that of a solution and let the trader never order. The belief $p$ is then independent of $\mu$ and reaches both ends. Near $p=1$,
+$R=\sqrt{1-p}$ is a reflected process,
+\[
+ dR=\sqrt{\tfrac a2}\,\bigl(1+O(R)\bigr)\,d\beta+\beta_t'\,dt+d\ell_t,\qquad \ell=\tfrac12L^0(R),
+\]
+with a Brownian motion $\beta$, a drift $\beta'$ that is bounded near the end, and $\ell$ increasing only at $R=0$. With
+$\Lambda$ of \eqref{dg:eq:ito} and $\ell^\pm$ the processes at $p=1$ and $p=0$,
+\begin{equation}\label{dq:eq:Lam}
+ d\Lambda=\sqrt2\,(2m-\vk)\,\frac{\sz}{\sqrt a}\,\bigl(1_{\{\mu=-m\}}d\ell^++1_{\{\mu=m\}}d\ell^-\bigr),\qquad
+ \lim_{T\to\infty}\frac{\E\Lambda_T}T=\Gamma .
+\end{equation}
+\end{theorem}
+
+\emph{In plain words.} Suppose the trader never orders, while the market keeps using the equilibrium price. Pure noise then drives the public belief to certainty again and again, sometimes about the wrong level. Between these moments waiting costs the trader nothing. At the moments when the market is certain of the wrong level her prospects drop. The theorem measures these drops and shows that per unit of time they equal the whole equilibrium surplus. So silence earns nothing in the long run although it is free at almost every moment. In equilibrium her own orders keep the belief away from the wrong end, and these losses never occur.
+\begin{proof}
+Under silence $Q=\sz B$ is independent of $\mu$, and $p$ is a functional of $Q$. Units as above. From \eqref{dg:eq:psde},
+$du=(\frac s2-\frac{g^2}p)dt-g\,dB$ near $u=0$, with $g^2=2u(1+O(\sqrt u))$. It\^o's formula for $\sqrt{u+\epsilon}$ gives the martingale
+part $-\frac g{2\sqrt u}dB$, whose coefficient tends to $1/\sqrt2$, bounded terms, and
+\[
+ \Bigl(\frac1{4\sqrt{u+\epsilon}}-\frac{u}{4(u+\epsilon)^{3/2}}\Bigr)dt=\frac{\epsilon}{4(u+\epsilon)^{3/2}}dt\ \longrightarrow\ d\ell .
+\]
+The limit exists because all other terms converge, and it increases only at $u=0$. For a nonnegative continuous semimartingale the local time at zero is
+twice the part of the finite variation carried by $\{R=0\}$, so $\ell=\frac12L^0(R)$. After a change of scale, which makes the coefficient of $d\beta$ constant near the end, and a change of measure on finite intervals, which removes the bounded drift, $R$ is a reflected Brownian motion there. So the end is
+reached and $\ell\ne0$. By \eqref{dq:eq:end} $A'(0)=-\sqrt2(2-\kappa)$, and Step~3 of
+the proof of Theorem~\ref{dg:thm:ver} gives $d\Lambda=-A'(0)\,d\ell$ on the event that the type is contrary. For
+$x=0$ the payoff and the bracket in \eqref{dg:eq:ito} vanish, so $W_\mu(p_T)-W_\mu(p_0)=\Gamma T+M_T-\Lambda_T$. Take expectations; $W$ is bounded.
+\end{proof}
+
+\begin{remark}[how the waiting argument fails here]\label{dq:rem:wait}
+The payoff of permanent silence is zero, and \eqref{dq:eq:Lam} says how: value accrues
+at the rate $\Gamma$ inside, as if waiting were free, and is lost at the ends, at times
+at which the market is certain of the wrong value. On the event that the type is contrary at $p=1$, the
+profile has $x_-=-g/(pu)$ and
+\[
+ du=\bigl(\tfrac a2+2a+O(\sqrt u)\bigr)dt+\sqrt{2au}\,(1+O(\sqrt u))\,d\beta ,
+\]
+so $\sqrt u$ behaves like a Bessel process of dimension five and never meets the end, while
+under silence the dimension is one. The energy $\E\int x_\mu^2dt$ is finite, because
+$ux_-^2$ is bounded and the contrary type has conditional probability $u$. So given the path of $\mu$ the law of the
+equilibrium flow on $[0,T]$ is absolutely continuous with respect to that of silence, and the density $Z=d\Pp^{\rm eq}/d\Pp^{\rm silence}$ is a uniformly integrable
+martingale under silence. The converse is false: $Z$ is zero on the paths of silence on which the belief meets the end while the
+type is contrary, and these have positive probability. The waiting identity uses the reciprocal $L=1/Z$, the density of silence with respect to the profile. It is a local martingale under the profile with $\E^{\rm eq}[L_T]=\Pp^{\rm silence}(Z_T>0)<1$, hence
+not a martingale and not uniformly integrable along its localising times. This is how the example is consistent with that identity. The value of silence is lost on exactly the paths with $Z=0$, which the profile does not charge. With rates that keep
+the two laws equivalent and values regular at the ends there would be no such paths, and silence followed by the profile would earn $\Gamma$ per unit of waiting.
+\end{remark}
+
+\begin{proposition}[exponent and coefficient are forced]\label{dq:prop:forced}
+Let a symmetric Markov profile satisfy \eqref{dg:eq:hjb} and the conditions of optimality $|E_++gW_+'|\le\vk$, $|E_--gW_-'|\le\vk$,
+with equality of the right sign where a type trades, with
+bounded $W_\pm$ and with $g$ continuous on $[0,1]$, positive on $(0,1)$ and $C^1$ near $p=1$. Let the signs of $x_+$ and $x_-$ be constant on some
+$(p_0,1)$, and let the profile be an equilibrium. Then the low type sells near $p=1$ and the high type does not sell, $g^2=\sz^{-2}2au(1+o(1))$ and
+\[
+ x_-=-\sz\sqrt{2a}\;u^{-1/2}(1+o(1))\qquad(u=1-p\to0).
+\]
+\end{proposition}
+\begin{proof}
+Units as above. Since $p\le1$, $g(1)=0$. As $g=pu(x_+-x_-)>0$, there are five sign patterns on $(p_0,1)$. Write
+$W_\pm'=n_\pm/g$ and $Z=\frac12g'+\frac s{2g}+\hat x$; then
+\eqref{dg:eq:hjb} reads $\frac12gn_\pm'-n_\pm Z\mp\frac12\Delta=\Gamma$.
+
+(1) \emph{Low sells, high buys.} \eqref{dq:eq:dawson} gives $gg'=gO(1)-s$, so $g^2\sim2u$.
+(2) \emph{Low sells, high silent.} $n_-=b$ and $\hat x=-g/p\to0$; so $Z$ is bounded, $gg'=-s+O(g)$ and $g^2\sim2u$.
+In both cases $x_-\sim-g/u$, which is the assertion.
+(3) \emph{Both sell.} $n_+=-(\kappa+2u)$, $n_-=2p-\kappa$. The difference of the two equations gives $Z=\frac12\Delta$, their sum $g=\Gamma+\frac12(s-\kappa)\Delta$, and with
+$\Delta'=-2/g$ one finds $gg'=g\Delta-(s-\kappa)$ and $\hat x=-\kappa/(2g)$. So $g^2\sim2cu$ and $W_+'\sim-\kappa/g$: $W_+=W_+(1)+C\sqrt u+O(u)$, $C>0$. Let the high
+type be silent on $(p_0,1)$ and follow the profile elsewhere, while the low type follows it. The bracket in \eqref{dg:eq:ito} vanishes, since silence is as good as a
+sale in the first-order condition. The drift of $u$ under silence of the high type is $\frac12+g\hat x\to\frac c2$, with bracket $2cu$, so $\sqrt u$ is again a
+reflected process of dimension one and meets the end. There $W_+$, which increases in $\sqrt u$, gains a
+positive multiple of the local time. The low type, for which the drift is $\frac c2-gx_-\to\frac12+2c$, has dimension $4+\frac1c$ and does not meet the end.
+The deviation has finite energy: only $x_-^2=O(u^{-1})$ matters, and from a start at $u_0$ the mean of $\int u^{-1}dt$ over a unit of time is $O(1+\log(1/u_0))$ in dimension $4+\frac1c>2$, while $u$ has at a switch from high to low a density
+of order $u^{-1/2}$, against which the logarithm is integrable. So the deviation earns more than $\Gamma$ in the long run. The profile itself earns exactly $\Gamma$. In the public filtration $u$ has a drift that tends to $\frac12$ and the bracket $2cu$, hence dimension
+$\frac1c>1$ and a stationary density of order $u^{1/(2c)-1}$, so $\E\int u^{-1/2}dt<\infty$. In It\^o's formula for $\sqrt{u+\epsilon}$ all terms are bounded by a constant times $u^{-1/2}$, or by $|x_\mu|$, whose mean is finite for the same reason. They converge by dominated
+convergence, and no term at the end remains, for $W_+$ and for $W_-$. Therefore the profile is not an equilibrium.
+(4) \emph{Only the high type buys.} $n_+=\kappa-2u$, $\hat x=g/u$, and the equation for $W_+$ shows that $Z$ is bounded. So
+$\frac12g'=-\frac s{2g}-\frac gu+O(1)$, that is $(g^2)_u=2+4g^2/u+O(g)$ for $u\downarrow0$. With $g^2\ge0$ and $g(1)=0$, $(u^{-4}g^2)_u\ge u^{-4}(1+o(1))$ and integration up from
+small $u$ to a fixed one gives $u^{-4}g^2(u)\le C-\frac13(1+o(1))u^{-3}$, negative for small $u$: impossible.
+(5) \emph{Both buy.} As in (3), $g^2\sim2(1+\kappa)u$ and $\hat x=\kappa/(2g)$; $x_-=\hat x-g/u\ge0$ needs $\kappa u\ge2g^2$, which is false.
+\end{proof}
+
+\subsection{Scaling and limits}
+
+\begin{theorem}[limits]\label{dq:thm:limit}
+Let $\Gamma,V$ be the surplus and the stationary error variance of a solution from Theorem~\ref{dq:thm:exist}.
+\begin{enumerate}
+\item[(i)] A solution for $(a,\sz)$ corresponds to one for unit parameters at the same $k/V_0$, with the same $V/V_0$: $\Gamma=\sz\sqrt{aV_0}\,\gamma$ and $V=V_0\,\vartheta$, where $\gamma$ and $\vartheta$ belong to the solution for
+$m=a=\sz=1$ and $\kappa=\sqrt{2k/V_0}$. Along corresponding solutions, as $a\to0$ with $k$ and $V_0$ fixed, the surplus
+vanishes like $\sqrt a$ and the error variance does not change.
+\item[(ii)] As $k\to0$, along any choice of the solutions constructed in the proof of Theorem~\ref{dq:thm:exist}, that is, of points of $\dqS$ with $\Psi=0$, $p^*\to1$, $\gamma\to\eta_0$ and
+\[
+ \frac V{V_0}\ \longrightarrow\ \vartheta_0=1-4\eta_0^2\,\frac{\int_0^{\eta_0}\dqD(\eta)^2e^{\eta^2}d\eta}{\int_0^{\eta_0}e^{\eta^2}d\eta}=0.38552 .
+\]
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} In the two-state game a very small charge does not make the price right. Along the equilibria constructed above, the mean squared error of the price tends to about $39$ per cent of the
+variance of the value as the charge goes to zero. The reason is that an order moves the price very little when the market is almost certain. The trader therefore earns more by keeping the belief away from certainty than by
+revealing the value. The first part of the theorem says that slower switching lowers her surplus but leaves this share unchanged. The theorem does not cover a charge of exactly zero, equilibria of another form, or a Gaussian value.
+
+\begin{proof}
+(i) is the change of units. (ii) By Step 5, by Step 7, which holds for every $\Gamma\ge\Gamma_2$, with constants uniform for small $\kappa$, and by the lower bound in Theorem~\ref{dq:thm:exist}, $\Gamma$ and $\delta$ stay in compact
+sets, with $\Gamma\ge\eta_0c$. Let $\kappa_n\to0$ and let $\tau_1^n\to\bar\tau$, $\Gamma_n\to\Gamma$, $\delta_n\to\delta$. On $[0,\tau_1^n]$, $2c_n\le F\le2$, so in the
+limit $F=2$ on $[0,\bar\tau]$. With $\kappa=0$ this is $y=q$, $w=0$, so $T=0$, and \eqref{dq:eq:T} gives $\dot q=0$ there. So $\bar\tau=0$: $s_1\to1$, $g_1\to0$. Now
+$s_1=2\Gamma\dqD(\eta_1)$ and $g_1=\Gamma\dqD'(\eta_1)$ with $\eta_1<\eta_0$ give $\eta_1\to\eta_0$ and $\Gamma\to1/(2\dqD(\eta_0))=\eta_0$. In region (i) of Lemma~\ref{dq:lem:red},
+$\hat x=0$ and It\^o's formula with $ds=-s\,dt+2g\,d\nu$ gives $d\eta=\eta\,dt+d\nu$. So the public stationary
+density of $\eta$ is proportional to $e^{\eta^2}$ on $|\eta|\le\eta_1$. Outside, $\sqrt u$ has a density that is bounded by a constant times its value at $p^*$, on an interval
+of vanishing length, so the mass vanishes. As $V=\E(1-s^2)$, the limit follows.
+\end{proof}
+
+Along the equilibria constructed here, a vanishing rent does not make prices right. The game with $k=0$ is not covered. The impact must vanish where the
+market is certain, so the trader cannot collect at an informative price, and she holds the belief away from the ends. The contrast with a Gaussian fundamental is conditional, because in that game only an approximate equilibrium is known (Theorem~\ref{dx:thm:main}): there Theorem~\ref{ef:thm:centred}(iii) forces $V\to0$ as $k\to0$ in the long-run average for every equilibrium, if there is one.
+
+\subsection{Numerical statements and open points}
+
+\begin{numresult}[the solution for all rents]\label{dq:num:all}
+Floating point, without error bounds. The system is integrated from $p=1$ and matched
+by Newton's method. The first region disappears at
+\[
+ \kappa_c=0.813629,\qquad k_c=0.330996\,V_0 .
+\]
+For $k<k_c$ one has $p^*>\frac12$, for $k\ge k_c$ $p^*=\frac12$. Table~\ref{dq:tab:all} gives values. The payoff under the stationary
+law agrees with $\Gamma$ within $10^{-6}$ for $\kappa\le0.99$, and $\E\lambda^2=2a(V_0-V)$ holds within $2\times10^{-6}$. The rate of $\Lambda$ under silence, computed from the
+stationary density of $\sqrt u$ at zero, agrees with $\Gamma$ within a relative $4\times10^{-5}$ for $\kappa\le0.99$. Closer to $\kappa=1$ the quadrature loses accuracy. As $\kappa\to0$ the
+data agree with $1-p^*\approx\frac12\sqrt\kappa$, which a formal expansion also gives. As $\kappa\to1$, $V\to V_0$ and $\Gamma\to0$ slightly more slowly than $1-\kappa$: the ratio
+$\gamma/(1-\kappa)$ is $1.85$, $4.68$, $10.1$ for $1-\kappa=10^{-1},10^{-2},10^{-3}$. The form of the correction is not identified.
+\end{numresult}
+
+\begin{table}[ht]\centering
+\caption{The two-state game: $\kappa=\sqrt{2k/V_0}$, surplus $\gamma=\Gamma/(\sz\sqrt{aV_0})$, its ratio to the centred supremum, free boundary, error
+variance and the ratio $r$ of \eqref{ef:eq:ratios}. Floating point.}\label{dq:tab:all}
+\begin{tabular}{@{}cccccc@{}}\toprule
+$\kappa$ & $\gamma$ & $\gamma/(\eta_0(1-\kappa))$ & $p^*$ & $V/V_0$ & $r$\\\midrule
+$0$ (limit) & 0.92414 & 1 & 1 & 0.38552 & \\
+0.01 & 0.91534 & 1.0005 & 0.94738 & 0.39331 & 1.494\\
+0.1 & 0.84166 & 1.0120 & 0.83030 & 0.44060 & 1.432\\
+0.31623 & 0.67286 & 1.0648 & 0.69312 & 0.52718 & 1.263\\
+0.5 & 0.52950 & 1.1459 & 0.61007 & 0.59639 & 1.162\\
+0.7 & 0.36801 & 1.3274 & 0.53533 & 0.67898 & 1.093\\
+0.9 & 0.18500 & 2.0019 & 0.5 & 0.79924 & 1.057\\
+0.99 & 0.04684 & 5.0687 & 0.5 & 0.94417 & 1.286\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{numresult}[uniqueness, scanned]\label{dq:num:uni}
+Floating point. For nine values of $\kappa$ between $0.02$ and $0.99$ and $\Gamma/(1-\kappa)$ between $0.02$ and at least $6$ in steps of $12$ per cent, with $400$ values of $\delta$ each, starting from
+$\delta=2c\Gamma$, there is exactly one change from $\mathcal A$ to $\mathcal B$, always at $\delta>2\Gamma$, and $\Psi$
+changes sign exactly once. This is evidence for one solution, not a proof.
+\end{numresult}
+
+\begin{enumerate}[label=(U\arabic*)]
+\item Uniqueness of the solution, and of the equilibrium in a class without the assumptions of Proposition~\ref{dq:prop:forced}.
+\item Rigorous asymptotics as $\kappa\to1$, and the proof of $1-p^*\sim\frac12\sqrt\kappa$ as $\kappa\to0$.
+\item Several states and the Gaussian game (Section~\ref{ns:sec} has partial results), and this game with a ceiling on the rate. For a Gaussian value a ceiling is treated in Section~\ref{ge:sec}.
+\end{enumerate}
+\par\endgroup

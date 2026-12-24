@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Finding 4: Stealth, nonlinear deviations and heavy tails | The Price of Being Right</title>
-  <meta name="description" content="Finding 4: Stealth, nonlinear deviations and heavy tails: statement, evidence and scope in edition v40.1.">
+  <title>What a sanction must deter | The Price of Being Right</title>
+  <meta name="description" content="What a sanction must deter.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,12 +13,13 @@
       <a class="brand" href="index.html">The Price of Being Right</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="index.html">Overview</a>
-        <a class="active" href="results.html">Main Results</a>
+        <a href="results.html">Nine parts</a>
         <a href="implications.html">Implications</a>
         <a href="empirical.html">Empirical</a>
         <a href="literature.html">Literature</a>
         <a href="results-lean.html">Lean 4</a>
         <a href="method.html">How It Was Built</a>
+        <a href="history.html">Changes</a>
         <a href="reviews.html">Reviews</a>
         <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
       </nav>
@@ -26,52 +27,15 @@
   </header>
 
   <main>
-<p class="kicker">Core Finding 4 of 5 &middot; <a href="index.html">&larr; Overview</a> &middot; <a href="results.html">Main Results</a></p>
-<h1>Simple deviations and Gaussian tails are not the whole story</h1>
-<p class="lead">The single-bond problem with a secret audit date asks how much a bond can deter against every deviation. Certificates bracket its value at one calibration, a nonlinear term improves on the best linear one, and heavy tails change the one-shot comparison.</p>
-<nav class="subnav" aria-label="Core findings">
-<a href="finding-1-competition.html">1. Competition (Law III)</a>
-<a href="finding-2-invisibility.html">2. Invisibility (Theorem A)</a>
-<a href="finding-3-collapse.html">3. Collapse (Law IV)</a>
-<a class="active" href="finding-4-tails-and-stealth.html">4. Stealth and tails</a>
-<a href="finding-5-verification.html">5. Verification</a>
-</nav>
-<div class="toc"><p class="toc-title">On this page</p><ol>
-<li><a href="#bracket">Certified bracket</a></li>
-<li><a href="#nonlinear">A nonlinear deviation improves the upper bound</a></li>
-<li><a href="#horizon">Finite-horizon certificates</a></li>
-<li><a href="#tails">Heavy tails in the one-shot game</a></li>
-<li><a href="#open">Open problems</a></li>
-</ol></div>
-<h2 id="bracket">1. Certified bracket</h2>
-<p>With bond size 0.05 and the benchmark calibration, the long-horizon deterrence gain satisfies</p><div class="mono-block">0.0073977 &le; lim inf &le; lim sup &le; 0.0109828038513763</div><p>The bracket ratio is 1.485x (previously 2.27). The lower end is the two-account bond of Theorem F.49: Certificate F.56 takes that theorem as given and encloses its right-hand side in outward-rounded arithmetic (computed endpoint 0.007399624127). The exact value of the gain is not known.</p>
-<h2 id="nonlinear">2. A nonlinear deviation improves the upper bound</h2>
-<p>Perturbing the linear Gaussian deviation by a cubic, innovation-centred term of amplitude &epsilon;, switched on and off periodically, gives a strictly better upper bound on the band [1.5, 2.5] &times; 10<sup>&minus;13</sup>, certified on 20 subintervals (Certificate 5.23). The improvement is in the eighteenth decimal place: its content is that linear deviations are not optimal there. On the band near 10<sup>&minus;11</sup> the claim needs an unproved tail-decay hypothesis and is open.</p><p>In the stationary deterrence problem a finite-amplitude nonlinear deviation requires a sanction above the linear value, by a certified margin (Certificate H.8).</p>
-<h2 id="horizon">3. Finite-horizon certificates</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>Quantity</th><th>Value</th></tr></thead>
-<tbody>
-<tr><td>Smallest sanction against causal linear deviations (class H<sup>2</sup>)</td><td>7.643619099702771732</td></tr>
-<tr><td>Smallest integer horizon certified</td><td>H = 160 (outer bound &minus;1.58 &times; 10<sup>&minus;10</sup>)</td></tr>
-<tr><td>H = 159</td><td>Undecided (upper endpoint positive); no failure is asserted</td></tr>
-<tr><td>Stationary objective on [0.18, 0.22]</td><td>800 tiles, all stored upper endpoints negative; 35 of 800 regenerated</td></tr>
-</tbody>
-</table></div><p>The calibrations and classes are specific. These certificates concern a different object from the single-bond minimax problem and are not transferred to its limit.</p>
-<h2 id="tails">4. Heavy tails in the one-shot game</h2>
-<p>For Laplace, Student-t<sub>5</sub> and Student-t<sub>3</sub> values the one-shot game is solved numerically with exact Bayesian pricing. Rent still descends in the number of insiders, orders are concave in the value so linear strategies are not equilibria, and the error after the auction exceeds the Gaussian 1/(<em>n</em>+1) in every heavy-tailed case. The opposite holds in the binary case. Theorem 9.22 gives the behaviour of the rent factor and error for Student-t near infinite variance.</p>
-<h2 id="open">5. Open problems</h2>
-<ul><li>The exact value of the single-bond gain for a positive bond and an explicit optimal bond.</li><li>Certificates below horizon 160 and at other calibrations.</li><li>The dynamic game with heavy tails and several insiders.</li></ul>
-<div class="card-grid" style="grid-template-columns:1fr 1fr;">
-<a class="nav-card" href="finding-3-collapse.html"><h3>&larr; Collapse</h3><p>Law IV.</p></a>
-<a class="nav-card" href="finding-5-verification.html"><h3>Next: Verification &rarr;</h3><p>What has been machine-checked.</p></a>
-</div>
+<h1>What a sanction must deter</h1>
+<p>A sanction is often calibrated on linear deviations. Part 8 studies what a penalty can enforce and shows by a computer-assisted example that, with rounded parameters, one nonlinear perturbation improves on one linear deviation.</p>
+<p>This is not a claim that linear deviations are never optimal. An earlier certificate that a nonlinear deviation requires a larger sanction is withdrawn (<a href="history.html">changes</a>).</p>
+<p><a href="results.html#part-8">Part 8: Audits and penalties &rarr;</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/parts/the-price-of-being-right-v41.0-part8.pdf">PDF</a></p>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
-      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
-    </div>
+    <p>Sebastian Sonntag, Tampere University. Edition v41.0, 24 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
   </footer>
 </body>
 </html>

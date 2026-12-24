@@ -135,8 +135,8 @@ def validate_registry(registry: Dict[str, Any], sources: Dict[str, Dict[str, Any
 
     # 2. Canonical sources exist and hashes match
     reg_sources = registry["canonical_sources"]
-    if not isinstance(reg_sources, dict) or len(reg_sources) != 8:
-        raise ValidationError(f"Expected exactly 8 canonical_sources entries, got {len(reg_sources)}")
+    if not isinstance(reg_sources, dict) or len(reg_sources) != 7:
+        raise ValidationError(f"Expected exactly 7 canonical_sources entries, got {len(reg_sources)}")
     for sid, meta in reg_sources.items():
         if sid not in sources:
             raise ValidationError(f"Unknown canonical source id '{sid}'")
@@ -248,25 +248,7 @@ def validate_registry(registry: Dict[str, Any], sources: Dict[str, Dict[str, Any
             )
 
     # 5. Cross-claim mathematical & soundness invariants
-    # 5a. G2 finite-amplitude quadfix clears z_B* in all variants
-    g2 = claims_by_id["CLM-G2-QUADFIX-01"]["certified_values"]
-    z_b = Decimal(g2["z_B_star_ref"])
-    for key in [
-        "z_fin_w117_L1_lb",
-        "z_fin_true_L2_lb",
-        "z_fin_true_L2_ch1pt_lb",
-        "z_fin_Linf_lb",
-    ]:
-        if Decimal(g2[key]) <= z_b:
-            raise ValidationError(f"G2 invariant failed: {key}={g2[key]} <= z_B*={z_b}")
-    if not (
-        g2["novikov_holds"]
-        and g2["all_split_normal_sound"]
-        and g2["e_tail_ub_sound"]
-        and g2["clears_zB_star_all_variants"]
-        and g2["hs_comb_ub_match"]
-    ):
-        raise ValidationError("G2 boolean soundness flag failed")
+    # 5a. withdrawn with Certificate 8.101 (payoff and record law of different deviations)
 
     # 5b. G3 continuum 800-tile exact partition
     g3 = claims_by_id["CLM-G3-CONTINUUM-800"]["certified_values"]

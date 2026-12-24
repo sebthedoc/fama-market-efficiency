@@ -3,8 +3,8 @@
 \begingroup\sloppy
 \providecommand{\Ex}{}\renewcommand{\Ex}{\mathbb{E}}
 \noindent
-The laws are stated in primitives that no market reports: research cost,
-capacity rent, fundamental variance. This chapter asks which of them are
+The other parts state their results in primitives that no market reports:
+research cost, capacity rent, fundamental variance. This chapter asks which of them are
 determined by which observations. The answer has a negative part and a
 positive part. Public prices and order flow, however long the record,
 determine three numbers of the continuous-time economy and leave every cost
@@ -22,14 +22,14 @@ attained by some parameter point with the same law.
 
 \section{Primitives, symbols and observables}\label{id:sec:symbols}
 
-The monograph reuses letters across economies. Table~\ref{id:tab:symbols}
-separates them.
+Two economies are treated, and some letters, among them $k$ and $N$, mean
+different things in the two. Table~\ref{id:tab:symbols} separates them.
 
 \begin{table}[!htbp]
 \centering\small
 \caption{Primitives and the observation that speaks to each.
-``One-lot'' is the batch-auction economy of Law~III; ``stationary'' is the
-continuous-time economy of Law~IV and of the joint budget theorem. Status:
+``One-lot'' is the batch-auction economy of Section~\ref{sec:law3-model} (Part~1);
+``stationary'' is the continuous-time economy of Chapter~\ref{ch:joint} (Part~3). Status:
 P point identified, S set identified, under the conditions of the cited
 result.}\label{id:tab:symbols}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
@@ -49,7 +49,7 @@ entry observability & institutional record; not estimated here & not identified 
 noise volatility $\sigma_z$ & quadratic variation of order flow & P (Prop.~\ref{id:prop:public}) \\
 mean reversion $a$ & long price record & P (Prop.~\ref{id:prop:public}) \\
 diffusion $\Sigma$ & price record and a value anchor & S without anchor; P with it \\
-capacity rent $k$ & informed volume, capacity or rent, and count $N$ & P (Thm.~\ref{id:thm:point}) \\
+capacity rent $k$ & mean square informed order rate, capacity or rent, and count $N$ & P (Thm.~\ref{id:thm:point}) \\
 report error $s$, precision $R$ & the same and a value anchor & P (Thm.~\ref{id:thm:point}) \\
 research cost $\chi$ & the same; club optimality & P (Thm.~\ref{id:thm:point}) \\
 fixed charge $f$ & the same; free entry & S (Thm.~\ref{id:thm:point}) \\
@@ -66,7 +66,7 @@ in Proposition~\ref{id:prop:spread}.
 
 \section{The one-lot economy}\label{id:sec:lot}
 
-Take Theorem~U of Chapter~\ref{sec:strategic} and its assumptions: Gaussian value, exponential lifetime,
+Take Theorem~U of Section~\ref{sec:law3-model} and its assumptions: Gaussian value, exponential lifetime,
 $n\ge1$ identically informed insiders, observable entry and the affine
 Markov equilibrium (which is necessarily symmetric linear by
 Theorem~\ref{thm:law3-affine}). Auctions are spaced $\Delta$ apart, $\Delta$
@@ -93,6 +93,14 @@ $\lambda_t^2\sigma^2\Delta=r(1-r)\Sigma_0r^{t-1}$.
 $\pi_n=\sigma\sqrt{\Sigma_0\Delta}\,\Theta(r,q)/n$ are identified.
 \end{enumerate}
 \end{theorem}
+
+\paragraph{Remark (in words).}
+When a fact is traded until it is announced, prices settle at a constant rate from one auction to the next. This rate
+depends only on the number of insiders and on the chance that another auction follows. So the way in which price changes shrink,
+together with the announcement dates, tells how many insiders there are, and from this follow the remaining error and, with the signed flow, the
+profit. The inversion holds inside one model: a Gaussian fact, a common and publicly known number of insiders and the affine
+equilibrium. It uses many lots with the same parameters and is not an estimator.
+
 \begin{proof}
 (i) $\Sigma_t=\Sigma_0r^t$ and prices form a martingale with increments
 orthogonal to the past, so the variance of the increment is
@@ -111,9 +119,7 @@ positive integer, equal to the registered count where entry is recorded.
 A failure rejects the joint hypothesis (affine Markov class, common information,
 observable entry, common parameters); it does not say which part fails.
 
-Without announcement dates $q$ is unknown and $n$ is only set identified:
-$r$ is compatible with exactly those $n$ for which $1/(n+1)<r<r_n^*(1)$,
-with the convention $r_1^*(1)=1$.
+Without announcement dates $q$ is unknown, and $r$ is compatible with exactly those $n$ for which $1/(n+1)<r<r_n^*(1)$, with the convention $r_1^*(1)=1$. For $n\ge3$ one has $r_n^*(1)<1/n$: at $q=1$ and $r=1/n$ the difference of the two sides of the root equation is $\frac1n\big(1-(2-\frac1n)/\sqrt n\big)>0$, while it is negative at $r=1/(n+1)$. So only the intervals of $n=1$ and $n=2$ overlap. Prices alone therefore determine $n$, and with it $q$, except for $r\in(1/2,r_2^*(1))$, $r_2^*(1)=0.5304\ldots$, where $n$ is $1$ or $2$. A value of $r$ in none of the intervals rejects the model.
 
 \begin{proposition}[Spread and impact add no information]\label{id:prop:spread}
 The effective half-spread of a batch,
@@ -141,7 +147,7 @@ of the research cost is
 \]
 \end{corollary}
 \begin{proof}
-Theorem~T(E): these are exactly the values of $k$ for which $n$ is an
+Theorem~T(E) of Section~\ref{sec:law3-entry}: these are exactly the values of $k$ for which $n$ is an
 equilibrium count (at a boundary, $n$ is one of two). At $n=0$ there is no
 trading, so $\pi_1$ must be computed from comparable lots with trading. The trading stage
 depends on $n$ and not on $k$, so every such $k$ generates the same law of
@@ -152,7 +158,7 @@ Bounding a cost by the profit thresholds at which the observed number of
 entrants is an equilibrium is the principle of \citet{bresnahanreiss1991};
 the corollary applies it to the rents of Theorem~U and is not claimed as new.
 
-\begin{corollary}[Position on the Law~III map]\label{id:cor:z}
+\begin{corollary}[Position on the map of the one-lot economy]\label{id:cor:z}
 With $z=k/G_{\max}$ and $G_{\max}=\sigma\sqrt{\Sigma_0/(2\nu)}$,
 \[
  \frac{\pi_n}{G_{\max}}=\frac{\sqrt{2\nu\Delta}\;\Theta(r_n^*(q),q)}{n}
@@ -167,7 +173,7 @@ Divide the expression for $\pi_n$ by $G_{\max}$.
 \end{proof}
 
 If lots with different known $\Delta_j$ (or $\nu_j$) share the same $k$, the
-identified set is the intersection of the intervals
+identified set is the intersection of the sets of Corollary~\ref{id:cor:kbounds}, which for $1\le n_j<N$ are the intervals
 $[\pi_{n_j+1}(\Delta_j),\pi_{n_j}(\Delta_j)]$. An empty intersection rejects
 the common cost. A change of trading clock therefore carries identifying
 information; its validity rests on the invariance of $k$.
@@ -175,7 +181,7 @@ information; its validity rests on the invariance of $k$.
 \begin{proposition}[Point identification under symmetric mixing]\label{id:prop:mixed}
 Suppose $m\ge2$ potential entrants mix symmetrically and independently, no other player enters,
 $p\in(0,1)$, the same $(k,\Delta)$ holds in all lots, and $m$ and $p$ are
-unknown. Then $p=1-\operatorname{Var}n/\Ex n$, $m=\Ex n/p$, and
+unknown, and the distribution of $n$ is known, for instance from entry records. Then $p=1-\operatorname{Var}n/\Ex n$, $m=\Ex n/p$, and
 \[
  k=\Ex\big[\pi_{1+\mathrm{Bin}(m-1,p)}(\Delta)\big].
 \]
@@ -190,10 +196,10 @@ distribution of $n$, and then $k$ is not one number. The count distribution
 alone does not separate the two explanations.
 
 \paragraph{Entry observability.} Theorem~\ref{id:thm:lot} and both
-corollaries assume that the market maker knows $n$. The monograph does not
-solve the equilibrium with hidden entry, so it supplies no inversion for
-that case and no likelihood that would let data decide between the two.
-Appendix~\ref{app:hidden_entry} gives bounds on entry and on the price
+corollaries assume that the market maker knows $n$. The equilibrium
+with hidden entry is not solved in general, here or in the other parts, so
+there is no inversion for that case and no likelihood that would let data decide between the two.
+Appendix~\ref{app:hidden_entry} (Part~2) gives bounds on entry and on the price
 error under hidden entry, which are inequalities and do not identify $n$.
 Whether $n$ is public before the first auction is a fact about the
 institution, to be documented. It is not estimated.
@@ -202,7 +208,8 @@ institution, to be documented. It is not estimated.
 
 Now take the economy of the joint budget theorem (Chapter~\ref{ch:joint}) with $a>0$, stationary
 initialisation and stationary linear common-report profiles (parts~B
-and~E): $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW^\mu$, informed rate
+and~E of Theorem~\ref{jt:thm:joint}), and with \(p_0\) drawn from the stationary law
+\(N(0,\lambda^2\sigma_z^2/(2a))\): $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW^\mu$, informed rate
 $x=b(\hat\mu-p)$, $dQ=x\,dt+\sigma_z\,dW$, $dp=-ap\,dt+\lambda\,dQ$, with
 $\lambda>0$. Write
 \[
@@ -227,10 +234,10 @@ of noise traders.
 \begin{proof}
 Since $\Ex[x_t\mid\mathcal Q_t]=b(\Ex[\hat\mu_t\mid\mathcal Q_t]-p_t)=0$,
 the innovations theorem makes $Q/\sigma_z$ a Brownian motion in the public
-filtration (the fixed-capacity stealth theorem of Law~IV). Then $p$ is the
+filtration (the argument of Theorem~A of Chapter~\ref{sec:cap}). Then $p$ is the
 Ornstein--Uhlenbeck process driven by $\lambda\,dQ$ with stationary variance
 $\lambda^2\sigma_z^2/(2a)$. The identities follow, and
-$\Ex[x(\mu-p)]=bg=m=c(V)$.
+$\Ex[x(\mu-p)]=bg=m=c(V)$. Noise orders executed at the price that includes them lose $\Ex[(p+dp-\mu)\,\sigma_z\,dW]=\lambda\sigma_z^2\,dt=m\,dt$.
 \end{proof}
 
 The quadratic variations are determined on any time interval. The mean
@@ -254,6 +261,14 @@ error and that public law: with $g=V-s$,
 Public prices and order flow therefore identify none of
 $V,\Sigma,s,R,N,k$, even when trading-stage equilibrium is imposed.
 \end{theorem}
+
+\paragraph{Remark (in words).}
+In a market without announcements the public sees one response of the price to the flow, and this one number has to stand for how
+much the value moves, how well it is known, how many traders know it and what they pay. For each error, each division of it and each number of traders
+there is a rent of capacity that makes the traders behave so that the record is the same in law. More data of the same kind
+do not help, and neither does the assumption that the traders are in equilibrium. The theorem is about the public price and flow alone, within
+stationary linear profiles with a common report. Section~\ref{id:sec:add} adds what is missing.
+
 \begin{proof}
 With $\kappa=2k$ the equilibrium equation of part~(E1) is
 $\sqrt{g/\kappa}-1=M_N(\hat q)$, $\hat q=(A(s)-2ag)/g$, where
@@ -264,8 +279,8 @@ and $s<V<\Sigma/(2a)$. Part~(E1) gives the equilibrium with
 $\lambda=c(V)/\sigma_z^2$, and Proposition~\ref{id:prop:public} the law.
 \end{proof}
 
-The theorem sharpens the economic content of order-flow stealth: it is not
-only that deviations are invisible; the whole cost structure is.
+So the public record fixes no single cost. It does bound the bills together, as
+the next corollary shows.
 
 \begin{corollary}[Sharp bounds under solvency alone]\label{id:cor:solv}
 Dropping optimality and requiring only solvency, the identified set of
@@ -280,7 +295,7 @@ $2aV/\Sigma=V/V_0$ whenever $V$ is known.
 \end{corollary}
 \begin{proof}
 Necessity is part~A of the joint theorem, sharpness part~B, whose profile has
-$\lambda=m/\sigma_z^2$ and therefore the stated public law.
+$\lambda=m/\sigma_z^2$ and, with $p_0$ in its stationary law, the stated public law.
 \end{proof}
 
 \section{Adding observations}\label{id:sec:add}
@@ -308,6 +323,38 @@ Gaussian $\eta$.
 Identification from two measurements with uncorrelated errors is the
 classical repeated-measurement device of the errors-in-variables literature
 \citep{kotlarski1967}; no novelty is claimed for it.
+
+\subsection{The reading and the later course of the price}
+
+\begin{proposition}[Reading and price path]\label{id:prop:anchorpath}
+In the equilibrium class of Theorem~\ref{id:thm:equiv} let $y_t=\mu_t+\eta$ be a reading at one date $t$, with $\Ex\eta=0$, finite variance and $\eta$ independent of the whole paths of $\mu$ and $p$; its law need not be known. Put $L=\lambda^2\sigma_z^2$ (not the announcement date of Section~\ref{id:sec:lot}), $q=L/g$ and $r=(L+2ag)/s$. For $u\ge0$ and $r\ne q$,
+\[
+ e^{au}\,\Ex\big[(y_t-p_t)\,p_{t+u}\big]
+ =\frac{L}{r-q}\Big[\frac{r+2a}{q}\,(1-e^{-qu})-\frac{q+2a}{r}\,(1-e^{-ru})\Big].
+\]
+The right side is unchanged when $q$ and $r$ are exchanged, and it tends to $V$ as $u\to\infty$. Consequently the joint law of one reading, noisy or not, and the public record identifies $V$ and $\Sigma$, and its identified set for $g$ is $\{L/q,L/r\}$: two points if $q\ne r$ and one if $q=r$. With $N$ known there are then as many values of $k$, since \eqref{id:eq:k} is strictly increasing in $g$; with $N$ unknown there are infinitely many. Observing the whole path of the value besides the public record gives the same identified set.
+\end{proposition}
+\begin{proof}
+Let $\varepsilon=\mu-\hat\mu$, $w=\hat\mu-p$ and $e=\mu-p=\varepsilon+w$. In equilibrium $\rho(s)s=r$ and $\lambda b=q$, so
+\[
+ d\varepsilon=-(a+r)\varepsilon\,dt+\sqrt\Sigma\,dW^\mu-\sqrt R\,s\,dB,\quad
+ dw=\big(r\varepsilon-(a+q)w\big)dt+\sqrt R\,s\,dB-\lambda\sigma_z\,dW,
+\]
+\[
+ dp=(qw-ap)\,dt+\lambda\sigma_z\,dW .
+\]
+The noises after $t$ are independent of the state at $t$, and $\Ex[\varepsilon_te_t]=s$, $\Ex[w_te_t]=g$, $\Ex[p_te_t]=0$. Hence $\beta(u)=\Ex[w_{t+u}e_t]$ satisfies $\beta'=-(a+q)\beta+rse^{-(a+r)u}$, $\beta(0)=g$. Since $rs=L+2ag=g(q+2a)$,
+\[
+ e^{au}\beta(u)=\frac{g}{r-q}\big[(r+2a)e^{-qu}-(q+2a)e^{-ru}\big].
+\]
+Now $e^{au}\Ex[p_{t+u}e_t]=q\int_0^ue^{ax}\beta(x)\,dx$, which is the display, and $\eta$ drops out. The limit is $L(q+r+2a)/(qr)=g+s=V$. The display determines the two exponents, since both coefficients of its derivative are nonzero. The parameter points $(g,s)=\big(L/q,\;L(q+2a)/(qr)\big)$ and $\big(L/r,\;L(r+2a)/(qr)\big)$ both have $0<s<V$ and the same $V$. By Theorem~\ref{id:thm:equiv} each belongs to an equilibrium with the given $N$ and the given public law. The joint law of the processes $(\mu,p,Q)$ is Gaussian and agrees at the two: $\mu$ has the same law, $p$ has the public law, $\Ex[\mu_tp_{t-u}]=e^{-au}\operatorname{Var}p$, $\Ex[\mu_tp_{t+u}]=e^{-au}\operatorname{Var}p$ plus the display times $e^{-au}$, and $Q$ is a functional of $p$, by $\lambda\,dQ=dp+ap\,dt$. If $q=r$ the display is read as its limit, whose derivative in $u$ is $L\,(1+(q+2a)u)\,e^{-qu}$; it determines $q$, and the two points coincide.
+\end{proof}
+
+\paragraph{Remark (in words).}
+On average the price keeps moving toward the value after the date of a reading, and the way it moves says how far it was. A reading of the value, even one with an independent error, together with the later prices therefore gives the whole error. The market must not see the reading: a settlement value that is announced moves the price at once, and the later prices then no longer follow this law. It does not quite give the part that the traders know: two splits of the error produce exactly the same law of value and price, because the rate at which the traders learn and the rate at which they trade can change places. The variance rate of the informed orders chooses between them, and so does the capacity rented or the rent paid if the number of traders is known. The statement is about the law of many readings in one stationary model and says nothing about how precisely a finite record would show it.
+
+\paragraph{Prior work.}
+That later fundamentals help to identify how informative prices are is well established: \citet{davilaparlatore2026} recover price informativeness from regressions of price changes on current and later changes in fundamentals, and \citet{baiphilipponsavov2016} measure it by the earnings that prices forecast. Those works estimate from finite samples; the proposition is about laws and is not an estimator. That partial observation of a linear diffusion can leave two rates exchangeable is familiar from the study of structural identifiability \citep{browningetal2025}. We are not aware of an earlier result that says what one reading of value and the later path of the price identify in a market with strategic informed traders.
 
 \subsection{Informed activity and the insider count}
 Let $X=\Ex x^2$ be the variance rate of aggregate informed order flow (from
@@ -339,6 +386,15 @@ $f\in(u_{N+1},u_N]$, with $u_N$ the per-member club value computed from the
 identified parameters.
 \end{enumerate}
 \end{theorem}
+
+\paragraph{Remark (in words).}
+The public record gives the total trading gain. One measure of what the informed do to earn it, namely the size of their orders, their capacity
+or the rent they pay, tells how large the gap is that they trade on, and with the number of traders this gives the rent of a unit of
+capacity. A later reading of the value then separates what the traders do not know from what they have not yet traded away. The cost of research and
+the fixed charge follow only if the traders also choose their report and their entry as the model says, and the fixed charge only up to an
+interval. All of this holds in the equilibrium class of Theorem~\ref{id:thm:equiv}, and the activity of the informed must be observed and not inferred from
+profits.
+
 \begin{proof}
 (i) $x=b(\hat\mu-p)$ with $b=m/g$ gives $X=b^2g=m^2/g$. Part~(E1) has
 $T=b\sqrt{g/(2k)}$, and $\sqrt{g/(2k)}=1+M_N(q)$; then
@@ -357,13 +413,14 @@ club equilibrium is $u_N\ge f>u_{N+1}$, and the trading path does not depend
 on $f$ within that range.
 \end{proof}
 
-\begin{corollary}[Law~IV economy]\label{id:cor:lawfour}
+\begin{corollary}[Traders who know the value]\label{id:cor:lawfour}
 If insiders observe $\mu$ (so $s=0$ and $g=V$), the public law, a value
 anchor and $N$ identify $k$ by \eqref{id:eq:k} with $g=V$, and $X=m^2/V$,
 $T$, $K$ become overidentifying restrictions.
 \end{corollary}
 \begin{proof}
-Set $s=0$ in the equilibrium equation, which is the one in the Law~IV chapter.
+Set $s=0$ in the equilibrium equation, which is then that of the theorem on competition and entry in
+Chapter~\ref{sec:cap}.
 \end{proof}
 
 \paragraph{Fee flows.} If spending itself is observed, two identities are
@@ -375,7 +432,7 @@ A management fee, for instance, is not thereby a capacity rent.
 
 \section{Laws I and II}\label{id:sec:laws12}
 
-\paragraph{Law~II.} Its noise floor involves the total observation capacity
+\paragraph{Law~II.} Its noise floor (Theorem~MU of Chapter~\ref{sec:mu}) involves the total observation capacity
 $\kappa=\rho+\bar Q/\sigma_z^2$, whose two parts enter only through their sum.
 In the scalar case $V\ge w(\kappa,a,\Sigma)$ is equivalent to
 $\kappa\ge(\Sigma-2aV)/V^2$. With the public law and an anchor this reads
@@ -383,14 +440,16 @@ $\kappa\ge m^2/(\sigma_z^2V^2)$: a lower bound, not a value. Neither the
 record precision $\rho$ nor the capacity coefficient $\bar Q$ is identified
 from it.
 
-\paragraph{Law~I.} The law bounds the revelation leg
-$\delta=m^{\mathrm{or}}-m^{\mathrm{pub}}$. A value anchor measures the sum of
-revelation and filtering errors, which bounds $\Ex\delta^2$ from above only.
+\paragraph{Law~I.} The law (Theorem~M of Chapter~\ref{sec:law}) bounds from below the mean square of
+$\delta=m-m^0$, the difference between the best forecast given all paid reports and
+the forecast without them. Measured against the public forecast $m^0$, a value anchor gives the
+sum of $\Ex\delta^2$ and the error that remains when all reports are known, so it bounds
+$\Ex\delta^2$ from above only.
 If tolerance has a sure cap $\bar T$, observed information spending $C$ and an
 anchored error satisfy $2\Ex C\le\bar T\cdot(\text{anchored error in Sharpe
 units})$. A violation rejects the hypotheses; compliance does not confirm
 them. Conversely $C$ and the anchored error give a lower bound on the cap
-$\bar T$. The split between revelation and filtering needs the oracle record,
+$\bar T$. To separate the two one needs the reports themselves,
 which no market publishes.
 
 \section{Locating a market on the regime map}\label{id:sec:map}
@@ -410,7 +469,7 @@ The one-lot economy has $(\nu\Delta,z)$.
 Block & Observation & Adds \\
 \midrule
 D1 & long record of price and signed flow & $a,\sigma_z,\lambda,m$ \\
-D2 & value anchor & $V,\Sigma,V_0$ \\
+D2 & value anchor & $V,\Sigma,V_0$ (with later prices also $g$ up to two values) \\
 D3 & one of $X$, $T$, $K$ & with D4: $g$, $k$ (and with D2: $s,R$) \\
 D4 & number of informed participants $N$ & with D3: $k$ \\
 \bottomrule
@@ -421,6 +480,7 @@ D4 & number of informed participants $N$ & with D3: $k$ \\
 dropping D4 leaves infinitely many values of $k$ under $X$ or $T$, and
 $\lceil K/(m-2K)\rceil$ values under $K$ (at least two whenever $K>m/3$, in
 particular whenever $N\ge2$; for $K\le m/3$ only $N=1$ is compatible).
+(Without D3 and with D2 the continuum shrinks to at most two values if the prices after the reading are used, Proposition~\ref{id:prop:anchorpath}; these are two different values except when $q=r$ there.)
 (b) Identifying $(\alpha,\tau)$ and the interval for $\varphi$ by
 Theorem~\ref{id:thm:point} uses D1--D4; without D2, $\Sigma$ is not identified.
 \end{proposition}
@@ -437,18 +497,20 @@ $g_N=\lambda^2\sigma_z^2/q_N$ and $k_N=2K^2g_N/m^2$ decrease strictly in $N$.
 (b) Theorem~\ref{id:thm:equiv}: given D1, and also $g$ and $N$, the pair
 $(V,\Sigma)$ remains free along $\Sigma=m^2/\sigma_z^2+2aV$ with $V>g$.
 \end{proof}
-``Minimal'' is meant within these four blocks. It does not exclude that some
+If the prices after the reading are used, D1, D2 and one of $T$, $K$ leave at most two points $(g,N,k)$ without D4: Proposition~\ref{id:prop:anchorpath} leaves at most two values of $g$, and for each of them $T$ or $K$ gives $M_N(q)$, which is strictly decreasing in $N$. With $X$ in place of $T$ or $K$ the count stays free.
+``Minimal'' is meant within these four blocks, with D2 used only for $V$. It does not exclude that some
 other observation, such as measured report accuracy, could replace one.
 
 \paragraph{Procedure.} (1) From D1 compute $a,\sigma_z,m$. (2) From D3 and D4
 solve for $g$ and $k$. (3) From D2 obtain $\Sigma$ and $s=V-g$; reject if
 $s\notin(0,V)$. (4) Compute $\chi$ and check global optimality of $s$ and
 positive club surplus.
-(5) Compute $u_N,u_{N+1}$ and $F_c$ of part~D of the joint theorem. The market is
-then at a point $(\alpha,\tau)$ with $\varphi$ in an interval, and its distance
-to collapse satisfies
+(5) Compute $u_N$, $u_{N+1}$ (the value per member of the research club) and $F_c$ of part~D1 of Theorem~\ref{jt:thm:joint}. The market is
+then at a point $(\alpha,\tau)$ with $\varphi$ in an interval. With free entry nobody
+enters once the charge per insider exceeds $u_1=F_c$ (part~E3), so the distance
+to collapse, measured in that charge, satisfies
 \[
- F_c-Nf\in[\,F_c-Nu_N,\;F_c-Nu_{N+1}).
+ F_c-f\in[\,F_c-u_N,\;F_c-u_{N+1}).
 \]
 An observed active market already implies $\alpha<1$ and $Nf\le F_c$; these
 are consequences of the model, not independent evidence for it.
@@ -478,10 +540,11 @@ stage is not well posed there.
 signals, jumps and time-varying capacity are outside this map. Several of
 them break the inversion \eqref{id:eq:ninv} or the gap equation.
 \item The proofs rest on Theorem~U, Theorem~T(E) and the joint budget
-theorem of Chapter~\ref{ch:joint}. Earlier identification results rely on intermittent information events or
-on episodes: the permanent-impact decomposition of \citet{hasbrouck1991},
-the arrival model of \citet{easleykieferoharapaperman1996} and the
-structural model of \citet{odderswhiteready2006}. The closest theoretical
+theorem of Chapter~\ref{ch:joint}. \citet{hasbrouck1991} measures the information in trades by their permanent
+impact on the price. Earlier structural identification results rely on
+intermittent information events or on episodes: the arrival model of
+\citet{easleykieferoharapaperman1996} and the model of
+\citet{odderswhiteready2008}. The closest theoretical
 benchmark is \citet{backcrottyli2018}, who show in a finite-horizon model
 with an information event of probability $\alpha\in(0,1)$ that neither
 returns alone nor order flow alone identifies information asymmetry, while
@@ -490,15 +553,15 @@ kind for the geometric-deadline auction with $n$ insiders.
 Theorem~\ref{id:thm:equiv} is the opposite statement for a stationary
 market: there the joint law of prices and signed order flow identifies no
 cost parameter. \citet{collindufresnefos2015} find, in trades tagged to
-activist filers, that public price and flow measures fail to detect
+activist filers, that public price and flow measures can fail to detect
 informed trading, and \citet{kacperczykpagnotta2019,kacperczykpagnotta2024}
 use enforcement records; both are instances of the auxiliary records of
-Section~\ref{id:sec:add}. A targeted search found no prior statement of
+Section~\ref{id:sec:add}. We are not aware of an earlier statement of
 Theorems~\ref{id:thm:lot}, \ref{id:thm:equiv} and~\ref{id:thm:point} or of
-Proposition~\ref{id:prop:minimal}; the entry bounds and the two-anchor
+Proposition~\ref{id:prop:minimal}, after a targeted search that was not exhaustive; the entry bounds and the two-anchor
 formula are known principles and are not claimed. The algebraic inversions, the observational equivalence and the sharp
 identified sets are formalized in the Lean module
-\texttt{IdentificationCore} (Section~\ref{lean:sec:standalone}), with the
-public moments and the stationary payoff entering as definitions.
+\texttt{IdentificationCore} (Section~\ref{lean:sec:standalone}, in the record of the complete book), with the
+public moments and the stationary payoff entering as definitions. Proposition~\ref{id:prop:anchorpath} is not formalized.
 \end{enumerate}
 \endgroup

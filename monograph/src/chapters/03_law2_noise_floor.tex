@@ -56,9 +56,11 @@ the public history with $\mathsf T$ bounded and $p$ continuous, the
 assumption is a theorem on every finite horizon
 (Theorem~\ref{lf:T:exp} and Corollary~\ref{lf:C:bdd} in
 Appendix~\ref{app:filter_reg}); for an unbounded loading it holds under
-the integrability condition \eqref{lf:eq:E}. Constant loadings,
-including states with compound Poisson jumps, are treated in
-Section~\ref{sec:filter-regularity}.
+the integrability condition \eqref{lf:eq:E}. Constant loadings for a scalar
+state, including compound Poisson jumps, are treated in
+Section~\ref{sec:filter-regularity}. For several assets with linear Gaussian
+news the averaged noise floor needs no such assumption
+(Theorem~\ref{cc:thm:lawtwo}).
 
 \paragraph{Lemma (finite-horizon uncertainty relation).}
 For \(h_t=-\mathbb E\int\pi_t\log\pi_t\) one has
@@ -92,6 +94,63 @@ entropy at fixed second moment gives
 \(h_t\le(d/2)\log(2\pi e\,\mathbb E|\mu_t|^2/d)\).
 
 
+\paragraph{Remark (the floor as a causal rate-distortion bound).}\label{pos:rem:srd}
+The scalar noise floor is a known rate-distortion relation. For the
+stationary process \(d\xi=-b\xi\,dt+\sigma\,dW\) reproduced causally with
+mean squared error \(\varepsilon^2<\sigma^2/(2b)\),
+\citet[equation~(1.61)]{gorbunovpinsker1974} obtain the nonanticipatory
+information rate
+\((\sigma^2-2b\varepsilon^2)/(2\varepsilon^2)\), in nats per unit time;
+equation~(1.65) there is the case \(b=0\), and equations~(1.53)
+and~(1.56) already give finite-horizon rates under an error constraint
+imposed date by date. The underlying notion is from
+\citet{gorbunovpinsker1973}. Thus a causal description at rate \(R\)
+cannot bring the error below \(\sigma^2/(2(b+R))\). With \(b=a\),
+\(\sigma=s\) and \(R=\kappa\bar V/2\) this is
+\(2a\bar V+\kappa\bar V^2\ge s^2\), that is
+\(\bar V\ge w(\kappa,a,s^2)\). Theorem~1 of
+\citet{gorbunovpinsker1974} also shows that for a Gaussian source under
+constraints on second moments nothing is gained by leaving the class of
+jointly Gaussian reproductions. Related converses under feedback are in
+\citet{kostinahassibi2019} and, for controlled Ornstein--Uhlenbeck
+processes in continuous time, in \citet[Theorem~1]{nakahira2025}.
+In discrete time, \citet{tatikondasahaimitter2004} show that, under the
+conditions they state, the cost of linear--quadratic--Gaussian control over a
+communication channel separates into the cost with full knowledge and a cost
+governed by this rate--distortion function, which they call sequential. For a
+scalar source \(X_{t+1}=FX_t+W_t\), with \(K_W\) the variance of \(W_t\) and
+mean squared error at most \(D\) at every date, the function is
+\(\max\{0,\tfrac12\log(F^2+K_W/D)\}\) per step (their equation~(14)).
+
+For several assets the programme is known as well.
+\citet[Theorem~2]{tanakaskoglundugrinovskii2017} show that over linear
+Gaussian sensors the least information rate at mean squared error \(D\)
+is
+\[
+ \min\Bigl\{\tfrac12\operatorname{tr}(\Sigma P^{-1})-\operatorname{tr}A:\
+ P\succ0,\ \Sigma-AP-PA^\top\succeq0,\ \operatorname{tr}P\le D\Bigr\},
+\]
+written here in the notation of this chapter, and they conjecture that no
+other causal scheme does better. The programme \(\psi_0(D)\) below is
+this programme; \(\psi_\rho\) adds the public channel to the constraint.
+The same expression is the small-step limit of the discrete-time
+programme \citep[equation~(27)]{tanakakimparrilomitter2017}: for
+\(F_h=e^{-Ah}\) and \(Q_h=\int_0^he^{-Au}\Sigma e^{-A^\top u}du\),
+\[
+ \lim_{h\downarrow0}\frac{\log\det(F_hPF_h^\top+Q_h)-\log\det P}{2h}
+ =\tfrac12\operatorname{tr}(\Sigma P^{-1})-\operatorname{tr}A .
+\]
+
+What is specific to this chapter is economic. The rate is not an
+exogenous capacity: under (B1) and (B2) the informative power of orders
+is at most proportional to the current public error, so the ceiling on the rate falls as prices
+become accurate and the bound closes at the root of a quadratic. The
+informed flow may be any adapted strategy satisfying (B1) and (B2).
+Rational inattention takes a limit on the information flow to a decision
+maker as given \citep{sims2003}; here the rate at which the public learns
+from orders is not given: under (B1) and (B2) it is at most proportional to the
+current public error.
+
 \paragraph{Remark (filtering identity).}
 The information balance follows the Gaussian channel results of \citet{duncan1970} and \citet{kadotazakaiziv1971}, and the filtering identities
 of \citet{mayerwolfzakai1984}, \citet[equations~(20) and~(36)]{mitternewton2005} and \citet{goughamini2017}. The score pairing used below is a conditional
@@ -101,7 +160,7 @@ Lower bounds for nonlinear filtering built on it
 require a differentiable state-dependent drift; the entropy balance here
 does not, so the informed flow may be any adapted strategy. For a scalar
 Ornstein--Uhlenbeck state the long-run relation holds without the
-filter-regularity assumption, for every order rate that is a causal
+filter-regularity assumption, for every order rate with a finite mean square that is a causal
 functional of the state, of private signals and of the public record
 (Theorem~\ref{ca:thm:ent}). The trace constant comes
 from the score pairing. It cannot be raised to
@@ -182,7 +241,25 @@ The noise term holds without participation. For stationary joint laws
 the left side is \(\bar V=\mathbb E|\delta_t|^2\) and the cost term is
 \(2\mathbb E[C_t/T_t^I]\). For bundled participation on each horizon
 and a sure cap \(\bar T>0\), the cost term may instead be
-\(2\liminf_H\langle C\rangle_H/\bar T\).
+\(2\liminf_H\langle C\rangle_H/\bar T\). For linear Gaussian news, with \(-A\)
+stable and \(\Sigma\succ0\), the noise term holds without the regularity
+assumption, in any dimension, under causal feedback in the sense of
+Assumption~\ref{ca:ass:two} and under (B1)--(B2)
+(Theorem~\ref{cc:thm:lawtwo}); for a scalar fundamental see also
+Theorem~\ref{ca:thm:ent} and Corollary~\ref{lb:cor:ent}. These are statements
+about long-run averages; they do not give the pathwise balance.
+
+\paragraph{Remark (in words).}
+The value keeps moving, and the public learns about it from two sources
+of bounded precision, the public signal and the order flow. Under (B1)
+and (B2) the orders tell less as the error falls, because informed traders respond
+to the error. The long-run error therefore cannot fall below the level
+\(w\) at which learning just keeps pace with the news. This holds even
+if information is free. The other term is Law~I, averaged over time.
+The theorem gives the larger of the two bounds, not their sum. It does
+not say that a market reaches the bound, and it does not derive the
+response bound from the interest of the traders: \(\bar Q\) is
+given.
 
 \paragraph{Proof.}
 Apply Theorem M at each date, divide by the public tolerance and take
@@ -240,7 +317,7 @@ In particular \(TV_1/2<\sigma\sigma_z/2\), an upper limit on the
 flow cost financeable at this variance.
 
 \paragraph{Proposition (stock clearing).}
-Replace flow by observation of \(S_t=T\mu_t-z_t\) with
+Keep \(d=1\), \(A=\nu>0\) and \(\Sigma=\sigma^2\). Replace flow by observation of \(S_t=T\mu_t-z_t\) with
 \(dz_t=-\theta z_t\,dt+\sigma_z\,dB_t^z\), \(\theta>0\), and jointly
 Gaussian initial states. Put \(D_*=T^2\sigma^2+\sigma_z^2\).
 The stationary variance is \(w(\kappa_*,a_*,s_*^2)\), where
@@ -322,6 +399,12 @@ At fixed \(p,\Lambda_p,a,\rho,s\), as \(c/\sigma_z\to\infty\),
 \[
  v_p\sim\left(\frac{s\sigma_z}{c\sqrt{\Lambda_p}}\right)^{1/(p+1)} .
 \]
+
+\paragraph{Remark (in words).}
+If trading capacity rises with the error like a power, capacity leaves as the price improves. The noise floor then shrinks more
+slowly with capacity, at a rate fixed by the power, provided one moment ratio of the error stays bounded. The moment ratio is assumed
+and not derived, and the theorem does not say why capacity should follow such a law.
+
 \paragraph{Proof.}
 On \(H_k\) the flow bound gives
 \(J_{H_k}\le(c^2/\sigma_z^2)(\Lambda_p+o(1))V_{H_k}^{2p+1}\).

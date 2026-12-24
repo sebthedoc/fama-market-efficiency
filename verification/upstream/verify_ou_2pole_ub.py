@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Wave 53: Strict outward-rounded mpmath.iv (dps = 80) certification of the
+Strict outward-rounded mpmath.iv (dps = 80) certification of the
 2-pole filtered-mu Q-invisible upper bound for Witness 5
   (C = 0.05, I = [0.18, 0.22], tau = 0.10, a = 0.3, Sigma = 1, k = 0.05, f = 0.20).
 
@@ -23,12 +23,16 @@ Certification pipeline (zero floating-point handwaving):
   5. Strict outward-rounded enclosure of M(2-pole, v=0.22) via simultaneous diagonalization
      of the 2D Gaussian covariances and an endpoint-safe monotone Riemann sum (N_panels=50,000,
      plus comparison against N_panels=200,000 check if requested).
-  6. Compare certified strict ceil(UB) against Wave 39/45 (0.0113903941123224),
-     Wave 51 1D u* (0.0109932730257588), and Wave 42 LB floor (0.0048386700609468).
+  6. Compare certified strict ceil(UB) against the pure x^w bound (0.0113903941123224),
+     the 1D u* bound (0.0109932730257588), and the LB floor (0.0048386700609468).
 """
 import math
 import time
 import mpmath as mp
+
+# The checks below are assert statements: refuse to run when Python strips them (python -O).
+if not __debug__:
+    raise SystemExit("this program checks by assert; run it without -O")
 
 # High working precision for point approximations; strict outward rounding at dps = 80
 mp.mp.dps = 120
@@ -44,7 +48,7 @@ C_STR = "0.05"
 V_LO_STR = "0.18"
 V_HI_STR = "0.22"
 
-# Exact Wave 51 2-pole filtered-mu parameters (also optimal to 15 digits)
+# Exact 2-pole filtered-mu parameters (also optimal to 15 digits)
 B_2P_STR = "2.085892"
 C2_2P_STR = "-0.016146"
 GAMMA_2P_STR = "0.284547"
@@ -102,6 +106,27 @@ def J_mp(u, T):
     return SIG_MP * mp.sqrt(au) - (SIG_SQ_MP * au) / (2 * T * u) - K_MP * T
 
 
+def certify_w5_roots(v0, T, w):
+    """Interval proof that the roots lie in the boxes iv_wrap(.) used below.
+
+    Both functions are strictly monotone on the brackets (J(., T_max) - f increasing on
+    [0.15, 0.17], J' decreasing), so a sign change encloses the root.
+    """
+    iv = mp.iv
+    a, k, f = iv.mpf(A_STR), iv.mpf(K_STR), iv.mpf(F_STR)
+    lu = lambda u: iv.sqrt(1 - 2 * a * u)
+    fee = lambda u: lu(u) * (1 - iv.sqrt(2 * k / u)) - f
+    e = mp.mpf("1e-78")
+    assert iv_hi(fee(iv.mpf(v0 - e))) < 0 < iv_lo(fee(iv.mpf(v0 + e))), "v0 not enclosed"
+    box = iv.mpf([v0 - e, v0 + e])
+    T_box = lu(box) / iv.sqrt(2 * k * box)
+    T_iv = iv_wrap(T)
+    assert iv_lo(T_iv) < iv_lo(T_box) and iv_hi(T_box) < iv_hi(T_iv), "T not enclosed"
+    dJ = lambda u: -a / lu(u) + 1 / (2 * T_box * u * u)
+    ew = mp.mpf("1e-75")
+    assert iv_lo(dJ(iv.mpf(w - ew))) > 0 > iv_hi(dJ(iv.mpf(w + ew))), "w not enclosed"
+
+
 def solve_w5_mp():
     def fee_res(v):
         au = A_mp(v)
@@ -117,6 +142,7 @@ def solve_w5_mp():
         return (SIG_MP * dA) / (2 * mp.sqrt(au)) - (SIG_SQ_MP / (2 * T)) * (dA * u - au) / (u ** 2)
 
     w = mp.findroot(J_prime, (mp.mpf("0.42"), mp.mpf("0.45")), solver="anderson")
+    certify_w5_roots(v0, T, w)
     return v0, T, w
 
 
@@ -503,7 +529,7 @@ def quad_crosscheck_2pole(p_pt, b_str, c2_str, gamma_str, v_str):
 def main():
     t0 = time.time()
     print("=" * 86)
-    print("WAVE 53: STRICT OUTWARD-ROUNDED mpmath.iv CERTIFICATION OF 2-POLE FILTERED-MU UB")
+    print("STRICT OUTWARD-ROUNDED mpmath.iv CERTIFICATION OF 2-POLE FILTERED-MU UB")
     print("Witness 5: C = 0.05, I = [0.18, 0.22], tau = 0.10, a = 0.3, Sigma = 1, k = 0.05")
     print("Working precision: mpmath.mp.dps = 120 | Outward-rounded interval: mpmath.iv.dps = 80")
     print("=" * 86)
@@ -522,7 +548,7 @@ def main():
     print(f"J(w)    = {mp.nstr(Jw, 22)}")
 
     # ------------------------------------------------------------------
-    # 1. Krawczyk-certified CARE solution for Wave 51 2-pole parameters
+    # 1. Krawczyk-certified CARE solution for the 2-pole parameters
     # ------------------------------------------------------------------
     print("\n--- 1. Krawczyk-Certified 2x2 CARE Solution (mpmath.iv, dps=80) ---")
     print(f"Parameters: b = {B_2P_STR}, c2 = {C2_2P_STR}, gamma = {GAMMA_2P_STR}")
@@ -577,9 +603,9 @@ def main():
         print(f"  M(2p, 0.22)       = [{mp.nstr(iv_lo(M_2p), 18)}, {mp.nstr(iv_hi(M_2p), 18)}]  (width={mp.nstr(wM, 5)})")
         print(f"  0.05 * M(2p,0.22) = [{mp.nstr(iv_lo(C_iv*M_2p), 18)}, {mp.nstr(iv_hi(C_iv*M_2p), 18)}]")
         print(f"  UB(2p, 0.22)      = [{mp.nstr(iv_lo(UB_2p), 18)}, {mp.nstr(iv_hi(UB_2p), 18)}]")
-        print(f"  STRICT CEIL (16d) = {ceil16_s}   (vs W51 1D u*: {mp.nstr(UB_W51_CEIL, 16)}, diff = {mp.nstr(ceil16 - UB_W51_CEIL, 8)})")
+        print(f"  STRICT CEIL (16d) = {ceil16_s}   (vs 1D u*: {mp.nstr(UB_W51_CEIL, 16)}, diff = {mp.nstr(ceil16 - UB_W51_CEIL, 8)})")
         print(f"  STRICT CEIL (12d) = {ceil12_s}")
-        assert iv_hi(UB_2p) < UB_W51_CEIL, f"2-pole UB {iv_hi(UB_2p)} not strictly below W51 {UB_W51_CEIL}!"
+        assert iv_hi(UB_2p) < UB_W51_CEIL, f"2-pole UB {iv_hi(UB_2p)} not strictly below the 1D u* bound {UB_W51_CEIL}!"
         final_UB_2p = UB_2p
         final_ceil16_s, final_ceil16 = ceil16_s, ceil16
 
@@ -592,16 +618,16 @@ def main():
     assert iv_lo(UB_18) > iv_hi(final_UB_2p)
 
     # ------------------------------------------------------------------
-    # 4. Baseline check: reproduce Wave 51 1D u* with same tightened Riemann sum
+    # 4. Baseline check: reproduce the 1D u* bound with same tightened Riemann sum
     # ------------------------------------------------------------------
-    print("\n--- 4. Baseline Cross-Check: Wave 51 1D u* = 0.415721 (50,000 panels) ---")
+    print("\n--- 4. Baseline Cross-Check: 1D u* = 0.415721 (50,000 panels) ---")
     u_star_iv = mp.iv.mpf(U_STAR_W51_STR)
     sf_w51 = Jw_iv - J_iv(u_star_iv, T_iv)
     M_w51, _, _ = exact_M_1d_iv(u_star_iv, mp.iv.mpf(V_HI_STR), mp.iv.mpf(TAU_STR), N_panels=50000)
     UB_w51_chk = sf_w51 + C_iv * M_w51
     w51_s, _ = strict_ceil(UB_w51_chk, 16)
     print(f"  UB(1D u*, 0.22)   = [{mp.nstr(iv_lo(UB_w51_chk), 18)}, {mp.nstr(iv_hi(UB_w51_chk), 18)}]")
-    print(f"  STRICT CEIL (16d) = {w51_s}   (Wave 51 report: {mp.nstr(UB_W51_CEIL, 16)})")
+    print(f"  STRICT CEIL (16d) = {w51_s}   (reference value: {mp.nstr(UB_W51_CEIL, 16)})")
 
     # ------------------------------------------------------------------
     # 5. Summary table & updated Witness 5 bracket
@@ -614,12 +640,12 @@ def main():
     ratio_w53 = final_ceil16 / LB_W42_FLOOR
     width_w51 = UB_W51_CEIL - LB_W42_FLOOR
     width_w53 = final_ceil16 - LB_W42_FLOOR
-    print(f"Wave 39/45 (pure x^w):  UB <= {mp.nstr(UB_W39_CEIL, 16)}  (ratio = {mp.nstr(ratio_w39, 8)}x)")
-    print(f"Wave 51    (1D x^u*):   UB <= {mp.nstr(UB_W51_CEIL, 16)}  (ratio = {mp.nstr(ratio_w51, 8)}x)")
-    print(f"Wave 53    (2-pole OU): UB <= {final_ceil16_s}  (ratio = {mp.nstr(ratio_w53, 8)}x)")
-    print(f"Gain vs Wave 51 (ceil): -{mp.nstr(UB_W51_CEIL - final_ceil16, 10)}  (-{mp.nstr((1 - final_ceil16/UB_W51_CEIL)*100, 6)}%)")
-    print(f"Gain vs Wave 39 (ceil): -{mp.nstr(UB_W39_CEIL - final_ceil16, 10)}  (-{mp.nstr((1 - final_ceil16/UB_W39_CEIL)*100, 6)}%)")
-    print(f"Width (W42/W53):        {mp.nstr(width_w53, 12)}  (vs W51: {mp.nstr(width_w51, 12)})")
+    print(f"Pure x^w:               UB <= {mp.nstr(UB_W39_CEIL, 16)}  (ratio = {mp.nstr(ratio_w39, 8)}x)")
+    print(f"1D x^u*:                UB <= {mp.nstr(UB_W51_CEIL, 16)}  (ratio = {mp.nstr(ratio_w51, 8)}x)")
+    print(f"2-pole OU:              UB <= {final_ceil16_s}  (ratio = {mp.nstr(ratio_w53, 8)}x)")
+    print(f"Gain vs 1D u* (ceil): -{mp.nstr(UB_W51_CEIL - final_ceil16, 10)}  (-{mp.nstr((1 - final_ceil16/UB_W51_CEIL)*100, 6)}%)")
+    print(f"Gain vs x^w (ceil): -{mp.nstr(UB_W39_CEIL - final_ceil16, 10)}  (-{mp.nstr((1 - final_ceil16/UB_W39_CEIL)*100, 6)}%)")
+    print(f"Width (LB to UB):        {mp.nstr(width_w53, 12)}  (vs 1D u*: {mp.nstr(width_w51, 12)})")
     print(f"LB share of UB:         {mp.nstr(LB_W42_FLOOR / final_ceil16 * 100, 7)}%")
     print(f"Elapsed wall time:      {time.time() - t0:.1f}s")
     print("\nALL ASSERTIONS PASSED (exit 0).")

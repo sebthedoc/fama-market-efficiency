@@ -1,0 +1,12 @@
+== reputation game
+   bvp status 0, V(o0)=0.32917, X in [1.6647, 22.9844], min of pi-rV=0.00e+00
+ok   ODE residual: 0.00000 vs 0.00000 (tol 0.0001)
+ok   high type: 0.33051 vs 0.32917 (tol 0.0068)
+ok   passive low type: 0.32905 vs 0.32917 (tol 0.0057)
+   imitating low type 0.16245 (se 0.00154); below V: True
+== convex cost: value against passive value plus price of waiting
+ok   quadratic cost: 0.38388 vs 0.38388 (tol 1e-07)
+== entropy bound for Gaussian tails: x=b B on [0,1], sigma_z=1, exact Gaussian formulas
+   largest ratio entropy / bound = 0.4052 (must be below 1)
+VALUES {'V0': '0.3292', 'XMIN': '1.665', 'XMAX': '22.984', 'JH': '0.3305', 'SEH': '0.0012', 'JL': '0.3290', 'SEL': '0.0009', 'JM': '0.1624', 'SEM': '0.0015', 'LQV': '0.383884', 'LQR': '0.383884'}
+failures: 0

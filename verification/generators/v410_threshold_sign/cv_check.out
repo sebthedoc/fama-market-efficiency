@@ -1,0 +1,59 @@
+ok    u=0.9 scale identities
+ok      pointwise inequality
+ok      outside slack >= a rho^2
+ok      charge slack
+ok      psi' bounds beta=0.5
+ok      psi' bounds beta=0.2
+ok      psi' bounds beta=0.01
+     barrier value 0.861862; bounds 0.135000 .. 2.241000
+ok      barrier value above the lower bound
+ok      linear rule: 1-m = aY
+ok      linear rule: loss bounds
+ok    u=0.5 scale identities
+ok      pointwise inequality
+ok      outside slack >= a rho^2
+ok      charge slack
+ok      psi' bounds beta=0.5
+ok      psi' bounds beta=0.2
+ok      psi' bounds beta=0.01
+     barrier value 0.597864; bounds 0.375000 .. 1.025000
+ok      barrier value above the lower bound
+ok      linear rule: 1-m = aY
+ok      linear rule: loss bounds
+ok    u=0.25 scale identities
+ok      pointwise inequality
+ok      outside slack >= a rho^2
+ok      charge slack
+ok      psi' bounds beta=0.5
+ok      psi' bounds beta=0.2
+ok      psi' bounds beta=0.01
+     barrier value 0.337136; bounds 0.281250 .. 0.443750
+ok      barrier value above the lower bound
+ok      linear rule: 1-m = aY
+ok      linear rule: loss bounds
+ok    u=0.1 scale identities
+ok      pointwise inequality
+ok      outside slack >= a rho^2
+ok      charge slack
+ok      psi' bounds beta=0.5
+ok      psi' bounds beta=0.2
+ok      psi' bounds beta=0.01
+     barrier value 0.143974; bounds 0.135000 .. 0.161000
+ok      barrier value above the lower bound
+ok      linear rule: 1-m = aY
+ok      linear rule: loss bounds
+ok    u=0.01 scale identities
+ok      pointwise inequality
+ok      outside slack >= a rho^2
+ok      charge slack
+ok      psi' bounds beta=0.5
+ok      psi' bounds beta=0.2
+ok      psi' bounds beta=0.01
+     barrier value 0.014940; bounds 0.014850 .. 0.015110
+ok      barrier value above the lower bound
+ok      linear rule: 1-m = aY
+ok      linear rule: loss bounds
+ok    factorisation
+ok    root z+=2.347296, unit constant 2.0506
+ok    final constants
+ALL OK

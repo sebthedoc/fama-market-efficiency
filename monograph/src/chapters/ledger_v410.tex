@@ -1,0 +1,217 @@
+\begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
+\caption{Edition v41.0: round trips, uniqueness, the noise floor, news that jumps and prices against quantities. Each section had one independent automated second read; computer-assisted parts are marked C. Targeted literature search only; no independent human review.}\label{front:tab:ledgerM}\\
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endfirsthead
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\FrontCell Round trips and existence, every number of insiders (Section~\ref{np:sec}) &
+\FrontCell Batch transition system, $q<1$. A solution exists at every $\tau>0$ (Proposition~\ref{np:prop:exist}). For $N=1$, $\kappa_t<\frac14$ on every solution, and at given $\tau$ and $\gamma_1>0$ there is exactly one solution (Theorems~\ref{np:thm:N1}, \ref{np:thm:U1}). For every $N\ge1$, in the cases of Corollary~\ref{np:cor:exist}, a symmetric linear Markov equilibrium with trade exists if and only if $\bar\gamma^0>2k$. &
+\FrontCell A &
+\FrontCell Equilibria outside the symmetric linear Markov class. The choice of report quality with free entry is open. \tabularnewline
+\addlinespace
+\FrontCell Uniqueness of the transition path (Sections~\ref{uq:sec}, \ref{uq:sec:rent} and~\ref{uq:sec:ext}) &
+\FrontCell All $N\ge1$, $a\ge0$, $\iota\ge0$, $0<q<1$, $\gamma_1>0$: exactly one transition solution at every $\tau$, and with the capacity condition exactly one at every rent $k<\frac12\bar\gamma^0$, none above (Theorems~\ref{uq:thm:U1}, \ref{uq:thm:rent}, Corollary~\ref{uq:cor:all}). This gives one symmetric linear Markov equilibrium at every such rent. &
+\FrontCell C for $N=2,3$ at given $\tau$ and $N\ge2$ at given rent; else A &
+\FrontCell Uniqueness among asymmetric, nonlinear or non-Markov equilibria. \tabularnewline
+\addlinespace
+\FrontCell Failure of the gap certificate (Section~\ref{gc:sec}) &
+\FrontCell At the primitives of Numerical result~\ref{mru:num:G1} the one-insider solution exists, is unique, is an equilibrium, and violates (G1) for every $g_0\ge798$ (Theorem~\ref{gc:thm:main}). &
+\FrontCell C &
+\FrontCell One set of primitives. The remaining figures of the numerical result stay floating point. \tabularnewline
+\addlinespace
+\FrontCell Causal converse and Law II for several assets (Section~\ref{cc:sec}) &
+\FrontCell Linear diffusion source, $(A,B)$ controllable: no causal reproduction needs less information than a linear Gaussian sensor (Theorem~\ref{cc:thm:region}, Corollary~\ref{cc:cor:conj}). Under Assumption~\ref{ca:ass:two}, (B1) and (B2) the long-run error is at least the root $w_*$, and $w_*$ is attained (Theorem~\ref{cc:thm:lawtwo}). &
+\FrontCell A &
+\FrontCell The reduction to Gaussian reproductions on a finite interval is Gorbunov and Pinsker's. Scalar price-taking demand need not attain the floor. \tabularnewline
+\addlinespace
+\FrontCell Law II for news that jumps (Section~\ref{ej:sec}) &
+\FrontCell Two-state news: least long-run effort $2a\sigma_z^2F(1-V)$ with $F(u)=\sqrt u\,\mathrm{artanh}\sqrt u$, for every $V\in(0,1)$; a positive floor $w_{\rm J}$ under (B1), (B2) (Theorem~\ref{ej:thm:two}, Corollary~\ref{ej:cor:lawtwo}). Finite chains: a convex lower bound (Theorem~\ref{ej:thm:chain}). &
+\FrontCell A &
+\FrontCell The rate function is a limit of a known formula. The floor is another and a lower one than for Gaussian news; no stationary strategy attains the least effort. \tabularnewline
+\addlinespace
+\FrontCell Prices against quantities (Section~\ref{pq:sec}) &
+\FrontCell Capacity on demand, rent $K$ with $K(0)=0$ and ceiling $\bar T>0$: the error of solvent active profiles is bounded away from zero if and only if $\bar T<\infty$, and then $2a\sigma_z^2V+4\bar T^2V^2\ge\sigma_z^2\Sigma$ (Theorems~\ref{pq:thm:ceiling}, \ref{pq:thm:zero}). &
+\FrontCell A &
+\FrontCell Profiles, not equilibria. Committed capacity and $K(0)>0$ are not covered. \tabularnewline
+\addlinespace
+\FrontCell Caps against charges (Section~\ref{tp:sec}) &
+\FrontCell Equal volume: a ceiling implies a floor on $V$, a charge does not (Proposition~\ref{tp:prop:volume}). Two models with constant impact: the charge leaves the smaller spread of errors (Propositions~\ref{tp:prop:static}, \ref{tp:prop:changes}). &
+\FrontCell A &
+\FrontCell Constant impact is assumed. No test against data. With traders outside the cap the order can reverse. \tabularnewline
+\addlinespace
+\end{longtable}
+\endgroup
+
+\begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
+\caption{Edition v41.0: the capacity game. Each section had one independent automated second read; computer-assisted parts are marked C. Targeted literature search only; no independent human review.}\label{front:tab:ledgerN}\\
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endfirsthead
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\FrontCell Waiting, evasion and ceilings (Sections~\ref{ce:sec}, \ref{cg:sec}) &
+\FrontCell A best reply stays one after any wait (Theorems~\ref{ce:thm:wait}, \ref{cg:thm:wait}). With a Gaussian fundamental no equilibrium of the finite-horizon game has a bounded rate or uniform Gaussian tails, for any coarsened record (Corollary~\ref{ce:cor:lg}, Theorem~\ref{cg:thm:market}). Under a ceiling the whole payoff is earned where it binds (Theorem~\ref{cg:thm:ceil}). &
+\FrontCell A &
+\FrontCell Only well-behaved equilibria are excluded. Theorem~\ref{cg:thm:avg} is conditional and excludes nothing that is known. \tabularnewline
+\addlinespace
+\FrontCell Centred problem and an explicit equilibrium (Section~\ref{ce:sec}) &
+\FrontCell With a ceiling the centred value is attained and is the minimax payoff (Theorem~\ref{ce:thm:mm}). Static fundamental: every centred flow-Markov equilibrium in closed form; with trade they exist for exceptional two-ended laws only (Theorem~\ref{ce:thm:class}). &
+\FrontCell A &
+\FrontCell Not the stationary game. In order rates on a finite horizon there is no equilibrium with trade of this class for a Gaussian value, and none for a Brownian fundamental; for orders without a rate see Theorem~\ref{fe:thm:eq}. \tabularnewline
+\addlinespace
+\FrontCell Discrete-time capacity game (Section~\ref{dg:sec:game}) &
+\FrontCell Equilibrium exists in one period for every finite-variance value and, with public signals, for every finite number of periods and with discounting (Theorems~\ref{dg:thm:one}, \ref{dg:thm:N}, \ref{dg:thm:inf}). Bounded fundamental: the surplus limit is at least the centred value (Theorem~\ref{dg:thm:liminf}). &
+\FrontCell A &
+\FrontCell Public signals are part of the game for two or more periods. The Gaussian limit bound (Proposition~\ref{dg:prop:gauss}) is conditional. \tabularnewline
+\addlinespace
+\FrontCell Two-state equilibrium (Sections~\ref{dg:sec} and~\ref{dq:sec}) &
+\FrontCell Two-state fundamental, $0<2k<V_0$: an equilibrium exists without any ceiling (Theorems~\ref{dg:thm:ver}, \ref{dq:thm:exist}), and along the constructed solutions the error tends to $0.38552\,V_0$ as $k\to0$ (Theorem~\ref{dq:thm:limit}). &
+\FrontCell A &
+\FrontCell Uniqueness, $k=0$ and the Gaussian game. \tabularnewline
+\addlinespace
+\FrontCell Certified two-state values (Section~\ref{fb4:sec}) &
+\FrontCell Enclosures of surplus, boundary and error at two rents, and local uniqueness (Theorem~\ref{fb4:thm:main}, Proposition~\ref{fb4:prop:unique}). &
+\FrontCell C &
+\FrontCell Local uniqueness only, at two rents. \tabularnewline
+\addlinespace
+\FrontCell Finite chains (Section~\ref{ns:sec}) &
+\FrontCell Every finite chain: positive surplus forces positive error (Theorem~\ref{ns:thm:floor}). Binomial chains: both iterated limits of the error are zero (Theorem~\ref{ns:thm:many}). No Gaussian equilibrium in a regular class with nonnegative impact is centred with constant error shape (Theorem~\ref{ns:thm:shape}). &
+\FrontCell A &
+\FrontCell Existence for three or more states. The equilibrium statements are conditional on it. \tabularnewline
+\addlinespace
+\FrontCell Profit and error (Sections~\ref{ve:sec} and~\ref{vc:sec}) &
+\FrontCell $4ak\le\Sigma$, every privately adapted profile: $\Pi\le C(c_0/k)V\ln(\mathrm e+k/V)$, and the order $F/\ln(1/F)$ is exact (Theorems~\ref{ve:thm:sub}, \ref{vc:thm:rate}, Corollary~\ref{vc:cor:sharp}). Every equilibrium of the capacity game has error bounded below, uniformly in a ceiling $M\ge M_0$ (Corollary~\ref{vc:cor:stat}, Theorem~\ref{vc:thm:ceiling}). &
+\FrontCell A; C for the explicit constants &
+\FrontCell Existence of the equilibria spoken of. The explicit floors are far below what known profiles reach. \tabularnewline
+\addlinespace
+\FrontCell Floor for dependent orders (Section~\ref{cf:sec}) &
+\FrontCell Surprise orders that lean with the error: $V\ge0.078\,k(\Pi/c_0)^2$ (Theorem~\ref{cf:thm:dep}, Corollary~\ref{cf:cor:mono}); with a measured violation, Theorem~\ref{cf:thm:all}. &
+\FrontCell A &
+\FrontCell Sharpness. \tabularnewline
+\addlinespace
+\FrontCell Existence under a ceiling (Section~\ref{ge:sec}) &
+\FrontCell With $|x|\le M$: equilibrium for coarse records (Theorems~\ref{ge:thm:part}, \ref{ge:thm:rec}); for the full record an $\varepsilon$-equilibrium for every $\varepsilon>0$ (Theorem~\ref{ge:thm:fulleps}). With a split record an equilibrium exists in a general class of games with one informed player, and it gives such $\varepsilon$-equilibria (Theorems~\ref{sg:thm:exist}, \ref{sg:thm:back}). &
+\FrontCell A &
+\FrontCell Exact equilibrium with the full record is open. \tabularnewline
+\addlinespace
+\FrontCell Linear prices under a proportional charge (Section~\ref{ef:sec}) &
+\FrontCell $a>0$, $\varkappa>0$, orders with a rate: no equilibrium of the game from time zero has a linear price with constant impact, and with initial public information no stationary profile with such a price and $\lambda>0$ is an equilibrium (Corollary~\ref{ef:cor:linear}). &
+\FrontCell A &
+\FrontCell Orders without a rate, and $a=0$: see Theorem~\ref{fe:thm:eq}. \tabularnewline
+\addlinespace
+\FrontCell Guaranteed value (Section~\ref{sr:sec}) &
+\FrontCell Against every price rule the trader can earn the centred value up to any $\eta>0$, with or without a ceiling (Proposition~\ref{sr:prop}, Theorem~\ref{sr:thm}); an explicit strategy earns the smaller amount $F_c(2k/\pi)$ up to any loss (Theorem~\ref{sr:thm:explicit}). The integrability clause of Theorem~\ref{ef:thm:centred} is not needed for equilibria. &
+\FrontCell A &
+\FrontCell Existence of an equilibrium. \tabularnewline
+\addlinespace
+\FrontCell Threshold sign (Section~\ref{ts:sec}) &
+\FrontCell The sign depends on $\lambda=ak/\Sigma$ only (Proposition~\ref{ts:prop:scale}); negative for small $\lambda$ at bounded stiffness, positive on $[0.735,0.75)$ (Theorems~\ref{ts:thm:small}, \ref{ts:thm:large}). &
+\FrontCell A; C near $\lambda=\frac34$ &
+\FrontCell The sign at the benchmark rows is numerical; uniqueness of the zero is open. \tabularnewline
+\addlinespace
+\FrontCell Cube-root law (Section~\ref{cr:sec}) &
+\FrontCell $a>0$, $\mu_0\sim N(0,V_0)$, $k\le V_0/15$: every equilibrium has $1.7\cdot10^{-4}(kV_0^2)^{1/3}\le\liminf V_H\le\limsup V_H\le3.26\,(kV_0^2)^{1/3}$ (Theorem~\ref{cr:thm:cube}). &
+\FrontCell A; C for the constants &
+\FrontCell Only the exponent is settled. No equilibrium is known to exist. \tabularnewline
+\addlinespace
+\FrontCell News that jumps (Sections~\ref{jl:sec}, \ref{je:sec}) &
+\FrontCell One informed trader, $a\ge0$, $\mu_0$ square integrable, news a square integrable L\'evy martingale with jumps, a Gaussian part allowed, prices that are functionals of the flow. There are $k_0,\underline V>0$, which depend on $a$ and the law of the news, such that $\liminf V_H\ge\underline V$ in every equilibrium with $k\le k_0$, and in every profile with nearly the best centred surplus (Theorem~\ref{jl:thm:main}). For $a>0$ also a bound from above (Proposition~\ref{jl:prop:cap}). Under a ceiling, for $a>0$ and news with a continuous part or infinitely many jumps, and an initial law with a bounded density with respect to the stationary law, $\varepsilon$-equilibria for every $\varepsilon>0$, over a finite horizon or with discounting (then with an exponential moment of the jumps), and for small charges, long views and high ceilings a floor for all sufficiently accurate ones that does not depend on charge or ceiling (Theorem~\ref{je:thm:main}). &
+\FrontCell A; table and simulation floating point &
+\FrontCell Exact equilibria for this news are open. So are approximate ones without a ceiling or for long-run averages. The floor is not sharp and tends to zero as the jumps shrink. For continuous news with varying volatility see Theorem~\ref{jo:thm:vol}. \tabularnewline
+\addlinespace
+\FrontCell Leading-order constant (Sections~\ref{cu:sec}, \ref{cv:sec}, \ref{ck:sec}) &
+\FrontCell As $u=(2k/(3V_0))^{1/3}\to0$: $\mathfrak F_{\rm cen}=c_0(1-\frac32u+O(u^2))$; every equilibrium has error between $0.120$ and $2.348$ times $(2kV_0^2/3)^{1/3}$, a centred one has constant $1$ (Theorems~\ref{cv:thm:value}, \ref{ck:thm:eq}). &
+\FrontCell A &
+\FrontCell Asymptotic only. The constant for profiles that are not centred; existence of an equilibrium. \tabularnewline
+\addlinespace
+\FrontCell Approximate equilibrium (Section~\ref{dx:sec}) &
+\FrontCell For small rent a centred profile with exact Bayesian price is an $\epsilon$-equilibrium, $\epsilon=O(c_0u^{3/2}\log(1/u))$, with error $(1+o(1))(2kV_0^2/3)^{1/3}$ (Theorem~\ref{dx:thm:main}). &
+\FrontCell A &
+\FrontCell An exact equilibrium is open. No explicit constants. \tabularnewline
+\addlinespace
+\FrontCell The watched agent (Section~\ref{ob:sec:watched}) &
+\FrontCell Gain per block bounded by the watchers' error under (O1), (O2) (Theorem~\ref{ob:thm:gen}). &
+\FrontCell A &
+\FrontCell Nothing outside the stated assumptions. \tabularnewline
+\addlinespace
+\FrontCell Edge layer (Section~\ref{dz:sec}) &
+\FrontCell Limit problem $u\to0$: no stationary solution with finite rates; the only one trades at the edges of a uniform belief (Theorem~\ref{dz:thm:none}). Centred equilibria at small $u$, if any, trade mostly near the edges (Theorem~\ref{dz:thm:near}). &
+\FrontCell A &
+\FrontCell Thinning zones are not covered; convergence to the limit problem and existence are not proved. \tabularnewline
+\addlinespace
+\FrontCell Orders of finite variation (Section~\ref{fv:sec}) &
+\FrontCell A singular order can be hidden completely (Theorem~\ref{fv:thm:hide}); the variance identity survives (Theorem~\ref{fv:thm:learn}); the centred problem on a finite horizon has a solution (Theorem~\ref{fv:thm:exist}). &
+\FrontCell A &
+\FrontCell Not an equilibrium statement. Existence at fixed small rent is open. \tabularnewline
+\addlinespace
+\FrontCell Exact equilibrium (Section~\ref{fe:sec}) &
+\FrontCell Brownian fundamental, proportional charge, announcement or discounting, uniform initial error of the matching half-width: constant impact and reflection at the edges are an equilibrium (Theorem~\ref{fe:thm:eq}); with public resets also for long-run averages (Theorem~\ref{fe:thm:reset}). &
+\FrontCell A &
+\FrontCell No uniqueness. One half-width only. The stationary Gaussian game on demand has no known exact equilibrium. \tabularnewline
+\addlinespace
+\FrontCell Bounds without a rate (Section~\ref{vf:sec}) &
+\FrontCell Continuous orders of finite variation: the profit and error bounds hold with the same constants (Theorems~\ref{vf:thm:main}, \ref{vf:thm:sharp}); they fail if jumps are paid at the price before them (Proposition~\ref{vf:prop:jumps}). &
+\FrontCell A; C for the constants &
+\FrontCell No equilibrium is known to exist in the class. \tabularnewline
+\addlinespace
+\end{longtable}
+\endgroup
+
+\begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
+\caption{Edition v41.0: a common frontier, learning, competition and the formal proofs. Each section had one independent automated second read; computer-assisted parts are marked C. Targeted literature search only; no independent human review.}\label{front:tab:ledgerO}\\
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endfirsthead
+\toprule
+Result & Statement and scope conditions & Evidence & Not claimed; open \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\FrontCell A common frontier (Section~\ref{ol:sec}) &
+\FrontCell Regular profiles: $m^2\le c(V)^2\le GX$; with quadratic cost, capacity $T$ and other bills $D$, an error $V$ with $s<V<V_0$ and $c(V)>0$ can be financed if and only if $D\le c(V)-c(V)^2/(2TG)$, for profiles whose long-run averages converge (Theorems~\ref{ol:thm:chain}, \ref{ol:thm:frontier}). &
+\FrontCell A &
+\FrontCell Law III, entry and capacity on demand do not follow. \tabularnewline
+\addlinespace
+\FrontCell Learning inequalities (Section~\ref{lb:sec}) &
+\FrontCell Orders with a rate of finite mean square: the information gained is at least the mean square of the explained part of the unexpected orders over $2\sigma_z^2$, with equality for the flow alone (Theorem~\ref{lb:thm:main}); with a public signal an exact second term (Theorem~\ref{lb:thm:two}). &
+\FrontCell A &
+\FrontCell Not claimed as new. Does not give the laws. \tabularnewline
+\addlinespace
+\FrontCell Five principles (Section~\ref{ol:sec:princ}) &
+\FrontCell Table of which principles give which law (Theorem~\ref{ol:thm:which}); the lines on Law~III, and on Law~IV `attained', `equilibrium' and `on demand', are for $\rho=0$. Independence (Proposition~\ref{ol:thm:indep}); convex costs (Theorem~\ref{ol:thm:convex}). &
+\FrontCell A &
+\FrontCell No explanation of why the laws hold together. \tabularnewline
+\addlinespace
+\FrontCell Competition weights (Section~\ref{cw:sec}) &
+\FrontCell A weight $\kappa$ on rivals' profits acts like $n/(1+(n-1)\kappa)$ insiders (Theorem~\ref{cw:thm:eff}); for $\kappa\le\frac12$ one insider enters under frequent trade (Corollary~\ref{cw:cor:law}). &
+\FrontCell A &
+\FrontCell Asymmetric equilibria. \tabularnewline
+\addlinespace
+\FrontCell Two new Lean~4 cores (Section~\ref{lean:sec:v410}) &
+\FrontCell \texttt{JacobiNTwoCore} and \texttt{TransitionPathCore}: no profitable round trips for $N\ge2$ with bounded $A$, and existence of transition paths for every $N$ (75,918 lines of Lean in the distribution). &
+\FrontCell L &
+\FrontCell Equilibrium against all orders and capacities and the capacity condition are not formalised. \tabularnewline
+\addlinespace
+\FrontCell Learning without a rate (Section~\ref{ls:sec}) &
+\FrontCell Orders of finite variation: the learning inequality holds for every order (Theorem~\ref{ls:thm:main}), equality can fail completely (Theorem~\ref{ls:thm:free}), the variance half remains (Theorem~\ref{ls:thm:var}). &
+\FrontCell A &
+\FrontCell Not claimed as new. The entropy half does not survive. \tabularnewline
+\addlinespace
+\end{longtable}
+\endgroup

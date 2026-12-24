@@ -1,0 +1,38 @@
+% piece of 14_jump_noise_and_multimark
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\KL}{}\renewcommand{\KL}{\operatorname{KL}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\T}{}\renewcommand{\T}{^{\mathsf T}}
+\section{Two delayed marks: setting}\label{mm:sec:marks}
+
+Let $l:[0,H]\to[0,L]$ be a deterministic gain schedule whose variance $V$
+satisfies $\underline v\le V_t\le v<w$ and $V_0=v_0<v$. Fix a time $t_s\ge
+t_0(v)=\frac1{2a}\log\frac{w-v_0}{w-v}$ at which the deviation ends: under the
+splice $x^s$ of Definition \ref{vt:st:11} the trader uses gain $l_w$ on $[0,t_s]$ and
+$l$ afterwards; under $x^0$ the trader uses $l$ throughout. Two marks are taken
+with \emph{verification delays} $0<D_1<D_2$ after $t_s$,
+\[
+ t_i=t_s+D_i,\qquad g=D_2-D_1,\qquad H=t_2+\varrho\quad(\varrho\ge0),
+\]
+\[
+ Y_i=\mu_{t_i}+\sigma_i\zeta_i,\qquad
+ R=\begin{pmatrix}\sigma_1^2&\rho\sigma_1\sigma_2\\
+ \rho\sigma_1\sigma_2&\sigma_2^2\end{pmatrix},
+\]
+where $(\zeta_1,\zeta_2)$ is standard bivariate normal with correlation
+$\rho\in[-1,1]$, independent of everything else, and $\sigma_1,\sigma_2>0$. The
+audit record is $(Q_{[0,H]},Y_1,Y_2)$, with laws $P_s,P_0$. The case
+$\varrho=0$ makes the late mark terminal.
+
+Let $\tilde l^{\,x}$ and $W^x$ be the gain and filter variance under
+$x\in\{0,s\}$ ($W^0=V$, $W^s=W$ of Lemma \ref{vt:st:12}), let $\tilde m^x$ be the
+corresponding filter, and for $t\ge t_i$ put
+\begin{equation}\label{mm:eq:r}
+ r^x_i(t)=\exp\int_{t_i}^t\Bigl(a-\frac{\Sigma}{W^x_u}\Bigr)du .
+\end{equation}
+
+\endgroup

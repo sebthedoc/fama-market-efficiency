@@ -1,0 +1,44 @@
+== 1. constants (m=1)
+  p=2.2: K=2.52551 zeta=9.1823 a=1.64104 C=0.66548 2/K^2=0.31357
+  p=2.3: K=2.41505 zeta=5.4875 a=1.46442 C=0.76036 2/K^2=0.34291
+  p=2.4: K=2.38310 zeta=3.7818 a=1.38079 C=0.86377 2/K^2=0.35216
+  p=2.5: K=2.38400 zeta=2.8278 a=1.33989 C=0.97602 2/K^2=0.35190
+  p=2.8: K=2.45777 zeta=1.5369 a=1.32754 C=1.36874 2/K^2=0.33109
+  p=3: K=2.52662 zeta=1.1563 a=1.36162 C=1.67989 2/K^2=0.31329
+  p=3.2: K=2.59906 zeta=0.9198 a=1.41218 C=2.03284 2/K^2=0.29607
+  p=3.5: K=2.70771 zeta=0.6990 a=1.50668 C=2.64459 2/K^2=0.27279
+  p=4: K=2.88100 zeta=0.4955 a=1.69332 C=3.89711 2/K^2=0.24096
+ok   p=4 reproduces the sketch constant 2.8811 
+ok   p=3: K<2.53 K=2.526621, 2/K^2=0.31329, 1/(2K^2)=0.07832
+ok   g>=(e-1)+ 
+ok   g''<=C g^(1/3) C=1.67989
+ok   g<=e^2/4 
+ok   g'<=2e/3 
+ok   g'^2<=2g 
+  kappa1=1.12437 kappa2=0.80474; K(w)=2/3+sqrt(5.9966+4.5523 w)
+ok   k1<1.13,k2<0.81 
+ok   6.03+4.56w dominates 
+ok   K(w)^2<=10+8w 
+  benchmark: centred floor at Pi=0.4656: 0.006792; general dependent: 0.001698; at Pi_min=0.02915 general: 6.66e-06
+== 2. projection: brute one-step Bayes against b and theta, non-centred rules
+ok   case 0 errors 2.5e-05 6.4e-06 1.6e-06
+ok   case 1 errors 6.0e-05 1.5e-05 3.7e-06
+ok   case 2 errors 8.3e-05 2.1e-05 5.2e-06
+ok   case 3 errors 1.4e-04 3.5e-05 8.7e-06
+ok   drift bound, 4000 random nondecreasing non-centred rules max excess -1.06e+00
+== 3. where decoys leave the class: price pushed up by E in a rare world of posterior weight w
+  w=0.0001: lambda=+0.1993, min_t E[(x-xhat)1(e>t)|F]=-6.00e-04 -> dependence fails
+  w=0.001: lambda=+0.1928, min_t E[(x-xhat)1(e>t)|F]=-5.99e-03 -> dependence fails
+  w=0.01: lambda=+0.1287, min_t E[(x-xhat)1(e>t)|F]=-5.94e-02 -> dependence fails
+ok   push decoy violates the dependence condition 
+  w=0.1: lambda=-0.4480, min_t E[(x-xhat)1(e>t)|F]=-5.40e-01 -> dependence fails
+== 4. stationary lattice filter (exact discrete Bayes model), long-run identities
+ok   linear, centred V=0.7975 Pi=+0.4659 E xhat^2=0.000 innovations=1.001(1) E[th^2/u]=0.0000 vs 2E[b ln]=-0.0009 <= 2E[b+ ln]=0.008 <= 17.37; Pi bound 5.045
+ok   barrier L=.4 M=20, balanced, h=2e-3 V=0.1749 Pi=+0.3322 E xhat^2=0.000 innovations=1.016(1) E[th^2/u]=0.0038 vs 2E[b ln]=-0.0622 <= 2E[b+ ln]=0.131 <= 17.37; Pi bound 2.362
+ok   same, h=1e-3 V=0.1746 Pi=+0.3303 E xhat^2=0.000 innovations=1.015(1) E[th^2/u]=0.0022 vs 2E[b ln]=-0.0484 <= 2E[b+ ln]=0.100 <= 17.37; Pi bound 2.361
+ok   same, h=5e-4 V=0.1738 Pi=+0.3274 E xhat^2=0.000 innovations=1.004(1) E[th^2/u]=0.0014 vs 2E[b ln]=-0.0167 <= 2E[b+ ln]=0.085 <= 17.37; Pi bound 2.355
+ok   barrier L=1 M=20, balanced V=0.5476 Pi=+0.5598 E xhat^2=0.000 innovations=1.019(1) E[th^2/u]=0.0049 vs 2E[b ln]=-0.0032 <= 2E[b+ ln]=0.116 <= 17.37; Pi bound 4.181
+ok   barrier L=1 M=20, memoryless V=0.5251 Pi=+0.5555 E xhat^2=0.007 innovations=1.012(1) E[th^2/u]=0.0137 vs 2E[b ln]=+0.0187 <= 2E[b+ ln]=0.034 <= 34.75; Pi bound 8.188
+ok   one-sided 8(e-.5)+, not centred V=0.7165 Pi=+0.4230 E xhat^2=0.653 innovations=0.985(1) E[th^2/u]=0.0257 vs 2E[b ln]=+0.0289 <= 2E[b+ ln]=0.035 <= 34.75; Pi bound 9.564
+ok   step 6 sign(e)1(|e|>.8), memoryless V=0.3245 Pi=+0.4908 E xhat^2=0.006 innovations=1.010(1) E[th^2/u]=0.0101 vs 2E[b ln]=+0.0194 <= 2E[b+ ln]=0.085 <= 34.75; Pi bound 6.436
+failures: 0

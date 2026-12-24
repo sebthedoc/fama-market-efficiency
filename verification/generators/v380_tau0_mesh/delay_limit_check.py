@@ -72,3 +72,4 @@ if __name__ == '__main__':
     ok3 = experiment('stiff benchmark barrier rule M = 20, L = 1.15, beta = 20 (delay must be small against M^-2 = 0.0025)',
                      r20, 20.0, dt=5e-5, T=4.0)
     print('ALL PASS' if ok1 and ok2 and ok3 else 'SOME FAIL')
+raise SystemExit(0 if ok1 and ok2 and ok3 else 1)

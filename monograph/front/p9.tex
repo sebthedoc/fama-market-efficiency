@@ -1,0 +1,133 @@
+% Front text of Part 9, Measurement: abstract and introduction. Input after the common sheet and the common opening.
+% The list of imported results is p9_imports.tex.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+
+\section*{Abstract}
+
+Other parts bound pricing errors by costs that no market reports. What can data say about either? In a mean-reverting stationary linear market, where informed traders share one report and rent constant capacity, the law of the price and the signed order flow is fixed by three numbers: noise, mean reversion and price impact. They give the total trading gain of the informed. But every positive error, and every division of it between what the traders do not know and what they have not yet traded on, is consistent with the same law, each with its own rent of capacity. So public prices and order flow alone identify neither the error nor that rent, however long the record. An exact later reading of the value gives the error; a noisy one needs further conditions. The number of informed traders with one measure of their activity gives the rent. With a fact announced at a random date, prices and dates from many like cases give more. Descriptive diagnostics from prediction markets and fund filings test no theorem. A plan for a test is included, but no planned test has been run. Independent human referees have not examined the proofs.
+
+\section*{Introduction}
+
+\subsection*{The problem}
+
+An empirical researcher who opens the other parts finds statements of this form: if trading or research costs this much, the average pricing error is at least that much. Neither side of such a statement is in a database. The error is the distance between the price and a value that nobody quotes. The costs are what informed traders pay to learn and to trade, and they do not publish the bill.
+
+What is in a database is the public record: prices, and with luck the order flow with its signs. This part asks what that record determines. The question comes before any estimator. If two markets with different errors produce the same record in law, no sample size and no method can tell them apart from the record.
+
+A quantity is called \emph{identified} by a set of observations if it is a function of their joint probability law, within the stated class of models. All identification results here are of this kind. They speak of the law and not of a finite sample, and they hold inside the model.
+
+\subsection*{The idea}
+
+Prices that are set by a public that learns from the flow hide the traders in the flow. In the equilibria studied here the public expects no informed order at any moment, so the flow by itself looks like pure noise. What the traders do shows only in how strongly the price responds to it.
+
+This response is one number. It has to stand for how much the value moves, how well the traders know it, how many they are and what they pay. A strong response can mean a value that moves much and a large error, or a value that moves less and a small one. The public record cannot say which.
+
+The same number does say something else. Noise volatility and price impact together give the rate at which the informed earn and the noise traders lose. Whoever pays the bills of the informed, if they pay them from trading, pays them out of this sum. So public data can cap a bill that they cannot itemise.
+
+\subsection*{What public data do not determine}
+
+The market has a value that returns to its mean at a rate $a>0$ and is driven by Brownian news of variance rate $\Sigma$. There are $N\ge1$ informed traders. All of them see the same research report, whose error has variance $s$. Each rents a constant capacity at the rent $k>0$ per unit and trades in proportion to the difference between the estimate that the report gives and the price. The price moves linearly with the flow and is the public's best estimate, and everything starts in its stationary law. The traders are in equilibrium: none gains by another order rate or another capacity while the price rule and the rivals' rules stay fixed.
+
+In this market the joint law of price and signed flow depends on three numbers only, and determines them: the noise volatility $\sz$, the reversion rate $a$ and the price impact $\lambda$ (Proposition~\ref{id:prop:public}). Fix these three. Take any error $V>0$, any part $s$ of it with $0<s<V$, and any number $N$ of traders. Then there is exactly one rent $k>0$, with one variance rate of the news and one precision of the report, for which the market is in such an equilibrium with this error and has exactly the given public law (Theorem~\ref{id:thm:equiv}). So public prices and order flow alone identify none of the error, the variance rate, the quality of the report, the number of traders or the cost of capacity. Imposing equilibrium in trading does not help. As a share of the variance of the value, too, the error can be any number between zero and one.
+
+What the public law does give is $m=\lambda\sz^2$, the expected trading gain of all informed traders per unit of time. If one asks only that trading gains cover all bills, and not that the traders optimise, then within profiles with a common report the fixed charges together are less than $m$, and so is the research bill. Corollary~\ref{id:cor:solv} gives the exact set.
+
+\subsection*{Which further observations do}
+
+Section~\ref{id:sec:add} adds observations one at a time, in the same market.
+
+\emph{A later reading of the value.} Suppose the value itself is observed at some dates, for instance at a settlement, and the reading is not caused by the price. Together with the public law it gives the error $V$ and the variance rate $\Sigma$. If the reading has an independent error of unknown size, the mean square of the reading minus the price gives only an upper bound for $V$; the later course of the price then gives $V$ itself (Proposition~\ref{id:prop:anchorpath}), provided the market does not see the reading. A settlement value that is announced does not serve for this, because the price moves to it at once. Two readings with uncorrelated errors, each independent of the value and the price, give $V$ again (Proposition~\ref{id:prop:anchor}). A reading of the value does not by itself give the rent $k$. Joined to the later prices it comes close: with the number $N$ known at most two values of $k$ remain, and the two markets have the same law of value, price and flow. If the traders know the value itself, so that $s=0$, a reading and the number $N$ do (Corollary~\ref{id:cor:lawfour}).
+
+\emph{The activity of the informed.} Suppose the public law and the number $N$ are known, and one of three totals is measured: the mean square of the total informed order rate, from trades with account tags, or the total capacity rented, or the total rent paid. Each of them gives the part of the error that the traders know and have not yet traded away, and with it the rent $k$ (Theorem~\ref{id:thm:point}(i)). No reading of the value is needed for this. But of the whole error one then knows only that it exceeds this part, unless the traders know the value itself.
+
+\emph{Both.} With the two together the error of the report and its precision follow, and one restriction can be checked: the part of the error that the traders know must be smaller than the whole.
+
+\emph{Research cost and fixed charge.} These need more of the model. If the traders buy the report jointly and choose its quality optimally, with a positive surplus and an optimum in the interior, the cost $\chi$ of research is determined. If in addition entry is free, the fixed charge $f$ is determined up to an interval (Theorem~\ref{id:thm:point}(iii) and~(iv)).
+
+There are four blocks of data here: public record, reading of the value, activity and number of traders. If the reading is used only for the mean square of its distance from the price, then given the public record none of the other three can be dropped if both the rent and the variance rate $\Sigma$ are wanted, except that the number of traders need not be known when the activity measured is the total rent paid and it is at most a third of $m$: it is then one (Proposition~\ref{id:prop:minimal}). If the prices after the reading are used as well, less is needed. Without a measure of activity at most two values of the rent remain, when the number of traders is known. Without that number at most two markets remain, when the activity measured is the capacity or the rent paid; when it is the order rate, the number of traders and the rent of a unit of capacity stay undetermined. That some other kind of observation could replace one of them is not excluded.
+
+\subsection*{When a fact is announced}
+
+In the second market of this part one fact is announced at a random date, and trade takes place in auctions at known intervals until then. The fact is Gaussian, the date is exponential, all $n\ge1$ insiders know the fact, their number is public before trading, and the equilibrium is the affine one. The researcher sees many independent cases with the same variance of the fact, the same noise, the same announcement rate and the same $n$. Here public data give more. Price changes at two auction dates and the announcement dates determine the variance of the fact, the number of insiders and the pricing error. Signed flow adds the noise and the profit of an insider (Theorem~\ref{id:thm:lot}). The formula for the number of insiders must return a positive integer, which is a check on the whole model. The cost $k$ of learning the fact is still known only up to an interval if entry is pure or sequential (Corollary~\ref{id:cor:kbounds}).
+
+The two markets do not contradict each other. In the first the value moves for ever and is never announced. In the second each case ends and the record contains the dates.
+
+\subsection*{Symbols and what is observable}
+
+``Observable'' means determined by the law of the record that is named, under the conditions of the result cited. It does not mean that a data vendor sells it.
+
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}@{}}
+\toprule
+Symbol & Meaning & What determines it\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The stationary market}}\\
+$p$, $Q$ & price; cumulative signed order flow & the public record itself\\
+$\sz$, $\lambda$ & noise volatility; price impact & quadratic variation of price and flow, on any interval\\
+$a$ & rate of return of the value to its mean & a long price record, or many stationary segments\\
+$m=\lambda\sz^2$ & trading gain of all informed traders per unit of time & the public record\\
+$V$ & mean squared pricing error & public record and an exact reading of the value, or two noisy ones with uncorrelated errors, or a noisy one that the market does not see and the later prices; not the public record alone\\
+$\Sigma$, $V_0=\Sigma/(2a)$ & variance rate of the news; variance of the value & the same\\
+$g$, $s$ & the part of $V$ that the traders know; the error of their report, $V=g+s$ & $g$: public record and $X$, or $N$ and $T$ or $K$. $s$: also a reading of the value\\
+$X$, $T$, $K$ & mean square of the informed order rate; total capacity; total rent paid & account-tagged trades or the traders' books\\
+$N$ & number of informed traders & a register or account tags; not the public record\\
+$k$ & rent per unit of capacity & public record, $N$ and one of $X,T,K$\\
+$R$, $\chi$ & precision of the report; cost of a unit of it & as for $s$; for $\chi$ also an optimal joint purchase with a positive surplus\\
+$f$ & fixed charge for each trader & an interval, as for $\chi$ and with free entry\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The market with an announcement}}\\
+$\Delta$, $\nu$ & time between auctions; rate of the announcement & trading rules; announcement dates\\
+$\Sigma_0$, $n$ & variance of the fact; number of insiders & price changes and announcement dates\\
+$\sigma$ & noise volatility & also the signed flow of an auction\\
+$f_n$, $\pi_n$ & error as a share of $\Sigma_0$; profit of one insider & $f_n$: price changes and dates. $\pi_n$: also signed flow\\
+$k$ & cost of learning the fact & an interval, if entry is pure or sequential and public\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Three warnings go with the table. The letter $k$ is a rent per unit of capacity in the first market and a one-time cost in the second. The letter $q$ is the chance $e^{-\nu\Delta}$ of a further auction in the second market, a ratio in the formulas for $k$ in the first, and an observed price in the chapters on data. And neither market has a bid--ask spread, so a quoted spread corresponds to no parameter here.
+
+\subsection*{What the diagnostics are}
+
+Chapter~\ref{ch:empirical} reports measurements from Kalshi, from Polymarket and from the fee disclosures of 205 fund trusts. They describe how far prices were from outcomes where the outcome is known exactly, and how disclosed fees relate to net returns. They test no theorem. Nothing in these data moves a cost, a capacity or the variance of the news from outside, and no parameter of a model is estimated from them. The chapter states its weaknesses next to its numbers, among them that the Kalshi price may postdate the information that settled the contract, and that almost a quarter of the fund rows with a style index are not uniquely linked to it and are paired by filing order. The raw data are not distributed, and most of the numbers cannot be reproduced from the public repository.
+
+A robustness note, Section~\ref{ha:app:ncsr}, takes up the linking of fund rows to style indices. It has the same status: an empirical diagnostic, and no more. On all rows the mean net returns of equity and of bond funds lie below their style indices, significantly at one, five and ten years. In a separate and smaller sample of 110 filings, in which a share class is matched to an index only by a strict rule, none of the six means differs significantly from zero. The strict sample is small and selected, with three to thirteen trusts in a cell, so it does not refute the larger one. The conclusion is limited: the negative means have not been shown to be robust to the way funds are matched to indices, and they should not be relied on before they are recomputed on the uniquely linked rows.
+
+The chapter also states a prediction about position limits and charges that follows from two simple models with constant price impact, proved in Section~\ref{tp:sec}. It is not a consequence of the floors. We found no setting with open data that passed a screening rule fixed in advance, and the prediction is untested.
+
+\subsection*{What is planned and has not been done}
+
+No planned test has been run. Chapter~\ref{ch:prereg} is an analysis plan. It is not locked and contains no empirical result; its power figures come from simulations with assumed parameters.
+
+The plan is about a sign. If a shock makes informed trading less profitable, the last informed trader may leave a market in which trading was only just worth the cost, and the error can then rise there. One arm uses a better public forecast, the other a wider tick. For the tick, only the first of three steps is a theorem: in the market with an announcement, a longer interval between auctions raises the error in a set of markets that is defined before the change (Corollary~\ref{cs:cor:tick}, for observable pure or sequential entry at a common cost and without ties). That a wider tick acts like a longer interval, or like a levy on trading profit, is an assumption (Assumption~\ref{pr:ass:bridge}). That the stocks chosen by spread and trading volume lie in that set is another (Assumption~\ref{pr:ass:proxy}). A rejection would refute the conjunction and not the theorem. The forecast arm is underpowered at the size first planned, and the plan lists what must be settled before either arm can be locked.
+
+\subsection*{Related work}
+
+The identification results stand next to a literature that infers informed trading from public data: the permanent price impact of \citet{hasbrouck1991}, the arrival model of \citet{easleykieferoharapaperman1996} and the structural model of \citet{odderswhiteready2008}. The last two rely on information that comes in episodes. The closest theoretical result is that of \citet{backcrottyli2018}. In their model, with a finite horizon and an information event that may or may not occur, neither returns alone nor order flow alone identifies information asymmetry, but the two together do. Theorem~\ref{id:thm:equiv} is the opposite statement for a stationary market, in which the two together identify no cost.
+
+Studies with better records than the public one show what is missing. \citet{collindufresnefos2015} find, in trades of activist filers, that public measures of price and flow can fail to detect informed trading, and \citet{kacperczykpagnotta2019,kacperczykpagnotta2024} use enforcement records. That observed entry bounds an unobserved cost is the principle of \citet{bresnahanreiss1991}, and recovering a variance from two noisy readings is classical \citep{kotlarski1967}. We claim neither. On the effects of the tick size experiment that the plan would use there is published work, which the plan cites. One study reports better price discovery before earnings announcements under the wider tick \citep{leewatts2021}, the sign opposite to the one the plan predicts for its selected stratum.
+
+We are not aware of an earlier statement of Theorems~\ref{id:thm:lot}, \ref{id:thm:equiv} and~\ref{id:thm:point} or of Proposition~\ref{id:prop:minimal}. Our search was targeted and not exhaustive.
+
+\subsection*{What is not known}
+
+\begin{enumerate}[label=(\roman*)]
+\item How to estimate. There is no estimator here, no rate of convergence and no treatment of sampling error, irregular sampling or microstructure noise.
+\item What the public record determines in other markets: with hidden entry, with nonlinear or history-dependent equilibria, with traders who hold different signals, with news that jumps, or with capacity that varies over time. The case $a=0$ is only touched.
+\item Whether an observation of another kind, such as a measured accuracy of reports, could replace one of the four blocks.
+\item Whether real signed flow and account tags are good enough. If signs are inferred, or informed accounts are picked by their own profits, the formulas need not hold.
+\item Where any actual market lies. No market is placed on the map of Section~\ref{id:sec:map}.
+\item How a tick size enters the auction model. A model with a discrete price grid is open.
+\item Whether funds trail their style indices once only uniquely linked rows are used.
+\item Whether the predictions of Chapters~\ref{ch:empirical} and~\ref{ch:prereg} hold in data.
+\end{enumerate}
+
+\subsection*{How this part is built}
+
+Sections~\ref{id:sec:symbols} to~\ref{id:sec:limits} are the theory. Section~\ref{id:sec:lot} treats the market with an announcement, Section~\ref{id:sec:public} the public record of the stationary market and Section~\ref{id:sec:add} the further observations. Section~\ref{id:sec:laws12} says what the bounds of Laws~I and~II give, which is inequalities only. Section~\ref{id:sec:map} turns the results into a list of data and a procedure, and Section~\ref{id:sec:limits} lists the limits. Then come the diagnostics (Sections~\ref{sec:emp-conventions} to~\ref{sec:emp-repro}), the note on fund benchmarks that belongs to them (Section~\ref{ha:app:ncsr}), and the plan (from Section~\ref{pr:sec:theory} on). A reader with data in hand can start with the table above, Section~\ref{id:sec:map} and Section~\ref{id:sec:limits}.
+
+The proofs of the theory use results of Parts~1 and~3, and the plan uses results of Parts~1 and~2. They are listed with their hypotheses under ``Results used from other parts''. The algebra of the identification results (the inversions, the equivalence and the sharp sets) has been checked in Lean, with the moments of the public record and the stationary payoff entered as definitions (Section~\ref{lean:sec:standalone}, in the record of the complete book). Proposition~\ref{id:prop:anchorpath} on the reading and the later prices has not. No theorem depends on the diagnostics or on the plan.
+\par\endgroup

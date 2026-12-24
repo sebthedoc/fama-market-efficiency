@@ -1,0 +1,211 @@
+% piece of app_complements_a
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb{P}}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal{F}^Q}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\ent}{}\renewcommand{\ent}{\mathsf{h}}
+\section{The variance cost of a funded profit under a capacity ceiling}
+\label{ca:sec:ceil}
+
+Theorem~\ref{dy:thm:frontier} shows that with public committed capacity
+schedules and no bound on capacity the least average variance at a
+funded profit $F\le F_t$ is $F/\ell_t$, attained in the limit by
+capacity bursts. Section~\ref{sec:cap-continuum} and
+Corollary~\ref{fr2:C:det} bound the surplus under a cap $K\le B$ by the
+common tangent $L_B$, and the remark after
+Corollary~\ref{dy:cor:cliff} notes that $L_B$ tends to the ray $\ell_tV$
+as $B\to\infty$. This section gives the rate. For linear rent ($p=1$) the
+excess of the least average variance over $F/\ell_t$ is
+$(1-w)C_0/(\ell_t\sqrt B)$ to leading order when $F=wF_t$, $0<w<1$, with
+an explicit $C_0$ and matching constructions
+(Theorem~\ref{ca:thm:ceiling}), and of order $1/B$ in the boundary layer
+$1-w=O(B^{-1/2})$, with an explicit limit
+(Theorem~\ref{ca:thm:layer}). Switching points at a finite ceiling are
+not determined.
+
+Fix $a\ge0$ and $\Sigma>4ak$, put $A(V)=\Sigma-2aV$ and
+$V_0=\Sigma/(2a)$ ($V_0=\infty$ if $a=0$). A \emph{schedule} with
+ceiling $B>0$ is a measurable triple $(V,s,T)$ on $[0,\infty)$ with $V>0$
+absolutely continuous, $V(0)=V_{\rm in}\in(0,V_0)$, $s\ge0$,
+$0\le T\le B$ and $\dot V=A(V)-s^2$. Its surplus flow is
+\[
+ \pi=\sz s-\frac{\sz^2s^2}{2TV}-kT
+\]
+($\pi=0$ if $s=T=0$, and $\pi=-\infty$ if $s>0=T$). This is the Gaussian
+linear class of Definition~\ref{dy:def:market} with one insider, linear
+rent, deterministic slope $\beta=\sz s/V$ and deterministic capacity
+$T$. Write $\bar V_H$ and $\bar\pi_H$ for time averages over $[0,H]$.
+Let $\Phi(V)=\sz\sqrt{A(V)}\,(1-\sqrt{2k/V})$ on $[2k,V_0)$. It is
+strictly concave (Proposition~\ref{fr2:P:HB}(ii)) and vanishes at $2k$,
+so $\Phi(V)/V$ has a unique maximiser, the point $V_t$ of
+Theorem~\ref{dy:thm:frontier}. As there, $F_t=\Phi(V_t)$ and
+$\ell_t=F_t/V_t=\Phi'(V_t)$. Put
+\[
+ D_2=-V_t^2\,\Phi''(V_t)>0,\qquad C_0=\sz\sqrt{2\ell_t\Sigma}.
+\]
+For $a=0$: $V_t=9k/2$, $F_t=\sz\sqrt\Sigma/3$ and
+$\ell_t=2\sz\sqrt\Sigma/(27k)$. For $w\in(0,1)$ define the excess
+variance
+\[
+ \mathcal E(B,w)=\inf\Bigl\{\liminf_{H\to\infty}\bigl(\bar V_H-wV_t\bigr):
+ \text{schedules with ceiling $B$ and }
+ \liminf_{H\to\infty}\bar\pi_H\ge wF_t\Bigr\}.
+\]
+
+\begin{lemma}[storage inequality]\label{ca:lem:storage}
+Let
+\[
+ \ell(V)=-\frac{\sz^2A(V)}{2B}\Bigl(\frac1V-\frac1{2k}\Bigr),\qquad
+ \Phi^*=\ell\ \text{on }(0,2k),\qquad\Phi^*=\Phi\ \text{on }[2k,V_0).
+\]
+There is a constant $C$, depending on $V_{\rm in}$, $B$ and the
+parameters only, such that every schedule with ceiling $B$ satisfies
+$\int_0^H\pi\,dt\le\int_0^H\Phi^*(V)\,dt+C$ for all $H>0$.
+\end{lemma}
+
+\begin{proof}
+Put $W(V)=\ln(V/2k)-V/(2k)+1$ on $(0,2k)$ and $W=0$ above, so $W\le0$.
+Put $U(V)=\int_{2k}^V\sz(1-\sqrt{2k/u})/(2\sqrt{A(u)})\,du$ on
+$[2k,V_0)$ and $U=0$ below, so $U\ge0$. Both are continuously
+differentiable, with $U'(2k)=W'(2k)=0$. We claim that almost everywhere
+\[
+ \pi\le\Phi^*(V)-\frac{d}{dt}U(V)+\frac{\sz^2}{2B}\,\frac{d}{dt}W(V).
+\]
+For $V\ge2k$, maximising over $T>0$ gives
+$\pi\le\sz s(1-\sqrt{2k/V})$, and
+\[
+ \sz s\Bigl(1-\sqrt{\tfrac{2k}{V}}\Bigr)-\Phi(V)+U'(V)\bigl(A(V)-s^2\bigr)
+ =-\sz\Bigl(1-\sqrt{\tfrac{2k}{V}}\Bigr)
+ \frac{(s-\sqrt{A(V)})^2}{2\sqrt{A(V)}}\le0 .
+\]
+For $V<2k$ the claim reads
+$\pi\le-\frac{\sz^2s^2}{2B}\bigl(\frac1V-\frac1{2k}\bigr)$. The surplus
+flow is concave in $T$, so its maximum over $(0,B]$ is attained at $T=B$
+or at the unconstrained maximiser $\sz s/\sqrt{2kV}$ if that is below
+$B$. At $T=B$ the difference of the right and left sides equals
+$(\sz s-2kB)^2/(4kB)\ge0$. In the other case put $y=\sqrt{2k/V}>1$; the
+maximal value is $\sz s(1-y)$, the claim is $\sz s\le4kB/(1+y)$, and
+this follows from $\sz s<2kB/y$ and $y\ge1$. Integrate the claim over
+$[0,H]$ and use $U(V_H)\ge0$, $W(V_H)\le0$; one may take
+$C=U(V_{\rm in})-\sz^2W(V_{\rm in})/(2B)$.
+\end{proof}
+
+On $(0,2k)$ the function $\ell$ is the branch $H_l$ of
+Proposition~\ref{fr2:P:HB}, and $\Phi^*\ge H_B$. Lemma~\ref{ca:lem:storage}
+is thus a weaker form of Corollary~\ref{fr2:C:det} with explicit storage
+functions; it suffices for the asymptotics.
+
+\begin{theorem}[ceiling rate]\label{ca:thm:ceiling}
+Uniformly for $w$ in compact subsets of $(0,1)$, as $B\to\infty$,
+\[
+ \sqrt B\,\ell_t\,\mathcal E(B,w)=(1-w)\,C_0+O(B^{-1/2}).
+\]
+\end{theorem}
+
+In words: with a high ceiling $B$ on capacity, a funded surplus costs slightly
+more error than without a ceiling, and the extra error falls like $1/\sqrt B$ with
+an explicit constant. Schedules that switch between a low variance and the most
+efficient one attain it. The result holds for linear rent and for deterministic
+schedules of one insider in the Gaussian linear class. It is not a bound for
+capacity that reacts to private information.
+
+\begin{proof}
+Let $d=C_0/\sqrt B$ and $F=wF_t$, so that $\ell_twV_t=F$.
+
+\emph{Lower bound.} Let $0\le m\le1$. By Lemma~\ref{ca:lem:storage},
+$\ell_t\bar V_H\ge m\bar\pi_H-mC/H
++\inf_V(\ell_tV-m\Phi^*(V))$, so funding gives
+\[
+ \liminf_{H\to\infty}\ell_t\bar V_H\ge
+ mF+\inf_{0<V<V_0}\bigl(\ell_tV-m\Phi^*(V)\bigr).
+\]
+Take $m=1-\beta$ with $\beta=d/F_t$. On $[2k,V_0)$ the function
+$f_\beta(V)=\ell_tV-(1-\beta)\Phi(V)$ is strictly convex with
+$f_\beta(V_t)=\beta F_t$ and $f_\beta'(V_t)=\beta\ell_t>0$. Its minimiser
+therefore lies to the left of $V_t$ at distance $O(\beta)$, because
+$\Phi''(V_t)<0$, and
+$\min f_\beta\ge\beta F_t-O(\beta^2)=d-O(1/B)$. On $(0,2k)$,
+\[
+ \ell_tV-(1-\beta)\ell(V)\ge\ell_tV+\frac{(1-\beta)\sz^2\Sigma}{2BV}
+ -\frac{\sz^2}{B}\Bigl(a+\frac{\Sigma}{4k}\Bigr)
+ \ge d\sqrt{1-\beta}-O(1/B)=d-O(1/B).
+\]
+Adding $mF-F=-\beta F=-wd$ to either branch gives
+$\liminf\ell_t\bar V_H-F\ge(1-w)d-O(1/B)$.
+
+\emph{Upper bound.} Let $u=\sz\sqrt{\Sigma/(2\ell_tB)}$, the minimiser
+of $\ell_tV+\sz^2\Sigma/(2BV)$, and
+$p_0=(F_t-F)/(F_t-\ell(u))$. Then $\ell_tu-\ell(u)=d+O(1/B)$, and the
+two-point mixture of $u$ with weight $p_0$ and surplus $\ell(u)$ and of
+$V_t$ with surplus $F_t$ has mean surplus $F$ and
+\[
+ \ell_t\bar V-F=p_0\bigl(\ell_tu-\ell(u)\bigr)\le(1-w)\bigl(d+O(1/B)\bigr),
+\]
+because $\ell(u)<0$ gives $p_0\le1-w$. It remains to realise the mixture
+by schedules, with slack. Take $B$ large and the weight
+$p=p_0-1/B$ on the low state. At the low state use cycles on
+$[u,u+h]$: rise with $s=T=0$, and fall with $s=2kB/\sz$ and $T=B$,
+which is possible because $s^2>\Sigma$ for large $B$. As $h\downarrow0$
+the share of time spent falling tends to $A(u)/s^2=\sz^2A(u)/(4k^2B^2)$;
+the surplus flow while falling is $kB(1-2k/V)$, so the average surplus
+tends to $\ell(u)$. At the high state dwell at $V_t$ with
+$s=\sqrt{A(V_t)}$ and $T=\sz s/\sqrt{2kV_t}\le B$, which earns $F_t$.
+Connect the two states by one rise with $s=T=0$ and one fall with
+$s=2kB/\sz$, $T=B$. Repeat this block periodically, with $h$ small and
+with blocks so long that the connections and the initial leg from
+$V_{\rm in}$ are negligible. The average surplus then exceeds $F$, by a
+margin of order $1/B$, and $\ell_t\bar V$ is within $O(1/B)$ of the
+mixture value. All estimates are uniform for $w$ in compact subsets of
+$(0,1)$.
+\end{proof}
+
+\begin{theorem}[boundary layer]\label{ca:thm:layer}
+Let $c\ge0$, $c_*=C_0/D_2$ and $z=\min(c,c_*)$. Then, uniformly for $c$
+in compact subsets of $[0,\infty)$,
+\[
+ \lim_{B\to\infty}B\,\ell_t\,\mathcal E\bigl(B,1-cB^{-1/2}\bigr)
+ =\tfrac12D_2z^2+(c-z)C_0 .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\epsilon=B^{-1/2}$, $w=1-c\epsilon$ and $F=wF_t$.
+
+\emph{Lower bound.} In the dual inequality of the previous proof take
+$\beta=\alpha\epsilon$ with $0\le\alpha<C_0/F_t$. On $[2k,V_0)$ the
+minimum of $f_\beta$ is
+$\beta F_t-\beta^2\ell_t^2/(2|\Phi''(V_t)|)+O(\beta^3)$, so this branch
+gives, after adding $mF-F=-\beta F$,
+\[
+ \Bigl(\alpha cF_t-\frac{\alpha^2\ell_t^2}{2|\Phi''(V_t)|}+o(1)\Bigr)\epsilon^2
+ =\Bigl(cy-\frac{y^2}{2D_2}+o(1)\Bigr)\epsilon^2,\qquad y=\alpha F_t,
+\]
+since $\ell_t^2/|\Phi''(V_t)|=F_t^2/D_2$. The branch $(0,2k)$ gives
+$(C_0-\alpha F_t)\epsilon+O(\epsilon^2)$, which is positive and of larger
+order, so the first branch is the minimum for large $B$. The supremum of
+$cy-y^2/(2D_2)$ over $0\le y<C_0$ is the right side of the theorem.
+
+\emph{Upper bound.} Let $v\le V_t$ solve $\Phi(v)=F_t(1-z\epsilon)$ and
+mix the low state $u$ of the previous proof, with weight
+$p=F_t(c-z)\epsilon/(\Phi(v)-\ell(u))$, with a dwell at $v$. Then
+$v=V_t(1-z\epsilon+O(\epsilon^2))$, $p=(c-z)\epsilon+O(\epsilon^2)$, the mean
+surplus is $F$, and
+\[
+ \ell_t\bar V-F=p\bigl(\ell_tu-\ell(u)\bigr)+(1-p)\bigl(\ell_tv-\Phi(v)\bigr)
+ =\bigl(\tfrac12D_2z^2+(c-z)C_0\bigr)\epsilon^2+o(\epsilon^2).
+\]
+Realise the mixture as before, with a slack of order $\epsilon^3$. If
+$p=0$ there is nothing to mix: the dwell at $v$ earns exactly $F$.
+\end{proof}
+
+\begin{remark}\label{ca:rem:layer}
+Theorem~\ref{ca:thm:layer} is a statement about the limit. It does not
+say that a constant dwell is optimal at a finite ceiling when
+$c\le c_*$, and the switching points at finite $B$ are not determined
+here.
+\end{remark}
+
+\endgroup

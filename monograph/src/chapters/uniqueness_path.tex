@@ -1,0 +1,399 @@
+\begingroup\sloppy
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\section[Uniqueness of the transition path]{Uniqueness of the transition path on a moving fundamental}\label{uq:sec}
+
+Section~\ref{mru:sec:planar} reduced uniqueness of the transition solution at a given rent to two statements:
+(U1) for each \(\tau\) and \(g_0\) exactly one initial share has an admissible orbit, and
+(U2) the map \(\tau\mapsto\tau^2\av{\eta_t}\) is injective along the resulting family.
+This section proves (U1) for every number of insiders when \(a>0\) and \(\iota>0\). For (U2) it proves
+injectivity for large \(\tau\), hence uniqueness of the equilibrium for rents near the top of the
+feasible range, and that at every other rent the number of solutions is finite. Injectivity for all
+\(\tau\) is proved in Section~\ref{uq:sec:rent}, and the cases \(a=0\) and \(\iota=0\) are treated in Sections~\ref{uq:sec:rent} and~\ref{uq:sec:ext}.
+
+The proof has three steps. The path is written as a second-order recursion in the gap \(g_t\)
+that is monotone in both neighbours. Evaluating it at the largest and smallest gap shows that every
+solution is monotone in time and converges to one stationary state. In the coordinates
+\((g_{t-1},A_t)\) a cone of tangent directions is preserved along every solution, so no solution is
+degenerate. The number of solutions is then constant in \(g_0\), and it is one at the stationary gap.
+
+\subsection{Setting}\label{uq:sec:setting}
+
+Notation is that of Section~\ref{mru:sec:setting}, with \(\iota>0\), \(a>0\), \(0<q<1\), \(\tau>0\), and gaps
+measured in units of \(\iota\), so that \(\gamma_t=\alpha^2g_{t-1}+1\) and
+\(\chi=4\tau^2S/(N^2\iota)\). Write
+\[
+ n_t=\frac{y_t}{\phi_t},\qquad \eta_t=\frac{n_t}N,\qquad \phi_t=\frac1{1+n_t},\qquad
+ r_t^2=\frac{\chi n_t(1+n_t)^2}{\gamma_t},\qquad \psi_t=1-\eta_t-r_t,
+\]
+\(\theta_t=(1+\eta_t)/(1+n_t)\) and \(\vartheta_t=\alpha^2g_{t-1}/\gamma_t=1-1/\gamma_t\).
+A prime denotes the value at \(t+1\). By Lemma~\ref{igr:lem:id} the system is
+\begin{equation}\label{uq:eq:step}
+ \psi_t=c_1\,\theta_{t+1}\phi_{t+1}(1-r_{t+1})\frac{\lambda_t}{\lambda_{t+1}},\qquad
+ \lambda_t^2=\frac{y_tg_t}{S},\qquad
+ \frac{r_{t+1}}{1-r_{t+1}}=\frac{\rho_tr_t}{\psi_t},\quad \rho_t=q\vartheta_{t+1}\phi_t(1+\eta_{t+1}),
+\end{equation}
+and \(2\lambda_tA_t=\theta_t\phi_t(1-r_t)\), \(\psi_t=2c_1\lambda_tA_{t+1}\). A solution has \(\psi_t>0\), so
+\(\eta_t<1\), and \(\inf_ty_t>0\). Put
+\[
+ e=\frac1{2n},\quad R=\frac r\psi,\quad R^-=\frac r{1-r},\quad p_0=\frac{1+n}{N\psi},\quad
+ q_0=2-\frac{1+n}{N+n}\ge1,
+\]
+\[
+ P=e+R(1+e)+p_0,\quad Q=e+R^-(1+e)+q_0,\quad c_0=Q-\tfrac12(1-R^-),\quad M=P-\tfrac12(1-R),
+\]
+all at one state \((\gamma_t,y_t)\). Since \(Q>1\), \(c_0>\frac12\). The number that decides the argument is
+\begin{equation}\label{uq:eq:J}
+ J=P(1-R^-)-Q(1-R)=p_0+(R-1)q_0 .
+\end{equation}
+The second equality holds because \((R-R^-)(1+2e)=\frac{r\eta(1+n)}{n\psi(1-r)}=R^-p_0\).
+
+\begin{lemma}[compactness]\label{uq:lem:compact}
+For parameters \((\alpha^2,q,\chi,g_0)\) in a compact subset of \((0,1)^2\times(0,\infty)\times[0,\infty)\)
+there are \(\delta>0\) and \(C\) with \(y_t\ge\delta\), \(\psi_t\ge\delta\), \(1-r_t\ge\delta\), \(g_t\le C\) for every
+\(t\) and every solution. Pointwise limits of solutions, and limits of their time shifts, are solutions.
+\end{lemma}
+\begin{proof}
+\(g_t\le\gamma_t\le\max(\gamma_1,1/(1-\alpha^2))\). From \eqref{jbs:eq:path},
+\(A_t\le\phi_tz_t-\tau z_t^2+c_1A_{t+1}\le\frac1{4\tau}+c_1A_{t+1}\), so a bounded \(A\) satisfies
+\(A_t\le1/(4\tau(1-c_1))\). In \(1=\eta_t+r_t+2c_1\lambda_tA_{t+1}\) every term on the right tends to zero
+uniformly as \(y_t\to0\) (\(\gamma_t\ge1\)), so \(y_t\ge\delta\). Then \(1-r_t>\eta_t\ge\delta/N\), and
+\eqref{uq:eq:step} bounds \(\psi_t\) below. These bounds pass to limits.
+\end{proof}
+
+\subsection{Monotone paths and the stationary state}
+
+\begin{lemma}[second-order form]\label{uq:lem:E}
+Let \(y(g_-,g)=1-g/(\alpha^2g_-+1)\), and let \(\psi\), \(\theta\phi\), \(r\) be functions of \(n=y/(1-y)\) and
+\(r=\sqrt{\chi y/g}/(1-y)\). The system is \(\Phi(g_{t-1},g_t,g_{t+1})=0\) with
+\[
+ \Phi(g_-,g,g_+)=\frac{\psi}{\sqrt{yg}}\Big|_{(g_-,g)}-c_1\frac{\theta\phi(1-r)}{\sqrt{yg}}\Big|_{(g,g_+)} .
+\]
+Where \(\psi>0\) the first term decreases strictly in \(g_-\). Where \(r<1\) the second bracket increases
+strictly in \(g_+\).
+\end{lemma}
+\begin{proof}
+At fixed \(g\), \(y\) increases in \(g_-\), and \(\eta\) and \(r\) increase with it. At fixed \(g'=g_+\), let
+\(x=-d\ln\phi=dy/\phi\). Then \(d\ln y=x/n\), \(d\ln r=(1+e)x\) and
+\(d\ln(\theta\phi)=-q_0x\), so the logarithm of the second bracket has derivative \(-Qx\) in \(x\) at fixed \(g'\).
+In addition \(d\ln r\) contains \(-\frac12d\ln g'\). With \(x=-d\ln g'\) at fixed \(g\) the total is
+\(\bigl(Q-\frac12(1-R^-)\bigr)d\ln g'=c_0\,d\ln g'>0\).
+\end{proof}
+
+\begin{lemma}[one stationary state, a saddle]\label{uq:lem:fix}
+For all parameters there is exactly one \(g^*\) with \(\Phi(g^*,g^*,g^*)=0\). For
+\(0<g<1/(1-\alpha^2)\), \(\Phi(g,g,g)<0\) if \(g<g^*\) and \(\Phi(g,g,g)>0\) if \(g>g^*\). At the stationary state the planar
+recursion has multipliers \(0<\mu_{\rm s}<1<\mu_{\rm u}\).
+\end{lemma}
+\begin{proof}
+On the diagonal \(\gamma=1/(1-\alpha^2\phi)\), \(g=\phi\gamma\) decreases from \(1/(1-\alpha^2)\) to \(0\) as \(n\) runs over
+\((0,\infty)\), and \(\Phi\) has the sign of
+\[
+ \psi-c_1\theta\phi(1-r)=(1-c_1f)\,F(n),\qquad F(n)=1-\frac{n/N}{1-c_1f(n)}-r(n),\quad
+ f=\theta\phi=\frac{1+n/N}{(1+n)^2}\le1 .
+\]
+Here \(r^2=\chi n(1+n)^2(1-\alpha^2\phi)\) increases in \(n\). Also \(n/(1-c_1f)\) increases, because
+\(1-c_1(f-nf')>0\):
+\[
+ f-nf'=\frac{1+3n+2n^2/N}{(1+n)^3}\le1 .
+\]
+So \(F\) decreases strictly, with \(F'<0\), from \(F(0+)\) to \(-\infty\). As \(n\to0\), \(r\to0\) and
+\((n/N)/(1-c_1f)\to0\) (since \(c_1<1\)), so \(F(0+)=1\) and there is one root. Since \(g\) decreases in \(n\), the signs follow. By
+Lemma~\ref{uq:lem:DF} below the characteristic polynomial is \(p(\mu)=c_0\mu^2-(\vartheta Q+M)\mu+\vartheta P\), with \(c_0,P>0\),
+and \(-p(1)=\vartheta Q+M-c_0-\vartheta P\) is the derivative of the difference of the logarithms of the two terms of \(\Phi\)
+along the diagonal in \(\ln g\). It is positive because \(F'<0\). As \(p(0)>0>p(1)\) and \(p\to\infty\), the claim follows.
+\end{proof}
+
+\begin{proposition}[every solution is monotone and converges]\label{uq:prop:mono}
+On every solution \(g_t\to g^*\) and \(y_t\to y^*\). If \(g_0>g^*\) then \(g_t\) is nonincreasing with \(g_t\ge g^*\).
+If \(g_0<g^*\) then \(g_t\) is nondecreasing with \(g_t\le g^*\). If \(g_0=g^*\) the only solution is \(g_t\equiv g^*\).
+\end{proposition}
+\begin{proof}
+\emph{Claim.} If \(g_t\ge g_{t-1}\) and \(g_t\ge g_{t+1}\) for some \(t\ge1\), then \(g_t\le g^*\). If both inequalities are reversed,
+\(g_t\ge g^*\). For the first, put \(\bar g=g_t\). Then \(\bar g<\alpha^2g_{t-1}+1\le\alpha^2\bar g+1\), so
+\(\Phi(\bar g,\bar g,\bar g)\) is defined. Raising \(g_{t-1}\) to \(\bar g\) lowers the first term of \(\Phi\), or makes it
+nonpositive. Raising \(g_{t+1}\) to \(\bar g\) raises the second bracket, which was positive. So
+\(\Phi(\bar g,\bar g,\bar g)\le\Phi(g_{t-1},g_t,g_{t+1})=0\), and Lemma~\ref{uq:lem:fix} gives \(\bar g\le g^*\).
+For the second, put \(\underline g=g_t\) and suppose \(\underline g<g^*\). Then \(\underline g<1/(1-\alpha^2)\), lowering
+\(g_{t-1}\) raises the first term, and lowering \(g_{t+1}\) lowers the second bracket or makes it nonpositive. So
+\(\Phi(\underline g,\underline g,\underline g)\ge0\), a contradiction.
+
+\emph{Convergence.} Let \(\bar g=\limsup g_t\). By Lemma~\ref{uq:lem:compact} a sequence of shifts converges to a solution
+indexed by all integers that takes its maximum \(\bar g\) at date \(0\). The claim gives \(\bar g\le g^*\).
+In the same way \(\liminf g_t\ge g^*\). Then \(\phi_t=g_t/\gamma_t\) converges.
+
+\emph{Monotonicity.} Let \(g_0\ge g^*\). If \(g_1>g_0\), then \(\sup_{t\ge1}g_t>g^*=\lim g_t\) is attained at some \(t\ge1\) that satisfies
+the hypothesis of the claim, a contradiction. If \(g_1<g^*\), the minimum over \(t\ge1\) gives a contradiction in the same way. So
+\(g^*\le g_1\le g_0\), and the argument repeats from each date. The case \(g_0\le g^*\) is the mirror image.
+\end{proof}
+
+\subsection{A cone in the coordinates of gap and value}
+
+\begin{lemma}[the differential]\label{uq:lem:DF}
+In the coordinates \((\ln g_{t-1},\ln A_t)\) the differential of the recursion at a state with \(\psi>0\) is
+\[
+ D=\frac1{c_0}\begin{pmatrix}\vartheta_tQ&1\\ \tfrac12\vartheta_tJ&M\end{pmatrix},\qquad
+ \det D=\frac{\vartheta_tP}{c_0}>0 .
+\]
+If \(J\ge0\) then \(M>0\).
+\end{lemma}
+\begin{proof}
+Write \(G_-,G,B,B_+\) for the differentials of \(\ln g_{t-1}\), \(\ln g_t\), \(\ln A_t\), \(\ln A_{t+1}\), and
+\(x=-d\ln\phi_t=\vartheta_tG_--G\). From \(A_t\propto\theta\phi(1-r)/\sqrt{yg}\) and the proof of Lemma~\ref{uq:lem:E},
+\(B=-Qx-\frac12(1-R^-)G\). From \(A_{t+1}\propto\psi/\sqrt{yg}\), with \(d\eta=x(1+n)/N\),
+\(B_+=-Px-\frac12(1-R)G\). Solving the first for \(G\) gives \(G=(\vartheta_tQG_-+B)/c_0\), and then
+\(B_+=-\vartheta_tPG_-+MG\). The entry below the diagonal follows from \(MQ-Pc_0=\frac12J\), which also gives the
+determinant and \(M=(Pc_0+\frac12J)/Q\).
+\end{proof}
+
+\begin{proposition}[an invariant cone]\label{uq:prop:cone}
+Let \(\kappa^\circ=0\) if \(N\ne2\), and \(\kappa^\circ(n,r)=\max\{0,\frac34-\frac32r-n\}\) if \(N=2\). Along every solution the
+cones
+\[
+ \mathcal K_t=\{(G_-,B)\ne0:\ G_-\ge0,\ B\ge-\kappa^\circ(n_t,r_t)\,G_-\}
+\]
+satisfy \(D\mathcal K_t\subset\mathcal K_{t+1}\), and \(D\) maps \((0,1)\) to a vector with \(G>0\). At the stationary state \(J>0\) and \(\kappa^\circ=0\).
+\end{proposition}
+
+The proof occupies the next three lemmas. By Lemma~\ref{uq:lem:DF} the inclusion with \(\kappa^\circ=0\) at \(t\) and any
+\(\kappa^\circ\ge0\) at \(t+1\) holds if \(J\ge0\). By \eqref{uq:eq:J}, \(J>0\) if and only if
+\begin{equation}\label{uq:eq:G}
+ 2r>\mathsf G_N(n),\qquad \mathsf G_N(n)=1-\frac nN-\frac{(1+n)(N+n)}{N(2N+n-1)} .
+\end{equation}
+For \(N\ge2\) the last fraction is convex and increasing in \(n\ge0\), with slope less than \(1/N\), so \(\mathsf G_N\) decreases strictly.
+It vanishes at the root \(\bar n_N\) of \(n^2+Nn=N(N-1)\).
+
+\begin{lemma}[one insider]\label{uq:lem:N1}
+For \(N=1\), \(J>0\) at every state with \(\psi>0\).
+\end{lemma}
+\begin{proof}
+Here \(q_0=1\) and \(J=(1+n)/\psi-1+R>0\), since \(\psi<1\).
+\end{proof}
+
+For the remaining cases, \eqref{uq:eq:step} and the formula for \(r^2\) give, with \(t=q\vartheta_{t+1}<1\),
+\begin{equation}\label{uq:eq:nprime}
+ \mathsf f(n')=\frac{\alpha^2q\,t\,n}{(1+n)(\psi+\rho r)^2},\quad
+ \mathsf f(m)=m\Bigl(\frac{1+m}{1+m/N}\Bigr)^2,\qquad
+ \frac{r'}r=\frac{\rho}{\psi+\rho r},\quad \rho=\frac{t(1+n'/N)}{1+n}\ge t\phi .
+\end{equation}
+The function \(\mathsf f\) increases. If \(\psi\ge\phi r\), the right side of the first equation is at most its value with
+\(\alpha^2q\) and \(t\) replaced by \(1\) and \(\rho\) by \(\phi\), and strictly smaller:
+\begin{equation}\label{uq:eq:nbound}
+ \mathsf f(n')<\frac{n(1+n)}{\bigl((1+n)\psi+r\bigr)^2} .
+\end{equation}
+So \(n'<n\) as soon as \((\psi+\phi r)\sqrt{1+n}\ge\theta\).
+
+\begin{lemma}[three or more insiders]\label{uq:lem:N3}
+Let \(N\ge3\). If \(J\le0\) at a state with \(\psi>0\), then \(n'<n\) and \(J<0\) at the next state, if that has \(\psi>0\). Consequently \(J>0\) at every
+state of every solution.
+\end{lemma}
+\begin{proof}
+Let \(2r\le\mathsf G_N(n)\); then \(r<\frac12\) and \(n\le\bar n_N\).
+
+\emph{Case \(n+(N-1)r\le N-2\).} This inequality is \(\theta(1-r)\le\psi\) multiplied out. Hence \(\psi\ge\frac12\theta\ge\phi r\), and
+\(\psi+\phi r\ge\theta\bigl(1-\frac{r\eta}{1+\eta}\bigr)\ge\theta\phi^{1/2}\), because
+\(\frac{r\eta}{1+\eta}\le\frac n{2(N+n)}\le\frac n{2(1+n)}\le1-\phi^{1/2}\). So \(n'<n\). Then \(\rho<\theta\) and
+\(\rho(1-r)<\psi\), which is \(r'<r\) by \eqref{uq:eq:nprime}. So \(2r'<2r\le\mathsf G_N(n)\le\mathsf G_N(n')\), that is \(J'<0\).
+
+\emph{The case is complete for \(N\ge4\).} On \([0,\bar n_N]\) the left side is at most \(n+\frac{N-1}2\mathsf G_N(n)\), whose derivative exceeds
+\(1-\frac{N-1}{2N}-\frac{N-1}{2N}>0\). So it is at most \(\bar n_N\), and \(\bar n_N\le N-2\) because
+\((N-2)^2+N(N-2)-N(N-1)=(N-1)(N-4)\ge0\).
+
+\emph{\(N=3\), \(n+2r>1\).} Since \(n+\mathsf G_3(n)\le1\) for \(n\le2\sqrt3-3\), here \(0.46<n\le\bar n_3<1.3723\).
+The quantities \(\psi-\phi r\) and \(\psi+\phi r\) decrease in \(r\), and at \(2r=\mathsf G_3(n)\) they satisfy
+\(\psi>\phi r\) and \((\psi+\phi r)\sqrt{1+n}>\theta\) on this range (certificate B2). So \(n'<n\), and \(\mathsf G_3(n')>0\) because \(n'<n\le\bar n_3\). Suppose \(2r'\ge\mathsf G_3(n')\). From
+\(r'/(1-r')=\rho r/\psi\) and \(\psi+\rho r=\psi/(1-r')\), and since \(r/\psi\) and \(1/\psi\) increase in \(r\),
+\begin{gather*}
+ \frac{\mathsf G_3(n')}{2-\mathsf G_3(n')}\le\frac{1+n'/3}{1+n}\,\frac{\mathsf G_3(n)}{2-\frac23n-\mathsf G_3(n)},\\
+ n'(1+n')^2\le\frac{n(1+n'/3)^2(1-\frac12\mathsf G_3(n'))^2}{(1+n)(1-\frac n3-\frac12\mathsf G_3(n))^2}.
+\end{gather*}
+Certificate B1 shows that no pair with \(0.46\le n\le1.3723\) and \(0\le n'\le n\) satisfies both. So \(J'<0\).
+
+\emph{Conclusion.} If \(J\le0\) at some date of a solution, then \(J\le0\) at all later dates, hence at the limit
+(Proposition~\ref{uq:prop:mono}). At the limit \(n'=n\), which contradicts \(n'<n\).
+\end{proof}
+
+\begin{lemma}[two insiders]\label{uq:lem:N2}
+Let \(N=2\) and \(\mathcal T=\{n>0,\ r>0,\ 4n+6r<3\}\), so that \(\kappa^\circ>0\) exactly on \(\mathcal T\). Put
+\(h(n,r)=\dfrac{n(n+r)}{(1-r)(2+n)}\).
+\begin{enumerate}
+\item[(i)] Outside \(\mathcal T\), \(J>0\).
+\item[(ii)] On \(\mathcal T\), \(n'\le\hat n:=n(1-n\kappa^\circ)<n\).
+\item[(iii)] If a solution is in \(\mathcal T\) at \(t\), then \(1-q\vartheta_{t+1}<h(n_t,r_t)\) and \(g_t<g_{t-1}\).
+\item[(iv)] If a solution is in \(\mathcal T\) at \(t\), then \(D\mathcal K_t\subset\mathcal K_{t+1}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By \eqref{uq:eq:G} it is enough that \(\mathsf G_2(n)<1-\frac43n\) for \(0\le n\le\bar n_2=\sqrt3-1\). Multiplied out this is
+\(n^2+3n-3<0\) with \(n\ge0\), true for \(n<\frac12(\sqrt{21}-3)=0.791\ldots\).
+
+(ii) On \(\mathcal T\), \(\psi>\phi r\) (certificate A5), so \eqref{uq:eq:nbound} holds, and certificate A1 states that
+its right side is at most \(\mathsf f(\hat n)\).
+
+(iii) Suppose \(1-q\vartheta_{t+1}\ge h\). Since \(1-h=\frac{(1+n)(1-r-n/2)}{(1+n/2)(1-r)}\) and \(n'<n\), this gives \(\rho(1-r)\le\psi\), that
+is \(r'\le r\). So the next state is in \(\mathcal T\), and \(h(n',r')<h(n,r)\) because \(h\) increases in both arguments. If \(g\) is
+nonincreasing, \(\vartheta\) is nonincreasing, so \(1-q\vartheta_{t+2}\ge1-q\vartheta_{t+1}\ge h(n',r')\) and the hypothesis persists. If \(g_t\ge g_{t-1}\),
+then \(\alpha^2\phi_t\gamma_t+1=\gamma_{t+1}\ge\gamma_t\) gives \(\vartheta_{t+1}\le\alpha^2\phi_t<\phi_t\), so \(1-q\vartheta_{t+1}>n/(1+n)\), and
+\(n/(1+n)>h\) is \(2-n^2-3r-2nr>0\) (certificate A6). So the hypothesis holds, and by Proposition~\ref{uq:prop:mono} it persists. In both cases \(n_s\)
+decreases strictly and the state stays in \(\mathcal T\) with \(r_s\) nonincreasing for all \(s\ge t\). So \(4n+6r<3\) in the limit, and \(n,r>0\) there by Lemma~\ref{uq:lem:compact}: the stationary state is in \(\mathcal T\),
+which contradicts (ii) at \(n'=n\).
+
+(iv) By (iii) \(g_t<g_{t-1}\), so \(\vartheta_t\ge\vartheta_{t+1}\) and \(1-\vartheta_t\le1-q\vartheta_{t+1}<h\). Put
+\(\hat\theta=\frac{1+\hat n/2}{1+n}\) and \(\hat r=\frac{\hat\theta r}{\psi+\hat\theta r}\). Then \(\rho<\hat\theta\) gives
+\(r'<\hat r\), and \(\kappa^\circ_{t+1}\ge\hat\kappa:=\frac34-\frac32\hat r-\hat n\). Let \((G_-,B)\in\mathcal K_t\), and write
+\(\kappa=\kappa^\circ_t\), \(\kappa'=\kappa^\circ_{t+1}\). By Lemma~\ref{uq:lem:DF}, \(c_0G=\vartheta_tQG_-+B\ge(\vartheta_tQ-\kappa)G_-\), and
+\((1-h)Q-\kappa>0\) (certificate A3), so \(G>0\) unless \(G_-=0\), and then \(B>0\) and again \(G>0\). Since \(M+\kappa'\ge M+\hat\kappa\ge0\) (certificate A4),
+\[
+ c_0(B_++\kappa'G)\ge\bigl[\vartheta_t(\kappa'Q+\tfrac12J)-\kappa(M+\kappa')\bigr]G_- .
+\]
+The bracket increases in \(\kappa'\), because \(\vartheta_tQ>\kappa\). Certificate A2 is
+\[
+ (1-h)(\hat\kappa Q+\tfrac12J)-\kappa(M+\hat\kappa)\ge0 .
+\]
+It implies \(\hat\kappa Q+\frac12J\ge0\), so \(1-h\) may be replaced by \(\vartheta_t\), and the bracket is nonnegative.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{uq:prop:cone}]
+For \(N=1\) and \(N\ge3\), \(J>0\) on every solution, and \(D\) has positive entries. For \(N=2\) use Lemma~\ref{uq:lem:N2}(i) and
+Lemma~\ref{uq:lem:DF} outside \(\mathcal T\) and Lemma~\ref{uq:lem:N2}(iv) in \(\mathcal T\). The stationary state is not in \(\mathcal T\) by
+Lemma~\ref{uq:lem:N2}(ii). It is not on the edge \(4n+6r=3\) either: there \(\kappa^\circ=0\) and \(\hat n=n\), certificates A5 and A1 hold on the closed triangle, and \eqref{uq:eq:nbound} is strict because
+\(\alpha^2q<1\), so \(n'<n\), which is false at a stationary state. So \(\kappa^\circ=0\) in a neighbourhood of it. The image of \((0,1)\) is \((1,M)/c_0\).
+\end{proof}
+
+\begin{remark}[certificates]\label{uq:rem:cert}
+Certificates A1 to A6 are polynomial inequalities in \((n,r)\) on the triangle \(4n+6r\le3\) after multiplication by
+denominators whose positivity is part of the certificate. Each is proved by nonnegative, not identically zero Bernstein coefficients in
+exact rational arithmetic, which gives strict positivity in the open triangle. The largest has degree \(13\) and needs
+seven subtriangles. B1 and B2 are proved by ball arithmetic with outward rounding on \(102\) and \(64\) boxes.
+The program is \nolinkurl{uq_certificates.py} in \nolinkurl{verification/generators/v410_uniqueness}. The proofs for \(N=1\) and \(N\ge4\) use no computation.
+\end{remark}
+
+\subsection{Uniqueness at a given capacity}
+
+\begin{theorem}[uniqueness, statement (U1)]\label{uq:thm:U1}
+Let \(N\ge1\), \(a,\Sigma,\nu,\sigma,\Delta>0\), \(s\in(0,\Sigma/2a)\), \(\tau>0\) and \(g_0\ge0\). The transition system
+\eqref{jbs:eq:path} has exactly one solution. Along it \(g_t\) is monotone and converges to the unique stationary gap at \(\tau\). The solution
+depends real-analytically on \((\alpha^2,q,\chi,g_0)\).
+\end{theorem}
+
+\paragraph{Remark (in words).}
+Once the capacity is fixed, the market has one way to settle: the gap moves in one direction
+from its starting value to the only stationary value. Paths cannot appear or disappear when the starting gap is varied, and if it starts at the
+stationary value there is only one. The proof uses a computer for two and three insiders and not for other numbers. The
+theorem fixes the capacity and not the rent. For a given rent see Theorem~\ref{uq:thm:rent}.
+
+\begin{proof}
+Existence is Theorem~\ref{ji:thm:exist}(i). Fix \(N\) and write \(p=(\alpha^2,q,\chi,g_0)\).
+
+\emph{Nondegeneracy.} Let \(v_t\) be the image of \((0,1)\) under the differential along a solution. By
+Proposition~\ref{uq:prop:cone}, \(v_t\in\mathcal K_t\) for all \(t\). The states converge to the stationary state, where \(J>0\), so for large
+\(t\) \(\kappa^\circ=0\) and \(v_t\) lies in the closed positive quadrant. The matrices converge to \(D^*\) with positive entries and leading eigenvalue
+\(\mu_{\rm u}>1\) (Lemma~\ref{uq:lem:fix}). With \(\ell\) its positive left eigenvector,
+\(\ell v_{t+1}\ge\frac{1+\mu_{\rm u}}2\ell v_t\) for large \(t\), so \(|v_t|\to\infty\). (At \(g_0=0\) the coordinate \(\ln g_0\) is not defined; the image of \((0,1)\) is still \((1,M)/c_0\), and the coordinates are used from \(t=2\) on.) Tangent vectors of the stable manifold tend to
+zero under the differential. So the vertical direction is not tangent to it.
+
+\emph{Local uniqueness.} Let \(A_1^0\) belong to a solution at \(p^0\). Near the stationary state the solutions are the points of the local stable
+manifold, a graph that depends analytically on \(p\). Choose \(T\) such that the state at \(T\) is inside this neighbourhood. For \((p,A_1)\) near
+\((p^0,A_1^0)\) a solution has its gap at \(T\) near \(g^*\), and by
+Proposition~\ref{uq:prop:mono} its later gaps lie between that gap and \(g^*(p)\), and \(n_t\) and \(A_t\) are continuous functions of \((g_{t-1},g_t)\) (Lemma~\ref{uq:lem:E}). So it stays in the neighbourhood and its state at \(T\) is on the
+local stable manifold. By nondegeneracy and the implicit function theorem there is exactly one such \(A_1\) near \(A_1^0\), and it is analytic in \(p\).
+
+\emph{Counting.} By Lemma~\ref{uq:lem:compact} the set of admissible \(A_1\) is compact, locally uniformly in \(p\), and closed under limits. With local
+uniqueness it is finite. Every zero of the implicit equation for nearby \(p\) is a solution, because orbits on the local stable manifold stay admissible with \(\inf_ty_t>0\), and compactness excludes further solutions. So
+the number of elements is locally constant in \(p\). Keep \(\alpha^2,q,\chi\) fixed and move \(g_0\) to \(g^*\). There the number is
+one by Proposition~\ref{uq:prop:mono}. So it is one for every \(g_0\ge0\).
+\end{proof}
+
+\begin{corollary}\label{uq:cor:T}
+Let \(N\ge1\). When the capacity \(T\) per insider is prescribed, there is exactly one symmetric linear Markov path with \(\av{z_t^2\gamma_t}<\infty\) on which the orders are optimal against
+all order deviations. At a given rent \(k\), solutions correspond one to one to the roots \(\tau\) of \(k=2\tau^2S\av{\eta_t}/N\),
+where \(\av{\eta_t}\) is a function of \(\tau\).
+\end{corollary}
+\begin{proof}
+The solution at \(\tau=1/(2T\Delta)\) is optimal against order deviations by Proposition~\ref{jbs:prop:path}(o), applied with the rent \(k=\av{z_t^2\gamma_t}/(2T^2\Delta^2)\), for which the capacity condition holds; order deviations do not involve \(k\). The average is finite because \(\tau z_t<\frac12\) and \(\gamma_t\) is bounded. Conversely, a Bayes consistent path with this property solves the system at this \(\tau\) by
+Proposition~\ref{np:prop:conv}(a). So Theorem~\ref{uq:thm:U1} gives the first statement. The second is Proposition~\ref{mru:prop:planar}(iii).
+\end{proof}
+
+\begin{remark}\label{uq:rem:M}
+(i) Theorem~\ref{uq:thm:U1} and Corollary~\ref{uq:cor:T} do not use \(4\kappa_t\le1\). That bound (Theorems~\ref{mru:thm:N2} and~\ref{np:thm:N1}) matters for the choice of capacity: with it every solution with the capacity condition is an
+equilibrium (Theorem~\ref{igr:thm:chain}(ii)).
+(ii) One has \(2n\psi M=1-(N-1)\eta+3N\eta^2+4N\eta r\), which can be negative at general states when \(N\ge14\). For \(N\le13\) it is positive at every state with \(\psi>0\), because \(N^2-14N+1<0\) for \(2\le N\le13\), and for \(N=1\) the expression is \(1+3\eta^2+4\eta r\). On solutions with \(N\ge14\) it
+is positive, because \(J>0\) there and \(J\ge0\) implies \(M>0\) (Lemma~\ref{uq:lem:DF}).
+\end{remark}
+
+\subsection{Uniqueness at a given rent}
+
+Write \(k(\tau)\) for the right side in Corollary~\ref{uq:cor:T}. In the units of this section
+\(k(\tau)/\iota=\frac12\av{W_t}\) with \(W_t=\chi n_t=\gamma_t\phi_t^2r_t^2\).
+
+\begin{theorem}[partial results on (U2)]\label{uq:thm:U2}
+Fix \(N\ge1\), the primitives, \(s\) and \(g_0\).
+\begin{enumerate}
+\item[(a)] \(k\) is real-analytic on \((0,\infty)\), \(k(\tau)\to0\) as \(\tau\to0\), \(k(\tau)\to\frac12\bar\gamma^0\) as \(\tau\to\infty\), and
+\(k(\tau)<\frac12\bar\gamma^0\). For every \(k\in(0,\frac12\bar\gamma^0)\) the number of transition solutions with the capacity condition is
+finite and at least one, and it is odd for all \(k\) outside a set that is finite in every compact subinterval of \((0,\frac12\bar\gamma^0)\).
+\item[(b)] There is \(k_1<\frac12\bar\gamma^0\) such that for every \(k\in(k_1,\frac12\bar\gamma^0)\) there is exactly one solution, and it is an
+equilibrium. So the symmetric linear Markov equilibrium at report quality \(s\) is unique for these rents, by Proposition~\ref{np:prop:conv}(b).
+\item[(c)] For \(N=1\) the product \(\tau^2\eta_1\) of the first batch increases strictly in \(\tau\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) By Theorem~\ref{uq:thm:U1} and its proof, for complex \(\chi\) near a real value the orbit reaches the complex local stable manifold at a fixed \(T\) and
+stays bounded there. So \(n_t\) is analytic on a common neighbourhood with a common bound, and \(\av{n_t}\) is analytic. The limits are in the proof of Theorem~\ref{ji:thm:exist}(ii), and \(W_t<\gamma_t\le\gamma^0_t\) gives the strict bound. So
+\(k\) is not constant, preimages of compact subsets of \((0,\frac12\bar\gamma^0)\) are compact, and level sets and the zeros of \(k'\) in such preimages are
+finite. At a level that is not the value of \(k\) at a zero of \(k'\) the crossings alternate in sign, and their number is odd.
+
+(b) Put \(\epsilon=1/\chi\), \(u_t=(1-r_t)/\epsilon\). By Lemma~\ref{uq:lem:compact}, \(A_t\le1/(4\tau(1-c_1))\), and
+\(y_t\le n_t=\epsilon W_t\le\epsilon\gamma_t\), so \(\psi_t=2c_1\lambda_tA_{t+1}=O(\epsilon)\) and
+\(u_t\) is bounded uniformly in \(t\) as \(\epsilon\to0\). In these variables \(n_t=\epsilon W_t\), \(W_t=\gamma_t\phi_t^2(1-\epsilon u_t)^2\), and
+\(1-r_t=\eta_t+\psi_t\) with \eqref{uq:eq:step} reads
+\[
+ u_t=\frac{W_t}N+c_1\theta_{t+1}\phi_{t+1}\,\frac{\lambda_t}{\lambda_{t+1}}\,u_{t+1},\qquad
+ \frac{\lambda_t^2}{\lambda_{t+1}^2}=\frac{W_t\phi_t^2\gamma_t}{W_{t+1}\phi_{t+1}^2\gamma_{t+1}} .
+\]
+This is a smooth equation in \(\ell^\infty\) for \((\gamma_t,W_t,u_t)_t\) near \(\epsilon=0\), where \(\gamma_t=\gamma_t^0\), \(W_t=\gamma^0_t\) and
+\(u_t=\gamma_t^0/N+c_1(\gamma^0_t/\gamma^0_{t+1})u_{t+1}\). Since \(\alpha^2\gamma^0_t<\gamma^0_{t+1}\), the last coefficient is less than \(q\), so the
+equation for \(u\) has one bounded solution and an invertible linear part. The recursion for \(\gamma_t\) is a contraction with factor \(\alpha^2\). The
+implicit function theorem gives a \(C^1\) family in \(\ell^\infty\) on \([0,\epsilon_0)\). Every solution with small \(\epsilon\) has \(u\) bounded and
+\((\gamma,W)\) within \(O(\epsilon)\) of \((\gamma^0,\gamma^0)\), and the equation for \(u\) is linear in \(u\) with contracting coefficients, so it belongs to this family. At \(\epsilon=0\)
+\[
+ \frac{dW_t}{d\epsilon}=\frac{d\gamma_t}{d\epsilon}-2(\gamma_t^0)^2-2\gamma^0_tu_t\le-2,
+\]
+because \(\frac{d\gamma_{t+1}}{d\epsilon}=\alpha^2\bigl(\frac{d\gamma_t}{d\epsilon}-(\gamma^0_t)^2\bigr)\) and \(\frac{d\gamma_1}{d\epsilon}=0\) give \(d\gamma_t/d\epsilon\le0\), and \(u_t\ge0\) and \(\gamma^0_t\ge1\). By continuity in \(\ell^\infty\), \(dW_t/d\epsilon<0\) for all \(t\) when
+\(\epsilon<\epsilon_1\). So \(k\) increases strictly on \([\tau_1,\infty)\) for some \(\tau_1\). On \((0,\tau_1]\) it is continuous, tends to \(0\) at \(0\)
+and stays below \(\frac12\bar\gamma^0\), so its supremum there is less than \(\frac12\bar\gamma^0\). Let \(k_1\) be the larger of this supremum and the
+threshold \(k_*\) of Corollary~\ref{ji:cor:all}, above which every solution is an equilibrium.
+
+(c) Differentiate in \(h=\frac12\ln\chi=\ln\tau+\text{const}\) at fixed \(g_0\). In the proof of Lemma~\ref{uq:lem:DF} \(d\ln r\) gains \(+1\), so
+\(B=-Qx-\frac12(1-R^-)G-R^-\) and \(B_+=-Px-\frac12(1-R)G-R\), that is
+\[
+ \binom G{B_+}=D\binom{G_-}B+\frac1{c_0}\binom{R^-}{R^-M-Rc_0}.
+\]
+Put \(w=(G_-,B-1)\). Then \(w_{t+1}=Dw_t+b_t\) with \(b_t=\frac1{c_0}\bigl(R^-+1,\ (R^-+1)M-(R+1)c_0\bigr)\). For \(N=1\), using \(P-Q=(R-R^-)(1+e)+p_0-1\),
+\[
+ (R^-+1)M-(R+1)c_0=2(P-Q)+(R-R^-)-J=(R-R^-)(3+2e)+\frac{2n}\psi>0 .
+\]
+So \(b_t\) is positive, uniformly along the path. The solution is differentiable in \(h\), and its derivative tends to that of the stationary state, so \(w_t\) is
+bounded. If \(w_1=(0,B_1-1)\ge0\), then \(w_t\ge0\) for all \(t\), and \(\ell w_{t+1}\ge\mu\,\ell w_t+c\) for large \(t\) with \(\mu>1\) and \(c>0\), which is
+unbounded. So \(B_1<1\). With \(G_-=0\), \(x=-G\) and \(c_0G=B_1+R^-<1+R^-\). Since \(d\ln n=x(1+n)/n\),
+\[
+ \frac{d\ln(\chi n_1)}{dh}=2-\frac{1+n}nG>2-\frac{(1+n)(1+R^-)}{n\,c_0}=\frac{2nR^-}{nc_0}>0,
+\]
+because \(2nc_0=1+R^-+n(1+3R^-)\) for \(N=1\).
+\end{proof}
+
+\begin{numresult}[evidence for (U2)]\label{uq:num:U2}
+Floating point. On \(6368\) descending and ascending branches of the stable manifold in random economies (\(N\in\{1,2,3,4,10,50\}\), \(1-\alpha^2\) and
+\(1-q\) from \(10^{-5}\) to \(0.95\), \(\chi\) from \(10^{-7}\) to \(10^4\)) the derivative of \(\ln(\tau^2\eta_t)\) in \(\tau\) at fixed \(g_0\) is positive at
+every date, not only on average, and \(g_t\) increases with \(\tau\) at every date. The smallest value of
+\(d\ln(\tau^2\eta_t)/d\ln\tau\) is \(6.9\cdot10^{-6}\). No failure of (U1) or (U2) was found.
+\end{numresult}
+
+\subsection{Scope}\label{uq:sec:scope}
+
+Proved without computation: Lemmas~\ref{uq:lem:compact} to~\ref{uq:lem:N1}, Proposition~\ref{uq:prop:mono}, Lemma~\ref{uq:lem:N3} for \(N\ge4\), and
+Theorem~\ref{uq:thm:U1} for \(N=1\) and \(N\ge4\). For \(N=2\) and \(N=3\) the proof uses the certificates of
+Remark~\ref{uq:rem:cert}. Theorem~\ref{uq:thm:U2} is a partial answer to (U2), since \(k_1\) is not explicit; the full answer is Theorem~\ref{uq:thm:rent}, whose proof is different.
+Not proved is the pointwise statement that \(\tau^2\eta_t\) increases in \(\tau\) at each date. For \(t=1\) and \(N=1\) it is part (c).
+At later dates the gap \(g_{t-1}\) also moves with \(\tau\), and the bound \(B\le1\) alone does not control its effect when \(y_t\) falls as \(g_{t-1}\) rises.
+The case \(\iota=0\) is treated in Theorems~\ref{uq:thm:iota0} and~\ref{uq:thm:N1iota0}, the case \(a=0\) in Theorem~\ref{uq:thm:a0}. The choice of \(s\) is not covered.
+\par\endgroup

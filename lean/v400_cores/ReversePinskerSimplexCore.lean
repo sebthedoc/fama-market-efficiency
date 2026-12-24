@@ -1,6 +1,6 @@
 /-
 ReversePinskerSimplexCore: the sharp reverse Pinsker constant on a finite state space
-(Theorem 1.47, `lv:thm:K`, of Edition v39.0).
+(Theorem 1.47, `lv:thm:K`).
 
 For a prior `q` with all `q i > 0`, `∑ q i = 1`, at least two states, and `m = min_i q i`:
 

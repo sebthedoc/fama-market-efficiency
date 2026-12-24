@@ -1,0 +1,18 @@
+u0 0.415709884359456  u_c 1.80567367772445  Vx,Vv,VD 0.247141157948 0.127773019272 0.0332396562997  C_l 12.126646  |Phi(34)| 2.7400893e-26
+at 2e-13: {'R1': '2.9001e-12', 'R2': '1.033e-8', 'R3': '1.137e-8', 'J1': '9.8542e-6', 'J1prime': '2.7995e-19', 'J2': '1.0645e-7', 'rho': '1.6544e-8', 'payoff': '1.6684e-7', 'total': '1.0166e-5', 'tau0': '3.2543e-25'}
+largest remainder on the band 1.2025717e-5
+{
+ "program": "remainder_823.py",
+ "p": 8,
+ "cells": 20,
+ "slope_upper_end": "-0.000432400275077685058764",
+ "slope_with_lag_part_upper_end": "-0.000432270617645249810521",
+ "largest_remainder": "1.202571682e-5",
+ "quotient_upper_bound": "-0.000220735385",
+ "increment_upper_bound_2e13": "-4.451907487e-17",
+ "below_printed_quotient": true,
+ "below_printed_increment": true,
+ "PASS": true,
+ "seconds_slope": 68.1,
+ "seconds_remainder": 0.3
+}

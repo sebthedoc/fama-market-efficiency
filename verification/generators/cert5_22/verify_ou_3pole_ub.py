@@ -20,6 +20,10 @@ Certification guarantees (zero floating-point handwaving):
 import time
 import mpmath as mp
 
+# The checks below are assert statements: refuse to run when Python strips them (python -O).
+if not __debug__:
+    raise SystemExit("this program checks by assert; run it without -O")
+
 # Import verified helpers from verify_ou_2pole_ub
 from verify_ou_2pole_ub import (
     A_STR, SIG_STR, K_STR, F_STR, TAU_STR, C_STR, V_LO_STR, V_HI_STR,

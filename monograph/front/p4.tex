@@ -1,0 +1,115 @@
+% Front text of Part 4, Contracts for trading capacity: abstract and introduction. Input after the common sheet and the common opening.
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+
+\section*{Abstract}
+
+An informed trader pays for the capacity to trade. The price is the best public estimate given the order flow, the value is a Brownian motion or reverts to its mean, and the trader must only cover the costs. Which rules on capacity then force the price to stay wrong? A cap does. If capacity cannot exceed a finite level, the long-run mean squared error of every solvent profile is at least an explicit positive number, whatever the capacity costs. A charge does not. If capacity is paid for only while it is used, and arbitrarily large amounts can be had at a finite charge, however high, there are solvent profiles with an error as small as one likes. With a charge proportional to the size of orders, the least error at a small required surplus $F$ is of exact order $F/\ln(1/F)$. Other sections treat capacity committed in advance. The results concern what a solvent market can do, not what traders choose to do in equilibrium, which is the subject of Part~5. No independent human referee has examined the proofs.
+
+\section*{Introduction}
+
+\subsection*{The problem}
+
+Trading on information needs capacity: machines, credit, staff, a place in the queue. Whoever sets the rules of a market can act on it in two ways. One is to make it expensive, by a fee, a tax or a rent. The other is to limit it, by a cap on message rates or on the speed of orders. Both make informed trading harder. Do they do the same to the price?
+
+The question asked here is narrow, so that it has an exact answer. Informed trading has to pay for itself: over a long time the gains must cover the bills. Which rules on capacity then make it impossible that the price is nearly right all the time?
+
+The model is the moving market of the common sheet. The value is $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$ and $\Sigma>0$, the public sees the order flow $dQ=x\,dt+\sz\,dB$, and $(\mu_0,W)$ is independent of the noise $B$. The price is $p_t=\E[\mu_t\mid Q\text{ up to }t]$, and $e=\mu-p$. One trader observes $\mu$ and $Q$, may use private coins that are independent of $(\mu_0,W,B)$, and sends orders at the rate $x_t$ with capacity $T_t\ge0$. This costs $x_t^2/(2T_t)+K(T_t)$ per unit of time. The function $K$ is the rent, with $K(0)=0$: capacity is taken on demand and paid for while it is used. The surplus $\Pi$ is the long-run mean of $xe$ minus these costs, and $V$ is the long-run mean of $e^2$, both as lower limits. A profile is \emph{solvent} if $\Pi\ge0$, or $\Pi\ge F$ if a fixed charge $F$ has to be paid as well. A profile is a prescribed strategy together with the price that is correct for it (Definition~\ref{pq:def:market}). Nobody is assumed to like it.
+
+\subsection*{The main results in words}
+
+\emph{A cap forces an error} (Theorem~\ref{pq:thm:ceiling}). Suppose that no capacity above $\bar T<\infty$ is available: $K(T)=\infty$ for $T>\bar T$. Below $\bar T$ the rent may be anything, even zero. Then every solvent profile has
+\[
+ 2a\sz^2V+4\bar T^2V^2\ \ge\ \sz^2\Sigma .
+\]
+For $a=0$ this reads $V\ge\sz\sqrt\Sigma/(2\bar T)$. The constants are the best possible over all rents with the same ceiling. A direct cap on the order rate does the same, and there solvency is not needed: if $|x|\le M$, then $V\ge\sz^2\Sigma/(M^2+2a\sz^2)$ (Proposition~\ref{tp:prop:volume}(i), with the volume $U=M$).
+
+\emph{A charge does not} (Theorem~\ref{pq:thm:zero}). Suppose instead that $K(T)$ is finite for arbitrarily large $T$. Nothing else is assumed beyond $K(0)=0$. The rent may be as high and as steep as one likes. Then for every $\delta>0$ there is an active profile with $\Pi>0$ and $V<\delta$. A further charge $\phi|x|$ on orders, of any size, changes nothing in this, even if the informed volume is limited as well (Proposition~\ref{tp:prop:volume}(ii)).
+
+Together: if some capacity is available at all, the infimum of $V$ over solvent active profiles is positive exactly when capacity is capped (Corollary~\ref{pq:cor:main}). With several informed traders it is positive exactly when every one of them is capped (Proposition~\ref{pq:prop:N}).
+
+\emph{A required surplus} (Corollaries~\ref{df:cor:log} and~\ref{vc:cor:sharp}). The surplus of the profiles above tends to zero with their error. If a surplus $F>0$ is required, some error has to remain. Let the rent be proportional, $K(T)=kT$ with $k>0$. The least cost of an order rate $x$ is then the charge $\vk|x|$ with $\vk=\sqrt{2k}$. For fixed $(a,\Sigma,\sz,k)$ there are constants $0<c'\le C'$ and $F_0>0$ such that for $0<F<F_0$
+\[
+ \frac{c'F}{\ln(1/F)}\ \le\ \inf\{V:\ \Pi\ge F\}\ \le\ \frac{C'F}{\ln(1/F)} .
+\]
+The infimum is over all privately adapted profiles, with capacity on demand. The upper bound is proved in this part, by a construction that needs only $a\ge0$. The lower bound is proved in Part~5 and printed below among the results used from other parts, for $4ak\le\Sigma$ in the corollary and for $4ak>\Sigma$ in the sentence after it. The logarithm comes from private coins: with public and deterministic schedules of linear orders the least error is of order $F$ (Theorem~\ref{gf:thm:zero}, for $a>0$ and $2k<\Sigma/(2a)$).
+
+\subsection*{The idea}
+
+A price learns from orders that surprise it, and large surprising orders are paid for by the trader. The question is what it costs to remove a given amount of uncertainty from the price. With capacity $T$ the answer for a large order is about $\sz^2/T$ for each natural unit of information, and the rent $K(T)$ drops out, because the order is over so soon that the rent is paid for a very short time.
+
+If capacity is capped, this cost stays away from zero. News arrives all the time, so the price can stay nearly right only if information flows into it all the time, and the more precise the price is, the faster it must flow. The bill grows while the source of income, the error, shrinks. At some level of $V$ the two meet, and this is the bound.
+
+If capacity is not capped, the cost of information can be made as small as one likes by using a huge capacity for a tiny time. The profile in the proof does four things in turn. It is silent for a while, so that an error builds up. It trades moderately and earns money on that error. It removes the remaining error in one violent burst, at almost no cost. Then it keeps the error small for a very long time with many small bursts. The money earned once per cycle pays for all of it. A higher rent makes the bursts shorter and more violent, and does not make them more expensive in the limit.
+
+For a designer the lesson has two sides. A cap guarantees that the price of a market that covers its costs stays somewhat wrong. That may be a cost, and it is also what keeps informed trading funded. A charge on use, paid by a market that only has to break even, guarantees nothing of the kind.
+
+\subsection*{Solvent profiles are not equilibria}
+
+All this concerns what is possible, not what will happen. The profiles with a small error are not claimed to be best replies. If capacity is on demand at a proportional rent, the four main constructions of Sections~\ref{gf:sec} to~\ref{df:sec} (the burst schedule, the rule without a clock and the two profiles with private coins) are not equilibria: against each of their price rules the trader could gain without bound (Corollary~\ref{df:cor:silent}). So one must not read the second result as saying that a market with a charge will have a nearly correct price. Part~5 studies equilibria under such a charge. For one trader and a one-dimensional Gaussian value that reverts to its mean it proves, under the hypotheses stated there, that at a small rent the error of every equilibrium is of the order of the cube root of the rent (Theorem~\ref{cr:thm:cube}). That is a statement about every equilibrium. It does not say that there is one.
+
+Nor does a small cost make the error small in equilibrium for all continuous news. Throughout the main results of this part the value is one number that reverts at one rate (or not at all), and the trader knows nothing else about its future. \citet{sadzikwoolnough2021} study one informed trader with diffusion news, who discounts profits and pays a cost quadratic in the order rate. In the terms used here this is a constant capacity without rent, and a small cost is a large capacity. If the private information has two dimensions whose components revert at different rates, the error in their stationary linear Markov equilibria stays above a positive bound however small the cost is. For a value of one dimension the bound of Theorem~\ref{pq:thm:ceiling} tends to zero as the cap grows, and by Theorem~\ref{pq:thm:zero} no bound is left when capacity can be had on demand in any amount. Neither statement conflicts with theirs: both are about what profiles that cover their costs can reach, and not about equilibria.
+
+The first result is stronger in this respect. A lower bound for every solvent profile holds in particular for every equilibrium whose surplus is not negative.
+
+\subsection*{What the contract does}
+
+How the capacity is contracted matters as much as its price. The table collects the least error of solvent profiles under a rent $kT$, an infimum that need not be attained. In the first three rows $a>0$ and $2k<V_0=\Sigma/(2a)$, and in the third the error variance starts below $V_0$. $F$ is the fixed charge that the surplus has to cover, and the numbers $\ell_t,\ell_G,F_t,C_W>0$ are defined in the theorems.
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\toprule
+Capacity is & Least error & Where\\
+\midrule
+committed and constant & at least $2k$, also for $F=0$ & Theorem CAP (printed below)\\
+committed as a schedule in time & $F/\ell_t$ for $0<F\le F_t$ & Theorem~\ref{dy:thm:frontier}\\
+on demand, orders linear in the error with a deterministic slope & $F/\ell_G$ to first order as $F\downarrow0$ & Theorem~\ref{gf:thm:zero}\\
+on demand, any privately adapted strategy, $a\ge0$ & exact order $F/\ln(1/F)$ & Corollaries~\ref{df:cor:log}, \ref{vc:cor:sharp}\\
+on demand, stationary profiles, value with two states $\pm\Delta$, $\vk<2\Delta$ & $C_WF^2/\ln(1/F)$ to first order as $F\downarrow0$ & Theorem~\ref{ca:thm:tele}\\
+capped at $\bar T$, any rent below, $a\ge0$ & positive, also for $F=0$ & Theorem~\ref{pq:thm:ceiling}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Commitment to a constant level therefore leaves an error even without a cap. The floor $2k$ belongs to that contract and disappears when capacity may vary in time.
+
+One feature does not depend on the contract. If $a>0$, the long-run averages exist and a fixed charge $F>0$ has to be covered, every solvent profile has $V\le V_0(1-F^2/(\sz^2\Sigma))$, for any rule on capacity and any nonnegative cost of trading (Theorem~\ref{la:thm:univ}). A market that is active under a fixed charge $F$ is thus separated from one without information, by a distance of at least $V_0F^2/(\sz^2\Sigma)$. When the charge rises above the largest surplus that the contract allows, informed trading stops and the error jumps.
+
+\subsection*{A map}
+
+The part begins with its two main theorems. They use only the market above and the information bound among the results used from other parts.
+
+\begin{enumerate}[label=--]
+\item \emph{Cap against charge.} Section~\ref{pq:sec} has the main theorems. Section~\ref{tp:sec} compares a cap and a charge at equal volume, and then in two simple models of what traders do. Those models assume a constant price impact, do not follow from the theorems, and have not been tested against data.
+\item \emph{Schedules and other rents.} Chapter~\ref{ch:dynamic-capacity} up to its summary: capacity that is committed but varies in time, rents that are not linear, costs of adjustment.
+\item \emph{Capacity on demand.} Section~\ref{la:sec:od} derives the charge $\vk|x|$ and finds the best reply to a linear price rule. Section~\ref{gf:sec} shows that no positive floor is left, and Section~\ref{cl:sec} that no public clock is needed for this. Section~\ref{df:sec} contains the construction behind $F/\ln(1/F)$ and shows why it is not an equilibrium.
+\item \emph{Threshold rules.} In Chapter~\ref{ch:threshold}, Sections~\ref{rc:sec} and~\ref{tz:sec} show that rules which trade when the error passes a fixed threshold are well defined, and bound them. Sections~\ref{fb:sec} and~\ref{ts:sec} compare their surplus with a bound that is proved for centred profiles whose posterior has a deterministic shape. The sign of the difference is proved near the two ends of the range of $ak/\Sigma$, with interval arithmetic at the upper one and for rules of bounded stiffness at the lower one. In between it is computed. All of this is for a threshold and a slope that stay constant. Nothing is claimed for thresholds that depend on the public state, or for all strategies.
+\item \emph{Proofs for committed capacity.} Appendix~\ref{app:law4}: the equilibrium of the linear game holds against all adapted order rates, and the bound under a cap for schedules is proved without a computer.
+\item \emph{Further results.} Appendix~\ref{app:complements}: values with finitely many states, the effect of a high ceiling, capacities that rivals observe, welfare, several assets. The last sections, from~\ref{cb:sec:mark} on, are separate models with their own notation.
+\end{enumerate}
+
+\subsection*{Related work}
+
+That information should be bought in short strong bursts is a known mechanism. In information theory \citet{verdu1990} studies the largest number of bits per unit of cost. If one input is free, what counts is the best ratio of information to cost over all other inputs, not the cost at a typical one. For a decision maker who acquires information over time, \citet{moscarinismith2001} study the choice of intensity at a convex cost, and \citet{zhong2022} finds that when the signal process can be chosen freely, at a flow cost that depends on its informativeness, information arrives in jumps. Those are problems of one transmitter or one decision maker. Here the information goes into a price, and it has to be paid from the error of that same price.
+
+In the theory of insider trading, \citet{kyle1985} and \citet{back1992} have no cost of trading besides price impact. \citet{cetin2025} studies one insider with a fixed value and a quadratic penalty on the trading rate, on a finite horizon. Without any charge, \citet{chauvayanos2008} give a model in which the uncertainty of the market maker vanishes as trading becomes frequent, while the expected discounted profit of the insider does not. \citet{pagnottaphilippon2018} model investment in trading speed that trading venues make once. For the schedules of Chapter~\ref{ch:dynamic-capacity} two devices of optimal control are used, periodic controls that beat every steady state and a supergradient that certifies a long-run bound. Both are carried out in full there. The subjects are treated in the books of \citet{colonius1988} and \citet{carlsonhaurieleizarowitz1991}.
+
+We are not aware of an earlier statement that, for a market that covers its costs, a positive lower bound for the error exists exactly when capacity is capped, or of the order $F/\ln(1/F)$ in such a market. The search was by topic, author and title. It does not show that no precedent exists.
+
+\subsection*{What is not known}
+
+\begin{enumerate}[label=--]
+\item \emph{A cap together with a rent.} The bound for a cap is exact when capacity below it is free. If $a>0$ and a nondecreasing rent is charged already below the cap, the least error is strictly larger (Proposition~\ref{pq:prop:strict}). Its value is not known, and for $a=0$ the strict inequality is open.
+\item \emph{Standby charges.} The second result needs $K(0)=0$. A charge that is paid also when no capacity is used is a required surplus. If the rest of the rent is proportional, a positive floor then remains by Corollary~\ref{vc:cor:sharp} and the sentence after it. If there is no other rent, a charge below $\sz\sqrt\Sigma$ leaves none (Remark~\ref{pq:rem:scope}). For other rents the question is open.
+\item \emph{The constant.} The two sides of $F/\ln(1/F)$ have different constants. Whether the ratio has a limit, and which, is open.
+\item \emph{Rules without memory.} Whether orders that depend on the current error alone leave a positive floor under a proportional charge is open (Section~\ref{cl:sec:open}).
+\item \emph{Equilibrium.} Whether the game in which traders rent capacity on demand and then trade has an exact equilibrium is open for a Gaussian value (Section~\ref{df:sec:open}).
+\item \emph{The largest fixed charge.} With capacity on demand the largest surplus over all strategies is not known. For $a>0$ it is bounded on both sides in Theorem~\ref{la:thm:univ}.
+\item \emph{Limits of another kind.} Caps on inventory, traders who do not know the value exactly, private information of several dimensions about one value, and news that jumps are not covered by the main theorems, except that Section~\ref{ca:sec:tele} treats values with finitely many states.
+\end{enumerate}
+
+\subsection*{How this part is built}
+
+This part can be read without the others. Results of other parts that its proofs use are printed under the heading ``Results used from other parts'', with all hypotheses. The main theorems have mathematical proofs, and no part of them is computed. Three statements rest on interval or ball arithmetic: the positive sign in Theorem~\ref{ts:thm:large}, the half of Corollary~\ref{ts:cor:change} that uses this sign, and Corollary~\ref{cb:cor:deflation}. The storage function in the imported bound under a cap was first found with a computer; Theorem~\ref{fr2:T:sharp} proves its existence without one. Statements called numerical results are floating-point computations without a certificate. Independent human referees have not examined the proofs.
+\par\endgroup

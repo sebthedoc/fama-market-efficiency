@@ -32,7 +32,7 @@ def taskA(arg):
     rng = random.Random(seed)
     res = dict(states=0, id_dyn=0.0, id_one=0.0, id_kin=0.0, id_cvx=0.0, id_Psi=0.0, id_lin=0.0,
                viol={}, bad_rho=0, bad_y=0, bad_dead=0, bad_n1a=0, bad_n1b=0, bad_cap=0, capstates=0,
-               pers=0, pers_fail=0, minratio=9.0, bad_r=0, bad_win=0, auto=0, bad_auto=0, bad_eta=0)
+               pers=0, pers_fail=0, minratio=9.0, bad_r=0, bad_win=0, auto=0, bad_auto=0, bad_eta=0, bad_iii=0, n_iii=0, bad_p3=0)
     for _ in range(n):
         P = rand_econ(rng)
         N, al2, q, chi = P
@@ -75,6 +75,7 @@ def taskA(arg):
             res['bad_y'] += not (s1[1] > y)
             res['bad_r'] += not (r1 >= r)
             res['bad_eta'] += not (eta1 > N * eta)
+            res['bad_iii'] += not (phi1 < al2 * q * q * vth * th1 ** 4)
             if N >= 2:
                 res['bad_dead'] += not (eta1 >= 1)
             else:
@@ -92,6 +93,8 @@ def taskA(arg):
                         res['auto'] += 1
                         res['bad_auto'] += not (e * P2 * b > 0.25)
                 if d['psi1'] > 0:
+                    res['n_iii'] += 1
+                    res['bad_p3'] += not (1 - 2 * y < e * e * Pq / (1 + math.sqrt(1 - (2 - e) * e * Pq)) ** 2)
                     s2 = fwd(P, *s1)
                     d2 = step_data(P, s1, s2)
                     res['pers'] += 1
@@ -187,7 +190,7 @@ def partC():
     check('C2 kappa_t <= 1/4 on the same path', max(Ks) < 1)
     check('C3 agreement with the block-Newton solver of the earlier edition (stored: +0.0013878074 at t = 5, y = 0.2920998777, 0.2962685632)',
           abs(max(rhos) - 1 - 0.0013878074) < 2e-8 and i == 4 and abs(path[4][1] - 0.2920998777) < 2e-8 and abs(path[5][1] - 0.2962685632) < 2e-8)
-    orbs, st2, w, ch = manifold(P, nstart=12)
+    orbs, st2, w, ch = manifold(P, nstart=150)
     mr = -9; mK = -9; hm = 9; glo = 1e99; ghi = 0
     for o in orbs:
         Ko = []
@@ -225,7 +228,7 @@ def partC():
         row = []
         for al2 in (0.1, 0.3, 0.5, 0.7, 0.9):
             Pq = (1, al2, q, 1e-6)
-            o2, *_ = manifold(Pq, nstart=6)
+            o2, *_ = manifold(Pq, nstart=60)
             row.append(max(step_data(Pq, a, b)['rho'] for o in o2 for a, b in zip(o[:-1], o[1:])) - 1)
         print(f"     q = {q}: " + "  ".join(f"al2={a}: {v:+.2e}" for a, v in zip((0.1, 0.3, 0.5, 0.7, 0.9), row)))
     # optional cross-check with the Newton solver of the earlier edition, if a copy is present in ref/
@@ -271,6 +274,9 @@ if __name__ == '__main__':
     check('A N = 1: K > 1 iff-part y\' phi\' < alpha^2 q^2 vth y', sum(r['bad_n1b'] for r in A) == 0)
     check('A K > 1 implies eta\' > N eta', sum(r['bad_eta'] for r in A) == 0)
     check('A N = 1: K > 1 implies q vth > phi\'(e+y\')/e, y\' > 1 - e q vth, and the lower bound on q vth\'', sum(r['bad_win'] for r in A) == 0)
+    check('A K > 1 implies phi\' < alpha^2 q^2 vth theta\'^4', sum(r['bad_iii'] for r in A) == 0)
+    n3 = sum(r['n_iii'] for r in A)
+    check(f'A N = 1: K > 1 and next state admissible implies the bound on 1 - 2y ({n3} states)', sum(r['bad_p3'] for r in A) == 0 and n3 > 0)
     na = sum(r['auto'] for r in A)
     check(f'A N = 1: automatic persistence, e q vth\' y\' > 1/4 when g_e(y\') >= 0 ({na} states)', sum(r['bad_auto'] for r in A) == 0 and na > 0)
     cs = sum(r['capstates'] for r in A)
@@ -323,3 +329,4 @@ if __name__ == '__main__':
     check(f'D rent k increasing in the cost parameter on {len(D2)} economies x 9 values of chi', mono, f'smallest ratio of consecutive rents {minstep:.3f}')
     pool.close()
     print(f"\nchecks: {CHECKS[0]}, failures: {CHECKS[1]}")
+    sys.exit(1 if CHECKS[1] else 0)

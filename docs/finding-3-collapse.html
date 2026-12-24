@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Finding 3: Capacity cost (Law IV) | The Price of Being Right</title>
-  <meta name="description" content="Finding 3: Capacity cost (Law IV): statement, evidence and scope in edition v40.1.">
+  <title>Rented capacity: a floor and a largest bill | The Price of Being Right</title>
+  <meta name="description" content="Rented capacity: a floor and a largest bill.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,12 +13,13 @@
       <a class="brand" href="index.html">The Price of Being Right</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="index.html">Overview</a>
-        <a class="active" href="results.html">Main Results</a>
+        <a href="results.html">Nine parts</a>
         <a href="implications.html">Implications</a>
         <a href="empirical.html">Empirical</a>
         <a href="literature.html">Literature</a>
         <a href="results-lean.html">Lean 4</a>
         <a href="method.html">How It Was Built</a>
+        <a href="history.html">Changes</a>
         <a href="reviews.html">Reviews</a>
         <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
       </nav>
@@ -26,55 +27,15 @@
   </header>
 
   <main>
-<p class="kicker">Core Finding 3 of 5 &middot; <a href="index.html">&larr; Overview</a> &middot; <a href="results.html">Main Results</a></p>
-<h1>Price discovery ends discontinuously above a spending threshold (Law IV)</h1>
-<p class="lead">When execution capacity is rented, what a price error can pay for is bounded. The bound has a floor of twice the marginal capacity cost, a cubic law at its peak and a fold beyond which only inactivity is solvent.</p>
-<nav class="subnav" aria-label="Core findings">
-<a href="finding-1-competition.html">1. Competition (Law III)</a>
-<a href="finding-2-invisibility.html">2. Invisibility (Theorem A)</a>
-<a class="active" href="finding-3-collapse.html">3. Collapse (Law IV)</a>
-<a href="finding-4-tails-and-stealth.html">4. Stealth and tails</a>
-<a href="finding-5-verification.html">5. Verification</a>
-</nav>
-<div class="toc"><p class="toc-title">On this page</p><ol>
-<li><a href="#setup">Envelope</a></li>
-<li><a href="#cubic">Cubic law and worked values</a></li>
-<li><a href="#fold">The fold</a></li>
-<li><a href="#beyond">Beyond constant capacity</a></li>
-<li><a href="#scope">Scope</a></li>
-</ol></div>
-<h2 id="setup">1. Envelope</h2>
-<p>Insiders rent constant capacity <em>T</em> at flow cost <em>f</em> + <em>kT</em> and pay <em>x</em><sup>2</sup>/(2<em>T</em>) to trade at rate <em>x</em>. The fundamental has innovation variance &Sigma; and mean reversion <em>a</em>. With <em>V</em><sub>0</sub> = &Sigma;/(2<em>a</em>) and <em>V</em><sub>&infin;</sub> = 2<em>k</em>, the spending that a time-averaged error <em>V</em> can fund is</p><div class="mono-block">&Phi;(V) = &sigma;_z &radic;(&Sigma; &minus; 2aV) (1 &minus; &radic;(2k / V))</div><p>Every solvent constant-capacity profile funding <em>F</em> has <em>V</em> &ge; <em>v</em>*(<em>F</em>), the smallest solution of &Phi;(<em>V</em>) = <em>F</em> on [2<em>k</em>, <em>V</em><sub>0</sub>]. The bound needs no Gaussianity; in the Gaussian market it is attained.</p>
-<h2 id="cubic">2. Cubic law and worked values</h2>
-<div class="mono-block">V1^3 = V0^2 V&infin;
-F_c = &Phi;(V1) = &sigma;_z &radic;&Sigma; (1 &minus; (V&infin;/V0)^(1/3))^(3/2)</div><p>Here <em>a</em> &gt; 0 and &Sigma; &gt; 4<em>ak</em>.</p><div class="table-wrap"><table>
-<thead><tr><th>Competitive floor V&infin;/V0</th><th>Error at the peak V1/V0</th></tr></thead>
-<tbody>
-<tr><td class="num">0.01%</td><td class="num">4.6%</td></tr>
-<tr><td class="num">0.1%</td><td class="num">10.0%</td></tr>
-<tr><td class="num">1%</td><td class="num">21.5%</td></tr>
-<tr><td class="num">5%</td><td class="num">36.8%</td></tr>
-<tr><td class="num">10%</td><td class="num">46.4%</td></tr>
-<tr><td class="num">25%</td><td class="num">63.0%</td></tr>
-</tbody>
-</table></div>
-<h2 id="fold">3. The fold</h2>
-<p>For 0 &lt; <em>F</em> &lt; <em>F</em><sub>c</sub> the solvent variances form an interval between two roots, which merge at <em>V</em><sub>1</sub> with a square-root fold. The minimum solvent error rises continuously from 2<em>k</em> at <em>F</em> = 0 to <em>V</em><sub>1</sub> at <em>F</em> = <em>F</em><sub>c</sub>, and then jumps to <em>V</em><sub>0</sub>: above the threshold only inactivity is solvent.</p><p>Under free entry at a fee per insider the realised error climbs a staircase as insiders leave one at a time and reaches <em>V</em><sub>1</sub> when one remains. A fixed monopolist is the special case that shows no change beforehand.</p>
-<h2 id="beyond">4. Beyond constant capacity</h2>
-<ul><li>Committed time-varying schedules and adjustment costs keep <em>F</em><sub>c</sub> and the fold but remove the floor 2<em>k</em>.</li><li>Privately state-contingent capacity raises the threshold above <em>F</em><sub>c</sub>.</li><li>With capacity rented on demand the best reply to a linear price is a barrier policy (value 0.5747 against 0.3922 committed at the benchmark), and for a Brownian fundamental the static floor over deterministic-shape strategies is 2<em>k</em>/3. That floor does not extend to all privately adapted strategies: with private randomisation, push decoys reach variance of order <em>F</em> / ln(1/<em>F</em>) (Section 10.12; prescribed profiles, not equilibria).</li><li>With a mean-reverting fundamental, public periodic Gaussian bursts leave no positive floor across all adapted profiles (Section 10.8). The public schedule is not needed, and with private randomisation no floor linear in the profit holds (Sections 10.11 and 10.12: order <em>F</em> / ln(1/<em>F</em>) for <em>a</em> &ge; 0, with no decoy profile an equilibrium); the order of the least variance is open.</li><li>The collapse bound follows from the innovations theorem alone for order rules of linear growth (Section 10.9).</li><li>With privately adapted capacity and a two-state fundamental the variance has no positive floor (Theorem I.3).</li><li>A continuum bound for variable capacity is computer-assisted at the benchmark and analytic in a stated range (Section 4.4, Theorems E.20 and E.24).</li><li>Every equilibrium of the on-demand capacity game whose price rule is square integrable on Brownian paths earns surplus at least <em>F</em><sub>c</sub>(2<em>k</em>/&pi;), 0.4656 at the benchmark (Section 10.13; no equilibrium is shown to exist). The gap between the best threshold rule found and <em>F</em><sub>c</sub>(<em>k</em>/3) changes sign near <em>a</em><sub>*</sub> &asymp; 0.15 to 0.16 (Section 10.14; numerical only).</li></ul>
-<h2 id="scope">5. Scope</h2>
-<ul><li>Pre-committed constant capacity, public capacity information, an ergodic objective and Gaussian noise.</li><li>Equilibrium uniqueness is within stationary linear profiles.</li><li>Lean covers algebraic cores and the equilibrium conditions from a discrete price process (<code>LawIVPriceProcess</code>).</li></ul>
-<div class="card-grid" style="grid-template-columns:1fr 1fr;">
-<a class="nav-card" href="finding-2-invisibility.html"><h3>&larr; Invisibility</h3><p>Theorem A.</p></a>
-<a class="nav-card" href="finding-4-tails-and-stealth.html"><h3>Next: Stealth and tails &rarr;</h3><p>Nonlinear deviations, certificates and heavy tails.</p></a>
-</div>
+<h1>Rented capacity: a floor and a largest bill</h1>
+<p>If informed trade rents its capacity in advance, at a constant level in a stationary Gaussian market, and pays its bills, the long-run error is at least twice the rent, and above a largest fixed charge informed trade stops (Law IV).</p>
+<p>The floor belongs to that contract. With capacity paid only while used, Part 4 shows solvent profiles with errors as small as one likes, and Part 5 studies what equilibria do when trading carries a charge per unit.</p>
+<p><a href="results.html#part-1">Part 1: The four laws &rarr;</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/parts/the-price-of-being-right-v41.0-part1.pdf">PDF</a></p>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
-      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
-    </div>
+    <p>Sebastian Sonntag, Tampere University. Edition v41.0, 24 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
   </footer>
 </body>
 </html>

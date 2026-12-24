@@ -1,0 +1,284 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\section[The cube-root law]{How wrong prices stay in equilibrium: the cube root of the charge}\label{cr:sec}
+
+\subsection{The result}
+
+How large is the pricing error when correcting prices costs a little? Theorem~\ref{ve:thm:sub} bounds the error by the
+profit of the informed trader. In equilibrium that profit is nearly the largest possible one when the charge is small. This section shows what
+follows: a trader who keeps nearly all of the attainable profit spends little on trading. At a given charge this limits how much is traded, and limited trading leaves an error.
+
+Let $V_H$ be the mean error variance on $[0,H]$. Consider the capacity game with capacity on demand, a trader who may use every privately adapted strategy, and $k\le V_0/15$. Then every equilibrium satisfies
+\[
+ 1.7\cdot10^{-4}\,(kV_0^2)^{1/3}\ \le\ \liminf_HV_H\ \le\ \limsup_HV_H\ \le\ 3.26\,(kV_0^2)^{1/3}
+\]
+(Theorem~\ref{cr:thm:cube}). Nothing is assumed about the price rule beyond the definition of an equilibrium. Whether an equilibrium of
+this game exists is open; for small $k$ an approximate one is known (Theorem~\ref{dx:thm:main}). For a finite horizon and a ceiling on the order rate, Theorem~\ref{cr:thm:eps} gives such a band for approximate equilibria, and these exist.
+
+As $\vk=\sqrt{2k}$ is the charge per unit traded, $V$ is of order $\vk^{2/3}$ and the typical error $\sqrt V$ of order $\vk^{1/3}$. The two constants are far apart. What is proved is the exponent as $k\to0$, not a numerical comparison
+of two given charges, and not that the error is monotone in the charge.
+
+The setting and the notation are those of Section~\ref{ve:sec}, with (N1) to (N3), $V_0=\Sigma/(2a)$ if $a>0$ and $V_0=\infty$ if $a=0$, and $2k<V_0$. For a profile let
+$V=\liminf_HV_H$, $\Pi=\liminf_H\Pi_H$ and $\varpi=\Pi/\cz$. By Lemma~\ref{ve:lem:budget} $\varpi\le1$.
+
+\subsection{Sharper constants}
+
+\begin{proposition}\label{cr:prop:C}
+\begin{enumerate}[label=(\roman*)]
+\item Theorem~\ref{ve:thm:sub}(ii) holds with $C_*=56$, and with $C_*=18$ for centred profiles.
+\item If $\Pi\ge0.4\,\cz$ then $V\ge\mathsf v\,h^2$, with $\mathsf v=2.53\cdot10^{-3}$, where $h=\vk/2$, or $h=\vk$ if the profile is centred.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Use Theorem~\ref{ob:thm:gen}(ii) in place of Proposition~\ref{ve:prop:block}. By (N3) and $|\nu|\le|e_s|+|\xi|$,
+\[
+ W\le\bigl(\sqrt{\E e_s^2}+2s_\tau e^{-c^2/(4s_\tau^2)}\bigr)^2 ,
+\]
+because $\E[((|\xi|-c)^+)^2]\le4s_\tau^2e^{-c^2/(2s_\tau^2)}$. This is concave in $\E e_s^2$, so blocks are averaged as before \eqref{ve:eq:master}. Let $\eta$ make the entries of the maximum equal, and let
+$s=s_\tau/h$, $\hat c=c/h$, $\hat w=w/h$, $\hat z=z/h$, $\hat V=V/h^2$, $b=\ell+\beta_\theta$, where $2\hat c+2\hat z=1-\hat w$. As in Theorem~\ref{ve:thm:sub}, $4ak\le\Sigma$ gives $a\tau\le s^2/2$ for both values of $h$, and in the limit $H\to\infty$
+\begin{equation}\label{cr:eq:R}
+ \frac\Pi\cz\le\mathsf R(\hat V)=\frac{e^{s^2/2}}s\Bigl\{\hat W\Bigl[\frac{\sqrt{b/2}}{\hat z}+\frac{4\theta\hat z(1+\hat c/\hat z)^2}{\hat w^2\sqrt{2b}}\Bigr]+\frac{\hat z\,e^{-\ell-1}}{\sqrt{2b}}\Bigr\},\quad
+ \hat W=\bigl(\sqrt{\hat V}+2se^{-\hat c^2/(4s^2)}\bigr)^2 .
+\end{equation}
+(i) Let $L=\ln(\mathrm e+k/V)$, $\ell=L-1$, $\hat c=0.24$, $\hat w=0.03$, $\theta=0.0002$ and $s^2=\hat c^2/(2(L+a_0))$ with $a_0=1$, and $a_0=2$ if centred. Since $e^{-L}\le V/k$, the right side is at most $\frac VkL$ times a function of $L$ that decreases. Indeed $\hat W\le\frac Vk(\sqrt g+2se^{-a_0/2})^2$ with $g=k/h^2$, which is $2$, and $\frac12$ if centred, and $s$ decreases in $L$. The other factors are constants times
+$e^{s^2/2}$, $\sqrt{(L+a_0)b}/L$ and $\sqrt{(L+a_0)/b}/L$ with $b=L-1+\beta_\theta$. The first root decreases because $a_0>0$ and $\beta_\theta>1$, the second because $\frac1{2(L+a_0)}<\frac1L$.
+Interval arithmetic gives a value below $56$ at $L=5.5$, and below $18$ at $L=4.2$ for centred profiles. If the claim failed, $L$ would be larger than this, as in Theorem~\ref{ve:thm:sub}.
+
+(ii) $\mathsf R$ is nondecreasing, and interval arithmetic gives $\mathsf R(\mathsf v)<0.399$ at $\hat c=0.24016$, $\hat w=0.03094$, $s=0.063277$, $\theta=2.3001\cdot10^{-4}$, $\ell=2.8157$.
+\end{proof}
+
+As $V\to0$ the method gives the constants $32$ and $8$.
+
+\subsection{The universal frontier}
+
+\begin{theorem}[raising the charge on paper]\label{cr:thm:front}
+Every profile with $\varpi\ge0.4$ satisfies
+\[
+ V\ \ge\ \min\Bigl\{\frac{\kappa_*\,k}{(1-\varpi)^2},\ \frac{\mathsf v}4V_0\Bigr\},\qquad\kappa_*=4.55\cdot10^{-4},
+\]
+and for centred profiles $\kappa_*=1.82\cdot10^{-3}$, with $\mathsf vV_0$ in the second entry. The second entry is absent for $a=0$. No optimality of the orders is assumed.
+\end{theorem}
+
+\emph{In plain words.} A trader's revenue cannot exceed $\cz$ per unit of time in the long run. If she keeps the share $\varpi$ of it as profit, she pays at most the share $1-\varpi$ in charges. Judge the same orders at a charge several times higher. She
+still shows a good profit, because she pays so little. But a profit at a high charge needs an error in proportion to the square of the charge. The orders and the prices have not changed, so that error is there already. The theorem does not assume that she trades well, and it does not say that a large error goes with a large profit.
+
+\begin{proof}
+Let $A=1-\varpi\le0.6$. By Lemma~\ref{ve:lem:budget} the revenue $\E[xe]$ is on average at most $\cz$, up to a term that vanishes as $H\to\infty$. So the charge paid is small:
+$\vk\,\E|x|\le A\cz$ on average, in the same sense. Judge the same orders, at the same prices, at the charge $s\vk$ with $s\ge1$. The profile and its error do not change, and its surplus falls by
+$(s-1)\vk\,\E|x|$ to at least
+\[
+ \cz\bigl(\varpi-(s-1)A\bigr)=\cz(1-sA) .
+\]
+The proof of Proposition~\ref{cr:prop:C}(ii) with $s^2k$ in place of $k$ needs only $4as^2k\le\Sigma$, that is $s^2\le V_0/(2k)$, with equality allowed. If $A=0$, every such $s$ may be used, and the claim follows with $s^2=V_0/(2k)$, or with $s\to\infty$ if $a=0$. Let $A>0$. If $s=0.6/A$ satisfies this, the surplus is at least $0.4\,\cz$ and
+$V\ge\mathsf v\,s^2k/2=0.18\,\mathsf v\,k/A^2$. If not, take $s^2=V_0/(2k)$, which is at least one and less than $(0.6/A)^2$. Then again $1-sA\ge0.4$, and
+$V\ge\mathsf vV_0/4$. In the centred case $h^2=2s^2k$ is four times larger.
+\end{proof}
+
+\begin{theorem}[one function of the profit share]\label{cr:thm:f}
+Let $a=0$, and let the news be $\sqrt\Sigma\,W$ with a Brownian motion $W$. For $0<\varpi<1$ let $k\,f(\varpi)$ be the infimum of $V$ over all profiles with $\Pi\ge\varpi\cz$ and any initial law of the fundamental and initial public information with $\E\mu_0^2<\infty$. Then $f$ does not depend on
+$(\Sigma,\sz,k)$. There are universal $0<c<C$ with
+\[
+ \frac{c\,\varpi}{(1-\varpi)^2\ln(\mathrm e+1/\varpi)}\ \le\ f(\varpi)\ \le\ \frac{C\,\varpi}{(1-\varpi)^2\ln(\mathrm e+1/\varpi)} ,
+\]
+and explicitly $f(\varpi)\ge\kappa_*(1-\varpi)^{-2}$ for $\varpi\ge0.4$ and $f(\varpi)\le\frac4\pi(1-\varpi)^{-2}$ for all $\varpi$.
+\end{theorem}
+
+\emph{In plain words.} For a value that moves like a Brownian motion, the least error that is compatible with a given profit depends on one number only: the share of the largest possible profit that the trader keeps. The strength of the news and of the noise drops out, and the charge enters as a factor. If the share is small, the least error is nearly proportional to it. If the share is close to one, the least error grows like one over the square of the missing part, because such a trader can spend almost nothing on charges and therefore trades little. The function is known up to constant factors. The theorem is about all strategies and does not say which share an equilibrium has.
+
+
+\begin{proof}
+\emph{Scaling.} The class of initial laws is invariant under changes of scale. Measure time in units of $k/\Sigma$, values in units of $\sqrt k$ and the flow in units of $\sz\sqrt{k/\Sigma}$. The new parameters are $\Sigma=\sz=k=1$, the order rate becomes $x\sqrt k/\cz$, and the surplus rate becomes $\Pi/\cz$.
+\emph{Lower bound.} Theorem~\ref{cr:thm:front} for $\varpi\ge0.4$ and Proposition~\ref{cr:prop:C}(i) for $\varpi<0.4$. \emph{Upper bound.} The rule $x=\beta e$ with its Kalman--Bucy price has in the limit
+$\beta V=\cz$ and $\Pi=\cz(1-\sqrt{4k/(\pi V)})$; for given $\varpi$ choose $V=\frac4\pi k(1-\varpi)^{-2}$. For small $\varpi$ use Corollary~\ref{df:cor:log}, and in between the linear rule.
+\end{proof}
+
+For $a>0$ the linear rule gives $\varpi=\sqrt{1-V/V_0}\,(1-\sqrt{4k/(\pi V)})$, and the least variance depends on $k/V_0$ too.
+
+\subsection{The law in equilibrium}
+
+The equilibrium enters through one fact: whatever the market believes, the trader can earn what the best Gaussian linear profile earns. Theorem~\ref{sr:thm} proves more: against every real-valued price rule she can earn the best centred surplus. The band needs only the value of the linear profile, and for it the following strategy is explicit.
+
+\begin{proposition}[guaranteed payoff against every price rule]\label{cr:prop:guard}
+Let $a>0$, $2k<V_0$ and $u=(4k/(\pi V_0))^{1/3}$, so $F_c(2k/\pi)=\cz(1-u)^{3/2}$. Let $\mathfrak p$ be any real-valued price rule and $\eta>0$.
+\begin{enumerate}[label=(\roman*)]
+\item If $\mu_0\sim N(0,V_0)$, there is a strategy whose expected payoff rate against $\mathfrak p$ is at least $F_c(2k/\pi)-\eta$ at every $t\ge0$.
+\item If $\E\mu_0^2<\infty$, there is a strategy that is silent up to $T_0=-\ln(1-u)/(2a)$ and has this property at every $t\ge T_0$.
+\end{enumerate}
+So the supremum of the payoffs against $\mathfrak p$ is at least $F_c(2k/\pi)$ for the long-run average, and every equilibrium has $\Pi\ge F_c(2k/\pi)$.
+\end{proposition}
+
+The idea is to follow the linear rule while the price is moderate and to trade slowly against the price when it is absurd.
+
+\begin{proof}
+\emph{The strategy.} (i) Let $\gamma=uV_0$ and $\beta=c(\gamma)/\gamma$ with $c(\gamma)=\sz\sqrt{\Sigma-2a\gamma}$. Fix $\varepsilon>0$ and let $n>\vk$. Let
+$\mathsf G_t=\{|\mathfrak p_t(Q)|\le n\}$, an event of the public record, and put
+\[
+ x_t=\beta(\mu_t-m_t)\ \text{on }\mathsf G_t,\qquad x_t=-\varepsilon\operatorname{sign}\mathfrak p_t(Q)\ \text{off }\mathsf G_t ,
+\]
+where $m$ and $v$ are the functionals of the flow given by $m_0=0$, $v_0=V_0$ and
+\begin{align*}
+ dm&=-am\,dt+\sz^{-2}\beta v\,\mathbf 1_{\mathsf G}\,dQ,\\
+ \dot v&=\Sigma-2av-\sz^{-2}\beta^2v^2\,\mathbf 1_{\mathsf G}.
+\end{align*}
+The coefficients of the equation for $v$ are bounded on each path and $0<v\le V_0$.
+
+\emph{Existence.} Let $Q/\sz$ be a Brownian motion independent of $\mu$ under a reference law. Then $m$ is a stochastic integral with a bounded integrand, so $m_t$ and $\mu_t$ have Gaussian tails, and
+$|x|\le\beta(|\mu|+|m|)+\varepsilon$. Novikov's criterion holds on short intervals, and Girsanov's theorem makes $x$ the rate of $Q$. As in the proof of Theorem~\ref{ef:thm:pos} the laws on $[0,H]$ are consistent in $H$. A strategy is a probability space with its law (Section~\ref{ef:sec:setting}), so no strong solution is needed and no regularity of the price rule is used.
+
+\emph{The filter.} The rate $x$ is affine in $\mu$ with coefficients that depend on the flow. So, given $\FQ_t$, $\mu_t$ is Gaussian \citep{liptsershiryaev2001} with variance $v_t$, and its mean is $m_t$. Indeed, if $\hat m$ is the mean, then $\E[x\mid\FQ]=\beta(\hat m-m)$ on $\mathsf G$, and the gain vanishes off $\mathsf G$. So $\delta=\hat m-m$ solves
+$\dot\delta=-(a+\sz^{-2}\beta^2v\,\mathbf 1_{\mathsf G})\delta$ with $\delta_0=0$, and $\delta=0$. Hence $\E[x\mid\FQ]=0$ on $\mathsf G$. In particular $\E x_t^2\le\beta^2V_0+\varepsilon^2$.
+
+\emph{The variance.} By the choice of $\beta$, $\dot v=0$ at $v=\gamma$ on $\mathsf G$, and $\dot v>0$ there off $\mathsf G$. As $v_0\ge\gamma$, $v_t\ge\gamma$ for all $t$.
+
+\emph{The payoff rate.} On $\mathsf G_t$ the price is bounded by $n$ and is multiplied by an order with conditional mean zero. So the conditional payoff rate is $\beta v-\vk\beta\sqrt{2v/\pi}$. It is increasing in $v$ for $v\ge k/\pi$, and
+$\gamma=4k/(\pi u^2)$ is larger than this. So it is at least its value at $\gamma$, which is $\cz\sqrt{1-u}\,(1-u)=F_c(2k/\pi)=:\Phi$. Off $\mathsf G_t$ the payoff rate is at least $\varepsilon(n-\vk)-\varepsilon|\mu_t|$. Its negative
+part is integrable, so the payoff is defined, possibly as $+\infty$. Let $q$ be the probability of the complement of $\mathsf G_t$ and $N=\varepsilon(n-\vk)-\Phi>0$ for large $n$. The expected payoff rate at $t$ is at least
+\[
+ \Phi(1-q)+\varepsilon(n-\vk)q-\varepsilon\,\E\bigl[|\mu_t|;\mathsf G_t^c\bigr]\ \ge\ \Phi+Nq-\varepsilon\sqrt{V_0q}\ \ge\ \Phi-\frac{\varepsilon^2V_0}{4N} .
+\]
+The last bound does not depend on $t$ and tends to $\Phi$ as $n\to\infty$.
+
+(ii) Apply the construction from $T_0$ on to $\mu_t-e^{-at}\mu_0$, whose variance $V_0(1-e^{-2at})$ is $\gamma$ at $T_0$. The orders and the flow are then independent of $\mu_0$. On $\mathsf G_t$ the order has mean zero given the flow, so the part $e^{-at}\mu_0$ of the fundamental
+adds nothing to the expected payoff there. Off $\mathsf G_t$ the bound is as before with $\sup_t\E\mu_t^2$ in place of $V_0$.
+
+The last claims follow by averaging over time and from the definition of an equilibrium.
+\end{proof}
+
+\begin{theorem}[cube-root law]\label{cr:thm:cube}
+Let $a>0$, let the fundamental be the Ornstein--Uhlenbeck process, $\mu_0\sim N(0,V_0)$, and let $k\le V_0/15$. Put $u=(4k/(\pi V_0))^{1/3}$. Every equilibrium of the capacity game with capacity on demand satisfies
+\[
+ 1.7\cdot10^{-4}\,(kV_0^2)^{1/3}\le\liminf_HV_H\le\limsup_HV_H\le V_0\bigl(1-(1-u)^3\bigr)\le3uV_0<3.26\,(kV_0^2)^{1/3} .
+\]
+If the equilibrium is centred, the lower constant is $6.8\cdot10^{-4}$.
+\end{theorem}
+
+\emph{In plain words.} Let the value be a single number that reverts to its mean with Gaussian news of constant volatility, and let the charge be proportional to the amount traded. If trading costs little, the typical error of the price in every equilibrium is of the order of the cube root of the charge. It is not larger, because the trader can always secure a large profit, and she cannot make it without teaching the public what she knows. It is not smaller, because this profit leaves only a small share of her revenue for charges, and a smaller error would need more trade than this share can pay for. The two constants are far apart. The theorem does not say that an equilibrium exists, nor that a somewhat higher charge always leaves a larger error.
+
+\begin{proof}
+Here $u=V_1(2k/\pi)/V_0<0.44$. By Proposition~\ref{cr:prop:guard} the surplus has
+$\varpi\ge(1-u)^{3/2}\ge1-\frac32u$. By Lemma~\ref{ve:lem:budget} $(\Pi_H/\cz)^2\le1-V_H/V_0+o(1)$, so $\limsup_HV_H\le V_0(1-\varpi^2)$. This is the upper bound. For the lower bound, (N1) to (N3) hold
+because $W$ and $B$ are independent $\mathcal G$-Brownian motions. Also $\varpi\ge(0.56)^{3/2}>0.41$. In Theorem~\ref{cr:thm:front} the first entry is at least
+$\kappa_*k/(\frac94u^2)=\frac49(\frac\pi4)^{2/3}\kappa_*(kV_0^2)^{1/3}$, and the second is larger than this for $k\le V_0/15$. Insert $\kappa_*$.
+\end{proof}
+
+Theorem~\ref{ve:thm:sub} alone, without the joint estimate of Lemma~\ref{ob:lem:joint}, gives the lower constant $3.6\cdot10^{-5}$ in the same range, with the charge raised by the factor $0.63/(1-(1-u)^{3/2})$. The averages cannot be replaced by stationarity:
+the public record starts at time zero with $\E e_0^2=V_0$, so an equilibrium with a constant error variance would have $V=V_0$ and no surplus.
+
+Both halves use the equilibrium in the same way: the trader could always earn what the best linear profile earns, so the profit is high. For the upper bound, a high profit needs revelation. For the lower
+bound, a profit so close to its maximum leaves little to spend on the charge (Theorem~\ref{cr:thm:front}). At a given charge this limits the trading, and limited trading leaves an error. This does not mean that little is traded when the charge is small. The charge paid is at most of order $u\cz$, which bounds
+$\E|x|$ only by a multiple of $u\cz/\vk$, of order $k^{-1/6}$. The best linear rule attains this order, with $\E|x|=\cz\sqrt{1-u}\,\sqrt{2/(\pi uV_0)}$: as the charge falls, it trades more and its error falls.
+If the capacity is instead committed in advance, the largest surplus $F_c$ is reached at an error $V_1$ with $V_1^3=2kV_0^2$ exactly. The order of that law survives for all strategies. Its factor does
+not follow from these arguments.
+
+\begin{lemma}[the noise level drops out]\label{cr:lem:noise}
+Let $\zeta>0$. In the game without a ceiling the map
+\[
+ (\sz,\ x,\ \mathfrak p)\ \longmapsto\ (\zeta\sz,\ \zeta x,\ \mathfrak p^\zeta),\qquad\mathfrak p^\zeta_t(Q)=\mathfrak p_t(Q/\zeta),
+\]
+with $\mu$, $B$ and $k$ unchanged, leaves the prices and the errors unchanged, multiplies all payoffs by $\zeta$, and maps Bayesian price rules to Bayesian price rules and equilibria to equilibria. So the set of equilibrium error paths, in law, and the share
+$\varpi=\Pi/\cz$ do not depend on $\sz>0$.
+\end{lemma}
+
+\begin{proof}
+The new flow is $\zeta Q$, and $\mathfrak p^\zeta(\zeta Q)=\mathfrak p(Q)$. It generates the same filtration, so conditional means given the flow are unchanged. For every strategy $x'$ the payoff
+$\E\int(\zeta x'e'-\vk|\zeta x'|)\,dt$ against $\mathfrak p^\zeta$ is $\zeta$ times that of $x'$ against $\mathfrak p$. The map is a bijection of square integrable strategies with inverse $1/\zeta$, so best replies correspond, and $\cz$ is multiplied by $\zeta$.
+\end{proof}
+
+The band thus contains only $k$ and $V_0$, for an exact reason as far as $\sz$ is concerned. A charge on all traders that reduces the noise flow to a lower positive level acts on the error through the informed trader alone. The lemma uses that the noise does not react to prices or to the
+charge, that the trader is risk neutral, that the payoff is of degree one in the order, and that there is no limit on the order rate. With a ceiling $M$ it holds if $M$ is multiplied by $\zeta$ too.
+
+\subsection{Finite horizon, a ceiling, approximate equilibria}
+
+\begin{theorem}[the band for approximate equilibria]\label{cr:thm:eps}
+Let $a>0$, $\mu_0\sim N(0,V_0)$, no public information at time zero, $k\le V_0/20$ and $u=(4k/(\pi V_0))^{1/3}$. There are $M_1$ and $H_1$ that depend only on $(a,\Sigma,\sz,k)$ such that the following holds for all
+\[
+ M\ge M_1,\qquad H\ge\max\Bigl\{H_1,\frac{10}{a\,u}\Bigr\},\qquad0\le\varepsilon\le0.05\,u\,\cz H .
+\]
+Every profile on $[0,H]$ with $|x|\le M$ and its exact Bayesian price given the full flow, whose total payoff is within $\varepsilon$ of the best payoff against this price rule under the ceiling, satisfies
+\[
+ 1.4\cdot10^{-4}\,(kV_0^2)^{1/3}\ \le\ V_H\ \le\ 3.6\,(kV_0^2)^{1/3} .
+\]
+\end{theorem}
+
+\emph{In plain words.} The cube-root law does not need an exact equilibrium, unlimited orders or an endless horizon. It is enough that the trader cannot improve much on what she does, that the ceiling on her order rate is high and that the game lasts long. How high, how long and how nearly optimal depends on the charge, so the charge has to be fixed first. The constants of the band do not depend on the other choices. Strategies of this kind are known to exist (Theorem~\ref{ge:thm:fulleps}), so here the law is not a statement about an empty class.
+
+\begin{proof}
+\emph{Guaranteed payoff.} Proposition~\ref{ge:prop:share} with $\delta=0.05\,u\,\cz$ gives $M_1$, $H_1$ and
+\[
+ \varpi_H=\Pi_H/\cz\ge(1-u)^{3/2}-0.1\,u .
+\]
+The linear rule that earns the first term is unbounded and not admissible under a ceiling. The proposition replaces it by bounded centred strategies. The right side is positive, as $u<0.4$.
+
+\emph{Upper bound.} Let $\zeta=1/(2aH)\le0.05\,u$. By Lemma~\ref{ve:lem:budget} with $\E e_0^2=V_0$, $\varpi_H^2\le1-V_H/V_0+\zeta$. So
+$V_H/V_0\le1-(1-u)^3+0.2\,u+\zeta\le3.25\,u$.
+
+\emph{Lower bound.} The revenue is at most $\cz(1+\frac12\zeta)$, so the charge paid is at most $A\cz$ with
+\[
+ A=1+\tfrac12\zeta-\varpi_H\le1-(1-u)^{3/2}+0.125\,u\le1.625\,u ,
+\]
+and $A<0.6$: the middle expression increases in $u$ and is below $0.586$ at $u=0.4$. Repeat the proof of Theorem~\ref{cr:thm:front} with this $A$ on $[0,H]$. The bound \eqref{cr:eq:R} has the additional term of \eqref{ve:eq:master} for the first piece. Divided by $\cz$ it is at most
+$(s_\tau/\sqrt{V_0})\sqrt{1+s_\tau^2/V_0}\,\zeta<0.001$, because $s_\tau=0.063277\,h$ and $h^2\le V_0/4$. As $\mathsf R(\mathsf v)<0.399$, the sum is below $0.4$. So
+$V_H\ge\kappa_*k/(1.625\,u)^2$, or $V_H\ge\mathsf vV_0/4$, which is larger.
+\end{proof}
+
+The thresholds can be made explicit. The proof uses $M_1$ and $H_1$ only to guarantee the payoff $H(F_c(2k/\pi)-0.05\,u\,\cz)$ under the ceiling. Theorem~\ref{sr:thm:explicit}, with $m_2=V_0$, guarantees $\lfloor H/T\rfloor T(\Phi-\ell)$ with $\Phi=F_c(2k/\pi)$ and the loss $\ell$ of \eqref{sr:eq:loss}. So one may take for $M_1$ any ceiling at which some choice of the other parameters gives $\ell\le0.025\,u\,\cz$, and $H_1=40\,T\Phi/(u\cz)$ with the block length $T$ of this choice. At $a=\frac14$, $\Sigma=\sz=1$, $k=\frac1{10}$, for example, $M_1=22$ and $H_1=7000$ are enough (floating point, with $T=150$). These values are not optimised.
+
+The theorem is a statement about every such profile and does not use that one exists. Existence is a separate result: by Theorem~\ref{ge:thm:fulleps} there are such profiles for every $M$, $H$ and $\varepsilon>0$, so the class is not empty. Whether there is an exact equilibrium with the full record is open.
+
+The charge is fixed first. After that the horizon, the ceiling and the accuracy may be chosen in any order, and the constants of the band do not depend on them. The thresholds $M_1$, $H_1$, $10/(au)$ and the bound on $\varepsilon$ depend on $k$. So the band is not uniform in $k$ at a fixed ceiling or a fixed horizon, and nothing is claimed for these as $k\to0$. It is not claimed for coarse
+records, where the bounds on revenue and error for the price given the full flow do not apply. For $a=0$ there is no $V_0$ and no band.
+
+\subsection{News that jumps}
+
+\begin{proposition}[what remains without Gaussian tails]\label{cr:prop:jump}
+\begin{enumerate}[label=(\roman*)]
+\item Under \textup{(N1)} and \textup{(N2)} alone Theorem~\ref{cr:thm:front} holds with $\mathsf v=1.5\cdot10^{-3}$, that is with $\kappa_*=2.7\cdot10^{-4}$, and $1.08\cdot10^{-3}$ for centred profiles.
+\item For the symmetric two-state chain there is a universal $\bar\varpi<1$ such that every profile with $\E\int_0^Hx^2dt<\infty$ for all $H$ and the price $\E[\mu\mid\FQ]$ has $\Pi=\liminf_H\Pi_H\le\bar\varpi\,\cz$. The profile need not be stationary. The least such constant is $\bar\varpi=\eta_0/\sqrt2=0.6534\ldots$, with $\eta_0$ of Proposition~\ref{dq:prop:cen}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Use Theorem~\ref{ob:thm:gen}(ii) with $c=0$ and $W\le\E e_s^2+s_\tau^2$. In \eqref{cr:eq:R} this replaces $\hat W$ by $\hat V+s^2$, and interval arithmetic gives a value below $0.361$ at $\hat V=1.5\cdot10^{-3}$, $\hat c=0$, $\hat w=0.05677$, $s=0.040831$, $\theta=8.1671\cdot10^{-4}$, $\ell=4.0322$. The rest of the proof is unchanged.
+
+(ii) Use the notation of Section~\ref{ca:sec:tele} with $N=2$ and jump rate $\nu$, so $q=\Pp(\mu=\Delta\mid\FQ)$ and $c=\E[xe\mid\FQ]$, and let $\langle\cdot\rangle_H$ be the average of expectations over $[0,H]$. The proof of Lemma~\ref{ca:lem:occ} uses stationarity only to drop the
+boundary terms of It\^o's formula and to have $\E q=\frac12$. Here $q$ is bounded, so the boundary terms divided by $H$ are of order $1/H$, and $\E(1-2q_t)=e^{-2\nu t}\E(1-2q_0)$ has an average of order $1/(\nu H)$. Hence for bounded measurable $g\ge0$
+\begin{align*}
+ \langle c^2g(q)\rangle_H&=\cz^2\int_0^1g(y)K_H(y)\,dy+\cz^2\,O\Bigl(\frac{\|g\|_\infty}{\nu H}\Bigr),\\
+ K_H(y)&=2\,\bigl\langle(1-2q)\mathbf 1_{\{q\le y\}}\bigr\rangle_H\le1+O\Bigl(\frac1{\nu H}\Bigr),
+\end{align*}
+with universal constants. In particular $\langle c^2\rangle_H\le\cz^2(1+O(1/(\nu H)))$, and $\Pi_H\le\langle|c|\rangle_H$.
+
+Suppose there are profiles, possibly with different parameters, for which $\Pi/\cz\to1$. For each choose $H$ so large that $\nu H\to\infty$ and $\Pi_H/\cz\to1$ along the sequence. Then $\langle|c|\rangle_H/\cz\to1$ and $\limsup\langle c^2\rangle_H/\cz^2\le1$, so $c^2/\cz^2\to1$ in mean under the averaged laws.
+Along a subsequence the averaged law of $q$ converges weakly to some $\pi$, and $K_H$ converges at the continuity points of $\pi$ to $K_\pi(y)=2\int_{[0,y]}(1-2q)\,\pi(dq)$. For continuous $g$ the identity gives $\int g\,d\pi=\int_0^1gK_\pi\,dy$, so $\pi(dy)=K_\pi(y)\,dy$. As $K_\pi\le1$ and $\pi$ has mass one, $K_\pi=1$
+almost everywhere and $\pi$ is uniform. But then $K_\pi(y)=2y(1-y)\ne1$, a contradiction. The parameters were free along the sequence, so $\bar\varpi$ is universal.
+
+\emph{The least constant.} Take the units of Section~\ref{dq:sec}, in which $\cz=\sqrt2$, and let $g$ be the diffusion coefficient of the public belief. For every profile, centred or not, $\E[xe\mid\FQ]=2g$ and the belief has the drift $-\frac s2$ in its
+innovation. The upper bound in the proof of Proposition~\ref{dq:prop:cen} uses only this and $\E\int_0^Hg^2dt<\infty$: its inequality holds for all real $g$. So the revenue is at most $\eta_0$ per unit of time in the long run, and $\Pi\le\eta_0=(\eta_0/\sqrt2)\,\cz$.
+By the same proposition centred bounded profiles have surpluses arbitrarily close to $\eta_0(1-\kappa)$, where $\kappa=\vk/\sqrt{V_0}$ may be as small as one likes.
+\end{proof}
+
+So a frontier of the same form holds for all news near full profit, but the law does not follow. To earn nearly $\cz$ a trader needs an impact that is nearly constant in time. A Gaussian belief about one number allows this: its mean can move at a constant rate wherever it is. A
+probability cannot, since it has to slow down near zero and one. In the two-state game the profit share therefore stays below a constant however small the charge is, $1-\varpi$ does not tend to zero, and Theorem~\ref{cr:thm:front} gives only
+$V\ge ck$. The upper half of the law fails there: in the solution of Theorem~\ref{dq:thm:limit} the error variance tends to $0.386\,V_0$. The cube root is proved for one class: a one-dimensional Gaussian value that reverts to its mean at one rate, has news of constant volatility and is all that the trader knows about later values, with a charge proportional to the amount traded. It is not a law for all Gaussian news. In a model with a quadratic cost of trading, \citet{sadzikwoolnough2021} find that in stationary linear Markov equilibria the error stays above a positive bound however small the cost, if the private information has two dimensions whose components revert at different rates. This does not contradict Theorem~\ref{cr:thm:cube}: there the present value is all that helps the trader to predict the value, while with two such components she also knows more than the value itself, and the charge and the class of equilibria differ too. Which of these differences matters is not shown here. With one informed trader, news with stationary independent increments, finite variance and jumps does not obey the law, however frequent and small the jumps are, if their law is fixed while $k\to0$
+(Theorem~\ref{jl:thm:main}). For some continuous news whose volatility varies the error does not vanish with the charge in any equilibrium whose price rule is square integrable on Brownian paths (Theorem~\ref{jo:thm:vol}). For other continuous news, for example a diffusion with bounded values, the question is open.
+
+\subsection{Relation to the literature}
+
+The exponents are those of the small-cost theory of portfolio choice, where a trader facing a proportional cost tolerates a band of order $\mathrm{cost}^{1/3}$ and loses value of order $\mathrm{cost}^{2/3}$ \citep{shrevesoner1994,janecekshreve2004}. There the target is given, and nobody
+learns from the trades. Here the object is the error of a price that learns from the same trades, and the statement holds in every equilibrium of the game in Theorem~\ref{cr:thm:cube}. We are not aware of such a statement.
+
+Trading costs need not affect how informative prices are. In the competitive model of \citet{davilaparlatore2021}, with identical investors a cost shrinks informed and uninformed motives in the same proportion, and informativeness is unchanged. Here the noise comes from others and the
+informed trader takes the price impact into account. Informed orders scale with the noise (Lemma~\ref{cr:lem:noise}), so the error does not depend on how much noise there is, and the size of the band moves with the charge that the informed trader pays.
+
+\subsection{Checks and open questions}
+
+The accompanying program evaluates the constants in interval arithmetic and tests the inequality behind Lemma~\ref{ob:lem:joint} on a grid.
+
+Open are the limit of the ratio $V/(kV_0^2)^{1/3}$ as $k\to0$ for equilibria that are not centred, if it exists (for centred ones it is $(2/3)^{1/3}$ by Theorem~\ref{cv:thm:error}, and for others under the conditions of Theorems~\ref{xc:thm:main} and~\ref{xt:thm:reduce}); existence in the game without a ceiling; the least $M_1$ and $H_1$ in Theorem~\ref{cr:thm:eps}; and the class of news for which the law holds, which contains no news with stationary independent increments, finite variance and jumps (Theorem~\ref{jl:thm:main}).
+\par\endgroup

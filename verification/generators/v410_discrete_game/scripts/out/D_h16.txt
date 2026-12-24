@@ -1,0 +1,20 @@
+h=0.0625 n=1 avg=1.327782 rate=1.327782 worst=8.0e-14 at p=0.5403 nbad=0/61 x0=2.8558
+h=0.0625 n=2 avg=1.319762 rate=1.311743 worst=7.0e-14 at p=0.7562 nbad=0/61 x0=2.0335
+h=0.0625 n=3 avg=1.241678 rate=1.085510 worst=9.1e-14 at p=0.9301 nbad=0/61 x0=1.6338
+h=0.0625 n=4 avg=1.167904 rate=0.946581 worst=9.2e-14 at p=0.9828 nbad=0/61 x0=1.3992
+h=0.0625 n=5 avg=1.104717 rate=0.851969 worst=9.3e-14 at p=0.6563 nbad=0/61 x0=1.2450
+h=0.0625 n=6 avg=1.051153 rate=0.783334 worst=9.5e-14 at p=0.9301 nbad=0/61 x0=1.1364
+h=0.0625 n=16 avg=0.778035 rate=0.539955 worst=9.4e-14 at p=0.7981 nbad=0/61 x0=0.7703
+h=0.0625 n=32 avg=0.635843 rate=0.471040 worst=9.7e-14 at p=0.8109 nbad=0/61 x0=0.6720
+h=0.0625 n=48 avg=0.578088 rate=0.458265 worst=8.4e-14 at p=0.9301 nbad=0/61 x0=0.6542
+h=0.0625 n=64 avg=0.547754 rate=0.456057 worst=9.1e-14 at p=0.9059 nbad=0/61 x0=0.6512
+h=0.0625 n=80 avg=0.529386 rate=0.455890 worst=7.9e-14 at p=0.7708 nbad=0/61 x0=0.6510
+least two-sided regret over pure conjectures at p=0.990: 0.000e+00 at (0.00,-1.20) sd
+least two-sided regret over pure conjectures at p=0.996: 0.000e+00 at (0.00,-1.47) sd
+least two-sided regret over pure conjectures at p=0.998: 0.000e+00 at (0.00,-1.67) sd
+dev n=16 best-reply rate against the frozen price rule 0.455983
+dev n=32 best-reply rate against the frozen price rule 0.456037
+dev n=48 best-reply rate against the frozen price rule 0.456060
+dev n=64 best-reply rate against the frozen price rule 0.456069
+dev n=80 best-reply rate against the frozen price rule 0.456073
+ALLSTAGES two-sided check: max gain 9.99e-14, bad nodes 0 of 4880; largest wrong-side gain 0.00e+00 at p=0.0000 order 0.00 sd stage 0

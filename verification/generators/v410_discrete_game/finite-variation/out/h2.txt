@@ -1,0 +1,2 @@
+dt 3e-04 M 100000: Var Q_T/T 0.9919, kurtosis Q_T 2.978, corr of increments -0.0017 (se 0.0012); total variation rate 0.5720 (theory 0.5774)
+   R^2 on 43 features (noise level 0.00043): e 0.00044, e^2 0.00049, next flow increment 0.00029, next order (hidden drift) 0.00041; R^2 of next order on the trader's e^3: 0.341

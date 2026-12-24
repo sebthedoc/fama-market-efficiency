@@ -1,0 +1,87 @@
+% piece of 14_jump_noise_and_multimark
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\F}{}\renewcommand{\F}{\mathcal F}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\section{Why jump variance is not part of the universal floor}
+Take $d=1$, $A=\nu_0>0$, $\Sigma=\sigma^2$, a Gaussian initial state of
+positive variance, record
+channel $\rho>0$, and no information in the flow ($x\equiv0$, or any
+$\F$-adapted $x$ for which $\F_t$ coincides with the history of
+$(D,B^z)$, so
+$J_H=0$ and $\kappa=\rho$). Let $L$ be compound Poisson with rate $\lambda$
+and jump sizes $J\sim N(0,c/\lambda)$, so that the jump variance rate
+$\lambda\E J^2=c$ is fixed.
+\begin{theorem}[Both extremes are attained]\label{jn:thm:sharp}
+\begin{enumerate}
+\item[(i)] As $\lambda\to0$, $\liminf_HV_H$ and $\limsup_HV_H$ tend to
+$w(\rho,\nu_0,\sigma^2)$, the floor without jumps.
+\item[(ii)] As $\lambda\to\infty$, they tend to $w(\rho,\nu_0,\sigma^2+c)$,
+the Gaussian value at total variance.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Remark (in words).}
+Two markets with the same diffusion and the same variance of jumps per
+unit time can have different errors. In the limit of rare and large jumps
+the public recognises each of them, and the error is as if there were
+none. In the limit of frequent and small jumps they cannot be told from a
+diffusion and count in full. No floor that depends on the variance of jumps alone can
+therefore exceed the floor without jumps. The theorem is about a market
+without informative orders.
+\begin{proof}
+(i) The lower bound is $V_H\ge V_H^+$, by projection, together with the limit
+of $V_H^+$ below. For the upper bound, Duncan's identity \citep{duncan1970}, with and without knowledge of $L$, and the Markov property
+$L\to\mu\to D$ give
+\[
+ \tfrac\rho2 H\,(V_H-V^+_H)=I(L;D_{[0,H]}).
+\]
+Take $H$ a multiple of $\delta$ (other horizons change the average by
+$o(1)$). Cut $[0,H]$ into cells of length $\delta$ and write $L$ as cell counts $C$,
+positions within cells $O$ and sizes $S$. Then
+\[
+ I(L;D)=I(C;D)+I(S;D\mid C)+I(O;D\mid C,S).
+\]
+First, $I(C;D)\le\mathsf H(C)\le H\lambda\,(1-\log(\lambda\delta)+\lambda\delta/2)$,
+from the Poisson entropy and $\log n!\le n(n-1)/2$. Second, since $O$ and $S$
+are independent given $C$, $I(S;D\mid C)\le I(S;D\mid C,O)$. Given the times
+this is a Gaussian channel whose Gram matrix has diagonal at most
+$1/(2\nu_0)$. Adding the diffusion part as known only raises the
+information, and Hadamard's inequality gives
+$I(S;D\mid C,O)\le\frac{\lambda H}2\log(1+\rho c/(2\nu_0\lambda))$.
+Third, let $\bar L^\delta$ move each jump to the left end of its cell and
+reveal the diffusion part. Then
+$I(O;D\mid C,S)\le\frac\rho2\E\int_0^H|\bar L-\bar L^\delta|^2dt$.
+A jump of size $J$ moved by at most $\delta$ changes $\bar L$ by at most
+$J^2(\delta+\nu_0\delta^2/2)$ in squared $L^2$ norm, and cross terms have zero
+mean. Hence the last term is at most
+$\frac\rho2cH(\delta+\nu_0\delta^2/2)$. Altogether, uniformly in $H$,
+\[
+ V_H-V^+_H\le\frac2\rho\Big[\lambda\big(1-\log(\lambda\delta)+\tfrac{\lambda\delta}2\big)
+ +\tfrac\lambda2\log\big(1+\tfrac{\rho c}{2\nu_0\lambda}\big)
+ +\tfrac{\rho c}{2}\big(\delta+\tfrac{\nu_0\delta^2}2\big)\Big].
+\]
+Take $\delta=\lambda$. The bracket tends to zero, and $V_H^+$ tends to
+$w(\rho,\nu_0,\sigma^2)$ as $H\to\infty$ (Kalman--Bucy).
+
+(ii) By Theorem~\ref{fr:thm:jump}, the filter-regularity hypothesis of
+Theorem~\ref{jn:thm:epi} holds on every finite horizon in this Gaussian
+record model. The process $\mu$ has the second order structure of an OU
+process with
+noise variance $\sigma^2+c$. The best linear filter therefore has limiting
+error $w(\rho,\nu_0,\sigma^2+c)$, an upper bound for the optimal one. In
+Theorem~\ref{jn:thm:epi}, $\Phi(v)=\lambda v\log(1+c/(\lambda v))\uparrow c$
+uniformly on compact subsets of $(0,\infty)$, so $v_J$ tends to the same
+value.
+\end{proof}
+\begin{corollary}
+Among independent jump processes of given variance rate $c>0$ the constant
+$w(\kappa,a,s^2)$ is the best universal noise floor in the scalar linear
+flow benchmark $x=T(\mu-p)$, $p$ public, with the histories of $(D,Q)$ and $(D,Q+T\int p)$ coinciding: that flow is an extra record of
+loading $T/\sigma_z$, makes (B1) an equality, and replaces $\rho$ by $\kappa$
+in Theorem~\ref{jn:thm:sharp}(i). In particular the formula
+$w(\kappa,a,(\text{total variance}))$ is false as a lower bound for jump
+fundamentals.
+\end{corollary}
+
+\endgroup

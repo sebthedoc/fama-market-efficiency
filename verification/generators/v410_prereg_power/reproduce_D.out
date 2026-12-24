@@ -1,0 +1,20 @@
+D 8 cap D-S 800 H1 exit 0.6 max difference 0.0
+D 22 cap D-S 800 H1 exit 1.0 max difference 0.0
+D 70 cap D-S 3200 H1 exit 1.0 max difference 0.0
+D 104 cap D-S 12800 H1 exit 0.6 max difference 0.0
+D 118 cap D-S 12800 H1 exit 1.0 max difference 0.0
+D 176 f1_half D-S 3200 H1 exit 1.0 max difference 0.0
+D 187 f1_half D-S 6400 H1 exit 1.0 max difference 0.0
+D 242 learn_same D-S 3200 H1 exit 1.0 max difference 0.0
+D 253 learn_same D-S 6400 H1 exit 1.0 max difference 0.0
+D 308 learn_half D-S 3200 H1 exit 1.0 max difference 0.0
+D 319 learn_half D-S 6400 H1 exit 1.0 max difference 0.0
+D 374 dr1 D-S 3200 H1 exit 1.0 max difference 0.0
+D 385 dr1 D-S 6400 H1 exit 1.0 max difference 0.0
+D 420 cap D-S 1600 N0 sharp null 0.0 max difference 0.0
+D 422 cap D-S 1600 NB boundary null (shock bites, exit at break-even) 0.5229199047725339 max difference 0.0
+D 424 cap D-S 1600 N1 no exit, shock bites 0.0 max difference 0.0
+D 426 cap D-S 1600 N2 sharp null + common post noise 0.0 max difference 0.0
+D 428 cap D-S 1600 NX exit, worthless private info 1.0 max difference 0.0
+D 430 cap D-S 1600 N3 trend violation (design failure) 0.0 max difference 0.0
+PASS

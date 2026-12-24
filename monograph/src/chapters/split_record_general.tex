@@ -1,0 +1,284 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FF}{}\renewcommand{\FF}{\mathbb F}
+\providecommand{\Eo}{}\renewcommand{\Eo}{\mathbb E_0}
+\providecommand{\Lab}{}\renewcommand{\Lab}{\mathcal E}
+\providecommand{\QQ}{}\renewcommand{\QQ}{\mathbf Q}
+\providecommand{\bb}{}\renewcommand{\bb}{\bar b}
+\providecommand{\Ps}{}\renewcommand{\Ps}{P^{*}}
+\section[A general theorem on split records]{A general theorem on split records}\label{sg:sec}
+
+\subsection{Results}
+
+The argument of Section~\ref{mh:sec} uses little about markets. Here an informed player with a private moving state acts on a noisy public record, and the public answers by Bayes' rule.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Existence.} With a split record there is an equilibrium (Theorem~\ref{sg:thm:exist}). Actions are compact and payoffs continuous. The action may enter drift and payoff nonlinearly, and the record may have several dimensions. The one structural hypothesis is that the state has a compact semigroup in $L^2$. For finitely many states it holds automatically.
+\item \emph{Return.} Each such equilibrium gives $\varepsilon$-equilibria of the original game with the full unsplit record, for every $\varepsilon>0$, without a public device (Theorem~\ref{sg:thm:back}). Mixed rules are played with one private uniform draw (Lemma~\ref{sg:lem:mix}).
+\item \emph{Triviality.} The equilibrium may carry no information. A static condition on the rules is sufficient for an equilibrium without information. It is also necessary if the payoff does not depend on the expected rule, as in a market (Proposition~\ref{sg:prop:triv}).
+\item \emph{Markets.} The market with a ceiling is a corollary. For $a>0$ the fundamental may live on the whole line (Corollary~\ref{sg:cor:market}).
+\item \emph{The split can matter.} In an example with two states there are exact equilibria of the original game whose limit has a split record, and, if effort is cheap, no equilibrium of the original game has the same law of the public belief (Theorem~\ref{sg:thm:ex}).
+\end{enumerate}
+We know no game of this class in which the original game has no exact equilibrium. In the example it has many.
+
+\subsection{The game and the hypotheses}
+
+\emph{Original game.} A state $\theta_t\in S$ is a Markov process that nobody controls; only the player sees it. The player chooses an action $a_t\in A$, which may depend on the past of $\theta$, on the past of the record and on private randomisation. The public sees
+\[
+ dQ_t=b(\theta_t,a_t)\,dt+dB_t\in\R^d ,
+\]
+with $B$ a Brownian motion independent of $\theta$. The public expects a rule $e_t(da\mid v)$, the law of the action of type $v$, which depends on the past of $Q$. From it Bayes' rule gives the belief $\pi_t$, the conditional law of $\theta_t$. The player's payoff is $\E\int_0^\infty e^{-rt}g(\theta_t,a_t,\pi_t,e_t)\,dt$. In an equilibrium the player follows the expected rule and no deviation gains; in an $\varepsilon$-equilibrium none gains more than $\varepsilon$. Dependence of $g$ on $\pi_t$ and $e_t$ is the reduced form of a public that answers uniquely and continuously to its belief about state and action.
+
+\emph{Hypotheses.}
+\begin{enumerate}[label=(H\arabic*)]
+\item $S$ is Polish with a finite measure $m$. The transition semigroup $P_t$ is strongly continuous on $L^2(m)$ and $P_t$ is a compact operator for each $t>0$. The law of $\theta_0$ has a density $\nu\in L^2(m)$.
+\item $A$ is a compact metric space; $b$ is bounded, measurable in $v$ and continuous in $a$.
+\item $g(v,a,\pi,e)$ is measurable in $v$ and, for almost every $v$, jointly continuous in $(a,\pi,e)$, with $\pi$ in $L^2(m)$ and $e$ in the space $\Lab$ below. There are $G\in L^2(m)$ and $k$ with $|g|\le G(v)(1+\|\pi\|)^k$.
+\item The payoffs after time $H$ tend to zero as $H\to\infty$, uniformly over all split records and orders of Definition~\ref{sg:def:split}. This is automatic if $g$ is bounded.
+\end{enumerate}
+Laws are identified with their densities with respect to $m$. $\Ps_t$ is the adjoint semigroup, which moves densities, and $\mathcal A^*$ its generator.
+
+\emph{Labels.} Let $\Lab$ be the set of kernels $e(da\mid v)$ from $S$ to $A$, up to $m$-null sets, with the topology in which $\int\!\int\varphi(v,a)e(da\mid v)m(dv)$ is continuous for every $\varphi\in L^1(m;C(A))$. It is convex, compact and metrisable. Put $\bb_e(v)=\int b(v,a)\,e(da\mid v)$.
+
+Let $\Pp_0$ be the law under which $Q$ is a Brownian motion independent of $\theta$. In the original game the action is a process: it cannot be drawn afresh at every instant, and a draw that is kept shows in the record. The next lemma says that mixed rules can be played nevertheless.
+
+\begin{lemma}[mixed rules can be played]\label{sg:lem:mix}
+Assume \textup{(H2)}, let $\theta$ have measurable paths, and let $e_t(da\mid v)$ be a kernel that is jointly measurable in $t$, $v$ and the past of $Q$, and predictable in the latter. In the original game there is a strategy that uses one private uniform variable $\xi$, drawn at time $0$, such that at almost every $t$ the conditional law of $a_t$, given the path of $\theta$ and the past of $Q$, is $e_t(\cdot\mid\theta_t)$. The belief is then exactly the one that Bayes' rule gives for $e$. The same holds if the past of $Q$ is replaced throughout by a public filtration $\FF$ that under $\Pp_0$ is independent of $\theta$ and for which $Q$ is a Brownian motion.
+\end{lemma}
+Under \textup{(H1)} the law of $\theta_t$ has a density with respect to $m$, so the version of a rule in $\Lab$ does not matter.
+\begin{proof}
+\emph{The strategy.} Choose a measurable $T_t(v,u)$, $u\in[0,1]$, predictable in $t$ and the past of $Q$, whose law under $du$ is $e_t(\cdot\mid v)$. Put $\beta_t(u)=b(\theta_t,T_t(\theta_t,u))$, $\bar\beta_t=\int_0^1\beta_t(u)du=\bb_{e_t}(\theta_t)$ and $\Phi_t(x)=\int_0^x(\beta_t(u)-\bar\beta_t)du$. The function $\Phi_t$ is Lipschitz with a bounded constant, and $\Phi_t(0)=\Phi_t(1)=0$; put $\Phi_t=0$ outside $[0,1]$. So
+\[
+ dU_t=\Phi_t(U_t)\cdot(dQ_t-\bar\beta_t\,dt),\qquad U_0=\xi ,
+\]
+has a unique solution, which stays in $[0,1]$. The player takes $a_t=T_t(\theta_t,U_t)$. As $\theta$ is independent of $Q$ under $\Pp_0$, we may fix its path. Write $U_t=F_t(\xi)$ and let
+\[
+ \ell_t(\xi)=\exp\Bigl(\int_0^t\beta_s(F_s)\cdot dQ_s-\tfrac12\int_0^t|\beta_s(F_s)|^2ds\Bigr),\qquad
+ D_t=\exp\Bigl(\int_0^t\bar\beta_s\cdot dQ_s-\tfrac12\int_0^t|\bar\beta_s|^2ds\Bigr)
+\]
+be the densities with respect to $\Pp_0$ for given $\xi$ and for the drift $\bar\beta$. We claim that almost surely
+\begin{equation}\label{sg:eq:mix}
+ \int_0^1\ell_t(\xi)f(F_t(\xi))\,d\xi=D_t\int_0^1f(u)\,du\qquad\text{for all bounded measurable }f .
+\end{equation}
+With $f=1$ it says that the record has the density $D_t$, as for the rule $e$, and then that $U_t$ is uniform given the path of $\theta$ and the past of $Q$. This proves the lemma.
+
+\emph{Smooth kernels.} If $\beta_t$ is smooth in $u$, with bounds uniform in $t$, then $F_t$ is a flow of diffeomorphisms of $[0,1]$ that fix the end points, and $L_t=\partial_\xi F_t$ satisfies $dL=L(\beta(F)-\bar\beta)\cdot(dQ-\bar\beta\,dt)$. By It\^o's formula $d(DL)=DL\,\beta(F)\cdot dQ$, so $\ell=DL$, and \eqref{sg:eq:mix} is the change of variables $u=F_t(\xi)$.
+
+\emph{General kernels.} Extend $\beta$ periodically in $u$ and let $\beta^j$ be its convolutions with smooth kernels, so that $\beta^j\to\beta$ in $L^1(du)$. The bound of $\beta$, the mean $\bar\beta$ and the density $D$ do not change, and $\sup_x|\Phi^j-\Phi|\to0$. As the $\Phi^j$ have a common Lipschitz constant, $F^j\to F$ in mean square by Gronwall's lemma, uniformly in $\xi$ and on finite time intervals. Let $\mathcal B$ be a measurable set in the product of the past of $Q$ and $[0,1]$, with sections $\mathcal B_Q$ of length $|\mathcal B_Q|$. By Cauchy's inequality, \eqref{sg:eq:mix} for $\beta^j$ and $|\mathcal B_Q|\le1$,
+\begin{equation}\label{sg:eq:sets}
+ \Eo\int_0^11_{\mathcal B}(Q,F^j_t)\,d\xi\le\Bigl(\Eo\int_0^1\ell^j_t1_{\mathcal B}(Q,F^j_t)\,d\xi\Bigr)^{1/2}\Bigl(\Eo\int_0^1\frac{d\xi}{\ell^j_t}\Bigr)^{1/2}\le C_t\bigl(\Eo|\mathcal B_Q|\bigr)^{1/4}.
+\end{equation}
+The same bound holds for $F$: if the sections of $\mathcal B$ are open, by Fatou's lemma along a subsequence with $F^j_t\to F_t$ almost everywhere; in general, because $\mathcal B$ is contained in sets with open sections whose measure is arbitrarily close to its own.
+
+Now $\beta^j(F^j)\to\beta(F)$ in measure for $\Pp_0\otimes d\xi\otimes ds$ on finite intervals. To see this compare both with $\beta^i(F^j)$ and $\beta^i(F)$ for a fixed large $i$. The sets where $|\beta^j-\beta^i|$ or $|\beta^i-\beta|$ exceeds a given number are small for large $i,j$, and \eqref{sg:eq:sets} applies to them; and $\beta^i(F^j)\to\beta^i(F)$, because $\beta^i$ is smooth in $u$. All drifts have a common bound, so $\ell^j_t\to\ell_t$ in $L^1(\Pp_0\otimes d\xi)$. Hence \eqref{sg:eq:mix} holds for continuous $f$, first for a countable dense set, and then for all $f$, since both sides are measures in $f$. For a filtration $\FF$ the proof is the same.
+\end{proof}
+
+\begin{definition}\label{sg:def:split}
+A \emph{split record} is $(\FF,\Pp_0,\vartheta,\QQ)$ with a predictable process $\vartheta_t$ of probability measures on $\Lab$ and a continuous orthogonal martingale measure $\QQ(dt,de)$ with values in $\R^d$ and intensity $\vartheta_t(de)dt$ times the unit matrix. An \emph{order} is a predictable map $y_t(e)\in\Lab$: the rule used in the part $e$ of the record. It has the unnormalised law
+\begin{equation}\label{sg:eq:Z}
+ dq^y=\mathcal A^*q^y\,dt+\int_\Lab\bb_{y_t(e)}\,q^y\cdot\QQ(dt,de),\qquad q^y_0=\nu .
+\end{equation}
+The profile is $y_t(e)=e$, with law $q$; the belief is $\pi=q/\int q\,dm$. The payoff is
+\begin{equation}\label{sg:eq:J}
+ J(y)=\Eo\int_0^\infty e^{-rt}\int_\Lab\int_S\int_Ag(v,a,\pi_t,e)\,y_t(e)(da\mid v)\,q^y_t(v)\,m(dv)\,\vartheta_t(de)\,dt .
+\end{equation}
+A split record is an \emph{equilibrium} if $J(y)\le J(\text{profile})$ for every order $y$.
+\end{definition}
+
+As in Remark~\ref{mh:rem:game}, $q^y$ comes from the density of the law of the record and state under the order $y$ with respect to the law without drift. The parts can be read as time slots in a fast, publicly known rotation of rules. The definition describes the limit of such rotations and is not a new institution. Orders that depend on the past of $\theta$ or on private randomisation do not give more: replace them by the conditional law of the action given $\theta_t$, $\FF_t$ and $e$. This leaves \eqref{sg:eq:Z} and \eqref{sg:eq:J} unchanged, because both are linear in the kernel. No concavity is needed.
+
+\subsection{Existence}
+
+\begin{theorem}\label{sg:thm:exist}
+Under \textup{(H1)} to \textup{(H4)} the game with a split record has an equilibrium. The filtration $\FF$ may contain a public randomisation that is independent of the state. The equilibrium may be trivial: the record may carry no information, and in a market there may be no trade.
+\end{theorem}
+
+\emph{In plain words.} An informed player acts, the public watches a noisy record and updates its belief. If time is cut into periods and the record is made coarse, the game is finite in its public histories and has an equilibrium. As the periods shrink, the expected rules may change faster and faster from period to period, so that no single rule describes the limit. A split record describes it: at each time several rules are in force, each on a known share of the noise. In this larger game an equilibrium exists. The beliefs converge because the motion of the state smooths them. The theorem does not say that one rule at a time is enough, that the equilibrium is unique, or that it carries information.
+
+\begin{lemma}[continuity]\label{sg:lem:cont}
+Let $e_n\to e$ and $y_n\to y$ in $\Lab$, $f_n\to f$ and $\pi_n\to\pi$ in $L^2(m)$. Then
+\begin{enumerate}[label=(\roman*)]
+\item $\bb_{y_n}f_n\to\bb_yf$ weakly in $L^2(m)$, and $\Ps_t(\bb_{y_n}f_n)\to\Ps_t(\bb_yf)$ in norm for $t>0$;
+\item $\int\!\int g(v,a,\pi_n,e_n)\,y_n(da\mid v)f_n\,dm\to\int\!\int g(v,a,\pi,e)\,y(da\mid v)f\,dm$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i), $\varphi(v)f(v)b(v,a)$ is in $L^1(m;C(A))$ if $\varphi\in L^2(m)$, and $f_n$ may be replaced by $f$ with an error that tends to zero. Compact operators map weakly convergent sequences to convergent ones. For (ii), $g(v,\cdot,\pi_n,e_n)\to g(v,\cdot,\pi,e)$ in $C(A)$ for almost every $v$, because $A$ is compact and $g$ jointly continuous. With the bound $G$ the functions $f_ng(\cdot,\cdot,\pi_n,e_n)$ converge in $L^1(m;C(A))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sg:thm:exist}]
+\emph{Step 1: finite games.} Fix a horizon $H$ and a grid $t_k=kh$. In period $k$ the state is held at $\theta_{t_k}$, an action is chosen, and the public sees in which of finitely many cells of $\R^d$ the increment $b\,h+\Delta B$ lies. Let $\Lambda(x,c)$ be the probability of the cell $c$ given the drift $x$, divided by that for $x=0$. The belief moves by
+\begin{equation}\label{sg:eq:disc}
+ q_{k+1}=\Ps_h\Bigl[q_k\int\Lambda(b(\cdot,a),c)\,e_k(da\mid\cdot)\Bigr] .
+\end{equation}
+There are finitely many public histories, and a profile is a point of a finite power of $\Lab$. As $\Ps_h$ is compact, the beliefs are continuous functions of the profile, in norm. By backward induction so are the values $U_k$ of the best reply, in $L^2(m)$: the maximum over $A$ converges for almost every $v$, and is dominated. The best replies are the kernels carried by the maximisers of
+\[
+ a\mapsto h\,g(v,a,\pi_k,e_k)+e^{-rh}\sum_c\Pp(c\mid b(v,a))\,(P_hU_{k+1})(v,c) .
+\]
+They form a nonempty convex set, for a fixed expected rule $e_k$, with a closed graph by Lemma~\ref{sg:lem:cont}. The theorem of Kakutani, Fan and Glicksberg gives an equilibrium.
+
+\emph{Step 2: compactness.} Let $h\to0$ with cells so fine that $\hat g_k=\Eo[\Delta B\mid c]$ has error $o(h)$ in mean square. As in \eqref{mh:eq:Lam} the bracket in \eqref{sg:eq:disc} is $q_k(1+\bb_{e_k}\cdot\hat g_k+\rho_k)$ with $\rho_k$ of conditional mean zero and conditional variance at most $Ch^2$. So $q_n=\Ps_{nh}\nu+S_n$, $S_n=\sum_{k<n}\Ps_{(n-k)h}D_k$, with martingale differences $D_k$ in $L^2(m)$, $\Eo[\|D_k\|^p\mid\text{past}]\le C_ph^{p/2}\|q_k\|^p$. All moments of $\sup\|q_k\|$ are bounded, and so are those of $\sup(\int q_k)^{-1}$, as in Lemma~\ref{mh:lem:comp}.
+
+For $0<\alpha<\frac12$ let $\alpha_j$ and $\gamma_j$ be the coefficients of $(1-x)^{-\alpha}$ and $(1-x)^{-(1-\alpha)}$. Their convolution is $1$ for every index, so
+\[
+ S_n=\sum_{j<n}\alpha_{n-1-j}\,\Ps_{(n-1-j)h}\,Y_j,\qquad Y_j=\sum_{k\le j}\gamma_{j-k}\,\Ps_{(j-k+1)h}D_k .
+\]
+Here $\alpha_j\le C(j+1)^{\alpha-1}$ and $\gamma_j\le C(j+1)^{-\alpha}$. By Burkholder's inequality $h^{-\alpha}Y_j$ is bounded in $L^p(\Pp_0;L^2(m))$ for each $p$, uniformly in $j$ and $h$. So, up to errors that vanish uniformly, $S$ is the image of processes bounded in $L^p([0,H];L^2(m))$, $p>1/\alpha$, under
+\[
+ (\mathcal RZ)_t=c_\alpha\int_0^t(t-s)^{\alpha-1}\Ps_{t-s}Z_s\,ds .
+\]
+The errors vanish because compact semigroups are continuous in operator norm for $t>0$. The operator $\mathcal R$ maps $L^p([0,H];L^2(m))$ compactly into $C([0,H];L^2(m))$: the part with $t-s<\eta$ is small in norm, and the rest has the compact factor $\Ps_\eta$. So the laws of $q^h$ are tight in $C([0,H];L^2(m))$, apart from vanishing jumps. For finite $S$ this step is the usual criterion for matrices.
+
+\emph{Step 3: the limit.} Let $\vartheta^h_t=\delta_{e_k}$ and $\QQ^h(\psi)=\sum\psi(e_k)\hat g_k$. Take a joint limit in law $(\vartheta,\QQ,q)$ with the filtration it generates. As in the proof of Theorem~\ref{mh:thm:exist}, $\QQ$ is an orthogonal martingale measure with intensity $\vartheta$, and by Lemma~\ref{sg:lem:cont}(i) and brackets with test functions in the domain of the generator of $P_t$, $q$ solves \eqref{sg:eq:Z} for the profile. This equation is linear and has one solution, by Gronwall's lemma. The payoffs of the profile converge to \eqref{sg:eq:J}, by Lemma~\ref{sg:lem:cont}(ii). (For the market this gives equality where Section~\ref{mh:sec} has an inequality, because labels are now kernels.)
+
+\emph{Step 4: deviations.} First let $y_t(e)$ be a continuous function of $e$ and of the record up to $t-\delta$ with values in $\Lab$. It can be used in the finite games, since $e_k$ is known there, and $\Pp_0$ dominates its law. By the same compactness, with the uniqueness for \eqref{sg:eq:Z}, its payoffs converge to $J(y)$. So $J(y)\le J(\text{profile})$ for the payoffs up to $H$.
+
+Let $y$ be a general order. As $\Lab$ is a compact convex subset of a Fr\'echet space, there are orders $y_j$ of the first kind with $y_j\to y$ in $\Lab$, almost everywhere for $\Pp_0\otimes dt\otimes\vartheta$. From the mild form of \eqref{sg:eq:Z}
+\[
+ \Eo\|q^{y_j}_t-q^y_t\|^2\le C\,\Eo\!\int_0^t\!\int\bigl\|\Ps_{t-s}(\bb_{y_j}-\bb_y)q^y_s\bigr\|^2\vartheta_s(de)ds+C\!\int_0^t\Eo\|q^{y_j}_s-q^y_s\|^2ds .
+\]
+The first term vanishes by Lemma~\ref{sg:lem:cont}(i) and dominated convergence. This is a second place where compactness of $\Ps$ is used: $\bb_{y_j}$ converges only weakly in $v$. By Gronwall's lemma and Lemma~\ref{sg:lem:cont}(ii), $J(y_j)\to J(y)$.
+
+\emph{Step 5: $H\to\infty$.} Extend the equilibria for horizons $H_n\to\infty$ by a fixed label after $H_n$. Steps 2 to 4 apply to split records in place of finite games, with \textup{(H4)} for the tails.
+\end{proof}
+
+\subsection{Return to the original game}
+
+\begin{theorem}\label{sg:thm:back}
+Assume \textup{(H1)} to \textup{(H4)}. For every equilibrium with a split record and every $\varepsilon>0$ there is an $\varepsilon$-equilibrium of the original game with the full record $Q$, exact Bayesian beliefs and no public device, whose payoff is within $\varepsilon$ of that of the split record. The player uses private randomisation, and one uniform draw at time $0$ is enough. If $A$ is convex, $b$ affine and $g$ concave in $a$, and $g$ depends on $e$ only through the mean action, there is such an $\varepsilon$-equilibrium in which each type uses a pure action at each time.
+\end{theorem}
+
+\emph{In plain words.} An equilibrium with a split record can be imitated in the original game. Time is divided into short periods and each period into slots, and the rules that were in force side by side are used one after the other. If the split record needs public random draws, the public reads them off the noise in very short extra slots, too short for the player to influence them much. A player who deviates may react to what happened earlier in the same period, but the period is so short that this gains almost nothing. So for every $\varepsilon>0$ there are profiles from which no deviation gains more than $\varepsilon$. The theorem does not give an exact equilibrium: the rules change ever faster as $\varepsilon$ becomes small.
+\begin{proof}
+\emph{Common space.} After an extension, $\QQ$ is the image of a white noise $\mathbf W(dt,du)$ on $[0,\infty)\times[0,1]$ under a predictable map $u\mapsto E_t(u)\in\Lab$ with law $\vartheta_t$. Let $\mathbb G$ be the extended filtration; the added noise is independent of $\FF$. Averages of $E$ over the cells $[t_{k-1},t_k)\times[\frac{i-1}m,\frac im)$, taken in the convex set $\Lab$ and used in the next period, are $\mathbb G_{t_k}$-measurable labels $E^h_{k,i}$. They converge to $E$ in $\Lab$ almost everywhere along a sequence $h\to0$, $m\to\infty$. By the estimate in Step 4 the corresponding beliefs and payoffs converge.
+
+\emph{Slots.} Period $k$ consists of $m$ slots, one for each cell $i$, in which all types follow $E^h_{k,i}$. If this is not a pure rule, the player follows it as in Lemma~\ref{sg:lem:mix}, with one private draw for the whole game. The density of the flow and the belief are then exactly those of the rule, and the expected rule is exactly $E^h_{k,i}$. Under $\Pp_0$ the flow in slot $i$ is a Brownian motion on an interval of length $h/m$, and $\mathbf W$ on cell $i$ is a white noise of the same total mass. We identify the two by an isometry of the $L^2$ spaces of slot and cell that takes constants to constants. So each is a function of the other, and the increment of the flow over the slot is $\mathbf W$ of the cell. The isometry does not respect the order of times within a period; adaptedness is used only at the times $t_k$. Slots act in sequence and cells at once; this shifts times in $\Ps$ by at most $h$, and the effect vanishes because $\Ps$ is strongly continuous.
+
+\emph{No device.} The filtration $\mathbb G$ may contain randomness that is not in $\mathbf W$. As $\mathbf W$ after $t_k$ is independent of $\mathbb G_{t_k}$, the public past at the times $t_0,\dots,t_k$ can be written, step by step, as a function of $\mathbf W$ up to $t_k$ and of uniform variables $U_0,\dots,U_k$ that are independent of each other and of all of $\mathbf W$. In particular this holds for the labels $E^h_{k,\cdot}$. Before each period insert a slot of length $h^4$ in which all types use a fixed action, and let $U_k$ be the normal distribution function of the first coordinate of $h^{-2}\Delta Q$ in it. \emph{Under $\Pp_0$} the $U_k$ are exactly uniform, independent of each other and of the rest of the flow. Under an order they are so only approximately: the drift in the slot may depend on the type and on a deviation. All laws, also those of deviations, are given by densities with respect to $\Pp_0$. What is told or changed in these slots enters only through these densities, and their total energy up to $H$ is at most $C(H/h)h^4\to0$, so the laws change by $O(h^{3/2})$ in total variation, uniformly over orders. Fix $H$ and let $h\to0$. The public's belief changes too, since the drift in these slots may depend on the type. By the mild form of \eqref{sg:eq:Z}, Gronwall's lemma and the strong continuity of $\Ps$ it changes by $o(1)$ in $L^2(m)$, in probability under $\Pp_0$. The beliefs are tight in $L^2(m)$, and $A$ and $\Lab$ are compact. So by \textup{(H3)} the change of $g$, maximised over $a$ and $e$, tends to zero in $L^2(m)$, in probability. By \textup{(H3)} and the moment bounds of Step 2 in the proof of Theorem~\ref{sg:thm:exist}, which hold uniformly over orders, payoffs are uniformly integrable. So payoffs up to $H$ change by $o(1)$, uniformly over orders. Real time changes by a factor that tends to $1$. So the flow itself supplies the device, and nobody can manipulate it by more than an amount that vanishes. After a large time $H$ use any profile; by \textup{(H4)} this changes payoffs little, also for deviations.
+
+\emph{Deviations.} Let $y^h$ be deviations that attain the supremum up to $h$, written as conditional laws of the action given the state and the public past. Within a period they may react to earlier slots. Regard $(u,y^h_t)$ as a label in $[0,1]\times\Lab$ and take a limit that is stable with respect to $\mathbb G_\infty$: $\Eo[F(y^h)Z]$ converges for bounded continuous $F$ of shares, noise and belief of the deviation and every bounded $\mathbb G_\infty$-measurable $Z$. The limit has shares $\Theta_{t,u}(dy)du$, a noise $\mathbf W^2(dt,du,dy)$ with first marginal $\mathbf W$, and a law $q^y$ driven by $y$. The belief of the public is the old $\pi$. Payoffs converge by Lemma~\ref{sg:lem:cont}(ii).
+
+\emph{Projection.} Let $\bar q_t=\Eo[q^y_t\mid\mathbb G_\infty]$ and let the kernel $\bar y_t(u)$ be given by
+\[
+ \bar y_t(u)(da\mid v)\,\bar q_t(v)=\Eo\Bigl[\int y(da\mid v)\,q^y_t(v)\,\Theta_{t,u}(dy)\Bigm|\mathbb G_\infty\Bigr].
+\]
+The past of the deviation up to $t$ is independent of $\mathbb G_\infty$ given $\mathbb G_t$, so $\bar y$ is an order for $\mathbb G$. The part of $\mathbf W^2$ that is orthogonal to $\mathbf W$ is orthogonal to all $\mathbb G$-martingales, by the argument for Theorem~\ref{mh:thm:back}: such a martingale is an integral against $\mathbf W$ plus a part orthogonal to $\mathbf W$; integrands of the first can be taken constant on a coarse grid; and an integral against the flow in one period is, given $\mathbb G_{t_k}$, an integral of a predictable process against $\mathbf W$, hence orthogonal to the second. So $\bar q$ solves \eqref{sg:eq:Z} for $\bar y$. Payoff and law are linear in the kernel, hence the payoff of the limit is $J(\bar y)$ exactly. Averaging over the noise added to $\FF$ gives an order for $\FF$, so $J(\bar y)\le J(\text{profile})$, and the gain from deviating is less than $\varepsilon$ for small $h$.
+
+\emph{Pure actions.} In the affine and concave case replace the action of each type in each slot by its mean. The law of the record and the belief do not change, the payoff of the profile does not fall and what a deviation earns does not change.
+\end{proof}
+
+If $\vartheta_t$ is a point mass for almost every $t$ and $\FF$ is the filtration of $Q$, the split record is an exact equilibrium of the original game, also if its rule is mixed: the player follows the rule by Lemma~\ref{sg:lem:mix}, and a deviation is an order. If $\FF$ is larger and independent of the state under $\Pp_0$, the same holds in the game in which the public and the player also observe $\FF$, that is, with public lotteries that may depend on the past of $Q$.
+
+\subsection{What each hypothesis does}
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Compact actions.} They make $\Lab$ compact. With bounded $b$ they also give the reference law $\Pp_0$ that dominates all deviations. If $A$ is not compact, as in a market without ceiling, the energy can concentrate (Section~\ref{mh:sec:N}).
+\item \emph{Drift.} The action need not enter linearly. Linearity in the kernel is enough, and it is there by construction. The price is private randomisation in Theorem~\ref{sg:thm:back}.
+\item \emph{Payoff.} Continuity in the belief is needed in the norm of $L^2(m)$ only. Payoffs that are weakly continuous in $\pi$ do not make \textup{(H1)} superfluous, since the products $\bb_eq$ still need one strongly convergent factor.
+\item \emph{State.} Compactness of $P_t$ holds for finite chains, also with constant states; for uniformly elliptic diffusions on bounded smooth domains with reflection, $m$ being Lebesgue measure; and for Ornstein--Uhlenbeck processes in $\R^n$ with a nondegenerate stationary law $m$. It can fail for news with jumps; Section~\ref{je:sec:state} shows that a weaker condition is enough. It fails for a constant state with infinitely many values. There the lemma itself fails: with $S=[-1,1]$ and the rules $b=\operatorname{sgn}\sin(nv)$ the laws $\nu\exp(bQ_t-t/2)$ converge only weakly. We do not know whether existence fails.
+\item \emph{Noise.} It must be nondegenerate and additive. A constant invertible volatility matrix is absorbed in $b$.
+\item \emph{Several informed players.} Let player $j$ have a private state $\theta^j$, independent of the others, and an own record $Q^j$ with an independent noise. Then the public law is a product, a label is a tuple of rules, and the split is common to all. If $g^j$ depends on own state and action, on all beliefs and on the label, the proofs are the same: the fixed point is taken in a product, a deviation changes only the factor $q^j$, and the other factors multiply the payoff by their masses. Payoffs that depend on states and actions of others are of this form after taking means. The parts are then a public correlating device; Theorem~\ref{sg:thm:back} removes it as before. If the players act on \emph{one common} record this fails, because each player's private past then informs about the others. We have not written out the case of several players in full.
+\end{enumerate}
+
+\subsection{When the equilibrium can be trivial}
+
+Without information the belief is $\pi^0_t=\Ps_t\nu$.
+
+\begin{proposition}\label{sg:prop:triv}
+Consider the condition that for almost every $t$ there is a rule $e\in\Lab$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $\bb_e(v)$ is the same for $\pi^0_t$-almost all $v$, and
+\item for $\pi^0_t$-almost all $v$, $e(\cdot\mid v)$ is carried by the maximisers of $a\mapsto g(v,a,\pi^0_t,e)$.
+\end{enumerate}
+If it holds, there is an equilibrium in which the record carries no information. Conversely, if $g$ does not depend on $e$, or if the expected rules and their shares $\vartheta_t$ do not depend on the record, an equilibrium without information exists only if the condition holds. Both parts are true with or without a split. In particular, if $g$ does not depend on $e$ and the condition fails for a set of times of positive measure, every equilibrium carries information.
+\end{proposition}
+\begin{proof}
+If $\bb_{e_t}$ is constant in $v$, the solution of \eqref{sg:eq:Z} for the profile is $\pi^0_t$ times a scalar martingale, so the belief is $\pi^0_t$ on every path and no deviation moves it. Then only the current payoff matters, and (ii) is optimal; a measurable choice in $t$ exists because the conditions are closed in $e$. Without a split the player follows a mixed rule by Lemma~\ref{sg:lem:mix}. Conversely, let the belief be $\pi^0_t$ almost surely. The martingale part of $\pi$ vanishes, which gives (i) for $\vartheta_t$-almost all $e$. All laws are equivalent to $\Pp_0$ on finite horizons, so deviations do not move the belief either. The state is not controlled, so $\theta_t$ has the law $\pi^0_t$ under every order. If $g$ does not depend on $e$, no order earns more at time $t$ than $\int\max_ag(v,a,\pi^0_t)\,\pi^0_t(v)\,m(dv)$. If the rules and their shares do not depend on the record, their law is the same under every order and independent of $\theta_t$, and the bound is the mean of $\int\!\int\max_ag(v,a,\pi^0_t,e)\,\pi^0_t(v)\,m(dv)\,\vartheta_t(de)$. In both cases an order that maximises $g$ at each time attains the bound at all times at once. So an equilibrium attains it, which gives (ii) for $\vartheta_t$-almost all $e$.
+\end{proof}
+
+The assumption in the converse cannot simply be dropped from the proof. If $g$ depends on $e$ and the expected rule or its share reacts to the record, a deviation moves later rules, and with them payoffs, although it does not move the belief.
+
+\begin{corollary}[markets]\label{sg:cor:market}
+Let $S=[-R,R]$ and $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with reflection, $a\ge0$, $m$ Lebesgue measure. Or let $S=\R$, $a>0$, without reflection, and $m=N(0,\Sigma/(2a))$. Let $A=[-N,N]$, $b=x/\sz$ and $g=(v-p)x-\vk|x|$ with $p=\int v\pi\,dm$, and let the reset law have a density in $L^2(m)$.
+\begin{enumerate}[label=(\roman*)]
+\item The market with a split record has an equilibrium, and for every $\varepsilon>0$ the market with full record has an $\varepsilon$-equilibrium in pure orders without a public device.
+\item An equilibrium without trade exists if and only if $|v-\E\mu_t|\le\vk$ for almost all $v\in S$ and almost all $t$. On $[-R,R]$ this is $R+\sup_t|\E\mu_t|\le\vk$. In particular every equilibrium has trade if $\vk<R$, and always on the line.
+\end{enumerate}
+On the line a Gaussian reset law is admissible if its variance is less than $\Sigma/a$, twice the stationary variance.
+\end{corollary}
+\begin{proof}
+(i) On $[-R,R]$ all hypotheses are clear. On the line the semigroup is a Hilbert--Schmidt operator, $|p|\le C\|\pi\|$, and it remains to check \textup{(H4)}. The entropy inequality for the Gaussian $m$ gives $p^2\le C(1+\log\|\pi\|)$. Under the law of any order $\log\|q_t\|$ and $-\log\int q_t$ have drifts bounded by a constant, by It\^o's formula and because $\mathcal A^*$ is dissipative in $L^2(m)$. So $\E|p_t|\le C(1+\sqrt t)$, uniformly over orders. The game is affine and concave.
+
+(ii) With $\pi^0_t$ the price is $\E\mu_t$, and the law $\pi^0_t$ has full support for $t>0$. The maximiser is $0$ if $|v-p|<\vk$ and $N\operatorname{sgn}(v-p)$ if $|v-p|>\vk$. As $p$ is the mean, the maximisers have the same drift for almost all types only if it is zero.
+\end{proof}
+
+\subsection{An example in which the split matters}
+
+The state is constant, $\theta\in\{+,-\}$. The player chooses effort $a\in[0,1]$ at the cost $ca$. Effort shows in the record only if the state is $+$: $b(+,a)=a$, $b(-,a)=0$. The player earns the public's belief: with $\pi$ the probability of $+$,
+\[
+ g=\pi-c\,a .
+\]
+Type $-$ always chooses $a=0$. If the public expects effort $\bar a$ from type $+$, then
+\begin{equation}\label{sg:eq:pi}
+ d\pi=\bar a\,\pi(1-\pi)(dQ-\bar a\pi\,dt).
+\end{equation}
+So effort pays only if it is expected: with $\bar a=0$ the public does not look at the record. That gives several equilibria, among them the trivial one.
+
+Let $0<\alpha<\beta<1$, $\pi_0\in(\alpha,\beta)$ and $\ell=\min_{[\alpha,\beta]}x(1-x)$. After the belief has left $(\alpha,\beta)$ nobody expects effort and there is none. Let $T\subset[0,\infty)$ be measurable. The \emph{schedule} $T$ is the profile in which type $+$ takes $a=1$ at times in $T$ before the exit, and $a=0$ otherwise.
+
+\begin{theorem}\label{sg:thm:ex}
+There is $r_0(\alpha,\beta)$ such that for $r\ge r_0$ and $0<c\le\ell/(2r)$:
+\begin{enumerate}[label=(\roman*)]
+\item every schedule $T$ is an exact equilibrium of the original game with full record;
+\item for $\vartheta\in(0,1)$ the split record with share $\vartheta$ on the label ``type $+$ takes $a=1$'' and share $1-\vartheta$ on ``no effort'', until the exit, is an equilibrium with a split record. It is the limit in law of the schedules $T_n=\bigcup_k[\frac kn,\frac{k+\vartheta}n)$;
+\item if $c<\sqrt\vartheta\,\ell/(2r)$, no equilibrium of the original game, also with a public device, has the same law of the belief process as the split record in \textup{(ii)};
+\item along $T_n$ the densities of the flow with respect to $\Pp_0$ have, for no $t>0$, a subsequence that converges strongly in $L^2$.
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} In this game effort pays only while the public looks at the record, and the public looks only while it expects effort. So the times of effort can be chosen freely, and each choice is an exact equilibrium. If effort is switched on and off faster and faster, the limit is a state in which a fixed share of the noise is watched at every time. That is an equilibrium with a split record. If effort is cheap enough, no equilibrium of the original game has the same law of the public belief. So the split is not only a device of the proof. The example does not show a game without exact equilibria: this one has many.
+
+\begin{proof}
+\emph{A bound for slopes.} Let $\mathcal L f=\frac12x^2(1-x)^2f''+x(1-x)^2f'$ be the generator of the belief under type $+$ when $\bar a=a=1$, and $\mathcal S_\tau$ its semigroup with killing at $\alpha,\beta$. As $\mathcal L$ is elliptic on $[\alpha,\beta]$, $|\partial_x\mathcal S_\tau F|\le C\max(\tau^{-1/2},1)\|F\|_\infty$. Let type $+$ and the public follow a schedule, or a split with shares $\vartheta_s$ (a schedule has $\vartheta_s=1_T$), and let $\tau(s)=\int_0^s\vartheta$. The belief is the diffusion of $\mathcal L$ run with the clock $\tau$. By It\^o's formula for $e^{-rs}\pi_s/r$ the value of type $+$ is
+\[
+ \omega(t,x)=\frac xr+\int_t^\infty e^{-r(s-t)}\vartheta_s\,(\mathcal S_{\tau(s)-\tau(t)}F)(x)\,ds,\qquad F(x)=\frac{x(1-x)^2}r-c .
+\]
+Since $s-t\ge\tau(s)-\tau(t)$ and $c\le1/r$,
+\[
+ \Bigl|\partial_x\omega-\frac1r\Bigr|\le\frac Cr\int_0^\infty e^{-r\tau}\max(\tau^{-1/2},1)\,d\tau\le C'r^{-3/2}.
+\]
+So $\partial_x\omega\ge1/(2r)$ on $(\alpha,\beta)$ for $r\ge r_0$, uniformly in $t$ and in the shares.
+
+(i) and (ii). If type $+$ chooses $a$ in the part where effort is expected, the drift of the belief changes by $(a-1)\pi(1-\pi)$, and the drift of $e^{-rt}\omega$ plus payoff is $e^{-rt}(a-1)[\pi(1-\pi)\partial_x\omega-c]$ times the share. This is at most zero, as $\pi(1-\pi)\partial_x\omega\ge\ell/(2r)\ge c$. Where no effort is expected the record does not move the belief, and $a=0$ is best. So the profile is optimal. For the limit note that $\tau_n(s)\to\vartheta s$ uniformly, and the labels have shares $\vartheta$ and $1-\vartheta$ in the limit.
+
+(iii) Suppose there is one. By \eqref{sg:eq:pi} $d\langle\pi\rangle=\bar a^2\pi^2(1-\pi)^2dt$, while the split record gives $\vartheta\pi^2(1-\pi)^2dt$ until the exit and zero later. So the mean effort of type $+$ is $\bar a=\sqrt\vartheta$ until the exit, and zero later. The value of type $+$ is then a function $\tilde\omega(\pi)$, with $\mathcal S$ run at speed $\vartheta$ and cost $c\sqrt\vartheta$:
+\[
+ \tilde\omega(x)=\frac xr+\int_0^\infty e^{-r\tau/\vartheta}\,\mathcal S_\tau\Bigl[\frac{x(1-x)^2}r-\frac c{\sqrt\vartheta}\Bigr]d\tau .
+\]
+The bound for slopes gives $|\tilde\omega'-1/r|\le C(\sqrt\vartheta/r+c)\,r^{-1/2}\le C'r^{-3/2}$, so $\tilde\omega'\ge1/(2r)$, after an increase of $r_0$ that does not depend on $\vartheta$. If type $+$ deviates to $a=1$ until the exit, the drift of $e^{-rt}\tilde\omega$ plus payoff is
+\[
+ e^{-rt}(1-\sqrt\vartheta)\bigl[\sqrt\vartheta\,\pi(1-\pi)\tilde\omega'-c\bigr]>0 .
+\]
+So the deviation gains, a contradiction.
+
+(iv) Under $\Pp_0$ the density of the flow satisfies $dM^n=\eta^ndQ$ with $\eta^n=1_{T_n}\pi^nM^n$ before the exit. There $\pi^nM^n\ge\alpha(1-\pi_0)$. Suppose that $M^n_t$ converges strongly for one $t>0$ along a subsequence. By the isometry $\eta^n$ then converges strongly in $L^2(\Pp_0\otimes ds)$ on $[0,t]$, and so does $\Eo\eta^n_s=1_{T_n}(s)\kappa_n(s)$ in $L^2(0,t)$, with $\kappa_n(s)=\Eo[\pi^n_sM^n_s;\text{no exit before }s]\le1$. For $s\le s_0$, with $s_0$ small, there is no exit with probability at least $\frac12$, uniformly in $n$, so $\kappa_n(s)\ge\frac12\alpha(1-\pi_0)$. Along a further subsequence $1_{T_n}\kappa_n$ converges almost everywhere on $[0,\min(t,s_0)]$, hence so does $1_{T_n}$. But $1_{T_n}$ converges weakly to $\vartheta$, which is neither $0$ nor $1$.
+\end{proof}
+
+\begin{remark}
+(i) What the example shows. The set of exact equilibria of the original game is not closed under limits in law, and strong compactness of the flow, condition (L) of Section~\ref{kh:sec:lemma}, can fail along \emph{exact} equilibria of a game of this class. So no proof of (L) can rest on optimality and Bayes' rule alone. For the market itself this is not decided: there we have no multiplicity of this kind.
+
+(ii) What it does not show. The original game has exact equilibria here. A game in which it has none would need a split that is forced and not only possible.
+
+(iii) The mechanism is that attention is self-fulfilling. The public can look at the record all the time or none of the time, both are consistent, and the share $\vartheta$ of time is free. Partial attention at each time, $\bar a=\sqrt\vartheta$, is not consistent.
+\end{remark}
+
+\subsection{Open}
+\begin{enumerate}[label=(S\arabic*)]
+\item A game in the class above without an exact equilibrium for the unsplit record, or a proof that there is none.
+\item Constant states with infinitely many values.
+\item Several players who act on one common record.
+\end{enumerate}
+\par\endgroup

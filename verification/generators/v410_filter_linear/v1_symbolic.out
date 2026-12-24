@@ -1,0 +1,9 @@
+c'/c = ell n - alpha (n^2+gamma)/2: PASS
+n' = -a n + d + gamma(ell - alpha n): PASS
+gamma' = S - 2 a gamma - alpha gamma^2: PASS
+M = n + gamma Z solves the filter equation: PASS
+drift of lambda*phi = L^*(lambda*phi): PASS
+diffusion of lambda*phi = lambda*phi*(x-m): PASS
+drift of lambda = E/D vanishes: PASS
+A_t = Psi_t Z_t + int Psi (aZ - kappa - alpha n0): PASS
+ALL SYMBOLIC CHECKS PASS

@@ -1,8 +1,7 @@
 # Three Lean cores added in Edition v38.0
 
 Single files that import only Mathlib (Lean 4.36.0, Mathlib v4.36.0). In this repository they are
-the `FamaV380` library of `../lakefile.lean`, so `lake build` compiles them with the rest of the tree. The monograph PDF was typeset before this: its Lean chapter describes them as
-compiled one by one, outside the 125-module build.
+the `FamaV380` library of `../lakefile.lean`, so `lake build` compiles them with the rest of the tree.
 
 | Module | Statement of the text |
 |---|---|
@@ -17,4 +16,4 @@ compiled one by one, outside the 125-module build.
 
 The three cores formalize statements of earlier editions. Nothing new in v38.0 was formalized.
 What is assumed and what is proved in each module is stated in the section
-"Three cores compiled outside the build" of the Lean chapter.
+on the `FamaV380` library of the Lean chapter.

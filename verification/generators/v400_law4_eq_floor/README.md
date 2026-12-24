@@ -5,7 +5,8 @@
   filter (cached in `scan.json`, 89 runs; `--rerun` recomputes it), the inequalities of the section on every
   resolved run, the flux identity, and the constant-impact closure.
 - `memfilt.c`, `memfilt.py`: the lattice filter. The shared library is compiled on first use; build it once
-  (`python3 -c "import memfilt; memfilt.build()"`) before a parallel run.
+  (`python3 -c "import memfilt; memfilt.build()"`) before a parallel run. The command it runs is
+  `cc -O3 -march=native -shared -fPIC -o memfilt.dylib memfilt.c`.
 - `verify_law4_eq_floor.out`: stored output (44 checks, 0 failures).
 
 The check of the co-movement rate bound inserts the measured surplus and the measured ratios; the ratio

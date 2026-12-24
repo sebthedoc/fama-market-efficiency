@@ -1,0 +1,132 @@
+\section{Disclosure reversal: setting, loss and entry count}\label{sec:dr-setting}
+
+With observed pure entry the number of insiders is a step function of the
+variance at stake (Theorems~E and~T(E) in Section~\ref{sec:law3-entry}, proved in Part~1). Public information lowers that variance. A better
+public report can therefore cross a threshold of the step function,
+remove an insider, and raise the error of the price. The remaining
+sections quantify this effect.
+
+\paragraph{Definition (report, loss).}
+One fact \(v\sim\mathcal N(0,S)\) is announced at
+\(L\sim\mathrm{Exp}(\nu)\). Before trading everyone observes a
+Gaussian report of \(v\); let \(s\in(0,S]\) be the variance that
+remains after the report. Reports are Blackwell-ordered by garbling,
+and a smaller \(s\) is a better report. After the report the lot of
+Assumption A is traded with prior variance \(\Sigma_0=s\), a pool of
+\(N\) potential buyers of the fact at cost \(k\), and observable entry
+counts. The \emph{loss} is the expected squared error of the last
+public price before the announcement, counted from time zero,
+\[
+ D:=\nu\,\mathbb E\int_0^L(v-p_t)^2\,dt .
+\]
+By Theorem U the profit of each of \(n\) buyers is
+\(\pi_n=b_n\sqrt s\), where \(b_n=b_n(\Delta):=\sigma\sqrt\Delta\,\Theta(r_n^*(q),q)/n\)
+does not depend on \(s\). Write \(r_n=r_n^*(q)\),
+\(\bar r:=\bar r_2\) and \(B:=C_2\sigma/2=0.9183\,\sigma\).
+
+\paragraph{Lemma DR0 (the loss).}
+In the equilibrium with \(n\) buyers the loss is \(D=s\,f_n\) with
+\[
+ f_n=\frac{1-q}{1-q\,r_n},\qquad f_0=1 ,
+\]
+and \(f_n\) is strictly decreasing in \(n\ge0\). Moreover:
+\begin{enumerate}
+\item[(a)] \(f_n\ge1-q\) for all \(n\ge1\), and \(f_2<(1-q)/(1-\bar r)\).
+\item[(b)] \(f_1>\tfrac13\) for every \(\Delta>0\), and
+ \(f_1\to\tfrac13\) as \(\Delta\to0\).
+\item[(c)] \(f_2/(\nu\Delta)\to1/(1-\bar r)\) as \(\Delta\to0\). For
+ \(0<\Delta\le\Delta_e\) and \(q_e=e^{-\nu\Delta_e}\),
+ \(f_2(\Delta)\ge(1-q)/(1-q_e\,r_2^*(q_e))\).
+\item[(d)] \(b_2/\sqrt\Delta\to B\) and \(b_1\to\sigma/\sqrt{2\nu}\) as
+ \(\Delta\to0\).
+\end{enumerate}
+
+\begin{proof}
+The price error equals \(\Sigma_t=s\,r_n^t\) on
+\([t\Delta,(t+1)\Delta)\) and the announcement time has density
+\(\nu e^{-\nu u}\), so
+\[
+ D=\nu\sum_{t\ge0}s\,r_n^t\int_{t\Delta}^{(t+1)\Delta}e^{-\nu u}\,du=s(1-q)\sum_{t\ge0}(q\,r_n)^t=\frac{s(1-q)}{1-q\,r_n}.
+\]
+With no buyer no information is traded and \(f_0=1\). Monotonicity in
+\(n\) is that of \(r_n\).
+
+(a) \(1-q\,r_n\le1\); and \(r_2<\bar r\), \(q<1\) give
+\(1-q\,r_2>1-\bar r\).
+
+(b) Write \(r=r_1\) and \(\varepsilon=1-q\). The root equation gives
+\(q=(2r-1)/r^{3/2}\) and \(f_1=\varepsilon/(\varepsilon+q(1-r))\), so
+\(f_1\ge\tfrac13\) if and only if \(2\varepsilon\ge q(1-r)\). With
+\(\varepsilon=(r^{3/2}-2r+1)/r^{3/2}\) and
+\(q(1-r)=(2r-1)(1-r)/r^{3/2}\) the inequality becomes
+\[
+ h_0(r):=2r^{3/2}+2r^2-7r+3\ge0 .
+\]
+Now \(h_0(1)=0\), \(h_0'(r)=3r^{1/2}+4r-7\) with \(h_0'(1)=0\), and
+\(h_0''(r)=\tfrac32r^{-1/2}+4>0\). A convex function with a double
+zero at \(1\) is positive on \(r<1\), and \(r_1<1\). The limit follows
+from \(1-q=\nu\Delta+O(\Delta^2)\) and
+\(1-r_1=2\nu\Delta+O(\Delta^2)\).
+
+(c) As \(q\uparrow1\), \(r_2^*(q)\uparrow\bar r\), so
+\(1-q\,r_2\to1-\bar r\), and \((1-q)/(\nu\Delta)\to1\). For the lower
+bound, \(q\ge q_e\) gives \(r_2^*(q)\ge r_2^*(q_e)\), hence
+\(1-q\,r_2^*(q)\le1-q_e\,r_2^*(q_e)\).
+
+(d) \(\Theta\) is continuous at \((\bar r,1)\) with
+\(\Theta(\bar r,1)=C_2\), so \(b_2/\sqrt\Delta\to C_2\sigma/2\); and
+\(\pi_1\to G_{\max}=\sigma\sqrt{s/(2\nu)}\).
+\end{proof}
+
+\paragraph{Definition (pools and pure entry).}
+Three situations are distinguished throughout: (i) a \emph{finite
+pool} \(N<\infty\); (ii) a \emph{limit of finite games} as
+\(N\to\infty\); (iii) an \emph{infinite game}, \(N=\infty\) with
+simultaneous independent actions. A \emph{pure equilibrium with \(n\)
+entrants} is a profile in which exactly \(n<\infty\) buyers enter and
+no buyer wants to switch. Put
+\[
+ s_i:=\Bigl(\frac k{b_i}\Bigr)^2,\qquad \bar n(s):=\#\{i\ge1:\ s>s_i\}=\#\{i\ge1:\ \pi_i>k\}.
+\]
+By rent descent \(s_1<s_2<\cdots\), and \(\bar n(s)<\infty\) for every
+\(k>0\) because \(\pi_n\to0\).
+
+\paragraph{Lemma DR0\('\) (entry count).}
+Let all buyers have the same cost \(k\), and let \(k\ne\pi_n\) for all
+\(n\).
+\begin{enumerate}
+\item[(a)] \emph{Simultaneous pure entry, finite pool or infinite
+ game.} Every pure equilibrium has the entry count
+ \(n(s)=\min(\bar n(s),N)=\#\{i\le N:\ s>s_i\}\).
+\item[(b)] \emph{Sequential, irrevocable, publicly registered entry,
+ finite pool.} The unique subgame-perfect equilibrium has the same
+ count \(n(s)=\min(\bar n(s),N)\).
+\item[(c)] \emph{Limits of finite games.} Along any sequence of finite
+ pools with \(N\ge\bar n(s)\) the count is \(\bar n(s)\). No statement
+ is made about a sequential game with infinitely many movers, in which
+ backward induction has no starting point.
+\end{enumerate}
+
+\begin{proof}
+Entering as the \(n\)th buyer pays \(\pi_n-k\). A profile with \(n\)
+entrants is a Nash equilibrium if and only if \(\pi_n>k\) and either
+\(\pi_{n+1}<k\) or \(n=N<\infty\). By rent descent
+\(\{n:\pi_n>k\}=\{1,\dots,\bar n\}\) is an initial segment, so
+\(n=\min(\bar n,N)\) is the only solution; and
+\(\pi_n=b_n\sqrt s>k\) if and only if \(s>s_n\). For sequential entry
+with a finite pool, backward induction shows that with \(n\) earlier
+entrants and \(m\) movers left the final count is \(n\) if
+\(n\ge\bar n\) and \(\min(\bar n,n+m)\) if \(n<\bar n\). For \(m=0\) this
+is clear. A mover who enters at \(n<\bar n\) ends in a count of at most
+\(\bar n\), by the induction hypothesis, and gains; one who enters at
+\(n\ge\bar n\) ends in a count above \(\bar n\) and loses. With \(n=0\)
+and \(m=N\) this is the stated count.
+\end{proof}
+
+\paragraph{Remark (the count is a statement about the institution).}
+Lemma DR0\('\) treats pure and sequential entry. Independent
+randomization gives other equilibria in the window
+\(\pi_2<k<\pi_1\) (Theorems DR3 and DR4). A statement about ``the''
+entry count is a statement about the entry institution and about
+equilibrium selection.
+

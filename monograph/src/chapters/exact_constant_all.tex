@@ -1,0 +1,271 @@
+% ===== module xc: the exact constant beyond centred orders (follows module ck) =====
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\xcF}{}\renewcommand{\xcF}{\mathcal F}
+\providecommand{\xcx}{}\renewcommand{\xcx}{\mathring x}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\section[The exact constant when orders can be forecast]{The exact constant when orders can be forecast}\label{xc:sec}
+
+Can a trader lower the error she must leave by letting the market forecast part of her orders? She pays rent on
+$x$, but only the surprise $x-\hat x$ moves the price, so a skewed order pattern could save rent. Theorem~\ref{ck:thm:H}
+leaves room for a factor of up to four in the error. This section shows that the saving is zero to leading order as long as the
+tails of the reference error are controlled (Theorem~\ref{xc:thm:main}). For centred profiles no condition on the tails is
+needed (Theorems~\ref{cv:thm:value} and~\ref{cv:thm:error}). The reason is a rigidity. In the limit of a small
+rent the public conditional moments of the reference error can hardly move, so the public belief keeps its shape. For
+a belief of fixed shape a forecast never helps (Lemma~\ref{xc:lem:static}).
+The tail condition can be replaced by a weaker one that mentions only bounded functions of the error, namely that the bulk of the public belief keeps its
+shape (Theorem~\ref{xt:thm:reduce}). Without either condition the question stays open, and a better profile, if there is one, must have heavy tails.
+
+The notation is that of Section~\ref{cv:sec:ref}: $L=\sqrt{3V_*}$, $y=\mu-q$ is the reference error,
+$\hat y=\E[y\mid\xcF]$, $\xcx=x-\hat x$, $\langle f\rangle_H=\frac1H\int_0^H\E f_t\,dt$, $Y_H=\langle y^2\rangle_H$, and
+$r_H=\vk\langle|x|\rangle_H/\cz$. No profile is assumed to be centred or stationary.
+
+\subsection{The chain of conditional moments}\label{xc:sec:chain}
+
+In this subsection $\Sigma=\sz=1$. For $n\ge0$ let $M_n(t)=\E[y_t^n\mid\xcF_t]$ and
+\[
+ \gamma_n=\E[y^n\xcx\mid\xcF]-nM_{n-1}\quad(n\ge1),\qquad\gamma_0=0 .
+\]
+
+\begin{lemma}[moment chain]\label{xc:lem:chain}
+Let $n\ge1$ and $\int_0^H\E y_t^{2n}dt<\infty$ for every $H$. Then
+\begin{equation}\label{xc:eq:chain}
+ dM_n=-n\,(aM_n+\gamma_{n-1})\,dt+\gamma_n\,dI ,
+\end{equation}
+and for almost every $H$
+\begin{equation}\label{xc:eq:energy}
+ \langle\gamma_n^2\rangle_H\le\frac{\E M_n(H)^2}H+2na\langle M_n^2\rangle_H
+ +2n\langle M_n^2\rangle_H^{1/2}\langle\gamma_{n-1}^2\rangle_H^{1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{cv:lem:ref}(i) the drift of $y^n$ is
+$-ny^n a-ny^{n-1}\xcx+n(n-1)y^{n-2}$ and its martingale part is $ny^{n-1}(dW-dB)$. Both are integrable, by the
+Cauchy--Schwarz inequality and $\E\int_0^H\xcx^2dt<\infty$. Since $\E[\xcx\mid\xcF]=0$, the conditional mean of the drift is
+$-naM_n-n\gamma_{n-1}$. The filter equation \citep{fujisakikallianpurkunita1972} gives \eqref{xc:eq:chain}: the coefficient
+of $dI$ is the conditional covariance of $y^n$ with $\xcx$ plus the density of the bracket of $y^n$ with $B$, which is $-nM_{n-1}$.
+
+For \eqref{xc:eq:energy} let $F_K$ be the even convex function with $F_K(0)=0$ and $F_K''=1_{\{|m|<K\}}$. The stochastic integral in
+\eqref{xc:eq:chain} is a uniformly integrable martingale on $[0,H]$, because it is $M_n$ minus an integrable drift term. $F_K$ has linear
+growth and a bounded derivative, so after stopping the stochastic integral of $F_K'(M_n)\gamma_n$ the limit may be taken under the expectation, and
+\[
+ \tfrac12\E\int_0^H\gamma_n^21_{\{|M_n|<K\}}dt\le\E F_K(M_n(H))+n\,\E\int_0^H|M_n|\,(a|M_n|+|\gamma_{n-1}|)\,dt .
+\]
+Let $K\to\infty$ and use $F_K(m)\le\frac12m^2$ and the Cauchy--Schwarz inequality.
+\end{proof}
+
+The chain is exact, and it closes from below: $\gamma_0=0$, and $\gamma_n$ is controlled by $\gamma_{n-1}$. The fluctuating impact and rare bursts of
+orders are inside $\gamma_n$ and need no separate treatment.
+
+\begin{corollary}[rigidity]\label{xc:cor:rigid}
+Let $\limsup_H\langle y^{2n}\rangle_H\le K_n$ for all $n\ge1$. There are constants $C_n$ that depend only on $K_1,\dots,K_n$ with
+\[
+ \limsup_{H\to\infty}\,\langle\gamma_n^2\rangle_H^{1/2}\le C_n\,a^{2^{-n}}\qquad(a\le1).
+\]
+\end{corollary}
+
+\begin{proof}
+For large $H$ there is $H'\in[H,2H]$ with $\E M_n(H')^2\le\frac1H\int_H^{2H}\E M_n^2dt\le3K_n$, and
+$\langle\gamma_n^2\rangle_H\le2\langle\gamma_n^2\rangle_{H'}$. The first term of \eqref{xc:eq:energy} at $H'$ tends to zero. So
+$\limsup\langle\gamma_1^2\rangle\le4aK_1$, and with
+$g_n=\limsup_H\langle\gamma_n^2\rangle_H^{1/2}$ one has $g_n^2\le4naK_n+4nK_n^{1/2}g_{n-1}$. Induct.
+\end{proof}
+
+\subsection{A belief of fixed shape}\label{xc:sec:static}
+
+For a probability density $f$ with a finite variance and a constant $c$ let $N_c(f)$ be the total variation of the measure $f'-cf$, and
+$\infty$ if it is not a finite measure. If the belief about the error has the fixed shape $f$ around a price of impact one, the
+surprise order is $-f'/f$, and $N_c(f)$ is the volume when the forecast is $c$ up to sign.
+
+\begin{lemma}[a forecast does not help a fixed shape]\label{xc:lem:static}
+For every $f$ and every $c$, $\Var(f)\,N_c(f)^2\ge\frac13$. Equality holds for uniform densities with $c=0$.
+\end{lemma}
+
+\begin{proof}
+Let $N_c(f)<\infty$ and $F(y)=e^{-cy}f(y)$. Then $F$ has locally bounded variation and $f'-cf=e^{cy}F'$ as measures. Write
+$F=\int_0^\infty1_{\{F>\tau\}}d\tau$. By the coarea formula in one dimension $|F'|=\int_0^\infty|(1_{\{F>\tau\}})'|\,d\tau$. For almost
+every $\tau$ the set $\{F>\tau\}$ is, up to a null set, a union of disjoint intervals $J$ whose end points do not accumulate. So $f$ is a mixture
+$\int w(dJ)f_J$ of densities $f_J\propto e^{cy}1_J$, and $N_c(f)=\int w(dJ)N_c(f_J)$. For a bounded interval of length $\ell$ and
+$t=c\ell/2$, the computation in Lemma~\ref{ck:lem:tilt} gives
+$\Var(f_J)N_c(f_J)^2=\coth^2t\,(1-t^2/\sinh^2t)\ge\frac13$. For a half-line the product is $1$. The variance of a mixture is at
+least the mean of the variances. As $v\mapsto(3v)^{-1/2}$ is convex and decreasing, Jensen's inequality gives
+\[
+ N_c(f)\ge\int w(dJ)\,(3\Var f_J)^{-1/2}\ge\Bigl(3\int w(dJ)\Var f_J\Bigr)^{-1/2}\ge(3\Var f)^{-1/2}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[dual form]\label{xc:lem:dual}
+For every probability density $f$ with a finite variance and every $\rho<(3\Var f)^{-1/2}$ there is a differentiable function $\psi$ with $|\psi|\le1$ and a bounded
+continuous derivative such that $\int\psi f=0$ and $\int\psi'f\ge\rho$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal B$ be the convex set of such $\psi$ without the condition on $\int\psi f$. For $c\in\mathbb R$,
+$\sup_{\mathcal B}(\int\psi'f+c\int\psi f)=N_c(f)$; that $\psi$ need not have compact support changes nothing, as one sees by cutting off $\psi$ at infinity.
+Let $C>\rho\ge0$. The interval $[-C,C]$ is compact, and the expression is continuous in $c$ and, for the norm $\sup|\psi|+\sup|\psi'|$, in $\psi$.
+It is affine in each of them, so by the minimax theorem \citep{sion1958}
+\[
+ \sup_{\psi\in\mathcal B}\Bigl(\int\psi'f-C\Bigl|\int\psi f\Bigr|\Bigr)=\min_{|c|\le C}N_c(f)\ge(3\Var f)^{-1/2}>\rho .
+\]
+Take $\psi$ with $\int\psi'f\ge\rho+C|m|$, $m=\int\psi f$. Then $(\psi-m)/(1+|m|)$ is as required, because
+$(\rho+C|m|)/(1+|m|)\ge\rho$.
+\end{proof}
+
+\subsection{The theorem}\label{xc:sec:thm}
+
+\begin{definition}[controlled tails]\label{xc:def:tails}
+Let $K=(K_n)_{n\ge1}$ be a sequence with $\sum_nK_n^{-1/(2n)}=\infty$. A profile belongs to $\mathcal T_K$ if
+\[
+ \limsup_{H\to\infty}\langle y^{2n}\rangle_H\le K_nL^{2n}\qquad\text{for every }n\ge1 .
+\]
+\end{definition}
+
+The divergence of the sum is Carleman's condition: a law with such moments is determined by them. Exponential tails
+on the scale $L$ are enough, $K_n=C^{2n}(2n)!$. Replacing $K_n$ by $\max(K_n,1)$ keeps the divergence, so we take $K_n\ge1$. The definition does not mention centring, equilibrium or stationarity.
+
+\begin{theorem}[the constant with controlled tails]\label{xc:thm:main}
+For every $K$ as in Definition~\ref{xc:def:tails} and every $\zeta>0$ there is a function $\omega$ with $\omega(u)\to0$ as $u\to0$ such that every
+profile in $\mathcal T_K$, centred or not, satisfies:
+\begin{enumerate}[label=(\roman*)]
+\item $\displaystyle\liminf_{H\to\infty}\Bigl[\frac{r_H}u-\Bigl(\frac{V_H}{V_*}+\zeta\Bigr)^{-1/2}\Bigr]\ge-\omega(u)$;
+\item $\displaystyle\frac\Pi\cz\le1-\bigl(\tfrac32-2\zeta-\omega(u)\bigr)u$.
+\end{enumerate}
+Let $\epsilon=o(u\cz)$. As $u\to0$, uniformly over the equilibria and $\epsilon$-equilibria of the long-run game that lie in $\mathcal T_K$,
+\[
+ \liminf_{H\to\infty}V_H,\ \limsup_{H\to\infty}V_H=(1+o(1))\Bigl(\frac{2kV_0^2}3\Bigr)^{1/3},\qquad
+ 1-\frac\Pi\cz=(1+o(1))\,\frac32\Bigl(\frac{2k}{3V_0}\Bigr)^{1/3}.
+\]
+\end{theorem}
+
+\emph{In plain words.} Could the trader save charges by letting the market forecast some of her orders? To leading order she cannot, if the tails of the error against the reference price are controlled. For a belief of fixed shape a forecast only tilts the density and never reduces the volume needed for a given variance. When the charge is small the moments
+of the market's belief move slowly, so with controlled tails its shape does stay fixed for a while. It is not known whether every equilibrium has controlled tails, and no strategy that does better is known.
+
+\begin{proof}
+Measure space in units of $L$, time in units of $L^2/\Sigma$ and orders so that $\sz=\cz=1$. Then $a=\frac32u$, $\vk=u$, $V_*=\frac13$, and
+$r_H/u=X_H=\langle|x|\rangle_H$. We may assume $\zeta<1$. Put $R=\zeta^{-1/2}$ and fix $\eta\in(0,\frac14)$. Constants below do not depend on $u$ or on the profile.
+
+\emph{Step 1 (finitely many test functions).} Let $K'_n=4^nK_n/\eta$. The set $\mathcal K$ of laws with second moment at most $2K'_1$ and fourth moment
+at most $2K'_2$ is weakly compact, and the variance is continuous on it. Put $\rho(f)=(3\Var f+R^{-2})^{-1/2}\le R$. By
+Lemma~\ref{xc:lem:dual} and compactness there are $\psi_1,\dots,\psi_J$ as in that lemma such that for every $f\in\mathcal K$ some $j$ has
+\[
+ \Bigl|\int\psi_jdf\Bigr|\le\eta,\qquad\int\psi_j'df\ge\rho(f)-\eta .
+\]
+(If $f\in\mathcal K$ has no density, apply the lemma to its convolution with a centred Gaussian law of small variance and use for $f$ the convolution of
+the function $\psi$ obtained with the same Gaussian law. The variance, and with it $\rho$, changes by little.)
+
+\emph{Step 2 (finitely many moments decide).} There are $N\ge2$ and $\delta\in(0,1)$ such that two laws $f,g$ with
+$2n$-th moments at most $2K'_n$ for $n\le N$, and with $n$-th moments within $\delta$ of each other for $n\le2N$, satisfy
+$|\int\psi_jd(f-g)|\le\eta$ and $|\int\psi_j'd(f-g)|\le\eta$ for all $j$. Otherwise there would be pairs with $N\to\infty$ and $\delta\to0$
+that violate this. Along a subsequence they converge weakly to laws $f_\infty,g_\infty$ with the same moments of every order, bounded by $2K'_n$. As
+$(2K_n')^{1/(2n)}\le C_\eta K_n^{1/(2n)}$, Carleman's condition holds and $f_\infty=g_\infty$, a contradiction.
+
+\emph{Step 3 (a window).} Let $f_s$ be the conditional law of $y_s$ given $\xcF_s$, so $M_n(s)=\int y^nf_s$. Let $G_s$ be the event
+$M_{2n}(s)\le K'_n$ for $n\le N$. By Markov's inequality the average over $s$ of $\Pp(G_s^c)$ is at most $\sum_n(\eta4^{-n}+o(1))\le\eta$ for large $H$. Fix $T\ge1$. For
+$s\in[0,H-T]$ let $\tau\in[s,s+T]$ be the first time at which $|M_n(r)-M_n(s)|\ge\delta$ for some $n\le2N$, or $s+T$ if there is none. By
+\eqref{xc:eq:chain} and Doob's inequality
+\[
+ \E\sup_{r\le s+T}|M_n(r)-M_n(s)|^2\le3\int_s^{s+T}\E\bigl[n^2a^2T M_n^2+n^2T\gamma_{n-1}^2+4\gamma_n^2\bigr]dr .
+\]
+Average over $s$. By Corollary~\ref{xc:cor:rigid} the right side has an upper limit in $H$ that tends to zero with $u$, for fixed $T$ and $N$.
+So the average of $\Pp(\tau<s+T)$ is at most $\eta$ for small $u$ and large $H$.
+
+\emph{Step 4 (the frozen test function).} On $G_s$ choose $\psi=\psi_j$ for $f_s$ by Step~1, an $\xcF_s$-measurable choice, and let
+$\Psi$ be its primitive with $\Psi(0)=0$, so $|\Psi(y)|\le|y|$. It\^o's formula on $[s,\tau]$ gives
+\[
+ \E[\Psi(y_\tau)-\Psi(y_s)\mid\xcF_s]=\E\Bigl[\int_s^\tau\bigl(\psi'(y)-ay\psi(y)-(x-\hat x)\psi(y)\bigr)dr\Bigm|\xcF_s\Bigr].
+\]
+Before $\tau$ Step 2 applies to $f_r$ and $f_s$. So $|\E[\psi(y_r)\mid\xcF_r]|\le2\eta$, and
+$\E[\psi'(y_r)\mid\xcF_r]\ge\rho(f_s)-2\eta$. As $\{r<\tau\}\in\xcF_r$, the forecast enters only through
+$|\E\int_s^\tau\hat x\psi(y)dr|\le2\eta\,\E\int_s^\tau|\hat x|dr\le2\eta\,\E\int_s^{s+T}|x|dr$. This holds however the orders are concentrated in time. Also
+$\E[|y_\tau|\mid\xcF_s]\le(K'_1+1)^{1/2}$. Hence, on $G_s$ and with $C=2(K'_1+1)^{1/2}$,
+\[
+ \E\Bigl[\int_s^{s+T}(|x|+2\eta|\hat x|)dr\Bigm|\xcF_s\Bigr]\ge\E\bigl[(\tau-s)\bigm|\xcF_s\bigr](\rho(f_s)-2\eta)-C-aTC .
+\]
+
+\emph{Step 5 (average).} Take expectations, average over $s\in[0,H-T]$ and divide by $T$. Since $\rho\le R$,
+\[
+ (1+2\eta)X_H\ge\frac1H\int_0^{H-T}\E\rho(f_s)\,ds-2R\eta-2\eta-\frac CT-aC .
+\]
+The function $v\mapsto(3v+R^{-2})^{-1/2}$ is convex, and the average of $\E\Var f_s$ is $V_H$, because $\E[e^2\mid\xcF]$ is the conditional
+variance of $y$. So the first term on the right is at least $(3V_H+R^{-2})^{-1/2}-RT/H$. In (i) only horizons with $X_H\le R$ matter, because
+$(3V_H+R^{-2})^{-1/2}\le R$, and for them $2\eta X_H\le2\eta R$. Let $H\to\infty$ and $u\to0$, then $T\to\infty$, then $\eta\to0$. As
+$R^{-2}=\zeta$, this is (i), because $3V_H=V_H/V_*$ in the present units.
+
+\emph{Step 6 (conclusions).} By Lemma~\ref{cv:lem:ref}(ii),(iii) and $\hat y^2\ge0$, with $E_H\to0$ as $H\to\infty$,
+\[
+ \frac{\ell_H+E_H}u\ge\frac32Y_H+X_H=\frac32V_H+\frac32\langle\hat y^2\rangle_H+X_H .
+\]
+With $v=3V_H$, part (i) bounds the right side from below by $\frac v2+(v+\zeta)^{-1/2}-\omega(u)-o(1)$, and
+$\frac v2+(v+\zeta)^{-1/2}\ge\frac32-\frac\zeta2$, with near equality for small $\zeta$ only if $v$ is near $1$. This gives (ii). For the equilibria, let $u\to0$ and then $\zeta\to0$. Theorem~\ref{cu:thm:eq} gives $\ell_H\le(\frac32+o(1))u$ for large $H$. So $V_H\to\frac13=V_*$ and $\langle\hat y^2\rangle_H\to0$.
+\end{proof}
+
+Nothing in the proof uses a small forecast or a bounded order rate. The factor $4$ of Theorem~\ref{ck:thm:H} disappears because the test function is adapted to the belief at the
+start of a window and the belief then keeps its shape. For a fixed shape Lemma~\ref{xc:lem:static} compares every forecast with none.
+
+The statement is conditional. It is not known whether an equilibrium, or the $\epsilon$-equilibria of Theorem~\ref{dx:thm:main}, lie in some
+$\mathcal T_K$. Whether the near-optimal profiles of Theorem~\ref{cu:thm:main} belong to some $\mathcal T_K$ has not been checked either. So part (ii) is a bound
+for the class, and its sharpness inside the class is open.
+
+\begin{corollary}[what a better profile would have to look like]\label{xc:cor:heavy}
+Let $u_n\to0$ and let there be profiles with $1-\Pi_n/c_{0,n}\le(\frac32-\delta)u_n$ for a fixed $\delta>0$, or equilibria whose long-run
+errors stay away from $V_{*,n}$ by a fixed factor. Then for every $C$ there is a $J$, which depends only on $C$ and on $\delta$ or the fixed factor, such that for all large $n$ the bound
+$\limsup_H\langle y^{2j}\rangle_H\le C^{2j}(2j)!\,L_n^{2j}$ fails for some $j\le J$.
+\end{corollary}
+
+\begin{proof}
+Take $K_j=C^{2j}(2j)!$, a small $\zeta$, then $\eta$ and then $T$ so that the error left in Step~5 is below $\zeta$. The number $N$ in Step~2 depends only on $K$, $\eta$ and $R$.
+Steps~1 to~5 use only moments of $y$ of order at most $4N$, so the conclusions hold up to $O(\zeta)$ for small $u$ if the bounds hold for $j\le J=2N$.
+\end{proof}
+
+So either the constant is $1$, or the reference error makes excursions that are not exponentially rare on the scale $L$. The bounds of Theorem~\ref{ck:thm:eq} hold in that case too.
+
+\subsection{Two gaps, and what remains open}\label{xc:sec:open}
+
+\begin{remark}[a moving minimiser]\label{xc:rem:device}
+A natural device against the forecast is the functional $\Phi(f)=\min_z\int\varphi(y-z)f(y)\,dy$ with $\varphi$ even and convex. At the minimiser
+$\int\varphi'(y-z)f=0$, so the forecast drops out. Two things go wrong when $z$ follows the belief. First, the
+bound it gives contains the second moment about $z$ and not the variance. Second, $\Phi$ is concave. If
+$|\kappa|\le1$, $\int\kappa f=\int y\kappa f=0$ and $\int\varphi'(y-z)\kappa f\ne0$ at a unique minimiser $z$, and if $f_\pm=(1\pm\kappa)f$, then
+\[
+ \tfrac12\Phi(f_+)+\tfrac12\Phi(f_-)<\Phi(f),
+\]
+because $z$ is optimal for neither half. The rest of this remark is a formal calculation. Orders of size $\varepsilon^{-1/2}\kappa$ during a time $\varepsilon$ reveal an amount of information of order one about such a split.
+Their volume is only of order $\sqrt\varepsilon$, and to first order they do not move the price. So no inequality at one time that charges the volume alone can hold for $\Phi$.
+It\^o's formula for $\Phi$ has the extra drift $-A^2/(2B)$, where $B$ is the conditional mean of $\varphi''(y-z)$ and $A$ is the coefficient of $dI$ in the
+conditional mean of $\varphi'(y-z)$ at a fixed $z$. The proof above freezes $z$, and the whole test function, over a window. The rigidity of the moments makes this harmless, also for bursts.
+\end{remark}
+
+What is open is the case of heavy tails. The chain \eqref{xc:eq:chain} starts from the bottom, and each step needs a higher moment of $y$. The first step needs only
+$Y_H$: $\limsup_H\langle\gamma_1^2\rangle_H\le4aY$ for all profiles, where $Y=\limsup_HY_H$. If high moments are infinite in the limit, rare distant
+values of $y$ can balance a change of the belief near the price, and the argument stops. We know neither a
+profile that gains from this nor a proof that none does. It is also not known whether every equilibrium has controlled tails, or whether an equilibrium
+exists. Linear Gaussian profiles with an error of order $V_*$ and $\hat y$ of order $L$ have controlled tails.
+
+\begin{numresult}[checks]\label{xc:num}
+Floating point. (a) Over $60\,000$ random step functions $F$ in Lemma~\ref{xc:lem:static} the smallest value of $\Var(f)N_c(f)^2$ is $0.333333$. The sample contains single intervals with $c=0$, where
+the value is exactly $\frac13$, so this minimum is the case of equality and not a near miss. (b) The exact
+filter of the discrete-time version was run on a grid for one centred rule and five rules with forecastable orders: a shifted band, two bands that follow the public
+skewness of the belief, and two pairs of unequal stiffness ($a=0.03$, one path of length $120$ per rule, the first $20$ dropped, impact and variance rates equal to one).
+The products of the mean conditional variance and the squared mean volume are
+\begin{center}\small
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+rule & product & rule & product\\
+\midrule
+symmetric band & 0.3721 & band follows skewness, $-$ & 0.3577\\
+shifted band & 0.5255 & stiffness $12:1$ & 0.4667\\
+band follows skewness, $+$ & 0.3563 & stiffness $12:4$ & 0.3813\\
+\bottomrule
+\end{tabular}
+\end{center}
+all above $\frac13$. The averages of $\gamma_1^2,\dots,\gamma_4^2$ were at most $0.08$. The two sides of the energy relation behind \eqref{xc:eq:energy} agree only up to the
+discretisation error. This error has the same size as these small numbers or is larger, for $\gamma_4^2$ up to about $130$ times (symmetric band: $0.0004$ against $0.046$; stiffness $12:1$: $0.079$ against
+$-0.235$). For a linear rule the measured mean squares of $\gamma_1,\dots,\gamma_4$ are zero to four decimals. The runs do not test the limit, and for $n\ge2$ they are no evidence for
+the rigidity.
+\end{numresult}
+\par\endgroup

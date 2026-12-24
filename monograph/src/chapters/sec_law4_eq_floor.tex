@@ -12,15 +12,16 @@
 
 \subsection{What is asked and what is proved}
 
-Section~\ref{df:sec} ended with two gaps. No equilibrium of the capacity
-game with capacity on demand and a Gaussian fundamental is known, so it
-is not known whether the sublinear rates of the decoy profiles have any
-counterpart in equilibrium (question (Q3) of Section~\ref{df:sec:open}).
-And for prescribed profiles the term that separates the heuristic
-accounting from a lower bound is not estimated
-(Remark~\ref{df:rem:missing}), not even for rules $x_t=\varphi(e_t)$
-that use no private memory (question (O3) in the form of
-Remark~\ref{cl:rem:o3}).
+What can be said about an equilibrium before one is known to exist? No exact equilibrium of the capacity
+game with capacity on demand and a Gaussian value is known (an
+approximate one for a small charge is Theorem~\ref{dx:thm:main}). The sections of this part also call the value the \emph{fundamental}, the charge on orders ($k$, and in some sections $\vk$) the \emph{rent}, and the trader the \emph{insider}. This section shows what every equilibrium must satisfy. The trader
+always earns a positive surplus, at least that of the best strategy whose orders the public cannot forecast. This is the
+starting point of the cube-root law in Section~\ref{cr:sec}.
+
+Two questions come from Section~\ref{df:sec} (Part 4), which prescribes strategies and asks which errors they permit. One is
+whether the sublinear rates of the decoy profiles have any
+counterpart in equilibrium (question (Q2) of Section~\ref{df:sec:open}).
+The other concerns the term that separates the heuristic accounting there from a lower bound, which was not estimated for prescribed profiles (Remark~\ref{df:rem:missing}). Sections~\ref{ve:sec} and~\ref{vc:sec} bound the surplus of a whole block by two other routes and obtain the order $F/\ln(1/F)$. A floor linear in $F$ for rules $x_t=\varphi(e_t)$ that use no private memory remains open (question (O3) in the form of Remark~\ref{cl:rem:o3}).
 
 The idea of this section is that the trader has deviations whose payoff
 does not depend on the price rule at all. If her order flow looks to the
@@ -39,27 +40,24 @@ fundamental minus its rent minus a constant
 (Theorem~\ref{ef:thm:mimic}). Against any price rule that is square
 integrable on Brownian paths, a centred strategy earns exactly the
 surplus it would earn as a profile (Theorem~\ref{ef:thm:centred}).
-\item \emph{Every equilibrium is profitable.} In every equilibrium with
-such a price rule the surplus is at least the supremum
+\item \emph{Every equilibrium is profitable.} In every equilibrium the
+surplus is at least the supremum
 $\mathfrak F_{\rm cen}$ of the surplus over centred profiles, hence at
 least $F_c(2k/\pi)>0$; a centred equilibrium earns exactly
 $\mathfrak F_{\rm cen}$ and is a maximiser of the centred profile
-problem (Theorem~\ref{ef:thm:centred}). Without any integrability, every
-price rule leaves the trader an explicit positive payoff
+problem (Theorems~\ref{ef:thm:centred} and~\ref{sr:thm}). A simple
+bounded strategy earns a smaller explicit payoff against every price rule
 (Theorem~\ref{ef:thm:pos}). The negative equilibrium profit of the coin
 game (Theorem~\ref{df:thm:coin}) is therefore specific to that
 restricted game, in which the trader chooses only the probability of a
 harvest cycle inside one family of strategies; it is not a property of
-the capacity game (see the scope note after that theorem).
+the capacity game.
 \item \emph{The equilibrium floor is reduced to a profile statement.}
 Since the surplus of an equilibrium is bounded below by a constant, a
 linear floor $V\ge\underline\kappa_{\rm eq}\Pi$ holds in every
 equilibrium as soon as profiles with surplus at least $F_c(2k/\pi)$
 have a variance bounded away from zero
-(Corollary~\ref{ef:cor:reduce}). This is weaker than any rate. It is
-proved here under bounds on two public co-movement ratios, which replace
-the pathwise bounds on the impact in Theorem~\ref{ca:thm:impact}
-(Theorem~\ref{ef:thm:comove}). It is not proved without them.
+(Corollary~\ref{ef:cor:reduce}). This is weaker than any rate. In this section that is proved for stationary profiles under bounds on two public co-movement ratios, which replace the pathwise bounds on the impact in Theorem~\ref{ca:thm:impact} (Theorem~\ref{ef:thm:comove}). For all profiles it is proved in Section~\ref{ve:sec}, with explicit constants (Theorem~\ref{ve:thm:sub}), and in another way in Section~\ref{vc:sec}. For equilibria and $k\le V_0/15$ Section~\ref{cr:sec} gives the dependence on~$k$.
 \item \emph{The within-block term.} The error has a mean-square modulus
 of continuity that no strategy can exceed
 (Proposition~\ref{ef:prop:modulus}), and with it the within-block term
@@ -88,14 +86,18 @@ The notation is that of Section~\ref{df:sec}:
 $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a>0$ and stationary initial law
 $N(0,V_0)$, $V_0=\Sigma/(2a)$, order flow $dQ=x\,dt+\sz\,dB$, rent
 $\vk|x|$ with $\vk=\sqrt{2k}$, $\cz=\sz\sqrt\Sigma$,
-$c(V)=\sz\sqrt{\Sigma-2aV}$, and the standing regime $2k<V_0$. A
+$c(V)=\sz\sqrt{\Sigma-2aV}$, and the standing regime $2k<V_0$. For $0<k'\le k$ put
+$V_1(k')=(2k'V_0^2)^{1/3}$ and $F_c(k')=\cz(1-V_1(k')/V_0)^{3/2}$. A
 \emph{strategy} is a filtered probability space $(\Omega,\efG,\Pp)$ that
 carries $\mu$, independent $\efG$-Brownian motions $W$ and $B$ and a
 $\efG$-progressive order rate $x$ with $\E\int_0^Hx_t^2\,dt<\infty$ for
 every $H$. Private randomisation is part of $\efG$. A \emph{price rule}
-is a progressively measurable functional $\mathfrak p$ on the space of
-continuous paths, and the payoff $J(x;\mathfrak p)$ is that of
-Section~\ref{df:sec}, with value $-\infty$ if the expectation is not
+is a real-valued progressively measurable functional $\mathfrak p$ on the space of
+continuous paths, and the payoff is
+\[
+ J(x;\mathfrak p)=\liminf_{H\to\infty}\frac1H\,\E\int_0^H\bigl[x_t(\mu_t-\mathfrak p_t(Q))-\vk|x_t|\bigr]dt ,
+\]
+with value $-\infty$ if the expectation is not
 defined. The formulation by laws is needed because a feedback rule
 against an arbitrary price rule need not have a strong solution
 \citep{benes1971}.
@@ -107,12 +109,24 @@ $\hat x_t(Q)=\E[x_t\mid\FQ_t]$ for almost every $t$, almost surely. A
 profile is \emph{centred} if $\hat x=0$, and then $Q/\sz$ is a Brownian
 motion \citep{fujisakikallianpurkunita1972}. For a profile write
 $e=\mu-\mathfrak p(Q)$, $c=\E[xe\mid\FQ]$, $\lambda=c/\sz^2$,
-$R=\E[|x|\mid\FQ]$, and, when the profile is stationary,
-$V=\E e_t^2$ and $\Pi=\E[x_te_t-\vk|x_t|]$. For a stationary profile the
-innovations identity $\sz^2\E\lambda^2=\Sigma-2aV$ of \eqref{ca:eq:de}
-holds, and $dp=-ap\,dt+\sz\lambda\,dI$ with the innovation $I$. A profile
-is an \emph{equilibrium} if $J(x;\mathfrak p)\ge J(x';\mathfrak p)$ for
-every strategy $x'$.
+$R=\E[|x|\mid\FQ]$. Then $dp=-ap\,dt+\sz\lambda\,dI$ with the innovation $I$. Put
+$V_H=H^{-1}\int_0^H\E e_t^2\,dt$, $\Pi_H=H^{-1}\E\int_0^H(x_te_t-\vk|x_t|)\,dt$ and
+$\Pi=\liminf_H\Pi_H$, which is the payoff of the profile. A profile
+is an \emph{equilibrium} if $J(x;\mathfrak p)\ge J(x';\mathfrak p)$ for every strategy $x'$.
+
+The public record of this game starts at time zero, so $p_0=0$ and $\E e_0^2=V_0$. An equilibrium
+cannot have a constant error variance: it would have the variance $V_0$ and no surplus, whereas every
+equilibrium has a positive surplus (Theorem~\ref{ef:thm:centred}). Statements about equilibria are
+therefore made for long-run averages.
+
+Some statements below concern a \emph{stationary profile}. This is a different object, a stationary
+regime of the filter. There the public also has initial information, a $\sigma$-field
+$\mathcal F_0\subset\efG_0$. In all conditional means $\FQ_t$ is replaced by $\mathcal F_0\vee\FQ_t$, and the
+joint law of $(e_t,x_t,\lambda_t,\hat x_t)$ and of the other conditional means in the statement does not
+depend on $t$. Then $V=\E e_t^2$, $\Pi=\E[x_te_t-\vk|x_t|]$ and the innovations identity
+$\sz^2\E\lambda^2=\Sigma-2aV$ of \eqref{ca:eq:de} holds. Such a profile is an equilibrium of the game with
+the initial information $\mathcal F_0$ if no strategy earns more against its price rule, which may depend
+on $\mathcal F_0$. No statement about the equilibria of the game above uses stationary profiles.
 
 A price rule is \emph{square integrable on Brownian paths} if
 $\int_0^H\E\,\mathfrak p_t(\sz\beta)^2\,dt<\infty$ for every $H$, where
@@ -184,6 +198,9 @@ $\langle\E[x'_t\mu_t]-\vk\,\E|x'_t|\rangle$ among the strategies that
 mimic it.
 \end{theorem}
 
+\emph{In plain words.} The market forecasts the trader's orders from the past flow. Suppose that she changes her strategy but the forecast stays right. Then the flow looks exactly as before, and so does the price. Her payoff changes only through two things: how well her orders go with the true value, and the charge she pays. The cost of facing the price is a constant that she cannot influence in this way. So an equilibrium strategy must be the best one among all strategies with the same forecast. The theorem says nothing about deviations that change the forecast.
+
+
 \begin{proof}
 By Lemma~\ref{ef:lem:law} the flows $Q'$ and $Q$ have the same law.
 Since $\mathfrak p_t(Q')$ is $\mathcal F^{Q'}_t$-measurable and square
@@ -202,14 +219,13 @@ $\langle\E[x_te_t-\vk|x_t|]\rangle$ over centred profiles.
 \item Let $\mathfrak p$ be any price rule that is square integrable on
 Brownian paths, and let $x'$ be a centred profile. Then
 $J(x';\mathfrak p)=\langle\E[x'_t\mu_t]-\vk\,\E|x'_t|\rangle$, which is
-the surplus of $x'$ under its own Bayesian price. Hence
+the surplus of $x'$ under its own Bayesian price. For every real-valued price
+rule, square integrable or not,
 $\sup_{x'}J(x';\mathfrak p)\ge\mathfrak F_{\rm cen}$.
 \item $\mathfrak F_{\rm cen}\ge F_c(2k/\pi)=\cz\bigl(1-V_1(2k/\pi)/V_0\bigr)^{3/2}>0$.
-\item Every equilibrium whose price rule is square integrable on
-Brownian paths has a surplus $\Pi\ge\mathfrak F_{\rm cen}$, and if it is
-stationary, a variance
+\item Every equilibrium has a surplus $\Pi\ge\mathfrak F_{\rm cen}$, and its error variance satisfies
 \[
- V\ \le\ V_0\Bigl(1-\frac{F_c(2k/\pi)^2}{\cz^2}\Bigr).
+ \limsup_{H\to\infty}V_H\ \le\ V_0\Bigl(1-\frac{F_c(2k/\pi)^2}{\cz^2}\Bigr).
 \]
 \item A centred equilibrium has $\Pi=\mathfrak F_{\rm cen}$: it attains
 the supremum of the surplus over centred profiles. If that supremum is
@@ -217,28 +233,36 @@ not attained, there is no centred equilibrium.
 \end{enumerate}
 \end{theorem}
 
+\emph{In plain words.} A trader whose orders cannot be forecast produces a flow that looks exactly like noise. If the price is computed from this flow by a rule that is square integrable on pure noise, it is unrelated to her orders, and she earns what she would earn if the market understood her strategy perfectly. Theorem~\ref{sr:thm} extends the consequence to every price rule: in every equilibrium she earns at least as much as with the best strategy of this kind. That is a positive amount, and because profit requires that the price learns, the error stays below the value it has when nobody trades. The theorem does not say that an equilibrium exists.
+
 \begin{proof}
 (i) The flow $Q'$ of a centred profile has the law of $\sz\beta$, so
 $\int_0^H\E\,\mathfrak p_t(Q')^2dt<\infty$ and
 $\E[x'_t\,\mathfrak p_t(Q')]=\E[\E[x'_t\mid\mathcal F^{Q'}_t]\,\mathfrak p_t(Q')]=0$
 for almost every $t$. Under its own Bayesian price $p'$ the same
-computation gives $\E[x'_tp'_t]=0$, so the two payoffs coincide.
+computation gives $\E[x'_tp'_t]=0$, so the two payoffs coincide. The last
+claim is Theorem~\ref{sr:thm}, whose proof does not use the present theorem.
 
 (ii) For $\beta>0$ let $m$ be the Kalman--Bucy mean of $\mu$ given the
-flow of $x=\beta(\mu-m)$, started from its stationary law. This is a
-linear system with a strong solution, the conditional law of $\mu_t$ is
-$N(m_t,\gamma)$ with $\beta^2\gamma^2=\sz^2(\Sigma-2a\gamma)$, and the
-profile is centred with surplus
+flow of $x=\beta(\mu-m)$, with $m_0=0$. This is a linear system with a strong solution. The
+conditional law of $\mu_t$ is $N(m_t,v_t)$, where $\dot v=\Sigma-2av-\sz^{-2}\beta^2v^2$ and $v_0=V_0$;
+$v_t$ decreases to the root $\gamma$ of $\beta^2\gamma^2=\sz^2(\Sigma-2a\gamma)$. The profile is centred,
+its surplus rate is $\beta v_t-\vk\beta\sqrt{2v_t/\pi}$, and its long-run surplus is
 $\beta\gamma-\vk\beta\sqrt{2\gamma/\pi}=\Phi_{2k/\pi}(\gamma)$. Every
 $\gamma\in(0,V_0)$ is obtained, and
 $\max_\gamma\Phi_{2k/\pi}(\gamma)=F_c(2k/\pi)$, attained at
 $V_1(2k/\pi)<V_0$, which is positive in the standing regime.
 
-(iii) The first claim is (i) and the definition of an equilibrium. The
-second is $\Pi\le c(V)$ (Theorem~\ref{la:thm:univ}) with (ii).
+(iii) The first claim is (i) and the definition of an equilibrium. For the second,
+$\E[x_te_t\mid\FQ_t]=\sz^2\lambda_t$, so $\Pi_H\le\sz\bigl(H^{-1}\E\int_0^H\sz^2\lambda_t^2\,dt\bigr)^{1/2}$,
+and Lemma~\ref{ve:lem:budget} below, with $\E e_0^2=V_0$, gives
+\begin{equation}\label{ef:eq:avg}
+ \Pi_H\ \le\ \sz\sqrt{\Sigma-2aV_H+V_0/H}.
+\end{equation}
+Let $H\to\infty$ along the times that attain $\limsup V_H$ and use $\liminf\Pi_H=\Pi\ge F_c(2k/\pi)$
+(part (ii)).
 
-(iv) The price rule of a centred equilibrium is square integrable on
-Brownian paths, so $\Pi\ge\mathfrak F_{\rm cen}$ by (iii), and
+(iv) $\Pi\ge\mathfrak F_{\rm cen}$ by (iii), and
 $\Pi\le\mathfrak F_{\rm cen}$ because the equilibrium is a centred
 profile.
 \end{proof}
@@ -266,25 +290,67 @@ trader's surplus in equilibrium is at least what the best centred
 profile earns, whatever the market believes.
 
 \begin{corollary}[no constant-impact linear price under a proportional rent]\label{ef:cor:linear}
-In the setting of Section~\ref{ef:sec:setting}, that is, with the
-proportional rent $\vk|x|$, $\vk>0$, and the stationary mean-reverting
-fundamental ($a>0$), no stationary equilibrium has a price rule of the
-form $dp=-ap\,dt+\lambda\,dQ$ with a constant $\lambda>0$. In particular
-no stationary Gaussian linear profile is an equilibrium of this game.
+In the setting of Section~\ref{ef:sec:setting}, with $\vk>0$ and $a>0$, no equilibrium has a price rule of
+the form $dp=-ap\,dt+\lambda\,dQ$, $p_0=0$, with a constant $\lambda$. No profile
+$x=\beta(\mu-p)$ with a constant $\beta>0$ is an equilibrium either. In the game with initial public
+information, no stationary profile with such a price rule and $\lambda>0$ is an equilibrium.
 \end{corollary}
 
+\emph{In plain words.} In the classical model the price moves by a fixed multiple of the order flow. With a charge proportional to the order rate and a value that returns to its mean, no equilibrium has such a price. Against it the trader's best reply is to wait while the error is small and to trade only at the edge of a band. The error then stays in the band almost always. But the value is normally distributed, and so is the price, with a smaller variance. Their difference cannot stay in a band. The result does not exclude equilibria with other prices, and with a quadratic cost linear equilibria do exist.
+
+
 \begin{proof}
-Against this rule the error of any strategy solves
-\eqref{la:eq:state} with $\eta=a$, and by \eqref{la:eq:br} a strategy
-for which $(e,x)$ is stationary earns
-$\Gamma^{\rm od}-\E\,s(e_t,x_t)$. By Theorem~\ref{la:thm:br}(b) an
-equilibrium requires $\E\,s(e_t,x_t)=0$, that is $|e_t|\le L^*$ and
-$x_t=0$ on $\{|e_t|<L^*\}$, because $|u|<\vk$ inside the band. The error
-is a continuous semimartingale with bracket $(\Sigma+\lambda^2\sz^2)\,dt$,
-so by the occupation times formula
-\citep[Section~3.7]{karatzasshreve1991} the set $\{t:|e_t|=L^*\}$ has
-Lebesgue measure zero. Hence $x=0$ almost everywhere, the error is an
-Ornstein--Uhlenbeck process, and $|e_t|\le L^*$ fails.
+Let an equilibrium of the game from time zero have this price rule.
+
+\emph{The price is Gaussian.} The price is the conditional mean, so $\mathrm e^{at}p_t$ is a martingale of
+the flow. Since $d(\mathrm e^{at}p_t)=\mathrm e^{at}\lambda(\hat x_t\,dt+\sz\,dI_t)$, this gives $\hat x=0$ if
+$\lambda\ne0$, and $Q/\sz$ is a Brownian motion. So $p_t$ is centred normal with a variance that increases to
+$q=\lambda^2\sz^2/(2a)$, and $\E e_t^2=V_0-\operatorname{Var}p_t\to V_0-q$.
+
+\emph{The sign of $\lambda$.} If $\lambda=0$ the price is zero, and the orders
+$n\operatorname{sign}(\mu_t)1_{\{|\mu_t|>\vk\}}$ earn $n\,\E(|\mu_t|-\vk)^+$, which is unbounded in $n$. If
+$\lambda<0$, It\^o's formula for $\mu p$ and $p^2$ and $\E[\mu_tp_t]=\E p_t^2$ give $\E[x_t\mu_t]=\lambda\sz^2$.
+As $\E[x_tp_t]=0$, the surplus is at most $\lambda\sz^2<0$, less than silence earns. So let $\lambda>0$. The error of
+any strategy then solves \eqref{la:eq:state} with $\eta=a$ and $D=\Sigma+\lambda^2\sz^2$.
+
+\emph{The error stays in the band.} The strategies $x^M$ of Theorem~\ref{la:thm:br}(b) can be used from
+$e_0=\mu_0$: two solutions of their closed loop with the same noise approach each other at the rate
+$\mathrm e^{-at}$ or faster, because the drift is decreasing with slope at most $-a$, so the long-run
+payoff is that from the stationary law. Hence $\Pi\ge\Gamma^{\rm od}>0$. By \eqref{la:eq:br} and $w\ge0$ the
+average of $\E\,s(e_t,x_t)$ over $[0,H]$ is at most $\Gamma^{\rm od}-\Pi_H+\E e_0^2/(2\lambda H)$. As $s\ge0$ and
+$\liminf_H\Pi_H=\Pi\ge\Gamma^{\rm od}$, it tends to zero. For $|e|>L^*+1$ we have
+$s(e,x)\ge\frac a\lambda(2L^*+1-\vk)>0$, so the average of $\Pp(|e_t|>L^*+1)$ over $[0,H]$ tends to zero.
+
+\emph{The error does not vanish: $q<V_0$.} Let $\Phi(e)=\frac12((|e|-\vk)^+)^2$. For both signs of $x$,
+$xe-\vk|x|\le x\,\Phi'(e)$. It\^o's formula for $\Phi(e_t)$, with $e\,\Phi'(e)\ge0$ and $\Phi\ge0$, gives
+\begin{equation}\label{ef:eq:linerr}
+ \Pi_H\ \le\ \frac1H\,\E\int_0^Hx_t\,\Phi'(e_t)\,dt\ \le\ \frac D{2\lambda H}\int_0^H\Pp(|e_t|>\vk)\,dt+\frac{\E e_0^2}{2\lambda H} .
+\end{equation}
+If $q=V_0$ then $\E e_t^2\to0$ and the right side tends to zero, against $\Pi>0$. As $\E e_t^2\ge0$, $q<V_0$.
+
+\emph{Tails.} For $z>0$,
+$\Pp(|\mu_t|>z+L^*+1)\le\Pp(|p_t|>z)+\Pp(|e_t|>L^*+1)$. Average over $[0,H]$ and let $H\to\infty$. With a
+standard normal $\xi$,
+\[
+ \Pp\bigl(\sqrt{V_0}\,|\xi|>z+L^*+1\bigr)\ \le\ \Pp\bigl(\sqrt q\,|\xi|>z\bigr)\qquad\text{for all }z>0 .
+\]
+This is false for large $z$, because $q<V_0$.
+
+\emph{The linear profile.} For $x=\beta(\mu-p)$ the error is Gaussian, its variance $v_t$ decreases to a
+limit $\gamma>0$, and the price rule has the deterministic impact $\lambda_t=\beta v_t/\sz^2\to\lambda=\beta\gamma/\sz^2$.
+Its payoff is $\beta\gamma-\vk\beta\sqrt{2\gamma/\pi}$. This is the payoff of the rule $\beta e$ against the
+constant impact $\lambda$ in the stationary law, which has the same variance $\gamma$. By \eqref{la:eq:br} it is
+$\Gamma^{\rm od}-\E\,s(e,\beta e)<\Gamma^{\rm od}$. Fix $M$. Against the impact $\lambda_t$ the closed loop of $x^M$ has
+bounded second moments and approaches in mean square the one with impact $\lambda$ and the same noises, by the same
+contraction and $\lambda_t\to\lambda$. So $x^M$ earns the same long-run payoff as against $\lambda$. For large $M$ this
+exceeds the payoff of the profile.
+
+\emph{Stationary profiles.} If $(e,x)$ is stationary the profile earns $\Gamma^{\rm od}-\E\,s(e_t,x_t)$ by
+\eqref{la:eq:br}, and the strategies $x^M$ earn nearly $\Gamma^{\rm od}$ from its $e_0$ too. An equilibrium
+therefore has $\E\,s(e_t,x_t)=0$, that is $|e_t|\le L^*$ and $x_t=0$ on $\{|e_t|<L^*\}$. The error is a
+continuous semimartingale with bracket $D\,dt$, so by the occupation times formula
+\citep[Section~3.7]{karatzasshreve1991} the set $\{t:|e_t|=L^*\}$ has Lebesgue measure zero. Hence $x=0$ almost
+everywhere, the error is an Ornstein--Uhlenbeck process, and $|e_t|\le L^*$ fails.
 \end{proof}
 
 The corollary does not contradict the linear equilibria of the
@@ -295,15 +361,16 @@ with penalties \citep{carrecollindufresnegabriel2022}, and under a hard
 terminal constraint on the position \citep{choikwonlarsen2023}. Those
 models have a static value, a finite horizon and no proportional rent.
 The argument above uses the kink of $\vk|x|$ at zero, which creates the
-inaction band of Theorem~\ref{la:thm:br}, and the stationarity of the
-error of the Ornstein--Uhlenbeck fundamental; with a smooth convex cost
+inaction band of Theorem~\ref{la:thm:br}, and the mean reversion of the fundamental; with a smooth convex cost
 there is no band and the proof gives nothing.
 
 \subsection{Every price rule leaves a positive payoff}
 
-Theorem~\ref{ef:thm:centred} needs an integrability condition on the
-price rule away from the equilibrium path. The following bound needs
-none.
+The first claim of Theorem~\ref{ef:thm:centred}(i) needs an integrability condition on the
+price rule away from the equilibrium path. The bound
+$\sup_{x'}J(x';\mathfrak p)\ge\mathfrak F_{\rm cen}$ does not
+(Theorem~\ref{sr:thm}). The following bound is smaller. It is kept because its
+strategy is simple: it trades at one low rate, and its payoff flow is never negative.
 
 \begin{theorem}[positive payoff against every price rule]\label{ef:thm:pos}
 For $\theta>\vk$ and $T>0$ let
@@ -313,9 +380,10 @@ and put
  \Pi_{\min}=\sup_{\theta>\vk,\ T>0}\ \frac{\sz\,(\theta-\vk)\,\pi_\theta(T)^2}{2\sqrt T}>0 .
 \]
 For every price rule $\mathfrak p$, $\sup_{x'}J(x';\mathfrak p)\ge\Pi_{\min}$.
-Every equilibrium has $\Pi\ge\Pi_{\min}$, and every stationary
-equilibrium has $V\le V_0(1-\Pi_{\min}^2/\cz^2)$.
+Every equilibrium has $\Pi\ge\Pi_{\min}$ and $\limsup_HV_H\le V_0(1-\Pi_{\min}^2/\cz^2)$.
 \end{theorem}
+
+\emph{In plain words.} Against every price rule, however strange, the trader has a simple strategy that earns something. She waits until the price is wrong by clearly more than the charge, and then trades in the right direction at one low rate. She never loses, because she trades only when the error pays the charge. Such errors keep occurring, because news arrives that no order has yet revealed, and at a low rate her own orders teach the public too little to remove them. The amount is explicit but small. Theorem~\ref{sr:thm} gives a larger one by a strategy that is less simple.
 
 \begin{proof}
 Fix $\theta$, $T$ and $\varepsilon>0$, and let
@@ -355,8 +423,7 @@ $\Pp'(|e'_t|>\theta)\ge\pi_\theta(T)-\varepsilon\sqrt T/(2\sz)$. Hence
 \[
  J(x';\mathfrak p)\ \ge\ \varepsilon(\theta-\vk)\Bigl(\pi_\theta(T)-\frac{\varepsilon\sqrt T}{2\sz}\Bigr),
 \]
-and $\varepsilon=\sz\pi_\theta(T)/\sqrt T$ gives the bound. The
-statement on the variance is $\Pi\le c(V)$.
+and $\varepsilon=\sz\pi_\theta(T)/\sqrt T$ gives the bound. The statement on the variance follows from \eqref{ef:eq:avg}.
 \end{proof}
 
 The proof uses nothing about the price rule except that it is a
@@ -367,33 +434,31 @@ market fast enough to remove the error it trades on.
 \subsection{The equilibrium floor as a statement about profiles}
 
 \begin{corollary}[reduction]\label{ef:cor:reduce}
-For $F>0$ let $v_*(F)$ be the infimum of $V$ over stationary profiles
-with $\Pi\ge F$, and put $F_*=F_c(2k/\pi)$. Every stationary equilibrium
-whose price rule is square integrable on Brownian paths satisfies
+For $F>0$ let $v_*(F)$ be the infimum of $V=\liminf_HV_H$ over profiles with $\Pi\ge F$, and put $F_*=F_c(2k/\pi)$. Every equilibrium satisfies
 \[
  V\ \ge\ v_*(F_*)\ \ge\ \frac{v_*(F_*)}{\cz}\,\Pi .
 \]
 If $v_*(F_*)>0$, the capacity game with capacity on demand has the
 linear variance floor $V\ge\underline\kappa_{\rm eq}\Pi$ with
-$\underline\kappa_{\rm eq}=v_*(F_*)/\cz$ in every such equilibrium. The
-same holds for all stationary equilibria with $F_*$ replaced by
-$\Pi_{\min}$.
+$\underline\kappa_{\rm eq}=v_*(F_*)/\cz$ in every equilibrium.
 \end{corollary}
 
+\emph{In plain words.} Every equilibrium pays the trader at least a fixed amount. So a question about equilibria becomes a question about strategies: how small can the error be if the profit is at least that amount? If the answer is a positive number, every equilibrium has at least this error, and also an error of at least a constant times its profit. The corollary does not give the number. That it is positive is proved in Sections~\ref{ve:sec} and~\ref{vc:sec}.
+
+
 \begin{proof}
-By Theorems~\ref{ef:thm:centred}(iii) and~\ref{ef:thm:pos} the
-equilibrium is a stationary profile with $\Pi\ge F_*$, respectively
-$\Pi\ge\Pi_{\min}$, and $\Pi\le\cz$ by Theorem~\ref{la:thm:univ}.
+By Theorem~\ref{ef:thm:centred}(ii) and (iii) the
+equilibrium is a profile with $\Pi\ge F_*$, and $\Pi\le\cz$ by \eqref{ef:eq:avg}.
 \end{proof}
 
 The question whether every equilibrium satisfies a linear floor is
 thereby separated from the order of the least variance at small profit.
-What is needed is only that a surplus bounded away from zero cannot be
-earned at a variance tending to zero. Every lower bound of the form
-$V\ge\omega(F)$ with $\omega>0$, in particular the conjectured
-$V\ge cF/\ln(1/F)$ of question (Q1), gives $v_*(F_*)>0$. No such bound is
-proved for all profiles. The next theorem proves it when two public
-ratios are bounded.
+What is needed is only that a surplus bounded away from zero cannot be earned at a variance tending to
+zero. This is proved below for every profile: Corollary~\ref{vc:cor:sharp} bounds $V$ from below by a
+multiple of $k(\Pi/\cz)/\ln(\mathrm e+\cz/\Pi)$, so $v_*(F)>0$ for every $F>0$
+(Corollary~\ref{vc:cor:stat}). For equilibria and $k\le V_0/15$ Theorem~\ref{cr:thm:cube} has explicit
+constants. The next theorem is a different route, for stationary profiles with two bounded
+public ratios.
 
 For a stationary profile with $xe\ge0$ let $g(e)=\operatorname{sign}(e)(|e|-\vk)_+$
 and
@@ -441,6 +506,9 @@ $q\in(1,\infty]$, then
 \end{enumerate}
 \end{theorem}
 
+\emph{In plain words.} A profitable trader who always trades in the direction of the error leaves an error behind. How much depends on when she trades. The first bound uses one ratio: the price impact at the times when she trades, compared with the average impact. If the ratio is moderate, the error cannot be small. The other two bounds use the impact at the times when she earns. So a small error with a good profit needs special timing: trading when the impact is unusually high, or earning when it is unusually low. The theorem does not say that the ratios are bounded in an equilibrium.
+
+
 \begin{proof}
 (a) Let $g_0$ be the function of Lemma~\ref{ca:lem:tanaka} at a
 threshold $\kappa_0>0$. Since $xe\ge0$,
@@ -481,11 +549,9 @@ whose variance is small against its surplus must rent its capacity in
 states of unusually high impact ($r$ large), or earn in states of
 unusually low impact ($\rho_G$ small), or move the price most when a
 large error is likely ($r_2$ large). The burst and decoy profiles do the
-first and the second. Since an equilibrium has $\Pi>0$
-(Theorem~\ref{ef:thm:pos}), part (a) applies to every stationary
-equilibrium with $xe\ge0$: its variance is at least
-$2k(1-V/V_0)/(27s^2r^2)$, a positive floor that depends on the
-equilibrium only through $r$.
+first and the second. Part (a) applies to every stationary profile with $\Pi\ge0$, $xe\ge0$ and $\E R>0$ that satisfies the hypotheses of Lemma~\ref{ca:lem:tanaka}: its variance is at
+least $2k(1-V/V_0)/(27s^2r^2)$, a positive floor that depends on the profile only through $r$. For
+equilibria of the game above, which are not stationary, the floor is Corollary~\ref{vc:cor:stat}.
 
 \begin{remark}[what equilibrium would have to supply]\label{ef:rem:supply}
 Proposition~\ref{df:prop:zero} excludes states in which the price does
@@ -501,7 +567,7 @@ $\lambda_t$ is only its value at the first instant. A state with
 $\lambda_t$ close to zero and $|e_t|>\vk$ is therefore compatible with
 the first-order condition as long as orders sent in it change the
 market's later reading of the flow. Whether this can occur in an
-equilibrium is the content of question (Q3) that remains open; what is
+equilibrium belongs to question (Q2) of Section~\ref{df:sec:open}, which is open; what is
 proved is that it cannot occur in a centred equilibrium unless the
 centred profile problem attains its supremum at such a profile
 (Theorem~\ref{ef:thm:centred}(iv)).
@@ -552,6 +618,9 @@ $\Pi\ge0$, $X_2>0$ and $A/B\le4/a$ then
  V\sqrt{2\ln(4\vk^2/V)}\ \ge\ \frac{\vk\,\Pi^2}{10\,\cz\,X_2}.
 \]
 \end{theorem}
+
+\emph{In plain words.} Can a trader earn much while the price is nearly right? In a short block of time her profit has two parts. One comes from the error at the start of the block, and it is small if the error is small. The other comes from changes of the error inside the block. The error can move only so fast, so this part is small if her unforecast orders are not too large. Together they show that a small error allows only a small profit, as long as the mean square of these orders is bounded. The bound becomes empty for very large orders. A bound without this condition is Theorem~\ref{vc:thm:rate}.
+
 
 \begin{proof}
 Since $dI=dB+\sz^{-1}(x-\hat x)\,dr$ and $g(e_r)-g(e_s)$ is
@@ -672,7 +741,7 @@ hypotheses of Theorem~\ref{ef:thm:comove}. Put
  \underline\rho=\frac{\operatorname*{ess\,inf}_{|e|>\vk}\Lambda_1(e)}{\E\lambda},\qquad
  \bar r_2=\frac{\operatorname*{ess\,sup}_{|e|>\vk}\Lambda_2(e)}{\E\lambda^2}.
 \]
-If $\Pi\ge0$ and $\varphi\ne0$, then $V\ge2k(1-V/V_0)/(27s^2r_\varphi^2)$.
+If $\Pi\ge0$ and $\E|\varphi(e_t)|>0$, then $V\ge2k(1-V/V_0)/(27s^2r_\varphi^2)$.
 If $\Pi\ge F>0$ and $\eta<1$, then
 \[
  V\ \ge\ \frac{4k\,(1-\eta)\,\underline\rho\ \E\lambda}{\Sigma+\bar r_2(\Sigma-2aV)}\,F .
@@ -716,7 +785,7 @@ $\mathcal E(L)=e^{aL^2/D}\int_0^Le^{-as^2/D}ds$.
 \end{definition}
 
 \begin{proposition}[properties of the reflection curve]\label{ef:prop:reflect}
-For every $L>0$ the equation for $V_L$ has exactly one solution in
+For $a>0$ and every $L>0$ the equation for $V_L$ has exactly one solution in
 $(0,\min\{L^2/3,V_0\})$. The pair $(V_L,\lambda_L)$ satisfies the
 innovations identity, and $\Pi_L$ is the payoff of reflection at $\pm L$
 against the linear price rule with impact $\lambda_L$
@@ -738,6 +807,8 @@ Theorem~\ref{la:thm:br} with $\eta=a$, and the identity
 $\sz^2\lambda^2=\Sigma-2aV$ is imposed. At $a=0$, $D=2\Sigma$,
 $\lambda=\sqrt\Sigma/\sz$ and $\mathcal E(L)=L$.
 \end{proof}
+
+Proposition~\ref{ef:prop:reflect} does not use the standing regime $2k<V_0$: it holds for every $k>0$, because its proof needs only $\lambda_L>0$, that is $V_L<V_0$.
 
 The closure is not a profile: with a constant impact and a centred flow
 the posterior shape would be deterministic, and for $a>0$ a stationary
@@ -785,7 +856,7 @@ the lower bound $0.227$ of the proof.
 \end{numresult}
 
 \begin{numresult}[memoryless rules in the exact lattice filter]\label{ef:num:filter}
-The model is the discrete-time exact Bayes model of
+Floating point, a simulation. The model is the discrete-time exact Bayes model of
 Numerical result~\ref{tz:num:mesh} with one step $h=\min\{10^{-3},0.02/M_{\rm eff}\}$,
 where $M_{\rm eff}$ is a slope scale of the rule, on a lattice of mesh
 $0.01$ ($0.005$ for thresholds below $0.2$) on $[-6,6]$, horizons $120$
@@ -842,13 +913,15 @@ gains reach $V=0.006$ at a surplus of $-2.7$: tracking by a memoryless
 rule is paid for at the rate of Proposition~\ref{ef:prop:rent}.
 \item \emph{Ratio.} The largest $\Pi/V$ over all runs is $2.145$
 ($0.007$) at $(L,M)=(0.6,320)$; the maximum over the reflection curve is
-$2.173$ at $L=0.666$, and the ray constant of the score envelope is
+$2.173$ at $L=0.666$, and the maximum of $\Phi_{k/3}(V)/V$ at $a=\frac14$ is
 $2.138$.
 \item \emph{The threshold ceiling.} The reflection curve has the maximum
 $\Pi_L=0.5695$ at $L=1.466$ ($V_L=0.657$), above $F_c(k/3)=0.5585$, and
 the closure at $(M,L)=(20,1.15)$ gives $0.5647$. The closure thus has
 the sign of the excess reported in Numerical result~\ref{tz:num:mesh}
-($0.56006$): with $a>0$ the mean reversion of the error inside the band
+($0.56006$), and the maximum of the reflection curve has it at every $a$ with $ak/\Sigma<\frac34$
+(Proposition~\ref{ts:prop:closure}), also where the lattice gap is
+negative: with $a>0$ the mean reversion of the error inside the band
 lowers the variance at a given barrier below $L^2/3$ and raises the
 impact, which the score envelope, exact at $a=0$, does not contain. The
 closure overstates the excess, in line with (c), since at these
@@ -864,29 +937,32 @@ behave differently.
 
 \subsection{What is open now}\label{ef:sec:open}
 
+Question (R2) is answered. It keeps its number because other sections refer to it. The other three are open.
+
 \begin{enumerate}[label=(R\arabic*)]
 \item \emph{Existence.} Whether the capacity game with capacity on
-demand has an equilibrium. By Theorem~\ref{ef:thm:centred} a centred
+demand has an equilibrium. For a small rent there is an
+$\epsilon$-equilibrium with an exact Bayesian price and $\epsilon$ of smaller
+order than the loss (Theorem~\ref{dx:thm:main}); an exact one is open. By Theorem~\ref{ef:thm:centred} a centred
 equilibrium exists only if the supremum $\mathfrak F_{\rm cen}$ of the
 surplus over centred profiles is attained, and then it is a maximiser.
-Neither the value of $\mathfrak F_{\rm cen}$ nor its attainment is
-known; the Gaussian value $F_c(2k/\pi)$ is a lower bound and $\cz$ an
-upper bound.
+Its attainment is not known; on a finite horizon the supremum is attained if orders of finite variation are admitted (Theorem~\ref{fv:thm:exist}). Its value is known up to an error of order $k^{2/3}$: with
+$\bar u=(2k/(3V_0))^{1/3}<1$, Theorem~\ref{cv:thm:value} gives
+$1-\frac32\bar u-\frac{11}{10}\bar u^2\le\mathfrak F_{\rm cen}/\cz\le1-\frac32\bar u+\frac32\bar u^2$.
+For charges that are not small the Gaussian value $F_c(2k/\pi)$ can be the better lower bound.
 \item \emph{The floor in equilibrium.} Whether $v_*(F_c(2k/\pi))>0$ in
 Corollary~\ref{ef:cor:reduce}, that is, whether a surplus bounded away
 from zero forces a variance bounded away from zero for all privately
-adapted profiles. This is implied by any lower bound in question (Q1)
-and is weaker than each of them. Alternatively, whether the ratio $r$ of
-\eqref{ef:eq:ratios} is bounded in every equilibrium.
+adapted profiles. This is implied by the lower bound of Corollary~\ref{vc:cor:sharp} and is weaker than it. \emph{Answered:} Corollary~\ref{vc:cor:stat}. 
 \item \emph{Memoryless rules.} Whether the conditional impact
 $\Lambda_1$ of a memoryless rule is bounded above by a multiple of its
 mean. With Corollary~\ref{ef:cor:memoryless} this would decide question
-(O3) in the affirmative. The numerical evidence is that the multiple is
+(O3) in the affirmative for the rules with $e\varphi(e)\ge0$ that satisfy the hypotheses of Lemma~\ref{ca:lem:tanaka}. The numerical evidence is that the multiple is
 close to one in the range of small variances, and that the least
 variance at positive surplus is the value $V_\vk$ of the reflection
 curve.
 \item \emph{The within-block term without the energy.} A bound of the
 left side of \eqref{ef:eq:within} by the variance and a power of
-$\ln(1/V)$, uniform in $X_2$.
+$\ln(1/V)$, uniform in $X_2$. The bound on the surplus no longer needs it: Theorem~\ref{vc:thm:rate} is proved by another route.
 \end{enumerate}
 \par\endgroup

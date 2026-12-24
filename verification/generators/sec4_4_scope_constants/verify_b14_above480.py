@@ -370,7 +370,7 @@ def certify_linear_bridge_iv(two_k, V_plus, g_lo, g_vp, lam, tgt, m, max_splits=
         stack.append((mid, hi_s))
         splits += 1
     # Rigorous MVT/Taylor certification on the entire neighborhood I = [V_+ - eps_end, V_+]:
-    #   E(V; g_lin(V)) = (H_int(V) - lam*V - tgt) + s^2 (1-d)^2 (g_lin - g_ex)^2 / (4 * qt * qt_ex)
+    #   E(V; g_lin(V)) = (H_int(V) - lam*V - tgt) + s^2 (1-d)^2 (g_lin - g_ex)^2 / (4 * qt * qt_ex^2)
     #                  <= (c_lhs - c_rhs) * (V - V_+)^2 <= 0!
     V_near = iv.mpf([(V_plus - eps_end).a, V_plus.b])
     s, S, a, k, bmax = m["sigma"], m["Sigma"], m["a"], m["k"], m["bmax"]
@@ -381,7 +381,7 @@ def certify_linear_bridge_iv(two_k, V_plus, g_lo, g_vp, lam, tgt, m, max_splits=
     check(qt_lin_n.a > 0 and qt_ex_n.a > 0, "qt <= 0 on bridge endpoint neighborhood")
     diff_p_n = m_lin - g_exact_int_p_iv(V_near, m, bmax)
     max_diff_p_sq = max(abs(diff_p_n.a), abs(diff_p_n.b)) ** 2
-    c_lhs = (s**2 * (iv.mpf(1) - d_n) ** 2 * max_diff_p_sq) / (iv.mpf(4) * qt_lin_n * qt_ex_n)
+    c_lhs = (s**2 * (iv.mpf(1) - d_n) ** 2 * max_diff_p_sq) / (iv.mpf(4) * qt_lin_n * qt_ex_n ** 2)
     c_rhs = -iv.mpf("0.5") * H_int_pp_iv(V_near, m)
     check(c_lhs.b < c_rhs.a, f"Bridge MVT/Taylor check failed on I: LHS={c_lhs} vs RHS={c_rhs}")
     return max_e, splits, c_lhs, c_rhs
@@ -465,7 +465,7 @@ def main():
     check(qt_const_nr.a > 0 and qt_ex_nr.a > 0, "qt <= 0 on right endpoint neighborhood")
     gp_nr = g_exact_int_p_iv(V_nr, m9, m9["bmax"])
     max_gp_sq = max(abs(gp_nr.a), abs(gp_nr.b)) ** 2
-    c_lhs9_r = (m9["sigma"] ** 2 * (iv.mpf(1) - d_nr) ** 2 * max_gp_sq) / (iv.mpf(4) * qt_const_nr * qt_ex_nr)
+    c_lhs9_r = (m9["sigma"] ** 2 * (iv.mpf(1) - d_nr) ** 2 * max_gp_sq) / (iv.mpf(4) * qt_const_nr * qt_ex_nr ** 2)
     c_rhs9_r = -iv.mpf("0.5") * H_int_pp_iv(V_nr, m9)
     check(c_lhs9_r.b < c_rhs9_r.a, f"Right MVT/Taylor check failed on I: {c_lhs9_r} vs {c_rhs9_r}")
     max_e_III9, _, r_sp9 = certify_right_tail_iv(vp9 + eps_r, g_vp9, lam9, tgt9, m9)

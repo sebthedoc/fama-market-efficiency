@@ -1,0 +1,113 @@
+\section{Intermittent trading and duty-cycle fragility}\label{sec:duty-cycle}
+The model of this section and the next is a desk that receives its
+signal with a delay and trades in bursts, the stylised form of an
+automated strategy that is switched on and off (welfare and fragility
+consequences of correlated algorithmic rules are studied in general
+decision settings by \citealp{kleinbergraghavan2021}). Nothing in the
+mathematics is specific to automation: the results are statements
+about duty cycles in a reduced form of a market in which trading
+capacity is rented, and
+the objective is the reduced one stated in the assumption below.
+\paragraph{Definition (effective innovations).}
+Let the fundamental follow a centered stationary Gaussian Ornstein--Uhlenbeck process with
+reversion $a>0$ and variance rate $\Sigma>0$. Suppose the estimate
+from the undelayed signal has stationary residual variance $V_n$
+and OU innovations of variance rate $\Sigma-2aV_n>0$.
+With delay $\Delta\ge0$ the predictable estimate is the old estimate
+multiplied by $e^{-a\Delta}$. The OU innovation over the delay is
+independent of the old record and error by assumption, with variance
+$\Sigma\int_0^\Delta e^{-2at}dt$. Thus
+\[
+ V_{\rm noise}=e^{-2a\Delta}V_n+
+ \frac{\Sigma}{2a}(1-e^{-2a\Delta}),\qquad
+ S=\Sigma-2aV_{\rm noise}=e^{-2a\Delta}(\Sigma-2aV_n).
+\]
+For a signal equal to the fundamental plus independent stationary
+centered Gaussian OU noise of the same reversion and variance rate
+$\rho r_\eta\Sigma$, $\rho r_\eta\ge0$, projecting on the signal
+history gives $V_n=\Sigma\rho r_\eta/[2a(1+\rho r_\eta)]$.
+Indeed, write $r=\rho r_\eta$, $Y=\mu+\eta$. At lag $t\ge0$
+both $\operatorname{Cov}(\mu_0,Y_{-t})$ and $\operatorname{Cov}(Y_0/(1+r),Y_{-t})$ equal
+$\Sigma e^{-at}/(2a)$. Joint Gaussianity makes the residual independent
+of each finite signal history and hence of the generated filtration.
+Its variance is $\Sigma[1-1/(1+r)]/(2a)$.
+\paragraph{Assumption (active phase).}
+In the reduced market the centered Gaussian error has variance $v>0$, the order
+rate is $x=\beta e$, $\beta\ge0$, and independent flow noise has
+volatility $\sigma_z>0$. The variance satisfies
+\[
+ \dot v=S-2av-\beta^2v^2/\sigma_z^2 .
+\]
+Capacity is adjustable at each realized rate. For $k>0$ the infimum
+of $x^2/(2T)+kT$ over $T>0$ is $\sqrt{2k}|x|$.
+Write $\alpha=2\sqrt{k/\pi}$, $c=\sigma_z\sqrt S$ and
+$\chi=2a\alpha^2/S$. At constant variance $v=\alpha^2s^2$, $s>0$,
+expected net revenue per active unit of time is
+\[
+ \Pi(s)=\beta v-\alpha\beta\sqrt v
+       =c\sqrt{1-\chi s^2}(1-1/s).
+\]
+For a required revenue rate $C>0$ choose a duty fraction $0<p\le1$
+and $s$ to minimize the active contribution $pv$ subject to
+$p\Pi(s)\ge C$. Silent errors and reset costs are excluded from this objective.
+\paragraph{Remark (reduced dynamics).}
+The variance equation and gross revenue $E(xe)$ are model inputs.
+Subtracting $\sqrt{2k}|x|$ from the cost leaves
+$(|x|-\sqrt{2k}T)^2/(2T)$, minimized at zero residual for $x\ne0$
+and tending to zero as $T\downarrow0$ for $x=0$. Integration of the normal density gives
+$E|e|=2\sqrt{v/(2\pi)}\int_0^\infty t e^{-t^2/2}dt=\sqrt{2v/\pi}$.
+Stationarity gives $\beta v=\sigma_z\sqrt{S-2av}$, proving the formula.
+\paragraph{Theorem (finite-cost optimum).}
+Positive revenue requires $\chi<1$ and $1<s<\chi^{-1/2}$. For $0<\chi<1$ let $s_*$ solve
+\[
+ g(s)=\chi s^3-2\chi s^2-2s+3=0,\qquad
+ 1<s_*<\min(3/2,\chi^{-1/2}).
+\]
+This solution is unique. Set
+\[
+ C_*=\Pi(s_*),\qquad C_{\max}=c(1-\chi^{1/3})^{3/2}.
+\]
+For $0<C<C_*$ the optimum is $(s_*,C/C_*)$ in $(s,p)$ coordinates.
+For $C_*\le C\le C_{\max}$ it is continuous activity at the smaller
+solution of $\Pi(s)=C$, with coincident roots at the maximum. Larger costs are infeasible.
+\paragraph{Proof.}
+Reality requires $\chi s^2\le1$ and positive revenue requires
+strict inequality and $s>1$. At fixed feasible $s$ the least duty
+is $C/\Pi(s)$. Up to the positive factor $C\alpha^2/c$
+the objective becomes $s^3/[(s-1)\sqrt{1-\chi s^2}]$, with logarithmic
+derivative $3/s-1/(s-1)+\chi s/(1-\chi s^2) =-g(s)/[s(s-1)(1-\chi s^2)]$.
+One has $g(1)=1-\chi$, $g(3/2)=-9\chi/8$ and $g(\chi^{-1/2})=1-\chi^{-1/2}$.
+On $[1,3/2]$, $3s^2-4s\le3/4$, so $g'\le-5/4$.
+Thus there is exactly one root before the smaller endpoint. Beyond $3/2$ in the domain,
+$g<0$ since $\chi s^2(s-2)\le0$ up to $2$ and is less than $s-2$ thereafter. Since
+$\Pi'=c(1-\chi s^3)/(s^2\sqrt{1-\chi s^2})$ and revenue vanishes
+at both endpoints, its maximum is $\Pi(\chi^{-1/3})=C_{\max}$.
+There the objective has logarithmic derivative $2/s>0$, whence
+$s_*<\chi^{-1/3}$. The feasible interval between the two revenue
+roots contains $s_*$ exactly for $C\le C_*$. Otherwise the objective
+increases throughout that interval, selecting its left endpoint. \hfill$\square$
+\paragraph{Corollary (variance and kurtosis).}
+Let $X=BG$ for an independent Bernoulli clock of mean $p$ and a
+centered active shock of variance $v$ and standardized fourth moment
+$\kappa_G$. Since $B^j=B$ for integers $j\ge1$,
+\[
+ E X^2=pv,\qquad \kappa_X=\frac{E X^4}{(E X^2)^2}
+ =\frac{\kappa_G}{p},\qquad E X^2\,\kappa_X=\kappa_G v .
+\]
+\paragraph{Proof.}
+Independence gives $EX^4=p\kappa_Gv^2$ and $EX^2=pv$.
+For standard normal $Z$ with density $\phi$, integration by parts
+using $\phi'=-z\phi$ gives $EZ^4=3EZ^2=3$ since $z^3\phi(z)\to0$
+at either tail. Thus in the intermittent Gaussian optimum the product is
+$12ks_*^2/\pi$. Implicit differentiation gives $ds_*/d\chi<0$
+since $g_s<0$ and $g_\chi=s_*^2(s_*-2)<0$.
+The product decreases from $27k/\pi$ to $12k/\pi$ as $\chi$
+ranges from zero to one along intermittent solutions, that is, for
+$C<C_*(\chi)$; this condition tightens as $\chi\uparrow1$, because
+$s_*\to1$ and $C_*(\chi)=\Pi(s_*)\to0$.
+At $\chi=0,1$ the limiting roots in $[1,3/2]$ are respectively
+$3/2,1$ by strict decrease there. At these points
+$(g_s,g_\chi)=(-2,-9/8),(-3,-1)$ respectively. The implicit
+derivative $-g_\chi/g_s$ and smoothness give $s_*=3/2-9\chi/16+O(\chi^2)$ and
+$s_*=1+(1-\chi)/3+O((1-\chi)^2)$ at the respective endpoints. \hfill$\square$
+

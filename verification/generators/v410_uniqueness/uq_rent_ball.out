@@ -1,0 +1,7 @@
+I0 self-test, false statement      PASS  boxes     465  discarded by constraints      0  depth 24  (0 s)
+I1 descending, N>=3, (n,1/N)       PASS  boxes   87148  discarded by constraints   7220  depth 21  (17 s)
+I1 descending, N>=3, (phi,eta)     PASS  boxes    1686  discarded by constraints    180  depth 14  (0 s)
+I2 descending, N=2                 PASS  boxes 1193510  discarded by constraints 197109  depth 27  (256 s)
+I3 corner, N=2                     PASS  boxes     420  discarded by constraints      0  depth 4  (0 s)
+I4 ascending, N=2                  PASS  boxes    1260  discarded by constraints    120  depth 12  (0 s)
+failures: 0   (83 s, 4 processes)

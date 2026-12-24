@@ -1,0 +1,37 @@
+ok   E psi((x-xhat)/2) <= E psi(x), quadratic without 1/2 max excess 0.00e+00
+ok   Fenchel cut prop max -7.0e-03
+ok   Fenchel cut quad max -3.2e-07
+ok   Fenchel cut mixed max -2.0e-06
+ok   Fenchel cut pow1.5 max -9.0e-07
+ok   Fenchel cut deadzone max -0.0e+00
+ok   cut error <= h 0.349995 vs 0.35
+ok   corollary, linear profiles, prop, h=0.35 largest surplus/bound so far 0.0006
+ok   corollary, linear profiles, quad, h=0.2 largest surplus/bound so far 0.0006
+ok   corollary, linear profiles, quad, h=0.4 largest surplus/bound so far 0.0013
+ok   corollary, linear profiles, mixed, h=0.2 largest surplus/bound so far 0.0013
+ok   corollary, linear profiles, mixed, h=0.4 largest surplus/bound so far 0.0013
+ok   corollary, linear profiles, pow1.5, h=0.2 largest surplus/bound so far 0.0013
+ok   corollary, linear profiles, pow1.5, h=0.4 largest surplus/bound so far 0.0013
+ok   corollary, linear profiles, deadzone, h=0.2 largest surplus/bound so far 0.0013
+ok   corollary, linear profiles, deadzone, h=0.4 largest surplus/bound so far 0.0024
+ok   sqrt q correction <= 1e-3 2.5e-05
+ok   (2+1e-3)^2<4.01 
+ok   small L case, 131 uL>1 1.285
+ok   committed = sqrt(2k)||x||_2 
+ok   on demand = sqrt(2k)||x||_1 
+ok   monopoly equilibrium, noise 1.0 gain 0.7885, surplus 0.392242
+ok   monopoly equilibrium, noise 0.6 gain 0.4731, surplus 0.235345
+ok   P1: published value, error 0 below the floor for finite rho 
+ok   remark: relabelled noise, floor with the wrong noise level V=0.9283, floor 1.2737
+ok   P2: share for the two-point value 0.47261, not 0.33333
+ok   P3: sponsored rent k=0.1, k'=5.0e-04, V=0.1587 < 2k=0.2, trader surplus 0.8833
+ok   P4: thresholds on demand 0.4656 > committed 0.3922
+ok   P5: half of the monopoly profit is positive at Delta=1/64 pi_1/2=0.3455 (G_max=0.7071); pi_2 is taken from the published tables
+ok   x=Te: error w, surplus Tw/2 
+ok   stationary costate gives V^3=2kV0^2 
+ok   one-third bound on the envelope, th=0.02 exact/bound 0.9948, (1-z)/(9 d^2/4) 0.9974
+ok   one-third bound on the envelope, th=-0.02 exact/bound 0.9920, (1-z)/(9 d^2/4) 1.0027
+ok   one-third bound on the envelope, th=0.1 exact/bound 0.9757, (1-z)/(9 d^2/4) 0.9875
+ok   batch bound tends to the left half 
+ok   charged lot: share >= 1-4T^2 for solvent paths 4763 solvent paths, least margin 0.0054
+failures 0

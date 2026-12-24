@@ -1,0 +1,8 @@
+a=0.04 n=40 paths=80 T=100; predicted best gain sqrt(2a)=0.2828
+gain/sqrt(2a) 0.35: Var o 0.692 (pred 0.612) loss 0.03109 (pred 0.02750) loss-loss(1) +0.01331 +- 0.00087; return rate 0.150 (pred 0.171)
+gain/sqrt(2a) 0.50: Var o 0.474 (pred 0.429) loss 0.02370 (pred 0.02143) loss-loss(1) +0.00592 +- 0.00042; return rate 0.214 (pred 0.245)
+gain/sqrt(2a) 0.71: Var o 0.324 (pred 0.302) loss 0.01950 (pred 0.01816) loss-loss(1) +0.00172 +- 0.00015; return rate 0.301 (pred 0.348)
+gain/sqrt(2a) 1.00: Var o 0.222 (pred 0.214) loss 0.01778 (pred 0.01715) loss-loss(1) +0.00000 +- 0.00000; return rate 0.418 (pred 0.490)
+gain/sqrt(2a) 1.41: Var o 0.151 (pred 0.152) loss 0.01806 (pred 0.01817) loss-loss(1) +0.00029 +- 0.00010; return rate 0.576 (pred 0.691)
+gain/sqrt(2a) 2.00: Var o 0.101 (pred 0.107) loss 0.02022 (pred 0.02143) loss-loss(1) +0.00244 +- 0.00016; return rate 0.787 (pred 0.980)
+gain/sqrt(2a) 2.80: Var o 0.068 (pred 0.077) loss 0.02393 (pred 0.02707) loss-loss(1) +0.00616 +- 0.00022; return rate 1.047 (pred 1.372)

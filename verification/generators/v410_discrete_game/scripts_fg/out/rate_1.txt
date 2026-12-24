@@ -1,0 +1,4 @@
+r 1 vk 0.5 L 1.3812 n 10: width mode -1.9800, next even -12.461, odd -6.970, second moment -3.5591
+r 1 vk 0.5 L 1.3812 n 20: width mode -1.8780, next even -11.941, odd -6.582, second moment -3.3794
+r 1 vk 0.5 L 1.3812 n 30: width mode -1.8425, next even -11.765, odd -6.465, second moment -3.3187
+   extrapolated in 1/n: width -1.7717 odd -6.232 second moment -3.1973 ; slow formula: rate -2.0039, sqrt(18r)/L -3.0716

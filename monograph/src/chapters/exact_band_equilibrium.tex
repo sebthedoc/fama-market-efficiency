@@ -1,0 +1,193 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\TV}{}\renewcommand{\TV}{\operatorname{TV}}
+\section[An exact equilibrium with a hidden band]{An exact equilibrium with a hidden band}\label{fe:sec}
+
+\subsection{Results}
+
+Theorem~\ref{fv:thm:hide} gives a profile in which reflection at two edges is invisible to the public, for a Brownian fundamental and a uniform initial error. It left open whether the profile is a best reply. For a horizon that ends at an exponential time, or with discounting, it is, for one half-width of the band.
+\begin{enumerate}[label=(\alph*)]
+\item With a proportional charge $\vk$ and announcement at rate $r$, the hidden band is an exact equilibrium in the class of continuous orders of finite variation if and only if its half-width $L$ solves $L-\kappa^{-1}\tanh\kappa L=\vk$, $\kappa=\sqrt{r/\Sigma}$ (Theorem~\ref{fe:thm:eq}). There is one such $L$ for each $\vk>0$.
+\item With public resets at rate $r$ the same band is an exact equilibrium for long-run averages (Theorem~\ref{fe:thm:reset}). For small $\vk$ its error variance has the constant that is proved for centred equilibria of the Gaussian game (Theorem~\ref{cv:thm:error}): it is $(2/3)^{1/3}(kV_0^2)^{1/3}$ to leading order (Corollary~\ref{fe:cor:small}).
+\item Mean reversion destroys the profile only because the band must then shrink. A band of constant width stays uniform only if the drift does not depend on the type; under $-a\mu\,dt$ a uniform band stays uniform and hidden if its width falls like $e^{-at}$ (Theorem~\ref{fe:thm:mr}).
+\end{enumerate}
+The initial law is part of the result: it must be uniform with the half-width that belongs to $\vk$. For other initial laws, and for the stationary Gaussian fundamental, existence remains open.
+
+\subsection{Random announcement or discounting}
+
+Let $\mu_t=\mu_0+\sqrt\Sigma\,W_t$, $\sz>0$, and let $\mu_0-p_0$ be uniform on $[-L,L]$ given $p_0$, which belongs to the public information at time $0$. The fundamental is announced at a time $T$, exponential with rate $r>0$ and independent of $(\mu,B)$ and of the trader's randomisation; that is, on the space of each strategy $T$ is independent of the filtration $\mathcal G$. So the trader does not foresee the announcement. An order $X$ is continuous, adapted to $\mathcal G$, $X_0=0$, with
+\begin{equation}\label{fe:eq:class}
+ \E\int_0^\infty e^{-rt}(1+|\mu_t|+|p_t|)\,d\TV(X)_t<\infty .
+\end{equation}
+The position is settled at $\mu_T$. As $\mu$ is a martingale and $T$ is independent, the payoff is
+\begin{equation}\label{fe:eq:J}
+ J(X)=\E\Bigl[\int_0^T(\mu_T-p_t)\,dX_t-\vk\TV_T(X)\Bigr]=\E\int_0^\infty e^{-rt}\bigl[(\mu_t-p_t)\,dX_t-\vk\,d\TV(X)_t\bigr].
+\end{equation}
+The right side is also the payoff with discounting at rate $r$ and no announcement. A profile and an equilibrium are as in Definition~\ref{fv:def:game}, with $J$ in place of the long-run average and $\mathfrak p_t(Q)=\E[\mu_t\mid p_0,\FQ_t]$ on $\{t<T\}$, where the price rule may depend on $p_0$; survival to $t$ says nothing about $\mu_t$.
+
+\begin{lemma}[the value]\label{fe:lem:w}
+Let $\kappa=\sqrt{r/\Sigma}$ and $\lambda=\sqrt\Sigma/\sz$. The equation
+\begin{equation}\label{fe:eq:L}
+ L-\frac{\tanh\kappa L}{\kappa}=\vk
+\end{equation}
+has exactly one root $L(\vk)>\vk$ for each $\vk>0$. With $L=L(\vk)$ let $w$ be even with
+\[
+ w(e)=\frac{\cosh\kappa e}{\lambda\kappa^2\cosh\kappa L}\quad(|e|\le L),\qquad w'(e)=\frac{e-\vk}\lambda\quad(e\ge L).
+\]
+Then $w\in C^2(\R)$, $w>0$, and for all $e$
+\begin{equation}\label{fe:eq:vi}
+ \Sigma w''-rw\le0,\qquad |e-\lambda w'(e)|\le\vk ,
+\end{equation}
+with equality in the first relation if $|e|\le L$, and in the second if and only if $|e|\ge L$. For $|e|>L$ the first is strict.
+\end{lemma}
+\begin{proof}
+The left side of \eqref{fe:eq:L} has derivative $\tanh^2\kappa L>0$ for $L>0$, vanishes at $0$ and tends to infinity; and it is less than $L$. At $e=L$ we have $\lambda w'=\kappa^{-1}\tanh\kappa L=L-\vk$ and $\lambda w''=1$ from inside, the values from outside; so $w\in C^2$. Inside, $\Sigma w''=\Sigma\kappa^2w=rw$, and $h(e)=e-\lambda w'(e)$ is odd with $h'=1-\cosh\kappa e/\cosh\kappa L>0$ for $|e|<L$ and $h(L)=\vk$, so $|h|<\vk$. For $e>L$ we have $h=\vk$, and $\Sigma w''-rw$ is zero at $L$ with derivative $-rw'=-r(e-\vk)/\lambda<0$.
+\end{proof}
+
+\begin{theorem}[exact equilibrium]\label{fe:thm:eq}
+Let $\lambda=\sqrt\Sigma/\sz$ and let the price rule be $\mathfrak p_t(Q)=p_0+\lambda Q_t$ on all continuous paths. Let $\mu_0-p_0$ be uniform on $[-L_0,L_0]$, and let $X^*$ be the order that keeps $e=\mu-p$ in $[-L_0,L_0]$ by reflection.
+\begin{enumerate}[label=(\roman*)]
+\item If $L_0=L(\vk)$, then $(X^*,\mathfrak p)$ is an equilibrium. Every order in the class \eqref{fe:eq:class}, whether or not it is centred, randomised, or absolutely continuous, earns at most
+\[
+ \E w(\mu_0-p_0)=\frac{\sz\sqrt\Sigma}r\Bigl(1-\frac\vk L\Bigr),
+\]
+and $X^*$ is the only one that earns this: on the space of each strategy an order with this payoff is the reflecting one up to null sets. It is singular in time. So no order with a rate is a best reply.
+\item If $L_0\ne L(\vk)$, then $(X^*,\mathfrak p)$ is not an equilibrium.
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} The trader waits while the price is wrong by less than $L$, and at the edge of this band she trades just enough to stay inside. Because the error is uniform on
+the band, her orders cannot be told from noise, and the price moves in proportion to the flow. Against such a price one more unit brings the error, costs the charge and
+reduces what can still be earned later. For exactly one width of the band these balance at the edge, and then no other order does as well. The theorem needs a Brownian
+value, a random announcement and an initial error that is uniform with this width. If the initial error is uniform with another width, this profile is not an equilibrium. The theorem says nothing about equilibria of another form, about initial laws that are not uniform, or about a value that reverts to a mean.
+
+\begin{proof}
+\emph{The price is Bayesian}, for every $L_0$, by Theorem~\ref{fv:thm:hide} and the independence of $T$. $X^*$ is in the class because the pushes of a reflected Brownian motion have means linear in $t$ and moments of all orders.
+
+\emph{Upper bound.} Let $X$ be any order in the class and $e=\mu-p_0-\lambda Q$. Then $de=\sqrt\Sigma\,dW-\lambda\sz\,dB-\lambda\,dX$, whose martingale part has the bracket $2\Sigma t$. It\^o's formula gives, with $w$ from Lemma~\ref{fe:lem:w} and $L=L(\vk)$,
+\begin{align*}
+ e^{-rt}w(e_t)+\int_0^te^{-rs}(e\,dX-\vk\,d\TV(X))
+ &=w(e_0)+M_t+\int_0^te^{-rs}(\Sigma w''-rw)(e_s)\,ds\\
+ &\quad+\int_0^te^{-rs}\bigl[(e-\lambda w'(e))\,dX-\vk\,d\TV(X)\bigr].
+\end{align*}
+The last two integrals are nonincreasing by \eqref{fe:eq:vi}, and $M$ is a local martingale. Stop at $\tau_n\uparrow\infty$ that reduce $M$, use $w\ge0$, and let $n\to\infty$, $t\to\infty$ by dominated convergence with \eqref{fe:eq:class}. This gives $J(X)\le\E w(e_0)$. No growth condition on $e$ or on the position is needed.
+
+\emph{Attainment.} For $X^*$ with $L_0=L$ both integrals vanish, because $|e|\le L$ and $X^*$ buys only at $L$ and sells only at $-L$; $M$ is a martingale as $w'$ is bounded on the band, and $e^{-rt}\E w(e_t)\to0$. The mean of $w$ under the uniform law is $\tanh(\kappa L)/(\lambda\kappa^3L)=(L-\vk)/(\lambda\kappa^2L)$.
+
+\emph{Uniqueness.} Let $J(X)=\E w(e_0)$. By monotone convergence the means of both integrals over $[0,\infty)$ vanish. So $|e_t|\le L$ for almost all $t$, hence for all $t$ by continuity; $X$ increases only when $e=L$ and decreases only when $e=-L$. These are the properties that determine the solution of the Skorokhod problem on $[-L,L]$, so $X=X^*$ up to null sets. Reflected Brownian motion spends no time at the edges, so $X^*$ is singular.
+
+\emph{(ii)} The proof of the upper bound uses of the law of $e_0$ only that $\E w(e_0)<\infty$. So $J(X)\le\E w(e_0)$ holds here too, and equality requires that both integrals vanish. If $L_0<L(\vk)$, $X^*$ trades at $\pm L_0$, where $|e-\lambda w'|<\vk$; if $L_0>L(\vk)$, it spends time where $\Sigma w''-rw<0$. In both cases the upper bound is strict: $J(X^*)<\E w(e_0)$. If $L_0<L(\vk)$ the order that reflects at $\pm L(\vk)$ attains $\E w(e_0)$. If $L_0>L(\vk)$ the value $\E w(e_0)$ is the limit of the payoffs of orders that first trade at the rate $n$ until $|e|\le L(\vk)$ and then reflect. So a profitable deviation exists in both cases.
+\end{proof}
+
+\begin{remark}\label{fe:rem:eq}
+(i) \emph{One condition links charge and prior.} A game with a uniform prior on $[-L_0,L_0]$ has this equilibrium for the single charge $\vk=L_0-\kappa^{-1}\tanh\kappa L_0$. For a charge that does not match, an equilibrium of another form may exist; the theorem does not exclude it. Nor does it say that the equilibrium is the only one when they match.
+
+(ii) \emph{Orders with a rate.} The smoothed orders $X^n_t=n\int_{t-1/n}^tX^*_s\,ds$ have rates, a total variation no larger than that of $X^*$, and $X^n\to X^*$ uniformly on compact time sets. Their payoffs converge to the value. So with rates only, the supremum against this price is the same and is not attained.
+
+(iii) \emph{Jumps.} The theorem holds for right-continuous orders of finite variation with jumps, also at time $0$, if a jump is paid at the price after it, the price rule is $p_0+\lambda Q_t$ on these paths too, and $e_0$ is read as the error before a jump at time $0$. For a jump of size $D$ at the error $e$ the inequality $|e-\lambda w'|\le\vk$ gives by integration
+\[
+ w(e)-w(e-\lambda D)\ge eD-\tfrac12\lambda D^2-\vk|D|=(e-\lambda D)D-\vk|D|+\tfrac12\lambda D^2 ,
+\]
+so a jump earns less than the value it uses up.
+
+(iv) \emph{Public time change.} Let $\Sigma_t$ and $r_t$ be deterministic, continuous and positive with $r_t/\Sigma_t=\kappa^2$ and $\int_0^\infty\Sigma_tdt=\infty$, and let $\sz(t)=\lambda^{-1}\sqrt{\Sigma_t}$ with $\lambda$ constant. Theorem~\ref{fe:thm:eq} holds unchanged in the clock $\int\Sigma_tdt$.
+\end{remark}
+
+\subsection{Resets and long-run averages}
+
+The averages in Definition~\ref{fv:def:game} need a game without an end. Let $\tau_1<\tau_2<\dots$ be the points of a Poisson process of rate $r$, public and independent of everything else, $\tau_0=0$. At each $\tau_j$ the fundamental is drawn anew: $\mu_{\tau_j}$ is uniform on $[-L,L]$, independent of the past, and between two of these times $d\mu=\sqrt\Sigma\,dW$. The trader observes $\mu$; the public observes the $\tau_j$ and the flow, and the price rule may depend on the $\tau_j$. On the space of each strategy $W$ and $B$ are independent Brownian motions for $\mathcal G$, the $\tau_j$ are the points of a Poisson process of rate $r$ for $\mathcal G$, and $\mu_{\tau_j}$ is $\mathcal G_{\tau_j}$-measurable and independent of $\mathcal G_{\tau_j-}$. The trader therefore foresees neither the resets nor the new values. In the stationary regime $\mu$ has
+\[
+ \operatorname{Var}\mu=V_0:=\frac{L^2}3+\frac\Sigma r,\qquad\operatorname{Cov}(\mu_s,\mu_{s+t})=V_0e^{-rt}.
+\]
+As in Definition~\ref{fv:def:game} an order is valued at the current $\mu_t$.
+
+\begin{theorem}[exact equilibrium for long-run averages]\label{fe:thm:reset}
+Let $L=L(\vk)$ and $\lambda=\sqrt\Sigma/\sz$. The price rule $\mathfrak p_t(Q)=\lambda(Q_t-Q_{\tau_j})$ for $\tau_j\le t<\tau_{j+1}$, with the order that keeps $\mu-p$ in $[-L,L]$ by reflection, is an equilibrium for the payoff $\liminf_HH^{-1}\E\int_0^H$ in the class of Definition~\ref{fv:def:game}. The surplus and the error variance are
+\[
+ \Pi=\sz\sqrt\Sigma\Bigl(1-\frac\vk L\Bigr),\qquad V=\frac{L^2}3,\qquad\text{so}\quad\Pi=\sz\sqrt\Sigma\Bigl(1-\frac\vk{\sqrt{3V}}\Bigr).
+\]
+Against this price every order earns at most $\Pi H+\E w(e_0)$ up to time $H$.
+\end{theorem}
+
+\emph{In plain words.} Now the game has no end. At random times, seen by everybody, the value is redrawn so that the new error is uniform on the band, and the band has the width that belongs to the charge. Between these times the trader behaves as in the last theorem: she waits inside the band and pushes just enough at its edges. This is an equilibrium for long-run averages. The mean squared error is a third of the square of the half-width, and the charge takes from the trading gains the share that the charge is of the half-width. The law from which the value is redrawn is an assumption, and it depends on the charge. The theorem says nothing about a value that returns to its mean gradually.
+\begin{proof}
+At $\tau_j$ the public belief about $e$ is uniform on $[-L,L]$ whatever happened before, so Theorem~\ref{fv:thm:hide} applies between resets and the price is Bayesian. Let $\bar w=\frac1{2L}\int_{-L}^Lw\,de$. By the computation in Theorem~\ref{fe:thm:eq}, $r\bar w=\Pi$. Along any order $e$ has the generator of the last proof and jumps at rate $r$ to an independent uniform point. Hence the drift of $w(e_t)$ apart from trade is
+$\Sigma w''+r(\bar w-w)\le r\bar w=\Pi$, with equality for $|e|\le L$. With $|e-\lambda w'|\le\vk$ and localisation, $\E\int_0^H(e\,dX-\vk\,d\TV(X))\le\Pi H+\E w(e_0)-\liminf_n\E w(e_{H\wedge\tau_n})$, where now $\tau_n$ is a localising sequence, and $w\ge0$. For the reflecting order all relations are equalities and $w$ is bounded on the band, so it earns $\Pi$.
+\end{proof}
+
+\begin{corollary}[small charge]\label{fe:cor:small}
+As $\vk\to0$ with $r,\Sigma,\sz$ fixed,
+\[
+ L^3=\frac{3\vk\Sigma}r(1+o(1)),\qquad V=(2/3)^{1/3}(kV_0^2)^{1/3}(1+o(1)),\qquad \Pi=\sz\sqrt\Sigma\Bigl(1-\frac V{V_0}(1+o(1))\Bigr),
+\]
+where $\vk=\sqrt{2k}$.
+\end{corollary}
+\begin{proof}
+$L-\kappa^{-1}\tanh\kappa L=\frac13\kappa^2L^3(1+O(\kappa^2L^2))$, and $V_0=\Sigma/r+L^2/3$. So $V=\frac13(3\vk V_0)^{2/3}(1+o(1))$, and $\vk/L=\frac13\kappa^2L^2(1+o(1))=V/V_0\,(1+o(1))$.
+\end{proof}
+
+The power and the constant of $V$ are those of centred equilibria of the Gaussian game (Theorem~\ref{cv:thm:error}). In both, the edge solves $L^3=3\vk V_0$ to leading order. The games differ: here the public learns the reset times, the fundamental jumps, and its law is not Gaussian. The scale differs too: with the same $V_0$ and the same autocovariance ($a=r$) the Gaussian fundamental has $\Sigma=2rV_0$ and the game with resets $\Sigma=rV_0$ to leading order, so $\sz\sqrt\Sigma$ differs by the factor $\sqrt2$. The relative loss of surplus is also different. In the Gaussian game the innovations identity takes a further $V/(2V_0)$, which gives $\frac32V/V_0$; here the impact is the full $\sqrt\Sigma/\sz$. So the corollary shows that the constant occurs in an exact equilibrium of a stationary game. It says nothing about equilibria of the Gaussian game that are not centred, for which the constant is proved only under a condition (Theorems~\ref{xc:thm:main} and~\ref{xt:thm:reduce}). The law of the reset depends on $\vk$ through $L(\vk)$, and tends to a point as $\vk\to0$.
+
+\subsection{What mean reversion does to a uniform band}
+
+\begin{theorem}\label{fe:thm:mr}
+Let $d\mu=b(\mu)\,dt+\sqrt\Sigma\,dW$ with $b\in C^1$, and let $L_t>0$ be deterministic and $C^1$.
+\begin{enumerate}[label=(\roman*)]
+\item Consider a profile as in Theorem~\ref{fv:thm:learn} in which the belief at each $t$ is uniform on $[p_t-L_t,p_t+L_t]$ and all trade takes place at the edges of this interval. Then the flow is centred, and $b'(v)=\dot L_t/L_t$ for every $v$ inside the band at time $t$. If the band visits every point in each time interval with positive probability, $b$ is affine. If $L$ is constant, $b$ is constant on every interval of points that the band visits.
+\item Let $b(v)=-av$ and $L_t=L_0e^{-at}$. If $\mu_0-p_0$ is uniform on $[-L_0,L_0]$, reflection of $e=\mu-p$ at $\pm L_t$ with $dp=-ap\,dt+\lambda\,dQ$, $\lambda=\sqrt\Sigma/\sz$, makes $Q/\sz$ a Brownian motion, and the belief is uniform on $[p_t-L_t,p_t+L_t]$ at all times.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Fix a time and a smooth $\varphi$ with compact support inside the band. By continuity the support stays inside for a positive time, and there $\pi_t(\varphi)=(2L_t)^{-1}\int\varphi$, which has no martingale part, and $g_t(\varphi)=0$. In \eqref{fv:eq:filter}, which holds for such $\varphi$ with $b$ in place of $-av$ by the same proof, the martingale part gives $\hat x\,\pi(\varphi)=0$, so $\hat x=0$. The drift gives
+$-\frac{\dot L}L\int\varphi=\int(\frac\Sigma2\varphi''+b\varphi')=-\int b'\varphi$. As $\varphi$ is arbitrary, $b'=\dot L/L$ in the band.
+
+(ii) Put $\tilde e=e^{at}e$, $\tilde p=e^{at}p$ and $d\tilde X=e^{at}dX$. Then
+\[
+ d\tilde p=\sqrt\Sigma\,e^{at}dB+\lambda\,d\tilde X,\qquad d\tilde e=\sqrt\Sigma\,e^{at}(dW-dB)-\lambda\,d\tilde X,
+\]
+and $\tilde e$ is reflected at $\pm L_0$. In the clock $s=\int_0^te^{2ar}dr$ this is the pair of Theorem~\ref{fv:thm:hide}. So $\tilde p-p_0$ is $\sqrt\Sigma$ times a Brownian motion in that clock, and $\tilde e_t$ is uniform on $[-L_0,L_0]$ given the past of $\tilde p$. The flow, $\tilde p$ and $p$ generate the same filtration, and $\lambda\,dQ=e^{-at}d\tilde p$. Both claims follow.
+\end{proof}
+
+\begin{remark}\label{fe:rem:mr}
+(i) \emph{Reading.} Mean reversion compresses the density of the types that wait. The edges must follow at the same speed or the belief stops being uniform. In a stationary band they stand still, and the compression appears as a source $a$ in the density. A reset that hits all types at the same rate has no such effect, which is why Theorem~\ref{fe:thm:reset} works.
+
+(ii) \emph{An equilibrium with mean reversion and coefficients that change with time.} In (ii) of the theorem let the charge be $\vk e^{-at}$ and the rate of public announcement $r_t=\kappa^2\Sigma e^{2at}-2a$, where $\kappa^2\Sigma>2a$, and value orders at the current $\mu_t$. If $L_0$ solves \eqref{fe:eq:L}, the profile is an equilibrium for the class \eqref{fe:eq:class} with $e^{-\int r}$ in place of $e^{-rt}$. Indeed $w(t,e)=e^{-2at}w(e^{at}e)$, with $w$ from Lemma~\ref{fe:lem:w}, satisfies $w_t-ae\,w_e+\Sigma w_{ee}-r_tw=\Sigma\,(w''-\kappa^2w)(e^{at}e)\le0$ and $|e-\lambda w_e|\le\vk e^{-at}$, with equality where it is needed; the proof of Theorem~\ref{fe:thm:eq} applies. With a constant charge and a constant rate this argument is not available, because the edges of the best reply do not then shrink like $e^{-at}$.
+
+(iii) \emph{Other state spaces.} On a circle the same local computation keeps a uniform arc uniform, but the difference $\mu-p$ has no global meaning there and the payoff would have to be changed. If the fundamental jumps in a way the public does not see, the error leaves the band and the uniform belief is lost.
+\end{remark}
+
+\subsection{Numerical check, and what is open}
+
+\begin{numresult}\label{fe:num:check}
+Floating point, $\Sigma=\sz=1$. (A) The trader's problem \eqref{fe:eq:vi} solved by finite differences and policy iteration on $[-3L,3L]$, without use of the closed form. (B) Simulation of the game with resets, $20000$ paths, step $10^{-3}L^2$, with payoff per unit of time over $[0,T]$ plus $T^{-1}\E[w(e_T)-w(e_0)]$; by Theorem~\ref{fe:thm:reset} this is at most $\Pi$ for every order. Standard errors in brackets.
+\begin{center}\small
+\begin{tabular}{lccc}
+ & $r=0.1,\ \vk=0.1$ & $r=1,\ \vk=0.5$ & $r=0.01,\ \vk=0.02$\\\hline
+$L$ from \eqref{fe:eq:L} & 1.4833 & 1.3812 & 1.8252\\
+(A) edge, 601 / 1201 points & 1.4388 / 1.4611 & 1.3674 / 1.3743 & 1.4784 / 1.6700\\
+(A) edge, 2401 points & 1.4722 & 1.3778 & 1.7521\\
+(A) error of $w$ in the band, 2401 points & $1.3\cdot10^{-2}$ & $2.0\cdot10^{-3}$ & $1.3\cdot10^{-1}$\\
+$\Pi$ & 0.9326 & 0.6380 & 0.9890\\
+(B) band $L$ & 0.9321(22) & 0.6372(14) & 0.9884(23)\\
+(B) band $0.8L$, minus band $L$ & $-0.0045(7)$ & $-0.0301(5)$ & $-0.0003(7)$\\
+(B) band $1.25L$, minus band $L$ & $-0.0053(8)$ & $-0.0295(6)$ & $-0.0006(9)$\\
+(B) band $L$ and a rate $0.15$ inside & $-0.0058(2)$ & $-0.0298(1)$ & $-0.0009(2)$\\
+(B) band moved by $0.15L$ & $-0.0025(5)$ & $-0.0138(4)$ & $-0.0007(6)$
+\end{tabular}
+\end{center}
+The error of (A) halves with the mesh, as expected of a scheme of first order. In the last column the loss from another band is below the resolution of the simulation; only the interior rate is resolved.
+\end{numresult}
+
+\begin{enumerate}[label=(E\arabic*)]
+\item \emph{Other priors.} For a uniform prior whose half-width does not match the charge, or a prior of another shape, no equilibrium is known in this class. The natural question is whether the belief is driven to the uniform law of half-width $L(\vk)$. Section~\ref{fg:sec} answers it for a band that is kept fixed, and Sections~\ref{fg:sec:lin} to~\ref{gh:sec} treat the linearised problem; the game itself is open.
+\item \emph{Uniqueness} of the equilibrium in Theorem~\ref{fe:thm:eq}.
+\item \emph{The stationary Gaussian fundamental.} By Theorem~\ref{fe:thm:mr} no uniform band of constant width with trade only at its edges solves it. The belief and the edges must move with the flow, and (F2) and (F4) of Section~\ref{fv:sec:open} remain.
+\end{enumerate}
+
+\paragraph{Literature.} Random announcement dates are in \citet{backbaruch2004}, \citet{caldenteystacchetti2010} and \citet{cetin2018}. We found no proportional charge in the last two, nor in the description of the first that \citet{cetin2018} gives. A linear cost of trading, with uniform laws and a zone without trade, is in \citet{carrecollindufresnegabriel2022}, in one period. So neither the charge nor the zone is new. We are not aware of an earlier closed-form equilibrium of a continuous-time model of insider trading in which the insider pays a charge proportional to the amount traded. For a static value and an exponential date, \citet{cetin2018} shows that an equilibrium that is homogeneous in time needs a payoff with two values. Here the value moves and there is a charge, so that result does not apply.
+\par\endgroup

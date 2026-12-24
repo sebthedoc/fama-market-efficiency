@@ -1,0 +1,127 @@
+% piece of app_complements_b
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\section{Floors from a fixed fee and from occupancy}\label{cb:sec:fee}
+
+The floor $F_n=\min\{s_n,2k_n/\bar T_n\}$ of Section~\ref{sec:q} comes
+from Theorem~M of Chapter~\ref{sec:law} for price-taking capital that
+pays a flow cost. This section asks what replaces it when the cost is a
+fixed fee and the informed unit moves the price. In a static model with
+linear impact the answer is an explicit hurdle
+(Theorem~\ref{cb:thm:ff}), which does not vanish as the unit's wealth
+grows. The occupancy statements of Section~\ref{sec:q} are then shown
+to need only a per-lot hurdle and a stationary arrival process, not
+Poisson arrivals (Theorem~\ref{cb:thm:occ}). A model of the fee market
+and a dynamic version are not given.
+
+\emph{One lot with static impact.} A pool in error holds money wealth
+$D>0$; a total informed position $Q$ leaves the error
+$m=e-\ell Q$, with $\ell=1/D$ and $s=e^2$. An informed unit with risk
+aversion $A>0$ and fee $k>0$ has certainty equivalent
+$Qm-AQ^2/2-k$ if it trades and $0$ otherwise. Define
+\[
+ \kappa_S(k,A,\ell)=k\,\frac{(\ell+A)^2}{\ell+A/2},\qquad
+ k\max\{\ell+A,\,2A\}\le\kappa_S(k,A,\ell)\le2k(\ell+A).
+\]
+
+\begin{theorem}[fixed fee]\label{cb:thm:ff}
+\begin{enumerate}
+\item[(a)] A single unit that accounts for its impact trades if and
+ only if $s\ge2k(2\ell+A)$, weakly at equality. If it trades, it
+ removes at most half of the error, and in all cases
+ $m^2\ge\min\{s,\kappa_S(k,A,\ell)\}$. For $A=\gamma/W$ the hurdle
+ $\kappa_S$ decreases in the wealth $W$ to $k\ell=k/D$, and
+ $\kappa_S\to2Ak$ as $\ell\to0$.
+\item[(b)] Let the residual error be any function $m(Q)$ of the
+ position, and let $Q\ne0$ be a position at which the unit does not
+ lose, $Qm(Q)-AQ^2/2\ge k$. Then $m(Q)^2\ge2Ak$. If moreover $Q>0$
+ maximises the certainty equivalent and $m$ has a left derivative
+ $-\ell_-\le0$ at $Q$, then $m(Q)^2\ge\kappa_S(k,A,\ell_-)$. The case
+ $Q<0$ is symmetric.
+\item[(c)] With finitely many units $(k_i,A_i)$ and
+ $m=e-\ell\sum_iQ_i$, a pure equilibrium exists, and in every pure
+ equilibrium either no unit trades and $m^2=s$, or
+ $m^2\ge\max_i\kappa_S(k_i,A_i,\ell)$ over the units that trade.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The certainty equivalent $Qe-(\ell+A/2)Q^2-k$ is maximal at
+$Q^\ast=e/(2\ell+A)$ with value $s/(2(2\ell+A))-k$, and then
+$m=e(\ell+A)/(2\ell+A)$. Without trade $m^2=s$; with trade
+$m^2\ge2k(\ell+A)^2/(2\ell+A)=\kappa_S$. The quotient
+$(\ell+A)^2/(\ell+A/2)$ has derivative
+$(\ell+A)(3\ell+A)/(2(\ell+A/2)^2)>0$ in $A$, which gives the
+monotonicity in $W$; the limits and the two-sided bound on $\kappa_S$
+are elementary.
+
+(b) $Qm\ge k+AQ^2/2\ge\sqrt{2Ak}\,|Q|$. If $Q>0$ is optimal, the left
+derivative of $q\mapsto qm(q)-Aq^2/2$ at $Q$ is nonnegative, that is
+$m(Q)=rQ$ with $r\ge\ell_-+A$. Optimality against not trading gives
+$(r-A/2)Q^2\ge k$, so $m^2\ge kr^2/(r-A/2)$, which increases in
+$r\ge A$.
+
+(c) Every unit that trades satisfies the first-order condition
+$m=(\ell+A_i)Q_i$ and earns $(\ell+A_i/2)Q_i^2-k_i\ge0$, so
+$m^2\ge\kappa_S(k_i,A_i,\ell)$. For existence, the function
+\[
+ \Phi(Q)=\sum_i\Bigl[eQ_i-\bigl(\ell+\tfrac{A_i}2\bigr)Q_i^2
+ -k_i\mathbf 1_{\{Q_i\ne0\}}\Bigr]-\ell\sum_{i<j}Q_iQ_j
+\]
+changes under a unilateral move by exactly the change of the mover's
+certainty equivalent. It is upper semicontinuous and tends to $-\infty$
+at infinity, because its quadratic part is
+$-\frac\ell2(\sum_iQ_i)^2-\frac12\sum_i(\ell+A_i)Q_i^2$. A maximiser
+exists and is an equilibrium.
+\end{proof}
+
+\emph{Occupancy.} Lots arrive as a stationary marked point process of
+intensity $\lambda$ with lifetimes $L_n$ and sizes $s_n>0$; $\E^0$
+denotes the law of a typical lot, $\E^0L<\infty$, and $N_t$ is the
+number of live lots. Errors of different lots are orthogonal and
+$g_t=\frac12\sum_{\mathrm{live}}m_n^2$.
+
+\begin{assumption}[per-lot hurdle]\label{cb:ass:h}
+A live lot has $m_n^2\ge\min\{s_n,\kappa_n\}$, where the mark
+$\kappa_n$ is positive.
+\end{assumption}
+
+For price-taking capital whose maximised money gain rate from being
+right about the lot is $m^2/(2A_u)$ and whose cost is a flow $C_u$, the assumption holds with $\kappa_n=2\inf_uA_uC_u$, and
+$\min\{s_n,\kappa_n\}$ is then the floor $F_n$ of
+Section~\ref{sec:q}. With an intertemporal hedging demand the
+gain rate has another form and this value is not implied. For a unit
+with a fixed fee, Theorem~\ref{cb:thm:ff} gives the hurdle in the
+static model.
+
+\begin{theorem}[occupancy]\label{cb:thm:occ}
+Under Assumption~\ref{cb:ass:h}:
+\begin{enumerate}
+\item[(a)] the price is exact only when no lot is live; for Poisson
+ arrivals with independent lifetimes the stationary probability of
+ this event is $e^{-\lambda\E^0L}$;
+\item[(b)] $\E\sum_{\mathrm{live}}m_n^2
+ \ge\lambda\,\E^0\bigl[L\min\{s,\kappa\}\bigr]$;
+\item[(c)] if $0\le\epsilon<\frac12\operatorname{ess\,inf}
+ \min\{s,\kappa\}$, then $g_t\le\epsilon$ if and only if $N_t=0$;
+\item[(d)] $1-\lambda\E^0L\le\Pr(N_0=0)$, and if $\E N_0^2<\infty$,
+ then $\Pr(N_0=0)\le1-(\lambda\E^0L)^2/\E N_0^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) and (c) follow from the assumption, $s_n>0$ and orthogonality; the
+Poisson value is the probability that an infinite-server queue is
+empty. (b) is Campbell's formula. In (d), $\E N_0=\lambda\E^0L$; the
+lower bound is Markov's inequality and the upper bound is
+$\Pr(N_0>0)\ge(\E N_0)^2/\E N_0^2$, by the Cauchy--Schwarz inequality.
+\end{proof}
+
+Parts (a) and (b) are in Section~\ref{sec:q} for Poisson arrivals with
+the floor $F_n$. What is added is that (b), (c) and (d) hold for every
+stationary arrival process, that (c) identifies the dates of a small
+aggregate error with the empty dates, and that (d) bounds the
+frequency of such dates without a model of the arrivals.
+
+\endgroup

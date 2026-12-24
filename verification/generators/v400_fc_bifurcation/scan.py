@@ -7,6 +7,9 @@ Richardson (8 P(h) - 6 P(2h) + P(4h))/3; control variate Sigma - 2 a v - c^2 wit
 usage: python3 scan.py TAG jobs.json [workers<=4]
 jobs: list of {"a","M","L","T","seed", optional "dt","dx","G"}
 """
+import sys
+if sys.flags.optimize:
+    sys.exit("run without python -O: the tests are assert statements")
 import ctypes, json, os, sys, time
 import numpy as np
 from multiprocessing import Pool
@@ -49,6 +52,8 @@ def kernel(a, h, dx, na):
     return np.ascontiguousarray(K), hb
 
 def run(a, M, L, T, seed, dt=2.5e-4, dx=0.0125, G=8.0, nblk=60, burn=None, sub=(1, 2, 4)):
+    if not os.path.exists(os.path.join(HERE, 'winfilt.dylib')):
+        raise RuntimeError('winfilt.dylib is missing; compile it in the directory of this program: cc -O3 -shared -fPIC -o winfilt.dylib winfilt.c -framework Accelerate (macOS only)')
     lib = ctypes.CDLL(os.path.join(HERE, 'winfilt.dylib'))
     burn = max(20.0, 3.0 / a) if burn is None else burn
     rng = np.random.default_rng(seed)

@@ -1,5 +1,5 @@
 /-
-JacobiLotCornerCore: the round-trip form on a transition path (Section 7.14.2 of Edition v39.0).
+JacobiLotCornerCore: the round-trip form on a transition path (Section 7.14.2).
 
 * Part 1: the Jacobi (tridiagonal) pivot criterion.
 * Part 2: `igr:thm:chain`: the round-trip form is tridiagonal; exact test on finitely

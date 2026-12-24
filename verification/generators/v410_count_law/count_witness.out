@@ -1,0 +1,2 @@
+PASS counterexample: N=81, runs=(26,26,26), pairs=75, inside=7, outside=74, boundary=0
+PASS all 26 one-run and 676 two-run patterns, with a single separating minus in the two-run family

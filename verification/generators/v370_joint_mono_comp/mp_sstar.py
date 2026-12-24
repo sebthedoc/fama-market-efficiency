@@ -1,5 +1,7 @@
 """60-digit resolution of the s* discrepancy at the benchmark (N=4)."""
 from mpmath import mp, mpf, iv
+if not __debug__:
+    raise SystemExit("run without -O: some tests are assert statements")
 mp.dps = 60
 a, Sig, sig, D, nu, chi, k = [mpf(x) for x in ('0.25', '1', '1', '0.1', '0.5', '0.02', '0.1')]
 N = 4
@@ -99,4 +101,8 @@ if __name__ == '__main__':
     o = run()
     for k_, v in o.items():
         print(k_, mp.nstr(v, 45))
-    print(interval_certificate())
+    p, m = interval_certificate()
+    print(p, m)
+    ok = p[0] > 0 and m[1] < 0
+    print('derivative positive at s*-1e-20 and negative at s*+1e-20:', ok)
+    raise SystemExit(0 if ok else 1)

@@ -1,0 +1,619 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\ccG}{}\renewcommand{\ccG}{\mathcal G}
+\section[Several assets: the exact noise floor]{The noise floor for several assets: an exact causal converse}\label{cc:sec}
+
+\subsection{What is asked and what is proved}
+
+For one asset, Law~II is a causal rate-distortion bound of
+\citet{gorbunovpinsker1974} joined to an economic restriction on the
+information rate. For several assets the constant $(\tr\Sigma^{1/2})^2$
+in \eqref{eq:lawtwo-master} is a lower estimate of a matrix programme,
+and it is attained only when the error is small. The programme itself
+was derived in continuous time by
+\citet{tanakaskoglundugrinovskii2017}, who minimise the information rate
+over linear Gaussian sensors. They conjecture that no other causal
+reproduction does better, and leave this open.
+
+This section proves the conjecture (Corollary~\ref{cc:cor:conj}). That
+Gaussian reproductions suffice on every finite interval is Theorem~1 of
+\citet{gorbunovpinsker1974}; what is added is the passage to the
+stationary matrix programme (Section~\ref{cc:sec:new}). The result is stated for the whole matrix of time-averaged error covariances
+and in the presence of a public record (Theorem~\ref{cc:thm:region}).
+It gives the exact form of Law~II for several assets
+(Theorem~\ref{cc:thm:lawtwo}): for every strategy that satisfies the causal
+feedback conditions of Assumption~\ref{ca:ass:two} together with (B1) and
+(B2), the long-run error is at least the root $w_*$ of a scalar
+equation, some strategy attains $w_*$, and $w_*$ exceeds the constant of
+Theorem~MU exactly when capacity is below an explicit threshold.
+
+The proof samples the source in time and uses three elementary facts:
+the chain rule for mutual information, a Gaussian bound for the
+information that a sum carries about its Gaussian term, and convexity of
+a log-determinant. No density, filter equation or path regularity of the
+reproduction is assumed. Information is measured in nats.
+
+\subsection{Setting}\label{cc:sec:setting}
+
+Let $X$ be the solution in $\mathbb R^d$ of
+\[
+ dX_t=AX_t\,dt+B\,dW_t,\qquad \E|X_0|^2<\infty,
+\]
+with $(A,B)$ controllable; $A$ may be unstable and $BB^\top$ singular.
+Let $dD_t=C_0X_t\,dt+dB^0_t$ be a public record, with $W,B^0$ independent
+Brownian motions independent of $X_0$. The case $C_0=0$ means that there
+is no public record.
+
+\begin{definition}[causal reproduction]\label{cc:def:causal}
+A filtration $\ccG=(\ccG_t)$ is \emph{causal} if, for every $s$, the
+increments of $(W,B^0)$ after time $s$ are independent of
+$\sigma(X_0,W_{[0,s]})\vee\ccG_s$, and if $D$ is adapted to $\ccG$ when
+$C_0\ne0$. A process $\hat X$ is a causal reproduction if the filtration
+that it generates (together with $D$ when $C_0\neq0$) is causal.
+\end{definition}
+
+Put
+\[
+ P_t=\E\Cov(X_t\mid\ccG_t),\qquad
+ \bar P_H=\frac1H\int_0^HP_t\,dt,\qquad
+ I_H=I\bigl(X_{[0,H]};\ccG_H\bigr).
+\]
+If $C_0=0$, Lemma~\ref{cc:lem:finite}, the converse part of
+Theorem~\ref{cc:thm:region} and Corollary~\ref{cc:cor:conj} hold under a weaker condition,
+the Markov condition of \citet{gorbunovpinsker1974}: for every $s$, the past
+$\ccG_s$ and the future $(X_t)_{t\ge s}$ are conditionally independent
+given $X_{[0,s]}$. Indeed the proofs then use only that
+$X_t-e^{A(t-s)}X_s$ is independent of $\sigma(X_s)\vee\ccG_s$ for $s<t$.
+For a causal reproduction, $\E(X_t-\hat X_t)(X_t-\hat X_t)^\top\succeq P_t$.
+The function $t\mapsto P_t$ is Borel: for fixed $r$ the matrix
+$\E\,\E[X_r|\ccG_t]\E[X_r|\ccG_t]^\top$ is nondecreasing in $t$, and it is
+continuous in $r$ uniformly in $t$, because $X$ is continuous in mean
+square. For $P\succ0$ write
+\[
+ \mathsf L(P)=AP+PA^\top+BB^\top-PC_0^\top C_0P,\qquad
+ \mathsf r(P)=\tr A+\tfrac12\tr(B^\top P^{-1}B).
+\]
+
+\begin{remark}[which information, and feedback]\label{cc:rem:feedback}
+The source $X$ is not affected by the reproduction. The conditions
+allow the reproduction to use its own past, and allow it to be the
+output of a channel whose input depends on past outputs. By causality
+the increments of $X$ after $t$ are independent of $\ccG_t$ given
+$X_{[0,t]}$, so for $s<t\le H$, when
+$I_H$ is finite,
+\[
+ I(X_{[0,H]};\ccG_t\mid\ccG_s)=I(X_{[0,t]};\ccG_t\mid\ccG_s).
+\]
+Mutual information and directed information from $X$ to the reproduction
+therefore coincide, and the results hold for either. In the market,
+orders depend on past prices, while the fundamental does not; this is
+feedback in the channel and not in the source. If a control that is
+adapted to $\ccG$ enters the drift additively, the results apply to the
+uncontrolled part of the state, which has the same conditional
+covariances. The rate is then that of the uncontrolled part.
+\end{remark}
+
+\subsection{Three lemmas}
+
+Fix $\delta>0$, and put $\Phi=e^{A\delta}$,
+$Q_\delta=\int_0^\delta e^{Au}BB^\top e^{A^\top u}du$. Controllability gives
+$Q_\delta\succ0$. For $P\succ0$ let
+\[
+ \varphi_\delta(P)=\tfrac12\ln\det(\Phi P\Phi^\top+Q_\delta)-\tfrac12\ln\det P .
+\]
+
+\begin{lemma}[Gaussian term in a sum]\label{cc:lem:worst}
+Let $w\sim N(0,Q)$ with $Q\succ0$ be independent of $N$, a random vector
+with covariance $K\succ0$. Then
+\[
+ I(w;N+w)\ge\tfrac12\ln\det(K+Q)-\tfrac12\ln\det K .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $N$ be centred and $M=Q(K+Q)^{-1}$. Subtracting a function of the
+conditioning variable does not change conditional entropy, so
+\begin{align*}
+ h(w\mid N+w)&=h\bigl(w-M(N+w)\mid N+w\bigr)\le h\bigl(w-M(N+w)\bigr)\\
+ &\le\tfrac12\ln\det\bigl(2\pi e\,(Q-Q(K+Q)^{-1}Q)\bigr).
+\end{align*}
+Since $Q-Q(K+Q)^{-1}Q=K(K+Q)^{-1}Q$, subtraction from
+$h(w)=\frac12\ln\det(2\pi eQ)$ gives the claim.
+\end{proof}
+
+This is the lemma that Gaussian noise is worst under a covariance
+constraint \citep{diggavicover2001}.
+
+\begin{lemma}[one-step function]\label{cc:lem:phi}
+On positive definite matrices $\varphi_\delta$ is convex and is decreasing
+in the Loewner order. If $P_k\succ0$ converges to a singular matrix, then
+$\varphi_\delta(P_k)\to\infty$. For fixed $P\succ0$,
+$\varphi_\delta(P)/\delta\to\mathsf r(P)$ as $\delta\downarrow0$.
+\end{lemma}
+
+\begin{proof}
+With $\tilde Q=\Phi^{-1}Q_\delta\Phi^{-\top}\succ0$,
+\[
+ \varphi_\delta(P)=\delta\tr A+\tfrac12\ln\det(P+\tilde Q)-\tfrac12\ln\det P
+ =\delta\tr A+\tfrac12\ln\det(I+\tilde Q^{1/2}P^{-1}\tilde Q^{1/2}).
+\]
+The last form is decreasing in $P$. Let $R=P^{-1}$ and
+$S=(P+\tilde Q)^{-1}\preceq R$. The second derivative along a symmetric
+direction $U$ is half of
+\[
+ \tr(RURU)-\tr(SUSU)=\tr\bigl((R-S)URU\bigr)+\tr\bigl(SU(R-S)U\bigr)\ge0 .
+\]
+As $P_k$ approaches a singular matrix, $\ln\det(P_k+\tilde Q)$ is
+bounded below and $-\ln\det P_k\to\infty$. Finally
+$\tilde Q=\delta BB^\top+O(\delta^2)$.
+\end{proof}
+
+\begin{lemma}[finite horizon]\label{cc:lem:finite}
+Let $\ccG$ be causal and $H>3\delta$. If $I_H<\infty$, then
+$\bar P_H\succ0$, and with $n=\lfloor H/\delta\rfloor-1$
+\begin{equation}\label{cc:eq:finite}
+ I_H\ \ge\ (n-1)\,\varphi_\delta\Bigl(\frac{H}{H-3\delta}\,\bar P_H\Bigr)
+ +\tfrac12\ln\det Q_\delta-\frac d2\ln\frac{H\tr\bar P_H}{d\,\delta}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\theta\in[0,\delta)$, $t_j=\theta+j\delta$ for $1\le j\le n$, so that
+$t_n<H$, and write $X_j,\ccG_j$ for $X_{t_j},\ccG_{t_j}$. The chain rule
+\[
+ I(X_{[0,H]};\ccG_t)-I(X_{[0,H]};\ccG_s)=I(X_{[0,H]};\ccG_t\mid\ccG_s)
+\]
+holds for arbitrary $\sigma$-fields $\ccG_s\subset\ccG_t$ when the left side is
+finite. With data processing it gives
+\begin{equation}\label{cc:eq:chain}
+ I_H\ge I(X_1;\ccG_1)+\sum_{j=2}^nI(X_j;\ccG_j\mid\ccG_{j-1}).
+\end{equation}
+By causality $X_{j+1}=\Phi X_j+w_{j+1}$, where $w_{j+1}\sim N(0,Q_\delta)$ is
+independent of $\sigma(X_j)\vee\ccG_j$. Hence
+$h(X_{j+1}\mid\ccG_j)\ge h(w_{j+1})>-\infty$, and second moments bound the
+same entropy above. Likewise $h(X_1)\ge\frac12\ln\det(2\pi eQ_\delta)$, because
+$t_1\ge\delta$. Each term of \eqref{cc:eq:chain} is finite. So the conditional
+law of $X_j$ given $\ccG_j$ has a density, $h(X_j\mid\ccG_j)$ is finite, and
+the terms are differences of entropies. Rearranging the sum,
+\[
+ I_H\ge h(X_1)-h(X_n\mid\ccG_n)
+ +\sum_{j=1}^{n-1}\bigl[h(X_{j+1}\mid\ccG_j)-h(X_j\mid\ccG_j)\bigr].
+\]
+Condition on a value of $\ccG_j$, and let $V$ be the conditional
+covariance of $X_j$, which is positive definite because the entropy is
+finite. As $h(\Phi X_j\mid\cdot)=h(X_j\mid\cdot)+\delta\tr A$,
+Lemma~\ref{cc:lem:worst} with $N=\Phi X_j$ and $K=\Phi V\Phi^\top$ bounds
+the bracket below by
+\[
+ \delta\tr A+\tfrac12\ln\det(\Phi V\Phi^\top+Q_\delta)
+ -\tfrac12\ln\det(\Phi V\Phi^\top)=\varphi_\delta(V).
+\]
+Convexity and Jensen's inequality bound its expectation below by
+$\varphi_\delta(P_{t_j})$. Further
+$h(X_n\mid\ccG_n)\le\frac12\ln\det(2\pi eP_{t_n})$, by the Gaussian bound
+and concavity of $\ln\det$.
+
+Average over $\theta$ uniform on $[0,\delta)$ and over $j$. By convexity
+the sum becomes at least $(n-1)\varphi_\delta(\hat P)$, where
+\[
+ \hat P=\frac1{(n-1)\delta}\int_\delta^{n\delta}P_t\,dt
+ \preceq\frac{H}{(n-1)\delta}\,\bar P_H\preceq\frac H{H-3\delta}\,\bar P_H ,
+\]
+and $\varphi_\delta$ is decreasing. By concavity and the inequality of
+arithmetic and geometric means the average of
+$\frac12\ln\det P_{t_n}$ is at most $\frac d2\ln(\tr P'/d)$ with
+$P'=\delta^{-1}\int_{n\delta}^{(n+1)\delta}P_t\,dt$ and
+$\tr P'\le H\tr\bar P_H/\delta$.
+\end{proof}
+
+No continuity of $P_t$, no stationarity and no regularity of the initial
+law is used, and the entropy at the terminal date enters only through
+the logarithm in \eqref{cc:eq:finite}.
+
+\subsection{The region of errors and rates}
+
+\begin{theorem}[causal converse]\label{cc:thm:region}
+Let $\ccG$ be causal, and let $H_k\to\infty$ be horizons with
+$\bar P_{H_k}\to P$. Then
+\begin{equation}\label{cc:eq:LP}
+ AP+PA^\top+BB^\top-PC_0^\top C_0P\succeq0 .
+\end{equation}
+If $P$ is singular, then $I_{H_k}/H_k\to\infty$. If $P\succ0$, then
+\begin{equation}\label{cc:eq:rate}
+ \liminf_{k\to\infty}\frac{I_{H_k}}{H_k}\ \ge\
+ \tr A+\tfrac12\tr(B^\top P^{-1}B).
+\end{equation}
+Conversely, let $P\succ0$ satisfy \eqref{cc:eq:LP}, let $C_1$ satisfy
+$PC_1^\top C_1P=\mathsf L(P)$, and let $X_0\sim N(0,P)$. The filtration
+generated by $D$ and by $dY^1=C_1X\,dt+dV$, with $V$ an independent
+Brownian motion, has $P_t=P$ for all $t$ and $I_H/H=\mathsf r(P)$ for
+all $H$. For any other $X_0$ with finite second moment, the same sensor has
+$P_t\preceq\Pi_t$ with $\Pi_t\to P$, and
+$\limsup_HI_H/H\le\mathsf r(P)$.
+\end{theorem}
+
+\paragraph{Remark (in words).}
+To follow a moving state with the average error $P$, an observer has to
+receive information at least at the rate at which the state, seen with
+this error, creates new uncertainty. That rate depends on the matrix $P$
+alone, and a linear observation with constant coefficients attains it.
+The bound holds for every observer who does not look ahead, whatever the
+form of the observations, because each short step can only lose against a
+Gaussian comparison with the same error. The theorem is about long-run
+averages; it does not say which $P$ an economic model selects.
+
+\begin{proof}
+\emph{Rate.} Fix $\delta$ and use \eqref{cc:eq:finite} at $H=H_k$; horizons
+with $I_{H_k}=\infty$ satisfy the claims trivially. The last two terms
+are $o(H_k)$ from below, because $\tr\bar P_{H_k}$ is bounded. If $P$ is singular,
+$\varphi_\delta$ diverges by Lemma~\ref{cc:lem:phi}. If $P\succ0$,
+continuity gives $\liminf_kI_{H_k}/H_k\ge\varphi_\delta(P)/\delta$. The
+left side does not depend on $\delta$. Let $\delta\downarrow0$ and use
+Lemma~\ref{cc:lem:phi}.
+
+\emph{Constraint.} Fix a matrix $K$, with $K=0$ if $C_0=0$, and put $A_K=A-KC_0$. For $s\ge0$
+start the linear equation $dZ=AZ\,dt+K(dD-C_0Z\,dt)$ at
+$Z_s=\E[X_s\mid\ccG_s]$. The variable $Z_{s+\delta}$ is
+$\ccG_{s+\delta}$-measurable, and $e=X-Z$ solves
+$de=A_Ke\,dt+B\,dW-K\,dB^0$ with noise independent of $e_s$ by
+causality. Therefore
+\[
+ P_{s+\delta}\preceq\E e_{s+\delta}e_{s+\delta}^\top
+ =e^{A_K\delta}P_se^{A_K^\top\delta}+Q_K,\qquad
+ Q_K=\int_0^\delta e^{A_Ku}(BB^\top+KK^\top)e^{A_K^\top u}du .
+\]
+Integrate over $s\in[0,H-\delta]$ and divide by $H$. With
+$R_H=H^{-1}\int_{H-\delta}^HP_t\,dt\succeq0$ this reads
+\[
+ e^{A_K\delta}(\bar P_H-R_H)e^{A_K^\top\delta}-(\bar P_H-R_H)
+ +\frac{H-\delta}HQ_K\ \succeq\ R_H-\frac1H\int_0^\delta P_t\,dt .
+\]
+The terms $R_H$ on the two sides cancel, and what is left of $R_H$ on the
+left is negative semidefinite. Along $H_k$ this yields
+$e^{A_K\delta}Pe^{A_K^\top\delta}-P+Q_K\succeq0$ for every $\delta>0$. Divide by
+$\delta$ and let $\delta\downarrow0$:
+\[
+ (A-KC_0)P+P(A-KC_0)^\top+BB^\top+KK^\top\succeq0
+ \qquad\text{for every such }K.
+\]
+The choice $K=PC_0^\top$, which is zero if $C_0=0$, gives \eqref{cc:eq:LP}.
+
+\emph{Attainment.} The Kalman--Bucy covariance equation is
+$\dot P_t=\mathsf L(P_t)-P_tC_1^\top C_1P_t$ and is at rest at $P$. By
+\citet{duncan1970}, $I_H=\frac H2\tr\bigl((C_0^\top C_0+C_1^\top C_1)P\bigr)$,
+which is $\frac H2\tr\bigl((AP+PA^\top+BB^\top)P^{-1}\bigr)=H\,\mathsf r(P)$.
+
+Now let $X_0$ have any law with finite second moment, and put
+$C^\top C=C_0^\top C_0+C_1^\top C_1$. Since $P\succ0$ solves
+$AP+PA^\top+BB^\top=PC^\top CP$ and $(A,B)$ is controllable, $A-PC^\top C$ is
+stable, by the argument of Lemma~1 of
+\citet{tanakaskoglundugrinovskii2017}. So $(A,C)$ is detectable, and the
+solution $\Pi_t$ of the covariance equation started at $\Cov X_0$ tends to
+$P$. It is the error covariance of the best linear filter, hence
+$P_t\preceq\Pi_t$, and Duncan's identity gives
+$I_H\le\frac12\int_0^H\tr(C\Pi_tC^\top)\,dt$.
+\end{proof}
+
+The rate in \eqref{cc:eq:rate} includes the information in the public
+record. The first half of the proof does not use the record, and the
+second half does not use information.
+
+\begin{corollary}[Conjecture~1 of \citet{tanakaskoglundugrinovskii2017}]
+\label{cc:cor:conj}
+Let $C_0=0$ and $D>0$, and put
+\[
+ R(D)=\min\Bigl\{\tr A+\tfrac12\tr(B^\top P^{-1}B):\ P\succ0,\
+ AP+PA^\top+BB^\top\succeq0,\ \tr P\le D\Bigr\}.
+\]
+For every causal reproduction with
+$\limsup_HH^{-1}\int_0^H\E|X_t-\hat X_t|^2dt\le D$,
+\[
+ \liminf_{H\to\infty}\frac1HI\bigl(X_{[0,H]};\hat X_{[0,H]}\bigr)\ge R(D).
+\]
+Hence the least long-run rate over all causal reproductions, with either
+the upper or the lower limit of the rate, equals the least rate over linear
+Gaussian sensors. In particular $R^*(D)=R(D)$ in the notation of that
+paper. If the distortion bound holds only for the lower limit, the same
+inequality holds for the upper limit of the rate.
+\end{corollary}
+
+\paragraph{Remark (in words).}
+How much information per unit of time is needed to follow a linear Gaussian state with a given mean squared error, if the report may not look ahead? For linear sensors the answer was known as a matrix programme, and it was conjectured that nonlinear and non-Gaussian reports do no better. The corollary proves this for every controllable system, also an unstable one. A bounded average error keeps the error matrices in a compact set, and Theorem~\ref{cc:thm:region} applies at each limit point. It concerns long-run averages of the rate and the squared error. It does not give a code that attains the rate.
+
+\begin{proof}
+Choose horizons along which $I_H/H$ tends to its lower limit, assumed
+finite. The matrices $\bar P_H$ have bounded trace, so a subsequence
+converges to some $P$ with $\tr P\le D$, and
+Theorem~\ref{cc:thm:region} applies. For the last statement choose
+instead horizons along which the distortion tends to its lower limit.
+The value $R(D)$ is attained by a linear sensor for every initial law, by
+the last part of Theorem~\ref{cc:thm:region} applied to the minimiser.
+
+In the paper $X_0=0$ and $\hat X_t=\E[X_t\mid Y_{[0,t]}]$, where
+\[
+ Y_t=Y_0+\int_0^tM_s\,ds+\int_0^tN_s\,dV_s
+\]
+and $M,N$ are adapted to the
+filtration of $X$. There $W$ and $V$ are independent
+Brownian motions for a common filtration $(\mathcal F_t)$. The paper does not
+specify $Y_0$; we read it as $\mathcal F_0$-measurable. Then $Y$ is adapted to
+$(\mathcal F_t)$, which gives Definition~\ref{cc:def:causal}. Linear sensors belong to this class, and
+their optimal value is $R(D)$ by Theorem~2 of the paper, where the
+minimum is shown to be attained.
+\end{proof}
+
+\begin{remark}[other criteria and codes]\label{cc:rem:codes}
+Because Theorem~\ref{cc:thm:region} concerns the matrix $P$, the
+corollary holds with $\tr P\le D$ replaced by any closed condition on $P$
+that is inherited by smaller matrices and bounds the trace. Examples are
+$\tr(\Theta P)\le D$ with $\Theta\succ0$ and a separate bound on each
+diagonal entry. The entropy
+rate of any zero-delay code with fixed transmission times is at least the
+mutual information rate, so it is at least $R(D)$ nats per unit time. If
+transmission is triggered by events, the times also carry information, and
+the statement holds when they are counted in the entropy. In the continuous-time model of
+rational inattention of \citet{miao2019} the signal is taken to be a
+linear transformation of the state plus a Brownian motion, and the objective is
+discounted, with the long-run average mentioned as a limiting case. For
+tracking an uncontrolled Gauss--Markov state in long-run average loss
+$\tr(\Theta P)$ with $\Theta\succ0$, the corollary shows that linear signals
+are without loss. It does not concern the discounted problem.
+\end{remark}
+
+\begin{remark}[a direct argument in continuous time]\label{cc:rem:duncan}
+If $\ccG$ is generated by a white Gaussian channel with square-integrable
+signal, the rate can be differentiated by the identity of
+\citet{duncan1970} and \citet{kadotazakaiziv1971}, as in
+Theorem~\ref{ca:thm:ent}. That covers the market application but not, for
+instance, quantised or intermittently sampled reproductions. Sampling
+covers all of them and is no longer.
+\end{remark}
+
+\subsection{Law II for several assets}\label{cc:sec:lawtwo}
+
+Return to the general setting of this chapter, with
+$d\mu=-A\mu\,dt+\Sigma^{1/2}dW$, public record
+$dD=\sqrt\rho\,\mu\,dt+dB$, flow $dQ=x\,dt+\sz\,dB^z$, $-A$ stable,
+$a=\tr A$ and $s=\tr\Sigma^{1/2}$. Filter regularity is not assumed. It is
+replaced by Assumption~\ref{ca:ass:two}, read for vectors with
+$Y=(Q/\sz,D)$ and $\xi=(x/\sz,\sqrt\rho\,\mu)$, on every horizon.
+The order rate $x$ is thus any causal functional of the fundamental, of
+private signals and of past prices that has a finite mean square on every horizon. Private randomisation counts as a
+private signal: it belongs to the private record and is independent of the
+observation noise. Recall $V_H=\tr\bar P_H$, the scaled
+unpredictable order power $J_H$, and
+\[
+ L_\rho(P)=\Sigma-AP-PA^\top-\rho P^2,\qquad
+ \psi_\rho(v)=\min_{\substack{P\succ0,\ \tr P\le v\\L_\rho(P)\succeq0}}
+ \tr(\Sigma P^{-1}).
+\]
+Let $P_\rho\succ0$ be the stabilising solution of $L_\rho(P_\rho)=0$, the
+error covariance of an observer of $D$ alone.
+
+\begin{theorem}[exact noise floor]\label{cc:thm:lawtwo}
+Let $\E|\mu_0|^2<\infty$ and $\Sigma\succ0$, and let
+Assumption~\ref{ca:ass:two}, read for vectors, hold on every horizon.
+\begin{enumerate}
+\item[(i)] Along horizons with $\bar P_{H_k}\to P$ and
+ $\liminf_kJ_{H_k}<\infty$ one has $P\succ0$, $L_\rho(P)\succeq0$ and
+ \[
+  \tr(\Sigma P^{-1})\le2a+\rho\tr P+\liminf_{k\to\infty}J_{H_k}.
+ \]
+\item[(ii)] Under (B1) and (B2), with $\kappa=\rho+\bar Q/\sz^2$,
+ \[
+  \liminf_{H\to\infty}V_H\ge w_*,
+ \]
+ where $w_*\le\tr P_\rho$ is the least solution of
+ $\psi_\rho(w_*)=2a+\kappa w_*$. It is the only solution if $\kappa>0$, and
+ $w_*=\tr P_0$ if $\kappa=0$.
+\item[(iii)] The bound is attained. If $\bar Q=\bar T^2$, $P_*$ is the
+ minimiser in $\psi_\rho(w_*)$, $\mu_0\sim N(0,P_*)$ and
+ $P_*C_1^\top C_1P_*=L_\rho(P_*)$ with $C_1\in\mathbb R^{d\times d}$, the
+ strategy $x_t=\sz C_1(\mu_t-\hat\mu_t)$ satisfies (B1) and (B2) with
+ $T^I_t=\bar T$ and has $V_H=w_*$ for all $H$.
+\item[(iv)] Let $w=s^2/(a+\sqrt{a^2+\kappa s^2})$ be the noise term of
+ \eqref{eq:lawtwo-master}, and let $D_c$ be the threshold of
+ Chapter~\ref{sec:mu}, below which $\psi_\rho(v)=s^2/v$. Then $w_*\ge w$,
+ with equality if and only if
+ \[
+  \kappa\ge\kappa_c:=\frac{s^2-2aD_c}{D_c^2}.
+ \]
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Remark (in words).}
+For several assets the exact floor is the point at which the least rate
+of learning needed for a total error $v$, minimised over the ways of
+dividing the error among directions, equals the rate that orders with a
+bounded response can supply. The simple constant of Theorem~MU is this
+floor when capacity is large. When capacity is small, the best orders
+teach nothing about some directions, the simple constant is too low, and (iv) says
+where the change occurs. The theorem says that a strategy with a bounded response
+attains the floor. It does not say that traders would choose this
+strategy.
+
+\begin{proof}
+(i) By part (ii) of Assumption~\ref{ca:ass:two} the filtration of $Y$
+is causal in the sense of Definition~\ref{cc:def:causal}, with $-A$ and
+$\sqrt\rho I$ for $A$ and $C_0$. Since $\mu$ is a function of the
+private record $\mathcal L$, data processing and the identity of
+\citet{kadotazakaiziv1971} for channels with feedback give
+\[
+ I(\mu_{[0,H]};Y_{[0,H]})\le I(\mathcal L;Y_{[0,H]})
+ =\tfrac12\int_0^H\E\bigl|\xi_t-\E[\xi_t\mid\ccG_t]\bigr|^2dt
+ =\tfrac H2\bigl(J_H+\rho\tr\bar P_H\bigr).
+\]
+Apply Theorem~\ref{cc:thm:region}.
+
+(ii) Let $V_{H_k}\to v=\liminf V_H$, finite without loss, and pass to a
+subsequence with $\bar P_{H_k}\to P$, $\tr P=v$. By
+\eqref{eq:lawtwo-flow}, $J_{H_k}\le(\bar Q/\sz^2)V_{H_k}$. Part (i) gives
+$\psi_\rho(v)\le\tr(\Sigma P^{-1})\le2a+\kappa v$. The function $\psi_\rho$
+is convex and nonincreasing, since $L_\rho$ is concave in the Loewner
+order, and it diverges at $0$. If $\kappa>0$, the right side is strictly
+increasing, so there is one root, and $v\ge w_*$. If $\kappa=0$, then
+$\rho=0$ and
+\[
+ 0\le\tr\bigl(P^{-1}L_0(P)\bigr)=\tr(\Sigma P^{-1})-2a\le0 ,
+\]
+so $L_0(P)=0$, that is $P=P_0$ and $v=\tr P_0$. The same identity shows that
+$\psi_0(u)=2a$ holds exactly for $u\ge\tr P_0$, so $\tr P_0$ is the least root.
+
+Every feasible $P$ satisfies $P\preceq P_\rho$: with $\Delta=P_\rho-P$,
+\[
+ (A+\rho P_\rho)\Delta+\Delta(A+\rho P_\rho)^\top=L_\rho(P)+\rho\Delta^2\succeq0,
+\]
+and $-(A+\rho P_\rho)$ is stable, so $\Delta\succeq0$. Hence $P_\rho$
+minimises the objective without the trace constraint, and
+$\psi_\rho(v)=\tr(\Sigma P_\rho^{-1})=2a+\rho\tr P_\rho$ for
+$v\ge\tr P_\rho$. At $v=\tr P_\rho$ this is at most $2a+\kappa v$, which
+gives $w_*\le\tr P_\rho$.
+
+(iii) The objective is strictly convex, so its unconstrained minimiser
+$P_\rho$ is unique and $\psi_\rho$ is strictly decreasing on
+$(0,\tr P_\rho]$. The minimiser $P_*$ at $w_*$ therefore has $\tr P_*=w_*$.
+Under the stated strategy the filter covariance is constant at $P_*$, by
+the last part of Theorem~\ref{cc:thm:region}; feedback of $\hat\mu$ does
+not change the innovations. Moreover
+\[
+ \sz^{-2}\E[|x_t|^2\mid\mathcal F_t]=\tr(C_1P_*C_1^\top)
+ =\tr(\Sigma P_*^{-1})-2a-\rho w_*=\bar Qw_*/\sz^2 ,
+\]
+while $\hat x_t=0$ and $U_t=w_*$. This is (B1) with equality.
+
+(iv) The root $w$ solves $s^2/w=2a+\kappa w$, and
+$\psi_\rho(w)\ge s^2/w$ with equality if and only if $w\le D_c$. If
+$w\le D_c$ then $w$ is a root, and $w\le w_*$ because $\psi_\rho(u)\ge s^2/u>2a+\kappa u$
+for $u<w$; as $w_*$ is the least root, $w=w_*$. Otherwise
+$\psi_\rho(u)>2a+\kappa u$ for all $u\le w$, and $w_*>w$. The root $w$ decreases in $\kappa$ and
+equals $D_c$ at $\kappa_c$.
+\end{proof}
+
+In Theorem~MU the noise term $w$ may thus be replaced by $w_*$, for any
+number of assets and without filter regularity. The maximum with the
+cost term is unaffected. Part (iii) also shows that, with the
+restrictions (B1) and (B2) as the only information about the strategy, no
+larger floor holds. For singular $\Sigma$ with $(A,\Sigma^{1/2})$
+controllable, (i) and (ii) remain true with the same proof. That the minimum in $\psi_\rho$ is then attained
+follows as in Theorem~2 of \citet{tanakaskoglundugrinovskii2017}.
+
+\begin{remark}[economic reading]\label{cc:rem:reading}
+The constant $w$ of Theorem~MU describes a market in which capacity is large enough
+to be spread over all $d$ directions in the ratio $\Sigma^{1/2}$. When
+capacity is smaller, the variance of a direction that reverts quickly is
+already low without any trading, and the capacity is better used
+elsewhere. The exact programme excludes error covariances that are not
+below $P_\rho$, and so allots the order capacity to the slow directions. At $\bar Q=0$ it returns
+the true error $\tr P_\rho$ of the public record, which that
+constant does not whenever $\kappa_c>\rho$.
+\end{remark}
+
+\begin{remark}[price-taking demand]\label{cc:rem:iso}
+The strategy in (iii) trades some assets on information about others,
+with a loading matrix $C_1$ that need not be a multiple of the identity.
+If demand is $x_t=T_t(\mu_t-p_t)$ with a public scalar $T_t\le\bar T$ and
+$\mu_0$ is Gaussian, the conditional covariance solves
+$\dot V=\Sigma-AV-VA^\top-(\rho+T_t^2/\sz^2)V^2$, and comparison of
+Riccati equations gives $\liminf_t\E U_t\ge\tr P_\kappa$, where $P_\kappa$ is
+the solution of $L_\kappa(P)=0$. This is classical. It is at least $w_*$,
+and it is attained by $T_t=\bar T$. The value of
+Theorem~\ref{cc:thm:lawtwo} lies in the strategies beyond this class.
+\end{remark}
+
+\begin{proposition}[independent assets]\label{cc:prop:diag}
+Let $A=\operatorname{diag}(\nu_i)$ and $\Sigma=\operatorname{diag}(\lambda_i)$ with
+$\nu_i,\lambda_i>0$, and let
+$\bar p_i=\lambda_i/(\nu_i+\sqrt{\nu_i^2+\rho\lambda_i})$. For
+$v\le\sum_i\bar p_i$ the minimiser in $\psi_\rho(v)$ is diagonal with
+entries $p_i=\min\{\theta\sqrt{\lambda_i},\bar p_i\}$, where $\theta$ is
+fixed by $\sum_ip_i=v$.
+\end{proposition}
+
+\begin{proof}
+The constraints and the objective are invariant under
+$P\mapsto SPS$ for diagonal sign matrices $S$, and the feasible set and
+the objective are convex. Averaging over $S$ shows that a diagonal
+minimiser exists; by strict convexity it is the only one. The problem is then to minimise
+$\sum\lambda_i/p_i$ subject to $\sum p_i\le v$ and $p_i\le\bar p_i$, with
+first-order condition $\lambda_i/p_i^2=\theta^{-2}$ off the caps.
+\end{proof}
+
+\subsection{Two worked examples}\label{cc:sec:example}
+
+\emph{Independent assets.} Take $\Sigma=I_2$,
+$A=\operatorname{diag}(\frac14,4)$, $\rho=0$ and $\bar Q/\sz^2=1$. Then
+$s^2=4$, $a=\frac{17}4$ and $D_c=\frac14$, and the floor of Theorem~MU is
+$w=4/(\frac{17}4+\sqrt{(\frac{17}4)^2+4})=0.4471$. In the exact
+programme the fast asset is at its cap $p_2=\frac18$, so
+$1/p_1=\frac58+p_1$ and
+\[
+ w_*=\tfrac18+\tfrac12\Bigl(\sqrt{(\tfrac58)^2+4}-\tfrac58\Bigr)=0.8602 ,
+\]
+which is $1.92$ times that value. The two agree only for
+$\bar Q/\sz^2\ge\kappa_c=30$.
+
+\emph{Correlated assets.} Take $A=\operatorname{diag}(0.3,4)$,
+$\Sigma=\left(\begin{smallmatrix}1&0.6\\0.6&1\end{smallmatrix}\right)$ and
+$\rho=\frac12$. The public record alone leaves the error
+$\tr P_\rho=1.0543$, and $\kappa_c=52.5$. At $\bar Q/\sz^2=\frac12$ the
+minimiser is
+\[
+ P_*\approx\begin{pmatrix}0.7194&0.1165\\0.1165&0.1222\end{pmatrix},\qquad
+ w_*\approx0.8416,\qquad w=0.4000 .
+\]
+It is attained with orders in the single direction
+$C_1\approx(0.7625,\,0.0142)$, up to sign. Isotropic price-taking demand of the
+same size leaves $\tr P_\kappa\approx0.8590$. Table~\ref{cc:tab:ex} gives
+other capacities. The two floors agree from $\bar Q/\sz^2=\kappa_c-\rho=51.96$
+onwards; at $50$ they still differ, in the fifth decimal. These values are in floating point; the program is in
+\nolinkurl{verification/generators/v410_causal_converse}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccccc}
+\hline
+$\bar Q/\sz^2$ & 0 & 0.5 & 1 & 2 & 5 & 10 & 50\\
+\hline
+simple floor $w$ & 0.4089 & 0.4000 & 0.3918 & 0.3772 & 0.3433 & 0.3050 & 0.195097\\
+exact floor $w_*$ & 1.0543 & 0.8416 & 0.7297 & 0.6048 & 0.4481 & 0.3495 & 0.195111\\
+\hline
+\end{tabular}
+\caption{Law II for two correlated assets ($\rho=\frac12$).}\label{cc:tab:ex}
+\end{table}
+
+\subsection{What is new and what is not}\label{cc:sec:new}
+
+The scalar formula is that of \citet{gorbunovpinsker1974}. For a
+controlled scalar state it is due to \citet{nakahira2025}, whose proof
+also samples in time. The matrix programme in continuous time, its
+semidefinite form and its attainment are due to
+\citet{tanakaskoglundugrinovskii2017}. In continuous
+time and on every finite interval, Theorem~1 of
+\citet{gorbunovpinsker1974} already reduces the problem to jointly Gaussian
+reproductions, for any Gaussian source and any constraint on second
+moments; stability and nonsingular $BB^\top$ are not assumed. For $C_0=0$ the present
+proof adds the passage to the stationary matrix programme, and it does
+not use that reduction. In discrete time
+\citet{tanakakimparrilomitter2017} prove the converse over all causal
+reproductions, also by Gaussian replacement, and derive the programme.
+\citet{kostinahassibi2019} bound the causal rate for vector sources from
+below through determinants, also for sources that are not Gaussian.
+\citet{cuvelierogdentanaka2025} compare the sampled programme with the
+continuous one for Hurwitz $A$. Corollary~\ref{cc:cor:conj} may therefore also be reachable by
+assembling known results, most directly for stable $A$ and nonsingular
+$BB^\top$. The present proof is self-contained and needs only
+controllability. We are not aware of an earlier proof of the conjecture,
+of the matrix form with a public record and a finite
+horizon (Lemma~\ref{cc:lem:finite} and Theorem~\ref{cc:thm:region}), or
+of the exact floor in Theorem~\ref{cc:thm:lawtwo}.
+
+Three questions are left open. The first is the exact floor when
+the strategy is restricted to price-taking demand with private signals and
+capacities that are not proportional to the identity. The second is a
+pathwise version of the converse. The third is a source whose drift
+depends nonlinearly on the state, for which the one-step function is no
+longer available.
+\endgroup

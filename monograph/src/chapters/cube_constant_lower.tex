@@ -1,0 +1,300 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\ckF}{}\renewcommand{\ckF}{\mathcal F}
+\providecommand{\ckx}{}\renewcommand{\ckx}{\mathring x}
+\section[A lower bound on the error of every profile]{A lower bound on the error of every profile, with the exact constant for unforecastable orders}\label{ck:sec}
+
+\subsection{What is asked and what is proved}
+
+A trader who keeps almost the whole value of her information must leave
+an error in the price, because removing the error costs rent. How large is it at least?
+Section~\ref{cv:sec} answers this for centred profiles that nearly maximise the surplus.
+Here the question is asked for every profile whose surplus is close to $\cz$, whether or not it is
+nearly optimal and whether or not the market can forecast its orders. With
+$u=(2k/(3V_0))^{1/3}$ and $V_*=uV_0=(2kV_0^2/3)^{1/3}$ the answers are these.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{An inequality for every strategy and every horizon}
+(Theorem~\ref{ck:thm:main}). The error is bounded from below by the volume of unforecastable orders, with explicit constants
+and no condition on how the orders depend on the past.
+\item \emph{Centred profiles} (Theorem~\ref{ck:thm:H}). Hypothesis (H$'$) of Section~\ref{cu:sec:eq} holds for all of them. With
+Corollary~\ref{cu:cor:front} the least error at a given surplus $w\cz$ is
+$(1+o(1))\frac{2k/3}{(1-w)^2}$ if $w\to1$ and $u=o(1-w)$ (Corollary~\ref{ck:cor:front}).
+\item \emph{All profiles.} To leading order the same bound holds with $\frac14$ of the constant. The factor comes from one step, and
+\eqref{ck:eq:theta} names the quantity that would have to be controlled to remove it.
+\item \emph{All equilibria} (Theorem~\ref{ck:thm:eq}). To leading order as $u\to0$, the error of every long-run equilibrium, centred or not,
+lies between $0.120\,V_*$ and $2.348\,V_*$. So the cube-root order is fixed on both sides. These are limit constants for very small rents, not bounds at a given rent. Whether an equilibrium of
+this game exists is open. The bounds also hold for $\epsilon$-equilibria with $\epsilon=o(u\cz)$, and these exist for small $u$ (Theorem~\ref{dx:thm:main}).
+\end{enumerate}
+
+The method is the reference price of Section~\ref{cv:sec:ref} with one change. The
+reference price has constant impact, so a barrier argument applies to the error against it, but it may
+drift away from the true price. We restart it at the true price from time to time. Between two restarts the prices can
+separate only through the fluctuation of the impact, and that is small whenever the
+surplus is close to $\cz$. Near the maximum of the surplus Section~\ref{cv:sec} gives better error terms.
+
+The setting is that of Section~\ref{ef:sec:setting}: $a>0$, $V_0=\Sigma/(2a)$, $p_0=0$, $\E\mu_0^2=V_0$. Fix $H>0$ and write
+$\langle f\rangle=\frac1H\int_0^H\E f_t\,dt$. Let $\ckF$ be the filtration of the order flow, $\hat x=\E[x\mid\ckF]$,
+$\ckx=x-\hat x$ the \emph{surprise order}, $\lambda=\sz^{-2}\E[xe\mid\ckF]$ the impact, $\lambda_0=\sqrt\Sigma/\sz$, and
+\[
+ V_H=\langle e^2\rangle,\quad X=\langle|x|\rangle,\quad S=\langle|\ckx|\rangle,\quad
+ \gamma=\frac{\vk X}{\cz},\quad \delta=1-\frac{\Pi_H}\cz,\quad
+ \varepsilon=\frac{\langle(\lambda-\lambda_0)^2\rangle}{\lambda_0^2}.
+\]
+Here $\Pi_H=\langle xe\rangle-\vk X$. The number $\gamma$ is the rent share, $\delta$ the lost share and $\varepsilon$ the relative
+fluctuation of the impact about the value $\lambda_0$ of a price without error.
+
+\subsection{Where the lost share goes}
+
+\begin{lemma}[exact accounting]\label{ck:lem:acc}
+For every strategy and every $H$, $\langle\lambda^2\rangle<\infty$ and
+\begin{equation}\label{ck:eq:acc}
+ \delta=\frac{V_H}{2V_0}+\frac\varepsilon2+\gamma-\varrho,\qquad
+ 0\le\varrho=\frac{V_0-\E e_H^2}{2H\Sigma}\le\frac1{4aH}.
+\end{equation}
+In particular $\varepsilon$, $V_H/V_0$ are at most $2\delta+\frac1{2aH}$, and $\gamma\le\delta+\frac1{4aH}$.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{rc:thm:univ}(i), $dp=-ap\,dt+\lambda\sz\,dI$ with an $\ckF$ Brownian motion $I$ and
+$\E\int_0^H\lambda^2dt<\infty$. Part (ii) of that theorem gives
+$\frac d{dt}\E e^2=\Sigma-2a\E e^2-\sz^2\E\lambda^2$, and the average is
+$\sz^2\langle\lambda^2\rangle=\Sigma-2aV_H+2\Sigma\varrho$. Also $\langle xe\rangle=\sz^2\langle\lambda\rangle$. Expand
+$\varepsilon=\lambda_0^{-2}\langle\lambda^2\rangle-2\lambda_0^{-1}\langle\lambda\rangle+1$, with
+$\sz^2\lambda_0^2=\Sigma$ and $\sz^2\lambda_0=\cz$:
+\[
+ \varepsilon=2-\frac{V_H}{V_0}+2\varrho-\frac{2\langle xe\rangle}{\cz}.
+\]
+This is \eqref{ck:eq:acc}. Conditioning lowers the variance, so $\E e_H^2\le V_0$.
+\end{proof}
+
+The share is lost in three ways: through the error, through an impact that fluctuates, and through the rent.
+
+\subsection{The inequality}
+
+\begin{theorem}[error and surprise volume]\label{ck:thm:main}
+For every strategy and every $H>0$ put
+\[
+ A=1-\frac{V_H}{2V_0}-\frac1{4aH}-\frac{19}6\,\varepsilon^{2/3}.
+\]
+If $A>0$, then
+\begin{equation}\label{ck:eq:main}
+ V_H\ \ge\ \min\Bigl\{\frac{A^3\cz^2}{3S^2},\ \frac23\,A\,V_0\Bigr\}.
+\end{equation}
+\end{theorem}
+
+\emph{In plain words.} A small error needs many orders that the market did not forecast. The theorem says how many: the error is at least of the order of one over the square of their average volume, for every strategy and every horizon. The reason is that the news and the noise push the error about at a rate the trader cannot change, and only surprising orders push it back. The bound has content only if the price reacts to orders at a nearly constant rate, which holds when the profit is close to its maximum. It does not speak about what the trader wants.
+
+\begin{proof}
+\emph{Step 1 (restarted reference price).} Note that $\varepsilon<1$. Let $0<\beta^2\le2V_0$ and
+$T=\varepsilon^{-1/3}\beta^2/\Sigma$, with $T=\infty$ if $\varepsilon=0$. Let $t_i=iT$ for the integers $i\ge0$ with $iT<H$, and let the last
+block end at $H$. On each block let $q$ solve
+\[
+ dq=-aq\,dt+\lambda_0\sz\,dI,\qquad q_{t_i}=p_{t_i},
+\]
+and put $y=\mu-q$ and $r=p-q$, so that $y=e+r$. Since $\sz\,dI=\ckx\,dt+\sz\,dB$ and $\lambda_0\sz=\sqrt\Sigma$, on each block
+\begin{equation}\label{ck:eq:y}
+ dy=-(ay+\lambda_0\ckx)\,dt+\sqrt\Sigma\,(dW-dB),\qquad
+ dr=-ar\,dt+(\lambda-\lambda_0)\sz\,dI,\quad r_{t_i}=0.
+\end{equation}
+The process $r$ is adapted to $\ckF$ and $\E[e\mid\ckF]=0$, so $\E y^2=\E e^2+\E r^2$. On the block that starts at $t_i$,
+$\E r_t^2\le R_i=\sz^2\int_{t_i}^{t_{i+1}}\E(\lambda-\lambda_0)^2ds$, and $\sum_iR_i=H\Sigma\varepsilon$. Hence
+\begin{equation}\label{ck:eq:Y}
+ \langle y^2\rangle\le V_H+T\Sigma\varepsilon=V_H+\varepsilon^{2/3}\beta^2 .
+\end{equation}
+
+\emph{Step 2 (barrier function).} Let $\phi$ be the even function with $\phi(0)=0$ and
+$\phi''(y)=(\beta^2-y^2)_+/\Sigma$. Then
+\[
+ |\phi'|\le\nu=\frac{2\beta^3}{3\Sigma},\qquad 0\le y\phi'(y)\le\frac{\beta^2y^2}\Sigma,\qquad
+ 0\le\phi(y)\le\frac{\beta^2y^2}{2\Sigma}.
+\]
+The noise in \eqref{ck:eq:y} has variance $2\Sigma$ per unit of time, and $\phi'$ is bounded. It\^o's formula on
+every block and summation give
+\begin{equation}\label{ck:eq:ito}
+ \bigl\langle\Sigma\phi''(y)-ay\phi'(y)-\lambda_0\phi'(y)\ckx\bigr\rangle
+ =\frac1H\sum_i\E\bigl[\phi(y_{t_{i+1}-})-\phi(e_{t_i})\bigr].
+\end{equation}
+
+\emph{Step 3 (the restarts cost little).} At a restart $\phi(e+r)\le\phi(e)+\nu|r|$, because $|\phi'|\le\nu$. The terms
+$\phi(e_{t_i})$ telescope. At the last end point $H$ we use instead
+$\E\phi(y_H)\le\frac{\beta^2}{2\Sigma}(V_0+\E r_{H-}^2)$, where $\E r_{H-}^2\le H\Sigma\varepsilon$. The number of restarts is at most $H/T$, so by the Cauchy--Schwarz inequality
+$\sum\E|r_{t_i-}|\le(HT^{-1}\cdot H\Sigma\varepsilon)^{1/2}$ over the restarts. The right side of \eqref{ck:eq:ito} is therefore at most
+\[
+ \frac{\beta^2V_0}{2\Sigma H}+\frac{\beta^2\varepsilon}2+\nu\Bigl(\frac{\Sigma\varepsilon}T\Bigr)^{1/2}
+ =\beta^2\Bigl(\frac1{4aH}+\frac\varepsilon2+\frac23\varepsilon^{2/3}\Bigr).
+\]
+
+\emph{Step 4 (conclusion for fixed $\beta$).} On the left side of \eqref{ck:eq:ito} use $\Sigma\phi''(y)\ge\beta^2-y^2$,
+then $ay\phi'\le\beta^2y^2/(2V_0)$ with \eqref{ck:eq:Y} and $\beta^2\le2V_0$, and $|\phi'|\le\nu$. Since
+$\varepsilon\le\varepsilon^{2/3}$, the error terms add up to $(\frac12+\frac23+1+1)\varepsilon^{2/3}$, and
+\begin{equation}\label{ck:eq:beta}
+ V_H\ \ge\ A\beta^2-\frac{2\lambda_0S}{3\Sigma}\,\beta^3\qquad(0<\beta^2\le2V_0).
+\end{equation}
+
+\emph{Step 5 (choice of $\beta$).} The right side is largest at $\beta=A\Sigma/(\lambda_0S)$. If this is
+admissible, the value is $\frac13A\beta^2=A^3\Sigma^2/(3\lambda_0^2S^2)$, and $\Sigma/\lambda_0=\cz$. If not, or if $S=0$, take
+$\beta^2=2V_0$. Then $\lambda_0S\beta\le A\Sigma$, and the right side is at least $\frac13A\beta^2=\frac23AV_0$.
+\end{proof}
+
+The proof uses of the start only that $\E e_H^2\le V_0$. So \eqref{ck:eq:main} also holds if the record begins with public information about $\mu_0$, with $p_0=\E[\mu_0\mid\ckF_0]$. The identity \eqref{ck:eq:acc} uses $\E e_0^2=V_0$; for another start
+$\varrho=(\E e_0^2-\E e_H^2)/(2H\Sigma)$, which can be negative.
+
+The smallness of $\varepsilon$ is needed. The bound concerns profiles that keep nearly the whole value. If trade comes in bursts and the surplus is low, $V_HS^2$ can lie below $\frac13\cz^2$: a simulated example (floating point) has
+$V_HS^2=0.088\,\cz^2$ at $\varepsilon=1.38$. There $A<0$.
+
+If the barrier argument is applied to the true error $e$, the term that is linear in the order is $\lambda\phi'(e)\ckx$, with the
+fluctuating impact $\lambda$ in place of $\lambda_0$. A profile could then trade mostly at moments of high impact, and the volume $S$ alone would not control the
+term. Against the restarted reference price this cannot happen, because
+the impact there is $\lambda_0$ at all times. The price of the replacement is $\varepsilon^{2/3}$, whatever the pattern of the bursts.
+
+\subsection{Profiles that keep almost everything}
+
+Let $\vartheta=S/X$, the ratio of the surprise volume to the volume. Since $\E|\hat x|\le\E|x|$,
+\begin{equation}\label{ck:eq:theta}
+ \vartheta=\frac{\langle|x-\hat x|\rangle}{\langle|x|\rangle}\le2,\qquad
+ \vartheta=1\ \text{ for centred profiles.}
+\end{equation}
+
+\begin{theorem}[lower bound with constants]\label{ck:thm:H}
+Consider profiles and horizons $H_n$ with $u_n\to0$, $a_nH_nu_n\to\infty$ and $\Pi_{H_n}/c_{0,n}\to1$. Then, without the index $n$,
+\begin{equation}\label{ck:eq:H}
+ V_H\,\gamma^2\ge(1-o(1))\,\frac{2k/3}{\vartheta^2},\qquad
+ V_H\Bigl(1-\frac{\Pi_H}\cz\Bigr)^2\ge(1-o(1))\,\frac{2k/3}{\vartheta^2},\qquad
+ 1-\frac{\Pi_H}\cz\ge(1-o(1))\,\frac{3u}{2\,\vartheta^{2/3}} .
+\end{equation}
+The terms $o(1)$ depend only on $u$, $aHu$ and $\Pi_H/\cz$. In particular Hypothesis \textup{(H$'$)} of Section~\ref{cu:sec:eq} holds for the
+class of all centred profiles, and for the class of all profiles it holds with the constant $k/6$ in place of $2k/3$.
+\end{theorem}
+
+\emph{In plain words.} A trader who keeps nearly the whole value of her information pays little in charges, so she trades little, so an error remains. If the market cannot forecast her orders, the theorem bounds this error from below by a multiple of the charge squared over the square of the share she loses, and to leading order the bound is reached when that share is large compared with its least possible value (Corollary~\ref{ck:cor:front}). If the market can forecast some of them, she may pay less for the same effect, and the bound is weaker by a factor of at most four. Whether that factor is ever reached is not known. No equilibrium is assumed, and the theorem is about the limit of a small charge.
+
+\begin{proof}
+By Lemma~\ref{ck:lem:acc}, $\varepsilon$ and $V_H/V_0$ are at most $2\delta+1/(2aH)\to0$. So $A\to1$, and the
+second alternative in \eqref{ck:eq:main} is excluded for large $n$. In the first, $S=\vartheta X=\vartheta\gamma\cz/\vk$. This is
+the first claim; in particular $S>0$. Put $z=V_H/V_*$. As $2k/3=u^3V_0=u^2V_*$, it reads
+$\gamma\ge(1-o(1))\,u/(\vartheta\sqrt z)$. Lemma~\ref{ck:lem:acc} and $1/(aH)=o(u)$ give
+\begin{equation}\label{ck:eq:z}
+ \frac\delta u\ \ge\ \frac z2+\frac{1-o(1)}{\vartheta\sqrt z}-o(1).
+\end{equation}
+The minimum of $\frac z2+\frac c{\sqrt z}$ over $z>0$ is $\frac32c^{2/3}$, at $z=c^{2/3}$. This is the third claim. So $1/(aH)=o(\delta)$, hence
+$\gamma\le(1+o(1))\delta$, and the second claim follows from the first.
+\end{proof}
+
+\begin{corollary}[the least error at a given surplus]\label{ck:cor:front}
+Let $w_n\to1$ and $u_n=o(1-w_n)$. Let $\mathcal V_n$ be the infimum of $\liminf_HV_H$ over the centred profiles with
+$\liminf_H\Pi_H\ge w_n\cz$. Then
+\[
+ \mathcal V_n=(1+o(1))\,\frac{2k_n/3}{(1-w_n)^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cu:cor:front} gives such profiles with this error. Conversely, for each profile and all large
+$H$ one has $\delta\le(1-w_n)(1+\frac1n)$, and the second inequality in \eqref{ck:eq:H} applies along any choice of large horizons.
+\end{proof}
+
+So for centred profiles the law of the exact constant does not depend on how the surplus is lost. A profile that keeps the share
+$w$ has an error of at least $\frac{2k/3}{(1-w)^2}$ to leading order, whether it is
+nearly optimal or not.
+
+\subsection{Equilibria}
+
+\begin{theorem}[both sides for every equilibrium]\label{ck:thm:eq}
+Let $u\to0$ and $\epsilon=o(u\cz)$. Consider equilibria and $\epsilon$-equilibria of the long-run game. No condition is imposed on the
+profile or on the price rule.
+\begin{enumerate}[label=(\roman*)]
+\item With $z_-=4\cos^2(4\pi/9)>0.120$ and $z_+=4\cos^2(2\pi/9)<2.348$,
+\[
+ (z_--o(1))\Bigl(\frac{2kV_0^2}3\Bigr)^{1/3}\le\liminf_{H\to\infty}V_H\le\limsup_{H\to\infty}V_H\le
+ (z_++o(1))\Bigl(\frac{2kV_0^2}3\Bigr)^{1/3},
+\]
+and
+\[
+ 1-\bigl(\tfrac32+o(1)\bigr)u\ \le\ \frac\Pi\cz\ \le\ 1-\bigl(\tfrac32\,4^{-1/3}-o(1)\bigr)u,\qquad \tfrac32\,4^{-1/3}=0.944\ldots
+\]
+\item If $\limsup_H\vartheta\le1+o(1)$, in particular if the profile is centred, then
+\[
+ \liminf_{H\to\infty}V_H,\ \limsup_{H\to\infty}V_H=(1+o(1))\Bigl(\frac{2kV_0^2}3\Bigr)^{1/3},\qquad
+ \frac\Pi\cz=1-\bigl(\tfrac32+o(1)\bigr)u .
+\]
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} In every equilibrium with a small charge the error is of the order of $V_*$: at least about an eighth of it and at most about two and a third times it. The upper side holds because the trader can always secure the surplus of the best hidden strategy, so she cannot lose more than that strategy loses. The lower side holds because a smaller error
+would need more trade than this loss allows. The two numbers differ because the charge falls on all orders and only the part that the market did not forecast moves the price. The bounds are limits for a vanishing charge, and the theorem does not say that an equilibrium exists.
+
+\begin{proof}
+By Theorem~\ref{cu:thm:eq}, $\Pi\ge\cz(1-\frac32u-\frac{11}{10}u^2)-\epsilon$. So $\delta\le(\frac32+o(1))u$ for all large
+$H$, and for these $H$ \eqref{ck:eq:z} gives
+\[
+ \frac z2+\frac{1-o(1)}{\vartheta\sqrt z}\le\frac32+o(1).
+\]
+With $\vartheta\le2$ and $s=\sqrt z$ this is $s^3-3s+1\le o(1)$, as $s$ is bounded. The roots of $s^3-3s+1$ are
+$2\cos(2\pi/9)$, $2\cos(4\pi/9)$ and a negative one, which gives (i) for $V_H$. If $\vartheta\le1+o(1)$, the left side is at least
+$\frac32-o(1)$ with near equality only at $z\to1$, by strict convexity. The upper bounds on $\Pi$ are the third
+inequality in \eqref{ck:eq:H}.
+\end{proof}
+
+\emph{At a given rent.} The correction in $A$ is large unless $u$ is very small. For an equilibrium and $H\to\infty$, Lemma~\ref{ck:lem:acc} and Theorem~\ref{cu:thm:eq} allow
+$\varepsilon$ up to $3u+\frac{11}5u^2$, and then $A>0$ is guaranteed only for $u<0.0568$, that is, for $k/V_0=\frac32u^3$ below $2.8\cdot10^{-4}$. For larger rents this lower bound says nothing, and what remains for $k\le V_0/15$ is Theorem~\ref{cr:thm:cube} with its smaller constant. If the three
+constraints are combined numerically (floating point), the guaranteed value of $\liminf_HV_H/V_*$ is $0.02$ at $u=0.05$, $0.11$ at $u=0.01$ and $0.12$ at $u=0.001$. For centred equilibria it is
+$0.12$, $0.76$ and $0.93$ at the same points.
+
+\emph{What the theorem rests on.} No condition on the profile or on the price rule is needed because Theorem~\ref{sr:thm} gives the trader the centred supremum against every price rule. It enters through
+Theorem~\ref{cu:thm:eq}, which also uses the threshold rules of Theorem~\ref{cu:thm:main}. The lower bound on $V_H$ uses in addition Theorem~\ref{ck:thm:H}.
+
+For centred profiles part (ii) is also contained in Theorem~\ref{cv:thm:error}, with explicit error terms, and the upper bounds on $V_H$ and on $\Pi$ in (i) in
+Proposition~\ref{cv:prop:general}. New here are the lower bound on $V_H$ in (i), the
+extension of (ii) beyond centred profiles, and Theorem~\ref{ck:thm:H}. Theorem~\ref{ck:thm:eq} is a statement about equilibria if there are any:
+existence is open for the long-run Gaussian game without a ceiling on the rate, for centred equilibria as well as for others. For $\epsilon$-equilibria it is not empty: by Theorem~\ref{dx:thm:main} there are centred ones with
+an exact Bayesian price and $\epsilon=O(\cz u^{3/2}\log\frac1u)$, and part (ii) applies to them.
+
+\subsection{What is missing for the constant of all profiles}\label{ck:sec:open}
+
+The constant for profiles that are not centred is open. By \eqref{ck:eq:H} the only
+loss is the ratio $\vartheta$: the bound sees the surprise order $x-\hat x$, while rent is charged on $x$.
+The constant $1$ holds along every sequence with $\vartheta\le1+o(1)$. In the opposite case the market forecasts a
+drift of the order flow, and the trader saves rent by not trading at times when the market expects
+her to. It is not known whether this can lower the error by a constant factor.
+
+One case can be computed. Suppose that the forecast $\hat x$ is a constant $b$, that the impact is $\lambda_0$,
+that mean reversion is neglected, and that the trader sends no order inside an interval of the error
+and orders of either sign only at its two ends, so as to keep the error inside. Inside, the
+error drifts at the rate $\lambda_0b$ although nobody trades.
+
+\begin{lemma}[a constant forecast does not help]\label{ck:lem:tilt}
+In the stationary state of this reflected motion, with $V$ the variance of the error and $X$ the mean of $|x|$,
+\[
+ \frac{VX^2}{\cz^2}=\coth^2(t)\Bigl(1-\frac{t^2}{\sinh^2t}\Bigr)\ \ge\ \frac13,\qquad t=\frac{\lambda_0b\ell}{2\Sigma},
+\]
+where $\ell$ is the length of the interval. The value at $t=0$ is read as the limit $\frac13$, and it is the only point of equality.
+\end{lemma}
+
+\begin{proof}
+The error has generator $\Sigma f''+\lambda_0bf'$ with reflection. Take $\ell=1$ by scaling. The stationary density on an interval of
+length one is proportional to $e^{2ty}$, with variance $\frac14(t^{-2}-\sinh^{-2}t)$ and with values at the
+two ends that add up to $2t\coth t$. The total push at an end is $\Sigma$ times the density there, and a push of size one takes
+$1/\lambda_0$ units of volume. So $X=\Sigma\lambda_0^{-1}\cdot2t\coth t=\cz\cdot2t\coth t$, which gives the formula.
+
+For the inequality let $t>0$. From $\sinh t\ge t+t^3/6$ one gets $t^2/\sinh^2t\le(1+\frac{t^2}6)^{-2}<(1+\frac{t^2}3)^{-1}$, so
+$1-t^2/\sinh^2t>\frac{t^2/3}{1+t^2/3}$. It remains to see that $\coth^2t\ge(1+\frac{t^2}3)/t^2$, that is,
+$(1-\frac23t^2)\sinh^2t\le t^2$. In $\sinh^2t=t^2\sum_{n\ge0}c_nt^{2n}$ one has $c_0=1$ and
+$c_n/c_{n-1}=\frac4{(2n+1)(2n+2)}\le\frac13$ for $n\ge1$. So every coefficient $c_n-\frac23c_{n-1}$ with $n\ge1$ is negative.
+\end{proof}
+
+A constant forecast thus only makes the trade-off worse. The open case is a forecast that varies in time.
+
+\begin{numresult}[checks]\label{ck:num}
+Floating point. (a) In the setting of Lemma~\ref{ck:lem:tilt} the values of $VX^2/(4\cz^2)$ at $t=0,\frac14,\frac12,1,2$ are
+$0.0833$, $0.0858$, $0.0929$, $0.1189$ and $0.1872$, against $\frac1{12}=0.0833$. (b) For linear Gaussian orders $x=b(t)e$ the averages in
+Theorem~\ref{ck:thm:main} follow from the variance equation. For $114$ choices of parameters, with $b$ constant and with $b$
+in short bursts, the accounting \eqref{ck:eq:acc} holds to
+$2\times10^{-9}$, and \eqref{ck:eq:beta} holds on a grid of $\beta$. The smallest ratio of $V_H$ to the right side of
+\eqref{ck:eq:main} is $1.98$, with bursts of up to $60$ times the usual $b$ among the cases.
+For constant $b$ and small $u$ the product $V_H\gamma^2/(2k/3)$ is $1.9097$, near the value
+$\frac6\pi=1.910$ of a Gaussian error.
+\end{numresult}
+\par\endgroup

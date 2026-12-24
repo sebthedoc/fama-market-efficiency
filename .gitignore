@@ -5,6 +5,9 @@ __pycache__/
 .DS_Store
 .venv/
 
+# Outputs of make targets
+build/
+
 # Local orchestration / working directories
 wave*/
 .rct-incoming/
@@ -18,3 +21,5 @@ monograph/src/*.out
 monograph/src/*.toc
 monograph/src/*.pdf
 monograph/src/chapters/*.aux
+build/
+monograph/build/

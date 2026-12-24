@@ -1,0 +1,209 @@
+\section{Theorem DR6: the unrestricted supremum is two thirds}\label{sec:dr6}
+
+Consider observed pure entry with a pool
+\(N\in\{1,2,\dots,\infty\}\), common cost \(k\), loss
+\(D(s)=s\,f_{n(s)}\) and \(n(s)=\#\{i\le N:\ s>s_i\}\). For
+\(1\le i\le N\) and \(0\le j<i\) put
+\[
+ R_{i,j}(q):=\Bigl(\frac{b_i(q)}{b_{j+1}(q)}\Bigr)^2f_j(q)-f_i(q) .
+\]
+
+\paragraph{Theorem DR6 (exact unrestricted supremum).}
+\begin{enumerate}
+\item[(a)] Over all \((\sigma,\nu,\Delta,k,S,N)\) with
+ \(\sigma,\nu,\Delta,k,S>0\) and \(N\ge1\) finite or infinite,
+ \[
+  \sup\frac{\mathcal R(S)}S=\frac23 ,
+ \]
+ and the supremum is not attained at any finite \(\Delta>0\).
+\item[(b)] For every fixed \(N\ge1\) and every fixed \((\sigma,\nu,S)\)
+ the value \(\tfrac23\) is approached as \(\Delta\downarrow0\) and
+ \(\delta\downarrow0\) with the cost
+ \(k=b_1(\Delta)\sqrt{S(1-\delta)}\), which tends to
+ \(\sigma\sqrt{S/(2\nu)}\), and the two reports straddling the exit
+ threshold \(s_1\): \(s=S\) and \(s'=s_1(1-\varepsilon)\),
+ \(\varepsilon\downarrow0\).
+\item[(c)] Theorem DR1(d) sends \(k\to0\) and \(\Delta\to0\) at fixed \(S\); then
+ \(s_1/S\to0\), the exit step \((i,j)=(1,0)\) carries no mass, and
+ the second-buyer step \((i,j)=(2,1)\) is left with upper limit
+ \(\tfrac13\). Dropping the restriction \(k\to0\) doubles the
+ supremum.
+\end{enumerate}
+
+\begin{proof}
+\emph{Step 1 (reduction).} Let \(s'<s\le S\) with
+\(j=n(s')\le i=n(s)\). If \(j=i\), then \(D(s')-D(s)=(s'-s)f_i<0\). If
+\(j<i\), then \(s'\le s_{j+1}\), so \(D(s')\le s_{j+1}f_j\) (for
+\(j=0\) this reads \(D(s')=s'\le s_1\)); and \(s>s_i\) gives
+\(D(s)=s\,f_i>s_if_i\), with \(s_i<S\). Hence
+\[
+ D(s')-D(s)<s_{j+1}f_j-s_if_i=s_i\,R_{i,j},
+\]
+because \(s_{j+1}/s_i=(b_i/b_{j+1})^2\); the factor
+\(\sigma\sqrt\Delta\) cancels in the ratio, so \(R_{i,j}\) depends on
+\(q\) alone. Conversely, letting \(s'\uparrow s_{j+1}\) and
+\(s\downarrow s_i\), which is possible whenever \(s_i<S\), the bound is
+approached. Therefore
+\[
+ \frac{\mathcal R(S)}S=\max\Bigl\{0,\ \sup_{i\le N,\ s_i<S,\ j<i}\frac{s_i}S\,R_{i,j}(q)\Bigr\}\le\max\Bigl\{0,\sup_{i,j,q}R_{i,j}(q)\Bigr\}.
+\]
+The choice \(k=b_i(\Delta)\sqrt{S(1-\delta)}\) gives
+\(s_i=S(1-\delta)<S\), so \(s_i/S\) can be brought arbitrarily close
+to \(1\) from below. With \(k=b_i\sqrt S\) exactly, \(s_i=S\) and
+\(n(S)=i-1\), so the ratio \(1\) is reached only in the limit
+\(\delta\downarrow0\). Hence the supremum over parameters equals
+\(\sup\{R_{i,j}(q):i\ge1,\ 0\le j<i,\ q\in(0,1)\}\). For \(N=1\) only
+\((i,j)=(1,0)\) exists.
+
+\emph{Step 2 (rational parametrization of the monopoly).} Put
+\(t=\sqrt{r_1(q)}\in(1/\sqrt2,1)\). The root equation for \(n=1\)
+reads \((2r-1)/r^{3/2}=q\), so
+\[
+ q(t)=\frac{2t^2-1}{t^3},\qquad q'(t)=\frac{3-2t^2}{t^4}>0\ \text{ on }(1/\sqrt2,1),
+\]
+and \(t\mapsto q\) is a strictly increasing bijection onto \((0,1)\).
+By the identities \((1-t)(1+t-t^2)=1-2t^2+t^3\) and
+\((1-t)(1+2t)=1+t-2t^2\),
+\[
+ 1-q=\frac{(1-t)(1+t-t^2)}{t^3},\qquad 1-q\,t^2=\frac{(1-t)(1+2t)}t,\qquad
+ f_1(t)=\frac{1-q}{1-q\,t^2}=\frac{1+t-t^2}{t^2(1+2t)} .
+\]
+On \((1/\sqrt2,1)\) the numerator \(1+t-t^2\) is positive with
+derivative \(1-2t<0\), and the denominator is positive and increasing.
+Hence \(f_1\) is strictly decreasing in \(t\), from
+\(f_1(1/\sqrt2)=1\) at \(q\downarrow0\) to \(f_1(1)=\tfrac13\) at
+\(q\uparrow1\). This gives a second proof of Lemma DR0(b).
+
+\emph{Step 3 (upper bound \(R_{i,j}<\tfrac23\)).} There are three
+exhaustive cases.
+
+Case 1, \(i=1\), \(j=0\):
+\(R_{1,0}=1-f_1<1-\tfrac13=\tfrac23\).
+
+Case 2, \(i\ge2\), \(j=0\): by the rent-descent theorem
+\(\mathrm{Agg}_i<\mathrm{Agg}_1\), so
+\(b_i/b_1=\tfrac1i\,\mathrm{Agg}_i/\mathrm{Agg}_1<\tfrac1i\le\tfrac12\)
+and \(R_{i,0}=(b_i/b_1)^2-f_i<\tfrac14<\tfrac23\).
+
+Case 3, \(j\ge1\), \(i>j\): by rent descent \(b_i/b_{j+1}\le1\), and
+\(f_j\le f_1\); also \(f_i=(1-q)/(1-q\,r_i)>1-q\). So
+\(R_{i,j}\le f_j-f_i<f_1(q)-(1-q)\). Split at the rational point
+\(t_0=13/16\). If \(t\le t_0\), then \(f_1<1\) and the monotonicity of
+\(q(t)\) give
+\[
+ f_1-(1-q)<q(t)\le q(t_0)=\frac{1312}{2197}<\frac23,\qquad\text{since }3\cdot1312=3936<4394 .
+\]
+If \(t>t_0\), then \(1-q>0\) and the monotonicity of \(f_1\) give
+\[
+ f_1-(1-q)<f_1(t_0)=\frac{2360}{3549}<\frac23,\qquad\text{since }3\cdot2360=7080<7098 .
+\]
+Thus \(R_{i,j}<\tfrac23\) for all \((i,j,q)\). At given parameters only
+finitely many \(i\) satisfy \(s_i<S\), also for \(N=\infty\), because
+\(\bar n(S)<\infty\). The supremum in Step 1 is therefore a maximum over
+finitely many pairs, and with \(s_i/S<1\) this gives
+\(\mathcal R(S)/S<\tfrac23\) for every finite \(\Delta\), which
+is non-attainment.
+
+\emph{Step 4 (sharpness).} Fix \(N\ge1\) and \((\sigma,\nu,S)\). For
+\(\Delta>0\) and \(\delta,\varepsilon\in(0,1)\) put
+\(k=b_1(\Delta)\sqrt{S(1-\delta)}\), so that \(s_1=S(1-\delta)<S\).
+For \(N=1\), \(n(S)=1\). For \(N\ge2\) and \(\Delta\) small,
+\(b_2(\Delta)<b_1(\Delta)\sqrt{1-\delta}\), because
+\(b_2=O(\sqrt\Delta)\) and \(b_1\to\sigma/\sqrt{2\nu}\); hence
+\(s_2>S\) and again \(n(S)=1\). With \(s'=s_1(1-\varepsilon)\),
+\(n(s')=0\) and \(D(s')=s'\), so
+\[
+ \frac{\mathcal R(S)}S\ge\frac{D(s')-D(S)}S=(1-\delta)(1-\varepsilon)-f_1(q) .
+\]
+Letting \(\delta,\varepsilon,\Delta\downarrow0\), so that
+\(f_1\downarrow\tfrac13\), gives \(\liminf\mathcal R/S\ge\tfrac23\),
+and \(k\to\sigma\sqrt{S/(2\nu)}\) along the sequence.
+\end{proof}
+
+In words: with no restriction on the cost, the worst that a better report can
+do is to drive out the last insider. Just before that point the insider's
+trading removes up to two thirds of what is unknown. Just after it nobody
+trades on the fact, and the whole of it remains until the announcement. The
+increase of the loss is therefore always less than two thirds of the prior
+variance, and every other change in the number of insiders raises it by less than a
+fixed share of the prior variance, itself below two thirds. The theorem compares reports
+when entry is observed and not randomised. It does not say how often a market
+is near such a point, and it does not cover hidden entry.
+
+\paragraph{Remark (the supremum is one minus the monopoly limit).}
+The value \(\tfrac23\) is \(1-\tfrac13\), and the \(\tfrac13\) is not
+new. It is the limit \(f_1\to\tfrac13\): the lifetime-weighted residual
+variance of a single insider who trades continuously until an
+exponentially distributed announcement, for whom
+\(\Sigma_t=\Sigma_0e^{-2\nu t}\) and
+\(\nu\int_0^\infty e^{-\nu t}e^{-2\nu t}\,dt=\tfrac13\). \citet{kyle1985} and \citet{back1992} provide the
+fixed-horizon monopoly benchmarks. \citet[Theorem~3]{caldenteystacchetti2010} give a linear Markovian equilibrium for a random deadline; the case used here is their zero-volatility case, a fixed Gaussian value known from birth, with a constant announcement hazard.
+The exit step compares no insider, with loss equal
+to the whole remaining variance, against one insider, with loss one
+third of it, so the reversal at the exit threshold is the complement
+of a known number. What Theorem DR6 adds is that every other step, for
+any number of buyers and any clock, stays below a constant smaller than
+\(\tfrac23\), that the
+bound is approached for every pool size and every
+\((\sigma,\nu,S)\), and that it is never attained at a finite clock.
+
+\paragraph{Remark (verification status of DR6).}
+The proof above is a complete argument given Theorem U and the
+rent-descent theorem. Steps 2 and 3 and the algebra of Step 4 are
+formalized in the Lean module \texttt{DR6RationalCore}
+(namespace \texttt{Fama.DR6}, standard axioms only), with rent descent
+and the ordering of the \(f_n\) as hypotheses. An interval-arithmetic
+computation encloses every \(R_{i,j}\) with
+\(i\le40\) on \(q\in[0,1]\) from the root equation and verifies the
+approaching family at three parameter points
+(program \texttt{verification/\allowbreak generators/\allowbreak ch3\_dr6}; rerun, all
+printed decimals identical to the recorded output). The reduction of Step 1
+and the equilibrium structure of the entry game are not formalized. The
+Lean library also proves \(f_1(q)\to\tfrac13\) as \(q\uparrow1\) and
+\(f_2(q)\to0\) (theorem \texttt{Fama.DisclosureReversal.f1\_tendsto}). That program sets \(\nu\Delta=10^{-10}\) and
+\(\delta=\varepsilon=10^{-11}\) and obtains \(0.666666666524\) at each of the
+three points. Floating-point evaluation of the
+approaching sequences with \(\Delta=\delta=\varepsilon=10^{-10}\) at
+\((\sigma,\nu,S,N)=(2.1,0.4,3.7,1)\), \((0.6,3.2,1.1,2)\) and
+\((1.7,1.3,0.85,10)\) gives \(0.666666666418\), \(0.666666666076\) and
+\(0.666666666308\). Two sharper facts are supported by numerical
+evaluation only and are not used in the proof: \(R_{i,0}<0\) for every
+\(i\ge2\), with \(R_{2,0}/(\nu\Delta)\to-0.44275\) as \(q\uparrow1\);
+and \(\sup_{j\ge1,\,i>j}R_{i,j}=\tfrac13\), approached as
+\(q\uparrow1\) at \((i,j)=(2,1)\) with
+\[
+ \tfrac13-R_{2,1}(q)=\Bigl(\frac1{1-\bar r}-\frac{11}9\Bigr)(1-q)+O\bigl((1-q)^2\bigr)\approx0.907091\,(1-q) .
+\]
+The surrogate \(f_1(q)-(1-q)\) of Case 3 exceeds \(\tfrac13\) near
+\(q\approx0.94\) (\(t\approx0.95\)), where its peak is \(0.3391\), so it cannot establish
+the bound \(\tfrac13\) for all \(q\); the analytic statement with
+\(\tfrac13\) is Theorem DR1(d), which concerns \(k\to0\).
+
+\paragraph{Remark (one-period benchmark).}
+In the one-period Gaussian Kyle market with noise variance
+\(\sigma_l^2\), \(f_n=1/(n+1)\) and the entry thresholds are
+\(V_n=k^2n(n+1)^2/\sigma_l^2\), so
+\[
+ R^{\mathrm{FV}}_{i,j}=\frac{(j+2)^2}{i(i+1)^2}-\frac1{i+1} .
+\]
+For \((i,j)=(1,0)\) this is \(\tfrac12\), approached as
+\(V_1\uparrow S\). For
+\(j=0\), \(i\ge2\):
+\(R^{\mathrm{FV}}_{i,0}=[4-i(i+1)]/[i(i+1)^2]\le-2/[i(i+1)^2]<0\), with
+supremum \(0\) over \(i\). For \(j\ge1\), \(i>j\):
+\(R^{\mathrm{FV}}_{i,j}\) is increasing in \(j\), the maximum over
+\(j<i\) is at \(j=i-1\), where
+\(R^{\mathrm{FV}}_{i,i-1}=1/[i(i+1)]\le\tfrac16\), attained at
+\((2,1)\); and for \(i\ge j+2\),
+\(R^{\mathrm{FV}}_{i,j}=[(j+2)^2-i(i+1)]/[i(i+1)^2]\le0\), because
+\(i(i+1)\ge(j+2)(j+3)>(j+2)^2\). The one-period suprema are therefore
+\(\tfrac12\) without restriction and \(\tfrac16\) excluding exit, and
+the dynamic auction raises them to \(\tfrac23\) and, in the limit
+\(k,\Delta\to0\) of Theorem DR1(d), to \(\tfrac13\),
+factors of \(\tfrac43\) and \(2\). That \(\tfrac13\) is the supremum without
+the exit step at every clock is supported by numerical evaluation only. The one-period numbers are derived
+here from equations (12) and (13) of \citet{fosterviswanathan1993};
+they are not statements of that paper. The inequality for \(j\ge1\) is
+formalized in Lean as \texttt{Fama.FosterViswanathan.R\_FV\_case3\_le}
+(module \texttt{FV1993}).
+

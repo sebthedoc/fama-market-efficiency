@@ -1,0 +1,181 @@
+\begingroup\sloppy
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\section[A certified violation of the gap certificate]{A certified violation of the gap certificate}\label{gc:sec}
+
+Numerical result~\ref{mru:num:G1} reports, in floating point, a one-insider solution on
+which the gap certificate (G1) of Theorem~\ref{igr:thm:gap} fails. This section turns that
+observation into a theorem with a computer-assisted proof. Throughout,
+\[
+ N=1,\quad \Delta=1,\quad \alpha^2=\tfrac12,\quad q=\tfrac{999}{1000},\quad \sigma=1,\quad
+ \iota=1,\quad \tau=\tfrac1{20000},
+\]
+so that \(\chi=4\tau^2S=10^{-8}\), \(c_1=q\alpha^2\) and, at \(g_0=10^5\),
+\(\gamma_1=\alpha^2g_0+\iota=50001\). These are the primitives of
+Numerical result~\ref{mru:num:G1} (\(a=\frac12\ln2\), \(\Sigma=6a\), \(s=1\)).
+
+\begin{theorem}[a certified violation]\label{gc:thm:main}
+\textup{(Computer-assisted.)}
+\begin{enumerate}
+\item[(a)] For every \(g_0\ge0\) the transition system \eqref{jbs:eq:path} has exactly one
+solution. It satisfies \(\kappa_t\le\frac14\) for all \(t\) and, with the capacity rent
+\(k=2\tau^2S\av{y_t/(1-y_t)}\), it is an equilibrium against all orders and capacities.
+\item[(b)] For every \(g_0\ge798\) this equilibrium violates (G1) at some date.
+\item[(c)] At \(g_0=10^5\) the solution has \(\rho_t>1\) exactly for \(t\in\{3,4,5,6\}\),
+with
+\[
+\begin{array}{ll}
+ \rho_3-1=0.0001439647086\ldots,& \rho_4-1=0.0008460377450\ldots,\\
+ \rho_5-1=0.001387807417\ldots,& \rho_6-1=0.000005305050472\ldots,
+\end{array}
+\]
+and \(y_1=0.2879205254477835613059746890225212\ldots\),
+\(\gamma_5=801.476725674634\ldots\), \(y_5=0.2920998777485590\ldots\),
+\(y_6=0.2962685631605520\ldots\). Moreover \(4\kappa_t-1<-0.163\) for all \(t\), the
+pivots of Theorem~\ref{igr:thm:chain} exceed \(0.705\), and
+\(k=3.52316142\ldots\cdot10^{-9}\).
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Remark (in words).}
+So (G1) is not necessary for the absence of profitable round trips: it fails on
+equilibria, for a set of initial gaps that contains a half-line. In the economy above the insider's gap shrinks faster
+than (G1) allows, and still nothing can be gained by pushing the price and trading back. The theorem is about one choice of
+\(\alpha\), \(q\), \(\sigma\), \(\iota\) and \(\tau\), and it does not say how common such economies are.
+
+The uniqueness asserted in part~(a) is a special case of Theorem~\ref{np:thm:U1}: with one
+insider there is exactly one solution at every \(\tau>0\). The proof below does not use that
+theorem, so it confirms this case independently.
+
+\subsection{The recursion in the state \texorpdfstring{\((\xi,w)\)}{(xi,w)}}
+
+Put \(\xi=1/\gamma\) and
+\(w=\sqrt{y/(1-y)}\). Then \(\phi=1/(1+w^2)\), \(\eta=w^2\),
+\[
+ r=\sqrt{\chi \xi}\,w\,(1+w^2),\qquad \psi=1-w^2-r,\qquad D=\alpha^2\phi+\xi,\qquad
+ \vartheta=\alpha^2\phi/D,
+\]
+and Lemma~\ref{igr:lem:id} reads, along a solution, with primes for the next date:
+\(\psi>0\), \(\xi'=\xi/D\), and \(w'\) is the root of
+\begin{equation}\label{gc:eq:cubic}
+ w'+M\bigl(\sqrt{\chi \xi'}\,w'(1+w'^2)-1\bigr)=0,\qquad
+ M=\frac{q\,\vartheta\sqrt D\,w}{\psi}=\frac{q\,\alpha^2\phi\, w}{\sqrt D\,\psi}.
+\end{equation}
+The left side increases strictly in \(w'\), so the root is unique; it increases in \(M\)
+and decreases in \(\xi'\). Also
+\[
+ \rho=q\,\vartheta\,\frac{1+w'^2}{1+w^2},\qquad 4\kappa=\frac{(1+w'^2)\,\psi}{1-r'} .
+\]
+Note that \(\gamma\ge\iota=1\) from the first date, so \(\xi\in(0,1]\), and every formula
+extends continuously to \(\xi=0\). By a \emph{solution state} we mean a pair \((\xi_t,w_t)\)
+taken from a solution; the sequence from date \(t\) on solves the same recursion.
+
+\begin{lemma}[range]\label{gc:lem:range}
+Every solution state has \(\frac12<w<1\).
+\end{lemma}
+\begin{proof}
+\(w\ge1\) gives \(\psi<0\). Let \(w\le\frac12\). Then \(r<10^{-4}\) and \(\psi>0.749\).
+Since \(\sqrt{\chi \xi'}\,w'(1+w'^2)>0\), \eqref{gc:eq:cubic} gives \(w'\le M\), and
+\(\vartheta\sqrt D=\alpha\sqrt{\phi\vartheta}\le\alpha\), so
+\(w'\le(q\alpha/\psi)\,w\le0.95\,w\). By induction \(w_t\le0.95^{t}w\to0\). Then
+\(\lambda_t^2=y_t\phi_t\gamma_t/S\to0\), because \(\gamma_t\) is bounded
+(\(\gamma'\le\gamma/2+1\)), while \(\phi_t\to1\) and \(r_t\to0\). Hence
+\(A_t=\phi_t(1-r_t)/(2\lambda_t)\to\infty\), and the sequence is not a solution.
+\end{proof}
+
+\subsection{Exclusion}
+
+Let \(B=[\xi_-,\xi_+]\times[w_-,w_+]\) with \(0\le \xi_-\le \xi_+\le1\) and
+\(0\le w_-\le w_+\le1\). No solution state lies in \(B\) if one of the following holds.
+\begin{enumerate}
+\item[(E1)] \(w_+\le\frac12\) (Lemma~\ref{gc:lem:range}).
+\item[(E2)] \(\psi(\xi_-,w_-)<0\), since \(\psi\) decreases in \(\xi\) and in \(w\).
+\item[(E3)] \(w'\ge1\) at every state of \(B\) with \(\psi>0\) (Lemma~\ref{gc:lem:range} at
+the next date). This holds if the root of \eqref{gc:eq:cubic} is at least \(1\) when
+\(M\) is replaced by the lower bound
+\(q\alpha^2\phi(w_+)w_-\big/\bigl(\sqrt{\alpha^2\phi(w_-)+\xi_+}\,\psi(\xi_-,w_-)\bigr)\)
+and \(\xi'\) by the upper bound \(\xi_+/(\alpha^2\phi(w_+)+\xi_+)\).
+\item[(E4)] \(\psi>0\) on \(B\) and no solution state lies in a box that contains the image
+of \(B\).
+\end{enumerate}
+For (E4), \(\xi'=\xi/(\alpha^2\phi(w)+\xi)\) increases in \(\xi\) and in \(w\). For \(w\le1\) and
+\(\psi>0\), \(M\) increases in \(w\), because
+\(\partial_w\ln M=1/w-2w\phi+w\phi\vartheta-\partial_w\psi/\psi>0\). So an enclosure of the
+image is obtained from \(M\) at \(w_-\) and at \(w_+\) over \([\xi_-,\xi_+]\) and the two
+endpoints of \(\xi'\), each root of the cubic being verified by the sign of its left side at
+the claimed bound. Given an interval \(I\) for \(\xi\), bisecting \(w\in[\frac12,1]\) and
+discarding every box to which (E1)--(E4) apply yields an interval \(J(I)\) that contains
+\(w\) for every solution state with \(\xi\in I\). The bisection starts from the whole
+admissible range, so nothing is assumed about an approximate solution.
+
+\subsection{Proof of Theorem~\ref{gc:thm:main}}
+
+\emph{Existence.} Theorem~\ref{ji:thm:exist}(i) applies: it is stated for a given
+\(\tau>0\) and \(g_0\ge0\), with \(a,\Sigma,\nu,\sigma>0\) and report error in
+\((0,\Sigma/2a)\), and it gives a solution with bounded \(A_t\ge0\).
+
+\emph{Part (c).} With \(I=\{1/50001\}\) the bisection, in ball arithmetic, returns an
+interval of width below \(10^{-68}\) for \(y_1\). Iterating the enclosure of
+\eqref{gc:eq:cubic} gives \((\xi_t,w_t)\), hence \(\rho_t\) and \(4\kappa_t\), for
+\(t\le45\). For the tail let \(G\) be the interval of radius \(10^{-9}\) about \(\xi_{46}\).
+The bisection on \(G\) returns \(J(G)\), and one checks that the image of
+\(G\times J(G)\) has its \(\xi\)-component inside \(G\). Hence every later state of the
+solution lies in \(G\times J(G)\), on which \(\rho<1\) and \(4\kappa<0.501\). The pivot bound
+follows from \(h_{t+1}=1-\kappa_t/h_t\) for \(t\le45\) and the invariance of
+\(h\ge\frac7{10}\) afterwards, and \(k\) from the finite sum with the tail enclosed on
+\(J(G)\) with weight \(q^{45}\).
+
+\emph{Part (b).} Cover \([1/1600,1/400]\) by intervals \(I\), compute \(J(I)\), and verify
+\(\rho>1\) on \(I\times J(I)\). So every solution state with \(\gamma\in[400,1600]\) has
+\(\rho>1.0003\). Now let \(g_0\ge798\), so that \(\gamma_1\ge400\). If
+\(\gamma_1\le1600\), (G1) fails at \(t=1\). If \(\gamma_1>1600\), then
+\(\gamma_{t+1}=\alpha^2\phi_t\gamma_t+1\le\gamma_t/2+1\) brings \(\gamma_t\) below
+\(1600\); at the first such date \(\gamma_t>\gamma_{t-1}/4>400\), because
+\(\phi_{t-1}>\frac12\).
+
+\emph{Part (a), uniqueness.} The same bisection over 64 intervals covering \(\xi\in[0,1]\)
+shows that every solution state lies in
+\[
+ R=\Bigl\{(\xi,w):\ 0<\xi\le1,\ \tfrac58+\tfrac \xi5\le w\le\tfrac78\Bigr\}.
+\]
+In the coordinates \((l,w)=(\ln \xi,w)\) the set \(R\) is convex and \(\psi>0\) on it. With
+\(F\) the map \((l,w)\mapsto(l',w')\), one has \(\partial_ll'=\vartheta\),
+\(\partial_wl'=2w\phi\vartheta\) and, by implicit differentiation of \eqref{gc:eq:cubic},
+\[
+ \partial w'=\frac{(1-r')\,M\,\partial\ln M-M r'\,\partial\ln \xi'/2}
+ {1+M\sqrt{\chi \xi'}\,(1+3w'^2)} ,
+\]
+\[
+ \partial_w\ln M=\frac1w-2w\phi+w\phi\vartheta+\frac{2w+\sqrt{\chi \xi}\,(1+3w^2)}{\psi},
+ \qquad \partial_l\ln M=-\frac{1-\vartheta}{2}+\frac{r}{2\psi},
+\]
+with \(\partial_w\ln \xi'=2w\phi\vartheta\) and \(\partial_l\ln \xi'=\vartheta\). Interval
+evaluation on boxes covering \(R\) gives, at every point,
+\begin{equation}\label{gc:eq:cone}
+ \mu:=\partial_ww'-|\partial_lw'|>1,\qquad \vartheta\,(1+2w\phi)\le\mu .
+\end{equation}
+Take two solutions with the same \(g_0\) and write \(\delta l_t,\delta w_t\) for their
+differences. Then \(\delta l_1=0\). If \(|\delta l_t|\le|\delta w_t|\), integration of the
+derivative of \(F\) along the segment in \(R\) gives
+\(|\delta w_{t+1}|\ge\bar\mu_t|\delta w_t|\) and
+\(|\delta l_{t+1}|\le|\delta w_{t+1}|\), where \(\bar\mu_t>1\) is the average of \(\mu\) on
+the segment and, by the computation, \(\mu\ge1.002\). Hence
+\(|\delta w_t|\ge1.002^{\,t-1}|\delta w_1|\), while \(|\delta w_t|<\frac14\). So
+\(\delta w_1=0\) and the two solutions coincide.
+
+\emph{Part (a), equilibrium.} Here \(\alpha^2q^2<\frac12\), so
+Corollary~\ref{mru:cor:N1}(a) gives \(\kappa_t\le\frac14\) on every solution.
+By Theorem~\ref{igr:thm:chain}(ii),
+\(\mathcal Q(x)<0\) for every \(x\ne0\), and Proposition~\ref{jbs:prop:path}(n) applies
+with \(k=2\tau^2S\av{\eta_t}\), which is the capacity condition.
+\(\qed\)
+
+\begin{remark}[what is computed and what is not]\label{gc:rem:scope}
+The program of the proof uses ball arithmetic with exact rational inputs. A second program
+repeats every computation with another interval library, in the variables
+\((\xi,y)\) and from the first-order condition
+\(\psi_t=2c_1\lambda_tA_{t+1}\) instead of \eqref{gc:eq:cubic}. Both are distributed with
+this edition, in \nolinkurl{verification/generators/v410_g1_certificate}. The statements of Numerical result~\ref{mru:num:G1} about other values of
+\(\tau\), the table of maxima of \(\rho_t-1\) and the random economies remain floating
+point. The threshold \(798\) in part (b) is not optimal.
+\end{remark}
+\par\endgroup

@@ -42,7 +42,7 @@ For the pairs \((n, r_n)\) of Table~\ref{mr:tab:radii}, condition \eqref{mr:eq:H
  r_1 = 0.10, \qquad r_2 = 0.045, \qquad r_3 = 0.025, \qquad r_4 = 0.016, \\
  r_5 = 0.011, \qquad r_6 = 0.008, \qquad r_8 = 0.0044, \qquad r_{10} = 0.0026 .
 \end{gather*}
-The upper bounds on \(C_S(n)\) and \(C_Q(n, r_n)\) are obtained by machine in floating-point arithmetic with explicit outward inflation, as described in Section~\ref{mr:sec:cert}; they are not computed in a verified interval library.
+The upper bounds on \(C_S(n)\) and \(C_Q(n, r_n)\) are obtained by machine in binary64 arithmetic with rounding errors bounded a priori, as described in Section~\ref{mr:sec:cert}.
 \end{theorem}
 
 In physical units with \(\Var(v) = \Sigma_0\) and noise variance \(s^2\), the statement concerns strategies \(\tilde{X}\) for which \(\hat{v} \mapsto s^{-1}(\tilde{X} - \tilde{X}^*)(\sqrt{\Sigma_0}\,\hat{v})\) has \(\mathcal{W}\)-norm at most \(r_n\), as in Theorem~\ref{nu:thm:main}(2). Since \(X^*\) has slope \(n^{-1/2}\), a natural relative size of a perturbation is \(r\sqrt{n}\); the values of \(r_n\sqrt{n}\) are in Table~\ref{mr:tab:radii}.
@@ -293,7 +293,7 @@ which is \eqref{mr:eq:stability} when \(\chi_n(r) < 1\). If \(X^* + g\) is a sym
 
 \subsection{Evaluation of the constants}\label{mr:sec:cert}
 
-The constants \(C_S(n)\) and \(\|\mathcal{K}\|\) are a supremum of one-dimensional integrals and the norm of an integral operator with an explicit positive kernel. This subsection states the inequalities by which they are bounded from above; the program that evaluates them is in the companion repository. No quadrature rule with an unsigned error is used: every integral over a bounded set is replaced by a sum over cells of the cell measure times a supremum of the integrand over the cell, and every unbounded set is covered by an analytic majorant.
+The constants \(C_S(n)\) and \(\|\mathcal{K}\|\) are a supremum of one-dimensional integrals and the norm of an integral operator with an explicit positive kernel. This subsection states the inequalities by which they are bounded from above; the program that evaluates them is distributed with this edition in the directory \nolinkurl{verification/generators/v410_macro_radii}. No quadrature rule with an unsigned error is used: every integral over a bounded set is replaced by a sum over cells of the cell measure times a supremum of the integrand over the cell, and every unbounded set is covered by an analytic majorant.
 
 \subsubsection*{Cell suprema}
 
@@ -304,7 +304,7 @@ The suprema over cells are obtained from four elementary rules.
 \item[(R3)] \emph{Mean value.} For a \(C^1\) function \(f\) on a box with centre \(x_c\) and side lengths \(h_i\), \(\sup |f| \le |f(x_c)| + \frac{1}{2}\sum_i h_i \sup |\partial_i f|\). This is used for the polynomial \(p\) of \eqref{mr:eq:p}, for the cubic in \eqref{mr:eq:Phi} (which is affine in \((s, \eta)\) at fixed \(z + \lambda n\eta\), so that only this variable needs the rule), and for \(1 + \beta v(y - \sqrt{n}\,v)\).
 \item[(R4)] \emph{Gaussian exponents.} For a convex \(C^1\) function \(E\) on a box, \(\inf E \ge E(x_c) - \frac{1}{2}\sum_i h_i |\partial_i E(x_c)|\). This is applied to \(E = \frac{1}{4}(|v| - r\sqrt{n})_+^2 + \frac{1}{2}(y - \sqrt{n}\,v)^2\) and to \(E = \frac{n + 1}{2}(|w - \lambda y| - \mrmub)_+^2\); the factor \(e^{w^2/4}\) from \(1/\sqrt{\varphi(w)}\) is expanded around the cell centre, which adds \(h_w^2/16\) to the exponent.
 \end{itemize}
-Gaussian masses of cells are computed from the error function and not from a supremum of the density.
+Gaussian masses of cells are computed by the midpoint rule with its second-derivative remainder, and not from a supremum of the density.
 
 \subsubsection*{The constant \texorpdfstring{\(C_S\)}{C\_S}}
 
@@ -393,7 +393,7 @@ the regions \(|y| > L_y\) and \(|w| > L\) are of this type after a linear change
 
 \subsubsection*{Arithmetic and result}
 
-The certified quantities are sums and products of nonnegative double-precision numbers. Each tabulated array (the cell masses, \(\bar{g}\), \(\bar{\varepsilon}\), \(D\), \(B\), \(A^\sharp\), \(R^\sharp\), \(\mathsf{M}\)) and each of \(\Upsilon_0\), \(C_S\), the Schur bound, \(C_Q\) and \(\chi_n\) is multiplied by \(1 + 10^{-9}\); each supremum of the modulus of a linear form is increased by \(10^{-11}\); each difference of two values of \(\mrasinh\) is multiplied by \(1 + 4\times 10^{-15}\) and increased by \(10^{-15}\). The bound \(\Upsilon_0(n)\) is evaluated in interval arithmetic with 30 digits and the tails in 40-digit arithmetic. The inflation exceeds the accumulated rounding error of IEEE double-precision arithmetic in these computations by several orders of magnitude, while the margins \(1 - \chi_n(r_n)\) in Table~\ref{mr:tab:radii} are at least \(0.05\). The computation is therefore an upper bound under the usual model of floating-point arithmetic with faithfully rounded elementary functions. It is not carried out in a formally verified interval library, and that level of assurance is not claimed.
+All steps from the parameters to \(\chi_n(r_n)\) are evaluated in binary64 arithmetic with rounding errors bounded a priori and added outward, the radius \(r_n\) being read as an exact decimal. The assumptions are: IEEE round-to-nearest arithmetic for \(+,-,\times,\div\) and the square root; conventional (not Strassen-type) matrix multiplication; and correct interval arithmetic in the library mpmath, which is used for the scalar constants, \(\Upsilon_0(n)\) and the analytic tails; the conversion of an interval endpoint to binary64 is assumed accurate to less than one unit in the last place and is followed by one step outward. A nonnegative expression in upper bounds with at most \(m\) rounded operations has relative error at most \(mu/(1-mu)\), \(u=2^{-53}\), and is multiplied by \(1+10^{-13}\) (\(m\le800\)); sums and matrix products of at most \(10^{5}\) nonnegative terms are multiplied by \(1+2\times10^{-11}\); an expression with cancellation is widened by \(10^{-14}\) times the sum of the moduli of its terms before its modulus is taken. No accuracy of the system's elementary functions is assumed: \(\exp\), \(\log\) and \(\mrasinh\) are evaluated by series with explicit error bounds, and the Gaussian mass of a cell by the midpoint rule with the second-derivative remainder. The Schur bound holds for any positive test vectors, so the power iteration that produces them needs no error analysis. The margins \(1-\chi_n(r_n)\) in Table~\ref{mr:tab:radii} are at least \(0.05\). The computation is not carried out in a formally verified library, and that level of assurance is not claimed.
 
 \begin{table}[!htbp]\centering\small
 \caption{Constants of Theorem~\ref{mr:thm:radii}. \(\|\mathsf{M}\|\) is the Schur bound of Lemma~\ref{mr:lem:matrix}; the analytic tail of Lemma~\ref{mr:lem:tails} is below \(1.9\times 10^{-4}\) in every row. Entries other than \(r_n\sqrt{n}\) are upper bounds, rounded up. The last column is the radius of Theorem~\ref{nu:thm:main} from Table~\ref{nu:tab:radii} (not tabulated there for \(n = 6, 8\)).}\label{mr:tab:radii}
@@ -401,14 +401,14 @@ The certified quantities are sums and products of nonnegative double-precision n
 \toprule
 \(n\) & \(r_n\) & \(r_n\sqrt{n}\) & \(\Upsilon_0(n)\) & \(C_S(n)\) & \(\|\mathsf{M}\|\) & \(C_Q(n, r_n)\) & \(\chi_n(r_n)\) & \(r_{\mathrm{uniq}}(n)\) \\
 \midrule
-1 & 0.10 & 0.1000 & 2.168497 & 0.37440 & 3.76294 & 3.96659 & 0.94134 & \(2.98\times 10^{-6}\) \\
-2 & 0.045 & 0.0636 & 3.000001 & 0.89625 & 8.62638 & 8.91485 & 0.93657 & \(5.45\times 10^{-6}\) \\
-3 & 0.025 & 0.0433 & 4.051957 & 1.64823 & 13.53919 & 13.84232 & 0.90597 & \(6.69\times 10^{-6}\) \\
-4 & 0.016 & 0.0320 & 5.181261 & 2.58850 & 19.58996 & 19.91123 & 0.93262 & \(6.99\times 10^{-6}\) \\
-5 & 0.011 & 0.0246 & 6.448557 & 3.58718 & 25.14501 & 25.46022 & 0.92147 & \(6.69\times 10^{-6}\) \\
-6 & 0.008 & 0.0196 & 7.978359 & 4.60943 & 31.46699 & 31.78005 & 0.94821 & \\
-8 & 0.0044 & 0.0124 & 11.897012 & 6.69149 & 43.84799 & 44.12354 & 0.94046 & \\
-10 & 0.0026 & 0.0082 & 17.021551 & 8.79787 & 58.30858 & 58.54996 & 0.94254 & \(3.23\times 10^{-6}\) \\
+1 & 0.10 & 0.1000 & 2.168497 & 0.37440 & 3.76297 & 3.96662 & 0.94135 & \(2.98\times 10^{-6}\) \\
+2 & 0.045 & 0.0636 & 3.000001 & 0.89625 & 8.62648 & 8.91495 & 0.93658 & \(5.45\times 10^{-6}\) \\
+3 & 0.025 & 0.0433 & 4.051957 & 1.64823 & 13.53938 & 13.84252 & 0.90598 & \(6.69\times 10^{-6}\) \\
+4 & 0.016 & 0.0320 & 5.181261 & 2.58851 & 19.59056 & 19.91184 & 0.93265 & \(6.99\times 10^{-6}\) \\
+5 & 0.011 & 0.0246 & 6.448557 & 3.58719 & 25.14594 & 25.46117 & 0.92150 & \(6.69\times 10^{-6}\) \\
+6 & 0.008 & 0.0196 & 7.978359 & 4.60943 & 31.46836 & 31.78144 & 0.94825 & \\
+8 & 0.0044 & 0.0124 & 11.897012 & 6.69150 & 43.85058 & 44.12614 & 0.94051 & \\
+10 & 0.0026 & 0.0082 & 17.021551 & 8.79788 & 58.31267 & 58.55406 & 0.94259 & \(3.23\times 10^{-6}\) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -417,12 +417,12 @@ The certified quantities are sums and products of nonnegative double-precision n
 For each row, \eqref{mr:eq:H} holds, the computation returns the upper bounds of Table~\ref{mr:tab:radii} by Lemmas~\ref{mr:lem:shift}, \ref{mr:lem:major}, \ref{mr:lem:matrix} and~\ref{mr:lem:tails}, and \(\chi_n(r_n) < 1\). Theorem~\ref{mr:thm:criterion} applies.
 \end{proof}
 
-The grids are: cells of width \(0.01\) (for \(n \le 3\)) or \(0.0125\) in \(v\), \(w\) and \(z\) on \(|v|, |w| \le \sqrt{22(2n + 1)}\), cells of width at most \(0.025\) in \(y\), and cells of width \(0.25\) beyond, up to \(L\) between \(36\) and \(63\). The Hilbert-Schmidt norm of the same matrix \(\mathsf{M}\) is larger than its Schur bound by a factor between \(1.44\) (at \(n = 1\)) and \(3.33\) (at \(n = 10\)), which is the gain from Schur's test.
+The grids are: cells of width \(0.01\) (for \(n \le 3\)) or \(0.0125\) in \(v\), \(w\) and \(z\) on \(|v|, |w| \le \sqrt{22(2n + 1)}\), cells of width at most \(0.025\) in \(y\), and cells of width \(0.25\) beyond, up to \(L\) between \(36\) and \(63\). The Hilbert-Schmidt norm of the same matrix \(\mathsf{M}\) is larger than its Schur bound by a factor between \(1.44\) (at \(n = 1\)) and \(3.32\) (at \(n = 10\)), which is the gain from Schur's test.
 
 \subsection{Slack and limits of the estimate}
 
 \begin{remark}[size of the slack]\label{mr:rem:slack}
-For thirteen explicit perturbations of norm \(r_n\) (among them \(\tanh\), rational, Gaussian and oscillating profiles, and random sign patterns for \(g''\) that saturate the third constraint of \eqref{nu:eq:Ws}), plain quadrature gives \(\|N(g)\|_{L^2(\gamma)}/(r_n\|g\|_{L^2(\gamma)})\) between \(0\) and \(0.18\) for \(n = 1\), at most \(0.39\) for \(n = 2\), \(0.56\) for \(n = 3\), \(0.83\) for \(n = 5\) and \(1.39\) for \(n = 10\), against the certified \(C_S + C_Q\) of \(4.4\), \(9.9\), \(15.5\), \(29.1\) and \(67.4\). On the same examples the pointwise bound of Lemma~\ref{mr:lem:kernel}, integrated against \(|g|\), exceeds \(|\rho_g|\) by a factor of at least \(9\). These are observations on examples and not bounds. They indicate that the true radius is larger than the certified one, and they locate the loss: the kernel bound takes absolute values inside the \(w\)-integral, so the cancellation between \(g(w)\) and its posterior mean in the second cumulant of Bayes' rule is used only through the exact translation of Lemma~\ref{mr:lem:posterior}. The translation term itself, which carries the factor \(n^2/2\) in \eqref{mr:eq:B}, integrates to zero against a constant \(g\) but is bounded in absolute value.
+For thirteen explicit perturbations of norm \(r_n\) (among them \(\tanh(w-0.3)\), rational, Gaussian and oscillating profiles, and random sign patterns for \(g''\) that saturate the third constraint of \eqref{nu:eq:Ws}), plain quadrature gives \(\|N(g)\|_{L^2(\gamma)}/(r_n\|g\|_{L^2(\gamma)})\) between \(0\) and \(0.18\) for \(n = 1\), at most \(0.39\) for \(n = 2\), \(0.56\) for \(n = 3\), \(0.83\) for \(n = 5\) and \(1.39\) for \(n = 10\), against the certified \(C_S + C_Q\) of \(4.4\), \(9.9\), \(15.5\), \(29.1\) and \(67.4\). On the same examples the pointwise bound of Lemma~\ref{mr:lem:kernel}, integrated against \(|g|\), exceeds \(|\rho_g|\) by a factor of at least \(9\). These are observations on examples and not bounds. They indicate that the true radius is larger than the certified one, and they locate the loss: the kernel bound takes absolute values inside the \(w\)-integral, so the cancellation between \(g(w)\) and its posterior mean in the second cumulant of Bayes' rule is used only through the exact translation of Lemma~\ref{mr:lem:posterior}. The translation term itself, which carries the factor \(n^2/2\) in \eqref{mr:eq:B}, integrates to zero against a constant \(g\) but is bounded in absolute value.
 \end{remark}
 
 \begin{remark}[dependence on \(n\)]\label{mr:rem:n}

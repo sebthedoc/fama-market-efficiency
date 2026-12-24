@@ -1,0 +1,373 @@
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\Pp}{}\renewcommand{\Pp}{\mathbb P}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\cz}{}\renewcommand{\cz}{c_0}
+\providecommand{\cvx}{}\renewcommand{\cvx}{\mathring x}
+\providecommand{\cvF}{}\renewcommand{\cvF}{\mathcal F^Q}
+\section[The exact cube-root constant for centred profiles]{The exact cube-root constant for centred profiles}\label{cv:sec}
+
+A trader whose orders the market cannot forecast has to accept a pricing
+error, because removing it costs rent. This section finds the least
+total loss of such a trader to leading order in the rent, and the error that goes with it. With
+$u=(2k/(3V_0))^{1/3}$ and $V_*=uV_0$ as in Section~\ref{cu:sec},
+Theorem~\ref{cv:thm:value} gives
+\[
+ \mathfrak F_{\rm cen}=\cz\bigl(1-\tfrac32u+O(u^2)\bigr),
+\]
+and Theorem~\ref{cv:thm:error} says that the error of every nearly optimal centred
+profile is $(1+o(1))V_*$. Hypothesis (H$'$) of
+Section~\ref{cu:sec:eq} is not used. The idea is to measure the error
+against a reference price of constant impact. The noise of that error is
+constant whatever the trader does, so a classical barrier argument for
+Brownian motion applies, and the fluctuating impact of the true price
+never enters.
+
+Insider trading with quadratic costs or penalties has equilibria with
+incomplete revelation \citep{subrahmanyam1998,bargerdonnelly2021,cetin2025}, and
+proportional fees have been studied in one period. We are not aware of
+leading-order constants, or of approximate equilibria, for a proportional cost in continuous time.
+
+Throughout, $0<u<1$, the setting is that of Section~\ref{ef:sec:setting},
+and $V_H$, $m_H$, $r_H$, $\Pi_H=\cz(m_H-r_H)$ and $\Pi=\liminf_H\Pi_H$ are as in
+Section~\ref{cu:sec:eq}. The regime $2k<V_0$ assumed there is not used: $u<1$, that is $2k<3V_0$, is enough. Write
+\[
+ \ell_H=1-\frac{\Pi_H}\cz=(1-m_H)+r_H,\qquad
+ E_H=\frac{1+3u^3}{4aH}
+\]
+for the loss share and an end term. In the proofs $\Sigma=\sz=\cz=1$, as
+Proposition~\ref{ts:prop:scale} allows, and $\langle f\rangle$ is
+$\frac1H\int_0^H\E f_t\,dt$. Then $\vk^2=2k=3u^3V_0$, $E_H=(V_0+\vk^2)/(2H)$, and
+\begin{equation}\label{cv:eq:L}
+ L=\sqrt{3V_*}\quad\text{satisfies}\quad \vk=uL,\qquad aL^2=\tfrac32u,\qquad \tfrac23aL^3=\vk .
+\end{equation}
+
+\subsection{The error against a reference price}\label{cv:sec:ref}
+
+For any profile let $\hat x_t=\E[x_t\mid\cvF_t]$, $\cvx=x-\hat x$, and let
+$I$ be the innovation, $dI=dQ-\hat x\,dt=\cvx\,dt+dB$. It is an $\cvF$ Brownian
+motion. Let
+\[
+ dq=-aq\,dt+dI,\quad q_0=0,\qquad y=\mu-q,\qquad \hat y=\E[y\mid\cvF]=p-q .
+\]
+For a centred profile $\cvx=x$ and $I=Q$.
+
+\begin{lemma}[reference error]\label{cv:lem:ref}
+For every profile, with $Y_H=\langle y^2\rangle$:
+\begin{enumerate}
+\item[(i)] $dy=-(ay+\cvx)\,dt+dW-dB$, $y_0=\mu_0$;
+\item[(ii)] $\displaystyle1-m_H=aY_H+\frac{\E y_H^2-V_0}{2H}$;
+\item[(iii)] $Y_H=V_H+\langle\hat y^2\rangle$, so $V_H\le Y_H$;
+\item[(iv)] $\E[y_t\mid\cvF_s]=e^{-a(t-s)}\hat y_s$ for $s\le t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is the difference of the two equations. Since
+$\E\int_0^H\cvx^2dt<\infty$, $\E\sup_{t\le H}y_t^2<\infty$.
+
+(ii) It\^o's formula for $y^2$ gives
+$\E y_H^2-V_0=2H-2aHY_H-2H\langle\cvx y\rangle$. As $q$ is adapted to $\cvF$,
+$\E[\cvx q]=0$. Also
+$\E[\cvx\mu]=\E[x\mu]-\E[\hat xp]=\E[x\mu]-\E[xp]=\E[xe]$. So
+$\langle\cvx y\rangle=m_H$.
+
+(iii) $y=e+(p-q)$, where $\E[e\mid\cvF]=0$ and $p-q$ is adapted to $\cvF$.
+
+(iv) $\E[\mu_t\mid\cvF_s]=e^{-a(t-s)}p_s$, because the increments of $W$
+after $s$ are independent of $\cvF_s$ and $\mu_s$, and
+$\E[q_t\mid\cvF_s]=e^{-a(t-s)}q_s$, because $I$ is an $\cvF$ Brownian motion.
+\end{proof}
+
+\subsection{The least loss}\label{cv:sec:value}
+
+For $\Lambda>0$ let $W_\Lambda$ be the even function with $W_\Lambda(0)=0$ and
+\[
+ W_\Lambda''(y)=(\Lambda^2-y^2)_+ ,\qquad
+ W_\Lambda'(y)=\Lambda^2y-\tfrac13y^3\ (|y|\le\Lambda),\qquad
+ W_\Lambda'(y)=\tfrac23\Lambda^3\operatorname{sign}y\ (|y|\ge\Lambda).
+\]
+It is twice continuously differentiable, $0\le W_\Lambda(y)\le\frac23\Lambda^3|y|$, and
+$|W_\Lambda'|\le\frac23\Lambda^3$.
+
+\begin{theorem}[least loss of a centred profile]\label{cv:thm:value}
+Every centred profile satisfies, at every horizon $H>0$,
+\begin{equation}\label{cv:eq:value}
+ \frac{\Pi_H}\cz\ \le\ 1-\frac32u+\frac32u^2+\frac{1+3u^3}{4aH}.
+\end{equation}
+Consequently, for $0<u<1$,
+\[
+ 1-\tfrac32u-\tfrac{11}{10}u^2\ \le\ \frac{\mathfrak F_{\rm cen}}\cz\ \le\
+ 1-\tfrac32u+\tfrac32u^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $L$ be as in \eqref{cv:eq:L} and $G=aW_L$. Then $|G'|\le\frac23aL^3=\vk$ and
+$0\le G(y)\le\vk|y|$. We claim that for all $y$
+\begin{equation}\label{cv:eq:point}
+ G''(y)-ayG'(y)+ay^2\ \ge\ aL^2-a\vk L=\tfrac32u(1-u).
+\end{equation}
+For $|y|\le L$ the first and third terms add up to $aL^2$, and $yG'\le\vk L$. For $|y|>L$
+the left side is $a(y^2-\vk|y|)$, which increases in $|y|$ because
+$\vk=uL<2L$. It\^o's formula for $G(y)$ and
+Lemma~\ref{cv:lem:ref}(i) give
+\[
+ \langle G''-ayG'\rangle=\langle xG'(y)\rangle+\frac{\E G(y_H)-\E G(y_0)}H .
+\]
+Add $aY_H$ and use Lemma~\ref{cv:lem:ref}(ii):
+\begin{equation}\label{cv:eq:balance}
+ \langle G''-ayG'+ay^2\rangle
+ =1-m_H+\langle xG'(y)\rangle
+ +\frac{V_0-\E y_H^2+2\,\E G(y_H)-2\,\E G(y_0)}{2H}.
+\end{equation}
+Here $\langle xG'\rangle\le\vk\langle|x|\rangle=r_H$, and
+$2G(y)-y^2\le2\vk|y|-y^2\le\vk^2$. So the right side is at most
+$\ell_H+E_H$, and \eqref{cv:eq:point} gives
+$\ell_H\ge\frac32u(1-u)-E_H$. This is \eqref{cv:eq:value}. Let $H\to\infty$ for the
+upper bound on $\mathfrak F_{\rm cen}$. The lower bound is
+Theorem~\ref{cu:thm:main}(b).
+\end{proof}
+
+The barrier problem behind \eqref{cv:eq:point}, to hold a Brownian motion near zero
+with a cost proportional to the total push, is classical
+\citep{benessheppwitsenhausen1980,karatzas1983}. What is used here is that the reference
+error is such a process for every centred profile, with no condition on how the orders
+depend on the past.
+
+\subsection{The error of nearly optimal profiles: upper side}\label{cv:sec:upper}
+
+\begin{proposition}[loss at a given reference error]\label{cv:prop:z}
+For every centred profile and every $H>0$, with $z=Y_H/V_*$,
+\[
+ \frac{\ell_H+E_H}u\ \ge\ \frac32+\frac{(\sqrt z-1)^2(\sqrt z+2)}{2\sqrt z}
+ -\frac{\sqrt3}2\,u\sqrt z .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\Lambda^2=3Y_H$ and $\theta=\frac23\Lambda^3$. Since
+$W_\Lambda''+y^2\ge\Lambda^2$, It\^o's formula for $W_\Lambda(y)$ gives
+\[
+ \Lambda^2\le Y_H+a\langle yW_\Lambda'\rangle+\langle xW_\Lambda'\rangle
+ +\frac{\E W_\Lambda(y_H)}H
+ \le Y_H+\theta\Bigl(a\sqrt{Y_H}+\langle|x|\rangle+\frac{\E|y_H|}H\Bigr).
+\]
+As $(\Lambda^2-Y_H)/\theta=(3Y_H)^{-1/2}$,
+$r_H\ge\vk(3Y_H)^{-1/2}-a\vk\sqrt{Y_H}-\vk\E|y_H|/H$. Add
+Lemma~\ref{cv:lem:ref}(ii) and use $\vk|y|-\frac12y^2\le\frac12\vk^2$:
+\begin{equation}\label{cv:eq:front}
+ \ell_H+E_H\ \ge\ aY_H+\frac{\vk}{\sqrt{3Y_H}}-a\vk\sqrt{Y_H}.
+\end{equation}
+By \eqref{cv:eq:L} the three terms are $\frac12uz$, $uz^{-1/2}$ and
+$\frac{\sqrt3}2u^2\sqrt z$. With $t=\sqrt z$,
+$\frac12t^2+t^{-1}-\frac32=(t-1)^2(t+2)/(2t)$.
+\end{proof}
+
+\begin{definition}[class of profiles]\label{cv:def:class}
+For $\epsilon\ge0$ let $\mathcal C_\epsilon$ be the set of centred profiles with
+$\Pi\ge\mathfrak F_{\rm cen}-\epsilon$, where $\Pi$ is the lower limit of the
+averages $\Pi_H$. No stationarity is required.
+\end{definition}
+
+For every $\epsilon>0$ the class $\mathcal C_\epsilon$ is not empty, by the
+definition of a supremum. It contains every centred
+$\epsilon$-equilibrium, that is, every $\epsilon$-equilibrium with
+$\E[x_t\mid\cvF_t]=0$, by Theorem~\ref{sr:thm}. The class
+$\mathcal C_0$ contains every centred equilibrium. For small $u$
+Theorem~\ref{dx:thm:main} gives a centred $\epsilon$-equilibrium with
+$\epsilon$ of order $\cz u^{3/2}\log\frac1u$, which is $o(u\cz)$. Whether a centred
+equilibrium exists, or for a fixed $u$ a centred $\epsilon$-equilibrium for every
+$\epsilon>0$, is open. By Theorem~\ref{ef:thm:centred}(iv) a centred equilibrium
+exists only if the supremum $\mathfrak F_{\rm cen}$ is attained. Other members of
+$\mathcal C_\epsilon$ are only known to be nearly optimal among centred profiles; a
+deviation that is not centred may earn more against their prices.
+
+\begin{theorem}[error of nearly optimal centred profiles]\label{cv:thm:error}
+Let $\epsilon\ge0$ and $\Delta=\frac{13}5u+\epsilon/(u\cz)$. For every profile in
+$\mathcal C_\epsilon$:
+\begin{enumerate}
+\item[(a)] $\displaystyle\limsup_{H\to\infty}V_H\le
+ \bigl(1+2u+2\sqrt\Delta\bigr)^2V_*$ ;
+\item[(b)] if $u\le\frac14$ and $\Delta<\frac18$,
+ $\displaystyle\liminf_{H\to\infty}V_H\ge
+ \bigl(1-4u-4\sqrt\Delta-30\sqrt u-54\Delta^{1/3}\bigr)V_*$.
+\end{enumerate}
+In particular, as $k/V_0\to0$ with $\epsilon=o(u\cz)$, uniformly over
+$\mathcal C_\epsilon$,
+\[
+ \liminf_{H\to\infty}V_H,\ \limsup_{H\to\infty}V_H=(1+o(1))\Bigl(\frac{2kV_0^2}3\Bigr)^{1/3},
+ \qquad 1-\frac\Pi\cz=(1+o(1))\,\frac32\Bigl(\frac{2k}{3V_0}\Bigr)^{1/3}.
+\]
+This holds for every centred equilibrium and every centred
+$\epsilon$-equilibrium.
+\end{theorem}
+
+\emph{In plain words.} No hidden strategy loses less than about the share $\frac32u$ (Theorem~\ref{cv:thm:value}). Measured against the reference price, the error has a noise that the trader cannot change. Keeping it in a narrow range needs a definite volume of orders, and each unit costs the charge. A wide range
+costs revenue. The balance has one best point, so a hidden strategy that comes close to the least loss also has nearly the error $V_*$. The market could still know part of the error against the reference price. This part is small, because that error forgets its past faster than the market's forecast can fade. The theorem says nothing about strategies whose orders the market can forecast.
+
+Part (b) is a purely asymptotic statement. Its constants are not optimised, and
+with $\epsilon=0$ the bound is positive only for $u<2.1\times10^{-6}$, that is
+for $k/V_0<1.4\times10^{-17}$. The bounds on the two limits are uniform over
+$\mathcal C_\epsilon$, but the horizon from which $V_H$ is close to its limits
+depends on the profile.
+
+\begin{proof}[Proof of (a) and of the last display]
+By Theorem~\ref{cu:thm:main}(b),
+$\liminf\Pi_H\ge1-\frac32u-\frac{11}{10}u^2-\epsilon$. Put
+\begin{equation}\label{cv:eq:Delta}
+ \Delta_H=\frac{\ell_H+E_H-\frac32u(1-u)}u .
+\end{equation}
+It is not negative by Theorem~\ref{cv:thm:value}, and
+$\limsup_H\Delta_H\le\frac{11}{10}u+\frac32u+\epsilon/u=\Delta$.
+With $t=\sqrt z$ and $(t+2)/t\ge1$, Proposition~\ref{cv:prop:z} gives
+\[
+ \tfrac12(t-1)^2\le\Delta_H-\tfrac32u+\tfrac{\sqrt3}2ut
+ \le\Delta_H+\tfrac{\sqrt3}2u|t-1| .
+\]
+Hence $|t-1|\le\sqrt3\,u+\sqrt{2\Delta_H}$. Let $H\to\infty$ and use $V_H\le Y_H=t^2V_*$.
+The statement on $\Pi$ is Theorem~\ref{cv:thm:value} with the definition of
+$\mathcal C_\epsilon$. The statement on $V_H$ follows from (a) and (b).
+\end{proof}
+
+\subsection{The lower side: the reference error is forgotten}\label{cv:sec:lower}
+
+It remains to bound $\langle\hat y^2\rangle$, the part of the reference error that the
+market knows. By Lemma~\ref{cv:lem:ref}(iv) the forecast of $y$ is nearly constant over times
+that are short compared with $1/a$. A nearly optimal trader, on the other hand, holds $y$ close to
+a Brownian motion reflected at $\pm L$, which forgets its past in a time of order
+$L^2/\Sigma$. Since $aL^2/\Sigma=\frac32u$, both can be true only if $\hat y$ is small.
+
+\begin{lemma}[what a small excess loss controls]\label{cv:lem:slack}
+Let $\varrho=(|y|-L)_+$ and $\sigma=|y|/L$. For a centred profile, with $\Delta_H$ from
+\eqref{cv:eq:Delta},
+\[
+ \langle\varrho^2\rangle\le\tfrac23\Delta_HL^2,\qquad
+ \langle|x|(1-\sigma)_+^2\rangle\le\frac{\Delta_H}L,\qquad
+ \langle|x|\rangle\le\frac{\frac32+\Delta_H}L .
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{cv:eq:balance} and the bound on its end terms,
+\[
+ \bigl\langle G''-ayG'+ay^2-\tfrac32u(1-u)\bigr\rangle
+ +\bigl\langle\vk|x|-xG'(y)\bigr\rangle\ \le\ u\Delta_H ,
+\]
+and both terms are nonnegative. For $|y|>L$ the first integrand is
+$a(|y|-L)(|y|+L-\vk)\ge a\varrho^2$, as $\vk\le2L$. So
+$\langle\varrho^2\rangle\le u\Delta_H/a=\frac23\Delta_HL^2$. For $|y|\le L$,
+$\vk-|G'(y)|=\frac12\vk(1-\sigma)^2(2+\sigma)\ge\vk(1-\sigma)^2$, and $\vk=uL$. Finally
+$1-m_H\ge-V_0/(2H)\ge-E_H$ gives
+$\vk\langle|x|\rangle\le\ell_H+E_H\le u(\frac32+\Delta_H)$.
+\end{proof}
+
+\begin{proposition}[forgetting]\label{cv:prop:forget}
+Let $u\le\frac14$, $0<\Delta'\le\frac18$, $\Delta_H\le\Delta'$ and $T=L^2/(\Sigma\sqrt u)=\frac{3\sqrt u}{2a}<H$. For a centred
+profile
+\[
+ \langle\hat y^2\rangle\ \le\ \Bigl(10\sqrt u+18\,\Delta'^{1/3}+\frac{2T}H\Bigr)L^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Put $\beta=\Delta'^{1/3}\le\frac12$, $\Lambda=(1+\beta)L$ and $\psi=\frac12W_\Lambda'$. Then
+$|\psi|\le\frac13\Lambda^3$, $\psi'=\frac12(\Lambda^2-y^2)_+$, and
+$\psi''=-y1_{\{|y|<\Lambda\}}$ except at $\pm\Lambda$, where $\psi''$ jumps; It\^o's
+formula holds for such functions. Let $\chi(r)=r(1+r^2/L^2)^{-1/2}$, so
+$|\chi|\le L$ and $r\chi(r)\ge0$.
+
+\emph{Step 1.} Fix $s\le H-T$ and put $\chi_s=\chi(\hat y_s)$, which is $\cvF_s$-measurable.
+Apply It\^o's formula to $\psi(y)$ on $[s,s+T]$ and multiply by $\chi_s$:
+\[
+ \int_s^{s+T}\!\E[\chi_sy_r]\,dr=-\E\bigl[\chi_s(\psi(y_{s+T})-\psi(y_s))\bigr]
+ +\int_s^{s+T}\!\E\bigl[\chi_s\bigl(y_r1_{\{|y_r|\ge\Lambda\}}-(ay_r+x_r)\psi'(y_r)\bigr)\bigr]dr .
+\]
+By Lemma~\ref{cv:lem:ref}(iv) the left side is
+$\frac{1-e^{-aT}}a\,\E[\chi(\hat y_s)\hat y_s]$. Integrate over $s\in[0,H-T]$ and divide by
+$TH$. Each time $r$ is counted for a length of $s$ of at most $T$. With
+$A=\frac1H\int_0^{H-T}\E[\chi(\hat y_s)\hat y_s]\,ds$,
+\begin{equation}\label{cv:eq:A}
+ \frac{1-e^{-aT}}{aT}\,A\le\frac{2L\Lambda^3}{3T}
+ +L\bigl\langle|y|1_{\{|y|\ge\Lambda\}}\bigr\rangle+aL\langle|y|\psi'\rangle+L\langle|x|\psi'\rangle .
+\end{equation}
+
+\emph{Step 2.} We bound the four terms by multiples of $L^2$. Since $\Lambda^3\le\frac{27}8L^3$, the first is at most
+$\frac94L^4/T=\frac94\sqrt u\,L^2$. On $\{|y|\ge\Lambda\}$ we have $\varrho\ge\beta L$, so
+$|y|=L+\varrho\le\varrho^2(\beta^{-2}+\beta^{-1})/L\le\frac32\varrho^2/(\beta^2L)$, and by
+Lemma~\ref{cv:lem:slack} the second is at most $\Delta'\beta^{-2}L^2=\beta L^2$. The
+maximum of $|y|\psi'$ is $\Lambda^3/(3\sqrt3)\le\frac23L^3$, so the third is at most
+$\frac23aL^4=uL^2$. For the fourth,
+\[
+ \psi'\le L^2\bigl(\tfrac54\beta+(1-\sigma)_+\bigr)
+ \le L^2\Bigl(\tfrac74\beta+\frac{(1-\sigma)_+^2}{2\beta}\Bigr),
+\]
+and Lemma~\ref{cv:lem:slack} with $\langle|x|\rangle\le2/L$ gives at most
+$(\frac72\beta+\Delta'/(2\beta))L^2\le\frac{15}4\beta L^2$, as $\Delta'/\beta=\beta^2\le\frac12\beta$. The
+sum is at most $(\frac94\sqrt u+u+\frac{19}4\beta)L^2\le(\frac{11}4\sqrt u+\frac{19}4\beta)L^2$.
+The factor of $A$ is at least $1-\frac12aT=1-\frac34\sqrt u\ge\frac58$. Hence
+$A\le(\frac{22}5\sqrt u+\frac{38}5\beta)L^2$.
+
+\emph{Step 3.} Since $|y|\le L+\varrho$, $|\hat y|\le L+\hat\varrho$ with
+$\hat\varrho=\E[\varrho\mid\cvF]$. If $|\hat y|\le2L$, then
+$\hat y^2\le\sqrt5\,\chi(\hat y)\hat y$. If $|\hat y|>2L$, then
+$\hat\varrho>\frac12|\hat y|$ and $\hat y^2\le4\hat\varrho^2$. Use this for
+$s\le H-T$, and $\hat y^2\le2L^2+2\hat\varrho^2$ for $s>H-T$. By Jensen's
+inequality,
+\[
+ \langle\hat y^2\rangle\le\sqrt5A+4\langle\varrho^2\rangle+\frac{2T}HL^2,
+ \qquad 4\langle\varrho^2\rangle\le\tfrac83\Delta'L^2\le\tfrac23\beta L^2 .
+\]
+Finally $\frac{22}5\sqrt5<10$ and $\frac{38}5\sqrt5+\frac23<18$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cv:thm:error}(b)]
+Let $\Delta<\Delta'<\frac18$. For large $H$, $\Delta_H\le\Delta'$. By
+Lemma~\ref{cv:lem:ref}(iii) and Proposition~\ref{cv:prop:forget},
+$V_H\ge Y_H-(30\sqrt u+54\Delta'^{1/3}+6T/H)V_*$, because $L^2=3V_*$. The proof of (a)
+gives $Y_H/V_*\ge1-2|t-1|\ge1-2\sqrt3\,u-2\sqrt{2\Delta'}$. Let $H\to\infty$ and then
+$\Delta'\to\Delta$.
+\end{proof}
+
+\subsection{What follows without centring}\label{cv:sec:general}
+
+\begin{proposition}[all equilibria]\label{cv:prop:general}
+\begin{enumerate}
+\item[(i)] For every profile, centred or not, and $H>0$,
+\[
+ \frac{\Pi_H}\cz\le1-\frac32u_1+\frac32u_1^2+E_H,\qquad u_1=4^{-1/3}u .
+\]
+\item[(ii)] As $u\to0$ with $\epsilon=o(u\cz)$, every equilibrium and every
+$\epsilon$-equilibrium of the long-run game has
+\[
+ \limsup_{H\to\infty}V_H\le(z_++o(1))\Bigl(\frac{2kV_0^2}3\Bigr)^{1/3},\qquad
+ z_+=4\cos^2(2\pi/9)<2.348 .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{cv:lem:ref} holds for every profile with $\cvx$, and
+$\E|\cvx|\le\E|x|+\E|\hat x|\le2\E|x|$. So $r_H\ge\frac12\vk\langle|\cvx|\rangle$. The
+proof of Theorem~\ref{cv:thm:value} with $\cvx$ for $x$ and
+$\frac12\vk$ for $\vk$, that is, with $k/4$ for $k$, gives (i); the end term only becomes smaller. The proof
+of Proposition~\ref{cv:prop:z}, with the same choice $\Lambda^2=3Y_H$, with
+$\cvx$ for $x$ and with only the charge halved, gives
+\[
+ \frac{\ell_H+E_H}u\ge\frac z2+\frac1{2\sqrt z}-\frac{\sqrt3}4u\sqrt z .
+\]
+For the equilibria in (ii), Theorem~\ref{cu:thm:eq} gives $\limsup\ell_H\le\frac32u+o(u)$. So $z$ stays bounded and
+$z+z^{-1/2}\le3+o(1)$ for large $H$. With $t=\sqrt z$ this reads $t^3-3t+1\le o(1)$, whose
+largest root in the limit is $2\cos(2\pi/9)$. Use $V_H\le Y_H=zV_*$.
+\end{proof}
+
+This lowers the constant $3$ of Theorem~\ref{cu:thm:eq} to $2.348$, or from
+$2.62$ to $2.052$ in the unit $(kV_0^2)^{1/3}$. The loss against the centred
+case is the factor $2$ in $\E|\cvx|\le2\E|x|$. For equilibria that are not
+centred the constant $1$ is open. A lower bound on their error, of the same
+order, is in Theorem~\ref{ck:thm:eq}. Theorem~\ref{cv:thm:error} concerns nearly optimal
+centred profiles. For every centred profile whose surplus tends to $\cz$,
+Theorem~\ref{ck:thm:H} proves Hypothesis (H$'$).
+
+\par\endgroup

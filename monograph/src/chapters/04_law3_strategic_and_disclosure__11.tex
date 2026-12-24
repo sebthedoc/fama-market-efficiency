@@ -1,0 +1,166 @@
+\section{Theorems DR3 and DR4: independent entry removes the jump}\label{sec:dr34}
+
+In this section \(N\ge2\) symmetric buyers have a common cost \(k\) in
+the window \(\pi_2<k<\pi_1\). Entry decisions are independent private
+randomizations \(\rho_j\in[0,1]\), counts become public before
+trading, and the loss is \(D=s\,\mathbb E f_n\) with \(n\) the random
+number of entrants.
+
+\paragraph{Theorem DR3 (two buyers).}
+\begin{enumerate}
+\item[(a)] There are exactly three Nash equilibria: the asymmetric
+ pure profiles \((1,0)\) and \((0,1)\), and the symmetric mixed
+ profile \((p,p)\) with
+ \[
+  p=\frac{\pi_1-k}{\pi_1-\pi_2}\in(0,1).
+ \]
+\item[(b)] In the mixed equilibrium
+ \(D/s=\psi(p):=(1-p)^2+2p(1-p)f_1+p^2f_2\), and
+ \(\psi\le(1-p)(1-p+2f_1)+f_2\) with
+ \(1-p=(k-\pi_2)/(\pi_1-\pi_2)\le k/(\pi_1-\pi_2)\).
+\item[(c)] As \(k\to0\) and \(\Delta\to0\) with \(\Delta=O(k^2)\)
+ small enough that \(\pi_2<k\), the mixed equilibrium has
+ \(D/s\to0\), whereas the pure one-entrant profile has
+ \(D/s=f_1\to\tfrac13\).
+\item[(d)] \(p(s)\) is increasing in \(s\) with
+ \(p'(s)=k/[2s(\pi_1-\pi_2)]\), \(p\to0\) at \(s_1^+\) and \(p\to1\)
+ at \(s_2^-\); the mixed branch of \(D\) is continuous at both ends.
+ With \(w:=k/(\pi_1-\pi_2)\),
+ \(D'(s)=\psi(p)+\tfrac12w\,\psi'(p)\) and
+ \[
+  D'(s_2^-)=\frac{f_2\pi_1-f_1\pi_2}{\pi_1-\pi_2}<0\quad\text{for all small }\Delta .
+ \]
+ A better report still raises the loss locally, but the size of the
+ increase vanishes by (e).
+\item[(e)] With \(\Delta=\bar\Delta(k)=(2k/(C_2\sigma))^2/S\), the
+ window covers all \(s\in(s_1,S]\) and
+ \(\sup_{s\le S}D_{\mathrm{mix}}(s)/S\to0\) as \(k\to0\).
+\end{enumerate}
+
+\begin{proof}
+(a) The count of equilibria is the case \(N=2\) of Theorem T(E),
+item 2; the direct argument gives \(p\) in closed form. If the other
+buyer enters with probability \(\rho\), entering
+yields \(u(\rho)=\rho\pi_2+(1-\rho)\pi_1-k\), strictly decreasing from
+\(u(0)>0\) to \(u(1)<0\) with \(u(p)=0\). The best response is \(1\) if
+\(\rho<p\), \(0\) if \(\rho>p\), and arbitrary if \(\rho=p\). If
+\(\rho_2<p\), then \(\rho_1=1>p\), whose best response is
+\(\rho_2=0\); symmetrically for \(\rho_1<p\). If \(\rho_2=p\), buyer 2
+is indifferent only if \(\rho_1=p\).
+
+(b) \(n\sim\mathrm{Bin}(2,p)\) gives \(\psi\), and \(p^2\le1\),
+\(2p(1-p)\le2(1-p)\) give the bound.
+
+(c) \(1-p\le k/(\pi_1-\pi_2)\to0\) because
+\(\pi_1-\pi_2\to G_{\max}>0\), and \(f_2\to0\).
+
+(d) With \(\pi_i=b_i\sqrt s\), \(\pi_i'=\pi_i/(2s)\), the numerator of
+\(p'\) is
+\(\pi_1'(\pi_1-\pi_2)-(\pi_1-k)(\pi_1'-\pi_2')=k(\pi_1-\pi_2)/(2s)\),
+the terms in \(\pi_1\pi_2\) cancelling. Then
+\(D'=\psi+s\,\psi'(p)p'\) with
+\(\psi'(p)=-2(1-p)+2(1-2p)f_1+2pf_2\). At \(s_2^-\): \(p=1\),
+\(k=\pi_2\), \(\psi=f_2\), \(\psi'=-2f_1+2f_2\), so
+\(D'(s_2^-)=f_2+w(f_2-f_1)\) with \(w=\pi_2/(\pi_1-\pi_2)\). As
+\(\Delta\to0\),
+\(f_2\pi_1/(f_1\pi_2)\sim[\nu\Delta\,G_{\max}/(1-\bar r)]/[B\sqrt{s\Delta}/3]=O(\sqrt\Delta)\),
+so the sign is negative. Continuity: \(p\to0\) at \(s_1\) gives
+\(D=s_1\), the no-entry value, and \(p\to1\) at \(s_2\) gives
+\(D=s_2f_2\).
+
+(e) For \(s\le S\), \(\pi_2\le B\sqrt{s\bar\Delta}\le k\), so every
+\(s\in(s_1,S)\) is in the window. Given \(\eta\in(0,1)\): for
+\(s\le\eta S\), \(D\le s\le\eta S\); for \(s\in[\eta S,S]\),
+\(1-p\le k/(b_1\sqrt{\eta S}-B\sqrt{S\bar\Delta})\to0\) and
+\(D/S\le(1-p)(1-p+2f_1)+f_2\to0\). Hence
+\(\limsup_k\sup_sD/S\le\eta\) for every \(\eta\).
+\end{proof}
+
+\paragraph{Theorem DR4 (any number of mixers; finite pools and their limits).}
+Let \(\pi_2<k<\pi_1\) and let entry be by independent randomization
+in a finite pool \(N\ge2\).
+\begin{enumerate}
+\item[(a)] \emph{Classification.} In any equilibrium either (i)
+ exactly one buyer enters with probability \(1\) and the others stay
+ out, or (ii) there is a set of \(m\in\{2,\dots,N\}\) mixers with
+ \(\rho_j\in(0,1)\), no certain entrant, all other buyers inactive,
+ and all mixers use the same \(p_m\), the unique root of
+ \(\mathbb E\,\pi_{1+\mathrm{Bin}(m-1,p)}=k\). Conversely, for each
+ \(m\in\{2,\dots,N\}\) and each choice of \(m\) mixers this is an
+ equilibrium.
+\item[(b)] \emph{Sandwich.} With \(x_m=(1-p_m)^{m-1}\),
+ \(\dfrac{k-\pi_2}{\pi_1-\pi_2}\le x_m\le\dfrac k{\pi_1}\).
+\item[(c)] \emph{Uniform bound.} If \(\kappa:=k/\pi_1\le e^{-1}\),
+ then
+ \[
+  \frac Ds=\mathbb E f_n\le\kappa+2\kappa\ln(1/\kappa)\,f_1+f_2
+ \]
+ for every \(m\in\{2,\dots,N\}\) and every finite \(N\ge2\).
+\item[(d)] Hence \(D/s\to0\) as \(k\to0\), \(\Delta\to0\) inside the
+ window, uniformly in \(m\in\{2,\dots,N\}\), along any sequence of
+ finite pools \(N\to\infty\), and in the Poisson limit of finite
+ equilibria with \(m\,p_m\to\lambda\).
+\end{enumerate}
+
+In words, for Theorems DR3 and DR4 together: if potential buyers toss
+independent coins, the jump of the loss disappears in the mixed
+equilibrium. A large error is left only when nobody or exactly one buyer
+enters. When the cost is small compared with the profit of a sole
+insider, buyers enter so often that both events are rare. For a small
+cost and frequent auctions the expected loss is therefore small, for two
+buyers and for every finite pool. The equilibria in which one named buyer
+enters for certain keep the loss of about one third. The theorems say
+nothing about coins that are correlated or about infinitely many buyers.
+
+\begin{proof}
+(a) This is item 2 of Theorem T(E), with remaining variance \(s\) in
+place of \(\Sigma_0\): in the window a certain entrant excludes every
+other buyer, since their entry pays at most \(\pi_2<k\), and without
+a certain entrant the mixers number \(m\ge2\) and share the unique
+root \(p_m\).
+
+(b) This is the sandwich of the fixed-\(z\) limit theorem of
+Section~\ref{sec:mixed-limits}, whose proof uses only
+\(0<\pi_{1+j}\le\pi_2\) for \(j\ge1\).
+
+(c) With \(n\sim\mathrm{Bin}(m,p)\), \(p=p_m\):
+\(\mathbb E f_n\le\mathbb P(n=0)+\mathbb P(n=1)f_1+f_2\). Now
+\(\mathbb P(n=0)=(1-p)^m\le x\le\kappa\) and
+\(\mathbb P(n=1)=m\,p\,x\). Put
+\(y=\ln(1/x)=(m-1)\ln\tfrac1{1-p}\ge(m-1)p\), so
+\((m-1)p\,x\le y\,e^{-y}\). The function \(y\,e^{-y}\) is decreasing
+for \(y\ge1\), and \(y\ge\ln(1/\kappa)\ge1\), so
+\((m-1)p\,x\le\kappa\ln(1/\kappa)\). Also \(p\,x\le\kappa\). Hence
+\(\mathbb P(n=1)\le\kappa(1+\ln(1/\kappa))\le2\kappa\ln(1/\kappa)\).
+
+(d) \(\kappa\to0\) because \(\pi_1\to G_{\max}\); \(f_2\to0\);
+\(f_1\le1\). The bound (c) depends on neither \(m\) nor \(N\).
+\end{proof}
+
+\paragraph{Remark (scope of DR4 for an infinite pool).}
+Theorem DR4 is a statement about finite pools and about limits of
+finite games. In an infinite game, countably many buyers who all use
+the same positive mixing probability generate infinitely many entrants
+almost surely, by the Borel--Cantelli lemma. For an infinite pool one
+must therefore either pass to the limit of finite games, to which the
+uniform bound (c) and its consequence (d) apply, or specify payoffs
+for an infinite count and prove that the active set is finite. Neither
+theorem covers correlated equilibria or public recommendations, nor
+costs with \(k\ge\pi_1\) or \(k\le\pi_2\), for which the count is
+given by Lemma DR0\('\) and Theorem T(E).
+
+\paragraph{Corollary (the entry protocol decides).}
+With the same technology, the same fact, the same clock and public
+entry counts: under coordinated pure entry or observed sequential
+purchase the limiting loss is \(\tfrac13\) of the remaining variance
+and the reversal of Theorem DR1 occurs; under the symmetric mixed
+equilibrium of independent entry the loss tends to \(0\) as \(k\to0\) along
+\(\Delta=O(k^2)\) and the reversal vanishes in that limit; the asymmetric pure-monopoly equilibria of the same
+window (DR3(a), DR4(a)(i)) keep the loss at \(\tfrac13\). The result
+depends on the entry institution (a priority queue, a registry, a sale
+of exclusive rights, a cost shock correlated across buyers) and on
+equilibrium selection. That coordinated and independent entry differ
+is a standard fact about entry games, and \citet[footnote~15]{fosterviswanathan1993} note that a simultaneous model with entry
+probabilities responds continuously to its parameters; the content
+here is the size of the difference in the stated joint limit.
+

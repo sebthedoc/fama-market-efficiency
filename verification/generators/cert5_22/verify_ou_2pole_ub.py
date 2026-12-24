@@ -30,6 +30,10 @@ import math
 import time
 import mpmath as mp
 
+# The checks below are assert statements: refuse to run when Python strips them (python -O).
+if not __debug__:
+    raise SystemExit("this program checks by assert; run it without -O")
+
 # High working precision for point approximations; strict outward rounding at dps = 80
 mp.mp.dps = 120
 mp.iv.dps = 80
@@ -102,6 +106,27 @@ def J_mp(u, T):
     return SIG_MP * mp.sqrt(au) - (SIG_SQ_MP * au) / (2 * T * u) - K_MP * T
 
 
+def certify_w5_roots(v0, T, w):
+    """Interval proof that the roots lie in the boxes iv_wrap(.) used below.
+
+    Both functions are strictly monotone on the brackets (J(., T_max) - f increasing on
+    [0.15, 0.17], J' decreasing), so a sign change encloses the root.
+    """
+    iv = mp.iv
+    a, k, f = iv.mpf(A_STR), iv.mpf(K_STR), iv.mpf(F_STR)
+    lu = lambda u: iv.sqrt(1 - 2 * a * u)
+    fee = lambda u: lu(u) * (1 - iv.sqrt(2 * k / u)) - f
+    e = mp.mpf("1e-78")
+    assert iv_hi(fee(iv.mpf(v0 - e))) < 0 < iv_lo(fee(iv.mpf(v0 + e))), "v0 not enclosed"
+    box = iv.mpf([v0 - e, v0 + e])
+    T_box = lu(box) / iv.sqrt(2 * k * box)
+    T_iv = iv_wrap(T)
+    assert iv_lo(T_iv) < iv_lo(T_box) and iv_hi(T_box) < iv_hi(T_iv), "T not enclosed"
+    dJ = lambda u: -a / lu(u) + 1 / (2 * T_box * u * u)
+    ew = mp.mpf("1e-75")
+    assert iv_lo(dJ(iv.mpf(w - ew))) > 0 > iv_hi(dJ(iv.mpf(w + ew))), "w not enclosed"
+
+
 def solve_w5_mp():
     def fee_res(v):
         au = A_mp(v)
@@ -117,6 +142,7 @@ def solve_w5_mp():
         return (SIG_MP * dA) / (2 * mp.sqrt(au)) - (SIG_SQ_MP / (2 * T)) * (dA * u - au) / (u ** 2)
 
     w = mp.findroot(J_prime, (mp.mpf("0.42"), mp.mpf("0.45")), solver="anderson")
+    certify_w5_roots(v0, T, w)
     return v0, T, w
 
 

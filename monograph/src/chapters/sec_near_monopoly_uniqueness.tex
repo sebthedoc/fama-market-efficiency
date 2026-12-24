@@ -1,0 +1,264 @@
+% ===== module gu: global uniqueness near one insider =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\Var}{}\renewcommand{\Var}{\operatorname{Var}}
+\providecommand{\Cov}{}\renewcommand{\Cov}{\operatorname{Cov}}
+
+\section{Global uniqueness with large cross-holdings}\label{gu:sec:main}
+
+For one insider the linear equilibrium of the one-period Gaussian model is the only one \citep{monteirotourky2026}. For \(n \ge 2\) independent insiders, uniqueness among continuous symmetric equilibria is open (Remark~\ref{mt:rem:gap}). This section treats a family of games that joins the two cases: \(N \ge 2\) insiders who hold shares in one another. The one-insider result survives on an interval: if each insider puts a weight close enough to one on the profits of the others, the linear equilibrium is the only continuous symmetric equilibrium, with no restriction on size, slope or growth (Theorem~\ref{gu:thm:near}). The interval is not computed, and the case without cross-holdings is not reached. Remark~\ref{gu:rem:gap} states the inequality that is missing at \(n = 2\).
+
+\subsection{The game and its first-order condition}
+
+Units are normalized as in Section~\ref{mt:sec:mt}: \(v\) and \(u\) are independent standard normal variables, \(\gamma\) is the law of \(v\) and \(\varphi\) its density. There are \(N \ge 1\) insiders who all know \(v\). Insider \(i\) maximizes the expectation of his own trading profit plus \(c \in [0, 1]\) times the sum of the trading profits of the others. If the others use \(X\), an order \(x\) gives
+\begin{equation}\label{gu:eq:objective}
+ \bigl(x + c(N - 1)X(v)\bigr)\bigl(v - F(x + (N - 1)X(v))\bigr), \qquad F(a) := \E_u[P(a + u)],
+\end{equation}
+where \(P(y) = \E[v \mid \Psi(v) + u = y]\) and \(\Psi := N X\). At a symmetric equilibrium the first-order condition is
+\begin{equation}\label{gu:eq:foc}
+ G(\Psi(v)) = v, \qquad G(a) := F(a) + \frac{a}{n}F'(a), \qquad n := \frac{N}{1 + c(N - 1)} \in [1, N].
+\end{equation}
+Independent insiders have \(c = 0\) and \(n = N\); full common ownership has \(c = 1\) and \(n = 1\). For \(N = 2\) the parameter \(n = 2/(1 + c)\) runs through \([1, 2]\). From here on \(n \ge 1\) is a real number.
+
+\begin{definition}\label{gu:def:solution}
+A \emph{solution} at \(n\) is a continuous, strictly increasing function \(\Psi : \mathbb{R} \to \mathbb{R}\) with \(G(\Psi(v)) = v\) for every \(v\), where \(F\) and \(G\) are formed from \(\Psi\).
+\end{definition}
+
+\begin{lemma}\label{gu:lem:eq-is-sol}
+If \(X\) is a continuous symmetric equilibrium of the game \eqref{gu:eq:objective}, then \(\Psi = N X\) is a solution at \(n\). The strategy \(X(v) = \sqrt{n}\,v/N\) is a symmetric equilibrium.
+\end{lemma}
+
+\begin{proof}
+\(F\) is entire (Lemma~\ref{mt:lem:foc}, whose proof uses only the linear growth of \(P\)), so \eqref{gu:eq:foc} holds for every \(v\) by continuity, and \(\Psi\) is injective, hence strictly monotone. The order \(x = -c(N - 1)X(v)\) gives zero in \eqref{gu:eq:objective}, so \(\Psi(v)(v - F(\Psi(v))) \ge 0\), that is, \(\Psi(v)^2 F'(\Psi(v)) \ge 0\). If \(\Psi\) were decreasing, then \(P' = \Cov(v, \Psi(v) \mid y) < 0\) and \(F' < 0\), a contradiction. For the second statement, \(\Psi = \sqrt{n}\,v\) gives \(P(y) = \lambda y\) with \(\lambda = \sqrt{n}/(n + 1)\), the objective is a concave quadratic in \(x\), and \eqref{gu:eq:foc} holds.
+\end{proof}
+
+For a solution put \(q(v) := F'(\Psi(v))\), \(\kappa := \frac{n}{n + 1}\), \(\sigma := \frac{1}{n + 1}\), \(\theta := \frac{n - 1}{n + 1}\) and \(h := \Psi q^{\sigma}\). The proofs of Lemma~\ref{mt:lem:cont} and Theorem~\ref{mt:thm:main}(1) do not use that \(n\) is an integer. They give \(P' > 0\), \(F' > 0\), and that \(h\) is locally absolutely continuous and strictly increasing with the sign of \(\Psi\) and
+\begin{equation}\label{gu:eq:cons}
+ h'(v) = \kappa\,q(v)^{-\kappa} \quad \text{for almost every } v .
+\end{equation}
+Also \(\Psi(\mathbb{R}) = \mathbb{R}\): if \(\Psi\) were bounded above by \(a_\infty := \sup \Psi < \infty\), the continuous function \(G\) would be unbounded near \(a_\infty\). Hence \(G\) is the inverse of \(\Psi\) and is strictly increasing on \(\mathbb{R}\). Differentiating \eqref{gu:eq:foc} and integrating,
+\begin{equation}\label{gu:eq:stieltjes}
+ a^{n}\bigl(G(a) - F(a)\bigr) = \frac{a^{n+1}F'(a)}{n} = \int_0^a t^{n}\,dG(t), \qquad a > 0 .
+\end{equation}
+The reflection \(\Psi(v) \mapsto -\Psi(-v)\) maps solutions to solutions.
+
+\begin{lemma}[every solution is an equilibrium]\label{gu:lem:sol-is-eq}
+Let \(N \ge 1\), \(c \in [0, 1]\) and \(n = N/(1 + c(N - 1))\). If \(\Psi\) is a solution at \(n\), then \(X = \Psi/N\) is a symmetric equilibrium of the game \eqref{gu:eq:objective}, and the best reply of each insider is unique for every \(v\). Hence the continuous symmetric equilibria of the game are exactly the functions \(\Psi/N\) with \(\Psi\) a solution at \(n\).
+\end{lemma}
+
+\begin{proof}
+Let \(a = x + (N - 1)X(v)\) be the aggregate order after a deviation of one insider to \(x\). Since \((1 - c)(N - 1)/N = 1 - \frac{1}{n}\), the objective \eqref{gu:eq:objective} equals \(\bigl(a - (1 - \frac{1}{n})\Psi(v)\bigr)\bigl(v - F(a)\bigr)\). With \(v = G(\Psi(v))\) and \(F(a) = G(a) - \frac{a}{n}F'(a)\), its derivative in \(a\) is
+\[
+ G(\Psi(v)) - G(a) + \Bigl(1 - \frac{1}{n}\Bigr)\bigl(\Psi(v) - a\bigr)F'(a) .
+\]
+The function \(G\) is strictly increasing on \(\mathbb{R}\), being the inverse of the continuous strictly increasing bijection \(\Psi\), and \(F' > 0\), \(n \ge 1\). So the derivative is positive for \(a < \Psi(v)\) and negative for \(a > \Psi(v)\), and \(a = \Psi(v)\), that is, \(x = X(v)\), is the only maximizer. The last statement combines this with Lemma~\ref{gu:lem:eq-is-sol}.
+\end{proof}
+
+\subsection{Bounds that hold for every solution}
+
+In this subsection \(\bar n \ge 1\) is fixed, and \(C, C', c_0, \ldots\) denote positive constants that depend on \(\bar n\) only. They hold for every solution at every \(n \in [1, \bar n]\), and their values may change from line to line.
+
+\begin{lemma}[weighted moments]\label{gu:lem:moments}
+\(\E[q\Psi^2] = n\,\E[q]\), and there are \(c_0, C > 0\) with \(\E\bigl[q\,\exp(c_0|\Psi|^{2/3})\bigr] \le C\).
+\end{lemma}
+
+\begin{proof}
+Write \(y = \Psi(v) + u\). Since \(P'(y) = \Cov(v, \Psi(v) \mid y)\) and \(\Var(\Psi(v) \mid y) = \Var(u \mid y)\),
+\begin{equation}\label{gu:eq:Pprime2}
+ \E[P'(y)^2] \le \E\bigl[\E[v^2 \mid y]\,\E[u^2 \mid y]\bigr] \le \bigl(\E v^4\,\E u^4\bigr)^{1/2} = 3 .
+\end{equation}
+Let \(f\) be bounded, nondecreasing and Lipschitz. From \(\E[(v - P(y))f(y)] = 0\) and \(v - F(\Psi) = \Psi q/n\),
+\[
+ \frac{1}{n}\E\bigl[\Psi q\,\E_u f(\Psi + u)\bigr] = \E\bigl[\Cov_u\bigl(P(\Psi + u), f(\Psi + u)\bigr)\bigr] .
+\]
+The covariance formula for the Gaussian law (interpolation along the Ornstein-Uhlenbeck semigroup) gives
+\[
+ \Cov_u\bigl(P(a + u), f(a + u)\bigr) = \E_u\Bigl[P'(a + u)\int_0^1 \E_W f'\bigl(a + s u + \sqrt{1 - s^2}\,W\bigr)\,ds\Bigr], \qquad W \sim \mathcal{N}(0, 1).
+\]
+Take \(f_T(y) = \operatorname{sgn}(y)\min(|y|, T)^{2j - 1}\) with \(j \ge 1\) and let \(T \to \infty\). On the left \(a\,\E_u f_T(a + u) \ge 0\) increases to \(a\,\E_u(a + u)^{2j - 1} \ge a^{2j}\), and \(0 \le f_T'(y) \le (2j - 1)y^{2j - 2}\). For \(j = 1\) both sides converge monotonically and give the first claim. For general \(j\), with \(M_{2j} := \E[q\Psi^{2j}] = \E[P'(y)\Psi^{2j}]\),
+\[
+ M_{2j} \le n(2j - 1)\int_0^1 \E\bigl[P'(y)\,\bigl|\Psi + s u + \sqrt{1 - s^2}\,W\bigr|^{2j - 2}\bigr]\,ds .
+\]
+Apply Minkowski's inequality in \(L^{2j - 2}\) of the measure with density \(P'(y)\), whose mass is \(\E[P'(y)] \le \sqrt{3}\). By \eqref{gu:eq:Pprime2}, \(\E[P'(y)|u|^{2j - 2}] \le \sqrt{3}\,(\E u^{4j - 4})^{1/2} \le (C\sqrt{j})^{2j - 2}\) for \(j \ge 2\), and the same holds for \(W\). Hence
+\[
+ M_{2j} \le 2\bar n j\,\bigl(M_{2j - 2}^{1/(2j - 2)} + C\sqrt{j}\bigr)^{2j - 2}, \qquad j \ge 2 .
+\]
+For \(B\) large, \(M_{2j} \le (B j^{3/2})^{2j}\) for all \(j \ge 1\) by induction, because \(B(j - 1)^{3/2} + C\sqrt{j} \le B j^{3/2}\) for \(B \ge C\) and \(2\bar n j \le (B j^{3/2})^2\). Expanding the exponential and using \((3j)! \ge (j/C)^{3j}\) gives the second claim.
+\end{proof}
+
+\begin{lemma}[a priori bounds]\label{gu:lem:apriori}
+\begin{enumerate}
+\item \(|\Psi(v)| \le C(1 + |v|^3)\) for every \(v\).
+\item \(|P(y)| \le |y| + C\), \(\E[v^2 + u^2 \mid y] \le C(1 + y^2)\), and \(|F^{(k)}(a)| \le C(1 + |a|)\) for \(k = 0, \ldots, 3\).
+\item \(|G(a)| \le C(1 + |a|)\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Lemma~\ref{gu:lem:moments} bounds \(\E|h|^{n + 1} = \E[q|\Psi|^{n + 1}]\). As \(h\) is increasing, \(|h(v)|^{n+1}\,\gamma((|v|, \infty)) \le \E|h|^{n + 1} \le C\), so \(|h(v)| \le H(|v|)\) with \(H(r) := C\,\gamma((r, \infty))^{-1/(n + 1)}\). By \eqref{gu:eq:cons}, \(\kappa\int_v^{v + 1} q^{-\kappa} = h(v + 1) - h(v) \le 2H(|v| + 1)\), and \(|\Psi|^{n} = |h|^{n} q^{-\kappa}\) gives \(\int_v^{v + 1}|\Psi|^n \le C H(|v| + 1)^{n + 1}\). If \(\Psi(v) \ge 0\), monotonicity bounds \(\Psi(v)\) by a constant depending on \(|v|\) and \(\bar n\); negative values are treated by reflection. So \(\Psi\) is locally bounded, uniformly over solutions.
+
+Let \(v \ge 1\) and \(A := \Psi(v)\). If \(A \le 0\), then \(|A| \le |\Psi(0)| + |\Psi(1)| \le C\). If \(A > 0\), then \(\Psi \ge A\) on \([v, v + 1]\) and Lemma~\ref{gu:lem:moments} gives \(\int_v^{v + 1} q \le C\exp(-c_0 A^{2/3} + (v + 1)^2/2)\). By Jensen's inequality and \(h(v) \ge 0\),
+\[
+ H(v + 1) \ge h(v + 1) \ge \kappa\int_v^{v + 1} q^{-\kappa} \ge \kappa\Bigl(\int_v^{v + 1} q\Bigr)^{-\kappa} \ge C^{-1}\exp\bigl(\kappa c_0 A^{2/3} - \kappa(v + 1)^2/2\bigr) .
+\]
+Since \(\ln H(v + 1) \le C(1 + v^2)\) and \(\kappa \ge \frac{1}{2}\), \(A^{2/3} \le C(1 + v^2)\).
+
+(2) By (1), \(|\Psi| \le C\) on \([0, 1]\), so the density \(p\) of \(y\) satisfies \(p(y) \ge C^{-1}\exp(-(|y| + C)^2/2)\). With \(s = |y| + C + 1\), the parts of \(\int |v|^k\varphi(v)\varphi(y - \Psi)\,dv\) and \(\int |y - \Psi|^k\varphi(v)\varphi(y - \Psi)\,dv\), \(k \le 2\), over \(\{|v| > s\}\) and \(\{|y - \Psi| > s\}\) are at most \(C s^2\varphi(s)\) up to a constant factor, and after division by \(p(y)\) they are bounded by \(C\) once the constant in \(s\) is enlarged. This gives the first two bounds. The third follows from \(F^{(k)}(a) = \E_u[\mathrm{He}_k(u)P(a + u)]\).
+
+(3) For \(a \ge 1\), \((t^n F)' = n t^{n - 1}G\) and the monotonicity of \(G\) give \((2^n - 1)a^n G(a) \le \int_a^{2a} n t^{n - 1}G(t)\,dt = (2a)^n F(2a) - a^n F(a)\), so \(G(a) \le C(1 + a)\) by (2); and \(G(a) \ge G(0) = F(0) \ge -C\). For \(|a| \le 1\) use (2), and for \(a \le -1\) reflect.
+\end{proof}
+
+\begin{lemma}[linear growth near \(n = 1\)]\label{gu:lem:linear}
+Let \(\bar n < \frac{3}{2}\). For every solution at every \(n \in [1, \bar n]\),
+\[
+ |\Psi(v)| \le C(1 + |v|) \ \text{ for all } v, \qquad c_0 \le F'(a) \le C \ \text{ for all } a \in \mathbb{R}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{gu:lem:apriori}(1) there is a constant \(a_0 \ge 1\) with \(\Psi(1) \le a_0\) for every solution, so \(G \ge 1\) on \([a_0, \infty)\). Put \(\Lambda(a) := a/G(a)\) for \(a \ge a_0\); then \(\Lambda(a_0) \le a_0\) and \(\Lambda(a) \le a\). We show \(\Lambda \le \Lambda_*\) on \([a_0, \infty)\) for a constant \(\Lambda_*\). Suppose that \(\Lambda\) exceeds \(\Lambda_* > a_0 + 1\) somewhere.
+
+\emph{Choice of a record point.} We claim that there is \(a_1 > a_0\) with
+\begin{equation}\label{gu:eq:record}
+ \Lambda(a) \le \Lambda(a_1) =: \Lambda \ (a_0 \le a \le a_1), \qquad \Lambda \ge \Lambda_*, \qquad G(a_1) - G(a_1 - 1) \ge c_0 a_1^{-4}.
+\end{equation}
+Let \(\hat a\) be the first point with \(\Lambda(\hat a) = \Lambda_*\), call \(a\) a record if \(\Lambda(a) = \max_{[a_0, a]}\Lambda\), and let \(b\) be the supremum of all \(b' \ge \hat a\) such that \([\hat a, b']\) consists of records. If \(b < \infty\), then \(b\) is a record. The derivative \(\Lambda'(b)\) is not negative, because \(b\) is a record, and not positive, because otherwise the points immediately to the right of \(b\) would be records. So \(\Lambda'(b) = 0\), that is, \(G'(b) = G(b)/b = 1/\Lambda(b)\). Lemma~\ref{gu:lem:apriori}(2) and \(G'' = (1 + \frac{2}{n})F'' + \frac{a}{n}F'''\) give \(|G''| \le C b^2\) on \([b - 1, b]\). Hence \(G' \ge 1/(2\Lambda(b))\) on \([b - r, b]\) with \(r := 1/(2C b^2\Lambda(b)) \le 1\), and, as \(\Lambda(b) \le b\),
+\[
+ G(b) - G(b - 1) \ge \frac{r}{2\Lambda(b)} = \frac{1}{4C b^2\Lambda(b)^2} \ge c_0 b^{-4}.
+\]
+Take \(a_1 = b\). If \(b = \infty\), every \(a \ge \hat a\) is a record. Since \(G\) is unbounded, \(G(k) - G(k - 1) \ge k^{-2}\) for infinitely many integers \(k\), and any such \(k \ge \hat a\) can serve as \(a_1\).
+
+\emph{Notation.} Put \(w := G(a_1)\), so \(\Psi(w) = a_1 = \Lambda w\). From \(w \ge 1\) and Lemma~\ref{gu:lem:apriori}(1),
+\begin{equation}\label{gu:eq:sizes}
+ a_1 \ge \Lambda_*, \qquad a_1 \le C w^3, \qquad \Lambda \le C w^2, \qquad w \ge C^{-1}\Lambda_*^{1/3}.
+\end{equation}
+
+\emph{Upper bound for \(w - F(a_1)\).} Let \(\ell := K\sqrt{\ln a_1}\) with a large constant \(K\), and let \(|y - a_1| \le \ell\). The values \(v \in [G(a_1 - 1), w]\) have \(\Psi(v) \in [a_1 - 1, a_1]\), and \(0 \le v \le w\), so by \eqref{gu:eq:record}
+\[
+ p(y) \ge c_0 a_1^{-4}\varphi(w)\varphi(\ell + 1) \ge a_1^{-K'}\varphi(w).
+\]
+Let \(G(a_0) \le v < w\), and write \(v = w - \zeta\), \(\Psi(v) = a_1 - A\). By \eqref{gu:eq:record}, \(v = G(\Psi(v)) \ge \Psi(v)/\Lambda\), that is, \(A \ge \Lambda\zeta\). If \(\Lambda\zeta \ge \ell\), then
+\[
+ \frac{\varphi(v)\varphi(y - \Psi(v))}{\varphi(w)} \le \exp\Bigl(w\zeta - \frac{(\Lambda\zeta)^2}{2} + \ell\Lambda\zeta\Bigr).
+\]
+For \(\zeta \ge \zeta_* := 4(w + \ell\Lambda)/\Lambda^2 + K''\sqrt{\ln a_1}/\Lambda\) the exponent is at most \(-\Lambda^2\zeta^2/4\), and with \(K''\) large the contribution of these \(v\) to \(\E[(w - v)^+ \mid y]\) is at most \(a_1^{-1}\). The values \(v < G(a_0)\) have \(\Psi(v) < a_0\), hence \(y - \Psi(v) \ge \frac{2}{3}a_1\) for \(\Lambda_*\) large, and contribute at most \(C a_1^{K'}(w + 1)\exp(w^2/2 - 2a_1^2/9) \le a_1^{-1}\), because \(w \le a_1/\Lambda_*\). Therefore \(P(y) \ge w - \zeta_* - 2a_1^{-1}\) for \(|y - a_1| \le \ell\). By Lemma~\ref{gu:lem:apriori}(2) the range \(|u| > \ell\) changes \(F(a_1) = \E_u P(a_1 + u)\) by at most \(a_1^{-1}\) if \(K\) is large, and so
+\begin{equation}\label{gu:eq:gap-upper}
+ w - F(a_1) \le C\Bigl(\frac{w}{\Lambda^2} + \frac{\sqrt{\ln a_1}}{\Lambda}\Bigr).
+\end{equation}
+
+\emph{Lower bound for \(w - F(a_1)\).} By Lemma~\ref{gu:lem:apriori}(3) there is a constant \(C_2\) with \(G(t) \le C_2(1 + t)\) for \(t \ge 0\). With \(t_* := w/(4C_2)\) and \(w \ge 4C_2\), \(G(t_*) \le w/2\), and \eqref{gu:eq:stieltjes} gives
+\begin{equation}\label{gu:eq:gap-lower}
+ w - F(a_1) = a_1^{-n}\int_0^{a_1} t^n\,dG(t) \ge \frac{w}{2}\Bigl(\frac{t_*}{a_1}\Bigr)^n \ge c_0\,w\,\Lambda^{-n}.
+\end{equation}
+
+\emph{Conclusion.} As \(n \le \bar n < 2\), the first term on the right of \eqref{gu:eq:gap-upper} is at most half of the lower bound \eqref{gu:eq:gap-lower} if \(\Lambda_*\) is large. Hence, by \eqref{gu:eq:sizes},
+\[
+ w \le C\Lambda^{n - 1}\sqrt{\ln a_1} \le C w^{2(\bar n - 1)}\sqrt{1 + \ln w}.
+\]
+Since \(2(\bar n - 1) < 1\), \(w\) is bounded by a constant, which contradicts \(w \ge C^{-1}\Lambda_*^{1/3}\) for \(\Lambda_*\) large. So \(G(a) \ge a/\Lambda_*\) for \(a \ge a_0\). With the reflected statement this is the first claim.
+
+\emph{Bounds on \(F'\).} For \(a \ge a_0\), \eqref{gu:eq:stieltjes} gives \(F'(a) \le n(G(a) - G(0))/a \le C\). With \(G(a) \ge a/\Lambda_*\) and \(t_a := a/(4C_2\Lambda_*)\), \(G(t_a) \le C_2 + G(a)/4 \le G(a)/2\) for \(a \ge a_2\), a constant, and \(F'(a) \ge n a^{-n-1}t_a^n G(a)/2 \ge c_0\). The case \(a \le -a_2\) follows by reflection. For \(|a| \le a_2\) the upper bound is Lemma~\ref{gu:lem:apriori}(2). For the lower bound, \(0 \le P'(y) \le (\E[v^2 \mid y]\E[u^2 \mid y])^{1/2} \le C(1 + y^2)\), so there is a constant \(Y\) with \(\int_{|y| > Y}P'(y)\varphi(y - a_2)\,dy \le \frac{1}{2}F'(a_2)\). Then \(\int_{|y| \le Y}P'(y)\,dy \ge F'(a_2)/(2\varphi(0)) \ge c_0\), and \(F'(a) \ge \varphi(Y + a_2)\int_{|y| \le Y}P'\) for \(|a| \le a_2\).
+\end{proof}
+
+\subsection{The defect argument}
+
+\begin{theorem}[uniqueness near \(n = 1\)]\label{gu:thm:near}
+There is \(\varepsilon_0 > 0\) such that for every real \(n \in [1, 1 + \varepsilon_0]\) the only solution is \(\Psi(v) = \sqrt{n}\,v\). Consequently there is \(c_* < 1\), independent of \(N\), such that for every \(N \ge 2\) and every cross-holding weight \(c \in [c_*, 1]\) the game \eqref{gu:eq:objective} has exactly one continuous symmetric equilibrium, \(X(v) = \sqrt{n}\,v/N\) with \(n = N/(1 + c(N - 1))\).
+\end{theorem}
+
+\begin{proof}
+Let \(\Psi\) be a solution at \(n \in [1, \frac{5}{4}]\). Constants \(C, c_0 > 0\) do not depend on \(\Psi\) or \(n\). As in Section~\ref{mt:sec:mt} let \(\hat v = P(y)\), \(m = \E\hat v^2\), \(D = 1 - m\), \(\Gamma = \E[u\hat v] = \E[q]\), and put
+\[
+ S := \E\Psi^2, \qquad \Delta := D(1 - D) - \Gamma^2 \ge 0, \qquad e := \hat v - m v - \Gamma u, \qquad \eta := h - \E[v h]\,v .
+\]
+By Lemma~\ref{gu:lem:linear}, \(S \le C\) and \(c_0 \le q \le C\). As \(\Gamma \ge c_0\) and \(\Gamma^2 \le D(1 - D)\), both \(D\) and \(1 - D\) are at least \(c_0\).
+
+\emph{Step 1: two defects.} From \(\E[\hat v v] = \E\hat v^2 = m\) and \(\E[\hat v u] = \Gamma\),
+\begin{equation}\label{gu:eq:err}
+ \E[e^2] = m - m^2 - \Gamma^2 = \Delta, \qquad \E[e v] = \E[e u] = 0 .
+\end{equation}
+By Lemma~\ref{gu:lem:linear} and \eqref{gu:eq:cons}, \(h\) has linear growth and \(h'\) is bounded, so \(\E[v h] = \E[h'] = \kappa\,\E[q^{-\kappa}] \ge \kappa\,\Gamma^{-\kappa}\) and \(\E h^2 = (\E[v h])^2 + \|\eta\|^2\), where \(\|\cdot\|\) is the \(L^2\) norm. H\"older's inequality and Lemma~\ref{gu:lem:moments} give \(\E h^2 = \E[(\Psi^2 q)^{1 - \theta}(\Psi^2)^{\theta}] \le (n\Gamma)^{1 - \theta}S^{\theta}\). Since \(2\kappa = 1 + \theta\), multiplication by \(n^{\theta - 1}\Gamma^{1 + \theta}\) yields
+\begin{equation}\label{gu:eq:lower}
+ \Gamma^2 S^\theta \ge K_n + c_0\|\eta\|^2, \qquad K_n = \frac{n^{1 + \theta}}{(n + 1)^2} .
+\end{equation}
+
+\emph{Step 2: \(\Psi\) is nearly linear in \(L^2\).} Put \(e_1(v) := \E[e \mid v] = F(\Psi(v)) - m v\) and note \(q - \Gamma = \E[u e \mid v]\). By \eqref{gu:eq:err},
+\begin{equation}\label{gu:eq:qdefect}
+ \|e_1\|^2 \le \Delta, \qquad \|q - \Gamma\|^2 \le \Delta .
+\end{equation}
+The first-order condition is \(\Psi q = n(v - F(\Psi)) = n D v - n e_1\), and \(\Psi q^\sigma = \E[v h]\,v + \eta\). With \(s_0 := n D - \E[v h]\,\Gamma^\kappa\),
+\begin{equation}\label{gu:eq:two-powers}
+ \Psi q^{\sigma}\,(q^{\kappa} - \Gamma^{\kappa}) = s_0 v - n e_1 - \Gamma^{\kappa}\eta .
+\end{equation}
+On \(\{|v| \le 1\}\), \(\Psi\) is bounded by \(C\), so there the left side has \(L^2\) norm at most \(C\|q - \Gamma\| \le C\sqrt{\Delta}\). Hence \(|s_0| \le C(\sqrt{\Delta} + \|\eta\|)\), and the right side of \eqref{gu:eq:two-powers} is bounded by \(C(\sqrt{\Delta} + \|\eta\|)\) in \(L^2\) over the whole line. As \(c_0 \le q \le C\), the left side is at least \(c_0|\Psi||q - \Gamma|\) in absolute value, so \(\|\Psi(q - \Gamma)\| \le C(\sqrt{\Delta} + \|\eta\|)\). From \(\Gamma\Psi = n D v - n e_1 - \Psi(q - \Gamma)\), and because \(\E[v\Psi]\,v\) is the best approximation of \(\Psi\) by multiples of \(v\),
+\begin{equation}\label{gu:eq:Nbound}
+ \mathcal{N}^2 := \bigl\|\Psi - \E[v\Psi]\,v\bigr\|^2 \le C\bigl(\Delta + \|\eta\|^2\bigr).
+\end{equation}
+
+\emph{Step 3: the second moment.} Since \(\E[y\hat v] = \E[y v] = \E[v\Psi]\), and \(\E[y\hat v] = m\,\E[v\Psi] + \Gamma + \E[\Psi e]\) by the definition of \(e\) and \eqref{gu:eq:err},
+\[
+ D\,\E[v\Psi] = \Gamma + \E\bigl[(\Psi - \E[v\Psi]v)\,e\bigr] \le \Gamma + \mathcal{N}\sqrt{\Delta} .
+\]
+With \(\Gamma^2/D^2 \le (1 - D)/D\) and \eqref{gu:eq:Nbound},
+\begin{equation}\label{gu:eq:S}
+ S = (\E[v\Psi])^2 + \mathcal{N}^2 \le \frac{1 - D}{D} + C\bigl(\Delta + \|\eta\|^2\bigr).
+\end{equation}
+
+\emph{Step 4: conclusion.} Let \(b^2 := (1 - D)/D\). Then \(D(1 - D)b^{2\theta} = b^{2 + 2\theta}/(1 + b^2)^2 \le K_n\), the maximum over \(b > 0\) being attained at \(b^2 = n\). As \(b^2 \ge c_0\) and \(0 \le \theta \le 1\), \eqref{gu:eq:S} gives \(S^\theta \le b^{2\theta}\bigl(1 + \theta C(\Delta + \|\eta\|^2)\bigr)\), so
+\[
+ \Gamma^2 S^\theta = \bigl(D(1 - D) - \Delta\bigr)S^\theta \le K_n + \theta C\bigl(\Delta + \|\eta\|^2\bigr) - c_0\Delta ;
+\]
+in the last term we used \(S \ge (\E[v\Psi])^2 + \mathcal{N}^2 \ge c_0\), which follows from \(n\Gamma = \E[\Psi^2 q] \le C S\). Together with \eqref{gu:eq:lower},
+\[
+ c_0\bigl(\Delta + \|\eta\|^2\bigr) \le \theta C\bigl(\Delta + \|\eta\|^2\bigr).
+\]
+If \(\theta < c_0/C\), then \(\Delta = 0\) and \(\eta = 0\), and \(\Psi\) is affine by \eqref{gu:eq:Nbound}, indeed a multiple of \(v\). Inserting \(\Psi = b v\) in \eqref{gu:eq:foc} gives \(b^2 = n\), and \(b > 0\). This proves the first statement with \(\varepsilon_0\) determined by \(\theta = (n - 1)/(n + 1)\). For the second, \(n = N/(1 + c(N - 1)) \le 1/c\) for every \(N\), because \(c \le 1\). So \(c \ge c_* := 1/(1 + \varepsilon_0)\) implies \(n \in [1, 1 + \varepsilon_0]\), and Lemma~\ref{gu:lem:eq-is-sol} applies.
+\end{proof}
+
+In words: insiders who care almost as much about the profits of the others as
+about their own behave almost like one insider, and for one insider the linear
+equilibrium is known to be the only one. The theorem says that on a whole
+interval of weights, and for any number of insiders, it remains the only one
+among equilibria in which all insiders use the same continuous strategy.
+Such strategies far from the linear one are excluded as well. In the proof every
+nonlinear equilibrium of this kind pays in two ways. The noise traders lose less
+than the most they could lose at the same final error, and a weighted form of
+the insiders' orders is not proportional to the fact. Close to
+one insider nothing in the equilibrium conditions can make up for this. It does not say how long the interval is, and
+it says nothing about insiders who care only about their own profit.
+
+\begin{remark}[scope]\label{gu:rem:scope}
+At \(n = 1\) uniqueness is due to \citet{monteirotourky2026}, for Borel strategies. The proof above is a perturbation of their saturation argument in which the two losses, \(\Delta\) in the bound on the noise traders' loss and \(\|\eta\|^2\) in the Gaussian integration by parts, pay for the factor \(S^\theta\) that appears when \(n > 1\). It does not use the local uniqueness theorems of Appendix~\ref{app:nonlinear_uniqueness}. The number \(\varepsilon_0\) could be made explicit, but the constants of Lemma~\ref{gu:lem:linear} would make it extremely small. Continuity of the strategy is assumed. We are not aware of an earlier uniqueness result against nonlinear strategies for more than one insider in this model; the search was targeted and not exhaustive.
+\end{remark}
+
+\subsection{What is missing for two independent insiders}
+
+\begin{proposition}[a one-sided criterion]\label{gu:prop:criterion}
+Let \(n > 1\) be real and let \(\Psi\) be a solution other than \(\sqrt{n}\,v\). Then \(S = \E\Psi^2 < \infty\) and
+\begin{equation}\label{gu:eq:criterion}
+ \ln\frac{S\,D}{1 - D} > \frac{1}{\theta}\,\frac{\Delta}{D(1 - D)} > 0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\(S\) is finite by Lemma~\ref{gu:lem:apriori}(1). The proof of Theorem~\ref{mt:thm:main}(3), with \(\E[\Psi^2 q] = n\Gamma\) taken from Lemma~\ref{gu:lem:moments}, holds for real \(n\) and gives \(\Gamma^2 S^\theta > K_n \ge D(1 - D)\bigl((1 - D)/D\bigr)^\theta\). Divide by \(D(1 - D)\), use \(\Gamma^2 = D(1 - D) - \Delta\) and \(\ln(1 - x) \le -x\). If \(\Delta = 0\), then \(\Psi\) is affine by Proposition~\ref{mt:prop:universal}, and Proposition~\ref{mt:prop:nosat}, whose proof holds for real \(n\), gives \(\Psi = \sqrt{n}\,v\); the slope is positive because \(\Psi\) is increasing.
+\end{proof}
+
+\begin{remark}[the missing lemma]\label{gu:rem:gap}
+Uniqueness among continuous symmetric equilibria at \(n = 2\), where \(\theta = \frac{1}{3}\), is equivalent to one inequality for solutions:
+\begin{equation}\label{gu:eq:missing}
+ \ln\frac{S\,D}{1 - D} \le \frac{3\,\Delta}{D(1 - D)} .
+\end{equation}
+The left side is the excess of the second moment of the aggregate order over that of the linear profile with the same residual variance; the right side measures the distance of the price from a linear one. At the linear profile both sides are zero, and by Proposition~\ref{gu:prop:criterion} every other solution violates \eqref{gu:eq:missing}; so on solutions the inequality restates uniqueness. It differs from \eqref{mt:eq:target} as a target for proof: \eqref{mt:eq:target} fails for every non-affine profile, whereas many non-affine profiles satisfy \eqref{gu:eq:missing}, so an argument may establish it with room to spare and use only part of the first-order condition. Three facts locate the difficulty.
+
+(a) In the bulk the inequality has room. In floating point, the ratio of the left side to \(\Delta/(D(1 - D))\), which must not exceed \(3\), lies between \(1.02\) and \(1.49\) for \(\Psi = \sqrt{2}\,v + \frac{1}{10}\mathrm{He}_k(v)/\sqrt{k!}\), \(k = 2, \ldots, 7\), and between \(0.75\) and \(1.72\) for four profiles far from linear (none of them a solution). Likewise, the second derivative of \(\ln(\Gamma^2 S^\theta)\) at \(\sqrt{2}\,v\) in the direction of the normalized Hermite polynomial of degree \(k\) is negative for \(k = 1, \ldots, 7\), between \(-2.25\) and \(-0.88\). For \(k = 0\), a shift, it is \(\theta = \frac{1}{3}\); a solution cannot be shifted freely, since it satisfies \(\E[\Psi q] = \E[n(v - F(\Psi))] = 0\). For \(n = 5\) the values at \(k = 2\) and \(k = 3\) are positive, so this route by itself cannot work for many insiders.
+
+(b) It fails for general profiles because of the tails. For \(\Psi(v) = \sqrt{2}\,v + A\operatorname{sgn}(v)\mathbf{1}_{\{|v| > R\}}\) with \(R = 3\), \(\Gamma^2 S^\theta/K_2 - 1\) is \(-4.7\times 10^{-3}\) at \(A = 2\) and \(+1.5\times 10^{-2}\) at \(A = 6\); the ratio in (a) is \(1.53\) and \(5.57\). A jump far out, on a set of small probability, raises \(S\) more than it lowers \(\Gamma\). The first-order condition must exclude such jumps. Lemma~\ref{gu:lem:linear} does so in the weak form \(|\Psi(v)| \le C(1 + |v|)\), and only for \(n < \frac{3}{2}\): its proof compares a gap of order \(w\Lambda^{-n}\) with errors of order \(w\Lambda^{-2}\) and \(\sqrt{\ln a_1}/\Lambda\). The first error is small if \(n < 2\). The second is small, with the cubic bound of Lemma~\ref{gu:lem:apriori} in the form \(\Lambda \le C w^2\), only if \(n < \frac{3}{2}\).
+
+(c) Continuation from \(n = 1\) does not avoid the problem. To continue the uniqueness statement in \(n\) one must exclude nonlinear solutions that approach the linear one locally while differing from it in the tail, which is (b) again, and also pairs of nonlinear solutions that appear at some \(n > 1\) away from the linear one. Local uniqueness at the linear profile gives no information on the second possibility.
+\end{remark}
+
+\begin{numresult}[search for further solutions]\label{gu:num:search}
+For \(n \in \{1, 1.1, 1.5, 2, 3, 5\}\), a regularized Newton iteration for \eqref{gu:eq:foc} on a grid of \(121\) points in \([-6, 6]\) was started from \(60\) random profiles each (lines with random bumps, steep steps, shifted powers, decreasing oscillating profiles). Of the \(360\) runs, \(208\) converged to a weighted residual below \(10^{-8}\). On \(|v| < 3\), \(152\) of them end at \(\sqrt{n}\,v\) and \(55\) at the line \(-\sqrt{n}\,v\), which satisfies the first-order condition and violates the second-order condition. One, at \(n = 1.1\), agrees with \(\sqrt{n}\,v\) up to \(0.022\) there and is not monotone near the edge of the grid; at that distance the truncation of the law of \(v\) matters, and we attribute the point to it. The other \(152\) runs did not converge. No increasing nonlinear solution was found. This is evidence and not a proof.
+\end{numresult}
+\par\endgroup

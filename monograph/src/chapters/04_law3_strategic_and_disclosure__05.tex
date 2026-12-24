@@ -1,0 +1,242 @@
+\section{The strategic floor and slow trading}\label{sec:law3-floor}
+
+Let \(G\ge0\) be aggregate expected trading profit on a lot before
+research costs, \(\bar L=\operatorname{E}L=1/\nu\) (the mean lot lifetime), and \(\tilde r=G^2/(\sigma^2\Sigma_0\bar L)\).
+Measure trading intensity by the energy of the unpredictable component
+of informed flow in noise units. In batches this is
+\[
+ e= \sum_{j\ge1}q^j E[m_j^2],\qquad
+ m_j=(X_j-E[X_j\mid\mathcal F_{j-1}])/(\sigma\sqrt\Delta),
+\]
+where \(\mathcal F\) is public flow history. In continuous time use
+\(dY_t=b_t\,dt+dW_t\) in noise units with independent Brownian noise,
+\(m_t=b_t-E[b_t\mid\mathcal F_t]\) and
+\(e=E\int_0^L m_t^2dt\). Assume nonanticipative orders, independent
+lifetime, square integrability on compact horizons, and the usual
+innovation representation of the observation filtration (the
+compensated observation is Brownian and represents its martingales).
+The price is the conditional mean before announcement. For discovery
+rate \(\Lambda^*\), write \(M^*=\Lambda^*e\).
+
+\paragraph{Theorem J3 (strategic floor).}
+For either clock and any value distribution of finite positive variance
+\(\Sigma_0\), every admissible profile satisfies \(\tilde r\le1/2\) (by
+Lemma M in batches, since \(G\le G_\Delta<G_{\max}\) and
+\(G_{\max}^2=\tfrac12\sigma^2\Sigma_0\bar L\), and by its continuous-time
+limit \(G\le G_{\max}\) below) and
+\[
+ e\ge\Psi^*(G)\ge-\ln(1-\tilde r)\ge\tilde r ,
+\]
+where \(\Psi^*(G)\) is defined for each clock as the minimum value of
+the corresponding variational problem below. Put \(S_0=\Sigma_0\). In
+batches,
+\[
+ \Psi^*(G):=\min\Bigl\{\sum_{j\ge1}q^j\,\frac{h_j}{S_j}:\ 
+ S_j=S_{j-1}-h_j,\ 
+ G\le\sigma\sqrt\Delta\sum_{j\ge1}q^j\sqrt{\frac{h_j S_j}{S_{j-1}}}\Bigr\}.
+\]
+In continuous time, with \(w(t)=e^{-\nu t}\),
+\[
+ \Psi^*(G):=\min\Bigl\{\int_0^\infty w(t)\,\frac{h(t)}{S(t)}\,dt:\ 
+ S(t)=\Sigma_0-\int_0^t h(u)\,du,\ 
+ G\le\sigma\int_0^\infty w(t)\sqrt{h(t)}\,dt\Bigr\}.
+\]
+In both formulas the minimization runs over \(h\ge0\) with \(S\ge0\),
+with zero cost for \(0/0\) and infinite cost for positive numerator
+over zero. Both variational bounds are sharp over value laws and
+schedules: finite minima are attained and realized by linear Gaussian
+schedules with deterministic coefficients. In continuous time
+\(\Psi^*(G_{\max})=2\).
+
+\begin{proof}
+Take \(S\) to be unconditional residual variance along the surviving
+path. In batches the increments \(h_j\) are those of Lemma M.
+Since \(X_j-E[X_j\mid\mathcal F_{j-1}]=\sigma\sqrt\Delta\,m_j\) and
+\(v-p_j\) is orthogonal to \(\mathcal F_j\), orthogonality gives
+\(E[X_j(v-p_j)]=\sigma\sqrt\Delta\,E[(v-p_j)m_j]=E[u_j(p_j-p_{j-1})]\).
+For a general nonlinear filter this identity alone need not give
+\(h_j/S_j\). Instead use the projection of the price increment onto
+the noise and the residual value. Set
+\(a_j=E[u_j(p_j-p_{j-1})]/(\sigma\sqrt\Delta)\), so that
+\(G=\sigma\sqrt\Delta\sum_{j\ge1}q^j a_j\); individual terms \(a_j\)
+may have either sign.
+The two unit vectors \(u_j/(\sigma\sqrt\Delta)\) and
+\((v-p_j)/\sqrt{S_j}\) (when \(S_j>0\); if \(S_j=0\) then \(a_j=0\))
+are in general correlated, with inner product
+\(-a_j/\sqrt{S_j}\). Projecting \(m_j\), which is orthogonal to the
+noise, onto the residual after removing its noise component gives
+\[
+ E m_j^2\ge a_j^2/(S_j-a_j^2),
+\]
+where \(S_j-a_j^2>0\) whenever \(S_j>0\), because projection of
+\(p_j-p_{j-1}\) onto the orthogonal incoming gap and noise gives
+\(a_j^2\le h_j S_j/S_{j-1}\) and \(h_j=S_{j-1}-S_j<S_{j-1}\).
+
+Choose a synthetic drop \(h'_j\) recursively, starting at
+\(S'_0=\Sigma_0\), by setting \(h'_j=0\) when \(a_j\le0\) and otherwise
+taking the smaller root of \(a_j^2=h'_j(1-h'_j/S'_{j-1})\). Inductively
+\(S'_{j-1}\ge S_{j-1}\) implies \(h'_j\le h_j\) (trivially if
+\(a_j\le0\), and by continuity on \([0,\min(h_j,S'_{j-1}/2)]\) if
+\(a_j>0\)), so \(S'_j\ge S_j\). When \(a_j>0\),
+\(S'_j-a_j^2=(S'_j)^2/S'_{j-1}\) gives
+\(E m_j^2\ge a_j^2/(S'_j-a_j^2)=h'_j/S'_j\) and
+\(a_j=\sqrt{h'_j S'_j/S'_{j-1}}\); when \(a_j\le0\),
+\(E m_j^2\ge0=h'_j/S'_j\) and \(a_j\le0=\sqrt{h'_j S'_j/S'_{j-1}}\).
+Summing against \(q^j\) proves feasibility and the cost bound for the
+batch constraint.
+
+In continuous time write \(dp_t=K_t(dY_t-E[b_t\mid\mathcal F_t]dt)\).
+Because \(v\) is independent of the noise Brownian motion \(W\), \(W\)
+remains a Brownian motion in \(\sigma(v)\vee\mathcal F_t\), so testing
+against stochastic integrals of bounded public predictable processes
+gives \(K_t=E[(v-p_t)m_t\mid\mathcal F_t]\): the Brownian integral has
+zero covariance with the initially drawn value, and the drift
+contributes the conditional covariance. Thus
+\(h=-S'=E K_t^2\). Conditional Cauchy--Schwarz alone does not bound
+\(E K_t^2\) by the product of unconditional moments. Use instead
+\(\widehat h(t)=(E K_t)^2\le h(t)\), so \(\widehat S(t)\) in the synthetic schedule dominates the actual
+variance. Unconditional Cauchy--Schwarz gives
+\(E m_t^2\ge \widehat h(t)/S(t)\ge\widehat h(t)/\widehat S(t)\). The expected profit rate is
+\(\sigma E K_t\le\sigma\sqrt{\widehat h(t)}\), proving feasibility (and
+\(G\le\sigma(\int_0^\infty w^2)^{1/2}(\int_0^\infty\widehat h)^{1/2}\le G_{\max}\),
+so \(\tilde r\le1/2\)).
+
+For either synthetic schedule, integrating the logarithmic decline of
+\(S\) up to announcement gives expected log decline at most the
+objective, since \(x-1\ge\ln x\) for \(x=S_{j-1}/S_j\). Jensen bounds
+this decline below by \(-\ln(E S(L-)/\Sigma_0)\).
+The expected variance drop is the survival-weighted integral or sum
+of \(h\). Cauchy--Schwarz in the profit constraint bounds it below by
+\(G^2/(\sigma^2\bar L)\), since \(\Delta q/(1-q)\le\bar L\).
+This gives both logarithmic inequalities.
+
+For existence in batches take a coordinatewise convergent subsequence
+of a minimizing sequence. Geometric tails give continuity of the profit
+sum and Fatou gives lower semicontinuity of cost. In continuous time
+take a weakly convergent subsequence of \(a=\sqrt h\) in the positive
+\(L^2\) ball of radius \(\sqrt{\Sigma_0}\). Profit is weakly continuous.
+By integration by parts or Tonelli the cost equals
+\(\int_0^\infty \nu w\ln(\Sigma_0/S)\,dt\).
+Weak lower semicontinuity of each truncated squared norm and Fatou
+give the result. Scaling down \(a\) continuously to first equality
+preserves feasibility at that point and weakly lowers cost.
+For a Gaussian value use
+\(m_j=\sqrt{h_j/(S_{j-1}S_j)}(v-p_{j-1})\)
+or \(b_t=\sqrt{h(t)}(v-p_t)/S(t)\).
+Gaussian projection gives precisely the prescribed variances and costs:
+in continuous time the inverse variance grows at rate \(h/S^2\),
+by adding back the predictable price drift to obtain a deterministic
+linear observation of \(v\). In batches covariation with noise gives
+profit \(\sigma\sqrt\Delta\sqrt{h_j S_j/S_{j-1}}\).
+Finally \(\int w^2=\bar L/2\), so continuous maximal profit forces
+\(h=2\nu\Sigma_0 e^{-2\nu t}\) by equality in Cauchy--Schwarz.
+Its cost is \(2\).
+\end{proof}
+
+\paragraph{Equilibrium consequences.}
+In the continuous Gaussian monopoly, the maximizing schedule above
+is an equilibrium; it is the constant-value case of the random-deadline
+equilibrium of \citet{caldenteystacchetti2010}. The price rule is \(dp_t=K_t\,dY_t\) with
+\(K_t=K_0w(t)\), \(K_0=\sqrt{2\nu\Sigma_0}\). Against this rule,
+It\^o's formula for the squared gap gives for every finite \(U\)
+\[
+ \sigma E\int_0^U w(t)b_t(v-p_t)\,dt
+ =\frac{\sigma}{2K_0}\left(\Sigma_0+\int_0^U K_t^2dt-E(v-p_U)^2\right).
+\]
+The right side is bounded by \(G_{\max}\) and tends to it under
+the proposed schedule. Thus for convergent expected gains the
+insider cannot improve, and active exclusive discovery in this
+equilibrium gives \(M^*=2\Lambda^*\).
+For the linear equilibrium of Theorem U,
+\[
+ e_n(\Delta)=\frac q{1-q}\frac{1-r_n^*}{r_n^*}\ge e_1(\Delta)
+ =2-O(\nu\Delta).
+\]
+This follows by dividing the aggregate order variance by the noise
+variance and applying root ordering and the monopoly expansion.
+At \(q=0.9,0.5\), \(e_1\) is respectively \(1.50,0.61\) to two
+decimals. In the observable monopoly window \(M^*=\Lambda^*e_1\).
+With no informed trading \(M^*=0\). Positive research rent alone
+does not impose a maximizing schedule. The general bound depends on
+realized profit and applies also with heterogeneous costs or imitation.
+
+\paragraph{Theorem SL (slow trading).}
+Fix \(\Delta>0\), allow an unlimited pool, and put \(k=c\bar L\),
+\(\Gamma_\Delta=q\sigma\sqrt{\Sigma_0\Delta}\) and
+\(N^*=\max\{n:\pi_n\ge k\}\). Suppose the discoverer receives the
+gross trading rent \(v_R=\pi_{N^*}\) without paying a separate copying
+cost. Parameterize the marginal cost of discovering new lots at rate
+\(\Lambda\ge0\) by the reduced-form isoelastic search-and-congestion
+schedule \(\kappa_R(\Lambda)=\psi(c)\,\phi(\Lambda/F(c))\), where
+\(\psi(c)=A_0 c^\theta\) scales direct unit search cost with the
+per-period processing cost \(c\), \(F(c)=F_0 c^{-\zeta}\) scales the
+searchable fact frontier, and \(\phi(x)=B x^\eta\) captures convex
+congestion across researchers, with constants \(A_0,B,F_0,\eta>0\) and
+scaling exponents \(\theta,\zeta\in\mathbb R\) (\(\theta,\zeta\ge0\)
+when cheaper processing weakly lowers search cost and enlarges the
+frontier):
+\[
+ \kappa_R(\Lambda)=A_0 B c^\theta
+ \left(\frac{\Lambda}{F_0 c^{-\zeta}}\right)^\eta,\qquad
+ \gamma_R:=\zeta+\frac{\theta-1}{\eta},\qquad
+ \Lambda_0:=F_0\Bigl(\frac{\bar L}{A_0 B}\Bigr)^{1/\eta}.
+\]
+With free research entry \(\kappa_R(\Lambda^*)=v_R\), as \(c\downarrow0\),
+\[
+ N^*=(\Gamma_\Delta/k)^{2/3}(1+O(c^{1/3})),\qquad
+ k\le v_R\le k(1+O(1/N^*)),
+\]
+\[
+ M^*=\Lambda_0\frac q{1-q}(\Gamma_\Delta/\bar L)^{2/3}
+ c^{-(\gamma_R+2/3)}(1+O(c^{1/3})).
+\]
+Thus the mass stays bounded away from zero exactly for
+\(\gamma_R\ge-2/3\) under this gross-rent convention.
+
+\begin{proof}
+Set \(x=n^{-1/2}\), \(r=x^2 y\). The root equation becomes
+\((1+x^2)y-1=q x^3 y^{3/2}(1+(1-x^2)y)\).
+At \((0,1)\) the derivative of the left minus right side in \(y\)
+is one. The analytic solution has \(y=1-x^2+O(x^3)\) and gives
+the unique admissible root for small positive \(x\). Hence
+\(\pi_n=\Gamma_\Delta n^{-3/2}(1+q n^{-1/2}+O(n^{-1}))\).
+The parenthesis is analytic in \(x\), so its change in one step is
+\(O(n^{-3/2})\) and \(\pi_n/\pi_{n+1}=1+3/(2n)+O(n^{-3/2})\).
+Rent descent implies \(N^*\to\infty\). Sandwiching \(k\) between
+adjacent rents gives the stated relative error for \(v_R\), then
+inverting the expansion gives the count. Solving the research equation
+yields
+\(\Lambda^*=F_0 c^{-\zeta}(v_R/(A_0 B c^\theta))^{1/\eta}
+=\Lambda_0 c^{-\gamma_R}(1+O(c^{2/3}))\).
+Multiplication by \(e_{N^*}=q(N^*+O(1))/(1-q)\) proves the formula.
+\end{proof}
+
+\paragraph{Ties and imitation.}
+If the discoverer also pays \(k\), its net rent is instead
+\(0\le\pi_{N^*}-k=O(c^{5/3})\). At \(k=\pi_N\) it vanishes under
+maximal entry, so research and mass vanish along these ties.
+Selecting \(N-1\) gives net rent asymptotic to \(3k/(2N)\) by the
+same ratio calculation. If imitation is excluded for at least one
+auction and the first price uses the monopoly impact of a one-auction
+game, the discoverer can trade once and stop, earning at least
+\(\Gamma_\Delta/2-k\) net by Gaussian projection. With that guarantee and
+\(e\ge e_1\), the research equation bounds mass away from zero for
+\(\zeta+\theta/\eta\ge0\). In the fast monopoly window the same
+conclusion holds since gross rent tends to \(G_{\max}>0\) and
+\(e_1\to2\).
+
+\paragraph{Remark (existence of the entry stage beyond the symmetric case).}
+For every finite pool a pure entry equilibrium exists whenever profits
+have the single-index form \(\pi_i(\mathcal N)=H_i(\Psi(\mathcal N))\)
+with \(\Psi\) non-increasing under inclusion and each \(H_i\) non-decreasing.
+Indeed the sets \(\{H_i\ge0\}\) are then half-lines; order the entrants by
+them, the largest half-line first, and admit each in turn if its profit is then
+nonnegative. A later admission leaves the index in the half-line of the entrant
+admitted, hence in those of all earlier ones, and an entrant that was refused
+would find an index that is no higher. For
+symmetric entrants with any count-dependent profit no monotonicity is
+needed. The monotonicity is sharp: with a second factor an entrant can
+raise another's profit, the entry stage can be matching pennies, and
+then the only equilibrium is the mixed profile
+\((\tfrac12,\tfrac12)\). No result of this chapter depends on this remark.
+

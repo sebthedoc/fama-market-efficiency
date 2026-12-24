@@ -15,7 +15,7 @@
 \providecommand{\pp}{}\renewcommand{\pp}{\mathfrak p}
 \providecommand{\Yt}{}\renewcommand{\Yt}{\widetilde Y}
 \providecommand{\Ad}{}\renewcommand{\Ad}{\mathcal A_T}
-\section{Closed loops without reaction delay, and the threshold ceiling under mesh refinement}\label{tz:sec}
+\section{Closed loops without reaction delay, and the ceiling for fixed thresholds under mesh refinement}\label{tz:sec}
 
 Section~\ref{rc:sec} leaves two things open. The loop in which the
 insider reacts to the current price, $\tau=0$, is constructed there only
@@ -25,8 +25,8 @@ filter runs of Numerical result~\ref{rc:num:bench} place one threshold
 profile above $F_c(k/3)$ by $0.00102$ on a single lattice and a single
 path.
 
-The first question has a positive answer for the rules that the chapter
-uses. The obstruction named in Remark~\ref{rc:rem:tau0} is that the law
+The first question has a positive answer for the rules that are
+used here. The obstruction named in Remark~\ref{rc:rem:tau0} is that the law
 of the loop changes along a fixed-point iteration. It disappears when
 two candidate prices are compared through their likelihood ratios under
 one reference measure, in the conditional mean-square norm, and the
@@ -409,6 +409,15 @@ $\eta(e)=M\,\mathrm{sign}(e)(|e|-L)_+$, for every $a>0$.
 \end{enumerate}
 \end{theorem}
 
+In words: the market in which the trader reacts to the current price exists and
+has only one law, for every rule that is linear plus bounded and Lipschitz and an
+initial value with a finite eighth moment. It is also the limit of the markets in
+which the trader reacts to an old price, as the delay goes to zero. The proof
+compares candidate prices through likelihood ratios under one reference measure,
+which avoids comparing the laws of two different loops. When the rule has a
+linear part, the price is conditioned on the history of orders and of quoted
+prices. The theorem does not say whether the second can be dropped.
+
 \begin{proof}
 (i) Take a reference system and the fixed point $p$ of
 Theorem~\ref{tz:thm:fp}. Under $\Pp^p$ put $B=B^p$ and $Q=\sz Y^p$. By
@@ -655,15 +664,13 @@ no wider priority is claimed.
 \end{itemize}
 \end{remark}
 
-Remark~\ref{rc:rem:tau0} should accordingly be read as follows. For
+This settles the point left open in Remark~\ref{rc:rem:tau0}. For
 $a>0$ the loop without delay exists for every bounded Lipschitz rule
 and, with public price history, for every penalised barrier rule; the
 lattice filters of Numerical results~\ref{la:num:filter}
-and~\ref{rc:num:bench} are discretisations of a loop that exists. The
-statement that existence is not proved for any nonlinear rule is
-withdrawn.
+and~\ref{rc:num:bench} are discretisations of a loop that exists.
 
-\subsection{The threshold ceiling under mesh refinement}\label{tz:sec:mesh}
+\subsection{The ceiling for fixed thresholds under mesh refinement}\label{tz:sec:mesh}
 
 Numerical result~\ref{rc:num:bench} left one question: is the excess of
 the barrier profile $(M,L)=(20,1.15)$ over $F_c(k/3)$ a property of the
@@ -783,14 +790,16 @@ the first two terms dominant; the extrapolated value exceeds the
 finest-step value $\Pi(h)$ by $0.00017$ to $0.00176$, which for $M=30$
 and $M=40$ is larger than the excess itself, so for those rows the sign
 rests on the extrapolation, while for $M=20$ the resolved finest-step
-values $0.55949$ to $0.55977$ already exceed $F_c(k/3)$. And there is no analytic
-mechanism: the small-$a$ expansion of Proposition~\ref{rc:prop:second}
+values $0.55949$ to $0.55977$ already exceed $F_c(k/3)$. And the sign is not proved
+at this benchmark. The small-$a$ expansion of Proposition~\ref{rc:prop:second}
 gives the opposite sign, which is not a contradiction because
 $aL^2\approx0.33$ at the benchmark is outside its range, but it means
 that the sign of $\mathfrak F-F_c(k/3)$ changes somewhere between
-$a=0.02$ and $a=\frac14$. Section~\ref{fb:sec} locates the change
-numerically near $a\approx0.15$ to $0.16$ at this rent; a reason for it
-is not known. By Theorem~\ref{tz:thm:loop} the
+$a=0.02$ and $a=\frac14$. Here $M$ and $L$ are constants, and nothing is
+said about thresholds that depend on the public state. Section~\ref{fb:sec} locates the change
+numerically near $a\approx0.15$ to $0.16$ at this rent;
+Proposition~\ref{ts:prop:crit} gives an exact necessary criterion for the
+positive sign. By Theorem~\ref{tz:thm:loop} the
 continuous-time loop that these runs discretise exists, with public
 price history, so the object whose surplus is estimated is defined.
 

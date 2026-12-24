@@ -540,6 +540,14 @@ at given variance it gives the insider the \emph{largest} fast-trading
 rent and leaves the \emph{smallest} lifetime-weighted error. The number
 \(1/3\) is a lower bound, attained only by the normal law.
 
+In words: the insider can trade on a normal variable that stands for the fact,
+exactly as in the Gaussian market, and the price translates the market's
+estimate of that variable into an estimate of the fact. The less the fact looks
+like a normal variable, the more is lost in the translation: the insider earns
+less, and the price is further from the fact. The statement concerns this
+equilibrium. It does not exclude others, and it is about one insider and
+continuous trade.
+
 \begin{corollary}[binary law]\label{ng:cor:binary}
 For \(v\in\{-1,+1\}\) with equal probability, \(h=\operatorname{sign}\),
 \[
@@ -562,8 +570,9 @@ by parts. The tail follows from \(\arcsin(1-\varepsilon)=\tfrac\pi2-\sqrt{2\vare
 The equilibrium for the two-point law and the constant
 \(\kappa=\sqrt{2/\pi}\) are due to \citet{backbaruch2004}; the error path
 and \(\phi^*\) are computed here from their equilibrium. No novelty is
-claimed for either. To our knowledge the expansion of the rent and the
-extremal statements of Corollary~\ref{ng:cor:extremal} are new.
+claimed for either. We are not aware of an earlier statement of the
+expansion of the rent or of the extremal statements of
+Corollary~\ref{ng:cor:extremal}.
 
 In general the error decays at rate \(2\nu\) with amplitude
 \(\E[h'(\xi)^2]/\Sigma_0\ge1\) when \(h'\in L^2\), and more slowly when
@@ -737,7 +746,7 @@ The crossover with the pure limit for \(m=2\) is
 \(z^*(2)=\sqrt{\phi^*}/\bigl(\sqrt{\phi^*}+\sqrt{1-\phi^*}\bigr)\).
 \end{proposition}
 \begin{proof}
-The proof of the fixed-\(z\) theorem of Chapter~\ref{sec:strategic} uses only the sandwich
+The proof of the fixed-\(z\) theorem of Section~\ref{sec:mixed-limits} uses only the sandwich
 \((k-\pi_2)/(\pi_1-\pi_2)\le(1-p_m)^{m-1}\le k/\pi_1\) and the limits of
 \(\pi_1,\pi_2,f_1,f_n\). The crossover solves
 \((1-2\phi^*)z^2+2\phi^*z=\phi^*\).
@@ -809,7 +818,7 @@ open. (e) For Laplace and Student-\(t\) only the
 one-shot game and the one-insider results are available; nothing is
 established about \(n\ge2\) with frequent trading. (f) The types in the
 heavy-tailed one-shot computation are truncated at \(|\xi|\le4\). (g) The
-disclosure theorems of Chapter~\ref{sec:strategic} are not revisited.
+disclosure theorems from Section~\ref{sec:dr-setting} on are not revisited.
 (h) The bounds of the next section are for symmetric laws; their open
 points are listed at its end.
 

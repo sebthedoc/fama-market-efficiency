@@ -1,0 +1,166 @@
+% piece of app_complements_b
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\section{Capital in error that learns}\label{cb:sec:learn}
+
+How long does a mispricing last when the capital that causes it learns
+from the record? The answer is given here conditionally on a sandwich
+between the mispricing and the posterior mean of the capital in error
+(Assumption~\ref{cb:ass:sw}), which is a premise and is not derived
+here from an equilibrium model. Under it, mean squared
+mispricing is bounded below through the time the posterior needs to
+reach the hurdle (Theorem~\ref{cb:thm:floor}) and above through the
+relative entropy of the truth from the prior predictive law
+(Theorem~\ref{cb:thm:ceiling}). The setting is that of the lots of
+Section~\ref{sec:q}, with a floor that decays as the pool learns
+instead of the constant floor $F_n$ used there.
+
+Lots of information arrive as a stationary marked point process of
+intensity $\lambda$, with lifetimes $L$. On each lot a pool of capital
+holds a prior $\Pi$ on an offset $b\in\R$ whose true value is $0$, and
+observes a record $B$ which under the truth is a standard Brownian
+motion in the age $a$ of the lot, independent of $L$; under offset $b$
+the pool believes that $B$ has drift $b$. Its posterior mean at age $a$
+is
+\[
+ \beta_a=\frac{\int b\,e^{bB_a-b^2a/2}\,\Pi(db)}
+ {\int e^{bB_a-b^2a/2}\,\Pi(db)} .
+\]
+
+\begin{assumption}[sandwich]\label{cb:ass:sw}
+There is $\kappa>0$ such that the mispricing $m_a$ of a live lot of age
+$a$ satisfies $\min\{\beta_a^2,\kappa\}\le m_a^2\le\beta_a^2$.
+\end{assumption}
+
+The lower bound says that correcting capital leaves an error of size
+$\kappa$ in place, as in Assumption~\ref{cb:ass:h} below, unless the
+pool's own error is smaller; the upper bound says that the price errs
+by no more than the pool. That the record is $B$, so that the pool does
+not learn from the price, is part of the premise. With errors of
+different lots orthogonal, Campbell's formula gives the stationary mean
+squared mispricing
+\[
+ \mathsf M=\lambda\,\E\int_0^Lm_a^2\,da .
+\]
+
+\begin{theorem}[time to learn and the floor]\label{cb:thm:floor}
+Let Assumption~\ref{cb:ass:sw} hold, let
+$\tau=\inf\{a:\beta_a^2\le\kappa\}$ and suppose $\beta_0>\sqrt\kappa$.
+Then $\mathsf M\ge\lambda\kappa\,\E\min\{L,\tau\}$. Moreover:
+\begin{enumerate}
+\item[(a)] if $\Pi=(1-F_0)\delta_{\sqrt s}+F_0\delta_0$ with
+ $\kappa<s$, then $\E\tau=2h/s$ with
+ $h=\operatorname{logit}(1-F_0)-\operatorname{logit}\sqrt{\kappa/s}>0$;
+\item[(b)] if $\Pi=N(\mu_0,v_0)$, then
+ $\E\tau=(\mu_0-\sqrt\kappa)/(v_0\sqrt\kappa)$;
+\item[(c)] if in addition $L$ is exponential with rate $\nu>0$, then in
+ both cases
+ \[
+ \E\min\{L,\tau\}=\varphi\,\min\{\E\tau,1/\nu\},\qquad
+ 1-e^{-1/c}\le\varphi\le1,
+ \]
+ where $c=\frac12+\sqrt{\frac14+2\nu/s}$ in case \textup{(a)} and
+ $c=\frac12\bigl(1+\sqrt{1+2\nu/\kappa}\bigr)$ in case \textup{(b)}.
+ The lower bound is attained when $\E\tau=1/\nu$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Before $\tau$ one has $\beta_a^2>\kappa$, hence $m_a^2\ge\kappa$. In
+(a), $\beta_a=\sqrt s\,\varpi_a$, where the log odds of the posterior
+weight $\varpi_a$ of $\sqrt s$ are
+$\operatorname{logit}(1-F_0)+\sqrt s\,B_a-sa/2$; so $\tau$ is the
+hitting time of $-h$ by $\sqrt s\,B_a-sa/2$, with mean $h/(s/2)$. In
+(b), $\beta_a=(\mu_0+v_0B_a)/(1+v_0a)$, so $\tau$ is the hitting time
+of $-d$ by $B_a-\sqrt\kappa\,a$, where
+$d=(\mu_0-\sqrt\kappa)/v_0$, with mean $d/\sqrt\kappa$. For (c),
+independence gives $\E\min\{L,\tau\}=(1-\E e^{-\nu\tau})/\nu$, and the
+Laplace transform of the hitting time of a level by a Brownian motion
+with drift gives $\E e^{-\nu\tau}=e^{-(c-1)h}$ in (a) and
+$\E e^{-\nu\tau}=e^{-d(\sqrt{\kappa+2\nu}-\sqrt\kappa)}$ in (b). In
+both cases the exponent is proportional to $\E\tau$, say
+$\vartheta\,\E\tau$. The quotient
+$(1-e^{-\vartheta\E\tau})/(\nu\min\{\E\tau,1/\nu\})$ decreases in
+$\E\tau$ up to $1/\nu$ and increases afterwards, and it is at most $1$
+because $\E\min\{L,\tau\}\le\min\{\E L,\E\tau\}$. At $\E\tau=1/\nu$ the
+exponent is $(c-1)s/(2\nu)$ in (a) and
+$(\kappa/\nu)(\sqrt{1+2\nu/\kappa}-1)$ in (b); both equal $1/c$,
+because $c(c-1)=2\nu/s$ in (a) and $c(c-1)=\nu/(2\kappa)$ in (b).
+\end{proof}
+
+\begin{theorem}[ceilings]\label{cb:thm:ceiling}
+Let $\Pi$ have bounded support or be Gaussian, and let
+Assumption~\ref{cb:ass:sw} hold. Let $\mathrm{KL}_t$ be the relative
+entropy of the true law of the record on $[0,t]$ from its prior
+predictive law. Then $\E\int_0^t\beta_a^2\,da=2\,\mathrm{KL}_t$, and
+$\mathsf M\le2\lambda\,\E\,\mathrm{KL}_L$. For $\Pi=N(\mu_0,v_0)$,
+\[
+ \mathrm{KL}_t=\tfrac12\log(1+v_0t)
+ -\frac{(v_0-\mu_0^2)\,t}{2(1+v_0t)} .
+\]
+If $\Pi$ has bounded support and $\Pi(\{0\})=F_0>0$, then:
+\begin{enumerate}
+\item[(a)] $\mathsf M\le2\lambda\log(1/F_0)$ for every law of the
+ lifetime;
+\item[(b)] for every $\epsilon>0$ the set of ages
+ $\{a<L:m_a^2>2\epsilon\}$ has expected length at most
+ $\log(1/F_0)/\epsilon$;
+\item[(c)] if arrivals are Poisson with independent marks, the
+ stationary probability that every live lot has $m^2\le2\epsilon$ is
+ at least $F_0^{\lambda/\epsilon}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The density of the predictive law with respect to Wiener measure on
+$[0,t]$ is
+\[
+ Z_t=\int e^{bB_t-b^2t/2}\,\Pi(db)
+ =\exp\Bigl(\int_0^t\beta\,dB-\frac12\int_0^t\beta^2\,da\Bigr).
+\]
+Under
+either hypothesis $\E\int_0^t\beta^2<\infty$, the stochastic integral
+has mean zero, and $\mathrm{KL}_t=-\E\log Z_t=\frac12\E\int_0^t\beta^2$.
+The bound on $\mathsf M$ follows from $m^2\le\beta^2$ and the
+independence of $L$ and $B$. In the Gaussian case
+$\E\beta_a^2=(\mu_0^2+v_0^2a)/(1+v_0a)^2$, which integrates to the
+stated formula. An atom at zero gives $Z_t\ge F_0$, hence
+$\mathrm{KL}_t\le\log(1/F_0)$ and (a). The set in (b) is contained in
+$\{a<L:\beta_a^2>2\epsilon\}$, whose length is at most
+$\int_0^L\beta^2/(2\epsilon)$. For (c), the number of live lots with
+$m^2>2\epsilon$ at a given date is Poisson with mean $\lambda$ times
+the expected length in (b).
+\end{proof}
+
+\begin{lemma}[a Laplace transform]\label{cb:lem:sech}
+Let $s>0$, $\nu>0$ and $dz=2s\tanh(z/2)\,dt+2\sqrt s\,dW$. The function
+\[
+ f(z)=\operatorname{sech}(z/2)\,e^{-\kappa_\nu z},\qquad
+ \kappa_\nu=\sqrt{\tfrac14+\tfrac{\nu}{2s}},
+\]
+solves $2sf''+2s\tanh(z/2)f'=\nu f$ with $f(0)=1$ and $0<f\le1$ on
+$[0,\infty)$, and the hitting time $\tau_0$ of zero satisfies
+$\E e^{-\nu\tau_0}=f(|z_0|)$.
+\end{lemma}
+
+\begin{proof}
+With $\mathsf g=\operatorname{sech}(z/2)$ one has
+$\mathsf g'=-\frac12\tanh(z/2)\,\mathsf g$ and
+$\mathsf g''=(\frac12\tanh^2(z/2)-\frac14)\,\mathsf g$, whence
+$f'=-(\frac12\tanh(z/2)+\kappa_\nu)f$ and
+$f''=(\frac12\tanh^2(z/2)+\kappa_\nu\tanh(z/2)+\kappa_\nu^2-\frac14)f$.
+So $2sf''+2s\tanh(z/2)f'=2s(\kappa_\nu^2-\frac14)f=\nu f$. For
+$z_0>0$ the process $e^{-\nu t}f(z_t)$ is a bounded martingale up to
+$\tau_0$, and it tends to zero on $\{\tau_0=\infty\}$; optional
+stopping gives the claim, and the case $z_0<0$ follows from the
+symmetry $z\mapsto-z$.
+\end{proof}
+
+The process $z$ of the lemma is the log odds of a two-point prior on
+$\{\sqrt s,-\sqrt s\}$ under its own predictive law, and $\tau_0$ is
+the first time at which the two hypotheses are equally likely. The
+lemma is recorded for that use. It is not a statement about an
+equilibrium of information acquisition, and none is claimed here.
+
+\endgroup

@@ -511,8 +511,8 @@ the second term is the value of future noise,
 \(\Lambda(0{+};v)=\cH^*(v)\)). The closed form needs neither \(y^*(t)\)
 nor the time integral, and atoms at the endpoints of the support need no
 special case. For the normal law, \(J=\lambda_t^{-1}[(v-y)^2+S_t]/2\). A
-numerical check in the companion repository confirms the agreement of
-the two expressions for the uniform law. The bound \eqref{n1:eq:brbound}
+numerical check, whose program is not distributed with this edition,
+confirms the agreement of the two expressions for the uniform law. The bound \eqref{n1:eq:brbound}
 says that the discrete optimal value is at most
 \((\lambda_0/\lambda_1)\,J(0,0;v)\) type by type, with
 \(\lambda_0/\lambda_1=\sqrt{2D/(k(1-k))}\to1\).
@@ -545,6 +545,14 @@ log-concave law and every heavy-tailed law with finite variance. The
 theorem does not assert that an exact equilibrium
 (\(\varepsilon=0\)) exists, nor that exact equilibria converge.
 \end{theorem}
+
+In words: at every auction interval there is an explicit strategy, with
+prices that are exact conditional expectations, that no other strategy
+beats by more than a small amount. That amount, and the distance of
+profit and error from their continuous-time values, shrink in proportion
+to the interval. The insider trades on the normal variable behind the
+fact as in the Gaussian market.
+
 \begin{proof}
 Condition (a) is Lemma~\ref{n1:lem:bayes}. For (b),
 Theorems~\ref{n1:thm:profile} and~\ref{n1:thm:br} give
@@ -667,13 +675,12 @@ of these works constructs an explicit profile with exact Bayesian
 pricing at a positive interval or bounds its deviation gain. A targeted
 literature search found no earlier statement of the Fenchel--Young
 supersolution, of the \(O(\Delta)\) approximate-equilibrium bound, or
-of the closed form of Remark~\ref{n1:rem:ct}. To our knowledge they are
-new.
+of the closed form of Remark~\ref{n1:rem:ct}.
 
 \subsection{Numerical verification}\label{n1:sec:num}
 
 The displays above were checked numerically (units \(s=1\); the
-computation is in the companion repository).
+program is not distributed with this edition).
 
 \begin{numresult}[identities and bounds]\label{n1:num:id}
 (A) The root \(k(q)\) of \eqref{n1:eq:root} reproduces the Gaussian
@@ -719,7 +726,7 @@ profile earns \((1-k)^2\) and Theorem~\ref{n1:thm:br} gives the bound \(1\):
 \(3\times10^{-4}\), which is the grid error. The pointwise bound
 \eqref{n1:eq:brbound} holds for every type computed. The relative gain over
 the profile is \(21\%\), \(5.7\%\), \(1.6\%\) for the binary law and at
-most \(1\%\) for the other two, against the proved bounds \(104\%\),
+most \(1.1\%\) for the other two, against the proved bounds \(104\%\),
 \(23\%\), \(6.3\%\). The gains for the uniform and Laplace laws at
 \(k=0.03\) (\(0.11\%\), \(0.08\%\)) are only a few times the grid error.
 \end{numresult}
@@ -1148,6 +1155,18 @@ Then \(x:=\Theta_2\sqrt\varepsilon\) satisfies
 Bound \textup{(i)} holds for every \(n\) and needs only \(d\ge d_-\) on the
 window.
 \end{theorem}
+
+In words: the theorem bounds the profit of two insiders in an equilibrium
+that satisfies two conditions near even beliefs: no insider who knows
+good news sells heavily, and the size of the signal in one auction hardly
+varies. If the signal per auction is large, the fact is learned fast and
+little is earned. If it is small, prices move little with orders, and
+either insider could sell out at a better profit than the two can share.
+Under the conditions of Corollary~\ref{br:cor:window} the profit
+therefore vanishes as auctions become frequent. The two conditions are
+checked numerically and not proved, and existence of the equilibrium is
+not proved.
+
 \begin{proof}
 Let \(R=2W(0)=\Theta_2/q\) and \(F=2e^{-L/2}\sqrt{2\ln2/(1-q^2)}\), so
 \(F\sqrt\varepsilon\le2\sqrt{2\ln2}\,e^{-L/2}=:\varrho\le2.36\,e^{-L/2}\).
@@ -1259,8 +1278,8 @@ with the bounded \(\Theta_3,\Theta_4\) found numerically.
 
 \subsection{Numerical verification}\label{br:sec:num}
 
-A numerical check in the companion repository tests every inequality of
-this section: the elementary inequalities used in the proofs;
+A numerical check, whose program is not distributed with this edition,
+tests every inequality of this section: the elementary inequalities used in the proofs;
 the one-step inequality of Lemma~\ref{br:lem:sell} for 4000 random parameter
 draws; Lemma~\ref{br:lem:flow} and Theorems~\ref{br:thm:ceil} and~\ref{br:thm:win}
 for random signal-size functions that are not equilibria; and, on the
@@ -1347,7 +1366,7 @@ the identity of \citet{guoshamaiverdu2005} with the profit identity of
 Lemma~\ref{br:lem:flow}. We know of no earlier statement of it for insider
 trading with a discrete fundamental, and a targeted literature search
 found none, either for it or for the bounds of Theorem~\ref{br:thm:main}
-and Corollary~\ref{br:cor:rate}. To our knowledge they are new.
+and Corollary~\ref{br:cor:rate}.
 \par\endgroup
 
 % ===== module ba =====

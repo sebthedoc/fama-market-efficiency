@@ -11,7 +11,7 @@
 \providecommand{\X}{}\renewcommand{\X}{\mathfrak X}
 \providecommand{\conc}{}\renewcommand{\conc}{\operatorname{conc}}
 \providecommand{\hb}{}\renewcommand{\hb}{\bar h}
-The pathwise second law of Chapter~\ref{ch:mechanism-fragility} rests
+The pathwise second law of Section~\ref{sec:pathwise} rests
 on the regular filter assumption, whose clauses (R1) to (R7) are
 listed in Section~\ref{sec:filter-regularity}. That section verifies
 them when the observation is linear with a constant loading, and its
@@ -53,7 +53,7 @@ and a Gaussian prior (Proposition~\ref{lf:P:loop}).
 
 The theorems of both parts are statements about the filter of a given
 order-flow rule. They do not construct an equilibrium. The linear
-equilibrium rules of the earlier chapters are unbounded; with a
+equilibrium rules of Chapter~\ref{sec:cap} are unbounded; with a
 constant loading they are covered by
 Section~\ref{sec:filter-regularity}, and with a history-dependent
 loading by the second part. Remark~\ref{fr1:R:strategic} states which
@@ -82,8 +82,8 @@ Fisher-information clauses (R1) to (R7) in the form of
 Theorems~\ref{lf:T:rep}--\ref{lf:T:exp}. Likewise, no earlier statement
 of the envelope \eqref{fr1:eq:env} with its explicit constant, of
 Theorem~\ref{fr1:T:bal} or of Corollary~\ref{fr1:C:floor} was found;
-novelty is claimed, to our knowledge, for these model-specific
-statements only.
+we claim novelty for these model-specific
+statements only, as far as that search goes.
 
 \section{Setting, assumptions and results}\label{mod:fr1}
 
@@ -92,13 +92,13 @@ Notation follows Section~\ref{sec:filter-regularity}:
 $\varphi_v(z)=(2\pi v)^{-1/2}e^{-z^2/(2v)}$, primes are derivatives in
 $x$, and $C_b^k$ is the space of bounded functions with bounded
 continuous derivatives up to order $k$. Throughout this appendix $T$ is
-a time horizon, as in the first section of
-Chapter~\ref{ch:mechanism-fragility}, and not a trading capacity; $x$
+a time horizon, as at the beginning of
+Section~\ref{sec:pathwise}, and not a trading capacity; $x$
 is the state variable; $h$ is the observation drift; $A_t$ is the
 envelope process of Theorem~\ref{fr1:T:reg} and not the function
 $A(V)$ of Chapter~\ref{sec:cap}; and $\kappa(\cdot)$ is the modulus of
 clause (H3) below, while the constant called $\kappa$ in the stopped
-scalar noise floor of Chapter~\ref{ch:mechanism-fragility} appears
+scalar noise floor of Section~\ref{sec:pathwise} appears
 here only as $\ell^2$.
 
 \begin{assumption}[state and initial law]\label{fr1:A:state}
@@ -134,7 +134,7 @@ continuous $(\F_t)$ adapted process with values in $\R^n$, and:
 \begin{enumerate}[label=(H\arabic*)]
 \item $\psi_j\in C_b^3$, and $x\psi_j'$, $x\psi_j''$ are bounded if
  $a\ne0$;
-\item $h^\flat$ is measurable, four times continuously differentiable
+\item $h^\flat$ is Borel measurable in $(x,p)$, four times continuously differentiable
  in $x$, and $|\partial_x^jh^\flat|\le\hb$ for $j\le3$;
 \item there is a nondecreasing $\kappa:[0,\infty)\to[0,\infty)$ with
  $\|(1+|a||x|)\,\partial_x^jh^\flat(\cdot,p)\|_{L^2(\R)}\le\kappa(|p|)$
@@ -269,7 +269,7 @@ For the conditional density $f_t$ of $\mu_t$ given $\F_t$ use the
 notation of Section~\ref{sec:filter-regularity}, with the linear
 response $c(x-m_t)$ of that section replaced by
 $u_t=h_t-\pi_th_t$, as in the general definition at the beginning of
-Chapter~\ref{ch:mechanism-fragility}:
+Section~\ref{sec:pathwise}:
 $\bar B_t=Y_t-\int_0^t\pi_sh_s\,ds$, $H_t=-\int f_t\log f_t$,
 $I_t=\tfrac12\pi_tu_t^2$, $g_t=-\int f_t\log f_t\,u_t$,
 $J_t=\int(f_t')^2/f_t$, $V_t=\pi_t(x-\pi_tx)^2$,
@@ -300,6 +300,18 @@ with $C_0$ depending only on $a,S,T,\|b_0\|_{C^2}$ and the constants of
 Assumption~\ref{fr1:A:state}.
 \end{theorem}
 
+\paragraph{Remark (in words).}
+Suppose the order rate is a bounded smooth function of the current value,
+and its shape may depend on what the public has seen. Suppose also that
+the value itself moves with Brownian noise. Then the public's conditional
+distribution of the value has a smooth positive density. Its tails lie between two
+Gaussian curves at all times up to the horizon, with constants that
+depend on the observed path. This is enough for every step of the
+entropy calculation. The theorem takes the trading rule as given: it does
+not say that the rule is an equilibrium or that a price consistent with
+it exists. It does not cover unbounded rates or a value without Brownian
+noise.
+
 \begin{theorem}[entropy balance]\label{fr1:T:bal}
 Under the hypotheses of Theorem~\ref{fr1:T:reg}, simultaneously for
 $t\le T$,
@@ -309,7 +321,7 @@ $t\le T$,
 \]
 with $I_t\le\min\{2\hb^2,\tfrac12\ell^2V_t\}$ and
 $P_t\ge-a-\|b_0'\|_\infty+\tfrac S2V_t^{-1}$, and the Ville inequality
-of Chapter~\ref{ch:mechanism-fragility} applies. If in addition
+of Section~\ref{sec:pathwise} applies. If in addition
 $\E\int_0^T\kappa(|p_s|)^8ds<\infty$ (automatic when
 $h^\flat=0$ or $\kappa$ is bounded), then
 $\E\sup_{t\le T}H_t^2<\infty$, $M$ is a square-integrable martingale,
@@ -320,9 +332,22 @@ $\E\int_0^TJ_t\,dt<\infty$ and
 \]
 \end{theorem}
 
+\paragraph{Remark (in words).}
+Entropy measures how uncertain the public is about the value. News and
+the drift of the value change it at the rate \(P\), and the order flow
+lowers it at the rate \(I\). On every path the two sides differ only by
+the fluctuation \(M\), which comes from the surprises in the order flow.
+If the feedback variable has enough moments, \(M\) has mean zero and the
+balance also holds for averages. The order flow can remove uncertainty
+only at a bounded rate, because the order rate is bounded. The theorem is an
+identity for a given rule. It gives a lower bound for the error only
+together with the inequality between \(I\) and \(V\) in the next
+corollary.
+
 \begin{corollary}[noise floor for nonlinear order flow]\label{fr1:C:floor}
-Let $b_0=0$, $a\ge0$ and $\ell>0$. Then $2I_t\le\ell^2V_t$, so the
-stopped scalar noise floor of Chapter~\ref{ch:mechanism-fragility}
+Under the hypotheses of Theorem~\ref{fr1:T:reg} let $b_0=0$, $a\ge0$
+and $\ell>0$. Then $2I_t\le\ell^2V_t$, so the
+stopped scalar noise floor of Section~\ref{sec:pathwise}
 holds with its constant $\kappa$ equal to $\ell^2$ and with $\bar K=0$:
 for a public stopping time $\tau$ with $0<\E\tau<\infty$ satisfying the
 hypotheses of that corollary,
@@ -339,7 +364,8 @@ $2I_t=\operatorname{Var}h_t(X)=\tfrac12\E(h_t(X)-h_t(X'))^2
 \le\tfrac12\ell^2\E(X-X')^2=\ell^2V_t$. Under the moment condition,
 $M$ is a square-integrable martingale on $[0,T]$ and
 $\E\sup_{t\le T}|H_t|<\infty$ by Theorem~\ref{fr1:T:bal}, the rates $I$
-and $\pi(b')$ are bounded, and $\E\int_0^TV_t\,dt<\infty$, which are
+and $\pi(b')$ are bounded, $\E\int_0^TV_t^{-1}dt\le\E\int_0^TJ_t\,dt<\infty$,
+and $\E\int_0^TV_t\,dt<\infty$, which are
 the hypotheses of the expectation form of the Ville inequality and of
 the corollary for $\tau\le T$.
 \end{proof}
@@ -356,7 +382,7 @@ price $p_t$ that is itself a continuous functional of the order-flow
 path. The rule may be an equilibrium rule or any other rule; the
 theorems take it as given. An example is a bounded sigmoid rate
 $\mathsf x=\sigma_z\varsigma(c_0(\mu_t-p_t))$ against the frozen linear
-price rule $dp_t=-ap_t\,dt+\lambda\,dQ_t$ of Section~\ref{mod:ad}:
+price rule $dp_t=-ap_t\,dt+\lambda\,dQ_t$ of Section~\ref{mod:ad} (Part~4):
 there $p$ is an explicit continuous functional of the order-flow
 path, $\kappa(|p|)\le C(1+|a||p|)$ and, for a deterministic initial
 value $p_0$ (or $\E|p_0|^8<\infty$), $\sup_{t\le T}\E|p_t|^8<\infty$,
@@ -381,8 +407,9 @@ trader's own past orders beyond what the public history reveals, a
 private randomization, or a second private signal: then $h_t(\cdot)$
 is not a public function. Third, a bounded nonlinear rate with a state
 without a Brownian component ($S=0$); for the linear rate $S=0$ is
-allowed in Theorem~\ref{lf:T:reg}. Fourth, existence of an equilibrium in bounded strategies is
-not addressed: no result of this monograph exhibits one, so the
+allowed in Theorem~\ref{lf:T:reg}. Fourth, existence of an exact equilibrium in bounded strategies with the
+full record is not proved. With a ceiling on the rate and a finite horizon there are
+$\varepsilon$-equilibria for every $\varepsilon>0$ (Theorem~\ref{ge:thm:fulleps}, Part~5). The
 theorems cover bounded strategic order flow conditionally on its
 being specified.
 \end{remark}
@@ -420,7 +447,8 @@ follows.
  sublinear growth, which is not done here.
 \item The weights $|a||x|$ appear only when $a\ne0$. They come from
  the term $ax\,\partial_x\phi$ in the potential of the gauged
- equation. Any sigmoid response satisfies them.
+ equation. Responses whose first four derivatives decay at least like
+ $|x|^{-2}$, such as $\tanh$ and $\arctan$, satisfy them.
 \item The $C^2$ regularity, the Gaussian envelopes and the linear
  growth of the score of $f_0$ make the clauses hold on the closed
  interval $[0,T]$. They are not expected to be needed on $[t_0,T]$ with
@@ -791,9 +819,10 @@ constants depending on $n$.
 $f|\log f|\le C_n(1+x^2)e^{-x^2/n}$. (R3): Step~3 and
 Lemma~\ref{fr1:L:frozen}(i); $L^*f_t(x)$ is a measurable functional of
 the continuous adapted field, and $u_t=h_t-\pi_th_t$ is predictable
-because the loadings $\theta^j_t$ are predictable and $p_t$,
-$\int\psi_jf_t$ and $\int h^\flat(x,p_t)f_t(x)\,dx$ are continuous and
-adapted. (R4): the same integrable
+because the loadings $\theta^j_t$ are predictable, $p_t$, $f_t(x)$ and
+$\int\psi_jf_t$ are continuous and adapted, and $h^\flat$ is Borel
+measurable in $(x,p)$, so that $h^\flat(x,p_t)$ and, by Fubini's
+theorem, $\int h^\flat(x,p_t)f_t(x)\,dx$ are predictable. (R4): the same integrable
 bound and dominated convergence. (R5): each of $|a|f$, $|a||x||f'|$,
 $|b_0'|f$, $|b_0||f'|$ and $\tfrac S2|f''|$, multiplied by
 $1+|\log f|$, is at most $C_n(1+|x|)^3e^{-x^2/n}$, and
@@ -807,7 +836,7 @@ $\int|(f\log f)'|=\int|1+\log f||f'|$ are finite.
 
 \begin{proof}[Proof of Theorem~\ref{fr1:T:bal}]
 The pathwise balance is the entropy balance theorem of
-Chapter~\ref{ch:mechanism-fragility}, whose hypothesis is
+Section~\ref{sec:pathwise}, whose hypothesis is
 Theorem~\ref{fr1:T:reg}; $K=0$,
 $\operatorname{div}b=b'=-a+b_0'$, and $J\ge1/V$ is part of that
 theorem. $I_t\le2\hb^2$ since $|u|\le2\hb$, and
@@ -852,11 +881,11 @@ outside Assumption~\ref{fr1:A:state}; and the vector case, which is
 described in Remark~\ref{fr1:R:essential}(vi) and not proved.
 Remark~\ref{lf:R:scope} lists what remains open for the linear
 response. A
-numerical check in the companion repository integrates a feedback
+numerical check distributed with this edition integrates a feedback
 channel $h=1.2\tanh(1.5(x-\pi_tx))$ on a grid and reproduces the
 pathwise balance with a residual that decreases with the time step
-(from $3\times10^{-2}$ to about $10^{-3}$ over a sixteenfold
-refinement). It is a consistency check of the identities and not
+(the larger residual of two runs falls from $3\times10^{-2}$ to
+$2\times10^{-3}$ over a sixteenfold refinement). It is a consistency check of the identities and not
 evidence for the analytic clauses.
 \end{remark}
 \par\endgroup
