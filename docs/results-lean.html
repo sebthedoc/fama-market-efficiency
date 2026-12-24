@@ -16,6 +16,7 @@
         <a href="results.html">Main Results</a>
         <a href="implications.html">Implications</a>
         <a href="empirical.html">Empirical</a>
+        <a href="literature.html">Literature</a>
         <a class="active" href="results-lean.html">Lean 4</a>
         <a href="method.html">How It Was Built</a>
         <a href="reviews.html">Reviews</a>
@@ -27,9 +28,9 @@
   <main>
 <p class="kicker">Formal verification</p>
 <h1>Lean 4 Formal Cores</h1>
-<p class="lead">133 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 cores added in v38.0, 3 in v39.0 and 2 in v40.0), 72,953 lines and 4,037 theorem and lemma declarations, with no <code>sorry</code>, <code>admit</code>, <code>native_decide</code> or declared axiom. One lake build compiles all of them. A recorded transitive audit of the 9,744 constants compiled from the first 125 modules, a 63-declaration audit of the v38.0 cores, a 50-declaration audit of the v39.0 cores and a 77-declaration audit of the v40.0 cores reach only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The monograph PDF, typeset before the v40.0 cores joined the build, describes them as compiled separately.</p>
+<p class="lead">133 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 in <code>FamaV380</code>, 3 in <code>FamaV390</code> and 2 in <code>FamaV400</code>), 72,953 lines and 4,037 theorem and lemma declarations, with no <code>sorry</code>, <code>admit</code>, <code>native_decide</code> or declared axiom. One lake build compiles all of them. A recorded transitive audit of the 9,744 constants compiled from the first 125 modules, a 63-declaration audit of the <code>FamaV380</code> cores, a 50-declaration audit of the <code>FamaV390</code> cores and a 77-declaration audit of the <code>FamaV400</code> cores reach only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The monograph PDF, typeset before the <code>FamaV400</code> cores joined the build, describes them as compiled separately.</p>
 <div class="stat-row">
-<div class="stat"><div class="stat-value">133</div><div class="stat-label">Modules: 71 core + 18 standalone + 36 multi-file + 8 in v38.0 to v40.0</div></div>
+<div class="stat"><div class="stat-value">133</div><div class="stat-label">Modules: 71 core + 18 standalone + 36 multi-file + 8 in FamaV380 to FamaV400</div></div>
 <div class="stat"><div class="stat-value">72,953</div><div class="stat-label">Lines</div></div>
 <div class="stat"><div class="stat-value">4,037</div><div class="stat-label">Theorem and lemma declarations (3,155 and 882)</div></div>
 <div class="stat"><div class="stat-value">9,744</div><div class="stat-label">Compiled constants audited (first 125 modules)</div></div>
@@ -43,9 +44,9 @@
 <tr><td>Fama (core)</td><td class="num">71</td><td class="num">43,682</td><td class="num">2,510</td></tr>
 <tr><td>FamaCited (single file)</td><td class="num">18</td><td class="num">10,651</td><td class="num">537</td></tr>
 <tr><td>FamaMultifile</td><td class="num">36</td><td class="num">14,220</td><td class="num">813</td></tr>
-<tr><td>FamaV380 (v38.0 cores)</td><td class="num">3</td><td class="num">735</td><td class="num">46</td></tr>
-<tr><td>FamaV390 (v39.0 cores)</td><td class="num">3</td><td class="num">1,013</td><td class="num">53</td></tr>
-<tr><td>FamaV400 (v40.0 cores)</td><td class="num">2</td><td class="num">2,652</td><td class="num">78</td></tr>
+<tr><td>FamaV380</td><td class="num">3</td><td class="num">735</td><td class="num">46</td></tr>
+<tr><td>FamaV390</td><td class="num">3</td><td class="num">1,013</td><td class="num">53</td></tr>
+<tr><td>FamaV400</td><td class="num">2</td><td class="num">2,652</td><td class="num">78</td></tr>
 <tr><td>Built</td><td class="num">133</td><td class="num">72,953</td><td class="num">4,037</td></tr>
 </tbody>
 </table></div>
@@ -227,7 +228,7 @@ lake build</pre>
 <tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/cited/multifile/Fama/ThmJ/Staircase.lean"><code>Fama/ThmJ/Staircase.lean</code></a></td><td class="num">758</td><td class="num">55</td></tr>
 </tbody>
 </table></div></details>
-<details class="claim-card"><summary><strong>v38.0 cores</strong>: 3 modules, 735 lines, 46 declarations</summary>
+<details class="claim-card"><summary><strong>FamaV380 cores</strong>: 3 modules, 735 lines, 46 declarations</summary>
 <div class="table-wrap"><table>
 <thead><tr><th>File</th><th>Lines</th><th>Theorem and lemma</th></tr></thead>
 <tbody>
@@ -236,7 +237,7 @@ lake build</pre>
 <tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v380_cores/HiddenEntryRelaxationCore.lean"><code>HiddenEntryRelaxationCore.lean</code></a></td><td class="num">186</td><td class="num">11</td></tr>
 </tbody>
 </table></div></details>
-<details class="claim-card"><summary><strong>v39.0 cores</strong>: 3 modules, 1,013 lines, 53 declarations</summary>
+<details class="claim-card"><summary><strong>FamaV390 cores</strong>: 3 modules, 1,013 lines, 53 declarations</summary>
 <div class="table-wrap"><table>
 <thead><tr><th>File</th><th>Lines</th><th>Theorem and lemma</th></tr></thead>
 <tbody>
@@ -245,7 +246,7 @@ lake build</pre>
 <tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v390_cores/RoundTripCertificateCore.lean"><code>RoundTripCertificateCore.lean</code></a></td><td class="num">328</td><td class="num">14</td></tr>
 </tbody>
 </table></div></details>
-<details class="claim-card"><summary><strong>v40.0 cores</strong>: 2 modules, 2,652 lines, 78 declarations</summary>
+<details class="claim-card"><summary><strong>FamaV400 cores</strong>: 2 modules, 2,652 lines, 78 declarations</summary>
 <div class="table-wrap"><table>
 <thead><tr><th>File</th><th>Lines</th><th>Theorem and lemma</th></tr></thead>
 <tbody>
@@ -259,7 +260,7 @@ lake build</pre>
   <footer class="site-footer">
     <div class="footer-inner">
       <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
-      <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
+      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
     </div>
   </footer>
 </body>

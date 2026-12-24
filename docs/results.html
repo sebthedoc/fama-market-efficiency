@@ -16,6 +16,7 @@
         <a class="active" href="results.html">Main Results</a>
         <a href="implications.html">Implications</a>
         <a href="empirical.html">Empirical</a>
+        <a href="literature.html">Literature</a>
         <a href="results-lean.html">Lean 4</a>
         <a href="method.html">How It Was Built</a>
         <a href="reviews.html">Reviews</a>
@@ -55,27 +56,27 @@
 <h2>Further results</h2>
 <ul><li>A better public report can raise terminal pricing error by up to two thirds of prior variance.</li></ul>
 <ul>
-<li>New in v40.0: with <em>N</em> &ge; 2 insiders there are no profitable round trips on a moving fundamental, for all primitives (Theorem 7.84, Section 7.15). With <em>N</em> = 1 this is proved only in explicit ranges.</li>
-<li>New in v40.0: every equilibrium of the on-demand capacity game whose price rule is square integrable on Brownian paths earns surplus at least <em>F</em><sub>c</sub>(2<em>k</em>/&pi;), 0.4656 at the benchmark, and no stationary equilibrium has a constant-impact linear price (Section 10.13; no equilibrium is shown to exist).</li>
-<li>New in v40.0: threshold rules cross <em>F</em><sub>c</sub>(<em>k</em>/3) near <em>a</em><sub>*</sub> &asymp; 0.15 to 0.16 (Section 10.14; numerical only).</li>
-<li>New in v40.0: two more Lean 4 cores, the sharp reverse Pinsker constant on every finite simplex and the Jacobi lot-corner algebra (the latter conditional on an assumed transition path).</li>
-<li>Added in v39.0: privately randomised push decoys with exact retraction reach variance <em>V</em> &le; <em>CF</em> / ln(1/<em>F</em>) at profit <em>F</em> for every <em>a</em> &ge; 0, so no lower bound linear in <em>F</em> holds even for a Brownian fundamental (Section 10.12; prescribed profiles).</li>
-<li>Added in v39.0: no decoy or silent-state burst profile is an equilibrium of the capacity game, and every rational-coin equilibrium of the push decoy has negative profit.</li>
-<li>Added in v39.0: independent private signals at generic costs. The exact best response adds one private state per step, and its gain falls geometrically to rounding error in all 34 tested economies (observed, not proved; Section 7.14).</li>
-<li>Added in v39.0: the round-trip condition <em>Q</em> &le; 0 is proved for every lot-corner transition path at every capacity rent, and below an explicit capacity threshold for a moving fundamental.</li>
-<li>Added in v39.0: the threshold-ceiling lattice study is complete, 11 of 11 runs, pooled 0.56006 (s.e. 0.00002) against <em>F</em><sub>c</sub>(<em>k</em>/3) = 0.55848 (floating point, no interval certificate).</li>
-<li>Added in v38.0, correction: the transition proposition (<code>jbs:prop:path</code>, Proposition 7.33) of v36.0 and v37.0 was false as stated. A bounded solution of the transition system with the capacity condition is an equilibrium against all orders and capacities if and only if the round-trip form <em>Q</em> is nonpositive; if <em>Q</em> takes a positive value the payoff is unbounded. No published number is withdrawn.</li>
-<li>Added in v38.0: question (O2) is decided in the negative. For a mean-reverting Gaussian fundamental, privately randomised decoy bursts reach variance <em>V</em> &le; <em>CF</em> / &radic;(ln(1/<em>F</em>)) at profit <em>F</em>, so no lower bound linear in <em>F</em> holds (Section 10.11; prescribed profiles, not equilibria; the order of the least variance is open).</li>
-<li>Added in v38.0: a verification theorem for Law I on access schedules, and the sharp constant <em>K</em>(<em>q</em>) = <em>L</em>(<em>q</em><sub>min</sub>) for every finite state space (Section 1.7).</li>
-<li>Added in v38.0: independent private signals in closed form on a one-parameter family of costs, and existence for the transition system near the largest capacity rent (Section 7.13).</li>
-<li>Added in v38.0: closed loops without delay for bounded Lipschitz rules, unique in law, as weak solutions (Section 10.10); the benchmark surplus study above the ceiling is floating point only.</li>
-<li>Added in v37.0: in continuous time with power utility and an Ornstein-Uhlenbeck forecast (the Kim-Omberg economy), Law I fails at every horizon when risk aversion exceeds one and the shocks are sufficiently negatively correlated, by up to 2.23 times the quadratic benchmark in the benchmark case.</li>
-<li>Added in v37.0: with a mean-reverting fundamental and capacity on demand, public periodic Gaussian bursts leave no positive error floor across all adapted profiles. In v38.0 a rule that reads its phase from order flow attains the same rate without a public schedule.</li>
-<li>Added in v37.0: the capacity collapse bound follows from the innovations theorem alone for order rules of linear growth, closed loops exist at every reaction delay &tau; &gt; 0, and Lipschitz rules obey a sharp Fisher bound.</li>
-<li>Added in v37.0: the trading-stage gap equation of the batch economy has a monotone left side <em>D</em><sub>N</sub>, so its equilibrium is unique; with private own desks, research accounts for 26 to 97 per cent of the excess over the floor (numerical, 25 entry points).</li>
-<li>Added in v37.0: the Poisson-pool price-error floor under hidden entry, <em>L</em><sub>&infin;</sub>(1) &gt; 0.611, is interval-certified (Certificate A.43).</li>
+<li>With <em>N</em> &ge; 2 insiders there are no profitable round trips on a moving fundamental, for all primitives (Theorem 7.84, Section 7.15). With <em>N</em> = 1 this is proved only in explicit ranges.</li>
+<li>Every equilibrium of the on-demand capacity game whose price rule is square integrable on Brownian paths earns surplus at least <em>F</em><sub>c</sub>(2<em>k</em>/&pi;), 0.4656 at the benchmark, and no stationary equilibrium has a constant-impact linear price (Section 10.13; no equilibrium is shown to exist).</li>
+<li>Threshold rules cross <em>F</em><sub>c</sub>(<em>k</em>/3) near <em>a</em><sub>*</sub> &asymp; 0.15 to 0.16 (Section 10.14; numerical only).</li>
+<li>Two more Lean 4 cores, the sharp reverse Pinsker constant on every finite simplex and the Jacobi lot-corner algebra (the latter conditional on an assumed transition path).</li>
+<li>Privately randomised push decoys with exact retraction reach variance <em>V</em> &le; <em>CF</em> / ln(1/<em>F</em>) at profit <em>F</em> for every <em>a</em> &ge; 0, so no lower bound linear in <em>F</em> holds even for a Brownian fundamental (Section 10.12; prescribed profiles).</li>
+<li>No decoy or silent-state burst profile is an equilibrium of the capacity game, and every rational-coin equilibrium of the push decoy has negative profit.</li>
+<li>Independent private signals at generic costs. The exact best response adds one private state per step, and its gain falls geometrically to rounding error in all 34 tested economies (observed, not proved; Section 7.14).</li>
+<li>The round-trip condition <em>Q</em> &le; 0 is proved for every lot-corner transition path at every capacity rent, and below an explicit capacity threshold for a moving fundamental.</li>
+<li>The threshold-ceiling lattice study is complete, 11 of 11 runs, pooled 0.56006 (s.e. 0.00002) against <em>F</em><sub>c</sub>(<em>k</em>/3) = 0.55848 (floating point, no interval certificate).</li>
+<li>Correction: the transition proposition (<code>jbs:prop:path</code>, Proposition 7.33) of v36.0 and v37.0 was false as stated. A bounded solution of the transition system with the capacity condition is an equilibrium against all orders and capacities if and only if the round-trip form <em>Q</em> is nonpositive; if <em>Q</em> takes a positive value the payoff is unbounded. No published number is withdrawn.</li>
+<li>Question (O2) is decided in the negative. For a mean-reverting Gaussian fundamental, privately randomised decoy bursts reach variance <em>V</em> &le; <em>CF</em> / &radic;(ln(1/<em>F</em>)) at profit <em>F</em>, so no lower bound linear in <em>F</em> holds (Section 10.11; prescribed profiles, not equilibria; the order of the least variance is open).</li>
+<li>A verification theorem for Law I on access schedules, and the sharp constant <em>K</em>(<em>q</em>) = <em>L</em>(<em>q</em><sub>min</sub>) for every finite state space (Section 1.7).</li>
+<li>Independent private signals in closed form on a one-parameter family of costs, and existence for the transition system near the largest capacity rent (Section 7.13).</li>
+<li>Closed loops without delay for bounded Lipschitz rules, unique in law, as weak solutions (Section 10.10); the benchmark surplus study above the ceiling is floating point only.</li>
+<li>In continuous time with power utility and an Ornstein-Uhlenbeck forecast (the Kim-Omberg economy), Law I fails at every horizon when risk aversion exceeds one and the shocks are sufficiently negatively correlated, by up to 2.23 times the quadratic benchmark in the benchmark case.</li>
+<li>With a mean-reverting fundamental and capacity on demand, public periodic Gaussian bursts leave no positive error floor across all adapted profiles. A rule that reads its phase from order flow attains the same rate without a public schedule.</li>
+<li>The capacity collapse bound follows from the innovations theorem alone for order rules of linear growth, closed loops exist at every reaction delay &tau; &gt; 0, and Lipschitz rules obey a sharp Fisher bound.</li>
+<li>The trading-stage gap equation of the batch economy has a monotone left side <em>D</em><sub>N</sub>, so its equilibrium is unique; with private own desks, research accounts for 26 to 97 per cent of the excess over the floor (numerical, 25 entry points).</li>
+<li>The Poisson-pool price-error floor under hidden entry, <em>L</em><sub>&infin;</sub>(1) &gt; 0.611, is interval-certified (Certificate A.43).</li>
 <li>A joint budget theorem places research cost, rented capacity and entry in one economy, where the floor strictly exceeds the sum of the single-cost floors.</li>
-<li>Added in v36.0: the Law I instrumental-value hypothesis derived from preferences where it can be (with its failure cases), an unconditional price-error floor under hidden entry, Law IV with capacity rented on demand, and one batch equilibrium with research, capacity, deadline and free entry solved in the symmetric linear class. These are prose proofs; a standalone Lean core added in v38.0 covers only the dual relaxation behind the hidden-entry floor.</li>
+<li>The Law I instrumental-value hypothesis derived from preferences where it can be (with its failure cases), an unconditional price-error floor under hidden entry, Law IV with capacity rented on demand, and one batch equilibrium with research, capacity, deadline and free entry solved in the symmetric linear class. These are prose proofs; a standalone Lean core covers only the dual relaxation behind the hidden-entry floor.</li>
 <li>Order flow can be exactly uninformative about off-equilibrium deviations, and delayed verification loses power exponentially in the lag.</li>
 <li>At the benchmark calibration the long-horizon value of a secret audit date with a single bond is certified to lie in [0.0073977, 0.0109828], a bracket ratio of 1.485x (previously 2.27). The lower end is an interval certificate that takes the two-account bond theorem (Theorem F.49) as given.</li>
 <li>Exact discrete equilibrium with one insider and a binary value exists in one auction at any public belief, and in two auctions with a position limit in the first.</li>
@@ -141,7 +142,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
-      <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
+      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
     </div>
   </footer>
 </body>

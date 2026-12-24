@@ -16,6 +16,7 @@
         <a href="results.html">Main Results</a>
         <a href="implications.html">Implications</a>
         <a href="empirical.html">Empirical</a>
+        <a href="literature.html">Literature</a>
         <a href="results-lean.html">Lean 4</a>
         <a href="method.html">How It Was Built</a>
         <a href="reviews.html">Reviews</a>
@@ -37,8 +38,6 @@
 <p class="hero-repo" style="margin:0 0 1.25rem; font-size:0.95rem;"><strong>GitHub repository (code, Lean 4, certificates):</strong> <a href="https://github.com/sebthedoc/the-price-of-being-right">https://github.com/sebthedoc/the-price-of-being-right</a> &middot; <strong>DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25591132">10.5281/zenodo.25591132</a></p>
 
 <p class="small-note doi-note"><strong>Zenodo:</strong> version DOI <a href="https://doi.org/10.5281/zenodo.25591132">10.5281/zenodo.25591132</a> (<code>v40.1</code>); concept DOI <a href="https://doi.org/10.5281/zenodo.25565264">10.5281/zenodo.25565264</a>, which resolves to the latest archived edition.</p>
-
-<div class="callout"><strong>New in v40.0.</strong> No round trips for <em>N</em> &ge; 2 (Theorem 7.84); a mimicry principle that bounds the surplus of every equilibrium with a square-integrable price rule below (Section 10.13; existence is open); a numerical sign change of a threshold gap near <em>a</em><sub>*</sub> &asymp; 0.15 to 0.16 (Section 10.14); two new Lean 4 cores.</div>
 
 <aside class="callout review-callout" aria-label="How to review this monograph properly" style="border-left:4px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0;">
 <p><strong>How to review this monograph properly.</strong> This work spans 769 pages, 133 Lean 4 modules, and Python verification scripts. <strong>Uploading the PDF alone to a plain chat interface typically reads only the introduction and summary tables.</strong> Proper review requires an agent harness or a local repository checkout that can inspect full proofs and execute checks directly. Start with:</p>
@@ -115,13 +114,13 @@
 <p style="margin:0.55rem 0 0; font-size:0.9rem;"><a href="finding-5-verification.html">Read the full explanation &rarr;</a></p></div>
 
 <h2>How this was done</h2>
-<p>The research, proof checking and empirical work took place in an intensive, around-the-clock effort on 14 to 23 December 2026, run as a multi-layer swarm of AI agents on a custom orchestration harness. Research leads coordinated specialized sub-swarms that searched for proofs, constructed counterexamples, ran high-precision numerics, formalized results in Lean 4, surveyed the literature and refereed one another. As in human research, much of the effort was invisible scaffolding: dead-end branches, failed proof attempts and rejected conjectures that never entered the monograph.</p>
+<p>The research, proof checking and empirical work took place in an intensive, around-the-clock effort on 14 to 24 December 2026, run as a multi-layer swarm of AI agents on a custom orchestration harness. Research leads coordinated specialized sub-swarms that searched for proofs, constructed counterexamples, ran high-precision numerics, formalized results in Lean 4, surveyed the literature and refereed one another. As in human research, much of the effort was invisible scaffolding: dead-end branches, failed proof attempts and rejected conjectures that never entered the monograph.</p>
 <p class="small-note">Models used included Astra 6.2, Astra 6.3, Carbon and Fable 5.2, together with smaller models across the Gemini, Claude and Codex families. <a href="method.html">More on the method &rarr;</a></p>
 <div class="stat-row">
-<div class="stat"><div class="stat-value">19,049+ hrs</div><div class="stat-label">Parallel agent-hours</div></div>
+<div class="stat"><div class="stat-value">~34,900 hrs</div><div class="stat-label">Parallel agent-hours (34,899h 43m across 15,425 runs, ~15.3B tokens)</div></div>
 <div class="stat"><div class="stat-value">Multi-layer</div><div class="stat-label">Research leads coordinating specialist sub-swarms</div></div>
 <div class="stat"><div class="stat-value">133 modules</div><div class="stat-label">Lean 4 formalization, 72,953 lines</div></div>
-<div class="stat"><div class="stat-value">Dec 14 to 23</div><div class="stat-label">Intensive effort in December 2026</div></div>
+<div class="stat"><div class="stat-value">Dec 14 to 24</div><div class="stat-label">Intensive effort in December 2026</div></div>
 </div>
 
 <h2>What is in this repository</h2>
@@ -132,14 +131,14 @@
 <tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/lean"><code>lean/</code></a></td><td>The 133-module Lean 4 tree.</td></tr>
 <tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification"><code>verification/</code></a></td><td>Certificate generators, records and checkers.</td></tr>
 <tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/docs"><code>docs/</code></a></td><td>This static, tracker-free companion site and a copy of the PDF.</td></tr>
-<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/reviews"><code>reviews/</code></a></td><td>Review prompts and <a href="reviews.html">three blind AI evaluations</a> of <code>v40.0</code>.</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/reviews"><code>reviews/</code></a></td><td>Review prompts and <a href="reviews.html">three blind AI evaluations</a> of <code>v40.1</code>.</td></tr>
 </tbody>
 </table></div>
 
 <h2>About the author</h2>
 <div class="claim-card">
 <p><strong>Sebastian Sonntag</strong>, Post-doctoral researcher / research fellow in AI, Tampere University</p>
-<p>Alongside his research in artificial intelligence, Sebastian has a long-standing interest in financial markets and quantitative economics. He has long been fascinated by the Efficient Market Hypothesis and by the tension between how fast markets absorb information and what remains fundamentally hard or costly to price, which motivated turning this project into a unified theory with Lean 4 algebraic and finite-state cores.</p>
+<p>Alongside his research in artificial intelligence, Sebastian has a long-standing interest in financial markets and quantitative economics. He has long been fascinated by the Efficient Market Hypothesis, by the tension between how fast markets absorb information and what remains fundamentally hard or costly to price, and by persistent discrepancies between theoretical predictions and observed market pricing, which motivated turning this project into a unified theory with Lean 4 algebraic and finite-state cores.</p>
 <p style="margin:0;" class="small-note">Contact: <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a></p>
 </div>
 
@@ -150,9 +149,11 @@
 <tr><td><a href="results.html">Main Results</a></td><td>The four laws, further results, a ledger of claims and the open problems.</td></tr>
 <tr><td><a href="implications.html">Implications</a></td><td>What follows for investors, regulators, market designers and boards, and what does not.</td></tr>
 <tr><td><a href="empirical.html">Empirical</a></td><td>Descriptive diagnostics on Kalshi, Polymarket and fund filings.</td></tr>
+<tr><td><a href="literature.html">Literature</a></td><td>An author-coded alignment table of 120 study entries.</td></tr>
 <tr><td><a href="results-lean.html">Lean 4</a></td><td>All 133 modules, what the kernel checks and what it does not.</td></tr>
 <tr><td><a href="method.html">How It Was Built</a></td><td>The agent swarm, evidence classes and reproduction commands.</td></tr>
 <tr><td><a href="reviews.html">Reviews</a></td><td>Three blind AI evaluations, the prompt used, and how to send a report.</td></tr>
+<tr><td><a href="history.html">Version History</a></td><td>What changed from edition to edition.</td></tr>
 <tr><td><a href="finding-1-competition.html">1. Competition (Law III)</a></td><td>Finding explainer.</td></tr>
 <tr><td><a href="finding-2-invisibility.html">2. Invisibility (Theorem A)</a></td><td>Finding explainer.</td></tr>
 <tr><td><a href="finding-3-collapse.html">3. Collapse (Law IV)</a></td><td>Finding explainer.</td></tr>
@@ -162,13 +163,13 @@
 </table></div>
 
 <h2>Acknowledgements</h2>
-<p>The author thanks Pasi Matilainen, Juho Kanniainen, Pekka Abrahamsson, and Heikki H&auml;m&auml;l&auml;inen for their support during this work.</p>
+<p>The author thanks Juho Kanniainen, Pekka Abrahamsson, Pasi Matilainen, and Heikki H&auml;m&auml;l&auml;inen for their support during this work.</p>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
-      <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
+      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
     </div>
   </footer>
 </body>

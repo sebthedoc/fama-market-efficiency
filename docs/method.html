@@ -16,6 +16,7 @@
         <a href="results.html">Main Results</a>
         <a href="implications.html">Implications</a>
         <a href="empirical.html">Empirical</a>
+        <a href="literature.html">Literature</a>
         <a href="results-lean.html">Lean 4</a>
         <a class="active" href="method.html">How It Was Built</a>
         <a href="reviews.html">Reviews</a>
@@ -37,14 +38,14 @@
 <li><a href="#review">Review status</a></li>
 </ol></div>
 <div class="stat-row">
-<div class="stat"><div class="stat-value">19,049+ hrs</div><div class="stat-label">Parallel agent-hours</div></div>
-<div class="stat"><div class="stat-value">Dec 14 to 23</div><div class="stat-label">Around-the-clock effort, 2026</div></div>
+<div class="stat"><div class="stat-value">~34,900 hrs</div><div class="stat-label">Parallel agent-hours (34,899h 43m across 15,425 runs, ~15.3B tokens)</div></div>
+<div class="stat"><div class="stat-value">Dec 14 to 24</div><div class="stat-label">Around-the-clock effort, 2026</div></div>
 <div class="stat"><div class="stat-value">133</div><div class="stat-label">Lean 4 modules, 72,953 lines</div></div>
 <div class="stat"><div class="stat-value">0</div><div class="stat-label">External human referee reports</div></div>
 </div>
 
 <h2 id="swarm">1. The research swarm</h2>
-<p>The research, proof checking and empirical work took place in an intensive, around-the-clock effort on 14 to 23 December 2026, run as a multi-layer swarm of AI agents on a custom orchestration harness. The author directed the work.</p>
+<p>The research, proof checking and empirical work took place in an intensive, around-the-clock effort on 14 to 24 December 2026, run as a multi-layer swarm of AI agents on a custom orchestration harness. The author directed the work.</p>
 <ul>
 <li><strong>Research leads</strong> decomposed open problems, coordinated specialist sub-swarms and reconciled conflicting outputs.</li>
 <li><strong>Specialists</strong> searched for proofs, constructed counterexamples, ran high-precision numerics, formalized results in Lean 4 and surveyed the literature.</li>
@@ -86,7 +87,7 @@
 <li>Certificate A.43 (hidden-entry constants, including <em>L</em><sub>&infin;</sub>(1) &gt; 0.611): program and output in <code>verification/generators/v370_hidden_poisson/</code>.</li>
 <li>Chapter 3 enclosures: programs for the ratio bound, the Poisson pool and DR6 are included. No program is included for the sixteen-interval bisection of &pi;<sub>1</sub>/&pi;<sub>2</sub>, the six constant orderings of Remark B.5 or the ball-arithmetic count certificates of Appendix I.</li>
 <li>The reproduction programs reuse the numerical routines of the original generators, so they are not independent implementations. They certify numerics, not the analytic reductions.</li>
-<li>The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in <code>verification/generators/v360_*</code> with their saved outputs, and those for the sections added in v37.0 to v40.0 in <code>verification/generators/v370_*</code>, <code>v380_*</code>, <code>v390_*</code> and <code>v400_*</code> (they need numpy, scipy and mpmath).</li>
+<li>The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in <code>verification/generators/v360_*</code> with their saved outputs, and those for later sections in <code>verification/generators/v370_*</code>, <code>v380_*</code>, <code>v390_*</code> and <code>v400_*</code> (they need numpy, scipy and mpmath).</li>
 <li>The structured claims register is checked against the LaTeX source and the Lean tree by <code>validate_claims_v400.py</code>. GitHub Actions runs the fast checks, the Lean scan and the Lean build on every push.</li>
 <li>Empirical raw data and extraction pipelines are not distributed.</li>
 </ul>
@@ -113,7 +114,7 @@ cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build</pre>
   <footer class="site-footer">
     <div class="footer-inner">
       <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
-      <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
+      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
     </div>
   </footer>
 </body>

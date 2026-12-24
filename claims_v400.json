@@ -2056,7 +2056,7 @@
     "jbs:num:benchmark",
     "jbs:num:grid"
    ],
-   "statement": "In the symmetric linear class the equilibria of the batch economy with research, rented capacity, a deadline and free entry are the roots of one scalar gap equation, an active one exists if and only if V_0 - s > 2k, and on 27 grid points (25 with entry) the error is between 1.017 and 2.588 times the joint floor, median 1.477. For the transition system jbs:prop:path is corrected in v38.0 (FAMA-H046).",
+   "statement": "In the symmetric linear class the equilibria of the batch economy with research, rented capacity, a deadline and free entry are the roots of one scalar gap equation, an active one exists if and only if V_0 - s > 2k, and on 27 grid points (25 with entry) the error is between 1.017 and 2.588 times the joint floor at the break-even entry charge, median 1.477 (at the charge actually paid: 1.079 to 2.599, median 1.524). For the transition system jbs:prop:path is corrected in v38.0 (FAMA-H046).",
    "key_hypotheses": [
     "Batch economy with a common report",
     "Rented capacity, a deadline and free entry",

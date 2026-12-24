@@ -20,21 +20,7 @@ That residual error persists for structural reasons, not because markets are slo
 - **References:** 207/207 cited keys verified to match one bibliography entry each.
 - **Source and claims:** [LaTeX source](monograph/src/) · [`llms.txt`](llms.txt) · [`claims_v400.json`](claims_v400.json) (61 headline, 681 statement and 30 open-problem records) · [`LEAN_PROSE_BRIDGE.md`](LEAN_PROSE_BRIDGE.md)
 
-> **New in `v40.0` (Ledger L).**
-> 1. **Round trips with a moving fundamental (Section 7.15, Theorem 7.84).** With `N >= 2` insiders there are no profitable round trips on any transition solution, for all primitives: the capacity cap of `v39.0` is removed. With `N = 1` this is proved only in explicit ranges, and the older gap certificate fails on a computed solution (floating point).
-> 2. **Mimicry principle (Section 10.13).** A strategy that looks to the market like a given profile faces the same law of prices. Hence every equilibrium of the on-demand capacity game whose price rule is square integrable on Brownian paths earns surplus `Pi >= F_c(2k/pi)` (`0.4656` at the benchmark `sigma_z = Sigma = 1`, `a = 1/4`, `k = 1/10`), and no stationary equilibrium has a constant-impact linear price. These are statements about every equilibrium; none is shown to exist.
-> 3. **Threshold rules (Section 10.14).** The gap between the best threshold rule found and `F_c(k/3)` changes sign near `a_* ~ 0.15` to `0.16`. Numerical only: no certificate and no proof.
-> 4. **Two new Lean 4 cores** (`lean/v400_cores/`): the sharp reverse Pinsker constant on every finite simplex, and the Jacobi lot-corner round-trip algebra. The second is conditional on a transition path that is assumed, not constructed. Sections 7.15, 10.13 and 10.14 have no Lean core.
->
-
-> **Added in `v39.0` (Ledger K).**
-> 1. **Push decoys (Section 10.12).** For every mean reversion `a >= 0`, privately randomised push decoys with exact retraction attain profit at least `F` at variance `V <= C F / ln(1/F)`. This settles the Brownian case `a = 0` in the negative: no lower bound linear in `F` holds, and the rate matches the lower bound inside deterministic push schedules.
-> 2. **No decoy is an equilibrium.** No decoy or silent-state burst profile is incentive compatible in the capacity game, and every rational-coin equilibrium of the push decoy has negative profit.
-> 3. **Independent private signals at generic costs (Section 7.14).** The exact best response adds one private state per step; its best-response gain falls geometrically to rounding error in all 34 tested economies (observed, not proved).
-> 4. **Round trips on transition paths.** `Q <= 0` is proved for every lot-corner solution at every capacity rent, and below an explicit capacity threshold for a moving fundamental.
-> 5. **Threshold ceiling study completed.** All 11 of 11 mesh, domain, seed and time-step runs are in (pooled 0.56006, s.e. 0.00002, against `F_c(k/3) = 0.55848`; floating point, no interval certificate).
->
-> `v38.0` corrected the transition proposition `jbs:prop:path` (Proposition 7.33) of `v36.0` and `v37.0`, which was false for time-varying price coefficients; that correction stands.
+Edition history: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## How to Review This Work
 
@@ -46,7 +32,7 @@ That residual error persists for structural reasons, not because markets are slo
 > - [`LEAN_PROSE_BRIDGE.md`](LEAN_PROSE_BRIDGE.md) for the exact boundary between each Lean 4 core and what remains in prose
 > - [`Makefile`](Makefile) for one-command local checks (`make verify-fast`, `make verify-docs`, `make verify-lean-scan`, `make verify-lean`, `make verify-certs`)
 > - [`reviews/REVIEW_PROMPTS_V400.md`](reviews/REVIEW_PROMPTS_V400.md) for suggested review prompts
-> - [Three blind AI evaluations of `v40.0`](https://sebthedoc.github.io/the-price-of-being-right/reviews.html), with the exact prompt used
+> - [Three blind full-repository AI evaluations of `v40.1`](https://sebthedoc.github.io/the-price-of-being-right/reviews.html), with the exact prompt used
 
 > **Call for Community Review:** This is an open research project with **no external human referee reports so far** (`[human-ref] = 0`; Lean 4 checks, numerical certificates and AI-assisted audits do not count as such). Mathematicians, financial economists, econometricians and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/the-price-of-being-right/issues) or at `sebastian.sonntag@tuni.fi`.
 
@@ -107,7 +93,7 @@ When execution capacity is rented at a constant level in a stationary Gaussian m
 
 ## Lean 4
 
-133 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 cores added in `v38.0`, 3 in `v39.0` and 2 in `v40.0`), 72,953 lines and 4,037 theorem and lemma declarations, with no `sorry`, `admit`, `native_decide` or declared axiom. GitHub Actions builds all 133. A recorded transitive audit of the 9,744 constants compiled from the first 125 modules, a 63-declaration audit of the `v38.0` cores, a 50-declaration audit of the `v39.0` cores and a 77-declaration audit of the `v40.0` cores reach only `propext`, `Classical.choice` and `Quot.sound`. The new cores formalize statements of earlier editions; the new `v40.0` theory sections are not formalized. Details in [`lean/README.md`](lean/README.md).
+133 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 in `FamaV380`, 3 in `FamaV390` and 2 in `FamaV400`), 72,953 lines and 4,037 theorem and lemma declarations, with no `sorry`, `admit`, `native_decide` or declared axiom. GitHub Actions builds all 133. A recorded transitive audit of the 9,744 constants compiled from the first 125 modules, a 63-declaration audit of the `FamaV380` cores, a 50-declaration audit of the `FamaV390` cores and a 77-declaration audit of the `FamaV400` cores reach only `propext`, `Classical.choice` and `Quot.sound`. The new cores formalize statements of earlier editions; Sections 7.15, 10.13 and 10.14 are not formalized. Details in [`lean/README.md`](lean/README.md).
 
 ## Reproducibility
 
@@ -118,7 +104,7 @@ When execution capacity is rented at a constant level in a stationary Gaussian m
 - Certificate A.43 (`hf:cert:poisson`, the hidden-entry constants including `L_inf(1) > 0.611`): program and output in `verification/generators/v370_hidden_poisson/`.
 - Chapter 3 enclosures: programs for the ratio bound, the Poisson pool and DR6 are included. No program is included for the sixteen-interval bisection of $\pi_1/\pi_2$, the six constant orderings of Remark B.5 or the ball-arithmetic count certificates of Appendix I.
 - The reproduction programs reuse the numerical routines of the original generators, so they are not independent implementations. They certify numerics, not the analytic reductions.
-- The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in `verification/generators/v360_*` with their saved outputs; those for the sections added in `v37.0` to `v40.0` are in `verification/generators/v370_*`, `v380_*`, `v390_*` and `v400_*`. Apart from Certificate A.43 they are numerical checks, not interval certificates. They need `numpy`, `scipy` and `mpmath`.
+- The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in `verification/generators/v360_*` with their saved outputs; those for later sections are in `verification/generators/v370_*`, `v380_*`, `v390_*` and `v400_*`. Apart from Certificate A.43 they are numerical checks, not interval certificates. They need `numpy`, `scipy` and `mpmath`.
 - Empirical raw data and extraction pipelines are not distributed.
 
 One-command entry points: `make verify-fast`, `make verify-docs`, `make verify-lean`, `make verify-certs`. GitHub Actions runs the fast checks, the Lean scan and the Lean build on every push ([workflow](.github/workflows/verify.yml)).
@@ -140,29 +126,29 @@ cd lean && lake exe cache get && lake build
 | [`lean/`](lean/) | The 133-module Lean 4 tree. |
 | [`verification/`](verification/) | Certificate generators (`generators/`), records and checkers. |
 | [`docs/`](docs/) | Static, tracker-free companion site and a copy of the PDF. |
-| [`reviews/`](reviews/) | Review prompts and AI evaluations (`v40.0`: three; `v40.1` re-run in progress). |
+| [`reviews/`](reviews/) | Review prompts and AI evaluations (`v40.1` full repository, `v40.1` LaTeX bundle and `v40.0`: three each). |
 
 ## How this was done
 
-The research, proof checking and empirical work took place in an intensive, around-the-clock effort on 14 to 23 December 2026, run as a multi-layer swarm of AI agents on a custom orchestration harness. Research leads coordinated specialized sub-swarms that searched for proofs, constructed counterexamples, ran high-precision numerics, formalized results in Lean 4, surveyed the literature and refereed one another. As in human research, much of the effort was invisible scaffolding: dead-end branches, failed proof attempts and rejected conjectures that never entered the monograph.
+The research, proof checking and empirical work took place in an intensive, around-the-clock effort on 14 to 24 December 2026, run as a multi-layer swarm of AI agents on a custom orchestration harness. Research leads coordinated specialized sub-swarms that searched for proofs, constructed counterexamples, ran high-precision numerics, formalized results in Lean 4, surveyed the literature and refereed one another. As in human research, much of the effort was invisible scaffolding: dead-end branches, failed proof attempts and rejected conjectures that never entered the monograph.
 
 Models used included Astra 6.2, Astra 6.3, Carbon and Fable 5.2, together with smaller models across the Gemini, Claude and Codex families.
 
-| **19,049+ hrs** | **Multi-layer** | **133 modules** | **Dec 14 to 23** |
+| **~34,900 hrs** | **Multi-layer** | **133 modules** | **Dec 14 to 24** |
 | :---: | :---: | :---: | :---: |
-| Parallel agent-hours | Research leads coordinating specialist sub-swarms | Lean 4 formalization, 72,953 lines | Intensive effort in December 2026 |
+| Parallel agent-hours (34,899h 43m across 15,425 runs, ~15.3B tokens) | Research leads coordinating specialist sub-swarms | Lean 4 formalization, 72,953 lines | Intensive effort in December 2026 |
 
 ## About the author
 
 **Sebastian Sonntag**, Post-doctoral researcher / research fellow in AI, **Tampere University**
 
-Alongside his research in artificial intelligence, Sebastian has a long-standing interest in financial markets and quantitative economics. He has long been fascinated by the Efficient Market Hypothesis and by the tension between how fast markets absorb information and what remains fundamentally hard or costly to price, which motivated turning this project into a unified theory with Lean 4 algebraic and finite-state cores.
+Alongside his research in artificial intelligence, Sebastian has a long-standing interest in financial markets and quantitative economics. He has long been fascinated by the Efficient Market Hypothesis, by the tension between how fast markets absorb information and what remains fundamentally hard or costly to price, and by persistent discrepancies between theoretical predictions and observed market pricing, which motivated turning this project into a unified theory with Lean 4 algebraic and finite-state cores.
 
 Contact: `sebastian.sonntag@tuni.fi` · Repository: [sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right)
 
 ## Acknowledgements
 
-The author thanks Pasi Matilainen, Juho Kanniainen, Pekka Abrahamsson, and Heikki Hämäläinen for their support during this work.
+The author thanks Juho Kanniainen, Pekka Abrahamsson, Pasi Matilainen, and Heikki Hämäläinen for their support during this work.
 
 ## License & Citation
 

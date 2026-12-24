@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Version History | The Price of Being Right</title>
+  <meta name="description" content="Edition history of The Price of Being Right, v38.0 to v40.1.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="results.html">Main Results</a>
+        <a href="implications.html">Implications</a>
+        <a href="empirical.html">Empirical</a>
+        <a href="literature.html">Literature</a>
+        <a href="results-lean.html">Lean 4</a>
+        <a href="method.html">How It Was Built</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<p class="kicker">Editions</p>
+<h1>Version History</h1>
+<p class="lead">What changed from edition to edition. Current statements and their scope are on <a href="results.html">Main Results</a>.</p>
+<h2 id="v40-1">v40.1</h2>
+<ul>
+<li>Consistency audit of 106 items and a shorter abstract.</li>
+</ul>
+<h2 id="v40-0">v40.0 (Ledger L)</h2>
+<ul>
+<li>Round trips with a moving fundamental (Section 7.15, Theorem 7.84): with <code>N &gt;= 2</code> insiders there are no profitable round trips on any transition solution, for all primitives, so the capacity cap of <code>v39.0</code> is removed. With <code>N = 1</code> this is proved only in explicit ranges, and the older gap certificate fails on a computed solution (floating point).</li>
+<li>Mimicry principle (Section 10.13): every equilibrium of the on-demand capacity game whose price rule is square integrable on Brownian paths earns surplus <code>Pi &gt;= F_c(2k/pi)</code> (<code>0.4656</code> at the benchmark <code>sigma_z = Sigma = 1</code>, <code>a = 1/4</code>, <code>k = 1/10</code>), and no stationary equilibrium has a constant-impact linear price. No equilibrium is shown to exist.</li>
+<li>Threshold rules (Section 10.14): the gap between the best threshold rule found and <code>F_c(k/3)</code> changes sign near <code>a_* ~ 0.15</code> to <code>0.16</code>. Numerical only.</li>
+<li>Two Lean 4 cores (<code>lean/v400_cores/</code>): the sharp reverse Pinsker constant on every finite simplex, and the Jacobi lot-corner round-trip algebra (conditional on an assumed transition path). Sections 7.15, 10.13 and 10.14 have no Lean core.</li>
+</ul>
+<h2 id="v39-0">v39.0 (Ledger K)</h2>
+<ul>
+<li>Push decoys (Section 10.12): for every <code>a &gt;= 0</code>, privately randomised push decoys with exact retraction attain profit at least <code>F</code> at variance <code>V &lt;= C F / ln(1/F)</code>. This settles the Brownian case <code>a = 0</code> in the negative.</li>
+<li>No decoy or silent-state burst profile is incentive compatible in the capacity game, and every rational-coin equilibrium of the push decoy has negative profit.</li>
+<li>Independent private signals at generic costs (Section 7.14): the best-response gain falls geometrically to rounding error in all 34 tested economies (observed, not proved).</li>
+<li>Round trips on transition paths: <code>Q &lt;= 0</code> proved for every lot-corner solution at every capacity rent, and below an explicit capacity threshold for a moving fundamental.</li>
+<li>Threshold ceiling study completed: 11 of 11 runs, pooled 0.56006 (s.e. 0.00002) against <code>F_c(k/3) = 0.55848</code> (floating point).</li>
+<li>Three Lean 4 cores (<code>lean/v390_cores/</code>).</li>
+</ul>
+<h2 id="v38-0">v38.0 (Ledger J)</h2>
+<ul>
+<li>Correction: the transition proposition <code>jbs:prop:path</code> (Proposition 7.33) of <code>v36.0</code> and <code>v37.0</code> was false for time-varying price coefficients. No published number is withdrawn.</li>
+<li>Question (O2) decided in the negative: privately randomised decoy bursts leave no variance floor linear in the profit (prescribed profiles, not equilibria).</li>
+<li>A Law I verification theorem, the sharp constant <code>K(q) = L(q_min)</code>, independent private signals in closed form on a one-parameter family of costs, transition existence near the largest capacity rent, and closed loops without delay.</li>
+<li>Three Lean 4 cores (<code>lean/v380_cores/</code>).</li>
+</ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
+      <span><a href="history.html">History</a> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25591132">DOI 10.5281/zenodo.25591132</a></span>
+    </div>
+  </footer>
+</body>
+</html>
