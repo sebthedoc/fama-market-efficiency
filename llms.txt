@@ -1,6 +1,6 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) giving quantitative lower bounds on equilibrium price error across costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), and rented execution capacity (Law IV). Currently at edition `v40.0` (769 pp., 207/207 cited keys matched to bibliography entries). Zenodo DOI `10.5281/zenodo.25565265` currently points to an earlier archived snapshot, not `v40.0`. No external human peer-referee reports exist to date (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) giving quantitative lower bounds on equilibrium price error across costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), and rented execution capacity (Law IV). Currently at edition `v40.1` (769 pp., 207/207 cited keys matched to bibliography entries). Zenodo DOI `10.5281/zenodo.25565265` currently points to an earlier archived snapshot, not `v40.1`. No external human peer-referee reports exist to date (`[human-ref] = 0`).
 
 This file is a concise machine-readable index for AI assistants and automated reviewers inspecting this repository. Code and Lean 4 formalizations are licensed under Apache-2.0 (`LICENSE`); the monograph, docs, and reviews are licensed under CC-BY-4.0 (`LICENSE-DOCS`).
 
@@ -10,10 +10,10 @@ This file is a concise machine-readable index for AI assistants and automated re
 - Four quantitative limit laws (Laws I to IV) and extensions (joint budget theorem, off-equilibrium order-flow stealth, delayed verification decay, disclosure crowding-out with +2/3 supremum under observed pure entry in Theorem DR6, cube-root capacity scaling, fold bifurcation at `F_c`).
 - Lean 4 kernel formalizations cover **algebraic and finite-state cores**, not entire continuous-time economic theorems. A passing Lean check certifies only the formal statement it declares.
 - 133 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 v38.0 cores, 3 v39.0 cores, 2 v40.0 cores), 72,953 lines, 4,037 `theorem`/`lemma` declarations targeting `leanprover/lean4:v4.36.0` and Mathlib `v4.36.0`.
-- All 133 are in the lake build, with zero `sorry`, `admit`, `axiom`, or `native_decide`. A recorded transitive audit of 9,744 compiled constants (first 125 modules), a 63-declaration audit (v38.0 cores) and a 50-declaration audit (v39.0 cores) and a 77-declaration audit (v40.0 cores) reach only `propext`, `Classical.choice`, and `Quot.sound`.
+- All 133 are in the lake build, with zero `sorry`, `admit`, `axiom`, or `native_decide`. A recorded transitive audit of 9,744 compiled constants (first 125 modules), a 63-declaration audit (v38.0 cores), a 50-declaration audit (v39.0 cores) and a 77-declaration audit (v40.0 cores) reach only `propext`, `Classical.choice`, and `Quot.sound`.
 
 - **New in `v40.0` (Ledger L), prose with floating-point checks, no Lean module for these three:** no round trips for `N >= 2` on a moving fundamental, so the v39.0 capacity cap is removed (Theorem 7.84, Section 7.15); mimicry principle, so every equilibrium of the on-demand capacity game with a price rule square integrable on Brownian paths has surplus at least `F_c(2k/pi)` (`0.4656` at the benchmark), with no existence proof (Section 10.13); threshold rules cross `F_c(k/3)` near `a_* ~ 0.15` to `0.16` (Section 10.14, numerical only).
-- **New in `v40.0`, Lean:** library `FamaV400` (sharp reverse Pinsker constant on every finite simplex; Jacobi lot-corner algebra, conditional on a transition path that is not constructed). The PDF, typeset earlier, describes these two files as compiled outside the build.
+- **New in `v40.0`, Lean:** library `FamaV400` (sharp reverse Pinsker constant on every finite simplex; Jacobi lot-corner algebra, conditional on a transition path that is not constructed).
 - **Added in `v39.0` (Ledger K), analytic with floating-point checks, no Lean module:** push decoys reach `V <= C F / ln(1/F)` for every `a >= 0` (Section 10.12); no decoy or silent-state profile is an equilibrium; independent private signals at generic costs with a `K -> K+1` best-response dimension law (Section 7.14); `Q <= 0` for every lot-corner transition path and below an explicit capacity threshold for a moving fundamental; the threshold-ceiling lattice study is complete (11 of 11 runs).
 - **Correction in `v38.0` (`jbs:prop:path`, Proposition 7.33):** the `v36.0`/`v37.0` statement was false for time-varying price coefficients; a transition solution is an equilibrium if and only if the round-trip form `Q` is nonpositive.
 - **Negative result in `v38.0`:** question (O2) is decided in the negative; privately randomised decoy bursts leave no variance floor linear in the profit (prescribed profiles, not equilibria).
@@ -44,14 +44,15 @@ This file is a concise machine-readable index for AI assistants and automated re
 ## Where Files Live
 
 - [README.md](README.md): Project overview, four laws, scope, and reproducibility notes.
-- [MANIFEST_V400_PUBLIC.json](MANIFEST_V400_PUBLIC.json): Edition `v40.0` file sizes, SHA-256 digests, and counts.
+- [MANIFEST_V400_PUBLIC.json](MANIFEST_V400_PUBLIC.json): Edition `v40.1` file sizes, SHA-256 digests, and counts.
 - [CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json): Citation metadata and Zenodo deposit record.
-- [monograph/the-price-of-being-right-v40.0.pdf](monograph/the-price-of-being-right-v40.0.pdf): Full monograph PDF (769 pp., 4,952,983 bytes, SHA-256 `2c4edb6b652b18b6dc2a4f08c3603aed3ad645894a87fbdb21ee61dd6d6d5d6e`). Mirror: `docs/the-price-of-being-right-v40.0.pdf`.
+- [monograph/the-price-of-being-right-v40.1.pdf](monograph/the-price-of-being-right-v40.1.pdf): Full monograph PDF (769 pp., 4,955,305 bytes, SHA-256 `cb0e6a4b839f845c0b5da7f410957fa09d0913d091518017a95be9c13f945615`). Mirror: `docs/the-price-of-being-right-v40.1.pdf`.
 - [monograph/src/](monograph/src/main.tex): Full LaTeX source (`main.tex`, `chapters/`, pre-compiled bibliography). Build notes in [monograph/src/SRC_BUNDLE_README.md](monograph/src/SRC_BUNDLE_README.md). Source file numbers differ from printed chapter numbers (for example `09_lean_and_boundary.tex` is Chapter 15).
 - [claims_v400.json](claims_v400.json): Claims register (61 headline, 681 statement and 30 open-problem records). Validator: `verification/validate_claims_v400.py`.
 - [LEAN_PROSE_BRIDGE.md](LEAN_PROSE_BRIDGE.md): For each headline claim, what Lean proves and what stays in prose.
 - [reviews/REVIEW_PROMPTS_V400.md](reviews/REVIEW_PROMPTS_V400.md): Two prompts for requesting an AI review.
 - [reviews/v40-eval/](reviews/v40-eval/): Three blind AI evaluations of v40.0 (Astra, Carbon, Fable).
+- [reviews/v401-eval/](reviews/v401-eval/): Blind re-run on v40.1, in progress (Astra available; Carbon and Fable pending).
 - [verification/claims_registry_v32.json](verification/claims_registry_v32.json): Older source-binding registry (7 active claims, 132 source bindings, 7 retired claims, 8 canonical SHA-256 sources). Validator: `verification/validate_claims_registry.py`.
 - [verification/g3_800_canonical_tiles.jsonl](verification/g3_800_canonical_tiles.jsonl): 800 canonical tiles for Certificate 5.25 / G3.
 - [verification/w99_ncsr_205_merged.json](verification/w99_ncsr_205_merged.json): Merged N-CSR summary JSON.
@@ -73,11 +74,11 @@ This file is a concise machine-readable index for AI assistants and automated re
 Python scripts require `mpmath==1.4.1` (`verification/requirements.txt`) for interval arithmetic (`validate_claims_registry.py`, `validate_claims_v400.py` and `check_g3_800_lean.py` use only the standard library). Always pass `-B` to Python to avoid writing bytecode caches.
 
 Via `Makefile`:
-- `make verify-fast` (< 5 s): Claims registry and `v40.0` claims register validation, G3 exact-rational check + mutation tests, G5 band check (`--no-write`), DR6 interval check.
+- `make verify-fast` (< 5 s): Claims registry and `v40.1` claims register validation, G3 exact-rational check + mutation tests, G5 band check (`--no-write`), DR6 interval check.
 - `make verify-docs` (< 1 s): Checks all `docs/*.html` relative links and scans public files for accidental local path leaks.
 - `make verify-lean-scan` (< 1 s): Comment-aware scan asserting zero `sorry`, `admit`, `axiom`, or `native_decide` in all 133 `.lean` files.
 - `make verify-lean` (~5 to 15 min cold, faster warm): Runs `verify-lean-scan`, then `cd lean && lake exe cache get && lake build`.
-- `make verify-certs` (~6 to 10 min): Runs tractable interval certificate scripts (`ob_bond`, `ch3_dr6`, `ch3_ratio_bound`, `ch3_poisson_separation`, `verify_g5_loc_band_repaired.py --no-write`). Does not regenerate all 800 tiles of Certificate 5.25.
+- `make verify-certs` (~6 to 10 min): Runs tractable interval certificate scripts (`ob_bond`, `ch3_dr6`, `ch3_ratio_bound`, `ch3_poisson_separation`, `v370_hidden_poisson`, `verify_g5_loc_band_repaired.py --no-write`). Does not regenerate all 800 tiles of Certificate 5.25.
 
 Direct commands:
 ```sh

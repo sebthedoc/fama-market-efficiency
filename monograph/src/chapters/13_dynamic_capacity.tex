@@ -513,8 +513,8 @@ end: on $(0,F_t)$ the lower branch is the ray $F/\ell_t$ through the origin.
 
 \begin{remark}[relation to the capped bound of Law IV]
 For $p=1$ and a cap $K\le B$, Law IV bounds the average surplus by the common
-tangent $L_B$ of a branch below $2k$ and the static branch. That bound is
-proved at the benchmark parameters for $B\le9$ only. The common tangent itself
+tangent $L_B$ of a branch below $2k$ and the static branch. That bound is proved for $2kB/(\sigma_z\sqrt\Sigma)\le\beta^\dagger(4ak/\Sigma)$
+only (Theorem~\ref{fr2:T:sharp}; $B\le9.0164$ at the benchmark parameters). The common tangent itself
 is defined for every $B$. As $B\to\infty$ the
 lower contact point tends to $0$, the lower branch tends to zero, and $L_B$
 tends to the ray $\ell_tV$. Theorem~\ref{dy:thm:frontier} shows that in this limit
@@ -655,9 +655,11 @@ $|x|$, which is the instantaneous-rental cost of the comparison with
 two-state fundamental the question is settled: with privately adapted
 capacity and unrestricted order rates the least variance at net profit
 $F$ is $C_WF^2/\ln(1/F)$ to leading order, so there is no positive floor
-(Theorem~\ref{ca:thm:tele}); for the Gaussian fundamental only
-restricted floors and a public-clock profile of order $F$ are proved
-(Section~\ref{ca:sec:ou}). Within the
+(Theorem~\ref{ca:thm:tele}); for the Gaussian fundamental restricted floors are proved
+(Section~\ref{ca:sec:ou}), and there is no positive floor in general:
+profiles of order $F$ without a public clock
+(Theorem~\ref{cl:thm:clockless}) and of order $F/\ln(1/F)$
+(Corollary~\ref{df:cor:log}) exist. Within the
 linear class the fold persists, at the shifted threshold $F_c^{\rm sc}$. The
 order-flow stealth theorem is unaffected because the rate is unchanged.
 The same deviation is profitable for every insider at every $N$

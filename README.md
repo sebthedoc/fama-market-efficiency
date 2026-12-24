@@ -11,16 +11,16 @@ If prices cannot be fully informative when information is costly, how inefficien
 That residual error persists for structural reasons, not because markets are slowly clearing it out. A moving fundamental observed through channels of finite capacity leaves a positive error floor even when information is free. Informed trading moves prices against the trader and erodes the reward to entry, so that when research is costly, faster trading can leave a single insider in the market and, with a randomly dated announcement, one third of prior uncertainty unresolved. Building on inconspicuous trading in Kyle (1985) and Back (1992), some off-equilibrium strategies with positive rent leave public order flow with exactly the law of pure noise, while evidence from a later mark decays exponentially with the delay. And when spending on rented capacity passes an explicit threshold, a fold bifurcation switches active price discovery off and the pricing error jumps to the uninformed baseline.
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
-- **Edition:** `v40.0`, 769 pp.
-- **Download:** [`monograph/the-price-of-being-right-v40.0.pdf`](monograph/the-price-of-being-right-v40.0.pdf) (4,952,983 bytes)
-- **SHA-256:** `2c4edb6b652b18b6dc2a4f08c3603aed3ad645894a87fbdb21ee61dd6d6d5d6e`
+- **Edition:** `v40.1`, 769 pp.
+- **Download:** [`monograph/the-price-of-being-right-v40.1.pdf`](monograph/the-price-of-being-right-v40.1.pdf) (4,955,305 bytes)
+- **SHA-256:** `cb0e6a4b839f845c0b5da7f410957fa09d0913d091518017a95be9c13f945615`
 - **Repository:** [github.com/sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right)
 - **Zenodo DOI:** [`10.5281/zenodo.25565265`](https://doi.org/10.5281/zenodo.25565265)
 - **Companion site:** [sebthedoc.github.io/the-price-of-being-right](https://sebthedoc.github.io/the-price-of-being-right/) (tracker-free; source in [`docs/`](docs/))
 - **References:** 207/207 cited keys verified to match one bibliography entry each.
 - **Source and claims:** [LaTeX source](monograph/src/) · [`llms.txt`](llms.txt) · [`claims_v400.json`](claims_v400.json) (61 headline, 681 statement and 30 open-problem records) · [`LEAN_PROSE_BRIDGE.md`](LEAN_PROSE_BRIDGE.md)
 
-> **Zenodo DOI notice:** DOI [`10.5281/zenodo.25565265`](https://doi.org/10.5281/zenodo.25565265) currently resolves to an earlier archived snapshot, not `v40.0`. Until a new Zenodo version is deposited for `v40.0`, verify the edition and SHA-256 digests directly against the GitHub Release and [`MANIFEST_V400_PUBLIC.json`](MANIFEST_V400_PUBLIC.json).
+> **Zenodo DOI notice:** DOI [`10.5281/zenodo.25565265`](https://doi.org/10.5281/zenodo.25565265) currently resolves to an earlier archived snapshot, not `v40.1`. Until a new Zenodo version is deposited for `v40.1`, verify the edition and SHA-256 digests directly against the GitHub Release and [`MANIFEST_V400_PUBLIC.json`](MANIFEST_V400_PUBLIC.json).
 
 > **New in `v40.0` (Ledger L).**
 > 1. **Round trips with a moving fundamental (Section 7.15, Theorem 7.84).** With `N >= 2` insiders there are no profitable round trips on any transition solution, for all primitives: the capacity cap of `v39.0` is removed. With `N = 1` this is proved only in explicit ranges, and the older gap certificate fails on a computed solution (floating point).
@@ -54,7 +54,7 @@ That residual error persists for structural reasons, not because markets are slo
 
 | **769 pp.** | **72,953 Lean lines** | **4,037 decls** | **207/207 refs** |
 | :---: | :---: | :---: | :---: |
-| Monograph, edition `v40.0` | 133 Lean 4 modules, no `sorry` | `theorem` and `lemma` source declarations | Cited keys matched to bibliography entries |
+| Monograph, edition `v40.1` | 133 Lean 4 modules, no `sorry` | `theorem` and `lemma` source declarations | Cited keys matched to bibliography entries |
 
 ## From a famous paradox to quantitative laws
 
@@ -94,7 +94,7 @@ When execution capacity is rented at a constant level in a stationary Gaussian m
 - New in `v40.0`: no round trips for `N >= 2` on a moving fundamental, so the transition equilibrium exists if and only if the survival-weighted no-trade gap exceeds `2k` (Theorem 7.84, Corollary 7.85).
 - New in `v40.0`: a floor on the surplus of every equilibrium with capacity on demand, and the equilibrium variance floor reduced to a statement about profiles, proved under bounded co-movement ratios (Section 10.13).
 - Added in `v39.0`: push decoys with exact Bayesian mixture pricing reach `V <= C F / ln(1/F)` for every `a >= 0`; these are prescribed profiles, and no decoy or silent-state profile is an equilibrium (Section 10.12).
-- Added in `v39.0`: independent private signals at generic costs: an exact `K -> K+1` best-response dimension law, a joint floor, and equilibria in which the research share has either sign and `N = 4, 5` insiders can earn positive net rent (numerical, Section 7.14).
+- Added in `v39.0`: independent private signals at generic costs: an exact `K -> K+1` best-response dimension law, a joint floor, and numerical equilibrium candidates in which the research share has either sign and `N = 4, 5` insiders can earn positive net rent (convergence of the hierarchy observed, not proved; Section 7.14).
 - Added in `v39.0`: the round-trip form is tridiagonal, and `Q <= 0` is proved for every lot-corner transition path and below an explicit capacity threshold for a moving fundamental.
 - Added in `v39.0`: the threshold-ceiling lattice study is complete (11 of 11 runs; floating point).
 - Added in `v38.0`: the transition proposition `jbs:prop:path` is corrected: the round-trip condition `Q <= 0` is necessary and sufficient.
@@ -137,7 +137,7 @@ When execution capacity is rented at a constant level in a stationary Gaussian m
 
 ## Lean 4
 
-133 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 cores added in `v38.0`, 3 in `v39.0` and 2 in `v40.0`), 72,953 lines and 4,037 theorem and lemma declarations, with no `sorry`, `admit`, `native_decide` or declared axiom. GitHub Actions builds all 133. A recorded transitive audit of the 9,744 constants compiled from the first 125 modules, a 63-declaration audit of the `v38.0` cores and a 50-declaration audit of the `v39.0` cores and a 77-declaration audit of the `v40.0` cores reach only `propext`, `Classical.choice` and `Quot.sound`. The new cores formalize statements of earlier editions; the new `v40.0` theory sections are not formalized. The PDF, typeset before the `v40.0` cores joined the lake build, describes them as compiled separately. Details in [`lean/README.md`](lean/README.md).
+133 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 cores added in `v38.0`, 3 in `v39.0` and 2 in `v40.0`), 72,953 lines and 4,037 theorem and lemma declarations, with no `sorry`, `admit`, `native_decide` or declared axiom. GitHub Actions builds all 133. A recorded transitive audit of the 9,744 constants compiled from the first 125 modules, a 63-declaration audit of the `v38.0` cores, a 50-declaration audit of the `v39.0` cores and a 77-declaration audit of the `v40.0` cores reach only `propext`, `Classical.choice` and `Quot.sound`. The new cores formalize statements of earlier editions; the new `v40.0` theory sections are not formalized. Details in [`lean/README.md`](lean/README.md).
 
 ## Reproducibility
 
@@ -166,11 +166,11 @@ cd lean && lake exe cache get && lake build
 
 | Directory | Contents |
 |---|---|
-| [`monograph/`](monograph/) | The `v40.0` PDF and its LaTeX source (`src/`). |
+| [`monograph/`](monograph/) | The `v40.1` PDF and its LaTeX source (`src/`). |
 | [`lean/`](lean/) | The 133-module Lean 4 tree. |
 | [`verification/`](verification/) | Certificate generators (`generators/`), records and checkers. |
 | [`docs/`](docs/) | Static, tracker-free companion site and a copy of the PDF. |
-| [`reviews/`](reviews/) | Review prompts and three blind AI evaluations of `v40.0`. |
+| [`reviews/`](reviews/) | Review prompts and AI evaluations (`v40.0`: three; `v40.1` re-run in progress). |
 
 ## How this was done
 

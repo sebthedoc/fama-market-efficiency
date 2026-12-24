@@ -1,5 +1,5 @@
 % ======================================================================
-% 00_front_and_intro.tex (Edition v40.0)
+% 00_front_and_intro.tex (Edition v40.1)
 % Front matter and introduction: title block, abstract, executive
 % overview, formal-to-informal boundary, roadmap, notation, claims ledger.
 % Requires only: amsmath, booktabs, hyperref.
@@ -13,7 +13,7 @@
   \vspace{0.6ex}
   {\large A Quantitative Theory of the Limits of Market Efficiency\par}
   \vspace{0.8ex}
-  {\normalsize Edition v40.0\par}
+  {\normalsize Edition v40.1\par}
   \vspace{1.6ex}
   {\large Sebastian Sonntag\par}
   \vspace{0.4ex}
@@ -65,8 +65,7 @@ benchmark; for discrete reports the aggregate public form requires the
 public-covariance normalisation, where logarithmic utility has the
 prior-dependent sharp constant $K(q)=L(q_{\min})\in[\log 2,1)$, now
 proved for every finite state space; the optimality of the candidate
-value functions on access schedules, an assumption in the preceding
-edition, is proved by a verification theorem. (II) Even free information leaves a positive
+value functions on access schedules is proved by a verification theorem. (II) Even free information leaves a positive
 error floor whenever a moving fundamental is observed through channels
 of finite capacity. (III) With Gaussian values, under observable entry at a research cost $k$
 strictly inside the monopoly window $\pi_2<k<\pi_1$, between the
@@ -129,15 +128,18 @@ net rent is positive only for $N\le3$ and the excess over the floor is
 almost entirely the pricing gap), while at generic costs the exact best
 response adds one private state per step in a hierarchy whose
 best-response gain falls geometrically to rounding error across all 34
-tested economies (yielding generic-cost equilibria where the pricing gap
-remains dominant, the research share can have either sign, and $N=4$ or
-$5$ insiders can earn positive net rent). For the transition from an
+tested economies (the limits are numerical candidate equilibria at
+generic costs: convergence is unproved and optimality of the precision is
+checked only on a finite grid; in them the pricing gap remains dominant,
+the research share can have either sign, and $N=4$ or $5$ insiders can
+earn positive net rent). For the transition from an
 unseasoned prior the equilibrium system has a solution, and a solution
 is an equilibrium exactly when a tridiagonal quadratic form of round
-trips is nonpositive (a condition omitted two editions ago and restored
-in the preceding one), which is now proved for every solution in the lot
-corner at every capacity rent and below an explicit capacity threshold
-for a moving fundamental.
+trips is nonpositive (a condition omitted in Editions v36.0 and v37.0 and
+restored in Edition v38.0), which is now proved for every solution in the
+lot corner at every capacity rent, and for a moving fundamental with two
+or more insiders at every capacity rent (with one insider, below an
+explicit capacity threshold and outside an explicit window of states).
 Four extensions show how far the strategic law survives noisy private
 signals and nonlinear strategies, that the capacity fold survives
 committed time-varying capacity while the floor $2k$ does not, which
@@ -185,8 +187,8 @@ descriptive.
 \section*{How to review this work}\label{front:review}
 
 This monograph has about 770 pages, and it is distributed with 133
-Lean~4 modules (131 in one build and two compiled separately;
-Section~\ref{front:boundary}) and with the programs that produce its interval
+Lean~4 modules (all registered in the six libraries of the repository's
+\texttt{lakefile.lean}; Section~\ref{front:boundary}) and with the programs that produce its interval
 certificates and numerical tables. A review that reads only the PDF in
 a plain chat window will, in practice, read the abstract, this overview
 and the claims tables, and it cannot check a proof or run a program. A
@@ -215,10 +217,9 @@ model and is conditional on the hypotheses listed with it in
 Section~\ref{front:ledger}; where a hypothesis is known to fail, the
 ledger says so (for Law~I see Sections~\ref{lp:sec} and~\ref{ld:sec};
 for the floor $2k$ of Law~IV see Sections~\ref{la:sec:od},
-\ref{gf:sec}, \ref{cl:sec}, \ref{df:sec} and~\ref{ef:sec}). One proposition of earlier
-editions was false as stated and was corrected two editions ago; its
+\ref{gf:sec}, \ref{cl:sec}, \ref{df:sec} and~\ref{ef:sec}). One proposition of editions before v38.0 was false as stated and was corrected in Edition v38.0; its
 round-trip condition is characterised by an exact scalar recursion, is
-proved for all lot-corner paths, and is proved in this edition for a
+proved for all lot-corner paths, and is proved for a
 moving fundamental with two or more insiders at every capacity
 (Proposition~\ref{jbs:prop:path}, Sections~\ref{igr:sec}
 and~\ref{mru:sec}, and Tables~\ref{front:tab:ledgerJ},
@@ -463,14 +464,13 @@ interval certificate (Numerical result~\ref{tz:num:mesh}).
   a deadline and free entry: the trading stage reduces to one scalar
   equation, each strategy is optimal against all admissible deviations,
   and the equilibrium lies on the budget surface. At the benchmark four
-  insiders enter, the club report error $s^*$ is verified to 60 digits,
+  insiders enter, the club report error $s^*$ is computed in 60-digit arithmetic (Numerical result~\ref{jmc:num:s}),
   and all residuals are below $10^{-50}$; Section~\ref{jmc:sec} proves
   monotonicity and uniqueness of the trading-stage gap equation for all
   parameters (Theorem~\ref{jmc:thm:mono}). On a grid of 27
   parameter points the club equilibrium error is $1.017$ to $2.588$
   times the joint floor at the binding charge (median $1.477$). Under
-  the club, competing vendors and open desks the excess is
-  under-provision of research, whereas with private own desks
+  the club and competing vendors, and at 23 of 25 points under open desks, the excess is under-provision of research, whereas with private own desks
   ($\Delta=0.01$) research accounts for $26$ to $97$ per cent of the
   excess (median near one half) and the trading gap for the rest
   (Numerical result~\ref{jmc:num:verdict}). Uniqueness of the club's
@@ -493,13 +493,12 @@ interval certificate (Numerical result~\ref{tz:num:mesh}).
   rounding error (Numerical results~\ref{igr:num:hier}
   and~\ref{igr:num:generic}), showing that at generic costs the floor
   still holds (Proposition~\ref{igr:prop:floor}) and the pricing gap
-  remains dominant, while the research share can be positive (up to
-  $0.10$) and $N=4$ or $5$ insiders can earn positive net rent.
+  remains dominant, while the research share can be positive (up to $0.07$) and $N=4$ or $5$ insiders can earn positive net rent.
   For the unseasoned transition, existence of a solution of the
   equilibrium system is proved (Theorem~\ref{ji:thm:exist}), a solution
   is an equilibrium if and only if the tridiagonal round-trip recursion
   of Theorem~\ref{igr:thm:chain} stays positive (Proposition~\ref{jbs:prop:path},
-  corrected in the preceding edition), and the gap certificate proves
+  corrected in Edition v38.0), and the gap certificate proves
   $\mathcal Q<0$ for every lot-corner solution at every capacity rent
   (Theorems~\ref{igr:thm:gap} and~\ref{igr:thm:lot}). For a moving
   fundamental with two or more insiders the scalar bound
@@ -948,7 +947,7 @@ Corollary~\ref{mm:cor:law}); and the inversion, equivalence and
 point-identification theorems (Theorems~\ref{id:thm:lot},
 \ref{id:thm:equiv} and~\ref{id:thm:point}).
 
-Targeted web searches were made for the final sections
+Targeted web searches were made for
 Sections~\ref{mod:fl} and~\ref{mod:rd} and for
 Appendices~\ref{app:hidden_entry}, \ref{app:nonlinear_uniqueness}
 and~\ref{app:secret_audit}. Beyond the works cited in those sections,
@@ -1050,7 +1049,7 @@ preprints of 2026, and an earlier statement in a literature that was not
 searched cannot be excluded. None of the proofs in these chapters and
 appendices has had independent review.
 
-For four blocks added three editions ago (Sections~\ref{lp:sec},
+For four blocks added in Edition v36.0 (Sections~\ref{lp:sec},
 \ref{hf:sec}, \ref{la:sec:od} and~\ref{mod:jbs}) a targeted
 search of preprints and publisher records from 2023 to 2026 was made.
 It found, and the sections cite where they are used: for the value of
@@ -1062,7 +1061,7 @@ and \citet{kadanmanela2026}; for informed trading in continuous time,
 \citet{nakamura2026} and \citet{kellertseng2023}; for an unobserved
 number of informed traders, \citet{cetinlin2026}; and for information
 acquisition before strategic trading, \citet{viswanathanxing2026}. For
-the four sections added two editions ago (Sections~\ref{ld:sec},
+the four sections added in Edition v37.0 (Sections~\ref{ld:sec},
 \ref{jmc:sec}, \ref{gf:sec} and~\ref{rc:sec}), targeted checks
 attribute the full- and partial-information dynamic power-utility
 solutions to \citet{kimomberg1996}, \citet{wachter2002},
@@ -1071,10 +1070,9 @@ solutions to \citet{kimomberg1996}, \citet{wachter2002},
 \citet{colanerietal2021}, kink-induced interval multiplicity in
 information choice to \citet{hellwigveldkamp2009}, and the innovations
 representation to \citet{fujisakikallianpurkunita1972}. For the four
-sections added two editions ago (Sections~\ref{lv:sec},
-\ref{ji:sec}, \ref{tz:sec} and~\ref{cl:sec}) and the two added in the
-preceding one (Sections~\ref{igr:sec} and~\ref{df:sec}), a targeted
-search made for the preceding edition found and attributes: dissimulation, wrong-way
+sections added in Edition v38.0 (Sections~\ref{lv:sec},
+\ref{ji:sec}, \ref{tz:sec} and~\ref{cl:sec}) and the two added in Edition v39.0 (Sections~\ref{igr:sec} and~\ref{df:sec}), a targeted
+search made for Edition v39.0 found and attributes: dissimulation, wrong-way
 manipulation and randomisation by informed traders
 \citep{huddarthugheslevine2001,chakrabortyyilmaz2004jet,chakrabortyyilmaz2004jfm,backbaruch2004,yangzhu2020}
 and covert-communication square-root laws \citep{bashgoeckeltowsley2013}
@@ -1095,8 +1093,7 @@ $F/\ln(1/F)$, the sharp finite-space constant $L(q_{\min})$ for
 $\mathrm{KL}\le L(q_{\min})\chi^2$, uniqueness in law of the undelayed
 threshold pricing loop, or the closed-form three-state closure intensity
 and lot-corner gap certificate; the searches were not exhaustive, and no
-wider priority is claimed. For the three sections added in this edition
-a further targeted search (about fifteen web and Crossref queries and a
+wider priority is claimed. For the three sections added in Edition v40.0 a further targeted search (about fifteen web and Crossref queries and a
 partial reading of five papers, without MathSciNet, zbMATH or citation
 chasing) found and attributes: the inconspicuous-trade identity
 \citep{kyle1985,back1992,kuhnlorenz2025}, general pricing rules and
@@ -1165,12 +1162,12 @@ roadmap and in the claims ledger.
 
 \paragraph{Lean~4 kernel proofs (L).}
 The formal development distributed with this edition consists of 133
-modules. Of these, 131 are listed in the five-library repository build:
+modules. Of these, 131 belong to the first five libraries of the repository build:
 71 core modules (43,682 lines), 18 cited single-file modules (10,651
 lines), 36 multi-file modules (14,220 lines; 8 cited targets and the 28
 modules they import), the three modules of \texttt{FamaV380} (735 lines;
 Section~\ref{lean:sec:v38}) and the three modules of \texttt{FamaV390}
-added in the preceding edition (1,013 lines;
+added in Edition v39.0 (1,013 lines;
 Section~\ref{lean:sec:v39}), totalling 70,301 lines. The built source
 contains 3,959 \texttt{theorem} and \texttt{lemma} declarations (3,077
 \texttt{theorem} and 882 \texttt{lemma}), 2,510 of them in the core
@@ -1186,24 +1183,26 @@ over all 9,744 constants of the first three libraries together with
 \texttt{\#print axioms} on the 63 declarations of \texttt{FamaV380} and
 the 50 public declarations of \texttt{FamaV390} shows only
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The other two modules are new in this edition and are not part of that
-\texttt{lakefile}: they are single files (2,652 lines, 78
+The other two modules, added in Edition v40.0, form the sixth library,
+\texttt{FamaV400}: the accompanying repository registers all 133 modules
+in its six-library \texttt{lakefile.lean} and builds them in continuous
+integration. The two are single files (2,652 lines, 78
 \texttt{theorem} declarations in namespaces
 \texttt{FamaV400.SimplexPinsker} and \texttt{FamaV400.JacobiLot}) that
-import only Mathlib and were compiled one by one under the same
-toolchain and Mathlib version. They contain no \texttt{sorry},
+import only Mathlib; for the record reported here they were compiled one
+by one under the same toolchain and Mathlib version. They contain no \texttt{sorry},
 \texttt{admit}, \texttt{axiom} or \texttt{native\_decide}, and
 \texttt{\#print axioms} on all 77 public declarations shows the same
 three axioms. They formalise the sharp reverse Pinsker constant
 $\mathrm{KL}(P\Vert q)\le L(q_{\min})\chi^2(P\Vert q)$ on every finite
 state space, with its equality cases (Theorem~\ref{lv:thm:K}), and the
-algebra of the round-trip section of the preceding edition: the
+algebra of the round-trip section (Section~\ref{igr:sec:rt}): the
 tridiagonal pivot test, the transition identities, the equivalence of
 the gap certificates and the lot-corner theorem, all conditional on a
 solution of the transition system that is assumed and not constructed
 (Theorems~\ref{igr:thm:chain}, \ref{igr:thm:gap}
 and~\ref{igr:thm:lot}); Section~\ref{lean:sec:v40} states what is
-assumed and left out in each. No result newly added in this edition
+assumed and left out in each. No result newly added in Edition v40.0
 (Sections~\ref{mru:sec}, \ref{ef:sec} and~\ref{fb:sec}) has a Lean core.
 Chapter~\ref{ch:lean-boundary} lists what each module proves. Five of
 the core modules (2,266 lines, 78 declarations) start from random
@@ -1220,8 +1219,8 @@ under the hypotheses stated in Section~\ref{lean:sec:process}.
   equation; cancellation identities used in the empirical accounting;
   and, for the tiled certificates, the contiguity of a rational
   partition together with the sign of the bounds supplied to it.
-\item \emph{Modules added in this edition.} Thirteen modules that were
-  separate files in the previous edition are now core modules of the
+\item \emph{The thirteen modules added to the core library.} Thirteen
+  modules that were formerly separate files are core modules of the
   build. They cover the algebraic cores of the joint budget theorem, of
   Theorem~DR6, of the bundled form of Law~I, of the game behind Theorems
   U and CAP, of the jump floor, of the non-Gaussian bounds, of the
@@ -1326,9 +1325,8 @@ they occur.
 Tables~\ref{front:tab:roadmap} and~\ref{front:tab:roadmapX}
 list the blocks of the monograph in reading order with the principal
 results of each and the evidence class that carries them;
-Table~\ref{front:tab:roadmapB} does the same for the appendices. Seventeen sections were added in the last five editions (four in each
-of the first three of them, two in the preceding one and three in this
-one), at the ends of existing chapters, so that no earlier chapter,
+Table~\ref{front:tab:roadmapB} does the same for the appendices. Seventeen sections were added in Editions v36.0 to v40.0 (four in each
+of v36.0, v37.0 and v38.0, two in v39.0 and three in v40.0), at the ends of existing chapters, so that no earlier chapter,
 section or theorem number changes:
 Sections~\ref{lp:sec}, \ref{ld:sec} and~\ref{lv:sec} in
 Chapter~\ref{sec:law},
@@ -1340,7 +1338,7 @@ Chapter~\ref{ch:dynamic-capacity}, and
 Section~\ref{hf:sec} in Appendix~\ref{app:hidden_entry}. Their claims
 are listed in Tables~\ref{front:tab:ledgerH}, \ref{front:tab:ledgerI},
 \ref{front:tab:ledgerJ}, \ref{front:tab:ledgerK}
-and~\ref{front:tab:ledgerL}; the three new sections of this edition are
+and~\ref{front:tab:ledgerL}; the three sections added in Edition v40.0 are
 Sections~\ref{mru:sec}, \ref{ef:sec} and~\ref{fb:sec}.
 
 \begin{table}[!htbp]
@@ -1423,7 +1421,7 @@ Block & Principal content & Evidence \\
 and regime boundaries; club equilibrium; one-ratio law with the sharp
 constant $y_\star$ and batch auctions with a deadline
 (Section~\ref{mod:fl}) &
-\FrontCell A, L \tabularnewline
+\FrontCell A, L, C, numerical \tabularnewline
 \addlinespace[1pt]
 \FrontCell Beyond the linear class &
 \FrontCell Heterogeneous signals; discrete existence, uniqueness and
@@ -1444,7 +1442,7 @@ $\varepsilon$-equilibria at $\Delta>0$; binary rent bounds &
 \FrontCell Dynamic capacity &
 \FrontCell Convex rent; time-varying schedules; adjustment costs;
 contingent-capacity counterexample &
-\FrontCell A, O \tabularnewline
+\FrontCell A, O, numerical \tabularnewline
 \addlinespace[1pt]
 \FrontCell Jumps and two marks &
 \FrontCell Diffusion and entropy-power floors with jumps (regularity
@@ -1674,7 +1672,7 @@ execution cost $x^2/(2T)$ &
 \FrontCell uninformed variance $\Sigma/(2a)$; error at the peak of
 $\Phi$; competitive floor $2k$ &
 \FrontCell Law IV \tabularnewline
-\FrontCell $H$, $D$, $\tau_{\mathrm{aud}}$ &
+\FrontCell $H$, $D$, $\tau$ &
 \FrontCell time horizon; verification lag; standard deviation of the
 noise in the verification mark &
 \FrontCell verification \tabularnewline
@@ -1785,7 +1783,7 @@ $(n+1)\pi_{n+1}<n\pi_n$ for all $n\ge 1$, $\Delta>0$. Normalised
 aggregate profit is bounded by $C_2=1.8366090638$ for all $n\ge 2$;
 $\sup\pi_3/\pi_2=\sqrt{3/8}$. One-insider unresolved share
 $f_1\to\tfrac13$ as $\Delta\to 0$. &
-\FrontCell A; descent and constants L &
+\FrontCell A; descent and $C_2$ L; $\sqrt{3/8}$ C &
 \FrontCell The constant $\tfrac13$ follows in one line from \citet[Theorem~3, equation~(10)]{caldenteystacchetti2010} with a constant value;
 the qualitative content of Theorem~E is due to \citet{holdensubrahmanyam1992} and \citet{fosterviswanathan1993}. Uniqueness is within the affine Markov class with identically informed insiders; symmetry is proved there.
 Under hidden entry only bounds, existence in a capped strategy class
@@ -1805,7 +1803,7 @@ best-response optimality holds against all square-integrable adapted
 rates; it fails when capacity may react to the state
 (Appendix~\ref{app:law4}). Equilibrium uniqueness is within stationary
 linear profiles. Under private-adapted capacity with Bayesian pricing,
-the floor is zero: $V=F/\ell_G+O(F^2)$ by Gaussian bursts
+the floor is zero: for $a>0$, $V=F/\ell_G+O(F^2)$ by Gaussian bursts
 (Theorem~\ref{gf:thm:zero}) and $O(F/\ln(1/F))$ ($a\ge0$, prescribed) by
 push decoys (Sections~\ref{cl:sec}, \ref{df:sec};
 Tables~\ref{front:tab:ledgerJ}--\ref{front:tab:ledgerL}). \tabularnewline
@@ -2401,7 +2399,8 @@ Ornstein--Uhlenbeck state: Law~II under causal feedback without filter
 regularity (Theorem~\ref{ca:thm:ent}). Contagion through capacity
 synergy: exact condition (Theorem~\ref{ca:thm:synergy}). &
 \FrontCell A &
-\FrontCell The unrestricted floor for a Gaussian fundamental; matching
+\FrontCell A lower bound on the order of the least variance for a Gaussian
+fundamental (the floor is zero, Theorem~\ref{gf:thm:zero}); matching
 constructions for more than two states; switching points at a finite
 ceiling; asymmetric capacity-stage equilibria for $N\ge3$; the vector
 and pathwise forms of the Law~II statement; cross-asset strategies. The
@@ -2411,7 +2410,7 @@ welfare criterion is an assumption. \tabularnewline
 
 \begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
 \begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
-\caption{Claims ledger, sections added four editions ago
+\caption{Claims ledger, sections added in Edition v36.0
 (Sections~\ref{lp:sec}, \ref{hf:sec}, \ref{la:sec:od}
 and~\ref{mod:jbs}, updated with the certified enclosures of
 Certificate~\ref{hf:cert:poisson}). N marks
@@ -2518,8 +2517,7 @@ $V^*=1.0571$, residuals below $10^{-50}$
 entry, $V^*$ is $1.017$, $1.477$ and $2.588$ times the joint floor at
 the binding charge (minimum, median, maximum;
 Numerical result~\ref{jbs:num:grid}). The lot of Law~III is the
-transient of the same recursion (Proposition~\ref{jbs:prop:path}, in
-the corrected form of this edition: a solution of the transition system
+transient of the same recursion (Proposition~\ref{jbs:prop:path}, in its corrected form: a solution of the transition system
 is an equilibrium if and only if the round-trip form $\mathcal Q$ is
 nonpositive; see Table~\ref{front:tab:ledgerJ}). &
 \FrontCell A; equilibrium values and grid N &
@@ -2535,7 +2533,7 @@ corner. \tabularnewline
 
 \begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
 \begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
-\caption{Claims ledger, sections added three editions ago (plus the
+\caption{Claims ledger, sections added in Edition v37.0 (plus the
 certified enclosures added to Section~\ref{hf:sec} in
 Table~\ref{front:tab:ledgerH}). N marks numbers obtained by
 floating-point or multiprecision computation without an interval
@@ -2631,8 +2629,7 @@ for $a>0$, while for $a=0$, $V\ge9kF/(2\sigma_z\sqrt\Sigma)$
 (Theorem~\ref{gf:thm:rigid}). &
 \FrontCell A; burst table and grid-filter barrier runs N &
 \FrontCell Profile statements under exact pricing (no equilibrium). Uses
-a public uniformly random phase. The three questions left open here in
-the preceding edition are settled or reduced in Section~\ref{cl:sec}
+a public uniformly random phase. The three questions originally left open here are settled or reduced in Section~\ref{cl:sec}
 (Table~\ref{front:tab:ledgerJ}): the public phase is not needed, the
 constant for random posterior shapes is zero (there is no bound
 $V\ge c_{\mathrm{lo}}F$), and a positive floor remains possible only
@@ -2671,11 +2668,11 @@ for there are reported in Numerical result~\ref{tz:num:mesh}. \tabularnewline
 
 \begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
 \begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
-\caption{Claims ledger, two editions ago: one correction, one open
+\caption{Claims ledger, Edition v38.0: one correction, one open
 question decided in the negative, and the four sections added there
 (Sections~\ref{lv:sec}, \ref{ji:sec}, \ref{tz:sec} and~\ref{cl:sec},
 updated with the post-audit remark fixes, completed mesh table,
-targeted literature search and Lean cores of the preceding edition; see
+targeted literature search and Lean cores of Edition v39.0; see
 Table~\ref{front:tab:ledgerK}). N marks numbers obtained by
 floating-point computation without an interval certificate. No
 independent human review.}\label{front:tab:ledgerJ}\\
@@ -2735,7 +2732,7 @@ profiles with gains adapted to the order flow
 \FrontCell Prescribed profiles under exact pricing, not equilibria of
 the capacity game (proved not to be equilibria in
 Corollary~\ref{df:cor:silent}). Remarks~\ref{cl:rem:v0}
-and~\ref{cl:rem:clockdecoy} are audited and corrected in this edition
+and~\ref{cl:rem:clockdecoy} were audited and corrected in Edition v39.0
 (flow $f=-\varkappa|\alpha|\le0$ at $V_0$; failure of coin independence
 of $(Y,\hat Y)$ under order-flow-triggered switches). Dissimulation and
 wrong-way manipulation precedents:
@@ -2831,7 +2828,7 @@ $z\ge1.045$. 46 \texttt{theorem}/\texttt{lemma} declarations (63 audited
 declarations), axioms \texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound} only. &
 \FrontCell L &
-\FrontCell Registered as library \texttt{FamaV380} in the 128-module
+\FrontCell Registered as library \texttt{FamaV380} in the 133-module
 \texttt{lakefile}. The derivation of the gap equation, the properties of
 the Riccati solution and the probabilistic inputs of the hidden-entry
 floor are hypotheses. \tabularnewline
@@ -2840,12 +2837,12 @@ floor are hypotheses. \tabularnewline
 
 \begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
 \begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
-\caption{Claims ledger, preceding edition: push decoys and decoy
+\caption{Claims ledger, Edition v39.0: push decoys and decoy
 non-equilibrium (Section~\ref{df:sec}), independent private signals at
 generic costs and the round-trip theorem on transition paths
 (Section~\ref{igr:sec}), completed 11-run benchmark ceiling study,
 post-audit fixes and prior-art sweep, and the three Lean cores of
-Section~\ref{lean:sec:v39}. Rows are updated where this edition changes
+Section~\ref{lean:sec:v39}. Rows are updated where Edition v40.0 changes
 their status (Table~\ref{front:tab:ledgerL}). N marks numbers obtained
 by floating-point computation without an interval certificate. Both
 theory sections had an independent automated second read that reported
@@ -2913,12 +2910,12 @@ $V\ge\underline V(F)$ holds for every symmetric profile satisfying
 $k=\langle x_i^2\rangle/(2T^2)$, with equality in the revenue-cost step
 iff $x_i\propto m_i-p$ (Proposition~\ref{igr:prop:floor}). Across all 34
 tested economies $\varepsilon_K$ falls geometrically (by $10$ to
-$1.2\cdot10^4$ per state) to rounding error; generic-cost equilibria
-show positive research shares at most tested points (up to $+0.10$) and
+$1.2\cdot10^4$ per state) to rounding error; generic-cost equilibrium
+candidates show positive research shares at most tested points (up to $+0.07$) and
 positive net rents for $N=4,5$, narrowing two closure-family statements
 of Section~\ref{ji:sec} (Numerical results~\ref{igr:num:hier},
 \ref{igr:num:generic}). &
-\FrontCell A; 34-economy hierarchy and 7 generic-cost equilibria N &
+\FrontCell A; 34-economy hierarchy and 7 generic-cost candidates N &
 \FrontCell Geometric convergence $\varepsilon_K\to0$ is observed in 34
 economies, not proved analytically; infinite dimensionality of the
 generic equilibrium statistic is a parameter-count heuristic
@@ -2947,7 +2944,7 @@ the certificate holds whenever $T\le(\sigma/N)\sqrt{y^\circ/(\gamma_{\max}\Delta
 random paths tested, whereas \eqref{jbs:eq:cert} fails on 72 random
 paths (Numerical result~\ref{igr:num:rt}). &
 \FrontCell A; 26 benchmark paths and 958 random economies N &
-\FrontCell Status changed in this edition
+\FrontCell Status changed in Edition v40.0
 (Table~\ref{front:tab:ledgerL}): for a moving fundamental the capacity
 cap is removed for $N\ge2$ by a proof of $\kappa_t\le\tfrac14$ on every
 solution, and for $N=1$ the gap certificate is false on computed
@@ -2992,7 +2989,7 @@ combination and cubic numerator sign cutoff at $N\le3$). 53
 \texttt{theorem} declarations (1,013 lines), 50 public declarations
 audited to \texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound} only. Now registered as the fifth library
-\texttt{FamaV390} of the 131-module \texttt{lakefile}. &
+\texttt{FamaV390} of the 133-module \texttt{lakefile}. &
 \FrontCell L &
 \FrontCell Each module compiles individually against Mathlib v4.36.0;
 the recorded full build covers the first three libraries. Not
@@ -3000,13 +2997,13 @@ formalised: parts~(o) and~(n) of Proposition~\ref{jbs:prop:path}, the
 derivation of the $\tau\to\infty$ asymptotic inputs of
 Theorem~\ref{ji:thm:limit}, and Section~\ref{df:sec}. The $n\ge3$ case
 of Theorem~\ref{lv:thm:K} and the algebra of Section~\ref{igr:sec:rt}
-are formalised in this edition (Table~\ref{front:tab:ledgerL}). \tabularnewline
+are formalised in Edition v40.0 (Table~\ref{front:tab:ledgerL}). \tabularnewline
 \end{longtable}
 \endgroup
 
 \begingroup\footnotesize\setlength{\LTcapwidth}{\linewidth}
 \begin{longtable}{@{}p{0.13\linewidth}p{0.42\linewidth}p{0.10\linewidth}p{0.24\linewidth}@{}}
-\caption{Claims ledger, this edition: what every equilibrium of the
+\caption{Claims ledger, Edition v40.0: what every equilibrium of the
 capacity game obeys (Section~\ref{ef:sec}), round trips with a moving
 fundamental (Section~\ref{mru:sec}), the sign change of the threshold
 gap (Section~\ref{fb:sec}), and two new Lean cores
@@ -3056,7 +3053,8 @@ linear equilibria exist under quadratic costs with a fixed value. \tabularnewlin
 \addlinespace
 \FrontCell Conditional equilibrium floor and the within-block term
 (Section~\ref{ef:sec}) &
-\FrontCell Every stationary equilibrium satisfies
+\FrontCell Every stationary equilibrium whose price rule is square
+integrable on Brownian paths satisfies
 $V\ge v_*(F_*)\ge(v_*(F_*)/c_0)\,\Pi$, where $v_*(F)$ is the least
 variance of stationary profiles with surplus at least $F$
 (Corollary~\ref{ef:cor:reduce}). For stationary profiles with $xe\ge0$:
@@ -3139,11 +3137,12 @@ Theorem~\ref{igr:thm:gap}, Lemma~\ref{igr:lem:L} and
 Theorem~\ref{igr:thm:lot}). 78 \texttt{theorem} declarations (2,652
 lines), 77 public declarations audited to \texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound} only. Total formal
-distribution: 133 modules (131 in the five-library \texttt{lakefile} and
-2 standalone). &
+distribution: 133 modules, all registered in the six-library
+\texttt{lakefile.lean} of the repository (these two as
+\texttt{FamaV400}) and built in its continuous integration. &
 \FrontCell L &
-\FrontCell Compiled individually against Mathlib v4.36.0 and not listed
-in the \texttt{lakefile}. Every theorem about paths is conditional on a
+\FrontCell The recorded axiom check compiled each file individually
+against Mathlib v4.36.0. Every theorem about paths is conditional on a
 \texttt{Path} structure of which no instance is constructed: existence
 of a solution, the capacity condition, the step from no profitable
 round trip to equilibrium, and the extension of the exact test beyond
@@ -3171,7 +3170,7 @@ companion site at
 archived copy under DOI
 \href{https://doi.org/10.5281/zenodo.25565265}{\texttt{10.5281/zenodo.25565265}}.
 At the date of this edition that DOI resolves to an earlier archived
-snapshot; the repository release is the source for Edition v40.0 until
+snapshot; the repository release is the source for Edition v40.1 until
 the archive is updated.
 Errors, counterexamples and referee reports are invited at the
 repository or at

@@ -27,7 +27,7 @@
   <main>
 <p class="kicker">Formal verification</p>
 <h1>Lean 4 Formal Cores</h1>
-<p class="lead">133 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 cores added in v38.0, 3 in v39.0 and 2 in v40.0), 72,953 lines and 4,037 theorem and lemma declarations, with no <code>sorry</code>, <code>admit</code>, <code>native_decide</code> or declared axiom. One lake build compiles all of them. A recorded transitive audit of the 9,744 constants compiled from the first 125 modules, a 63-declaration audit of the v38.0 cores and a 50-declaration audit of the v39.0 cores and a 77-declaration audit of the v40.0 cores reach only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The monograph PDF, typeset before the v40.0 cores joined the build, describes them as compiled separately.</p>
+<p class="lead">133 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 cores added in v38.0, 3 in v39.0 and 2 in v40.0), 72,953 lines and 4,037 theorem and lemma declarations, with no <code>sorry</code>, <code>admit</code>, <code>native_decide</code> or declared axiom. One lake build compiles all of them. A recorded transitive audit of the 9,744 constants compiled from the first 125 modules, a 63-declaration audit of the v38.0 cores, a 50-declaration audit of the v39.0 cores and a 77-declaration audit of the v40.0 cores reach only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The monograph PDF, typeset before the v40.0 cores joined the build, describes them as compiled separately.</p>
 <div class="stat-row">
 <div class="stat"><div class="stat-value">133</div><div class="stat-label">Modules: 71 core + 18 standalone + 36 multi-file + 8 in v38.0 to v40.0</div></div>
 <div class="stat"><div class="stat-value">72,953</div><div class="stat-label">Lines</div></div>
@@ -80,7 +80,7 @@ lake build</pre>
 </table></div>
 
 <h2>Thirteen modules added to the core build</h2>
-<p>Formerly separate files, now compiled with the core library. They cover the algebraic cores of the joint budget theorem, Theorem DR6, the bundled form of Law I, the games behind Theorems U and CAP, the jump floor, non-Gaussian bounds, rigidity and binary results, uniform rent bounds, identification, comparative statics in the auction interval, the one-ratio law for the joint floor and the hidden-entry frontier. Each takes filtering formulas or model inputs as definitions or hypotheses.</p>
+<p>Compiled with the core library. They cover the algebraic cores of the joint budget theorem, Theorem DR6, the bundled form of Law I, the games behind Theorems U and CAP, the jump floor, non-Gaussian bounds, rigidity and binary results, uniform rent bounds, identification, comparative statics in the auction interval, the one-ratio law for the joint floor and the hidden-entry frontier. Each takes filtering formulas or model inputs as definitions or hypotheses.</p>
 <p><code>JointBudgetCore</code>, <code>DR6RationalCore</code>, <code>LawIBundleLink</code>, <code>LawIIIGameLink</code>, <code>LawIVGameLink</code>, <code>LawIIJumpCore</code>, <code>PhiStarLowerBound</code>, <code>BeyondLinearCore</code>, <code>UniformScalingCore</code>, <code>IdentificationCore</code>, <code>DeltaComparativeCore</code>, <code>JointFourLawsCore</code>, <code>HiddenEntryFrontierCore</code>.</p>
 
 <h2>All modules</h2>
@@ -258,8 +258,8 @@ lake build</pre>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v40.0.</span>
-      <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span>
+      <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
+      <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265 (earlier snapshot)</a></span>
     </div>
   </footer>
 </body>

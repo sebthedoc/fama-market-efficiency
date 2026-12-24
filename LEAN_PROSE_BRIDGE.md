@@ -1,4 +1,4 @@
-# Lean to prose bridge (edition v40.0)
+# Lean to prose bridge (edition v40.1)
 
 For each headline claim: which Lean module is kernel-checked, exactly what it proves, and what stays in prose.
 A Lean entry certifies the named core under its stated hypotheses. It does not certify the theorem as a whole, and no continuous-time object is formalized.
@@ -77,5 +77,5 @@ Source of record: `claims_v400.json` (IDs are permanent). Module paths are relat
 
 ## Coverage
 
-The distributed tree has 133 Lean files in six lake libraries, all in the lake build (including the 2 cores of library `FamaV400` in `lean/v400_cores/`); 41 are referenced by a record here. The others are listed in `lean_inventory` of the JSON; Chapter 15 of the monograph describes them. The monograph, typeset before the `FamaV400` library was added, describes its two cores as compiled outside a five-library build.
+The distributed tree has 133 Lean files in six lake libraries, all in the lake build (including the 2 cores of library `FamaV400` in `lean/v400_cores/`); 41 are referenced by a record here. The others are listed in `lean_inventory` of the JSON; Chapter 15 of the monograph describes them.
 Certificates rest on their programs, not on Lean, except the rational tiling criterion (`lean/modules/RationalPartitionG3.lean`), whose per-tile enclosure premise is not proved in Lean.

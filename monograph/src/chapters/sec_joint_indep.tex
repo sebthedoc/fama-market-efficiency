@@ -5,7 +5,8 @@
 \section[Independent private research, and a transition equilibrium with all costs]{Independent private research, and a proved transition equilibrium with all costs}\label{ji:sec}
 
 Two restrictions of Sections~\ref{mod:jbs} and~\ref{jmc:sec} are removed
-here, and one error of Section~\ref{mod:jbs} is corrected.
+here, and the round-trip condition of Proposition~\ref{jbs:prop:path} is
+verified on a proved path.
 
 The first restriction is the single source of research. In the club
 economy all insiders read one report, and in Section~\ref{jmc:sec} each
@@ -39,11 +40,13 @@ it has a bounded solution with the capacity condition if and only if
 the survival-weighted no-trade gap exceeds \(2k\). Not every solution is
 an equilibrium: with a price coefficient that varies over time a
 solution must in addition admit no profitable round trip, a condition
-that Proposition~\ref{jbs:prop:path} omitted in earlier editions and now
+that Proposition~\ref{jbs:prop:path}(n)
 states. Corollary~\ref{ji:cor:all} shows that for rents in an interval
 below the existence threshold every solution satisfies it, which gives
 a proved equilibrium in which research, capacity, entry and the deadline
-all carry a cost and the prior error exceeds the long-run error.
+all carry a cost and the prior error exceeds the long-run error. For two or
+more insiders this holds at every rent below the existence threshold
+(Corollary~\ref{mru:cor:exist}).
 
 \subsection{Independent private signals}\label{ji:sec:indep}
 
@@ -386,7 +389,7 @@ This is positive for \(N=2,3\) and negative for every \(N\ge4\). Hence for
 large \(\tau\) there is no own-forecast equilibrium with four or more
 insiders who pay for their own research (this restriction is specific to
 the own-forecast closure family; at generic costs outside it, positive
-net rents occur for \(N=4\) and \(N=5\), Section~\ref{igr:sec}).
+net rents occur numerically for \(N=4\) and \(N=5\), Section~\ref{igr:sec}).
 \end{theorem}
 \begin{proof}
 By \eqref{ji:eq:c}, \(u^2F\sim\tau\Sigma\) with \(c\to\frac1{N+1}\) and
@@ -421,7 +424,7 @@ In the limit of Theorem~\ref{ji:thm:limit} the floor problem is free of
 \(N=3\). At these two precise-research closure points pooled research is
 finer than at the floor, so the whole excess there is the pricing gap
 (at generic costs outside the closure family the research part can be of
-either sign, reaching \(+0.07\) to \(+0.10\), though the pricing gap
+either sign, reaching \(+0.07\), though the pricing gap
 remains the dominant component; Numerical
 result~\ref{igr:num:generic}(c)). At \(a=\frac14\),
 \(\Sigma=\sigma=1\), \(\nu=\frac12\), on the precisions
@@ -441,7 +444,7 @@ exists on a one-parameter family of costs \((k,\chi)\) for each
 linear equilibrium needs more states, because of the
 forecasting-the-forecasts structure of \citet{fosterviswanathan1996};
 Section~\ref{igr:sec} constructs the exact best-response hierarchy and
-solves equilibria at generic costs. Insiders see their own
+computes numerical equilibrium candidates at generic costs. Insiders see their own
 signal and the order flow, and not the past noise trades that the batch
 model of Section~\ref{mod:jbs} reveals to them. Related treatments of
 higher-order beliefs in dynamic markets include correlated-signal
@@ -621,7 +624,8 @@ and solutions need not be unique. For \(k\) away from
 sufficient test on the computed path; Section~\ref{igr:sec} gives an
 exact tridiagonal recursion for \(\mathcal Q\le0\) and proves
 \(\mathcal Q<0\) for every solution in the lot corner
-(Theorems~\ref{igr:thm:chain}, \ref{igr:thm:gap} and~\ref{igr:thm:lot}). The programs for this section,
+(Theorems~\ref{igr:thm:chain}, \ref{igr:thm:gap} and~\ref{igr:thm:lot}), and Theorem~\ref{mru:thm:N2}
+proves it for every solution with two or more insiders. The programs for this section,
 with their output (285 checks), and the round-trip check of the
 lot-corner paths of Section~\ref{jbs:sec:embed} are distributed with
 this edition in the directories

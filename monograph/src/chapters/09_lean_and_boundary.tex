@@ -13,10 +13,13 @@ filtering error requires a stochastic integral.
 The build distributed with this edition uses Lean 4.36.0 and Mathlib
 v4.36.0 at revision\par
 \noindent\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.\par
-It has 131 modules in five Lake libraries. Two further single-file
-modules, added in this edition, are compiled outside this build and are
-described in Section~\ref{lean:sec:v40}; the counts of this section do
-not include them, and together with them the edition has 133 modules.
+The accompanying repository registers all 133 modules in the six
+libraries of its \texttt{lakefile.lean} and builds them in continuous
+integration. The sixth library, \texttt{FamaV400}, holds the two
+single-file modules added in Edition v40.0, which
+Section~\ref{lean:sec:v40} describes. The counts of this section cover
+the 131 modules of the first five libraries; together with those two the
+edition has 133 modules.
 \begin{center}
 \begin{tabular}{lrrrr}
 \hline
@@ -28,7 +31,7 @@ Library & Modules & Lines & Bytes & Declarations\\
 \texttt{FamaV380} (Section~\ref{lean:sec:v38}) & 3 & 735 & 32,113 & 46\\
 \texttt{FamaV390} (Section~\ref{lean:sec:v39}) & 3 & 1,013 & 44,147 & 53\\
 \hline
-Built & 131 & 70,301 & 3,330,568 & 3,959\\
+First five & 131 & 70,301 & 3,330,568 & 3,959\\
 \hline
 \end{tabular}
 \end{center}
@@ -45,9 +48,9 @@ includes helper lemmas and numerical instances (the compiled environment
 of the first three libraries contains 7,540 theorem constants among 9,744
 constants in all).
 
-The core library consists of the 53 modules of the earlier build
-(31,858 lines, 1,920 declarations), 13 modules that were previously
-distributed as separate files (9,558 lines, 512 declarations;
+The core library consists of 53 modules
+(31,858 lines, 1,920 declarations), 13 further modules (9,558 lines, 512
+declarations;
 Section~\ref{lean:sec:standalone}), and five modules that start from
 discrete-time random variables or finite probability spaces (2,266
 lines, 78 declarations; Section~\ref{lean:sec:process}). Each core
@@ -56,14 +59,14 @@ module other than \texttt{LawIVBridge} (which imports
 module of \texttt{FamaCited} imports only Mathlib. The multi-file library
 consists of 8 cited targets (4,234 lines, 247 declarations) and the 28
 modules they import (9,986 lines). One of the 28, \texttt{Base}, contains
-definitions only. In the earlier build the 8 targets were distributed as
-source that did not compile on its own, because the 28 dependencies were
-missing. They are now part of the build.
+definitions only. The 8 targets and their 28 dependencies are all part
+of the build.
 
 From the \texttt{lean} directory, \texttt{lake exe cache get} retrieves
-the matching Mathlib objects and \texttt{lake build} builds the five
-libraries (the modules of \texttt{FamaV380} and \texttt{FamaV390} are
-described in Sections~\ref{lean:sec:v38} and~\ref{lean:sec:v39}). The
+the matching Mathlib objects and \texttt{lake build} builds the six
+libraries (the modules of \texttt{FamaV380}, \texttt{FamaV390} and
+\texttt{FamaV400} are described in Sections~\ref{lean:sec:v38},
+\ref{lean:sec:v39} and~\ref{lean:sec:v40}). The
 recorded clean build is that of the 125 modules of the first three
 libraries, which completes with no error (18,502 jobs, reusing the
 18,249 Mathlib targets); each of the six modules of \texttt{FamaV380}
@@ -75,12 +78,12 @@ modules of Section~\ref{lean:sec:standalone} and one in the five modules
 of Section~\ref{lean:sec:process} (an unused section variable
 \texttt{IsProbabilityMeasure P} in \texttt{LawIIIPriceProcess},
 line~611), together with Lake's advisory hints about the Mathlib module
-system. All 131 built modules can be imported into one environment, since
+system. All 131 modules of the first five libraries can be imported into one environment, since
 \texttt{FamaV380} and \texttt{FamaV390} live in their own namespaces and
 share no module or declaration name with each other or with the other
 three libraries.
 
-A scan of the 131 built source files with comments and string literals
+A scan of the 131 source files of the first five libraries with comments and string literals
 removed finds no \texttt{sorry}, \texttt{admit}, \texttt{sorryAx},
 \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by},
 \texttt{extern} or \texttt{opaque}, and no declaration of an
@@ -100,7 +103,7 @@ subsets of those three axioms (954 use only \texttt{propext},
 \section{The thirteen modules added to the core library}
 \label{lean:sec:standalone}
 
-Thirteen modules that were formerly separate files are core modules of
+Thirteen further modules are core modules of
 the build. Table~\ref{lean:tab:new13} gives their sizes. The list below
 states, for each, the main theorems by name, the model inputs that enter
 as definitions or hypotheses, and the statement of this monograph whose
@@ -833,7 +836,8 @@ Appendix~\ref{app:delta_cs} (Remark~\ref{cs:rem:lean}); the results of
 Appendix~\ref{app:nongaussian_limits} and the bounds of
 Section~\ref{mod:md}; the existence theorem and the entry bounds of
 Appendix~\ref{app:hidden_entry} beyond the algebra of
-\texttt{HiddenEntryFrontierCore}; and
+\texttt{HiddenEntryFrontierCore} and \texttt{HiddenEntryRelaxationCore}
+(Section~\ref{lean:sec:v38}); and
 Appendices~\ref{app:law4}, \ref{app:secret_audit}
 and~\ref{app:filter_reg}. No continuous-time object is formalized.
 
@@ -993,12 +997,12 @@ output and
 the Lean inequalities for supplied constants have distinct premises.
 Neither extends the localization estimate to arbitrary amplitudes.
 
-\section{The \texttt{FamaV380} library (three cores added two editions ago)}
+\section{The \texttt{FamaV380} library (three cores added in Edition v38.0)}
 \label{lean:sec:v38}
 
-Three single-file modules were written two editions ago and are
+Three single-file modules were written for Edition v38.0 and are
 registered in \texttt{lakefile.lean} as the fourth Lake library
-\texttt{FamaV380} of the 131-module build. Each imports only Mathlib
+\texttt{FamaV380} of the 133-module build. Each imports only Mathlib
 v4.36.0 under Lean 4.36.0.
 \begin{center}
 \begin{tabular}{lrrl}
@@ -1017,8 +1021,8 @@ declarations and no \texttt{sorry}, \texttt{admit}, \texttt{axiom} or
 declarations (definitions included), and the union of the reported axioms
 is \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 All declarations are in the namespace \texttt{FamaV380}; a textual scan
-found no module name and no declaration name in common with the other
-125 built modules. The files, the audit file and its output are
+found no module name and no declaration name in common with the
+125 modules of the first three libraries. The files, the audit file and its output are
 distributed in \nolinkurl{lean/v380_cores}.
 
 \begin{description}
@@ -1050,15 +1054,15 @@ the identification of the two branches with the piecewise floor, and
 its monotonicity.
 \end{description}
 
-\section{The \texttt{FamaV390} library (three cores added in the preceding edition)}
+\section{The \texttt{FamaV390} library (three cores added in Edition v39.0)}
 \label{lean:sec:v39}
 
-Three single-file modules were written for the preceding edition to
-certify finite and algebraic results introduced or corrected one edition
-earlier. Each imports only Mathlib and was compiled by itself
-with Lean 4.36.0 against a built Mathlib v4.36.0. They are now registered
+Three single-file modules were written for Edition v39.0 to
+certify finite and algebraic results introduced or corrected in Edition
+v38.0. Each imports only Mathlib and was compiled by itself
+with Lean 4.36.0 against a built Mathlib v4.36.0. They are registered
 in the \texttt{lakefile} of Section~\ref{lean:sec:build} as the fifth
-Lake library \texttt{FamaV390} of the 131-module build.
+Lake library \texttt{FamaV390} of the 133-module build.
 \begin{center}
 \begin{tabular}{lrrl}
 \hline
@@ -1149,18 +1153,19 @@ equilibria outside the closure family (Section~\ref{igr:sec}).
 \end{description}
 \endgroup
 
-\section{Two cores added in this edition, compiled outside the build}
+\section{The \texttt{FamaV400} library (two cores added in Edition v40.0)}
 \label{lean:sec:v40}
 
-Two further single-file modules were written for this edition. They
+Two further single-file modules were written for Edition v40.0. They
 certify one theorem of Chapter~\ref{sec:law} and the finite and algebraic
-content of Section~\ref{igr:sec:rt}, both of which were prose only in
-the preceding edition. Each imports only Mathlib and was compiled by
+content of Section~\ref{igr:sec:rt}, both of which were prose only in Edition v39.0. Each imports only Mathlib and was compiled by
 itself with Lean 4.36.0 against a built Mathlib v4.36.0, with no error
-and no warning. They are not listed in the \texttt{lakefile} of
-Section~\ref{lean:sec:build}, so the statement that one
-\texttt{lake build} compiles everything applies to the 131 modules there
-and not to these two. Together with them the edition has 133 modules.
+and no warning. In the accompanying repository they are registered in
+\texttt{lakefile.lean} as the sixth Lake library, \texttt{FamaV400}, so
+that one \texttt{lake build} compiles all 133 modules, and continuous
+integration runs that build and the axiom audit of these two cores. The
+separate compilation is the record reported in this section; the counts
+of Section~\ref{lean:sec:build} cover the other 131 modules.
 \begin{center}
 \begin{tabular}{lrrl}
 \hline
@@ -1179,7 +1184,7 @@ declarations (definitions, one structure and theorems): each of them
 uses \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
 and no other axiom. The declarations are in the namespaces
 \texttt{FamaV400.SimplexPinsker} and \texttt{FamaV400.JacobiLot}, which
-share no module name or declaration name with the 131 built modules. The
+share no module name or declaration name with the other 131 modules. The
 files, \texttt{build.sh}, the audit file and \texttt{axioms.log} are
 distributed in \nolinkurl{lean/v400_cores}. No error in the printed
 statements of the text was found during the formalisation.
@@ -1255,7 +1260,7 @@ Proposition~\ref{igr:prop:prim}, the remarks and the numerical results of
 Section~\ref{igr:sec} are not covered.
 \end{description}
 \endgroup
-None of the results newly added in this edition
+None of the results newly added in Edition v40.0
 (Sections~\ref{mru:sec}, \ref{ef:sec} and~\ref{fb:sec}) has a Lean core.
 In particular the scalar bound for two or more insiders
 (Theorem~\ref{mru:thm:N2}), which is an elementary argument on the same

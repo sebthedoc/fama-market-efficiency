@@ -44,7 +44,7 @@ jobs:
       - name: Validate claims registry and negative controls (~0.1 s)
         run: python3 -B verification/validate_claims_registry.py
 
-      - name: Validate v40.0 claims register against source and Lean tree (~1 s)
+      - name: Validate v40.1 claims register against source and Lean tree (~1 s)
         run: python3 -B verification/validate_claims_v400.py
 
       - name: Check G3 800-tile exact-rational partition and mutations (~0.1 s)

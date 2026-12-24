@@ -18,7 +18,7 @@ All Lean 4 files in this directory target `leanprover/lean4:v4.36.0` (see `lean-
 
 The 133 files hold 4,037 `theorem` and `lemma` source declarations (3,155 and 882).
 
-All six libraries are default targets in `lakefile.lean`. A recorded full `lake build` of the first three (125 modules) finished with exit code 0 (18,502 jobs, Mathlib reused), and importing those 125 modules into one environment produced no duplicate declaration names. GitHub Actions builds all 133 and runs the axiom audits of the v38.0, v39.0 and v40.0 cores. The monograph PDF, typeset before `FamaV400` was added, describes its two files as compiled outside the build.
+All six libraries are default targets in `lakefile.lean`. A recorded full `lake build` of the first three (125 modules) finished with exit code 0 (18,502 jobs, Mathlib reused), and importing those 125 modules into one environment produced no duplicate declaration names. GitHub Actions builds all 133 and runs the axiom audits of the v38.0, v39.0 and v40.0 cores.
 
 ## Setup and Verification
 

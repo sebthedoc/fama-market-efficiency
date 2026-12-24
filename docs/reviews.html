@@ -42,7 +42,7 @@
 <li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/reviews/REVIEW_PROMPTS_V400.md">Review prompts</a></li>
 </ul>
 </aside>
-<p class="small-note doi-note"><strong>Zenodo DOI notice:</strong> DOI <a href="https://doi.org/10.5281/zenodo.25565265">10.5281/zenodo.25565265</a> currently points to an earlier archived snapshot rather than <code>v40.0</code>. Until a new Zenodo version is deposited, please verify the edition and SHA-256 digests against the <a href="https://github.com/sebthedoc/the-price-of-being-right/releases/tag/v40.0">GitHub Release</a> and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/MANIFEST_V400_PUBLIC.json"><code>MANIFEST_V400_PUBLIC.json</code></a>.</p>
+<p class="small-note doi-note"><strong>Zenodo DOI notice:</strong> DOI <a href="https://doi.org/10.5281/zenodo.25565265">10.5281/zenodo.25565265</a> currently points to an earlier archived snapshot rather than <code>v40.1</code>. Until a new Zenodo version is deposited, please verify the edition and SHA-256 digests against the <a href="https://github.com/sebthedoc/the-price-of-being-right/releases/tag/v40.1">GitHub Release</a> and <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/MANIFEST_V400_PUBLIC.json"><code>MANIFEST_V400_PUBLIC.json</code></a>.</p>
 <h2>Where review would help most</h2>
 <ul>
 <li>The analytic proofs of the four laws and the disclosure theorems, which are prose.</li>
@@ -53,6 +53,7 @@
 </ul>
 <h2 id="evaluations">AI evaluations of v40.0</h2>
 <p>Three independent AI evaluations of <code>v40.0</code>, referred to here as Astra, Carbon and Fable. All three were run blind, directly on the clean <code>v40.0</code> LaTeX source bundle. They are AI assessments, not human peer review. The texts below are complete and unedited.</p>
+<p><strong>Blind re-run on v40.1 (in progress).</strong> <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/reviews/v401-eval/astra_eval.md">Astra v40.1</a> is available; Carbon and Fable are pending. The three texts reproduced below evaluate <code>v40.0</code>.</p>
 <h3 id="prompt">The prompt used (verbatim)</h3>
 <div class="mono-block">Evaluate the scientific quality, significance, and novelty of this work in a brief statement of at most two pages. The goal is not to publish in a traditional forum, but publicly on GitHub and arXiv. Human peer review is not sought for this version, and the lack thereof should not be evaluated. Read the whole content.</div>
 <nav class="subnav" aria-label="Evaluations">
@@ -66,14 +67,14 @@
 <ul>
 <li><strong>Mathematics.</strong> None of the three reports a mathematical error (count: 0). Fable says so explicitly after recomputing more than a hundred statements. This is not a proof of correctness. Fable also notes that the Lean sources and certificate programs were not in the bundle and were not run.</li>
 <li><strong>Shared strengths.</strong> Candour about scope and evidence, self-testing of the monograph's own bounds, the joint budget result, and the results on entry and competition among informed traders.</li>
-<li><strong>Shared limitations.</strong> The results are tied to specified market models and do not measure how efficient actual markets are (Astra, Fable). The four laws form a taxonomy rather than one theory (Carbon, Fable). Lean checks algebraic and finite-state cores, not the continuous-time arguments, and some certificates are only partly regenerated. The empirical work is descriptive. Carbon and Fable also find the exposition accretive.</li>
+<li><strong>Shared limitations.</strong> The results are tied to specified market models and do not measure how efficient actual markets are (Astra, Fable). The four laws form a taxonomy rather than one theory (Carbon, Fable). Lean checks algebraic and finite-state cores, not the continuous-time arguments, and some certificates are only partly regenerated. The empirical work is descriptive. Carbon and Fable also find the exposition accretive. Carbon's remark that two v40.0 Lean files sit outside the default Lake target describes the typeset source; in the repository all 133 modules are in the lake build.</li>
 <li><strong>Where they differ.</strong> Fable rates novelty as genuine but incremental and specialist, and significance as moderate. Carbon and Astra are more favourable.</li>
-<li><strong>For the next edition.</strong> Astra flags two discrepancies in the abstract. It describes the generic-cost independent-signal computations as yielding equilibria, although the detailed analysis supports only numerical candidates. It also understates the moving-fundamental result. Both are open in <code>v40.0</code>.</li>
+<li><strong>For the next edition.</strong> Astra flags two discrepancies in the abstract. It describes the generic-cost independent-signal computations as yielding equilibria, although the detailed analysis supports only numerical candidates. It also understates the moving-fundamental result. Both were open in <code>v40.0</code> and are addressed in <code>v40.1</code>.</li>
 </ul>
 <article class="claim-card" id="astra">
 <p class="claim-label now">Evaluation: Astra</p>
 <p class="small-note"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/reviews/v40-eval/astra_eval.md">Original file</a> &middot; <a href="#top">Back to top</a></p>
-<h3 id="astra-the-price-of-being-right-edition-v400">The Price of Being Right, Edition v40.0</h3>
+<h3 id="astra-the-price-of-being-right-edition-v400">The Price of Being Right, Edition v40.1</h3>
 <h4 id="astra-scientific-assessment">Scientific assessment</h4>
 <p>This is a substantial contribution to the theory of price discovery. Its most consequential insight is that the return to a second buyer of information can matter more for market accuracy than the return to the first. Its strongest mathematical result explains why estimates of the error caused by individual frictions can seriously understate their combined effect. Both results merit public release. The evidence supports a collection of quantitative theories for specified market institutions. It leaves the distance of actual markets from efficiency largely undetermined.</p>
 <h4 id="astra-significance-and-novelty">Significance and novelty</h4>
@@ -89,9 +90,9 @@
 <article class="claim-card" id="carbon">
 <p class="claim-label now">Evaluation: Carbon</p>
 <p class="small-note"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/reviews/v40-eval/carbon_eval.md">Original file</a> &middot; <a href="#top">Back to top</a></p>
-<h3 id="carbon-blind-evaluation-the-price-of-being-right-edition-v400">Blind Evaluation: The Price of Being Right (Edition v40.0)</h3>
+<h3 id="carbon-blind-evaluation-the-price-of-being-right-edition-v400">Blind Evaluation: The Price of Being Right (Edition v40.1)</h3>
 <h4 id="carbon-overall-assessment">Overall Assessment</h4>
-<p>Edition v40.0 of <em>The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency</em> is a rigorous 770-page monograph paired with a machine-readable claim ledger (<code>claims_v400.json</code>), outward-rounded interval certificates, and 133 Lean 4 modules (72,953 lines). Rather than solving another isolated parametric trading game, it reframes informational efficiency around quantifier-universal lower bounds ("floors") on residual pricing error <code>E|p - mu|^2</code> across admissible pricing rules, strategies, and equilibria. Mispricing is quantified as an unavoidable budget paying for information acquisition (Law I), filtering noise (Law II), strategic entry and discreteness (Law III), execution capacity (Law IV), and delayed verification. For public release on GitHub and arXiv, this is high-caliber financial economics and applied stochastic analysis, distinguished by systematic self-falsification and epistemic transparency, though tempered by an accretive layout and a clear boundary between its stochastic-calculus prose and algebraic formalization.</p>
+<p>Edition v40.1 of <em>The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency</em> is a rigorous 770-page monograph paired with a machine-readable claim ledger (<code>claims_v400.json</code>), outward-rounded interval certificates, and 133 Lean 4 modules (72,953 lines). Rather than solving another isolated parametric trading game, it reframes informational efficiency around quantifier-universal lower bounds ("floors") on residual pricing error <code>E|p - mu|^2</code> across admissible pricing rules, strategies, and equilibria. Mispricing is quantified as an unavoidable budget paying for information acquisition (Law I), filtering noise (Law II), strategic entry and discreteness (Law III), execution capacity (Law IV), and delayed verification. For public release on GitHub and arXiv, this is high-caliber financial economics and applied stochastic analysis, distinguished by systematic self-falsification and epistemic transparency, though tempered by an accretive layout and a clear boundary between its stochastic-calculus prose and algebraic formalization.</p>
 <h4 id="carbon-scientific-quality">Scientific Quality</h4>
 <p>Mathematical execution across the core chapters and 19 appendices is strong. Proofs combine Fujisaki-Kallianpur-Kunita innovations, Duncan-Mitter-Newton entropy balance, conditional van Trees and Shannon-Stam entropy-power bounds, martingale HJB verification, Widder caloric uniqueness, Mehler-Hermite expansions, Fekete subadditivity with Kneser-Fan minimax duality, and outward-rounded interval arithmetic. Filter-regularity clauses (R1 to R7) are proved for bounded nonlinear channels (via gauge transforms and Aronson envelopes) and unbounded history-dependent linear channels (via conditional Gaussian mixtures), alongside a regularity-free expected Law II bound via Kadota-Zakai-Ziv mutual information and Gaussian smoothing.</p>
 <p>A defining virtue is adversarial self-testing: the text actively probes where its baseline laws break. Law I's instrumental-value condition fails under CARA crash-skewed signals (up to 2.20x) and CRRA hedging demand (up to 2.23x), and requires public-covariance chi-square normalization for discrete reports. Similarly, Law IV's committed-capacity <code>2k</code> floor breaks under on-demand rental, clockless bursts, finite-state reactive trading (an exact <code>F^2 / ln(1/F)</code> collapse law), and randomized mirror or push decoys (<code>O(F / ln(1/F))</code>), though equilibrium incentive compatibility rules those decoys out. Earlier slips (such as an omitted round-trip condition in the dynamic joint-budget path bound) are openly logged and repaired, and closed-form proofs supersede earlier computer checks (notably the concavification threshold <code>beta_dagger(theta)</code>). Empirical companion chapters treat Kalshi, Polymarket, and SEC N-CSR studies strictly as descriptive diagnostics or pre-registered protocols, candidly reporting failed linkage gates (90.32% and 76.66% versus 95% and 90% thresholds), wide Manski bounds, and null N-CSR active returns across all six cells under strict matching.</p>
@@ -115,7 +116,7 @@
 <article class="claim-card" id="fable">
 <p class="claim-label now">Evaluation: Fable</p>
 <p class="small-note"><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/reviews/v40-eval/fable_eval.md">Original file</a> &middot; <a href="#top">Back to top</a></p>
-<h3 id="fable-independent-evaluation-the-price-of-being-right-edition-v400">Independent evaluation: The Price of Being Right, Edition v40.0</h3>
+<h3 id="fable-independent-evaluation-the-price-of-being-right-edition-v400">Independent evaluation: The Price of Being Right, Edition v40.1</h3>
 <p>Evaluator: Claude Fable 5.2, blind (no earlier evaluation report was read). Date: 2026-12-24.</p>
 <p>Basis: the complete LaTeX source (main file, bibliography, all 57 chapter files, about 2.8 MB). The front matter and Law I chapter were read directly; the remaining chapters and appendices were read in full in nine parallel slices, each with hand or numerical recomputation of selected formulas, constants and tables. The Lean sources and certificate programs are not in the bundle and were not run. Absence of human peer review is not held against the work.</p>
 <h4 id="fable-summary-judgment">Summary judgment</h4>
@@ -161,8 +162,8 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v40.0.</span>
-      <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span>
+      <span>Sebastian Sonntag, Tampere University. Edition v40.1.</span>
+      <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265 (earlier snapshot)</a></span>
     </div>
   </footer>
 </body>

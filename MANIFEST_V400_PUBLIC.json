@@ -1,25 +1,25 @@
 {
- "edition": "v40.0",
+ "edition": "v40.1",
  "date": "2026-12-24",
  "pages": 769,
  "pdf": [
   {
-   "path": "monograph/the-price-of-being-right-v40.0.pdf",
-   "bytes": 4952983,
-   "sha256": "2c4edb6b652b18b6dc2a4f08c3603aed3ad645894a87fbdb21ee61dd6d6d5d6e"
+   "path": "monograph/the-price-of-being-right-v40.1.pdf",
+   "bytes": 4955305,
+   "sha256": "cb0e6a4b839f845c0b5da7f410957fa09d0913d091518017a95be9c13f945615"
   },
   {
-   "path": "docs/the-price-of-being-right-v40.0.pdf",
-   "bytes": 4952983,
-   "sha256": "2c4edb6b652b18b6dc2a4f08c3603aed3ad645894a87fbdb21ee61dd6d6d5d6e"
+   "path": "docs/the-price-of-being-right-v40.1.pdf",
+   "bytes": 4955305,
+   "sha256": "cb0e6a4b839f845c0b5da7f410957fa09d0913d091518017a95be9c13f945615"
   }
  ],
  "bundles": [
   {
    "path": "lean",
    "files": 149,
-   "bytes": 3506497,
-   "sha256_of_sorted_sha256sum_listing": "1d938e45caa62f7c5c24054d455d0d3238400cd56a3e1601715e304c66f062f2"
+   "bytes": 3506255,
+   "sha256_of_sorted_sha256sum_listing": "c83f50e194e69f5952f67d0837032628319609561d371f7c9a0d77db21908fee"
   },
   {
    "path": "verification/generators",
@@ -30,8 +30,8 @@
   {
    "path": "monograph/src",
    "files": 60,
-   "bytes": 2908533,
-   "sha256_of_sorted_sha256sum_listing": "a9817b36b8b53ed3d8152ec58240d8149977319b9ef3afdd42689b14deb8a1f5"
+   "bytes": 2910949,
+   "sha256_of_sorted_sha256sum_listing": "0434f94d8a34b8c2dd94be010f892f97699b06b10a659439adad880caba51e45"
   }
  ],
  "files": [
@@ -57,13 +57,13 @@
   },
   {
    "path": "claims_v400.json",
-   "bytes": 1077114,
-   "sha256": "b07a42addb1abda97a00ea8e11d38e8aecc5b506cb870e851f9a996850f1dc18"
+   "bytes": 1077037,
+   "sha256": "3fc970774392e9834d3c09b9d1558252d8b39d98e5f617a7fc96708188aca7f8"
   },
   {
    "path": "LEAN_PROSE_BRIDGE.md",
-   "bytes": 22282,
-   "sha256": "1513dc0c8acd1bc9630eaf5d478e72afce232198d376d9a0e1493f23d16713f6"
+   "bytes": 22152,
+   "sha256": "8307b3758987265025054a6e0d590bbd58f1c54b0aa1c8a34e2cf41d029a01b2"
   },
   {
    "path": "verification/validate_claims_v400.py",

@@ -1,6 +1,6 @@
 {
  "schema_version": "4.00",
- "edition": "v40.0",
+ "edition": "v40.1",
  "title": "The Price of Being Right: claims register",
  "sources": {
   "ledger": "chapters/00_front_and_intro.tex",
@@ -2904,13 +2904,13 @@
     "igr:num:generic",
     "igr:prop:floor"
    ],
-   "statement": "Against a K-state symmetric linear profile the exact best response is an LQG rule of private dimension K+1, optimality holds iff the single exact gain epsilon = 0, and the joint floor V >= V_floor(F) holds at generic costs. Across 34 tested economies epsilon_K falls geometrically to rounding error; generic-cost equilibria show two-sided research shares (up to +0.10) and positive net rents for N = 4 and 5.",
+   "statement": "Against a K-state symmetric linear profile the exact best response is an LQG rule of private dimension K+1, optimality holds iff the single exact gain epsilon = 0, and the joint floor V >= V_floor(F) holds at generic costs. Across 34 tested economies epsilon_K falls geometrically to rounding error; generic-cost equilibrium candidates show two-sided research shares (up to +0.07) and positive net rents for N = 4 and 5.",
    "key_hypotheses": [
     "Continuous-time stationary independent-signal economy with N >= 2",
     "Hurwitz price-response matrix and Re H(nu/2 + i omega) >= 0 for joint concavity"
    ],
    "evidence_class": "analytic-prose",
-   "evidence_note": "Ledger K: analytic dimension law, criterion and floor; 34-economy hierarchy and 7 generic-cost equilibria in floating point.",
+   "evidence_note": "Ledger K: analytic dimension law, criterion and floor; 34-economy hierarchy and 7 generic-cost equilibrium candidates in floating point.",
    "lean_modules": [],
    "lean_proves": "",
    "prose_gap": "No Lean module.",
@@ -3413,7 +3413,7 @@
    ],
    "statement": "Two single-file Lean 4.36.0 cores against Mathlib v4.36.0 in namespaces FamaV400.SimplexPinsker and FamaV400.JacobiLot (78 theorem declarations, 77 public declarations audited to propext, Classical.choice, Quot.sound only): ReversePinskerSimplexCore (lv:thm:K on every finite state space with equality cases and minimality) and JacobiLotCornerCore (igr:thm:chain, igr:lem:id, igr:thm:gap, igr:lem:L, igr:thm:lot), bringing the distributed formal development to 133 modules.",
    "key_hypotheses": [
-    "Built as library FamaV400 of the repository lakefile against Mathlib v4.36.0 (the monograph, typeset earlier, describes the two files as compiled outside the five-library build)",
+    "Built as library FamaV400 of the repository lakefile against Mathlib v4.36.0",
     "Every theorem about paths is conditional on a Path structure of which no instance is constructed"
    ],
    "evidence_class": "lean-core",

@@ -34,8 +34,8 @@ decided in this section, and Proposition~\ref{la:prop:novar} explains
 why no argument based on the posterior variance can decide it
 (Section~\ref{gf:sec} shows that public Gaussian burst schedules drive
 the time-averaged variance to zero as $F/\ell_G+O(F^2)$ for $a>0$, while
-Section~\ref{rc:sec} removes the filter-regularity assumption from the
-collapse bound).
+Section~\ref{rc:sec} removes the filter-regularity assumption from the collapse bound, and Theorem~\ref{cl:thm:clockless} decides the
+question in the negative, without a public schedule).
 
 Throughout, $k>0$, $\vk=\sqrt{2k}$, $\cz=\sz\sqrt\Sigma$,
 $A(V)=\Sigma-2aV$, $c(V)=\sz\sqrt{A(V)}$ and $V_0=\Sigma/(2a)$, as in
@@ -294,7 +294,7 @@ therefore not an equilibrium once capacity may be rented on demand, for
 any $N$. An equilibrium would pair the barrier policy with the Bayesian
 price that it induces, which is not linear because the posterior of the
 error is then not Gaussian. That fixed point is not constructed here.
-The next section studies the profile problem, in which the price is the
+The next subsection studies the profile problem, in which the price is the
 exact Bayesian price of the strategy in use.
 \end{remark}
 
@@ -741,7 +741,7 @@ $V_0=2$, $\cz=1$, $F_c(k)=0.3922$, $F_c(2k/\pi)=0.4656$ and
 $F_c(k/3)=0.5585$. The insider uses
 $x=M\,\mathrm{sign}(e)(|e|-L)_+$ and the market maker's posterior is
 computed by a grid filter (step $10^{-3}$, mesh $0.02$); the programs
-are distributed with this edition in the directory
+are in the public repository, in the directory
 \texttt{verification/generators/v360\_law4\_adaptive}. The filter
 reproduces the linear Gaussian profile ($V=0.7989$ against
 $V_1(2k/\pi)=0.7986$, surplus $0.4658$ against $0.4656$) and the closed
@@ -766,8 +766,9 @@ $\Pi\le\E c_t\le(\E c_t^2)^{1/2}$, $\Pi\le c(V)$.
 \end{numresult}
 
 The comparison of (a) with $F_c(k/3)=0.5585$ is not resolved by these
-runs, whose spread contains that value. No statement is made on whether
-threshold profiles exceed $F_c(k/3)$. The value of $\mathfrak F$ for
+runs, whose spread contains that value. No statement is made here on whether
+threshold profiles exceed $F_c(k/3)$; Numerical
+result~\ref{tz:num:mesh} and Section~\ref{fb:sec} return to the question. The value of $\mathfrak F$ for
 $a>0$ is known to lie in $[F_c(2k/\pi),\cz]$ by proof and to exceed
 about $0.55$ at the benchmark by computation. The grid filter is
 validated for $M\le20$ only: at $a=0$ and $M=100$ it misses the closed

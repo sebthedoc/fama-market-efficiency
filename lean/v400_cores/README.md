@@ -2,8 +2,7 @@
 
 Single files that import only Mathlib (Lean 4.36.0, Mathlib v4.36.0). In this repository they are
 the `FamaV400` library of `../lakefile.lean`, so `lake build` compiles them with the other 131
-modules (133 in total). The monograph PDF was typeset before this: its Lean chapter describes them as
-compiled one by one, outside the five-library build.
+modules (133 in total).
 
 | Module | Statement of the text |
 |---|---|

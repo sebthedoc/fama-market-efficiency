@@ -649,7 +649,7 @@ $x\ge6.5$. The individual steps are enclosed as follows.
 \end{enumerate}
 Because the minimum in \eqref{ob:eq:main} equals $\E\obM_\lambda(Z_w)$,
 the certified lower bound is
-$0.016305266446-0.008905642320=0.007399624127\ge0.0073977$, agreeing
+$0.016305266446-0.008905642320\approx0.007399624127\ge0.0073977$, agreeing
 with the earlier floating-point evaluations ($0.0073978$ at step
 $2\times10^{-4}$ and $0.0073996$ at step $10^{-4}$).
 \end{certificate}
@@ -665,7 +665,7 @@ $0.0109828$ to the lower bound in the row.}
 \toprule
 lower bound & value & ratio & standing\\
 \midrule
-Certificate~5.22 & $0.0048387$ & $2.27$ & interval certificate\\
+three-pole bond, Certificate~5.22 & $0.0048387$ & $2.27$ & interval certificate\\
 two-account bond, Theorem~\ref{ob:thm:main} & $0.0073977$ & $1.485$ &
  theorem; interval certificate\\
 \bottomrule
@@ -685,7 +685,7 @@ two-account bond, Theorem~\ref{ob:thm:main} & $0.0073977$ & $1.485$ &
  Combined with that upper endpoint $0.0109828038513763$, the certified
  bracket \eqref{eq:vt:bracket} narrows from
  $[0.0048387,\,0.0109828]$ (ratio $2.27$) to
- $[0.0073977,\,0.0109828]$ (ratio $1.485$, or $1.4847$ at the printed
+ $[0.0073977,\,0.0109828]$ (ratio $1.485$, or $1.4846$ at the printed
  endpoint).
 \item \emph{No finite horizon.} The flow account uses that
  $B_H/H\to0$ in probability under the recommended strategy, the mark
