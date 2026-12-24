@@ -698,9 +698,39 @@ for all \(t\ge1\),
 \end{aligned}
 \end{equation}
 and that the capacity \(T=1/(2\tau\Delta)\) of each insider satisfies
-\(2kT^2=\av{z_t^2\gamma_t}/\Delta^2\). Then the profile is an
-equilibrium: each insider's orders and capacity are optimal against all
-deviations of Definition~\ref{jbs:def:dev}.
+\(2kT^2=\av{z_t^2\gamma_t}/\Delta^2\). For a real sequence
+\(x=(x_t)_{t\ge1}\) with \(\av{x_t^2}<\infty\) let
+\begingroup\renewcommand{\theHequation}{jbsQ}%
+\begin{equation}\tag{$\mathcal Q$}\label{jbs:eq:Q}
+ \mathcal Q(x)=\av{x_t\,(\theta_t\omega_t-\lambda_tx_t)},\qquad
+ \omega_1=0,\quad \omega_{t+1}=\alpha\,(\theta_t\omega_t-\lambda_tx_t),
+\end{equation}\endgroup
+the payoff, before execution and capacity costs, of a round trip that
+starts from a zero gap in the system without noise. Then:
+\begin{enumerate}
+\item[(o)] At the capacity \(T\) the orders \(z_tw_t\) are optimal
+against all order deviations of Definition~\ref{jbs:def:dev}.
+\item[(n)] The profile is an equilibrium, that is, each insider's
+orders and capacity are optimal against all deviations of
+Definition~\ref{jbs:def:dev}, if and only if there is no profitable
+round trip:
+\[
+ \mathcal Q(x)\le0\qquad\text{for every }x\text{ with }\av{x_t^2}<\infty .
+\]
+If \(\mathcal Q(\hat x)>0\) for some \(\hat x\), the payoff of an insider
+is unbounded above.
+\item[(d)] A sufficient condition for \(\mathcal Q\le0\) is
+\begingroup\renewcommand{\theHequation}{jbsRT}%
+\begin{equation}\tag{RT}\label{jbs:eq:cert}
+ c_1\,\frac{\lambda_t}{\lambda_{t+1}}\le2-\theta_t^2
+ \qquad\text{for all }t\ge1,
+\end{equation}\endgroup
+and then \(\mathcal Q(x)<0\) for every \(x\ne0\). A necessary condition
+is \(c_1\theta_{t+1}^2\lambda_t\le4\lambda_{t+1}\) for all \(t\ge1\). If
+\(\lambda_t\) and \(\theta_t\) do not depend on \(t\), \eqref{jbs:eq:cert}
+holds.
+\end{enumerate}
+Moreover:
 \begin{enumerate}
 \item[(a)] If \(g_0\) is a root of \(D_N(\cdot;s)\) in
 \((g_\circ,V_0-s)\), the constant sequence of
@@ -731,10 +761,115 @@ finite because \(A\) is bounded, and the bound is attained by
 \(\gamma_t\le\max\{g_0,V_0\}+\iota\); in the corner \(\Sigma=a=0\) of
 part (b), where \(V_0=\infty\), \(\iota=0\) and \(\alpha=1\), one has
 \(\gamma_t=g_{t-1}\le g_0\), because Bayesian updating does not raise
-the gap. The concavity argument of Lemma~\ref{jbs:lem:br}(iii) does not
-use stationarity, so the averaged first-order condition for \(T\) is
-sufficient. (a) and (b) are substitutions.
+the gap. This proves (o). It does not settle the choice of capacity:
+the concavity argument of Lemma~\ref{jbs:lem:br}(iii) rests on its
+part~(i) applied with \(\tau=0\) to a stationary price coefficient, and
+with a coefficient \(\lambda_t\) that varies over time concavity of the
+payoff in the orders is a separate condition.
+
+\emph{The form \(\mathcal Q\).} With
+\(\hat x_t=q^{(t-1)/2}x_t\) and \(\hat\omega_t=q^{(t-1)/2}\omega_t\) the
+recursion in \eqref{jbs:eq:Q} reads
+\(\hat\omega_{t+1}=\sqrt{c_1}\,(\theta_t\hat\omega_t-\lambda_t\hat x_t)\)
+with \(\sqrt{c_1}\,\theta_t\le\sqrt{c_1}<1\) and \(\lambda_t\) bounded
+(\(\lambda_t^2\le\gamma_t/(4S)\)), so \(\hat\omega\) is square summable
+with norm at most a constant times that of \(\hat x\), and
+\(\mathcal Q\) is a bounded quadratic form on the sequences with
+\(\av{x_t^2}<\infty\). For a fixed realization of the noises the gap
+\(w\) is affine in the insider's order sequence, with linear part
+\(\omega\), so the insider's payoff with capacity \(T'\) is
+\[
+ \mathcal J_i(x,T')=\ell_0+\ell(x)+\frac1\Delta\,\E\,\mathcal Q(x)
+ -\frac{\av{x_t^2}}{2T'\Delta^2}-kT',
+\]
+where \(\ell_0\) does not depend on \((x,T')\), \(\ell\) is linear, and
+\(\mathcal Q\) is applied path by path to the order process.
+
+\emph{(n), necessity.} Let \(\mathcal Q(\hat x)>0\) for a deterministic
+sequence \(\hat x\), which is an admissible order process. Add
+\(M\hat x\) to the orders \(z_tw_t\) and take the capacity
+\(T'=M^{3/2}\). The payoff contains \(M^2\mathcal Q(\hat x)/\Delta\),
+the terms linear in \(M\) are \(O(M)\), the execution cost is
+\(O(M^2/T')=O(M^{1/2})\) and the rent is \(kM^{3/2}\). So the payoff
+tends to infinity with \(M\), and the profile is not an equilibrium.
+
+\emph{(n), sufficiency.} Let \(\mathcal Q\le0\). The map
+\((x,T')\mapsto-x^2/(2T'\Delta)\) is jointly concave on \(T'>0\), so
+\(\mathcal J_i\) is jointly concave in \((x,T')\), and
+\(v(T')=\sup_x\mathcal J_i(x,T')\) is concave in \(T'\); it is finite
+because the execution cost is coercive in \(x\). By (o),
+\(v(T)=\mathcal J_i(x^*,T)\) with \(x^*_t=z_tw_t\), and
+\(v(T')\ge\mathcal J_i(x^*,T')\) for all \(T'\). The right side is
+differentiable in \(T'\) with derivative
+\(\av{(x^*_t)^2}/(2T'^2\Delta^2)-k\), which vanishes at \(T'=T\) by the
+capacity condition, because \(\E(x_t^*)^2=z_t^2\gamma_t\). A concave
+function that lies above a differentiable function and touches it at
+\(T\) has the derivative of that function as its only supergradient
+there. So \(0\) is a supergradient of \(v\) at \(T\), and \(T\) maximises
+\(v\). Inactivity pays \(0\le v(T)\): by the structure displayed above,
+\(\mathcal J_i(x^*,T)-\mathcal J_i(0,T)\) equals minus the homogeneous
+quadratic part at \(x^*\), which is nonnegative, and
+\(\mathcal J_i(0,T)=-kT\), so
+\(v(T)=-\E\mathcal Q(x^*)/\Delta+\av{(x^*_t)^2}/(2T\Delta^2)-kT
+=-\E\mathcal Q(x^*)/\Delta\ge0\).
+
+\emph{(d).} Let \eqref{jbs:eq:cert} hold; in particular
+\(\lambda_t>0\) and \(c_1\lambda_t<2\lambda_{t+1}\). Put
+\(P_t=1/(2\lambda_t)\) and \(m=\theta_t\omega-\lambda_tx\), so that
+\(x=(\theta_t\omega-m)/\lambda_t\), the flow is \(xm\) and the next gap is
+\(\alpha m\). Then
+\[
+ xm+c_1P_{t+1}m^2
+ =\frac{\theta_t\omega\,m}{\lambda_t}
+ -\Bigl(\frac1{\lambda_t}-\frac{c_1}{2\lambda_{t+1}}\Bigr)m^2
+ \le\frac{\theta_t^2\lambda_{t+1}}{2\lambda_t(2\lambda_{t+1}-c_1\lambda_t)}\,\omega^2
+ \le P_t\,\omega^2 ,
+\]
+the last step being \eqref{jbs:eq:cert}. Summation with weights
+\(q^{t-1}\) gives
+\(\sum_{t\le K}q^{t-1}x_t(\theta_t\omega_t-\lambda_tx_t)\le
+P_1\omega_1^2-q^KP_{K+1}\omega_{K+1}^2\le0\), hence
+\(\mathcal Q\le0\). If \(x\ne0\), let \(t\) be the first date with
+\(x_t\ne0\); there \(\omega_t=0\), \(m=-\lambda_tx_t\ne0\), and the
+display is strict, so \(\mathcal Q(x)<0\). For the necessary condition
+take \(x\) supported on \(\{t,t+1\}\) with \(x_t=\xi\) and
+\(x_{t+1}=-\alpha\theta_{t+1}\lambda_t\xi/(2\lambda_{t+1})\): then
+\(\omega_t=0\), \(\omega_{t+1}=-\alpha\lambda_t\xi\), and
+\[
+ \mathcal Q(x)=(1-q)\,q^{t-1}\lambda_t\,\xi^2
+ \Bigl(\frac{c_1\theta_{t+1}^2\lambda_t}{4\lambda_{t+1}}-1\Bigr).
+\]
+For constant \(\lambda\) and \(\theta\in(0,1]\) the certificate reads
+\(c_1\le2-\theta^2\), which holds because \(c_1\le1\).
+
+(a) and (b) are substitutions; in (a) the price coefficient is constant,
+so (d) applies and the statement agrees with
+Proposition~\ref{jbs:prop:eq}.
 \end{proof}
+
+\paragraph{Correction of earlier editions.}
+In the two preceding editions Proposition~\ref{jbs:prop:path} asserted
+that every bounded solution of \eqref{jbs:eq:path} with
+\(\upsilon_t>0\) and the capacity condition is an equilibrium, on the
+ground that the concavity argument of Lemma~\ref{jbs:lem:br}(iii) does
+not use stationarity. That assertion was false and is withdrawn. The
+condition \(\upsilon_t>0\) gives optimality of the orders at the given
+capacity and nothing more. If the price coefficient falls sharply from
+one batch to the next, an insider can push the price at a high
+\(\lambda_t\), unwind at a low \(\lambda_{t+1}\), and scale the round
+trip without bound by renting capacity: with \(\theta=1\) and
+\(\alpha=q=0.99\), so that \(c_1=0.970\), the coefficients
+\(\lambda_1=1\), \(\lambda_t=0.1\) for \(t\ge2\) violate the necessary
+condition of (d), since \(0.970>0.4\), and the largest eigenvalue of
+\(\mathcal Q\) truncated to 200 periods, in the weighted norm, is
+\(+1.15\). No computed path of this monograph is affected: the lot-corner
+paths of Numerical result~\ref{jbs:num:lot} and Table~\ref{jbs:tab:lot}
+and the unseasoned path of Numerical result~\ref{jbs:num:full} satisfy
+\eqref{jbs:eq:cert}, as reported with each of them, and stationary
+equilibria satisfy it by (d). What changes is the logical status of a
+solved transition path: it is an equilibrium once \(\mathcal Q\le0\) has
+been checked on it, and not before.
+
 
 So the seasoned equilibrium of Proposition~\ref{jbs:prop:eq} and the lot
 of Law~III are the fixed point and the transient of one system, with one
@@ -743,7 +878,11 @@ closed form outside the fixed point. We solve it numerically: Newton's
 method on the block-tridiagonal equations in \((g_t,A_t)\),
 \(t\le K\), with \(q^K<10^{-15}\) and the closure \(A_{K+1}=A_K\), and
 an outer root in \(\tau\) for the capacity condition. This is a
-computation, not an existence theorem.
+computation, not an existence theorem; existence for a given report
+quality, for a moving fundamental, is proved in
+Theorem~\ref{ji:thm:exist}. On each computed path the certificate
+\eqref{jbs:eq:cert} is evaluated, as Proposition~\ref{jbs:prop:path}(n)
+requires.
 
 \begin{numresult}[the lot corner]\label{jbs:num:lot}
 Let \(\Sigma=a=0\), \(s=0\), \(\Sigma_0=\sigma=\nu=1\), \(N=1\) and
@@ -754,7 +893,12 @@ has survival-weighted error \(V=0.36708\), \(0.35245\), \(0.34365\),
 residuals below \(4\cdot10^{-13}\). Polynomial extrapolation to
 \(\Delta=0\) gives \(V=0.33343\) and \(m/\nu=0.707106\), against
 \(\Sigma_0/3\) and \(G_{\max}=\sigma\sqrt{\Sigma_0/(2\nu)}=0.707107\) of
-Theorem~\ref{fl:thm:E}(E2).
+Theorem~\ref{fl:thm:E}(E2). At \(\Delta=0.08,0.04,0.02,0.01\) the largest
+value of \(c_1\lambda_t/\lambda_{t+1}-(2-\theta_t^2)\) along the path is
+\(-0.0176\), \(-0.0052\), \(-0.0014\), \(-0.0004\), so the certificate
+\eqref{jbs:eq:cert} holds, with a margin that shrinks with \(\Delta\)
+because \(c_1\to1\) and \(\theta_t=1\) for one insider; the path at
+\(\Delta=0.005\) was not re-evaluated.
 \end{numresult}
 
 With a capacity rent and several insiders the same solver gives the
@@ -793,6 +937,10 @@ envelope, and its error rises with the rent, from \(0.352\) at
 peak in Theorem~\ref{fl:thm:E}(E4) indicates it should. Two or three
 insiders trade the error far below \(\Sigma_0/3\), and the envelope,
 which is flat below \(\Sigma_0/3\), is then far from tight for the rent.
+All nine paths of Table~\ref{jbs:tab:lot} satisfy the certificate
+\eqref{jbs:eq:cert}, with largest margins between \(-0.040\) and
+\(-0.007\), so they are equilibria by
+Proposition~\ref{jbs:prop:path}(n).
 
 \paragraph{All four costs in one equilibrium.}
 Take the benchmark of Section~\ref{jbs:sec:benchmark} and let the public
@@ -812,7 +960,9 @@ The entry values are \(u_N=0.3201\), \(0.1137\), \(0.0513\), \(0.0281\),
 Theorem~\ref{fl:thm:A}; the gap falls monotonically from \(g_0=1.2445\)
 to \(0.8471\) after the first batch and to \(0.2448\) in the long run.
 Path residuals are below \(10^{-13}\), \(A_t>0\) and \(\upsilon_t>0\)
-throughout, and the club's first-order condition holds to \(10^{-8}\).
+throughout, the certificate \eqref{jbs:eq:cert} holds with margin
+\(-0.330\) (Numerical result~\ref{ji:num:cert}), and the club's
+first-order condition holds to \(10^{-8}\).
 The budget identity \eqref{fl:eq:identity} holds to \(10^{-16}\) with
 \[
  \Xi-(Nf+\chi R)=0.02222
@@ -846,7 +996,8 @@ every point of this parameter space, and the solved equilibria satisfy
 it to rounding error. (3) Equilibrium: one recursion
 \eqref{jbs:eq:path} is solved by the seasoned equilibrium as its fixed
 point and by the Law~III lot as its transient, and its solutions are
-equilibria against all deviations. (4) The deadline has one role in both
+equilibria against all deviations exactly when they admit no profitable
+round trip (Proposition~\ref{jbs:prop:path}(n)). (4) The deadline has one role in both
 regimes: it discounts the insiders' continuation value. In the seasoned
 market this makes them less patient and lowers the error
 (Corollary~\ref{jbs:cor:limit}); in the lot it truncates the time
@@ -856,8 +1007,10 @@ available to trade the prior down.
 for \(\Sigma=0\), \(\rho_\Delta(s)=0\) for every \(s>0\), so a constant
 value has no stationary research flow and Law~I is degenerate there. All
 four costs are simultaneously active only when \(\Sigma>0\) and
-\(P_0>V\), as in Numerical result~\ref{jbs:num:full}, and there only
-numerically. (6) The bound of Theorem~\ref{fl:thm:A} is not attained by
+\(P_0>V\), as in Numerical result~\ref{jbs:num:full}. For a given
+report quality such an equilibrium is proved to exist for rents in an
+interval (Corollary~\ref{ji:cor:all}); with the club's choice of report
+and free entry it is available only numerically. (6) The bound of Theorem~\ref{fl:thm:A} is not attained by
 the unseasoned equilibrium even on the budget surface, and the exact
 envelope \eqref{fl:eq:env} is available only for \(\Sigma=0\). An
 envelope that is exact for a moving fundamental with a prior above the
@@ -898,8 +1051,10 @@ Numerical result~\ref{jbs:num:grid} are properties of this institution
 on this grid, with \(a\), \(\Sigma\), \(\Delta\), \(\nu\) and \(f\) fixed.
 \item In the unseasoned economy the report is assumed to be at its
 stationary error from the first batch, and the transition path is
-truncated; no existence or uniqueness result is claimed for
-\eqref{jbs:eq:path}.
+truncated. Existence of a solution of \eqref{jbs:eq:path} for a given
+report quality is proved in Section~\ref{ji:sec}
+(Theorem~\ref{ji:thm:exist}); uniqueness is not claimed, and existence
+with the club's choice of report and free entry is not proved.
 \item Batch models with several informed traders go back to
 \citet{kyle1985}, \citet{holdensubrahmanyam1992} and
 \citet{fosterviswanathan1996}; a random deadline appears in

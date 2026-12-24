@@ -55,8 +55,9 @@ bounded by $M$ the least value of $V/\Pi^2$ is $C_W/\ln M$ to leading
 order (Theorem~\ref{ca:thm:capped}). For a symmetric chain with more
 than two states a lower bound of the same order is proved, without a
 matching construction (Theorem~\ref{ca:thm:Nstate}). A fundamental with
-continuous state space is treated in Section~\ref{ca:sec:ou}, where the
-unrestricted floor stays open.
+continuous state space is treated in Section~\ref{ca:sec:ou}; the
+unrestricted problem for it is taken up in Sections~\ref{gf:sec}
+and~\ref{cl:sec}, where the floor is shown to be zero.
 
 The insider observes the whole fundamental and chooses capacity after
 seeing its private information. Minimising $x^2/(2T)+kT$ over $T\ge0$
@@ -389,8 +390,11 @@ Lemma~\ref{ca:lem:occ} rests. Birth and death chains are not treated.
 \label{ca:sec:ou}
 
 For the Ornstein--Uhlenbeck fundamental of Chapter~\ref{sec:cap} the
-question of Section~\ref{ca:sec:tele} is open: no floor and no rate is
-proved here for unrestricted privately adapted strategies. This section
+question of Section~\ref{ca:sec:tele} is not answered in this appendix:
+no floor and no rate is proved here for unrestricted privately adapted
+strategies. Sections~\ref{gf:sec} and~\ref{cl:sec} show that the floor
+is zero and that the least variance at profit $F$ is at most of order
+$F/\sqrt{\ln(1/F)}$; a lower bound on its order is open. This section
 proves variance floors in four restricted classes
 (Theorems~\ref{ca:thm:thr}, \ref{ca:thm:leak}, \ref{ca:thm:impact}
 and~\ref{ca:thm:public}) and shows that in the last of them, in which
@@ -616,9 +620,14 @@ Theorem~\ref{ca:thm:public}: the first line of its proof fails for a
 regime that depends on private information, for instance on a private
 hitting time of the pricing error. For such regimes, and for
 unrestricted privately adapted strategies with an Ornstein--Uhlenbeck
-fundamental, no floor and no rate is proved. Theorem~\ref{ca:thm:tele}
+fundamental, no floor and no rate is proved in this appendix.
+Theorem~\ref{ca:thm:tele}
 shows that for a two-state fundamental the rate is of order
-$F^2/\ln(1/F)$ and not of order $F$.
+$F^2/\ln(1/F)$ and not of order $F$. For the Ornstein--Uhlenbeck
+fundamental a regime that depends on private randomisation gives a
+variance of order at most $F/\sqrt{\ln(1/F)}$
+(Corollary~\ref{cl:cor:o2}), so a linear bound of the form of
+Theorem~\ref{ca:thm:public} cannot hold without public measurability.
 \end{remark}
 
 \section{The variance cost of a funded profit under a capacity ceiling}

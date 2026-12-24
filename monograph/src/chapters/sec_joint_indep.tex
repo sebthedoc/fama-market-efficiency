@@ -1,0 +1,605 @@
+% ===== module ji: independent private research, and existence for the transition system (continues Sections 7.11 and 7.12, modules jbs and jmc) =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\section[Independent private research, and a transition equilibrium with all costs]{Independent private research, and a proved transition equilibrium with all costs}\label{ji:sec}
+
+Two restrictions of Sections~\ref{mod:jbs} and~\ref{jmc:sec} are removed
+here, and one error of Section~\ref{mod:jbs} is corrected.
+
+The first restriction is the single source of research. In the club
+economy all insiders read one report, and in Section~\ref{jmc:sec} each
+insider's private desk is a refinement of one common source, so that
+research signals are nested. What happens to the budget when desks are
+independent? The natural conjecture is that a symmetric linear
+equilibrium lives on three states: the public posterior, the insider's
+own estimate and her forecast of the average rival estimate. The
+conjecture is false in general (Theorem~\ref{ji:thm:closure}). An
+insider's forecast of a rival's estimate is spanned by her own estimate
+at exactly one trading intensity, and it is not spanned at all when
+nobody trades. At that intensity the game has an exact stationary
+equilibrium against all order processes and all capacities, but only at
+one capacity rent for each research precision
+(Theorem~\ref{ji:thm:br}); the marginal value of precision is a single
+number, with no kink (Theorem~\ref{ji:thm:G}); and when research is
+precise the rent net of research is positive for two and three insiders
+and negative for four or more (Theorem~\ref{ji:thm:limit}). On this
+family the excess of the pricing error over the joint floor is not
+missing research. It is the pricing gap: the research part of the
+excess lies between \(-0.11\) and \(0.07\) in the computed cases,
+against the whole excess in the club economy.
+
+The second restriction is that the transition system
+\eqref{jbs:eq:path} of the unseasoned market was solved numerically
+only. Theorem~\ref{ji:thm:exist} proves that for a given report quality
+it has a bounded solution with the capacity condition if and only if
+the survival-weighted no-trade gap exceeds \(2k\). Not every solution is
+an equilibrium: with a price coefficient that varies over time a
+solution must in addition admit no profitable round trip, a condition
+that Proposition~\ref{jbs:prop:path} omitted in earlier editions and now
+states. Corollary~\ref{ji:cor:all} shows that for rents in an interval
+below the existence threshold every solution satisfies it, which gives
+a proved equilibrium in which research, capacity, entry and the deadline
+all carry a cost and the prior error exceeds the long-run error.
+
+\subsection{Independent private signals}\label{ji:sec:indep}
+
+\subsubsection*{The game}
+The game is in continuous time; it is not the limit of the batch game of
+Section~\ref{mod:jbs}, which is not solved with independent signals. The
+fundamental is \(d\mu=-a\mu\,dt+\sqrt{\Sigma}\,dW\) with \(a,\Sigma>0\).
+There are \(N\ge2\) insiders; put \(n=N-1\). Insider \(i\) observes
+\(dy_i=\mu\,dt+\tau^{-1/2}dW_i\), where the \(W_i\) are independent of
+each other and of \(W\); in this subsection \(\tau\) is the precision of
+a private signal, and the capacity cost parameter of
+Section~\ref{mod:jbs} is written \(\tau_c\). The order flow is
+\(dY=\sum_ix_i\,dt+\sigma\,dB\), the price is
+\(p_t=\E[\mu_t\mid Y_s,s\le t]\), and insider \(i\) observes \(y_i\) and
+\(Y\). With capacity \(T\) the payoff is
+\[
+ \av{x_i(\mu-p)-x_i^2/(2T)}-kT,\qquad
+ \av{f}=\nu\int_0^\infty e^{-\nu t}\E f_t\,dt ,\quad \nu>0 .
+\]
+Research costs \(\chi\tau\) per unit time. All processes are stationary
+at \(t=0\). Write \(m_i=\E[\mu\mid y_i,Y]\) and \(e_i=m_i-p\).
+
+\begin{definition}\label{ji:def:own}
+An \emph{own-forecast profile} is \(x_i=\beta e_i\) with \(\beta>0\) such
+that each insider's forecast of each rival's estimate is spanned by the
+own estimate: \(\E[e_j\mid y_i,Y]=c\,e_i\) for \(j\ne i\).
+\end{definition}
+
+This is the reduction to the common posterior, the own estimate and the
+average rival forecast error: the last is then a multiple of \(e_i\).
+
+\subsubsection*{The reduction holds at one trading intensity only}
+
+For \(c\in(0,\tfrac1{N+1})\) define
+\[
+ u(c)=\frac{2ac(1+nc)}{1-(N+1)c},\qquad
+ F(c)=1+\frac{n^2c(1-c)}{(1+nc)^2}.
+\]
+
+\begin{theorem}[closure]\label{ji:thm:closure}
+There is exactly one own-forecast profile whose filtering and pricing are
+Bayesian. Its constant \(c\) is the unique root in \((0,\tfrac1{N+1})\) of
+\begin{equation}\label{ji:eq:c}
+ \tau\Sigma=2a\,u(c)+u(c)^2F(c),
+\end{equation}
+and, with \(\Gamma=\E(\mu-m_i)^2\) and \(\Omega=\E e_i^2\),
+\[
+ \Gamma=\frac{u(c)}{\tau},\quad \Omega=\frac{c\,\Gamma}{1-c},\quad
+ \beta^2=\frac{\sigma^2\tau(1-c)}{c(1+nc)^2},\quad
+ \lambda=\frac{N\beta\Omega}{\sigma^2},\quad
+ V:=\E(\mu-p)^2=\Gamma+\Omega ,
+\]
+where \(dp=-ap\,dt+\lambda\,dY\).
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} Put \(u=\mu-p\), \(\varepsilon_i=\mu-m_i\),
+\(\delta_j=e_j-c\,e_i\) and \(\varsigma=\E\varepsilon_ie_j\). By
+assumption \(\E[\delta_j\mid y_i,Y]=0\) for all \(t\). Since \(p\) is the
+public posterior and \(\E[e_j\mid Y]=0\), the price gain is
+\(\lambda=\operatorname{Cov}(u,\beta\sum_je_j)/\sigma^2=N\beta\Omega/\sigma^2\).
+The flow innovation of insider \(i\) is
+\(\beta\sum_{j\ne i}\delta_j\,dt+\sigma\,dB\), so the gains of \(m_i\) are
+\(\tau\Gamma\) on \(dy_i-m_i\,dt\) and \(g=\beta n\varsigma/\sigma^2\) on
+the flow innovation. Symmetry and the assumption give
+\(\operatorname{Cov}(e_j,e_l)=c\,\Omega\) for \(j\ne l\). The filter of
+the identically vanishing process \(\E[\delta_j\mid y_i,Y]\) must have
+zero gain on both innovations and zero drift. The gain on \(y_i\) is
+\(\tau(\varsigma-c\Gamma)\), hence
+\begin{equation}\label{ji:eq:A}
+ \varsigma=c\,\Gamma,\qquad g=\beta nc\Gamma/\sigma^2 .
+\end{equation}
+The gain on the flow vanishes if and only if
+\(\beta\operatorname{Cov}(\delta_j,\sum_{l\ne i}\delta_l)+(1-c)(g-\lambda)\sigma^2=0\).
+Since
+\(\operatorname{Cov}(\delta_j,\sum_{l\ne i}\delta_l)=(1-c)(1+nc)\Omega\)
+and \(c=1\) is impossible (the signals have independent noises), this is
+\begin{equation}\label{ji:eq:B}
+ \lambda-g=\beta(1+nc)\Omega/\sigma^2 .
+\end{equation}
+The drift of \(\E[\delta_j\mid y_i,Y]\) is
+\((1-c)\bigl[\tau\Gamma-(\lambda-g)\beta(1+nc)\bigr]e_i\), hence
+\begin{equation}\label{ji:eq:C}
+ \tau\Gamma=(\lambda-g)\beta(1+nc).
+\end{equation}
+Inserting \(\lambda\) and \(g\) in \eqref{ji:eq:B} gives
+\(\Omega=c\Gamma/(1-c)\), so \(c\in[0,1)\). Then \eqref{ji:eq:C} gives the
+formula for \(\beta^2\), and \(c>0\) because \(\Omega>0\). The two
+stationary variance equations are
+\[
+ 0=-2a\Gamma+\Sigma-\tau\Gamma^2-g^2\sigma^2,\qquad
+ 0=-2a(\Gamma+\Omega)+\Sigma-\lambda^2\sigma^2 .
+\]
+Their difference, after substitution of \(\Omega\), \(\beta\), \(g\) and
+\(\lambda\), is \(\tau\Gamma\,[1-(N+1)c]=2ac(1+nc)\), so
+\(c<\tfrac1{N+1}\) and \(\tau\Gamma=u(c)\). The first equation then reads
+\eqref{ji:eq:c}. The function \(u\) increases from \(0\) to \(\infty\)
+and \(F\) increases on the interval, because the derivative of
+\(c(1-c)/(1+nc)^2\) has the sign of \(1-(N+1)c\). So the root is unique.
+
+\emph{Sufficiency.} Let the rivals and insider \(i\) use these gains. The
+filter of insider \(i\) for \((u,S)\), \(S=\sum_{j\ne i}e_j\), has error
+covariance
+\[
+ R=\begin{pmatrix}\Gamma&nc\Gamma\\ nc\Gamma&
+ n(1-c)(1+nc)\Omega\end{pmatrix},
+\]
+which solves the filtering Riccati equation by the identities above; its
+gains are \(\tau\Gamma(1,nc)^{\top}\) on the signal and
+\((g-\lambda)(1,nc)^{\top}\) on the flow, and its error dynamics are
+stable: the matrix \(A_e\) of \eqref{ji:eq:Ae} below has negative trace
+\(-(\kappa+d)\) and positive determinant \(\kappa d+h^2\). Hence
+\(\E[S\mid y_i,Y]=nc\,e_i\) on the path, and by symmetry among the rivals
+\(\E[e_j\mid y_i,Y]=c\,e_i\).
+\end{proof}
+
+\begin{corollary}\label{ji:cor:false}
+The three-variable reduction is false for a general trading intensity,
+and it is false without trading: if \(\beta=0\), \eqref{ji:eq:C} reads
+\(\tau\Gamma=0\). A rival's estimate weights past signals with a kernel
+that differs from the smoothing kernel of insider \(i\), so
+\(\E[e_j\mid y_i,Y]\) needs a further statistic, and the rival's order
+would then have to depend on it.
+\end{corollary}
+
+\begin{proof}
+For a linear profile \(x_i=\beta e_i\) with Bayesian filtering, the
+necessity part of the proof of Theorem~\ref{ji:thm:closure} shows that
+the spanning property forces \eqref{ji:eq:C}, which with \(\beta=0\) and
+\(c<1\) contradicts \(\tau,\Gamma>0\), and for \(\beta>0\) fixes
+\(\beta^2\).
+\end{proof}
+
+\subsubsection*{Best response and capacity}
+Let insider \(i\) deviate in orders and capacity while keeping precision
+\(\tau\). Put \(S_i=\E[S\mid y_i,Y]\), \(v=e_i\), \(z=S_i-nc\,v\),
+\(h=g\beta\), \(\kappa=a+\tau\Gamma+nch\) and
+\(d=a+\tau\Gamma+(2+nc)h\).
+
+\begin{proposition}\label{ji:prop:state}
+For every admissible order process,
+\[
+\begin{aligned}
+ dv&=\bigl[-(a+\lambda\beta nc)v-\lambda\beta z-\lambda x\bigr]dt
+ +dM,\\
+ dz&=-\bigl[d\,z+g\,(x-\beta v)\bigr]dt ,
+\end{aligned}
+\]
+with \(M\) a Brownian motion that does not depend on the orders.
+\end{proposition}
+\begin{proof}
+The filtering error does not depend on \(x\), which insider \(i\) knows.
+The innovation loadings of \(S_i\) are \(nc\) times those of \(v\) (the
+gains above are both proportional to \((1,nc)^{\top}\)), so \(z\) has no
+noise. Its drift follows from \(de_j\) and \(dp\) with \eqref{ji:eq:A} to
+\eqref{ji:eq:C}.
+\end{proof}
+
+Let \(X=(v,z)^{\top}\),
+\(M_0=\begin{pmatrix}-(a+\lambda\beta nc)&-\lambda\beta\\ h&-d\end{pmatrix}\),
+\(b=(-\lambda,-g)^{\top}\), and
+\[
+ P_{11}=\frac{\beta(1-\xi)}{D_1},\quad
+ P_{21}=-\frac{\lambda\beta P_{11}}{D_2},\quad
+ \xi=\frac{1-2R_*}{2(1-R_*)},\quad
+ R_*=\frac{\lambda\beta}{D_1}\Bigl(1-\frac{h}{D_2}\Bigr),
+\]
+where \(D_1=\nu+2a+2\lambda\beta(1+nc)\) and
+\(D_2=\nu+a+d+\lambda\beta(1+nc)\). Then \(0<R_*<\tfrac12\) and
+\(0<\xi<\tfrac12\).
+
+\begin{theorem}[equilibrium of the trading stage]\label{ji:thm:br}
+The profile of Theorem~\ref{ji:thm:closure} is optimal against all order
+processes and all capacities if and only if
+\[
+ k=2\xi^2\Omega,\qquad\text{with capacity }T=\beta/(2\xi).
+\]
+Hence for every \((a,\Sigma,\sigma,\nu,\tau,N)\) there is exactly one
+capacity rent at which independent research has an own-forecast
+equilibrium. The payoff before research costs is
+\(\beta\Omega(1-2\xi)>0\).
+\end{theorem}
+\begin{proof}
+Put \(\tau_c=\xi/\beta\) and consider the gain \(\av{xv-\tau_cx^2}\). The
+Hamilton--Jacobi--Bellman equation has the quadratic solution
+\(X^\top PX\) plus a constant, with
+\(\nu P=M_0^\top P+PM_0+\tau_cKK^\top\),
+\(K=(e_1+2Pb)/(2\tau_c)\), and feedback \(x=K^\top X\). The \(z\) row of
+the closed loop has no \(v\) term if \(K_1=\beta\), and then the
+\((1,1)\) and \((2,1)\) equations give the displayed \(P_{11}\) and
+\(P_{21}\); \(P_{22}\) drops out of both. The condition \(K_1=\beta\)
+reads \(2\xi=1-2\lambda P_{11}-2gP_{21}\), which is the displayed
+\(\xi\). The \((2,2)\) equation is
+\[
+ \frac{g^2}{\tau_c}P_{22}^2
+ +\Bigl(\frac{2\lambda gP_{21}}{\tau_c}-\nu-2d\Bigr)P_{22}
+ +\frac{\lambda^2P_{21}^2}{\tau_c}-2\lambda\beta P_{21}=0 .
+\]
+Its discriminant equals
+\(\Delta_{22}=(\nu+2d)^2-4\lambda gP_{21}(\nu+2d-2h)/\tau_c>0\) because
+\(P_{21}<0\) and \(d>h\); take the smaller root. This is the stabilising
+solution: since \(K_1=\beta\), the discounted closed-loop matrix
+\(M_0+bK^\top-\tfrac\nu2I\) is upper triangular, its first eigenvalue is
+negative for either root, and its second is
+\(-\tfrac12\sqrt{\Delta_{22}}<0\) for the smaller root and
+\(+\tfrac12\sqrt{\Delta_{22}}>0\) for the larger, so only the smaller
+root gives a closed loop along which the discounted quadratic value is
+finite and the transversality term vanishes. \(M_0\) has negative trace
+and positive determinant, so \(P\), which solves
+\((M_0-\tfrac\nu2)^\top P+P(M_0-\tfrac\nu2)=-\tau_cKK^\top\), is positive
+semidefinite, and completion of the square bounds every admissible order
+process by the value of \(x=K^\top X\). On the path \(z=0\) and
+\(x=\beta v\).
+
+\emph{Capacity.} The quadratic part of \(x\mapsto\av{xv}\) is
+nonpositive. By Proposition~\ref{ji:prop:state} with \(v_0=z_0=0\), the
+transfer function from \(x\) to \(-v\) is
+\[
+ \frac{\lambda\,(s+d-h)}{(s+a+\lambda\beta nc)(s+d)+\lambda\beta h}.
+\]
+At \(s=\nu/2+i\omega\), with \(\alpha_1=\nu/2+a+\lambda\beta nc\),
+\(\bar d_1=\nu/2+d\) and \(\bar d_0=\bar d_1-h>0\), the real part of the
+numerator times the conjugate denominator is
+\(\lambda[\bar d_0(\alpha_1\bar d_1+\lambda\beta h)
++\omega^2(\alpha_1+\bar d_1-\bar d_0)]>0\). By Parseval's identity the
+payoff is jointly concave in \((x,T)\). So the supremum over orders is
+concave in \(T\), and its derivative at \(T=1/(2\tau_c)\) is
+\(\E x^2/(2T^2)-k=2\tau_c^2\beta^2\Omega-k\). The value at the optimum is
+\(\beta\Omega(1-\xi)-kT=\beta\Omega(1-2\xi)\).
+\end{proof}
+
+\subsubsection*{The marginal value of precision has no kink}
+Let \(\varrho\) be the positive root of
+\[
+ \varrho^2+\frac{\nu+2d}{h}\varrho
+ +\frac{\lambda P_{21}(\nu+2d-2h)}{\xi h}=0
+\]
+(the constant term is negative because \(P_{21}<0\) and \(d>h\)), and put
+\[
+ p_{11}=\Bigl(2\kappa+\frac{2h^2d}{D}\Bigr)^{-1},\quad
+ p_{12}=\frac{hd\,p_{11}}{D},\quad p_{22}=\frac hd\,p_{12},\quad
+ D=d(\kappa+d)+h^2 .
+\]
+
+\begin{theorem}\label{ji:thm:G}
+The value of insider \(i\) is differentiable in the own precision, and at
+the equilibrium precision the gain from a finer signal and the loss from
+a coarser one are both
+\[
+ G=\frac{\xi}{\beta}\,\beta^2\Gamma^2
+ \bigl(p_{11}+2\varrho\,p_{12}+\varrho^2p_{22}\bigr).
+\]
+A symmetric equilibrium with unobserved research requires \(\chi=G\).
+\end{theorem}
+\begin{proof}
+A deviator with precision \(\tau'\) faces the hidden state \((u,S)\),
+which is two dimensional, so its filter and control problem are finite.
+With filter error \(R(\tau')\), gains \(K_f\), observation covariance
+\(R_o\) and value matrix \(P_u\) for the estimate, the value at capacity
+cost \(\tau_c\) is
+\(\nu\,\mathrm{tr}[P_u(C_0-R)]+\mathrm{tr}[P_uK_fR_oK_f^\top]\), where
+\(C_0\) is the unconditional covariance of \((u,S)\) at \(t=0\). The
+Riccati equation of the filter replaces \(K_fR_oK_f^\top\) by
+\(\Phi_0R+R\Phi_0^\top+Q_s\), where \(\Phi_0\) is the drift and \(Q_s\)
+the noise covariance of \((u,S)\). With the Riccati equation of the
+control,
+\(\nu P_u=\Phi_0^\top P_u+P_u\Phi_0+\tau_c\ell_f\ell_f^\top\), one obtains
+\(\partial_{\tau'}\text{value}=-\tau_c\ell_f^\top(\partial_{\tau'}R)\ell_f\).
+Here \(\ell_f\) is the feedback vector on \((u,S)\). By the envelope
+theorem the capacity may be held fixed. Differentiation of the filter
+equation gives \(A_eX+XA_e^\top+\Gamma^2ww^\top=0\) for
+\(X=-\partial_{\tau'}R\), with \(w=(1,nc)^\top\). In the coordinates
+\((x_1,x_2-nc\,x_1)\),
+\begin{equation}\label{ji:eq:Ae}
+ A_e=\begin{pmatrix}-\kappa&-h\\ h&-d\end{pmatrix},\quad
+ w=(1,0)^\top,\quad \ell_f^\top x=\beta x_1+\gamma_z(x_2-nc\,x_1),
+\end{equation}
+where \(\gamma_z=-(\lambda P_{21}+gP_{22})\beta/\xi=\beta\varrho\) is the
+feedback on \(z\). The entries of the solution are \(\Gamma^2p_{ij}\).
+The derivative is one two-sided number, so the value has no kink at the
+equilibrium precision.
+\end{proof}
+
+\begin{remark}\label{ji:rem:large}
+In the nested single-source economy of Section~\ref{jmc:sec} the two
+one-sided marginal values differ and there is an interval of symmetric
+equilibria. With independent signals \(G\) is one number. Optimality of
+\(\tau\) against \emph{large} changes of precision is not proved here.
+It is checked numerically on a grid of twelve deviating precisions: in
+the computed cases it holds when the net payoff
+\(\beta\Omega(1-2\xi)-\chi\tau\) is positive. When that payoff is
+negative, doing nothing is a profitable deviation, so there is no
+equilibrium.
+\end{remark}
+
+\subsubsection*{The floor and the research share}
+Let \(s_p\) be the error of \(\mu\) given all \(N\) signals,
+\(\Sigma-2as_p=N\tau s_p^2\), and
+\[
+ \underline V(F)=\inf\Bigl\{V:\sup_s\Bigl[\sigma\sqrt{\Sigma-2aV}
+ \Bigl(1-\sqrt{\tfrac{2k}{V-s}}\Bigr)-\chi\frac{\Sigma-2as}{s^2}\Bigr]\ge F\Bigr\}.
+\]
+
+\begin{proposition}\label{ji:prop:floor}
+If \(F=N[\beta\Omega(1-2\xi)-\chi\tau]>0\), then \(V\ge\underline V(F)\).
+\end{proposition}
+\begin{proof}
+Revenue is \(N\beta\Omega=\lambda\sigma^2=\sigma\sqrt{\Sigma-2aV}\).
+Revenue net of capacity and execution is \((1-2\xi)\) times revenue, and
+\(2\xi=\sqrt{2k/\Omega}\). Own information is coarser than pooled
+information: \(m_i\) is measurable with respect to the \(N\) signals and
+the noise \(B\), which is independent of \(\mu\) and of the signal
+noises, so \(\Gamma\ge s_p\) and \(\Omega=V-\Gamma\le V-s_p\). The pooled
+precision is \(N\tau=(\Sigma-2as_p)/s_p^2\). So the bracket at \(s=s_p\)
+is at least \(F\).
+\end{proof}
+
+The excess splits as
+\(V-\underline V=(s_p-s_J)+\bigl[(V-s_p)-(\underline V-s_J)\bigr]\), where
+\(s_J\) attains the supremum at \(\underline V\). The first term is the
+research part.
+
+\begin{theorem}[precise research]\label{ji:thm:limit}
+Let \(\tau\to\infty\). Then
+\[
+ V\sqrt\tau\to2\sqrt{\Sigma/N},\quad V/s_p\to2,\quad
+ \frac{\Omega}{V}\to\frac1{N+1},\quad\lambda\to\frac{\sqrt\Sigma}\sigma,\quad
+ \xi\to\frac{3(N-1)}{4(2N-1)},
+\]
+\[
+ \chi\tau\to\sigma\sqrt\Sigma\,\frac{(N-1)(10N^2-4N+1)}{8N^2(N+1)(2N-1)},
+\]
+and the net payoff per insider tends to
+\[
+ \sigma\sqrt\Sigma\;\frac{-6N^3+22N^2-N+1}{8N^2(N+1)(2N-1)} .
+\]
+This is positive for \(N=2,3\) and negative for every \(N\ge4\). Hence for
+large \(\tau\) there is no own-forecast equilibrium with four or more
+insiders who pay for their own research.
+\end{theorem}
+\begin{proof}
+By \eqref{ji:eq:c}, \(u^2F\sim\tau\Sigma\) with \(c\to\frac1{N+1}\) and
+\(F\to(N+1)^2/(4N)\), which gives the limits of \(\Gamma\), \(\Omega\),
+\(\beta\) and \(\lambda\). With \(w_\tau=\sqrt{\Sigma\tau}\),
+\[
+ \frac{\kappa}{w_\tau}\to\frac{N+1}{2\sqrt N},\quad
+ \frac h{w_\tau}\to\frac{N-1}{2\sqrt N},\quad
+ \frac d{w_\tau}\to\frac{3N-1}{2\sqrt N},
+\]
+while \(\lambda\beta/w_\tau\to(N+1)/(2\sqrt N)\). Insertion gives
+\(\xi\), and the equation of \(\varrho\) becomes
+\(\varrho^2+\frac{2d}{h}\varrho=\frac{(N+1)^2}{3(N-1)^2}\). Since
+\(p_{22}=\frac hdp_{12}\), the bracket in Theorem~\ref{ji:thm:G} equals
+\(p_{11}+\frac hdp_{12}(\varrho^2+\frac{2d}h\varrho)\), which is rational
+in the limit:
+\[
+ w_\tau\bigl(p_{11}+2\varrho p_{12}+\varrho^2p_{22}\bigr)\to
+ \frac{10N^2-4N+1}{12N^{5/2}} .
+\]
+Multiplication by \(\xi\beta\Gamma^2\) gives \(\chi\tau\), and
+\(\beta\Omega(1-2\xi)\to\sigma\sqrt\Sigma\,(N+1)/(2N(2N-1))\). The cubic
+\(-6N^3+22N^2-N+1\) equals \(39\) and \(34\) at \(N=2,3\) and \(-35\) at
+\(N=4\), and it is decreasing for \(N\ge3\).
+\end{proof}
+
+\begin{numresult}[research share with independent desks]\label{ji:num:share}
+In the limit of Theorem~\ref{ji:thm:limit} the floor problem is free of
+\(a\) and \(\Sigma\). Solved numerically it gives
+\(V/\underline V=1.2028\) with research part \(-0.108\) of the excess for
+\(N=2\), and \(V/\underline V=1.3340\) with research part \(-0.030\) for
+\(N=3\). A negative part means that pooled research is finer than at the
+floor: the whole excess is the pricing gap. At \(a=\frac14\),
+\(\Sigma=\sigma=1\), \(\nu=\frac12\), on the precisions
+\(\tau\in\{0.05,0.3,1.3,6,30\}\) and \(N\in\{2,3,5,10\}\), the net
+payoff is positive at \(\tau\in\{1.3,6,30\}\) for \(N=2\) (research
+parts \(0.064\), \(-0.020\), \(-0.066\), with \(V/\underline V=1.211\),
+\(1.211\), \(1.207\)) and at \(\tau\in\{6,30\}\) for \(N=3\) (research
+parts \(0.020\), \(-0.007\), with \(V/\underline V=1.333\), \(1.334\));
+it is negative at every other point of the grid, including all points
+with \(N=5\) and \(N=10\).
+\end{numresult}
+
+\begin{remark}[scope of the independent-signal results]\label{ji:rem:scope}
+The equilibrium of Theorems~\ref{ji:thm:closure} to~\ref{ji:thm:G}
+exists on a one-parameter family of costs \((k,\chi)\) for each
+\((a,\Sigma,\sigma,\nu,N)\), not for generic costs. For other costs a
+linear equilibrium would need more states, and none is constructed here;
+the forecasting-the-forecasts structure of
+\citet{fosterviswanathan1996} is the reason. Insiders see their own
+signal and the order flow, and not the past noise trades that the batch
+model of Section~\ref{mod:jbs} reveals to them. No targeted search of
+the literature on dynamic trading with heterogeneous private signals has
+been made for these statements, and no claim of priority is made.
+\end{remark}
+
+\subsection{The unseasoned transition with all costs}\label{ji:sec:trans}
+
+\subsubsection*{System}
+Return to the batch economy of Section~\ref{jbs:sec:embed}, with the
+notation used there, so that \(\tau\) is again the capacity cost
+parameter and \(T=1/(2\tau\Delta)\). Let \(\Delta>0\),
+\(a,\Sigma,\nu,k,\sigma>0\), \(\alpha=e^{-a\Delta}\),
+\(q=e^{-\nu\Delta}\), \(c_1=q\alpha^2\), \(S=\sigma^2\Delta\), report
+error \(s\in(0,\Sigma/2a)\), \(\iota=(1-\alpha^2)(\Sigma/2a-s)>0\), and
+initial gap \(g_0=P_0-s\ge0\). Put \(\gamma_t=\alpha^2g_{t-1}+\iota\),
+\(\phi_t=g_t/\gamma_t\), \(y_t=1-\phi_t\), \(z_t=b_t/N\),
+\(\theta_t=1-y_t(N-1)/N\), with the Bayes conditions
+\(b_t=\sqrt{Sy_t/(\gamma_t(1-y_t))}\),
+\(\lambda_t=\sqrt{y_t\gamma_t(1-y_t)/S}\). The transition system is
+\eqref{jbs:eq:path},
+\[
+\begin{aligned}
+ A_t&=\theta_tz_t-(\lambda_t+\tau)z_t^2+c_1A_{t+1}\phi_t^2,\\
+ 2(\lambda_t+\tau-c_1\lambda_t^2A_{t+1})z_t&=\theta_t(1-2c_1\lambda_tA_{t+1}),
+\end{aligned}
+\]
+and the capacity condition of Proposition~\ref{jbs:prop:path} is
+\begin{equation}\label{ji:eq:cap}
+ \av{(\tau z_t)^2\gamma_t}=k/2,\qquad
+ \av{f_t}=(1-q)\sum_{t\ge1}q^{t-1}f_t .
+\end{equation}
+The first-order condition is equivalent to
+\begin{equation}\label{ji:eq:foc}
+ 2c_1\lambda_tA_{t+1}+\frac{y_t}{N(1-y_t)}+\frac{2\tau z_t}{1-y_t}=1 .
+\end{equation}
+Let \(\gamma^0_t\) be the no-trade path, \(\gamma^0_1=\alpha^2g_0+\iota\),
+\(\gamma^0_{t+1}=\alpha^2\gamma^0_t+\iota\), and
+\(\bar\gamma^0=\av{\gamma^0_t}\).
+
+\begin{theorem}[existence]\label{ji:thm:exist}
+(i) For every \(\tau>0\) the system has a solution with
+\(0<\inf_ty_t\), \(y_t<\frac N{N+1}\) and
+\(0\le A_t\le\bar A_\tau=1/(4\tau(1-c_1))\). It satisfies
+\(\tau z_t\le\phi_t/2\) and
+\(\lambda_tA_t=\theta_t(\phi_t-2\tau z_t)/2\).
+(ii) A bounded solution \((g_t,A_t,T)\) that also satisfies
+\eqref{ji:eq:cap} exists if and only if \(\bar\gamma^0>2k\).
+\end{theorem}
+\begin{proof}
+(i) Truncate at \(t\le K\) with \(A_{K+1}=0\). On the box
+\(y_t\in[0,\frac N{N+1}]\), \(A_t\in[0,\bar A_{\tau}]\) let \(G_t\) be
+the left side of \eqref{ji:eq:foc} minus \(1\). It is continuous,
+\(G_t=-1\) at \(y_t=0\) and \(G_t>0\) at \(y_t=\frac N{N+1}\). So the map
+that sends \(y_t\) to the projection of \(y_t-G_t\) on its interval, and
+\(A_t\) to the projection of
+\(\theta_tz_t-(\lambda_t+\tau)z_t^2+c_1A_{t+1}\phi_t^2\) on
+\([0,\bar A_\tau]\), has a fixed point (Brouwer) with \(G_t=0\). There
+\(2\tau z_t\le\phi_t\) by \eqref{ji:eq:foc}, and
+\(2c_1\lambda_tA_{t+1}\phi_t=\phi_t-y_t/N-2\tau z_t\) gives, with
+\(\lambda_tz_t+\phi_t=\theta_t\),
+\[
+ \theta_tz_t-(\lambda_t+\tau)z_t^2+c_1A_{t+1}\phi_t^2
+ =\frac{\theta_t(\phi_t-2\tau z_t)}{2\lambda_t}\ge0 .
+\]
+The left side is also at most
+\(z_t(\phi_t-\tau z_t)+c_1\bar A_\tau\le\frac1{4\tau}+c_1\bar A_\tau=\bar
+A_\tau\), so the projection is inactive. In \eqref{ji:eq:foc} every term
+on the left vanishes uniformly as \(y_t\to0\), because
+\(\iota\le\gamma_t\le\max(g_0,\Sigma/(2a)-s)\), so \(y_t\) is bounded
+below. These bounds do not depend on \(K\); a diagonal subsequence
+solves the infinite system.
+
+(ii) \emph{Necessity.} \(g_t\le\gamma_t\) gives
+\(\gamma_t\le\gamma^0_t\), and \(\tau z_t\le\phi_t/2<\frac12\), so
+\(k/2<\bar\gamma^0/4\).
+\emph{Sufficiency.} Let
+\(\mathcal H(\tau,y)=\av{(\tau z_t)^2\gamma_t}-k/2\), truncated at \(K\)
+with weight \(k(1-q^K)/2\). Uniformly over all solutions of (i): as
+\(\tau\to0\), \(\tau z_t\to0\), because \(\tau z_t\ge\delta\) forces
+\(\phi_t\ge2\delta\) and therefore \(z_t\) bounded. So
+\(\mathcal H<0\) for small \(\tau\). As \(\tau\to\infty\),
+\(z_t\le1/(2\tau)\to0\), so \(y_t\to0\), \(\lambda_t\to0\),
+\(\bar A_\tau\to0\), and \(\tau z_t\to\frac12\) by \eqref{ji:eq:foc}.
+The gap follows: \(\gamma^0_t-\gamma_t\) is zero at \(t=1\) and obeys
+\(\gamma^0_{t+1}-\gamma_{t+1}=\alpha^2(\gamma^0_t-\gamma_t)+\alpha^2\gamma_ty_t\),
+so
+\[
+ 0\le\gamma^0_t-\gamma_t\le\frac{\alpha^2}{1-\alpha^2}\,
+ \gamma_{\max}\,\sup_ty_t,\qquad
+ \gamma_{\max}=\max(g_0,\Sigma/(2a)-s),
+\]
+and \(\gamma_t\to\gamma^0_t\) uniformly in \(t\). So \(\mathcal H>0\) for
+large \(\tau\) and large \(K\). On \([\tau_1,\tau_2]\) use the fixed box
+with \(\bar A_{\tau_1}\). By Browder's continuation theorem
+\citep{browder1960} the fixed points of the parametrized map contain a
+connected set that meets \(\tau=\tau_1\) and \(\tau=\tau_2\).
+\(\mathcal H\) changes sign on it, hence vanishes. Let \(K\to\infty\)
+along a subsequence; the weights \(q^{t-1}\) and the uniform bound
+\(\gamma_{\max}/4\) on the summands give convergence of \(\mathcal H\) by
+dominated convergence.
+\end{proof}
+
+\subsubsection*{When a solution is an equilibrium}
+By Proposition~\ref{jbs:prop:path}, a bounded solution with
+\eqref{ji:eq:cap} is an equilibrium against all orders and capacities if
+and only if the round-trip form \(\mathcal Q\) of \eqref{jbs:eq:Q} is
+nonpositive, and the certificate \eqref{jbs:eq:cert},
+\(c_1\lambda_t/\lambda_{t+1}\le2-\theta_t^2\) for all \(t\ge1\), is
+sufficient.
+
+\begin{corollary}[a proved equilibrium with all costs]\label{ji:cor:all}
+There is \(k_*<\bar\gamma^0/2\) such that for every
+\(k\in(k_*,\bar\gamma^0/2)\) the system has a solution, and every
+solution is an equilibrium. The rent per insider is positive, so every
+fixed charge \(f\) up to it can be paid. The report costs
+\(\chi\rho_\Delta(s)\), the capacity rent is \(k\), the fixed charge is
+\(f\), the deadline rate is \(\nu\), and the prior error \(P_0=s+g_0\)
+is any value with \(\bar\gamma^0>2k\).
+\end{corollary}
+\begin{proof}
+If \(\tau\) stays bounded, \(\tau z_t\) stays below \(\frac12\) by a
+fixed margin (otherwise \(\phi_t\to1\), \(z_t\to0\), \(\tau z_t\to0\)),
+so \(k=2\av{(\tau z_t)^2\gamma_t}\) stays away from \(\bar\gamma^0/2\).
+Hence \(k\uparrow\bar\gamma^0/2\) forces \(\tau\to\infty\). Then
+\(\tau z_t\to\frac12\), \(y_t\sim N^2\gamma_t/(4\tau^2S)\) and
+\(\lambda_t\sim N\gamma_t/(2\tau S)\) uniformly in \(t\), while
+\(\gamma_{t+1}\ge\alpha^2\gamma_t(1-y_t)\). So
+\(c_1\lambda_t/\lambda_{t+1}\le q\,(1+o(1))<1\le2-\theta_t^2\), and
+Proposition~\ref{jbs:prop:path} applies. Under the certificate
+\(\mathcal Q(x)<0\) for every \(x\ne0\)
+(Proposition~\ref{jbs:prop:path}(d)). The payoff is an affine function
+of the order process plus the homogeneous quadratic part
+\(\E\mathcal Q(x)/\Delta-\av{x^2}/(2T\Delta^2)\); at its maximiser
+\(x^*\) the affine part equals minus twice the quadratic part, the
+payoff at \(x=0\) is \(-kT\), and
+\(\av{(x^*)^2}/(2T\Delta^2)=kT\) by \eqref{ji:eq:cap}. Hence the payoff
+at the optimum equals \(-\E\mathcal Q(x^*)/\Delta\) exactly, and it is
+positive.
+\end{proof}
+
+\begin{numresult}[the certificate on computed paths]\label{ji:num:cert}
+At \(a=\tfrac14\), \(\Sigma=\sigma=1\), \(\Delta=0.1\), \(\nu=\tfrac12\)
+and \(P_0=V_0\), the solved paths for
+\((k,N,s)=(0.1,6,0.75545)\), which is the economy of Numerical
+result~\ref{jbs:num:full}, and for \((0.1,1,0.53)\), \((0.1,3,0.7)\),
+\((0.02,4,0.8)\), \((0.3,2,0.6)\), \((0.01,2,0.5)\) satisfy the
+certificate \eqref{jbs:eq:cert} with margins between \(-0.352\) and
+\(-0.054\), and the largest eigenvalue of \(\mathcal Q\) truncated to
+250 periods, in the weighted norm, lies between \(-0.370\) and
+\(-0.288\). With \(N=3\), \(s=0.75\) and
+\(k=0.5,0.8,0.95\) times \(\bar\gamma^0/2\) the solved \(\tau\) is
+\(16.96\), \(41.23\), \(97.10\), \(\tau z_1=0.409\), \(0.472\), \(0.494\),
+and the certificate margin is \(-0.129\), \(-0.103\), \(-0.097\). In 25
+random economies with \(\tau\) prescribed, the certificate fails in at
+least one case (largest margin \(+0.214\)) while the truncated form is
+negative in all (largest eigenvalue \(-0.171\)): the certificate is
+sufficient and not necessary.
+\end{numresult}
+
+\begin{remark}[scope]\label{ji:rem:scope2}
+The report quality \(s\) is given. Existence of a club optimum over
+\(s\) and of the free-entry number along the transition is not proved,
+and solutions need not be unique. For \(k\) away from
+\(\bar\gamma^0/2\), existence is proved and \eqref{jbs:eq:cert} is a
+test to be checked on the computed path. The programs for this section,
+with their output (285 checks), and the round-trip check of the
+lot-corner paths of Section~\ref{jbs:sec:embed} are distributed with
+this edition in the directories
+\nolinkurl{verification/generators/v380_joint_indep} and
+\nolinkurl{verification/generators/v380_path_roundtrip}.
+\end{remark}
+\par\endgroup

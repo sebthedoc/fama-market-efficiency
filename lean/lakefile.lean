@@ -115,3 +115,12 @@ lean_lib FamaMultifile where
   srcDir := "cited/multifile"
   globs := #[.submodules `Fama]
   roots := #[`Fama]
+
+/-- Three cores added in edition v38.0. Each imports only Mathlib. -/
+@[default_target]
+lean_lib FamaV380 where
+  srcDir := "v380_cores"
+  roots := #[
+    `GapMonotonicityCore,
+    `ExcessSignCore,
+    `HiddenEntryRelaxationCore]

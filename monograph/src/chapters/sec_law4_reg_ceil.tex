@@ -163,7 +163,8 @@ rules. The variance equation \eqref{la:eq:v} also holds without a
 classical density when $\E\mu_0^4<\infty$: apply the same theorem to
 $\mu\mapsto\mu^2$ and subtract $d(p_t^2)$, which gives
 $dv_t=(\Sigma-2av_t-c_t^2/\sz^2)\,dt+\sz^{-1}\E[e_t^2(x_t-\hat x_t)\mid\F_t]\,dI_t$.
-What remains an assumption for $\tau=0$ is the existence of the loop.
+What remains an assumption for $\tau=0$ in this section is the existence
+of the loop, which Section~\ref{tz:sec} proves.
 
 \begin{theorem}[closed loops with a reaction delay exist]\label{rc:thm:delay}
 Let $\eta$ be as in Definition~\ref{rc:def:loop} and $\tau>0$. On every
@@ -217,6 +218,14 @@ without delay obeys Theorem~\ref{rc:thm:univ}, and loops with every
 delay $\tau>0$ exist. The lattice filters of Numerical
 results~\ref{la:num:filter} and~\ref{rc:num:bench} are exact Bayesian
 filters of a model in discrete time, in which the loop exists trivially.
+The obstruction is removed in Section~\ref{tz:sec}, by comparing
+likelihood ratios under one reference measure: for $a\ge0$ the loop
+without delay exists, is unique in law and is the limit of the delayed
+loops for every bounded Lipschitz rule, and, with public price history,
+for every rule that is linear plus bounded Lipschitz, the barrier rules
+included (Theorem~\ref{tz:thm:loop}). The sentence above that existence
+is not proved for any nonlinear rule describes the state of this section
+alone.
 \end{remark}
 
 \subsection{First-order regularity for Lipschitz rules}\label{rc:sec:fisher}
@@ -692,9 +701,11 @@ below $F_c(k/3)$ while the extrapolations at $(30,1.15)$ and $(40,1.20)$
 lie $0.00029$ and $0.00039$ above it. Because all four rows use spatial
 mesh $0.025$ on $[-6,6]$ and one Brownian path per row, spatial-mesh and
 domain-truncation bias are not bounded by the time-step extrapolation;
-these numbers are reported as numerical evidence pending half-mesh and
-fresh-seed robustness confirmation, not as a proof that
-$\mathfrak F>F_c(k/3)$ at $a=\tfrac14$.
+these numbers alone are numerical evidence and not a proof that
+$\mathfrak F>F_c(k/3)$ at $a=\tfrac14$. The half-mesh, wider-lattice and
+fresh-path runs are reported in Numerical result~\ref{tz:num:mesh}: the
+excess at $(M,L)=(20,1.15)$ survives all three and rises to $0.0015$ at
+half the mesh.
 
 \subsection{Summary}\label{rc:sec:sum}
 
@@ -706,8 +717,11 @@ Statement & proved & open or computed only\\
 collapse bound for rules of linear growth &
 every closed loop, no regularity, no convergence of averages
 (Thm.~\ref{rc:thm:univ}); loops with any delay $\tau>0$ exist
-(Thm.~\ref{rc:thm:delay}) &
-existence of the loop with $\tau=0$ and $a>0$\\[2pt]
+(Thm.~\ref{rc:thm:delay}); the loop with $\tau=0$ for linear plus
+bounded Lipschitz rules, with public price history
+(Thm.~\ref{tz:thm:loop}) &
+strictness of the loop with $\tau=0$ for barrier rules; rules outside
+that class (Rem.~\ref{tz:rem:open})\\[2pt]
 filter regularity for Lipschitz rules &
 density, score, entropy, Fisher information with the sharp bound
 $\E J_t\le1/\gamma_t$, floor $\E V_t\ge\gamma_t$
@@ -716,7 +730,7 @@ second derivatives and clauses (R4) to (R7); the entropy balance\\[2pt]
 $F_c(k/3)$ as a ceiling for threshold profiles &
 holds when $V\ge\bar L^2/3$ (Prop.~\ref{rc:prop:band}) &
 not reached to second order in $a$
-(Num.~\ref{rc:num:kappa}); benchmark evidence ($+0.00102$ at $M=20,L=1.15$, pending half-mesh and fresh-seed confirmation) in Num.~\ref{rc:num:bench}\\
+(Num.~\ref{rc:num:kappa}); exceeded at the benchmark by computation ($+0.0015$ at $M=20$, $L=1.15$ at half mesh, on fresh paths and wider lattices, Num.~\ref{tz:num:mesh}); no certificate and no analytic mechanism\\
 \bottomrule
 \end{tabular}
 \end{center}

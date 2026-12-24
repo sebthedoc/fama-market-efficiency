@@ -1,0 +1,34 @@
+bounded Lipschitz rule eta(e) = 4 sign(e) min((|e|-1)_+, 1), beta = 0 (Ytilde = Y is a Brownian motion)  [T=20, dt=0.00025]
+  tau = 0.06400   sup_t |p^tau - p^0| = 0.45045
+  tau = 0.03200   sup_t |p^tau - p^0| = 0.40534
+  tau = 0.01600   sup_t |p^tau - p^0| = 0.34889
+  tau = 0.00800   sup_t |p^tau - p^0| = 0.13400
+  tau = 0.00400   sup_t |p^tau - p^0| = 0.12388
+  tau = 0.00200   sup_t |p^tau - p^0| = 0.13123
+  tau = 0.00100   sup_t |p^tau - p^0| = 0.08216
+  tau = 0.00050   sup_t |p^tau - p^0| = 0.04939
+  tau = 0.00025   sup_t |p^tau - p^0| = 0.03872
+  d(tau_min) < 0.1 d(tau_max) and fitted exponent on the last five 0.48 > 0.3: PASS   (last five strictly decreasing: False; not required, a single-path supremum need not be monotone)
+barrier rule eta(e) = 4 sign(e)(|e|-1)_+ = 4 e - 4 clip(e,-1,1), beta = 4 (Ytilde = beta int mu + B0)  [T=20, dt=0.00025]
+  tau = 0.06400   sup_t |p^tau - p^0| = 0.51183
+  tau = 0.03200   sup_t |p^tau - p^0| = 0.34211
+  tau = 0.01600   sup_t |p^tau - p^0| = 0.29376
+  tau = 0.00800   sup_t |p^tau - p^0| = 0.16411
+  tau = 0.00400   sup_t |p^tau - p^0| = 0.10327
+  tau = 0.00200   sup_t |p^tau - p^0| = 0.04977
+  tau = 0.00100   sup_t |p^tau - p^0| = 0.04159
+  tau = 0.00050   sup_t |p^tau - p^0| = 0.02531
+  tau = 0.00025   sup_t |p^tau - p^0| = 0.01799
+  d(tau_min) < 0.1 d(tau_max) and fitted exponent on the last five 0.60 > 0.3: PASS   (last five strictly decreasing: True; not required, a single-path supremum need not be monotone)
+stiff benchmark barrier rule M = 20, L = 1.15, beta = 20 (delay must be small against M^-2 = 0.0025)  [T=4, dt=5e-05]
+  tau = 0.01280   sup_t |p^tau - p^0| = 1.27861
+  tau = 0.00640   sup_t |p^tau - p^0| = 1.02315
+  tau = 0.00320   sup_t |p^tau - p^0| = 0.29738
+  tau = 0.00160   sup_t |p^tau - p^0| = 0.06126
+  tau = 0.00080   sup_t |p^tau - p^0| = 0.03603
+  tau = 0.00040   sup_t |p^tau - p^0| = 0.02995
+  tau = 0.00020   sup_t |p^tau - p^0| = 0.02417
+  tau = 0.00010   sup_t |p^tau - p^0| = 0.01172
+  tau = 0.00005   sup_t |p^tau - p^0| = 0.00846
+  d(tau_min) < 0.1 d(tau_max) and fitted exponent on the last five 0.55 > 0.3: PASS   (last five strictly decreasing: True; not required, a single-path supremum need not be monotone)
+ALL PASS

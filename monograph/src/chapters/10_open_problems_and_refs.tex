@@ -491,12 +491,19 @@ price is not constructed, and the largest sustainable charge
 \([F_c(2k/\pi),\sigma_z\sqrt\Sigma]\) (Theorem~\ref{la:thm:univ}; the
 collapse bound holds without filter regularity for all rules of linear
 growth and unconditionally at any delay \(\tau>0\),
-Theorems~\ref{rc:thm:univ} and~\ref{rc:thm:delay}). Whether
-\(F_c(k/3)\) is a ceiling for threshold profiles at \(a>0\) holds to
-second order in \(a\) (Numerical result~\ref{rc:num:kappa}) and remains
-open globally (three-step extrapolation at \(a=\tfrac14\) gives
-\(+0.00102\) at \(M=20,L=1.15\), pending half-mesh and fresh-seed
-confirmation; Numerical result~\ref{rc:num:bench}). Under privately
+Theorems~\ref{rc:thm:univ} and~\ref{rc:thm:delay}). Closed loops without
+reaction delay exist and are unique in law for bounded Lipschitz rules,
+and with public price history for rules of linear growth
+(Theorem~\ref{tz:thm:loop}); whether the order flow of such a loop is a
+functional of the driving noises, and whether the loop is strict for
+rules of linear growth, are open (Remark~\ref{tz:rem:open}).
+\(F_c(k/3)\) is a ceiling for threshold profiles to
+second order in \(a\) (Numerical result~\ref{rc:num:kappa}), and the
+computations at \(a=\tfrac14\) put the threshold surplus above it in
+all nine runs of a mesh and seed study (Numerical
+result~\ref{tz:num:mesh}). Open: an interval certificate or a proof for
+that excess, the value of \(a\) at which the sign changes, and a
+mechanism for it. Under privately
 adapted capacity with Bayesian pricing there is no positive floor across
 all adapted profiles: for a two-state fundamental the least variance at
 profit \(F\) is \(C_WF^2/\ln(1/F)\) to leading order
@@ -504,10 +511,17 @@ profit \(F\) is \(C_WF^2/\ln(1/F)\) to leading order
 \(a>0\) public schedules of Gaussian linear bursts achieve
 \(V=F/\ell_G+O(F^2)\), which is optimal in both the Gaussian linear and
 deterministic-shape classes (Theorems~\ref{gf:thm:zero}
-and~\ref{gf:thm:rigid}). Open: the optimal constant and rate for random
-posterior shapes and private timing, whether single-regime
-time-homogeneous profiles without public scheduling have a positive
-floor (Section~\ref{gf:sec}), and a matching construction for a
+and~\ref{gf:thm:rigid}). The public schedule is not needed for this
+rate (Theorem~\ref{cl:thm:clockless}), and with private randomisation
+no bound \(V\ge c_{\mathrm{lo}}F\) holds: a decoy profile attains
+\(V\le CF/\sqrt{\ln(1/F)}\) (Corollary~\ref{cl:cor:o2}), which settles
+in the negative a question that the preceding edition listed as open.
+Open: the order of the least variance for privately adapted profiles
+with a Gaussian fundamental, for which no lower bound of any positive
+order is proved; a positive floor for memoryless rules
+\(x_t=\varphi(e_t)\); the case \(a=0\); whether a decoy harvest
+survives in an equilibrium of the capacity game
+(Section~\ref{cl:sec:open}); and a matching construction for a
 symmetric chain with more than two states
 (Theorem~\ref{ca:thm:Nstate}).
 Open as well: equilibria outside the stationary linear class,
@@ -546,10 +560,18 @@ and uniqueness of the trading gap root, Propositions~\ref{jmc:prop:vendor}
 and~\ref{jmc:prop:open} treat competing vendors and open desks, and
 Theorem~\ref{jmc:thm:limit} treats private own desks in frequent
 batches): analytical uniqueness of the club's report choice and entry
-count, existence and uniqueness for the unseasoned transition system
-that contains the deadline lot, analytical existence of own-desk
-equilibria, equilibria outside the symmetric linear Markov class, and
-independent (non-nested) private research signals.
+count, analytical existence of own-desk
+equilibria, and equilibria outside the symmetric linear Markov class.
+For the unseasoned transition system that contains the deadline lot,
+existence at a given report quality is Theorem~\ref{ji:thm:exist}, and
+a solution is an equilibrium if and only if the round-trip form of
+Proposition~\ref{jbs:prop:path} is nonpositive; open are uniqueness, a
+club optimum and free entry along the transition, and a proof of the
+round-trip condition away from the largest admissible capacity rent
+(Corollary~\ref{ji:cor:all} covers rents near it). For independent
+private signals Section~\ref{ji:sec} gives an equilibrium on a
+one-parameter family of costs; an equilibrium at generic costs, which
+needs more than three states, is open.
 \item \emph{The value hypothesis of Law~I.}
 Sections~\ref{lp:sec} and~\ref{ld:sec} settle the one-period hypothesis
 in the quadratic and Gaussian-exponential classes and to first order for
@@ -557,16 +579,17 @@ smooth utilities, solve the continuous-time Kim--Omberg power-utility
 access problem for terminal wealth (determining the exact datewise
 excess and where Law~I holds or fails), and establish the
 public-covariance normalisation for discrete reports with prior-dependent
-sharp constant \(K(q)\in[L(q_{\min}),1)\) for logarithmic utility
-(\(K(q)=L(q_{\min})\) proved for two states). Open: verification of HJB
-optimality on multi-segment schedules without Assumption~\ref{ld:ass:wp};
-intermediate consumption and vector Ornstein--Uhlenbeck forecasts; a
-proof that \(K(q)=L(q_{\min})\) for three or more states; an aggregate
+sharp constant \(K(q)=L(q_{\min})\) for logarithmic utility.
+Section~\ref{lv:sec} proves the verification theorem on access
+schedules, the identity \(K(q)=L(q_{\min})\) for every finite state
+space, and the symmetric binary inequality of
+Example~\ref{lp:ex:binary}. Open: horizons at or beyond the explosion
+time \(\theta^*\) for \(\gamma<1\);
+intermediate consumption and vector Ornstein--Uhlenbeck forecasts; an aggregate
 form of Theorem~M for discrete reports when buyers mix exponential and
 logarithmic classes (where no single normalisation admits a finite
-constant in both); exposure news under exponential utility outside the
-Gaussian case; and an analytic proof of the symmetric binary inequality
-of Example~\ref{lp:ex:binary}.
+constant in both); and exposure news under exponential utility outside the
+Gaussian case.
 \end{enumerate}
 
 \paragraph{Invisibility and verification timing.}

@@ -259,10 +259,11 @@ model: \citet{kimomberg1996} and \citet{hondakamimura2011} under full
 information, and \citet{colanerietal2021} under both full and partial
 information by duality. On a schedule each segment is a problem of the
 same type with deterministic coefficients and an exponential-quadratic
-terminal condition. We do not reprove verification for every such
-terminal condition and keep it as a hypothesis. The identities below are
-identities between the solutions of the equations and do not depend on
-it. The verification program checks the value of the informed policy by
+terminal condition. This section keeps verification for such terminal
+conditions as a hypothesis; it is proved in Section~\ref{lv:sec}
+(Theorem~\ref{lv:thm:ver}), so the last clause of the assumption is a
+theorem. The identities below are identities between the solutions of
+the equations and do not depend on it. The verification program checks the value of the informed policy by
 simulation and the uninformed value by martingale duality.
 
 \subsubsection*{The generating identity}
@@ -869,8 +870,9 @@ posteriors, all conditional posteriors \(q(\cdot\mid A)\) and local
 optimisation from random starting points finds no posterior with
 \(\KL/\chi^2>L(q_{\min})\). By part~(iv) of Theorem~\ref{ld:thm:log} a
 counterexample to \(K(q)=L(q_{\min})\) would have to satisfy
-\(\chi^2(P\Vert q)<q_{\min}/(1-q_{\min})\). We do not have a proof for
-three or more states.
+\(\chi^2(P\Vert q)<q_{\min}/(1-q_{\min})\). This search is superseded:
+\(K(q)=L(q_{\min})\) is proved for every finite state space in
+Theorem~\ref{lv:thm:K}.
 \end{numresult}
 
 \begin{remark}[informed units]
@@ -932,11 +934,10 @@ interval certificates.
 \subsection{Scope and open points}
 
 \begin{enumerate}
-\item Verification of optimality on schedules is assumed
-(Assumption~\ref{ld:ass:wp}). For \(\gamma>1\) it is expected to follow
-segment by segment from the duality argument of
-\citet{colanerietal2021}, but that has not been written out for
-exponential-quadratic terminal conditions.
+\item Verification of optimality on schedules is assumed in this section
+(Assumption~\ref{ld:ass:wp}) and proved in Theorem~\ref{lv:thm:ver} for
+every \(\gamma>0\), \(\gamma\ne1\), by a supermartingale argument with
+the jumps at the dates of entry treated separately.
 \item The buyer consumes at \(T\) only. With intermediate consumption
 the value function is a mixture over horizons and \(h\) becomes an
 average of the present formula over the consumption profile; that case
@@ -948,8 +949,8 @@ the loading matrices and is not stated.
 \item The buyer is a price taker and the forecast is exogenous. No
 equilibrium is solved, and Corollary~\ref{ld:cor:M} is conditional on
 the participation and financing hypotheses of Theorem~M.
-\item \(K(q)=L(q_{\min})\) is proved for two states and is a numerical
-result for three to six.
+\item \(K(q)=L(q_{\min})\) is proved here for two states and in
+Theorem~\ref{lv:thm:K} for every finite number of states.
 \item The relation to \citet{brendle2006} was checked from the abstract
 and from citing papers only; the relation to \citet{colanerietal2021}
 was checked from the preprint. A full comparison of the fee formula

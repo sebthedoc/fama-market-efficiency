@@ -35,11 +35,12 @@ def strip_comments(src):
 
 root = pathlib.Path(__file__).resolve().parent.parent / "lean"
 files = sorted((root / "modules").glob("*.lean")) + sorted((root / "cited" / "standalone").glob("*.lean")) \
-    + sorted((root / "cited" / "multifile").rglob("*.lean"))
+    + sorted((root / "cited" / "multifile").rglob("*.lean")) \
+    + sorted((root / "v380_cores").glob("*Core.lean"))
 pat = re.compile(r"\b(sorry|admit|axiom|native_decide)\b")
 hits = [(f, n, line.strip()) for f in files
         for n, line in enumerate(strip_comments(f.read_text(encoding="utf-8")).splitlines(), 1) if pat.search(line)]
 print("Scanned %d Lean files; forbidden hits outside comments: %d" % (len(files), len(hits)))
 for f, n, line in hits[:20]:
     print("  %s:%d: %s" % (f.relative_to(root.parent), n, line))
-sys.exit(1 if hits or not files else 0)
+sys.exit(1 if hits or len(files) != 128 else 0)

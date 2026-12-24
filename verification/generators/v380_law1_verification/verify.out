@@ -1,0 +1,32 @@
+PASS identity for dD/dt (600 paths)  max rel err 4.8e-16
+PASS D(t) >= D(0) exp(-sig^2 int C)  min ratio 1.000000000
+PASS uninformed HJB residual (1200 draws incl. u=0)  max 6.3e-16
+  gamma=3.0 rho=-0.7 sched=[(0.5, 0.9), (1.4, 1.6)]: value -0.463008  E U(W*) -0.462640+-0.000358  E zW* 0.9992+-0.0008  dual 0.97394+-0.00075 theory 0.97470
+PASS MC value attained gamma=3.0 rho=-0.7 sched=[(0.5, 0.9), (1.4, 1.6)]
+PASS MC E[zeta W*]=1 gamma=3.0 rho=-0.7 sched=[(0.5, 0.9), (1.4, 1.6)]
+PASS MC dual moment gamma=3.0 rho=-0.7 sched=[(0.5, 0.9), (1.4, 1.6)]
+PASS MC perturbed strategies below value gamma=3.0 rho=-0.7 sched=[(0.5, 0.9), (1.4, 1.6)]  gaps 0.00126 0.00128 0.06607 0.06725
+PASS MC E[zeta W]<=1 perturbed gamma=3.0 rho=-0.7 sched=[(0.5, 0.9), (1.4, 1.6)]
+  gamma=5.0 rho=0.4 sched=[(0.0, 0.6), (1.2, 1.2)]: value -0.231046  E U(W*) -0.231364+-0.000182  E zW* 1.0014+-0.0008  dual 0.98573+-0.00078 theory 0.98436
+PASS MC value attained gamma=5.0 rho=0.4 sched=[(0.0, 0.6), (1.2, 1.2)]
+PASS MC E[zeta W*]=1 gamma=5.0 rho=0.4 sched=[(0.0, 0.6), (1.2, 1.2)]
+PASS MC dual moment gamma=5.0 rho=0.4 sched=[(0.0, 0.6), (1.2, 1.2)]
+PASS MC perturbed strategies below value gamma=5.0 rho=0.4 sched=[(0.0, 0.6), (1.2, 1.2)]  gaps 0.00088 0.00101 0.13453 0.13017
+PASS MC E[zeta W]<=1 perturbed gamma=5.0 rho=0.4 sched=[(0.0, 0.6), (1.2, 1.2)]
+  gamma=1.8 rho=-1.0 sched=[(0.3, 1.0), (1.5, 2.0)]: value -1.174310  E U(W*) -1.173753+-0.000609  E zW* 0.9995+-0.0005  dual 0.96544+-0.00050 theory 0.96589
+PASS MC value attained gamma=1.8 rho=-1.0 sched=[(0.3, 1.0), (1.5, 2.0)]
+PASS MC E[zeta W*]=1 gamma=1.8 rho=-1.0 sched=[(0.3, 1.0), (1.5, 2.0)]
+PASS MC dual moment gamma=1.8 rho=-1.0 sched=[(0.3, 1.0), (1.5, 2.0)]
+PASS MC perturbed strategies below value gamma=1.8 rho=-1.0 sched=[(0.3, 1.0), (1.5, 2.0)]  gaps 0.00284 0.00272 0.03774 0.03820
+PASS MC E[zeta W]<=1 perturbed gamma=1.8 rho=-1.0 sched=[(0.3, 1.0), (1.5, 2.0)]
+  gamma=0.75 rho=-0.5 sched=[(0.4, 1.1)]: value 4.126201  E U(W*) 4.126653+-0.001216  E zW* 1.0001+-0.0003  dual 1.04240+-0.00031 theory 1.04229
+PASS MC value attained gamma=0.75 rho=-0.5 sched=[(0.4, 1.1)]
+PASS MC E[zeta W*]=1 gamma=0.75 rho=-0.5 sched=[(0.4, 1.1)]
+PASS MC dual moment gamma=0.75 rho=-0.5 sched=[(0.4, 1.1)]
+PASS MC perturbed strategies below value gamma=0.75 rho=-0.5 sched=[(0.4, 1.1)]  gaps 0.00455 0.00444 0.01747 0.01638
+PASS MC E[zeta W]<=1 perturbed gamma=0.75 rho=-0.5 sched=[(0.4, 1.1)]
+PASS max KL - L(q_min) chi2 <= 0, n=3..10 (128 priors)  max 3.1e-16
+PASS partial-support family: t >= 1/(1-m)
+PASS binary: 1-exp(-I) <= 2 d^2 on 5000 points, equality at 1/2
+PASS binary: coefficient signs
+FAILURES: none

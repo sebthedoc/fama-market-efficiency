@@ -1,0 +1,819 @@
+% ===== module cb: Clockless bursts and decoy harvests for a Gaussian fundamental (Section 10.11 of Chapter 10; continues Section 10.8, module gf) =====
+\begingroup\sloppy
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\vk}{}\renewcommand{\vk}{\varkappa}
+\providecommand{\sz}{}\renewcommand{\sz}{\sigma_z}
+\providecommand{\FQ}{}\renewcommand{\FQ}{\mathcal F^{Q}}
+\providecommand{\cbsign}{}\renewcommand{\cbsign}{\operatorname{sign}}
+\providecommand{\cbone}{}\renewcommand{\cbone}{\mathbf 1}
+\section[Clockless bursts and decoy harvests]{Clockless bursts and decoy harvests for a Gaussian fundamental}\label{cl:sec}
+
+\subsection{What is asked and what is proved}
+
+Why does a market with a Gaussian fundamental and capacity on demand have
+no variance floor, and how cheaply can a small profit be bought with
+pricing error? Theorem~\ref{gf:thm:zero} answered the first question with
+a public calendar: a periodic schedule of Gaussian bursts, run from a
+uniformly random public phase, earns $F$ at $V=F/\ell_G+O(F^2)$. Two
+points were left open in Section~\ref{gf:sec:open}. The first is whether
+the calendar and the public randomisation are needed. The second,
+question (O2), is whether \emph{every} privately adapted strategy must pay
+a variance of order $F$, as the Gaussian bursts do, or whether a strategy
+that harvests on rare private events can pay less.
+
+The setting and the notation are those of Section~\ref{gf:sec}: $a>0$,
+$d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ stationary with variance
+$V_0=\Sigma/(2a)$, $dQ=x\,dt+\sz\,dB$, $p_t=\E[\mu_t\mid\FQ_t]$,
+$e_t=\mu_t-p_t$, $w_t=x_te_t-\vk|x_t|$ with $\vk=\sqrt{2k}$,
+$A(v)=\Sigma-2av$, $c(v)=\sz\sqrt{A(v)}$,
+$\Phi_G(v)=c(v)(1-\vk\sqrt{2/(\pi v)})$, $\ell_G=\max_v\Phi_G(v)/v
+=\Phi_G(v_h)/v_h$. As there, a profile is a prescribed strategy with
+exact Bayesian pricing; no equilibrium is claimed.
+
+The answers are these.
+\begin{enumerate}[label=(\alph*)]
+\item The calendar is not needed. A time-homogeneous feedback rule
+$x_t=b(S_t)e_t$ on a three-component public state $S_t$, each component a
+functional of the order flow alone, reaches
+$V\le F/\ell_G+CF^2$ from every initial state, with no public
+randomisation (Theorem~\ref{cl:thm:clockless}). The harvest is ended by
+an exit time of the order flow itself.
+\item Inside the Gaussian linear class nothing is gained by letting the
+gain depend on the order flow: $\limsup_H(\Pi_H-\ell_GV_H)\le0$ for
+every order-flow-adapted gain and public offset
+(Theorem~\ref{cl:thm:ray}). The constant $1/\ell_G$ of
+Theorem~\ref{gf:thm:zero}(ii) is therefore exact in the larger class as
+well.
+\item Question (O2) has a negative answer for strategies with private
+randomisation. A \emph{decoy} profile, in which the informed trader
+reports to the market a mirrored copy of the fundamental with a small
+private probability $q$ and trades against the resulting error only in
+that event, has
+\[
+ \inf\{V:\Pi\ge F\}\ \le\ \frac{C\,F}{\sqrt{\ln(1/F)}}\qquad(F\downarrow0)
+\]
+(Theorem~\ref{cl:thm:decoy}, Corollary~\ref{cl:cor:o2}). No inequality
+$V\ge\underline\kappa F$ with $\underline\kappa>0$ holds for all
+privately adapted strategies, and the constant in $V=\kappa F$ asked for
+in (O1) is zero.
+\end{enumerate}
+The idea behind (c) is short. A linear lower bound would follow if every
+unit of profit required a unit of public uncertainty, as it does for a
+Gaussian posterior. It does not: the public can be almost sure of the
+fundamental and wrong with probability $q$. The trader in the wrong-world
+state then meets a price that barely reacts to her orders, because the
+market needs a likelihood ratio of $1/q$ to believe her, and this buys
+her an order budget that grows like $\sqrt{\ln(1/q)}$ while the variance
+cost stays of order $q$.
+
+\subsection{Order-flow-adapted Gaussian linear profiles}
+
+A \emph{public feedback pair} is a pair $(\beta,\alpha)$ of processes
+that are functionals of the path of $Q$, nonanticipating, bounded on
+bounded time intervals, and piecewise constant between an increasing
+sequence of $\FQ$-stopping times without finite accumulation point. The
+order rate is
+\begin{equation}\label{cl:eq:lin}
+ x_t=\beta_t\,e_t+\alpha_t .
+\end{equation}
+For deterministic $\beta$ and $\alpha=0$ this is the Gaussian linear
+class of Section~\ref{gf:sec}.
+
+\begin{lemma}[conditionally Gaussian closure]\label{cl:lem:cg}
+Let $(\beta,\alpha)$ be a public feedback pair and let
+$\mu_0\sim N(p_0,\gamma_0)$ with $\gamma_0>0$. There is a weak solution
+of the closed loop \eqref{cl:eq:lin} with $p_t=\E[\mu_t\mid\FQ_t]$. In
+it, the conditional law of $\mu_t$ given $\FQ_t$ is $N(p_t,\gamma_t)$,
+where
+\begin{equation}\label{cl:eq:kb}
+ dp_t=-ap_t\,dt+\frac{\beta_t\gamma_t}{\sz^2}\,(dQ_t-\alpha_t\,dt),\qquad
+ \dot\gamma_t=A(\gamma_t)-\frac{\beta_t^2\gamma_t^2}{\sz^2},
+\end{equation}
+the process $I_t=\sz^{-1}(Q_t-\int_0^t\alpha_s\,ds)$ is an
+$\FQ$-Brownian motion, and
+\begin{equation}\label{cl:eq:condflow}
+ \E[w_t\mid\FQ_t]\ \le\ \beta_t\gamma_t-\vk|\beta_t|\sqrt{2\gamma_t/\pi},
+\end{equation}
+with equality when $\alpha_t=0$.
+\end{lemma}
+
+\begin{proof}
+Start on a space carrying $\mu$ and an independent Brownian motion
+$Q/\sz$, with law $\mathbb P^0$. On each interval between two successive
+switching times the pair $(\beta,\alpha)$ is constant and known at the
+left end point, so \eqref{cl:eq:kb} defines $\gamma$ (an ordinary
+differential equation with $0<\gamma\le\max(\gamma_0,V_0)$) and $p$ (a
+linear equation driven by $Q$) pathwise and recursively as functionals of
+$Q$. Put $D_t=\beta_t(\mu_t-p_t)+\alpha_t$ and
+$Z_t=\exp\bigl(\sz^{-2}\int_0^tD\,dQ-\tfrac12\sz^{-2}\int_0^tD^2ds\bigr)$.
+On a bounded horizon $\beta$, $\alpha$ and the gain
+$\beta\gamma/\sz^2$ are bounded, so $\sup_{s\le T}|p_s|$ and
+$\sup_{s\le T}|\mu_s|$ have Gaussian tails under $\mathbb P^0$ and
+Novikov's condition holds on short time slices; hence $Z$ is a martingale
+\citep[Corollary~3.5.14]{karatzasshreve1991}. Under
+$d\mathbb P=Z_T\,d\mathbb P^0$ the process
+$B=\sz^{-1}(Q-\int D\,ds)$ is a Brownian motion independent of
+$(\mu_0,W)$, and $dQ=x\,dt+\sz\,dB$ with $x=\beta(\mu-p)+\alpha$. The
+system is of conditionally Gaussian type: the observation drift is
+$A_0(t,Q)+A_1(t,Q)\mu_t$ with $A_1=\beta_t$ and
+$A_0=\alpha_t-\beta_tp_t$ functionals of the observed path. By
+\citet[Chapters~11 and 12]{liptsershiryaev2001b} the conditional law of
+$\mu_t$ is Gaussian with a mean $m$ and a variance that solve
+$dm=-am\,dt+\beta\gamma\sz^{-2}\bigl(dQ-(\alpha+\beta(m-p))dt\bigr)$ and
+the second equation of \eqref{cl:eq:kb}. The difference $m-p$ then solves
+$d(m-p)=-(a+\beta^2\gamma/\sz^2)(m-p)\,dt$ with initial value zero, so
+$m=p$ and $p$ is the conditional mean. The innovation is
+$dI=\sz^{-1}(dQ-\E[x\mid\FQ]dt)$ and $\E[x_t\mid\FQ_t]=\alpha_t$. For
+\eqref{cl:eq:condflow},
+$\E[x_te_t\mid\FQ_t]=\beta_t\gamma_t$ and, $e_t$ being conditionally
+symmetric, $\E|\beta e+\alpha|=\tfrac12\E(|\beta e+\alpha|+|-\beta e+\alpha|)
+\ge\E|\beta e|=|\beta|\sqrt{2\gamma/\pi}$.
+\end{proof}
+
+When $\alpha=0$ the innovation is the order flow, $I=Q/\sz$. A regime
+switch at an exit time of $I$ is then a switch at an exit time of the
+cumulative order flow.
+
+\begin{theorem}[the Gaussian constant is exact for order-flow-adapted gains]\label{cl:thm:ray}
+Let $a>0$, $2k<V_0$, and let a profile be of the form
+\eqref{cl:eq:lin} with a public feedback pair and
+$0<\gamma_0<V_0$. Then for every $H>0$
+\[
+ \Pi_H\ \le\ \ell_G\,V_H+\frac{G(\gamma_0)}{H},
+\]
+with $G$ the function of Lemma~\ref{gf:lem:ray} for $k'=2k/\pi$. Hence
+$\limsup_H(\Pi_H-\ell_GV_H)\le0$, and
+$F^{-1}\inf\{V:\Pi\ge F\}\to1/\ell_G$ in this class.
+\end{theorem}
+
+\begin{proof}
+Fix a path of $Q$. By Lemma~\ref{cl:lem:cg}, $\gamma$ is absolutely
+continuous with $\dot\gamma=A(\gamma)-y$, $y=\beta^2\gamma^2/\sz^2\ge0$,
+and the conditional flow $f_t=\E[w_t\mid\FQ_t]$ satisfies, by
+\eqref{cl:eq:condflow},
+$f_t\le\sz\sqrt{y_t}\,\bigl(1-\vk\sqrt{2/(\pi\gamma_t)}\bigr)
+\le\sz\sqrt{y_t}\,\theta_{2k/\pi}(\gamma_t)$ when $\beta_t\ge0$ and
+$f_t\le0$ when $\beta_t<0$. Lemma~\ref{gf:lem:ray} is a statement about
+one absolutely continuous function, so it applies path by path:
+$\int_0^Hf_t\,dt\le\ell_G\int_0^H\gamma_t\,dt+G(\gamma_0)$. Take
+expectations; $\E\gamma_t=\E e_t^2$ and $\E f_t=\E w_t$. The lower
+bound on the infimum is this inequality and the attainment is
+Theorem~\ref{gf:thm:zero}(i).
+\end{proof}
+
+The ray certificate uses no concavity in the variance, only the pointwise
+supremum $\ell_G=\sup_v\Phi_G(v)/v$. This is why it survives a random
+variance path. A public randomisation of the schedule, a schedule that
+reacts to the order flow and a public offset $\alpha$ all leave the
+constant where it is.
+
+\begin{remark}[stationary prior]\label{cl:rem:v0}
+Theorem~\ref{cl:thm:ray} also holds for $\gamma_0=V_0$, the stationary
+prior, with $G(V_0)$ in place of $G(\gamma_0)$; $G$ is finite and
+nondecreasing on $[0,V_0]$. Fix a path and let
+$s_0=\inf\{t:\gamma_t<V_0\}$. On $[0,s_0)$ the variance is constant and
+$A(V_0)=0$, so $y=0$ and $\beta=0$ almost everywhere, and $f=0$ there.
+For $s>s_0$, $V_0-\gamma_t\ge(V_0-\gamma_s)e^{-2a(t-s)}>0$ for $t\ge s$,
+so the pathwise inequality of the proof applies on $[s,H]$ and gives
+$\int_s^Hf\,dt\le\ell_G\int_s^H\gamma\,dt+G(\gamma_s)
+\le\ell_G\int_0^H\gamma\,dt+G(V_0)$. Let $s\downarrow s_0$ and take
+expectations.
+\end{remark}
+
+\paragraph{The clockless rule.} Fix $F>0$ and parameters $T_H$, $T_L$,
+$\varepsilon$, $h_0$ with $0<2\varepsilon^2<v_h$ and
+$0<h_0\le1/(2\Sigma)$. The public state is
+$S_t=(\gamma_t,r_t,\zeta_t)$ with
+$r_t\in\{\mathrm H,\mathrm D,\mathrm U,\mathrm R\}$ (harvest, descent,
+rise, ramp). The gain is $x_t=b(S_t)e_t$ with
+\[
+ b=\frac{c(v_h)}{v_h}\ \text{in }\mathrm H,\qquad
+ b=\frac{\sz}{\varepsilon^2\sqrt{h_0}}\ \text{in }\mathrm D,\qquad
+ b=0\ \text{in }\mathrm U\text{ and }\mathrm R .
+\]
+The variance follows \eqref{cl:eq:kb}, and $d\zeta=dQ/\sz$ between the
+resets named below. The transitions are:
+\begin{itemize}
+\item $\mathrm H\to\mathrm D$ when $|\zeta|$ reaches $\sqrt{T_H}$;
+$\zeta$ is reset to zero;
+\item $\mathrm D\to\mathrm U$ when $\gamma$ falls to $\varepsilon^2$,
+and $\mathrm U\to\mathrm D$ when $\gamma$ rises to $2\varepsilon^2$
+($\zeta$ is not reset);
+\item from $\mathrm D$ or $\mathrm U$ to $\mathrm R$ when $|\zeta|$
+reaches $\sqrt{T_L}$;
+\item $\mathrm R\to\mathrm H$ when $\gamma$ rises to $v_h$; $\zeta$ is
+reset to zero.
+\end{itemize}
+From an initial variance $\gamma_0\ge v_h$ the rule starts in a descent
+that is stopped at $v_h$, and from $\gamma_0<v_h$ it starts in
+$\mathrm R$. No component of $S$ refers to calendar time, and
+$(\gamma,r,\zeta)$ is a time-homogeneous strong Markov process in the
+filtration of $Q$.
+
+\begin{theorem}[zero floor without a clock]\label{cl:thm:clockless}
+Let $a>0$ and $2k<V_0$. There are $F_0>0$ and $C<\infty$ such that for
+every $F\in(0,F_0)$ the clockless rule with
+\[
+ T_H=\frac1F,\quad\varepsilon^2=\frac{F^2}{10},\quad h_0=F^8,\quad
+ T_L=\frac{\Phi_G(v_h)T_H-N_*-F(T_H+t_R)}{F+N_*\Sigma/\varepsilon^2},
+\]
+where $N_*=4\sqrt{2/\pi}\,\vk\sz\varepsilon\sqrt{h_0}$ and
+$t_R=(2a)^{-1}\ln\bigl((V_0-\varepsilon^2)/(V_0-v_h)\bigr)$, satisfies,
+from every initial variance $\gamma_0\in(0,V_0]$ and with no
+randomisation other than the order flow,
+\[
+ \lim_{H\to\infty}\Pi_H\ \ge\ F,\qquad
+ \lim_{H\to\infty}V_H\ \le\ \frac{F}{\ell_G}+CF^2 .
+\]
+The limits exist, and the pathwise time averages of $e_t^2$ and of the
+conditional flow converge almost surely to the same values.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{cl:lem:cg} with $\alpha=0$ the closed loop exists, $e_t$
+is conditionally $N(0,\gamma_t)$, $\zeta$ is a Brownian motion between
+resets, and the conditional flow is
+$\phi(\gamma,b)=b\gamma-\vk b\sqrt{2\gamma/\pi}$. In $\mathrm H$,
+$\dot\gamma=A(v_h)-c(v_h)^2/\sz^2=0$, so $\gamma=v_h$ and the flow is
+$\Phi_G(v_h)$.
+
+\emph{Cycles.} Let $\sigma_1<\sigma_2<\dots$ be the entry times into
+$\mathrm H$. At each of them $S=(v_h,\mathrm H,0)$. By the strong Markov
+property of the Brownian motion $I=Q/\sz$ in the filtration $\FQ$ the
+cycles $[\sigma_n,\sigma_{n+1})$ are independent and identically
+distributed. A cycle consists of a harvest of length $\tau_H$, the exit
+time of a Brownian motion from $(-\sqrt{T_H},\sqrt{T_H})$, a low phase
+of length $\tau_L$, the exit time from $(-\sqrt{T_L},\sqrt{T_L})$, and a
+ramp. Thus $\E\tau_H=T_H$, $\E\tau_L=T_L$, both with finite second
+moments, and given $\tau_L$ the rest of the cycle is deterministic.
+
+\emph{Bounds inside a cycle.} Every descent, complete or interrupted,
+has nonnegative revenue and a cost of at most $N_*$
+(Lemma~\ref{gf:lem:descent} with $v_{\rm lo}=\varepsilon^2$; its bound
+does not depend on $v_{\rm hi}$ and the cost integrand is positive). A
+rise from $\varepsilon^2$ to $2\varepsilon^2$ takes at least
+$\varepsilon^2/\Sigma$, so the low phase contains at most
+$1+\Sigma\tau_L/\varepsilon^2$ descents and its net flow is at least
+$-N_*(1+\Sigma\tau_L/\varepsilon^2)$. The first descent lasts at most
+$2h_0\varepsilon^2$ with $\gamma\le v_h$; afterwards
+$\gamma\le2\varepsilon^2$. The ramp starts from a variance of at least
+$\varepsilon^2$, has zero flow, lasts at most $t_R$ and has
+$\gamma\le v_h$.
+
+\emph{Averages.} The flow rates are bounded for fixed $F$ and the cycle
+lengths have finite second moments, so by the renewal reward theorem the
+time averages converge, almost surely and in mean, to the ratio of the
+mean reward per cycle to the mean cycle length $m$, where
+$T_H+T_L\le m\le T_H+T_L+t_R$. Since
+$\E e_t^2=\E\gamma_t$ and $\E w_t=\E\phi(\gamma_t,b_t)$, these are the
+limits of $V_H$ and $\Pi_H$. Therefore
+\[
+ \lim\Pi_H\ge\frac{\Phi_G(v_h)T_H-N_*\bigl(1+\Sigma T_L/\varepsilon^2\bigr)}{T_H+T_L+t_R}=F
+\]
+by the choice of $T_L$ (the numerator is positive for small $F$), and
+\[
+ \lim V_H\le\frac{v_hT_H+2\varepsilon^2T_L+v_h(t_R+2h_0\varepsilon^2)}{T_H+T_L}.
+\]
+\emph{Orders.} $N_*=O(F^5)$ and $N_*\Sigma/\varepsilon^2=O(F^3)$, so
+$T_L=(\Phi_G(v_h)-F)F^{-2}(1+O(F^2))-t_R+O(F^2)$ (the term $t_R=O(1)$ is divided by $1+N_*\Sigma/(F\varepsilon^2)=1+O(F^2)$) and
+$T_H+T_L=\Phi_G(v_h)F^{-2}(1+O(F^2))$. Then
+$v_hT_H/(T_H+T_L)=v_hF/\Phi_G(v_h)+O(F^3)$,
+$2\varepsilon^2T_L/(T_H+T_L)\le F^2/5$ and the last term is $O(F^2)$.
+With $v_h/\Phi_G(v_h)=1/\ell_G$ the bound follows.
+\end{proof}
+
+\begin{remark}[what replaces the random phase]\label{cl:rem:phase}
+The harvest exit time has a density, so the cycle length is spread out
+and the regenerative process $S$ has a unique stationary law to which it
+converges in total variation from every initial state
+\citep[Chapters~VI and~VII]{asmussen2003}. The stationary version of the profile is therefore
+produced by the noise in the order flow and needs no public randomising
+device. The variance $\gamma_t$ and the regime $r_t$ are functionals of
+the exit times of $\zeta$, hence of the order flow; a market maker who
+sees only $Q$ can run the rule. By Theorem~\ref{cl:thm:ray} the constant
+cannot be improved by any other order-flow-adapted gain.
+\end{remark}
+
+\begin{remark}[question (O3)]\label{cl:rem:o3}
+Theorem~\ref{cl:thm:clockless} removes the public schedule but keeps a
+finite public memory $(\gamma,r,\zeta)$. Question (O3) of
+Section~\ref{gf:sec:open} is thereby reduced to memoryless rules: whether
+a positive floor holds for every time-homogeneous rule
+$x_t=\varphi(e_t)$ in which the order rate depends on the current
+pricing error alone.
+\end{remark}
+
+\subsection{Decoy profiles: the linear rate is not optimal}
+
+\paragraph{Construction.} The parameters are a probability
+$q\in(0,\tfrac12)$, times $T_R\ge0$ and $T_H>0$ with $P=T_R+T_H$, a
+threshold $L>\vk$, tracking parameters $\varepsilon>0$ and
+$0<h_0\le1/(4\Sigma)$, and disclosure parameters $\rho_D>0$ and
+$\eta_D>0$. Put
+\[
+ \lambda=\ln\frac{1-q}{q},\qquad M=\sz\sqrt{\lambda/T_H},\qquad
+ \tau_D=\rho_D\sz^2/\eta_D^2 .
+\]
+Time is divided into cycles $[jP,(j+1)P)$, $j\ge0$. At the start of each
+cycle $j\ge1$ the informed trader draws a private coin
+$\epsilon_j\in\{+1,-1\}$ with $\mathbb P(\epsilon_j=-1)=q$, independent
+of everything else; $\epsilon_0=+1$. Write $\epsilon_t=\epsilon_j$ on
+cycle $j$ and call the event $\{\epsilon_j=-1\}$ a \emph{decoy cycle}.
+The trader forms the \emph{reported} process
+\begin{equation}\label{cl:eq:Y}
+ dY_t=-aY_t\,dt+\sqrt\Sigma\,\epsilon_t\,dW_t,\qquad Y_0=\mu_0 ,
+\end{equation}
+which follows the increments of the fundamental in an honest cycle and
+mirrors them in a decoy cycle. Since $\epsilon$ is predictable with
+values $\pm1$, $W^Y=\int\epsilon\,dW$ is a Brownian motion and $Y$ is a
+stationary Ornstein--Uhlenbeck process with the law of $\mu$. Let
+\[
+ K_i(t)=\sqrt\Sigma\int_{[iP,(i+1)P)\cap[0,t]}e^{-a(t-s)}\,dW^Y_s ,
+\]
+so that $K_i(t)=Y_t-e^{-a(t-iP)}Y_{iP}$ during cycle $i$ and
+$K_i(t)=e^{-a(t-(i+1)P)}K_i((i+1)P)$ afterwards. From \eqref{cl:eq:Y},
+$d(\mu-Y)=-a(\mu-Y)dt-2\sqrt\Sigma\,\cbone\{\epsilon_t=-1\}dW^Y$, hence
+\begin{equation}\label{cl:eq:mu}
+ \mu_t=Y_t-2\sum_{i\ge1}\cbone\{\epsilon_i=-1\}\,K_i(t).
+\end{equation}
+The order rate has two parts that are never active together:
+\begin{equation}\label{cl:eq:x}
+ x_t=\beta_t\,(Y_t-\hat Y_t)+\eta_t\,\cbone\{\epsilon_t=-1\},\qquad\beta_t\eta_t=0 .
+\end{equation}
+\emph{Tracking.} The gain $\beta_t\in\{0,\sz\varepsilon^{-2}h_0^{-1/2}\}$
+is a deterministic function of time: it is switched on when the solution
+of $\dot\gamma=A(\gamma)-\beta^2\gamma^2/\sz^2$, $\gamma_0=V_0$, reaches
+$2\varepsilon^2$ from below (and at time zero) and switched off when it
+reaches $\varepsilon^2$. The estimate is
+$d\hat Y=-a\hat Y\,dt+\beta\gamma\sz^{-2}dQ$, $\hat Y_0=0$. Let
+$\mathfrak B=\{t:\beta_t>0\}$. By Lemma~\ref{gf:lem:descent} each
+descent lasts at most $2h_0\varepsilon^2$ and each rise at least
+$\varepsilon^2/\Sigma$, so in every interval of length $\ell$ the set
+$\mathfrak B$ has measure at most $2\Sigma h_0\ell+2h_0\varepsilon^2
+\le\ell/2+2h_0\varepsilon^2$, and $\gamma_t\le2\varepsilon^2$ after the
+first descent. We take $\varepsilon$ so small that the first descent ends
+before time $P$.
+
+\emph{Harvest and disclosure.} For $t$ in cycle $j\ge1$ put
+$\tilde K_j(t)=\hat Y_t-e^{-a(t-jP)}\hat Y_{jP}$, the public estimate of
+$K_j(t)$, and let
+\[
+ \ell_j(t)=-\lambda+\int_{jP}^t\frac{\eta_s}{\sz^2}\,dQ_s-\int_{jP}^t\frac{\eta_s^2}{2\sz^2}\,ds,
+ \qquad w_j(t)=\frac1{1+e^{-\ell_j(t)}},\qquad
+ \theta_j=\inf\{t\ge jP:\ell_j(t)\ge0\}.
+\]
+With the harvest window
+$\mathcal W_j=[jP+T_R,(j+1)P-3\tau_D)\setminus\mathfrak B$ and the
+disclosure set $\mathcal D_j=[(j+1)P-3\tau_D,(j+1)P)\setminus\mathfrak B$
+(we take $3\tau_D<T_H$ and $8h_0\varepsilon^2\le\tau_D$, so that
+$\mathcal D_j$ has measure between $\tau_D$ and $3\tau_D$),
+\[
+ \eta_t=\begin{cases}
+ -M\,\cbsign\tilde K_j(t)\,\cbone\{|\tilde K_j(t)|\ge L\}\,\cbone\{t<\theta_j\}, & t\in\mathcal W_j,\\
+ -\eta_D\,\cbsign\tilde K_j(t), & t\in\mathcal D_j,\\
+ 0, & \text{otherwise.}
+ \end{cases}
+\]
+The process $\ell_j$ is frozen after the cycle. All of $\beta$,
+$\gamma$, $\hat Y$, $\tilde K_j$, $\ell_j$, $\eta$ are functionals of
+$Q$. The trader needs $Y_t$, which she computes from the path of $\mu$
+and her coins by \eqref{cl:eq:Y}, and the public quantities.
+
+In words: the trader always tracks the reported process by cheap bursts,
+exactly as in the maintenance phase of Theorem~\ref{gf:thm:zero}. In a
+decoy cycle the reported process is a mirror image of the truth, the
+market follows the report, and the pricing error is close to $-2K_j$. In
+that event, and only then, she trades against the error at the constant
+rate $M$ whenever the public separation $|\tilde K_j|$ exceeds $L$, and
+stops when the market's posterior probability $w_j$ of a decoy reaches
+one half. At the end of the cycle a short intense burst discloses the
+coin.
+
+\begin{lemma}[factorised posterior and exact price]\label{cl:lem:product}
+There is a probability space carrying independent Brownian motions
+$W,B$, a stationary fundamental $\mu$ driven by $W$, and coins
+independent of $(\mu_0,W,B)$, on which \eqref{cl:eq:Y} to
+\eqref{cl:eq:x} hold with $dQ=x\,dt+\sz\,dB$. On it, for every $t$:
+\begin{enumerate}[label=(\roman*)]
+\item conditionally on $\FQ_t$, the path $(Y_s)_{s\le t}$ and the coins
+are independent and the coins are independent of one another;
+\item the conditional law of $(Y_s)_{s\le t}$ is the Gaussian law of
+the Kalman--Bucy model $dQ=\beta(Y-\hat Y)dt+\sz\,dB$
+\citep{kalmanbucy1961}; in particular $Y_t\sim N(\hat Y_t,\gamma_t)$;
+\item $\mathbb P(\epsilon_i=-1\mid\FQ_t)=w_i(t)$;
+\item with $\hat K_i(t)=\E[K_i(t)\mid\FQ_t]$,
+\[
+ p_t=\hat Y_t-2\sum_{i\ge1}w_i(t)\hat K_i(t);
+\]
+\item for $t$ in cycle $j\ge1$ with $\beta_t=0$,
+\[
+ \E[x_te_t\mid\FQ_t]=-2\eta_t\,w_j(1-w_j)\,\hat K_j(t),\qquad
+ \E[|x_t|\mid\FQ_t]=|\eta_t|\,w_j .
+\]
+\end{enumerate}
+The pair $(Y,\hat Y)$ is independent of the coins.
+\end{lemma}
+
+\begin{proof}
+Let $\mathbb P^0$ be a law under which $Y$ is a stationary
+Ornstein--Uhlenbeck process driven by a Brownian motion $W^Y$, the coins
+are independent with the stated law, $Q/\sz$ is a Brownian motion, and
+the three are independent. Define $\beta,\gamma,\hat Y,\ell_j,\eta$ as
+functionals of $Q$, put $D_t=\beta_t(Y_t-\hat Y_t)+\eta_t\cbone\{\epsilon_t=-1\}$
+and let $Z$ be the exponential of
+$\sz^{-2}\int D\,dQ-\tfrac12\sz^{-2}\int D^2ds$. Here $\beta$ and
+$\eta$ are bounded and $\hat Y$ has Gaussian tails, so $Z$ is a
+martingale as in Lemma~\ref{cl:lem:cg}. Under $d\mathbb P=Z_Td\mathbb P^0$
+the process $B=\sz^{-1}(Q-\int D\,ds)$ is a Brownian motion independent
+of $(Y_0,W^Y)$ and of the coins. Define $\mu$ by
+$d\mu=-a\mu\,dt+\sqrt\Sigma\,\epsilon\,dW^Y$, $\mu_0=Y_0$, and
+$W=\int\epsilon\,dW^Y$. Then $W$ is a Brownian motion, it has zero
+covariation with $B$ and is therefore independent of $B$, and given the
+coins it is still a Brownian motion, so the coins are independent of
+$(\mu_0,W,B)$. Since $dW^Y=\epsilon\,dW$, \eqref{cl:eq:Y} holds.
+
+Because $\beta\eta=0$, $D^2=\beta^2(Y-\hat Y)^2+\eta^2\cbone\{\epsilon=-1\}$
+and $Z=Z^Y\prod_jZ^{(j)}$, where $Z^Y$ is the exponential of
+$\sz^{-2}\int\beta(Y-\hat Y)dQ-\tfrac12\sz^{-2}\int\beta^2(Y-\hat Y)^2ds$,
+a functional of $(Y,Q)$, and
+$Z^{(j)}=\exp\bigl(\cbone\{\epsilon_j=-1\}(\ell_j+\lambda)\bigr)$, a
+functional of $(\epsilon_j,Q)$. By the Kallianpur--Striebel formula
+\citep{kallianpurstriebel1968,baincrisan2009}, for bounded $\Psi$ and
+$g_j$,
+\[
+ \E\Bigl[\Psi(Y)\prod_jg_j(\epsilon_j)\Bigm|\FQ_t\Bigr]
+ =\frac{\E^0[\Psi(Y)Z^Y_t\mid\FQ_t]}{\E^0[Z^Y_t\mid\FQ_t]}
+ \prod_j\frac{\E^0[g_j(\epsilon_j)Z^{(j)}_t\mid\FQ_t]}{\E^0[Z^{(j)}_t\mid\FQ_t]},
+\]
+since $Y$, the coins and $Q$ are independent under $\mathbb P^0$. This is
+(i). The first factor is the Kallianpur--Striebel formula of the linear
+model in (ii), in which $\hat Y$ and $\gamma$ are the Kalman--Bucy mean
+and variance. The $j$th factor gives
+$\mathbb P(\epsilon_j=-1\mid\FQ_t)=qe^{\ell_j+\lambda}/(1-q+qe^{\ell_j+\lambda})=w_j$,
+which is (iii). Then (iv) follows from \eqref{cl:eq:mu} and (i). For
+(v), $x_t=\eta_t\cbone\{\epsilon_j=-1\}$ and, by (i) and
+\eqref{cl:eq:mu},
+$\E[\mu_t\mid\FQ_t,\epsilon_j=-1]-p_t=-2(1-w_j)\hat K_j(t)$. In a
+tracking burst the observation drift does not involve the coins, and
+between bursts $d\hat Y=-a\hat Y\,dt$; so $\hat Y$ is a functional of
+$(Y_0,W^Y,B)$, which gives the last statement.
+\end{proof}
+
+\begin{theorem}[decoy harvest]\label{cl:thm:decoy}
+Let $a>0$, $T_R>0$, $T_H>0$, $P=T_R+T_H$ and $L>\vk$. Let
+$(K_s)_{s\ge0}$ be an Ornstein--Uhlenbeck process
+$dK=-aK\,ds+\sqrt\Sigma\,dW'$ started at $K_0=0$, and put
+\[
+ p_1=\mathbb P\bigl(|K_s|\ge L+\vk\ \text{for all }s\in[T_R,P]\bigr)>0,
+ \qquad\vartheta=\frac1P\int_0^P\bigl(1-e^{-2as}\bigr)ds\ \le\ aP .
+\]
+For every $q\in(0,\tfrac12)$ and $\delta>0$ there are tracking and
+disclosure parameters for which the decoy profile satisfies
+\begin{align}
+ \limsup_{H\to\infty}V_H&\le4qV_0\vartheta+\delta,\label{cl:eq:Vdec}\\
+ \liminf_{H\to\infty}\Pi_H&\ge q\,\sz\sqrt{\lambda T_H}\;\frac{L-\vk}{P}\,
+ \bigl(p_1-e^{-\lambda/8}\bigr)-\delta,\qquad\lambda=\ln\frac{1-q}{q}.\label{cl:eq:Pidec}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Norms are $L^2(\mathbb P)$ norms. Fix $t$ in cycle $j\ge2$ and write
+$s=t-jP$ and $\cbone_i=\cbone\{\epsilon_i=-1\}$.
+
+\emph{Variance.} The variable
+$\tilde p_t=\hat Y_t-2\sum_{1\le i<j}w_i\hat K_i(t)$ is
+$\FQ_t$-measurable, so $\E e_t^2\le\|\mu_t-\tilde p_t\|^2$, and by
+\eqref{cl:eq:mu}
+\[
+ \mu_t-\tilde p_t=(Y_t-\hat Y_t)-2\cbone_jK_j(t)
+ -2\sum_{1\le i<j}\bigl[\cbone_i(K_i(t)-\hat K_i(t))+(\cbone_i-w_i)\hat K_i(t)\bigr].
+\]
+First, $\|Y_t-\hat Y_t\|=\sqrt{\gamma_t}\le\sqrt2\,\varepsilon$. Second,
+the coin is independent of $W^Y$, so
+$\|\cbone_jK_j(t)\|^2=qV_0(1-e^{-2as})$. Third, for $i<j$,
+$K_i(t)=e^{-a(t-(i+1)P)}(Y_{(i+1)P}-e^{-aP}Y_{iP})$ and the conditional
+variance of $Y_r$ given $\FQ_t$ is at most $\gamma_r$ for $r\le t$, so
+$\|K_i(t)-\hat K_i(t)\|\le2\sqrt2\,\varepsilon\,e^{-a(j-i-1)P}$. Fourth,
+by Lemma~\ref{cl:lem:product}(i),(iii),
+$\|(\cbone_i-w_i)\hat K_i(t)\|^2=\E[w_i(1-w_i)\hat K_i(t)^2]$ with
+$w_i$ the value frozen at the end of cycle $i$. The process $w_i$ is an
+$\FQ$-martingale, $dw_i=w_i(1-w_i)\eta\sz^{-1}d\bar I$ for an
+$\FQ$-Brownian motion $\bar I$, so
+$g=\sqrt{w_i(1-w_i)}$ has drift $-\eta^2g/(8\sz^2)$. On
+$\mathcal D_i$, $\eta^2=\eta_D^2$ and the set has measure at least
+$\tau_D$; elsewhere $g$ is a bounded supermartingale. Hence
+$\E\sqrt{w_i(1-w_i)}\le\tfrac12e^{-\rho_D/8}$ at the end of the cycle.
+With $(w(1-w))^2\le\tfrac18\sqrt{w(1-w)}$, the Cauchy--Schwarz inequality
+and $\E\hat K_i(t)^4\le\E K_i(t)^4\le3V_0^2e^{-4a(j-i-1)P}$,
+\[
+ \|(\cbone_i-w_i)\hat K_i(t)\|\le3^{1/4}\,2^{-1}\sqrt{V_0}\,e^{-\rho_D/32}\,e^{-a(j-i-1)P}.
+\]
+Summing the geometric series,
+\[
+ \sqrt{\E e_t^2}\le2\sqrt{qV_0(1-e^{-2as})}+R,\qquad
+ R=\sqrt2\,\varepsilon+\frac{4\sqrt2\,\varepsilon+2\sqrt{V_0}\,e^{-\rho_D/32}}{1-e^{-aP}} .
+\]
+Squaring and averaging over the cycle gives
+$4qV_0\vartheta+4\sqrt{V_0}R+R^2$, and $R\to0$ as $\varepsilon\to0$ and
+$\rho_D\to\infty$. This is \eqref{cl:eq:Vdec}.
+
+\emph{Tracking bursts.} For $t\in\mathfrak B$,
+$w_t\ge-\beta_t|Y_t-\hat Y_t|(|e_t|+\vk)$ and $\E e_t^2\le V_0$, so
+$\E w_t\ge-\beta_t\sqrt{\gamma_t}(\sqrt{V_0}+\vk)$. As in the proof of
+Lemma~\ref{gf:lem:descent}, $\int\beta\sqrt\gamma\,dt\le4\sz\varepsilon\sqrt{h_0}$
+over one descent, and there are at most $1+\Sigma H/\varepsilon^2$
+descents in $[0,H]$. The bursts therefore lower $\Pi_H$ by at most
+$4\sz(\sqrt{V_0}+\vk)\sqrt{h_0}\,(\Sigma/\varepsilon+\varepsilon/H)$.
+
+\emph{Harvest.} Let $t\in\mathcal W_j$ and let
+$\mathrm{on}_t=\{|\tilde K_j(t)|\ge L,\ t<\theta_j\}$. On this event
+$w_j\le\tfrac12$, and by Lemma~\ref{cl:lem:product}(v)
+\[
+ \E[w_t\mid\FQ_t]=M\cbone_{\mathrm{on}_t}w_j\bigl[2(1-w_j)\cbsign(\tilde K_j)\hat K_j-\vk\bigr]
+ \ge M\cbone_{\mathrm{on}_t}w_j(L-\vk)-2Mw_j|\hat K_j-\tilde K_j| .
+\]
+Now $\E[w_j\cbone_{\mathrm{on}_t}]=q\,\mathbb P(\mathrm{on}_t\mid\epsilon_j=-1)$, and
+$\hat K_j(t)-\tilde K_j(t)=-e^{-as}(\E[Y_{jP}\mid\FQ_t]-\hat Y_{jP})$
+has second moment at most $\gamma_{jP}\le2\varepsilon^2$, so
+$\E[w_j|\hat K_j-\tilde K_j|]\le\sqrt{2q}\,\varepsilon$. It remains to
+bound $\mathbb P(\mathrm{on}_t\mid\epsilon_j=-1)$ from below. Let
+$E_1=\{|K_j(r)|\ge L+\vk\text{ for all }r\in[jP+T_R,(j+1)P]\}$. The
+process $K_j$ is an Ornstein--Uhlenbeck process started at zero and
+independent of the coins, so $\mathbb P(E_1\mid\epsilon_j=-1)=p_1$. Next,
+$K_j(t)-\tilde K_j(t)=(Y_t-\hat Y_t)-e^{-as}(Y_{jP}-\hat Y_{jP})$ is
+independent of the coins and has second moment at most
+$8\varepsilon^2$, so
+$\mathbb P(|K_j(t)-\tilde K_j(t)|>\vk\mid\epsilon_j=-1)\le8\varepsilon^2/\vk^2$.
+Finally, on $\{\epsilon_j=-1\}$ and $\mathcal W_j$,
+$dQ=\eta\,dt+\sz\,dB$, so
+$\ell_j(t)=-\lambda+\int\eta^2/(2\sz^2)+N_t$ with
+$N=\int\eta\sz^{-1}dB$. The window has length at most $T_H$ and
+$\eta^2\le M^2=\sz^2\lambda/T_H$ there, so the drift term is at most
+$\lambda/2$ and $\langle N\rangle\le\lambda$. By the exponential
+martingale inequality,
+$\mathbb P(\theta_j\in\mathcal W_j\mid\epsilon_j=-1)\le
+\mathbb P(\sup N\ge\lambda/2)\le e^{-\lambda/8}$. Altogether
+$\mathbb P(\mathrm{on}_t\mid\epsilon_j=-1)\ge p_1-e^{-\lambda/8}-8\varepsilon^2/\vk^2$,
+and the measure of $\mathcal W_j$ is at least
+$T_H'=(T_H-3\tau_D)(1-2\Sigma h_0)-2h_0\varepsilon^2$. The harvest in
+one cycle earns at least
+\[
+ qM(L-\vk)\,T_H'\Bigl(p_1-e^{-\lambda/8}-\frac{8\varepsilon^2}{\vk^2}\Bigr)
+ -2\sqrt{2q}\,M\varepsilon\,T_H .
+\]
+
+\emph{Disclosure.} For $t\in\mathcal D_j$,
+Lemma~\ref{cl:lem:product}(v) gives
+$\E[w_t\mid\FQ_t]=2\eta_Dw_j(1-w_j)\cbsign(\tilde K_j)\hat K_j-\vk\eta_Dw_j
+\ge-2\eta_Dw_j|\hat K_j-\tilde K_j|-\vk\eta_Dw_j$, whose expectation is
+at least $-\eta_D(2\sqrt{2q}\,\varepsilon+\vk q)$. The set has measure
+at most $3\tau_D$ and $\eta_D\tau_D=\rho_D\sz^2/\eta_D$, so the
+disclosure costs at most
+$3\rho_D\sz^2\eta_D^{-1}(2\sqrt{2q}\,\varepsilon+\vk q)$ per cycle.
+
+\emph{Conclusion.} Outside $\mathfrak B\cup\mathcal W_j\cup\mathcal D_j$
+the order rate is zero. Divide the sum of the three contributions by
+$P$. With $MT_H=\sz\sqrt{\lambda T_H}$ the leading term is the right
+side of \eqref{cl:eq:Pidec} without $\delta$. Choose $\rho_D$ large,
+then $\varepsilon$ small, then $\eta_D$ large (so that $\tau_D$ is
+small), then $h_0$ small compared with $\varepsilon^2$ and with
+$\tau_D/\varepsilon^2$: every other term, and $R$, is then below any
+prescribed level.
+\end{proof}
+
+\begin{corollary}[answer to (O2) and (O1)]\label{cl:cor:o2}
+Let $a>0$. There are $F_1>0$ and $C<\infty$, depending on
+$(a,\Sigma,\sz,k)$, such that for every $F\in(0,F_1)$ there is a
+privately randomised adapted profile with exact Bayesian pricing and
+capacity on demand for which $\Pi\ge F$ and
+\[
+ V\ \le\ \frac{C\,F}{\sqrt{\ln(1/F)}} .
+\]
+Consequently $\liminf_{F\downarrow0}F^{-1}\inf\{V:\Pi\ge F\}=0$ over
+privately adapted profiles: there is no linear lower bound, and for
+small $F$ the decoy profile needs less variance than the optimum
+$F/\ell_G$ of the Gaussian linear class (Theorems~\ref{gf:thm:zero}(ii)
+and~\ref{cl:thm:ray}) and of the deterministic-shape class
+(Theorem~\ref{gf:thm:rigid}).
+\end{corollary}
+
+\begin{proof}
+Fix $T_R,T_H,L$ and put $c_1=\sz\sqrt{T_H}(L-\vk)p_1/(2P)$, so that
+the leading term of \eqref{cl:eq:Pidec} is
+$2c_1q\sqrt\lambda\,(1-e^{-\lambda/8}/p_1)$. Let $q_0$ be so small that
+$e^{-\lambda/8}\le p_1/4$ and $\lambda\ge1$ for $q<q_0$, and apply
+Theorem~\ref{cl:thm:decoy} with
+$\delta=\min\{qV_0\vartheta,\,c_1q\sqrt\lambda/2\}$. Then
+$\Pi\ge c_1q\sqrt\lambda$ and $V\le5qV_0\vartheta$. The map
+$q\mapsto c_1q\sqrt{\lambda(q)}$ is continuous and increasing near zero
+and vanishes at zero, so for small $F$ there is $q<q_0$ with
+$c_1q\sqrt\lambda=F$. Then $q\le F/c_1$ and
+$\lambda\ge\ln(1/q)-\ln2\ge\ln(c_1/(2F))\ge\tfrac12\ln(1/F)$ for small
+$F$, so
+$V\le5V_0\vartheta\,F/(c_1\sqrt\lambda)\le5\sqrt2\,V_0\vartheta c_1^{-1}F/\sqrt{\ln(1/F)}$.
+\end{proof}
+
+\begin{remark}[what the theorem says and does not say]\label{cl:rem:honest}
+The profile is a prescribed strategy priced by exact Bayes; no
+equilibrium is claimed, as in Remark~\ref{gf:rem:honest}. The standing
+condition $2k<V_0$ is not used: the decoy harvest earns a positive
+profit for every $k$, including values for which no Gaussian linear
+profile is solvent. The posterior of the pricing error is a finite
+mixture of Gaussians whose weights $w_i$ move with the order flow, so
+its shape is random, in agreement with Theorem~\ref{gf:thm:rigid}, which
+shows that a deterministic shape cannot beat $1/\ell_G$. The assumption
+$a>0$ is used in the variance bound, where the pricing errors left by
+earlier cycles decay at the rate $a$; the case $a=0$ is not covered. The
+lower bound $2kF/(\sz\sqrt{\Sigma-4ak})$ of Section~\ref{ca:sec:ou} does
+not apply, because the profile has no public harvest regime:
+throughout the harvest window the market assigns probability at most one
+half to the state in which the trader is harvesting.
+\end{remark}
+
+\begin{remark}[a pointwise form of the constant]\label{cl:rem:pointwise}
+The path probability $p_1$ in \eqref{cl:eq:Pidec} can be replaced by the
+time average of one-time probabilities,
+\[
+ \pi_1=\frac1{T_H}\int_{T_R}^{P}\mathbb P\bigl(|K_s|\ge L+\vk\bigr)\,ds
+ =\frac1{T_H}\int_{T_R}^{P}2\,\overline\Phi\!\Bigl(\frac{L+\vk}{\sqrt{V_0(1-e^{-2as})}}\Bigr)ds
+ \ \ge\ p_1 ,
+\]
+with $\overline\Phi$ the standard normal tail. Indeed the proof bounds
+$\mathbb P(\mathrm{on}_t\mid\epsilon_j=-1)$ separately for each $t$, and
+$\{|\tilde K_j(t)|\ge L\}$ contains
+$\{|K_j(t)|\ge L+\vk\}\setminus\{|K_j(t)-\tilde K_j(t)|>\vk\}$, so
+$\mathbb P(\mathrm{on}_t\mid\epsilon_j=-1)\ge\mathbb P(|K_{t-jP}|\ge L+\vk)
+-e^{-\lambda/8}-8\varepsilon^2/\vk^2$; integrating over $\mathcal W_j$,
+whose complement in $[jP+T_R,(j+1)P)$ has measure at most
+$3\tau_D+2\Sigma h_0T_H+2h_0\varepsilon^2$, gives \eqref{cl:eq:Pidec}
+with $\pi_1$. In this form $T_R=0$ is allowed, since $\pi_1>0$ for every
+$T_R\ge0$. At the benchmark of Section~\ref{cl:sec:num} with
+$T_R=T_H=1$ and $L=2\vk$, $\pi_1=0.188$ against $p_1\approx0.026$.
+\end{remark}
+
+\begin{remark}[the coin can be read off the fundamental]\label{cl:rem:coin}
+The private coin need not come from outside the model. Leave an interval
+$[jP-\Delta,jP)$ free of all trading and let
+$\epsilon_j=-1$ exactly when a fixed functional of the
+Ornstein--Uhlenbeck bridge of $\mu$ on that interval (the path minus its
+conditional mean given the two end values), for instance its time
+integral, exceeds a threshold chosen to have probability $q$. The bridge
+is independent of
+the end values of $\mu$ on the interval, of all later increments and of
+$B$, and no order depends on it except through the coin. The
+factorisation of Lemma~\ref{cl:lem:product} then holds with this coin,
+and the strategy is adapted to the filtration of $(\mu,Q)$ alone. We do
+not write out the details, and this remark is not used in any theorem:
+Theorem~\ref{cl:thm:decoy} and Corollary~\ref{cl:cor:o2} are proved for
+a coin that is independent of $(\mu_0,W,B)$.
+\end{remark}
+
+\begin{remark}[why the gain is a square root of a logarithm]\label{cl:rem:log}
+In a decoy cycle the drift of the public log-likelihood ratio is
+$\eta^2/(2\sz^2)$, and the trader can be active only until this ratio
+has moved by $\lambda=\ln((1-q)/q)$. Her order budget is therefore
+$\int\eta^2dt\le2\sz^2\lambda$ per cycle, and by the Cauchy--Schwarz
+inequality $\int|\eta|\,dt\le\sz\sqrt{2\lambda T_H}$. The margin per unit
+of order is of the size of the separation $2|K_j|$, which has to be
+built by diffusion and costs a variance of order $q$ times its square
+for as long as it is held. Both the profit and the variance are thus
+linear in $q$ up to the factor $\sqrt\lambda$. This accounting is an
+explanation of the rate inside the decoy family, not a lower bound for
+other strategies.
+\end{remark}
+
+\begin{remark}[clockless decoys]\label{cl:rem:clockdecoy}
+The proof of Lemma~\ref{cl:lem:product} uses only that $\beta$, $\eta$
+and the cycle boundaries are functionals of the order flow. The public
+calendar of the decoy profile can therefore be replaced by
+order-flow-triggered switches in the manner of
+Theorem~\ref{cl:thm:clockless}. The estimates of
+Theorem~\ref{cl:thm:decoy} are written for the deterministic calendar
+only, and they are not proved here for cycles of random length.
+
+One part of this needs no new estimate. The calendar enters the decoy
+rule only through the position of $t$ inside its cycle. After the first
+descent the tracking variance $\gamma$ is a periodic function of time
+that solves an autonomous equation with two switching levels, so when
+$P$ is an integer multiple of its period (which holds along a sequence
+$\varepsilon\to0$, the period being continuous in $\varepsilon$ and
+tending to zero) the position inside the cycle is a function of
+$\gamma$, of the flag that says whether a burst is on, and of a counter
+of completed bursts modulo their number per cycle. In that form the
+decoy rule is a time-homogeneous feedback on a finite public state
+together with the current coin, and Theorem~\ref{cl:thm:decoy} and
+Corollary~\ref{cl:cor:o2} hold for it unchanged. This removes the
+reference to calendar time but not the periodicity: the burst counter is
+a public pendulum, the cycle length is deterministic, and no stationary
+version exists without a random phase, in contrast with
+Remark~\ref{cl:rem:phase}.
+\end{remark}
+
+\subsection{Numerical statements}\label{cl:sec:num}
+
+The program distributed with this edition in the directory
+\nolinkurl{verification/generators/v380_clockless_bursts} computes the
+following at the benchmark $\sz=\Sigma=1$,
+$a=1/4$, $k=1/10$ of Section~\ref{gf:sec:num} ($V_0=2$,
+$\ell_G=1.07927$, $v_h=0.27268$, $1/\ell_G=0.92655$). The numbers are
+floating point quadrature or Monte Carlo and are not interval
+certificates. All 36 checks of the program pass.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Clockless cycle.} With the parameters of
+Theorem~\ref{cl:thm:clockless} and every descent integrated exactly, the
+upper bound on $V\ell_G/F$ used in the proof equals $1.0330$, $1.0177$,
+$1.0073$, $1.0037$, $1.0018$, $1.0007$ at
+$F=0.1,0.05,0.02,0.01,0.005,0.002$, with the lower bound on $\Pi$ equal
+to $F$ in every row. The excess $(V\ell_G/F-1)/F$ settles at $0.366$.
+The mean low-regime durations $T_L$ run from $19.0$ to $73\,073$. The
+program divides by the mean cycle length $T_H+T_L$ plus the ramp time
+from $2\varepsilon^2$, where the proof divides by $T_H+T_L$; the two
+differ by a relative amount of order $t_R/T_L$, which is below the last
+digit shown except in the first rows.
+\item \emph{Conditionally Gaussian closure.} A three-regime rule whose
+switches are exit times of the cumulative order flow (harvest gain held
+until $|\zeta|=1.5$, a constant gain $6$ until $|\zeta|=1$, then a ramp)
+was simulated as an exact discrete-time Bayesian model ($12\,000$ paths,
+horizon $240$). The realised $\langle e^2\rangle=0.24019\pm0.00012$
+against $\langle\gamma\rangle=0.24010$; the realised profit
+$0.23718\pm0.00028$ against the conditional flow $0.23691$; the
+standardised error $e/\sqrt\gamma$ has second moment $1.0004\pm0.0005$
+and fourth moment $3.003\pm0.003$.
+\item \emph{Ray inequality.} Along $240$ variance paths with gains
+switched at order-flow exit times, the pathwise quantity
+$\int(f-\ell_G\gamma)\,dt-G(\gamma_0)$ is negative in every case, and it
+vanishes on the path that holds $v_h$.
+\item \emph{Exact price of the decoy profile.} The decoy profile was
+simulated as an exact discrete-time Bayesian model with moderate tracking
+($q=0.15$, $M=1.2$, $L=0.5$, tracking gain $40$ on $30\%$ of the time,
+$80\,000$ paths, eight cycles, a Kalman state augmented by the reported
+values at all cycle starts). The price of
+Lemma~\ref{cl:lem:product}(iv) is unbiased and orthogonal to the public
+test variables ($|z|\le0.3$); $\E e^2=0.9504\pm0.0043$ against the
+conditional variance computed from the factorised posterior, $0.9492$;
+the realised harvest revenue $0.05837\pm0.00029$ against the formula of
+Lemma~\ref{cl:lem:product}(v), $0.05814$; the coin posteriors are
+calibrated ($|z|\le1.0$).
+\item \emph{Rate.} In the limit of exact tracking and with $T_R=T_H=1$,
+$L=2\vk$, the ratio $\Pi/(q\sqrt\lambda)$ equals $0.433$, $0.465$,
+$0.467$, $0.469$, $0.471$, $0.466$ at
+$q=10^{-2},10^{-4},10^{-8},10^{-16},10^{-32},10^{-64}$, and $V/q$ with
+the coin disclosed equals $2.82$ to $2.96$ ($4V_0\vartheta=2.94$). The
+ratio $V/\Pi$ falls like $\lambda^{-1/2}$, as
+Theorem~\ref{cl:thm:decoy} states, and the lower bound
+\eqref{cl:eq:Pidec} holds in every row where it is positive, both with
+$p_1$ (estimated at $0.026$) and with $\pi_1=0.188$ of
+Remark~\ref{cl:rem:pointwise}; the measured $\Pi/q$ exceeds the latter
+bound by a factor of about $11$ at $q=10^{-64}$.
+\item \emph{Size of the effect.} The constants $T_R,T_H,L$ matter. With
+the rule ``trade while $w_j<\tfrac12$ and
+$2(1-w_j)|\tilde K_j|\ge1.2\vk$'' a scan over cycle lengths has an
+interior optimum at $T_R=0.025$, $T_H=0.03$, where in the exact-tracking
+limit $V/\Pi=0.775$, $0.375$, $0.282$, $0.239$, $0.191$, $0.166$,
+$0.136$ at $q=10^{-1},10^{-2},10^{-3},10^{-4},10^{-6},10^{-8},10^{-12}$
+(profits from $1.2\times10^{-2}$ down to $8\times10^{-13}$). The
+Gaussian burst value is $0.927$ to $0.931$ on this range.
+\item \emph{Closed loop with all costs.} At the same parameters the
+complete profile, with impulsive tracking bursts, the harvest, the coin
+disclosure and every cost, was simulated as an exact discrete-time
+Bayesian model ($40\,000$ paths, seven recorded cycles). At $q=0.1$:
+$\Pi=0.01137\pm0.00020$, $V=0.01032\pm0.00007$, $V/\Pi=0.908$. At
+$q=0.01$: $\Pi=0.00242\pm0.00013$, $V=0.00110\pm0.00003$,
+$V/\Pi=0.456$, about half the variance $0.00224$ that the Gaussian burst
+needs for the same profit. In both runs $\E e^2$ agrees with the
+conditional variance of the factorised posterior ($|z|<0.8$), and the
+tracking bursts and the disclosure together cost between $0.5\%$ and
+$11\%$ of the harvest.
+\end{enumerate}
+The discrete-time models in (b), (d) and (g) are exact Bayesian models in
+their own right, so the identities tested there hold up to Monte Carlo
+error; they are discrete analogues of the continuous-time statements and
+do not bound the discretisation error of the latter.
+
+\subsection{What is open now}\label{cl:sec:open}
+
+\begin{enumerate}[label=(P\arabic*)]
+\item \emph{The order of the least variance.} For privately adapted
+profiles with a Gaussian fundamental and $a>0$ the least variance at
+profit $F$ is at most of order $F/\sqrt{\ln(1/F)}$. No lower bound of
+any positive order is proved for this class. The accounting of
+Remark~\ref{cl:rem:log} suggests that the decoy family cannot do better
+than a power of $\ln(1/F)$, whereas the two-state jump fundamental of
+Theorem~\ref{ca:thm:tele} has the order $F^2/\ln(1/F)$; whether a
+Gaussian fundamental admits a profile with $V=O(F^{1+\varsigma})$ for
+some $\varsigma>0$, or whether $V\ge cF/\ln^{m}(1/F)$ holds for all
+profiles, is not decided.
+\item \emph{Memoryless rules.} Question (O3) in the form of
+Remark~\ref{cl:rem:o3}: a positive floor for every time-homogeneous rule
+$x_t=\varphi(e_t)$.
+\item \emph{The case $a=0$.} The decoy construction leaves residual
+errors that do not decay when $a=0$. Whether the bound
+$V\ge9kF/(2\sz\sqrt\Sigma)$ of Theorem~\ref{gf:thm:rigid}(ii) for
+deterministic shapes extends to all profiles at $a=0$, or fails by a
+decoy construction with exact disclosure, is open.
+\item \emph{Equilibrium.} All profiles here are prescribed strategies.
+Whether a decoy harvest survives in an equilibrium of the capacity game,
+where the trader's deviation to harvesting in honest cycles has to be
+unprofitable, is not addressed.
+\end{enumerate}
+\par\endgroup

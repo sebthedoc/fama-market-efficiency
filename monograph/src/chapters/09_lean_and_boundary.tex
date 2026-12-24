@@ -13,7 +13,10 @@ filtering error requires a stochastic integral.
 The build distributed with this edition uses Lean 4.36.0 and Mathlib
 v4.36.0 at revision\par
 \noindent\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.\par
-It has 125 modules in three Lake libraries.
+It has 125 modules in three Lake libraries. Three further single-file
+modules, added in this edition, are compiled outside this build and are
+described in Section~\ref{lean:sec:v38}; the counts of this section do
+not include them.
 \begin{center}
 \begin{tabular}{lrrrr}
 \hline
@@ -978,3 +981,66 @@ The distributed localization verifier evaluates the numerical bound. Its
 output and
 the Lean inequalities for supplied constants have distinct premises.
 Neither extends the localization estimate to arbitrary amplitudes.
+
+\section{Three cores compiled outside the build}
+\label{lean:sec:v38}
+
+Three modules were written for this edition. Each is a single file that
+imports only Mathlib, and each was compiled by itself with Lean 4.36.0
+against a built Mathlib v4.36.0. They are not listed in the
+\texttt{lakefile} of Section~\ref{lean:sec:build}, so the statement that
+one \texttt{lake build} compiles everything applies to the 125 modules
+there and not to these three. Together with them the edition has 128
+modules.
+\begin{center}
+\begin{tabular}{lrrl}
+\hline
+Module & Lines & Bytes & Statement of the text\\
+\hline
+\texttt{GapMonotonicityCore} & 361 & 16,121 & Theorem~\ref{jmc:thm:mono}\\
+\texttt{ExcessSignCore} & 188 & 7,914 & Theorem~\ref{ld:thm:sign}\\
+\texttt{HiddenEntryRelaxationCore} & 186 & 8,078 & Theorem~\ref{hf:thm:floor}\\
+\hline
+\end{tabular}
+\end{center}
+The three files contain no \texttt{sorry}, \texttt{admit},
+\texttt{axiom} or \texttt{native\_decide}. An audit file runs
+\texttt{\#print axioms} on 63 of their declarations, and the union of
+the reported axioms is \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. All declarations are in the namespace
+\texttt{FamaV380}; a textual scan found no module name and no
+declaration name in common with the 125 built modules. The files, the
+audit file and its output are distributed in
+\nolinkurl{lean/v380_cores}.
+
+\begin{description}
+\item[\texttt{GapMonotonicityCore}.] For the gap equation of
+Section~\ref{jmc:sec} as written, with parameters $\alpha^2$,
+$q\alpha^2\in[0,1)$ and $\iota=(1-\alpha^2)(V_0-s)$: the bound
+$\partial D_N/\partial g\ge(1-1/(2N))\iota/\gamma^2>0$, strict
+monotonicity of $D_N$ on the profitable set, and existence and
+uniqueness of the root when $2k<V_0-s$. Not formalized: the derivation
+of the gap equation from the batch equilibrium, smoothness of the root
+in the parameters, and Corollary~\ref{jmc:cor:cs}.
+\item[\texttt{ExcessSignCore}.] The algebra of parts (i), (ii), (iii)
+and (v) of Theorem~\ref{ld:thm:sign}. The properties of the Riccati
+solution $C$ (its sign, strict monotonicity, $1+bC>0$ for $\rho\ge0$,
+$1-uC>0$) are hypotheses, and the threshold $\theta_0$ enters as a
+comparison whose existence in $\theta$ is not proved. Not formalized:
+the expansion and limit of part (iv) and the limit in part (v).
+\item[\texttt{HiddenEntryRelaxationCore}.] The relaxation inequality
+behind Theorem~\ref{hf:thm:floor}, in dual form: under a hypothesis that
+collects the constraints of the relaxed problem, $U\le H(c)/z^2$ for
+every multiplier $c\in(-1,0)$, so that the constant $\mathcal H_*$ of
+the text is one instance and no maximiser is constructed. The kernel
+also proves $H(-0.645)<0.72790$, which gives a price error of at least
+one third of prior variance for $z\ge1.045$ (the threshold of the text
+is $1.04490$). Not formalized: the probabilistic facts that deliver the
+constraints (Lemma~\ref{hf:lem:two}, Proposition~\ref{hf:prop:front} and
+the assumptions listed with them), existence of the optimal multiplier,
+the identification of the two branches with the piecewise floor, and
+its monotonicity.
+\end{description}
+None of the results that are new in this edition
+(Sections~\ref{lv:sec}, \ref{ji:sec}, \ref{tz:sec} and~\ref{cl:sec}) has
+a Lean core.

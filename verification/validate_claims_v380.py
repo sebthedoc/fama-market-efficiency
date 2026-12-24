@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Validate claims_v370.json and LEAN_PROSE_BRIDGE.md. Exit code 0 means every check passed.
+"""Validate claims_v380.json and LEAN_PROSE_BRIDGE.md. Exit code 0 means every check passed.
 
 Checks: JSON schema, unique IDs, resolvable cross-references, Lean paths and declaration
 names against the Lean tree, the edition, labels and numbers against the monograph build,
-every ledger label resolved, no home-directory paths, no em dashes, no process words.
+Certificate hf:cert:poisson printed as A.43 (never A.41), every ledger label resolved,
+no home-directory paths, no em dashes, no process words.
 """
 import argparse
 import json
@@ -12,16 +13,16 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# Works both as verification/<script> in the repository and next to the register it checks.
-REGISTER = HERE if (HERE / "claims_v370.json").is_file() else HERE.parent
+REGISTER = HERE if (HERE / "claims_v380.json").is_file() else HERE.parent
 REPO = HERE.parent
+V380_CORE_FILES = ("GapMonotonicityCore.lean", "ExcessSignCore.lean", "HiddenEntryRelaxationCore.lean")
 
 
 def default_src():
     repo = REPO / "monograph" / "src"
     if repo.is_dir():
         return repo
-    found = sorted(HERE.parents[1].glob("*-v370-monograph"))
+    found = sorted(HERE.parents[1].glob("*-v380-monograph"))
     return found[-1] if found else repo
 
 
@@ -40,6 +41,8 @@ def lean_chapter(src):
         if "\\label{ch:lean-boundary}" in tex:
             return str(count)
     return None
+
+
 CLASSES = ["lean-core", "interval-cert", "analytic-prose", "numeric", "open"]
 STR, STRS = {"type": "string", "minLength": 1}, {"type": "array", "items": {"type": "string"}}
 MODS = {"type": "array", "items": {"type": "object", "required": ["path", "declarations"], "additionalProperties": False,
@@ -106,16 +109,31 @@ def declared(source, name):
     return re.search(pat, code) is not None
 
 
+def resolve_lean_file(lean_root, v380_cores, rel_path):
+    primary = lean_root.parent / rel_path
+    if primary.is_file():
+        return primary
+    if rel_path.startswith("lean/v380_cores/") and v380_cores is not None:
+        alt = v380_cores / rel_path.split("lean/v380_cores/", 1)[1]
+        if alt.is_file():
+            return alt
+    return primary
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dir", default=str(REGISTER), help="directory holding claims_v370.json and LEAN_PROSE_BRIDGE.md")
+    ap.add_argument("--dir", default=str(REGISTER), help="directory holding claims_v380.json and LEAN_PROSE_BRIDGE.md")
     ap.add_argument("--src", default=str(default_src()),
                     help="monograph source directory; theorem numbers are checked only if it holds a built main.aux")
     ap.add_argument("--lean-root", default=str(default_lean()))
+    ap.add_argument("--v380-cores", default=None,
+                    help="optional fallback dir for lean/v380_cores/*.lean before they are placed in lean/")
     a = ap.parse_args()
-    out, repo = Path(a.dir).resolve(), Path(a.lean_root).resolve().parent
+    out, lean_root = Path(a.dir).resolve(), Path(a.lean_root).resolve()
+    src = Path(a.src)
+    v380_cores = Path(a.v380_cores).resolve() if a.v380_cores else (src / "lean" / "v380_cores")
     errors = []
-    doc = json.loads((out / "claims_v370.json").read_text())
+    doc = json.loads((out / "claims_v380.json").read_text())
     check_schema(doc, SCHEMA, "$", errors)
 
     records = doc["headlines"] + doc["statements"] + doc["open_problems"]
@@ -132,7 +150,7 @@ def main():
     md = (out / "LEAN_PROSE_BRIDGE.md").read_text()
     mentioned += [("LEAN_PROSE_BRIDGE.md", p, []) for p in re.findall(r"`(lean/[^`]+\.lean)`", md)]
     for owner, path, decls in mentioned:
-        file = repo / path
+        file = resolve_lean_file(lean_root, v380_cores, path)
         n_path += 1
         if not file.is_file():
             errors.append("%s: dangling Lean path %s" % (owner, path))
@@ -142,12 +160,16 @@ def main():
             n_decl += 1
             if not declared(text, d):
                 errors.append("%s: %s not declared in %s" % (owner, d, path))
-    on_disk = {"lean/" + p.relative_to(repo / "lean").as_posix() for d in ("modules", "cited")
-               for p in (repo / "lean" / d).rglob("*.lean") if ".lake" not in p.parts}
+    on_disk = {"lean/" + p.relative_to(lean_root).as_posix() for d in ("modules", "cited")
+               for p in (lean_root / d).rglob("*.lean") if ".lake" not in p.parts}
+    for fname in V380_CORE_FILES:
+        if (lean_root / "v380_cores" / fname).is_file() or (v380_cores and (v380_cores / fname).is_file()):
+            on_disk.add("lean/v380_cores/" + fname)
     listed = {m["path"] for m in doc["lean_inventory"]}
     errors += ["module missing from inventory: %s" % p for p in sorted(on_disk - listed)]
+    if len(listed) != 128:
+        errors.append("expected 128 Lean modules in inventory, got %d" % len(listed))
 
-    src = Path(a.src)
     if not (src / "main.tex").is_file():
         errors.append("monograph source not found; pass --src")
     else:
@@ -157,7 +179,9 @@ def main():
             errors.append("edition mismatch: source is %s" % want)
         aux = src / "main.aux"
         if aux.is_file():
-            nums = dict(re.findall(r"\\newlabel\{([^}]+)\}\{\{([^{}]*)\}", aux.read_text(errors="replace")))
+            nums = {lab: num.strip("{}") for lab, num in
+                    re.findall(r"\\newlabel\{([^}]+)\}\{\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}",
+                               aux.read_text(errors="replace"))}
             known_labels = set(nums)
         else:
             nums = None
@@ -176,7 +200,10 @@ def main():
         for r in doc["statements"] if nums is not None else []:
             if r["labels"] and r["number"] != nums.get(r["labels"][0]):
                 errors.append("%s: number differs from main.aux" % r["id"])
-        # The Lean chapter must be cited by its printed number everywhere the register speaks about it.
+        # Confirm Certificate hf:cert:poisson is printed as A.43 and never A.41.
+        poisson = [r for r in doc["statements"] if "hf:cert:poisson" in r["labels"]]
+        if len(poisson) != 1 or poisson[0]["number"] != "A.43":
+            errors.append("hf:cert:poisson must appear once with number A.43")
         number = lean_chapter(src)
         if doc["sources"].get("lean_scope_printed_chapter") != number:
             errors.append("Lean chapter number differs from the source: %s" % number)
@@ -185,7 +212,6 @@ def main():
         curated = [md] + [r.get(f, "") for r in doc["headlines"] + doc["statements"] for f in ("evidence_note", "prose_gap")]
         cited = {n for text in curated for n in re.findall(r"[Cc]hapter (\d+)\b", text)}
         errors += ["Lean chapter cited as %s, printed as %s" % (n, number) for n in sorted(cited - {number})]
-        # One headline per row of the Claims ledger; every statement the ledger cites has a headline.
         front = (src / "chapters" / "00_front_and_intro.tex").read_text()
         ledger = front[front.index("Claims ledger, Laws I--IV"):front.index("Reading the ledger")]
         rows = sum("\\FrontCell" in row for row in ledger.split("\\tabularnewline"))
@@ -203,20 +229,22 @@ def main():
             errors += ["statement missing from register: %s (%s)" % (x, name) for x in env.findall(tex) if x not in have]
 
     process = ("Wa" + "ve", "UNVER" + "IFIED")
-    for name in ("claims_v370.json", "LEAN_PROSE_BRIDGE.md"):
+    for name in ("claims_v380.json", "LEAN_PROSE_BRIDGE.md"):
         text = (out / name).read_text()
         errors += ["%s: process word %s" % (name, w) for w in process if w in text]
+        if "A.41" in text:
+            errors.append("%s: stale certificate number A.41" % name)
 
     home, dashes = "/" + "Users/", ("\u2014", "-" * 3)
-    public = [out / "claims_v370.json", out / "LEAN_PROSE_BRIDGE.md", Path(__file__).resolve()]
-    public += [p for p in (HERE / "build_claims_v370.py", HERE / "headline_data.py") if p.is_file()]
+    public = [out / "claims_v380.json", out / "LEAN_PROSE_BRIDGE.md", Path(__file__).resolve()]
+    public += [p for p in (HERE / "build_claims_v380.py", HERE / "headline_data.py") if p.is_file()]
     for file in public:
         name, text = file.name, file.read_text()
         if home in text:
             errors.append("%s: home-directory path leak" % name)
         if dashes[0] in text:
             errors.append("%s: em dash" % name)
-        if name == "claims_v370.json" and (dashes[1] in text or "\\u2014" in text):
+        if name == "claims_v380.json" and (dashes[1] in text or "\\u2014" in text):
             errors.append("%s: TeX or escaped em dash" % name)
 
     for e in errors:

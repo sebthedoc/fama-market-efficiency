@@ -1,8 +1,8 @@
-# Lean to prose bridge (edition v37.0)
+# Lean to prose bridge (edition v38.0)
 
 For each headline claim: which Lean module is kernel-checked, exactly what it proves, and what stays in prose.
 A Lean entry certifies the named core under its stated hypotheses. It does not certify the theorem as a whole, and no continuous-time object is formalized.
-Source of record: `claims_v370.json` (IDs are permanent). Module paths are relative to the repository root.
+Source of record: `claims_v380.json` (IDs are permanent). Module paths are relative to the repository root.
 
 ## Headline theorems with a Lean core
 
@@ -27,6 +27,7 @@ Source of record: `claims_v370.json` (IDs are permanent). Module paths are relat
 | FAMA-H025 | Joint floor at most y_star times the sum | `lean/modules/JointFourLawsCore.lean` (`existsUnique_y`, `VJ_le_ystar`, `VJ_eq_ystar_iff`, `universal_superadditivity`) | Parts C2, C4 and C5 of the theorem given the closed form V_J = y(y^2+3)/4 as a definition. | Part C1 (closed form), C3 (asymptotics) and the budget identity are prose. |
 | FAMA-H027 | Hidden-entry frontier and floor | `lean/modules/HiddenEntryFrontierCore.lean` (`frontier_peak`, `Vmin_pos`, `poisson_threshold_iff`) | Phi peak at U = 2/3, positivity of V_min(z) and the Poisson threshold 1/ln 3, given the frontier inequality. | The frontier inequality, absence floor, entry condition and all existence theorems are prose hypotheses. |
 | FAMA-H028 | Comparative statics of the auction interval | `lean/modules/DeltaComparativeCore.lean` (`exists_root`, `strictAntiOn_pihat_one`, `slope_gap`, `strictMonoOn_f_clock`) | Root existence and uniqueness, monopoly rent monotonicity, the slope inequality used for unimodality. | Unimodality itself, phase portrait and identification theorems are not formalized. |
+| FAMA-H051 | Gap monotonicity, dynamic excess sign and hidden-entry relaxation | `lean/v380_cores/GapMonotonicityCore.lean` (`deriv_D_lower_bound`, `strictMonoOn_D`, `existsUnique_root`)<br>`lean/v380_cores/ExcessSignCore.lean` (`sign_excess`, `gt_one_nonneg_corr`, `gt_one_neg_corr_high`, `Dq_zero_unique`, `stationary_threshold`)<br>`lean/v380_cores/HiddenEntryRelaxationCore.lean` (`quadratic_constraint`, `U_le_H_div`, `price_error_floor`, `H_at_lt`, `price_error_ge_third`) | Gap derivative lower bound, strict monotonicity on the profitable set, and unique root; sign algebra of the dynamic excess and stationary threshold; dual relaxation inequality U <= H(c)/z^2 and price_error_ge_third at z >= 1.045. | Built as the `FamaV380` library of the repository lakefile (the PDF, typeset earlier, describes them as compiled outside the build). Derivation of the gap equation, Riccati properties of C, expansion/limit of ld:thm:sign(iv)-(v), and probabilistic inputs of hf:thm:floor are hypotheses. Nothing new in v38.0 is formalised. |
 
 ## Headline claims with no Lean module
 
@@ -50,16 +51,21 @@ Source of record: `claims_v370.json` (IDs are permanent). Module paths are relat
 | FAMA-H035 | Variance deflation and policy iteration | analytic-prose | Ledger: analytic with certificates. No Lean module. |
 | FAMA-H036 | Capacity, contagion and causal Law II | analytic-prose | Ledger: analytic. No Lean module. |
 | FAMA-H037 | When the value hypothesis of Law I holds | analytic-prose | Ledger: analytic; examples numerical. No Lean module. |
-| FAMA-H038 | Unconditional price error floor under hidden entry | analytic-prose | Ledger: analytic; H_*, L_*(1), z_{1/3} and L_infinity(1) are interval certificates; other table cells numerical. No Lean module; the certified constants rest on their programs. |
+| FAMA-H038 | Unconditional price error floor under hidden entry | analytic-prose | Ledger: analytic; H_*, L_*(1), z_{1/3} and L_infinity(1) are interval certificates; dual relaxation core in standalone Lean (FAMA-H051). See FAMA-H051 for the standalone dual relaxation core; the certified constants rest on their programs. |
 | FAMA-H039 | Capacity on demand: collapse, barrier best reply and fold | analytic-prose | Ledger: analytic; benchmark and threshold profiles numerical. No Lean module. |
 | FAMA-H040 | One batch equilibrium with all costs solved | analytic-prose | Ledger: analytic; equilibrium values and grid numerical, without interval certificate. No Lean module. |
-| FAMA-H041 | Law I in continuous time and discrete normalisations | analytic-prose | Ledger: analytic; table and search for three or more states numerical. No Lean module. |
-| FAMA-H042 | Uniqueness of the trading gap and research without a club | analytic-prose | Ledger: analytic; sign bracket of the benchmark report error interval-certified; tables and own-desk existence numerical. No Lean module. |
+| FAMA-H041 | Law I in continuous time and discrete normalisations | analytic-prose | Ledger: analytic; algebra of ld:thm:sign in standalone Lean (FAMA-H051). See FAMA-H051 for the standalone algebra core of ld:thm:sign. |
+| FAMA-H042 | Uniqueness of the trading gap and research without a club | analytic-prose | Ledger: analytic; sign bracket of the benchmark report error interval-certified; gap monotonicity core in standalone Lean (FAMA-H051). See FAMA-H051 for the standalone Lean core of jmc:thm:mono. |
 | FAMA-H043 | Zero floor and shape rigidity for a Gaussian fundamental | analytic-prose | Ledger: analytic; burst table and barrier runs numerical. No Lean module. |
 | FAMA-H044 | Collapse without filter regularity, Fisher bound and threshold ceiling | analytic-prose | Ledger: analytic; small-a expansion formal and numerical; benchmark extrapolation numerical. No Lean module. |
 | FAMA-H045 | Residual error of one insider for arbitrary symmetric laws | analytic-prose | Ledger: analytic. No Lean module. |
+| FAMA-H046 | Corrected round-trip equilibrium condition for jbs:prop:path | analytic-prose | Ledger J: analytic; certificate on the published paths in floating point. No Lean module. |
+| FAMA-H047 | Decoy bursts defeat the linear floor under private randomisation | analytic-prose | Ledger J: analytic; burst-cycle checks in floating point. No Lean module. |
+| FAMA-H048 | Verification theorem and K(q) = L(q_min) for every finite state space | analytic-prose | Ledger J: analytic. No Lean module. |
+| FAMA-H049 | Independent private signals closure and transition-system existence | analytic-prose | Ledger J: analytic; shares and certificate margins in floating point. No Lean module. |
+| FAMA-H050 | Closed loops without delay and benchmark ceiling study | analytic-prose | Ledger J: analytic; mesh and seed study in floating point. No Lean module. |
 
 ## Coverage
 
-The distributed tree has 125 Lean files; 33 are referenced by a record here. The others are listed in `lean_inventory` of the JSON; Chapter 15 of the monograph describes them.
+The distributed tree has 128 Lean files, all in the repository lake build (125 modules and, since v38.0, 3 cores in `lean/v380_cores/`); 36 are referenced by a record here. The others are listed in `lean_inventory` of the JSON; Chapter 15 of the monograph describes them.
 Certificates rest on their programs, not on Lean, except the rational tiling criterion (`lean/modules/RationalPartitionG3.lean`), whose per-tile enclosure premise is not proved in Lean.

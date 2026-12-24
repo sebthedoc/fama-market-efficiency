@@ -1,0 +1,98 @@
+S1 constants
+   ell_G = 1.07927 at v_h = 0.27268; 1/ell_G = 0.92655
+   [PASS] ell_G, v_h reproduce 1.07927, 0.27268 
+S2 clockless cycle: renewal-reward bounds (harvest and low regimes end at
+   exit times of the order flow; mean durations T_H = 1/F and T_L)
+      F        T_L       Pi_low/F   V_up*ell_G/F   V_c*ell_G/F   Pi_c/F
+     0.100       19.02   1.000000      1.03295      1.02942   1.000000
+     0.050       97.27   1.000000      1.01774      1.01551   1.000000
+     0.020      685.26   1.000000      1.00727      1.00626   1.000000
+     0.010     2842.44   1.000000      1.00365      1.00313   1.000000
+     0.005    11571.20   1.000000      1.00183      1.00156   1.000000
+     0.002    73072.55   1.000000      1.00073      1.00062   1.000000
+   [PASS] Pi_low >= F in every row 
+   [PASS] descent costs below the bound of the descent lemma 
+   (V_up*ell_G/F - 1)/F : 0.330 0.355 0.363 0.365 0.366 0.366
+   [PASS] V_up = F/ell_G + O(F^2): excess ratio bounded and ratio decreasing to 1 
+   [PASS] no row below the ray bound V >= Pi/ell_G 
+S2b order-flow-triggered regimes, closed loop (4 x 3000 paths, T = 240)
+   <e^2> = 0.24019 +- 0.00012;  <gamma> = 0.24010
+   realised profit = 0.23718 +- 0.00028;  conditional flow = 0.23691
+   <e^2/gamma> = 1.00044 +- 0.00047;  <(e^2/gamma)^2> = 3.0025 +- 0.0030 (Gaussian: 3)
+   [PASS] variance calibration <e^2> = <gamma> 
+   [PASS] profit equals the conditional Gaussian flow 
+   [PASS] standardised error has second moment 1 and fourth moment 3 
+   [PASS] Pi <= ell_G V for this rule 
+S3 ray inequality along order-flow-adapted gain paths
+   max over 240 paths of int(f - ell_G gamma) - G(gamma_0) = -125.43582
+   [PASS] pathwise ray inequality (Euler tolerance 2e-2) 
+   [PASS] equality on the path that holds v_h 
+S4 decoy profile, exact discrete-time Bayes (4 x 20000 paths, 8 cycles)
+   e                -0.000415 +- 0.002251
+   e*Yhat           -0.000781 +- 0.003333
+   e*w*sgnK         +0.000031 +- 0.000172
+   e2               +0.950401 +- 0.004306
+   condvar          +0.949234 +- 0.001651
+   rev_h            +0.058373 +- 0.000289
+   rev_h_formula    +0.058137 +- 0.000077
+   rev_t            +0.739872 +- 0.001713
+   rev_t_formula    +0.740085 +- 0.000094
+   liar-w           -0.000497 +- 0.000507
+   (liar-w)*|K|     +0.000014 +- 0.000372
+   d2               +1.177113 +- 0.006668
+   profit_h         +0.043788 +- 0.000240
+   [PASS] price is unbiased: E e = 0 z = 0.18
+   [PASS] E[e Yhat] = 0 z = 0.23
+   [PASS] E[e w sign K] = 0 z = 0.18
+   [PASS] E e^2 = E[conditional variance formula] z = 0.30
+   [PASS] harvest revenue = 2 M w (1-w) |Khat| formula z = 0.86
+   [PASS] tracking revenue = formula z = 0.13
+   [PASS] coin posterior calibrated z = 0.98, 0.04
+   [PASS] E (mu - Y)^2 <= 4 q V0 and E e^2 <= E (mu - Yhat)^2 bound E d^2 = 1.1771 vs 4qV0 = 1.2000
+   [PASS] harvest profit positive 
+S5 decoy profile, exact-tracking limit (liar world, 4 x 20000 cycles per q)
+   T_R = 1.0, T_H = 1.0, L = 2 kappa, M = sigma sqrt(lambda/T_H), lambda = ln((1-q)/q)
+      q       lambda   Pi/(q sqrt(lam))   V/q    V/q (disclosed)   V sqrt(lam)/Pi   P(stopped)   p1
+   1e-2       4.60         0.4327    7.3147       2.8218           16.906      0.0452   0.0262
+   1e-4       9.21         0.4647    7.8171       2.9379           16.823      0.0161   0.0261
+   1e-8      18.42         0.4673    7.9416       2.9338           16.994      0.0033   0.0256
+   1e-16     36.84         0.4693    8.0024       2.9443           17.052      0.0001   0.0261
+   1e-32     73.68         0.4709    8.0359       2.9582           17.064      0.0000   0.0272
+   1e-64    147.37         0.4661    7.9106       2.9272           16.973      0.0000   0.0250
+   [PASS] V/q <= 4 V0 in every row 
+   [PASS] Pi/(q sqrt(lambda)) bounded below and nondecreasing in the tail 
+   [PASS] Pi/q above the lower bound of the proof bounds -0.257 -0.197 -0.071 0.022 0.052 0.068
+   pi_1 = 0.1882 (path probability p1 = 0.0260)
+   [PASS] Pi/q above the pointwise form of the lower bound bounds -0.180 -0.087 0.085 0.242 0.361 0.511
+   [PASS] V/Pi decreases along q -> 0 7.887 5.543 3.960 2.809 1.988 1.398
+   constant V sqrt(lambda)/Pi at the last row: 16.97 (with coin disclosure 6.28)
+   crossover with the Gaussian burst slope 1/ell_G = 0.9266: lambda > 336 (with disclosure 46), i.e. q < exp(-336)
+S5b parameter scan at q = 1e-32 (rule: trade while w < 1/2 and 2(1-w)|K| >= 1.2 kappa;
+    coin disclosed at the end of the cycle, exact-tracking limit)
+   best constant V sqrt(lambda)/Pi = 0.707 at T_R = 0.025, T_H = 0.03 (Pi/(q sqrt(lam)) = 0.155, V/q = 0.109)
+   [PASS] scan optimum is interior to the grid 
+   finite q at these parameters, against the Gaussian burst value F/ell_G + 0.366 F^2:
+      q        F = Pi        V          V/F     Gaussian burst V/F
+   1e-1     1.2188e-02   9.4445e-03   0.7749     0.9310
+   1e-2     2.7989e-03   1.0500e-03   0.3751     0.9276
+   1e-3     3.8156e-04   1.0753e-04   0.2818     0.9267
+   1e-4     4.5342e-05   1.0822e-05   0.2387     0.9266
+   1e-6     5.6742e-07   1.0862e-07   0.1914     0.9266
+   1e-8     6.5148e-09   1.0810e-09   0.1659     0.9266
+   1e-12    7.9763e-13   1.0842e-13   0.1359     0.9266
+   [PASS] V/F decreasing in the table 
+   [PASS] V/F below the Gaussian slope 1/ell_G at the smallest q 
+S6 decoy profile, full closed loop with impulsive tracking bursts and coin disclosure,
+   exact discrete-time Bayes, all costs included (4 x 10000 paths, cycles 3 to 9)
+      q     Pi (all flows)        V = <e^2>      V/Pi    harvest    bursts   disclosure   <gamma>   ideal-limit Pi, V
+    0.100   0.01137 +- 0.00020   0.01032 +- 0.00007  0.9075   0.01143 -5.73e-05 -1.95e-07  2.59e-04   0.01226, 0.00944
+   [PASS] q = 0.1: closed-loop Pi within 15% of the ideal limit 
+   [PASS] q = 0.1: closed-loop V <= ideal-limit V + 3 <gamma> + 10% 
+   [PASS] q = 0.1: V/Pi below the Gaussian linear optimum 1/ell_G (0.9075 < 0.9266)
+   [PASS] q = 0.1: E e^2 equals the conditional variance formula (0.010322 vs 0.010369, z = 0.70)
+    0.010   0.00242 +- 0.00013   0.00110 +- 0.00003  0.4564   0.00272 -2.99e-04 -1.27e-08  5.18e-05   0.00281, 0.00105
+   [PASS] q = 0.01: closed-loop Pi within 15% of the ideal limit 
+   [PASS] q = 0.01: closed-loop V <= ideal-limit V + 3 <gamma> + 10% 
+   [PASS] q = 0.01: V/Pi below the Gaussian linear optimum 1/ell_G (0.4564 < 0.9266)
+   [PASS] q = 0.01: E e^2 equals the conditional variance formula (0.001103 vs 0.001124, z = 0.76)
+done in 137 s; 36/36 checks passed

@@ -1,8 +1,8 @@
-# Review Prompts for Edition v37.0
+# Review Prompts for Edition v38.0
 
-Use these two prompts in order when requesting an independent review of *The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency* (Edition `v37.0`).
+Use these two prompts in order when requesting an independent review of *The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency* (Edition `v38.0`).
 
-For an honest review of a monograph of this scale (670 pp., 125 Lean 4 modules, and Python interval-arithmetic scripts), run the prompts inside an **agent harness with access to a local repository checkout** (starting from `llms.txt`, `monograph/src/`, `claims_v370.json`, `LEAN_PROSE_BRIDGE.md`, and `Makefile`). Uploading only the PDF to a plain chat interface typically reads only the introduction and summary tables.
+For an honest review of a monograph of this scale (711 pp., 128 Lean 4 modules, and Python interval-arithmetic scripts), run the prompts inside an **agent harness with access to a local repository checkout** (starting from `llms.txt`, `monograph/src/`, `claims_v380.json`, `LEAN_PROSE_BRIDGE.md`, and `Makefile`). Uploading only the PDF to a plain chat interface typically reads only the introduction and summary tables.
 
 ---
 
@@ -21,7 +21,7 @@ Evaluate the scientific quality, significance, and novelty of this work in a bri
 Send this second prompt after receiving the first-pass evaluation. It forces line-by-line checking of real mathematical claims, hypotheses, Lean-to-prose gaps, and counterexample tests rather than high-level commentary.
 
 ```text
-Now perform a deep content-level technical audit of the monograph, its LaTeX source (`monograph/src/`), its Lean 4 formalizations (`lean/`), and its verification artifacts (`claims_v370.json`, `LEAN_PROSE_BRIDGE.md`, `verification/`). Do NOT give generic packaging advice, journal-splitting advice, length/readability complaints, or high-level praise. Every point must cite a specific file, theorem/lemma/certificate/line number, and concrete mathematical content.
+Now perform a deep content-level technical audit of the monograph, its LaTeX source (`monograph/src/`), its Lean 4 formalizations (`lean/`), and its verification artifacts (`claims_v380.json`, `LEAN_PROSE_BRIDGE.md`, `verification/`). Do NOT give generic packaging advice, journal-splitting advice, length/readability complaints, or high-level praise. Every point must cite a specific file, theorem/lemma/certificate/line number, and concrete mathematical content.
 
 Follow these rules strictly:
 
@@ -36,9 +36,9 @@ Follow these rules strictly:
 
 4. **Exact counterexample and boundary tests:** Where you suspect a failure, edge-case omission, or overstated bound, construct an explicit finite-state, algebraic, or numerical counterexample (with exact numbers or closed-form formulas) and verify whether it violates the stated theorem, the prose gloss, or the Lean core. Check boundary regimes explicitly (zero/infinite parameters, equality cases, attainment vs. supremum, `N = 1` vs. `N >= 2`, capped vs. uncapped strategy spaces, and finite-horizon vs. infinite-horizon limits).
 
-5. **Lean-to-prose and certificate fidelity:** Pick at least three headline claims from `claims_v370.json` and `LEAN_PROSE_BRIDGE.md`. Compare the exact Lean theorem signature in `lean/` (or the exact interval-arithmetic script in `verification/`) against the corresponding prose theorem statement in `monograph/src/chapters/`. Report any place where the Lean core or certificate assumes a premise that the prose presents as proved, omits a quantifier, or covers a narrower regime than the headline claim suggests.
+5. **Lean-to-prose and certificate fidelity:** Pick at least three headline claims from `claims_v380.json` and `LEAN_PROSE_BRIDGE.md`. Compare the exact Lean theorem signature in `lean/` (or the exact interval-arithmetic script in `verification/`) against the corresponding prose theorem statement in `monograph/src/chapters/`. Report any place where the Lean core or certificate assumes a premise that the prose presents as proved, omits a quantifier, or covers a narrower regime than the headline claim suggests.
 
-6. **Cross-checks and internal consistency:** Flag any contradiction between chapters, appendices, `claims_v370.json`, `LEAN_PROSE_BRIDGE.md`, and `verification/` scripts (different constants, shifted labels, stale edition numbers, unregenerated certificate tiles, or missing scripts).
+6. **Cross-checks and internal consistency:** Flag any contradiction between chapters, appendices, `claims_v380.json`, `LEAN_PROSE_BRIDGE.md`, and `verification/` scripts (different constants, shifted labels, stale edition numbers, unregenerated certificate tiles, or missing scripts).
 
 7. **Output format:** Return a numbered table of findings sorted by severity (`FATAL`, `MAJOR`, `MINOR`, `GAP`), with columns:
    - `ID`

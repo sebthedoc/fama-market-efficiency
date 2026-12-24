@@ -4,4 +4,4 @@ These are AI assessments, not human peer review. No external human referee has r
 
 Reports on earlier drafts are obsolete and have been removed from this directory; they remain in the git history. Final two-page statements on the current edition are planned and will be placed here.
 
-[`REVIEW_PROMPTS_V370.md`](REVIEW_PROMPTS_V370.md) holds the prompts for requesting an AI review of edition `v37.0`.
+[`REVIEW_PROMPTS_V380.md`](REVIEW_PROMPTS_V380.md) holds the prompts for requesting an AI review of edition `v38.0`.

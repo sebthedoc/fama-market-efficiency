@@ -1,0 +1,109 @@
+{
+ "edition": "v38.0",
+ "date": "2026-12-24",
+ "pages": 711,
+ "pdf": [
+  {
+   "path": "monograph/the-price-of-being-right-v38.0.pdf",
+   "bytes": 4608163,
+   "sha256": "49b43c79d007116100fbd4f2b3da03d00ba078af1e37008654c979c6fd7a4b12"
+  },
+  {
+   "path": "docs/the-price-of-being-right-v38.0.pdf",
+   "bytes": 4608163,
+   "sha256": "49b43c79d007116100fbd4f2b3da03d00ba078af1e37008654c979c6fd7a4b12"
+  }
+ ],
+ "bundles": [
+  {
+   "path": "lean",
+   "files": 137,
+   "bytes": 3322312,
+   "sha256_of_sorted_sha256sum_listing": "b5b6dd6377b168f080cf4ef1d3f8747848ca0e86f6548039f0441e964e3d80cc"
+  },
+  {
+   "path": "verification/generators",
+   "files": 109,
+   "bytes": 1734387,
+   "sha256_of_sorted_sha256sum_listing": "2ba7be639a382ecf3929278f6e8849ece3254035d7b87027a8e2ad4948a57fa5"
+  },
+  {
+   "path": "monograph/src",
+   "files": 55,
+   "bytes": 2668845,
+   "sha256_of_sorted_sha256sum_listing": "72c9e0a81ddfe3100f7a8c63916ebe780784715f4684ac6dfd6e7cf1dfbee34e"
+  }
+ ],
+ "files": [
+  {
+   "path": "lean/lakefile.lean",
+   "bytes": 3180,
+   "sha256": "d39a97872cf7c2fe029b8e65e4ad3c5fcfb56ba428fbf86bba1a5b46a1370838"
+  },
+  {
+   "path": "lean/lean-toolchain",
+   "bytes": 25,
+   "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  {
+   "path": "lean/lake-manifest.json",
+   "bytes": 3118,
+   "sha256": "13c71689fe88834d2d0c727445833310a4e640181b91b6770670de4cbabfd9bf"
+  },
+  {
+   "path": "verification/w99_ncsr_205_merged.json",
+   "bytes": 1368160,
+   "sha256": "f68ef00d20ad50ffd89d20ec3ae7de513d1efd432af6ad73bbfccadfbb4ea596"
+  },
+  {
+   "path": "claims_v380.json",
+   "bytes": 950619,
+   "sha256": "bef012cf8bf2b625a6135c37ea6b1153fb7020afe484aa7ea2043df587d8077d"
+  },
+  {
+   "path": "LEAN_PROSE_BRIDGE.md",
+   "bytes": 17181,
+   "sha256": "8b7196bb6705fb0e191ceb8949a3904375a018452c65b95ea580197dd2971b36"
+  },
+  {
+   "path": "verification/validate_claims_v380.py",
+   "bytes": 14096,
+   "sha256": "8d090e60a1db62af52a72fb9fe40c6caaabfbb1758a9fa98ff9489e909497e12"
+  }
+ ],
+ "lean": {
+  "modules": 128,
+  "lines": 69288,
+  "theorem_and_lemma_declarations": 3906,
+  "sorry": 0,
+  "recorded_transitive_audit": {
+   "modules": 125,
+   "lake_build_jobs": 18502,
+   "compiled_constants": 9744
+  },
+  "v380_core_audit_declarations": 63
+ },
+ "references": {
+  "cited_keys": 179,
+  "bibliography_entries": 179
+ },
+ "claims": {
+  "headlines": 51,
+  "statements": 624,
+  "open_problems": 30
+ },
+ "certificates": {
+  "R5_single_bond_bracket": {
+   "lower": 0.0073977,
+   "upper": 0.0109828,
+   "ratio": 1.485,
+   "conditional_on": "Theorem F.49"
+  },
+  "certificate_5_25_tiles_regenerated": "35/800",
+  "A43_hidden_entry": {
+   "L_star_1": 0.2721116296904943,
+   "L_infinity_1_lower": 0.611,
+   "label": "hf:cert:poisson"
+  }
+ }
+}

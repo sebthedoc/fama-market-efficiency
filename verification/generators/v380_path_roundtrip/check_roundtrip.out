@@ -1,0 +1,18 @@
+lot corner, k = 1e-8, N = 1
+ D=0.08: V=0.36708 lam range [0.0000,1.1366] certificate=-0.0176 form_top=-3.863e-06
+ D=0.04: V=0.35245 lam range [0.0000,1.2519] certificate=-0.0052 form_top=-1.805e-05
+ D=0.02: V=0.34365 lam range [0.0000,1.3251] certificate=-0.0014 form_top=-4.822e-04
+ D=0.01: V=0.33875 lam range [0.0000,1.3672] certificate=-0.0004 form_top=-1.484e-02
+lot corner, D = 0.04
+ k=0.002 N=1: V=0.3892 certificate=-0.0073 form_top=-3.214e-03
+ k=0.002 N=2: V=0.0741 certificate=-0.0393 form_top=-1.135e-03
+ k=0.002 N=3: V=0.0401 certificate=-0.0397 form_top=-9.128e-04
+ k=0.01 N=1: V=0.4363 certificate=-0.0102 form_top=-7.118e-03
+ k=0.01 N=2: V=0.1322 certificate=-0.0393 form_top=-3.096e-03
+ k=0.01 N=3: V=0.0811 certificate=-0.0397 form_top=-2.539e-03
+ k=0.05 N=1: V=0.5456 certificate=-0.0168 form_top=-1.697e-02
+ k=0.05 N=2: V=0.2904 certificate=-0.0393 form_top=-9.337e-03
+ k=0.05 N=3: V=0.2154 certificate=-0.0397 form_top=-7.816e-03
+synthetic one-period drop lam_1 = 1, lam_t = 0.1 (t >= 2), theta = 1, alpha = q = 0.99
+ form_top=+1.1523 (positive: a profitable round trip exists)
+failures: 0

@@ -11,33 +11,39 @@ If prices cannot be fully informative when information is costly, how inefficien
 That residual error persists for structural reasons, not because markets are slowly clearing it out. A moving fundamental observed through channels of finite capacity leaves a positive error floor even when information is free. Informed trading moves prices against the trader and erodes the reward to entry, so that when research is costly, faster trading can leave a single insider in the market and, with a randomly dated announcement, one third of prior uncertainty unresolved. Building on inconspicuous trading in Kyle (1985) and Back (1992), some off-equilibrium strategies with positive rent leave public order flow with exactly the law of pure noise, while evidence from a later mark decays exponentially with the delay. And when spending on rented capacity passes an explicit threshold, a fold bifurcation switches active price discovery off and the pricing error jumps to the uninformed baseline.
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
-- **Edition:** `v37.0`, 670 pp.
-- **Download:** [`monograph/the-price-of-being-right-v37.0.pdf`](monograph/the-price-of-being-right-v37.0.pdf) (4,337,797 bytes)
-- **SHA-256:** `208ca4c8ba917943b0d99eb71be163956b4438808b74c0c8839c49231fd2fbb7`
+- **Edition:** `v38.0`, 711 pp.
+- **Download:** [`monograph/the-price-of-being-right-v38.0.pdf`](monograph/the-price-of-being-right-v38.0.pdf) (4,608,163 bytes)
+- **SHA-256:** `49b43c79d007116100fbd4f2b3da03d00ba078af1e37008654c979c6fd7a4b12`
 - **Repository:** [github.com/sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right)
 - **Zenodo DOI:** [`10.5281/zenodo.25565265`](https://doi.org/10.5281/zenodo.25565265)
 - **Companion site:** [sebthedoc.github.io/the-price-of-being-right](https://sebthedoc.github.io/the-price-of-being-right/) (tracker-free; source in [`docs/`](docs/))
-- **References:** 177/177 cited keys verified to match one bibliography entry each.
-- **Source and claims:** [LaTeX source](monograph/src/) · [`llms.txt`](llms.txt) · [`claims_v370.json`](claims_v370.json) · [`LEAN_PROSE_BRIDGE.md`](LEAN_PROSE_BRIDGE.md)
+- **References:** 179/179 cited keys verified to match one bibliography entry each.
+- **Source and claims:** [LaTeX source](monograph/src/) · [`llms.txt`](llms.txt) · [`claims_v380.json`](claims_v380.json) (51 headline, 624 statement and 30 open-problem records) · [`LEAN_PROSE_BRIDGE.md`](LEAN_PROSE_BRIDGE.md)
 
-> **Zenodo DOI notice:** DOI [`10.5281/zenodo.25565265`](https://doi.org/10.5281/zenodo.25565265) currently resolves to an earlier archived edition, not `v37.0`. Until a new Zenodo version is deposited for `v37.0`, verify the edition and SHA-256 digests directly against the GitHub Release and [`MANIFEST_V370_PUBLIC.json`](MANIFEST_V370_PUBLIC.json).
+> **Zenodo DOI notice:** DOI [`10.5281/zenodo.25565265`](https://doi.org/10.5281/zenodo.25565265) currently resolves to an earlier archived edition, not `v38.0`. Until a new Zenodo version is deposited for `v38.0`, verify the edition and SHA-256 digests directly against the GitHub Release and [`MANIFEST_V380_PUBLIC.json`](MANIFEST_V380_PUBLIC.json).
+
+> **Correction and negative result in `v38.0` (Ledger J).**
+> 1. **Correction (`jbs:prop:path`, Proposition 7.33).** The `v36.0` and `v37.0` statement that every bounded solution of the transition system with the capacity condition is an equilibrium was **false** when price coefficients vary over time. Such a solution is an equilibrium against all orders and capacities if and only if the round-trip form `Q` is nonpositive; otherwise the payoff is unbounded. No published number is withdrawn: the published paths pass a sufficient certificate, checked in floating point.
+> 2. **Question (O2) is decided in the negative.** With a mean-reverting Gaussian fundamental, privately randomised decoy bursts reach variance `V <= C F / sqrt(ln(1/F))` at profit `F`, so no lower bound linear in `F` holds (Section 10.11). These are prescribed profiles, not equilibria; the order of the least variance is open.
 
 ## How to Review This Work
 
-> **How to review this monograph properly:** *The Price of Being Right* is 670 pages long and ships with 125 Lean 4 modules plus Python interval-arithmetic verification scripts. **Uploading the PDF alone to a plain chat interface typically reads only the introduction and summary tables.** For a real technical review, use an agent harness or a local repository checkout so the reviewer can read full proofs and run the checks directly. Start at:
+> **How to review this monograph properly:** *The Price of Being Right* is 711 pages long and ships with 128 Lean 4 modules plus Python interval-arithmetic verification scripts. **Uploading the PDF alone to a plain chat interface typically reads only the introduction and summary tables.** For a real technical review, use an agent harness or a local repository checkout so the reviewer can read full proofs and run the checks directly. Start at:
 >
 > - [`llms.txt`](llms.txt) for a concise map of what is proved, certified, and open
 > - [`monograph/src/`](monograph/src/) for the full LaTeX source (chapters, appendices, and bibliography)
-> - [`claims_v370.json`](claims_v370.json) for structured headline claims, evidence tiers, and source bindings
+> - [`claims_v380.json`](claims_v380.json) for structured headline claims, evidence tiers, and source bindings
 > - [`LEAN_PROSE_BRIDGE.md`](LEAN_PROSE_BRIDGE.md) for the exact boundary between each Lean 4 core and what remains in prose
 > - [`Makefile`](Makefile) for one-command local checks (`make verify-fast`, `make verify-docs`, `make verify-lean-scan`, `make verify-lean`, `make verify-certs`)
-> - [`reviews/REVIEW_PROMPTS_V370.md`](reviews/REVIEW_PROMPTS_V370.md) for suggested review prompts
+> - [`reviews/REVIEW_PROMPTS_V380.md`](reviews/REVIEW_PROMPTS_V380.md) for suggested review prompts
+>
+> The PDF's own "How to review" page names `claims_v360.json`; the current register is [`claims_v380.json`](claims_v380.json).
 
 > **Call for Community Review:** This is an open research project with **no external human referee reports so far** (`[human-ref] = 0`; Lean 4 checks, numerical certificates and AI-assisted audits do not count as such). Mathematicians, financial economists, econometricians and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/the-price-of-being-right/issues) or at `sebastian.sonntag@tuni.fi`.
 
-| **670 pp.** | **68,553 Lean lines** | **3,860 decls** | **177/177 refs** |
+| **711 pp.** | **69,288 Lean lines** | **3,906 decls** | **179/179 refs** |
 | :---: | :---: | :---: | :---: |
-| Monograph, edition `v37.0` | 125 Lean 4 modules, no `sorry` | `theorem` and `lemma` source declarations | Cited keys matched to bibliography entries |
+| Monograph, edition `v38.0` | 128 Lean 4 modules, no `sorry` | `theorem` and `lemma` source declarations | Cited keys matched to bibliography entries |
 
 ## From a famous paradox to quantitative laws
 
@@ -74,11 +80,16 @@ When execution capacity is rented at a constant level in a stationary Gaussian m
 
 ## Further results
 
-- New in `v37.0`: in continuous time with power utility and an Ornstein-Uhlenbeck forecast (the Kim-Omberg economy), Law I fails at every horizon when risk aversion exceeds one and the shocks are sufficiently negatively correlated, by up to 2.23 times the quadratic benchmark in the benchmark case.
-- New in `v37.0`: with a mean-reverting fundamental (`a > 0`) and capacity on demand, public periodic Gaussian bursts leave no positive error floor across all adapted profiles. Unscheduled single-regime floors and random-shape constants remain open.
-- New in `v37.0`: the capacity collapse bound follows from the innovations theorem alone for order rules of linear growth, closed loops exist at every reaction delay `tau > 0`, and Lipschitz rules obey a sharp Fisher bound.
-- New in `v37.0`: the trading-stage gap equation of the batch economy has a monotone left side `D_N`, so its equilibrium is unique; with private own desks, research accounts for 26 to 97 per cent of the excess over the floor (numerical, 25 entry points).
-- New in `v37.0`: the Poisson-pool price-error floor under hidden entry, `L_inf(1) > 0.611`, is interval-certified (Certificate A.43).
+- New in `v38.0`: the transition proposition `jbs:prop:path` is corrected (see the notice at the top): the round-trip condition `Q <= 0` is necessary and sufficient.
+- New in `v38.0`: question (O2) has a negative answer under private randomisation (decoy bursts), and a rule reading its phase from order flow removes the need for a public burst schedule.
+- New in `v38.0`: a verification theorem for Law I on access schedules and the sharp constant `K(q) = L(q_min)` for every finite state space (Section 1.7).
+- New in `v38.0`: independent private signals in closed form on a one-parameter family of costs, and existence for the transition system near the largest capacity rent (Section 7.13).
+- New in `v38.0`: closed loops without delay for bounded Lipschitz rules, unique in law, as weak solutions (Section 10.10).
+- Added in `v37.0`: in continuous time with power utility and an Ornstein-Uhlenbeck forecast (the Kim-Omberg economy), Law I fails at every horizon when risk aversion exceeds one and the shocks are sufficiently negatively correlated, by up to 2.23 times the quadratic benchmark in the benchmark case.
+- Added in `v37.0`: with a mean-reverting fundamental (`a > 0`) and capacity on demand, public periodic Gaussian bursts leave no positive error floor across all adapted profiles. In `v38.0` a rule that reads its phase from order flow attains the same rate without a public schedule.
+- Added in `v37.0`: the capacity collapse bound follows from the innovations theorem alone for order rules of linear growth, closed loops exist at every reaction delay `tau > 0`, and Lipschitz rules obey a sharp Fisher bound.
+- Added in `v37.0`: the trading-stage gap equation of the batch economy has a monotone left side `D_N`, so its equilibrium is unique; with private own desks, research accounts for 26 to 97 per cent of the excess over the floor (numerical, 25 entry points).
+- Added in `v37.0`: the Poisson-pool price-error floor under hidden entry, `L_inf(1) > 0.611`, is interval-certified (Certificate A.43).
 - A joint budget theorem places research cost, rented capacity and entry in one economy, where the floor strictly exceeds the sum of the single-cost floors.
 - One batch equilibrium with research, capacity, a deadline and free entry is solved in the symmetric linear class. On a grid of 27 parameter points its error is 1.017 to 2.588 times the joint floor (median 1.477), so the floor is not attained. The grid values are numerical, without an interval certificate.
 - The instrumental-value hypothesis of Law I is derived from preferences where it can be, and the cases where it fails are stated (by a factor of 2.20 in a crash-warning example with exponential utility).
@@ -93,7 +104,7 @@ When execution capacity is rented at a constant level in a stationary Gaussian m
 
 - Uniqueness in the strategic and capacity laws is mainly within linear or affine strategy classes (for one insider it extends to certain smooth Markov pricing rules and discrete-time classes), and the one-insider result requires that entry be publicly observed.
 - The linear one-shot equilibrium is locally unique in a weighted norm with computer-assisted radius 0.10 for one insider and 0.045 for two. Uniqueness outside that ball is open for two or more insiders.
-- For a Brownian fundamental, a positive Law IV floor over all privately adapted strategies is open. For a mean-reverting one there is none once public burst schedules are allowed.
+- For a mean-reverting fundamental there is no positive Law IV floor across all adapted profiles, and with private randomisation none linear in the profit. The order of the least variance, a floor for memoryless rules and the Brownian case over all privately adapted strategies are open.
 - Under hidden entry, existence is proved in capped strategy classes and, without a cap, only for one potential insider and a single auction.
 - For binary values, the duopoly rent order one third comes from a formal expansion. The proved rate is one sixth, under two one-sided structural hypotheses.
 - For Gaussian noise trades and one insider, exact discrete existence beyond the Gaussian value is proved only for the binary cases above. Three or more auctions, two auctions without a first-auction position limit, general laws and convergence as the period length vanishes are open.
@@ -109,7 +120,7 @@ When execution capacity is rented at a constant level in a stationary Gaussian m
 
 ## Lean 4
 
-125 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file), 68,553 lines and 3,860 theorem and lemma declarations. One lake build of all of them passed (18,502 jobs, Mathlib reused) with no `sorry`, `admit`, `native_decide` or declared axiom. A transitive audit of all 9,744 compiled constants reaches only `propext`, `Classical.choice` and `Quot.sound`. Details in [`lean/README.md`](lean/README.md).
+128 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 cores added in `v38.0`), 69,288 lines and 3,906 theorem and lemma declarations, with no `sorry`, `admit`, `native_decide` or declared axiom. GitHub Actions builds all 128. A recorded transitive audit of the 9,744 constants compiled from the first 125 modules, and a 63-declaration audit of the three new cores, reach only `propext`, `Classical.choice` and `Quot.sound`. The three new cores formalize statements of earlier editions; nothing new in `v38.0` is formalized. The PDF, typeset before they joined the lake build, describes them as compiled one by one. Details in [`lean/README.md`](lean/README.md).
 
 ## Reproducibility
 
@@ -120,7 +131,7 @@ When execution capacity is rented at a constant level in a stationary Gaussian m
 - Certificate A.43 (`hf:cert:poisson`, the hidden-entry constants including `L_inf(1) > 0.611`): program and output in `verification/generators/v370_hidden_poisson/`.
 - Chapter 3 enclosures: programs for the ratio bound, the Poisson pool and DR6 are included. No program is included for the sixteen-interval bisection of $\pi_1/\pi_2$, the six constant orderings of Remark B.5 or the ball-arithmetic count certificates of Appendix I.
 - The reproduction programs reuse the numerical routines of the original generators, so they are not independent implementations. They certify numerics, not the analytic reductions.
-- The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in `verification/generators/v360_*` with their saved outputs; those for the sections added in `v37.0` are in `verification/generators/v370_*`. Apart from Certificate A.43 they are numerical checks, not interval certificates. They need `numpy`, `scipy` and `mpmath`.
+- The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in `verification/generators/v360_*` with their saved outputs; those for the sections added in `v37.0` and `v38.0` are in `verification/generators/v370_*` and `verification/generators/v380_*`. Apart from Certificate A.43 they are numerical checks, not interval certificates. They need `numpy`, `scipy` and `mpmath`.
 - Empirical raw data and extraction pipelines are not distributed.
 
 One-command entry points: `make verify-fast`, `make verify-docs`, `make verify-lean`, `make verify-certs`. GitHub Actions runs the fast checks, the Lean scan and the Lean build on every push ([workflow](.github/workflows/verify.yml)).
@@ -129,7 +140,7 @@ One-command entry points: `make verify-fast`, `make verify-docs`, `make verify-l
 python3 -B verification/generators/ob_bond/cert_ob_0073977.py
 python3 -B lean/check_g3_800_lean.py
 python3 -B verification/validate_claims_registry.py
-python3 -B verification/validate_claims_v370.py
+python3 -B verification/validate_claims_v380.py
 python3 -B verification/verify_g5_loc_band_repaired.py --no-write
 cd lean && lake exe cache get && lake build
 ```
@@ -138,8 +149,8 @@ cd lean && lake exe cache get && lake build
 
 | Directory | Contents |
 |---|---|
-| [`monograph/`](monograph/) | The `v37.0` PDF and its LaTeX source (`src/`). |
-| [`lean/`](lean/) | The 125-module Lean 4 tree. |
+| [`monograph/`](monograph/) | The `v38.0` PDF and its LaTeX source (`src/`). |
+| [`lean/`](lean/) | The 128-module Lean 4 tree. |
 | [`verification/`](verification/) | Certificate generators (`generators/`), records and checkers. |
 | [`docs/`](docs/) | Static, tracker-free companion site and a copy of the PDF. |
 | [`reviews/`](reviews/) | Review prompts, and reserved for AI referee statements on the current edition; none yet. |
@@ -150,9 +161,9 @@ The research, proof checking and empirical work took place in an intensive, arou
 
 Models used included Astra 6.2, Astra 6.3, Carbon and Fable 5.2, together with smaller models across the Gemini, Claude and Codex families.
 
-| **19,049+ hrs** | **Multi-layer** | **125 modules** | **Dec 14 to 23** |
+| **19,049+ hrs** | **Multi-layer** | **128 modules** | **Dec 14 to 23** |
 | :---: | :---: | :---: | :---: |
-| Parallel agent-hours | Research leads coordinating specialist sub-swarms | Lean 4 formalization, 68,553 lines | Intensive effort in December 2026 |
+| Parallel agent-hours | Research leads coordinating specialist sub-swarms | Lean 4 formalization, 69,288 lines | Intensive effort in December 2026 |
 
 ## About the author
 

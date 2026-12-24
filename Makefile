@@ -19,7 +19,7 @@ help:
 
 verify-fast:
 	$(PYTHON) verification/validate_claims_registry.py
-	$(PYTHON) verification/validate_claims_v370.py
+	$(PYTHON) verification/validate_claims_v380.py
 	$(PYTHON) $(LEAN_DIR)/check_g3_800_lean.py
 	$(PYTHON) verification/verify_g5_loc_band_repaired.py --no-write
 	$(PYTHON) verification/generators/ch3_dr6/verify_dr6_iv.py
