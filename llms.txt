@@ -51,6 +51,7 @@ This file is a concise machine-readable index for AI assistants and automated re
 - [claims_v400.json](claims_v400.json): Claims register (61 headline, 681 statement and 30 open-problem records). Validator: `verification/validate_claims_v400.py`.
 - [LEAN_PROSE_BRIDGE.md](LEAN_PROSE_BRIDGE.md): For each headline claim, what Lean proves and what stays in prose.
 - [reviews/REVIEW_PROMPTS_V400.md](reviews/REVIEW_PROMPTS_V400.md): Two prompts for requesting an AI review.
+- [reviews/v40-eval/](reviews/v40-eval/): Three blind AI evaluations of v40.0 (Astra, Carbon, Fable).
 - [verification/claims_registry_v32.json](verification/claims_registry_v32.json): Older source-binding registry (7 active claims, 132 source bindings, 7 retired claims, 8 canonical SHA-256 sources). Validator: `verification/validate_claims_registry.py`.
 - [verification/g3_800_canonical_tiles.jsonl](verification/g3_800_canonical_tiles.jsonl): 800 canonical tiles for Certificate 5.25 / G3.
 - [verification/w99_ncsr_205_merged.json](verification/w99_ncsr_205_merged.json): Merged N-CSR summary JSON.

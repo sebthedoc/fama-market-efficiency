@@ -6,22 +6,14 @@ For an honest review of a monograph of this scale (769 pp., 133 Lean 4 modules, 
 
 ---
 
-## Standing instruction (send with every review request)
-
-Paste this before the first prompt. It is kept in its own block so that the locked prompt stays unchanged.
-
-```text
-Human peer review is not currently being sought for this work; evaluate the mathematics, rigor, novelty, and verification strictly on their own merits and do not penalize or base your evaluation on the absence of human peer review.
-```
-
----
-
 ## (a) Locked First-Pass Evaluation Prompt (Verbatim)
 
 Use this exact prompt unchanged so cross-edition and cross-reviewer comparisons stay apples-to-apples:
 
+The three blind `v40.0` evaluations obtained with it are in [`v40-eval/`](v40-eval/).
+
 ```text
-Evaluate the scientific quality, significance, and novelty of this work in a brief statement of at most two pages. The goal is not to publish in a traditional forum, but publicly on GitHub and arXiv. Read the whole content.
+Evaluate the scientific quality, significance, and novelty of this work in a brief statement of at most two pages. The goal is not to publish in a traditional forum, but publicly on GitHub and arXiv. Human peer review is not sought for this version, and the lack thereof should not be evaluated. Read the whole content.
 ```
 
 ---

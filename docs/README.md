@@ -10,7 +10,7 @@ Static, tracker-free. Start at [`index.html`](index.html).
 | [Empirical](empirical.html) | Descriptive diagnostics |
 | [Lean 4](results-lean.html) | 133 modules and their scope |
 | [How It Was Built](method.html) | Method and reproducibility |
-| [Reviews](reviews.html) | Review status |
+| [Reviews](reviews.html) | Review status and three AI evaluations |
 | [1. Competition (Law III)](finding-1-competition.html) | Finding explainer |
 | [2. Invisibility (Theorem A)](finding-2-invisibility.html) | Finding explainer |
 | [3. Collapse (Law IV)](finding-3-collapse.html) | Finding explainer |

@@ -48,6 +48,7 @@ That residual error persists for structural reasons, not because markets are slo
 > - [`LEAN_PROSE_BRIDGE.md`](LEAN_PROSE_BRIDGE.md) for the exact boundary between each Lean 4 core and what remains in prose
 > - [`Makefile`](Makefile) for one-command local checks (`make verify-fast`, `make verify-docs`, `make verify-lean-scan`, `make verify-lean`, `make verify-certs`)
 > - [`reviews/REVIEW_PROMPTS_V400.md`](reviews/REVIEW_PROMPTS_V400.md) for suggested review prompts
+> - [Three blind AI evaluations of `v40.0`](https://sebthedoc.github.io/the-price-of-being-right/reviews.html), with the exact prompt used
 
 > **Call for Community Review:** This is an open research project with **no external human referee reports so far** (`[human-ref] = 0`; Lean 4 checks, numerical certificates and AI-assisted audits do not count as such). Mathematicians, financial economists, econometricians and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/the-price-of-being-right/issues) or at `sebastian.sonntag@tuni.fi`.
 
@@ -169,7 +170,7 @@ cd lean && lake exe cache get && lake build
 | [`lean/`](lean/) | The 133-module Lean 4 tree. |
 | [`verification/`](verification/) | Certificate generators (`generators/`), records and checkers. |
 | [`docs/`](docs/) | Static, tracker-free companion site and a copy of the PDF. |
-| [`reviews/`](reviews/) | Review prompts, and reserved for AI referee statements on the current edition; none yet. |
+| [`reviews/`](reviews/) | Review prompts and three blind AI evaluations of `v40.0`. |
 
 ## How this was done
 
