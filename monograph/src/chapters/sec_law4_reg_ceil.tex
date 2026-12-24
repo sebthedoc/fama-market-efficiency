@@ -702,10 +702,10 @@ lie $0.00029$ and $0.00039$ above it. Because all four rows use spatial
 mesh $0.025$ on $[-6,6]$ and one Brownian path per row, spatial-mesh and
 domain-truncation bias are not bounded by the time-step extrapolation;
 these numbers alone are numerical evidence and not a proof that
-$\mathfrak F>F_c(k/3)$ at $a=\tfrac14$. The half-mesh, wider-lattice and
+$\mathfrak F>F_c(k/3)$ at $a=\tfrac14$. The half-mesh, quarter-mesh, wider-lattice, halved-step and
 fresh-path runs are reported in Numerical result~\ref{tz:num:mesh}: the
-excess at $(M,L)=(20,1.15)$ survives all three and rises to $0.0015$ at
-half the mesh.
+excess at $(M,L)=(20,1.15)$ survives all eleven runs and pools to
+$0.56006$ (s.e.\ $0.00002$), or $+0.00158$ above $F_c(k/3)=0.55848$.
 
 \subsection{Summary}\label{rc:sec:sum}
 
@@ -730,7 +730,7 @@ second derivatives and clauses (R4) to (R7); the entropy balance\\[2pt]
 $F_c(k/3)$ as a ceiling for threshold profiles &
 holds when $V\ge\bar L^2/3$ (Prop.~\ref{rc:prop:band}) &
 not reached to second order in $a$
-(Num.~\ref{rc:num:kappa}); exceeded at the benchmark by computation ($+0.0015$ at $M=20$, $L=1.15$ at half mesh, on fresh paths and wider lattices, Num.~\ref{tz:num:mesh}); no certificate and no analytic mechanism\\
+(Num.~\ref{rc:num:kappa}); exceeded at the benchmark by computation ($+0.00158$ pooled at $M=20$, $L=1.15$ across refined meshes, wider lattices, fresh paths and halved step, Num.~\ref{tz:num:mesh}); no certificate and no analytic mechanism\\
 \bottomrule
 \end{tabular}
 \end{center}

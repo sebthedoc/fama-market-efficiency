@@ -44,8 +44,8 @@ jobs:
       - name: Validate claims registry and negative controls (~0.1 s)
         run: python3 -B verification/validate_claims_registry.py
 
-      - name: Validate v38.0 claims register against source and Lean tree (~1 s)
-        run: python3 -B verification/validate_claims_v380.py
+      - name: Validate v39.0 claims register against source and Lean tree (~1 s)
+        run: python3 -B verification/validate_claims_v390.py
 
       - name: Check G3 800-tile exact-rational partition and mutations (~0.1 s)
         run: python3 -B lean/check_g3_800_lean.py
@@ -134,7 +134,7 @@ jobs:
 
           needles = ["/" + "Users" + "/", "/" + "home" + "/" + "sebastian"]
           roots = [pathlib.Path("docs"), pathlib.Path("README.md"), pathlib.Path("CITATION.cff"), pathlib.Path(".zenodo.json")]
-          for extra in ("llms.txt", "Makefile", "MANIFEST_V380_PUBLIC.json", "claims_v380.json", "LEAN_PROSE_BRIDGE.md", "reviews", "monograph/src"):
+          for extra in ("llms.txt", "Makefile", "MANIFEST_V390_PUBLIC.json", "claims_v390.json", "LEAN_PROSE_BRIDGE.md", "reviews", "monograph/src"):
               p = pathlib.Path(extra)
               if p.exists():
                   roots.append(p)
@@ -158,7 +158,7 @@ jobs:
           print("OK: zero local path leaks found in scanned public files.")
           EOF
 
-  # Comment-aware static audit across all 128 Lean 4 files.
+  # Comment-aware static audit across all 131 Lean 4 files.
   # Expected runtime: ~5 to 15 s.
   lean-scan:
     name: Lean Sorry & Axiom Scan
@@ -223,11 +223,12 @@ jobs:
           standalone = sorted((lean_root / "cited" / "standalone").glob("*.lean"))
           multifile = sorted((lean_root / "cited" / "multifile").rglob("*.lean"))
           v380 = sorted((lean_root / "v380_cores").glob("*Core.lean"))
-          all_files = core + standalone + multifile + v380
+          v390 = sorted((lean_root / "v390_cores").glob("*Core.lean"))
+          all_files = core + standalone + multifile + v380 + v390
 
-          print(f"Lean files found: {len(all_files)} (core={len(core)}, standalone={len(standalone)}, multifile={len(multifile)}, v380={len(v380)})")
-          if len(all_files) != 128:
-              print("ERROR: expected 128 Lean files (update this check if modules were intentionally added or removed).")
+          print(f"Lean files found: {len(all_files)} (core={len(core)}, standalone={len(standalone)}, multifile={len(multifile)}, v380={len(v380)}, v390={len(v390)})")
+          if len(all_files) != 131:
+              print("ERROR: expected 131 Lean files (update this check if modules were intentionally added or removed).")
               sys.exit(1)
 
           pat = re.compile(r"\b(sorry|admit|axiom|native_decide)\b")
@@ -248,7 +249,7 @@ jobs:
 
   # Full Lean 4 lake build with Mathlib cache.
   # Honest runtime note: ~5 to 15 min cold on ubuntu-latest (Mathlib olean cache download
-  # plus compiling 128 project modules); ~2 to 5 min when .lake cache hits.
+  # plus compiling 131 project modules); ~2 to 5 min when .lake cache hits.
   lean-build:
     name: Lean 4 Lake Build
     runs-on: ubuntu-latest
@@ -264,7 +265,7 @@ jobs:
           path: |
             ~/.elan
             lean/.lake/build
-          key: lean-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.lean') }}-${{ hashFiles('lean/modules/**/*.lean', 'lean/cited/**/*.lean', 'lean/v380_cores/*.lean') }}
+          key: lean-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.lean') }}-${{ hashFiles('lean/modules/**/*.lean', 'lean/cited/**/*.lean', 'lean/v380_cores/*.lean', 'lean/v390_cores/*.lean') }}
           restore-keys: |
             lean-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json', 'lean/lakefile.lean') }}-
 
@@ -275,30 +276,36 @@ jobs:
           fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Fetch prebuilt Mathlib cache and build all 4 libraries
+      - name: Fetch prebuilt Mathlib cache and build all 5 libraries
         working-directory: lean
         run: |
           elan show
           lake exe cache get
           lake build
 
-      - name: Check that all 128 modules produced an olean
+      - name: Check that all 131 modules produced an olean
         working-directory: lean
         run: |
           missing=0; total=0
-          for f in modules/*.lean cited/standalone/*.lean v380_cores/*Core.lean $(find cited/multifile -name '*.lean'); do
+          for f in modules/*.lean cited/standalone/*.lean v380_cores/*Core.lean v390_cores/*Core.lean $(find cited/multifile -name '*.lean'); do
             total=$((total+1))
-            m="${f#modules/}"; m="${m#cited/standalone/}"; m="${m#cited/multifile/}"; m="${m#v380_cores/}"
+            m="${f#modules/}"; m="${m#cited/standalone/}"; m="${m#cited/multifile/}"; m="${m#v380_cores/}"; m="${m#v390_cores/}"
             if [ ! -f ".lake/build/lib/lean/${m%.lean}.olean" ]; then echo "no olean for $f"; missing=1; fi
           done
           echo "Lean modules checked: $total"
-          test "$total" -eq 128 && test "$missing" -eq 0
+          test "$total" -eq 131 && test "$missing" -eq 0
 
       - name: Axiom audit of the three v38.0 cores
         working-directory: lean
         run: |
           lake env lean v380_cores/AxiomAudit.lean | tee axioms.ci.log
           if grep -q -E "sorryAx|ofReduceBool|trustCompiler" axioms.ci.log; then exit 1; fi
+
+      - name: Axiom audit of the three v39.0 cores
+        working-directory: lean
+        run: |
+          lake env lean v390_cores/AxiomAudit.lean | tee axioms390.ci.log
+          if grep -q -E "sorryAx|ofReduceBool|trustCompiler" axioms390.ci.log; then exit 1; fi
 
   # Optional slow interval-certificate job (manual dispatch only).
   # Honest runtime note: ~6 to 10 min total:

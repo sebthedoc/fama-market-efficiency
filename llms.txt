@@ -1,6 +1,6 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) giving quantitative lower bounds on equilibrium price error across costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), and rented execution capacity (Law IV). Currently at edition `v38.0` (711 pp., 179/179 cited keys matched to bibliography entries). Zenodo DOI `10.5281/zenodo.25565265` currently points to an earlier archived edition, not `v38.0`. No external human peer-referee reports exist to date (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) giving quantitative lower bounds on equilibrium price error across costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), and rented execution capacity (Law IV). Currently at edition `v39.0` (741 pp., 193/193 cited keys matched to bibliography entries). Zenodo DOI `10.5281/zenodo.25565265` currently points to an earlier archived snapshot, not `v39.0`. No external human peer-referee reports exist to date (`[human-ref] = 0`).
 
 This file is a concise machine-readable index for AI assistants and automated reviewers inspecting this repository. Code and Lean 4 formalizations are licensed under Apache-2.0 (`LICENSE`); the monograph, docs, and reviews are licensed under CC-BY-4.0 (`LICENSE-DOCS`).
 
@@ -9,9 +9,10 @@ This file is a concise machine-readable index for AI assistants and automated re
 ### Proved (analytic proofs and Lean 4 cores)
 - Four quantitative limit laws (Laws I to IV) and extensions (joint budget theorem, off-equilibrium order-flow stealth, delayed verification decay, disclosure crowding-out with +2/3 supremum under observed pure entry in Theorem DR6, cube-root capacity scaling, fold bifurcation at `F_c`).
 - Lean 4 kernel formalizations cover **algebraic and finite-state cores**, not entire continuous-time economic theorems. A passing Lean check certifies only the formal statement it declares.
-- 128 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 v38.0 cores), 69,288 lines, 3,906 `theorem`/`lemma` declarations targeting `leanprover/lean4:v4.36.0` and Mathlib `v4.36.0`.
-- All 128 are in the lake build, with zero `sorry`, `admit`, `axiom`, or `native_decide`. A recorded transitive audit of 9,744 compiled constants (first 125 modules) and a 63-declaration audit (three v38.0 cores) reach only `propext`, `Classical.choice`, and `Quot.sound`.
+- 131 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 v38.0 cores, 3 v39.0 cores), 70,301 lines, 3,959 `theorem`/`lemma` declarations targeting `leanprover/lean4:v4.36.0` and Mathlib `v4.36.0`.
+- All 131 are in the lake build, with zero `sorry`, `admit`, `axiom`, or `native_decide`. A recorded transitive audit of 9,744 compiled constants (first 125 modules), a 63-declaration audit (v38.0 cores) and a 50-declaration audit (v39.0 cores) reach only `propext`, `Classical.choice`, and `Quot.sound`.
 
+- **New in `v39.0` (Ledger K), analytic with floating-point checks, no Lean module:** push decoys reach `V <= C F / ln(1/F)` for every `a >= 0` (Section 10.12); no decoy or silent-state profile is an equilibrium; independent private signals at generic costs with a `K -> K+1` best-response dimension law (Section 7.14); `Q <= 0` for every lot-corner transition path and below an explicit capacity threshold for a moving fundamental; the threshold-ceiling lattice study is complete (11 of 11 runs).
 - **Correction in `v38.0` (`jbs:prop:path`, Proposition 7.33):** the `v36.0`/`v37.0` statement was false for time-varying price coefficients; a transition solution is an equilibrium if and only if the round-trip form `Q` is nonpositive.
 - **Negative result in `v38.0`:** question (O2) is decided in the negative; privately randomised decoy bursts leave no variance floor linear in the profit (prescribed profiles, not equilibria).
 - Also new in `v38.0`, all in prose: Law I verification theorem and `K(q) = L(q_min)`; independent private signals and transition existence; closed loops without delay.
@@ -28,7 +29,7 @@ This file is a concise machine-readable index for AI assistants and automated re
 - All `repro_*` scripts reuse numerical routines from the original generators (not independent implementations) and certify numerics, not analytic reductions.
 
 ### Open, Limited, or Not Distributed
-- For a mean-reverting fundamental there is no positive Law IV floor across all adapted profiles (public burst schedules); with private randomisation there is none linear in the profit. The order of the least variance, a floor for memoryless rules and the Brownian case over all privately adapted strategies are open. The `2k` floor belongs to the committed constant-capacity contract.
+- For a mean-reverting fundamental there is no positive Law IV floor across all adapted profiles (public burst schedules), and with private randomisation none linear in the profit for `a >= 0`. Whether `F / ln(1/F)` is a lower bound across all privately adapted profiles, a floor for memoryless rules and a positive-profit equilibrium of the on-demand capacity game are open. The `2k` floor belongs to the committed constant-capacity contract.
 - The joint floor is not attained by the solved batch equilibrium (error 1.017 to 2.588 times the floor on 27 grid points).
 - `[human-ref] = 0`: no external human referee report exists yet. Priority searches were targeted, not exhaustive.
 - Uniqueness in Laws III and IV holds mainly within linear or affine strategy classes (with partial extensions for one insider); observed entry is required for the one-insider result.
@@ -41,42 +42,43 @@ This file is a concise machine-readable index for AI assistants and automated re
 ## Where Files Live
 
 - [README.md](README.md): Project overview, four laws, scope, and reproducibility notes.
-- [MANIFEST_V380_PUBLIC.json](MANIFEST_V380_PUBLIC.json): Edition `v38.0` file sizes, SHA-256 digests, and counts.
+- [MANIFEST_V390_PUBLIC.json](MANIFEST_V390_PUBLIC.json): Edition `v39.0` file sizes, SHA-256 digests, and counts.
 - [CITATION.cff](CITATION.cff) and [.zenodo.json](.zenodo.json): Citation metadata and Zenodo deposit record.
-- [monograph/the-price-of-being-right-v38.0.pdf](monograph/the-price-of-being-right-v38.0.pdf): Full monograph PDF (711 pp., 4,608,163 bytes, SHA-256 `49b43c79d007116100fbd4f2b3da03d00ba078af1e37008654c979c6fd7a4b12`). Mirror: `docs/the-price-of-being-right-v38.0.pdf`.
+- [monograph/the-price-of-being-right-v39.0.pdf](monograph/the-price-of-being-right-v39.0.pdf): Full monograph PDF (741 pp., 4,796,495 bytes, SHA-256 `8dfa28f94cf4dc429cb1f3ebeed80e6c156bd071a2001acf7a59c34772185199`). Mirror: `docs/the-price-of-being-right-v39.0.pdf`.
 - [monograph/src/](monograph/src/main.tex): Full LaTeX source (`main.tex`, `chapters/`, pre-compiled bibliography). Build notes in [monograph/src/SRC_BUNDLE_README.md](monograph/src/SRC_BUNDLE_README.md). Source file numbers differ from printed chapter numbers (for example `09_lean_and_boundary.tex` is Chapter 15).
-- [claims_v380.json](claims_v380.json): Claims register (51 headline, 624 statement and 30 open-problem records). Validator: `verification/validate_claims_v380.py`.
+- [claims_v390.json](claims_v390.json): Claims register (56 headline, 650 statement and 30 open-problem records). Validator: `verification/validate_claims_v390.py`.
 - [LEAN_PROSE_BRIDGE.md](LEAN_PROSE_BRIDGE.md): For each headline claim, what Lean proves and what stays in prose.
-- [reviews/REVIEW_PROMPTS_V380.md](reviews/REVIEW_PROMPTS_V380.md): Two prompts for requesting an AI review.
+- [reviews/REVIEW_PROMPTS_V390.md](reviews/REVIEW_PROMPTS_V390.md): Two prompts for requesting an AI review.
 - [verification/claims_registry_v32.json](verification/claims_registry_v32.json): Older source-binding registry (7 active claims, 132 source bindings, 7 retired claims, 8 canonical SHA-256 sources). Validator: `verification/validate_claims_registry.py`.
 - [verification/g3_800_canonical_tiles.jsonl](verification/g3_800_canonical_tiles.jsonl): 800 canonical tiles for Certificate 5.25 / G3.
 - [verification/w99_ncsr_205_merged.json](verification/w99_ncsr_205_merged.json): Merged N-CSR summary JSON.
-- [verification/generators/](verification/generators/): Certificate generator scripts (`cert5_22/`, `cert5_23/`, `cert5_24/`, `cert5_25/`, `ch3_dr6/`, `ch3_poisson_separation/`, `ch3_ratio_bound/`, `ob_bond/`, `sec4_4_continuum/`, `sec4_4_scope_constants/`, `v360_joint_budget/`, `v360_law1_primitives/`, `v360_law3_hidden_floor/`, `v360_law4_adaptive/`, `v370_hidden_poisson/`, `v370_joint_mono_comp/`, `v370_law1_dynamic/`, `v370_law4_gauss_floor/`, `v370_law4_reg_ceil/`, `v380_clockless_bursts/`, `v380_joint_indep/`, `v380_law1_verification/`, `v380_path_roundtrip/`, `v380_tau0_mesh/`) and saved outputs (`records/` and `*.out` files). The `v360_*`, `v370_*` and `v380_*` programs also need `numpy` and `scipy`.
+- [verification/generators/](verification/generators/): Certificate generator scripts (`cert5_22/`, `cert5_23/`, `cert5_24/`, `cert5_25/`, `ch3_dr6/`, `ch3_poisson_separation/`, `ch3_ratio_bound/`, `ob_bond/`, `sec4_4_continuum/`, `sec4_4_scope_constants/`, `v360_joint_budget/`, `v360_law1_primitives/`, `v360_law3_hidden_floor/`, `v360_law4_adaptive/`, `v370_hidden_poisson/`, `v370_joint_mono_comp/`, `v370_law1_dynamic/`, `v370_law4_gauss_floor/`, `v370_law4_reg_ceil/`, `v380_clockless_bursts/`, `v380_joint_indep/`, `v380_law1_verification/`, `v380_path_roundtrip/`, `v380_tau0_mesh/`, `v390_decoy_floor_ic/`, `v390_indep_generic_rt/`) and saved outputs (`records/` and `*.out` files). The `v360_*`, `v370_*`, `v380_*` and `v390_*` programs also need `numpy` and `scipy`.
 - [verification/upstream/](verification/upstream/): Audited upstream Python modules and JSON artifacts used by `verify_g5_loc_band_repaired.py`.
 - [lean/README.md](lean/README.md): Lean 4 tree layout, toolchain (`leanprover/lean4:v4.36.0`), and verification instructions.
   - `lean/modules/`: 71 core modules (`Fama` library target).
   - `lean/cited/standalone/`: 18 Mathlib-only cited modules (`FamaCited` library target).
   - `lean/cited/multifile/Fama/`: 8 cited targets and 28 dependencies (`FamaMultifile` library target).
   - `lean/v380_cores/`: 3 Mathlib-only cores and their axiom audit (`FamaV380` library target).
+  - `lean/v390_cores/`: 3 Mathlib-only cores and their axiom audit (`FamaV390` library target).
   - `lean/check_g3_800_lean.py`: Exact-rational Python mirror of `RationalPartitionG3.lean`.
 - [docs/index.html](docs/index.html): Static, tracker-free companion website (12 HTML pages). Index in `docs/README.md`.
-- [reviews/README.md](reviews/README.md): AI referee note (no external human referee reports; obsolete earlier AI drafts removed). Review prompts in `reviews/REVIEW_PROMPTS_V380.md`.
+- [reviews/README.md](reviews/README.md): AI referee note (no external human referee reports; obsolete earlier AI drafts removed). Review prompts in `reviews/REVIEW_PROMPTS_V390.md`.
 
 ## How to Verify
 
-Python scripts require `mpmath==1.4.1` (`verification/requirements.txt`) for interval arithmetic (`validate_claims_registry.py`, `validate_claims_v380.py` and `check_g3_800_lean.py` use only the standard library). Always pass `-B` to Python to avoid writing bytecode caches.
+Python scripts require `mpmath==1.4.1` (`verification/requirements.txt`) for interval arithmetic (`validate_claims_registry.py`, `validate_claims_v390.py` and `check_g3_800_lean.py` use only the standard library). Always pass `-B` to Python to avoid writing bytecode caches.
 
 Via `Makefile`:
-- `make verify-fast` (< 5 s): Claims registry and `v38.0` claims register validation, G3 exact-rational check + mutation tests, G5 band check (`--no-write`), DR6 interval check.
+- `make verify-fast` (< 5 s): Claims registry and `v39.0` claims register validation, G3 exact-rational check + mutation tests, G5 band check (`--no-write`), DR6 interval check.
 - `make verify-docs` (< 1 s): Checks all `docs/*.html` relative links and scans public files for accidental local path leaks.
-- `make verify-lean-scan` (< 1 s): Comment-aware scan asserting zero `sorry`, `admit`, `axiom`, or `native_decide` in all 128 `.lean` files.
+- `make verify-lean-scan` (< 1 s): Comment-aware scan asserting zero `sorry`, `admit`, `axiom`, or `native_decide` in all 131 `.lean` files.
 - `make verify-lean` (~5 to 15 min cold, faster warm): Runs `verify-lean-scan`, then `cd lean && lake exe cache get && lake build`.
 - `make verify-certs` (~6 to 10 min): Runs tractable interval certificate scripts (`ob_bond`, `ch3_dr6`, `ch3_ratio_bound`, `ch3_poisson_separation`, `verify_g5_loc_band_repaired.py --no-write`). Does not regenerate all 800 tiles of Certificate 5.25.
 
 Direct commands:
 ```sh
 python3 -B verification/validate_claims_registry.py
-python3 -B verification/validate_claims_v380.py
+python3 -B verification/validate_claims_v390.py
 python3 -B lean/check_g3_800_lean.py
 python3 -B verification/verify_g5_loc_band_repaired.py --no-write
 python3 -B verification/generators/ch3_dr6/verify_dr6_iv.py

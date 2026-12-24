@@ -21,13 +21,16 @@ nobody trades. At that intensity the game has an exact stationary
 equilibrium against all order processes and all capacities, but only at
 one capacity rent for each research precision
 (Theorem~\ref{ji:thm:br}); the marginal value of precision is a single
-number, with no kink (Theorem~\ref{ji:thm:G}); and when research is
-precise the rent net of research is positive for two and three insiders
-and negative for four or more (Theorem~\ref{ji:thm:limit}). On this
-family the excess of the pricing error over the joint floor is not
-missing research. It is the pricing gap: the research part of the
-excess lies between \(-0.11\) and \(0.07\) in the computed cases,
-against the whole excess in the club economy.
+number, with no kink (Theorem~\ref{ji:thm:G}); and on this own-forecast
+closure family, when research is precise, the rent net of research is
+positive for two and three insiders and negative for four or more
+(Theorem~\ref{ji:thm:limit}). On this closure family the excess of the
+pricing error over the joint floor is almost entirely the pricing gap,
+with the research part lying between \(-0.11\) and \(0.07\) on the
+computed closure grid (Section~\ref{igr:sec} shows that neither the
+four-insider exclusion nor the nonpositive precise-research share extends
+to generic costs outside this family, though the pricing gap remains the
+larger part of the excess).
 
 The second restriction is that the transition system
 \eqref{jbs:eq:path} of the unseasoned market was solved numerically
@@ -163,7 +166,9 @@ and it is false without trading: if \(\beta=0\), \eqref{ji:eq:C} reads
 \(\tau\Gamma=0\). A rival's estimate weights past signals with a kernel
 that differs from the smoothing kernel of insider \(i\), so
 \(\E[e_j\mid y_i,Y]\) needs a further statistic, and the rival's order
-would then have to depend on it.
+would then have to depend on it (compare \citealp{huotakayama2025}, who
+note that finite-state ARMA representations for higher-order beliefs can
+fail under endogenous information aggregation).
 \end{corollary}
 
 \begin{proof}
@@ -379,7 +384,9 @@ and the net payoff per insider tends to
 \]
 This is positive for \(N=2,3\) and negative for every \(N\ge4\). Hence for
 large \(\tau\) there is no own-forecast equilibrium with four or more
-insiders who pay for their own research.
+insiders who pay for their own research (this restriction is specific to
+the own-forecast closure family; at generic costs outside it, positive
+net rents occur for \(N=4\) and \(N=5\), Section~\ref{igr:sec}).
 \end{theorem}
 \begin{proof}
 By \eqref{ji:eq:c}, \(u^2F\sim\tau\Sigma\) with \(c\to\frac1{N+1}\) and
@@ -411,8 +418,12 @@ In the limit of Theorem~\ref{ji:thm:limit} the floor problem is free of
 \(a\) and \(\Sigma\). Solved numerically it gives
 \(V/\underline V=1.2028\) with research part \(-0.108\) of the excess for
 \(N=2\), and \(V/\underline V=1.3340\) with research part \(-0.030\) for
-\(N=3\). A negative part means that pooled research is finer than at the
-floor: the whole excess is the pricing gap. At \(a=\frac14\),
+\(N=3\). At these two precise-research closure points pooled research is
+finer than at the floor, so the whole excess there is the pricing gap
+(at generic costs outside the closure family the research part can be of
+either sign, reaching \(+0.07\) to \(+0.10\), though the pricing gap
+remains the dominant component; Numerical
+result~\ref{igr:num:generic}(c)). At \(a=\frac14\),
 \(\Sigma=\sigma=1\), \(\nu=\frac12\), on the precisions
 \(\tau\in\{0.05,0.3,1.3,6,30\}\) and \(N\in\{2,3,5,10\}\), the net
 payoff is positive at \(\tau\in\{1.3,6,30\}\) for \(N=2\) (research
@@ -427,13 +438,23 @@ with \(N=5\) and \(N=10\).
 The equilibrium of Theorems~\ref{ji:thm:closure} to~\ref{ji:thm:G}
 exists on a one-parameter family of costs \((k,\chi)\) for each
 \((a,\Sigma,\sigma,\nu,N)\), not for generic costs. For other costs a
-linear equilibrium would need more states, and none is constructed here;
-the forecasting-the-forecasts structure of
-\citet{fosterviswanathan1996} is the reason. Insiders see their own
+linear equilibrium needs more states, because of the
+forecasting-the-forecasts structure of \citet{fosterviswanathan1996};
+Section~\ref{igr:sec} constructs the exact best-response hierarchy and
+solves equilibria at generic costs. Insiders see their own
 signal and the order flow, and not the past noise trades that the batch
-model of Section~\ref{mod:jbs} reveals to them. No targeted search of
-the literature on dynamic trading with heterogeneous private signals has
-been made for these statements, and no claim of priority is made.
+model of Section~\ref{mod:jbs} reveals to them. Related treatments of
+higher-order beliefs in dynamic markets include correlated-signal
+continuous-time trading \citep{backcaowillard2000}, finite-state
+collapse of higher-order forecasts in special linear rational-expectations
+models \citep{pearlmansargent2005}, frequency-domain representations of
+stationary speculative dynamics \citep{bernhardtseilertaub2010}, and
+finite-state representations for exogenous ARMA signals that can fail
+when public signals aggregate information endogenously
+\citep{huotakayama2025}. A targeted search found no prior closed-form
+characterisation of the unique trading intensity at which an
+Ornstein--Uhlenbeck market with \(N\) independent noisy signals closes in
+three states; no wider claim of priority is made.
 \end{remark}
 
 \subsection{The unseasoned transition with all costs}\label{ji:sec:trans}
@@ -594,8 +615,11 @@ sufficient and not necessary.
 The report quality \(s\) is given. Existence of a club optimum over
 \(s\) and of the free-entry number along the transition is not proved,
 and solutions need not be unique. For \(k\) away from
-\(\bar\gamma^0/2\), existence is proved and \eqref{jbs:eq:cert} is a
-test to be checked on the computed path. The programs for this section,
+\(\bar\gamma^0/2\), existence is proved here and \eqref{jbs:eq:cert} is a
+sufficient test on the computed path; Section~\ref{igr:sec} gives an
+exact tridiagonal recursion for \(\mathcal Q\le0\) and proves
+\(\mathcal Q<0\) for every solution in the lot corner
+(Theorems~\ref{igr:thm:chain}, \ref{igr:thm:gap} and~\ref{igr:thm:lot}). The programs for this section,
 with their output (285 checks), and the round-trip check of the
 lot-corner paths of Section~\ref{jbs:sec:embed} are distributed with
 this edition in the directories

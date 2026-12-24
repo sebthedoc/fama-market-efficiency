@@ -1,0 +1,94 @@
+Benchmark: sz=Sigma=1, a=0.25, k=0.1, kappa=0.44721, V0=2.0
+
+Part A. Burst calculus, push schedule, exact retraction, likelihood cost
+  [PASS] eps^2=0.001: descent integrals within the stated bounds int psi=0.693522, int beta^2/sz^2 * 2eps^2=1.000583
+  [PASS] eps^2=0.001: delta(T_b)=-E and delta(P)=0 (exact retraction), sup|delta|<=E e^(a T_b) residual=2.9e-14
+  [PASS] eps^2=0.001: Lambda_b below the bound of the proof; speed limit delta^2<=2(Sigma t+gamma)Lambda Lambda_b=5.9777, bound=6.5175, Lambda*=6.4485
+  [PASS] eps^2=0.0001: descent integrals within the stated bounds int psi=0.693185, int beta^2/sz^2 * 2eps^2=1.000058
+  [PASS] eps^2=0.0001: delta(T_b)=-E and delta(P)=0 (exact retraction), sup|delta|<=E e^(a T_b) residual=2.1e-13
+  [PASS] eps^2=0.0001: Lambda_b below the bound of the proof; speed limit delta^2<=2(Sigma t+gamma)Lambda Lambda_b=5.9796, bound=6.4554, Lambda*=6.4485
+  [PASS] eps^2=1e-05: descent integrals within the stated bounds int psi=0.693151, int beta^2/sz^2 * 2eps^2=1.000006
+  [PASS] eps^2=1e-05: delta(T_b)=-E and delta(P)=0 (exact retraction), sup|delta|<=E e^(a T_b) residual=2.0e-12
+  [PASS] eps^2=1e-05: Lambda_b below the bound of the proof; speed limit delta^2<=2(Sigma t+gamma)Lambda Lambda_b=5.9798, bound=6.4492, Lambda*=6.4485
+  [PASS] eps^2=1e-06: descent integrals within the stated bounds int psi=0.693148, int beta^2/sz^2 * 2eps^2=1.000001
+  [PASS] eps^2=1e-06: delta(T_b)=-E and delta(P)=0 (exact retraction), sup|delta|<=E e^(a T_b) residual=4.6e-11
+  [PASS] eps^2=1e-06: Lambda_b below the bound of the proof; speed limit delta^2<=2(Sigma t+gamma)Lambda Lambda_b=5.9798, bound=6.4486, Lambda*=6.4485
+  [PASS] Lambda_b -> Lambda* = E^2 e^{2aT_b}/(4 ln^2 2 Sigma T_b) as eps -> 0 (ratio within 2%) ratio at finest eps = 0.9273
+
+Part B. Exact price: bank of 16 Kalman filters against p = Yhat + w_j delta_j
+  [PASS] price, conditional means and coin posterior agree with the closed form (|diff| < 1e-9) max diff price 1.0e-13, means 1.8e-15, posterior 1.2e-13
+  [PASS] exact retraction in the discrete model delta(P)=6.4e-16
+
+Part C. Closed loop with all costs (discrete exact Bayesian model), and deviations
+  q=0.02, lambda=3.892, E=1.2, P=0.900, M=2.547, Lambda_b=1.639, gamma in [0.0021,0.0120]
+  prescribed: Pi=0.00676 +- 0.00005  V=0.01669  V/Pi=2.468  (tracking -0.00054, push -0.000003, harvest 0.00731)
+  [PASS] E e^2 equals the mixture formula gamma + w(1-w) delta^2 0.01669 vs 0.01665
+  [PASS] price unbiased mean error -3.0e-05
+  [PASS] harvest revenue equals w(1-w) eta delta 0.01305 vs 0.01298
+  [PASS] coin posterior calibrated E[c-w]=5.0e-05, E[(c-w)w]=1.3e-05
+  [PASS] prescribed profile has positive net profit in the closed loop 
+  branch payoffs per cycle: decoy G1=0.3288, honest G0=-0.000488
+  [PASS] honest branch earns less than zero, decoy branch more (no indifference) 
+  always fake against the same price rule: Pi=0.3623 (+-0.0004), ratio to prescribed 53.6, realised V=0.5240
+  [PASS] deviation 'fake in every cycle' multiplies the profit by more than 10 
+  [PASS] never faking earns a negative profit Pi=-0.000542
+  zero-impact deviation (X=5 after theta): extra profit 0.00129, theta reached in 0.013 of cycles
+  [PASS] zero-impact deviation: prices unchanged and profit gain linear in X (gain = extra, > 0) gain per unit X = 0.00026
+  coin game, market belief qhat (push cost immaterial, dtb=1e-10 | costly bursts, dtb=2e-4):
+    dtb=1e-10: 0.02:+0.3258  0.10:+0.1392  0.20:+0.0736  0.30:+0.0416  0.40:+0.0213  0.45:+0.0130  0.49:+0.0051
+  [PASS] G1-G0 > 0 for all beliefs below 1/2 when pushes are cheap, decreasing to 0 at 1/2 
+    dtb=0.0002: 0.02:+0.1110  0.10:-0.0576  0.20:-0.1046  0.30:-0.1221  0.40:-0.1302  0.45:-0.1330  0.49:-0.1367
+  [PASS] with costly pushes G1-G0 changes sign at an interior belief (indifference point) 
+  [PASS] at every belief the honest branch payoff is negative G0 in [-0.6939,-0.6935]
+
+Part E. General inequalities on the closed loop (speed limit, frozen coupling)
+    threshold 0.224: E(|e_t|-c)^+ = 0.01571 <= 0.44536
+    threshold 0.447: E(|e_t|-c)^+ = 0.00966 <= 0.29533
+    threshold 0.671: E(|e_t|-c)^+ = 0.00530 <= 0.18786
+  [PASS] speed limit E psi(e_t) <= E psi(2(e^{-aT} e_s + xi)) for three convex psi 
+  [PASS] coupling inequality at the extremal coupling X = 1{Z > z} 
+
+Part D. Limit of exact tracking (likelihood model under the decoy law)
+  (i) parameters of the corollary: E=4 kappa, T_b=T_h=T_r=c1/lambda
+       q        lambda   Pi/q      V/q     V/Pi    (V/Pi)*lambda   lower bd Pi/q  upper bd V/q
+       1e-02     4.60    0.1982   0.9725   4.9060     22.543        -0.0018      13.6344
+       1e-04     9.21    0.6090   1.2976   2.1306     19.624         0.0715       6.5949
+       1e-08    18.42    1.4131   1.5128   1.0705     19.720         0.3204       4.5939
+       1e-16    36.84    3.0054   1.6362   0.5444     20.057         0.8713       3.8341
+       1e-32    73.68    6.1946   1.7043   0.2751     20.272         1.9398       3.5027
+       1e-64   147.37   12.5773   1.7403   0.1384     20.391         4.0659       3.3479
+      1e-128   294.73   25.3448   1.7589   0.0694     20.454         8.3209       3.2731
+  [PASS] profit above the lower bound of the theorem wherever that bound is positive 
+  [PASS] variance below q E^2 e^{2aT_b} 
+  [PASS] (V/Pi)*lambda settles (last three rows within 15% of each other): V/Pi is of order 1/lambda values ['20.27', '20.39', '20.45']
+  [PASS] budget identity E^1 int (1-w) dLambda <= lambda + 2 ln 2 in every row 
+  (ii) parameters optimised within the family (rule: trade while (1-w)|delta| >= kappa(1+m))
+       q        lambda   V/Pi    (V/Pi)*lambda  (V/Pi)*sqrt(lambda)  E/kappa   T_b      T_h      M      m
+       1e-01     2.20   1.1284      2.479          1.673         2.06   0.0473   0.0364  15.52   0.03   mirror decoy (previous edition) 0.775
+       1e-02     4.60   0.6826      3.136          1.463         1.94   0.0958   0.0488  13.50   0.04   mirror decoy (previous edition) 0.375
+       1e-03     6.91   0.4026      2.781          1.058         1.71   0.0996   0.0439  16.55   0.00   mirror decoy (previous edition) 0.282
+       1e-04     9.21   0.2780      2.560          0.844         1.65   0.0805   0.0330  20.98   0.00   mirror decoy (previous edition) 0.239
+       1e-06    13.82   0.1671      2.308          0.621         1.60   0.0503   0.0202  32.13   0.00   mirror decoy (previous edition) 0.191
+       1e-08    18.42   0.1199      2.209          0.515         1.59   0.0370   0.0150  41.22   0.09   mirror decoy (previous edition) 0.166
+       1e-12    27.63   0.0735      2.030          0.386         1.56   0.0222   0.0086  66.65   0.00   mirror decoy (previous edition) 0.136
+       1e-16    36.84   0.0531      1.957          0.322         1.53   0.0154   0.0057  90.38   0.01
+       1e-32    73.68   0.0249      1.832          0.213         1.52   0.0072   0.0027 181.80   0.01
+       1e-64   147.37   0.0120      1.774          0.146         1.55   0.0037   0.0014 349.48   0.12
+  [PASS] push decoy needs less variance per unit profit than the mirror decoy for q <= 1e-6 (not for q >= 1e-4) 
+  [PASS] push decoy beats the Gaussian burst value 0.927 for q <= 1e-2 
+  [PASS] family lower bound V/Pi >= kappa^2 rbar_1/(4 sz sqrt(Sigma)(lambda+2 ln 2)) holds in all rows, even with rbar_1 = 1 smallest ratio measured/bound = 35.8
+  [PASS] log-log slope of V/Pi against lambda over the last rows is near -1 (between -1.25 and -0.8) slope = -1.071
+
+Part F. Benchmark for the continuation game (binary value, no capacity cost, formulas of Back 1992)
+     pi0     J_decoy/(E sz sqrt T)  J_honest/(E sz sqrt T)  difference   J_honest/(pi0(1-pi0))
+       5e-01           0.3989               0.398942         0.0000             1.5958
+       2e-01           0.9533               0.111638         0.8416             0.6977
+       5e-02           1.6657               0.020893         1.6449             0.4399
+       1e-02           2.3297               0.003389         2.3263             0.3423
+       1e-04           3.7190               0.000024         3.7190             0.2395
+       1e-08           5.6120               0.000000         5.6120             0.1683
+  [PASS] J_decoy - J_honest = |Phi^{-1}(pi0)| and vanishes only at pi0 = 1/2 
+  [PASS] honest profit per unit of variance exposure falls as the ghost becomes rare 
+  [PASS] int_0^inf e^{-l} ln(1+e^l) dl = 2 ln 2 1.386294
+
+40 of 40 checks pass.  (108 s)

@@ -813,8 +813,10 @@ quadratic part at \(x^*\), which is nonnegative, and
 \(v(T)=-\E\mathcal Q(x^*)/\Delta+\av{(x^*_t)^2}/(2T\Delta^2)-kT
 =-\E\mathcal Q(x^*)/\Delta\ge0\).
 
-\emph{(d).} Let \eqref{jbs:eq:cert} hold; in particular
-\(\lambda_t>0\) and \(c_1\lambda_t<2\lambda_{t+1}\). Put
+\emph{(d).} Let \eqref{jbs:eq:cert} hold; since
+\(\theta_t=1-y_t(N-1)/N>0\) on every Bayes consistent profile
+(\(y_t=b_t^2\gamma_t/(b_t^2\gamma_t+S)<1\)), one has \(\theta_t\ne0\),
+and in particular \(\lambda_t>0\) and \(c_1\lambda_t<2\lambda_{t+1}\). Put
 \(P_t=1/(2\lambda_t)\) and \(m=\theta_t\omega-\lambda_tx\), so that
 \(x=(\theta_t\omega-m)/\lambda_t\), the flow is \(xm\) and the next gap is
 \(\alpha m\). Then
@@ -897,8 +899,11 @@ Theorem~\ref{fl:thm:E}(E2). At \(\Delta=0.08,0.04,0.02,0.01\) the largest
 value of \(c_1\lambda_t/\lambda_{t+1}-(2-\theta_t^2)\) along the path is
 \(-0.0176\), \(-0.0052\), \(-0.0014\), \(-0.0004\), so the certificate
 \eqref{jbs:eq:cert} holds, with a margin that shrinks with \(\Delta\)
-because \(c_1\to1\) and \(\theta_t=1\) for one insider; the path at
-\(\Delta=0.005\) was not re-evaluated.
+because \(c_1\to1\) and \(\theta_t=1\) for one insider; Section~\ref{igr:sec}
+proves \(\mathcal Q<0\) for every lot-corner solution, including
+\(\Delta=0.005\) (Theorem~\ref{igr:thm:lot}; at \(\Delta=0.005\) the
+margin of \eqref{jbs:eq:cert} is \(-0.00010\), Numerical
+result~\ref{igr:num:rt}(a)).
 \end{numresult}
 
 With a capacity rent and several insiders the same solver gives the
@@ -1053,8 +1058,12 @@ on this grid, with \(a\), \(\Sigma\), \(\Delta\), \(\nu\) and \(f\) fixed.
 stationary error from the first batch, and the transition path is
 truncated. Existence of a solution of \eqref{jbs:eq:path} for a given
 report quality is proved in Section~\ref{ji:sec}
-(Theorem~\ref{ji:thm:exist}); uniqueness is not claimed, and existence
-with the club's choice of report and free entry is not proved.
+(Theorem~\ref{ji:thm:exist}), and \(\mathcal Q<0\) is proved for every
+solution in the lot corner and below an explicit capacity threshold for a
+moving fundamental in Section~\ref{igr:sec}
+(Theorem~\ref{igr:thm:lot}, Proposition~\ref{igr:prop:prim}); uniqueness
+is not claimed, and existence with the club's choice of report and free
+entry is not proved.
 \item Batch models with several informed traders go back to
 \citet{kyle1985}, \citet{holdensubrahmanyam1992} and
 \citet{fosterviswanathan1996}; a random deadline appears in

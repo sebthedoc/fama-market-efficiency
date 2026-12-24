@@ -124,3 +124,12 @@ lean_lib FamaV380 where
     `GapMonotonicityCore,
     `ExcessSignCore,
     `HiddenEntryRelaxationCore]
+
+/-- Three cores added in edition v39.0. Each imports only Mathlib. -/
+@[default_target]
+lean_lib FamaV390 where
+  srcDir := "v390_cores"
+  roots := #[
+    `RoundTripCertificateCore,
+    `ReversePinskerBinaryCore,
+    `CubicInsiderCapCore]

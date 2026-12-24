@@ -1,0 +1,54 @@
+import RoundTripCertificateCore
+import ReversePinskerBinaryCore
+import CubicInsiderCapCore
+
+#print axioms FamaV390.RoundTrip.gap
+#print axioms FamaV390.RoundTrip.flow
+#print axioms FamaV390.RoundTrip.storage
+#print axioms FamaV390.RoundTrip.Q
+#print axioms FamaV390.RoundTrip.gap_zero
+#print axioms FamaV390.RoundTrip.gap_succ
+#print axioms FamaV390.RoundTrip.dissipation_identity
+#print axioms FamaV390.RoundTrip.flow_le_storage_drop
+#print axioms FamaV390.RoundTrip.storage_nonneg
+#print axioms FamaV390.RoundTrip.partial_le_neg_storage
+#print axioms FamaV390.RoundTrip.partial_nonpos
+#print axioms FamaV390.RoundTrip.Q_nonpos
+#print axioms FamaV390.RoundTrip.Q_neg
+#print axioms FamaV390.RoundTrip.summable_flow
+#print axioms FamaV390.RoundTrip.roundTrip_certificate
+#print axioms FamaV390.RoundTrip.certificate_of_constant
+#print axioms FamaV390.RoundTrip.twoDate
+#print axioms FamaV390.RoundTrip.Q_twoDate
+#print axioms FamaV390.RoundTrip.necessary_condition
+#print axioms FamaV390.ReversePinsker.kl
+#print axioms FamaV390.ReversePinsker.chi2
+#print axioms FamaV390.ReversePinsker.L
+#print axioms FamaV390.ReversePinsker.kl_swap
+#print axioms FamaV390.ReversePinsker.chi2_swap
+#print axioms FamaV390.ReversePinsker.kl_le_L_min_mul_chi2
+#print axioms FamaV390.ReversePinsker.kl_eq_at_exclusion
+#print axioms FamaV390.ReversePinsker.chi2_exclusion_pos
+#print axioms FamaV390.ReversePinsker.L_min_le_of_bound
+#print axioms FamaV390.ReversePinsker.I_eq_kl
+#print axioms FamaV390.ReversePinsker.I_lt_neg_log
+#print axioms FamaV390.ReversePinsker.I_half
+#print axioms FamaV390.ReversePinsker.one_sub_exp_le
+#print axioms FamaV390.ReversePinsker.binary_report_bound
+#print axioms FamaV390.ReversePinsker.binary_report_eq_iff
+#print axioms FamaV390.CubicCap.cubic
+#print axioms FamaV390.CubicCap.cubic_two
+#print axioms FamaV390.CubicCap.cubic_three
+#print axioms FamaV390.CubicCap.cubic_four
+#print axioms FamaV390.CubicCap.cubic_neg
+#print axioms FamaV390.CubicCap.cubic_pos_iff
+#print axioms FamaV390.CubicCap.cubic_succ_lt
+#print axioms FamaV390.CubicCap.xiLim
+#print axioms FamaV390.CubicCap.billLim
+#print axioms FamaV390.CubicCap.netLim
+#print axioms FamaV390.CubicCap.revenue_after_execution
+#print axioms FamaV390.CubicCap.netLim_eq
+#print axioms FamaV390.CubicCap.netLim_eq_cubic
+#print axioms FamaV390.CubicCap.den_pos
+#print axioms FamaV390.CubicCap.scaled_net_neg
+#print axioms FamaV390.CubicCap.scaled_net_pos

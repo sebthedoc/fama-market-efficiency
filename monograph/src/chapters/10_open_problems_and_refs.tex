@@ -500,7 +500,8 @@ rules of linear growth, are open (Remark~\ref{tz:rem:open}).
 \(F_c(k/3)\) is a ceiling for threshold profiles to
 second order in \(a\) (Numerical result~\ref{rc:num:kappa}), and the
 computations at \(a=\tfrac14\) put the threshold surplus above it in
-all nine runs of a mesh and seed study (Numerical
+all eleven runs of a mesh, domain, seed and time-step study, pooling to
+\(0.56006\) (s.e.\ \(0.00002\)) against \(0.55848\) (Numerical
 result~\ref{tz:num:mesh}). Open: an interval certificate or a proof for
 that excess, the value of \(a\) at which the sign changes, and a
 mechanism for it. Under privately
@@ -513,16 +514,22 @@ profit \(F\) is \(C_WF^2/\ln(1/F)\) to leading order
 deterministic-shape classes (Theorems~\ref{gf:thm:zero}
 and~\ref{gf:thm:rigid}). The public schedule is not needed for this
 rate (Theorem~\ref{cl:thm:clockless}), and with private randomisation
-no bound \(V\ge c_{\mathrm{lo}}F\) holds: a decoy profile attains
-\(V\le CF/\sqrt{\ln(1/F)}\) (Corollary~\ref{cl:cor:o2}), which settles
-in the negative a question that the preceding edition listed as open.
-Open: the order of the least variance for privately adapted profiles
-with a Gaussian fundamental, for which no lower bound of any positive
-order is proved; a positive floor for memoryless rules
-\(x_t=\varphi(e_t)\); the case \(a=0\); whether a decoy harvest
-survives in an equilibrium of the capacity game
-(Section~\ref{cl:sec:open}); and a matching construction for a
-symmetric chain with more than two states
+no bound \(V\ge c_{\mathrm{lo}}F\) holds for any \(a\ge0\): mirror and
+push decoy profiles attain \(V\le CF/\sqrt{\ln(1/F)}\)
+(Corollary~\ref{cl:cor:o2}) and \(V\le CF/\ln(1/F)\) for all \(a\ge0\)
+(Corollary~\ref{df:cor:log}, matching the lower bound of
+Proposition~\ref{df:prop:family} for deterministic push schedules), while
+no decoy or burst profile with silent mispriced states is an equilibrium
+of the capacity game and every rational-coin equilibrium of the push
+decoy has negative profit (Corollary~\ref{df:cor:silent},
+Theorem~\ref{df:thm:coin}).
+Open: the lower bound \(V\ge cF/\ln(1/F)\) (or \(cF/\ln^m(1/F)\)) for all
+privately adapted profiles with a Gaussian fundamental
+(Remark~\ref{df:rem:missing}, Section~\ref{df:sec:open}); whether the
+capacity game on demand has any equilibrium with positive profit for a
+Gaussian fundamental; a positive floor for memoryless rules
+\(x_t=\varphi(e_t)\) (Section~\ref{cl:sec:open}); and a matching
+construction for a symmetric chain with more than two states
 (Theorem~\ref{ca:thm:Nstate}).
 Open as well: equilibria outside the stationary linear class,
 \(\mathcal F_0\)-measurable schedules with uncountably many values, the
@@ -563,15 +570,24 @@ batches): analytical uniqueness of the club's report choice and entry
 count, analytical existence of own-desk
 equilibria, and equilibria outside the symmetric linear Markov class.
 For the unseasoned transition system that contains the deadline lot,
-existence at a given report quality is Theorem~\ref{ji:thm:exist}, and
-a solution is an equilibrium if and only if the round-trip form of
-Proposition~\ref{jbs:prop:path} is nonpositive; open are uniqueness, a
-club optimum and free entry along the transition, and a proof of the
-round-trip condition away from the largest admissible capacity rent
-(Corollary~\ref{ji:cor:all} covers rents near it). For independent
-private signals Section~\ref{ji:sec} gives an equilibrium on a
-one-parameter family of costs; an equilibrium at generic costs, which
-needs more than three states, is open.
+existence at a given report quality is Theorem~\ref{ji:thm:exist},
+a solution is an equilibrium if and only if the tridiagonal round-trip
+recursion of Theorem~\ref{igr:thm:chain} stays positive, and every
+solution in the lot corner (\(\Sigma=s=0\)) satisfies the gap certificate
+and is an equilibrium at every capacity rent
+(Theorems~\ref{igr:thm:gap} and~\ref{igr:thm:lot}), while for a moving
+fundamental the certificate is proved near the largest admissible rent
+(Corollary~\ref{ji:cor:all}) and below an explicit capacity threshold
+(Proposition~\ref{igr:prop:prim}); open are uniqueness, a club optimum
+and free entry along the transition, and a proof of the gap certificate
+for all capacities when \(\iota>0\). For independent private signals
+Section~\ref{ji:sec} gives a closed-form three-state equilibrium on a
+one-parameter family of costs and Section~\ref{igr:sec} constructs the
+exact best-response hierarchy (which adds one private state per step and
+converges geometrically to machine precision in all 34 tested economies);
+analytical convergence of the hierarchy, whether the generic equilibrium
+statistic is infinite-dimensional, global optimality of precision beyond
+a finite grid, and uniqueness are open (Remark~\ref{igr:rem:scope}).
 \item \emph{The value hypothesis of Law~I.}
 Sections~\ref{lp:sec} and~\ref{ld:sec} settle the one-period hypothesis
 in the quadratic and Gaussian-exponential classes and to first order for

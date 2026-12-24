@@ -449,6 +449,15 @@ with \(K(q)=L(q_{\min})\) for every number of states.
 Theorem~\ref{ld:thm:log}(i) and Theorem~\ref{lv:thm:K}.
 \end{proof}
 
+Put \(x_0=m/(1-m)\). Then \(\log(1+x_0)=L(m)\,x_0\), and because
+\(x\mapsto\log(1+x)/x\) is strictly decreasing on \((0,\infty)\), for
+every \(P\) with \(\chi^2(P\Vert q)\ge x_0\) the classical Jensen bound
+\(\KL(P\Vert q)\le\log(1+\chi^2(P\Vert q))\)
+\citep[Lemma~15]{makurzheng2020} implies
+\(\KL(P\Vert q)\le L(m)\,\chi^2(P\Vert q)\) in one line. The nontrivial
+content of Theorem~\ref{lv:thm:K} is therefore the regime
+\(\chi^2(P\Vert q)<x_0\).
+
 \subsection{The symmetric binary report}\label{lv:sec:bin}
 
 \begin{proposition}\label{lv:prop:bin}
@@ -516,8 +525,16 @@ mean one at each entry; under full and partial information without
 entries it is in \citet{kimomberg1996}, \citet{hondakamimura2011} and
 \citet{colanerietal2021}, and no novelty is claimed for it beyond the
 treatment of entries and the reduction of
-Lemma~\ref{lv:lem:pos}. For the inequality
-\(\KL\le L(q_{\min})\chi^2\) on a finite space no targeted literature
-search has been made; comparisons of the two divergences are classical,
-and the statement may be known.
+Lemma~\ref{lv:lem:pos}. For the inequality \(\KL\le L(q_{\min})\chi^2\) on a finite state space,
+a targeted literature search found the classical bound
+\(\KL\le\log(1+\chi^2)\le\chi^2\) and \(f\)-divergence comparisons with
+constant \(1\) \citep[Lemmas~15 and~18]{makurzheng2020}, minimal-mass
+reverse Pinsker inequalities expressed through total variation or
+likelihood-ratio bounds \citep[Theorem~28]{sasonverdu2016}
+\citep{binette2019}, sharp relative-entropy bounds under ordered
+\(\chi^2\) constraints \citep{sason2026}, and the distinct two-point
+logarithmic Sobolev constant \((1-2p)/\log((1-p)/p)\) for entropy against
+a Dirichlet form \citep{diaconissaloffcoste1996}; the sharp constant
+\(L(q_{\min})=-(1-q_{\min})\log(1-q_{\min})/q_{\min}\) for
+\(\KL\le L(q_{\min})\chi^2\) was not found in that search.
 \par\endgroup

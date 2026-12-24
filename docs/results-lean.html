@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lean 4 Formal Cores | The Price of Being Right</title>
-  <meta name="description" content="The 128-module Lean 4 tree: counts, axiom audit, scope and file listing.">
+  <meta name="description" content="The 131-module Lean 4 tree: counts, axiom audit, scope and file listing.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,11 +27,11 @@
   <main>
 <p class="kicker">Formal verification</p>
 <h1>Lean 4 Formal Cores</h1>
-<p class="lead">128 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 cores added in v38.0), 69,288 lines and 3,906 theorem and lemma declarations, with no <code>sorry</code>, <code>admit</code>, <code>native_decide</code> or declared axiom. One lake build compiles all of them. A recorded transitive audit of the 9,744 constants compiled from the first 125 modules, and a 63-declaration audit of the three new cores, reach only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The monograph PDF, typeset before the three cores joined the build, describes them as compiled one by one.</p>
+<p class="lead">131 Lean 4 modules (71 core, 18 cited standalone, 36 multi-file, 3 cores added in v38.0 and 3 in v39.0), 70,301 lines and 3,959 theorem and lemma declarations, with no <code>sorry</code>, <code>admit</code>, <code>native_decide</code> or declared axiom. One lake build compiles all of them. A recorded transitive audit of the 9,744 constants compiled from the first 125 modules, a 63-declaration audit of the v38.0 cores and a 50-declaration audit of the v39.0 cores reach only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The monograph PDF, typeset before the v39.0 cores joined the build, describes them as compiled separately.</p>
 <div class="stat-row">
-<div class="stat"><div class="stat-value">128</div><div class="stat-label">Modules: 71 core + 18 standalone + 36 multi-file + 3 new</div></div>
-<div class="stat"><div class="stat-value">69,288</div><div class="stat-label">Lines</div></div>
-<div class="stat"><div class="stat-value">3,906</div><div class="stat-label">Theorem and lemma declarations (3,024 and 882)</div></div>
+<div class="stat"><div class="stat-value">131</div><div class="stat-label">Modules: 71 core + 18 standalone + 36 multi-file + 6 in v38.0 and v39.0</div></div>
+<div class="stat"><div class="stat-value">70,301</div><div class="stat-label">Lines</div></div>
+<div class="stat"><div class="stat-value">3,959</div><div class="stat-label">Theorem and lemma declarations (3,077 and 882)</div></div>
 <div class="stat"><div class="stat-value">9,744</div><div class="stat-label">Compiled constants audited (first 125 modules)</div></div>
 </div>
 <div class="notice">A Lean check certifies the algebraic or finite-state core it names, under the hypotheses of the formal statement. It does not certify a continuous-time theorem as a whole, and a formal statement can be weaker than the result it accompanies. Chapter 15 records each such case.</div>
@@ -44,7 +44,8 @@
 <tr><td>FamaCited (single file)</td><td class="num">18</td><td class="num">10,651</td><td class="num">537</td></tr>
 <tr><td>FamaMultifile</td><td class="num">36</td><td class="num">14,220</td><td class="num">813</td></tr>
 <tr><td>FamaV380 (v38.0 cores)</td><td class="num">3</td><td class="num">735</td><td class="num">46</td></tr>
-<tr><td>Built</td><td class="num">128</td><td class="num">69,288</td><td class="num">3,906</td></tr>
+<tr><td>FamaV390 (v39.0 cores)</td><td class="num">3</td><td class="num">1,013</td><td class="num">53</td></tr>
+<tr><td>Built</td><td class="num">131</td><td class="num">70,301</td><td class="num">3,959</td></tr>
 </tbody>
 </table></div>
 <pre class="mono-block">cd lean
@@ -234,11 +235,20 @@ lake build</pre>
 <tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v380_cores/HiddenEntryRelaxationCore.lean"><code>HiddenEntryRelaxationCore.lean</code></a></td><td class="num">186</td><td class="num">11</td></tr>
 </tbody>
 </table></div></details>
+<details class="claim-card"><summary><strong>v39.0 cores</strong>: 3 modules, 1,013 lines, 53 declarations</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>File</th><th>Lines</th><th>Theorem and lemma</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v390_cores/CubicInsiderCapCore.lean"><code>CubicInsiderCapCore.lean</code></a></td><td class="num">104</td><td class="num">12</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v390_cores/ReversePinskerBinaryCore.lean"><code>ReversePinskerBinaryCore.lean</code></a></td><td class="num">581</td><td class="num">27</td></tr>
+<tr><td><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/lean/v390_cores/RoundTripCertificateCore.lean"><code>RoundTripCertificateCore.lean</code></a></td><td class="num">328</td><td class="num">14</td></tr>
+</tbody>
+</table></div></details>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>Sebastian Sonntag, Tampere University. Edition v38.0.</span>
+      <span>Sebastian Sonntag, Tampere University. Edition v39.0.</span>
       <span><a href="https://github.com/sebthedoc/the-price-of-being-right">GitHub</a> &middot; <a href="https://doi.org/10.5281/zenodo.25565265">DOI 10.5281/zenodo.25565265</a></span>
     </div>
   </footer>

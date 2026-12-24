@@ -172,9 +172,12 @@ Theorem~\ref{cl:thm:ray} also holds for $\gamma_0=V_0$, the stationary
 prior, with $G(V_0)$ in place of $G(\gamma_0)$; $G$ is finite and
 nondecreasing on $[0,V_0]$. Fix a path and let
 $s_0=\inf\{t:\gamma_t<V_0\}$. On $[0,s_0)$ the variance is constant and
-$A(V_0)=0$, so $y=0$ and $\beta=0$ almost everywhere, and $f=0$ there.
-For $s>s_0$, $V_0-\gamma_t\ge(V_0-\gamma_s)e^{-2a(t-s)}>0$ for $t\ge s$,
-so the pathwise inequality of the proof applies on $[s,H]$ and gives
+$A(V_0)=0$, so $y=0$ and $\beta=0$ almost everywhere, and
+$f=-\vk|\alpha|\le0$ there. If $s_0\ge H$, then
+$\int_0^Hf\,dt\le0\le\ell_G\int_0^H\gamma\,dt+G(V_0)$. If $s_0<H$, then
+$\int_0^Hf\,dt\le\int_{s_0}^Hf\,dt$, and for $s\in(s_0,H)$ one has
+$V_0-\gamma_t\ge(V_0-\gamma_s)e^{-2a(t-s)}>0$ for $t\ge s$, so the
+pathwise inequality of the proof applies on $[s,H]$ and gives
 $\int_s^Hf\,dt\le\ell_G\int_s^H\gamma\,dt+G(\gamma_s)
 \le\ell_G\int_0^H\gamma\,dt+G(V_0)$. Let $s\downarrow s_0$ and take
 expectations.
@@ -627,7 +630,13 @@ earlier cycles decay at the rate $a$; the case $a=0$ is not covered. The
 lower bound $2kF/(\sz\sqrt{\Sigma-4ak})$ of Section~\ref{ca:sec:ou} does
 not apply, because the profile has no public harvest regime:
 throughout the harvest window the market assigns probability at most one
-half to the state in which the trader is harvesting.
+half to the state in which the trader is harvesting. Randomisation or
+wrong-way trading by an informed trader is known from disclosure,
+manipulation and back-running models
+\citep{huddarthugheslevine2001,chakrabortyyilmaz2004jet,chakrabortyyilmaz2004jfm,backbaruch2004,yangzhu2020},
+with an analogue in covert communication \citep{bashgoeckeltowsley2013};
+a targeted search found no prior construction that uses private
+randomisation to remove the linear floor on pricing error.
 \end{remark}
 
 \begin{remark}[a pointwise form of the constant]\label{cl:rem:pointwise}
@@ -683,30 +692,33 @@ other strategies.
 \end{remark}
 
 \begin{remark}[clockless decoys]\label{cl:rem:clockdecoy}
-The proof of Lemma~\ref{cl:lem:product} uses only that $\beta$, $\eta$
-and the cycle boundaries are functionals of the order flow. The public
-calendar of the decoy profile can therefore be replaced by
-order-flow-triggered switches in the manner of
-Theorem~\ref{cl:thm:clockless}. The estimates of
-Theorem~\ref{cl:thm:decoy} are written for the deterministic calendar
-only, and they are not proved here for cycles of random length.
+Items (i) to (v) of Lemma~\ref{cl:lem:product} use only that $\beta$,
+$\eta$ and the cycle boundaries are functionals of the order flow. The
+independence of $(Y,\hat Y)$ from the coins, its last statement, uses a
+deterministic tracking schedule and fails in general for switches
+triggered by the order flow, because the order flow depends on the coins.
+The estimates of Theorem~\ref{cl:thm:decoy} use that independence, and
+they are not proved here for order-flow-triggered cycles.
 
 One part of this needs no new estimate. The calendar enters the decoy
 rule only through the position of $t$ inside its cycle. After the first
 descent the tracking variance $\gamma$ is a periodic function of time
 that solves an autonomous equation with two switching levels, so when
-$P$ is an integer multiple of its period (which holds along a sequence
-$\varepsilon\to0$, the period being continuous in $\varepsilon$ and
-tending to zero) the position inside the cycle is a function of
+$\eta_D$ and $h_0$ are chosen as continuous functions of $\varepsilon$
+(with $\eta_D\to\infty$ and $h_0\to0$ as $\varepsilon\to0$) and $P$ is
+an integer multiple of the resulting tracking period (which holds along a
+sequence $\varepsilon\to0$, the period being continuous in $\varepsilon$
+and tending to zero), the position inside the cycle is a function of
 $\gamma$, of the flag that says whether a burst is on, and of a counter
 of completed bursts modulo their number per cycle. In that form the
-decoy rule is a time-homogeneous feedback on a finite public state
-together with the current coin, and Theorem~\ref{cl:thm:decoy} and
-Corollary~\ref{cl:cor:o2} hold for it unchanged. This removes the
-reference to calendar time but not the periodicity: the burst counter is
-a public pendulum, the cycle length is deterministic, and no stationary
-version exists without a random phase, in contrast with
-Remark~\ref{cl:rem:phase}.
+decoy rule is a time-homogeneous feedback on a finite-dimensional public
+state (carrying also $\hat Y_t$, $\hat Y_{jP}$, $\ell_j(t)$ and the
+stopping flag) together with the current coin, and
+Theorem~\ref{cl:thm:decoy} and Corollary~\ref{cl:cor:o2} hold for it
+unchanged. This removes the reference to calendar time but not the
+periodicity: the burst counter is a public pendulum, the cycle length is
+deterministic, and no stationary version exists without a random phase,
+in contrast with Remark~\ref{cl:rem:phase}.
 \end{remark}
 
 \subsection{Numerical statements}\label{cl:sec:num}
@@ -791,6 +803,12 @@ error; they are discrete analogues of the continuous-time statements and
 do not bound the discretisation error of the latter.
 
 \subsection{What is open now}\label{cl:sec:open}
+
+The four questions below are stated as they stood at the end of this
+section. Section~\ref{df:sec} sharpens (P1) to $O(F/\ln(1/F))$ with a
+matching lower bound for deterministic push schedules, and settles (P3)
+and (P4) in the negative ($a=0$ admits $O(F/\ln(1/F))$ as well, and no
+decoy profile is an equilibrium).
 
 \begin{enumerate}[label=(P\arabic*)]
 \item \emph{The order of the least variance.} For privately adapted

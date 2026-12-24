@@ -1,6 +1,6 @@
 {
- "schema_version": "3.80",
- "edition": "v38.0",
+ "schema_version": "3.90",
+ "edition": "v39.0",
  "title": "The Price of Being Right: claims register",
  "sources": {
   "ledger": "chapters/00_front_and_intro.tex",
@@ -2426,26 +2426,37 @@
     "jbs:eq:Q",
     "jbs:eq:cert"
    ],
-   "statement": "The two preceding editions stated that every bounded solution of the transition system with the capacity condition is an equilibrium and that concavity did not use stationarity; both statements are false when price coefficients lambda_t vary. Correct statement: such a solution is an equilibrium against all orders and capacities if and only if the round-trip form Q is nonpositive; the certificate c1 lambda_t / lambda_{t+1} <= 2 - theta_t^2 for all t is sufficient, c1 theta_{t+1}^2 lambda_t <= 4 lambda_{t+1} is necessary, and stationary coefficients satisfy the certificate.",
+   "statement": "Earlier editions stated that every bounded solution of the transition system with the capacity condition is an equilibrium and that concavity did not use stationarity; both statements are false when price coefficients lambda_t vary. Correct statement: such a solution is an equilibrium against all orders and capacities if and only if the round-trip form Q is nonpositive; the certificate c1 lambda_t / lambda_{t+1} <= 2 - theta_t^2 for all t is sufficient (strictness uses theta_t != 0), c1 theta_{t+1}^2 lambda_t <= 4 lambda_{t+1} is necessary, and stationary coefficients satisfy the certificate.",
    "key_hypotheses": [
     "q < 1",
     "Bounded sequence A_t >= 0 solving the transition recursion",
     "Round-trip quadratic form Q(x) over square-summable sequences"
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Ledger J: analytic; certificate on the published paths in floating point.",
-   "lean_modules": [],
-   "lean_proves": "",
-   "prose_gap": "No Lean module.",
+   "evidence_class": "lean-core",
+   "evidence_note": "Ledger J: analytic; part (d) core in standalone Lean (FAMA-H056); certificate on published paths in floating point.",
+   "lean_modules": [
+    {
+     "path": "lean/v390_cores/RoundTripCertificateCore.lean",
+     "declarations": [
+      "roundTrip_certificate",
+      "partial_nonpos",
+      "Q_nonpos",
+      "Q_neg",
+      "necessary_condition",
+      "certificate_of_constant"
+     ]
+    }
+   ],
+   "lean_proves": "Exact two-square dissipation identity, partial-sum nonpositivity, series summability, Q <= 0, strictness Q < 0 for theta_t != 0, constant-coefficient sufficiency and two-date necessary condition.",
+   "prose_gap": "Parts (o) and (n) of jbs:prop:path and the transition system itself remain prose.",
    "depends_on": [
     "FAMA-H040"
    ],
    "not_claimed": [
-    "The path at Delta = 0.005 was not re-evaluated",
     "No statement of another section depended on the false clause"
    ],
    "open": [
-    "Proof of Q <= 0 away from the largest capacity rent"
+    "Proof of Q <= 0 for a moving fundamental across all capacities (lot corner proved in FAMA-H054)"
    ],
    "record_type": "headline",
    "curation": "curated-from-ledger",
@@ -2474,7 +2485,7 @@
     "cl:thm:decoy",
     "cl:cor:o2"
    ],
-   "statement": "Question (O2) of gf:sec:open does not hold: a privately randomised decoy profile has profit at least F and variance V <= C F / sqrt(ln(1/F)) for small F, so liminf F^{-1} inf{V : Pi >= F} = 0 and the constant of (O1) is zero. Without private randomisation V <= F / l_G + C F^2 is attained by a clockless rule whose phase is read from order flow, and 1 / l_G is exact for linear profiles with order-flow-adapted gains.",
+   "statement": "Question (O2) of gf:sec:open does not hold: a privately randomised mirror-decoy profile has profit at least F and variance V <= C F / sqrt(ln(1/F)) for small F (sharpened to C F / ln(1/F) for a >= 0 in FAMA-H052), so liminf F^{-1} inf{V : Pi >= F} = 0 and the constant of (O1) is zero. Without private randomisation V <= F / l_G + C F^2 is attained by a clockless rule whose phase is read from order flow, and 1 / l_G is exact for linear profiles with order-flow-adapted gains.",
    "key_hypotheses": [
     "Stationary Gaussian fundamental with a > 0",
     "Capacity on demand and exact Bayesian pricing",
@@ -2489,14 +2500,12 @@
     "FAMA-H043"
    ],
    "not_claimed": [
-    "Prescribed profiles under exact pricing, not equilibria of the capacity game",
-    "Three post-audit remarks are heuristic and used in no theorem"
+    "Prescribed profiles under exact pricing, not equilibria of the capacity game (proved non-equilibrium in FAMA-H052)",
+    "Remarks cl:rem:v0 and cl:rem:clockdecoy audited and corrected in v39.0"
    ],
    "open": [
-    "Lower bound of any positive order for privately adapted profiles",
-    "Whether V = O(F^{1+s}) is attainable with a Gaussian fundamental",
-    "Floor for memoryless rules",
-    "The case a = 0"
+    "Lower bound V >= c F / ln^m(1/F) across all privately adapted profiles",
+    "Positive floor for memoryless rules"
    ],
    "record_type": "headline",
    "curation": "curated-from-ledger",
@@ -2536,17 +2545,27 @@
     "lv:cor:K",
     "lv:prop:bin"
    ],
-   "statement": "In the Kim-Omberg economy with horizon T < theta*, the candidate value dominates every strategy on every access schedule with equality at the candidate policy, removing the verification assumption from ld:thm:add. For every finite state space KL(P||q) <= L(q_min) chi^2(P||q), so K(q) = L(q_min) with equality cases. Proves the binary inequality of lp:ex:binary.",
+   "statement": "In the Kim-Omberg economy with horizon T < theta*, the candidate value dominates every strategy on every access schedule with equality at the candidate policy, removing the verification assumption from ld:thm:add. For every finite state space KL(P||q) <= L(q_min) chi^2(P||q), so K(q) = L(q_min) with equality cases (nontrivial for chi^2 < q_min/(1-q_min)). Proves the binary inequality of lp:ex:binary.",
    "key_hypotheses": [
     "T < theta*",
     "1 - u_0 C(T) > 0 for the value before any observation",
     "Finite state space for K(q) = L(q_min)"
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Ledger J: analytic.",
-   "lean_modules": [],
-   "lean_proves": "",
-   "prose_gap": "No Lean module.",
+   "evidence_class": "lean-core",
+   "evidence_note": "Ledger J: analytic; two-state reverse Pinsker and symmetric binary cores in standalone Lean (FAMA-H056).",
+   "lean_modules": [
+    {
+     "path": "lean/v390_cores/ReversePinskerBinaryCore.lean",
+     "declarations": [
+      "kl_le_L_min_mul_chi2",
+      "L_min_le_of_bound",
+      "binary_report_bound",
+      "binary_report_eq_iff"
+     ]
+    }
+   ],
+   "lean_proves": "Two-state KL <= L(q_min) chi^2 with sharpness of L(q_min), and symmetric binary report bound tau(1 - exp(-I(d))) <= 2 tau d^2 with equality iff d = 1/2.",
+   "prose_gap": "Verification theorem lv:thm:ver and the n >= 3 simplex proof of lv:thm:K are prose.",
    "depends_on": [
     "FAMA-H041",
     "FAMA-H037"
@@ -2601,27 +2620,38 @@
     "ji:cor:all",
     "ji:num:cert"
    ],
-   "statement": "For N insiders with independent private signals in continuous time, a unique own-forecast-error profile has closed-form Bayesian filtering and pricing; it is an equilibrium iff k = 2 xi^2 Omega and unobserved research requires chi = G, lying above the joint floor. For the batch transition system a solution exists with the capacity condition iff gamma0bar > 2k, and near k = gamma0bar / 2 every solution is an equilibrium with positive rent.",
+   "statement": "For N insiders with independent private signals in continuous time, a unique own-forecast-error profile has closed-form Bayesian filtering and pricing; it is an equilibrium iff k = 2 xi^2 Omega and unobserved research requires chi = G, lying above the joint floor; on this closure family precise-research net rent has the sign of -6N^3 + 22N^2 - N + 1, positive for N <= 3 only. For the batch transition system a solution exists with the capacity condition iff gamma0bar > 2k, and near k = gamma0bar / 2 every solution is an equilibrium with positive rent.",
    "key_hypotheses": [
     "N insiders with independent signals of precision tau",
     "Batch transition system with given report quality"
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Ledger J: analytic; shares and certificate margins in floating point.",
-   "lean_modules": [],
-   "lean_proves": "",
-   "prose_gap": "No Lean module.",
+   "evidence_class": "lean-core",
+   "evidence_note": "Ledger J: analytic; precise-research cubic core in standalone Lean (FAMA-H056); shares and certificate margins in floating point.",
+   "lean_modules": [
+    {
+     "path": "lean/v390_cores/CubicInsiderCapCore.lean",
+     "declarations": [
+      "cubic_pos_iff",
+      "cubic_neg",
+      "cubic_succ_lt",
+      "netLim_eq",
+      "scaled_net_neg"
+     ]
+    }
+   ],
+   "lean_proves": "Exact rational combination of the limiting net payoff and proof that the cubic numerator -6N^3 + 22N^2 - N + 1 is positive among N >= 2 iff N in {2, 3}.",
+   "prose_gap": "Three-state closure, HJB verification, asymptotic limit inputs as tau -> infinity, and Browder transition existence are prose.",
    "depends_on": [
     "FAMA-H040",
     "FAMA-H042"
    ],
    "not_claimed": [
-    "Independent-signal equilibrium lives on a one-parameter family of costs, not generic costs",
+    "Closed-form equilibrium, N <= 3 precise-research cutoff and nonpositive precise-research share hold on the one-parameter closure family only, not at generic costs (FAMA-H053)",
     "Club optimum, free entry and uniqueness along the transition are not proved"
    ],
    "open": [
-    "Generic-cost independent-signal equilibria",
-    "Q <= 0 certificate proved away from gamma0bar / 2"
+    "Analytical convergence of the generic-cost hierarchy (FAMA-H053)",
+    "Q <= 0 proved for all capacities with a moving fundamental (FAMA-H054)"
    ],
    "record_type": "headline",
    "curation": "curated-from-ledger",
@@ -2670,13 +2700,13 @@
     "tz:prop:relaxed",
     "tz:num:mesh"
    ],
-   "statement": "For rules eta(e) = sigma_z (beta e + g(e)) with g bounded Lipschitz, the price map has at most one fixed point and delayed prices converge to it. Closed loops without delay exist, are unique in law, are limits of delayed loops, and inherit the Fisher bound and variance floor. Nine benchmark runs at a = 1/4, k = 1/10 give extrapolated surplus 0.55886 to 0.56008 against F_c(k/3) = 0.55848.",
+   "statement": "For rules eta(e) = sigma_z (beta e + g(e)) with g bounded Lipschitz, the price map has at most one fixed point and delayed prices converge to it. Closed loops without delay exist, are unique in law, are limits of delayed loops, and inherit the Fisher bound and variance floor. Eleven benchmark runs at a = 1/4, k = 1/10 give extrapolated surplus 0.55886 to 0.56008, pooling at (20, 1.15) to 0.56006 (s.e. 0.00002), +0.00158 above F_c(k/3) = 0.55848.",
    "key_hypotheses": [
     "Bounded Lipschitz g",
     "Weak solutions; strict for beta = 0, public price history otherwise"
    ],
    "evidence_class": "analytic-prose",
-   "evidence_note": "Ledger J: analytic; mesh and seed study in floating point.",
+   "evidence_note": "Ledger J: analytic; 11-run mesh, domain, seed and halved-step study in floating point.",
    "lean_modules": [],
    "lean_proves": "",
    "prose_gap": "No Lean module.",
@@ -2718,18 +2748,18 @@
   },
   {
    "id": "FAMA-H051",
-   "ledger_row": "Three standalone Lean cores",
+   "ledger_row": "Three Lean cores in FamaV380",
    "title": "Gap monotonicity, dynamic excess sign and hidden-entry relaxation",
    "labels": [
     "lean:sec:v38"
    ],
-   "statement": "Three single-file Lean 4.36.0 cores against Mathlib v4.36.0 (63 audited declarations, axioms propext, Classical.choice, Quot.sound only): strict monotonicity and unique root of the gap equation (jmc:thm:mono), algebra of the dynamic excess sign theorem (ld:thm:sign(i)-(iii),(v)), and the dual relaxation inequality of the hidden-entry floor (hf:thm:floor) with Vbar >= 1/3 for z >= 1.045.",
+   "statement": "Three single-file Lean 4.36.0 cores in library FamaV380 of the 128-module lakefile (46 theorem/lemma declarations, 63 audited declarations, axioms propext, Classical.choice, Quot.sound only): strict monotonicity and unique root of the gap equation (jmc:thm:mono), algebra of the dynamic excess sign theorem (ld:thm:sign(i)-(iii),(v)), and the dual relaxation inequality of the hidden-entry floor (hf:thm:floor) with Vbar >= 1/3 for z >= 1.045.",
    "key_hypotheses": [
-    "Single files importing only Mathlib; the FamaV380 library of lean/lakefile.lean",
+    "Registered in the 128-module lakefile as library FamaV380",
     "Derivation of the gap equation, Riccati properties and probabilistic inputs of the hidden-entry floor are hypotheses"
    ],
    "evidence_class": "lean-core",
-   "evidence_note": "Ledger J: three standalone Lean 4 cores (63 audited declarations, standard axioms only).",
+   "evidence_note": "Ledger J: three Lean 4 cores in FamaV380 (46 theorem/lemma declarations, standard axioms only).",
    "lean_modules": [
     {
      "path": "lean/v380_cores/GapMonotonicityCore.lean",
@@ -2761,21 +2791,334 @@
     }
    ],
    "lean_proves": "Gap derivative lower bound, strict monotonicity on the profitable set, and unique root; sign algebra of the dynamic excess and stationary threshold; dual relaxation inequality U <= H(c)/z^2 and price_error_ge_third at z >= 1.045.",
-   "prose_gap": "Built as the FamaV380 library of the repository lakefile (the PDF, typeset earlier, describes them as compiled outside the build). Derivation of the gap equation, Riccati properties of C, expansion/limit of ld:thm:sign(iv)-(v), and probabilistic inputs of hf:thm:floor are hypotheses. Nothing new in v38.0 is formalised.",
+   "prose_gap": "Derivation of the gap equation, Riccati properties of C, expansion/limit of ld:thm:sign(iv)-(v), and probabilistic inputs of hf:thm:floor are hypotheses.",
    "depends_on": [
     "FAMA-H042",
     "FAMA-H041",
     "FAMA-H038"
    ],
    "not_claimed": [
-    "No transitive axiom audit jointly with the other 125 modules",
-    "Nothing new in Sections 1.7, 7.13, 10.10 or 10.11 is formalised"
+    "Probabilistic derivations of the input equations remain in prose"
    ],
    "open": [],
    "record_type": "headline",
    "curation": "curated-from-ledger",
    "numbers": {
     "lean:sec:v38": "15.8"
+   },
+   "statement_ids": [],
+   "chapter_files": []
+  },
+  {
+   "id": "FAMA-H052",
+   "ledger_row": "Push decoys and decoy non-equilibrium",
+   "title": "Push decoys attain F / ln(1/F) for a >= 0 and no decoy is an equilibrium",
+   "labels": [
+    "df:sec",
+    "df:lem:descent",
+    "df:lem:two",
+    "df:thm:push",
+    "df:cor:log",
+    "df:prop:speed",
+    "df:lem:coupling",
+    "df:prop:frozen",
+    "df:prop:acct",
+    "df:prop:family",
+    "df:prop:zero",
+    "df:cor:silent",
+    "df:prop:fake",
+    "df:thm:coin"
+   ],
+   "statement": "For every a >= 0 push decoys with exact two-component mixture pricing and cycle-end retraction attain profit at least F at variance V <= C F / ln(1/F), settling a = 0 in the negative and matching the lower bound inside deterministic push schedules. Any silent mispriced state yields unbounded payoff, ruling out equilibrium for all four burst/decoy profiles; always faking multiplies profit by > 1/q; every equilibrium of the rational-coin game has negative profit.",
+   "key_hypotheses": [
+    "Gaussian OU or Brownian fundamental with a >= 0",
+    "Capacity on demand and exact Bayesian pricing",
+    "Private coin with exact push retraction at cycle end"
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Ledger K: analytic; 16-filter Bayesian price check, closed-loop simulation and reduced-diffusion rate checks in floating point.",
+   "lean_modules": [],
+   "lean_proves": "",
+   "prose_gap": "No Lean module.",
+   "depends_on": [
+    "FAMA-H047",
+    "FAMA-H043"
+   ],
+   "not_claimed": [
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria",
+    "Lower bound inside deterministic push schedules carries factor rbar_1"
+   ],
+   "open": [
+    "Lower bound V >= c F / ln^m(1/F) across all privately adapted profiles (within-block variation isolated in df:rem:missing)",
+    "Whether the on-demand capacity game has any positive-profit equilibrium for a Gaussian fundamental"
+   ],
+   "record_type": "headline",
+   "curation": "curated-from-ledger",
+   "numbers": {
+    "df:sec": "10.12",
+    "df:lem:descent": "10.81",
+    "df:lem:two": "10.82",
+    "df:thm:push": "10.84",
+    "df:cor:log": "10.85",
+    "df:prop:speed": "10.87",
+    "df:lem:coupling": "10.88",
+    "df:prop:frozen": "10.89",
+    "df:prop:acct": "10.90",
+    "df:prop:family": "10.91",
+    "df:prop:zero": "10.94",
+    "df:cor:silent": "10.95",
+    "df:prop:fake": "10.96",
+    "df:thm:coin": "10.97"
+   },
+   "statement_ids": [
+    "FAMA-S:df:lem:descent",
+    "FAMA-S:df:lem:two",
+    "FAMA-S:df:thm:push",
+    "FAMA-S:df:cor:log",
+    "FAMA-S:df:prop:speed",
+    "FAMA-S:df:lem:coupling",
+    "FAMA-S:df:prop:frozen",
+    "FAMA-S:df:prop:acct",
+    "FAMA-S:df:prop:family",
+    "FAMA-S:df:prop:zero",
+    "FAMA-S:df:cor:silent",
+    "FAMA-S:df:prop:fake",
+    "FAMA-S:df:thm:coin"
+   ],
+   "chapter_files": [
+    "sec_law4_decoy_floor_ic.tex"
+   ]
+  },
+  {
+   "id": "FAMA-H053",
+   "ledger_row": "Independent signals at generic costs",
+   "title": "Exact K -> K+1 best-response dimension law and generic-cost hierarchy",
+   "labels": [
+    "igr:sec",
+    "igr:sec:indep",
+    "igr:lem:market",
+    "igr:prop:br",
+    "igr:thm:eps",
+    "igr:num:hier",
+    "igr:num:generic",
+    "igr:prop:floor"
+   ],
+   "statement": "Against a K-state symmetric linear profile the exact best response is an LQG rule of private dimension K+1, optimality holds iff the single exact gain epsilon = 0, and the joint floor V >= V_floor(F) holds at generic costs. Across 34 tested economies epsilon_K falls geometrically to rounding error; generic-cost equilibria show two-sided research shares (up to +0.10) and positive net rents for N = 4 and 5.",
+   "key_hypotheses": [
+    "Continuous-time stationary independent-signal economy with N >= 2",
+    "Hurwitz price-response matrix and Re H(nu/2 + i omega) >= 0 for joint concavity"
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Ledger K: analytic dimension law, criterion and floor; 34-economy hierarchy and 7 generic-cost equilibria in floating point.",
+   "lean_modules": [],
+   "lean_proves": "",
+   "prose_gap": "No Lean module.",
+   "depends_on": [
+    "FAMA-H049",
+    "FAMA-H018"
+   ],
+   "not_claimed": [
+    "Geometric convergence epsilon_K -> 0 is observed in 34 economies, not proved analytically",
+    "Infinite dimensionality of the generic equilibrium statistic is a parameter-count heuristic",
+    "Precision optimality checked on a 13-point grid with re-optimised capacity"
+   ],
+   "open": [
+    "Analytical convergence proof for the best-response hierarchy",
+    "Dimension and uniqueness of generic-cost equilibria"
+   ],
+   "record_type": "headline",
+   "curation": "curated-from-ledger",
+   "numbers": {
+    "igr:sec": "7.14",
+    "igr:sec:indep": "7.14.1",
+    "igr:lem:market": "7.65",
+    "igr:prop:br": "7.66",
+    "igr:thm:eps": "7.67",
+    "igr:num:hier": "7.69",
+    "igr:num:generic": "7.70",
+    "igr:prop:floor": "7.71"
+   },
+   "statement_ids": [
+    "FAMA-S:igr:lem:market",
+    "FAMA-S:igr:prop:br",
+    "FAMA-S:igr:thm:eps",
+    "FAMA-S:igr:num:hier",
+    "FAMA-S:igr:num:generic",
+    "FAMA-S:igr:prop:floor"
+   ],
+   "chapter_files": [
+    "sec_joint_indep_generic.tex"
+   ]
+  },
+  {
+   "id": "FAMA-H054",
+   "ledger_row": "Round-trip chain and lot-corner proof",
+   "title": "Tridiagonal round-trip recursion and Q < 0 for all lot-corner paths",
+   "labels": [
+    "igr:sec:rt",
+    "igr:thm:chain",
+    "igr:lem:id",
+    "igr:thm:gap",
+    "igr:lem:L",
+    "igr:thm:lot",
+    "igr:prop:prim",
+    "igr:num:rt"
+   ],
+   "statement": "In post-trade gap displacements the round-trip form Q is tridiagonal, so Q <= 0 iff the scalar chain recursion h_1 = 1, h_{t+1} = 1 - kappa_t / h_t stays positive. On transition solutions the gap certificate g_{t+1} >= c1 theta_{t+1} phi_t g_t reduces to an inequality in the trade share y_t alone and holds for every lot-corner solution (Sigma = s = 0) at every capacity rent, insider count, batch length and prior variance, and below an explicit capacity threshold when iota > 0.",
+   "key_hypotheses": [
+    "Batch transition system jbs:eq:path with q < 1",
+    "Sigma = s = 0 for unconditional lot-corner theorem; a > 0, iota > 0 and T <= T_max for moving fundamental"
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Ledger K: analytic theorems; 26 benchmark paths and 958 random economies in floating point.",
+   "lean_modules": [],
+   "lean_proves": "",
+   "prose_gap": "No Lean module.",
+   "depends_on": [
+    "FAMA-H046",
+    "FAMA-H049"
+   ],
+   "not_claimed": [
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max",
+    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit"
+   ],
+   "open": [
+    "Proof of Q <= 0 for all capacities when iota > 0",
+    "Uniqueness, club report choice and free entry along the transition"
+   ],
+   "record_type": "headline",
+   "curation": "curated-from-ledger",
+   "numbers": {
+    "igr:sec:rt": "7.14.2",
+    "igr:thm:chain": "7.72",
+    "igr:lem:id": "7.73",
+    "igr:thm:gap": "7.74",
+    "igr:lem:L": "7.75",
+    "igr:thm:lot": "7.76",
+    "igr:prop:prim": "7.77",
+    "igr:num:rt": "7.79"
+   },
+   "statement_ids": [
+    "FAMA-S:igr:thm:chain",
+    "FAMA-S:igr:lem:id",
+    "FAMA-S:igr:thm:gap",
+    "FAMA-S:igr:lem:L",
+    "FAMA-S:igr:thm:lot",
+    "FAMA-S:igr:prop:prim",
+    "FAMA-S:igr:num:rt"
+   ],
+   "chapter_files": [
+    "sec_joint_indep_generic.tex"
+   ]
+  },
+  {
+   "id": "FAMA-H055",
+   "ledger_row": "Completed ceiling study and post-audit repairs",
+   "title": "Eleven-run threshold ceiling mesh table, remark repairs and transfer sweep",
+   "labels": [
+    "tz:sec:mesh",
+    "tz:num:mesh",
+    "cl:rem:v0",
+    "cl:rem:clockdecoy"
+   ],
+   "statement": "All 11 lattice-filter runs at a = 1/4, k = 1/10 (adding quarter-mesh 0.00625 on [-8,8] and halved step h = 1.25e-4) pool at (20, 1.15) to 0.56006 (s.e. 0.00002), +0.00158 above F_c(k/3) = 0.55848. Audited repairs in cl:rem:v0, cl:rem:clockdecoy, jbs:prop:path(d) and sa:rem:obstruction(3); targeted transfer sweep finds no further unproved stationary-to-nonstationary transfer.",
+   "key_hypotheses": [
+    "Discrete-time lattice Bayes filter with cross-fitted control variate and 3-step Richardson extrapolation"
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Ledger K: analytic remark repairs and 11-run floating-point lattice study.",
+   "lean_modules": [],
+   "lean_proves": "",
+   "prose_gap": "No Lean module.",
+   "depends_on": [
+    "FAMA-H050",
+    "FAMA-H047",
+    "FAMA-H046"
+   ],
+   "not_claimed": [
+    "Threshold excess over F_c(k/3) has no interval error bound and no analytic mechanism",
+    "Transfer sweep was regex-guided and targeted, not a full line-by-line re-proof"
+   ],
+   "open": [
+    "Interval-certified bound or analytic mechanism locating the sign change in a"
+   ],
+   "record_type": "headline",
+   "curation": "curated-from-ledger",
+   "numbers": {
+    "tz:sec:mesh": "10.10.5",
+    "tz:num:mesh": "10.66",
+    "cl:rem:v0": "10.69",
+    "cl:rem:clockdecoy": "10.80"
+   },
+   "statement_ids": [
+    "FAMA-S:tz:num:mesh"
+   ],
+   "chapter_files": [
+    "sec_law4_tau0.tex"
+   ]
+  },
+  {
+   "id": "FAMA-H056",
+   "ledger_row": "Three new Lean 4 cores in FamaV390",
+   "title": "Round-trip certificate, two-state reverse Pinsker and binary report, and precise-research cubic",
+   "labels": [
+    "lean:sec:v39"
+   ],
+   "statement": "Three single-file Lean 4.36.0 cores in namespace FamaV390 against Mathlib v4.36.0 (53 theorem declarations, 50 public declarations audited to propext, Classical.choice, Quot.sound only): RoundTripCertificateCore (jbs:prop:path(d)), ReversePinskerBinaryCore (ld:thm:log(iii), lv:lem:two, lv:prop:bin), and CubicInsiderCapCore (ji:thm:limit), bringing the distributed formal development to 131 modules.",
+   "key_hypotheses": [
+    "Built as library FamaV390 of the 131-module lakefile (Lean 4.36.0, Mathlib v4.36.0)",
+    "Asymptotic limits of ji:thm:limit and parts (o),(n) of jbs:prop:path are not derived in Lean"
+   ],
+   "evidence_class": "lean-core",
+   "evidence_note": "Ledger K: three standalone Lean 4 cores (53 theorem declarations, standard axioms only).",
+   "lean_modules": [
+    {
+     "path": "lean/v390_cores/RoundTripCertificateCore.lean",
+     "declarations": [
+      "roundTrip_certificate",
+      "partial_nonpos",
+      "Q_nonpos",
+      "Q_neg",
+      "necessary_condition",
+      "certificate_of_constant"
+     ]
+    },
+    {
+     "path": "lean/v390_cores/ReversePinskerBinaryCore.lean",
+     "declarations": [
+      "kl_le_L_min_mul_chi2",
+      "L_min_le_of_bound",
+      "binary_report_bound",
+      "binary_report_eq_iff"
+     ]
+    },
+    {
+     "path": "lean/v390_cores/CubicInsiderCapCore.lean",
+     "declarations": [
+      "cubic_pos_iff",
+      "cubic_neg",
+      "cubic_succ_lt",
+      "netLim_eq",
+      "scaled_net_neg"
+     ]
+    }
+   ],
+   "lean_proves": "Two-square dissipation identity, series summability, Q <= 0, strictness Q < 0 for theta_t != 0 and two-date necessary condition; two-state KL <= L(q_min) chi^2 with sharpness and symmetric binary report bound; rational combination and cubic sign cutoff N <= 3 on the closure family.",
+   "prose_gap": "The monograph, typeset earlier, describes these cores as compiled outside the 128-module build; this repository builds them with it. Parts (o),(n) of jbs:prop:path, n >= 3 states in lv:thm:K, tau -> infinity limit derivations in ji:thm:limit, and Sections 7.14 and 10.12 are not formalised.",
+   "depends_on": [
+    "FAMA-H046",
+    "FAMA-H048",
+    "FAMA-H049"
+   ],
+   "not_claimed": [
+    "No claim that the monograph text was typeset after the repository integration",
+    "Nothing newly proved in Sections 7.14 or 10.12 is formalised"
+   ],
+   "open": [],
+   "record_type": "headline",
+   "curation": "curated-from-ledger",
+   "numbers": {
+    "lean:sec:v39": "15.9"
    },
    "statement_ids": [],
    "chapter_files": []
@@ -3887,9 +4230,14 @@
    "key_hypotheses": [
     "Let the state space be finite with public probabilities \\(q_i>0\\) equal to the state prices, and let a buyer with \\(u=\\log\\), wealth \\(w\\) and tolerance \\(\\tau=w\\) buy a report with posteriors \\(P_S\\), \\(\\E P_S=q\\)."
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
-   "lean_modules": [],
+   "evidence_class": "lean-core",
+   "evidence_note": "Chapter 15 names this statement as supported by a Lean module; the module checks a core, not the whole statement.",
+   "lean_modules": [
+    {
+     "path": "lean/v390_cores/ReversePinskerBinaryCore.lean",
+     "declarations": []
+    }
+   ],
    "prose_gap": "See parent headline record.",
    "depends_on": [
     "FAMA-S:ld:cor:normM"
@@ -4078,9 +4426,14 @@
    "key_hypotheses": [
     "For \\(n=2\\), \\(\\KL\\le L(m)\\,\\chi^2\\), with equality for \\(P\\ne q\\) only if \\(P\\) excludes a state of probability \\(m\\)."
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
-   "lean_modules": [],
+   "evidence_class": "lean-core",
+   "evidence_note": "Chapter 15 names this statement as supported by a Lean module; the module checks a core, not the whole statement.",
+   "lean_modules": [
+    {
+     "path": "lean/v390_cores/ReversePinskerBinaryCore.lean",
+     "declarations": []
+    }
+   ],
    "prose_gap": "See parent headline record.",
    "depends_on": [],
    "parent_headlines": [
@@ -4169,9 +4522,14 @@
    "key_hypotheses": [
     "Let two states be equally likely, let the posteriors be \\(\\frac12\\pm d\\), \\(d\\in(0,\\frac12]\\), so that \\(I(d)=\\sum_{k\\ge1}(2d)^{2k}/(2k(2k-1))\\), and let \\(\\tau>0\\)."
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
-   "lean_modules": [],
+   "evidence_class": "lean-core",
+   "evidence_note": "Chapter 15 names this statement as supported by a Lean module; the module checks a core, not the whole statement.",
+   "lean_modules": [
+    {
+     "path": "lean/v390_cores/ReversePinskerBinaryCore.lean",
+     "declarations": []
+    }
+   ],
    "prose_gap": "See parent headline record.",
    "depends_on": [],
    "parent_headlines": [
@@ -7282,9 +7640,14 @@
     "For a real sequence \\(x=(x_t)_{t\\ge1}\\) with \\(\\av{x_t^2}<\\infty\\) let \\begingroup\\renewcommand{\\theHequation}{jbsQ} \\begin{equation}\\tag{$\\mathcal Q$} \\mathcal Q(x)=\\av{x_t\\,(\\theta_t\\omega_t-\\lambda_tx_t)},\\qquad \\omega_1=0,\\quad [truncated]",
     "If \\(\\lambda_t\\) and \\(\\theta_t\\) do not depend on \\(t\\), RT holds."
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
-   "lean_modules": [],
+   "evidence_class": "lean-core",
+   "evidence_note": "Chapter 15 names this statement as supported by a Lean module; the module checks a core, not the whole statement.",
+   "lean_modules": [
+    {
+     "path": "lean/v390_cores/RoundTripCertificateCore.lean",
+     "declarations": []
+    }
+   ],
    "prose_gap": "See parent headline record.",
    "depends_on": [
     "FAMA-S:jbs:lem:br",
@@ -7298,7 +7661,6 @@
     "Asymmetric, nonstationary or nonlinear equilibria are not treated",
     "No statement of another section depended on the false clause",
     "The four laws are not four faces of one closed-form floor",
-    "The path at Delta = 0.005 was not re-evaluated",
     "Uniqueness of the gap root is not proved in this section (it is proved in FAMA-H042)"
    ]
   },
@@ -7322,7 +7684,9 @@
    "lean_modules": [],
    "prose_gap": "See parent headline record.",
    "depends_on": [
-    "FAMA-S:fl:thm:E"
+    "FAMA-S:fl:thm:E",
+    "FAMA-S:igr:num:rt",
+    "FAMA-S:igr:thm:lot"
    ],
    "parent_headlines": [
     "FAMA-H040"
@@ -7735,8 +8099,8 @@
     "FAMA-H049"
    ],
    "not_claimed": [
-    "Club optimum, free entry and uniqueness along the transition are not proved",
-    "Independent-signal equilibrium lives on a one-parameter family of costs, not generic costs"
+    "Closed-form equilibrium, N <= 3 precise-research cutoff and nonpositive precise-research share hold on the one-parameter closure family only, not at generic costs (FAMA-H053)",
+    "Club optimum, free entry and uniqueness along the transition are not proved"
    ]
   },
   {
@@ -7750,7 +8114,7 @@
    "labels": [
     "ji:cor:false"
    ],
-   "statement": "The three-variable reduction is false for a general trading intensity, and it is false without trading: if \\(\\beta=0\\), 7.41 reads \\(\\tau\\Gamma=0\\). A rival's estimate weights past signals with a kernel that differs from the smoothing kernel of insider \\(i\\), so \\(\\E[e_j\\mid y_i,Y]\\) needs a further statistic, and the rival's order would then have to depend on it.",
+   "statement": "The three-variable reduction is false for a general trading intensity, and it is false without trading: if \\(\\beta=0\\), 7.41 reads \\(\\tau\\Gamma=0\\). A rival's estimate weights past signals with a kernel that differs from the smoothing kernel of insider \\(i\\), so \\(\\E[e_j\\mid y_i,Y]\\) needs a further statistic, and the rival's order would then have to depend on it (compare [huotakayama2025], who note that [truncated]",
    "key_hypotheses": [],
    "evidence_class": "analytic-prose",
    "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
@@ -7763,8 +8127,8 @@
     "FAMA-H049"
    ],
    "not_claimed": [
-    "Club optimum, free entry and uniqueness along the transition are not proved",
-    "Independent-signal equilibrium lives on a one-parameter family of costs, not generic costs"
+    "Closed-form equilibrium, N <= 3 precise-research cutoff and nonpositive precise-research share hold on the one-parameter closure family only, not at generic costs (FAMA-H053)",
+    "Club optimum, free entry and uniqueness along the transition are not proved"
    ]
   },
   {
@@ -7791,8 +8155,8 @@
     "FAMA-H049"
    ],
    "not_claimed": [
-    "Club optimum, free entry and uniqueness along the transition are not proved",
-    "Independent-signal equilibrium lives on a one-parameter family of costs, not generic costs"
+    "Closed-form equilibrium, N <= 3 precise-research cutoff and nonpositive precise-research share hold on the one-parameter closure family only, not at generic costs (FAMA-H053)",
+    "Club optimum, free entry and uniqueness along the transition are not proved"
    ]
   },
   {
@@ -7820,8 +8184,8 @@
     "FAMA-H049"
    ],
    "not_claimed": [
-    "Club optimum, free entry and uniqueness along the transition are not proved",
-    "Independent-signal equilibrium lives on a one-parameter family of costs, not generic costs"
+    "Closed-form equilibrium, N <= 3 precise-research cutoff and nonpositive precise-research share hold on the one-parameter closure family only, not at generic costs (FAMA-H053)",
+    "Club optimum, free entry and uniqueness along the transition are not proved"
    ]
   },
   {
@@ -7846,8 +8210,8 @@
     "FAMA-H049"
    ],
    "not_claimed": [
-    "Club optimum, free entry and uniqueness along the transition are not proved",
-    "Independent-signal equilibrium lives on a one-parameter family of costs, not generic costs"
+    "Closed-form equilibrium, N <= 3 precise-research cutoff and nonpositive precise-research share hold on the one-parameter closure family only, not at generic costs (FAMA-H053)",
+    "Club optimum, free entry and uniqueness along the transition are not proved"
    ]
   },
   {
@@ -7874,8 +8238,8 @@
     "FAMA-H049"
    ],
    "not_claimed": [
-    "Club optimum, free entry and uniqueness along the transition are not proved",
-    "Independent-signal equilibrium lives on a one-parameter family of costs, not generic costs"
+    "Closed-form equilibrium, N <= 3 precise-research cutoff and nonpositive precise-research share hold on the one-parameter closure family only, not at generic costs (FAMA-H053)",
+    "Club optimum, free entry and uniqueness along the transition are not proved"
    ]
   },
   {
@@ -7893,9 +8257,14 @@
    "key_hypotheses": [
     "Let \\(\\tau\\to\\infty\\)."
    ],
-   "evidence_class": "analytic-prose",
-   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
-   "lean_modules": [],
+   "evidence_class": "lean-core",
+   "evidence_note": "Chapter 15 names this statement as supported by a Lean module; the module checks a core, not the whole statement.",
+   "lean_modules": [
+    {
+     "path": "lean/v390_cores/CubicInsiderCapCore.lean",
+     "declarations": []
+    }
+   ],
    "prose_gap": "See parent headline record.",
    "depends_on": [
     "FAMA-S:ji:thm:G"
@@ -7904,8 +8273,8 @@
     "FAMA-H049"
    ],
    "not_claimed": [
-    "Club optimum, free entry and uniqueness along the transition are not proved",
-    "Independent-signal equilibrium lives on a one-parameter family of costs, not generic costs"
+    "Closed-form equilibrium, N <= 3 precise-research cutoff and nonpositive precise-research share hold on the one-parameter closure family only, not at generic costs (FAMA-H053)",
+    "Club optimum, free entry and uniqueness along the transition are not proved"
    ]
   },
   {
@@ -7919,7 +8288,7 @@
    "labels": [
     "ji:num:share"
    ],
-   "statement": "In the limit of Theorem 7.57 the floor problem is free of \\(a\\) and \\(\\Sigma\\). Solved numerically it gives \\(V/\\underline V=1.2028\\) with research part \\(-0.108\\) of the excess for \\(N=2\\), and \\(V/\\underline V=1.3340\\) with research part \\(-0.030\\) for \\(N=3\\). A negative part means that pooled research is finer than at the floor: the whole excess is the pricing gap. At \\(a=\\frac14\\), \\(\\Sigma=\\sigma=1\\), [truncated]",
+   "statement": "In the limit of Theorem 7.57 the floor problem is free of \\(a\\) and \\(\\Sigma\\). Solved numerically it gives \\(V/\\underline V=1.2028\\) with research part \\(-0.108\\) of the excess for \\(N=2\\), and \\(V/\\underline V=1.3340\\) with research part \\(-0.030\\) for \\(N=3\\). At these two precise-research closure points pooled research is finer than at the floor, so the whole excess there is the pricing gap (at generic costs [truncated]",
    "key_hypotheses": [
     "In the limit of Theorem 7.57 the floor problem is free of \\(a\\) and \\(\\Sigma\\)."
    ],
@@ -7928,14 +8297,15 @@
    "lean_modules": [],
    "prose_gap": "See parent headline record.",
    "depends_on": [
+    "FAMA-S:igr:num:generic",
     "FAMA-S:ji:thm:limit"
    ],
    "parent_headlines": [
     "FAMA-H049"
    ],
    "not_claimed": [
-    "Club optimum, free entry and uniqueness along the transition are not proved",
-    "Independent-signal equilibrium lives on a one-parameter family of costs, not generic costs"
+    "Closed-form equilibrium, N <= 3 precise-research cutoff and nonpositive precise-research share hold on the one-parameter closure family only, not at generic costs (FAMA-H053)",
+    "Club optimum, free entry and uniqueness along the transition are not proved"
    ]
   },
   {
@@ -7960,8 +8330,8 @@
     "FAMA-H049"
    ],
    "not_claimed": [
-    "Club optimum, free entry and uniqueness along the transition are not proved",
-    "Independent-signal equilibrium lives on a one-parameter family of costs, not generic costs"
+    "Closed-form equilibrium, N <= 3 precise-research cutoff and nonpositive precise-research share hold on the one-parameter closure family only, not at generic costs (FAMA-H053)",
+    "Club optimum, free entry and uniqueness along the transition are not proved"
    ]
   },
   {
@@ -7988,8 +8358,8 @@
     "FAMA-H049"
    ],
    "not_claimed": [
-    "Club optimum, free entry and uniqueness along the transition are not proved",
-    "Independent-signal equilibrium lives on a one-parameter family of costs, not generic costs"
+    "Closed-form equilibrium, N <= 3 precise-research cutoff and nonpositive precise-research share hold on the one-parameter closure family only, not at generic costs (FAMA-H053)",
+    "Club optimum, free entry and uniqueness along the transition are not proved"
    ]
   },
   {
@@ -8018,8 +8388,407 @@
     "FAMA-H049"
    ],
    "not_claimed": [
-    "Club optimum, free entry and uniqueness along the transition are not proved",
-    "Independent-signal equilibrium lives on a one-parameter family of costs, not generic costs"
+    "Closed-form equilibrium, N <= 3 precise-research cutoff and nonpositive precise-research share hold on the one-parameter closure family only, not at generic costs (FAMA-H053)",
+    "Club optimum, free entry and uniqueness along the transition are not proved"
+   ]
+  },
+  {
+   "id": "FAMA-S:igr:lem:market",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "lemma",
+   "number": "7.65",
+   "title": "the market",
+   "chapter_file": "sec_joint_indep_generic.tex",
+   "labels": [
+    "igr:lem:market"
+   ],
+   "statement": "Let all insiders follow a finite profile. Put \\(Z=\\sum_j\\zeta_j\\), \\(\\tilde c=(0,c^\\top)^\\top\\), \\[ A_\\pi=\\begin{pmatrix}-a&0\\\\ NG&F\\end{pmatrix},\\qquad Q_\\pi=\\begin{pmatrix}\\Sigma&0\\\\0&\\tfrac N\\tau GG^\\top\\end{pmatrix}, \\] and let \\(R_\\pi\\) be the positive semidefinite solution of \\(A_\\pi R_\\pi+R_\\pi A_\\pi^\\top+Q_\\pi-R_\\pi\\tilde c\\tilde c^\\top R_\\pi/\\sigma^2=0\\), with \\(K_\\pi=R_\\pi\\tilde c/\\sigma^2\\). Then [truncated]",
+   "key_hypotheses": [
+    "Let all insiders follow a finite profile."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H053"
+   ],
+   "not_claimed": [
+    "Geometric convergence epsilon_K -> 0 is observed in 34 economies, not proved analytically",
+    "Infinite dimensionality of the generic equilibrium statistic is a parameter-count heuristic",
+    "Precision optimality checked on a 13-point grid with re-optimised capacity"
+   ]
+  },
+  {
+   "id": "FAMA-S:igr:prop:br",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "7.66",
+   "title": "best response",
+   "chapter_file": "sec_joint_indep_generic.tex",
+   "labels": [
+    "igr:prop:br"
+   ],
+   "statement": "Suppose that a symmetric matrix \\(P\\ge0\\) solves \\begin{equation} \\nu P=A_{\\mathsf X}^\\top P+PA_{\\mathsf X}+r\\,\\ell\\ell^\\top,\\qquad \\ell=\\frac{q+2Pb}{2r}, \\end{equation} and that \\(A_{\\mathsf X}+b\\ell^\\top-\\tfrac\\nu2\\) is stable. Write \\(\\ell=(\\ell_h,\\ell_\\pi)\\). Then: *[(i)] The orders \\(x^*=\\ell^\\top\\mathsf X\\) are optimal for insider \\(i\\) among all order processes adapted to \\((y_i,Y)\\) with \\(\\av{x^2}<\\infty\\), [truncated]",
+   "key_hypotheses": [
+    "Suppose that a symmetric matrix \\(P\\ge0\\) solves \\begin{equation} \\nu P=A_{\\mathsf X}^\\top P+PA_{\\mathsf X}+r\\,\\ell\\ell^\\top,\\qquad \\ell=\\frac{q+2Pb}{2r}, \\end{equation} and that \\(A_{\\mathsf X}+b\\ell^\\top-\\tfrac\\nu2\\) is stable."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H053"
+   ],
+   "not_claimed": [
+    "Geometric convergence epsilon_K -> 0 is observed in 34 economies, not proved analytically",
+    "Infinite dimensionality of the generic equilibrium statistic is a parameter-count heuristic",
+    "Precision optimality checked on a 13-point grid with re-optimised capacity"
+   ]
+  },
+  {
+   "id": "FAMA-S:igr:thm:eps",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "theorem",
+   "number": "7.67",
+   "title": "equilibrium criterion and distance from equilibrium",
+   "chapter_file": "sec_joint_indep_generic.tex",
+   "labels": [
+    "igr:thm:eps"
+   ],
+   "statement": "Let a finite profile be given with the hypotheses of Proposition 7.66 at \\(\\tau'=\\tau\\), \\(T'=T\\), and let \\[ \\varepsilon=U^*(\\tau,T)-\\Bigl(\\frac{\\lambda\\sigma^2}N-\\frac{\\E x_j^2}{2T}\\Bigr)\\ \\ge0 \\] be the gain of the best response over the profile. *[(i)] No order process raises the payoff of an insider by more than \\(\\varepsilon\\). The orders of the profile are optimal against all order processes if and only if [truncated]",
+   "key_hypotheses": [
+    "Let a finite profile be given with the hypotheses of Proposition 7.66 at \\(\\tau'=\\tau\\), \\(T'=T\\), and let \\[ \\varepsilon=U^*(\\tau,T)-\\Bigl(\\frac{\\lambda\\sigma^2}N-\\frac{\\E x_j^2}{2T}\\Bigr)\\ \\ge0 \\] be the gain of the best response over [truncated]"
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:igr:prop:br",
+    "FAMA-S:ji:thm:br"
+   ],
+   "parent_headlines": [
+    "FAMA-H053"
+   ],
+   "not_claimed": [
+    "Geometric convergence epsilon_K -> 0 is observed in 34 economies, not proved analytically",
+    "Infinite dimensionality of the generic equilibrium statistic is a parameter-count heuristic",
+    "Precision optimality checked on a 13-point grid with re-optimised capacity"
+   ]
+  },
+  {
+   "id": "FAMA-S:igr:num:hier",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "numresult",
+   "number": "7.69",
+   "title": "the hierarchy converges geometrically",
+   "chapter_file": "sec_joint_indep_generic.tex",
+   "labels": [
+    "igr:num:hier"
+   ],
+   "statement": "Let \\(a=\\tfrac14\\), \\(\\Sigma=\\sigma=1\\), \\(\\nu=\\tfrac12\\). (a) At the nine closure points \\(N\\in\\{2,3,5\\}\\), \\(\\tau\\in\\{0.3,1.3,6\\}\\), with the capacity of Theorem 7.53, the solver reproduces \\(\\lambda\\), \\(V\\), the payoff and the rent \\(k\\) of Theorems 7.50 and 7.53 to \\(1.2\\cdot10^{-10}\\) and the marginal value of precision of Theorem 7.54 to \\(5\\cdot10^{-11}\\); the gain is below \\(2\\cdot10^{-15}\\) and the second [truncated]",
+   "key_hypotheses": [
+    "Let \\(a=\\tfrac14\\), \\(\\Sigma=\\sigma=1\\), \\(\\nu=\\tfrac12\\)."
+   ],
+   "evidence_class": "numeric",
+   "evidence_note": "Stated in the text as a numerical result.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:ji:thm:G",
+    "FAMA-S:ji:thm:br",
+    "FAMA-S:ji:thm:closure"
+   ],
+   "parent_headlines": [
+    "FAMA-H053"
+   ],
+   "not_claimed": [
+    "Geometric convergence epsilon_K -> 0 is observed in 34 economies, not proved analytically",
+    "Infinite dimensionality of the generic equilibrium statistic is a parameter-count heuristic",
+    "Precision optimality checked on a 13-point grid with re-optimised capacity"
+   ]
+  },
+  {
+   "id": "FAMA-S:igr:num:generic",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "numresult",
+   "number": "7.70",
+   "title": "equilibria at prescribed generic costs",
+   "chapter_file": "sec_joint_indep_generic.tex",
+   "labels": [
+    "igr:num:generic"
+   ],
+   "statement": "Same economy. (a) For \\(N=2\\) and \\((k,\\chi)=(0.02,0.05)\\) the outer root is \\(\\tau=2.7941767\\), \\(T=5.4980655\\), with \\(V=0.6225938\\), \\(\\lambda=0.8298814\\), payoff before rent and research \\(0.3049794\\) and net payoff \\(0.0553092\\). The gains are \\(8\\cdot10^{-3}\\), \\(2\\cdot10^{-4}\\), \\(1\\cdot10^{-6}\\), \\(2\\cdot10^{-9}\\), \\(3\\cdot10^{-11}\\), \\(3\\cdot10^{-13}\\), then rounding error; the Hankel singular values of the [truncated]",
+   "key_hypotheses": [],
+   "evidence_class": "numeric",
+   "evidence_note": "Stated in the text as a numerical result.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:ji:thm:limit"
+   ],
+   "parent_headlines": [
+    "FAMA-H053"
+   ],
+   "not_claimed": [
+    "Geometric convergence epsilon_K -> 0 is observed in 34 economies, not proved analytically",
+    "Infinite dimensionality of the generic equilibrium statistic is a parameter-count heuristic",
+    "Precision optimality checked on a 13-point grid with re-optimised capacity"
+   ]
+  },
+  {
+   "id": "FAMA-S:igr:prop:floor",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "7.71",
+   "title": "the floor holds at generic costs",
+   "chapter_file": "sec_joint_indep_generic.tex",
+   "labels": [
+    "igr:prop:floor"
+   ],
+   "statement": "In every symmetric profile, linear or not, in which each insider's capacity satisfies \\(k=\\av{x_i^2}/(2T^2)\\), the payoff of an insider before research costs is at most \\(\\E[x_i(\\mu-p)]\\bigl(1-\\sqrt{2k/\\Omega}\\bigr)\\), where \\(\\Omega=\\E(m_i-p)^2\\) and \\(m_i=\\E[\\mu\\mid y_i,Y]\\), with equality if and only if \\(x_i\\) is proportional to \\(m_i-p\\). Hence Proposition 7.56 holds for every such profile: \\(V\\ge\\underline [truncated]",
+   "key_hypotheses": [],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:ji:prop:floor"
+   ],
+   "parent_headlines": [
+    "FAMA-H053"
+   ],
+   "not_claimed": [
+    "Geometric convergence epsilon_K -> 0 is observed in 34 economies, not proved analytically",
+    "Infinite dimensionality of the generic equilibrium statistic is a parameter-count heuristic",
+    "Precision optimality checked on a 13-point grid with re-optimised capacity"
+   ]
+  },
+  {
+   "id": "FAMA-S:igr:thm:chain",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "theorem",
+   "number": "7.72",
+   "title": "the round-trip form is tridiagonal",
+   "chapter_file": "sec_joint_indep_generic.tex",
+   "labels": [
+    "igr:thm:chain"
+   ],
+   "statement": "Let \\(q<1\\), \\(\\lambda_t>0\\) bounded and \\(\\theta_t\\in(0,1]\\), and put \\[ \\kappa_t=\\frac{c_1\\,\\theta_{t+1}^2\\,\\lambda_t}{4\\,\\lambda_{t+1}},\\qquad h_1=1,\\quad h_{t+1}=1-\\frac{\\kappa_t}{h_t}. \\] *[(i)] \\(\\mathcal Q(x)\\le0\\) for every \\(x\\) with \\(\\av{x_t^2}<\\infty\\) if and only if \\(h_t>0\\) for all \\(t\\ge1\\); then \\(\\mathcal Q(x)<0\\) for every \\(x\\ne0\\) with finite support. If \\(h_t\\le0\\) for some \\(t\\), there is a [truncated]",
+   "key_hypotheses": [
+    "Let \\(q<1\\), \\(\\lambda_t>0\\) bounded and \\(\\theta_t\\in(0,1]\\), and put \\[ \\kappa_t=\\frac{c_1\\,\\theta_{t+1}^2\\,\\lambda_t}{4\\,\\lambda_{t+1}},\\qquad h_1=1,\\quad h_{t+1}=1-\\frac{\\kappa_t}{h_t}.",
+    "If \\(h_t\\le0\\) for some \\(t\\), there is a profitable round trip supported on the first \\(t+1\\) batches."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:jbs:prop:path"
+   ],
+   "parent_headlines": [
+    "FAMA-H054"
+   ],
+   "not_claimed": [
+    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
+   ]
+  },
+  {
+   "id": "FAMA-S:igr:lem:id",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "lemma",
+   "number": "7.73",
+   "title": "",
+   "chapter_file": "sec_joint_indep_generic.tex",
+   "labels": [
+    "igr:lem:id"
+   ],
+   "statement": "Let \\((g_t,A_t,\\tau)\\) be a solution of 7.34 in the sense of Proposition 7.33, and put \\[ \\varepsilon_t=2\\tau z_t,\\quad r_t=\\frac{\\varepsilon_t}{\\phi_t},\\quad \\eta_t=\\frac{y_t}{N\\phi_t},\\quad \\vartheta_{t+1}=\\frac{\\alpha^2g_t}{\\gamma_{t+1}}\\in(0,1],\\quad \\psi_t=2c_1\\lambda_tA_{t+1},\\quad \\rho_t=\\frac{q\\,\\vartheta_{t+1}\\theta_{t+1}\\phi_t}{\\phi_{t+1}} . \\] Then for all \\(t\\ge1\\): *[(a)] [truncated]",
+   "key_hypotheses": [
+    "Let \\((g_t,A_t,\\tau)\\) be a solution of 7.34 in the sense of Proposition 7.33, and put \\[ \\varepsilon_t=2\\tau z_t,\\quad r_t=\\frac{\\varepsilon_t}{\\phi_t},\\quad \\eta_t=\\frac{y_t}{N\\phi_t},\\quad [truncated]"
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:jbs:prop:path"
+   ],
+   "parent_headlines": [
+    "FAMA-H054"
+   ],
+   "not_claimed": [
+    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
+   ]
+  },
+  {
+   "id": "FAMA-S:igr:thm:gap",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "theorem",
+   "number": "7.74",
+   "title": "gap certificate",
+   "chapter_file": "sec_joint_indep_generic.tex",
+   "labels": [
+    "igr:thm:gap"
+   ],
+   "statement": "On a solution of 7.34 the following are equivalent for each \\(t\\ge1\\): *[(G1)] \\(g_{t+1}\\ge c_1\\,\\theta_{t+1}\\,\\phi_t\\,g_t\\); *[(G2)] \\(\\rho_t\\le1\\); *[(G3)] \\(z_{t+1}/\\phi_{t+1}\\le z_t/(\\phi_t-y_t/N)\\); *[(G4)] \\(\\mathcal L_{c}(y_t)\\ge\\alpha^2q\\,c^2\\) with \\(c=q\\vartheta_{t+1}\\). If they hold for all \\(t\\), then \\(\\mathcal Q(x)<0\\) for every \\(x\\ne0\\), and the solution with the capacity condition is an equilibrium [truncated]",
+   "key_hypotheses": [
+    "If they hold for all \\(t\\), then \\(\\mathcal Q(x)<0\\) for every \\(x\\ne0\\), and the solution with the capacity condition is an equilibrium against all orders and capacities."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:igr:lem:id",
+    "FAMA-S:igr:thm:chain",
+    "FAMA-S:jbs:prop:path"
+   ],
+   "parent_headlines": [
+    "FAMA-H054"
+   ],
+   "not_claimed": [
+    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
+   ]
+  },
+  {
+   "id": "FAMA-S:igr:lem:L",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "lemma",
+   "number": "7.75",
+   "title": "the shape of the threshold",
+   "chapter_file": "sec_joint_indep_generic.tex",
+   "labels": [
+    "igr:lem:L"
+   ],
+   "statement": "Let \\(N\\ge1\\) and \\(0<c\\le1\\). *[(i)] On the set where \\(\\mathcal L_c(y)<c^2\\) the function \\(\\mathcal L_c\\) is strictly decreasing. Hence for every \\(\\varkappa\\le c^2\\) the set \\(\\{\\mathcal L_c<\\varkappa\\}\\) is an interval \\((y^*,\\frac N{N+1})\\). *[(ii)] \\(\\mathcal L_c(y)/c^2\\) is decreasing in \\(c\\). *[(iii)] If \\(N\\ge2\\) and \\(y\\le(N-\\sqrt N)/(N+1-\\sqrt N)\\), then \\(\\mathcal L_c(y)\\ge c\\). If \\(N=1\\) and [truncated]",
+   "key_hypotheses": [
+    "Let \\(N\\ge1\\) and \\(0<c\\le1\\).",
+    "If \\(N=1\\) and \\(y\\le\\min\\{\\tfrac15,\\tfrac12\\sqrt{1-q}\\}\\), then \\(\\mathcal L_q(y)\\ge q^3\\)."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H054"
+   ],
+   "not_claimed": [
+    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
+   ]
+  },
+  {
+   "id": "FAMA-S:igr:thm:lot",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "theorem",
+   "number": "7.76",
+   "title": "the lot corner",
+   "chapter_file": "sec_joint_indep_generic.tex",
+   "labels": [
+    "igr:thm:lot"
+   ],
+   "statement": "Let \\(\\iota=0\\), that is \\(\\Sigma=0\\) and \\(s=0\\), with \\(a\\ge0\\), \\(q<1\\) and \\(N\\ge1\\). Every solution of 7.34 in the sense of Proposition 7.33 satisfies (G1) for all \\(t\\). Hence every such solution that satisfies the capacity condition is an equilibrium against all orders and capacities, at every capacity rent \\(k\\), every number of insiders, every batch length and every prior variance.",
+   "key_hypotheses": [
+    "Let \\(\\iota=0\\), that is \\(\\Sigma=0\\) and \\(s=0\\), with \\(a\\ge0\\), \\(q<1\\) and \\(N\\ge1\\)."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:igr:lem:L",
+    "FAMA-S:igr:lem:id",
+    "FAMA-S:igr:thm:gap",
+    "FAMA-S:jbs:prop:path"
+   ],
+   "parent_headlines": [
+    "FAMA-H054"
+   ],
+   "not_claimed": [
+    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
+   ]
+  },
+  {
+   "id": "FAMA-S:igr:prop:prim",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "7.77",
+   "title": "a moving fundamental: sufficient conditions in primitives",
+   "chapter_file": "sec_joint_indep_generic.tex",
+   "labels": [
+    "igr:prop:prim"
+   ],
+   "statement": "Let \\(a>0\\), \\(\\iota>0\\) and \\(\\gamma_{\\max}=\\max(g_0,\\Sigma/(2a)-s)\\). On every solution \\(y_t\\le N^2\\gamma_{\\max}T^2\\Delta/\\sigma^2\\) for all \\(t\\). Hence a solution is an equilibrium against all orders and capacities if its capacity per insider satisfies \\[ T\\ \\le\\ \\frac{\\sigma}{N}\\sqrt{\\frac{y^\\circ}{\\gamma_{\\max}\\Delta}},\\qquad y^\\circ=\\begin{cases} \\dfrac{N-\\sqrt N}{N+1-\\sqrt N},& N\\ge2,\\\\[2ex] [truncated]",
+   "key_hypotheses": [
+    "Let \\(a>0\\), \\(\\iota>0\\) and \\(\\gamma_{\\max}=\\max(g_0,\\Sigma/(2a)-s)\\)."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:igr:lem:L",
+    "FAMA-S:igr:lem:id"
+   ],
+   "parent_headlines": [
+    "FAMA-H054"
+   ],
+   "not_claimed": [
+    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
+   ]
+  },
+  {
+   "id": "FAMA-S:igr:num:rt",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "numresult",
+   "number": "7.79",
+   "title": "the tests on computed paths",
+   "chapter_file": "sec_joint_indep_generic.tex",
+   "labels": [
+    "igr:num:rt"
+   ],
+   "statement": "(a) Lot corner, \\(\\Sigma_0=\\sigma=\\nu=1\\), \\(N=1\\), \\(k=10^{-8}\\). At \\(\\Delta=0.08\\), \\(0.04\\), \\(0.02\\), \\(0.01\\), \\(0.005\\), \\(0.0025\\) the margin of RT is \\(-0.01759\\), \\(-0.00520\\), \\(-0.00143\\), \\(-0.00038\\), \\(-0.00010\\), \\(-0.00002\\); the largest value of \\(c_1\\theta_{t+1}\\phi_tg_t/g_{t+1}-1\\) is \\(-0.07689\\), \\(-0.03921\\), \\(-0.01980\\), \\(-0.00995\\), \\(-0.00499\\), \\(-0.00250\\); and the smallest \\(h_t\\) of [truncated]",
+   "key_hypotheses": [],
+   "evidence_class": "numeric",
+   "evidence_note": "Stated in the text as a numerical result.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:igr:lem:id",
+    "FAMA-S:igr:thm:chain",
+    "FAMA-S:igr:thm:lot",
+    "FAMA-S:jbs:num:lot",
+    "FAMA-S:ji:num:cert"
+   ],
+   "parent_headlines": [
+    "FAMA-H054"
+   ],
+   "not_claimed": [
+    "Discrete-time inequality kappa_t <= 1/4 is observed numerically and proved only in the formal Delta -> 0 limit",
+    "For iota > 0 the gap certificate is proved only below an explicit capacity bound T_max"
    ]
   },
   {
@@ -10663,14 +11432,14 @@
    "curation": "machine-extracted",
    "kind": "numresult",
    "number": "10.66",
-   "title": "mesh, width and path",
+   "title": "mesh, width, path and time step",
    "chapter_file": "sec_law4_tau0.tex",
    "labels": [
     "tz:num:mesh"
    ],
-   "statement": "Parameters and method are those of Numerical result 10.56: $\\sz=\\Sigma=1$, $a=\\frac14$, $k=\\frac1{10}$, $F_c(k/3)=0.55848$, time step $h=2.5\\times10^{-4}$, three steps $h,2h,4h$ on one path, Richardson extrapolation $(8\\Pi(h)-6\\Pi(2h)+\\Pi(4h))/3$, and 60 blocks for the standard error. The estimator with control variate is cross-fitted: each half of the blocks uses the slope fitted on the other half. The column raw [truncated]",
+   "statement": "Parameters and method are those of Numerical result 10.56: $\\sz=\\Sigma=1$, $a=\\frac14$, $k=\\frac1{10}$, $F_c(k/3)=0.55848$, finest step $h$ in units of $10^{-4}$ ($h=2.5\\times10^{-4}$ except row 8, where $h=1.25\\times10^{-4}$), three steps $h,2h,4h$ on one path, Richardson extrapolation $(8\\Pi(h)-6\\Pi(2h)+\\Pi(4h))/3$, and 60 blocks for the standard error (horizon $T=5000$, and $T=10000$ in rows marked $^*$). The [truncated]",
    "key_hypotheses": [
-    "In the six rows with $(M,L)=(20,1.15)$, $V$ lies between $0.6381$ and $0.6388$; in the last three rows it is $0.5927$, $0.6695$ and $0.6033$."
+    "In the eight rows with $(M,L)=(20,1.15)$, $V$ lies between $0.6381$ and $0.6394$; in the last three rows it is $0.5927$, $0.6695$ and $0.6033$."
    ],
    "evidence_class": "numeric",
    "evidence_note": "Stated in the text as a numerical result.",
@@ -10681,10 +11450,13 @@
     "FAMA-S:rc:thm:univ"
    ],
    "parent_headlines": [
-    "FAMA-H050"
+    "FAMA-H050",
+    "FAMA-H055"
    ],
    "not_claimed": [
     "Excess over F_c(k/3) has no interval error bound",
+    "Threshold excess over F_c(k/3) has no interval error bound and no analytic mechanism",
+    "Transfer sweep was regex-guided and targeted, not a full line-by-line re-proof",
     "Weak construction; whether order flow is a functional of driving noises is open"
    ]
   },
@@ -10712,8 +11484,8 @@
     "FAMA-H047"
    ],
    "not_claimed": [
-    "Prescribed profiles under exact pricing, not equilibria of the capacity game",
-    "Three post-audit remarks are heuristic and used in no theorem"
+    "Prescribed profiles under exact pricing, not equilibria of the capacity game (proved non-equilibrium in FAMA-H052)",
+    "Remarks cl:rem:v0 and cl:rem:clockdecoy audited and corrected in v39.0"
    ]
   },
   {
@@ -10744,8 +11516,8 @@
     "FAMA-H047"
    ],
    "not_claimed": [
-    "Prescribed profiles under exact pricing, not equilibria of the capacity game",
-    "Three post-audit remarks are heuristic and used in no theorem"
+    "Prescribed profiles under exact pricing, not equilibria of the capacity game (proved non-equilibrium in FAMA-H052)",
+    "Remarks cl:rem:v0 and cl:rem:clockdecoy audited and corrected in v39.0"
    ]
   },
   {
@@ -10775,8 +11547,8 @@
     "FAMA-H047"
    ],
    "not_claimed": [
-    "Prescribed profiles under exact pricing, not equilibria of the capacity game",
-    "Three post-audit remarks are heuristic and used in no theorem"
+    "Prescribed profiles under exact pricing, not equilibria of the capacity game (proved non-equilibrium in FAMA-H052)",
+    "Remarks cl:rem:v0 and cl:rem:clockdecoy audited and corrected in v39.0"
    ]
   },
   {
@@ -10803,8 +11575,8 @@
     "FAMA-H047"
    ],
    "not_claimed": [
-    "Prescribed profiles under exact pricing, not equilibria of the capacity game",
-    "Three post-audit remarks are heuristic and used in no theorem"
+    "Prescribed profiles under exact pricing, not equilibria of the capacity game (proved non-equilibrium in FAMA-H052)",
+    "Remarks cl:rem:v0 and cl:rem:clockdecoy audited and corrected in v39.0"
    ]
   },
   {
@@ -10835,8 +11607,8 @@
     "FAMA-H047"
    ],
    "not_claimed": [
-    "Prescribed profiles under exact pricing, not equilibria of the capacity game",
-    "Three post-audit remarks are heuristic and used in no theorem"
+    "Prescribed profiles under exact pricing, not equilibria of the capacity game (proved non-equilibrium in FAMA-H052)",
+    "Remarks cl:rem:v0 and cl:rem:clockdecoy audited and corrected in v39.0"
    ]
   },
   {
@@ -10868,8 +11640,400 @@
     "FAMA-H047"
    ],
    "not_claimed": [
-    "Prescribed profiles under exact pricing, not equilibria of the capacity game",
-    "Three post-audit remarks are heuristic and used in no theorem"
+    "Prescribed profiles under exact pricing, not equilibria of the capacity game (proved non-equilibrium in FAMA-H052)",
+    "Remarks cl:rem:v0 and cl:rem:clockdecoy audited and corrected in v39.0"
+   ]
+  },
+  {
+   "id": "FAMA-S:df:lem:descent",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "lemma",
+   "number": "10.81",
+   "title": "one descent",
+   "chapter_file": "sec_law4_decoy_floor_ic.tex",
+   "labels": [
+    "df:lem:descent"
+   ],
+   "statement": "Over one complete descent from $2\\varepsilon^2$ to $\\varepsilon^2$, \\[ \\ln2\\ \\le\\int\\psi_t\\,dt\\ \\le\\ \\ln2+2\\Sigma h_0,\\qquad \\int\\frac{\\beta_t^2}{\\sz^2}\\,dt\\ \\le\\ \\frac{1+4\\Sigma h_0}{2\\varepsilon^2},\\qquad \\int\\beta_t\\,dt\\le2\\sz\\sqrt{h_0}. \\]",
+   "key_hypotheses": [],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H052"
+   ],
+   "not_claimed": [
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+   ]
+  },
+  {
+   "id": "FAMA-S:df:lem:two",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "lemma",
+   "number": "10.82",
+   "title": "two-world posterior",
+   "chapter_file": "sec_law4_decoy_floor_ic.tex",
+   "labels": [
+    "df:lem:two"
+   ],
+   "statement": "For a two-world profile there is a weak solution of the closed loop with $dQ=x\\,dt+\\sz\\,dB$, coins independent of $(\\mu_0,W,B)$ and $B$ independent of $(\\mu_0,W)$. In it, for every $t$ in a cycle $j\\ge1$: * given $\\FQ_t$ the coins are independent, and $\\Pp(c_i=1\\mid\\FQ_t)=w_i(t)$ for $i\\le j$; * given $\\FQ_t$ and the coins, $\\mu_t\\sim N\\bigl(\\hat Y_t+c_j\\delta_j(t),\\gamma_t\\bigr)$; * $p_t=\\hat [truncated]",
+   "key_hypotheses": [
+    "For a two-world profile there is a weak solution of the closed loop with $dQ=x\\,dt+\\sz\\,dB$, coins independent of $(\\mu_0,W,B)$ and $B$ independent of $(\\mu_0,W)$."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:cl:lem:cg"
+   ],
+   "parent_headlines": [
+    "FAMA-H052"
+   ],
+   "not_claimed": [
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+   ]
+  },
+  {
+   "id": "FAMA-S:df:thm:push",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "theorem",
+   "number": "10.84",
+   "title": "push decoy",
+   "chapter_file": "sec_law4_decoy_floor_ic.tex",
+   "labels": [
+    "df:thm:push"
+   ],
+   "statement": "Let $a\\ge0$, $q\\in(0,\\tfrac12)$, $\\lambda=\\ln((1-q)/q)$, and let $E,T_b,T_h,T_r>0$ satisfy \\begin{equation} E\\,e^{-aT_h}>2\\vk,\\qquad \\Lambda^*:=\\frac{E^2e^{2aT_b}}{4\\ln^22\\,\\Sigma\\,T_b}<\\frac\\lambda4 . \\end{equation} For every $\\delta_0>0$ there are tracking parameters $(\\varepsilon,h_0)$ for which the push decoy satisfies \\begin{align} \\limsup_{H\\to\\infty}V_H&\\le q\\,E^2e^{2aT_b}+\\delta_0,\\\\ [truncated]",
+   "key_hypotheses": [
+    "Let $a\\ge0$, $q\\in(0,\\tfrac12)$, $\\lambda=\\ln((1-q)/q)$, and let $E,T_b,T_h,T_r>0$ satisfy \\begin{equation} E\\,e^{-aT_h}>2\\vk,\\qquad \\Lambda^*:=\\frac{E^2e^{2aT_b}}{4\\ln^22\\,\\Sigma\\,T_b}<\\frac\\lambda4 ."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:df:lem:descent",
+    "FAMA-S:df:lem:two"
+   ],
+   "parent_headlines": [
+    "FAMA-H052"
+   ],
+   "not_claimed": [
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+   ]
+  },
+  {
+   "id": "FAMA-S:df:cor:log",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "corollary",
+   "number": "10.85",
+   "title": "the rate $F/\\ln(1/F)$, for $a\\ge0$",
+   "chapter_file": "sec_law4_decoy_floor_ic.tex",
+   "labels": [
+    "df:cor:log"
+   ],
+   "statement": "Let $a\\ge0$. There are $F_2>0$ and $C<\\infty$, depending on $(a,\\Sigma,\\sz,k)$, such that for every $F\\in(0,F_2)$ there is a privately randomised adapted profile with exact Bayesian pricing and capacity on demand for which $\\Pi\\ge F$ and \\[ V\\ \\le\\ \\frac{C\\,F}{\\ln(1/F)} . \\] One may take $C=18432\\,\\vk^2/(\\sz\\sqrt\\Sigma\\,\\ln2)$. In particular, for $a=0$ no bound $V\\ge\\underline\\kappa F$ with $\\underline\\kappa>0$ [truncated]",
+   "key_hypotheses": [
+    "Let $a\\ge0$."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:df:thm:push"
+   ],
+   "parent_headlines": [
+    "FAMA-H052"
+   ],
+   "not_claimed": [
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+   ]
+  },
+  {
+   "id": "FAMA-S:df:prop:speed",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "10.87",
+   "title": "speed limit, all profiles",
+   "chapter_file": "sec_law4_decoy_floor_ic.tex",
+   "labels": [
+    "df:prop:speed"
+   ],
+   "statement": "Let a profile be given, $s<t$, $T=t-s$, and let $\\xi_T$ be a centred Gaussian variable with variance $\\Sigma\\int_0^Te^{-2ar}dr\\le\\Sigma T$, independent of $e_s$. For every even convex $\\phi:\\mathbb R\\to[0,\\infty)$, \\[ \\E\\,\\phi(e_t)\\ \\le\\ \\E\\,\\phi\\bigl(2(e^{-aT}e_s+\\xi_T)\\bigr). \\] In particular \\[ \\E\\bigl(|e_t|-\\vk\\bigr)^+\\ \\le\\ \\tfrac12\\,\\E\\bigl(4|e_s|-\\vk\\bigr)^++2\\sqrt{\\Sigma T}\\, [truncated]",
+   "key_hypotheses": [
+    "Let a profile be given, $s<t$, $T=t-s$, and let $\\xi_T$ be a centred Gaussian variable with variance $\\Sigma\\int_0^Te^{-2ar}dr\\le\\Sigma T$, independent of $e_s$.",
+    "For every even convex $\\phi:\\mathbb R\\to[0,\\infty)$, \\[ \\E\\,\\phi(e_t)\\ \\le\\ \\E\\,\\phi\\bigl(2(e^{-aT}e_s+\\xi_T)\\bigr)."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H052"
+   ],
+   "not_claimed": [
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+   ]
+  },
+  {
+   "id": "FAMA-S:df:lem:coupling",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "lemma",
+   "number": "10.88",
+   "title": "Gaussian coupling",
+   "chapter_file": "sec_law4_decoy_floor_ic.tex",
+   "labels": [
+    "df:lem:coupling"
+   ],
+   "statement": "Let $X\\ge0$ with $0<\\E X^2<\\infty$ and let $Z$ be standard normal on the same probability space, with any dependence. Then \\[ \\E[XZ]\\le\\E X\\,\\sqrt{2\\ln\\frac{\\E X^2}{(\\E X)^2}} . \\]",
+   "key_hypotheses": [
+    "Let $X\\ge0$ with $0<\\E X^2<\\infty$ and let $Z$ be standard normal on the same probability space, with any dependence."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H052"
+   ],
+   "not_claimed": [
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+   ]
+  },
+  {
+   "id": "FAMA-S:df:prop:frozen",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "10.89",
+   "title": "harvest against a frozen signal, all profiles",
+   "chapter_file": "sec_law4_decoy_floor_ic.tex",
+   "labels": [
+    "df:prop:frozen"
+   ],
+   "statement": "Let a profile be given, $s<t$, and let $S\\ge0$ be a square-integrable $\\dfG_s$-measurable variable with $\\E S>0$ (if $S=0$ almost surely all terms below vanish). Then \\[ \\E\\Bigl[S\\int_s^t(x_r-\\hat x_r)\\,dr\\Bigr]=\\sz\\,\\E\\bigl[S\\,(I_t-I_s)\\bigr] \\le\\sz\\sqrt{t-s}\\ \\E S\\ \\sqrt{2\\ln\\frac{\\E S^2}{(\\E S)^2}} . \\] For $S=\\dfone_G$ with $\\Pp(G)=\\pi$ the right side is $\\pi\\,\\sz\\sqrt{2(t-s)\\ln(1/\\pi)}$.",
+   "key_hypotheses": [
+    "Let a profile be given, $s<t$, and let $S\\ge0$ be a square-integrable $\\dfG_s$-measurable variable with $\\E S>0$ (if $S=0$ almost surely all terms below vanish)."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:df:lem:coupling"
+   ],
+   "parent_headlines": [
+    "FAMA-H052"
+   ],
+   "not_claimed": [
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+   ]
+  },
+  {
+   "id": "FAMA-S:df:prop:acct",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "10.90",
+   "title": "accounting in two-world profiles",
+   "chapter_file": "sec_law4_decoy_floor_ic.tex",
+   "labels": [
+    "df:prop:acct"
+   ],
+   "statement": "Consider a two-world profile and a cycle $j\\ge1$. Write $\\Lambda_t=\\frac12\\int_{jP}^t\\Delta_j^2/\\sz^2\\,ds$, $r=1-w_j$, and $\\E^1$ for the expectation given $c_j=1$. * Speed. For $jP\\le s<t$, pathwise, $\\bigl|\\delta_j(t)-e^{-a(t-s)}\\delta_j(s)\\bigr|^2 \\le2\\bigl(\\Sigma(t-s)+\\gamma_s-\\gamma_t\\bigr)(\\Lambda_t-\\Lambda_s)$. * Budget. $r$ is a supermartingale under $\\Pp(\\,\\cdot\\mid c_j=1)$, and [truncated]",
+   "key_hypotheses": [
+    "Consider a two-world profile and a cycle $j\\ge1$.",
+    "For $jP\\le s<t$, pathwise, $\\bigl|\\delta_j(t)-e^{-a(t-s)}\\delta_j(s)\\bigr|^2 \\le2\\bigl(\\Sigma(t-s)+\\gamma_s-\\gamma_t\\bigr)(\\Lambda_t-\\Lambda_s)$."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:df:lem:two"
+   ],
+   "parent_headlines": [
+    "FAMA-H052"
+   ],
+   "not_claimed": [
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+   ]
+  },
+  {
+   "id": "FAMA-S:df:prop:family",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "10.91",
+   "title": "the logarithm is sharp for deterministic push schedules",
+   "chapter_file": "sec_law4_decoy_floor_ic.tex",
+   "labels": [
+    "df:prop:family"
+   ],
+   "statement": "Consider a two-world profile with $\\Delta_j=\\beta u_j+\\eta$, $\\beta\\eta=0$, a deterministic bias $u_j$ and any bounded nonanticipating harvest $\\eta$, and let $\\lambda\\ge0$. Let $\\mathcal P_j=\\E\\int w_j(r\\,\\eta\\,\\delta_j-\\vk|\\eta|)\\,dt$ be the profit of the harvest in cycle $j$ and $\\mathcal V_j$ the excess variance of the cycle. If $\\mathcal P_j>0$, let $t_1=\\inf\\{t:|\\delta_j(t)|>\\vk\\}$, $\\bar r_1=\\E^1r(t_1)$ and [truncated]",
+   "key_hypotheses": [
+    "Consider a two-world profile with $\\Delta_j=\\beta u_j+\\eta$, $\\beta\\eta=0$, a deterministic bias $u_j$ and any bounded nonanticipating harvest $\\eta$, and let $\\lambda\\ge0$.",
+    "Let $\\mathcal P_j=\\E\\int w_j(r\\,\\eta\\,\\delta_j-\\vk|\\eta|)\\,dt$ be the profit of the harvest in cycle $j$ and $\\mathcal V_j$ the excess variance of the cycle.",
+    "If $\\mathcal P_j>0$, let $t_1=\\inf\\{t:|\\delta_j(t)|>\\vk\\}$, $\\bar r_1=\\E^1r(t_1)$ and $\\bar\\gamma=\\sup_{t\\ge jP}\\gamma_t$."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:df:prop:acct"
+   ],
+   "parent_headlines": [
+    "FAMA-H052"
+   ],
+   "not_claimed": [
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+   ]
+  },
+  {
+   "id": "FAMA-S:df:prop:zero",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "10.94",
+   "title": "no silent mispriced states in equilibrium",
+   "chapter_file": "sec_law4_decoy_floor_ic.tex",
+   "labels": [
+    "df:prop:zero"
+   ],
+   "statement": "Let $x$ be a profile with price rule $\\mathfrak p$, and let $\\mathcal Z$ be a $\\dfG$-predictable set on which the price rule is insensitive to orders: for every bounded $\\dfG$-predictable $y$ that vanishes outside $\\mathcal Z$, $\\mathfrak p_t(Q+\\int_0^\\cdot y\\,ds)=\\mathfrak p_t(Q)$ for all $t$, almost surely. If $J(x;\\mathfrak p)>-\\infty$ and \\[ m=\\liminf_{H\\to\\infty}\\frac1H\\,\\E\\int_0^H\\dfone_{\\mathcal [truncated]",
+   "key_hypotheses": [
+    "Let $x$ be a profile with price rule $\\mathfrak p$, and let $\\mathcal Z$ be a $\\dfG$-predictable set on which the price rule is insensitive to orders: for every bounded $\\dfG$-predictable $y$ that vanishes outside $\\mathcal Z$, $\\mathfrak [truncated]",
+    "If $J(x;\\mathfrak p)>-\\infty$ and \\[ m=\\liminf_{H\\to\\infty}\\frac1H\\,\\E\\int_0^H\\dfone_{\\mathcal Z}(t)\\,(|e_t|-\\vk)^+\\,dt>0 , \\] then $\\sup_{x'}J(x';\\mathfrak p)=\\infty$, and $x$ is not an equilibrium."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [],
+   "parent_headlines": [
+    "FAMA-H052"
+   ],
+   "not_claimed": [
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+   ]
+  },
+  {
+   "id": "FAMA-S:df:cor:silent",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "corollary",
+   "number": "10.95",
+   "title": "",
+   "chapter_file": "sec_law4_decoy_floor_ic.tex",
+   "labels": [
+    "df:cor:silent"
+   ],
+   "statement": "None of the following profiles is an equilibrium, and against each of their price rules the trader's payoff is unbounded: the Gaussian burst schedule of Theorem 10.41, the clockless rule of Theorem 10.70, the mirror decoy of Theorem 10.74, and the push decoy of Theorem 10.84.",
+   "key_hypotheses": [],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:cl:thm:clockless",
+    "FAMA-S:cl:thm:decoy",
+    "FAMA-S:df:thm:push",
+    "FAMA-S:gf:thm:zero"
+   ],
+   "parent_headlines": [
+    "FAMA-H052"
+   ],
+   "not_claimed": [
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+   ]
+  },
+  {
+   "id": "FAMA-S:df:prop:fake",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "proposition",
+   "number": "10.96",
+   "title": "the coin is not incentive compatible",
+   "chapter_file": "sec_law4_decoy_floor_ic.tex",
+   "labels": [
+    "df:prop:fake"
+   ],
+   "statement": "In the push decoy of Theorem 10.84, let $G_1$ and $G_0$ be the expected profits of one cycle $j\\ge1$ in the decoy branch and in the honest branch. They do not depend on the other coins, and with $2\\varepsilon^2<4k/\\pi$: * $G_0=\\int_{\\rm cycle}\\beta\\sqrt\\gamma\\,(\\sqrt\\gamma-\\vk\\sqrt{2/\\pi})\\,dt<0$; * $G_1\\ge M\\bigl(\\tfrac12Ee^{-aT_h}-\\vk\\bigr)\\bigl(1-e^{-\\lambda/8}\\bigr)\\bigl(T_h(1-2\\Sigma [truncated]",
+   "key_hypotheses": [
+    "In the push decoy of Theorem 10.84, let $G_1$ and $G_0$ be the expected profits of one cycle $j\\ge1$ in the decoy branch and in the honest branch.",
+    "For the parameters of Corollary 10.85 the deviation multiplies the profit by more than $1/q$."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:df:cor:log",
+    "FAMA-S:df:lem:two",
+    "FAMA-S:df:thm:push"
+   ],
+   "parent_headlines": [
+    "FAMA-H052"
+   ],
+   "not_claimed": [
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
+   ]
+  },
+  {
+   "id": "FAMA-S:df:thm:coin",
+   "record_type": "statement",
+   "curation": "machine-extracted",
+   "kind": "theorem",
+   "number": "10.97",
+   "title": "the decoy harvest does not survive a rational coin",
+   "chapter_file": "sec_law4_decoy_floor_ic.tex",
+   "labels": [
+    "df:thm:coin"
+   ],
+   "statement": "Let $2\\varepsilon^2<4k/\\pi$. In every equilibrium $q^*$ of the coin game the trader's profit is negative: $J(q^*;q^*)\\le G_0/P<0$. If $G_1(\\hat q)>G_0$ for a belief $\\hat q\\in(0,1)$, which holds for every small $\\hat q>0$ under the hypotheses of Theorem 10.84, then $\\hat q$ is not an equilibrium: the unique best response to it is to fake in every cycle.",
+   "key_hypotheses": [
+    "Let $2\\varepsilon^2<4k/\\pi$.",
+    "If $G_1(\\hat q)>G_0$ for a belief $\\hat q\\in(0,1)$, which holds for every small $\\hat q>0$ under the hypotheses of Theorem 10.84, then $\\hat q$ is not an equilibrium: the unique best response to it is to fake in every cycle."
+   ],
+   "evidence_class": "analytic-prose",
+   "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter 15.",
+   "lean_modules": [],
+   "prose_gap": "See parent headline record.",
+   "depends_on": [
+    "FAMA-S:df:prop:fake",
+    "FAMA-S:df:thm:push"
+   ],
+   "parent_headlines": [
+    "FAMA-H052"
+   ],
+   "not_claimed": [
+    "Lower bound inside deterministic push schedules carries factor rbar_1",
+    "Sublinear rates apply to prescribed profiles under exact pricing, not equilibria"
    ]
   },
   {
@@ -20372,6 +21536,38 @@
    "used_by": [
     "FAMA-H051",
     "FAMA-S:hf:thm:floor"
+   ]
+  },
+  {
+   "path": "lean/v390_cores/RoundTripCertificateCore.lean",
+   "library": "FamaV390",
+   "theorem_lemma_count": 14,
+   "used_by": [
+    "FAMA-H046",
+    "FAMA-H056",
+    "FAMA-S:jbs:prop:path"
+   ]
+  },
+  {
+   "path": "lean/v390_cores/ReversePinskerBinaryCore.lean",
+   "library": "FamaV390",
+   "theorem_lemma_count": 27,
+   "used_by": [
+    "FAMA-H048",
+    "FAMA-H056",
+    "FAMA-S:ld:thm:log",
+    "FAMA-S:lv:lem:two",
+    "FAMA-S:lv:prop:bin"
+   ]
+  },
+  {
+   "path": "lean/v390_cores/CubicInsiderCapCore.lean",
+   "library": "FamaV390",
+   "theorem_lemma_count": 12,
+   "used_by": [
+    "FAMA-H049",
+    "FAMA-H056",
+    "FAMA-S:ji:thm:limit"
    ]
   }
  ]

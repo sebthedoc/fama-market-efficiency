@@ -1,9 +1,15 @@
-\begin{thebibliography}{179}
+\begin{thebibliography}{193}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[A{\"i}t-Sahalia and Jacod(2008)]{aitsahaliajacod2008}
+Yacine A{\"i}t-Sahalia and Jean Jacod.
+\newblock Fisher's information for discretely sampled {L}{\'e}vy processes.
+\newblock \emph{Econometrica}, 76\penalty0 (4):\penalty0 727--761, 2008.
+\newblock \doi{10.1111/j.1468-0262.2008.00858.x}.
 
 \bibitem[Admati and Pfleiderer(1986)]{admatipfleiderer1986}
 Anat~R. Admati and Paul Pfleiderer.
@@ -17,12 +23,6 @@ Anat~R. Admati and Paul Pfleiderer.
 \newblock Selling and trading on information in financial markets.
 \newblock \emph{American Economic Review}, 78\penalty0 (2):\penalty0 96--103,
   1988.
-
-\bibitem[A{\"i}t-Sahalia and Jacod(2008)]{aitsahaliajacod2008}
-Yacine A{\"i}t-Sahalia and Jean Jacod.
-\newblock Fisher's information for discretely sampled {L}{\'e}vy processes.
-\newblock \emph{Econometrica}, 76\penalty0 (4):\penalty0 727--761, 2008.
-\newblock \doi{10.1111/j.1468-0262.2008.00858.x}.
 
 \bibitem[Albuquerque et~al.(2020)Albuquerque, Song, and Yao]{albuquerquesongyao2020}
 Rui Albuquerque, Shiyun Song, and Chen Yao.
@@ -166,6 +166,18 @@ Peter Bank, H.~Mete Soner, and Moritz Vo{\ss}.
   215--239, 2017.
 \newblock \doi{10.1007/s11579-016-0178-4}.
 
+\bibitem[Bash et~al.(2013)Bash, Goeckel, and Towsley]{bashgoeckeltowsley2013}
+Boulat~A. Bash, Dennis Goeckel, and Don Towsley.
+\newblock Limits of reliable communication with low probability of detection on {AWGN} channels.
+\newblock \emph{IEEE Journal on Selected Areas in Communications}, 31\penalty0 (9):\penalty0 1921--1930, 2013.
+\newblock \doi{10.1109/jsac.2013.130923}.
+
+\bibitem[Bene{\v{s}}(1971)]{benes1971}
+V.~E. Bene{\v{s}}.
+\newblock Existence of optimal stochastic control laws.
+\newblock \emph{SIAM Journal on Control}, 9\penalty0 (3):\penalty0 446--472, 1971.
+\newblock \doi{10.1137/0309034}.
+
 \bibitem[Bene{\v{s}}(1981)]{benes1981}
 V.~E. Bene{\v{s}}.
 \newblock Exact finite-dimensional filters for certain diffusions with
@@ -180,12 +192,24 @@ Dan Bernhardt and Bart Taub.
   2008.
 \newblock \doi{10.1111/j.1540-6261.2008.01400.x}.
 
+\bibitem[Bernhardt et~al.(2010)Bernhardt, Seiler, and Taub]{bernhardtseilertaub2010}
+Dan Bernhardt, P.~Seiler, and B.~Taub.
+\newblock Speculative dynamics.
+\newblock \emph{Economic Theory}, 44\penalty0 (1):\penalty0 1--52, 2010.
+\newblock \doi{10.1007/s00199-009-0456-y}.
+
 \bibitem[Biais et~al.(2015)Biais, Foucault, and Moinas]{biaisfoucaultmoinas2015}
 Bruno Biais, Thierry Foucault, and Sophie Moinas.
 \newblock Equilibrium fast trading.
 \newblock \emph{Journal of Financial Economics}, 116\penalty0 (2):\penalty0
   292--313, 2015.
 \newblock \doi{10.1016/j.jfineco.2015.03.004}.
+
+\bibitem[Binette(2019)]{binette2019}
+Olivier Binette.
+\newblock A note on reverse {P}insker inequalities.
+\newblock \emph{IEEE Transactions on Information Theory}, 65\penalty0 (7):\penalty0 4094--4096, 2019.
+\newblock \doi{10.1109/TIT.2019.2896192}.
 
 \bibitem[Bleuler et~al.(2020)Bleuler, Lapidoth, and Pfister]{bleulerlapidothpfister2020}
 C{\'e}dric Bleuler, Amos Lapidoth, and Christoph Pfister.
@@ -268,17 +292,17 @@ Eric Budish, Peter Cramton, and John Shim.
   1547--1621, 2015.
 \newblock \doi{10.1093/qje/qjv027}.
 
-\bibitem[Cabrales et~al.(2026)Cabrales, Curello, Gossner, and Serrano]{cabralescurellogossnerserrano2026}
-Antonio Cabrales, Gregorio Curello, Olivier Gossner, and Roberto Serrano.
-\newblock Comparative statics of information acquisition and risk aversion.
-\newblock Preprint, arXiv:2609.12149, September 2026.
-
 \bibitem[Cabrales et~al.(2013)Cabrales, Gossner, and Serrano]{cabralesgossnerserrano2013}
 Antonio Cabrales, Olivier Gossner, and Roberto Serrano.
 \newblock Entropy and the value of information for investors.
 \newblock \emph{American Economic Review}, 103\penalty0 (1):\penalty0
   360--377, 2013.
 \newblock \doi{10.1257/aer.103.1.360}.
+
+\bibitem[Cabrales et~al.(2026)Cabrales, Curello, Gossner, and Serrano]{cabralescurellogossnerserrano2026}
+Antonio Cabrales, Gregorio Curello, Olivier Gossner, and Roberto Serrano.
+\newblock Comparative statics of information acquisition and risk aversion.
+\newblock Preprint, arXiv:2609.12149, September 2026.
 
 \bibitem[Caldentey and Stacchetti(2010)]{caldenteystacchetti2010}
 Ren{\'e} Caldentey and Ennio Stacchetti.
@@ -306,6 +330,18 @@ Umut {\c{C}}etin and Albina Danilova.
 \newblock Springer, New York, 2018.
 \newblock \doi{10.1007/978-1-4939-8835-8}.
 
+\bibitem[{\c{C}}etin and Larsen(2024)]{cetinlarsen2024}
+Umut {\c{C}}etin and Kasper Larsen.
+\newblock Is {K}yle's equilibrium model stable?
+\newblock \emph{Mathematics and Financial Economics}, 18:\penalty0 623--639,
+  2024.
+\newblock \doi{10.1007/s11579-024-00364-0}.
+
+\bibitem[{\c{C}}etin and Lin(2026)]{cetinlin2026}
+Umut {\c{C}}etin and Mingwei Lin.
+\newblock A limit order market with uncertain informed trading participation.
+\newblock Preprint, arXiv:2607.04221, July 2026.
+
 \bibitem[{\c{C}}etin(2018)]{cetin2018}
 Umut {\c{C}}etin.
 \newblock Financial equilibrium with asymmetric information and random horizon.
@@ -319,18 +355,6 @@ Umut {\c{C}}etin.
 \newblock \emph{Journal of Economic Theory}, 228:\penalty0 106061, 2025.
 \newblock \doi{10.1016/j.jet.2025.106061}.
 
-\bibitem[{\c{C}}etin and Larsen(2024)]{cetinlarsen2024}
-Umut {\c{C}}etin and Kasper Larsen.
-\newblock Is {K}yle's equilibrium model stable?
-\newblock \emph{Mathematics and Financial Economics}, 18:\penalty0 623--639,
-  2024.
-\newblock \doi{10.1007/s11579-024-00364-0}.
-
-\bibitem[{\c{C}}etin and Lin(2026)]{cetinlin2026}
-Umut {\c{C}}etin and Mingwei Lin.
-\newblock A limit order market with uncertain informed trading participation.
-\newblock Preprint, arXiv:2607.04221, July 2026.
-
 \bibitem[Chabakauri et~al.(2022)Chabakauri, Yuan, and Zachariadis]{chabakauri2022}
 Georgy Chabakauri, Kathy Yuan, and Konstantinos~E. Zachariadis.
 \newblock Multi-asset noisy rational expectations equilibrium with contingent
@@ -339,11 +363,17 @@ Georgy Chabakauri, Kathy Yuan, and Konstantinos~E. Zachariadis.
   2445--2490, 2022.
 \newblock \doi{10.1093/restud/rdab081}.
 
-\bibitem[Chakraborty and Y{\i}lmaz(2004)]{chakrabortyyilmaz2004jet}
+\bibitem[Chakraborty and Y{\i}lmaz(2004a)]{chakrabortyyilmaz2004jet}
 Archishman Chakraborty and Bilge Y{\i}lmaz.
 \newblock Informed manipulation.
-\newblock \emph{Journal of Economic Theory}, 114\penalty0 (1):\penalty0 132--152, 2004.
+\newblock \emph{Journal of Economic Theory}, 114\penalty0 (1):\penalty0 132--152, 2004a.
 \newblock \doi{10.1016/S0022-0531(03)00101-7}.
+
+\bibitem[Chakraborty and Y{\i}lmaz(2004b)]{chakrabortyyilmaz2004jfm}
+Archishman Chakraborty and Bilge Y{\i}lmaz.
+\newblock Manipulation in market order models.
+\newblock \emph{Journal of Financial Markets}, 7\penalty0 (2):\penalty0 187--206, 2004b.
+\newblock \doi{10.1016/j.finmar.2003.11.001}.
 
 \bibitem[Chau and Vayanos(2008)]{chauvayanos2008}
 Minh Chau and Dimitri Vayanos.
@@ -421,17 +451,17 @@ Jak{\v{s}}a Cvitani{\'c} and Ioannis Karatzas.
 \newblock \emph{Bernoulli}, 7\penalty0 (1):\penalty0 79--97, 2001.
 \newblock \doi{10.2307/3318603}.
 
-\bibitem[Da~Prato and Zabczyk(1992)]{dapratozabczyk1992}
-Giuseppe Da~Prato and Jerzy Zabczyk.
-\newblock \emph{Stochastic Equations in Infinite Dimensions}.
-\newblock Cambridge University Press, Cambridge, 1992.
-
 \bibitem[D{\'a}vila and Parlatore(2021)]{davilaparlatore2021}
 Eduardo D{\'a}vila and Cecilia Parlatore.
 \newblock Trading costs and informational efficiency.
 \newblock \emph{The Journal of Finance}, 76\penalty0 (3):\penalty0 1471--1539,
   2021.
 \newblock \doi{10.1111/jofi.13008}.
+
+\bibitem[Da~Prato and Zabczyk(1992)]{dapratozabczyk1992}
+Giuseppe Da~Prato and Jerzy Zabczyk.
+\newblock \emph{Stochastic Equations in Infinite Dimensions}.
+\newblock Cambridge University Press, Cambridge, 1992.
 
 \bibitem[Davis(1980)]{davis1980}
 Mark H.~A. Davis.
@@ -466,6 +496,12 @@ Jerome~B. Detemple.
 \newblock \emph{The Journal of Finance}, 41\penalty0 (2):\penalty0 383--391,
   1986.
 \newblock \doi{10.1111/j.1540-6261.1986.tb05043.x}.
+
+\bibitem[Diaconis and Saloff-Coste(1996)]{diaconissaloffcoste1996}
+P.~Diaconis and L.~Saloff-Coste.
+\newblock Logarithmic {S}obolev inequalities for finite {M}arkov chains.
+\newblock \emph{The Annals of Applied Probability}, 6\penalty0 (3):\penalty0 695--750, 1996.
+\newblock \doi{10.1214/aoap/1034968224}.
 
 \bibitem[Dugast and Foucault(2018)]{dugastfoucault2018}
 J{\'e}r{\^o}me Dugast and Thierry Foucault.
@@ -622,6 +658,12 @@ Gerard Gennotte.
   1986.
 \newblock \doi{10.1111/j.1540-6261.1986.tb04538.x}.
 
+\bibitem[Georgiou and Lindquist(2013)]{georgioulindquist2013}
+Tryphon~T. Georgiou and Anders Lindquist.
+\newblock The separation principle in stochastic control, redux.
+\newblock \emph{IEEE Transactions on Automatic Control}, 58\penalty0 (10):\penalty0 2481--2494, 2013.
+\newblock \doi{10.1109/TAC.2013.2259207}.
+
 \bibitem[Gill and Levit(1995)]{gilllevit1995}
 Richard~D. Gill and Boris~Y. Levit.
 \newblock Applications of the van {T}rees inequality: a {B}ayesian {C}ram{\'e}r-{R}ao bound.
@@ -717,6 +759,25 @@ Shiyang Huang and Bart~Zhou Yueshen.
 \newblock \emph{Management Science}, 67\penalty0 (6):\penalty0 3492--3518,
   2021.
 \newblock \doi{10.1287/mnsc.2020.3669}.
+
+\bibitem[Huddart et~al.(2001)Huddart, Hughes, and Levine]{huddarthugheslevine2001}
+Steven Huddart, John~S. Hughes, and Carolyn~B. Levine.
+\newblock Public disclosure and dissimulation of insider trades.
+\newblock \emph{Econometrica}, 69\penalty0 (3):\penalty0 665--681, 2001.
+\newblock \doi{10.1111/1468-0262.00209}.
+
+\bibitem[Huo and Takayama(2025)]{huotakayama2025}
+Zhen Huo and Naoki Takayama.
+\newblock Rational expectations models with higher-order beliefs.
+\newblock \emph{Review of Economic Studies}, 92\penalty0 (5):\penalty0 3138--3173, 2025.
+\newblock \doi{10.1093/restud/rdae096}.
+
+\bibitem[K{\"u}hn and Lorenz(2025)]{kuhnlorenz2025}
+Christoph K{\"u}hn and Christopher Lorenz.
+\newblock Insider trading in discrete time {K}yle games.
+\newblock \emph{Mathematics and Financial Economics}, 19\penalty0 (1):\penalty0
+  39--66, 2025.
+\newblock \doi{10.1007/s11579-024-00376-w}.
 
 \bibitem[Kacperczyk and Pagnotta(2019)]{kacperczykpagnotta2019}
 Marcin Kacperczyk and Emiliano~S. Pagnotta.
@@ -829,13 +890,6 @@ Dmitry Kramkov and Yan Xu.
   294--326, 2022.
 \newblock \doi{10.1214/21-AAP1678}.
 
-\bibitem[K{\"u}hn and Lorenz(2025)]{kuhnlorenz2025}
-Christoph K{\"u}hn and Christopher Lorenz.
-\newblock Insider trading in discrete time {K}yle games.
-\newblock \emph{Mathematics and Financial Economics}, 19\penalty0 (1):\penalty0
-  39--66, 2025.
-\newblock \doi{10.1007/s11579-024-00376-w}.
-
 \bibitem[Kunita(1990)]{kunita1990}
 Hiroshi Kunita.
 \newblock \emph{Stochastic Flows and Stochastic Differential Equations}.
@@ -891,12 +945,23 @@ Robert~S. Liptser and Albert~N. Shiryaev.
   2001.
 \newblock \doi{10.1007/978-3-662-10028-8}.
 
+\bibitem[Ma et~al.(2017)Ma, Sun, and Zhou]{masunzhou2017}
+Jin Ma, Rentao Sun, and Yonghui Zhou.
+\newblock {K}yle--{B}ack equilibrium models and linear conditional mean-field {SDE}s.
+\newblock arXiv:1711.03223, 2017.
+
 \bibitem[Makowski(1986)]{makowski1986}
 Armand~M. Makowski.
 \newblock Filtering formulae for partially observed linear systems with
   non-{G}aussian initial conditions.
 \newblock \emph{Stochastics}, 16\penalty0 (1--2):\penalty0 1--24, 1986.
 \newblock \doi{10.1080/17442508608833364}.
+
+\bibitem[Makur and Zheng(2020)]{makurzheng2020}
+A.~Makur and L.~Zheng.
+\newblock Comparison of contraction coefficients for $f$-divergences.
+\newblock \emph{Problems of Information Transmission}, 56\penalty0 (2):\penalty0 103--156, 2020.
+\newblock \doi{10.1134/S0032946020020015}.
 
 \bibitem[Mancini(2009)]{mancini2009}
 Cecilia Mancini.
@@ -995,16 +1060,16 @@ Elizabeth~R. Odders-White and Mark~J. Ready.
   119--157, 2006.
 \newblock \doi{10.1093/rfs/hhj004}.
 
+\bibitem[P{\'a}lv{\"o}lgyi and Venter(2015)]{palvolgyiventer2015}
+D{\"o}m{\"o}t{\"o}r P{\'a}lv{\"o}lgyi and Gyuri Venter.
+\newblock Multiple equilibria in noisy rational expectations economies.
+\newblock Working paper, 7 November 2015.
+
 \bibitem[Pagnotta and Philippon(2018)]{pagnottaphilippon2018}
 Emiliano~S. Pagnotta and Thomas Philippon.
 \newblock Competing on speed.
 \newblock \emph{Econometrica}, 86\penalty0 (3):\penalty0 1067--1115, 2018.
 \newblock \doi{10.3982/ECTA10762}.
-
-\bibitem[P{\'a}lv{\"o}lgyi and Venter(2015)]{palvolgyiventer2015}
-D{\"o}m{\"o}t{\"o}r P{\'a}lv{\"o}lgyi and Gyuri Venter.
-\newblock Multiple equilibria in noisy rational expectations economies.
-\newblock Working paper, 7 November 2015.
 
 \bibitem[Pardoux(1979)]{pardoux1979}
 {\'E}tienne Pardoux.
@@ -1012,6 +1077,12 @@ D{\"o}m{\"o}t{\"o}r P{\'a}lv{\"o}lgyi and Gyuri Venter.
   processes.
 \newblock \emph{Stochastics}, 3:\penalty0 127--167, 1979.
 \newblock \doi{10.1080/17442507908833142}.
+
+\bibitem[Pearlman and Sargent(2005)]{pearlmansargent2005}
+Joseph~G. Pearlman and Thomas~J. Sargent.
+\newblock Knowing the forecasts of others.
+\newblock \emph{Review of Economic Dynamics}, 8\penalty0 (2):\penalty0 480--497, 2005.
+\newblock \doi{10.1016/j.red.2004.10.011}.
 
 \bibitem[Price(1958)]{price1958}
 Robert Price.
@@ -1078,6 +1149,17 @@ Yuliy Sannikov.
 \newblock \emph{The Review of Economic Studies}, 75\penalty0 (3):\penalty0
   957--984, 2008.
 \newblock \doi{10.1111/j.1467-937X.2008.00486.x}.
+
+\bibitem[Sason and Verd{\'u}(2016)]{sasonverdu2016}
+Igal Sason and Sergio Verd{\'u}.
+\newblock $f$-divergence inequalities.
+\newblock \emph{IEEE Transactions on Information Theory}, 62\penalty0 (11):\penalty0 5973--6006, 2016.
+\newblock \doi{10.1109/TIT.2016.2603151}.
+
+\bibitem[Sason(2026)]{sason2026}
+Igal Sason.
+\newblock Relative entropy under ordered chi-squared constraints: sharp bounds and extremizers.
+\newblock arXiv:2611.24607, 2026.
 
 \bibitem[Shannon(1948)]{shannon1948}
 Claude~E. Shannon.
@@ -1188,12 +1270,6 @@ Yihong Xia.
   2001.
 \newblock \doi{10.1111/0022-1082.00323}.
 
-\bibitem[Yang(2020)]{mingyang2020}
-Ming Yang.
-\newblock Optimality of debt under flexible information acquisition.
-\newblock \emph{The Review of Economic Studies}, 87\penalty0 (1):\penalty0 487--536, 2020.
-\newblock \doi{10.1093/restud/rdz035}.
-
 \bibitem[Yang and Zhu(2020)]{yangzhu2020}
 Liyan Yang and Haoxiang Zhu.
 \newblock Back-running: seeking and hiding fundamental information in order
@@ -1201,5 +1277,11 @@ Liyan Yang and Haoxiang Zhu.
 \newblock \emph{The Review of Financial Studies}, 33\penalty0 (4):\penalty0
   1484--1533, 2020.
 \newblock \doi{10.1093/rfs/hhz070}.
+
+\bibitem[Yang(2020)]{mingyang2020}
+Ming Yang.
+\newblock Optimality of debt under flexible information acquisition.
+\newblock \emph{The Review of Economic Studies}, 87\penalty0 (1):\penalty0 487--536, 2020.
+\newblock \doi{10.1093/restud/rdz035}.
 
 \end{thebibliography}

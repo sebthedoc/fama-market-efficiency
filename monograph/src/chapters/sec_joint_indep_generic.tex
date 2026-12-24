@@ -1,0 +1,790 @@
+% ===== module igr: independent private research at generic costs, and the round-trip condition on transition paths (continues Section 7.13, module ji) =====
+\begingroup
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\av}{}\renewcommand{\av}[1]{\langle #1\rangle}
+\section[Independent research at generic costs, and round trips on the transition path]{Independent research at generic costs, and the round-trip condition on the transition path}\label{igr:sec}
+
+Section~\ref{ji:sec} left two gaps. The equilibrium with independent
+desks was solved on a one-parameter family of costs only, and the
+condition that makes a solved transition path an equilibrium, the absence
+of a profitable round trip, was proved near the largest capacity rent and
+checked by a sufficient test elsewhere. Both gaps come from the same
+difficulty: an object that is easy to compute when it is stationary and
+finite has to be controlled when it is neither.
+
+For independent desks the difficulty is the dimension of what an insider
+must remember. If the rivals condition their orders on a private
+statistic of dimension \(K\), the exact best response conditions on one of
+dimension \(K+1\) (Proposition~\ref{igr:prop:br}). A finite equilibrium
+therefore needs one cancellation, which is one equation more than there
+are unknowns, and the three-state closure of
+Theorem~\ref{ji:thm:closure} is the case \(K=1\) of that count. What
+replaces the closure at generic costs is a hierarchy: the \(K\)-th
+profile is a finite linear profile whose distance from equilibrium is one
+number \(\varepsilon_K\), the gain of the exact best response against it,
+and that number is computed without truncation error
+(Theorem~\ref{igr:thm:eps}). In every computed economy \(\varepsilon_K\)
+falls geometrically, by a factor of at least 10 (up to \(10^4\)) per
+added state, and reaches rounding error at five to fourteen states
+(Numerical result~\ref{igr:num:hier}). Equilibria at prescribed generic
+capacity rent and research cost are solved in this way
+(Numerical result~\ref{igr:num:generic}). Two statements of
+Section~\ref{ji:sec:indep} turn out to be properties of the closure
+family and not of independent research: the excess over the joint floor
+has a positive research part at generic costs, and four or five insiders
+who pay for their own research can earn a positive rent.
+
+For the transition path the difficulty is a price coefficient that moves.
+The round-trip form \eqref{jbs:eq:Q} is tridiagonal in the displacement
+of the gap after trade, so its sign is decided by a scalar recursion
+(Theorem~\ref{igr:thm:chain}). On a solution of the transition system
+\eqref{jbs:eq:path} the coefficients of that recursion are given by the
+first-order condition, and one certificate, that the gap after trade
+never falls faster than by the factor \(c_1\theta_{t+1}\phi_t\) per batch,
+reduces to an inequality in the trade share \(y_t\) alone
+(Theorem~\ref{igr:thm:gap}). In the lot corner this inequality holds on
+every solution, for every capacity rent, every number of insiders and
+every batch length (Theorem~\ref{igr:thm:lot}). With a moving
+fundamental it holds below an explicit capacity
+(Proposition~\ref{igr:prop:prim}) and on all 958 random paths computed;
+a proof for all capacities is open.
+
+\subsection{Independent private signals at generic costs}\label{igr:sec:indep}
+
+The game is that of Section~\ref{ji:sec:indep}:
+\(d\mu=-a\mu\,dt+\sqrt\Sigma\,dW\), signals
+\(dy_j=\mu\,dt+\tau^{-1/2}dW_j\), order flow
+\(dY=\sum_jx_j\,dt+\sigma\,dB\), price \(p=\E[\mu\mid Y]\), payoff
+\(\av{x_i(\mu-p)-x_i^2/(2T)}-kT-\chi\tau\) with
+\(\av f=\nu\int_0^\infty e^{-\nu t}\E f_t\,dt\), all processes stationary at
+\(t=0\), \(N\ge2\) and \(n=N-1\).
+
+\begin{definition}[finite profile]\label{igr:def:profile}
+A \emph{finite profile} of dimension \(K\) is a triple \((F,G,c)\) with
+\(F\in\mathbb R^{K\times K}\) stable and \(G,c\in\mathbb R^K\). Insider
+\(j\) keeps the private statistic
+\(d\zeta_j=F\zeta_j\,dt+G\,dy_j\) and submits
+\[
+ x_j=c^\top\bigl(\zeta_j-\E[\zeta_j\mid Y]\bigr).
+\]
+Its \emph{private transfer function} is \(f(s)=c^\top(s-F)^{-1}G\), and the
+profile is \emph{minimal} if \(f\) has degree \(K\).
+\end{definition}
+
+The orders of a finite profile have no public component, so
+\(\E[\sum_jx_j\mid Y]=0\). The profile of
+Theorem~\ref{ji:thm:closure} is the finite profile of dimension one with
+\(F=-(\kappa+h)\), \(G=\tau\Gamma\) and \(c=\beta\), in the notation used
+there: the estimate \(m_j\) responds to \(dy_j\) with gain \(\tau\Gamma\)
+and decays at the rate \(a+\tau\Gamma+g\beta(1+nc)=\kappa+h\) when the
+order flow is held fixed.
+
+\begin{lemma}[the market]\label{igr:lem:market}
+Let all insiders follow a finite profile. Put \(Z=\sum_j\zeta_j\),
+\(\tilde c=(0,c^\top)^\top\),
+\[
+ A_\pi=\begin{pmatrix}-a&0\\ NG&F\end{pmatrix},\qquad
+ Q_\pi=\begin{pmatrix}\Sigma&0\\0&\tfrac N\tau GG^\top\end{pmatrix},
+\]
+and let \(R_\pi\) be the positive semidefinite solution of
+\(A_\pi R_\pi+R_\pi A_\pi^\top+Q_\pi-R_\pi\tilde c\tilde c^\top R_\pi/\sigma^2=0\),
+with \(K_\pi=R_\pi\tilde c/\sigma^2\). Then \(Y/\sigma\) is a Brownian
+motion in the public filtration, \(\pi=(p,\E[Z\mid Y])\) solves
+\(d\pi=A_\pi\pi\,dt+K_\pi\,dY\), and with \(\lambda\) the first entry of
+\(K_\pi\) and \(V=\E(\mu-p)^2\) the first diagonal entry of \(R_\pi\),
+\[
+ dp=-ap\,dt+\lambda\,dY,\qquad \lambda^2\sigma^2=\Sigma-2aV,\qquad
+ \E\,x_j(\mu-p)=\frac{\lambda\sigma^2}N,\qquad
+ \E\,x_j^2=c^\top\Bigl(\frac{R_{ZZ}}{N^2}+X\Bigr)c ,
+\]
+where \(R_{ZZ}\) is the block of \(R_\pi\) that belongs to \(Z\) and
+\(FX+XF^\top+(1-\tfrac1N)GG^\top/\tau=0\).
+\end{lemma}
+\begin{proof}
+The state \((\mu,Z)\) has drift matrix \(A_\pi\) and noise covariance
+\(Q_\pi\). Because \(\E[\sum_jx_j\mid Y]=0\), the order flow is
+\(dY=\tilde c^\top\bigl((\mu,Z)-\pi\bigr)dt+\sigma\,dB\), which is the
+innovation of the Kalman--Bucy filter of \((\mu,Z)\); \(A_\pi\) is stable,
+so the Riccati equation has exactly one positive semidefinite solution and
+it is stabilising. The gain on the innovation is the covariance of the
+state error with the flow, divided by \(\sigma^2\); its first entry is
+\(\lambda=\E[(\mu-p)\sum_jx_j]/\sigma^2\), which with symmetry gives the
+revenue. The variance equation of \(\mu-p\) is
+\(0=-2aV+\Sigma+\lambda^2\sigma^2-2\lambda\cdot\lambda\sigma^2\). Finally
+\(\zeta_j-\E[\zeta_j\mid Y]=(\zeta_j-Z/N)+(Z-\E[Z\mid Y])/N\); the first
+term is driven by \(W_j-\frac1N\sum_lW_l\) and is independent of the
+second, and its covariance is \(X\).
+\end{proof}
+
+\subsubsection*{The exact best response adds one state}
+
+Let the rivals of insider \(i\) and the market follow a finite profile,
+and let insider \(i\) have precision \(\tau'\) and capacity \(T'\). Put
+\(Z_{-i}=\sum_{j\ne i}\zeta_j\), \(e_1=(1,0,\dots,0)^\top\in\mathbb R^{K+1}\),
+\[
+ A_0=\begin{pmatrix}-a&0\\ nG&F\end{pmatrix},\quad
+ Q_0=\begin{pmatrix}\Sigma&0\\0&\tfrac n\tau GG^\top\end{pmatrix},\quad
+ C=\begin{pmatrix}e_1^\top\\ \tilde c^\top\end{pmatrix},\quad
+ \mathcal V=\begin{pmatrix}1/\tau'&0\\0&\sigma^2\end{pmatrix},
+\]
+let \(R\) be the positive semidefinite solution of
+\(A_0R+RA_0^\top+Q_0-RC^\top\mathcal V^{-1}CR=0\), and
+\(K_f=RC^\top\mathcal V^{-1}=(K_1,K_2)\) with columns
+\(K_1,K_2\in\mathbb R^{K+1}\). On the state \(\mathsf X=(\hat h,\pi)\),
+where \(\hat h=\E[(\mu,Z_{-i})\mid y_i,Y]\), put
+\[
+ A_{\mathsf X}=\begin{pmatrix}A_0&0\\ K_\pi\tilde c^\top&A_\pi-\tfrac nNK_\pi\tilde c^\top\end{pmatrix},\quad
+ b=\begin{pmatrix}0\\K_\pi\end{pmatrix},\quad
+ q=\begin{pmatrix}e_1\\-e_1\end{pmatrix},\quad
+ \mathcal N=\begin{pmatrix}K_1&K_2\\0&K_\pi\end{pmatrix}\mathcal V
+ \begin{pmatrix}K_1&K_2\\0&K_\pi\end{pmatrix}^{\!\top},
+\]
+and \(r=1/(2T')\).
+
+\begin{proposition}[best response]\label{igr:prop:br}
+Suppose that a symmetric matrix \(P\ge0\) solves
+\begin{equation}\label{igr:eq:P}
+ \nu P=A_{\mathsf X}^\top P+PA_{\mathsf X}+r\,\ell\ell^\top,\qquad
+ \ell=\frac{q+2Pb}{2r},
+\end{equation}
+and that \(A_{\mathsf X}+b\ell^\top-\tfrac\nu2\) is stable. Write
+\(\ell=(\ell_h,\ell_\pi)\). Then:
+\begin{enumerate}
+\item[(i)] The orders \(x^*=\ell^\top\mathsf X\) are optimal for insider
+\(i\) among all order processes adapted to \((y_i,Y)\) with
+\(\av{x^2}<\infty\), and no other such process is optimal. The value before
+the rent and the research cost is
+\[
+ U^*(\tau',T')=\nu\,\mathrm{tr}(PC_0)+\mathrm{tr}(P\mathcal N),
+\]
+where \(C_0\) is the covariance of \(\mathsf X_0\): the covariance of
+\(((\mu,Z_{-i}),\pi)\) on the path of the profile, with \(R\) subtracted
+from its first diagonal block.
+\item[(ii)] With the order flow held fixed, \(x^*\) responds to the own
+signal through the transfer function
+\begin{equation}\label{igr:eq:map}
+ f'(s)=\ell_h^\top(s-F')^{-1}K_1,\qquad
+ F'=A_0-K_1e_1^\top-K_2(\tilde c+\ell_h)^\top\in\mathbb R^{(K+1)\times(K+1)} .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Insider \(i\) knows her own orders and the public state \(\pi\), which
+is a functional of \(Y\). Subtracting \((x-\tfrac nN\tilde c^\top\pi)\,dt\)
+from the flow leaves
+\(d\tilde Y=\tilde c^\top(\mu,Z_{-i})\,dt+\sigma\,dB\), and
+\((\mu,Z_{-i})\) has drift \(A_0\) and noise covariance \(Q_0\) and is
+not affected by her orders. So \(\hat h\) is the Kalman--Bucy filter with
+error covariance \(R\), and the innovations
+\(d\nu_1=dy_i-e_1^\top\hat h\,dt\) and
+\(d\nu_2=d\tilde Y-\tilde c^\top\hat h\,dt\) form a Brownian motion with
+covariance \(\mathcal V\) whose law does not depend on the orders. The
+rivals submit \(c^\top(\zeta_j-\E[Z\mid Y]/N)\), hence
+\(dY=\bigl[x+\tilde c^\top\hat h-\tfrac nN\tilde c^\top\pi\bigr]dt+d\nu_2\),
+and \(d\hat h=A_0\hat h\,dt+K_f\,d\nu\),
+\(d\pi=A_\pi\pi\,dt+K_\pi\,dY\). This is
+\(d\mathsf X=(A_{\mathsf X}\mathsf X+bx)\,dt+\text{noise}\) with noise
+covariance \(\mathcal N\). Since \(x\) is measurable with respect to
+\((y_i,Y)\), \(\E\,x(\mu-p)=\E\,x\,q^\top\mathsf X\). By It\^o's formula
+and \eqref{igr:eq:P},
+\[
+ d\bigl(e^{-\nu t}\mathsf X^\top P\mathsf X\bigr)
+ =e^{-\nu t}\bigl[-xq^\top\mathsf X+rx^2-r(x-\ell^\top\mathsf X)^2
+ +\mathrm{tr}(P\mathcal N)\bigr]dt+dM ,
+\]
+with \(M\) a martingale. Integration, \(P\ge0\) and \(\av{x^2}<\infty\)
+give
+\(\av{xq^\top\mathsf X-rx^2}\le\nu\E\,\mathsf X_0^\top P\mathsf X_0
++\mathrm{tr}(P\mathcal N)-\nu r\int_0^\infty e^{-\nu t}\E(x-\ell^\top\mathsf X)^2dt\),
+with equality for \(x^*\) because the discounted closed loop is stable.
+This is (i). For (ii) insert
+\(d\nu_2=dY-(x^*+\tilde c^\top\hat h-\tfrac nN\tilde c^\top\pi)\,dt\) and
+\(x^*=\ell_h^\top\hat h+\ell_\pi^\top\pi\) in the filter:
+\(d\hat h=F'\hat h\,dt+K_1\,dy_i+(\text{terms in }dY\text{ and }\pi)\).
+\end{proof}
+
+So the best response to a profile of dimension \(K\) is again a private
+statistic and a public correction, and the statistic has dimension
+\(K+1\): the insider filters \(\mu\) and the \(K\) coordinates of the sum
+of her rivals' statistics. This is the forecasting of forecasts of
+\citet{fosterviswanathan1996} in the form in which it can be counted.
+
+\begin{theorem}[equilibrium criterion and distance from
+equilibrium]\label{igr:thm:eps}
+Let a finite profile be given with the hypotheses of
+Proposition~\ref{igr:prop:br} at \(\tau'=\tau\), \(T'=T\), and let
+\[
+ \varepsilon=U^*(\tau,T)-\Bigl(\frac{\lambda\sigma^2}N-\frac{\E x_j^2}{2T}\Bigr)\ \ge0
+\]
+be the gain of the best response over the profile.
+\begin{enumerate}
+\item[(i)] No order process raises the payoff of an insider by more than
+\(\varepsilon\). The orders of the profile are optimal against all order
+processes if and only if \(\varepsilon=0\).
+\item[(ii)] If \(\varepsilon=0\) and the profile is minimal of dimension
+\(K\), then \(f'=f\). Hence the realisation \((\ell_h,F',K_1)\) of
+dimension \(K+1\) in \eqref{igr:eq:map} is not minimal: its
+controllability or observability matrix has rank at most \(K\) (and, when
+\(F'\) is Hurwitz, the product of its controllability and observability
+Gramians is singular).
+\item[(iii)] Let
+\(H(s)=e_1^\top\bigl(s-A_\pi+\tfrac nNK_\pi\tilde c^\top\bigr)^{-1}K_\pi\)
+be the response of the price to an order, and suppose that
+\(A_\pi-\tfrac nNK_\pi\tilde c^\top-\tfrac\nu2 I\) is Hurwitz and
+\(\mathrm{Re}\,H(\tfrac\nu2+i\omega)\ge0\) for all real \(\omega\). Then
+the payoff is jointly concave in the order process and the capacity,
+\[
+ \av{(x-x^*)^2}\le2T\,\bigl[U^*-\text{payoff of }x\bigr]
+\]
+for every admissible \(x\), so the orders of the profile are within
+\(\sqrt{2T\varepsilon}\) of the best response in mean square, and with
+\[
+ k=\partial_{T'}U^*(\tau,T')\big|_{T'=T}=\frac{\av{(x^*)^2}}{2T^2}
+\]
+no deviation in orders and capacity together raises the payoff net of
+the rent by more than \(\varepsilon\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) is Proposition~\ref{igr:prop:br}(i), including uniqueness. (ii) On
+the path \(x^*\) and the profile order are two causal linear functionals
+of \((y_i,Y)\) that agree. The pair \((y_i,\tilde Y)\) is a signal plus
+the independent white noises \(W_i\) and \(B\), and it is obtained from
+\((y_i,Y)\) by a causal and causally invertible linear map, so a causal
+linear functional of \((y_i,Y)\) determines its two kernels. The kernel
+of the profile order on \(dy_i\) is that of \(f\), because
+\(\E[\zeta_i\mid Y]\) is a functional of \(Y\) alone; the kernel of
+\(x^*\) is that of \(f'\). A rational function of degree \(K\) that is
+realised in dimension \(K+1\) has a realisation that is not controllable
+or not observable. (iii) An order process changes the price by
+\(H\) applied to it and changes nothing else in \(q^\top\mathsf X\)
+except through \(\pi\), so the homogeneous quadratic part of the payoff
+is \(-\av{x\,(H*x)}-\av{x^2}/(2T')\). By Parseval's identity on the line
+\(\mathrm{Re}\,s=\nu/2\) the first term is nonpositive. This gives joint
+concavity, as in the proof of Theorem~\ref{ji:thm:br}, and the quadratic
+part is at most \(-\av{x^2}/(2T)\) at \(T'=T\), which is the displayed
+bound because the payoff is quadratic with maximiser \(x^*\). The value
+\(\sup_xU\) is concave in \(T'\); its derivative at \(T\) is the partial
+derivative at the maximiser, so \(T\) maximises \(U^*(\tau,T')-kT'\).
+\end{proof}
+
+\begin{remark}[why the closure fails at generic costs]\label{igr:rem:count}
+A minimal profile of dimension \(K\) has \(2K\) parameters, the
+coefficients of \(f\). By Theorem~\ref{igr:thm:eps}(ii) an equilibrium
+requires that \(f'\), which has degree \(K+1\) in general, loses one
+degree (one equation) and then equals \(f\) (\(2K\) equations). There is
+one equation more than there are unknowns, so for given
+\((a,\Sigma,\sigma,\nu,N)\) the set of \((\tau,T)\), and with it the set
+of costs \((k,\chi)\), on which a profile of dimension \(K\) is an
+equilibrium is expected to be a curve. For \(K=1\) and the profile of
+Theorem~\ref{ji:thm:closure} this is Theorem~\ref{ji:thm:br}: the
+cancellation occurs at one capacity. The count is not a proof that the
+exceptional set is thin for every \(K\), and whether the equilibrium
+statistic at generic costs has infinite dimension is open. What the count
+explains is observed in every computation below: off the closure curve
+the second Hankel singular value of the best response is of the order of
+one hundredth of the first, and it vanishes to nine digits on the curve.
+Related treatments of higher-order beliefs include special linear models
+in which higher-order forecasts collapse to finite dimension
+\citep{pearlmansargent2005}, frequency-domain representations of
+stationary speculative dynamics \citep{bernhardtseilertaub2010}, and
+finite-state representations for exogenous ARMA signals that can fail
+under endogenous information aggregation \citep{huotakayama2025}, of
+which the order-flow channel here is an instance.
+\end{remark}
+
+\subsubsection*{The hierarchy}
+
+Let \(\mathcal P_1\) be the profile \(F=-(a+\sqrt{a^2+\tau\Sigma})\),
+\(G=1\), \(c=T/2\), and let \(\mathcal P_{K+1}\) be a balanced realisation
+of \((\ell_h,F',K_1)\) computed from \(\mathcal P_K\) by
+Proposition~\ref{igr:prop:br}. Let \(\varepsilon_K\) be the gain of
+Theorem~\ref{igr:thm:eps} at \(\mathcal P_K\). Each step solves three
+algebraic Riccati equations of dimensions \(K+1\), \(K+1\) and \(2K+2\)
+and one Lyapunov equation, and \(\varepsilon_K\) carries no truncation
+error: it is the exact gain against a profile that is itself finite.
+
+\begin{numresult}[the hierarchy converges geometrically]\label{igr:num:hier}
+Let \(a=\tfrac14\), \(\Sigma=\sigma=1\), \(\nu=\tfrac12\). (a) At the nine
+closure points \(N\in\{2,3,5\}\), \(\tau\in\{0.3,1.3,6\}\), with the
+capacity of Theorem~\ref{ji:thm:br}, the solver reproduces
+\(\lambda\), \(V\), the payoff and the rent \(k\) of
+Theorems~\ref{ji:thm:closure} and~\ref{ji:thm:br} to \(1.2\cdot10^{-10}\)
+and the marginal value of precision of Theorem~\ref{ji:thm:G} to
+\(5\cdot10^{-11}\); the gain is below \(2\cdot10^{-15}\) and the second
+Hankel singular value of the best response is below \(5\cdot10^{-9}\)
+times the first. At twice that capacity the same profile has gains
+between \(0.012\) and \(0.024\) and a ratio of singular values between
+\(0.007\) and \(0.015\). (b) On the grid \(N\in\{2,3,5\}\),
+\(\tau\in\{0.3,1.3,6\}\), \(T\in\{0.5,2,8\}\), the gains
+\(\varepsilon_K\) decrease in every case by a factor between about 20 and
+\(1.2\cdot10^4\) per step; for example at \(N=2\), \(\tau=1.3\), \(T=2\) they are
+\(2\cdot10^{-3}\), \(5\cdot10^{-5}\), \(3\cdot10^{-7}\),
+\(6\cdot10^{-10}\), \(1\cdot10^{-12}\), \(2\cdot10^{-14}\), and at
+\(N=5\), \(\tau=0.3\), \(T=8\), the slowest case, \(2\), \(4\cdot10^{-2}\),
+\(1\cdot10^{-3}\), \(4\cdot10^{-5}\), \(2\cdot10^{-6}\), \(9\cdot10^{-8}\),
+\(4\cdot10^{-9}\), \(2\cdot10^{-10}\). The gain is below \(10^{-12}\) from
+\(K=5\) to \(K=10\) onward, and Riccati residuals are below
+\(10^{-11}\). No damping is used.
+\end{numresult}
+
+By Theorem~\ref{igr:thm:eps}, \(\mathcal P_K\) with the costs
+\[
+ k_K=\partial_{T'}U^*,\qquad \chi_K=\partial_{\tau'}U^*
+\]
+evaluated at \((\tau,T)\) is a finite linear profile that is an
+equilibrium up to \(\varepsilon_K\) in orders and capacity and satisfies
+the first-order condition in precision. An outer root in \((\tau,T)\)
+attains prescribed costs.
+
+\begin{numresult}[equilibria at prescribed generic costs]\label{igr:num:generic}
+Same economy. (a) For \(N=2\) and \((k,\chi)=(0.02,0.05)\) the outer
+root is \(\tau=2.7941767\), \(T=5.4980655\), with \(V=0.6225938\),
+\(\lambda=0.8298814\), payoff before rent and research \(0.3049794\) and
+net payoff \(0.0553092\). The gains are \(8\cdot10^{-3}\),
+\(2\cdot10^{-4}\), \(1\cdot10^{-6}\), \(2\cdot10^{-9}\), \(3\cdot10^{-11}\),
+\(3\cdot10^{-13}\), then rounding error; the Hankel singular values of the
+private transfer function are \(0.707\), \(7.6\cdot10^{-3}\),
+\(6.8\cdot10^{-5}\), \(6.2\cdot10^{-7}\), \(5.7\cdot10^{-9}\). The costs are
+met to \(6\cdot10^{-12}\), \(\av{x^2}/(2T^2)=k\) to \(10^{-11}\), \(P\ge0\)
+to rounding, \(A_\pi-\tfrac nNK_\pi\tilde c^\top\) is Hurwitz and
+\(\mathrm{Re}\,H\ge0\) on 4000 frequencies, eight other
+capacities lose at least \(2.8\cdot10^{-3}\), and thirteen other precisions
+from \(0.02\tau\) to \(30\tau\), each with its best capacity, lose at least
+\(6\cdot10^{-4}\). A three-start local search over minimal profiles of
+dimension one with \(F<0\) and \(c>0\) still leaves a gain of
+\(1.8\cdot10^{-5}\), so no one-dimensional equilibrium in that sign class
+is found at these costs. The correlation
+of the order with the own estimate \(m_i-p\) is \(0.999926\).
+(b) The same checks pass at \((k,\chi)=(0.05,0.03)\) (\(\tau=3.3266011\),
+\(T=2.6110264\), \(V=0.6992244\), net payoff \(0.0423325\)), at
+\((0.005,0.1)\) (\(\tau=1.9077170\), \(T=14.7900991\), \(V=0.6177595\), net
+payoff \(0.0769955\), correlation \(0.99725\), best gain in dimension one
+\(5.6\cdot10^{-4}\)), and for \(N=3\) at \((0.01,0.02)\)
+(\(\tau=6.2795934\), \(T=8.4474231\), \(V=0.3672962\), net payoff
+\(0.0066337\)).
+(c) The ratio \(V/\underline V\) of the error to the joint floor at the
+total net rent is \(1.211\), \(1.206\), \(1.188\) at the three cost pairs
+with \(N=2\) and \(1.321\) for \(N=3\), and the research part of the
+excess is \(0.037\), \(-0.013\), \(0.070\) and \(0.053\). So the excess is
+mostly the pricing gap at generic costs as well, but the sign of the
+research part is not a general property.
+(d) Four and five insiders. On the closure family the net payoff is
+negative for \(N\ge4\) when research is precise
+(Theorem~\ref{ji:thm:limit}). At generic costs this is not so: for
+\(N=4\), \(\tau=300\), \(T=0.843\), with the implied costs
+\(k=0.118131\) and \(\chi=3.0154\cdot10^{-5}\), the net payoff is
+\(0.0180516\), and for \(N=5\), \(\tau=300\), \(T=0.495\), with
+\(k=0.162384\) and \(\chi=1.9097\cdot10^{-5}\), it is \(0.0097426\); for
+\(N=4\), \(\tau=3\), \(T=60\), with \(k=4.6906\cdot10^{-4}\) and
+\(\chi=0.0523137\), it is \(0.0139385\). All checks of (a) pass at these
+three points. At the two points with \(\tau=300\) the best profile of
+dimension one leaves a gain of \(2.5\cdot10^{-8}\) and \(7.6\cdot10^{-9}\)
+and the correlation with the own estimate is \(0.9999986\) and
+\(0.9999996\): these equilibria are close to a profile of dimension one
+without being one. At the point with \(T=60\) the gains fall by a factor
+of about 12 per state, the slowest convergence observed, and the
+correlation is \(0.9868\). On a grid of six precisions from \(1\) to
+\(300\) and thirteen capacities from \(0.1\) to \(60\) the largest net
+payoff is positive for \(N=3\) and \(N=4\) at every precision and for
+\(N=5\) at five of the six.
+\end{numresult}
+
+\begin{proposition}[the floor holds at generic costs]\label{igr:prop:floor}
+In every symmetric profile, linear or not, in which each insider's
+capacity satisfies \(k=\av{x_i^2}/(2T^2)\), the payoff of an insider
+before research costs is at most
+\(\E[x_i(\mu-p)]\bigl(1-\sqrt{2k/\Omega}\bigr)\), where
+\(\Omega=\E(m_i-p)^2\) and \(m_i=\E[\mu\mid y_i,Y]\), with equality if and
+only if \(x_i\) is proportional to \(m_i-p\). Hence
+Proposition~\ref{ji:prop:floor} holds for every such profile:
+\(V\ge\underline V(F)\) when the total net rent \(F\) is positive.
+\end{proposition}
+\begin{proof}
+\(\E[x_i(\mu-p)]=\E[x_i(m_i-p)]\le\sqrt{\E x_i^2\,\Omega}\). The
+execution cost and the rent add to
+\(\E x_i^2/(2T)+kT=\sqrt{2k\,\E x_i^2}\ge\E[x_i(\mu-p)]\sqrt{2k/\Omega}\).
+The rest of the proof of Proposition~\ref{ji:prop:floor} uses only
+\(N\,\E[x_i(\mu-p)]=\sigma\sqrt{\Sigma-2aV}\) and \(\Omega\le V-s_p\).
+\end{proof}
+
+At generic costs the orders are not proportional to the own estimate
+(the correlation is reported in
+Numerical result~\ref{igr:num:generic}), so the floor has one more source
+of slack there than on the closure family.
+
+\subsection{The round-trip form on a transition path}\label{igr:sec:rt}
+
+Notation is that of Section~\ref{ji:sec:trans}: \(\tau=1/(2T\Delta)\) is
+the capacity cost parameter, \(c_1=q\alpha^2\), \(S=\sigma^2\Delta\),
+\(\gamma_t=\alpha^2g_{t-1}+\iota\), \(\phi_t=g_t/\gamma_t\),
+\(y_t=1-\phi_t\), \(z_t=b_t/N\) and \(\theta_t=1-y_t(N-1)/N\).
+
+\subsubsection*{An exact test}
+
+\begin{theorem}[the round-trip form is tridiagonal]\label{igr:thm:chain}
+Let \(q<1\), \(\lambda_t>0\) bounded and \(\theta_t\in(0,1]\), and put
+\[
+ \kappa_t=\frac{c_1\,\theta_{t+1}^2\,\lambda_t}{4\,\lambda_{t+1}},\qquad
+ h_1=1,\quad h_{t+1}=1-\frac{\kappa_t}{h_t}.
+\]
+\begin{enumerate}
+\item[(i)] \(\mathcal Q(x)\le0\) for every \(x\) with \(\av{x_t^2}<\infty\)
+if and only if \(h_t>0\) for all \(t\ge1\); then \(\mathcal Q(x)<0\) for
+every \(x\ne0\) with finite support. If \(h_t\le0\) for some \(t\), there
+is a profitable round trip supported on the first \(t+1\) batches.
+\item[(ii)] If there are numbers \(\varpi_t>0\) with
+\begin{equation}\label{igr:eq:super}
+ c_1\frac{\lambda_t}{\lambda_{t+1}}\varpi_{t+1}<1,\qquad
+ \varpi_t\ \ge\ \frac{\theta_t^2}{4\bigl(1-c_1\frac{\lambda_t}{\lambda_{t+1}}\varpi_{t+1}\bigr)}
+ \qquad\text{for all }t\ge1,
+\end{equation}
+then \(\mathcal Q(x)<0\) for every \(x\ne0\). The certificate
+\eqref{jbs:eq:cert} is \(\varpi_t=\tfrac12\), and
+\(\varpi_t=\theta_t^2/2\) gives the condition \(\kappa_t\le\tfrac14\),
+that is \(c_1\theta_{t+1}^2\lambda_t\le\lambda_{t+1}\). The condition
+\(\kappa_t<1\) is necessary.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let \(m_t=\theta_t\omega_t-\lambda_tx_t\) be the displacement of the gap
+after trade, with \(m_0=0\). Then \(\omega_t=\alpha m_{t-1}\),
+\(x_t=(\alpha\theta_tm_{t-1}-m_t)/\lambda_t\), and
+\[
+ \mathcal Q(x)=-(1-q)\sum_{t\ge1}\frac{q^{t-1}}{\lambda_t}
+ \bigl(m_t^2-\alpha\theta_t\,m_{t-1}m_t\bigr).
+\]
+If \(x\) is supported on \(\{1,\dots,T\}\), the terms with \(t>T\) vanish,
+and \((x_1,\dots,x_T)\mapsto(m_1,\dots,m_T)\) is a triangular bijection.
+So \(\mathcal Q(x)=-(1-q)J_T(m)\) with the Jacobi form
+\(J_T(m)=\sum_{t\le T}d_tm_t^2-2\sum_{t<T}o_tm_tm_{t+1}\),
+\(d_t=q^{t-1}/\lambda_t\),
+\(o_t=q^t\alpha\theta_{t+1}/(2\lambda_{t+1})>0\), and
+\(o_t^2/(d_td_{t+1})=\kappa_t\). Its pivots are \(\delta_1=d_1\),
+\(\delta_{t+1}=d_{t+1}-o_t^2/\delta_t\), and \(h_t=\delta_t/d_t\). \(J_T\)
+is positive definite if and only if \(h_1,\dots,h_T>0\). If \(h_T\le0\)
+is the first nonpositive pivot, then either \(J_T\) is indefinite or
+\(\delta_T=0\) and
+\(\det J_{T+1}=\delta_1\cdots\delta_{T-1}(\delta_Td_{T+1}-o_T^2)<0\), so
+\(J_{T+1}\) takes a negative value. Sequences with finite support are
+dense and \(\mathcal Q\) is a bounded form
+(proof of Proposition~\ref{jbs:prop:path}), which gives (i).
+(ii) With \(\Pi_t=\varpi_t/\lambda_t\) and \(m=\theta_t\omega-\lambda_tx\),
+\[
+ xm+c_1\Pi_{t+1}m^2=\frac{\theta_t\omega m}{\lambda_t}
+ -\Bigl(1-c_1\frac{\lambda_t}{\lambda_{t+1}}\varpi_{t+1}\Bigr)\frac{m^2}{\lambda_t}
+ \le\Pi_t\,\omega^2,
+\]
+and the summation of the proof of Proposition~\ref{jbs:prop:path}(d)
+applies. For \(\varpi_t=\theta_t^2/2\) the second condition of
+\eqref{igr:eq:super} reads \(2\kappa_t\le\tfrac12\). Necessity of
+\(\kappa_t<1\) is \(h_2>0\) for the path started at \(t\), which is the
+two-batch round trip of Proposition~\ref{jbs:prop:path}(d).
+\end{proof}
+
+The numbers \(\kappa_t\) form a chain sequence in the classical sense of
+the theory of continued fractions exactly when \(h_t>0\) for all \(t\).
+The test costs one division per batch, so it applies to paths of any
+length, and it is exact where \eqref{jbs:eq:cert} is only sufficient.
+
+\subsubsection*{The coefficients on a solution}
+
+\begin{lemma}\label{igr:lem:id}
+Let \((g_t,A_t,\tau)\) be a solution of \eqref{jbs:eq:path} in the sense
+of Proposition~\ref{jbs:prop:path}, and put
+\[
+ \varepsilon_t=2\tau z_t,\quad r_t=\frac{\varepsilon_t}{\phi_t},\quad
+ \eta_t=\frac{y_t}{N\phi_t},\quad
+ \vartheta_{t+1}=\frac{\alpha^2g_t}{\gamma_{t+1}}\in(0,1],\quad
+ \psi_t=2c_1\lambda_tA_{t+1},\quad
+ \rho_t=\frac{q\,\vartheta_{t+1}\theta_{t+1}\phi_t}{\phi_{t+1}} .
+\]
+Then for all \(t\ge1\):
+\begin{enumerate}
+\item[(a)] \(2\lambda_tA_t=\theta_t(\phi_t-\varepsilon_t)\) and
+\(\psi_t=1-\eta_t-r_t>0\); in particular \(0<r_t<1-\eta_t\) and
+\(y_t<\frac N{N+1}\).
+\item[(b)] \(\lambda_t=N\varepsilon_tg_t/(2\tau S)\) and
+\(r_t^2=4\tau^2Sy_t/(N^2\gamma_t\phi_t^3)\).
+\item[(c)] \(\displaystyle 4\kappa_t=\frac{(1+\eta_{t+1})(1-\eta_t-r_t)}{1-r_{t+1}}\),
+\quad \(\displaystyle\frac{r_{t+1}}{1-r_{t+1}}=\frac{\rho_t\,r_t}{1-\eta_t-r_t}\),
+\quad \(\displaystyle\frac{r_{t+1}^2}{r_t^2}=\frac{y_{t+1}}{y_t}\,
+\frac{\vartheta_{t+1}}{\alpha^2}\,\frac{\phi_t^2}{\phi_{t+1}^3}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) With \(\lambda_tz_t=y_t/N\) and \(\theta_t-\lambda_tz_t=\phi_t\), the
+second equation of \eqref{jbs:eq:path} reads
+\(\psi_t\phi_t=\phi_t-y_t/N-\varepsilon_t\), and the first, multiplied
+by \(2\lambda_t\), becomes
+\(2\lambda_tA_t=(\phi_t+y_t/N)(\phi_t-\varepsilon_t)\). Since
+\(A_{t+1}\ge0\), \(\psi_t\ge0\), so \(r_t\le1-\eta_t<1\) and
+\(\eta_t<1\). (b) The Bayes conditions give \(\lambda_t=b_tg_t/S\) and
+\(b_t^2\gamma_t=Sy_t/\phi_t\). (c) By (a) at \(t+1\),
+\(\psi_t=c_1(\lambda_t/\lambda_{t+1})\theta_{t+1}(\phi_{t+1}-\varepsilon_{t+1})\),
+which is the first formula because \(\theta/\phi=1+\eta\). By (b),
+\(g_{t+1}=\phi_{t+1}\gamma_{t+1}\) and
+\(\alpha^2g_t=\vartheta_{t+1}\gamma_{t+1}\),
+\(c_1\lambda_t/\lambda_{t+1}=q\vartheta_{t+1}\varepsilon_t/(\varepsilon_{t+1}\phi_{t+1})\).
+Equating the two expressions for \(c_1\lambda_t/\lambda_{t+1}\) gives
+\(\psi_tr_{t+1}=\rho_tr_t(1-r_{t+1})\). The right side is positive, so
+\(\psi_t>0\), and this is the second formula. The third follows from (b)
+and \(\gamma_t/\gamma_{t+1}=\vartheta_{t+1}/(\alpha^2\phi_t)\).
+\end{proof}
+
+So the transition system is a first-order recursion in
+\((\gamma_t,y_t)\), and an equilibrium path is one of its orbits that
+stays admissible for all time.
+
+\subsubsection*{The gap certificate}
+
+For \(N\ge1\), \(0<c\le1\) and \(0<y<\frac N{N+1}\) let
+\[
+ \mathcal L_c(y)=\frac{N\,(1-c\phi)\,(1-\eta)^2\,\bigl(N-c(N-1)\phi\bigr)^2}{\phi\,y},
+ \qquad \phi=1-y,\quad \eta=\frac y{N\phi}.
+\]
+
+\begin{theorem}[gap certificate]\label{igr:thm:gap}
+On a solution of \eqref{jbs:eq:path} the following are equivalent for
+each \(t\ge1\):
+\begin{enumerate}
+\item[(G1)] \(g_{t+1}\ge c_1\,\theta_{t+1}\,\phi_t\,g_t\);
+\item[(G2)] \(\rho_t\le1\);
+\item[(G3)] \(z_{t+1}/\phi_{t+1}\le z_t/(\phi_t-y_t/N)\);
+\item[(G4)] \(\mathcal L_{c}(y_t)\ge\alpha^2q\,c^2\) with
+\(c=q\vartheta_{t+1}\).
+\end{enumerate}
+If they hold for all \(t\), then \(\mathcal Q(x)<0\) for every \(x\ne0\),
+and the solution with the capacity condition is an equilibrium against
+all orders and capacities. They hold at \(t\) whenever
+\(1-y_{t+1}\ge q\,(1-y_t)\), in particular whenever the trade share does
+not rise from \(t\) to \(t+1\).
+\end{theorem}
+\begin{proof}
+\emph{The certificate.} Take \(\varpi_t=\theta_t\phi_t/2\) in
+\eqref{igr:eq:super}. By Lemma~\ref{igr:lem:id},
+\(c_1(\lambda_t/\lambda_{t+1})\varpi_{t+1}=\psi_t/(2(1-r_{t+1}))\), and
+with \(\theta_t=\phi_t(1+\eta_t)\) the second condition of
+\eqref{igr:eq:super} is \(\psi_t\le(1-\eta_t)(1-r_{t+1})\), that is
+\(r_{t+1}(1-\eta_t)\le r_t\), which is (G3); the first condition then
+holds because \((1-\eta_t)/2<1\). By the second formula of
+Lemma~\ref{igr:lem:id}(c),
+\(r_{t+1}(1-\eta_t-r_t)=\rho_tr_t(1-r_{t+1})\), so
+\(r_{t+1}(1-\eta_t)\le r_t\) if and only if \(\rho_t\le1\). (G1) is (G2)
+multiplied out with \(g_{t+1}=\phi_{t+1}\gamma_{t+1}\).
+
+\emph{(G4).} Fix the state at \(t\) and write \(y=y_t\), \(r=r_t\),
+\(\eta=\eta_t\), \(\phi=\phi_t\), \(\vartheta=\vartheta_{t+1}\). For
+\(y'\in(0,1)\) put
+\[
+ \varsigma(y')=\sqrt{\frac{y'\vartheta}{y\,\alpha^2}}\,\frac{\phi}{(1-y')^{3/2}},
+ \qquad
+ \rho(y')=q\vartheta\phi\Bigl(1+\frac{y'}{N(1-y')}\Bigr),\qquad
+ \Lambda(y')=(1-\eta-r)\frac{\varsigma(y')}{\rho(y')}+r\,\varsigma(y') .
+\]
+The last two formulas of Lemma~\ref{igr:lem:id}(c) say that
+\(r_{t+1}=r\,\varsigma(y_{t+1})\) and \(\Lambda(y_{t+1})=1\). Both
+\(\varsigma\) and
+\(\varsigma/\rho=\sqrt{y'/(y\vartheta)}\,/\bigl(\alpha q\sqrt{1-y'}\,(1-y'(N-1)/N)\bigr)\)
+increase strictly, so \(\Lambda\) and \(\rho\) increase strictly. Let
+\(y_S\) be the point with \(\rho(y_S)=1\). Then \(\rho_t\le1\) if and
+only if \(y_{t+1}\le y_S\), if and only if \(\Lambda(y_S)\ge1\), and
+\(\Lambda(y_S)=(1-\eta)\varsigma(y_S)\): the cost term \(r\) has dropped
+out. With \(c=q\vartheta\) one finds
+\(1-y_S=c\phi/(N-(N-1)c\phi)\) and
+\((1-\eta)^2\varsigma(y_S)^2=\mathcal L_c(y)/(\alpha^2qc^2)\).
+
+\emph{Consequences.} Under (G3) for all \(t\),
+Theorem~\ref{igr:thm:chain}(ii) gives \(\mathcal Q<0\), and
+Proposition~\ref{jbs:prop:path}(n) gives the equilibrium. Since
+\(\vartheta_{t+1}\le1\) and \(\theta_{t+1}\le1\),
+\(\rho_t\le q\phi_t/\phi_{t+1}\).
+\end{proof}
+
+\begin{lemma}[the shape of the threshold]\label{igr:lem:L}
+Let \(N\ge1\) and \(0<c\le1\).
+\begin{enumerate}
+\item[(i)] On the set where \(\mathcal L_c(y)<c^2\) the function
+\(\mathcal L_c\) is strictly decreasing. Hence for every
+\(\varkappa\le c^2\) the set \(\{\mathcal L_c<\varkappa\}\) is an interval
+\((y^*,\frac N{N+1})\).
+\item[(ii)] \(\mathcal L_c(y)/c^2\) is decreasing in \(c\).
+\item[(iii)] If \(N\ge2\) and \(y\le(N-\sqrt N)/(N+1-\sqrt N)\), then
+\(\mathcal L_c(y)\ge c\). If \(N=1\) and
+\(y\le\min\{\tfrac15,\tfrac12\sqrt{1-q}\}\), then
+\(\mathcal L_q(y)\ge q^3\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write \(\mathcal L_c=N\,a_1a_2a_3\) with \(a_1=(1-c\phi)/y\),
+\(a_2=(1-\eta)^2\), \(a_3=B^2/\phi\) and \(B=N-c(N-1)\phi\ge1\). Then
+\(a_1\ge c\), because \(1-c\phi-cy=1-c\), and \(a_3\ge1\). The logarithmic
+derivatives in \(y\) are
+\[
+ -\frac{1-c}{y(1-c\phi)}\le0,\qquad -\frac{2}{N\phi^2(1-\eta)},\qquad
+ \frac{2c(N-1)}B+\frac1\phi .
+\]
+(i) If \(\mathcal L_c<c^2\), then \(Nc(1-\eta)^2B^2/\phi<c^2\), so
+\(1/(1-\eta)>B\sqrt{N/\phi}\) and \(\eta>1-1/\sqrt N\), which gives
+\(\phi<1/w\) with \(w=N+1-\sqrt N\). The sum of the three derivatives is
+negative if \(2(N-1)\phi+1<2/(\sqrt N\phi^{3/2})\), and this follows from
+\(2(N-1)/w+1<2w^{3/2}/\sqrt N\). The left side is at most \(3.4\) because
+\(5(N-1)\le6w\) for all \(N\); the right side is \(2\), \(2.82\), \(3.94\)
+for \(N=1,2,3\), where the left side is \(1\), \(2.27\), \(2.77\), and it
+is at least \(3\sqrt2\) for \(N\ge4\), where \(w\ge3\) and \(w\ge N/2\). An
+interval on which a continuous function stays below \(\varkappa\) and
+decreases cannot end before \(\frac N{N+1}\). (ii) \((1-c\phi)/c^2\) and
+\(B\) decrease in \(c\). (iii) For \(N\ge2\),
+\(\mathcal L_c\ge Nc(1-\eta)^2\ge c\) when \(\eta\le1-1/\sqrt N\). For
+\(N=1\), \(\mathcal L_q(y)=(1-q\phi)(1-2y)^2/(\phi^3y)\), and with
+\((1-2y)^2=\phi^3-y+y^2+y^3\ge\phi^3-y\),
+\[
+ (1-q\phi)(1-2y)^2-q^3\phi^3y\ \ge\ (1-q)(\phi^3-y)-qy^2
+ \ \ge\ \tfrac14(1-q)-y^2
+\]
+for \(y\le\tfrac15\), where \(\phi^3-y\ge0.312\).
+\end{proof}
+
+\begin{theorem}[the lot corner]\label{igr:thm:lot}
+Let \(\iota=0\), that is \(\Sigma=0\) and \(s=0\), with \(a\ge0\),
+\(q<1\) and \(N\ge1\). Every solution of \eqref{jbs:eq:path} in the sense
+of Proposition~\ref{jbs:prop:path} satisfies (G1) for all \(t\). Hence
+every such solution that satisfies the capacity condition is an
+equilibrium against all orders and capacities, at every capacity rent
+\(k\), every number of insiders, every batch length and every prior
+variance.
+\end{theorem}
+\begin{proof}
+Here \(\gamma_{t+1}=\alpha^2g_t\), so \(\vartheta_{t+1}=1\) and \(c=q\) in
+(G4) for every \(t\). Suppose (G2) fails at \(t\). By the proof of
+Theorem~\ref{igr:thm:gap}, \(y_{t+1}>y_S(y_t)\) and
+\(\mathcal L_q(y_t)<\alpha^2q^3\le q^2\), where
+\[
+ y_S(y)=\frac{N(1-q\phi)}{N-(N-1)q\phi}\ \ge\
+ \frac{Ny}{1+(N-1)y}\ \ge\ y,
+\]
+because the middle expression decreases in \(q\phi\). So
+\(y_{t+1}>y_t\), and by Lemma~\ref{igr:lem:L}(i)
+\(\mathcal L_q(y_{t+1})<\alpha^2q^3\): (G2) fails at \(t+1\). By induction
+\(y_s\) increases for \(s\ge t\) and \(y_{s+1}>y_S(y_s)\). The sequence
+is bounded by \(\frac N{N+1}\) (Lemma~\ref{igr:lem:id}(a)), so it
+converges to some \(\bar y\in(0,\frac N{N+1}]\) with
+\(\bar y\ge y_S(\bar y)\). But \(y_S(\bar y)>\bar y\): for \(N\ge2\)
+because \(N\bar y/(1+(N-1)\bar y)>\bar y\) when \(\bar y<1\), and for
+\(N=1\) because \(y_S(\bar y)=1-q+q\bar y\) and \(q<1\). This is a
+contradiction.
+\end{proof}
+
+\begin{proposition}[a moving fundamental: sufficient conditions in
+primitives]\label{igr:prop:prim}
+Let \(a>0\), \(\iota>0\) and \(\gamma_{\max}=\max(g_0,\Sigma/(2a)-s)\). On every
+solution \(y_t\le N^2\gamma_{\max}T^2\Delta/\sigma^2\) for all \(t\).
+Hence a solution is an equilibrium against all orders and capacities if
+its capacity per insider satisfies
+\[
+ T\ \le\ \frac{\sigma}{N}\sqrt{\frac{y^\circ}{\gamma_{\max}\Delta}},\qquad
+ y^\circ=\begin{cases}
+ \dfrac{N-\sqrt N}{N+1-\sqrt N},& N\ge2,\\[2ex]
+ \min\bigl\{\tfrac15,\tfrac12\sqrt{1-q}\bigr\},& N=1.
+ \end{cases}
+\]
+For \(N\ge2\) the bound does not depend on the deadline rate, and for
+\(N=1\) it is of order \(\sigma\,(\nu/\Delta)^{1/4}/\sqrt{\gamma_{\max}}\)
+as \(\Delta\to0\), so for frequent batches it covers every bounded
+capacity.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{igr:lem:id}(a), \(\varepsilon_t<\phi_t\le1\), so
+\(z_t<1/(2\tau)\), and
+\(y_t=b_t^2\gamma_t/(b_t^2\gamma_t+S)\le N^2z_t^2\gamma_t/S\) with
+\(\gamma_t\le\gamma_{\max}\), \(\tau=1/(2T\Delta)\) and
+\(S=\sigma^2\Delta\). If \(y_t\le y^\circ\), then by
+Lemma~\ref{igr:lem:L}(ii) and (iii), with
+\(c=q\vartheta_{t+1}\le q\),
+\(\mathcal L_c(y_t)\ge c^2\mathcal L_q(y_t)/q^2\ge\alpha^2qc^2\), which is
+(G4); for \(N\ge2\) one may use \(\mathcal L_c\ge c\ge c^2\) directly.
+\end{proof}
+
+\begin{remark}[frequent batches]\label{igr:rem:cont}
+In the formal limit \(\Delta\to0\) with capacity \(T\) fixed, the system
+becomes \(\beta=NT(1-\psi)\), \(\lambda=\beta\gamma/\sigma^2\),
+\(\psi=2A\lambda\),
+\[
+ \dot\gamma=-2a\gamma+\iota_c-\lambda\beta\gamma,\qquad
+ \dot A=\bigl(\nu+2a+2\tfrac{N-1}N\lambda\beta\bigr)A-\tfrac T2(1-\psi)^2 ,
+\]
+with \(\iota_c\) the rate of \(\iota\), and the condition
+\(\kappa_t\le\frac14\) becomes
+\(\dot\lambda/\lambda\ge-(\nu+2a+2\frac{N-1}N\lambda\beta)\). On every
+solution
+\[
+ \frac{\dot\lambda}{\lambda}+\nu+2a+2\tfrac{N-1}N\lambda\beta
+ =(1-\psi)\Bigl[\nu+\frac{\iota_c}{\gamma}+\tfrac{N-1}N\lambda\beta\Bigr]>0 ,
+\]
+and (G1) becomes
+\(\dot g/g+\nu+2a+\frac{2N-1}N\lambda\beta=\nu+\iota_c/g+\frac{N-1}N\lambda\beta>0\),
+which is the law of motion of the gap. So in continuous time there is no
+profitable round trip on any solution, for any primitives. The margin of
+\eqref{jbs:eq:cert} and of \(\kappa_t\le\frac14\) carries the factor
+\(1-\psi\), which tends to zero as the capacity rent vanishes (the Kyle
+limit, in which \(\lambda_te^{\nu t}\) is constant for one insider and
+the insider is indifferent to round trips). This is why the margin of
+\eqref{jbs:eq:cert} in Numerical result~\ref{jbs:num:lot} shrinks like
+\(\Delta^2\), while the margin of (G1) is of first order in \(\Delta\).
+The limit is formal: convergence of the batch solutions is not proved
+here.
+\end{remark}
+
+\begin{numresult}[the tests on computed paths]\label{igr:num:rt}
+(a) Lot corner, \(\Sigma_0=\sigma=\nu=1\), \(N=1\), \(k=10^{-8}\). At
+\(\Delta=0.08\), \(0.04\), \(0.02\), \(0.01\), \(0.005\), \(0.0025\) the
+margin of \eqref{jbs:eq:cert} is \(-0.01759\), \(-0.00520\), \(-0.00143\),
+\(-0.00038\), \(-0.00010\), \(-0.00002\); the largest value of
+\(c_1\theta_{t+1}\phi_tg_t/g_{t+1}-1\) is \(-0.07689\), \(-0.03921\),
+\(-0.01980\), \(-0.00995\), \(-0.00499\), \(-0.00250\); and the smallest
+\(h_t\) of Theorem~\ref{igr:thm:chain} is \(0.566\), \(0.536\), \(0.519\),
+\(0.510\), \(0.505\), \(0.503\). So the path at \(\Delta=0.005\), which
+Numerical result~\ref{jbs:num:lot} left unevaluated, is an equilibrium,
+as Theorem~\ref{igr:thm:lot} says it must be; its survival-weighted error
+is \(0.33614\), and at \(\Delta=0.0025\) it is \(0.33480\). (b) On the nine
+paths of Table~\ref{jbs:tab:lot}, the six paths of
+Numerical result~\ref{ji:num:cert} and five paths with \(N=3\),
+\(s=0.75\) and rent \(0.05\), \(0.2\), \(0.5\), \(0.8\), \(0.95\) times
+\(\bar\gamma^0/2\), the margin of (G1) lies between \(-0.513\) and
+\(-0.039\) and the smallest \(h_t\) between \(0.548\) and \(0.844\). The
+identities of Lemma~\ref{igr:lem:id}(c) hold to \(3\cdot10^{-11}\) on all
+paths. (c) In 958 random economies with prescribed capacity (batch length
+from \(0.02\) to \(3\), deadline rate from \(0.01\) to \(3\), one to six
+insiders, prior gap up to \(e^{12}\) times its long-run value, lot corner
+and moving fundamental), \eqref{jbs:eq:cert} fails on 72 paths, with
+margin up to \(+0.54\), while \(\kappa_t\le\frac14\), (G1) and the exact
+test hold on all: the largest value of \(4\kappa_t-1\) is
+\(-6\cdot10^{-6}\), the largest margin of (G1) is \(-6.6\cdot10^{-4}\) and
+the smallest \(h_t\) is \(0.501\). (d) The recursion for \(h_t\) agrees
+in sign with the largest eigenvalue of the truncated form on 400
+synthetic coefficient sequences, and the equivalence of (G2) and (G4) on
+4000 random one-step states, of which 84 violate both.
+\end{numresult}
+
+\begin{remark}[scope]\label{igr:rem:scope}
+For independent signals, the hierarchy is a computation with an exact
+error measure and not a convergence theorem: that \(\varepsilon_K\to0\)
+is observed, in 34 economies, and not proved, and optimality of the
+precision against large deviations is checked on a grid of thirteen
+precisions with the capacity optimised again. Uniqueness of the
+equilibrium is not addressed. For the transition path,
+Theorem~\ref{igr:thm:lot} settles the lot corner, and
+Proposition~\ref{igr:prop:prim} a capacity range for a moving
+fundamental. The step of the lot proof that fails when \(\iota>0\) is
+persistence: after a violation the gap falls, \(\vartheta_{t+2}\) falls
+with it, and the threshold in (G4) moves in the favourable direction, so
+a single violation is not excluded by that argument. No violation was
+found. Uniqueness of the solution and the club's choice of report quality
+along the transition remain open. The inequality
+\(\kappa_t\le\frac14\) held on all computed paths with a margin that can
+be as small as \(10^{-5}\); it is not proved outside the frequent-batch
+limit of Remark~\ref{igr:rem:cont}. The programs and their stored output (353 checks) are distributed with
+this edition in
+\nolinkurl{verification/generators/v390_indep_generic_rt}.
+\end{remark}
+\par\endgroup

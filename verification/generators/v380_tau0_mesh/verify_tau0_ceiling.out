@@ -1,0 +1,37 @@
+PASS  F_c(k/3) = 0.55848  0.558481
+   kernel dx=0.02500 h=1.250e-04  s/dx=0.447  max|var/s^2-1|=2.9e-01  max|mean err|/s=2.5e-03
+   kernel dx=0.02500 h=2.500e-04  s/dx=0.632  max|var/s^2-1|=1.2e-02  max|mean err|/s=1.4e-04
+PASS  reference lattice (dx=0.025) under-resolves the kernel at h=2.5e-4  variance error 1.2e-02
+   kernel dx=0.02500 h=5.000e-04  s/dx=0.894  max|var/s^2-1|=8.8e-06  max|mean err|/s=1.5e-07
+   kernel dx=0.02500 h=1.000e-03  s/dx=1.265  max|var/s^2-1|=2.4e-12  max|mean err|/s=6.1e-14
+   kernel dx=0.01250 h=1.250e-04  s/dx=0.894  max|var/s^2-1|=8.8e-06  max|mean err|/s=7.3e-08
+   kernel dx=0.01250 h=2.500e-04  s/dx=1.265  max|var/s^2-1|=2.4e-12  max|mean err|/s=4.3e-14
+   kernel dx=0.01250 h=5.000e-04  s/dx=1.789  max|var/s^2-1|=4.4e-16  max|mean err|/s=9.9e-15
+   kernel dx=0.01250 h=1.000e-03  s/dx=2.530  max|var/s^2-1|=1.3e-15  max|mean err|/s=7.0e-15
+   kernel dx=0.00625 h=1.250e-04  s/dx=1.789  max|var/s^2-1|=4.4e-16  max|mean err|/s=2.0e-14
+   kernel dx=0.00625 h=2.500e-04  s/dx=2.530  max|var/s^2-1|=1.3e-15  max|mean err|/s=1.4e-14
+   kernel dx=0.00625 h=5.000e-04  s/dx=3.577  max|var/s^2-1|=9.8e-15  max|mean err|/s=1.0e-14
+   kernel dx=0.00625 h=1.000e-03  s/dx=5.059  max|var/s^2-1|=3.3e-13  max|mean err|/s=1.4e-14
+PASS  reference run reproduced (stored 0.55950 (0.00007), cv slope in sample)  0.5594969
+PASS  same path: dx=0.0125 and dx=0.00625 agree to 1e-5  0.559938 0.559938
+PASS  same path: dx=0.025 is biased low against dx=0.0125  +0.00044
+PASS  same path: without control variate dx=0.0125 agrees with the adjusted value  
+PASS  control-variate mean at finest step: nonzero on dx=0.025 (z>3), compatible with 0 on dx=0.0125  0.0081(0.0021) 0.0004(0.0021)
+PASS  four independent resolved runs (G=8,10; dx=0.0125,0.00625; h and h/2) are mutually consistent  chi2(3)=1.61
+PASS  pooled (20,1.15): margin over F_c(k/3) exceeds 20 s.e.  pooled 0.56006 (0.00002), margin +0.00158
+PASS  finest-step value itself above F_c(k/3) by > 20 s.e. (seed 201)  0.55957 (0.00003)
+PASS  monotone in the step: P(4h) < P(2h) < P(h) < extrapolation (seed 201)  
+PASS  finest-step value itself above F_c(k/3) by > 20 s.e. (seed 202)  0.55959 (0.00003)
+PASS  monotone in the step: P(4h) < P(2h) < P(h) < extrapolation (seed 202)  
+PASS  finest-step value itself above F_c(k/3) by > 20 s.e. (seed 203)  0.55957 (0.00003)
+PASS  monotone in the step: P(4h) < P(2h) < P(h) < extrapolation (seed 203)  
+PASS  finest-step value itself above F_c(k/3) by > 20 s.e. (seed 204)  0.55977 (0.00004)
+PASS  monotone in the step: P(4h) < P(2h) < P(h) < extrapolation (seed 204)  
+PASS  halved time step: extrapolation agrees with the pooled h-runs within 2.5 s.e.  0.56001 vs 0.56008
+   (M,L)=(30,1.15): finest 0.55824, extrapolated 0.55925 (0.00008), margin +0.00077, z=9.9, V=0.5927
+PASS     extrapolated value above F_c(k/3)  z=9.9 (finest-step value is below: True)
+   (M,L)=(30,1.25): finest 0.55774, extrapolated 0.55890 (0.00012), margin +0.00042, z=3.6, V=0.6695
+PASS     extrapolated value above F_c(k/3)  z=3.6 (finest-step value is below: True)
+   (M,L)=(40,1.20): finest 0.55710, extrapolated 0.55886 (0.00017), margin +0.00038, z=2.2, V=0.6033
+PASS     extrapolated value above F_c(k/3)  z=2.2 (finest-step value is below: True)
+ALL PASS

@@ -13,10 +13,10 @@ filtering error requires a stochastic integral.
 The build distributed with this edition uses Lean 4.36.0 and Mathlib
 v4.36.0 at revision\par
 \noindent\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.\par
-It has 125 modules in three Lake libraries. Three further single-file
+It has 128 modules in four Lake libraries. Three further single-file
 modules, added in this edition, are compiled outside this build and are
-described in Section~\ref{lean:sec:v38}; the counts of this section do
-not include them.
+described in Section~\ref{lean:sec:v39}; the counts of this section do
+not include them, and together with them the edition has 131 modules.
 \begin{center}
 \begin{tabular}{lrrrr}
 \hline
@@ -25,22 +25,23 @@ Library & Modules & Lines & Bytes & Declarations\\
 \texttt{Fama} (core) & 71 & 43,682 & 2,049,352 & 2,510\\
 \texttt{FamaCited} (cited, single file) & 18 & 10,651 & 499,968 & 537\\
 \texttt{FamaMultifile} (cited, multi-file) & 36 & 14,220 & 704,988 & 813\\
+\texttt{FamaV380} (Section~\ref{lean:sec:v38}) & 3 & 735 & 32,113 & 46\\
 \hline
-Built & 125 & 68,553 & 3,254,308 & 3,860\\
+Built & 128 & 69,288 & 3,286,421 & 3,906\\
 \hline
 \end{tabular}
 \end{center}
 Lines are newline counts. The last column counts the source declarations
-that begin with the keyword \texttt{theorem} or \texttt{lemma} (3,002
-\texttt{theorem} and 858 \texttt{lemma} declarations in all; 2,085 and
+that begin with the keyword \texttt{theorem} or \texttt{lemma} (3,024
+\texttt{theorem} and 882 \texttt{lemma} declarations in all; 2,085 and
 425 in \texttt{Fama}, 462 and 75 in \texttt{FamaCited}, 455 and 358 in
-\texttt{FamaMultifile}), private
+\texttt{FamaMultifile}, 22 and 24 in \texttt{FamaV380}), private
 ones included, after comments have been removed. It was recomputed from
 the distributed source files for this edition. A declaration in this
 sense need not correspond to a separate economic proposition: the count
 includes helper lemmas and numerical instances (the compiled environment
-contains 7,540 theorem constants from these modules, including
-compiler-generated auxiliary theorems, among 9,744 constants in all).
+of the first three libraries contains 7,540 theorem constants among 9,744
+constants in all).
 
 The core library consists of the 53 modules of the earlier build
 (31,858 lines, 1,920 declarations), 13 modules that were previously
@@ -58,29 +59,34 @@ source that did not compile on its own, because the 28 dependencies were
 missing. They are now part of the build.
 
 From the \texttt{lean} directory, \texttt{lake exe cache get} retrieves
-the matching Mathlib objects and \texttt{lake build} builds the three
-libraries. One such build of all 125 modules from an empty build
-directory completes with no error (18,502 jobs, reusing the 18,249
-Mathlib targets). Its log contains 148 compiler messages
+the matching Mathlib objects and \texttt{lake build} builds the four
+libraries (the three modules of \texttt{FamaV380} are described in
+Section~\ref{lean:sec:v38}). A clean build of the 125 modules of the
+first three libraries completes with no error (18,502 jobs, reusing the
+18,249 Mathlib targets), and each of the three modules of
+\texttt{FamaV380} imports only Mathlib and compiles with no error under
+the same toolchain. The 125-module build log contains 148 compiler messages
 with a source position (unused variables and \texttt{simp} arguments,
 deprecated names, proof simplification hints), none of them in the 13
 modules of Section~\ref{lean:sec:standalone} and one in the five modules
 of Section~\ref{lean:sec:process} (an unused section variable
 \texttt{IsProbabilityMeasure P} in \texttt{LawIIIPriceProcess},
 line~611), together with Lake's advisory hints about the Mathlib module
-system. All 125 modules can be imported into one environment, so no two
-of them declare the same name, and there are no module-name collisions.
+system. All 128 built modules can be imported into one environment, since
+\texttt{FamaV380} lives in its own namespace and shares no module or
+declaration name with the other three libraries.
 
-A scan of the 125 source files with comments and string literals removed
-finds no \texttt{sorry}, \texttt{admit}, \texttt{sorryAx},
+A scan of the 128 built source files with comments and string literals
+removed finds no \texttt{sorry}, \texttt{admit}, \texttt{sorryAx},
 \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by},
 \texttt{extern} or \texttt{opaque}, and no declaration of an
 \texttt{axiom}. A transitive environment audit over every one of the
-9,744 constants of the 125 compiled modules finds zero user axiom
-declarations and reaches only \texttt{propext},
+9,744 constants of the first three libraries, together with
+\texttt{\#print axioms} on the 63 declarations of \texttt{FamaV380},
+finds zero user axiom declarations and reaches only \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}. All 955
-\texttt{\#print axioms} lines in the build log likewise report subsets
-of those three axioms (954 use only \texttt{propext},
+\texttt{\#print axioms} lines in the 125-module build log likewise report
+subsets of those three axioms (954 use only \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}; one uses no axiom).
 
 \begingroup
@@ -390,7 +396,7 @@ in discrete time or on finite probability spaces, and are built as part
 of the \texttt{Fama} library in Section~\ref{lean:sec:build}.
 \texttt{LawIVBridge} imports \texttt{LawIVPriceProcess} and the core
 module \texttt{LawIVGameLink}; each of the other four imports only
-Mathlib. All five compile with no error in the 125-module
+Mathlib. All five compile with no error in the
 \texttt{lake build}. Their build output contains one linter warning (an
 unused section variable \texttt{IsProbabilityMeasure P} in
 \texttt{LawIIIPriceProcess}, line~611). They contain no \texttt{sorry},
@@ -982,16 +988,13 @@ output and
 the Lean inequalities for supplied constants have distinct premises.
 Neither extends the localization estimate to arbitrary amplitudes.
 
-\section{Three cores compiled outside the build}
+\section{The \texttt{FamaV380} library (three cores added in the preceding edition)}
 \label{lean:sec:v38}
 
-Three modules were written for this edition. Each is a single file that
-imports only Mathlib, and each was compiled by itself with Lean 4.36.0
-against a built Mathlib v4.36.0. They are not listed in the
-\texttt{lakefile} of Section~\ref{lean:sec:build}, so the statement that
-one \texttt{lake build} compiles everything applies to the 125 modules
-there and not to these three. Together with them the edition has 128
-modules.
+Three single-file modules were written in the preceding edition and are
+now registered in \texttt{lakefile.lean} as the fourth Lake library
+\texttt{FamaV380} of the 128-module build. Each imports only Mathlib
+v4.36.0 under Lean 4.36.0.
 \begin{center}
 \begin{tabular}{lrrl}
 \hline
@@ -1003,15 +1006,15 @@ Module & Lines & Bytes & Statement of the text\\
 \hline
 \end{tabular}
 \end{center}
-The three files contain no \texttt{sorry}, \texttt{admit},
-\texttt{axiom} or \texttt{native\_decide}. An audit file runs
-\texttt{\#print axioms} on 63 of their declarations, and the union of
-the reported axioms is \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. All declarations are in the namespace
-\texttt{FamaV380}; a textual scan found no module name and no
-declaration name in common with the 125 built modules. The files, the
-audit file and its output are distributed in
-\nolinkurl{lean/v380_cores}.
+The three files contain 46 \texttt{theorem} and \texttt{lemma}
+declarations and no \texttt{sorry}, \texttt{admit}, \texttt{axiom} or
+\texttt{native\_decide}. An audit file runs \texttt{\#print axioms} on 63
+declarations (definitions included), and the union of the reported axioms
+is \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+All declarations are in the namespace \texttt{FamaV380}; a textual scan
+found no module name and no declaration name in common with the other
+125 built modules. The files, the audit file and its output are
+distributed in \nolinkurl{lean/v380_cores}.
 
 \begin{description}
 \item[\texttt{GapMonotonicityCore}.] For the gap equation of
@@ -1041,6 +1044,103 @@ the assumptions listed with them), existence of the optimal multiplier,
 the identification of the two branches with the piecewise floor, and
 its monotonicity.
 \end{description}
-None of the results that are new in this edition
-(Sections~\ref{lv:sec}, \ref{ji:sec}, \ref{tz:sec} and~\ref{cl:sec}) has
-a Lean core.
+
+\section{Three cores added in this edition, compiled outside the build}
+\label{lean:sec:v39}
+
+Three further single-file modules were written for this edition to
+certify finite and algebraic results introduced or corrected in the
+preceding edition. Each imports only Mathlib and was compiled by itself
+with Lean 4.36.0 against a built Mathlib v4.36.0. They are not yet listed
+in the \texttt{lakefile} of Section~\ref{lean:sec:build}, so the
+statement that one \texttt{lake build} compiles everything applies to the
+128 modules there and not to these three. Together with them the edition
+has 131 modules.
+\begin{center}
+\begin{tabular}{lrrl}
+\hline
+Module & Lines & Bytes & Statements of the text\\
+\hline
+\texttt{RoundTripCertificateCore} & 328 & 14,571 & Proposition~\ref{jbs:prop:path}(d)\\
+\texttt{ReversePinskerBinaryCore} & 581 & 25,376 & Thm.~\ref{ld:thm:log}(iii), Lem.~\ref{lv:lem:two}, Prop.~\ref{lv:prop:bin}\\
+\texttt{CubicInsiderCapCore} & 104 & 4,200 & Theorem~\ref{ji:thm:limit}\\
+\hline
+\end{tabular}
+\end{center}
+The three files contain 53 \texttt{theorem} declarations (50 public and
+three \texttt{private}) across 1,013 lines and contain no \texttt{sorry},
+\texttt{admit}, \texttt{axiom} or \texttt{native\_decide}. An audit file
+(\texttt{AxiomAudit.lean}) runs \texttt{\#print axioms} on all 50 public
+declarations (definitions and theorems): 46 use \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, three use
+\texttt{propext} and \texttt{Quot.sound}, and one uses \texttt{propext}.
+All declarations are in the namespace \texttt{FamaV390}, which shares no
+module name or declaration name with the 128 built modules. The files,
+\texttt{build.sh}, the audit file and \texttt{axioms.log} are distributed
+in \nolinkurl{lean/v390_cores}.
+
+\begingroup
+\renewcommand{\_}{\textunderscore\allowbreak}
+\sloppy
+\begin{description}
+\item[\texttt{RoundTripCertificateCore}.] Part~(d) of
+Proposition~\ref{jbs:prop:path}: the corrected round-trip certificate,
+with main theorems \texttt{roundTrip\_certificate},
+\texttt{partial\_nonpos}, \texttt{Q\_nonpos}, \texttt{Q\_neg},
+\texttt{necessary\_condition} and \texttt{certificate\_of\_constant}. Under
+$c_1\lambda_t/\lambda_{t+1}\le2-\theta_t^2$ with $\lambda_t>0$ and
+$q>0$, the one-step storage drop is an exact sum of two squares
+(\texttt{dissipation\_identity}), so every finite partial sum of the
+round-trip payoff is nonpositive. With $0<q<1$, $c_1=q\alpha^2<1$,
+$0<\lambda_t\le\Lambda$, $0<|\theta_t|\le1$ and square-summable orders,
+absolute summability of the discounted flow series is proved rather than
+assumed (\texttt{summable\_flow}), $\mathcal Q(x)\le0$, and
+$\mathcal Q(x)<0$ for every nonzero order sequence (using the hypothesis
+$\theta_t\ne0$, which holds on every Bayes consistent path). The
+two-date round trip delivers the necessary condition
+$c_1\theta_{t+1}^2\lambda_t\le4\lambda_{t+1}$, and constant coefficients
+satisfy the certificate automatically. Not formalized: optimality of the
+profile orders at fixed capacity (part~(o)), the equivalence between
+$\mathcal Q\le0$ and equilibrium against joint order-and-capacity
+deviations (part~(n)), the transition system \eqref{jbs:eq:path} itself,
+and the tridiagonal recursion and lot-corner gap certificate of
+Section~\ref{igr:sec}.
+\item[\texttt{ReversePinskerBinaryCore}.] Two finite-state information
+inequalities of Sections~\ref{ld:sec} and~\ref{lv:sec}
+(\texttt{kl\_le\_L\_min\_mul\_chi2}, \texttt{L\_min\_le\_of\_bound},
+\texttt{binary\_report\_bound}, \texttt{binary\_report\_eq\_iff}). First,
+for two states with prior $(q,1-q)$, $q\in(0,1)$, and any posterior
+$(p,1-p)$, $p\in[0,1]$,
+$\mathrm{KL}(P\Vert q)\le L(\min(q,1-q))\,\chi^2(P\Vert q)$ with
+$L(x)=-(1-x)\log(1-x)/x$, and no smaller constant holds uniformly over
+$p\in[0,1]$, because equality is attained at the posterior excluding the
+less likely state (Theorem~\ref{ld:thm:log}(iii),
+Lemma~\ref{lv:lem:two}). Second, for the symmetric binary report with
+posteriors $\tfrac12\pm d$, $d\in(0,\tfrac12]$, and $\tau\ge0$,
+$\tau(1-e^{-I(d)})\le2\tau d^2$, with equality when $\tau>0$ if and only
+if $d=\tfrac12$ (Proposition~\ref{lv:prop:bin}). Not formalized: the
+$n\ge3$ simplex theorem (Theorem~\ref{lv:thm:K}), the ``equality only
+if'' uniqueness clause of Lemma~\ref{lv:lem:two} at interior posteriors,
+and the power-series representation of $I(d)$ (the proof works directly
+from the closed-form Kullback--Leibler divergence).
+\item[\texttt{CubicInsiderCapCore}.] The finite algebra of the
+precise-research limit on the three-state own-forecast closure family in
+Theorem~\ref{ji:thm:limit} (\texttt{cubic\_pos\_iff},
+\texttt{cubic\_neg}, \texttt{cubic\_succ\_lt}, \texttt{netLim\_eq},
+\texttt{scaled\_net\_neg}, \texttt{scaled\_net\_pos}). Taking the stated
+limits of revenue per insider ($1/N$ in units of $\sigma\sqrt\Sigma$),
+execution share $\xi\to3(N-1)/(4(2N-1))$ and research bill
+$\chi\tau\to(N-1)(10N^2-4N+1)/(8N^2(N+1)(2N-1))$ as inputs, the module
+proves that net revenue minus the research bill equals
+$(-6N^3+22N^2-N+1)/(8N^2(N+1)(2N-1))$, that the cubic numerator equals
+$39$, $34$ and $-35$ at $N=2,3,4$, that it is strictly decreasing from
+$N=3$ onward and negative for every integer $N\ge4$, and hence that among
+integers $N\ge2$ the limiting net payoff on the closure family is
+positive if and only if $N\in\{2,3\}$. Not formalized: the derivation of
+the three asymptotic limits as $\tau\to\infty$ from the closure root
+equation \eqref{ji:eq:c} and Lyapunov system, and the multi-state
+equilibria outside the closure family (Section~\ref{igr:sec}).
+\end{description}
+\endgroup
+None of the results newly added in this edition
+(Sections~\ref{igr:sec} and~\ref{df:sec}) has a Lean core.

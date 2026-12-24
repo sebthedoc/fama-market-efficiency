@@ -1,0 +1,144 @@
+== Part A: independent private signals ==
+ A1 closure points: exact best response to the three-state profile
+  N=2 tau=0.3: rel err (lam,V,U,k)=1.1e-11 chi err=1.4e-12 eps=+1.9e-16 sigma2/sigma1 of BR=1.1e-09 | at 2T*: eps=2.376e-02 sigma2/sigma1=6.72e-03
+  N=2 tau=1.3: rel err (lam,V,U,k)=3.8e-11 chi err=1.0e-11 eps=+6.7e-16 sigma2/sigma1 of BR=7.8e-10 | at 2T*: eps=2.277e-02 sigma2/sigma1=7.64e-03
+  N=2 tau=6.0: rel err (lam,V,U,k)=1.3e-11 chi err=2.6e-11 eps=-5.6e-17 sigma2/sigma1 of BR=3.4e-10 | at 2T*: eps=2.076e-02 sigma2/sigma1=8.13e-03
+  N=3 tau=0.3: rel err (lam,V,U,k)=4.7e-12 chi err=2.2e-12 eps=-4.3e-16 sigma2/sigma1 of BR=2.2e-09 | at 2T*: eps=1.794e-02 sigma2/sigma1=1.08e-02
+  N=3 tau=1.3: rel err (lam,V,U,k)=2.0e-11 chi err=1.4e-11 eps=+2.8e-16 sigma2/sigma1 of BR=2.1e-09 | at 2T*: eps=1.823e-02 sigma2/sigma1=1.15e-02
+  N=3 tau=6.0: rel err (lam,V,U,k)=1.2e-10 chi err=4.8e-11 eps=+1.6e-15 sigma2/sigma1 of BR=1.5e-09 | at 2T*: eps=1.785e-02 sigma2/sigma1=1.18e-02
+  N=5 tau=0.3: rel err (lam,V,U,k)=5.4e-11 chi err=4.8e-12 eps=+2.4e-16 sigma2/sigma1 of BR=2.8e-09 | at 2T*: eps=1.223e-02 sigma2/sigma1=1.44e-02
+  N=5 tau=1.3: rel err (lam,V,U,k)=1.7e-11 chi err=1.1e-11 eps=-4.6e-16 sigma2/sigma1 of BR=4.9e-09 | at 2T*: eps=1.282e-02 sigma2/sigma1=1.48e-02
+  N=5 tau=6.0: rel err (lam,V,U,k)=1.0e-10 chi err=2.6e-12 eps=+3.6e-16 sigma2/sigma1 of BR=3.6e-09 | at 2T*: eps=1.299e-02 sigma2/sigma1=1.49e-02
+ A2 best-response hierarchy on a grid (gain eps_K of the best response to the K-th profile)
+  N=2 tau=0.3 T=0.5: eps_1..8=2e-02 3e-04 4e-06 4e-08 4e-10 5e-12 5e-14 1e-15 | K(eps<1e-12)=7 V=1.644675 k=0.18312 chi=0.20438 net=-0.03368 res=1e-14
+  N=2 tau=0.3 T=2.0: eps_1..8=2e-01 1e-03 3e-05 5e-07 9e-09 2e-10 3e-12 5e-14 | K(eps<1e-12)=8 V=1.336781 k=0.04735 chi=0.41731 net=-0.02666 res=1e-14
+  N=2 tau=0.3 T=8.0: eps_1..8=1e+00 3e-02 5e-04 1e-05 2e-07 7e-09 2e-10 5e-12 | K(eps<1e-12)=9 V=1.169051 k=0.00819 chi=0.63243 net=+0.00159 res=3e-14
+  N=2 tau=1.3 T=0.5: eps_1..8=3e-02 2e-04 5e-07 8e-10 1e-12 2e-15 -2e-16 2e-16 | K(eps<1e-12)=6 V=1.363258 k=0.24015 chi=0.03737 net=-0.00661 res=1e-13
+  N=2 tau=1.3 T=2.0: eps_1..8=2e-03 5e-05 3e-07 6e-10 1e-12 2e-14 -3e-16 1e-15 | K(eps<1e-12)=6 V=0.949347 k=0.06042 chi=0.08242 net=+0.01357 res=3e-13
+  N=2 tau=1.3 T=8.0: eps_1..8=1e-01 5e-04 4e-06 3e-08 3e-10 3e-12 4e-14 -6e-17 | K(eps<1e-12)=7 V=0.753336 k=0.01085 chi=0.13279 net=+0.04855 res=6e-13
+  N=2 tau=6.0 T=0.5: eps_1..8=2e-01 6e-04 5e-08 4e-11 1e-15 -6e-17 4e-16 -8e-17 | K(eps<1e-12)=5 V=1.142665 k=0.27659 chi=0.00486 net=+0.02162 res=6e-12
+  N=2 tau=6.0 T=2.0: eps_1..8=1e-01 3e-04 2e-06 9e-09 7e-11 3e-13 3e-15 6e-17 | K(eps<1e-12)=6 V=0.656062 k=0.07120 chi=0.01234 net=+0.05106 res=7e-14
+  N=2 tau=6.0 T=8.0: eps_1..8=4e-02 1e-03 4e-06 4e-08 4e-10 1e-12 2e-14 1e-15 | K(eps<1e-12)=7 V=0.451386 k=0.01388 chi=0.02325 net=+0.07839 res=5e-14
+  N=3 tau=0.3 T=0.5: eps_1..8=3e-02 1e-03 3e-05 7e-07 2e-08 4e-10 9e-12 2e-13 | K(eps<1e-12)=8 V=1.511495 k=0.14297 chi=0.18351 net=-0.03328 res=4e-14
+  N=3 tau=0.3 T=2.0: eps_1..8=3e-01 9e-04 4e-05 1e-06 3e-08 1e-09 3e-11 8e-13 | K(eps<1e-12)=8 V=1.205326 k=0.03550 chi=0.34525 net=-0.03545 res=4e-14
+  N=3 tau=0.3 T=8.0: eps_1..8=1e+00 4e-02 1e-03 4e-05 1e-06 5e-08 2e-09 8e-11 | K(eps<1e-12)=10 V=1.041842 k=0.00621 chi=0.50458 net=-0.02007 res=5e-14
+  N=3 tau=1.3 T=0.5: eps_1..8=2e-02 3e-04 2e-06 1e-08 4e-11 1e-13 1e-16 -7e-16 | K(eps<1e-12)=6 V=1.181852 k=0.18409 chi=0.03571 net=-0.01731 res=4e-14
+  N=3 tau=1.3 T=2.0: eps_1..8=2e-03 2e-05 8e-07 2e-08 2e-10 4e-12 5e-14 4e-16 | K(eps<1e-12)=7 V=0.818395 k=0.04516 chi=0.07287 net=-0.01918 res=4e-12
+  N=3 tau=1.3 T=8.0: eps_1..8=1e-01 2e-03 2e-05 2e-07 3e-09 5e-11 7e-13 1e-14 | K(eps<1e-12)=7 V=0.648244 k=0.00830 chi=0.11057 net=-0.00252 res=3e-13
+  N=3 tau=6.0 T=0.5: eps_1..8=1e-01 2e-04 1e-07 4e-10 3e-13 9e-16 -6e-16 1e-16 | K(eps<1e-12)=5 V=0.927579 k=0.21181 chi=0.00497 net=+0.00247 res=1e-14
+  N=3 tau=6.0 T=2.0: eps_1..8=1e-01 1e-03 4e-06 8e-08 1e-09 5e-12 6e-14 2e-16 | K(eps<1e-12)=7 V=0.535672 k=0.05350 chi=0.01220 net=-0.00199 res=5e-14
+  N=3 tau=6.0 T=8.0: eps_1..8=3e-02 2e-03 1e-05 7e-08 2e-10 3e-13 1e-14 2e-16 | K(eps<1e-12)=6 V=0.377155 k=0.01064 chi=0.02073 net=+0.00572 res=1e-14
+  N=5 tau=0.3 T=0.5: eps_1..8=5e-02 3e-03 2e-04 1e-05 7e-07 4e-08 2e-09 1e-10 | K(eps<1e-12)=10 V=1.336172 k=0.10054 chi=0.14857 net=-0.02989 res=1e-14
+  N=5 tau=0.3 T=2.0: eps_1..8=3e-01 1e-03 9e-05 4e-06 2e-07 1e-08 5e-10 3e-11 | K(eps<1e-12)=10 V=1.043831 k=0.02417 chi=0.24996 net=-0.03337 res=4e-13
+  N=5 tau=0.3 T=8.0: eps_1..8=2e+00 4e-02 1e-03 4e-05 2e-06 9e-08 4e-09 2e-10 | K(eps<1e-12)=10 V=0.887536 k=0.00431 chi=0.34954 net=-0.02462 res=2e-13
+  N=5 tau=1.3 T=0.5: eps_1..8=1e-02 7e-04 3e-05 9e-07 3e-08 7e-10 2e-11 5e-13 | K(eps<1e-12)=8 V=0.980752 k=0.12590 chi=0.03102 net=-0.02345 res=4e-14
+  N=5 tau=1.3 T=2.0: eps_1..8=9e-03 4e-05 1e-06 6e-08 3e-09 2e-10 1e-11 5e-13 | K(eps<1e-12)=8 V=0.680240 k=0.03023 chi=0.05492 net=-0.02984 res=3e-13
+  N=5 tau=1.3 T=8.0: eps_1..8=2e-01 2e-03 3e-05 6e-07 1e-08 2e-10 4e-12 7e-14 | K(eps<1e-12)=8 V=0.534545 k=0.00571 chi=0.07785 net=-0.02137 res=3e-14
+  N=5 tau=6.0 T=0.5: eps_1..8=1e-01 4e-04 3e-06 1e-08 5e-11 5e-13 3e-15 6e-16 | K(eps<1e-12)=6 V=0.713801 k=0.14381 chi=0.00481 net=-0.01228 res=6e-14
+  N=5 tau=6.0 T=2.0: eps_1..8=8e-02 5e-03 2e-04 7e-06 2e-07 8e-09 3e-10 9e-12 | K(eps<1e-12)=9 V=0.427095 k=0.03541 chi=0.01003 net=-0.02448 res=4e-14
+  N=5 tau=6.0 T=8.0: eps_1..8=2e-02 2e-03 6e-05 2e-06 8e-08 3e-09 9e-11 3e-12 | K(eps<1e-12)=9 V=0.304625 k=0.00721 chi=0.01516 net=-0.02212 res=1e-12
+  largest K needed for eps < 1e-12 on the grid: 10
+ A3 solved equilibria at prescribed generic costs
+  N=2 (k,chi)=(0.02,0.05): tau=2.7941766920 T=5.4980655474 V=0.6225937851 lam=0.8298813816 U=0.3049793798 net=+0.05530923
+    eps_K: 8.1e-03 1.8e-04 1.2e-06 2.3e-09 3.4e-11 3.0e-13 1.7e-16 7.2e-16 -1.7e-16
+    Hankel values: 7.07e-01 7.55e-03 6.82e-05 6.17e-07 5.65e-09  min eig P=-8.8e-17 closed-loop abscissa=-0.500
+    Gamma=0.48017857 Omega=0.14241522 corr(x,e)=0.99992613 E x^2/(2T^2)=0.020000000000 cost residuals=5.9e-12,3.7e-12
+    deviations: capacity max gain=-2.83e-03, precision (13 values, capacity re-optimised) max gain=-6.15e-04, min Re H=1.60e-12, best one-dimensional profile gain=1.824e-05
+    floor=0.513926 V/floor=1.2114 s_pool=0.38064 s_J=0.37666 research part=+0.0366
+  N=2 (k,chi)=(0.05,0.03): tau=3.3266011480 T=2.6110263858 V=0.6992243810 lam=0.8064662482 U=0.2726818048 net=+0.04233245
+    eps_K: 5.4e-02 5.1e-04 1.5e-06 2.0e-08 7.9e-11 5.6e-13 4.6e-15 5.6e-17 3.3e-16
+    Hankel values: 5.48e-01 2.30e-03 8.63e-06 3.25e-08 1.22e-10 9.69e-12  min eig P=-1.5e-16 closed-loop abscissa=-0.500
+    Gamma=0.46071855 Omega=0.23850584 corr(x,e)=0.99998949 E x^2/(2T^2)=0.050000000000 cost residuals=4.9e-13,6.8e-12
+    deviations: capacity max gain=-2.73e-03, precision (13 values, capacity re-optimised) max gain=-4.77e-04, min Re H=1.16e-12, best one-dimensional profile gain=2.283e-06
+    floor=0.579622 V/floor=1.2063 s_pool=0.35193 s_J=0.35345 research part=-0.0127
+  N=2 (k,chi)=(0.005,0.1): tau=1.9077169829 T=14.7900990844 V=0.6177595283 lam=0.8313364156 U=0.3417177124 net=+0.07699552
+    eps_K: 1.4e-01 2.3e-03 3.7e-05 5.5e-07 1.2e-08 2.9e-10 7.9e-12 2.2e-13 5.1e-15
+    Hankel values: 7.75e-01 4.26e-02 1.86e-03 8.09e-05 3.53e-06 1.55e-07  min eig P=-1.8e-16 closed-loop abscissa=-0.500
+    Gamma=0.53833682 Omega=0.07942271 corr(x,e)=0.99724847 E x^2/(2T^2)=0.005000000000 cost residuals=2.4e-11,3.0e-12
+    deviations: capacity max gain=-2.35e-03, precision (13 values, capacity re-optimised) max gain=-7.67e-04, min Re H=2.22e-12, best one-dimensional profile gain=5.550e-04
+    floor=0.520240 V/floor=1.1875 s_pool=0.45060 s_J=0.44379 research part=+0.0699
+  N=3 (k,chi)=(0.01,0.02): tau=6.2795933530 T=8.4474230772 V=0.3672961549 lam=0.9035219547 U=0.2166997541 net=+0.00663366
+    eps_K: 3.5e-02 1.9e-03 1.4e-05 6.9e-08 1.6e-10 2.9e-13 7.5e-15 -2.8e-17 1.1e-16
+    Hankel values: 8.58e-01 1.29e-02 1.61e-04 2.02e-06 2.55e-08 8.03e-11  min eig P=-1.7e-16 closed-loop abscissa=-0.500
+    Gamma=0.30372981 Omega=0.06356634 corr(x,e)=0.99991849 E x^2/(2T^2)=0.009999999998 cost residuals=1.5e-11,2.7e-11
+    deviations: capacity max gain=-2.10e-03, precision (13 values, capacity re-optimised) max gain=-3.93e-04, min Re H=3.75e-12, best one-dimensional profile gain=3.366e-05
+    floor=0.278153 V/floor=1.3205 s_pool=0.21751 s_J=0.21282 research part=+0.0526
+  N=4 (k,chi)=(0.118131,3.01535e-05): tau=299.9999999763 T=0.8430000000 V=0.3617218029 lam=0.9050630357 U=0.1266816865 net=+0.01805157
+    eps_K: 5.8e-01 1.2e-05 6.3e-08 2.7e-10 1.1e-12 3.8e-15 -2.8e-17 2.8e-17 -1.1e-16
+    Hankel values: 3.63e-01 3.56e-04 3.48e-07 3.47e-10  min eig P=-1.0e-16 closed-loop abscissa=-0.500
+    Gamma=0.05679793 Omega=0.30492387 corr(x,e)=0.99999861 E x^2/(2T^2)=0.118130572300 cost residuals=5.8e-12,4.1e-11
+    deviations: capacity max gain=-8.50e-04, precision (13 values, capacity re-optimised) max gain=-5.64e-05, min Re H=2.15e-12, best one-dimensional profile gain=2.549e-08
+    floor=0.330274 V/floor=1.0952 s_pool=0.02866 s_J=0.03508 research part=-0.2042
+  N=5 (k,chi)=(0.162384,1.9097e-05): tau=300.0000000000 T=0.4950000000 V=0.4471223204 lam=0.8811576702 U=0.0958515902 net=+0.00974255
+    eps_K: 3.9e-01 1.0e-04 2.4e-07 5.1e-10 1.1e-12 2.9e-15 -2.5e-16 -1.2e-16 1.4e-16
+    Hankel values: 2.21e-01 1.44e-04 9.34e-08  min eig P=-4.9e-17 closed-loop abscissa=-0.500
+    Gamma=0.05683477 Omega=0.39028755 corr(x,e)=0.99999960 E x^2/(2T^2)=0.162383724938 cost residuals=6.5e-12,5.9e-11
+    deviations: capacity max gain=-5.18e-04, precision (13 values, capacity re-optimised) max gain=-3.52e-05, min Re H=1.76e-12, best one-dimensional profile gain=7.605e-09
+    floor=0.411757 V/floor=1.0859 s_pool=0.02565 s_J=0.03266 research part=-0.1980
+  N=4 (k,chi)=(0.000469057,0.0523137): tau=2.9999999999 T=59.9999999949 V=0.3486537487 lam=0.9086655742 U=0.1990229984 net=+0.01393845
+    eps_K: 6.3e-01 7.5e-02 7.7e-03 5.4e-04 3.7e-05 2.7e-06 2.1e-07 1.8e-08 1.5e-09
+    Hankel values: 7.21e-01 8.68e-02 7.98e-03 7.33e-04 6.71e-05 6.15e-06 6.75e-07 6.29e-08 1.84e-09  min eig P=-5.3e-16 closed-loop abscissa=-0.500
+    Gamma=0.33296285 Omega=0.01569090 corr(x,e)=0.98682771 E x^2/(2T^2)=0.000469056586 cost residuals=7.6e-12,3.6e-12
+    deviations: capacity max gain=-9.99e-04, precision (13 values, capacity re-optimised) max gain=-3.24e-04, min Re H=8.86e-12, best one-dimensional profile gain=1.841e-03
+    floor=0.280414 V/floor=1.2434 s_pool=0.26859 s_J=0.26152 research part=+0.1037
+ A4 largest net payoff over capacity (13 values) at each precision
+  N=3 tau=1.0: max net=+0.029168 at T=60.000
+  N=3 tau=3.0: max net=+0.041623 at T=60.000
+  N=3 tau=10.0: max net=+0.044957 at T=60.000
+  N=3 tau=30.0: max net=+0.041354 at T=60.000
+  N=3 tau=100.0: max net=+0.033742 at T=60.000
+  N=3 tau=300.0: max net=+0.039201 at T=1.437
+  N=4 tau=1.0: max net=+0.008439 at T=60.000
+  N=4 tau=3.0: max net=+0.013938 at T=60.000
+  N=4 tau=10.0: max net=+0.013270 at T=60.000
+  N=4 tau=30.0: max net=+0.008582 at T=60.000
+  N=4 tau=100.0: max net=+0.012880 at T=0.495
+  N=4 tau=300.0: max net=+0.018051 at T=0.843
+  N=5 tau=1.0: max net=-0.000097 at T=60.000
+  N=5 tau=3.0: max net=+0.002375 at T=60.000
+  N=5 tau=10.0: max net=+0.000281 at T=60.000
+  N=5 tau=30.0: max net=+0.001678 at T=0.290
+  N=5 tau=100.0: max net=+0.006116 at T=0.290
+  N=5 tau=300.0: max net=+0.009743 at T=0.495
+== Part B: round-trip form ==
+ chain test vs dense eigenvalue: agreement 400/400, of which 2 have a profitable round trip
+ one-step equivalence: 4000 of 4000 random states agree (84 violate the certificate)
+ algebra: upward closed True, bounds True True, continuous-time identity residual 7.1e-15
+ B1 solved paths
+  lot (D,k,N)=(0.08, 1e-08, 1): tau=0.00068684 V=0.36708 res=5e-14 RT=-0.01759 quarter=-0.01759 gap=-0.07689 h_min=0.5664 id=7e-13 rel=(2e-15,1e-15) form_top=-3.86e-06
+  lot (D,k,N)=(0.04, 1e-08, 1): tau=0.0013178 V=0.35245 res=4e-14 RT=-0.00520 quarter=-0.00520 gap=-0.03921 h_min=0.5361 id=1e-12 rel=(1e-14,4e-15)
+  lot (D,k,N)=(0.02, 1e-08, 1): tau=0.0025726 V=0.34365 res=8e-14 RT=-0.00143 quarter=-0.00143 gap=-0.01980 h_min=0.5190 id=3e-12 rel=(4e-14,7e-15)
+  lot (D,k,N)=(0.01, 1e-08, 1): tau=0.0050772 V=0.33875 res=2e-13 RT=-0.00038 quarter=-0.00038 gap=-0.00995 h_min=0.5098 id=7e-12 rel=(7e-14,2e-14)
+  lot (D,k,N)=(0.005, 1e-08, 1): tau=0.010084 V=0.33614 res=4e-13 RT=-0.00010 quarter=-0.00010 gap=-0.00499 h_min=0.5050 id=2e-11 rel=(2e-13,4e-14)
+  lot (D,k,N)=(0.0025, 1e-08, 1): tau=0.020095 V=0.33480 res=7e-13 RT=-0.00002 quarter=-0.00002 gap=-0.00250 h_min=0.5026 id=3e-11 rel=(4e-13,8e-14)
+  lot (D,k,N)=(0.04, 0.002, 1): tau=0.66412 V=0.38919 res=7e-14 RT=-0.00733 quarter=-0.00733 gap=-0.03921 h_min=0.5479 id=3e-12 rel=(1e-13,1e-14)
+  lot (D,k,N)=(0.04, 0.002, 2): tau=0.71164 V=0.07412 res=8e-14 RT=-0.03928 quarter=-0.03923 gap=-0.03981 h_min=0.5990 id=5e-12 rel=(5e-13,2e-14)
+  lot (D,k,N)=(0.04, 0.002, 3): tau=0.92985 V=0.04006 res=6e-14 RT=-0.03967 quarter=-0.03960 gap=-0.03998 h_min=0.5995 id=1e-11 rel=(1e-12,2e-14)
+  lot (D,k,N)=(0.04, 0.01, 1): tau=1.6517 V=0.43626 res=4e-14 RT=-0.01019 quarter=-0.01019 gap=-0.03921 h_min=0.5564 id=2e-12 rel=(1e-13,2e-14)
+  lot (D,k,N)=(0.04, 0.01, 2): tau=1.9702 V=0.13216 res=6e-14 RT=-0.03928 quarter=-0.03923 gap=-0.03980 h_min=0.5990 id=6e-12 rel=(5e-13,2e-14)
+  lot (D,k,N)=(0.04, 0.01, 3): tau=2.6078 V=0.08115 res=6e-14 RT=-0.03967 quarter=-0.03960 gap=-0.03997 h_min=0.5995 id=1e-11 rel=(1e-12,2e-14)
+  lot (D,k,N)=(0.04, 0.05, 1): tau=4.5695 V=0.54564 res=5e-14 RT=-0.01680 quarter=-0.01680 gap=-0.03921 h_min=0.5697 id=3e-12 rel=(3e-13,2e-14)
+  lot (D,k,N)=(0.04, 0.05, 2): tau=6.1279 V=0.29040 res=7e-14 RT=-0.03928 quarter=-0.03923 gap=-0.03979 h_min=0.5990 id=8e-12 rel=(6e-13,2e-14)
+  lot (D,k,N)=(0.04, 0.05, 3): tau=8.17 V=0.21545 res=7e-14 RT=-0.03966 quarter=-0.03960 gap=-0.03997 h_min=0.5995 id=1e-11 rel=(1e-12,3e-14)
+  OU (k,N,s)=(0.1, 6, 0.75545): tau=8.6916 V=1.07838 res=1e-15 RT=-0.32956 quarter=-0.31140 gap=-0.33384 h_min=0.7799 id=2e-14 rel=(2e-14,1e-15) form_top=-3.50e-01
+  OU (k,N,s)=(0.1, 1, 0.53): tau=2.6418 V=1.36176 res=9e-15 RT=-0.05407 quarter=-0.05407 gap=-0.09988 h_min=0.6331 id=2e-14 rel=(2e-14,2e-15) form_top=-3.19e-01
+  OU (k,N,s)=(0.1, 3, 0.7): tau=4.8223 V=1.09969 res=1e-15 RT=-0.23275 quarter=-0.22382 gap=-0.26398 h_min=0.7405 id=1e-14 rel=(9e-15,1e-15) form_top=-3.48e-01
+  OU (k,N,s)=(0.02, 4, 0.8): tau=1.6004 V=0.93656 res=6e-16 RT=-0.35191 quarter=-0.46491 gap=-0.51262 h_min=0.8438 id=9e-15 rel=(9e-15,9e-16) form_top=-3.47e-01
+  OU (k,N,s)=(0.3, 2, 0.6): tau=10.918 V=1.50744 res=4e-15 RT=-0.11172 quarter=-0.10656 gap=-0.12689 h_min=0.6710 id=5e-14 rel=(4e-14,3e-15) form_top=-2.88e-01
+  OU (k,N,s)=(0.01, 2, 0.5): tau=0.59442 V=0.70056 res=7e-16 RT=-0.20110 quarter=-0.25558 gap=-0.32512 h_min=0.7709 id=4e-15 rel=(5e-15,9e-16) form_top=-3.70e-01
+  OU rent share (f,N,s)=(0.05, 3, 0.75): tau=1.8169 V=0.95282 res=7e-16 RT=-0.29553 quarter=-0.33966 gap=-0.39688 h_min=0.7959 id=6e-15 rel=(7e-15,9e-16) form_top=-3.52e-01
+  OU rent share (f,N,s)=(0.2, 3, 0.75): tau=6.055 V=1.20305 res=1e-15 RT=-0.20954 quarter=-0.19767 gap=-0.23220 h_min=0.7263 id=1e-14 rel=(1e-14,1e-15) form_top=-3.33e-01
+  OU rent share (f,N,s)=(0.5, 3, 0.75): tau=16.957 V=1.56799 res=3e-15 RT=-0.12914 quarter=-0.12213 gap=-0.13576 h_min=0.6803 id=7e-14 rel=(6e-14,3e-15) form_top=-2.70e-01
+  OU rent share (f,N,s)=(0.8, 3, 0.75): tau=41.225 V=1.84681 res=2e-14 RT=-0.10255 quarter=-0.10073 gap=-0.10462 h_min=0.6615 id=9e-13 rel=(9e-13,8e-15) form_top=-1.78e-01
+  OU rent share (f,N,s)=(0.95, 3, 0.75): tau=97.096 V=1.96384 res=9e-14 RT=-0.09656 quarter=-0.09619 gap=-0.09704 h_min=0.6559 id=9e-12 rel=(9e-12,4e-14) form_top=-9.26e-02
+ B2 random economies with prescribed capacity
+  rand seed 1: 120 paths, (RT) fails on 9, worst RT=+0.5058 quarter=-1.65e-04 gap=-4.16e-03 h_min=0.5071, violations of gap certificate or chain test: 0
+  rand seed 2: 120 paths, (RT) fails on 10, worst RT=+0.4214 quarter=-1.00e-03 gap=-2.58e-03 h_min=0.5175, violations of gap certificate or chain test: 0
+  rand seed 3: 120 paths, (RT) fails on 12, worst RT=+0.3359 quarter=-1.98e-04 gap=-2.52e-03 h_min=0.5076, violations of gap certificate or chain test: 0
+  rand seed 4: 120 paths, (RT) fails on 15, worst RT=+0.5402 quarter=-1.15e-04 gap=-1.51e-03 h_min=0.5062, violations of gap certificate or chain test: 0
+  adv seed 11: 119 paths, (RT) fails on 7, worst RT=+0.0453 quarter=-7.44e-05 gap=-1.02e-03 h_min=0.5052, violations of gap certificate or chain test: 0
+  adv seed 12: 120 paths, (RT) fails on 6, worst RT=+0.0478 quarter=-6.45e-06 gap=-6.64e-04 h_min=0.5013, violations of gap certificate or chain test: 0
+  adv seed 13: 120 paths, (RT) fails on 7, worst RT=+0.0458 quarter=-1.39e-04 gap=-2.98e-03 h_min=0.5068, violations of gap certificate or chain test: 0
+  adv seed 14: 119 paths, (RT) fails on 6, worst RT=+0.0455 quarter=-3.93e-05 gap=-1.44e-03 h_min=0.5032, violations of gap certificate or chain test: 0
+  total random paths: 958
+353 checks, 0 failures, 273 s
