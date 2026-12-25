@@ -102,5 +102,17 @@
  "V-00047": {
   "outcome": "changed and read again",
   "where": "wave213-v42/f5-phenomena/gaps/scarce/CAP.md, record V-00073; working document, not in the published source"
+ },
+ "V-00426": {
+  "outcome": "changed and read again",
+  "where": "record V-00053; how-wrong/works/w1-crowd/sections/s11_tests.tex#cr:tab:power"
+ },
+ "V-00240": {
+  "outcome": "changed and read again",
+  "where": "record V-00066; how-wrong/works/w0-record/sections/dead_unsupported_known.tex line 23"
+ },
+ "V-00241": {
+  "outcome": "changed and read again",
+  "where": "record V-00067; how-wrong/works/w0-record/sections/dead_unsupported_known.tex lines 69 to 70"
  }
 }

@@ -44,7 +44,7 @@ def records():
     extra = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
     for r in rs:
         if r['id'] in extra:
-            r.setdefault('after', extra[r['id']])
+            r['after'] = extra[r['id']]  # a later follow-up, the record itself is not edited
     return rs
 
 
