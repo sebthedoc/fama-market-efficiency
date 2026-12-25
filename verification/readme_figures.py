@@ -13,8 +13,10 @@ and the edition at the foot of each page are made by site_pages.py, which this p
 A figure stands between <!--n:KEY--> and <!--/n-->. No other program and no hand writes there.
 pages.json holds the number of pages of each PDF with its sha256, so that --check needs no PDF program: it fails if a
 PDF is no longer the one that was counted. work.json holds the count of runs and tokens; it is made at each release
-from the logs of the AI sessions, which are not published. Only the standard library is used."""
-import hashlib, html, importlib.util, json, pathlib, re, subprocess, sys
+from the logs of the AI sessions, which are not published. Its
+entry "counted" holds the figures of the first paragraph of README.md and of the site, all of one moment: they are frozen there, so a
+new record in the ledger does not change them before the next count. Only the standard library is used."""
+import datetime, hashlib, html, importlib.util, json, pathlib, re, subprocess, sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -120,6 +122,17 @@ def figures():
         'runs_before': format(work['before']['runs'], ','), 'tokens_before': work['before']['tokens'].removeprefix('about '), 'lean_before': format(work['before']['lean_lines'], ','),
         'work_until': day(work['until']), 'runs_since': format(work['runs'], ','), 'tokens_since': '%.1f billion' % (work['tokens'] / 1e9),
     }
+    c = work.get('counted')
+    if c:   # the first paragraph
+        at, until = (datetime.datetime.fromisoformat(x) for x in (c['at'], work['until']))
+        if not datetime.timedelta(0) <= at - until <= datetime.timedelta(hours=1):
+            sys.exit('work.json: "counted" is not of the same moment as the count of runs and tokens; count both again')
+        before = float(re.search(r'[\d.]+(?= billion)', work['before']['tokens']).group())
+        f.update(count_runs=format((work['before']['runs'] + work['runs']) // 1000 * 1000, ','), count_tokens='%.0f billion' % (before + work['tokens'] / 1e9),
+                 count_lean=format(c['lean_lines'], ','), count_verified=format(c['ledger_verified'], ','),
+                 count_time='%s at %s' % (day(c['at']), at.strftime('%H:%M')))
+        if 'agent_hours' in c:
+            f['count_hours'] = format(c['agent_hours'], ',')
     rows = site_pages.rows()
     f['chapters'], f['contents'], f['start'] = site_pages.site_rows(rows, pages, 'chapters/'), site_pages.front_table(rows), start(rows, pages)
     for i in range(1, 10):

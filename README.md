@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565264.svg)](https://doi.org/10.5281/zenodo.25565264) [![arXiv](https://img.shields.io/badge/arXiv-2612.40434-b31b1b.svg)](https://arxiv.org/abs/2612.40434)
 
+*The Price of Being Right* is an open research project in financial economics. It aims at substantial theoretical work on one question: what drives market prices towards the right value, and why they can still stay wrong for a long time. The research is done by swarms of AI agents on leading AI models, running continuously, with up to 300 agents working at once. So far this has taken more than <!--n:count_hours-->35,991<!--/n--> hours of agent time, more than <!--n:count_runs-->19,000<!--/n--> agent runs and about <!--n:count_tokens-->23 billion<!--/n--> tokens, and has produced <!--n:count_lean-->75,918<!--/n--> [lines of machine-checked Lean](https://sebthedoc.github.io/the-price-of-being-right/results-lean.html) and a public record of <!--n:count_verified-->4,441<!--/n--> items checked by AI or by program (counted on <!--n:count_time-->25 December 2026 at 17:08<!--/n-->). The work is published here as it develops, including what failed, and the first complete version of the theory is on arXiv. No human referee has examined the work so far. The project is run by Sebastian Sonntag, who decides what is released. Anyone can take part.
+
 ## Why do prices stay wrong?
 
 In 2013 Eugene Fama and Robert Shiller shared the Nobel prize in economics, together with Lars Peter Hansen. Fama is known for the idea that markets price things right. Shiller is known for showing that share prices swing far more than the dividends behind them seem to justify. Both were rewarded for the same subject, and the question between them is still open.
@@ -83,11 +85,11 @@ AI agents do the research, the proofs, the checking and the writing under the di
 
 | | Up to the monograph on arXiv | Since then, up to <!--n:work_until-->25 December 2026<!--/n--> |
 |---|---:|---:|
-| Agent runs | <!--n:runs_before-->15,425<!--/n--> | <!--n:runs_since-->3,746<!--/n--> |
-| Tokens | about <!--n:tokens_before-->15.3 billion<!--/n--> | about <!--n:tokens_since-->6.8 billion<!--/n--> |
+| Agent runs | <!--n:runs_before-->15,425<!--/n--> | <!--n:runs_since-->4,191<!--/n--> |
+| Tokens | about <!--n:tokens_before-->15.3 billion<!--/n--> | about <!--n:tokens_since-->7.3 billion<!--/n--> |
 | Lines of Lean | <!--n:lean_before-->72,953<!--/n--> | <!--n:lean_lines-->75,918<!--/n--> in all |
 
-The first column covers 14 to 24 December 2026. The second is counted by program at each edition, from the logs of one computer, so it is a lower bound. Lines of Lean are those of the <!--n:lean_files-->136<!--/n--> modules in [`lean/`](proofs/lean/), with comments and blank lines.
+The first column covers 14 to 24 December 2026. The second is counted by program at each edition, from the logs of one computer, so it is a lower bound. Nearly all tokens are text that agents read again. Hours of agent time are the time the agents' turns were open, waiting included, added over all agents. Lines of Lean are those of the <!--n:lean_files-->136<!--/n--> modules in [`lean/`](proofs/lean/), with comments and blank lines.
 
 ## About the author
 
