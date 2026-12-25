@@ -76,6 +76,9 @@ identifiers:
     value: "10.5281/zenodo.25637536"
     description: "Version DOI of edition v52.0"
   - type: doi
+    value: "10.5281/zenodo.25639310"
+    description: "Version DOI of edition v53.1"
+  - type: doi
     value: "10.5281/zenodo.25638672"
     description: "Version DOI of edition v53.0"
   - type: other
