@@ -2,6 +2,35 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.6, 25 December 2026
+
+Edition v53.6 is small. It corrects a false number in the note of v53.5, and it shows, study by study, how our forecasts on newer ideas came out. Of the 30 that are settled, none came out for us. No theorem changes, and no verdict in the tables of evidence.
+
+A false number in the title and the note of v53.5: we said that eight verdicts changed in that edition. It was 18, all on accounts of others, two on whole accounts and 16 on single studies. The chapters and the page on evidence had them right. The note left out ten single studies in Chapter 9, all of them now mixed:
+
+- Seven no longer speak against an account, by the rule that we made after the outcomes were known: Chan (2003), Farmer and Lillo (2004), Savor (2012), Amromin and Sharpe (2014), Gilder, Shackleton and Taylor (2014), Kudryavtsev (2021), and Sato and Kanazawa (2025).
+- Three no longer support one: Carvalho, Klagge and Moench (2011), Rambaldi, Pennesi and Lillo (2015), and Barber and others (2022).
+
+What speaks against us (Section 14.11):
+
+- Four forecasts fell, all on few or weak figures. Of a fifth, two parts fell while its main claim was not tested.
+- The other 25 have no outcome: 21 could not be tested, and four stayed undecided. That is no support, and in 15 of these 25 the figures that we did find lean against us. In v53.5 it was twelve of 24.
+- A new table of about three and a half pages lists the forecasts that fell and those that lean against us. For each it says what we had expected, what was found and in which study.
+- Five of the forecasts without an outcome would have fallen if we had read a word differently, or had chosen another rule or estimate. The section names them.
+- One forecast is new in the count: that prices jump more at the report of a firm that reports only every half year. It could not be tested, and what was found leans against us.
+
+The page of predictions:
+
+- It now has the outcomes of all forecasts but one. That one was frozen and will not be searched for, since nearly everybody expects the same sign as we do. It has no outcome.
+- It counts 30 finished forecasts and four that fell. In v53.5 it was behind Section 14.11. The two counts of 30 do not cover quite the same forecasts, and the page says which differ.
+- Thirteen files with forecasts and their additions are published with it, unchanged. Everybody can compare them with the fingerprints that were public before.
+
+Also new are three reports by second readers, all of them AIs: on two studies whose verdict in Chapter 13 changed in v53.5, and on the new table. The last one led to changes in the table before it was printed.
+
+What changed, chapter by chapter:
+
+- New version: Chapter 14, *Open questions* (30 pages). The table in Section 14.11, with 42 more entries in the list of sources. The table of other open questions is now Table 14.5.
+
 ## v53.5, 25 December 2026, 21:45:06 UTC
 
 Edition v53.5 first tells what speaks against us. Of 29 forecasts of ours on newer ideas that are settled by now, none came out for us. The edition also changes eight verdicts on accounts of others, corrects places that said too much, and adds one section with two theorems of our own. No theorem that was in print is withdrawn, but one gets a condition that was missing in its words.

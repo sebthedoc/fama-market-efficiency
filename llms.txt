@@ -1,6 +1,35 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.5`, 25 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.6`, 25 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v53.6
+
+Edition v53.6 is small. It corrects a false number in the note of v53.5, and it shows, study by study, how our forecasts on newer ideas came out. Of the 30 that are settled, none came out for us. No theorem changes, and no verdict in the tables of evidence.
+
+A false number in the title and the note of v53.5: we said that eight verdicts changed in that edition. It was 18, all on accounts of others, two on whole accounts and 16 on single studies. The chapters and the page on evidence had them right. The note left out ten single studies in Chapter 9, all of them now mixed:
+
+- Seven no longer speak against an account, by the rule that we made after the outcomes were known: Chan (2003), Farmer and Lillo (2004), Savor (2012), Amromin and Sharpe (2014), Gilder, Shackleton and Taylor (2014), Kudryavtsev (2021), and Sato and Kanazawa (2025).
+- Three no longer support one: Carvalho, Klagge and Moench (2011), Rambaldi, Pennesi and Lillo (2015), and Barber and others (2022).
+
+What speaks against us (Section 14.11):
+
+- Four forecasts fell, all on few or weak figures. Of a fifth, two parts fell while its main claim was not tested.
+- The other 25 have no outcome: 21 could not be tested, and four stayed undecided. That is no support, and in 15 of these 25 the figures that we did find lean against us. In v53.5 it was twelve of 24.
+- A new table of about three and a half pages lists the forecasts that fell and those that lean against us. For each it says what we had expected, what was found and in which study.
+- Five of the forecasts without an outcome would have fallen if we had read a word differently, or had chosen another rule or estimate. The section names them.
+- One forecast is new in the count: that prices jump more at the report of a firm that reports only every half year. It could not be tested, and what was found leans against us.
+
+The page of predictions:
+
+- It now has the outcomes of all forecasts but one. That one was frozen and will not be searched for, since nearly everybody expects the same sign as we do. It has no outcome.
+- It counts 30 finished forecasts and four that fell. In v53.5 it was behind Section 14.11. The two counts of 30 do not cover quite the same forecasts, and the page says which differ.
+- Thirteen files with forecasts and their additions are published with it, unchanged. Everybody can compare them with the fingerprints that were public before.
+
+Also new are three reports by second readers, all of them AIs: on two studies whose verdict in Chapter 13 changed in v53.5, and on the new table. The last one led to changes in the table before it was printed.
+
+What changed, chapter by chapter:
+
+- New version: Chapter 14, *Open questions* (30 pages). The table in Section 14.11, with 42 more entries in the list of sources. The table of other open questions is now Table 14.5.
 
 ## Corrected and new in v53.5
 

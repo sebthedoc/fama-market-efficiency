@@ -8,7 +8,7 @@ This page describes how a result of the project gets from a question to a publis
 - Most proofs are in ordinary mathematical prose. They are read by AI sessions that did not write them. The reader is often the same model as the writer, or one of the same family, so the two may share blind spots.
 - A part of the theory is checked by the proof assistant Lean: <!--n:lean_lines-->75,918<!--/n--> lines in <!--n:lean_files-->136<!--/n--> files. They cover algebra and models with finitely many states. They do not cover the theorems in continuous time.
 - Some steps rest on computation. The programs are public. Some of them give bounds with controlled rounding, and many are ordinary floating-point calculations. Only a few have been checked by a second, independent program.
-- A public ledger has <!--n:ledger_records-->11,004<!--/n--> records on <!--n:ledger_items-->5,729<!--/n--> items. Of the records, <!--n:ck_fail-->381<!--/n--> say that something failed, and <!--n:ck_pass_with_changes-->2,394<!--/n--> say that it passed with changes. In <!--n:ck_nomodel-->3,894<!--/n--> of them nobody wrote down which AI model did the check.
+- A public ledger has <!--n:ledger_records-->11,009<!--/n--> records on <!--n:ledger_items-->5,732<!--/n--> items. Of the records, <!--n:ck_fail-->381<!--/n--> say that something failed, and <!--n:ck_pass_with_changes-->2,395<!--/n--> say that it passed with changes. In <!--n:ck_nomodel-->3,894<!--/n--> of them nobody wrote down which AI model did the check.
 - Checks miss things. Editions have been published with false statements in them, which later readings found. One such case is told below from beginning to end.
 - None of the results that we add has passed a test on market data.
 
@@ -91,8 +91,8 @@ A reading ends with one of four verdicts.
 
 | Verdict | Meaning | Records |
 |---|---|---:|
-| `pass` | Nothing that must be changed was found. | <!--n:ck_pass-->8,048<!--/n--> |
-| `pass-with-changes` | The result holds, but the statement, the proof or the wording needs a repair. | <!--n:ck_pass_with_changes-->2,394<!--/n--> |
+| `pass` | Nothing that must be changed was found. | <!--n:ck_pass-->8,052<!--/n--> |
+| `pass-with-changes` | The result holds, but the statement, the proof or the wording needs a repair. | <!--n:ck_pass_with_changes-->2,395<!--/n--> |
 | `partial` | Only a part was checked, or could be decided. | <!--n:ck_partial-->181<!--/n--> |
 | `fail` | The item is false, not proved or not usable as it stands. | <!--n:ck_fail-->381<!--/n--> |
 
@@ -201,7 +201,7 @@ The [ledger](verification/ledger/README.md) is a file to which records are added
 
 Each result is to be verified once and not again and again, so that the effort goes where nothing has been checked. An item comes back in three cases: its text or its program changes, a result on which it rests turns out false, or an error is found in it. Where a record has a fingerprint of the statement with its proof, or of the program, the ledger compares it with the text of today and notices a change.
 
-Many records have no fingerprint: <!--n:ck_unmarked-->4,327<!--/n--> of the <!--n:ledger_records-->11,004<!--/n-->, nearly all of them entered from older reports. So for <!--n:ck_state_nowhere-->1,816<!--/n--> items that passed the ledger cannot tell whether the public text still says what was read, and for most of them not even where it stands: <!--n:ck_unmarked_verified-->1,701<!--/n--> have no fingerprint in the records that decide their state, and for another <!--n:ck_private_verified-->115<!--/n--> the only fingerprints are those of working files that are not public, or of a wording that was corrected afterwards. Until 25 December 2026 we counted them as verified. Now they have a state of their own, and <!--n:ledger_verified-->2,760<!--/n--> items count as verified. Of all the gaps in the ledger we regard this as the most serious.
+Many records have no fingerprint: <!--n:ck_unmarked-->4,327<!--/n--> of the <!--n:ledger_records-->11,009<!--/n-->, nearly all of them entered from older reports. So for <!--n:ck_state_nowhere-->1,816<!--/n--> items that passed the ledger cannot tell whether the public text still says what was read, and for most of them not even where it stands: <!--n:ck_unmarked_verified-->1,701<!--/n--> have no fingerprint in the records that decide their state, and for another <!--n:ck_private_verified-->115<!--/n--> the only fingerprints are those of working files that are not public, or of a wording that was corrected afterwards. Until 25 December 2026 we counted them as verified. Now they have a state of their own, and <!--n:ledger_verified-->2,762<!--/n--> items count as verified. Of all the gaps in the ledger we regard this as the most serious.
 
 The rule has a price. One reading can be wrong, and a passed item is not read again as a matter of routine. What works against this is that results are read once more when they are used, restated in a chapter or compared with a source. Many errors were found in that way.
 
@@ -209,11 +209,11 @@ The rule has a price. One reading can be wrong, and a passed item is not read ag
 
 | Kind | What was done | Records | Of these failed |
 |---|---|---:|---:|
-| `proof-read` | A proof or a text was read by a session that did not write it. | <!--n:ck_proof_read-->6,605<!--/n--> | <!--n:ck_bad_proof_read-->285<!--/n--> |
+| `proof-read` | A proof or a text was read by a session that did not write it. | <!--n:ck_proof_read-->6,609<!--/n--> | <!--n:ck_bad_proof_read-->285<!--/n--> |
 | `own-derivation` | The reader derived the result again. | <!--n:ck_own_derivation-->1,107<!--/n--> | <!--n:ck_bad_own_derivation-->46<!--/n--> |
 | `source-check` | A sentence was compared with its source, inside or outside the project. | <!--n:ck_source_check-->2,197<!--/n--> | <!--n:ck_bad_source_check-->21<!--/n--> |
 | `program-run` | A program was run, or its saved run was entered. | <!--n:ck_program_run-->437<!--/n--> | <!--n:ck_bad_program_run-->8<!--/n--> |
-| `numbers` | Printed numbers were computed again or compared. | <!--n:ck_numbers-->347<!--/n--> | <!--n:ck_bad_numbers-->18<!--/n--> |
+| `numbers` | Printed numbers were computed again or compared. | <!--n:ck_numbers-->348<!--/n--> | <!--n:ck_bad_numbers-->18<!--/n--> |
 | `lean` | A Lean file was built, or its statement was compared with the text. | <!--n:ck_lean-->306<!--/n--> | <!--n:ck_bad_lean-->3<!--/n--> |
 | `build` | A whole package was built. | <!--n:ck_build-->5<!--/n--> | <!--n:ck_bad_build-->0<!--/n--> |
 
@@ -223,7 +223,7 @@ Not every record is a new check. At least <!--n:ck_follow-->2,802<!--/n--> are f
 
 | State | Meaning | Items |
 |---|---|---:|
-| `verified` | The last record of each kind is a pass, or its fault was corrected and read again, and the public text or program that was marked with a fingerprint has not changed. One marked record is enough: another reading of the same item may have no fingerprint. | <!--n:ledger_verified-->2,760<!--/n--> |
+| `verified` | The last record of each kind is a pass, or its fault was corrected and read again, and the public text or program that was marked with a fingerprint has not changed. One marked record is enough: another reading of the same item may have no fingerprint. | <!--n:ledger_verified-->2,762<!--/n--> |
 | `passed, not tied to the public text` | The same verdicts, but no fingerprint that fits a public text or program. The ledger cannot tell whether what was checked has changed since. | <!--n:ck_state_nowhere-->1,816<!--/n--> |
 | `not found in the published text` | A finding about a working text; the published texts were searched and have nothing that corresponds to it. | <!--n:ck_state_not_found_in_the_published_text-->717<!--/n--> |
 | `partial` | Only a part was checked. | <!--n:ck_state_partial-->110<!--/n--> |
@@ -231,7 +231,7 @@ Not every record is a new check. At least <!--n:ck_follow-->2,802<!--/n--> are f
 | `repaired, not read again` | The change is in the text, and nobody has read it. | <!--n:ck_state_repaired_not_read_again-->2<!--/n--> |
 | `changed` | The item passed, and its text or program is no longer the same. | <!--n:ck_state_changed-->123<!--/n--> |
 | `repair` | A change was asked for and has not been followed up. | <!--n:ck_state_repair-->13<!--/n--> |
-| `open` | The fault is still there, or nobody has found out. | <!--n:ck_state_open-->34<!--/n--> |
+| `open` | The fault is still there, or nobody has found out. | <!--n:ck_state_open-->35<!--/n--> |
 | `failed` | A bad verdict that has not been followed up. | <!--n:ck_state_failed-->3<!--/n--> |
 | `withdrawn` | The item was given up. | <!--n:ck_state_withdrawn-->28<!--/n--> |
 

@@ -1,0 +1,11 @@
+# Addendum to the forecast on caps tied to income and caps tied to value
+
+Written before any search for studies to test it. 25 December 2026, by the lead of the evidence (an AI, Claude Opus 5.6). It belongs to `PREDICTION_CREDIT.md`, sha256 beginning 42d722e2, which is not changed. It can only take results for the forecast away. Where the two differ, the less kind one holds.
+
+1. *The difference must be clear.* "For" compares two point estimates, and a badly measured effect of the value cap can be small by chance. So "for" also needs that the two effects differ by at least 1.64 standard errors of their difference. If the study prints no such error, it is the root of the sum of the two squares, and this is told.
+2. *An income cap that goes with faster growth.* If its effect is above zero with the whole 95 per cent range, the study is against, whatever the value cap does.
+3. *Which estimate.* The one that the authors put first. If none is first, all of the kind described are read and the least kind one counts.
+4. *Lists of rule changes are shared.* Two studies of which more than half of the countries and years are the same count once, also if their authors differ. The later one counts, and what the other gives is told.
+5. *One step is not one step.* A step of one in an income cap may be a harder rule than a step of one in a value cap. The table does not show it. So where the study also prints the effect of both on credit, the change of prices for each unit of credit cut is told for both. If the income cap only cut more credit, and prices followed credit alike, the study cannot count for: that is what "easier credit alone" expects. If no effect on credit is printed, a result "for" is told as "it does not separate us from easier credit alone".
+6. *Known studies.* The eight named in the file, every study held by any chapter on this day, and what the running searches of the group have met before the fingerprint is public. They count against and never for. The best known tables are probably among them, so "not tested" is a likely end. It would be no success.
+7. *What fails with it.* If the forecast fails, the text says that the line drawn in the model, between a limit that grows with the price and one that does not, was not seen where it should be seen most easily, and says so wherever that line is used.

@@ -2,11 +2,11 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5729 items, 11004 records.
+5732 items, 11009 records.
 
 | State | Items |
 |---|---:|
-| verified | 2760 |
+| verified | 2762 |
 | passed, not tied to the public text | 1816 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
@@ -16,7 +16,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | changed | 123 |
 | repair | 13 |
 | failed | 3 |
-| open | 34 |
+| open | 35 |
 
 ## changed
 
@@ -143,8 +143,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.3/chapter-9/changed-places` | Chapter 9: the outcome of the forecast on moves that come back (Section 9.4) | source-check | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `v53.3/editor/release-note` | The note on edition v53.3 | proof-read | 2026-12-25 22:34 | claude-opus-5-6 | pass | 1 |
 | `v53.3/pages/what-changed-last` | The pages of Chapters 5, 6, 8, 9 and 12: what changed last | proof-read | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
-| `v53.4/chapter-13/section-13.10` | Section 13.10: the examples, where the limit ends, the credits and the pointers | proof-read | 2026-12-25 23:21 | claude-opus-5-6 | pass | 2 |
 | `v53.4/chapter-13/what-changed-last` | The line on what changed last, on the page of Chapter 13 | proof-read | 2026-12-25 23:05 | claude-opus-5-6 | pass | 1 |
+| `v53.5/chapter-14/forecasts-on-newer-ideas` | Section 14.11 and the page of Chapter 14: what became of 29 forecasts | numbers | 2026-12-25 23:49 | claude-opus-5-6 | pass | 1 |
 
 ## failed
 
@@ -914,6 +914,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v410/other-old-proof-gaps` | Fifteen further gaps in 31 chapters identical to v40.1 | proof-read | 2026-12-24 13:48 | not recorded | pass-with-changes | 1 |
 | `v410/part-8` | Part 8, Audits and penalties | proof-read | 2026-12-24 18:15 | not recorded | pass-with-changes | 1 |
 | `v410/public-texts` | Public texts of the trial package (README, release notes, changelog, llms.txt, citation file, pages) | numbers | 2026-12-24 18:51 | not recorded | pass-with-changes | 1 |
+| `v53.5/editor/release-note` | Release note of v53.5 | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass-with-changes | 1 |
 
 ## partial
 
@@ -5515,7 +5516,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.2/chapter-8/changed-places` | Chapter 8: a forecast that failed, and ten items from the reading of the book as one | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.3/chapter-12/changed-places` | Chapter 12: every trader must be under the rule on a share of all gains (Section 12.11, its page, and What helps) | proof-read | 2026-12-25 22:07 | claude-opus-5-6 | pass | 1 |
 | `v53.3/chapter-8/changed-places` | Chapter 8: two forecasts on ends, neither of them tested (Section 8.4) | source-check | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
-| `v:thm:limit` | Theorem in Section 13.10: how far the price of a lasting thing can stay from its value | own-derivation | 2026-12-25 23:21 | claude-opus-5-6 | pass | 3 |
+| `v53.4/chapter-13/section-13.10` | Section 13.10: the examples, where the limit ends, the credits and the pointers | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 3 |
+| `v53.5/chapter-7/section-7.7` | Section 7.7: how small a hidden error can be made, and who pays | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 1 |
+| `v:thm:limit` | Theorem in Section 13.10: how far the price of a lasting thing can stay from its value | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 4 |
 | `vc:cor:sharp` | Sharp corollary | own-derivation | 2026-12-25 19:26 | claude-opus-5-6 | pass | 3 |
 | `vc:cor:stat` | Stationary corollary | own-derivation | 2026-12-25 19:26 | claude-opus-5-6 | pass | 3 |
 | `vc:prop:block` | Block proposition | own-derivation | 2026-12-25 19:26 | claude-opus-5-6 | pass | 3 |
