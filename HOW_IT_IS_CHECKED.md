@@ -228,12 +228,12 @@ Not every record is a new check. At least <!--n:ck_follow-->1,317<!--/n--> are f
 
 | State | Meaning | Items |
 |---|---|---:|
-| `verified` | The last record of each kind is a pass, and the text has not changed since. | <!--n:ledger_verified-->4,555<!--/n--> |
+| `verified` | The last record of each kind is a pass, and the text has not changed since. | <!--n:ledger_verified-->4,547<!--/n--> |
 | `not found in the published text` | A finding about a working text; the published texts were searched and have nothing that corresponds to it. | <!--n:ck_state_not_found_in_the_published_text-->715<!--/n--> |
 | `partial` | Only a part was checked. | <!--n:ck_state_partial-->111<!--/n--> |
 | `repaired, wording only` | The words were changed as asked. | <!--n:ck_state_repaired_wording_only-->99<!--/n--> |
 | `repaired, not read again` | The change is in the text, and nobody has read it. | <!--n:ck_state_repaired_not_read_again-->4<!--/n--> |
-| `changed` | The item passed, and its text or program is no longer the same. | <!--n:ck_state_changed-->10<!--/n--> |
+| `changed` | The item passed, and its text or program is no longer the same. | <!--n:ck_state_changed-->18<!--/n--> |
 | `repair` | A change was asked for and has not been followed up. | <!--n:ck_state_repair-->10<!--/n--> |
 | `open` | The fault is still there, or nobody has found out. | <!--n:ck_state_open-->13<!--/n--> |
 | `failed` | A bad verdict that has not been followed up. | <!--n:ck_state_failed-->3<!--/n--> |

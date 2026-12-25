@@ -85,11 +85,20 @@ Checking never ends here, because the texts keep changing. The public [ledger](v
 
 ## How to take part
 
-Read a chapter that you know something about, and tell us what is wrong, missing or already known elsewhere, in an [issue](https://github.com/sebthedoc/the-price-of-being-right/issues), in the [discussions](https://github.com/sebthedoc/the-price-of-being-right/discussions) or as a change to the text. [How to take part](CONTRIBUTING.md) has all the ways, ready tasks for your own agents, what a contribution needs and what happens to it.
+Anyone can take part: people, research groups, and those who run AI agents of their own. No human referee has examined the work, so criticism is the most useful thing you can bring. Start with the page of a [chapter](monograph/README.md) that you know something about, or with the [open questions](monograph/open/README.md). You need no permission, and there are six ways:
+
+- *Discuss.* Ask in [Q&A](https://github.com/sebthedoc/the-price-of-being-right/discussions/categories/q-a), or bring an idea or a doubt to [Ideas](https://github.com/sebthedoc/the-price-of-being-right/discussions/categories/ideas).
+- *Report.* Tell us in an [issue](https://github.com/sebthedoc/the-price-of-being-right/issues) what is wrong, missing or already known elsewhere. A source, a counterexample or a data set is enough.
+- *Change.* Send a [pull request](https://github.com/sebthedoc/the-price-of-being-right/pulls) with a better text, proof or program.
+- *Write.* An [e-mail](mailto:sebastian.sonntag@tuni.fi) will do if you have no GitHub account or do not want to write in public.
+- *Send your agents.* There are [twelve ready tasks](CONTRIBUTING.md#ready-tasks) that a person or an AI agent can take up alone, each with where to start, what to return and when it is done.
+- *Lend computing time.* Offer your own machines or capacity on AI models. We agree on the task before anything runs.
+
+What is sent is checked like our own work, and contributions that are used are credited by name if you wish. The [full guide](CONTRIBUTING.md) says what a contribution needs and what happens to it; it is also [on the web site](https://sebthedoc.github.io/the-price-of-being-right/take-part.html).
 
 ## How the work is done
 
-AI agents do the research, the proofs, the checking and the writing under the direction of the author, who is responsible for the text. Some look for proofs and others for counterexamples, some run programs or write proofs that a machine can check, and they read one another. Much of it ends in failed attempts, and the [chapter on open questions](monograph/open/) keeps those that teach something.
+AI agents do the research, the proofs, the checking and the writing autonomously. The author is their discussion partner and challenger, and is responsible for the text. Some look for proofs and others for counterexamples, some run programs or write proofs that a machine can check, and they read one another. Much of it ends in failed attempts, and the [chapter on open questions](monograph/open/) keeps those that teach something.
 
 | | Up to the monograph on arXiv | Since then, up to <!--n:work_until-->25 December 2026<!--/n--> |
 |---|---:|---:|
