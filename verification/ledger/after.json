@@ -882,5 +882,61 @@
  "V-00320": {
   "outcome": "not found in the published text",
   "where": "no published file has a statement under ce:prop:noceiling. Searched: every commit of the public repository for the label or title (verification/ aside), and v42.0."
+ },
+ "V-01893": {
+  "outcome": "changed and read again",
+  "where": "read in V-01898: the later reading says \"Repaired and rederived\""
+ },
+ "V-03065": {
+  "outcome": "changed and read again",
+  "where": "read in V-05943: V-06674 says the repaired proof was read there"
+ },
+ "V-03068": {
+  "outcome": "changed and read again",
+  "where": "read in V-05944: V-06681 says the repaired sentences were read there"
+ },
+ "V-02611": {
+  "outcome": "changed and read again",
+  "where": "read in V-05941: V-06678 says the new condition and the rewritten proof were derived there"
+ },
+ "V-01986": {
+  "outcome": "changed and read again",
+  "where": "read in V-06694: reader of the repaired part; the program was not run again"
+ },
+ "V-01987": {
+  "outcome": "changed and read again",
+  "where": "read in V-06693: reader of the repaired part"
+ },
+ "V-02107": {
+  "outcome": "changed and read again",
+  "where": "read in V-02182: the later reading says the statement was corrected and checks the counterexample"
+ },
+ "V-00078": {
+  "outcome": "changed and read again",
+  "where": "read in V-03287: reader of the repaired part"
+ },
+ "V-00079": {
+  "outcome": "changed and read again",
+  "where": "read in V-03286: reader of the repaired part"
+ },
+ "V-02151": {
+  "outcome": "changed and read again",
+  "where": "read in V-02158: recheck of final wording at a later commit (442a922d); V-05819 compares that text with the public one"
+ },
+ "V-02109": {
+  "outcome": "changed and read again",
+  "where": "read in V-02114: recheck of changed passages at a later commit (71ae5b07); V-05832 compares that text with the public one"
+ },
+ "V-02524": {
+  "outcome": "changed and read again",
+  "where": "read in V-05939: the added sentence, printed in the appendix copy cx:thm:conv-countbyexchange"
+ },
+ "V-02532": {
+  "outcome": "changed and read again",
+  "where": "read in V-05940: the added sentences, printed in the appendix copy le:cor:set-largesterror"
+ },
+ "V-02420": {
+  "outcome": "changed and read again",
+  "where": "read in V-03310: reader of the repaired part; working file, the later record stands under another item name"
  }
 }
