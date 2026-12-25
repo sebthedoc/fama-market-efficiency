@@ -25,11 +25,34 @@ The work is written and checked by AI. No human referee has examined it so far, 
 
 > **Why we publish continuously.** Research now moves faster than articles that are written once and then closed. So this work is run like open source: the texts, the proofs, the programs and the record of checks are public, anybody can take part, and the text is corrected and extended all the time. Each numbered [release](https://github.com/sebthedoc/the-price-of-being-right/releases) is frozen, so it can be cited while the work goes on. [Why we think this is a good idea, and what it does not solve](https://sebthedoc.github.io/the-price-of-being-right/open-science.html)
 
+## Contents
+
+The monograph follows the life of a wrong price in fourteen chapters. They are being written one at a time. Until a chapter is written, its page says which of the older texts to read.
+
+| | Chapter | What it tells | |
+|---:|---|---|---|
+| 1 | [Introduction](monograph/introduction/) | The aim, why it matters, the questions, and the answers we have, in short, with how firm each is. | being rewritten |
+| 2 | [The right price](monograph/right-price/) | What "right" means, and how a fair price can look like a mistake. | what to read |
+| 3 | [Seeing a wrong price](monograph/seeing-wrong/) | Which tests can show an error, which cannot, and nine questions to put to a market. | what to read |
+| 4 | [What keeps prices right](monograph/what-keeps-right/) | Why prices can be right: mistakes that cancel, and people who are paid to correct. | written |
+| 5 | [How prices go wrong](monograph/going-wrong/) | Shared mistakes, stories, trading, borrowed money, and people who want the price wrong. | what to read |
+| 6 | [Why correction fails](monograph/not-corrected/) | What a corrector must know, be able to do, gain, survive and compare, and how each can fail. | what to read |
+| 7 | [The size of the error](monograph/how-large/) | What makes an error small or large: the money behind a shared mistake, the money against it, how far the price gives way, and what a corrector has to pay. | what to read |
+| 8 | [How long errors last](monograph/how-long/) | What ends an error (a right to the value, a day of payment, new supply, a push that runs dry), and how long known errors have lasted. | what to read |
+| 9 | [Fast moves without news](monograph/fast-moves/) | Jumps, storms and very large moves for which no news is found, and what may cause them. | what to read |
+| 10 | [Winners and losers](monograph/who-pays/) | Few win, many pay, and there is a limit to what knowledge can earn. | what to read |
+| 11 | [Learning](monograph/learning/) | Losers leave slowly, people learn a little, known patterns fade, and newcomers start again. | what to read |
+| 12 | [Remedies](monograph/what-helps/) | What brings prices back, what it costs, and what states have tried. | what to read |
+| 13 | [Different markets](monograph/markets/) | The same questions put to nine kinds of markets, one folder for each, and the famous cases. | what to read |
+| 14 | [Open questions](monograph/open/) | Open questions, tests that could prove us wrong, and ideas that failed. | what to read |
+
+[The contents page](monograph/README.md) says how firm each chapter is.
+
 ## How to read
 
 | Folder | What you find |
 |---|---|
-| [`monograph/`](monograph/) | The text for readers: fourteen chapters that follow the life of a wrong price, from what a right price would be to what is still open. Chapter 4 is written and Chapter 1 is being rewritten; the pages of the others are lists of what to read, until they are written too. Its [contents page](monograph/README.md) gives one line and an honest state for each chapter. |
+| [`monograph/`](monograph/) | The text for readers, by the fourteen chapters above. |
 | [`proofs/`](proofs/) | The full proofs, and the parts checked by machine. |
 | [`verification/`](verification/) | The record of what has been checked, and the programs behind the computed steps. |
 | [`findings/`](findings/) | Results that came up on the way. Most do not answer the question; chapters point to the parts that do. |
