@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-2453 items, 3207 records.
+2453 items, 3238 records.
 
 | State | Items |
 |---|---:|
-| verified | 1375 |
+| verified | 1397 |
 | withdrawn | 130 |
 | repaired, wording only | 70 |
-| repaired, not read again | 547 |
+| repaired, not read again | 520 |
 | partial | 78 |
 | changed | 110 |
-| repair | 42 |
-| failed | 35 |
+| repair | 43 |
+| failed | 39 |
 | open | 66 |
 
 ## changed
@@ -165,9 +165,13 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `record/q2/floor-from-risk-and-publishing` | Record, first reading of a changed claim: q2/floor-from-risk-and-publishing | proof-read | 2026-12-25 10:36 | claude-sonnet-5-6 | fail | 2 |
 | `record/q2/nobody-corrects` | Record, first reading of a changed claim: q2/nobody-corrects | own-derivation | 2026-12-25 10:36 | claude-sonnet-5-6 | fail | 2 |
 | `rg:thm:cost` | Costs, part (ii) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 2 |
+| `s41:n-rivals` | Work 4: N rivals under a share of gross gains | own-derivation | 2026-12-25 10:40 | claude-sonnet-5-6 | fail | 2 |
 | `st:lem:loss` | The loss under competition | proof-read | 2026-12-25 10:27 | claude-opus-5-6 | fail | 4 |
 | `st:thm:entry` | 2k or nothing | proof-read | 2026-12-25 10:27 | claude-opus-5-6 | fail | 4 |
 | `tc:prop:exp` | What the growth of the information rate sorts, parts (iii) and (iv) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 2 |
+| `w5-base/rows790-1298-no-upper-limit` | Work 5: no upper limit from a public record | own-derivation | 2026-12-25 10:40 | claude-sonnet-5-6 | fail | 2 |
+| `w5/abstract-intro` | Work 5: abstract and introduction | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | fail | 2 |
+| `w5/s13_look/what-follows` | Work 5: table of what follows | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | fail | 2 |
 | `wi:prop:effort` | Accuracy needs orders that surprise | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | fail | 2 |
 | `wi:prop:low` | Work 5: a lower limit from earnings | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 4 |
 
@@ -368,6 +372,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w3/known-number-wording` | Wording on a learned number of correctors, work 3 and door | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `w3/s12_together` | Together section: the large table and the text | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `w3/s7_risk/outcomes-not-linear` | A floor for outcomes that are not linear | proof-read | 2026-12-25 10:27 | claude-opus-5-6 | pass-with-changes | 2 |
+| `w4/abstract` | Work 4: abstract and section claims | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `w6/terms-of-reference` | Work 6: terms of reference | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | pass-with-changes | 1 |
 | `working:f5-phenomena/bubbles/INPUTS_FOR_THE_LIMIT.md` | Published figures against the limit on new shares | source-check | 2026-12-25 10:32 | claude-opus-5-6 | pass-with-changes | 2 |
 | `working:r206-read-repairs/LOT.md#section-3` | A private draw is never better than the same draw made public, in the long run | proof-read | 2026-12-25 10:20 | claude-opus-5-6 | pass-with-changes | 1 |
@@ -517,7 +522,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `dx:thm:closed` | Appendix C: closed form | proof-read | 2026-12-25 00:52 | claude-opus-5-6 | pass | 3 |
 | `dz:def:limit` | Limit definition | own-derivation | 2026-12-24 12:37 | not recorded | pass-with-changes | 1 |
 | `dz:thm:none` | No finite density theorem | own-derivation | 2026-12-24 12:37 | not recorded | pass-with-changes | 1 |
-| `ee:thm:plan` | Efficient error theorem, part (v) | proof-read | 2026-12-25 06:43 | claude-opus-5-6 | pass-with-changes | 1 |
 | `ef:cor:linear` | Text A for the linear-price corollary | own-derivation | 2026-12-24 13:07 | not recorded | pass-with-changes | 2 |
 | `ef:cor:reduce` | Reduction corollary after repair | proof-read | 2026-12-24 11:39 | not recorded | pass-with-changes | 1 |
 | `ef:sec:setting` | Setting after repair (items 1 and 8) | proof-read | 2026-12-24 11:39 | not recorded | pass-with-changes | 1 |
@@ -734,8 +738,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `s2/cases-reputation` | Worked case: reputation and sales | proof-read | 2026-12-24 20:24 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s2/discrete-examples` | Examples that show what cannot be dropped | proof-read | 2026-12-24 20:24 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s4/jump_floor-prior-art` | New sentences on what is known (beliefs merge) | source-check | 2026-12-24 20:41 | claude-opus-5-6 | pass-with-changes | 1 |
-| `s41:efficient-error-text` | Plain words, scope and example of the efficient error section | proof-read | 2026-12-25 06:43 | claude-opus-5-6 | pass-with-changes | 1 |
-| `s41:n-rivals` | Formula for N rivals under a share of gross gains | proof-read | 2026-12-25 06:43 | claude-opus-5-6 | pass-with-changes | 1 |
+| `s41:efficient-error-text` | Work 4: text and table around the best error | numbers | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
 | `s45/joining-pool-unit` | Joining unseen: what noise traders pay as unit and ceiling | proof-read | 2026-12-24 23:08 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s45/joining-positive-limit` | Joining unseen: that the limit is positive | own-derivation | 2026-12-24 23:08 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s45/joining-threshold` | Joining unseen: the threshold numbers | numbers | 2026-12-24 23:08 | claude-opus-5-6 | pass-with-changes | 1 |
@@ -865,34 +868,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w3/s8_border/silence-limit` | Theorem st:thm:silence(ii): steady linear outcomes | own-derivation | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
 | `w3/s8_border/without-fear-of-risk` | Section 8: silence without fear of risk | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
 | `w3/s8_border/wrong-belief` | Section 8: public with a wrong belief | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
-| `w4/abstract` | Abstract, introduction and section claims of work 4 | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w4/coldread` | Cold read of 'What helps' (work 4) | proof-read | 2026-12-25 07:19 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w4/places` | Work 4: places for proofs | source-check | 2026-12-25 07:45 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w4/s10_shown/judging-average-error` | Judging the average error from earlier secrets | proof-read | 2026-12-25 07:48 | not recorded | pass-with-changes | 1 |
-| `w4/s11_not/costs` | Judgements on cost in the table of remedies | proof-read | 2026-12-25 07:48 | not recorded | pass-with-changes | 1 |
-| `w4/s11_not/table` | Table of remedies against the sections | proof-read | 2026-12-25 07:34 | not recorded | pass-with-changes | 1 |
-| `w4/s1_intro` | Introduction and abstract of work 4 (pay more or pay less, gains rule) | proof-read | 2026-12-25 07:34 | not recorded | pass-with-changes | 1 |
-| `w4/s7_cases/source-facts` | Work 4 cases: figures against their sources | source-check | 2026-12-25 07:36 | not recorded | pass-with-changes | 1 |
-| `w4/s8_right-noise-condition` | Work 4, Section 8: noise independent of all that the traders know | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w5-base/row600-follower` | Ledger row 600: a follower who trades on the public record gains nothing on average at fair prices | proof-read | 2026-12-25 07:08 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w5-base/row606-loss-and-error` | Ledger row 606, second half: money lost gives a floor for the visible error | proof-read | 2026-12-25 07:08 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w5-base/row643-two-clocks` | Ledger row 643: the life of a push does not tell the error | proof-read | 2026-12-25 07:08 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w5-base/rows640-644-floor` | Ledger rows 640 and 644: the floor from remembered pushes | proof-read | 2026-12-25 07:08 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w5-base/rows790-1298-no-upper-limit` | Ledger rows 790 and 1298: no upper limit to the error from any public record | proof-read | 2026-12-25 07:08 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w5/abstract-intro` | Abstract and introduction of work 5: promises against what is proved | proof-read | 2026-12-25 07:19 | not recorded | pass-with-changes | 1 |
-| `w5/coldread` | Cold reading of work 5, "Who wins, and what can be seen from outside" | proof-read | 2026-12-25 07:25 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w5/noise-condition` | Work 5, condition (N1) and the ceilings | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w5/places` | Work 5: places for proofs | source-check | 2026-12-25 07:45 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w5/s10-outside-example` | Example in Section 10 of work 5: movement, pay and the rule of trading | numbers | 2026-12-25 07:24 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w5/s10_outside/data-passage` | Section 10: the passage for somebody with data and the sentences on the false part of the reading | proof-read | 2026-12-25 07:39 | not recorded | pass-with-changes | 1 |
-| `w5/s11_never/costs-floor` | From trading costs to an error of 0.08 to 0.19 per cent | numbers | 2026-12-25 07:55 | not recorded | pass-with-changes | 1 |
-| `w5/s12_push/source-facts` | Work 5 section 12: published figures on pushes against their sources | source-check | 2026-12-25 07:36 | not recorded | pass-with-changes | 1 |
-| `w5/s13_look/what-follows` | The page "what follows, for whom" in Section 13, row by row | proof-read | 2026-12-25 07:39 | not recorded | pass-with-changes | 1 |
-| `w5/s13b/count` | The count of what a test of the power would need | numbers | 2026-12-25 07:55 | not recorded | pass-with-changes | 1 |
-| `w5/s6_hiding/against-new-results` | The passage on hiding in Section 6 against New results N3.5 and N3.6 | proof-read | 2026-12-25 07:39 | not recorded | pass-with-changes | 1 |
-| `w5/s8_evidence/lives` | How long twelve kinds of rules lasted | numbers | 2026-12-25 07:55 | not recorded | pass-with-changes | 1 |
-| `w5/s8_evidence/source-facts` | Work 5 section 8: published figures on winners against their sources | source-check | 2026-12-25 07:36 | not recorded | pass-with-changes | 1 |
-| `w5/s9_settled` | Sentence of work 5 section 9 on the only upper limit from data | proof-read | 2026-12-25 07:08 | claude-opus-5-6 | pass-with-changes | 1 |
+| `w5-base/row606-loss-and-error` | Work 5: floor for the visible error from money lost | own-derivation | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w5-base/rows640-644-floor` | Work 5: floor from remembered pushes | own-derivation | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w5/s10_outside/data-passage` | Work 5: passage for somebody with data | own-derivation | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
 | `w6/s11_table/section3-rows` | Rows of the table of section 11 for section 3, introduction and abstract | proof-read | 2026-12-25 08:16 | claude-opus-5-6 | pass-with-changes | 1 |
 | `w6/s11_table/section4-rows` | Rows of the table and introduction for section 4 | proof-read | 2026-12-25 08:13 | claude-opus-5-6 | pass-with-changes | 1 |
 | `w6/s2_market/noise-and-draws` | The independence of noise, news and public draws in Section 2 | proof-read | 2026-12-25 08:44 | claude-opus-5-6 | pass-with-changes | 1 |
@@ -1525,6 +1503,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `dz:sec` | Version 2 of dz: (edge layer) | own-derivation | 2026-12-24 12:46 | not recorded | pass | 1 |
 | `dz:thm:near` | Near theorem | own-derivation | 2026-12-24 12:37 | not recorded | pass | 1 |
 | `edition:v42.0/package` | Edition v42.0 as a package | build | 2026-12-25 09:18 | Claude Opus 5.6 | pass | 1 |
+| `ee:thm:plan` | Work 4: best error theorem, part (v) and the two limits | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
 | `ef:thm:pos` | Repaired proof | proof-read | 2026-12-24 11:39 | not recorded | pass | 1 |
 | `ej:cor:lawtwo` | Corollaries lawtwo, solv, secret | own-derivation | 2026-12-24 12:25 | not recorded | pass | 1 |
 | `ej:prop:mixed` | Gaussian plus jumps | own-derivation | 2026-12-24 12:25 | not recorded | pass | 1 |
@@ -2311,14 +2290,35 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w3/s9_again` | Section 9: how correction starts again | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
 | `w3/s9_again/what-one-would-see` | Table What one would see | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
 | `w4/can-it-be-milked` | Can it be milked? | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
+| `w4/coldread` | Work 4: changes after the cold reading | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
 | `w4/examples` | Printed numbers in the examples of work 4 | numbers | 2026-12-25 07:19 | claude-opus-5-6 | pass | 1 |
+| `w4/places` | Work 4: places for proofs | source-check | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
 | `w4/r131-repairs` | Repairs asked by the earlier reading r131 (F1-F3, P1, P2) | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass | 1 |
 | `w4/s10_shown/example-0.021-0.173` | Example numbers 0.021 to 0.173 | numbers | 2026-12-25 07:34 | not recorded | pass | 1 |
+| `w4/s10_shown/judging-average-error` | Work 4: judging the average error | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
 | `w4/s10_shown/report-rule` | Work 4: when a report helps, judged by what it leaves | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass | 2 |
+| `w4/s11_not/costs` | Work 4: costs in the table of remedies | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w4/s11_not/table` | Work 4: table of remedies | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w4/s1_intro` | Work 4: introduction and abstract on pay | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
 | `w4/s3_band/fund-payout-remark` | A fund that pays out a share of its assets | own-derivation | 2026-12-25 07:48 | not recorded | pass | 1 |
+| `w4/s7_cases/source-facts` | Work 4: news days figure | source-check | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w4/s8_right-noise-condition` | Work 4: noise condition | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
 | `w4/s8_right/settling-one-trade` | Settling one trade with share of gains | own-derivation | 2026-12-25 07:48 | not recorded | pass | 1 |
+| `w5-base/row600-follower` | Work 5: follower of the public record | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
 | `w5-base/row641-visible-mistakes` | Ledger row 641: a public signal that everybody ignores adds a visible error that prices and orders cannot show | proof-read | 2026-12-25 07:08 | claude-opus-5-6 | pass | 1 |
+| `w5-base/row643-two-clocks` | Work 5: life of a push | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w5/coldread` | Work 5: changes after the cold reading | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w5/noise-condition` | Work 5: condition (N1) | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w5/places` | Work 5: places for proofs | source-check | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w5/s10-outside-example` | Work 5: example of Section 10 | numbers | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w5/s11_never/costs-floor` | Work 5: floor from trading costs | numbers | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w5/s12_push/source-facts` | Work 5: published figures on pushes | source-check | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w5/s13b/count` | Work 5: what a test would need | numbers | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
 | `w5/s3_ceiling/example` | Worked comparison of the ceilings | numbers | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
+| `w5/s6_hiding/against-new-results` | Work 5: hiding and N3.5, N3.6 | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w5/s8_evidence/lives` | Work 5: how long rules lasted | numbers | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w5/s8_evidence/source-facts` | Work 5: figures on winners | source-check | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
+| `w5/s9_settled` | Work 5: upper limit from outcomes | proof-read | 2026-12-25 10:40 | claude-sonnet-5-6 | pass | 2 |
 | `w6/coldread` | Cold reading of work 6, "When the terms change" | proof-read | 2026-12-25 08:44 | claude-opus-5-6 | pass | 2 |
 | `w6/numbers-recomputed` | Numbers of work 6 recomputed in the cold reading | numbers | 2026-12-25 08:44 | claude-opus-5-6 | pass | 2 |
 | `w6/s10_existence/meaning-newcomers` | The repaired end of Section 10 | proof-read | 2026-12-25 08:44 | claude-opus-5-6 | pass | 2 |
