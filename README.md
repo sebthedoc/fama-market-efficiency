@@ -29,22 +29,26 @@ The work is written and checked by AI. No human referee has examined it so far, 
 
 The monograph follows the life of a wrong price in fourteen chapters. They are being written one at a time. Until a chapter is written, its page says which of the older texts to read.
 
+<!--n:contents-->
+
 | | Chapter | What it tells | |
 |---:|---|---|---|
-| 1 | [Introduction](monograph/introduction/) | The aim, why it matters, the questions, and the answers we have, in short, with how firm each is. | being rewritten |
-| 2 | [The right price](monograph/right-price/) | What "right" means, and how a fair price can look like a mistake. | what to read |
-| 3 | [Seeing a wrong price](monograph/seeing-wrong/) | Which tests can show an error, which cannot, and nine questions to put to a market. | what to read |
-| 4 | [What keeps prices right](monograph/what-keeps-right/) | Why prices can be right: mistakes that cancel, and people who are paid to correct. | written |
-| 5 | [How prices go wrong](monograph/going-wrong/) | Shared mistakes, stories, trading, borrowed money, and people who want the price wrong. | what to read |
-| 6 | [Why correction fails](monograph/not-corrected/) | What a corrector must know, be able to do, gain, survive and compare, and how each can fail. | what to read |
-| 7 | [The size of the error](monograph/how-large/) | What makes an error small or large: the money behind a shared mistake, the money against it, how far the price gives way, and what a corrector has to pay. | what to read |
-| 8 | [How long errors last](monograph/how-long/) | What ends an error (a right to the value, a day of payment, new supply, a push that runs dry), and how long known errors have lasted. | what to read |
-| 9 | [Fast moves without news](monograph/fast-moves/) | Jumps, storms and very large moves for which no news is found, and what may cause them. | what to read |
-| 10 | [Winners and losers](monograph/who-pays/) | Few win, many pay, and there is a limit to what knowledge can earn. | what to read |
-| 11 | [Learning](monograph/learning/) | Losers leave slowly, people learn a little, known patterns fade, and newcomers start again. | what to read |
-| 12 | [Remedies](monograph/what-helps/) | What brings prices back, what it costs, and what states have tried. | what to read |
-| 13 | [Different markets](monograph/markets/) | The same questions put to nine kinds of markets, one folder for each, and the famous cases. | what to read |
-| 14 | [Open questions](monograph/open/) | Open questions, tests that could prove us wrong, and ideas that failed. | what to read |
+| 1 | [Introduction](https://sebthedoc.github.io/the-price-of-being-right/chapters/introduction.html) | The aim, why it matters, the questions, and the answers we have, in short, with how firm each is. | being rewritten |
+| 2 | [The right price](https://sebthedoc.github.io/the-price-of-being-right/chapters/right-price.html) | What "right" means, and how a fair price can look like a mistake. | what to read |
+| 3 | [Seeing a wrong price](https://sebthedoc.github.io/the-price-of-being-right/chapters/seeing-wrong.html) | Which tests can show an error, which cannot, and nine questions to put to a market. | what to read |
+| 4 | [What keeps prices right](https://sebthedoc.github.io/the-price-of-being-right/chapters/what-keeps-right.html) | Why prices can be right: mistakes that cancel, and people who are paid to correct. | written |
+| 5 | [How prices go wrong](https://sebthedoc.github.io/the-price-of-being-right/chapters/going-wrong.html) | Shared mistakes, stories, trading, borrowed money, and people who want the price wrong. | what to read |
+| 6 | [Why correction fails](https://sebthedoc.github.io/the-price-of-being-right/chapters/not-corrected.html) | What a corrector must know, be able to do, gain, survive and compare, and how each can fail. | what to read |
+| 7 | [The size of the error](https://sebthedoc.github.io/the-price-of-being-right/chapters/how-large.html) | What makes an error small or large: the money behind a shared mistake, the money against it, how far the price gives way, and what a corrector has to pay. | what to read |
+| 8 | [How long errors last](https://sebthedoc.github.io/the-price-of-being-right/chapters/how-long.html) | What ends an error (a right to the value, a day of payment, new supply, a push that runs dry), and how long known errors have lasted. | what to read |
+| 9 | [Fast moves without news](https://sebthedoc.github.io/the-price-of-being-right/chapters/fast-moves.html) | Jumps, storms and very large moves for which no news is found, and what may cause them. | what to read |
+| 10 | [Winners and losers](https://sebthedoc.github.io/the-price-of-being-right/chapters/who-pays.html) | Few win, many pay, and there is a limit to what knowledge can earn. | what to read |
+| 11 | [Learning](https://sebthedoc.github.io/the-price-of-being-right/chapters/learning.html) | Losers leave slowly, people learn a little, known patterns fade, and newcomers start again. | what to read |
+| 12 | [Remedies](https://sebthedoc.github.io/the-price-of-being-right/chapters/what-helps.html) | What brings prices back, what it costs, and what states have tried. | what to read |
+| 13 | [Different markets](https://sebthedoc.github.io/the-price-of-being-right/chapters/markets.html) | The same questions put to nine kinds of markets, one folder for each, and the famous cases. | what to read |
+| 14 | [Open questions](https://sebthedoc.github.io/the-price-of-being-right/chapters/open.html) | Open questions, tests that could prove us wrong, and ideas that failed. | what to read |
+
+<!--/n-->
 
 [The contents page](monograph/README.md) says how firm each chapter is.
 

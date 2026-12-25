@@ -2,16 +2,14 @@
 
 | Page | Contents |
 |---|---|
-| [Overview](index.html) | The text to begin with, the chapters of the monograph and their state, the book, the nine parts, the four laws, corrections |
-| [Nine parts](results.html) | Question, main results and limits of each part |
-| [What others have found](what-others-have-found.html) | Fifteen reviews of published work, and a guide to them |
+| [Overview](index.html) | The opening, the text to begin with, the fourteen chapters with their state, ways to the proofs, the ledger, the findings and the releases |
+| [The monograph](chapters/index.html) | The contents page, and a page for each chapter in `chapters/` |
+| [Open questions](open-questions.html) | What is open, and where this is going |
+| [How it is checked](checked.html) | What has been checked, and how to test the work |
 | [Open science](open-science.html) | Why the work is published continuously, and how to cite it |
-| [Implications](implications.html) | What follows, and in which class of model |
-| [Empirical](empirical.html) | Descriptive diagnostics (Part 9) |
-| [Literature](literature.html) | Related work |
-| [Lean 4](results-lean.html) | About 76,000 lines of Lean 4 and their scope |
-| [How It Was Built](method.html) | Method and reproducibility |
-| [Changes](history.html) | What changed, and corrections to v40.1 |
-| [Reviews](reviews.html) | Evaluations of editions v40.0 and v40.1 |
+| [Releases](history.html) | What changed, and corrections |
+| [Background](background.html) | The older pages, the complete book, the longer texts, the nine parts and the four laws |
 
-`the-theory-as-one-book.pdf` is the complete book, a copy of the one in `../proofs/`. The nine parts are in `../proofs/parts/`. The figures on the first page and on "How It Was Built" are written by `../verification/readme_figures.py`. So are the list of chapters and the recommended text on the first page: they follow the table in `../monograph/README.md`.
+The older pages keep their addresses; [Background](background.html) lists them. `the-theory-as-one-book.pdf` is the complete book, a copy of the one in `../proofs/`.
+
+Nobody writes in `chapters/` by hand. Its pages are made from `../monograph/README.md` and the README of each chapter. The figures, the list of chapters, the recommended text, the menu and the edition at the foot of each page are made by program too. After a change in a README run `python3 verification/readme_figures.py --write` in the root of the repository; `make verify-docs` fails if the site is behind.

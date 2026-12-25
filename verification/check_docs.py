@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Check the relative links of docs/*.html and of every README, and scan public files for local home-directory paths."""
+"""Check the relative links of the pages in docs/ and of every README, and scan public files for local home-directory paths."""
 import pathlib
 import re
 import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 docs = root / "docs"
-htmls = sorted(docs.glob("*.html"))
+htmls = sorted(docs.rglob("*.html"))
 if not htmls:
     sys.exit("No HTML files found in docs/")
 
@@ -18,7 +18,7 @@ for page in htmls:
             continue
         target = url.split("#", 1)[0].split("?", 1)[0]
         if target and not (page.parent / target).exists():
-            broken.append((page.name, url))
+            broken.append((str(page.relative_to(docs)), url))
 
 # every Markdown file but the old release notes, which keep the paths of their time, and the entries of the change log
 texts = [p for p in sorted(root.rglob("*.md")) if not {".lake", "build", ".git"} & set(p.relative_to(root).parts)

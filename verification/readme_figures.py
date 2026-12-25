@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""The figures of README.md, docs/index.html and docs/method.html, computed from the tree.
+"""The figures of README.md and of the pages of the site, computed from the tree.
 
-  readme_figures.py --check   fail if a figure on one of the three pages is out of date (the default)
+  readme_figures.py --check   fail if a figure or a page is out of date (the default)
   readme_figures.py --write   write the figures into the pages
   readme_figures.py --pages   first count the pages of the PDFs with pdfinfo and write pages.json, then as --write
 
-The first page of the site also takes its list of chapters, and the text it recommends to begin with, from the table in
-monograph/README.md. The state of a chapter there decides: "Written ..." gives a link to the PDF in the folder of the chapter,
-anything else gives none. When Chapter 1 is written the site recommends it too. So change the state in that one line, then --write.
+The list of chapters in README.md and on the first page of the site, and the text the site recommends to begin with, come from
+the table in monograph/README.md. The state of a chapter there decides: "Written ..." gives a link to the PDF in the folder of
+the chapter, anything else gives none. When Chapter 1 is written the site recommends it too. The pages of the chapters, the menu
+and the edition at the foot of each page are made by site_pages.py, which this program calls with --check and --write.
 
 A figure stands between <!--n:KEY--> and <!--/n-->. No other program and no hand writes there.
 pages.json holds the number of pages of each PDF with its sha256, so that --check needs no PDF program: it fails if a
@@ -15,16 +16,19 @@ PDF is no longer the one that was counted. work.json holds the count of runs and
 from the logs of the AI sessions, which are not published. Only the standard library is used."""
 import hashlib, html, importlib.util, json, pathlib, re, subprocess, sys
 
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import site_pages
+
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-PAGES = ('README.md', 'docs/index.html', 'docs/method.html')
+PAGES = ('README.md', 'docs/index.html', 'docs/method.html', 'docs/background.html', 'docs/checked.html')
 MARK = re.compile(r'<!--n:([a-z0-9_]+)-->(.*?)<!--/n-->', re.S)
 WORDS = 'no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
 MONTHS = 'January February March April May June July August September October November December'.split()
 START, BOOK, SITE_BOOK = 'monograph/introduction/background/how-wrong-can-a-price-be.pdf', 'proofs/the-theory-as-one-book.pdf', 'docs/the-theory-as-one-book.pdf'
 CORE, NEW, PARTS = 'proofs/core-text/the-core-text.pdf', 'proofs/new-results/the-new-results.pdf', 'proofs/parts'
 GUIDE = 'monograph/QUESTIONS.md'
-CONTENTS, GITHUB = 'monograph/README.md', 'https://github.com/sebthedoc/the-price-of-being-right/'
 
 
 def word(n):
@@ -69,29 +73,15 @@ def lean():
         sum(len(re.findall(rb'^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec)\s+)*(?:theorem|lemma)\s', b, re.M)) for b in text)
 
 
-def chapters(pages):
-    """The rows of the list of chapters for the site, and the sentence on what to read first."""
-    rows = re.findall(r'^\| (\d+) \| \[(.+?)\]\((.+?)/\) \| (.+?) \| (.+?) \|$', (ROOT / CONTENTS).read_text(encoding='utf-8'), re.M)
-    if [int(r[0]) for r in rows] != list(range(1, 15)):
-        sys.exit(CONTENTS + ': the table does not have the chapters 1 to 14, one in each line')
-    link = lambda p, text: '<a href="%sblob/main/%s">%s</a>' % (GITHUB, p, text)
-    start = 'read %s (PDF, %d pages)' % (link(START, 'How wrong can a price be?'), pages[START]['pages'])
-    out = []
-    for number, title, folder, tells, state in rows:
-        pdf = ''
-        if state.startswith('Written'):
-            found = [p for p in pages if str(pathlib.PurePosixPath(p).parent) == 'monograph/' + folder]
-            if len(found) != 1:
-                sys.exit('%s: chapter %s is called written, and monograph/%s/ has %d PDFs and not one' % (CONTENTS, number, folder, len(found)))
-            pdf = link(found[0], 'PDF') + ', %d pages' % pages[found[0]]['pages']
-            if number == '1':
-                start = 'read the %s (PDF, %d pages), which gives the answers in short, or %s, which gives them at length' % (
-                    link(found[0], html.escape(title)), pages[found[0]]['pages'], start.removeprefix('read '))
-        elif state.startswith('Being rewritten'):
-            state = 'Being rewritten.'
-        out.append('<tr><td class="num">%s</td><td><a href="%stree/main/monograph/%s">%s</a></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
-            number, GITHUB, folder, *(html.escape(t, quote=False) for t in (title, tells, state)), pdf))
-    return '\n' + '\n'.join(out) + '\n', start
+def start(rows, pages):
+    """The sentence on what to read first."""
+    link = lambda p, text: '<a href="%sblob/main/%s">%s</a>' % (site_pages.GITHUB, p, text)
+    s = 'read %s (PDF, %d pages)' % (link(START, 'How wrong can a price be?'), pages[START]['pages'])
+    first = site_pages.pdf_of(rows[0], pages)
+    if first:
+        s = 'read the %s (PDF, %d pages), which gives the answers in short, or %s, which gives them at length' % (
+            link(first, html.escape(rows[0][1])), pages[first]['pages'], s.removeprefix('read '))
+    return s
 
 
 def figures():
@@ -130,7 +120,8 @@ def figures():
         'runs_before': format(work['before']['runs'], ','), 'tokens_before': work['before']['tokens'].removeprefix('about '), 'lean_before': format(work['before']['lean_lines'], ','),
         'work_until': day(work['until']), 'runs_since': format(work['runs'], ','), 'tokens_since': '%.1f billion' % (work['tokens'] / 1e9),
     }
-    f['chapters'], f['start'] = chapters(pages)
+    rows = site_pages.rows()
+    f['chapters'], f['contents'], f['start'] = site_pages.site_rows(rows, pages, 'chapters/'), site_pages.front_table(rows), start(rows, pages)
     for i in range(1, 10):
         f['pages_part%d' % i] = n(str(next((ROOT / PARTS).glob('the-theory-part-%d-*.pdf' % i)).relative_to(ROOT)))
     for k in ('reviews', 'works'):
@@ -158,6 +149,8 @@ def main(a):
         seen += len(MARK.findall(s))
         if ('--write' in a or '--pages' in a) and new != s:
             (ROOT / page).write_text(new, encoding='utf-8')
+    write = '--write' in a or '--pages' in a
+    out += site_pages.run(json.loads((HERE / 'pages.json').read_text(encoding='utf-8')), f['edition'], f['date'], write)
     print('\n'.join(out + ['%d figures on %d pages, %d %s' % (seen, len(PAGES), len(out), 'written' if '--write' in a or '--pages' in a else 'out of date')]))
     return 1 if out and '--write' not in a and '--pages' not in a else 0
 

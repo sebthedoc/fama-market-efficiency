@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it is checked | The Price of Being Right</title>
+  <meta name="description" content="What has been checked in this work and how, and how to test it yourself.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="chapters/index.html">The monograph</a>
+        <a href="open-questions.html">Open questions</a>
+        <a class="active" href="checked.html">How it is checked</a>
+        <a href="open-science.html">Open science</a>
+        <a href="history.html">Releases</a>
+        <a href="background.html">Background</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<h1>How it is checked</h1>
+<p class="lead">Checking never ends here, because the texts keep changing. The public <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger">ledger</a> shows what has been checked, when and how, by which AI where that was recorded, and what still waits.</p>
+<p>Most proofs are in prose; the ledger says which of them have been read by an AI that did not write them. Some steps are computed, and the programs are public. Parts of the theory are checked by machine in Lean: <!--n:lean_lines-->75,918<!--/n--> lines, which cover algebraic and finite-state cores and not the theorems in continuous time. <a href="results-lean.html">What Lean checks</a>, <a href="method.html">how the work was built</a>.</p>
+<h2>How to check this work</h2>
+<p>Uploading one PDF to a chat window reads the introduction and little else. A technical review needs a local checkout or an
+agent that can read the full proofs and run the programs. Start with:</p>
+<ul>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/llms.txt"><code>llms.txt</code></a>: what is proved, certified and open</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/claims/claims_v410.json"><code>claims_v410.json</code></a>: <!--n:claims_headline-->112<!--/n--> headline, <!--n:claims_statement-->1123<!--/n--> statement and <!--n:claims_open-->33<!--/n--> open-problem records with evidence classes; 63 statements are computer-assisted, in whole or in one item</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/LEAN_PROSE_BRIDGE.md"><code>LEAN_PROSE_BRIDGE.md</code></a>: where each Lean 4 core ends and the prose begins</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/proofs"><code>proofs/</code></a>: LaTeX source of the book and the parts</li>
+<li><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/Makefile"><code>Makefile</code></a>: local checks in one command each</li>
+</ul>
+<div class="callout">Call for review. No independent human referee has examined any statement. Lean checks,
+interval certificates and reviews by AI systems do not count as such. Report errors and counterexamples through
+<a href="https://github.com/sebthedoc/the-price-of-being-right/issues">GitHub Issues</a>.</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v50.0, 25 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>
