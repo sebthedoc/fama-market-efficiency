@@ -1,32 +1,32 @@
 {
  "chapters": 13,
- "results": 86,
+ "results": 87,
  "results_by_verdict": {
-  "speaks against": 18,
+  "speaks against": 19,
   "mixed": 28,
   "cannot tell": 20,
   "no study found": 3,
   "nothing to see": 17
  },
- "studies": 509,
- "different_studies": 424,
+ "studies": 512,
+ "different_studies": 425,
  "studies_by_verdict": {
-  "speaks against": 61,
+  "speaks against": 64,
   "mixed": 67,
   "cannot tell": 359,
   "supports": 22
  },
- "own_results": 62,
+ "own_results": 63,
  "own_results_by_verdict": {
-  "speaks against": 11,
+  "speaks against": 12,
   "mixed": 18,
   "cannot tell": 17,
   "no study found": 1,
   "nothing to see": 15
  },
- "own_studies": 384,
+ "own_studies": 387,
  "own_studies_by_verdict": {
-  "speaks against": 43,
+  "speaks against": 46,
   "mixed": 36,
   "cannot tell": 297,
   "supports": 8
@@ -48,7 +48,7 @@
  },
  "second_reading": {
   "chapters": 12,
-  "verdicts": 446,
+  "verdicts": 450,
   "changed": 46,
   "whole_results": 6,
   "by_direction": {

@@ -2,7 +2,7 @@
  "chapter": 7,
  "title": "How large errors get",
  "searched_until": "2026-12-25",
- "lead": "When American price steps were made larger, the spread, which small orders pay, became wider, and yet prices moved less at earnings news, where we had predicted a larger error. By our own rule that counts against us. So do visible gaps that move with demand and with the money at hand, which our result on free entry denies. Three results come out mixed, and two could not be tested, among them the growth of a hidden error with the wait. No study meets all conditions of a theorem, so none is refuted.",
+ "lead": "When American price steps were made larger, the spread, which small orders pay, became wider, and yet prices moved less at earnings news, where we had predicted a larger error. By our own rule that counts against us. So does what we found on free entry: one visible gap stayed wider for years the more demand there was for a claim, and the gaps between shares and their options hardly went together from firm to firm and were smaller where the value swings more. A gap between two kinds of government bond narrowed when hedge funds gained money, though by our result the amount of money should not count, and 29 small gaps of seven kinds moved together only weakly. One of our own AIs, asked later to judge again, would have counted these last two studies less against us, and we kept the harder verdict. Three results come out mixed, and two could not be tested, among them the growth of a hidden error with the wait. No study meets all conditions of a theorem, so none is refuted.",
  "results": [
   {
    "id": "7.G",
@@ -283,18 +283,18 @@
     }
    ],
    "verdict": "speaks against",
-   "verdict_text": "Lasting gaps move with the demand for a claim and with the money of hedge funds, and by this result neither should count. Between shares and their options, gaps are smaller where the value swings more, the opposite of what we expect. Where shares are not dear to borrow the gaps hardly grow with the wait, and we expect a power of one half. Gaps of many kinds move together only weakly. A fixed group of correctors, or money that is slow to come, does better. In some of these markets entry was not free, so the theorem is not refuted, but it does not describe them.",
+   "verdict_text": "One gap stayed wider for more than ten years the more demand there was for a claim, and by this result lasting demand should not count. Between shares and their options the gaps of different firms have next to no correlation with each other, and we expect what is left to be mostly shared. Errors of measurement may explain a part of that. These gaps are also smaller where the value swings more, the opposite of what we expect, and where shares are not dear to borrow they hardly grow with the wait, where we expect a power of one half. Gaps of many kinds move together only weakly. A fixed group of correctors, or money that is slow to come, does better. The theorem is not refuted, since cost and risk were not shown to be the same, but it does not describe these markets. In months in which hedge funds gained money, another gap narrowed. By our result the amount of money should drop out. One of our own AIs, asked later to judge again, would have counted this study and the one on many kinds of gap less against us, and we kept the harder verdict.",
    "studies": [
     {
      "key": "borio2016",
      "cite": "Borio and others (2016)",
      "sample": "Three currencies against the dollar, monthly, 2006 to 2017",
      "finding": "The more dollars were wanted through swaps, the wider the gap stayed, clearly for all three currencies (t 4.8, 15.6 and 9.2).",
-     "where": "BIS working paper 590, Table VII, p. 52, and p. 23",
+     "where": "BIS working paper 590, Table VII, p. 52, and pp. 12 and 23",
      "read": "part",
      "meets_conditions": "partly",
      "verdict": "speaks against",
-     "why": "A lasting demand moves a gap that all can see and that is paid on a known day. The study shows that entry was not free, but our result is offered for real markets. Text and table disagree about the size, so we print none.",
+     "why": "A lasting demand moves the lasting level of a gap that all can see and that is paid on a known day. Banks, agencies and central banks could take the other side. Cost and risk are not shown to be the same throughout, so this is no refutation of the theorem. Text and table disagree about the size, so we print none.",
      "known_before": "no",
      "open_address": "https://www.bis.org/publications/working-paper-590-failure-covered-interest-parity-fx-hedging-demand-and-costly-balance-sheets.pdf",
      "in_table": true
@@ -303,42 +303,42 @@
      "key": "ofek2004",
      "cite": "Ofek, Richardson and Whitelaw (2004)",
      "sample": "American shares against their options, 118 days, 1999 to 2001",
-     "finding": "Gaps, counted with their sign, were smaller for shares whose price swings more, with the lending fee held fixed: by about 0.12 per cent of the price for ten points more of yearly swing, standard error 0.007 (our arithmetic from its slope). For shares that were not dear to borrow the gap hardly grew with the wait: 0.14, 0.16 and 0.17 per cent (Table 6, p. 46).",
-     "where": "NBER working paper 9423, Table 3, column 3, p. 42, and Table 6, p. 46",
+     "finding": "The gaps of about 1,100 firms on each date had next to no correlation with each other (p. 13), as the authors say without a figure. Counted with their sign, they were smaller for shares whose price swings more, with the lending fee held fixed: by about 0.12 per cent of the price for ten points more of the yearly swing that option prices imply, standard error 0.007 (our arithmetic from its slope). For shares that were not dear to borrow the gap hardly grew with the wait: 0.14, 0.16 and 0.17 per cent (Table 6, p. 46). Gaps were larger while the market stood high (pp. 27-28).",
+     "where": "NBER working paper 9423, p. 13, Table 3, column 3, p. 42, Table 6, p. 46, and pp. 27-28",
      "read": "part",
      "meets_conditions": "partly",
      "verdict": "speaks against",
-     "why": "The value is paid on a known day, and we expect larger gaps where it swings more. The right to exercise early may play a part, though the authors had taken off an estimate for it. A longer wait lets the value swing more, and we expect the gap to grow with the root of the wait. A cost of trading that is paid once for each unit would leave it as it is.",
+     "why": "We expect what is left to be mostly shared where so many claims are at hand, larger gaps where the value swings more, and gaps that grow with the root of the wait. Errors of measurement are each share's own and weaken the first point. The right to exercise early, though the authors had taken off an estimate for it, and correctors who hold the share against its options weaken the second. That gaps were larger while the market stood high is against us too, if high prices mean larger mistakes, as the authors take it; they call this somewhat casual.",
      "known_before": "no",
      "open_address": "https://doi.org/10.1016/j.jfineco.2003.05.008",
+     "in_table": true
+    },
+    {
+     "key": "siriwardane2022",
+     "cite": "Siriwardane, Sunderam and Wallen (2022)",
+     "sample": "29 small gaps of seven kinds that specialists trade against, daily",
+     "finding": "Two of them move together with a correlation of 0.21 on average, and of 0.32 when gaps nearly doubled in the spring of 2020. When a source of money dried up in 2016, those that needed it grew by 0.12 per cent a year against the others.",
+     "where": "draft of September 2022, pp. 3, 17, 25 and 34-35",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "That the gaps hardly move together is the opposite of what we expect, though these are 29 trades and not hundreds of claims. That the figure rose so little in 2020 the authors take as a sign against fixed costs of coming in, an account near to ours. The reform made money dearer, and a dearer bill with a larger gap is what every account with costs expects, so it does not speak for us. Another AI of ours, which judged again when the findings were known, would have been milder; one of another make was not, and the harder verdict stands.",
+     "known_before": "not known",
+     "open_address": "https://conference.nber.org/conf_papers/f174791/f174791.pdf",
      "in_table": true
     },
     {
      "key": "fleckenstein2014",
      "cite": "Fleckenstein, Longstaff and Lustig (2014)",
      "sample": "Two kinds of American government bond with equal payments, 66 months, 2004 to 2009",
-     "finding": "In months in which the money of hedge funds grew by one per cent more, the gap narrowed by 2.27 hundredths of a per cent (t = -2.32). Changes of four other gaps explain 62 per cent of its changes, some with opposite signs.",
-     "where": "Table V, p. 2183, and Table VI, p. 2186",
+     "finding": "In months in which the money of hedge funds grew by one per cent more, the gap narrowed by 2.27 hundredths of a per cent (t = -2.32). Changes of four other gaps explain 62 per cent of its changes, some with opposite signs. No relation was seen between the time to the end and the average size of the gap (p. 2164).",
+     "where": "Table V, p. 2183, Table VI, p. 2186, and p. 2164",
      "read": "part",
      "meets_conditions": "partly",
      "verdict": "speaks against",
-     "why": "With free entry the amount of money drops out, and here it counts. But these are changes from month to month, and our result is about what is left once correctors have had time to come.",
+     "why": "With free entry the amount of money drops out, and here it counts. A fixed group of correctors, or money that comes slowly, explains this better. That a longer wait did not go with a larger gap is unwelcome too. The limit: these are changes from month to month, and we ask for an error that lastingly grows. Another AI of ours, which judged again when the findings were known, would have been milder; one of another make was not, and the harder verdict stands.",
      "known_before": "not known",
      "open_address": "https://doi.org/10.1111/jofi.12032",
-     "in_table": true
-    },
-    {
-     "key": "siriwardane2022",
-     "cite": "Siriwardane, Sunderam and Wallen (2022)",
-     "sample": "29 kinds of small gap that specialists trade against, daily",
-     "finding": "Two of them move together with a correlation of 0.21 on average. When a source of money dried up in 2016, those that needed it grew by 0.12 per cent a year against the others.",
-     "where": "draft of September 2022, pp. 3, 25",
-     "read": "part",
-     "meets_conditions": "partly",
-     "verdict": "speaks against",
-     "why": "We expect what is left to be mostly shared, and money not to count. Each kind has its own lenders and traders, so entry was not free across them, and kinds of trade are not single claims.",
-     "known_before": "not known",
-     "open_address": "https://conference.nber.org/conf_papers/f174791/f174791.pdf",
      "in_table": true
     },
     {
@@ -482,7 +482,7 @@
      "in_table": false
     }
    ],
-   "verdict_short": "Lasting gaps move with demand and with hedge funds' money, and neither should count. Gaps between shares and options are smaller where the value swings more, the opposite of what we expect. Entry was not always free, so the theorem is not refuted."
+   "verdict_short": "One gap stayed wider for years with more demand, another narrowed when hedge funds gained money; neither should count. Gaps between shares and options hardly go together and shrink where the value swings more, and 29 small gaps move together weakly. We expect the opposite."
   },
   {
    "id": "7.C",

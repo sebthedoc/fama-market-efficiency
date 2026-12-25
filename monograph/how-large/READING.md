@@ -190,6 +190,25 @@ Count after this: unchanged, two results speak against us, three mixed, two cann
 
 All six points are in, in the wording of the reader. The short verdicts of 7.A, 7.B, 7.D, 7.E and 7.F were shortened to 45 words at most, with the unwelcome part kept. One thing was left out on the order of the lead: the section no longer tells what was judged first in 7.E and 7.F; that stands in verdict_text. No verdict changed.
 
+## 7.B judged again, 25 December 2026, after the outcome was known
+
+The lead of Chapter 7 saw that we had drawn from the theorem of 7.B what it does not say: it has one round, in which correctors come before the demand is known, so it is silent on changes from month to month. That is kinder to us and was seen only after the findings were known. Two strict readers looked at the note. Then an AI (Claude Opus 5.6) that had made none of the first verdicts judged four studies at the pages, before it opened the first verdicts, with "supports" shut out.
+
+| Study | First verdict | New judge | What decided |
+|---|---|---|---|
+| Borio and others | speaks against | speaks against | a relation of levels over more than ten years (p. 23, Table VII); banks, agencies and central banks could take the other side (p. 12), so "entry was not free" is no longer pleaded |
+| Ofek and others | speaks against | speaks against | next to no correlation between the gaps of about 1,100 firms (p. 13), which had been missing here; also larger gaps while the market stood high (pp. 27-28) |
+| Fleckenstein and others | speaks against | cannot tell | changes from month to month, and of the money of correctors, not of the mistake; the study itself says that money comes slowly (p. 2187) |
+| Siriwardane and others | speaks against | mixed | the reform made money dearer (note 21, p. 25), which is as we expect; the gaps hardly move together (0.21, and 0.32 in the spring of 2020), which is not |
+
+The judge first had "cannot tell" for the last one, in doubt with "mixed"; the less kind was taken. 7.B as a whole stays "speaks against". A further AI of the same make then read the new words as an opponent: verdicts and figures stood, and in several places the words were kinder to us than the judge. Its changes are entered (that money counts is unwelcome all the same; larger gaps while the market stood high; the estimate that the authors had taken off for early exercise; no relation between the wait and the gap in the study on bonds). The judge read drafts of three of the four, and knew Siriwardane and others from Chapter 4.
+
+### What an AI of another make said, and what was decided
+
+Gemini Helium (Medium) read the frozen words and the two studies, wrote down its own verdicts, and only then opened the judge's report (OPPONENT_7B.md). It has "speaks against" for both, and finds both changes undeserved. The condition named for Fleckenstein and others does stand in the frozen words, but in doubt the less kind verdict counts, and that money moves a lasting gap is unwelcome. For Siriwardane and others a dearer bill with a larger gap is what every account with costs expects, so it cannot balance the low correlation: 0.21 on average, and for 88 per cent of the pairs a correlation above 0.67 is rejected. Its page references were looked up and hold.
+
+Decision, by our own rule "in doubt the less kind": both studies stay at "speaks against". The table above shows what our own judge would have said for these two; it is not in force. So no verdict of 7.B changed, and neither is in changes.json.
+
 <!-- first and new verdicts, made by evidence.py from changes.json -->
 ## First verdict, new verdict and what decided
 

@@ -24,7 +24,7 @@ What we bring is a limit, in a model, for every test that uses the returns of on
 
 - *Prices swing more than later payments explain at a constant discount rate.* Robert Shiller showed it for a century of American shares (*American Economic Review*, 1981). His test had faults. Better ones still reject right prices with a constant required return, under stated assumptions on dividends ([West, 1988](https://doi.org/10.2307/1911841), read in a draft). They cannot say which half of that pair fails.
 - *Low returns have followed high prices, but this was hard to use at the time.* A forecast of American returns from dividends and prices, fitted only on earlier years, does worse than the plain average (Goyal and Welch, *Review of Financial Studies*, 2008). With weak limits on the forecasts many rules do better than the average, by a small margin ([Campbell and Thompson, 2008](https://doi.org/10.1093/rfs/hhm055), abstract).
-- *Surveys show beliefs that move as a mistake would.* In six series, expected returns on American shares are higher when prices are high against dividends, and in five of the six they are clearly higher after good returns (Greenwood and Shleifer, *Review of Financial Studies*, 2014, read as a working paper). A survey does not show how wrong a price is, and what the answers mean is disputed.
+- *Surveys point both ways.* In six series, expected returns on American shares are higher when prices are high against dividends, and in five of the six they are clearly higher after good returns (Greenwood and Shleifer, *Review of Financial Studies*, 2014, read as a working paper). Large asset managers expect less above the yield of bonds when prices are high (Dahlquist and Ibert, *Review of Financial Studies*, 2024). A survey does not show how wrong a price is, and what the answers mean is disputed.
 - *News enters prices fast.* On average prices seem to adjust to news about a firm within a day ([Fama, 1991](https://doi.org/10.1111/j.1540-6261.1991.tb04636.x)). This speaks for prices, and does not show that they were right before the news. The same survey tells that company insiders earn on their own trades. In our words that is a hidden error found directly, if the model of the usual return is right.
 - *Bets on long shots lose more, at least at American horse races.* In millions of starts of American horses, bets on unlikely winners lose more than bets on favourites (Snowberg and Wolfers, *Journal of Political Economy*, 2010).
 - *One claim can have two prices for long.* Twelve pairs of twin companies were on average 4 to 12 per cent off, by the study named above. How much of the gaps between two claims is error is disputed, since the claims may differ in tax, in votes or in how easily they can be sold.
@@ -221,7 +221,7 @@ No study that we found supports a result of this chapter against its rivals, and
 |---|---|
 | The returns of one thing do not show a slow error | *Mixed.* Things known to be priced apart do not always pass the tests on returns, but what is found there does not look like a slow error that fades. Many bets together mostly did not stand clear of chance, against our expectation. Nobody tested single bets. |
 | Outcomes set limits to the error, and what correctors earn sets a floor | *Cannot tell.* The upper limit is arithmetic and stands. Nobody that we found has tested the floor. Its condition fails for large orders, whose cost grows more slowly than with the square, so our floor in per cent should not be used as an estimate. |
-| What price and orders have in common is the pay of the informed | *Mixed.* Nobody has set our reading beside what the informed earned. The push of an order alone, a common sign of informed people, was mostly no higher on their days. After public news some measures stay high and others fall. |
+| What price and orders have in common is the pay of the informed | *Mixed.* Nobody has set our reading beside what the informed earned. The price impact of an order alone, a common sign of informed people, was mostly no higher on their days. After public news some measures stay high and others fall. |
 | A price that long remembers empty pushes is at least as wrong as they are | *Cannot tell.* No study that we found has a push shown to be empty and unforeseen, its life, and a value seen from outside. Forced sales sometimes leave a mark for months and sometimes hardly any. |
 | No upper limit to a hidden error before the value is seen | *Cannot be observed.* With it and without it every price and every order is the same, so no study can bear on it. |
 
@@ -233,7 +233,7 @@ Studies so far: speaks against 2, mixed 3, cannot tell 33. A study that bears on
 - A test of the limit on what correction can earn (Chapter 4). It lacks the size of the orders of the uninformed for each contract, which as far as we know nobody has printed.
 - The error of single shares, read from the life of pushes. As far as we know nobody has done it.
 - How errors grow when correcting them becomes dearer. We found only three published episodes that can be read, and what they show does not speak for our laws (Chapter 7).
-- Whether the slow swings of whole markets are mistakes or a required return that moves. We give mistakes somewhat more weight, because of the surveys. That is a judgement and no result.
+- Whether the slow swings of whole markets are mistakes or a required return that moves. We give neither more weight: private investors and finance chiefs mostly answer as the first account has it, large asset managers as the second. That is a judgement and no result.
 
 ## What is in the chapter
 
@@ -252,7 +252,7 @@ The text is [seeing-a-wrong-price.pdf](seeing-a-wrong-price.pdf). Its source is 
 
 ## What changed last
 
-Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 3.7. The studies are mixed on two and cannot tell on two.
+Edition v53.2, 25 December 2026. For the slow swings of whole markets we no longer give mistakes more weight than a required return that moves. We had not weighed that large asset managers answer surveys the other way (Section 3.8). Shares for residents of China cost on average 422 per cent more than those for foreigners, from April 1993 to December 2001, and not 420 from 1993 to 2000 (Section 3.7).
 
 ## Background texts
 

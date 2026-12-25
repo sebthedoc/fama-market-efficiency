@@ -14,9 +14,9 @@ Everybody could see both gaps, so slowness to notice does not explain 22 years. 
 
 ## The short answer
 
-An error ends when a corrector, somebody who trades against it, is paid, or when the push behind it runs dry. A corrector is paid by a day on which the value is handed over, by a right to exchange the thing for its value, or by other people who come to the same view. Where one thing can be exchanged for the other at any time, published lives are seconds or days. Without such a right or a near day they run from days to longer than the whole sample. The field speaks of *convergence*, of *persistence* and of *slow-moving capital*. In no study that we read does anything measured beforehand tell how long an error will live.
+An error ends when a corrector, somebody who trades against it, is paid, or when the push behind it runs dry. A corrector is paid by a day on which the value is handed over, by a right to exchange the thing for its value, by payments that come piece by piece, or by other people who come to the same view. Where one thing can be exchanged for the other at any time, published lives are seconds or days. Without such a right or a near day they run from days to longer than the whole sample. The field speaks of *convergence*, of *persistence* and of *slow-moving capital*. In no study that we read does anything measured beforehand tell how long an error will live.
 
-What we bring is a theory for one kind of visible mistake, one that everybody knows and that fades by itself. We take the speed of the fading as given. More money against it makes the gap smaller or leaves it as it is. If money is short and their own caution holds the correctors back, the smaller gap takes longer to halve. If a limit on what they may hold does, it closes faster at the start. This is proved for a simplified equation, for correctors who borrow little, and that it is the right equation we have only worked out. Two predictions of the theory were held against published figures on closed-end funds. One was refuted, and the figures speak against the other too. No study that we found tells whether more money does this to real gaps.
+What we bring is a theory for one kind of visible mistake, one that everybody knows and that fades by itself. We take the speed of the fading as given. More money against it makes the gap smaller or leaves it as it is. If money is short and their own caution holds the correctors back, the smaller gap takes longer to halve. If a limit on what they may hold does, it closes faster at the start. This is proved for a simplified equation, for correctors who borrow little, and that it is the right equation we have only worked out. Two predictions of the theory were held against published figures on closed-end funds. One was refuted, and the figures speak against the other too. A separate forecast, that lasting gaps are ended at a yearly chance that can be counted beforehand, failed for American closed-end funds, on weak evidence. No study that we found tells whether more money does this to real gaps.
 
 ## What research has found
 
@@ -191,11 +191,11 @@ Studies so far: speaks against 8, mixed 6, cannot tell 22, in line with it 1. A 
 ## What is open
 
 - Why a visible mistake fades, and how fast. We know of no market for which it has been measured.
-- The chance that an error of a given size ends, by its age.
+- The chance that an error of a given size ends, by its age. A count of past ends foretold the later ones badly: American closed-end funds were opened or wound up about 40 times from 1996 to 2002, where the years before had foretold 16. The evidence is weak: with the years divided at 1992 it is 44 where 32 were foretold, and for German firms with two classes of share the count did well (Section 8.4).
 - A forecast of a life, from inputs measured apart from the price.
 - How fast correcting money arrives, and whether more of it has made a real gap end sooner or later.
 - What closed most of the gap between Palm and 3Com, and what pulls twin shares together.
-- Whether correction of an error that everybody can see stops by itself in any real market. In a model of ours it can, if people give up a mistake after a large fall of the price and not after a small one, which has not been measured, as far as we found. It does not touch the mistakes of this chapter, which fade whatever the price does. In a simulated model of others, with no bill and no new shocks, it can as well, if those who go by value do not feel safer as the gap widens (De Grauwe and Grimaldi, working paper, 2004).
+- Whether correction of an error that everybody can see stops by itself in any real market. In a model of ours it can, if people give up a mistake after a large fall of the price and not after a small one, which has not been measured, as far as we found. Three laboratory studies speak against the use of this result: where it was made easier to bet against a price that was too high, the overpricing tended to end sooner, not later ([Chapter 6](../not-corrected/README.md)). They do not show what made people give up their mistake. The result does not touch the mistakes of this chapter, which fade whatever the price does. In a simulated model of others, with no bill and no new shocks, correction can stop as well, if those who go by value do not feel safer as the gap widens (De Grauwe and Grimaldi, working paper, 2004).
 - How much of a push stays for good.
 - How long a market waits for correction to return, and what sets off the return.
 - How long errors last that are part visible and part hidden.
@@ -222,7 +222,7 @@ The text is [how-long-errors-last.pdf](how-long-errors-last.pdf). Its source is 
 
 ## What changed last
 
-Edition v53.1, 25 December 2026. In the table of Section 8.1 two figures on Chinese shares are now said to come from two studies with different firms and dates. The statements that more money makes nobody wait longer for a given size have got their missing condition: the mistake fades at a speed of its own (Section 8.3). Where the end answers to the gap that people see, the proof does not hold. Section 8.4 now says that the push that runs dry has not been tested; it had said that what can be seen of it is held against studies in Chapter 4.
+Edition v53.2, 25 December 2026. A forecast of ours failed, on weak evidence: that lasting gaps are ended at a yearly chance that can be counted beforehand (Section 8.4). Three laboratory studies speak against using one result of Chapter 6 for real markets, and Section 8.5 now says so. A fourth way is named by which a corrector can be paid: payments that come piece by piece (Section 8.1).
 
 ## Background texts
 

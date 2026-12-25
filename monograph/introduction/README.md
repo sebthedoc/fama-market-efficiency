@@ -158,7 +158,7 @@ We fixed a rule for the size of an error and held it against ten published cases
 ## What is open
 
 - One theory for both kinds of error. We have a part of one for hidden errors and separate answers for visible ones.
-- Whether the correction of a visible error can end itself, as that of a hidden error can in our models. None of our cases is about people who buy because the price has risen.
+- Whether the correction of a visible error ends itself in any real market. In a model of ours it can ([Chapter 6](../not-corrected/README.md)), under stated conditions; above all, a sharp fall of the price must teach the crowd and a small one must not, which is assumed. Three laboratory studies speak against the use of this result: where it was made easier to bet against a price that was too high, the overpricing tended to end sooner, not later (Section 6.3.5). None of our cases is about people who buy because the price has risen.
 - A forecast, from things measured before an error opened, of how large it will become and how long it will last.
 - The measurements that a forecast would need: how alike the mistakes of investors are, weighted by money, how much money stands ready to correct, and what correctors pay. For no single error have we found all of them published before the price went wrong.
 
@@ -180,7 +180,7 @@ The text is [introduction.pdf](introduction.pdf). Its source is `chapter.tex` wi
 
 ## What changed last
 
-Edition v52.0, 25 December 2026. In Section 1.5.2 an error of fact is corrected: in five of six series of surveys, and not in all six, people expected higher returns after prices had risen (Greenwood and Shleifer, 2014). It names two more works by others that come near ours (Gârleanu and Pedersen, 2018, and De Grauwe and Grimaldi, 2004), gives more of the field's own terms, and says more fully what we add. The definition of a right price is the same.
+Edition v53.2, 25 December 2026. Whether the correction of a visible error can end itself is no longer called open without a condition: one model of ours in Chapter 6 has it. Three laboratory studies speak against the use of that result.
 
 ## Background texts
 
@@ -189,7 +189,7 @@ The proofs and further detail stand in older texts. The chapter names them at ea
 | Part | Proofs and detail |
 |---|---|
 | Hidden errors (1.8.2) | [*How wrong can a price be?*, appendices](../../proofs/from-the-works/how-wrong-can-a-price-be-appendices.pdf), Appendix B.2; [*Hard to beat and still wrong*](../not-corrected/background/hard-to-beat-and-still-wrong.pdf), Sections 3 and 4; [*When correction stops*](../not-corrected/background/when-correction-stops.pdf), Theorems 3.1, 4.1 and 8.1 |
-| Visible errors (1.8.3) | [*A billion investors*](../going-wrong/background/a-billion-investors.pdf), Proposition 2.1 and Theorems 5.2, 7.2, 7.3 and 11.2; [*How long can a mistake last?*](../how-long/background/how-long-can-a-mistake-last.pdf), Theorems 4.1, 6.1 and 7.1 |
+| Visible errors (1.8.3) | [*A billion investors*](../going-wrong/background/a-billion-investors.pdf), Proposition 2.1 and Theorems 5.2, 7.2, 7.3 and 11.2; [*How long can a mistake last?*](../how-long/background/how-long-can-a-mistake-last.pdf), Theorems 4.1, 6.1 and 7.1; [*When correctors end their own pay*](../not-corrected/background/when-correctors-end-their-own-pay.pdf), Theorems 3.3, 3.4, 3.6 and 4.6 |
 | What remains open (1.8.4) | [*How wrong can a price be?*](background/how-wrong-can-a-price-be.pdf), Section 9.6; [*How long can a mistake last?*](../how-long/background/how-long-can-a-mistake-last.pdf), Section 11.1 |
 
 Longer versions and extra detail are in `background/`. The first version of this chapter stays in [edition v51.1](https://github.com/sebthedoc/the-price-of-being-right/blob/v51.1/monograph/introduction/introduction.pdf). To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).

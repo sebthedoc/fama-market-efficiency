@@ -28,6 +28,7 @@ What we bring is a limit, in a model, on what all who know can earn together, wh
 - *Few funds earn anything extra for their clients.* By one estimate about three in four American share funds give after fees what the benchmark gives, one in four less, and 0.6 per cent more, which cannot be told from zero (Barras, Scaillet and Wermers, *Journal of Finance*, 2010; we read the authors' version of 2009). The method has been disputed.
 - *There is skill, and it is paid to the managers.* Measured by what it takes from the market, the average American fund shows skill, about 3.2 million dollars a year (Berk and van Binsbergen, *Journal of Financial Economics*, 2015, abstract). Money flows to good funds until their clients earn nothing extra (Berk and Green, *Journal of Political Economy*, 2004).
 - *Being first pays a few.* On the London exchange, races to trade against a stale price carried about a fifth of the volume on 44 days in 2015, and six firms took more than four fifths of the wins and losses (Aquilina, Budish and O'Neill, *Quarterly Journal of Economics*, 2022, read in a version of 2020).
+- *In India as well, those who trade futures and options lose much.* The clients of 15 large brokers lost 917 billion rupees after costs in the year to March 2026. Roughly seven tenths of it was lost in trading and the rest was costs (Securities and Exchange Board of India, 2026, read in part; the share is our arithmetic).
 - *Many losers stop, but those who trade much mostly stay.* In Taiwan 72 to 74 per cent of the trading within the day came from people with a record of losses (Barber and others, *Review of Asset Pricing Studies*, 2020).
 
 Small investors do not always lose. American shares that they buy heavily do better in the following month, which does not say what they earned over a year (Kaniel, Saar and Titman, *Journal of Finance*, 2008, abstract).
@@ -193,6 +194,7 @@ Studies so far: speaks against 4, mixed 3, cannot tell 22. A study that bears on
 - Whether real gains come near to the limits. Nobody has tested it. What is missing is the size of the trade of the uninformed, market by market.
 - Why rules that use only public records have earned money. In our market they could not. It can be luck, pay for a risk, or a sign that the public is mistaken.
 - How large an error can grow in a market where some of the pay goes to those who make it larger.
+- How much of the money goes to those who bet on the fall, when a price that many could see to be wrong comes back. We had forecast a small part. The forecast is not tested, since no new episode has the figures. No case counts for it, and one known case, the shares of Palm, counts against it. The forecast is open mostly because of a rule of ours that is kind to it: without that rule the known cases alone would have brought it down.
 - Why the losers go on, and whether a market learns. Chapter 11 is about this.
 
 ## What is in the chapter
@@ -202,7 +204,7 @@ Studies so far: speaks against 4, mixed 3, cannot tell 22. A study that bears on
 | 10.1 The question | A first sum with one who knows, one who tosses a coin and a dealer; the no-trade theorem; and three answers of the field. |
 | 10.2 The accounts add to zero | Why gains and losses cancel before costs, and the two parts of a gain: from a secret, and from what everybody could read. |
 | 10.3 Known: how few win | Day traders, funds and published rules. |
-| 10.4 Known: who pays, and whether they stay | Households in the United States and Taiwan, what they lose and to whom, and who goes on. |
+| 10.4 Known: who pays, and whether they stay | Households in the United States and Taiwan and clients of brokers in India, what they lose and to whom, and who goes on. |
 | 10.5 Known: who the winners are | Pay for standing ready, being first, knowing more and bearing a risk. |
 | 10.6 Known: how much the winners take | Two estimates, for American shares and for a betting market, and what they cannot tell. |
 | 10.7 What we add: a limit for all who know | The limits for a contract, the outline of the proof, what was known, and what breaks them. |
@@ -215,7 +217,7 @@ The text is [winners-and-losers.pdf](winners-and-losers.pdf). Its source is `cha
 
 ## What changed last
 
-Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 10.10. The studies speak against one, are mixed on one and cannot tell on two.
+Edition v53.2, 25 December 2026. New are figures from India (Section 10.4), a forecast of ours that is not tested and that the known cases would have brought down without a rule that is kind to it (Section 10.11), and a plainer word on where the results on free entry can be used (Section 10.4).
 
 ## Background texts
 

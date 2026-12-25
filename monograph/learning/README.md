@@ -16,7 +16,7 @@ An error is the distance of a price from its value, where the value is what stat
 
 Learning can mean four things that are measured in markets, and one can happen without the others. The mistaken lose their money (the field calls this *market selection*). People change what they do. Known rules stop paying (the *decay* of an *anomaly*). Prices come to say more about what things will pay (*price informativeness*). Selection works only on conditions, and slowly. People often take luck for skill. Published rules in the United States keep part of their gain. Prices have become quicker at short horizons, and years ahead they seem to say more about large firms, by most but not all measures. The evidence on whether markets learn about bubbles at all is weak or disputed. No study of a real market that we read measures the distance between price and value in a bubble.
 
-What we bring is little. One thing is a distinction, and no result: that a rule stops paying does not show that anybody has given up a mistake, since it is enough that some people with money trade on it. Earlier editions said that markets learn rules faster than ways of erring, because evidence on a rule comes faster. The published studies do not bear this out, and we take it back. Beside it stand two statements about markets with no correctors (people who trade against an error), in which the price is an average of opinions. However money moves between investors, the price stays within the range of what is believed. And in a simple model in which new mistaken money keeps arriving, mistakes are drawn anew in each period and every position is closed at the public value after one period, an error of a settled size stays, up in one period and down in another.
+What we bring is little. One thing is a distinction, and no result: that a rule stops paying does not show that anybody has given up a mistake, since it is enough that some people with money trade on it. Earlier editions said that markets learn rules faster than ways of erring, because evidence on a rule comes faster. The published studies do not bear this out, and we take it back. Beside it stand two statements about markets with no correctors (people who trade against an error), in which the price is an average of opinions. However money moves between investors, the price stays within the range of what is believed. And in a simple model in which new mistaken money keeps arriving, mistakes are drawn anew in each period and every position is closed at the public value after one period, an error of a settled size stays, up in one period and down in another. A last part asks what teaches a crowd that shares a mistake: a sharp fall, time, or the level of the price. It shows how a study could tell, and that in a model newcomers who bring the old mistake from outside keep a part of it for good, even if everybody learns. Nothing in it is measured.
 
 ## What research has found
 
@@ -32,7 +32,7 @@ Much speaks against calling the fall of a rule learning. Rules that were mined f
 
 ## What we bring
 
-The first point is a distinction, in place of a reading that we take back. The next two are results in simple models, and no human referee has examined their proofs. The last is computed from published tables. Only the two results in the middle have formulas.
+The first point is a distinction, in place of a reading that we take back. The next three are results in simple models, and no human referee has examined their proofs. The last is computed from published tables.
 
 ### A rule that stops paying, and a mistake that people give up
 
@@ -90,6 +90,25 @@ Settling can take decades: in one example, about 21 years to get two thirds of t
 - *Where it fails.* The sum follows average losses. It covers no lasting mistake in one direction. It does not follow who gains what the mistaken lose, so it cannot say whether correctors would grow and remove the error. No study that we found tests it. In a simulation with chance in the losses the average gap was within half a per cent of the formula, as long as people were not very alike and $\lambda\sigma^{2}qI$ was small. If all share one mistake and that number is 0.04, the gap is about 5 per cent below the formula.
 - *Where.* Section 11.9.2. The proof is Proposition 9.2 in [*A billion investors*](../going-wrong/background/a-billion-investors.pdf).
 
+### What teaches a crowd
+
+What makes many people give up a mistake that others can see in the price: a sharp fall, time passing, or the distance of the price from the value? The path of prices alone cannot say. If people learn from time alone, each at a steady speed of their own, and the first fall is the largest, there is also a crowd that learns from the level alone, and one that learns from falls alone, with the same path. A study that shows prices to groups of people can tell. Give all the same mistaken belief, and let chance decide who sees 30, 15, 5, 5 and who sees 30, 5, 15, 5. Both have seen the same prices for the same time, and only the size of the falls differs. If more people give up in the second group, a large fall teaches more than a small one. Two more groups can show whether the level teaches: one sees the price fall at once, the other only at the end. If the groups do not differ, nothing is shown.
+
+And does the lesson last? Let a share of the people be replaced at each date by newcomers who bring the old mistake from outside, and let the value never be paid out. Then the mistake never dies out, even if everybody learns with time. If newcomers only take over what the crowd believes, and people learn with time, it does end, more slowly.
+
+In symbols, let $b$ be the push of the full mistake on the price, $n$ the share that is replaced at each date, and $w$ the share of the mistaken that time alone teaches at each date. If only time teaches, the push settles at the level $b_{\infty}$:
+
+$$
+b_{\infty}=\frac{nb}{n+w-nw}
+$$
+
+An example: with two in 1,000 replaced each month and five years until half have learnt (invented), about 15 per cent of the mistake stays. With twice as many replaced it is about a quarter. The sum is the one by which a disease lasts where children are born who have not had it (Hethcote, 1989).
+
+- *Conditions.* For the study: the causes act independently of each other, a level teaches the same whenever it is seen, people count a fall from the last price and act on a lesson at once, and a rise teaches nobody. For the newcomers: each of them brings the full mistake, and nobody trades against it.
+- *Where it fails.* The part on newcomers gets no support from a study that we knew: in a laboratory where newcomers replaced a third or two thirds of the traders in every market, bubbles still became smaller, though more slowly. It does not refute the model, in which the error may also shrink before it settles.
+- *What it does not say.* That newcomers do bring a mistake from outside again and again. That is assumed, and nothing here is measured or was held against studies in Section 11.10. We searched for one day and did not find the two paths in print.
+- *Where.* Section 11.9.5, which also has a market with correctors. The proofs are those of Theorems 3.1, 5.1 and 6.1 in [*What teaches a crowd?*](background/what-teaches-a-crowd.pdf).
+
 ### How long eleven known rules went on earning
 
 This is computed and no theorem. We computed from published tables how much of its first gain each kept in the twenty years after it became known, or as many as have passed, before costs. The shares run from 14 to 218 per cent, with errors so large that only the two ends of the order mean anything, and even they are a hint. We chose the rules, and they are no sample. This is Section 11.7.4.
@@ -114,7 +133,7 @@ Studies so far: speaks against 5, mixed 2, cannot tell 32. A study that bears on
 - Whether great errors return because people forget, or because the conditions return.
 - Whether the intake of new mistaken money can be measured in one market.
 - Whether correctors would take the newcomers' money, and with it the error.
-- What makes people give up a shared mistake.
+- What makes people give up a shared mistake: a sharp fall of the price, time, or its level.
 
 ## What is in the chapter
 
@@ -128,7 +147,7 @@ Studies so far: speaks against 5, mixed 2, cannot tell 32. A study that bears on
 | 11.6 Do bubbles go when people have seen one? | Laboratory markets, and whether the same errors come back. |
 | 11.7 Do known rules stop paying? | What published rules keep, five explanations of the fall, and how long some went on earning. |
 | 11.8 Do prices say more? | Seven studies of how much and how quickly prices tell, and why they can differ. |
-| 11.9 What we add | Two statements about markets with no correctors, and a reading that we take back. |
+| 11.9 What we add | Two statements about markets with no correctors, a reading that we take back, and what teaches a crowd. |
 | 11.10 What the evidence says about our results | Published studies held against three results and a reading of ours: they speak against the reading (that rules are learnt faster than ways of erring, now taken back), are mixed on one result and cannot tell on two. |
 | 11.11 How firm, and what is open | Which findings are firm, which are weak or disputed, and five open questions. |
 
@@ -136,7 +155,7 @@ The text is [learning.pdf](learning.pdf). Its source is `chapter.tex` with the p
 
 ## What changed last
 
-Edition v53.1, 25 December 2026. The reading that markets learn rules faster than ways of erring is taken back, since published studies do not bear it out (Sections 11.9.4 and 11.10). One number in Section 11.9.2 is corrected, 46 years in place of 64.
+Edition v53.2, 25 December 2026. New is Section 11.9.5: what teaches a crowd that shares a mistake, a sharp fall, time or the level of the price; how a study could tell; and a model in which newcomers who bring the old mistake from outside keep a part of it for good. Nothing in it is measured.
 
 ## Background texts
 
@@ -147,6 +166,7 @@ The proofs and further detail stand in these older texts.
 | The question, what others have found, and what our account says | [*Do markets learn?*](background/do-markets-learn.pdf), Sections 1 to 4, 5.1, 5.4 and 5.5, 6.2, 7 and 8, 9.1, 9.3 and 9.4 |
 | Do known patterns fade: more evidence | [*Absurd prices*](../going-wrong/background/absurd-prices.pdf), Section 6; [*Who wins, and what can be seen from outside*](../who-pays/background/who-wins.pdf), in Section 8 the part "What happens to a rule that pays"; [*Results kept from the workshop*](../../findings/from-the-works/results-kept-from-the-workshop.pdf), Section 16.6; [*What trading does to a price*](../going-wrong/background/what-trading-does-to-a-price.pdf), Section 5.2 |
 | Do the mistaken disappear: what we add | [*Absurd prices*](../going-wrong/background/absurd-prices.pdf), Section 6.3; [*A billion investors*](../going-wrong/background/a-billion-investors.pdf), Section 9 |
+| What teaches a crowd | [*What teaches a crowd?*](background/what-teaches-a-crowd.pdf) |
 | Where it stands | [*Absurd prices*](../going-wrong/background/absurd-prices.pdf), in Section 6 the part "How firm" |
 
 Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).

@@ -153,7 +153,7 @@ The text is [the-right-price.pdf](the-right-price.pdf). Its source is `chapter.t
 
 ## What changed last
 
-Edition v53.1, 25 December 2026. One sentence was wrong: if the chance of a disaster stays the same, it is the price divided by the payment that does not move, and not the price (Section 2.3).
+Edition v53.2, 25 December 2026. Where nobody is mistaken, the text now says rational bubble and not only bubble (Section 2.5). One figure, on prices against earnings from 1985 to 2015, now has its error beside it: 63 per cent, with an error of 15 points (Section 2.4).
 
 ## Background texts
 

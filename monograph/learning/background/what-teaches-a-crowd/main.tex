@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\title{What teaches a crowd?\\[4pt]\large Falls, time and the level of the price, and what it takes to tell them apart}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v53.2}
+\begin{document}\maketitle
+\begin{abstract}\noindent Many people share a mistake that others can see in the price. What makes them give it up: a sharp fall of the price, time passing, or the distance of the price from the value? How long the error lasts depends on the answer. We show that the usual evidence cannot give it. If the first fall is the largest and the share of the mistaken who leave never grows, learning from the level and learning from falls explain the same path of prices equally well. The path of a crowd in which people learn at different speeds with time alone is always of this kind. Where correctors come and go freely, the large falls that would show whether falls teach do not happen, unless nobody could foresee when they come. Four short paths of prices, shown to four groups with the same mistake, can show that the level teaches and that a large fall teaches more than a small one, also when people differ and whatever the form of their learning, if the causes work independently of each other. We then let people be replaced by newcomers who bring the mistake from outside. The error then never ends, even if everybody learns with time. If large passing pushes come again and again, correctors who prevent the crashes can make the average error larger in the long run, or smaller, and we give the border. All this is in simple models. The proofs were written by an AI system; how far they have been read is said at the end.
+\end{abstract}
+
+\section{Why it matters}\label{w:sec:why}
+A thing is worth 0. A crowd pays 10 too much for it. Each year the price stays there, some of the crowd may see their mistake. If one in ten does so each year, about 35 in 100 of the first crowd are left after ten years, and the error is 3.5. If only a crash teaches and none comes, the error is still 10. Prices in the first year look much the same in both cases.
+
+In a companion text, \emph{When correctors end their own pay} (in the background of Chapter~6), the crowd gives up its mistake after a sharp fall. Correctors, who sell what is too dear, take that fall away, and the error stays. The same text shows that any learning from time ends the error some day, if nobody new joins the crowd. So the length of a visible error turns on what teaches. We found no measurement of it in the works that we have read so far. What we expect of such studies has been written down and frozen, and the search for them is under way.
+
+\section{The model}\label{w:sec:model}
+Dates are $t=0,1,2,\dots$. The value is 0 and the price is $p_t=b_t+s_t-x_t$: the lasting push $b_t$ of a mistaken crowd, a passing push $s_t$, less what correctors have sold. The passing push is $s>0$ at date 0 and 0 later. As long as $t\ge1$, of the crowd's push a share $r_t$ leaves after each date:
+\begin{equation}\label{w:eq:learn} b_{t+1}=(1-r_t)\,b_t,\qquad r_t=w_F\,q(d_t)+w_T+w_L\,\ell(p_t),\qquad d_t=p_{t-1}-p_t,\end{equation}
+with $b_0=b_1=b$. The three weights are not below 0 and add up to at most 1. The functions $q$ and $\ell$ take values in $[0,1]$ and do not decrease, and $q(d)=0$ for $d\le0$. \emph{Falls teach} if $w_Fq$ is not zero, \emph{time teaches} if $w_T>0$, and \emph{the level teaches} if $w_L\ell$ is not zero: the further the price is above the value, the more people see it. Correctors are many and small, do not mind risk, foresee prices, come and go without a fee, and pay a bill $c>0$ for each unit and date. In an equilibrium without chance no price falls or rises by more than $c$ from one date to the next. It falls by exactly $c$ after a date at which correctors have sold, and rises by exactly $c$ after a date at which they have bought on balance. The position of all correctors together stays bounded.
+
+\section{One path of prices cannot tell}\label{w:sec:one}
+Take a market without correctors in which the passing push is over at date 1. Then $p_t=b_t$ from date 1 on, and the value is known. An outsider sees the whole path of the error.
+
+\begin{theorem}\label{w:thm:one} Let $b_1>b_2>\dots$ be positive and let the first fall $d_1$ be larger than $d_2=b_1-b_2$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item If the path comes from a crowd that learns from the level alone, there is a crowd that learns from falls alone and has the same path, and the other way round.
+\item If the path comes from a crowd in which each person learns from time alone, at a constant speed that differs from person to person, both the level alone and falls alone have the same path.
+\end{enumerate}\end{theorem}
+\begin{proof} Write $r_t=1-b_{t+1}/b_t$. Falls alone can make the path if and only if $r_t$ is a function of $d_t$ that does not decrease, since then it can be continued to all $d>0$ without decreasing. The level alone can make it if and only if $r_t$ is such a function of $b_t$. As the $b_t$ are strictly decreasing, this says that $r_t$ does not increase with $t$.
+
+Suppose that $r_t$ does not increase with $t$. Then $d_{t+1}=b_tr_t$ strictly decreases for $t\ge1$, as $b_t$ does. With $d_1>d_2$ all falls are strictly decreasing, so $r_t$ does not decrease with $d_t$, and falls alone make the path. So does the level alone. It remains to show that $r_t$ does not increase in each of the three cases. For the level alone this was said above. For falls alone, $r_t=q(d_t)$ up to the weight. If $d_{t+1}<d_t$, then $d_{t+2}=b_{t+1}q(d_{t+1})<b_tq(d_t)=d_{t+1}$. As $d_2<d_1$, all falls decrease, and with them $r_t$. In case (b) $b_t=\sum_ia_i(1-w_i)^{t-1}$ with positive $a_i$. By the Cauchy--Schwarz inequality $b_{t+1}^2\le b_tb_{t+2}$, so $b_{t+1}/b_t$ does not decrease and $r_t$ does not increase.\end{proof}
+
+Part (b) is old. In a mixed group the quick ones leave first, so the share that leaves falls although it is constant for each person \citep{vaupelyashin1985}, and averages of steady learning curves can look like learning that slows down \citep{murrechessa2011}. That a single spell cannot separate the two without further assumptions is what \citet{elbersridder1982} and those after them start from. What the theorem adds is small: an error that fades more and more slowly, which is what one would expect to see, is no evidence for any of the three. If the path came from learning with time, the three crowds agree on what was seen and part afterwards. If the price is then held still at a level that it had on the path, the crowd that learns from falls stops learning and the two others go on.
+
+\section{Correctors hide the evidence}\label{w:sec:hide}
+\begin{proposition}\label{w:prop:hide} Let two crowds have the same $b$, $w_T$ and $w_L\ell$, and the same $w_Fq(d)$ for all $d\le c$. Then they have the same equilibria without chance, however much they differ in what they learn from falls larger than $c$.\end{proposition}
+\begin{proof} In such an equilibrium no fall is larger than $c$. So (\ref{w:eq:learn}) uses $q$ only up to $c$, and each path that is an equilibrium for one crowd is one for the other.\end{proof}
+So where correctors are free to come, foreseen falls show nothing about whether sharp falls teach. Correctors who take away the lesson take away also the sign that there was one to learn. This is about markets without chance. If a fall comes with a chance that is known, only its size times its chance is held to the bill, and a rare fall can be large. So what is left are falls whose date nobody could foresee. But such a fall in a real market mostly comes with news about the value, and then people may leave because of the news. A study should therefore look where correctors cannot enter, or set the prices itself.
+
+\section{Four paths that tell}\label{w:sec:four}
+Now a study shows prices to groups of people who hold the same mistaken belief and may give it up after each date. The groups are drawn by lot. Each person $i$ who still holds the mistake at a date gives it up with a chance that has three independent causes:
+\begin{equation}\label{w:eq:person} \text{stays with chance }\ \bigl(1-f_i(d_t)\bigr)\bigl(1-g_i(t)\bigr)\bigl(1-l_i(p_t)\bigr).\end{equation}
+Here $f_i$ does not decrease and is 0 for $d\le0$, so a rise neither teaches nor brings anybody back; $g_i$ is any function of the date; and $l_i$ does not decrease for the moment. All three may differ from person to person in any way. Let $H>M>L\ge0$, and let $S$ be the share still mistaken at the end.
+
+\begin{center}\begin{tabular}{@{}llll@{}}\toprule
+Path & Prices, date 0 to $T$ & Example & \\ \midrule
+Early & $H,L,L,\dots,L$ & 30, 5, 5, 5, 5, 5 & \\
+Gradual & from $H$ to $L$ in two or more falls & 30, 25, 20, 15, 10, 5 & \\
+Late & $H,\dots,H,L$ & 30, 30, 30, 30, 30, 5 & \\
+Steps & $H,M,L,L$ & 30, 15, 5, 5 & (three dates)\\
+Back & $H,L,M,L$ & 30, 5, 15, 5 & (three dates)\\ \bottomrule
+\end{tabular}\end{center}
+The first three form one set and the last two another. Early, late, steps and back are the four that carry the test; gradual shows whether a sharp fall teaches more than a slow one.
+
+\begin{theorem}\label{w:thm:four} Under (\ref{w:eq:person}), whatever the forms and however people differ:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item If only time teaches, $S$ is the same in early, gradual and late, and the same in steps and back.
+\item $S_{\text{early}}=S_{\text{late}}$ if the level does not teach, and $S_{\text{early}}\ge S_{\text{late}}$ if it does. So a difference between the two shows that the level teaches.
+\item $S_{\text{back}}=S_{\text{steps}}$ if falls do not teach, and $S_{\text{back}}\le S_{\text{steps}}$ if they do. So a difference shows that a fall of $H-L$ teaches more than one of $H-M$.
+\item If falls do not teach, $S_{\text{early}}\ge S_{\text{gradual}}\ge S_{\text{late}}$. So $S_{\text{early}}<S_{\text{gradual}}$ shows that falls teach.
+\end{enumerate}\end{theorem}
+\begin{proof} The chance that person $i$ stays to the end is the product of (\ref{w:eq:person}) over the dates, and $S$ is its average over people. If an order holds for each person, it holds for the average. All paths of a set have the same dates, so the product of the $1-g_i$ is the same in them. This is (a).
+
+(b) Early and late each have one fall, of $H-L$, and otherwise none. So the product of the $1-f_i$ is the same. The levels at dates 1 to $T$ are $L$ each time in early, and $H$ each time but the last in late. As $l_i$ does not decrease, the product of the $1-l_i$ is at least as large in early.
+
+(c) After date 0 steps has the levels $M,L,L$ and back has $L,M,L$. These are the same levels in another order, so the products of the $1-l_i$ are equal. The falls are $H-M$, $M-L$ and 0 in steps, and $H-L$, a rise, and $M-L$ in back. So the ratio of the two chances is $(1-f_i(H-L))/(1-f_i(H-M))\le1$.
+
+(d) At each date the level of early is at most that of gradual, and that of gradual at most that of late.\end{proof}
+
+\emph{What is left for time.} If early and late agree and steps and back agree, but people leave all the same, then neither the level nor the size of the fall has shown a part, and time is what is left, or a lesson that any fall teaches, however small. A group that sees a price that never moves tells these two apart.
+
+\emph{Why the way back is needed.} Two paths that never rise and spend the same number of dates at each level are the same path. So with falling paths alone, the time spent at each level cannot be held fixed while the falls change. Part (d) still works with falling paths, but in one direction only: if as many or fewer leave in early, nothing follows about falls.
+
+\emph{What decides about correctors.} The companion text needs one comparison. Correctors end their own pay at date 1 if
+\begin{equation}\label{w:eq:border} b\,\bigl(w_Fq(c)+w_T+w_L\ell(b)\bigr)\le c<b\,\bigl(w_Fq(s)+w_T+w_L\ell(b)\bigr).\end{equation}
+Divide by $b$. The share of the mistaken who leave in one date after a \emph{small} fall must be at most the bill as a share of the error, and the share who leave after a \emph{large} fall must be more. If the error is 20 and the bill is 2 a year, the border is one in ten a year. A study with $H-M$ about the size of the bill and $H-L$ about the size of the push gives both sides.
+
+\emph{Time and small errors.} Whether the error ends at all in a fixed crowd depends on what is learnt when the price is only a little wrong. At a price that stands still at $x$ the share that leaves is $w_T+w_L\ell(x)$, and time cannot be told from a level that teaches a little everywhere. Groups who see a still price at a large and at a small error give the size of the part that depends on the level, and an upper limit for the part that does not. The words `for ever' cannot be tested in this way, and need not be: what counts is how slow the learning is.
+
+\emph{Losses.} We have let a \emph{higher} price teach more, as it is more wrong. For somebody who bought at $H$, a \emph{lower} price is a larger loss, and a loss may teach more the longer it is felt. Then $l_i$ decreases, and the order in (b) turns round. So early against late also says which it is: more leave in late if the distance from the value teaches, and more in early if the time spent with a loss does. Parts (a) and (c) hold for any $l_i$. Part (d) does not: if losses teach, more may leave in early without any part played by falls. So (d) should be used only when (b) has not turned round.
+
+\emph{Where it fails.} If the three causes are not independent, for instance if a fall teaches less the longer one has held, early and late can differ without any part played by the level. The same is so if people need time to act on a lesson: then early has more time for it. A few more dates at $L$ at the end of every path help against that. Parts (b) and (c) also need that what a level teaches does not depend on the date at which it is seen. If people count the fall from the highest price so far and not from the last one, steps and back bring the same falls, and more leave in early than in late although neither the level nor a loss has taught. If a rise teaches people that prices are erratic, (c) can fail. If a rise brings people back to their mistake, it works against finding a difference in (c), so that a difference found still counts.
+
+\emph{How many people.} To tell a share of 20 in 100 from 40 in 100, with the usual error rates of 5 and 20 per cent, takes about 79 people in each group. For 20 against 30 it takes about 291, and for 10 against 20 about 197 \numbers. This holds if each person decides alone and does not trade with the others.
+
+\emph{In records of accounts.} We run no such study. In records that others publish, people who bought the same share on different days see the same price and the same fall on a given day, but have held for different times. Comparing them on the same day separates the time held from the two other causes, if those who came on different days are otherwise alike. The two others change only from day to day. As the quick learners leave first, the share that leaves will seem to fall with the time held even if time teaches nobody anything. If those who learn quickly from one cause also learn quickly from the others, a share that \emph{rises} with the time held cannot come from that.
+
+\section{A crowd with newcomers}\label{w:sec:new}
+So far nobody enters. Let now, at every date from 1 on, a share $n$ of the crowd's places, $0<n<1$, pass to newcomers. They bring the mistake from outside, to the full, whatever happened before:
+\begin{equation}\label{w:eq:new} b_{t+1}=(1-n)(1-r_t)\,b_t+n\,b .\end{equation}
+People who forget their lesson count as newcomers. Write $R=w_Fq(c)+w_T+w_L\ell(b)$ for the share that leaves after a fall of the size of the bill at the price $b$.
+
+\begin{theorem}\label{w:thm:new} Let $s>c$. In an equilibrium without chance nobody corrects from date 1 on if and only if
+\[ (1-n)\,b\,R\le c .\]
+Then there is exactly one equilibrium without chance: $p_0=b+c$ and $p_t=b_t$ for $t\ge1$. The error never ends. In the long run it does not fall below
+\[ \frac{n\,b}{n+R-nR}, \]
+and if only time teaches it settles at $b^*=n\,b/(n+w_T-n\,w_T)$.\end{theorem}
+\begin{proof} \emph{Bounds.} Let the condition hold and take any equilibrium without chance. By (\ref{w:eq:new}) $b_t\le b$. Suppose $p_t>b$ at some $t\ge1$. Then $x_t<0$, the price rises by $c$, is again above $b$, and so on without end, against the bound on positions. If $p_0>b+s$, then $p_1=p_0+c>b$, which was excluded. So $p_t\le b$ for $t\ge1$, and as falls are at most $c$, $r_t\le R$. Hence
+\begin{align*} b-b_{t+1}&=(1-n)(b-b_t)+(1-n)r_tb_t\le(1-n)(b-b_t)+c,\\ b_t-b_{t+1}&=(1-n)r_tb_t-n(b-b_t)\le c .\end{align*}
+The first line gives $b-b_t\le c/n$ for all $t$, so the push rises by at most $n(b-b_t)\le c$ from one date to the next. The second says that it falls by at most $c$.
+
+\emph{Nobody corrects.} Suppose $x_t>0$ at some $t\ge1$. The price falls by $c$ and the push by at most $c$, so $x_{t+1}\ge x_t>0$. This repeats, and the price falls without end while the push stays above 0, so that the position grows without bound, a contradiction. Suppose $x_t<0$ at some $t\ge1$. The price rises by $c$ and the push by at most $c$, so $x_{t+1}\le x_t<0$, and the price passes $b$, a contradiction. So $p_t=b_t$ for $t\ge1$. As $s>c$, $x_0>0$, since otherwise the first fall would be at least $s$. So $p_0=b+c$. All later changes are at most $c$ in size, so this path is an equilibrium.
+
+\emph{The other direction.} If nobody corrects from date 1 on, then $p_1=b$, $x_0>0$ and $d_1=c$, so $r_1=R$. The fall from date 1 to 2 is $(1-n)bR$, and it is at most $c$.
+
+\emph{The long run.} From $r_t\le R$ follows $b_{t+1}\ge(1-n)(1-R)b_t+nb$. The right side, repeated, tends to $nb/(1-(1-n)(1-R))$, which is the stated limit. If only time teaches, it is an equality with $R=w_T$.\end{proof}
+
+So the statement that any learning from time ends the error holds for a crowd that nobody enters. With newcomers the error settles, and what counts is how fast people learn against how fast they are replaced. Take months as dates, and let four in 1{,}000 be replaced each month. That is about 20 years in the market on average, the value chosen in the working paper of \citet{nakovnuno2015}. The published article takes 40 years, about two in 1{,}000 a month, with which 15 and not 26 per cent would stay in the next example. Neither is measured from investors. If people need five years for half of them to learn, $w_T=0.0115$, and 26 per cent of the first error stays for good. If they need 14 years, half stays \numbers. The settled share is not ours. In the standard model of a lasting disease with births and deaths, people are born susceptible at the rate $\mu$ and are infected at a rate $\Lambda$, and at rest the susceptible share is $\mu/(\mu+\Lambda)$ (from equation 6.1 of \citealp[pp.~132--133]{hethcote1989}, our arithmetic). Ours is the same sum in steps, with the newcomers as the susceptible and the lesson as the infection. In finance, Friedman's changing body of amateurs is an early form of the thought. In the model of \citet{nakovnuno2015} learning may never end because history gets lost as new generations replace older ones, and in \citet{malmendierpouzovanasco2020} prices depend on what the generations alive have seen. \citet{gerotto2025} have learning and replacement among those who trade on noise. \citet{bergerudell2004} propose the same for banks: lending standards ease as those who remember the last bad loans become fewer. 
+
+\emph{Where the mistake must come from.} The theorem lets newcomers bring the full mistake whatever the crowd now believes. Suppose that they hold $a+q\,b_t$ instead, a part $a\ge0$ from outside and a part $q\in[0,1]$ of what the crowd holds. If only time teaches, $w_T>0$, the push settles at $na/(1-(1-n)(1-w_T)-nq)$. So it stays if and only if $a>0$. Newcomers who only take over what the crowd believes slow the end of the error and do not prevent it. What keeps the error is a source of the mistake outside the crowd, for instance in the way in which the thing is sold.
+
+What we add is the border for the correctors, who leave although newcomers hold up the error.
+
+\section{Pushes that come again and again}\label{w:sec:again}
+With newcomers a single crash changes nothing in the long run: the crowd fills up again. So it matters whether crashes return. Let a passing push of size $s$ be there at each date with chance $\mu$, independently of the past, so that all know when it is there and nobody knows when the next one comes. Only time and falls teach. A fall of $k$ or more teaches everybody who is there, and a smaller one nobody. Write $A=(1-n)(1-w_T)$, $\nu=1-\mu$ and $C=c/\nu$.
+
+\begin{theorem}\label{w:thm:again} Let $0<\mu\le\frac12$, $b<k$, $C<k$, $C<s$ and $s-nb\ge k$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item Start with the push at $b^*=nb/(1-A)$. There is an equilibrium in which the price is $b^*$ without a passing push and $b^*+C$ with one. Correctors are in exactly while a passing push is there, and the crowd is never taught by a fall. The average error is $b^*+\mu C$.
+\item Without correctors every end of a passing push teaches the crowd. In the long run the average error is $B_0+\mu s$, with
+\[ B_0=\frac{n\,b\,(1-A\mu\nu)}{1-A+A^2\mu\nu}. \]
+\item So in the equilibrium of (a) the correctors make the average error \emph{larger} in the long run if and only if
+\[ b^*\,\frac{A\nu}{1-A+A^2\mu\nu}\;>\;s-\frac{c}{\nu}. \]
+\end{enumerate}\end{theorem}
+\begin{proof} (a) While a passing push is there, the price falls next by $C$ with chance $\nu$ and otherwise stays, so the foreseen fall is $\nu C=c$, as it must be when correctors are in; they have sold $s-C>0$. Without a passing push nobody is in, and the foreseen rise is $\mu C\le c$, since $\mu\le\nu$. No fall exceeds $C<k$, so only time teaches, and $b^*$ solves $b^*=Ab^*+nb$.
+
+(b) The price is $b_t$, plus $s$ while a passing push is there. When a passing push ends, the price falls by $s$ less the rise of $b_t$, which is at most $nb$. So the fall is at least $k$ and everybody who is there learns. At the date after a lesson the lasting push falls to $nb$, by less than $b<k$. Every other fall is at most $w_Tb<k$. So $b_{t+1}=nb$ if a passing push ended at $t$, and $b_{t+1}=Ab_t+nb$ otherwise. In the long run therefore $\E b_t=nb\sum_{j\ge0}A^jN_j$, where $N_j$ is the chance that no passing push ended at the last $j$ dates. That is the chance that $j+1$ dates in a row have first only dates without a push and then only dates with one, so
+\[ N_j=\sum_{a=0}^{j+1}\nu^a\mu^{j+1-a}=\frac{\nu^{j+2}-\mu^{j+2}}{\nu-\mu} \]
+for $\mu<\nu$. Summing two geometric series gives
+\[ \sum_{j\ge0}A^jN_j=\frac{1-A\mu\nu}{(1-A\nu)(1-A\mu)}=\frac{1-A\mu\nu}{1-A+A^2\mu\nu}, \]
+and the case $\mu=\nu$ follows by continuity.
+
+(c) From (a) and (b) $b^*-B_0=b^*\,A\mu\nu/(1-A+A^2\mu\nu)$. The correctors add this and take away $\mu(s-C)$. Divide by $\mu$.\end{proof}
+
+\begin{proposition}\label{w:prop:only} Let also $\mu<\frac12$ and $C+\mu b<k$. Then the equilibrium in (a) is the only one in which prices depend on nothing but the history of the passing pushes.\end{proposition}
+\begin{proof} Call a date quiet if no passing push is there. In every equilibrium $p_t\le c+\E_tp_{t+1}$, with equality if $x_t>0$, and $p_t=\E_tp_{t+1}-c$ if $x_t<0$. Prices are bounded, since positions are.
+
+\emph{Bounds.} If $p_t<0$, then $x_t>0$ and the foreseen price falls by $c$, so that with positive chance prices fall without end. So $p_t\ge0$. Let $M$ and $P$ be the least upper bounds of the prices at quiet dates and at dates with a passing push. Then $P\le c+\nu M+\mu P$, so $P\le M+C$. If $p_t>b_t$ at a quiet date, then $x_t<0$ and $p_t\le\nu M+\mu P-c\le M-(c-\mu C)$, which stays below $M$ by a fixed amount, as $\mu<\nu$. So $M$ is approached only by prices with $p_t\le b_t\le b$, and $M\le b$, $P\le b+C$.
+
+\emph{No fall teaches.} Let $q$ and $u$ be the prices at $t+1$ if that date is quiet and if it has a passing push. As $p_t\le c+\nu q+\mu u$, the fall to $q$ is at most $c+\mu(u-q)\le c+\mu(b+C)=C+\mu b<k$. The fall to $u$ is at most $c+\nu(q-u)$. If correctors have sold at $u$, then $u\ge c$, and the fall is at most $c+\nu(b-c)=\nu b+\mu c<k$. If not, $u\ge s\ge k$, and the fall is at most $b+C-k<k$. So only time teaches, and $b_t=b^*$ always.
+
+\emph{The prices.} With $b_t=b^*$ the bound on $M$ gives $M\le b^*$. Let $m$ and $m'$ be the greatest lower bounds at quiet dates and at dates with a passing push. A price at the latter is at least $b^*+s$ or equal to $c+\E_tp_{t+1}$, so $m'\ge\min\{b^*+s,\;c+\nu m+\mu m'\}$. In the first case $m'>m$, in the second $m'\ge m+C$. Suppose $m<b^*$. Quiet prices near $m$ have $x_t>0$, so $m\ge c+\nu m+\mu m'$, hence $m'<m$, a contradiction. So all quiet prices are $b^*$. At dates with a passing push all prices are at most $P\le b^*+C<b^*+s$, so correctors are in and $p_t=c+\nu b^*+\mu\,\E[p_{t+1}\mid\text{push at }t+1]$. Repeating this gives $b^*+C$.\end{proof}
+The example below meets these conditions. If moreover $b+C<k$, as in the example, a public coin changes nothing: by the bounds in the proof all prices lie between 0 and $b+C$, so no fall can teach, and the last part of the proof holds word for word for expectations that also depend on the coin. For $b+C\ge k$ outcomes in which a coin tells correctors when to attack are not covered \open. If passing pushes are rare, the condition is nearly $b^*A/(1-A)>s-c$. On the left stands the settled error times the number of dates for which a lesson lasts: a lesson is worth more the longer it takes until newcomers, and people who would have learnt anyway, have made it worthless.
+
+\begin{center}\begin{tabular}{@{}rrrrrrr@{}}\toprule
+& & & \multicolumn{2}{c}{average error} & \multicolumn{2}{c}{root mean square}\\
+replaced $n$ & time $w_T$ & push $\mu$ & with & without & with & without\\ \midrule
+0.02 & 0 & 0.02 & 10.04 & 5.45 & 10.04 & 6.76\\
+0.02 & 0.01 & 0.02 & 6.75 & 4.47 & 6.76 & 5.63\\
+0.02 & 0.05 & 0.02 & 2.94 & 2.68 & 2.95 & 3.95\\
+0.02 & 0.2 & 0.02 & 0.97 & 1.26 & 1.01 & 3.08\\
+0.1 & 0.1 & 0.02 & 5.30 & 5.25 & 5.31 & 6.02\\
+\bottomrule\end{tabular}\end{center}
+\noindent Correctors against none, for $b=10$, $s=20$, $k=15$, $c=2$, invented numbers \numbers.
+
+The pattern is known outside finance. Dikes keep out the small floods, people forget, and they settle closer to the river, so that floods become rarer and worse; a model of this has a memory that is made only by floods and then decays, as here \citep{dibaldassarre2013}. Where vaccination leaves little of a disease about, immunity is no longer refreshed by contact with it and can be lost \citep{lavine2011}. In both, protection takes away the event that teaches. Two things differ here. The protection is not chosen by anybody: it is what remains when many correctors each look after their own gain. And no larger crash comes in the end; the mistaken people simply stay. The table also shows the limits. If people learn quickly with time, the correctors make the average error smaller. By the root mean square, which weighs a large error more, the sign turns earlier: in the third row correctors make the average error larger and the root mean square smaller. So nobody should read this as advice against correctors. What it says is that their effect on the error in the long run has no sign that one can know without knowing what teaches the crowd, and how fast it is replaced.
+
+\section{Measurements known before the search}\label{w:sec:known}
+These works were cited before, in Chapter~11 or in the companion text. Studies of what teaches a crowd are being searched for separately.
+\begin{center}\small\begin{tabular}{@{}L{4.3cm}L{5.2cm}L{4.9cm}@{}}\toprule
+Work, and how far read & What it says & What it cannot tell\\ \midrule
+\citet{leekraeussllucaspaas2008}, abstract and passages & A larger loss and a longer time with it both made investors adapt & Falls and levels are not separated; no price is wrong by a known amount\\
+\citet{bendavidhirshleifer2012}, passages in a summary & A large loss is sold more often than a small one soon after buying; later the size matters little & Whether those who sell gave up a mistake. If it holds, the causes in (\ref{w:eq:person}) are not independent\\
+\citet{liangetal2023}, abstract and design & People guessing numbers learnt faster after an abrupt change than after one in steps & Nothing was traded\\
+\citet{seru2010}, author's version & Some investors improved with experience, others stopped; the gain looks two to four times larger if differences between people are left out & It is about skill, and not about one shared mistake. It shows how much differences between people can mislead\\
+\citet{xiezhang2016}, abstract & With newcomers laboratory bubbles still shrink, but more slowly & Which part of the experience taught\\ \bottomrule
+\end{tabular}\end{center}
+None of these separates the three. Two of them speak for time or for the size of the fall, and neither rules out the other causes.
+
+\section{How far this has been checked}\label{w:sec:checked}
+The proofs were written by an AI system. Another AI session went through Theorems~\ref{w:thm:four}, \ref{w:thm:new} and~\ref{w:thm:again} and found no wrong step. A strict reading of the whole by a further AI session then found that Theorem~\ref{w:thm:again}(b) needs $b<k$, which is now asked for, and that the other statements hold. It tested Proposition~\ref{w:prop:only} with a program of its own and found no second equilibrium. The remark on a public coin after that proposition is the reader's; the writer has followed it and agrees. The new wordings have not been read again. A program, \texttt{check.py}, tests them from the definitions. It made 3{,}000 random paths for Theorem~\ref{w:thm:one} and 2{,}000 random mixed crowds for Theorem~\ref{w:thm:four}, and found no case against them. For Theorem~\ref{w:thm:new} it took 3{,}989 random markets. In each it followed the path without correctors, and tried 170 prices at which correctors could be in at date 1, to see whether they could ever leave. The border was right in every case. Correctors who buy were not tried by the program; the proof excludes them. For Theorem~\ref{w:thm:again} the formula for $B_0$ agrees with simulations of 400{,}000 dates to within one per cent. The root mean squares in the table and the shares in Section~\ref{w:sec:new} are exact sums (\texttt{exact.py}). 
+
+\emph{Earlier theory: what was looked for and how far it was read.} On 25 December 2026 we made fourteen web searches by topic, author and title: disease models with births and deaths, replacement of generations in sociology and finance, learning in organisations with turnover, opinion models, duration dependence against differences between people, averaged learning curves, and protection that removes experience. Read at the page: \citet{hethcote1989}, Sections 5 and 6; \citet{dibaldassarre2013}, model and results. Read as abstract or introduction: \citet{nakovnuno2015} and \citet{malmendierpouzovanasco2020}, both as working papers. Known from search summaries of the abstract only: \citet{bergerudell2004}, \citet{lavine2011}, \citet{murrechessa2011} and \citet{vaupelyashin1985}. \citet{elbersridder1982} is known to us only from later works. That changes over time in what people face help to separate time from differences between people is known from work on durations (\citealp{brinch2007}, abstract of the working paper of 2000); our five paths use that idea.
+
+Not found: the pair of paths with the same levels in another order (Theorem~\ref{w:thm:four}(c)); that correctors who come freely leave no trace of what large falls teach (Proposition~\ref{w:prop:hide}); and the borders of Theorems~\ref{w:thm:new} and~\ref{w:thm:again}(c). One day of searching is little, and most of these works were not read in full.
+\bibliographystyle{plainnat}\bibliography{sources}
+\end{document}

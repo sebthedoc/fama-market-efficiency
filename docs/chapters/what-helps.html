@@ -32,9 +32,9 @@
 <p class="breadcrumb"><a href="index.html">The monograph</a>, Chapter 12 of 14</p>
 <h1>12. Remedies</h1>
 <p class="lead">Which rules, contracts and penalties make prices less wrong, and how right should a price be?</p>
-<p class="small-note version">Version of 25 December 2026, 19:24:40 UTC (edition v53.1). This chapter is work in progress and is updated as the work goes on. <a href="#what-changed-last">What changed last</a></p>
+<p class="small-note version">Version of 25 December 2026 (edition v53.2). This chapter is work in progress and is updated as the work goes on. <a href="#what-changed-last">What changed last</a></p>
 <h2>The question</h2>
-<p>For years the shares of a trust that holds only Bitcoin traded at a price of their own, at times up to 49 per cent below the Bitcoin behind them. In January 2024 the trust became a fund that redeems its shares. The discount was 8 per cent two weeks before the change and 0.02 per cent five weeks after (annual report of the Grayscale Bitcoin Trust, 2024). Until then a holder had no right to the Bitcoin. That can explain a part of the discount, and how large a part we do not know. The rest was a <em>visible</em> error: everybody could read what the trust held.</p>
+<p>For years the shares of a trust that holds only Bitcoin traded at a price of their own, between 2015 and 2023 at times as much as 142 per cent above and as much as 49 per cent below the Bitcoin behind them. In January 2024 the trust became a fund that redeems its shares. The discount was 8 per cent two weeks before the change and 0.02 per cent five weeks after (annual report of the Grayscale Bitcoin Trust, 2024). Until then a holder had no right to the Bitcoin. That can explain a part of the discount, and how large a part we do not know. The rest was a <em>visible</em> error: everybody could read what the trust held.</p>
 <p>In 2008 and 2009 thirty countries banned short selling, the sale of borrowed shares by somebody who hopes to buy them back for less. The bans made trading dearer and slowed the news on its way into prices. They did not hold prices up, except perhaps those of American financial shares (Beber and Pagano, <em>Journal of Finance</em>, 2013; we read a draft of 2011).</p>
 <p>One rule gave holders a right to the value. The other took away a seller. The chapter asks whether rules and institutions can bring prices nearer to value, and whether they should.</p>
 <h2>The short answer</h2>
@@ -125,7 +125,7 @@
 <p>So they come only if <math alttext="R"><mi>R</mi></math> is above</p>
 <div class="formula"><math display="block" alttext="R_K=\frac{2dK^{2}}{\sigma_z^{2}}"><mrow><msub><mi>R</mi><mi>K</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>d</mi><msup><mi>K</mi><mn>2</mn></msup></mrow><msubsup><mi>σ</mi><mi>z</mi><mn>2</mn></msubsup></mfrac></mrow></math></div>
 <p>If they come, the mean square of the error, averaged over the time until the announcement, is <math alttext="\frac{R}{3}"><mfrac><mi>R</mi><mn>3</mn></mfrac></math>. If not, it is <math alttext="R"><mi>R</mi></math>. The share one third is not ours: Chapter 4 names Caldentey and Stacchetti (<em>Econometrica</em>, 2010) for it. A better report that takes <math alttext="R"><mi>R</mi></math> from above <math alttext="R_K"><msub><mi>R</mi><mi>K</mi></msub></math> to <math alttext="R_K"><msub><mi>R</mi><mi>K</mi></msub></math> or below can raise the error by any amount below <math alttext="\frac{2}{3}R_K"><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><msub><mi>R</mi><mi>K</mi></msub></mrow></math>, and by no more. In the example the variance is 1 and the fee is such that buying is only just worth while. The error is one third. A report that removes one per cent of the variance keeps the person at home, and the error is 0.99.</p>
-<p>Which reports are safe? One that leaves a variance no larger than the average error without it never raises the error, whatever the number of possible buyers. With a single possible buyer, a report that leaves at most a third of the variance is safe. With two or more no share is safe.</p>
+<p>Which reports are safe? One that leaves a variance no larger than the average error without it never raises the error, whatever the number of possible buyers, if the price is the best public estimate. Where the price also moves for other reasons, such as a chance supply of the asset, this is not promised, and in one laboratory market it did not hold (Section 12.13). With a single possible buyer, a report that leaves at most a third of the variance is safe. With two or more no share is safe.</p>
 <ul>
 <li><em>Conditions.</em> The value is normally distributed, and the announcement comes with the same chance at every moment. Trading is continuous. Everybody sees whether the fee has been paid. The price is the best public estimate. The two rules for one and for more buyers are for trading in auctions at a fixed spacing, with orders in proportion to what buyers know.</li>
 <li><em>Where it fails.</em> If people decide unseen and by chance, the jump disappears. The lesson is not to publish less: a full report does not have this trouble.</li>
@@ -179,7 +179,7 @@
 </table></div>
 <p>The text is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/what-helps/remedies.pdf">remedies.pdf</a>. Its source is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/what-helps/chapter.tex"><code>chapter.tex</code></a> with the parts in <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/monograph/what-helps/sections"><code>sections/</code></a>, and its literature is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/what-helps/sources.bib"><code>sources.bib</code></a>.</p>
 <h2 id="what-changed-last">What changed last</h2>
-<p>Edition v53.1, 25 December 2026. A passage that built on a reading of Chapter 11 was replaced, since that reading is taken back: that markets learn rules faster than ways of erring. The figures of one study on closed-end funds that were attacked are now those of its draft of December 2008 and not of an older one (Section 12.4).</p>
+<p>Edition v53.2, 25 December 2026. A rule of ours on safe reports holds only if the price is the best public estimate, and in one laboratory market it was not, so the rule gave no protection there (Sections 12.12 and 12.13). The largest premium of the Bitcoin trust now stands beside its largest discount.</p>
 <h2>Background texts</h2>
 <p>The proofs and further detail stand in these older texts.</p>
 <div class="table-wrap"><table class="stack">
@@ -201,7 +201,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.1, 25 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.2, 25 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

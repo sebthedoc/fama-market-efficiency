@@ -97,7 +97,7 @@ The public sees only the orders. Correctors know the value and do not mind risk.
 
 *Measurements.* We know of no market that has been shown to stand beyond this border. There are signs that people who lose seldom stop, and where they bear even the cost of a right price the border is gone.
 
-*What it does not say.* That the market must be open above the border. For any given amount of capacity an empty market fits too (Theorem 3.1), and we have not shown that free entry rules it out. It compares lasting states and does not say how fast anybody leaves. Correctors who come one after another and do reckon with the answer stop in time, in the example at an error of 26 per cent. And it is about hidden errors. Whether the correction of a visible error can end itself is open.
+*What it does not say.* That the market must be open above the border. For any given amount of capacity an empty market fits too (Theorem 3.1), and we have not shown that free entry rules it out. It compares lasting states and does not say how fast anybody leaves. Correctors who come one after another and do reckon with the answer stop in time, in the example at an error of 26 per cent. And it is about hidden errors. For a visible error a model of ours has correction that ends itself in another way; whether that happens in any real market is open (Chapter 6).
 
 ### 4. Adding investors does not remove a mistake that they share
 
@@ -339,7 +339,7 @@ This is not yet one theory. The results on hidden errors belong together, and so
 ## What is not known
 
 - Whether any of these results holds in a real market. What is missing is above all measurements: what correctors pay and when, how much money stands ready, and how alike the mistakes of investors are, weighted by money.
-- Whether the correction of a visible error ends itself in any real market. In a model of ours it can, under stated conditions; above all, a sharp fall of the price must teach the crowd and a small one must not, which is assumed and not measured ([Chapter 6](monograph/not-corrected/README.md)).
+- Whether the correction of a visible error ends itself in any real market. In a model of ours it can, under stated conditions; above all, a sharp fall of the price must teach the crowd and a small one must not, which is assumed and not measured ([Chapter 6](monograph/not-corrected/README.md)). Three laboratory studies speak against the use of this result: where it was made easier to bet against a price that was too high, the overpricing tended to end sooner, not later.
 - One theory for both kinds of error.
 - How large a given error will become, how long it will last, and what will end it. Nobody can say this beforehand, as far as we have found.
 - Why people come to share a mistake, and which mistake it will be.

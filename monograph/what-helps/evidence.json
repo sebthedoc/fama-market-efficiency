@@ -195,7 +195,7 @@
     }
    ],
    "verdict": "mixed",
-   "verdict_text": "A single report cut private search in the laboratory, and the price then mostly did worse or no better. But two equally exact reports at once brought more search than none; two unequal ones did not, and there too prices were nearer to the outcome at the end of trading than without a report. When the reports of American firms were put on the internet, more analysts followed the firms, which also speaks against us, while another study finds signs of less finding out by outsiders. A second reading had changed the verdict on the first of these to *cannot tell*; a third went back to the pages and found that too kind to us. Nobody has tested the jump or the limit of a third.",
+   "verdict_text": "A single report cut private search in the laboratory, and the price then mostly did worse or no better. But two equally exact reports at once brought more search than none; two unequal ones did not, and there too prices were nearer to the outcome at the end of trading than without a report. When the reports of American firms were put on the internet, more analysts followed the firms, which also speaks against us, while another study finds signs of less finding out by outsiders. A second reading had changed the verdict on the first of these to *cannot tell*; a third went back to the pages and found that too kind to us. Nobody has tested the jump, or the limit of a third for one possible buyer.",
    "studies": [
     {
      "key": "ruizbuforn2022",
@@ -243,12 +243,12 @@
      "key": "middeldorp2011",
      "cite": "Middeldorp and Rosenkranz (2011)",
      "sample": "Laboratory, 6 markets with 16 to 20 traders, 20 periods each",
-     "finding": "When the typical miss of the public report fell from 30 to 10, those who bought private news fell from 52 to 19 per cent, and the price was off by 19.1 and not 15.7. The rise is beyond chance only if the first market is left out.",
+     "finding": "When the public report became better (its average miss, by the authors' formula, fell from 22.0 to 7.9), those who bought private news fell from 52 to 19 per cent, and the price was off by 19.1 and not 15.7. The rise is beyond chance only if the first market is left out.",
      "where": "Tables 3 and 4, pp. 25, 33",
      "read": "part",
      "meets_conditions": "partly",
      "verdict": "mixed",
-     "why": "Fewer buyers and a worse price are the direction of our result and not that of the usual view. But the better report left only 2 per cent of the uncertainty (our sum), where our rule says that it can do no harm, and against the vaguest report the price was nearer, off by 19.1 and not 35.0.",
+     "why": "Fewer buyers and a worse price are the direction of our result and not that of the usual view. Against the vaguest report the price was nearer, off by 19.1 and not 35.0, as the rule below would have it. There was no market without a report. Our rule for any number of buyers calls the better report safe: alone it missed by 7.9 on average, less than the 15.7 by which the price was off with the vaguer one. The rule takes the price to be the best public estimate, and here the price was off by more than the report itself. So the rule gave no protection here, and less search alone, as in our model, cannot explain the worse price.",
      "known_before": "no",
      "open_address": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr487.pdf",
      "in_table": true,

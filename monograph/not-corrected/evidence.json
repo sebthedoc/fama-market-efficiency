@@ -2,7 +2,7 @@
  "chapter": 6,
  "title": "Why is it not corrected?",
  "searched_until": "2026-12-25",
- "lead": "No theorem of this chapter is refuted by what we found, but nothing that we found speaks for us alone either. The evidence is against two of six results, on narrow grounds. Day traders in Taiwan lost as a group every year and yet kept their share of all trading, since others came for those who gave up; so correction need not drive away the trading that pays for it. And one weak test points against the claim that separate errors are smaller where there are more shares. For the rest the signs are mixed, or were expected by others, or no study meets our conditions.",
+ "lead": "No theorem of this chapter is refuted by what we found, but nothing that we found speaks for us alone either. The evidence is against three of seven results, on narrow grounds. Day traders in Taiwan lost as a group every year and yet kept their share of all trading, since others came for those who gave up; so correction need not drive away the trading that pays for it. One weak test points against the claim that separate errors are smaller where there are more shares. And in three laboratory studies overpricing tended to end sooner, not later, where it was easier to bet against it. What we expected on this last point was written down after the rest, at 18:16:30 UTC on 25 December 2026, and before its own search. For the rest the signs are mixed, or were expected by others, or no study meets our conditions.",
  "results": [
   {
    "id": "6.A",
@@ -38,7 +38,7 @@
      "read": "abstract",
      "meets_conditions": "partly",
      "verdict": "speaks against",
-     "why": "Two who read rightly sufficed, as Fama expects; how much money they had, and whether the others kept to their mistake, we could not read. Chapter 4 has the study under cannot tell, because its result makes an exception where somebody who knows better trades.",
+     "why": "Two who read rightly sufficed, as Fama expects; how much money they had, and whether the others kept to their mistake, we could not read. The web page of Chapter 4 has the study under cannot tell, because its result makes an exception where somebody who knows better trades.",
      "known_before": "no",
      "open_address": "https://doi.org/10.1111/j.1540-6261.2004.00654.x",
      "in_table": true
@@ -283,7 +283,7 @@
      "why": "Both expect it. That fees were alike points to the length of the stay as the cause, but the funds chose their form themselves.",
      "known_before": "not known",
      "open_address": "https://ora.ox.ac.uk/objects/uuid:5daaacd5-dd28-4a3a-b459-2218029af8b0/files/m450fc7556060f527774792bb7bc15bc5",
-     "in_table": true
+     "in_table": false
     },
     {
      "key": "bradley2010",
@@ -399,7 +399,7 @@
      "why": "Both expect it: this is the view of Samuelson that the authors set out to test. The level is that of 49 survivors and not of the market.",
      "known_before": "yes",
      "open_address": "https://cowles.yale.edu/sites/default/files/2022-08/d1386.pdf",
-     "in_table": true
+     "in_table": false
     },
     {
      "key": "cohenpolkvuolteenaho2003",
@@ -515,7 +515,7 @@
      "why": "Pooling gained little, which leans against us. All saw the same public news, and each question had a last day.",
      "known_before": "no",
      "open_address": "https://doi.org/10.1017/S1930297500003375",
-     "in_table": true
+     "in_table": false
     },
     {
      "key": "corgnet2020",
@@ -661,7 +661,7 @@
      "key": "barber2020",
      "cite": "Barber and others (2020)",
      "sample": "All day traders in Taiwan, 1992-2006",
-     "finding": "Of day traders with 50 days of it or more who had lost so far, 95.3 per cent day traded again within twelve months, and of those who had won 96.4. As a group day traders lost after costs in each of the 15 years, and yet they stayed at about 20 per cent of all trading from 1995 to 2006. They lost 0.07 per cent a day before costs and 0.24 after. More than three quarters gave up within two years, but others came.",
+     "finding": "Of day traders with 50 days of it or more who had day traded in the month before and had lost so far, 95.3 per cent did so again in the next twelve months, and of those who had won 96.4; this is counted anew each month. As a group day traders lost after costs in each of the 15 years, and yet they stayed at about 20 per cent of all trading from 1995 to 2006. They lost 0.07 per cent a day before costs and 0.24 after. More than three quarters gave up within two years, but others came.",
      "where": "draft of 2017, pp. 1-2, 8 and 13",
      "read": "part",
      "meets_conditions": "partly",
@@ -827,7 +827,7 @@
     }
    ],
    "verdict": "cannot tell",
-   "verdict_text": "No study that we found meets the conditions or changes both the number of rivals and the number of rounds. In laboratory markets for goods holding back is rare with more than two rivals. Others expect that. Our result says only that three could, and they did not. With two rivals who see only a noisy result it is rare too, which counts a little against the use of our result.",
+   "verdict_text": "No study that we found meets the conditions or changes both the number of rivals and the number of rounds. In laboratory markets for goods holding back is rare with more than two rivals. Others expect that. Our result says only that few could, counted against the square root of the number of rounds; whether three are few enough with 25 rounds we have not shown. With two rivals who see only a noisy result it is rare too, which counts a little against the use of our result.",
    "studies": [
     {
      "key": "feinbergsnyder2002",
@@ -894,7 +894,7 @@
      "read": "part",
      "meets_conditions": "partly",
      "verdict": "cannot tell",
-     "why": "Both expect that numbers end it. That three did not hold back leans against the use of the first half.",
+     "why": "Both expect that numbers end it. Whether three are few enough with 25 rounds our result does not say: its limits are rough. That three never held back still leans against its use.",
      "known_before": "no",
      "open_address": "https://www.econstor.eu/bitstream/10419/78422/1/bgse12_2001.pdf",
      "in_table": true
@@ -928,7 +928,81 @@
      "in_table": false
     }
    ],
-   "verdict_short": "No study meets the conditions. In laboratory markets for goods holding back is rare with more than two rivals. Others expect that. Our result says only that three could, and they did not. With two who see only a noisy result it is rare too."
+   "verdict_short": "No study meets the conditions. In laboratory markets for goods more than two rivals rarely held back, as others expect too. We have not shown that three are few enough there. With two who see only a noisy result it is rare too."
+  },
+  {
+   "id": "6.H",
+   "name": "Correctors who end their own pay",
+   "place": "6.3.5",
+   "sentence": "If a crowd gives up a mistake only after a sharp fall of the price, correctors who come and go freely take that fall away, and with it their own later pay: the error is smaller at first and then lasts longer than without them.",
+   "conditions": "A visible error; a crowd that learns from sharp falls and not from time; correctors who are many, small, there from the start, with foresight and ample money, and who pay a running cost; no day on which the value is paid; hardly any news.",
+   "predicts": "Where correction is freer, the gap is smaller at first and takes longer to come down to a given size, and correctors leave while it is still open.",
+   "would_refute": "Freer correction and a gap that is smaller and also comes down to a given size sooner.",
+   "rivals": [
+    {
+     "name": "Fama",
+     "expects": "With free correctors no visible gap beyond costs."
+    },
+    {
+     "name": "Limits of arbitrage",
+     "expects": "Freer correction makes the gap smaller and shorter: the opposite on time."
+    },
+    {
+     "name": "Shiller",
+     "expects": "The stories of the crowd set the end, and correctors matter little."
+    },
+    {
+     "name": "Other models of traders who give up or ride along",
+     "expects": "A longer error or absent correctors, in part as here, but by another route."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "Against the use of our result in the markets studied, and not against the theorem, which says what follows for people who learn only from a sharp fall. In three laboratory studies the overpricing tended to end sooner, not later, where short sales or a futures market were allowed: firmly in one, less firmly in two. In the Dutch half of the last one the averages point the other way for one size of error, by a little. We read the times from the graphs, twice; the studies do not test them. In many of these markets the price afterwards fell below the value and stayed there, and if gaps on both sides are counted the difference is weaker everywhere and in places gone. The studies do not show how people gave up their mistake, so they do not tell which part of our story fails there. No study that we found counts for us, and none compares sharp falls with small or slow ones. The prediction was written after the others of this chapter and before its own search.",
+   "verdict_short": "Against its use in the markets studied, not against the theorem. In three laboratory studies overpricing tended to end sooner, not later, where betting against it was easier; firmly in one only. We read the times from graphs. Prices often fell below the value afterwards.",
+   "studies": [
+    {
+     "key": "ackertetal2006",
+     "cite": "Ackert and others (2006)",
+     "sample": "Laboratory, two shares with a known value, 5 markets without short sales and 4 with them",
+     "finding": "With short sales the overpricing ended sooner for both shares, whether one asks for a gap of 0.5, 1 or 2 dollars. The price was above the value in 6.0 of 12 periods instead of 9.6, and for the other share in 2.5 instead of 8.2. Afterwards it was often below the value.",
+     "where": "working paper of 2002, times read by us from Figures 3 to 7, pp. 23-27; counts of periods in Table 4, p. 32",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "The order is firm, but the markets are few and no test of the time is given. How people gave up the mistake is not shown. If prices below the value count too, the difference is weaker and in one place gone.",
+     "known_before": "yes",
+     "open_address": "https://fraser.stlouisfed.org/files/docs/historical/frbatl/wp/frbatl_wp_2002-24.pdf",
+     "in_table": true
+    },
+    {
+     "key": "haruvynoussair2006",
+     "cite": "Haruvy and Noussair (2006)",
+     "sample": "Laboratory, 2 markets without short sales and 12 with them, the value told to all",
+     "finding": "With short sales the overpricing mostly ended sooner. This is clear for a gap of 50 francs, nearly gone for 25, and rests on one market for 100. Prices often fell below the value afterwards.",
+     "where": "times read by us from Figures 1 and 2, pp. 1129-1130",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "Only two markets went without short sales, and the time is not tested. The authors saw no crash with looser short sales and think that people therefore learned less (pp. 1138 and 1140). That is a part of our story, but a guess, and it cannot count for us.",
+     "known_before": "yes",
+     "open_address": "https://web.archive.org/web/20180827093119id_/http://www.utdallas.edu:80/~eeh017200/papers/HaruvyNoussair2006.pdf",
+     "in_table": true
+    },
+    {
+     "key": "noussairetal2016",
+     "cite": "Noussair, Tucker and Xu (2016)",
+     "sample": "Laboratory, 13 markets in New Zealand and 12 in the Netherlands, with or without a futures market",
+     "finding": "In New Zealand the average price stayed more than 30 francs too high until period 14 of 15 without futures, and was never so far off with them. In the Netherlands it was the other way for 15 francs: never without futures, until period 13 with them.",
+     "where": "working paper of 2014, times read by us from Figures 2 to 4, pp. 9, 11 and 12",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "The averages in New Zealand are clear at 30 francs only. The Dutch sign is small, and nothing is seen there at 30 or 60. We take the less kind way. A futures market also shows people what others expect, so it is not only freer correction.",
+     "known_before": "no",
+     "open_address": "https://excen.gsu.edu/workingpapers/GSU_EXCEN_WP_2014-10.pdf",
+     "in_table": true
+    }
+   ]
   },
   {
    "id": "6.G",

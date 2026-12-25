@@ -83,7 +83,7 @@ $$
 The first number is the mean square of the error if nobody comes. With a bill of $\chi=0.01$, $g=2$ and $\omega=0.3$ the second is $2\cdot 0.01\cdot 2\cdot 0.3^{2}=0.06^{2}$, a typical error of 6 per cent. With $\omega=0.2$ it is 4.
 
 - *Conditions.* The bet pays out its value, the mistakes have nothing to do with the risk of the thing, and nobody has to be paid for holding a supply of it. Correctors are alike, and their number is treated as continuous. Private mistakes are as in the first result, all mean squares are finite, and $\mathbb{E}D^{2}$ is not zero.
-- *Where it fails.* If correctors are not paid the value but must sell to the next buyer, they can leave far more, or not come at all.
+- *Where it fails.* If correctors are not paid the value but must sell to the next buyer, they can leave far more, or not come at all. The result says where a market would end if anybody who saw a gain could join at the same cost. In the studies that we found the conditions were never all shown to be met, and several findings do not fit such a market, so whoever uses it for a real one has to show that it is like that.
 - *Where.* Section 7.3.3. The proof is Theorem 7.2(d) in [*A billion investors*](../going-wrong/background/a-billion-investors.pdf).
 
 ### The market of the hidden errors in symbols
@@ -157,13 +157,13 @@ If correcting becomes twice as dear and the error twice as large, we call the po
 
 ## What the evidence says
 
-When American price steps were made larger, the spread, which small orders pay, became wider, and yet prices moved less at earnings news, where we had predicted a larger error. By our own rule that counts against us. So do visible gaps that move with demand and with the money at hand, which our result on free entry denies. Three results come out mixed, and two could not be tested, among them the growth of a hidden error with the wait. No study meets all conditions of a theorem, so none is refuted.
+When American price steps were made larger, the spread, which small orders pay, became wider, and yet prices moved less at earnings news, where we had predicted a larger error. By our own rule that counts against us. So does what we found on free entry: one visible gap stayed wider for years the more demand there was for a claim, and the gaps between shares and their options hardly went together from firm to firm and were smaller where the value swings more. A gap between two kinds of government bond narrowed when hedge funds gained money, though by our result the amount of money should not count, and 29 small gaps of seven kinds moved together only weakly. One of our own AIs, asked later to judge again, would have counted these last two studies less against us, and we kept the harder verdict. Three results come out mixed, and two could not be tested, among them the growth of a hidden error with the wait. No study meets all conditions of a theorem, so none is refuted.
 
 | Result | What published studies say |
 |---|---|
 | How the error answers when correcting becomes dearer | *Speaks against.* The spread, which small orders pay, became wider for small American firms, and yet prices moved less at earnings news, against our prediction. One of two American funds came near to it. We could read three episodes where our rule asked for four. |
 | The gap is what the shared mistake moves the price, less what correctors can take | *Mixed.* American government bonds became hard to trade only once dealers' room was used up, as we expect, but from 2005 to 2013 the curve bends the other way. Of the open gaps between currencies the smallest did not grow most, though we would expect it. |
-| With free entry, cost and risk set the visible error, and not the size of the mistake | *Speaks against.* Lasting gaps move with demand and with hedge funds' money, and neither should count. Gaps between shares and options are smaller where the value swings more, the opposite of what we expect. Entry was not always free, so the theorem is not refuted. |
+| With free entry, cost and risk set the visible error, and not the size of the mistake | *Speaks against.* One gap stayed wider for years with more demand, another narrowed when hedge funds gained money; neither should count. Gaps between shares and options hardly go together and shrink where the value swings more, and 29 small gaps move together weakly. We expect the opposite. |
 | A gap that pays out a part of itself each year has a ceiling | *Cannot tell.* Funds that promised a high payout had smaller discounts afterwards, which other accounts expect too. How dividends go with discounts differs from study to study. Nobody reports the largest gaps by payout, so the ceiling itself is not tested. |
 | The hidden error depends on when the bill falls due, and more uninformed trading need not make it larger | *Mixed.* In Italy more uninformed trading left the error about as it was, as we expect, but no more informed trading came, which we do not. In France less of it went with calmer prices, against us. On the kind of bill we found no study. |
 | One who knows alone leaves much, the second takes most of it away; news in jumps leaves more | *Mixed.* Two who knew made prices clearly better than chance and one did not. But the first took away more than the second, and two more as much again. Elsewhere two left seven times as much as ten. First judged as speaking against us. Jumps: untested. |
@@ -204,7 +204,7 @@ The text is [the-size-of-the-error.pdf](the-size-of-the-error.pdf). Its source i
 
 ## What changed last
 
-Edition v53.1, 25 December 2026. Conditions that were missing were added to several statements. A fourth gap in the proofs is named: that there is an equilibrium when learning costs something we have only computed (Section 7.5). On the wider price steps, where our prediction failed, we now say that we may have named the wrong cost, and that we saw this only after the outcome (Section 7.3). The figure of one study on gaps between shares and their options is now given in per cent of the price (Section 7.4).
+Edition v53.2, 25 December 2026. Where the results on free entry fail is now said more plainly: in the studies that we found their conditions were never all shown to be met, and several findings do not fit (Section 7.3). In Section 7.4 one more finding is counted against the result on free entry: the gaps between shares and their options hardly went together from firm to firm.
 
 ## Background texts
 

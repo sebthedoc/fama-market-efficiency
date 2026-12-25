@@ -1,0 +1,12 @@
+table: n, w, mu | average error with, without | root mean square with, without
+0.02 0.00 0.02 | 10.04 5.45 | 10.04 6.76
+0.02 0.01 0.02 | 6.75 4.47 | 6.76 5.63
+0.02 0.05 0.02 | 2.94 2.68 | 2.95 3.95
+0.02 0.20 0.02 | 0.97 1.26 | 1.01 3.08
+0.10 0.10 0.02 | 5.30 5.25 | 5.31 6.02
+share of the first error that stays, n/(n+w-nw):
+  n=0.0040 a month, half have learnt after 5 years (w=0.0115): 0.259
+  n=0.0040 a month, half have learnt after 14 years (w=0.0041): 0.494
+  n=0.0021 a month, half have learnt after 5 years (w=0.0115): 0.155
+  n=0.0021 a month, half have learnt after 14 years (w=0.0041): 0.338
+one in ten learns each year: 0.35 left after ten years

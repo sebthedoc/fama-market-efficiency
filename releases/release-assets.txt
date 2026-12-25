@@ -43,6 +43,7 @@ monograph/markets/betting/betting-and-prediction-markets.pdf
 monograph/what-helps/remedies.pdf
 monograph/open/open-questions.pdf
 monograph/learning/background/do-markets-learn.pdf
+monograph/learning/background/what-teaches-a-crowd.pdf
 monograph/markets/crypto-assets/background/what-is-a-coin-worth.pdf
 monograph/markets/commodities/background/what-is-a-barrel-worth.pdf
 monograph/markets/options/background/can-an-option-be-too-dear.pdf

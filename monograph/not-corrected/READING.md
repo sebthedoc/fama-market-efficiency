@@ -219,6 +219,17 @@ Not checked: the printed article of 2005, and the paper of 2003 beyond its abstr
 ### Put in
 By the writer of the verdicts, 25 December 2026: points 1 to 4, in the reader's wording. One sentence of the short verdict on 6.E was made shorter to stay within 45 words ("No refutation: the results say what can happen"). Count: speaks against 4, mixed 1, cannot tell 48. Together 53.
 
+## A seventh result, entered later (25 December 2026, evening)
+
+"Correctors who end their own pay" (6.H, Section 6.3.5) has a prediction of its own, `PREDICTIONS_2026-12-25_self-ending.md`. It was frozen at 18:16:30 UTC, after the first six (16:53:27 UTC) and before its own search. The copy in this folder is the frozen file byte for byte. One reader, who had not searched, judged the studies. A second read the times from the graphs without knowing what they were for, and the lead of the evidence settled the verdict from both. The second also entered the outcome here. No verdict was changed on the way in.
+
+- The verdict is "speaks against", against the use of the result in the markets studied and not against the theorem. How a crowd learns, the other half of the prediction, came out as "cannot tell" and is told in the text of the verdict.
+- The times come from graphs and are no figures of the studies. The counts of periods above the value (Ackert and others, Table 4, p. 32) are printed.
+- The same studies of Ackert and others and of Haruvy and Noussair stand in Chapter 13 with other verdicts ("in line with it" and "mixed"). That is another question: whether prices come nearer to the value, and not how long the overpricing lasts.
+- To make room for three rows that speak against us, three left the table: Giannetti and Kahraman (6.B), Jung and Shiller (6.C), Dana and others (6.D). All three are "cannot tell" and stay in the section and on the page for the whole. The first two are on the welcome side. Those whose verdict the second reading had changed all stayed.
+- Section: the opening names the seventh result, and the full account stands in Section 6.3.5. In the paragraph on a few rivals, Huck and others now "leans against the use of our result, since three or more never held back". The verdict there is as before.
+- Count: speaks against 7, mixed 1, cannot tell 48. Together 56.
+
 <!-- first and new verdicts, made by evidence.py from changes.json -->
 ## First verdict, new verdict and what decided
 

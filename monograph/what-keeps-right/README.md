@@ -75,6 +75,7 @@ so a unit of capacity earns at most $\frac{V}{2}$ and costs $k$. People come unt
 
 - *Conditions.* The news may follow any law, but does not depend on the noise, and $V_0$ is finite and not zero. The price is the public's best estimate from the flow alone. Correctors know the value as it stands and not the news to come, do not mind risk, and are so many that none of them moves the price alone. Each hires one amount for good, and the others do not see how much.
 - *All strategies.* If any number of correctors, small or large, trade by any strategies, and each covers the bills, then $V\ge 2k$. This needs that each hires one amount for good, and that neither who hires nor how much is left to chance.
+- *In a real market.* The result says where a market would end if anybody who saw a gain could join at the same cost. In the studies that we found the conditions were never all shown to be met, and several findings do not fit such a market, so whoever uses it for a real one has to show that it is like that. Section 4.4 has them.
 - *Where.* Section 4.3.6. The proof is Theorem B.2 in [*How wrong can a price be?, appendices*](../../proofs/from-the-works/how-wrong-can-a-price-be-appendices.pdf).
 
 ### A ceiling on what knowledge can earn
@@ -214,7 +215,7 @@ The text is [what-keeps-prices-right.pdf](what-keeps-prices-right.pdf). Its sour
 
 ## What changed last
 
-Edition v53.1, 25 December 2026. No result and no number has changed. Conditions that the sources have and the chapter left out are now printed, among them the figures that a reader needs to work out the examples again.
+Edition v53.2, 25 December 2026. No result and no number has changed. Section 4.4 now says what has to be shown before our results on free entry are used for a real market. Two paragraphs on the bills for betting against a visible error are shorter, and point to Chapters 6 and 8, which tell the matter in full.
 
 ## Background texts
 

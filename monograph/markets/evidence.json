@@ -24,15 +24,15 @@
     }
    ],
    "verdict": "mixed",
-   "verdict_text": "It does well in some markets and fails in others, so it does not hold for every market. Interest rates built from options and from futures agree within about 0.03 per cent, and four American sports leave no gain after the charge. But government bonds pay about 0.40 per cent a year less than options do for the same payments, and in European football a public rule shows a small sure gain after the commission, though bookmakers may cancel such bets. Lasting gaps in inflation bonds, twin shares and dollar loans are judged in Chapters 7 and 8. We did not find a study that sets the gaps of many markets against the costs of each.",
+   "verdict_text": "It does well in some markets and fails in others, so it does not hold for every market. Interest rates built from options and from futures agree within about 0.03 per cent, and four American sports leave no gain after the charge. But government bonds pay about 0.40 per cent a year less than options do for the same payments, and in European football a public rule shows a small sure gain after the commission, in 19 per cent of matches at the odds with the most money and in 1.3 per cent at the least favourable odds, though bookmakers may cancel such bets. Lasting gaps in inflation bonds, twin shares and dollar loans are judged in Chapters 7 and 8. We did not find a study that sets the gaps of many markets against the costs of each. By the letter of our own rule for bets the verdict would be harder, but that would be easy on us, since the account is not ours; so we keep the milder one.",
    "verdict_short": "It holds in some markets and fails in others. Options and futures agree closely, and bets on American sports lose after the charge. Government bonds and European football bets show gaps above the measured costs, but football bookmakers may cancel such bets.",
    "studies": [
     {
      "key": "franck2013",
      "cite": "Franck, Verbeek and Nuesch (2013)",
      "sample": "11,933 football matches in five European leagues, ten bookmakers and a betting exchange, 2004-2011",
-     "finding": "In 19.2 per cent of the matches a bet at a bookmaker and the opposite one on the exchange gave a sure gain, 1.4 per cent on average after a commission of 5 per cent.",
-     "where": "Table 1, p. 309",
+     "finding": "In 19.2 per cent of the matches a bet at a bookmaker and the opposite one on the exchange gave a sure gain, 1.4 per cent on average after a commission of 5 per cent. That takes the odds with the most money among those that may have stood at the time. With the least favourable of these odds it was 1.3 per cent of the matches, with 1.2 per cent on average (Table A3).",
+     "where": "Table 1, p. 309, and Table A3, p. 323",
      "read": "part",
      "meets_conditions": "partly",
      "verdict": "mixed",
@@ -909,7 +909,7 @@
    "id": "13.D",
    "name": "An account that we added, and none of the field: the same mistakes everywhere, because people are the same",
    "sentence": "People carry the last change forward, or answer news too little and then too much, whatever they trade, so what has risen goes on rising over months and comes back over years.",
-   "place": "13.2",
+   "place": "13.8",
    "conditions": "Only the pattern in bets or in the laboratory, the same answers in more than one market, or gains on days of news against what people had said beforehand can support it. That other accounts fail does not.",
    "predicts": "The same pattern in the same order in all markets, and people who expect the last change to go on in all of them.",
    "would_refute": "No pattern in settled bets, another order in time, answers that go the other way, or habits that differ from market to market.",

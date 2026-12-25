@@ -22,7 +22,7 @@ What we bring is this ordering of the work of others. It is no new finding, and 
 
 - *Most sudden moves within the day have no public news beside them.* For at least 85 per cent of the jumps in thirty large American shares from 2003 to 2018 no public news was identified. The bar was low: a move of that size comes more than a hundred times a day in each share, and most are too small for anybody to write about. With a much higher bar, news was found for a little over a third. Of the jumps overnight 96 per cent had some news ([Aït-Sahalia and others, 2024](https://doi.org/10.3386/w32746), a working paper; the figure of a third we read from a chart).
 - *Trading itself seems to bring information.* In New York from 1963 to 1982 the variance of returns for each hour was between 13 and 100 times as large when the exchange was open as when it was closed. The authors suggest that most of the difference is private information (French and Roll, *Journal of Financial Economics*, 1986).
-- *Most of a large move without news does not come back within weeks.* After one-day moves of more than 10 per cent with no analyst report, about 8 to 16 per cent of the move reversed in 5 to 40 days ([Savor, 2012](https://doi.org/10.1016/j.jfineco.2012.06.011); the ratios are ours, from the author's tables). This does not show that the move was right, since some errors fade over years.
+- *Most of a large move without news does not come back within weeks.* After one-day moves of more than 10 per cent with no analyst report, about 8 to 16 per cent of the move reversed in 5 to 40 days ([Savor, 2012](https://doi.org/10.1016/j.jfineco.2012.06.011); the ratios are ours, from the author's tables). This is an average. Moves that are undone and moves that go on can cancel in it, so it does not show how many of the moves were right. This does not show that the move was right, since some errors fade over years.
 - *A part of the daily movement is undone again.* It was about 31 per cent of the variance of daily returns for American shares from 1960 to 2015, by a model that looks back one week (Brogaard and others, *Review of Financial Studies*, 2022; we read the accepted manuscript). By another method French and Roll found between about 4 and 12 per cent, if the required return holds still and errors are gone within six months. Neither figure holds errors that last for years.
 - *Very large moves are far too common for a bell curve.* In the S&P 500 index from 1984 to 1996 a move twice as large was about eight times rarer (Gopikrishnan and others, *Physical Review E*, 1999; we read a preprint, and the sum is ours). Whether one such rule holds for all markets is doubtful.
 - *Stormy days follow stormy days.* The size of tomorrow's move can be partly foreseen, its direction hardly. Several causes are proposed, and we found none that predicts the strength from something measured apart from the price and was then confirmed elsewhere.
@@ -89,7 +89,7 @@ The text is [fast-moves-without-news.pdf](fast-moves-without-news.pdf). Its sour
 
 ## What changed last
 
-Edition v53.1, 25 December 2026. One word was wrong in the section on the evidence: a computer that reads the stories found an event on 17 per cent of the days with the largest moves, against 13 per cent of all days, and not of the other days (Section 9.4).
+Edition v53.2, 25 December 2026. A limit of our borders is now told (Sections 9.2 and 9.4): they test how much of a move comes back on average, and not how many of the moves were errors.
 
 ## Background texts
 

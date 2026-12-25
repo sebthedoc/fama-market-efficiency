@@ -41,7 +41,8 @@ LIST = '<!-- first and new verdicts, made by evidence.py from changes.json -->'
 ALL = 13   # Chapters 2 to 14; Chapter 1 has no results
 OPPONENT = ('An AI of another make then went through the verdicts that had become kinder to us in Chapters 3 to 8 and 10 to 12. It found none undeserved, '
             'and one verdict elsewhere that was too kind, which was corrected. This is no confirmation: a further reader, who opened the pages again, put back three '
-            'of the changes that it had accepted, two in Chapter 8 and one in Chapter 12.')
+            'of the changes that it had accepted, two in Chapter 8 and one in Chapter 12. '
+            'Later one of our own judges wanted to make two more verdicts kinder, in Chapter 7 on free entry. The AI of another make found that undeserved, and they were left as they were.')
 END = '<!-- end of the list made by evidence.py -->'
 ROWS, MORE, LONG = 14, 2, []   # MORE: rows for the other side in a chapter on accounts of others that is full of rows against them; a table in the text has at most so many studies; the page for the whole has them all
 HANDED = ('evidence.json', 'PREDICTIONS.md', 'section.tex', 'table.tex', 'sources.bib')

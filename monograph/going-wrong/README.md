@@ -16,7 +16,7 @@ A price is wrong, relative to some information, by its distance from what that i
 
 One person who is wrong hardly moves a price. It goes wrong when something makes the mistakes of many people alike, or lets the view of a few count for much: a price that teaches, a story, few shares for sale, borrowed money, or somebody who pushes on purpose. It can also go wrong with no mistake that is shared, when people pay for the hope to sell on, or when somebody simply has to trade. The field speaks of *investor sentiment*, of *noise traders*, who trade on it as if it were news about value, and of a *bubble* when a price stands far above its value. Which way a price will be pushed can often be told beforehand. We have not found anybody who could say how far.
 
-What we bring is a few sums, by school algebra, in simple models of people who buy because the price has risen. Let these followers add a fixed part of each rise to the price, and let others take back a small, fixed share of the gap between price and value each month. If the followers add less than the whole of each rise, a push dies out. If they add more, the swings grow without end. In a second sum the followers multiply as the error grows, and then the size of the first push decides. That such borders exist was known before us, and we know of nobody who has shown on which side of them a real market stands.
+What we bring is four sums, by school algebra, in simple models. The first two are about people who buy because the price has risen. Let these followers add a fixed part of each rise to the price, and let others take back a small, fixed share of the gap between price and value each month. If the followers add less than the whole of each rise, a push dies out. If they add more, the swings grow without end. In a second sum the followers multiply as the error grows, and then the size of the first push decides. Two more sums say which part of many mistakes stays in a price (the part that all share, in a large crowd in which nobody holds much of the money and nobody corrects), and when the most hopeful set the price (where few shares are for sale and doubters cannot sell short). The ideas behind these two were known. That borders like those of the first two sums exist was known before us as well, and we know of nobody who has shown on which side of them a real market stands.
 
 ## What research has found
 
@@ -203,7 +203,7 @@ The text is [how-prices-go-wrong.pdf](how-prices-go-wrong.pdf). Its source is `c
 
 ## What changed last
 
-Edition v53.1, 25 December 2026. One sentence was made exact: most of the studies in line with us are told in Section 5.10, and not all.
+Edition v53.2, 25 December 2026. The first section now names all four sums of ours and not only one, and says that the ideas behind them are known. Where nobody is mistaken the text now says rational bubble.
 
 ## Background texts
 

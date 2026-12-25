@@ -8,7 +8,7 @@ Text: Written.
 
 ## The question
 
-For years the shares of a trust that holds only Bitcoin traded at a price of their own, at times up to 49 per cent below the Bitcoin behind them. In January 2024 the trust became a fund that redeems its shares. The discount was 8 per cent two weeks before the change and 0.02 per cent five weeks after (annual report of the Grayscale Bitcoin Trust, 2024). Until then a holder had no right to the Bitcoin. That can explain a part of the discount, and how large a part we do not know. The rest was a *visible* error: everybody could read what the trust held.
+For years the shares of a trust that holds only Bitcoin traded at a price of their own, between 2015 and 2023 at times as much as 142 per cent above and as much as 49 per cent below the Bitcoin behind them. In January 2024 the trust became a fund that redeems its shares. The discount was 8 per cent two weeks before the change and 0.02 per cent five weeks after (annual report of the Grayscale Bitcoin Trust, 2024). Until then a holder had no right to the Bitcoin. That can explain a part of the discount, and how large a part we do not know. The rest was a *visible* error: everybody could read what the trust held.
 
 In 2008 and 2009 thirty countries banned short selling, the sale of borrowed shares by somebody who hopes to buy them back for less. The bans made trading dearer and slowed the news on its way into prices. They did not hold prices up, except perhaps those of American financial shares (Beber and Pagano, *Journal of Finance*, 2013; we read a draft of 2011).
 
@@ -178,7 +178,7 @@ $$
 
 If they come, the mean square of the error, averaged over the time until the announcement, is $\frac{R}{3}$. If not, it is $R$. The share one third is not ours: Chapter 4 names Caldentey and Stacchetti (*Econometrica*, 2010) for it. A better report that takes $R$ from above $R_K$ to $R_K$ or below can raise the error by any amount below $\frac{2}{3}R_K$, and by no more. In the example the variance is 1 and the fee is such that buying is only just worth while. The error is one third. A report that removes one per cent of the variance keeps the person at home, and the error is 0.99.
 
-Which reports are safe? One that leaves a variance no larger than the average error without it never raises the error, whatever the number of possible buyers. With a single possible buyer, a report that leaves at most a third of the variance is safe. With two or more no share is safe.
+Which reports are safe? One that leaves a variance no larger than the average error without it never raises the error, whatever the number of possible buyers, if the price is the best public estimate. Where the price also moves for other reasons, such as a chance supply of the asset, this is not promised, and in one laboratory market it did not hold (Section 12.13). With a single possible buyer, a report that leaves at most a third of the variance is safe. With two or more no share is safe.
 
 - *Conditions.* The value is normally distributed, and the announcement comes with the same chance at every moment. Trading is continuous. Everybody sees whether the fee has been paid. The price is the best public estimate. The two rules for one and for more buyers are for trading in auctions at a fixed spacing, with orders in proportion to what buyers know.
 - *Where it fails.* If people decide unseen and by chance, the jump disappears. The lesson is not to publish less: a full report does not have this trouble.
@@ -236,7 +236,7 @@ The text is [remedies.pdf](remedies.pdf). Its source is `chapter.tex` with the p
 
 ## What changed last
 
-Edition v53.1, 25 December 2026. A passage that built on a reading of Chapter 11 was replaced, since that reading is taken back: that markets learn rules faster than ways of erring. The figures of one study on closed-end funds that were attacked are now those of its draft of December 2008 and not of an older one (Section 12.4).
+Edition v53.2, 25 December 2026. A rule of ours on safe reports holds only if the price is the best public estimate, and in one laboratory market it was not, so the rule gave no protection there (Sections 12.12 and 12.13). The largest premium of the Bitcoin trust now stands beside its largest discount.
 
 ## Background texts
 
