@@ -1,8 +1,8 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565264.svg)](https://doi.org/10.5281/zenodo.25565264)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565264.svg)](https://doi.org/10.5281/zenodo.25565264) [![arXiv](https://img.shields.io/badge/arXiv-2612.40434-b31b1b.svg)](https://arxiv.org/abs/2612.40434)
 
-> Edition `v41.2` (24 December 2026), 1317 + 90 + 219 pages: the complete book of 1317 pages (unchanged since v41.0, also in nine parts), a core text of 90 pages with its proof files, and 219 pages of new results. arXiv still shows an earlier version.
+> Edition `v41.2` (24 December 2026), 1317 + 90 + 219 pages: the complete book of 1317 pages (unchanged since v41.0, also in nine parts), a core text of 90 pages with its proof files, and 219 pages of new results. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
 
 **From Hypothesis to Quantitative Theory**
 
@@ -31,7 +31,7 @@ That residual error persists for structural reasons, not because markets are slo
 
 - **Repository:** [github.com/sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right)
 - **Zenodo DOI:** concept [`10.5281/zenodo.25565264`](https://doi.org/10.5281/zenodo.25565264) (latest archived edition); `v41.0`: [`10.5281/zenodo.25613552`](https://doi.org/10.5281/zenodo.25613552). `v41.1`: [`10.5281/zenodo.25614131`](https://doi.org/10.5281/zenodo.25614131). Zenodo assigns the version DOI of `v41.2` after the release.
-- **arXiv:** no identifier of `v41.0` or later yet; an arXiv copy shows an earlier version
+- **arXiv:** [arXiv:2612.40434](https://arxiv.org/abs/2612.40434) (q-fin.MF, 24 December 2026) holds edition `v40.1`, 769 pages. Later editions are here and on Zenodo.
 - **Companion site:** [sebthedoc.github.io/the-price-of-being-right](https://sebthedoc.github.io/the-price-of-being-right/) (tracker-free; source in [`docs/`](docs/))
 - **References:** 288 entries in the bibliography.
 - **Source and claims:** [LaTeX source](monograph/) · [`llms.txt`](llms.txt) · [`claims_v410.json`](claims_v410.json) (112 headline, 1123 statement and 33 open-problem records) · [`LEAN_PROSE_BRIDGE.md`](LEAN_PROSE_BRIDGE.md)

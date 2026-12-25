@@ -21,6 +21,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25614131"
     description: "Version DOI of edition v41.1"
+  - type: other
+    value: "arXiv:2612.40434"
+    description: "arXiv copy, edition v40.1"
 license:
   - Apache-2.0
   - CC-BY-4.0
