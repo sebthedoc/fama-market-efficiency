@@ -1,0 +1,23 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\input{common/edition}
+\renewcommand{\thesection}{2.\arabic{section}}
+\renewcommand{\thetable}{2.\arabic{table}}\renewcommand{\thefigure}{2.\arabic{figure}}
+\renewcommand{\theequation}{2.\arabic{equation}}
+\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.2em}\setlength{\cftsubsecindent}{2.2em}\setlength{\cftsubsecnumwidth}{3.4em}
+\title{The right price\\[4pt]\large Chapter 2 of \emph{The Price of Being Right}}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v51.1}
+\AtBeginEnvironment{tabular}{\renewcommand{\arraystretch}{1.25}}
+\begin{document}\maketitle
+\setcounter{tocdepth}{2}\tableofcontents
+\input{sections/1-question}
+\input{sections/2-value}
+\input{sections/3-moves}
+\input{sections/4-against}
+\input{sections/5-differs}
+\input{sections/6-twice}
+\input{sections/7-open}
+\bibliographystyle{plainnat}\bibliography{sources}
+\input{own-works}
+\end{document}

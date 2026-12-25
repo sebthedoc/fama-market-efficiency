@@ -1,0 +1,68 @@
+\section{What we add: what prices, orders and outcomes can show}\label{t:sec:show}
+
+The errors in this section are hidden ones, and where a passage says so, visible and hidden counted together. Hidden is meant as in Section~1.4: somebody holds the information, or could get it at a cost, and the public does not. What nobody could know beforehand is surprise. A price can use all that could be known and still miss what comes, and that is no error.
+
+The field asks this question under the name of price informativeness. It has measured how much of the movement of a share the economy, its industry and public news together explain \known{\citealp{roll1988}, abstract}, and it measures the information in trades: how lasting a change of price the unexpected part of a trade brings \known{\citealp{hasbrouck1991}, abstract}, and, from the trades or the gap between buying and selling prices, what part comes from those who know more \known{\citealp{easleyetal1996,glostenharris1988}, abstracts}. The measures of informativeness that we know say how much of the variation in later payments a price foretells \known{\citealp{bai2016,davilaparlatore2025}, abstracts}, which is not the error in per cent; and they rest on a model of who trades and why, or of how payments move. We ask what can be said with less. Tests of whether particular people know what is not in the price are in Section~\ref{t:sec:fast}. One result of theirs matters here: company insiders earn on their own trades, which is a hidden error found directly, if the model of the usual return is right.
+
+\subsection{When the outcome is seen}\label{t:sec:outcome}
+
+A contract pays one dollar if something happens and nothing if it does not. Its price was 0.70, the thing happened, and so the price missed by 0.30. Part of such a miss is surprise, since nobody could know. The rest is error, visible or hidden. So the average of the squared misses over many contracts holds visible error, hidden error and surprise together, and it is an \emph{upper} limit to the squared error. And if somebody can show a forecast that does better than the price, using nothing but what those who trade know, the difference is a lower limit \ours{\WV, Proposition~9.1; arithmetic of the kind of \citealp{brier1950} and \citealp{murphy1973}}. No model of value is needed, and the price need not be fair.
+
+In a large pool of prices from the betting market Polymarket the mean squared miss was 0.0771 \known{\citealp{kampakissunfiroozye2026}, preprint}. Its square root is about 28 points out of 100.
+
+It is not a safe upper limit: the pool mixes prices from several dates before the end, some of them from after the outcome was known, and these lower the figure. For prices before the outcome alone the limit would be higher, and we cannot say by how much. And what does 28 mean? A perfectly right price of 0.70 misses by 46 points in the typical case, from surprise alone, and one of 0.90 by 30. So 28 is what surprise alone would give for a pool of rather sure contracts, and it shows nothing against the prices. The authors fitted a model to beat the price, and it did not, so that model gives no lower limit. For the visible error alone there is a lower limit: a gap between prices and how often the thing happens, which anybody could compute, is a visible error.
+
+\subsection{Before the value is seen}\label{t:sec:unseen}
+
+Suppose that part of what a share is worth is known to some people who do not trade it, say insiders whom a rule forbids to, and that it never comes to light. Nobody trades on it, no price moves for it, and no trader gains or loses from it in a way that could be noticed. Whether they know it or not, every chart and every list of orders looks the same, and so does what each trader gains on average. So no public record sets an upper limit to the hidden error \ours{\WV, Theorem~11.1, told for people who know and do not trade; elementary}. This holds in a market in balance or not. It needs that the value wanders around a level it is pulled back to, that no range for it is known, that nobody can say how much it varies, and that what these people know never comes to light within the record that we have, for instance because the payments are still to come. If all the payments that matter had been seen, the case would be that of Section~\ref{t:sec:outcome}: with the right required return, the squared miss, averaged over many cases, would be an upper limit for shares too. In practice the last part of the value is a later price, which can be wrong itself. If nobody could ever find out what the insiders know here, the same prices miss the value just as far, but the miss is surprise and no error.
+
+An example shows how far apart the possibilities are. Take a price that swings by 20.7 per cent a year, as American shares did on average over sixty years \known{\citealp{poterbasummers1988}}. Suppose that departures of the value from its level die out by 2 per cent a month.
+
+If the value itself swings by 23.2 per cent, the typical error of a fair price is 15 per cent. If it swings by 29.4 per cent, the error is 30 \numbers. The prices look exactly alike. Only somebody who knows how much the value swings can tell the two cases apart, and the public does not see the value. The model of this example has no stream of payments, and a fair price in it never moves more than the value, in level or in surprises: a price there that does is not fair, or contains a pay for risk that changes. For the price of an endless stream of payments the surprises go the other way (Section~\ref{t:sec:swings}).
+
+A range that is known does give a limit. A contract that pays one dollar or nothing, and always costs 70 cents, misses by at most 46 cents in the typical case, surprise included, if the price is fair \ours{\WV, Proposition~11.2; arithmetic}.
+
+There is also a limit from below. Those who correct prices have to live. If they pay a capacity cost, the price of keeping capacity to trade ready, and still earn, the errors must have been large enough to feed them: the average squared error is at least twice what they pay and keep, counted per unit of their capacity to trade. This counts visible and hidden together, and it assumes that the capacity is the same at all times and that the cost of an order grows with its square \ours{\WV, Proposition~11.3; elementary}.
+
+The limit is weak. The trading costs of one large manager give a floor for the typical error of between 0.08 and 0.19 per cent \known{\citealp{frazziniisraelmoskowitz2012}, draft}. Older estimates of the costs were about ten times as high, which would make it 0.8 to 1.9 per cent. This is a rough conversion. The errors that people argue about are at least ten times as large even then.
+
+Section~4.3.7 asks what a test can show when each of those who correct is ahead of the price by next to nothing. The answer is this. A small gain of the professionals does not show that the price is good. It shows that what they know is mostly in the price. What is known only to people who do not trade is not in it, and no trader's gain measures that.
+
+\subsection{Prices and orders without the value}\label{t:sec:orders}
+
+Take away the day of truth. An outsider sees prices and orders and nothing else. Two things can still be read, if the price is the best public estimate of the value. News must reach the price, so a fair price has to move by a definite amount, and the less of the news has reached it, the larger is the error. To read the error from this one must also know how much the value swings and how fast its news dies out. Without them only the pay of the informed can be read. And the orders of the informed push the price in the right direction while other orders push it at random, so what price and orders have in common is the pay of the informed \ours{\WV, Theorems~10.1 and~10.2}.
+
+The test works in one direction only. A price that breaks one of these equations is not fair. A price that satisfies them may still be unfair: a price that exaggerates every move can look, to somebody who does not know the true error, like a fair price with a smaller one.
+
+The reading needs much data. In a simulation of 4,000 markets the pay read from price and orders was 0.803 and the pay computed from the truth 0.804 \numbers. On a single market the reading missed by 0.11, against a pay of 0.80, although the market was watched for forty times the life of a piece of news.
+
+The condition most likely to fail is that the orders of the uninformed have nothing to do with the news. People who know nothing special buy when good news is on the screen. With a correlation of one tenth between their orders and the news, the reading shows a tenth of the most that informed traders could ever take, even if there is no informed trader at all \ours{\WV, Proposition~10.3}.
+
+\subsection{What the life of a push tells}\label{t:sec:push}
+
+A fund sells a large block because its clients want their money, and the price falls. If the market knew the value well, the fall would be made good at once. So the time that such a push without meaning survives (the field speaks of resilience and of transitory price impact) says something about how badly the value is known. In the simplest market with fair prices it says everything: the typical error is the yearly swing of the price times the square root of the mean life of a push, in years \ours{\WV, Proposition~12.1; elementary}.
+
+A sum shows how much hangs on the life of a push. A share that swings by 35 per cent a year, with pushes that are half gone after a year (a mean life of 1.44 years), would typically be about 42 per cent off \known{\citealp{kyleobizhaeva2019}, draft; the example is theirs}. With pushes that last a day on average it would be 2 per cent. As far as we know nobody has measured the life of pushes for single shares and read the error from it in this way.
+
+The rule is not a law. It covers only an error that the public has not noticed, and it fails where those who correct treat a gap made by news differently from one made by a push. In a model with the same swing of the price and the same error, the life of a push can be long or short, according to how news enters the price (Table~\ref{t:tab:clocks}) \ours{\WVIII, Proposition~13.1}.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lcc@{}}\toprule
+how news enters the price & life of a push & error read from it, divided by the true one \\ \midrule
+at one speed & 1.00 & 1.0 \\
+in four stages, a smooth delay & 0.50 & 0.7 \\
+in fifty stages, nearly a fixed delay & 0.14 & 0.4 \\
+nine tenths fast, one tenth slowly & 3.95 & 2.0 \\ \bottomrule
+\end{tabular}
+\caption{The same error, different lives. The time that news takes on average to enter the price is 1 in every row. Computed \numbers.}\label{t:tab:clocks}
+\end{table}
+
+One thing does carry over to any market. A price that still remembers many empty pushes is at least as wrong as they are, taken together, visible and hidden errors counted together \ours{\WV, Theorem~12.2; a standard fact on splitting a variance}. A floor of the same form is used to study the quality of markets \known{\citealp{hasbrouck1993}, read by us in abstract and in later accounts only}.
+
+One case shows what such a floor looks like. Money moved by Americans between bond funds and share funds pushed the whole share market by 1.95 per cent for a month's typical shift, between 1984 and 2008, and the effect faded over some ten months \known{\citealp{benrephael2012}}. If these shifts had nothing to do with value and could not be foreseen, the market was typically at least 2.9 per cent wrong because of them alone \numbers. This is an illustration only: money flows into funds after news, and it comes in waves. A strong and lasting memory of pushes that are truly empty proves an error. A short one proves nothing.
+
+\subsection{What joined forecasts show}\label{t:sec:joined}
+
+Forecasts of many people can be joined, and what that gives is a warning and no measure. Chapter~6 (Section~6.4.1) shows a market in which each of those who know has a part of the knowledge. There the mean of their forecasts can lie close to the price while the price is far more wrong than that, so a mean forecast that is close to the price is no sign that the price is right \ours{\WII, Proposition~10.2}. That the mean of forecasts gives private knowledge too little weight is known \known{\citealp{kimlimshaw2001,satopaa2016}, both read in abstract}, and so is that an average expectation can be nearer to the value than the price is \known{\citealp{allenmorrisshin2006}, read in part}. The result needs forecasts without errors of their own, and we do not claim that this can be done in a real market.
+
+The value can be seen in few places. Elsewhere one can still ask how large an error could be and how long it might stay, by looking at the people who hold the thing and at what stops them. A list of questions for this, with examples, belongs with what can be done and will be in Chapter~12; until that is written, it stands in \Door, Sections~9.1 to~9.3. Its reasons come from Chapters~5 and~6.

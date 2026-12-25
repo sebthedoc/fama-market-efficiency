@@ -2,7 +2,7 @@
 
 What sets the size of an error?
 
-How settled is the answer? *Open.* We have found no accepted way to say beforehand how large an error will be. Ours: exact sizes in models, and a rule for real cases that ten published cases could not confirm.
+How settled is the answer? *Open.* We have found no accepted way to say beforehand how large an error will be. Ours: exact sizes in models, and a rule for real cases that seven published cases could not tell from a plainer one.
 
 Text: Written.
 

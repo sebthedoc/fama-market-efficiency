@@ -1,0 +1,23 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\renewcommand{\thesection}{3.\arabic{section}}
+\renewcommand{\thetable}{3.\arabic{table}}\renewcommand{\thefigure}{3.\arabic{figure}}
+\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.2em}\setlength{\cftsubsecindent}{2.2em}\setlength{\cftsubsecnumwidth}{3.4em}
+\input{common/edition}
+\title{Seeing a wrong price\\[4pt]\large Chapter 3 of \emph{The Price of Being Right}}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v51.1}
+\AtBeginEnvironment{tabular}{\renewcommand{\arraystretch}{1.25}}
+\usepackage{longtable}
+\begin{document}\maketitle
+\setcounter{tocdepth}{2}\tableofcontents
+\input{sections/1-question}
+\input{sections/2-known}
+\input{sections/3-outside}
+\input{sections/4-estimate}
+\input{sections/5-returns}
+\input{sections/6-show}
+\input{sections/8-open}
+\bibliographystyle{plainnat}\bibliography{sources}
+\input{own-works}
+\end{document}

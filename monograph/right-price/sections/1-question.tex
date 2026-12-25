@@ -1,0 +1,58 @@
+\section{The question}\label{v:sec:question}
+
+\subsection{From 100 to 83}\label{v:sec:fall}
+
+A share pays its owner 5 at the end of this year. After that the payment is expected to grow by 2 per cent a year, for ever. Somebody who wants to earn 7 per cent a year on their money can pay 100 for it: the price is this year's payment divided by the difference between the two rates, 5 divided by 0.05. One morning the price is 83, and no news about the firm can be found. What has happened? Three stories fit.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item People have become poorer, or more afraid. They now want 8 per cent a year before they will hold such a share, and 5 divided by 0.06 is 83. Nobody is mistaken. Whoever buys today will earn more than before, on average, and earns it for carrying a risk that others no longer want.
+\item Something has become known that we did not hear of, and by it the payment will grow by 1 per cent a year and no longer by 2. Again 5 is divided by 0.06. Nobody is mistaken here either.
+\item People now expect growth of 1 per cent, though all that is known still speaks for 2. The price should be 100, and it is wrong by 17.
+\end{enumerate}
+
+Whoever looks at the price sees 100 and then 83, in all three \ours{\emph{Pay for risk, or a mistake?}, Section~1.1; a school sum with invented numbers}. Two things would tell the stories apart, and neither is printed next to the price: the return that people ask for, and what they believe about the payments. So a price can fall by 17 with nobody mistaken, and the price itself does not tell.
+
+What does it mean, then, for a price to be right, and how can one tell the first story from the third? It has long been known that a test of whether returns are too high or too low is also a test of what people ask for risk \known{\citealp{fama1970,fama1991}}, and it has been said in general that any prices which leave no profit without risk can be told in both ways \known{\citealp{cochrane2011}, p.~1067}.
+
+We find that our own theory of wrong prices does not escape this. For every account of ours in which a movement of prices is an error that fades, we found a second one with the same prices, in which nobody is mistaken and only the pay for risk moves \ours{\emph{Pay for risk, or a mistake?}, Section~8.3; here Section~\ref{v:sec:twice}}. So on four matters, among them the level of a whole stock market, we cannot decide the dispute. The two accounts part in two places that are long known: at a price above the most that a thing can ever pay (as long as later money does not count above money today), and at two prices for one claim that the same people can freely hold. The rest, and it is most of the chapter, puts in order what others have found for and against each account.
+
+\subsection{What it means for a price to be right}\label{v:sec:right}
+
+To call the third price wrong, we had to say what the right one is. This is the definition that the whole monograph uses:
+\begin{quote}
+A price is \emph{right} relative to a stated set of information if it equals the value that this information justifies: the expected value, given that information, of what the claim will pay its holder, discounted for time and for risk. That value is the \emph{fundamental value}, given the information. The \emph{error} of a price is its distance from it.
+\end{quote}
+Section~1.2.1 writes this as a formula. At the time $t$, and relative to the information $I$, the value is
+\begin{equation}\label{v:eq:right}
+V_t(I)=\E\Big[\,\sum_{s\ge 1} m_{t,t+s}\,D_{t+s}\;\Big|\;I_t\,\Big].
+\end{equation}
+The price $P_t$ is right relative to $I$ if $P_t=V_t(I)$, and its error is $P_t-V_t(I)$. As a reminder: $D$ stands for the payments, the bar with $I_t$ behind it for the information, and $m$ for the \emph{discount factor}, that is, for what one unit of money at a later time, in that state of the world, is worth today. Only payments stand in the sum, and no price at which the claim could be sold on. We mostly say just value for $V_t(I)$.
+
+Which discount? \emph{The discount is the one that people who may hold the claim would ask for if none of them were mistaken, forced to trade or merely absent, with the wealth and the feelings about risk that they have today. It must be stated apart from the price that is judged.} Section~\ref{v:sec:which} tells why all of this is needed.
+
+The formula has three parts that can move: the discount factor, the information, and the price, which may leave the value. The three stories change one each. In the first the discount factor has changed. In the second the information has. In the third neither has, and the price has left the value: people hold an expectation that the information does not justify.
+
+So `right' is never said of a price alone. It is right relative to some information and some discount for time and risk, and whoever calls it wrong has to say which. Most disputes about prices are about one of these two.
+
+\subsection{Two answers, and where they part}\label{v:sec:sides}
+
+Do prices of shares follow the value? The two sides of the old dispute agree on more than one would think. The prices of whole stock markets swing much more than they would if people always asked for the same return and the swings were only news about dividends \known{\citealp{shiller1981}; Chapter~3 has the tests}. Most people on either side now accept this, as we read them. They part over the reason.
+
+By one answer it is the discount that moves. In bad times people ask for more, so prices are low and later returns are high. For the American market from 1947 to 2009 one well known summary puts all of the movement of prices, measured against dividends, down to changes in expected returns, and none to news about dividends \known{\citealp{cochrane2011}, pp.~1049 to 1050; point estimates}. Prices can then be right all the time. By the other answer it is the expectations that stray. People hope for too much after good years and for too little after bad ones, prices follow the hope, and later returns bring the disappointment.
+
+The figure does not decide between the two answers. It says that returns, and not dividends, follow high and low prices. It does not say whether the buyers wanted those returns or were surprised by them.
+
+What is at stake is the use of prices. If the first answer holds, a high price tells that capital is cheap, and a firm that builds because its shares stand high does what it should. If the second holds, the price misleads everybody who relies on it.
+
+\subsection{How far one can say what is right}\label{v:sec:far}
+
+The two answers cannot be told apart by prices and payments alone. The discount for risk is not written anywhere, and it is mostly read off the price itself. So the same prices can be told twice, once with buyers who are mistaken and once with buyers who are content to earn less.
+
+If that were all, no price could ever be called wrong. But the argument has an end, and one can say where.
+
+\emph{A price above the most that a thing can ever pay.} A ticket pays 10 next year if it wins, and nothing if it loses. After that it is worthless, and holding it brings nothing else. It costs 12. Somebody who keeps the 12 in a drawer is better off than its owner, whether the ticket wins or not. However people feel about risk, this price is too high. It can be paid by somebody who hopes to sell the ticket for more before the year is over, but whoever holds it at the end has lost.
+
+\emph{Two prices for one claim that the same people can freely hold.} Two notes come from the same debtor and pay the same sum on the same day, whatever happens. One costs 95 and the other 90. Anybody may buy or sell either of them, at no cost and without a limit. People may ask any return they like for the risk that the debtor fails, but it is the same risk in both notes, so it cannot explain the 5 between them. The word `freely' does the work here. If some people may hold only the one note and others only the other, each group can ask for a return of its own, and both prices may be right for those who pay them. (The numbers in both examples are invented.)
+
+Where neither of the two helps, there is a third way. Each story says more than the prices do. If a high price means that buyers are content with little, they should also expect little. What people expect can be asked, and Chapter~3 tells what they answer.
+
+So a price may be called wrong when its value, or the belief behind it, has been fixed by something other than that price, and the fees, services and barriers that could explain the gap have been looked at separately. Section~\ref{v:sec:open} takes this up. How much of the movement of prices is a changing discount for risk, nobody knows \open.

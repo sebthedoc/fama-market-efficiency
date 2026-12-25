@@ -2,6 +2,18 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v51.1, 25 December 2026
+
+Edition v51.1 has two more chapters of the monograph, 2 and 3, each written as one text. It has no new theorems.
+
+- New text: Chapter 2, *The right price* (25 pages). What it would mean for a price to be right, and why nobody can yet say how much of the movement of prices is pay for risk. For every account of ours in which a movement of prices is an error that fades, we found a second one with the same prices, in which it is the pay for risk that moves, and we say where the two part.
+- New text: Chapter 3, *Seeing a wrong price* (23 pages). How a wrong price can be seen when the value is not known. It orders the evidence by what each kind assumes, and gives limits to what returns, prices and orders can show, each with its condition.
+- New version: Chapter 7, *The size of the error* (31 pages). Its opening now says that we could not confirm our rule for size, and the caption of the table of ten cases says that the gap of the two betting markets is not settled as an error. No number has changed.
+- Chapter 1, *Introduction*, is being rewritten. Its first version does not say what a right price is, or how information gets into prices, and an introduction to this subject has to. The front page does not recommend it for now; it stays where it is until the new text comes.
+- The contents and the page of Chapter 7 now say that seven published cases could not tell our rule for size from a plainer one. They said ten, but three of the ten do not test it.
+- One sentence in *Prices that move without a reason* (Section 9) claimed too much and is corrected. It said that every account in which a movement is an error has a twin in which it is a moving reward for risk. This is argued and not proved, and only for one price with nothing outside it seen. It does not hold for a gap between two claims on the same payments that the same people can freely hold.
+- Two other older texts are changed in a few sentences. *A billion investors* (Section 2) now credits Robert Shiller (1984) and says that the step from many investors to a right price is the law of large numbers and no new mathematics. *Who wins, and what can be seen from outside* (Section 8) now gives, for day traders in Brazil, the figures that stand in the abstracts of the study.
+
 ## v51.0, 25 December 2026
 
 Edition v51.0 has new chapters of the monograph, each written as one text, and a new version of Chapter 4. It has no new theorems. New is one computation, which is not proved: Figure 7.1 in Chapter 7 shows how much of a hidden error one person alone leaves, by the part of the news that comes in jumps.

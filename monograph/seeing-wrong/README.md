@@ -4,37 +4,40 @@ How can one see or measure that a price is wrong, when the right value is not kn
 
 How settled is the answer? *Partly settled.* Where the value is known from outside, gaps have been measured, some of them large and long. For the level of a whole market there is no agreed measure. Ours: in one model, a large error that fades slowly will hardly ever be caught by any test that uses returns alone.
 
-Text: In preparation.
+Text: Written.
 
 ## Its place in the whole
 
-Chapter 2 says what an error is. This one asks how it could be seen. The answer decides how much any later chapter can claim.
+A test of whether a price is wrong is also a test of what return its holders require (Chapter 2). This chapter therefore looks for places where the value or the belief is seen apart from the price, and says for each kind of evidence what it assumes. What keeps prices right at all is the subject of Chapter 4, and why a wrong one is not corrected that of Chapter 6.
 
 ## What is known
 
-Shiller found in 1981 that share prices moved five to thirteen times too much for the dividends that followed. The first tests had flaws, and better ones still reject prices that are correct with a constant required return. The cleanest evidence comes from places where the value is known from outside: bets that are settled, and two claims to the same payments. Royal Dutch and Shell, closed-end funds, and inflation-linked against ordinary government bonds all show gaps, some of them large and long. Costs and barriers explain a part. How much of the rest is mistake is disputed.
+Prices move more than later payments explain at a constant discount rate, and in the long record low returns have followed high prices, though somebody who paid a high price had little usable evidence of it at the time; whether this is pay for risk or mistaken beliefs is disputed. Surveys show beliefs that move as a mistake would. Event studies find that news enters prices fast, professionals mostly do not beat the market, and company insiders earn on what they know. Where a bet is settled or one claim has two prices, prices have been found away from value. No test of the level of a whole share market that both sides accept was found in the works read.
 
 ## What we add
 
-That a price is hard to beat does not show that it is right. That an error which fades slowly can be large, and that the usual tests on returns will hardly ever catch it, was shown by Summers in 1986. We extend this, in one model, to every test that uses returns alone. From prices and orders together one can read what the informed earn, if prices are fair, but not how large the error is: no public record bounds it from above. Where the outcome is seen in the end, a bound exists. We also give nine questions that show whether a market has room for a large error.
+That the usual tests on returns have little chance against a slow error was shown by Summers (1986). We add, in models, a bound for every test that uses the returns of one thing alone, and that even somebody who knows the error can hardly prove it from its own returns. Correctors who may come freely need not remove such an error. Outcomes, prices, orders, pushes and forecasts set some limits to the error, each under a condition. Before the value is seen, a public record sets no upper limit to the hidden error, if some of what moves the value never comes to light within the record, no range for the value is known and nobody can say how much it varies.
 
 ## What is open
 
-- A measurement of how far the level of a whole market is from its value.
-- How alike the mistakes of investors are, weighted by their money. We describe how it could be measured; it has not been done.
-- A test of our own account on market data. None has been passed so far.
+- A test of the level of a whole market that both sides accept.
+- The size of the uninformed orders in betting markets, needed to test the limit on what correction can earn.
+- The life of pushes for single shares, read as a floor for the error.
+- How errors grow when correcting them becomes dearer.
 
-## What to read today
+## Read
 
-This chapter is not yet written as one text. Until it is, these sections of the older texts tell it, in this order. Sources and the conditions of each statement stand there.
+The chapter: [seeing-a-wrong-price.pdf](seeing-a-wrong-price.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
 
-| Part | Read |
+The chapter was put together from these older texts, where the proofs and further detail stand.
+
+| Part | From |
 |---|---|
-| The question | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 1.5 |
-| Known: tests that use prices alone | [*Prices that move without a reason*](../fast-moves/background/prices-that-move-without-a-reason.pdf), Sections 2.1, 2.4; [*Pay for risk, or a mistake?*](../right-price/background/pay-for-risk-or-a-mistake.pdf), Sections 3.2, 3.4 and 3.5 |
-| Known: where the value is seen from outside | [*Pay for risk, or a mistake?*](../right-price/background/pay-for-risk-or-a-mistake.pdf), Sections 4.1, 4.3, 4.5; [*The same thing at two prices*](background/the-same-thing-at-two-prices.pdf), Section 1, and in Sections 2, 3, 4, 5 and 6 the part "What happens" |
-| What we add: what returns cannot show | [*A billion investors*](../going-wrong/background/a-billion-investors.pdf), Sections 10.6, 11.2; [*How wrong can a price be?, appendices*](../../proofs/from-the-works/how-wrong-can-a-price-be-appendices.pdf), Appendix A.5 |
-| What we add: what prices and orders can show | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 9.5; [*Who wins, and what can be seen from outside*](../who-pays/background/who-wins.pdf), Sections 9, 11 and 12, and in Section 10 the part "When the uninformed trade in step with the news"; [*Results kept from the workshop*](../../findings/from-the-works/results-kept-from-the-workshop.pdf), Section 13; [*Hard to beat and still wrong*](../not-corrected/background/hard-to-beat-and-still-wrong.pdf), Section 10.1; [*A billion investors*](../going-wrong/background/a-billion-investors.pdf), Section 12.4 |
-| How to look at a market | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Sections 9.1 to 9.4; [*Who wins, and what can be seen from outside*](../who-pays/background/who-wins.pdf), in Section 13 the parts "Nine questions" and "If you think that you see a gap" |
+| The question | *A billion investors*, Section 10.6; *How wrong can a price be?*, Section 1.5 |
+| Known: tests on prices alone | *Prices that move without a reason* and *Pay for risk or a mistake?*, the parts on swings, forecasts and surveys |
+| Known: the value seen from outside | *The same thing at two prices*; *Pay for risk or a mistake?*, Section 4 |
+| Known: an error by an estimate | new, from the material of Chapter 6 |
+| What returns cannot show | *A billion investors*, Sections 10.6 and 11 |
+| What prices, orders and outcomes can show | *Who wins, and what can be seen from outside*, Sections 9 to 12; *Hard to beat and still wrong*, Section 10; *Results kept from the workshop*, Section 13 |
 
-Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).
+To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).
