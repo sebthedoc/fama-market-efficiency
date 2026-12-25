@@ -186,7 +186,7 @@ Three results do badly. Large gaps do not lose the same number of points a year:
 | Taking back the last change may not bring correction back | *Speaks against.* Against its use, and no refutation: in the two markets where a cause was taken away and correctors could be watched, they were back within weeks. Of a market that its payers had left we found no study. Nothing that we found supports the result. |
 | Hidden errors under lasting news have no settled size | *Cannot be observed.* We know of no record of what all traders together knew on each day. |
 
-Studies so far: speaks against 8, mixed 6, cannot tell 22, in line with it 1. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:42:28 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
+Studies so far: speaks against 8, mixed 6, cannot tell 23, in line with it 1. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:42:28 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
 
 ## What is open
 
@@ -222,7 +222,7 @@ The text is [how-long-errors-last.pdf](how-long-errors-last.pdf). Its source is 
 
 ## What changed last
 
-Edition v53.3, 25 December 2026. Two forecasts of ours on what ends lasting gaps could not be tested. Gaps between share classes often ended without any payment to the owner in control, and what is known of British funds in 2016 leans against the idea that funds end more often after years with a large gap (Section 8.4).
+Edition v53.8, 26 December 2026. We searched a second time for studies on our result about taking back the last change. One study was added. It cannot tell, and the studies still speak against the use of that result.
 
 ## Background texts
 

@@ -128,7 +128,7 @@ The text is [open-questions.pdf](open-questions.pdf). Its source is `chapter.tex
 
 ## What changed last
 
-Edition v53.6, 25 December 2026. Section 14.11 has a new table. It shows the forecasts of ours on newer ideas that fell, and those without an outcome where what was found leans against us, each with the studies. It now counts 30 forecasts, one more than before: that prices jump more at the report of a firm that reports only every half year. That one could not be tested, and what was found leans against us. None of the 30 came out for us.
+Edition v53.8, 26 December 2026. Section 14.11 counts four more studies, found when four of our results were searched a second time. None of the four can tell, and no verdict changed.
 
 ## Background texts
 

@@ -193,7 +193,7 @@ When American price steps were made larger, the spread, which small orders pay, 
 | A longer wait for the value makes the hidden error grow at least as fast as the wait | *Cannot tell.* Nobody has measured a hidden error at two waits. First judged as speaking against us, on errors that all can see. Those grew with a power of only 0.1 to 0.6. That is unwelcome, and it counts against our result on free entry. |
 | Surprise and the three parts of a hidden error | *Cannot be observed.* A sum that holds in every market of this kind. The parts cannot be told from prices, orders or gains. |
 
-Studies so far: speaks against 6, mixed 5, cannot tell 46. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:53:27 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
+Studies so far: speaks against 6, mixed 5, cannot tell 48. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:53:27 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
 
 ## What is open
 
@@ -228,7 +228,7 @@ The text is [the-size-of-the-error.pdf](the-size-of-the-error.pdf). Its source i
 
 ## What changed last
 
-Edition v53.5, 25 December 2026. New is Section 7.7, on how small a hidden error can be made and who pays for it. In Section 7.3.5 a forecast of ours is told that could not be tested: that new correctors close a gap which a lasting demand has opened. The three nearest cases lean against it, and we know of no market in which free entry has been shown to close such a gap.
+Edition v53.8, 26 December 2026. We searched a second time for studies on our result about dearer correcting and the size of the error. Two studies were added. Neither can tell, and no verdict changed: the studies still speak against the result.
 
 ## Background texts
 

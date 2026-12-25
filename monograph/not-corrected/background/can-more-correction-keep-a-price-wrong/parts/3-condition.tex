@@ -1,0 +1,48 @@
+\section{When can a wrong price stand still?}\label{z:sec:condition}
+Put
+\begin{equation}\label{z:eq:G} G(e)=\Bigl[\,b(e)+\frac{c(e)}{(1+\rho(e))\,e}\Bigr]\Bigl[1-\frac{(1+\rho(e))\,e}{v}\Bigr] . \end{equation}
+This is the number of people whom one unit of belief wins in a year if believers alone carry the error $e$ and its units. The first bracket adds talk and price. The second is the share of people who are still free.
+
+\begin{theorem}[the condition]\label{z:thm:cond} An error $e>0$ at which everything can stand still exists if and only if
+\begin{equation}\label{z:eq:T} G(e)\ge a\quad\text{for some }e\text{ with }0<e\le e_c . \end{equation}
+Followers do not change this. (Correctors without any money count as absent, so that then $e_c=\infty$.)\end{theorem}
+\begin{proof} At rest $S=0$ and $z=\eta(e)/\omega$, so $F=(1+\rho(e))e+x$. For a given $e$ the function
+\[ g(F)=\Bigl(b(e)+\frac{c(e)}F\Bigr)\Bigl(1-\frac Fv\Bigr) \]
+falls in $F$ wherever it is above zero, and rest asks for $g(F)=a$. If $x=0$, this is $G(e)=a$; and then $e\le e_c$ unless there are no correctors with money, for above $e_c$ their money would grow. If $x>0$, then $e=e_c$, since at any other error the money of correctors grows or shrinks. (With lasting money $e_c=e_0$, and they hold what is needed.) So $F>(1+\rho)e_c$ and $G(e_c)>a$.
+
+The other way: if $G(e_c)\ge a$, the $F$ with $g(F)=a$ at $e=e_c$ is at least $(1+\rho)e_c$, and correctors hold the difference. If $G(e_c)<a$ but $G\ge a$ somewhere below, or if there are no correctors, there is an $e$ in between with $G(e)=a$, since $G$ is continuous and is at most zero for $e\ge v$. There $x=0$, and correctors have no money left or do not stake.\end{proof}
+
+\emph{Small errors.} Near the right price one believer has
+\begin{equation}\label{z:eq:R} R_0=\frac1a\Bigl[b(0)+\frac{c'(0)}{1+\rho_0}\Bigr] \end{equation}
+successors: those won by talk, and those won by the price that the believer makes, once units have answered.
+
+\begin{theorem}[when bill and money do not matter]\label{z:thm:small} (i) If $R_0>1$, then (\ref{z:eq:T}) holds however small the bill is and however much money corrects, as long as $e_c>0$. (ii) If $G$ falls, $R_0>1$ is also needed. Then the bill and the money of correctors have no part in the question. This is so if $b$ is a fixed number, $c(e)/e$ does not rise and $\rho$ does not fall.\end{theorem}
+\begin{proof} $G(e)$ goes to $aR_0$ as $e$ goes to 0. For (ii), the second bracket of (\ref{z:eq:G}) falls strictly, so $G<aR_0$ at every $e>0$.\end{proof}
+
+With $b$ fixed, $R_0>1$ reads
+\[ \frac{c'(0)}{a-b(0)}>1+\rho_0 . \]
+On the left are the successors won through the price, with those won by talk counted as if people stayed longer. On the right stands one, and the answer of supply over that of demand.
+
+So it matters how newcomers are won. If each per cent of error wins the same number, or fewer as the error grows, correctors decide only how large a standing error is and not whether there is one. They can rule it out only if larger errors win more than in proportion, if makers answer larger errors less than in proportion, or if units come whatever the price does.
+
+\emph{Written out.} Let $b(e)=b_0+\beta e$ with $\beta>0$, $c(e)=\gamma e$, and let $\rho$ be a number. Put $B_0=b_0+\gamma/(1+\rho)$, and let $e^*=\frac12\bigl(v/(1+\rho)-B_0/\beta\bigr)$, where $G$ is largest.
+\begin{itemize}[leftmargin=1.4em]
+\item If $B_0>a$, (\ref{z:eq:T}) holds.
+\item If $B_0<a$ and $0<e^*\le e_c$, it holds exactly if
+\[ \frac{\beta v}a\ \ge\ (1+\rho)\Bigl(1+\sqrt{1-B_0/a}\Bigr)^2 . \]
+\item If $B_0<a$ and $e_c<e^*$, it holds exactly if $(B_0+\beta e_c)\bigl(1-(1+\rho)e_c/v\bigr)\ge a$.
+\item If $B_0<a$ and $e^*\le0$, it fails.
+\end{itemize}
+A mistake that lives only by talk that needs a high price ($B_0=0$) thus needs $\beta v/a$ of at least 4, and not of 1. This does not contradict the rule of one successor for each believer. Near the right price such a believer wins nobody, so here $R_0=0$. The two numbers count different things.
+
+\emph{Supply and correctors can do together what neither does alone.} Take $c=0$, $b_0=0.5$, $\beta=4$, $a=v=1$ and $e_0=0.19$, with lasting money. With fixed units $G(0.19)=1.02$, and the error can stand at 0.19. With $\rho=0.2$ and no correctors the largest $G$ is 1.10, and it can stand at 0.5. With both, $G$ is at most 0.97 up to $e_0$, and no error can stand.
+
+\begin{proposition}[steady without correctors]\label{z:prop:stable} Let nobody correct or follow, and let $G(e)=a$ at $e>0$. Put $f=F/v$ and
+\[ K=\bigl(Fb'(e)+c'(e)\bigr)(1-f),\qquad H=\frac{c(e)(1-f)}F+b(e)f+\frac{c(e)}v . \]
+The error returns to $e$ after a small disturbance if
+\[ K<H+\omega+\lambda\eta'(e)\quad\text{and}\quad K<H\Bigl(1+\frac{\lambda\eta'(e)}\omega\Bigr), \]
+and not if one of the two has $>$.\end{proposition}
+\begin{proof} With $e=F-\lambda(z-1)$ the linear equations at rest have the trace $K-H-\omega-\lambda\eta'$ and the determinant $H(\lambda\eta'+\omega)-K\omega$.\end{proof}
+If people are won only by the price, $b=0$, $c=\gamma e$, and $\eta$ is linear, write $n=\gamma/a$ and $n_0=1+\rho$. The error can stand if $n>n_0$, and it is steady if
+\begin{equation}\label{z:eq:steady} n>n_0^2\Bigl(1-\frac\omega a\Bigr) . \end{equation}
+Between the two borders an error could stand still, but the slightest push makes it leave. That is where the case of Section~\ref{z:sec:thought} lives, and it exists only where units outlast belief, $\omega<a$.

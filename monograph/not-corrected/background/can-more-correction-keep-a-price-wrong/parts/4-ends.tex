@@ -1,0 +1,45 @@
+\section{When must the error end?}\label{z:sec:ends}
+That no error can stand still does not say that none can last, for it might swing. This section says for which cases that is excluded.
+
+\begin{theorem}[no standing error, no lasting error]\label{z:thm:dies} Let newcomers be won by talk only, $c=0$, and let $G(e)<a$ for all $0\le e\le e_c$, where $G(0)$ stands for $b(0)$. If there are correctors, let at least one with money keep the rule, and let $L(v+\lambda)<1$, so that the error moves at a bounded speed. Then belief dies out and the error goes to zero, from every start, in each of these cases:
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+\item there are no correctors, or their money lasts;
+\item units are fixed;
+\item $b$ is concave and $\eta$ is convex on the errors that can occur, also below zero;
+\item the same as (iii), but with $\eta$ linear and with followers of eagerness $q<1$.
+\end{enumerate}\end{theorem}
+Put $B=F/v$ and $V=\lambda(z-1)$, and
+\[ u=\ln w+L\max(e,e_0). \]
+Correctors enter and leave at $e_0$, so what they win or lose by movements of the error is in $u$. By (\ref{z:eq:w}) and the rule
+\begin{equation}\label{z:eq:u} \frac{du}{dt}=Ly\,\pos{e-e_0}-\delta . \end{equation}
+\begin{proof}[Proof of (i)] Without correctors the motion is one of $(B,z)$ in a bounded region. At a rest point with $B>0$ we have $e>0$, since $e\le0$ would give $z\le1$ and so $F=e+V\le0$. So there is none, and hence no closed cycle, which would go round one. By Poincar\'e and Bendixson every motion comes to $(0,1)$, which is stable, as $b(0)<a$. If money lasts, $u$ only rises. While correctors stake, their stake is bounded, so $u$ is bounded, and $\pos{e-e_0}$ has a finite sum over time. As $e$ moves at a bounded speed, $\pos{e-e_0}$ goes to 0. In the limit the motion obeys the equations with $e=\min(F-V,e_0)$. Again these are two equations without a rest point with $B>0$. All their motions come to the stable point $(0,1)$, and so do motions whose equations tend to them.\end{proof}
+\begin{proof}[Proof of (ii)] By (i) only $\delta>0$ is left. The motion is one of $(B,u)$, with Lipschitz equations as $Lv<1$. A rest point with $B>0$ and $w>0$ has $e=e_c$ and $G(e_c)\ge a$, so there is none, and no closed cycle. Rest points with $B>0$ and $w=0$ have $G=a$, so they lie above $e_c$, and near them $u$ grows, by (\ref{z:eq:u}). So only motions with $w=0$ come to them. If the limit set of a motion with $w>0$ held such a point, it would also hold a whole motion on the line $w=0$ that comes to it (Butler and McGehee), and the place where that one began. That is a further rest point of the line, from which both $B$ and $w$ move away, and which no other motion can approach. So the limit set is $B=w=0$, and this is stable, as $b(0)<a$.\end{proof}
+\begin{proof}[Proof of (iii) and (iv)] ``Mean'' is the mean over $[0,T]$, and $O$ is a rest of the order $1/T$.
+
+\emph{Step 1: the mean error is at most $e_c+O$.} The stake is bounded, so $w$ is bounded while they stake, and $u$ is bounded from above. By (\ref{z:eq:u}) the mean of $\pos{e-e_0}$ is at most $\delta/(Ly)+O$.
+
+\emph{Step 2: one tangent.} Let $e^*$ in $[0,e_c]$ be a point where $G$ is largest, so $G^*=G(e^*)<a$. By the shapes assumed $G$ is concave where its second bracket is positive. Let $\beta=b'(e^*)\ge0$ and $\sigma=\eta'(e^*)/\omega\ge0$ (one-sided slopes at corners), $b^*=b(e^*)$ and $z^*=\eta(e^*)/\omega$. Put $E=e-e^*$, and let $Z$ solve $dZ/dt=\omega(\sigma E-Z)$ with $Z+z^*=z$ at the start. Then $b(e)\le b^*+\beta E$ and $z\ge Z+z^*$. By (\ref{z:eq:price}) and $x\ge0$, $1-B\le1-(e+V-qS)/v$. As $1-B\ge0$ and $b^*+\beta E\ge b(e)\ge0$,
+\[ b(e)(1-B)\le(b^*+\beta E)\Bigl(g^*-\frac{E+\lambda Z-qS}v\Bigr),\qquad g^*=1-\frac{e^*+\lambda(z^*-1)}v,\quad b^*g^*=G^* . \]
+
+\emph{Step 3: means.} From the equation for $Z$: mean $Z=\sigma$ mean $E+O$, and mean $EZ=$ mean $Z^2/\sigma+O$ if $\sigma>0$; $Z$ goes to 0 if $\sigma=0$. For followers put $H=S-e$. Then $dH=-S\,dt/M$ and $H$ is bounded, as $q<1$, so mean $S=O$. The change of $H^2/2$ is $(eS-S^2)\,dt/M$, so mean $ES=$ mean $eS+O=$ mean $S^2+O$. By Cauchy and Schwarz this is at most mean $E^2+O$. Hence
+\[ \text{mean of }b(e)(1-B)\ \le\ G^*+G'(e^*)\,\text{mean}\,E-\frac{\beta(1-q)}v\,\text{mean}\,E^2+O\ \le\ G^*+G'(e^*)\,\text{mean}\,E+O . \]
+If $0<e^*<e_c$, then $G'(e^*)=0$. If $e^*=e_c$, then $G'\ge0$ and mean $E\le O$ by Step 1. If $e^*=0$, then $G'\le0$; for mean $e\ge0$ the term is at most 0, and for mean $e<0$ directly mean $b(e)(1-B)\le$ mean $b(e)\le b(\text{mean }e)\le b(0)=G^*$, as $b$ is concave and does not fall. In all cases $\ln B(T)-\ln B(0)=T(\text{mean of }b(e)(1-B)-a)\le T(G^*-a)+\text{const}$. So $B$ goes to 0 exponentially.
+
+\emph{Step 4: the error.} Without followers let $F<r$ for a small $r$. If $V>r$, then $e<0$ and $z$ falls towards 1; if $V<-r$, then $e>0$, also with correctors, since nobody stakes below $e_0$, and $z$ rises towards 1. So $z$ goes to 1 and $e$ to 0. With followers multiply (\ref{z:eq:price}) by $e$ and sum over time. Here $xe\ge0$, the sum of $eV$ is bounded below for linear $\eta$, and the sum of $eS$ is at most that of $e^2$ plus a number. So $(1-q)$ times the sum of $e^2$ is finite, and $e$ goes to 0.\end{proof}
+
+\emph{The other ways of winning people.} Here is what is known when (\ref{z:eq:T}) fails and newcomers are also won by the price.
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Fixed units, no correctors or lasting money, any $b$ and $c$:} proved. The error dies out. For $dF/dt=F(g(F)-a)$, and $g(F)$ is at most $G$ at $\min(F,e_0)$. If the error starts above $e_0$, it first comes down to it, as in (i).
+\item \emph{$b$ fixed, $c(e)\le\gamma e$, units prompt or late, any correctors, $q<1$:} proved for one unbroken stretch of error, in the text \emph{What keeps an error alive when people follow the price}. With late units errors can come back.
+\item \emph{Both ways of winning, and units that answer:} not proved. There is no rest point and, without correctors, no closed cycle. In 67 random cases of all kinds in which (\ref{z:eq:T}) failed no error lasted. In all 39 in which it held one lasted from at least one of three starts. This is computed.
+\end{itemize}
+
+\subsection{And when the condition holds?}
+\begin{theorem}\label{z:thm:lasts} Let $c=0$ and $h>0$. (a) If $b(0)>a$, the error does not go to zero from any start with $F>0$. (b) If $b(0)<a$, motions that start with $F$ and $|z-1|$ small end without error. Yet a standing error draws in all motions that start near it if
+\begin{itemize}[leftmargin=1.2em]
+\item money lasts, $G(e_0)>a$, and correctors have more money than they stake: then the error is $e_0$, whatever units do; or
+\item units are fixed, correctors are absent or idle, and $G$ falls through $a$ at $e$; or
+\item units answer, correctors are absent or idle, or have draining money and $e_0<e<e_c$, and the two conditions of Proposition~\ref{z:prop:stable} hold.
+\end{itemize}\end{theorem}
+\begin{proof} (a) If $e$ went to 0, then $z$ would go to 1 and nobody would stake after some time, so $F=e+V$ would go to 0. But then $d\ln F/dt$ would go to $b(0)-a>0$. (b) Near $F=0$, $z=1$ nobody stakes, and the linear equations have the rates $b(0)-a<0$ and $-\omega-\lambda\eta'(0)<0$. For the first point: as long as $x$ lies strictly between 0 and $Lw$, $e=e_0$ and the money stands still. $B$ goes to $1-a/b(e_0)$ and $z$ to $\eta(e_0)/\omega$, and the $x$ that belongs to them is $v(G(e_0)-a)/b(e_0)>0$. So motions that start near stay near and converge. The others are Proposition~\ref{z:prop:stable}; draining money below $e_c$ shrinks by itself.\end{proof}
+So for $b(0)<a$ there can be two lasting outcomes for the same figures, no error and a standing one, and the start decides. The condition (\ref{z:eq:T}) is then necessary for a lasting error and not sufficient: if the standing error is not steady, belief may die from nearly every start. For $b_0=0.5$, $\beta=8$, $a=v=1$, $\lambda=0.5$, $\eta=\omega(1+3e)$ without correctors an error could stand at 0.23, but for $\omega$ of 0.02, 0.1 and 0.2 none of 625 starts kept one (computed).

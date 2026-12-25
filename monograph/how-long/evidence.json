@@ -714,6 +714,20 @@
      "known_before": "no",
      "open_address": "https://ex.hhs.se/dissertations/221942-FULLTEXT02.pdf",
      "in_table": false
+    },
+    {
+     "key": "buchner2016",
+     "cite": "Buchner (2016)",
+     "sample": "Berlin stock exchange, forward trade restricted in 1897 and largely freed in 1908",
+     "finding": "Deliveries at the end of the month, which stand for forward trade, rose strongly again after 1908. Deliveries as a whole had not fallen under the law.",
+     "where": "pp. 212-214 and Figure 1",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It leans against us for the forward trade. But the market as a whole never emptied, new rules came with the freeing, and no informed traders are seen apart. The figures are a chart only.",
+     "known_before": "no",
+     "open_address": "https://collections.fes.de/archiv-fuer-sozialgeschichte/download/pdf/1385396",
+     "in_table": false
     }
    ],
    "verdict_short": "Against its use, and no refutation: in the two markets where a cause was taken away and correctors could be watched, they were back within weeks. Of a market that its payers had left we found no study. Nothing that we found supports the result."

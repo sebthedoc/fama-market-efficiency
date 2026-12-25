@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5744 items, 11023 records.
+5775 items, 11055 records.
 
 | State | Items |
 |---|---:|
-| verified | 2772 |
+| verified | 2783 |
 | passed, not tied to the public text | 1816 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
-| repaired, wording only | 124 |
-| repaired, not read again | 4 |
+| repaired, wording only | 126 |
+| repaired, not read again | 7 |
 | partial | 111 |
-| changed | 122 |
+| changed | 137 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -44,6 +44,13 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `evidence/how-large/7.E` | One who knows alone leaves much, the second takes most of it away; news in jumps leaves more (Section 7.3.6), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `evidence/how-large/7.F` | A longer wait for the value makes the hidden error grow at least as fast as the wait (Section 7.3.10), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `evidence/how-large/7.G` | How the error answers when correcting becomes dearer (Section 7.3.12), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
+| `evidence/how-long/8.A` | A known last day narrows the room for a visible error (Section 8.3.1), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
+| `evidence/how-long/8.B` | More correcting money, and the size and speed of a gap (Section 8.3.5), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
+| `evidence/how-long/8.C` | Large gaps lose the same number of points a year, whatever their size (Section 8.3.7), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
+| `evidence/how-long/8.D` | A gap that can end only at a stroke hardly moves while it is open (Section 8.3.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
+| `evidence/how-long/8.E` | A published half-life shows the fading of the mistake and hardly the correctors (Section 8.3.8), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
+| `evidence/how-long/8.F` | Taking back the last change may not bring correction back (Section 8.3.10), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
+| `evidence/how-long/8.G` | Hidden errors under lasting news have no settled size (Section 8.3.9), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `evidence/learning/11.A` | Moving money cannot create an opinion (Section 11.9.1), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `evidence/learning/11.B` | New mistaken money sets the size of the error (Section 11.9.2), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `evidence/learning/11.C` | Losers who learn to stay away can make a price worse (Section 11.9.3), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
@@ -58,6 +65,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `evidence/open/14.B` | Comparison with published studies: No public record limits a hidden error from above | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `evidence/open/14.C` | Comparison with published studies: The test that is written down and has not been made | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `evidence/open/14.D` | Comparison with published studies: What was tried before, and the ideas that failed | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
+| `evidence/what-keeps-right/4.A` | What a crowd can learn from the price (Section 4.3.3), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
+| `evidence/what-keeps-right/4.B` | Free entry leaves an error of twice the capacity cost (Section 4.3.6), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
+| `evidence/what-keeps-right/4.E` | An error that everybody sees pays by its speed (Section 4.3.13), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `how-large/figure-jumps/size-2-check` | Figure 7.1, jumps of size 2: second way of setting the price, and a longer horizon | numbers | 2026-12-25 22:25 | claude-opus-5-6 | pass | 4 |
 | `page:HOW_IT_IS_CHECKED.md` | The page on how the work is checked | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 8 |
 | `page:RESULTS.md` | The page of main results | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
@@ -132,9 +142,11 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.2/chapter-11/changed-places` | Chapter 11: what teaches a crowd (11.9.5), and pointers | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-13/changed-places` | Chapter 13: eight replacements | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-14/changed-places` | Chapter 14: shorter sentences, and the results on free entry | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
+| `v53.2/chapter-4/changed-places` | Chapter 4: twelve replacements, on where the results on free entry can be used and on examples | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-5/changed-places` | Chapter 5: exact words for A14, B9, C8 and C9 of the next edition | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/chapter-6/changed-places` | Chapter 6: eleven items, and a seventh result held against studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/chapter-7/changed-places` | Chapter 7, with Chapter 14: free entry and the gaps that do not fit it | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
+| `v53.2/chapter-8/changed-places` | Chapter 8: a forecast that failed, and ten items from the reading of the book as one | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/chapter-9/changed-places` | Chapter 9: a limit of our borders | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/editor/release-note` | The note on edition v53.2 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/pages/chapters` | The pages of the fourteen chapters: the new words of v53.2 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
@@ -144,6 +156,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.3/editor/release-note` | The note on edition v53.3 | proof-read | 2026-12-25 22:34 | claude-opus-5-6 | pass | 1 |
 | `v53.3/pages/what-changed-last` | The pages of Chapters 5, 6, 8, 9 and 12: what changed last | proof-read | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `v53.4/chapter-13/what-changed-last` | The line on what changed last, on the page of Chapter 13 | proof-read | 2026-12-25 23:05 | claude-opus-5-6 | pass | 1 |
+| `v53.5/chapter-14/forecasts-on-newer-ideas` | Section 14.11 and the page of Chapter 14: the new counts | numbers | 2026-12-25 23:57 | claude-opus-5-6 | pass | 2 |
+| `v53.5/chapter-7/section-7.7` | Section 7.7: how small a hidden error can be made, and who pays | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 1 |
+| `v53.6/editor/release-note` | Description of v53.6, corrected after the release | numbers | 2026-12-26 00:11 | claude-opus-5-6 | pass | 2 |
 
 ## failed
 
@@ -2877,6 +2892,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ta:thm:line` | Theorem 5 of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass-with-changes | 1 |
 | `ta:thm:private` | Theorem 5' of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass-with-changes | 1 |
 | `v53.0/chapters-6-8-14/self-ending` | Reading of the new sentences on correctors who end their own pay | proof-read | 2026-12-25 19:59 | claude-sonnet-5-6 | pass-with-changes | 1 |
+| `y:lem:end` | The lemma on the end of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass-with-changes | 1 |
+| `y:prop:prompt` | The proposition on prompt units of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | fail | 1 |
+| `y:thm:both` | The theorem on both sides of the value of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass-with-changes | 1 |
 
 ## repaired, wording only
 
@@ -2958,6 +2976,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `new-results/rent-per-date/text` | Wording of the answers and tables | proof-read | 2026-12-24 22:46 | claude-opus-5-6 | pass-with-changes | 1 |
 | `new-results/settled/test` | The proposed test in data | proof-read | 2026-12-24 22:47 | not recorded | pass-with-changes | 1 |
 | `ng:thm:discrete` | Theorem ng:thm:discrete: exact-pricing approximate equilibria | proof-read | 2026-12-23 20:55 | not recorded | pass-with-changes | 1 |
+| `not-corrected/background/what-keeps-an-error-alive/text` | The words outside the theorems of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass-with-changes | 1 |
 | `numbers:w2-announced-table-r147` | Table of errors under announced rules (all five rows) | numbers | 2026-12-25 07:30 | not recorded | pass-with-changes | 1 |
 | `nw:prop:sep` | Separate traders | proof-read | 2026-12-24 22:26 | not recorded | pass-with-changes | 1 |
 | `ob:rem:why` | Remark ob:rem:why: comparison with Theorem~\ref{sa:thm:small} | own-derivation | 2026-12-24 16:17 | not recorded | pass-with-changes | 1 |
@@ -3006,6 +3025,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w5/letters` | Letters, marks and numbers of work 5 | proof-read | 2026-12-25 07:39 | not recorded | pass-with-changes | 1 |
 | `working:s51-breakdown#one-large-corrector` | Whether one large corrector can wake a dead market | own-derivation | 2026-12-24 23:37 | not recorded | pass-with-changes | 1 |
 | `xt:eq:general` | General equation and route-two text | own-derivation | 2026-12-24 14:18 | not recorded | pass-with-changes | 1 |
+| `y:thm:noeager` | The theorem that eagerness beyond one adds nothing of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass-with-changes | 1 |
 
 ## verified
 
@@ -3737,13 +3757,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `eq2:thm:long` | Error of a quadratic cost: long-run theorem | proof-read | 2026-12-24 22:07 | claude-opus-5-6 | pass | 1 |
 | `eq2:thm:path` | Error of a quadratic cost: repair read | proof-read | 2026-12-24 22:16 | claude-opus-5-6 | pass | 2 |
 | `eq2:thm:states` | Error of a quadratic cost: states theorem | proof-read | 2026-12-24 22:07 | claude-opus-5-6 | pass | 1 |
-| `evidence/how-long/8.A` | A known last day narrows the room for a visible error (Section 8.3.1), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
-| `evidence/how-long/8.B` | More correcting money, and the size and speed of a gap (Section 8.3.5), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
-| `evidence/how-long/8.C` | Large gaps lose the same number of points a year, whatever their size (Section 8.3.7), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
-| `evidence/how-long/8.D` | A gap that can end only at a stroke hardly moves while it is open (Section 8.3.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
-| `evidence/how-long/8.E` | A published half-life shows the fading of the mistake and hardly the correctors (Section 8.3.8), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
-| `evidence/how-long/8.F` | Taking back the last change may not bring correction back (Section 8.3.10), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
-| `evidence/how-long/8.G` | Hidden errors under lasting news have no settled size (Section 8.3.9), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `evidence/right-price/2.A` | Comparison with published studies: The same prices, told twice | source-check | 2026-12-25 20:04 | claude-opus-5-6 | pass | 1 |
 | `evidence/right-price/2.C` | Comparison with published studies: Where the second account stops | source-check | 2026-12-25 20:04 | claude-opus-5-6 | pass | 1 |
 | `evidence/seeing-wrong/3.A` | Chapter 3 held against published studies: The returns of one thing do not show a slow error (last look at the changed lines) | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
@@ -3753,9 +3766,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `evidence/what-helps/12.C` | A report that tells a little more can leave the price far worse (Section 12.12), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `evidence/what-helps/12.D` | Checks on a secret date (Section 12.11), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `evidence/what-helps/12.E` | A right to the value closes a gap; new buyers or a tax on trades need not (Section 12.2, 12.4 and 12.7), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
-| `evidence/what-keeps-right/4.A` | What a crowd can learn from the price (Section 4.3.3), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
-| `evidence/what-keeps-right/4.B` | Free entry leaves an error of twice the capacity cost (Section 4.3.6), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
-| `evidence/what-keeps-right/4.E` | An error that everybody sees pays by its speed (Section 4.3.13), held against published studies | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `evidence/who-pays/10.C` | Chapter 10 held against published studies: One who alone knows one fact: gain and trace | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `evidence/who-pays/10.D` | Chapter 10 held against published studies: The payers pay what correcting costs | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `ex:lem:ends` | Small and large newcomers (Lemma) | proof-read | 2026-12-25 08:21 | not recorded | pass | 1 |
@@ -5522,13 +5532,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.2/chapter-12/changed-places` | Opponent reading of coherence_fixes.json | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/chapter-2/changed-places` | Chapter 2: rational bubble, and the error beside 63 per cent | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-3/changed-places` | Chapter 3, edition after v53.1: reading of the replacements for A4, A14, B6 and D2 and of the page sentences | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
-| `v53.2/chapter-4/changed-places` | Chapter 4: twelve replacements, on where the results on free entry can be used and on examples | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
-| `v53.2/chapter-8/changed-places` | Chapter 8: a forecast that failed, and ten items from the reading of the book as one | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.3/chapter-12/changed-places` | Chapter 12: every trader must be under the rule on a share of all gains (Section 12.11, its page, and What helps) | proof-read | 2026-12-25 22:07 | claude-opus-5-6 | pass | 1 |
 | `v53.3/chapter-8/changed-places` | Chapter 8: two forecasts on ends, neither of them tested (Section 8.4) | source-check | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `v53.4/chapter-13/section-13.10` | Section 13.10: the examples, where the limit ends, the credits and the pointers | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 3 |
-| `v53.5/chapter-14/forecasts-on-newer-ideas` | Section 14.11 and the page of Chapter 14: the new counts | numbers | 2026-12-25 23:57 | claude-opus-5-6 | pass | 2 |
-| `v53.5/chapter-7/section-7.7` | Section 7.7: how small a hidden error can be made, and who pays | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 1 |
 | `v53.5/editor/release-note` | Release note of v53.5, corrected after the release | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass | 2 |
 | `v:thm:limit` | Theorem in Section 13.10: how far the price of a lasting thing can stay from its value | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 4 |
 | `vc:cor:sharp` | Sharp corollary | own-derivation | 2026-12-25 19:26 | claude-opus-5-6 | pass | 3 |
@@ -5783,6 +5789,31 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `xt:rem:splice` | Splicing remark | own-derivation | 2026-12-25 19:29 | claude-opus-5-6 | pass | 3 |
 | `xt:rem:strict` | Bulk rigidity strictly weaker (new remark) | proof-read | 2026-12-25 13:02 | claude-opus-5-6 | pass | 2 |
 | `xt:thm:reduce` | Bulk rigidity suffices | own-derivation | 2026-12-25 12:11 | claude-opus-5-6 | pass | 2 |
+| `y:lem:highcap` | The lemma on the high cap of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:prop:alone` | The proposition on followers alone of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:prop:boom` | The proposition on booms of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass | 1 |
+| `y:prop:burst` | The proposition on one sudden burst of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:prop:rest` | The proposition on an error that stands still of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass | 1 |
+| `y:thm:allerrors` | The theorem on all errors together of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:area` | The theorem on the sum over the years of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:border` | The theorem on the border when nobody corrects of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:contains` | The theorem on what every lasting error must contain of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:floor` | The theorem on what one lasting error needs of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass | 1 |
+| `y:thm:height` | The theorem on height and end of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:howhigh` | The theorem on how high of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:kind` | The theorem on level and differences of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass | 1 |
+| `y:thm:life` | The theorem that a high error must be expected to last of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:nosupply` | The theorem that no supply rule is enough of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:over` | The theorem on the other mistake that is over of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:push` | The theorem on any push with a bound of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:return` | The theorem that the border is exact of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:safe` | The theorem on a safe side for every memory of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:shown` | The theorem for a value that is shown bit by bit of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass | 1 |
+| `y:thm:successor` | The theorem on no lasting error below one successor of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:swing` | The theorem on what the swing must be of the background text What keeps an error alive when people follow the price | own-derivation | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:three` | The theorem on the three in one of the background text What keeps an error alive when people follow the price | own-derivation | 2026-12-26 00:03 | claude-opus-5-6 | pass | 1 |
+| `y:thm:time` | The theorem on how long prices can be high of the background text What keeps an error alive when people follow the price | own-derivation | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `y:thm:units` | The theorem with one line for units, for any number of successors of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
 
 ## withdrawn
 

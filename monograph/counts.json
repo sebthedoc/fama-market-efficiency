@@ -8,12 +8,12 @@
   "no study found": 3,
   "nothing to see": 17
  },
- "studies": 513,
- "different_studies": 425,
+ "studies": 517,
+ "different_studies": 428,
  "studies_by_verdict": {
   "speaks against": 55,
   "mixed": 83,
-  "cannot tell": 360,
+  "cannot tell": 364,
   "supports": 15
  },
  "own_results": 63,
@@ -24,11 +24,11 @@
   "no study found": 1,
   "nothing to see": 15
  },
- "own_studies": 387,
+ "own_studies": 391,
  "own_studies_by_verdict": {
   "speaks against": 46,
   "mixed": 36,
-  "cannot tell": 297,
+  "cannot tell": 301,
   "supports": 8
  },
  "others_results": 24,
@@ -48,7 +48,7 @@
  },
  "second_reading": {
   "chapters": 12,
-  "verdicts": 450,
+  "verdicts": 454,
   "changed": 46,
   "whole_results": 6,
   "by_direction": {

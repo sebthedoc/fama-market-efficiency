@@ -1,0 +1,27 @@
+\section{The model}\label{z:sec:setting}
+The right value is 1 and the price is $1+e$, so $e$ is the error.
+
+\emph{Believers.} They push the price up by $F$, with $0\le F<v$. If everybody believed, the push would be $v$. People give the mistake up at the rate $a>0$. New believers are won in two ways: by believers, at the rate $b(e)$ for each unit of $F$ (\emph{talk}, which is easier when the price is high); and by the price itself, at the rate $c(e)$, whoever holds the belief. Only those who do not yet believe can be won:
+\begin{equation}\label{z:eq:F} \frac{dF}{dt}=\bigl[F\,b(e)+c(e)\bigr]\Bigl(1-\frac Fv\Bigr)-aF . \end{equation}
+Both $b\ge0$ and $c\ge0$ are continuous and do not fall in $e$; $b$ is bounded, and $c(e)=0$ for $e\le0$.
+
+\emph{Units.} Let $z$ be the stock of units, counted as a multiple of the stock at the right price. Units go out of use, or are taken up by growing demand, at the rate $\omega>0$ in all. The making of units answers to the price:
+\[ \frac{dz}{dt}=\eta(e)-\omega z,\qquad \eta(0)=\omega,\ \eta\ge0\text{ rising in }e. \]
+Each extra unit takes $\lambda$ off the price. \emph{Fixed units} means $z=1$ for ever.
+
+\emph{Correctors} hold $x\ge0$ units against the price. A unit held against an error earns $ye$ a year and costs the bill $h>0$. So the bet stops paying at
+\[ e_0=h/y . \]
+The rule is: with money $w$ they stake all they can, $x=Lw$, while $e>e_0$; they stake nothing while $e<e_0$; and at $e=e_0$ anything between. All have the same $h$, $y$ and $L$. Their money moves by
+\begin{equation}\label{z:eq:w} \frac{dw}{dt}=x\Bigl(ye-h-\frac{de}{dt}\Bigr)-\delta w . \end{equation}
+Here $\delta\ge0$ is the \emph{drain}: what is taken out or used up each year, as a share of the money. If $\delta=0$, we speak of \emph{lasting} money. At full stake the money keeps its size at the error
+\[ e_c=\Bigl(h+\frac\delta L\Bigr)\Big/y\ \ge e_0 . \]
+Without correctors we put $e_0=e_c=\infty$.
+
+\emph{Followers} buy after the price has risen. They push by $qS$, where $S$ is the rise that they remember with a memory of $M$ years: $dS=-S\,dt/M+de$. We take $0\le q<1$ and a quiet past. Unless we say otherwise, $q=0$.
+
+\emph{The price} brings all this together:
+\begin{equation}\label{z:eq:price} e=F-\lambda(z-1)-x+qS . \end{equation}
+
+Write $\rho(e)=\lambda\bigl(\eta(e)/\omega-1\bigr)/e$ for $e>0$. If an error $e$ stays, units in the long run take $\rho(e)\,e$ off the price. So believers must carry $(1+\rho(e))e$: the error and the units that it calls out. For small errors $\rho$ is the answer of supply over the answer of demand to the price, in per cent for per cent; call this value $\rho_0=\lambda\eta'(0)/\omega$.
+
+There is no chance in the model and there is no news. All numbers in the examples are invented.

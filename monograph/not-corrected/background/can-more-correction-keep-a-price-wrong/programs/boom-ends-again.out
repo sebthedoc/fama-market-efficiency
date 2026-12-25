@@ -1,0 +1,4 @@
+largest gap in the identity for D 6.2e-09
+n<=n0: edge has rest points and n in range 61200 , attracting one among them 0 ; attracting ones out of range 140197
+runs in range {'ends': 30}
+n<n0 but out of range: n 1.35 w .5 k .2 -> ends 2

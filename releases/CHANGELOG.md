@@ -2,6 +2,32 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.8, 26 December 2026
+
+Edition v53.8 brings one new background text, *Can more correction keep a price wrong?* (16 pages, with its programs). It joins results for Chapters 6, 7, 9 and 10. It also has a second search of published studies for four of our results.
+
+What speaks against the new text, or is not shown:
+
+- No figure in it has been measured, and no forecast from it has been made or tested.
+- By our own count, made after all outcomes were known, it explains none of 43 published findings against our results better than accounts already in print. Several speak against it.
+- The pattern is known from the spraying of forests against insects and from epidemics. The text says what else was known, and which works we read only in part or could not open.
+- That the error would have ended without correctors is proved only for the simplest case, where people are won only by the price and new units answer at once in a straight line. For others it is computed.
+- The proofs were written by AI systems and read by other sessions of AI. No human referee has seen them. The ledger has no records of this text yet.
+
+What it says, in a model:
+
+- A high price calls out new units of the thing. Where these outlast the belief, and each believer does not win too many others, they end the mistake in one boom and bust.
+- Correctors who sell only while the bet pays hold the price a little too high. Few new units come, and the small error stands for as long as their money lasts.
+- One condition says when a wrong price can stand still at all, and several borders from other chapters are cases of it.
+
+Four results of ours were searched a second time in published studies, with 39 searches. No support was found for any of them. Four studies were added. None of them can tell, and no verdict changed:
+
+- Better correction can end in none (Chapter 6), dearer correcting and the error (Chapter 7), taking back the last change (Chapter 8): the studies still speak against these results or their use.
+- What knowledge that goes stale is worth (Chapter 4): still no study that measures it. That result stays untested.
+- One reader, an AI that had not searched, read the new studies. There was no second reader, because nothing became kinder to us.
+
+Also in this edition: 32 records in the ledger of readings, 30 of them for *What keeps an error alive when people follow the price*, new in v53.7.
+
 ## v53.7, 25 December 2026, 22:12:22 UTC
 
 Edition v53.7 brings one new background text, *What keeps an error alive when people follow the price* (33 pages, with its programs). It joins results for Chapters 6, 8, 9 and 10. The texts of the chapters do not change.

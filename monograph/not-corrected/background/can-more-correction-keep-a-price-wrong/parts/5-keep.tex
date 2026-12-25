@@ -1,0 +1,59 @@
+\section{Correctors who keep a mistake alive}\label{z:sec:keep}
+\begin{theorem}[a small error held for good]\label{z:thm:keep} Let correctors have lasting and ample money. Let $G(e_0)>a$, and write $\rho=\rho(e_0)$. If at the start $F\ge(1+\rho)e_0$ and $\lambda(z-1)\le\rho e_0$, the error is $e_0$ at every later date.\end{theorem}
+\begin{proof} As long as $e=e_0$, $z$ goes to $\eta(e_0)/\omega$ from below, so $\lambda(z-1)\le\rho e_0$. At $F=(1+\rho)e_0$ the push has $dF/dt=F(G(e_0)-a)>0$, so $F$ stays at or above $(1+\rho)e_0$. Then $F-\lambda(z-1)\ge e_0$. Without correctors the price would stand at $e_0$ or above, so they hold it there.\end{proof}
+The start may be any date. In the examples below belief begins smaller than the theorem asks: $F=1$, and $(1+\rho)e_0$ is 2 or 4 for a stop at 0.5 or 1. There the run comes into the reach of the theorem by itself (computed).
+The error does not move, so correctors lose nothing on the way. Their money is ample if $L$ times it covers the largest value of $F-\lambda(z-1)-e_0$ on the way.
+
+\subsection{Would the error have ended without them?}
+Often it would. Take $b=0$, $c=\gamma e$, $n=\gamma/a$, and let units answer at once and in a straight line, $dV/dt=\varkappa e-\omega V$ with $V=\lambda(z-1)$. The numbers are $a=0.5$, $\varkappa=0.3$, $\omega=0.1$, $v=20$, $F=1$ and $V=0$ at the start. So $n_0=1+\varkappa/\omega=4$. By (\ref{z:eq:steady}) the standing error is steady without correctors only above $n=12.8$. Up to that border, $n\le n_0^2(1-\omega/a)$, every error ends without correctors, except the standing one itself and those that begin on one single path (Theorem~\ref{z:thm:boom} below). For other shapes we compute it case by case.
+\begin{center}\begin{tabular}{@{}rL{3.4cm}rL{5.2cm}@{}}\toprule
+$n$ & without correctors & top of the boom & ample correctors who stop at 0.1, 0.5 or 1\\ \midrule
+3 & ends & 3.2 & ends in all three cases\\
+5 & ends & 8.5 & stays at 0.1, 0.5, 1\\
+6 & ends & 10.1 & stays at 0.1, 0.5, 1\\
+10 & ends & 13.5 & stays at 0.1, 0.5, 1\\
+14 & stays at 3.6 & 15.1 & stays at 0.1, 0.5, 1\\ \bottomrule
+\end{tabular}\end{center}
+In the first row (\ref{z:eq:T}) fails. In the last the error is steady by itself, and correctors do only good. Between them they turn a boom that ends into an error that stays.
+
+\begin{theorem}[the first boom ends it]\label{z:thm:boom} Let $c=\gamma e$ and $b=0$, let nobody correct or follow, let the number of people be limited, as in (\ref{z:eq:F}), and let units be made at once and in a straight line, $dV/dt=\varkappa e-\omega V$ with $\varkappa>0$, $V(0)\ge0$ and $\omega<a$. Put $n=\gamma/a$ and $n_0=1+\varkappa/\omega$. If
+\[ n\le n_0^2\Bigl(1-\frac\omega a\Bigr), \]
+every error that begins above zero ends in finite time and does not come back, with two exceptions, which need $n>n_0$: the standing error itself, and starts on one single path, on which the error fades to zero without reaching it.\end{theorem}
+\begin{proof} \emph{1. Other variables.} Measure $F$, $V$ and $e$ in units of $v$, so that $v=1$. While $e=F-V>0$, put $s=V/e$, $g=\gamma(1-F)$ and $\nu=a-\omega>0$. Then
+\[ s'=(1+s)(\varkappa+\nu s)-gs,\qquad g'=(\gamma-g)\Bigl(a-\frac g{1+s}\Bigr),\qquad s\ge0,\ 0<g<\gamma . \]
+At $s=0$ we have $s'=\varkappa>0$. The error ends when $s$ goes to infinity. For large $s$, $s'$ is of the size $\nu s^2$, so this takes a finite time once $s$ is large enough. The standing error is $s^*=\varkappa/\omega$, $g=an_0$.
+
+\emph{2. A weight.} Let $W=s^{\alpha}(1+s)^{-1-\alpha}(\gamma-g)^{\alpha-1}$ with a number $\alpha$. Then
+\[ \frac1W\Bigl[\frac{\partial(Ws')}{\partial s}+\frac{\partial(Wg')}{\partial g}\Bigr]=D(s):=\nu(1+s)-\frac\gamma{1+s}+\alpha\Bigl(\frac\varkappa s-\omega\Bigr). \]
+
+\emph{3. $D\ge0$ for a good $\alpha$.} We have $sD(s)=\psi(s)-\alpha\omega(s-s^*)$ with $\psi(s)=\nu s(1+s)-\gamma s/(1+s)$, which is strictly convex. Here $\psi(s^*)=s^*(\nu n_0^2-\gamma)/n_0$ is at least 0 exactly if $n\le n_0^2(1-\omega/a)$. Take $\alpha=\psi'(s^*)/\omega$. Then $\psi$ lies above its tangent, so $sD(s)\ge\psi(s^*)\ge0$, with $D=0$ at most at $s=s^*$. And $\alpha>0$, since $\psi'(s^*)=\nu(1+2s^*)-\gamma/n_0^2\ge2\nu s^*$.
+
+\emph{4. No closed path and no loop.} Over the inside of a closed path the integral of $WD$ would be above zero, and by Green's theorem it is zero. On the edge $g=\gamma$, where $F=0$, there can be two rest points $s_1<s_2$. For $n>n_0$ paths leave the first; the second is a saddle, reached from inside by one path. A loop through the edge is excluded in the same way, as $Wg'$ is of the size $(\gamma-g)^\alpha$ there and vanishes.
+
+\emph{5. What is left.} By Poincar\'e and Bendixson a path on which $s$ stays bounded comes to a rest point. The standing error repels: the determinant there is above zero and the trace at least zero, and if it is zero, $D>0$ beside $s=s^*$ excludes an approach. So for $n>n_0$ the path comes to $s_2$, and it is the single path. For $n\le n_0$ there is no standing error, and no point of the edge draws paths in: there $s'$ would fall in $s$ at a rate $p<0$ and $\gamma-g$ would shrink at a rate $m\ge0$, so $D=p-\alpha m<0$, against step 3. On all other paths $s$ is unbounded, and the error ends.
+
+\emph{6. It does not come back.} At the end $F=V>0$. After it $F$ falls at the rate $a$, and $V$ at a rate of at most $\omega<a$ as long as the makers build no less than usual. If they build less, $V'=\varkappa e-\omega V$ still gives $e'=-\nu F<0$ at $e=0$. So $F<V$ from then on.\end{proof}
+The method, a weight that excludes closed paths, is Dulac's. Together with Theorem~\ref{z:thm:keep} this proves both halves of the case for $n_0<n\le n_0^2(1-\omega/a)$: without correctors the error ends, apart from the two exceptions, and with ample ones it stands, if it starts where that theorem asks.
+
+\emph{The amount of money decides which.} Let $n=6$, let correctors stop at 0.5 and stake at most their own money, $L=1$, with $y=0.1$. With 0.01, 0.1 or 1 at the start the boom runs up to 10 and ends. With 3 or more the error stays at 0.5. The border is the largest stake needed on the way, about 1.45, which comes after four years; at rest 0.61 is enough. So here a little money does no harm, and much money does.
+
+\emph{Also where believers are won only by talk.} In the example at the end of the last section, where no start kept an error, ample correctors who stop at 0.15 kept it there in all nine runs. Correctors who stop at 0.10, where $G$ is below $a$, did not (computed).
+
+\subsection{When the money drains away}
+\begin{proposition}\label{z:prop:drain} Let the money of the correctors shrink at the rate $\delta>0$, and let the rest be as in Theorem~\ref{z:thm:keep}. The error stands at $e_0$ for as long as $Lw(0)e^{-\delta t}$ covers the stake needed at that date.\end{proposition}
+\begin{proof} At $e=e_0$ a bet just pays its bill, so by (\ref{z:eq:w}) $dw/dt=-\delta w$. The rest is the proof of Theorem~\ref{z:thm:keep}.\end{proof}
+So if the money first covers the largest need on the way, the error stands for about
+\[ \frac1\delta\ln\frac{Lw(0)}{x^*}\ \text{years}, \]
+where $x^*$ is the stake needed near rest, 0.61 in the example. For drains of 1, 2 and 5 per cent a year and money of 30 or 100 with $L=0.1$ and $y=0.2$ the sum gives 32 to 280 years, and the computed error stood for 30 to 281. What came then was the boom after all: the error left 0.5, rose to between 8 and 8.6, and ended seven or eight years later (computed, with two programs). So these correctors do not take the boom away. They put it off, by the logarithm of their reserve over its drain, and all that time the error stands.
+
+\subsection{Where it does not hold}\label{z:sec:nothold}
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Units that go as fast as belief, or faster.} Let $\omega\ge a$, let $b$ and $c$ be concave and $\eta$ convex, and let $G$ fall at the standing error. Then that error is steady without correctors too, so near it they only make it smaller. (\emph{Proof.} With $F=(1+\rho)e$, $eb'\le b$ and $ec'\le c$ we get $K\le(1+\rho)(b+c/F)(1-f)=(1+\rho)a$. As $\eta$ is convex, $\lambda\eta'\ge\rho\,\omega$, so $\omega+\lambda\eta'\ge(1+\rho)a$. And $H>0$. So the first condition of Proposition~\ref{z:prop:stable} holds, and the second is that $G$ falls.)
+\item \emph{Too few successors.} If $R_0<1$ and $G$ nowhere rises, no error can stand, whatever correctors do (Theorem~\ref{z:thm:small}). They hold no error still.
+\item \emph{People who do not ask whether it pays.} Whoever holds the price at the value until belief has gone ends every mistake that is won only by the price, or by talk with $b(0)<a$. If some belief is left when they stop, and $R_0>1$, the mistake grows again.
+\item \emph{Correctors who come late.} In the example they still keep the error if they come up to two years after the start, close to the top of the boom. From two and a half years on too many units have been made, and it ends (computed).
+\item \emph{Makers who grow with their stock.} If $dz/dt=z(m(e)-\omega)$ with a rising $m$ and $m(0)=\omega$, the units grow without end at every held error above zero, and drown it.
+\item \emph{Chance.} With small shocks to the push the held error stood in 40 of 40 runs over 100 years. With larger ones it ended in all (computed).
+\item \emph{Foresight.} The correctors follow a rule. People who foresee that the reserve will run out may act earlier. Where a government defends a price out of a stock, buyers who foresee the end take all that is left at one stroke \citep{salanthenderson1978,krugman1979}. For our case this is open.
+\end{itemize}
+Units that come late do not break Theorem~\ref{z:thm:keep}, since at a steady error the orders do not change. Nor do followers with $q<1$, who ask for a stake larger by at most $qe_0$, nor a price that may fall below the value. This is proved for a quiet past.

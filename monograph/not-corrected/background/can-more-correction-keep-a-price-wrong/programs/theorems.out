@@ -1,0 +1,27 @@
+1. fixed units, lasting money: b0=.5 beta=4 a=1 v=1, y=.3 L=.8, roots e1=.1798 e2=.6952. Error at the end for (B0,W)=
+             [(0.15, 0.01), (0.21, 0.01), (0.21, 10), (0.6, 0.0001), (0.6, 0.01), (0.6, 10), (0.6, 0)]
+  k/y=0.10 [0.     0.     0.     0.     0.     0.     0.6952]
+  k/y=0.17 [0.     0.     0.     0.     0.     0.     0.6952]
+  k/y=0.19 [0.     0.19   0.19   0.19   0.19   0.19   0.6952]
+  k/y=0.30 [0.     0.3    0.3    0.3    0.3    0.3    0.6952]
+  k/y=0.80 [0.     0.6952 0.6952 0.6952 0.6952 0.6952 0.6952]
+3. making in proportion to the stock (b0=1.05 beta=3 lam=.5 mu*sig=.05), no correctors: units outrun demand at every e>0
+  errors at the end: from [-0.2053 -0.2053] to [0.5192 0.5195], mean [0.00142 0.00288]
+2. money that drains, fixed units, b0=1.05, L=.9: border R<(1-Lx)(b-a)+Lx*y against the motion near the level
+  cases 156  steady and predicted steady 69  swings and predicted swings 87  disagree 0
+  swinging: largest |mean of e - level| 0.006
+  the cases that disagree: R - right side []  swing []
+  beta 2.54 level 0.182 y 1.42 | R 0.567 right side 0.639 | e from 0.1818 to 0.1818, mean 0.1818
+  beta 3.85 level 0.135 y 1.44 | R 0.890 right side 0.748 | e from 0.0943 to 0.2404, mean 0.1349
+  beta 1.43 level 0.244 y 0.99 | R 0.292 right side 0.421 | e from 0.2437 to 0.2437, mean 0.2437
+  beta 3.85 level 0.193 y 0.45 | R 0.949 right side 0.718 | e from 0.1354 to 0.3754, mean 0.1939
+  beta 1.94 level 0.263 y 1.08 | R 0.445 right side 0.603 | e from 0.2625 to 0.2625, mean 0.2625
+  beta 3.48 level 0.192 y 0.52 | R 0.848 right side 0.679 | e from 0.1347 to 0.3474, mean 0.1915
+  beta 2.23 level 0.108 y 0.84 | R 0.388 right side 0.347 | e from 0.0754 to 0.1747, mean 0.1074
+  beta 2.65 level 0.241 y 0.63 | R 0.640 right side 0.681 | e from 0.2413 to 0.2413, mean 0.2413
+  beta 1.08 level 0.098 y 0.56 | R 0.126 right side 0.169 | e from 0.0978 to 0.0978, mean 0.0978
+  beta 3.26 level 0.050 y 1.46 | R 0.473 right side 0.356 | e from 0.0352 to 0.1302, mean 0.0503
+4. Theorem 1 on 374 random sets of figures (supply answer, wear, money lasting or draining), 5 random starts and the steady motion
+  b0>a           sets 85 | an error lasts from a random start 85, only from the steady motion 0, from none 0
+  b0<a, max F>a  sets 85 | an error lasts from a random start 83, only from the steady motion 2, from none 0
+  max F<a        sets 204 | an error lasts from a random start 0, only from the steady motion 0, from none 204

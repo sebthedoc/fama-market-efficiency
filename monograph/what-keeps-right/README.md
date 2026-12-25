@@ -185,7 +185,7 @@ Nearly all the studies that we found cannot tell whether our results hold. Nothi
 | What free entry does not see | *Cannot be observed.* The result says itself that the earnings of the best informed do not show the error that is left. |
 | Four laws of paid correction | *Cannot be observed.* Three of the four laws are held against studies above. The law of effort needs a quantity that nobody records. |
 | Two ways of being paid | *Cannot be observed.* This is bookkeeping, which holds for every trader. |
-| When nothing is paid out | *No study found.* One search only, and no study that measures it. The result is not tested. |
+| When nothing is paid out | *No study found.* Two rounds of searches, and no study that measures it. The result is not tested. |
 
 Studies so far: speaks against 1, mixed 3, cannot tell 33, in line with it 1. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:42:28 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
 
@@ -215,7 +215,7 @@ The text is [what-keeps-prices-right.pdf](what-keeps-prices-right.pdf). Its sour
 
 ## What changed last
 
-Edition v53.2, 25 December 2026. No result and no number has changed. Section 4.4 now says what has to be shown before our results on free entry are used for a real market. Two paragraphs on the bills for betting against a visible error are shorter, and point to Chapters 6 and 8, which tell the matter in full.
+Edition v53.8, 26 December 2026. We searched a second time for studies on the worth of knowledge that goes stale (Section 4.3.12) and again found none that measures it. That result of ours stays untested.
 
 ## Background texts
 

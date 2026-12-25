@@ -8,7 +8,7 @@ This page describes how a result of the project gets from a question to a publis
 - Most proofs are in ordinary mathematical prose. They are read by AI sessions that did not write them. The reader is often the same model as the writer, or one of the same family, so the two may share blind spots.
 - A part of the theory is checked by the proof assistant Lean: <!--n:lean_lines-->75,918<!--/n--> lines in <!--n:lean_files-->136<!--/n--> files. They cover algebra and models with finitely many states. They do not cover the theorems in continuous time.
 - Some steps rest on computation. The programs are public. Some of them give bounds with controlled rounding, and many are ordinary floating-point calculations. Only a few have been checked by a second, independent program.
-- A public ledger has <!--n:ledger_records-->11,023<!--/n--> records on <!--n:ledger_items-->5,744<!--/n--> items. Of the records, <!--n:ck_fail-->381<!--/n--> say that something failed, and <!--n:ck_pass_with_changes-->2,398<!--/n--> say that it passed with changes. In <!--n:ck_nomodel-->3,894<!--/n--> of them nobody wrote down which AI model did the check.
+- A public ledger has <!--n:ledger_records-->11,055<!--/n--> records on <!--n:ledger_items-->5,775<!--/n--> items. Of the records, <!--n:ck_fail-->382<!--/n--> say that something failed, and <!--n:ck_pass_with_changes-->2,403<!--/n--> say that it passed with changes. In <!--n:ck_nomodel-->3,894<!--/n--> of them nobody wrote down which AI model did the check.
 - Checks miss things. Editions have been published with false statements in them, which later readings found. One such case is told below from beginning to end.
 - None of the results that we add has passed a test on market data.
 
@@ -91,10 +91,10 @@ A reading ends with one of four verdicts.
 
 | Verdict | Meaning | Records |
 |---|---|---:|
-| `pass` | Nothing that must be changed was found. | <!--n:ck_pass-->8,062<!--/n--> |
-| `pass-with-changes` | The result holds, but the statement, the proof or the wording needs a repair. | <!--n:ck_pass_with_changes-->2,398<!--/n--> |
+| `pass` | Nothing that must be changed was found. | <!--n:ck_pass-->8,088<!--/n--> |
+| `pass-with-changes` | The result holds, but the statement, the proof or the wording needs a repair. | <!--n:ck_pass_with_changes-->2,403<!--/n--> |
 | `partial` | Only a part was checked, or could be decided. | <!--n:ck_partial-->182<!--/n--> |
-| `fail` | The item is false, not proved or not usable as it stands. | <!--n:ck_fail-->381<!--/n--> |
+| `fail` | The item is false, not proved or not usable as it stands. | <!--n:ck_fail-->382<!--/n--> |
 
 The line between the second and the fourth is a judgement of the reader. A verdict is on the text that was read. After a repair only the changed part and the steps that use it are read again, by a session that did not make the change. Repairs of wording alone are not always read again, and the ledger marks them so.
 
@@ -201,7 +201,7 @@ The [ledger](verification/ledger/README.md) is a file to which records are added
 
 Each result is to be verified once and not again and again, so that the effort goes where nothing has been checked. An item comes back in three cases: its text or its program changes, a result on which it rests turns out false, or an error is found in it. Where a record has a fingerprint of the statement with its proof, or of the program, the ledger compares it with the text of today and notices a change.
 
-Many records have no fingerprint: <!--n:ck_unmarked-->4,327<!--/n--> of the <!--n:ledger_records-->11,023<!--/n-->, nearly all of them entered from older reports. So for <!--n:ck_state_nowhere-->1,816<!--/n--> items that passed the ledger cannot tell whether the public text still says what was read, and for most of them not even where it stands: <!--n:ck_unmarked_verified-->1,701<!--/n--> have no fingerprint in the records that decide their state, and for another <!--n:ck_private_verified-->115<!--/n--> the only fingerprints are those of working files that are not public, or of a wording that was corrected afterwards. Until 25 December 2026 we counted them as verified. Now they have a state of their own, and <!--n:ledger_verified-->2,772<!--/n--> items count as verified. Of all the gaps in the ledger we regard this as the most serious.
+Many records have no fingerprint: <!--n:ck_unmarked-->4,327<!--/n--> of the <!--n:ledger_records-->11,055<!--/n-->, nearly all of them entered from older reports. So for <!--n:ck_state_nowhere-->1,816<!--/n--> items that passed the ledger cannot tell whether the public text still says what was read, and for most of them not even where it stands: <!--n:ck_unmarked_verified-->1,701<!--/n--> have no fingerprint in the records that decide their state, and for another <!--n:ck_private_verified-->115<!--/n--> the only fingerprints are those of working files that are not public, or of a wording that was corrected afterwards. Until 25 December 2026 we counted them as verified. Now they have a state of their own, and <!--n:ledger_verified-->2,783<!--/n--> items count as verified. Of all the gaps in the ledger we regard this as the most serious.
 
 The rule has a price. One reading can be wrong, and a passed item is not read again as a matter of routine. What works against this is that results are read once more when they are used, restated in a chapter or compared with a source. Many errors were found in that way.
 
@@ -209,11 +209,11 @@ The rule has a price. One reading can be wrong, and a passed item is not read ag
 
 | Kind | What was done | Records | Of these failed |
 |---|---|---:|---:|
-| `proof-read` | A proof or a text was read by a session that did not write it. | <!--n:ck_proof_read-->6,611<!--/n--> | <!--n:ck_bad_proof_read-->285<!--/n--> |
-| `own-derivation` | The reader derived the result again. | <!--n:ck_own_derivation-->1,118<!--/n--> | <!--n:ck_bad_own_derivation-->46<!--/n--> |
+| `proof-read` | A proof or a text was read by a session that did not write it. | <!--n:ck_proof_read-->6,638<!--/n--> | <!--n:ck_bad_proof_read-->286<!--/n--> |
+| `own-derivation` | The reader derived the result again. | <!--n:ck_own_derivation-->1,121<!--/n--> | <!--n:ck_bad_own_derivation-->46<!--/n--> |
 | `source-check` | A sentence was compared with its source, inside or outside the project. | <!--n:ck_source_check-->2,197<!--/n--> | <!--n:ck_bad_source_check-->21<!--/n--> |
 | `program-run` | A program was run, or its saved run was entered. | <!--n:ck_program_run-->437<!--/n--> | <!--n:ck_bad_program_run-->8<!--/n--> |
-| `numbers` | Printed numbers were computed again or compared. | <!--n:ck_numbers-->349<!--/n--> | <!--n:ck_bad_numbers-->18<!--/n--> |
+| `numbers` | Printed numbers were computed again or compared. | <!--n:ck_numbers-->351<!--/n--> | <!--n:ck_bad_numbers-->18<!--/n--> |
 | `lean` | A Lean file was built, or its statement was compared with the text. | <!--n:ck_lean-->306<!--/n--> | <!--n:ck_bad_lean-->3<!--/n--> |
 | `build` | A whole package was built. | <!--n:ck_build-->5<!--/n--> | <!--n:ck_bad_build-->0<!--/n--> |
 
@@ -223,13 +223,13 @@ Not every record is a new check. At least <!--n:ck_follow-->2,802<!--/n--> are f
 
 | State | Meaning | Items |
 |---|---|---:|
-| `verified` | The last record of each kind is a pass, or its fault was corrected and read again, and the public text or program that was marked with a fingerprint has not changed. One marked record is enough: another reading of the same item may have no fingerprint. | <!--n:ledger_verified-->2,772<!--/n--> |
+| `verified` | The last record of each kind is a pass, or its fault was corrected and read again, and the public text or program that was marked with a fingerprint has not changed. One marked record is enough: another reading of the same item may have no fingerprint. | <!--n:ledger_verified-->2,783<!--/n--> |
 | `passed, not tied to the public text` | The same verdicts, but no fingerprint that fits a public text or program. The ledger cannot tell whether what was checked has changed since. | <!--n:ck_state_nowhere-->1,816<!--/n--> |
 | `not found in the published text` | A finding about a working text; the published texts were searched and have nothing that corresponds to it. | <!--n:ck_state_not_found_in_the_published_text-->717<!--/n--> |
 | `partial` | Only a part was checked. | <!--n:ck_state_partial-->111<!--/n--> |
-| `repaired, wording only` | The words were changed as asked. | <!--n:ck_state_repaired_wording_only-->124<!--/n--> |
-| `repaired, not read again` | The change is in the text, and nobody has read it. | <!--n:ck_state_repaired_not_read_again-->4<!--/n--> |
-| `changed` | The item passed, and its text or program is no longer the same. | <!--n:ck_state_changed-->122<!--/n--> |
+| `repaired, wording only` | The words were changed as asked. | <!--n:ck_state_repaired_wording_only-->126<!--/n--> |
+| `repaired, not read again` | The change is in the text, and nobody has read it. | <!--n:ck_state_repaired_not_read_again-->7<!--/n--> |
+| `changed` | The item passed, and its text or program is no longer the same. | <!--n:ck_state_changed-->137<!--/n--> |
 | `repair` | A change was asked for and has not been followed up. | <!--n:ck_state_repair-->13<!--/n--> |
 | `open` | The fault is still there, or nobody has found out. | <!--n:ck_state_open-->34<!--/n--> |
 | `failed` | A bad verdict that has not been followed up. | <!--n:ck_state_failed-->3<!--/n--> |
@@ -239,7 +239,7 @@ What still waits for a reading or a repair is thus in the lines from `partial` t
 
 ### What became of the failures
 
-At some time <!--n:ck_failed_items-->364<!--/n--> items had the verdict `fail`. Of these <!--n:ck_failed_verified-->157<!--/n--> count as verified today. For at least <!--n:ck_failed_follow-->67<!--/n--> of these the only later records are follow-ups, which say that the correction was printed and are no new reading. Another <!--n:ck_failed_nowhere-->11<!--/n--> passed later, but the ledger cannot tell whether the public text still says what was read. For <!--n:ck_failed_gone-->180<!--/n--> the published texts have no counterpart. A further <!--n:ck_failed_withdrawn-->10<!--/n--> were withdrawn, and <!--n:ck_failed_rest-->6<!--/n--> are in another state. A failure in the ledger is thus not always an error that was in print. Many concern working texts that were never published, and some records name files that are not public. A reader can see that such a check took place and what it said, but cannot repeat it.
+At some time <!--n:ck_failed_items-->365<!--/n--> items had the verdict `fail`. Of these <!--n:ck_failed_verified-->157<!--/n--> count as verified today. For at least <!--n:ck_failed_follow-->67<!--/n--> of these the only later records are follow-ups, which say that the correction was printed and are no new reading. Another <!--n:ck_failed_nowhere-->11<!--/n--> passed later, but the ledger cannot tell whether the public text still says what was read. For <!--n:ck_failed_gone-->180<!--/n--> the published texts have no counterpart. A further <!--n:ck_failed_withdrawn-->10<!--/n--> were withdrawn, and <!--n:ck_failed_rest-->7<!--/n--> are in another state. A failure in the ledger is thus not always an error that was in print. Many concern working texts that were never published, and some records name files that are not public. A reader can see that such a check took place and what it said, but cannot repeat it.
 
 ## Sources and earlier work
 
@@ -290,7 +290,7 @@ The book also has descriptive studies of two prediction markets and of sharehold
 
 We measure nothing here ourselves. We hold the results of ours that matter most in Chapters 2 to 14, and the accounts of others that we order there, against what other people have published. Before the search we wrote down for each what one would see if it holds and what one would see if it does not, or that nothing could be seen. Where something could be seen we also wrote down, with one exception among our own results, what rival accounts expect. Then we searched, also for the contrary. A study is said to be in line with a result only if a rival account would have led one to expect something else.
 
-So far this covers <!--n:ev_chapters-->13<!--/n--> chapters and <!--n:ev_different_studies-->425<!--/n--> different studies, on our results and on the accounts of others together. Most were read only in part, and some only in the abstract. We have <!--n:ev_own_results-->63<!--/n--> results of our own in it. The verdict on each, from all the studies together:
+So far this covers <!--n:ev_chapters-->13<!--/n--> chapters and <!--n:ev_different_studies-->428<!--/n--> different studies, on our results and on the accounts of others together. Most were read only in part, and some only in the abstract. We have <!--n:ev_own_results-->63<!--/n--> results of our own in it. The verdict on each, from all the studies together:
 
 | Verdict | Our results |
 |---|---:|
@@ -303,7 +303,7 @@ So far this covers <!--n:ev_chapters-->13<!--/n--> chapters and <!--n:ev_differe
 
 So for none of our results are the studies, taken together, on its side. No proof is refuted by this, since a proof says only what follows from its assumptions. But several expectations about real markets did badly, and each chapter says which. The whole list, the unwelcome first, is on the page [Held against published studies](monograph/EVIDENCE.md).
 
-All verdicts were given by AI, and no human referee has checked them. A second AI, another session of the same model, which had not searched, went through them and opened the studies behind those that matter most. Not every study was opened twice. The verdicts here are those on our <!--n:ev_own_results-->63<!--/n--> results and those on each single study held against them, <!--n:ev_read-->450<!--/n--> in all. This second reading and the looks that followed it changed <!--n:ev_changed-->46<!--/n--> of these: <!--n:ev_changed_whole-->6<!--/n--> on whole results and <!--n:ev_changed_studies-->40<!--/n--> on single studies. <!--n:ev_kinder-->40<!--/n--> of the <!--n:ev_changed-->46<!--/n--> became kinder to us, among them <!--n:ev_kinder_whole-->6<!--/n--> of those on whole results. Most often the reason was that the study did not meet a condition written down beforehand. A reader should know that the corrections went mostly one way. The page with the list counts the kinds of reason, and says how these changes were checked again. Three further changes, all kinder to us, were taken back when the pages were opened again; they are not in this count.
+All verdicts were given by AI, and no human referee has checked them. A second AI, another session of the same model, which had not searched, went through them and opened the studies behind those that matter most. Not every study was opened twice. The verdicts here are those on our <!--n:ev_own_results-->63<!--/n--> results and those on each single study held against them, <!--n:ev_read-->454<!--/n--> in all. This second reading and the looks that followed it changed <!--n:ev_changed-->46<!--/n--> of these: <!--n:ev_changed_whole-->6<!--/n--> on whole results and <!--n:ev_changed_studies-->40<!--/n--> on single studies. <!--n:ev_kinder-->40<!--/n--> of the <!--n:ev_changed-->46<!--/n--> became kinder to us, among them <!--n:ev_kinder_whole-->6<!--/n--> of those on whole results. Most often the reason was that the study did not meet a condition written down beforehand. A reader should know that the corrections went mostly one way. The page with the list counts the kinds of reason, and says how these changes were checked again. Three further changes, all kinder to us, were taken back when the pages were opened again; they are not in this count.
 
 The predictions do not prove their own age. Their fingerprints were made public only after the main searches had been made and first verdicts had been written for all <!--n:ev_chapters-->13<!--/n--> chapters, so an outsider must take our word that they were written first. Nor are they blind. They were written by an AI that knew the field from its training and had read the chapters, which name many studies. A finding that was known when the result was made is no test of it, and the page with the list says how many these are. For new predictions we have set the rule that the fingerprint is public before the search begins.
 

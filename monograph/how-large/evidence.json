@@ -126,6 +126,34 @@
      "known_before": "no",
      "open_address": "https://ideas.repec.org/a/eee/jfinec/v136y2020i3p879-899.html",
      "in_table": false
+    },
+    {
+     "key": "bloomfield2009",
+     "cite": "Bloomfield, O'Hara and Saar (2009)",
+     "sample": "Laboratory, 96 persons in 8 groups",
+     "finding": "With a fee on every trade prices were on average 13.76 from the value, and 14.65 without it.",
+     "where": "working paper of January 2005, Table 4, p. 49, and Section 4.3",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It leans against us: dearer trading, and no larger error. But the authors call the difference not significant, and from a fee of nought no power can be formed. The fee also fell on those who trade without knowledge.",
+     "known_before": "yes",
+     "open_address": "https://web.archive.org/web/2020id_/https://archive.nyu.edu/bitstream/2451/26416/2/FIN-05-015.pdf",
+     "in_table": false
+    },
+    {
+     "key": "chouleechen2005",
+     "cite": "Chou, Lee and Chen (2005)",
+     "sample": "American shares on the day of a split, before and after the price step was cut twice",
+     "finding": "The mean return of the day, less the market, fell from 0.79 to 0.32 and then 0.15 per cent.",
+     "where": "Table 3, pp. 210-212",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "A mean with its sign and no size of an error, and no group whose step stayed. The authors tie it to trades at buying and selling prices. If the first cut made trading dearer for institutions, as two abstracts say, it leans against us.",
+     "known_before": "no",
+     "open_address": "https://scholars.lib.ntu.edu.tw/bitstreams/c9e51ea8-9894-4182-bdaa-b5d061daa5ab/download",
+     "in_table": false
     }
    ],
    "verdict_short": "The spread, which small orders pay, became wider for small American firms, and yet prices moved less at earnings news, against our prediction. One of two American funds came near to it. We could read three episodes where our rule asked for four."

@@ -1,6 +1,32 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.7`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.8`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v53.8
+
+Edition v53.8 brings one new background text, *Can more correction keep a price wrong?* (16 pages, with its programs). It joins results for Chapters 6, 7, 9 and 10. It also has a second search of published studies for four of our results.
+
+What speaks against the new text, or is not shown:
+
+- No figure in it has been measured, and no forecast from it has been made or tested.
+- By our own count, made after all outcomes were known, it explains none of 43 published findings against our results better than accounts already in print. Several speak against it.
+- The pattern is known from the spraying of forests against insects and from epidemics. The text says what else was known, and which works we read only in part or could not open.
+- That the error would have ended without correctors is proved only for the simplest case, where people are won only by the price and new units answer at once in a straight line. For others it is computed.
+- The proofs were written by AI systems and read by other sessions of AI. No human referee has seen them. The ledger has no records of this text yet.
+
+What it says, in a model:
+
+- A high price calls out new units of the thing. Where these outlast the belief, and each believer does not win too many others, they end the mistake in one boom and bust.
+- Correctors who sell only while the bet pays hold the price a little too high. Few new units come, and the small error stands for as long as their money lasts.
+- One condition says when a wrong price can stand still at all, and several borders from other chapters are cases of it.
+
+Four results of ours were searched a second time in published studies, with 39 searches. No support was found for any of them. Four studies were added. None of them can tell, and no verdict changed:
+
+- Better correction can end in none (Chapter 6), dearer correcting and the error (Chapter 7), taking back the last change (Chapter 8): the studies still speak against these results or their use.
+- What knowledge that goes stale is worth (Chapter 4): still no study that measures it. That result stays untested.
+- One reader, an AI that had not searched, read the new studies. There was no second reader, because nothing became kinder to us.
+
+Also in this edition: 32 records in the ledger of readings, 30 of them for *What keeps an error alive when people follow the price*, new in v53.7.
 
 ## Corrected and new in v53.7
 
@@ -473,6 +499,7 @@ Edition v50.1 corrects what we said about our own formula for the size of an err
 - `monograph/not-corrected/background/when-correction-stops.pdf`: "When correction stops", 85 pages, companion work.
 - `monograph/not-corrected/background/when-correctors-end-their-own-pay.pdf`: "When correctors end their own pay", 12 pages.
 - `monograph/not-corrected/background/what-keeps-an-error-alive.pdf`: "What keeps an error alive when people follow the price", 33 pages.
+- `monograph/not-corrected/background/can-more-correction-keep-a-price-wrong.pdf`: "Can more correction keep a price wrong?", 16 pages.
 - `monograph/what-helps/background/what-helps.pdf`: "What helps", 37 pages, companion work.
 - `monograph/who-pays/background/who-wins.pdf`: "Who wins, and what can be seen from outside", 48 pages, companion work.
 - `monograph/how-large/background/when-the-terms-change.pdf`: "When the terms change", 75 pages, companion work.

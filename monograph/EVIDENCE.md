@@ -10,15 +10,15 @@ A count of verdicts is no measure of truth. It depends on which studies we found
 |---|---|---|---|---|
 | Speaks against | 12 | 46 | 5 | 9 |
 | Mixed | 18 | 36 | 12 | 47 |
-| Cannot tell | 17 | 297 | 3 | 63 |
+| Cannot tell | 17 | 301 | 3 | 63 |
 | In line with it | 0 | 8 | 0 | 7 |
 | No study found | 1 |  | 2 |  |
 | Cannot be observed | 15 |  | 2 |  |
-| All | 63 | 387 | 24 | 126 |
+| All | 63 | 391 | 24 | 126 |
 
-A study that bears on two results is counted twice. Known to us when the result was made, and so no test of it: 89 of these 513. For 96 more our notes do not tell whether we knew them; they may be no test either.
+A study that bears on two results is counted twice. Known to us when the result was made, and so no test of it: 90 of these 517. For 96 more our notes do not tell whether we knew them; they may be no test either.
 
-On our own results the second reading and the looks that followed it changed 46 of 450 verdicts: 40 to one that is kinder to us, 6 to one that is less kind (on whole results: 6 kinder). The reasons: a condition written down beforehand was not met (35); the study says something else than we had written (8); the test cannot tell what we had read out of it (3). On accounts of others the second reading and the looks that followed it changed 29 of 150 verdicts: 16 to one that is kinder to the account, 13 to one that is less kind (on whole results: 1 kinder, 1 less kind). The reasons: a condition written down beforehand was not met (24); the test cannot tell what we had read out of it (5). An AI of another make then went through the verdicts that had become kinder to us in Chapters 3 to 8 and 10 to 12. It found none undeserved, and one verdict elsewhere that was too kind, which was corrected. This is no confirmation: a further reader, who opened the pages again, put back three of the changes that it had accepted, two in Chapter 8 and one in Chapter 12. Later one of our own judges wanted to make two more verdicts kinder, in Chapter 7 on free entry. The AI of another make found that undeserved, and they were left as they were.
+On our own results the second reading and the looks that followed it changed 46 of 454 verdicts: 40 to one that is kinder to us, 6 to one that is less kind (on whole results: 6 kinder). The reasons: a condition written down beforehand was not met (35); the study says something else than we had written (8); the test cannot tell what we had read out of it (3). On accounts of others the second reading and the looks that followed it changed 29 of 150 verdicts: 16 to one that is kinder to the account, 13 to one that is less kind (on whole results: 1 kinder, 1 less kind). The reasons: a condition written down beforehand was not met (24); the test cannot tell what we had read out of it (5). An AI of another make then went through the verdicts that had become kinder to us in Chapters 3 to 8 and 10 to 12. It found none undeserved, and one verdict elsewhere that was too kind, which was corrected. This is no confirmation: a further reader, who opened the pages again, put back three of the changes that it had accepted, two in Chapter 8 and one in Chapter 12. Later one of our own judges wanted to make two more verdicts kinder, in Chapter 7 on free entry. The AI of another make found that undeserved, and they were left as they were.
 
 ## Contents
 
@@ -382,7 +382,7 @@ Knowledge that goes stale earns at most one life of income where nothing is ever
 
 One would see: Little paid research where the value fades and nothing settles. If it does not hold: Much paid research on such things by people who live from holding them.
 
-*No study found.* We made one search only and found no study that measures how much is spent on finding things out where value fades and nothing is settled. The result is not tested.
+*No study found.* In two rounds of searches we found no study that measures how much is spent on finding things out, or earned by it, where value fades and nothing is settled. In London from 1741 to 1913 large art dealers paid about a fifth more than others for like works and stayed longer in business, but what they earned from knowing more is not measured. The result is not tested.
 
 Predictions written down on 25 December 2026, 16:42:28 UTC, searched until 25 December 2026.
 
@@ -589,6 +589,7 @@ Adverse selection since Akerlof: The uninformed leave and the market can close: 
 - [Barth, Kasznik and McNichols (2001)](https://ideas.repec.org/a/bla/joares/v39y2001i1p1-34.html): More analysts followed firms that spend more on research and advertising, whose value is harder to see. *Cannot tell.* It leans against our third part. But these firms report results every year, so their value is shown in the end, and analysts are paid by clients. (Abstract only.)
 - [Mola, Rau and Khorana (2013)](https://www.efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2009-Milan/papers/EFMA2009_0550_fullpaper.pdf): Afterwards trading fell and became dearer. *Cannot tell.* After a last corrector has gone we expect the payers to come back, and trading fell. But analysts do not trade, and the firms were already doing badly. (Read in part.)
 - [Seru, Shumway and Stoffman (2010)](https://ideas.repec.org/a/oup/rfinst/v23y2010i2p705-739.html): Some stopped trading after they saw that they were poor at it. *Cannot tell.* For the condition that payers may leave, and not for the border. (Abstract only.)
+- [Keser and Markstädter (2014)](https://recn2013.uni-goettingen.de/de/document/download/41e2349199e75a14f32311cb210d842e-en.pdf/Keser%20&%20Markst%C3%A4dter%20%282014%29%20-%20Informational%20Asymmetries%20in%20Laboratory%20Asset%20Markets.pdf): Trade as a whole was not clearly different where informed traders were present, and prices were nearer to the value. *Cannot tell.* It leans against us, since nobody had to trade. But the count holds the trades of the informed too, so it does not show what the others did, and nobody could leave the market. (Read in part.)
 
 ### A few rivals who hold back
 
@@ -653,6 +654,8 @@ Fama: No error beyond the cost of a trade, so a power of 1 for a charge. Usual v
 - [Poshakwale and others (2018)](https://doi.org/10.1007/s11156-018-0777-7): The gap fell to 0.30 and to 0.42 of what it had been. *Cannot tell.* The right direction, but the change of the cost is not given. Both expect it. (Read in part.)
 - [Albuquerque, Song and Yao (2020)](https://www.runi.ac.il/media/sseknk1u/the-price-effects-of-liquidity-shocks-a.pdf): For shares with small spreads the short-lived pricing error rose by 0.020 to 0.028, standard errors 0.005 to 0.006. *Cannot tell.* It points the other way from Lee and Watts. But it measures reversals within seconds, which we had ruled out beforehand, since our errors leave none. (Read in part.)
 - [Chung, Lee and Rösch (2020)](https://ideas.repec.org/a/eee/jfinec/v136y2020i3p879-899.html): The abstract speaks of an improvement in pricing efficiency under the larger step. *Cannot tell.* It points against us, as Lee and Watts do, but the abstract has no figure. (Abstract only.)
+- [Bloomfield, O'Hara and Saar (2009)](https://web.archive.org/web/2020id_/https://archive.nyu.edu/bitstream/2451/26416/2/FIN-05-015.pdf): With a fee on every trade prices were on average 13.76 from the value, and 14.65 without it. *Cannot tell.* It leans against us: dearer trading, and no larger error. But the authors call the difference not significant, and from a fee of nought no power can be formed. The fee also fell on those who trade without knowledge. (Read in part.)
+- [Chou, Lee and Chen (2005)](https://scholars.lib.ntu.edu.tw/bitstreams/c9e51ea8-9894-4182-bdaa-b5d061daa5ab/download): The mean return of the day, less the market, fell from 0.79 to 0.32 and then 0.15 per cent. *Cannot tell.* A mean with its sign and no size of an error, and no group whose step stayed. The authors tie it to trades at buying and selling prices. If the first cut made trading dearer for institutions, as two abstracts say, it leans against us. (Read in part.)
 
 ### The gap is what the shared mistake moves the price, less what correctors can take
 
@@ -886,6 +889,7 @@ Fama: Back when the cause is gone. Slow-moving capital: Back with a delay. Chang
 - [Bank of England (1991)](https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1991/global-equity-turnover-market-comparisons.pdf): The Netherlands ended its tax on share trading in July 1990. Trading of Dutch shares in London was 49.8 per cent of that at home in the quarter before and 63.0, 54.2 and 52.9 in the three after. Germany ended its tax in 1991 and got little trade back at first. Fixed commissions ended at the same time. In Sweden a new electronic exchange had brought some trade back while the tax still stood. *Cannot tell.* Trade did not come back when the tax had gone, and the authors say that strong reasons are needed for it to move back. That traders come where others trade is expected without correctors: both expect it. Trade had moved and not died, and three quarters are short. (Read in part.)
 - [Chester (1991)](https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1991/the-international-bond-market.pdf): The American tax that had driven the trade abroad ended in 1974. The market abroad nevertheless strengthened its place, mostly because it was well set up by then and because many home markets had strict rules. No figures for the years around 1974. *Cannot tell.* It stayed after its cause had gone, but that traders come where others trade is expected without correctors: both expect it. Other causes were still there: American rules on disclosure, and an American tax on interest until the 1980s. (Read in part.)
 - [Niemeyer (1994)](https://ex.hhs.se/dissertations/221942-FULLTEXT02.pdf): London had 41 per cent of the trading and the Swedish market 52. *Cannot tell.* Much of the trade was still in London. But we found no figure that is counted in the same way for the years before or after, so nobody can say from this whether it was coming back. (Read in part.)
+- [Buchner (2016)](https://collections.fes.de/archiv-fuer-sozialgeschichte/download/pdf/1385396): Deliveries at the end of the month, which stand for forward trade, rose strongly again after 1908. Deliveries as a whole had not fallen under the law. *Cannot tell.* It leans against us for the forward trade. But the market as a whole never emptied, new rules came with the freeing, and no informed traders are seen apart. The figures are a chart only. (Read in part.)
 
 ### Hidden errors under lasting news have no settled size
 

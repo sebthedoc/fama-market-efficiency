@@ -241,7 +241,7 @@ No theorem of this chapter is refuted by what we found, but nothing that we foun
 | Correctors who end their own pay | *Speaks against.* Against its use in the markets studied, not against the theorem. In three laboratory studies overpricing tended to end sooner, not later, where betting against it was easier; firmly in one only. We read the times from graphs. Prices often fell below the value afterwards. |
 | Shares of an error | *Cannot be observed.* This is bookkeeping and true by definition. It cannot fail. |
 
-Studies so far: speaks against 7, mixed 1, cannot tell 48. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:53:27 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
+Studies so far: speaks against 7, mixed 1, cannot tell 49. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:53:27 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
 
 ## What is open
 
@@ -271,7 +271,7 @@ The text is [why-correction-fails.pdf](why-correction-fails.pdf). Its source is 
 
 ## What changed last
 
-Edition v53.5, 25 December 2026. What day traders in Taiwan did is told more exactly (Sections 6.4.2, 6.6 and 6.7). Those who had lost gave up hardly more often than those who had won, which counts against using our result on correction that drives away its payers. Larger losses did make people quit sooner. What the day traders lost before costs went up and down from year to year, and the study does not ask whether their trading followed it.
+Edition v53.8, 26 December 2026. New is a background text, *Can more correction keep a price wrong?* In a model, correctors who sell only while the bet pays can keep a small error alive for as long as their money lasts, where the error would have ended in one boom and bust without them. Nothing in it has been measured. We searched a second time for studies on our result that better correction can end in none. One study was added. It cannot tell, and the studies still speak against the use of that result.
 
 ## Background texts
 
@@ -285,6 +285,7 @@ The proofs and further detail stand in these texts.
 | To gain by it: cost and bills | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 4.3; [*Whose money corrects a price?*](../what-keeps-right/background/whose-money-corrects-a-price.pdf), Section 5; [*The same thing at two prices*](../seeing-wrong/background/the-same-thing-at-two-prices.pdf), in Sections 5 and 6 the part "Who explains it, and how"; [*How long can a mistake last that everybody sees?*](../how-long/background/how-long-can-a-mistake-last.pdf), Section 4 |
 | To hold out: ruin, clients, benchmarks, crowds | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 4.4; [*Absurd prices*](../going-wrong/background/absurd-prices.pdf), Sections 4.2 and 4.3; [*What helps*](../what-helps/background/what-helps.pdf), Section 4; [*Whose money corrects a price?*](../what-keeps-right/background/whose-money-corrects-a-price.pdf), Sections 3 and 4, 7; [*What trading does to a price*](../going-wrong/background/what-trading-does-to-a-price.pdf), Section 5.5; [*The same thing at two prices*](../seeing-wrong/background/the-same-thing-at-two-prices.pdf), in Section 2 the part "Who explains it, and how" |
 | To hold out against a crowd that follows the price, and what keeps its mistake alive | [*What keeps an error alive when people follow the price*](background/what-keeps-an-error-alive.pdf) (new in v53.7; joins Chapters 6, 8, 9 and 10) |
+| When correctors who stop where the bet stops paying keep a mistake alive, and one condition for believers, units and correctors | [*Can more correction keep a price wrong?*](background/can-more-correction-keep-a-price-wrong.pdf) (new in v53.8; joins Chapters 6, 7, 9 and 10) |
 | To compare: errors that all prices share | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 4.5; [*A billion investors*](../going-wrong/background/a-billion-investors.pdf), Sections 7.1, 11.3 |
 | Too few correctors, or slow ones: hidden errors | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 4.6; [*When correction stops*](background/when-correction-stops.pdf), Sections 9 and 10 |
 | When correction stops altogether: hidden errors | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 5.3; [*When correction stops*](background/when-correction-stops.pdf), Sections 1, 3 to 5, 8; [*How wrong can a price be?, appendices*](../../proofs/from-the-works/how-wrong-can-a-price-be-appendices.pdf), Appendices F.1 and F.2; [*Results kept from the workshop*](../../findings/from-the-works/results-kept-from-the-workshop.pdf), Sections 6.2, 16.3 |

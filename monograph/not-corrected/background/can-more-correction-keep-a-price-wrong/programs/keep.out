@@ -1,0 +1,29 @@
+A. won by the price, n = 6 (a .5, k .3, w .1, v 20), bet pays above 0.5, L = 1
+  money  0.00: off e0 at None, peak 10.09, end error 0.000 at 7
+  money  0.01: off e0 at None, peak 10.09, end error 0.000 at 7
+  money  0.10: off e0 at None, peak 10.08, end error 0.000 at 7
+  money  1.00: off e0 at 0.8540000000000006, peak 10.02, end error 0.000 at 7
+  money  1.40: off e0 at 2.5519999999999405, peak 9.88, end error 0.000 at 9
+  money  1.50: off e0 at None, peak 0.50, end error 0.500 at 400
+  money  3.00: off e0 at None, peak 0.50, end error 0.500 at 400
+B. the joined theorem's own model (c = 0): b = .5 + 8e, a = v = 1, lam = .5, n = mu(1+3e), start F = .8, L = .5, y = .3
+  mu 0.02 stop 0.15 money  0.00: peak 0.85, end error 0.000 at 39
+  mu 0.02 stop 0.15 money  0.01: peak 0.84, end error 0.000 at 33
+  mu 0.02 stop 0.15 money  0.10: peak 0.79, end error 0.150 at 400
+  mu 0.02 stop 0.15 money  3.00: peak 0.15, end error 0.150 at 400
+  mu 0.02 stop 0.10 money  3.00: peak 0.10, end error 0.000 at 108
+  mu 0.10 stop 0.15 money  0.00: peak 0.82, end error 0.000 at 11
+  mu 0.10 stop 0.15 money  0.01: peak 0.81, end error 0.000 at 11
+  mu 0.10 stop 0.15 money  0.10: peak 0.76, end error 0.000 at 11
+  mu 0.10 stop 0.15 money  3.00: peak 0.15, end error 0.150 at 400
+  mu 0.10 stop 0.10 money  3.00: peak 0.10, end error 0.000 at 25
+  mu 0.20 stop 0.15 money  0.00: peak 0.80, end error 0.000 at 8
+  mu 0.20 stop 0.15 money  0.01: peak 0.80, end error 0.000 at 8
+  mu 0.20 stop 0.15 money  0.10: peak 0.75, end error 0.000 at 11
+  mu 0.20 stop 0.15 money  3.00: peak 0.15, end error 0.150 at 400
+  mu 0.20 stop 0.10 money  3.00: peak 0.10, end error 0.000 at 16
+C. money that drains, case A; rule ln(L W/x*)/om, x* = .609
+  money 3 drain 0.05: rule 32, off e0 at 30, peak 8.60, end 0.000 at 37
+  money 10 drain 0.05: rule 56, off e0 at 56, peak 8.52, end 0.000 at 63
+  money 10 drain 0.02: rule 140, off e0 at 140, peak 8.51, end 0.000 at 147
+  money 30 drain 0.05: rule 78, off e0 at 78, peak 8.51, end 0.000 at 85

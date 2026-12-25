@@ -1,0 +1,4 @@
+step 0.001 top 10.08 over after 7.13 years area 39.54
+   held at c the sum passes the area after {0.1: 395.4, 0.5: 79.1, 1: 39.5}
+step 0.0005 top 10.08 over after 7.13 years area 39.54
+   held at c the sum passes the area after {0.1: 395.4, 0.5: 79.1, 1: 39.5}

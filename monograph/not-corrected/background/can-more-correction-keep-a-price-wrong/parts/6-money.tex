@@ -1,0 +1,34 @@
+\section{What the correctors' money does}\label{z:sec:money}
+The last section let the amount of money decide whether an error ends. That is so because units answered. With fixed units it is different.
+
+\begin{theorem}[fixed units, lasting money]\label{z:thm:amount} Let $z=1$, $c=0$, $\delta=0$, $Lv<1$, $w(0)>0$ and $b$ concave. Let $b(0)<a$ and let $G$ rise above $a$ between $e_1$ and $e_2$, where it equals $a$. (If $b(0)>a$, read $e_1=0$.) Let $F(0)\ne e_1$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+\item If $e_0<e_1$, the error goes to zero from every start.
+\item If $e_0>e_1$, it goes to zero if $F(0)<e_1$, and to $\min(e_0,e_2)$ if $F(0)>e_1$.
+\item The amount of money sets only the time:
+\[ \int_0^\infty\pos{e-e_0}dt\le\frac1y\Bigl(v+\frac1L\ln\frac v{Lw(0)}\Bigr)^+ . \]
+\end{enumerate}
+Without correctors the error goes to $e_2$ if $F(0)>e_1$. So if $e_0<e_2$ and $F(0)>e_1$, a little money and none differ, however little it is.\end{theorem}
+\begin{proof} (iii) By (\ref{z:eq:u}) $du/dt=Ly\pos{e-e_0}$. While $e>e_0$, $Lw=x\le v$, so $u\le\ln(v/L)+Lv$, and at the start $u\ge\ln w(0)$. While $e\le e_0$, $u$ does not change. This is the bound. As $e$ moves at a bounded speed, $\pos{e-e_0}$ goes to 0. (i) is Theorem~\ref{z:thm:dies}~(i), as $G<a$ on $[0,e_0]$. (ii) If $F(0)<e_1$, then $e\le F<e_1$ and $F$ falls to 0. Let $F(0)>e_1$. By (\ref{z:eq:price}) and the rule $e\ge\min(F,e_0)$. For $F$ between $e_1$ and $\min(e_0,e_2)$ we have $e=F$ and $G(e)>a$, so $F$ rises, and it stays above a number larger than $e_1$. If $e_0\ge e_2$, then above $e_2$ belief falls, since $e$ comes down to $e_0$ at most; once $F\le e_0$ nobody stakes and $F$ goes to $e_2$. If $e_0<e_2$, in the limit $dB/dt=B\,[b(e_0)(1-B)-a]$ as long as $F\ge e_0$. Its rest point $1-a/b(e_0)$ is above $e_0/v$, because $G(e_0)>a$. So $B$ goes there and $e$ to $e_0$.\end{proof}
+In words: correctors with lasting money hold the error where the bet stops paying, whatever they own. If belief does not renew itself at that small error, the error ends. If it does, and belief was large enough at the start, the error stays there, and correctors earn nothing more.
+
+\begin{theorem}[draining money can make swings]\label{z:thm:swing} Let $z=1$, $c=0$, $\delta>0$ and $G(e_c)>a$. At rest $e=e_c$, $B=1-a/b$ and $x=vB-e_c>0$, with $b=b(e_c)$ and $b'=b'(e_c)$. Put $R=vab'(b-a)/b^2$. If $Lx<1$, this rest is steady when
+\begin{equation}\label{z:eq:swing} R<(1-Lx)(b-a)+Lx\,y , \end{equation}
+and it is not when $>$ holds. If $Lx>1$, it is never steady. If $b(0)>a$, $G>a$ on all of $[0,e_c]$, $Lv<1$ and $>$ holds in (\ref{z:eq:swing}), the error swings for ever.\end{theorem}
+\begin{proof} While $e>e_0$, $x=Lw$ and $de/dt=v\,dB/dt-dx/dt$, so (\ref{z:eq:w}) reads $(1-Lx)\,dx/dt=x\bigl(Ly(e-e_c)-Lv\,dB/dt\bigr)$. With $s=Lx/(1-Lx)$ the linear equations at rest, for the deviations $B_1$ and $x_1$, are
+\[ \frac{dB_1}{dt}=(R-(b-a))B_1-\frac Rv\,x_1,\qquad \frac{dx_1}{dt}=s\bigl[v(y-R+b-a)B_1+(R-y)x_1\bigr]. \]
+The determinant is $sy(b-a)$, which has the sign of $1-Lx$. The trace times $1-Lx$ is $R-(1-Lx)(b-a)-Lx\,y$.
+
+\emph{The swing.} In $(B,u)$ the motion has Lipschitz equations, as $Lv<1$. It stays in a bounded region. For $B<1$, $u$ is bounded above, and $B\ge\min(B(0),1-a/b(0))$, as $e\ge0$. While $w$ is very small, $B$ comes near the state without correctors within a time that does not depend on $w$. There $e$ is near a point where $G$ falls through $a$. This lies above $e_c$, as $G>a$ on $[0,e_c]$, so the money grows. Hence $u$ is bounded below too. The only rest point inside repels, and by Poincar\'e and Bendixson every other motion goes to a closed cycle.\end{proof}
+Without correctors and with fixed units the error moves in one direction only. So here correctors whose money drains bring swings that would not be there without them. By (\ref{z:eq:u}) the mean of $\pos{e-e_0}$ over a cycle is $\delta/(Ly)$, so the mean error is at most $e_c$.
+
+\begin{theorem}[a crowd without a limit]\label{z:thm:endless} Let $z=1$, let belief grow at a steady rate, $F=F(0)e^{rt}$ with $r>0$, and let $h+\delta>0$. As long as $Lx<1$ and $e>e_0$,
+\begin{equation}\label{z:eq:endless} \ln w-L^2w=\text{const}+Ly\int_0^te\,ds-(Lh+\delta)t-LF . \end{equation}
+If $r<y$, the stake grows to the edge $Lx=1$ in finite time, from any $w(0)>0$: correctors catch up. If $r\ge y$ and $w(0)$ is so small that the right side, with $e$ replaced by $F$, stays below $-1-2\ln L$, their money goes to zero and the error grows without bound.\end{theorem}
+\begin{proof} (\ref{z:eq:endless}) is (\ref{z:eq:w}) summed at full stake, with $e=F-Lw$. The sum of $F$ over time is $F/r$ plus a number. If $r\ge y$, $e\le F$ gives a right side of at most const $+LF(y/r-1)-(Lh+\delta)t$, which goes to $-\infty$. The left side rises in $w$ while $L^2w<1$ and has there the largest value $-1-2\ln L$. So $w$ stays on this branch and goes to 0. If $r<y$, $Lx<1$ gives $e\ge F-1/L$. The right side is then at least const $+LF(y/r-1)-(y+Lh+\delta)t$, which goes to $\infty$, more than the left side can be. If $e$ falls to $e_0$ on the way, (\ref{z:eq:u}) gives the same bound.\end{proof}
+Here the border is exact for small money: how fast the mistake grows, against what the bet pays. The bill does not move it. But people are limited in number. Then the growth ends, and if some money is left and $e_2>e_c$, it grows again and in the end holds the error. For years one can see a mistake run away from its correctors although they win later.
+
+\begin{theorem}[makers who grow]\label{z:thm:makers} Let $dz/dt=z(m(e)-\omega)$, $m(0)=\omega$, $m$ strictly rising, $c=0$, and no correctors. (a) No error other than 0 can stand still. If $m$ is linear, the mean error over a long time is zero for every start with $B(0)>0$ and $z(0)>0$. (b) If $b(0)>a$ and
+\[ \frac{v\,a\,b'(0)(b(0)-a)}{b(0)^2}>(b(0)-a)+m'(0)\Bigl(\lambda+v\Bigl(1-\frac a{b(0)}\Bigr)\Bigr), \]
+the error swings for ever.\end{theorem}
+\begin{proof} (a) A steady $z$ needs $m(e)=\omega$. $\ln z$ is bounded, since $z>1+v/\lambda$ makes $e<0$ and $z<1$ makes $e\ge0$. So the mean of $m(e)-\omega$ goes to 0. (b) The only rest point with $z>0$ and $B>0$ has $e=0$, $B=1-a/b(0)$ and $z=1+vB/\lambda$. The trace there is the left side less the right side, and the determinant is $\lambda zm'(0)(b(0)-a)>0$. The motion stays in a bounded region, and $B=0$ repels, as $b(0)>a$. On the line $B=0$ every motion goes to the saddle $(0,1)$, and followed backwards it leaves the region. So no motion inside can come to that line in the long run, and Poincar\'e and Bendixson give a cycle.\end{proof}

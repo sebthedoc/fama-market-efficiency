@@ -796,6 +796,20 @@
      "known_before": "not known",
      "open_address": "https://ideas.repec.org/a/oup/rfinst/v23y2010i2p705-739.html",
      "in_table": false
+    },
+    {
+     "key": "kesermarkstaedter2014",
+     "cite": "Keser and Markstädter (2014)",
+     "sample": "Laboratory, 240 persons in 40 markets, some with informed traders",
+     "finding": "Trade as a whole was not clearly different where informed traders were present, and prices were nearer to the value.",
+     "where": "working paper of September 2014, p. 27 and Figure 3; abstract",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It leans against us, since nobody had to trade. But the count holds the trades of the informed too, so it does not show what the others did, and nobody could leave the market.",
+     "known_before": "no",
+     "open_address": "https://recn2013.uni-goettingen.de/de/document/download/41e2349199e75a14f32311cb210d842e-en.pdf/Keser%20&%20Markst%C3%A4dter%20%282014%29%20-%20Informational%20Asymmetries%20in%20Laboratory%20Asset%20Markets.pdf",
+     "in_table": false
     }
    ],
    "verdict_short": "Against the use of the first two parts, by one study: day traders in Taiwan lost every year and yet kept their share of all trading. No refutation: the results say what can happen. The third part, on values that are never shown, is untested."
