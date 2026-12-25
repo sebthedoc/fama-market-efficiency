@@ -1,0 +1,25 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\renewcommand{\thesection}{5.\arabic{section}}
+\renewcommand{\thetable}{5.\arabic{table}}\renewcommand{\thefigure}{5.\arabic{figure}}
+\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.2em}\setlength{\cftsubsecindent}{2.2em}\setlength{\cftsubsecnumwidth}{3.4em}
+\input{common/edition}
+\title{How prices go wrong\\[4pt]\large Chapter 5 of \emph{The Price of Being Right}}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v51.0}
+\AtBeginEnvironment{tabular}{\renewcommand{\arraystretch}{1.25}}
+\begin{document}\maketitle
+\setcounter{tocdepth}{2}\tableofcontents
+\input{sections/1-question}
+\input{sections/2-err}
+\input{sections/3-alike}
+\input{sections/4-teacher}
+\input{sections/5-nomistake}
+\input{sections/6-stories}
+\input{sections/7-credit}
+\input{sections/8-pushed}
+\input{sections/9-side}
+\input{sections/10-open}
+\bibliographystyle{plainnat}\bibliography{sources}
+\input{own-works}
+\end{document}

@@ -2,6 +2,19 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v51.0, 25 December 2026
+
+Edition v51.0 has new chapters of the monograph, each written as one text, and a new version of Chapter 4. It has no new theorems. New is one computation, which is not proved: Figure 7.1 in Chapter 7 shows how much of a hidden error one person alone leaves, by the part of the news that comes in jumps.
+
+- New version: Chapter 4, *What keeps prices right* (32 pages). It has a new opening, which sets out what the field asks and its four rival answers. The model behind the main result is now written down in equations, and the results stand beside the earlier works nearest to them. Two elementary facts that were marked as ours are now marked as known, and the chapter says that the gap in the argument from many investors was seen before us, by Jack Treynor in 1987. What was called rent is now called capacity cost. No theorem of ours has changed.
+- New text: Chapter 5, *How prices go wrong* (24 pages). It asks how mistakes become shared, how a price can go wrong with no mistake that is shared, and which way it is pushed. Little of it is new, and it says where each piece comes from. Many works are cited from their abstracts, and each mark says so.
+- New text: Chapter 6, *Why correction fails* (30 pages). It goes through the ways in which correction fails, for errors that everybody can see and for errors that only some can see. Our strongest results in it are about the second kind, and they are proved in models. Whether correction of an error that everybody can see can stop by itself is open.
+- New text: Chapter 7, *The size of the error* (31 pages). It gives exact sizes of the error in models, and says that none of them tells how large a real error will be. It also prints the rule for size that we tried: seven published cases could not tell it from a plainer rule, and none of the ten cases tested it for hidden errors.
+- New text: Chapter 8, *How long errors last* (28 pages). It keeps the life of an error apart from its size, because the same change can make an error smaller and let it last longer. It has a theory for one kind of visible mistake, proved for a simplified equation. One prediction of that theory was held against figures on closed-end funds and was refuted.
+- Chapter 1, *Introduction*, is being rewritten. Its first version does not say what a right price is, or how information gets into prices, and an introduction to this subject has to. The front page does not recommend it for now; it stays where it is until the new text comes.
+- Earlier sources are now credited in three older texts. *How wrong can a price be?* (Section 1) names Jack Treynor (1987), who saw before us that the argument from many investors rests on an unproved premise, and Robert Shiller (1984). *A billion investors* (Section 11) names Shiller (1984). *Results kept from the workshop* (Section 7) says that it was known before us that the amount of noise can leave the error as it is, and names Grossman and Stiglitz (1980) and Dávila and Parlatore (2021) beside Kyle (1985).
+- The title pages of the chapters now call the monograph by its name, *The Price of Being Right*.
+
 ## v50.1, 25 December 2026
 
 Edition v50.1 corrects what we said about our own formula for the size of an error, one figure that we had taken from a draft, and one limit that we had stated too widely. It has no new results.

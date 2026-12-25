@@ -1,0 +1,56 @@
+\subsection{News that never goes away}\label{l:sec:lasting}
+
+From here on the errors are hidden. The price is the best estimate that the public can make, some people know more, and nothing that was said above carries over. The correctors here are what the field calls \emph{informed traders}. Those who pay them are \emph{noise traders} or \emph{liquidity traders}, who trade for reasons of their own. The price is set as if by dealers who compete with each other and see only the sum of all orders \known{\citealp{kyle1985}}. The error is relative to what the informed know together, and nobody asks for a return for waiting. Nobody asks for pay for risk either, except where we say so.
+
+The value of a firm has nine parts, and each trader knows one of them. In a typical year news moves the whole by 27 pounds, and this news lasts: a patent is granted, a competitor closes, and nothing pulls the value back. (In the terms of the field, the shocks are permanent, and the value has a unit root.) Each trader is ahead of the price by one pound, which just pays what it costs to be there. How wrong will the price become? From one year to the next its error typically changes by 9 pounds. Over 64 years it changes by 18, while the value itself has moved by 216 (invented numbers) \ours{\WII, Theorem~6.3; for news that goes away ever more slowly, with everything else held fixed}. So the price keeps close to the value in proportion. But the drift has no end. Its mean square grows like the third root of the time, and all the while each trader is ahead by that one pound and no more.
+
+So the price fails, over time, to gather what its traders know between them, although all of them use what they know. The cause is that knowledge comes in parts (Section~6.4.1). Each trader is paid only for their own lead, and on old news the lead is almost gone. They stop trading on it before the public has understood it. The small mistakes that are left add up, because lasting news does not take them away again. If every trader knew the whole value, the mean square of the error would stay at twice the capacity cost, for lasting news as for any other. (The \emph{capacity cost} is what a unit of the means to trade costs for a unit of time, whether it is used or not, Section~4.1.3; the result is that of Section~4.3.6.) And the parts are to blame only because each trader does what pays them best. Other rules of trading could follow the value, but for each single trader something else would pay better \ours{\WII, Sections~6 and~7}.
+
+When knowledge is in pieces and news lasts, one should not count on the error to settle at some size, not even a large one. We have two results behind this. The first is the drift above. It is for news that goes away ever more slowly, and we have not shown that a market whose news never goes away behaves in just that way. The second is about news that never goes away at all. There we looked for a market that has settled, in the usual form in which orders and prices answer to news in proportion. None has an error that stays finite, apart from an odd case that we could not exclude \ours{\WII, Theorem~6.2}. Both results are for many small traders, for equal means behind each part, and for parts that are independent and moved by normally distributed news. In the first the capacity cost, the amount of news and the number of parts are held fixed. The powers in it are familiar from traders who learn a fixed value from prices \known{\citealp{vives1993}}. What happens in a market that opens on a day when the value is known we have not worked out.
+
+\subsection{How correction starts again}\label{l:sec:again}
+
+The errors here are hidden, as in the last section. There the correctors never stopped. A hidden error can also stay because they did. Chapter~6 tells three ways in which that happens: the payers leave (those who trade for reasons of their own and lose to the correctors by it), the last corrector goes home, or the public no longer listens. In all three the price looks calm, and it is the guess of somebody who knows nothing. What brings correction back? In all of them only the correctors of the last kind mind risk, and what they ask for it is part of the error, as in Chapter~6.
+
+Take the share of Section~6.4.2 again. If nobody corrects it, it is wrong by typically 30 per cent, and the payers give up at four fifths of the most that they can lose. The correctors' capacity is their means to trade, such as money, credit and people (Section~4.1.3). Up to a capacity of 0.25 the market can be open. At 0.26 the payers are gone. Now let the capacity fall back to 0.20. An open market is possible there, with 64 per cent of the payers' full trading and an error of 28.7 per cent. But nothing brings it back (Figure~\ref{l:fig:back}). The first small payer to return would meet all the correctors alone and lose nearly the most that one can lose. So it is not enough to take back the last addition. The payers must return together, so that they hide each other, and the capacity must not be above the last one at which a market can be open \ours{\WIII, Section~11; invented numbers}. The field calls this \emph{hysteresis}: a cause that has passed leaves its effect behind. It has been shown for prices before, with another cause \known{\citealp{dowhansangiorgi2021}, in the authors' version of June 2020}. There the correctors' capital is locked in old positions and cannot turn to new ones. Here capital is free, and it is the payers who are gone, or the public that no longer learns from the orders.
+
+This is for payers who foresee what they will lose, and for a capacity that stays where it is.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\textwidth,height=6.2cm,xmin=0,xmax=0.3,ymin=-14,ymax=108,axis lines=left,
+ xlabel={capacity of the correctors},ylabel={payers' trading, per cent},ylabel style={align=center},xtick={0,0.05,0.10,0.15,0.20,0.25},xticklabels={0,0.05,0.10,0.15,0.20,0.25},ytick={0,37.5,64,100},yticklabels={0,37.5,64,100},label style={font=\small},
+ every axis plot/.append style={thick},clip=false]
+\addplot[blue!70!black,domain=0:0.5,samples=80]({x*(1-x/0.8)/(1-x*x)},{100*(1-x/0.8)});
+\addplot[blue!70!black,densely dashed,domain=0.5:0.8,samples=80]({x*(1-x/0.8)/(1-x*x)},{100*(1-x/0.8)});
+\addplot[red!70!black] coordinates {(0,0)(0.29,0)};
+\addplot[black,densely dotted,->] coordinates {(0.25,37.5)(0.26,1.5)};
+\addplot[black,densely dotted,->] coordinates {(0.26,3)(0.202,3)};
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {(0.25,37.5)(0.26,0)(0.20,0)};
+\node[font=\footnotesize,blue!70!black,anchor=south west] at (axis cs:0.10,87){open market};
+\node[font=\footnotesize,blue!70!black,anchor=south east] at (axis cs:0.13,13){tipping point};
+\node[font=\footnotesize,red!70!black,anchor=north west] at (axis cs:0.02,-0.5){closed market};
+\node[font=\footnotesize,anchor=west] at (axis cs:0.252,38){1};
+\node[font=\footnotesize,anchor=south west] at (axis cs:0.26,1){2};
+\node[font=\footnotesize,anchor=south east] at (axis cs:0.20,3){3};
+\end{axis}
+\end{tikzpicture}
+\caption{The way back is not the way there. As capacity grows, the open market follows the full line to point 1. A little more capacity closes it (point 2). When the capacity falls back to 0.20, the market stays closed (point 3), although an open one is possible there.}\label{l:fig:back}
+\end{figure}
+
+What helps depends on what had ended correction, and what helps in one case can do nothing in another (Table~\ref{l:tab:again}). In the second row more correctors would be the wrong answer, for it was cheap correction that drove the payers away.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{4.1cm}L{4.4cm}L{5.8cm}@{}}\toprule
+What had ended it & What does not help & What can start it again \\ \midrule
+Payers gone, capacity stays & a little less capacity by itself & payers who return together, at a capacity at which a market can be open \\ \addlinespace[4pt]
+Payers gone, and the capacity, which costs while it waits, was given up & more correctors & dearer correction, with a capacity cost between two bounds, or a tax on capacity that is paid back; the payers must foresee what they would lose \\ \addlinespace[4pt]
+Last corrector gone & more payers, who are there already & an income that covers the bill, or a corrector who learns to trade with a lighter hand \\ \addlinespace[4pt]
+Public no longer listens & one corrector alone & enough correctors at once, if their bill is low enough for any to stay, and a public that begins to learn from the orders again; or truth from outside \\ \bottomrule
+\end{tabular}
+\caption{How correction of a hidden error can start again. From \WIII, Section~11, read off results that compare lasting states. That the public begins to listen again when enough correctors stay is computed and not proved.}\label{l:tab:again}
+\end{table}
+
+The price does not tell these markets apart, but the trading does. None is left where the payers went. It is at its fullest where the last corrector went home, and unchanged where nobody listens \ours{\WIII, Section~11}. We found no study that looked for these signs.
+
+Can a trouble that passes end correction for good? In a simulation it can. The public knows how many correctors there are, and they come and go by what the work pays today. Nobody tells them that the trouble will pass. Let the cost of being there rise to twice the level at which any would stay, and later fall back. If it stays up as long as one mistaken trade typically lives, correction recovers. If it stays up 1.2 times as long, correction does not come back when the cost is as low as before \numbers. The rules of behaviour and the speeds are invented. In the same picture, the longer the silence has lasted, the more correctors must come back at once \ours{\WVIII, Section~16.3, computed}. What a return needs can thus be said, but not how long a market will wait for it.

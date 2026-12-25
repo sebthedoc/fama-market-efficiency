@@ -4,7 +4,7 @@ What sets the life of an error, and what ends it?
 
 How settled is the answer? *Open.* The lives of known errors have been measured case by case. We have found no study that says beforehand how long an error will last. Ours: a theory for one kind of mistake that everybody can see. One of its predictions was refuted by published figures.
 
-Text: In preparation.
+Text: Written.
 
 ## Its place in the whole
 
@@ -12,24 +12,29 @@ Together with Chapter 7 this is the centre of the question. Size and life are ke
 
 ## What is known
 
-For funds of shares that can be exchanged for what they hold, half of a gap is gone in less than a day. Twin shares that cannot be exchanged have stood apart for many years. In the best known cases a gap closed to about zero where holders gained a right to the value or were paid it, though much of it had often closed before. These cases were picked for their fame, so this is a pattern and not a rule. New shares helped in some cases. Without such a day nobody can name the time of the fall, for if it were known people would sell before it. Closed-end funds move about half the way back to their usual discount in eight months, by one estimate that has not been peer reviewed.
+Published lives run from seconds or days, where one thing can be exchanged for the other at any time, to many years for twin shares that cannot be exchanged. They count different things, so they allow only a rough comparison. What ended several of the best known errors was a right to the value or a day of payment. Without such a day a gap can last until the push has run dry. The discount of closed-end funds goes half the way back to its usual level in about eight months, by one estimate in a working paper, but that usual level is itself a discount. Rules for choosing shares earn less after they have been published. On whether more money ends a gap sooner, the printed models disagree (slow-moving capital).
 
 ## What we add
 
-Two ways out: either a corrector is paid, or the push runs dry. For a visible mistake that fades by itself we work out how correcting money changes both size and life. In the model more money makes the gap smaller or leaves it as it is; whether it also ends sooner depends on what holds the correctors back, their own caution or a limit on borrowing. A half-life as usually published says little about whether correctors were at work. One prediction of this theory was held against data on closed-end funds and was refuted.
+An error ends when a corrector is paid, or when the push behind it runs dry. A known day of payment narrows the room for an error as it comes near. For a visible mistake that fades by itself we work out how correcting money changes both size and life. More money makes the gap smaller, or leaves it as it is. Whether it also ends sooner depends on what holds the correctors back, their own caution or a limit on what they may hold. This is proved for a simplified equation. In the same model, if the record is long and without errors and the looks at the gap lie far apart, a published half-life tells how fast the mistake fades and hardly sees the correctors (computed). One prediction of this theory was held against figures on closed-end funds and was refuted.
+
+On hidden errors: when knowledge is in pieces and news lasts, the error need not settle at any size. And when correction has stopped, taking back the last change may not be enough to start it again. These results are for markets in models. A capacity cost, the price of keeping the means to trade ready, is one of the bills in them.
 
 ## What is open
 
 - Why a visible mistake fades, and how fast. Our theory takes the speed as given.
 - The chance that an error ends, by its age.
-- How fast correcting money arrives.
-- One table of lives across markets.
+- How fast correcting money arrives, and whether more of it has made a real gap end sooner or later.
+- How long a market waits for correction to return.
+- Whether correction of an error that everybody can see can stop by itself.
 
-## What to read today
+## Read
 
-This chapter is not yet written as one text. Until it is, these sections of the older texts tell it, in this order. Sources and the conditions of each statement stand there.
+The chapter: [how-long-errors-last.pdf](how-long-errors-last.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
 
-| Part | Read |
+The chapter was put together from these sections of older texts, where the proofs and further detail stand. The new parts on rules that stop working (8.2.4) and on capital that is at home in one market (in 8.2.5) come from none of them.
+
+| Part | From |
 |---|---|
 | The question | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 6.1; [*The same thing at two prices*](../seeing-wrong/background/the-same-thing-at-two-prices.pdf), in Section 7 the part "What has been measured"; [*Absurd prices*](../going-wrong/background/absurd-prices.pdf), Section 5.6 |
 | Known: what ended the errors that did end | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 5.4; [*Absurd prices*](../going-wrong/background/absurd-prices.pdf), Sections 5.2 to 5.5, and in Section 5 the part "How firm"; [*The same thing at two prices*](../seeing-wrong/background/the-same-thing-at-two-prices.pdf), in Section 2 the parts "What closes the gap" and "A share listed abroad, and two classes of one share", and in Section 4 the parts "What shortens a discount" and "Traded funds with a creation right", and in Section 7 the part "Where the mistake itself fades"; [*Whose money corrects a price?*](../what-keeps-right/background/whose-money-corrects-a-price.pdf), in Section 3 the part "How fast does money come back?", and in Section 8 the parts "Selling short brings the truth forward" and "Changing the claim" |
@@ -40,5 +45,6 @@ This chapter is not yet written as one text. Until it is, these sections of the 
 | What we add: what a published half-life can show | [*How long can a mistake last that everybody sees?*](background/how-long-can-a-mistake-last.pdf), Section 10; [*The same thing at two prices*](../seeing-wrong/background/the-same-thing-at-two-prices.pdf), Section 9.3 |
 | What we add: hidden errors over time | [*Hard to beat and still wrong*](../not-corrected/background/hard-to-beat-and-still-wrong.pdf), Section 6; [*When correction stops*](../not-corrected/background/when-correction-stops.pdf), Sections 11, 12.2 |
 | A prediction that was refuted, and what is not shown | [*How long can a mistake last that everybody sees?*](background/how-long-can-a-mistake-last.pdf), Sections 11.1, 12.2 |
+| What we add: how many must come back | [*Results kept from the workshop*](../../findings/from-the-works/results-kept-from-the-workshop.pdf), Section 16.3 |
 
 Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).

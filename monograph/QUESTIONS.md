@@ -2,7 +2,7 @@
 
 33 questions that readers ask about prices that stay wrong, each with a short answer and the place to read more. The answers come from our reviews of published work. They hold no result of ours, only small sums and checks, which are marked in the texts.
 
-The last column names the older text, and mostly its sections, with the numbers printed there. The chapter is the one in which the subject has its home. The pointers go to the older texts for Chapters 1 and 4 too, which are now written as one text each; they are to lead to the chapters themselves later.
+The last column names the older text, and mostly its sections, with the numbers printed there. The chapter is the one in which the subject has its home. The pointers go to the older texts for Chapters 1, 4, 5, 6, 7 and 8 too, which are now written as one text each; they are to lead to the chapters themselves later.
 
 | If you ask | Short answer | Chapter | Read |
 |---|---|---|---|

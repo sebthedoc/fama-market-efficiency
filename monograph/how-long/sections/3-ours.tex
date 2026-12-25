@@ -1,0 +1,191 @@
+\section{What we add}\label{l:sec:ours}
+
+The costs in this section come on top of the return that people require for waiting and for risk.
+
+\subsection{A day, a chance of a day, or none}\label{l:sec:day}
+
+A thing is worth 100, and everybody knows it, so an error in its price is a visible one. In three years it will pay the 100 and be gone. Today it costs 92. Why does nobody buy it? Not because people want a return for waiting. That return is set to zero here, and so is the pay for risk, so the value is 100 today and stays 100 until the day. But holding the bet costs the corrector something besides: a fee for the borrowed share or the borrowed money, and the wage of those who look after the bet. (Money that is tied up counts only as far as it earns less than people require of it.) Let all this together come to 3.4 per cent of the price a year. Over three years that is more than the 8 that one would gain, so the price can stay at 92 in full view of everybody. (This is the example of Section~4.3.13, told to its end; the price of 92 is added here. The numbers are invented. American hedge funds took about 3.4 per cent of their clients' money in fees each year \known{\citealp{bendavidbirrurossi2020}, working paper}, and here that figure stands for all costs of holding together.)
+
+It is worth being strict here, because the same sum has another reading. If 3.4 per cent were what everybody requires for lending money for a year, 100 in three years would be worth 90.3 today. Then 90.3 would be the right price, and 92 would be too high. In our case nobody requires that. The cost falls on those who make the bet, and it adds nothing to what the thing pays and takes nothing from it. So the distance from 100 is an error, and the cost tells why it can stay.
+
+But the cost runs only until the day. Three years before it, any price between 90.3 and 110.7 gives nobody a reason to act. One year before it the limits are 96.7 and 103.5, and on the day itself there is only 100 (Figure~\ref{l:fig:band}). A known day does this at every cost of holding: far from it a small gap is not worth attacking, and near it the same gap is \ours{\WIV, Theorem~3.1(i)}.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}\begin{axis}[width=12.5cm,height=5.6cm,xmin=0,xmax=10,ymin=30,ymax=280,xlabel={years left until the value 100 is paid},ylabel={price},axis lines=left,x dir=reverse,legend style={draw=none,font=\small,at={(0.98,0.97)},anchor=north east},tick label style={font=\small},label style={font=\small}]
+\addplot[blue!60!black,thick,domain=0:10,samples=60]{100*exp(0.1*x)};\addlegendentry{cost 10 per cent a year}
+\addplot[blue!60!black,thick,domain=0:10,samples=60,forget plot]{100*exp(-0.1*x)};
+\addplot[black!65,thick,dashed,domain=0:10,samples=60]{100*exp(0.034*x)};\addlegendentry{cost 3.4 per cent a year}
+\addplot[black!65,thick,dashed,domain=0:10,samples=60,forget plot]{100*exp(-0.034*x)};
+\end{axis}\end{tikzpicture}
+\caption{Prices at which nobody gains by correcting lie between the two lines of a kind. On the day the lines meet.}\label{l:fig:band}
+\end{figure}
+
+Now suppose that nobody knows the day. The payment can come at any moment, with a chance that is always the same, and on average it comes once in four years. Then the limits do not shrink. They stand at 88 and 116 for as long as the day has not come. If it comes on average once in twenty-five years, they stand at 54 and 667. The second number is no misprint. Whoever bets against a price that is too high has to sell short and pays the cost on that high price, and at the limit the cost eats up all that the rare payment brings. If the cost of holding for a year, as a share of the price, is as large as the yearly rate at which the payment comes (a quarter in the first case, a twenty-fifth in the second), or larger, there is no upper limit at all. And if nothing is ever paid and nobody expects the level to change, any level can stand \ours{\WIV, Theorem~3.1(ii) and (iii)}.
+
+This is a careful form of an old sum, and we claim no more for it \known{\citealp{tuckmanvila1992}, abstract}. It lets correctors have any amount of money and gives them no fear of risk; with less money, or with fear, the limits are wider. Interest is zero. Where the day is unknown, it must not depend on anything that people know, the value must not be expected to change, and the price that people expect must stay within bounds. And the sum tells why a gap may stay, never why it is there. Inside the limits every price is allowed and none is caused. A gap outside them has another reason: those who would gain do not know, cannot act or cannot hold out.
+
+\subsection{A push that runs dry}\label{l:sec:dry}
+
+Here too everybody can see the error, but now the 100 is never handed over. A thing is worth 100, and a crowd has pushed it to 140. The crowd is losing interest, and half of what is left of the push goes every two years. Can anybody be paid for correcting this? Yes: whoever sells short at the top can buy back when the crowd has gone. No value need be handed over. But the fall has to bring in more than it costs to hold the bet. As in the last section the required return is zero, and the 3.4 per cent of the price a year come on top of it. (This too is the example of Section~4.3.13, told to its end, with invented numbers.)
+
+At the top, where the gap is large, much of it goes each month, and that pays. Further down the same share of a smaller gap no longer covers the cost, which is charged on the whole price. So correctors take off the top at once and bring the price to 126. Then they buy back little by little, and the price slides by 3.4 per cent a year, which is just what holding costs them. After 3.8 years the gap is 10.9, and the last of them goes home. From there on the gap halves every two years, as if nobody had ever worked at it (Figure~\ref{l:fig:dry}) \ours{\WIV, Theorem~5.1(ii)}. While the correctors are there they earn just their cost, and by their own reckoning the price is fair. We still call the gap an error, for the thing is worth 100 to anybody, known to all, and the cost arises only because a crowd has pushed the price away. So if the last part of a gap takes years, this does not show that there is any obstacle that one could remove.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}\begin{axis}[width=12.5cm,height=5.6cm,xmin=0,xmax=10,ymin=98,ymax=142,xlabel={years since the top},ylabel={price},axis lines=left,legend style={draw=none,font=\small,at={(0.98,0.97)},anchor=north east},tick label style={font=\small},label style={font=\small}]
+\addplot[black!65,thick,dashed,domain=0:10,samples=80]{100+40*2^(-x/2)};\addlegendentry{nobody corrects}
+\addplot[blue!60!black,thick,domain=0:3.757,samples=40]{110.877*exp(0.034*(3.757-x))};\addlegendentry{correctors who pay 3.4 per cent a year}
+\addplot[blue!60!black,thick,domain=3.757:10,samples=60,forget plot]{100+40*2^(-x/2)};
+\addplot[only marks,mark=*,mark size=2pt,forget plot] coordinates{(3.757,110.877)};
+\node[font=\small,anchor=south west] at (axis cs:3.8,111.3){the last corrector goes home};
+\end{axis}\end{tikzpicture}
+\caption{The value is 100. Correctors take the price from 140 to 126 at once. From 110.9 on the two paths are the same.}\label{l:fig:dry}
+\end{figure}
+
+The dearer the holding, the larger is the gap at which the last one goes home. At 10 per cent a year that size is 40.6. The push has made a gap of 40, so nobody begins, although the push goes away faster than the cost runs. If holding costs a share of the price each year that is at least as large as the share of the gap that goes away, nobody need come at any size \ours{\WIV, Theorem~5.1}. In that last case we have shown that an empty market is one possible outcome, and not that it is the only one. Where holding costs less than that, the path above is the only one, if the price makes no jump after the start, correctors who stay in do not lose, and they do not push the price below the value.
+
+The sum is elementary, and it takes much for granted. Everybody knows the value, which does not change, and knows how fast the push ebbs. The price gives way in proportion to what is left of the push less what correctors sell, as in Chapter~7. Correctors have any amount of money and do not fear risk. And a push that feeds on rising prices need not ebb at all until something stops it.
+
+\subsection{Palm, week by week}\label{l:sec:palm}
+
+From outside one often cannot tell what ended a visible error, a push that ran dry or correctors who were paid \ours{\WIV, Section~5; we argue it}. The case of Section~6.2.1 shows how hard it is. On 2 March 2000 the rest of 3Com, without its Palm shares, stood at 63 dollars a share below zero. Zero was not the right price either, for 3Com held more than ten dollars a share in cash and securities. So the gap was at least 73 dollars. It needs no idea of the required return, for the same Palm shares stand on both sides, and that is why the case is so clear. Figure~\ref{l:fig:palm} follows it.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=14.2cm,height=7.2cm,xmin=-3,xmax=152,ymin=-70,ymax=24,
+ xlabel={2000},ylabel={dollars per share of 3Com},axis lines=left,axis line style={black!60},
+ xtick={0,30,60,91,121,152},xticklabels={2 March,1 April,1 May,1 June,1 July,1 Aug.},
+ ytick={-60,-40,-20,0,20},ymajorgrids,grid style={black!10},tick label style={font=\small},label style={font=\small},clip=false]
+\addplot[black!70,thin,forget plot] coordinates {(-3,0)(150,0)};
+\foreach \x in {14,18,67,147}{\edef\t{\noexpand\draw[densely dashed,black!45] (axis cs:\x,-70)--(axis cs:\x,17);}\t}
+\addplot[blue!60!black,thick,mark=o,mark size=2pt,mark options={fill=white}] coordinates {(0,-63)(1,-39)(4,-27)(7,-38)(12,-33)(13,-24)(15,-16)(18,-16)(19,-10)(21,-19)(35,-15)(36,-10)(50,-6)(61,-1)(64,-4)(67,-5)(68,4)(113,10)(134,6)(146,13.4)};
+\addplot[blue!60!black,only marks,mark=*,mark size=2.2pt] coordinates {(0,-63)(146,13.4)};
+\node[font=\footnotesize,anchor=south] at (axis cs:13,17) {1};
+\node[font=\footnotesize,anchor=south] at (axis cs:19,17) {2};
+\node[font=\footnotesize,anchor=south] at (axis cs:67,17) {3};
+\node[font=\footnotesize,anchor=south] at (axis cs:147,17) {4};
+\node[font=\footnotesize,anchor=west,align=left] at (axis cs:71,-33) {Palm shares sold short, as a share\\ of those traded: 19\,\% mid-March,\\ 45\,\% mid-April, about 65\,\% mid-May,\\ 148\,\% mid-July};
+\end{axis}
+\end{tikzpicture}
+\caption{The price of 3Com less the Palm shares in it. Dashed lines: 1, trade in options on Palm begins (16 March); 2, the firm promises the shares by September and not by December (20 March); 3, the day is fixed for 27 July and a favourable tax ruling is announced (8 May); 4, the shares are handed out. Filled marks are printed numbers. Open marks are our readings by eye from the charts of \citet{lamontthaler2003}, right to a few dollars; the lines between them only guide the eye. Shares sold short from the same source.}\label{l:fig:palm}
+\end{figure}
+
+It is tempting to tell this as the story of a day that was promised. But about 58 of the 73 dollars had gone before 8 May, when the day was fixed. The news of that day moved the rest of 3Com from about 5 dollars below zero to about 4 above \known{\citealp{lamontthaler2003}, most points read by us from their charts}. A tax ruling and a plan to buy back shares came with it. And at 4 dollars the rest still cost less than half of its own cash.
+
+It is as tempting to tell it as the story of borrowed shares. More and more Palm shares were sold short while the gap closed, and the authors read it so. But two things that grow together do not prove that one caused the other. About 24 dollars went on the second day alone, two weeks before there were options and before anybody had counted the shares sold short. The first count, on 15 March, already stood at 19 per cent of the traded shares, so borrowing had begun early, but nobody can say how much of it there was on the second day. Another 17 or so went around the start of the options, and half of that on the day before. So what closed most of the gap is open \open. Borrowed shares, the options and a push that ran dry are candidates. The first promise of an earlier day, on 20 March, can only have helped from then on: by our reading of the charts some 47 of the 58 dollars had gone before it. Only of the last step can more be said: cheaper borrowing did not do it, for after 9 May the lending fee of one large lender went up, from about 25 to about 50 per cent a year \known{\citealp{cherkes2024}, working paper}.
+
+That a gap closes before its day is in itself no puzzle. When people learn that the day will come earlier, the limits of Section~\ref{l:sec:day} move together at that moment, and a price that is now outside has to move at once \ours{\WIV, Section~3.1}. The same thought tells why nobody can name the day of a fall. If all knew that the price would fall on Tuesday, they would sell on Monday, and it would fall on Monday. This needs people who are free to sell and who believe the date \ours{\Door, Section~6.4}. Where correctors are shut out it fails: the Chinese warrants of Section~\ref{l:sec:ended} had a known last day, and still they were bought.
+
+There is also the price that many know to be too high while each waits for the others. (People learn of it one after another, so it is neither visible nor hidden; Chapter~6 tells why they do not sell.) Its end needs a signal that brings them together, and that can be a small piece of news \known{\citealp{abreubrunnermeier2003}, a model}. We know no way to say beforehand which piece of news it will be.
+
+\subsection{Without a day}\label{l:sec:noday}
+
+Many prices have no day like Palm's, and yet their visible gaps do not wander off without limit. For 22 years the gap between Royal Dutch and Shell stayed between 36 per cent on one side and 20 on the other. If it had wandered freely, by only 15 per cent in a typical year, it would typically have been 70 per cent away by the end \ours{\Door, Section~6.5; our arithmetic, and the 15 is assumed}. So something pulled. What?
+
+Some pulls that need no day are known. Payouts are one: closed-end funds that pay out more trade closer to their value \known{\citealp{pontiff1996}, abstract}, and a contract that never ends can be held at its value by a regular payment in proportion to the gap \known{\citealp{ackerer2024}, summary}. Somebody with power over the thing is another, such as the investor who forces a fund open, or the firm itself, which sells more shares when they are dear and buys them back when they are cheap \known{\citealp{greenwoodhanson2012}, summary}, though in one model it stops early, since it would spoil its own price \known{\citealp{gilchrist2004}}. A third is news with a date. For this one the evidence is of another kind: the error is seen only through an estimate, and the figures say nothing about visible gaps. What known rules earn in single shares is half as large again on days with news of the firm, and six times as large on days when earnings are announced \known{\citealp{engelberg2018}, summary}.
+
+A pull need not lead to the value. The closed-end funds of Section~\ref{l:sec:lives} go back to a discount of about 5 per cent. Some of that may be no error at all, but a difference in what the holder is paid. If managers take 1 per cent of a fund each year and add nothing, and the fund pays out 4, it is worth 20 per cent less than its shares if it never ends, 7.9 per cent less ten years before a last day, and 1.9 two years before \ours{\WIV, Section~3.1; invented numbers; the sum is known, for a fund without an end from \citealp{gemmillthomas2002} and \citealp{berkstanton2007}, and with a last day it follows from equation~(14) of the latter}. The shares in the fund earn what people require, so the sum needs no discount rate; only the fees make the fund worth less than its shares. So a discount that shrinks towards a date is no proof that somebody is correcting it.
+
+For the twins these pulls seem too weak, since dividends take decades to pay the value. Three others are left: correctors who hold one share against the other and are paid when others do the same, a push that ran dry, and habit, which is a return to the usual gap and not to the value. From what has been published we cannot tell them apart.
+
+\subsection{Money and speed}\label{l:sec:map}
+
+Here is a mistake that everybody can see. A thing is worth 100, and a crowd of buyers has pushed it to 130. They will lose interest by themselves: left alone, half of the 30 is gone after 8.3 months, and half of the rest after another 8.3. Now let people bet against it. Will it be over sooner if they have more money? (This is the example of Section~4.3.13, told to its end. All its numbers are invented.)
+
+The answer in short: more money makes the gap smaller, or leaves it as it is, and what it does to the time depends on what holds the correctors back. If it is their own caution, a smaller gap lives longer. If it is a limit on what they may hold, the gap closes faster at first. All this is for a mistake that fades by itself. That a gap can become smaller and live longer at once is not new. In \citet{kondor2009} it comes about because the gap ends on a random day and capital is limited. Here nothing ends at random, and both signs arise in one model.
+
+That the mistake fades, and how fast, we have put in. We do not explain it, and we know of no market for which it has been measured. Everything in this section takes that speed as given.
+
+People come to this bet and leave it as they like. While they are in, and only then, they pay a bill, here one per cent of their wealth a year. In the meantime news can move the bet either way, in a typical year by 25 per cent, and they dislike that risk.
+
+\emph{A small gap draws nobody.} Whoever bets against the gap earns only if it shrinks, and the shrinking has to pay for the bill and for the risk. With these numbers it must shrink by 6.1 points a year \ours{\WVII, Proposition~5.1 and Section~3.4; the rule behind it is in substance in \citealp{garleanupedersen2018}}. At that pace a corrector puts a third of their wealth into the bet and gains 2 per cent of their wealth a year \numbers. One of the two pays the bill, and the other is what they ask for the risk. Both are paid by the fall of the gap. We call this pace \emph{the fall that pays}. It is counted in points and not as a share of the gap, and it does not depend on how large the gap is. A mistake of 30 points begins by losing 30 points a year, and that is plenty. A mistake of 5 points begins by losing 5. That is too little, and nobody comes. Such a gap has the size and the life that the mistake gives it, however much money looks on.
+
+\emph{When money is ample, still more of it changes nothing.} To the 30 points many people come, and each who comes presses the gap down. What is left then shrinks more slowly. They go on coming until it shrinks by just the fall that pays, and there they stop, since the next one would not be paid. The gap is now 15.9 points, about half as large as without correctors, and it takes 15.5 months to halve, almost twice the time \numbers. Ten times the money would make no difference to either number, because the rest would stay out. If the mistake is larger, the gap that is left is somewhat larger too, and it takes longer to halve \ours{\WVII, Theorem~6.1, proved for a simplified equation}. That large gaps lose the same number of points each year, whatever their size, is the one part of this that we have held against figures. It failed, as Section~\ref{l:sec:failed} tells.
+
+By the correctors' own reckoning the price at which they stop is fair: it pays just enough for the risk, and for the bill where there is one. We still call the distance an error. We compare with the price that would hold with the same payments, supply and attitudes to risk if nobody were mistaken, forced to trade or merely absent. The pay for carrying a supply that somebody must hold belongs to that price. The pay for carrying other people's mistakes does not, because the risk is there to be carried only because others are mistaken. In this example there is none to carry: the correctors would hold nothing if nobody were mistaken (Section~7.3.3).
+
+The rest of this market is kept simple too, and all that is said here rests on it. The mistake fades smoothly, with no moods of its own and no sudden end. No day and no right closes the gap, and nobody is ever handed the value. The correctors are alike (with a relative risk aversion of~3), and none of them is large enough to move the price alone. They pay nothing for each unit that they hold, so there is no lending fee. They borrow little, and no new money reaches them from outside.
+
+\emph{If money is short, it depends on what holds the correctors back.} Let all who can come be in, and let the gap still pay more than the bill. Now more money does count, and it can do two different things to the speed.
+
+It may be their own caution that keeps them from doing more. Then each of them carries more risk than they would at the lowest pay, and the gap must shrink fast enough to make up for it. When more money comes, each carries less and is content with less. Less pay means that the gap shrinks more slowly from then on. So the same money makes the gap smaller and the time to half longer (Table~\ref{l:tab:map}, left). Still, nobody has to wait longer for a given size: starting from the same mistake, the gap is down to 10 points sooner with more money, or at the same time \ours{\WVII, Theorem~6.1, proved for the simplified equation}. Only the day on which it has become very small no money brings forward, because by then nobody is in the bet \ours{\WVII, Section~6.5}.
+
+Or it may be a rule, one that lets nobody hold more than a certain part of what they own. Suppose that all are at that limit. Take a mistake of 30 points and a position that takes away 10, so that the gap is 20. When the mistake has lost 3 points, a tenth of itself, the position is still there, and the gap has lost the same 3 points. But they are 15 per cent of it. So the gap closes faster than the mistake, and the more so the more has been taken away. Here more money makes the gap smaller and its closing quicker, in per cent a year. It also shortens the time to half, as long as the limit still binds when the gap has halved. If the limit stops binding on the way, more money lengthens that time where the limit is tight, that is, no higher than what a corrector would put in at the lowest pay (here a third of their wealth) \ours{\WVII, Theorem~7.1 and Proposition~7.2, proved for the simplified equation}, and can do either where it is looser, as in the table \numbers.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{3.0cm}rrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{No limit on borrowing} & \multicolumn{3}{c@{}}{At most 65\% of wealth in the bet} \\ \cmidrule(lr){2-4}\cmidrule(l){5-7}
+Correctors' money & gap & speed now & half after & gap & speed now & half after \\ \midrule
+none & 30.0 & 1.00 & 8.3 months & 30.0 & 1.00 & 8.3 months \\
+a little & 23.1 & 0.99 & 8.9 & 26.3 & 1.14 & 7.1 \\
+more & 17.3 & 0.74 & 14.2 & 17.8 & 1.69 & 13.7 \\
+almost ample & 15.9 & 0.44 & 15.5 & 15.9 & 0.44 & 15.5 \\
+ample & 15.9 & 0.39 & 15.5 & 15.9 & 0.39 & 15.5 \\ \bottomrule
+\end{tabular}
+\caption{One mistake of 30 points, with no correctors' money and with four amounts of it. The gap is in points. The speed is that of the first moment, in per cent a year, divided by the speed at which the mistake itself fades. The four amounts are as 0.3 to 1 to 2 to 5, and money is ample from 2.31 on. Computed; from \WVII, Section~3.4.}\label{l:tab:map}
+\end{table}
+
+\emph{A speed measured today is no forecast.} Look at the row `more' on the right of the table. The gap closes much faster than the mistake fades, and somebody who measured that would expect it to halve in about five months. It takes almost fourteen, longer than if nobody had come, because the limit stops binding on the way and the gap goes over to the slow pace of correctors who are free. So a limit makes a gap quick at the moment. It need not make it short.
+
+How sure is this? That the gap becomes smaller or stays the same, and which way the speed goes, is proved for a simplified equation, the one for correctors who borrow little. That it is the right equation for them we have worked out and not proved. No real gap has been placed in this picture. Correctors whose wealth moves with their gains while a mistake fades are in \citet{xiong2001}, and that beyond a certain wealth more of it changes nothing is known too \known{\citealp{grombvayanos2002,grombvayanos2018,kondor2009}; there the gap is then closed, while here a gap is left, since the bill must still be paid}. We did not find in print that both signs can stand in one model, by what holds the correctors back; most of the sources in that search were read in passages only. What changes if correctors borrow much, or if the mistake moves at random, and what one could tell from their accounts, is told in \WVII, Sections 6.3, 6.4, 7.6 and~9.
+
+None of this says that more money for correction is bad. Where it lengthens the life of a gap, it also makes the gap smaller at every moment, and whoever has to buy in the meantime is better served by a gap of 16 points that lasts than by one of 30 that is gone sooner. But a long life is no proof that correctors were missing, and a short one is no proof that they were there.
+
+\subsection{An end at a stroke}\label{l:sec:stroke}
+
+Some visible mistakes do not only fade. A fund is wound up, or two papers are turned into one, and the gap is gone from one day to the next, on a day that nobody knew. What does the hope of such a day do in the meantime?
+
+Take another market than that of the last section. The mistake fades by 20 per cent a year, the bill is 2 per cent of wealth a year, and money is ample. The risk of the bet and the dislike of it are as before. A mistake of 80 points then shows as a gap of 70, and the gap falls by 8.7 points a year. Now let there also be a chance that all of it ends at one stroke, once in two years on average. The same mistake shows as a gap of 19, and while it is open it falls by a tenth of a point a year \ours{\WVII, Proposition~8.2; numbers invented and computed}. Somebody who watches for a year sees nothing happen, and may conclude that no correctors are there. In truth they hold the gap down, and they wait.
+
+The reason is that a part of their pay now comes on the day of the stroke, and the larger the gap, the larger that part. So they ask for less from the slow fall. They come at smaller gaps, and they press a large one down until it hardly moves. (If the bill is low enough, there is a size that no such gap can pass. Chapter~7 has that comparison.) If the stroke is the only end, the gap stands still altogether. It then lives on average as long as one waits for the stroke, however much money there is \ours{\WVII, Proposition~8.5, among gaps that make no jumps, stay within bounds and depend on time alone}. Under other conditions, with correctors who have little capital, do not mind risk and face none from news, such a gap has to widen while it is open \known{\citealp{kondor2009}}.
+
+It is the reverse of a rational bubble that may burst on any day (Section~2.5.5 has the bubble without a burst). There the holders are paid for the chance of the end by a price that rises faster as long as it lasts. Here the correctors are paid by the end itself, and the gap hardly moves before it. This comparison is ours. That bubbles with crashes can go together with rational buyers has long been known \known{\citealp{blanchardwatson1982}, abstract}. As before, the gap is measured from a value without pay for the risk of the bet.
+
+All this is for ample money, no limit on borrowing, no cost for each unit held and a mistake that does not move at random. The stroke takes the whole gap, always in the correctors' favour, and everybody knows how often such strokes come. Why it comes we do not explain. But a gap that stands still is no sign that nobody corrects it.
+
+\subsection{A prediction that failed}\label{l:sec:failed}
+
+The errors here are visible ones again. A candle burns so many centimetres an hour, however long it is. By Section~\ref{l:sec:map} a large visible gap should do the same where money is ample: it should lose the same number of points a year, whatever its size. That can be held against figures. Before we collected any we wrote down what would count. The yearly gain from betting on closing gaps should hardly grow with their size, less than half in proportion.
+
+The kind of gap with the best printed figures is the discount of closed-end funds: 462 funds in the United States and Canada that were alive in June 2001, followed from 1985 to 2001 \known{\citealp{flynn2005}, Table IV, working paper}. Table~\ref{l:tab:funds} sorts them by the size of the discount.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Discount & Gain a year & Standard error & Gain divided by yearly risk \\ \midrule
+10 to 15\% & 8.6\% & 1.8 & 1.26 \\
+15 to 20\% & 11.2\% & 2.5 & 1.22 \\
+20 to 25\% & 23.8\% & 3.5 & 1.94 \\
+25 to 30\% & 31.2\% & 7.1 & 1.52 \\
+30 to 35\% & 41.6\% & 11.5 & 1.67 \\ \bottomrule
+\end{tabular}
+\caption{What a bet on closing discounts gained. Our arithmetic from the monthly figures of \citet{flynn2005}, before the costs of trading; months are taken as independent of each other. The risk is that of each group's own monthly return.}\label{l:tab:funds}
+\end{table}
+
+The gain does not stay the same. It grows even more than in proportion: where the discount is 10 per cent larger, the gain is about 14 per cent larger (the exponent is 1.41, with a standard error of 0.16, over all discounts and premia of 10 per cent and more). By our own rule the prediction is refuted for this kind of gap \ours{\WVII, Section~11.1}. We had written down a second one, that the gain should be at most 0.45 times the yearly risk, for bills of up to 3.4 per cent of wealth a year. It was to count as refuted if two kinds of gap broke it by more than two standard errors, and we found figures for one kind only. So by the letter it stands. But the last column is far above it, between 1.2 and 1.9 before the costs of trading. That is far more than we would expect as pay for risk alone, and it speaks against reading these discounts as nothing else.
+
+That discounts say something about the later returns of such funds is an old subject \known{\citealp{pontiff1995}, which we have not been able to read}. Can the first be excused? The costs of trading grow much less than the gain: the difference between the buying and the selling price was 1.3 per cent at the usual discount and 2.3 at discounts of 29 to 30. Funds that were opened or wound up are missing from the figures, so sudden ends are missing. If a discount is measured with an error on the day of sorting, for instance because the fund's last price is old, the group with the largest discounts holds the largest errors, and it seems to close faster than it does. How much this adds at intervals of a month we have not worked out. The test also takes two things together, our rule and our guess of what correctors ask for the risk of such a bet, and it cannot tell which of the two failed. By the last section the hope of a sudden end should make large gaps fall more slowly, and not faster, so it is no excuse. If the correctors were short of money or held by a limit, large gaps would fall faster, but nothing that we read says that they were, and an excuse found afterwards counts for nothing. It is one working paper, and as far as we know no journal printed it. Still, the candle should not be put forward as a law of real gaps.
+
+\subsection{What a published half-life can show}\label{l:sec:half}
+
+Most studies of a visible gap print one number for its life, a half-life. They work it out from how much of a gap is on average still there some time later. A long one is often read as a sign that money for correction was missing, and a short one as a sign that it was there. Can the number carry that? Table~\ref{l:tab:half} shows one invented market three times, and only the correctors' money differs.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & \multicolumn{2}{c}{reported half-life, months} & a large gap has halved \\ \cmidrule(lr){2-3}
+ & no errors in the data, & small errors in the data, & after, \\
+Correctors' money & looks a year apart & looks 0.3 years apart & months \\ \midrule
+almost none & 8.3 & 7.4 & 7.1 \\
+some & 8.3 & 6.0 & 7.5 \\
+ample & 8.1 & 4.9 & 10.9 \\ \bottomrule
+\end{tabular}
+\caption{One market, two measures. The mistake halves in 8.3 months and also moves at random. In the first column a year lies between two looks at the gap. In the second it is 0.3 years, and each gap is measured with an error of typically 3.5 points. The third is the average time until a gap that began with a mistake of 53 points has halved for the first time. Invented numbers, computed; from \WVII, Section~10.1.}\label{l:tab:half}
+\end{table}
+
+Read the last row against the first. With ample money the half-life that a study would report has become shorter, and a large gap takes half as long again. Neither number is wrong. The study looks at all dates, and on most of them the gap is of ordinary size, while the last column begins with a large one. That the two can go opposite ways is proved for ample money against none, in a long record without errors in the data \ours{\WVII, Propositions 10.1 and~10.4}. In between it is computed.
+
+The first column tells more. It hardly moves. When the gap depends on the mistake alone and nothing disturbs the record, a reported half-life is never longer than that of the mistake behind the gap \ours{\WVII, Proposition~10.1; that no function of such a process fades more slowly than the process itself is known, \citealp{gebelein1941,lancaster1957}, which we have not opened}. In the cases that we computed the two were nearly equal, except where the mistake moves far more than the news. So the number shows how fast the mistake fades, and it barely sees the correctors.
+
+What does move it are mostly features of the record, and most of these effects are known. Errors in the measured gap that do not themselves last make it shorter \known{\citealp{chenengel2005}, abstract, for prices in shops}. In the market of Table~\ref{l:tab:half} the same errors with looks a year apart would give 8.0, 7.4 and 6.8 months in its three rows, where looks 0.3 years apart give 7.4, 6.0 and 4.9. So the errors count for more the shorter the time between two looks, and here the more money the correctors have \numbers.
+
+Looks that lie far apart can mislead the other way, and make a quick return seem slow \known{\citealp{taylor2001}, abstract}. A short record makes the number shorter as well, and how to correct for it has long been known \known{\citealp{andrews1993}, abstract}: where the true half-life is about two years, ten years of monthly data give a median estimate of about one \numbers. 
+
+Putting many series together lets the slow ones count for more, as has been shown for the prices of goods in different countries \known{\citealp{imbs2005}, Propositions 1 and~2}; how much it matters there is disputed \known{\citealp{chenengel2005}, abstract}. We add that then more money can lengthen the reported number although no pair has changed \ours{\WVII, Proposition~10.3}. And where the value is estimated, the gap is measured from that estimate. If the required return moves, the gap moves with it, and the half-life contains both (this we argue). What more money does to the number at short distances in time, when the correctors' own wealth moves, we have not worked out. All this is for gaps held open by a mistake that makes no jumps and fades by itself. How large these effects are in any published study we have not worked out. What a study could print so that its readers can judge is listed in \emph{The same thing at two prices}, Section~9.3.

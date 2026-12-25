@@ -1,1 +1,1 @@
-Edition v50.1: what our formula for the size of an error was tested on, corrected; one figure and one limit corrected; no new results
+Edition v51.0: four more chapters of the monograph written as one text each, and Chapter 4 in a new version; no new theorems
