@@ -97,6 +97,21 @@ a:hover {
   flex-wrap: wrap;
   gap: 0.35rem 1.1rem;
   font-size: 0.94rem;
+  flex-basis: 100%;
+}
+
+.repo {
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+}
+
+.repo:hover {
+  color: var(--surface);
+  background: var(--accent);
+  text-decoration: none;
 }
 
 .nav a {

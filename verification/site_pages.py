@@ -16,9 +16,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS, CONTENTS = ROOT / 'docs', 'monograph/README.md'
 GITHUB, SITE = 'https://github.com/sebthedoc/the-price-of-being-right/', 'https://sebthedoc.github.io/the-price-of-being-right/'
 MENU = (('index.html', 'Overview'), ('chapters/index.html', 'The monograph'), ('open-questions.html', 'Open questions'), ('checked.html', 'How it is checked'),
-        ('open-science.html', 'Open science'), ('history.html', 'Releases'), ('background.html', 'Background'))
-UNDER = {'method.html': 'checked.html', 'results-lean.html': 'checked.html', 'finding-5-verification.html': 'checked.html'}   # all other old pages: Background
-NAV = re.compile(r'<nav class="nav" aria-label="Main navigation">.*?</nav>', re.S)
+        ('open-science.html', 'Open science'), ('history.html', 'Releases'), ('about.html', 'About'))
+UNDER = {'method.html': 'checked.html', 'results-lean.html': 'checked.html', 'finding-5-verification.html': 'checked.html'}   # the other old pages have no mark in the menu; background.html lists them
+REPO = '<a class="repo" href="%s">View on GitHub</a>' % GITHUB.rstrip('/')
+NAV = re.compile(r'(?:<a class="repo"[^>]*>[^<]*</a>\s*)?<nav class="nav" aria-label="Main navigation">.*?</nav>', re.S)
 EDITION = re.compile(r'Edition v\d+\.\d+, \d+ [A-Z][a-z]+ \d{4}\.')
 ROW = re.compile(r'^\| (\d+) \| \[(.+?)\]\((.+?)/\) \| (.+?) \| (.+?) \| (.+?) \|$', re.M)
 UNKNOWN = re.compile(r'\$|<|\\|!\[|^\s*(?:```|~~~|>|\d+[.)] |[*+] |---+$|===+$)|^\s+\S')
@@ -131,9 +132,9 @@ def show(block, base, down=0):
 
 def menu(page):
     """The menu as seen from docs/PAGE."""
-    here = page if page in dict(MENU) else 'chapters/index.html' if page.startswith('chapters/') else UNDER.get(page, 'background.html')
+    here = page if page in dict(MENU) else 'chapters/index.html' if page.startswith('chapters/') else UNDER.get(page)
     up = '../' if page.startswith('chapters/') else ''
-    return '<nav class="nav" aria-label="Main navigation">\n%s\n      </nav>' % '\n'.join(
+    return REPO + '\n      <nav class="nav" aria-label="Main navigation">\n%s\n      </nav>' % '\n'.join(
         '        <a %shref="%s">%s</a>' % ('class="active" ' if to == here else '', up + to, name) for to, name in MENU)
 
 
