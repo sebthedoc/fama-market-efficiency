@@ -135,6 +135,7 @@ def figures():
             f['count_hours'] = format(c['agent_hours'], ',')
     rows = site_pages.rows()
     f['chapters'], f['contents'], f['start'] = site_pages.site_rows(rows, pages, 'chapters/'), site_pages.front_table(rows), start(rows, pages)
+    f['latest'] = site_pages.latest()
     for i in range(1, 10):
         f['pages_part%d' % i] = n(str(next((ROOT / PARTS).glob('the-theory-part-%d-*.pdf' % i)).relative_to(ROOT)))
     for k in ('reviews', 'works'):

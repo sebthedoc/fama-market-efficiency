@@ -2,7 +2,7 @@
 
 Whose money goes to whom when a price is wrong and when it is corrected?
 
-How settled is the answer? *Largely settled.* It is well documented that active traders as a group lose after costs, and that few funds show lasting skill. Why people go on trading at a loss is open. Ours: limits, in a model, on what knowledge can earn. They have not been tested.
+How settled is the answer? *Mostly settled.* It is well documented that active traders as a group lose after costs, and that few funds show lasting skill. Why people go on trading at a loss is open. Ours: limits, in a model, on what knowledge can earn. They have not been tested.
 
 Text: Written.
 

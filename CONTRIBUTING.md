@@ -129,7 +129,7 @@ A test of our limit on what correction can earn lacks one number: the size of th
 
 ### Task 10. Decide whether correctors who come and go freely can end their own pay
 
-This is about an error that everybody can see. In a model by De Grauwe and Grimaldi (2004), found by simulation, those who trade by the value lose after a large push and give it up, and the price stays far from the value. In the parts that we have read the number of traders is fixed there, and nobody pays a bill for being a corrector. Open, as far as we know, is the case in which correctors look ahead, come and go freely and pay a bill. Find a model of that case in which they drive out their own pay, or prove for a stated class of such models that they cannot.
+This is about an error that everybody can see. In a model by De Grauwe and Grimaldi (2004), found by simulation, those who trade by the value give up that rule after a large push, since the other rule has done better by what each earned less its risk, and the price stays far from the value. In the parts that we have read the number of traders is fixed there, and nobody pays a bill for being a corrector. Open, as far as we know, is the case in which correctors look ahead, come and go freely and pay a bill. Find a model of that case in which they drive out their own pay, or prove for a stated class of such models that they cannot.
 
 - *Where to start.* [Chapter 6](monograph/not-corrected/README.md), Sections 6.3.5 and 6.6, and Paul De Grauwe and Marianna Grimaldi, *Bubbles and crashes in a behavioural finance model*, Sveriges Riksbank Working Paper 164, 2004, page 15 of the PDF.
 - *What to return.* The model with all its assumptions, and a full proof or a counterexample with a program that computes it.

@@ -190,6 +190,12 @@ p {
   margin-bottom: 1.8rem;
 }
 
+.latest .time {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 .notice {
   background: var(--warn-bg);
   border-left: 4px solid var(--warn-border);
@@ -545,6 +551,10 @@ li {
   margin-bottom: 0;
 }
 
+.version {
+  margin: -0.6rem 0 1.2rem;
+}
+
 /* The ways to take part, one block each */
 .way {
   background: var(--surface);
@@ -556,6 +566,30 @@ li {
 
 .way h3 {
   margin-top: 0;
+}
+
+/* The list of chapters with what we add */
+.text-state {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.phone-label {
+  display: none;
+}
+
+table.adds th:nth-child(2) {
+  width: 15%;
+}
+
+table.adds th:nth-child(3) {
+  width: 20%;
+}
+
+table.adds th:nth-child(4) {
+  width: 32%;
 }
 
 /* Previous and next chapter */
@@ -659,7 +693,22 @@ li {
     padding-right: 0.4rem;
   }
 
-  table.chapters td:nth-child(4) {
+  .phone-label {
+    display: inline;
+    color: var(--accent);
+  }
+
+  table.adds .text-state {
+    display: inline;
+    margin-left: 0.5rem;
+  }
+
+  table.adds td:nth-child(5) {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  table.chapters:not(.adds) td:nth-child(4) {
     color: var(--muted);
     font-size: 0.94rem;
   }

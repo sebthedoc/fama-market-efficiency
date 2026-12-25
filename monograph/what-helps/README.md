@@ -2,7 +2,7 @@
 
 Which rules, contracts and penalties make prices less wrong, and how right should a price be?
 
-How settled is the answer? *Little evidence.* Rules for markets have mostly been judged by what they do to trading and to swings, and seldom by whether prices came nearer to value. Ours: a theory of how right a price should be when accuracy has to be paid for. It has not been tested.
+How settled is the answer? *Little studied.* Rules for markets have mostly been judged by what they do to trading and to swings, and seldom by whether prices came nearer to value. Ours: a theory of how right a price should be when accuracy has to be paid for. It has not been tested.
 
 Text: In preparation.
 

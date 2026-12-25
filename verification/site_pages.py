@@ -11,8 +11,15 @@ with --write it writes the pages, with --check it fails if one of them is behind
 
 Of Markdown it knows what these READMEs use: headings, paragraphs, lists with "- ", tables, links, *emphasis*, **strong** and
 `code`. At anything else, formulas too, it stops and names the line, so that nothing comes out wrong unseen.
+The page of a written chapter has nine parts in a fixed order (PARTS; the third is the box, which this program makes: how settled
+the answer is, the PDF and its pages). A README without "## The short answer" is still shown in the older
+form. In the new form the program also checks that the list of parts has the numbers and titles of chapter.tex, that the last change
+names the edition of chapter.tex, and that each doi stands in the sources.bib of the chapter.
+Every page of a chapter begins with a line that says which version it is: the edition of "text last changed in vX.Y" in chapter.tex and
+the time of its release. verification/chapter_versions.json keeps the fingerprint of the sections with that edition: if the sections
+change and the line in chapter.tex does not, the program stops.
 A chapter whose state does not begin with "Written" gets no link to a PDF in its own folder. Only the standard library is used."""
-import html, os.path, pathlib, re, sys
+import hashlib, html, json, os.path, pathlib, re, sys
 
 import release_times
 
@@ -25,7 +32,7 @@ UNDER = {'method.html': 'checked.html', 'results-lean.html': 'checked.html', 'fi
 REPO = '<a class="repo" href="%s">View on GitHub</a>' % GITHUB.rstrip('/')
 NAV = re.compile(r'(?:<a class="repo"[^>]*>[^<]*</a>\s*)?<nav class="nav" aria-label="Main navigation">.*?</nav>', re.S)
 EDITION = re.compile(r'Edition v\d+\.\d+, \d+ [A-Z][a-z]+ \d{4}\.')
-ROW = re.compile(r'^\| (\d+) \| \[(.+?)\]\((.+?)/\) \| (.+?) \| (.+?) \| (.+?) \|$', re.M)
+ROW = re.compile(r'^\| (\d+) \| \[(.+?)\]\((.+?)/\) \| (.+?) \| (.+?) \| (.+?) \| (.+?) \|$', re.M)
 UNKNOWN = re.compile(r'\$|<|\\|!\[|^\s*(?:```|~~~|>|\d+[.)] |[*+] |---+$|===+$)|^\s+\S')
 REPEATED = ('This is a part of Chapter 13,', 'This part is not yet written as one text.', 'To correct or extend this part,')   # said once, by the page of the chapter
 
@@ -34,12 +41,42 @@ def read(p):
     return (ROOT / p).read_text(encoding='utf-8')
 
 
+SCALE = ('Mostly settled', 'Partly settled', 'Disputed', 'Little studied', 'Open')   # the only words for how settled an answer is
+SETTLED = 'How settled is the answer in research?'
+ADDS = {}   # what we add, by chapter, from the contents page
+
+
 def rows():
-    """(number, title, folder, what it tells, how settled the answer is, state of the text) of each chapter, from the contents page."""
-    r = ROW.findall(read(CONTENTS))
+    """(number, title, folder, what it tells, how settled the answer is, state of the text) of each chapter, from the contents page.
+
+    The contents page has what we add in a column of its own (ADDS). The line "How settled is the answer?" on the page of a chapter
+    is that of the contents page, and may go on with "Ours: ..."; it is given here in full."""
+    r = []
+    for number, title, folder, tells, adds, settled, state in ROW.findall(read(CONTENTS)):
+        line = re.search(r'^How settled is the answer\? (.+)$', read('monograph/%s/README.md' % folder), re.M)
+        if not line or line[1] != settled and not line[1].startswith(settled + ' Ours: '):
+            sys.exit('monograph/%s/README.md: how settled the answer is, is not said as in %s' % (folder, CONTENTS))
+        if not re.match(r'\*(%s)\.\* [A-Z]' % '|'.join(SCALE), settled):
+            sys.exit('%s, chapter %s: how settled the answer is begins with one of these words: %s' % (CONTENTS, number, ', '.join(SCALE)))
+        ADDS[folder] = adds
+        r.append((number, title, folder, tells, line[1], state))
     if [int(x[0]) for x in r] != list(range(1, 15)):
         sys.exit(CONTENTS + ': the table does not have the chapters 1 to 14, one in each line')
     return r
+
+
+def scale():
+    """What the words of SCALE mean: the sentence and the list under the table of contents, whose home is the contents page."""
+    b = blocks(CONTENTS)
+    at = [i for i, x in enumerate(b) if x.startswith('How settled the answer is says ')]
+    if len(at) != 1 or tuple(re.findall(r'^- \*(.+?):\* .+\.$', b[at[0] + 1], re.M)) != SCALE or b[at[0] + 1].count('\n') != len(SCALE) - 1:
+        sys.exit('%s: under the table stands the sentence "How settled the answer is says ..." and a list of these words: %s' % (CONTENTS, ', '.join(SCALE)))
+    return b[at[0]], b[at[0] + 1]
+
+
+def linked(settled, base, to):
+    """How settled the answer is, with its word leading to what the word means."""
+    return re.sub(r'^<em>(.+?)\.</em>', r'<a href="%s#settled"><em>\1.</em></a>' % to, inline(settled, base))
 
 
 def written(state):
@@ -206,10 +243,20 @@ def chapter(i, all_rows, pages, edition):
     b = blocks(base + '/README.md')
     if b[0] != '# %s. %s' % (number, title) or b[2] != 'How settled is the answer? ' + settled or b[3] != 'Text: ' + state:
         sys.exit('%s/README.md: it does not begin with the title, the question, how settled the answer is and the state of the text, as they stand in %s' % (base, CONTENTS))
+    full = '## The short answer' in b
+    if full:
+        if not pdf:
+            sys.exit(base + '/README.md: the page in nine parts is for a written chapter')
+        new_form(b, base, number)
     out = ['<p class="breadcrumb"><a href="index.html">The monograph</a>, Chapter %s of %d</p>' % (number, len(all_rows)),
-           show(b[0], base), '<p class="lead">%s</p>' % inline(b[1], base),
+           show(b[0], base), '<p class="lead">%s</p>' % inline(b[1], base), stamp(row, full, edition),
            '<div class="callout">%s%s</div>' % ('<p><a href="%sblob/main/%s">Read the chapter (PDF, %d pages)</a></p>' % (GITHUB, pdf, pages[pdf]['pages']) if pdf else '',
-                                               '<p>How settled is the answer? %s</p>%s' % (inline(settled, base), '' if pdf else '<p>Text: %s</p>' % inline(short(state), base)))]
+                                               '<p>%s %s</p>%s' % (SETTLED, linked(settled, base, 'index.html'), '' if pdf else '<p>Text: %s</p>' % inline(short(state), base)))]
+    if full:
+        box = out.pop()
+        at = b.index('## ' + PARTS[2])   # the box stands after the short answer
+        out += [show(x, base) for x in b[4:at]] + [box]
+        b = b[:4] + b[at:]
     own = re.compile(r'\]\([^)/]+\.pdf\)')
     out += [show(x, base) for x in b[4:] if pdf or not own.search(x)]
     if folder == 'markets':
@@ -226,6 +273,8 @@ def chapter(i, all_rows, pages, edition):
             # a part that is only a list of what to read needs no heading above the list
             out += [show(x, sub, 2) for x in c[1:] if not x.startswith(REPEATED) and x != '## What to read today']
         out.append(last)
+    if full:
+        out[out.index('<h2>What changed last</h2>')] = '<h2 id="what-changed-last">What changed last</h2>'
     out.append('<p class="small-note">This page shows <a href="%stree/main/%s">the page of the chapter in the repository</a>.</p>' % (GITHUB, base))
     turn = lambda r, word, cls: '<a class="%s" href="%s.html"><span>%s</span> %s. %s</a>' % (cls, r[2], word, r[0], html.escape(r[1], quote=False))
     out.append('<nav class="turn" aria-label="Previous and next chapter">\n%s\n</nav>' % '\n'.join(
@@ -237,10 +286,24 @@ def contents(all_rows, pages, edition):
     out = []
     for x in blocks(CONTENTS):
         if ROW.search(x):
-            out.append('<div class="table-wrap"><table class="stack chapters">\n<thead><tr><th></th><th>Chapter</th><th>What it tells</th><th>How settled the answer is</th><th>Text</th></tr></thead>\n<tbody>%s</tbody>\n</table></div>' % site_rows(all_rows, pages, ''))
+            out.append('<div class="table-wrap"><table class="stack chapters adds">\n<thead><tr><th></th><th>Chapter</th><th>What it tells</th><th>What we add</th><th>%s</th></tr></thead>\n<tbody>%s</tbody>\n</table></div>' % (SETTLED, contents_rows(all_rows, pages)))
+        elif x == scale()[0]:
+            out.append(show(x, 'monograph').replace('<p>', '<p id="settled">', 1))
         else:
             out.append(show(x, 'monograph'))
     return page('index.html', 'The monograph', 'What drives market prices towards the right value, and why they can still stay wrong for a long time: one text in fourteen chapters.', '\n'.join(out), edition)
+
+
+def contents_rows(all_rows, pages):
+    """The rows of the list on docs/chapters/index.html: with what we add, and the PDF or the state under the title."""
+    out = []
+    for r in all_rows:
+        pdf = pdf_of(r, pages)
+        text = '<a href="%sblob/main/%s">PDF</a>, %d pages' % (GITHUB, pdf, pages[pdf]['pages']) if pdf else html.escape(short(r[5]), quote=False)
+        adds = '' if ADDS[r[2]] == 'In preparation.' else '<span class="phone-label">What we add: </span>' + inline(ADDS[r[2]], 'monograph')
+        out.append('<tr><td class="num">%s</td><td><a href="%s.html">%s</a><span class="text-state">%s</span></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+            r[0], r[2], html.escape(r[1], quote=False), text, html.escape(r[3], quote=False), adds or 'In preparation.', '<span class="phone-label">How settled in research: </span>' + linked(r[4].split(' Ours: ')[0], 'monograph', '')))
+    return '\n' + '\n'.join(out) + '\n'
 
 
 def site_rows(all_rows, pages, to):
@@ -256,11 +319,125 @@ def site_rows(all_rows, pages, to):
 def front_table(all_rows):
     """The table of contents in README.md of the repository."""
     word = lambda s: 'written' if written(s) else 'being rewritten' if s.startswith('Being rewritten') else 'in preparation'
-    return '\n\n| | Chapter | What it tells | How settled the answer is | Text |\n|---:|---|---|---|---|\n' + ''.join(
-        '| %s | [%s](%schapters/%s.html) | %s | %s | %s |\n' % (n, title, SITE, folder, tells, re.match(r'\*(.+?)\.\*', settled)[1], word(state)) for n, title, folder, tells, settled, state in all_rows) + '\n'
+    return '\n\n| | Chapter | What it tells | %s | Text |\n|---:|---|---|---|---|\n' % SETTLED + ''.join(
+        '| %s | [%s](%schapters/%s.html) | %s | %s | %s |\n' % (n, title, SITE, folder, tells, re.match(r'\*(.+?)\.\*', settled)[1], word(state)) for n, title, folder, tells, settled, state in all_rows) + '\n%s\n\n%s\n\n' % scale()
+
+
+PARTS = ['The question', 'The short answer', 'What research has found', 'What we bring', 'What is open', 'What is in the chapter', 'What changed last', 'Background texts']
+EVIDENCE = 'What the evidence says'   # may stand after "What we bring"
+
+
+def changed(base):
+    """(edition, date) in which the text of the chapter last changed: the edition from chapter.tex, its date from the change log."""
+    v = re.search(r'text last changed in (v\d+\.\d+)', read(base + '/chapter.tex'))
+    d = v and re.search(r'^## %s, (\d+ [A-Z][a-z]+ \d{4})\b' % re.escape(v[1]), read('releases/CHANGELOG.md'), re.M)
+    if not d:
+        sys.exit(base + '/chapter.tex: no "text last changed in vX.Y" with an edition that stands in releases/CHANGELOG.md')
+    return v[1], d[1]
+
+
+VERSIONS = ROOT / 'verification/chapter_versions.json'
+
+
+def versions(all_rows, edition):
+    """What verification/chapter_versions.json should hold: for each written chapter its edition and the fingerprint of its sections."""
+    old = json.loads(VERSIONS.read_text(encoding='utf-8')) if VERSIONS.exists() else {}
+    new = {}
+    for number, _, folder, _, _, state in all_rows:
+        if written(state):
+            base = 'monograph/' + folder
+            h = hashlib.sha256()
+            for f in sorted((ROOT / base / 'sections').glob('*.tex')):
+                h.update(f.name.encode() + b'\0' + f.read_bytes() + b'\0')
+            new[folder] = {'edition': changed(base)[0], 'sections': h.hexdigest()}
+            was = old.get(folder)
+            if was and was['sections'] != new[folder]['sections'] and was['edition'] == new[folder]['edition'] != edition:
+                sys.exit('%s/chapter.tex: the text has changed since %s, and the line "text last changed in" still says %s' % (base, was['edition'], was['edition']))
+    return json.dumps(new, indent=1, sort_keys=True) + '\n'
+
+
+def when(version, date):
+    """The moment at which the edition was released, in UTC, or its date alone as long as it has no release."""
+    t = release_times.stored().get(version)
+    return release_times.words(t) if t else date
+
+
+def stamp(row, full, edition):
+    """The line under the question: which version this is, and that the work goes on."""
+    base, state = 'monograph/' + row[2], row[5]
+    goes_on = 'This chapter is work in progress and is updated as the work goes on.'
+    if written(state):
+        text = 'Version of %s (edition %s). %s <a href="%s">What changed last</a>' % (when(*changed(base)), changed(base)[0], goes_on, '#what-changed-last' if full else '../history.html')
+    else:
+        v, d = re.fullmatch(r'Edition (\S+), (.+)\.', edition).groups()
+        text = 'Page of %s (edition %s). The chapter is %s, and this page is updated as the work goes on. <a href="../history.html">What changed last</a>' % (
+            when(v, d), v, 'being rewritten' if state.startswith('Being rewritten') else 'not yet written as one text')
+    return '<p class="small-note version">%s</p>' % text
+
+
+def outline(base, number):
+    """The parts of the text as (number, title, kind). A group of subsections has the numbers of its first and its last one."""
+    out, sec, sub, tex, before = [], 0, 0, read(base + '/chapter.tex'), None
+    while tex != before:   # a part may take in another part
+        before, tex = tex, re.sub(r'^\s*\\input\{(sections/[^}]+?)(?:\.tex)?\}', lambda m: read('%s/%s.tex' % (base, m[1])), tex, flags=re.M)
+    group = None
+    for kind, title in re.findall(r'^\\(section|subsection|group)\{(.+?)\}(?:\\label\{[^}]*\})?\s*$', tex, re.M):
+        title = re.sub(r'\\emph\{([^}]*)\}', r'\1', title).replace('`', "'")
+        if kind == 'section':
+            sec, sub, group = sec + 1, 0, None
+            out.append(['%s.%d' % (number, sec), title, kind])
+        elif kind == 'group':
+            group = [None, title, kind]
+            out.append(group)
+        else:
+            sub += 1
+            n = '%s.%d.%d' % (number, sec, sub)
+            out.append([n, title, kind])
+            if group:
+                group[0] = n if group[0] is None else group[0].split(' to ')[0] + ' to ' + n
+    return out
+
+
+def new_form(b, base, number):
+    """Stop unless the README has the parts in their order, and says of the text what the text says of itself."""
+    heads = [x[3:] for x in b if x.startswith('## ')]
+    if heads not in (PARTS, PARTS[:4] + [EVIDENCE] + PARTS[4:]):
+        sys.exit('%s/README.md: its headings are not, in this order: %s' % (base, '; '.join(PARTS)))
+    part = lambda name: b[b.index('## ' + name) + 1]
+    if not part('What changed last').startswith('Edition %s, %s. ' % changed(base)):
+        sys.exit('%s/README.md: "What changed last" does not begin with "Edition %s, %s."' % ((base,) + changed(base)))
+    tex = outline(base, number)
+    names = ['%s %s' % (n, t) for n, t, _ in tex]
+    listed = [l.strip('| ').split(' | ')[0] for l in part('What is in the chapter').split('\n')[2:]]
+    wrong = [x for x in listed if x not in names]
+    if wrong:
+        sys.exit('%s/README.md: the text has no part with this number and title: %s' % (base, '; '.join(wrong)))
+    if [x for x in names if x in listed] != listed:
+        sys.exit(base + '/README.md: the parts of the chapter do not stand in the order of the text')
+    for n, t, kind in tex:   # a section is there itself, or something in it is
+        if kind == 'section' and not any(x.split(' ')[0] == n or x.startswith(n + '.') for x in listed):
+            sys.exit('%s/README.md: "What is in the chapter" leaves out %s %s' % (base, n, t))
+    bib = read(base + '/sources.bib')
+    for doi in re.findall(r'\]\(https://doi\.org/([^)\s]+)\)', '\n'.join(b)):
+        if '{%s}' % doi not in bib:
+            sys.exit('%s/README.md: this doi is not in sources.bib of the chapter: %s' % (base, doi))
 
 
 FOLDERS = {r[2] for r in rows()}
+
+
+def latest(n=3):
+    """The newest editions for the front page: the time of the release and the first sentence of each in the change log."""
+    log, times, out = read('releases/CHANGELOG.md'), release_times.stored(), []
+    for part in re.split(r'^## (?=v\d)', log, flags=re.M)[1:n + 1]:
+        head, _, rest = part.partition('\n')
+        version, _, date = head.partition(', ')
+        first = re.match(r'(Edition .+?\.)(?= |$)', rest.strip().split('\n')[0])
+        if not first or not date:
+            sys.exit('releases/CHANGELOG.md: %s has no date, or does not begin with a sentence "Edition ..."' % version)
+        time = release_times.words(times[version]) if version in times else date
+        out.append('<li><span class="time">%s</span> %s</li>' % (time, inline(re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', first[1]), 'releases')))
+    return '\n' + '\n'.join(out) + '\n'
 
 
 def run(pages, edition, date, write):
@@ -279,6 +456,11 @@ def run(pages, edition, date, write):
                 sys.exit('docs/%s: the menu is not there once' % p.name)
             want[p.name] = EDITION.sub(line, NAV.sub(lambda m: menu(p.name), s))
     behind = []
+    now = versions(all_rows, edition)
+    if not VERSIONS.exists() or VERSIONS.read_text(encoding='utf-8') != now:
+        behind.append('verification/chapter_versions.json is behind the chapters')
+        if write:
+            VERSIONS.write_text(now, encoding='utf-8')
     for path, now, new in release_times.headings():   # the times of the releases in the change log; those of docs/history.html are in want
         if now != new and not path.startswith('docs/'):
             behind.append(path + ': a heading does not have the time of the release')

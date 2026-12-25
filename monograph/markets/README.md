@@ -2,7 +2,7 @@
 
 Can one theory of wrong prices hold for shares, houses, bets, coins and oil?
 
-How settled is the answer? *Uneven.* Some markets are well studied and others hardly at all. We have found no defensible ranking of markets by the size of their errors. Ours: the same questions put to nine kinds of markets.
+How settled is the answer? *Partly settled.* It differs from market to market: some are well studied and others hardly at all. We have found no defensible ranking of markets by the size of their errors. Ours: the same questions put to nine kinds of markets.
 
 Text: Written.
 

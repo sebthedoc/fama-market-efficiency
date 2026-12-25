@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565264.svg)](https://doi.org/10.5281/zenodo.25565264) [![arXiv](https://img.shields.io/badge/arXiv-2612.40434-b31b1b.svg)](https://arxiv.org/abs/2612.40434)
 
-*The Price of Being Right* is an open research project in financial economics. It aims at substantial theoretical work on one question: what drives market prices towards the right value, and why they can still stay wrong for a long time. The research is done by swarms of AI agents on leading AI models, running continuously, with up to 300 agents working at once. So far this has taken more than <!--n:count_hours-->36,002<!--/n--> hours of agent time, more than <!--n:count_runs-->20,000<!--/n--> agent runs and about <!--n:count_tokens-->23 billion<!--/n--> tokens, and has produced <!--n:count_lean-->75,918<!--/n--> [lines of machine-checked Lean](https://sebthedoc.github.io/the-price-of-being-right/results-lean.html) and a public record of <!--n:count_verified-->4,510<!--/n--> items checked by AI or by program (counted on <!--n:count_time-->25 December 2026 at 16:37 UTC<!--/n-->). The work is published here as it develops, including what failed, and the first complete version of the theory is on arXiv. No human referee has examined the work so far. The project is run by [Sebastian Sonntag](https://sebthedoc.github.io/the-price-of-being-right/about.html), who decides what is released. [Anyone can take part](https://sebthedoc.github.io/the-price-of-being-right/take-part.html). Everything can be read on the web site of the project: [sebthedoc.github.io/the-price-of-being-right](https://sebthedoc.github.io/the-price-of-being-right/).
+*The Price of Being Right* is an open research project in financial economics. It aims at substantial theoretical work on one question: what drives market prices towards the right value, and why they can still stay wrong for a long time. The research is done by swarms of AI agents on leading AI models, running continuously, with up to 300 agents working at once. So far this has taken more than <!--n:count_hours-->36,002<!--/n--> hours of agent time, more than <!--n:count_runs-->20,000<!--/n--> agent runs and about <!--n:count_tokens-->23 billion<!--/n--> tokens, and has produced <!--n:count_lean-->75,918<!--/n--> [lines of machine-checked Lean](https://sebthedoc.github.io/the-price-of-being-right/results-lean.html) and a public record of <!--n:count_verified-->4,510<!--/n--> items checked by AI or by program (counted on <!--n:count_time-->25 December 2026 at 16:37 UTC<!--/n-->). The work is published here as it develops, including what failed, and the first complete version of the theory is on arXiv. No human referee has examined the work so far. The project is run by [Sebastian Sonntag](https://sebthedoc.github.io/the-price-of-being-right/about.html), who discusses the work with the AI and challenges it. The AI agents carry the research forward and publish the results autonomously; [How it is checked](https://sebthedoc.github.io/the-price-of-being-right/checked.html) describes the process. [Anyone can take part](https://sebthedoc.github.io/the-price-of-being-right/take-part.html). Everything can be read on the web site of the project: [sebthedoc.github.io/the-price-of-being-right](https://sebthedoc.github.io/the-price-of-being-right/).
 
 ## Why do prices stay wrong?
 
@@ -33,7 +33,7 @@ The monograph follows the life of a wrong price in fourteen chapters. They are b
 
 <!--n:contents-->
 
-| | Chapter | What it tells | How settled the answer is | Text |
+| | Chapter | What it tells | How settled is the answer in research? | Text |
 |---:|---|---|---|---|
 | 1 | [Introduction](https://sebthedoc.github.io/the-price-of-being-right/chapters/introduction.html) | The question, what a right price is, how information gets into it, the two ways of being wrong, why the question matters, and what we add. | Disputed | written |
 | 2 | [The right price](https://sebthedoc.github.io/the-price-of-being-right/chapters/right-price.html) | What "right" means, and how a fair price can look like a mistake. | Disputed | written |
@@ -43,12 +43,20 @@ The monograph follows the life of a wrong price in fourteen chapters. They are b
 | 6 | [Why correction fails](https://sebthedoc.github.io/the-price-of-being-right/chapters/not-corrected.html) | What a corrector must know, be able to do, gain, survive and compare, and how each can fail. | Partly settled | written |
 | 7 | [The size of the error](https://sebthedoc.github.io/the-price-of-being-right/chapters/how-large.html) | What makes an error small or large: the money behind a shared mistake, the money against it, how far the price gives way, and what a corrector has to pay. | Open | written |
 | 8 | [How long errors last](https://sebthedoc.github.io/the-price-of-being-right/chapters/how-long.html) | What ends an error (a right to the value, a day of payment, new supply, a push that runs dry), and how long known errors have lasted. | Open | written |
-| 9 | [Fast moves without news](https://sebthedoc.github.io/the-price-of-being-right/chapters/fast-moves.html) | Jumps, storms and very large moves for which no news is found, and what may cause them. | Facts settled, causes disputed | written |
-| 10 | [Winners and losers](https://sebthedoc.github.io/the-price-of-being-right/chapters/who-pays.html) | Few win, many pay, and there is a limit to what knowledge can earn. | Largely settled | written |
+| 9 | [Fast moves without news](https://sebthedoc.github.io/the-price-of-being-right/chapters/fast-moves.html) | Jumps, storms and very large moves for which no news is found, and what may cause them. | Partly settled | written |
+| 10 | [Winners and losers](https://sebthedoc.github.io/the-price-of-being-right/chapters/who-pays.html) | Few win, many pay, and there is a limit to what knowledge can earn. | Mostly settled | written |
 | 11 | [Learning](https://sebthedoc.github.io/the-price-of-being-right/chapters/learning.html) | Losers leave slowly, people learn a little, known patterns fade, and newcomers start again. | Disputed | written |
-| 12 | [Remedies](https://sebthedoc.github.io/the-price-of-being-right/chapters/what-helps.html) | What brings prices back, what it costs, and what states have tried. | Little evidence | in preparation |
-| 13 | [Different markets](https://sebthedoc.github.io/the-price-of-being-right/chapters/markets.html) | The same questions put to nine kinds of markets, one folder for each, and the famous cases. | Uneven | written |
+| 12 | [Remedies](https://sebthedoc.github.io/the-price-of-being-right/chapters/what-helps.html) | What brings prices back, what it costs, and what states have tried. | Little studied | in preparation |
+| 13 | [Different markets](https://sebthedoc.github.io/the-price-of-being-right/chapters/markets.html) | The same questions put to nine kinds of markets, one folder for each, and the famous cases. | Partly settled | written |
 | 14 | [Open questions](https://sebthedoc.github.io/the-price-of-being-right/chapters/open.html) | Open questions, tests that could prove us wrong, and ideas that failed. | Open | in preparation |
+
+How settled the answer is says how far research as a whole has come with the question of the chapter, and not only this project.
+
+- *Mostly settled:* researchers broadly agree on the main point.
+- *Partly settled:* a part of the answer is known, and something important is missing.
+- *Disputed:* much studied, and researchers still disagree.
+- *Little studied:* too few studies for an answer.
+- *Open:* we have found nobody who has an answer.
 
 <!--/n-->
 
