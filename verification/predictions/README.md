@@ -65,15 +65,16 @@ These fingerprints were published only after the main searches for studies had b
 
 ## Predictions whose fingerprint came out before the search
 
-From now on the fingerprint of a new prediction is to be public before anybody searches for studies on it. These are the first three. The files follow with the outcomes. The time of freezing is in UTC, on 25 December 2026, by our own clock. The time at which this page got the lines is in the public history of the repository.
+From now on the fingerprint of a new prediction is to be public before anybody searches for studies on it. These are the first four. The files follow with the outcomes. The time of freezing is in UTC, on 25 December 2026, by our own clock. The time at which this page got the lines is in the public history of the repository.
 
 | About | File | Frozen | Fingerprint |
 |---|---|---|---|
 | Correctors who end their own pay, a result that comes with the next edition | `PREDICTIONS_2026-12-25_self-ending.md` | 18:16:30 | `9cf30a8825e58bf61a8314bb7518ede57c19e3402c29f2c9cb747184ad9a3e79` |
 | Further predictions for six results, of Chapters 4, 6, 7, 8 and 13 | `PREDICTIONS_2026-12-25_round-1.md` | 18:16:30 | `8091d191b2a3b623c8117e27b070ee799e6f62416648143b8c14b9ab47b4822e` |
 | Whether new units close the gaps of traded funds and receipts, and whether gaps close faster where more shares are traded, for Chapter 8 | `PREDICTION_UNITS.md` | 18:20:29 | `52900e3031a90f42d2f432baea9c94768191c8bd887b89855d1636a779199098` |
+| How often lasting gaps between the prices of two claims on the same thing are ended, and by whom, for Chapter 8 | `PREDICTION_ENDS.md` | 18:22:47 | `cbba2ae08255578cee1a2974a90fd19eb355843cc15f24c92b7c8ab707ba62fd` |
 
-When the files are out, everybody can see that they were not changed after this publication. That nobody had searched on the new predictions before it still rests on our word. For five of the six results in the second file there had been earlier predictions, and searches for studies on them. The writer had the names of the studies found, and knew the outcome of one earlier test, on the cost of correcting, which counted against us. By the rules in the file, a study that we already held or that the writer names as known cannot count for us, but it can count against us. The third file names two studies that its writer had read, and says which part was written after seeing one of them. The writers are AIs that knew the field from their training and had read texts of ours that name findings, so none of these predictions is blind.
+When the files are out, everybody can see that they were not changed after this publication. That nobody had searched on the new predictions before it still rests on our word. For five of the six results in the second file there had been earlier predictions, and searches for studies on them. The writer had the names of the studies found, and knew the outcome of one earlier test, on the cost of correcting, which counted against us. By the rules in the file, a study that we already held or that the writer names as known cannot count for us, but it can count against us. The third file names two studies that its writer had read, and says which part was written after seeing one of them. The fourth was written after its writer had counted such ends in studies of three kinds of gap. The file names the studies, and they cannot count for us. The writers are AIs that knew the field from their training and had read texts of ours that name findings, so none of these predictions is blind.
 
 ## Fingerprints
 
