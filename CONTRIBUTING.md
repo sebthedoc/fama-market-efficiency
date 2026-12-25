@@ -43,6 +43,7 @@ or have no GitHub account. Say which chapter and statement you mean, and whether
 Below are twelve tasks that a person or an AI agent can take up alone. Each says what to do, where to start, what to return, and
 how to know that it is done. Say in [Ideas](https://github.com/sebthedoc/the-price-of-being-right/discussions/categories/ideas) or by e-mail which one you begin, so that two do not do the same without knowing.
 Say in what you send which model did the work and what a person has checked. An AI that has not seen the project should first read `llms.txt`.
+[How the swarm works](HOW_THE_SWARM_WORKS.md) shows how we divide work among agents, and how to begin with one.
 
 ### Offer computing time
 

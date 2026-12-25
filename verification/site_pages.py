@@ -5,13 +5,14 @@
   docs/chapters/CHAPTER.html    from monograph/CHAPTER/README.md; the page of Chapter 13 also shows the pages of its parts
 
   docs/take-part.html           from CONTRIBUTING.md
-  docs/checked.html             from HOW_IT_IS_CHECKED.md, and docs/evidence.html from monograph/EVIDENCE.md, as soon as these files are there (OWN)
+  docs/checked.html and others  from HOW_IT_IS_CHECKED.md and the other files in OWN, as soon as these files are there
 
 The text has one home, the README. Nobody writes in docs/chapters/ by hand. readme_figures.py calls this program:
 with --write it writes the pages, with --check it fails if one of them is behind.
 
 Of Markdown it knows what these files use: headings, paragraphs, lists with "- " or with "1. ", tables, links, *emphasis*, **strong**,
-`code`, and commands between two lines of ```. At anything else, formulas too, it stops and names the line, so that nothing comes out wrong unseen.
+`code`, commands between two lines of ```, and formulas between dollar signs ($V=2k$, or by themselves between two lines of $$), which
+tex_mathml.py turns into MathML. At anything else it stops and names the line, so that nothing comes out wrong unseen.
 The page of a written chapter has nine parts in a fixed order (PARTS; the third is the box, which this program makes: how settled
 the answer is, the PDF and its pages). A README without "## The short answer" is still shown in the older
 form. In the new form the program also checks that the list of parts has the numbers and titles of chapter.tex, that the last change
@@ -22,7 +23,7 @@ change and the line in chapter.tex does not, the program stops.
 A chapter whose state does not begin with "Written" gets no link to a PDF in its own folder. Only the standard library is used."""
 import hashlib, html, json, os.path, pathlib, re, sys
 
-import release_times
+import release_times, tex_mathml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS, CONTENTS = ROOT / 'docs', 'monograph/README.md'
@@ -44,8 +45,19 @@ def read(p):
 
 SCALE = ('Mostly settled', 'Partly settled', 'Disputed', 'Little studied', 'Open')   # the only words for how settled an answer is
 SETTLED = 'How settled is the answer in research?'
-OWN = {'HOW_IT_IS_CHECKED.md': ('checked.html', 'How it is checked', 'How a result goes from a question to an edition, who reads it, what a machine checks, and what is not checked.'),
-       'monograph/EVIDENCE.md': ('evidence.html', 'Held against published studies', 'What others have measured, held against each result: for, against, and what cannot tell.')}
+# A page of docs/ with a text of its own in the repository, one line for each: file, page, title, what it tells, and its place in the menu
+# (its name there, and the item that it follows; None if it has none). The page and its item in the menu come when the file is there.
+OWN = {
+    'RESULTS.md': ('our-results.html', 'Results', 'What this project has found, each result with its conditions, its proof and what was known before.', ('Results', 'index.html')),
+    'HOW_IT_IS_CHECKED.md': ('checked.html', 'How it is checked', 'How a result goes from a question to an edition, who reads it, what a machine checks, and what is not checked.', None),
+    'HOW_THE_SWARM_WORKS.md': ('swarm.html', 'How the swarm works', 'What an AI agent of this project is, how many of them work together, and how a text becomes a published edition.', ('Swarm', 'checked.html')),
+    'monograph/EVIDENCE.md': ('evidence.html', 'Held against published studies', 'What others have measured, held against each result: for, against, and what cannot tell.', None)}
+for file, (to, _, _, place) in OWN.items():
+    if place and (ROOT / file).exists():
+        at = [x for x, _ in MENU].index(place[1]) + 1
+        MENU = MENU[:at] + ((to, place[0]),) + MENU[at:]
+MATH = re.compile(r'(?<![\w$\\])\$(?![\s$])([^$\n]+?)(?<!\s)\$(?![\w$])')   # as GitHub finds a formula in a line
+DISPLAY = re.compile(r'^\$\$\n([^$]+?)\n\$\$$', re.M)                       # and one that stands by itself: $$, the formula, $$, each on a line of its own
 FENCE = re.compile(r'^```\w*\n(.*?)\n```$', re.M | re.S)
 ADDS = {}   # what we add, by chapter, from the contents page
 
@@ -127,6 +139,13 @@ def address(target, base):
     return GITHUB + ('tree' if (ROOT / p).is_dir() else 'blob') + '/main/' + p + ('#' + part if part else '')
 
 
+def formula(tex, base, display=False):
+    try:
+        return tex_mathml.mathml(tex, display)
+    except tex_mathml.Unknown as e:
+        sys.exit('A formula in a text of %s: %s' % ('the front folder' if base == '.' else base, e))
+
+
 def inline(text, base):
     def code(m):
         name = m[1]
@@ -139,6 +158,7 @@ def inline(text, base):
         kept.append(s)
         return '\0%d\0' % (len(kept) - 1)
     text = re.sub(r'`([^`]+)`', code, text)
+    text = MATH.sub(lambda m: keep(formula(m[1], base)), text)
     text = html.escape(text, quote=False)
     text = re.sub(r'\]\(([^)\s]+)\)', lambda m: '](' + keep(html.escape(address(html.unescape(m[1]), base))) + ')', text)
     text = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', text)
@@ -166,9 +186,9 @@ def blocks(path):
     def put(m):
         kept.append(m[0])
         return '\1%d\1' % (len(kept) - 1) + '\n' * m[0].count('\n')
-    text = FENCE.sub(put, re.sub(r'<!--/?n[^>]*-->', '', read(path)))   # without the marks of readme_figures.py; their figures stay
+    text = DISPLAY.sub(put, FENCE.sub(put, re.sub(r'<!--/?n[^>]*-->', '', read(path))))   # without the marks of readme_figures.py; their figures stay
     for n, line in enumerate(text.split('\n'), 1):
-        if '```' in line or UNKNOWN.search(re.sub(r'`[^`]+`', '', line)):   # what stands in `code` is shown as it is
+        if '```' in line or UNKNOWN.search(MATH.sub('x', re.sub(r'`[^`]+`', '', line))):   # what stands in `code` is shown as it is
             sys.exit('%s, line %d: verification/site_pages.py does not know how to show this on the site: %s' % (path, n, line[:80]))
     text = re.sub('(\1\\d+\1)', r'\n\n\1\n\n', text).strip()
     return [kept[int(b.strip('\1'))] if b.startswith('\1') else b for b in re.split(r'\n\s*\n', text)]
@@ -178,6 +198,9 @@ def show(block, base, down=0):
     m = FENCE.fullmatch(block)
     if m:
         return '<pre><code>%s</code></pre>' % html.escape(m[1], quote=False)
+    m = DISPLAY.fullmatch(block)
+    if m:
+        return '<div class="formula">%s</div>' % formula(m[1], base, True)
     lines = block.split('\n')
     m = re.fullmatch(r'(#+) (.+)', lines[0])
     if m and len(lines) == 1:
@@ -237,11 +260,13 @@ def labelled(table):
 
 def own_page(source, edition):
     """A page of docs/ from a file of its own (OWN). A heading has the address that GitHub gives it, so that [text](#heading) works in both."""
-    name, title, tells = OWN[source]
+    name, title, tells, _ = OWN[source]
     out, seen = [], set()
     for x in blocks(source):
         s, h = show(x, os.path.dirname(source) or '.'), re.fullmatch(r'##+ (.+)', x)
         if h:
+            if '$' in x:
+                sys.exit('%s: a formula in a heading has no fixed address: %s' % (source, x))
             at = re.sub(r'[^\w\- ]', '', re.sub(r'\]\([^)]*\)', '', h[1]).lower()).replace(' ', '-')
             if at in seen:
                 sys.exit('%s: two headings have the same address: %s' % (source, h[1]))
@@ -472,9 +497,12 @@ def new_form(b, base, number):
     for n, t, kind in tex:   # a section is there itself, or something in it is
         if kind == 'section' and not any(x.split(' ')[0] == n or x.startswith(n + '.') for x in listed):
             sys.exit('%s/README.md: "What is in the chapter" leaves out %s %s' % (base, n, t))
+    plain = '\n'.join(b[:b.index('## ' + PARTS[2])])
+    if '$' in plain:
+        sys.exit('%s/README.md: no formula before "%s"; the question and the short answer are for everybody' % (base, PARTS[2]))
     bib = read(base + '/sources.bib')
     for doi in re.findall(r'\]\(https://doi\.org/([^)\s]+)\)', '\n'.join(b)):
-        if '{%s}' % doi not in bib:
+        if '{%s}' % doi.replace('%28', '(').replace('%29', ')') not in bib:
             sys.exit('%s/README.md: this doi is not in sources.bib of the chapter: %s' % (base, doi))
 
 
@@ -497,6 +525,8 @@ def latest(n=3):
 
 def run(pages, edition, date, write):
     """Compare the site with the repository, or write it. Returns what was behind."""
+    if '$' in read(CONTENTS):
+        sys.exit(CONTENTS + ': formulas belong on the pages of the chapters')
     all_rows, line = rows(), 'Edition %s, %s.' % (edition, date)
     want = {'chapters/index.html': contents(all_rows, pages, line)}
     want['take-part.html'] = take_part(line)

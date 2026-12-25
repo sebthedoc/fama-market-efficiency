@@ -159,6 +159,7 @@ def figures():
         'ledger_verified': format(sum(ledger.state(r) == 'verified' for r in items.values()), ','),
         'tokens_before': work['before']['tokens'].removeprefix('about '), 'lean_before': format(work['before']['lean_lines'], ','),
         'hours_before': format(work['before']['agent_hours'], ','),
+        'tokens_again': '%.0f per cent' % (100 * work['tokens_by_kind']['cache_read'] / work['tokens']), 'tokens_written': '%.0f million' % (work['tokens_by_kind']['output'] / 1e6),
     }
     c = work.get('counted')
     if c:   # the first paragraph

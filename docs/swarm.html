@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Made by verification/site_pages.py from HOW_THE_SWARM_WORKS.md. Change that file, not this one. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the swarm works | The Price of Being Right</title>
+  <meta name="description" content="What an AI agent of this project is, how many of them work together, and how a text becomes a published edition.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">The Price of Being Right</a>
+      <a class="repo" href="https://github.com/sebthedoc/the-price-of-being-right">View on GitHub</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="chapters/index.html">The monograph</a>
+        <a href="open-questions.html">Open questions</a>
+        <a href="checked.html">How it is checked</a>
+        <a class="active" href="swarm.html">Swarm</a>
+        <a href="open-science.html">Open science</a>
+        <a href="history.html">Releases</a>
+        <a href="take-part.html">Take part</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<h1>How the swarm works</h1>
+<p>This page describes how the work is done technically: what an AI agent of this project is, how many of them work together without getting in each other's way, what runs on which computer, and how a text becomes a published edition. Somebody who wants to build the like should be able to do so from it. What is checked, by whom, and how far the checks can be trusted is told on another page, <a href="checked.html">How it is checked</a>.</p>
+<h2 id="the-short-version">The short version</h2>
+<ul>
+<li>An agent is a session: one conversation of an AI model with a task, in a folder of files, with the right to run programs.</li>
+<li>The sessions form a tree. A lead divides the work, starts members, reads their reports and decides what comes next. A member can be a lead itself.</li>
+<li>What has to last stands in files under version control and not in a conversation. A session can stop at any moment, and another one can go on from the files.</li>
+<li>What a program can check is left to programs: how loaded a computer is, whether a file is the one that was handed over, whether an edition is complete.</li>
+<li>No person approves the single steps. The AI agents choose, do, check and publish the work. The author discusses it with them and challenges it.</li>
+<li>Much goes wrong. A list of real cases stands <a href="#what-goes-wrong">below</a>.</li>
+</ul>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#what-a-session-is">What a session is</a></li>
+<li><a href="#the-tree">The tree</a></li>
+<li><a href="#one-task-on-its-way">One task on its way</a></li>
+<li><a href="#how-a-task-is-written">How a task is written</a></li>
+<li><a href="#how-work-is-handed-over">How work is handed over</a></li>
+<li><a href="#when-a-conversation-gets-too-long">When a conversation gets too long</a></li>
+<li><a href="#the-watcher">The watcher</a></li>
+<li><a href="#several-computers">Several computers</a></li>
+<li><a href="#which-models">Which models</a></li>
+<li><a href="#how-sessions-keep-out-of-each-others-files">How sessions keep out of each other's files</a></li>
+<li><a href="#two-repositories">Two repositories</a></li>
+<li><a href="#how-an-edition-goes-out">How an edition goes out</a></li>
+<li><a href="#the-role-of-the-person">The role of the person</a></li>
+<li><a href="#what-it-has-taken">What it has taken</a></li>
+<li><a href="#what-goes-wrong">What goes wrong</a></li>
+<li><a href="#how-to-try-the-same">How to try the same</a></li>
+</ul>
+<h2 id="what-a-session-is">What a session is</h2>
+<p>A session is a language model that runs inside a coding agent, a program that lets the model act on a computer and not only answer. It gets a task as text. Then it works in steps: it reads a file, runs a command, looks at the result and decides on the next step. One such stretch of work, from a message to the final answer, is called a turn or a run. A turn can take seconds or hours. Afterwards the session is idle and costs nothing until a new message wakes it, and it still has its conversation.</p>
+<p>A session of ours can use:</p>
+<ul>
+<li>the files of the working folder, to read and to write;</li>
+<li>programs such as Python, LaTeX and Lean, and small programs that it writes itself;</li>
+<li>search on the web and in open lists of literature, and a browser for reading;</li>
+<li>version control with Git;</li>
+<li>the commands of the orchestration, for members, notes and long computations.</li>
+</ul>
+<p>It has no memory beyond its own conversation and the files. Two sessions of the same model know nothing of each other unless one writes something down that the other reads.</p>
+<h2 id="the-tree">The tree</h2>
+<p>The sessions are ordered as a tree by an orchestration tool of our own. It starts sessions, carries messages between them, and wakes a session when something has happened that it should know.</p>
+<pre><code>Top lead
+|- Watcher: looks for trouble
+|- Conversation: with the author
+|- Editor: builds the editions
+|- Lead of readings: the ledger
+|- Maker of the site
+|- Finder of articles
+|- Lead of chapters
+   |- Owner of a chapter
+   |- Second reader
+   |- Cold reader</code></pre>
+<p>This is the tree of 25 December 2026, simplified. Its rules are few:</p>
+<ul>
+<li>A lead starts a member by writing its name and its task at the end of an answer. The member begins at once, and nobody has to approve it.</li>
+<li>A report goes up one level only. When a member ends its turn, its lead is woken with what was said and done. The lead of the lead hears of it when the whole branch has stopped, or when the lead decides to report.</li>
+<li>An instruction goes down one level only, from a lead to its own members. If the member is at work, the instruction may have to wait until its turn ends. A lead can also stop a member at once.</li>
+<li>Anybody may send a short note to anybody else in the tree. It is information and no order.</li>
+<li>There are limits. At present at most 100 sessions may work at the same time, and the tree may be ten levels deep. Idle sessions do not count. A start beyond the limits is refused or waits for a person.</li>
+</ul>
+<p>Every session is told these rules when it starts, and also to start members sparingly, since each is a whole conversation of its own.</p>
+<h2 id="one-task-on-its-way">One task on its way</h2>
+<p>The example is Chapter 9 of the monograph, <a href="chapters/fast-moves.html"><em>Fast moves without news</em></a>. It was written on 25 December 2026. The times are in UTC.</p>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>Time</th><th>Who</th><th>What</th></tr></thead>
+<tbody>
+<tr><td>14:46</td><td><span class="phone-label">Who: </span>Editor in chief</td><td><span class="phone-label">What: </span>The brief is ready: the question in the terms of the field, the literature, the 16 older pieces that must be told, what is ours (almost nothing), and what to watch out for.</td></tr>
+<tr><td>15:03</td><td><span class="phone-label">Who: </span>Lead of chapters</td><td><span class="phone-label">What: </span>Gives the chapter to a session that has written a review on a related subject. First an outline only.</td></tr>
+<tr><td>by 15:07</td><td><span class="phone-label">Who: </span>Second reader</td><td><span class="phone-label">What: </span>Reads the outline and has eleven findings. One is that the brief itself uses a term wrongly. The owner enters all and tells the lead, who agrees and overrules the brief.</td></tr>
+<tr><td>about 15:10</td><td><span class="phone-label">Who: </span>Owner</td><td><span class="phone-label">What: </span>Writes the text, nine pages. Gaps are marked where nobody has read the work that should be cited.</td></tr>
+<tr><td>by 15:15</td><td><span class="phone-label">Who: </span>Others</td><td><span class="phone-label">What: </span>The second reader finds one wrong period and ten more points. The missing works are read, and one of them changes what the chapter may say.</td></tr>
+<tr><td>15:19</td><td><span class="phone-label">Who: </span>Cold reader</td><td><span class="phone-label">What: </span>A session that has not worked on the chapter judges it as a professor would judge a thesis: "Not yet". One of the main answers of the field is missing, no real event is told, and a figure disagrees with Chapter 7.</td></tr>
+<tr><td>15:30</td><td><span class="phone-label">Who: </span>Lead of chapters</td><td><span class="phone-label">What: </span>Decides on each point, in a file. A work that the cold reader names from memory enters only after somebody has read it.</td></tr>
+<tr><td>15:34 to 15:55</td><td><span class="phone-label">Who: </span>Owner, cold reader</td><td><span class="phone-label">What: </span>The revised chapter has 15 pages. The cold reader checks it against the first list of points and says yes, with one sentence to mend and some smaller remarks.</td></tr>
+<tr><td>15:56</td><td><span class="phone-label">Who: </span>Owner, lead</td><td><span class="phone-label">What: </span>The handover: a list of all files with their fingerprints, and one line on the state of the text. A record goes to the ledger.</td></tr>
+<tr><td>16:41</td><td><span class="phone-label">Who: </span>Editor</td><td><span class="phone-label">What: </span>Edition <code>v51.2</code> is released with the chapter.</td></tr>
+</tbody>
+</table></div>
+<p>The sections that went into the edition are those that were handed over, byte for byte. Anybody can test this: <code>python3 verification/ledger/ledger.py show chapter:monograph/fast-moves</code> prints their fingerprints, in record V-09089.</p>
+<p>The example also shows a gap. The sentences changed after the last check were not all read by another session. The handover says so, and the ledger lists the chapter as "repaired, not read again". That is a part of the price of going from brief to publication in two hours.</p>
+<h2 id="how-a-task-is-written">How a task is written</h2>
+<p>A fresh session knows only what its task says and what the files say. A good task has these parts:</p>
+<ol>
+<li><em>The aim</em>, and what the result is for.</li>
+<li><em>What to read first</em>, by name and in order. Common rules stand in files of their own, so that every task can point to them: how we write, which words are used for what, what the ledger asks for.</li>
+<li><em>Where to write.</em> One folder, and nothing outside it.</li>
+<li><em>What is settled already</em>, so that it is not opened again, and which rule holds if two files disagree.</li>
+<li><em>What must not be done:</em> publish, change the work of others, cite a work that nobody has read, invent a number.</li>
+<li><em>What to hand over</em>, with the names of the files.</li>
+<li><em>When it is done:</em> a test that the session can run itself, or a question that a reader will ask.</li>
+<li><em>How much it may use:</em> how many processes, how long, how many pages for the report.</li>
+</ol>
+<p>An abridged task in this form:</p>
+<pre><code>You are the second reader of Chapter N.
+You have not worked on it.
+Read first:  rules/COMMON, rules/TERMS
+Then read:   chapterN/chapter.pdf
+             chapterN/CHANGED (what is new)
+Do:          compare each new sentence with
+             the source named beside it.
+Write:       chapterN/READING, nothing else.
+             What must change first, each point
+             with place, reason, new wording.
+Do not:      change the chapter, or read again
+             what the ledger calls verified.
+Done when:   every line of CHANGED has a verdict.
+Report:      ten lines: verdict, what is weak,
+             what you could not decide.</code></pre>
+<p>The small piece comes before the whole: an outline is read before a chapter is written, and a long computation is tried on a small case.</p>
+<h2 id="how-work-is-handed-over">How work is handed over</h2>
+<p><em>Reports.</em> The last answer of a turn is the report. It is short and names the files with the work. A lead does not have to believe it: it can open the files, compare versions or run the test again.</p>
+<p><em>Fingerprints.</em> Whoever hands over files gives the SHA-256 of each, a number that changes if a single character changes. The program that takes a chapter into an edition computes the numbers again, and stops if one differs. So a version that was changed after the handover does not go out unnoticed.</p>
+<p><em>Replacements.</em> A correction to a text of another session is not made there. It is written as a pair: the old words and the new words. A program enters the pairs, and stops if the old words do not stand in the text exactly once.</p>
+<p><em>Notes and decisions.</em> A session that has changed something on which another one depends tells it directly, in a sentence or two. Decisions are written down with their reason. Each verification ends with a record in the <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">ledger</a>, so that no session has to ask whether something has been read.</p>
+<h2 id="when-a-conversation-gets-too-long">When a conversation gets too long</h2>
+<p>A model can only take in a limited amount of text at once. A session that has worked for hours reaches this limit. The coding agent then replaces the older part of the conversation by a summary, and the session goes on. This is routine: of the 250 sessions in the logs of one computer from 24 December to the evening of 25 December 2026, 137 went through it at least once, one of them 43 times, 678 times in all.</p>
+<p>A summary loses details. It can also carry a mistake on, in the voice of a fact. Therefore:</p>
+<ul>
+<li>What matters is in files before the summary is made.</li>
+<li>After a summary the session looks at the files again before it relies on what it remembers.</li>
+<li>A lead sees only the reports of its members. Their long outputs stay with them, and the lead's own conversation lasts longer.</li>
+<li>When a swarm ends, its last lead writes a handover for the next one: what is published, what is under way, and which rules hold.</li>
+</ul>
+<h2 id="the-watcher">The watcher</h2>
+<p>One small session has the only task of seeing that the work goes on. Most of the watching is done by a program and not by a model. Every few minutes the program asks two things:</p>
+<ul>
+<li>Are enough sessions at work? If the work stands still, the lead is woken.</li>
+<li>Is a computer overloaded? The line is a load of 1.5 for each processor core, and short memory counts as well.</li>
+</ul>
+<p>Only if a line is crossed does the program run the watcher, on a small and cheap model. The watcher writes to the lead what is wrong and what could be done. It changes nothing itself.</p>
+<p>Without the watcher the tool reports a member that did not start, an instruction that did not arrive, and a member that has been silent for long. A lead can also ask which processes are really alive on each computer.</p>
+<h2 id="several-computers">Several computers</h2>
+<p><em>Own machines.</em> The main folder is on one computer, and most sessions work there. Two others have been used too, mostly for long computations. A session on another machine shares no files with the rest. It gets the files it needs when it starts, and its results are copied back into a separate folder, where they are looked at before anybody uses them.</p>
+<p><em>Long computations.</em> When a session answers, its turn ends, and with it all programs that it has started. A long computation is therefore started as a job, with an estimate of the time, and runs on by itself. When it ends, the session is woken with the result, the time used and the last lines of the output. If the job takes much longer than estimated, the session is woken once to look.</p>
+<p>Rules for heavy work: one thread for each process when several run side by side, only a part of the cores for one session, and intermediate results on disk, so that a run can be taken up again.</p>
+<p><em>Lent computers.</em> Anybody can offer computing time, and each computer is approved before it is used. What runs there is only shell commands in a container that the lender starts and can stop. The lent computer gets none of our keys, only one for its own connection, and no access to our files, and it cannot reach the sessions. Each job begins in an empty folder, which is deleted when its result has been fetched, and only text comes back. The lender can read every command, so nothing private is ever put in one. We treat what comes back as the word of a stranger, and a sample is to be computed again on a machine of our own. So far this has been tried with one computer and one test job, and no result of the project rests on it. If you want to lend time, see <a href="take-part.html#offer-computing-time">how to take part</a>.</p>
+<h2 id="which-models">Which models</h2>
+<p>Up to edition <code>v40.1</code> models of several families took part, among them Astra, Gemini (with Carbon) and Claude. Since then the work has been done with Claude models in four sizes. Of the 250 sessions named above, 167 ran mainly on Opus 5.6, 77 on Sonnet 5.6, 4 on Fable 5.2 and 2 on Haiku 5.5.</p>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>Size</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>Large (Opus)</td><td>leading, hard proofs, readings of hard proofs, decisions on texts, editions</td></tr>
+<tr><td>Middle (Sonnet)</td><td>writing from given material, looking up sources and figures, computations, routine checks</td></tr>
+<tr><td>Largest (Fable)</td><td>rarely: advice on the direction of the whole, and an assessment</td></tr>
+<tr><td>Small (Haiku)</td><td>the watcher</td></tr>
+</tbody>
+</table></div>
+<p>There are two reasons for more than one size. The first is cost and speed: most tasks do not need the strongest model, and limits of use are reached sooner with it. The second is that a reader of another size may see what the writer did not. This reason is weak here, since all four are of one family and <a href="checked.html#what-independent-means-here">can share blind spots</a>.</p>
+<h2 id="how-sessions-keep-out-of-each-others-files">How sessions keep out of each other's files</h2>
+<p>Many sessions share one folder on one computer. No program locks the files. What keeps order is a set of habits:</p>
+<ul>
+<li>Each task names one folder, and the session writes only there. A reader writes findings into another file and leaves the text alone.</li>
+<li>Finished work is never edited in place. New work gets a new folder, and what has been handed over is copied to a frozen place.</li>
+<li>Members do not commit to version control. The lead does, with a message that says what changed.</li>
+<li>The clone of the public repository is read-only for everybody except the session that publishes. A change to it is prepared as a patch in a separate copy.</li>
+<li>Each build or test makes a temporary copy of its own. Two builds in one folder have disturbed each other.</li>
+</ul>
+<p>Git could do some of this with branches and merges, and for programs that is the usual way. In a long text two changes can fit together line by line and contradict each other in meaning, so we give each text one owner.</p>
+<h2 id="two-repositories">Two repositories</h2>
+<p>The <em>working repository</em> is private. It holds drafts, tasks, reports, readings, failed attempts, notes on articles and outputs of computations. Much of it is unfinished or was never checked.</p>
+<p>The <a href="https://github.com/sebthedoc/the-price-of-being-right">public repository</a> holds what a reader needs: texts with their sources, proofs, programs, the ledger, the releases and this site. Nothing goes from the first to the second by itself. Before each edition a program counts names of internal folders and private paths in most of the files. It does not stop the edition, and it leaves out the ledger. Some records in the ledger therefore name reports that a reader cannot open.</p>
+<h2 id="how-an-edition-goes-out">How an edition goes out</h2>
+<p>An edition is made by programs that the editor, a session, has written and keeps up. They are not public, but most of the checks that they call are. The steps:</p>
+<ol>
+<li>Two fresh clones of the public repository are made, one to change and one to compare with.</li>
+<li>Chapters that have been handed over are taken in. The program checks each fingerprint, the line on the state of the text, and that no working file is among them.</li>
+<li>Corrections are entered as pairs of old and new words. The PDFs are built from their sources.</li>
+<li>The pages are made. Each page of a chapter, the page <a href="checked.html">How it is checked</a> and this one have a single source in the repository, and a program makes the web page from it. Figures are counted from the files and written into the text by program.</li>
+<li>Eleven groups of quick checks run side by side on copies: claims, links and figures, the scan of Lean, checksums, the ledger, printed numbers, the files compared with the edition before, and others.</li>
+<li>The result is one patch with one fingerprint. It is tried on yet another fresh clone, and the outcome must be identical to the tree that was tested.</li>
+<li>The patch is applied to the public repository, committed and released. GitHub then runs its own checks, and Zenodo archives the release with a DOI.</li>
+<li>A last program enters the DOI and the time of release, and the ledger gets its new records.</li>
+</ol>
+<p>From <code>v41.0</code> to <code>v51.2</code> this gave 19 editions in less than 21 hours, on 24 and 25 December 2026. Small changes to the site go out between editions in the same way: as a patch, tried on a fresh clone. These checks test the package and not the truth of a theorem (<a href="checked.html#how-an-edition-is-published">more on this</a>).</p>
+<h2 id="the-role-of-the-person">The role of the person</h2>
+<p>The author, Sebastian Sonntag, is the discussion partner of the AI and its challenger. He asks, doubts, proposes and rejects. He is responsible for the text.</p>
+<p>He does not hand out the tasks, approve the steps or release the editions. The agents do this under a standing permission. They may decide everything that lies within the aim. A question that only he can answer goes to a list that waits for him, with a recommendation. Meanwhile the work goes on, if possible with the recommendation, and he can change the course later. He talks with the swarm through a session of its own, so that this does not fill the conversation of the lead.</p>
+<h2 id="what-it-has-taken">What it has taken</h2>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th></th><th>Up to <code>v40.1</code></th><th>In all, up to 25 December 2026 at 17:23:10 UTC</th></tr></thead>
+<tbody>
+<tr><td>Tokens</td><td><span class="phone-label">Up to <code>v40.1</code>: </span>about 15.3 billion</td><td><span class="phone-label">In all, up to 25 December 2026 at 17:23:10 UTC: </span>about 24.0 billion</td></tr>
+<tr><td>Hours of agent time</td><td><span class="phone-label">Up to <code>v40.1</code>: </span>35,800</td><td><span class="phone-label">In all, up to 25 December 2026 at 17:23:10 UTC: </span>36,012</td></tr>
+</tbody>
+</table></div>
+<p>A token is a piece of text, often a part of a word. What came after <code>v40.1</code> is counted by program, the tokens from the logs of one computer, so they are a lower bound. Of the tokens counted there 95 per cent are text that a model had already read and read again: at each step a model takes in its whole conversation anew. Newly written were about 60 million.</p>
+<p>The hours need care. They add up how long the turns were open, waiting included, and nearly all of them come from the first three swarms, whose turns could stay open for many hours. The logs that are still there on three computers show less. If gaps of less than ten minutes count as work, the Claude sessions in the folders of this project were active for 749 hours in December, up to the afternoon of 25 December, with at most 70 of them in the same five minutes. Other models and lost logs are not in this number. So the hours in the table say how long turns were open, and not how long agents worked. That up to 300 agents have worked at once, as the front page says, is what the author has observed; the logs that are left neither confirm nor refute it.</p>
+<p>We have no figure for the money or the electricity that the whole work has used.</p>
+<h2 id="what-goes-wrong">What goes wrong</h2>
+<p>All of these happened in this project. The times are in UTC.</p>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>What</th><th>A real case</th><th>What we do against it</th></tr></thead>
+<tbody>
+<tr><td>Stale patch</td><td><span class="phone-label">A real case: </span>On 25 December the patch for <code>v51.2</code> was ready, and small changes to the site went out in the meantime: seven in 17 minutes. At least three times the patch no longer fitted and had to be made anew.</td><td><span class="phone-label">What we do against it: </span>A patch names the state on which it was made. It stops if it no longer fits, or if a checksum is wrong afterwards. One command makes it again. Before an edition the public repository is kept still.</td></tr>
+<tr><td>The same work twice</td><td><span class="phone-label">A real case: </span>On 24 December one computer had two queues for the same long certificate, and computed the same pieces twice for more than two and a half hours. The watcher had warned, and the lead had not acted.</td><td><span class="phone-label">What we do against it: </span>One queue for each computation, which skips finished pieces. Before anything is verified the ledger is asked whether it has been done.</td></tr>
+<tr><td>A wrong report</td><td><span class="phone-label">A real case: </span>A session reported that a proof in Lean covered a certain case. A reader showed that it did not, and the session corrected its report.</td><td><span class="phone-label">What we do against it: </span>A report is a claim. Somebody else opens the file.</td></tr>
+<tr><td>A check that cannot fail</td><td><span class="phone-label">A real case: </span>Some programs printed an error and still ended as if all were well.</td><td><span class="phone-label">What we do against it: </span>They now stop. Wrong inputs were fed to 13 programs on purpose. Ten stopped as they should in the first trial, and three with long runs were left for later.</td></tr>
+<tr><td>Limits of use</td><td><span class="phone-label">A real case: </span>On 25 December, from 14:38 to 14:41, eleven sessions were cut off in the middle of their work, since a limit of use was reached.</td><td><span class="phone-label">What we do against it: </span>The work is in files, so a session can be told to look at what it has written and to go on. When capacity is short, the lead says what comes first.</td></tr>
+<tr><td>Overloaded computer</td><td><span class="phone-label">A real case: </span>On 25 December at 08:22 the main computer had a load of 66 on 14 cores. The watcher reported it at three checks in a row before it had an effect, and the first pause held only briefly.</td><td><span class="phone-label">What we do against it: </span>A line that a program measures, and few processes for each session. It still happens.</td></tr>
+<tr><td>Lost message</td><td><span class="phone-label">A real case: </span>Some instructions did not reach their member, and nobody noticed for some minutes.</td><td><span class="phone-label">What we do against it: </span>They are sent again with the words "if you already received this, carry on". The tool reports an instruction that did not arrive.</td></tr>
+</tbody>
+</table></div>
+<p>Some faults are harder to see, and no program finds them:</p>
+<ul>
+<li><em>Agreement.</em> Members tend to confirm what their lead seems to expect. So a reader is not told what we hope for, and an assessor is not told earlier marks.</li>
+<li><em>Growth of claims.</em> When a result passes from proof to chapter to summary, conditions fall away. Somebody has to compare the last form with the first. <a href="checked.html#one-error-from-beginning-to-end">One such case</a> is told in full on the other page.</li>
+<li><em>Busywork.</em> A swarm can always find something to do. We now ask first whether it would matter if a question were solved, and start nothing if the answer is no.</li>
+</ul>
+<h2 id="how-to-try-the-same">How to try the same</h2>
+<p>You do not need our tool. The simplest form is a loop, and this project began with one. On 11 October 2026 a small program ran two kinds of rounds in turn on a draft: in one a session judged the text and wrote down what was missing and what to do next, in the other a new session did the next step. All that the rounds shared was in a few files. The log of that day has 47 rounds, one of which ended in an error.</p>
+<p>To build it you need a coding agent that can be started from a command line, a folder under Git, and these files:</p>
+<ul>
+<li><code>AIM</code>: the question, and when the work is good enough;</li>
+<li><code>STATE</code>: what has been done and what is open;</li>
+<li><code>REVIEW</code>: written anew in each round of judging, with one next step at the end;</li>
+<li><code>QUESTIONS</code>: what only a person can answer;</li>
+<li><code>DONE</code>: written by the judging session when the aim is reached, and the loop ends;</li>
+<li><code>STOP</code>: written by you, and the loop ends.</li>
+</ul>
+<p>An agent that nobody watches can delete files or send things. Run it in a container or under a user account of its own, without keys that it does not need, and with a limit of time and cost for each round.</p>
+<p>Then add one thing at a time, and only when you miss it:</p>
+<ol>
+<li><em>A reader who is not the writer.</em> A second session with another task, and if you can, another model.</li>
+<li><em>Folders with one owner</em>, as soon as two sessions run at once. For programs, a branch or a working tree of its own for each session.</li>
+<li><em>A lead</em> that divides, compares and decides. Begin with two or three members.</li>
+<li><em>Checks by program</em> that stop with an error. Feed each of them a wrong input once, to see that it can fail.</li>
+<li><em>A record of what has been verified.</em></li>
+<li><em>A watcher and limits</em>, when the work runs while you sleep: sessions at once, load of the computer, and what no session may do without you.</li>
+</ol>
+<p>The tool matters less than the habits: a clear task, files in place of memory, one owner for each text, and a reader who tries to show that it is wrong.</p>
+<p>If you want to try it on our question, there are <a href="take-part.html#ready-tasks">ready tasks</a> that one agent can take up alone, each with where to start, what to return and when it is done.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sebastian Sonntag, Tampere University. Edition v51.2, 25 December 2026. Text CC BY 4.0; code Apache 2.0.
+    No independent human referee has examined the results.</p>
+  </footer>
+</body>
+</html>

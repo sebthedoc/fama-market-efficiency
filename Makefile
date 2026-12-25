@@ -61,6 +61,7 @@ verify-mr-radii:
 
 verify-docs:
 	$(PYTHON) verification/check_docs.py
+	$(PYTHON) verification/tex_mathml.py
 	$(PYTHON) verification/readme_figures.py --check
 
 # The shared libraries are not shipped. Each is built next to the program that loads it.

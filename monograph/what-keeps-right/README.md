@@ -21,7 +21,7 @@ What we bring is the size of the error that remains, in a model of errors that o
 ## What research has found
 
 - *Crowds can be good judges.* At a show in Plymouth 787 people guessed the weight of an ox. The middle guess was 1207 pounds, and the ox weighed 1198 (Galton, *Nature*, 1907).
-- *A shared mistake does not cancel.* Let each person be wrong by typically 50 per cent, and let the correlation of any two mistakes be 0.01. The average of ten thousand people is then wrong by 5.02 per cent, and that of a billion by 5.00. The formula is known ([Clemen and Winkler, 1985](https://doi.org/10.1287/opre.33.2.427)). Jack Treynor wrote in 1987 that market efficiency is a premise and not a conclusion ([Treynor, 1987](https://doi.org/10.2469/faj.v43.n3.50)).
+- *A shared mistake does not cancel.* Let each person be wrong by typically 50 per cent, and let the correlation of any two mistakes be 0.01. The average of ten thousand people is then wrong by 5.02 per cent, and that of a billion by 5.00. In symbols, if each of $N$ people has the same weight, mistakes are zero on average over many cases, a mistake is typically of the size $\sigma$, and any two mistakes have the correlation $\rho$, the mean square of the average mistake is $\sigma^{2}\left(\frac{1-\rho}{N}+\rho\right)$. The first part cancels as the number grows, and the second does not contain the number. The formula is known ([Clemen and Winkler, 1985](https://doi.org/10.1287/opre.33.2.427)). Jack Treynor wrote in 1987 that market efficiency is a premise and not a conclusion ([Treynor, 1987](https://doi.org/10.2469/faj.v43.n3.50)).
 - *Competition removes errors.* This is the answer of Eugene Fama ([1965](https://doi.org/10.2469/faj.v21.n5.55)). In the same year he also asked whether the estimates of investors are independent of each other, and saw no strong reason to expect it ([Fama, 1965](https://doi.org/10.1086/294743)).
 - *It cannot remove all of them if knowledge costs money.* Otherwise nobody would be paid for finding out (Grossman and Stiglitz, *American Economic Review*, 1980). Albert Kyle built the market in which this is usually studied ([Kyle, 1985](https://doi.org/10.2307/1913210)).
 - *Risk and other people's money stand in the way.* A fund manager can be right and still lose the clients before the price comes back ([Shleifer and Vishny, 1997](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x)).
@@ -33,11 +33,140 @@ Much speaks for prices that are kept right. On average the price of a share seem
 
 All of this is proved in models, and no human referee has examined the proofs. None of it says that a given real price is wrong, or by how much.
 
-- *The error that free entry leaves.* The price is the best estimate that the public can make from the orders that it sees. Very many correctors, each of them small, know the value and do not mind risk. Each hires the means to trade once and for good, at the same cost for each unit. One unit lets a person trade at a pace equal to the gap between value and price, and to trade twice as fast costs four times as much. If the error without correctors would be larger, the average squared error is then exactly twice the cost of a unit, whatever the kind of news and however strong the noise (the orders of people who know nothing special). A factor of two was known before us from models of a single round of trade (Verrecchia, *Econometrica*, 1982; [Kyle, 1989](https://doi.org/10.2307/2297551)), where it comes from the fear of risk. Ours is the equality for news of any kind, and that no strategies leave a smaller error and still cover these bills. With another kind of bill, or another cost of trading, something else is left.
-- *A ceiling on what knowledge can earn.* What correctors take in, others lose. If nobody can trade on news before it happens, all correctors together cannot earn more than a limit set by the noise, the news and the error. The limit is on what they take in on average over a long time, before their costs, and it is highest when the price is nearly right. So an accurate price can be dear to trade at. The account of variance behind it is elementary; ours is to read it as a limit for all strategies.
-- *How many come.* Suppose that learning one secret costs a fee, that all who pay it learn the same, and that people see who has come before them and do not decide by lot. The secret comes out by surprise, nobody minds risk, and each trades in proportion to the gap that they see. When trading hardly pauses, one corrector comes and no more, for almost any fee that one could bear. That people who know the same thing race each other was known (Holden and Subrahmanyam, *Journal of Finance*, 1992). In an example, more frequent trading leaves the price less right.
-- *How a crowd can lose a shared mistake.* Let the people of a very large crowd lean on one shared mistake to different degrees. Let each know their own degree, how the degrees are spread over the money, and how strong the noise is, and let all the money learn from the price. Then the price can settle where the error vanishes as the noise does. In substance this was known for traders who move the price: by our reading it follows from a theorem of [Lambert, Ostrovsky and Panov (2018)](https://doi.org/10.3982/ECTA12635). For traders who do not move it we did not find it in print, in a search that was not exhaustive. The conditions are strong, and number alone does not do it.
-- *What pays for an error that everybody sees.* A corrector is paid in one of two ways: the value is handed over, or the price comes round. In an example a thing pays 100 in three years, nobody asks for interest or minds risk, and holding any position costs 3.4 per cent of its price a year. Then nobody has a reason to act at any price between 90.3 and 110.7. The principle is that of Bruce Tuckman and Jean-Luc Vila (*Journal of Finance*, 1992), who have it for a fixed cost per unit; the limits here are for a cost that is a share of the price.
+Each result stands first in words and then in symbols. The first four are about hidden errors and start from one market, that of Kyle (1985). The bills differ. The capacity $T$ and its cost belong to the first result alone. The next two hold whatever the correctors pay, and in the fourth there is one fee and trading itself is free.
+
+### The market in symbols
+
+The value at the time $t$ is $\mu_t$. The correctors together order $X_t$ per unit of time. The orders of the others are the noise $\sigma_z\thinspace dZ_t$, where $Z$ is a Brownian motion (small independent pushes, one after the other) and $\sigma_z$ is its strength. It is the plain expected value, with nothing taken off for risk. The public sees only the total flow of orders $Q$, and the price $p_t$ is the value to be expected given the flow so far. So the price is right relative to what the public knows, and its error is hidden:
+
+$$
+dQ_t=X_t\thinspace dt+\sigma_z\thinspace dZ_t
+$$
+
+$$
+p_t=\mathbb{E}\left[\mu_t\mid Q_s,\enspace s\le t\right]
+$$
+
+A corrector hires the capacity $T$ once, at the cost $k$ for each unit, and pays $kT$ for it per unit of time. An order $x_t$ costs $\frac{x_t^{2}}{2T}$ to trade. Dates count with weights $w_t$ that do not increase and add up to one: they stand for discounting, or for the chance that the market is still open. The error of the price is the mean square
+
+$$
+V=\int_{0}^{\infty}w_t\thinspace\mathbb{E}(\mu_t-p_t)^{2}\thinspace dt
+$$
+
+and $V_0$ is what it would be if nobody traded on information. A typical error of 9 per cent is the root of such a mean square. This is Section 4.3.5.
+
+### The error that free entry leaves
+
+The price is the best estimate that the public can make from the orders that it sees. Very many correctors, each of them small, know the value and do not mind risk. Each hires the means to trade once and for good, at the same cost for each unit. One unit lets a person trade at a pace equal to the gap between value and price, and to trade twice as fast costs four times as much. If the error without correctors would be larger, the average squared error is then exactly twice the cost of a unit, whatever the kind of news and however strong the noise (the orders of people who know nothing special). A factor of two was known before us from models of a single round of trade (Verrecchia, *Econometrica*, 1982; [Kyle, 1989](https://doi.org/10.2307/2297551)), where it comes from the fear of risk. Ours is the equality for news of any kind, and that no strategies leave a smaller error and still cover these bills. With another kind of bill, or another cost of trading, something else is left.
+
+In symbols, if $V_0\gt 2k$, there is exactly one equilibrium, and in it
+
+$$
+V=2k
+$$
+
+If $V_0\le 2k$, nobody comes and the error is $V_0$. The reason for the number is one line. Whatever a corrector orders, the gain from a gap $\mu-p$ is at most
+
+$$
+x(\mu-p)-\frac{x^{2}}{2T}\le\frac{T}{2}(\mu-p)^{2}
+$$
+
+so a unit of capacity earns at most $\frac{V}{2}$ and costs $k$. People come until the two are equal. What had to be proved is that nothing else enters: not the law of the news, not $\sigma_z$, and not what the correctors remember.
+
+- *Conditions.* The news may follow any law, but does not depend on the noise, and $V_0$ is finite and not zero. The price is the public's best estimate from the flow alone. Correctors know the value as it stands and not the news to come, do not mind risk, and are so many that none of them moves the price alone. Each hires one amount for good, and the others do not see how much.
+- *All strategies.* If any number of correctors, small or large, trade by any strategies, and each covers the bills, then $V\ge 2k$. This needs that each hires one amount for good, and that neither who hires nor how much is left to chance.
+- *Where.* Section 4.3.6. The proof is Theorem B.2 in [*How wrong can a price be?, appendices*](../../proofs/from-the-works/how-wrong-can-a-price-be-appendices.pdf).
+
+### A ceiling on what knowledge can earn
+
+What correctors take in, others lose. If nobody can trade on news before it happens, all correctors together cannot earn more than a limit set by the noise, the news and the error. The limit is on what they take in on average over a long time, before their costs, and it is highest when the price is nearly right. So an accurate price can be dear to trade at. The account of variance behind it is elementary; ours is to read it as a limit for all strategies.
+
+In symbols, let news add variance to the value at the rate $\Sigma$, and let the value return to its usual level at the rate $a$. If the long-run mean square of the error is $V$, all correctors together take in, on average over a long time and before their costs, at most
+
+$$
+\sigma_z\sqrt{\Sigma-2aV}
+$$
+
+per unit of time. This is highest at $V=0$, a price that is always right. It falls to nothing at $V=\frac{\Sigma}{2a}$, the error with no correction at all.
+
+- *Conditions.* Nobody trades on news before it happens, and the orders of the others tell nothing about the value. The strength $\sigma_z$ is the same at all times, and all mean squares are finite. Over a short time the error at the start adds to the limit; in the long run it counts for nothing. The news may come in jumps. Each unit is counted at its value, so it is taken for granted that the corrector is paid in the end.
+- *Where it fails.* If somebody sees the value even a moment ahead, trading is free, and normally distributed news keeps trickling in, there is no ceiling at all.
+- *Where.* Section 4.3.8. The proof is Theorem 2.1 in [*When correction stops*](../not-corrected/background/when-correction-stops.pdf).
+
+### The effort that accuracy takes
+
+A second limit says how much must be traded to keep a price near the value. It does not follow from the first and needs a proof of its own. A small error needs large orders, also when knowledge is free. In symbols, let $U$ be the mean square, on average over a long time, of the part of the correctors' orders that the public did not foresee. Then
+
+$$
+V\cdot U\ge\sigma_z^{2}\left(\Sigma-2aV\right)
+$$
+
+- *Conditions.* This one needs more than the ceiling does. The news is normally distributed and keeps trickling in, as a Brownian motion does, and what is still to come does not depend on anything that somebody knows. If the news comes in lumps, less effort can be enough. After the start the public sees the total flow of orders and nothing else. The noise does not depend on the value, on the news, on what the correctors know, or on what the public knows at the start, all taken together. $V$ is again the average over a long time.
+- *Where.* Section 4.3.9. The proof is Theorem CC.2 in [*The core text*](../../proofs/core-text/the-core-text.pdf).
+
+### How many come
+
+Suppose that learning one secret costs a fee, that all who pay it learn the same, and that people see who has come before them and do not decide by lot. The secret comes out by surprise, nobody minds risk, and each trades in proportion to the gap that they see. When trading hardly pauses, one corrector comes and no more, for almost any fee that one could bear. That people who know the same thing race each other was known (Holden and Subrahmanyam, *Journal of Finance*, 1992). In an example, more frequent trading leaves the price less right.
+
+In symbols, let $S$ be the mean square of the public's error about the secret at the start, let the secret come out at the rate $\nu$, so that it lives $\frac{1}{\nu}$ on average, and let trading take place at intervals of the length $\Delta$. For every fee $K$ with
+
+$$
+K\lt\sigma_z\sqrt{\frac{S}{2\nu}}
+$$
+
+exactly one corrector comes once the intervals are short enough. The right side is what one corrector could earn without a pause. The mean square of the error, averaged over the life of the secret, tends to
+
+$$
+\frac{S}{3}\quad\text{as}\quad\Delta\to 0
+$$
+
+whatever the fee is, so the typical error is then 58 per cent of the first. The share one third is due to Caldentey and Stacchetti (*Econometrica*, 2010).
+
+- *Conditions.* There is one secret, normally distributed, and it comes out with the same chance at every moment, whatever it is and however people trade. The fee is the only bill: orders cost nothing to trade. It is above zero, and at least two could pay it. People decide once, at the start, whether to pay. Each trades for their own profit.
+- *Where it fails.* If people decide by lot, two may meet or nobody may come. If nobody can see who has entered and trading is frequent, the range of fees with a single corrector disappears.
+- *Where.* Section 4.3.10. The proof is Theorem CC.3 in [*The core text*](../../proofs/core-text/the-core-text.pdf).
+
+### How a crowd can lose a shared mistake
+
+Let the people of a very large crowd lean on one shared mistake to different degrees. Let each know their own degree, how the degrees are spread over the money, and how strong the noise is, and let all the money learn from the price. Then the price can settle where the error vanishes as the noise does. In substance this was known for traders who move the price: by our reading it follows from a theorem of [Lambert, Ostrovsky and Panov (2018)](https://doi.org/10.3982/ECTA12635). For traders who do not move it we did not find it in print, in a search that was not exhaustive. The conditions are strong, and number alone does not do it.
+
+This is another market than the one above, and nobody in it knows better. In symbols, for one shared mistake: what a correct reading of the public facts gives is $\mu$, the mistake is $f$, and a person who leans on it by the degree $\beta$ reads $\mu+\beta f+u$, where $u$ is a mistake of their own. The price is $p$. If the degrees $\beta$ are not all equal over the money, then
+
+$$
+\mathbb{E}(p-\mu)^{2}\to 0\quad\text{as}\quad\sigma_z\to 0
+$$
+
+where $\sigma_z$ is now the typical size of the noise in supply. This mean square falls slowly, in proportion to $\sigma_z^{2/3}$. If all have the same degree $\beta$, and it is not zero, an error stays however small the noise is. This case is not new: for traders who do not move the price, [Lou and others (2019)](https://doi.org/10.1016/j.jet.2019.05.004) show that the price then comes, as the noise vanishes, as near as all readings together allow. In our symbols:
+
+$$
+\mathbb{E}(p-\mu)^{2}\ge\left(\frac{1}{\sigma_0^{2}}+\frac{1}{\beta^{2}\sigma_f^{2}}\right)^{-1}
+$$
+
+Here $\sigma_0^{2}$ and $\sigma_f^{2}$ are the variances of $\mu$ and of $f$.
+
+- *Conditions.* Everything is normally distributed and independent, and prices are linear in what people know. The crowd is without end, and no degree is beyond some limit. All the money that trades on a reading learns from the price and draws the right conclusion from it, and readings cost nothing.
+- *Where.* Section 4.3.3. The proof is Theorem 8.2 in [*A billion investors*](../going-wrong/background/a-billion-investors.pdf).
+
+### What pays for an error that everybody sees
+
+A corrector is paid in one of two ways: the value is handed over, or the price comes round. In an example a thing pays 100 in three years, nobody asks for interest or minds risk, and holding any position costs 3.4 per cent of its price a year. Then nobody has a reason to act at any price between 90.3 and 110.7. The principle is that of Bruce Tuckman and Jean-Luc Vila (*Journal of Finance*, 1992), who have it for a fixed cost per unit; the limits here are for a cost that is a share of the price.
+
+In symbols, let the value $v$ be paid on a day that is $\tau$ years away, and let a position cost the share $h$ of its price a year. If nobody can gain by acting, then
+
+$$
+e^{-h\tau}\thinspace v\le p\le e^{h\tau}\thinspace v
+$$
+
+Also the other way: from every price between the two limits there is a path on which nobody gains. With $v=100$, $h=0.034$ and $\tau=3$ the limits are 90.3 and 110.7. If nobody knows the day, and such things are paid out at the rate $d$ a year, whatever else happens, the limits with $h\lt d$ are
+
+$$
+\frac{d}{d+h}\thinspace v\le p\le\frac{d}{d-h}\thinspace v
+$$
+
+With $d=0.25$ they are 88 and 116. If $h\ge d$, there is no upper limit, and the lower one stays. That a contract without a fixed end has a finite price only while the cost of holding stays below the rate of payment is known for perpetual futures (Ackerer, Hugonnier and Jermann, 2024, a working paper). If nothing is ever paid and the error is not expected to change, every price can stand.
+
+- *Conditions.* Everybody knows the value. Interest is zero, nobody minds risk, and the cost comes on top of any return that people ask for. It falls on what is bought and on what is sold short. If the day is unknown, the price is not expected to grow beyond every limit.
+- *Where.* Section 4.3.13. The proof is Theorem 3.1 in [*What helps*](../what-helps/background/what-helps.pdf).
 
 ## What is open
 

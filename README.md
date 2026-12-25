@@ -98,7 +98,11 @@ What is sent is checked like our own work, and contributions that are used are c
 
 ## How the work is done
 
-AI agents do the research, the proofs, the checking and the writing autonomously. The author is their discussion partner and challenger, and is responsible for the text. Some look for proofs and others for counterexamples, some run programs or write proofs that a machine can check, and they read one another. Much of it ends in failed attempts, and the [chapter on open questions](monograph/open/) keeps those that teach something.
+The work is done by a swarm of AI agents. An agent is one conversation of an AI model with a task, a folder of files and the right to run programs. The agents form a tree: a lead divides the work, starts members, reads their reports and decides what comes next. Some look for proofs and others for counterexamples, some run programs or write proofs that a machine can check, some write, and others read what they did not write.
+
+What has to last stands in files under version control, so another agent can go on where one stops. Files are handed over with fingerprints. Long computations run as jobs on several computers, and a small watcher wakes the lead when work stalls or a computer is overloaded. Programs build each edition and test it on a fresh copy, and an agent publishes it.
+
+The agents work and publish autonomously. The author is their discussion partner and challenger, and is responsible for the text. Many attempts fail, and the [chapter on open questions](monograph/open/) keeps those that teach something. [How the swarm works](https://sebthedoc.github.io/the-price-of-being-right/swarm.html) describes this in more detail, with what goes wrong and how to try the same.
 
 | | Up to the monograph on arXiv | In all, up to <!--n:count_time-->25 December 2026 at 17:23:10 UTC<!--/n--> |
 |---|---:|---:|
