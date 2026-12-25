@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5256 items, 7861 records.
+5256 items, 7863 records.
 
 | State | Items |
 |---|---:|
@@ -2126,7 +2126,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `co:thm:all` | Concealment: repairs read | proof-read | 2026-12-24 20:35 | claude-opus-5-6 | pass | 2 |
 | `co:thm:small` | Concealment: repair read | proof-read | 2026-12-24 20:35 | claude-opus-5-6 | pass | 2 |
 | `co:thm:strict` | Concealment: repair read | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 3 |
-| `competitive-horizon/numbers` | Table and simulated rows of the competitive horizon | numbers | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
+| `competitive-horizon/numbers` | Table and simulated rows of the competitive horizon | numbers | 2026-12-25 12:41 | claude-opus-5-6 | pass | 4 |
 | `competitive-law/cl:eq:dev` | Entropy step for a deviation | proof-read | 2026-12-24 22:31 | not recorded | pass | 1 |
 | `competitive-law/cl:prop:close` | Closing the market with payers | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
 | `competitive-learning/rl:prop:secret` | Competitive learning: secret purchases | proof-read | 2026-12-24 22:49 | claude-opus-5-6 | pass | 1 |
@@ -4895,7 +4895,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v410/front/p5` | Front text of Part 5 (theorems in words, imports, edits) | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
 | `v410/front/p6` | Front text of Part 6 (abstract, introduction, imports) | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
 | `v410/front/p7` | Part 7 as text (abstract, introduction, imports, edits) | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
-| `v410/front/p8` | Part 8 front text, imports and edits | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
+| `v410/front/p8` | Part 8 front text, imports and edits | proof-read | 2026-12-25 12:39 | claude-opus-5-6 | pass | 4 |
 | `v410/front/p9` | Repaired words of v410/front/p9 | proof-read | 2026-12-25 12:21 | claude-opus-5-6 | pass | 3 |
 | `v410/gated-deviation` | Proposition: no integrability is needed (from the cube-root memo read) | own-derivation | 2026-12-24 11:46 | not recorded | pass | 1 |
 | `v410/ge-module-text` | Module sec_law4_existence_ceiling: section on what is missing and wording | own-derivation | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
