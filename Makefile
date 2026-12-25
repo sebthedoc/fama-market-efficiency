@@ -65,6 +65,7 @@ verify-docs:
 	$(PYTHON) verification/check_docs.py
 	$(PYTHON) verification/tex_mathml.py
 	$(PYTHON) verification/readme_figures.py --check
+	$(PYTHON) verification/evidence.py verify --root monograph
 
 # What is staged or committed is compared with the newest edition. See releases/HOW_TO_RELEASE.md.
 check-release:

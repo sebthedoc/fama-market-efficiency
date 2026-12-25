@@ -1,0 +1,46 @@
+[
+ {
+  "result": "5.B",
+  "first": "speaks against",
+  "now": "mixed",
+  "ground": "test",
+  "condition": "The file asks that \"b must be measured apart from whether the market settled\". The first verdict rested on b read as 0.87 to 0.99 in four markets that ran away. There b was fitted on the same prices up to the top, where a ceiling on forecasts pressed it down. What is left is one study that points both ways. The frozen file does not name such a ceiling.",
+  "where": "Bao and others, pp. 5 and 23; Bao and Hommes, pp. 12 and 17; Hennequin and Hommes, p. 439; READING.md, A 1 to A 3, F and G"
+ },
+ {
+  "result": "5.B",
+  "study": "baohennequinhommesmassaro2020",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "test",
+  "condition": "The prediction holds \"Where b can be measured\", and the file asks that \"b must be measured apart from whether the market settled\". Here no forecast above 1,000 was accepted and b was fitted up to the top of the bubble. By two programs of ours a true b of 1.5 to 1.9 would there be read as about 0.7 to 1.0. The frozen file does not name such a ceiling.",
+  "where": "p. 5; p. 23 and Tables D.1 to D.3, pp. 23-24; READING.md, A 1, F and G"
+ },
+ {
+  "result": "5.B",
+  "study": "baohommes2019",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The file asks that \"b must be measured apart from whether the market settled\". Here b was fitted on the same prices that settled or not. The printed rules also have a term that we had left out, and with it the one market that calmed down lies at the border, at 0.99 on average.",
+  "where": "pp. 12 and 17, Table 5; READING.md, A 2"
+ },
+ {
+  "result": "5.C",
+  "study": "frehengoetzmannrouwenhorst2013",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "Against us are \"tops that come as a rule with news about the value\", and \"one must count news also on other days\". This is one case, nobody counted news on other days, and most of the news is dated after the turn in London.",
+  "where": "working paper of 2009, pp. 15-17; READING.md, A 4, and H, point 2"
+ },
+ {
+  "result": "5.D",
+  "study": "haruvynoussair2006",
+  "first": "cannot tell",
+  "now": "mixed",
+  "ground": "page",
+  "condition": "Changed at the last look, when the full article was read; the first verdict rested on the abstract alone. Prices fell when short sales were let in, as we say, but past the value and were as far off as before, which we do not say.",
+  "where": "Table II, p. 1132, and pp. 1133-1135; READING.md, last look, point 3"
+ }
+]

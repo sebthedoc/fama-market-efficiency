@@ -16,7 +16,7 @@ A price is wrong, relative to some information, by its distance from what that i
 
 A corrector must know that a price is wrong, be able to act, gain by acting, hold out until the gain comes, and have something to compare the price with or do without. If one of these is missing, the price can stay where it is. For visible errors the field speaks of *arbitrageurs* and of the *limits of arbitrage*. For hidden errors it speaks of *informed traders*, and of *noise traders*, whose losses pay them. How much the obstacles explain is disputed: by one view only gaps of about their own size, by the other far larger errors.
 
-What we bring is strongest for hidden errors, and it is proved in models where news keeps coming and the means to trade are hired. If each of many small traders knows one part of the value, none of them can beat the price by much, and it can still be far from what all of them know together. And cheaper correction can end in the worst price, if those whose losses pay the correctors give up at a loss below what a right price would cost them, and if many small correctors do not reckon with that. For visible errors we have cases in which nobody comes, each because of a bill, a delay or a rule that was there before. Whether correctors of a visible error can end their own pay, as they can for a hidden one, we do not know.
+What we bring is strongest for hidden errors, and it is proved in models where news keeps coming and the means to trade are hired. If each of many small traders knows one part of the value, none of them can beat the price by much, and it can still be far from what all of them know together. And cheaper correction can end in the worst price, if those whose losses pay the correctors give up at a loss below what a right price would cost them, and if many small correctors do not reckon with that. For visible errors we have six cases in which nobody comes, each because of a bill, a delay or a rule that was there before. In one model correctors of a visible error end their own pay, in another way than those of a hidden one: they take away the fall of the price that would have taught a mistaken crowd, and the error stays because it was corrected. That a crowd learns in this way is assumed and not measured.
 
 ## What research has found
 
@@ -30,11 +30,11 @@ What we bring is strongest for hidden errors, and it is proved in models where n
 
 ## What we bring
 
-These results are proved in models, and no human referee has examined the proofs. The numbers in the examples are invented, and we know of no market that has been shown to stand beyond one of the borders. The first two results are about visible errors, the others about hidden ones, and nothing shown for one kind is used for the other. Each stands first in words and then in symbols, but for the last, which stays in words.
+These results are proved in models, and no human referee has examined the proofs. The numbers in the examples are invented, and we know of no market that has been shown to stand beyond one of the borders. The first three results are about visible errors, the others about hidden ones, and nothing shown for one kind is used for the other. Each stands first in words and then in symbols, but for the last, which stays in words.
 
 The bills differ from result to result: a share of wealth a year that always runs, an amount of money for each period, a rent for the capacity to trade, and an amount for being there at all. A figure from one result does not hold for another.
 
-From the second result on, the error is measured by its mean square $V$. A typical error of 9 per cent is the root of such a mean square.
+In the second result and in those on hidden errors, the error is measured by its mean square $V$. A typical error of 9 per cent is the root of such a mean square.
 
 ### Paid while waiting
 
@@ -79,6 +79,28 @@ If $N\le 0$, nobody comes and $V=\varphi$. In every case $V$ is at least the sma
 - *Conditions.* The best public estimate moves by independent normal steps with $\omega^{2}\gt 0$. The mistake is normally distributed and steady over time, with $0\lt\rho\lt 1$ and $\varphi\gt 0$, and does not depend on the news. The cost is above zero. Correctors decide from the laws of the mistake and the news alone, not from earlier prices, so their number is the same in each period. The mistaken money buys in proportion to the gap between what it believes and the price. The net supply of the security is zero. The outcome is the only one among steady prices whose risk over a period is constant.
 - *Where it fails.* The formula is not for correctors who see the error before they decide. For them an error is left too, but its size is computed and not proved.
 - *Where.* Section 6.3.3. The proof is that of Proposition 11.6 in [*A billion investors*](../going-wrong/background/a-billion-investors.pdf).
+
+### Corrected, and wrong because of it
+
+In a model of ours, correctors of an error that everybody can see take away their own pay. A thing is worth 0. A crowd pays 10 too much for it, and today a passing push adds 20. The crowd gives up its mistake if the price falls by 15 or more from one day to the next, and holding a position costs 2 a day. If nobody corrects, the price goes 30, 10, 0, and the error is gone. With correctors it goes 12, 10, 10 and stays there. The crowd never sees the large fall that would have taught it, and from the second day on nobody is paid for correcting. That a crowd learns from a large fall and not from a small one is assumed: we found no measurement of it for a mistake about a price, and we know of no market in which this has been shown to happen. That a foreseen change of a price cannot be larger than the cost of holding is old. That those who go by value can give up while the price stays wrong was known from a simulation (De Grauwe and Grimaldi, Sveriges Riksbank Working Paper 164, 2004; read in part). We did not find the result itself elsewhere, and most of the works near it we know only in part.
+
+In symbols, let $b\gt 0$ be the lasting push of the crowd, $s$ a passing push at date 0 only, $x_t$ what correctors have sold, and $c\gt 0$ their bill for each unit and date. The value is 0, and the crowd gives up for good if the price falls by at least $k$ from one date to the next. As long as it has not given up, the price is
+
+$$
+p_0=b+s-x_0,\qquad p_t=b-x_t\quad (t\ge 1)
+$$
+
+If $c\lt k\le s$, then with correctors
+
+$$
+p_0=b+c,\qquad p_t=b\quad\text{and}\quad x_t=0\quad (t\ge 1)
+$$
+
+Without them the price is $b+s$, then $b$, then 0 for ever. For $b\lt k$ this is the only equilibrium. For $b\ge k$ it is the only one without chance, and there are others in which a coin that all can see tells correctors when to attack together.
+
+- *Conditions.* Correctors are many and small, do not mind risk, know all this and foresee prices. They are there from the start, come and go without a fee, and may together sell as much as they like. No news comes, the value is never handed over to anybody, and the crowd does not look ahead.
+- *Where it fails.* If the mistake does not depend on past prices, it cannot happen. If the crowd also learns as time passes, or a little from every wrong price, and nobody new joins it, the error fades in the end. So without newcomers it stays for ever only if neither time nor a small error teaches the crowd. Among outcomes without chance correctors still leave at once, as long as this learning alone lowers the price by no more than the bill for a date. In the example the error also heals if the bill is 16, if correctors come a day late, if together they can sell no more than 5, or if there is one large corrector from the start (computed; for those who come a day late, by a short argument). In the one form with news without limit that we worked out, the error lasts long and not for ever.
+- *Where.* Section 6.3.5. The proofs are those of Theorems 3.3, 3.4 and 3.6, and for a crowd that also learns in other ways 4.5 and 4.6, in [*When correctors end their own pay*](background/when-correctors-end-their-own-pay.pdf).
 
 ### The market of the hidden errors in symbols
 
@@ -204,9 +226,25 @@ If news comes in jumps of which the public is not told, one trader who alone see
 
 - *Where.* Section 6.4.5. The proof is that of Theorem 9.1 in [*When correction stops*](background/when-correction-stops.pdf). It gives no size for the error that is left, so there is no formula here.
 
+## What the evidence says
+
+No theorem of this chapter is refuted by what we found, but nothing that we found speaks for us alone either. The evidence is against two of six results, on narrow grounds. Day traders in Taiwan lost as a group every year and yet kept their share of all trading, since others came for those who gave up; so correction need not drive away the trading that pays for it. And one weak test points against the claim that separate errors are smaller where there are more shares. For the rest the signs are mixed, or were expected by others, or no study meets our conditions.
+
+| Result | What published studies say |
+|---|---|
+| Knowing is not enough | *Mixed.* In one laboratory study two of six people who read rightly were enough to bring the price right, against us. In others an error stayed, which others expect too. Nobody has made a market larger and kept its make-up. |
+| Slow mistakes are left alone | *Cannot tell.* Our own part, a highest bill set by the speed of the mistake, is untested. That those who can stay take the slow errors is found, but others expected it before us. Two studies of funds lean against us without testing it. |
+| An error that all prices share | *Speaks against.* Weakly. The one test near to our own sign points the other way, but its authors left it out of their later draft. A new study doubts that single shares foretell growth of earnings better than the whole market. The rest is untested. |
+| Knowledge in pieces | *Cannot tell.* No study meets the conditions. We found none in which knowledge put together beats a price several times over. Laboratory markets with divided knowledge go both ways. |
+| Better correction can end in none | *Speaks against.* Against the use of the first two parts, by one study: day traders in Taiwan lost every year and yet kept their share of all trading. No refutation: the results say what can happen. The third part, on values that are never shown, is untested. |
+| A few rivals who hold back | *Cannot tell.* No study meets the conditions. In laboratory markets for goods holding back is rare with more than two rivals. Others expect that. Our result says only that three could, and they did not. With two who see only a noisy result it is rare too. |
+| Shares of an error | *Cannot be observed.* This is bookkeeping and true by definition. It cannot fail. |
+
+Studies so far: speaks against 4, mixed 1, cannot tell 48. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:53:27 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
+
 ## What is open
 
-- Whether the correction of a visible error can stop by itself, by the work of correctors who look ahead, come and go freely and have a bill to cover. A model of others comes near it, by simulation and with a fixed number of people who choose between two rules (De Grauwe and Grimaldi, Sveriges Riksbank Working Paper 164, 2004; read in part). After a large push nearly all give up going by value, since the other rule has done better by what each earned less its risk. Without new shocks the price then stays away from the value. Nobody in the model looks ahead or has a bill to pay. In an earlier version by the same authors, where those who go by value feel safer as the gap widens, such resting places can disappear (Grimaldi and De Grauwe, CESifo Working Paper 1045, 2003; read in part).
+- Whether correctors of an error that everybody can see end their own pay in any real market. In a model of ours they can, if a crowd gives up its mistake after a large fall of the price and not after a small one. If the mistake does not depend on past prices, they cannot. That people learn in this way has not been measured, as far as we found. For errors that live on people who follow the price we have no theorem, and this is the largest hole in our theory. A model of others comes near it, by simulation and with a fixed number of people who choose between two rules (De Grauwe and Grimaldi, Sveriges Riksbank Working Paper 164, 2004; read in part). After a large push nearly all give up going by value, since the other rule has done better by what each earned less its risk. Without new shocks the price then stays away from the value. Nobody in the model looks ahead or has a bill to pay. In an earlier version by the same authors, where those who go by value feel safer as the gap widens, such resting places can disappear (Grimaldi and De Grauwe, CESifo Working Paper 1045, 2003; read in part).
 - Which obstacle counts in which market, and whether any real market stands beyond one of our borders.
 - What clients, benchmarks and margin do in our models. Except for one sum on ruin, they are missing there.
 - How fast correctors and payers come and go, and whether payers leave when they lose. There are signs that many do not.
@@ -221,17 +259,18 @@ If news comes in jumps of which the public is not told, one trader who alone see
 | 6.1 The question | Palm, the five things that a corrector needs, visible and hidden errors, and the example markets. |
 | 6.2 What is known | Who cannot act, who does not gain, who cannot hold out, who is bound by a contract, and what is seen only through an estimate. |
 | 6.3 What we add: errors that everybody can see | Why free information is not enough, bills that run while waiting, having to sell again, and an error that all prices share. |
-| 6.3.5 Can it stop altogether, by itself? | Six cases in which nobody corrects a visible error, and what they do not show. |
+| 6.3.5 Can it stop altogether, by itself? | Six cases in which nobody corrects a visible error, and a model in which correctors themselves take away what would have ended it. |
 | 6.4 What we add: errors that only some can see | Payers who leave, the last corrector, a value that is never shown, a trader who is slow on purpose, and a few who hold back together. |
 | 6.4.1 Knowledge in pieces | A price that is hard to beat and still wrong, how this agrees with other models, and two remedies. |
 | 6.5 Several at once | What studies report about the obstacles, and what our theorems say, in two tables that are not joined. |
-| 6.6 What is open | Nine things that the chapter leaves open. |
+| 6.6 What the evidence says about our results | Published studies held against seven results of the chapter: no theorem is refuted, and nothing found speaks for us alone. Two results have evidence against them, on narrow grounds: day traders in one market lost as a group and yet kept their share of trading, since others came for those who gave up, and one weak test points against the claim that separate errors are smaller where there are more shares, while a new study doubts that single shares foretell the growth of earnings better than the whole market does. |
+| 6.7 What is open | Nine things that the chapter leaves open. |
 
 The text is [why-correction-fails.pdf](why-correction-fails.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
 
 ## What changed last
 
-Edition v52.0, 25 December 2026. The first page now says what the chapter adds and under which conditions. New are an American experiment on short selling, the exception that Milton Friedman himself named, and a model by others in which correction of a visible error stops. That correctors leave is no longer called open without its conditions. A condition is added in Section 6.3.2: that there is a highest bill for every stay that ends holds if no news arrives.
+Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 6.6. The studies speak against two, are mixed on one and cannot tell on three. New too is a model in Section 6.3.5: correctors of a visible error take away the fall of the price that would have taught a mistaken crowd, and with it their own pay. How the crowd learns is assumed.
 
 ## Background texts
 

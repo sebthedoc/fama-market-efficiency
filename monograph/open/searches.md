@@ -1,6 +1,6 @@
 # Searches made for Chapter 14
 
-All on 25 December 2026, by a general web search (results in English, United States) and not in an index of the literature. They are few. That nothing was found does not show that nothing exists. The searches for the money that stands ready to correct (question 3) and for the share of money held by people who have been through an earlier episode (question 7) are listed in the background works that the chapter names.
+All on 25 December 2026, by a general web search (results in English, United States) and not in an index of the literature. They are few. That nothing was found does not show that nothing exists. Later the same day all seven questions were searched again for Section 14.11, on the web and in Crossref, a list of the literature; those searches are not in this table, and none of them found a full answer. The searches for the money that stands ready to correct (question 3) and for the share of money held by people who have been through an earlier episode (question 7) are listed in the background works that the chapter names.
 
 | Question | Words | What was found |
 |---|---|---|

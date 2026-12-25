@@ -1,0 +1,1164 @@
+{
+ "chapter": 13,
+ "title": "Different markets",
+ "accounts_of_others": true,
+ "searched_until": "2026-12-25",
+ "lead": "None of the accounts of the field why markets go wrong alike or apart is ours, and none of them comes through published studies whole. That the return people ask for moves in all markets together has more against it than for it, and the middlemen explain great crises better than ordinary times. One more account, the same mistakes everywhere, we added ourselves, and it is counted apart. The studies that we found speak against it: private people expected the last change in shares to go on, while professionals expected the opposite in shares, metals and oil.",
+ "results": [
+  {
+   "id": "13.A",
+   "name": "An account of the field: prices are right within the costs of trading, in every market",
+   "sentence": "Gaps between like claims are as large as it costs to trade and to hold, and no larger, in every market.",
+   "place": "13.2",
+   "conditions": "The same people can hold both claims, and a service that one of them gives is measured apart. The cost of a middleman's scarce capital does not count as a cost here.",
+   "predicts": "The same payments cost the same up to those costs, nobody gains from settled bets by a public rule after the fee, and gaps go with those costs from market to market.",
+   "would_refute": "Gaps well above the costs that last in markets open to all, and biases in bets that a public rule can use after fees.",
+   "rivals": [
+    {
+     "name": "The middlemen",
+     "expects": "Gaps that grow when dealers are short of capital."
+    },
+    {
+     "name": "The same mistakes everywhere (added by us)",
+     "expects": "Biases also where trading is cheap, though costs may protect them."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "It does well in some markets and fails in others, so it does not hold for every market. Interest rates built from options and from futures agree within about 0.03 per cent, and four American sports leave no gain after the charge. But government bonds pay about 0.40 per cent a year less than options do for the same payments, and in European football a public rule shows a small sure gain after the commission, though bookmakers may cancel such bets. Lasting gaps in inflation bonds, twin shares and dollar loans are judged in Chapters 7 and 8. We did not find a study that sets the gaps of many markets against the costs of each.",
+   "verdict_short": "It holds in some markets and fails in others. Options and futures agree closely, and bets on American sports lose after the charge. Government bonds and European football bets show gaps above the measured costs, but football bookmakers may cancel such bets.",
+   "studies": [
+    {
+     "key": "franck2013",
+     "cite": "Franck, Verbeek and Nuesch (2013)",
+     "sample": "11,933 football matches in five European leagues, ten bookmakers and a betting exchange, 2004-2011",
+     "finding": "In 19.2 per cent of the matches a bet at a bookmaker and the opposite one on the exchange gave a sure gain, 1.4 per cent on average after a commission of 5 per cent.",
+     "where": "Table 1, p. 309",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "A public rule gains after the fee. But all ten bookmakers reserve the right to cancel such bets afterwards, to limit stakes and to close accounts (p. 312), so the market was not open to all, and we do not know whether anything could be earned.",
+     "known_before": "no",
+     "open_address": "https://unifr.ch/tim/en/assets/public/uploads/Publication%20list/2013/Franck_Verbeek_N%C3%BCesch_2013.pdf",
+     "in_table": true
+    },
+    {
+     "key": "vanbinsbergendiamondgrotteria2022",
+     "cite": "van Binsbergen, Diamond and Grotteria (2022)",
+     "sample": "American index options, futures and government bonds, 2004-2018",
+     "finding": "Rates built from options and from futures differ by about 0.03 per cent a year, which may be chance. Government bonds pay about 0.40 per cent less than options for the same payments, and 1 per cent less or more in 2008.",
+     "where": "accepted version, pp. 3 and 32",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The first figure fits the account. The second is far above the costs of trading options that the study reports. The authors call it the price of a service, but it is measured as the gap itself and not apart from it.",
+     "known_before": "yes",
+     "open_address": "https://lbsresearch.london.edu/id/eprint/1821/1/Risk_free_interest_rates_FINAL_ACCEPT_02092021.pdf",
+     "in_table": false
+    },
+    {
+     "key": "moskowitz2021",
+     "cite": "Moskowitz (2021)",
+     "sample": "Bets on four American team sports, 1985-2013",
+     "finding": "Rules on past success, cheapness and size lost 2.4 to 4.8 per cent after the charge.",
+     "where": "conference draft, Table XIII, p. 68",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "cannot tell",
+     "why": "Both expect it: the account of mistakes also lets costs protect a bias. That the bias can be foreseen is told under 13.D.",
+     "known_before": "yes",
+     "open_address": "https://conference.nber.org/conf_papers/f92072/f92072.pdf",
+     "in_table": false
+    },
+    {
+     "key": "petajisto2011",
+     "cite": "Petajisto (2011)",
+     "sample": "995 American exchange-traded funds by what they hold, 2009-2010",
+     "finding": "The price of a fund swung around the value of its holdings by 0.08 per cent for American shares, 0.17 for government bonds, 0.78 for foreign shares and 1.00 for foreign bonds. The cost of trading the fund itself was 0.03 to 0.17 per cent.",
+     "where": "working paper, Tables II and IX, pp. 12-14 and 23-25; the pairing is ours",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "One measure in many markets, and larger where holdings are harder to trade. But the cost of trading the holdings is not measured, and stale values make a part of the gap.",
+     "known_before": "no",
+     "open_address": "https://www.petajisto.net/papers/etfev15.pdf",
+     "in_table": false
+    },
+    {
+     "key": "pasquariello2014",
+     "cite": "Pasquariello (2014)",
+     "sample": "Three kinds of gap: currencies through a third one 1973-2009, loans in two currencies 1990-2009, shares listed in two countries 1973-2009",
+     "finding": "The average gap was 0.0014 per cent, 0.21 per cent and 2.19 per cent.",
+     "where": "draft of 2012, Table 1, p. 41",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The order is as one would guess from the costs of trading, but the study sets no gap against its cost.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1093/rfs/hhu007",
+     "in_table": false
+    },
+    {
+     "key": "makarovschoar2020",
+     "cite": "Makarov and Schoar (2020)",
+     "sample": "Bitcoin on 34 exchanges in 19 countries, 2017-2018",
+     "finding": "The price in Korea was over 15 per cent above the American one for two months, while going both ways cost 0.50 to 0.75 per cent. Within one country gaps were mostly below 1 per cent.",
+     "where": "discussion paper of 2018, pp. 1, 2 and 30",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The large gaps stand between countries with rules on moving money, so the market was not open to all.",
+     "known_before": "yes",
+     "open_address": "https://www.fmg.ac.uk/sites/default/files/publications/DP782.pdf",
+     "in_table": false
+    }
+   ]
+  },
+  {
+   "id": "13.B",
+   "name": "An account of the field: the return that people ask for moves, in all markets together",
+   "sentence": "Prices high against payments are followed by low returns since people then ask for less, and the cause is common to all markets.",
+   "place": "13.2",
+   "conditions": "Expected returns are compared between markets by one measure, and good and bad times are measured apart from prices.",
+   "predicts": "Expected returns that rise and fall together also where no dealer holds the thing, that go with work, spending or income, and that people name when asked. No expected return below that of a safe claim.",
+   "would_refute": "Expected returns that move at different times in different markets, and answers that go the other way.",
+   "rivals": [
+    {
+     "name": "The middlemen",
+     "expects": "Common movement only where dealers and funds hold the things."
+    },
+    {
+     "name": "The same mistakes everywhere (added by us)",
+     "expects": "People expect more after a rise, and an expected return can fall below the safe one."
+    },
+    {
+     "name": "Own crowds",
+     "expects": "Each market moves by itself."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "More speaks against it than for it. That high prices are followed by low returns inside each market is not in dispute, and it cannot tell the accounts apart. On the common movement the widest study finds nearly none between shares, houses and corporate bonds. After large growth of credit the three do move the same way, and professionals expect less after a rise in shares, metals and oil, which fits. But private people expected more from shares after a good year. In two studies the expected return fell below the safe one. We did not find a study that follows the expected returns of all these markets by one measure and finds them moving together.",
+   "verdict_short": "More against it than for it. Over 17 countries, changes in the return asked of shares, houses and corporate bonds had almost nothing in common. After large growth of credit they do move alike. Expected returns below the safe rate have been found.",
+   "studies": [
+    {
+     "key": "kuvshinov2019",
+     "cite": "Kuvshinov (2019)",
+     "sample": "Shares, houses and corporate bonds in 17 countries, from 1870",
+     "finding": "Changes in the return asked for had correlations of 0.16 between shares and houses, 0.04 between shares and bonds and 0.06 between houses and bonds, none told from zero.",
+     "where": "working paper, Table 6, p. 25",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "speaks against",
+     "why": "We had written this down beforehand as what would speak against the account. It holds also for houses, which no dealer holds. The return asked for is estimated by a model, and the paper was not refereed. The figures are averages over three years at a time; for the plain ratios of price to payment one of three pairs is told from chance, and it is small (0.12).",
+     "known_before": "no",
+     "open_address": "https://finance.unibocconi.eu/sites/default/files/files/media/attachments/JMP_kuvshinov_latest20190123091752.pdf",
+     "in_table": true
+    },
+    {
+     "key": "greenwoodhanson2013",
+     "cite": "Greenwood and Hanson (2013)",
+     "sample": "American corporate bonds, forecasts since 1962",
+     "finding": "In 14 years corporate bonds were expected to earn clearly less than government bonds over the next three years, and in 13 of them they did.",
+     "where": "working paper of 2011, p. 23",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "Nobody should accept less for a claim that does badly in bad times. The authors call it a major stumbling block for such models.",
+     "known_before": "yes",
+     "open_address": "https://www.nber.org/papers/w17197",
+     "in_table": true
+    },
+    {
+     "key": "baronxiong2017",
+     "cite": "Baron and Xiong (2017)",
+     "sample": "Shares of banks in 20 countries, 1920-2012",
+     "finding": "After the strongest growth of credit, bank shares were expected to earn 37.3 per cent less than a safe claim over three years (t -2.52).",
+     "where": "p. 742; Table V, p. 741",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "An expected return below the safe one. It rests on 19 separate spells and on banks alone; for all shares and houses it was not found reliably.",
+     "known_before": "yes",
+     "open_address": "https://www.princeton.edu/~wxiong/papers/CreditExpansion.pdf",
+     "in_table": true
+    },
+    {
+     "key": "muir2019",
+     "cite": "Muir (2019)",
+     "sample": "Shares, houses and credit in 17 countries, about 140 years",
+     "finding": "Where credit had grown more, shares and houses both earned less over the next three years. After the strongest growth shares earned about 1 per cent less than a safe claim, which may be chance, and houses about 2 per cent more.",
+     "where": "working paper, p. 9 and Table 1, p. 16",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The two move alike, houses included, and no return is reliably below the safe one. But the author finds that good times do not explain it.",
+     "known_before": "no",
+     "open_address": "https://anderson-review.ucla.edu/wp-content/uploads/2023/03/Is-Risk-Mispriced.pdf",
+     "in_table": false,
+     "separates_from": [
+      "The middlemen",
+      "Own crowds"
+     ]
+    },
+    {
+     "key": "nagelxu2023",
+     "cite": "Nagel and Xu (2023)",
+     "sample": "Surveys on shares, government bonds, currencies, metals and oil, to 2021",
+     "finding": "Professionals expected less after a good year in shares, metals and oil (2.7, 3.8 and 6.5 points for a usual swing). Private people expected more from shares (0.9 points). What foretells returns moved the answers of professionals only about a fifth as much as it moved returns.",
+     "where": "author version, pp. 20, 34, 35 and 39",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The first figure fits, and tells the account from that of the same mistakes. The other two do not fit. Another study with the same finding on private people, Greenwood and Shleifer (2014), is judged in Chapters 2 and 9.",
+     "known_before": "not known",
+     "open_address": "https://voices.uchicago.edu/stefannagel/files/2023/04/SubjPrem_5.pdf",
+     "in_table": false,
+     "separates_from": [
+      "The same mistakes everywhere (added by us)"
+     ]
+    },
+    {
+     "key": "bacchettamertensvanwincoop2009",
+     "cite": "Bacchetta, Mertens and van Wincoop (2009)",
+     "sample": "Surveys on currencies, shares and bonds, 1986-2004",
+     "finding": "In currencies and American shares, what foretold returns foretold the errors of the forecasts and hardly the returns that people expected. In bonds the expected return moved the right way, by about a third of the real one.",
+     "where": "Tables 1 and 2, pp. 411 and 413; p. 416",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The errors speak against the account, the bonds a little for it. The survey on shares has only five years.",
+     "known_before": "no",
+     "open_address": "https://people.unil.ch/philippebacchetta/files/2015/07/JIMF09.pdf",
+     "in_table": false
+    },
+    {
+     "key": "babayara2021",
+     "cite": "Baba Yara, Boons and Tamoni (2021)",
+     "sample": "Cheap against dear things in six kinds of market, to 2017",
+     "finding": "About two thirds of what can be foretold about the gains of buying the cheap is common to the six.",
+     "where": "version in a dissertation, p. 4",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it: the common part goes with the state of banks and dealers, as the account of the middlemen has it. It also says nothing about the level of a market.",
+     "known_before": "no",
+     "open_address": "https://run.unl.pt/server/api/core/bitstreams/9bd5fc88-5c1e-4f37-9ded-8e5c09a92dfe/content",
+     "in_table": false
+    },
+    {
+     "key": "adampfautireinelt2025",
+     "cite": "Adam, Pfauti and Reinelt (2025)",
+     "sample": "American households asked about house prices",
+     "finding": "When houses were dear against rents, people expected a little more rise in price in the next year, and prices rose less.",
+     "where": "Table 2, p. 4",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It shows a mistake. But rent is left out: a dear house also pays less rent for its price, so the whole return that people expected may have been lower.",
+     "known_before": "no",
+     "open_address": "https://madoc.bib.uni-mannheim.de/68444/1/1-s2.0-S0304393224001004.pdf",
+     "in_table": false
+    },
+    {
+     "key": "baltussenswinkelsvanvliet2021",
+     "cite": "Baltussen, Swinkels and van Vliet (2021)",
+     "sample": "24 trading rules in share indices, bonds, commodities and currencies, 1800-2016",
+     "finding": "They gained 5.00 per cent a year in recessions and 4.95 in good times.",
+     "where": "working paper of 2019, Table X, p. 50",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It tells against pay for bad times inside markets. The account is about the level of markets, which the study does not follow.",
+     "known_before": "no",
+     "open_address": "https://www.institutional-investment.de/uploads/media/Robeco_Study_Global-Factor-Premiums.pdf",
+     "in_table": false
+    },
+    {
+     "key": "lettaumaggioriweber2014",
+     "cite": "Lettau, Maggiori and Weber (2014)",
+     "sample": "Currencies, shares and commodities",
+     "finding": "One measure of loss in bad months of the share market goes with 74 per cent of the differences in average return. It fails for corporate and government bonds.",
+     "where": "working version of 2013, pp. 10 and 19",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It compares averages and not times, and bad months of the share market are not measured apart from prices.",
+     "known_before": "no",
+     "open_address": "https://www.aqr.com/-/media/AQR/Documents/AQR-Insight-Award/2013/ConditionalCurrencyRiskPremia_Lettau_Maggiori_Weber.pdf",
+     "in_table": false
+    },
+    {
+     "key": "jorda2019",
+     "cite": "Jorda and others (2019)",
+     "sample": "Shares and houses in 16 countries, 1870-2015",
+     "finding": "Before the Second World War their returns moved closely together. Over the last fifty years that has all but disappeared.",
+     "where": "working paper of 2017, p. 20",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "These are returns that came and not returns that were expected.",
+     "known_before": "no",
+     "open_address": "https://www.frbsf.org/wp-content/uploads/wp2017-25.pdf",
+     "in_table": false
+    },
+    {
+     "key": "koijenetal2018",
+     "cite": "Koijen and others (2018)",
+     "sample": "Nine kinds of claim, from 1972",
+     "finding": "The three worst times for things that pay more while their price stands still fell in worldwide recessions. Risk of recession, of thin trading and of large swings did not explain the whole gain.",
+     "where": "accepted version, abstract and p. 50",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it: such times are also times of scarce capital, as the authors say.",
+     "known_before": "yes",
+     "open_address": "https://research-api.cbs.dk/ws/files/57294842/lasse_heje_pedersen_et_al_carry_acceptedmanuscript.pdf",
+     "in_table": false
+    }
+   ]
+  },
+  {
+   "id": "13.C",
+   "name": "An account of the field: the middlemen, whose capital is short",
+   "sentence": "Gaps open in the markets where the same dealers and funds trade, when their capital is short, and close when it comes back.",
+   "place": "13.2",
+   "conditions": "It is an account of gaps, and of the prices of things that mostly dealers hold. It says nothing about the level of a whole market.",
+   "predicts": "Gaps widen together when capital is short, hardly do so where such middlemen do not trade, are larger where more capital is needed, and open in one market after a loss in another.",
+   "would_refute": "Gaps that widen as much without middlemen, that have nothing to do with their capital, or that each go their own way.",
+   "rivals": [
+    {
+     "name": "Prices right within costs",
+     "expects": "Gaps that follow the costs of trading and do not grow with the shortage of capital."
+    },
+    {
+     "name": "Pay for risk that moves",
+     "expects": "Bad times move all markets, with dealers or without."
+    },
+    {
+     "name": "Own crowds",
+     "expects": "Each market moves by itself, or with its own holders."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "It fits great crises, and shocks to one source of money, better than any other account here. As a rule for ordinary times it fails: the gaps mostly go their own way, and a loss at one dealer moved the gaps in its own trades and not the others. That speaks for keepers of their own and not for one common pool. The same shocks and most of these gaps are also judged in Chapter 7. In one study later returns followed the health of dealers more closely in insurance against default and in commodities than in shares, but less closely in currencies and bonds. We did not find a study that sets gaps in dealer markets beside gaps in houses or bets when dealers were short of capital.",
+   "verdict_short": "It fits great crises and shocks to one source of money. In ordinary times gaps mostly go their own way, as if each had its own keepers. Nobody that we found has set houses or bets beside dealer markets by one measure.",
+   "studies": [
+    {
+     "key": "siriwardane2022",
+     "cite": "Siriwardane, Sunderam and Wallen (2022)",
+     "sample": "Up to 29 small gaps that specialists trade against, daily, 2004-2020",
+     "finding": "Two gaps moved together with an average correlation of 0.10 before the crisis of 2007-2009, 0.73 in it and 0.32 in the spring of 2020. A large loss at one bank widened gaps in one kind of trade and not in the others, and so did the exit of another bank from one market.",
+     "where": "draft of September 2022, Table 9, p. 58; pp. 30-32",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "mixed",
+     "why": "The crisis fits and tells it from the first account. Ordinary times fit keepers of each gap.",
+     "known_before": "not known",
+     "open_address": "https://conference.nber.org/conf_papers/f174791/f174791.pdf",
+     "in_table": true,
+     "separates_from": [
+      "Prices right within costs"
+     ]
+    },
+    {
+     "key": "haddadmuir2021",
+     "cite": "Haddad and Muir (2021)",
+     "sample": "Seven kinds of claim, by how little households hold them directly",
+     "finding": "When dealers were in worse health, later returns rose 2.67 times their average for insurance against default and 3.49 times for commodities, 0.71 times for shares, but only 0.48 times for bonds and 0.43 times for currencies.",
+     "where": "draft of April 2018, Table 1, p. 43",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Insurance against default, which dealers hold, answered more than shares, which households hold. But bonds and currencies, which dealers trade too, answered less. It is about returns and not gaps, and nothing changed the dealers from outside.",
+     "known_before": "not known",
+     "open_address": "https://www.aeaweb.org/conference/2019/preliminary/paper/5TeHH2f4",
+     "in_table": true,
+     "separates_from": [
+      "Pay for risk that moves"
+     ]
+    },
+    {
+     "key": "manconimassayasuda2012",
+     "cite": "Manconi, Massa and Yasuda (2012)",
+     "sample": "8,148 American corporate bonds, June to December 2007",
+     "finding": "Of two bonds of one firm, the one whose holders had half of their money in the bad mortgage paper, and not none, saw its yield rise 0.70 per cent more. Bonds held by insurers did not.",
+     "where": "p. 25; Table 5, p. 46",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "A loss in one market opened a gap in another, with no news on the firm. The holders were funds whose clients left, and not dealers. In some ways of counting the figure may be chance.",
+     "known_before": "no",
+     "open_address": "https://www.newyorkfed.org/medialibrary/media/research/conference/2013/fire_sales/Paper_Yasuda_Ayako_et_al.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Prices right within costs",
+      "Pay for risk that moves"
+     ]
+    },
+    {
+     "key": "fleckensteinlongstaff2020",
+     "cite": "Fleckenstein and Longstaff (2020)",
+     "sample": "Four kinds of gap, by quarter, up to 2018",
+     "finding": "When it became dearer for banks to show large books at the turn of the year, two of the four gaps widened at once and all four two quarters later. The authors say that it does not explain most of the gaps.",
+     "where": "Table 11, p. 5085; p. 5087",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The cost comes from the calendar, and the gaps follow it, which the first account does not expect. But most of the movement is something else.",
+     "known_before": "no",
+     "open_address": "https://anderson-review.ucla.edu/wp-content/uploads/2021/11/FleckensteinLongstaff_RFS_2020.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Prices right within costs"
+     ]
+    },
+    {
+     "key": "pasquariello2014",
+     "cite": "Pasquariello (2014)",
+     "sample": "Three kinds of gap, by month, 1973-2009",
+     "finding": "Their correlations were -0.12, 0.31 and -0.14. All together were widest in October 2008. Without 2008 and 2009 the state of the markets explains less than 9 per cent of their movement.",
+     "where": "draft of 2012, Table 1, p. 41, and p. 17",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The great crisis fits. Outside it the gaps go their own ways, though large banks trade in all three.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1093/rfs/hhu007",
+     "in_table": false,
+     "separates_from": [
+      "Prices right within costs"
+     ]
+    },
+    {
+     "key": "lewislongstaffpetrasek2021",
+     "cite": "Lewis, Longstaff and Petrasek (2021)",
+     "sample": "American company bonds with a guarantee of the state, 2008-2012",
+     "finding": "The gaps of two bonds had a correlation of 0.74. When lenders asked for one point more of own money, the gap widened by 0.04 per cent at once and by up to 0.09 later.",
+     "where": "working paper of 2017, pp. 15-16",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "The gap grows with the capital it takes, and not only with trading costs. One kind of claim, and the change does not come from outside.",
+     "known_before": "no",
+     "open_address": "https://anderson-review.ucla.edu/wp-content/uploads/2021/03/Longstaff_AssetMispricing_Mar2018.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Prices right within costs"
+     ]
+    },
+    {
+     "key": "hekellymanela2017",
+     "cite": "He, Kelly and Manela (2017)",
+     "sample": "124 groups of claims in seven kinds of market, 1970-2012",
+     "finding": "Changes in the capital of large dealers go with average returns in every kind, shares included. With another measure of dealers the sign turns in three kinds.",
+     "where": "Table 5, p. 11; p. 18",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It is about returns and not gaps. That shares, which households hold, behave like the rest is not what the account expects.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1016/j.jfineco.2017.08.002",
+     "in_table": false
+    },
+    {
+     "key": "duheberthuber2023",
+     "cite": "Du, Hebert and Huber (2023)",
+     "sample": "American portfolios of bonds, currencies and shares, 98 months",
+     "finding": "The risk that the dollar gap widens went with returns in bonds and currencies taken together, and not in shares.",
+     "where": "draft of 2019, Table 3, p. 52",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The figure for shares is not precise enough to tell it from the others, as the authors say.",
+     "known_before": "no",
+     "open_address": "https://conference.nber.org/conf_papers/f131216/f131216.pdf",
+     "in_table": false
+    },
+    {
+     "key": "garleanupedersen2011",
+     "cite": "Garleanu and Pedersen (2011)",
+     "sample": "Insurance against default beside bonds, 2005-2009",
+     "finding": "The gap of weak firms was about twice that of strong ones, and so was the own money that the trade needs.",
+     "where": "draft of 2009, p. 4",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It is as expected, but it is a picture of one crisis without a test.",
+     "known_before": "no",
+     "open_address": "https://www.newyorkfed.org/medialibrary/media/research/conference/2010/monetary_policy/Pedersen_MarginPricingLoOP.pdf",
+     "in_table": false
+    },
+    {
+     "key": "hemanelarossvonwachter2024",
+     "cite": "He, Manela, Ross and von Wachter (2024)",
+     "sample": "Futures on five coins against the coins, 2020-2024",
+     "finding": "The gaps moved together with correlations of 0.56 to 0.89. The authors do not think that scarce capital drives this.",
+     "where": "preprint, Table 5, p. 26; p. 37",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Nobody measured the capital of those who trade, and funds did trade there.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/pdf/2212.06888v5",
+     "in_table": false
+    },
+    {
+     "key": "baronmuir2022",
+     "cite": "Baron and Muir (2022)",
+     "sample": "Banks and other lenders in many countries since 1870",
+     "finding": "When they had grown their books, shares, bonds, currencies and also houses earned less later.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Houses are not what the account expects. But this is about returns and not gaps, and only the abstract was read.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/rfs/hhab077",
+     "in_table": false
+    }
+   ]
+  },
+  {
+   "id": "13.E",
+   "name": "An account of the field: each market has its own crowd",
+   "sentence": "People keep to a part of all things, and the things in that part move together with their mood and their need of cash.",
+   "place": "13.2",
+   "conditions": "The payments of a thing do not change when it comes into the group. The idea was tested inside single markets; that it holds for whole markets is our reading.",
+   "predicts": "A thing begins to move with a group when it comes into it, errors in two markets go together only as far as the same people hold both, and new buyers change their own market only.",
+   "would_refute": "No change on entering a group once slower trading and past gains are allowed for, and errors that go together in markets with different holders.",
+   "rivals": [
+    {
+     "name": "Pay for risk that moves",
+     "expects": "Things move together for common reasons and not because of who holds them."
+    },
+    {
+     "name": "The middlemen",
+     "expects": "The same as here where the group is what dealers or funds trade."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "Inside single markets the evidence is divided. Its best-known test, shares that enter an American index, lost nearly all of its effect once shares with the same past gains were set beside them. Coins on the same exchange and shares with the same fund owners do move more together. For whole markets it is open: we did not find a study that sets errors in several kinds of market beside the question who holds them.",
+   "verdict_short": "Divided inside single markets: the best-known test, shares entering an index, did not hold up, while coins on one exchange and shares with the same owners do move together. For whole markets nobody that we found has tested it.",
+   "studies": [
+    {
+     "key": "chensingalwhitelaw2016",
+     "cite": "Chen, Singal and Whitelaw (2016)",
+     "sample": "635 American shares that entered an index, 1976-2012",
+     "finding": "Beside shares of like size and past gains, and with slower trading allowed for, the tie to the index grew no more than the tie to other shares (-0.009, t -0.63).",
+     "where": "Table 6, p. 638",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "speaks against",
+     "why": "We had written this down beforehand as what would speak against the account, and it is the case for which the account was made. The added shares do move a little more with both groups than like shares do, so something changes, but not what the account says.",
+     "known_before": "no",
+     "open_address": "https://pages.stern.nyu.edu/~rwhitela/papers/Comovement%20revisited%20JFE%202016.pdf",
+     "in_table": true
+    },
+    {
+     "key": "barberisshleiferwurgler2005",
+     "cite": "Barberis, Shleifer and Wurgler (2005)",
+     "sample": "455 American shares that entered an index, 1976-2000",
+     "finding": "Their tie to the index grew by 0.15 (standard error 0.02) on daily figures, and by 0.04 (0.03) on monthly ones.",
+     "where": "manuscript of 2003, Table 1",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The study above shows that past gains and slower trading can make most of the daily figure.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1016/j.jfineco.2004.04.003",
+     "in_table": false
+    },
+    {
+     "key": "shams2020",
+     "cite": "Shams (2019)",
+     "sample": "Coins newly listed on five exchanges",
+     "finding": "Three months after listing, a coin's correlation with coins already there had risen by 0.30 more than that of like pairs (t 3.42).",
+     "where": "conference paper, Table VIII, p. 59",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "A common cause of all coins would not wait for the listing. The exchange stands in for the holders, and it is one market. An exchange may also pick coins that are becoming alike.",
+     "known_before": "no",
+     "open_address": "https://aeaweb.org/conference/2020/preliminary/paper/AA9ETEdA",
+     "in_table": false,
+     "separates_from": [
+      "Pay for risk that moves"
+     ]
+    },
+    {
+     "key": "antonpolk2014",
+     "cite": "Anton and Polk (2014)",
+     "sample": "American shares with common fund owners, around a scandal among funds in 2003",
+     "finding": "More common owners led to more common movement, also when only the change that came from the scandal is used (0.029, t 2.03).",
+     "where": "Table III, p. 1113",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "Who holds a thing matters, apart from its payments. The holders are funds, so the account of the middlemen expects it too. This is the lowest of four figures (up to 0.042), and without the scandal the same years give next to nothing (0.0004, t 0.83).",
+     "known_before": "no",
+     "open_address": "https://personal.lse.ac.uk/polk/research/ConnectedStocks.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Pay for risk that moves"
+     ]
+    },
+    {
+     "key": "hardouvelislaportawizman1993",
+     "cite": "Hardouvelis, La Porta and Wizman (1993)",
+     "sample": "American funds that hold shares of one foreign country, weekly",
+     "finding": "Their prices followed the American market more, and the market of their own shares less, than the holdings did. About a fifth of the movement of the gaps was common to nine funds.",
+     "where": "abstract and p. 22",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "Price goes with where the holders are and not with where the payments come from. It is about shares only.",
+     "known_before": "no",
+     "open_address": "https://hardouvelis.gr/wp-content/uploads/2017/12/w4571.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Pay for risk that moves"
+     ]
+    },
+    {
+     "key": "tangxiong2012",
+     "cite": "Tang and Xiong (2012)",
+     "sample": "28 American commodity futures, 1998-2011",
+     "finding": "From 2004 the tie to oil grew by 0.02 a year more for goods in an index than for others (t 2.61). For the others it grew by 0.04.",
+     "where": "Table 2, p. 68",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The new buyers seem to matter a little. The larger part of the rise came also where they did not buy.",
+     "known_before": "yes",
+     "open_address": "https://www.princeton.edu/~wxiong/papers/commodity.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Pay for risk that moves"
+     ]
+    },
+    {
+     "key": "buyuksahinrobe2014",
+     "cite": "Buyuksahin and Robe (2014)",
+     "sample": "Positions of traders in 17 American commodity futures, 2000-2010",
+     "finding": "Commodities and shares moved more together when funds active in both had a larger part of the market. Index investors made little difference.",
+     "where": "draft of 2011, p. 4",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Who trades in both markets matters, as here and in the account of the middlemen. Only the authors' own summary was read.",
+     "known_before": "no",
+     "open_address": "https://www.ou.edu/dam/price/Finance/Oklahoma_conference/2011/Michel%20Robe%20paper.pdf",
+     "in_table": false
+    },
+    {
+     "key": "lochstoertetlock2023",
+     "cite": "Lochstoer and Tetlock (2023)",
+     "sample": "Gaps of American funds by the region of the shares that they hold, 1994-2020",
+     "finding": "Changes had a correlation of 0.14 between funds for America and for poorer countries, and 0.58 between funds for richer foreign and for poorer countries.",
+     "where": "working paper, Table 4, p. 43",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "One measure of error in three regions, going together in one pair and hardly in the other. Who holds the funds is not shown for each region.",
+     "known_before": "no",
+     "open_address": "https://business.columbia.edu/sites/default/files-efs/citation_file_upload/Lochstoer%20Tetlock%20Feb%2023%20Model-Free%20Mispricing%20Factors_0.pdf",
+     "in_table": false
+    },
+    {
+     "key": "pan2018",
+     "cite": "Pan (2018)",
+     "sample": "A survey of moods in shares, bonds, gold, oil and currencies, 2001-2018",
+     "finding": "Moods about shares of five regions had correlations of 0.80 and more. Shares and government bonds went against each other (-0.44 in America).",
+     "where": "working paper, Table 1",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Moods are not mistakes, and the same people answered for all markets.",
+     "known_before": "yes",
+     "open_address": "https://mpra.ub.uni-muenchen.de/88561/1/MPRA_paper_88561.pdf",
+     "in_table": false
+    },
+    {
+     "key": "bakerwurgleryuan2012",
+     "cite": "Baker, Wurgler and Yuan (2012)",
+     "sample": "Moods in six share markets, 1980-2005",
+     "finding": "Each went with a common mood by 0.56 to 0.82. Pairs ran from 0.03 to 0.73.",
+     "where": "working paper of 2009, Table 3, p. 31",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A large common part, and it seems to travel with money. Who holds what is not measured, and all six are share markets.",
+     "known_before": "no",
+     "open_address": "https://www.dallasfed.org/-/media/documents/research/international/wpapers/2009/0037.pdf",
+     "in_table": false
+    }
+   ]
+  },
+  {
+   "id": "13.F1",
+   "name": "What lets an error stand, first account: the value is not known well enough",
+   "sentence": "An error stands since the value cannot be known well enough.",
+   "place": "13.3",
+   "conditions": "The value becomes easier or harder to know by a change from outside, and who can act stays the same. The pairing of the two accounts is ours.",
+   "predicts": "Errors that shrink when the value is easier to know, and hardly any gap where the value is written down.",
+   "would_refute": "Gaps that last although everybody can work out the value.",
+   "rivals": [
+    {
+     "name": "Not being able to act",
+     "expects": "Errors change only when betting against them does."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "To know more helps. Errors shrank when company reports came onto the internet, and grew when firms lost an analyst by chance. But it is not enough: in the laboratory large errors stood although the value was written down, and two American government bonds with the same payments stood apart for years, which we knew beforehand. We did not find a study that compares several kinds of market in this.",
+   "verdict_short": "Knowing more helps: errors shrank when company reports went online and grew where an analyst was lost by chance. It is not enough: in the laboratory large errors stood although the value was written down.",
+   "studies": [
+    {
+     "key": "ivkovickimmuravyev2025",
+     "cite": "Ivkovic, Kim and Muravyev (2025)",
+     "sample": "205 trading rules for American shares, 1992-1997, reports put online in ten steps",
+     "finding": "Rules that use company accounts came to earn 0.42 to 0.49 per cent a month less, against rules that do not use them (t -3.1 to -3.7).",
+     "where": "working paper, Table 2, p. 42",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "supports",
+     "why": "Knowing became cheaper, the rules on who may act stayed, and only the errors that the reports show became smaller. They shrank most in shares that one had to bet against, although that was as hard as before.",
+     "known_before": "no",
+     "open_address": "https://afajof.org/management/viewp.php?n=178164",
+     "in_table": true,
+     "separates_from": [
+      "Not being able to act"
+     ]
+    },
+    {
+     "key": "chenkellywu2020",
+     "cite": "Chen, Kelly and Wu (2020)",
+     "sample": "American firms with few analysts, some lost when brokers closed, 1997-2009",
+     "finding": "Prices then answered earnings news more slowly (0.24, standard error 0.06). Where many bet on a fall there was no such change.",
+     "where": "draft of 2017, Tables 2 and 9, pp. 29 and 42",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "supports",
+     "why": "A loss of knowledge from outside made errors larger. It also shows that those who can act may make up for it.",
+     "known_before": "no",
+     "open_address": "https://aeaweb.org/conference/2018/preliminary/paper/B3KSdBrT",
+     "in_table": false,
+     "separates_from": [
+      "Not being able to act"
+     ]
+    },
+    {
+     "key": "kirchlerhuberstoeckl2012",
+     "cite": "Kirchler, Huber and Stockl (2012)",
+     "sample": "Laboratory, 12 of 36 markets, no bets on a fall",
+     "finding": "Calling the shares those of a gold mine that runs out cut the average error from 41 to 16 per cent of the value. The value had been written down in both.",
+     "where": "working paper of 2011, Table 4, p. 9, and p. 13",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "mixed",
+     "why": "To understand helped, with no change in who can act. But an error of 41 per cent stood where the value was given.",
+     "known_before": "no",
+     "open_address": "https://www2.uibk.ac.at/downloads/c4041030/wpaper/2011-08.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Not being able to act"
+     ]
+    },
+    {
+     "key": "sutterhuberkirchler2012",
+     "cite": "Sutter, Huber and Kirchler (2012)",
+     "sample": "Laboratory, 36 markets, no bets on a fall",
+     "finding": "Telling everybody the next payment made shares a little less dear, in a way that may be chance. Telling some more than others did more.",
+     "where": "working paper of 2008, Table 2, p. 18, and p. 9",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Nobody could bet on a fall, so the other obstacle stood all the time.",
+     "known_before": "no",
+     "open_address": "https://www2.uibk.ac.at/downloads/c4041030/wpaper/2008-20.pdf",
+     "in_table": false
+    },
+    {
+     "key": "hirshleiferma2024",
+     "cite": "Hirshleifer and Ma (2024)",
+     "sample": "American shares, reports put online and later in a form for computers",
+     "finding": "Both steps made errors smaller for rules that use accounts and not for others.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It points the same way as the first study and shares one of its events. Only the abstract was read.",
+     "known_before": "no",
+     "open_address": "https://ideas.repec.org/p/nbr/nberwo/32767.html",
+     "in_table": false
+    },
+    {
+     "key": "corgnetetal2020",
+     "cite": "Corgnet and others (2020)",
+     "sample": "Laboratory, a value with known or unknown odds",
+     "finding": "With unknown odds prices were lower, and bubbles did not burst.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A value that is harder to know did not make shares dearer. Only the abstract was read.",
+     "known_before": "no",
+     "open_address": "https://ideas.repec.org/p/gat/wpaper/1825.html",
+     "in_table": false
+    }
+   ]
+  },
+  {
+   "id": "13.F2",
+   "name": "What lets an error stand, second account: those who know cannot act",
+   "sentence": "An error stands since those who know cannot act or cannot hold out.",
+   "place": "13.3",
+   "conditions": "Betting against becomes possible or cheaper by a change from outside, and what is known stays the same. The pairing of the two accounts is ours.",
+   "predicts": "Errors that shrink when one can bet against them.",
+   "would_refute": "Errors as large as before although one can bet against them and the value is known.",
+   "rivals": [
+    {
+     "name": "Not knowing",
+     "expects": "Errors change only when what is known does."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "Being able to bet on a fall does not by itself make prices right. In one laboratory it mostly turned prices that were too high into prices that were too low, and the distance from value became clearly smaller in two of five designs. In another it more than halved the error. Against that, errors in real shares shrank when company reports went online, although betting against them was as hard as before. Two studies suggest that both obstacles count: informed traders brought the price to the value only if they could sell short and the others had some practice, and shares were too dear mostly where opinions differed and short selling was hard. Changes of the rules for real shares are judged in Chapters 4 and 5, and there too they often changed little.",
+   "verdict_short": "Allowing bets on a fall does not by itself make prices right: in one laboratory prices mostly went from too high to too low, in another the error more than halved. Some studies suggest that knowing and acting are needed together.",
+   "studies": [
+    {
+     "key": "haruvynoussair2006",
+     "cite": "Haruvy and Noussair (2006)",
+     "sample": "Laboratory, 22 markets, the value told to all",
+     "finding": "Without bets on a fall prices were too high by 43 on average. With them they were too low by 30 to 79 in four designs and right on average in a fifth. The distance from value was 1,320 without them, and 839, 1,443, 1,262, 1,272 and 808 with them.",
+     "where": "abstract, p. 1119; Table II, p. 1132",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Prices came nearer to the value in four designs of five, by little in two. The authors still conclude that such bets do not make prices follow the value. The value was told, but whether it was understood is not shown, and only two markets went without such bets.",
+     "known_before": "yes",
+     "open_address": "https://web.archive.org/web/20180827093119id_/http://www.utdallas.edu:80/~eeh017200/papers/HaruvyNoussair2006.pdf",
+     "in_table": true
+    },
+    {
+     "key": "ackertetal2006",
+     "cite": "Ackert and others (2006)",
+     "sample": "Laboratory, two shares with the same value, 9 markets without borrowing",
+     "finding": "With bets on a fall the average error went from 94 to 40 per cent of the value for one share and from 85 to 37 for the other.",
+     "where": "working paper of 2002, Tables 4 and 5, pp. 32-33",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "supports",
+     "why": "The value was told, and only acting changed. For the first share it may be chance (p 0.126).",
+     "known_before": "yes",
+     "open_address": "https://fraser.stlouisfed.org/files/docs/historical/frbatl/wp/frbatl_wp_2002-24.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Not knowing"
+     ]
+    },
+    {
+     "key": "portersmith2003",
+     "cite": "Porter and Smith (2003)",
+     "sample": "Laboratory, a review of many markets",
+     "finding": "Bets on a fall alone did not make bubbles smaller, nor did payments known for sure. Informed traders brought the price to the value when they could sell short and the others had played once before.",
+     "where": "pp. 12-14",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "It fits the reading that both are needed. There were only two or three markets of each kind.",
+     "known_before": "yes",
+     "open_address": "https://www.cs.princeton.edu/courses/archive/spr08/cos444/papers/porter-smith03.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Not knowing"
+     ]
+    },
+    {
+     "key": "nagel2005",
+     "cite": "Nagel (2005)",
+     "sample": "American shares, 1980-2003, by a stand-in for how hard they are to sell short",
+     "finding": "Where opinions differed most, shares earned 0.97 per cent a month less than where they agreed if hard to sell short, and 0.49 less if easy (difference t 1.63). Where opinions agreed, it made no difference.",
+     "where": "Table 2, pp. 38-39",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "It fits the reading that both are needed, weakly. Nothing changed from outside.",
+     "known_before": "no",
+     "open_address": "https://cpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/f/575/files/2020/07/shortbtm.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Not knowing"
+     ]
+    },
+    {
+     "key": "changchengyu2007",
+     "cite": "Chang, Cheng and Yu (2007)",
+     "sample": "Shares in Hong Kong put on a list for short sale",
+     "finding": "They were too dear before, more so where opinions differed more.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Only the abstract was read, and a later study of the same list, judged in Chapter 5, does not find it.",
+     "known_before": "no",
+     "open_address": "https://ideas.repec.org/a/bla/jfinan/v62y2007i5p2097-2121.html",
+     "in_table": false
+    }
+   ]
+  },
+  {
+   "id": "13.D",
+   "name": "An account that we added, and none of the field: the same mistakes everywhere, because people are the same",
+   "sentence": "People carry the last change forward, or answer news too little and then too much, whatever they trade, so what has risen goes on rising over months and comes back over years.",
+   "place": "13.2",
+   "conditions": "Only the pattern in bets or in the laboratory, the same answers in more than one market, or gains on days of news against what people had said beforehand can support it. That other accounts fail does not.",
+   "predicts": "The same pattern in the same order in all markets, and people who expect the last change to go on in all of them.",
+   "would_refute": "No pattern in settled bets, another order in time, answers that go the other way, or habits that differ from market to market.",
+   "rivals": [
+    {
+     "name": "Pay for risk that moves",
+     "expects": "Patterns as pay for common risk, so none in bets, and people who expect less after a rise."
+    },
+    {
+     "name": "Own crowds",
+     "expects": "Mistakes of its own in each market."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "We added this account, and it is not counted among the answers of the field. Its best ground is bets on sport, where prices follow past success and come back, and we knew that before. But the habit is not the same everywhere. Private people expect a rise in shares to go on, while professionals expect the opposite in shares, metals and oil. The same small investors sold shares and gold on a day of rising prices and let coins run. Institutions showed hardly any such habit in six kinds of asset. For shares and for houses there are separate studies in which private people expect the last change to go on, but each covers one market, so neither can support the account. In China the pattern over months is missing. That patterns are found in many markets is also what pay for risk expects.",
+   "verdict_short": "We added this account; it is no answer of the field. Bets on sport fit it, which we knew. But professionals expect the opposite of private people, small investors trade coins otherwise than shares, and in Chinese shares the pattern over months is missing.",
+   "studies": [
+    {
+     "key": "nagelxu2023",
+     "cite": "Nagel and Xu (2023)",
+     "sample": "Surveys on shares, government bonds, currencies, metals and oil, to 2021",
+     "finding": "After a year that was better by a usual swing, private people expected 0.9 points more from shares. Professionals expected 2.7 less from shares, 3.8 less from metals and 6.5 less from oil.",
+     "where": "author version, Tables 4, 7 and 8, pp. 20, 34 and 35",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "speaks against",
+     "why": "Habits differ between people and go the other way in three markets. Private people were asked about shares only.",
+     "known_before": "not known",
+     "open_address": "https://voices.uchicago.edu/stefannagel/files/2023/04/SubjPrem_5.pdf",
+     "in_table": true
+    },
+    {
+     "key": "coutsetal2025",
+     "cite": "Couts and others (2025)",
+     "sample": "Asset managers and advisers on six kinds of asset, 1987-2022",
+     "finding": "The last year hardly moved what they expected beyond a safe claim: -0.04 to 0.21 of a usual swing in six kinds of asset, none told from zero. For American bonds two other ways of counting show a small effect (0.11, t 3.75, and 0.14, t 4.26).",
+     "where": "working paper, Table IA.4, p. IA.32",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "No habit of carrying the last year forward that holds across kinds. They are professionals, and the paper was not refereed.",
+     "known_before": "no",
+     "open_address": "https://www.business.rutgers.edu/sites/default/files/documents/andrei-goncalves.pdf",
+     "in_table": true
+    },
+    {
+     "key": "koganetal2024",
+     "cite": "Kogan and others (2024)",
+     "sample": "More than 200,000 private accounts for shares, gold and coins at one firm, 2015-2019",
+     "finding": "On a day of rising prices they sold shares and gold. In coins the same people let the rise stand and did not sell. The past week told the same in coins and shares, much more weakly, while for gold it leaned the other way; changes over one to six months hardly mattered.",
+     "where": "Tables 3 and 5, pp. 7 and 8; abstract",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "We had written down habits that differ from market to market as speaking against the account, and here they do, for the same people. But it is about a day and not months, it is trading, and nobody was asked what they expect.",
+     "known_before": "no",
+     "open_address": "https://researchonline.lse.ac.uk/id/eprint/122266/3/Are_cryptos_different.pdf",
+     "in_table": true
+    },
+    {
+     "key": "duetal2022",
+     "cite": "Du and others (2026)",
+     "sample": "Chinese shares, 2000-2020",
+     "finding": "What had risen over months did not go on rising in a way told from chance (0.21 per cent a month, t 0.82). In shares with the highest price, where few small investors are taken to trade, it did (1.66, t 4.00).",
+     "where": "working paper, Table 3",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "speaks against",
+     "why": "The pattern is missing in a large market of private people, and it seems stronger with fewer of them. How many small investors trade is read from the price of a share and not counted.",
+     "known_before": "no",
+     "open_address": "https://www.anderson.ucla.edu/sites/default/files/document/2023-04/4.19.23%20A%20Subra%20paper%20asharemom8%20%28002%29.pdf",
+     "in_table": true
+    },
+    {
+     "key": "moskowitz2021",
+     "cite": "Moskowitz (2021)",
+     "sample": "Bets on four American team sports, 1985-2013",
+     "finding": "From the opening to the close, prices moved with past success (0.04, t 3.66), and by the end of the game they came back (-0.15, t -2.80). For cheapness the pattern was weak, and for size there was none.",
+     "where": "conference draft, Table VI, p. 54; pp. 29-30",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Pay for common risk is out of the question here. But it lasts hours or days and not months and years, and we knew it.",
+     "known_before": "yes",
+     "open_address": "https://conference.nber.org/conf_papers/f92072/f92072.pdf",
+     "in_table": true,
+     "separates_from": [
+      "Pay for risk that moves"
+     ]
+    },
+    {
+     "key": "asnessmoskowitzpedersen2013",
+     "cite": "Asness, Moskowitz and Pedersen (2013)",
+     "sample": "Eight markets, to 2011",
+     "finding": "Buying what had risen and selling what had fallen earned 12.4 per cent a year in commodities, 1.7 in Japanese shares and 0.4 in government bonds. The last two may be chance.",
+     "where": "Table I, pp. 940-943",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect a pattern in many markets. It is weak in two of the eight.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1111/jofi.12021",
+     "in_table": false
+    },
+    {
+     "key": "moskowitzooipedersen2012",
+     "cite": "Moskowitz, Ooi and Pedersen (2012)",
+     "sample": "58 futures on shares, currencies, commodities and bonds",
+     "finding": "What had risen went on rising for a year and then came back in part.",
+     "where": "pp. 229 and 233",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The order is as expected, but pay for risk may have it too, and only currencies clearly come back when taken alone.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1016/j.jfineco.2011.11.003",
+     "in_table": false
+    },
+    {
+     "key": "huangetal2020",
+     "cite": "Huang and others (2020)",
+     "sample": "55 of the same kinds of futures, 1985-2015",
+     "finding": "Taken one by one, 47 of the 55 show no clear sign that a rise goes on.",
+     "where": "p. 775",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It takes away much of what the study above seems to show. But a weak pattern in one series cannot be seen in thirty years, so its absence is not shown.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1016/j.jfineco.2019.08.004",
+     "in_table": false
+    },
+    {
+     "key": "engelbergmcleanpontiff2018",
+     "cite": "Engelberg, McLean and Pontiff (2018)",
+     "sample": "97 trading rules for American shares, 1979-2013",
+     "finding": "Their gains were six times higher on days of earnings reports, and analysts had expected too much for the shares sold and too little for those bought. Shares picked by past return alone show a large part of the same.",
+     "where": "abstract; working paper of 2015, Tables 7 and 8, pp. 43-44",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The gains come against what had been said, which pay for risk does not expect. But for one group of rules the errors go the other way, and it is one market.",
+     "known_before": "no",
+     "open_address": "https://www.anderson.ucla.edu/documents/areas/adm/Anomalies%20and%20News.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Pay for risk that moves"
+     ]
+    },
+    {
+     "key": "glaeseretal2014",
+     "cite": "Glaeser and others (2014)",
+     "sample": "House prices in American cities, 1990-2004",
+     "finding": "A rise in one year was mostly followed by another (0.64 to 0.84), and over five years most of it came back (-0.72 to -0.80).",
+     "where": "Table 4, p. 52",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The order is as expected. One market cannot tell mistakes that are the same everywhere from mistakes of its own.",
+     "known_before": "no",
+     "open_address": "https://faculty.wharton.upenn.edu/wp-content/uploads/2017/05/Housing-Dynamics-an-Urban-approach-.pdf",
+     "in_table": false
+    },
+    {
+     "key": "pesaranjohnsson2020",
+     "cite": "Pesaran and Johnsson (2020)",
+     "sample": "The same Americans on shares, gold and houses, 2012-2013",
+     "finding": "Those who found houses too dear expected them to fall. Those who found gold too dear expected it to rise in the next month.",
+     "where": "working paper of 2016, Table 6, p. 25",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Habits seem to differ from thing to thing. But people were not asked about the last change.",
+     "known_before": "no",
+     "open_address": "https://www.econstor.eu/bitstream/10419/155514/1/cesifo1_wp6272.pdf",
+     "in_table": false
+    },
+    {
+     "key": "andonovrauh2022",
+     "cite": "Andonov and Rauh (2022)",
+     "sample": "American public pension funds",
+     "finding": "Funds that had earned more expected more, in shares, in real assets and in private firms.",
+     "where": "p. 3797",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It is one habit in several markets. But it is a fund's own past, and a fund may believe in its skill.",
+     "known_before": "no",
+     "open_address": "https://pure.uva.nl/ws/files/126222262/hhab126.pdf",
+     "in_table": false
+    },
+    {
+     "key": "gauriotpage2020",
+     "cite": "Gauriot and Page (2025)",
+     "sample": "Bets during football matches, shots that hit the post",
+     "finding": "After a lucky goal prices were right on average. Only in the last quarter of an hour did they move too little.",
+     "where": "working paper of 2020, p. 12",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It is an answer to one piece of news and not to a rise over time.",
+     "known_before": "no",
+     "open_address": "https://nyuad.nyu.edu/content/dam/nyuad/academics/divisions/social-science/working-papers/2020/0058.pdf",
+     "in_table": false
+    },
+    {
+     "key": "afrouzietal2023",
+     "cite": "Afrouzi and others (2023)",
+     "sample": "People who forecast series of numbers in an experiment",
+     "finding": "They leaned too much on the last number, most where numbers had nothing to do with one another.",
+     "where": "working paper of 2021, introduction",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "One habit, outside any market. It leans on the last level and not on the last change, and its strength depends on the series.",
+     "known_before": "no",
+     "open_address": "https://feeds.usi.ch/documents/attachment/2660/thesmar-aklmt-april-20.pdf",
+     "in_table": false
+    }
+   ],
+   "accounts_of_others": false
+  },
+  {
+   "id": "13.G",
+   "name": "No order of these markets by how far their prices are from value",
+   "sentence": "These markets cannot be ranked today by how far their prices are from value.",
+   "place": "13.4",
+   "conditions": "The statement is about published work.",
+   "predicts": "No study that measures the distance from value in several of these markets on one scale.",
+   "would_refute": "Such a study.",
+   "rivals": [],
+   "verdict": "no study found",
+   "verdict_text": "We did not find a study that would show this wrong. Two studies put gaps of several kinds on one scale (Pasquariello 2014, Petajisto 2011), but they compare pairs of like claims and not the prices of whole markets with their value. That we did not find one does not mean that there is none.",
+   "verdict_short": "We did not find a study that measures the distance from value in several of these markets on one scale. Two compare gaps between like claims, which is something else.",
+   "studies": []
+  },
+  {
+   "id": "13.H",
+   "name": "The sorting of 66 figures into errors, gaps, movements and estimates",
+   "sentence": "Of 66 published figures, nine show an error by themselves or a gap in which at least one price is wrong, and most show none.",
+   "place": "13.1",
+   "conditions": "It is an arrangement of our own, by the definition of Chapter 1.",
+   "predicts": "Nothing that a market could show.",
+   "would_refute": "Nothing; a reader can sort otherwise.",
+   "rivals": [],
+   "verdict": "nothing to see",
+   "verdict_text": "It is a way of putting figures in order, and no market can show it wrong.",
+   "verdict_short": "It is a way of putting figures in order, and no market can show it wrong.",
+   "studies": []
+  }
+ ]
+}

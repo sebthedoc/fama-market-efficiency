@@ -18,7 +18,7 @@ One rule gave holders a right to the value. The other took away a seller. The ch
 
 The best record has a right to exchange a thing for its value, or to be paid for it, in cases that were chosen when their ends were known. The rules proposed most often act on trading: taxes, margins, halts, and what the field calls *circuit breakers* and *macroprudential policy*. They have mostly been judged by what they do to trading, swings and lending, and seldom by whether prices came nearer to value. So the evidence that any of them does is thin, and leaving prices alone is a defensible answer to a high price.
 
-What we bring is an order of the remedies, by what each does for the one who corrects a price, and a theory about *hidden* errors, those that the public cannot see. The theory holds in models and has not been tested. Where many small correctors who all know the value may each hire the means to trade for good, and those who lose to them go on trading, the market buys accuracy as cheaply as it can be had, but in general not the right amount of it. That traders can learn too much or too little was known. Nobody in such a market weighs what accuracy is worth to those who use prices against what it costs those who lose to the correctors. And where finding out was only just worth while, and others see who does it, a public report that tells a little more can leave the price far worse. We recommend no remedy.
+What we bring is an order of the remedies, by what each does for the one who corrects a price, and a theory about *hidden* errors, those that the public cannot see. The theory holds in models and has not been tested. Where many small correctors who all know the value may each hire the means to trade for good, and those who lose to them go on trading, the market buys accuracy as cheaply as it can be had, but in general not the right amount of it. That traders can learn too much or too little was known. Nobody in such a market weighs what accuracy is worth to those who use prices against what it costs those who lose to the correctors. From another model comes a warning, which does not follow from this: where finding out was only just worth while, and others see who does it, a public report that tells a little more can leave the price far worse. We recommend no remedy.
 
 ## What research has found
 
@@ -192,6 +192,20 @@ A check of the price against the value on a known date is met by good behaviour 
 
 - *Where.* Section 12.11. The proofs are those of Theorems 9.1 and 9.2 in [*What helps*](background/what-helps.pdf), and of Theorem 8.40 and Corollary 8.48 in [*The theory as one book*](../../proofs/the-theory-as-one-book.pdf).
 
+## What the evidence says
+
+No study that we found tests one of our remedies as we state it. Where a study comes near, it more often leans against us than for us, but in most cases our conditions were not met. Two studies speak against us on public reports: in one laboratory two equally exact reports brought more private search and not less, and when the reports of American firms were put on the internet more analysts followed the firms. In another laboratory, prices came nearer to value when gains from selling on were taxed away, but that tax spared those who correct.
+
+| Result | What published studies say |
+|---|---|
+| Competition buys accuracy cheaply, but not the right amount | *Cannot tell.* No study changes the use of a price and leaves the cost of correcting as it was. Where firms paid for a better market, that cost fell too. |
+| A share of all gains makes prices less right | *Cannot tell.* No study meets our terms. In one laboratory prices came nearer to value when gains from selling on were taxed away, which is not our sign, but that tax spared those who correct. A tax of half of all gains left prices far off. |
+| A report that tells a little more can leave the price far worse | *Mixed.* One report cut private search in the laboratory, and prices did worse or no better. Against us, two equally exact reports brought more search, reports on the internet brought more analysts, and two reports brought prices nearer to the outcome. Nobody has tested the jump. |
+| Checks on a secret date | *Cannot tell.* No study compares known with secret days where much is at stake. Hospitals did no worse when surprised, but the result was kept from the public. Police checks at unknown places cut accidents more. We found nothing in finance. |
+| A right to the value closes a gap; new buyers or a tax on trades need not | *Mixed.* A tax on trades mostly left the distance from a known value as it was, but one laboratory design came out nearer. On rights of exchange other accounts expect the same as we do. |
+
+Studies so far: speaks against 2, mixed 3, cannot tell 25. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:54:13 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
+
 ## What is open
 
 - What each remedy costs.
@@ -215,13 +229,14 @@ A check of the price against the value on a known date is met by good behaviour 
 | 12.10 How right should a price be? | The best error, what competition gets wrong, and when the result does not hold. |
 | 12.11 Who should pay whom | A share of all gains, a refund to the payers, paying for accuracy, and checks. |
 | 12.12 Telling more | How a report can drive out the person who would have found out the rest. |
-| 12.13 How sure, and what is open | What rests on arithmetic, what on models, and four open questions. |
+| 12.13 What the evidence says about our results | Published studies held against five results of the chapter: none tests a remedy as we state it, and where one comes near, it more often leans against us than for us. They are mixed on two and cannot tell on three. |
+| 12.14 How sure, and what is open | What rests on arithmetic, what on models, and four open questions. |
 
 The text is [remedies.pdf](remedies.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
 
 ## What changed last
 
-Edition v52.0, 25 December 2026. The chapter was written as one text. It orders what others have found on remedies by what each does for the one who corrects a price, and says for each study whether it compares a price with a value. Few do. Our own part, on hidden errors, is proved in models and has not been tested, and we recommend no remedy.
+Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 12.13. The studies are mixed on two and cannot tell on three.
 
 ## Background texts
 

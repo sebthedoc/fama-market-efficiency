@@ -175,6 +175,19 @@ $$
 - *Where it fails.* If trading is free, a part of the orders that can be foreseen earns nothing, but it is not ruled out. The theorem does not say that an equilibrium exists for each kind of news, and it does not speak of what can be seen in a single account.
 - *Where.* Section 10.8. The proof is Theorem 6.1 in [*Who wins, and what can be seen from outside*](background/who-wins.pdf).
 
+## What the evidence says
+
+What we say about who pays for correction does not fit all who try to beat a market: by one estimate investors have spent more than ten times what there was to gain, and some very fast traders have kept more than they spent. The evidence on whether an insider leaves a trace in the orders is mixed. Our limits on what those who know can earn have not been tested by any study that we found.
+
+| Result | What published studies say |
+|---|---|
+| A limit on what all who know can earn together | *Cannot tell.* Not tested. No study that we found prints, for one market, the gains of those who know, the size of the unforeseen orders and the accuracy of the price. |
+| Rare great news pays little on average | *Cannot tell.* Not tested. No study that we found compares news of the same total size, or sets rare great news against steady news over the whole wait. |
+| One who alone knows one fact: gain and trace | *Mixed.* On the orders the evidence points both ways, more against us than for us. On gains and the expected wait we found no study, and on gains and the size of the fact only a hint against us. |
+| The payers pay what correcting costs | *Speaks against.* It does not describe all who try. By one estimate investors spent far more than there was to gain, and some very fast traders kept more than they spent. A market with free entry and capacity alone was not observed. |
+
+Studies so far: speaks against 4, mixed 3, cannot tell 22. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:53:27 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
+
 ## What is open
 
 - Whether real gains come near to the limits. Nobody has tested it. What is missing is the size of the trade of the uninformed, market by market.
@@ -195,13 +208,14 @@ $$
 | 10.7 What we add: a limit for all who know | The limits for a contract, the outline of the proof, what was known, and what breaks them. |
 | 10.8 What we add: which knowledge pays | Secrets that move in steps, rare news, one single fact, and orders that show no trace. |
 | 10.9 What follows, and how sure | A table of what follows for somebody who trades or watches, by kind of error. |
-| 10.10 Open | What has not been tested, and six questions for somebody who thinks that they see a gap. |
+| 10.10 What the evidence says about our results | Published studies held against four results of the chapter: our account of who pays does not fit all who try to beat a market, studies of insiders and orders point both ways, more against us than for us, and neither the limit for all who know nor what rare great news pays has been tested. |
+| 10.11 Open | What has not been tested, and six questions for somebody who thinks that they see a gap. |
 
 The text is [winners-and-losers.pdf](winners-and-losers.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
 
 ## What changed last
 
-Edition v52.0, 25 December 2026. Only a pointer has changed.
+Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 10.10. The studies speak against one, are mixed on one and cannot tell on two.
 
 ## Background texts
 

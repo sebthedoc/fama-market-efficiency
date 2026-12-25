@@ -1,0 +1,56 @@
+[
+ {
+  "result": "11.A",
+  "study": "xiongyu2011",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The condition says \"No resale at a price above one's own opinion.\" The file says of prices above the range: \"that would speak against the use of our condition in that market, and not against the arithmetic. The study has to say so itself.\" Here resale was open, and the authors explain the prices by it.",
+  "where": "pp. 2734 and 2742-2743; READING.md, A 4"
+ },
+ {
+  "result": "11.A",
+  "study": "palfreywang2012",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The condition says \"No resale at a price above one's own opinion.\" Here people could sell again, and the extra paid for that is what the study measures.",
+  "where": "pp. 1961-1962; READING.md, A 4"
+ },
+ {
+  "result": "11.B",
+  "study": "xiezhang2016",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The file says: \"Bubbles in the laboratory are of that kind too, so they touch the idea only.\" Here the error is such a bubble with one sign, newcomers brought no extra money, and the authors find no clear difference between the three kinds of market.",
+  "where": "Table 1, p. 9, and note 9, p. 11, of the working paper; READING.md, A 6"
+ },
+ {
+  "result": "11.B",
+  "study": "brownyang2019",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "What would speak against us is: \"The inflow changes greatly, there is time to settle, and the average error does not change.\" Here the crowd changed for some days only and nothing had time to settle. The study still leans against us, since three of its four measures are better with the larger crowd.",
+  "where": "pp. 9-12 of the manuscript; READING.md, A 6, and last look, point 2"
+ },
+ {
+  "result": "11.D",
+  "study": "xiongyu2011",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "Point (iii) is about \"People who have played the same game\", and a condition is that \"somebody with capital can follow it\". Here nobody was followed from one warrant to the next, new investors kept arriving, and nobody could bet on a fall.",
+  "where": "p. 2748; READING.md, A 6, and last look, point 1"
+ },
+ {
+  "result": "11.D",
+  "study": "hussametal2008",
+  "first": "speaks against",
+  "now": "mixed",
+  "ground": "test",
+  "condition": "No condition failed here. The prediction (iii) itself says: \"People who have played the same game make smaller errors in it, and much less so when the game is changed.\" That was seen: 1.24, then 0.23, and 1.14 after the change. Against us, the harder market kept its height for people who had practised in it (1.03), and the authors put the height down to the market. The first verdict rested on that comparison alone, with three markets of each kind, too few to tell. One part was seen and another points against us, so it is mixed.",
+  "where": "Table 4, p. 934; Table 5A, p. 935; p. 937; READING.md, A 1, and last look, point 1"
+ }
+]

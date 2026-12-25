@@ -237,7 +237,7 @@ Both hold for news of any kind with $V_0 \lt \infty$. If capacity is leased in a
 
 *Known, and ours.* The width of the band and the share of a third were known for a price that is quoted by a fixed rule (Milionis, Moallemi and Roughgarden, 2023). We find them for a price that learns from the orders, and set the kinds of bill side by side.
 
-*Proof.* [Chapter 7](monograph/how-large/the-size-of-the-error.pdf), Section 7.3.7, with a table of fifteen kinds of bill in Section 7.5; Theorem 3.1, Proposition 3.4 and Corollary 3.7 of [*When the terms change*](monograph/how-large/background/when-the-terms-change.pdf). Verified in the ledger (`gl:thm:entry`, `gl:prop:level`, `gl:cor:band`), after corrections.
+*Proof.* [Chapter 7](monograph/how-large/the-size-of-the-error.pdf), Section 7.3.7, with a table of fifteen kinds of bill in Section 7.6; Theorem 3.1, Proposition 3.4 and Corollary 3.7 of [*When the terms change*](monograph/how-large/background/when-the-terms-change.pdf). Verified in the ledger (`gl:thm:entry`, `gl:prop:level`, `gl:cor:band`), after corrections.
 
 *Measurements.* We found no study that says which contract real correctors have. So doubling a fee and looking at the error is no simple test of result 1.
 
@@ -307,7 +307,7 @@ Every fee below what one could earn without a pause lies in that range once auct
 
 *Measurements.* The chapter names no study that has tested it.
 
-*What it does not say.* Not that frequent trading is bad in general: with either number of insiders held fixed, the price in the example gets better. If nobody can see who has entered, the range of fees with a single insider disappears when auctions are frequent.
+*What it does not say.* Not that frequent trading is bad in general: with either number of insiders held fixed, the price in the example gets better. If nobody can see how many have entered, the range of fees with a single insider shrinks to nothing as auctions become more and more frequent.
 
 ## What they say together
 

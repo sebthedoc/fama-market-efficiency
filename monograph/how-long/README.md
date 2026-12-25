@@ -16,7 +16,7 @@ Everybody could see both gaps, so slowness to notice does not explain 22 years. 
 
 An error ends when a corrector, somebody who trades against it, is paid, or when the push behind it runs dry. A corrector is paid by a day on which the value is handed over, by a right to exchange the thing for its value, or by other people who come to the same view. Where one thing can be exchanged for the other at any time, published lives are seconds or days. Without such a right or a near day they run from days to longer than the whole sample. The field speaks of *convergence*, of *persistence* and of *slow-moving capital*. In no study that we read does anything measured beforehand tell how long an error will live.
 
-What we bring is a theory for one kind of visible mistake, one that everybody knows and that fades by itself. We take the speed of the fading as given. More money against it makes the gap smaller or leaves it as it is. If money is short and their own caution holds the correctors back, the smaller gap takes longer to halve. If a limit on what they may hold does, it closes faster at the start. This is proved for a simplified equation, for correctors who borrow little, and that it is the right equation we have only worked out. Two predictions of the theory were held against published figures on closed-end funds. One was refuted, and the figures speak against the other too.
+What we bring is a theory for one kind of visible mistake, one that everybody knows and that fades by itself. We take the speed of the fading as given. More money against it makes the gap smaller or leaves it as it is. If money is short and their own caution holds the correctors back, the smaller gap takes longer to halve. If a limit on what they may hold does, it closes faster at the start. This is proved for a simplified equation, for correctors who borrow little, and that it is the right equation we have only worked out. Two predictions of the theory were held against published figures on closed-end funds. One was refuted, and the figures speak against the other too. No study that we found tells whether more money does this to real gaps.
 
 ## What research has found
 
@@ -37,7 +37,7 @@ Each result stands first in words and then, where a formula says more, in symbol
 
 ### A known day narrows the room for an error
 
-A thing pays 100 on a known day, nobody asks for interest or minds risk, and holding a bet costs 3.4 per cent of the price a year. Three years before the day nobody has a reason to act at any price between 90.3 and 110.7. One year before it the limits are 96.7 and 103.5, and on the day there is only 100. If nobody knows the day, and its chance is always the same, the limits do not shrink. It is a careful form of an old sum, and we claim no more for it (Tuckman and Vila, *Journal of Finance*, 1992; we read the abstract). It tells why a gap may stay, never why it is there.
+A thing pays 100 on a known day, nobody asks for interest or minds risk, and holding a bet costs 3.4 per cent of the price a year. Three years before the day nobody has a reason to act at any price between 90.3 and 110.7. One year before it the limits are 96.7 and 103.5, and on the day there is only 100. If nobody knows the day, and its chance is always the same, the limits do not shrink. It is a careful form of an old sum, and we claim no more for it (Tuckman and Vila, *Journal of Finance*, 1992; we read the abstract). It tells why a gap may stay, never why it is there. For real gaps the evidence is mixed.
 
 In symbols, let the value $v$ be paid on a day that is $\tau$ years away, let $p$ be the price today, and let holding a position cost the share $h$ of its price a year. If nobody can gain by acting, then
 
@@ -130,7 +130,7 @@ This is no theorem, and it stays in words. By this theory a large gap should los
 
 ### What a published half-life can show
 
-If a gap depends only on a mistake that fades by itself, and the record is long and without errors, a reported half-life is never longer than that of the mistake. That no function of such a process fades more slowly than the process was known ([Gebelein, 1941](https://doi.org/10.1002/zamm.19410210604); [Lancaster, 1957](https://doi.org/10.1093/biomet/44.1-2.289); we have not opened these two). In the cases that we computed the two were nearly equal, except where the mistake moves far more than the news. So such a number shows how fast the mistake fades and barely sees the correctors.
+If a gap depends only on a mistake that fades by itself, and the record is long and without errors, a reported half-life is never longer than that of the mistake. That no function of such a process fades more slowly than the process was known ([Gebelein, 1941](https://doi.org/10.1002/zamm.19410210604); [Lancaster, 1957](https://doi.org/10.1093/biomet/44.1-2.289); we have not opened these two). In the cases that we computed the two were nearly equal, except where the mistake moves far more than the news. So such a number shows how fast the mistake fades and barely sees the correctors' money. But real half-lives do change with what correctors are allowed to do, by the clearest comparison that we found, and that speaks against using this result for them.
 
 In symbols, the gap is compared with itself a time $\ell$ earlier. If the slope of that regression is $\beta$, the reported rate is $r=-\frac{\ln\beta}{\ell}$ and the reported half-life is $\frac{\ln 2}{r}$. For a mistake that fades at the rate $\nu$ while normally distributed shocks keep moving it
 
@@ -138,7 +138,7 @@ $$
 r\ge\nu
 $$
 
-for every $\ell\gt 0$, with equality only if the gap is proportional to the mistake. This limit is the known one. What we did not find in print is its use on gaps between prices, to say that such a number barely sees the correctors.
+for every $\ell\gt 0$, with equality only if the gap is proportional to the mistake. This limit is the known one. What we did not find in print is its use on gaps between prices, to say that such a number barely sees the correctors' money.
 
 Real records are not like that. Errors in the measured gap make the reported half-life shorter, and in our computed example the more so the closer together the looks at the gap lie and the more money the correctors have. In symbols, if the errors are independent of the gap and from date to date and have the variance $\eta^{2}$, and $S$ is the variance of the gap itself, the reported rate rises by
 
@@ -170,7 +170,23 @@ in the sense that the ratio of the two tends to one. Here $c=2.24$ (exactly $\fr
 
 ### The way back is not the way there
 
-This one is about hidden errors too, and a formula would add nothing. If correction has stopped because those who lose to the correctors foresaw their losses and left, a little less means to correct may not bring it back. They must return together. That a cause can pass and its effect stay, *hysteresis*, had been shown for prices with another cause (Dow, Han and Sangiorgi, *Review of Financial Studies*, 2021; we read the authors' version of 2020). This is Section 8.3.10, from Section 11 of [*When correction stops*](../not-corrected/background/when-correction-stops.pdf).
+This one is about hidden errors too, and a formula would add nothing. If correction has stopped because those who lose to the correctors foresaw their losses and left, a little less means to correct may not bring it back. They must return together. The evidence is against the use of this result. In the two real markets that we found in which a cause was taken away and correctors could be watched, correction was back within weeks. That those who pay for it had left was shown in neither, so the result is not refuted. That a cause can pass and its effect stay, *hysteresis*, had been shown for prices with another cause (Dow, Han and Sangiorgi, *Review of Financial Studies*, 2021; we read the authors' version of 2020). This is Section 8.3.10, from Section 11 of [*When correction stops*](../not-corrected/background/when-correction-stops.pdf).
+
+## What the evidence says
+
+Three results do badly. Large gaps do not lose the same number of points a year: that failed for closed-end funds before, and does badly for twin shares and index futures too. Published half-lives do change with what correctors are free to do, although we had said that they hardly would. And where a cause that kept correctors away was taken back, they returned within weeks, although we had said that they may stay away. No study that we found can tell whether more money makes a gap close faster or more slowly.
+
+| Result | What published studies say |
+|---|---|
+| A known last day narrows the room for a visible error | *Mixed.* Gaps do narrow as a known day comes near. But far from the day many stood outside what cost times time allows, so cost alone does not set their size. |
+| More correcting money, and the size and speed of a gap | *Cannot tell.* We did not find a study that changes the correctors' money from outside, follows the same gaps and prints their speed before and after. The nearest ones change rules. In most, freer correctors closed gaps faster: the usual view, and ours allows both. |
+| Large gaps lose the same number of points a year, whatever their size | *Speaks against.* It failed for closed-end funds before. For twin shares and index futures the evidence is weaker and mostly points the same way. We found no study with the same loss in points at all sizes. |
+| A gap that can end only at a stroke hardly moves while it is open | *Mixed.* In no study did the average gap grow steadily until the end, as two rivals would have it. But in two it closed well before, faster than we would expect. The one study in line with us was known to us beforehand. |
+| A published half-life shows the fading of the mistake and hardly the correctors | *Speaks against.* Where the law kept correctors out, half-lives were four to forty-eight times as long, and outside the range where nobody could gain, two to six times. So such a number does see what correctors may do. Whether it sees their money no study tells. |
+| Taking back the last change may not bring correction back | *Speaks against.* Against its use, and no refutation: in the two markets where a cause was taken away and correctors could be watched, they were back within weeks. Of a market that its payers had left we found no study. Nothing that we found supports the result. |
+| Hidden errors under lasting news have no settled size | *Cannot be observed.* We know of no record of what all traders together knew on each day. |
+
+Studies so far: speaks against 8, mixed 6, cannot tell 22, in line with it 1. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:42:28 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
 
 ## What is open
 
@@ -179,7 +195,7 @@ This one is about hidden errors too, and a formula would add nothing. If correct
 - A forecast of a life, from inputs measured apart from the price.
 - How fast correcting money arrives, and whether more of it has made a real gap end sooner or later.
 - What closed most of the gap between Palm and 3Com, and what pulls twin shares together.
-- Whether correction of a visible error can stop by itself, when correctors look ahead, come and go freely and have a bill to cover. In a simulated model of others, with no bill and no new shocks, it can, if those who go by value do not feel safer as the gap widens (De Grauwe and Grimaldi, working paper, 2004).
+- Whether correction of an error that everybody can see stops by itself in any real market. In a model of ours it can, if people give up a mistake after a large fall of the price and not after a small one, which has not been measured, as far as we found. It does not touch the mistakes of this chapter, which fade whatever the price does. In a simulated model of others, with no bill and no new shocks, it can as well, if those who go by value do not feel safer as the gap widens (De Grauwe and Grimaldi, working paper, 2004).
 - How much of a push stays for good.
 - How long a market waits for correction to return, and what sets off the return.
 - How long errors last that are part visible and part hidden.
@@ -199,13 +215,14 @@ This one is about hidden errors too, and a formula would add nothing. If correct
 | 8.3.5 Money and speed | How correcting money changes the size and the life of a mistake that fades. |
 | 8.3.7 A prediction that failed | The test on closed-end funds. The next part is on published half-lives. |
 | 8.3.9 News that never goes away | Hidden errors that need not settle. The next part asks how correction starts again. |
-| 8.4 What is open | What the chapter leaves open, and its answer in a few lines. |
+| 8.4 What the evidence says about our results | Published studies held against seven results of the chapter: they speak against three, are mixed on two and cannot tell on one, and one cannot be observed. |
+| 8.5 What is open | What the chapter leaves open, and its answer in a few lines. |
 
 The text is [how-long-errors-last.pdf](how-long-errors-last.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
 
 ## What changed last
 
-Edition v52.0, 25 December 2026. The first page now says what the chapter adds, and that one prediction failed. How much of some well known gaps was an error is now called unknown where it is. Two predictions were held against published figures: one was refuted, and the figures speak against the other too.
+Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 8.4. The studies speak against three, are mixed on two and cannot tell on one. Whether correction of a visible error can stop by itself is no longer called open without a condition: a model in Chapter 6 has it.
 
 ## Background texts
 

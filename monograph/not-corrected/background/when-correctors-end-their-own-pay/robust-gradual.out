@@ -1,0 +1,9 @@
+G. b_{t+1}=b_t(1-q(fall)). q(d)=min(1,a d^2), c=2, s=20, b=10. bound: b - b*K*c/(1-b*K), K=sup q/d on (0,c]
+  a=0.0025 b*K=0.05 bound 9.8947, empty market 0.0000, with correctors: out from date 1, prices [12.0, 10.0], final error 9.8998
+  a=0.0050 b*K=0.10 bound 9.7778, empty market 0.0000, with correctors: out from date 1, prices [12.0, 10.0], final error 9.7980
+  a=0.0100 b*K=0.20 bound 9.5000, empty market 0.0000, with correctors: out from date 1, prices [12.0, 10.0], final error 9.5846
+  a=0.0200 b*K=0.40 bound 8.6667, empty market 0.0000, with correctors: out from date 1, prices [12.0, 10.0], final error 9.0797
+  a=0.0400 b*K=0.80 bound 2.0000, empty market 0.0000, with correctors: out from date 1, prices [12.0, 10.0], final error 7.3021
+  a=0.0490 b*K=0.98 bound -88.0000, empty market 0.0000, with correctors: out from date 1, prices [12.0, 10.0], final error 5.6353
+  a=0.0600 b*K=1.20 bound none, empty market 0.0000, with correctors: out from date 2, prices [11.6, 9.6, 7.6], final error 4.2192
+  a=0.1000 b*K=2.00 bound none, empty market 0.0000, with correctors: out from date 3, prices [9.6, 7.6, 5.6, 3.6], final error 1.6776

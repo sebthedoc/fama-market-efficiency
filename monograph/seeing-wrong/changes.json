@@ -1,0 +1,91 @@
+[
+ {
+  "result": "3.B",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The floor was given for \"a cost of an order that grows with its square\", and the file says \"we expect no verdict other than\". The three studies measure how the cost grows and find that it grows more slowly for large orders. So the condition fails, and nobody compared a miss with a floor. The same file says that a miss below the floor would \"show that costs do not grow with the square\"; that part stays told as unwelcome.",
+  "where": "Almgren and others, p. 20; Sato and Kanazawa, Figure 2, p. 3; Bucci and others, Figure 1, p. 3; READING.md, point 2"
+ },
+ {
+  "result": "3.B",
+  "study": "almgren2005",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The condition of the floor is \"a cost of an order that grows with its square\". Here the loss for each share grows with the speed of trading to the power 0.60 and not 1, so the condition is not met, and no miss is set beside a floor.",
+  "where": "draft of May 2005, p. 20; READING.md, point 2"
+ },
+ {
+  "result": "3.B",
+  "study": "satokanazawa2025",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The condition of the floor is \"a cost of an order that grows with its square\". Here the push grows with the size of the order to the power 0.489 and not 1. The prediction is also for \"markets that settle\", and these are shares.",
+  "where": "Figure 2, p. 3 of the arXiv copy; READING.md, point 2"
+ },
+ {
+  "result": "3.B",
+  "study": "bucci2019",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The condition of the floor is \"a cost of an order that grows with its square\". Here it holds for very small orders and fails for larger ones, and no miss is set beside a floor.",
+  "where": "Figure 1, p. 3 of the arXiv copy; READING.md, point 2"
+ },
+ {
+  "result": "3.C",
+  "study": "collindufresnefos2015",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The result is that \"the common movement of price and orders gives the pay of the informed\", and the prediction is that \"the pay read from prices and orders is near what they earned\". The study prints the push of one order alone. The common movement is the push times how much the orders vary, and that is not printed; trading was 2.6 times as heavy on the days of the informed.",
+  "where": "draft of 2012, Table 8, p. 47, and Table 5, p. 44; READING.md, point 1"
+ },
+ {
+  "result": "3.C",
+  "study": "kacperczykpagnotta2019",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The prediction is that \"the pay read from prices and orders is near what they earned\". The study prints a push for each order and the gains, but not the push together with how much the orders vary, so our reading cannot be set beside the gains.",
+  "where": "draft of 2016, Tables 4 and 5, pp. 48-49; READING.md, point 1"
+ },
+ {
+  "result": "3.C",
+  "study": "ahern2020",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The prediction is that \"the pay read from prices and orders is near what they earned\"; neither our reading nor the earnings are printed. Against us would be \"Measures from orders that find informed traders reliably, also where the uninformed trade on the news\". The study looks at the usual measures before the news is out, and not at times when others trade on news.",
+  "where": "draft of 2018, abstract and Tables V and VI, pp. 48-49; READING.md, last look, the question on Ahern and Akey"
+ },
+ {
+  "result": "3.C",
+  "study": "akey2022",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The prediction is that \"the pay read from prices and orders is near what they earned\"; no earnings are set beside the measures, and our reading is not printed. Against us would be \"Measures from orders that find informed traders reliably, also where the uninformed trade on the news\". The hackers traded before the reports were out, so that case is not looked at.",
+  "where": "draft of 2021, Table 6, p. 51; READING.md, last look, the question on Ahern and Akey"
+ },
+ {
+  "result": "3.A",
+  "study": "mitchell2002",
+  "first": "mixed",
+  "now": "speaks against",
+  "ground": "page",
+  "condition": "We had written that the record of a single bet does not stand clear of chance, \"while a record of many independent bets does\". In five of six versions it does not. We had called the best of the six the main version, which the authors do not.",
+  "where": "Table V, p. 572; p. 574; Table VI, p. 575; READING.md, point 3"
+ },
+ {
+  "result": "3.A",
+  "study": "malkielxu2005",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The file says that a slow pattern in \"the returns of a whole market or of many shares put together does not speak against it\", since the second is \"not a test on one thing\". The study prints an average of 59 funds and nothing for single funds.",
+  "where": "Table 1, p. 37, and p. 18; READING.md, point 5"
+ }
+]

@@ -162,6 +162,19 @@ With 34 forecasters and $\rho=0.5$, the lower bound for the interest rate at thr
 
 A table asks of Palm, Chinese A shares, the warrants, Royal Dutch and Shell, and Shanghai in 2015 whether people were alike, whether the price taught them, whether they bought to sell on, whether few shares were for sale, and whether the value was hard to check. Most cells are open or thin, and famous cases cannot show which cause is usual. This is Section 5.9.1.
 
+## What the evidence says
+
+None of our four results was put to a full test. Letting doubters sell short did not lower prices in two good tests. In one, two of three counts could not have seen a fall as small as we expect, and the third excludes any fall. The other excludes a large fall, but not one of a few per cent. A price was once further off than the people who made it. On the other side, people do trade alike, and more shares for sale lowered prices in China. Our border for people who follow the price could not be tested, because the measures of how strongly people follow do not hold.
+
+| Result | What published studies say |
+|---|---|
+| Private mistakes cancel in a large crowd, a shared one stays | *Mixed.* People do trade alike, in large groups too. But a price was once further off than the people who made it, and markets of equals priced better than mixed ones. Nobody has varied the number of traders and measured their mistakes. |
+| The border of the followers | *Mixed.* The algebra stands, but no study tests it. The strength of following has been measured only on the prices that ran or settled, once with a ceiling that spoiled the measure. A strong pull ended large bubbles, which we do not say. |
+| The size of the first push can decide, and the top needs no news | *Mixed.* That the size of the push decides is untested. Our remark that nothing seen from outside tells the markets apart does badly: how steeply a price has risen says something about whether it will crash. It can hold at most before the push. |
+| Few shares for sale, and doubters who cannot sell | *Mixed.* When doubters were let in to sell short, by a rule or by lot, prices did not fall. For us speaks China, where many more shares for sale lowered prices, most where trading was heavy. Shares were hardly ever shown to be scarce. |
+
+Studies so far: speaks against 7, mixed 8, cannot tell 28, in line with it 6. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:53:27 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
+
 ## What is open
 
 - Whether mistakes are alike, weighted by money, before, during and after one boom. Nobody has measured it in the works that we could read.
@@ -183,13 +196,14 @@ A table asks of Palm, Chinese A shares, the warrants, Royal Dutch and Shell, and
 | 5.7 Borrowed money | How lending can lift a price, what has been seen, and what speaks against credit as the cause. |
 | 5.8 Pushed on purpose | Buying, praising and selling, misstated accounts, and how much of it is seen. |
 | 5.9 Side by side | Five conditions against five cases, and which sharp rises ended badly. |
-| 5.10 What is open | Three questions, and what the chapter comes to. |
+| 5.10 What the evidence says about our results | Published studies held against four results of the chapter: none was put to a full test and the signs are mixed. Letting doubters sell short did not lower prices in two good tests, and the border for people who follow the price has not been tested. |
+| 5.11 What is open | Three questions, and what the chapter comes to. |
 
 The text is [how-prices-go-wrong.pdf](how-prices-go-wrong.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
 
 ## What changed last
 
-Edition v52.0, 25 December 2026. The first page now says what the chapter adds: an order among the ways in which a price goes wrong, which is no finding, and a sum in a simple model. A model by others, in which traders go over to the rule that has paid better, is told. A false sentence is corrected in Section 5.4: earlier editions said that laboratory markets in which people follow the price strongly did not settle. The source shows this for its computer runs only (Anufriev and Hommes, version of 2009). A paragraph at the head of Section 5.4, which was missing from the PDF in editions v51.0 to v51.2, is printed.
+Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 5.10. The studies are mixed on four.
 
 ## Background texts
 

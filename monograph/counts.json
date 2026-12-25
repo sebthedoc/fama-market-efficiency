@@ -1,0 +1,85 @@
+{
+ "chapters": 13,
+ "results": 86,
+ "results_by_verdict": {
+  "speaks against": 18,
+  "mixed": 28,
+  "cannot tell": 20,
+  "no study found": 3,
+  "nothing to see": 17
+ },
+ "studies": 509,
+ "different_studies": 424,
+ "studies_by_verdict": {
+  "speaks against": 61,
+  "mixed": 67,
+  "cannot tell": 359,
+  "supports": 22
+ },
+ "own_results": 62,
+ "own_results_by_verdict": {
+  "speaks against": 11,
+  "mixed": 18,
+  "cannot tell": 17,
+  "no study found": 1,
+  "nothing to see": 15
+ },
+ "own_studies": 384,
+ "own_studies_by_verdict": {
+  "speaks against": 43,
+  "mixed": 36,
+  "cannot tell": 297,
+  "supports": 8
+ },
+ "others_results": 24,
+ "others_results_by_verdict": {
+  "speaks against": 7,
+  "mixed": 10,
+  "cannot tell": 3,
+  "no study found": 2,
+  "nothing to see": 2
+ },
+ "others_studies": 125,
+ "others_studies_by_verdict": {
+  "speaks against": 18,
+  "mixed": 31,
+  "cannot tell": 62,
+  "supports": 14
+ },
+ "second_reading": {
+  "chapters": 12,
+  "verdicts": 446,
+  "changed": 46,
+  "whole_results": 6,
+  "by_direction": {
+   "kinder": 40,
+   "less kind": 6
+  },
+  "whole_by_direction": {
+   "kinder": 6
+  },
+  "by_ground": {
+   "conditions": 35,
+   "page": 8,
+   "test": 3
+  }
+ },
+ "second_reading_others": {
+  "chapters": 3,
+  "verdicts": 149,
+  "changed": 15,
+  "whole_results": 2,
+  "by_direction": {
+   "kinder": 7,
+   "less kind": 8
+  },
+  "whole_by_direction": {
+   "less kind": 2
+  },
+  "by_ground": {
+   "conditions": 9,
+   "page": 2,
+   "test": 4
+  }
+ }
+}

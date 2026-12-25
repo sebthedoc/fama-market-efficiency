@@ -1,0 +1,674 @@
+{
+ "chapter": 11,
+ "title": "Do markets learn?",
+ "searched_until": "2026-12-25",
+ "lead": "The chapter's own reading, that markets learn rules faster because evidence on them comes faster, does badly: the part of its gain that a known rule loses hardly depends on how strong the evidence was. That money can only move prices within the range of opinions is arithmetic, but in several markets people paid more than an asset could ever pay. For the size of the error that newcomers keep up, and for losers who stay away, we found no real test.",
+ "results": [
+  {
+   "id": "11.A",
+   "name": "Moving money cannot create an opinion",
+   "place": "11.9.1",
+   "sentence": "However money moves from one investor to another, the price stays between the lowest and the highest value that somebody with money believes in. If all are wrong in the same direction, it ends no nearer to the value than the best of them.",
+   "conditions": "The price is an average of opinions about value, weighted by money. If opinions change, the range is that of the opinions held at each time. Nobody buys only to sell again at a price above their own opinion.",
+   "predicts": "Where people are asked what a thing is worth while they trade it, the price lies inside the range of their answers.",
+   "would_refute": "Prices outside the range of the values stated at the same time, in more than one case in ten and by more than the cost of trading.",
+   "rivals": [
+    {
+     "name": "The right to resell",
+     "expects": "The price can stand above the highest value that anybody believes in."
+    },
+    {
+     "name": "Learning from prices",
+     "expects": "The market can know more than its best member."
+    },
+    {
+     "name": "Fama",
+     "expects": "The price is at the value, whatever the opinions."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "The arithmetic is not touched, but its condition often fails. In laboratory markets where nothing could be sold again, people paid more than the asset could ever pay, and that speaks against us. Two other studies, one of a real market, show prices above any sound opinion where resale was open: there the statement cannot be used. In the one study that we found with opinions about value and prices side by side, the average price lay above the opinion of the hopeful in one of 17 comparisons, and the opinions themselves rose with the price. A first reading counted more studies against us; a second found that two of them do not meet the conditions that we had written down beforehand.",
+   "studies": [
+    {
+     "key": "leinoussairplott2001",
+     "cite": "Lei, Noussair and Plott (2001)",
+     "sample": "laboratory, 3 markets in which nothing bought could be sold again",
+     "finding": "70 of 186 trades were at prices above the most that the asset could pay, by 9 of the 12 buyers, and 30 below the least. Where people had something else to do as well, the share of such trades was 83, 5 and 8 per cent in three markets, against 84, 51 and 28.",
+     "where": "pp. 845, 853",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "Resale cannot be the reason here. The authors see plain errors, in part for want of anything else to do. Nobody was asked for an opinion, so some may have believed in such values.",
+     "known_before": "not known",
+     "open_address": "https://authors.library.caltech.edu/43956/1/non_speculative_bubbles_in_experimental.pdf",
+     "in_table": true
+    },
+    {
+     "key": "kirchleretal2015",
+     "cite": "Kirchler and others (2015)",
+     "sample": "laboratory, 42 markets; each trader was asked every period what the asset would pay",
+     "finding": "In 16 of 17 comparisons of averages the price was not above a hopeful opinion, one that only 15 in 100 answers exceed; in one it was 426 against 359. Where new traders came with cash, the average opinion about the value rose by 121 to 203 per cent, though the value had not changed.",
+     "where": "Table 5, p. 20 of the working paper",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The price stays near or under the top of the opinions, as here. But where new money kept coming it rose to the most hopeful, and the opinions rose with it. The table gives averages over six markets and not single cases, and resale was allowed.",
+     "known_before": "not known",
+     "open_address": "https://www2.uibk.ac.at/downloads/c4041030/wpaper/2014-22.pdf",
+     "in_table": true
+    },
+    {
+     "key": "xiongyu2011",
+     "cite": "Xiong and Yu (2011)",
+     "sample": "18 Chinese put warrants, 2005-2008",
+     "finding": "14 of the 18 stood on some days above the most that they could pay.",
+     "where": "p. 2734",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Against the use of our condition here, not against the result: people could sell again to somebody more hopeful, and the authors explain the prices by that (pp. 2742-2743). Nobody was asked for an opinion.",
+     "known_before": "yes",
+     "open_address": "https://www.princeton.edu/~wxiong/papers/warrant.pdf",
+     "in_table": true
+    },
+    {
+     "key": "palfreywang2012",
+     "cite": "Palfrey and Wang (2012)",
+     "sample": "laboratory, assets that pay 100 or nothing",
+     "finding": "While the news was still open, the middle price was 5 above the highest value that any trader was reckoned to hold. With short sales allowed prices came close to the value.",
+     "where": "pp. 1962, 1967",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Against the use of our condition here, not against the result: people could sell again, and what is measured is the extra paid for that. The opinions are reckoned from trades and were not asked.",
+     "known_before": "not known",
+     "open_address": "https://authors.library.caltech.edu/records/ms16y-k2023/files/ECTA8781.pdf",
+     "in_table": true
+    },
+    {
+     "key": "servanschreiber2004",
+     "cite": "Servan-Schreiber and others (2004)",
+     "sample": "208 American football games, two betting exchanges against 1,947 forecasters",
+     "finding": "The two exchanges ended 6th and 8th among the forecasters; the average forecast ended 39th.",
+     "where": "p. 249",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A few single people were nearer than the price, which we expect. But they were not the traders, the best was picked afterwards, and the range of opinions is not printed.",
+     "known_before": "not known",
+     "open_address": "https://users.nber.org/~jwolfers/papers/DoesMoneyMatter.pdf",
+     "in_table": false
+    },
+    {
+     "key": "camerer1987",
+     "cite": "Camerer (1987)",
+     "sample": "laboratory, 13 experiments; judgments asked before trading",
+     "finding": "In one case the average judgment was 0.03 below the true chance and the price 0.14 above it.",
+     "where": "Table 5, p. 994",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The price was not the plain average of the opinions. The range of the judgments is not printed.",
+     "known_before": "not known",
+     "open_address": "https://web.archive.org/web/2020id_/http://www.dklevine.com/archive/refs4268.pdf",
+     "in_table": false
+    },
+    {
+     "key": "dana2019",
+     "cite": "Dana and others (2019)",
+     "sample": "535 volunteers, 113 questions, play money; a belief stated with each order",
+     "finding": "Error score of the price 0.227, of the plain average of beliefs 0.283, of a weighted pool of them 0.210 (lower is better).",
+     "where": "p. 138",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The price did better than the average opinion and no better than a good pool of opinions. The range is not printed.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.1017/S1930297500003375",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "The arithmetic is not touched, but its condition often fails: in a real market and in the laboratory people paid more than an asset could ever pay. Where traders were asked for their opinions, the opinions rose with the price."
+  },
+  {
+   "id": "11.B",
+   "name": "New mistaken money sets the size of the error",
+   "place": "11.9.2",
+   "sentence": "Where new mistaken money keeps coming in and nobody corrects, the error settles where the losses of the mistaken equal the intake. It grows with the square root of the intake, and in the end does not depend on how alike the newcomers are.",
+   "conditions": "No correctors. Mistakes are drawn anew in each period, so that the error changes its sign, and every position is closed at the value after one period. Those who gain do not grow. There is time to settle.",
+   "predicts": "With four times the lasting inflow, twice the error. If the inflow stops, the error shrinks more and more slowly. Likeness makes no lasting difference.",
+   "would_refute": "The inflow changes greatly, there is time to settle, and the average error does not change. Or the error is lastingly larger where newcomers are more alike.",
+   "rivals": [
+    {
+     "name": "Noise trader risk",
+     "expects": "More mistaken money, more error, as here; but more alike, more error, unlike here."
+    },
+    {
+     "name": "Correctors who come freely",
+     "expects": "More mistaken money draws more correctors, and the error stays as it was."
+    },
+    {
+     "name": "Fama",
+     "expects": "No error to speak of, whatever the inflow."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "We found no study that measures a steady inflow of mistaken money against the size of the error, none on likeness, and none on the square root. Two that touch the idea do not follow it neatly, and neither meets the conditions: in the laboratory twice the newcomers did not mean more error, and in betting a larger crowd mostly gave better forecasts.",
+   "studies": [
+    {
+     "key": "xiezhang2016",
+     "cite": "Xie and Zhang (2016)",
+     "sample": "laboratory, 15 sessions of four markets; none, a third or two thirds of the traders new each time",
+     "finding": "In the fourth market the distance from value was 0.061 with no steady inflow, 0.110 with a third new and 0.070 with two thirds. The printed article says that bubbles still shrink with newcomers, only more slowly.",
+     "where": "Table 1, p. 9, and note 9, p. 11, of the working paper; abstract of the article",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Newcomers brought no extra money, and the error is a bubble with one sign. The authors find no clear difference between the three kinds of market.",
+     "known_before": "yes",
+     "open_address": "https://ideas.repec.org/a/wly/soecon/v82y2016i4p1349-1373.html",
+     "in_table": true
+    },
+    {
+     "key": "brownyang2019",
+     "cite": "Brown and Yang (2019)",
+     "sample": "271 tennis matches on a betting exchange, 2008-2013; every other year a football tournament drew bettors away",
+     "finding": "With the smaller crowd the forecast error before a match was 12.75 per cent larger, and by two other measures prices told less as well. By a fourth, the bias against favourites, they were further off with the larger crowd. The authors conclude that larger crowds make better prices.",
+     "where": "pp. 9-12 of the manuscript",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Leans against us: more money and better prices is not our sign, if those drawn away knew less. But the authors cannot say who left, the crowd changed for some days only, and nothing had time to settle.",
+     "known_before": "not known",
+     "open_address": "https://ueaeprints.uea.ac.uk/67342/1/LargecrowdsIJoF_rev2.pdf",
+     "in_table": true
+    },
+    {
+     "key": "kirchleretal2015",
+     "cite": "Kirchler and others (2015)",
+     "sample": "laboratory, 42 markets; new traders, new cash, both or neither",
+     "finding": "Prices rose by 311 per cent where new traders came with cash, and by 5 to 22 per cent where only one or neither came. When the inflow stopped they fell by 29 per cent.",
+     "where": "Tables 3 and 4, pp. 14 and 16 of the working paper",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Direction as here, and no comfort for Fama. But it is a wave of buyers with one sign, which we had set aside beforehand, and noise trader risk expects it too.",
+     "known_before": "not known",
+     "open_address": "https://www2.uibk.ac.at/downloads/c4041030/wpaper/2014-22.pdf",
+     "in_table": false
+    },
+    {
+     "key": "razen2017",
+     "cite": "Razen and others (2017)",
+     "sample": "laboratory, 36 markets with and without new cash",
+     "finding": "With new cash the error was 195 per cent against 69 in long markets, and 32 against 46 in short ones.",
+     "where": "Table 3, p. 12 of the working paper",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The same inflow raised the error in one setting and not in the other. The cash went to everybody, so it is not money of new mistaken people.",
+     "known_before": "not known",
+     "open_address": "https://www2.uibk.ac.at/downloads/c4041030/wpaper/2016-06.pdf",
+     "in_table": false
+    },
+    {
+     "key": "dufwenberg2005",
+     "cite": "Dufwenberg and others (2005)",
+     "sample": "laboratory, ten sessions; two or four of six traders replaced once",
+     "finding": "Prices followed the value no worse after two newcomers (p = 0.72) or after four (p = 0.28).",
+     "where": "pp. 11-13 of the working paper",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It is a single entry without new money and not a flow.",
+     "known_before": "yes",
+     "open_address": "https://ifn.se/media/cyhjwm21/wp588.pdf",
+     "in_table": false
+    },
+    {
+     "key": "akiyama2014",
+     "cite": "Akiyama, Hanaki and Ishikawa (2014)",
+     "sample": "laboratory; one practised person among five newcomers",
+     "finding": "Prices were clearly further from the value than among six practised people, and clearly nearer than among six newcomers. The authors put the larger error down to the newcomers' own mistakes.",
+     "where": "pp. 6, 34 of the working paper",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It is a single entry without new money and not a flow.",
+     "known_before": "not known",
+     "open_address": "https://shs.hal.science/halshs-00920413v1/file/WP_2013_-_Nr_59.pdf",
+     "in_table": false
+    },
+    {
+     "key": "gongpanshi2017",
+     "cite": "Gong, Pan and Shi (2017)",
+     "sample": "one Chinese warrant, 2005-2006, all accounts",
+     "finding": "New investors were the key force that kept the bubble up until the warrant ended; the abstract gives no figure.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "A mistake with one sign that lasts, which our sum does not cover. Other accounts of newcomers expect it too.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1287/mnsc.2016.2427",
+     "in_table": false
+    },
+    {
+     "key": "foucault2011",
+     "cite": "Foucault, Sraer and Thesmar (2011)",
+     "sample": "French shares, 1998-2002; betting made dearer for private investors only",
+     "finding": "Their trading fell by about half and daily swings by 0.30 percentage points.",
+     "where": "pp. 1388, 1391",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The sign is as here if swings are error. But correctors were present, and swings are no distance from value. The same figures speak against another result of ours, on free entry of correctors (Chapters 4 and 7).",
+     "known_before": "not known",
+     "open_address": "https://faculty.haas.berkeley.edu/dsraer/SRD.pdf",
+     "in_table": false
+    },
+    {
+     "key": "bloomfield2009",
+     "cite": "Bloomfield, O Hara and Saar (2009)",
+     "sample": "laboratory, 8 groups of 12 traders",
+     "finding": "More trades by those without information went with larger errors (0.095 for each unit).",
+     "where": "Table 1, p. 44 of the working paper",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Correctors were present by design, and there was no inflow of money.",
+     "known_before": "not known",
+     "open_address": "https://web.archive.org/web/2020id_/https://archive.nyu.edu/bitstream/2451/26416/2/FIN-05-015.pdf",
+     "in_table": false
+    },
+    {
+     "key": "frazzinilamont2008",
+     "cite": "Frazzini and Lamont (2008)",
+     "sample": "American funds and shares, 1980-2003",
+     "finding": "Shares into which funds put new savings later earned about 8 per cent a year less than those that funds left.",
+     "where": "p. 16 of the working paper",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Flows into one share have one sign for years, and no error is measured against a value.",
+     "known_before": "not known",
+     "open_address": "https://www.nber.org/papers/w11526",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "We found no study that sets a steady inflow of mistaken money against the size of the error. Two studies that touch the idea do not follow it neatly: more newcomers did not always mean more error."
+  },
+  {
+   "id": "11.C",
+   "name": "Losers who learn to stay away can make a price worse",
+   "place": "11.9.3",
+   "sentence": "Where the error is hidden, correctors live on what the others lose. If the losers stay away, correction can stop at a stroke, and the price is then as wrong as if nobody knew better.",
+   "conditions": "Hidden errors only. Many small correctors who take the others as given, and news that fades. Those who lose trade less the more they lose, and give up altogether below the loss that a right price would cost them.",
+   "predicts": "Where the uninformed withdraw for a reason outside the news, fewer people find out. The price is no less right for it until a point is reached, and then it is clearly less right, in a jump.",
+   "would_refute": "Correction that goes on however few losers are left. Or a price that gets less right little by little as they leave, from the first of them on.",
+   "rivals": [
+    {
+     "name": "Noise trader risk",
+     "expects": "Fewer amateurs, and the price is nearer the value all the way."
+    },
+    {
+     "name": "Grossman and Stiglitz",
+     "expects": "Fewer people find out, and the price tells about as much as before, as here. The market breaks down only without any noise."
+    },
+    {
+     "name": "Amateurs bring news of their own",
+     "expects": "The price is less right from the first who leaves."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "We found no study in which the uninformed leave step by step and the error is measured at each step, so in what we read the jump is neither seen nor ruled out. The nearest studies change something else at the same time, and they do not agree with each other.",
+   "studies": [
+    {
+     "key": "sammon2025",
+     "cite": "Sammon (2025)",
+     "sample": "American shares moved between indexes, about 1990-2019",
+     "finding": "Where funds that hold the whole index came in, less of the coming earnings news was in the price beforehand, by all four measures.",
+     "where": "Table 3, p. 29 of the version of 2023",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Less right little by little would speak against us. But who left is not shown: the funds may have taken the place of the informed.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1287/mnsc.2023.00836",
+     "in_table": true
+    },
+    {
+     "key": "coles2022",
+     "cite": "Coles, Heath and Ringgenberg (2022)",
+     "sample": "the same kind of move, Russell indexes",
+     "finding": "Looks at company reports fell by 14.1 per cent and analysts' reports by 10.8, and the authors find no change in how much prices tell.",
+     "where": "authors' summary of the article, a page without numbers",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Fewer find out and the price is as good: both expect it, Grossman and Stiglitz as we do. That the leavers were uninformed is not shown.",
+     "known_before": "not known",
+     "open_address": "https://corpgov.law.harvard.edu/2022/08/15/on-index-investing",
+     "in_table": true
+    },
+    {
+     "key": "friedmanzeng2026",
+     "cite": "Friedman and Zeng (2026)",
+     "sample": "31,860 American earnings reports, 2019-2021; hours in which private investors' brokers failed",
+     "finding": "With private investors kept out, the price moved less on the news: 0.061 off a response of 0.152. After 45 days nothing of the difference was left.",
+     "where": "Table 7, p. 43 of the working paper",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Less right at once is not our sign. But the news was public, the failures lasted hours, and trading by private investors fell by well under one per cent.",
+     "known_before": "not known",
+     "open_address": "https://anderson-review.ucla.edu/wp-content/uploads/2023/01/RetailTrading-20221126.pdf",
+     "in_table": false
+    },
+    {
+     "key": "bloomfield2009",
+     "cite": "Bloomfield, O Hara and Saar (2009)",
+     "sample": "laboratory, 8 groups of 12; a fee on each trade",
+     "finding": "The uninformed traded 25 shares in place of 40. The error was 13.8 in place of 14.7, no clear change.",
+     "where": "pp. 29, 33 of the working paper",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A third less uninformed trading and no clear change: noise trader risk expects less error. But the fee fell on the informed too, and nobody could choose whether to find out.",
+     "known_before": "not known",
+     "open_address": "https://web.archive.org/web/2020id_/https://archive.nyu.edu/bitstream/2451/26416/2/FIN-05-015.pdf",
+     "in_table": false
+    },
+    {
+     "key": "akbasaykoch2024",
+     "cite": "Akbas, Ay and Koch (2024)",
+     "sample": "22 changes of the American rule on buying with borrowed money, 1934-1975",
+     "finding": "With stricter rules prices went on drifting longer after earnings news.",
+     "where": "pp. 263-264",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "By the authors' account the rule held back correctors more than the uninformed, so it is another experiment.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.1017/S002210902300100X",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "We found no study that lets the uninformed leave step by step and measures the error at each step. So the jump is neither seen nor ruled out. The nearest studies disagree."
+  },
+  {
+   "id": "11.D",
+   "name": "Rules are learnt faster than ways of erring (a reading, no result)",
+   "place": "11.9.4",
+   "sentence": "A rule that is tried every month on many shares gives evidence fast, and its gain is used up in part. A mistake about a whole industry is tried once in a decade, in another shape and by other people, and comes back.",
+   "conditions": "The gain of the rule comes from a mistake and not from pay for risk, and somebody with capital can follow it.",
+   "predicts": "Of rules that cost the same to follow, those with faster evidence lose a larger part of their gain. Rules on single shares fade more than rules on the whole market. Practice in one game makes errors smaller there and much less so in a changed game. Later booms are not clearly milder.",
+   "would_refute": "The part that a rule loses has nothing to do with how fast evidence on it comes, costs held fixed. Or errors about new industries that shrink from one boom to the next.",
+   "rivals": [
+    {
+     "name": "Limits of arbitrage",
+     "expects": "What fades is what is cheap to trade, however much evidence there is."
+    },
+    {
+     "name": "Luck in the data",
+     "expects": "The part that was chance goes, and most for rules with weak evidence."
+    },
+    {
+     "name": "Pay for risk",
+     "expects": "No fall at all."
+    },
+    {
+     "name": "Traders follow the size of the gain",
+     "expects": "Strong rules lose a larger part, as here."
+    },
+    {
+     "name": "Return of the conditions",
+     "expects": "Errors come back when credit is easy or nobody can bet against them, and not because people forget. Later booms are no milder, as here."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "The part of the reading that can be tested best does not hold in what we found. In two studies the share of its gain that a published rule loses has little to do with how strong the evidence on it was. They lean against us and are no clean tests, since costs were not held fixed. In one set of laboratory markets practice did not remove bubbles, and private bidders in share auctions did worse with practice. A changed game did bring the bubble back in another laboratory, but perhaps because the new conditions make bubbles whoever plays. A first reading counted more studies against us; a second found that several of them do not meet the conditions that we had written down beforehand, or speak both ways.",
+   "studies": [
+    {
+     "key": "falckrejthesmar2022",
+     "cite": "Falck, Rej and Thesmar (2022)",
+     "sample": "60 of 72 published rules for American shares, 1963-2014",
+     "finding": "A rule keeps about 57 per cent of its gain for each unit of swing, and this one share fits strong and weak rules alike. Rules published later lose more. How long a rule holds its shares explains none of the difference (R2 0.00).",
+     "where": "Fig. 1, p. 12, and pp. 5, 26-29 of the preprint",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "Leans against us, and is no clean test: strong evidence does not go with a larger loss, but costs were not held fixed and luck can hide the effect. Rules that trade seldom are both cheap and seldom tried, so the 0.00 says little.",
+     "known_before": "yes",
+     "open_address": "https://arxiv.org/pdf/2105.01380",
+     "in_table": true
+    },
+    {
+     "key": "mcleanpontiff2016",
+     "cite": "McLean and Pontiff (2016)",
+     "sample": "97 published rules for American shares",
+     "finding": "After publication a rule loses about 55 per cent of its gain, whether the first gain was 0.3 or 1 per cent a month (our arithmetic).",
+     "where": "Table II, p. 13",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "Leans against us, and is no clean test: the share lost does not grow with the gain, but costs were not held fixed. Luck may take most from weak rules and could hide the effect.",
+     "known_before": "yes",
+     "open_address": "https://www.gwern.net/doc/economics/2016-mclean.pdf",
+     "in_table": true
+    },
+    {
+     "key": "kopanyi2021",
+     "cite": "Kopanyi-Peuker and Weber (2021)",
+     "sample": "laboratory, 49 markets of two kinds, each played three times by the same people; value 125",
+     "finding": "Bubbles did not go away. In nine markets, where people were told least, the average price was 705, 717 and 684 in the three rounds; in nine where they were told most, 583, 540 and 500.",
+     "where": "Table 2, p. 18 of the working paper",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "The same people in the same game got little or no better. The market had no known last day, unlike the older experiments. A changed game was not tried.",
+     "known_before": "not known",
+     "open_address": "https://papers.tinbergen.nl/18092.pdf",
+     "in_table": true
+    },
+    {
+     "key": "chiang2011",
+     "cite": "Chiang and others (2011)",
+     "sample": "31,476 private bidders in 84 share auctions, Taiwan, 1995-2000",
+     "finding": "From one auction to the next a bidder's own return fell by 12.9 points, then 7.6 and 4.1; from the fourth to the fifth it did not change, and later it fell by 2.1. Institutions fell by 12.3 at first and then showed no steady change. With other things held fixed the fall is much smaller, about 1.3 points for one usual step of experience, and still clear.",
+     "where": "Table 5, p. 44, Table 6, and p. 23 of the working paper",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "People who played the same game again did not do better, and private ones did worse. It is their return that is measured and not the error of a price.",
+     "known_before": "yes",
+     "open_address": "https://mpra.ub.uni-muenchen.de/25005/1/MPRA_paper_25005.pdf",
+     "in_table": true
+    },
+    {
+     "key": "hussametal2008",
+     "cite": "Hussam, Porter and Smith (2008)",
+     "sample": "81 laboratory markets, 28 of them new",
+     "finding": "Size of the bubble 1.24 for beginners and 0.23 after two rounds of practice (our sums). When practised people got more cash, less certain payments and new companions it was 1.14. Others who played that harder market three times had 1.47, 1.32 and 1.03. In length: 4.7 periods after the change, 2.3 for those practised in the harder market.",
+     "where": "Table 4, p. 934, and pp. 936-937",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "mixed",
+     "why": "The bubble came back when the game was changed, as we read it. But in the harder market it stayed high even for people who had practised there, and the authors put the height down to the market more than to the change. The length points our way. Three markets of each new kind are too few to tell.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1257/aer.98.3.924",
+     "in_table": true
+    },
+    {
+     "key": "huber2016",
+     "cite": "Huber, Kirchler and Stoeckl (2016)",
+     "sample": "laboratory; people first played an investment game, or nothing",
+     "finding": "Those who had played the other game then priced well, also in a kind of market that otherwise has bubbles. The abstract gives no figure.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Against us in direction: what was learnt in one game helped in another, and we say much less so. Only the abstract was open, so it counts as no more.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.1007/s10683-015-9445-0",
+     "in_table": true
+    },
+    {
+     "key": "xiongyu2011",
+     "cite": "Xiong and Yu (2011)",
+     "sample": "18 Chinese put warrants, one after another, 2005-2008",
+     "finding": "When they were worth next to nothing, the first nine cost 0.53 yuan on average and the last nine 1.32 (p = 0.059).",
+     "where": "p. 2748",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Unwelcome, since evidence was plentiful and the mistake came back within months. But nobody was followed from one warrant to the next, new investors kept arriving, and nobody could bet on a fall.",
+     "known_before": "yes",
+     "open_address": "https://www.princeton.edu/~wxiong/papers/warrant.pdf",
+     "in_table": false
+    },
+    {
+     "key": "shachatwang2014",
+     "cite": "Shachat and Wang (2014)",
+     "sample": "laboratory, 18 groups in three equal markets, then 6 groups of experienced people in a changed one",
+     "finding": "The distance from value fell from about 53 per cent to 31 and 22. In the changed market it was 74 and 48.",
+     "where": "Tables 2 and 4, pp. 11 and 14",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It is as we read it, but no rival that we had named expects otherwise. Nobody without practice, and nobody practised in the changed market, was there to compare with. Those who had learnt with a week between the markets did better in the changed one too.",
+     "known_before": "not known",
+     "open_address": "https://mpra.ub.uni-muenchen.de/57672/1/MPRA_paper_57672.pdf",
+     "in_table": false
+    },
+    {
+     "key": "portersmith2003",
+     "cite": "Porter and Smith (2003)",
+     "sample": "72 laboratory markets, a review",
+     "finding": "Size of the bubble 1.36 for beginners, 0.79 with one round of practice, 0.17 with two.",
+     "where": "Appendix A, p. 19",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Practice helps in the same game. It was known to us, no rival named expects otherwise, and no changed game is in it.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1207/S15427579JPFM0401_03",
+     "in_table": false
+    },
+    {
+     "key": "calluzzo2019",
+     "cite": "Calluzzo, Moneta and Topaloglu (2019)",
+     "sample": "large investors and 14 known rules, United States",
+     "finding": "They traded more on the rules once these were published, and the authors tie this to the fall of the gains. The abstract gives no figure.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Known rules are used, as the reading supposes. It says nothing on the speed of the evidence.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.1287/mnsc.2018.3066",
+     "in_table": false
+    },
+    {
+     "key": "penasse2022",
+     "cite": "Penasse (2022)",
+     "sample": "well-known rules for shares",
+     "finding": "While a rule is being used up its shares rise in price, and that looks like a gain: measured gains are off by about 1.4 per cent a year.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A caution for all studies of this kind, on both sides: the loss after publication may be measured wrongly at first.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.1287/mnsc.2022.4353",
+     "in_table": false
+    },
+    {
+     "key": "list2004",
+     "cite": "List (2004)",
+     "sample": "378 people at a fair for sports cards; mugs and chocolate to swap",
+     "finding": "Of those who do not deal, 18 per cent swapped what they had been given, of dealers 48, where 50 would show no bias.",
+     "where": "Table II, p. 621",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "A way of erring was gone also with goods that dealers do not deal in, which is not our reading. But it is no price of an asset, and people who err less may become dealers.",
+     "known_before": "not known",
+     "open_address": "https://s3.amazonaws.com/fieldexperiments-papers2/papers/00174.pdf",
+     "in_table": false
+    },
+    {
+     "key": "jkp2023",
+     "cite": "Jensen, Kelly and Pedersen (2023)",
+     "sample": "115 published rules, United States",
+     "finding": "Later gain = 0.03 + 0.26 times the first gain, so strong rules lose a slightly larger part: 62 per cent at 0.25 a month and 71 at 1 (our arithmetic).",
+     "where": "Fig. 8, p. 32 of the early version",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The direction is ours, but it hangs on a constant that is not clearly different from nothing. The strongest gains may shrink by luck in the data as well as by learning.",
+     "known_before": "yes",
+     "open_address": "https://research-api.cbs.dk/ws/portalfiles/portal/95651880/theis_ingerslev_jensen_et_al_is_there_a_replication_crisis_in_finance_publishersversion.pdf",
+     "in_table": false
+    },
+    {
+     "key": "clz2025",
+     "cite": "Chen, Lopez-Lira and Zimmermann (2025)",
+     "sample": "29,000 rules made by program from accounts, 1994-2020",
+     "finding": "Of rules that nobody had published, the group with the strongest evidence lost 20 per cent in the next year and a weak one 66.",
+     "where": "Table 1, p. 8 of the preprint",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "This is what luck in the data expects, the opposite of our sign. But these rules were not public, so nobody could learn them from a paper.",
+     "known_before": "yes",
+     "open_address": "https://arxiv.org/pdf/2212.10317",
+     "in_table": false
+    },
+    {
+     "key": "goyalwelchzafirov2024",
+     "cite": "Goyal, Welch and Zafirov (2024)",
+     "sample": "29 signals for the whole American market",
+     "finding": "Most failed with later data; 31 per cent of all did better than at first, and 43 per cent of those with the strongest evidence.",
+     "where": "pp. 3491-3492",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "That rules on the whole market do badly need not be learning: many had been luck. We had said that this comparison cannot tell.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.1093/rfs/hhae044",
+     "in_table": false
+    },
+    {
+     "key": "marqueringnisservalla2006",
+     "cite": "Marquering, Nisser and Valla (2006)",
+     "sample": "calendar rules, such as the January effect",
+     "finding": "Four such effects had gone after publication, one was still there and one came back.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "These are rules on when to hold shares, and they faded. They are also tried often.",
+     "known_before": "not known",
+     "open_address": "https://repub.eur.nl/pub/76280",
+     "in_table": false
+    },
+    {
+     "key": "ritter2026",
+     "cite": "Ritter (2026), tables on his page",
+     "sample": "all new American shares, 1980-2024",
+     "finding": "Three years after issue, those of 1999 were 33 per cent behind the market and those of 2021 were 69 behind. By another yardstick it was 61 and 42.",
+     "where": "Table 19, page 24 of the file",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Later issues did not clearly do better. But these are all new shares and not one new industry, it is no error of a price, and the return of easy conditions expects it too.",
+     "known_before": "no",
+     "open_address": "https://site.warrington.ufl.edu/ritter/files/IPOs-long-run-returns-on-IPOs.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "How much of its gain a published rule loses has little to do with how strong the evidence was. In the laboratory practice did not always help, and a changed game brought the bubble back, perhaps because the new conditions make bubbles whoever plays."
+  }
+ ]
+}

@@ -114,6 +114,18 @@ If people ask for pay because they dislike the risk of betting against a mistake
 
 To get past the two stories one needs something that is seen apart from the price. A theory can help by saying more than it was built to say, so that it can fail. One prediction of ours, for closed-end funds, was written down before the figures were collected, and it failed. A rule for the size of visible errors (those relative to what is public) was held against seven published cases, which we set apart only afterwards. They are too few to tell it from a simpler rule. None of the cases that we took can test what we say about the size of hidden errors, those between the public's estimate and what better information would show. This is Section 2.6.3.
 
+## What the evidence says
+
+What we add in this chapter says nothing of its own that could be seen in a market: it says what prices cannot show, and why. What can be seen is what buyers say they expect, and that bears on the two accounts of others. Private investors mostly expect as much or more when prices are high, and are often disappointed; large asset managers expect less. So the surveys do not settle the dispute.
+
+| Result | What published studies say |
+|---|---|
+| The same prices, told twice | *Cannot be observed.* As long as the required return may be anything, no study of prices and payments alone can tell the two accounts apart. |
+| The one line that differs: what the buyer expected | *Cannot tell.* These studies bear on the accounts of others. Private investors and finance chiefs mostly expect as much or more at high prices, and are often disappointed. Large asset managers expect less. Whose money sets the price is not known. |
+| Where the second account stops | *Cannot be observed.* It is logic. That such prices occur bears on the accounts of others, in Chapters 3, 6 and 8. |
+
+Studies so far: cannot tell 9. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:54:13 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
+
 ## What is open
 
 - How much of the movement of prices is a changing risk premium. For the American market the usual method gives the payments anything from more than half of the movement to nothing, depending on the years and on the forecast.
@@ -134,13 +146,14 @@ To get past the two stories one needs something that is seen apart from the pric
 | 2.5 Known: when a price may differ from the payments | Ease of selling, safety, fees and taste, and a value that depends on its own price. |
 | 2.5.5 The rational bubble: a bubble without a mistake | When a price can stay above the value although every buyer earns the required return. |
 | 2.6 What we add: the same prices, told twice | The two stories side by side, four matters that we cannot decide, and where the second story stops. |
-| 2.7 What is open | The debts of both sides in a table, and when one may say that a price is wrong. |
+| 2.7 What the evidence says about our results | The two accounts of the same prices cannot be told apart by prices alone. What buyers say they expect differs from one kind of buyer to another, and does not settle the dispute. |
+| 2.8 What is open | The debts of both sides in a table, and when one may say that a price is wrong. |
 
 The text is [the-right-price.pdf](the-right-price.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
 
 ## What changed last
 
-Edition v52.0, 25 December 2026. One pointer has changed: how much of the fall of published rules was luck is told in Chapter 11. One condition is put exactly: a price above the most that a thing can ever pay is an error as long as a sure unit of money later is worth no more than one today. Earlier editions said it less exactly.
+Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 2.7.
 
 ## Background texts
 

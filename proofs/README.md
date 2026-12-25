@@ -16,8 +16,8 @@ That residual error persists for structural reasons, not because markets are slo
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Book:** edition `v41.0`, 1318 pp., 24 December 2026.
-- **Download:** [`proofs/the-theory-as-one-book.pdf`](the-theory-as-one-book.pdf) (7,898,663 bytes)
-- **SHA-256:** `13377875bea431b51ebd07de02bfcaa2a43a5faf0f38b03427e9ff55a7611974` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](../SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
+- **Download:** [`proofs/the-theory-as-one-book.pdf`](the-theory-as-one-book.pdf) (7,898,887 bytes)
+- **SHA-256:** `0f21c2798a24c93b626445efe0bd34b5c6f30ec231841c2e8e64f434653e71ad` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](../SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
 
 | Part | Title | Pages | PDF |
 |---:|---|---:|---|

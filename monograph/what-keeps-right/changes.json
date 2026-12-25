@@ -1,0 +1,38 @@
+[
+ {
+  "result": "4.A",
+  "study": "ruizbuforn2021",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The prediction is for readings with an error in common where \"all lean on it alike and nobody has better information\". Here every trader could buy signals of their own, and together these nearly always gave the truth away.",
+  "where": "working paper of 2020, pp. 26-27 and 30-31; READING.md, A 4"
+ },
+ {
+  "result": "4.A",
+  "study": "sonnemann2013",
+  "first": "supports",
+  "now": "mixed",
+  "ground": "page",
+  "condition": "Changed by the writer of the verdicts at the last look, against us. The first words said that trading shrank the error a little. In fact the gap in prices was 12 to 14 per cent smaller than in the judgments for two kinds of events and nearly half smaller for the third. Of two verdicts that could be defended the less kind was taken.",
+  "where": "pp. 11780-11782; READING.md, last look, point 1, and the check of the one late change"
+ },
+ {
+  "result": "4.B",
+  "study": "dengliuwei2018",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The conditions are \"Hidden errors, price equal to the best public estimate\" and \"capacity hired once\". The measures here are about errors that past prices or public news give away, and the tax falls on every trade of everybody. Besides, we saw the authors' words and not the figures, which by our method allows no other verdict; that is a rule of METHOD.md and not of the frozen file.",
+  "where": "accepted manuscript, p. 26; the figures are in a web appendix that we did not see; READING.md, A 2"
+ },
+ {
+  "result": "4.E",
+  "study": "engelberg2018",
+  "first": "supports",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The prediction is for \"gaps of like size, risk and cost\". The fee of the day was held fixed and not what it adds up to until the end, so cost was not alike. Of limits of arbitrage the file says \"None can separate us from limits of arbitrage on the signs\".",
+  "where": "draft of 2017, Table 7, p. 46, and pp. 26-28; READING.md, A 1"
+ }
+]

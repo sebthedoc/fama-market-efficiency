@@ -1,0 +1,64 @@
+{
+ "chapter": 14,
+ "title": "What we do not know",
+ "searched_until": "2026-12-25",
+ "lead": "This chapter has no result of its own, so nothing in it can be held against a market. What a study can show wrong is that a question is still open. On two points it did: parts of what a tax on trades or a limit on borrowing does have been measured, and in laboratory markets a fixed rule has been used to work out how high other bubbles would go. The seven questions themselves stay open as far as we found, one of them in a narrower form.",
+ "results": [
+  {
+   "id": "14.A",
+   "name": "That seven questions are open",
+   "place": "14.3",
+   "sentence": "The chapter says of seven questions that, as far as we know, nobody has answered them, or that we have not.",
+   "conditions": "It speaks of what has been published, and not of markets.",
+   "predicts": "Nothing in a market. In print: no study that answers one of the seven.",
+   "would_refute": "One published study that does.",
+   "rivals": [],
+   "verdict": "nothing to see",
+   "verdict_text": "This is about what is in print, so none of the verdicts on markets fits. We did not find a full answer to any of the seven. But two sentences were too strong. Cai and others (2021), Cenedese and others (2021) and a laboratory study by Huber and others (2017) measure parts of what a tax on trades or a limit on borrowing does. And Porter and Smith (2003) report a rule, fitted on one laboratory bubble, that came within 1 to 20 per cent of the top of nine others.",
+   "studies": [],
+   "verdict_short": "We found no full answer to any of the seven. But two sentences were too strong: parts of what a tax on trades or a limit on borrowing does have been measured, and a fixed rule was tried on laboratory bubbles."
+  },
+  {
+   "id": "14.B",
+   "name": "No public record limits a hidden error from above",
+   "place": "14.7",
+   "sentence": "If the value wanders around a level, no range for it is known, nobody can say how much it varies, and what some know and do not trade on never comes to light, then every record of prices and orders looks the same whether the hidden error is small or large.",
+   "conditions": "As named in the sentence.",
+   "predicts": "Nothing: that is its content.",
+   "would_refute": "A method that gives an upper limit under exactly these conditions, and that is a matter of proof.",
+   "rivals": [],
+   "verdict": "nothing to see",
+   "verdict_text": "No study can bear on it. It is told and judged in Chapter 3. We found no method that sets an upper limit to a hidden error before the value is seen.",
+   "studies": [],
+   "verdict_short": "No study can bear on it. Chapter 3 has it."
+  },
+  {
+   "id": "14.C",
+   "name": "The test that is written down and has not been made",
+   "place": "14.9",
+   "sentence": "Place a market by its rules and accounts, wait for a rise of the correctors' wealth from elsewhere, and see whether the gap gets smaller and whether it closes faster or slower.",
+   "conditions": "The place of the market has to be known before the outcome is.",
+   "predicts": "It depends on the place of the market, and Chapter 8 holds the signs.",
+   "would_refute": "A change in size or speed other than the one written down for that place.",
+   "rivals": [],
+   "verdict": "nothing to see",
+   "verdict_text": "It is a plan and not a result. Chapter 8 looked for a published case that meets the conditions and did not find one.",
+   "studies": [],
+   "verdict_short": "It is a plan. Chapter 8 found no published case that meets its conditions."
+  },
+  {
+   "id": "14.D",
+   "name": "What was tried before, and the ideas that failed",
+   "place": "14.9",
+   "sentence": "Four attempts to test our theory and five ideas that failed are told in Sections 14.9 and 14.10.",
+   "conditions": "They are records of what was done.",
+   "predicts": "Nothing: a record is no prediction.",
+   "would_refute": "Nothing that could be observed in a market.",
+   "rivals": [],
+   "verdict": "nothing to see",
+   "verdict_text": "The attempts are judged where they have their home: speed in Chapter 8, size and changed costs in Chapter 7, the wide limit for bets in Chapter 3. The failed ideas are not held by us any more.",
+   "studies": [],
+   "verdict_short": "These are records, judged in Chapters 3, 7 and 8."
+  }
+ ]
+}

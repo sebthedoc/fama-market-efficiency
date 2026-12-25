@@ -43,7 +43,7 @@ Three more sets that we know of are not here. The first is on how the size of an
 
 ## Predictions for the chapters
 
-For each of Chapters 2 to 14 an AI wrote down what published studies should show if the chapter is right, and what would speak against it. It had read the chapter, which often names studies, and for some chapters background work too. It also knew the literature in general from its training. So none of these predictions is blind. Where a chapter has no result of its own to test, as in Chapters 9 and 14 and in most of Chapter 13, the file says what the accounts of others would lead one to see, or that nothing can be tested. The files come out with the chapters. These are their fingerprints, so that everybody can then see whether a file was changed after today. The times are in UTC, on 25 December 2026, and say when a program of ours took the fingerprint.
+For each of Chapters 2 to 14 an AI wrote down what published studies should show if the chapter is right, and what would speak against it. It had read the chapter, which often names studies, and for some chapters background work too. It also knew the literature in general from its training. So none of these predictions is blind. Where a chapter has no result of its own to test, as in Chapters 9 and 14 and in most of Chapter 13, the file says what the accounts of others would lead one to see, or that nothing can be tested. The files are in the folders of the chapters. These are their fingerprints, so that everybody can then see whether a file was changed after today. The times are in UTC, on 25 December 2026, and say when a program of ours took the fingerprint.
 
 | Chapter | Frozen | Fingerprint of its predictions |
 |---|---|---|

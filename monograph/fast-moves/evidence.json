@@ -1,0 +1,1367 @@
+{
+ "chapter": 9,
+ "accounts_of_others": true,
+ "title": "Fast moves without news",
+ "searched_until": "2026-12-25",
+ "lead": "This chapter has no result of its own on sudden moves. It orders accounts of others, and here each of them, none of them ours, is held against published studies; in line with it means that the study fits this account and not at least one of the others. None of them is shown to be the main one. Within a month less than a tenth of a large move came back, in all three studies that look so far; one of them does not set moves with news apart. That speaks against a mere lack of buyers or sellers as the main cause, and it speaks for missed news and for private news; but missed news fits badly in other ways. False news and forced sellers did move prices that later came back. How much of a move must come back, a half or less than a tenth, was fixed by us before the search, knowing some of the figures. With other borders some verdicts would be milder: with a twentieth instead of a tenth one of the three studies would come out as mixed, and perhaps a second.",
+ "results": [
+  {
+   "id": "9.A",
+   "name": "Public news that the search missed",
+   "place": "9.2.5",
+   "sentence": "An account of others: the public learned something, and the list of news does not have it.",
+   "conditions": "A move for which no news was found. Several causes can be at work at once.",
+   "predicts": "The share of moves with news grows with fuller lists by more than at random moments; moves without news behave like those with news and stay.",
+   "would_refute": "Much fuller lists that hardly help, or moves without news that differ in kind or come back.",
+   "rivals": [
+    {
+     "name": "Private news",
+     "expects": "One-sided orders, no way back, and later news in the same direction."
+    },
+    {
+     "name": "Changed required return",
+     "expects": "Many things move at once, and a way back over months or years."
+    },
+    {
+     "name": "Few on the other side",
+     "expects": "Thin offers beforehand, and half back within a month."
+    },
+    {
+     "name": "Mistakes and following",
+     "expects": "Half back within three years, mostly after the first month, and losses for those who followed."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "As the main account of sudden moves of single shares it does badly: a jump is only about twice as likely just after a news item as at other times, a second news service changed little, and moves without news behave in another way than those with news. One thing speaks for it: within a month less than a tenth of large moves came back, as it expects. But about a quarter had come back after three years, which it does not expect. It may still explain some moves, and it does better for the market as a whole.",
+   "studies": [
+    {
+     "key": "joulin2008",
+     "cite": "Joulin and others (2008)",
+     "sample": "893 American shares with news, 2004-2006, minutes",
+     "finding": "In the two minutes after a news item a jump is about twice as likely as usual. Adding the news of a second service gave 26 per cent more items and changed no conclusion.",
+     "where": "preprint, pp. 2-3",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "speaks against",
+     "why": "A fuller list hardly helped, and unrest dies away in another way than after news. Trades and offers can bring that about, missed news should not.",
+     "known_before": "yes",
+     "open_address": "https://arxiv.org/abs/0803.1769",
+     "in_table": true
+    },
+    {
+     "key": "marcaccioli2022",
+     "cite": "Marcaccioli, Bouchaud and Benzaquen (2022)",
+     "sample": "300 American shares, minutes, 2015-2019",
+     "finding": "Unrest builds up for as long as 75 minutes before jumps without news and dies away slowly after them; before jumps with news there is hardly any build-up.",
+     "where": "preprint, pp. 6-7",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "speaks against",
+     "why": "The two kinds differ in kind. The authors say that news which their list lacks may explain a part, and news that leaks out would also build up.",
+     "known_before": "yes",
+     "open_address": "https://arxiv.org/abs/2106.07040",
+     "in_table": true
+    },
+    {
+     "key": "boudoukh2013",
+     "cite": "Boudoukh and others (2013)",
+     "sample": "Firms of the S and P 500 index, days, 2000-2009",
+     "finding": "A computer that reads what a story says finds an event on about 17 per cent of the days with the most extreme returns, against 13 per cent of all days (our sum). Moves without news partly came back the next day, and moves with an identified event went on.",
+     "where": "authors' version of 2012, Tables 2 and 8, pp. 35 and 41",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Better reading finds more news than chance would, as predicted. But most extreme days stay without an event, and the two kinds of move go different ways afterwards.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.3386/w18725",
+     "in_table": false,
+     "separates_from": [
+      "Few on the other side",
+      "Mistakes and following"
+     ]
+    },
+    {
+     "key": "aitsahalia2024",
+     "cite": "Aït-Sahalia, Li and Li (2024)",
+     "sample": "30 large American shares, moves within five seconds, 2003-2018",
+     "finding": "News is found for more of the jumps when the time around them is widened: about 7 per cent at one minute each side and 37 at ten (read by us from a chart).",
+     "where": "working paper, Figure 8, p. 44",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "We had written down that a wider time without random moments beside it cannot tell. The study has none.",
+     "known_before": "yes",
+     "open_address": "https://www.nber.org/papers/w32746",
+     "in_table": false
+    },
+    {
+     "key": "aletibollerslev2025",
+     "cite": "Aleti and Bollerslev (2025)",
+     "sample": "1,302 jumps of an American market portfolio in 15 minutes, 1996-2020",
+     "finding": "Only 1.5 per cent of the jumps came without a leading news topic, against 18.7 per cent of all quarters of an hour.",
+     "where": "draft of 2022, Table 1, p. 15",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "For the whole market nearly every jump has a topic. But so have four of five quiet moments, and a story in the same quarter of an hour may be about the jump itself.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/rfs/hhae019",
+     "in_table": false
+    },
+    {
+     "key": "fair2002",
+     "cite": "Fair (2002)",
+     "sample": "Large five-minute moves of American index futures, 1982-1999",
+     "finding": "For 121 of 179 days with a large move no event was found in the newswires (our subtraction). The next price change was not unlike any other, with an event or without.",
+     "where": "working paper, pp. 2 and 10-11",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Moves without news are expected by all five accounts, and five minutes are too short to see a way back.",
+     "known_before": "no",
+     "open_address": "https://repec.som.yale.edu/icfpub/publications/2446.pdf",
+     "in_table": false
+    },
+    {
+     "key": "baker2026",
+     "cite": "Baker and others (2026)",
+     "sample": "1,179 days since 1900 on which the American market moved by 2.5 per cent or more, and the British market",
+     "finding": "Next-day newspapers gave no cause for 17 per cent of the American days since 1900. In both countries that share fell from about 35 to 10 per cent over 90 years. For a small random sample of other days 43 per cent of the accounts gave none.",
+     "where": "working paper, version of 18 April 2026, pp. 4 and 7",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It leans to this account: large moves have a named cause more often than other days, and more often than they had. But it is the whole market by the day, and newspapers look for a cause after every large move.",
+     "known_before": "yes",
+     "open_address": "https://static1.squarespace.com/static/5e2ea3a8097ed30c779bd707/t/69e41ee01b43cb3c0f5aa112/1776557792333/Jumps,+Full+Paper,+18+April+2026.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Does badly for single shares: more news helped little, and moves without news behave differently. For it speaks that less than a tenth of large moves came back within a month, though a quarter did in three years. It may explain some moves."
+  },
+  {
+   "id": "9.B",
+   "name": "Private news carried in by orders",
+   "place": "9.2.5",
+   "sentence": "An account of others: somebody knew, and their trading moved the price; or trading brought out what many knew in part.",
+   "conditions": "A move for which no news was found. Several causes can be at work at once.",
+   "predicts": "One-sided orders with the move, no way back, later news in the same direction, and little movement while the exchange is closed.",
+   "would_refute": "Orders on both sides alike, a move that comes back, or later news that goes either way.",
+   "rivals": [
+    {
+     "name": "Missed public news",
+     "expects": "No way back, and nobody need have traded beforehand."
+    },
+    {
+     "name": "Changed required return",
+     "expects": "Many things move at once, and a way back over months or years."
+    },
+    {
+     "name": "Few on the other side",
+     "expects": "Thin offers beforehand, and half back within a month."
+    },
+    {
+     "name": "Mistakes and following",
+     "expects": "Half back within three years, mostly after the first month, and losses for those who followed."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "Prices move much less when the exchange is closed, which fits private news better than missed news; but it fits pushing and following as well. That less than a tenth of large moves came back within a month fits it too, as it fits missed news; the quarter that came back in three years does not. The test that would decide is missing: we found no study that asks how often news in the same direction follows such a move, compared with ordinary days.",
+   "studies": [
+    {
+     "key": "frenchroll1986",
+     "cite": "French and Roll (1986)",
+     "sample": "All shares on two New York exchanges, days, 1963-1982",
+     "finding": "When the exchange was closed on a working day, the variance over two days was only 14.5 per cent above that of one day, and not double. Over a whole week it was smaller than usual, by a figure too uncertain to use.",
+     "where": "pp. 13-15",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "Business went on and prices hardly moved, which public news would not give. It separates from that account only: the authors say that it fits private news and noise alike, and over a week their figures lean to noise, though weakly.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1016/0304-405X%2886%2990004-8",
+     "in_table": true,
+     "separates_from": [
+      "Missed public news"
+     ]
+    },
+    {
+     "key": "ito1998",
+     "cite": "Ito, Lyons and Melvin (1998)",
+     "sample": "Yen against dollar, before and after Tokyo allowed trading at lunch in 1994",
+     "finding": "By the abstract, the variance of the price over the lunch hour doubled when trading was allowed.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "The flow of public news had not changed. This separates it from missed news only: pushing and following also need trade. A later study disputes other parts of the paper.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1111/0022-1082.00045",
+     "in_table": false,
+     "separates_from": [
+      "Missed public news"
+     ]
+    },
+    {
+     "key": "lu2014",
+     "cite": "Lu, Wang and Wang (2014)",
+     "sample": "Large short moves of American shares, with and without public news",
+     "finding": "After large falls and after large rises shares did worse than others over the next year, and much less so when there had been public news.",
+     "where": "abstract, no figure",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "After moves without news, rises were followed by losses, which private news would not give, and falls went on, which it would. The authors think of buyers who disagreed and paid too much. We read the abstract only, and it prints no size.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.2308/accr-50774",
+     "in_table": false
+    },
+    {
+     "key": "wang2026",
+     "cite": "Wang, Rachev and Fabozzi (2026)",
+     "sample": "414,961 days of American firms without a filing or a news item, 2014-2023",
+     "finding": "Of the move of a day without news 7.5 per cent was taken back after a month (standard error 2.0) and 8.3 after a quarter (3.7).",
+     "where": "preprint, Table D5, p. 42",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Most of the move stays, as predicted, but the margin of error reaches over a tenth, and missed news expects the same. All days are in, not only large moves.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/abs/2611.36771",
+     "in_table": false
+    },
+    {
+     "key": "boudt2014",
+     "cite": "Boudt and Petitjean (2014)",
+     "sample": "839 jumps in 30 large American shares, 2007-2009",
+     "finding": "At jumps without news orders were strongly one-sided, and ten minutes before they were not.",
+     "where": "authors' version, Table 3, p. 25 of the file",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "As predicted, but pushing and following expect it too, and what came afterwards is not reported.",
+     "known_before": "no",
+     "open_address": "https://research.dial.uclouvain.be/bitstreams/a98c66fc-5d3b-41ea-99ab-724552127db6/download",
+     "in_table": false
+    },
+    {
+     "key": "pasquariello2007",
+     "cite": "Pasquariello and Vega (2007)",
+     "sample": "American government bonds, 2,246 days, 1992-2000",
+     "finding": "On days without announcements the push of surprising orders was in most cases not undone within five days.",
+     "where": "p. 26 of the file, Table 4",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It fits, but five days are short, the margins of error are wide, and the moves are not large ones.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/rfs/hhm034",
+     "in_table": false
+    },
+    {
+     "key": "hendershott2015",
+     "cite": "Hendershott, Livdan and Schürhoff (2015)",
+     "sample": "Trades of institutions and all Reuters news on American shares",
+     "finding": "The orders of institutions foretell the tone of the news and how the price takes it.",
+     "where": "abstract, no figure",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "This is what one would expect if some know beforehand. It starts from orders and not from moves, and we read no figure.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1016/j.jfineco.2015.03.007",
+     "in_table": false
+    },
+    {
+     "key": "brogaard2022",
+     "cite": "Brogaard and others (2022)",
+     "sample": "All shares on three American exchanges, 1960-2015",
+     "finding": "24 per cent of the daily variance is put down to private news that comes in through trading.",
+     "where": "accepted manuscript, Table 2",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Private is here what comes with orders and stays for a week. A slow mistake that comes with orders would be counted the same.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1093/rfs/hhac011",
+     "in_table": false
+    },
+    {
+     "key": "barclay1990",
+     "cite": "Barclay, Litzenberger and Warner (1990)",
+     "sample": "Shares in Tokyo, with and without trading on Saturdays",
+     "finding": "When the exchange was open on Saturday the swings over the weekend were larger, and those of the whole week were the same.",
+     "where": "abstract, no figure",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The authors take it as fitting private news, and neither noise nor public news. That goes against the weekly figures of French and Roll. We read the abstract only, and it prints no size.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/rfs/3.2.233",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Prices move much less when the exchange is closed, which missed news does not explain. And less than a tenth of large moves came back within a month. But we found no study that asks how often news in the same direction follows."
+  },
+  {
+   "id": "9.C",
+   "name": "A changed required return",
+   "place": "9.2.5",
+   "sentence": "An account of others: the same payments are expected, and people ask for more or less for holding the claim.",
+   "conditions": "A move for which no news was found. Several causes can be at work at once.",
+   "predicts": "Many things move at once; the move goes with something measured apart from the price; after a fall returns are higher for months or years; people expect more after a fall.",
+   "would_refute": "Moves of one share alone, a way back within days, or people who expect less after a fall.",
+   "rivals": [
+    {
+     "name": "Missed public news",
+     "expects": "No way back, and nobody need have traded beforehand."
+    },
+    {
+     "name": "Private news",
+     "expects": "One-sided orders, no way back, and later news in the same direction."
+    },
+    {
+     "name": "Few on the other side",
+     "expects": "Thin offers beforehand, and half back within a month."
+    },
+    {
+     "name": "Mistakes and following",
+     "expects": "Half back within three years, mostly after the first month, and losses for those who followed."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "It is a poor account of sudden moves of single shares: few of them come with a jump of the market, though a quarter to three fifths come with one of some other share. For the whole market over months the studies are divided, and by our rule from before the search they cannot tell anything on sudden moves: professional managers expect more when shares are cheap, and those asked in surveys, mostly private investors, expect less after a fall.",
+   "studies": [
+    {
+     "key": "gilder2014",
+     "cite": "Gilder, Shackleton and Taylor (2014)",
+     "sample": "60 large American shares, within the day, 2002-2011",
+     "finding": "By the method of the test, 3 to 18 per cent of the jumps of a share came together with a jump of the market. By most methods a quarter to three fifths came together with a jump of at least one other share.",
+     "where": "preprint, Table 3, p. 46 of the file",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "A changed pay for a common risk should move the market as well, and mostly it did not. That many shares jump in small groups is milder for the account. The study does not sort by news.",
+     "known_before": "no",
+     "open_address": "https://publications.aston.ac.uk/id/eprint/23642/1/Cojumps_in_stock_prices.pdf",
+     "in_table": true
+    },
+    {
+     "key": "greenwood2014",
+     "cite": "Greenwood and Shleifer (2014)",
+     "sample": "Six surveys in the United States, most of private investors, 1963-2011",
+     "finding": "In all six surveys people expected more after prices had risen and less after they had fallen, clearly so in four of them.",
+     "where": "Table 3, p. 730",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The rule written beforehand decides: what whole markets do over months does not bear on sudden moves of one share. Taken for itself it is the opposite of what the account expects, and those who follow would answer in this way.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1093/rfs/hht082",
+     "in_table": false
+    },
+    {
+     "key": "baron2021",
+     "cite": "Baron and others (2021)",
+     "sample": "Crises in 44 countries, 1960-2018, and in 17 since 1870",
+     "finding": "After the start of a banking crisis shares did not earn more than usual over five years; after currency crises they earned over 50 per cent. After crashes of the stock market itself they earned 1.7 points a year more than usual, which cannot be told from nothing.",
+     "where": "discussion paper, pp. 2 and 15-16, and Table A.3 of its appendix (pp. 6, 19-20 and 56 of the file)",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The rule written beforehand decides: what whole markets do over months does not bear on sudden moves of one share. Taken for itself the figure after crashes is unwelcome, since the account expects higher returns after a fall, and the one after currency crises is welcome.",
+     "known_before": "no",
+     "open_address": "https://repec.cepr.org/repec/cpr/ceprdp/DP15858.pdf",
+     "in_table": false
+    },
+    {
+     "key": "giglio2021",
+     "cite": "Giglio and others (2021)",
+     "sample": "About 2,000 private investors in each survey, February to April 2020",
+     "finding": "After the crash they expected 1 to 2 per cent for the next year, less than before, but 7.2 per cent a year over ten years and not 6.9.",
+     "where": "preprint, p. 4",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Less for the year is against it, slightly more over ten years is for it. There was public news, the pandemic.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/abs/2004.01831",
+     "in_table": false,
+     "separates_from": [
+      "Mistakes and following"
+     ]
+    },
+    {
+     "key": "nagel2023",
+     "cite": "Nagel and Xu (2023)",
+     "sample": "Surveys of private investors, finance chiefs and professional forecasters in the United States",
+     "finding": "After a good year private investors expected more, and professional forecasters less.",
+     "where": "author's version, Table 4, pp. 21-22 of the file",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The rule written beforehand decides: what whole markets do over months does not bear on sudden moves of one share. The professionals answer as the account says and the private investors the other way.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1016/j.jfineco.2023.103713",
+     "in_table": false,
+     "separates_from": [
+      "Mistakes and following"
+     ]
+    },
+    {
+     "key": "dahlquist2024",
+     "cite": "Dahlquist and Ibert (2024)",
+     "sample": "Published forecasts of large asset managers, 1997-2021",
+     "finding": "The dearer shares were, the lower the pay for risk that they expected, and past returns beyond that did not matter. In March 2020 their expectations rose and soon fell again.",
+     "where": "Table 2, p. 1898, and pp. 1899-1902",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The rule written beforehand decides: what whole markets do over months does not bear on sudden moves of one share. Taken for itself it fits, and followers would expect less after a fall.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/rfs/hhae008",
+     "in_table": false,
+     "separates_from": [
+      "Mistakes and following"
+     ]
+    },
+    {
+     "key": "knox2025",
+     "cite": "Knox and Vissing-Jorgensen (2025)",
+     "sample": "The American market, 2005-2023",
+     "finding": "Of the fall of 19.5 per cent up to the end of March 2020 a higher pay for risk, read from option prices, explains 18.2 points by one way of counting and 6.0 by another.",
+     "where": "staff paper, p. 35 of the file",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The way of counting decides, and option prices in a panic can also show that few were willing to sell protection.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.17016/FEDS.2022.014r1",
+     "in_table": false
+    },
+    {
+     "key": "muir2017",
+     "cite": "Muir (2017)",
+     "sample": "Banking crises, recessions and wars in 14 countries since 1870",
+     "finding": "In banking crises share prices fell by about 40 per cent and made up about half of it in a few years; after recessions and wars returns were not unusually high.",
+     "where": "p. 4 of the file",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Too much fear that passes would give the same slow way back.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/qje/qjw045",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "A poor account of single shares: few of their jumps come with a jump of the market, though many come with one of some other share. Studies of whole markets over months are divided, and do not bear on sudden moves."
+  },
+  {
+   "id": "9.D",
+   "name": "Too few on the other side",
+   "place": "9.2.5",
+   "sentence": "An account of others: an order met few offers and pushed the price, which is an error by an estimate.",
+   "conditions": "A move for which no news was found. Several causes can be at work at once.",
+   "predicts": "Thin offers before the move; at least half of the move back within a month, most of it in minutes to days; more so when unrest is high.",
+   "would_refute": "Less than a tenth back within a month, or offers as thick as usual and no one-sided orders.",
+   "rivals": [
+    {
+     "name": "Missed public news",
+     "expects": "No way back, and nobody need have traded beforehand."
+    },
+    {
+     "name": "Private news",
+     "expects": "One-sided orders, no way back, and later news in the same direction."
+    },
+    {
+     "name": "Changed required return",
+     "expects": "Many things move at once, and a way back over months or years."
+    },
+    {
+     "name": "Mistakes and following",
+     "expects": "Half back within three years, mostly after the first month, and losses for those who followed."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "A first reading came out as 'mixed'; a second found that the third study on the way back, Savor, has less than a tenth within a month as well, 9.6 per cent in 20 days and 4 to 5 without the smallest or cheapest shares, and that thin offers beforehand are weakly shown at best. So all three studies that follow large moves over a month are under the border that we had set, a tenth. The account still explains a quick part: in the first minutes and hours a fifth or so comes back, and orders press to one side, though how hard is reported differently. It is not the main account of these moves. With a border of a twentieth one of the three would be mixed, and a second if its smallest and cheapest shares are counted.",
+   "studies": [
+    {
+     "key": "chan2003",
+     "cite": "Chan (2003)",
+     "sample": "American shares, monthly moves with and without a headline, 1980-2000",
+     "finding": "About 6 per cent of the move had come back after a month (our division).",
+     "where": "draft of 2001, Tables 1 and 5",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "Less than a tenth, our border from before the search. We knew this figure when we set it, so it is no test. Its margin of error is not known to us. The moves are of a month and not sudden.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1016/S0304-405X%2803%2900146-6",
+     "in_table": true
+    },
+    {
+     "key": "kudryavtsev2021",
+     "cite": "Kudryavtsev (2021)",
+     "sample": "4,699 daily moves over 10 per cent in large American shares, 1993-2019",
+     "finding": "In the following 21 days prices rose by 0.44 per cent after falls and fell by 0.25 after rises, so at most about 4 per cent of the move came back (our division).",
+     "where": "Appendix Table 1, p. 42",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "Less than a tenth within a month. Neither figure can be told from nothing. Moves with news are in it too, and those tend to go on, so it may be somewhat more after moves without news.",
+     "known_before": "no",
+     "open_address": "https://www.iki.bas.bg/Journals/EconomicStudies/2021/2021-7/3_Andrey-Kudryavtsev_f-F.pdf",
+     "in_table": true
+    },
+    {
+     "key": "savor2012",
+     "cite": "Savor (2012)",
+     "sample": "American shares with analysts, days with moves over 10 per cent and no analyst report, 1995-2009",
+     "finding": "Of the move 9.6 per cent came back in 20 days, and 4.2 to 4.5 without the cheapest or the smallest shares (sums of printed figures). After 40 days it was 16 per cent, or 5 to 6.",
+     "where": "author's version of May 2012, p. 17 and Table 5, p. 45",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "speaks against",
+     "why": "Less than a tenth within a month. The 9.6 alone is too near the border; without shares that jump between buying and selling offers it is about half of that. Known when the border was set, so no test.",
+     "known_before": "yes",
+     "open_address": "https://repository.upenn.edu/fnce_papers/387",
+     "in_table": true,
+     "separates_from": [
+      "Missed public news",
+      "Private news"
+     ]
+    },
+    {
+     "key": "boudt2014",
+     "cite": "Boudt and Petitjean (2014)",
+     "sample": "839 jumps in 30 large American shares, 2007-2009",
+     "finding": "Ten minutes before jumps without news the best offers were as thick as usual, and at the jump they were not withdrawn. Orders were strongly one-sided.",
+     "where": "authors' version, Table 3, p. 25 of the file",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The offers are against it, the orders for it. Gaps behind the best offers were not seen.",
+     "known_before": "no",
+     "open_address": "https://research.dial.uclouvain.be/bitstreams/a98c66fc-5d3b-41ea-99ab-724552127db6/download",
+     "in_table": false
+    },
+    {
+     "key": "aitsahalia2024",
+     "cite": "Aït-Sahalia, Li and Li (2024)",
+     "sample": "30 large American shares, moves within five seconds, 2003-2018",
+     "finding": "Before jumps without news orders pressed on the offers for a time, but not unusually hard; the authors rule out sharp imbalance as the explanation.",
+     "where": "working paper, pp. 22 and 26",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The pressure is as predicted, its size is not. Only the best offers are seen.",
+     "known_before": "yes",
+     "open_address": "https://www.nber.org/papers/w32746",
+     "in_table": false
+    },
+    {
+     "key": "bahcivan2023",
+     "cite": "Bahcivan, Dam and Gonenc (2023)",
+     "sample": "9,718 American shares, jumps overnight, 1993-2021",
+     "finding": "On the next day 37 to 80 per cent of a jump was undone when other traits are held fixed, and 11 to 47 without that. Over the next month the shares that had fallen most did not recover.",
+     "where": "working paper, Tables 2 and 7, pp. 17 and 27",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The first day fits it, the month does not. The way of counting changes the figure much, and the jumping between buying and selling offers is not taken out.",
+     "known_before": "no",
+     "open_address": "https://www.rug.nl/feb/research/febri-research-reports/docs-2023/2023002-eef-def.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Missed public news",
+      "Private news"
+     ]
+    },
+    {
+     "key": "marcaccioli2022",
+     "cite": "Marcaccioli, Bouchaud and Benzaquen (2022)",
+     "sample": "300 American shares, minutes, 2015-2019",
+     "finding": "Offers grew a little thinner from 15 minutes before jumps without news, and not before jumps with news.",
+     "where": "preprint, pp. 6-7",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "mixed",
+     "why": "Thin offers beforehand are what this account asks for. But the change is weak by the authors' own word, unrest had been rising for an hour, and those who offer step back from any move. Whether the move came back is not told.",
+     "known_before": "yes",
+     "open_address": "https://arxiv.org/abs/2106.07040",
+     "in_table": false,
+     "separates_from": [
+      "Missed public news",
+      "Private news",
+      "Mistakes and following"
+     ]
+    },
+    {
+     "key": "zawadowski2004",
+     "cite": "Zawadowski, Andor and Kertész (2006)",
+     "sample": "About 890 large moves within an hour in American shares, 2000-2002",
+     "finding": "Within the next hour 16 to 31 per cent came back, and nothing more in the hour after that (our divisions).",
+     "where": "preprint, Tables 1 and 2, pp. 8-9",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A quick way back fits it and also a passing mistake, and one hour is too short for our border.",
+     "known_before": "yes",
+     "open_address": "https://arxiv.org/abs/cond-mat/0406696",
+     "in_table": false
+    },
+    {
+     "key": "christensen2022",
+     "cite": "Christensen, Oomen and Renò (2022)",
+     "sample": "5,010 short bursts in six futures markets",
+     "finding": "About a fifth of a burst came back within five minutes.",
+     "where": "preprint, Table 4, p. 27",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A quick way back fits it, and a mistake too. Five minutes are too short, and bursts are dated at their peak, which by itself favours a way back.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/abs/2601.08974",
+     "in_table": false
+    },
+    {
+     "key": "tetlock2010",
+     "cite": "Tetlock (2010)",
+     "sample": "All American shares over 5 dollars, all days, 1979-2007",
+     "finding": "On days 2 to 10 about 10 per cent of a day's move came back without news and 6 per cent with news.",
+     "where": "draft of 2009, Table 1, p. 40",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It stands at our border of a tenth, the first day is left out, and the moves are not large ones.",
+     "known_before": "yes",
+     "open_address": "https://projects.nber.org/confer/2009/MMf09/Tetlock.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Orders press to one side, how hard is reported differently, and a part comes back in the first minutes and hours. But over a month less than a tenth came back in all three studies that look. Part of the story, not the main one."
+  },
+  {
+   "id": "9.E",
+   "name": "Mistakes of traders, and following",
+   "place": "9.2.5",
+   "sentence": "An account of others: somebody took a small thing for a great one, or traded because the price had moved.",
+   "conditions": "A move for which no news was found. Several causes can be at work at once.",
+   "predicts": "People trade with the last move; unrest builds up without news; at least half comes back within three years, mostly after the first month; those who went along lose; small or old news is found at the move.",
+   "would_refute": "Less than a tenth back over three years, trading against the move, or gains for those who went along.",
+   "rivals": [
+    {
+     "name": "Missed public news",
+     "expects": "No way back, and nobody need have traded beforehand."
+    },
+    {
+     "name": "Private news",
+     "expects": "One-sided orders, no way back, and later news in the same direction."
+    },
+    {
+     "name": "Changed required return",
+     "expects": "Many things move at once, and a way back over months or years."
+    },
+    {
+     "name": "Few on the other side",
+     "expects": "Thin offers beforehand, and half back within a month."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "There are clear cases: false news, forced sellers, crowds of small buyers who lost. But of all moves without news only about a quarter came back in three years, in the one study that looks so far. With a border of a fifth instead of a half that would have been in line with it. Not all who went along lost: hedge funds gained in the technology boom, since they sold in time.",
+   "studies": [
+    {
+     "key": "brunnermeier2004",
+     "cite": "Brunnermeier and Nagel (2004)",
+     "sample": "Hedge funds in the American technology boom, 1998-2000",
+     "finding": "A portfolio that copied their technology shares beat like shares by 4.5 per cent in the next quarter (t 1.87) and 2.7 in the one after (t 2.02), and this was not undone later. They cut their holdings of a share before it fell.",
+     "where": "pp. 2014, 2036 and 2038",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "We had written down that those who go along lose on average. These gained, which is unwelcome. But it is one group in one boom, they sold in time, and somebody else held the shares when they fell.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1111/j.1540-6261.2004.00690.x",
+     "in_table": false
+    },
+    {
+     "key": "chan2003",
+     "cite": "Chan (2003)",
+     "sample": "American shares, monthly moves with and without a headline, 1980-2000",
+     "finding": "About 6 per cent of the move had come back after a month and 24 per cent after three years (our divisions).",
+     "where": "draft of 2001, Tables 1 and 5",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Most of what came back came after the first month, as predicted, but it is a quarter and not half. We knew the figure when we set the border.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1016/S0304-405X%2803%2900146-6",
+     "in_table": false,
+     "separates_from": [
+      "Few on the other side"
+     ]
+    },
+    {
+     "key": "marcaccioli2022",
+     "cite": "Marcaccioli, Bouchaud and Benzaquen (2022)",
+     "sample": "300 American shares, minutes, 2015-2019",
+     "finding": "Unrest and one-way movement build up before jumps without news and die away slowly. A model that feeds itself gives equal heights before and after, which the authors call mildly violated.",
+     "where": "preprint, pp. 6-8",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "mixed",
+     "why": "The slow fading is as predicted, the heights are not. News that leaks out would build up as well.",
+     "known_before": "yes",
+     "open_address": "https://arxiv.org/abs/2106.07040",
+     "in_table": false,
+     "separates_from": [
+      "Few on the other side"
+     ]
+    },
+    {
+     "key": "huberman2001",
+     "cite": "Huberman and Regev (2001)",
+     "sample": "One American share, 1998",
+     "finding": "News five months old, printed again on a front page, took the price from 12 to 52 dollars in a day. By the end of the week 47 per cent of the rise was gone (our division), but in half a year the price never came near 12 again.",
+     "where": "p. 391",
+     "read": "full",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Old news taken for new is this account. That so much stayed is not. One chosen case.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1111/0022-1082.00330",
+     "in_table": false,
+     "separates_from": [
+      "Missed public news"
+     ]
+    },
+    {
+     "key": "tetlock2011",
+     "cite": "Tetlock (2011)",
+     "sample": "News on all American firms, 1996-2008",
+     "finding": "After stale news a little more of the first move came back within a week than after fresh news: 6 per cent of the difference in the first move, or 20 when large firms count more.",
+     "where": "working paper, p. 3",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The direction is as predicted, the size small. A week cannot show what comes back over years.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1093/rfs/hhq141",
+     "in_table": false,
+     "separates_from": [
+      "Missed public news"
+     ]
+    },
+    {
+     "key": "bian2021",
+     "cite": "Bian and others (2021)",
+     "sample": "Accounts with borrowed money, China, May to July 2015",
+     "finding": "Accounts near the limit of their loan sold 18.4 per cent of their risky shares in a day. The push on other shares that they held was gone after about a month.",
+     "where": "discussion paper, pp. 2 and 40",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Forced sellers are seen in the records, as predicted. The way back was quicker than this account says, as with few on the other side.",
+     "known_before": "no",
+     "open_address": "https://www.fmg.ac.uk/sites/default/files/2021-07/DP839.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Missed public news"
+     ]
+    },
+    {
+     "key": "griffin2003",
+     "cite": "Griffin, Harris and Topaloglu (2003)",
+     "sample": "100 large shares on one American exchange, by kind of trader",
+     "finding": "Institutions bought what had risen the day before and private investors sold it. The authors call the pressure on prices small.",
+     "where": "abstract, p. 2285",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Some follow, others do the opposite, and we see no large error from it. These are ordinary days.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1046/j.1540-6261.2003.00606.x",
+     "in_table": false
+    },
+    {
+     "key": "coval2007",
+     "cite": "Coval and Stafford (2007)",
+     "sample": "Shares sold by American funds whose clients left, 1980-2004",
+     "finding": "The shares fell by 10.1 per cent in the quarter of the sales. Nothing came back in the first month, and 6.2 per cent within a year (t 2.01): 61 per cent of that fall, or 43 of the fall of 14.2 counted from five months before (our divisions).",
+     "where": "draft of 2005, Table 4, p. 31 of the file",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The slow way back is what only this account expects. But whether it is a half depends on where the fall is taken to begin, and the margin of error is wide. The sellers were forced and not mistaken.",
+     "known_before": "yes",
+     "open_address": "https://www.newyorkfed.org/medialibrary/media/research/conference/2005/liquidity/Coval_Stafford.pdf",
+     "in_table": true,
+     "separates_from": [
+      "Missed public news",
+      "Private news",
+      "Few on the other side"
+     ]
+    },
+    {
+     "key": "carvalho2011",
+     "cite": "Carvalho, Klagge and Moench (2011)",
+     "sample": "One American airline share, September 2008",
+     "finding": "An old story read as new sent the price down by 76 per cent in minutes. It ended the day 11.2 per cent down and was back where a model puts it after seven days.",
+     "where": "abstract and p. 5",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "Old news taken for new, and a full way back, which missed or private news would not give. It was quicker than this account says of most moves, and it is one chosen case.",
+     "known_before": "no",
+     "open_address": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr374.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Missed public news",
+      "Private news",
+      "Changed required return"
+     ]
+    },
+    {
+     "key": "barber2022",
+     "cite": "Barber and others (2022)",
+     "sample": "Users of one American trading app, days",
+     "finding": "The shares that they bought most on a day lost 4.7 per cent against others in the next 20 days.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "Those who came along lost, which private news would not give. Few on the other side expects a way back as well, and we do not see how large the rise had been.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1111/jofi.13183",
+     "in_table": false,
+     "separates_from": [
+      "Missed public news",
+      "Private news"
+     ]
+    },
+    {
+     "key": "wardlaw2020",
+     "cite": "Wardlaw (2020)",
+     "sample": "Flows of American mutual funds",
+     "finding": "A common measure of forced selling has the fall of the price built into it. Without that there is hardly a fall and no way back.",
+     "where": "abstract, no figure",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It weakens studies of this kind. Whether it touches the older measure of Coval and Stafford we could not read.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1111/jofi.12962",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Fits false news and, in part, forced sellers. Of all moves without a headline only about a quarter came back in three years, in the one study that looks so far. Hedge funds that rode a boom and sold in time gained."
+  },
+  {
+   "id": "9.F1",
+   "name": "Large orders as the source of very large moves",
+   "place": "9.2.6",
+   "sentence": "An account of others: very large moves come from very large orders.",
+   "conditions": "Large moves and storms, with news or without. The size of orders must be measured apart from the moves.",
+   "predicts": "Markets whose orders have more giants have more very large moves, in the proportion that the push of an order gives.",
+   "would_refute": "The spread of what goes in, measured apart from the prices, does not go with the spread of the moves.",
+   "rivals": [
+    {
+     "name": "Gaps between the offers",
+     "expects": "The size of the order hardly matters."
+    },
+    {
+     "name": "News alone",
+     "expects": "Large moves are those of the news."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "Two studies that measure the inputs apart do not find the links that the account needs. The authors of the account answered that the first of them had left out the largest trades.",
+   "studies": [
+    {
+     "key": "farmerlillo2004",
+     "cite": "Farmer and Lillo (2004)",
+     "sample": "London shares, single trades, 2000-2002",
+     "finding": "From the measured sizes of trades and their push one would expect a tail exponent of about 10, and the returns had 2.2 to 4.3 in three shares. A low exponent means many very large moves.",
+     "where": "preprint, p. 5",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "speaks against",
+     "why": "Very large moves were far more common than the orders would give. Trades agreed outside the order book were left out, as the authors of the account answered.",
+     "known_before": "yes",
+     "open_address": "https://arxiv.org/abs/cond-mat/0309416",
+     "in_table": true
+    },
+    {
+     "key": "satokanazawa2025",
+     "cite": "Sato and Kanazawa (2025)",
+     "sample": "All liquid shares and all accounts in Tokyo, eight years",
+     "finding": "How the push of an order grows with its size had nothing to do with how the sizes of orders are spread.",
+     "where": "preprint, p. 4 and Figure 5",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "One form of the account ties the two together share by share, and the tie is not there. The study does not look at large moves themselves.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/abs/2411.13965",
+     "in_table": true
+    },
+    {
+     "key": "plerou2004",
+     "cite": "Plerou and others (2004)",
+     "sample": "American, London and Paris shares",
+     "finding": "With all trades counted the sizes in London and Paris are spread as the account needs, with an exponent of about 1.5.",
+     "where": "preprint, p. 5",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "This is the input only. How often large moves come in the same markets is not set beside it.",
+     "known_before": "yes",
+     "open_address": "https://arxiv.org/abs/cond-mat/0403067",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Two studies that measure the orders apart from the moves do not find the link. The authors of the account say that the first of them left out the largest trades."
+  },
+  {
+   "id": "9.F2",
+   "name": "Gaps between the offers as the source of very large moves",
+   "place": "9.2.6",
+   "sentence": "An account of others: a price jumps as far as the next offer, and large moves are common because large gaps are.",
+   "conditions": "Large moves and storms, with news or without. The gaps must be measured in quiet moments.",
+   "predicts": "The spread of the gaps gives the spread of the moves.",
+   "would_refute": "The spread of what goes in, measured apart from the prices, does not go with the spread of the moves.",
+   "rivals": [
+    {
+     "name": "Large orders",
+     "expects": "Large moves come with large orders."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "A first reading came out as 'in line with it'; a second found that the one study behind it is hardly a test, since it takes the gaps just before each order and for a single order the move nearly always is the gap. In London the gaps are spread as the moves are, share by share, and the size of the order hardly matters. That tells how a price jumps. Whether gaps measured in quiet times foretell large moves, no study that we found has asked.",
+   "studies": [
+    {
+     "key": "farmer2004",
+     "cite": "Farmer and others (2004)",
+     "sample": "16 London shares, single orders, 1999-2002",
+     "finding": "The tail exponents of gaps and of moves go together across the shares, with a fit of 0.93 where 1 is perfect. When an order moved the price, the move was exactly the first gap in 95.6 to 99.5 per cent of the cases on average. The size of the order hardly mattered.",
+     "where": "preprint, pp. 1 and 9, Table II and the caption of Figure 8",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "We had asked for gaps measured in quiet moments. These were taken just before the order that made the move, so the study sets a thing beside almost itself. That the size of the order hardly mattered is unwelcome to large orders.",
+     "known_before": "yes",
+     "open_address": "https://arxiv.org/abs/cond-mat/0312703",
+     "in_table": false,
+     "separates_from": [
+      "Large orders"
+     ]
+    },
+    {
+     "key": "gu2016",
+     "cite": "Gu and others (2016)",
+     "sample": "26 shares in Shenzhen, 2003",
+     "finding": "The gaps have a tail exponent of about 3.2. An earlier study of the same market and year has 3.0 to 3.1 for the moves (Gu, Chen and Zhou 2008).",
+     "where": "preprint, p. 4",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The two are close, but we set them side by side ourselves, the shares are not the same, and an exponent near 3 for moves is what large orders expect too.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/abs/1405.1247",
+     "in_table": false
+    },
+    {
+     "key": "weber2006",
+     "cite": "Weber and Rosenow (2006)",
+     "sample": "American shares, moves of five minutes, 1997 and 2002",
+     "finding": "Large moves came when few offers stood in the book, and not mainly from more buying than selling.",
+     "where": "preprint, pp. 2-4",
+     "read": "full",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The offers are measured in the same five minutes as the move, when everybody expects them to be few.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/abs/cond-mat/0401132",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "In London the move after a single order nearly always equals the gap beside the best price, whatever the size of the order. That is how a price jumps. Whether gaps measured in quiet times foretell large moves, nobody we found has tested."
+  },
+  {
+   "id": "9.F3",
+   "name": "Changing unrest alone as the source of very large moves",
+   "place": "9.2.6",
+   "sentence": "An account of others: very large moves are ordinary moves on stormy days.",
+   "conditions": "Large moves and storms, with news or without. The unrest must be the one expected beforehand.",
+   "predicts": "Divided by the unrest expected beforehand, very large moves are no more common than in a normal distribution.",
+   "would_refute": "Very large moves stay too common after the division.",
+   "rivals": [
+    {
+     "name": "Jumps",
+     "expects": "Very large moves stay too common after the division."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "Divided by the unrest of the same day, moves are close to normal. Divided by the unrest expected the day before, very large moves stay too common. So the storm itself often comes as a surprise, and the account is incomplete.",
+   "studies": [
+    {
+     "key": "giotlaurent2004",
+     "cite": "Giot and Laurent (2004)",
+     "sample": "French and American share indices, days, 1989-2000",
+     "finding": "After division by the forecast unrest the kurtosis, which is 3 in a normal distribution, was 3.5 for the French index and 17.9 for the American.",
+     "where": "working paper of 2001, Table 4, p. 22 of the file",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "speaks against",
+     "why": "Very large moves stay far too common in the American index. A few days may weigh much in this measure.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1016/j.jempfin.2003.04.003",
+     "in_table": true
+    },
+    {
+     "key": "andersen2003",
+     "cite": "Andersen and others (2003)",
+     "sample": "Mark and yen against the dollar, days, 1986-1999",
+     "finding": "Divided by the unrest of the same day the kurtosis fell from 5.3 to 2.6 for the mark. Divided by forecasts from earlier models, moves always kept too many large ones.",
+     "where": "pp. 596-597",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The same day fits the account, but that unrest is known only afterwards.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1111/1468-0262.00418",
+     "in_table": false,
+     "separates_from": [
+      "Jumps"
+     ]
+    },
+    {
+     "key": "warusawitharana2018",
+     "cite": "Warusawitharana (2018)",
+     "sample": "41 large American shares, 15 minutes, 2003-2014",
+     "finding": "Normal moves with the measured unrest of the same minutes give about the right number of very large moves in 36 to 38 of the 41 shares.",
+     "where": "working paper, p. 16",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The unrest is of the same minutes, so a jump would raise it too.",
+     "known_before": "no",
+     "open_address": "https://www.federalreserve.gov/econresdata/feds/2016/files/2016022pap.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Divided by the unrest expected the day before, very large moves stay too common. They look ordinary only beside the unrest of the same day."
+  },
+  {
+   "id": "9.F4",
+   "name": "Trading time",
+   "place": "9.2.7",
+   "sentence": "An account of others: prices move normally on a clock that ticks with trades, and the clock runs unevenly.",
+   "conditions": "Large moves and storms, with news or without. The clock must be counted from trades.",
+   "predicts": "Counted by trades and not by the hour, moves are close to normal and storms are gone.",
+   "would_refute": "Storms and very large moves stay when the number of trades is held fixed.",
+   "rivals": [
+    {
+     "name": "Gaps between the offers",
+     "expects": "The number of trades is not the cause."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "With the number of trades held fixed the storms stay, and mostly the very large moves too.",
+   "studies": [
+    {
+     "key": "gillemot2006",
+     "cite": "Gillemot, Farmer and Lillo (2006)",
+     "sample": "American and London shares, trade by trade",
+     "finding": "With the number of trades or the volume held fixed the storms were still very strong. The spread of moves was almost unchanged in one American data set and somewhat narrower in another.",
+     "where": "preprint, abstract and p. 22",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "speaks against",
+     "why": "Storms should be gone, and they are not.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/abs/physics/0510007",
+     "in_table": true
+    },
+    {
+     "key": "murphyizzeldin2010",
+     "cite": "Murphy and Izzeldin (2010)",
+     "sample": "Four American shares, minutes, 1997 and 2000",
+     "finding": "Given the number of trades, moves are nearer to normal, but the normal distribution is always decisively rejected.",
+     "where": "working paper of 2006, p. 7 of the file",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "speaks against",
+     "why": "Nearer, but not close. Four shares, and storms are not looked at.",
+     "known_before": "no",
+     "open_address": "https://www.lancaster.ac.uk/staff/izzeldin/AG.pdf",
+     "in_table": true
+    },
+    {
+     "key": "anegeman2000",
+     "cite": "Ané and Geman (2000)",
+     "sample": "Two American shares",
+     "finding": "The authors report virtually perfect normality on a clock of trades.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "By the study in the row of Murphy and Izzeldin the clock was worked out from the moves and not counted from trades.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1111/0022-1082.00286",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "With the number of trades held fixed the storms stay, and mostly the very large moves too."
+  },
+  {
+   "id": "9.F5",
+   "name": "News in bunches, and news alone",
+   "place": "9.2.7",
+   "sentence": "An account of others, and the baseline in which prices are always right: large moves and storms are those of the news.",
+   "conditions": "Large moves and storms, with news or without. News must be counted apart from the moves.",
+   "predicts": "Storms follow runs of news and are gone, or nearly so, when the amount of news is held fixed.",
+   "would_refute": "Storms that last nearly as long with the news held fixed.",
+   "rivals": [
+    {
+     "name": "Trading that feeds on itself",
+     "expects": "Storms stay when the news is held fixed."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "News that comes in bunches shortens the storms by a small part. Most of their length is left, and lists of news are never complete. An older study, read in the abstract only, finds the opposite: that most of the length tends to disappear.",
+   "studies": [
+    {
+     "key": "englehansenlunde2012",
+     "cite": "Engle, Hansen and Lunde (2012)",
+     "sample": "28 large American firms, over 3 million news items, 2001-2009",
+     "finding": "With today's and earlier news held fixed, the time in which half of a storm dies away is on average shorter by 3 to 18 per cent (margin of error). Single firms run from 55 per cent shorter to 36 longer.",
+     "where": "working paper, pp. 2 and 30, Table 7",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "speaks against",
+     "why": "The storms should be gone or nearly so. The authors see news as one source, and say that its bunching is not enough.",
+     "known_before": "no",
+     "open_address": "https://repec.econ.au.dk/repec/creates/rp/12/rp12_56.pdf",
+     "in_table": true
+    },
+    {
+     "key": "kwontang2026",
+     "cite": "Kwon and Tang (2026)",
+     "sample": "Large American firms, 24 kinds of news, 2011-2018",
+     "finding": "Kinds of news differ in how common very large moves are, and on days without listed news they are common too. After the kinds with the most very large moves, prices partly went back.",
+     "where": "accepted manuscript, pp. 18 and 42",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The kind of news matters, as the account says. Prices that are always right would not go back.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/restud/rdaf037",
+     "in_table": false,
+     "separates_from": [
+      "Trading that feeds on itself"
+     ]
+    },
+    {
+     "key": "janssen2004",
+     "cite": "Janssen (2004)",
+     "sample": "American shares, bonds and dollar, 1994-1998",
+     "finding": "Most of the length of storms tends to disappear when news headlines are put into the model.",
+     "where": "abstract, no figure",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "This is what the account expects and goes against the first study here. We could read the abstract only.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1080/1351847022000015812",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "With the news held fixed storms are on average 3 to 18 per cent shorter, and most of their length is left. An older study, read in the abstract only, finds the opposite."
+  },
+  {
+   "id": "9.F6",
+   "name": "Trading that feeds on itself",
+   "place": "9.2.7",
+   "sentence": "An account of others: each trade or price change raises the chance of the next.",
+   "conditions": "Large moves and storms, with news or without. News must be held fixed.",
+   "predicts": "With news held fixed one move still raises the chance of the next, less so where followers are held back.",
+   "would_refute": "Nothing is left when news and the hour of the day are held fixed.",
+   "rivals": [
+    {
+     "name": "News in bunches",
+     "expects": "The runs are gone when the news is held fixed."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "A part of activity does seem to set off more activity when announcements are held fixed. How large the part is depends on the model: from about two fifths to nine tenths. We found no study that holds news fixed and looks at the moves themselves.",
+   "studies": [
+    {
+     "key": "omi2017",
+     "cite": "Omi, Hirata and Aihara (2017)",
+     "sample": "Japanese index futures, first half of 2016",
+     "finding": "The part of activity that is set off by earlier activity is 0.74 if outside influence is taken as constant, and 0.41 if it may change over time.",
+     "where": "preprint, Table II, p. 6",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Something is left, as the account says, but much of what looked self-made was not. News is not measured.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/abs/1702.04443",
+     "in_table": false,
+     "separates_from": [
+      "News in bunches"
+     ]
+    },
+    {
+     "key": "rambaldi2015",
+     "cite": "Rambaldi, Pennesi and Lillo (2015)",
+     "sample": "Three pairs of currencies, 2012",
+     "finding": "With announcements in the model about 0.9 of the changes in quotes are still set off by earlier ones; around important news the part is smaller.",
+     "where": "preprint, p. 10",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "Runs that come only from announcements would be gone. It touches the activity of those who quote prices, not large moves or mistakes, and it takes other influence as constant, which can make the figure too high.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/abs/1405.6047",
+     "in_table": false,
+     "separates_from": [
+      "News in bunches"
+     ]
+    }
+   ],
+   "verdict_short": "Some activity sets off more activity, also with announcements held fixed. How much depends on the model, from two fifths to nine tenths, and nobody looked at the moves themselves."
+  },
+  {
+   "id": "9.F7",
+   "name": "The debt of the firm",
+   "place": "9.2.7",
+   "sentence": "An account of others: when a share falls, the debt of the firm weighs more and the share becomes riskier.",
+   "conditions": "Large moves and storms, with news or without. The debt must be taken from before the fall.",
+   "predicts": "After a fall unrest rises more, the more debt the firm had, and hardly at all without debt.",
+   "would_refute": "The same rise in firms without debt.",
+   "rivals": [
+    {
+     "name": "A changed required return",
+     "expects": "Unrest and falls go together without debt too."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "Firms without any debt show most of the same link between a fall and later unrest. Debt adds to it and is not its main source.",
+   "studies": [
+    {
+     "key": "hasanhodziclo2019",
+     "cite": "Hasanhodzic and Lo (2019)",
+     "sample": "275 American firms without debt and 275 like them with debt, 1973-2017",
+     "finding": "The link between a fall and later unrest was -0.47 in the middle firm without debt and -0.59 in the middle firm with it.",
+     "where": "manuscript, p. 10",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "speaks against",
+     "why": "We had written down hardly any link without debt.",
+     "known_before": "no",
+     "open_address": "https://dspace.mit.edu/handle/1721.1/130510",
+     "in_table": true
+    },
+    {
+     "key": "choirichardson2016",
+     "cite": "Choi and Richardson (2016)",
+     "sample": "American firms, sorted by debt each January, 1991-2007",
+     "finding": "For groups of firms there was no such link without debt (0.06) and a clear one with the most debt (-0.35). Firm by firm it was -0.13 without debt.",
+     "where": "authors' draft, Tables 4 and 5A, pp. 33-34",
+     "read": "part",
+     "meets_conditions": "yes",
+     "verdict": "mixed",
+     "why": "The groups fit the account and the single firms do not.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1016/j.jfineco.2016.05.009",
+     "in_table": false,
+     "separates_from": [
+      "A changed required return"
+     ]
+    }
+   ],
+   "verdict_short": "Firms without debt show most of the same link between a fall and later unrest. Debt adds to it."
+  },
+  {
+   "id": "9.F8",
+   "name": "The required return as the source of storms",
+   "place": "9.2.7",
+   "sentence": "An account of others: when more unrest is expected, more is asked for holding shares, and the price falls at once.",
+   "conditions": "Large moves and storms, with news or without. Expected unrest must be measured apart from the price.",
+   "predicts": "When expected unrest goes up the price falls and later returns are higher, so falls are larger than rises.",
+   "would_refute": "No higher returns, or people who expect less, when unrest is high.",
+   "rivals": [
+    {
+     "name": "The debt of the firm",
+     "expects": "The link comes from debt, and nobody need ask for more."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "When option prices show more unrest, later returns are higher. But households do not expect to be paid more in bad times. Neither study tells how much of a storm this makes.",
+   "studies": [
+    {
+     "key": "amrominsharpe2014",
+     "cite": "Amromin and Sharpe (2014)",
+     "sample": "American households, surveys 1998-2007",
+     "finding": "They do not expect shares to pay more for the higher risk that they see in bad times.",
+     "where": "working paper, p. 20",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "Somebody has to ask for more if the account holds, and these people do not. They may not be the ones who set the price.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1287/mnsc.2013.1806",
+     "in_table": true
+    },
+    {
+     "key": "guowhitelaw2006",
+     "cite": "Guo and Whitelaw (2006)",
+     "sample": "The American market, monthly, 1984-2001",
+     "finding": "More unrest expected in option prices went with higher returns afterwards: a dislike of risk of 4.93, with a standard error of 2.14.",
+     "where": "p. 4 of the file",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "Debt alone gives no higher return for expected unrest of the whole market. It touches one half of the chain and not the size of falls or the length of storms.",
+     "known_before": "no",
+     "open_address": "https://homepages.uc.edu/~guohu/publications/uncover%20JF%202006.pdf",
+     "in_table": false,
+     "separates_from": [
+      "The debt of the firm"
+     ]
+    }
+   ],
+   "verdict_short": "When option prices show more unrest, later returns are higher. But households asked in surveys do not expect to be paid more in bad times."
+  },
+  {
+   "id": "9.F9",
+   "name": "Traders who change over, different horizons, a few shifts",
+   "place": "9.2.7",
+   "sentence": "Three accounts of others: storms come from traders who change between value and trend, from groups with different holding times, or from a few lasting shifts.",
+   "conditions": "Large moves and storms, with news or without. The share of followers, the holding times or the dates of the shifts must be measured apart from the moves.",
+   "predicts": "More followers before storms; longer storms with another mix of holding times; no long memory between the shifts.",
+   "would_refute": "The spread of what goes in, measured apart from the prices, does not go with the spread of the moves.",
+   "rivals": [],
+   "verdict": "no study found",
+   "verdict_text": "We found no study that measures these inputs apart from the prices and sets them beside the length of storms. Models that are fitted to the moves do not count.",
+   "studies": [],
+   "verdict_short": "We found no study that measures these inputs apart from the prices."
+  },
+  {
+   "id": "9.G",
+   "name": "Our own results on what a storm does to a wrong price",
+   "place": "9.3",
+   "sentence": "No result of ours predicts a jump, a very large move or a storm.",
+   "conditions": "None.",
+   "predicts": "Nothing on sudden moves.",
+   "would_refute": "Nothing on sudden moves.",
+   "rivals": [],
+   "verdict": "nothing to see",
+   "verdict_text": "What more movement does to an error that is already there is held against studies in Chapters 6 and 7.",
+   "studies": [],
+   "verdict_short": "No result of ours predicts a sudden move, a very large move or a storm."
+  }
+ ]
+}

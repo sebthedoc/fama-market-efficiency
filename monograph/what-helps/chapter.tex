@@ -6,7 +6,7 @@
 \usepackage{tocloft}\setlength{\cftsecnumwidth}{3em}\setlength{\cftsubsecindent}{3em}\setlength{\cftsubsecnumwidth}{3.6em}
 \title{Remedies\\[4pt]\large Chapter 12 of \emph{The Price of Being Right}}
 \author{Sebastian Sonntag}
-\date{Edition \TheEdition{} of \TheDate; text last changed in v52.0}
+\date{Edition \TheEdition{} of \TheDate; text last changed in v53.0}
 \AtBeginEnvironment{tabular}{\renewcommand{\arraystretch}{1.25}}
 \begin{document}\maketitle
 \setcounter{tocdepth}{1}\tableofcontents
@@ -14,6 +14,8 @@
 \input{sections/2-works}
 \input{sections/4-states}
 \input{sections/5-hidden}
+\input{sections/6-evidence}\addtocounter{table}{1}% the preamble takes one off after every long table
+\input{sections/7-sure}
 \bibliographystyle{plainnat}\bibliography{sources}
 \input{own-works}
 \end{document}

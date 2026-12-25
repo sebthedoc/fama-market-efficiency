@@ -213,6 +213,20 @@ $$
 - *Where it fails.* The rule covers only an error that the public has not noticed, and fails where correctors treat a gap made by news differently from one made by a push. A short memory of pushes proves nothing. Orders of real people are seldom truly empty.
 - *Where.* Section 3.6.4. The proofs are Proposition 12.1, for the rule, and Theorem 12.2, for the floor, in [*Who wins, and what can be seen from outside*](../who-pays/background/who-wins.pdf). Both are elementary.
 
+## What the evidence says
+
+No study that we found supports a result of this chapter against its rivals, and none refutes one. Things known to be priced apart do not always pass tests on returns, though what is found there does not look like a slow error. Many bets together mostly did not stand clear of chance. The floor in per cent should not be used, since large orders do not cost what it assumes. Our reading of prices and orders was not tested.
+
+| Result | What published studies say |
+|---|---|
+| The returns of one thing do not show a slow error | *Mixed.* Things known to be priced apart do not always pass the tests on returns, but what is found there does not look like a slow error that fades. Many bets together mostly did not stand clear of chance, against our expectation. Nobody tested single bets. |
+| Outcomes set limits to the error, and what correctors earn sets a floor | *Cannot tell.* The upper limit is arithmetic and stands. Nobody that we found has tested the floor. Its condition fails for large orders, whose cost grows more slowly than with the square, so our floor in per cent should not be used as an estimate. |
+| What price and orders have in common is the pay of the informed | *Mixed.* Nobody has set our reading beside what the informed earned. The push of an order alone, a common sign of informed people, was mostly no higher on their days. After public news some measures stay high and others fall. |
+| A price that long remembers empty pushes is at least as wrong as they are | *Cannot tell.* No study that we found has a push shown to be empty and unforeseen, its life, and a value seen from outside. Forced sales sometimes leave a mark for months and sometimes hardly any. |
+| No upper limit to a hidden error before the value is seen | *Cannot be observed.* With it and without it every price and every order is the same, so no study can bear on it. |
+
+Studies so far: speaks against 2, mixed 3, cannot tell 33. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:53:27 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
+
 ## What is open
 
 - A test of the level of a whole share market, against a value or a required return, that both sides accept. We found none in the works that we read.
@@ -231,13 +245,14 @@ $$
 | 3.4 Known: an error by an estimate | Four common yardsticks, how each can deceive, and the danger in the search itself. |
 | 3.5 What we add: what returns cannot show | The best test on returns, one error known to the one who bets, and whether many shares help. |
 | 3.6 What we add: what prices, orders and outcomes can show | Limits to the error from settled outcomes, from prices and orders, and from the life of a push, and a warning about joined forecasts. |
-| 3.7 Open | What has not been tested, and how we weigh the two accounts of the swings of whole markets. |
+| 3.7 What the evidence says about our results | Published studies held against what returns cannot show, the floor from what correctors earn, the reading of prices and orders and the life of a push: none supports a result against its rivals, many bets together mostly did not stand clear of chance, and the floor in per cent is not to be used as an estimate. |
+| 3.8 Open | What has not been tested, and how we weigh the two accounts of the swings of whole markets. |
 
 The text is [seeing-a-wrong-price.pdf](seeing-a-wrong-price.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
 
 ## What changed last
 
-Edition v52.0, 25 December 2026. It now tells the case of a British government bond that was certain to do worse than a portfolio of other bonds while the returns of the two did not show it, and points to Chapter 12. It also says that what we found on the cost of correcting does not speak for our laws. A credit is corrected: a rule in Section 3.6.4 that was marked as ours had been printed by Kyle and Obizhaeva (draft of 2019).
+Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 3.7. The studies are mixed on two and cannot tell on two.
 
 ## Background texts
 

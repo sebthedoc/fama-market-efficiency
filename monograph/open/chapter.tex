@@ -6,8 +6,9 @@
 \usepackage{tocloft}\setlength{\cftsecnumwidth}{3.2em}\setlength{\cftsubsecindent}{3.2em}\setlength{\cftsubsecnumwidth}{4em}
 \title{Open questions\\[4pt]\large Chapter 14 of \emph{The Price of Being Right}}
 \author{Sebastian Sonntag}
-\date{Edition \TheEdition{} of \TheDate; text last changed in v52.0}
+\date{Edition \TheEdition{} of \TheDate; text last changed in v53.0}
 \AtBeginEnvironment{tabular}{\renewcommand{\arraystretch}{1.25}}
+\providecommand{\WIX}{\emph{When correctors end their own pay}}% until common/preamble.tex has it
 \begin{document}\maketitle
 \setcounter{tocdepth}{1}\setlength{\cftbeforesecskip}{1pt}\tableofcontents
 \input{sections/1-question}
@@ -20,8 +21,9 @@
 \input{sections/8-learning}
 \input{sections/9-tests}
 \input{sections/10-failed}
+\input{sections/evidence}
 \input{sections/11-leftout}
 \input{sections/12-today}
-\setlength{\bibsep}{0.3pt plus 0.7pt}\bibliographystyle{plainnat}\bibliography{sources}
+\setlength{\bibsep}{0.3pt plus 0.7pt}{\small\bibliographystyle{plainnat}\bibliography{sources}}
 \input{own-works}
 \end{document}

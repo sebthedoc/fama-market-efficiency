@@ -1,0 +1,38 @@
+[
+ {
+  "result": "6.A",
+  "study": "ackert2004",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The file says: \"A study must show that the information was free and that some read it rightly.\" Here the forecast had to be bought, for 150 a piece. The error also fell in the same way where the forecast had no bias.",
+  "where": "working paper of 2002, p. 7; Table 5, p. 41; p. 15; READING.md, A 8"
+ },
+ {
+  "result": "6.B",
+  "study": "dongkangperess2025",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "Against us are \"Specialists with a standing bill who live for long from one kind of gap that takes years to fade\". Slow here is a slow swing in monthly returns, which the authors say is not how long a position is held, and no gap, no speed of fading and no bill is shown.",
+  "where": "working paper of 2019, p. 2, note 3; p. 26 and Table 9; READING.md, A 9"
+ },
+ {
+  "result": "6.C",
+  "study": "jacobsmuller2020",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The prediction is: \"Among markets alike in other ways, separate errors are smaller where thousands of separate bets can be spread\". These markets differ in costs, rules and years, and a known pattern is a mistake that many shares have in common and not a separate one.",
+  "where": "Table 1, p. 217; READING.md, A 1"
+ },
+ {
+  "result": "6.E",
+  "study": "hollandvila1997",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "Against us are \"Markets that empty for want of trade although losses to the informed had not risen\". The measure of cost here reflects only the cost of handling orders, so losses to the informed are not measured, and the authors think that they were small in these contracts.",
+  "where": "pp. 184-185; READING.md, A 5"
+ }
+]

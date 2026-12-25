@@ -1,11 +1,12 @@
 \documentclass[11pt,a4paper]{article}
 \input{common/preamble}
+\providecommand{\WIX}{\emph{When correctors end their own pay}}% until it stands in common/preamble
 \renewcommand{\thesection}{6.\arabic{section}}
 \renewcommand{\thetable}{6.\arabic{table}}\renewcommand{\thefigure}{6.\arabic{figure}}
-\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.2em}\setlength{\cftsubsecindent}{2.2em}\setlength{\cftsubsecnumwidth}{3.4em}
+\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.2em}\setlength{\cftbeforesecskip}{1pt}\setlength{\cftsubsecindent}{2.2em}\setlength{\cftsubsecnumwidth}{3.4em}
 \title{Why correction fails\\[4pt]\large Chapter 6 of \emph{The Price of Being Right}}
 \author{Sebastian Sonntag}
-\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v52.0}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v53.0}
 \AtBeginEnvironment{tabular}{\renewcommand{\arraystretch}{1.25}}
 \begin{document}\maketitle
 \setcounter{tocdepth}{1}\tableofcontents
@@ -14,6 +15,7 @@
 \input{sections/3-visible}
 \input{sections/4-hidden}
 \input{sections/5-several}
+\input{sections/evidence}\addtocounter{table}{1}% the preamble takes one off after every long table
 \input{sections/6-open}
 \bibliographystyle{plainnat}\bibliography{sources}
 \input{own-works}

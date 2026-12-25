@@ -258,6 +258,20 @@ def labelled(table):
         '<td>%s%s</td>' % ('<span class="phone-label">%s: </span>' % heads[i] if i else '', c) for i, c in enumerate(re.findall(r'<td>(.*?)</td>', r[1]))), table[0])
 
 
+def folded(out):
+    """The parts "Chapter N" of a long page are closed until somebody opens them. The heading stays in sight, so that its address works."""
+    done, inside = [], False
+    for x in out:
+        if x.startswith('<h2 '):
+            if inside:
+                done.append('</details>')
+            inside = re.match(r'<h2 id="chapter-\d+-', x) is not None
+            if inside:
+                x = '<details class="chapter">\n<summary>%s</summary>' % x
+        done.append(x)
+    return done + ['</details>'] * inside
+
+
 def own_page(source, edition):
     """A page of docs/ from a file of its own (OWN). A heading has the address that GitHub gives it, so that [text](#heading) works in both."""
     name, title, tells, _ = OWN[source]
@@ -273,7 +287,7 @@ def own_page(source, edition):
             seen.add(at)
             s = s.replace('>', ' id="%s">' % at, 1)
         out.append(s)
-    body = re.sub(r'<table class="stack">.*?</table>', labelled, '\n'.join(out), flags=re.S)
+    body = re.sub(r'<table class="stack">.*?</table>', labelled, '\n'.join(folded(out)), flags=re.S)
     lost = [x for x in re.findall(r'href="#([^"]+)"', body) if x not in seen]
     if lost:
         sys.exit('%s: no heading has this address: #%s' % (source, lost[0]))

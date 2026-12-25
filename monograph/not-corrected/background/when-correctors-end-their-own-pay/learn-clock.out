@@ -1,0 +1,4 @@
+Clock: all give up together at the end of date N (push b up to N, 0 after), unless a fall of k=15 comes first
+  N=3: equilibria 1, price [8, 6, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+  N=10: equilibria 1, price [12, 10, 10, 10, 10, 10, 10, 8, 6, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0]
+  N=20: equilibria 1, price [12, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 8, 6, 4, 2, 0, 0, 0, 0, 0, 0, 0, 0]

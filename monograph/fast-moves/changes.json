@@ -1,0 +1,108 @@
+[
+ {
+  "result": "9.B",
+  "study": "lu2014",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "test",
+  "condition": "The frozen file has no words that decide this. The rule is in METHOD.md: a verdict that rests on an abstract alone \"is at most cannot tell unless the abstract itself prints the figure\". This abstract prints none.",
+  "where": "abstract; READING.md, smaller corrections"
+ },
+ {
+  "result": "9.C",
+  "study": "baron2021",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The frozen words: \"studies of whole markets over months do not bear on those\", the moves of one share within minutes. The study has crises and crashes of whole markets and returns over months and years. We had also told its main finding the wrong way round.",
+  "where": "pp. 6, 19-20 and Table A.3 (p. 56) of the file; READING.md, point 1"
+ },
+ {
+  "result": "9.C",
+  "study": "greenwood2014",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The frozen words: \"studies of whole markets over months do not bear on those\", the moves of one share within minutes. The study has six surveys on the whole market over a year.",
+  "where": "Table 3, p. 730; READING.md, point 5"
+ },
+ {
+  "result": "9.C",
+  "study": "dahlquist2024",
+  "first": "supports",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The frozen words: \"studies of whole markets over months do not bear on those\", the moves of one share within minutes. The study has forecasts for whole markets over years.",
+  "where": "Table 2, p. 1898; READING.md, point 5"
+ },
+ {
+  "result": "9.C",
+  "study": "nagel2023",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The frozen words: \"studies of whole markets over months do not bear on those\", the moves of one share within minutes. The study has surveys on the whole market by the quarter.",
+  "where": "Table 4; READING.md, point 5"
+ },
+ {
+  "result": "9.D",
+  "first": "mixed",
+  "now": "speaks against",
+  "ground": "page",
+  "condition": "The frozen words: \"Less than a tenth within the time named: the study speaks against the account for those moves.\" All three studies that follow large moves over a month are now under a tenth: Chan about 6 per cent, Kudryavtsev about 4, Savor 9.6 and 4 to 5.",
+  "where": "READING.md, point 2"
+ },
+ {
+  "result": "9.D",
+  "study": "savor2012",
+  "first": "mixed",
+  "now": "speaks against",
+  "ground": "page",
+  "condition": "The frozen words: \"the 4 to 6 per cent in 5 to 40 days and the 6 after a month speak against 9.D\". We had counted the 16 per cent after 40 days, which is longer than the month; at 20 days the study prints 9.6. That figure alone reaches over the border; the 4.2 and 4.5 without the cheapest or smallest shares decide.",
+  "where": "p. 17 and Table 5, p. 45; READING.md, point 2"
+ },
+ {
+  "result": "9.D",
+  "study": "marcaccioli2022",
+  "first": "supports",
+  "now": "mixed",
+  "ground": "test",
+  "condition": "The frozen words: \"That offers vanish during the move everybody expects, since those who offer step back from any move.\" Here offers grow thinner weakly, when unrest has been rising for an hour.",
+  "where": "preprint, pp. 6-7; READING.md, smaller corrections"
+ },
+ {
+  "result": "9.E",
+  "study": "brunnermeier2004",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The frozen words: \"Those who traded with the move lose on average.\" The study has one group, hedge funds, in one boom, and it cut its holdings of a share before that share fell; what all did who went along is not measured.",
+  "where": "Table IV, p. 2036, and p. 2038; READING.md, point 7"
+ },
+ {
+  "result": "9.E",
+  "study": "coval2007",
+  "first": "supports",
+  "now": "mixed",
+  "ground": "test",
+  "condition": "The frozen words: \"If the margin of error of the study reaches over one of these borders ...: cannot tell, or at most mixed.\" The way back is 6.15 per cent with t 2.01, so the margin reaches far below half of the fall; and counted from five months before the share is 43 per cent. The reader had left the verdict; the writer took the less kind one.",
+  "where": "Table 4, p. 31 of the file; READING.md, smaller corrections"
+ },
+ {
+  "result": "9.F2",
+  "first": "supports",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The frozen words: \"the spread of the gaps, measured in quiet moments, gives the spread of the moves\". The verdict rested on one study, whose gaps are not measured in quiet moments.",
+  "where": "READING.md, point 4"
+ },
+ {
+  "result": "9.F2",
+  "study": "farmer2004",
+  "first": "supports",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The frozen words: \"the spread of the gaps, measured in quiet moments, gives the spread of the moves\". The study samples the gaps \"immediately preceding the market order\", and the move is exactly the first gap in 95.6 to 99.5 per cent of the cases on average.",
+  "where": "Table II and Figure 8; READING.md, point 4"
+ }
+]

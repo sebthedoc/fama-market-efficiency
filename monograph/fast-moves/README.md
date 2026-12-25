@@ -38,6 +38,30 @@ The first two points are an ordering of what others have found, and no new findi
 - *It can end a corrector who was right.* Somebody holds positions worth four times their own money, against a gap that moves at random by 15 per cent a year. They are ruined within a year with a chance of 10 per cent if they hold the position all the time and nothing pulls the gap back, and more often if the gap moves more widely. The formula is classical, and the numbers are invented.
 - *It can drive money out, and it can protect the error.* Lenders ask for more behind each position, and clients leave after a bad year ([Brunnermeier and Pedersen, 2009](https://doi.org/10.1093/rfs/hhn098), of which we read the abstract; [Shleifer and Vishny, 1997](https://doi.org/10.1111/j.1540-6261.1997.tb03807.x)). And moods that may get worse before they get better are a risk to those who bet against them ([De Long and others, 1990](https://doi.org/10.1086/261703)). These are results of others.
 
+## What the evidence says
+
+This chapter has no result of its own on sudden moves. It orders accounts of others, and here each of them, none of them ours, is held against published studies; in line with it means that the study fits this account and not at least one of the others. None of them is shown to be the main one. Within a month less than a tenth of a large move came back, in all three studies that look so far; one of them does not set moves with news apart. That speaks against a mere lack of buyers or sellers as the main cause, and it speaks for missed news and for private news; but missed news fits badly in other ways. False news and forced sellers did move prices that later came back. How much of a move must come back, a half or less than a tenth, was fixed by us before the search, knowing some of the figures. With other borders some verdicts would be milder: with a twentieth instead of a tenth one of the three studies would come out as mixed, and perhaps a second.
+
+| Account | What published studies say |
+|---|---|
+| Public news that the search missed | *Speaks against.* Does badly for single shares: more news helped little, and moves without news behave differently. For it speaks that less than a tenth of large moves came back within a month, though a quarter did in three years. It may explain some moves. |
+| Private news carried in by orders | *Cannot tell.* Prices move much less when the exchange is closed, which missed news does not explain. And less than a tenth of large moves came back within a month. But we found no study that asks how often news in the same direction follows. |
+| A changed required return | *Mixed.* A poor account of single shares: few of their jumps come with a jump of the market, though many come with one of some other share. Studies of whole markets over months are divided, and do not bear on sudden moves. |
+| Too few on the other side | *Speaks against.* Orders press to one side, how hard is reported differently, and a part comes back in the first minutes and hours. But over a month less than a tenth came back in all three studies that look. Part of the story, not the main one. |
+| Mistakes of traders, and following | *Mixed.* Fits false news and, in part, forced sellers. Of all moves without a headline only about a quarter came back in three years, in the one study that looks so far. Hedge funds that rode a boom and sold in time gained. |
+| Large orders as the source of very large moves | *Speaks against.* Two studies that measure the orders apart from the moves do not find the link. The authors of the account say that the first of them left out the largest trades. |
+| Gaps between the offers as the source of very large moves | *Cannot tell.* In London the move after a single order nearly always equals the gap beside the best price, whatever the size of the order. That is how a price jumps. Whether gaps measured in quiet times foretell large moves, nobody we found has tested. |
+| Changing unrest alone as the source of very large moves | *Speaks against.* Divided by the unrest expected the day before, very large moves stay too common. They look ordinary only beside the unrest of the same day. |
+| Trading time | *Speaks against.* With the number of trades held fixed the storms stay, and mostly the very large moves too. |
+| News in bunches, and news alone | *Speaks against.* With the news held fixed storms are on average 3 to 18 per cent shorter, and most of their length is left. An older study, read in the abstract only, finds the opposite. |
+| Trading that feeds on itself | *Mixed.* Some activity sets off more activity, also with announcements held fixed. How much depends on the model, from two fifths to nine tenths, and nobody looked at the moves themselves. |
+| The debt of the firm | *Speaks against.* Firms without debt show most of the same link between a fall and later unrest. Debt adds to it. |
+| The required return as the source of storms | *Mixed.* When option prices show more unrest, later returns are higher. But households asked in surveys do not expect to be paid more in bad times. |
+| Traders who change over, different horizons, a few shifts | *No study found.* We found no study that measures these inputs apart from the prices. |
+| Our own results on what a storm does to a wrong price | *Cannot be observed.* No result of ours predicts a sudden move, a very large move or a storm. |
+
+Studies so far: speaks against 14, mixed 17, cannot tell 29, in line with it 6. A study that bears on two accounts is counted twice. What would be expected was written down before the search, on 25 December 2026, 16:57:26 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
+
 ## What is open
 
 - What share of large moves has no public cause, under one fixed definition of news and of a jump.
@@ -58,13 +82,14 @@ The first two points are an ordering of what others have found, and no new findi
 | 9.2.6 Very large moves | How often they come, and five accounts of why, each with its gap. |
 | 9.2.7 Calm and storm | Why unrest comes in runs, and what is not known about it. |
 | 9.3 What we add | What a storm does to a price that is already wrong. |
-| 9.4 What is open | Four questions, and a check of one recent preprint. |
+| 9.4 What the evidence says about the accounts | Published studies held against fourteen accounts of others: they speak against seven, are mixed on four and cannot tell on two, for one we found no study, and none is shown to be the main one. |
+| 9.5 What is open | Four questions, and a check of one recent preprint. |
 
 The text is [fast-moves-without-news.pdf](fast-moves-without-news.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
 
 ## What changed last
 
-Edition v51.2, 25 December 2026. The chapter was written as one text. It sets out five readings of a sudden move for which no announcement is found, and says which of them is an error. It brings an ordering of the work of others and no new finding about sudden moves.
+Edition v53.0, 25 December 2026. It now holds the accounts of others that it orders against published studies, for and against, in a new Section 9.4. The studies speak against seven, are mixed on four and cannot tell on two.
 
 ## Background texts
 

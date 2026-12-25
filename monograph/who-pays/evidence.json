@@ -1,0 +1,534 @@
+{
+ "chapter": 10,
+ "title": "Winners and losers",
+ "searched_until": "2026-12-25",
+ "lead": "What we say about who pays for correction does not fit all who try to beat a market: by one estimate investors have spent more than ten times what there was to gain, and some very fast traders have kept more than they spent. The evidence on whether an insider leaves a trace in the orders is mixed. Our limits on what those who know can earn have not been tested by any study that we found.",
+ "results": [
+  {
+   "id": "10.A",
+   "name": "A limit on what all who know can earn together",
+   "sentence": "All who know earn together, on average and before fees, at most the spread of the unforeseen net orders of the uninformed times the root of what the price has learned.",
+   "place": "10.7",
+   "conditions": "The price is the best public forecast, orders come at a rate, the size of the noise is public, and nobody sees the orders of others beforehand.",
+   "predicts": "Gains of the informed below the limit, and small gains where the uninformed trade little or the price learns little, however able the informed are.",
+   "would_refute": "Average gains above the limit in a market that meets the conditions.",
+   "rivals": [
+    {
+     "name": "Kyle (1985)",
+     "expects": "The same: one trader earns just this amount."
+    },
+    {
+     "name": "Strong form of efficiency (Fama)",
+     "expects": "No gains at all from knowing."
+    },
+    {
+     "name": "Gains follow ability and effort",
+     "expects": "More able people take more together, also from thin trading."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "Not tested. We found no study that prints the gains of those who know, the size of the unforeseen orders and the accuracy of the price for one market.",
+   "studies": [
+    {
+     "key": "akeyetal2026",
+     "cite": "Akey and others (2026)",
+     "sample": "Polymarket accounts, 2022-2026",
+     "finding": "The accounts that gained took 1.05 billion dollars on a volume of 67 billion.",
+     "where": "p. 18 of the copy of 28 August 2026",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It counts all who gained, so also the lucky, and prints no size of noise and no accuracy.",
+     "known_before": "not known",
+     "open_address": "https://ideas.repec.org/p/cpr/ceprdp/21615.html",
+     "in_table": true
+    },
+    {
+     "key": "kacperczykpagnotta2024",
+     "cite": "Kacperczyk and Pagnotta (2024)",
+     "sample": "American cases of illegal insider trading, 1995-2015, version of 2019",
+     "finding": "Insiders put more dollars into shares whose daily volume varied more (1,579 per unit, standard error 756).",
+     "where": "Table VI, p. 57",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Noise seems to serve as cover, but these are sums traded and not gains, in cases chosen by prosecutors. In the same table stronger facts go with smaller sums.",
+     "known_before": "no",
+     "open_address": "https://repec.cepr.org/repec/cpr/ceprdp/DP13928.pdf",
+     "in_table": true
+    },
+    {
+     "key": "savov2014",
+     "cite": "Savov (2014)",
+     "sample": "American share funds, 1990-2013",
+     "finding": "After months with large inflows from savers (one standard deviation) active funds did 0.28 per cent better against the market over three months.",
+     "where": "p. 222",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Flows of savers are no measure of unforeseen orders, and such gains may come from visible errors, which the limit does not count.",
+     "known_before": "no",
+     "open_address": "https://pages.stern.nyu.edu/asavov/alexisavov/Alexi_Savov_files/ThePriceOfSkill.pdf",
+     "in_table": false
+    },
+    {
+     "key": "pastor2017turnover",
+     "cite": "Pastor, Stambaugh and Taylor (2017)",
+     "sample": "3,126 American share funds, 1979-2011, draft of 2014",
+     "finding": "Funds earn 0.80 per cent a year more after trading more, and they trade more when shares are hard to trade.",
+     "where": "pp. 2 and 14 of the draft",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Gains in thin markets would be unwelcome, but hard to trade does not mean few uninformed orders, and gains of all funds together are not shown.",
+     "known_before": "no",
+     "open_address": "https://www.bauer.uh.edu/departments/finance/seminars/documents/Lubos-Pastor-turnover3.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Not tested. No study that we found prints, for one market, the gains of those who know, the size of the unforeseen orders and the accuracy of the price."
+  },
+  {
+   "id": "10.B",
+   "name": "Rare great news pays little on average",
+   "sentence": "What can be earned from a secret that moves in steps falls to nothing as the price gets nearly right, and rare huge news brings those who know only a small part of what steady small news of the same variance could.",
+   "place": "10.8",
+   "conditions": "Noise that has nothing to do with the path of the value, a price that is the best public forecast, orders seen in the flow, and an average that counts the waiting.",
+   "predicts": "People who live from knowing more live mostly from news that keeps coming; at like variance and like noise, lumpy news pays the informed less.",
+   "would_refute": "Informed people who earn, waiting included, more from rare great events than others do from steady news of the same variance and noise.",
+   "rivals": [
+    {
+     "name": "Large news is where insiders earn most",
+     "expects": "Also over the waiting, more from things with rare great news."
+    },
+    {
+     "name": "Kyle (1985)",
+     "expects": "Only the spread of the value counts, and not the shape of the news."
+    },
+    {
+     "name": "Fear of the law",
+     "expects": "Insiders avoid great events, so little is earned on them: as here, by another cause."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "Not tested. No study that we found holds the variance of the news and the trading of the uninformed equal, and none sets rare great news against steady news over the whole wait.",
+   "studies": [
+    {
+     "key": "aboodylev2000",
+     "cite": "Aboody and Lev (2000)",
+     "sample": "American company insiders, 1985-1997",
+     "finding": "Insiders gain substantially more in firms that do much research than in firms that do none.",
+     "where": "abstract, no figure printed",
+     "read": "abstract",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Unwelcome if news from research comes in larger steps, but that is our guess, and the abstract does not hold variance or noise equal.",
+     "known_before": "no",
+     "open_address": "https://ideas.repec.org/a/bla/jfinan/v55y2000i6p2747-2766.html",
+     "in_table": false
+    },
+    {
+     "key": "danieldornpedersen2019",
+     "cite": "Daniel, Dorn and Pedersen (2019)",
+     "sample": "American share funds and takeover offers, 1985-2016",
+     "finding": "Holding the targets of takeovers adds 0.54 per cent to the results of funds that are good at it.",
+     "where": "news page of the university",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Unwelcome: a rare great event can pay for years. What the same funds earn from other news is not told, and we saw only a summary.",
+     "known_before": "no",
+     "open_address": "https://lebow.drexel.edu/news/targeting-targets",
+     "in_table": true
+    },
+    {
+     "key": "baker2010",
+     "cite": "Baker and others (2010)",
+     "sample": "American share funds, 1980-2005",
+     "finding": "The days of earnings reports, 5 per cent of all days, hold 18 to 51 per cent of the gain on the shares that funds trade.",
+     "where": "Table 7, pp. 1128-1129",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "News days pay far more for each day, but most measures leave the larger part to other days, and such reports are regular and not rare.",
+     "known_before": "no",
+     "open_address": "https://pages.stern.nyu.edu/~jwurgler/papers/mutual-fund-managers.pdf",
+     "in_table": false
+    },
+    {
+     "key": "boehmer2020",
+     "cite": "Boehmer and others (2020)",
+     "sample": "Short sales in New York, 2000-2005",
+     "finding": "Days with earnings or analyst news, 12 per cent of all, hold 24 per cent of the fall of heavily shorted shares.",
+     "where": "p. 1212",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Three quarters come on ordinary days, but these are returns and not gains, and no rare great events are told apart.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/rof/rfaa008",
+     "in_table": true
+    },
+    {
+     "key": "kadanmanela2026",
+     "cite": "Kadan and Manela (2026)",
+     "sample": "American shares, 2003-2024, preprint",
+     "finding": "What can be earned from knowing is 3.57 times as large on days of earnings reports, which are about 1 per cent of days.",
+     "where": "p. 38",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "So these days hold about 4 per cent of the year (our arithmetic). The variance of the news on them is not set beside it.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/pdf/2605.11180",
+     "in_table": false
+    },
+    {
+     "key": "dutordoir2021",
+     "cite": "Dutordoir and others (2021)",
+     "sample": "2,816 American mergers, 1985-2018",
+     "finding": "The median rise of the target in the month before the offer fell from 9.0 to 2.2 per cent.",
+     "where": "Table 1, p. 493",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A rise is nobody's gain, the authors name stricter law as the cause, and there is no comparison with steady news.",
+     "known_before": "no",
+     "open_address": "https://eprints.gla.ac.uk/218020/1/218020.pdf",
+     "in_table": false
+    },
+    {
+     "key": "czirakigider2021",
+     "cite": "Cziraki and Gider (2021)",
+     "sample": "American company insiders, 1986-2013, slides of 2017",
+     "finding": "Those who trade seldom have higher returns for each trade and lower profits a year.",
+     "where": "slide 21",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It is about how often a person trades and not how often news comes.",
+     "known_before": "no",
+     "open_address": "https://www.abfer.org/media/abfer-events-2017/annual-conference/corporate-finance/24-1-a-cziraki-gider.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Not tested. No study that we found compares news of the same total size, or sets rare great news against steady news over the whole wait."
+  },
+  {
+   "id": "10.C",
+   "name": "One who alone knows one fact: gain and trace",
+   "sentence": "One trader who alone knows one fact earns a sum that grows with the noise, the size of the fact and the root of the mean wait, and with square costs the total of all orders shows no trend.",
+   "place": "10.8",
+   "conditions": "One insider without fear of risk, a day of news that nobody can name, a price that is the best public forecast, orders of others that cannot be foreseen; for the orders also a cost that grows with the square.",
+   "predicts": "Four times the expected wait gives twice the gain; total net orders on days of an insider can be foreseen no better than on other days.",
+   "would_refute": "Gains in proportion to the wait or without any link to it; total orders that can be foreseen from the public record while one insider trades.",
+   "rivals": [
+    {
+     "name": "Kyle (1985)",
+     "expects": "The root of time as well."
+    },
+    {
+     "name": "Insiders who hurry",
+     "expects": "Gains that hardly grow with the wait."
+    },
+    {
+     "name": "Watchers of markets",
+     "expects": "Buying over weeks shows as a trend."
+    },
+    {
+     "name": "Large orders cut into pieces",
+     "expects": "Total orders go on in one direction and can be foreseen."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "On the orders the evidence points both ways, and more against us than for us. On gains and the expected wait we found no study, and on gains and the size of the fact only one that hints against us.",
+   "studies": [
+    {
+     "key": "ahern2020",
+     "cite": "Ahern (2020)",
+     "sample": "410 American events with illegal insider trading, trades of 1996-2013, draft of 2018",
+     "finding": "Buys followed buys, and sales sales, more on days when insiders traded, if the news was far off (0.075, p = 0.008); less if it was a day away, but then orders were more lopsided.",
+     "where": "Tables VI and VIII, pp. 49 and 53",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The first speaks against us, the second is the opposite. There may be several insiders, and the measure is within the day.",
+     "known_before": "no",
+     "open_address": "https://memento.epfl.ch/public/upload/files/PaperAhern.pdf",
+     "in_table": true
+    },
+    {
+     "key": "shkilko2019",
+     "cite": "Shkilko (2019)",
+     "sample": "Company insiders in Toronto, 111 firms, 2004-2006, working paper",
+     "finding": "Before the first insider trade of the day, orders leaned against the insider's side by 7.0 per cent of volume. In the quarter of an hour after it they leaned to that side, by 11.9 per cent, and by 1.5 without the insider's own trades.",
+     "where": "Table VIII, p. 43, and pp. 25, 30-31",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "The author finds that others soon notice and copy. It touches the idea and not the theorem: there may be several insiders, and no forecast is tested.",
+     "known_before": "no",
+     "open_address": "https://aeaweb.org/conference/2020/preliminary/paper/ddNS5Q7t",
+     "in_table": true
+    },
+    {
+     "key": "kacperczykpagnotta2024",
+     "cite": "Kacperczyk and Pagnotta (2024)",
+     "sample": "American cases of illegal insider trading, 1995-2015, version of 2019",
+     "finding": "The stronger the secret, the less money insiders put in (a coefficient of minus 2,018, standard error 1,031), and the less they traded against the usual volume (minus 0.020, standard error 0.010).",
+     "where": "Table VI, p. 57, and p. 31",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Unwelcome: insiders may aim at a fixed sum, and then the gain does not grow with the fact. The second figure is clear of chance by the usual mark, the first only at its edge. But what is traded is not a gain.",
+     "known_before": "no",
+     "open_address": "https://repec.cepr.org/repec/cpr/ceprdp/DP13928.pdf",
+     "in_table": true
+    },
+    {
+     "key": "kacperczykpagnotta2019",
+     "cite": "Kacperczyk and Pagnotta (2019)",
+     "sample": "453 American cases, 1995-2015, draft of 2017",
+     "finding": "Orders were less one-sided on days when insiders traded than some weeks before, by 0.8 to 1.8 points on a mean of about 15, while volume was higher.",
+     "where": "Table VI, p. 50",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It is not the one-sided buying that watchers look for, but the size of an imbalance does not say whether it could be foreseen.",
+     "known_before": "no",
+     "open_address": "https://conference.nber.org/conf_papers/f97572/f97572.pdf",
+     "in_table": false
+    },
+    {
+     "key": "chakravartymcconnell1999",
+     "cite": "Chakravarty and McConnell (1999)",
+     "sample": "One large insider in one American share, 1984",
+     "finding": "On the days when the insider bought, all orders together were still on the side of selling, by 3.5 per cent of volume against 6.0 on other days, while the price rose.",
+     "where": "Table 3, p. 197",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It fits a hidden insider, but averages do not tell what could be foreseen. The percentages are our arithmetic.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.2307/2676278",
+     "in_table": true
+    },
+    {
+     "key": "toth2015",
+     "cite": "Toth and others (2015)",
+     "sample": "Six London shares, 2000-2009, preprint",
+     "finding": "Orders go on in one direction for a while; within a few hours this comes overwhelmingly from large orders cut into pieces.",
+     "where": "abstract, p. 1",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "So in real markets orders can be foreseen, which our condition excludes. Whether those who cut them know more is not said.",
+     "known_before": "not known",
+     "open_address": "https://arxiv.org/pdf/1108.1632",
+     "in_table": false
+    },
+    {
+     "key": "koudijs2015",
+     "cite": "Koudijs (2015)",
+     "sample": "English shares in Amsterdam, 1771-1787, draft of 2012",
+     "finding": "Prices took in about twice as much of the secret when the next boat with news was expected within three and a half days.",
+     "where": "Table 2, p. 44, and p. 20",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The expected wait is measured, which is rare, but the gains are not. Kyle expects it as well.",
+     "known_before": "no",
+     "open_address": "https://haas.berkeley.edu/wp-content/uploads/Those-who-know-most.pdf",
+     "in_table": false
+    },
+    {
+     "key": "akey2022hacked",
+     "cite": "Akey, Gregoire and Martineau (2022)",
+     "sample": "American earnings news stolen by hackers, 2010-2015, draft of 2019",
+     "finding": "Orders were not more one-sided on the afternoons when the news had been stolen (0.0086, standard error 0.01).",
+     "where": "Table 8, p. 53 of the file",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Many traders had the secret. What the thefts did to prices and to trading costs is judged in Chapter 4.",
+     "known_before": "no",
+     "open_address": "https://aeaweb.org/conference/2020/preliminary/paper/hfkbKRkk",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "On the orders the evidence points both ways, more against us than for us. On gains and the expected wait we found no study, and on gains and the size of the fact only a hint against us."
+  },
+  {
+   "id": "10.D",
+   "name": "The payers pay what correcting costs",
+   "sentence": "In the market of Section 4.3.6, where many correctors hire capacity and come until no gain is left, the uninformed lose just what correcting costs, one half capacity and one half cost of trading.",
+   "place": "10.4",
+   "conditions": "Many small correctors, free entry, a low capacity cost, a cost of an order that grows with its square, a price equal to the best public estimate; the bill for finding out only as far as it is spread over capacity.",
+   "predicts": "The informed as a group take in about what they spend, half of it on means paid for beforehand and half on trading.",
+   "would_refute": "Groups that anybody may join and that lastingly take in much more than they spend, or whole groups that lastingly spend much more than the uninformed lose to them.",
+   "rivals": [
+    {
+     "name": "Grossman and Stiglitz (1980)",
+     "expects": "Gains cover the cost of finding out: as here."
+    },
+    {
+     "name": "Berk and Green (2004)",
+     "expects": "Skill is scarce and earns a lasting rent, which goes to managers."
+    },
+    {
+     "name": "Too much trust in oneself",
+     "expects": "People spend more on trying than there is to gain."
+    },
+    {
+     "name": "Search for managers (Garleanu and Pedersen 2018)",
+     "expects": "Informed managers earn more than their cost, by what the search costs."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "As an account of all who try to beat the market it fails in both directions: by one estimate investors have spent far more than there was to gain, and some very fast traders have kept more than they spent. Our market with free entry and capacity alone was not observed.",
+   "studies": [
+    {
+     "key": "kadanmanela2026",
+     "cite": "Kadan and Manela (2026)",
+     "sample": "American shares, 2003-2024, preprint",
+     "finding": "What all who know can gain is 0.04 per cent of the market's value a year; what is spent on active investing, fees and trading together, is 0.50 per cent.",
+     "where": "pp. 3 and 35",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "Spending is more than ten times the gain, though it covers all who try. A draft; the largest values were cut, which may lower the gain, and one row of its first table contradicts itself.",
+     "known_before": "yes",
+     "open_address": "https://arxiv.org/pdf/2605.11180",
+     "in_table": true
+    },
+    {
+     "key": "famafrench2010",
+     "cite": "Fama and French (2010)",
+     "sample": "American share funds together, 1984-2006",
+     "finding": "Before fees, but after the cost of trading, they earned 0.13 per cent a year more than the benchmark, which cannot be told from zero, and after fees 0.81 less.",
+     "where": "Table II, p. 1920, line with three factors, and p. 1922",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "The group won back about what its trading cost, and nothing towards fees of about 0.9 per cent a year. Not all funds are informed.",
+     "known_before": "not known",
+     "open_address": "https://mba.tuck.dartmouth.edu/bespeneckbo/default/AFA611-Eckbo%20web%20site/AFA611-S8C-FamaFrench-LuckvSkill-JF10.pdf",
+     "in_table": true
+    },
+    {
+     "key": "baron2019",
+     "cite": "Baron and others (2019)",
+     "sample": "Five fast-trading firms with public accounts, 2009-2015, and Swedish shares, 2010-2014; working paper",
+     "finding": "Revenues did not fall as others entered. Of the revenue of the five firms, 27 to 65 per cent was left after the costs that the study lists, which do not include pay of staff.",
+     "where": "pp. 7, 40-41 and 45, and Table 3, p. 56",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "One of them, Virtu, still had 15 to 28 per cent left before tax with staff counted, by its own report. Only the fastest win, so not anybody can join.",
+     "known_before": "no",
+     "open_address": "https://www.cb.cityu.edu.hk/ef/doc/GRU/WPS/GRU%232017-018%20Baron%20et%20al.pdf",
+     "in_table": true
+    },
+    {
+     "key": "french2008",
+     "cite": "French (2008)",
+     "sample": "American shares, 1980-2006",
+     "finding": "Of 0.67 per cent a year spent on active investing, trading was 65 per cent in 1980 and 30 per cent in 2006.",
+     "where": "Tables VI and VII, pp. 1554 and 1558; the split is our arithmetic",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The mean is half and half, but only because one part fell while the other rose. Fees also buy other things.",
+     "known_before": "not known",
+     "open_address": "https://www.johnhcochrane.com/s/French_Presidential_Address.pdf",
+     "in_table": true
+    },
+    {
+     "key": "barber2009taiwan",
+     "cite": "Barber and others (2009)",
+     "sample": "All institutions in Taiwan, 1995-1999",
+     "finding": "They gained 179 million Taiwan dollars a day from others and paid 52 million in commissions and tax. What was left was 1.5 per cent a year of what they held.",
+     "where": "p. 626 and note 17; the sum is our arithmetic",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Unwelcome: more than three times the cost of trading. But other spending is not printed, and only foreigners and funds had something left.",
+     "known_before": "not known",
+     "open_address": "https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/justhowmuchdoindividualinvestorslose_rfs_2009.pdf",
+     "in_table": true
+    },
+    {
+     "key": "berkvanbinsbergen2015",
+     "cite": "Berk and van Binsbergen (2015)",
+     "sample": "American share funds, 1962-2011, working paper of 2014",
+     "finding": "By one of two benchmarks funds took about as much from the market, after the cost of trading, as their fees: clients lost 0.01 per cent a month, not to be told from zero, or by the usual risk factors 0.06, which can be told from zero.",
+     "where": "Table 6, p. 49",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "By the first benchmark gain and fees were about equal, which Berk and Green expect too. By the second, clients lost about 0.7 per cent a year, nearly as much as in Fama and French. Fees are not what managers spend.",
+     "known_before": "no",
+     "open_address": "https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2014/04/17.14.VanBinsbergen.pdf",
+     "in_table": true
+    },
+    {
+     "key": "dyck2013",
+     "cite": "Dyck, Lins and Pomorski (2013)",
+     "sample": "Pension funds, 1993-2008",
+     "finding": "After costs, active management gained more than 1.8 per cent a year in emerging markets and fell short in the United States.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Unwelcome for emerging markets, but the abstract does not say how free entry was or who took what from whom.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/rapstu/rat005",
+     "in_table": false
+    },
+    {
+     "key": "gerakos2021",
+     "cite": "Gerakos, Linnainmaa and Morse (2021)",
+     "sample": "Money managed for institutions, 2000-2012",
+     "finding": "It earned 0.75 per cent a year above its benchmarks before fees and 0.31 after.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The authors trace the gain to common factors, so it may be pay for risk.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1111/jofi.13026",
+     "in_table": false
+    },
+    {
+     "key": "edelen2013",
+     "cite": "Edelen, Evans and Kadlec (2013)",
+     "sample": "Nearly 1,800 American share funds, 1995-2006",
+     "finding": "Trading cost 1.44 per cent of the money a year, and fees and running costs 1.19.",
+     "where": "news page of the university",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Near one half each, but no rival names another share, the fees also pay for selling the fund, and we saw the figures only in a summary.",
+     "known_before": "no",
+     "open_address": "https://www.ucdavis.edu/news/mutual-funds-have-invisible-costs",
+     "in_table": false
+    },
+    {
+     "key": "bendavid2020",
+     "cite": "Ben-David, Birru and Rossi (2020)",
+     "sample": "About 6,000 hedge funds, 1995-2016, version of 2021",
+     "finding": "Fees took 64 per cent of what the funds earned above a riskless investment.",
+     "where": "Table 2, p. 16 of the file; the share is our arithmetic",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The gain holds pay for risk, and fees are not what managers spend.",
+     "known_before": "no",
+     "open_address": "https://www.aeaweb.org/conference/2022/preliminary/paper/a4G9sNiH",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "It does not describe all who try. By one estimate investors spent far more than there was to gain, and some very fast traders kept more than they spent. A market with free entry and capacity alone was not observed."
+  }
+ ]
+}

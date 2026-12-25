@@ -1,0 +1,948 @@
+{
+ "chapter": 6,
+ "title": "Why is it not corrected?",
+ "searched_until": "2026-12-25",
+ "lead": "No theorem of this chapter is refuted by what we found, but nothing that we found speaks for us alone either. The evidence is against two of six results, on narrow grounds. Day traders in Taiwan lost as a group every year and yet kept their share of all trading, since others came for those who gave up; so correction need not drive away the trading that pays for it. And one weak test points against the claim that separate errors are smaller where there are more shares. For the rest the signs are mixed, or were expected by others, or no study meets our conditions.",
+ "results": [
+  {
+   "id": "6.A",
+   "name": "Knowing is not enough",
+   "place": "6.3.1",
+   "sentence": "Free information does not make a price right by itself: if those who read it rightly have limited money, dislike risk, or must pay to join, an error stays, and it does not go away when the market grows.",
+   "conditions": "One security, one period, a mistake that leans one way; more people means a larger market of the same make-up, and not more correctors against the same mistaken crowd.",
+   "predicts": "Where the value can be worked out and some work it out, the price still stays off it on the side of the common mistake, also in larger markets of the same make-up, and less so where those who read rightly have more money.",
+   "would_refute": "The price comes to the value although part of the crowd keeps the mistake and acts on it, or the error goes on falling towards zero as the market grows.",
+   "rivals": [
+    {
+     "name": "Fama",
+     "expects": "Enough people with the information suffice, so no lasting error."
+    },
+    {
+     "name": "Grossman and Stiglitz",
+     "expects": "No error where information is free."
+    },
+    {
+     "name": "Limits of arbitrage",
+     "expects": "The same as here."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "In one laboratory study two of six people who saw through a common mistake were enough to bring the price right. In other sessions such people were few and an error stayed. Nobody has changed the size of a market and kept its make-up, so the part that separates us from Fama is untested, and what fits us is expected by limits of arbitrage too.",
+   "studies": [
+    {
+     "key": "klugerwyatt2004",
+     "cite": "Kluger and Wyatt (2004)",
+     "sample": "Laboratory markets with a puzzle that most people get wrong",
+     "finding": "When all made the error, prices had it too. Competition between two people without the error, of six in the market, was enough to bring prices to the correct level.",
+     "where": "abstract; the number six from Asparouhova and others, discussion paper, p. 9",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "Two who read rightly sufficed, as Fama expects; how much money they had, and whether the others kept to their mistake, we could not read. Chapter 4 has the study under cannot tell, because its result makes an exception where somebody who knows better trades.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1111/j.1540-6261.2004.00654.x",
+     "in_table": true
+    },
+    {
+     "key": "siddiqi2009",
+     "cite": "Siddiqi (2009)",
+     "sample": "Laboratory markets with a like puzzle, with four doors",
+     "finding": "If at least two traders strongly had the bias, prices had it strongly too, and learning did not remove it.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it: limits of arbitrage says the same. The abstract does not say whether anybody in these markets read the puzzle rightly, nor how many people traded.",
+     "known_before": "no",
+     "open_address": "https://ideas.repec.org/a/eee/joepsy/v30y2009i2p203-215.html",
+     "in_table": false
+    },
+    {
+     "key": "budescu2005",
+     "cite": "Budescu and Maciejovsky (2005)",
+     "sample": "12 laboratory markets of eight people with a puzzle of logic; none, one, two or four were told the answer. Also 28 markets without this, first reported in 2003",
+     "finding": "With at least two of eight who knew, cards that paid cost 44.8 and worthless ones 27.1; with none or one, 37.3 and 30.7. The others did not learn from watching. Where people were told what they had earned, prices went the right way without anybody being told the answer.",
+     "where": "discussion paper of 2004, pp. 7-13",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it: more people who know, a smaller error, and an error that stays, as limits of arbitrage says too. The authors stress that a quarter who knew were enough to put the right cards ahead, which leans against us. Nobody could sell short or borrow, and some may have bought worthless cards to sell them on.",
+     "known_before": "no",
+     "open_address": "https://web.mit.edu/14.160/www/papers/Budescu&Maciejovsky%20on%20competition%20&%20cognitive%20errors.pdf",
+     "in_table": false
+    },
+    {
+     "key": "camerer1987",
+     "cite": "Camerer (1987)",
+     "sample": "15 laboratory markets of 8 or 10 students",
+     "finding": "In the one market where two traders wrote down the correct odds, the price in question was only 5 francs too high. Such traders did not do this very often. Over all markets the bias was small, and smaller among the experienced.",
+     "where": "pp. 990, 995",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "One market is against us; that most kept a small error on the side of the mistake is as predicted. Each trader had money to buy almost everything, and selling short was barred.",
+     "known_before": "no",
+     "open_address": "https://www.jstor.org/stable/1810222",
+     "in_table": true
+    },
+    {
+     "key": "ackert2004",
+     "cite": "Ackert, Church and Zhang (2004)",
+     "sample": "15 laboratory markets of 7 or 8 people, with a forecast known to be biased",
+     "finding": "The more people had bought the forecast and used it rightly, the nearer the price was: 20 per cent off with one and 1.5 with seven where the forecast was too high, and much the same where it had no bias. On average the prices did not lean to the side of the bias.",
+     "where": "working paper of 2002, Table 5, p. 41; p. 15",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The information was not free, and the same is seen where there was no bias to correct. That prices did not lean is not what we expect.",
+     "known_before": "not known",
+     "open_address": "https://fraser.stlouisfed.org//docs/historical/frbatl/wp/frbatl_wp_2002-26.pdf",
+     "in_table": false
+    },
+    {
+     "key": "asparouhova2015",
+     "cite": "Asparouhova and others (2015)",
+     "sample": "Laboratory, 36 card games with about 20 people in a session",
+     "finding": "Prices were off by 1 to 12 cents on average and never exactly right. In 24 games the error was smaller the more people reacted rightly to a change in price (correlation -0.53). In 12 further games, with a risk that all shared, there was no such link (0.00).",
+     "where": "discussion paper of 2014, Table 3, p. 86, and Table 4, p. 87",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The first half both expect: limits of arbitrage says the same. The second fits neither; the authors say that pay for risk disturbs the measure there.",
+     "known_before": "no",
+     "open_address": "https://www.bristol.ac.uk/efm/media/workingpapers/working_papers/pdffiles/dp14640.pdf",
+     "in_table": false
+    },
+    {
+     "key": "zitzewitz2026",
+     "cite": "Zitzewitz (2026)",
+     "sample": "American election bets on one site, 2016-2022, with stakes capped at 850 dollars",
+     "finding": "Offers to buy bets that exclude each other often added up to more than 110 where they can pay only 100, a sure profit even after fees.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it. Limited money left an error that anybody could add up, which Fama and Grossman and Stiglitz do not expect, but the cap was not changed and those who saw it were not counted.",
+     "known_before": "no",
+     "open_address": "https://econpapers.repec.org/RePEc:nbr:nberwo:35845",
+     "in_table": false
+    },
+    {
+     "key": "bao2020",
+     "cite": "Bao and others (2020)",
+     "sample": "Laboratory, seven groups of 21 to 32 people who forecast a price",
+     "finding": "Large bubbles in six of seven groups, and faster than in smaller ones.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The error did not fall with size, but nobody traded, nobody who read rightly was counted, and the smaller groups come from other studies.",
+     "known_before": "no",
+     "open_address": "https://api.figshare.com/v2/articles/23481188",
+     "in_table": false
+    },
+    {
+     "key": "enke2023",
+     "cite": "Enke, Graeber and Oprea (2023)",
+     "sample": "Betting and auctions on 15 questions with known answers, 387 and 323 people",
+     "finding": "Letting people stake more on what they are sure of brought the common answer nearer to the truth for some questions, hardly for others, and made some errors worse.",
+     "where": "manuscript of 2022, pp. 3 and 24",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Some knew the answer and the common error stayed, but nobody could bet against the answer of another, so it is hardly a market.",
+     "known_before": "no",
+     "open_address": "https://par.nsf.gov/servlets/purl/10426546",
+     "in_table": false
+    },
+    {
+     "key": "dufwenberg2005",
+     "cite": "Dufwenberg, Lindqvist and Moore (2005)",
+     "sample": "Ten laboratory markets of six people",
+     "finding": "With one third or two thirds of experienced traders the bubbles largely went away.",
+     "where": "working paper of 2003, pp. 12-13",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It leans against us, but experience is not a proof that they read the value rightly, and the new ones were not shown to keep a mistake.",
+     "known_before": "no",
+     "open_address": "https://ifn.se/media/cyhjwm21/wp588.pdf",
+     "in_table": false
+    },
+    {
+     "key": "xiongyu2011",
+     "cite": "Xiong and Yu (2011)",
+     "sample": "18 Chinese warrants, 2005-2008",
+     "finding": "Warrants that by the usual formula were worth less than 0.0005 yuan traded at 0.95 yuan on average.",
+     "where": "pp. 2734, 2742",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it. Short sales were barred, and buyers may have hoped to sell dearer and not misread the value.",
+     "known_before": "not known",
+     "open_address": "https://www.princeton.edu/~wxiong/papers/warrant.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "In one laboratory study two of six people who read rightly were enough to bring the price right, against us. In others an error stayed, which others expect too. Nobody has made a market larger and kept its make-up."
+  },
+  {
+   "id": "6.B",
+   "name": "Slow mistakes are left alone",
+   "place": "6.3.2",
+   "sentence": "Those who must be paid also while no gap is open cannot live from mistakes that fade too slowly, however large; and those who must sell again soon leave the slow errors.",
+   "conditions": "Nobody else corrects, the gap is drawn back at a constant speed, no fees, and no day on which the value may be paid; for the second part (Section 6.3.3) an error that fades by the same share each period.",
+   "predicts": "Specialists with a standing bill are found where gaps close within months and hardly where they take years; when correctors can stay for a shorter time, slow errors are the first to be left.",
+   "would_refute": "Specialists who live for long from one slow gap with a bill above the highest one for its speed, or a shorter stay after which slow errors are corrected no less.",
+   "rivals": [
+    {
+     "name": "Fama",
+     "expects": "No visible gap after costs, slow or quick."
+    },
+    {
+     "name": "Shleifer and Vishny; Dow and Gorton",
+     "expects": "Those who must sell soon leave slow errors: the same as here."
+    },
+    {
+     "name": "Costs only while a position is held",
+     "expects": "A gap that is large enough always draws somebody."
+    },
+    {
+     "name": "Slow-moving capital",
+     "expects": "The gap is slow because the money comes late."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "Our own part, a highest bill set by the speed of the mistake, is untested: we found no study that sets the bill of a specialist against that speed. That people who can stay take the slow errors is found, but it was expected before us. Two studies of funds seem to point the other way, but neither measures how fast a mistake fades.",
+   "studies": [
+    {
+     "key": "dongkangperess2025",
+     "cite": "Dong, Kang and Peress (2025)",
+     "sample": "American shares and hedge funds, 1994-2016",
+     "finding": "Money that came into hedge funds went with smaller mispricing 9 to 24 times more in the slow swings of returns, of a year or longer, than in the quick ones. This held only for funds whose clients cannot leave soon.",
+     "where": "working paper of 2019, p. 2, note 3; pp. 3 and 26, Table 9",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A slow swing in monthly returns is not a mistake that fades slowly, as the authors warn. And they read the part of the bound clients as a sign of costly trading, not of patience.",
+     "known_before": "no",
+     "open_address": "https://aeaweb.org/conference/2020/preliminary/paper/y3Gyrk3e",
+     "in_table": true
+    },
+    {
+     "key": "cremerspareek2016",
+     "cite": "Cremers and Pareek (2016)",
+     "sample": "American share funds",
+     "finding": "Of the funds that differ much from the index, only those that hold their shares for over two years did better than their yardstick, by over 2 per cent a year.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It leans against us, since such funds have standing bills and wait for years. But they hold many shares, and the speed of a mistake is not measured.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.2139/ssrn.2498743",
+     "in_table": false
+    },
+    {
+     "key": "leinoussairplott2001",
+     "cite": "Lei, Noussair and Plott (2001)",
+     "sample": "Three laboratory markets in which nothing bought could be sold again",
+     "finding": "Bubbles came in all three, though everybody had to hold to the end.",
+     "where": "p. 841",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Holding to the end did not make the price right. But nobody could sell short, so no corrector was at work, and there was no market with resale of the same kind beside it.",
+     "known_before": "not known",
+     "open_address": "https://authors.library.caltech.edu/43956/1/non_speculative_bubbles_in_experimental.pdf",
+     "in_table": false
+    },
+    {
+     "key": "hirota2022",
+     "cite": "Hirota and others (2022)",
+     "sample": "48 laboratory markets for an asset that pays 50 at the end, known to all",
+     "finding": "While all traders had to sell again before the payment, the price was off by 102 per cent with much money about and by 50 with little. With traders present who would get the payment it was off by 40 and 14.",
+     "where": "discussion paper of 2020, Table 4, p. 45",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it: Dow and Gorton and others say the same. Nobody paid a standing bill, and slow and quick errors were not compared.",
+     "known_before": "not known",
+     "open_address": "https://cowles.yale.edu/sites/default/files/2022-08/d2134-r.pdf",
+     "in_table": false
+    },
+    {
+     "key": "giannetti2018",
+     "cite": "Giannetti and Kahraman (2018)",
+     "sample": "436 American funds whose clients cannot leave and 1,196 whose clients can, 2004-2014",
+     "finding": "Prices pushed down by forced sales took about 24 months to come back. Funds whose clients cannot leave bought more of these shares in the next quarter, at similar fees.",
+     "where": "accepted manuscript, p. 14, p. 27 and Table 4, p. 47",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it. That fees were alike points to the length of the stay as the cause, but the funds chose their form themselves.",
+     "known_before": "not known",
+     "open_address": "https://ora.ox.ac.uk/objects/uuid:5daaacd5-dd28-4a3a-b459-2218029af8b0/files/m450fc7556060f527774792bb7bc15bc5",
+     "in_table": true
+    },
+    {
+     "key": "bradley2010",
+     "cite": "Bradley and others (2010)",
+     "sample": "American closed-end funds, 1988-2003",
+     "finding": "A handful of specialists live from gaps between funds and their holdings. They did not wait: they pressed for the fund to be opened, and gaps fell to half.",
+     "where": "draft of 2008, abstract and p. 7",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Specialists who cannot live from waiting would do this, but the study does not measure their bill, and the speed is their own work.",
+     "known_before": "yes",
+     "open_address": "https://business.columbia.edu/sites/default/files-efs/pubfiles/4118/activist_arb.pdf",
+     "in_table": false
+    },
+    {
+     "key": "ht2014",
+     "cite": "Hombert and Thesmar (2014)",
+     "sample": "Hedge funds, 1994-2007",
+     "finding": "After a bad year, funds whose clients can leave quickly earned 3.9 points less in the next year, and funds with long notice 1.4 points more.",
+     "where": "p. 38",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it, and it is about the earnings of funds and not about a gap.",
+     "known_before": "not known",
+     "open_address": "https://johanhombert.github.io/Hombert_2014JFE_LimitsArbitrage.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Our own part, a highest bill set by the speed of the mistake, is untested. That those who can stay take the slow errors is found, but others expected it before us. Two studies of funds lean against us without testing it."
+  },
+  {
+   "id": "6.C",
+   "name": "An error that all prices share",
+   "place": "6.3.4",
+   "sentence": "Those who trade one thing against another hardly touch an error that all prices share, while the separate errors of single shares go if there are very many of them.",
+   "conditions": "Visible errors, correctors who must sell again after a period, many shares with separate mistakes and news of their own, no pay for the risk of the whole market.",
+   "predicts": "Single shares, taken against each other, foretell later payments better than the level of the market does; separate errors are smaller where there are thousands of shares than where there are few.",
+   "would_refute": "The level foretells payments as well as single shares do, or separate errors are as large in very large markets as in small ones.",
+   "rivals": [
+    {
+     "name": "Samuelson and Shiller",
+     "expects": "Single prices are better than the level: the same as here."
+    },
+    {
+     "name": "Garleanu and Pedersen",
+     "expects": "The same as here, from managers and funds."
+    },
+    {
+     "name": "Pay for risk that varies over time",
+     "expects": "The same on foretelling, without any error; nothing about the number of shares."
+    },
+    {
+     "name": "Fama with a constant required return",
+     "expects": "Neither of the two."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "Weakly against. The one test that comes near to our own sign, smaller separate errors where there are more shares, points the other way, but its authors left it out of their later draft. A new study also doubts that single shares foretell later earnings better than the whole market does. That a shared error is hardly touched by those who trade one share against another was not looked at in any study that we found.",
+   "studies": [
+    {
+     "key": "jacobsmuller2020",
+     "cite": "Jacobs and Müller (2020)",
+     "sample": "241 return patterns in 39 markets, 1980-2015",
+     "finding": "Betting on known patterns paid as much in markets with many firms as in those with few: 0.56 per cent a month in the United States with 20,026 firms, 0.41 in Austria with 166. By our sum the mean is 0.47 in the nine markets with over 2,000 firms and 0.44 in the 19 with under 500.",
+     "where": "Table 1, p. 217",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It leans against us. But a known pattern is a mistake that many shares have in common and not a separate one, its pay mixes size with speed, and the markets differ in costs and rules.",
+     "known_before": "not known",
+     "open_address": "https://www.unicreditgroup.eu/content/dam/unicreditgroup-eu/ucfoundation/WorkingPapers/2019/wp-135-Jacobs-e-Mueller.pdf",
+     "in_table": true
+    },
+    {
+     "key": "bartramgrinblatt2021",
+     "cite": "Bartram and Grinblatt (2021)",
+     "sample": "25,731 shares in 36 countries, 1993-2016",
+     "finding": "Buying shares that looked cheap against others of the same country paid more, and not less, where more firms are listed (0.30, about 2.6 standard errors from zero, and 0.35, 3.0 standard errors, with a second method).",
+     "where": "draft of 2017, Table 8B, p. 55; not in the draft of 2019",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "The sign is the opposite of ours. It is weak: the authors left this table out of the draft of 2019, where a test share by share gives a smaller figure that cannot be told from zero.",
+     "known_before": "no",
+     "open_address": "https://ivey.uwo.ca/cmsmedia/3778036/grinblatt_2017.pdf",
+     "in_table": true
+    },
+    {
+     "key": "delaohanmyers2025",
+     "cite": "De la O, Han and Myers (2025)",
+     "sample": "American shares, 1963-2020",
+     "finding": "Of the differences between shares in price for each dollar of earnings, faster growth of earnings over the next 15 years accounts for 20 per cent and lower returns for 52. The other 30 per cent or so are still there after 15 years. The authors say that this points against the view that single prices are good and the level is poor.",
+     "where": "Table 1, p. 4; pp. 5 and 7",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "By the authors' reading the first sign fails: for growth of earnings, single shares tell as little as the whole market does. For the level of earnings they tell much, and the low later returns may be pay for risk.",
+     "known_before": "no",
+     "open_address": "https://faculty.wharton.upenn.edu/wp-content/uploads/2025/07/dhm_2025.pdf",
+     "in_table": true
+    },
+    {
+     "key": "jungshiller2005",
+     "cite": "Jung and Shiller (2005)",
+     "sample": "49 American firms with prices for all of 1926-2001",
+     "finding": "For single firms a low dividend for the price was followed by faster growth of dividends, as it should be (-0.44 to -0.71, where -1 is ideal). For the 49 together it was not (+0.34 to +0.70).",
+     "where": "Table 1, p. 225; p. 226",
+     "read": "full",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it: this is the view of Samuelson that the authors set out to test. The level is that of 49 survivors and not of the market.",
+     "known_before": "yes",
+     "open_address": "https://cowles.yale.edu/sites/default/files/2022-08/d1386.pdf",
+     "in_table": true
+    },
+    {
+     "key": "cohenpolkvuolteenaho2003",
+     "cite": "Cohen, Polk and Vuolteenaho (2003)",
+     "sample": "American firms, 1938-1997",
+     "finding": "75 to 80 per cent of the differences between shares in price for each dollar of book value go with later profits and lasting differences, 20 to 25 with later returns.",
+     "where": "p. 610",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it. The study of 2025 above reads the same differences otherwise, and the figure for the whole market comes from another study.",
+     "known_before": "not known",
+     "open_address": "https://personal.lse.ac.uk/polk/research/jofi_5802005.pdf",
+     "in_table": false
+    },
+    {
+     "key": "hansonsunderam2014",
+     "cite": "Hanson and Sunderam (2014)",
+     "sample": "American shares sold short, about 1990-2008 and after",
+     "finding": "When more money followed the rule of buying cheap shares against dear ones, that rule earned less in the next year. For the rule of following past winners this was not so over the whole period.",
+     "where": "draft of 2011, Table 4, p. 47",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect gaps to shrink with pair money. The other half, that the level of the market is not brought nearer to value, is not looked at, here or in any study that we found.",
+     "known_before": "not known",
+     "open_address": "https://pages.stern.nyu.edu/jhasbrou/SternMicroMtg/Old/SternMicroMtg2011/Accepted/GrowthAndLimitsOfArbitrage.pdf",
+     "in_table": false
+    },
+    {
+     "key": "rangvidschmelingschrimpf2014",
+     "cite": "Rangvid, Schmeling and Schrimpf (2014)",
+     "sample": "50 share markets as wholes, 1973-2009",
+     "finding": "The level of the market foretells dividends where the market is small, and not where it is large.",
+     "where": "draft of 2011, p. 14 and Table 2, p. 42",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "In small markets the level is not mute, which leans against us. Single shares were not compared in the same markets.",
+     "known_before": "no",
+     "open_address": "https://repec.econ.au.dk/repec/creates/rp/10/rp10_03.pdf",
+     "in_table": false
+    },
+    {
+     "key": "jacobs2016",
+     "cite": "Jacobs (2016)",
+     "sample": "11 return patterns in 45 countries, 1994-2013",
+     "finding": "Mispricing appears at least as common in developed markets as in emerging ones.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It leans against us, but it compares how developed the markets are and not how many shares they have.",
+     "known_before": "no",
+     "open_address": "https://econpapers.repec.org/RePEc:eee:jfinec:v:122:y:2016:i:2:p:270-287",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Weakly. The one test near to our own sign points the other way, but its authors left it out of their later draft. A new study doubts that single shares foretell growth of earnings better than the whole market. The rest is untested."
+  },
+  {
+   "id": "6.D",
+   "name": "Knowledge in pieces",
+   "place": "6.4.1",
+   "sentence": "If each of many small traders knows one part of the value and pays for the capacity to trade, nobody is far ahead of the price, and yet the price is several times further from what they know together.",
+   "conditions": "Parts of equal size that add up to the value, news that never stops, no last day, capacity hired for good, traders who mind no risk.",
+   "predicts": "Single people beat the price by little, their knowledge put together by several times as much; the mean of their forecasts lies near the price, and going further in the same direction is better.",
+   "would_refute": "Knowledge put together, by people who know different things, foretells the value hardly better than the price does; or the mean of forecasts goes too far.",
+   "rivals": [
+    {
+     "name": "Hayek and the strong form of Fama",
+     "expects": "The price holds what all know together, so nothing is gained by pooling."
+    },
+    {
+     "name": "Grossman and Stiglitz",
+     "expects": "One who is informed knows all there is and is as far ahead as all."
+    },
+    {
+     "name": "Ostrovsky",
+     "expects": "With a known last day the price goes to what all know together."
+    },
+    {
+     "name": "Statistics of forecasts",
+     "expects": "A mean gives private knowledge too little weight, so going further than the mean helps: the same as here."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "No study meets the conditions. We found none in which knowledge put together beats a price several times over; outside the laboratory it was better by little or not at all, but there nobody showed that people knew different things. Laboratory markets with divided knowledge go both ways.",
+   "studies": [
+    {
+     "key": "brown2019",
+     "cite": "Brown and Reade (2019)",
+     "sample": "310,127 sports outcomes, 2012-2017",
+     "finding": "Adding the tips of a whole crowd to the odds of bookmakers made the forecast better by 0.03 per cent, by our sum.",
+     "where": "accepted manuscript, Table 2, p. 12",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It leans against us. But the tipsters saw the odds and public news, and were not shown to know different parts; each bet has a last day.",
+     "known_before": "no",
+     "open_address": "https://ueaeprints.uea.ac.uk/67529/4/Accepted_manuscript.pdf",
+     "in_table": false
+    },
+    {
+     "key": "dana2019",
+     "cite": "Dana and others (2019)",
+     "sample": "113 questions on world affairs, 535 people who bet play money and also said what they believed",
+     "finding": "The error score of the prices was 0.227 and that of the best pooled beliefs 0.210, a difference that may be chance. Prices and beliefs put together also had 0.210, better than prices alone and not by chance. The plain mean of beliefs was worse, 0.283.",
+     "where": "Table 1 and p. 138",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Pooling gained little, which leans against us. All saw the same public news, and each question had a last day.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1017/S1930297500003375",
+     "in_table": true
+    },
+    {
+     "key": "corgnet2020",
+     "cite": "Corgnet and others (2020)",
+     "sample": "144 people in repeated and new laboratory markets",
+     "finding": "In one design prices came nearer to what all knew together in all eight sessions. In the older design, which had been thought to work, they did not.",
+     "where": "working paper of 2020, p. 12, and Table 7 and p. 25",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The first half is unwelcome, the second welcome. But knowledge came once, there was a last moment and no capacity was paid for, and by our own rule such a market cannot tell.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.2139/ssrn.3398838",
+     "in_table": true
+    },
+    {
+     "key": "schnitzlein2024",
+     "cite": "Schnitzlein and others (2024)",
+     "sample": "19 laboratory markets where the value is the sum of three parts and two people know each",
+     "finding": "Where the parts pointed the same way, the last price held 24 per cent of what all knew, and 39 per cent among the experienced, a little nearer than one part alone, though not clearly. Over all periods it was about a third further off than the forecast from one part alone.",
+     "where": "Table 1 and p. 9",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "This is the nearest to our case, and it looks like ours: a price far from what all know together. But it had a last moment and no capacity cost, and by our own rule it cannot tell.",
+     "known_before": "no",
+     "open_address": "https://bura.brunel.ac.uk/bitstream/2438/29680/5/FullText.pdf",
+     "in_table": true
+    },
+    {
+     "key": "pagesiemroth2021",
+     "cite": "Page and Siemroth (2021)",
+     "sample": "Laboratory markets from five studies",
+     "finding": "In none did the price hold more than half of what people knew privately. In one study it held 29 per cent when each saw a signal alone and 100 when all saw them.",
+     "where": "advance article, p. 16 and Table 3, pp. 17-18",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Private knowledge does not fully reach the price, as here. But the signals were blurred looks at one thing and not parts, and a price that is slow for any reason would do the same.",
+     "known_before": "not known",
+     "open_address": "https://opus.lib.uts.edu.au/handle/10453/152410",
+     "in_table": false
+    },
+    {
+     "key": "wermers2012",
+     "cite": "Wermers, Yao and Zhao (2012)",
+     "sample": "Holdings of American share funds, 1980-2007",
+     "finding": "Shares favoured by the pooled holdings of all funds, weighted by past success, earned 1.53 per cent more in the next quarter than those least favoured.",
+     "where": "working paper of 2012, p. 2",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Pooled knowledge was ahead of the price in a market without a last day. That the funds knew different parts is not shown, and costs are not counted.",
+     "known_before": "no",
+     "open_address": "https://www.econstor.eu/bitstream/10419/70129/1/736379347.pdf",
+     "in_table": false
+    },
+    {
+     "key": "atanasov2025",
+     "cite": "Atanasov and others (2025)",
+     "sample": "136 questions on world affairs, one season",
+     "finding": "Markets and pooled forecasts did about equally well. The market price itself was better when pushed further towards yes or no (0.161 against 0.173).",
+     "where": "article in press, Tables 7 and 9, pp. 9-10",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The first half leans against us, the second is as we and the statistics of forecasts expect.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1016/j.ijforecast.2023.12.009",
+     "in_table": false
+    },
+    {
+     "key": "goel2010",
+     "cite": "Goel and others (2010)",
+     "sample": "Over 7,000 American football games and others",
+     "finding": "The betting market was only 1 per cent better than a poll of enthusiasts.",
+     "where": "p. 2 of the file",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Price and pooled opinion hardly differ, which leans against us. Different knowledge was not shown.",
+     "known_before": "no",
+     "open_address": "https://5harad.com/papers/pred-wo-markets.pdf",
+     "in_table": false
+    },
+    {
+     "key": "choo2019",
+     "cite": "Choo, Kaplan and Zultan (2019)",
+     "sample": "Laboratory markets with divided knowledge",
+     "finding": "Among experienced people prices came nearer to what all knew together than to what each knew. Among the inexperienced they did not.",
+     "where": "authors copy, pp. 27-28",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "As in the other laboratory markets, there was a last moment and no capacity cost.",
+     "known_before": "no",
+     "open_address": "https://tzin.bgu.ac.il/~zultan/assets/papers/infoagg.pdf",
+     "in_table": false
+    },
+    {
+     "key": "palan2020",
+     "cite": "Palan, Huber and Senninger (2020)",
+     "sample": "144 students and jars of coins",
+     "finding": "The market price was 4 per cent off and the median of what people guessed alone 16 per cent.",
+     "where": "working paper of 2019, Table 6, p. 23",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The price did better than the pool, which leans against us. All looked at one jar, each with errors of their own.",
+     "known_before": "no",
+     "open_address": "https://static.uni-graz.at/fileadmin/sowi/Working_Paper/2019-01_Palan_Huber_Senninger.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "No study meets the conditions. We found none in which knowledge put together beats a price several times over. Laboratory markets with divided knowledge go both ways."
+  },
+  {
+   "id": "6.E",
+   "name": "Better correction can end in none",
+   "place": "6.4.2",
+   "sentence": "More or cheaper informed trading can drive away those whose losses pay for it, or the last corrector, and the error then jumps; and where the value is never shown, a market can be without correctors for good.",
+   "conditions": "Hidden errors; payers who choose once by the loss that they foresee; for the second part (Section 6.4.3) one corrector with a bill of fixed money; for the third (Section 6.4.4) correctors who fear risk and live on the price coming round.",
+   "predicts": "Where informed trading grows, the uninformed lose more on each trade and trade less, while prices get better until the market is empty; cheaper informed trading can be followed by worse prices.",
+   "would_refute": "Uninformed people who do not leave when they lose, markets that empty although losses to the informed had not risen, or prices that get better all the way.",
+   "rivals": [
+    {
+     "name": "Adverse selection since Akerlof",
+     "expects": "The uninformed leave and the market can close: the same as here."
+    },
+    {
+     "name": "The usual view of market quality",
+     "expects": "Cheaper information gives better prices, without a border."
+    },
+    {
+     "name": "Trade that brings trade",
+     "expects": "A market dies because others have gone elsewhere, without informed traders."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "Against the use of the first two parts, and not a refutation, since they say what can happen. They need payers who leave when they lose. Practised day traders in Taiwan hardly did, and day traders as a group kept their share of all trading although they lost every year. This rests on one study, of a kind that we knew beforehand, and less than a third of what they lost arose before costs. Nor is it shown that these losses rose. We found no market shown to have closed because informed trading grew. The third part, on markets where the value is never shown, is untested.",
+   "studies": [
+    {
+     "key": "barber2020",
+     "cite": "Barber and others (2020)",
+     "sample": "All day traders in Taiwan, 1992-2006",
+     "finding": "Of day traders with 50 days of it or more who had lost so far, 95.3 per cent day traded again within twelve months, and of those who had won 96.4. As a group day traders lost after costs in each of the 15 years, and yet they stayed at about 20 per cent of all trading from 1995 to 2006. They lost 0.07 per cent a day before costs and 0.24 after. More than three quarters gave up within two years, but others came.",
+     "where": "draft of 2017, pp. 1-2, 8 and 13",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "We said beforehand that people who go on when they lose count against the use of this result. But most of what they lost was fees and tax, and that losses to others rose is not shown.",
+     "known_before": "yes",
+     "open_address": "https://faculty.haas.berkeley.edu/odean/papers/day%20traders/day%20trading%20and%20learning%20110217.pdf",
+     "in_table": true
+    },
+    {
+     "key": "hollandvila1997",
+     "cite": "Holland and Fremault Vila (1997)",
+     "sample": "Financial futures in London, 1982-1994",
+     "finding": "The contracts that failed were not clearly dearer to trade than those that lived. In failing ones, such as one on German bonds, trading grew dearer only after most trade had gone.",
+     "where": "pp. 184-185",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "This is how a market dies because trade goes elsewhere, and not how ours dies. But the measure used leaves out what is lost to the better informed, and the authors think that this was small here.",
+     "known_before": "no",
+     "open_address": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1997/features-of-a-successful-contract-financial-futures-on-liffe.pdf",
+     "in_table": true
+    },
+    {
+     "key": "brown2016",
+     "cite": "Brown (2016)",
+     "sample": "11,307 British and Irish horse races in 2011",
+     "finding": "A betting exchange taxed its most successful 0.1 per cent heavily. Its prices foretold the races 0.7 per cent worse than before, and those of bookmakers, who had no such tax, 0.5 per cent worse. The difference may be chance.",
+     "where": "accepted version, pp. 3 and 8",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Losing some of the best informed hardly mattered, which leans against us. But many others stayed, so it is not a last corrector, and the cost rose where in our case it falls.",
+     "known_before": "no",
+     "open_address": "https://ueaeprints.uea.ac.uk/55209/1/Information_in_Speculative_Markets_Revised.pdf",
+     "in_table": false
+    },
+    {
+     "key": "chordia2011",
+     "cite": "Chordia, Roll and Subrahmanyam (2011)",
+     "sample": "Shares in New York, 1993-2008",
+     "finding": "Trading became much cheaper and grew, and prices came nearer to a random walk.",
+     "where": "working paper of 2010, abstract and p. 20",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It fits the usual view, that cheap trading and good prices go together, and no border was met. But nobody showed that the uninformed leave there when they lose, which our result needs.",
+     "known_before": "not known",
+     "open_address": "https://authors.library.caltech.edu/95155/2/SSRN-id1700191.pdf",
+     "in_table": false
+    },
+    {
+     "key": "katona2025",
+     "cite": "Katona and others (2025)",
+     "sample": "44 American retail firms whose car parks were counted from space, 2011-2017",
+     "finding": "When some investors could buy these counts, trading around earnings news became dearer by about a fifth. Prices did not take in news faster at first, and did after about three years.",
+     "where": "pp. 574, 576-577",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect dearer trading when some know more. No market emptied, and how much the others traded is not told.",
+     "known_before": "no",
+     "open_address": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2F5F99D68D1F8940F61578F198D6C005/S0022109023001448a.pdf",
+     "in_table": false
+    },
+    {
+     "key": "weller2018",
+     "cite": "Weller (2018)",
+     "sample": "American shares, 54,879 share-quarters",
+     "finding": "Prices held 9 to 13 per cent less of the coming news where computers traded more, by one typical step.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Better technique and worse prices, which the usual view does not expect. But the reason given is that fast traders discourage research, and not that payers or a last corrector leave.",
+     "known_before": "not known",
+     "open_address": "https://ideas.repec.org/a/oup/rfinst/v31y2018i6p2184-2226..html",
+     "in_table": false
+    },
+    {
+     "key": "kellyljungqvist2012",
+     "cite": "Kelly and Ljungqvist (2012)",
+     "sample": "Three events that took analysts away from American shares",
+     "finding": "When some came to know more than others, prices fell and the uninformed held less.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it: uninformed people do draw back. Here a public source was lost, and no corrector was added.",
+     "known_before": "no",
+     "open_address": "https://ideas.repec.org/a/oup/rfinst/v25y2012i5p1366-1413.html",
+     "in_table": false
+    },
+    {
+     "key": "barth2001",
+     "cite": "Barth, Kasznik and McNichols (2001)",
+     "sample": "American firms",
+     "finding": "More analysts followed firms that spend more on research and advertising, whose value is harder to see.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It leans against our third part. But these firms report results every year, so their value is shown in the end, and analysts are paid by clients.",
+     "known_before": "no",
+     "open_address": "https://ideas.repec.org/a/bla/joares/v39y2001i1p1-34.html",
+     "in_table": false
+    },
+    {
+     "key": "mola2013",
+     "cite": "Mola, Rau and Khorana (2013)",
+     "sample": "2,753 American firms that lost all their analysts, 1983-2004",
+     "finding": "Afterwards trading fell and became dearer.",
+     "where": "draft of 2009, p. 18",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "After a last corrector has gone we expect the payers to come back, and trading fell. But analysts do not trade, and the firms were already doing badly.",
+     "known_before": "no",
+     "open_address": "https://www.efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2009-Milan/papers/EFMA2009_0550_fullpaper.pdf",
+     "in_table": false
+    },
+    {
+     "key": "seru2010",
+     "cite": "Seru, Shumway and Stoffman (2010)",
+     "sample": "Private investors over nine years",
+     "finding": "Some stopped trading after they saw that they were poor at it.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "For the condition that payers may leave, and not for the border.",
+     "known_before": "not known",
+     "open_address": "https://ideas.repec.org/a/oup/rfinst/v23y2010i2p705-739.html",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Against the use of the first two parts, by one study: day traders in Taiwan lost every year and yet kept their share of all trading. No refutation: the results say what can happen. The third part, on values that are never shown, is untested."
+  },
+  {
+   "id": "6.F",
+   "name": "A few rivals who hold back",
+   "place": "6.4.6",
+   "sentence": "At least three rivals who know the same and see only the noisy total of all orders can keep almost any error open while they are few against the square root of the number of rounds; many more than that cannot.",
+   "conditions": "News that is new in each round and told to all at its end, hired capacity, orders that rivals do not see, no agreement.",
+   "predicts": "Cases of holding back show few rivals who meet again and again for long, and holding back ends when they become many against the root of the number of rounds.",
+   "would_refute": "Lasting joint holding back, without agreement or orders that are seen, among rivals many more than the root of the number of rounds.",
+   "rivals": [
+    {
+     "name": "Holden and Subrahmanyam",
+     "expects": "Already two who know the same compete the gain away at once."
+    },
+    {
+     "name": "Agreements in ordinary markets",
+     "expects": "Few rivals and a long time together make holding back easier: the same as here."
+    },
+    {
+     "name": "Programs that learn alone",
+     "expects": "Holding back without any threat, possibly also with many."
+    },
+    {
+     "name": "Different knowledge",
+     "expects": "Each holds back alone, without any understanding with others."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "No study that we found meets the conditions or changes both the number of rivals and the number of rounds. In laboratory markets for goods holding back is rare with more than two rivals. Others expect that. Our result says only that three could, and they did not. With two rivals who see only a noisy result it is rare too, which counts a little against the use of our result.",
+   "studies": [
+    {
+     "key": "feinbergsnyder2002",
+     "cite": "Feinberg and Snyder (2002)",
+     "sample": "Laboratory, four pairs of rivals, at least 18 rounds",
+     "finding": "Pairs who saw neither the other price nor the chance in demand chose to hold back in 21 per cent of cases. When the chance was told afterwards it was 68 per cent.",
+     "where": "p. 4",
+     "read": "full",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Few rivals who mostly fail to hold back is against the use of the first half, as we wrote. But our result is for three or more, the time was short, and there was nothing secret to trade on.",
+     "known_before": "no",
+     "open_address": "https://sites.dartmouth.edu/csnyder/files/2021/02/EB-02C90001A.pdf",
+     "in_table": false
+    },
+    {
+     "key": "bigoni2019",
+     "cite": "Bigoni, Potters and Spagnolo (2019)",
+     "sample": "Laboratory, pairs who see a noisy price",
+     "finding": "Without talk, holding back was rare throughout. With talk it was more common.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It leans the same way. The abstract prints no figure, and there are only two rivals.",
+     "known_before": "no",
+     "open_address": "https://ideas.repec.org/a/spr/joecth/v68y2019i4d10.1007_s00199-018-1146-4.html",
+     "in_table": false
+    },
+    {
+     "key": "sade2006",
+     "cite": "Sade, Schnitzlein and Zender (2006)",
+     "sample": "Laboratory, 20 groups of five bidders, 14 auctions or more",
+     "finding": "Bids were hidden and talk was free. In 7 of 20 groups all five held back fully in all 14 auctions.",
+     "where": "draft of 2004, p. 18",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Five is more than the root of 14, which is 3.7. But they could agree openly, which our result excludes.",
+     "known_before": "no",
+     "open_address": "https://fieldexperiments-papers2.s3.amazonaws.com/papers/00105.pdf",
+     "in_table": false
+    },
+    {
+     "key": "stoeckl2014",
+     "cite": "Stöckl (2014)",
+     "sample": "192 laboratory markets in which none, one, two or four people know the value",
+     "finding": "At the end the price was off by 11.9 with one who knew, 6.4 with two and 1.9 with four. It came nearer slowly, however many knew.",
+     "where": "working paper of 2013, note 21, p. 12, and p. 13",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Two or four who know the same did not compete the gain away at once, against Holden and Subrahmanyam. But they saw each other through the open list of orders, which our result excludes.",
+     "known_before": "no",
+     "open_address": "https://www2.uibk.ac.at/downloads/c4041030/wpaper/2013-11.pdf",
+     "in_table": false
+    },
+    {
+     "key": "huck2004",
+     "cite": "Huck, Normann and Oechssler (2004)",
+     "sample": "Laboratory markets for a good, 2 to 5 firms, 25 rounds",
+     "finding": "Two of six markets with two firms held back, and none of the 18 with three, four or five.",
+     "where": "discussion paper of 2001, Table 3, p. 9",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect that numbers end it. That three did not hold back leans against the use of the first half.",
+     "known_before": "no",
+     "open_address": "https://www.econstor.eu/bitstream/10419/78422/1/bgse12_2001.pdf",
+     "in_table": true
+    },
+    {
+     "key": "kacperczykpagnotta2024",
+     "cite": "Kacperczyk and Pagnotta (2024)",
+     "sample": "American cases of unlawful trading on secrets",
+     "finding": "People with a tip did not clearly trade sooner when more had it.",
+     "where": "draft of 2019, pp. 29-30 and Table 7, p. 62",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "We expect many rivals to hurry. But they may not have known of each other, or could talk, and only cases that were caught are seen.",
+     "known_before": "not known",
+     "open_address": "https://fnce.wharton.upenn.edu/wp-content/uploads/2019/03/Kacperczykpaper.pdf",
+     "in_table": false
+    },
+    {
+     "key": "horstmann2018",
+     "cite": "Horstmann, Krämer and Schnurr (2018)",
+     "sample": "Laboratory markets for goods, many studies together",
+     "finding": "In one of them, on a scale from 0 for full competition to 1 for full agreement, two firms reached 0.50, four 0.06, six 0.03 and eight 0.01.",
+     "where": "thesis of 2016, Table 4.2, p. 106",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it, and mostly the prices of rivals were seen.",
+     "known_before": "no",
+     "open_address": "https://publikationen.bibliothek.kit.edu/1000059587/3898250",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "No study meets the conditions. In laboratory markets for goods holding back is rare with more than two rivals. Others expect that. Our result says only that three could, and they did not. With two who see only a noisy result it is rare too."
+  },
+  {
+   "id": "6.G",
+   "name": "Shares of an error",
+   "place": "6.5",
+   "sentence": "An error can be split into five shares that add up to the whole.",
+   "conditions": "As in that section.",
+   "predicts": "Nothing that could be observed.",
+   "would_refute": "Nothing.",
+   "rivals": [],
+   "verdict": "nothing to see",
+   "verdict_text": "This is bookkeeping and true by definition. It cannot fail.",
+   "studies": [],
+   "verdict_short": "This is bookkeeping and true by definition. It cannot fail."
+  }
+ ]
+}

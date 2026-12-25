@@ -362,7 +362,7 @@ permanent access at every date and for every schedule.
 \end{theorem}
 
 \paragraph{Remark (in words).}
-For power utility and a forecast that follows an Ornstein-Uhlenbeck process, the value of any schedule of access is that of permanent access less the sum, over the dates without access, of a deterministic flow that depends only on the buyer's own uncertainty. The reason is that averaging the informed value over that uncertainty solves the uninformed equation up to exactly this term. It covers one asset, consumption at the end and schedules fixed in advance, not access chosen as events unfold.
+For power utility and a forecast that follows an Ornstein-Uhlenbeck process, the logarithm of the certainty-equivalent wealth of any schedule of access is that of permanent access less the integral, over the dates without access, of a deterministic flow that depends on the date and on the buyer's own uncertainty, but not on the forecast or on wealth. The reason is that averaging the informed value over that uncertainty solves the uninformed equation up to exactly this term. It covers one asset, consumption at the end and schedules fixed in advance, not access chosen as events unfold.
 
 \begin{proof}
 Backward induction over the finitely many segments. At \(T\) both
@@ -437,7 +437,7 @@ upper bound is attained.
 \end{proposition}
 
 \paragraph{Remark (in words).}
-The flow equals half the risk aversion times the variance of the informed portfolio weight, taken under the buyer's beliefs tilted by the informed value. The excess over the quadratic benchmark splits into a term from that tilt and a term from intertemporal hedging. The first is present even when the forecast is unrelated to returns. The statement is for the quadratic solution of this model and does not extend the law to other dynamics.
+The flow equals half the risk aversion times the variance of the informed portfolio weight, taken under the buyer's beliefs tilted by the informed value. The excess over the quadratic benchmark splits into a term from that tilt and a term from intertemporal hedging. The first is present even when changes in the forecast are uncorrelated with the shocks to returns, so that there is no hedging demand. The statement is for the quadratic solution of this model and does not extend the law to other dynamics.
 
 \begin{proof}
 Proposition~\ref{ld:prop:gen} and Lemma~\ref{ld:lem:link}.

@@ -1,0 +1,579 @@
+{
+ "chapter": 12,
+ "title": "What helps",
+ "searched_until": "2026-12-25",
+ "lead": "No study that we found tests one of our remedies as we state it. Where a study comes near, it more often leans against us than for us, but in most cases our conditions were not met. Two studies speak against us on public reports: in one laboratory two equally exact reports brought more private search and not less, and when the reports of American firms were put on the internet more analysts followed the firms. In another laboratory, prices came nearer to value when gains from selling on were taxed away, but that tax spared those who correct.",
+ "results": [
+  {
+   "id": "12.A",
+   "name": "Competition buys accuracy cheaply, but not the right amount",
+   "place": "12.10",
+   "sentence": "With many small correctors and an open market, accuracy is bought at the least cost, and the error ends at twice the capacity cost, whatever accuracy is worth to those who use the price.",
+   "conditions": "All correctors know the whole value, may hire capacity at one cost and do not mind risk; users of the price neither trade nor pay the correctors.",
+   "predicts": "Where correcting costs the same, prices are not more accurate because more hangs on them for firms, lenders or planners. (What cheaper correction does is held against studies in Chapter 4.)",
+   "would_refute": "Prices clearly more accurate because others use them, with the cost of correcting unchanged and nobody paying for it.",
+   "rivals": [
+    {
+     "name": "Firms that learn from prices",
+     "expects": "Where a firm will act on the price there is more to gain from finding out, so the price tells more."
+    },
+    {
+     "name": "Paid information",
+     "expects": "Owners who want a telling price see to it that there is one."
+    },
+    {
+     "name": "Grossman and Stiglitz",
+     "expects": "No effect of the use, the same as here."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "We did not find a study that changes the use of a price and leaves the cost of correcting as it was. Where firms paid for a better market, that cost fell too.",
+   "studies": [
+    {
+     "key": "anandtanggaardweaver2009",
+     "cite": "Anand, Tanggaard and Weaver (2009)",
+     "sample": "50 firms in Stockholm that began to pay a dealer, and firms like them, 2002-2004",
+     "finding": "The part of the price change that comes while the market is open rose from 64 to 73 per cent; against like firms the rise was 13 points. The gap between buying and selling prices fell from 4.5 to 2.1 per cent.",
+     "where": "working paper of 2007, Tables 2 and 5, pp. 35, 38",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It leans towards paid information. But the firms paid for cheaper trading and got it, so the cost of correcting did not stay the same, trading more than doubled, and when a price moves does not say how right it is.",
+     "known_before": "no",
+     "open_address": "https://repec.econ.au.dk/repec/creates/rp/07/rp07_04.pdf",
+     "in_table": true
+    },
+    {
+     "key": "daviskorenokprescott2014",
+     "cite": "Davis, Korenok and Prescott (2014)",
+     "sample": "Laboratory, 424 students, 2010-2011",
+     "finding": "The price was off by 21 cents when nobody used it. When a regulator acted on it, it was off by 29 cents more where the action raised the value and by 42 more where it lowered it.",
+     "where": "working paper of 2011, Table 1, p. 37",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Use made the price worse, not better. But acting on the price changed the value itself, and nobody had to pay to find anything out.",
+     "known_before": "no",
+     "open_address": "https://www.richmondfed.org/-/media/RichmondFedOrg/publications/research/working_papers/2011/pdf/wp11-01R.pdf",
+     "in_table": true
+    },
+    {
+     "key": "kirk2011",
+     "cite": "Kirk (2011)",
+     "sample": "Over 500 American firms that paid for reports about themselves, 1999-2006",
+     "finding": "Afterwards more analysts followed them and their shares were easier to trade; no figure in the abstract.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "How right the price is was not measured, and the payment lowers the cost of finding out.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.2139/ssrn.1265709",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "No study changes the use of a price and leaves the cost of correcting as it was. Where firms paid for a better market, that cost fell too."
+  },
+  {
+   "id": "12.B",
+   "name": "A share of all gains makes prices less right",
+   "place": "12.11",
+   "sentence": "If every trader pays a share of trading gains and is credited the same share of losses, less is corrected, and the average squared error grows by one over the square of what is kept.",
+   "conditions": "As in 12.A; the share is taken from gross gains, losses are credited in full, everybody pays, and the value comes out in the end.",
+   "predicts": "Where such a share is raised for all, less is done to find out, prices tell less about what is to come, and those who trade without knowledge lose less.",
+   "would_refute": "A higher share on these terms, and prices as accurate as before or more so, although the correctors bear their own costs.",
+   "rivals": [
+    {
+     "name": "Domar and Musgrave",
+     "expects": "Who dislikes risk and gets losses credited takes a larger position, so correction need not fall."
+    },
+    {
+     "name": "Taxes against short-term guessing",
+     "expects": "Such taxes drive out mistaken trading, and prices become more right."
+    },
+    {
+     "name": "Pay for correctors",
+     "expects": "Any account in which correctors need pay: the same sign as here."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "A first reading came out as *speaks against*; a second found that the tax in the one laboratory study that compares spared the sellers who correct, credited no losses and left nothing to find out. What there is leans against the plain reading that any tax on gains makes prices less right: with that tax prices came nearer to value. In a second laboratory a tax of half of all gains, which sellers paid too, did not keep prices near value, but there was no market without the tax beside it. We found no study that meets our terms, and nobody who pays for accuracy or hands takings back.",
+   "studies": [
+    {
+     "key": "tuckerxu2024",
+     "cite": "Tucker and Xu (2024)",
+     "sample": "Laboratory, 9 markets with the tax and 5 without",
+     "finding": "With a tax that took all of the gain on every unit sold on, the typical distance of the price from the value was 24 per cent of the value and not 80.",
+     "where": "working paper, pp. 7-8 and Table 2, p. 13",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The sign is the opposite of ours. But the tax spared those who sold what they had been given, and they are the ones who correct a price that is too high. Losses were not credited, and all could work out the value.",
+     "known_before": "no",
+     "open_address": "https://web.archive.org/web/2025id_/https://repec.its.waikato.ac.nz/wai/econwp/2402.pdf",
+     "in_table": true
+    },
+    {
+     "key": "lei2002",
+     "cite": "Lei, Noussair and Plott (2002)",
+     "sample": "Laboratory, 3 markets",
+     "finding": "With a tax of half of all gains prices still rose far above the value in two of three markets (in the third it was too high as well, but less), as in earlier studies without the tax.",
+     "where": "working paper, pp. 4-5 and Table 1, p. 8",
+     "read": "full",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The study has no market without the tax of its own, losses were not credited, and all could work out the value. The tax fell on sellers too, which is nearer to our terms.",
+     "known_before": "no",
+     "open_address": "https://authors.library.caltech.edu/records/661k1-aq830/files/wp1137.pdf",
+     "in_table": true
+    },
+    {
+     "key": "agarwal2019",
+     "cite": "Agarwal, Chen, Shi and Wang (2019)",
+     "sample": "American hedge funds, 1994-2017",
+     "finding": "Where the managers paid a higher tax on income, their funds earned less after allowance for risk (t = -2.70), held less in small firms and firms that few analysts follow, and traded less. After the American tax rise of 2013 two of three measures of return did not move.",
+     "where": "working paper, Tables II, IV B, V and VI, pp. 35, 38, 39, 41",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Less finding out is what we expect, and so does every account in which correctors need pay: both expect it; and the tax is on the pay of the managers and not on trading gains, and no price was measured.",
+     "known_before": "no",
+     "open_address": "https://www.stern.nyu.edu/sites/default/files/assets/documents/Agarwal%20Chen%20Shi%20Wang-The%20Externality%20of%20Taxing%20the%20%27Rich%27_0.pdf",
+     "in_table": false
+    },
+    {
+     "key": "langenmayr2018",
+     "cite": "Langenmayr and Lester (2018)",
+     "sample": "Listed firms in many countries",
+     "finding": "A tax on profits higher by 3 points went with 18.2 per cent more risk taken by firms that could set losses off, and 2.6 per cent less by firms that could not.",
+     "where": "discussion paper of 2014, p. 3",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It is what Domar and Musgrave expect and a warning to us, since our rule credits losses in full. But these are firms and not traders, and nothing is said on prices.",
+     "known_before": "no",
+     "open_address": "https://epub.ub.uni-muenchen.de/20977/1/munich_dp_2014_28.pdf",
+     "in_table": false
+    },
+    {
+     "key": "dai2013",
+     "cite": "Dai, Shackelford and Zhang (2013)",
+     "sample": "American shares around the tax cuts of 1978 and 1997",
+     "finding": "When the tax on gains was cut, the swings of shares that had risen much grew more than those of others; no figure in the abstract.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Swings are no distance from a value.",
+     "known_before": "no",
+     "open_address": "https://kenaninstitute.unc.edu/?p=3195",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "No study meets our terms. In one laboratory prices came nearer to value when gains from selling on were taxed away, which is not our sign, but that tax spared those who correct. A tax of half of all gains left prices far off."
+  },
+  {
+   "id": "12.C",
+   "name": "A report that tells a little more can leave the price far worse",
+   "place": "12.12",
+   "sentence": "Where finding out was only just worth while, a public report that leaves less to be found keeps away the one who would have found out the rest, and the average error jumps up.",
+   "conditions": "A hidden error; one price for the whole truth; others see who has bought it; the value is announced at a time nobody knows; trading costs nothing.",
+   "predicts": "After a report that leaves part of the matter open no more people pay to find out the rest. Where one or few did so and more than a third of the uncertainty is left, the price is further from the outcome than before.",
+   "would_refute": "Partial reports that bring more private search; or search that stops, more than a third left open, and a price nearer to the outcome.",
+   "rivals": [
+    {
+     "name": "The usual view of disclosure",
+     "expects": "Every report brings the price nearer to the outcome."
+    },
+    {
+     "name": "Public and private news as complements",
+     "expects": "A report gives people something to work on, so there is more search."
+    },
+    {
+     "name": "Crowding out",
+     "expects": "Less search, and in some models a worse price: the same as here, but without a jump."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "A single report cut private search in the laboratory, and the price then mostly did worse or no better. But two equally exact reports at once brought more search than none; two unequal ones did not, and there too prices were nearer to the outcome at the end of trading than without a report. When the reports of American firms were put on the internet, more analysts followed the firms, which also speaks against us, while another study finds signs of less finding out by outsiders. A second reading had changed the verdict on the first of these to *cannot tell*; a third went back to the pages and found that too kind to us. Nobody has tested the jump or the limit of a third.",
+   "studies": [
+    {
+     "key": "ruizbuforn2022",
+     "cite": "Ruiz-Buforn and others (2022)",
+     "sample": "Laboratory, 159 students, 110 markets",
+     "finding": "With two equally exact public reports at once traders bought 2.26 private signals each, against 1.32 with none. With two unequal reports they bought 1.44, within chance, or 0.84, and with one report 0.83. At the end of trading the price was nearer to the outcome with any two reports than with none, and furthest with one. The extra search did not make it better than in the other designs with two.",
+     "where": "working paper of 2020, Table 3, p. 8, note 11, p. 9, and p. 14",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "More search after partial reports is what we wrote down as speaking against us, and news as complements expects it. One report alone goes our way, but there were 15 possible buyers of rough signals, and not one buyer of the whole truth.",
+     "known_before": "no",
+     "open_address": "https://mpra.ub.uni-muenchen.de/101035/1/MPRA_paper_101035.pdf",
+     "in_table": true
+    },
+    {
+     "key": "gaohuang2020",
+     "cite": "Gao and Huang (2020)",
+     "sample": "American firms whose reports were put on the internet group by group, 1993-1996",
+     "finding": "Afterwards 0.23 more analysts followed a firm (t = 3.48), on a mean of 2.5, and their forecasts were more exact. What private investors bought foretold returns better (t = 2.56), mostly among those with the internet.",
+     "where": "draft of 2018, Tables 2 and 3, pp. 43, 45 of the file",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "More people finding out after a public report is what we wrote down as speaking against us, and news as complements expects it. But finding out may itself have become cheaper, since analysts use the same reports, and what is counted is analysts and not search.",
+     "known_before": "no",
+     "open_address": "https://www.lehigh.edu/~jms408/Huang_2018.pdf",
+     "in_table": true
+    },
+    {
+     "key": "birdetal2021",
+     "cite": "Bird and others (2021)",
+     "sample": "American firms whose reports were put on the internet group by group",
+     "finding": "Afterwards what firms invested followed the prices of their shares less. The authors read this as prices that tell managers less, because outsiders find out less; no figure in the abstract.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It leans our way and against Gao and Huang on the same event. But crowding out expects it too, and neither search nor the distance from a later value was measured.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/rof/rfaa028",
+     "in_table": true
+    },
+    {
+     "key": "middeldorp2011",
+     "cite": "Middeldorp and Rosenkranz (2011)",
+     "sample": "Laboratory, 6 markets with 16 to 20 traders, 20 periods each",
+     "finding": "When the typical miss of the public report fell from 30 to 10, those who bought private news fell from 52 to 19 per cent, and the price was off by 19.1 and not 15.7. The rise is beyond chance only if the first market is left out.",
+     "where": "Tables 3 and 4, pp. 25, 33",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Fewer buyers and a worse price are the direction of our result and not that of the usual view. But the better report left only 2 per cent of the uncertainty (our sum), where our rule says that it can do no harm, and against the vaguest report the price was nearer, off by 19.1 and not 35.0.",
+     "known_before": "no",
+     "open_address": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr487.pdf",
+     "in_table": true,
+     "separates_from": [
+      "The usual view of disclosure",
+      "Public and private news as complements"
+     ]
+    },
+    {
+     "key": "ruizbuforn2021",
+     "cite": "Ruiz-Buforn and others (2021)",
+     "sample": "Laboratory, 20 markets in each of four designs",
+     "finding": "With a free public signal traders bought fewer signals, though no fewer traders bought. Prices came within 70 to 80 per cent of the outcome and not almost 90. When the same signal was not known to be common, search fell most and prices did about as well as without it.",
+     "where": "working paper of 2020, pp. 22, 26-27",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Less search and a worse price are as we expect. But the last design shows that less search was not what made the price worse; the authors blame too much weight on the public signal.",
+     "known_before": "no",
+     "open_address": "https://mpra.ub.uni-muenchen.de/98472/1/MPRA_paper_98472.pdf",
+     "in_table": true,
+     "separates_from": [
+      "The usual view of disclosure",
+      "Public and private news as complements"
+     ]
+    }
+   ],
+   "verdict_short": "One report cut private search in the laboratory, and prices did worse or no better. Against us, two equally exact reports brought more search, reports on the internet brought more analysts, and two reports brought prices nearer to the outcome. Nobody has tested the jump."
+  },
+  {
+   "id": "12.D",
+   "name": "Checks on a secret date",
+   "place": "12.11",
+   "sentence": "Whoever knows the day of the check behaves well shortly before it. A check on a day that nobody knows cannot be prepared for, and with a large deposit a deviation can then bring almost nothing.",
+   "conditions": "One trader, a rule given by somebody else, a trace that fades with time, a value that can be looked up on the day, a deposit that can be lost.",
+   "predicts": "Around known days behaviour is better than at other times. With as many checks and the same penalty, unknown days give less deviation over the whole time.",
+   "would_refute": "No more breaches under known days than under secret ones, at the same number of checks and the same penalty.",
+   "rivals": [
+    {
+     "name": "Crime and punishment",
+     "expects": "What pays less is done less: in many cases the same as here, though some of its models find that checks announced to a part of the people can deter more."
+    },
+    {
+     "name": "Duty and habit",
+     "expects": "People keep rules anyway, or a known day helps them to do right: no difference, or the opposite."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "A first reading came out as *mixed*; a second found that neither trial tests a secret day: in the hospitals the result was not made public and touched nobody's standing, and on the roads it was mainly the place that was unknown. Hospitals did no worse when they were surprised, which leans against us; restaurants that can lose points did. One report from India holds that telling officials whether they will be checked would deter more. We found nothing in finance that compares known with secret days. That banks prepare for reporting days is well shown, but that was known.",
+   "studies": [
+    {
+     "key": "ehlers2017",
+     "cite": "Ehlers and others (2017)",
+     "sample": "23 Danish hospitals, drawn by lot, 2014-2015",
+     "finding": "Rules were kept in 96.0 per cent of the points looked at when the visit came without warning, and in 96.5 when it was announced; the difference is within chance (p = 0.54).",
+     "where": "pp. 408-409 and Table 3, p. 410",
+     "read": "full",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The authors expected more breaches without warning, and so would we just before a known day: this leans against us. But the results were kept from the public and did not touch the standing of the hospital, and all hospitals had been given a date, so none lived under secret days.",
+     "known_before": "no",
+     "open_address": "https://vbn.aau.dk/ws/files/282859566/mzx039.pdf",
+     "in_table": true
+    },
+    {
+     "key": "banerjee2019",
+     "cite": "Banerjee and others (2019)",
+     "sample": "Police stations in Rajasthan, drawn by lot, 2010-2012",
+     "finding": "Checks of drivers that moved about brought night accidents down by 35 per cent; as many checks at one known place did not bring them down beyond chance. The two differ for accidents (p = 0.010) and not for deaths (p = 0.46).",
+     "where": "later manuscript, p. 11 and Table IV, p. 38",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Where drivers could not know the place, accidents fell more, which duty and habit would not give. But it was mainly the place that was kept open, deaths did not differ, and crime and punishment expects the same.",
+     "known_before": "no",
+     "open_address": "https://economics.mit.edu/research/publications/efficient-deployment-police-resources-theory-and-new-evidence-randomized-1",
+     "in_table": true
+    },
+    {
+     "key": "makofske2021",
+     "cite": "Makofske (2021)",
+     "sample": "1,312 restaurants in Las Vegas, 2014-2020",
+     "finding": "Restaurants got 1.19 to 1.26 more points of fault when they were the first to be visited in a building, against a mean of 5.73 when others there had been visited before them.",
+     "where": "working paper of 2021, Tables 1 and 2, p. 24",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Both expect it. Here something hung on the result, and surprise found more. It shows tidying before a foreseen visit and not fewer breaches over the whole time.",
+     "known_before": "no",
+     "open_address": "https://mpra.ub.uni-muenchen.de/108139/",
+     "in_table": false
+    },
+    {
+     "key": "wong2020",
+     "cite": "Wong (2020)",
+     "sample": "Officials of a work programme in Jharkhand, India, 2016-2019",
+     "finding": "Spending fell by 15 per cent where officials strongly expected a check, and not beyond chance where they expected one less. The author computes that telling some that they will be checked, and the others that they will not, would have saved more than leaving all unsure.",
+     "where": "text by the author for the World Bank",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It is unwelcome, since it speaks for telling and not for secrecy. But it is about whether and not about when, the gain is computed and was not tried, and only a short text was read.",
+     "known_before": "no",
+     "open_address": "https://blogs.worldbank.org/en/impactevaluations/surprise-when-do-they-work-best-auditors-guest-post-wendy-n-wong",
+     "in_table": false
+    },
+    {
+     "key": "kotidisvanhoren2018",
+     "cite": "Kotidis and van Horen (2018)",
+     "sample": "4 dealers in British government bonds under the rule and 12 others, 2016-2017",
+     "finding": "While a limit was measured at the end of each month, the dealers under it cut their lending against bonds on each such day. When every day was measured, they nearly stopped. The figure is a chart.",
+     "where": "pp. 2-3 and Figure 2",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It fits, but many more days were now checked, no day was secret, and preparing for the day broke no rule. Crime and punishment expects the same.",
+     "known_before": "no",
+     "open_address": "https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2018/repo-market-functioning-the-role-of-capital-regulation.pdf",
+     "in_table": false
+    },
+    {
+     "key": "munyan2015",
+     "cite": "Munyan (2015)",
+     "sample": "American overnight lending against bonds, 2008-2014",
+     "finding": "On the last day of a quarter dealers of European banks borrowed 151 billion dollars less than usual. Dealers of American banks, which also report averages, borrowed 11 less, within chance.",
+     "where": "Table 3, p. 21",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it, and that books are dressed for reporting days was known to us in general. The two groups differ in much else.",
+     "known_before": "not known",
+     "open_address": "https://www.financialresearch.gov/working-papers/files/OFRwp-2015-22_Repo-Arbitrage.pdf",
+     "in_table": false
+    },
+    {
+     "key": "almmckee2006",
+     "cite": "Alm and McKee (2006)",
+     "sample": "Laboratory, people who declare income",
+     "finding": "When people were told whether they would be checked, those who would be declared more and the others less, and in all less was declared; no figure in the abstract.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The direction is ours, but only the abstract was read, and it does not say whether as many were checked.",
+     "known_before": "no",
+     "open_address": "https://ideas.repec.org/a/ntj/journl/v59y2006i4p801-16.html",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "No study compares known with secret days where much is at stake. Hospitals did no worse when surprised, but the result was kept from the public. Police checks at unknown places cut accidents more. We found nothing in finance."
+  },
+  {
+   "id": "12.E",
+   "name": "A right to the value closes a gap; new buyers or a tax on trades need not",
+   "place": "12.2, 12.4 and 12.7",
+   "sentence": "For a visible error a right to exchange the claim for its value narrows the room for a gap to the cost of the exchange. Letting in new buyers or printing the value pays nobody for closing it, and a tax on trades does not reach a mistake that all share.",
+   "conditions": "Costs are the only obstacle, and nobody is barred. For the tax: opinions differ evenly on both sides, and doubters can sell.",
+   "predicts": "Gaps fall to about the cost of the exchange when a right comes, and are smaller where exchange is cheaper; they need not close where only buyers were let in. After a tax on trades the distance from a value known from outside is not smaller.",
+   "would_refute": "Gaps clearly wider than the cost of a free exchange that last; gaps that close as fully without a right; prices nearer to a known value after a tax.",
+   "rivals": [
+    {
+     "name": "Limits of arbitrage",
+     "expects": "The same as here on rights, buyers and printed values."
+    },
+    {
+     "name": "Prices always right",
+     "expects": "A gap is pay for a service or a barrier, so a right narrows it: the same sign."
+    },
+    {
+     "name": "Tobin",
+     "expects": "A tax drives out short-term guessing, and prices come nearer to value."
+    },
+    {
+     "name": "Informed trading",
+     "expects": "A tax leaves prices further from value."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "A tax on trades left the distance from a known value about as it was in most laboratory markets, as we expect and Tobin does not. But one design came out nearer, the only one with no tax tied to a market, so that nobody could avoid the tax by moving. A computed tax in a fitted model points to Tobin's side. On rights of exchange the figures mostly fit, and other accounts expect the same.",
+   "studies": [
+    {
+     "key": "ciprianiguarinouthemann2022",
+     "cite": "Cipriani, Guarino and Uthemann (2022)",
+     "sample": "A model fitted to 60 American shares, 2017",
+     "finding": "With a computed tax of 0.2 per cent on trades the distance of price from value fell for a typical share from 32.4 to 29.9 per cent of the range that is possible in a day. For the five shares with the least exact news it rose from 10.3 to 21.9.",
+     "where": "staff report of 2021, Table 10, p. 36",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It is a computation and no tax was raised. In the model the distance is news not yet in the price, and not a mistake that all share. It leans to Tobin's side; an earlier version, on Italian shares, leaned the other way.",
+     "known_before": "no",
+     "open_address": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr993.pdf",
+     "in_table": true
+    },
+    {
+     "key": "huberetal2017",
+     "cite": "Huber and others (2017)",
+     "sample": "Laboratory, 480 students, two markets for one asset",
+     "finding": "A tax of 0.1 per cent on trades left the distance from the value as it was in three of four designs. In the fourth it fell by 3.0 points from 9.8 per cent (z = -3.02).",
+     "where": "discussion paper 7978, p. 16 and Table 5, p. 32",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Three designs are as we expect, and Tobin would expect a gain. The fourth goes against us, and it is the only one with no tax that could be avoided by moving to the other market; the authors put it down to one odd market before the tax.",
+     "known_before": "no",
+     "open_address": "https://epflicht.ulb.uni-bonn.de/download/pdf/137713",
+     "in_table": true,
+     "separates_from": [
+      "Tobin"
+     ]
+    },
+    {
+     "key": "hankehuber2010",
+     "cite": "Hanke and others (2010)",
+     "sample": "Laboratory, 240 students, 12 sessions",
+     "finding": "With a tax of 0.5 per cent in both markets the distance from the value was 9 per cent smaller, and with a tax in one market 16 per cent larger there; both within chance.",
+     "where": "working paper of 2007, Table 4, p. 28",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "No clear effect, but, by our sum, the study could have missed one of 20 per cent. All were told the value, and nobody could sell short.",
+     "known_before": "yes",
+     "open_address": "https://www2.uibk.ac.at/downloads/c4041030/wpaper/2007-18.pdf",
+     "in_table": false
+    },
+    {
+     "key": "mazengzhang2025",
+     "cite": "Ma, Zeng and Zhang (2025)",
+     "sample": "Six digital coins that promise one dollar each",
+     "finding": "From 2020 on Tether, which 6 parties redeemed in an average month, stood 0.06 per cent below a dollar on days when it was below. Over the whole time it stood 0.54 below, more than its fee on large sums (0.1 per cent). USDC, redeemed by 521, stood 0.01 below. The Gemini dollar, redeemed by one party in an average month, stood 0.81 below from 2020 on. But USDP, redeemed by 178, stood 0.19 below, more than Tether.",
+     "where": "working paper, pp. 9, 11, 12 and Tables 1 and 2, pp. 53-54",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "USDC has the wider access and the smaller gap, and limits of arbitrage expects the same, but the coins do not follow this order throughout. That Tether was off by several times its fee on large sums is unwelcome, but few may redeem it.",
+     "known_before": "no",
+     "open_address": "https://www.banque-france.fr/system/files/2026-01/D1S2_Stablecoin_Runs_Centralization_Money_Ma_Zeng_Zhang.pdf",
+     "in_table": true
+    },
+    {
+     "key": "lyonsviswanathnatraj2023",
+     "cite": "Lyons and Viswanath-Natraj (2023)",
+     "sample": "The digital coin Tether, 2017-2020",
+     "finding": "When many more could buy and redeem at the issuer, the average distance from a dollar went from 0.28 to 0.01 per cent and its usual swing from 0.97 to 0.47.",
+     "where": "slides of the authors, p. 11",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it. The swings stayed several times as wide as the fee for redeeming. The article itself was not read.",
+     "known_before": "no",
+     "open_address": "https://www.newyorkfed.org/medialibrary/media/research/conference/2022/fintech/nyfed_september2022_ganesh.pdf",
+     "in_table": false
+    },
+    {
+     "key": "atanasovaweisskopf2020",
+     "cite": "Atanasova and Weisskopf (2020)",
+     "sample": "584 American funds of foreign shares, 2012-2017",
+     "finding": "Gaps to the asset value were not larger where the shares held were harder to trade (p = 0.43 and 0.29), and half of a gap took about 6 days to go.",
+     "where": "accepted manuscript, note 13, p. 17, and Table 6, p. 36 of the file",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "We would expect larger gaps, since such shares make the exchange dearer. But this is one part of the cost, and the authors say that it varied little. Values from abroad are also some hours old.",
+     "known_before": "no",
+     "open_address": "https://arodes.hes-so.ch/record/5717/files/Author%20postprint.pdf",
+     "in_table": false
+    },
+    {
+     "key": "englesarkar2006",
+     "cite": "Engle and Sarkar (2006)",
+     "sample": "37 American funds that can be exchanged for what they hold, until 2000",
+     "finding": "The usual swing of the gap was 0.18 per cent for funds of American shares and 0.78 for funds of foreign ones, where the exchange is slower and dearer.",
+     "where": "p. 29",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it, and values from abroad are some hours old.",
+     "known_before": "no",
+     "open_address": "https://web-static.stern.nyu.edu/rengle/jod.2006.635418.pdf",
+     "in_table": false
+    },
+    {
+     "key": "petajisto2017",
+     "cite": "Petajisto (2017)",
+     "sample": "Exchange-traded funds",
+     "finding": "Prices moved within a band of about 2 per cent around the asset value, and of about 1 per cent after allowance for old values, although the funds can be exchanged for what they hold.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It is unwelcome, since a band of 1 per cent is wide. But the abstract does not say what an exchange costs, and the gaps did not last.",
+     "known_before": "no",
+     "open_address": "https://econpapers.repec.org/RePEc:taf:ufajxx:v:73:y:2017:i:1:p:24-54",
+     "in_table": false
+    },
+    {
+     "key": "saxena2006",
+     "cite": "Saxena (2006)",
+     "sample": "11 Indian firms with receipts in New York, 2001-2005",
+     "finding": "India allowed limited exchange of shares into receipts in 2002. The receipts were 14 per cent dearer in 2001, 24 in 2004 and 16 in 2005.",
+     "where": "report of a student, pp. 8, 22",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The gap did not go. But only as many shares could be exchanged as had come back before, and that room was used up, says the author.",
+     "known_before": "no",
+     "open_address": "https://www.stern.nyu.edu/sites/default/files/assets/documents/uat_024323.pdf",
+     "in_table": false
+    },
+    {
+     "key": "fuqianyeung2016",
+     "cite": "Fu, Qian and Yeung (2016)",
+     "sample": "Flats in Singapore, 2006-2007",
+     "finding": "After quick resale was taxed more, prices of the flats concerned lay further apart than those of others after a year (at the 10 per cent level), and not after half a year.",
+     "where": "draft of 2012, Table IV, p. 34",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Price ranges are no distance from a value, and flats cannot be sold short.",
+     "known_before": "no",
+     "open_address": "https://www.abfer.org/media/abfer-events-2013/annual-conference/investment-finance/track3-transaction-tax-and-speculators.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "A tax on trades mostly left the distance from a known value as it was, but one laboratory design came out nearer. On rights of exchange other accounts expect the same as we do."
+  }
+ ]
+}

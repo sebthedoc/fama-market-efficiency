@@ -1,0 +1,50 @@
+R1. news spread evenly between -h and +h. D* = foreseen fall that just pays; theorem: c < D* <= c+h, crowd never taught if D*+h<k<=s-h
+  h=1 caution=0.1 entry bill=0.05 c=0: D*=0.058  D*+h=1.058 never taught:True
+  h=1 caution=0.1 entry bill=0.05 c=1: D*=1.058  D*+h=2.058 never taught:True
+  h=1 caution=0.1 entry bill=0.5 c=0: D*=0.182  D*+h=1.182 never taught:True
+  h=1 caution=0.1 entry bill=0.5 c=1: D*=1.182  D*+h=2.182 never taught:True
+  h=1 caution=1 entry bill=0.05 c=0: D*=0.182  D*+h=1.182 never taught:True
+  h=1 caution=1 entry bill=0.05 c=1: D*=1.182  D*+h=2.182 never taught:True
+  h=1 caution=1 entry bill=0.5 c=0: D*=0.547  D*+h=1.547 never taught:True
+  h=1 caution=1 entry bill=0.5 c=1: D*=1.547  D*+h=2.547 never taught:True
+  h=1 caution=5 entry bill=0.05 c=0: D*=0.398  D*+h=1.398 never taught:True
+  h=1 caution=5 entry bill=0.05 c=1: D*=1.398  D*+h=2.398 never taught:True
+  h=1 caution=5 entry bill=0.5 c=0: D*=0.940  D*+h=1.940 never taught:True
+  h=1 caution=5 entry bill=0.5 c=1: D*=1.940  D*+h=2.940 never taught:True
+  h=3 caution=0.1 entry bill=0.05 c=0: D*=0.173  D*+h=3.173 never taught:True
+  h=3 caution=0.1 entry bill=0.05 c=1: D*=1.173  D*+h=4.173 never taught:True
+  h=3 caution=0.1 entry bill=0.5 c=0: D*=0.545  D*+h=3.545 never taught:True
+  h=3 caution=0.1 entry bill=0.5 c=1: D*=1.545  D*+h=4.545 never taught:True
+  h=3 caution=1 entry bill=0.05 c=0: D*=0.545  D*+h=3.545 never taught:True
+  h=3 caution=1 entry bill=0.05 c=1: D*=1.545  D*+h=4.545 never taught:True
+  h=3 caution=1 entry bill=0.5 c=0: D*=1.642  D*+h=4.642 never taught:True
+  h=3 caution=1 entry bill=0.5 c=1: D*=2.642  D*+h=5.642 never taught:True
+  h=3 caution=5 entry bill=0.05 c=0: D*=1.194  D*+h=4.194 never taught:True
+  h=3 caution=5 entry bill=0.05 c=1: D*=2.194  D*+h=5.194 never taught:True
+  h=3 caution=5 entry bill=0.5 c=0: D*=2.819  D*+h=5.819 never taught:True
+  h=3 caution=5 entry bill=0.5 c=1: D*=3.819  D*+h=6.819 never taught:True
+R2. normal news, s.d. sig. D*=c+sig*sqrt(2*g*F). least-attack equilibrium. h1=lesson at date 1, h=later per date
+  sig=1 caution=0.1 entry bill=0.05 c=0: D*= 0.10 first error 10.10 | lesson at date 1: empty 1.0000 with 0.000000 | later 3.67e-51 a date | pay of a newcomer later 0.0000 < 0.05: True
+  sig=1 caution=0.1 entry bill=0.05 c=1: D*= 1.10 first error 11.10 | lesson at date 1: empty 1.0000 with 0.000000 | later 3.67e-51 a date | pay of a newcomer later 0.0000 < 0.05: True
+  sig=1 caution=0.1 entry bill=0.5 c=0: D*= 0.32 first error 10.32 | lesson at date 1: empty 1.0000 with 0.000000 | later 3.67e-51 a date | pay of a newcomer later 0.0000 < 0.5: True
+  sig=1 caution=0.1 entry bill=0.5 c=1: D*= 1.32 first error 11.32 | lesson at date 1: empty 1.0000 with 0.000000 | later 3.67e-51 a date | pay of a newcomer later 0.0000 < 0.5: True
+  sig=1 caution=1 entry bill=0.05 c=0: D*= 0.32 first error 10.32 | lesson at date 1: empty 1.0000 with 0.000000 | later 3.67e-51 a date | pay of a newcomer later 0.0000 < 0.05: True
+  sig=1 caution=1 entry bill=0.05 c=1: D*= 1.32 first error 11.32 | lesson at date 1: empty 1.0000 with 0.000000 | later 3.67e-51 a date | pay of a newcomer later 0.0000 < 0.05: True
+  sig=1 caution=1 entry bill=0.5 c=0: D*= 1.00 first error 11.00 | lesson at date 1: empty 1.0000 with 0.000000 | later 3.67e-51 a date | pay of a newcomer later 0.0000 < 0.5: True
+  sig=1 caution=1 entry bill=0.5 c=1: D*= 2.00 first error 12.00 | lesson at date 1: empty 1.0000 with 0.000000 | later 3.67e-51 a date | pay of a newcomer later 0.0000 < 0.5: True
+  sig=3 caution=0.1 entry bill=0.05 c=0: D*= 0.30 first error 10.30 | lesson at date 1: empty 0.9522 with 0.000000 | later 2.87e-07 a date | pay of a newcomer later 0.0000 < 0.05: True
+  sig=3 caution=0.1 entry bill=0.05 c=1: D*= 1.30 first error 11.30 | lesson at date 1: empty 0.9522 with 0.000002 | later 2.87e-07 a date | pay of a newcomer later 0.0000 < 0.05: True
+  sig=3 caution=0.1 entry bill=0.5 c=0: D*= 0.95 first error 10.95 | lesson at date 1: empty 0.9522 with 0.000001 | later 2.87e-07 a date | pay of a newcomer later 0.0000 < 0.5: True
+  sig=3 caution=0.1 entry bill=0.5 c=1: D*= 1.95 first error 11.95 | lesson at date 1: empty 0.9522 with 0.000007 | later 2.87e-07 a date | pay of a newcomer later 0.0000 < 0.5: True
+  sig=3 caution=1 entry bill=0.05 c=0: D*= 0.95 first error 10.95 | lesson at date 1: empty 0.9522 with 0.000001 | later 2.87e-07 a date | pay of a newcomer later 0.0000 < 0.05: True
+  sig=3 caution=1 entry bill=0.05 c=1: D*= 1.95 first error 11.95 | lesson at date 1: empty 0.9522 with 0.000007 | later 2.87e-07 a date | pay of a newcomer later 0.0000 < 0.05: True
+  sig=3 caution=1 entry bill=0.5 c=0: D*= 3.00 first error 12.99 | lesson at date 1: empty 0.9522 with 0.000031 | later 2.87e-07 a date | pay of a newcomer later 0.0000 < 0.5: True
+  sig=3 caution=1 entry bill=0.5 c=1: D*= 4.00 first error 13.99 | lesson at date 1: empty 0.9522 with 0.000121 | later 2.87e-07 a date | pay of a newcomer later 0.0000 < 0.5: True
+  sig=5 caution=0.1 entry bill=0.05 c=0: D*= 0.50 first error 10.48 | lesson at date 1: empty 0.8413 with 0.001846 | later 1.35e-03 a date | pay of a newcomer later 0.0001 < 0.05: True
+  sig=5 caution=0.1 entry bill=0.05 c=1: D*= 1.50 first error 11.48 | lesson at date 1: empty 0.8413 with 0.003435 | later 1.35e-03 a date | pay of a newcomer later 0.0000 < 0.05: True
+  sig=5 caution=0.1 entry bill=0.5 c=0: D*= 1.58 first error 11.57 | lesson at date 1: empty 0.8413 with 0.003620 | later 1.35e-03 a date | pay of a newcomer later 0.0001 < 0.5: True
+  sig=5 caution=0.1 entry bill=0.5 c=1: D*= 2.58 first error 12.56 | lesson at date 1: empty 0.8413 with 0.006424 | later 1.35e-03 a date | pay of a newcomer later 0.0000 < 0.5: True
+  sig=5 caution=1 entry bill=0.05 c=0: D*= 1.58 first error 11.57 | lesson at date 1: empty 0.8413 with 0.003620 | later 1.35e-03 a date | pay of a newcomer later 0.0000 < 0.05: True
+  sig=5 caution=1 entry bill=0.05 c=1: D*= 2.58 first error 12.56 | lesson at date 1: empty 0.8413 with 0.006424 | later 1.35e-03 a date | pay of a newcomer later 0.0000 < 0.05: True
+  sig=5 caution=1 entry bill=0.5 c=0: D*= 5.00 first error 14.97 | lesson at date 1: empty 0.8413 with 0.022460 | later 1.35e-03 a date | pay of a newcomer later 0.0000 < 0.5: True
+  sig=5 caution=1 entry bill=0.5 c=1: D*= 6.00 first error 15.97 | lesson at date 1: empty 0.8413 with 0.035466 | later 1.35e-03 a date | pay of a newcomer later 0.0000 < 0.5: True

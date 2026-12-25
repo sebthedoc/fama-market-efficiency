@@ -30,7 +30,7 @@ missing or already known elsewhere. A source, a counterexample or a data set is 
 ### Change the text or a program in a pull request
 
 Send a [pull request](https://github.com/sebthedoc/the-price-of-being-right/pulls). Change the text or the programs in the chapter's
-folder. The text of a written chapter is in its `sections/`. Until a chapter is written, the sources are in its `background/`, in the folder with the name of the text. Do not add or change PDF
+folder. The text of a written chapter is in its `sections/`. The older texts behind it are in its `background/`, each in the folder with the name of the text. Do not add or change PDF
 files: they are built from the sources for each edition.
 
 ### Write an e-mail
@@ -84,7 +84,7 @@ We say that a very large crowd can lose a shared mistake if people lean on it to
 
 Choose one known gap between two prices and find out how much money stood ready to bet against it before it opened. We found no study that reports this for any named gap.
 
-- *Where to start.* [Chapter 4](monograph/what-keeps-right/README.md), Section 4.2.7, lists the stand-ins that researchers use. [Chapter 7](monograph/how-large/README.md), Section 7.4, says what the number is needed for.
+- *Where to start.* [Chapter 4](monograph/what-keeps-right/README.md), Section 4.2.7, lists the stand-ins that researchers use. [Chapter 7](monograph/how-large/README.md), Section 7.5, says what the number is needed for.
 - *What to return.* One table: whose money, how much, at what date, from which public source, and what was left out.
 - *Done when.* Every number is for a date before the gap opened, whenever it was published, or you can say which number cannot be had and why.
 
@@ -92,7 +92,7 @@ Choose one known gap between two prices and find out how much money stood ready 
 
 Take one kind of error with many cases and open data, such as warrants, tokens or small new shares. Estimate how likely an error of a given size is to end at each age.
 
-- *Where to start.* [Chapter 8](monograph/how-long/README.md), Section 8.4, names the three published results that come near.
+- *Where to start.* [Chapter 8](monograph/how-long/README.md), Section 8.5, names the three published results that come near.
 - *What to return.* The definition of the error and of its end, written down before looking at the results, then the program, the address of the data, and a table with the number of cases that were still open and the number that ended at each age.
 - *Done when.* The program gives the table again from the public data, and cases still open at the last date are counted as open.
 
@@ -108,7 +108,7 @@ The published models disagree on whether more correcting money makes a gap end s
 
 Nobody we could read has measured how alike the mistakes of investors are, weighted by money, before, during and after a boom. Find a register of holdings that could show it, and plan the measurement.
 
-- *Where to start.* [Chapter 5](monograph/going-wrong/README.md), Sections 5.3.4 and 5.10.
+- *Where to start.* [Chapter 5](monograph/going-wrong/README.md), Sections 5.3.4 and 5.11.
 - *What to return.* The register, who may use it and how, the years it covers, the quantity to be computed, and a trial of the method on made-up data.
 - *Done when.* On many sets of made-up data, where the truth is known, the range that the method states holds the truth about as often as it promises, for example 95 times in 100.
 
@@ -116,7 +116,7 @@ Nobody we could read has measured how alike the mistakes of investors are, weigh
 
 We know of no count of how often a price is off by a factor of two. Make one for a kind of claim whose value is seen later.
 
-- *Where to start.* [Chapter 7](monograph/how-large/README.md), Section 7.4, and [Chapter 3](monograph/seeing-wrong/README.md), Section 3.3, on where a value can be seen from outside.
+- *Where to start.* [Chapter 7](monograph/how-large/README.md), Section 7.5, and [Chapter 3](monograph/seeing-wrong/README.md), Section 3.3, on where a value can be seen from outside.
 - *What to return.* The rule by which cases were chosen, the program, the data or its address, and the share of cases with its uncertainty.
 - *Done when.* The rule was fixed before counting, all cases that meet it are in, and surprise is kept apart from error, or you say why it cannot be.
 
@@ -124,23 +124,23 @@ We know of no count of how often a price is off by a factor of two. Make one for
 
 A test of our limit on what correction can earn lacks one number: the size of the orders of the uninformed for each contract. Look for a source that prints it or data that give it.
 
-- *Where to start.* [Chapter 3](monograph/seeing-wrong/README.md), Section 3.7, and [Chapter 4](monograph/what-keeps-right/README.md), Section 4.3.8, for the limit itself.
+- *Where to start.* [Chapter 3](monograph/seeing-wrong/README.md), Section 3.8, and [Chapter 4](monograph/what-keeps-right/README.md), Section 4.3.8, for the limit itself.
 - *What to return.* The source and the number, or the data with a rule that tells uninformed orders from others and a reason for the rule.
 - *Done when.* The rule does not use the result of the bet, and the number is given for each contract.
 
-### Task 10. Decide whether correctors who come and go freely can end their own pay
+### Task 10. Measure whether people give up a mistake after a large fall, and after a slow one
 
-This is about an error that everybody can see. In a model by De Grauwe and Grimaldi (2004), found by simulation, those who trade by the value give up that rule after a large push, since the other rule has done better by what each earned less its risk, and the price stays far from the value. In the parts that we have read the number of traders is fixed there, and nobody pays a bill for being a corrector. Open, as far as we know, is the case in which correctors look ahead, come and go freely and pay a bill. Find a model of that case in which they drive out their own pay, or prove for a stated class of such models that they cannot.
+In a model of ours, an error that everybody can see can last because it was corrected. Correctors who look ahead, come and go freely and pay a running bill take away the fall of the price that would have taught the crowd, and then leave. The proof is in [*When correctors end their own pay*](monograph/not-corrected/background/when-correctors-end-their-own-pay.pdf). It assumes that the crowd gives up its mistake after a large fall and not after a small one. We found no study that measures this for a mistaken belief about a price.
 
-- *Where to start.* [Chapter 6](monograph/not-corrected/README.md), Sections 6.3.5 and 6.6, and Paul De Grauwe and Marianna Grimaldi, *Bubbles and crashes in a behavioural finance model*, Sveriges Riksbank Working Paper 164, 2004, page 15 of the PDF.
-- *What to return.* The model with all its assumptions, and a full proof or a counterexample with a program that computes it.
-- *Done when.* For a model: correcting would pay at the start, with every bill, delay and rule counted, and it stops paying because of what the correctors themselves do. For a proof that this cannot happen: the class of models is stated, and it does not leave out such behaviour by assumption. In both cases somebody who did not write the proof can follow each step.
+- *Where to start.* [Chapter 6](monograph/not-corrected/README.md), Sections 6.3.5 and 6.7, and Section 6 of *When correctors end their own pay*, which lists what we found for and against it.
+- *What to return.* An experiment, or data on what people believed and sold, that compares a small fall with a large one, and a sharp fall with a slow one of the same total size.
+- *Done when.* The people compared held the same mistake and differ only in the fall that they saw, the rule for "gave up" was fixed before counting, and the result is reported also if it speaks against the model. Help of another kind is welcome too: a model of the same thing for people who buy because the price has risen, or an error in the proof.
 
 ### Task 11. Look for equilibria that are not linear
 
 For correctors who each know a different part of the value we have results only for orders in proportion to what each one knows. Find out whether there are other equilibria, and whether they leave less error.
 
-- *Where to start.* [Chapter 6](monograph/not-corrected/README.md), Sections 6.4.1 and 6.6. The model with its assumptions is in [*Hard to beat and still wrong*](monograph/not-corrected/background/hard-to-beat-and-still-wrong.pdf), Sections 3 and 4.
+- *Where to start.* [Chapter 6](monograph/not-corrected/README.md), Sections 6.4.1 and 6.7. The model with its assumptions is in [*Hard to beat and still wrong*](monograph/not-corrected/background/hard-to-beat-and-still-wrong.pdf), Sections 3 and 4.
 - *What to return.* An example with a proof, or a proof that there is none for a stated case. A computed example is welcome if it is called that.
 - *Done when.* For an example: it is shown that no corrector gains by any other way of trading, and not only by another linear one. For a proof that there is none: the case is stated, and every way of trading in it is covered.
 

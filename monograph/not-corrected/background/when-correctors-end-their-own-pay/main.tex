@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\title{When correctors end their own pay\\[4pt]\large A visible error that stays because it was corrected}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v53.0}
+\begin{document}\maketitle
+\begin{abstract}\noindent Can people who correct an error that everybody can see put an end to their own pay, so that the price stays wrong? We give a model in which they do. A crowd holds a lasting mistake and gives it up after a large enough fall of the price. A passing push stands on top of the mistake. Left alone, the push ends, the price falls, the crowd learns, and the price is right. Correctors who look ahead, come and go freely and pay a running bill sell the push down before it ends. The fall never comes, the crowd never learns, the correctors go home, and the price stays wrong. We prove this, also for correctors who fear risk, for a crowd that leaves little by little, for people who differ, and for a crowd that also learns from time and from the level of the price, each under stated conditions. For the last we find the exact border: correctors still end their own pay at once as long as this other learning, together with what a fall of the size of the bill teaches, moves the price by no more than the bill for a date. But if nobody new joins the crowd, the error then fades and does not last for ever, unless time teaches nothing and small errors teach nothing. We also prove that it cannot happen if the mistake does not depend on past prices. That a crowd learns in this way is assumed. The proofs were written by an AI system. Which of them were read a second time is said in Section~\ref{o:sec:checked}.
+\end{abstract}
+
+\section{The idea and an example}\label{o:sec:idea}
+All numbers here are invented. A thing is worth 0. A crowd pays 10 too much for it, and today a passing push adds 20 more, so the price is 30. Tomorrow the push is gone. The crowd gives up its mistake if the price falls by 15 or more. To hold a position costs 2 a day.
+
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Day & 0 & 1 & 2 & 3 and later\\ \midrule
+Price if nobody corrects & 30 & 10 & 0 & 0\\
+Price with correctors & 12 & 10 & 10 & 10\\
+Sold by correctors & 18 & 0 & 0 & 0\\ \bottomrule
+\end{tabular}\end{center}
+
+If nobody corrects, the price falls by 20, the crowd learns, and from day 2 on the price is right. One small corrector who sells at 30 and buys back at 0 two days later earns $30-4=26$. So correcting pays, and others come. They sell until the coming fall just covers the bill, that is, until the price is 12. The next day the push is gone and the price is 10. The crowd has seen a fall of 2 and has learned nothing. From then on a corrector would pay 2 a day and earn nothing. Nobody comes, and the price stays 10 too high.
+
+One line carries it. \emph{If people look ahead and enter freely, no foreseen fall in a day is larger than the bill for a day.} This is the old argument about the cost of carrying a position, and we claim nothing for it. What follows from it here is that a crowd that learns only from larger falls is never taught by a fall that somebody foresaw.
+
+\section{The model}\label{o:sec:model}
+Dates are $t=0,1,2,\dots$. The value is 0, and everybody but the crowd knows it. It is never handed over, and interest is zero.
+\begin{enumerate}[label=A\arabic*.,leftmargin=2.6em]
+\item \emph{Price.} $p_t=b_t+s_t-x_t$, where $b_t$ is the lasting push of the crowd, $s_t$ the passing push and $x_t$ what the correctors have sold, net. That the price gives way one for one is assumed.
+\item \emph{Passing push.} $s_0=s>0$ and $s_t=0$ for $t\ge1$. Everybody but the crowd knows this.
+\item \emph{Crowd.} $b_0=b_1=b>0$. If $p_{t-1}-p_t\ge k$ at some $t\ge1$, the push is $0$ from $t+1$ on. Otherwise it stays $b$. The crowd does not look ahead.
+\item \emph{Correctors.} There are many, each too small to move the price. They do not mind risk, they know all this, and they foresee prices, or their true chances. They come, go and come back at any date without a fee, from date 0 on.
+\item \emph{Bill.} $c>0$ for each unit held, for each date, sold or bought, paid only while in. One unit sold from $t$ to $t+1$ earns $p_t-p_{t+1}-c$.
+\item \emph{Bounds.} The total position $x_t$ stays within some finite bound, however large.
+\end{enumerate}
+In an \emph{equilibrium} nobody outside gains by coming in and nobody inside would rather be out:
+\begin{equation}\label{o:eq:free}
+-c\le \E_t[p_t-p_{t+1}]\le c,\qquad \text{with equality on the right if }x_t>0\text{ and on the left if }x_t<0 .
+\end{equation}
+Coming and going is free, so every longer plan of a small corrector is a chain of plans for one date, and (\ref{o:eq:free}) covers them all. An equilibrium is \emph{without chance} if prices are certain.
+
+\section{The result and its limit}\label{o:sec:result}
+\begin{lemma}\label{o:lem:band} In every equilibrium $0\le p_t\le b_t+s_t$. So $x_t\ge0$.\end{lemma}
+\begin{proof} Suppose $p_t>b_t+s_t$. Then $x_t<0$, and by (\ref{o:eq:free}) $\E_tp_{t+1}=p_t+c$. So with positive chance $p_{t+1}\ge p_t+c$. The pushes never grow, so the price is again above them, and the step repeats. After $n$ steps the price is at least $p_t+nc$ with positive chance, which breaks A6. Suppose $p_t<0$. Then $x_t>0$ and $\E_tp_{t+1}=p_t-c$, and the same steps downwards break A6.\end{proof}
+
+\begin{lemma}\label{o:lem:fall} Let $c<k$. If the crowd gives up because of the fall from $t-1$ to $t$, that fall is at most $b$.\end{lemma}
+\begin{proof} From $t+1$ on both pushes are zero, so $p_{t+1}=0$ by Lemma~\ref{o:lem:band}, and (\ref{o:eq:free}) gives $p_t\le c$. Also $p_{t-1}\le b+c$: for $t-1\ge1$ it is at most $b$, and $p_0\le c+\E p_1\le c+b$. If $p_t=c$, the fall is at most $b$. If $p_t<c$, the expected fall is below $c$, so $x_t=0$ and $p_t=b$. Then the fall is at most $c<k$, and the crowd would not have given up.\end{proof}
+
+\begin{theorem}\label{o:thm:main} Let $c<k$ and $b<k\le s$. There is exactly one equilibrium, also among those with chance:
+\[p_0=b+c,\quad x_0=s-c>0;\qquad p_t=b,\quad x_t=0\quad\text{for all }t\ge1 .\]
+Without correctors the price is $b+s$, then $b$, then $0$ for ever. \end{theorem}
+\begin{proof} The last sentence is A3 with the fall $s\ge k$. By Lemma~\ref{o:lem:fall} giving up needs a fall of at most $b<k$, and by A3 one of at least $k$. So $b_t=b$ always. Suppose $x_t>0$ at some $t\ge1$. Then $\E_tp_{t+1}=p_t-c$, so with positive chance $p_{t+1}\le p_t-c<b$, hence $x_{t+1}>0$, and so on, until the price is below 0 with positive chance, against Lemma~\ref{o:lem:band}. So $x_t=0$ and $p_t=b$ for $t\ge1$. By (\ref{o:eq:free}) $p_0\le b+c<b+s$, so $x_0>0$, and equality holds: $p_0=b+c$. These prices satisfy (\ref{o:eq:free}), and their falls $c,0,0,\dots$ are below $k$.\end{proof}
+
+\begin{theorem}\label{o:thm:large} Let $c<k\le s$, with $b$ as large as one likes. The path of Theorem~\ref{o:thm:main} is the only equilibrium without chance.\end{theorem}
+\begin{proof} Without chance each fall is at most $c<k$ by (\ref{o:eq:free}), so the crowd never gives up. The rest is as before.\end{proof}
+If $b\ge k$ there are other equilibria, with chance. A public coin may tell all correctors to attack together. At date 1 its chance can be at most $(b-k)/(b-c)$, since the first fall must still reach $k$, and at a later date with price $b$ at most $c/(b-c)$.
+
+\emph{A crowd that counts the whole fall.} In A3 only a sharp fall teaches. Let the crowd instead give up when the price is $k$ or more below \emph{its highest level since date 0}, however slowly it got there.
+\begin{theorem}\label{o:thm:total} Let $c<k$ and $b<k\le s$, and let the crowd count the whole fall. Then Theorem~\ref{o:thm:main} holds word for word.\end{theorem}
+\begin{proof} Without correctors the first fall is $s\ge k$. With them, Lemma~\ref{o:lem:band} holds, since the pushes never grow. Suppose the crowd first gives up because of the price at a date $T\ge1$. Up to and including $T$ its push is $b$. So $p_t\le b$ for $1\le t\le T$, and $p_0\le c+\E p_1\le b+c$. The highest price so far is at most $b+c$, hence $p_T\le b+c-k$. This is below $b$, since $c<k$, and below $c$, since $b<k$. From $p_T<b$ follows $x_T>0$, so $\E_Tp_{T+1}=p_T-c<0$, against Lemma~\ref{o:lem:band}. So the crowd never gives up, and the rest is as in Theorem~\ref{o:thm:main}.\end{proof}
+So for $b<k$ it does not matter whether a slow fall teaches as much as a sharp one. The correctors take away the \emph{size} of the fall and not only its speed: most of the push never gets into the price. For $b\ge k$ it does matter. With $b=30$, $s=20$, $k=10$, $c=2$ and a crowd that counts the whole fall, our program finds a second equilibrium without chance, $12,10,8,\dots,0$, in which a slow slide teaches the crowd \numbers.
+
+\begin{theorem}[The limit]\label{o:thm:limit} Let $p_t=m_t-x_t$, where the law of the mistake $m_t$ does not depend on past prices or on what correctors did. Correctors are as in A4 to A6. If in an equilibrium nobody corrects from date $T$ on, then without any correctors nobody would gain by starting at $T$ or later either.\end{theorem}
+\begin{proof} From $T$ on the prices are $m_t$, as in the empty market, with the same law. Every plan that starts at $T$ or later earns the same in both, and in equilibrium none earns more than its bill.\end{proof}
+So correctors can end their own pay only if something in the market remembers what they did. Here it is the crowd.
+
+\section{Weaker assumptions}\label{o:sec:weaker}
+Each part changes one assumption and keeps the others. Combinations are not worked out.
+
+\subsection{Correctors who fear risk, and news}\label{o:sec:risk}
+Let the value move by public news, $v_{t+1}=v_t+\eta_{t+1}$, where the $\eta_t$ are independent with the same law, symmetric about 0. The price is $v_t+e_t$ with the error $e_t=b_t+s_t-x_t$. The crowd sees the fall of the price, $e_{t-1}-e_t-\eta_t$. Each corrector has constant absolute risk aversion $\gamma>0$, pays $c$ for each unit and date and also $F>0$ for each date while in, and chooses how much to sell. Any number may come. We look at equilibria in which the error of the next date is known a date ahead, so that news is the only chance.
+
+Let $U(D)=\max_{y\ge0}\{y(D-c)-\frac1\gamma\ln\E e^{\gamma y\eta}\}$ be what a foreseen fall $D$ is worth to one corrector, and let $D^*$ solve $U(D^*)=F$. This is the smallest foreseen fall for which somebody comes. Plans for one date are again enough. News is independent over time, and with this kind of risk aversion the choice does not depend on what was earned before. Free entry makes a date that is worth taking up worth exactly nothing after its bills, and no date is worth more. So the value of going on is zero whether one is in or out, and nobody stays or comes for the sake of later dates. With free entry every foreseen fall or rise of the error is at most $D^*$, and it equals $D^*$ downwards if $x_t>0$ and upwards if $x_t<0$.
+
+\begin{lemma}\label{o:lem:dstar} Let $h>0$ be the smallest number with $|\eta|\le h$, and let $\eta$ take the values $\pm h$ themselves with chance 0. Then $D^*$ exists, is unique, and $c<D^*<c+h$, whatever $\gamma$ and $F$ are.\end{lemma}
+\begin{proof} $U$ is $0$ for $D\le c$, and convex and strictly increasing where it is positive. At $D=c+h$ the bracket is $-\frac1\gamma\ln\E e^{-\gamma y(h-\eta)}$, which grows without bound with $y$, since $h-\eta>0$ almost surely. For $c<D<c+h$ the bracket falls to $-\infty$ as $y$ grows, so $U$ is finite there and, being convex, continuous, and it grows without bound as $D\to c+h$. It also tends to 0 as $D$ falls to $c$. The best amount grows with $D$, so for $c<D\le c+h/2$ it is at most $Y$, the best amount at $c+h/2$. Since $\E\eta=0$, Jensen's inequality gives $\ln\E e^{\gamma y\eta}\ge0$, and so $0\le U(D)\le Y(D-c)$, which tends to 0. So $U$ takes every value $F>0$, however small, exactly once.\end{proof}
+
+\begin{theorem}\label{o:thm:risk} Under the conditions of Lemma~\ref{o:lem:dstar} let $D^*+h<k\le s-h$. The only equilibrium of the kind described has $e_0=b+D^*$, and $e_t=b$ with nobody correcting from date 1 on. The crowd is never taught. Without correctors it is surely taught at date 1. For the condition it is enough that $c+2h<k\le s-h$, whatever $\gamma$ and $F$ are.\end{theorem}
+\begin{proof} A foreseen fall is at most $D^*$, so the crowd never sees a fall above $D^*+h<k$, and $b_t=b$ always. As in Lemma~\ref{o:lem:band}, with $D^*$ in place of $c$, $0\le e_t\le b_t+s_t$. If $x_t>0$ at some $t\ge1$, the error falls by $D^*$, so it is still below $b$, and so on until it is below 0, a contradiction. So $e_t=b$ for $t\ge1$. Since $D^*<c+h<k\le s$, $e_0\le b+D^*<b+s$, so $x_0>0$ and $e_0=b+D^*$. Without correctors the fall at date 1 is $s-\eta_1\ge s-h\ge k$. The last sentence follows from $D^*<c+h$.\end{proof}
+
+If news has no bound, the news alone teaches the crowd some day. For normal news with standard deviation $\sigma$, $D^*=c+\sigma\sqrt{2\gamma F}$. Take the equilibrium in which nobody attacks on top of the news, with $b=10$, $s=20$, $k=15$, $\sigma=5$, $\gamma=1$, $F=0.5$, $c=1$. Then $D^*=6$, the crowd is taught at date 1 with chance 0.035, against 0.84 without correctors, and later with chance 0.0013 a date. The error then lasts about 740 dates on average, and not for ever \numbers.
+
+\subsection{A crowd that leaves little by little}\label{o:sec:gradual}
+Let $b_{t+1}=b_t\,(1-q(d_t))$ for $t\ge1$, where $d_t=p_{t-1}-p_t$ and the share $q\in[0,1]$ does not fall with $d$ and is 0 if the price does not fall. Suppose $q(d)\le\kappa d$ for $0<d\le c$.
+\begin{theorem}\label{o:thm:gradual} Let $s>c$, $b\kappa<1$ and $q(c)<1$. The only equilibrium without chance has $p_0=b+c$, $x_0=s-c$, and $p_t=b_t$, $x_t=0$ from date 1 on. The error that is left for ever is positive and at least
+\[ b-\frac{b\kappa}{1-b\kappa}\,c .\]
+\end{theorem}
+\begin{proof} Lemma~\ref{o:lem:band} holds, and each fall is at most $c$. Suppose $x_t>0$ at some $t\ge1$. The price falls by $c$, and the push by $b_tq(d_t)\le b\kappa c<c$. So $x_{t+1}>x_t>0$, the price falls by $c$ at every later date, and it ends below 0, a contradiction. So $p_t=b_t$ for $t\ge1$. As $b_1=b$ and $s>c$, $p_0=b+c$. Now $d_1=c$ and $d_{t+1}=b_tq(d_t)\le b\kappa d_t$ for $t\ge1$, as long as $d_t\le c$. Since $b\kappa<1$, it follows step by step that $d_t\le c\,(b\kappa)^{t-1}\le c$ for all $t\ge1$. So the falls after date 1 add up to at most $c\sum_{t\ge2}(b\kappa)^{t-1}=c\,b\kappa/(1-b\kappa)$. The price at date 1 is $b$, which gives the bound. The error left is $b\prod_{t\ge1}(1-q(d_t))$. Every factor is positive, since $q(d_t)\le q(c)<1$, and $\sum q(d_t)\le\kappa\sum d_t$ is finite. So the product is positive. All falls are at most $c$, so the path is an equilibrium.\end{proof}
+If a fall of size $s$ makes everybody leave, $q(s)=1$, the empty market is right from date 2 on. In general the correctors leave more error than the empty market whenever $q(s)>\kappa c/(1-b\kappa)$, since without them at most $b(1-q(s))$ is left. For $b=10$, $s=20$, $c=2$ and $q(d)=\min(1,ad^2)$ the program gives:
+\begin{center}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$b\kappa$ & 0.05 & 0.2 & 0.4 & 0.8 & 1.2 & 2\\ \midrule
+Correctors are out from date & 1 & 1 & 1 & 1 & 2 & 3\\
+Error left with correctors & 9.90 & 9.58 & 9.08 & 7.30 & 4.22 & 1.68\\
+Error left without & 0 & 0 & 0 & 0 & 0 & 0\\ \bottomrule
+\end{tabular}\end{center}
+The last two columns lie outside the theorem. There the crowd's leaving at first makes the price fall by more than the bill, so correctors stay for one or two dates more. The prices are $11.6,9.6,7.6$ and $9.6,7.6,5.6,3.6$, and from then on nobody corrects and the price is $b_t$ \numbers.
+
+In these two columns too there is no other equilibrium without chance: Theorem~\ref{o:thm:border}(c) below, with $w_T=w_L=0$, gives the date from which nobody corrects, 2 and 3.
+
+\subsection{People who differ}\label{o:sec:differ}
+Let each person $i$ in the crowd leave for good after the first fall, from one date to the next, of at least their own $k_i>0$. Let $G(d)$ be the share of the crowd's push that comes from people with $k_i\le d$.
+\begin{theorem}\label{o:thm:differ} Let $s>c$. The only equilibrium without chance has
+\[p_1=\min\{b,\;b(1-G(c))+c\},\quad p_0=p_1+c,\quad p_t=b(1-G(c)),\ x_t=0\ \text{ for }t\ge2 .\]
+\end{theorem}
+\begin{proof} Lemma~\ref{o:lem:band} holds, and each fall is at most $c$. So nobody with $k_i>c$ ever leaves. If $x_0=0$, then $p_0-p_1\ge b+s-b>c$, which is impossible, so $x_0>0$ and the fall to date 1 is exactly $c$. So all with $k_i\le c$ leave, and $b_t=B=b(1-G(c))$ for $t\ge2$. If $x_t>0$ at some $t\ge2$, the price falls by $c$ for ever, a contradiction. So $p_t=B$ for $t\ge2$. At date 1 either $x_1=0$ and $p_1=b\le B+c$, or $x_1>0$ and $p_1=B+c<b$. Conversely these prices satisfy (\ref{o:eq:free}).\end{proof}
+Without correctors all with $k_i\le s$ leave after the first fall. So the correctors make the lasting error larger as soon as somebody has a $k_i$ above $c$ and not above $s$.
+
+For this crowd and for the one that leaves little by little we have not examined equilibria with chance \open.
+
+\subsection{A crowd that also learns from time and from the level of the price}\label{o:sec:time}
+So far only a fall of the price teaches. Now the crowd also learns as time passes, and from how far the price stands above the value. Nobody new joins the crowd. Of its push a share $r_t$ leaves after each date:
+\begin{equation}\label{o:eq:learn}
+b_{t+1}=b_t(1-r_t),\qquad r_t=w_F\,q(d_t)+w_T+w_L\,\ell(p_t)\qquad(t\ge1),
+\end{equation}
+with weights $w_F,w_T,w_L\ge0$ on the fall $d_t=p_{t-1}-p_t$, on time and on the level. The functions $q$ and $\ell$ have values in $[0,1]$ and do not decrease, $q(d)=0$ for $d\le0$, and $w_F+w_T+w_L\le1$. So a price that is further from the value teaches more. Write
+\[ R(x)=w_F\,q(c)+w_T+w_L\,\ell(x) \]
+for the share that leaves after a fall of the size of the bill at the price $x$, and let $s>c$ and $R(b)<1$.
+
+\begin{theorem}[The border]\label{o:thm:border} In every equilibrium without chance there is a date $n$ with $1\le n\le1+b/c$ such that correctors are in at the dates before $n$ and nobody corrects from $n$ on. The prices are $p_t=b_n+c(n-t)$ for $t\le n$ and $p_t=b_t>0$ for $t\ge n$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item Nobody corrects from date 1 on if and only if
+\begin{equation}\label{o:eq:border} b\,\bigl(w_F\,q(c)+w_T+w_L\,\ell(b)\bigr)\le c .\end{equation}
+Then there is exactly one equilibrium without chance.
+\item In the market without correctors a small corrector would gain by selling at date 1 for one date if and only if $b\,(w_F\,q(s)+w_T+w_L\,\ell(b))>c$.
+\item If $w_L=0$, there is exactly one equilibrium without chance, and $n$ is the first date with $b(1-R)^{n-1}R\le c$, where $R=w_Fq(c)+w_T$.
+\item If $\ell$ is continuous, there is an equilibrium without chance on both sides of the border.
+\end{enumerate}\end{theorem}
+So correctors end their own pay at once exactly between two lines,
+\[ b\,\bigl(w_F\,q(c)+w_T+w_L\,\ell(b)\bigr)\;\le\;c\;<\;b\,\bigl(w_F\,q(s)+w_T+w_L\,\ell(b)\bigr). \]
+Above the first line the crowd leaves so fast by itself that its leaving pays the correctors, and they stay for some dates. Below the second nobody would be paid after date 0 even if nobody had come.
+
+\begin{proof} The pushes never grow, so $0\le p_t\le b_t+s_t$ as in Lemma~\ref{o:lem:band}. All falls are at most $c$, and equal to $c$ after a date with $x_t>0$. If $x_0$ were 0, the first fall would be at least $s>c$, so $x_0>0$ and $d_1=c$.
+
+\emph{A step used three times.} Let $m\ge1$, and suppose $b_tr_t\le c$ for all $t\ge m$. Then $x_m=0$, and so are all later $x_t$. For if $x_t>0$ at some $t\ge m$, the price falls by $c$ and the push by $b_tr_t\le c$, so $x_{t+1}\ge x_t>0$. This repeats, the price falls by $c$ at every later date and ends below 0, a contradiction. Also, for $t\ge m$ the monotone $q$ and $\ell$ and $d_t\le c$, $p_t\le b_t\le b_m$ give $b_tr_t\le b_mR(b_m)$. So $b_mR(b_m)\le c$ is enough.
+
+\emph{The date $n$.} Correctors cannot be in at all dates, since the price would fall below 0. Let $n\ge1$ be the first date with $x_n=0$. Then all falls up to $n$ are $c$, so $p_n=b_n$ and $p_t=b_n+c(n-t)$, and $p_1\le b$ gives $n\le1+b/c$. Since $d_n=c$ and $p_n=b_n$, the push of the next date is $b_n(1-R(b_n))$. As $p_{n+1}\le b_{n+1}$ and the fall from $n$ to $n+1$ is at most $c$, $b_nR(b_n)=b_n-b_{n+1}\le b_n-p_{n+1}\le c$. By the step above nobody corrects from $n$ on. All $r_t\le R(b)<1$, so $b_t>0$.
+
+\emph{(a)} If $n=1$, then $b_1=b$ and the last inequality is (\ref{o:eq:border}). If (\ref{o:eq:border}) holds, the step with $m=1$ gives $x_t=0$ for all $t\ge1$, so $n=1$. The path is $p_0=b+c$, $p_t=b_t$. Its later falls $b_tr_t$ are at most $c$ (step by step, since then $d_{t+1}=b_tr_t\le bR(b)\le c$), so it is an equilibrium, and the only one.
+
+\emph{(b)} Without correctors $p_0=b+s$ and $p_1=b$, so the push falls from date 1 to date 2 by $b\,(w_Fq(s)+w_T+w_L\ell(b))$, and a corrector gains if this is more than $c$.
+
+\emph{(c)} While correctors are in, $r_t=R$ is constant, so $b_t=b(1-R)^{t-1}$ for $t\le n$. We have seen that $b_nR\le c$. If $b_jR\le c$ held for some $j$ with $1\le j<n$, the step with $m=j$ would give $x_j=0$, against the choice of $n$. So $n$ is the first such date. Conversely, for this $n$ the pushes fall by more than $c$ at each step from 1 to $n$, so $p_t=b_n+c(n-t)<b_t$ for $1\le t<n$. From $n$ on the falls are at most $c$. So the path is an equilibrium.
+
+\emph{(d)} Below the border this is (a). Let $bR(b)>c$. Then $b>c$. For $0<y\le b$ let the price start at $p_1=y$ and fall by $c$ each date, let the pushes follow (\ref{o:eq:learn}) with $d_t=c$, and let $X_t(y)=b_t-p_t$ as long as $p_t\ge0$. Each $X_t$ is continuous in $y$. For $y$ just below $b$, $X_2(y)<0$, since $X_2(b)=c-bR(b)<0$. For $y<c$ only $X_1=b-y>0$ is defined. Let $y^*$ be the infimum of all $y$ for which some $X_t(y)\le0$. There are at most $1+b/c$ dates to look at, so by continuity some $X_t(y^*)\le0$, and none is negative, since it would also be negative at slightly smaller $y$ (at such a $t$ the price is $p_t>b_t>0$, so it stays defined). Let $n$ be the first date with $X_n(y^*)=0$. As $y^*<b$, $n\ge2$, and $X_t>0$ before. If $b_n\ge c$, then $X_{n+1}(y^*)=c-b_nR(b_n)\ge0$. If $b_n<c$, then $b_nR(b_n)<c$ anyway. So from $n$ on all falls are at most $c$ with nobody in. With $p_0=y^*+c$ this is an equilibrium; $x_0>0$, since $y^*+c<b+s$.\end{proof}
+
+\emph{How long the error lasts.} The words `for ever' depend on the weights in another way than the pay does.
+\begin{theorem}\label{o:thm:lasting} Let $w_Fq(d)\le\kappa d$ for $0<d\le c$, with $b\kappa<1$. In the equilibria of Theorem~\ref{o:thm:border} the error that is left in the end is positive if and only if $w_T=0$ and $w_L\,\ell(x)=0$ for some $x>0$.\end{theorem}
+\begin{proof} From $n$ on $p_t=b_t$ falls to a limit $L\ge0$. If $w_T>0$, a share of at least $w_T$ leaves at every date, so $L=0$. If $w_L\ell(x)>0$ for all $x>0$ and $L$ were positive, a share of at least $w_L\ell(L)>0$ would leave at every date, a contradiction. Now let $w_T=0$ and $w_L\ell=0$ up to some $g>0$. If $b_t>g$ always, then $L\ge g$. Otherwise from some date on only falls teach, $d_{t+1}\le b\kappa\,d_t$, so the falls and with them the shares that leave have a finite sum, every share is below 1, and $L>0$ as in Theorem~\ref{o:thm:gradual}.\end{proof}
+So the least weight on time ends the error some day, and so does learning from the level if every level teaches a little. This needs a crowd that nobody new joins. If newcomers with the same mistake keep replacing a share of the people, the error need not end, even if everybody learns with time (argued, not proved here). As long as (\ref{o:eq:border}) holds, the pay of the correctors ends at date 1 all the same. What they do then is to make the error last longer:
+
+\begin{proposition}\label{o:prop:longer} Let (\ref{o:eq:border}) hold, let $q(d)=0$ for $d\le c$, and let $x(1-w_T-w_L\ell(x))$ not decrease in $x$ on $[0,b]$. Then at every date $t\ge1$ the price with correctors is at least as high as without them. If moreover $w_Fq(s)+w_T=1$, $w_T>0$ and $w_L=0$, the errors add up to $b(1-w_T)/w_T$ more from date 2 on, and to $s-c$ less at date 0. So the correctors add to the sum of errors exactly if $w_T<b/(b+s-c)$. If instead $w_Fq(s)+w_L=1$, $w_T=0$, $0<w_L<1$ and $\ell(x)=x/b$, then
+\[ \frac{b}{1+\frac{w_L}{1-w_L}(t-1)}\;\le\;p_t\;\le\;\frac{b}{1+w_L(t-1)}\qquad(t\ge1), \]
+and the errors that they add have no finite sum. This third case does not need the condition that $x(1-w_T-w_L\ell(x))$ does not decrease, which holds there only for $w_L\le1/2$.\end{proposition}
+\begin{proof} Let $\varphi(x)=x(1-w_T-w_L\ell(x))$ and let $e_t$ be the price without correctors. Then $p_1=e_1=b$, $p_{t+1}=\varphi(p_t)$ and $e_{t+1}\le\varphi(e_t)$, so $p_t\ge e_t$ follows step by step. In the second case $e_t=0$ and $p_t=b(1-w_T)^{t-1}$ for $t\ge2$, and the sum is a geometric one. At date 0 the price is $b+c$ and not $b+s$. The condition is $b(1-w_T)>w_T(s-c)$. In the third case $e_t=0$ for $t\ge2$. With $u=w_Lp_t/b\le w_L$, $b/p_{t+1}=(b/p_t)/(1-u)$, and $1+u\le1/(1-u)\le1+u/(1-w_L)$. So $b/p_t$ grows by at least $w_L$ and at most $w_L/(1-w_L)$ a date.\end{proof}
+
+\emph{In numbers.} Take the example, $b=10$, $s=20$, $c=2$, let only falls of 15 or more teach, $\ell(p)=p/10$, and $w_F=1-w_T-w_L$. The border is $w_T+w_L=0.2$. Without correctors the fall of 20 teaches everybody, and the error is 0 from date 2 on. With correctors:
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+ & $w_L=0$ & $w_L=0.05$ & $w_L=0.1$ & $w_L=0.3$\\ \midrule
+$w_T=0$ & 1 / 10.0 & 1 / 6.8 & 1 / 5.1 & 2 / 2.4\\
+$w_T=0.05$ & 1 / 6.3 & 1 / 4.5 & 1 / 3.4 & 2 / 1.7\\
+$w_T=0.1$ & 1 / 3.9 & 1 / 2.9 & 1 / 2.2 & 2 / 1.2\\
+$w_T=0.3$ & 3 / 0.4 & 3 / 0.3 & 3 / 0.3 & 3 / 0.2\\ \bottomrule
+\end{tabular}\end{center}
+The first number is the date from which nobody corrects, the second the error that is left at date 10 \numbers. The program \texttt{learn.py} searches for equilibria from the definition, without the theorem, and tests free entry at every date of every path that it finds. In 522 choices of the weights and functions, none of them on the border itself, it found exactly one equilibrium without chance each time, on the side of the border that the theorem says. That there is only one also above the border when the level teaches is computed and not proved.
+
+\emph{A known day.} If all give up together at a date $N$ that is known, the pay is put off and not ended.
+\begin{proposition}\label{o:prop:clock} Let the push be $b$ up to date $N$ and 0 from $N+1$ on, unless a fall of at least $k>c$ comes first, and let $s>c$. The only equilibrium without chance has $p_t=\min\{b,\,c(N+1-t)\}$ for $1\le t\le N+1$ and $p_0=p_1+c$. If $cN\ge b$, nobody corrects at date 1, and correctors come back for the last dates, when $c(N+1-t)<b$.\end{proposition}
+\begin{proof} Falls are at most $c<k$, so none teaches. From $N+1$ on the price is 0 by Lemma~\ref{o:lem:band}. At $1\le t\le N$ either $x_t>0$ and $p_t=p_{t+1}+c<b$, or $x_t=0$ and $p_t=b\le p_{t+1}+c$. In both cases $p_t=\min\{b,p_{t+1}+c\}$, which gives the prices backwards from $N+1$. As $s>c$, $x_0>0$ and $p_0=p_1+c$.\end{proof}
+
+\emph{If a low price teaches.} People may instead learn from a price that has sunk, as those do who count what they have lost. Then $\ell$ does not increase. Let $\ell(b)=0$, $w_T=0$ and $q(c)=0$. The path $b+c,b,b,\dots$ is still an equilibrium, since at the price $b$ nothing teaches. It is the only one without chance if $b\,w_L\sup\ell\le c$, by the step in the proof of Theorem~\ref{o:thm:border}. Beyond that the correctors can become the teachers. Let $\ell$ be 0 from the price 9 on, 1 up to 6 and straight between, and $w_L=0.6$. Then there is a second equilibrium with the prices $7.6,5.6,3.6,1.6,0.64,\dots$: correctors sell more, the lower price drives the crowd out, and its leaving pays them \numbers. Here the result dies as the only outcome.
+
+Not examined: equilibria with chance, and news, in this section \open.
+
+\section{Attacks on the result}\label{o:sec:attacks}
+\begin{center}\small
+\begin{longtable}{@{}L{3.7cm}L{7.9cm}L{2.7cm}@{}}\toprule
+What is changed & What happens & How sure\\ \midrule\endhead
+No bill, $c=0$ & The crowd is still not taught if $b<k$. But any constant price from 0 to $b$ is then an equilibrium, the right one too. & argued\\[3pt]
+A bill at or above the threshold, $c\ge k$ & The theorem does not apply. In the example with $c=16$ the crowd learns and the price becomes right. A dearer bill cures the error. & computed on a grid\\[3pt]
+A limit $X$ on what all correctors together may sell; example & $X\le5$: the error always heals. $6\le X\le13$: both outcomes. $X\ge14$: it never heals. More money for correcting makes the price worse. & computed on a grid\\[3pt]
+One large corrector, from date 0 & Leaves the price high, lets it crash and earns 222, against 100 without teaching the crowd. The error heals. The result needs many small correctors. & computed\\[3pt]
+One large corrector who comes later & Teaching the crowd costs more than it brings (at best $-56$). The error stays. & computed\\[3pt]
+Correctors come one date late & The price is 30, then at most 10. The crowd learns. The result needs correctors who are there in time. & argued\\[3pt]
+The crowd also learns with time, or from how wrong the price is & Correctors still leave at date 1 as long as this learning, together with what a fall of the size of the bill teaches, moves the price by no more than the bill for a date. But if nobody new joins the crowd, the error then fades and does not last for ever, unless time teaches nothing and small errors teach nothing. & Theorems~\ref{o:thm:border} and~\ref{o:thm:lasting}\\[3pt]
+The value is handed over with chance $\delta$ a date & If $\delta b\le c$, the same path until that day, with $p_0=c+(1-\delta)b$. If $\delta b>c$, correctors stay and hold the price at $c/\delta$. & derived, not written out\\[3pt]
+The mistake does not depend on past prices & Correctors cannot end their own pay. & Theorem~\ref{o:thm:limit}\\ \bottomrule
+\end{longtable}\end{center}
+The correctors do make the price better at date 0, 12 and not 30. The harm is what comes after.
+
+\section{Do people learn in this way?}\label{o:sec:evidence}
+The model needs one thing of the crowd: a large fall ends the mistake, and a small one does not. Theorem~\ref{o:thm:large}, for a large mistake, and the results of Sections~\ref{o:sec:gradual} and~\ref{o:sec:differ} need more, namely that a slow fall teaches less than a sharp one of the same size. We found no study that compares, in a market, how many give up a mistaken belief after a sharp and after a slow fall of the same total size. What we found is near it. Most of it we know from abstracts or summaries only.
+
+\emph{For it.} In an experiment with 109 students who guessed numbers, people learned faster after an abrupt change and stayed slow when the same change came in steps \known{\citealp{liangetal2023}; abstract and design read}. No thing was traded there. Prices of shares behave as if investors attended less to news that comes in small pieces \known{\citealp{dagurunwarachka2014}; abstract}. In market experiments bubbles have become rare when enough of the traders have lived through some \known{\citealp{dufwenberglindqvistmoore2003}; abstract and passages}, but not always: elsewhere they do not vanish with experience \known{\citealp{kopanyiweber2018}; abstract}.
+
+In records of brokers' clients people were more likely to sell a share with a large loss than one with a small loss if they had bought it a short while before; after a longer time the size of the loss made little difference \known{\citealp{bendavidhirshleifer2012}; passages in a summary}. That speaks for a fall that is large and recent.
+
+\emph{Against it.} In an experiment with 111 investors both a larger loss and a \emph{longer time} with a loss made people adapt and expect less \known{\citealp{leekraeussllucaspaas2008}; abstract and passages}. So slow losses teach too. After large falls few seem to leave at once: a report of the American fund industry (Rea and Marcis, Investment Company Institute) puts the owners of share funds who sold in the six weeks after the crash of October 1987 at about one in twenty, and shows money leaving such funds all through the years 1971 to 1982 \known{summary read}.
+
+Our reading: that a larger fall teaches more is plausible. That there is one sharp threshold is not. The versions with a gradual crowd and with people who differ are nearer to what is reported. How large any of this is has not been measured, as far as we found \open.
+
+\emph{What would refute it.} (1) People give up the mistake after a certain time, or when told the value, and the price has no part in it at all. Then Theorem~\ref{o:thm:limit} applies and correctors cannot end their own pay. If time teaches beside the fall, Theorem~\ref{o:thm:border} says how much of it the result bears. (2) As many give up after a fall of the size of the bill as after one of the size of the push. (3) For Theorem~\ref{o:thm:large} and Sections~\ref{o:sec:gradual} and~\ref{o:sec:differ} only: with the same total fall, as many or more give up in the group where it is slow. Theorem~\ref{o:thm:total} would survive that. A test needs two groups who hold the same mistaken belief, see the same total fall, at once or in steps, and are asked for their estimate and allowed to sell.
+
+\section{What was known}\label{o:sec:known}
+That a foreseen change of a price cannot exceed the cost of holding is old. A sharp fall can end a bubble by changing beliefs, and in \citet{abreubrunnermeier2003} a fall that does not end the bubble strengthens it for a while (passages read). In \citet{degrauwegrimaldi2004} those who go by the value give up after a large push and the price stays wrong, by simulation, with fixed rules and, in the parts that we read, without a bill or free entry (pages 4 and 11 to 15 read). In \citet{boehlhommes2025} the cost drives those with perfect foresight out near the value; a bubble grows and bursts when they return. They also have a lasting wrong price, chosen by what is expected of the far future (main text read). In \citet{difrancescohommes2025} speculators act before the burst and dampen the swings. Prices are then further from the value than with traders who go by the value, though slightly nearer than with no speculators (main text read). In \citet{bianchijehiel2025} the exit of rational investors is the signal that makes the others leave, and more rational investors can under some conditions lengthen a bubble; every bubble ends there (main text read, without the proofs).
+
+That people turn to the value more often when the price has gone far from it is an old part of models with followers and value traders, for instance \citet{frankewesterhoff2012} (abstract and summary read); there is no bill and no free entry in what we read of it.
+
+We looked for a model in which correctors with foresight, free entry and a running bill take away the event that would have ended a visible error, are then no longer paid, and leave, and for a proof that this cannot be. We did not find either. Many works we saw only as summaries.
+
+\section{How far this has been checked}\label{o:sec:checked}
+Lemmas~\ref{o:lem:band} and~\ref{o:lem:fall} and Theorems~\ref{o:thm:main}, \ref{o:thm:large} and~\ref{o:thm:limit} were read line by line by a second AI system. Theorems~\ref{o:thm:total}, \ref{o:thm:risk}, \ref{o:thm:gradual} and~\ref{o:thm:differ} and Lemma~\ref{o:lem:dstar} were read in the same way by another AI session, which found that they hold and asked for corrections that are made here. The proofs of Lemma~\ref{o:lem:dstar} and Theorem~\ref{o:thm:gradual} were then made fuller as a second reader proposed. Section~\ref{o:sec:time} was added after that. It was read line by line by the same other AI session, which found that its theorems, its propositions and the case in which a low price teaches hold. That session also ran \texttt{learn.py} with the same output and found the sixteen cases of the table again with a program of its own. No human referee has seen any of it. For whole numbers and a last date, programs list all equilibria without chance: \texttt{check.py} for the main model, \texttt{memory.py} for the crowd that counts the whole fall (five cases), \texttt{robust.py} for people who differ (twelve cases) and for one gradual crowd. In every case that a theorem covers they find one equilibrium, the one stated. \texttt{robust.py} also gives the numbers of Sections~\ref{o:sec:risk} to~\ref{o:sec:differ}, and \texttt{learn.py} those of Section~\ref{o:sec:time}. Their output lies beside them.
+\bibliographystyle{plainnat}\bibliography{sources}
+\end{document}

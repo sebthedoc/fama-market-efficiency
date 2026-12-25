@@ -1,0 +1,2 @@
+Border: out from date 1 iff b(wF q(c)+wT+wL l(b))<=c. Example b=10 s=20 c=2; q smooth = min(1,(d/15)^2)
+  cases 522, against the border or the exit date 0, with several equilibria 0, with none 0

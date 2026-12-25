@@ -1,0 +1,81 @@
+[
+ {
+  "result": "7.E",
+  "first": "speaks against",
+  "now": "mixed",
+  "ground": "page",
+  "condition": "What was written down as speaking against is \"One and two leave about the same error\". In the laboratory one who knew left clearly more than two. But the prediction that the error \"falls much more than from two to many\" was not found either, so it is mixed.",
+  "where": "Stoeckl, pp. 9-10 and Table 2, p. 22; Bossaerts and others, Table 1, p. 33; READING.md, point 2"
+ },
+ {
+  "result": "7.E",
+  "study": "stockl2014",
+  "first": "speaks against",
+  "now": "mixed",
+  "ground": "page",
+  "condition": "What was written down as speaking against is \"One and two leave about the same error\". The study has less error with two than with one (p = 0.005). Against us stays that the second took away 4.3 and the third and fourth together as much again, where we expect that it \"falls much more than from two to many\".",
+  "where": "working paper of 2013, pp. 9-10 and Table 2, p. 22; READING.md, point 2"
+ },
+ {
+  "result": "7.E",
+  "study": "bossaerts2014",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The prediction is for a number who know that \"goes from one to two\". No market here had a single one who knew; the least was two.",
+  "where": "undated draft, Table 1, p. 33; READING.md, point 2"
+ },
+ {
+  "result": "7.F",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The file says: \"7.A to 7.C are about errors that everybody can see, 7.D to 7.F about errors that only some can see.\" Both studies that carried the first verdict are about errors that everybody can see. The bridge by which we had carried them over to hidden errors was wrong.",
+  "where": "Ofek and others, Table 6, p. 46; Le, Table 4, p. 8; READING.md, point 1, and last look, points 1 and 2"
+ },
+ {
+  "result": "7.F",
+  "study": "ofek2004",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The file says: \"7.A to 7.C are about errors that everybody can see, 7.D to 7.F about errors that only some can see.\" The gaps between shares and their options can be seen by all. The unwelcome part is now counted under 7.B, where the same study speaks against us.",
+  "where": "NBER working paper 9423, Table 6, p. 46; READING.md, point 1, and last look, point 2"
+ },
+ {
+  "result": "7.F",
+  "study": "le2026",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The file says: \"7.A to 7.C are about errors that everybody can see, 7.D to 7.F about errors that only some can see\", and it asks for \"at least two waits and an error in like units\". These errors can be seen in the record of past bets, and the measure, the slope less one, is ours and no error in per cent of a price.",
+  "where": "preprint, Table 4, p. 8; READING.md, point 1"
+ },
+ {
+  "result": "7.B",
+  "study": "gemmillthomas2002",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The condition is \"The value is known to all and paid at the end\", and the prediction is for \"claims that are paid at their value\". A fund has no day on which it pays its value. The first figure also rests on a straight line that the authors assume.",
+  "where": "authors' version, p. 19 and Table IV, p. 31; READING.md, point 4"
+ },
+ {
+  "result": "7.B",
+  "study": "leeshleiferthaler1991",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "The condition is \"The value is known to all and paid at the end\". A fund has no day on which it pays its value, and without one the separate errors can stay by our own account too.",
+  "where": "pp. 89-90; READING.md, point 4"
+ },
+ {
+  "result": "7.A",
+  "study": "rime2022",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "page",
+  "condition": "The prediction is that \"gaps that were nearly closed grow many times over\", and the file says \"A study must say how much correctors could still take\". The small and the wide gap that we had compared are one gap, printed for two kinds of bank. Between currencies the smaller open gaps did not grow more in proportion, and how much money went is not known.",
+  "where": "Tables 5 and 6, pp. 27 and 29; READING.md, point 3"
+ }
+]

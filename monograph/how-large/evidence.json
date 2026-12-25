@@ -1,0 +1,1036 @@
+{
+ "chapter": 7,
+ "title": "How large errors get",
+ "searched_until": "2026-12-25",
+ "lead": "When American price steps were made larger, the spread, which small orders pay, became wider, and yet prices moved less at earnings news, where we had predicted a larger error. By our own rule that counts against us. So do visible gaps that move with demand and with the money at hand, which our result on free entry denies. Three results come out mixed, and two could not be tested, among them the growth of a hidden error with the wait. No study meets all conditions of a theorem, so none is refuted.",
+ "results": [
+  {
+   "id": "7.G",
+   "name": "How the error answers when correcting becomes dearer",
+   "place": "7.3.12",
+   "sentence": "If the cost of correcting changes by a factor, the typical error changes by a power of that factor, which over all our models lies between 0 and 1.",
+   "conditions": "The whole cost of the kind that changed is known, and the error is a distance from a worth that is seen at the same time or later.",
+   "predicts": "A charge for each trade: a power of 1 where many know the gap, and one third where few know something hidden. A yearly cost with free entry: one half.",
+   "would_refute": "A power clearly below 0 or clearly above 1. Fewer than four episodes that can be read also count as a failure.",
+   "rivals": [
+    {
+     "name": "Fama",
+     "expects": "No error beyond the cost of a trade, so a power of 1 for a charge."
+    },
+    {
+     "name": "Usual view of market quality",
+     "expects": "Dearer trading makes prices worse, the same sign as here."
+    },
+    {
+     "name": "Dearer trading leaves more to those who search",
+     "expects": "A larger price step slows fast traders and pays others for finding out, so prices can get better: a power below 0."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "By the rule that we wrote down beforehand it counts against us. Only three episodes could be read where we had asked for four, and by our rule that is too few to pass, whatever they show. In the only one that touches hidden knowledge a wider spread went with a smaller error, though only just two standard errors below zero. For one American fund the figure came near to the prediction for a charge, with the cost in dollars; for the other it had the wrong sign, and with other influences held fixed the authors find larger gaps for both. For a yearly cost we found no study with a known change of the cost and an error before and after. These predictions were written down on 24 December 2026.",
+   "studies": [
+    {
+     "key": "leewatts2018",
+     "cite": "Lee and Watts (2018)",
+     "sample": "Small American firms whose shares had to be quoted in larger steps, 2016 to 2018",
+     "finding": "The spread, which small orders pay, became wider, and yet prices moved less when earnings were announced. By the average spread that is a power of -0.23 with a standard error of 0.11, by the spread of the median firm -0.09 with 0.04. We had predicted one third.",
+     "where": "working paper of 9 October 2018, Tables 1, 3 and 4, pp. 47-51; the powers are ours",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "By our own rule it counts against us, though it lies only just two standard errors below zero, and less than two for the move over days 0 to 5. The move stands in for the error, and we remembered the direction when we wrote the prediction. The paper cites two studies (p. 11) that found lower trading costs for institutions, so the cost of large orders may have fallen.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.2139/ssrn.3263778",
+     "in_table": true
+    },
+    {
+     "key": "chenchouchung2009",
+     "cite": "Chen, Chou and Chung (2009)",
+     "sample": "Two American index funds against index futures, before and after prices in cents, 2001",
+     "finding": "For the fund on the Nasdaq 100 the gap grew from 0.33 to 0.39 per cent though the spread fell: a power of -1.7, or -0.25 with the spread in dollars. For the fund on the S&P 500 it shrank from 0.094 to 0.084 per cent: 0.96 with the spread in dollars, and none can be formed in per cent of the price. With other influences held fixed the authors find larger gaps for both. We had predicted 1.",
+     "where": "Table I, p. 167; the powers are ours",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "One fund comes near to our 1, with the cost in dollars, and the other has the wrong sign. The study gives no error for these powers.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1002/fut.20357",
+     "in_table": true
+    },
+    {
+     "key": "leewoopark2017",
+     "cite": "Lee, Woo and Park (2017)",
+     "sample": "Korean index futures against shares, a tax of 0.3 per cent on sales, 2009 to 2010 and 2012 to 2013",
+     "finding": "After the tax the average gap in index points grew by 4 and by 9 per cent. That is a power of 0.03 to 0.32 for the average gap, and 0.07 to 0.90 for the median one, if trading had cost 0.1 to 1 per cent before. We had predicted 1.",
+     "where": "Table 4, p. 474; the powers are ours",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "In points of the index the gap grew, as predicted, but mostly far too little; in per cent it may not have grown in the first episode. What trading had cost before is not told, and there is no error for these powers.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.26845/kjfs.2017.03.46.2.459",
+     "in_table": true
+    },
+    {
+     "key": "frino2022",
+     "cite": "Frino and others (2022)",
+     "sample": "European index future against a fund, monthly fees for connection cut in February 2014",
+     "finding": "Fees for some lines fell by 11 to 21 per cent. Openings for a gain between the two became fewer (8.6 a day) and shorter (17 seconds), and the gain a day fell, not quite clearly (p = 0.056).",
+     "where": "read through the thesis of Kovacevic, Tables 4.3 to 4.5, pp. 109-113; fees in Eurex circular 261/13",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The nearest that we found to a standing cost with a known change. It is doubtful whether those who close the gap used these lines, since the thesis speaks of traders outside the computer rooms of the exchange. The size of the gap is not printed, so no power can be formed, and other things changed in the same weeks.",
+     "known_before": "no",
+     "open_address": "https://figshare.mq.edu.au/articles/thesis/Empirical_investigation_of_futures_markets_quality_the_role_of_queue_length_information_costs_and_technological_improvements/23929731",
+     "in_table": false
+    },
+    {
+     "key": "poshakwale2018",
+     "cite": "Poshakwale and others (2018)",
+     "sample": "Malaysian index future, smaller price steps from August 2009",
+     "finding": "The gap fell to 0.30 and to 0.42 of what it had been.",
+     "where": "accepted manuscript, Table 2; the ratios are ours",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The right direction, but the change of the cost is not given. Both expect it.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1007/s11156-018-0777-7",
+     "in_table": false
+    },
+    {
+     "key": "albuquerque2020",
+     "cite": "Albuquerque, Song and Yao (2020)",
+     "sample": "The same American trial of larger steps, 2016 to 2017",
+     "finding": "For shares with small spreads the short-lived pricing error rose by 0.020 to 0.028, standard errors 0.005 to 0.006.",
+     "where": "draft of November 2017, Table 7, p. 56",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It points the other way from Lee and Watts. But it measures reversals within seconds, which we had ruled out beforehand, since our errors leave none.",
+     "known_before": "no",
+     "open_address": "https://www.runi.ac.il/media/sseknk1u/the-price-effects-of-liquidity-shocks-a.pdf",
+     "in_table": false
+    },
+    {
+     "key": "chungleerosch2020",
+     "cite": "Chung, Lee and Rösch (2020)",
+     "sample": "The same American trial",
+     "finding": "The abstract speaks of an improvement in pricing efficiency under the larger step.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It points against us, as Lee and Watts do, but the abstract has no figure.",
+     "known_before": "no",
+     "open_address": "https://ideas.repec.org/a/eee/jfinec/v136y2020i3p879-899.html",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "The spread, which small orders pay, became wider for small American firms, and yet prices moved less at earnings news, against our prediction. One of two American funds came near to it. We could read three episodes where our rule asked for four."
+  },
+  {
+   "id": "7.A",
+   "name": "The gap is what the shared mistake moves the price, less what correctors can take",
+   "place": "7.3.1",
+   "sentence": "If correctors have a given amount of money, the average gap is at least what the shared mistake still moves the price after they have taken their part, and near full correction a loss of money is felt out of all proportion.",
+   "conditions": "Demand in proportion to the mistake, a given amount of correcting money without fear of risk, and every unit left over moving the price alike.",
+   "predicts": "Hardly a gap while correctors have room, and a growing one from there on. When they lose money, gaps that were nearly closed grow many times over, and wide ones by little in proportion.",
+   "would_refute": "A gap that opens in proportion from the first unit although correctors have room, or one that stays closed when half of their money goes and none was to spare.",
+   "rivals": [
+    {
+     "name": "Fama",
+     "expects": "Demand without news moves nothing for long."
+    },
+    {
+     "name": "Correctors who fear risk, inelastic markets",
+     "expects": "The gap grows in proportion from the first unit."
+    },
+    {
+     "name": "Limits of arbitrage",
+     "expects": "The same as here for both signs."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "Lack of trouble while there is room, and trouble once it is used up, has been seen for American government bonds after 2014, but not from 2005 to 2013. When banks lost a source of dollars in 2016, open gaps between currencies grew to about three times their size, the smallest of them least. That a loss of money widens gaps others expect too. No study shows how much of the demand was a mistake.",
+   "studies": [
+    {
+     "key": "rime2022",
+     "cite": "Rime, Schrimpf and Syrstad (2022)",
+     "sample": "Dollars borrowed directly against dollars through currency swaps, six currencies, 2013 to 2016; a rule for American money funds took a source of dollars away in 2016",
+     "finding": "When the source dried up, what the best banks could earn, on the middle day, grew from 7 to 19 hundredths of a per cent for the pound, from 19 to 52 for the franc and from 20 to 62 for the yen, that is about 3 times in each. For the euro, where there had been none, it was 31. For the Australian and Canadian dollar no gain appeared.",
+     "where": "Norges Bank working paper 15/2017, Tables 5 and 6, pp. 27, 29; the ratios are ours",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A loss of money widened gaps, which both expect. Of the open gaps the smallest did not grow more in proportion, as we would expect. How much money went is not known, and the demand for dollars may have changed too.",
+     "known_before": "no",
+     "open_address": "https://www.norges-bank.no/contentassets/7426ff5a076d44e0acde815723b698c0/working_paper_15_17.pdf",
+     "in_table": false
+    },
+    {
+     "key": "duffie2023",
+     "cite": "Duffie and others (2023)",
+     "sample": "American government bonds, daily, 2005 to 2022",
+     "finding": "From 2017 to 2022 trading hardly became harder until dealers used about 30 per cent of their capacity, and then ever faster (44 per cent explained). The years 2014 to 2022 bend the same way (25 per cent). From 2005 to 2013 the curve bends the other way (7 per cent).",
+     "where": "Figure 5, p. 8, text p. 10, Figure D.7, p. 57",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The later years have the bend that we expect and that correctors who fear risk would not give. The earlier ones, measured with fewer of the measures of capacity, do not, and what is measured is mostly the ease of trading.",
+     "known_before": "no",
+     "open_address": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1070.pdf",
+     "in_table": true
+    },
+    {
+     "key": "dutepperverdelhan2018",
+     "cite": "Du, Tepper and Verdelhan (2018)",
+     "sample": "Ten currencies against the dollar, daily, 2000 to 2016",
+     "finding": "At the end of a quarter, when banks show their books, the gap over one week was 1.6 hundredths of a per cent wider before 2007, with a standard error of 1.0. After 2007 it was 9.5 wider than that, and after 2015 a further 37.",
+     "where": "manuscript of November 2016, Table 6, p. 63",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The same days did little while banks had room. That is as here, and as limits of arbitrage expects: both expect it. How much room there was is not measured.",
+     "known_before": "no",
+     "open_address": "https://www.haas.berkeley.edu/wp-content/uploads/Du_Tepper_Verdelhan_Nov12_2016_Manuscript.pdf",
+     "in_table": false
+    },
+    {
+     "key": "mitchellpulvino2012",
+     "cite": "Mitchell and Pulvino (2012)",
+     "sample": "American convertible bonds and other small gaps, 1990 to 2010",
+     "finding": "Convertible bonds were 0.2 per cent too cheap on average until August 2008, and 10.9 per cent in November 2008.",
+     "where": "draft of 2010, p. 12",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A nearly closed gap grew many times over when lenders withdrew from hedge funds. But in that autumn demand, risk and money changed together, and a crisis cannot tell, as we wrote beforehand.",
+     "known_before": "not known",
+     "open_address": "https://conference.nber.org/confer/2010/Risks10/Mitchell_Pulvino.pdf",
+     "in_table": false
+    },
+    {
+     "key": "dufwenberg2005",
+     "cite": "Dufwenberg, Lindqvist and Moore (2005)",
+     "sample": "Laboratory, six traders in each of ten markets",
+     "finding": "When two or four of the six traders were experienced, prices followed the value better than when all were new (p = 0.063 in each case).",
+     "where": "working paper version, Tables 2 and 3, pp. 11-12",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Fewer mistaken people with the same number and money: the direction is ours, and every account of mistakes expects it. That experienced traders know the value is not shown.",
+     "known_before": "no",
+     "open_address": "https://ifn.se/media/cyhjwm21/wp588.pdf",
+     "in_table": false
+    },
+    {
+     "key": "portersmith2003",
+     "cite": "Porter and Smith (2003)",
+     "sample": "Laboratory, three informed among inexperienced traders, two markets",
+     "finding": "The informed sold until they could sell no more, and only then was the price carried away.",
+     "where": "manuscript, Table 2, p. 11, and p. 14",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It shows correction that runs out of room. Limits of arbitrage expects it too, and there were two markets.",
+     "known_before": "no",
+     "open_address": "https://www.cs.princeton.edu/courses/archive/spr08/cos444/papers/porter-smith03.pdf",
+     "in_table": false
+    },
+    {
+     "key": "lewis2024",
+     "cite": "Lewis, Munyan and Verwijmeren (2024)",
+     "sample": "American convertible bonds, autumn 2008",
+     "finding": "Sellers could largely avoid selling at fire-sale prices, although selling at once cost more than 10 per cent.",
+     "where": "abstract and p. 1927",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It limits what the figure of Mitchell and Pulvino can mean.",
+     "known_before": "not known",
+     "open_address": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F6DE9274FD97DE3DB142D9B5327BB353/S0022109023000583a.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "American government bonds became hard to trade only once dealers' room was used up, as we expect, but from 2005 to 2013 the curve bends the other way. Of the open gaps between currencies the smallest did not grow most, though we would expect it."
+  },
+  {
+   "id": "7.B",
+   "name": "With free entry, cost and risk set the visible error, and not the size of the mistake",
+   "place": "7.3.3",
+   "sentence": "If anybody may correct at a bill and is paid the value, the mean square of the error is twice the bill, times the dislike of risk, times the variance of the value; with many shares what is left is mostly what they share.",
+   "conditions": "The value is known to all and paid at the end, correctors decide before they know the error, there is no net supply, and mistakes have nothing to do with the news.",
+   "predicts": "Larger errors where the value swings more; the same lasting error for a larger mistake; and errors of single claims that are mostly shared.",
+   "would_refute": "An error that lastingly grows with the mistake at the same cost and risk, where anybody could come; or single errors that are mostly their own.",
+   "rivals": [
+    {
+     "name": "Noise trader risk, a fixed group of correctors",
+     "expects": "A larger mistake, a larger error."
+    },
+    {
+     "name": "Fama",
+     "expects": "No error. What prices share is pay for shared risk."
+    },
+    {
+     "name": "Limits of arbitrage, each share by itself",
+     "expects": "Errors of single shares stay, largest where their own risk is large."
+    },
+    {
+     "name": "Kozak, Nagel and Santosh",
+     "expects": "What is left lies along common movements, the same as here."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "Lasting gaps move with the demand for a claim and with the money of hedge funds, and by this result neither should count. Between shares and their options, gaps are smaller where the value swings more, the opposite of what we expect. Where shares are not dear to borrow the gaps hardly grow with the wait, and we expect a power of one half. Gaps of many kinds move together only weakly. A fixed group of correctors, or money that is slow to come, does better. In some of these markets entry was not free, so the theorem is not refuted, but it does not describe them.",
+   "studies": [
+    {
+     "key": "borio2016",
+     "cite": "Borio and others (2016)",
+     "sample": "Three currencies against the dollar, monthly, 2006 to 2017",
+     "finding": "The more dollars were wanted through swaps, the wider the gap stayed, clearly for all three currencies (t 4.8, 15.6 and 9.2).",
+     "where": "BIS working paper 590, Table VII, p. 52, and p. 23",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "A lasting demand moves a gap that all can see and that is paid on a known day. The study shows that entry was not free, but our result is offered for real markets. Text and table disagree about the size, so we print none.",
+     "known_before": "no",
+     "open_address": "https://www.bis.org/publications/working-paper-590-failure-covered-interest-parity-fx-hedging-demand-and-costly-balance-sheets.pdf",
+     "in_table": true
+    },
+    {
+     "key": "ofek2004",
+     "cite": "Ofek, Richardson and Whitelaw (2004)",
+     "sample": "American shares against their options, 118 days, 1999 to 2001",
+     "finding": "Gaps, counted with their sign, were smaller for shares whose price swings more (-1.24, standard error 0.07), with the lending fee held fixed. For shares that were not dear to borrow the gap hardly grew with the wait: 0.14, 0.16 and 0.17 per cent (Table 6, p. 46).",
+     "where": "NBER working paper 9423, Table 3, column 3, p. 42, and Table 6, p. 46",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "The value is paid on a known day, and we expect larger gaps where it swings more. The right to exercise early may play a part, though the authors had taken off an estimate for it. A longer wait lets the value swing more, and we expect the gap to grow with the root of the wait. A cost of trading that is paid once for each unit would leave it as it is.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1016/j.jfineco.2003.05.008",
+     "in_table": true
+    },
+    {
+     "key": "fleckenstein2014",
+     "cite": "Fleckenstein, Longstaff and Lustig (2014)",
+     "sample": "Two kinds of American government bond with equal payments, 66 months, 2004 to 2009",
+     "finding": "In months in which the money of hedge funds grew by one per cent more, the gap narrowed by 2.27 hundredths of a per cent (t = -2.32). Changes of four other gaps explain 62 per cent of its changes, some with opposite signs.",
+     "where": "Table V, p. 2183, and Table VI, p. 2186",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "With free entry the amount of money drops out, and here it counts. But these are changes from month to month, and our result is about what is left once correctors have had time to come.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.1111/jofi.12032",
+     "in_table": true
+    },
+    {
+     "key": "siriwardane2022",
+     "cite": "Siriwardane, Sunderam and Wallen (2022)",
+     "sample": "29 kinds of small gap that specialists trade against, daily",
+     "finding": "Two of them move together with a correlation of 0.21 on average. When a source of money dried up in 2016, those that needed it grew by 0.12 per cent a year against the others.",
+     "where": "draft of September 2022, pp. 3, 25",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "We expect what is left to be mostly shared, and money not to count. Each kind has its own lenders and traders, so entry was not free across them, and kinds of trade are not single claims.",
+     "known_before": "not known",
+     "open_address": "https://conference.nber.org/conf_papers/f174791/f174791.pdf",
+     "in_table": true
+    },
+    {
+     "key": "gemmillthomas2002",
+     "cite": "Gemmill and Thomas (2002)",
+     "sample": "The largest British closed-end fund, 1970 to 1999; and 158 funds, 1991 to 1997",
+     "finding": "The more of the shares private investors held, the smaller the discount, over thirty years (correlation 0.83). On a straight line, which the authors assume, that is 5 per cent where they hold half and 25 where they hold a quarter. Between funds the discount is larger where the holdings are hard to copy (0.087, t 4.16), and smaller for funds more exposed to the common mood (-0.029, t 5.03).",
+     "where": "authors' version, p. 19 and Table IV, p. 31",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Unwelcome: who holds should not matter where anybody may correct. But a fund has no day on which it pays its value, which our result asks for, and the first figure is one fund. The larger gap at larger risk is as we and limits of arbitrage expect, and the last figure goes against noise trader risk.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.1111/1540-6261.00506",
+     "in_table": false
+    },
+    {
+     "key": "leeshleiferthaler1991",
+     "cite": "Lee, Shleifer and Thaler (1991)",
+     "sample": "American closed-end funds, monthly, 1965 to 1985",
+     "finding": "The discounts of two American funds have a correlation of 0.53 on average, and their monthly changes 0.25. For diversified funds it is 0.64 and 0.27.",
+     "where": "pp. 89-90",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Much of the movement is shared, more than limits of arbitrage expects if each share counts by itself, and less than we do. But a fund has no day of payment, and there the separate errors can stay by our own account too.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.1111/j.1540-6261.1991.tb03746.x",
+     "in_table": false
+    },
+    {
+     "key": "lochstoertetlock2023",
+     "cite": "Lochstoer and Tetlock (2023)",
+     "sample": "41 American closed-end funds, monthly, 1994 to 2020",
+     "finding": "The two strongest common movements explain 26 per cent of the monthly changes of a fund's discount.",
+     "where": "working paper of February 2023, p. 24",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Most of the monthly changes are each fund's own, which leans against us. But these are changes and not the error that lasts.",
+     "known_before": "no",
+     "open_address": "https://business.columbia.edu/sites/default/files-efs/citation_file_upload/Lochstoer%20Tetlock%20Feb%2023%20Model-Free%20Mispricing%20Factors_0.pdf",
+     "in_table": false
+    },
+    {
+     "key": "jungshiller2005",
+     "cite": "Jung and Shiller (2005)",
+     "sample": "49 American firms, 1926 to 2001",
+     "finding": "Prices foretell the later dividends of single firms (-0.44, t = -2.11) and not those of all 49 together (0.34, t = 1.79, the wrong sign).",
+     "where": "Cowles paper 1386, Table 1, p. 15",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "More error in the whole than in the single share is what we expect. But the study assumes one constant required return, so a shared error cannot be told from pay for shared risk. We had ruled this out beforehand.",
+     "known_before": "not known",
+     "open_address": "https://cowles.yale.edu/sites/default/files/2022-08/d1386.pdf",
+     "in_table": false
+    },
+    {
+     "key": "rasoolyrozzi2025",
+     "cite": "Rasooly and Rozzi (2025)",
+     "sample": "817 small betting markets, mostly for play money, pushed at random up or down by 5 points, 2024",
+     "finding": "Of a difference of 10 points 7 were left after a month, and 5.6 after two months, standard error 1.4.",
+     "where": "preprint, pp. 18-21 and Table 2",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "A push without news stayed for weeks. But nobody knew the value, so others could take the push for news, and all pushes had one size.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/abs/2503.03312",
+     "in_table": false
+    },
+    {
+     "key": "roesch2017",
+     "cite": "Rösch, Subrahmanyam and van Dijk (2017)",
+     "sample": "About 1,900 American shares, daily, 1996 to 2010",
+     "finding": "The market as a whole explains 3 to 9 per cent of the daily changes in how well a single share is priced.",
+     "where": "draft of June 2016, p. 24",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It leans against us, but it follows the size of the trouble in each share and not the error with its sign.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/rfs/hhw085",
+     "in_table": false
+    },
+    {
+     "key": "garleanu2009",
+     "cite": "Garleanu, Pedersen and Poteshman (2009)",
+     "sample": "American index options, 1996 to 2001",
+     "finding": "Options were dearer when clients wanted more of them (t = 4.7 after 1997).",
+     "where": "draft of October 2005, Table 2, p. 24",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It is what a fixed group of dealers who fear risk would give, and the opposite of free entry. But the right price is taken from a model.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/rfs/hhp005",
+     "in_table": false
+    },
+    {
+     "key": "pontiff1996",
+     "cite": "Pontiff (1996)",
+     "sample": "American closed-end funds",
+     "finding": "Gaps are larger where the holdings are hard to copy. The four causes together explain a quarter of the differences.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The sign is ours and that of limits of arbitrage: both expect it.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.2307/2946710",
+     "in_table": false
+    },
+    {
+     "key": "flynn2005us",
+     "cite": "Flynn (2005), on American funds",
+     "sample": "69 share funds and 123 bond funds, 1991 to 2000",
+     "finding": "The discount was not larger where the holdings are hard to copy (-0.020, t -0.77 for share funds; 0.013, t 0.92 for bond funds). Funds more exposed to the common mood had larger discounts (0.020, t 2.58; 0.031, t 3.91).",
+     "where": "Vassar working paper 71, Table I, p. 27",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Unwelcome twice. The British finding of Gemmill and Thomas, that harder copying goes with a larger discount, is not found again, and the second figure is as noise trader risk expects. But a fund has no day on which it pays its value.",
+     "known_before": "no",
+     "open_address": "https://www.vassar.edu/sites/default/files/2021-07/economics-VCEWP71.pdf",
+     "in_table": false
+    },
+    {
+     "key": "gagnonkarolyi2010",
+     "cite": "Gagnon and Karolyi (2010)",
+     "sample": "506 shares from 35 countries that are also traded in America",
+     "finding": "The gap between the two places was on average 4.9 hundredths of a per cent, with large extremes. The gaps are larger where holding a position costs more, also after the cost of trading and the limits on foreign owners are taken into account.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "That dearer holding leaves a larger gap both expect. The abstract prints no figure for the part played by risk.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.1016/j.jfineco.2010.03.005",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Lasting gaps move with demand and with hedge funds' money, and neither should count. Gaps between shares and options are smaller where the value swings more, the opposite of what we expect. Entry was not always free, so the theorem is not refuted."
+  },
+  {
+   "id": "7.C",
+   "name": "A gap that pays out a part of itself each year has a ceiling",
+   "place": "7.3.4",
+   "sentence": "If whoever holds against a visible gap is paid a fixed part of it each year, the gap cannot be larger than what correctors ask for a year divided by that part, however large the mistake is.",
+   "conditions": "A mistake known to all that fades smoothly, ample money, free borrowing and no lending fee.",
+   "predicts": "Smaller largest gaps where more is paid out; a gap above the ceiling that falls at once when a payout is brought in; and at a strong payout no answer to a stronger mood.",
+   "would_refute": "Gaps that stay well above the ceiling although trade was free and cheap, or largest gaps that are no smaller where much is paid out.",
+   "rivals": [
+    {
+     "name": "Fees that are never earned back",
+     "expects": "The discount falls with the payout too, without any error."
+    },
+    {
+     "name": "Sentiment without correctors",
+     "expects": "The gap follows the mood whatever is paid."
+    },
+    {
+     "name": "Fama",
+     "expects": "No gap."
+    },
+    {
+     "name": "Limits of arbitrage",
+     "expects": "Smaller gaps with a payout, the same sign."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "American funds that promised a high payout had smaller discounts afterwards than like funds that did not, and other accounts expect that too. How dividends go with discounts differs from study to study. Nobody reports the largest gaps by payout, or whether a mood still moves them at a strong payout. So the ceiling itself is not tested.",
+   "studies": [
+    {
+     "key": "flynn2005us",
+     "cite": "Flynn (2005), on American funds",
+     "sample": "69 share funds and 123 bond funds, 1991 to 2000",
+     "finding": "A higher dividend goes with a smaller discount among bond funds (-0.0071, t = -2.52), and not among share funds (0.0059, t = 1.61).",
+     "where": "Vassar working paper 71, Table I, p. 27",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "For share funds the sign is the wrong one, though not clearly, and only 6 per cent is explained. For bond funds it is ours and that of the rivals.",
+     "known_before": "no",
+     "open_address": "https://www.vassar.edu/sites/default/files/2021-07/economics-VCEWP71.pdf",
+     "in_table": true
+    },
+    {
+     "key": "cherkes2014",
+     "cite": "Cherkes, Sagi and Wang (2014)",
+     "sample": "49 American funds that promised a yearly payout, three years before and after, 1995 to 2006",
+     "finding": "Their average discount fell from 10.4 to 8.5 per cent, while that of like funds rose from 9.5 to 12.8. The change in the middle fund was 0.5 up. In a second comparison, 28 funds against matched ones after 2000, the discounts fell by 13.3 and by 8.7 points.",
+     "where": "supplement of the article, Table A8, p. 26",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The difference has our sign, and fees and limits of arbitrage expect it too. Most of it comes from the other funds. Funds promised a payout when large holders pressed them, and that threat can close a gap by itself.",
+     "known_before": "no",
+     "open_address": "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0022109014000544/resource/name/S0022109014000544sup001.pdf",
+     "in_table": false
+    },
+    {
+     "key": "wangnanda2011",
+     "cite": "Wang and Nanda (2011)",
+     "sample": "American closed-end funds",
+     "finding": "At promised payouts of 10 per cent and more a year the discounts disappear.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The sign is ours, and both expect it. A ceiling would leave a gap below it, and here none was left on average.",
+     "known_before": "no",
+     "open_address": "https://ideas.repec.org/a/eee/jfinin/v20y2011i4p589-619.html",
+     "in_table": false
+    },
+    {
+     "key": "kimkimsong2013",
+     "cite": "Kim, Kim and Song (2013)",
+     "sample": "American share funds",
+     "finding": "A promised least dividend lowers the discount. A plan to buy back shares does not.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The first both expect. A plan to buy at the market price is not a payment at the value, so the second is no test.",
+     "known_before": "no",
+     "open_address": "https://ideas.repec.org/a/eee/reveco/v27y2013icp345-356.html",
+     "in_table": false
+    },
+    {
+     "key": "malkielxu2005",
+     "cite": "Malkiel and Xu (2005)",
+     "sample": "59 American share funds, 1999 to 2002",
+     "finding": "A higher dividend went with a smaller discount in all four years, clearly in only two of them, and in none once other things are held fixed.",
+     "where": "working paper of August 2005, Tables 2 and 3, p. 38",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A weak sign that both expect.",
+     "known_before": "no",
+     "open_address": "https://personal.utdallas.edu/~yexiaoxu/CFDDP.pdf",
+     "in_table": false
+    },
+    {
+     "key": "daylixu2011",
+     "cite": "Day, Li and Xu (2011)",
+     "sample": "124 American funds, weeks of a payment, 1993 to 2002",
+     "finding": "The average discount fell from 10.1 to 8.6 per cent around a payment.",
+     "where": "working paper of August 2007, Table 2, p. 42",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "No change of policy and no ceiling. The authors explain it by taxes.",
+     "known_before": "no",
+     "open_address": "https://www.ou.edu/dam/price/Finance/CFS/paper/pdf/92107.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Funds that promised a high payout had smaller discounts afterwards, which other accounts expect too. How dividends go with discounts differs from study to study. Nobody reports the largest gaps by payout, so the ceiling itself is not tested."
+  },
+  {
+   "id": "7.D",
+   "name": "The hidden error depends on when the bill falls due, and more uninformed trading need not make it larger",
+   "place": "7.3.7",
+   "sentence": "Bills paid before the error is seen fix the average error, and bills paid when it is seen fix the largest one; and if costs grow in proportion to what is traded, more uninformed trading brings more informed trading and leaves the possible errors as they were.",
+   "conditions": "Outsiders may come unseen, in small amounts and for a finite time, without fear of risk; what the informed know does not depend on the noise.",
+   "predicts": "An edge at the cost of a trade where correctors pay only by the trade; a different error under a different kind of bill; and no lasting change of the error when uninformed trading rises.",
+   "would_refute": "Errors often and long outside the cost of a trade although all is paid by the trade; or a lasting rise in uninformed trading that makes prices less right or more right.",
+   "rivals": [
+    {
+     "name": "Costs of trade in general",
+     "expects": "An edge at the cost, the same as here."
+    },
+    {
+     "name": "Kyle, Grossman and Stiglitz",
+     "expects": "More noise, the same error, as here."
+    },
+    {
+     "name": "Noise trader risk",
+     "expects": "More noise, larger errors."
+    },
+    {
+     "name": "Usual view of market quality",
+     "expects": "More trade, better prices."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "Whether a lasting change in uninformed trading moves the error is disputed. In Italy it did not, and in France less of it went with calmer prices, which speaks against us. That gaps mostly stay near the cost of a trade everybody expects. For what is most our own, that the kind of bill matters, we found no study.",
+   "studies": [
+    {
+     "key": "foucault2011",
+     "cite": "Foucault, Sraer and Thesmar (2011)",
+     "sample": "French shares, 1998 to 2002; a reform of 2000 made buying on credit dearer for private investors",
+     "finding": "Small trades became rarer by 1.4 per cent of all trades. How far a day's move is taken back the next day became smaller, by 0.11 to 0.20 in the authors' measure (standard errors 0.04 to 0.07), and prices swung less.",
+     "where": "working paper of July 2008, Tables 2 to 4, pp. 33-35",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "We expect less uninformed trading to leave the error as it is, and noise trader risk expects what was found. Moves that are taken back are a sign of error and not the error. The study is held against Chapter 4 as well.",
+     "known_before": "no",
+     "open_address": "https://web.archive.org/web/2016id_/http://www.hec.fr/var/fre/storage/original/application/bbd5e898998b30e0d01ef3903e457b34.pdf",
+     "in_table": true
+    },
+    {
+     "key": "gozluklu2015",
+     "cite": "Gozluklu and others (2015)",
+     "sample": "55 Italian shares, the least order cut to one share, January 2002",
+     "finding": "More small and uninformed orders came in. The pricing error was 0.157 of the price swings before and 0.149 after, no clear change. Informed orders did not clearly change either.",
+     "where": "Table XIV, p. 936, and note 31, p. 937",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The error stayed, as we expect and as noise trader risk does not. But we expect more informed trading as well, and that was not seen, though four weeks are short for people to come.",
+     "known_before": "no",
+     "open_address": "https://didattica.unibocconi.it/mypage/upload/48636_20190206_023043_GOZLUKLU_ET_AL-2015-FINANCIAL_MANAGEMENT.PDF",
+     "in_table": true
+    },
+    {
+     "key": "bloomfield2009",
+     "cite": "Bloomfield, O'Hara and Saar (2009)",
+     "sample": "Laboratory, 96 persons in 8 groups",
+     "finding": "Prices were further from the value in periods in which the uninformed traded more (p = 0.002). A fee on every trade left the error about as it was, and with the fee that link was no longer clear.",
+     "where": "working paper of January 2005, Table 1, p. 44, and pp. 33-34",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It leans against us and towards noise trader risk. But the number of informed traders was fixed, so nobody could come, and how much the uninformed traded was their own choice.",
+     "known_before": "no",
+     "open_address": "https://web.archive.org/web/2020id_/https://archive.nyu.edu/bitstream/2451/26416/2/FIN-05-015.pdf",
+     "in_table": false
+    },
+    {
+     "key": "ahn2014",
+     "cite": "Ahn and others (2014)",
+     "sample": "Japanese shares after smaller least orders",
+     "finding": "More private investors came, and prices told more.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It would speak against us and for the usual view. But trading became cheaper at the same time, and we read no figure.",
+     "known_before": "no",
+     "open_address": "https://ideas.repec.org/a/eee/pacfin/v29y2014icp163-181.html",
+     "in_table": false
+    },
+    {
+     "key": "akram2008",
+     "cite": "Akram, Rime and Sarno (2008)",
+     "sample": "Three currencies against the dollar, every quote, 2004",
+     "finding": "Between 0 and 2.4 per cent of all quotes left a gain after costs, and such spells mostly lasted less than four minutes on average.",
+     "where": "working paper of 2007, pp. 16-17",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Hardly any gap outside the cost of a trade: both expect it. These gaps can be seen by all, and dealers also pay for desks in advance.",
+     "known_before": "not known",
+     "open_address": "https://www.norges-bank.no/globalassets/upload/import/publikasjoner/arbeidsnotater/pdf/arb-2005-12-rev2007.pdf",
+     "in_table": false
+    },
+    {
+     "key": "barbon2026",
+     "cite": "Barbon and Ranaldo (2026)",
+     "sample": "Crypto exchanges, hourly, 2021 to 2023",
+     "finding": "Where a trade costs a fixed amount, gaps between three currencies were wider by 4.2 to 4.8 hundredths of a per cent when that amount was higher by its usual swing (t 2.9 to 6.8).",
+     "where": "preprint, Table IV, p. 43",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A dearer trade, a wider gap: both expect it. Only averages are given, and not how often a gap lay outside the cost.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/pdf/2112.07386",
+     "in_table": false
+    },
+    {
+     "key": "kozhan2012",
+     "cite": "Kozhan and Tham (2012)",
+     "sample": "Pound, euro and dollar, every quote, 2003 to 2004",
+     "finding": "In two years there were 40,166 spells of a gain after costs, of 0.77 seconds on average.",
+     "where": "version of 2010, Table 2, p. 38",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Gaps outside the cost occur and are gone in a moment. Both expect it.",
+     "known_before": "no",
+     "open_address": "https://www.newyorkfed.org/medialibrary/media/research/conference/2010/cb/Kozhan_Tham.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "In Italy more uninformed trading left the error about as it was, as we expect, but no more informed trading came, which we do not. In France less of it went with calmer prices, against us. On the kind of bill we found no study."
+  },
+  {
+   "id": "7.E",
+   "name": "One who knows alone leaves much, the second takes most of it away; news in jumps leaves more",
+   "place": "7.3.6",
+   "sentence": "A single corrector leaves a far larger hidden error than two, and one who alone knows of news in jumps leaves an error even if trading is free, the more so the larger the jumps (Section 7.3.11).",
+   "conditions": "For the first: lasting news that is normally distributed, orders in proportion to the error, a rule and a capacity fixed in advance. For the second: one trader without rival and without fear of risk, and a public that is not told that anything has happened.",
+   "predicts": "The error falls much more from one who knows to two than from two to many; a lone insider brings in a smaller part of rare large news than of steady small news; and the error shrinks quickly once the public knows that something has happened.",
+   "would_refute": "One and two leave about the same error; or large rare news comes into the price as fully and quickly as small news.",
+   "rivals": [
+    {
+     "name": "Holden and Subrahmanyam",
+     "expects": "A second insider takes most away, the same as here."
+    },
+    {
+     "name": "Fama, strong form",
+     "expects": "No error in either case."
+    },
+    {
+     "name": "Slow learning by the public",
+     "expects": "Small news is overlooked and large news noticed."
+    },
+    {
+     "name": "Fear of the law",
+     "expects": "Insiders are more careful with large news, the same sign by another cause."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "A first reading came out as speaking against us; a second found that this was too hard, since one and two did not leave about the same error, which is what we had written down as speaking against. In one laboratory a single person who knew did not make prices clearly better than chance, and two did, as we expect. But the first took away more than the second, and two more took away as much again, which we do not expect. In another, two still left seven times as much as ten. Those markets lasted minutes and had one piece of news, and our result is for news that keeps coming. On jumps we found no study that can tell.",
+   "studies": [
+    {
+     "key": "stockl2014",
+     "cite": "Stöckl (2014)",
+     "sample": "Laboratory, 192 markets with no, one, two or four who know the value",
+     "finding": "The average error falls by 7.5 with one who knows, by 11.8 with two and by 16.2 with four (standard errors 2.6, 3.1, 2.2; values run from 20 to 80). So the second took away 4.3, and the third and fourth together as much again. Against prices drawn by chance only markets with two or four were clearly better.",
+     "where": "working paper of 2013, pp. 9-10 and Table 2, p. 22; the differences are ours",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Two left clearly less than one, as we expect, but we also expect most to go with the second, and it did not. The study prints no error for the comparison of the steps, and there was one piece of news for each market.",
+     "known_before": "no",
+     "open_address": "https://www2.uibk.ac.at/downloads/c4041030/wpaper/2013-11.pdf",
+     "in_table": true
+    },
+    {
+     "key": "bossaerts2014",
+     "cite": "Bossaerts, Frydman and Ledyard (2014)",
+     "sample": "Laboratory, 65 periods with 0 to 15 of 20 traders who know",
+     "finding": "At the end of a period prices were 9.2 cents from what the informed knew when two knew it, 4.5 with six and 1.3 with ten. Values run from 0 to 50 cents.",
+     "where": "undated draft, Table 1, p. 33; the averages are ours",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Unwelcome: two left seven times as much as ten, while in our model two leave little. But no market had a single one who knew, so the step from one to two is not seen, and each had one piece of news.",
+     "known_before": "no",
+     "open_address": "https://www.its.caltech.edu/~jledyard/John%27s%20Papers/jl73.pdf",
+     "in_table": true
+    },
+    {
+     "key": "hongkacperczyk2010",
+     "cite": "Hong and Kacperczyk (2010)",
+     "sample": "American shares that lost an analyst when brokers merged",
+     "finding": "Losing one of at most five analysts raised the bias of the forecasts by 0.0078 (standard error 0.0036), one of 6 to 20 by 0.0017.",
+     "where": "Table V, p. 1704",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Each rival counts more where there are few, as we expect and as others do. But it is the bias of forecasts and not the error of a price.",
+     "known_before": "no",
+     "open_address": "https://w4.stern.nyu.edu/sternfin/mkacperc/public_html/bias.pdf",
+     "in_table": false
+    },
+    {
+     "key": "kacperczykpagnotta2024",
+     "cite": "Kacperczyk and Pagnotta (2024)",
+     "sample": "American insider cases that came to light",
+     "finding": "On the middle case about 58 per cent of the news was in the price before it came out. For earnings, where the news is smaller, it was 30 per cent in the text, and about 35 in a chart of the appendix.",
+     "where": "CEPR paper 13928, p. 47",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The larger news was in the price more fully, against what we expect. But earnings come on a known day, often several people knew, and cases that come to court are a choice, which we had ruled out as a test.",
+     "known_before": "no",
+     "open_address": "https://repec.cepr.org/repec/cpr/ceprdp/DP13928.pdf",
+     "in_table": false
+    },
+    {
+     "key": "koudijs2015",
+     "cite": "Koudijs (2015)",
+     "sample": "English shares in Amsterdam, news by boat, 18th century",
+     "finding": "Private news entered the price about twice as fast when the next boat was expected soon (0.26, and 0.22 more, standard error 0.10).",
+     "where": "draft of November 2012, Table 2, p. 44",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It fits one who knows and takes their time. Others expect it too, and how many knew is not known.",
+     "known_before": "no",
+     "open_address": "https://haas.berkeley.edu/wp-content/uploads/Those-who-know-most.pdf",
+     "in_table": false
+    },
+    {
+     "key": "kabir1994",
+     "cite": "Kabir (1994)",
+     "sample": "83 halts of trading in London shares, monthly",
+     "finding": "Prices had risen by 19 per cent before the halt and rose by a further 11 in the month after it (t = 3.8).",
+     "where": "Table 4, p. 293",
+     "read": "full",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "After a halt everybody knew that something had happened, and yet much was still to come. That leans against us. But it is not known that anybody knew more, and news came out during the halt.",
+     "known_before": "no",
+     "open_address": "https://research.tilburguniversity.edu/en/publications/0e0ce6cf-9eea-4ea0-bc13-5ba367174820",
+     "in_table": false
+    },
+    {
+     "key": "schnitzlein2002",
+     "cite": "Schnitzlein (2002)",
+     "sample": "Laboratory markets with dealers; the number who know was told or hidden",
+     "finding": "When the number of those who know was told, outcomes were broadly as theory has it. When it was hidden, the ease of trading did not differ with that number.",
+     "why": "Unwelcome for markets where nobody knows how many know, which is the usual case. In our result the number is known. The ease of trading is not the error, and we read no figure.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/rfs/15.4.1077",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "in_table": false
+    },
+    {
+     "key": "pagesiemroth2021",
+     "cite": "Page and Siemroth (2021)",
+     "sample": "A collection of laboratory markets",
+     "finding": "Less than half of what was known privately got into prices, and nearly all of what was public.",
+     "why": "Much stays out of prices, which others expect too. How it goes with the number who know is not in the abstract. The study is held against Chapter 4 as well.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.1093/rfs/hhaa143",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Two who knew made prices clearly better than chance and one did not. But the first took away more than the second, and two more as much again. Elsewhere two left seven times as much as ten. First judged as speaking against us. Jumps: untested."
+  },
+  {
+   "id": "7.F",
+   "name": "A longer wait for the value makes the hidden error grow at least as fast as the wait",
+   "place": "7.3.10",
+   "sentence": "If people who know the value and fear risk must hold until it is paid, the error grows at least in proportion to the time that this takes, and faster with a fixed group.",
+   "conditions": "Small correctors, positions in proportion to the error, a steady state, a value that does not return to a usual level, and nothing else that tells the public about it.",
+   "predicts": "Prices further from what the informed know where the value is shown later, by at least the factor by which the wait is longer; and closer to it, by at least that factor, when a rule makes values show sooner.",
+   "would_refute": "An error that does not change with the wait, or grows with its root or more slowly.",
+   "rivals": [
+    {
+     "name": "Mere ignorance",
+     "expects": "What is not known piles up with the root of the wait, more slowly than here."
+    },
+    {
+     "name": "Cost without fear of risk",
+     "expects": "The wait does not matter."
+    },
+    {
+     "name": "Limits of arbitrage",
+     "expects": "A longer wait, a larger error, the same sign."
+    },
+    {
+     "name": "Fama, strong form",
+     "expects": "No error."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "No study that we found measures a hidden error at two waits, so the result is not tested. A first reading came out as speaking against us, on two studies of errors that everybody can see; a second found that these do not meet the condition. In visible errors that come nearest, the error grows with the wait more slowly than we expect for hidden ones: with a power of 0.1 to 0.6 between shares and their options. This is unwelcome, and for visible errors it counts against our own result on free entry (7.B), which expects one half at like cost. A lending fee by the day would give 1, and a cost paid once for each unit 0.",
+   "studies": [
+    {
+     "key": "ofek2004",
+     "cite": "Ofek, Richardson and Whitelaw (2004)",
+     "sample": "American shares against their options, 118 days, 1999 to 2001, by time to run",
+     "finding": "The average gap, counted with its sign, was 0.21 per cent for options with 1 to 3 months to run, 0.30 with 3 to 6 and 0.38 with 6 to 12. Where shares were dear to borrow it was 0.37, 0.61 and 0.86, and where they were not 0.14, 0.16 and 0.17. The spread of the gaps grew less: powers of 0.2 for all, 0.3 for dear shares and 0.1 for the others.",
+     "where": "NBER working paper 9423, Table 6, p. 46; the powers are ours",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Unwelcome: powers of 0.4, 0.6 and 0.1, by the middle of each class, where we expect at least 1 for hidden errors. But everybody can see these gaps, so the result is not tested.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1016/j.jfineco.2003.05.008",
+     "in_table": true
+    },
+    {
+     "key": "le2026",
+     "cite": "Le (2026)",
+     "sample": "Bets on two betting markets, to the end of 2025, by time to the end",
+     "finding": "Prices of bets lie too near the middle. By that measure the error grew in politics from 0.52 at one to two days before the end to 0.73 at more than a month, in crypto from 0.21 to 0.36, and in sport from 0.08 to 0.74.",
+     "where": "preprint, Table 4, p. 8; the measure is the slope less one",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Unwelcome: the wait is at least twenty times as long, and even in sport the error grew by less than ten times. But everybody can see these errors in the record of past bets. The slope less one says how far prices are pressed to the middle; to use it as the size of an error is our doing and not the author's, and we predicted a power for an error in per cent of a price. Different bets trade at different times, and no standard errors are given.",
+     "known_before": "yes",
+     "open_address": "https://arxiv.org/pdf/2602.19520",
+     "in_table": false
+    },
+    {
+     "key": "pageclemen2013",
+     "cite": "Page and Clemen (2013)",
+     "sample": "1,787 betting markets, 2002 to 2007",
+     "finding": "Prices are nearly right shortly before the end and clearly off for events further away.",
+     "where": "Table 2, p. 509",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The sign is ours and that of others. No size for each wait is printed, and the authors put it down to money that is tied up.",
+     "known_before": "not known",
+     "open_address": "https://people.duke.edu/~clemen/bio/Published%20Papers/45.PredictionMarkets-Page&Clemen-EJ-2013.pdf",
+     "in_table": false
+    },
+    {
+     "key": "moshrefi2026",
+     "cite": "Moshrefi (2026)",
+     "sample": "American sport on one betting market, 23 million trades, 2026",
+     "finding": "The error was largest in the last ten minutes and could not be seen half an hour to four hours before the end.",
+     "where": "preprint, p. 4 of the file",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The opposite of what we expect. But these minutes are during play, when the value itself jumps, so the swings are not alike.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/pdf/2607.14430",
+     "in_table": false
+    },
+    {
+     "key": "fu2012",
+     "cite": "Fu, Kraft and Zhang (2012)",
+     "sample": "American firms made to report more often, 1951 to 1973",
+     "finding": "Trading costs that come from better informed people fell by 0.171 (t = -2.26), against an average of 1.6.",
+     "where": "authors' version, Tables 2 and 7, p. 49",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The sign is ours. A tenth less for a wait half as long is far from half. But it is a cost of trading and not the error, and other news went on.",
+     "known_before": "no",
+     "open_address": "https://www3.ntu.edu.sg/home/HuaiZhang/frequency.pdf",
+     "in_table": false
+    },
+    {
+     "key": "butler2007",
+     "cite": "Butler, Kraft and Weiss (2007)",
+     "sample": "American firms, reports each half-year or quarter, 1950 to 1973",
+     "finding": "Little difference in how early earnings were in the price, also for firms that were made to report more often.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It leans against us. How early news is in the price is not the size of the error, and we read no figure.",
+     "known_before": "no",
+     "open_address": "https://lbsresearch.london.edu/id/eprint/3284",
+     "in_table": false
+    },
+    {
+     "key": "arif2020",
+     "cite": "Arif and De George (2020)",
+     "sample": "Firms in 32 countries that report each half-year or quarter",
+     "finding": "Firms without a report of their own moved too much on the news of others, and turned back by 0.84 per cent at their own report.",
+     "where": "draft of January 2015, p. 26",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "An error where the wait is longer: both expect it. No power can be formed.",
+     "known_before": "no",
+     "open_address": "https://www.uts.edu.au/globalassets/sites/default/files/emmanuel-de-george_2016-summer-conference.pdf",
+     "in_table": false
+    },
+    {
+     "key": "gigliokelly2018",
+     "cite": "Giglio and Kelly (2018)",
+     "sample": "Contracts on share price swings and others, up to 24 months",
+     "finding": "Prices for the longest wait vary 2.15 times as much as those for short waits allow.",
+     "where": "NBER working paper 22045, p. 5",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The sign is as here. But the values return to a usual level, which our result excludes.",
+     "known_before": "no",
+     "open_address": "https://www.nber.org/papers/w22045",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Nobody has measured a hidden error at two waits. First judged as speaking against us, on errors that all can see. Those grew with a power of only 0.1 to 0.6. That is unwelcome, and it counts against our result on free entry."
+  },
+  {
+   "id": "7.H",
+   "name": "Surprise and the three parts of a hidden error",
+   "place": "7.3.9",
+   "sentence": "The distance between a price and what the thing turns out to be worth is surprise and three parts of error, and their squares add up.",
+   "conditions": "None beyond independent parts.",
+   "predicts": "Nothing that could fail: it is bookkeeping.",
+   "would_refute": "Nothing.",
+   "rivals": [],
+   "verdict": "nothing to see",
+   "verdict_text": "It is a sum that holds in every market of this kind. The parts cannot be told from prices, orders or gains.",
+   "studies": [],
+   "verdict_short": "A sum that holds in every market of this kind. The parts cannot be told from prices, orders or gains."
+  }
+ ]
+}

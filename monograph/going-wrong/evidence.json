@@ -1,0 +1,845 @@
+{
+ "chapter": 5,
+ "title": "How prices go wrong",
+ "searched_until": "2026-12-25",
+ "lead": "None of our four results was put to a full test. Letting doubters sell short did not lower prices in two good tests. In one, two of three counts could not have seen a fall as small as we expect, and the third excludes any fall. The other excludes a large fall, but not one of a few per cent. A price was once further off than the people who made it. On the other side, people do trade alike, and more shares for sale lowered prices in China. Our border for people who follow the price could not be tested, because the measures of how strongly people follow do not hold.",
+ "results": [
+  {
+   "id": "5.A",
+   "name": "Private mistakes cancel in a large crowd, a shared one stays",
+   "place": "5.3",
+   "sentence": "However large the crowd, the part of the error that all share stays in the price, while the parts that each person has alone fade with the number of people.",
+   "conditions": "Mistakes with money behind them, demand in proportion to the mistake, nobody who holds a large part of the money, and nobody who corrects, or correctors with a given amount. Trades are not mistakes.",
+   "predicts": "The error of the price falls with the number of traders at first and then stops, at about the mean mistake. At equal numbers and an equal typical mistake, people who err more alike give a price further off. The net buying of large random groups does not shrink to nothing.",
+   "would_refute": "Errors that go on falling towards zero although the mean mistake is not zero and nobody corrects; net buying that cancels fully in large groups; or, at equal numbers and an equal typical mistake, more alike people whose prices are no further off.",
+   "rivals": [
+    {
+     "name": "Fama, independence",
+     "expects": "Mistakes are independent and cancel in a large crowd, so nothing shared is left."
+    },
+    {
+     "name": "Fama, correction",
+     "expects": "Those who know better undo a shared mistake. Trades may be alike, and the price is right all the same."
+    },
+    {
+     "name": "Noise traders",
+     "expects": "The same as here."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "That people trade alike, and that this does not wash out with number, was seen again. But the price is not simply the mean mistake of the crowd: in one laboratory it was further off than the average person. And unlike people did better in one laboratory and worse in another.",
+   "studies": [
+    {
+     "key": "camerer1987",
+     "cite": "Camerer (1987)",
+     "sample": "Laboratory, 13 double auctions with 8 or 10 traders, value known by a rule of chance",
+     "finding": "In one of four kinds of sample people were 0.03 too low about the chance, and the price 0.14 too high. In another both were too low, people by 0.03 and the price by 0.10. In the other two both were close to right.",
+     "where": "Table 5, p. 994",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "We say that the price errs by about the mean mistake, and here it erred by more, once to the other side. One or two traders may have set the price, but the author notes that almost all held shares at that price.",
+     "known_before": "no",
+     "open_address": "https://authors.library.caltech.edu/records/w62hw-p6125",
+     "in_table": true
+    },
+    {
+     "key": "hanakietal2017",
+     "cite": "Hanaki and others (2017)",
+     "sample": "Laboratory, Tokyo, 60 markets of 6 people of high, low or mixed score in a reasoning test, value known",
+     "finding": "Prices were further from value in mixed markets than in markets of equals, against either kind (p between 0.02 and 0.10).",
+     "where": "working paper, pp. 12-13",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "If likeness makes prices worse, markets of equals should be further off, and they were not. But a like score is not a like mistake, and nobody measured the mistakes.",
+     "known_before": "no",
+     "open_address": "https://halshs.archives-ouvertes.fr/halshs-01202088v2/file/GREDEG-WP-2017-08.pdf",
+     "in_table": true
+    },
+    {
+     "key": "levineetal2014",
+     "cite": "Levine and others (2014)",
+     "sample": "Laboratory, Southeast Asia and North America, 30 markets of 6 people, of one ethnic group or mixed, value known",
+     "finding": "Prices fitted the values 58 per cent better in mixed markets, although people were equally accurate beforehand. Errors were more alike in markets of one group, though only at p = 0.07.",
+     "where": "pp. 18526-18527",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "Equally able, more alike, further off; the shared mistake was measured here, and not by Hanaki and others, which is why that study counts against us and this one for us. But people became alike while they traded, and nobody sorted them by their mistakes.",
+     "known_before": "no",
+     "open_address": "https://davidcstark.net/wp-content/uploads/2020/02/paper_stark_ethnic_diversity.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Fama, independence",
+      "Fama, correction"
+     ]
+    },
+    {
+     "key": "merliroger2013",
+     "cite": "Merli and Roger (2013)",
+     "sample": "87,373 clients of a French broker, 1999-2006",
+     "finding": "Clients were split at random into two halves. For each share, the part of purchases among the trades of the two halves went together with a correlation of 0.85.",
+     "where": "working paper of 2011, p. 11 and Table 4",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "Independent people would give about zero. It shows that independence fails, and no shared mistake: people also trade alike for good reasons. The size of the groups was not varied. The same had been found in America.",
+     "known_before": "no",
+     "open_address": "https://efmaefm.org/0EFMSYMPOSIUM/2012/papers/026_roger.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Fama, independence"
+     ]
+    },
+    {
+     "key": "barberodeanzhu2009rfs",
+     "cite": "Barber, Odean and Zhu (2009)",
+     "sample": "All small trades in American shares, taken as those of private people, 1983-2001",
+     "finding": "Small trades leaned to one side by 7 per cent more than chance, in 214 of 216 months. Shares that they bought heavily did 4.4 points worse over the next year than those that they sold.",
+     "where": "pp. 152, 161",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "The shared part did not cancel, and the later fall is a sign of a mistake, though later returns only estimate an error. This is not the other article of these authors from 2009, which Section 5.3 uses and which is no test.",
+     "known_before": "no",
+     "open_address": "https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/DoRetailTradesMoveMarkets_RFS_2009.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Fama, independence",
+      "Fama, correction"
+     ]
+    },
+    {
+     "key": "kanielsaartitman2008",
+     "cite": "Kaniel, Saar and Titman (2008)",
+     "sample": "All orders of private people on the New York exchange, 2000-2003",
+     "finding": "What the daily net buying of 2,034 shares had in common explained only 1.7 per cent more than chance would, against 12.1 for returns.",
+     "where": "working paper of 2006, pp. 3, 54",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It asks whether different shares are bought on the same day, and not whether different people buy the same share. The authors say that it seems to contrast with the study of Kumar and Lee, which our Section 5.3.1 uses.",
+     "known_before": "not known",
+     "open_address": "https://www.cis.upenn.edu/~mkearns/finread/saar.pdf",
+     "in_table": false
+    },
+    {
+     "key": "kelleytetlock2013",
+     "cite": "Kelley and Tetlock (2013)",
+     "sample": "About a third of the orders that private Americans gave themselves, 2003-2007",
+     "finding": "Their net buying foretold higher returns in the next month, with no reversal.",
+     "where": "abstract; imbalances last, p. 23 of the working paper",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Private people leaned one way together, and it was no mistake that showed in later prices. That is why trades alike do not show mistakes alike.",
+     "known_before": "not known",
+     "open_address": "https://business.columbia.edu/sites/default/files-efs/pubfiles/4471/Kelley_Tetlock_JF_12_How_Wise_Are_Crowds_with_Appendix.pdf",
+     "in_table": false
+    },
+    {
+     "key": "klugerwyatt2004",
+     "cite": "Kluger and Wyatt (2004)",
+     "sample": "Laboratory markets on a well-known puzzle about chance",
+     "finding": "Two people without the mistake were enough to bring the price to where it should be. When all made the mistake, the price had it too.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both halves are as one would expect: the first is correction, which our conditions leave out, the second a mistake that all share. The figures were not seen.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1111/j.1540-6261.2004.00654.x",
+     "in_table": false
+    },
+    {
+     "key": "hommesetal2021",
+     "cite": "Hommes and others (2021)",
+     "sample": "Laboratory, 13 markets of 6 and 6 of about 100 people, the price is made from forecasts, value 66",
+     "finding": "The mean price was 153 in small markets and 139 in large ones, no difference that chance could not give (p = 0.93). Very large bubbles came in 2 of 13 and in 2 of 6.",
+     "where": "discussion paper of 2019, pp. 10-12",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Number did not help, as we say. But here the game itself made the forecasts alike, and nobody had a private mistake that could fade.",
+     "known_before": "no",
+     "open_address": "https://papers.tinbergen.nl/19016.pdf",
+     "in_table": false
+    },
+    {
+     "key": "brownyang2019",
+     "cite": "Brown and Yang (2019)",
+     "sample": "Bets on tennis at Queen's Club, 2008-2013; football drew bettors away in even years",
+     "finding": "With 18 per cent fewer trades, prices were 13 per cent further from the outcome before the match and 16 per cent during it.",
+     "where": "manuscript, pp. 9, 12",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "More people, better prices: both expect it. Whether the gain stops somewhere was not looked at.",
+     "known_before": "no",
+     "open_address": "https://ueaeprints.uea.ac.uk/67342/1/LargecrowdsIJoF_rev2.pdf",
+     "in_table": false
+    },
+    {
+     "key": "vandolderassem2018",
+     "cite": "van Dolder and van den Assem (2018)",
+     "sample": "Casino guests who guessed the number of objects in a container, about 400,000 guesses in each of 3 years",
+     "finding": "The geometric mean of all guesses was still off by 19 per cent below, 32 below and 86 above the truth.",
+     "where": "Table 1, p. 21",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "A mistake shared by hundreds of thousands stays in their average, which is arithmetic. There was no market and no price.",
+     "known_before": "no",
+     "open_address": "https://research.vu.nl/ws/files/78090094/Van_Dolder_and_Van_Den_Assem_2018_.pdf",
+     "in_table": false
+    },
+    {
+     "key": "dieboldetal2026",
+     "cite": "Diebold and others (2026)",
+     "sample": "American professional forecasters, 1968-2023",
+     "finding": "Averaging more of them stops helping at about 80 per cent of one forecaster's mean square error for growth and 60 per cent for inflation.",
+     "where": "working paper, p. 8",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It includes news that nobody could know, which is no mistake, and forecasters set no price.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/pdf/2503.09287v3",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "People do trade alike, in large groups too. But a price was once further off than the people who made it, and markets of equals priced better than mixed ones. Nobody has varied the number of traders and measured their mistakes."
+  },
+  {
+   "id": "5.B",
+   "name": "The border of the followers",
+   "place": "5.4.1",
+   "sentence": "If followers add b times the last rise and others take back a fixed share of the gap, the error dies out for b below 1 and grows without bound above it, whatever the share taken back.",
+   "conditions": "Followers who answer only the last change, in proportion, and do not learn; a fixed share taken back; no limit on money. It is a sum of school algebra, not a finding about markets.",
+   "predicts": "Laboratory markets with b clearly below 1 settle and those clearly above do not. More people who go by value make the swings shorter in time and do not end them where b is above 1. People who sell into rises calm the market.",
+   "would_refute": "Markets with b above 1 that settle by themselves, markets with b below 1 whose swings grow with nothing new coming in, or a market with b above 1 that settles because of people who go by value alone.",
+   "rivals": [
+    {
+     "name": "Friedman and Fama",
+     "expects": "People who go by value earn and bring the price back, so more of them always calms."
+    },
+    {
+     "name": "Changing rules",
+     "expects": "People go over to the rule that has paid better, and enough people who go by value do calm."
+    },
+    {
+     "name": "Limits and learning",
+     "expects": "Every rise ends, also above 1, because money runs out or people stop following."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "The algebra stands, and no study that we found tests it. In laboratory markets the strength of following has been measured, but only on the same prices that ran or settled. In the clearest case a ceiling on forecasts spoiled the measure. A strong pull towards the value did not end small swings, as we say, but it ended the large bubbles, which we do not say. We found no study that adds people who go by value while b is held above 1. A first reading of ours came out as *speaks against*, because four markets that ran away had b read as 0.87 to 0.99. A second reader saw that no forecast above 1,000 had been accepted and that b had been fitted up to the top. Two programs, written apart, showed that followers well above the border would be read as below it there. So we changed the verdict. The change is in our favour, and the study stays in the table.",
+   "studies": [
+    {
+     "key": "hennequinhommes2024",
+     "cite": "Hennequin and Hommes (2024)",
+     "sample": "Laboratory, 8 markets for each rule by which the interest rate rises with the price",
+     "finding": "With a weak pull 5 of 8 markets had large bubbles. With a strong one none had, and 7 of 8 kept small swings to the end.",
+     "where": "p. 439",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "That small swings go on is as we say, that the large bubbles went is not. A higher rate also makes b itself smaller, and people followed less, so the two causes cannot be told apart.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1111/jmcb.13050",
+     "in_table": true
+    },
+    {
+     "key": "baohennequinhommesmassaro2020",
+     "cite": "Bao and others (2020)",
+     "sample": "Laboratory, 7 markets of 21 to 32 people and 6 older ones of 6; the price is made from forecasts, value 60",
+     "finding": "In four markets b was read as 0.87, 0.92, 0.96 and 0.99 up to the first top (our arithmetic: the printed coefficient divided by 1.05), and the price went to between 876 and 955. No forecast above 1,000 was accepted.",
+     "where": "p. 5; p. 23 and Tables D.1 to D.3, pp. 23-24",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "With b below 1 a push should die out, and we first read this as speaking against us. But the ceiling held the last forecasts down, and by our own computation b of 1.5 to 1.9 would there be read as 0.7 to 1.0.",
+     "known_before": "no",
+     "open_address": "https://pure.uva.nl/ws/files/55729109/1_s2.0_S0165188919300880_main.pdf",
+     "in_table": true
+    },
+    {
+     "key": "baohommes2019",
+     "cite": "Bao and Hommes (2019)",
+     "sample": "Laboratory, 15 housing markets with no, weak or strong supply that answers the price, value 60",
+     "finding": "All 6 markets settled where supply answered the price strongly, and none of the other 9 did. People followed the last change less where supply was stronger. b cannot be read off group by group: the printed rules have other terms too, and most people listed for the middle group show no following at all.",
+     "where": "pp. 6-7, 12, 17",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The order of the groups is as we say, but the pull was stronger as well, and b was read off the same prices that settled or not. In two markets that went on swinging the people listed hardly followed, which would be against us, but the printed rules fit very badly there.",
+     "known_before": "no",
+     "open_address": "https://pure.uva.nl/ws/files/40095403/1_s2.0_S0165188919301290_main.pdf",
+     "in_table": false
+    },
+    {
+     "key": "hommessonnemanstuinstravandevelde2005",
+     "cite": "Hommes and others (2005)",
+     "sample": "Laboratory, 7 markets of 6 people and a programmed trader who goes by value",
+     "finding": "In one market the programmed trader reached a weight of 19 per cent and seems to have calmed the swings. In the others it hardly counted.",
+     "where": "working paper of 2003, p. 16",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It is what those expect who say that value calms. But no market is shown to have b above 1, so it does not reach our border.",
+     "known_before": "no",
+     "open_address": "https://papers.tinbergen.nl/03010.pdf",
+     "in_table": false
+    },
+    {
+     "key": "baohommesmakarewicz2017",
+     "cite": "Bao, Hommes and Makarewicz (2017)",
+     "sample": "Laboratory, 24 markets of 6 people who forecast, trade or do both",
+     "finding": "In forecasts b was about 0.38 (our arithmetic). Markets where people only forecast moved slowly and without large swings; where they also traded there were booms, one to 3.5 times the value.",
+     "where": "pp. F590, F604",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Where people trade, b cannot be read off their forecasts. It warns against doing so, as we did for one laboratory.",
+     "known_before": "no",
+     "open_address": "https://pure.uva.nl/ws/files/22060753/Bubble.pdf",
+     "in_table": false
+    },
+    {
+     "key": "armonafusterzafar2019",
+     "cite": "Armona and others (2019)",
+     "sample": "American house prices by area, 1976-2015, and an experiment on what people expect",
+     "finding": "A rise of 1 per cent was followed by one of 0.53 the next year. A person told that the last rise was 1 point larger than they thought expected 0.20 points more.",
+     "where": "working paper, pp. 3, 19",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Both numbers are far below 1 and speak against our opinion that real markets cross the border. They cover all years and not a boom, and neither is b.",
+     "known_before": "not known",
+     "open_address": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr798.pdf",
+     "in_table": false
+    },
+    {
+     "key": "boltdemertzisdikshommesvanderleij2019",
+     "cite": "Bolt and others (2019)",
+     "sample": "House prices in 8 countries, 1970-2017",
+     "finding": "The type that follows the trend made a gap grow by 7 to 13 per cent a quarter, and for some years this type ruled the market.",
+     "where": "Table 3, p. 247; p. 251",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It would favour our opinion about real markets. But the number is read off the very booms that it is to explain, it stands on the size of the gap and not on the last change, and people change over between types.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1016/j.jedc.2019.04.003",
+     "in_table": false
+    },
+    {
+     "key": "dufwenberglindqvistmoore2005",
+     "cite": "Dufwenberg and others (2005)",
+     "sample": "Laboratory, 10 sessions of 6 people, a share whose payments all know; in the fourth round newcomers replaced four or two of the experienced",
+     "finding": "Prices stayed near the value with four experienced people of six, and also with two. In both groups the fit was better than in the first round (p = 0.063), though in one of the five sessions of each kind it did not get better.",
+     "where": "working paper of 2003, pp. 9-13",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It is the best known finding for the view that a few who know the value calm a market. But b was not measured, so it does not reach our border, and experience may also make people follow less.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1257/000282805775014362",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "The algebra stands, but no study tests it. The strength of following has been measured only on the prices that ran or settled, once with a ceiling that spoiled the measure. A strong pull ended large bubbles, which we do not say."
+  },
+  {
+   "id": "5.C",
+   "name": "The size of the first push can decide, and the top needs no news",
+   "place": "5.4.2",
+   "sentence": "If more people follow the larger the error already is, a push below some size is forgotten and one above it runs on; and the price can turn without any event once the number of followers has met its limit.",
+   "conditions": "Followers whose strength grows with the error, by an assumed rule, who do not learn. An illustration with invented numbers.",
+   "predicts": "Among like pushes most fade and a few grow many times over, and the chance of this rises steeply around some size. The number of new buyers grows with the rise. The top comes when it stops growing, often with no news. Beforehand nothing seen from outside tells which markets will run away.",
+   "would_refute": "Final moves in proportion to the push, tops that come as a rule with news or while new buyers still grow faster and faster, or a sign read beforehand from prices or trading that tells the two kinds of market apart on fresh cases.",
+   "rivals": [
+    {
+     "name": "Fama",
+     "expects": "Prices rise and fall on news, a push without news does not last, and nothing tells beforehand."
+    },
+    {
+     "name": "Growing shocks",
+     "expects": "Large errors now and then, with no border and no trigger."
+    },
+    {
+     "name": "Attention",
+     "expects": "New buyers grow with the rise and the top comes when they stop, the same as here."
+    },
+    {
+     "name": "Borrowed money",
+     "expects": "A top needs a trigger from lenders."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "The heart of it, a size of push that decides, is untested: we found no study that gives many markets pushes of several sizes. Our remark that nothing seen from outside tells the markets apart does badly, since how steeply a price has risen says something about whether it will crash. It can hold at most before the push. On tops without news the cases point both ways and are few.",
+   "studies": [
+    {
+     "key": "gsy2019",
+     "cite": "Greenwood, Shleifer and You (2019)",
+     "sample": "40 American industries that doubled in two years, 1928-2012, and 107 cases abroad",
+     "finding": "21 of the 40 crashed. Rises that were steeper at the end crashed more often, at home and abroad. At home so did those with rising unrest of the price and new share issues; abroad these two were weaker than chance can exclude. On average those who held on earned about what the market did.",
+     "where": "Tables 4 and 5, pp. 16, 19 of the article in press",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "We say that nothing seen from outside tells the markets apart, and a sign read from the price does. But it is read after the price has doubled and not before the push.",
+     "known_before": "yes",
+     "open_address": "https://www.nber.org/papers/w23191",
+     "in_table": true
+    },
+    {
+     "key": "frehengoetzmannrouwenhorst2013",
+     "cite": "Frehen and others (2013)",
+     "sample": "British and Dutch shares in the bubble of 1720",
+     "finding": "Two British insurers turned on 26 and 27 August. News that one of them planned new shares was dated 23 August and printed in Holland on the 28th; a legal step against other firms came on the 29th, and a report of lost ships on the 30th. The Dutch company fell from the 31st. The authors hold the news for the likely cause.",
+     "where": "working paper of 2009, pp. 15-17",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It may be a top with news. But most of the news is dated after the turn in London, nobody counted news on other days, and one case does not tell what tops do as a rule.",
+     "known_before": "no",
+     "open_address": "https://repec.som.yale.edu/icfpub/publications/2542.pdf",
+     "in_table": false
+    },
+    {
+     "key": "defusconathansonzwick2022",
+     "cite": "DeFusco and others (2022)",
+     "sample": "50 million sales of American houses, 1995-2014",
+     "finding": "Across cities the number of sales went ahead of the price by about 15 months.",
+     "where": "draft of 2017, p. 28",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Buying slackens before the price turns, as we say. But a lead of more than a year is long for a top that comes when new buyers stop growing in number, and sales are counted here and not new buyers.",
+     "known_before": "no",
+     "open_address": "https://red-files-public.s3.amazonaws.com/meetpapers/2017/paper_239.pdf",
+     "in_table": true
+    },
+    {
+     "key": "rasoolyrozzi2025",
+     "cite": "Rasooly and Rozzi (2025)",
+     "sample": "817 small prediction markets, mostly with play money, each pushed by 5 points up, down or not at all",
+     "finding": "A quarter of the push was gone after a week and 44 per cent after 60 days.",
+     "where": "working paper, pp. 18, 20",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "On average the push neither ran away nor was quickly forgotten. All pushes had one size, so a border could not show.",
+     "known_before": "yes",
+     "open_address": "https://arxiv.org/pdf/2503.03312",
+     "in_table": false
+    },
+    {
+     "key": "chenliangshi2022",
+     "cite": "Chen, Liang and Shi (2022)",
+     "sample": "About 18 million private investors in Shanghai, bubble of 2015",
+     "finding": "In June 2015, the month of the top, 4.1 million new investors came, 71 times as many as a year before. In the graph their number had been near that level since April.",
+     "where": "working paper, pp. 8, 12, 38",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "New buyers grew with the price and had stopped growing fast at the top. Accounts of attention expect the same, a change in the rules for loans moved them too, and news was not looked at.",
+     "known_before": "yes",
+     "open_address": "https://www.aeaweb.org/conference/2023/program/paper/3TQTf3T5",
+     "in_table": false
+    },
+    {
+     "key": "auercornellidoerrfrostgambacorta2025",
+     "cite": "Auer and others (2025)",
+     "sample": "Users of crypto exchanges in 95 countries, 2015-2022",
+     "finding": "New users came after rises in the price, with a lag of about two months.",
+     "where": "working paper 1049, pp. 11, 18",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "As here, but accounts of attention expect it too. A download is not a purchase.",
+     "known_before": "no",
+     "open_address": "https://www.bis.org/publications/working-paper-1049-crypto-trading-and-bitcoin-prices-evidence-new-database-retail-adoption.pdf",
+     "in_table": false
+    },
+    {
+     "key": "shiller1987",
+     "cite": "Shiller (1987)",
+     "sample": "991 American investors asked in the week of the crash of October 1987",
+     "finding": "No news story or rumour of that day or the weekend before it lay behind what they did. The fall itself mattered most to them.",
+     "where": "abstract, p. 7",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "No news on the day, as we say it can be. But the top had come weeks earlier, and earlier news on interest rates was on people's minds.",
+     "known_before": "not known",
+     "open_address": "https://cowles.yale.edu/sites/default/files/2022-08/d0853.pdf",
+     "in_table": false
+    },
+    {
+     "key": "krafftdellapennapentland2018",
+     "cite": "Krafft and others (2018)",
+     "sample": "217 small crypto coins, 310,222 trials in which a program bought, sold or did nothing at random",
+     "finding": "Within the hour after a random purchase, buying was 7 per cent higher. Random sales had no such effect.",
+     "where": "pp. 5-6",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "People do follow a very small push. How far prices went, and whether size mattered, is not told.",
+     "known_before": "no",
+     "open_address": "https://arxiv.org/pdf/1801.05831",
+     "in_table": false
+    },
+    {
+     "key": "goetzmann2016",
+     "cite": "Goetzmann (2016)",
+     "sample": "Share markets of the world, 1900-2014",
+     "finding": "Of the markets that had doubled in a year, 15 per cent had halved five years later and 26 per cent had doubled again.",
+     "where": "pp. 163-164",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Most booms do not end in a crash. It counts rises and not pushes.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.3386/w21693",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "That the size of the push decides is untested. Our remark that nothing seen from outside tells the markets apart does badly: how steeply a price has risen says something about whether it will crash. It can hold at most before the push."
+  },
+  {
+   "id": "5.D",
+   "name": "Few shares for sale, and doubters who cannot sell",
+   "place": "5.5.2",
+   "sentence": "If each buyer takes at most one share and nobody can sell short, the price is the view of the last buyer who gets one, and more buyers for the same number of shares make it worse.",
+   "conditions": "Shares for fewer than half of the possible buyers, no short sales, a limit on what each can buy, views drawn independently around the value, and buyers who take their own view at face value.",
+   "predicts": "With short sales barred and few shares, the price is higher the more opinions differ and the fewer shares can be traded, and the two strengthen each other. More possible buyers raise it further above the value. More shares, or short sales let in, lower it, most where opinions differ most.",
+   "would_refute": "Where short sales are barred: prices at the mean opinion however few the shares, more buyers who bring the price nearer to the value, or more shares that leave it where it was.",
+   "rivals": [
+    {
+     "name": "Miller",
+     "expects": "The same as here for few shares and differing opinions; the idea is Miller's."
+    },
+    {
+     "name": "Careful buyers",
+     "expects": "Buyers allow for the doubters who are kept out, and for having won, so the price is not too high on average."
+    },
+    {
+     "name": "Fama",
+     "expects": "More shares do not lower a price unless they carry news, and a larger number of buyers makes it better."
+    },
+    {
+     "name": "Shared risk",
+     "expects": "More buyers mean a higher price because less return is required, and no error."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "The clearest against it are two studies in which short sales were let in by a rule or by lot, and prices did not fall. In one of them only about 1 per cent of the shares was added, so a fall as small as we expect could hardly be seen. The clearest for it is Chinese shares, where many more shares for sale lowered the price, most where people traded most. More bidders did raise what people overpay in two laboratories, but in one of them only from below the value to about the value.",
+   "studies": [
+    {
+     "key": "cranecrottymichenaudnaranjo2019",
+     "cite": "Crane and others (2019)",
+     "sample": "Hong Kong, 52 updates of the list of shares that may be sold short, 2001-2014, shares just above and below the limits",
+     "finding": "Shares just above the limits, which may be sold short, did no worse than shares just below. Over 30 days the differences were +1.6, 0.0 and -2.7 per cent for the three limits, with margins of about 9 and 11 for the first and third (our arithmetic). The authors report without a table that it was the same where opinions differed more. A fall found by Chang, Cheng and Yu (2007) did not come back: those shares had risen just before.",
+     "where": "working paper of 2015, Table 5 and pp. 26, 28-29",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "We say that the price falls when short sales are let in; a fall as large as we compute for scarce shares is excluded, one of a few per cent is not. But short sales rose by only about 1 per cent of trading, and nobody shows that shares were scarce.",
+     "known_before": "no",
+     "open_address": "https://www.anderson.ucla.edu/documents/areas/fac/accounting/working-papers/patricia-naranjo-paper.pdf",
+     "in_table": true
+    },
+    {
+     "key": "kaplanmoskowitzsensoy2013",
+     "cite": "Kaplan and others (2013)",
+     "sample": "An American fund lent out some of its scarce shares, chosen by lot, 2008 and 2009",
+     "finding": "The fee for borrowing them fell, and the price did not. Counted by how dear a share was to borrow, even a small fall is excluded at the 1 per cent level; counted equally or by size, a fall of more than 0.03 per cent a day, over 9 and about 82 trading days, at the 5 per cent level.",
+     "where": "working paper of 2010, pp. 18, 20-25, Table IV, p. 46, and Table V, p. 47",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "More could be sold short and prices did not fall, which is what we wrote down as speaking against us. But only about 1 per cent of a firm's shares was added, which by our own sum lowers a price by 0.1 to 0.2 per cent in all. Two of the three counts could not see that. The third excludes any fall only because the shares lent out rose strongly against the others in nine days of September 2008.",
+     "known_before": "yes",
+     "open_address": "https://www.nber.org/papers/w16335",
+     "in_table": true
+    },
+    {
+     "key": "beberpagano2013",
+     "cite": "Beber and Pagano (2013)",
+     "sample": "16,491 shares in 30 countries, bans on short sales in 2008 and 2009",
+     "finding": "Bans did not hold prices up, except perhaps for American banks.",
+     "where": "abstract; Table IX of the working paper",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "We say that a price is higher when doubters are kept out. But the bans were short, came in a crisis, and neither scarce shares nor opinions were measured.",
+     "known_before": "yes",
+     "open_address": "https://www.csef.it/WP/wp241.pdf",
+     "in_table": true
+    },
+    {
+     "key": "portersmith2003",
+     "cite": "Porter and Smith (2003)",
+     "sample": "72 laboratory markets with a share whose payments all know",
+     "finding": "In the 12 markets where people could sell short, bubbles were not smaller or shorter in a way that chance could not give. If anything they were larger: 1.61 against 1.21.",
+     "where": "p. 13 and Appendix B",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "Doubters could sell and the price was no better. But all had the same information about the value, and shares were not scarce.",
+     "known_before": "yes",
+     "open_address": "https://www.cs.princeton.edu/courses/archive/spr08/cos444/papers/porter-smith03.pdf",
+     "in_table": true
+    },
+    {
+     "key": "fellnertheissen2014",
+     "cite": "Fellner and Theissen (2014)",
+     "sample": "Laboratory, 18 sessions of 10 people, value 100 or 200, half of the rounds without short sales",
+     "finding": "Barring short sales raised the price by about 5, or 3.3 per cent of the mean value. It raised it no more when opinions were further apart. Without any signal the price was 133 with the bar and 128 without, where 150 was right.",
+     "where": "working paper of 2011, Tables 6 and 8, pp. 25, 40-42",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The rise is as Miller and we expect, that it does not grow with the spread of opinions is against us. There were 25 shares for 10 people, so they were not scarce in our sense.",
+     "known_before": "no",
+     "open_address": "https://www.econstor.eu/bitstream/10419/44965/1/654201080.pdf",
+     "in_table": true,
+     "separates_from": [
+      "Careful buyers"
+     ]
+    },
+    {
+     "key": "hauserhuber2012",
+     "cite": "Hauser and Huber (2012)",
+     "sample": "Laboratory, 12 sessions of 20 people, two shares at once, value known",
+     "finding": "Without short sales cheap shares stood too high and dear ones too low, and on average nothing was too high. Where people could borrow money but not sell short, one of the two shares was too high on average (0.175, p = 0.006). With short sales both were about right.",
+     "where": "Section 5.1 and Table 4",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The authors say that it does not confirm Miller. Where money could take up the shares many times over, the price was too high, as we expect, and where it could not, too low.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1016/j.jimonfin.2012.02.001",
+     "in_table": true
+    },
+    {
+     "key": "kirchleretal2015",
+     "cite": "Kirchler and others (2015)",
+     "sample": "Laboratory, 24 of 42 markets, no short sales, value 55; the share paid 30 or 80 and people knew only one of the two",
+     "finding": "When new people came with money and no shares, the price went from 53 to 183. That is the average of six markets, two of them with strong bubbles; in the other four it rose by 20 to 102 per cent. When they brought shares too, or when only money came, there was no bubble. In 18 further markets with new people and money it rose as well.",
+     "where": "working paper of 2014, pp. 7, 12-16, 20",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "More buyers for the same shares, and a price much worse, as we expect, and the hopeful came to believe in far more than 80. But people also bought to sell on, and with ten shares for each they were not scarce in our sense.",
+     "known_before": "no",
+     "open_address": "https://www2.uibk.ac.at/downloads/c4041030/wpaper/2014-22.pdf",
+     "in_table": true,
+     "separates_from": [
+      "Fama"
+     ]
+    },
+    {
+     "key": "kagellevin1986",
+     "cite": "Kagel and Levin (1986)",
+     "sample": "Laboratory, sealed bids for one thing that is worth the same to all",
+     "finding": "With 3 or 4 bidders the winner gained 4.32 dollars on average, and with 6 or 7 lost 0.54. Careful bidding would have gained 7.48 and 4.82.",
+     "where": "Table 2, as printed in the authors' survey of 2001",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "More bidders bid more and not less, against careful buyers. But the price went only from below the value to about the value, and we expect it above in both.",
+     "known_before": "not known",
+     "open_address": "https://www.asc.ohio-state.edu/kagel.4/CVsurvey.short.PDF",
+     "in_table": true,
+     "separates_from": [
+      "Careful buyers"
+     ]
+    },
+    {
+     "key": "liuwang2024",
+     "cite": "Liu and Wang (2024)",
+     "sample": "76 Chinese firms with shares for Chinese and others for foreigners; from 2005 the locked shares were freed",
+     "finding": "The more shares were freed, the more the Chinese shares lost against the others. After two years firms with much freed had lost 1.08 points more of the ratio of the two prices than firms with little, where trading was heavy, and 0.25 more, which may be chance, where it was light. During the reform the Chinese shares fell by 23 per cent against their market and the foreign ones did not fall.",
+     "where": "working paper of 2018, p. 22, Tables 2 and 8, pp. 45, 51",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "Short sales were forbidden, and few shares and differing opinions strengthened each other. Miller expects the same. Heavy trading only stands in for differing opinions, the foreign price may itself be wrong, and by 2014 the difference between the two groups may be chance.",
+     "known_before": "no",
+     "open_address": "https://www.pbcsf.tsinghua.edu.cn/__local/B/71/12/2B6D09285E104F08C9251BE0ED2_F058507C_6D69C.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Fama",
+      "Careful buyers"
+     ]
+    },
+    {
+     "key": "bazermansamuelson1983",
+     "cite": "Bazerman and Samuelson (1983)",
+     "sample": "48 auctions in classes of business students, 4 to 26 bidders, a jar worth 8 dollars",
+     "finding": "The winning bid was 10.01 dollars on average, although the average guess was only 5.13. Each further bidder added 0.18. Each figure is an average over all groups that could be drawn from one class, and 22 of the 48 ended below the value.",
+     "where": "pp. 627-629",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "One thing, many bidders, and the most hopeful sets the price; more bidders make it worse. A few wild bids weigh much, bidders were new to it, and nobody could trade.",
+     "known_before": "no",
+     "open_address": "https://www.cs.princeton.edu/courses/archive/spr10/cos444/papers/BazermanSamuelson83.pdf",
+     "in_table": false,
+     "separates_from": [
+      "Careful buyers",
+      "Fama"
+     ]
+    },
+    {
+     "key": "ofekrichardson2003",
+     "cite": "Ofek and Richardson (2003)",
+     "sample": "305 young internet firms whose first owners became free to sell, 1998-2000",
+     "finding": "The price fell by 4.1 per cent over the five days up to that date, against 1.6 to 2.3 in other firms.",
+     "where": "pp. 1126-1127",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "More shares, known long before, and a lower price. That opinions differed more on internet shares is assumed. Lending fees stayed as they were, and by options data others found that short sales had not been hindered.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1111/1540-6261.00560",
+     "in_table": false,
+     "separates_from": [
+      "Fama"
+     ]
+    },
+    {
+     "key": "hongshum2002",
+     "cite": "Hong and Shum (2002)",
+     "sample": "Bids to build roads in New Jersey, 1989-1997",
+     "finding": "For one of three kinds of work costs rise by about 15 per cent when bidders go from three to six, since each bids with more care. For the other two it is the opposite or nothing.",
+     "where": "p. 873; the kinds of work at p. 891",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It is what careful buyers would do, and the opposite of our second prediction. But it comes from a model that assumes care, and nobody saw the value.",
+     "known_before": "no",
+     "open_address": "https://authors.library.caltech.edu/records/0ba1m-yhm78/files/HONres03.pdf",
+     "in_table": false
+    },
+    {
+     "key": "boehmedanielsensorescu2006",
+     "cite": "Boehme and others (2006)",
+     "sample": "American shares",
+     "finding": "Shares that were both hard to sell short and much disagreed about were too dear. Those with only one of the two were not.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It is the very prediction, and Miller's. We could read only the abstract, which prints no figure.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1017/S0022109000002143",
+     "in_table": false
+    },
+    {
+     "key": "dietherscherbinamalloy2002",
+     "cite": "Diether and others (2002)",
+     "sample": "American shares with analysts, 1983-2000",
+     "finding": "Shares on which analysts agreed most earned 0.79 per cent a month more than those on which they agreed least.",
+     "where": "working paper of 2001, Table II",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Miller, and pay for the risk of weak firms, both fit. Another study finds that it goes away without firms of poor credit. How many shares were for sale is not looked at.",
+     "known_before": "not known",
+     "open_address": "https://www.kellogg.northwestern.edu/faculty/mcdonald/ftp/practicum/papers/dms3.pdf",
+     "in_table": false
+    },
+    {
+     "key": "avramovchordiajostovaphilipov2013",
+     "cite": "Avramov and others (2013)",
+     "sample": "4,953 rated American firms",
+     "finding": "What one earns on shares with little disagreement disappears once firms of poor credit are left out.",
+     "where": "working paper of 2010, p. 2",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "A rival for the study of Diether and others. Such firms are also hard to sell short.",
+     "known_before": "no",
+     "open_address": "https://www.fdic.gov/analysis/cfr/working-papers/2011/2011-02.pdf",
+     "in_table": false
+    },
+    {
+     "key": "xiongyu2011",
+     "cite": "Xiong and Yu (2011)",
+     "sample": "18 Chinese warrants that were almost surely worth nothing, 2005-2008, no short sales",
+     "finding": "They traded at 0.948 yuan on average. The more had been issued at first, the lower the price; what brokers added later went with a higher one.",
+     "where": "pp. 2724, 2744",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A price far above the value, where doubters could not sell. The authors explain it by selling on, and brokers added warrants when prices were high.",
+     "known_before": "yes",
+     "open_address": "https://www.princeton.edu/~wxiong/papers/warrant.pdf",
+     "in_table": false
+    },
+    {
+     "key": "palfreywang2012",
+     "cite": "Palfrey and Wang (2012)",
+     "sample": "Laboratory, 68 students in the main sessions, no short sales, public signals",
+     "finding": "Allowing short sales reduced how far prices stood above the value.",
+     "where": "p. 1968",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "As here, but the authors lay it to selling on, which is not this result.",
+     "known_before": "no",
+     "open_address": "https://authors.library.caltech.edu/records/ms16y-k2023/files/ECTA8781.pdf",
+     "in_table": false
+    },
+    {
+     "key": "haruvynoussair2006",
+     "cite": "Haruvy and Noussair (2006)",
+     "sample": "Laboratory, 7 markets with a share whose payments all know, with no short sales, up to 3 shares or up to 6",
+     "finding": "Without short sales prices were on average 43 above the value, with a few allowed 30 below it, and with more allowed 79 below it. They came no nearer to the value.",
+     "where": "Table II, p. 1132, and pp. 1133-1135",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Prices fell when short sales were let in, as we say, and Miller expects it too. But they fell past the value and were as far off as before, which we do not say. Shares were not scarce, and there were only two markets without short sales.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.1111/j.1540-6261.2006.00868.x",
+     "in_table": false
+    },
+    {
+     "key": "veigavorsatz2008",
+     "cite": "Veiga and Vorsatz (2008)",
+     "sample": "Laboratory, 12 sessions of 12 people, half of whom knew something about the value, with and without short sales",
+     "finding": "Short sales lowered the last price from 346 to 283 where the value was 125, which is still far above it, and from 423 to 389 where it was 525 (p = 0.023 and 0.010, tested in one direction only). Where the value was 375 nothing changed: 384 against 381.",
+     "where": "working paper, pp. 2-3 and Table 3, p. 13",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Prices fell when short sales were let in, as we say. But they fell also where they had been too low already, so doubters made the price worse there. Shares were not scarce, and opinions were not measured.",
+     "known_before": "no",
+     "open_address": "https://documentos.fedea.net/pubs/dt/2008/dt-2008-26.pdf",
+     "in_table": false
+    },
+    {
+     "key": "meischeinkmanxiong2009",
+     "cite": "Mei, Scheinkman and Xiong (2009)",
+     "sample": "Chinese firms with shares for Chinese and others for foreigners, 1993-2001, no short sales",
+     "finding": "Chinese shares cost 421.8 per cent more on average than the same firm's shares for foreigners. Twice as many Chinese shares went with a premium smaller by about 92 points (our arithmetic; 1993 to 2000).",
+     "where": "Table 1, p. 235; Table 5C, p. 245",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "More shares, a lower price, as we say. But firms with many shares differ in other ways, those who share out risk expect it too, and the authors explain it by buying to sell on.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.3386/w11362",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "When doubters were let in to sell short, by a rule or by lot, prices did not fall. For us speaks China, where many more shares for sale lowered prices, most where trading was heavy. Shares were hardly ever shown to be scarce."
+  }
+ ]
+}

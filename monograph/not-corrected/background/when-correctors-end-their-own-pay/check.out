@@ -1,0 +1,56 @@
+A. empty market b=10 s=20 k=15 c=2: price 30,10,0,0..; one unit short from date 0 to 2 earns 30-4 = 26
+A. free entry b=10 s=20 k=15 c=2; number of equilibria: 1
+   price (12, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10) 
+   short (18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+A. large lasting mistake b=30 s=20 k=10 c=2; number of equilibria: 1
+   price (32, 30, 30, 30, 30, 30, 30, 30) 
+   short (18, 0, 0, 0, 0, 0, 0, 0)
+A. bill above threshold c=16 k=15 (theorem does not apply), b=10 s=20; number of equilibria: 1
+   price (26, 10, 0, 0, 0, 0) 
+   short (4, 0, 0, 0, 0, 0)
+
+B. limit X on the total position, b=10 s=20 k=15 c=2. Claim: heals surely iff X<=5, can heal iff X<=13
+  X= 0 equilibria=1 final prices=[0] first prices=[(30, 10, 0)]
+  X= 1 equilibria=1 final prices=[0] first prices=[(29, 9, 0)]
+  X= 2 equilibria=1 final prices=[0] first prices=[(28, 8, 0)]
+  X= 3 equilibria=1 final prices=[0] first prices=[(27, 7, 0)]
+  X= 4 equilibria=1 final prices=[0] first prices=[(26, 6, 0)]
+  X= 5 equilibria=1 final prices=[0] first prices=[(25, 5, 0)]
+  X= 6 equilibria=2 final prices=[0, 10] first prices=[(24, 10, 10), (24, 4, 0)]
+  X= 7 equilibria=2 final prices=[0, 10] first prices=[(23, 10, 10), (23, 3, 0)]
+  X= 8 equilibria=2 final prices=[0, 10] first prices=[(22, 10, 10), (22, 2, 0)]
+  X= 9 equilibria=2 final prices=[0, 10] first prices=[(21, 10, 10), (21, 2, 0)]
+  X=10 equilibria=2 final prices=[0, 10] first prices=[(20, 10, 10), (20, 2, 0)]
+  X=11 equilibria=2 final prices=[0, 10] first prices=[(19, 10, 10), (19, 2, 0)]
+  X=12 equilibria=2 final prices=[0, 10] first prices=[(18, 10, 10), (18, 2, 0)]
+  X=13 equilibria=2 final prices=[0, 10] first prices=[(17, 10, 10), (17, 2, 0)]
+  X=14 equilibria=1 final prices=[10] first prices=[(16, 10, 10)]
+  X=15 equilibria=1 final prices=[10] first prices=[(15, 10, 10)]
+  X=16 equilibria=1 final prices=[10] first prices=[(14, 10, 10)]
+  X=17 equilibria=1 final prices=[10] first prices=[(13, 10, 10)]
+  X=18 equilibria=1 final prices=[10] first prices=[(12, 10, 10)]
+  X=19 equilibria=1 final prices=[10] first prices=[(12, 10, 10)]
+  X=20 equilibria=1 final prices=[10] first prices=[(12, 10, 10)]
+
+C. lottery (sunspot) equilibria for b=30 s=20 k=10 c=2: chance pi of attack at date 1
+  largest pi = 0.7143, p0 = 12.000, fall if attacked = 10.000 (needs >= 10), expected fall = 2.000
+  afterwards, from price b: chance per date at most c/(b-c) = 0.0714
+
+D. news with s.d. sd per date, no attack unless the news alone (with the foreseen fall) teaches the crowd; b=10 s=20 k=15 c=2
+  sd=1 lesson at date 1: empty 1.0000, with correctors 0.000000; later per date 0.000000; nobody stays: True
+  sd=3 lesson at date 1: empty 0.9522, with correctors 0.000007; later per date 0.000000; nobody stays: True
+  sd=5 lesson at date 1: empty 0.8413, with correctors 0.004563; later per date 0.001350; nobody stays: True
+  sd=8 lesson at date 1: empty 0.7340, with correctors 0.047239; later per date 0.030396; nobody stays: True
+
+E. one large corrector, b=10 s=20 k=15 c=2
+  from date 0, never teaching: 100.00 [12.  6.  2.  0.  0.  0.]
+  from date 0, teaching at date 1: 221.67 [18.33 18.67 11.    5.33  1.67 -0.  ]
+  arriving only after the push (price 10), teaching after 1 dates: -55.62
+  arriving only after the push (price 10), teaching after 2 dates: -55.62
+  arriving only after the push (price 10), teaching after 4 dates: -55.62
+  arriving only after the push (price 10), teaching after 7 dates: -55.62
+
+F. gradual crowd: share q(d)=min(1,a*d^2) leaves after a fall d; b=10 s=20 c=2
+  a=0.0020 final error: empty 1.744, with correctors 9.920; largest later fall 0.080 (<= bill 2)
+  a=0.0044 final error: empty 0.000, with correctors 9.823; largest later fall 0.176 (<= bill 2)
+  a=0.0100 final error: empty 0.000, with correctors 9.585; largest later fall 0.400 (<= bill 2)

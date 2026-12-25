@@ -124,6 +124,22 @@ def checks(items, ledger, claims):
     return f
 
 
+def evidence():
+    """The figures of the same page on published studies, from the counts that verification/evidence.py makes."""
+    p = ROOT / 'monograph/counts.json'
+    if not p.exists():
+        return {}
+    c = json.loads(p.read_text(encoding='utf-8'))
+    own, second = c['own_results_by_verdict'], c['second_reading']
+    f = {'chapters': c['chapters'], 'different_studies': c['different_studies'], 'own_results': c['own_results'],
+         'changed': second['changed'], 'kinder': second['by_direction'].get('kinder', 0), 'read': second['verdicts'],
+         'changed_whole': second['whole_results'], 'changed_studies': second['changed'] - second['whole_results'],
+         'kinder_whole': second['whole_by_direction'].get('kinder', 0)}
+    f.update({'own_' + k: own.get(v, 0) for k, v in (('against', 'speaks against'), ('mixed', 'mixed'), ('cannot', 'cannot tell'),
+                                                     ('supports', 'supports'), ('none', 'no study found'), ('nothing', 'nothing to see'))})
+    return {'ev_' + k: format(v, ',') for k, v in f.items()}
+
+
 def figures():
     bad = []
     pages = json.loads((HERE / 'pages.json').read_text(encoding='utf-8'))
@@ -176,6 +192,7 @@ def figures():
     f['chapters'], f['contents'], f['start'] = site_pages.site_rows(rows, pages, 'chapters/'), site_pages.front_table(rows), start(rows, pages)
     f['latest'] = site_pages.latest()
     f.update(checks(items, ledger, claims))
+    f.update(evidence())
     for i in range(1, 10):
         f['pages_part%d' % i] = n(str(next((ROOT / PARTS).glob('the-theory-part-%d-*.pdf' % i)).relative_to(ROOT)))
     for k in ('reviews', 'works'):

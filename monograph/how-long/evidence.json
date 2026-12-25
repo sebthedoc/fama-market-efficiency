@@ -1,0 +1,735 @@
+{
+ "chapter": 8,
+ "title": "How long errors last",
+ "searched_until": "2026-12-25",
+ "lead": "Three results do badly. Large gaps do not lose the same number of points a year: that failed for closed-end funds before, and does badly for twin shares and index futures too. Published half-lives do change with what correctors are free to do, although we had said that they hardly would. And where a cause that kept correctors away was taken back, they returned within weeks, although we had said that they may stay away. No study that we found can tell whether more money makes a gap close faster or more slowly.",
+ "results": [
+  {
+   "id": "8.A",
+   "name": "A known last day narrows the room for a visible error",
+   "place": "8.3.1",
+   "sentence": "If the value is paid on a known day, the largest gap that nobody has a reason to correct is the cost of holding times the time left, and shrinks to nothing on the day.",
+   "conditions": "The value is known, nobody fears risk, money is ample, holding costs a share of the price, and all may buy and sell short.",
+   "predicts": "The largest gaps become smaller as the day comes near and stay within cost times time. Announcing the day shrinks at once a gap that lies outside the new limits.",
+   "would_refute": "Gaps clearly outside cost times time, although trade was free and cheap.",
+   "rivals": [
+    {
+     "name": "Fama",
+     "expects": "No gap beyond the cost of a trade, near the day or far from it."
+    },
+    {
+     "name": "Sentiment",
+     "expects": "The gap follows the mood until shortly before the day."
+    },
+    {
+     "name": "Limits of arbitrage",
+     "expects": "Smaller near the day, the same as here."
+    },
+    {
+     "name": "Capitalised fees",
+     "expects": "A discount of funds that shrinks towards the day without any error."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "Gaps do narrow as a known day comes near. But far from the day many stood outside what cost times time allows, so cost alone does not set their size. And older studies of other countries, as one of our sources tells, found no clear narrowing in Japan and a mixed picture in Britain.",
+   "studies": [
+    {
+     "key": "buhlerkempf1995",
+     "cite": "Bühler and Kempf (1995)",
+     "sample": "German share index futures, 8 contracts, minute data, 1990-1992",
+     "finding": "The futures were too cheap, and the more so the longer they had to run, in all 8 contracts. Between 5 and 41 per cent of the too cheap prices lay beyond all costs and a small pay for risk; when the contract was the nearest to its end, between 0 and 25. In one of the eight there was no fall.",
+     "where": "discussion paper 94-15, Tables II and III, pp. 14, 16, 21",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The narrowing is as predicted, and a mood that lasts until shortly before the day would not give it; the many prices beyond the cost speak against cost as what sets the room. The authors tell of two studies of Japan that found no clear narrowing, and one of Britain that found it only in early contracts.",
+     "known_before": "no",
+     "open_address": "https://ftp.zew.de/pub/zew-docs/dp/dp9415.pdf",
+     "in_table": true,
+     "separates_from": [
+      "Sentiment"
+     ]
+    },
+    {
+     "key": "fengwuyuan2026",
+     "cite": "Feng, Wu and Yuan (2026)",
+     "sample": "One Chinese firm, Huatai, receipts in London against shares in Shanghai, 2019",
+     "finding": "25 per cent apart in June with the day of exchange 120 days off; 8.1 per cent on the first day of exchange, and near zero one trading day later.",
+     "where": "p. 10",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "mixed",
+     "why": "The gap ended with the day. But 25 per cent over 120 days would need a cost of holding of 76 to 101 per cent a year, by our sum, as one counts; China limited money leaving the country and short sales, so trade was not free.",
+     "known_before": "yes",
+     "open_address": "https://personal.ntu.edu.sg/guiying.wu/AH.pdf",
+     "in_table": true
+    },
+    {
+     "key": "dejong2009",
+     "cite": "de Jong, Rosenthal and van Dijk (2009)",
+     "sample": "6 pairs of twin shares that were made one, 1980-2002",
+     "finding": "When the union was announced one gap went from 9.22 to 0.14 per cent in a day and another from 8.29 to 1.91. In two pairs the gap swung widely again before the day; for one of them the chart shows about 9 per cent.",
+     "where": "pp. 516-517, Figure 3",
+     "read": "full",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The fall at the announcement is as predicted and not what a lasting mood would give. A gap of 9 per cent shortly before the end is far outside cost times time.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1093/rof/rfn031",
+     "in_table": true,
+     "separates_from": [
+      "Sentiment"
+     ]
+    },
+    {
+     "key": "pageclemen2013",
+     "cite": "Page and Clemen (2013)",
+     "sample": "1,787 prediction markets, prices from trades",
+     "finding": "Prices were near the later frequencies when the end was near, and more biased with over 100 days to go. Contracts traded above 0.95 with a year or more left.",
+     "where": "pp. 506-511",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "More error further from the day is expected by us and by limits of arbitrage: both expect it. The value is a chance that nobody knows, so the errors are not visible ones.",
+     "known_before": "no",
+     "open_address": "https://people.duke.edu/~clemen/bio/Published%20Papers/45.PredictionMarkets-Page&Clemen-EJ-2013.pdf",
+     "in_table": false
+    },
+    {
+     "key": "gemmill2005",
+     "cite": "Gemmill (2005)",
+     "sample": "British funds with a fixed last day, 44 to 91 a year, 1994-2004",
+     "finding": "The distance from the value of the assets was larger the more years were left, in 10 of 11 years. The size is not printed.",
+     "where": "working paper, p. 14, note 10",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it: fees that are still to be paid also shrink towards the last day.",
+     "known_before": "no",
+     "open_address": "https://text.www2.warwick.ac.uk/fac/soc/wbs/subjects/finance/research/wpaperseries/wf05-241.pdf",
+     "in_table": false
+    },
+    {
+     "key": "entropfischer2018",
+     "cite": "Entrop and Fischer (2018)",
+     "sample": "German discount certificates, 2006-2013",
+     "finding": "The seller asks 0.10 to 0.29 percentage points more above fair value for each year left, by our reading of the unit.",
+     "where": "discussion paper, Table IV, p. 44",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The issuer sets the price and nobody can sell short, so no corrector is at work.",
+     "known_before": "no",
+     "open_address": "https://www.wiwi.uni-passau.de/fileadmin/dokumente/fakultaeten/wiwi/dekanat/pdf_Passauer_Diskussionspapiere/BWL/B-34-19_-_Hedging_Costs_and_Joint_Determinants_of_Premiums_and_Spreads_in_Structured_Financial_Products.pdf",
+     "in_table": false
+    },
+    {
+     "key": "mackinlayramaswamy1988",
+     "cite": "MacKinlay and Ramaswamy (1988)",
+     "sample": "American share index futures",
+     "finding": "The gap to the theoretical price grows on average with the time left; no figure in the abstract.",
+     "where": "abstract",
+     "read": "abstract",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect it, and only the abstract was read.",
+     "known_before": "no",
+     "open_address": "https://doi.org/10.1093/rfs/1.2.137",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Gaps do narrow as a known day comes near. But far from the day many stood outside what cost times time allows, so cost alone does not set their size."
+  },
+  {
+   "id": "8.B",
+   "name": "More correcting money, and the size and speed of a gap",
+   "place": "8.3.5",
+   "sentence": "For a mistake that fades by itself, more money makes the gap smaller or leaves it as it is; the smaller gap closes more slowly if correctors are held back by their own caution, and faster at first if by a limit on what they may hold.",
+   "conditions": "Free entry with a bill as a share of wealth, no payment day, smooth fading, little borrowing; proved for a simplified equation.",
+   "predicts": "When correctors get more money for an outside reason, the gap is not larger; its rate of closing falls where they are cautious and rises where all are at a limit.",
+   "would_refute": "More money and a larger gap; a rate that rises where no limit binds, or falls where limits bind on all.",
+   "rivals": [
+    {
+     "name": "Fama",
+     "expects": "No gap, no effect."
+    },
+    {
+     "name": "Slow-moving capital",
+     "expects": "More money or faster arrival, faster closing, always."
+    },
+    {
+     "name": "Limits of arbitrage",
+     "expects": "A smaller gap, the same as here."
+    },
+    {
+     "name": "Kondor",
+     "expects": "More capital, longer life."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "We did not find a study that changes the correctors' money from outside, follows the same gaps and prints their speed before and after. The nearest ones change rules or techniques. In most of them freer correctors closed gaps faster, which is the usual view; ours allows both.",
+   "studies": [
+    {
+     "key": "hegdepeng2017",
+     "cite": "Hegde and Peng (2017)",
+     "sample": "68 Chinese firms with shares in Shanghai and Hong Kong, daily, 2012-2016",
+     "finding": "After trading between the two was opened the average gap (in logarithms) was 0.55 and not 0.22. The opening itself went with slower closing in all five columns that keep later dates apart, clearly so in three; letting mainland funds in with faster closing, and easier borrowing for buyers with slower.",
+     "where": "conference draft, Tables 3 and 4, pp. 42-44 of the file",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "mixed",
+     "why": "A larger gap after the opening is what we wrote down as against us; slower closing with easier borrowing is what our case of caution would give and slow-moving capital would not. A boom and a crash fell in the same months, and one share cannot be turned into the other.",
+     "known_before": "no",
+     "open_address": "https://aeaweb.org/conference/2018/preliminary/paper/Dk8arzyn",
+     "in_table": true,
+     "separates_from": [
+      "Slow-moving capital"
+     ]
+    },
+    {
+     "key": "fengwuyuan2026",
+     "cite": "Feng, Wu and Yuan (2026)",
+     "sample": "107 Chinese firms with two shares, quarterly, 2009-2018",
+     "finding": "The same opening made the gap 24.8 to 47.9 per cent smaller than it would have been, by their estimate against firms and quarters outside it.",
+     "where": "pp. 4, 19-21",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both expect a smaller gap. It is the opposite of the simple comparison before and after in the study above, and nothing is said on speed.",
+     "known_before": "not known",
+     "open_address": "https://personal.ntu.edu.sg/guiying.wu/AH.pdf",
+     "in_table": false
+    },
+    {
+     "key": "levyyeyati2009",
+     "cite": "Levy Yeyati, Schmukler and Van Horen (2009)",
+     "sample": "Shares of emerging-market firms at home and in New York, daily, 1990-2004",
+     "finding": "With controls on money leaving the country the gaps were wider, and half of a gap took 10.0 days to go and not 1.0 in Argentina, and 44.5 and not 0.9 in South Africa.",
+     "where": "discussion paper, Table 5, p. 24",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "A tighter limit gave a larger gap and slower closing. Our case of a limit that binds on all and slow-moving capital both expect it. Freedom changed, and not money.",
+     "known_before": "no",
+     "open_address": "https://www.adb.org/sites/default/files/publication/156731/adbi-dp92.pdf",
+     "in_table": false
+    },
+    {
+     "key": "chanlinyeh2025",
+     "cite": "Chan, Lin and Yeh (2025)",
+     "sample": "Share index of Taiwan against its options, each minute, 2002-2009",
+     "finding": "Prices that were too high fell 2.8 times faster under loose rules on short sales than under the ban of 2008. Prices that were too low, which a ban does not touch, also closed 2.7 times faster (our division). In 2009, when most limits had been lifted, the table shows no clear closing of prices that were too high.",
+     "where": "Table 3, p. 13; pp. 10, 12",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Both sides slowed alike, so the crisis may explain it as well as the rule. The authors say on p. 10 that earlier results of theirs, not printed, showed no clear difference for prices that were too low, which does not fit their table; and the line where too low begins differs between the periods (p. 12). We had read the 2.7 as an effect of the rule.",
+     "known_before": "not known",
+     "open_address": "https://www.mdpi.com/2227-7390/13/5/816",
+     "in_table": false
+    },
+    {
+     "key": "foucault2017toxic",
+     "cite": "Foucault, Kozhan and Tham (2017)",
+     "sample": "Three currency rates against each other, 2003-2004",
+     "finding": "After programs were let in, gaps lasted 6.5 per cent less long, with their size held equal.",
+     "where": "draft of 2015, Table VII, p. 49",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Quicker correctors, and not more money. The gaps last about a second and come from news.",
+     "known_before": "no",
+     "open_address": "https://www.fmg.ac.uk/sites/default/files/2020-08/PWC-Conference-2015-Foucault-DurationArbitrage.pdf",
+     "in_table": false
+    },
+    {
+     "key": "dicknielsenrossi2019",
+     "cite": "Dick-Nielsen and Rossi (2019)",
+     "sample": "American company bonds pushed out of an index, 2002-2013",
+     "finding": "After the crisis dealers got rid of half of what they had bought in 5.7 days and not 7.5, and the later rise of the price was much larger.",
+     "where": "accepted manuscript, Tables 5 and 6, pp. 42, 44",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Less room for dealers and a larger dip: both expect it. The speed is that of the dealers' stocks and not of the price.",
+     "known_before": "no",
+     "open_address": "https://research-api.cbs.dk/ws/portalfiles/portal/58702668/jens_dick_nielsen_et_al_the_cost_of_immediacy_for_corporate_bonds_acceptedversion.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "We did not find a study that changes the correctors' money from outside, follows the same gaps and prints their speed before and after. The nearest ones change rules. In most, freer correctors closed gaps faster: the usual view, and ours allows both."
+  },
+  {
+   "id": "8.C",
+   "name": "Large gaps lose the same number of points a year, whatever their size",
+   "place": "8.3.7",
+   "sentence": "Where correctors come freely, money is ample and nothing limits borrowing, a large visible gap falls by a fixed amount a year and not by a fixed share.",
+   "conditions": "Ample money, no limit on borrowing, no payment day, no cost for each unit held, smooth fading.",
+   "predicts": "The gain from a bet on closing grows less than half in proportion to the size of the gap.",
+   "would_refute": "The rate of closing, as a share, is the same at all sizes or higher for larger gaps.",
+   "rivals": [
+    {
+     "name": "A fixed share",
+     "expects": "The gain grows in proportion to the gap."
+    },
+    {
+     "name": "Costs of trading",
+     "expects": "Little correction inside a band and quicker return outside it."
+    },
+    {
+     "name": "Fama",
+     "expects": "No gain."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "It failed for closed-end funds before. For twin shares and index futures the evidence is weaker and mostly points the same way. We found no study with the same loss in points at all sizes.",
+   "studies": [
+    {
+     "key": "flynn2005",
+     "cite": "Flynn (2005)",
+     "sample": "462 closed-end funds, United States and Canada, 1985-2001",
+     "finding": "A bet on closing gained 0.72 per cent a month at discounts of 10-15 per cent and 3.47 at 30-35. Where the gap is 10 per cent larger, the gain is about 14 per cent larger (our sum).",
+     "where": "working paper, Table IV, p. 49",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "We had written down less than half in proportion, and this is more than in proportion. We knew this table before, so it is no new test.",
+     "known_before": "yes",
+     "open_address": "https://www.cirje.e.u-tokyo.ac.jp/research/workshops/micro/documents/flynn.pdf",
+     "in_table": true
+    },
+    {
+     "key": "dejong2009",
+     "cite": "de Jong, Rosenthal and van Dijk (2009)",
+     "sample": "12 pairs of twin shares, daily, 1980-2002",
+     "finding": "Entering at a gap of 10 per cent and not 5 earned more: 1.24 and not 0.78 per cent a month without a time limit, 1.18 and not 0.89 with a limit of a year, 1.06 and not 0.56 with one of three months. By a second measure, entering at 10 earned 8.6 per cent a year and at 18 almost 15.",
+     "where": "Table V, p. 508; p. 514",
+     "read": "full",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "By our sum the gain grows by 0.67, 0.40 and 0.93 in proportion in the first measure, on both sides of our one half (0.40 is what we had predicted), and by 0.95 in the second, which rests on 24 bets. The gains are after costs, which take more of the smaller gap.",
+     "known_before": "not known",
+     "open_address": "https://doi.org/10.1093/rof/rfn031",
+     "in_table": true
+    },
+    {
+     "key": "monoyiossarno2002",
+     "cite": "Monoyios and Sarno (2002)",
+     "sample": "American and British index futures, daily, 1988-1998",
+     "finding": "Half of a small gap (one typical deviation) was gone after 7 days in America and 13 in Britain, half of one ten times as large after 1 and 3 days.",
+     "where": "Table VI, p. 309",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "The rate is higher for larger gaps, as costs of trading would have it. But near the middle we expect some of this too, and the form of their equation cannot show a lower rate, so it is weaker evidence than it looks.",
+     "known_before": "no",
+     "open_address": "https://people.maths.ox.ac.uk/monoyios/docs/mm_sarno_jfm02.pdf",
+     "in_table": true
+    },
+    {
+     "key": "chencaifaffshin2022",
+     "cite": "Chen, Cai, Faff and Shin (2022)",
+     "sample": "American index futures, daily, 1986-2015",
+     "finding": "In three states with gaps of 0.10, 0.21 and 0.77 per cent on average, 45, 65 and 48 per cent of the gap closed in a day.",
+     "where": "Table 2, p. 13 of the early version",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "The rate is lower for the largest gaps than for the middle ones, as we would have it; but the points lost grow by 0.77 in proportion between them, more than one half. The third state covers 2.4 per cent of the days, in crisis, when money was short.",
+     "known_before": "no",
+     "open_address": "https://eprints.whiterose.ac.uk/184530/1/Journal_of_Futures_Markets_2022_Chen_Nonlinear_limits_to_arbitrage.pdf",
+     "in_table": false,
+     "separates_from": [
+      "A fixed share",
+      "Costs of trading"
+     ]
+    },
+    {
+     "key": "hongsusmel2013",
+     "cite": "Hong and Susmel (2013)",
+     "sample": "169 Asian shares and their receipts in New York, daily, 2000-2011",
+     "finding": "Entering at gaps of 1.65 and 2.33 typical deviations gained 3.47 and 4.55 per cent, and took 5.5 and 6.3 days on average.",
+     "where": "working paper, Tables 3 and 5",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "mixed",
+     "why": "By our sum the gain for each bet grows by 0.79 in proportion, against us, and the gain for each day held by 0.39, with us. Receipts can be exchanged for shares, which our conditions exclude, and 1.65 and 2.33 are where bets begin and not their average size.",
+     "known_before": "no",
+     "open_address": "https://www.bauer.uh.edu/rsusmel/Academic/adrarb_1.pdf",
+     "in_table": true,
+     "separates_from": [
+      "A fixed share"
+     ]
+    },
+    {
+     "key": "martenskofmanvorst1998",
+     "cite": "Martens, Kofman and Vorst (1998)",
+     "sample": "American index futures, two months of 1993",
+     "finding": "The largest gaps closed faster in May and not in November.",
+     "where": "working paper 14/95, Tables 3 and 4",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The authors say that many of the large gaps were old prices of shares that had not traded.",
+     "known_before": "no",
+     "open_address": "https://ageconsearch.umn.edu/record/267767/files/monash-203.pdf",
+     "in_table": false
+    },
+    {
+     "key": "oconnellwei2002",
+     "cite": "O'Connell and Wei (2002)",
+     "sample": "Prices of goods in shops in 24 American cities, 1975-1992",
+     "finding": "For goods not made on the spot, larger gaps closed faster for 10 goods and more slowly for 2; for local goods it was mixed.",
+     "where": "pp. 48-49",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "The value itself is uncertain and nobody bets on such gaps, so it touches the idea at most. It leans against us.",
+     "known_before": "no",
+     "open_address": "https://www.brookings.edu/wp-content/uploads/2016/06/200201a.pdf",
+     "in_table": false
+    },
+    {
+     "key": "pengmiaochow2007",
+     "cite": "Peng, Miao and Chow (2007)",
+     "sample": "39 Chinese firms with shares at home and in Hong Kong, daily, 2005-2007",
+     "finding": "The pull that brings the two prices together was about 4.7 times as strong at a gap of 100 per cent as at 20, and 1.8 times as strong at 200 as at 100 (our sums from their equation).",
+     "where": "Table 4, p. 10; pp. 9-12",
+     "read": "full",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It leans against us, since the pull grows nearly in step with the gap. But trading between the two markets was not allowed, so correctors could not come freely, though the authors think that some worked by informal ways (p. 12). And the gap returned to an average of 77 per cent and not to zero.",
+     "known_before": "yes",
+     "open_address": "https://www.hkma.gov.hk/media/eng/publication-and-research/research/china-economic-issues/CEI-200706.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "It failed for closed-end funds before. For twin shares and index futures the evidence is weaker and mostly points the same way. We found no study with the same loss in points at all sizes."
+  },
+  {
+   "id": "8.D",
+   "name": "A gap that can end only at a stroke hardly moves while it is open",
+   "place": "8.3.6",
+   "sentence": "If a visible gap can end at one stroke at an unknown time, correctors with ample money press it down beforehand, and while it is open it falls slowly or not at all.",
+   "conditions": "Ample money, no limit on borrowing, a stroke that takes the whole gap in the correctors' favour with a known chance, and a mistake that does not move at random.",
+   "predicts": "Little drift before the act is known; a higher chance of the act goes with a smaller gap.",
+   "would_refute": "Gaps that widen steadily while they wait, or close steadily where nothing but the stroke could close them.",
+   "rivals": [
+    {
+     "name": "Kondor",
+     "expects": "The gap widens on average while it is open."
+    },
+    {
+     "name": "Bursting bubble",
+     "expects": "The error grows until the day."
+    },
+    {
+     "name": "Fama",
+     "expects": "A change in price only at the news."
+    },
+    {
+     "name": "Lasting mood",
+     "expects": "A gap that stands still, the same as here."
+    }
+   ],
+   "verdict": "mixed",
+   "verdict_text": "In no study did the average gap grow steadily until the end, as two rivals would have it. But in two it closed well before, faster than we would expect.",
+   "studies": [
+    {
+     "key": "dittmann2008",
+     "cite": "Dittmann and Ulbricht (2008)",
+     "sample": "29 German firms that turned two kinds of share into one, 1990-2001",
+     "finding": "The gap between the two kinds shrank by 44 per cent on average from two years to four weeks before the announcement.",
+     "where": "draft of 2004, p. 25, no table",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "A fall of 44 per cent is not little movement. The authors take it as a sign that people came to expect the act, which would make the gap smaller by our account too, but how the chance changed is not printed; and part of the gap may be the worth of a vote.",
+     "known_before": "no",
+     "open_address": "https://mba.biu.ac.il/files/mba/shared/unification_germany.pdf",
+     "in_table": true
+    },
+    {
+     "key": "flynn2005",
+     "cite": "Flynn (2005)",
+     "sample": "462 closed-end funds, 1985-2001",
+     "finding": "Large discounts closed by 2 to 3.5 per cent a month while the funds stayed as they were.",
+     "where": "working paper, Table IV, p. 49",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "Such funds can be opened at a stroke, and yet large open gaps moved. A passing mood could do that, and our result leaves out mistakes that move at random; we knew this table before.",
+     "known_before": "yes",
+     "open_address": "https://www.cirje.e.u-tokyo.ac.jp/research/workshops/micro/documents/flynn.pdf",
+     "in_table": true
+    },
+    {
+     "key": "bradley2010",
+     "cite": "Bradley, Brav, Goldstein and Jiang (2010)",
+     "sample": "American closed-end funds that somebody tried to open, yearly, 1988-2002",
+     "finding": "Their discount was 18.3, 21.4 and 19.9 per cent in the three years before the attempt, and 14.5 in the year of it (standard errors about 1.1).",
+     "where": "draft of 2006, Table 3, p. 41",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "supports",
+     "why": "No steady widening, as Kondor would have it. We knew it beforehand, so it is no test; and it touches the idea only, since funds were picked by the attackers because the discount was large.",
+     "known_before": "yes",
+     "open_address": "https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2014/04/0623.pdf",
+     "in_table": true,
+     "separates_from": [
+      "Kondor",
+      "Bursting bubble"
+     ]
+    },
+    {
+     "key": "dejong2009",
+     "cite": "de Jong, Rosenthal and van Dijk (2009)",
+     "sample": "Two of six pairs of twin shares, 120 days before the union was announced",
+     "finding": "One gap stayed between about 8 and 15 per cent; the other widened from about 9 to 17 and came back to 8 (read from the chart by eye).",
+     "where": "Figure 3, p. 517",
+     "read": "full",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Two charts, one flat and one not, and the authors do not test the path.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1093/rof/rfn031",
+     "in_table": false
+    },
+    {
+     "key": "dimson2002",
+     "cite": "Dimson and Minio-Paluello (2002)",
+     "sample": "14 American and 40 British funds that were opened, 1960-1983, from two older studies",
+     "finding": "The American shares had gained about 20 per cent against the market in the year before the news, the British about 12, all of it in the last half-year (read from the chart by eye).",
+     "where": "Figure 5, p. 46",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "It leans against us for the American funds. But it is a return and not the gap, told at second hand, and people may have known of the plans.",
+     "known_before": "no",
+     "open_address": "https://www.cefadvisors.com/Download/200212-AIMR-Discount.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "In no study did the average gap grow steadily until the end, as two rivals would have it. But in two it closed well before, faster than we would expect. The one study in line with us was known to us beforehand."
+  },
+  {
+   "id": "8.E",
+   "name": "A published half-life shows the fading of the mistake and hardly the correctors",
+   "place": "8.3.8",
+   "sentence": "With a long record, no errors in the data and looks far apart, a half-life is never longer than that of the mistake, and in our computed examples it hardly moves with the correctors' money.",
+   "conditions": "The gap depends on the mistake alone, which fades by itself and makes no jumps; a long record. That it hardly moves is computed and not proved.",
+   "predicts": "For one kind of gap, half-lives from looks far apart hardly differ between times of much and of little correcting money, although the size does.",
+   "would_refute": "Half-lives at long intervals that move strongly with correcting money while the mistake is the same.",
+   "rivals": [
+    {
+     "name": "Slow-moving capital",
+     "expects": "The half-life is the speed at which money comes, so it moves with money."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "Where the law kept correctors out, half-lives were four to forty-eight times as long, and outside the range where nobody could gain, two to six times. So such a number does see what correctors may do. Whether it sees their money no study tells. Three conditions of ours are not met: freedom changed and not money, looks are a day apart, and the gap itself became in part the price of getting money out of the country.",
+   "studies": [
+    {
+     "key": "levyyeyati2009",
+     "cite": "Levy Yeyati, Schmukler and Van Horen (2009)",
+     "sample": "Shares of emerging-market firms at home and in New York, daily, 1990-2004",
+     "finding": "Half-lives in days, without and with controls on moving money. All gaps: 1.0 and 10.0 in Argentina, 0.9 and 44.5 in South Africa, 1.2 and 53.9 in Venezuela, 0.8 and 3.4 in Chile; 1.3 and 1.3 in Indonesia, where the controls did not bind. Outside the range where nobody could gain: 0.7 and 3.7, 0.7 and 4.3, none printed, 0.6 and 1.1; 1.4 and 1.0.",
+     "where": "discussion paper, Tables 4 and 5, pp. 22, 24",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "The heading of our result speaks of the correctors and not only of their money, and that is what this contradicts. Three conditions are not met: freedom changed and not money; looks are a day apart; and the gap became in part a price for getting money out, 6.35 per cent on average in Argentina and not 0.06.",
+     "known_before": "no",
+     "open_address": "https://www.adb.org/sites/default/files/publication/156731/adbi-dp92.pdf",
+     "in_table": true
+    },
+    {
+     "key": "pelizzon2025",
+     "cite": "Pelizzon, Subrahmanyam and Tomio (2025)",
+     "sample": "Italian and German government bonds against their futures, 2013-2017",
+     "finding": "While the central bank was buying, half-lives were 73 and 273 minutes and not 20 and 100.",
+     "where": "working paper, p. 17",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It leans against us. But looks are close together, the bonds had become scarce, and the authors say that their data do not fit the equation behind the number.",
+     "known_before": "no",
+     "open_address": "https://memento.epfl.ch/public/upload/files/Tomiopaper.pdf",
+     "in_table": false
+    },
+    {
+     "key": "borri2025",
+     "cite": "Borri, Liu, Tsyvinski and Wu (2026)",
+     "sample": "Bitcoin against 49 currencies on 165 exchanges, weekly, 2014-2025",
+     "finding": "A half-life of about 1.1 weeks in the whole period and in the years after 2020 alone.",
+     "where": "p. 23 of the arXiv version",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The second period is a part of the first, the size did not change either, and nobody measured the money.",
+     "known_before": "not known",
+     "open_address": "https://arxiv.org/abs/2510.14435",
+     "in_table": false
+    },
+    {
+     "key": "gyntelberg2013",
+     "cite": "Gyntelberg, Hördahl, Ters and Urban (2013)",
+     "sample": "Insurance against default and bonds of 7 euro states, 2008-2011",
+     "finding": "For insurance over five years, looks 30 minutes apart gave half-lives of 2.2 days for France and 0.6 for Greece, looks a day apart 7.7 and 9.0. For Ireland it was the other way round over five years (11.9 and 5.6) and not over ten (9.2 and 26.1).",
+     "where": "Table 6, p. 32",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Longer from looks further apart is known statistics: both expect it.",
+     "known_before": "no",
+     "open_address": "https://www.bis.org/publications/working-paper-423-intraday-dynamics-euro-area-sovereign-cds-and-bonds.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Where the law kept correctors out, half-lives were four to forty-eight times as long, and outside the range where nobody could gain, two to six times. So such a number does see what correctors may do. Whether it sees their money no study tells."
+  },
+  {
+   "id": "8.F",
+   "name": "Taking back the last change may not bring correction back",
+   "place": "8.3.10",
+   "sentence": "For hidden errors: when the payers have left, the last corrector has gone, or the public has stopped listening, the market can stay without correction after the cause has passed.",
+   "conditions": "Models that compare lasting states; payers who foresee their losses and decide each alone; no other change.",
+   "predicts": "A market whose trading or knowledge fell away under a passing shock does not come back when the shock has passed, although nothing else has changed.",
+   "would_refute": "Trading and informativeness that come back in step with the cause.",
+   "rivals": [
+    {
+     "name": "Fama",
+     "expects": "Back when the cause is gone."
+    },
+    {
+     "name": "Slow-moving capital",
+     "expects": "Back with a delay."
+    },
+    {
+     "name": "Changed beliefs",
+     "expects": "Stays away, as here, without two possible states."
+    },
+    {
+     "name": "Traders come where others trade",
+     "expects": "Two lasting states, as here, without informed correctors."
+    }
+   ],
+   "verdict": "speaks against",
+   "verdict_text": "Against the use of this result, and no refutation, since it says what can happen and not what must. In the two markets that we found where a cause was taken away and the correctors could be watched, they were back within weeks: after a ban on short sales of three weeks, and after a larger price step of two years. In neither is it shown that those who pay for correction had left, which is the case that our result speaks of; of that we found no study. Nothing that we found supports the result. Trade that had moved to London mostly stayed there when the tax at home had gone, but that traders come where others trade explains this without any corrector. A second reading had changed this verdict to 'cannot tell'; a third went back to the pages and found that change too kind to us.",
+   "studies": [
+    {
+     "key": "barardehi2022",
+     "cite": "Barardehi, Dixon, Liu and Lohr (2022)",
+     "sample": "Small American shares whose smallest price step was raised in 2016 and lowered again in 2018, with a comparison group",
+     "finding": "In the shares most touched, the difference between buying and selling price rose by 3.3 cents and fell by 3.6 when the rule ended. Within the day prices became easier to foretell, and after the end as hard to foretell as before. From one day to the next nothing changed. Average trading fell by about 22 thousand shares a day and rose again by 67 thousand; the middle share did not change clearly.",
+     "where": "working paper, pp. 23 and 26-28; Tables 3, 5 and 8, pp. 43, 45, 48",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "What prices tell fell away under the rule and was back within seven weeks of its end, as Fama expects. The authors think that the rule held back fast traders. Nobody is shown to have left for good, and these patterns can be seen by all, so our conditions are met only in part.",
+     "known_before": "no",
+     "open_address": "https://cba.lmu.edu/media/lmucollegeofbusinessadministration/departments/finance/Paper_2.pdf",
+     "in_table": true
+    },
+    {
+     "key": "boehmer2013",
+     "cite": "Boehmer, Jones and Zhang (2013)",
+     "sample": "404 American shares that nobody might sell short for three weeks of 2008, with a comparison group",
+     "finding": "Short sales were 21.8 per cent of trading before, 7.7 during the ban and 18.2 after. The extra cost of trading was gone at the end of October.",
+     "where": "draft of 2009, Table 2, p. 29; pp. 11, 18",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "speaks against",
+     "why": "Back to the level of like shares within a week after the ban, as Fama expects; the extra cost of trading took three weeks to go, as slow-moving capital expects. The ban was short, and whether prices told less in the meantime was not measured. That those who pay for correction had left is not shown.",
+     "known_before": "no",
+     "open_address": "https://www.johnhcochrane.com/s/Boehmer_Jones_Zhang_ShacklingShorSellers.pdf",
+     "in_table": true
+    },
+    {
+     "key": "ecb2019mms",
+     "cite": "European Central Bank (2019)",
+     "sample": "Loans for one day without security between euro banks, 2007-2018",
+     "finding": "48 billion euro a day in 2007, slightly above 38 in 2008 to 2011, 24 in 2012 to 2014, 7.2 in 2017.",
+     "where": "p. 65",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It did not come back after the crisis. But most of the fall came after 2012, with the money that the central bank gave, and there were new rules, so the cause had been replaced and not removed.",
+     "known_before": "no",
+     "open_address": "https://www.ecb.europa.eu/pub/euromoneymarket/pdf/ecb.euromoneymarket201909_study.en.pdf",
+     "in_table": false
+    },
+    {
+     "key": "cantillonyin2007",
+     "cite": "Cantillon and Yin (2007)",
+     "sample": "Contracts on German government bonds in London and Frankfurt, 1990-1999",
+     "finding": "London dropped or changed its fees in 1997 and 1998, and by July 1998 had still lost the trade.",
+     "where": "working paper 766, pp. 12-13",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Trade did not come back, but Frankfurt still had the better access by screen. That traders come where others trade is expected without correctors: both expect it.",
+     "known_before": "no",
+     "open_address": "https://ecb.europa.eu/pub/pdf/scpwps/ecbwp766.pdf",
+     "in_table": false
+    },
+    {
+     "key": "boe1991turnover",
+     "cite": "Bank of England (1991)",
+     "sample": "Trading in London in the shares of other countries, 1990 to early 1991",
+     "finding": "The Netherlands ended its tax on share trading in July 1990. Trading of Dutch shares in London was 49.8 per cent of that at home in the quarter before and 63.0, 54.2 and 52.9 in the three after. Germany ended its tax in 1991 and got little trade back at first. Fixed commissions ended at the same time. In Sweden a new electronic exchange had brought some trade back while the tax still stood.",
+     "where": "May 1991, p. 248, Table B",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Trade did not come back when the tax had gone, and the authors say that strong reasons are needed for it to move back. That traders come where others trade is expected without correctors: both expect it. Trade had moved and not died, and three quarters are short.",
+     "known_before": "no",
+     "open_address": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1991/global-equity-turnover-market-comparisons.pdf",
+     "in_table": false
+    },
+    {
+     "key": "chester1991",
+     "cite": "Chester (1991)",
+     "sample": "The market for dollar bonds in London and Europe, from 1963",
+     "finding": "The American tax that had driven the trade abroad ended in 1974. The market abroad nevertheless strengthened its place, mostly because it was well set up by then and because many home markets had strict rules. No figures for the years around 1974.",
+     "where": "November 1991, p. 521",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It stayed after its cause had gone, but that traders come where others trade is expected without correctors: both expect it. Other causes were still there: American rules on disclosure, and an American tax on interest until the 1980s.",
+     "known_before": "yes",
+     "open_address": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1991/the-international-bond-market.pdf",
+     "in_table": false
+    },
+    {
+     "key": "niemeyer1994",
+     "cite": "Niemeyer (1994)",
+     "sample": "Trading in Swedish shares, 1992, the first year after the Swedish tax had ended",
+     "finding": "London had 41 per cent of the trading and the Swedish market 52.",
+     "where": "doctoral thesis, pp. 12-13",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "Much of the trade was still in London. But we found no figure that is counted in the same way for the years before or after, so nobody can say from this whether it was coming back.",
+     "known_before": "no",
+     "open_address": "https://ex.hhs.se/dissertations/221942-FULLTEXT02.pdf",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "Against its use, and no refutation: in the two markets where a cause was taken away and correctors could be watched, they were back within weeks. Of a market that its payers had left we found no study. Nothing that we found supports the result."
+  },
+  {
+   "id": "8.G",
+   "name": "Hidden errors under lasting news have no settled size",
+   "place": "8.3.9",
+   "sentence": "When knowledge is in parts and news lasts, the error of the price drifts and need not settle at any size.",
+   "conditions": "Many small traders, independent parts, news that never or hardly ever goes away.",
+   "predicts": "Nothing that could be seen today: one would have to know, years later, what all traders together knew on each day.",
+   "would_refute": "Nothing that could be seen today.",
+   "rivals": [],
+   "verdict": "nothing to see",
+   "verdict_text": "We know of no record of what all traders together knew on each day.",
+   "studies": []
+  }
+ ]
+}

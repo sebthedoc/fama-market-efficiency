@@ -123,7 +123,7 @@ $$
 whatever the fee is, so the typical error is then 58 per cent of the first. The share one third is due to Caldentey and Stacchetti (*Econometrica*, 2010).
 
 - *Conditions.* There is one secret, normally distributed, and it comes out with the same chance at every moment, whatever it is and however people trade. The fee is the only bill: orders cost nothing to trade. It is above zero, and at least two could pay it. People decide once, at the start, whether to pay. Each trades for their own profit.
-- *Where it fails.* If people decide by lot, two may meet or nobody may come. If nobody can see who has entered and trading is frequent, the range of fees with a single corrector disappears.
+- *Where it fails.* If people decide by lot, two may meet or nobody may come. If nobody can see how many have entered, the range of fees with a single corrector shrinks to nothing as trading becomes more and more frequent.
 - *Where.* Section 4.3.10. The proof is Theorem CC.3 in [*The core text*](../../proofs/core-text/the-core-text.pdf).
 
 ### How a crowd can lose a shared mistake
@@ -168,6 +168,26 @@ With $d=0.25$ they are 88 and 116. If $h\ge d$, there is no upper limit, and the
 - *Conditions.* Everybody knows the value. Interest is zero, nobody minds risk, and the cost comes on top of any return that people ask for. It falls on what is bought and on what is sold short. If the day is unknown, the price is not expected to grow beyond every limit.
 - *Where.* Section 4.3.13. The proof is Theorem 3.1 in [*What helps*](../what-helps/background/what-helps.pdf).
 
+## What the evidence says
+
+Nearly all the studies that we found cannot tell whether our results hold. Nothing refutes a theorem of this chapter, but free entry fares worst. In France lastingly less trading by private investors went with calmer prices, where we expect no change. In America larger price steps made the spread, which small orders pay, wider and prices no worse, where we had predicted worse. A prediction on closed-end funds had failed before. In line with us is one laboratory study in which a mistake that people share stayed in prices; in another it stayed only in part.
+
+| Result | What published studies say |
+|---|---|
+| What a crowd can learn from the price | *Mixed.* In one laboratory study a shared mistake stayed in the price, as we expected; in another it stayed only in part. Against us, people took much less from prices than in our model. Nobody changed the number of traders while all shared an error. |
+| Free entry leaves an error of twice the capacity cost | *Speaks against.* In France lastingly less trading by private investors went with calmer prices, where we expect no change. In America a wider spread did not make prices worse, against our prediction (Chapter 7). No study meets all conditions, so the theorem is not refuted. |
+| A ceiling on what correction can earn | *Cannot tell.* Two large field studies find that cheap trading and good prices go together. We expect the opposite, but their conditions differ from ours. Nobody has held the earnings of the informed against such a bound. |
+| How many come to the same secret | *Cannot tell.* A secret known to more people enters the price faster, but others said so before us. On whether frequent trading leaves fewer who find out, the studies disagree, and nobody has counted who learns one secret. |
+| An error that everybody sees pays by its speed | *Mixed.* One prediction, on closed-end funds, had failed before (Chapter 8). A laboratory study is in line only in part. No study can tell us apart from limits of arbitrage, which expects the same and came first. |
+| The step from many to right | *Cannot be observed.* Elementary mathematics, which no observation can fail. Whether people are right on average belongs to Chapter 5. |
+| A price stays within the range of opinions | *Cannot be observed.* Elementary mathematics: an average lies within its range. Chapter 5 tells of prices above every opinion, where the conditions fail. |
+| What free entry does not see | *Cannot be observed.* The result says itself that the earnings of the best informed do not show the error that is left. |
+| Four laws of paid correction | *Cannot be observed.* Three of the four laws are held against studies above. The law of effort needs a quantity that nobody records. |
+| Two ways of being paid | *Cannot be observed.* This is bookkeeping, which holds for every trader. |
+| When nothing is paid out | *No study found.* One search only, and no study that measures it. The result is not tested. |
+
+Studies so far: speaks against 1, mixed 3, cannot tell 33, in line with it 1. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:42:28 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
+
 ## What is open
 
 - How much money stands ready against one given error. We found no count that was made before the price had moved.
@@ -187,13 +207,14 @@ With $d=0.25$ they are 88 and 116. If $h\ge d$, there is no upper limit, and the
 | 4.3.1 to 4.3.4 Mistakes that people share | Why the number of investors does not by itself make a price right, what learning from the price can do, and twelve objections with answers. |
 | 4.3.5 to 4.3.10 Knowledge that has to be paid for | The model, the error under free entry, what free entry does not see when each corrector knows only a part, the ceiling on earnings, four laws side by side, and how many correctors come. |
 | 4.3.11 to 4.3.13 When a corrector is paid | The two ways of being paid, what happens when nothing is paid out, and the bills for betting against an error that everybody sees. |
-| 4.4 What is open | Seven things that the chapter leaves open. |
+| 4.4 What the evidence says about our results | What published studies say for and against the five results from which something could be seen, with a table of the main studies. |
+| 4.5 What is open | Seven things that the chapter leaves open. |
 
 The text is [what-keeps-prices-right.pdf](what-keeps-prices-right.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
 
 ## What changed last
 
-Edition v51.2, 25 December 2026. The first page now says what the chapter adds, and under which conditions, before it tells the answers of the field. Our result on the error that free entry leaves is now told as an equality for many small correctors and as a lower limit for all strategies. Milton Friedman's own exception to his argument, that those who err lose their money, is told.
+Edition v53.0, 25 December 2026. Section 4.4 is new: it holds the results of the chapter against published studies, for and against. Something that could be seen follows from five of them. The studies speak against one, the error that free entry leaves, are mixed on two and cannot tell on two. The end of the second paragraph of 4.1.1 names the finding that speaks against us. What is open is now Section 4.5.
 
 ## Background texts
 

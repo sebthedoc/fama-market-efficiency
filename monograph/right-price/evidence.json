@@ -1,0 +1,196 @@
+{
+ "chapter": 2,
+ "title": "What is the right price?",
+ "searched_until": "2026-12-25",
+ "lead": "What we add in this chapter says nothing of its own that could be seen in a market: it says what prices cannot show, and why. What can be seen is what buyers say they expect, and that bears on the two accounts of others. Private investors mostly expect as much or more when prices are high, and are often disappointed; large asset managers expect less. So the surveys do not settle the dispute.",
+ "results": [
+  {
+   "id": "2.A",
+   "name": "The same prices, told twice",
+   "place": "2.6.1",
+   "sentence": "For every account of ours in which a movement of prices is an error that fades, we found a second one with the same prices and payments, in which nobody is mistaken and the required return moves.",
+   "conditions": "Only our own accounts, and only errors that fade; argued case by case and not proved in general; the discount is not stated apart from the price, and nothing is known from outside.",
+   "predicts": "Nothing in prices and payments: that is what the result says.",
+   "would_refute": "No finding in a market could. One account of ours without a second telling would, and that is a matter of proof.",
+   "rivals": [
+    {
+     "name": "Fama and Cochrane",
+     "expects": "The same, and they said it before us."
+    }
+   ],
+   "verdict": "nothing to see",
+   "verdict_text": "As long as the required return may be anything, no study of prices and payments alone can tell the two apart. That studies of the same record disagree is what everybody expects, and we do not count it for us.",
+   "studies": [],
+   "verdict_short": "As long as the required return may be anything, no study of prices and payments alone can tell the two accounts apart."
+  },
+  {
+   "id": "2.B",
+   "name": "The one line that differs: what the buyer expected",
+   "place": "2.6.1",
+   "sentence": "The two accounts differ in what buyers at high prices expect to earn: the usual return, or the low one that they get.",
+   "conditions": "What people answer is what they believe, and those who are asked are those whose money sets the price.",
+   "predicts": "If prices move by mistakes, buyers at high prices say that they expect a usual or a higher return, and are disappointed.",
+   "would_refute": "If only the required return moves, they say that they expect less, and are right on average. Neither pattern would refute our result, which only says that this is the place to look.",
+   "rivals": [
+    {
+     "name": "Prices move by mistakes",
+     "expects": "Answers that stay or rise with prices, and later returns that fall short."
+    },
+    {
+     "name": "Only the required return moves",
+     "expects": "Answers that fall when prices rise, and are right on average."
+    },
+    {
+     "name": "Answers are no beliefs",
+     "expects": "The first pattern without any mistake."
+    }
+   ],
+   "verdict": "cannot tell",
+   "verdict_text": "For our result there is nothing to judge: these studies bear on the accounts of others. Private investors and finance chiefs mostly answer as the first account expects. Large asset managers answer as the second does. Who is asked decides, and whose money sets the price is not known.",
+   "studies": [
+    {
+     "key": "dahlquistibert2024",
+     "cite": "Dahlquist and Ibert (2024)",
+     "sample": "Published forecasts of large asset managers for American shares, 356 forecasts, mostly over ten years, 1997-2021",
+     "finding": "When prices stood 10 per cent higher against ten years of earnings, managers expected about 0.6 points a year less above the yield of bonds. What shares really earned over ten years moved with prices by nearly the same amount. Their answers moved one for one with two forecasts built from prices (1.07 and 1.08).",
+     "where": "Table 2, p. 1898; p. 1899; Table 3, p. 1901",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The second account. Before the yield of bonds is taken off, the link is weaker (-4.8, at the 10 per cent level only). Whether these managers were right in the years that followed was not tested, and it cannot be known how firms that do not publish differ.",
+     "known_before": "no",
+     "open_address": "https://research-api.cbs.dk/ws/portalfiles/portal/105498091/magnus_dahlquist_et_al_equity_return_expectations_and_portfolios_publishersversion.pdf",
+     "in_table": true
+    },
+    {
+     "key": "greenwoodshleifer2014",
+     "cite": "Greenwood and Shleifer (2014)",
+     "sample": "Six surveys on American shares, private investors and finance chiefs, 1963-2011",
+     "finding": "In all six, people expected more when prices were high beside dividends (correlations from 0.19 to 0.57). High answers were followed by lower returns; over 36 months this is clear in two of the five surveys that could be tested, and in an index of them.",
+     "where": "Table 5, p. 735; Table 6, pp. 737-738",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The first account. Over 12 months the link with later returns is weak in most of the six, but clear in two, in the same direction.",
+     "known_before": "yes",
+     "open_address": "https://doi.org/10.1093/rfs/hht082",
+     "in_table": true
+    },
+    {
+     "key": "adammarcetbeutel2017",
+     "cite": "Adam, Marcet and Beutel (2017)",
+     "sample": "American private investors with at least 10,000 dollars, about 1,000 in each survey, and two further surveys",
+     "finding": "What they expected of the market rose with prices beside dividends (correlation 0.79), while later returns fell. At the start of 2000, near the top, they expected 13 per cent a year after inflation, and at the low of 2003 below 4.",
+     "where": "working paper of 2016, p. 10 and Table 1a, p. 53",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The first account in its plain form: that answers and returns move alike is rejected. The printed article was not seen.",
+     "known_before": "no",
+     "open_address": "https://bw.bse.eu/wp-content/uploads/2015/09/757-file.pdf",
+     "in_table": true
+    },
+    {
+     "key": "nagelxu2023",
+     "cite": "Nagel and Xu (2023)",
+     "sample": "Private investors 1972-2021, finance chiefs 2000-2021, forecasters 1952-2020, America",
+     "finding": "With prices lower by a usual swing beside dividends, shares earned about 6 points more in the next year than a safe paper. Private investors expected 0.2 points less, finance chiefs 0.5 less and forecasters 1.0 more, none of them clearly different from zero.",
+     "where": "author version, Tables 3 and 4, pp. 18, 20",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Answers that hardly move, beside returns that do: the first account. But much of the gap may be people who learn as they go, say the authors, and that is no mistake that could have been seen at the time. With some other yardsticks the answers do move, mostly by much less.",
+     "known_before": "yes",
+     "open_address": "https://voices.uchicago.edu/stefannagel/files/2023/04/SubjPrem_5.pdf",
+     "in_table": true
+    },
+    {
+     "key": "adammatveevnagel2021",
+     "cite": "Adam, Matveev and Nagel (2021)",
+     "sample": "Five groups of American surveys, private and professional, 1952-2017",
+     "finding": "Above the safe rate, private investors in most series of one survey expected more at high prices. In another the mean answer for one year ahead was lower at high prices, though not the median, and for professionals both were lower. On average most answers were neither too high nor too low; where they were off, they were nearly always too hopeful. In one long series they were too high in booms and too low after crashes.",
+     "where": "Tables 3 and 4, pp. 733-734; p. 736",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Both accounts, by group. The third reading, that answers are weighted by fear, is rejected: people name returns well above the safe rate (Table 2, p. 732).",
+     "known_before": "yes",
+     "open_address": "https://madoc.bib.uni-mannheim.de/66301/1/1-s2.0-S030439322030057X-main.pdf",
+     "in_table": true
+    },
+    {
+     "key": "delaomyers2021",
+     "cite": "De la O and Myers (2021)",
+     "sample": "Finance chiefs of large American firms, 2003-2015",
+     "finding": "The return that they expected rose with prices beside dividends (correlation 0.65), later returns were a little lower (-0.20, called weak by the authors), and so they were too hopeful when prices were high.",
+     "where": "p. 19 of the copy read",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "The first account. But their answers moved very little, and it is one short period with one crash.",
+     "known_before": "yes",
+     "open_address": "https://faculty.wharton.upenn.edu/wp-content/uploads/2021/07/delao_myers.pdf",
+     "in_table": true
+    },
+    {
+     "key": "casethompsonshiller2012",
+     "cite": "Case, Shiller and Thompson (2012)",
+     "sample": "People who had just bought a house in four American counties, 2003-2014",
+     "finding": "In Orange County buyers of 2004 expected 17.4 per cent a year for ten years, the highest answer in the study; about 1 per cent a year came, by our sum. But for the next year buyers of 2003 expected 9.4 per cent, and 31.1 came.",
+     "where": "working paper 18400, revised 2015, Table 3, p. 15; Table 4, p. 19",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "For ten years ahead the first account. For one year ahead the opposite: too little hope in the boom. The places were chosen, and rent is not counted.",
+     "known_before": "yes",
+     "open_address": "https://www.nber.org/papers/w18400",
+     "in_table": true
+    },
+    {
+     "key": "coutsgoncalvesloudis2023",
+     "cite": "Couts, Gonçalves and Loudis (2023)",
+     "sample": "34 asset managers and advisers, 19 kinds of assets, 1987-2022",
+     "finding": "Once their ten-year answers are turned into one-year ones by a formula, where they expected one point more, about one point more came (1.04). Over time alone the figure is 1.11, but it cannot be told from zero at the usual level.",
+     "where": "working paper, Table 7, p. 57",
+     "read": "part",
+     "meets_conditions": "no",
+     "verdict": "cannot tell",
+     "why": "It leans to the second account. It takes 19 kinds of assets together and does not look at how high prices were. A later paper on the same kind of records does, and finds that they expect more when earnings yields are high beside what cash pays.",
+     "known_before": "no",
+     "open_address": "https://afajof.org/management/viewp.php?n=19992",
+     "in_table": true
+    },
+    {
+     "key": "giglio2021",
+     "cite": "Giglio and others (2021)",
+     "sample": "Clients of a large American fund company, 2017-2020",
+     "finding": "After the crash of March 2020 the return that people expected for the next year fell by over four points.",
+     "where": "working paper of 2020, p. 24",
+     "read": "part",
+     "meets_conditions": "partly",
+     "verdict": "cannot tell",
+     "why": "Less hope at lower prices, as in the first account. One event, and a test against how high prices stood was not found in it. In Shiller's survey, in the appendix of the same paper, people became more hopeful in those months.",
+     "known_before": "yes",
+     "open_address": "https://www.nber.org/papers/w25744",
+     "in_table": false
+    }
+   ],
+   "verdict_short": "These studies bear on the accounts of others. Private investors and finance chiefs mostly expect as much or more at high prices, and are often disappointed. Large asset managers expect less. Whose money sets the price is not known.",
+   "accounts_of_others": true
+  },
+  {
+   "id": "2.C",
+   "name": "Where the second account stops",
+   "place": "2.6.3",
+   "sentence": "No required return makes a price right that is above the most the claim can ever pay, and none explains two prices for one claim that the same people can hold freely.",
+   "conditions": "The claim gives nothing but its payments, and later money does not count above money today; for two prices, anybody may buy or sell either at no cost and without limit, and any service has been measured apart.",
+   "predicts": "Nothing: it is logic. It does not say that such prices occur.",
+   "would_refute": "Nothing that could be observed.",
+   "rivals": [],
+   "verdict": "nothing to see",
+   "verdict_text": "That such prices do occur bears on the accounts of others. Chapter 3 tells where a value can be seen from outside, and Chapters 6 and 8 why such gaps stay and what ends them.",
+   "studies": [],
+   "verdict_short": "It is logic. That such prices occur bears on the accounts of others, in Chapters 3, 6 and 8."
+  }
+ ]
+}

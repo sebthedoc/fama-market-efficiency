@@ -153,7 +153,24 @@ This is no theorem, and it stays in words. For visible errors our rule divides t
 
 ### A prediction on the cost of correcting that counted against us
 
-If correcting becomes twice as dear and the error twice as large, we call the power 1; if the error stays as it was, 0. Before we looked up any figure we wrote down that over all our models the power lies between 0 and 1, that we needed at least four published episodes, and that a power more than two standard errors below 0 would count against us. Three episodes could be read, too few for the laws to pass whatever they show. Only one touches hidden errors. From 2016 the shares of some small American firms had to be quoted in larger steps, and trading them became dearer. Yet their prices moved less when earnings were announced (Lee and Watts, working paper, 2018). If that move stands for our error, as we take it to, the power is -0.23, with a standard error of 0.11, where we had predicted one third. That is only just more than two standard errors below 0, and for the move over the first six days in the same table it is less than two. By our own rule the figure counts against us. It does not refute the laws, since no study gives the whole cost of correcting. We remembered the direction of this finding when we wrote the prediction, and did not bend the prediction to it. The other two episodes are about gaps that everybody can see, and give no clear sign.
+If correcting becomes twice as dear and the error twice as large, we call the power 1; if the error stays as it was, 0. Before we looked up any figure we wrote down that over all our models the power lies between 0 and 1, that we needed at least four published episodes, and that a power more than two standard errors below 0 would count against us. Three episodes could be read, too few for the laws to pass whatever they show. Only one touches hidden errors. From 2016 the shares of some small American firms had to be quoted in larger steps, and the spread, which small orders pay, became wider. Yet their prices moved less when earnings were announced (Lee and Watts, working paper, 2018). If that move stands for our error, as we take it to, the power is -0.23, with a standard error of 0.11, where we had predicted one third. That is only just more than two standard errors below 0, and for the move over the first six days in the same table it is less than two. By our own rule the figure counts against us. It does not refute the laws, since no study gives the whole cost of correcting. We remembered the direction of this finding when we wrote the prediction, and did not bend the prediction to it. The other two episodes are about gaps that everybody can see, and give no clear sign.
+
+## What the evidence says
+
+When American price steps were made larger, the spread, which small orders pay, became wider, and yet prices moved less at earnings news, where we had predicted a larger error. By our own rule that counts against us. So do visible gaps that move with demand and with the money at hand, which our result on free entry denies. Three results come out mixed, and two could not be tested, among them the growth of a hidden error with the wait. No study meets all conditions of a theorem, so none is refuted.
+
+| Result | What published studies say |
+|---|---|
+| How the error answers when correcting becomes dearer | *Speaks against.* The spread, which small orders pay, became wider for small American firms, and yet prices moved less at earnings news, against our prediction. One of two American funds came near to it. We could read three episodes where our rule asked for four. |
+| The gap is what the shared mistake moves the price, less what correctors can take | *Mixed.* American government bonds became hard to trade only once dealers' room was used up, as we expect, but from 2005 to 2013 the curve bends the other way. Of the open gaps between currencies the smallest did not grow most, though we would expect it. |
+| With free entry, cost and risk set the visible error, and not the size of the mistake | *Speaks against.* Lasting gaps move with demand and with hedge funds' money, and neither should count. Gaps between shares and options are smaller where the value swings more, the opposite of what we expect. Entry was not always free, so the theorem is not refuted. |
+| A gap that pays out a part of itself each year has a ceiling | *Cannot tell.* Funds that promised a high payout had smaller discounts afterwards, which other accounts expect too. How dividends go with discounts differs from study to study. Nobody reports the largest gaps by payout, so the ceiling itself is not tested. |
+| The hidden error depends on when the bill falls due, and more uninformed trading need not make it larger | *Mixed.* In Italy more uninformed trading left the error about as it was, as we expect, but no more informed trading came, which we do not. In France less of it went with calmer prices, against us. On the kind of bill we found no study. |
+| One who knows alone leaves much, the second takes most of it away; news in jumps leaves more | *Mixed.* Two who knew made prices clearly better than chance and one did not. But the first took away more than the second, and two more as much again. Elsewhere two left seven times as much as ten. First judged as speaking against us. Jumps: untested. |
+| A longer wait for the value makes the hidden error grow at least as fast as the wait | *Cannot tell.* Nobody has measured a hidden error at two waits. First judged as speaking against us, on errors that all can see. Those grew with a power of only 0.1 to 0.6. That is unwelcome, and it counts against our result on free entry. |
+| Surprise and the three parts of a hidden error | *Cannot be observed.* A sum that holds in every market of this kind. The parts cannot be told from prices, orders or gains. |
+
+Studies so far: speaks against 6, mixed 5, cannot tell 46. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:53:27 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
 
 ## What is open
 
@@ -179,14 +196,15 @@ If correcting becomes twice as dear and the error twice as large, we call the po
 | 7.3.9 Surprise, and three parts of a hidden error | How the distance between price and outcome divides into what nobody could know and what somebody could. |
 | 7.3.10 Fear of risk while one waits | Why a hidden error can grow steeply with the time until correctors are paid. |
 | 7.3.12 A rule for size that we could not confirm | The ten cases, our rule and two plainer ones, and what went wrong. Then a prediction on the cost of correcting that counted against us. |
-| 7.4 What is open | Eight things that the chapter leaves open. |
-| 7.5 All the bills | A table of the kinds of bill and what each leaves of a hidden error. |
+| 7.4 What the evidence says about our results | Published studies held against eight results of the chapter: they speak against two, how the error answers when correcting becomes dearer and what free entry leaves, are mixed on three and cannot tell on two, and one cannot be observed. |
+| 7.5 What is open | Eight things that the chapter leaves open. |
+| 7.6 All the bills | A table of the kinds of bill and what each leaves of a hidden error. |
 
 The text is [the-size-of-the-error.pdf](the-size-of-the-error.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`. The report and all numbers of Figure 7.1 are in [figure-jumps](figure-jumps/).
 
 ## What changed last
 
-Edition v52.0, 25 December 2026. Its account of how an error answers to the cost of correcting it is new. By a rule that we had fixed beforehand, the only published figure we could read that touches hidden errors counts against us. The check of the curves in Figure 7.1 for larger jumps is now told, and it agrees only roughly.
+Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 7.4. The studies speak against two, are mixed on three and cannot tell on two.
 
 ## Background texts
 

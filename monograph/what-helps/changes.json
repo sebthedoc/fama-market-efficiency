@@ -1,0 +1,54 @@
+[
+ {
+  "result": "12.B",
+  "study": "tuckerxu2024",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "Frozen: 'Common to 12.A to 12.D: hidden errors', 'losses are credited in full', and against us only 'A higher share under these terms'. In the study all could work out the value, losses were not credited, and units given at the start were sold free of tax. It can 'only touch the sign', and the sign is against us.",
+  "where": "Working paper, p. 8, points 2 and 3, and Table 2, p. 13; READING.md, Serious 1; Last look 2"
+ },
+ {
+  "result": "12.B",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "Frozen: 'Common to 12.A to 12.D: hidden errors', 'A higher share under these terms'; and 'most changes will not meet the conditions and can only touch the sign'. The first verdict rested on Tucker and Xu alone, where nothing was hidden and losses were not credited.",
+  "where": "Tucker and Xu, p. 8 and Table 2, p. 13; READING.md, Serious 1; Last look 2"
+ },
+ {
+  "result": "12.D",
+  "study": "ehlers2017",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "Frozen: 'a deposit that can be lost', 'With checks on days that are not known', and 'checks at work, on food or on tax are another subject and touch the idea at most'. In the trial nothing formal could be lost, and all hospitals had been given a date, so none lived under secret days.",
+  "where": "pp. 408-409; READING.md, Serious 3; Last look 3"
+ },
+ {
+  "result": "12.D",
+  "study": "banerjee2019",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "Frozen: on (ii) and 'The theory of crime and punishment', 'both expect it', and checks outside finance 'touch the idea at most'. The part that is as we expect is what that theory expects too, and mainly the place was unknown.",
+  "where": "Later manuscript, pp. 6-7 and Table IV, p. 38; READING.md, Serious 4; Last look 4"
+ },
+ {
+  "result": "12.D",
+  "first": "mixed",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "Frozen: 'With checks on days that are not known', 'a deposit that can be lost', and 'Trading, funds and banks on reporting days come nearest; checks at work, on food or on tax are another subject and touch the idea at most'. In one trial nobody lived under secret days and nothing formal could be lost; the other varies mainly the place; neither is about trading.",
+  "where": "Ehlers and others, pp. 408-409; Banerjee and others, pp. 6-7; READING.md, Serious 3 and 4; Last look 3 and 4"
+ },
+ {
+  "result": "12.E",
+  "study": "ciprianiguarinouthemann2022",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "conditions",
+  "condition": "Frozen: against us is 'A tax on trades after which prices are nearer to a value known from outside'. No tax was raised, and the value is one that the fitted model computes, not one known from outside.",
+  "where": "Staff report of 2021, pp. 35-36 and Table 10; READING.md, Serious 2; Last look 5"
+ }
+]
