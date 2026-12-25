@@ -4,22 +4,31 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | State | Items |
 |---|---:|
-| failed | 1 |
-| repair | 2 |
-| verified | 8 |
+| failed | 3 |
+| repair | 9 |
+| verified | 12 |
 
 ## failed
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `candidate:f5-phenomena/B1` | Candidate B1, 'directions are policed, sizes are not': formulas 1 to 7 and predictions F1 to F5 | own-derivation | 2026-12-25 09:24 | Claude Opus 5.6 | fail | 1 |
+| `working:f5-phenomena/bubbles/CANDIDATE.md` | Born apart, ended together | own-derivation | 2026-12-25 09:29 | Claude Opus (as assigned; exact version not recorded) | fail | 1 |
 | `working:f5-phenomena/gaps/CANDIDATE.md` | G1: holders lengthen a gap, converters shorten it | proof-read | 2026-12-25 09:22 | Claude Opus (as assigned; exact version not recorded) | fail | 1 |
 
 ## repair
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `candidate:f5-phenomena/B1-F4-F3` | Frozen predictions F4 (reversal over 3 to 5 years follows day returns) and F3 (little of a no-news large move comes back) of candidate B1 against published tables | source-check | 2026-12-25 09:28 | Claude Sonnet 5.6 | partial | 1 |
+| `paper:arXiv:2611.10574v1#theorem-G-to-zero` | arXiv 2611.10574: with infinite memory of flow the inferred kernel G falls to 0 as k^-(1-γ)/2, whether or not true impact decays | proof-read | 2026-12-25 09:30 | claude-opus-5-6 | partial | 1 |
 | `working:f4-visible/ATTACK.md#holders-who-follow-the-price` | More correctors' money shortens a gap's life if a > phi omega and lengthens it if a < phi omega | own-derivation | 2026-12-25 09:26 | Claude Opus (as assigned; exact version not recorded) | pass-with-changes | 1 |
 | `working:f4-visible/PAPER.md` | What a patient corrector is paid against a visible fading gap | proof-read | 2026-12-25 09:22 | Claude Opus (as assigned; exact version not recorded) | pass-with-changes | 1 |
+| `working:f5-phenomena/bubbles/INPUTS_FOR_THE_LIMIT.md` | Published figures against the limit on new shares | source-check | 2026-12-25 09:27 | not recorded | partial | 1 |
+| `working:f5-phenomena/bubbles/TWO_OUTCOMES.md` | A visible error with two outcomes, sections 2 to 7 | own-derivation | 2026-12-25 09:29 | Claude Opus (as assigned; exact version not recorded) | partial | 1 |
+| `working:f5-phenomena/bubbles/birth/REPORT.md` | Start of a gap with steady sales, and a pool that grows | own-derivation | 2026-12-25 09:28 | Claude Opus 5.6 | partial | 1 |
+| `working:f5-phenomena/theory/CANDIDATE_J2.md#statement-2` | Steady market, entry before seeing: a gap lives at most three times as long as its push | proof-read | 2026-12-25 09:25 | not recorded | partial | 1 |
+| `working:f5-phenomena/theory/CANDIDATE_JOINT.md` | J: size and life of a gap from free entry of holders beside converters | own-derivation | 2026-12-25 09:21 | Claude Opus (as assigned; exact version not recorded) | pass-with-changes | 1 |
 
 ## verified
 
@@ -33,3 +42,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `program:verification/validate_claims_registry.py` | Registry of claims against its sources | program-run | 2026-12-25 09:17 | Claude Opus 5.6 | pass | 1 |
 | `program:verification/validate_claims_v410.py` | Register of claims v41.0 against the text and the Lean files | program-run | 2026-12-25 09:17 | Claude Opus 5.6 | pass | 1 |
 | `program:verification/verify_g5_loc_band_repaired.py` | Certificate 8.23: band of amplitudes 1.5e-13 to 2.5e-13 | program-run | 2026-12-25 09:17 | Claude Opus 5.6 | pass | 1 |
+| `program:wave213-v42/f5-phenomena/theory/calc/b1_link.py` | Error's share of movement under entry, a = 1 - 1/(1+2 x tau)^2 | own-derivation | 2026-12-25 00:00 | not recorded | pass | 1 |
+| `program:wave213-v42/f5-phenomena/theory/calc/three.py` | Random check of the bound lambda >= omega/(1+2m) | program-run | 2026-12-25 09:22 | Claude Opus 5.6 | pass | 1 |
+| `working:f5-phenomena/theory/calc/any_moment.py#half-life` | Time to half of a large gap under entry at any moment: (1 + ln(nu f/h))/(2 nu) for nu f/h > e | proof-read | 2026-12-25 00:00 | not recorded | pass | 1 |
+| `working:f5-phenomena/trading/attack/REPORT.md#white-returns` | White-returns theorem: with random order starts and independent signs, returns are white if and only if the share kept is r = 1 - δ/β | own-derivation | 2026-12-25 09:23 | claude-opus-5-6 | pass | 1 |
