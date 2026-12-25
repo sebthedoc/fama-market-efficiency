@@ -56,3 +56,7 @@ done for the whole package each time and is recorded once per edition.
 The verifiers are AI systems. A record is not human peer review. The ledger was begun on 25 December 2026; earlier
 verifications are being added from their reports. Until that is done, an item without a record may have been
 verified, and the reports have to be searched before it is verified again.
+
+Records are not edited. One exception was made on 25 December 2026: in thirteen records (V-08780, V-08796 to V-08805, V-08981
+and V-08982) one statement each was reworded, to take out remarks on drafts that had been made in private. No verdict, target
+or time was changed, and the old wording stays in the history of the repository.
