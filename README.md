@@ -114,7 +114,7 @@ That residual error persists for structural reasons, not because markets are slo
 | 9 | Measurement | 56 | [PDF](monograph/parts/the-price-of-being-right-v41.0-part9.pdf) |
 
 - **Repository:** [github.com/sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right)
-- **Zenodo DOI:** concept [`10.5281/zenodo.25565264`](https://doi.org/10.5281/zenodo.25565264) (latest archived edition); `v41.0`: [`10.5281/zenodo.25613552`](https://doi.org/10.5281/zenodo.25613552). `v41.1`: [`10.5281/zenodo.25614131`](https://doi.org/10.5281/zenodo.25614131). `v41.2`: [`10.5281/zenodo.25614494`](https://doi.org/10.5281/zenodo.25614494). `v42.0`: [`10.5281/zenodo.25623323`](https://doi.org/10.5281/zenodo.25623323). `v42.1`: [`10.5281/zenodo.25625418`](https://doi.org/10.5281/zenodo.25625418). `v42.2`: [`10.5281/zenodo.25626102`](https://doi.org/10.5281/zenodo.25626102). `v43.0`: [`10.5281/zenodo.25626873`](https://doi.org/10.5281/zenodo.25626873).
+- **Zenodo DOI:** concept [`10.5281/zenodo.25565264`](https://doi.org/10.5281/zenodo.25565264) (latest archived edition); `v41.0`: [`10.5281/zenodo.25613552`](https://doi.org/10.5281/zenodo.25613552). `v41.1`: [`10.5281/zenodo.25614131`](https://doi.org/10.5281/zenodo.25614131). `v41.2`: [`10.5281/zenodo.25614494`](https://doi.org/10.5281/zenodo.25614494). `v42.0`: [`10.5281/zenodo.25623323`](https://doi.org/10.5281/zenodo.25623323). `v42.1`: [`10.5281/zenodo.25625418`](https://doi.org/10.5281/zenodo.25625418). `v42.2`: [`10.5281/zenodo.25626102`](https://doi.org/10.5281/zenodo.25626102). `v43.0`: [`10.5281/zenodo.25626873`](https://doi.org/10.5281/zenodo.25626873). `v44.0`: [`10.5281/zenodo.25627623`](https://doi.org/10.5281/zenodo.25627623).
 - **arXiv:** [arXiv:2612.40434](https://arxiv.org/abs/2612.40434) (q-fin.MF, 24 December 2026) holds edition `v40.1`, 769 pages. Later editions are here and on Zenodo.
 - **Companion site:** [sebthedoc.github.io/the-price-of-being-right](https://sebthedoc.github.io/the-price-of-being-right/) (tracker-free; source in [`docs/`](docs/))
 - **References:** 288 entries in the bibliography.
@@ -301,7 +301,7 @@ The author thanks Juho Kanniainen, Pekka Abrahamsson, Pasi Matilainen, and Heikk
 ## License & Citation
 
 - **Code and Lean 4 formalizations (`lean/`, `verification/`, and the scripts (`.py`) in `how-wrong/` and `what-others-have-found/`):** [Apache License 2.0](LICENSE).
-- **Monograph, docs and reviews:** [CC BY 4.0](LICENSE-DOCS).
+- **Monograph, companion works (`how-wrong/`), reviews (`what-others-have-found/`) and docs:** [CC BY 4.0](LICENSE-DOCS): free to use and change, as long as the author is named.
 - **Citation:** see [`CITATION.cff`](CITATION.cff) (or use GitHub's *Cite this repository* button).
 
 *`main` starts from a single consolidated public commit chain. Prior development history and internal working files are preserved in a private archive and are not part of the public repository.*
