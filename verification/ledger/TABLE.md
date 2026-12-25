@@ -2,19 +2,19 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5526 items, 9033 records.
+5548 items, 9114 records.
 
 | State | Items |
 |---|---:|
-| verified | 4551 |
-| withdrawn | 15 |
+| verified | 4565 |
+| withdrawn | 28 |
 | not found in the published text | 715 |
-| repaired, wording only | 91 |
-| repaired, not read again | 3 |
+| repaired, wording only | 99 |
+| repaired, not read again | 4 |
 | partial | 111 |
-| repair | 23 |
+| repair | 10 |
 | failed | 3 |
-| open | 14 |
+| open | 13 |
 
 ## failed
 
@@ -750,12 +750,11 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 |---|---|---|---|---|---|---:|
 | `av:V-B-INT/B05-auction-interval-welfare` | B05: auction-interval welfare result (infimum of loss 2k + c2 k^2) | proof-read | 2026-12-20 12:25 | not recorded | pass-with-changes | 1 |
 | `av:V-B-SL/SL.3-no-exclusivity-=-0-exactly-at-c-=-N-so-limi` | SL.3 "no exclusivity: = 0 exactly at c = π_N, so liminf M* = 0" | proof-read | 2026-12-20 12:32 | not recorded | pass-with-changes | 1 |
+| `chapter:monograph/introduction` | Chapter 1, Introduction, the new text: second readings and one cold reading | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 1 |
 | `ha:lem:thr` | Lemma ha:lem:thr | proof-read | 2026-12-23 20:54 | not recorded | pass-with-changes | 1 |
 | `ha:lem:tv` | Lemma ha:lem:tv | own-derivation | 2026-12-24 16:17 | not recorded | pass | 2 |
 | `lean:lean/modules/FiniteHorizonH2.lean` | Statement-vs-text reading of FiniteHorizonH2.lean (module 40) | lean | 2026-12-22 18:44 | not recorded | pass-with-changes | 2 |
-| `lean:lean/modules/KalmanGirsanovQuadBridge.lean` | Statement-vs-text reading of KalmanGirsanovQuadBridge.lean (module 47) | lean | 2026-12-22 19:36 | not recorded | pass-with-changes | 2 |
 | `lean:lean/modules/PortableKernelInvariance.lean` | Statement-vs-text reading of PortableKernelInvariance.lean (module 46) | lean | 2026-12-22 19:36 | not recorded | pass-with-changes | 3 |
-| `lean:lean/modules/ZakaiTheoremCBridge.lean` | Statement-vs-text reading of ZakaiTheoremCBridge.lean (module 48) | lean | 2026-12-22 19:36 | not recorded | pass-with-changes | 2 |
 | `numbers:w1-s11-s12-data` | Numbers of Sections 11 and 12 and the data appendix | numbers | 2026-12-25 07:20 | not recorded | pass-with-changes | 1 |
 | `record/questions/duplicates-and-omitted-rows` | Record: duplicate entries and the 118 ledger rows left out | proof-read | 2026-12-25 07:08 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s10/spine-coldread` | Cold read of the opening chapter, The worth of an error | proof-read | 2026-12-24 21:31 | claude-opus-5-6 | pass-with-changes | 1 |
@@ -884,19 +883,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
 | `as:law1-row` | Law I row of the table | proof-read | 2026-12-25 12:25 | claude-sonnet-5-6 | pass-with-changes | 2 |
-| `monograph/chapter-1-new/as-an-introduction` | The new Chapter 1, read as an introduction to its subject | proof-read | 2026-12-25 17:19 | claude-opus-5-6 | pass-with-changes | 1 |
-| `monograph/chapter-1-new/first-three-pages` | Cold reading of the first three pages of the Introduction | proof-read | 2026-12-25 17:30 | claude-opus-5-6 | pass-with-changes | 1 |
-| `monograph/chapter-1/questions-answers-reading` | Chapter 1, Introduction, first version: Sections 1.8 to 1.10 | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass-with-changes | 1 |
-| `monograph/chapter-1/why-it-matters/chain/figures` | Chapter 1, first version, Sections 1.1 to 1.7: Why wrong prices matter, new figures of the chain | numbers | 2026-12-25 15:34 | claude-opus-5-6 | pass-with-changes | 1 |
-| `monograph/chapter-1/why-it-matters/chain/source/martineau2022` | Chapter 1, first version, Sections 1.1 to 1.7: Martineau 2022 | source-check | 2026-12-25 15:34 | claude-opus-5-6 | pass-with-changes | 1 |
-| `monograph/chapter-1/why-it-matters/chain/source/miansufitrebbi2015` | Chapter 1, first version, Sections 1.1 to 1.7: Mian, Sufi and Trebbi 2015 | source-check | 2026-12-25 15:34 | claude-opus-5-6 | pass-with-changes | 1 |
-| `monograph/chapter-1/why-it-matters/chain/text` | Chapter 1, first version, Sections 1.1 to 1.7: Why wrong prices matter, the chain | source-check | 2026-12-25 15:34 | claude-opus-5-6 | pass-with-changes | 1 |
-| `monograph/chapter-1/why-it-matters/source/campbell2012` | Chapter 1, first version, Sections 1.1 to 1.7: Campbell 2012 | source-check | 2026-12-25 15:22 | claude-opus-5-6 | pass-with-changes | 1 |
-| `monograph/chapter-1/why-it-matters/source/fagerengetal2025` | Chapter 1, first version, Sections 1.1 to 1.7: Fagereng and others 2025 | source-check | 2026-12-25 15:22 | claude-opus-5-6 | pass-with-changes | 1 |
-| `monograph/chapter-1/why-it-matters/source/haulai2013` | Chapter 1, first version, Sections 1.1 to 1.7: Hau and Lai 2013 | source-check | 2026-12-25 15:22 | claude-opus-5-6 | pass-with-changes | 1 |
-| `monograph/chapter-1/why-it-matters/source/hombertmatray2026` | Chapter 1, first version, Sections 1.1 to 1.7: Hombert and Matray, July 2026 | source-check | 2026-12-25 15:22 | claude-opus-5-6 | pass-with-changes | 1 |
-| `monograph/chapter-1/why-it-matters/source/morcketal1990` | Chapter 1, first version, Sections 1.1 to 1.7: Morck, Shleifer and Vishny 1990 | source-check | 2026-12-25 15:22 | claude-opus-5-6 | pass-with-changes | 1 |
-| `monograph/chapter-1/why-it-matters/source/nandarhodeskropf2013` | Chapter 1, first version, Sections 1.1 to 1.7: Nanda and Rhodes-Kropf 2013 | source-check | 2026-12-25 15:22 | claude-opus-5-6 | pass-with-changes | 1 |
 | `monograph/chapter-4/as-an-introduction` | Chapter 4, What keeps prices right, read cold as an introduction to its subject | proof-read | 2026-12-25 16:51 | claude-opus-5-6 | pass-with-changes | 1 |
 | `prior-art: at a binding limit more capital closes a gap faster` | prior-art: at a binding limit more capital closes a gap faster | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: without a binding limit more capital slows closing or has no effect` | prior-art: without a binding limit more capital slows closing or has no effect | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
@@ -911,6 +897,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `chapter:monograph/fast-moves` | Chapter 9 in v51.2 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
 | `le:num` | The simulation at 1 - beta = 1e-4 | source-check | 2026-12-25 12:25 | claude-sonnet-5-6 | pass | 2 |
 | `op:cor:two` | Law II by a bet on a normal law | source-check | 2026-12-25 12:25 | claude-sonnet-5-6 | pass | 2 |
 | `s1/quadratic-scores-paragraph` | Quadratic scores of the state | source-check | 2026-12-25 12:25 | claude-sonnet-5-6 | pass | 2 |
@@ -930,6 +917,12 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `cc:rem:reading` | Reading remark | own-derivation | 2026-12-24 11:01 | not recorded | pass-with-changes | 1 |
 | `cc:sec:new` | Novelty section | own-derivation | 2026-12-24 11:01 | not recorded | fail | 1 |
 | `cf:rem:reply` | Reply remark | own-derivation | 2026-12-24 11:10 | not recorded | pass-with-changes | 1 |
+| `chapter:monograph/markets/betting` | Chapter 13, betting: second reading | proof-read | 2026-12-25 18:48 | not recorded | pass-with-changes | 1 |
+| `chapter:monograph/markets/commodities` | Chapter 13, commodities: second reading | proof-read | 2026-12-25 18:48 | not recorded | pass-with-changes | 1 |
+| `chapter:monograph/markets/crypto-assets` | Chapter 13, crypto assets: second reading | proof-read | 2026-12-25 18:48 | not recorded | pass-with-changes | 1 |
+| `chapter:monograph/markets/options` | Chapter 13, options: second reading | proof-read | 2026-12-25 18:48 | not recorded | pass-with-changes | 1 |
+| `chapter:monograph/markets/private-firms` | Chapter 13, private firms: second reading | proof-read | 2026-12-25 18:48 | not recorded | pass-with-changes | 1 |
+| `chapter:monograph/markets/shares` | Chapter 13, shares: second reading | proof-read | 2026-12-25 18:48 | not recorded | pass-with-changes | 1 |
 | `cl:rem:coin` | Remark cl:rem:coin: the coin can be read off the fundamental | proof-read | 2026-12-24 02:28 | not recorded | pass-with-changes | 1 |
 | `closed-economy/ce:thm:eq` | Closed economy: equilibrium theorem | proof-read | 2026-12-24 22:27 | claude-opus-5-6 | pass-with-changes | 1 |
 | `cn:gran` | News per trade, constant 1/6 | proof-read | 2026-12-24 22:26 | not recorded | pass-with-changes | 1 |
@@ -954,6 +947,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `jl:cor:levy` | Corollary for Levy news | proof-read | 2026-12-24 14:03 | not recorded | pass-with-changes | 2 |
 | `jv:prop:marks` | Several sizes, rare jumps | proof-read | 2026-12-24 14:27 | not recorded | pass-with-changes | 1 |
 | `kh:prop:eps` | Epsilon-equilibrium example | proof-read | 2026-12-24 13:37 | not recorded | pass-with-changes | 1 |
+| `lean:lean/modules/KalmanGirsanovQuadBridge.lean` | Statement-vs-text reading of KalmanGirsanovQuadBridge.lean (module 47) | lean | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 3 |
+| `lean:lean/modules/ZakaiTheoremCBridge.lean` | Statement-vs-text reading of ZakaiTheoremCBridge.lean (module 48) | lean | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 3 |
 | `mh:thm:exist` | Existence with a split record | own-derivation | 2026-12-24 13:42 | not recorded | pass-with-changes | 1 |
 | `ml:cor:combined` | Corollary ml:cor:combined: the analytic bounds as statements about the limit | proof-read | 2026-12-24 16:18 | not recorded | pass-with-changes | 1 |
 | `ml:thm:zero` | Theorem ml:thm:zero: value of the empty bond | proof-read | 2026-12-24 16:18 | not recorded | pass-with-changes | 2 |
@@ -2030,12 +2025,18 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ch:thm:gauss` | Normal news, by the date (Theorem 4.6) | proof-read | 2026-12-25 08:13 | claude-opus-5-6 | pass | 2 |
 | `ch:thm:lease` | Work 6: a lease for the horizon, part (i) | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 4 |
 | `ch:thm:two` | Two values that switch, by the date (Theorem 4.7) | proof-read | 2026-12-25 08:13 | claude-opus-5-6 | pass | 3 |
-| `chapter:monograph/going-wrong` | Chapter 5 in v51.0 | source-check | 2026-12-25 17:42 | claude-opus-5-6 | pass | 2 |
-| `chapter:monograph/how-large` | Chapter 7 in v51.0 | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 8 |
-| `chapter:monograph/how-long` | Chapter 8 in v51.0 | source-check | 2026-12-25 17:42 | claude-opus-5-6 | pass | 2 |
-| `chapter:monograph/not-corrected` | Chapter 6 in v51.0 | source-check | 2026-12-25 17:42 | claude-opus-5-6 | pass | 2 |
-| `chapter:monograph/right-price` | Chapter 2 in v51.1 | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 2 |
-| `chapter:monograph/seeing-wrong` | Chapter 3 in v51.1 | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 2 |
+| `chapter:monograph/going-wrong` | Chapter 5 in v51.0 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 3 |
+| `chapter:monograph/how-large` | Chapter 7 in v51.0 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 9 |
+| `chapter:monograph/how-long` | Chapter 8 in v51.0 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 3 |
+| `chapter:monograph/learning` | Chapter 11 in v51.2 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 2 |
+| `chapter:monograph/markets` | Chapter 13, the comparison: second reading | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
+| `chapter:monograph/markets/bonds` | Chapter 13, bonds: second reading | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
+| `chapter:monograph/markets/currencies` | Chapter 13, currencies: second reading | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
+| `chapter:monograph/markets/houses` | Chapter 13, houses: second reading | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
+| `chapter:monograph/not-corrected` | Chapter 6 in v51.0 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 3 |
+| `chapter:monograph/right-price` | Chapter 2 in v51.1 | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 3 |
+| `chapter:monograph/seeing-wrong` | Chapter 3 in v51.1 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 3 |
+| `chapter:monograph/who-pays` | Chapter 10 in v51.2 | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 2 |
 | `charge/num` | Own numbers for two traders and the table | numbers | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
 | `ck:cor:front` | Frontier corollary | own-derivation | 2026-12-24 12:13 | not recorded | pass | 1 |
 | `ck:lem:acc` | Accounting lemma | own-derivation | 2026-12-24 12:13 | not recorded | pass | 1 |
@@ -3342,8 +3343,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `mm:thm:alloc` | Optimal precision split: one step of part (3) | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 4 |
 | `mm:thm:exact` | Changed words: mm:thm:exact | proof-read | 2026-12-25 11:56 | claude-opus-5-6 | pass | 3 |
 | `mm:thm:uniform` | Two marks: uniform bounds | proof-read | 2026-12-25 12:11 | claude-opus-5-6 | pass | 3 |
-| `monograph/chapter-4/numbers` | Chapter 4: the numbers of Sections 4.3.10 and 4.3.13 | numbers | 2026-12-25 17:42 | claude-opus-5-6 | pass | 3 |
-| `monograph/chapter-4/text` | Chapter 4, What keeps prices right: the sentences that are new against the older texts | source-check | 2026-12-25 17:42 | claude-opus-5-6 | pass | 3 |
+| `monograph/chapter-4/numbers` | Chapter 4: the numbers of Sections 4.3.10 and 4.3.13 | numbers | 2026-12-25 18:48 | claude-opus-5-6 | pass | 4 |
+| `monograph/chapter-4/text` | Chapter 4, What keeps prices right: the sentences that are new against the older texts | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 4 |
 | `monograph/new-results#earn-1.48` | 'earn 1.48 per unit of time' | own-derivation | 2026-12-25 07:00 | not recorded | pass | 1 |
 | `monograph/new-results#foresight-one-period-sentence` | monograph/new-results#foresight-one-period-sentence: changed sentences read once (v42.0) | own-derivation | 2026-12-25 12:24 | claude-opus-5-6 | pass | 7 |
 | `monograph/noise-conditions` | monograph/noise-conditions: changed sentences read once (v42.0) | proof-read | 2026-12-25 13:20 | claude-opus-5-6 | pass | 8 |
@@ -5168,12 +5169,12 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v43.0/editor/evidence-classes` | Edition v43.0, new words, place evidence-classes | proof-read | 2026-12-25 17:12 | claude-opus-5-6 | pass | 5 |
 | `v43.0/editor/flynn/s11_tests` | Edition v43.0, new words, place flynn/s11_tests | source-check | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
 | `v43.0/editor/flynn/s2_cases` | Edition v43.0, new words, place flynn/s2_cases | source-check | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
-| `v43.0/editor/pages/README` | Edition v43.0, new words, place pages/README | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 13 |
-| `v43.0/editor/pages/docs-how-wrong` | Edition v43.0, new words, place pages/docs-how-wrong | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 11 |
-| `v43.0/editor/pages/docs-index` | Edition v43.0, new words, place pages/docs-index | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 13 |
-| `v43.0/editor/pages/docs-open-questions` | Edition v43.0, new words, place pages/docs-open-questions | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 11 |
-| `v43.0/editor/pages/llms` | Edition v43.0, new words, place pages/llms | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 13 |
-| `v43.0/editor/pages/zenodo` | Edition v43.0, new words, place pages/zenodo | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 11 |
+| `v43.0/editor/pages/README` | Edition v43.0, new words, place pages/README | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 14 |
+| `v43.0/editor/pages/docs-how-wrong` | Edition v43.0, new words, place pages/docs-how-wrong | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 12 |
+| `v43.0/editor/pages/docs-index` | Edition v43.0, new words, place pages/docs-index | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 14 |
+| `v43.0/editor/pages/docs-open-questions` | Edition v43.0, new words, place pages/docs-open-questions | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 12 |
+| `v43.0/editor/pages/llms` | Edition v43.0, new words, place pages/llms | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 14 |
+| `v43.0/editor/pages/zenodo` | Edition v43.0, new words, place pages/zenodo | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 12 |
 | `v43.0/editor/release-note` | Edition v43.0, new words, place release-note | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
 | `v43.0/short-form/(N2) in core:lem:linear` | Edition v43.0, conditions of a short form: (N2) in core:lem:linear | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
 | `v43.0/short-form/N20.3(i)` | Edition v43.0, conditions of a short form: N20.3(i) | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
@@ -5188,17 +5189,17 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v43.0/short-form/sw:thm:stock` | Edition v43.0, conditions of a short form: sw:thm:stock | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
 | `v43.0/short-form/work 2, s8_sum.tex 155` | Edition v43.0, conditions of a short form: work 2, s8_sum.tex 155 | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
 | `v43.0/short-form/work 5, s4_secret.tex 102` | Edition v43.0, conditions of a short form: work 5, s4_secret.tex 102 | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
-| `v44.0/editor/README` | New words of v44.0: README | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 12 |
+| `v44.0/editor/README` | New words of v44.0: README | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 13 |
 | `v44.0/editor/absurd-s9-table` | New words of v44.0: absurd-s9-table | source-check | 2026-12-25 15:21 | claude-opus-5-6 | pass | 2 |
 | `v44.0/editor/absurd-s9-text` | New words of v44.0: absurd-s9-text | source-check | 2026-12-25 15:21 | claude-opus-5-6 | pass | 2 |
 | `v44.0/editor/ch01-mark-cochrane` | New words of v44.0: ch01-mark-cochrane | source-check | 2026-12-25 17:42 | claude-opus-5-6 | pass | 2 |
 | `v44.0/editor/ch12-shelf` | New words of v44.0: ch12-shelf | source-check | 2026-12-25 13:20 | claude-opus-5-6 | pass | 2 |
 | `v44.0/editor/claims_v410-FAMA-H069` | New words of v44.0: claims_v410-FAMA-H069 | source-check | 2026-12-25 13:21 | claude-opus-5-6 | pass | 2 |
-| `v44.0/editor/docs-index-how-wrong-readme` | New words of v44.0: docs-index-how-wrong-readme | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 12 |
-| `v44.0/editor/docs-open-questions` | New words of v44.0: docs-open-questions | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 10 |
-| `v44.0/editor/llms.txt` | New words of v44.0: llms.txt | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 12 |
+| `v44.0/editor/docs-index-how-wrong-readme` | New words of v44.0: docs-index-how-wrong-readme | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 13 |
+| `v44.0/editor/docs-open-questions` | New words of v44.0: docs-open-questions | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 11 |
+| `v44.0/editor/llms.txt` | New words of v44.0: llms.txt | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 13 |
 | `v44.0/editor/main-sources-count` | New words of v44.0: main-sources-count | source-check | 2026-12-25 13:07 | claude-opus-5-6 | pass | 1 |
-| `v44.0/editor/open-science` | New page of v44.0: Open science | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 10 |
+| `v44.0/editor/open-science` | New page of v44.0: Open science | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 11 |
 | `v44.0/editor/public-places-1` | New words of v44.0: public-places-1 | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 3 |
 | `v44.0/editor/public-places-2` | New words of v44.0: public-places-2 | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 3 |
 | `v44.0/editor/public-places-3` | New words of v44.0: public-places-3 | source-check | 2026-12-25 17:42 | claude-opus-5-6 | pass | 2 |
@@ -5209,47 +5210,55 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v44.0/editor/release-note` | New words of v44.0: release-note | source-check | 2026-12-25 13:07 | claude-opus-5-6 | pass | 1 |
 | `v44.0/editor/release-note-work-of-others` | New words of v44.0: release-note-work-of-others | source-check | 2026-12-25 13:07 | claude-opus-5-6 | pass | 1 |
 | `v44.0/editor/section-2-by-program` | New words of v44.0: section-2-by-program | numbers | 2026-12-25 17:42 | claude-opus-5-6 | pass | 6 |
-| `v44.0/editor/shelf-first-page` | New words of v44.0: shelf-first-page | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 10 |
+| `v44.0/editor/shelf-first-page` | New words of v44.0: shelf-first-page | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 11 |
 | `v44.0/editor/two-prices-s9` | New words of v44.0: two-prices-s9 | source-check | 2026-12-25 13:07 | claude-opus-5-6 | pass | 1 |
-| `v44.0/editor/zenodo` | New words of v44.0: zenodo | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 10 |
+| `v44.0/editor/zenodo` | New words of v44.0: zenodo | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 11 |
 | `v45.0/editor/ch12-shelf` | New words of v45.0: Chapter 12, the shelf | source-check | 2026-12-25 13:21 | claude-opus-5-6 | pass | 1 |
-| `v45.0/editor/pages` | New words of v45.0: pages and first page of the shelf | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 11 |
+| `v45.0/editor/pages` | New words of v45.0: pages and first page of the shelf | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 12 |
 | `v45.0/editor/release-note` | New words of v45.0: release note | source-check | 2026-12-25 13:22 | claude-opus-5-6 | pass | 2 |
-| `v46.0/editor/pages` | New words of v46.0: pages and first page of the shelf | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 10 |
+| `v46.0/editor/pages` | New words of v46.0: pages and first page of the shelf | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 11 |
 | `v46.0/editor/release-note` | New words of v46.0: release note | source-check | 2026-12-25 13:40 | claude-opus-5-6 | pass | 1 |
-| `v47.0/editor/pages` | New words of v47.0: pages and first page of the shelf | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 9 |
+| `v47.0/editor/pages` | New words of v47.0: pages and first page of the shelf | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 10 |
 | `v47.0/editor/release-note` | New words of v47.0: release note | source-check | 2026-12-25 13:55 | claude-opus-5-6 | pass | 1 |
-| `v48.0/editor/pages` | New words of v48.0: pages and first page of the shelf | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 8 |
+| `v48.0/editor/pages` | New words of v48.0: pages and first page of the shelf | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 9 |
 | `v48.0/editor/release-note` | New words of v48.0: release note | source-check | 2026-12-25 14:07 | claude-opus-5-6 | pass | 1 |
-| `v49.0/editor/folder-pages` | New words of v49.0: first pages of the folders | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 6 |
-| `v49.0/editor/pages` | New words of v49.0: front page, site pages and first page of the shelf | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 7 |
+| `v49.0/editor/folder-pages` | New words of v49.0: first pages of the folders | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 7 |
+| `v49.0/editor/pages` | New words of v49.0: front page, site pages and first page of the shelf | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 8 |
 | `v49.0/editor/release-note` | New words of v49.0: release note | source-check | 2026-12-25 15:00 | claude-opus-5-6 | pass | 1 |
-| `v49.1/editor/pages` | New words of v49.1: front page, site pages and first page of the shelf | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 6 |
+| `v49.1/editor/pages` | New words of v49.1: front page, site pages and first page of the shelf | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 7 |
 | `v49.1/editor/release-note` | New words of v49.1: release note | source-check | 2026-12-25 15:21 | claude-opus-5-6 | pass | 1 |
-| `v50.0/editor/chapter-pages` | New words of v50.0: the pages of the fourteen chapters and of the markets | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 4 |
-| `v50.0/editor/general-pages` | New words of v50.0: front page, contents, questions and the first pages of the folders | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 5 |
-| `v50.0/editor/release-note` | New words of v50.0: release note, title, change log and history page | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 5 |
+| `v50.0/editor/chapter-pages` | New words of v50.0: the pages of the fourteen chapters and of the markets | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 5 |
+| `v50.0/editor/general-pages` | New words of v50.0: front page, contents, questions and the first pages of the folders | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 6 |
+| `v50.0/editor/release-note` | New words of v50.0: release note, title, change log and history page | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 6 |
 | `v50.1/a-billion-investors/averages-source` | Krogh and Vedelsby 1995 as the source on the error of an average | source-check | 2026-12-25 17:12 | claude-opus-5-6 | pass | 1 |
 | `v50.1/a-billion-investors/likeness-of-trades` | When likeness of trades limits likeness of mistakes | proof-read | 2026-12-25 17:12 | claude-opus-5-6 | pass | 1 |
 | `v50.1/a-billion-investors/treynor` | Credit to Treynor 1987 | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 2 |
-| `v50.1/editor/release-note` | Release note, title, change log and page of changes of v50.1 | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 3 |
-| `v50.1/editor/site-by-chapters` | New sentences of the web site by chapters | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 3 |
+| `v50.1/editor/release-note` | Release note, title, change log and page of changes of v50.1 | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 4 |
+| `v50.1/editor/site-by-chapters` | New sentences of the web site by chapters | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 4 |
 | `v50.1/failed-formula/seven-cases` | Scores of the formula and the cost rule on the seven visible cases | numbers | 2026-12-25 17:12 | claude-opus-5-6 | pass | 1 |
-| `v50.1/failed-formula/wording` | What the ten cases say about the formula for the size of an error: the corrected sentences | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 3 |
+| `v50.1/failed-formula/wording` | What the ten cases say about the formula for the size of an error: the corrected sentences | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 4 |
 | `v50.1/how-investors-err/range` | The range 3.5 to 8 for one dollar put into the American market, and the sums that follow | numbers | 2026-12-25 17:12 | claude-opus-5-6 | pass | 1 |
-| `v51.0/chapter-4/changed-places` | Chapter 4, new version: the changed places | proof-read | 2026-12-25 17:42 | claude-opus-5-6 | pass | 1 |
+| `v51.0/chapter-4/changed-places` | Chapter 4, new version: the changed places | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 2 |
 | `v51.0/credits/treynor-shiller` | Credits to Treynor 1987, Shiller 1984 and Summers 1986, and earlier results on noise | proof-read | 2026-12-25 17:42 | claude-opus-5-6 | pass | 1 |
-| `v51.0/editor/release-note` | Release note, title, change log and page of changes of v51.0 | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 2 |
+| `v51.0/editor/release-note` | Release note, title, change log and page of changes of v51.0 | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 3 |
 | `v51.0/how-large/figure-jumps` | The report behind Figure 7.1 | numbers | 2026-12-25 17:42 | claude-opus-5-6 | pass | 1 |
-| `v51.0/pages/chapters-5-to-8` | The pages of Chapters 5 to 8 against their chapters | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 2 |
-| `v51.0/pages/how-settled` | How settled the answer to each chapter is | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 2 |
-| `v51.0/pages/how-settled/chapter-7` | The line on Chapter 7: seven published cases | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 2 |
+| `v51.0/pages/chapters-5-to-8` | The pages of Chapters 5 to 8 against their chapters | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 3 |
+| `v51.0/pages/how-settled` | How settled the answer to each chapter is | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 3 |
+| `v51.0/pages/how-settled/chapter-7` | The line on Chapter 7: seven published cases | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 3 |
 | `v51.1/a-billion-investors/shiller-and-law` | A billion investors, Section 2: credit to Shiller 1984, and the law of large numbers | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 1 |
-| `v51.1/editor/release-note` | Release note, title, change log and page of changes of v51.1 | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 1 |
-| `v51.1/how-large/two-sentences` | Chapter 7: the opening on our rule, and the note on the two betting markets | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 1 |
+| `v51.1/editor/release-note` | Release note, title, change log and page of changes of v51.1 | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 2 |
+| `v51.1/how-large/two-sentences` | Chapter 7: the opening on our rule, and the note on the two betting markets | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 2 |
 | `v51.1/pages/chapters-2-and-3` | The pages of Chapters 2 and 3 against their chapters | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 1 |
 | `v51.1/prices-that-move/twin-account` | Prices that move without a reason, Section 9: the corrected sentence on a second account by pay for risk | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 1 |
 | `v51.1/who-wins/brazil` | Who wins, Section 8: day traders in Brazil | source-check | 2026-12-25 18:05 | claude-opus-5-6 | pass | 1 |
+| `v51.2/chapter-4/changed-places` | Chapter 4, the places changed for v51.2 | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
+| `v51.2/editor/release-note` | Release note, title, change log and page of changes of v51.2 | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
+| `v51.2/pages/chapter-4` | The new page of Chapter 4 against its chapter | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
+| `v51.2/pages/chapters` | The pages of Chapters 1, 9, 10, 11 and 13 against their chapters | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
+| `v51.2/pages/front` | The front page: what we have found so far | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
+| `v51.2/pages/take-part` | The page on taking part, with its twelve tasks | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
+| `v51.2/pages/what-we-add` | The column What we add in the list of chapters, and the words on how settled an answer is | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
+| `v51.2/two-prices/parents` | The same thing at two prices, Section 1: the row on parents worth less than their share | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
 | `vc:cor:sharp` | Sharp corollary | own-derivation | 2026-12-24 11:27 | not recorded | pass | 1 |
 | `vc:cor:stat` | Stationary corollary | own-derivation | 2026-12-24 11:27 | not recorded | pass | 1 |
 | `vc:prop:block` | Block proposition | own-derivation | 2026-12-24 11:27 | not recorded | pass | 1 |
@@ -5573,6 +5582,19 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 |---|---|---|---|---|---|---:|
 | `candidate:f5-phenomena/B1` | Candidate B1, 'directions are policed, sizes are not': formulas 1 to 7 and predictions F1 to F5 | own-derivation | 2026-12-25 09:24 | Claude Opus 5.6 | fail | 1 |
 | `candidate:f5-phenomena/B1-F4-F3` | Frozen predictions F4 (reversal over 3 to 5 years follows day returns) and F3 (little of a no-news large move comes back) of candidate B1 against published tables | source-check | 2026-12-25 09:28 | Claude Sonnet 5.6 | partial | 1 |
+| `monograph/chapter-1-new/as-an-introduction` | The new Chapter 1, read as an introduction to its subject | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
+| `monograph/chapter-1-new/first-three-pages` | Cold reading of the first three pages of the Introduction | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
+| `monograph/chapter-1/questions-answers-reading` | Chapter 1, Introduction, first version: Sections 1.8 to 1.10 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
+| `monograph/chapter-1/why-it-matters/chain/figures` | Chapter 1, first version, Sections 1.1 to 1.7: Why wrong prices matter, new figures of the chain | numbers | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
+| `monograph/chapter-1/why-it-matters/chain/source/martineau2022` | Chapter 1, first version, Sections 1.1 to 1.7: Martineau 2022 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
+| `monograph/chapter-1/why-it-matters/chain/source/miansufitrebbi2015` | Chapter 1, first version, Sections 1.1 to 1.7: Mian, Sufi and Trebbi 2015 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
+| `monograph/chapter-1/why-it-matters/chain/text` | Chapter 1, first version, Sections 1.1 to 1.7: Why wrong prices matter, the chain | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
+| `monograph/chapter-1/why-it-matters/source/campbell2012` | Chapter 1, first version, Sections 1.1 to 1.7: Campbell 2012 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
+| `monograph/chapter-1/why-it-matters/source/fagerengetal2025` | Chapter 1, first version, Sections 1.1 to 1.7: Fagereng and others 2025 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
+| `monograph/chapter-1/why-it-matters/source/haulai2013` | Chapter 1, first version, Sections 1.1 to 1.7: Hau and Lai 2013 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
+| `monograph/chapter-1/why-it-matters/source/hombertmatray2026` | Chapter 1, first version, Sections 1.1 to 1.7: Hombert and Matray, July 2026 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
+| `monograph/chapter-1/why-it-matters/source/morcketal1990` | Chapter 1, first version, Sections 1.1 to 1.7: Morck, Shleifer and Vishny 1990 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
+| `monograph/chapter-1/why-it-matters/source/nandarhodeskropf2013` | Chapter 1, first version, Sections 1.1 to 1.7: Nanda and Rhodes-Kropf 2013 | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass-with-changes | 2 |
 | `v410/r13-theorem-C` | Theorem C (dropping the integrability clause with a doubled ceiling) | own-derivation | 2026-12-24 11:51 | not recorded | pass-with-changes | 1 |
 | `working:AMBITION.md#lower-bound-for-every-strategy` | A lower bound on total error that no strategy beats | own-derivation | 2026-12-24 23:29 | claude-opus-5-6 | fail | 1 |
 | `working:f5-phenomena/bubbles/CANDIDATE.md` | Born apart, ended together | own-derivation | 2026-12-25 09:29 | Claude Opus (as assigned; exact version not recorded) | fail | 1 |
