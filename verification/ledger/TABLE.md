@@ -2,14 +2,14 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5289 items, 8141 records.
+5296 items, 8158 records.
 
 | State | Items |
 |---|---:|
-| verified | 4324 |
+| verified | 4326 |
 | withdrawn | 15 |
 | not found in the published text | 714 |
-| repaired, wording only | 91 |
+| repaired, wording only | 96 |
 | repaired, not read again | 3 |
 | partial | 111 |
 | repair | 13 |
@@ -973,6 +973,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `record/marks-seen-hidden` | Record: the seen and hidden marks | proof-read | 2026-12-25 07:37 | claude-opus-5-6 | pass-with-changes | 1 |
 | `record/price-record-v42` | What the price may depend on, texts after v41.1 | proof-read | 2026-12-24 22:37 | not recorded | pass-with-changes | 1 |
 | `release:v41.2-package` | v41.2 tree: build, register and package checks | program-run | 2026-12-24 23:14 | claude-sonnet-5-6 | pass-with-changes | 1 |
+| `review/r8-money/lent-shares` | Row 10: the section on lent shares and its changes in abstract, Section 8 and source list | source-check | 2026-12-25 13:50 | claude-sonnet-5-6 | pass-with-changes | 3 |
 | `rv:cor:none` | Rivalry: no constant | proof-read | 2026-12-24 22:26 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s13/dealer-credit` | Dealer: credits and novelty sentence | source-check | 2026-12-24 22:10 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s16/several-exact-novelty` | Several traders exact: novelty | source-check | 2026-12-24 22:11 | claude-opus-5-6 | pass-with-changes | 1 |
@@ -981,6 +982,10 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `sa:rem:obstruction` | Remark sa:rem:obstruction: where the argument stops | own-derivation | 2026-12-24 16:17 | not recorded | pass-with-changes | 1 |
 | `sa:rem:reading` | Remark sa:rem:reading: reading | proof-read | 2026-12-24 16:18 | not recorded | pass-with-changes | 1 |
 | `sg:thm:back` | Changed parts of sg:thm:back | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 5 |
+| `source-full/10/cdm2007` | Cohen, Diether and Malloy 2007 | source-check | 2026-12-25 13:50 | claude-sonnet-5-6 | pass-with-changes | 3 |
+| `source-full/10/dgp2002` | Duffie, Garleanu and Pedersen 2002 | source-check | 2026-12-25 13:50 | claude-sonnet-5-6 | pass-with-changes | 3 |
+| `source-full/10/kms2013` | Kaplan, Moskowitz and Sensoy, lending experiment | source-check | 2026-12-25 13:50 | claude-sonnet-5-6 | pass-with-changes | 3 |
+| `source-full/10/mpp2025` | Muravyev, Pearson and Pollet, anomalies and short-sale costs | source-check | 2026-12-25 13:50 | claude-sonnet-5-6 | pass-with-changes | 3 |
 | `source:Greenwood-Thesmar-2011` | Credit to Greenwood and Thesmar 2011 | source-check | 2026-12-25 00:40 | claude-opus-5-6 | pass-with-changes | 1 |
 | `source:albagli2015` | Albagli 2015, holders with finite lives | source-check | 2026-12-25 07:44 | claude-opus-5-6 | partial | 1 |
 | `source:precedent-closed-form-knowledge-in-parts` | Search for a precedent of the closed form behind 1.19 | source-check | 2026-12-25 00:52 | claude-opus-5-6 | partial | 1 |
@@ -4010,6 +4015,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `review/r4-absurd/theory-section` | Section 9 of r4-absurd: independent look at the changes of 25 December | source-check | 2026-12-25 12:59 | claude-sonnet-5-6 | pass | 3 |
 | `review/r5-risk/source-facts` | Pay for risk, or a mistake?: closing comparison | source-check | 2026-12-25 12:49 | claude-sonnet-5-6 | pass | 5 |
 | `review/r5-risk/theory-section` | Review of pay for risk against mistakes: the section on our own theory against the works it cites | source-check | 2026-12-25 12:07 | claude-opus-5-6 | pass | 2 |
+| `review/r6-mistakes/multiplier-nine` | How investors err, Section 9: where the multiplier of 9 comes from | source-check | 2026-12-25 13:30 | claude-opus-5-6 | pass | 1 |
 | `review/r6-mistakes/source-facts` | How investors err: the changes after the full readings compared | source-check | 2026-12-25 12:48 | claude-opus-5-6 | pass | 5 |
 | `review/r6-mistakes/theory-section` | Section 9 of r6-mistakes: independent look at the changes of 25 December | source-check | 2026-12-25 12:59 | claude-sonnet-5-6 | pass | 3 |
 | `review/r7-stories/source-facts` | How a story moves a price: closing comparison | source-check | 2026-12-25 12:43 | claude-opus-5-6 | pass | 5 |
@@ -4139,6 +4145,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `so:num` | Second order: repair read | proof-read | 2026-12-24 20:55 | claude-opus-5-6 | pass | 2 |
 | `so:prop:poly` | Second order: repairs read | proof-read | 2026-12-24 20:55 | claude-opus-5-6 | pass | 2 |
 | `so:thm:loc` | Second order: repairs read | proof-read | 2026-12-24 20:55 | claude-opus-5-6 | pass | 2 |
+| `source-full/10/cko2023` | Chen, Kaniel and Opp, market power in securities lending | source-check | 2026-12-25 13:50 | claude-sonnet-5-6 | pass | 1 |
 | `source:Clemen-Winkler-1985` | Credit for the equal-weights identity to Clemen and Winkler 1985 | source-check | 2026-12-25 00:40 | claude-opus-5-6 | pass | 1 |
 | `source:Summers-1986` | Credit and numbers from Summers 1986 | source-check | 2026-12-25 00:40 | claude-opus-5-6 | pass | 1 |
 | `source:audit/entry-stage-existence-remark` | Remark: pure entry equilibrium exists when Psi non-increasing | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
