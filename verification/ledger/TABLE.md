@@ -5,8 +5,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | State | Items |
 |---|---:|
 | failed | 4 |
-| repair | 15 |
-| verified | 17 |
+| repair | 17 |
+| verified | 18 |
 
 ## failed
 
@@ -24,7 +24,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `candidate:f5-phenomena/B1-F4-F3` | Frozen predictions F4 (reversal over 3 to 5 years follows day returns) and F3 (little of a no-news large move comes back) of candidate B1 against published tables | source-check | 2026-12-25 09:28 | Claude Sonnet 5.6 | partial | 1 |
 | `paper:arXiv:2611.10574v1#theorem-G-to-zero` | arXiv 2611.10574: with infinite memory of flow the inferred kernel G falls to 0 as k^-(1-γ)/2, whether or not true impact decays | proof-read | 2026-12-25 09:30 | claude-opus-5-6 | partial | 1 |
 | `prior-art: Sharpe hurdle from a fixed cost` | prior-art: Sharpe hurdle from a fixed cost | source-check | 2026-12-25 09:38 | claude-sonnet-5-6 | partial | 1 |
+| `prior-art: border of capital beyond which nothing changes` | prior-art: border of capital beyond which nothing changes | source-check | 2026-12-25 09:43 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: holding-cost no-trade band` | prior-art: holding-cost no-trade band | source-check | 2026-12-25 09:38 | claude-sonnet-5-6 | pass-with-changes | 1 |
+| `prior-art: regions of the sign of capital on the life of a gap` | prior-art: regions of the sign of capital on the life of a gap | source-check | 2026-12-25 09:43 | claude-sonnet-5-6 | partial | 1 |
 | `working:f4-visible/ATTACK.md#holders-who-follow-the-price` | More correctors' money shortens a gap's life if a > phi omega and lengthens it if a < phi omega | own-derivation | 2026-12-25 09:26 | Claude Opus (as assigned; exact version not recorded) | pass-with-changes | 1 |
 | `working:f4-visible/PAPER.md` | What a patient corrector is paid against a visible fading gap | proof-read | 2026-12-25 09:22 | Claude Opus (as assigned; exact version not recorded) | pass-with-changes | 1 |
 | `working:f5-phenomena/bubbles/INPUTS_FOR_THE_LIMIT.md` | Published figures against the limit on new shares | source-check | 2026-12-25 09:27 | not recorded | partial | 1 |
@@ -43,6 +45,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 |---|---|---|---|---|---|---:|
 | `cert:8.25/tiles` | Certificate 8.25: all 800 tiles, v from 0.18 to 0.22 | program-run | 2026-12-23 00:43 | not recorded | pass | 1 |
 | `edition:v42.0/package` | Edition v42.0 as a package | build | 2026-12-25 09:18 | Claude Opus 5.6 | pass | 1 |
+| `prior-art: Xiong 2001 on speed of the gap against wealth` | prior-art: Xiong 2001 on speed of the gap against wealth | source-check | 2026-12-25 09:43 | claude-sonnet-5-6 | pass | 1 |
 | `prior-art: direction of half-life in size and capital` | prior-art: direction of half-life in size and capital | source-check | 2026-12-25 09:38 | claude-sonnet-5-6 | pass | 1 |
 | `program:lean/check_g3_800_lean.py` | Certificate 8.25: chain of the 800 stored tiles, exact arithmetic | program-run | 2026-12-25 09:17 | Claude Opus 5.6 | pass | 1 |
 | `program:verification/generators/ch3_dr6/verify_dr6_iv.py` | Entry game: the bound 2/3 and that it is sharp | program-run | 2026-12-25 09:17 | Claude Opus 5.6 | pass | 1 |
