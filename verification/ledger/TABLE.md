@@ -5,8 +5,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | State | Items |
 |---|---:|
 | failed | 5 |
-| repair | 18 |
-| verified | 19 |
+| repair | 17 |
+| verified | 20 |
 
 ## failed
 
@@ -29,7 +29,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `prior-art: holding-cost no-trade band` | prior-art: holding-cost no-trade band | source-check | 2026-12-25 09:38 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: regions of the sign of capital on the life of a gap` | prior-art: regions of the sign of capital on the life of a gap | source-check | 2026-12-25 09:43 | claude-sonnet-5-6 | partial | 1 |
 | `working:f4-visible/ATTACK.md#holders-who-follow-the-price` | More correctors' money shortens a gap's life if a > phi omega and lengthens it if a < phi omega | own-derivation | 2026-12-25 09:26 | Claude Opus (as assigned; exact version not recorded) | pass-with-changes | 1 |
-| `working:f4-visible/PAPER.md` | What a patient corrector is paid against a visible fading gap: changed places 1 to 13 | proof-read | 2026-12-25 09:45 | claude-opus-5-6 | pass-with-changes | 2 |
 | `working:f5-phenomena/bubbles/INPUTS_FOR_THE_LIMIT.md` | Published figures against the limit on new shares | source-check | 2026-12-25 09:27 | not recorded | partial | 1 |
 | `working:f5-phenomena/bubbles/TWO_OUTCOMES.md` | A visible error with two outcomes, sections 2 to 7 | own-derivation | 2026-12-25 09:29 | Claude Opus (as assigned; exact version not recorded) | partial | 1 |
 | `working:f5-phenomena/bubbles/birth/REPORT.md` | Start of a gap with steady sales, and a pool that grows | own-derivation | 2026-12-25 09:28 | Claude Opus 5.6 | partial | 1 |
@@ -61,6 +60,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `program:wave213-v42/f5-phenomena/theory/attack-j2/small.py` | Program of the attack on J2: small | program-run | 2026-12-25 09:37 | Claude Opus 5.6 | pass | 1 |
 | `program:wave213-v42/f5-phenomena/theory/calc/b1_link.py` | Error's share of movement under entry, a = 1 - 1/(1+2 x tau)^2 | own-derivation | 2026-12-25 00:00 | not recorded | pass | 1 |
 | `program:wave213-v42/f5-phenomena/theory/calc/three.py` | Random check of the bound lambda >= omega/(1+2m) | program-run | 2026-12-25 09:22 | Claude Opus 5.6 | pass | 1 |
+| `working:f4-visible/PAPER.md` | What a patient corrector is paid against a visible fading gap: changed places 14 to 19 | proof-read | 2026-12-25 09:50 | claude-opus-5-6 | pass | 3 |
 | `working:f5-phenomena/gaps/ceiling-read/READING.md#proofs-A-B-C` | Proofs A (power utility, any independent exit), B (surprise exit under CARA), C (news, long patience) | proof-read | 2026-12-25 09:45 | claude-opus-5-6 | pass | 1 |
 | `working:f5-phenomena/theory/calc/any_moment.py#half-life` | Time to half of a large gap under entry at any moment: (1 + ln(nu f/h))/(2 nu) for nu f/h > e | proof-read | 2026-12-25 00:00 | not recorded | pass | 1 |
 | `working:f5-phenomena/trading/attack/REPORT.md#white-returns` | White-returns theorem: with random order starts and independent signs, returns are white if and only if the share kept is r = 1 - δ/β | own-derivation | 2026-12-25 09:23 | claude-opus-5-6 | pass | 1 |
