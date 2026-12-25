@@ -2,6 +2,26 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.4, 25 December 2026
+
+Edition v53.4 is small: Chapter 13 has a new last section, with a theorem of our own. No other theorem and no figure of the monograph changes.
+
+New:
+
+- *How far the price of a lasting thing can stay away* (Section 13.10). If a thing pays for ever, and people who know its value may come and go at any moment, a visible error in its price cannot leave a range that depends on two numbers: what the thing pays out in a year, and what such people ask to gain in a year before they come. In an example with invented numbers the price stays between 56 per cent of the value and 5 times the value. For the upper end the payout must be larger than what these people ask for, and the price must stay below some multiple of the value.
+- What it does not show. We have shown for no real market that the conditions hold, and we have not held the range against measured gaps. Published studies speak against the idea that free entry closes gaps in this way (Section 7.4). The lower end is known for closed-end funds with a yearly charge. We did not find the upper end in one search of about twenty sources, and two near works we have not read whole. The proof was written and checked by AI, and no human referee has read it.
+
+Two forecasts of ours (Section 13.8), written down, by our own records, before the searches for studies that were to test them:
+
+- People make one and the same mistake everywhere, taking each change to last longer than it does. Not tested, since no study that we found meets our conditions. What comes nearest speaks mostly against it.
+- The rights of the holder tell beforehand which gaps between like claims are large. Not tested. One study near the question does not look like it.
+
+That a forecast is not tested is no support for it.
+
+What changed, chapter by chapter:
+
+- New version: Chapter 13, *Different markets* (20 pages). Section 13.10 is new and last, so no section number changes. Section 13.8 tells the outcomes of the two forecasts, and the first pages no longer say that the chapter brings no theorem.
+
 ## v53.3, 25 December 2026, 20:35:58 UTC
 
 Edition v53.3 prints what became of four forecasts of ours, none of which came out for us, and corrects two places that said too much. No theorem changes.

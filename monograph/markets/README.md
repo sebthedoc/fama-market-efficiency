@@ -16,7 +16,7 @@ A price is wrong, relative to some information, by its distance from what that i
 
 We cannot say yes. For some of the ten markets we can say which case of our theory they come near, and for none have we shown that it holds. The field studies these markets mostly apart, each as an *asset class* with a literature of its own. They share the *law of one price*, that the same payments should cost the same, and the idea of a *required return* that moves over time. An error can be shown without a model of the value in few places. One is where the same people can freely hold two claims on the same payments and the prices differ, as far as neither claim gives a service that the other lacks. That an error can be shown in few markets does not say that the others are right, or that they are more wrong.
 
-What we bring is a sorting, and no new finding. The nine parts of the chapter have 66 rows of figures of the kind that is quoted when a price is called wrong, nearly all of them published. By our count 48 of them show no error by themselves. Eight set two prices for the same payments side by side, so that at least one price is wrong as far as the two claims give their holders the same. We chose the figures, and a reader may sort some of them otherwise. In the works that we have read we found no ranking of these markets by how far their prices are from value, and we do not see how one could be defended today.
+What we bring is mostly a sorting. One result of our own stands at the end, a range that a price cannot leave under conditions that no real market has been shown to meet (Section 13.10). The nine parts of the chapter have 66 rows of figures of the kind that is quoted when a price is called wrong, nearly all of them published. By our count 48 of them show no error by themselves. Eight set two prices for the same payments side by side, so that at least one price is wrong as far as the two claims give their holders the same. We chose the figures, and a reader may sort some of them otherwise. In the works that we have read we found no ranking of these markets by how far their prices are from value, and we do not see how one could be defended today.
 
 ## What research has found
 
@@ -29,7 +29,7 @@ What we bring is a sorting, and no new finding. The nine parts of the chapter ha
 
 ## What we bring
 
-All of this is our reading of sources and no theorem, and no human referee has examined it. None of our results was made for one of these markets, and none has been confirmed on one.
+All of this except Section 13.10 is our reading of sources and no theorem, and no human referee has examined any of it. None of our results was made for one of these markets, and none has been confirmed on one.
 
 - *A sorting of 66 figures.* Beside the eight pairs of prices and the 48 that show no error by themselves, one is a price that jumped and fell back within two days while nothing was learned. Two show a bias on average over many bets. Seven are errors only by an estimate or a model. The 48 are gaps, movements, returns, estimates and forecasts.
 - *Where an error can be shown without a model.* There are three places: a price outside of what the claim can ever pay, two claims on the same payments that the same people can freely hold, and bets that end, over many bets and once the cut is taken out. Two claims do not show which price is wrong, and a service that only one of them gives has to be measured first. Bets show an error on average, as far as no taste for the bet explains it, and not the error of one price. The tests behind this are told in Chapter 3.
@@ -77,12 +77,13 @@ Studies so far: speaks against 4, mixed 14, cannot tell 24, in line with it 8. O
 | 13.7 What of our own applies where | The nearest result of ours for each market, and what is missing. |
 | 13.8 What the evidence says about these accounts | Published studies held against the accounts why markets go wrong alike or apart: none of those of the field comes through whole, and the studies speak against the one that we added. |
 | 13.9 What is open | Five things that the chapter leaves open. |
+| 13.10 How far the price of a lasting thing can stay away | A range that a visible error cannot leave if people who know the value may come and go at any moment, and under further conditions, for the upper end a large enough payout and a price that stays below some multiple of the value, with its proof, an example that shows where it ends, and what was known before. |
 
 The text of the comparison is [different-markets.pdf](different-markets.pdf). Each market has a part of its own, which can be read alone. The sources are `chapter.tex` with the text in `sections/`, and the literature is in `sources.bib`.
 
 ## What changed last
 
-Edition v53.2, 25 December 2026. Two statements were false as printed and are corrected: how many of our results were held against published figures (Section 13.7), and the range of the gap between the shares of Royal Dutch and Shell, for which the table in Section 13.5 gave the figures of Unilever. The share of football matches with a sure gain now stands beside the much smaller share at the least favourable odds (Section 13.8).
+Edition v53.4, 25 December 2026. New is Section 13.10, with a theorem of our own: how far the price of a thing that pays for ever can stay from its value, if people who know the value may come and go at any moment. It holds under conditions that we have shown for no real market, and we have not held it against measured gaps. For the upper end the payout must be larger than what such people ask for before they come, and the price must stay below some multiple of the value. Section 13.8 now tells how two forecasts of ours ended: neither could be tested with the studies found, which is no support. What comes nearest speaks mostly against the first, that people make one and the same mistake everywhere, and one study does not look like the second, on the rights of the holder.
 
 ## Background texts
 
