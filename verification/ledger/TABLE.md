@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-596 items, 934 records.
+596 items, 963 records.
 
 | State | Items |
 |---|---:|
-| verified | 301 |
+| verified | 317 |
 | withdrawn | 14 |
 | repaired, wording only | 17 |
-| repaired, not read again | 161 |
+| repaired, not read again | 136 |
 | partial | 16 |
 | changed | 11 |
-| repair | 34 |
-| failed | 32 |
+| repair | 40 |
+| failed | 35 |
 | open | 10 |
 
 ## changed
@@ -45,12 +45,15 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `cl:thm:law` | Competition: the competitive law, part (iii) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 3 |
 | `core/sentences-fixed-capacity` | Core: sentences on fixed capacity | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | fail | 2 |
 | `cr:thm:risk` | The floor with correctors who bear risk | own-derivation | 2026-12-25 10:28 | claude-opus-5-6 | fail | 2 |
+| `door/ch05_together` | door/ch05_together: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | fail | 7 |
+| `door/coldread` | door/coldread: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | fail | 6 |
 | `ee:prop:tax` | A share of the gains with credit for losses | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | fail | 2 |
 | `en:prop:bill` | What the bill could have bought | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | fail | 1 |
 | `en:prop:planner` | New results: the planner, least bill and least error with rented capacity | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | fail | 2 |
 | `en:thm:given` | Entry with a given capacity, part (iii) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 1 |
 | `gl:prop:level` | What follows for the error | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | fail | 2 |
 | `gl:prop:noexact` | No exact equilibrium with a trader of positive size | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | fail | 2 |
+| `monograph/new-results#foresight-one-period-sentence` | monograph/new-results#foresight-one-period-sentence: changed sentences read once (v42.0) | own-derivation | 2026-12-25 10:37 | claude-sonnet-5-6 | fail | 2 |
 | `oi:rem:fit` | What fits: capacity rented in advance | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 1 |
 | `pa:prop:few` | Few rivals, and the paragraphs on the size of the terms | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | fail | 2 |
 | `pa:thm:sum` | Work 2: the sum, setting | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 1 |
@@ -116,9 +119,15 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `cr:prop:intake` | Losers leave, and new ones come | own-derivation | 2026-12-25 10:28 | claude-opus-5-6 | pass-with-changes | 2 |
 | `cr:prop:many` | Free entry with many securities, part (c) | own-derivation | 2026-12-25 10:28 | claude-opus-5-6 | partial | 3 |
 | `dc:prop:entry` | What free entry fixes | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass-with-changes | 2 |
+| `door/appF-how-far` | door/appF-how-far: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass-with-changes | 2 |
+| `door/appendix_b_competition/places` | door/appendix_b_competition/places: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass-with-changes | 2 |
+| `door/ch02_account/places` | door/ch02_account/places: changed sentences read once (v42.0) | source-check | 2026-12-25 10:37 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `door/ch04-no-such-floor` | Chapter 4: the sentence on one corrector and the floor | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass-with-changes | 2 |
+| `door/ch04_block` | door/ch04_block: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass-with-changes | 7 |
+| `door/ch06_recovery/places` | door/ch06_recovery/places: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `gl:thm:entry` | Free entry | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass-with-changes | 2 |
 | `gp:thm:committed` | Laws I and IV from one quote, part (iii) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | pass-with-changes | 2 |
+| `monograph/noise-conditions` | monograph/noise-conditions: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `new-results/sentences-fixed-capacity` | New results: sentences on fixed capacity | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass-with-changes | 2 |
 | `new-results/sentences-lot` | New results: three sentences on capacity rented in advance | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | pass-with-changes | 1 |
 | `pa:prop:noisyconst` | The best constant rule | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass-with-changes | 4 |
@@ -163,34 +172,10 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `cr:thm:prove` | How much one error can prove | own-derivation | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
 | `cr:thm:resale` | The price of the right to resell | own-derivation | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
 | `cr:thm:unlearn` | A crowd that unlearns its mistake: the text around the theorem | own-derivation | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
-| `door/appF-how-far` | Appendix F, "How far this goes": three sentences on capacity, rent and outside truth | numbers | 2026-12-25 06:51 | claude-opus-5-6 | pass-with-changes | 1 |
-| `door/appendix-b-after-B5` | Door: the sentence after Proposition B.5 on a charge without a limit to speed | proof-read | 2026-12-25 08:05 | claude-opus-5-6 | pass-with-changes | 1 |
-| `door/appendix_b_competition/places` | Door, Appendix B: two sentences on every error possible | source-check | 2026-12-25 07:45 | claude-opus-5-6 | pass-with-changes | 1 |
-| `door/appendix_c_degree_three` | Appendix C.4: E has degree three, so no finite set of state variables (linear systems) | own-derivation | 2026-12-25 01:33 | claude-opus-5-6 | pass-with-changes | 1 |
-| `door/appendix_f_stops` | Appendix F.3 remark: Wang limit | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass-with-changes | 1 |
-| `door/ch01-unequal-exposures` | Door: sentences on the one exception to the rule that a crowd keeps what it shares | proof-read | 2026-12-25 07:36 | not recorded | pass-with-changes | 1 |
-| `door/ch01_question` | Door, end of 1.5: the old objection (required return) | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass-with-changes | 2 |
-| `door/ch02_account/places` | Door, chapter 2: places for proofs | source-check | 2026-12-25 07:45 | claude-opus-5-6 | pass-with-changes | 1 |
-| `door/ch03_birth` | Door, chapter 3 | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass-with-changes | 4 |
-| `door/ch03_birth/sources` | Door, births: facts against sources | source-check | 2026-12-25 07:24 | not recorded | pass-with-changes | 5 |
-| `door/ch04_block` | Door, chapter 4: two marks | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass-with-changes | 6 |
-| `door/ch04_block/places` | Door, chapter 4: places for proofs | source-check | 2026-12-25 07:45 | claude-opus-5-6 | pass-with-changes | 1 |
-| `door/ch04_block/sources` | Door, correction blocked: facts against sources | source-check | 2026-12-25 07:24 | not recorded | pass-with-changes | 3 |
-| `door/ch05_together` | Door, 5.3: bridge from borders to formula (5), whole markets and Wang (1993) | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass-with-changes | 6 |
-| `door/ch06_recovery` | Door, 6 conditions | proof-read | 2026-12-25 07:37 | claude-opus-5-6 | pass-with-changes | 3 |
-| `door/ch06_recovery/places` | Door, chapter 6: places for proofs | source-check | 2026-12-25 07:45 | claude-opus-5-6 | pass-with-changes | 1 |
-| `door/ch06_recovery/sources` | Door, recovery: facts against sources | source-check | 2026-12-25 07:24 | not recorded | pass-with-changes | 2 |
-| `door/ch07_cases` | Door, cases: forced trades | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass-with-changes | 3 |
-| `door/ch07_cases/sources` | Door, cases: facts against sources | source-check | 2026-12-25 07:24 | not recorded | pass-with-changes | 3 |
-| `door/ch08_winners/places` | Door, chapter 8: places for proofs | source-check | 2026-12-25 07:45 | claude-opus-5-6 | pass-with-changes | 1 |
-| `door/ch08_winners/sources` | Door, winners: facts against sources | source-check | 2026-12-25 07:24 | not recorded | pass-with-changes | 1 |
-| `door/ch09_look` | Door, chapter 9 | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass-with-changes | 5 |
-| `door/ch11_answers` | Door, answers: forced trades | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass-with-changes | 7 |
-| `door/coldread` | Door, changes since the last reading | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass-with-changes | 5 |
+| `door/ch04_block/places` | door/ch04_block/places: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 2 |
+| `door/ch08_winners/places` | door/ch08_winners/places: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 2 |
+| `door/ch11_answers` | door/ch11_answers: changed sentences read once (v42.0) | source-check | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 8 |
 | `ee:thm:plan` | Efficient error theorem, part (v) | proof-read | 2026-12-25 06:43 | claude-opus-5-6 | pass-with-changes | 1 |
-| `monograph/new-results#foresight-one-period-sentence` | 'With news known one period ahead the revenue is at least 1.5 c_0 for a=0' | own-derivation | 2026-12-25 07:00 | not recorded | pass-with-changes | 1 |
-| `monograph/noise-conditions` | Published new results and core text: loosely worded independence conditions | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass-with-changes | 1 |
-| `numbers:door-5.3-risk-pay` | Section 5.3: the borders 0.14, 0.095, 0.23 and the lone corrector | numbers | 2026-12-25 06:51 | claude-opus-5-6 | pass-with-changes | 1 |
 | `numbers:w2-announced-table-r140` | Table of errors under announced rules (numbers of the earlier reading of work 2) | numbers | 2026-12-25 07:22 | claude-opus-5-6 | pass-with-changes | 1 |
 | `numbers:w2-joining-second-row` | Costs of joining the parts | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
 | `numbers:w2-rent-and-risk-sum` | Section 8 of work 2: rent and fear of risk leave the sum of the two errors | numbers | 2026-12-25 07:29 | not recorded | pass-with-changes | 1 |
@@ -198,7 +183,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `pa:thm:drift` | Drift of the price | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 3 |
 | `pa:thm:none` | No finite error, apart from an odd case | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 3 |
 | `program:how-wrong/works/w3-stops/intro.py` | Introductory example of work 3 and intro.py | numbers | 2026-12-25 07:06 | claude-opus-5-6 | pass-with-changes | 1 |
-| `program:lean/Crowd/Statements.lean` | Lean: 16 theorem statements and definitions | lean | 2026-12-25 01:18 | claude-opus-5-6 | pass-with-changes | 1 |
+| `program:lean/Crowd/Statements.lean` | program:lean/Crowd/Statements.lean: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 2 |
 | `record/a_cases/table` | Record, first reading of a changed claim: a_cases/table | source-check | 2026-12-25 10:36 | claude-sonnet-5-6 | pass | 2 |
 | `record/dead_false/floor-size` | Record, first reading of a changed claim: dead_false/floor-size | numbers | 2026-12-25 10:36 | claude-sonnet-5-6 | pass | 2 |
 | `record/dead_false/revenue-ceiling` | Record, first reading of a changed claim: dead_false/revenue-ceiling | numbers | 2026-12-25 10:36 | claude-sonnet-5-6 | pass | 2 |
@@ -209,7 +194,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `s41:efficient-error-text` | Plain words, scope and example of the efficient error section | proof-read | 2026-12-25 06:43 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s41:n-rivals` | Formula for N rivals under a share of gross gains | proof-read | 2026-12-25 06:43 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s63:known-number-learned` | Result: a public that must learn the number of correctors from the flow | own-derivation | 2026-12-25 07:22 | claude-opus-5-6 | pass-with-changes | 1 |
-| `source:credit-multiple-equilibria-information` | Credits for the states without correction | source-check | 2026-12-25 01:24 | claude-opus-5-6 | pass-with-changes | 1 |
 | `st:thm:risk` | The error that risk leaves: credit | proof-read | 2026-12-25 10:27 | claude-opus-5-6 | pass | 5 |
 | `st:thm:silence` | A border, and two outcomes besides silence below it: credit | proof-read | 2026-12-25 10:27 | claude-opus-5-6 | pass | 5 |
 | `w1/a_unequal-rough-exposures` | Appendix A: exposures known roughly | proof-read | 2026-12-25 07:44 | claude-opus-5-6 | pass-with-changes | 1 |
@@ -401,9 +385,23 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `dc:prop:solve` | Appendix C: formulas for the solution | proof-read | 2026-12-25 00:52 | claude-opus-5-6 | pass | 1 |
 | `dc:thm:floor` | Door Appendix C.3: a price for each piece | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass | 4 |
 | `dec:lem:normal` | Only a normal belief can be held at a level | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
+| `door/appendix-b-after-B5` | door/appendix-b-after-B5: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 2 |
 | `door/appendix/tables` | Appendices C and D: numbers computed again with own code | numbers | 2026-12-25 00:52 | claude-opus-5-6 | pass | 1 |
 | `door/appendix_a_crowd` | Appendix A: changes on Lean and the law of D/s | proof-read | 2026-12-25 01:33 | claude-opus-5-6 | pass | 1 |
+| `door/appendix_c_degree_three` | door/appendix_c_degree_three: changed sentences read once (v42.0) | own-derivation | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 2 |
+| `door/appendix_f_stops` | door/appendix_f_stops: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 2 |
+| `door/ch01-unequal-exposures` | door/ch01-unequal-exposures: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 2 |
+| `door/ch01_question` | door/ch01_question: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 3 |
 | `door/ch02_account` | Door, the four laws and the worth of an error (first full text): changes read again | proof-read | 2026-12-25 00:51 | claude-opus-5-6 | pass | 2 |
+| `door/ch03_birth` | door/ch03_birth: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 5 |
+| `door/ch03_birth/sources` | door/ch03_birth/sources: changed sentences read once (v42.0) | source-check | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 6 |
+| `door/ch04_block/sources` | door/ch04_block/sources: changed sentences read once (v42.0) | source-check | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 4 |
+| `door/ch06_recovery` | door/ch06_recovery: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 4 |
+| `door/ch06_recovery/sources` | door/ch06_recovery/sources: changed sentences read once (v42.0) | source-check | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 3 |
+| `door/ch07_cases` | door/ch07_cases: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 4 |
+| `door/ch07_cases/sources` | door/ch07_cases/sources: changed sentences read once (v42.0) | source-check | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 4 |
+| `door/ch08_winners/sources` | door/ch08_winners/sources: changed sentences read once (v42.0) | source-check | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 2 |
+| `door/ch09_look` | door/ch09_look: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 6 |
 | `door/ch09_look/sources` | Door, look: facts against sources | source-check | 2026-12-25 07:24 | not recorded | pass | 1 |
 | `door/ch10_cannot` | Door, chapter 10: which errors the theorems cover: changes read again | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass | 4 |
 | `door/ch10_cannot/sources` | Door, chapter 10: facts against sources | source-check | 2026-12-25 07:24 | not recorded | pass | 1 |
@@ -437,6 +435,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `gl:thm:mix` | Which contract is used | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
 | `monograph/new-results#earn-1.48` | 'earn 1.48 per unit of time' | own-derivation | 2026-12-25 07:00 | not recorded | pass | 1 |
 | `np:thm:main` | The narrowest passage, with the corollary and the example | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass | 2 |
+| `numbers:door-5.3-risk-pay` | numbers:door-5.3-risk-pay: changed sentences read once (v42.0) | numbers | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 2 |
 | `numbers:joining-unexpected-buyer` | Joining the parts: cost below which a buyer nobody expects gains (15 and 50 per cent) | numbers | 2026-12-25 06:51 | claude-opus-5-6 | pass | 1 |
 | `numbers:w1-changes` | New numbers in the changes to work 1 | numbers | 2026-12-25 08:10 | not recorded | pass | 1 |
 | `numbers:w1-coldread-recomputed` | Work 1, Section 11: typical and average error | numbers | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
@@ -536,6 +535,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `sc:thm:given` | Theorem 5.3 | proof-read | 2026-12-25 07:19 | claude-opus-5-6 | pass | 1 |
 | `source:Clemen-Winkler-1985` | Credit for the equal-weights identity to Clemen and Winkler 1985 | source-check | 2026-12-25 00:40 | claude-opus-5-6 | pass | 1 |
 | `source:Summers-1986` | Credit and numbers from Summers 1986 | source-check | 2026-12-25 00:40 | claude-opus-5-6 | pass | 1 |
+| `source:credit-multiple-equilibria-information` | source:credit-multiple-equilibria-information: changed sentences read once (v42.0) | source-check | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 2 |
 | `source:fama1965a` | Fama 1965 pp. 37 to 38: dependence through opinion leaders | source-check | 2026-12-25 07:36 | not recorded | pass | 1 |
 | `source:summers1986` | Summers 1986: 30 per cent, half-life about three years, just over 5,000 years | source-check | 2026-12-25 07:36 | not recorded | pass | 1 |
 | `source:wang1993` | Wang 1993, whole article with appendices, against our statements | source-check | 2026-12-25 07:44 | claude-opus-5-6 | pass | 1 |
