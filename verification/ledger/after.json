@@ -103,9 +103,57 @@
   "outcome": "changed and read again",
   "where": "wave213-v42/f5-phenomena/gaps/scarce/CAP.md, record V-00073; working document, not in the published source"
  },
- "V-00426": {
+ "V-00102": {
   "outcome": "changed and read again",
-  "where": "record V-00053; how-wrong/works/w1-crowd/sections/s11_tests.tex#cr:tab:power"
+  "where": "record V-00794; how-wrong/appendix_a_crowd.tex, line 22"
+ },
+ "V-00103": {
+  "outcome": "changed and read again",
+  "where": "record V-00795; how-wrong/appendix_a_crowd.tex, line 66"
+ },
+ "V-00118": {
+  "outcome": "changed and read again",
+  "where": "record V-00796; how-wrong/appendix_a_crowd.tex line 22"
+ },
+ "V-00142": {
+  "outcome": "changed and read again",
+  "where": "record V-00811; how-wrong/appendix_d_data.tex lines 25, 38, 59, 75"
+ },
+ "V-00149": {
+  "outcome": "changed and read again",
+  "where": "record V-00815; how-wrong/appendix_c_parts.tex lines 9, 14, 33-36"
+ },
+ "V-00150": {
+  "outcome": "changed and read again",
+  "where": "record V-00812; how-wrong/appendix_d.py"
+ },
+ "V-00157": {
+  "outcome": "changed and read again",
+  "where": "record V-00797; how-wrong/appendix_d_data.tex line 23"
+ },
+ "V-00158": {
+  "outcome": "changed and read again",
+  "where": "record V-00953; how-wrong/lean/Crowd/Statements.lean lines 9-20"
+ },
+ "V-00209": {
+  "outcome": "changed and read again",
+  "where": "record V-03210; how-wrong/works/w4-helps/sections/s8_right.tex#wh:cor:few"
+ },
+ "V-00210": {
+  "outcome": "changed and read again",
+  "where": "record V-03219; how-wrong/works/w4-helps/sections/s8_right.tex, table of the example (losses credited) and the text on the rule"
+ },
+ "V-00211": {
+  "outcome": "changed and read again",
+  "where": "record V-00820; how-wrong/works/w2-parts/sections/s6_norevert.tex#pa:thm:none, line 34"
+ },
+ "V-00212": {
+  "outcome": "changed and read again",
+  "where": "record V-00821; how-wrong/works/w2-parts/sections/s6_norevert.tex#pa:thm:drift, line 46 and the paragraphs after its proof"
+ },
+ "V-00218": {
+  "outcome": "changed and read again",
+  "where": "record V-00954; how-wrong/appendix_f_stops.tex, line 188"
  },
  "V-00240": {
   "outcome": "changed and read again",
@@ -114,5 +162,233 @@
  "V-00241": {
   "outcome": "changed and read again",
   "where": "record V-00067; how-wrong/works/w0-record/sections/dead_unsupported_known.tex lines 69 to 70"
+ },
+ "V-00251": {
+  "outcome": "changed and read again",
+  "where": "record V-00907; how-wrong/works/w0-record/sections/dead_false.tex line 55"
+ },
+ "V-00253": {
+  "outcome": "changed and read again",
+  "where": "record V-00915; how-wrong/works/w0-record/sections/q1.tex line 14"
+ },
+ "V-00257": {
+  "outcome": "changed and read again",
+  "where": "record V-00920; how-wrong/works/w0-record/sections/q2.tex lines 32-33"
+ },
+ "V-00262": {
+  "outcome": "changed and read again",
+  "where": "record V-00916; how-wrong/works/w0-record/sections/qtheory.tex line 38"
+ },
+ "V-00264": {
+  "outcome": "changed and read again",
+  "where": "record V-00918; how-wrong/works/w0-record/sections/q2.tex line 14"
+ },
+ "V-00265": {
+  "outcome": "changed and read again",
+  "where": "record V-00903; how-wrong/works/w0-record/sections/dead_false.tex line 66; q1.tex line 9"
+ },
+ "V-00266": {
+  "outcome": "changed and read again",
+  "where": "record V-00905; how-wrong/works/w0-record/sections/dead_false.tex line 48"
+ },
+ "V-00268": {
+  "outcome": "changed and read again",
+  "where": "record V-00906; how-wrong/works/w0-record/sections/dead_false.tex line 12"
+ },
+ "V-00281": {
+  "outcome": "changed and read again",
+  "where": "record V-03213; how-wrong/works/w5-winners/sections/s2_ledger.tex#wi:prop:ledger (iv)"
+ },
+ "V-00282": {
+  "outcome": "changed and read again",
+  "where": "record V-03216; how-wrong/works/w5-winners/sections/s11_never.tex#wi:thm:never, #wi:prop:range; how-wrong/works/w5-winners/main.tex line 8"
+ },
+ "V-00283": {
+  "outcome": "changed and read again",
+  "where": "record V-03215; how-wrong/works/w5-winners/sections/s12_push.tex lines 21-35 (floor and credit with Hasbrouck)"
+ },
+ "V-00325": {
+  "outcome": "changed and read again",
+  "where": "record V-00801; how-wrong/works/w1-crowd/sections/s14_objections.tex, line 9; how-wrong/works/w1-crowd/sections/s08_learning.tex, line 6"
+ },
+ "V-00329": {
+  "outcome": "changed and read again",
+  "where": "record V-00802; how-wrong/works/w1-crowd/sections/s14_objections.tex, lines 19 and 26"
+ },
+ "V-00330": {
+  "outcome": "changed and read again",
+  "where": "record V-00798; how-wrong/works/w1-crowd/sections/s02_argument.tex#cr:prop:missing"
+ },
+ "V-00332": {
+  "outcome": "changed and read again",
+  "where": "record V-00799; how-wrong/works/w1-crowd/sections/s07_correctors.tex, lines 21, 23 and 37"
+ },
+ "V-00335": {
+  "outcome": "changed and read again",
+  "where": "record V-00800; how-wrong/works/w1-crowd/sections/s07_correctors.tex, line 91"
+ },
+ "V-00346": {
+  "outcome": "changed and read again",
+  "where": "record V-00803; how-wrong/works/w1-crowd/sections/s09_selection.tex, line 19"
+ },
+ "V-00354": {
+  "outcome": "changed and read again",
+  "where": "record V-03180; how-wrong/works/w3-stops/sections/s8_border.tex line 54"
+ },
+ "V-00356": {
+  "outcome": "changed and read again",
+  "where": "record V-03205; how-wrong/works/w3-stops/sections/s7_risk.tex lines 184-210"
+ },
+ "V-00357": {
+  "outcome": "changed and read again",
+  "where": "record V-03178; how-wrong/works/w3-stops/sections/s8_border.tex lines 182-186"
+ },
+ "V-00388": {
+  "outcome": "changed and read again",
+  "where": "record V-03190; how-wrong/works/w3-stops/sections/s4_nothing.tex lines 8, 15, 79, 81; s3_close.tex line 104; s5_last.tex lines 27, 166, 170; s1_intro.tex line 23"
+ },
+ "V-00417": {
+  "outcome": "changed and read again",
+  "where": "record V-00804; how-wrong/works/w1-crowd/sections/s10_births.tex, line 150; how-wrong/works/w1-crowd/sections/s03_range.tex, line 93"
+ },
+ "V-00421": {
+  "outcome": "changed and read again",
+  "where": "record V-00805; how-wrong/works/w1-crowd/sections/s10_births.tex, line 118"
+ },
+ "V-00422": {
+  "outcome": "changed and read again",
+  "where": "record V-00806; how-wrong/works/w1-crowd/sections/s10_births.tex, line 175"
+ },
+ "V-00426": {
+  "outcome": "changed and read again",
+  "where": "record V-00053; how-wrong/works/w1-crowd/sections/s11_tests.tex#cr:tab:power"
+ },
+ "V-00428": {
+  "outcome": "changed and read again",
+  "where": "record V-00808; how-wrong/works/w1-crowd/sections/s11_tests.tex, line 98"
+ },
+ "V-00429": {
+  "outcome": "changed and read again",
+  "where": "record V-00810; how-wrong/works/w1-crowd/sections/s15_limits.tex, line 13"
+ },
+ "V-00437": {
+  "outcome": "changed and read again",
+  "where": "record V-03199; how-wrong/works/w3-stops/sections/s12_together.tex#st:sec:moves; how-wrong/ch05_together.tex lines 53 and 115"
+ },
+ "V-00439": {
+  "outcome": "changed and read again",
+  "where": "record V-03184; how-wrong/works/w3-stops/sections/s8_border.tex, lines 92-96"
+ },
+ "V-00467": {
+  "outcome": "changed and read again",
+  "where": "record V-03265; how-wrong/works/w1-crowd/sections/s11_tests.tex#cr:prop:nextprice"
+ },
+ "V-00485": {
+  "outcome": "changed and read again",
+  "where": "record V-00829; how-wrong/works/w2-parts/sections/s9_joining.tex, table of the joining costs"
+ },
+ "V-00487": {
+  "outcome": "changed and read again",
+  "where": "record V-00828; how-wrong/works/w2-parts/sections/s7_floor.tex, line 123"
+ },
+ "V-00497": {
+  "outcome": "changed and read again",
+  "where": "record V-03264; how-wrong/works/w1-crowd/sections/s11_tests.tex, lines 170-205"
+ },
+ "V-00504": {
+  "outcome": "changed and read again",
+  "where": "record V-00807; how-wrong/works/w1-crowd/sections/s08b_unequal.tex#cr:thm:unlearn and the text around it"
+ },
+ "V-00511": {
+  "outcome": "changed and read again",
+  "where": "record V-03269; how-wrong/works/w1-crowd/sections/s10_births.tex lines 63, 90"
+ },
+ "V-00512": {
+  "outcome": "changed and read again",
+  "where": "record V-03272; how-wrong/works/w1-crowd/sections/tab_likeness.tex line 4; how-wrong/ch03_birth.tex line 90"
+ },
+ "V-00522": {
+  "outcome": "changed and read again",
+  "where": "record V-00900; how-wrong/works/w0-record/sections/front.tex lines 26-43"
+ },
+ "V-00532": {
+  "outcome": "changed and read again",
+  "where": "record V-00809; how-wrong/works/w1-crowd/sections/s11_tests.tex#cr:prop:seefirst, line 210, and cr:lem:seeexists, line 227"
+ },
+ "V-00537": {
+  "outcome": "changed and read again",
+  "where": "record V-03232; how-wrong/works/w5-winners/sections/s10_outside.tex lines 51-108"
+ },
+ "V-00546": {
+  "outcome": "changed and read again",
+  "where": "record V-00838; how-wrong/ch04_block.tex line 135; how-wrong/works/w3-stops/sections/s7_risk.tex line 191; how-wrong/appendix_f_stops.tex line 186"
+ },
+ "V-00547": {
+  "outcome": "changed and read again",
+  "where": "record V-00840; how-wrong/works/w3-stops/sections/s8_border.tex line 193; how-wrong/appendix_f_stops.tex line 186; how-wrong/ch05_together.tex line 148"
+ },
+ "V-00550": {
+  "outcome": "changed and read again",
+  "where": "record V-00941; how-wrong/ch04_block.tex lines 29, 53, 109, 159"
+ },
+ "V-00551": {
+  "outcome": "changed and read again",
+  "where": "record V-00945; how-wrong/ch06_recovery.tex line 133"
+ },
+ "V-00553": {
+  "outcome": "changed and read again",
+  "where": "record V-00949; how-wrong/ch08_winners.tex line 30"
+ },
+ "V-00554": {
+  "outcome": "changed and read again",
+  "where": "record V-00956; how-wrong/appendix_b_competition.tex lines 65, 114"
+ },
+ "V-00557": {
+  "outcome": "changed and read again",
+  "where": "record V-03257; how-wrong/works/w2-parts/sections/s8_sum.tex lines 139, 143; s10_learn.tex lines 19, 23"
+ },
+ "V-00566": {
+  "outcome": "changed and read again",
+  "where": "record V-03189; how-wrong/works/w3-stops/sections/s3_close.tex line 41"
+ },
+ "V-00590": {
+  "outcome": "changed and read again",
+  "where": "record V-00952; how-wrong/ch11_answers.tex line 11"
+ },
+ "V-00609": {
+  "outcome": "changed and read again",
+  "where": "record V-03248; how-wrong/works/w6-terms/sections/s6_stakes.tex lines 98-125"
+ },
+ "V-00637": {
+  "outcome": "changed and read again",
+  "where": "record V-03204; how-wrong/works/w3-stops/sections/s7_risk.tex line 186"
+ },
+ "V-00638": {
+  "outcome": "changed and read again",
+  "where": "record V-00842; how-wrong/works/w3-stops/sections/s7_risk.tex line 187"
+ },
+ "V-00639": {
+  "outcome": "changed and read again",
+  "where": "record V-03203; how-wrong/works/w3-stops/sections/s7_risk.tex line 174"
+ },
+ "V-00641": {
+  "outcome": "changed and read again",
+  "where": "record V-03179; how-wrong/works/w3-stops/sections/s8_border.tex line 186"
+ },
+ "V-00642": {
+  "outcome": "changed and read again",
+  "where": "record V-03182; how-wrong/works/w3-stops/sections/s8_border.tex line 186"
+ },
+ "V-00643": {
+  "outcome": "changed and read again",
+  "where": "record V-03181; how-wrong/works/w3-stops/sections/s8_border.tex line 188"
+ },
+ "V-00707": {
+  "outcome": "changed and read again",
+  "where": "record V-03244; how-wrong/works/w6-terms/sections/s6_stakes.tex lines 98-117"
+ },
+ "V-03100": {
+  "outcome": "changed and read again",
+  "where": "record V-00868; how-wrong/works/w6-terms/sections/s10_existence.tex:68,169"
  }
 }
