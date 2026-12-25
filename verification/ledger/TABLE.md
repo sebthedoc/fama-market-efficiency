@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5256 items, 7863 records.
+5256 items, 7866 records.
 
 | State | Items |
 |---|---:|
@@ -11,15 +11,16 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | not found in the published text | 708 |
 | repaired, wording only | 81 |
 | repaired, not read again | 4 |
-| partial | 115 |
-| repair | 11 |
-| failed | 5 |
+| partial | 113 |
+| repair | 12 |
+| failed | 6 |
 | open | 72 |
 
 ## failed
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `door/facts-not-reopened` | Door: the sources that an earlier reader did not open | source-check | 2026-12-25 12:50 | claude-opus-5-6 | fail | 2 |
 | `la:prop:novar` | Proposition la:prop:novar: variance-based certificates do not see the rent | proof-read | 2026-12-25 12:18 | claude-opus-5-6 | fail | 3 |
 | `v410/ce-introduction` | Waiting and existence: introduction, item (e) | own-derivation | 2026-12-25 12:22 | claude-opus-5-6 | fail | 2 |
 | `working:f5-phenomena/gaps/CANDLE.md` | Upper limit on how fast a visible gap can close | own-derivation | 2026-12-25 10:44 | claude-opus-5-6 | fail | 2 |
@@ -881,11 +882,10 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `bayes-lot/R.6-gamma-le-1` | Scope boundary $\gamma\le 1$ | proof-read | 2026-12-19 20:01 | not recorded | partial | 1 |
 | `cluster2-floor/m2pt-numeric` | Cluster2 floor: the numeric floor m_2pt at least m_n (not proved) | proof-read | 2026-12-20 02:10 | not recorded | partial | 1 |
 | `cu:thm:both` | Changed cu:thm:both | own-derivation | 2026-12-24 12:15 | not recorded | partial | 2 |
-| `door/facts-not-reopened` | Door: sources not reopened by this reader | source-check | 2026-12-25 07:24 | not recorded | partial | 1 |
 | `dy:thm:frontier` | Timetable of capacity: the floor 2k is gone (read against our statements) | proof-read | 2026-12-25 07:26 | not recorded | partial | 1 |
 | `fh:num:edge` | Numerical result fh:num:edge | numbers | 2026-12-24 17:37 | not recorded | partial | 1 |
 | `ji:thm:exist` | Theorem ji:thm:exist: existence | proof-read | 2026-12-24 16:39 | not recorded | pass | 3 |
-| `kl:rem:fees` | Remark kl:rem:fees: fees and gains | proof-read | 2026-12-24 21:58 | claude-opus-5-6 | partial | 1 |
+| `kl:rem:fees` | Remark on fees: the figures of Kadan and Manela | source-check | 2026-12-25 12:50 | claude-opus-5-6 | pass | 2 |
 | `lean:audit/aksioomat-rerun` | Axiom print rerun over the built Fama modules | lean | 2026-12-20 11:27 | not recorded | partial | 1 |
 | `llwp/E1-E2-tests` | E1 - E2 (LL) tests | proof-read | 2026-12-19 11:29 | not recorded | partial | 1 |
 | `llwp/LL-open` | (LL) open | proof-read | 2026-12-19 11:29 | not recorded | partial | 3 |
@@ -915,7 +915,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `prop-S/Reg-MMinf` | (Reg) in the M/M/∞ example | proof-read | 2026-12-19 14:16 | not recorded | partial | 1 |
 | `prop-S/remark3` | Remark 3: (U) suffices; finite families and Markov lot states "work the same way" | proof-read | 2026-12-19 13:16 | claude-opus-5-5 | partial | 1 |
 | `record/condition-h-covering` | Own covering computation of (H) for 0.1153 <= k < 1/2 | program-run | 2026-12-24 23:00 | not recorded | partial | 1 |
-| `source:Blough-1992` | Blough 1992 on the power of unit root tests | source-check | 2026-12-25 00:40 | claude-opus-5-6 | partial | 1 |
 | `strategic/CARA-open` | CARA threshold (open) | proof-read | 2026-12-19 23:23 | not recorded | partial | 1 |
 | `strategic/S6` | Remark S6 formulas (not asked, checked in passing) | proof-read | 2026-12-19 10:32 | not recorded | partial | 1 |
 | `v1:verify-B6/B6-d-open-region` | Theorem B6(d): open region gamma > 1, Phi > 0 | program-run | 2026-12-18 19:17 | not recorded | partial | 1 |
@@ -946,6 +945,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `nb:cor:away` | Near the uniform law: corollary | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass-with-changes | 3 |
 | `prior-art: at a binding limit more capital closes a gap faster` | prior-art: at a binding limit more capital closes a gap faster | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: without a binding limit more capital slows closing or has no effect` | prior-art: without a binding limit more capital slows closing or has no effect | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
+| `source:Blough-1992` | Blough 1992: power of generic unit root tests | source-check | 2026-12-25 12:50 | claude-opus-5-6 | partial | 2 |
 | `working:f4-visible/ATTACK.md#holders-who-follow-the-price` | Money and the life of a visible gap when holders follow the price | own-derivation | 2026-12-25 10:44 | claude-opus-5-6 | pass-with-changes | 2 |
 | `working:f5-phenomena/bubbles/INPUTS_FOR_THE_LIMIT.md` | Published figures against the limit on new shares | source-check | 2026-12-25 10:32 | claude-opus-5-6 | pass-with-changes | 2 |
 | `working:f5-phenomena/bubbles/TWO_OUTCOMES.md` | A visible error with two outcomes: what the attack left (section 9) | own-derivation | 2026-12-25 10:44 | claude-opus-5-6 | pass-with-changes | 2 |
