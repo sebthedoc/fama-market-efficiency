@@ -28,4 +28,4 @@ Older addresses, such as those in `how-wrong/` or `lean/`, are explained in [`re
 
 ## What is not done yet
 
-The chapters are being put together out of the older texts, one at a time. Chapters 1 and 4 are written as one text each. The pages of the others say which sections to read. How to take part is in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+The chapters are being put together out of the older texts, one at a time. Chapter 4 is written as one text, and Chapter 1 is being rewritten. The pages of the others say which sections to read. How to take part is in [`CONTRIBUTING.md`](CONTRIBUTING.md).

@@ -48,15 +48,18 @@ The monograph follows the life of a wrong price in fourteen chapters. They are b
 
 [The contents page](monograph/README.md) says how firm each chapter is.
 
-## How to read
+## Where things are
 
 | Folder | What you find |
 |---|---|
-| [`monograph/`](monograph/) | The text for readers, by the fourteen chapters above. |
+| [`monograph/`](monograph/) | The monograph, one folder for each of the fourteen chapters above. The page of a folder is the chapter in short; the older texts it draws on stand in its folder `background/`. |
 | [`proofs/`](proofs/) | The full proofs, and the parts checked by machine. |
 | [`verification/`](verification/) | The record of what has been checked, and the programs behind the computed steps. |
 | [`findings/`](findings/) | Results that came up on the way. Most do not answer the question; chapters point to the parts that do. |
-| [`releases/`](releases/) | What changed in each edition. |
+| [`releases/`](releases/) | What changed in each edition, and where a file from an older edition stands now. |
+| [`docs/`](docs/) | The [web site](https://sebthedoc.github.io/the-price-of-being-right/). |
+
+[`STRUCTURE.md`](STRUCTURE.md) says more about how the repository is arranged.
 
 If you read one text, read [*How wrong can a price be?*](monograph/introduction/background/how-wrong-can-a-price-be.pdf) (<!--n:pages_start-->72<!--/n--> pages). If you know one market well, start with [its part of Chapter 13](monograph/markets/). An AI that is asked to study the work should start at [`llms.txt`](llms.txt).
 
