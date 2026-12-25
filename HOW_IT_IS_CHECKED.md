@@ -55,30 +55,7 @@ Not every published statement has been through every step. The ledger shows whic
 
 The work is done by many sessions of AI models that run side by side. A session is one conversation of a model with a task, with access to files and programs. Some look for proofs, some try to break them, some read, some write the chapters, and some assemble the editions. Others lead: they divide the work, compare the reports and decide what has to be done again. All these roles are AI. [How the swarm works](HOW_THE_SWARM_WORKS.md) describes the technical side.
 
-Models of three families have done this work: Gemini, Claude and GPT. Much of the theory comes from the time up to edition `v40.1`, and in the logs that we have of its last days most sessions ran on Gemini. The logs of one of our computers show these sessions on this project, up to the evening of 25 December 2026:
-
-| Family and model | 21 to 23 December | 24 and 25 December |
-|---|---:|---:|
-| Gemini Helium | 1,289 | 95 |
-| Gemini Carbon | 63 | 28 |
-| Claude (Opus, Sonnet, Fable, Haiku) | 196 | 493 |
-| GPT Astra 6.3 and Terra 6.1 | 41 | 3 |
-
-A session can be a short check or a day of work, so the table counts sessions and does not measure shares of the work. A Gemini session is put under the day it was last used, the others under the day they began. For Claude it includes the helper sessions that a session starts for itself. The logs of 14 to 20 December, when much of the older theory was written, are not on that computer and are not counted. By their own marks, changes in our working files of those days were made by Claude (Opus 5.5, Sonnet 5.5, Fable 5.2), Gemini and GPT Sol, but most changes carry no mark. An [older page on how the work was built](https://sebthedoc.github.io/the-price-of-being-right/method.html) also names Astra 6.2.
-
-The ledger gives another picture, and it must not be read as a list of who did the work. It was begun on 25 December 2026, when most sessions were Claude, and older checks were entered afterwards from their reports, which often do not name the model:
-
-| Model named as the reader | Records |
-|---|---:|
-| Claude Opus 5.6 | <!--n:ck_opus_5_6-->4,964<!--/n--> |
-| Claude Opus 5.5 | <!--n:ck_opus_5_5-->501<!--/n--> |
-| Claude Sonnet 5.6 | <!--n:ck_sonnet_5_6-->463<!--/n--> |
-| Claude Sonnet 5.5 | <!--n:ck_sonnet_5_5-->170<!--/n--> |
-| Claude, version not clear | <!--n:ck_claude_unclear-->84<!--/n--> |
-| A model outside the Claude family | <!--n:ck_others-->26<!--/n--> |
-| Model not named in the record | <!--n:ck_nomodel-->3,894<!--/n--> |
-
-So <!--n:ck_nomodel_share-->39 per cent<!--/n--> of the records do not name the model. That share is work of models that we cannot name from the record, and not work of no model. The records do not name the model that wrote the proof either, only the one that read it. This repository was opened on 23 December 2026, so its list of changes does not show who did the work before that. A reader should assume that writer and checker often came from the same family.
+The sessions have run on models of three families: Gemini, Claude and GPT. The ledger does not always name the model that made a check. A reader should assume that writer and checker often came from the same family.
 
 ### What independent means here
 
