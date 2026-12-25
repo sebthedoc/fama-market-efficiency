@@ -20,7 +20,7 @@ On errors that everybody can see: whoever must be paid while waiting for a mista
 
 ## What is open
 
-- Whether correction of an error that everybody can see can stop by itself, by the work of the correctors. This is the largest hole in our theory.
+- Whether correction of an error that everybody can see can stop by itself, by the work of correctors who come and go freely and have a bill to cover. A model by others comes near it, by simulation (De Grauwe and Grimaldi, 2004), with a fixed number of traders.
 - Which obstacle counts in which market, and whether any market stands beyond one of the borders that we prove in models.
 - What clients, benchmarks and margin do in our models. Except for one sum on ruin, they are missing there.
 

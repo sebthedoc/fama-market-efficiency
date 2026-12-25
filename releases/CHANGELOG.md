@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v51.1, 25 December 2026
+## v51.1, 25 December 2026, 16:02:07 UTC
 
 Edition v51.1 has two more chapters of the monograph, 2 and 3, each written as one text. It has no new theorems.
 
@@ -14,7 +14,7 @@ Edition v51.1 has two more chapters of the monograph, 2 and 3, each written as o
 - One sentence in *Prices that move without a reason* (Section 9) claimed too much and is corrected. It said that every account in which a movement is an error has a twin in which it is a moving reward for risk. This is argued and not proved, and only for one price with nothing outside it seen. It does not hold for a gap between two claims on the same payments that the same people can freely hold.
 - Two other older texts are changed in a few sentences. *A billion investors* (Section 2) now credits Robert Shiller (1984) and says that the step from many investors to a right price is the law of large numbers and no new mathematics. *Who wins, and what can be seen from outside* (Section 8) now gives, for day traders in Brazil, the figures that stand in the abstracts of the study.
 
-## v51.0, 25 December 2026
+## v51.0, 25 December 2026, 15:40:57 UTC
 
 Edition v51.0 has new chapters of the monograph, each written as one text, and a new version of Chapter 4. It has no new theorems. New is one computation, which is not proved: Figure 7.1 in Chapter 7 shows how much of a hidden error one person alone leaves, by the part of the news that comes in jumps.
 
@@ -27,7 +27,7 @@ Edition v51.0 has new chapters of the monograph, each written as one text, and a
 - Earlier sources are now credited in three older texts. *How wrong can a price be?* (Section 1) names Jack Treynor (1987), who saw before us that the argument from many investors rests on an unproved premise, and Robert Shiller (1984). *A billion investors* (Section 11) names Shiller (1984). *Results kept from the workshop* (Section 7) says that it was known before us that the amount of noise can leave the error as it is, and names Grossman and Stiglitz (1980) and Dávila and Parlatore (2021) beside Kyle (1985).
 - The title pages of the chapters now call the monograph by its name, *The Price of Being Right*.
 
-## v50.1, 25 December 2026
+## v50.1, 25 December 2026, 15:06:14 UTC
 
 Edition v50.1 corrects what we said about our own formula for the size of an error, one figure that we had taken from a draft, and one limit that we had stated too widely. It has no new results.
 
@@ -42,7 +42,7 @@ Edition v50.1 corrects what we said about our own formula for the size of an err
 - New version: Chapter 4, *What keeps prices right* (28 pages). It now says what a right price is: right relative to stated information, and to a discount for time and for risk. It uses the terms of the field by name. In Section 4.3.13 it now says that the cost of holding comes on top of the return that people require anyway; without that, the lower limit of 90.3 would be a right price and no error. It also says plainly that the shared mistake and the hidden error are two problems in two models, and it lists the background works that it names. It now credits Jack Treynor, who wrote in 1987 that market efficiency is a premise and not a conclusion, and that shared errors do not cancel. No theorem, table or number has changed.
 - Chapter 1, *Introduction*, is being rewritten. Its first version does not say what a right price is, or how information gets into prices, and an introduction to this subject has to. The front page does not recommend it for now; it stays where it is until the new text comes.
 
-## v50.0, 25 December 2026
+## v50.0, 25 December 2026, 14:15:44 UTC
 
 Edition v50.0 puts the repository in a new order. It has no new results, and the words of the older texts are those of v49.1, apart from title pages and from addresses of files that two texts print.
 
@@ -82,7 +82,7 @@ New pages: `monograph/README.md` (the contents), a page for each chapter and mar
 - The book prints addresses that begin with `lean/`. They now begin with `proofs/lean/`. The same holds for the registers of claims and for `proofs/LEAN_PROSE_BRIDGE.md`.
 - Records of the ledger keep the addresses of their time. A table leads from them to the present files, so no text has to be checked again only because it moved.
 
-## v49.1, 25 December 2026
+## v49.1, 25 December 2026, 13:18:42 UTC
 
 Edition v49.1 corrects what was wrong in public: figures and two statements in five reviews, and figures in *How wrong can a price be?* and in the companion work *Who wins, and what can be seen from outside*. In five more reviews sources were compared with later or printed versions. There is also one new review.
 
@@ -135,7 +135,7 @@ Corrected in our own works: *How wrong can a price be?* (Chapters 3 and 8 and th
 What has been read and when, and, where it was recorded, by which AI, is in the
 [verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
 
-## v49.0, 25 December 2026
+## v49.0, 25 December 2026, 12:57:11 UTC
 
 Edition v49.0 has four new reviews, one extended and four corrected on the shelf *What others have found*. The shelf now holds fourteen reviews, 344 pages in all. They hold no new results of ours. In our own works only title pages, file names and the number of reviews changed.
 
@@ -171,7 +171,7 @@ New names and a shorter front page:
 What has been read and when, and, where it was recorded, by which AI, is in the
 [verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
 
-## v48.0, 25 December 2026
+## v48.0, 25 December 2026, 12:06:09 UTC
 
 Edition v48.0 has two reviews extended on the shelf *What others have found*, and one sentence about the shelf corrected. The shelf still holds ten reviews, 263 pages in all. They hold no new results of ours. The book and our own works are as in v47.0.
 
@@ -187,7 +187,7 @@ Corrected:
 What has been read and when, and, where it was recorded, by which AI, is in the
 [verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
 
-## v47.0, 25 December 2026
+## v47.0, 25 December 2026, 11:54:05 UTC
 
 Edition v47.0 has two reviews extended on the shelf *What others have found*. The shelf still holds ten reviews, 243 pages in all. They hold no new results of ours. The book and our own works are as in v46.0.
 
@@ -199,7 +199,7 @@ Extended, in the folder `what-others-have-found/`:
 What has been read and when, and, where it was recorded, by which AI, is in the
 [verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
 
-## v46.0, 25 December 2026
+## v46.0, 25 December 2026, 11:39:18 UTC
 
 Edition v46.0 extends two reviews on the shelf *What others have found* and corrects other texts. The shelf still holds ten reviews, now 236 pages in all. They hold no new results of ours.
 
@@ -223,7 +223,7 @@ Also corrected:
 What has been read and when, and, where it was recorded, by which AI, is in the
 [verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
 
-## v45.0, 25 December 2026
+## v45.0, 25 December 2026, 11:21:00 UTC
 
 Edition v45.0 adds three reviews to the shelf *What others have found*, which now holds ten, 229 pages in all. The first page of the shelf leads from 28 questions to the review and the section that answer them; eight of the questions are new.
 The reviews hold no new results of ours. The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check. AI wrote the reviews and other AI readers checked them. No human referee has examined them.
@@ -251,7 +251,7 @@ Also corrected:
 What has been read and when, and, where it was recorded, by which AI, is in the
 [verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
 
-## v44.0, 25 December 2026
+## v44.0, 25 December 2026, 11:00:39 UTC
 
 Edition v44.0 adds a shelf of its own, *What others have found*: seven reviews of published work on prices that stay wrong, 163 pages in all, with a first page that leads from twenty questions to the review and the section that answer them.
 The reviews hold no new results of ours. The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check. AI wrote the reviews and other AI readers checked them. No human referee has examined them.
@@ -288,7 +288,7 @@ Corrected:
 What has been read and when, and, where it was recorded, by which AI, is in the
 [verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
 
-## v43.0, 25 December 2026
+## v43.0, 25 December 2026, 10:21:31 UTC
 
 Edition v43.0 is a large edition. It adds two works beside the six that stand with *How wrong can a price be?*, and it corrects nine numbered statements and four sentences in words that were false as printed.
 Six of the statements lacked a condition on what the public may know at the start, among them the short form of Law II in the core text. The full theorem of that law in the book has the conditions.
@@ -344,7 +344,7 @@ Also corrected:
 The new works and the corrections were written by AI and read by other AI readers. What has been read, when and by which AI, is in the
 [verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger). No human referee has examined the work.
 
-## v42.2, 25 December 2026
+## v42.2, 25 December 2026, 09:33:23 UTC
 
 Edition v42.2 is a small edition. It corrects a theorem of the core text and a proposition of *What helps* that were false as printed, and a few smaller things.
 
@@ -383,7 +383,7 @@ Also corrected:
 The faults were found by AI readers who had not written the texts, and the words of most corrections are theirs. What has been read, when and by which AI, is in the
 [verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger). No human referee has examined the work.
 
-## v42.1, 25 December 2026
+## v42.1, 25 December 2026, 08:59:41 UTC
 
 Edition v42.1 holds corrections to v42.0, one new proposition with its proof, and two short proofs on capacity drawn by lot. No result is withdrawn.
 
@@ -471,7 +471,7 @@ The 25 places and the words for them come from one AI reader. The added proposit
 written them. Most of the other corrections come from AI readers who went through the repaired statements and the running text. Which of the changed places have had a reading by a reader that did not write them is said in the
 [verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger). No human referee has examined them.
 
-## v42.0, 25 December 2026
+## v42.0, 25 December 2026, 07:17:17 UTC
 
 Added, in `how-wrong/`:
 
@@ -562,7 +562,7 @@ number changes.
 
 Apart from these, unchanged: the book, its parts, the core text of 90 pages and the 219 pages of new results.
 
-## v41.2, 24 December 2026
+## v41.2, 24 December 2026, 21:18:18 UTC
 
 This edition has 1317 + 90 + 219 pages: the complete book of 1317 pages (unchanged since v41.0, also in nine parts), a core text of 90 pages with its proof files, and 219 pages of new results.
 
@@ -576,7 +576,7 @@ Added since v41.1:
 - The proofs are in the texts and each was checked by an AI reader that had not written it. This is not human peer review, and none of these results is checked in Lean. Some proofs are computer-assisted: that of Theorem N11.6, and those of the cube-root constants in the core text (Corollary CH.9 and Theorems CH.11 to CH.13, cited as CC.17 and CC.41). Two tables are evaluated in exact rational arithmetic. Propositions N5.7, N5.8(iii) and N11.7 use a constant from Theorem N11.6.
 - A register (`claims_v412.json`) and check programs (`verification/generators/v412_*`).
 
-## v41.1, 24 December 2026
+## v41.1, 24 December 2026, 20:49:32 UTC
 
 The book and its nine parts are unchanged. Added:
 
@@ -591,7 +591,7 @@ The book and its nine parts are unchanged. Added:
 
 Wording repaired: two sentences of the README, the notes of the continuous-integration workflow, the description of the Lean build, a comment in `lean/lakefile.lean`.
 
-## v41.0 (Ledger M, N, O), 24 December 2026
+## v41.0 (Ledger M, N, O), 24 December 2026, 20:14:44 UTC
 
 New results:
 
@@ -723,18 +723,18 @@ Compared with the public edition v40.1, the following sentences of Parts 1 to 5,
 - 8.23 (`vt:st:23`), 8.24 (`vt:st:24`) and 8.25 (`vt:st:25`): the reductions from the programs to the statements were not written out in v40.1; they are now proved in the last appendix chapter of Part 8. 8.24 (`vt:st:24`) is a new statement: at $v=0.20$ and for every window of length at least 100, a sanction calibrated for that length deters every stationary causal linear deviation with invisible order flow. It replaces the claim at $H=160$ with the correct calibration. For 8.23 (`vt:st:23`) the remainder verifier of v40.1 is no longer used (its bounds had no written derivation and left out terms of second order); a new program gives the stronger bounds $-2.20\times10^{-4}$ and $-4.4\times10^{-17}$, which imply the old ones. In all three the output of the programs is taken as given.
 - One theorem is stronger: 1.168 (`lf:T:exp`) gives a finite expected integral of $J$ also when $S=0$.
 
-## v40.1
+## v40.1, 24 December 2026, 06:34:21 UTC
 
 - Consistency audit of 106 items and a shorter abstract.
 
-## v40.0 (Ledger L)
+## v40.0 (Ledger L), 24 December 2026, 05:20:36 UTC
 
 - Round trips with a moving fundamental (Section 7.15, Theorem 7.84): with `N >= 2` insiders there are no profitable round trips on any transition solution, for all primitives, so the capacity cap of `v39.0` is removed. With `N = 1` this is proved only in explicit ranges, and the older gap certificate fails on a computed solution (floating point).
 - Mimicry principle (Section 10.13): every equilibrium of the on-demand capacity game whose price rule is square integrable on Brownian paths earns surplus `Pi >= F_c(2k/pi)` (`0.4656` at the benchmark `sigma_z = Sigma = 1`, `a = 1/4`, `k = 1/10`), and no stationary equilibrium has a constant-impact linear price. No equilibrium is shown to exist.
 - Threshold rules (Section 10.14): the gap between the best threshold rule found and `F_c(k/3)` changes sign near `a_* ~ 0.15` to `0.16`. Numerical only.
 - Two Lean 4 cores (`lean/v400_cores/`): the sharp reverse Pinsker constant on every finite simplex, and the Jacobi lot-corner round-trip algebra (conditional on an assumed transition path). Sections 7.15, 10.13 and 10.14 have no Lean core.
 
-## v39.0 (Ledger K)
+## v39.0 (Ledger K), 24 December 2026, 02:54:30 UTC
 
 - Push decoys (Section 10.12): for every `a >= 0`, privately randomised push decoys with exact retraction attain profit at least `F` at variance `V <= C F / ln(1/F)`. This settles the Brownian case `a = 0` in the negative.
 - No decoy or silent-state burst profile is incentive compatible in the capacity game, and every rational-coin equilibrium of the push decoy has negative profit.
@@ -743,7 +743,7 @@ Compared with the public edition v40.1, the following sentences of Parts 1 to 5,
 - Threshold ceiling study completed: 11 of 11 runs, pooled 0.56006 (s.e. 0.00002) against `F_c(k/3) = 0.55848` (floating point).
 - Three Lean 4 cores (`lean/v390_cores/`).
 
-## v38.0 (Ledger J)
+## v38.0 (Ledger J), 24 December 2026, 01:08:40 UTC
 
 - Correction: the transition proposition `jbs:prop:path` (Proposition 7.33) of `v36.0` and `v37.0` was false for time-varying price coefficients. No published number is withdrawn.
 - Question (O2) decided in the negative: privately randomised decoy bursts leave no variance floor linear in the profit (prescribed profiles, not equilibria).

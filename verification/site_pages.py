@@ -4,6 +4,8 @@
   docs/chapters/index.html      from monograph/README.md
   docs/chapters/CHAPTER.html    from monograph/CHAPTER/README.md; the page of Chapter 13 also shows the pages of its parts
 
+  docs/take-part.html           from CONTRIBUTING.md
+
 The text has one home, the README. Nobody writes in docs/chapters/ by hand. readme_figures.py calls this program:
 with --write it writes the pages, with --check it fails if one of them is behind.
 
@@ -12,11 +14,13 @@ Of Markdown it knows what these READMEs use: headings, paragraphs, lists with "-
 A chapter whose state does not begin with "Written" gets no link to a PDF in its own folder. Only the standard library is used."""
 import html, os.path, pathlib, re, sys
 
+import release_times
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS, CONTENTS = ROOT / 'docs', 'monograph/README.md'
 GITHUB, SITE = 'https://github.com/sebthedoc/the-price-of-being-right/', 'https://sebthedoc.github.io/the-price-of-being-right/'
 MENU = (('index.html', 'Overview'), ('chapters/index.html', 'The monograph'), ('open-questions.html', 'Open questions'), ('checked.html', 'How it is checked'),
-        ('open-science.html', 'Open science'), ('history.html', 'Releases'), ('about.html', 'About'))
+        ('open-science.html', 'Open science'), ('history.html', 'Releases'), ('take-part.html', 'Take part'), ('about.html', 'About'))
 UNDER = {'method.html': 'checked.html', 'results-lean.html': 'checked.html', 'finding-5-verification.html': 'checked.html'}   # the other old pages have no mark in the menu; background.html lists them
 REPO = '<a class="repo" href="%s">View on GitHub</a>' % GITHUB.rstrip('/')
 NAV = re.compile(r'(?:<a class="repo"[^>]*>[^<]*</a>\s*)?<nav class="nav" aria-label="Main navigation">.*?</nav>', re.S)
@@ -65,6 +69,8 @@ def address(target, base):
     p = os.path.normpath(os.path.join(base, path))
     if p.startswith('..') or not (ROOT / p).exists():
         sys.exit('%s/README.md: the link %s leads nowhere' % (base, target))
+    if p == 'CONTRIBUTING.md':
+        return '../take-part.html'
     if p in ('monograph', CONTENTS):
         return 'index.html'
     m = re.fullmatch(r'monograph/([\w-]+)(?:/README\.md)?', p)
@@ -111,7 +117,7 @@ def table(lines, base):
 def blocks(path):
     text = read(path)
     for n, line in enumerate(text.split('\n'), 1):
-        if UNKNOWN.search(line):
+        if UNKNOWN.search(re.sub(r'`[^`]+`', '', line)):   # what stands in `code` is shown as it is
             sys.exit('%s, line %d: verification/site_pages.py does not know how to show this on the site: %s' % (path, n, line[:80]))
     return [b for b in re.split(r'\n\s*\n', text.strip())]
 
@@ -136,6 +142,29 @@ def menu(page):
     up = '../' if page.startswith('chapters/') else ''
     return REPO + '\n      <nav class="nav" aria-label="Main navigation">\n%s\n      </nav>' % '\n'.join(
         '        <a %shref="%s">%s</a>' % ('class="active" ' if to == here else '', up + to, name) for to, name in MENU)
+
+
+def take_part(edition):
+    """docs/take-part.html, from CONTRIBUTING.md: each way and each ready task in a block of its own, with an address."""
+    out, way = [], False
+    for x in blocks('CONTRIBUTING.md'):
+        h = re.match(r'(##+) (.+)', x)
+        if h and way:
+            out.append('</div>')
+            way = False
+        s = show(x, '.')
+        if h:
+            s = s.replace('>', ' id="%s">' % re.sub(r'[^a-z0-9]+', '-', h[2].lower()).strip('-'), 1)
+            if h[1] == '###':
+                out.append('<div class="way">')
+                way = True
+        out.append(s)
+    body = '\n'.join(out + ['</div>'] * way)
+    # address() speaks from docs/chapters/, and this page stands one step higher
+    body = re.sub(r'href="(?!https?:|mailto:)', 'href="chapters/', body)
+    s = page('', 'How to take part', 'Discussions, issues, pull requests, e-mail, ready tasks for your own agents, and computing time.', body, edition)
+    s = s.replace('"../', '"').replace('from the README of the same subject under monograph/. Change the README, not this file.', 'from CONTRIBUTING.md. Change that file, not this one.')
+    return NAV.sub(lambda m: menu('take-part.html'), s)
 
 
 def page(name, title, tells, body, edition):
@@ -238,15 +267,23 @@ def run(pages, edition, date, write):
     """Compare the site with the repository, or write it. Returns what was behind."""
     all_rows, line = rows(), 'Edition %s, %s.' % (edition, date)
     want = {'chapters/index.html': contents(all_rows, pages, line)}
+    want['take-part.html'] = take_part(line)
     for i, r in enumerate(all_rows):
         want['chapters/%s.html' % r[2]] = chapter(i, all_rows, pages, line)
+    heads = {path: new for path, _, new in release_times.headings()}
     for p in sorted(DOCS.glob('*.html')):
         s = p.read_text(encoding='utf-8')
-        if p.name != '404.html':
+        s = heads.get('docs/' + p.name, s)
+        if p.name not in ('404.html', 'take-part.html'):
             if len(NAV.findall(s)) != 1:
                 sys.exit('docs/%s: the menu is not there once' % p.name)
             want[p.name] = EDITION.sub(line, NAV.sub(lambda m: menu(p.name), s))
     behind = []
+    for path, now, new in release_times.headings():   # the times of the releases in the change log; those of docs/history.html are in want
+        if now != new and not path.startswith('docs/'):
+            behind.append(path + ': a heading does not have the time of the release')
+            if write:
+                (ROOT / path).write_text(new, encoding='utf-8')
     for name, s in want.items():
         p = DOCS / name
         if not p.exists() or p.read_text(encoding='utf-8') != s:

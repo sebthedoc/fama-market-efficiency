@@ -545,6 +545,19 @@ li {
   margin-bottom: 0;
 }
 
+/* The ways to take part, one block each */
+.way {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem 0.2rem;
+  margin: 1rem 0;
+}
+
+.way h3 {
+  margin-top: 0;
+}
+
 /* Previous and next chapter */
 .turn {
   display: flex;

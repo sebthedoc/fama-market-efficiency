@@ -26,7 +26,7 @@ On hidden errors: when knowledge is in pieces and news lasts, the error need not
 - The chance that an error ends, by its age.
 - How fast correcting money arrives, and whether more of it has made a real gap end sooner or later.
 - How long a market waits for correction to return.
-- Whether correction of an error that everybody can see can stop by itself.
+- Whether correction of an error that everybody can see can stop by itself when correctors come and go freely and pay a bill. In a simulated model of others, with a fixed number of traders, no bill and no new shocks, it can.
 
 ## Read
 

@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565264.svg)](https://doi.org/10.5281/zenodo.25565264) [![arXiv](https://img.shields.io/badge/arXiv-2612.40434-b31b1b.svg)](https://arxiv.org/abs/2612.40434)
 
-*The Price of Being Right* is an open research project in financial economics. It aims at substantial theoretical work on one question: what drives market prices towards the right value, and why they can still stay wrong for a long time. The research is done by swarms of AI agents on leading AI models, running continuously, with up to 300 agents working at once. So far this has taken more than <!--n:count_hours-->35,998<!--/n--> hours of agent time, more than <!--n:count_runs-->20,000<!--/n--> agent runs and about <!--n:count_tokens-->23 billion<!--/n--> tokens, and has produced <!--n:count_lean-->75,918<!--/n--> [lines of machine-checked Lean](https://sebthedoc.github.io/the-price-of-being-right/results-lean.html) and a public record of <!--n:count_verified-->4,502<!--/n--> items checked by AI or by program (counted on <!--n:count_time-->25 December 2026 at 17:59<!--/n-->). The work is published here as it develops, including what failed, and the first complete version of the theory is on arXiv. No human referee has examined the work so far. The project is run by [Sebastian Sonntag](https://sebthedoc.github.io/the-price-of-being-right/about.html), who decides what is released. [Anyone can take part](https://github.com/sebthedoc/the-price-of-being-right/blob/main/CONTRIBUTING.md). Everything can be read on the web site of the project: [sebthedoc.github.io/the-price-of-being-right](https://sebthedoc.github.io/the-price-of-being-right/).
+*The Price of Being Right* is an open research project in financial economics. It aims at substantial theoretical work on one question: what drives market prices towards the right value, and why they can still stay wrong for a long time. The research is done by swarms of AI agents on leading AI models, running continuously, with up to 300 agents working at once. So far this has taken more than <!--n:count_hours-->35,998<!--/n--> hours of agent time, more than <!--n:count_runs-->20,000<!--/n--> agent runs and about <!--n:count_tokens-->23 billion<!--/n--> tokens, and has produced <!--n:count_lean-->75,918<!--/n--> [lines of machine-checked Lean](https://sebthedoc.github.io/the-price-of-being-right/results-lean.html) and a public record of <!--n:count_verified-->4,502<!--/n--> items checked by AI or by program (counted on <!--n:count_time-->25 December 2026 at 15:59 UTC<!--/n-->). The work is published here as it develops, including what failed, and the first complete version of the theory is on arXiv. No human referee has examined the work so far. The project is run by [Sebastian Sonntag](https://sebthedoc.github.io/the-price-of-being-right/about.html), who decides what is released. [Anyone can take part](https://sebthedoc.github.io/the-price-of-being-right/take-part.html). Everything can be read on the web site of the project: [sebthedoc.github.io/the-price-of-being-right](https://sebthedoc.github.io/the-price-of-being-right/).
 
 ## Why do prices stay wrong?
 
@@ -21,7 +21,7 @@ Prices decide where savings, investment and work go. When a price is wrong for a
 - **data:** point to open data that could show the theory to be wrong;
 - **resources:** offer computing time or AI capacity, or run a part of the work with your own agents.
 
-Start with the [open questions](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html) and write in the [issues](https://github.com/sebthedoc/the-price-of-being-right/issues). Contributions that are used are credited by name if the contributor wishes.
+Start with the [open questions](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html), and [take part](https://sebthedoc.github.io/the-price-of-being-right/take-part.html) in the way that suits you: in the discussions, with an issue or a pull request, by e-mail, with a ready task for your own agents, or by offering computing time. Contributions that are used are credited by name if the contributor wishes.
 
 The work is written and checked by AI. No human referee has examined it so far, so please read it critically.
 
@@ -77,7 +77,7 @@ Checking never ends here, because the texts keep changing. The public [ledger](v
 
 ## How to take part
 
-Read a chapter that you know something about, and tell us what is wrong, missing or already known elsewhere, in an [issue](https://github.com/sebthedoc/the-price-of-being-right/issues) or as a change to the text. [How to contribute](CONTRIBUTING.md) says what a contribution needs and what happens to it.
+Read a chapter that you know something about, and tell us what is wrong, missing or already known elsewhere, in an [issue](https://github.com/sebthedoc/the-price-of-being-right/issues), in the [discussions](https://github.com/sebthedoc/the-price-of-being-right/discussions) or as a change to the text. [How to take part](CONTRIBUTING.md) has all the ways, ready tasks for your own agents, what a contribution needs and what happens to it.
 
 ## How the work is done
 

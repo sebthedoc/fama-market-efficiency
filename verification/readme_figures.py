@@ -130,7 +130,7 @@ def figures():
         before = float(re.search(r'[\d.]+(?= billion)', work['before']['tokens']).group())
         f.update(count_runs=format((work['before']['runs'] + work['runs']) // 1000 * 1000, ','), count_tokens='%.0f billion' % (before + work['tokens'] / 1e9),
                  count_lean=format(c['lean_lines'], ','), count_verified=format(c['ledger_verified'], ','),
-                 count_time='%s at %s' % (day(c['at']), at.strftime('%H:%M')))
+                 count_time='%s at %s UTC' % (day(at.astimezone(datetime.timezone.utc).isoformat()), at.astimezone(datetime.timezone.utc).strftime('%H:%M')))
         if 'agent_hours' in c:
             f['count_hours'] = format(c['agent_hours'], ',')
     rows = site_pages.rows()
