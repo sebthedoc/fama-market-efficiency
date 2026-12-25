@@ -25,7 +25,7 @@ The work is written and checked by AI. No human referee has examined it so far, 
 
 > **Why we publish continuously.** Research now moves faster than articles that are written once and then closed. So this work is run like open source: the texts, the proofs, the programs and the record of checks are public, anybody can take part, and the text is corrected and extended all the time. Each numbered [release](https://github.com/sebthedoc/the-price-of-being-right/releases) is frozen, so it can be cited while the work goes on. [Why we think this is a good idea, and what it does not solve](https://sebthedoc.github.io/the-price-of-being-right/open-science.html)
 
-> Edition `v45.0` (25 December 2026), with three more reviews of published work and corrections to `v44.0` ([note](RELEASE_NOTES_v45.0.md)): a text of 72 pages with 43 pages of appendices, the place to start, with eight companion works and a record. The book of 1317 pages (also in nine parts) has corrections; the core text of 91 pages and the 222 pages of new results are as in `v43.0`. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
+> Edition `v46.0` (25 December 2026), with two reviews extended and corrections to `v45.0` ([note](RELEASE_NOTES_v46.0.md)): a text of 72 pages with 43 pages of appendices, the place to start, with eight companion works and a record. The book of 1317 pages (also in nine parts) and the core text of 91 pages have corrections; the 222 pages of new results are as in `v43.0`. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
 
 ## Start here: How wrong can a price be?
 
@@ -76,7 +76,7 @@ reading, and they have no claims register. The 125 numbered statements of the tw
 [`how-wrong/claims_works.json`](how-wrong/claims_works.json). No human referee has examined any of them. Their sources and check scripts are in
 [`how-wrong/works/`](how-wrong/works/).
 
-What others have found. A shelf of its own, [`what-others-have-found/`](what-others-have-found/), holds ten reviews of published work (229 pages), three of them new in `v45.0`. They have no new results of ours.
+What others have found. A shelf of its own, [`what-others-have-found/`](what-others-have-found/), holds ten reviews of published work (236 pages), three of them new in `v45.0`. They have no new results of ours.
 Its first page leads from 28 questions, such as "Can the same thing have two prices?", to the review and the section that answer them. AI wrote and checked the reviews.
 The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check.
 
@@ -98,8 +98,8 @@ That residual error persists for structural reasons, not because markets are slo
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Book:** edition `v41.0`, 1317 pp., 24 December 2026.
-- **Download:** [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) (7,896,000 bytes)
-- **SHA-256:** `4502cc1c69bfbe0aa48ea0358599bc2021660aa9fa52d392f3c8e0a9af800e17` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
+- **Download:** [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) (7,896,108 bytes)
+- **SHA-256:** `60df7f46115aee5c06e348c0bfa1d2a48b1d64c3480562b90354e2075f896c9b` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
 
 | Part | Title | Pages | PDF |
 |---:|---|---:|---|
@@ -274,7 +274,7 @@ cd lean && lake exe cache get && lake build
 | [`lean/`](lean/) | The Lean 4 tree, about 76,000 lines. |
 | [`verification/`](verification/) | Certificate generators (`generators/`), records and checkers. |
 | [`what-others-have-found/`](what-others-have-found/) | Ten reviews of published work, with a guide and their LaTeX sources. |
-| [`docs/`](docs/) | Static, tracker-free companion site for `v45.0`, with a copy of the complete book. |
+| [`docs/`](docs/) | Static, tracker-free companion site for `v46.0`, with a copy of the complete book. |
 
 ## How this was done
 

@@ -2,6 +2,30 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims_v411.json); those of v41.2 in [`claims_v412.json`](claims_v412.json).
 
+## v46.0, 25 December 2026
+
+Edition v46.0 extends two reviews on the shelf *What others have found* and corrects other texts. The shelf still holds ten reviews, now 236 pages in all. They hold no new results of ours.
+
+Extended, in the folder `what-others-have-found/`:
+
+- *Whose money corrects a price?* (26 pages, was 23) now explains what it costs to bet on a fall: a published model, worked through with small numbers, shows how the fee for borrowing a share, the shares lent and the price can be set together; two other explanations and three tests stand beside it, one of them an experiment in which lending out more shares lowered the fee but did not reliably change the price; what sets the fee remains open.
+- *Markets side by side* (28 pages, was 24) now treats borrowed money as a cause of rising prices at length: a published model, worked through with small numbers, shows why it matters what lender and buyer disagree about; studies of houses, of shares in China, of London in 1720 and of New York in 1929 stand beside it; easier lending can raise prices, but how much of a whole boom it made is disputed, and whether the higher price was wrong these studies do not measure.
+
+False as printed, now corrected:
+
+- Core text, the paragraph on what "complete" means. It called open whether the ceiling of Law IV can be reached for every kind of news given in advance. Theorem CC.30 of the same text shows that it cannot always: if the value jumps between two levels at equal rates and the public sees only the flow, the ceiling is far from reached at small errors. The theorems stand.
+
+Also corrected:
+
+- Book, Part 8, the reduction behind Certificate 8.25. The last sentence, on what still rests on the program, left out a premise that the same passage names: a gap of relative size about 10 to the power of minus 48 in one test, which no proof closes.
+- *How wrong can a price be?*, Chapter 3: a multiplier of 9 was called the largest we found. It is not. It is a high figure that we chose for a sum.
+- *The same thing at two prices*: the gap of Palm and 3Com was at least 43 per cent of the price, and not at least 44. The sum gives 43.6.
+- *Prices that move without a reason*, two places: one of two figures side by side is not adjusted for risk, and a study that was compared with another covers 1985 to 2015. The text now says both.
+- *How investors err*, the section on our own theory: it now says where the multiplier of 9 in our sum comes from. It is one standard error above a published estimate of 7.1, and nobody's estimate.
+
+What has been read and when, and, where it was recorded, by which AI, is in the
+[verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
+
 ## v45.0, 25 December 2026
 
 Edition v45.0 adds three reviews to the shelf *What others have found*, which now holds ten, 229 pages in all. The first page of the shelf leads from 28 questions to the review and the section that answer them; eight of the questions are new.
