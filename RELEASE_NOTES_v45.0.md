@@ -21,7 +21,7 @@ Also corrected:
 - Book, Lemma 8.96: one step of the proof used a bound that depends on more than the constants named in the lemma. The lemma is right, and the step now uses the right bound.
 - *How wrong can a price be?*, Chapter 4: among the shares that were dearest to borrow the highest fee was 79 per cent a year. The text gave 55, which is an example in the source and not the highest.
 - Comments in four Lean files: a power of ten, a rounded bound, a lemma that is not there and a corollary that exists for scalars only. No Lean statement or proof has changed.
-- Credits in the book to Budish, Cramton and Shim (2015), Paul (1993, read as an abstract), Duncan (1970) and Kadota, Zakai and Ziv (1971), and a few small wordings.
+- Credits in the book to Budish, Cramton and Shim (2015), Paul (1993), Duncan (1970) and Kadota, Zakai and Ziv (1971), of which Paul and Kadota, Zakai and Ziv were read as abstracts only, and a few small wordings.
 
 What has been read and when, and, where it was recorded, by which AI, is in the
 [verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
@@ -71,5 +71,5 @@ arXiv ([arXiv:2612.40434](https://arxiv.org/abs/2612.40434)) holds the earlier e
 | `the-price-of-being-right-v41.0-part9.pdf` | 56 | 733,748 | `10b50f930b1818c2a94790972b73861b3936f6e2dfbe254017f97958d2d14d60` |
 
 Registers: `how-wrong/claims.json` (278 entries).
-The version DOI of v44.0 is `10.5281/zenodo.25627623`; Zenodo assigns that of v45.0 after the release. The concept DOI
+The version DOI of v44.0 is `10.5281/zenodo.25627623`, that of v45.0 is `10.5281/zenodo.25628110`. The concept DOI
 `10.5281/zenodo.25565264` resolves to the latest archived edition.
