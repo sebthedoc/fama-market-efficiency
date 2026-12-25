@@ -17,7 +17,7 @@ The list was written down on 25 December 2026, after edition `v51.2`. Before tha
 - Name the new edition on the title page of each text that is attached to the release, except the book of proofs, and build the PDFs (`make text T=FILE.tex`).
 - List the files to attach in [`release-assets.txt`](release-assets.txt). Nothing that was attached before should be missing without a reason.
 - If a file has moved, add its old place to the page of [old addresses](OLD_ADDRESSES.md).
-- Count the figures on the pages anew: `python3 -B verification/readme_figures.py --write`.
+- Count the figures on the pages anew: `python3 -B verification/readme_figures.py --pages`. It also counts the pages of the PDFs, for which it needs `pdfinfo`. If no PDF has changed, `--write` is enough.
 - Renew the fingerprints: `python3 -B verification/check_release.py --renew-checksums`. A new file has no line yet. Add one with `shasum -a 256 FILE >> SHA256SUMS`.
 
 ## 3. Check it
@@ -59,7 +59,7 @@ Then read the list of changed files once more (`git diff --cached --stat vX.Y`, 
 
 ## 5. Afterwards
 
-- Look at the [runs on GitHub](https://github.com/sebthedoc/the-price-of-being-right/actions). They repeat some of the quick checks and build the Lean files on another machine. If one fails, find out why, and correct it in a new edition if the edition is touched.
+- Look at the [runs on GitHub](https://github.com/sebthedoc/the-price-of-being-right/actions). They repeat most of the quick checks and build the Lean files on another machine. They do not compare the files with those of the edition before. If one fails, find out why, and correct it in a new edition if the edition is touched.
 - Write the DOI into the release note, the list of notes and `CITATION.cff`, and run `python3 -B verification/release_times.py`, which asks GitHub for the time of the release. Renew the fingerprints.
 - Enter the records of what was read into the [ledger](../verification/ledger/README.md), also the bad verdicts.
 - An edition that is out is not changed. What is found later goes into the next one.
