@@ -1,0 +1,15 @@
+1 twins                                budget                0 | cost rule    11.99% (3.4-25) | N1  83.33% | N2 156.14%
+2 convertible                          budget                0 | cost rule              0.12% | N1   0.12% | N2   2.02%
+3 Palm                                 budget                0 | cost rule             27.38% | N1  27.38% | N2  27.71%
+4 Treasury/TIPS, per year              budget                0 | cost rule              0.07% | N1   0.07% | N2     n/a
+5 A and B shares                       budget                0 | cost rule           no bound | N1    none | N2     n/a
+6 put warrants                         budget                0 | cost rule           no bound | N1    none | N2     n/a
+7 UK funds                             budget                0 | cost rule     8.69% (2.4-18) | N1  61.71% | N2  74.08%
+8 Germany Fund                         budget                0 | cost rule    19.86% (5.6-41) | N1 138.10% | N2  73.19%
+9 two exchanges                        budget                0 | cost rule              3.38% | N1   3.38% | N2  50.00%
+10 bet far from date                   budget            2.81% | cost rule                  - | N1   0.38% | N2  45.83%
+11 whole market                        budget   8.94% (2.2-22) | cost rule                  - | N1   6.68% | N2  30.00%
+12 own part, large stock               budget 0.08% (0.02-0.2) | cost rule                  - | N1   6.68% | N2  50.00%
+13 small stock, own correctors         budget  19.20% (4.8-48) | cost rule                  - | N1  23.20% | N2  64.00%
+market gap over large stock's own gap (no d): 112.59281885245993
+gamma phi/nu at nu=.25: 0.18 ; range 0.03 0.6 ; limit .17

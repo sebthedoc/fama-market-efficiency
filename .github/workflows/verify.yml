@@ -163,6 +163,27 @@ jobs:
           print("OK: zero local path leaks found in scanned public files.")
           EOF
 
+  # Fingerprints of the files and the form of the ledger.
+  # Expected runtime: ~10 s.
+  checksums-ledger:
+    name: Checksums & Ledger
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compare the files with SHA256SUMS
+        run: sha256sum --check --quiet --strict SHA256SUMS
+
+      - name: Check that every record of the ledger is well formed
+        run: python3 -B verification/ledger/ledger.py validate
+
   # Comment-aware static audit across all 136 Lean 4 files.
   # Expected runtime: ~5 to 15 s.
   lean-scan:

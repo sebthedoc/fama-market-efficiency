@@ -1,0 +1,64 @@
+# Predictions that were written down first
+
+These files say what we expected, and what would count against it. They were written before we looked up the outcomes for the test, but in several sets the writer already knew some of them. They are the working files themselves, unchanged, so they are written for ourselves and mention other files that are not public. Many of the ideas in them turned out wrong. Read them as a record and not as results: what we hold today is in the [monograph](../../monograph/README.md).
+
+## What the times prove, and what they do not
+
+They do not prove to an outsider that the predictions came first. The times come from the clock of our own computer and from the history of a working repository that is not public. The files were published on 25 December 2026, after the outcomes were known. You have to take our word for the order.
+
+What the files do allow is this. You can compare each prediction with the short outcome in the table. For some sets a ledger record or a text gives more. The full reports on the outcomes are not in this folder. You can read what the writer had already seen. And from the day of publication nobody can change a file without its fingerprint changing.
+
+Our own history does not show the order for all of them either. In five of the nine sets it stored the prediction before the report of the outcome. In one of these five, *trading-volume*, the second file shows that the first idea had already failed a minute before the first file was stored, so there too the order rests on our word. In the other four both were stored together for the first time, and only the words of the files say which came first.
+
+To know a published figure and forget that one knows it is not possible for a person, and an AI model may have met the studies in its training. So even a prediction that was stored first need not be blind.
+
+## The nine sets
+
+All times are in UTC. Clock times inside the files are local time, two hours later. "Stored" is the time at which our working history first had the file.
+
+| Set | What was predicted | Prediction stored | Outcome stored | Outcome |
+|---|---|---|---|---|
+| [closing-speed](closing-speed/PREDICTION.md) | How fast a gap closes that everybody can see | 25 December, 07:36:06 | 07:44:17 | One of four predictions was refuted, on closed-end funds: the measured response was 1.41 with a standard error of 0.16, where less than one half was predicted. One was not refuted, and two could not be tested. [Ledger](../ledger/README.md): V-00044, `fail` |
+| [large-moves](large-moves/CANDIDATE.md) | Which sudden moves come back | 25 December, 07:20:30 | 07:31:40 | Prediction F4 failed, F3 could not be told from its rival. The formulas had errors too, and the idea was dropped. V-00017, `fail`; V-00018, `partial` |
+| [trading-volume](trading-volume/PREDICTIONS.md) | Why so much is traded | 25 December, 07:36:06 | 07:38:53 | Refused by its own rule. The two ideas in the [second file](trading-volume/PREDICTIONS_2.md), stored together with the outcome, failed as well |
+| [gap-map](gap-map/RULE.md) | Whether our division of gaps explains why published models disagree | 25 December, 07:53:39 | 07:56:22 | It does not, as the writer had expected. The predictions for real cases in Part 2 have not been tested. An [earlier version](gap-map/CASES.md) of 07:42:00 became void by its own rule |
+| [learning-machines](learning-machines/FREEZE.md) | How wrong prices are when learning programs do the correcting. A computer experiment, not a market | 24 December, 21:37:52 | 21:58:14 | Dropped by its own rule: what remained was already known |
+| [bubbles](bubbles/FROZEN.md) | Whether premiums of one kind end at about the same time | 25 December, 07:31:40 | the same | Undecided, too few dated cases |
+| [ten-cases](ten-cases/FORMULA.md) | The size of the error in published cases, by one formula, with its [inputs](ten-cases/INPUTS.md), [program](ten-cases/predict.py) and the [sizes that it predicted](ten-cases/PREDICTIONS.out) | 24 December, 21:27:43 | the same | Not passed. Since edition `v50.1` we say that three of the ten cases could not test the formula, and that the other seven could not tell it from a plainer rule ([change log](../../releases/CHANGELOG.md)) |
+| [lost-analysts](lost-analysts/K4-PREDICTIONS.md) | Which markets stay worse after they lose those who correct prices | 24 December, 21:45:25 | the same | Undecided |
+| [visible-bills](visible-bills/SHOWN-PREDICTIONS.md) | Whether people pay less for trading once they are shown what it costs them | 24 December, 22:02:37 | the same | Failed by its own rule: where it was measured, the payments mostly fell by about 5 to 20 per cent of their size, or not at all, and the line had been set at a quarter |
+
+## Things to know about single files
+
+- *closing-speed.* The session that judged the outcome had written the prediction. It had not collected the figures. It had already seen a figure on closed-end funds that leaned against the prediction that was then refuted, and the file says so. Conditions that were found missing in the text are in an [addition](closing-speed/ADDITION.md), stored at 07:40:51, before the outcome. They did not change the score.
+- *large-moves.* This is the first stored version. It already has a note on one published table, which was opened after the predictions had been written and was not counted. A later version adds other notes. We compared the two, and the predictions are the same.
+- *trading-volume.* The second half of the first file was written after the first search summaries had been seen. The file says so. The second file was written after the first idea had failed, when the published responses of volume to cost were already known.
+- *bubbles.* The file was changed after it was frozen, and says so. Two tests were added after the collection had begun, and a second list of firms was used after several end dates had been seen. The verdict is undecided under both lists.
+- *ten-cases.* The writer knew most of the outcomes, and the formula stands here in its second version. The first was not kept, only its fingerprint (`bc97ba6b42dc390ce440dd9161c3824461efbf751a0947058f16670f3c9502c6`).
+- *bubbles, lost-analysts, visible-bills.* The files name what the writer had already seen or believed.
+
+## What is not here
+
+One set, on how the size of an error goes with the cost of correcting it, and the predictions that are made for each chapter from its text are not here yet. They are to follow with the chapters that they belong to. We looked through our working files for sets like these, but cannot promise that the list is complete.
+
+## Fingerprints
+
+They are SHA-256, and `shasum -a 256 FILE` gives them. Those of *closing-speed/PREDICTION.md* and *large-moves/CANDIDATE.md* also stand in the ledger, in records V-00044 and V-00017.
+
+| File | Fingerprint |
+|---|---|
+| `bubbles/FROZEN.md` | `4f710797c08127835ee32f4e2aaf97b51ce4cc4e4e88236874c55bbd768bcee3` |
+| `closing-speed/ADDITION.md` | `dcb728d546ae94057b4bee60140f6440daea40467548b5aabe417365eebf348e` |
+| `closing-speed/PREDICTION.md` | `1c5c467f5a916ca24996faa045cf1f0b61aacbf91bdbad2c87f5de0cc3742d2e` |
+| `gap-map/CASES.md` | `cc753eab8d3747f39e3b982b16d153cd08b65d3cec711dc4791cb4f96040506c` |
+| `gap-map/RULE.md` | `5b2863550a80a607a0d156b76a34fba80d56902887a1877b1f0c71fc7aa43a7d` |
+| `large-moves/CANDIDATE.md` | `5fb32737266a56a89bc92d9a3ccb2055e31079850f2a080d837ddd1d22de0caa` |
+| `learning-machines/FREEZE.md` | `b22bdcf87d4f88ba9249a09592e928da4979ced72bb1468b09c46e720b98f981` |
+| `lost-analysts/K4-PREDICTIONS.md` | `886f59f166a3f0ecd46dbb845ccb51f86aece496555dcd8089989fbccc17f273` |
+| `ten-cases/FORMULA.md` | `ac3590ff6e72c734872c24859121bf51b80509aeb87237a5ef718adb3d00a102` |
+| `ten-cases/INPUTS.md` | `092b6b8ad1aaade380f1d782cea0e83bf9920778e27e3c03f288fb944756f8ac` |
+| `ten-cases/PREDICTIONS.out` | `7b3befbdad0c2e926398d889b045a48b990afdca4de8e9c2389233a6fd4957b5` |
+| `ten-cases/predict.py` | `1dcd0ecef0965ab362ff749ce28693456e08f9fa784e01b4da1e5d255657ad25` |
+| `trading-volume/PREDICTIONS.md` | `ce09477149f706b3421d2312437aee17d128b4a467f2e00145608a4d02912038` |
+| `trading-volume/PREDICTIONS_2.md` | `567c9f1c7eb92f3cfa8f363cb433acc94e687be641dddcb736e4b0f6154514ff` |
+| `visible-bills/SHOWN-PREDICTIONS.md` | `362918fc9f0f293c18d16606f4d950f55ee90fef6c1fa145344c1436632a1292` |

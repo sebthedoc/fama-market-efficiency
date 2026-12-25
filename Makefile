@@ -6,7 +6,7 @@
 PYTHON ?= python3 -B
 LEAN_DIR ?= proofs/lean
 
-.PHONY: help text verify-fast verify-lean-scan verify-lean verify-certs verify-mr-radii verify-g1 verify-fb4 verify-b14 verify-g5-inputs verify-docs verify-all filters
+.PHONY: help text verify-fast verify-lean-scan verify-lean verify-certs verify-mr-radii verify-g1 verify-fb4 verify-b14 verify-g5-inputs verify-docs verify-all check-release filters
 
 help:
 	@echo "Available targets:"
@@ -16,6 +16,7 @@ help:
 	@echo "  make verify-certs      Tractable interval certificates (~12 to 16 min; excludes 800-tile Cert 5.25)"
 	@echo "  make verify-mr-radii   Macroscopic uniqueness radii, 3 worker processes (~6 min)"
 	@echo "  make verify-docs       Check links, local paths and the figures of the front page (a few seconds)"
+	@echo "  make check-release     All quick checks of an edition against the one before (~30 s; E=vX.Y names the new edition)"
 	@echo "  make filters           Compile the C filters that some programs load (winfilt.c needs macOS)"
 	@echo "  make text T=FILE.tex   Build one text of the monograph (needs LaTeX with latexmk)"
 	@echo "  make verify-all        Run verify-fast, verify-docs, and verify-lean"
@@ -63,6 +64,10 @@ verify-docs:
 	$(PYTHON) verification/check_docs.py
 	$(PYTHON) verification/tex_mathml.py
 	$(PYTHON) verification/readme_figures.py --check
+
+# What is staged or committed is compared with the newest edition. See releases/HOW_TO_RELEASE.md.
+check-release:
+	$(PYTHON) verification/check_release.py $(if $(E),--edition $(E))
 
 # The shared libraries are not shipped. Each is built next to the program that loads it.
 GEN = verification/generators

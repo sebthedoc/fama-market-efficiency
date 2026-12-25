@@ -191,6 +191,7 @@ A second run of the same program shows that the result can be reproduced. It doe
 |---|---|---|
 | Two equilibria of a model with two states (`make verify-fb4`) | A second program in another language, with its own arithmetic and another theorem behind it. The two agree. | An independent check of the numbers |
 | A violation of a condition called (G1) (`make verify-g1`) | A second program with another library and another formulation, which takes nothing from the first. It does not repeat one of the bounds. | An independent check of most of the claim |
+| The order of six constants, and two certificates on the roots of polynomials ([programs](verification/generators/v520_missing_programs/README.md)) | Second programs, written from the text without reading the first ones and by other methods. Some steps are taken from the text. | An independent check of the numbers |
 | Certificate 8.25, in 800 pieces, about 39 hours of processor time | All pieces computed again with the same program. They agree in every field except the time used. For 362 pieces some settings of the program had not been written down, and were inferred from the match. | It can be reproduced; there is no second program |
 | Certificates 8.22 to 8.24 | Run again from the published copies, with the same values. | They can be reproduced |
 | Long numerical runs in `verification/generators/v400_fc_bifurcation/` | Repeated on other machines. They agree apart from run times, the order of lines and last digits. | It can be reproduced; floating point |
@@ -285,7 +286,9 @@ A prediction is worth more if it was fixed before anybody looked at the answer. 
 - *How fast visible gaps close.* We predicted how the speed at which a gap closes depends on its size if correctors pay a fixed amount each year. The figures came from a published table on closed-end funds. The prediction was refuted: the measured response was 1.41, with a standard error of 0.16, where the prediction said less than one half. Record V-00044 gives the verdict `fail`. The session that judged the outcome had written the prediction, but had not collected the figures. The account is in [*How long can a mistake last that everybody sees?*](monograph/how-long/background/how-long-can-a-mistake-last.pdf).
 - *Large moves that come back.* An idea about sudden moves predicted that the reversal over three to five years follows returns made during the day. In a published study it follows returns made at night, where there is a reversal at all; with weights by the size of the firm there is none. The record counts this prediction as failed, and gives the whole check the verdict `partial` (V-00018). The idea was dropped, as [*Prices that move without a reason*](monograph/fast-moves/background/prices-that-move-without-a-reason.pdf) says in its Section 10.
 
-This is no complete list of what was tried. The files with the predictions are working texts and are not public. A reader can see the verdicts, but cannot yet verify for themselves that the predictions came first. We regard this as a fault.
+These are two of nine sets. The files of all nine have been [public](verification/predictions/README.md) since 25 December 2026, unchanged, each with its fingerprint, its time and what came of it. Most of the predictions failed or could not be decided. Predictions that belong to chapters still being worked on are not there yet, and we cannot promise that the list is complete.
+
+The times do not prove to an outsider that the predictions came first. They are those of our own computer and of a history that is not public, and the files were published after the outcomes were known. In five of the nine sets even our own history does not show the order: in four it stored prediction and outcome together, and in one the outcome was known before the prediction was stored. Real evidence would be a fingerprint that is published before the search begins. We have not done that yet.
 
 ### Comparisons made afterwards
 
@@ -336,15 +339,15 @@ The full texts of all nine are in [`releases/evaluations/`](releases/evaluations
 
 ## How an edition is published
 
-The texts change all the time, and an edition is a frozen copy with a number. Several can appear on one day. Before an edition is published:
+The texts change all the time, and an edition is a frozen copy with a number. Several can appear on one day. These are the main steps before an edition is published, and the [checklist of a release](releases/HOW_TO_RELEASE.md) has them in full. It was written down on 25 December 2026, after edition `v51.2`. Before that, the steps were done with private scripts, and not every step was done each time.
 
 1. The corrections and new texts are collected. A change of substance is read by a session that did not write it. As the case above shows, this has not always been done in time.
 2. The PDFs are built, and the figures on the pages are counted anew.
-3. The quick checks are run on a fresh copy: the registers of claims, some exact calculations, links, figures, traces of private folders, checksums, the form of the ledger, the scan of Lean, and a comparison of the files with those of the edition before. Most of the programs are public. The script that runs them together, and compares the files, is not.
+3. The quick checks are run on a fresh copy: the registers of claims, some exact calculations, links, figures, traces of private folders, checksums, the form of the ledger, the scan of Lean, and a comparison of the files with those of the edition before. One public program, [`check_release.py`](verification/check_release.py), runs them together in about half a minute.
 4. The release note is written. It says what is new and what was false as printed.
 5. The edition is published on GitHub with its files, and archived at Zenodo with a DOI of its own. The time of release is given in UTC.
 
-After each change of the main branch GitHub runs most of these checks and the Lean build again, on its own machines ([list](.github/workflows/verify.yml)). These runs come after publication and not before it. They test neither the checksums nor the ledger, and they do not run the long certificates.
+After each change of the main branch GitHub runs most of these checks and the Lean build again, on its own machines ([list](.github/workflows/verify.yml)). These runs come after publication and not before it. Since 25 December 2026 they also compare the files with their checksums and test the form of the ledger. They do not run the long certificates.
 
 These checks test the package. They are no verification of the results, and passing them does not make a theorem true.
 
@@ -388,7 +391,7 @@ python3 -B verification/ledger/ledger.py validate
 python3 -B verification/ledger/ledger.py show core:thm:II
 ```
 
-The last command shows the records under the name of the theorem told above. The next two run the certificates that have a second program. They take some minutes, and the first needs a C++ compiler.
+The last command shows the records under the name of the theorem told above. The next two run two certificates that have a second program. They take some minutes, and the first needs a C++ compiler.
 
 ```sh
 make verify-fb4 PYTHON="$PWD/.venv/bin/python -B"

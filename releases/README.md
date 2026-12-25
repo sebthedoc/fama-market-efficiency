@@ -1,6 +1,6 @@
 # Release notes
 
-One note for each edition from `v41.0` on. The whole history is in [`CHANGELOG.md`](CHANGELOG.md). [`RELEASE_TITLE.txt`](RELEASE_TITLE.txt) and [`release-assets.txt`](release-assets.txt) are read by the release itself: its title, and the files attached to it.
+One note for each edition from `v41.0` on. The whole history is in [`CHANGELOG.md`](CHANGELOG.md). [`RELEASE_TITLE.txt`](RELEASE_TITLE.txt) and [`release-assets.txt`](release-assets.txt) are read by the release itself: its title, and the files attached to it. The steps of a release, and its checks, are in [`HOW_TO_RELEASE.md`](HOW_TO_RELEASE.md).
 
 | Edition | Note | DOI of the edition |
 |---|---|---|
