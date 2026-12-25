@@ -43,7 +43,7 @@ Three more sets that we know of are not here. The first is on how the size of an
 
 ## Predictions for the chapters
 
-For each of Chapters 2 to 14 we wrote down, from the text of the chapter alone, what published studies should show if its results hold, and what would speak against them. The files come out with the chapters. These are their fingerprints, so that everybody can then see whether a file was changed after today. The times are in UTC, on 25 December 2026, and say when a program of ours took the fingerprint.
+For each of Chapters 2 to 14 an AI wrote down what published studies should show if the chapter is right, and what would speak against it. It had read the chapter, which often names studies, and for some chapters background work too. It also knew the literature in general from its training. So none of these predictions is blind. Where a chapter has no result of its own to test, as in Chapters 9 and 14 and in most of Chapter 13, the file says what the accounts of others would lead one to see, or that nothing can be tested. The files come out with the chapters. These are their fingerprints, so that everybody can then see whether a file was changed after today. The times are in UTC, on 25 December 2026, and say when a program of ours took the fingerprint.
 
 | Chapter | Frozen | Fingerprint of its predictions |
 |---|---|---|
@@ -61,7 +61,19 @@ For each of Chapters 2 to 14 we wrote down, from the text of the chapter alone, 
 | 13, `markets` | 16:57:26 | `9246a8d5d82fe78b4bad793a0effd63075f69ffed3c6e26a8d1f55ea274db1fd` |
 | 14, `open` | 16:54:13 | `10896de012cf7c02b09d30e606bbd6315fffd84219a261e910a681de13283fbb` |
 
-These fingerprints were published only after the searches for studies had begun. So they do not prove that the predictions came before the searches, and for that you again have to take our word. Once the files are out, the fingerprints show whether one of them was changed after this publication. The predictions of Chapters 3, 5, 6, 7 and 10 were frozen twice within minutes: names of working sessions were taken out of them, and in Chapter 7 the address of a file was changed. By our notes this was before any search on them, and no prediction was changed.
+These fingerprints were published only after the main searches for studies had been made and first verdicts had been written for all thirteen chapters. Our own working history stored the files of Chapters 4 and 8 before their searches, and those of the other eleven only afterwards. So they do not prove that the predictions came before the searches, and for that you again have to take our word. Once the files are out, the fingerprints show whether one of them was changed after this publication. The predictions of Chapters 3, 5, 6, 7 and 10 were frozen twice within minutes: names of working sessions were taken out of them, and in Chapter 7 the address of a file was changed. By our notes no prediction was changed, and for Chapters 3, 5, 6 and 7 this was before any search. For Chapter 10 two of our lists of searches give estimated times that begin before the freezing. The log of the work shows the first search at 16:59:11, almost six minutes after it. That log is ours, so here too you have to take our word.
+
+## Predictions whose fingerprint came out before the search
+
+From now on the fingerprint of a new prediction is to be public before anybody searches for studies on it. These are the first three. The files follow with the outcomes. The time of freezing is in UTC, on 25 December 2026, by our own clock. The time at which this page got the lines is in the public history of the repository.
+
+| About | File | Frozen | Fingerprint |
+|---|---|---|---|
+| Correctors who end their own pay, a result that comes with the next edition | `PREDICTIONS_2026-12-25_self-ending.md` | 18:16:30 | `9cf30a8825e58bf61a8314bb7518ede57c19e3402c29f2c9cb747184ad9a3e79` |
+| Further predictions for six results, of Chapters 4, 6, 7, 8 and 13 | `PREDICTIONS_2026-12-25_round-1.md` | 18:16:30 | `8091d191b2a3b623c8117e27b070ee799e6f62416648143b8c14b9ab47b4822e` |
+| Whether new units close the gaps of traded funds and receipts, and whether gaps close faster where more shares are traded, for Chapter 8 | `PREDICTION_UNITS.md` | 18:20:29 | `52900e3031a90f42d2f432baea9c94768191c8bd887b89855d1636a779199098` |
+
+When the files are out, everybody can see that they were not changed after this publication. That nobody had searched on the new predictions before it still rests on our word. For five of the six results in the second file there had been earlier predictions, and searches for studies on them. The writer had the names of the studies found, and knew the outcome of one earlier test, on the cost of correcting, which counted against us. By the rules in the file, a study that we already held or that the writer names as known cannot count for us, but it can count against us. The third file names two studies that its writer had read, and says which part was written after seeing one of them. The writers are AIs that knew the field from their training and had read texts of ours that name findings, so none of these predictions is blind.
 
 ## Fingerprints
 

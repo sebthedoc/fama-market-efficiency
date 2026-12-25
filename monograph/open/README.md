@@ -6,31 +6,115 @@ How settled is the answer? *Open.* What nobody knows yet, and what could settle 
 
 Text: Written.
 
-## Its place in the whole
+## The question
 
-Every chapter ends with what is open in it. This one puts together what concerns the whole, says what an answer would need, and keeps some of the failures so that nobody has to repeat them. It is the last chapter.
+It is February 1998, and somebody asks you about the shares of American internet firms. You may use every figure published by that day, and nothing later. How far will these prices go, and when will it end? You could say that new money comes because of gains, that careful people differ widely on what the firms are worth, and that no day is near on which anybody will be paid that worth. So these prices could be very wrong, and could stay so for long. In February 2000 you would have said much the same. Soon after, the prices fell (Ofek and Richardson, *Journal of Finance*, 2003).
 
-## What is known
+Even the word *wrong* is disputed here. Whoever calls the prices too high compares them with an estimate, made from public information and an assumed required return. Some hold that the shares were far too dear. Others answer that great uncertainty about future profits could justify the prices of March 2000 (Pástor and Veronesi, *Journal of Financial Economics*, 2006; a draft of 2004). The chapter asks what one would have to know to give an answer, and tells what we tried that failed.
 
-Others have named open questions of the field before us, and some of ours are theirs. Every test of a price is also a test of an assumed required return (the joint hypothesis problem), and for that reason Fama wrote in 1991 that precise statements about how efficient markets are will probably stay impossible. It is disputed whether great swings come from required returns or from beliefs, whether the limits of arbitrage explain large errors or only small ones, and whether flows of money move prices for good.
+## The short answer
 
-## What we add
+One can say where a large error could live, who could correct it, and what would stop them. We cannot say beforehand how large it will become or when it will end, and as far as we know nobody can. The field speaks of the *joint hypothesis problem*: every test of a price is also a test of an assumed required return. An error is *visible* if it is one relative to what is public, and *hidden* if it is one only relative to what some people know or could find out.
 
-An order, and no result. Seven questions, with what is missing for each, who could settle it and, where we can say it, whether it is open for everybody, as far as we know, or only for us. An account of the four attempts to test our own theory: one prediction was refuted for one kind of gap, one figure on the cost of correcting counted against us, and the other two attempts taught us little. Five ideas of ours that failed, with what killed them. And what can be said today when a price looks wrong.
+What we bring is an order, and no result. We put what the chapters leave open together as seven questions, and say of each what is missing and who could settle it. *Open* means as far as we know: we made a few searches on the web, none in an index of the literature, and that nothing was found does not show that nothing exists. No result of ours has passed a test on market data. One prediction was refuted for one kind of gap, one figure on the cost of correcting counted against us, and two other attempts taught us little. We also tell five ideas of ours that failed, and what killed them.
+
+## What research has found
+
+Others have named open questions before us, and some of ours are theirs.
+
+- *It may never be settled in full.* Because a test of a price always tests an assumed return as well, precise statements about how efficient markets are will probably stay impossible ([Fama, 1991](https://doi.org/10.1111/j.1540-6261.1991.tb04636.x)).
+- *Why prices move is itself disputed.* John Cochrane calls it the central question of finance. He looks for the answer in expected returns, and says that the theories of them are in their infancy ([Cochrane, 2011](https://doi.org/10.1111/j.1540-6261.2011.01671.x); we read the working paper). Others look for it in mistaken beliefs. We know of no measurement that both sides would have to accept.
+- *How much the limits of arbitrage explain is disputed too.* In one view they account for gaps of about the size of the costs. In the other they let far larger errors stand. A review finds that gaps between related prices say little about how much banks and dealers matter for the level of prices (Haddad and Muir, a working paper of 2026).
+- *So is whether flows of money move prices for good.* That buying lifts a price is measured many times over. How much of it stays has not been shown.
+- *Some chances are known, and they answer other questions.* Of 40 American industries whose prices had doubled in two years, 53 per cent fell by 40 per cent within the next two (Greenwood, Shleifer and You, *Journal of Financial Economics*, 2019). When credit and prices have both grown fast for three years, a financial crisis followed within three more in about 40 cases of a hundred, against about 7 in normal times ([Greenwood and others, 2022](https://doi.org/10.1111/jofi.13105); abstract read). Neither gives the size of an error.
+- *One group put forecasts of the end of rises under seal.* It did so three times from November 2009 and scored them itself. No error was measured (Sornette, Woodard and others, 2010 and 2011; read in part, not peer-reviewed).
+
+## What we bring
+
+This is an order of open questions, an account of our tests, and our reading of sources. None of it is a new finding, and so there is no formula on this page. The theorems of the other chapters hold in models, and no human referee has examined their proofs.
+
+### Seven questions
+
+*Open for everybody* means that we know of nobody who has answered the question. That is less than saying that nobody has. *Open for us* means a gap in our own theory.
+
+- *1. Can anybody say beforehand how large an error becomes, and how long it lasts?* Missing are a theory and a test. It could be settled by somebody who fixes a rule and applies it to cases whose end they do not know. Open for everybody, as far as we know.
+- *2. How alike are mistakes, weighted by money, and how strongly do people follow a price or a story?* A measurement is missing. A register of owners, joined with what the same people say that they expect, through one boom, could give it. Open for everybody, as far as we know.
+- *3. How much money stands ready to correct, what does it pay, and how fast does it come?* A measurement is missing here too. Lenders of shares, brokers, regulators and funds have parts of it. Open for everybody, as far as we know.
+- *4. Can the correction of a visible error stop by itself, also where people follow the price?* A theory is missing, and then a case. Others have models near it, told below. Open for us, and for others as far as we know.
+- *5. Is there one theory for both kinds of error?* We have two halves, and no proof that carries a result from one to the other. Open for us.
+- *6. Can a hidden error be measured from published figures?* What is missing is a limit from above, before the value is seen. Open for everybody, as far as we know.
+- *7. Do the mistaken learn, do the losers leave, and does any remedy help?* This is answered in part. Measurements and tests are missing for the rest. Accounts followed across two booms could give them.
+
+### The largest hole in our theory
+
+For hidden errors we know, in models, how correction can end itself: correctors live on the losses of others, and if they do their work too well the others leave ([Chapter 6](../not-corrected/README.md)). For errors that everybody can see we have six cases in which nobody comes. In all six a bill, a delay or a rule was there before the correctors. In none do they drive out their own pay, and in none do people buy because the price has risen.
+
+Others have models that come nearer. In one, after a large push, nearly all end up following the price, and it comes to rest away from the value (De Grauwe and Grimaldi, Sveriges Riksbank Working Paper 164, 2004; read in part, found by simulation, without new shocks). It needs that those who go by value do not feel safer as the gap widens: in an earlier version by the same authors, where they do, such resting places can disappear (Grimaldi and De Grauwe, CESifo Working Paper 1045, 2003; read in part). In another, those who trade on value pay for knowing it and can be a minority (Brock and Hommes, *Journal of Economic Dynamics and Control*, 1998; not read, told from a later survey). In a third a ban on short sales keeps them out while the price is too high ([Barberis and others, 2018](https://doi.org/10.1016/j.jfineco.2018.04.007); read in part). So it is known that the correction of a visible error can stop in a model. We found no model in which correctors who look ahead come and go freely and have a bill to cover from the error. It may be that there is nothing to find. A proof of that would be as good an answer.
+
+### Where no record sets a limit
+
+In one case there is a proof that no method gives a limit from above for a hidden error. Let the value wander around a level to which it is pulled back, with no known range, and let nobody be able to say how much it varies. And let what some people know, who do not trade on it, never come to light within the record. Then every chart and every list of orders looks the same whether the hidden error is small or large. In an example two markets have exactly the same prices, and the typical error is 15 per cent in one and 30 in the other. Where one of the last three conditions fails, one can say more, and a table gathers the ways.
+
+The argument is elementary, and we make no claim to it.
+
+- *Where.* Section 14.7. The result is told in Section 3.6.2, and the proof is that of Theorem 11.1 in [*Who wins, and what can be seen from outside*](../who-pays/background/who-wins.pdf).
+
+### Four attempts to test our theory
+
+- *Speed: refuted.* We had written down that a large gap should shrink by the same number of points a year as a small one, where correctors have money enough. Among American and Canadian closed-end funds the gain from betting on a closing discount grew with the discount, and more than in proportion (Flynn, a working paper of 2005). By our own rule the prediction is refuted for this kind of gap.
+- *Changed costs: against us, as far as it goes.* We had written down how an error should grow when correction becomes dearer. If the error stays as it was we call the power 0, and if it grows as fast as the cost we call it 1. We said beforehand that it lies between 0 and 1, and asked for four published episodes. Three could be read, too few by our rules for the theory to pass. Only one touches hidden knowledge: larger price steps for small American shares ([Lee and Watts](https://doi.org/10.2139/ssrn.3263778), a working paper of 2018). There a higher cost went with a smaller move at earnings news, which we take for a smaller error. The power is -0.23, with a standard error of 0.11, where we had predicted one third. That is only just more than two standard errors below 0. By our own rule it counts against us. In the other two episodes most figures lay below the prediction too, and one came close to it. It is no refutation, since no study gives the whole cost.
+- *Size: nothing learnt.* A rule for size was held against ten published cases, most of whose outcomes its author knew. Seven could test it, all of visible errors, and they are too few to tell our rule from a plainer one.
+- *Bets: a limit that is too wide.* Where contracts are settled, the average squared miss limits the error from above. In the one large pool with a published figure it allows a typical error of 28 points in a hundred, and even that is no safe limit.
+
+A test that can fail would fix the rule and its inputs beforehand, measure the inputs apart from the price, choose the cases by a rule, and name a plain rival. We have no finished test to offer. In our view a count of the money that stands ready to correct, made in one market in a quiet month, comes first: it cannot be made afterwards.
+
+### Five ideas that failed
+
+- *A formula for the size.* It names the right things, but some of its inputs cannot be measured. On the seven visible cases it was off by a typical factor of 2.9, against 4.3 for the plain rule, and the lead hangs on two inputs that we had to guess.
+- *Show people their bill, and they will stop paying it.* When mark-ups and bond trades were published, costs fell by about 5 to 18 per cent ([Cuny, Even-Tov and Watts, 2021](https://doi.org/10.1111/1475-679X.12340); [Asquith, Covert and Pathak, 2013](https://doi.org/10.3386/w19417), abstract read). We had set a quarter as the least that would support the idea.
+- *Only newcomers keep a mistake alive.* In Taiwan 72 to 74 per cent of the trading within the day came from people who already had a record of losses (Barber and others, *Review of Asset Pricing Studies*, 2020). So newcomers are not needed. Whether they are a main reason why a wrong price lasts, this does not settle.
+- *The better the proof, the faster a known rule fades.* Two studies do not show it (Falck, Rej and Thesmar, a draft of 2021; McLean and Pontiff, *Journal of Finance*, 2016, read in a draft of 2013).
+- *One rule behind all movement.* Our best candidate said that prices should come back, over three to five years, after what they gained by day. In print the return follows the night part (Barardehi and others, *Review of Financial Studies*, 2026). We dropped it.
+
+### What can be said today
+
+That a price is wrong may be said if the value, or the belief behind the price, has been fixed by something other than that price, and if the fees, services and barriers that could explain the gap have been measured apart from it. Without that, the honest words are *hard to explain by the accounts that were tried*.
 
 ## What is open
 
 - Whether anybody can say beforehand how large an error becomes and how long it lasts.
 - How alike mistakes are, weighted by money, and how strongly people follow a price or a story.
 - How much money stands ready to correct, what it pays, and how fast it comes.
-- Whether the correction of a visible error can stop by itself, also where people follow the price. Others have models in which it does, with a fixed number of traders or a ban on short sales. We found none in which correctors who look ahead come and go freely and have a bill to cover. This is the largest hole in our own theory.
-- Whether there is one theory for errors that everybody can see and errors that only some can see.
-- Whether an error of the second kind can be measured from published figures.
+- Whether the correction of a visible error can stop by itself, by the work of correctors who look ahead, come and go freely and have a bill to cover.
+- Whether there is one theory for visible and hidden errors.
+- Whether a hidden error can be measured from published figures.
 - Whether the mistaken learn, whether the losers leave, and whether any remedy helps.
+- What a unit of error costs those who use the price.
 
-## Read
+## What is in the chapter
 
-The chapter: [open-questions.pdf](open-questions.pdf). Its source is `chapter.tex` with the parts in `sections/`, its literature is in `sources.bib`, and the list of our own background works in `own-works.tex`. The searches made for this chapter, with their words and what they found, are in [searches.md](searches.md).
+| Part | What it tells |
+|---|---|
+| 14.1 Standing in 1998 | What could have been said about internet shares at the time, and what could not. |
+| 14.2 What the field calls open | What an answer would have to do, and three disputes of the field. |
+| 14.3 Seven questions | A table of the seven, with what is missing for each, for whom it is open and who could settle it. |
+| 14.4 How large, and how long? | What one would have to know for a number, what comes near, and why the end is harder than the size. |
+| 14.5 What has to be measured | The money of those who are mistaken together, and the money that stands ready to correct. |
+| 14.6 What our theory lacks | Whether the correction of a visible error can stop by itself, and one theory for both kinds. |
+| 14.7 Can a hidden error be measured? | A table of what each way of looking shows and needs, and a case with no upper limit. |
+| 14.8 Do people learn, and does anything help? | What is known of people and rules, and what is missing on prices. |
+| 14.9 What has been tested | Four attempts, how to build a test that can fail, and where to begin. |
+| 14.10 Ideas that failed | Five ideas of ours, with what killed them. |
+| 14.11 What this monograph leaves out | Subjects that we have not surveyed, or only in part. |
+| 14.12 What can be said today | Other open questions, and what one may say when a price looks wrong. |
+
+The text is [open-questions.pdf](open-questions.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`. The searches made for this chapter, with their words and what they found, are in [searches.md](searches.md).
+
+## What changed last
+
+Edition v52.0, 25 December 2026. The chapter was written as one text. It puts what the other chapters leave open together as seven questions, and says of each what is missing and who could settle it. It tells the four attempts to test our theory: none was passed, one prediction was refuted, and one figure counted against us. Five ideas that failed are kept, with what killed them.
+
+## Background texts
 
 The chapter was put together from the last sections of the other chapters and from these sections of older texts, where more questions, the conditions and the sources stand.
 
