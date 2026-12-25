@@ -1,0 +1,9 @@
+started, idle was 57 per cent
+q<1: largest error after the end 0.0e+00
+627671 dates; largest (left-right)/(1+|right|) -2.1e-04; courses that end: 278; still above 0.05 after 79 years: 2
+a 0.10 q 0.8 M  2.0 border b*/a 1.00, safe side (1-q) 0.20
+a 0.50 q 0.8 M  2.0 border b*/a 1.00, safe side (1-q) 0.20
+a 1.00 q 0.8 M  2.0 border b*/a 0.90, safe side (1-q) 0.20
+a 2.00 q 0.8 M  2.0 border b*/a 0.70, safe side (1-q) 0.20
+a 1.00 q 0.5 M 10.0 border b*/a 0.80, safe side (1-q) 0.50
+a 0.10 q 0.6 M 20.0 border b*/a 0.99, safe side (1-q) 0.40

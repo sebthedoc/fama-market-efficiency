@@ -1,0 +1,22 @@
+60 markets below b/a = 1+k/w: least room left in the limit on the area 0.0000 (never below 0 = holds)
+straight line, no pool: border against (root k + root(a-w))^2 or a(1+k/w)
+  w=0.02 border b/a=3.08, 1+k/w=16.00: ['ends or fades', 'grows']
+  w=0.10 border b/a=2.79, 1+k/w=4.00: ['ends or fades', 'grows']
+  w=0.30 border b/a=2.00, 1+k/w=2.00: ['ends or fades', 'grows']
+  w=0.80 border b/a=1.38, 1+k/w=1.38: ['ends or fades', 'grows']
+limited pool, a=.5 k=.3 w=.1 (1+k/w = 4): end, top; Fm=20
+  successors 2.5 delay 0 ends at 7.4 top 1.7
+  successors 2.5 delay 3 ends at 8.4 top 7.9
+  successors 3.5 delay 0 ends at 8.0 top 4.9
+  successors 3.5 delay 3 ends at 7.6 top 12.5
+  successors 3.9 delay 0 ends at 7.7 top 6.1
+  successors 3.9 delay 3 ends at 7.4 top 13.6
+  successors 4.5 delay 0 ends at 7.4 top 7.6
+  successors 4.5 delay 3 ends at 7.2 top 14.8
+  successors 6 delay 0 ends at 7.1 top 10.1
+  successors 6 delay 3 ends at 6.8 top 16.5
+limited pool: least number of successors (steps of 5 per cent) at which the error still stands after 300 years, against 1+k/w
+  a=0.5 k=0.3 w=0.1: 1+k/w=4.00; delay 0, 1, 3 years: ['14.2', '23.2', 'none']
+  a=0.5 k=0.3 w=0.3: 1+k/w=2.00; delay 0, 1, 3 years: ['2.1', '3.0', '18.9']
+  a=0.5 k=0.3 w=0.8: 1+k/w=1.38; delay 0, 1, 3 years: ['1.4', '1.4', '1.4']
+  a=0.2 k=0.1 w=0.2: 1+k/w=1.50; delay 0, 1, 3 years: ['1.5', '1.5', '1.5']

@@ -1,0 +1,25 @@
+started, idle was 34 per cent
+n=0.65 low left 1.00: mean -0.064 max 2.08 min -2.08 high  48% of time, mean x +0.000, (1-n)mean+mean x -0.0224, at bound 0.27
+n=0.65 low left 0.95: mean -0.031 max 2.01 min -1.92 high  48% of time, mean x -0.016, (1-n)mean+mean x -0.0266, at bound 0.22
+n=0.65 low left 0.90: mean -0.019 max 1.95 min -1.71 high  48% of time, mean x -0.031, (1-n)mean+mean x -0.0379, at bound 0.14
+n=0.65 low left 0.80: mean +0.003 max 0.11 min -0.10 high  49% of time, mean x -0.002, (1-n)mean+mean x -0.0014, at bound 0.00
+n=0.65 low left 0.60: mean +0.000 max 0.00 min -0.00 high   0% of time, mean x -0.000, (1-n)mean+mean x -0.0000, at bound 0.00
+n=0.65 low left 0.30: mean -0.000 max -0.00 min -0.00 high   0% of time, mean x -0.000, (1-n)mean+mean x -0.0000, at bound 0.00
+n=0.70 low left 1.00: mean +0.013 max 2.22 min -2.22 high  50% of time, mean x +0.000, (1-n)mean+mean x +0.0040, at bound 0.40
+n=0.70 low left 0.95: mean +0.052 max 2.17 min -2.08 high  51% of time, mean x -0.016, (1-n)mean+mean x -0.0001, at bound 0.37
+n=0.70 low left 0.90: mean +0.088 max 2.11 min -1.93 high  51% of time, mean x -0.031, (1-n)mean+mean x -0.0045, at bound 0.33
+n=0.70 low left 0.80: mean +0.147 max 1.98 min -1.56 high  52% of time, mean x -0.058, (1-n)mean+mean x -0.0139, at bound 0.21
+n=0.70 low left 0.60: mean +0.000 max 0.01 min -0.01 high  17% of time, mean x -0.000, (1-n)mean+mean x -0.0002, at bound 0.00
+n=0.70 low left 0.30: mean -0.000 max -0.00 min -0.00 high   0% of time, mean x -0.000, (1-n)mean+mean x -0.0000, at bound 0.00
+n=0.80 low left 1.00: mean -0.000 max 2.40 min -2.40 high  50% of time, mean x +0.000, (1-n)mean+mean x -0.0000, at bound 0.56
+n=0.80 low left 0.95: mean +0.057 max 2.35 min -2.26 high  51% of time, mean x -0.017, (1-n)mean+mean x -0.0052, at bound 0.55
+n=0.80 low left 0.90: mean +0.102 max 2.31 min -2.13 high  52% of time, mean x -0.033, (1-n)mean+mean x -0.0121, at bound 0.53
+n=0.80 low left 0.80: mean +0.111 max 2.20 min -1.85 high  52% of time, mean x -0.066, (1-n)mean+mean x -0.0440, at bound 0.46
+n=0.80 low left 0.60: mean +0.251 max 1.86 min -0.99 high  51% of time, mean x -0.099, (1-n)mean+mean x -0.0483, at bound 0.22
+n=0.80 low left 0.30: mean -0.000 max -0.00 min -0.00 high   0% of time, mean x -0.000, (1-n)mean+mean x -0.0000, at bound 0.02
+n=0.90 low left 1.00: mean +0.037 max 2.52 min -2.52 high  52% of time, mean x +0.000, (1-n)mean+mean x +0.0037, at bound 0.68
+n=0.90 low left 0.95: mean +0.034 max 2.48 min -2.39 high  51% of time, mean x -0.017, (1-n)mean+mean x -0.0132, at bound 0.65
+n=0.90 low left 0.90: mean +0.110 max 2.44 min -2.25 high  53% of time, mean x -0.032, (1-n)mean+mean x -0.0215, at bound 0.64
+n=0.90 low left 0.80: mean +0.191 max 2.34 min -1.97 high  56% of time, mean x -0.062, (1-n)mean+mean x -0.0433, at bound 0.60
+n=0.90 low left 0.60: mean +0.271 max 2.08 min -1.37 high  54% of time, mean x -0.126, (1-n)mean+mean x -0.0992, at bound 0.45
+n=0.90 low left 0.30: mean -0.000 max -0.00 min -0.00 high   0% of time, mean x -0.000, (1-n)mean+mean x -0.0000, at bound 0.03

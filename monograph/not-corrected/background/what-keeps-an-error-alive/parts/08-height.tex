@@ -1,0 +1,47 @@
+\section{Height and life}\label{y:sec:heightlife}
+If a price is known to be too high, how soon can the error be expected to end, when anybody who knows it may bet against it? This part needs no followers. The cause of the error may be anything. The market is that of B1 to B3 in Section~\ref{y:sec:bounded}. Price over value is $R$. It moves without jumps at first, and its shocks have nothing to do with the news of the value. Let $d>A$, and let $R$ be bounded. Then it is known to stay at or below $\bar R=d/(d-A)$ (the limit of this project for every mistake that stays below some bound). The proofs use only that $R\le\bar R$ at every date.
+
+\begin{theorem}[a high error must be expected to last]\label{y:thm:life} Let the price stand at $R$, and let $T$ be the time until it is first at $m$ or below, $1\le m<R<\bar R$. Then
+\begin{enumerate}[label=(\alph*),leftmargin=2.6em]
+\item $\displaystyle \E T\ge\frac{1}{d-A+g f}\,\ln\frac{\bar R-m}{\bar R-R}$;
+\item with $\Phi$ the normal distribution function,
+\[ \Pr(T\le t)\le\Phi\left(\Phi^{-1}\left(\min\left(1,\;e^{(d-A)t}\,\frac{\bar R-R}{\bar R-m}\right)\right)+k\sqrt t\right). \]
+\end{enumerate}\end{theorem}
+\begin{proof} Let $v$ be the yearly swing of $R$ as a share of $R$. The price swings by $\Sigma=\sqrt{s^2+v^2}$. A bet against it pays unless its expected gain is at most $h+k\Sigma$. So the expected yearly change of $R$ is at least $R(d-h-k\Sigma)-d$. Put $Z=\bar R-R\ge0$. As $(d-A)\bar R=d$, the expected change of $Z$ is at most $(d-A)Z+kR(\Sigma-s)$, and its swing is $Rv$.
+
+(a) With $\rho=R/Z$ the expected change of $\ln Z$ is at most $d-A+k\rho(\Sigma-s)-\rho^2(\Sigma^2-s^2)/2$. The last two terms are at most $((k-\rho s)^+)^2/2\le k^2/2=g f$. So $\ln Z$ is expected to rise by at most $d-A+g f$ a year, and it has to rise from $\ln(\bar R-R)$ to $\ln(\bar R-m)$. To be exact, take $\ln(Z+\epsilon)$, which is bounded up to $T$ and obeys the same inequality with $\rho=R/(Z+\epsilon)$, and let $\epsilon$ go to $0$. If $\E T$ is infinite there is nothing to prove.
+
+(b) As $0\le\Sigma-s\le v$, the term $kR(\Sigma-s)$ is $Rv$ times a number between $0$ and $k$. A change of probabilities with a price of risk of at most $k$ takes it away. Then $e^{-(d-A)t}Z$ is not negative and never expected to rise, so the changed chance of $T\le t$ is at most $e^{(d-A)t}(\bar R-R)/(\bar R-m)$. Such a change over $t$ years can raise a chance $p$ to at most $\Phi(\Phi^{-1}(p)+k\sqrt t)$.\end{proof}
+
+Near $\bar R$ the mean time that is left grows beyond every number, and the chance that the error is soon gone falls to nothing. \emph{There is no longest life:} a price that stands still anywhere between the value and $\bar R$ gives nobody a gain. So free entry forbids short lives of high errors, and never long ones. It cannot say why an error ends.
+
+\emph{Two extensions.} (1) If the shocks of $R$ move together with the news of the value, with a connection of at most $\theta$, both forms hold with $k'=(k+\theta s)^+$ in place of $k$, and $k'^2/2$ in place of $g f$. An error that swells with good news can end sooner. (2) A price that is too low has its limit at $\underline R=d/(d+A)$. The mean time to rise from $R$ to $m$, $\underline R<R<m\le1$, is at least $\ln((m-\underline R)/(R-\underline R))/(d+A+g f)$. Here neither $d>A$ nor a bound is needed. The proof is the same with $R-\underline R$ in place of $Z$.
+
+\emph{A sudden burst} needs a statement of its own.
+
+\begin{proposition}[one sudden burst]\label{y:prop:burst} Let $s>0$, let the price stand at $R$ and fall to the value at the rate $\nu$ a year. Then
+\[ \frac1\nu\ge\frac{R-1}{C(d-A)(\bar R-R)},\qquad C=\left(1+\frac{k(1-1/\bar R)}{g s}\right)^{g}. \]\end{proposition}
+\begin{proof} At the best stake $w$ of a short seller the condition that nobody gains gives $g|w|s\le k$. Under the changed probabilities the rate of the burst is $\tilde\nu=\nu(1+|w|(1-1/R))^{-g}\ge\nu/C$. As $\bar R-R$ must not be expected to grow by more than the share $d-A$ of itself a year, $\tilde\nu(R-1)\le(d-A)(\bar R-R)$.\end{proof}
+
+Without news ($s=0$) and with $g>1$ form (a) is false for bursts: nothing but the burst can then hurt or help, and to such people even a sure and huge gain is worth only so much.
+
+\begin{table}[ht]\centering\small
+\caption{Shortest mean lives until the price is back at the value. Payout 6 per cent, fee 0.2, swing 15, $g=2$, bill 1 per cent, so $A$ is 3.2 per cent and $\bar R=2.14$. Invented numbers.}\label{y:tab:life}
+\begin{tabular}{@{}lccc@{}}\toprule
+Price over value & without jumps, (a) & standing still until a burst & rate of the burst at most\\ \midrule
+1.10 & 1.9 years & 3.2 years & 31 \%\\
+1.25 & 5.1 & 8.9 & 11 \%\\
+1.50 & 12.0 & 23 & 4.4 \%\\
+1.75 & 22.2 & 53 & 1.9 \%\\
+1.90 & 32.3 & 101 & 1.0 \%\\ \bottomrule
+\end{tabular}\end{table}
+
+\emph{Followers and this limit.} The two parts must not be joined by comparing their numbers. The rate of 4.4 per cent a year at 1.5 times the value is for a price that stands still. A price that rises costs the short seller more, so it may burst more often.
+
+\emph{What was known.} The mathematics of (a) is that of the shortest expected time to reach a given wealth \citep[Theorem~4.2]{kardarasplaten2009}. Here $\bar R-R$ stands in the place of wealth. The opposite tie is in print: where a fixed number of correctors do not know when the others will come, a larger error ends sooner \citep[Proposition~3]{abreubrunnermeier2002}. So the tie between height and life hangs on whether anybody may come.
+
+\emph{What speaks against it.} Gaps between twin shares of 10 per cent or more fell to 5 in 100 trading days on average, counting only the bets that ended \citep[Table~V]{dejong2009}. Take a payout of 3 per cent and a yearly cost of 1, both assumed, let the cheaper twin be right, and let it hedge away the news of the value. Then (a) allows so short a mean life only if $g f$ is 0.29 or more. With the 0.02 of Table~\ref{y:tab:life} the mean would have to be at least 766 trading days, at 260 a year. This leans against free entry at a small bill. It does not settle it. A few gaps that never closed would raise the mean, and they are not counted. With a cost of 2.5 per cent in place of 1, 0.02 would be enough. And the share that had closed within a year, 86 per cent, is below the 94 that (b) allows. The heights lean the same way: the widest gap was 1.48 times, and with these numbers no lasting error may pass 1.5, or 1.33 if the cheaper twin is the wrong one. Neither the payout nor the true cost of borrowing is in print, so we cannot tell.
+
+Open are paths that swing, rise and burst together, a value that itself jumps, and gaps in which both prices are wrong.
+
+The proofs of this section were read strictly by somebody other than their author, and the reader's corrections are in.

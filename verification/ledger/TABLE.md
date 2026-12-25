@@ -2,21 +2,21 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5732 items, 11009 records.
+5744 items, 11023 records.
 
 | State | Items |
 |---|---:|
-| verified | 2762 |
+| verified | 2772 |
 | passed, not tied to the public text | 1816 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
-| repaired, wording only | 123 |
-| repaired, not read again | 2 |
-| partial | 110 |
-| changed | 123 |
+| repaired, wording only | 124 |
+| repaired, not read again | 4 |
+| partial | 111 |
+| changed | 122 |
 | repair | 13 |
 | failed | 3 |
-| open | 35 |
+| open | 34 |
 
 ## changed
 
@@ -144,7 +144,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.3/editor/release-note` | The note on edition v53.3 | proof-read | 2026-12-25 22:34 | claude-opus-5-6 | pass | 1 |
 | `v53.3/pages/what-changed-last` | The pages of Chapters 5, 6, 8, 9 and 12: what changed last | proof-read | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `v53.4/chapter-13/what-changed-last` | The line on what changed last, on the page of Chapter 13 | proof-read | 2026-12-25 23:05 | claude-opus-5-6 | pass | 1 |
-| `v53.5/chapter-14/forecasts-on-newer-ideas` | Section 14.11 and the page of Chapter 14: what became of 29 forecasts | numbers | 2026-12-25 23:49 | claude-opus-5-6 | pass | 1 |
 
 ## failed
 
@@ -914,7 +913,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v410/other-old-proof-gaps` | Fifteen further gaps in 31 chapters identical to v40.1 | proof-read | 2026-12-24 13:48 | not recorded | pass-with-changes | 1 |
 | `v410/part-8` | Part 8, Audits and penalties | proof-read | 2026-12-24 18:15 | not recorded | pass-with-changes | 1 |
 | `v410/public-texts` | Public texts of the trial package (README, release notes, changelog, llms.txt, citation file, pages) | numbers | 2026-12-24 18:51 | not recorded | pass-with-changes | 1 |
-| `v53.5/editor/release-note` | Release note of v53.5 | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass-with-changes | 1 |
 
 ## partial
 
@@ -1013,6 +1011,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `record/condition-h-covering` | Own covering computation of (H) for 0.1153 <= k < 1/2 | program-run | 2026-12-24 23:00 | not recorded | partial | 1 |
 | `strategic/CARA-open` | CARA threshold (open) | proof-read | 2026-12-19 23:23 | not recorded | partial | 1 |
 | `strategic/S6` | Remark S6 formulas (not asked, checked in passing) | proof-read | 2026-12-19 10:32 | not recorded | partial | 1 |
+| `ta:lem:values` | Lemma 2 of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | partial | 1 |
 | `v1:verify-B6/B6-d-open-region` | Theorem B6(d): open region gamma > 1, Phi > 0 | program-run | 2026-12-18 19:17 | not recorded | partial | 1 |
 | `v1:verify-bb-u/BB-boundary-ii` | Theorem BB boundary (ii): r = 0, no type above the threshold acquires | proof-read | 2026-12-18 16:47 | not recorded | partial | 1 |
 | `v1:verify-fdK4-proof/equality-cases` | fdK4-proof: equality cases | proof-read | 2026-12-20 00:15 | not recorded | partial | 1 |
@@ -2875,6 +2874,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
 | `chapter:monograph/how-long` | Chapter 8: reading of the sentences changed for the section on evidence (8.1.1, 8.2.5, 8.3.1, 8.3.5, 8.3.7, 8.3.8, 8.3.10, 8.5, README) | source-check | 2026-12-25 20:26 | claude-opus-5-6 | pass-with-changes | 5 |
+| `ta:thm:line` | Theorem 5 of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass-with-changes | 1 |
+| `ta:thm:private` | Theorem 5' of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass-with-changes | 1 |
 | `v53.0/chapters-6-8-14/self-ending` | Reading of the new sentences on correctors who end their own pay | proof-read | 2026-12-25 19:59 | claude-sonnet-5-6 | pass-with-changes | 1 |
 
 ## repaired, wording only
@@ -2942,6 +2943,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `fl:thm:B` | Theorem fl:thm:B: sharpness in the seasoned market | proof-read | 2026-12-24 16:24 | not recorded | pass-with-changes | 1 |
 | `fr1:L:kernel` | Lemma fr1:L:kernel: Gaussian kernel on Gaussian envelopes | proof-read | 2026-12-23 20:53 | not recorded | pass-with-changes | 1 |
 | `fr1:R:strategic` | Remark fr1:R:strategic: strategic order flow: what is covered | proof-read | 2026-12-23 20:53 | not recorded | pass-with-changes | 1 |
+| `how-large/background/two-accounts/text` | The words outside the theorems of the background text Two accounts for the least error | proof-read | 2026-12-25 22:31 | claude-opus-5-6 | pass-with-changes | 1 |
 | `je:lem:mom` | Moment lemma | own-derivation | 2026-12-24 14:07 | not recorded | pass-with-changes | 1 |
 | `jl:cor:levy` | Corollary for Levy news | proof-read | 2026-12-24 14:03 | not recorded | pass-with-changes | 2 |
 | `jv:prop:marks` | Several sizes, rare jumps | proof-read | 2026-12-24 14:27 | not recorded | pass-with-changes | 1 |
@@ -5261,6 +5263,14 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `sy:thm:eq` | Changed parts of sy:thm:eq | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
 | `sy:thm:id` | Changed parts of sy:thm:id | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
 | `sy:thm:val` | Saddle: repair read | proof-read | 2026-12-24 21:30 | claude-opus-5-6 | pass | 2 |
+| `ta:lem:R` | Lemma 1 of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass | 1 |
+| `ta:lem:kzz` | Lemma 3 of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass | 1 |
+| `ta:thm:bill` | Theorem 1 of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass | 1 |
+| `ta:thm:bill-lot` | Theorem 1' of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass | 1 |
+| `ta:thm:floor` | Theorem 2 of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass | 1 |
+| `ta:thm:price` | Theorem 2' of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass | 1 |
+| `ta:thm:sharp` | Theorem 3 of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass | 1 |
+| `ta:thm:stable` | Theorem 4 of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass | 1 |
 | `tc:cor:news` | Changed parts of tc:cor:news | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `tc:lem:lin` | Repaired part of tc:lem:lin | proof-read | 2026-12-25 11:47 | claude-opus-5-6 | pass | 2 |
 | `tc:prop:above` | Changed parts of tc:prop:above | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
@@ -5517,7 +5527,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.3/chapter-12/changed-places` | Chapter 12: every trader must be under the rule on a share of all gains (Section 12.11, its page, and What helps) | proof-read | 2026-12-25 22:07 | claude-opus-5-6 | pass | 1 |
 | `v53.3/chapter-8/changed-places` | Chapter 8: two forecasts on ends, neither of them tested (Section 8.4) | source-check | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `v53.4/chapter-13/section-13.10` | Section 13.10: the examples, where the limit ends, the credits and the pointers | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 3 |
+| `v53.5/chapter-14/forecasts-on-newer-ideas` | Section 14.11 and the page of Chapter 14: the new counts | numbers | 2026-12-25 23:57 | claude-opus-5-6 | pass | 2 |
 | `v53.5/chapter-7/section-7.7` | Section 7.7: how small a hidden error can be made, and who pays | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 1 |
+| `v53.5/editor/release-note` | Release note of v53.5, corrected after the release | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass | 2 |
 | `v:thm:limit` | Theorem in Section 13.10: how far the price of a lasting thing can stay from its value | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 4 |
 | `vc:cor:sharp` | Sharp corollary | own-derivation | 2026-12-25 19:26 | claude-opus-5-6 | pass | 3 |
 | `vc:cor:stat` | Stationary corollary | own-derivation | 2026-12-25 19:26 | claude-opus-5-6 | pass | 3 |

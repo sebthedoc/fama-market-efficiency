@@ -1,0 +1,46 @@
+\section{Errors on both sides of the value, and mistakes about a whole kind}\label{y:sec:both}
+So far the price was never below the value. Two questions were left open by that. Can too high and too low prices take turns for ever, though each believer wins less than one successor? And can a mistake renew itself for a whole kind of things, when it could not do so as a difference between two of them?
+
+\subsection{When errors take turns}
+\emph{Setting.} As in Section~\ref{y:sec:setting}, but $e$ may be below zero, and $e=F+qS-x$. Correctors lean against the error: $xe\ge0$ at every date. They may come, go, run out of money, or hold the price at the value. Believers count with their sign, whether they think the thing too cheap or too dear. They give up at the rate $a$ and are won at the rate $be$, and $n=b/a$. Let $Z$ be the push that would be there without any answer to the error: newcomers from elsewhere and the first believers, left to fade, and $q$ times the fading sum of the news.
+
+\begin{theorem}[both sides]\label{y:thm:both} Let $0\le q<1$ and $p=(aM)^2$, and let $\Psi$ be the least number that is not passed, over $v\ge0$, by
+\[ \frac{np}{p+v}+\frac{qv}{1+v}. \]
+If $\Psi<1$, then at every date $t$
+\[ \Bigl(\int_0^te^2\,ds\Bigr)^{1/2}\le\frac1{1-\Psi}\Bigl(\int_0^tZ^2\,ds\Bigr)^{1/2}. \]
+Without news and without newcomers from elsewhere every error goes to zero. Moreover $\Psi\le n+q$. If $aM\le1$, then $\Psi=\max(n,q)$. In general $\Psi<1$ if and only if $n<1$ and $p(n+q-1)-1<2\sqrt{p(1-q)(1-n)}$.\end{theorem}
+\begin{proof} Apart from what is in $Z$, the answer of $F$ to a wave of frequency $w$ in $e$ is $b/(a+iw)$ times the wave, and that of $S$ is $iwM/(1+iwM)$ times it. Multiply $e=Z+(\text{both answers})-x$ by $e$ and add up to $t$, with $e$ put at zero after $t$. The answers look only backwards, so this changes nothing before $t$. The term with $x$ is dropped, since $xe\ge0$. The answers give at most the largest real part of $b/(a+iw)+q\,iwM/(1+iwM)$ times $\int e^2$. With $v=(wM)^2$ this real part is the expression above. And $\int eZ$ is at most the product of the two roots. This is the limit.
+
+Without news and newcomers $Z$ fades, so $\int e^2$ is finite over all time. Then so are the integrals of the squares of $F$, $H$, $F'$ and $H'$, and $F$ and $H$ go to zero. Since $xe\ge0$, $|e|\le|F+qH|/(1-q)$, so $e$ goes to zero.
+
+Each of the two terms of $\Psi$ is at most $n$ and $q$. If $aM\le1$, then $p/(p+v)\le1/(1+v)$, and the sum is at most a weighted mean of $n$ and $q$. Multiplying out, $\Psi<1$ asks that $(1-q)v^2+(1-p(n+q-1))v+p(1-n)>0$ for all $v\ge0$.\end{proof}
+
+So for $q<1$ and $n<1$ a stubborn mistake, one that people keep at least as long as the followers remember, cannot swing for ever. Nothing has to be assumed about how many correctors there are.
+
+\emph{A quick mistake can.} Let $a=1$, $q=0.5$ and $M=10$. Without correctors the swings between too high and too low grow if $n$ lies between 0.60 and 0.80. In a computed example with $n=0.7$ and a limit on the number of believers they went on for as long as the program ran, with a mean error near zero. So a large error that lasts in turns needs none of the three things of Section~\ref{y:sec:contains}. Theorem~\ref{y:thm:both} covers this example up to just under 0.60. In general correctors who come and go at the worst moments can keep swings alive slightly below the border without correctors. This too is computed.
+
+\emph{Other memories.} For followers with a mixture of fading memories, and for any way of forgetting by the believers, $\Psi\le n+q$ still holds. It fails for followers who compare today's price with that of a fixed time ago. A price that changes sides each time that span has passed gives them $S=2e$. So it can swing for ever at every $q>1/2$ without a single believer, with correctors who hold $x=(2q-1)e$.
+
+\subsection{A mistake about a whole kind}
+\emph{Setting.} There are $m$ like things. Each believer pushes one thing by a fixed amount, and does not buy less because the things share a risk. Let $F_i$ be the push on thing $i$. Its believers give up at the rate $a$ and are won at the rate $be_i$, by the error of that thing alone. There are no followers, no talk and no news. Correctors are paid $d$ for each unit of error, hold $F_i-e_i$ against each thing, and look ahead without chance:
+\[ d\,e-\frac{de}{dt}=\sigma\,(I+\theta\,\mathbf 1\mathbf 1^{\!\top})(F-e). \]
+Here $\sigma$ is their fear times the own risk of one thing, and the common risk is $\theta$ times as large.
+
+\begin{theorem}[level and differences]\label{y:thm:kind} The errors split into the level of the kind, which is the mean of all, and the differences inside it. Put $\nu=\sigma(1+m\theta)$ for the level and $\nu=\sigma$ for the differences. Each part has the border
+\[ \frac ba=1+\frac d\nu . \]
+Below it the part dies, on the only path that does not run away. Above it, it grows if $d+\nu>a$. There is then a slowest path on which the error keeps its sign as long as $b\le(a+d+\nu)^2/(4\nu)$. If $d+\nu<a$, the part dies above the border too, and its path is not unique.\end{theorem}
+\begin{proof} The matrix multiplies the level by $1+m\theta$ and leaves the differences alone. So each part follows $e'=(d+\nu)e-\nu F$, $F'=be-aF$. The product of the two rates of growth is $b\nu-a(d+\nu)$, and their sum is $d+\nu-a$. Below the border the product is below zero: one rate is above zero, which correctors rule out, and one is below, which is the path. Above it both rates have the sign of the sum. They are real if $(a+d+\nu)^2\ge4b\nu$.\end{proof}
+
+The border of the level is lower. So between the two borders the level renews itself and no difference does. Take $d=0.04$, $\sigma=0.1$ and $\theta=0.25$. A difference needs 1.40 successors. The level needs 1.18 for 5 things, 1.07 for 20 and 1.02 for 100.
+
+\emph{A mistake about one thing turns into one about all.} An error in one of $m$ things is one part level and $m-1$ parts difference. Between the borders the second dies and the first grows. For $m=20$, $a=0.05$ and $b/a=1.2$, starting with believers in one thing only:
+\begin{center}\begin{tabular}{@{}rrrr@{}}\toprule
+Years & error of that thing & of each other thing & sum over the kind\\ \midrule
+0 & 0.68 & 0.01 & 0.95\\
+50 & 0.45 & 0.05 & 1.34\\
+100 & 0.33 & 0.08 & 1.88\\
+200 & 0.27 & 0.18 & 3.74\\ \bottomrule
+\end{tabular}\end{center}
+Those who bet against the first thing buy the others to shed the common risk. That lifts the others a little, and each wins believers of its own. So correctors carry the mistake from one thing to the whole kind, where it grows until people run out.
+
+\emph{When this fails.} If believers fear the common risk as correctors do, the same share of a mistake is left at every level, and the kind has no advantage. If one audience is shared by all $m$ things, the kind wins fewer successors than one thing would with the whole audience, unless the price of the kind is watched by many times as many people as the price of one thing. New units are left out.

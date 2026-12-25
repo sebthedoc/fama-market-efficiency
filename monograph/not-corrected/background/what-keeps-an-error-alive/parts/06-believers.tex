@@ -1,0 +1,50 @@
+\section{Believers who are won by the high price}\label{y:sec:believers}
+The price is taken here as never below the value. So far the other mistake was given. But a high price may itself persuade people. Let believers give the mistake up at the rate $a$, and let each unit of error win new ones at the rate of at most $b$:
+\begin{equation}\label{y:eq:F} \frac{dF}{dt}\le-aF+be . \end{equation}
+Then $b/a$ is the number of \emph{successors} that a believer wins before giving up, through the price that this believer alone would make. Let $F(0)=1$, $H_0=0$, and let no news come after the start.
+
+\begin{theorem}[no lasting error below one successor]\label{y:thm:successor} Let $b<a$ and $q>0$. Up to every date $t$ of the error, before $F+qH$ first comes to zero,
+\[ (a-b)\int_0^te\,ds\le1+(aM-1)F(t)+aM\pos{q-1}e(t). \]
+So if $F$ and $e$ stay below some bound, the area is finite.\end{theorem}
+\begin{proof} Add up (\ref{y:eq:F}): $a\int F\le1-F(t)+b\int e$. By Theorem~\ref{y:thm:area}, $\int e\le\int F+MF(t)+M\pos{q-1}e(t)$. Multiply this by $a$ and put in the first.\end{proof}
+A pause in which the price is at the value while $F+qH$ is still above zero does no harm, since (\ref{y:eq:band}) still holds. For $q\le1$ no error comes back after the end, if (\ref{y:eq:F}) holds with equality in the pauses, that is $dF/dt=-aF$ while the price is at the value.
+
+\begin{theorem}[the border when nobody corrects]\label{y:thm:border} Let (\ref{y:eq:F}) hold with equality, let $q<1$, let nobody correct a price that is too high, and let the price not fall below the value. The error dies out if and only if $b<b^*$, where $b^*=a$ if $aqM\le1$, and otherwise
+\[ b^*=a-\frac{\left(\sqrt{q(aM-1)}-\sqrt{1-q}\right)^2}{M}. \]\end{theorem}
+\begin{proof} Here $e=(F+qH)/(1-q)$, and $(F,H)$ follows a linear rule with the polynomial $(1-q)s^2+(a(1-q)+1/M-b)s+(a-b)/M$. The error grows without end if both roots are real and above zero, or if one is above zero and the other is not, which is the case $b>a$. If the roots are complex, $e$ comes to zero, and for good. The two roots meet above zero at $b^*$.\end{proof}
+So followers can turn a mistake that would fade into one that grows, but only if people give it up fast against the memory of the followers. Such an error grows without limit in the model. In a price with a bound it cannot do that, and by Theorem~\ref{y:thm:successor} it ends or fades.
+
+\begin{theorem}[a safe side for every memory]\label{y:thm:safe} Let the weights and $q$ be as in Theorem~\ref{y:thm:height}, without news. If $b<a(1-q)$, then $e(t)\le e^{-(a-b/(1-q))t}/(1-q)$, whatever correctors do.\end{theorem}
+\begin{proof} Theorem~\ref{y:thm:height} gives $e\le F/(1-q)$. So $dF/dt\le-(a-b/(1-q))F$.\end{proof}
+
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Believers give up after ($1/a$) & $q$ & $M$, years & border $b^*/a$ & safe for every memory below\\ \midrule
+10 years & 0.8 & 2 & 1.00 & 0.2\\
+2 years & 0.8 & 2 & 1.00 & 0.2\\
+1 year & 0.8 & 2 & 0.90 & 0.2\\
+half a year & 0.8 & 2 & 0.70 & 0.2\\
+1 year & 0.5 & 10 & 0.80 & 0.5\\
+10 years & 0.6 & 20 & 0.99 & 0.4\\ \bottomrule
+\end{tabular}\end{center}
+A mistake that people keep for longer than $q$ times the memory of the followers is lifted by them at first, but they cannot make it last. So in this model followers matter most for mistakes that pass quickly.
+
+\subsection{Errors that return, for an eagerness above one}\label{y:sec:return}
+Theorem~\ref{y:thm:successor} covers one error up to its end. For $q\le1$ that is enough. For $q>1$ a new error could start by a jump out of nothing. Whether it can turns on $b$ and $q/M$. The market is that of Section~\ref{y:sec:besideany}, without news. The rule is $dF/dt=-aF+b_te$ with $0\le b_t\le b<a$.
+
+\begin{theorem}[all errors together]\label{y:thm:allerrors} Let B1 to B4 hold without news, let $q>1$ and $b\le q/M$. The area of all errors together, for ever and through all pauses, is at most
+\[ \frac{1+\pos{aM-1}F_{\max}}{a-b}, \]
+where $F_{\max}$ is the largest value of $F$. If $a\ge1/M$, no error stands after $F+qH$ has once fallen below 0. If $a<1/M$, one may, but the area of all is at most $1/(a-b)$.\end{theorem}
+\begin{proof} Let $X=-(F+qH)$, $x=X/(q-1)$ and $\rho=x/F$. By (\ref{y:eq:H}) an error needs $e\ge x$. Put $\alpha=(a-1/M)/(q-1)$ and $\beta_t=(b_t-1/M)/(q-1)$, and let $\beta$ be $\beta_t$ at $b_t=b$. While an error stands with $X>0$,
+\[ x'=\alpha F-\beta_tx+\frac{q/M-b_t}{q-1}(e-x),\qquad F'=-aF+b_tx+b_t(e-x). \]
+For $e=x$ the ratio obeys $\rho'=\alpha+(a-\beta_t)\rho-b_t\rho^2\ge g(\rho)$, where $g(\rho)=\alpha+(a-\beta)\rho-b\rho^2$. The curve $g$ is not bent upward, and $g(1)=(a-b)q/(q-1)>0$. Also $-qH=F+(q-1)x$, and it changes at the rate $(qe+qH)/M\ge(x-F)/M$.
+
+\emph{Case $a\ge1/M$.} Then $\alpha\ge0$, so $g>0$ on $(0,1+\delta]$ for some small $\delta>0$. A larger $e$ only makes $F$ and $x$ larger, since $\alpha\ge0$ and $0\le b_t\le q/M$. So it is enough to follow the course with $e=x$. There $\rho$ passes $1+\delta$ within a fixed time and stays above it. From then on $-qH$ grows at least at a fixed rate in per cent. But $-qH\le F+(q-1)e$ has a bound. So the error surely ends by a fixed date, and up to it $e\ge x$ stays above a fixed height. Lemma~\ref{y:lem:end} forbids that. So no error stands with $X>0$. After $X>0$ has come in a pause it stays, as $F$ fades at least as fast as $H$. While $X\le0$ we have $-qH\le F$, and the proof of Theorem~\ref{y:thm:successor} runs through all pauses without its last term.
+
+\emph{Case $a<1/M$.} Then $b<1/M$ and $\alpha<0$. The curve $g$ has one zero $\rho_0$ in $(0,1)$. Take $\delta>0$ so small that $g>0$ on $(\rho_0,1+\delta]$ and, if $b>0$, $1+\delta\le(q/M-b)/((q-1)b)$. This can be done, since $b<1/M$. On $(\rho_0,1+\delta]$ a larger $e$ only raises $\rho$, since $(q/M-b_t)/(q-1)\ge b_t\rho$ there. A course that starts above $1+\delta$ cannot cross it downward, and for all $\rho\ge1+\delta$ the sum $-qH$ grows at least at a fixed rate in per cent while $x$ stays above a fixed height. So, as before, no error stands with $\rho>\rho_0$. Hence $-H\le\theta F$ at every date of an error, with $\theta=(1+(q-1)\rho_0)/q<1$. In a pause this is kept, since $H$ fades faster than $F$. The area of $e$ is $-MH(t)$ less the integral of $H$, so it is at most $M\theta F(t)+\theta\int F$, and $a\int F\le1-F(t)+b\int e$. Together $(a-b\theta)\int e\le\theta(1+(aM-1)F(t))\le\theta$, so $\int e\le\theta/(a-b\theta)<1/(a-b)$.\end{proof}
+
+\begin{theorem}[the border is exact]\label{y:thm:return} Let $q>1$ and $q/M<b<a$, and let correctors ask for more than nothing for their trouble. Errors of some fixed size can return for ever, with an area that has no bound, although each believer wins less than one successor, if the same people can be won again without limit.\end{theorem}
+\begin{proof} Here $aM>1$, so in a pause $F$ fades faster than $H$, $X$ becomes positive, and both fade. Wait at the value until both are tiny against a fixed small height $E$. Then let the price jump up by $E$ at a small random rate, and bring it down evenly over a short time $\tau$. While $e$ stands above $X/(q-1)$, $X$ falls by about $(b-q/M)E\tau/2$. For $\tau$ short against $M$ and $1/a$, and $X$ tiny at the start, $X$ is below 0 well before $e$ is back at 0, so (\ref{y:eq:band}) is kept. After that $X$ turns positive again in the pause, and the same can be done with the same $E$. A short seller gains at most $E/\tau$ a year from the fall and $dE$ from the payout $d$. If the sum is no more than what a short costs, nobody gains by selling, and this can be had by taking $E$ small. If waiting for a jump costs a fee, or bears risk, nobody gains by buying ahead when the rate of the jumps is small enough.\end{proof}
+
+\emph{These errors need not be small.} Let believers give up after 6.7 years on average, let each win 0.87 successors, let $M=20$ and $q=1.5$, and let a short cost 4 per cent a year in all. Then an error of 0.22, a price 25 per cent too high, that falls evenly to nothing in 7.4 years can return for as long as the program ran (eight rounds). The mean error over all years is 0.007 with pauses of 110 years and 0.012 with pauses of 60. This is computed (\texttt{returning\_check.py}). The height is tied to what a short costs and to the memory, and the mean stays low because of the long pauses. How large both can be is not settled (Section~\ref{y:sec:notshown}).
+
+So below one successor two things can happen for $q>1$. If $b\le q/M$, all errors together have a finite sum. If not, they can come back, but only out of a crowd that forgets what it has given up.

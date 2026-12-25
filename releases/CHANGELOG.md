@@ -2,6 +2,25 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.7, 26 December 2026
+
+Edition v53.7 brings one new background text, *What keeps an error alive when people follow the price* (33 pages, with its programs). It joins results for Chapters 6, 8, 9 and 10. The texts of the chapters do not change.
+
+What the text says, in models:
+
+- A price can be held up by people who buy because it has risen. By themselves, if they add less than the whole of a rise, they enlarge another mistake but do not make it outlive that mistake without news, unless the price has been below the value before.
+- What keeps a large error alive for good is a mistake that renews itself. Each person who gives it up must have won about one successor, and more than one where new units can be made.
+- Suppose that nothing brings believers or good news from outside, and that the price has a bound and does not fall below the value. Then below that number no error can stand for ever at a given height without a break. Very eager followers can bring errors back after a break, but only out of a crowd that can be won again without limit.
+
+What it does not show:
+
+- Neither number has been measured by us. For this text no studies were searched for. Those found for the chapters touch it at five points, and all five are unwelcome to us or cannot tell.
+- Gaps between twin shares closed much faster than one of the limits allows if betting against them costs little. This leans against free entry at a small cost, and it does not settle it.
+- That a mistake needs successors is known from work by Lux. The text says what else was known, and which works we could not open.
+- The proofs were written by AI systems and read by other sessions of AI, and no human referee has seen them. The programs try the theorems on invented markets and prove nothing. The ledger has no records of this text yet.
+
+Also in this edition: fourteen records in the ledger of readings, among them those for *Two accounts for the least error*, the background text of Section 7.7.
+
 ## v53.6, 25 December 2026, 21:57:16 UTC
 
 Edition v53.6 is small. It corrects a false number in the note of v53.5, and it shows, study by study, how our forecasts on newer ideas came out. Of the 30 that are settled, none came out for us. No theorem changes, and no verdict in the tables of evidence.

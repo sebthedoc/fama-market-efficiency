@@ -1,0 +1,45 @@
+\section{Followers alone in a price with a bound}\label{y:sec:bounded}
+What if following the price is all that is wrong? Then there is no other push, $F=0$, and (\ref{y:eq:band}) says $0\le e\le qS$. The error \emph{ends} when the price is first at the value or below. Here correctors are needed, and we say what they are like.
+\begin{enumerate}[label=B\arabic*.,leftmargin=2.6em]
+\item The value $V$ is what the expected payouts are worth at the rate for borrowing. It carries no premium, moves without jumps, has the yearly swing $s$, and pays out the share $d$ of itself a year. The news that followers see is that of the value, $dN=s\,dB$. Nobody can foresee it.
+\item Whoever knows the value may come and go at any moment. A bet costs the fee $h$ a year for each unit and the bill $f$ a year, as a share of wealth, while one is in it. The relative fear of risk is $g$. We write $k=\sqrt{2g f}$ and $A=h+ks$, the yearly gain that is asked for a bet on the value alone. At every moment somebody with some money can open a short, and nobody gains by coming.
+\item The price may swing and jump in any way, linked with the news or not, but not at a date known beforehand. A push that acts only at one height, like a ceiling, counts as a gain for the short seller.
+\item While the error stands, price over value $R=e^e$ stays below some number $M_0$, however large.
+\end{enumerate}
+
+\begin{theorem}[eagerness beyond one adds nothing]\label{y:thm:noeager} Let followers be the only cause, $0\le e\le qS$, and let B1 to B4 hold. Then for every $q>0$, $H\ge0$ while an error stands, so $e\le S$. Hence
+\begin{enumerate}[label=(\roman*),leftmargin=2.6em]
+\item the mean area under the error is at most $\min(q,1)\,M H_0$;
+\item let $Y$ be the undisturbed fading sum of the news, $dY=-Y\,dt/M+s\,dB$ from $Y_0=H_0$. The error ends no later than the date $t_0$ at which $Y$ first comes to $0$.
+\end{enumerate}
+For $q\le1$ neither B4 nor any corrector is needed.\end{theorem}
+\begin{proof} By (\ref{y:eq:H}) with $F=0$, $(1-q)e\le qH$. For $q\le1$ this gives $H\ge0$ at once. Let $q>1$. Then $H=-y<0$ asks for $e\ge\beta y$ with $\beta=q/(q-1)$. As $R\le M_0$, $y$ is bounded. Let $y^*$ be its largest value (essential supremum) over all dates and all states in which an error stands, and suppose $y^*>0$. For a small $r>0$ there are a date and a set of states of positive chance with $y>y^*-r$. Take the chances from there on, given such a state. For almost all of them no later $y$ passes $y^*$ while an error stands, and nobody gains later either. From there $-H$ moves by $\int S/M\,dt$, which is not negative, less the news. If within the next $z$ years the news has at some moment fallen by more than $r$, $y$ would pass $y^*$, so the error must have ended before. The chance $p$ that the news does not fall by more than $r$ within $z$ years goes to $0$ with $r$, for every fixed $z$, if $s>0$. Now use Lemma~\ref{y:lem:end}, stopped at the end or at $z$. At the end $R\le1$, and otherwise $R\le M_0$, so
+\[ e^{KR_{\text{now}}-cz}\le e^{K}+p\,e^{KM_0} . \]
+$K$ and $c$ do not hang on $r$ or $z$. Let first $r$ go to $0$, so that $p$ does, and then $z$. This gives $R_{\text{now}}\to1$, against $e\ge\beta(y^*-r)$. So $y^*=0$. Without news ($s=0$) $y$ rises by itself, at least at the rate $y/((q-1)M)$, so it would pass $y^*$ within a short time unless the error ended, and the same lemma applies.
+
+(i) Up to the end the mean of $\int S/M\,dt$ is $H_0$ less the mean of $H$ at that date, and $H\ge0$. With $e\le S$ and $e\le qS$ the claim follows. (ii) While the error stands, $S=H+e\ge H$, so $H\le Y$. At $t_0$ therefore $H\le0$. If the error still stood, the news would carry $H$ below $0$ at once, which is excluded.\end{proof}
+
+For $q>1$ the inequality $0\le e\le S$ is the band (\ref{y:eq:band}) for an eagerness of one. So every bounded price that is possible above one obeys the rules for followers of eagerness one.
+
+\emph{How long.} The mean of $t_0$ is $M\,\psi(z)$ with $z=H_0/(s\sqrt{M/2})$, the news in units of its usual size, where $\psi(0)=0$ and $\psi'(z)=e^{z^2/2}\int_z^\infty e^{-x^2/2}dx$. For large $z$ it grows only like $\ln z$. With a memory of two years and a yearly swing of any size it is 1.8 years after news of the usual size and 3.6 after three times as much.
+
+\begin{theorem}[how high]\label{y:thm:howhigh} Let B1 to B4 hold with $s>0$ and followers as the only cause. If the price jumps, let the rates of its jumps be bounded on every finite time and let $g\ge1$. Then
+\[ R-1\;\le\;A\,\tilde\E\left[\frac{1-e^{-(d-A)t_0}}{d-A}\right]\qquad(\text{for }d=A:\;A\,\tilde\E\,t_0), \]
+where $\tilde\E$ is taken with the news drifting upward by $s(k+s)$ a year. For $d\le A$ this holds as long as the right side is finite.\end{theorem}
+\begin{proof} That nobody gains means that the expected return of the price differs from the rate for borrowing by at most the fee and a price of risk of at most $k$. Change the probabilities so that this price of risk is gone, and take the discounted value as weight. The drift of $B$ then moves by at most $k+s$, and $R-1$ is expected to change by at least $(d-A)(R-1)-A$ a year. Add up to the end $T$ of the error, where $R-1\le0$, or to a late date $n$. By Theorem~\ref{y:thm:noeager}, $T\le t_0$, and a larger drift only makes $t_0$ later. What is left at $n$ is at most a constant times $e^{-(d-A)n}$ times the changed chance of $t_0>n$. For $d>A$ it goes to $0$ by itself. For $d\le A$ it does so because the right side is finite and the chance falls with $n$.\end{proof}
+
+\begin{table}[ht]\centering\small
+\caption{The most that followers alone can do in a price with a bound, by Theorem~\ref{y:thm:howhigh}. Payout 6 per cent, fee 0.2, swing 15, memory two years. Invented numbers.}\label{y:tab:howhigh}
+\begin{tabular}{@{}lccc@{}}\toprule
+Fear of risk times bill, $g f$ & usual news & three times & ten times\\ \midrule
+0 & 0.4 \% & 0.7 \% & 1.1 \%\\
+0.005 & 4 \% & 7 \% & 10 \%\\
+0.02 & 9 \% & 16 \% & 23 \%\\
+0.08 & 29 \% & 48 \% & 67 \%\\ \bottomrule
+\end{tabular}\end{table}
+
+The table does not cover errors that surely burst by some date, since their rates have no bound near it. Theorem~\ref{y:thm:noeager} covers them. The figures are limits and not what is reached. At $g f=0.32$ the formula gives no limit on the height. The limits on life and area stay.
+
+\emph{What the bound does.} It works like a switch. Any bound will do, and without one nothing of this holds above an eagerness of one. The proof works back from heights that may never be seen, with correctors who act at every moment. So it says little about a price that is only very unlikely to pass some height. And if the money of the correctors can run out, the theorem fails for $q>1$: an error can then grow up to the bound, and last as long as one likes if $H$ starts just below $0$.
+
+The proofs of this section were read strictly by somebody other than their author, and the reader's corrections are in. So was the lemma.

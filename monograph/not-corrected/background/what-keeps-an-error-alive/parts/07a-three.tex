@@ -1,0 +1,69 @@
+\section{What a mistake that lives on its own high price needs}\label{y:sec:three}
+The last sections took the number of successors as given. Here we ask where it comes from, and put believers, lessons and new units into one statement. The price is taken as never below the value. That matters, and the end of the section says where.
+
+\subsection{Setting}
+\begin{enumerate}[label=T\arabic*.,leftmargin=2.6em]
+\item \emph{Price.} $0\le e\le F+qS-\lambda U$. As before, $F\ge0$ is the push of the believers: the mean of what people take the worth to be, beyond the right value, with the usual number of units. $U\ge0$ is the number of extra units, and each takes $\lambda$ off the price. Correctors can only make $e$ smaller.
+\item \emph{Newcomers.} People stay $L$ years on average, so they leave at the rate $1/L$, and each is replaced by a newcomer. The newcomer looks at the market once, at the date $s$, and takes the worth to be $v(s)\ge0$. Where $e>0$ we call $v/e$ the \emph{weight} that the newcomer puts on the price. After the age $u$ the share $G(u)$ of a belief is left, with $G(0)=1$ and $G$ never rising. So the years that a belief is carried are
+\[ D=\int_0^\infty G(u)\,e^{-u/L}\,du\le L , \]
+and $D=L$ if nobody ever learns. The first believers bring $F(0)=F_0$, which fades in the same way or faster. If it fades more slowly, put the area of their own push, at most $LF_0$, in the place of $DF_0$.
+\item \emph{Units.} They are ordered at the rate of at least $\iota e$, stand at most $\ell$ years later, and wear out at the rate $\omega>0$. Put $\Theta=\lambda\iota/\omega$, which is $\varkappa/\omega$ with the $\varkappa$ of Theorem~\ref{y:thm:units}. This is how much an error of 1 that stays takes off itself in the long run through new units.
+\item \emph{Followers} are those of Section~\ref{y:sec:setting}, with a quiet past and no news.
+\item We look at \emph{one unbroken stretch}, on which $e$, $F$ and $U$ stay below some bound. Let $\bar e$ be the bound of $e$.
+\end{enumerate}
+With a weight $W$ that is always the same, a believer wins $n=WD/L$ successors. (In the letters of the last section $b=W/L$. Here $L$ is years and not the limit of Section~\ref{y:sec:alone}.)
+
+\subsection{The theorem}
+\begin{theorem}\label{y:thm:three} Let $W$ be the area of $v$ over the area of $e$ up to the date $t$. (Where $e$ is never zero, this is the mean weight, each date counted by the size of its error.) Then
+\begin{equation}\label{y:eq:three} \Bigl(1+\Theta-\frac{WD}{L}\Bigr)\int_0^te\,ds\;\le\;DF_0+MF(t)+M\pos{q-1}e(t)+\Theta\ell\bar e+\frac{\lambda U(t)}{\omega}. \end{equation}
+The right side does not grow with the length of the stretch. So if the area of the error has no limit, $W$ must in the end come to at least
+\[ \frac LD\,(1+\Theta). \]\end{theorem}
+\begin{proof} Add up each rule over time. \emph{Believers.} A newcomer adds at most $D$ in all for each unit of $v$, and newcomers come at the rate $1/L$. So $\int F\le DF_0+(D/L)\int v=DF_0+(WD/L)\int e$. \emph{Followers.} As in Theorem~\ref{y:thm:area}, $q\int S=-qMH(t)\le MF(t)+M\pos{q-1}e(t)$. \emph{Units.} By the date $t$ everything ordered before $t-\ell$ has come, which is at least $\iota(\int e-\ell\bar e)$. What has come and is not standing has worn out, so $\omega\int U\ge\iota(\int e-\ell\bar e)-U(t)$. Units that stood at the start only help. Multiply by $\lambda/\omega$: $\lambda\int U\ge\Theta\int e-\Theta\ell\bar e-\lambda U(t)/\omega$. \emph{Price.} $\int e\le\int F+q\int S-\lambda\int U$. Put the first three in.\end{proof}
+
+\emph{It can be reached.} Let nobody correct or follow, let units answer with exactly $\iota e$, and let the weight be $(L/D)(1+\Theta)$ at every date. Then the market has a resting point at every height: $\lambda U=\Theta e$ and $F=(1+\Theta)e$ stay as they are. We do not claim that it is reached from another start. A boom that carries itself may need more (Section~\ref{y:sec:unitsborder}).
+
+\emph{If units never wear out,} the same count without wear gives $\lambda U(t)\ge\lambda\iota(\int e-\ell\bar e)$. As $U$ has a bound, the area is finite at any weight.
+
+So on one unbroken stretch followers, correctors and late building do not change the weight that is needed. They only change the number on the right side of (\ref{y:eq:three}).
+
+\subsection{Is overrating needed?}
+It is tempting to say that such a mistake needs people who overrate the price as soon as units can be made. That is false. People who know that units answer to a high price rightly put the worth above the price.
+
+\begin{theorem}\label{y:thm:shown} Let $D<L$, so that something shows the value bit by bit.
+\begin{enumerate}[label=(\roman*),leftmargin=2.6em]
+\item If newcomers take the worth to be at most the price and what the extra units take off it, $v\le e+\lambda U$, then on one stretch
+\[ \Bigl(1-\frac DL\Bigr)\int_0^t(e+\lambda U)\,ds\le DF_0+MF(t)+M\pos{q-1}e(t). \]
+\item If newcomers take over at most the mean of what believers think, $0\le v\le F$, then $\int_0^tF\,ds\le DF_0/(1-D/L)$ at every date, whatever the price does.
+\end{enumerate}\end{theorem}
+\begin{proof} (ii) $\int F\le DF_0+(D/L)\int v\le DF_0+(D/L)\int F$. (i) By T1, $\int(e+\lambda U)\le\int F+q\int S$. Here $\int F\le DF_0+(D/L)\int(e+\lambda U)$, and $q\int S$ is bounded as in the last proof.\end{proof}
+Part (ii) says it most plainly. Somebody who copies a belief in full, and then learns, hands on only $D/L$ of it. This also holds through breaks, and when the price falls below the value.
+
+\begin{center}\begin{tabular}{@{}L{4.6cm}L{3.6cm}L{5.6cm}@{}}\toprule
+Newcomers take the worth to be & something shows the value ($D<L$) & nothing ever shows it ($D=L$)\\ \midrule
+at most the price & cannot last & lasts only if units do not answer at all, the weight is 1 and nobody corrects for good\\
+at most the price and what the units take off it & cannot last & can last for good, if units wear out and nobody corrects for good\\
+$L/D$ times that, or more & can last & can last or grow\\ \bottomrule
+\end{tabular}\end{center}
+``Cannot last'' means that the area is finite: the error ends or fades.
+
+The need $(L/D)(1+\Theta)$ thus has two parts. The part $1+\Theta$ is what right reasoning asks for at rest, once units answer and nobody corrects. For the price stands at $e=F-\lambda U$, and somebody who knows the units sees $F=e+\lambda U=(1+\Theta)e$. The part $L/D$ is overrating. It is needed where the value is shown bit by bit. Where nothing shows the value, only people who take the price as it is and forget the units would have to overrate it.
+
+\emph{Has nobody then made a mistake?} In the second row on the right the newcomers have reasoned rightly if the first belief deserved trust. It may have been a fair estimate that turned out wrong. If it was a mistake itself, only the newcomers are free of blame, and only if they had no reason to doubt it.
+
+\emph{Overlooked correctors.} Let correctors hold $x$ against the price. Without followers, $F=e+\lambda U+x$. A newcomer who counts the units and overlooks the correctors takes the worth too low. If they hold the price at the value while extra units stand, the same newcomer takes it too high, at $\lambda U$, also when no believer is left and the right answer is zero. In this way the rule $v=e+\lambda U$ can start a mistake out of nothing.
+
+\emph{An example} (computed, invented numbers). People stay 25 years, units wear out at 5 per cent a year, $\Theta=2$, and nobody follows or corrects. If nothing shows the value and newcomers reckon with the units, the error stays at a third of its first size over 600 years. If they take the price as it is, it fades. If half of a mistake is unlearnt in 20 years, it is gone in both cases.
+
+\subsection{Limits}
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{The price is never below the value.} If it may be, Theorem~\ref{y:thm:three} holds only for the sum with sign, in which high and low errors cancel. Then late units alone, with no believer at all, can make high and low prices take turns for ever, if $\Theta>1$, the delay is long enough and orders also fall when the price is too low. This is the old cobweb. Theorem~\ref{y:thm:shown}~(ii) stays.
+\item \emph{One stretch.} Errors that end and come back are not covered. For $q>1$ see Section~\ref{y:sec:return}. With late building they can come back also without followers.
+\item \emph{Straight lines.} One number $\Theta$ is exact for small errors.
+\item \emph{Only through the price.} Where believers are also won by talk, or good news comes again and again, less is needed of the price.
+\item \emph{A bound.} A price that grows without limit is not covered. Nor is a boom that ends.
+\item Newcomers look once, and all people count the same in the price. Nobody has measured the weight, $D$ and $\Theta$ together for one market, as far as we know.
+\end{itemize}
+
+\emph{What was known.} That right reasoners imitate, on net, at most one person is in \citet{eysterrabin2014}, of which we read the abstract. That people count twice what others learnt from the price is in \citet{glaesernathanson2017}, read as a draft, and in \citet{bastianellofontanier2025}, who also have a border above which prices run away. The count of successors through newcomers, lessons and units we did not find where we looked.
+
+Theorem~\ref{y:thm:three} and the resting point were read strictly by somebody other than their author, who found them proved and corrected the words around them. Theorem~\ref{y:thm:shown} in this form, and the mistake out of nothing, are that reader's. Part (ii) and the mistake out of nothing were followed by a third. The bounded number is written out in full in (\ref{y:eq:three}) for the first time here, and one more session has read it.

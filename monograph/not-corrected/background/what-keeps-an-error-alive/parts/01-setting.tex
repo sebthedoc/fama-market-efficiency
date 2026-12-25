@@ -1,0 +1,21 @@
+\section{The question, and one setting for all parts}\label{y:sec:setting}
+All numbers in the examples are invented. Four kinds of people meet in one market. \emph{Followers} buy after the price has risen and sell after it has fallen. \emph{Believers} hold a mistake about the value. \emph{Correctors} know the value and may bet against the price. \emph{Everybody else} trades as usual.
+
+The error $e$ is the logarithm of price over value. While the price is too high, $e>0$. We count what happens beyond the usual growth of the value.
+\begin{enumerate}[label=S\arabic*.,leftmargin=2.6em]
+\item \emph{Followers} remember past changes of the price. With one rate of forgetting, $S$ is the remembered rise and $M$ their memory in years:
+\[ dS=-\frac SM\,dt+de+dN , \]
+where $N(t)$ is the sum of the news up to $t$, good less bad. They lift the price by $qS$. We call $q>0$ their \emph{eagerness}: it is the part of a price change that they add to it at once. Their \emph{strength} is $\kappa=qM$, in years.
+\item \emph{Another push} $F\ge0$ is everything else that is wrong with the price, such as a mistake about the level, in the same units.
+\item \emph{Correctors} do not hold with the error. So while the price is not below the value,
+\begin{equation}\label{y:eq:band} 0\le e\le F+qS .\end{equation}
+They may come and go in any way. Where a part needs more of them, it says so.
+\item \emph{Quiet past.} Before the start $S$, $e$ and the news are zero, unless a starting value is named.
+\end{enumerate}
+Take the error out of what is remembered: $H=S-e$. Then
+\begin{equation}\label{y:eq:H} dH=-\frac{H+e}{M}\,dt+dN ,\qquad (1-q)\,e\le F+qH .\end{equation}
+So $H$ does not jump when the price does. While the remembered rise $S$ is above zero it falls, and only news can lift it above zero. This holds the whole text together. For $q<1$ a higher price uses up room, and $F$ and $H$ set the height. For $q\ge1$ a higher price makes its own room, and only time uses it up.
+
+\emph{The way through the text.} Sections~\ref{y:sec:lemma} to~\ref{y:sec:beside} ask what followers can do, alone and beside another mistake. Sections~\ref{y:sec:believers} to~\ref{y:sec:unitsborder} ask what keeps the other mistake alive. Take newcomers who are won by the high price alone. If something shows the value bit by bit, an error that lasts without a break needs newcomers who put more weight on the price than right reasoning would. The needed weight is the years that people stay, over the years that they carry the mistake, times one plus what new units take off the error (Theorem~\ref{y:thm:three}). Section~\ref{y:sec:both} lets the price fall below the value, and Section~\ref{y:sec:heightlife} asks how high an error can stand. The last two sections say what is not shown, what published studies say against it, and who has read which proof.
+
+We write $x^{+}$ for $x$ if $x>0$ and $0$ otherwise. The \emph{area} of the error up to $t$ is $\int_0^te\,ds$: size times years.

@@ -1,0 +1,7 @@
+started, idle was 52 per cent
+h=0.010 (1.2, 1.0, 2, 1.5, 0.02, 0.04, 0.05, 15) lasts 0.52 y, mean 0.00033; 8th: D before +1.8e-06, least margin +4.0e-04, D at end -1.8e-04
+h=0.010 (0.15, 0.13, 20, 1.5, 0.22, 0.04, 0.05, 110) lasts 7.38 y, mean 0.00691; 8th: D before +2.0e-04, least margin +4.6e-03, D at end -4.4e-03
+h=0.010 (0.15, 0.13, 20, 1.5, 0.22, 0.04, 0.05, 60) lasts 7.38 y, mean 0.01204; 8th: D before +2.5e-03, least margin +3.0e-03, D at end -2.8e-03
+h=0.002 (1.2, 1.0, 2, 1.5, 0.02, 0.04, 0.05, 15) lasts 0.52 y, mean 0.00033; 8th: D before +1.8e-06, least margin +2.3e-04, D at end -1.8e-04
+h=0.002 (0.15, 0.13, 20, 1.5, 0.22, 0.04, 0.05, 110) lasts 7.38 y, mean 0.00691; 8th: D before +2.0e-04, least margin +4.4e-03, D at end -4.4e-03
+h=0.002 (0.15, 0.13, 20, 1.5, 0.22, 0.04, 0.05, 60) lasts 7.38 y, mean 0.01204; 8th: D before +2.5e-03, least margin +2.8e-03, D at end -2.8e-03

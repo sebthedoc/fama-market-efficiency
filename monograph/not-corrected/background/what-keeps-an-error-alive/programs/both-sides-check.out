@@ -1,0 +1,15 @@
+started, idle was 27 per cent
+closed form of R<1 against the maximum: 0 disagreements of 20000
+two sides: 124 markets, largest rms(e)(1-R)/rms(W) = 0.987 (limit 1)
+
+cycles: a=1, q=.5, M=10, border without correctors n=0.60; R at n=.4,.5,.55,.6,.7:  0.819 0.909 0.955 1.000 1.093
+n=.7, part of a low price left 1.0: too high 48% of the time, mean error -0.021, largest 0.83, returns 9 times in 200 years
+n=.7, part of a low price left 0.5: too high 0% of the time, mean error -0.000, largest 0.00, returns 0 times in 200 years
+n=.7, part of a low price left 0.0: too high 0% of the time, mean error +0.000, largest -0.00, returns 0 times in 200 years
+
+kinds: L e'-looking correctors: e=(d+L)e-LF, F=be-aF
+fate against the rule: 0 disagreements of 20000
+N=  1: border b/a single difference 1.40, kind 1.32 | at b/a=1.2: single dies, kind dies
+N=  5: border b/a single difference 1.40, kind 1.18 | at b/a=1.2: single dies, kind lasts
+N= 20: border b/a single difference 1.40, kind 1.07 | at b/a=1.2: single dies, kind lasts
+N=100: border b/a single difference 1.40, kind 1.02 | at b/a=1.2: single dies, kind lasts

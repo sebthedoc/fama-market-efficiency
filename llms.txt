@@ -1,6 +1,25 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.6`, 25 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.7`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v53.7
+
+Edition v53.7 brings one new background text, *What keeps an error alive when people follow the price* (33 pages, with its programs). It joins results for Chapters 6, 8, 9 and 10. The texts of the chapters do not change.
+
+What the text says, in models:
+
+- A price can be held up by people who buy because it has risen. By themselves, if they add less than the whole of a rise, they enlarge another mistake but do not make it outlive that mistake without news, unless the price has been below the value before.
+- What keeps a large error alive for good is a mistake that renews itself. Each person who gives it up must have won about one successor, and more than one where new units can be made.
+- Suppose that nothing brings believers or good news from outside, and that the price has a bound and does not fall below the value. Then below that number no error can stand for ever at a given height without a break. Very eager followers can bring errors back after a break, but only out of a crowd that can be won again without limit.
+
+What it does not show:
+
+- Neither number has been measured by us. For this text no studies were searched for. Those found for the chapters touch it at five points, and all five are unwelcome to us or cannot tell.
+- Gaps between twin shares closed much faster than one of the limits allows if betting against them costs little. This leans against free entry at a small cost, and it does not settle it.
+- That a mistake needs successors is known from work by Lux. The text says what else was known, and which works we could not open.
+- The proofs were written by AI systems and read by other sessions of AI, and no human referee has seen them. The programs try the theorems on invented markets and prove nothing. The ledger has no records of this text yet.
+
+Also in this edition: fourteen records in the ledger of readings, among them those for *Two accounts for the least error*, the background text of Section 7.7.
 
 ## Corrected and new in v53.6
 
@@ -453,6 +472,7 @@ Edition v50.1 corrects what we said about our own formula for the size of an err
 - `monograph/not-corrected/background/hard-to-beat-and-still-wrong.pdf`: "Hard to beat and still wrong", 57 pages, companion work.
 - `monograph/not-corrected/background/when-correction-stops.pdf`: "When correction stops", 85 pages, companion work.
 - `monograph/not-corrected/background/when-correctors-end-their-own-pay.pdf`: "When correctors end their own pay", 12 pages.
+- `monograph/not-corrected/background/what-keeps-an-error-alive.pdf`: "What keeps an error alive when people follow the price", 33 pages.
 - `monograph/what-helps/background/what-helps.pdf`: "What helps", 37 pages, companion work.
 - `monograph/who-pays/background/who-wins.pdf`: "Who wins, and what can be seen from outside", 48 pages, companion work.
 - `monograph/how-large/background/when-the-terms-change.pdf`: "When the terms change", 75 pages, companion work.

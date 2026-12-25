@@ -1,0 +1,46 @@
+started, idle was 53 per cent
+N=5 b/a=1.0 borders 1.40 / 1.18, growth a year: difference -0.0184 level -0.0089
+   0 y: own 0.669, each other 0.038, all 0.82 (rule off by 3e-17)
+   50 y: own 0.306, each other 0.055, all 0.53 (rule off by 3e-17)
+   100 y: own 0.147, each other 0.047, all 0.34 (rule off by 5e-17)
+   200 y: own 0.040, each other 0.024, all 0.14 (rule off by 2e-17)
+N=5 b/a=1.2 borders 1.40 / 1.18, growth a year: difference -0.0100 level +0.0012
+   0 y: own 0.704, each other 0.037, all 0.85 (rule off by 2e-17)
+   50 y: own 0.504, each other 0.100, all 0.90 (rule off by 2e-17)
+   100 y: own 0.388, each other 0.143, all 0.96 (rule off by 2e-17)
+   200 y: own 0.288, each other 0.197, all 1.08 (rule off by 1e-17)
+N=5 b/a=1.5 borders 1.40 / 1.18, growth a year: difference +0.0059 level +0.0184
+   0 y: own 0.779, each other 0.033, all 0.91 (rule off by 3e-17)
+   50 y: own 1.262, each other 0.258, all 2.29 (rule off by 3e-17)
+   100 y: own 2.236, each other 0.883, all 5.77 (rule off by 4e-17)
+   200 y: own 9.256, each other 6.805, all 36.48 (rule off by 3e-17)
+N=20 b/a=1.0 borders 1.40 / 1.07, growth a year: difference -0.0184 level -0.0034
+   0 y: own 0.646, each other 0.015, all 0.93 (rule off by 2e-17)
+   50 y: own 0.278, each other 0.027, all 0.79 (rule off by 2e-17)
+   100 y: own 0.128, each other 0.028, all 0.67 (rule off by 1e-17)
+   200 y: own 0.039, each other 0.023, all 0.48 (rule off by 4e-17)
+N=20 b/a=1.2 borders 1.40 / 1.07, growth a year: difference -0.0100 level +0.0069
+   0 y: own 0.681, each other 0.014, all 0.95 (rule off by 2e-17)
+   50 y: own 0.451, each other 0.047, all 1.34 (rule off by 9e-17)
+   100 y: own 0.327, each other 0.082, all 1.88 (rule off by 6e-17)
+   200 y: own 0.273, each other 0.182, all 3.74 (rule off by 1e-16)
+N=20 b/a=1.5 borders 1.40 / 1.07, growth a year: difference +0.0059 level +0.0229
+   0 y: own 0.757, each other 0.011, all 0.97 (rule off by 3e-18)
+   50 y: own 1.107, each other 0.103, all 3.06 (rule off by 6e-17)
+   100 y: own 1.766, each other 0.414, all 9.62 (rule off by 6e-17)
+   200 y: own 7.091, each other 4.639, all 95.23 (rule off by 5e-17)
+N=100 b/a=1.0 borders 1.40 / 1.02, growth a year: difference -0.0184 level -0.0008
+   0 y: own 0.635, each other 0.004, all 0.98 (rule off by 1e-16)
+   50 y: own 0.258, each other 0.007, all 0.95 (rule off by 2e-16)
+   100 y: own 0.108, each other 0.008, all 0.91 (rule off by 4e-16)
+   200 y: own 0.024, each other 0.008, all 0.84 (rule off by 2e-15)
+N=100 b/a=1.2 borders 1.40 / 1.02, growth a year: difference -0.0100 level +0.0093
+   0 y: own 0.670, each other 0.003, all 0.99 (rule off by 8e-17)
+   50 y: own 0.416, each other 0.012, all 1.57 (rule off by 2e-16)
+   100 y: own 0.268, each other 0.023, all 2.50 (rule off by 5e-16)
+   200 y: own 0.153, each other 0.063, all 6.35 (rule off by 2e-15)
+N=100 b/a=1.5 borders 1.40 / 1.02, growth a year: difference +0.0059 level +0.0246
+   0 y: own 0.748, each other 0.002, all 0.99 (rule off by 7e-17)
+   50 y: own 1.028, each other 0.024, all 3.39 (rule off by 1e-16)
+   100 y: own 1.455, each other 0.102, all 11.58 (rule off by 4e-16)
+   200 y: own 3.776, each other 1.325, all 134.95 (rule off by 1e-15)

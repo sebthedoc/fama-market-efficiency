@@ -1,0 +1,38 @@
+\section{What a large lasting error must contain}\label{y:sec:contains}
+The price is again taken as never below the value. From here on $D$ is the years that a belief is carried and $n$ is, as before, the number of successors. Now let believers come in every way, let people forget or learn in any way, and let news come. Somebody won at the date $s$ adds $G(t-s)$ to the push $F$ at the date $t$, with $G(0)=1$, $G\ge0$ and never rising. Let $D$, the sum of $G$ over all ages, be finite: these are the years that a belief is carried, counted in years of full mistake. New believers come at the rate $rF$ from talk, at the rate $be$ or less from the price, and at the rate $j$ from elsewhere. The push $F_0$ of the first ones fades in the same way or faster. If it fades more slowly, put the area of their own push in the place of $DF_0$. One believer wins in all
+\[ n=(r+b)D \]
+successors.
+
+\begin{theorem}\label{y:thm:contains} Let $n<1$. At every date $t$ of one unbroken stretch of error that began on a quiet past,
+\[ (1-n)\int_0^te\,ds\le D\Bigl(F_0+\int_0^tj\,ds\Bigr)+(1-rD)\Bigl(qMN(t)+MF(t)+M\pos{q-1}e(t)\Bigr). \]
+If $F$ and $e$ stay below some bound, then over a long stretch
+\begin{equation}\label{y:eq:budget} (1-n)\times\text{mean error}\;\le\;D\times(j\text{ a year})+(1-rD)\times qM\times(\text{news a year}). \end{equation}\end{theorem}
+\begin{proof} Each new believer brings at most $D$ to the area of $F$. So $(1-rD)\int F\le D(F_0+b\int e+\int j)$. The area of $e$ is at most the area of $F$ plus $q$ times that of $S$. The area of $S$ is $M(N(t)-H(t))$, and $H(t)\ge-F(t)/q-(1-1/q)e(t)$ as before. Multiply by $1-rD$, which is above zero since $n<1$, and put in the first.\end{proof}
+
+So a large error that lasts, in a price with a bound, and never breaks off, contains at least one of three things: believers who nearly replace themselves, new believers from elsewhere year after year, or good news year after year. With steady $j$ and steady news, for $q<1$, and if the steady state is stable, the two sides of (\ref{y:eq:budget}) are equal when nobody corrects.
+
+\emph{Correctors} here are people who know the value. On one unbroken stretch they cannot lift this limit, though they can shift error to later dates. If they take away the share $\chi/(1+\chi)$ of the error, the part of $n$ won through the price is divided by $1+\chi$ in the mean over many years. The part won by talk stays. People who take the usual price for the right one count as believers, even if they trade against every swing around it. So in the model correction by those who know the value works against mistakes that spread by the price, and not against those that spread by talk.
+
+\emph{News without a trend} adds nothing on average, seen from the start. Errors that did last long had better news than that.
+
+\emph{How much news stands in for a missing successor?} Take successors who are all won through the price, and nobody from elsewhere. Then the news needed each year, beyond what followers take for usual, is at least $(1-n)\times$ mean error $/(qM)$. For a mean error of 0.5, a price about 65 per cent too high:
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Strength $qM$ of the followers & $n=0$ & 0.5 & 0.9 & 0.95\\ \midrule
+1.7 years & 29 \% a year & 15 & 2.9 & 1.5\\
+8 & 6.2 & 3.1 & 0.6 & 0.3\\
+20 & 2.5 & 1.2 & 0.2 & 0.1\\ \bottomrule
+\end{tabular}\end{center}
+Where all successors are won by talk, the first column holds at every $n$ below one. And followers who never take off the usual growth are fed by it for ever. With a strength of 12 years, a usual growth of 2 per cent a year that they count as extra would hold the price about 27 per cent too high (0.24 in logarithms), with no successors at all.
+
+\subsection{What sets the number of successors}
+\emph{How long people carry the mistake.} Each believer must win $1/D$ newcomers a year. The slower the lesson, the fewer are needed.
+
+\emph{Replacement is not enough, if newcomers are won by talk alone and take over only what is left.} Let people learn at the rate $l$ and leave at the rate $h$. Let each leaver be replaced by one newcomer, who asks somebody at random and takes over the mistake only as far as that person still holds it. Then $D=1/(l+h)$ and $r=h$, so $n=h/(l+h)<1$ for every $l>0$. The circle of believers must \emph{grow} at least at the rate $l$ to bring $n$ to one. If every newcomer starts with the full mistake instead, whatever is left of it in others, replacement alone keeps it alive.
+
+\subsection{When new units can be made}
+Let units last, let at least $\iota e$ of them be made a year, let each take $\lambda$ off the price, and put $\varkappa=\lambda\iota$. So $0\le e\le F+qS-\lambda\times(\text{units made})$.
+\begin{theorem}\label{y:thm:units} For any $n$ and any $q>0$, at every date
+\[ \varkappa\int_0^te\,ds\le F(t)+qY(t)+\pos{q-1}e(t), \]
+where $Y$ is the fading sum of the news.\end{theorem}
+\begin{proof} The units made are at least $\iota\int e$. So $\varkappa\int e\le F+qS-e=F+qH+(q-1)e$, and $H\le Y$, since $e$ is not below zero.\end{proof}
+The right side is what stands now, and not a sum over the years. So if $F$, $Y$ and $e$ have a bound, the sum of the errors over all years is finite, however many successors a believer wins. Under news with a steady swing $Y$ has no bound. Then errors may return, but if $F$ and $e$ have a bound their mean over many years goes to 0. Units made late, or taken away again, are not covered. Where none can be made, as with land in one place, the limit is empty.

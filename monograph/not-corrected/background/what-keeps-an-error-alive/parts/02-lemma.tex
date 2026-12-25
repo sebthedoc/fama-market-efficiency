@@ -1,0 +1,55 @@
+\section{A price that must end soon cannot stand high}\label{y:sec:lemma}
+This section states the setting of the correctors and proves one limit used in later parts: when price over value is bounded, an error that must end soon cannot stand high, however fast the price may jump.
+
+\subsection*{The setting of the correctors}\label{y:sec:correctors}
+The value $V$ of the thing per unit is taken at the rate for borrowing $r$, so that it carries no pay for its risk. It pays a share $d>0$ of itself each year for ever, and it moves without jumps with a yearly swing $s\ge0$ ($s=0$ means a value without news; where $s>0$ is needed, it is said):
+\[ \frac{dV}{V}=(r-d)\,dt+s\,dB. \]
+The price is $P=RV=e^{e}V$. Correctors know the value and the law of how the price moves, and their money never runs out. They have a constant relative fear of risk $g>0$, so they judge wealth $c$ by $u(c)=(c^{1-g}-1)/(1-g)$ (and $u(c)=\ln c$ if $g=1$). They pay a fee $h\ge0$ a year on what they hold and a bill $f>0$ a year, as a share of their wealth, only while they are in a bet. We write
+\[ k=\sqrt{2gf},\qquad A=h+ks. \]
+Here $k$ is the swing charge. At every moment, somebody with some money can open a short sale (or, where a part uses both sides, a bet on either side), come and go freely, and borrow and sell short at the rate $r$; any difference in the return on the proceeds of a short sale is counted in $h$. Saying that no short seller gains means that at every moment no short stake has a positive expected yearly utility gain after fee and bill, where a push that acts only at one height (or at one date known beforehand) counts as a gain too.
+
+Where a later argument needs changed probabilities, it uses those of Section~13.10 of \Found{}. When $P$ moves without jumps with swing $S_P$ and expected yearly return beyond $r$ (payouts counted) equal to $x$, the absence of gains gives $|x|\le h+kS_P$. Writing $x=\alpha+kcS_P$ with $|\alpha|\le h$ and $|c|\le1$, one changes probabilities by removing the pay for risk $kc$ in the direction of the shocks of $P$. Because $|kc|\le k$ is bounded, this change is allowed on every finite horizon $[0,T]$ and yields a measure $Q$ under which $P$ (with payouts) earns $r+\alpha$, while the growth of $V$ changes by at most $ks$ whatever the link between the error and the news. When a ratio $R=P/V$ is studied under $Q$, taking the discounted value $V$ as weight as well defines a measure $Q'$ under which the discounted value earns $d+\zeta$ with $|\zeta|\le A$, and the covariance between $R$ and $V$ is absorbed.
+
+\subsection*{A bound on errors that must end soon}
+\begin{lemma}\label{y:lem:end} Let the correctors be as above, with constant relative fear of risk $g>0$ and somebody with money able to open a short sale at every moment. Let price over value, $R=e^{e}$, stay below a fixed bound $M_0>1$ while the error stands ($R>1$), let the value move without jumps, let the price not jump at a date known beforehand, and let no short seller gain, where a push that acts only at one height counts as a gain too. Then there are fixed numbers $K>0$ and $c>0$, the same however fast the price may jump, such that for every date $\tau$ no later than $z$ and no later than the end of the error ($R\le1$),
+\[ \E e^{KR_\tau}\ge e^{KR_0-cz}. \]\end{lemma}
+
+The jump rates may be as large as one likes, and the price may move in any link with the news. No assumption $d>A$ is needed here, only the bound $M_0$. In particular, if the error surely ends within $z$ (so $R_\tau\le1$ at $\tau\le z$), then $e^K\ge e^{KR_0-cz}$, hence
+\[ R_0\le 1+\frac{cz}{K}, \]
+which stands close to the value when $z$ is small.
+
+\begin{proof}
+Take the fixed small short stake $a=1/(2M_0)$. Because $R>1$ before the error ends and $R\le M_0$ while it stands, every jump of the price by a relative share $J_j$ satisfies $R(1+J_j)\le M_0$ and $R(1+J_j)\ge0$. Hence $J_j>-1$ and
+\[ J_j\le\frac{M_0-R}{R}<M_0, \]
+so $aJ_j<1/2$ and $1-aJ_j>1/2$. No single jump costs the short seller more than half of their wealth.
+
+First we prove the comparison step used for the jumps (\emph{more fear at every wealth}). Let $K\ge 2ga$, so that $KR>K\ge 2ga$ whenever $R>1$. Define, for $x\in(-1,1/(2a)]$,
+\[ \phi(x)=\frac{e^{KRx}-1}{KR},\qquad \psi(x)=-\frac{u(1-ax)}{a}. \]
+Both vanish at $x=0$ and have positive derivatives $\phi'(x)=e^{KRx}$ and $\psi'(x)=(1-ax)^{-g}$ with $\phi'(0)=\psi'(0)=1$ (this holds for $g=1$ as well). Compare their slopes of the logarithm:
+\[ \frac{d}{dx}\ln\frac{\phi'(x)}{\psi'(x)}=\frac{\phi''(x)}{\phi'(x)}-\frac{\psi''(x)}{\psi'(x)}=KR-\frac{ga}{1-ax}. \]
+Since $ax\le1/2$, we have $ga/(1-ax)\le 2ga\le KR$, so this derivative is at least zero on the whole interval $(-1,1/(2a)]$. Because $\ln(\phi'(0)/\psi'(0))=0$, it follows that $\phi'(x)\ge\psi'(x)$ for $x\in[0,1/(2a)]$ and $\phi'(x)\le\psi'(x)$ for $x\in(-1,0]$. Integrating from $0$ to $x$ in the first case, and from $x$ to $0$ in the second, gives
+\begin{equation}\label{y:eq:morefear}
+\frac{e^{KRx}-1}{KR}\ge-\frac{u(1-ax)}{a}\qquad\text{for all }x\in\Bigl(-1,\frac{1}{2a}\Bigr].
+\end{equation}
+In words, the left side measures the loss of a short seller with constant absolute fear of risk $KR$, and the right side that of one with absolute fear $ga/(1-ax)\le 2ga\le KR$; more fear at every wealth makes every loss larger and every gain smaller.
+
+Now write the movement of $R$ between jumps as $dR/R=m\,dt+v\,dW$, with correlation $\rho$ between $dW$ and $dB$, and let jumps of relative share $J_j$ occur at rates $n_j$ (not at dates known beforehand). By the product rule, the price $P=RV$ satisfies
+\[ \frac{dP}{P}=(r-d+m+\rho sv)\,dt+v\,dW+s\,dB \]
+between jumps, with payouts $(d/R)P\,dt$. A short seller who puts the share $a$ of wealth into this short pays the fee $ha$ and the bill $f$, so relative wealth (beyond $r$) changes by $(-a(m+\rho sv-d+d/R)-ha-f)\,dt-a(v\,dW+s\,dB)$ plus jumps $-aJ_j$ at rates $n_j$. Because $u(c(1-aJ_j))-u(c)=cu'(c)\,u(1-aJ_j)$ for every $g>0$ (including $g=1$), the expected yearly utility gain divided by $cu'(c)$ is
+\[ -a\Bigl(m+\rho sv-d+\frac{d}{R}\Bigr)-ha-f-\frac{ga^2}{2}(v^2+2\rho sv+s^2)+\sum_j n_j u(1-aJ_j). \]
+No short seller gains, so this is at most zero. Dividing by $a>0$ and rearranging gives
+\begin{equation}\label{y:eq:shorta}
+m+(1+ga)\rho sv+\frac{ga}{2}v^2-\sum_j n_j\frac{u(1-aJ_j)}{a}\ge d\Bigl(1-\frac{1}{R}\Bigr)-h-\frac{ga}{2}s^2-\frac{f}{a}\ge -C,
+\end{equation}
+where $C=h+gas^2/2+f/a$ and the last step uses $R>1$.
+
+Choose $K=2ga+1=g/M_0+1$. By It\^o's formula, the expected yearly change of $e^{KR}$ divided by $KRe^{KR}$ is
+\[ m+\frac{KR}{2}v^2+\sum_j n_j\frac{e^{KRJ_j}-1}{KR}. \]
+Because $K>2ga$, inequality (\ref{y:eq:morefear}) applies to every jump term, so each is at least $-n_ju(1-aJ_j)/a$. For the terms in $v$, since $R>1$ and $K\ge 2ga+1$, we have $KR-ga>ga+1\ge1$, and using $|\rho|\le1$ and completing the square gives
+\[ \frac{KR-ga}{2}v^2-(1+ga)\rho sv\ge\frac{1}{2}v^2-(1+ga)s|v|\ge-\frac{(1+ga)^2s^2}{2}. \]
+Combining these bounds with (\ref{y:eq:shorta}) yields
+\[ \frac{\text{drift}(e^{KR})}{KRe^{KR}}\ge -C-\frac{(1+ga)^2s^2}{2}. \]
+Because $1<R\le M_0$, setting $c=KM_0(C+(1+ga)^2s^2/2)>0$ gives $\text{drift}(e^{KR})\ge -ce^{KR}$ while the error stands. Hence the process $t\mapsto e^{ct+KR_t}$ cannot be expected to fall before the error ends. Since $R$ stays in $[0,M_0]$ up to and including the end of the error, this process is bounded on $[0,\tau]$, and optional stopping gives
+\[ \E e^{c\tau+KR_\tau}\ge e^{KR_0}. \]
+As $\tau\le z$ and $c>0$, we have $e^{c\tau}\le e^{cz}$, and dividing by $e^{cz}$ yields $\E e^{KR_\tau}\ge e^{KR_0-cz}$.
+\end{proof}

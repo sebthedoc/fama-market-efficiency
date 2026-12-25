@@ -1,0 +1,62 @@
+\section{Successors when units can be made}\label{y:sec:unitsborder}
+A price that is too high invites people to make more of the thing. Builders build, and owners of a mine dig. Theorem~\ref{y:thm:units} says that no error in a price with a bound lasts if those units stay for ever. But houses wear out, and a growing town takes up the extra ones. How many successors does a mistake then need? In this part the need rises from one to one plus a ratio of two answers to the price, that of supply over that of demand.
+
+\emph{Setting.} The price is taken as never below the value. Believers are won through the price only, at the rate $be$ or less, so $r=0$, $j=0$ and $n=bD$. There is no news. Units are ordered at the rate $\iota e$ and arrive at most $\ell$ years later. Of those that stand, the share $\omega>0$ goes each year, because they wear out or because more people need the thing at its right price. Let $V$ be what the extra units that stand take off the price, $V'$ what those on order will take off, both zero at the start, and $\varkappa=\lambda\iota$ as before. So
+\[ 0\le e\le F+qS-V . \]
+An error of $1$ that stood for ever would call out units that take $\varkappa/\omega$ off the price. Write
+\[ n_0=1+\frac{\varkappa}{\omega}. \]
+
+\begin{theorem}[what one lasting error needs]\label{y:thm:floor} At every date $t$ of one unbroken stretch,
+\[ (n_0-n)\int_0^te\,ds\;\le\;DF_0-qM\,H(t)+\frac{V(t)+V'(t)}{\omega}. \]
+If $F$ and $e$ stay below some bound and $n<n_0$, the area of the error is finite, however long the stretch lasts. If also $q<1$ and people give the mistake up at a steady rate, the error itself goes to zero.\end{theorem}
+\begin{proof} \emph{Believers.} Each brings at most $D$ to the area of $F$, so $\int F\le DF_0+n\int e$. \emph{Followers.} Without news (\ref{y:eq:H}) gives $\int S=\int(H+e)=-MH(t)$. \emph{Units.} What is ordered is what stands, what is on order and what has gone: $\varkappa\int e=V(t)+V'(t)+\omega\int V$. Put the three into $\int e\le\int F+q\int S-\int V$. This is the first claim.
+
+For the second, $V$ is at most $\varkappa/\omega$ times the largest error, $V'$ at most $\varkappa\ell$ times it, and $-H(t)$ is at most the largest error, since $H$ starts at zero and always moves towards $-e$. So the right side has a bound that does not depend on $t$. For the third, let $dF\le(-F/D+be)\,dt$. Since the area of $e$ is finite, $F\to0$. As $H\le0$, (\ref{y:eq:H}) gives $(1-q)e\le F$.\end{proof}
+
+So neither correctors, nor followers, nor late building, nor a limit on the number of people brings the need below $n_0$. Over a long time a rise gives followers nothing on balance, and orders arrive in the end. \emph{The bound on the delay is needed.} If what is ordered in year $t$ came only in year $4t$, only a quarter of the units called out would ever stand, and fewer successors would be enough. The need is a floor and no promise: more successors may be required, as shown below.
+
+\subsection{The need in terms of supply and demand}
+Let the price stay one per cent too high. Let the stock of units be in the long run $\eta_S$ per cent larger for it, and let people want $\eta_D$ per cent fewer. Then $\varkappa/\omega=\eta_S/\eta_D$ for small errors, and at any size if both answers are straight lines. So
+\begin{equation}\label{y:eq:etas} n_0=1+\frac{\eta_S}{\eta_D}. \end{equation}
+The share $\eta_D/(\eta_D+\eta_S)=1/n_0$ is the known share of a subsidy to buyers that shows in the price. Two figures are easily mixed up. If a price one per cent higher brings a fixed number of new homes a year for each hundred that stand, that number must be divided by $\omega$ to give $\eta_S$. If it brings a fixed per cent more \emph{building than usual}, that per cent is $\eta_S$ itself, since usual building replaces what goes.
+
+\emph{Large errors.} Let both answers have steady elasticities, and let the mistake that one per cent of price keeps up be worth $c$ per cent of demand, so that $n=c/\eta_D$. An error stands still at the height $x$ if what it keeps up equals the buyers it drives away and the units it calls out:
+\[ c\,x=\bigl(e^{\eta_Sx}-1\bigr)+\bigl(1-e^{-\eta_Dx}\bigr). \]
+For small $x$ this is $c=\eta_D+\eta_S$, which is (\ref{y:eq:etas}). For $\eta_D>\eta_S$ the need is at first lower for larger errors. With $\eta_S=0.5$ and $\eta_D=2$ it is 1.25 successors for small errors and 0.76 at $x=1$. So $n_0$ is no floor there.
+
+\subsection{Booms need less than lasting errors}
+An error that grows runs ahead of its own units. Let people give up at the steady rate $a=1/D$, let nobody correct, let there be no limit on people, and let units arrive exactly $\ell$ years late. Put $e=e^{\rho t}$ into the rules. An error that grows at the rate $\rho$ a year needs
+\begin{equation}\label{y:eq:boom} n(\rho)=\Bigl(1+\frac{\rho}{a}\Bigr)\Bigl[1-\frac{q\rho}{\rho+1/M}+\frac{\varkappa e^{-\ell\rho}}{\rho+\omega}\Bigr]
+\end{equation}
+successors, and $n(0)=n_0$. For $\rho>0$ followers and late building lower this number. At $\rho=0$ neither appears in it.
+\begin{proposition}\label{y:prop:boom} Let $q<1$, and let $n$ be below the least value of $n(\rho)$ over $\rho>0$. Then the area of an unbroken error is finite, also without a bound on people or on the price, and whatever correctors do. With prompt units and no followers the least value is
+\[ \frac{\bigl(\sqrt{\varkappa}+\sqrt{a-\omega}\bigr)^2}{a}\quad\text{if }\omega^2<\varkappa(a-\omega),\qquad\text{and }n_0\text{ otherwise.} \]\end{proposition}
+\begin{proof} Weigh every rule with $e^{-\rho t}$ and add up over all time. This gives, for $\rho>0$,
+\[ \frac{n(\rho)-n}{1+\rho/a}\int_0^\infty e^{-\rho t}e\,dt\le C, \]
+where $C$ comes from the start only and stays bounded as $\rho\to0$. For large $\rho$ the integral is finite, since $q<1$. Its factor stays above a fixed positive number, so it stays finite down to every $\rho>0$, and its limit for $\rho\to0$ is the area. For the second claim, $(1+\rho/a)(1+\varkappa/(\rho+\omega))$ is least where $(\rho+\omega)^2=\varkappa(a-\omega)$, if that $\rho$ is above zero.\end{proof}
+With a limited number of people, a mistake between the two numbers can have a boom and cannot last: the price runs up, the units come, and the error ends. An example with invented numbers: people give up at the rate 0.5 a year, $\varkappa=0.3$ and $\omega=0.1$. One lasting error needs 4 successors. A boom needs 2.8 with prompt units, and 2.1 if units come three years late and nobody follows.
+
+\subsection{When is the need enough?}
+Let the number of people be limited, so that believers are won at the rate $be(1-F/F_m)$, with $F_m$ the largest push. Let units be prompt and let nobody follow or correct.
+\begin{proposition}\label{y:prop:rest} An error can stand still if and only if $n>n_0$. Its height is then $(F_m/n_0)(1-n_0/n)$. Small disturbances of it die out if $n>n_0^2(1-\omega/a)$, and grow if $n<n_0^2(1-\omega/a)$.\end{proposition}
+\begin{proof} At rest $V=\varkappa e/\omega$, so $F=n_0e$, and $aF=be(1-F/F_m)$ gives $1-F/F_m=n_0/n$. Near this point the two rates of change have the determinant $a\omega(n-n_0)>0$ and the trace $an_0-an/n_0-\omega n_0$. Disturbances die out when the trace is below zero, which is the condition named.\end{proof}
+In the example the need for rest is 4 and that for a steady rest is 12.8. Where units last long, the first boom calls out so many that they end it.
+
+\subsection{Errors that return}
+So far one unbroken error was followed. When it ends, extra units still stand and some people still believe. If the price then stops at the value because people who know it buy, the error may come back.
+\begin{proposition}\label{y:prop:prompt} With prompt units, no followers, a steady rate $a$ of giving up, $n<n_0$ and a bound on $F$ (a limited number of people gives one), the sum of all errors over all years is finite, whatever correctors do. Without a bound this holds if $n$ is below the least value of Proposition~\ref{y:prop:boom}.\end{proposition}
+\begin{proof} When $F$ has come down to $V$, $F-V$ changes at the rate $(\omega-a)F$. For $a\le\omega$ this is not below zero, so $F-V$ never falls below zero, and the count of Theorem~\ref{y:thm:floor} runs through all pauses that correctors make. For $a>\omega$ the units go more slowly than the belief, so after the first end no error returns.\end{proof}
+Late building changes this. If people hold on to the mistake longer than the extra units last, $a<\omega$, those who are left can start the next error. In a computed example with invented numbers ($a=0.1$, $\omega=0.5$, $\varkappa=1$, units five years late, a limited number of people) one lasting error needs 3 successors. With 2.85 the error came back 38 times in 600 years and did not grow smaller. With 2 it came back ever smaller. The example rests on the price stopping at the value in the pause.
+
+\subsection{What this does not say}
+\begin{itemize}[leftmargin=1.4em]
+\item No case has been measured, and no order of real things is claimed. Makers gain from a high price and may pay to win believers. Then the number of successors rises with supply, and things that are easy to make need not have the shorter errors.
+\item For shares the answer of supply is the choice of a few issuers. It can change in a day, and it is below zero when a firm buys its shares back.
+\item Those who know better and hold with the error for a while are not covered, nor is steady buying at any price.
+\item A price that may fall below the value is not covered. The units made in a boom then press it down for as long as they last.
+\end{itemize}
+
+\subsection{What was known}
+The form of the border is not new. \citet{dieciwesterhoff2015} study houses that wear out, with buyers who carry past prices forward and with units one period late. Their condition for the right price to be stable is, in our letters, $n<1+\varkappa/\omega$, with the strength of the buyers' expectation in the place of successors. They also find that bubbles tend to be shorter where supply answers more. In \citet[draft of July 2008]{glaeser2008supply} houses last for ever, and a bubble outlives its first period only if supply answers weakly enough. We found no earlier source for the floor on any path of one error, whatever correctors do. Several older works on cycles from late supply could not be opened, so we do not say that it is new.
+
+\emph{Who has read this.} Two AI sessions that had not written them derived Theorem~\ref{y:thm:floor} for people who give up at a steady rate, and Propositions~\ref{y:prop:boom} and~\ref{y:prop:rest}, again. One of them read the step for any way of giving up, in another text. Proposition~\ref{y:prop:prompt} is by that session and was followed by one other.

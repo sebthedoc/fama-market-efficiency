@@ -1,0 +1,39 @@
+\section{Followers beside another mistake}\label{y:sec:beside}
+How much can followers add to an error that has another cause? The price is taken here as never below the value, unless it is said otherwise.
+
+\begin{theorem}[height and end]\label{y:thm:height} Let the followers weigh past changes with weights $K(\text{age})\ge0$ that add to one and do not rise with age, let their strength be $\kappa$ and $q=\kappa K(0)<1$. Let news come in pieces $J_i$ at dates $t_i$. At every date up to which the price has never been below the value since a quiet start,
+\[ e(t)\le\frac{F(t)+\kappa\sum_iJ_iK(t-t_i)}{1-q}. \]
+Without news, $e(t)=0$ whenever $F(t)=0$.\end{theorem}
+\begin{proof} By parts, with $e=0$ before the start, the remembered rise is
+\[ m(t)=\sum_iJ_iK(t-t_i)+K(0)e(t)-\int e(t-s)\,|dK(s)| . \]
+The last integral is not negative, since $e$ is not. So $e\le F+\kappa m\le F+\kappa\sum_iJ_iK(t-t_i)+qe$.\end{proof}
+
+A mistake $F$ that comes at once on a quiet past gives $e=F/(1-q)$ at that moment, so the limit cannot be made smaller.
+
+\emph{The condition on the past is needed.} When $F$ ends, followers remember the fall and push the price below the value. If nobody holds it there, that time later counts as a rise. Take even weights over 10 years, $q=0.5$, and a mistake of size 1 that lasts 5 years. The error is 2 while it lasts, then $-2$ in years 10 to 15, and 2 again in years 20 to 25, with no push and no news. With one rate of forgetting this cannot happen, if nobody holds with an error on either side: $S-e$ starts at 0, cannot rise through 0 while $e\ge0$, and is below 0 whenever $e<0$, so it never comes above 0.
+
+\begin{theorem}[sum over the years]\label{y:thm:area} Let the followers have one rate of forgetting and any $q>0$, let $H(0)=H_0$, and let no news come after the start. If (\ref{y:eq:band}) has held without a break up to $t$, then
+\begin{equation}\label{y:eq:area} \int_0^te\,ds\;\le\;\int_0^tF\,ds+qMH_0+M F(t)+M\pos{q-1}e(t). \end{equation}\end{theorem}
+\begin{proof} By (\ref{y:eq:band}) the area of $e$ is at most the area of $F$ plus $q$ times that of $S$, and by (\ref{y:eq:H}) the area of $S$ is $M(H_0-H(t))$. From $e\le F+q(H+e)$ follows $H(t)\ge-F(t)/q-(1-1/q)e(t)$. Put it in. For $q<1$ the last term helps and is left out.\end{proof}
+
+So over the years followers add no more than the news pays for, and a remainder of $F$ at the end. What they add early they take away later. For $q>1$ the area can be above this by at most $(q-1)M$ times the present height, which a rising price has borrowed.
+
+\emph{An error that stays above the other mistake must end or rise.} Let $F=f$ be constant, let no news come, and let $e$ stay at or above $E>f$ without a break. For $q\le1$ this lasts at most $(Mf+qMH_0)/(E-f)$ years. For $q>1$, after $t$ years $e(t)$ must be at least $((E-f)t-Mf-qMH_0)/((q-1)M)$.
+
+\emph{Without a break} is needed. Let $q<1$, and let a mistake of size 1 come and go in very short waves, let it be there for the share $p$ of the time, and let the price be held at the value in between. The mean error is then $p/(1-(1-p)q)$ and not $p$: each wave gets the help of the followers, and no pause takes it back. The most that they can add in this way is $(1-\sqrt{1-q})^2/q$.
+
+\subsection{An eagerness above one}\label{y:sec:besideany}
+For $q>1$ the height has no such limit. But if the price has any bound, the error still has an end. Here the market is that of B1 to B4 in Section~\ref{y:sec:bounded}, with one rate of forgetting. The value has the yearly swing $s$, so that $dN=s\,dB$.
+
+\begin{theorem}[any push with a bound]\label{y:thm:push} Let B1 to B4 hold, let $0\le F\le\varphi$, in whatever way $F$ moves, also if the price wins it, and let $s>0$. Then $H\ge-\varphi/q$ while an error stands, for every $q>0$. So one unbroken error ends no later than the date at which the undisturbed fading sum of the news first falls below $-\varphi/q$. Up to a date $t$ its mean area is at most
+\[ M\Bigl(H_0+\frac\varphi q\Bigr)+\frac\varphi q\times(\text{mean time it has stood}). \]\end{theorem}
+\begin{proof} For $q\le1$, (\ref{y:eq:H}) gives $\varphi+qH\ge(1-q)e\ge0$. Let $q>1$, let $y^*$ be the largest value of $-H$ over all states in which an error stands, and suppose $y^*>\varphi/q$. Start where $-H>y^*-r$. By (\ref{y:eq:H}) the error is there, up to a term that vanishes with $r$, at least $u=(qy^*-\varphi)/(q-1)>0$. While it stands, $S\ge(e-F)/q\ge-\varphi/q$, so apart from news $-H$ falls by at most $\varphi z/(qM)$ within $z$ years. If the error has not ended by then, the news has at no moment fallen by more than $r+\varphi z/(qM)$, since $-H$ would have passed $y^*$. The chance of that goes to 0 when first $r$ and then $z$ goes to 0, as $s>0$. So the error ends within a time as short as we like with a chance as near one as we like, although it stands at $u$. Lemma~\ref{y:lem:end} forbids that.
+
+Let $Y$ be the undisturbed fading sum, $dY=-Y\,dt/M+dN$ from $H_0$. Then $H\le Y$, which gives the end. For the area, let $T$ be the end or $t$, whichever comes first. The mean of $\int_0^TS$ is $M(H_0-\E H_T)\le M(H_0+\varphi/q)$, and $e=S-H\le S+\varphi/q$.\end{proof}
+
+For a large $\varphi$ this end can lie extremely far off. If the other mistake is over, more can be said.
+
+\begin{theorem}[the other mistake is over]\label{y:thm:over} Let B1 to B4 hold, and let $F=0$ from some date $t_1$ on. Then $H\ge0$ while an error stands after $t_1$, for every $q>0$. If the price was never below the value since a quiet start, the error ends no later than the first date from $t_1$ on at which the undisturbed fading sum of the news is at or below 0. Without news it is over when $F$ is over.\end{theorem}
+\begin{proof} From $t_1$ on the followers are the only cause, and Theorem~\ref{y:thm:noeager} gives $H\ge0$ while the error stands. $H$ is the fading sum of the news less $1/M$ times the fading sum of past errors. If no error was below 0, $H$ is at most the fading sum of the news, and without news it is below 0 as soon as an error has stood for any time.\end{proof}
+
+\emph{A mistake that comes and goes} is covered too, if it returns by a jump at a rate of at most $\ell$ a year and not at a known date: then $H\ge0$ while $F=0$ and the error stands. The proof is the one above, with $F=0$ at the start and with the chance $\ell z$ of a return within $z$ added to the chance that the error has not ended. Both vanish.

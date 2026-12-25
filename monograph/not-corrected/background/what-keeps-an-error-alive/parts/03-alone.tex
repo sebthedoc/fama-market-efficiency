@@ -1,0 +1,176 @@
+\section{Followers alone}\label{y:sec:alone}
+How strongly must people follow the price before an error can feed on itself, with no other mistake in the market and no bound on the price? This section looks for that border. In it alone $L$ is a limit on the price, $n$ stands for units and $D$ for a discount or a delay.
+
+Here followers are the only mistaken crowd ($F=0$). The price moves without jumps, and correctors are as in Section~\ref{y:sec:lemma}: their money never runs out, they pay the fee $h\ge0$ and the bill $f>0$ only while in a bet, their relative fear of risk is $g>0$, and $k=\sqrt{2gf}$, $A=h+ks$. We assume $d>A$ throughout and write
+\[ \ell=\frac{d}{d+A},\qquad L=\frac{d}{d-A}. \]
+By Section~13.10 of \Found{}, whenever nobody gains at any moment we have $R\ge\ell$ always (with no bound on $R$ needed), and $R\le L$ whenever $R$ stays below some fixed number. Here $R=e^{e}$ is price over value, $e=\ln R$ is the error in logarithms, $S$ is the remembered rise of the price in logarithms with memory $M>0$ and eagerness $q>0$, and $H=S-e$, so that
+\[ dS=-\frac{S}{M}\,dt+de+s\,dB,\qquad dH=-\frac{H+e}{M}\,dt+s\,dB. \]
+Write $v$ for the swing of $R$ as a share of $R$ (the same as the swing of $e$), and $\rho$ for its correlation with $dB$.
+
+When new units can be made, let $U$ be the number of units, growing at the yearly rate $\phi(R)\ge0$, which is finite at every $R$ and does not fall in $R$. Let $\bar{\phi}$ be its limit as $R\to\infty$ (it may be infinite). The crowd's demand grows at a steady yearly rate $\mu$ (taken to be zero except in Theorem~\ref{y:thm:time}), with demand sensitivity $\eta>0$. Writing $n=(\ln U)/\eta$, we have $dn=(\phi(R)/\eta)\,dt$. The short position held by correctors (in the same units) is
+\begin{equation}\label{y:eq:shortpos}
+y=qS+\frac{\mu}{\eta}t-n-e=qH+(q-1)e+\frac{\mu}{\eta}t-n.
+\end{equation}
+We assume that there is a height $K_0$ above which $y\ge0$, meaning that correctors are not net buyers while the price is high. (Without such an assumption, correctors could ride a bubble themselves.) Correctors hold units only where the gain just covers bill, fee and risk, and nobody gains on either side at any moment.
+
+For fixed supply ($\phi=0$, $\mu=0$, $n=0$), equation (\ref{y:eq:shortpos}) reduces to $y=qS-e=qH+(q-1)e$, so $y\ge0$ at high prices gives $e\le qS$, matching (\ref{y:eq:band}) with $F=0$. Why $q=1$ is the border is visible directly from (\ref{y:eq:shortpos}): for $q<1$, the condition $y\ge0$ puts a ceiling on $e$ in terms of $H$; for $q\ge1$, a higher price does not use up room in $y$, and only time does (as $H$ falls and $n$ grows while the price stands high).
+
+\subsection*{A cap that binds only while the price is high}
+The proofs below do not assume a fixed bound on $R$ beforehand. Instead they use the following lemma, which shows that a cap under the changed probabilities $Q$ of Section~\ref{y:sec:lemma} is needed only while $R$ lies above some height $K>L$.
+
+\begin{lemma}\label{y:lem:highcap}
+Let $d>A$, let $P=RV$ move without jumps, let no short seller gain, and let $K>L$. Suppose that from any date at which $R>K$, and as long as $R$ stays above $K$, we have $P_t\le\mathcal{M}_t$, where $\mathcal{M}$ is a process such that, under the changed probabilities $Q$ of Section~\ref{y:sec:lemma},
+\begin{enumerate}[label=(\alph*),leftmargin=2.4em]
+\item $\E^Q\bigl[\sup_{t\le T}\bigl(e^{-(r-h)t}\mathcal{M}_t\bigr)\bigr]<\infty$ for every finite $T>0$, and
+\item $e^{-(r-h)T}\E^Q[\mathcal{M}_T]\to0$ as $T\to\infty$.
+\end{enumerate}
+Then $R\le K$ at all dates, and hence $R\le L$ at all dates.
+\end{lemma}
+
+\begin{proof}
+Suppose $R_0>K$. Let $\tau$ be the first date at which $R=K$ (infinite if it never comes), and for any finite $T>0$ write $t^*=\min(\tau,T)$. Let $D_t=e^{-\int_0^t(r+\alpha_u)\,du}$ be the discount factor under $Q$, where $|\alpha_u|\le h$ so that $D_t\le e^{-(r-h)t}$. Under $Q$, the discounted price plus reinvested payouts has no drift, and up to $t^*$ the price stays at or below $\mathcal{M}_t$. By (a), the discounted price stays below an integrable random variable on $[0,t^*]$, and the payouts up to $T$ have finite mean under $Q$ because $\E^Q[e^{-(r-h)u}V_u]\le V_0e^{-(d-A)u}$. Stopping at $t^*$ therefore gives equality:
+\[ P_0=\E^Q\biggl[\int_0^{t^*} d\,D_uV_u\,du\biggr]+\E^Q\bigl[D_\tau KV_\tau\mathbf{1}_{\{\tau\le T\}}\bigr]+\E^Q\bigl[D_TP_T\mathbf{1}_{\{T<\tau\}}\bigr]. \]
+On $\{T<\tau\}$ we have $P_T\le\mathcal{M}_T$, so the last term is at most $e^{-(r-h)T}\E^Q[\mathcal{M}_T]$. The middle term is at most $\E^Q[D_{t^*}KV_{t^*}]$ because $D_TV_T\ge0$. Now take the discounted value as weight in the first two terms, defining the measure $Q'$ of Section~\ref{y:sec:lemma}. Write $\Gamma_t$ for the factor $D_tV_t/V_0$ under $Q'$, so $\Gamma_0=1$ and $d\Gamma_t=-(d+\zeta_t)\Gamma_t\,dt$ with $|\zeta_t|\le A$. Dividing by $V_0$, the sum of the first two terms is at most
+\[ \E^{Q'}\biggl[\int_0^{t^*} d\Gamma_u\,du+K\Gamma_{t^*}\biggr]. \]
+Along every path, the bracket equals $K$ at time $0$ and changes at the rate
+\[ \Gamma_t\bigl(d-(d+\zeta_t)K\bigr)\le\Gamma_t\bigl(d-(d-A)K\bigr)<0, \]
+since $\zeta_t\ge-A$ and $K>L=d/(d-A)$. Thus the bracket is at most $K$ at $t^*$, and we obtain
+\[ R_0=\frac{P_0}{V_0}\le K+\frac{e^{-(r-h)T}\E^Q[\mathcal{M}_T]}{V_0} \]
+for every $T>0$. Letting $T\to\infty$ and using (b) gives $R_0\le K$, a contradiction. Hence $R\le K$ at all dates. Because $R$ is now bounded, Section~13.10 of \Found{} gives $R\le L$.
+\end{proof}
+
+\subsection*{Fixed supply: the border at eagerness one}
+\begin{proposition}\label{y:prop:alone}
+Let supply be fixed ($\phi=0$, $\mu=0$, $n=0$), let $d>A$, let $s>0$, and let $y=qS-e\ge0$ whenever $R$ is above some height $K_0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+\item If $q<1$, then $R\le L$ at all dates, and no bound on $R$ has to be assumed.
+\item If $q\ge1$, there is an unbounded price $R$ at which nobody gains on either side, correctors are indifferent wherever they hold, and $y>0$ at high prices.
+\item For every $q>0$, a price within the limits $[\ell,L]$ exists.
+\end{enumerate}
+\end{proposition}
+
+So for followers with fixed supply and one rate of forgetting, the border does not depend on $d$, $s$, the bill or the fee, as long as $d>A$. It is the feedback $q=1$ itself.
+
+\begin{proof}
+\emph{(i)} Choose $K>\max(L,K_0)$ and start at a date with $R_0>K$. While $R>K$, we have $e\le qS=q(H+e)$, so
+\[ e\le bH,\qquad b=\frac{q}{1-q}>0. \]
+Moreover $e>0$, so $dH=-(H+e)\,dt/M+s\,dB$ stays at or below the undisturbed fading sum $Y$ solving $dY=-Y\,dt/M+s\,dB$ from $Y_0=H_0$. Thus $P_t=V_te^{e_t}\le V_te^{bY_t}=:\mathcal{M}_t$ while $R>K$.
+
+Change probability to $Q$, and take the discounted value as weight to obtain $Q'$. Under $Q'$, the drift of $B$ shifts by at most $k+s$ (at most $k$ from $Q$, and $s$ from the weight $V$), so the drift of $Y$ is at most $-Y/M+s(k+s)$. Hence $Y$ stays at or below the Ornstein--Uhlenbeck process $Y^+$ solving
+\[ dY^+=\Bigl(-\frac{Y^+}{M}+s(k+s)\Bigr)\,dt+s\,d\tilde{B},\qquad Y^+_0=H_0, \]
+where $\tilde{B}$ is a Brownian motion under $Q'$. The process $Y^+$ is Gaussian, with mean converging to $Ms(k+s)$ and variance converging to $Ms^2/2$ as $t\to\infty$. Therefore $\E^{Q'}[e^{bY^+_T}]$ is uniformly bounded in $T\ge0$, and
+\[ e^{-(r-h)T}\E^Q[\mathcal{M}_T]\le V_0e^{-(d-A)T}\E^{Q'}[e^{bY^+_T}]\to0\qquad\text{as }T\to\infty. \]
+On any finite horizon $[0,T]$, integrating by parts gives $\sup_{t\le T}|Y^+_t|\le|H_0|+Ms(k+s)+2s\sup_{t\le T}|\tilde{B}_t|$, so its largest value up to $T$ has exponential moments of every order. The same bound holds under $Q$, where the drift of $B$ shifts by at most $k$. There $\ln V$ has the constant swing $s$ and a bounded drift, so its largest value up to $T$ has exponential moments of every order too. By the Cauchy--Schwarz inequality the largest value of $e^{-(r-h)t}V_te^{bY_t}$ up to $T$ has a finite mean, which is condition (a) of Lemma~\ref{y:lem:highcap}. (Note that a fixed push $a_0$ added on top, $e\le qS+a_0$, multiplies $\mathcal{M}$ only by the constant $e^{a_0/(1-q)}$.) Lemma~\ref{y:lem:highcap} gives $R\le K$, and hence $R\le L$.
+
+\emph{(ii)} Look for a price $R=\mathcal{R}(H)$ depending on $H$ alone, and write $e=e(H)=\ln\mathcal{R}(H)$ and $p=e'(H)$. By It\^o's formula,
+\[ \frac{dR}{R}=\biggl(\frac{s^2}{2}(e''+p^2)-\frac{H+e}{M}p\biggr)\,dt+ps\,dB. \]
+For a rising solution ($p>0$), the swing of $P=RV$ is $S_P=s(1+p)$, and the condition that short sellers are just indifferent ($-x=h+kS_P=A+ksp$) reads
+\begin{equation}\label{y:eq:ode}
+\frac{s^2}{2}(e''+p^2)+(s^2+ks)p-\frac{H+e}{M}p+de^{-e}-(d-A)=0.
+\end{equation}
+Above $e=\ln L$ we have $de^{-e}-(d-A)<0$. Therefore, at any point with $e>\ln L$ and $p=0$, equation (\ref{y:eq:ode}) forces $e''>0$: a rising solution above $\ln L$ can never turn flat or fall. Moreover, it cannot blow up at a finite $H$: solving (\ref{y:eq:ode}) for $p'=e''$ gives
+\[ p'=-p^2+\frac{2(H+e)}{Ms^2}p-2\Bigl(1+\frac{k}{s}\Bigr)p+\frac{2}{s^2}\bigl((d-A)-de^{-e}\bigr), \]
+so because of the term $-p^2$, $p'$ turns negative whenever $p$ is large on any bounded range of $(H,e)$. Hence $p$ cannot diverge at a finite $H$, and every rising solution that crosses $\ln L$ keeps rising without bound as $H\to\infty$.
+
+We build an upper and a lower solution:
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Upper solution.} Hold $e$ equal to a constant strictly above $\ln L$ up to some $H_2>0$. There the left side of (\ref{y:eq:ode}) is negative. At $H_2$, bend $e$ upward slowly enough that the left side of (\ref{y:eq:ode}) remains at or below $0$; as soon as its slope is positive, let it follow (\ref{y:eq:ode}). Its slope grows without bound as $H\to\infty$.
+\item \emph{Lower solution.} Hold $e$ equal to the constant $\ln\ell$ up to a large $H_0>0$. From $H_0$, follow (\ref{y:eq:ode}) with a fixed positive slope steep enough to cross $\ln L$ (such a slope exists because $p$ falls by only a limited amount across the range $[\ln\ell,\ln L]$). Choose $H_0$ large enough that at $H_0$ the slope of the upper solution is larger still, and that $y=qH+(q-1)e>0$ from $H_0$ on.
+\item \emph{Order.} Whenever both follow (\ref{y:eq:ode}) and share the same slope $p$, the higher one has smaller $de^{-e}$ and a more negative $-(H+e)p/M$ term, so it bends up more ($e''$ is larger). Therefore the gap between them never shrinks, and the lower solution stays below the upper one.
+\end{itemize}
+Both are valid also where buyers, or nobody, would hold. Let $\theta\in[-1,1]$ be $-1$ where correctors are short and $1$ where they hold, so that the full condition is that the yearly return beyond $r$ equals $\theta(h+kS_P)$. At the constant $\ln\ell$ this return is $A$, which is at least $\theta A$; from $H_0$ on $y>0$, so $\theta=-1$ there. Along the upper solution the return is at most $-(h+kS_P)$, which is at most $\theta(h+kS_P)$ for every $\theta$.
+By the upper-and-lower-solution method (constructed on bounded intervals with a smoothed indicator $\theta\in[-1,1]$ between short and long sides, and passing to the limit as the smoothing vanishes and the interval grows), there is a solution on the whole line lying between the two. It has no bound, and since $H$ has positive swing $s>0$ and finite drift on every bounded range, $H$ reaches every height with positive chance. High prices occur only at $H>H_2$, where $y=qH+(q-1)e>0$.
+
+\emph{(iii)} The constant prices $R\equiv\ell$ and $R\equiv L$ give lower and upper solutions for every $q>0$, so a price within $[\ell,L]$ exists.
+\end{proof}
+
+In the unbounded price of (ii), the swing $v$ of $R$ grows roughly like $2(\ln R)/(sM)$, so it is the growing swing that keeps more correctors away.
+
+\subsection*{New supply and the border on the swing}
+We now allow new units to be made at the rate $\phi(R)\ge0$. The first result shows that no supply rule, however fast it responds to the price, brings back the upper limit by itself.
+
+\begin{theorem}[no supply rule is enough]\label{y:thm:nosupply}
+Let $q\ge1$ and let $\phi$ be any supply rule ($\mu=0$). Suppose that the market admits a price within $[\ell,L]$ given by a continuous function of its state (this holds whenever $\phi=0$ up to $L$). Then from every start with $qH_0-n_0>(q-1)\ln(1/\ell)$ and every $R_0>L$, there is a price starting from $R_0$ at which nobody gains on either side and correctors are indifferent. It passes every height with a positive chance.
+\end{theorem}
+
+\begin{proof}
+Let $R$ have its own Brownian motion $W$ and the drift at which a short seller is just indifferent:
+\[ \frac{dR}{R}=\bigl(d-\frac{d}{R}-h-k\sqrt{s^2+v^2}\bigr)\,dt+v\,dW. \]
+Then buyers lose. Choose the swing $v$ via a time change (clock) $\gamma$ defined by $dt=d\gamma/v^2$. On this clock, $e=\ln R$ satisfies
+\[ de=\frac{1}{v^2}\bigl(d-de^{-e}-h-k\sqrt{s^2+v^2}\bigr)\,d\gamma-\frac{1}{2}\,d\gamma+d\tilde{W}, \]
+where $\tilde{W}$ is a Brownian motion in $\gamma$. As $v$ is large, the drift comes as close to $-1/2$ as we like. Hence $e$ surely falls below $\ln\ell$ in a finite time on the clock, and on the way it passes any given height with a positive chance.
+
+Now choose
+\[ \frac{1}{v^2}=\frac{b e^{-\gamma}m^2}{1+\phi(R)/\eta+|H+e|}, \]
+with a small constant $b>0$ and a margin $m>0$ defined below. In real time, the total time elapsed up to any clock time $\gamma$ is at most $b\int_0^\gamma e^{-u}m_u^2\,du$, so everything ends within a time proportional to $b$ (made as small as we like). During that time, forgetting and new supply take from $qH-n$ an amount proportional to $b$, which can be made smaller than any chosen $\varepsilon>0$. What remains in $qH-n$ is the news term $qsB$. Let $m=\varepsilon-\chi(qsB)$ with $\chi(x)=\sqrt{x^2+\varepsilon^2/16}$, a smooth stand-in for the size of that change, so that $m=\frac34\varepsilon$ at the start. The first two derivatives of $\chi$ are bounded. On the clock $B$ has the swing $1/v\le\sqrt b\,m$, so $m$ has a swing of at most a constant times $m$ and a drift of at most a constant times $m^2$ in size. Hence $\ln m$ has a bounded swing and a bounded drift, and $m$ never comes to zero. So the news never changes $qH-n$ by more than $\varepsilon$. Thus $qH-n$ stays within the margin of $qH_0-n_0>(q-1)\ln(1/\ell)$, and since $e\ge\ln\ell$ we have $y=qH-n+(q-1)e>0$ throughout. The swing $v$ remains finite at every moment until the end.
+
+Stop when $R$ meets the price within $[\ell,L]$, which it must because it falls below $\ln\ell$, and follow that price from then on. When $\phi=0$ up to $L$, the unit count $n$ stands still there, and Proposition~\ref{y:prop:alone}(iii) with a fixed push gives such a price.
+\end{proof}
+
+The price in Theorem~\ref{y:thm:nosupply} shoots up and is surely back within a time as short as one likes. Moment by moment nobody gains by selling it, because its swing is so large; this requires swings without bound.
+
+The second result shows that for $q>1$ the upper limit does hold if the swing $v$ stays below a border that rises with new supply.
+
+\begin{theorem}[what the swing must be]\label{y:thm:swing}
+Let $q>1$ and $\mu=0$. Suppose that for some $\varepsilon>0$, at all prices above some height,
+\begin{equation}\label{y:eq:swingborder}
+(1+\varepsilon)(q-1)\frac{v^2}{2}\le\frac{\phi(R)}{\eta}+\frac{\ln R}{M}.
+\end{equation}
+Then $R\le L$ at all dates, and no bound on $R$ has to be assumed.
+\end{theorem}
+
+\begin{proof}
+Take a large $K>\max(L,K_0)$ so that (\ref{y:eq:swingborder}) holds for $R\ge K$, and start at a date with $R_0>K$. Let $\tau$ be the first date at which $R=K$. For each $N>R_0$ let $\sigma_N$ be the first date at which $R=N$, and write $\tau_N=\min(\tau,\sigma_N)$. Up to $\tau_N$ the price stays between $K$ and $N$ times the value, so $\phi(R)$ is bounded, and by (\ref{y:eq:swingborder}) so is the swing $v$. The price $P=RV$ itself, taken as weight on top of the changed probabilities $Q$ of Section~\ref{y:sec:lemma}, therefore gives a valid measure $Q_P$ up to $\min(\tau_N,T)$ (the weight is a true martingale there).
+
+Compute the drift of $y=qH+(q-1)e-n$ under $Q_P$. Because nobody gains by buying, the drift of $dR/R$ under the true probabilities (plus $\rho sv$) is at most $d-d/R+h+kS_P\le d+h+k(s+v)$. By It\^o's formula, the drift of $e=\ln R$ under the true probabilities is at most $d+h+ks+(k+s)v-v^2/2$. Passing to $Q$ shifts the drift of $e$ by at most $kv$, and weighting by $P$ (whose volatility is at most $s+v$) adds at most $v(v+s)=v^2+sv$. So under $Q_P$ the drift of $e$ is at most $v^2/2+C(1+v)$ for a fixed constant $C>0$. Similarly, the drift of the news $N$ under $Q_P$ is at most $s(k+s+v)$. Because $qS=y+e+n\ge e+n_0$ (using $y\ge0$ and $n\ge n_0$ while $R\ge K$), the forgetting term $-qS/M$ is at most $-(\ln R)/M-n_0/M$. Hence the drift of $y$ under $Q_P$ is at most
+\[ (q-1)\frac{v^2}{2}+C'(1+v)-\frac{\ln R}{M}-\frac{\phi(R)}{\eta} \]
+for a fixed constant $C'>0$. Using (\ref{y:eq:swingborder}), write
+\[ \frac{\ln R}{M}+\frac{\phi(R)}{\eta}=\frac{1}{1+\varepsilon}\Bigl(\frac{\ln R}{M}+\frac{\phi(R)}{\eta}\Bigr)+\frac{\varepsilon}{1+\varepsilon}\Bigl(\frac{\ln R}{M}+\frac{\phi(R)}{\eta}\Bigr)\ge(q-1)\frac{v^2}{2}+\frac{\varepsilon}{1+\varepsilon}\Bigl(\frac{\ln K}{M}+\frac{\phi(R)}{\eta}\Bigr). \]
+For $K$ large enough, the extra term $\frac{\varepsilon}{1+\varepsilon}(q-1)v^2/2$ and $\frac{\varepsilon}{1+\varepsilon}(\ln K)/M$ absorb $C'(1+v)$ and leave at least $c_1+c_2v^2$ with fixed $c_1,c_2>0$. Thus the drift of $y$ under $Q_P$ is at most $-c_1-c_2v^2$ while $R\ge K$.
+
+Since $v$ is bounded up to $\tau_N$, the noise in $y$ has mean zero up to $\min(\tau_N,T)$. Because $y\ge0$ there,
+\[ \E^{Q_P}[\min(\tau_N,T)]\le\frac{y_0}{c_1},\qquad \E^{Q_P}\Bigl[\int_0^{\min(\tau_N,T)}v^2\,dt\Bigr]\le\frac{y_0}{c_2}, \]
+whatever $N$ and $T$ are. The drift of $e$ under $Q_P$ is at most $C_1+C_2v^2$ with fixed $C_1,C_2$, so the mean of the positive part of $e_{\min(\tau_N,T)}-e_0$ is at most $B_0=C_1y_0/c_1+C_2y_0/c_2+(y_0/c_2)^{1/2}$. By Markov's inequality, $Q_P(\sigma_N\le\min(\tau,T))\le B_0/\ln(N/R_0)$ and $Q_P(\tau_N>T)\le y_0/(c_1T)$. Stop the sum of payouts and price at $\min(\tau_N,T)$. The part of $R_0$ that is left there without $\tau$ having come is at most $R_0\bigl(B_0/\ln(N/R_0)+y_0/(c_1T)\bigr)$, which goes to zero as first $N\to\infty$ and then $T\to\infty$. By the same argument as in Lemma~\ref{y:lem:highcap}, we get $R_0\le K$, hence $R\le K$ at all dates, and by Section~13.10 of \Found{}, $R\le L$.
+\end{proof}
+
+Three consequences follow (all proved):
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Bounded swing, any $q>0$, no supply.} If the swing $v$ is bounded, then $R\le L$ holds at every $q>0$ even with $\phi=0$. For $q>1$ this follows directly from Theorem~\ref{y:thm:swing} for large $K$. For $q=1$ (and in fact for every $q>0$), $y\ge0$ gives $P\le Ve^{qS-n_0}$. Here $S$ is pulled back at rate $1/M$ with bounded swing and drift bounded above, so $e^{qS}$ has a uniformly bounded mean under the changed probabilities $Q$ (with $V$ as weight), and Lemma~\ref{y:lem:highcap} applies.
+\item \emph{Slowly growing swing, $q>1$.} If $v^2\le a\ln R+b$ above some height, then without supply the limit $R\le L$ holds whenever $a<2/((q-1)M)$; with supply, it holds whenever $\phi(R)/\eta\ge c\ln R-c_0$ with $c>(q-1)a/2-1/M$.
+\item \emph{Comparison with the steady runaway price.} In Proposition~\ref{y:prop:alone}(ii) there is no supply ($\phi=0$) and $v$ is near $2(\ln R)/(sM)$, so $v^2$ grows like $(\ln R)^2$, far above the border (\ref{y:eq:swingborder}).
+\end{itemize}
+
+\subsection*{How long prices can stay high}
+Even when supply cannot prevent a high price, it limits how much of the time the price can stay high.
+
+\begin{theorem}[how long prices can be high]\label{y:thm:time}
+Let $q\ge1$, let the number of units $U$ never shrink ($\phi\ge0$), and let $y\ge0$ at prices above $K$. Suppose $\phi(K)>\mu\ge0$. Then every stretch with $R>K$ ends in finite time, and up to the end of any such stretch at a date $t$, the total time $T_K(t)$ spent above $K$ satisfies
+\begin{equation}\label{y:eq:share}
+\frac{\phi(K)}{\eta}\,T_K(t)\le\frac{\mu}{\eta}t+q\Bigl(\max_{u\le t}H_u\Bigr)+(q-1)\ln K-n_0.
+\end{equation}
+In the long run, the share of time spent above $K$ is at most $\mu/\phi(K)$.
+\end{theorem}
+
+\begin{proof}
+At the end of a stretch above $K$ we have $R=K$ and $y\ge0$, so (\ref{y:eq:shortpos}) gives
+\[ n_t\le\frac{\mu}{\eta}t+qH_t+(q-1)\ln K. \]
+Because $U$ never shrinks and grows at rate at least $\phi(K)$ whenever $R>K$, we also have $n_t\ge n_0+(\phi(K)/\eta)T_K(t)$. Combining the two yields (\ref{y:eq:share}).
+
+By the lower limit $R\ge\ell$, we have $e\ge-\ln(1/\ell)$, so $H$ stays at or below $\ln(1/\ell)$ plus the undisturbed fading sum of the news. The largest value of that fading sum up to $t$ grows only like $s\sqrt{M\ln(t/M)}$ (in particular, it is $o(t)$ as $t\to\infty$). Dividing (\ref{y:eq:share}) by $t$ and letting $t\to\infty$ shows that the share of time above $K$ is at most $\mu/\phi(K)$ at the end of each stretch, and the share is highest there.
+
+It remains to show that every stretch above $K$ ends. Because buyers do not gain, the drift of $e=\ln R$ under the true probabilities is at most $d+h+ks+(k+s)v-v^2/2\le d+A+(k+s)^2/2$, a fixed constant. During the stretch, $S$ is pulled back at rate $1/M$ with $dS=-S\,dt/M+de+s\,dB$, and its drift is at most $C-S/M$ with a fixed $C$. On the stretch $n_t-(\mu/\eta)t$ grows at least at the rate $c_0=(\phi(K)-\mu)/\eta>0$, and $qS_t\ge n_t-(\mu/\eta)t+\ln K$, so $S_t\ge(c_0/q)t-C_0$ with a fixed $C_0\ge0$ as long as the stretch lasts (time counted from its start). Let $\tau_K$ be the end of the stretch. The noise part of $S$, which is $S_t-S_0$ less the sum of its drift, is then at least $-C_0-S_0-(C+C_0/M)T$ up to $\min(\tau_K,T)$. Being bounded below, it is a supermartingale even if $v$ is not bounded, so its mean there is at most zero. Hence, for all $T$,
+\[ \E[S_{\min(\tau_K,T)}]\le S_0+\int_0^\infty\max\Bigl(0,\,C+\frac{C_0}{M}-\frac{c_0u}{qM}\Bigr)du<\infty. \]
+ If the stretch had a chance $\pi>0$ of never ending, this mean would be at least $\pi(c_0/q)T-C_0$, which grows without end. This is a contradiction.
+\end{proof}
+
+Three variations follow by the same steps (all proved):
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Cap on the yearly growth of units.} If $\phi(R)\le\bar{\phi}<\infty$, Theorem~\ref{y:thm:nosupply} holds unchanged; in Theorem~\ref{y:thm:swing}, a cap leaves only the term $(\ln R)/M$ at great heights; in Theorem~\ref{y:thm:time}, the best long-run share bound is $\mu/\bar{\phi}$ (and says nothing if $\bar{\phi}\le\mu$).
+\item \emph{Delay $D$ between order and unit.} A stretch shorter than $D$ meets no new units of its own. In Theorem~\ref{y:thm:time}, the units counted up to $t$ are those ordered up to $t-D$, so the bound on $T_K(t)$ increases by at most $D$, and the long-run share $\mu/\phi(K)$ is unchanged.
+\item \emph{Units that vanish.} If units disappear at rate at most $w$ a year, $n_t$ loses at most $(w/\eta)t$, which adds $w$ to $\mu$: the long-run share of time above $K$ is at most $(\mu+w)/\phi(K)$.
+\end{itemize}
+
+Without new supply ($\phi=0$) nothing in Theorem~\ref{y:thm:time} holds: the steady runaway price of Proposition~\ref{y:prop:alone}(ii) spends a fixed share of its time above every height.
+
+\subsection*{What is left open}
+Theorem~\ref{y:thm:nosupply} needs swings without bound within a short time; any fixed bound on the swing $v$, however high, rules such prices out. The exact border between Theorem~\ref{y:thm:nosupply} and Theorem~\ref{y:thm:swing} is open, and at $q=1$ only bounded swings are covered. All results here assume that correctors' money never runs out, that followers have one rate of forgetting and no limit on how high they can push, and that the price moves without jumps. When units are already made at prices below $L$, it is assumed and not shown that a price within $[\ell,L]$ exists.
