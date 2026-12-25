@@ -2,11 +2,11 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5113 items, 6595 records.
+5119 items, 6608 records.
 
 | State | Items |
 |---|---:|
-| verified | 3369 |
+| verified | 3375 |
 | withdrawn | 14 |
 | not found in the published text | 707 |
 | repaired, wording only | 88 |
@@ -4142,6 +4142,11 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `resolve-F1-F3/2a` | Resolution F1-F3, 2a: the chain under H1' | proof-read | 2026-12-20 02:10 | not recorded | pass | 1 |
 | `resolve-F1-F3/3a-3b` | Resolution F1-F3, 3a and 3b: entropy balance and the bound m at least m* for Poisson births | proof-read | 2026-12-20 02:10 | not recorded | pass | 1 |
 | `resolve-F1-F3/4a` | Resolution F1-F3, 4a: hypotheses with positive epsilon imply E1 fails | proof-read | 2026-12-20 02:10 | not recorded | pass | 1 |
+| `review/r1-gaps/source-facts` | Review of the same thing at two prices: corrected places | source-check | 2026-12-25 11:36 | claude-opus-5-6 | pass | 2 |
+| `review/r2-moves/source-facts` | Review of prices that move without a reason: corrected places | source-check | 2026-12-25 11:41 | claude-opus-5-6 | pass | 2 |
+| `review/r3-trading/source-facts` | Review of what trading does to a price: Section 2d, index funds | source-check | 2026-12-25 11:36 | claude-opus-5-6 | pass | 3 |
+| `review/r4-absurd/source-facts` | Review of absurd prices: corrected places | source-check | 2026-12-25 11:41 | claude-opus-5-6 | pass | 2 |
+| `review/r5-risk/source-facts` | Review of pay for risk or mistake: corrected and added places | source-check | 2026-12-25 11:46 | claude-opus-5-6 | pass | 2 |
 | `rg:def` | Region: definition | proof-read | 2026-12-24 22:26 | claude-opus-5-6 | pass | 1 |
 | `rg:lem:burst` | Region lemma on bursts (key step) | proof-read | 2026-12-24 22:26 | claude-opus-5-6 | pass | 1 |
 | `rg:lem:coin` | Region lemma on coins | proof-read | 2026-12-24 22:26 | claude-opus-5-6 | pass | 1 |
@@ -5117,6 +5122,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `working:f5-phenomena/theory/FALL_LAW.md` | Consequences of the fall law: exponential push, chance of loss, W1 to W3 | own-derivation | 2026-12-25 10:44 | claude-opus-5-6 | pass | 2 |
 | `working:f5-phenomena/theory/calc/any_moment.py#half-life` | Time to half of a large gap under entry at any moment: (1 + ln(nu f/h))/(2 nu) for nu f/h > e | proof-read | 2026-12-25 00:00 | not recorded | pass | 1 |
 | `working:f5-phenomena/trading/attack/REPORT.md#white-returns` | White-returns theorem: with random order starts and independent signs, returns are white if and only if the share kept is r = 1 - δ/β | own-derivation | 2026-12-25 09:23 | claude-opus-5-6 | pass | 1 |
+| `working:floor-response/LEMMA.md#lemma` | The floor of a shared mistake under other price responses: repaired places | proof-read | 2026-12-25 11:36 | claude-opus-5-6 | pass | 2 |
 | `working:front#c4-K2` | K2: Errors of fe:num:check over the whole interval | numbers | 2026-12-25 11:03 | claude-opus-5-6 | pass | 1 |
 | `working:pushes-floor` | Floor V >= sigma^2 int psi(t)^2 dt for unpredictable pushes unrelated to value | own-derivation | 2026-12-24 23:36 | claude-opus-5-6 | pass | 1 |
 | `working:r102-read-joining#c4-C3` | C3: Joining all parts: 0.1164, 0.723, others keep 0.61 | numbers | 2026-12-25 11:03 | claude-opus-5-6 | pass | 1 |
