@@ -1,1 +1,1 @@
-Edition v53.9: When nobody knows, orders still move the price, and two more ways in which a price stays wrong (three new background texts of Chapters 3, 6 and 9)
+Edition v53.10: When does a wrong price last, and what ends a mistake that feeds itself? (two new background texts of Chapters 6 and 8, and Section 7.8)

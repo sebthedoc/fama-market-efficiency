@@ -1,0 +1,13 @@
+A. fixed units, draining money, (T) holds, sets 300
+  k/y > e1: 96 sets, lasts from random starts 96 ; every start with v B>e1 lasts: True
+  gap k/y<e1<e_c, level steady: 126 sets | lasts from a random start 125 | motion of the first money lasts 126 | near the level 126 | random and first money agree 125
+  gap, level not steady: 78 sets | lasts from a random start 9 | motion of the first money lasts 9 | near the level 11 | random and first money agree 78
+  lasting though not steady, in the gap: ratio R/right side [1.144 1.015 1.727 1.027 1.313 1.055 1.109 1.814 1.29 ]  swings [0.783 0.259 0.847 0.346 0.765 0.853 0.648 0.846 0.788]
+  dying, ratio R/right side: smallest [1.009 1.021 1.058 1.061 1.069 1.08  1.09  1.171]
+B. units that answer, no correctors, (T) holds, sets 300
+  test free of speed holds: 97  of these lasting: 97
+  level steady: 223 sets | lasts from random 205 | motion out of e1 lasts 207 | near the level 223 | agree 215
+  not steady: 77 sets | lasts from random 1 | motion out of e1 lasts 3 | near the level 12 | agree 75
+  not steady: necessary test allows 6 ; lasting among them 1 ; lasting where it forbids 0
+  soft birth sets not steady 16 lasting 1 ; hard birth 61 lasting 0 ; mu/mu_H of the lasting ones [0.956]
+  soft birth, dying: largest mu/mu_H [0.867 0.886 0.911 0.964 0.98  0.983]

@@ -1,0 +1,5 @@
+cubic: sets 164  sign of the largest real part agrees with R<R*: 164
+motion near the level, away from the border: 134  comes to rest at e_c and cubic says steady 95  leaves and cubic says not 38  disagree 1
+barrier free of speed, b0<a: 30  lasts from one of 5 random starts 30 ; steady 22
+b0<a, no barrier: 35  level steady 16  lasting from random 16  | not steady 19  lasting from random 10
+the case that disagrees: largest real part [0.391]  last e from [0.1026] to [0.1026] level [0.1115]  Lx [0.055]  B [0.309]

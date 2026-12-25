@@ -30,9 +30,9 @@ Some work speaks against large errors. For somebody who buys and holds, and in s
 
 ## What we bring
 
-The sizes in the five results that come next are proved in models, and no human referee has examined the proofs. The last point is a comparison with published cases. All numbers in the examples are invented. In the models the value contains no interest and no pay for risk, so none of the sizes is the error of a real market.
+The sizes in the six results that come next are proved in models, and no human referee has examined the proofs. The last point is a comparison with published cases. All numbers in the examples are invented. In the models the value contains no interest and no pay for risk, so none of the sizes is the error of a real market.
 
-Each result stands first in words and then in symbols. The first two are about visible errors and the next three about hidden ones.
+Each result stands first in words and then in symbols. The first two are about visible errors, the next three about hidden ones, and the sixth about a price of which only the payouts can tell whether it is right.
 
 ### Money on both sides
 
@@ -170,6 +170,29 @@ An example with invented numbers: let the public alone be wrong by 30 per cent, 
 - *What was known.* The whole trade-off for one informed trader and one round of trading ([Carré, Collin-Dufresne and Gabriel, 2022](https://doi.org/10.1016/j.jet.2022.105461), read in part), its form in an equilibrium in continuous time ([Çetin, 2025](https://doi.org/10.1016/j.jet.2025.106061)), and the inequality between orders and information (Kadota, Zakai and Ziv, 1971, read for its conditions). The first floor for all strategies was not found in print in what we opened, and some works that may have it were not opened in full. Section 7.7 names them.
 - *Where.* Section 7.7. The proofs are in [*Two accounts for the least error*](background/two-accounts.pdf). They were written by an AI and read once by another run of the same AI.
 
+### When the value can only be learned: how fast, how large, how long
+
+Some prices have nothing equal beside them, and only the payouts, year after year, tell whether they are right. While such an error grows fast enough, no bet against it pays, not even for those who know the value. Let the thing pay out the share $d$ of its value a year, let a bet have to bring $A$ a year, let $n$ be the yearly chance that the whole error ends at a stroke, and let $x$ be the part of the price that is error. If $x$ grows by more than
+
+$$
+\frac{(d+n-A)^2}{4(d+n)}
+$$
+
+a year, a short sale brings less than $A$ on average, whatever the size of the error. Once the error has stopped growing at $x_0$, the typical price after $t$ years has about this error, but never more than $x_0$:
+
+$$
+x(t)=\frac{T_0}{T_0+t}x_0+\frac{A}{d}
+$$
+
+The first term is the doubt that is left, and the second is the bill, which does not fade. $T_0$ is large if the payouts grow unevenly, if people trust such prices, and if there are few things of the same kind.
+
+An example with invented numbers: with a payout of 3.5 per cent, a bill of 0.5 per cent and no end in sight, the first border is 0.0064 a year. An error that goes from 40 to 50 per cent of the price in two years (from 1.67 to 2 times the value) grows nearly eight times as fast. If it then stands still at 2 times the value, and $T_0$ is a hundred years, the price is still 1.77 times the value after a hundred years, and 1.17 times in the end.
+
+- *Conditions.* The thing pays for ever, correctors have ample money, and believers would hold the price up if nobody bet. For the second formula correctors start from the thought that the price is right, give or take, and count only what a bet earns while the price stays the same multiple of the payouts. If they also count that the price will move, it comes down later than the formula says; the figure 1.77 has that in it, and the formula gives 1.65.
+- *Where it fails.* If the believers give up first, the error ends without any corrector. A thing that ends within some years is judged much sooner. If growth itself keeps changing, the error can stay above the bill for as long as the believers hold on. How far people trust such prices has not been measured by anybody we know of.
+- *What was known.* When an informed trader sells in a growing bubble ([Abreu and Brunnermeier, 2003](https://doi.org/10.1111/1468-0262.00393)); that a large error can hide in returns and those who see it cannot prove it ([Summers, 1986](https://doi.org/10.1111/j.1540-6261.1986.tb04519.x)); that doubt about growth lifts a price ([Pástor and Veronesi, 2003](https://doi.org/10.1111/1540-6261.00587)). The border for every size, and the doubt and the bill side by side, were not found in what we opened.
+- *Where.* Section 7.8, with the proofs. They were written by an AI, and there has been no human check. The section has not been held against published studies.
+
 ### A rule for size that we could not confirm
 
 This is no theorem, and it stays in words. For visible errors our rule divides the yearly cost of holding by the share of the gap that goes away each year. If the day of payment is known, it takes the cost times the years that are left. We fixed it and its inputs before we compared it with ten published cases, but most of the outcomes were known to its author. Three of the ten we had wrongly counted as hidden errors, and we set them apart only after we knew the outcome. Of the seven visible cases our rule came within a factor of three in five. The plainer rule, cost divided by the speed of payment, did so in four. That is no success. The lead rests on two cases, which depend on a speed that nobody has measured and that we had set ourselves. Without them the plainer rule does better. For a fund whose price was 100 per cent above the value of what it held, ours gave 20. A second rule of ours, which takes the discount of closed-end funds for fees that are never earned back, did no better: it gave 27.1 per cent where 1.25 was observed among young British funds. This is Section 7.3.12.
@@ -223,12 +246,13 @@ Studies so far: speaks against 6, mixed 5, cannot tell 48. A study that bears on
 | 7.5 What is open | Eight things that the chapter leaves open. |
 | 7.6 All the bills | A table of the kinds of bill and what each leaves of a hidden error. |
 | 7.7 How small the error can be made, and who pays | Two floors under a hidden error, one from what the correctors earn and one from what others must lose. |
+| 7.8 When the value can only be learned | How fast an error can grow before no bet pays, and how doubt and the bill keep it afterwards. |
 
 The text is [the-size-of-the-error.pdf](the-size-of-the-error.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`. The report and all numbers of Figure 7.1 are in [figure-jumps](figure-jumps/).
 
 ## What changed last
 
-Edition v53.8, 25 December 2026. We searched a second time for studies on our result about dearer correcting and the size of the error. Two studies were added. Neither can tell, and no verdict changed: the studies still speak against the result.
+Edition v53.10, 26 December 2026. New is Section 7.8, on prices that nothing but the payouts can judge. In a model, no bet pays while such an error grows fast enough, and once it has stopped growing, doubt fades slowly and the bill for betting does not fade. The section has not been held against published studies.
 
 ## Background texts
 

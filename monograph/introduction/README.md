@@ -180,7 +180,7 @@ The text is [introduction.pdf](introduction.pdf). Its source is `chapter.tex` wi
 
 ## What changed last
 
-Edition v53.2, 25 December 2026. Whether the correction of a visible error can end itself is no longer called open without a condition: one model of ours in Chapter 6 has it. Three laboratory studies speak against the use of that result.
+Edition v53.10, 26 December 2026. One sentence is changed in what we add. It said that we have no case about people who buy because the price has risen, and called this the largest hole in our theory. We now have theorems on when an error that lives on such people can last, and none of the numbers that decide has been measured by us.
 
 ## Background texts
 

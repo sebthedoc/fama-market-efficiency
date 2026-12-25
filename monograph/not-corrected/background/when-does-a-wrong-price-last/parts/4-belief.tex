@@ -1,0 +1,193 @@
+\section{When belief carries itself}\label{wl:sec:belief}
+We now treat the three regimes for $b(0)$ against $a$: belief that spreads at the right price ($b(0)>a$), the border ($b(0)=a$), and belief that lives on its own error ($b(0)<a$). All example numbers and computed summaries in this section come from models with invented parameters.
+
+\subsection{The case \texorpdfstring{$b(0)>a$}{b(0) > a}}
+If $b(0)>a$, belief spreads even when the price is right. By Theorem~4.2~(a) of the first text, the error does not go to zero from any start with $B>0$. Correctors make the error smaller, as long as holding a bet costs something ($h>0$), and do not end it.
+
+\subsection{The border \texorpdfstring{$b(0)=a$}{b(0) = a}}
+At the border, belief just replaces those who give up when there is no error. If $G(e)>a$ for some $0<e\le e_c$, a steady error exists by Theorem~\ref{wl:thm:cond}. The case $G<a$ on $(0,e_c]$ needs a short repair for fixed units with draining money, which we state first because the border proof uses it.
+
+\begin{lemma}[fixed units, draining money, no (A1)]\label{wl:lem:repair}
+Let units be fixed, $\delta>0$, $Lv<1$, $w(0)>0$, $b$ rising, and $G<a$ on $[0,e_c]$. Then belief dies out from every start. In particular, $b$ need not be concave, and above $e_c$ $G$ may touch $a$ without crossing it.
+\end{lemma}
+\begin{proof}
+Let $f_1$ be the smallest $e>0$ with $G(e)=a$; then $f_1>e_c$. If there is no such $f_1$, or if $vB<f_1$ at some time, then from that time on
+\[
+b(e)(1-B) \le b(vB)(1-B) = G(vB) < a,
+\]
+since $e\le vB$, and $B$ falls to zero. Suppose instead that $vB\ge f_1$ for all times. In the coordinates $(B,u)$ with $u=\ln w+L\max(e,e_0)$, the equations are Lipschitz. As $w\to 0$ with $vB\ge f_1$, we have $e\to vB\ge f_1$, so
+\[
+\frac{du}{dt} = Ly\pos{e-e_0} - \delta
+\]
+has a limit of at least $Ly(f_1-e_c)>0$. Hence $w$ stays above a positive number, and $u$ stays in a bounded interval. The motion remains in a compact region that holds no steady point: one with $w>0$ would have $e=e_c$ and $x=v(G(e_c)-a)/b(e_c)\ge 0$, contradicting $G(e_c)<a$. By Poincar\'e and Bendixson, the limit set would contain a steady point or a closed cycle, and a cycle encloses a steady point. This is a contradiction.
+\end{proof}
+
+Notice that the points with $w=0$, where $G$ may touch $a$ and the motion is not hyperbolic, never have to be inspected: money cannot become small there.
+
+\begin{proposition}[the border $b(0)=a$]\label{wl:prop:border}
+Let $b(0)=a>0$, let $G<a$ on $(0,e_c]$, and let $b>0$ on the errors that occur. Then belief dies out in cases (i) to (iii) of Theorem~4.1 of the first text, under its conditions.
+\end{proposition}
+\begin{proof}
+\emph{Fixed units, $\delta>0$.} This is Lemma~\ref{wl:lem:repair}.
+
+\emph{No correctors, or $\delta=0$.} The limit equations are planar, and the only steady point is $(B=0,\,z=1)$. At that point one eigenvalue is $0$ and the other is $-\omega-\lambda\eta'(0)<0$. The eigenvector of the negative eigenvalue lies along the line $B=0$. Thus in $B>0$ there is one branch along the slow direction, and no loop can leave the point and return to it. A cycle would enclose a steady point, of which there is none. Hence the limit set is $(0,1)$, which is stable from $B\ge 0$. For motions that only tend to the limit equations, the limit set is chain recurrent for them, so it is $(0,1)$ as well.
+
+\emph{Units that answer and $\delta>0$, with~(A1).} Here $e^*=0$, $G^*=a$, $G'(0)\le 0$, and $\beta=b'(0)$. If $\beta=0$, then $b=a$ for $e\ge 0$ and $b\le a$ for $e<0$, so $d\ln B/dt\le -b_{\min}B$ where $b_{\min}>0$ is the least value of $b$; thus $B\to 0$. Now let $\beta>0$ and suppose $B$ does not go to zero. The $O(1/T)$ remainders in Steps~1 to~3 of Theorem~4.1 of the first text are bounded numbers after multiplication by $T$. So at times $T$ with $\int_0^T e\,dt\ge 0$,
+\[
+\ln B(T) \le C - \frac{\beta}{v}\int_0^T e^2\,dt.
+\]
+At times $T$ with $\int_0^T e\,dt<0$, by concavity $b(e)\le a+\beta e$, so
+\[
+\ln B(T) \le C - \int_0^T b(e)B\,dt.
+\]
+Since $B$ does not go to zero and changes at a bounded rate, $\int_0^\infty B\,dt=\infty$. If $\int_0^\infty e^2\,dt=\infty$ as well, then $\ln B(T)\to -\infty$ in both cases, a contradiction. If $\int_0^\infty e^2\,dt<\infty$, then $e\to 0$, so $z\to 1$, nobody stakes, and $vB=e+V\to 0$.
+\end{proof}
+
+We also note what carries over from the first text without change. The endless swing of Theorem~6.2 of the first text requires $G>a$ on all of $[0,e_c]$ (which holds under~(A1) if $b(0)>a$ and $G(e_c)>a$). The bounded speed of $e$ rests on $L(v+\lambda)<1$. Finally, Proposition~3.3 of the first text, which we call~(S), decides stability at $e_2$ also when correctors drain and $e_0<e_2<e_c$, because their money then dies out near $e_2$.
+
+\subsection{The case \texorpdfstring{$b(0)<a$}{b(0) < a}: inside the gap}
+When $b(0)<a$, small beginnings die. By Theorem~\ref{wl:thm:inner} and the second sufficient case in Section~\ref{wl:sec:cap}, the only open gap for fixed units is
+\[
+e_0 \le e_1 < e_c \le e_2 .
+\]
+(Notice the weak inequality at $e_0=e_1$, where~\eqref{wl:eq:inner} is not strict.) Inside this gap, one motion decides. Let ``not steady'' mean that the inequality of Theorem~6.2 of the first text is reversed: $R>(1-\ell)(b-a)+\ell y$ at $e_c$, where $\ell=Lx$, $R=vab'(b-a)/b^2$ and $D=b-a$.
+
+\begin{theorem}[inside the gap one motion decides]\label{wl:thm:gap}
+Let units be fixed, $\delta>0$, $Lv<1$, $b(0)<a$, $w(0)>0$, and let there be exactly two errors $e_1<e_2$ with $G=a$, both simple, with $e_0<e_1<e_c<e_2$. Let $\mathcal{M}$ be the motion that leaves the free market $(vB=e_2,\,w=0)$ with a first drop of money, and let $\mathcal{S}$ be the set of motions with $w>0$ that come to rest at $(vB=e_1,\,w=0)$. Both $\mathcal{M}$ and $\mathcal{S}$ are single curves.
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+\item If $\mathcal{M}$ does not die, an error lasts from an open set of starts, and the starts that last are exactly those that do not lie on the dying side of $\mathcal{S}$. (Starts on $\mathcal{S}$ itself come to rest at $e_1$.)
+\item If $\mathcal{M}$ dies, the level $e_c$ is not steady by Theorem~6.2 of the first text, and there is no closed cycle, then everything dies except the level itself and $\mathcal{S}$.
+\item If $\mathcal{M}$ dies, a cycle can exist only together with a second one inside it (counted with multiplicity), or, if the level is steady, as the edge of its region.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Along $w=0$, the quantity $vB$ moves from $e_1$ to $e_2$. At $e_1$ the linear rates are positive in $B$ and $L(ye_1-h)-\delta<0$ in $w$: it is a saddle, and $\mathcal{S}$ is its stable curve. At $e_2$ they are negative in $B$ and positive in $w$: it is a saddle, and $\mathcal{M}$ is its unstable curve. The only steady point with $w>0$ is the level $e_c$. A motion dies if and only if it reaches $vB<e_1$.
+
+(i) Suppose $\mathcal{M}$ does not die and $\mathcal{M}\ne\mathcal{S}$. If its limit set contained a point with $w=0$, it would contain $e_1$ or $e_2$, and because both are saddles it would contain (by Butler and McGehee) a piece of $\mathcal{S}$; following $\mathcal{S}$ backwards or $w=0$ forwards, it would contain a piece of $\mathcal{M}$. Then $\mathcal{M}$ would return to itself, which a planar motion does only if it is closed. Hence $\mathcal{M}$ stays away from $w=0$, and its limit set is the level or a cycle. Take one turn of $\mathcal{M}$ closed by a segment across it, or a small region around the level if $\mathcal{M}$ spirals in without turning: motions enter this region and never leave it, and its interior is open. Followed backwards, $\mathcal{S}$ cannot cross $\mathcal{M}$ or $w=0$, so it splits the starts into those that reach $vB<e_1$ and those that do not.
+
+(ii) The curve $\mathcal{M}$, the segment of $w=0$ from $e_1$ to $e_2$, and the line $vB=e_1$ bound a region that motions leave only through $vB=e_1$. Thus $\mathcal{S}$ followed backwards stays inside this region, and its limit set there is the level or a cycle; without cycles, it is the level. Every other motion inside must leave, because its limit set could only be the level, which repels, or contain a loop through it, which cannot happen since it is a source.
+
+(iii) This follows from the same picture: since $\mathcal{M}$ outside dies, the outermost cycle repels on its outer side, and between a repelling cycle and a repelling level there lies an attracting cycle.
+\end{proof}
+
+The border case $\mathcal{M}=\mathcal{S}$ is a closed loop: free market, first money, and a swing that ends just at the smallest living error. What starts inside the loop stays inside. To decide a given market, one follows a single motion. It is computed for 78 sets of figures in the gap with an unstable level: in 9 the motion $\mathcal{M}$ lasts, and in exactly these 9 an error lasted from random starts; the other 69 die.
+
+\begin{theorem}[slow money]\label{wl:thm:slow}
+Assume the setting of Theorem~\ref{wl:thm:gap}, with $b$ concave. Let the bet move slowly against belief: multiply $y$, $h$, and $\delta$ by the same small positive number, so that $e_0$ and $e_c$ stay unchanged. For fixed figures with strict inequalities, the following holds for all small enough multipliers:
+\begin{itemize}[leftmargin=1.4em]
+\item if $e_1<h/y$, an error lasts;
+\item if $h/y<e_1<e_c$, an error lasts from more than single starts if and only if $R<(1-\ell)D$ at $e_c$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+The first line is Theorem~\ref{wl:thm:inner}. For the second, while money is slow, $u$ stands still and $B$ runs to a steady point of its own equation. These points satisfy $x=X(e):=v(1-a/b(e))-e$, with
+\[
+u = \ln X(e) + Le - \ln L =: U(e), \qquad e_1 < e < e_2.
+\]
+Since $b$ is concave, $X$ is concave (condition~\eqref{wl:eq:T} says $X\ge 0$), so $U$ is concave with a single maximum at some $e_f$. On $e>e_f$, belief is drawn in; on $e<e_f$, it is pushed off. The inequality $U'(e)>0$ reads $1+X'/(LX)>0$, which rearranges to $R>(1-\ell)D$.
+
+If $R<(1-\ell)D$ at $e_c$, then $e_c>e_f$ and the slow drift (up for $e>e_c$, down for $e<e_c$) stops at the level $e_c$. All starts to the right of the repelling branch with $u<U(e_f)$ then last. If $R>(1-\ell)D$ at $e_c$, then $e_c<e_f$: on the entire attracting branch $e>e_c$, the variable $u$ rises until it passes $U(e_f)$. Beyond that point no steady point of $B$ remains: for $e\ge e_0$ none lies on $X$, and where money pins the error at $e_0$ none exists because $G(e_0)<a$. So $B$ falls through $e_1$.
+\end{proof}
+
+\subsection{Units that answer, no correctors}
+With units that answer and no correctors ($e_0=e_c=\infty$), the picture is analogous, with a single motion starting just above $e_1$.
+
+\begin{theorem}[units that answer, no correctors]\label{wl:thm:unitflow}
+Let $b(0)<a$ and let there be two errors $e_1<e_2$ with $G=a$, both simple. Let $\mathcal{P}$ be the motion that leaves the steady point at $e_1$ upwards.
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em]
+\item If~\eqref{wl:eq:inner} holds with $h/y=\infty$, an error lasts, whatever the speed $\omega$.
+\item If $\mathcal{P}$ does not die, an error lasts from an open set of starts. If $\mathcal{P}$ dies, condition~(S) fails at $e_2$, and there is no cycle, then everything dies except single curves.
+\item Let $b$ be concave and $N$ linear. If units are slow ($\omega$ small, $N$ kept fixed), an error lasts from more than single starts if and only if $R<D$ at $e_2$ (for $R\ne D$). If units are fast, it lasts whenever~\eqref{wl:eq:T} holds with strict inequality.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(i) is Theorem~\ref{wl:thm:inner}. Part~(ii) follows the proof of Theorem~\ref{wl:thm:gap}, with the saddle at $e_1$ playing both roles (its determinant has the sign of $-G'(e_1)<0$).
+
+For~(iii), when units are slow and $V$ stands still, the steady points of $B$ lie on $V=X(e)$, the same function $X$ as in Theorem~\ref{wl:thm:slow}. The condition $X'<0$ is $R<D$. If $e_2$ lies on the falling branch, the slow drift stops there. If $e_2$ lies on the rising branch, then on the attracting branch $e>e_f>e_2$ we have $N(e)>X(e)$: thus $V$ rises above the top of $X$, and belief falls to zero. When units are fast, $V=N(e)$ holds at once, one equation remains, and $G$ falls through $a$ at $e_2$.
+\end{proof}
+
+\begin{theorem}[a necessary test without motion]\label{wl:thm:necessary}
+Assume the setting of Theorem~\ref{wl:thm:unitflow}, with $b(e)=b_0+\beta e$ and $N(e)=\rho e$ as long as motions stay where these hold. Put $m=\omega(1+\rho)$, and let $B_1<B_2$ be the shares of believers at $e_1$ and $e_2$. Put $s=\ln B$ and $p_1=b(e)-a/(1-B)$. In the rescaled time $dt'=(1-B)\,dt$,
+\[
+\frac{ds}{dt'} = p_1, \qquad \frac{dp_1}{dt'} = \kappa(B)\,p_1 - \Psi'(s),
+\]
+where
+\begin{align*}
+\kappa(B) &= \beta vB - \frac{aB}{(1-B)^2} - \frac{m}{1-B}, \\
+\Psi'(s) &= -\frac{m\bigl[(b_0+\beta vB/(1+\rho))(1-B)-a\bigr]}{(1-B)^2}.
+\end{align*}
+This describes a ball in the potential $\Psi$, with a dip at $B_2$ and a rim at $B_1$, pushed where $\kappa>0$ and braked where $\kappa<0$. The condition $\kappa(B_2)<0$ is~(S). Let
+\[
+\Phi(B) = \beta vB - \frac{a}{1-B} - m\ln\frac{B}{1-B}, \qquad \frac{d\Phi}{ds}=\kappa.
+\]
+If the level $e_2$ is not steady and $\Phi(\mathrm{right})>\Phi(\mathrm{left})$ for every pair of points $\mathrm{left}<B_2<\mathrm{right}$ with the same value of $\Psi$ up to the height of the rim, then there is no cycle: everything dies except single curves. So for an error to last at an unstable level, it is necessary that $\Phi(\mathrm{right})\le\Phi(\mathrm{left})$ for some such pair.
+\end{theorem}
+\begin{proof}
+The supply equation is $dV/dt=\omega(\rho vB-(1+\rho)V)$, and $\beta V=b_0+\beta vB-a/(1-B)-p_1$. Differentiating $p_1$ yields the system in $(s,p_1)$.
+
+For the test, put $q=p_1-\Phi$, choosing the constant so that $\Phi(B_2)=0$. Along a motion, $dq/d\Psi=-1/(q+\Phi)$ on both the left and the right of $B_2$. A cycle gives two arcs over the $\Psi$-axis, one on the right and one on the left, sharing the same two endpoints $q_+>0>q_-$ at $\Psi=0$. If $\Phi$ is larger on the right than on the left at every height $\Psi$, the right arc lies above the left arc in both its upper part (counted from $q_+$) and its lower part (counted from $q_-$).
+
+Let $\Psi_r$ and $\Psi_l$ be the tips of the two arcs, where $q=-\Phi$. If $\Psi_r\le\Psi_l$, then at $\Psi_r$ the right tip $-\Phi_r(\Psi_r)$ is smaller than $-\Phi_l(\Psi_r)$, which is at most the upper part of the left arc, contradicting that the right arc lies above the left. If $\Psi_r>\Psi_l$, then at $\Psi_l$ the lower part of the right arc is at most $-\Phi_r(\Psi_l)<-\Phi_l(\Psi_l)$, the left tip, again a contradiction. So no cycle exists. A motion that leaves the steady point at $e_1$ and returns to it is excluded in the same way, with the left tip at the rim. By Theorem~\ref{wl:thm:unitflow}~(ii), only single curves remain.
+\end{proof}
+
+\emph{Birth of the swing.} At the value of $\omega$ where~(S) turns, a small lasting swing appears (\emph{soft} birth) if
+\[
+\frac{1-B_1}{1+\rho} < (1-B_2)(1-2B_2) + (2-3B_2)(B_2-B_1),
+\]
+and the level loses its region of starts before it turns unstable (\emph{hard} birth) if $>$ holds. (This is the known rule $f''g'-f'g''>0$ for equations $s''+fs'+g=0$, applied to $\kappa$ and $\Psi$.)
+
+It is computed for 300 sets of figures with units that answer and no correctors: 97 pass~\eqref{wl:eq:inner} and all 97 last. There are 77 sets with an unstable level. The test of Theorem~\ref{wl:thm:necessary} forbids lasting in 71 of these, and none of them lasts. Of the 6 sets it allows, the motion $\mathcal{P}$ finds 3 that last (all among the 16 soft births; 12 random starts found only 1). The band between ``not steady'' and ``dies'' is thin here, and~(S) is close to the true border.
+
+\subsection{Units that answer and money that drains, together}
+\begin{theorem}[both forces together]\label{wl:thm:both}
+Let $G(e_c)>a$, $\delta>0$, $\ell=Lx<1$ at the level $e_c$, and $\nu=\lambda\eta'(e_c)$. Small movements with rate $p$ around the level solve
+\begin{equation}\label{wl:eq:cubic}
+(1-\ell) + \frac{\ell y}{p} + \frac{\nu}{p+\omega} = \frac{R}{p+D}.
+\end{equation}
+Put
+\begin{align*}
+P_1 &= (1-\ell)(\omega+D) + \ell y + \nu, \\
+Q_1 &= (1-\ell)\omega D + \ell y(\omega+D) + \nu D, \\
+T_1 &= (1-\ell)\ell y\,\omega D.
+\end{align*}
+The level is steady if $R<R^*$ and not steady if $R>R^*$, where
+\begin{equation}\label{wl:eq:Rstar}
+R^* = \frac{\omega P_1 + Q_1 - \sqrt{(\omega P_1 - Q_1)^2 + 4\omega T_1}}{2\omega}.
+\end{equation}
+For $\ell>1$ the level is never steady. At $R=R^*$ it begins to swing.
+\end{theorem}
+\begin{proof}
+Let $j$, $g$, and $d$ be the small deviations of $vB$, $V$, and $e$; then the deviation of $x$ is $j-g-d$. The linearised equations are $j'=Rd-Dj$ and $g'=\nu d-\omega g$, and at full stake with $Lx=\ell$ equation~\eqref{wl:eq:w} gives
+\[
+(1-\ell)x' = \ell y\,d - \ell(j'-g').
+\]
+Substituting $x'=j'-g'-d'$ gives $(1-\ell)d'=j'-g'-\ell y\,d$. For movements proportional to $e^{pt}$, we have $j=Rd/(p+D)$ and $g=\nu d/(p+\omega)$. Dividing by $p$ gives~\eqref{wl:eq:cubic}. Multiplied out, \eqref{wl:eq:cubic} is the cubic
+\[
+(1-\ell)p^3 + (P_1-R)p^2 + (Q_1-\omega R)p + \ell y\,\omega D = 0.
+\]
+For $\ell<1$, all roots have negative real parts if and only if $P_1>R$ and $(P_1-R)(Q_1-\omega R)>(1-\ell)\ell y\,\omega D=T_1$ (which also implies $Q_1>\omega R$). The quadratic $(P_1-R)(Q_1-\omega R)=T_1$ has two real roots, and the condition is that $R$ lies below the smaller root, which is~\eqref{wl:eq:Rstar}. For $\ell>1$, the leading and constant coefficients have opposite signs, so there is a positive real root.
+\end{proof}
+
+\emph{Reading~\eqref{wl:eq:cubic}.} The equation compares who answers and how fast. The right side is belief: it feeds an error back with strength $R$ and forgets at rate $D$. The left side holds the brakes: $1-\ell$ is the price itself, weakened by the losses of correctors; units brake with strength $\nu$ after time $1/\omega$; correctors' earnings brake with $\ell y$, without end. Setting $\nu=0$ recovers Theorem~6.2 of the first text, and setting $\ell=0$ recovers~(S) with $G'<0$.
+
+\emph{More supply, steadier.} Both $P_1$ and $Q_1$ rise with $\nu$, so $R^*$ rises. At a given level and stake, units that answer never make the level unsteady. (They also change $x$ and~\eqref{wl:eq:T}, where they work against the error.)
+
+\emph{Gearing to the edge.} As $\ell\to 1$, the threshold $R^*$ tends to the smaller of $y+\nu$ and $[y(\omega+D)+\nu D]/\omega$.
+
+It is computed that~\eqref{wl:eq:Rstar} agrees with the signs of the largest real part of the cubic in 164 of 164 sets. Motions started near the level away from the border agree with~\eqref{wl:eq:Rstar} in 133 of 134 sets (95 come to rest at $e_c$ and 38 leave); the one exception rests near $h/y$ for a while in the middle of a long swing. Among sets with $b(0)<a$ that pass~\eqref{wl:eq:inner}, all 8 unsteady ones last (and all 30 last from at least one of 5 random starts). Among 19 unsteady sets that do not pass~\eqref{wl:eq:inner}, 10 last, so~\eqref{wl:eq:inner} is far from necessary here.
+
+\subsection*{The state of the gap ($b(0)<a$)}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.21\textwidth}p{0.24\textwidth}p{0.21\textwidth}p{0.25\textwidth}@{}}
+\hline
+Case & Sufficient & Necessary & Exact \\
+\hline
+Fixed units, lasting money & $G>a$ somewhere up to $h/y$ & Same with $\ge$ & Yes \\
+Fixed units, draining money & $G>a$ somewhere up to $h/y$; or $e_2<e_c$; or steady by Theorem~6.2 of the first text & \eqref{wl:eq:T}: $G\ge a$ somewhere up to $e_c$ & By one motion (Theorem~\ref{wl:thm:gap}), up to nested cycles; by formula for slow money (Theorem~\ref{wl:thm:slow}) \\
+Units, no correctors & \eqref{wl:eq:inner}; or (S) & \eqref{wl:eq:T}; at an unstable level, also Theorem~\ref{wl:thm:necessary} & By one motion (Theorem~\ref{wl:thm:unitflow}), up to nested cycles; by formula for slow and fast units \\
+Units and draining money & \eqref{wl:eq:inner} with $h/y$; or Theorem~\ref{wl:thm:both} & \eqref{wl:eq:T}, under~(A1) & No \\
+\hline
+\end{tabular}
+\end{center}
+We found no formula in $b$, $a$, $y$, and $h$ for the motion in Theorems~\ref{wl:thm:gap} and~\ref{wl:thm:unitflow} between the slow and fast limits.

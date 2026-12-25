@@ -1,0 +1,86 @@
+\section{The model and the condition}\label{wl:sec:condition}
+The model and its letters are those of the first text. Here they are in short.
+
+The right value is 1 and the price is $1+e$. A share $B$ of all people believe, and they push the price up by $F=vB$. They give up at the rate $a>0$. In this text newcomers are won by believers, at the rate $b(e)$, unless we say otherwise:
+\begin{equation}\label{wl:eq:B} \frac{dB}{dt}=B\bigl[b(e)(1-B)-a\bigr],\qquad b\ge0\text{ bounded, continuous and not falling.} \end{equation}
+Units $z$ are counted against outside demand, and so are stakes and money. Extra units vanish at the rate $\omega$, because units go out of use and because growing demand takes them up. So $\omega$ is the rate of wear plus the growth of demand. Units are made at the rate $\eta(e)$, with $\eta(0)=\omega$ and $\eta$ rising. Extra units take $V=\lambda(z-1)$ off the price, so that $dV/dt=\omega\,(N(e)-V)$ with
+\[ N(e)=\lambda\bigl(\eta(e)/\omega-1\bigr)=\rho(e)\,e . \]
+$N(e)$ is what an error $e$ calls out in the long run. \emph{Fixed units} means $V=0$ for ever. Correctors hold $x\ge0$ units against the price:
+\begin{equation}\label{wl:eq:price} e=vB-V-x . \end{equation}
+A bet of one unit earns $ye$ a year and costs the bill $h>0$. With money $w$ a corrector can stake up to $x=Lw$, and
+\begin{equation}\label{wl:eq:w} \frac{dw}{dt}=x\Bigl(ye-h-\frac{de}{dt}\Bigr)-\delta w , \end{equation}
+where $\delta\ge0$ is the drain, what is taken out or used up. The \emph{rule} is to stake all while $e>e_0$, nothing while $e<e_0$, and anything between at $e=e_0$. Two errors matter:
+\begin{equation}\label{wl:eq:caps} e_0=\frac hy,\qquad e_c=\frac1y\Bigl(h+\frac\delta L\Bigr)\ge e_0 . \end{equation}
+At $e_0$ the bet just pays its bill. At $e_c$ the money of a corrector who stakes all just keeps its size. This is the cap. With lasting money, $\delta=0$, the two are the same. Without correctors we put $e_0=e_c=\infty$. If correctors differ, the smallest $e_c$ counts.
+
+Put
+\begin{equation}\label{wl:eq:G} G(e)=b(e)\Bigl[1-\frac{e+N(e)}v\Bigr] . \end{equation}
+This is how many people one believer wins in a year when believers alone carry the error $e$ and the units that it calls out.
+
+\begin{theorem}[the condition; first text]\label{wl:thm:cond} Let believers buy without loans. An error $e>0$ at which everything can stand still exists if and only if
+\begin{equation}\label{wl:eq:T} G(e)\ge a\quad\text{for some }e\text{ with }0<e\le e_c . \end{equation}\end{theorem}
+If newcomers are also won by the high price itself, whoever holds the belief, $G$ has one more term. The first text has the condition in that form and shows that borders of several chapters are cases of it.
+
+The first text also proves what we build on:
+\begin{itemize}[leftmargin=1.4em]
+\item If $G<a$ on all of $[0,e_c]$, belief dies out and the error goes to zero from every start, also if it swings on the way. (This takes $L(v+\lambda)<1$ and, where there are correctors, one with money who keeps the rule. For units that answer and money that drains, both at once, it is proved for $b$ concave and $\eta$ convex.)
+\item If $b(0)>a$, the error does not go to zero from any start with $B>0$.
+\item If $b(0)<a$, small beginnings die, whatever (\ref{wl:eq:T}) says. So for a belief that lives on its own error the condition is needed and need not be enough. What is enough is the subject of Sections~\ref{wl:sec:cap} and~\ref{wl:sec:belief}.
+\end{itemize}
+
+\emph{The smallest living error.} If $b(0)<a$, let $e_1$ be the smallest $e>0$ with $G(e)=a$, and $e_2$ the next, where $G$ falls through $a$ again. At $e_1$ a belief left alone just replaces those who give up. Below it, it fades. At $e_2$ it has grown as far as people and units allow. With fixed units and $b(e)=b_0+\beta e$, $e_1$ and $e_2$ are the two solutions of $(b_0+\beta e)(1-e/v)=a$.
+
+% letters
+\subsection*{Table of letters}
+Each letter has one meaning in the whole text.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.78\textwidth}@{}}
+\hline
+Letter & Meaning \\
+\hline
+$a$ & Rate at which believers give up ($a>0$) \\
+$A_0$, $Q_0$ & Sums of the boom's error and squared error in Section~\ref{wl:sec:nobody} \\
+$b(e)$, $b_0$, $\beta$ & Rate at which a believer wins newcomers; for linear $b(e)=b_0+\beta e$ \\
+$B$, $B_1$, $B_2$, $B^*$ & Share of believers; values at $e_1$, $e_2$ and at a held level \\
+$c(e)$, $\gamma$, $n$, $n_0$ & Rate at which the high price itself wins newcomers, used in Section~\ref{wl:sec:nobody} with $c(e)=\gamma e$; there $n=\gamma/a$ and $n_0=1+\varkappa/\omega$ \\
+$D$ & $b(e_c)-a$ (or $b(e_2)-a$) at the level in question \\
+$e$, $\bar e$ & Price error (true value $1$, price $1+e$); mean error of quick rounds in Section~\ref{wl:sec:nobody} \\
+$e_0$, $e_c$, $e_r$ & Break-even error $h/y$; cap $(h+\delta/L)/y$; cap with owners asking return $r$, $(h+(r-i)/L)/y$ \\
+$e_1$, $e_2$ & Smallest living error and next zero of $G(e)-a$ when $b(0)<a$ \\
+$e_f$ & Maximum of $U(e)$ in Theorem~\ref{wl:thm:slow} \\
+$e_{\mathrm{low}}$ & Low error of a round by one large corrector in Section~\ref{wl:sec:nobody} \\
+$f(t)$, $F$, $F^*$ & Uncorrected error $vB(t)$ in Theorem~\ref{wl:thm:expected}; $F=vB$ (push of believers), value at rest \\
+$f_1$, $f_2$, $f_2'$, $V_1$ & Smallest $e>0$ with $G(e)=a$ (Lemma~\ref{wl:lem:repair}); largest $e$ with $b(e)(1-e/v)\ge a$, next error above $e_1$ with $G=a$, and $V_1=N(E)$ with $E+N(E)=f_2$ (Theorem~\ref{wl:thm:inner}) \\
+$G(e)$ & Newcomers won per believer when believers alone carry $e$ and its units \\
+$h$ & Bill for holding a bet of one unit for one year ($h>0$) \\
+$i$, $r$ & Return on idle money and return asked by owners (Theorem~\ref{wl:thm:openmoney}) \\
+$L$, $\ell$ & Largest stake per unit of money; $\ell=Lx$ at a level \\
+$m$, $m_0$ & $\omega(1+\rho)$ (Theorem~\ref{wl:thm:necessary}); $\min(vB,e_r)$ (proof of Theorem~\ref{wl:thm:openmoney}) \\
+$\mathcal{M}$, $\mathcal{S}$ & Motion leaving $(vB=e_2,w=0)$ and stable curve of $(vB=e_1,w=0)$ (Theorem~\ref{wl:thm:gap}) \\
+$N(e)$, $\rho(e)$ & Long-run price push of units $\lambda(\eta(e)/\omega-1)=\rho(e)e$ \\
+$p$, $p_1$, $q$ & Movement rate (Theorem~\ref{wl:thm:both}); $b(e)-a/(1-B)$ and $p_1-\Phi$ (Theorem~\ref{wl:thm:necessary}) \\
+$\mathcal{P}$ & Motion leaving the steady point at $e_1$ upwards (Theorem~\ref{wl:thm:unitflow}) \\
+$P_1$, $Q_1$, $T_1$ & Coefficients of the cubic in Theorem~\ref{wl:thm:both} \\
+$R$, $R^*$ & $vab'(b-a)/b^2$ at a level; threshold in Theorem~\ref{wl:thm:both} \\
+$s$, $\sigma$ & $\ln B$ in Theorem~\ref{wl:thm:necessary}; share of the time at the value in Proposition~\ref{wl:prop:beside} \\
+$t$, $T$, $T_0$ & Time; time horizon; holding time $\ln(F^*/V^*)/(a-\omega)$ in Section~\ref{wl:sec:nobody} \\
+$u$ & $\ln w + L\max(e,e_0)$ \\
+$U$, $X$ & $X(e)=v(1-a/b(e))-e$ and $U(e)=\ln X(e)+Le-\ln L$ (Theorem~\ref{wl:thm:slow}) \\
+$v$ & Price push if everybody believes ($F=vB$) \\
+$V$, $V^*$ & Price push of extra units $\lambda(z-1)$; value at rest \\
+$w$, $w(0)$ & Corrector's money; money at the start \\
+$x$, $x^*$ & Units sold by correctors ($x\ge0$); value at rest \\
+$y$, $y_1$, $y_2$ & Annual payout per unit of error; bounds in Theorem~\ref{wl:thm:expected} \\
+$z$ & Stock of units per unit of outside demand \\
+$\delta$ & Drain rate of correctors' money ($\delta\ge0$) \\
+$\epsilon$, $\Theta$ & Starting error and auxiliary cubic in proof of Theorem~\ref{wl:thm:expected} \\
+$\eta(e)$, $\omega$ & Rate at which units are made; rate at which extra units vanish, that is wear plus growth of demand ($\eta(0)=\omega$) \\
+$\kappa$, $\Phi$, $\Psi$ & Damping, its integral, and potential in Theorem~\ref{wl:thm:necessary} \\
+$\varkappa$ & Linear unit-response slope in Section~\ref{wl:sec:nobody} ($dV/dt=\varkappa e-\omega V$) \\
+$\lambda$ & Price fall per extra unit of stock \\
+$\nu$ & $\lambda\eta'(e_c)$ at the level $e_c$ (Theorem~\ref{wl:thm:both}) \\
+\hline
+\end{tabular}
+\end{center}

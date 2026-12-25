@@ -226,7 +226,7 @@ Edition v53.8, 25 December 2026. We searched a second time for studies on our re
 
 ## Background texts
 
-The proofs and further detail stand in these older texts.
+The proofs and further detail stand in these texts.
 
 | Part | From |
 |---|---|
@@ -240,5 +240,6 @@ The proofs and further detail stand in these older texts.
 | What we add: hidden errors over time | [*Hard to beat and still wrong*](../not-corrected/background/hard-to-beat-and-still-wrong.pdf), Section 6; [*When correction stops*](../not-corrected/background/when-correction-stops.pdf), Sections 11, 12.2 |
 | A prediction that was refuted, and what is not shown | [*How long can a mistake last that everybody sees?*](background/how-long-can-a-mistake-last.pdf), Sections 11.1, 12.2 |
 | What we add: how many must come back | [*Results kept from the workshop*](../../findings/from-the-works/results-kept-from-the-workshop.pdf), Section 16.3 |
+| What we add: what can end a mistake that wins its own believers, and why it can come back | [*What ends a mistake that feeds itself?*](background/what-ends-a-mistake-that-feeds-itself.pdf) (new in v53.10; goes with [*When does a wrong price last?*](../not-corrected/background/when-does-a-wrong-price-last.pdf)) |
 
 Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).

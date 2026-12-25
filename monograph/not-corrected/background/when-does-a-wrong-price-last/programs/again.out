@@ -1,0 +1,11 @@
+gap k/y<e1<e2<e_c (e0=.17,e_c=.8,y=.3) lasting 32 of 60 e range (np.float64(0.6952), np.float64(0.6952))
+e1,e2 with rho=1.5,beta=8: (np.float64(0.10978761792464624), np.float64(0.22771238207535377))
+units rho=1.5 mu=.1, k/y=.2>e1, e_c=.22 lasting 10 of 60 e range (np.float64(0.1989), np.float64(0.2579))
+units rho=1.5 mu=.1, k/y=.5>e2, idle lasting 0 of 60 e range None
+ec 0.3 R 0.969 (1-l)D 0.630 slow y=0.02 lasting 0 of 60 e range None
+ec 0.36 R 0.999 (1-l)D 0.835 slow y=0.02 lasting 0 of 60 e range None
+ec 0.4 R 0.998 (1-l)D 0.977 slow y=0.02 lasting 0 of 60 e range None
+ec 0.42 R 0.993 (1-l)D 1.051 slow y=0.02 lasting 30 of 60 e range (np.float64(0.42), np.float64(0.42))
+ec 0.44 R 0.987 (1-l)D 1.127 slow y=0.02 lasting 30 of 60 e range (np.float64(0.44), np.float64(0.44))
+ec 0.46 R 0.979 (1-l)D 1.204 slow y=0.02 lasting 30 of 60 e range (np.float64(0.46), np.float64(0.4601))
+ec 0.5 R 0.960 (1-l)D 1.365 slow y=0.02 lasting 30 of 60 e range (np.float64(0.5), np.float64(0.5071))

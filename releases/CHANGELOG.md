@@ -2,6 +2,37 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.10, 26 December 2026
+
+Edition v53.10 brings two new background texts, a new section in Chapter 7, and a correction to Chapters 1 and 6.
+
+What speaks against them, and what is not shown:
+
+- All of it is about models, with invented examples. No market has been measured, and no case is offered as support.
+- By our own count a wider account, of which the model of *When does a wrong price last?* is the core, explains none of 43 published findings that speak against results in this book better than accounts in print. Section 7.8 has not been held against published studies. For *What ends a mistake that feeds itself?* no case was looked up.
+- Some statements are computed and not proved, and the texts say which. In *What ends a mistake that feeds itself?* these are the returns of the mistake and all that is said about correctors who foresee the falls, apart from the standing error.
+- Much was known before, among it that foresight moves an end forward and that crises can come because they are expected. The texts say by whom, and which works we read only in part or could not open.
+- The proofs were written by AI systems and read by other sessions of AI. No human referee has seen them. The ledger has no records of these new texts yet.
+
+*When does a wrong price last?* (26 pages, Chapter 6), in a model without loans to believers:
+
+- An error can stand still only if there is an error, no larger than the one at which the money of correctors keeps its size, at which believers win at least as many people as they lose.
+- A belief that spreads at the right price keeps an error alive from every start. A belief that lives on its own error needs an error of a certain size, and it matters where correctors stop.
+- If such a belief meets a bet that pays slowly, the end can come for no other reason than that it is expected. Which expectation wins is open.
+- An error may be cheap to end and still stay. A small corrector cannot end it. In the markets studied, all invented, a large one gains more by keeping it, if later gains count as much as early ones.
+
+*What ends a mistake that feeds itself?* (9 pages, Chapter 8):
+
+- A high price leaves a stock behind, such as houses or new shares. If the stock lasts longer than the belief, enough correctors who come at once can press the price down and hold it until belief has sunk below the stock. Then nobody has to hold it. The error must be high enough for this, and the text gives the height.
+- If a few believers hold out longer than the stock, the end is only a pause, and the mistake returns with no new cause. A long quiet time does not show that a mistake has been unlearnt.
+- In the two examples computed with a small bill, correctors who foresee the falls cut the booms down, and the error then stays near its standing level, with a higher mean than with nobody betting.
+
+*When the value can only be learned* (Section 7.8): some prices have nothing equal beside them, and only the payouts tell whether they are right. While such an error grows fast enough, no bet against it pays, not even for those who know the value. Once it has stopped growing, doubt fades slowly, and the bill for betting does not fade.
+
+Corrected: Chapters 1 and 6 said that our theory has a hole, or no theorem, where people follow the price. That had been out of date since v53.7. They now say that we have theorems on when such errors can last, that none of the numbers that decide has been measured by us, and what is still missing.
+
+In the ledger: 80 records of readings of the three texts that were new in v53.9, on 45 items. The readings found real faults before print, among them years 3.6 times too short in the proposition on doubt under the linear rule in *When nobody knows*, a first proof of the least wait that did not hold, and half of a theorem in *Who stays to correct?* that was not proved. All were changed before print. Some repairs, in a reader's own words, have been read by nobody else, and Section 7.3 of *When nobody knows* has not been read by a second reader at all.
+
 ## v53.9, 25 December 2026, 23:13:12 UTC
 
 Edition v53.9 brings three new background texts, and three new sections: 3.5.4 in Chapter 3, and 9.3.2 and 9.3.3 in Chapter 9.

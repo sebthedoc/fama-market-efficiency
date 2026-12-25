@@ -1,0 +1,6 @@
+a2 0.04 push 1.01: error first at 0 after 10.0 years, top after year 600: 5.75
+a2 0.04 push 0.99: error first at 0 after 13.2 years, top after year 600: 5.75
+a2 0.08 push 1.01: error first at 0 after 3.5 years, top after year 600: 7.53
+a2 0.08 push 0.99: error first at 0 after 2.4 years, top after year 600: 7.53
+a2 0.12 push 1.01: error first at 0 after 3.2 years, top after year 600: 7.95
+a2 0.12 push 0.99: error first at 0 after 1.6 years, top after year 600: 7.95

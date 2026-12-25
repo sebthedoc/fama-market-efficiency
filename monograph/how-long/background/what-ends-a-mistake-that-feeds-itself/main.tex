@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\title{What ends a mistake that feeds itself?\\[4pt]\large The stock that a high price leaves behind, and why the mistake comes back}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v53.10}
+\begin{document}\maketitle
+\begin{abstract}\noindent Some wrong prices win their own believers: the high price itself draws people to the belief that carries it. Such an error can stand for years although many know better, because one who bets against it alone pays and gets nothing. How can such a price fall at once, without news, and why would the same mistake return? We ask this in a simple model. The answer is what the high price has built: houses, new shares, mines. If this stock lasts longer than belief, enough correctors who come at once can press the price down and hold it for a time, until belief has sunk below the stock. Then nobody has to hold it. How high the error must be for this follows from the yearly bill of betting, and no other plan of small correctors can end a lower one. If the stock goes sooner than belief, no such end exists. The slowest learners decide what comes after. If a few of them hold out longer than the stock, the end is only a pause, and the mistake returns with no new cause. In three examples with a limited number of believers and a stock that lasts seven years, and with nobody betting against the price after the first fall, the booms return every 16, 34 and 102 years, and between them there is no error for most of the time. A market with no bettors at all does this by itself. If small correctors foresee the falls and their bill is small, they cut the booms down: in the two examples where this could be computed the error then stayed near its standing level for as long as was computed, with a mean 1.7 and 3 times that with nobody betting. A price that is too low has no end of this kind unless something leaves the market. The model does not say on which day an end comes. All numbers are invented, nothing here has been measured, and no case is offered as support. The proofs were written and read by AI systems.
+\end{abstract}
+
+\section{The question}
+Suppose that a price is too high and that many know it. If the belief that carries it had to be fed by news, it would fade when the news stops. But a high price can feed the belief: it is talked about, it seems to prove the believers right, and it draws in new ones as fast as old ones give up. Then the error can stand with no further cause.
+
+Why do those who know better not end it? Somebody small who bets against such a price pays a bill every year, for borrowing and for the money that is tied up, and gains only if the price falls while the bet is on. If nobody else comes, it does not fall. So staying away is right for each of them, and the error stands.
+
+This gives a puzzle. If staying away is right for each, how can such a price ever fall without news? And if it has fallen, why should it not rise again the next day, since the believers are still there? What the high price has built turns out to answer both.
+
+\section{The model}\label{en:sec:model}
+The model is a plain case of the one in the companion text \emph{When does a wrong price last?}, with one difference that is named below. Prices are counted from the right value, and the error is $e\ge0$.
+
+Believers push the price up by $F$. New ones are won in proportion to the error, and believers give up at the rate $a$ a year. A high price calls out new units, in proportion to the error. They press the price down by $V$ and go out of use at the rate $\omega$:
+\begin{equation}\label{en:eq:FV} \frac{dF}{dt}=-aF+\beta e,\qquad \frac{dV}{dt}=\vk e-\omega V . \end{equation}
+Correctors hold a stake $x\ge0$ against the price, counted by what it takes off. So
+\begin{equation}\label{en:eq:e} e=F-V-x\quad\text{while this is above }0. \end{equation}
+\emph{The price is never below the value.} When units outweigh belief, somebody takes the surplus at the value. This buyer is not in the model, and every end and every pause below rests on this.
+
+A stake costs the bill $h$ a year for each unit and earns what the price falls. (This is the difference: in the companion text a bet also earns a yearly payout, so that correctors hold the price at some level. Here we ask about errors at which that payout is too small to matter.) Correctors are many and small, do not fear risk, have ample money, and come and go freely. Then in any outcome in which nobody is left with a sure gain:
+\begin{itemize}[leftmargin=1.4em]
+\item the error never falls by more than $h$ a year, and it falls by exactly $h$ while $x>0$;
+\item it does not jump at a date that is foreseen. A drop can come only as a surprise;
+\item nobody holds a stake at $e=0$, since there is no fall left that pays.
+\end{itemize}
+
+\emph{How many must be won.} Somebody who believes for $1/a$ years on average wins $n=\beta/a$ others for each unit of error. An error stands still if and only if
+\[ n=n_0:=1+\vk/\omega , \]
+one to replace the believer and $\vk/\omega$ to carry the units. Then $F=n_0E$ and $V=(\vk/\omega)E$ for an error of any height $E$. If the number of possible believers is limited and winning gets harder as it runs out, there is one such height for each $n>n_0$. Below we start from an error that has stood for long.
+
+\section{When can it end without news?}
+\emph{An end} is a date from which on the error is 0 with nobody holding a stake. We ask for ends at a finite date.
+
+\begin{theorem}[no end]\label{en:thm:no} If units come at once and $\omega\ge a$, that is, if they last no longer than belief, no error ends, whatever small correctors do, for every $n>0$, and also if the number of believers is limited.\end{theorem}
+\begin{proof} Suppose the error ends at $T$. No jump is foreseen, so $e$ and $x$ come to 0 together and $F-V=e+x$ comes to 0 from above, with $F=V>0$ at $T$. Write $\tilde\beta\ge0$ for $\beta$, made smaller as believers run out. Then $(F-V)'=-aF+\omega V+(\tilde\beta-\vk)e$. If $\omega>a$, this tends to $(\omega-a)F(T)>0$, so $F-V$ was rising just before $T$, a contradiction. If $\omega=a$, it is $-a(F-V)+(\tilde\beta-\vk)e$, and as $0\le e\le F-V$ it is at least $-K(F-V)$ with a fixed $K$. Such a quantity does not come to 0 in finite time. If the price is brought to the value by a surprise, $x>0$ there, which pays nobody.\end{proof}
+
+Correctors can hold the price down in this case, but only as long as they pay for it. The believers are still more than the units can outweigh.
+
+Now let units last longer than belief, $\omega<a$. Let
+\begin{equation}\label{en:eq:D} \Delta(t)=n_0\mathrm e^{-at}-\frac{\vk}\omega \mathrm e^{-\omega t},\qquad f(t)=\int_0^t\Delta(u)\,du . \end{equation}
+$\Delta(t)$ is what an error of height 1 would be worth $t$ years after the price has been put at the value: the belief that is left less the units that are left. It starts at 1, falls through 0 at
+\begin{equation}\label{en:eq:T1} T_1=\frac{\ln(1+\omega/\vk)}{a-\omega}, \end{equation}
+and stays below 0 from there on.
+
+\begin{theorem}[an end by a drop]\label{en:thm:drop} Let $\omega<a$, let units come at once, and let an error of height $E$ have stood for long with $n=n_0$ and no limit on the number of believers. It can be ended by one unforeseen drop, after which correctors hold a stake until the end, if and only if
+\begin{equation}\label{en:eq:theta} \frac Eh\ge\theta:=\min\Bigl\{T+\frac{f(T)}{|\Delta(T)|}:\ T>T_1,\ f(T)\ge0\Bigr\}. \end{equation}
+The error then drops from $E$ to $hT$ and falls by $h$ a year to 0, with $T$ the first solution of $hf(T)+(E-hT)\Delta(T)=0$. For a small bill $T$ is close to $T_1$, whatever $E$ is.\end{theorem}
+\begin{proof} The rules (\ref{en:eq:FV}) are linear. If the error had been put at the value for good, $F-V$ would be $E\Delta(t)$. So a lasting step of the error by $-D$ at date 0 changes $F-V$ from $E$ to $E-D(1-\Delta(t))$, and a steady fall by $h$ a year is a row of small steps, which takes off another $h(t-f(t))$. With $e=E-D-ht$ and $D=E-hT$,
+\begin{equation}\label{en:eq:x} x(t)=F-V-e=hf(t)+(E-hT)\Delta(t). \end{equation}
+An end asks for $x\ge0$ before $T$ and $x(T)=0$. Up to $T_1$ the first term is above 0 and the second is not below it ($E\ge hT$, since a drop goes down), so $T>T_1$. As $\Delta(T)<0$, $f(T)\ge0$ is needed, and $x(T)=0$ is $E/h=T+f(T)/|\Delta(T)|$. This gives the condition. It is enough: the right side is continuous and goes to infinity as $T$ comes down to $T_1$, so it takes every value from $\theta$ up. Take the first solution $T$, and $t<T$. Where $\Delta(t)\ge0$, $x(t)>0$. Where $\Delta(t)<0$, $x(t)\ge hf(t)+(E-ht)\Delta(t)$, because $E-hT\le E-ht$. This is above 0, since it is so near $T_1$ and first comes to 0 at $T$. After $T$ the error is 0, $F=V$ at $T$, and $F$ falls faster than $V$. So units outweigh belief from then on. As $h$ goes to 0, $E/h$ grows, and the first date at which the right side takes that value comes down to $T_1$.\end{proof}
+
+\begin{table}[ht]\centering\small
+\caption{Ends by a drop. Rates a year. The fourth and the last column are for a bill that is small against the height. Invented numbers.}\label{en:tab:drop}
+\begin{tabular}{@{}cccccc@{}}\toprule
+Belief & Units & New units & Years held & Height needed, & Belief left when nobody\\
+goes at $a$ & go at $\omega$ & $\vk$ & (small bill), $T_1$ & in yearly bills, $\theta$ & holds any more\\ \midrule
+1 & .05 & .1 & 0.4 & 0.9 & 65 \%\\
+.5 & .15 & .3 & 1.2 & 2.7 & 56 \%\\
+.1 & .02 & .05 & 4.2 & 9.3 & 66 \%\\
+.2 & .1 & .02 & 18 & 520 & 3 \%\\
+.5 & .4 & .3 & 8.5 & 799 & 1 \%\\ \bottomrule
+\end{tabular}\end{table}
+
+\emph{What happens.} If the bill is small, after the drop the low price wins few new believers and calls out few new units. The old believers give up, and the old units are still there. When belief has sunk to the units, the stock does what the correctors did. In the first three rows more than half of the belief is still alive at that moment (Table~\ref{en:tab:drop}). So such an end does not show that people have learnt.
+
+The last two rows are different. There the units last only a little longer, or few of them are made, so nearly all belief has to go first, and only an error of hundreds of yearly bills can be ended in this way.
+
+\emph{Can another plan do better?} Correctors might come in several waves, or slowly without any drop, or leave and come back.
+
+\begin{theorem}[no plan ends a lower error]\label{en:thm:plans} In the setting of Theorem~\ref{en:thm:drop}, no plan of small correctors ends an error with $E/h<\theta$.\end{theorem}
+\begin{proof} Let $T$ be the first date after they came at which $x$ is back at 0: the end, or the first time they can all have left. Up to then the error fell by $h$ a year apart from drops $D_j\ge0$ at dates $t_j\le T$, so $\sum_jD_j\le E-hT$. As in (\ref{en:eq:x}), $x(T)=hf(T)+\sum_jD_j\Delta(T-t_j)=0$.
+
+If $f(T)<0$, then $T$ is later than the date $T_{\max}$ at which $f$ comes back to 0. There $T_{\max}+f/|\Delta|=T_{\max}\ge\theta$, and $E/h\ge T$. If $f(T)\ge0$, then $hf(T)\le(E-hT)M$, where $M$ is the largest value of $-\Delta$ up to $T$; so $T>T_1$. Let $s$ be the date at which $\Delta$ is lowest. If $T\le s$, $M=|\Delta(T)|$ and $E/h\ge T+f(T)/|\Delta(T)|\ge\theta$. If $T>s$, $M=|\Delta(s)|$, and $T+f(T)/|\Delta(s)|$ does not fall with $T$, since $|\Delta(T)|\le|\Delta(s)|$. Hence $E/h\ge s+f(s)/|\Delta(s)|\ge\theta$, where $f(s)\ge f(T)\ge0$. So $E$ is already at the border when they can first leave, and what they do later does not matter.\end{proof}
+
+A slow entry without any drop is the special case $E=hT_{\max}$. It exists only if $f$ comes back to 0, that is, if $\omega^2<\vk(a-\omega)$: the stock is large and lasts.
+
+\section{Which day?}
+The error that can end can also stand. If nobody else comes, coming does not pay, however high the error is. So nothing in this model forces the end or picks its day.
+
+\begin{proposition}[the chance of a drop]\label{en:prop:chance} Suppose that a drop from $E$ to $hT$ comes with the same chance $r$ every year, and that this is known. Then $r\le h/(E-hT)$, and the mean time until the error is gone is at least $E/h$.\end{proposition}
+\begin{proof} A bet placed before the drop gains $r(E-hT)$ a year on average and costs $h$. If it gained more than it cost, people would come at once. The mean time is $1/r+T\ge(E-hT)/h+T$.\end{proof}
+
+So a high error of this kind, with a small bill, must be expected to stand for long, although it could go tomorrow.
+
+\section{Who learns last}
+So far all believers gave up at the same rate. Let each new group now hold a share $p>0$ who give up at the slow rate $a_2$, and others who give up at $a_1>\omega$.
+
+\begin{theorem}[the pause]\label{en:thm:pause} If $a_2<\omega$, no end lasts. Without another drop, news or units from elsewhere, the error is above 0 again after at most
+\begin{equation}\label{en:eq:pause} \frac{1}{\omega-a_2}\ln\frac{V}{F_2} \end{equation}
+years, where $V$ is the push of the units and $F_2$ that of the slow believers at the end. The time is close to this if the quick ones learn much faster than the units wear out.\end{theorem}
+\begin{proof} While $e=0$ nobody is won and no unit is made. So $F-V=F_1\mathrm e^{-a_1t}+F_2\mathrm e^{-a_2t}-V\mathrm e^{-\omega t}$, and at the date (\ref{en:eq:pause}) the last two terms are equal and the first is positive. No corrector can prevent it, since holding a stake at $e=0$ pays nobody. If the quick ones learn much faster, their term is small by then.\end{proof}
+
+In general, an end lasts if and only if the belief that is left never again passes the units that are left. In the long run the slowest learners count, and not the average ones. Whether the error can be brought to an end at all, and how long it has to be held, depends on the quick ones too.
+
+\emph{The returns.} What comes after the pause depends on how many people can be won. If their number has no limit, the returns in general grow or die down. If it is limited, they can go on for ever: in a run of 220 random markets they did so in 126 and died down in 94. Figure~\ref{en:fig:returns} and Table~\ref{en:tab:returns} show markets with a limit, in which the returns go on.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}\begin{axis}[width=0.9\textwidth,height=5.2cm,xmin=-20,xmax=175,ymin=0,ymax=8.4,xlabel={Years after the price was pressed to the value},ylabel={Error (standing error $=1$)},axis lines=left,tick align=outside]
+\addplot[thick] table[x=x,y=y]{returns.dat};
+\end{axis}\end{tikzpicture}
+\caption{A mistake that returns with no new cause. The error stands at 1 until year 0, when correctors press it to the value for a few months. After that nobody bets against the price, not even before the falls, and there is no news. Quick believers give up at .8 a year, 5 per cent of each group at .08; units go at .14. Invented numbers.}\label{en:fig:returns}\end{figure}
+
+\begin{table}[ht]\centering\small
+\caption{Returns in a market with a limited number of believers, once they have settled. Units last 7.1 years ($\omega=.14$) in every row; $a_1=.8$, $p=.05$, $\vk=.9$, and each believer wins three times as many as an error needs to stand while few believe. Nobody bets against the price. Invented numbers.}\label{en:tab:returns}
+\begin{tabular}{@{}ccccc@{}}\toprule
+Slow ones & Years between & Times & Top, in & Time without\\ give up at $a_2$ & booms & $\omega-a_2$ & standing errors & error\\ \midrule
+.04 & 15.6 & 1.6 & 5.7 & 78 \%\\
+.08 & 34.1 & 2.0 & 7.4 & 90 \%\\
+.12 & 102 & 2.0 & 7.8 & 96 \%\\ \bottomrule
+\end{tabular}\end{table}
+
+The spacing is neither the life of the units, which is the same in all rows, nor the memory of anybody taken by itself. It is long when the slowest learners give up nearly as fast as the units wear out, roughly like $1/(\omega-a_2)$. And the booms are much higher than the standing error.
+
+\emph{No corrector is needed to start this.} In the three markets of Table~\ref{en:tab:returns} the standing error is itself like a pencil on its tip. If the number of believers is pushed up or down by one per cent (the error then moves by about seven per cent), with nobody betting against the price, the error first comes to 0 within about 2 to 13 years, and the same booms follow, of the same height. So without bettors the mistake does not stand at all in such markets: it comes and goes by itself. These booms end in falls of several standing errors a year, far faster than a small bill. Bettors who see such a fall coming would bet before it, and that changes the course (Section~\ref{en:sec:foresee}). Where the standing error can bear small pushes, a drop as in Theorem~\ref{en:thm:drop} is what could take it away (with a limit on believers computed, not proved).
+
+What carries the returns is always the same: the slow believers, covered by a stock that wears out a little faster than they learn. \emph{So a long quiet time does not show that a mistake has been unlearnt.}
+
+\section{Correctors who see the falls coming}\label{en:sec:foresee}
+Let correctors foresee the whole course, and nothing comes as a surprise. They are still small, do not fear risk and have ample money. Write $g=\max(0,F-V)$ for the error that there would be at a date with nobody holding a stake. Then the error is
+\begin{equation}\label{en:eq:foresee} e(t)=\min_{s\ge t}\bigl[g(s)+h(s-t)\bigr] . \end{equation}
+In words: today's error is the lowest later one that needs no stake, plus the bill for the wait until then. No bet held to a later date may gain, so $e(t)\le g(s)+h(s-t)$ for every $s\ge t$. And whoever holds a stake at $t$ holds it until a date at which none is needed, and up to then the error falls by $h$ a year, so for that $s$ there is equality. As $F$ and $V$ hang on the course of $e$ itself, (\ref{en:eq:foresee}) has to be solved for the whole course at once.
+
+One solution is known at once: the standing error, with nobody betting. It has $g=E$ at every date, so (\ref{en:eq:foresee}) holds whatever the bill. But it starts from an error that nothing has pushed. The courses below start from a push.
+
+\begin{table}[ht]\centering\small
+\caption{The markets of Table~\ref{en:tab:returns} with small correctors who foresee everything. The number of believers is pushed up by one per cent at the start. Bill a year and errors as shares of the standing error; means over the first 168 years. Computed. Invented numbers.}\label{en:tab:foresee}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & & \multicolumn{2}{c}{Nobody bets} & \multicolumn{3}{c}{Correctors foresee}\\
+$a_2$ & Bill & top & mean & top & mean & time above .1\\ \midrule
+.08 & 3 & 7.4 & .31 & 6.9 & .30 & 11 \%\\
+.08 & 1 & 7.4 & .31 & 4.0 & .31 & 16 \%\\
+.08 & .5 & 7.4 & .31 & 2.8 & .29 & 21 \%\\
+.08 & .03 & 7.4 & .31 & 1.4 & .92 & 91 \%\\
+.04 & .5 & 5.6 & .60 & 2.6 & .62 & 49 \%\\
+.04 & .03 & 5.6 & .60 & 1.1 & 1.00 & 100 \%\\ \bottomrule
+\end{tabular}\end{table}
+
+\emph{A large bill} (half the standing error a year or more) does not stop the booms. Their tops are lower, the more so the smaller the bill, and the mean error is about the same.
+
+\emph{A small bill} changes the kind of the course (Table~\ref{en:tab:foresee}, fourth and last row). In the courses computed the booms are gone. After the first swing the error stays within about seven per cent of the standing error up to year 168, and does not come to 0 again. Its mean is about 1.7 times ($a_2=.04$) and 3 times ($a_2=.08$) what it was with nobody betting. In these courses the correctors have steadied an error that would not have stood without them.
+
+A likely reason, which the computation does not show by itself: a boom ends because its height calls out many units at once. Correctors who come before the fall keep the top low, and the burst of units that would have drowned the mistake is never built. But the rare high error has become a lasting one.
+
+\emph{More than one course.} (\ref{en:eq:foresee}) can have more than one solution. At a bill of .03 and $a_2=.08$ two were built from the same start. One falls to 0, booms once to 1.4 and then stays near the standing error (the row of the table). The other never leaves the band from .94 to 1.13 and has a mean of 1.00. Both were built for 170 years. A drop as in Theorem~\ref{en:thm:drop} would be a surprise and is not among these courses.
+
+\section{Units that come late, and prices that are too low}
+\emph{Late units.} Let units arrive $d$ years after the price has called for them. Those that were ordered before the end still come after it. This helps the end.
+
+\begin{theorem}[late units]\label{en:thm:late} Let $n=n_0$ and $d>0$, with no limit on believers. If $\omega=a$, an error that is high enough for the bill can end for good if and only if $d>\ln(1+\omega/\vk)/a$. If $\omega>a$, the same delay and height give a pause, and no end lasts.\end{theorem}
+\begin{proof} Formula (\ref{en:eq:x}) holds as before, with $\Delta(t)=n_0\mathrm e^{-at}-\frac\vk\omega \mathrm e^{-\omega(t-d)^+}$, where $(t-d)^+$ is $t-d$ after date $d$ and 0 before, and with $f$ its integral: old orders keep the stock level for $d$ years. $\Delta$ falls up to $t=d$. From then on, for $\omega\ge a$, the units go at least as fast as belief, so if $\Delta$ is not negative at $d$ it never is. So if $d\le\ln(1+\omega/\vk)/a$, $\Delta\ge0$ always, $x>0$ always for one drop or several, and there is no end. If $d$ is longer, $\Delta$ is below 0 from $\ln(1+\omega/\vk)/a$ up to at least $d$, and for $E/h$ large there is a solution $T$ just after that date, so $T<d$, as in Theorem~\ref{en:thm:drop}. At $T$, $F=V$, and $V$ is the level of the old units. Up to $d$ the units stay at least at that level while belief falls. If $\omega=a$, the old units then fall at the pace of belief, later, so they stay above it, and new ones only add: the end lasts. If $\omega>a$, the last units have come by $T+d$ and go faster than belief, of which some is left, so $F-V$ turns positive again.\end{proof}
+
+With $a=.5$, $\vk=.3$, a delay of 2.5 years and a bill of half a per cent of the error a year, the error is gone after 2.0 years. For $\omega=.5$ it stays away. For $\omega=.6$ it is gone after 2.2 years and back 1.8 years later. With units that come at once there is no end in either.
+
+\emph{A price that is too low.} Let people believe that something is worth less than it is, and let the low price win them others. They push the price down by $F$, which obeys the same rule, so $F>0$ at every date. If no units leave the market because of the low price, nothing outweighs them. \emph{Then small buyers who come for gain can never end such an error; they can only hold it down for as long as they pay.} Something would have to go, such as units that are not replaced, or somebody would have to take units away for good. Such a stock of missing units has a limit that a stock of new ones does not have: no more can be missing than there was.
+
+\section{What it says, and what speaks against it}
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Why such a price stays although many know better:} each who bets alone pays and gets nothing, enough of them must come at once, and nothing tells them when. Where the stock goes sooner than belief, even coming together would not end it.
+\item \emph{Why it may stand longer when the falls are foreseen:} in two examples with a small bill, correctors who saw the falls coming took the high tops away, and the error then stayed near its standing level for as long as was computed.
+\item \emph{Why it can fall without news:} what it has built will outlast enough of the belief. It only has to be held down for a time.
+\item \emph{Why the same mistake can return:} the slowest had learnt too little by the time what covered them wore out.
+\end{itemize}
+
+If the model were right, lasting falls without news would be found where the stock outlasts belief, and not where it goes sooner; for the same number of units for each believer won, more belief would be left at the bottom where the stock lasts longer; and prices that are too low would not recover in this way unless units go. These are orderings and no forecasts. We have looked up no case for this text, and other accounts give the first of them too.
+
+\emph{Against it.}
+\begin{itemize}[leftmargin=1.4em]
+\item Nobody has measured, for one mistake, how fast belief goes, how fast its slowest part goes, and how fast the stock wears out. Until then no case can speak for the model.
+\item Believers here do not see the stock coming, and never look ahead. If they did, there would be less to end.
+\item Studies of buildings put one matter differently. In a model of property markets without believers, endless swings are more likely when buildings do \emph{not} last long, when building takes long and when people do not look ahead \citep[abstract read]{wheaton1999}. Our returns need a stock that outlasts the quick believers but wears out before the slowest have given up. A test must tell these apart.
+\item The section on the end by a drop starts from an error that has stood for long. Such an error can be unstable: with a limit on believers, as in our examples, and also without one when $\omega^2<\vk(a-\omega)$, as in the first three rows of Table~\ref{en:tab:drop}. There, with nobody betting, the smallest push downwards ends it, and the smallest push upwards makes it grow without end. Such an error would hardly be seen standing.
+\item Correctors here do not fear risk and have ample money. Both make coming together easier than it is. A single corrector who is large enough to move the price is left out; the companion text finds that such a one may gain more by keeping the mistake alive.
+\item Theorems \ref{en:thm:drop}, \ref{en:thm:plans} and \ref{en:thm:late} are for believers without a limit in number. With a limit, ends by a drop were found by computing and not proved, and that the returns go on is computed only, as are the courses of Section~\ref{en:sec:foresee}, apart from the standing one. There the courses were found by repeated correction until (\ref{en:eq:foresee}) held to about .001 of the standing error; half the step in time gave the same means for $a_2=.08$ to about .01, and the reader named in Section~\ref{en:sec:known} found the rows of the table again with programs of its own. For $a_2=.12$ and for some bills between .03 and .5 no course was found that settled, and they are left out.
+\end{itemize}
+
+\section{What was known}\label{en:sec:known}
+That betting against a wrong price may pay only if others do so too, so that one which nobody follows can stay, is in \citet[p.~152]{shleifervishny1990}. In \citet{abreubrunnermeier2003} correctors who learn of a bubble one after another ride it, and it ends when enough have left. That units called out by a high price limit how long a bubble lasts is in \citet{glaeser2008supply}. Crises that come because they are expected are an old subject in work on currencies and banks, which we have not read for this text. The model of believers is that of an epidemic, and the stock plays the part of immunity that wears off; that epidemics can return for this reason is known, and we know it from summaries only. We did not find, in a small search, the border between how long the slowest believers and how long the stock last, the height (\ref{en:eq:theta}), or a spacing of returns like $1/(\omega-a_2)$. This says little about whether they are in print.
+
+\emph{How this was checked.} The proofs were written by AI systems. Another AI, which had no part in them, read step by step the notes from which this text was made; it found five false sentences there, a wrong line in the proof of Theorem~\ref{en:thm:no} and a gap in that of Theorem~\ref{en:thm:plans}, for which it gave the proof used here. It then read this text, where the proofs are shortened, and its corrections are entered. The conditions of Theorems~\ref{en:thm:no} and~\ref{en:thm:drop} were compared with direct runs of the rules in random markets. The spacings of Table~\ref{en:tab:returns} come from programs written apart: two agree to 0.2 years, a third to 0.4. The count of 126 and 94 comes from one program and was not repeated.
+
+\bibliographystyle{plainnat}\bibliography{sources}
+\end{document}

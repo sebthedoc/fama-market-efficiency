@@ -1,0 +1,61 @@
+\section{Who holds the cap}\label{wl:sec:cap}
+The condition~\eqref{wl:eq:T} tests errors up to the cap $e_c$, and the cap belongs to the money that corrects. When correctors keep the rule of Section~\ref{wl:sec:condition}, the question is which part of their cap really decides whether a belief that lives on its own error lasts or ends. All example numbers in this section are invented.
+
+For fixed units and lasting money ($\delta=0$), the answer is already in Theorem~6.1 of the first text. In short: With $b$ concave, $Lv<1$, $w(0)>0$, and $b(0)<a$: if $e_0<e_1$, the error goes to zero from every start; if $e_0>e_1$, it goes to zero for $vB(0)<e_1$ and to $\min(e_0,e_2)$ for $vB(0)>e_1$. The amount of money $w(0)$ sets only the time taken to reach $e_0$, not whether the error lasts.
+
+\subsection{Money that may come and go}
+Before asking about the gap between $e_0$ and $e_c$, we treat correctors whose owners may add or withdraw money freely. Let owners ask for a return $r$ on money that would earn $i$ while idle. We use the foresight rule of Section~\ref{wl:sec:expected}: on a foreseen path without jumps, correctors take the full stake when $ye-h-de/dt>0$, none when it is negative, and any stake between when it is zero.
+
+\begin{theorem}[money that may come and go]\label{wl:thm:openmoney}
+Let owners put money in or take it out freely, and let them ask for the return $r$ on money that would earn $i$ while idle. In an outcome where correctors have money and the error rests,
+\[
+e_r = \frac{1}{y}\Bigl(h + \frac{r-i}{L}\Bigr)
+\]
+is the error. On foreseen paths the error is never above $e_r$, and under a condition that we call (A1) ($b$ concave and $\eta$ convex on the errors that can occur, also below zero, with $L(v+\lambda)<1$) nothing lasts if $G<a$ on $[0,e_r]$. So~\eqref{wl:eq:T} holds with $e_r$ in the place of $e_c$. With fixed units, (A1) is not needed.
+\end{theorem}
+\begin{proof}
+At rest, money earns $i+L(ye-h)$. More than $r$ would draw money in without limit; less than $r$ would drive all money out. On a foreseen path, $L(ye-h-de/dt)\le r-i$ at all times, so $de/dt\ge y(e-e_r)$. An error above $e_r$ would therefore grow without bound, which cannot happen. Hence $e\le e_r$ at every moment, so the mean of $e$ is at most $e_r$. Steps~2 and~3 of Theorem~4.1 of the first text then apply and yield $B\to 0$.
+
+With fixed units the proof is simpler and does not need~(A1). Put $m_0=\min(vB,e_r)$. Since $e\le vB$ and $e\le e_r$, we have $e\le m_0$, and because $b$ is not falling,
+\[
+b(e)(1-B) \le b(m_0)\Bigl(1-\frac{m_0}{v}\Bigr) = G(m_0) < a
+\]
+at every moment. So belief falls at all times and dies out. At $e_r$ a steady state exists if $G(e_r)\ge a$, and below it with $x=0$ as in Theorem~\ref{wl:thm:cond}.
+\end{proof}
+
+Thus the drain $\delta$ is replaced by a price: what owners ask above idle interest. There is no swing from money running short, and the outcome is that of ample lasting money with the bill $h+(r-i)/L$.
+
+\subsection{The inner cap}
+When money drains ($\delta>0$) and correctors follow the rule of Section~\ref{wl:sec:condition}, there are two errors: the break-even error $e_0=h/y$, where the bet stops paying its bill, and the cap $e_c=(h+\delta/L)/y$, where money at full stake keeps its size. The next theorem shows that living at the \emph{inner cap} $e_0=h/y$ already suffices for an error to last.
+
+\begin{theorem}[the inner cap]\label{wl:thm:inner}
+Let units be fixed, or answer at any speed $\omega>0$. Let correctors have any starting money $w(0)$, gearing $L$, pay $y$, and drain $\delta$, and keep the rule of Section~\ref{wl:sec:condition}. Let $f_2$ be the largest $e$ with $b(e)(1-e/v)\ge a$, and let $V_1=N(E)$ where $E+N(E)=f_2$ (so $V_1=0$ for fixed units, and $V_1=\rho f_2/(1+\rho)$ if $N(e)=\rho e$). If
+\begin{equation}\label{wl:eq:inner}
+b(e)\Bigl[1-\frac{e+V_1}{v}\Bigr] > a \qquad\text{for some }e\text{ with }0<e\le\frac{h}{y},
+\end{equation}
+then an error lasts from an open set of starts. It may swing.
+
+With fixed units, and $G>a$ just above $e_1$, an error lasts from every start with $vB(0)>e_1$ as soon as $e_1<h/y$. Moreover, $vB$ never falls below $\min(vB(0),h/y,f_2')$, where $f_2'$ is the next error above $e_1$ with $G=a$.
+\end{theorem}
+\begin{proof}
+Let $e$ be as in~\eqref{wl:eq:inner}, and define $B_-$ by $vB_-=e+V_1$. Consider the box
+\[
+B_- \le B \le \frac{f_2}{v}, \qquad 0 \le V \le V_1.
+\]
+Nobody stakes below $e_0$, so the price error is at least $\min(vB-V,e_0)$. We check each side of the box.
+\begin{itemize}[leftmargin=1.4em]
+\item Left side ($B=B_-$): here $vB-V\ge vB_--V_1=e$ and $e_0\ge e$, so the error is at least $e$. Since $b$ is not falling, the growth rate of belief is at least $b(e)(1-B_-)-a>0$.
+\item Right side ($B=f_2/v$): since $V\ge 0$ and $x\ge 0$, the error is at most $vB=f_2$. The growth rate of belief is at most $b(f_2)(1-f_2/v)-a\le 0$.
+\item Top side ($V=V_1$): the error is at most $vB-V_1\le f_2-V_1=E$. Because $N$ is rising, $N(\text{error})\le N(E)=V_1$, so $dV/dt\le 0$.
+\item Bottom side ($V=0$): since $vB\ge e+V_1>0$ and $e_0>0$, the error is at least $\min(vB,e_0)>0$. Hence $N(\text{error})\ge 0=V$, so $dV/dt\ge 0$.
+\end{itemize}
+No motion leaves the box. If the error went to zero inside it, then $V$ would go to zero, nobody would stake, and $vB$ would go to zero, contradicting $B\ge B_-$. So an error lasts from every start in the box, which has an open interior.
+
+With fixed units ($V=V_1=0$), the same argument places the left side of the box at any $vB$ in $(e_1,\min(e_0,f_2'))$. At that level nobody stakes if $e\le e_0$, so $e=vB$ and the growth rate is $G(vB)-a>0$. Hence $vB$ cannot fall below that level.
+\end{proof}
+
+There is a second sufficient case for a lasting error. Suppose units are fixed, money drains ($\delta>0$), and $G$ falls through $a$ at some $e_2$ with $e_0<e_2<e_c$. At the point $(vB=e_2,\,w=0)$, both rates are negative: $G'(e_2)<0$ for belief, and $Ly(e_2-e_c)<0$ for money. So all motions that start near $(vB=e_2,\,w=0)$ come to it, and an error lasts from an open set of starts. With units that answer, the same holds under Proposition~3.3 of the first text.
+
+So with fixed units correctors who drain can end an error only by the part of their cap that the drain adds. The question stays open only for $e_0\le e_1<e_c\le e_2$. (At the boundary $e_1=h/y$, inequality~\eqref{wl:eq:inner} is not strict for fixed units, so Theorem~\ref{wl:thm:inner} does not decide it.) The interval between the two caps has length $\delta/(Ly)$. It is small if money lasts, is highly geared, or is paid well.
+
+Three examples (computed, all with fixed units, draining money, $a=v=1$, and linear $b(e)=b_0+\beta e$). When $b_0=0.7$ and $\beta=5$, the smallest living error is $e_1=0.077$, which lies above $e_0=0.070$; the error died. When $b_0=0.5$, $\beta=4$, and $e_c=0.25$, we have $e_1=0.180>e_0=0.175$; again the error died. When $b_0=0.5$ and $\beta=6$, we have $e_1=0.102<e_0=0.105$; the error lasted.

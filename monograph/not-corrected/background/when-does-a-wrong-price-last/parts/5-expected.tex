@@ -1,0 +1,96 @@
+\section{When the end comes because it is expected}\label{wl:sec:expected}
+So far correctors looked only at today's error. Now they foresee the path of the price. They are small, and at every moment they choose a stake between $0$ and $Lw$. Money that lies idle keeps its size apart from the drain $\delta$. After the start the price moves without jumps, because a jump that everyone foresees would be traded away. The price is never negative, and we take $L(v+\lambda+1)<1$.
+
+A unit staked earns $ye-h-de/dt$ in a year. On a foreseen path the value of a dollar to its owner multiplies gains and losses of the same moment alike, so it drops out of the choice of stake:
+\begin{equation}\label{wl:eq:choice}
+\text{stake all if }\ \frac{de}{dt}<ye-h,\qquad\text{nothing if }\ \frac{de}{dt}>ye-h,\qquad\text{anything if equal.}
+\end{equation}
+The rule of Section~\ref{wl:sec:condition} puts $0$ in the place of $de/dt$. So thinking correctors \emph{wait} while the error rises fast, even when the bet already pays more than its bill, and they stay in while it falls, even below $h/y$. We call a motion that obeys~(\ref{wl:eq:B}), (\ref{wl:eq:price}), (\ref{wl:eq:w}) and~(\ref{wl:eq:choice}) a \emph{foreseen path}. Because nobody stays on the wrong side of a foreseen move, correctors never lose along one:
+\[ \frac{dw}{dt}=Lw\pos{ye-h-\frac{de}{dt}}-\delta w . \]
+
+\begin{theorem}[the condition with thinking correctors]\label{wl:thm:foreseen}
+(i) The steady states are the same as under the rule: $e_c=(h+\delta/L)/y$ is still the cap, and a steady error $e>0$ exists if and only if~(\ref{wl:eq:T}) holds.
+
+(ii) Suppose $G<a$ on $[0,e_c]$, $b$ is concave and $\eta$ is convex on the errors that occur (call this (A1)). Then belief dies out on every foreseen path with any $w(0)>0$, and the error goes to $0$.
+
+(iii) For $\delta>0$, the motions under the rule that stay close to $e_c$ are foreseen paths. In particular, a level that is steady under the rule (for fixed units, or with units that answer) can also be lived with foresight.
+\end{theorem}
+\begin{proof}
+(i) At rest $de/dt=0$, so~(\ref{wl:eq:choice}) coincides with the rule, and money keeps its size if $L(ye-h)=\delta$.
+
+(ii) By~(\ref{wl:eq:choice}), $\ln w$ changes at the rate $L\pos{ye-h-de/dt}-\delta$. Whenever correctors stake all, $Lw=x\le v+\lambda+1$; otherwise $w$ does not grow. Hence $\ln w$ is bounded above. The mean over $[0,T]$ of $\pos{ye-h-de/dt}$ is therefore at most $\delta/L+O(1/T)$. Since $e$ is bounded, the mean of $e$ over $[0,T]$ is at most $e_c+O(1/T)$. This gives the first step of the first text's proof that no standing error implies no lasting error. Steps~2 and~3 of that proof use only $x\ge0$ (and (A1)), so $B\to0$.
+
+To show $e\to0$, consider a spell with $e<e_0$ and $x>0$. Along it $de/dt\le-y(e_0-e)$. Because $e$ is bounded below, the spell must end with $x$ falling to $0$, at a point where $vB-V$ falls at least at the rate $y(e_0-e)$. Once $B$ is close to $0$, this requires $V$ well below $0$ (units catching up). At the end of such a spell we have $e>0$, and $|V|$ shrinks at a rate bounded away from $0$ while it remains that large. After some finite time no such spell can occur, nobody stakes below $e_0$, and the final step of the first text's proof applies.
+
+(iii) Close to a steady level at $e_c$, the quantity $ye-h-de/dt$ is close to $\delta/L>0$, so~(\ref{wl:eq:choice}) asks for the full stake, just as the rule does.
+\end{proof}
+Part~(ii) uses~(A1). The repair without~(A1) for fixed units (Section~\ref{wl:sec:belief}) is proved only for the rule: under foresight, stakes can also stand while $e<h/y$, so the argument near $w=0$ does not carry over as written.
+
+For lasting money ($\delta=0$) the mean of $e$ over a long time is at most $h/y$ for any $w(0)>0$. Waiting can raise the error for a time, and $\int\pos{ye-h-de/dt}\,dt\le L^{-1}\ln(w_{\max}/w(0))$ bounds what remains to be earned, so waiting makes no lasting outcome above the cap.
+
+\subsection{An end that comes because it is expected}
+The cap therefore keeps its place. What foresight breaks is the promise that an error below the cap must stay when a belief lives on its own error. Take fixed units ($V=0$), lasting money ($\delta=0$), and ample wealth: $Lw(0)$ exceeds every stake required on the paths below. Write $f(t)=vB(t)$ for the error without stakes.
+
+\begin{theorem}[the end that comes because it is expected]\label{wl:thm:expected}
+(i) On every foreseen path,
+\begin{equation}\label{wl:eq:path}
+e(t)=\min\Bigl(e_0,\ \inf_{\tau\ge t}\bigl[\,e_0-e^{-y(\tau-t)}(e_0-f(\tau))\,\bigr]\Bigr) .
+\end{equation}
+The error is never above $h/y$, and it lies below $h/y$ as soon as correctors foresee that belief will soon carry less.
+
+(ii) Let $b(0)<a$, let $e_1<e_0=h/y<e_2$ be such that $G=a$ at $e_1$ and $e_2$ only with $G>a$ between them, and let the market rest at the held level $f^*=v(1-a/b(e_0))$. Staying there for ever is a foreseen path. Put
+\[ y_2=\max_{0<e<e_1}\frac{e\,(a-G(e))}{e_0-e} . \]
+If $y>y_2$, there is no foreseen path from any start with $f(0)>e_1$ on which the error ends.
+
+(iii) Keep $e_0$ fixed (so $h=ye_0$) and let $b(e)=b_0+\beta e$. There exists $y_1>0$ such that for every $y<y_1$ there is a second foreseen path from the same resting start: the error drops at once to some $e(0)<e_0$, falls further, correctors leave when it meets $f$, and the error goes to $0$.
+\end{theorem}
+\begin{proof}
+(i) With ample money full stakes never bind, so $de/dt\ge y(e-e_0)$ with equality while $x>0$, and $e\le f$ with equality while $x=0$. If $e>e_0$ at any moment, $e$ would grow without bound, contradicting $e\le f<v$. Hence $e_0-e\ge0$, and $e^{-yt}(e_0-e(t))$ does not rise, is constant while $x>0$, and is at least $e^{-yt}(e_0-f(t))$. Thus $e_0-e(t)$ is the largest value over $\tau\ge t$ of $e^{-y(\tau-t)}(e_0-f(\tau))$, or $0$ if none is positive. That is~(\ref{wl:eq:path}).
+
+(ii) At $e=e_0$ and $f=f^*$, the stake is $x=v(G(e_0)-a)/b(e_0)>0$ and~(\ref{wl:eq:choice}) holds with equality, so staying at rest is a foreseen path. Suppose a path with $f(0)>e_1$ ends at $0$. While $x=0$ and $e_1<f\le e_0$, belief grows, so $f$ can cross $e_1$ only during a spell with $x>0$. Such a spell cannot last for ever, because $de/dt=y(e-e_0)$ would send $e$ below every bound. Take the end of such a spell of $x>0$, at some $e=f<e_0$ ($e=e_0$ would stay for ever by~(\ref{wl:eq:path})). There $x$ falls to $0$ and $de/dt=y(e-e_0)$, so the slope of $f$ is at most $y(e-e_0)$; and because $x\ge0$ just after, it is not smaller either. Hence
+\begin{equation}\label{wl:eq:touch}
+e\,(G(e)-a)=-y(e_0-e) .
+\end{equation}
+Since the left side is not negative between $e_1$ and $e_0$, we must have $e<e_1$. This forces $y\le y_2$.
+
+(iii) Start from $f^*$ with $e(0)=\epsilon$ and continue with $de/dt=y(e-e_0)$ as if stakes of either sign were allowed. Fix $\epsilon\in(0,e_1)$. As $y\to0$, the error stays near $\epsilon$ as long as desired, while $f$ moves toward $v(1-a/b(\epsilon))<\epsilon$ (or to $0$) because $G(\epsilon)<a$. So $f$ crosses $e$. On the other hand, for $\epsilon=y^2$, the error passes $0$ after a time of about $y/e_0$, before $f$ has hardly moved; after that $e<0<f$, with no crossing.
+
+Let $\epsilon^*$ be the largest lower bound of those values from which upward to $\epsilon$ a crossing always occurs. From $\epsilon^*$ the curve of $e$ touches the curve of $f$ at some $e>0$ without crossing it. Then~(\ref{wl:eq:touch}) holds at the touch, and $x>0$ beforehand. For linear $b$, the function
+\[ \Theta(e)=e\,(a-G(e))-y(e_0-e) \]
+is a cubic with $\Theta(0)<0$, $\Theta(e_1)<0$, and at least one zero above $e_1$; in any case it has at most two zeros in $(0,e_1)$. Having $x\ge0$ on both sides of the touch means it is the lower zero. Below that zero $\Theta<0$, so $f$ falls more slowly than $y(e_0-e)$; nobody wants to stake, and $f$ goes to $0$ since $G<a$. Every condition of~(\ref{wl:eq:choice}) holds along the path.
+\end{proof}
+The proof gives more: whenever some start $\epsilon<e_0$ leads to a crossing, a second path exists, because $\epsilon=0$ never crosses and~(\ref{wl:eq:touch}) with $e<e_0$ forces $e<e_1$. For given figures, the existence of a second path is therefore settled by testing $\epsilon$.
+
+\emph{In words.} A corrector who holds the bet pays the bill and collects the payout. At $h/y$ the two are equal. If the error is going to vanish, the corrector gains that fall as well. So correctors bid the error down today until the fall still to come just makes up for a payout below the bill. The lower error starves belief, and the end comes. Nobody has to agree on anything, and no corrector loses. Those who hold the thing do: the price falls at once.
+
+The mechanism needs a belief that lives on its own error ($b(0)<a$) and a bet that pays slowly against the rate at which people forget. If $b(0)>a$, it cannot happen: belief grows again at small errors.
+
+\subsection{Computed examples}
+All numbers below are invented, with $a=v=1$ and linear $b(e)=b_0+\beta e$. For each case the table gives the smallest living error $e_1$, the largest $y$ for which a second foreseen path from the resting level was found, the bound $y_2$ of Theorem~\ref{wl:thm:expected}, and properties at half of that largest $y$: the error right after the drop, the held stake $x^*$, the largest stake on the way down, and the time until correctors leave.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\hline
+$(b_0,\beta,e_0)$ & $e_1$ & max $y$ & $y_2$ & $e(0)$ & $x^*$ & peak $x$ & exit time \\
+\hline
+(0.5, 4, 0.19) & 0.180 & 0.223 & 0.248 & 0.114 & 0.016 & 0.093 & 5.7 \\
+(0.5, 4, 0.30) & 0.180 & 0.077 & 0.095 & 0.096 & 0.112 & 0.315 & 7.8 \\
+(0.5, 6, 0.15) & 0.102 & 0.090 & 0.128 & 0.058 & 0.136 & 0.228 & 8.6 \\
+(0.7, 5, 0.10) & 0.077 & 0.072 & 0.098 & 0.045 & 0.067 & 0.122 & 12.6 \\
+(0.9, 3, 0.10) & 0.051 & 0.014 & 0.017 & 0.028 & 0.067 & 0.139 & 35.4 \\
+(0.5, 4, 0.50) & 0.180 & 0.038 & 0.048 & 0.092 & 0.100 & 0.508 & 8.5 \\
+\hline
+\end{tabular}
+\end{center}
+Between $y_1$ (or the largest $y$ found) and $y_2$ nothing is proved: $y>y_2$ excludes the second path, and small $y$ guarantees it. With $a$ as the unit, the bet must pay slowly against belief: $y$ lies between about $0.01$ and $0.22$ in these examples. A guess was ruled out on the way: a second path does not require $R>y+D$ at the held level (the condition to begin with a small step). In the last row $R-D=-0.540$ is negative, yet the path exists and starts with a jump.
+
+\subsection{A third outcome, and what the theorem does not say}
+For $b(0)<a$ and $y<y_1$, one set of figures admits three outcomes: small beginnings die; the error rests at the cap $e_0$; and, from the same start as the held error, the end comes because it is expected. The first two were present under the rule. The third needs foresight. A lasting error above the cap by waiting does not exist (Theorem~\ref{wl:thm:foreseen}).
+
+So under foresight~(\ref{wl:eq:T}) still says when an error can stay, and it no longer promises that an error below the cap does stay. For $b(0)<a$ and $y<y_1$, nothing in the figures chooses between staying and ending. Which expectation wins is an open question, and this text does not answer it.
+
+What Theorem~\ref{wl:thm:expected} also does not say is that an error which has rested for years will end later on a path that everyone foresaw. By~(\ref{wl:eq:path}), once $e=e_0$ on a foreseen path, it stays there. A later end requires a shift in expectations that nobody foresaw. If people assign a chance to a sudden end beforehand, the value of a dollar again matters for the choice of stake; that case is left open. For $b(0)>a$, or $y>y_2$, (\ref{wl:eq:T}) stands as before.
+
+\subsection{What was already in print}
+The idea of crises that occur because they are expected, with more than one equilibrium, is in \citet[pp.~189--194]{obstfeld1994}; Flood and Garber (1984) is discussed there as well, and was read only through Obstfeld's restatement. One starting point leading to two paths, one set by history and one by expectations, appears in Krugman (1991) and Matsuyama (1991), both known to us from search summaries only. In other settings, adding small private noise or shocks often removes multiplicity and leaves one outcome: see \citet[pp.~587--588]{morrisshin1998} and \citet[pp.~163--164]{burdzyfrankelpauzner2001}, as well as Frankel and Pauzner (2000), known from a search summary only. Theorem~\ref{wl:thm:expected} assumes full foresight without noise; we have not tested whether both paths survive noise. Finally, when correctors learn of a mispricing at different times and need others to join, they wait instead of acting at once \citep{abreubrunnermeier2002,abreubrunnermeier2003}. So a joint end here must not be read as saying that a mispricing ends immediately. The combination here, an end driven by a belief that lives on its own error with no threshold number of actors, was not found where we looked.

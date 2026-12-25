@@ -8,16 +8,16 @@
   "sections": "3960916eec0dd3d3f36481cf786fd499f9e5dd5577a9365a3f4eed72d2209e0a"
  },
  "how-large": {
-  "edition": "v53.8",
-  "sections": "9bf441508eec9e8d76ac288077d975ebddc69d8b382e4781a073fab7c26045c8"
+  "edition": "v53.10",
+  "sections": "22281861fd87623aea4573d193dfe742ce3f0a7b64be46ef0f39117faa536b76"
  },
  "how-long": {
   "edition": "v53.8",
   "sections": "ab5b4a0151fcae2a58912385bcbdeedc945258405ea188d73136c5d3c61bdc23"
  },
  "introduction": {
-  "edition": "v53.2",
-  "sections": "089606f7c262f841cf7c4fe45fdccd0a4cb6486046a7efe3e861cb46e0732c49"
+  "edition": "v53.10",
+  "sections": "c987195163050966caa8ff2d4d4fcab7feace9b0cbca48bfac817e2e17476ed1"
  },
  "learning": {
   "edition": "v53.5",
@@ -28,8 +28,8 @@
   "sections": "0352b5515e3af935fd3368019b7cf6e9b74a8fe7b52446d2d2324d3d20d23e88"
  },
  "not-corrected": {
-  "edition": "v53.8",
-  "sections": "49ad40dbafebbcce905e3a84e6e36cf6cdcb4200d2a4f9a0431ff078fd7521a6"
+  "edition": "v53.10",
+  "sections": "572f8386ea4280d43b42f8c2dd63c19fcb1fb95802eed7763c78f607dbf7fbb3"
  },
  "open": {
   "edition": "v53.8",

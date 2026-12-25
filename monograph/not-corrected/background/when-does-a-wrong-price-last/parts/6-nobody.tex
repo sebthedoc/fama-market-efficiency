@@ -1,0 +1,106 @@
+\section{Why nobody ends what would be cheap to end}\label{wl:sec:nobody}
+Where new units outlast the belief that called them out, a held error can be cheap to end once and for good. A small corrector cannot do it alone. A large one could, and would gain by it, but gains more by keeping the mistake alive. This section shows why, for markets where newcomers are won by the high price itself ($c(e)=\gamma e$) and units answer at once and in a straight line. Believers win nobody by talk here ($b=0$): the price wins $c(e)$ newcomers for each person not yet won. So this is not the model of Section~\ref{wl:sec:condition} but the other way of winning people in the first text. While $e=F-V-x>0$,
+\[ \frac{dF}{dt}=\gamma e\Bigl(1-\frac Fv\Bigr)-aF,\qquad \frac{dV}{dt}=\varkappa e-\omega V,\qquad \frac{dw}{dt}=x\Bigl(ye-h-\frac{de}{dt}\Bigr)-\delta w . \]
+Units outlast belief if $\omega<a$. Here the growth of demand counts too: where demand grows, extra units are taken up sooner, and $\omega$ is more than the rate of wear. For correction to keep alive an error that would have ended without it, by Theorem~5.2 of the first text, makers must also answer strongly enough: $\varkappa/\omega>\omega/(a-\omega)$. (Its proof needs $n_0<n\le n_0^2(1-\omega/a)$ with $n_0=1+\varkappa/\omega$ and $n=\gamma/a$, and there is such an $n$ only then.) The numbers in the examples are invented: $a=0.5$, $\varkappa=0.3$, $\omega=0.1$, $v=20$, $\gamma=3$, $e_0=0.5$, $h=0.1$, and $y=0.2$. At the held level $e_0=0.5$, the resting state is $F^*=60/23$ (about $2.609$), $V^*=1.5$, and $x^*=14/23$ (about $0.609$).
+
+\subsection{The plan to end it, and its bill}
+Suppose somebody wants the right price and not gain. Starting from a held state $(F^*,V^*)$ with $\omega<a$, press the error to $e=0$ at once and keep it there until belief has sunk below the extra units.
+
+\begin{proposition}[cost of ending the error]\label{wl:prop:endbill}
+If $\omega<a$ and $V^*>0$, holding $e=0$ from $(F^*,V^*)$ requires a starting stake of $F^*-V^*$, ends the error after
+\[ T_0=\frac{\ln(F^*/V^*)}{a-\omega} \]
+years, and costs a total holding bill of
+\[ h\biggl[\frac{F^*}{a}\bigl(1-e^{-aT_0}\bigr)-\frac{V^*}{\omega}\bigl(1-e^{-\omega T_0}\bigr)\biggr] . \]
+\end{proposition}
+\begin{proof}
+While $e=0$, no newcomers are won and no extra units are made. Hence $F(t)=F^*e^{-at}$ and $V(t)=V^*e^{-\omega t}$. Because $\omega<a$, $V$ catches up to $F$ at the unique time $T_0$ where $F^*e^{-aT_0}=V^*e^{-\omega T_0}$, which gives $T_0=\ln(F^*/V^*)/(a-\omega)$. At every $t\in[0,T_0]$, keeping $e=0$ requires the stake $x(t)=F(t)-V(t)$, which begins at $F^*-V^*$ and reaches $0$ at $T_0$. Integrating $hx(t)$ from $0$ to $T_0$ yields the bill.
+\end{proof}
+In the example $T_0=1.383$ years and the bill is $0.0667$ once. Holding the error at $e_0=0.5$ takes a bill of $hx^*=0.0609$ in every year, for ever, and the pay on the error covers just this bill. So ending takes hardly more than one year of holding, but nothing pays it back to somebody small.
+
+\emph{For good only if nobody holds on longer than the units last.} Here all people give up at one rate. Let a few give up more slowly than extra units vanish, at a rate $a_2<\omega$. While $e=0$ their push falls like $e^{-a_2t}$ and $V$ like $e^{-\omega t}$, so in the end their push is the larger one. Then the price rises above the value again if nobody holds it, and the end was a pause. Units that are ordered before and come late can work the other way.
+
+\begin{proposition}[how large the bill can be]\label{wl:prop:billbound}
+Let $\omega<a$, and let the error be held at $e_0$ with the stake $x^*>0$. The bill for ending it is less than that for $(1+e_0/x^*)/a$ years of holding.
+\end{proposition}
+\begin{proof} While $e=0$, $F-V$ changes at the rate $-aF+\omega V=-a(F-V)-(a-\omega)V<-a(F-V)$. So the sum of $F-V$ over time is less than $(F^*-V^*)/a=(e_0+x^*)/a$. The bill is $h$ times this sum, and a year of holding takes $hx^*$.\end{proof}
+Here $1/a$ is the time for which a believer stays on average. The bound is large where the stake that holds the error is small, that is, where the held error is close to the one that would stand by itself.
+
+\subsection{One large corrector}
+A small corrector who keeps betting below $e_0$ loses money and moves nothing. One large corrector can end the error and gain. At $e_0$ the small ones buy back what the large one sells, so the large one takes over their stake $x^*$ at the price $1+e_0$, sells $e_0$ more on the way to the value at $1+e_0/2$ on average, and buys all back at the value. This brings
+\[ e_0x^*+\tfrac12e_0^2-\text{the bill of Proposition~\ref{wl:prop:endbill}}, \]
+which is above zero whenever $y\le a/2$, since by Proposition~\ref{wl:prop:billbound} the bill is less than $ye_0(e_0+x^*)/a$. In the example it is $0.363$, once.
+
+Yet ending is not the best way to gain. First let nobody else correct. Consider \emph{quick rounds} that move between the uncorrected error $F-V$ (with nothing staked) and a low error $e_{\mathrm{low}}\in[0,\bar e]$, keeping the mean error at $\bar e$. Write $x^*(\bar e)=F^*(\bar e)-V^*(\bar e)-\bar e$ for the steady stake at $\bar e$.
+
+\begin{proposition}[profit from quick rounds]\label{wl:prop:rounds}
+In the limit of quick rounds around the resting state $(F^*(\bar e),V^*(\bar e))$ of a mean error $\bar e$, the annual profit is
+\[ x^*(\bar e)\Bigl[(\bar e-e_{\mathrm{low}})\bigl(\gamma(1-F^*(\bar e)/v)-\varkappa\bigr)+ye_{\mathrm{low}}-h\Bigr] . \]
+\end{proposition}
+\begin{proof}
+Write $F^*=F^*(\bar e)$ and $V^*=V^*(\bar e)$. During a round, the corrector sells on the way from $F-V$ down to $e_{\mathrm{low}}$ and buys back on the way from $e_{\mathrm{low}}$ back up to the new, lower $F-V$. The trading gain equals $(F-V-e_{\mathrm{low}})$ times the fall of $F-V$ during the low-error spell, less the holding bill. At $e_{\mathrm{low}}$, $F-V$ falls at the rate
+\[ aF^*-\omega V^*-e_{\mathrm{low}}\bigl(\gamma(1-F^*/v)-\varkappa\bigr) . \]
+At rest with mean error $\bar e$, we have $aF^*-\omega V^*=\bar e\bigl(\gamma(1-F^*/v)-\varkappa\bigr)$. Substituting this into the rate of fall gives $(\bar e-e_{\mathrm{low}})(\gamma(1-F^*/v)-\varkappa)$. The stake held during the low-error spell is $F^*-V^*-e_{\mathrm{low}}$. Because the mean error is $\bar e$, the share of time spent at $e_{\mathrm{low}}$ is $x^*(\bar e)/(F^*-V^*-e_{\mathrm{low}})$. Multiplying the gain per unit time at $e_{\mathrm{low}}$ by that share cancels $F^*-V^*-e_{\mathrm{low}}$ and adds $ye_{\mathrm{low}}-h$ per unit of $x^*(\bar e)$, yielding the formula.
+\end{proof}
+Because the formula is linear in $e_{\mathrm{low}}$, pushing all the way to $e_{\mathrm{low}}=0$ beats holding at $\bar e$ whenever $\gamma(1-F^*(\bar e)/v)-\varkappa>y$. In the invented example, the best quick rounds earn $1.17$ a year at a mean error $\bar e$ of about $1.0$, twice the error that small correctors hold (computed). 
+
+This needs that the small ones who held the error are gone. If they are there, the error cannot rise above $e_0$. Then the rounds go below it.
+
+\begin{proposition}[rounds beside small correctors]\label{wl:prop:beside}
+Let $\omega<a$, $y<a$ and $e_0=h/y$, and let small correctors with ample money stake above $e_0$ and close below it. Let one large corrector press the error from $e_0$ to $0$ for a share $\sigma$ of the time, $0<\sigma<1$, in quick rounds, with $\sigma$ so small that $F^*(\bar e)-V^*(\bar e)\ge e_0$ at $\bar e=(1-\sigma)e_0$ (every small $\sigma$ is, where the small ones hold the error with a stake above zero). This brings
+\[ \sigma e_0\bigl[(a-y)F^*(\bar e)-(\omega-y)V^*(\bar e)\bigr]\text{ a year},\qquad \bar e=(1-\sigma)e_0 , \]
+and this is above zero whenever the small ones alone would hold the error at $e_0$.
+\end{proposition}
+\begin{proof} In quick rounds $F$ and $V$ rest at their values for the mean error $\bar e$. The large corrector sells at $e_0$ what the small ones buy back, and sells and later buys back the last $e_0$ units between $e_0$ and $0$ at the same prices. While the error is 0, nobody is won and nothing is made, so $F-V$ falls at the rate $aF^*-\omega V^*$, and this fall is bought back at the value. It was sold at $e_0$. So the gain is $\sigma e_0(aF^*-\omega V^*)$ a year. The stake is $F^*-V^*$ for the share $\sigma$ of the time, and its bill is $\sigma h(F^*-V^*)$ with $h=ye_0$. The difference is the formula. At rest $F^*(\bar e)/\bar e=\gamma/(a+\gamma\bar e/v)$ falls in $\bar e$ while $V^*(\bar e)/\bar e=\varkappa/\omega$ is fixed. As $F^*>V^*$ at $e_0$, this holds at $\bar e<e_0$ too. With $a-y>0$ and $a-\omega>0$ the bracket is more than $(a-y)V^*-(\omega-y)V^*=(a-\omega)V^*>0$.\end{proof}
+In the example the best such rounds bring about $0.12$ a year (computed). A steady gain in every year is in the end more than any gain that comes once. So in every market of this kind with $\omega<a$ and $y<a$, one who does not discount the future gains more by keeping the mistake than by ending it. Two limits belong to this. One who discounts strongly may prefer to end it. And quick rounds do not keep themselves steady: one who does not watch $F$ and $V$ may lose the mistake.
+
+\subsection{Many small correctors who foresee}
+With foresight, many small correctors can end the mistake together without any one of them losing.
+
+\emph{Lasting money ($\delta=0$).} Holding at $e_0=0.5$ is a foreseen outcome: no unit gains or loses. A joint drop is a second outcome. The error falls at once from $0.5$ to $0.149$, follows $e_0(1-e^{-y(T-t)})$, and reaches $0$ after $T=1.76$ years (computed). The stake never falls below $0$ on the way. This is for a price that cannot fall below the value. If it can, the units left over press it below, betting still pays there, and from the same start the end is another one: the error drops at once to about $0$, and correctors are out after $2.5$ years at an error of $-0.33$ (computed). This is a computed example with units of the second path in Theorem~\ref{wl:thm:expected}, whose existence with units is not proved there.
+
+\emph{Money that drains ($\delta>0$).} Under the rule, money lasts until the simple date $\ln(Lw(0)/x^*)/\delta$. In the table the money at the start allows a stake of $Lw(0)=10$. Under foresight, holding to that date is not an outcome, because the price would rise from the last day on, and all would want to be out before. On the path where no unit loses, the error leaves $e_0$ strictly earlier along the zero-profit curve $de/dt=y(e-e_0)$. All money is staked well before the simple date, the peak error is around $3$ instead of about $8$, and the money earns a positive return on the way down (computed).
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\hline
+Drain $\delta$ & Simple date & All staked from & Meets the value & Peak error \\
+\hline
+0.02 & 140.0 & 88.5 & 92.5 & 2.89 \\
+0.05 & 56.0 & 35.7 & 40.0 & 3.13 \\
+0.10 & 28.0 & 18.3 & 22.9 & 3.45 \\
+\hline
+\end{tabular}
+\end{center}
+At the date in the fourth column the price first meets the value, with all money staked. $F$ is then still above $V$, so the price would jump back if all closed, and at the value holding does not pay. So in the last stretch correctors close step by step along $de/dt=y(e-e_0)$, and the mistake ends at about $93.5$, $40.9$ and $23.4$ years (computed, for a price that cannot fall below the value).
+
+The simple date therefore holds for correctors who follow the rule, and is too late for correctors who foresee.
+
+\subsection{Which error does more harm}
+What buyers pay too much is received by someone else, so it is a transfer rather than a loss to everyone together. Units built in vain are a real loss. The table compares a boom that ends (lasting $7$ years with a peak of $10$) with an error held steady at $0.1$, $0.5$, or $1$ (computed).
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Measure & Boom (7 yr, top 10) & Held at 0.1 & Held at 0.5 & Held at 1 \\
+\hline
+Sum of error, 50 years & 40 & 5 & 25 & 50 \\
+Sum of error, 200 years & 40 & 20 & 100 & 200 \\
+Sum of square, 50 years & 285 & 0.5 & 12.5 & 50 \\
+Sum of square, 200 years & 285 & 2 & 50 & 200 \\
+\hline
+\end{tabular}
+\end{center}
+Write $A_0$ for the sum of the boom's error and $Q_0$ for the sum of its square. Over a horizon $T$, a held error $e_0$ has a larger sum if and only if $e_0T>A_0$, that is, $e_0>A_0/T$; it has a larger sum of squares if and only if $e_0^2T>Q_0$, that is, $e_0>\sqrt{Q_0/T}$. Both borders are immediate from integrating $e_0$ and $e_0^2$ over $[0,T]$ (proved).
+
+\emph{Units built in vain} are proportional to the sum of the error ($\varkappa$ times it). By this measure, the held error is worse over $50$ years if held above $0.79$, over $200$ years if held above $0.20$, and eventually at every height (computed).
+
+\emph{Square waste} arises when building costs more the more is built and the extra units have some use. By this measure, the border is $2.4$ over $50$ years, above the $1.67$ at which the error would stand by itself, so no held error is worse. Over $200$ years the border is $1.19$. These figures are for this market only. Held at $0.5$, it takes $1{,}141$ years to cause as much square waste as the boom (computed).
+
+At last every held error is worse by both measures, but this can take very long. To say simply that correction does harm would go too far.
+
+\subsection{What it says, and what was already in print}
+The question about such a market is less ``is there enough money to correct?'' than ``does anybody go on when the bet no longer pays?'' To hold needs somebody for ever, and pays them just their bill. To end needs somebody once, who goes on when the bet no longer pays.
+
+The principle that agents with foresight act before the simple date of exhaustion, so that no foreseen loss occurs, is already in \citet{salanthenderson1978}, \citet{krugman1979}, and \citet[pp.~193--194]{obstfeld1994} (with Flood and Garber 1984 read through Obstfeld). In those models the whole reserve is taken at one instant; the smooth departure path with believers and units here was not found where we looked. For a large trader who gains by letting a price move further before trading back, see \citet{brunnermeierpedersen2005} on predatory trading; there are no believers in their model, and a large corrector who keeps a belief alive for gain was not found where we looked.

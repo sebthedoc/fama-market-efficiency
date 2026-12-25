@@ -1,0 +1,58 @@
+\section{When the value can only be learned}\label{s:sec:learned}
+
+A house in an ordinary street has others like it beside it, and a price that is far too high stands out. A whole market, or a firm with an idea that nobody had before, has nothing equal beside it. Everybody sees its price and what it pays out. Nobody sees how fast the payouts will grow in the long run, and on that the value depends. If such a price is twice the value, what would tell anybody so? Only the payouts, year after year. This section asks when anybody bets against an error of this kind while it grows, and what is left of it later.
+
+The thing pays out for ever. Its value is $W$, its price $P$, and the error is $x=1-W/P$, the part of the price that is error: 0.5 means twice the value and 0.8 five times. Each year it pays the share $d$ of its value. The return that investors ask for is $d$ plus the growth of the value. A corrector sells short, that is, borrows the thing, sells it and pays its payouts to the lender. A bet must bring $A$ a year for each unit of money in it before anybody makes it: the lending fee, the bill, and the pay for a risk that cannot be hedged. We take $0\le A<d$. The correctors have ample money. In all examples $d$ is 3.5 per cent and $A$ is 0.5 per cent. These numbers are invented.
+
+\subsection{While the error grows}
+
+Suppose first that a corrector does know the value. Whoever is short is spared the return that the price is too high to give, which is $dx$ a year. But if the error grows meanwhile, the price rises faster than the value, and the short seller loses by it.
+
+\begin{theorem}[an error that grows fast keeps correctors away]\label{s:thm:grows}
+Let the error lie between 0 and 1 and rise at the rate $\dot x$, and let those who know the value also expect that, with a chance of $n$ a year, the whole error ends at a stroke. At any moment at which
+\[ \dot x\;>\;\frac{(d+n-A)^2}{4(d+n)} \]
+a short sale brings less than $A$ a year on average, whatever the size of the error.
+\end{theorem}
+
+\emph{Proof.} The price is $W/(1-x)$. So a holder receives the growth of the value, and besides $\dot x/(1-x)$ from the growth of the error and $d(1-x)$ in payouts. What is asked for is the growth of the value plus $d$. The short seller gains the difference, $dx-\dot x/(1-x)$. The end at a stroke takes the share $x$ off the price and adds $nx$ a year on average. So the bet brings $A$ or more only if $\dot x\le\big((d+n)x-A\big)(1-x)$. The right side is a square in $x$ with the roots $A/(d+n)$ and 1, and halfway between them it is largest, with the value in the theorem. \hfill$\square$
+
+If no end is in sight, the border is 0.0064 a year, less than a fifth of the payout $d$. An error that takes two years to go from 40 to 50 per cent of the price (from 1.67 to 2 times the value) grows by 0.05 a year, nearly eight times as fast. A bet held during such a rise does not bring what it must even for somebody who knows the value, unless they give the end a chance of more than about 17.5 per cent a year, which means that they expect it within some six years. Doubt has no part in this. That bubbles which end in a crash can go together with rational buyers is known \known{\citealp{blanchardwatson1982}, abstract read}, and that it can be unwise to bet against an error that others will push further is known too \known{\citealp{delong1990}}. For an error of a given size the condition is that of Dilip Abreu and Markus Brunnermeier: an informed trader sells when the chance of the end, times the share of the price that is error, reaches the growth of the price beyond the interest \known{\citealp{abreubrunnermeier2003}, read in lecture notes on it}. The theorem adds the payouts and the bill, and from them a speed above which no size of the error is enough. It leaves out the risk that the bet cannot hedge, except as a fixed part of $A$, and it is about a bet held while the error grows. Someone who can wait for the top does better, if they can tell the top.
+
+\subsection{Once it has stopped growing}
+
+Now let the error stand still at $x_0$, and let believers hold the price at its first multiple of the value as long as nobody bets. The correctors do not know the value. They start from the thought that the price is right, give or take. In numbers: what a bet against such a price brings a year is for them normally distributed around zero, with the standard deviation $\tau$. The payouts grow unevenly, by $v$ a year (a standard deviation). If $N$ things share the mistake, and $c$ is the share of the unevenness that is common to all of them, put
+\[ T_0=\Big(\frac v\tau\Big)^2\Big(c+\frac{1-c}N\Big). \]
+
+\begin{proposition}[the doubt and the bill]\label{s:thm:doubtbill}
+Let the correctors weigh the evidence by Bayes' rule, and let them count only what a bet earns while the price stays the same multiple of the payouts. Then in the median history, $t$ years after the error opened, the error is
+\[ x(t)=\min\Big\{x_0,\;\frac{T_0}{T_0+t}\,x_0+\frac Ad\Big\}. \]
+\end{proposition}
+
+\emph{Proof.} At the first price a bet brings $dx_0$ a year. The payouts of $t$ years show it with the variance $(v^2/t)(c+(1-c)/N)$, so in the median history the correctors believe in $dx_0\,t/(T_0+t)$. If the price falls until the error is $x$, the payout yield rises by $d(x_0-x)$, which everybody sees, and what a bet is believed to bring falls by as much. They sell until it is $A$. That gives the formula. As long as less than $A$ is believed at the first price, nobody sells. The price is a monotone function of the noise, so the median goes over into the median. \hfill$\square$
+
+The first term is doubt. It fades slowly, as one over time. The second is the bill, and it does not fade. With $v$ at 10 per cent and $\tau$ at one point, $T_0$ is a hundred years.
+
+The formula is a first estimate and not the last word. The price is a curved function of what people believe about growth, so doubt alone lifts it, and a short seller has to pay for that \known{the convexity: \citealp[Corollary~2]{pastorveronesi2003}, read in the version of 2002}. If correctors count this too, the price has to be computed. The first small bets then come a little sooner, but the price comes down later than the formula says, as Table~\ref{s:tab:learned} shows.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{5.6cm}rrrrrr@{}}\toprule
+Years since the error opened & 10 & 25 & 50 & 100 & 200 & 400 \\ \midrule
+Opens at 2 times the value & 2.00 & 1.99 & 1.94 & 1.77 & 1.54 & 1.36 \\
+\quad by the formula & 2.00 & 2.00 & 1.91 & 1.65 & 1.45 & 1.32 \\[2pt]
+Opens at 5 times the value & 4.99 & 4.76 & 4.07 & 2.84 & 1.88 & 1.49 \\
+\quad by the formula & 5.00 & 4.61 & 3.09 & 2.19 & 1.69 & 1.43 \\ \bottomrule
+\end{tabular}
+\caption{Price over value in the median history, when the value can only be learned from the payouts. In the end both come to 1.17, which is the bill alone. $d=3.5$, $v=10$, $\tau=1$ and $A=0.5$ per cent a year, one thing without others like it. Invented numbers \numbers{} \ours{the first and third row from an equation solved in two ways that agree; the others from Proposition~\ref{s:thm:doubtbill}}.}\label{s:tab:learned}
+\end{table}
+
+Three things follow from the formula. More money does not shorten the doubt, since all correctors see the same payouts. Other things of the same kind do shorten it, if people know that they are of one kind and if their payouts do not move together. And trust in prices keeps the wrong ones alive: $T_0$ goes with one over the square of $\tau$. The more often prices of a kind are right, the more rightly people trust them, and the longer the rare wrong one lasts. Nobody makes a mistake by that.
+
+\subsection{What it means, and what it does not}
+
+Before the outcome one can ask four things about a price: what the thing pays out, how unevenly its payouts grow, how many others there are like it, and whether anything (an exchange, a last payment) will ever settle the matter. In the model a large and lasting error belongs to a thing that pays little and unevenly, that has few like it, and that nothing settles, at a time when people have reason to think that the world has changed. Those who hold to the value from before the error, and think that growth has not changed, bet as soon as $x$ passes $A/d$, if the error has stopped growing.
+
+This is a model, and much is left out. $\tau$ has not been measured by anybody we know of. The normal prior matters far from its middle: if most prices are thought to be right and a few far off, large errors go sooner than small ones. If growth itself keeps changing, old payouts lose their worth and the error can stay above the bill for as long as believers would hold the price up. If the believers give up first, the error ends without any corrector. A thing that ends within some years is judged much sooner than one that pays for ever. And while growth is in doubt a fair price may itself stand above the value at the true growth, so an outsider could not say how much of $x$ to call a mistake. We have not held this section against published studies.
+
+\subsection{What was known, and by whom}
+
+Lawrence Summers showed that a large and slowly fading error can hide in returns for longer than any record we have, and that those who see it could not prove it \known{\citealp{summers1986}, pp.~596--598}. Fischer Black wrote that we can never know how far a price is from value \known{\citealp{black1986}, p.~533}. To start from the thought that prices are right and let data speak against it is \v{L}ubo\v{s} P\'astor's way of choosing a portfolio \known{\citealp{pastor2000}, read in part}. That what one learns grows as $t/(T_0+t)$ is ordinary weighing of evidence. That many small mistakes without a link are traded away, while a common one is not, is in De Long, Shleifer, Summers and Waldmann \known{\citealp{delong1990}, p.~707}. In what we opened we did not find the speed in Theorem~\ref{s:thm:grows}, for which only two short searches were made, nor the doubt and the bill side by side, for which there was a longer one. That is no proof of absence, and some works that may have them were not opened. The proofs and programs are by an AI, and there has been no human check.

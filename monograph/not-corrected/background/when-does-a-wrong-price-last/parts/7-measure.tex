@@ -1,0 +1,57 @@
+\section{What one would have to measure}\label{wl:sec:measure}
+The condition~(\ref{wl:eq:T}) can be rewritten as a growth rate that one can, in principle, observe.
+
+\begin{proposition}[the condition as a growth rate]\label{wl:prop:growth} At any moment, with the error $e$ and the extra units $V$,
+\begin{equation}\label{wl:eq:growth} G(e)-a = \frac{1}{B}\frac{dB}{dt} + \frac{b(e)\bigl(x+V-N(e)\bigr)}{v} . \end{equation}
+\end{proposition}
+\begin{proof} From~(\ref{wl:eq:price}) we have $vB=e+V+x$, so $1-B=1-(e+V+x)/v$. Putting this into~(\ref{wl:eq:B}) and comparing with~(\ref{wl:eq:G}) gives
+\[ \frac{1}{B}\frac{dB}{dt} = b(e)\Bigl(1-\frac{e+N(e)}{v}\Bigr) - \frac{b(e)\bigl(x+V-N(e)\bigr)}{v} - a = G(e)-a-\frac{b(e)\bigl(x+V-N(e)\bigr)}{v}. \]
+Rearranging yields~(\ref{wl:eq:growth}). \end{proof}
+
+Two uses follow at once:
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{A one-sided test that needs neither $x$ nor $b$.} If belief is seen to grow at an error $e$ no larger than $e_c$, at a time when units have at least caught up ($V\ge N(e)$), then $G(e)>a$ and~(\ref{wl:eq:T}) holds. Shrinking belief shows nothing by itself, because the stakes $x$ may be the reason.
+\item \emph{The clean case.} When no correctors are in ($x=0$) and units have settled ($V=N(e)$), $G(e)-a$ is the growth rate of belief itself. With $N=\rho e$, the error moves the same way (at the same rate if units follow fast, and faster at first if they lag). So~(\ref{wl:eq:T}) asks: does an error no larger than $e_c$, left alone, grow?
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.37\textwidth}p{0.28\textwidth}@{}}
+\hline
+Quantity & How to observe & What it decides \\
+\hline
+The cap: bill $h$, payout $y$; whether correctors' money shrinks or grows at a steady error & Costs and payouts; flows and gains of their funds in calm times. The error at which their money just keeps pace with outside demand is $e_c$ & Which errors count \\
+Growth rate of belief at several error sizes below $e_c$, above all at small ones & Surveys or holdings by person on at least two dates in each state; count newcomers and leavers apart (leavers per believer give $a$, newcomers per believer give $b(e)(1-B)$) & $b(0)$ against $a$, $e_1$, the side of~(\ref{wl:eq:T}) \\
+$B$, or the share of people who could still be won & The same & $b(e)$ from newcomers per believer \\
+$\rho$: long-run units added per unit of error over units demanded per unit of price & Makers' answer to past price rises and price elasticity & $N(e)$, and with it $e_1$ \\
+$x$, the stakes against the error & Short positions & (\ref{wl:eq:growth}) when belief shrinks \\
+$\ell=Lx$: how much correctors must buy back when the price rises by one & Forced buying after losses & Steadiness in Theorem~6.2 of the first text and Theorem~\ref{wl:thm:both}, and danger near $\ell=1$ \\
+The way back after a knock: fade, speed, and swing & Small shocks unrelated to belief & Roots $p$ of~(\ref{wl:eq:cubic}), so steadiness without $b'$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{The order of questions}
+First compare $b(0)$ with $a$: does belief spread when there is no error to feed it? If yes, an error lasts, and only its size, near $\min(e_c,e_2)$, remains. If no, compare $e_1$ with $h/y$ and $e_c$:
+\begin{itemize}[leftmargin=1.4em]
+\item If $e_1>e_c$, the error ends (under the assumptions of Theorem~\ref{wl:thm:cond} and the first text).
+\item If $e_1<h/y$, it lasts under the rule with fixed units. With units that answer this is not enough, and condition~(\ref{wl:eq:inner}) of Theorem~\ref{wl:thm:inner} takes its place. Here is an example with invented numbers: $a=v=1$, $b_0=0.5$, $\beta=8$, $\rho=1.5$, $\omega=0.1$, and $h/y=0.5$. Then $e_1=0.11$, below $h/y$, and yet the error died from every start tried (computed).
+\item Between $h/y$ and $e_c$, with $e_2>e_c$, the outcome is a matter of speeds (Theorems~\ref{wl:thm:gap} to~\ref{wl:thm:both}).
+\end{itemize}
+With fixed units and $b(e)=b_0+\beta e$, $e_1$ is the smaller solution of $(b_0+\beta e)(1-e/v)=a$.
+
+\subsection{Five traps}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item A market resting at one level reveals $b$ at that level only, where $b(e)(1-B)=a$ holds whatever $b(0)$ is. A lasting error shows that~(\ref{wl:eq:T}) holds and says nothing about how small an error would die. One needs times when the error is small.
+\item Markets where an error has lasted are selected by having lasted. Growth rates from them are too high for the question.
+\item The error $e$ is known only where the true value is known, so where it is paid out or bounded.
+\item A steady error at the cap looks the same whether correctors hold it or belief could carry no more. The difference is whether $x$ is zero or positive.
+\item By Theorem~\ref{wl:thm:expected}, for $b(0)<a$ and small $y$, a change of expectation alone can end an error with no change in the parameters. An end does not disprove~(\ref{wl:eq:T}).
+\end{enumerate}
+
+\subsection{What is missing today}
+We asked whether the condition can already be decided for some kind of market from published studies, without going in a circle. It cannot, for any of the kinds we looked at, in the work that we opened or saw summarized. Some parts can be bounded: what limits betting against a price, roughly how fast holders leave, and in some cases how makers answer. Three numbers that decide the inequality are missing. One is how many others a believer wins by talk while the price is about right, $b(0)$, and how this rises with the error. The second, where the price also wins newcomers by itself (the form of the condition in the first text), is how many people the height of the price wins, apart from its recent rise. The third is how far the price would go if everybody believed, $v$. Where studies estimate several of these together, they use prices or returns to do so, and so cannot test a statement about prices. We name no market as one where an error must last or end.
+
+How large would a survey have to be for the first number? A rough reckoning of ours: suppose that belief spreads 1.5 times as fast as it is given up. To see that it spreads faster, one would ask the same people in three yearly waves, about 1,500 of them for shares, 7,300 for homes and 8,400 for bitcoin. This takes published rates of leaving, assumes that the price itself wins nobody, and accepts a miss in one case of five. The true numbers are probably larger.
+
+\emph{What would refute the model for a market.} Two things would: a long steady error clearly above $e_c$ with correctors in it whose money is neither ruined nor shut out, or a belief with $b(0)<a$ that starts from almost nothing without a push.

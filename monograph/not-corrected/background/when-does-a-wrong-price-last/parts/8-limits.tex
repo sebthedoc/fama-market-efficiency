@@ -1,0 +1,43 @@
+\section{Limits, what was known, and what has been checked}\label{wl:sec:limits}
+\subsection{Limits of the model}
+The model is stylized and all numerical examples use invented figures. Newcomers are won by believers alone except in Section~\ref{wl:sec:nobody}, where the price wins them directly. All people share one rate of giving up $a$ and one rate of being won $b(e)$. Correctors have the same bill $h$, payout $y$, drain $\delta$, and stake limit $L$ (where they differ, the smallest $e_c$ counts). They only bet against the error, never with it, and in Section~\ref{wl:sec:expected} they foresee the whole price path without noise. Believers do not sell in fear when the price falls; if they did, ending a held mistake would be cheaper than in Section~\ref{wl:sec:nobody}. In Section~\ref{wl:sec:nobody} the units answer at once and in a straight line, and a corrector who wants the right price must know the value and be sure that no new push comes.
+
+\emph{Loans.} Believers here buy without loans. A note of Chapter 13 puts debt into the condition. There, with loans above half the price, an error can live by boom and break although no error can stand still, if the market forgets. That note is still being read.
+
+\emph{Outside the assumptions.} Two AI teams that were not shown our formulas built such markets from accounts of cash and units, and found the main results again. (This was done for the condition and the theorems of the first text, not for the theorems that are only here.) They then broke the assumptions one at a time (all computed). The border between an error that lasts and one that ends hardly moved when units came up to four years late, or when there were two kinds of believers a little apart. It moved when demand was somewhat curved, or when correctors staked less than all they could. And it failed in these cases:
+\begin{itemize}[leftmargin=1.4em]
+\item demand curved so that high prices were never reached;
+\item news in the value, where believers take it for error: it destroyed errors that would have lasted;
+\item large jumps of the price again and again, which ruined correctors with little money;
+\item belief pushed up from outside again and again;
+\item a small group that never gives up: then a small error stays;
+\item correctors who wait for a larger error before they bet: then an error below that size stays.
+\end{itemize}
+
+\subsection{The 43 published findings}
+After all outcomes were known, we asked how well a wider account, of which this model is the core, fits 43 published findings that speak against results in this book. Read strictly it fits 6, fits 6 in part, and does not fit 31. It explains none of the 43 better than an account already in print. The individual studies that speak against the model, covering weak unit responses, dearer correcting, entry of new correctors, small groups in the laboratory, and heterogeneous traders, are listed in the first text and are not repeated here.
+
+\subsection{What was known in print}
+Nothing in this text is claimed to be new or first. We record only what we did and did not find where we looked, and how far each work was read.
+
+The ecological pattern of the spruce budworm and the epidemic model of partial immunity are in the first text \citep{clarkjonesholling1979,pulliametal2007}.
+
+So are works on slow supply, on limits to prices, on measures that backfire and on beliefs that spread by meetings. Works on ends that come because they are expected are in Section~\ref{wl:sec:expected}. Those on leaving before the simple date, and on one large trader, are in Section~\ref{wl:sec:nobody}. Credit for the thought that foresight moves the end forward belongs to \citet{salanthenderson1978}, \citet{krugman1979} and Flood and Garber (1984), and for crises that come because they are expected to \citet{obstfeld1994} and earlier work named there.
+
+\emph{Not found where we looked:} the condition~(\ref{wl:eq:T}); the cap inequalities and bounds of Theorems~\ref{wl:thm:inner} to~\ref{wl:thm:both} and~\ref{wl:thm:expected}; a self-fulfilling end of a wrong price where belief lives on its own error and no critical number of traders has to act together; and a proof in any field read here that partial control with ample means keeps an outbreak alive (the budworm finding is a simulation). Gaps remain: most works were read in passages or abstracts, several could not be opened, citation lists were not followed exhaustively, and a textbook search on epidemiology was not completed.
+
+\subsection{What is not shown}
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item Nested cycles in Theorems~\ref{wl:thm:gap} and~\ref{wl:thm:unitflow} are not excluded (none was seen).
+\item Units that answer and money that drains together, with $b(0)<a$ and an unsteady level: between~(\ref{wl:eq:inner}) and~(\ref{wl:eq:T}) the motion lives in three variables, and a single curve need not decide.
+\item Foresight with scarce money and $\delta>0$: which large swings can be foreseen, and whether waiting can begin one.
+\item Theorem~\ref{wl:thm:expected} with units that answer: formula~(\ref{wl:eq:path}) holds with $f=vB-V$ by the same proof, while the existence of the second path is not proved in general (Section~\ref{wl:sec:nobody} gives one computed example).
+\item A sudden end at a random time. Then a dollar's value at different moments matters, people hold back money for later, and the mean argument of Theorem~\ref{wl:thm:foreseen} does not carry over as it is.
+\item One large corrector who accounts for the price effect in the general model of Sections~\ref{wl:sec:cap} to~\ref{wl:sec:expected}.
+\item In Section~\ref{wl:sec:nobody}, one set of invented figures is used, with straight-line immediate unit response and newcomers won only by the price, and with one rate of giving up. A few people who hold on longer than the units last turn the end into a pause. Whether the conclusions hold with talk ($b(0)>a$), delayed units, or curved responses is not shown here.
+\end{enumerate}
+
+\subsection{How far this has been checked}
+Every theorem in Sections~\ref{wl:sec:cap} to~\ref{wl:sec:expected} and formula~(\ref{wl:eq:growth}) were derived again after repairs by an AI reader that had not written them. It found no theorem false and asked for eight changes of wording, all entered in the source. An earlier AI reader wrote independent checks and caught the case $e_2<e_c$, the reading of Theorem~\ref{wl:thm:expected}, and the first step of the measuring order. The claim that a second path in Theorem~\ref{wl:thm:expected} needs $R>y+D$ at the held level was given up after the last row of its table refuted it. Numerical checks accompany this text in \texttt{programs/}.
+
+The results of Section~\ref{wl:sec:nobody} were made by a team of AI sessions whose members attacked each other's work. The main figures were computed again by another session. A further one read the section's source strictly. It made eleven corrections, all entered, and added Propositions~\ref{wl:prop:billbound} and~\ref{wl:prop:beside} and the gain from ending once. These three were followed again by two sessions, of which the second found that Proposition~\ref{wl:prop:beside} needs a small share $\sigma$; this is entered. That session also read the words of the whole text against the sources. The report behind the end of Section~\ref{wl:sec:measure} was read strictly too. No human referee has seen any of this work.

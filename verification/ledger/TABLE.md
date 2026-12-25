@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5788 items, 11069 records.
+5833 items, 11149 records.
 
 | State | Items |
 |---|---:|
-| verified | 2784 |
+| verified | 2814 |
 | passed, not tied to the public text | 1816 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
-| repaired, wording only | 127 |
-| repaired, not read again | 14 |
+| repaired, wording only | 131 |
+| repaired, not read again | 23 |
 | partial | 111 |
-| changed | 141 |
+| changed | 143 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -23,6 +23,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
 | `chapter:monograph/how-large` | Chapter 7 in v52.0 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 15 |
+| `chapter:monograph/introduction` | Chapter 1, Introduction, in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 4 |
 | `chapter:monograph/markets` | Chapter 13, the comparison: second reading | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `chapter:monograph/open` | Chapter 14, Open questions, in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `chapter:monograph/seeing-wrong` | Chapter 3 in v52.0 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 6 |
@@ -142,6 +143,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.1/pages/chapters-7-and-14-and-what-changed` | The pages of Chapters 7 and 14, and the lines on what changed for Chapters 5 to 8, 12 and 14 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 4 |
 | `v53.1/pages/chapters-8-and-11` | The pages of Chapters 8 and 11: new words | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 4 |
 | `v53.1/predictions-page/first-fifteen` | The page of predictions: the first fifteen files | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
+| `v53.2/chapter-1/changed-places` | Chapter 1: gap, rational bubble, and correctors who end their own pay | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-11/changed-places` | Chapter 11: what teaches a crowd (11.9.5), and pointers | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-13/changed-places` | Chapter 13: eight replacements | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-14/changed-places` | Chapter 14: shorter sentences, and the results on free entry | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
@@ -2893,9 +2895,18 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
 | `chapter:monograph/how-long` | Chapter 8: reading of the sentences changed for the section on evidence (8.1.1, 8.2.5, 8.3.1, 8.3.5, 8.3.7, 8.3.8, 8.3.10, 8.5, README) | source-check | 2026-12-25 20:26 | claude-opus-5-6 | pass-with-changes | 5 |
+| `fast-moves/background/when-nobody-knows/text` | The words outside the theorems of the background text When nobody knows | proof-read | 2026-12-26 00:43 | claude-opus-5-6 | pass-with-changes | 1 |
+| `fast-moves/sections/3b-nobody` | Sections 9.3.2, Orders that mean nothing, and 9.3.3, How fast can a wrong price fall, and how much comes back? | proof-read | 2026-12-26 00:39 | claude-sonnet-5-6 | pass-with-changes | 1 |
+| `seeing-wrong/background/least-wait/text` | The words outside the theorems of the background text Why an absurd price cannot be refuted in time | proof-read | 2026-12-26 01:02 | claude-opus-5-6 | pass-with-changes | 1 |
 | `ta:thm:line` | Theorem 5 of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass-with-changes | 1 |
 | `ta:thm:private` | Theorem 5' of the background text Two accounts for the least error | own-derivation | 2026-12-25 22:31 | claude-opus-5-6 | pass-with-changes | 1 |
 | `v53.0/chapters-6-8-14/self-ending` | Reading of the new sentences on correctors who end their own pay | proof-read | 2026-12-25 19:59 | claude-sonnet-5-6 | pass-with-changes | 1 |
+| `w:thm:both` | The theorem on both crowds of the background text Who stays to correct? | proof-read | 2026-12-26 00:43 | claude-opus-5-6 | pass-with-changes | 2 |
+| `wn:thm:alike` | The theorem on one common question of the background text When nobody knows | proof-read | 2026-12-26 00:39 | claude-sonnet-5-6 | pass-with-changes | 2 |
+| `wn:thm:ask_bound` | The theorem on when it pays to ask of the background text When nobody knows | proof-read | 2026-12-26 00:39 | claude-sonnet-5-6 | pass-with-changes | 2 |
+| `wn:thm:best_plan` | The theorem on the best plan with a cost of speed of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass-with-changes | 1 |
+| `wn:thm:shape_bounds` | The theorem on the shape of booms and slumps of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass-with-changes | 2 |
+| `wn:thm:sq_doubt` | The theorem on the square of the doubt of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `y:lem:end` | The lemma on the end of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass-with-changes | 1 |
 | `y:prop:prompt` | The proposition on prompt units of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | fail | 1 |
 | `y:thm:both` | The theorem on both sides of the value of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass-with-changes | 1 |
@@ -2967,6 +2978,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `evidence/what-keeps-right/4.K` | When nothing is paid out (Section 4.3.12), held against published studies | source-check | 2026-12-25 19:32 | claude-opus-5-6 | partial | 1 |
 | `evidence/who-pays/10.A` | Chapter 10 held against published studies: A limit on what all who know can earn together | source-check | 2026-12-25 19:19 | claude-opus-5-6 | pass-with-changes | 1 |
 | `evidence/who-pays/10.B` | Chapter 10 held against published studies: Rare great news pays little on average | source-check | 2026-12-25 19:19 | claude-opus-5-6 | pass-with-changes | 1 |
+| `fast-moves/background/when-nobody-knows/tables` | The tables of the background text When nobody knows | numbers | 2026-12-26 00:43 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `fe:cor:small` | Small-charge comparison | own-derivation | 2026-12-24 13:00 | not recorded | pass-with-changes | 1 |
 | `fg:thm:det` | Proof text | own-derivation | 2026-12-24 13:09 | not recorded | pass-with-changes | 2 |
 | `fl:thm:B` | Theorem fl:thm:B: sharpness in the seasoned market | proof-read | 2026-12-24 16:24 | not recorded | pass-with-changes | 1 |
@@ -2989,6 +3001,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ng:thm:discrete` | Theorem ng:thm:discrete: exact-pricing approximate equilibria | proof-read | 2026-12-23 20:55 | not recorded | pass-with-changes | 1 |
 | `not-corrected/background/can-more-correction-keep-a-price-wrong/text` | The words outside the theorems of the background text Can more correction keep a price wrong? | proof-read | 2026-12-26 00:29 | claude-opus-5-6 | pass-with-changes | 1 |
 | `not-corrected/background/what-keeps-an-error-alive/text` | The words outside the theorems of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass-with-changes | 1 |
+| `not-corrected/background/who-stays-to-correct/text` | The words outside the theorems of the background text Who stays to correct? | proof-read | 2026-12-26 00:43 | claude-opus-5-6 | pass-with-changes | 1 |
 | `numbers:w2-announced-table-r147` | Table of errors under announced rules (all five rows) | numbers | 2026-12-25 07:30 | not recorded | pass-with-changes | 1 |
 | `nw:prop:sep` | Separate traders | proof-read | 2026-12-24 22:26 | not recorded | pass-with-changes | 1 |
 | `ob:rem:why` | Remark ob:rem:why: comparison with Theorem~\ref{sa:thm:small} | own-derivation | 2026-12-24 16:17 | not recorded | pass-with-changes | 1 |
@@ -3023,6 +3036,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `source:precedent-closed-form-knowledge-in-parts` | Search for a precedent of the closed form behind 1.19 | source-check | 2026-12-25 00:52 | claude-opus-5-6 | partial | 1 |
 | `source:settled-published-numbers` | Published numbers quoted against the source files | source-check | 2026-12-24 22:47 | not recorded | pass-with-changes | 1 |
 | `sw:cor:peak` | Short form in the core text: conditions beside the full version | source-check | 2026-12-25 12:00 | claude-opus-5-6 | pass | 4 |
+| `t:sec:wait` | Section 3.5.4, Why an absurd price cannot be refuted in time | proof-read | 2026-12-26 01:02 | claude-opus-5-6 | pass-with-changes | 1 |
 | `ts:thm:small` | Small lambda theorem (a), (b), (c) | own-derivation | 2026-12-24 10:56 | not recorded | pass-with-changes | 1 |
 | `two-limits/tl:thm:given` | Two limits: given number of correctors and the border corollary | proof-read | 2026-12-24 22:27 | claude-opus-5-6 | pass-with-changes | 1 |
 | `uq:thm:iota0` | (U2) at iota = 0 | own-derivation | 2026-12-24 11:47 | not recorded | pass-with-changes | 1 |
@@ -3035,6 +3049,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `vt:st:26` | vt:st:26 | proof-read | 2026-12-24 17:12 | not recorded | pass-with-changes | 1 |
 | `w4/pointers` | Cross references after the new order | proof-read | 2026-12-25 07:34 | not recorded | pass-with-changes | 1 |
 | `w5/letters` | Letters, marks and numbers of work 5 | proof-read | 2026-12-25 07:39 | not recorded | pass-with-changes | 1 |
+| `wn:ex:doubt_binary` | The example with two values of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `working:s51-breakdown#one-large-corrector` | Whether one large corrector can wake a dead market | own-derivation | 2026-12-24 23:37 | not recorded | pass-with-changes | 1 |
 | `xt:eq:general` | General equation and route-two text | own-derivation | 2026-12-24 14:18 | not recorded | pass-with-changes | 1 |
 | `y:thm:noeager` | The theorem that eagerness beyond one adds nothing of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass-with-changes | 1 |
@@ -3294,7 +3309,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ch:thm:gauss` | Normal news, by the date (Theorem 4.6) | proof-read | 2026-12-25 08:13 | claude-opus-5-6 | pass | 2 |
 | `ch:thm:lease` | Work 6: a lease for the horizon, part (i) | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 4 |
 | `ch:thm:two` | Two values that switch, by the date (Theorem 4.7) | proof-read | 2026-12-25 08:13 | claude-opus-5-6 | pass | 3 |
-| `chapter:monograph/introduction` | Chapter 1, Introduction, in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 4 |
 | `chapter:monograph/markets/bonds` | Chapter 13, bonds: second reading | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
 | `chapter:monograph/markets/currencies` | Chapter 13, currencies: second reading | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
 | `chapter:monograph/markets/houses` | Chapter 13, houses: second reading | proof-read | 2026-12-25 20:16 | claude-opus-5-6 | pass | 2 |
@@ -4349,6 +4363,12 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `lv:prop:bin` | Proposition lv:prop:bin | proof-read | 2026-12-25 19:17 | claude-opus-5-6 | pass | 2 |
 | `lv:thm:K` | Theorem lv:thm:K: sharp constant for every finite state space | proof-read | 2026-12-25 19:26 | claude-opus-5-6 | pass | 3 |
 | `lv:thm:ver` | Theorem lv:thm:ver: verification | proof-read | 2026-12-25 19:26 | claude-opus-5-6 | pass | 3 |
+| `lw:lem:delta` | The lemma on the growth that a price asks for of the background text Why an absurd price cannot be refuted in time | own-derivation | 2026-12-26 00:20 | claude-opus-5-6 | pass | 1 |
+| `lw:prop:against` | The proposition on the record of those who bet against of the background text Why an absurd price cannot be refuted in time | proof-read | 2026-12-26 00:42 | claude-opus-5-6 | pass | 2 |
+| `lw:prop:along` | The proposition on a price said to be right all along of the background text Why an absurd price cannot be refuted in time | own-derivation | 2026-12-26 00:42 | claude-opus-5-6 | pass | 1 |
+| `lw:prop:good` | The proposition on which side has the good record of the background text Why an absurd price cannot be refuted in time | proof-read | 2026-12-26 00:42 | claude-opus-5-6 | pass | 2 |
+| `lw:prop:never` | The proposition on proof that comes too late of the background text Why an absurd price cannot be refuted in time | own-derivation | 2026-12-26 00:42 | claude-opus-5-6 | pass | 1 |
+| `lw:thm:wait` | The theorem on the least wait of the background text Why an absurd price cannot be refuted in time | proof-read | 2026-12-26 00:42 | claude-opus-5-6 | pass | 2 |
 | `ma:cor:T` | Corollary with capacity | proof-read | 2026-12-25 12:18 | claude-opus-5-6 | pass | 2 |
 | `ma:lem:cont` | Continuity lemma | proof-read | 2026-12-25 19:17 | claude-opus-5-6 | pass | 3 |
 | `ma:lem:forget` | Repaired part of ma:lem:forget | proof-read | 2026-12-25 11:59 | claude-opus-5-6 | pass | 2 |
@@ -5536,7 +5556,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.1/chapter-12/changed-places` | Chapter 12: "What works on the mistake itself?" | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/chapter-14/changed-places` | Chapter 14: a known rule that stops paying (14.8), and a failed idea (14.10) | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/chapter-8/changed-places` | Chapter 8: reading of the four changes for v53.1 (8.3.5 twice, 8.3.8, Table 8.1) | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
-| `v53.2/chapter-1/changed-places` | Chapter 1: gap, rational bubble, and correctors who end their own pay | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-10/changed-places` | Chapter 10: entries D6, B5, C15, C16 and 1 of v532/apply.py | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-12/changed-places` | Opponent reading of coherence_fixes.json | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/chapter-2/changed-places` | Chapter 2: rational bubble, and the error beside 63 per cent | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
@@ -5689,12 +5708,16 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w6/s9-s10/sentences` | True as sufficient conditions. | proof-read | 2026-12-25 11:05 | claude-opus-5-6 | pass | 3 |
 | `w6/terms-of-reference` | Work 6: terms of reference | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 2 |
 | `w6/wording-changes` | Introduction item 1 lacks the quadratic cost (correction 5). | proof-read | 2026-12-25 11:05 | claude-opus-5-6 | pass | 3 |
+| `w:cor:rule` | The corollary on money or patience of the background text Who stays to correct? | proof-read | 2026-12-26 00:43 | claude-opus-5-6 | pass | 2 |
 | `w:prop:hide` | Proposition 4.1: free correctors hide what large falls would teach | own-derivation | 2026-12-25 20:45 | claude-opus-5-6 | pass | 1 |
 | `w:prop:only` | Proposition 7.2: only one such equilibrium | own-derivation | 2026-12-25 21:19 | claude-opus-5-6 | pass | 2 |
 | `w:thm:again` | Theorem 7.1: pushes that come again and again | own-derivation | 2026-12-25 21:19 | claude-opus-5-6 | pass | 2 |
+| `w:thm:end` | The theorem on an end or a return of the background text Who stays to correct? | proof-read | 2026-12-26 00:43 | claude-opus-5-6 | pass | 2 |
 | `w:thm:four` | Theorem 5.1: four paths that tell | own-derivation | 2026-12-25 20:45 | claude-opus-5-6 | pass | 1 |
+| `w:thm:mean` | The theorem on the mean error of the background text Who stays to correct? | proof-read | 2026-12-26 00:43 | claude-opus-5-6 | pass | 2 |
 | `w:thm:new` | Theorem 6.1: a crowd with newcomers | own-derivation | 2026-12-25 20:45 | claude-opus-5-6 | pass | 1 |
 | `w:thm:one` | Theorem 3.1: one path of prices cannot tell what teaches | own-derivation | 2026-12-25 20:45 | claude-opus-5-6 | pass | 1 |
+| `w:thm:remedy` | The theorem on what removes the mistake of the background text Who stays to correct? | proof-read | 2026-12-26 00:43 | claude-opus-5-6 | pass | 2 |
 | `wa:cor:small` | Small-error corollary | own-derivation | 2026-12-25 12:25 | claude-opus-5-6 | pass | 4 |
 | `wa:lem:A` | Lemma wa:lem:A | proof-read | 2026-12-25 19:17 | claude-opus-5-6 | pass | 3 |
 | `wa:prop:block` | Watched agent: block proposition and wa:lem:A | own-derivation | 2026-12-25 12:25 | claude-opus-5-6 | pass | 3 |
@@ -5742,6 +5765,28 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `wi:thm:wait` | Restatement: conditions beside the full version | source-check | 2026-12-25 12:04 | claude-opus-5-6 | pass | 3 |
 | `wk:cor:two` | Repaired part of wk:cor:two | own-derivation | 2026-12-25 11:59 | claude-opus-5-6 | pass | 4 |
 | `wk:thm:main` | Bound with the leading constant sqrt 2 | own-derivation | 2026-12-25 12:25 | claude-opus-5-6 | pass | 4 |
+| `wn:cor:cap_ever` | The corollary on ever passing a level of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
+| `wn:cor:cap_turned` | The corollary with the bound turned round of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
+| `wn:cor:hf_plateau` | The corollary on the first fall after a plateau of the background text When nobody knows | proof-read | 2026-12-26 00:39 | claude-sonnet-5-6 | pass | 2 |
+| `wn:prop:cap_ev_bound` | The bound on the evidence from a capped knower of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
+| `wn:prop:longshot_fate` | The proposition on long shots with one fate of the background text When nobody knows | proof-read | 2026-12-26 00:39 | claude-sonnet-5-6 | pass | 2 |
+| `wn:prop:rule_class` | The proposition on which rules leave no trace of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
+| `wn:prop:shape_reversion` | The proposition on what the showing takes back of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
+| `wn:prop:tm_rational` | The proposition on doubt under the linear rule of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
+| `wn:prop:tm_sharpe` | The proposition on what a corrector who sees through it earns of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
+| `wn:thm:cap` | The theorem on the cap that doubt sets of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
+| `wn:thm:contra_ev` | The theorem on what the corrector gives away of the background text When nobody knows | proof-read | 2026-12-26 00:39 | claude-sonnet-5-6 | pass | 2 |
+| `wn:thm:contra_rn` | The theorem on a corrector without fear of risk of the background text When nobody knows | proof-read | 2026-12-26 00:39 | claude-sonnet-5-6 | pass | 2 |
+| `wn:thm:doubt_unravel` | The theorem that doubt unravels the error of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
+| `wn:thm:errors_differ` | The theorem that the errors differ of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
+| `wn:thm:ev_split` | The theorem on where the evidence sits of the background text When nobody knows | proof-read | 2026-12-26 00:39 | claude-sonnet-5-6 | pass | 2 |
+| `wn:thm:false_value` | The theorem on the value that people believe in of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
+| `wn:thm:hf_rebound` | The theorem on what comes back of the background text When nobody knows | proof-read | 2026-12-26 00:39 | claude-sonnet-5-6 | pass | 2 |
+| `wn:thm:hf_speed` | The theorem on how fast an error can fall of the background text When nobody knows | proof-read | 2026-12-26 00:39 | claude-sonnet-5-6 | pass | 2 |
+| `wn:thm:kind_corr` | The theorem that a whole kind errs together of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
+| `wn:thm:root_n` | The theorem that the largest error falls as the fourth root of the background text When nobody knows | proof-read | 2026-12-26 00:39 | claude-sonnet-5-6 | pass | 2 |
+| `wn:thm:same_law` | The theorem that the two markets look the same of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
+| `wn:thm:sq_doubt_opt` | The theorem on the best plan under small doubt of the background text When nobody knows | proof-read | 2026-12-26 00:35 | claude-sonnet-5-6 | pass | 2 |
 | `working:f5-phenomena/gaps/share/SHARE.md#proved-w-0` | Equations for bent outcomes with committed correctors, and non-uniqueness in the limit of short patience | own-derivation | 2026-12-25 19:17 | claude-opus-5-6 | pass | 4 |
 | `working:r105-read-silence#c4-C7` | C7: One large known corrector with a little outside truth | numbers | 2026-12-25 12:33 | claude-opus-5-6 | pass | 2 |
 | `working:r134#equal-steps-rule` | Foresight with equal steps: rule, proof and replacement sentence | own-derivation | 2026-12-25 21:13 | claude-opus-5-6 | pass | 3 |
