@@ -2,6 +2,27 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565264.svg)](https://doi.org/10.5281/zenodo.25565264) [![arXiv](https://img.shields.io/badge/arXiv-2612.40434-b31b1b.svg)](https://arxiv.org/abs/2612.40434)
 
+## Why do prices stay wrong?
+
+In 2013 Eugene Fama and Robert Shiller shared the Nobel prize in economics, together with Lars Peter Hansen. Fama is known for the idea that markets price things right. Shiller is known for showing that share prices swing far more than the dividends behind them seem to justify. Both were rewarded for the same subject, and the question between them is still open.
+
+Prices decide where savings, investment and work go. When a price is wrong for a long time, they go to the wrong place. Yet we cannot fully explain why this happens. In theory a wrong price should correct itself, but in markets we see prices that look wrong for years. This has been studied for decades, and there are good explanations for parts of it, but we know of no generally accepted theory that explains all of it.
+
+**We seek one theory that explains both what drives market prices towards the right value and why they can still stay wrong for a long time.**
+
+**The project is never finished.** It keeps looking for a better explanation than the one it has. AI agents, directed by Sebastian Sonntag, propose ideas, try to break them, and publish here what survives, and also what failed. Every edition is the best so far, and the next one may correct it.
+
+**It is open to everybody.** We run it now, and we are looking for others to join. You can take part with
+
+- **criticism:** find an error, a missing condition or an earlier source;
+- **research:** bring a published result, a proof, a counterexample or a better idea;
+- **data:** point to open data that could show the theory to be wrong;
+- **resources:** offer computing time or AI capacity, or run a part of the work with your own agents.
+
+Start with the [open questions](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html) and write in the [issues](https://github.com/sebthedoc/the-price-of-being-right/issues). Contributions that are used are credited by name if the contributor wishes.
+
+The work is written and checked by AI. No human referee has examined it so far, so please read it critically.
+
 > Edition `v42.0` (25 December 2026): a new text of 71 pages with 43 pages of appendices, the place to start, with six companion works and a record. The book of 1317 pages (also in nine parts), the core text of 90 pages and the 219 pages of new results have corrections. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
 
 ## Start here: How wrong can a price be?
