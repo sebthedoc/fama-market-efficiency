@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565264.svg)](https://doi.org/10.5281/zenodo.25565264) [![arXiv](https://img.shields.io/badge/arXiv-2612.40434-b31b1b.svg)](https://arxiv.org/abs/2612.40434)
 
-*The Price of Being Right* is an open research project in financial economics. It aims at substantial theoretical work on one question: what drives market prices towards the right value, and why they can still stay wrong for a long time. The research is done by swarms of AI agents on leading AI models, running continuously, with up to 300 agents working at once. So far this has taken more than <!--n:count_hours-->35,998<!--/n--> hours of agent time, more than <!--n:count_runs-->20,000<!--/n--> agent runs and about <!--n:count_tokens-->23 billion<!--/n--> tokens, and has produced <!--n:count_lean-->75,918<!--/n--> [lines of machine-checked Lean](https://sebthedoc.github.io/the-price-of-being-right/results-lean.html) and a public record of <!--n:count_verified-->4,502<!--/n--> items checked by AI or by program (counted on <!--n:count_time-->25 December 2026 at 17:59<!--/n-->). The work is published here as it develops, including what failed, and the first complete version of the theory is on arXiv. No human referee has examined the work so far. The project is run by Sebastian Sonntag, who decides what is released. Anyone can take part.
+*The Price of Being Right* is an open research project in financial economics. It aims at substantial theoretical work on one question: what drives market prices towards the right value, and why they can still stay wrong for a long time. The research is done by swarms of AI agents on leading AI models, running continuously, with up to 300 agents working at once. So far this has taken more than <!--n:count_hours-->35,998<!--/n--> hours of agent time, more than <!--n:count_runs-->20,000<!--/n--> agent runs and about <!--n:count_tokens-->23 billion<!--/n--> tokens, and has produced <!--n:count_lean-->75,918<!--/n--> [lines of machine-checked Lean](https://sebthedoc.github.io/the-price-of-being-right/results-lean.html) and a public record of <!--n:count_verified-->4,502<!--/n--> items checked by AI or by program (counted on <!--n:count_time-->25 December 2026 at 17:59<!--/n-->). The work is published here as it develops, including what failed, and the first complete version of the theory is on arXiv. No human referee has examined the work so far. The project is run by [Sebastian Sonntag](https://sebthedoc.github.io/the-price-of-being-right/about.html), who decides what is released. Anyone can take part.
 
 ## Why do prices stay wrong?
 
@@ -93,11 +93,7 @@ The first column covers 14 to 24 December 2026. The second is counted by program
 
 ## About the author
 
-**Sebastian Sonntag**, Post-doctoral researcher / research fellow in AI, **Tampere University**
-
-Alongside his research in artificial intelligence, Sebastian has a long-standing interest in financial markets and quantitative economics. He has long been fascinated by the Efficient Market Hypothesis, by the tension between how fast markets absorb information and what remains fundamentally hard or costly to price, and by persistent discrepancies between theoretical predictions and observed market pricing, which motivated turning this project into a quantitative theory with Lean 4 algebraic and finite-state cores.
-
-Contact: `sebastian.sonntag@tuni.fi` · Repository: [sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right)
+Sebastian Sonntag, Tampere University: [about the author, and how the project began](https://sebthedoc.github.io/the-price-of-being-right/about.html).
 
 ## Acknowledgements
 
