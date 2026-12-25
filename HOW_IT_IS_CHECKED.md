@@ -8,7 +8,7 @@ This page describes how a result of the project gets from a question to a publis
 - Most proofs are in ordinary mathematical prose. They are read by AI sessions that did not write them. The reader is often the same model as the writer, or one of the same family, so the two may share blind spots.
 - A part of the theory is checked by the proof assistant Lean: <!--n:lean_lines-->75,918<!--/n--> lines in <!--n:lean_files-->136<!--/n--> files. They cover algebra and models with finitely many states. They do not cover the theorems in continuous time.
 - Some steps rest on computation. The programs are public. Some of them give bounds with controlled rounding, and many are ordinary floating-point calculations. Only a few have been checked by a second, independent program.
-- A public ledger has <!--n:ledger_records-->9,867<!--/n--> records on <!--n:ledger_items-->5,554<!--/n--> items. Of the records, <!--n:ck_fail-->380<!--/n--> say that something failed, and <!--n:ck_pass_with_changes-->2,225<!--/n--> say that it passed with changes. In <!--n:ck_nomodel-->3,893<!--/n--> of them nobody wrote down which AI model did the check.
+- A public ledger has <!--n:ledger_records-->9,870<!--/n--> records on <!--n:ledger_items-->5,557<!--/n--> items. Of the records, <!--n:ck_fail-->380<!--/n--> say that something failed, and <!--n:ck_pass_with_changes-->2,227<!--/n--> say that it passed with changes. In <!--n:ck_nomodel-->3,894<!--/n--> of them nobody wrote down which AI model did the check.
 - Checks miss things. Editions have been published with false statements in them, which later readings found. One such case is told below from beginning to end.
 - None of the results that we add has passed a test on market data.
 
@@ -59,13 +59,13 @@ Up to edition `v40.1` the models included Astra 6.2, Astra 6.3, Carbon and Fable
 
 | Model named as the reader | Records |
 |---|---:|
-| Claude Opus 5.6 | <!--n:ck_opus_5_6-->4,731<!--/n--> |
+| Claude Opus 5.6 | <!--n:ck_opus_5_6-->4,732<!--/n--> |
 | Claude Opus 5.5 | <!--n:ck_opus_5_5-->501<!--/n--> |
-| Claude Sonnet 5.6 | <!--n:ck_sonnet_5_6-->462<!--/n--> |
+| Claude Sonnet 5.6 | <!--n:ck_sonnet_5_6-->463<!--/n--> |
 | Claude Sonnet 5.5 | <!--n:ck_sonnet_5_5-->170<!--/n--> |
 | Claude, version not clear | <!--n:ck_claude_unclear-->84<!--/n--> |
 | A model outside the Claude family | <!--n:ck_others-->26<!--/n--> |
-| Not recorded | <!--n:ck_nomodel-->3,893<!--/n--> |
+| Not recorded | <!--n:ck_nomodel-->3,894<!--/n--> |
 
 So <!--n:ck_nomodel_share-->39 per cent<!--/n--> of the records do not name the model, and where a model is named it is nearly always a Claude model. The records do not name the model that wrote the proof, only the one that read it. About a quarter of the changes to this repository name no model as co-author, and all others name a Claude model. A reader should therefore assume that writer and checker often came from the same family.
 
@@ -103,8 +103,8 @@ A reading ends with one of four verdicts.
 
 | Verdict | Meaning | Records |
 |---|---|---:|
-| `pass` | Nothing that must be changed was found. | <!--n:ck_pass-->7,088<!--/n--> |
-| `pass-with-changes` | The result holds, but the statement, the proof or the wording needs a repair. | <!--n:ck_pass_with_changes-->2,225<!--/n--> |
+| `pass` | Nothing that must be changed was found. | <!--n:ck_pass-->7,089<!--/n--> |
+| `pass-with-changes` | The result holds, but the statement, the proof or the wording needs a repair. | <!--n:ck_pass_with_changes-->2,227<!--/n--> |
 | `partial` | Only a part was checked, or could be decided. | <!--n:ck_partial-->174<!--/n--> |
 | `fail` | The item is false, not proved or not usable as it stands. | <!--n:ck_fail-->380<!--/n--> |
 
@@ -213,7 +213,7 @@ The [ledger](verification/ledger/README.md) is a file to which records are added
 
 Each result is to be verified once and not again and again, so that the effort goes where nothing has been checked. An item comes back in three cases: its text or its program changes, a result on which it rests turns out false, or an error is found in it. Where a record has a fingerprint of the statement with its proof, or of the program, the ledger compares it with the text of today and notices a change.
 
-Many records have no fingerprint: <!--n:ck_unmarked-->4,324<!--/n--> of the <!--n:ledger_records-->9,867<!--/n-->, nearly all of them entered from older reports. Of the <!--n:ledger_verified-->4,524<!--/n--> items that count as verified, <!--n:ck_unmarked_verified-->1,784<!--/n--> have none in the records that decide their state. For them the ledger cannot notice that the text has changed since it was read. For another <!--n:ck_private_verified-->171<!--/n--> the only fingerprints are those of working files that are not public, and the public ledger cannot compare them either. Of all the gaps in the ledger we regard this as the most serious.
+Many records have no fingerprint: <!--n:ck_unmarked-->4,324<!--/n--> of the <!--n:ledger_records-->9,870<!--/n-->, nearly all of them entered from older reports. Of the <!--n:ledger_verified-->4,434<!--/n--> items that count as verified, <!--n:ck_unmarked_verified-->1,784<!--/n--> have none in the records that decide their state. For them the ledger cannot notice that the text has changed since it was read. For another <!--n:ck_private_verified-->172<!--/n--> the only fingerprints are those of working files that are not public, and the public ledger cannot compare them either. Of all the gaps in the ledger we regard this as the most serious.
 
 The rule has a price. One reading can be wrong, and a passed item is not read again as a matter of routine. What works against this is that results are read once more when they are used, restated in a chapter or compared with a source. Many errors were found in that way.
 
@@ -223,7 +223,7 @@ The rule has a price. One reading can be wrong, and a passed item is not read ag
 |---|---|---:|---:|
 | `proof-read` | A proof or a text was read by a session that did not write it. | <!--n:ck_proof_read-->6,106<!--/n--> | <!--n:ck_bad_proof_read-->285<!--/n--> |
 | `own-derivation` | The reader derived the result again. | <!--n:ck_own_derivation-->1,061<!--/n--> | <!--n:ck_bad_own_derivation-->46<!--/n--> |
-| `source-check` | A sentence was compared with its source, inside or outside the project. | <!--n:ck_source_check-->1,649<!--/n--> | <!--n:ck_bad_source_check-->21<!--/n--> |
+| `source-check` | A sentence was compared with its source, inside or outside the project. | <!--n:ck_source_check-->1,652<!--/n--> | <!--n:ck_bad_source_check-->21<!--/n--> |
 | `program-run` | A program was run, or its saved run was entered. | <!--n:ck_program_run-->430<!--/n--> | <!--n:ck_bad_program_run-->7<!--/n--> |
 | `numbers` | Printed numbers were computed again or compared. | <!--n:ck_numbers-->313<!--/n--> | <!--n:ck_bad_numbers-->18<!--/n--> |
 | `lean` | A Lean file was built, or its statement was compared with the text. | <!--n:ck_lean-->303<!--/n--> | <!--n:ck_bad_lean-->3<!--/n--> |
@@ -235,13 +235,13 @@ Not every record is a new check. At least <!--n:ck_follow-->1,914<!--/n--> are f
 
 | State | Meaning | Items |
 |---|---|---:|
-| `verified` | The last record of each kind is a pass, or its fault was corrected and read again, and no change has been noticed. Without a fingerprint, or with one of a file that is not public, a change cannot be noticed. | <!--n:ledger_verified-->4,524<!--/n--> |
+| `verified` | The last record of each kind is a pass, or its fault was corrected and read again, and no change has been noticed. Without a fingerprint, or with one of a file that is not public, a change cannot be noticed. | <!--n:ledger_verified-->4,434<!--/n--> |
 | `not found in the published text` | A finding about a working text; the published texts were searched and have nothing that corresponds to it. | <!--n:ck_state_not_found_in_the_published_text-->715<!--/n--> |
 | `partial` | Only a part was checked. | <!--n:ck_state_partial-->111<!--/n--> |
 | `repaired, wording only` | The words were changed as asked. | <!--n:ck_state_repaired_wording_only-->99<!--/n--> |
 | `repaired, not read again` | The change is in the text, and nobody has read it. | <!--n:ck_state_repaired_not_read_again-->4<!--/n--> |
-| `changed` | The item passed, and its text or program is no longer the same. | <!--n:ck_state_changed-->35<!--/n--> |
-| `repair` | A change was asked for and has not been followed up. | <!--n:ck_state_repair-->10<!--/n--> |
+| `changed` | The item passed, and its text or program is no longer the same. | <!--n:ck_state_changed-->126<!--/n--> |
+| `repair` | A change was asked for and has not been followed up. | <!--n:ck_state_repair-->12<!--/n--> |
 | `open` | The fault is still there, or nobody has found out. | <!--n:ck_state_open-->25<!--/n--> |
 | `failed` | A bad verdict that has not been followed up. | <!--n:ck_state_failed-->3<!--/n--> |
 | `withdrawn` | The item was given up. | <!--n:ck_state_withdrawn-->28<!--/n--> |
@@ -250,13 +250,13 @@ What still waits is thus in the lines from `partial` to `failed`. An item withou
 
 ### What became of the failures
 
-At some time <!--n:ck_failed_items-->363<!--/n--> items had the verdict `fail`. Of these <!--n:ck_failed_verified-->167<!--/n--> count as verified today. For at least <!--n:ck_failed_follow-->67<!--/n--> of these the only later records are follow-ups, which say that the correction was printed and are no new reading. For <!--n:ck_failed_gone-->180<!--/n--> the published texts have no counterpart. A further <!--n:ck_failed_withdrawn-->10<!--/n--> were withdrawn, and <!--n:ck_failed_rest-->6<!--/n--> are in another state. A failure in the ledger is thus not always an error that was in print. Many concern working texts that were never published, and some records name files that are not public. A reader can see that such a check took place and what it said, but cannot repeat it.
+At some time <!--n:ck_failed_items-->363<!--/n--> items had the verdict `fail`. Of these <!--n:ck_failed_verified-->153<!--/n--> count as verified today. For at least <!--n:ck_failed_follow-->57<!--/n--> of these the only later records are follow-ups, which say that the correction was printed and are no new reading. For <!--n:ck_failed_gone-->180<!--/n--> the published texts have no counterpart. A further <!--n:ck_failed_withdrawn-->10<!--/n--> were withdrawn, and <!--n:ck_failed_rest-->20<!--/n--> are in another state. A failure in the ledger is thus not always an error that was in print. Many concern working texts that were never published, and some records name files that are not public. A reader can see that such a check took place and what it said, but cannot repeat it.
 
 ## Sources and earlier work
 
 ### Checking citations
 
-The checks of sources, <!--n:ck_source_check-->1,649<!--/n--> records, compare a sentence with the place that it relies on. Some of these places are in published works by others, and some in our own longer texts. For a work by others the reader looks for the figure or the statement at its place, with page or table. A draft and the published article can differ, so the version that was read should be named.
+The checks of sources, <!--n:ck_source_check-->1,652<!--/n--> records, compare a sentence with the place that it relies on. Some of these places are in published works by others, and some in our own longer texts. For a work by others the reader looks for the figure or the statement at its place, with page or table. A draft and the published article can differ, so the version that was read should be named.
 
 We do not read everything we cite from the first page to the last. For the reviews in this repository some main sources were read whole, and others only in part. We had said that two to eight main sources of each review were read from the first page to the last, and corrected that in edition `v48.0` ([change log](releases/CHANGELOG.md)). The other works were read at the passages that carry the claim, and some only in an abstract or a summary. Many works of Chapter 5 are cited from their abstracts. Where we found no open version of a work, we have not read it.
 
@@ -285,8 +285,9 @@ A prediction is worth more if it was fixed before anybody looked at the answer. 
 
 - *How fast visible gaps close.* We predicted how the speed at which a gap closes depends on its size if correctors pay a fixed amount each year. The figures came from a published table on closed-end funds. The prediction was refuted: the measured response was 1.41, with a standard error of 0.16, where the prediction said less than one half. Record V-00044 gives the verdict `fail`. The session that judged the outcome had written the prediction, but had not collected the figures. The account is in [*How long can a mistake last that everybody sees?*](monograph/how-long/background/how-long-can-a-mistake-last.pdf).
 - *Large moves that come back.* An idea about sudden moves predicted that the reversal over three to five years follows returns made during the day. In a published study it follows returns made at night, where there is a reversal at all; with weights by the size of the firm there is none. The record counts this prediction as failed, and gives the whole check the verdict `partial` (V-00018). The idea was dropped, as [*Prices that move without a reason*](monograph/fast-moves/background/prices-that-move-without-a-reason.pdf) says in its Section 10.
+- On 24 December 2026, before we looked up any figure, we wrote down that the error grows with the cost of correcting it with a power between 0 and 1, and what would count against us. We asked for four published episodes and could read three, too few to pass by our own rule. In the only one that touches hidden errors, larger price steps for small American firms from 2016, trading became dearer and yet prices moved less at earnings news. If that move stands for our error, the power is -0.23 with a standard error of 0.11 (Lee and Watts, working paper of 2018; our conversion), where we had predicted one third. That is only just more than two standard errors below zero, and by our own rule it counts against us. It does not refute the laws, since no study gives the whole cost of correcting. We remembered the direction of the finding when we wrote the prediction, and did not bend the prediction to it.
 
-These are two of nine sets. The files of all nine have been [public](verification/predictions/README.md) since 25 December 2026, unchanged, each with its fingerprint, its time and what came of it. Most of the predictions failed or could not be decided. Three more sets are described there without their files: one failed as a test, and two could not be tested. Predictions that belong to chapters still being worked on are not there yet, and we cannot promise that the list is complete.
+The first two belong to nine sets. The files of all nine have been [public](verification/predictions/README.md) since 25 December 2026, unchanged, each with its fingerprint, its time and what came of it. Most of the predictions failed or could not be decided. Three more sets are described there without their files: one failed as a test, and two could not be tested. Predictions that belong to chapters still being worked on are not there yet, and we cannot promise that the list is complete.
 
 The times do not prove to an outsider that the predictions came first. They are those of our own computer and of a history that is not public, and the files were published after the outcomes were known. In five of the nine sets even our own history does not show the order: in four it stored prediction and outcome together, and in one the outcome was known before the prediction was stored. Real evidence would be a fingerprint that is published before the search begins. We have not done that yet.
 

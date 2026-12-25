@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\input{common/edition}
+\renewcommand{\thesection}{14.\arabic{section}}
+\renewcommand{\thetable}{14.\arabic{table}}\renewcommand{\thefigure}{14.\arabic{figure}}
+\usepackage{tocloft}\setlength{\cftsecnumwidth}{3.2em}\setlength{\cftsubsecindent}{3.2em}\setlength{\cftsubsecnumwidth}{4em}
+\title{Open questions\\[4pt]\large Chapter 14 of \emph{The Price of Being Right}}
+\author{Sebastian Sonntag}
+\date{Edition \TheEdition{} of \TheDate; text last changed in v52.0}
+\AtBeginEnvironment{tabular}{\renewcommand{\arraystretch}{1.25}}
+\begin{document}\maketitle
+\setcounter{tocdepth}{1}\setlength{\cftbeforesecskip}{1pt}\tableofcontents
+\input{sections/1-question}
+\input{sections/2-field}
+\input{sections/3-table}
+\input{sections/4-size}
+\input{sections/5-measure}
+\input{sections/6-theory}
+\input{sections/7-hidden}
+\input{sections/8-learning}
+\input{sections/9-tests}
+\input{sections/10-failed}
+\input{sections/11-leftout}
+\input{sections/12-today}
+\setlength{\bibsep}{0.3pt plus 0.7pt}\bibliographystyle{plainnat}\bibliography{sources}
+\input{own-works}
+\end{document}

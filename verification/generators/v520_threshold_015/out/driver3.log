@@ -1,0 +1,288 @@
+16:00 cpu 58% limit 3 awake 0 paused 0 left 87
+16:00 cpu 57% limit 4 awake 3 paused 0 left 84
+16:01 cpu 55% limit 5 awake 4 paused 0 left 83
+16:01 cpu 57% limit 6 awake 5 paused 0 left 82
+16:02 cpu 55% limit 7 awake 6 paused 0 left 81
+16:02 cpu 55% limit 8 awake 7 paused 0 left 80
+16:02 cpu 54% limit 9 awake 8 paused 0 left 79
+16:03 cpu 52% limit 9 awake 9 paused 0 left 78
+16:03 cpu 54% limit 9 awake 9 paused 0 left 78
+16:04 cpu 52% limit 9 awake 9 paused 0 left 78
+16:04 cpu 52% limit 9 awake 9 paused 0 left 78
+16:05 cpu 52% limit 9 awake 9 paused 0 left 78
+16:05 cpu 52% limit 9 awake 9 paused 0 left 78
+16:06 cpu 53% limit 9 awake 9 paused 0 left 78
+16:06 cpu 53% limit 9 awake 9 paused 0 left 78
+16:07 cpu 52% limit 9 awake 9 paused 0 left 78
+16:07 cpu 52% limit 9 awake 9 paused 0 left 78
+16:08 cpu 56% limit 9 awake 9 paused 0 left 78
+16:08 cpu 52% limit 9 awake 9 paused 0 left 78
+16:08 cpu 56% limit 9 awake 9 paused 0 left 78
+16:09 cpu 52% limit 9 awake 9 paused 0 left 78
+16:09 cpu 54% limit 9 awake 9 paused 0 left 78
+16:10 cpu 54% limit 9 awake 9 paused 0 left 78
+16:10 cpu 54% limit 9 awake 9 paused 0 left 77
+16:11 cpu 60% limit 9 awake 9 paused 0 left 76
+16:11 cpu 55% limit 9 awake 9 paused 0 left 76
+16:12 cpu 53% limit 9 awake 9 paused 0 left 75
+16:12 cpu 54% limit 9 awake 9 paused 0 left 74
+16:13 cpu 53% limit 9 awake 9 paused 0 left 73
+16:13 cpu 52% limit 9 awake 9 paused 0 left 72
+16:14 cpu 53% limit 9 awake 9 paused 0 left 72
+16:14 cpu 53% limit 9 awake 9 paused 0 left 72
+16:14 cpu 51% limit 9 awake 9 paused 0 left 72
+16:15 cpu 53% limit 9 awake 9 paused 0 left 72
+16:15 cpu 53% limit 9 awake 9 paused 0 left 72
+16:16 cpu 51% limit 9 awake 9 paused 0 left 72
+16:16 cpu 54% limit 9 awake 9 paused 0 left 72
+16:17 cpu 50% limit 9 awake 9 paused 0 left 72
+16:17 cpu 53% limit 9 awake 9 paused 0 left 72
+16:18 cpu 54% limit 9 awake 9 paused 0 left 72
+16:18 cpu 50% limit 9 awake 9 paused 0 left 72
+16:19 cpu 50% limit 9 awake 9 paused 0 left 72
+16:19 cpu 50% limit 9 awake 9 paused 0 left 72
+16:19 cpu 50% limit 9 awake 9 paused 0 left 69
+16:20 cpu 53% limit 9 awake 9 paused 0 left 69
+16:20 cpu 48% limit 9 awake 9 paused 0 left 68
+16:21 cpu 50% limit 9 awake 9 paused 0 left 67
+16:21 cpu 48% limit 9 awake 9 paused 0 left 67
+16:22 cpu 49% limit 9 awake 9 paused 0 left 65
+16:22 cpu 51% limit 9 awake 9 paused 0 left 64
+16:23 cpu 50% limit 9 awake 8 paused 0 left 64
+16:23 cpu 50% limit 9 awake 9 paused 0 left 63
+16:24 cpu 49% limit 9 awake 9 paused 0 left 63
+16:24 cpu 49% limit 9 awake 9 paused 0 left 63
+16:24 cpu 47% limit 9 awake 9 paused 0 left 63
+16:25 cpu 50% limit 9 awake 9 paused 0 left 63
+16:25 cpu 48% limit 9 awake 9 paused 0 left 63
+16:26 cpu 47% limit 9 awake 9 paused 0 left 63
+16:26 cpu 47% limit 9 awake 9 paused 0 left 63
+16:27 cpu 47% limit 9 awake 9 paused 0 left 63
+16:27 cpu 51% limit 9 awake 9 paused 0 left 63
+16:28 cpu 50% limit 9 awake 9 paused 0 left 63
+16:28 cpu 50% limit 9 awake 9 paused 0 left 63
+16:29 cpu 48% limit 9 awake 9 paused 0 left 63
+16:29 cpu 51% limit 9 awake 9 paused 0 left 63
+16:30 cpu 50% limit 9 awake 6 paused 0 left 63
+16:30 cpu 50% limit 9 awake 9 paused 0 left 60
+16:30 cpu 50% limit 9 awake 9 paused 0 left 59
+16:31 cpu 50% limit 9 awake 9 paused 0 left 58
+16:31 cpu 48% limit 9 awake 9 paused 0 left 58
+16:32 cpu 52% limit 9 awake 9 paused 0 left 57
+16:32 cpu 53% limit 9 awake 9 paused 0 left 56
+16:33 cpu 53% limit 9 awake 9 paused 0 left 55
+16:33 cpu 50% limit 9 awake 9 paused 0 left 54
+16:34 cpu 49% limit 9 awake 9 paused 0 left 54
+16:34 cpu 51% limit 9 awake 9 paused 0 left 54
+16:35 cpu 49% limit 9 awake 9 paused 0 left 54
+16:35 cpu 49% limit 9 awake 9 paused 0 left 54
+16:36 cpu 51% limit 9 awake 9 paused 0 left 54
+16:36 cpu 50% limit 9 awake 9 paused 0 left 54
+16:36 cpu 51% limit 9 awake 9 paused 0 left 54
+16:37 cpu 52% limit 9 awake 9 paused 0 left 54
+16:37 cpu 48% limit 9 awake 9 paused 0 left 54
+16:38 cpu 52% limit 9 awake 9 paused 0 left 54
+16:38 cpu 52% limit 9 awake 9 paused 0 left 54
+16:39 cpu 50% limit 9 awake 9 paused 0 left 54
+16:39 cpu 49% limit 9 awake 9 paused 0 left 54
+16:40 cpu 50% limit 9 awake 9 paused 0 left 52
+16:40 cpu 53% limit 9 awake 9 paused 0 left 51
+16:41 cpu 48% limit 9 awake 9 paused 0 left 50
+16:41 cpu 52% limit 9 awake 9 paused 0 left 49
+16:41 cpu 60% limit 9 awake 9 paused 0 left 49
+16:42 cpu 50% limit 9 awake 8 paused 0 left 48
+16:42 cpu 53% limit 9 awake 9 paused 0 left 46
+16:43 cpu 50% limit 9 awake 9 paused 0 left 46
+16:43 cpu 55% limit 9 awake 9 paused 0 left 45
+16:44 cpu 55% limit 9 awake 9 paused 0 left 45
+16:44 cpu 53% limit 9 awake 9 paused 0 left 45
+16:45 cpu 53% limit 9 awake 9 paused 0 left 45
+16:45 cpu 53% limit 9 awake 9 paused 0 left 45
+16:46 cpu 47% limit 9 awake 9 paused 0 left 45
+16:46 cpu 49% limit 9 awake 9 paused 0 left 45
+16:47 cpu 49% limit 9 awake 9 paused 0 left 45
+16:47 cpu 50% limit 9 awake 9 paused 0 left 45
+16:47 cpu 50% limit 9 awake 9 paused 0 left 45
+16:48 cpu 49% limit 9 awake 9 paused 0 left 45
+16:48 cpu 49% limit 9 awake 9 paused 0 left 45
+16:49 cpu 48% limit 9 awake 9 paused 0 left 45
+16:49 cpu 49% limit 9 awake 9 paused 0 left 45
+16:50 cpu 49% limit 9 awake 9 paused 0 left 42
+16:50 cpu 50% limit 9 awake 9 paused 0 left 41
+16:51 cpu 50% limit 9 awake 8 paused 0 left 41
+16:51 cpu 49% limit 9 awake 9 paused 0 left 40
+16:52 cpu 50% limit 9 awake 9 paused 0 left 39
+16:52 cpu 49% limit 9 awake 9 paused 0 left 37
+16:52 cpu 50% limit 9 awake 8 paused 0 left 37
+16:53 cpu 49% limit 9 awake 9 paused 0 left 36
+16:53 cpu 49% limit 9 awake 9 paused 0 left 36
+16:54 cpu 49% limit 9 awake 9 paused 0 left 36
+16:54 cpu 49% limit 9 awake 9 paused 0 left 36
+16:55 cpu 52% limit 9 awake 9 paused 0 left 36
+16:55 cpu 47% limit 9 awake 9 paused 0 left 36
+16:56 cpu 49% limit 9 awake 9 paused 0 left 36
+16:56 cpu 49% limit 9 awake 9 paused 0 left 36
+16:57 cpu 49% limit 9 awake 9 paused 0 left 36
+16:57 cpu 49% limit 9 awake 9 paused 0 left 36
+16:57 cpu 48% limit 9 awake 9 paused 0 left 36
+16:58 cpu 47% limit 9 awake 9 paused 0 left 36
+16:58 cpu 49% limit 9 awake 9 paused 0 left 36
+16:59 cpu 50% limit 9 awake 9 paused 0 left 33
+16:59 cpu 53% limit 9 awake 9 paused 0 left 32
+17:00 cpu 47% limit 9 awake 9 paused 0 left 31
+17:00 cpu 50% limit 9 awake 9 paused 0 left 30
+17:01 cpu 46% limit 9 awake 9 paused 0 left 29
+17:01 cpu 47% limit 9 awake 9 paused 0 left 28
+17:02 cpu 49% limit 9 awake 9 paused 0 left 27
+17:02 cpu 50% limit 9 awake 9 paused 0 left 27
+17:02 cpu 49% limit 9 awake 9 paused 0 left 27
+17:03 cpu 49% limit 9 awake 9 paused 0 left 26
+17:03 cpu 49% limit 9 awake 9 paused 0 left 26
+17:04 cpu 49% limit 9 awake 9 paused 0 left 26
+17:04 cpu 50% limit 9 awake 9 paused 0 left 26
+17:05 cpu 48% limit 9 awake 9 paused 0 left 26
+17:05 cpu 51% limit 9 awake 9 paused 0 left 25
+17:06 cpu 50% limit 9 awake 9 paused 0 left 25
+17:06 cpu 51% limit 9 awake 9 paused 0 left 25
+17:06 cpu 50% limit 9 awake 9 paused 0 left 25
+17:07 cpu 50% limit 9 awake 9 paused 0 left 25
+17:07 cpu 49% limit 9 awake 9 paused 0 left 25
+17:08 cpu 48% limit 9 awake 9 paused 0 left 25
+17:08 cpu 50% limit 9 awake 9 paused 0 left 24
+17:09 cpu 48% limit 9 awake 9 paused 0 left 24
+17:09 cpu 53% limit 9 awake 8 paused 0 left 23
+17:10 cpu 53% limit 9 awake 9 paused 0 left 22
+17:10 cpu 53% limit 9 awake 9 paused 0 left 22
+17:11 cpu 53% limit 9 awake 9 paused 0 left 22
+17:11 cpu 54% limit 9 awake 9 paused 0 left 22
+17:11 cpu 51% limit 9 awake 9 paused 0 left 22
+17:12 cpu 54% limit 9 awake 9 paused 0 left 22
+17:12 cpu 53% limit 9 awake 9 paused 0 left 22
+17:13 cpu 53% limit 9 awake 9 paused 0 left 22
+17:13 cpu 53% limit 9 awake 9 paused 0 left 22
+17:14 cpu 53% limit 9 awake 9 paused 0 left 22
+17:14 cpu 52% limit 9 awake 9 paused 0 left 22
+17:15 cpu 52% limit 9 awake 9 paused 0 left 22
+17:15 cpu 54% limit 9 awake 9 paused 0 left 22
+17:15 cpu 53% limit 9 awake 9 paused 0 left 22
+17:16 cpu 51% limit 9 awake 9 paused 0 left 21
+17:16 cpu 52% limit 9 awake 9 paused 0 left 20
+17:17 cpu 55% limit 9 awake 9 paused 0 left 17
+17:17 cpu 52% limit 9 awake 9 paused 0 left 16
+17:18 cpu 45% limit 9 awake 9 paused 0 left 16
+17:18 cpu 45% limit 9 awake 9 paused 0 left 16
+17:19 cpu 56% limit 9 awake 9 paused 0 left 16
+17:19 cpu 55% limit 9 awake 9 paused 0 left 16
+17:20 cpu 55% limit 9 awake 9 paused 0 left 15
+17:20 cpu 48% limit 9 awake 9 paused 0 left 14
+17:20 cpu 53% limit 9 awake 9 paused 0 left 14
+17:21 cpu 55% limit 9 awake 9 paused 0 left 13
+17:21 cpu 48% limit 9 awake 9 paused 0 left 13
+17:22 cpu 49% limit 9 awake 9 paused 0 left 13
+17:22 cpu 49% limit 9 awake 9 paused 0 left 13
+17:23 cpu 54% limit 9 awake 9 paused 0 left 13
+17:23 cpu 55% limit 9 awake 9 paused 0 left 12
+17:24 cpu 49% limit 9 awake 9 paused 0 left 12
+17:24 cpu 50% limit 9 awake 9 paused 0 left 11
+17:25 cpu 51% limit 9 awake 9 paused 0 left 11
+17:25 cpu 52% limit 9 awake 9 paused 0 left 10
+17:26 cpu 56% limit 9 awake 9 paused 0 left 10
+17:26 cpu 53% limit 9 awake 9 paused 0 left 9
+17:26 cpu 51% limit 9 awake 9 paused 0 left 9
+17:27 cpu 51% limit 9 awake 9 paused 0 left 9
+17:27 cpu 56% limit 9 awake 9 paused 0 left 9
+17:28 cpu 53% limit 9 awake 9 paused 0 left 8
+17:28 cpu 53% limit 9 awake 9 paused 0 left 8
+17:29 cpu 52% limit 9 awake 9 paused 0 left 8
+17:29 cpu 51% limit 9 awake 9 paused 0 left 8
+17:30 cpu 57% limit 9 awake 9 paused 0 left 8
+17:30 cpu 50% limit 9 awake 9 paused 0 left 8
+17:31 cpu 50% limit 9 awake 9 paused 0 left 8
+17:31 cpu 53% limit 9 awake 9 paused 0 left 8
+17:31 cpu 50% limit 9 awake 9 paused 0 left 8
+17:32 cpu 48% limit 9 awake 9 paused 0 left 8
+17:32 cpu 52% limit 9 awake 9 paused 0 left 8
+17:33 cpu 50% limit 9 awake 9 paused 0 left 8
+17:33 cpu 57% limit 9 awake 9 paused 0 left 8
+17:34 cpu 53% limit 9 awake 9 paused 0 left 7
+17:34 cpu 51% limit 9 awake 9 paused 0 left 6
+17:35 cpu 54% limit 9 awake 9 paused 0 left 6
+17:35 cpu 55% limit 9 awake 9 paused 0 left 5
+17:36 cpu 55% limit 9 awake 9 paused 0 left 4
+17:36 cpu 54% limit 9 awake 8 paused 0 left 3
+17:36 cpu 51% limit 9 awake 9 paused 0 left 2
+17:37 cpu 52% limit 9 awake 9 paused 0 left 2
+17:37 cpu 54% limit 9 awake 9 paused 0 left 2
+17:38 cpu 51% limit 9 awake 9 paused 0 left 2
+17:38 cpu 51% limit 9 awake 9 paused 0 left 2
+17:39 cpu 51% limit 9 awake 9 paused 0 left 2
+17:39 cpu 52% limit 9 awake 9 paused 0 left 2
+17:40 cpu 48% limit 9 awake 9 paused 0 left 1
+17:40 cpu 55% limit 9 awake 9 paused 0 left 1
+17:41 cpu 49% limit 9 awake 9 paused 0 left 1
+17:41 cpu 49% limit 9 awake 9 paused 0 left 1
+17:42 cpu 48% limit 9 awake 9 paused 0 left 1
+17:42 cpu 51% limit 9 awake 9 paused 0 left 0
+17:43 cpu 50% limit 9 awake 9 paused 0 left 0
+17:43 cpu 49% limit 9 awake 9 paused 0 left 0
+17:43 cpu 47% limit 9 awake 8 paused 0 left 0
+17:44 cpu 48% limit 9 awake 8 paused 0 left 0
+17:44 cpu 48% limit 9 awake 8 paused 0 left 0
+17:45 cpu 48% limit 9 awake 8 paused 0 left 0
+17:45 cpu 57% limit 9 awake 8 paused 0 left 0
+17:46 cpu 54% limit 9 awake 8 paused 0 left 0
+17:46 cpu 55% limit 9 awake 8 paused 0 left 0
+17:47 cpu 52% limit 9 awake 8 paused 0 left 0
+17:47 cpu 52% limit 9 awake 8 paused 0 left 0
+17:47 cpu 58% limit 9 awake 8 paused 0 left 0
+17:48 cpu 50% limit 9 awake 8 paused 0 left 0
+17:48 cpu 52% limit 9 awake 8 paused 0 left 0
+17:49 cpu 54% limit 9 awake 8 paused 0 left 0
+17:49 cpu 53% limit 9 awake 8 paused 0 left 0
+17:50 cpu 55% limit 9 awake 7 paused 0 left 0
+17:50 cpu 53% limit 9 awake 6 paused 0 left 0
+17:51 cpu 51% limit 9 awake 4 paused 0 left 0
+17:51 cpu 42% limit 9 awake 2 paused 0 left 0
+17:51 cpu 42% limit 9 awake 2 paused 0 left 0
+17:52 cpu 35% limit 9 awake 2 paused 0 left 0
+17:52 cpu 38% limit 9 awake 2 paused 0 left 0
+17:53 cpu 28% limit 9 awake 1 paused 0 left 0
+17:53 cpu 30% limit 9 awake 1 paused 0 left 0
+# Hard threshold at lambda = 0.015 (a = 0.15): verdict
+
+**NEGATIVE.** Excess x 1e5 of the best hard threshold found: -5.252, standard error 0.167, sum of systematic differences 3.716; E + 3 se + B = -1.034.
+
+| quantity | excess x 1e5 | se |
+|---|---|---|
+| best rule (15.416, 1.3582), 32 chunks | -5.252 | 0.167 |
+| D3 rule (15.23, 1.354), 16 chunks | -5.506 | 0.363 |
+| best rule at d/2, 8 chunks | -4.796 | 0.250 |
+
+| acceptance | value | limit | passed |
+|---|---|---|---|
+| move when 10 most extreme records are removed | -0.074 | 0.167 | True |
+| median of chunk means minus value | -0.233 | 0.334 | True |
+
+| systematic term | difference x 1e5 | se |
+|---|---|---|
+| finer step (d/2 runs minus evaluation) | +0.456 | 0.300 |
+| mesh N = 128 minus 256, paired | +0.562 | 0.495 |
+| mesh N = 512 minus 256, paired | +0.134 | 0.405 |
+| window H = 10 minus 5 (N 512 vs 256), paired | -0.061 | 0.379 |
+| double minus single, paired | -0.200 | 0.329 |
+| spectral filter 4 minus 16, paired | +0.537 | 0.401 |
+| cut-off 3.5 minus 4, paired | -0.256 | 0.317 |
+| cut-off 4.5 minus 4, paired | +1.510 | 0.522 |
+
+| check | excess x 1e5 | se |
+|---|---|---|
+| level dt = 0.0005 (no extrapolation) | -73.903 | 0.302 |
+| level dt = 0.001 (no extrapolation) | -146.256 | 0.329 |
+| level dt = 0.002 (no extrapolation) | -301.334 | 0.377 |
+| level dt = 0.004 (no extrapolation) | -647.817 | 0.588 |
+| quadratic on the three finest steps | -5.006 | 0.396 |
+| coefficients refitted on the evaluation records | -5.166 | 0.423 |
+| cross-fit on the evaluation records | -5.222 | 0.430 |
+
+Breakdown records dropped: 0 (best), 0 (D3), 0 (d/2). Records left out of the coefficient fit only: 0 and 0 (training).
+all done

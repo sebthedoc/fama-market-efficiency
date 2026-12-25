@@ -1,1 +1,1 @@
-Edition v51.2: A new Introduction, Chapters 9, 10, 11 and 13 of the monograph written as one text each, and Chapter 4 in a new version; no new theorems
+Edition v52.0: All fourteen chapters of the monograph written as one text each: Chapters 12 and 14 are new, and Chapters 1, 2, 3, 5, 6, 7, 8, 10 and 11 have new versions; no new theorems

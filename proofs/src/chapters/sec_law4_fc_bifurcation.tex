@@ -19,8 +19,11 @@ in between, at a point that the mesh study of Section~\ref{tz:sec:mesh}
 does not locate. This section
 measures the gap between the best threshold rule found and $F_c(k/3)$ as
 a function of $a$. In a lattice filter computation at unit volatilities
-and $k=\frac1{10}$ the gap is negative for $a\le0.14$, undetermined at
-$a=0.15$, positive for $a\ge0.17$, and changes sign near $a_*\approx0.15$ to $0.16$. The result
+and $k=\frac1{10}$ the gap is negative for $a\le0.14$, positive for
+$a\ge0.17$, and changes sign near $a_*\approx0.15$ to $0.16$. At $a=0.15$ that
+computation leaves the sign open. A second one, by a separate program with
+smaller errors, finds a small negative gap there for the two rules that it
+tested (Numerical result~\ref{fb:num:astar}). The result
 is numerical and concerns this two-parameter family only. No existence, uniqueness or monotonicity statement about
 $a_*$ is proved, and the third digit depends on how the time step is
 extrapolated.
@@ -184,9 +187,32 @@ $a$ & $10^5G$ at step $h/2$ & $10^5G$ extrapolated\\
 \end{center}
 The unextrapolated zeros move down as the step is halved, towards the
 extrapolated values. At $a=0.15$ the extrapolated gap on the half-step
-path is $-2\,(5)\times10^{-5}$, which does not determine a sign. The
+path is $-2\,(5)\times10^{-5}$, which does not determine a sign.
+
+A second computation was made for $a=0.15$ alone, by a program written
+separately, with a spectral filter in place of the lattice. In units of
+$10^{-5}$ the gap is $-5.3$ for the best pair found there, $(M,L)=(15.416,1.3582)$
+(statistical standard error $0.2$ from the spread of $32$ blocks, and $0.4$
+from the single records), and $-5.5\,(0.4)$ for
+$(15.23,1.354)$. The sign rests on the extrapolation in the step: at the
+steps $0.0005$, $0.001$, $0.002$ and $0.004$ the gap is $-74$, $-146$, $-301$
+and $-648$. The value $-5.3$ is from a cubic in the step through these four. Independent
+runs with all steps halved give $-4.8\,(0.3)$. Other fits through the four
+steps, with $h$ and two higher powers up to $h^4$, give $-3.5$ to $-7.0$. A
+quadratic gives $-5.0$ from the three finest steps and $-3.3$ from the three
+coarsest. The data cannot exclude an error of order $\sqrt h$. We know no
+reason for one, but with such a term the fits scatter from $-19$ to $+2$ and
+leave the sign open. Eight changes of step, mesh, window, cut-off, precision and
+smoothing move the value by $0.1$ to $1.5$ each, and by $3.7$ if all are added
+in absolute value. Each of these differences is itself uncertain by $0.3$ to
+$0.5$, so the $3.7$ is a sum of measured differences and not a bound. The pair in the table above, $(16.79,1.361)$, is a third rule. A surface
+fitted to a search near the best pair puts it near $-9$, which agrees with the
+$-12\,(4)$ there. The gap of the two rules at $a=0.15$ is therefore read as
+negative. This is a numerical finding for the rules tested, and no proof.
+
+The
 location is therefore read as $a_*\approx0.15$ to $0.16$, and the third
-digit is not claimed. Between $a=0.15$ and $a=0.19$ the sign of the gap
+digit is not claimed. Between $a=0.16$ and $a=0.19$ the sign of the gap
 depends on whether and how the step is extrapolated: without
 extrapolation at step $h$ the gap is still negative at $a=0.17$.
 \end{numresult}
@@ -220,6 +246,9 @@ expression \emph{sign change} refers to this gap; no change of the
 qualitative dynamics is claimed. The benchmark is one value of $k$ at
 unit volatilities; a zero $a_*$ found there gives the zero $a_*\Sigma/(10k)$ at every other $k$ and $\Sigma$ by scaling (Proposition~\ref{ts:prop:scale}).
 \end{enumerate}
-The programs and their stored outputs are distributed with this edition
-in \nolinkurl{verification/generators/v400_fc_bifurcation}.
+The programs of the lattice computation and their stored outputs are
+distributed with this edition in
+\nolinkurl{verification/generators/v400_fc_bifurcation}, and those of the
+second computation at $a=0.15$ in
+\nolinkurl{verification/generators/v520_threshold_015}.
 \par\endgroup

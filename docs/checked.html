@@ -37,7 +37,7 @@
 <li>Most proofs are in ordinary mathematical prose. They are read by AI sessions that did not write them. The reader is often the same model as the writer, or one of the same family, so the two may share blind spots.</li>
 <li>A part of the theory is checked by the proof assistant Lean: 75,918 lines in 136 files. They cover algebra and models with finitely many states. They do not cover the theorems in continuous time.</li>
 <li>Some steps rest on computation. The programs are public. Some of them give bounds with controlled rounding, and many are ordinary floating-point calculations. Only a few have been checked by a second, independent program.</li>
-<li>A public ledger has 9,867 records on 5,554 items. Of the records, 380 say that something failed, and 2,225 say that it passed with changes. In 3,893 of them nobody wrote down which AI model did the check.</li>
+<li>A public ledger has 9,870 records on 5,557 items. Of the records, 380 say that something failed, and 2,227 say that it passed with changes. In 3,894 of them nobody wrote down which AI model did the check.</li>
 <li>Checks miss things. Editions have been published with false statements in them, which later readings found. One such case is told below from beginning to end.</li>
 <li>None of the results that we add has passed a test on market data.</li>
 </ul>
@@ -84,13 +84,13 @@
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>Model named as the reader</th><th>Records</th></tr></thead>
 <tbody>
-<tr><td>Claude Opus 5.6</td><td>4,731</td></tr>
+<tr><td>Claude Opus 5.6</td><td>4,732</td></tr>
 <tr><td>Claude Opus 5.5</td><td>501</td></tr>
-<tr><td>Claude Sonnet 5.6</td><td>462</td></tr>
+<tr><td>Claude Sonnet 5.6</td><td>463</td></tr>
 <tr><td>Claude Sonnet 5.5</td><td>170</td></tr>
 <tr><td>Claude, version not clear</td><td>84</td></tr>
 <tr><td>A model outside the Claude family</td><td>26</td></tr>
-<tr><td>Not recorded</td><td>3,893</td></tr>
+<tr><td>Not recorded</td><td>3,894</td></tr>
 </tbody>
 </table></div>
 <p>So 39 per cent of the records do not name the model, and where a model is named it is nearly always a Claude model. The records do not name the model that wrote the proof, only the one that read it. About a quarter of the changes to this repository name no model as co-author, and all others name a Claude model. A reader should therefore assume that writer and checker often came from the same family.</p>
@@ -122,8 +122,8 @@
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>Verdict</th><th>Meaning</th><th>Records</th></tr></thead>
 <tbody>
-<tr><td><code>pass</code></td><td><span class="phone-label">Meaning: </span>Nothing that must be changed was found.</td><td><span class="phone-label">Records: </span>7,088</td></tr>
-<tr><td><code>pass-with-changes</code></td><td><span class="phone-label">Meaning: </span>The result holds, but the statement, the proof or the wording needs a repair.</td><td><span class="phone-label">Records: </span>2,225</td></tr>
+<tr><td><code>pass</code></td><td><span class="phone-label">Meaning: </span>Nothing that must be changed was found.</td><td><span class="phone-label">Records: </span>7,089</td></tr>
+<tr><td><code>pass-with-changes</code></td><td><span class="phone-label">Meaning: </span>The result holds, but the statement, the proof or the wording needs a repair.</td><td><span class="phone-label">Records: </span>2,227</td></tr>
 <tr><td><code>partial</code></td><td><span class="phone-label">Meaning: </span>Only a part was checked, or could be decided.</td><td><span class="phone-label">Records: </span>174</td></tr>
 <tr><td><code>fail</code></td><td><span class="phone-label">Meaning: </span>The item is false, not proved or not usable as it stands.</td><td><span class="phone-label">Records: </span>380</td></tr>
 </tbody>
@@ -206,7 +206,7 @@
 <p>The <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">ledger</a> is a file to which records are added, one for each check. It says what was checked, when, how, by which model if that was written down, with what verdict, and in which version of the text. The same content stands as a <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/TABLE.md">table</a>. Records are not edited afterwards. There has been one exception, on 25 December 2026: one statement in each of thirteen records was reworded, and no verdict was changed (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">account</a>). It was begun on 25 December 2026, and 5,767 of its records were entered afterwards from older reports. That is why so many lack a model: the old reports did not name it, and we do not guess.</p>
 <h3 id="one-verification-for-each-result">One verification for each result</h3>
 <p>Each result is to be verified once and not again and again, so that the effort goes where nothing has been checked. An item comes back in three cases: its text or its program changes, a result on which it rests turns out false, or an error is found in it. Where a record has a fingerprint of the statement with its proof, or of the program, the ledger compares it with the text of today and notices a change.</p>
-<p>Many records have no fingerprint: 4,324 of the 9,867, nearly all of them entered from older reports. Of the 4,524 items that count as verified, 1,784 have none in the records that decide their state. For them the ledger cannot notice that the text has changed since it was read. For another 171 the only fingerprints are those of working files that are not public, and the public ledger cannot compare them either. Of all the gaps in the ledger we regard this as the most serious.</p>
+<p>Many records have no fingerprint: 4,324 of the 9,870, nearly all of them entered from older reports. Of the 4,434 items that count as verified, 1,784 have none in the records that decide their state. For them the ledger cannot notice that the text has changed since it was read. For another 172 the only fingerprints are those of working files that are not public, and the public ledger cannot compare them either. Of all the gaps in the ledger we regard this as the most serious.</p>
 <p>The rule has a price. One reading can be wrong, and a passed item is not read again as a matter of routine. What works against this is that results are read once more when they are used, restated in a chapter or compared with a source. Many errors were found in that way.</p>
 <h3 id="kinds-of-check">Kinds of check</h3>
 <div class="table-wrap"><table class="stack">
@@ -214,7 +214,7 @@
 <tbody>
 <tr><td><code>proof-read</code></td><td><span class="phone-label">What was done: </span>A proof or a text was read by a session that did not write it.</td><td><span class="phone-label">Records: </span>6,106</td><td><span class="phone-label">Of these failed: </span>285</td></tr>
 <tr><td><code>own-derivation</code></td><td><span class="phone-label">What was done: </span>The reader derived the result again.</td><td><span class="phone-label">Records: </span>1,061</td><td><span class="phone-label">Of these failed: </span>46</td></tr>
-<tr><td><code>source-check</code></td><td><span class="phone-label">What was done: </span>A sentence was compared with its source, inside or outside the project.</td><td><span class="phone-label">Records: </span>1,649</td><td><span class="phone-label">Of these failed: </span>21</td></tr>
+<tr><td><code>source-check</code></td><td><span class="phone-label">What was done: </span>A sentence was compared with its source, inside or outside the project.</td><td><span class="phone-label">Records: </span>1,652</td><td><span class="phone-label">Of these failed: </span>21</td></tr>
 <tr><td><code>program-run</code></td><td><span class="phone-label">What was done: </span>A program was run, or its saved run was entered.</td><td><span class="phone-label">Records: </span>430</td><td><span class="phone-label">Of these failed: </span>7</td></tr>
 <tr><td><code>numbers</code></td><td><span class="phone-label">What was done: </span>Printed numbers were computed again or compared.</td><td><span class="phone-label">Records: </span>313</td><td><span class="phone-label">Of these failed: </span>18</td></tr>
 <tr><td><code>lean</code></td><td><span class="phone-label">What was done: </span>A Lean file was built, or its statement was compared with the text.</td><td><span class="phone-label">Records: </span>303</td><td><span class="phone-label">Of these failed: </span>3</td></tr>
@@ -226,13 +226,13 @@
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>State</th><th>Meaning</th><th>Items</th></tr></thead>
 <tbody>
-<tr><td><code>verified</code></td><td><span class="phone-label">Meaning: </span>The last record of each kind is a pass, or its fault was corrected and read again, and no change has been noticed. Without a fingerprint, or with one of a file that is not public, a change cannot be noticed.</td><td><span class="phone-label">Items: </span>4,524</td></tr>
+<tr><td><code>verified</code></td><td><span class="phone-label">Meaning: </span>The last record of each kind is a pass, or its fault was corrected and read again, and no change has been noticed. Without a fingerprint, or with one of a file that is not public, a change cannot be noticed.</td><td><span class="phone-label">Items: </span>4,434</td></tr>
 <tr><td><code>not found in the published text</code></td><td><span class="phone-label">Meaning: </span>A finding about a working text; the published texts were searched and have nothing that corresponds to it.</td><td><span class="phone-label">Items: </span>715</td></tr>
 <tr><td><code>partial</code></td><td><span class="phone-label">Meaning: </span>Only a part was checked.</td><td><span class="phone-label">Items: </span>111</td></tr>
 <tr><td><code>repaired, wording only</code></td><td><span class="phone-label">Meaning: </span>The words were changed as asked.</td><td><span class="phone-label">Items: </span>99</td></tr>
 <tr><td><code>repaired, not read again</code></td><td><span class="phone-label">Meaning: </span>The change is in the text, and nobody has read it.</td><td><span class="phone-label">Items: </span>4</td></tr>
-<tr><td><code>changed</code></td><td><span class="phone-label">Meaning: </span>The item passed, and its text or program is no longer the same.</td><td><span class="phone-label">Items: </span>35</td></tr>
-<tr><td><code>repair</code></td><td><span class="phone-label">Meaning: </span>A change was asked for and has not been followed up.</td><td><span class="phone-label">Items: </span>10</td></tr>
+<tr><td><code>changed</code></td><td><span class="phone-label">Meaning: </span>The item passed, and its text or program is no longer the same.</td><td><span class="phone-label">Items: </span>126</td></tr>
+<tr><td><code>repair</code></td><td><span class="phone-label">Meaning: </span>A change was asked for and has not been followed up.</td><td><span class="phone-label">Items: </span>12</td></tr>
 <tr><td><code>open</code></td><td><span class="phone-label">Meaning: </span>The fault is still there, or nobody has found out.</td><td><span class="phone-label">Items: </span>25</td></tr>
 <tr><td><code>failed</code></td><td><span class="phone-label">Meaning: </span>A bad verdict that has not been followed up.</td><td><span class="phone-label">Items: </span>3</td></tr>
 <tr><td><code>withdrawn</code></td><td><span class="phone-label">Meaning: </span>The item was given up.</td><td><span class="phone-label">Items: </span>28</td></tr>
@@ -240,10 +240,10 @@
 </table></div>
 <p>What still waits is thus in the lines from <code>partial</code> to <code>failed</code>. An item without any record is in none of these lines, since the ledger cannot count what nobody has entered.</p>
 <h3 id="what-became-of-the-failures">What became of the failures</h3>
-<p>At some time 363 items had the verdict <code>fail</code>. Of these 167 count as verified today. For at least 67 of these the only later records are follow-ups, which say that the correction was printed and are no new reading. For 180 the published texts have no counterpart. A further 10 were withdrawn, and 6 are in another state. A failure in the ledger is thus not always an error that was in print. Many concern working texts that were never published, and some records name files that are not public. A reader can see that such a check took place and what it said, but cannot repeat it.</p>
+<p>At some time 363 items had the verdict <code>fail</code>. Of these 153 count as verified today. For at least 57 of these the only later records are follow-ups, which say that the correction was printed and are no new reading. For 180 the published texts have no counterpart. A further 10 were withdrawn, and 20 are in another state. A failure in the ledger is thus not always an error that was in print. Many concern working texts that were never published, and some records name files that are not public. A reader can see that such a check took place and what it said, but cannot repeat it.</p>
 <h2 id="sources-and-earlier-work">Sources and earlier work</h2>
 <h3 id="checking-citations">Checking citations</h3>
-<p>The checks of sources, 1,649 records, compare a sentence with the place that it relies on. Some of these places are in published works by others, and some in our own longer texts. For a work by others the reader looks for the figure or the statement at its place, with page or table. A draft and the published article can differ, so the version that was read should be named.</p>
+<p>The checks of sources, 1,652 records, compare a sentence with the place that it relies on. Some of these places are in published works by others, and some in our own longer texts. For a work by others the reader looks for the figure or the statement at its place, with page or table. A draft and the published article can differ, so the version that was read should be named.</p>
 <p>We do not read everything we cite from the first page to the last. For the reviews in this repository some main sources were read whole, and others only in part. We had said that two to eight main sources of each review were read from the first page to the last, and corrected that in edition <code>v48.0</code> (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/CHANGELOG.md">change log</a>). The other works were read at the passages that carry the claim, and some only in an abstract or a summary. Many works of Chapter 5 are cited from their abstracts. Where we found no open version of a work, we have not read it.</p>
 <p>Readers do find wrong citations. Five of our sentences gave a result to an article of Kyle and Obizhaeva from 2016. The figures were right, but the article does not contain them: they stand in a draft of 2019 by the same authors. The same reading found two other works named for things that they do not say. The verdict was <code>fail</code>, record V-07865, and edition <code>v44.0</code> corrects all of these places.</p>
 <h3 id="looking-for-earlier-work">Looking for earlier work</h3>
@@ -263,8 +263,9 @@
 <ul>
 <li><em>How fast visible gaps close.</em> We predicted how the speed at which a gap closes depends on its size if correctors pay a fixed amount each year. The figures came from a published table on closed-end funds. The prediction was refuted: the measured response was 1.41, with a standard error of 0.16, where the prediction said less than one half. Record V-00044 gives the verdict <code>fail</code>. The session that judged the outcome had written the prediction, but had not collected the figures. The account is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-long/background/how-long-can-a-mistake-last.pdf"><em>How long can a mistake last that everybody sees?</em></a>.</li>
 <li><em>Large moves that come back.</em> An idea about sudden moves predicted that the reversal over three to five years follows returns made during the day. In a published study it follows returns made at night, where there is a reversal at all; with weights by the size of the firm there is none. The record counts this prediction as failed, and gives the whole check the verdict <code>partial</code> (V-00018). The idea was dropped, as <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/fast-moves/background/prices-that-move-without-a-reason.pdf"><em>Prices that move without a reason</em></a> says in its Section 10.</li>
+<li>On 24 December 2026, before we looked up any figure, we wrote down that the error grows with the cost of correcting it with a power between 0 and 1, and what would count against us. We asked for four published episodes and could read three, too few to pass by our own rule. In the only one that touches hidden errors, larger price steps for small American firms from 2016, trading became dearer and yet prices moved less at earnings news. If that move stands for our error, the power is -0.23 with a standard error of 0.11 (Lee and Watts, working paper of 2018; our conversion), where we had predicted one third. That is only just more than two standard errors below zero, and by our own rule it counts against us. It does not refute the laws, since no study gives the whole cost of correcting. We remembered the direction of the finding when we wrote the prediction, and did not bend the prediction to it.</li>
 </ul>
-<p>These are two of nine sets. The files of all nine have been <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/predictions/README.md">public</a> since 25 December 2026, unchanged, each with its fingerprint, its time and what came of it. Most of the predictions failed or could not be decided. Three more sets are described there without their files: one failed as a test, and two could not be tested. Predictions that belong to chapters still being worked on are not there yet, and we cannot promise that the list is complete.</p>
+<p>The first two belong to nine sets. The files of all nine have been <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/predictions/README.md">public</a> since 25 December 2026, unchanged, each with its fingerprint, its time and what came of it. Most of the predictions failed or could not be decided. Three more sets are described there without their files: one failed as a test, and two could not be tested. Predictions that belong to chapters still being worked on are not there yet, and we cannot promise that the list is complete.</p>
 <p>The times do not prove to an outsider that the predictions came first. They are those of our own computer and of a history that is not public, and the files were published after the outcomes were known. In five of the nine sets even our own history does not show the order: in four it stored prediction and outcome together, and in one the outcome was known before the prediction was stored. Real evidence would be a fingerprint that is published before the search begins. We have not done that yet.</p>
 <h3 id="comparisons-made-afterwards">Comparisons made afterwards</h3>
 <p>Our rule for the size of an error was held against ten published cases. We first called the outcome a failure. Edition <code>v50.1</code> corrects that: three of the ten could not test the rule, and the other seven could not tell it from a plainer one. These seven were singled out only after the results were known, so they are no test in the strict sense (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/CHANGELOG.md">change log</a>, <code>v50.1</code>).</p>
@@ -363,7 +364,7 @@ make verify-g1 PYTHON="$PWD/.venv/bin/python -B"</code></pre>
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v51.2, 25 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v52.0, 25 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

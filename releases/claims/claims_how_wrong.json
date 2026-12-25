@@ -9,7 +9,7 @@
   "open": "not shown by anybody, as far as we know from the works that we could read"
  },
  "counts": {
-  "known": 158,
+  "known": 160,
   "ours": 83,
   "argued": 2,
   "open": 36
@@ -1368,11 +1368,19 @@
    "statement": "No theorem of ours carries `correction stops' over to a visible error, one that the public could see and that lives on followers who are mistaken."
   },
   {
+   "id": "known-095",
+   "mark": "known",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "In a model of others they do leave, by simulation, with a fixed number of traders who go over to the rule that has done better, by what it earned less its risk.",
+   "source": "De Grauwe and Grimaldi 2004, read in part"
+  },
+  {
    "id": "open-022",
    "mark": "open",
    "section": "5.3",
    "section_title": "When correction itself stops",
-   "statement": "Whether correctors then leave in the same way is the open step."
+   "statement": "Whether they do where they look ahead, come and go freely and have a bill to cover is the open step."
   },
   {
    "id": "ours-057",
@@ -1508,7 +1516,7 @@
    "statement": "And how fast correctors come and go is in none of the theorems, and nobody has measured it."
   },
   {
-   "id": "known-095",
+   "id": "known-096",
    "mark": "known",
    "section": "5.3",
    "section_title": "When correction itself stops",
@@ -1516,7 +1524,7 @@
    "source": "the first by its introduction, the second in part"
   },
   {
-   "id": "known-096",
+   "id": "known-097",
    "mark": "known",
    "section": "5.3",
    "section_title": "When correction itself stops",
@@ -1524,7 +1532,7 @@
    "source": "read in part"
   },
   {
-   "id": "known-097",
+   "id": "known-098",
    "mark": "known",
    "section": "5.3",
    "section_title": "When correction itself stops",
@@ -1532,7 +1540,7 @@
    "source": "working paper, read in part"
   },
   {
-   "id": "known-098",
+   "id": "known-099",
    "mark": "known",
    "section": "5.3",
    "section_title": "When correction itself stops",
@@ -1548,7 +1556,7 @@
    "note": "our derivation from his equations, derived twice, with computed checks; not a full proof of convergence"
   },
   {
-   "id": "known-099",
+   "id": "known-100",
    "mark": "known",
    "section": "5.3",
    "section_title": "When correction itself stops",
@@ -1556,7 +1564,7 @@
    "source": "Glosten and Milgrom 1985, unread"
   },
   {
-   "id": "known-100",
+   "id": "known-101",
    "mark": "known",
    "section": "5.3",
    "section_title": "When correction itself stops",
@@ -1564,7 +1572,7 @@
    "source": "the first by its abstract, the second by a working paper version, in part"
   },
   {
-   "id": "known-101",
+   "id": "known-102",
    "mark": "known",
    "section": "6.1",
    "section_title": "Four conditions, or a push that runs dry",
@@ -1572,7 +1580,7 @@
    "source": "Barber and others 2020"
   },
   {
-   "id": "known-102",
+   "id": "known-103",
    "mark": "known",
    "section": "6.1",
    "section_title": "Four conditions, or a push that runs dry",
@@ -1587,7 +1595,7 @@
    "statement": "So what closed most of the gap is open."
   },
   {
-   "id": "known-103",
+   "id": "known-104",
    "mark": "known",
    "section": "6.2",
    "section_title": "Palm, week by week",
@@ -1611,7 +1619,7 @@
    "place": "Appendix, Corollary E.2 and Proposition E.3"
   },
   {
-   "id": "known-104",
+   "id": "known-105",
    "mark": "known",
    "section": "6.4",
    "section_title": "Why nobody can name the day of the fall",
@@ -1619,7 +1627,7 @@
    "source": "Abreu and Brunnermeier 2003"
   },
   {
-   "id": "known-105",
+   "id": "known-106",
    "mark": "known",
    "section": "6.5",
    "section_title": "Recovery without a day",
@@ -1627,7 +1635,7 @@
    "source": "Pontiff 1996, abstract"
   },
   {
-   "id": "known-106",
+   "id": "known-107",
    "mark": "known",
    "section": "6.5",
    "section_title": "Recovery without a day",
@@ -1635,7 +1643,7 @@
    "source": "Ackerer and others 2024, by its summary"
   },
   {
-   "id": "known-107",
+   "id": "known-108",
    "mark": "known",
    "section": "6.5",
    "section_title": "Recovery without a day",
@@ -1650,7 +1658,7 @@
    "statement": "Three more candidates are left, and we cannot tell them apart from published facts."
   },
   {
-   "id": "known-108",
+   "id": "known-109",
    "mark": "known",
    "section": "6.5",
    "section_title": "Recovery without a day",
@@ -1673,7 +1681,7 @@
    "place": "Appendix E, last part; before the effect that her closing sale has on the price"
   },
   {
-   "id": "known-109",
+   "id": "known-110",
    "mark": "known",
    "section": "6.6",
    "section_title": "What would help",
@@ -1697,7 +1705,7 @@
    "place": "New results, Theorem N6.5"
   },
   {
-   "id": "known-110",
+   "id": "known-111",
    "mark": "known",
    "section": "7.1",
    "section_title": "A whole market: technology shares, 1998 to 2000",
@@ -1705,7 +1713,7 @@
    "source": "Ofek and Richardson 2003"
   },
   {
-   "id": "known-111",
+   "id": "known-112",
    "mark": "known",
    "section": "7.1",
    "section_title": "A whole market: technology shares, 1998 to 2000",
@@ -1713,7 +1721,7 @@
    "source": "Greenwood and others 2019"
   },
   {
-   "id": "known-112",
+   "id": "known-113",
    "mark": "known",
    "section": "7.1",
    "section_title": "A whole market: technology shares, 1998 to 2000",
@@ -1721,7 +1729,7 @@
    "source": "Ofek and Richardson 2003, as summed up by Brunnermeier and Nagel 2004"
   },
   {
-   "id": "known-113",
+   "id": "known-114",
    "mark": "known",
    "section": "7.1",
    "section_title": "A whole market: technology shares, 1998 to 2000",
@@ -1729,7 +1737,7 @@
    "source": "Pastor and Veronesi 2006, draft of 2004"
   },
   {
-   "id": "known-114",
+   "id": "known-115",
    "mark": "known",
    "section": "7.1",
    "section_title": "A whole market: technology shares, 1998 to 2000",
@@ -1737,7 +1745,7 @@
    "source": "Greenwood and Nagel 2009, working paper version"
   },
   {
-   "id": "known-115",
+   "id": "known-116",
    "mark": "known",
    "section": "7.1",
    "section_title": "A whole market: technology shares, 1998 to 2000",
@@ -1745,7 +1753,7 @@
    "source": "Ofek and Richardson 2003"
   },
   {
-   "id": "known-116",
+   "id": "known-117",
    "mark": "known",
    "section": "7.1",
    "section_title": "A whole market: technology shares, 1998 to 2000",
@@ -1753,7 +1761,7 @@
    "source": "Ofek and Richardson 2003"
   },
   {
-   "id": "known-117",
+   "id": "known-118",
    "mark": "known",
    "section": "7.1",
    "section_title": "A whole market: technology shares, 1998 to 2000",
@@ -1761,7 +1769,7 @@
    "source": "Ofek and Richardson 2003"
   },
   {
-   "id": "known-118",
+   "id": "known-119",
    "mark": "known",
    "section": "7.1",
    "section_title": "A whole market: technology shares, 1998 to 2000",
@@ -1769,7 +1777,7 @@
    "source": "Abreu and Brunnermeier 2003"
   },
   {
-   "id": "known-119",
+   "id": "known-120",
    "mark": "known",
    "section": "7.1",
    "section_title": "A whole market: technology shares, 1998 to 2000",
@@ -1777,7 +1785,7 @@
    "source": "Ofek and Richardson 2003"
   },
   {
-   "id": "known-120",
+   "id": "known-121",
    "mark": "known",
    "section": "7.1",
    "section_title": "A whole market: technology shares, 1998 to 2000",
@@ -1785,7 +1793,7 @@
    "source": "Brunnermeier and Nagel 2004"
   },
   {
-   "id": "known-121",
+   "id": "known-122",
    "mark": "known",
    "section": "7.1",
    "section_title": "A whole market: technology shares, 1998 to 2000",
@@ -1793,7 +1801,7 @@
    "source": "Brunnermeier and Nagel 2004"
   },
   {
-   "id": "known-122",
+   "id": "known-123",
    "mark": "known",
    "section": "7.1",
    "section_title": "A whole market: technology shares, 1998 to 2000",
@@ -1808,7 +1816,7 @@
    "statement": "In our words a scarcity ended and the block can was lifted from the side of the owners. The other side says that uncertainty fell and value fell with it. No study that we have read settles it."
   },
   {
-   "id": "known-123",
+   "id": "known-124",
    "mark": "known",
    "section": "7.2",
    "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
@@ -1816,7 +1824,7 @@
    "source": "Sinai 2012"
   },
   {
-   "id": "known-124",
+   "id": "known-125",
    "mark": "known",
    "section": "7.2",
    "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
@@ -1824,7 +1832,7 @@
    "source": "Sinai 2012"
   },
   {
-   "id": "known-125",
+   "id": "known-126",
    "mark": "known",
    "section": "7.2",
    "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
@@ -1832,7 +1840,7 @@
    "source": "Himmelberg and others 2005"
   },
   {
-   "id": "known-126",
+   "id": "known-127",
    "mark": "known",
    "section": "7.2",
    "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
@@ -1840,7 +1848,7 @@
    "source": "Gerardi and others 2010"
   },
   {
-   "id": "known-127",
+   "id": "known-128",
    "mark": "known",
    "section": "7.2",
    "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
@@ -1848,7 +1856,7 @@
    "source": "Case and others 2012"
   },
   {
-   "id": "known-128",
+   "id": "known-129",
    "mark": "known",
    "section": "7.2",
    "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
@@ -1856,7 +1864,7 @@
    "source": "Haughwout and others 2011"
   },
   {
-   "id": "known-129",
+   "id": "known-130",
    "mark": "known",
    "section": "7.2",
    "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
@@ -1864,7 +1872,7 @@
    "source": "Piazzesi and Schneider 2009, an argument from a model"
   },
   {
-   "id": "known-130",
+   "id": "known-131",
    "mark": "known",
    "section": "7.2",
    "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
@@ -1872,7 +1880,7 @@
    "source": "Levitin and Wachter 2012"
   },
   {
-   "id": "known-131",
+   "id": "known-132",
    "mark": "known",
    "section": "7.2",
    "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
@@ -1880,7 +1888,7 @@
    "source": "Case and others 2012"
   },
   {
-   "id": "known-132",
+   "id": "known-133",
    "mark": "known",
    "section": "7.2",
    "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
@@ -1888,7 +1896,7 @@
    "source": "Case and others 2012"
   },
   {
-   "id": "known-133",
+   "id": "known-134",
    "mark": "known",
    "section": "7.2",
    "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
@@ -1903,7 +1911,7 @@
    "statement": "Which part of the fall was the correction of an error, and which part was damage done by the crisis itself, nobody has separated."
   },
   {
-   "id": "known-134",
+   "id": "known-135",
    "mark": "known",
    "section": "7.3",
    "section_title": "Prices that were too low",
@@ -1911,7 +1919,7 @@
    "source": "Mitchell and others 2007"
   },
   {
-   "id": "known-135",
+   "id": "known-136",
    "mark": "known",
    "section": "7.3",
    "section_title": "Prices that were too low",
@@ -1919,7 +1927,7 @@
    "source": "Mitchell and Pulvino 2012, draft of 2010"
   },
   {
-   "id": "known-136",
+   "id": "known-137",
    "mark": "known",
    "section": "7.3",
    "section_title": "Prices that were too low",
@@ -1927,7 +1935,7 @@
    "source": "Lewis and others 2024"
   },
   {
-   "id": "known-137",
+   "id": "known-138",
    "mark": "known",
    "section": "7.3",
    "section_title": "Prices that were too low",
@@ -1935,7 +1943,7 @@
    "source": "Coval and Stafford 2007, version of 2005"
   },
   {
-   "id": "known-138",
+   "id": "known-139",
    "mark": "known",
    "section": "7.3",
    "section_title": "Prices that were too low",
@@ -1943,7 +1951,7 @@
    "source": "Wardlaw 2020, abstract"
   },
   {
-   "id": "known-139",
+   "id": "known-140",
    "mark": "known",
    "section": "7.3",
    "section_title": "Prices that were too low",
@@ -1951,7 +1959,7 @@
    "source": "Fleckenstein and others 2014"
   },
   {
-   "id": "known-140",
+   "id": "known-141",
    "mark": "known",
    "section": "7.4",
    "section_title": "Correctors squeezed: GameStop, January 2021",
@@ -1959,7 +1967,7 @@
    "source": "U.S. Securities and Exchange Commission 2021"
   },
   {
-   "id": "known-141",
+   "id": "known-142",
    "mark": "known",
    "section": "7.4",
    "section_title": "Correctors squeezed: GameStop, January 2021",
@@ -1967,7 +1975,7 @@
    "source": "U.S. Securities and Exchange Commission 2021"
   },
   {
-   "id": "known-142",
+   "id": "known-143",
    "mark": "known",
    "section": "7.4",
    "section_title": "Correctors squeezed: GameStop, January 2021",
@@ -1983,7 +1991,7 @@
    "place": "our arithmetic"
   },
   {
-   "id": "known-143",
+   "id": "known-144",
    "mark": "known",
    "section": "8.2",
    "section_title": "How few",
@@ -1991,7 +1999,7 @@
    "source": "Barber and others 2014, authors' version of April 2013"
   },
   {
-   "id": "known-144",
+   "id": "known-145",
    "mark": "known",
    "section": "8.2",
    "section_title": "How few",
@@ -1999,7 +2007,7 @@
    "source": "Barras and others 2010; the method has been disputed"
   },
   {
-   "id": "known-145",
+   "id": "known-146",
    "mark": "known",
    "section": "8.2",
    "section_title": "How few",
@@ -2007,7 +2015,7 @@
    "source": "Berk and Green 2004"
   },
   {
-   "id": "known-146",
+   "id": "known-147",
    "mark": "known",
    "section": "8.2",
    "section_title": "How few",
@@ -2015,7 +2023,7 @@
    "source": "McLean and Pontiff 2016"
   },
   {
-   "id": "known-147",
+   "id": "known-148",
    "mark": "known",
    "section": "8.2",
    "section_title": "How few",
@@ -2023,7 +2031,7 @@
    "source": "McLean and Pontiff 2016"
   },
   {
-   "id": "known-148",
+   "id": "known-149",
    "mark": "known",
    "section": "8.2",
    "section_title": "How few",
@@ -2031,7 +2039,7 @@
    "source": "Jacobs and Muller 2020, abstract"
   },
   {
-   "id": "known-149",
+   "id": "known-150",
    "mark": "known",
    "section": "8.2",
    "section_title": "How few",
@@ -2039,7 +2047,7 @@
    "source": "Moskowitz and others 2012"
   },
   {
-   "id": "known-150",
+   "id": "known-151",
    "mark": "known",
    "section": "8.2",
    "section_title": "How few",
@@ -2070,7 +2078,7 @@
    "statement": "Nor has 8.3 been tested on a contract: the net flow of the uninformed per contract is not published."
   },
   {
-   "id": "known-151",
+   "id": "known-152",
    "mark": "known",
    "section": "8.3",
    "section_title": "How much, at most",
@@ -2094,7 +2102,7 @@
    "place": "Book Part 7, Theorem 7.4"
   },
   {
-   "id": "known-152",
+   "id": "known-153",
    "mark": "known",
    "section": "8.4",
    "section_title": "What we do not explain",
@@ -2102,7 +2110,7 @@
    "source": "Hong and Stein 1999"
   },
   {
-   "id": "known-153",
+   "id": "known-154",
    "mark": "known",
    "section": "8.4",
    "section_title": "What we do not explain",
@@ -2118,7 +2126,7 @@
    "note": "we have looked at this only in passing"
   },
   {
-   "id": "known-154",
+   "id": "known-155",
    "mark": "known",
    "section": "9.2",
    "section_title": "A worked example: twin shares",
@@ -2126,7 +2134,7 @@
    "source": "Froot and Dabora 1999, abstract of the working paper"
   },
   {
-   "id": "known-155",
+   "id": "known-156",
    "mark": "known",
    "section": "9.3",
    "section_title": "A second example, where the answer is not settled",
@@ -2134,7 +2142,7 @@
    "source": "Ofek and Richardson 2003"
   },
   {
-   "id": "known-156",
+   "id": "known-157",
    "mark": "known",
    "section": "9.5",
    "section_title": "What can be measured from outside",
@@ -2142,11 +2150,19 @@
    "source": "Kyle and Obizhaeva 2019, in part; the example is printed there"
   },
   {
+   "id": "known-158",
+   "mark": "known",
+   "section": "9.5",
+   "section_title": "What can be measured from outside",
+   "statement": "In the only episode that touches hidden knowledge, larger price steps for small American firms, a higher cost went with a smaller move at earnings news, which we take for a smaller error: a power of $-0.23$ , with a standard error of $0.11$ , by the average spread, which is only just more than two standard errors below zero.",
+   "source": "Lee and Watts 2018, working paper, tables"
+  },
+  {
    "id": "open-034",
    "mark": "open",
    "section": "9.5",
    "section_title": "What can be measured from outside",
-   "statement": "The powers in them run from $-1.7$ to $0.32$ , against $\\frac13$ to $1$ in the laws. That is no confirmation. It is no refutation either, because the studies report only one part of the cost. So on this point our laws are untested."
+   "statement": "The whole account is in Chapter 7 of the monograph, Section 7.3.12."
   },
   {
    "id": "ours-081",
@@ -2165,7 +2181,7 @@
    "note": "our own reading, not checked a second time"
   },
   {
-   "id": "known-157",
+   "id": "known-159",
    "mark": "known",
    "section": "9.6",
    "section_title": "A formula for size that we could not confirm",
@@ -2181,7 +2197,7 @@
    "note": "our short argument has not had a second reader; the thought is close to Summers 1986"
   },
   {
-   "id": "known-158",
+   "id": "known-160",
    "mark": "known",
    "section": "10",
    "section_title": "What we cannot explain",

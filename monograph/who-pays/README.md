@@ -69,7 +69,7 @@ The text is [winners-and-losers.pdf](winners-and-losers.pdf). Its source is `cha
 
 ## What changed last
 
-Edition v51.2, 25 December 2026. The chapter is new as one text. It keeps the accounts of who gains and who pays when a price is wrong. We add, in models and where the price is right relative to public information, a limit on what all who know can earn together, on average and before costs.
+Edition v52.0, 25 December 2026. Only a pointer has changed.
 
 ## Background texts
 

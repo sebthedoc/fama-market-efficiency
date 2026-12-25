@@ -63,7 +63,7 @@ The text of the comparison is [different-markets.pdf](different-markets.pdf). Ea
 
 ## What changed last
 
-Edition v51.2, 25 December 2026. The chapter was written as one text: a comparison and nine parts, from shares and houses to options and bets, each of which can be read alone. It sorts 66 published figures by what they show. It gives no ranking of the markets by their errors.
+Edition v52.0, 25 December 2026. Only pointers have changed: they now lead to Chapters 12 and 14, which are there.
 
 ## Background texts
 

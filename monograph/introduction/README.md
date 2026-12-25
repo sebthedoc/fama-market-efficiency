@@ -65,7 +65,7 @@ The text is [introduction.pdf](introduction.pdf). Its source is `chapter.tex` wi
 
 ## What changed last
 
-Edition v51.2, 25 December 2026. The chapter is written anew. It defines a right price, says how information gets into a price, tells hidden errors from visible ones, and lists what we add and what remains open.
+Edition v52.0, 25 December 2026. In Section 1.5.2 an error of fact is corrected: in five of six series of surveys, and not in all six, people expected higher returns after prices had risen (Greenwood and Shleifer, 2014). It names two more works by others that come near ours (Gârleanu and Pedersen, 2018, and De Grauwe and Grimaldi, 2004), gives more of the field's own terms, and says more fully what we add. The definition of a right price is the same.
 
 ## Background texts
 

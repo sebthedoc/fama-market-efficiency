@@ -66,7 +66,7 @@ The text is [why-correction-fails.pdf](why-correction-fails.pdf). Its source is 
 
 ## What changed last
 
-Edition v51.0, 25 December 2026. The chapter was written as one text. It goes through the ways in which correction fails, for errors that everybody can see and for errors that only some can see. Our strongest results in it are about the second kind, and they are proved in models. Whether correction of an error that everybody can see can stop by itself is open.
+Edition v52.0, 25 December 2026. The first page now says what the chapter adds and under which conditions. New are an American experiment on short selling, the exception that Milton Friedman himself named, and a model by others in which correction of a visible error stops. That correctors leave is no longer called open without its conditions. A condition is added in Section 6.3.2: that there is a highest bill for every stay that ends holds if no news arrives.
 
 ## Background texts
 

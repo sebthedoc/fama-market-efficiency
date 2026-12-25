@@ -4,29 +4,35 @@ What do we not know, and what have we tried that failed?
 
 How settled is the answer? *Open.* What nobody knows yet, and what could settle it. Ours: a list of open questions, tests that could prove us wrong, and ideas of our own that failed. No result of this project has passed a test on market data.
 
-Text: In preparation.
+Text: Written.
 
 ## Its place in the whole
 
-Every chapter ends with what is open in it. This one gathers what concerns the whole, and keeps the failures so that nobody has to repeat them.
+Every chapter ends with what is open in it. This one puts together what concerns the whole, says what an answer would need, and keeps some of the failures so that nobody has to repeat them. It is the last chapter.
 
 ## What is known
 
-Researchers disagree on basic matters: whether great rises foretell crashes, whether more correcting money shortens an error, and whether flows into shares move prices for good.
+Others have named open questions of the field before us, and some of ours are theirs. Every test of a price is also a test of an assumed required return (the joint hypothesis problem), and for that reason Fama wrote in 1991 that precise statements about how efficient markets are will probably stay impossible. It is disputed whether great swings come from required returns or from beliefs, whether the limits of arbitrage explain large errors or only small ones, and whether flows of money move prices for good.
 
 ## What we add
 
-A list of open questions by subject, with who could settle each. A list of more than a hundred claims and ideas that we made or met and that turned out false, unsupported, empty or already known. And the plain state of the evidence: no result of this project has passed a test on market data.
+An order, and no result. Seven questions, with what is missing for each, who could settle it and, where we can say it, whether it is open for everybody, as far as we know, or only for us. An account of the four attempts to test our own theory: one prediction was refuted for one kind of gap, one figure on the cost of correcting counted against us, and the other two attempts taught us little. Five ideas of ours that failed, with what killed them. And what can be said today when a price looks wrong.
 
 ## What is open
 
-- Correction that stops, for an error that everybody can see and that lives on people who follow the price.
-- Any forecast of size or life that comes true.
-- A test that could prove the account false and that can be run on open data.
+- Whether anybody can say beforehand how large an error becomes and how long it lasts.
+- How alike mistakes are, weighted by money, and how strongly people follow a price or a story.
+- How much money stands ready to correct, what it pays, and how fast it comes.
+- Whether the correction of a visible error can stop by itself, also where people follow the price. Others have models in which it does, with a fixed number of traders or a ban on short sales. We found none in which correctors who look ahead come and go freely and have a bill to cover. This is the largest hole in our own theory.
+- Whether there is one theory for errors that everybody can see and errors that only some can see.
+- Whether an error of the second kind can be measured from published figures.
+- Whether the mistaken learn, whether the losers leave, and whether any remedy helps.
 
-## What to read today
+## Read
 
-This chapter is not yet written as one text. Until it is, these sections of the older texts tell it, in this order. Sources and the conditions of each statement stand there.
+The chapter: [open-questions.pdf](open-questions.pdf). Its source is `chapter.tex` with the parts in `sections/`, its literature is in `sources.bib`, and the list of our own background works in `own-works.tex`. The searches made for this chapter, with their words and what they found, are in [searches.md](searches.md).
+
+The chapter was put together from the last sections of the other chapters and from these sections of older texts, where more questions, the conditions and the sources stand.
 
 | Part | Read |
 |---|---|

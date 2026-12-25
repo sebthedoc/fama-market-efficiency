@@ -1,4 +1,4 @@
-# Companion site, edition v51.2
+# Companion site, edition v52.0
 
 | Page | Contents |
 |---|---|

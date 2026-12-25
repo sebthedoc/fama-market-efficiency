@@ -15,16 +15,16 @@ If prices cannot be fully informative when information is costly, how inefficien
 That residual error persists for structural reasons, not because markets are slowly clearing it out. A moving fundamental observed through channels of finite capacity leaves a positive error floor even when information is free. Informed trading moves prices against the trader and erodes the reward to entry, so that when research is costly, faster trading can leave a single insider in the market and, with a randomly dated announcement, one third of prior uncertainty unresolved. Building on inconspicuous trading in Kyle (1985) and Back (1992), some off-equilibrium strategies with positive rent leave public order flow with exactly the law of pure noise, while evidence from a later mark decays exponentially with the delay. And when spending on capacity rented at a constant level, for a mean-reverting value, passes an explicit threshold, a fold bifurcation switches active price discovery off and the pricing error jumps to the uninformed baseline.
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
-- **Book:** edition `v41.0`, 1317 pp., 24 December 2026.
-- **Download:** [`proofs/the-theory-as-one-book.pdf`](the-theory-as-one-book.pdf) (7,896,108 bytes)
-- **SHA-256:** `60df7f46115aee5c06e348c0bfa1d2a48b1d64c3480562b90354e2075f896c9b` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](../SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
+- **Book:** edition `v41.0`, 1318 pp., 24 December 2026.
+- **Download:** [`proofs/the-theory-as-one-book.pdf`](the-theory-as-one-book.pdf) (7,898,663 bytes)
+- **SHA-256:** `13377875bea431b51ebd07de02bfcaa2a43a5faf0f38b03427e9ff55a7611974` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](../SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
 
 | Part | Title | Pages | PDF |
 |---:|---|---:|---|
 | 1 | The four laws | 220 | [PDF](parts/the-theory-part-1-the-four-laws.pdf) |
 | 2 | Strategic trade | 258 | [PDF](parts/the-theory-part-2-strategic-trade.pdf) |
 | 3 | A market that pays all its bills | 125 | [PDF](parts/the-theory-part-3-a-market-that-pays-all-its-bills.pdf) |
-| 4 | Contracts for trading capacity | 166 | [PDF](parts/the-theory-part-4-contracts-for-trading-capacity.pdf) |
+| 4 | Contracts for trading capacity | 167 | [PDF](parts/the-theory-part-4-contracts-for-trading-capacity.pdf) |
 | 5 | The cost of trading | 259 | [PDF](parts/the-theory-part-5-the-cost-of-trading.pdf) |
 | 6 | News that jumps | 77 | [PDF](parts/the-theory-part-6-news-that-jumps.pdf) |
 | 7 | The watched agent | 31 | [PDF](parts/the-theory-part-7-the-watched-agent.pdf) |
@@ -36,7 +36,7 @@ That residual error persists for structural reasons, not because markets are slo
 
 ## The longer texts
 
-Behind the text to start with stand three longer ones, 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. Within the theory, start with the core text.
+Behind the text to start with stand three longer ones, 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. Within the theory, start with the core text.
 
 - The book: [`proofs/the-theory-as-one-book.pdf`](the-theory-as-one-book.pdf) and nine parts, with corrections in the book and in all nine parts.
 - The core text with its proof files: [`proofs/core-text/the-core-text.pdf`](core-text/the-core-text.pdf).

@@ -67,7 +67,7 @@ The text is [the-right-price.pdf](the-right-price.pdf). Its source is `chapter.t
 
 ## What changed last
 
-Edition v51.2, 25 December 2026. The chapter now points to Section 1.2.2 for the formula of the value, where it stands in the new Introduction. The chapter itself was new in edition v51.1 of the same day.
+Edition v52.0, 25 December 2026. One pointer has changed: how much of the fall of published rules was luck is told in Chapter 11. One condition is put exactly: a price above the most that a thing can ever pay is an error as long as a sure unit of money later is worth no more than one today. Earlier editions said it less exactly.
 
 ## Background texts
 

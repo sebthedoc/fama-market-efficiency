@@ -6,7 +6,7 @@ Sebastian Sonntag, Tampere University
 One source for the complete book and the nine parts: `src/`, the front texts in `front/`, two generated tables
 in `register/` and the bibliography `src/main_v410.bbl` (288 entries). No bibtex pass is needed.
 Run `python3 build.py` in `proofs/` (pdflatex; `JOBS` sets how many parts are built at once).
-The complete book of this source has 1317 pages.
+The complete book of this source has 1318 pages.
 
 License: CC BY 4.0 for the text; Apache License 2.0 for `proofs/lean/` and `verification/`.
 

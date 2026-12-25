@@ -51,7 +51,7 @@ These are results in models, some proved and some computed, and no human referee
 - How much of a push stays for good.
 - How long a market waits for correction to return, and what sets off the return.
 - How long errors last that are part visible and part hidden.
-- A test of the rest. Only one prediction was held against figures, and it was refuted.
+- A test of the rest. Two predictions were held against figures, both for the same funds. One was refuted. The other stands only by the letter of our rule, which asked for two kinds of gap, and the figures speak against it too.
 
 ## What is in the chapter
 
@@ -73,7 +73,7 @@ The text is [how-long-errors-last.pdf](how-long-errors-last.pdf). Its source is 
 
 ## What changed last
 
-Edition v51.0, 25 December 2026. The chapter appeared as one text. It keeps the life of an error apart from its size, because the same change can make an error smaller and let it last longer. It has a theory for one kind of visible mistake, proved for a simplified equation. One prediction of that theory was held against figures on closed-end funds and was refuted.
+Edition v52.0, 25 December 2026. The first page now says what the chapter adds, and that one prediction failed. How much of some well known gaps was an error is now called unknown where it is.
 
 ## Background texts
 

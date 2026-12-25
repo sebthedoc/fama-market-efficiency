@@ -95,6 +95,13 @@ def fingerprints(path, label=None, repo=None):
 
 
 @functools.lru_cache(None)
+def without_comments(p, now, steps):
+    """The text of a file without its comments; kept, since many statements stand in one file."""
+    s = p.read_text(encoding='utf-8', errors='replace')
+    return re.sub(r'(?<!\\)%.*', '', before_move(now, s, steps) if steps else s)
+
+
+@functools.lru_cache(None)
 def fingerprint(path, label=None, repo=None, steps=0):
     """SHA-256 of a file, or of the statement with this label and the proof that follows it, spaces evened out."""
     now = path if repo == 'working' else place(path)
@@ -107,8 +114,7 @@ def fingerprint(path, label=None, repo=None, steps=0):
             return hashlib.sha256(before_move(now, b.decode('utf-8'), steps).encode('utf-8') if steps else b).hexdigest()
         except UnicodeDecodeError:
             return hashlib.sha256(b).hexdigest()
-    s = p.read_text(encoding='utf-8', errors='replace')
-    s = re.sub(r'(?<!\\)%.*', '', before_move(now, s, steps) if steps else s)
+    s = without_comments(p, now, steps)
     at = s.find('\\label{%s}' % label)
     if at < 0:
         return None

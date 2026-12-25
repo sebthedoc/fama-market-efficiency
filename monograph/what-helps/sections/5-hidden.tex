@@ -1,0 +1,71 @@
+\section{How right should a price be?}\label{h:sec:howright}
+
+This section and the next two are about \emph{hidden} errors: the price is right relative to public information and wrong relative to what some know. They rest on more than one model, and each says which. The \emph{error} here is the mean square of the miss. Cutting it in half makes the typical miss about 29 per cent smaller.
+
+\emph{The setting.} It is the market of Sections~4.3.5 and~4.3.6, where correctors hire capacity to trade, all of them know the value, and the value is drawn back to a usual level. Two things are added. Those who pay the correctors, the \emph{payers}, trade less when they lose more. And there are \emph{users} of the price, who invest, lend or plan by it, and for whom each unit of error has a cost. The users gain from accuracy and the payers pay for it, and neither counts the gain or loss of the other. That managers, lenders and buyers of firms act on what prices tell them, so that accuracy matters beyond the traders, is surveyed by \citet{bondedmansgoldstein2012}.
+
+\emph{What competition gets right and what it gets wrong.} In an open market, with many small correctors, competition reaches its accuracy at the least possible cost and makes the payers bear exactly that cost. Only the amount of accuracy can be wrong. Rivals come until the error is twice the capacity cost, whatever accuracy is worth to anybody. So, as long as the market is open, there is one threshold: if accuracy is worth less than that to its users, the market buys too much of it, and if it is worth more, too little \ours{\WIV, Theorem~8.3}.
+
+\emph{None or at least half.} The best error, counting payers and users together, is either the error with no correction at all, or at most half of it. A little correction is never best \ours{\WIV, Theorem~8.2}. The reason is that the first bit of accuracy is dear: what it costs the payers grows like the square root of what is gained, and what it brings the users only in proportion. Where the capacity cost is small, competition, if the market stays open, makes the price almost exact and the payers bear the full loss that goes with it \ours{\WIV, Theorem~8.4}.
+
+\emph{An example, with invented numbers.} Let the error without correction be 1. The payers gain 1 from trading if they lose nothing to the correctors, and trade less the more they lose. Let the capacity cost be 0.001, and let each unit of error cost the users as much as all the trading is worth.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{lccc}\toprule
+ & Error & Payers' gain & Payers and users together\\\midrule
+Nobody corrects & 1 & 1 & 0\\
+Free entry & 0.002 & 0.251 & 0.249\\
+Best charge on capacity, handed back & 0.030 & 0.544 & 0.514\\
+Best share of gains (Section~\ref{h:sec:pay}) & 0.077 & 0.851 & 0.774\\\bottomrule
+\end{tabular}
+\caption{Four ways to run the market of the example. The last column is the payers' gain less the cost of the error to the users, counted from the case where nobody corrects. In that case the payers' gain of 1 and the users' loss of 1 cancel by the choice of the numbers.}\label{h:tab:howright}
+\end{table}
+
+Free entry makes the price almost exactly right, and the payers lose three quarters of what trading was worth to them. Accuracy would have to be worth 125 times as much before competition bought too little of it. This is the opposite of the usual worry, and nobody knows which real market comes near the case.
+
+\emph{When the sentence does not hold.} Three conditions stand behind it. The market must be open: if the payers can bear less than what the correctors take, they stay away, competition ends with no trading and no correction, and that is worse than if nobody had corrected. In the example the payers bear a loss of up to 2 on each unit that they trade. If they can bear only 0.8, free entry closes the market, and payers and users together are worse off than with no correction by all that the trading was worth to the payers (Section~6.4.2 tells this story). The correctors must all know the whole value: where knowledge is in pieces the price is far worse than twice the capacity cost (Section~6.4.1), so that the overshoot of the example is not what markets in general do. And somebody must know what a unit of error costs the users. We know of no measurement of it, so the result gives a direction and no amount.
+
+\emph{What was known.} That private and public returns to information differ is old. \citet{hirshleifer1971} shows that knowing something early can bring a large private profit ``without leading to socially useful activity'' where goods are only exchanged, and that where there is production, spreading information has social value while the reward for producing it privately remains too high (pp.~561 and~567). That traders may learn too much or too little, and that taxes can correct it, is shown in later models \citep{dowrahi2000,biaisfoucaultmoinas2015,fishmanparker2015,pavansundaresanvives2025,foucaultkoufopouloskozhan2026}. In the works that we could read we did not find the best error as a function of the capacity cost and the worth of accuracy, or the rule ``none or at least half''. The search was short.
+
+\section{Who should pay whom}\label{h:sec:pay}
+
+Two aims must be kept apart. One is the \emph{best} error. The other is to keep a market \emph{open} at a small error. The remedies of this section serve one or the other, in different settings.
+
+\subsection*{A share of all gains}
+\emph{Setting: that of Section~\ref{h:sec:howright}. Aim: the best error.} Every trader pays a share of their gross trading gains and is credited the same share of their losses. With many small correctors the right share brings the best error at the least possible cost \ours{\WIV, Proposition~8.5}. The reason: correctors who keep less of each gain trade less and fewer of them come, so the price is less right. What they do not keep is not lost: it goes to those who paid. Those who remain still compete, and use no more capacity than this accuracy needs. This holds in a market that is open, and where some correction is best. If accuracy is worth more than the threshold of Section~\ref{h:sec:howright}, the share is negative: gains are then subsidised and losses surcharged. In the example the share is 84 per cent. Nobody has to say who is a corrector, and neither trades between friends nor noise of one's own can be used to draw money out of it. With a few rivals the resources used are still the least, but the rivals keep a part, and the payers lose more and trade too little; if they cannot bear the loss, the market closes \ours{\WIV, Corollary~8.6}. A charge per unit of capacity, handed back to the payers, also limits correction, but it wastes resources on the way \ours{\WIV, Corollary~8.7}.
+
+The rule needs the value to come out in the end. And somebody who trades to insure themselves loses the same share of the insurance as the correctors lose of their gains, 84 per cent in the example. The model leaves that loss out, and it may be the largest objection to the rule. Taxes on gains exist; they credit losses only in part, and nobody has studied them for this purpose, as far as we know. The taxing of gains with losses credited is an old subject of public finance \known{\citealp{domarmusgrave1944}, only the list of contents read}.
+
+\subsection*{A refund to the payers}
+\emph{Setting: payers who give up trading above a certain loss, no users of the price (Section~6.4.2). Aim: a market that stays open.} If an accurate price drives the payers away, the correctors can hand back a part of what they take. One corrector who binds themselves to it can hold the market open down to a certain error, and no rule without money from outside goes below that \ours{\WIII, Theorem~6.1}. In an invented example, where the public alone is wrong by typically 30 per cent and free entry closes the market, the limit is 5.2 per cent. A charge on capacity handed back to the payers needs nobody who binds themselves, and reaches 5.4 per cent. It comes near the limit only if the payers bear more than half of the largest loss. So the same charge wastes when the aim is the best error, and reopens a market here. In both forms the money must go to orders that carry no information: if it can be collected by adding noise, the rule fails.
+
+Something near a refund to orders without news exists. Some dealers pay brokers for the orders of their customers (\emph{payment for order flow}). The money goes to the broker, and to the customer only as far as the broker passes it on. Orders bought in this way carried significantly less news than those sent to the main exchange \known{\citealp{easley1996}, abstract}. Whether small customers or the open market lose by it is disputed: when a large dealer began to buy orders, spreads on the exchange became tighter and trading costs did not rise \known{\citealp{battalio1997}, abstract}, and what customers pay differs much between brokers without these payments explaining it \known{\citealp{schwarz2025}, abstract}. None of the three measures how right a price is.
+
+\subsection*{Paying for accuracy, and paying for orders}
+\emph{Setting: one large trader with a fixed capacity. Aim: a chosen error.} A sponsor can pay the trader for every bit of error that is missing when the value comes out. The wanted error is then one possible outcome. At a high rate there are also worse ones, in which the public has come to read a purchase as bad news and the trader buys or sells at a loss for the sake of the reward \ours{\WIV, Theorem~9.1}. In an example, the same high rate can end with 0.49, 0.61 or 0.96 of the error that there would be with no correction. A rebate on the trader's orders, in place of pay for the result, leaves one outcome \ours{\WIV, Theorem~9.2}. It needs a sponsor who sees the trader's own orders, and a capacity that is fixed: if more can be hired, the rebate can be drawn on without limit. That paying for squared error removed buys information honestly is the theory of scoring rules \known{\citealp{gneitingraftery2007,hanson2007}}, and that somebody may wish to pay for an informative price is an old theme \known{\citealp{holmstromtirole1993}}.
+
+\subsection*{Checking agreed rules}
+A rule that does not hold by itself has to be checked, and in the market of Section~4.3.5 no charge computed from the flow of orders can find a trader who deviates from it. A check of the price against the value on a known date is met by good behaviour just before it. A check on a \emph{secret} date cannot be prepared for, and the larger the deposit, the less a deviation can still bring; with a large one it is almost nothing \ours{Book, Sections~8.3 and~8.4, Theorem~8.40 and Corollary~8.48}. The day of a payment should be known. The day of a check should not be.
+
+\section{Telling more}\label{h:sec:tell}
+
+\emph{Setting: one value, fixed, announced at a time that nobody knows; no cost of trading and no capacity cost, but a price for learning the value, paid by somebody whom others see buying. Kind of error: hidden, the average over the time until the announcement.}
+
+Somebody pays to find out because they can earn on what the public does not know. A public report leaves less to be found, and at some point what is left no longer pays for the search. Then the public has the report and nothing else. In an invented example the value has the variance 1 for the public. A person who buys the truth brings the average error down to a third of what was left unknown. Let the price of the truth be such that buying it is only just worth while when no report is given: the error is then one third. A report that removes one per cent of the variance keeps them at home, and the error is 0.99 \ours{\WIV, Proposition~10.1}. If the truth costs clearly less than it earns, the same report makes the price a little better.
+
+A rule maker who does not know the price of the truth can still say which reports are safe. A report never raises the average error if what it leaves unknown is at most the average error that there would be without it, whatever the number of possible buyers \ours{\WIV, Proposition~10.2}. With only one possible buyer, a report that leaves at most a third of the variance unknown is safe. With two or more no share is safe: for each share there is a price of the truth at which the report does harm. The jump needs that others see who has bought; if people decide unseen and by chance, it disappears. This is not the last corrector of Section~6.4.3, who leaves because the payers have gone.
+
+That public news can crowd out private search is well known \known{for instance \citealp{banerjeedavisgondhi2018,dugastfoucault2018}, abstracts}; ours is the size of the jump. By another route, where people have sources of their own and also wish to do what others do, more public disclosure can raise or lower welfare in a model \known{\citealp{morrisshin2002}, abstract}. The lesson is not to publish less. A report that goes half the way competes with the person who would have gone further, and a full report does not have this trouble.
+
+\section{How sure, and what is open}\label{h:sec:sure}
+
+The strongest rows of Table~\ref{h:tab:remedies} rest on arithmetic: a right to exchange, a fixed day, cheaper holding. That they close gaps follows if costs are the only obstacle. What this chapter adds on hidden errors is proved in models and, as far as we know, has not been tried on any market. The measurements on taxes, margins, loan limits and interest rates are about trading, swings and lending; few compare a price with a value. One study of short selling finds that anomalies, an error by an estimate, became smaller when a restriction was lifted (Section~\ref{h:sec:margin}).
+
+What is open:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item What each remedy costs \open.
+\item Whether any of ours works in a real market; what a unit of error costs those who use a price has not been measured \open.
+\item Whether any rule on borrowing or tax on trades brings a price nearer to a value that is fixed outside it \open.
+\item Whether the fall of anomalies in the American experiment on short sales holds, and by what route it came \open.
+
+\end{enumerate}

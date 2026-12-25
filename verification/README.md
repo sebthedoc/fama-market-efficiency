@@ -12,7 +12,7 @@ No human referee has examined the work so far.
 
 ## How to Review This Work
 
-> **How to review the book of proofs properly:** *The Price of Being Right* (`proofs/the-theory-as-one-book.pdf`) is 1317 pages long and ships with about 76,000 lines of Lean 4 plus Python interval-arithmetic verification scripts. **Uploading the PDF alone to a plain chat interface typically reads only the introduction and summary tables.** For a real technical review, use an agent harness or a local repository checkout so the reviewer can read full proofs and run the checks directly. Start at:
+> **How to review the book of proofs properly:** *The Price of Being Right* (`proofs/the-theory-as-one-book.pdf`) is 1318 pages long and ships with about 76,000 lines of Lean 4 plus Python interval-arithmetic verification scripts. **Uploading the PDF alone to a plain chat interface typically reads only the introduction and summary tables.** For a real technical review, use an agent harness or a local repository checkout so the reviewer can read full proofs and run the checks directly. Start at:
 >
 > - [`llms.txt`](../llms.txt) for a concise map of what is proved, certified, and open
 > - [`proofs/src/`](../proofs/src/) for the full LaTeX source (chapters, appendices, and bibliography)
@@ -22,7 +22,7 @@ No human referee has examined the work so far.
 
 > **Call for Community Review:** This is an open research project with **no external human referee reports so far** (`[human-ref] = 0`; Lean 4 checks, numerical certificates and AI-assisted audits do not count as such). Mathematicians, financial economists, econometricians and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/the-price-of-being-right/issues) or at `sebastian.sonntag@tuni.fi`.
 
-| **1317 pp.** | **75,918 Lean lines** | **4,132 decls** | **288 refs** |
+| **1318 pp.** | **75,918 Lean lines** | **4,132 decls** | **288 refs** |
 | :---: | :---: | :---: | :---: |
 | The book of proofs, edition `v41.0` | Lean 4 source, comments and blank lines included; no `sorry` | `theorem` and `lemma` source declarations | Bibliography entries |
 

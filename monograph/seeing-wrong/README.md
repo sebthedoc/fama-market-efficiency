@@ -46,7 +46,7 @@ The results are proved in models, several of them with elementary means, and som
 - A test of the level of a whole share market, against a value or a required return, that both sides accept. We found none in the works that we read.
 - A test of the limit on what correction can earn (Chapter 4). It lacks the size of the orders of the uninformed for each contract, which as far as we know nobody has printed.
 - The error of single shares, read from the life of pushes. As far as we know nobody has done it.
-- How errors grow when correcting them becomes dearer. We looked for published episodes and found too few.
+- How errors grow when correcting them becomes dearer. We found only three published episodes that can be read, and what they show does not speak for our laws (Chapter 7).
 - Whether the slow swings of whole markets are mistakes or a required return that moves. We give mistakes somewhat more weight, because of the surveys. That is a judgement and no result.
 
 ## What is in the chapter
@@ -65,7 +65,7 @@ The text is [seeing-a-wrong-price.pdf](seeing-a-wrong-price.pdf). Its source is 
 
 ## What changed last
 
-Edition v51.2, 25 December 2026. Only a pointer has changed: the evidence on how much of a published rule survives is now in Chapter 11. The chapter itself was new in edition v51.1 of the same day.
+Edition v52.0, 25 December 2026. It now tells the case of a British government bond that was certain to do worse than a portfolio of other bonds while the returns of the two did not show it, and points to Chapter 12. It also says that what we found on the cost of correcting does not speak for our laws. A credit is corrected: a rule in Section 3.6.4 that was marked as ours had been printed by Kyle and Obizhaeva (draft of 2019).
 
 ## Background texts
 
