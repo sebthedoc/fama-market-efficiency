@@ -1,0 +1,33 @@
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable,microtype,enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage{etoolbox}\AtEndEnvironment{longtable}{\addtocounter{table}{-1}}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{4pt plus 1pt}\setlength{\parindent}{0pt}\emergencystretch=2em
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\sz}{\sigma_z}\newcommand{\cT}{\mathcal T}\newcommand{\vk}{\varkappa}
+\newcommand{\E}{\mathbb E}\newcommand{\Pp}{\mathbb P}\newcommand{\Pm}{\mathsf P}
+\newcommand{\pub}{\hat\mu}                       %
+\DeclareMathOperator{\sgn}{sgn}\DeclareMathOperator{\Var}{Var}\providecommand{\artanh}{\operatorname{artanh}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\known}[1]{{\small\textsf{[known: #1]}}}
+\newcommand{\ours}[1]{{\small\textsf{[ours: #1]}}}
+\newcommand{\open}{{\small\textsf{[open]}}}\newcommand{\openw}[1]{{\small\textsf{[open: #1]}}}
+\newcommand{\numbers}{{\small\textsf{[computed, not proved]}}}
+\newcommand{\Idea}{\subsection*{The idea}}\newcommand{\Example}{\subsection*{An example with numbers}}
+\newcommand{\Statement}{\subsection*{The statement}}\newcommand{\Proof}{\subsection*{The proof}}
+\newcommand{\Credit}{\subsection*{What was known, and by whom}}\newcommand{\Meaning}{\subsection*{What it means, and what it does not}}
+\newcommand{\needref}[1]{\textsf{[??\,\detokenize{#1}]}}
+\newcommand{\wref}[2]{\ifcsname lab@#1@#2\endcsname\csname lab@#1@#2\endcsname\else\needref{#1:#2}\fi}
+\InputIfFileExists{common/labels.tex}{}{}
+\newcommand{\Door}{\emph{How wrong can a price be?}}
+\newcommand{\WI}{\emph{A billion investors}}\newcommand{\WII}{\emph{Hard to beat and still wrong}}
+\newcommand{\WIII}{\emph{When correction stops}}\newcommand{\WIV}{\emph{What helps}}
+\newcommand{\WV}{\emph{Who wins, and what can be seen from outside}}\newcommand{\WVI}{\emph{When the terms change}}\newcommand{\WVII}{\emph{How long can a mistake last that everybody sees?}}\newcommand{\WVIII}{\emph{Results kept from the workshop}}
+\newcommand{\Found}{\emph{The price of being right}}
+\newcommand{\todo}[1]{\par\noindent\fbox{\parbox{0.97\linewidth}{\small\textsf{To be written.} #1}}\par}

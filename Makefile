@@ -1,12 +1,12 @@
 # One-command local reproduction entry points for "The Price of Being Right".
 # Requires: python3 3.12 or later (with the packages pinned in
-# verification/requirements.txt for the interval checks) and elan/lake for Lean 4 builds (lean/lean-toolchain).
+# verification/requirements.txt for the interval checks) and elan/lake for Lean 4 builds (proofs/lean/lean-toolchain).
 # Always invokes Python with -B to avoid writing __pycache__ directories.
 
 PYTHON ?= python3 -B
-LEAN_DIR ?= lean
+LEAN_DIR ?= proofs/lean
 
-.PHONY: help verify-fast verify-lean-scan verify-lean verify-certs verify-mr-radii verify-g1 verify-fb4 verify-b14 verify-g5-inputs verify-docs verify-all filters
+.PHONY: help text verify-fast verify-lean-scan verify-lean verify-certs verify-mr-radii verify-g1 verify-fb4 verify-b14 verify-g5-inputs verify-docs verify-all filters
 
 help:
 	@echo "Available targets:"
@@ -17,12 +17,18 @@ help:
 	@echo "  make verify-mr-radii   Macroscopic uniqueness radii, 3 worker processes (~6 min)"
 	@echo "  make verify-docs       Check links, local paths and the figures of the front page (a few seconds)"
 	@echo "  make filters           Compile the C filters that some programs load (winfilt.c needs macOS)"
+	@echo "  make text T=FILE.tex   Build one text of the monograph (needs LaTeX with latexmk)"
 	@echo "  make verify-all        Run verify-fast, verify-docs, and verify-lean"
 	@echo "  make verify-g1         Gap certificate (G1) violation, interval arithmetic (~5 min)"
 	@echo "  make verify-fb4        Two-state equilibrium certificates, needs a C++17 compiler (~2 min)"
 	@echo "  make verify-b14        Continuum proof of the Law IV theorem (~8 min)"
 	@echo "  make verify-g5-inputs  Regenerate the inputs of the G5 band check (~1 min)"
 	@echo "  make verify-cert525-full JOBS=6   All 800 tiles of Certificate 8.25 (~39 CPU-h)"
+
+# One text of the monograph, for example: make text T=monograph/learning/background/do-markets-learn/main.tex
+# The files that the texts share are found as common/... from any depth.
+text:
+	cd $(dir $(T)) && TEXINPUTS=".:$(CURDIR)/monograph:" BIBINPUTS=".:$(CURDIR)/monograph:" latexmk -pdf -interaction=nonstopmode $(notdir $(T))
 
 verify-fast:
 	$(PYTHON) verification/validate_claims_registry.py

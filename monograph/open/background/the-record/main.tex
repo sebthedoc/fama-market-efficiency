@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\hypersetup{pdftitle={The record: cases, open questions, and what did not work},pdfauthor={Sebastian Sonntag}}
+\title{The record\\[6pt]\large Cases, open questions, and what did not work\\[4pt]\normalsize Companion to \Door}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v44.0}
+\input{places}
+\newcommand{\qmark}[1]{{\small\textsf{[#1]}}}
+\newcommand{\settle}[1]{\par\noindent\emph{What would settle #1:}}
+\newcommand{\who}[1]{{\small\textsf{[for: #1]}}}
+\begin{document}
+\maketitle
+
+\Door{} asks why a price can become absurd, what keeps it there and what brings it back. This companion keeps what that text had no room for: the cases with their numbers, dates and sources; the questions that are still open, each with what is known and what would settle it; and the ideas that we tried and found false, empty or already known, so that whoever tries them again knows what we met, and where our own reasons are weak. It will grow with time.
+
+A price is called \emph{absurd} here if it is at least twice, or at most half, of every estimate that a careful person could defend from what is public; the factor two is a convention.
+
+\emph{The book} is the longer work behind both texts, \Found. It has nine parts and is public at \url{https://github.com/sebthedoc/the-price-of-being-right}. It studies markets in which people pay to know a value and earn by trading on it, and asks how far the price must then stay from that value. Four statements from it are called \emph{the laws} here, each with its main conditions:
+\begin{enumerate}
+\item The cost of information: where people take prices as given and buy information only if it pays for itself through better trades, the buyers' joint tolerance of risk times the square of the error that the public record does not reveal (measured as a Sharpe ratio) is on average at least twice what is spent on information. For some preferences the constant is another one.
+\item The floor from free information: a value that keeps moving by normal news, seen through public channels of limited capacity, leaves a positive error even if information is free.
+\item Entry: for one normal fact, if everybody sees who enters, nobody enters by lot and orders are linear, exactly one insider enters where the cost lies between what each of two and what a single one would earn.
+\item The cost of capacity: where each trader rents one amount of capacity for all time, trading costs grow with the square of the order and the bills are covered, the error is at least twice the rent of a unit, and informed trading ends if fixed charges pass a threshold. With capacity hired at the moment of use the number is smaller or there is no floor.
+\end{enumerate}
+\emph{The account} is the idea behind them: an error is what pays for its own correction. The \emph{core text} and the \emph{new results} are two further documents at the same address. Proofs are marked with their places; ``appendix'' with a theorem number means the appendix of \Door. Where a mark says ``our proof'' and gives no place, we have not yet looked up its place, and until we have, it should be treated as unpublished.
+
+The text and the checks behind it were written by AI systems under the direction of the author, who is responsible for them. No human referee has examined them. Where the text says that something was not found in print, it means: not found in the works that we could read. Two kinds of error are kept apart. An error is \emph{seen} if the price differs from the best estimate that the public could make from what is public. Sometimes another price or a paid amount proves it, and sometimes people argue about it. An error is \emph{hidden} if the price differs from a value that only some know, or nobody. An absurd price is an error of the first kind.
+
+\tableofcontents
+\clearpage
+\input{sections/front}
+\clearpage
+\input{sections/a_cases}
+\clearpage
+\section{Open questions}\label{sec:rec-open}
+The first three groups follow the three questions of \Door. A fourth collects questions about testing, and a fifth, for readers of the book, questions about the theory itself. Each question carries a mark: [seen] if it is about an error that the public can see, [hidden] if about one that it cannot, [both] if about either. After ``what would settle it'' stands who could take the question up: somebody who proves theorems (theory), who has market data (data), who can run experiments with people (laboratory), or who knows the literature (reading). Several may be named: one of them may be enough, or all may be needed. The marks are our judgement. Every entry in this edition was written or last revised on 25 December 2026; what is added or checked later will carry its own date.
+\input{sections/q0}
+\subsection*{Why can a price become absurd?}
+\input{sections/q1}
+\subsection*{What can prevent a wrong price from recovering?}
+\input{sections/q2}
+\subsection*{What does a recovery need, and what can be gained and seen?}
+\input{sections/q3}
+\subsection*{Testing the account against data}
+\input{sections/qtest}
+\subsection*{About the theory itself, for readers of the book}
+\input{sections/qtheory}
+\clearpage
+\section{What we tried and found false, empty or already known}\label{sec:rec-dead}
+The two groups below are not pure: each entry says in its own words whether the claim is false, not supported, empty or known.
+\subsection*{False}
+\input{sections/dead_false}
+\subsection*{Not supported, empty, or already known}
+\input{sections/dead_unsupported_known}
+\bibliographystyle{plainnat}
+\bibliography{record}
+\end{document}

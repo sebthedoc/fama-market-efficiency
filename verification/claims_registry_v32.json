@@ -29,7 +29,7 @@
       "description": "W143 repaired G5 verifier (Carbon W135 M1/M2/P2-G5-3): spectral-projector canonical-Q bound, Regime II UNCONDITIONAL vs Regime I CONDITIONAL_ON_W97_TW35"
     },
     "lean53_g3check": {
-      "path": "lean/audit_w130_lean53.json",
+      "path": "proofs/lean/audit_w130_lean53.json",
       "bytes": 7813,
       "sha256": "58512a87092cf95f1d40e2d70e3aab4907054587c764a87a3bcc749a4a02f1e1",
       "description": "Lean 4 v4.36.0 module 53 (RationalPartitionG3.lean) audit and mutation check",

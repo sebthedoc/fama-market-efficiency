@@ -1,0 +1,129 @@
+# Release notes
+
+One note for each edition from `v41.0` on. The whole history is in [`CHANGELOG.md`](CHANGELOG.md). [`RELEASE_TITLE.txt`](RELEASE_TITLE.txt) and [`release-assets.txt`](release-assets.txt) are read by the release itself: its title, and the files attached to it.
+
+| Edition | Note | DOI of the edition |
+|---|---|---|
+| `v50.0` | [note](RELEASE_NOTES_v50.0.md) | comes with the release |
+| `v49.1` | [note](RELEASE_NOTES_v49.1.md) | [`10.5281/zenodo.25630761`](https://doi.org/10.5281/zenodo.25630761) |
+| `v49.0` | [note](RELEASE_NOTES_v49.0.md) | [`10.5281/zenodo.25629931`](https://doi.org/10.5281/zenodo.25629931) |
+| `v48.0` | [note](RELEASE_NOTES_v48.0.md) | [`10.5281/zenodo.25628939`](https://doi.org/10.5281/zenodo.25628939) |
+| `v47.0` | [note](RELEASE_NOTES_v47.0.md) | [`10.5281/zenodo.25628728`](https://doi.org/10.5281/zenodo.25628728) |
+| `v46.0` | [note](RELEASE_NOTES_v46.0.md) | [`10.5281/zenodo.25628494`](https://doi.org/10.5281/zenodo.25628494) |
+| `v45.0` | [note](RELEASE_NOTES_v45.0.md) | [`10.5281/zenodo.25628110`](https://doi.org/10.5281/zenodo.25628110) |
+| `v44.0` | [note](RELEASE_NOTES_v44.0.md) | [`10.5281/zenodo.25627623`](https://doi.org/10.5281/zenodo.25627623) |
+| `v43.0` | [note](RELEASE_NOTES_v43.0.md) | [`10.5281/zenodo.25626873`](https://doi.org/10.5281/zenodo.25626873) |
+| `v42.2` | [note](RELEASE_NOTES_v42.2.md) | [`10.5281/zenodo.25626102`](https://doi.org/10.5281/zenodo.25626102) |
+| `v42.1` | [note](RELEASE_NOTES_v42.1.md) | [`10.5281/zenodo.25625418`](https://doi.org/10.5281/zenodo.25625418) |
+| `v42.0` | [note](RELEASE_NOTES_v42.0.md) | [`10.5281/zenodo.25623323`](https://doi.org/10.5281/zenodo.25623323) |
+| `v41.2` | [note](RELEASE_NOTES_v41.2.md) | [`10.5281/zenodo.25614494`](https://doi.org/10.5281/zenodo.25614494) |
+| `v41.1` | [note](RELEASE_NOTES_v41.1.md) | [`10.5281/zenodo.25614131`](https://doi.org/10.5281/zenodo.25614131) |
+| `v41.0` | [note](RELEASE_NOTES_v41.0.md) | [`10.5281/zenodo.25613552`](https://doi.org/10.5281/zenodo.25613552) |
+
+The concept DOI [`10.5281/zenodo.25565264`](https://doi.org/10.5281/zenodo.25565264) always leads to the latest archived edition. The DOI of an edition is known only after its release, so the newest line gets it one commit later. Edition `v40.1` is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434).
+
+## Places before and after v50.0
+
+Edition `v50.0` arranged the repository by the chapters of the monograph. The words of the texts did not change, apart from the addresses of files that two of them print. Notes, entries of the change log and records of the ledger that are older are not rewritten. What became of each old folder is on the page of [old addresses](OLD_ADDRESSES.md), and the place of every single file is in [`verification/ledger/moved.json`](../verification/ledger/moved.json).
+
+| Until v49.1 | Since v50.0 |
+|---|---|
+| `how-wrong/a-billion-investors.pdf` | `monograph/going-wrong/background/a-billion-investors.pdf` |
+| `how-wrong/hard-to-beat-and-still-wrong.pdf` | `monograph/not-corrected/background/hard-to-beat-and-still-wrong.pdf` |
+| `how-wrong/how-long-can-a-mistake-last.pdf` | `monograph/how-long/background/how-long-can-a-mistake-last.pdf` |
+| `how-wrong/how-wrong-can-a-price-be-appendices.pdf` | `proofs/from-the-works/how-wrong-can-a-price-be-appendices.pdf` |
+| `how-wrong/how-wrong-can-a-price-be.pdf` | `monograph/introduction/background/how-wrong-can-a-price-be.pdf` |
+| `how-wrong/results-kept-from-the-workshop.pdf` | `findings/from-the-works/results-kept-from-the-workshop.pdf` |
+| `how-wrong/the-record.pdf` | `monograph/open/background/the-record.pdf` |
+| `how-wrong/what-helps.pdf` | `monograph/what-helps/background/what-helps.pdf` |
+| `how-wrong/when-correction-stops.pdf` | `monograph/not-corrected/background/when-correction-stops.pdf` |
+| `how-wrong/when-the-terms-change.pdf` | `monograph/how-large/background/when-the-terms-change.pdf` |
+| `how-wrong/who-wins.pdf` | `monograph/who-pays/background/who-wins.pdf` |
+| `monograph/core-text/the-core-text.pdf` | `proofs/core-text/the-core-text.pdf` |
+| `monograph/new-results/the-new-results.pdf` | `proofs/new-results/the-new-results.pdf` |
+| `monograph/parts/the-theory-part-1-the-four-laws.pdf` | `proofs/parts/the-theory-part-1-the-four-laws.pdf` |
+| `monograph/parts/the-theory-part-2-strategic-trade.pdf` | `proofs/parts/the-theory-part-2-strategic-trade.pdf` |
+| `monograph/parts/the-theory-part-3-a-market-that-pays-all-its-bills.pdf` | `proofs/parts/the-theory-part-3-a-market-that-pays-all-its-bills.pdf` |
+| `monograph/parts/the-theory-part-4-contracts-for-trading-capacity.pdf` | `proofs/parts/the-theory-part-4-contracts-for-trading-capacity.pdf` |
+| `monograph/parts/the-theory-part-5-the-cost-of-trading.pdf` | `proofs/parts/the-theory-part-5-the-cost-of-trading.pdf` |
+| `monograph/parts/the-theory-part-6-news-that-jumps.pdf` | `proofs/parts/the-theory-part-6-news-that-jumps.pdf` |
+| `monograph/parts/the-theory-part-7-the-watched-agent.pdf` | `proofs/parts/the-theory-part-7-the-watched-agent.pdf` |
+| `monograph/parts/the-theory-part-8-audits-and-penalties.pdf` | `proofs/parts/the-theory-part-8-audits-and-penalties.pdf` |
+| `monograph/parts/the-theory-part-9-measurement.pdf` | `proofs/parts/the-theory-part-9-measurement.pdf` |
+| `monograph/the-theory-as-one-book.pdf` | `proofs/the-theory-as-one-book.pdf` |
+| `what-others-have-found/absurd-prices.pdf` | `monograph/going-wrong/background/absurd-prices.pdf` |
+| `what-others-have-found/can-an-option-be-too-dear.pdf` | `monograph/markets/options/background/can-an-option-be-too-dear.pdf` |
+| `what-others-have-found/do-bettors-get-the-odds-right.pdf` | `monograph/markets/betting/background/do-bettors-get-the-odds-right.pdf` |
+| `what-others-have-found/do-markets-learn.pdf` | `monograph/learning/background/do-markets-learn.pdf` |
+| `what-others-have-found/how-a-story-moves-a-price.pdf` | `monograph/going-wrong/background/how-a-story-moves-a-price.pdf` |
+| `what-others-have-found/how-investors-err.pdf` | `monograph/going-wrong/background/how-investors-err.pdf` |
+| `what-others-have-found/markets-side-by-side.pdf` | `monograph/markets/background/markets-side-by-side.pdf` |
+| `what-others-have-found/pay-for-risk-or-a-mistake.pdf` | `monograph/right-price/background/pay-for-risk-or-a-mistake.pdf` |
+| `what-others-have-found/prices-that-move-without-a-reason.pdf` | `monograph/fast-moves/background/prices-that-move-without-a-reason.pdf` |
+| `what-others-have-found/the-same-thing-at-two-prices.pdf` | `monograph/seeing-wrong/background/the-same-thing-at-two-prices.pdf` |
+| `what-others-have-found/what-is-a-barrel-worth.pdf` | `monograph/markets/commodities/background/what-is-a-barrel-worth.pdf` |
+| `what-others-have-found/what-is-a-coin-worth.pdf` | `monograph/markets/crypto-assets/background/what-is-a-coin-worth.pdf` |
+| `what-others-have-found/what-trading-does-to-a-price.pdf` | `monograph/going-wrong/background/what-trading-does-to-a-price.pdf` |
+| `what-others-have-found/whose-money-corrects-a-price.pdf` | `monograph/what-keeps-right/background/whose-money-corrects-a-price.pdf` |
+| `what-others-have-found/why-do-exchange-rates-move.pdf` | `monograph/markets/currencies/background/why-do-exchange-rates-move.pdf` |
+| `monograph/src/` | `proofs/src/` |
+| `monograph/front/` | `proofs/front/` |
+| `lean/` | `proofs/lean/` |
+| `how-wrong/lean/` | `proofs/lean-from-the-works/` |
+| `LEAN_PROSE_BRIDGE.md` | `proofs/LEAN_PROSE_BRIDGE.md` |
+| `claims_v410.json` | `releases/claims/claims_v410.json` |
+| `claims_v411.json` | `releases/claims/claims_v411.json` |
+| `claims_v412.json` | `releases/claims/claims_v412.json` |
+| `how-wrong/claims.json` | `releases/claims/claims_how_wrong.json` |
+| `how-wrong/claims_works.json` | `releases/claims/claims_works.json` |
+| `CHANGELOG.md` | `releases/CHANGELOG.md` |
+| `release-notes/` | `releases/` |
+| `reviews/` | `releases/evaluations/` |
+
+The source of a text stands in the folder of the same name beside its PDF.
+
+## Names before and after v49.0
+
+Edition `v49.0` took the version numbers out of the names of the PDFs, because the edition is the number of the whole package, and gave the release notes a folder of their own. Notes, entries of the change log and records of the ledger that are older than `v49.0` are not rewritten, so they use the old names. This table leads from the old names to those of `v49.0`; the table above leads on from there. The same table, for programs, is in [`verification/ledger/moved.json`](../verification/ledger/moved.json).
+
+| Until v48.0 | From v49.0 to v49.1 |
+|---|---|
+| `monograph/the-price-of-being-right-v41.0.pdf` | `monograph/the-theory-as-one-book.pdf` |
+| `docs/the-price-of-being-right-v41.0.pdf` | `docs/the-theory-as-one-book.pdf` |
+| `monograph/core-text/the-price-of-being-right-v41.2-core-text.pdf` | `monograph/core-text/the-core-text.pdf` |
+| `monograph/new-results/the-price-of-being-right-v41.2-new-results.pdf` | `monograph/new-results/the-new-results.pdf` |
+| `how-wrong/how-wrong-can-a-price-be-v42.0.pdf` | `how-wrong/how-wrong-can-a-price-be.pdf` |
+| `how-wrong/how-wrong-can-a-price-be-v42.0-appendices.pdf` | `how-wrong/how-wrong-can-a-price-be-appendices.pdf` |
+| `RELEASE_TITLE.txt` | `release-notes/RELEASE_TITLE.txt` |
+| `release-assets.txt` | `release-notes/release-assets.txt` |
+| `monograph/parts/the-price-of-being-right-v41.0-part1.pdf` | `monograph/parts/the-theory-part-1-the-four-laws.pdf` |
+| `monograph/parts/the-price-of-being-right-v41.0-part2.pdf` | `monograph/parts/the-theory-part-2-strategic-trade.pdf` |
+| `monograph/parts/the-price-of-being-right-v41.0-part3.pdf` | `monograph/parts/the-theory-part-3-a-market-that-pays-all-its-bills.pdf` |
+| `monograph/parts/the-price-of-being-right-v41.0-part4.pdf` | `monograph/parts/the-theory-part-4-contracts-for-trading-capacity.pdf` |
+| `monograph/parts/the-price-of-being-right-v41.0-part5.pdf` | `monograph/parts/the-theory-part-5-the-cost-of-trading.pdf` |
+| `monograph/parts/the-price-of-being-right-v41.0-part6.pdf` | `monograph/parts/the-theory-part-6-news-that-jumps.pdf` |
+| `monograph/parts/the-price-of-being-right-v41.0-part7.pdf` | `monograph/parts/the-theory-part-7-the-watched-agent.pdf` |
+| `monograph/parts/the-price-of-being-right-v41.0-part8.pdf` | `monograph/parts/the-theory-part-8-audits-and-penalties.pdf` |
+| `monograph/parts/the-price-of-being-right-v41.0-part9.pdf` | `monograph/parts/the-theory-part-9-measurement.pdf` |
+| `how-wrong/a-billion-investors-v42.0.pdf` | `how-wrong/a-billion-investors.pdf` |
+| `how-wrong/hard-to-beat-and-still-wrong-v42.0.pdf` | `how-wrong/hard-to-beat-and-still-wrong.pdf` |
+| `how-wrong/when-correction-stops-v42.0.pdf` | `how-wrong/when-correction-stops.pdf` |
+| `how-wrong/what-helps-v42.0.pdf` | `how-wrong/what-helps.pdf` |
+| `how-wrong/who-wins-v42.0.pdf` | `how-wrong/who-wins.pdf` |
+| `how-wrong/when-the-terms-change-v42.0.pdf` | `how-wrong/when-the-terms-change.pdf` |
+| `how-wrong/how-long-can-a-mistake-last-v43.0.pdf` | `how-wrong/how-long-can-a-mistake-last.pdf` |
+| `how-wrong/results-kept-from-the-workshop-v43.0.pdf` | `how-wrong/results-kept-from-the-workshop.pdf` |
+| `how-wrong/the-record-v42.0.pdf` | `how-wrong/the-record.pdf` |
+| `what-others-have-found/pay-for-risk-or-a-mistake-v44.0.pdf` | `what-others-have-found/pay-for-risk-or-a-mistake.pdf` |
+| `what-others-have-found/how-investors-err-v44.0.pdf` | `what-others-have-found/how-investors-err.pdf` |
+| `what-others-have-found/how-a-story-moves-a-price-v44.0.pdf` | `what-others-have-found/how-a-story-moves-a-price.pdf` |
+| `what-others-have-found/what-trading-does-to-a-price-v44.0.pdf` | `what-others-have-found/what-trading-does-to-a-price.pdf` |
+| `what-others-have-found/the-same-thing-at-two-prices-v44.0.pdf` | `what-others-have-found/the-same-thing-at-two-prices.pdf` |
+| `what-others-have-found/absurd-prices-v44.0.pdf` | `what-others-have-found/absurd-prices.pdf` |
+| `what-others-have-found/prices-that-move-without-a-reason-v44.0.pdf` | `what-others-have-found/prices-that-move-without-a-reason.pdf` |
+| `what-others-have-found/whose-money-corrects-a-price-v45.0.pdf` | `what-others-have-found/whose-money-corrects-a-price.pdf` |
+| `what-others-have-found/markets-side-by-side-v45.0.pdf` | `what-others-have-found/markets-side-by-side.pdf` |
+| `what-others-have-found/do-markets-learn-v45.0.pdf` | `what-others-have-found/do-markets-learn.pdf` |
+| `RELEASE_NOTES_v*.md` | `release-notes/RELEASE_NOTES_v*.md` |
+
+*`main` starts from a single consolidated public commit chain. Prior development history and internal working files are preserved in a private archive and are not part of the public repository.*

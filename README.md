@@ -25,47 +25,39 @@ The work is written and checked by AI. No human referee has examined it so far, 
 
 > **Why we publish continuously.** Research now moves faster than articles that are written once and then closed. So this work is run like open source: the texts, the proofs, the programs and the record of checks are public, anybody can take part, and the text is corrected and extended all the time. Each numbered [release](https://github.com/sebthedoc/the-price-of-being-right/releases) is frozen, so it can be cited while the work goes on. [Why we think this is a good idea, and what it does not solve](https://sebthedoc.github.io/the-price-of-being-right/open-science.html)
 
-> Latest edition: <!--n:edition-->v49.1<!--/n-->, <!--n:date-->25 December 2026<!--/n--> ([what changed](release-notes/)). The work goes on every day, so the texts here are newer than any copy elsewhere.
+## How to read
 
-## Where to read
+| Folder | What you find |
+|---|---|
+| [`monograph/`](monograph/) | The text for readers: fourteen chapters that follow the life of a wrong price, from what a right price would be to what is still open. Chapters 1 and 4 are written; the pages of the others are lists of what to read, until they are written too. Its [contents page](monograph/README.md) gives one line and an honest state for each chapter. |
+| [`proofs/`](proofs/) | The full proofs, and the parts checked by machine. |
+| [`verification/`](verification/) | The record of what has been checked, and the programs behind the computed steps. |
+| [`findings/`](findings/) | Results that came up on the way. Most do not answer the question; chapters point to the parts that do. |
+| [`releases/`](releases/) | What changed in each edition. |
 
-If you read one thing, read [*How wrong can a price be?*](how-wrong/how-wrong-can-a-price-be.pdf), <!--n:pages_start-->72<!--/n--> pages. The work is meant to be read in pieces, and each text stands on its own.
+If you read one text, read the [*Introduction*](monograph/introduction/introduction.pdf) (19 pages), which gives the answers in short, or [*How wrong can a price be?*](monograph/introduction/background/how-wrong-can-a-price-be.pdf) (<!--n:pages_start-->72<!--/n--> pages), which gives them at length. If you know one market well, start with [its part of Chapter 13](monograph/markets/). An AI that is asked to study the work should start at [`llms.txt`](llms.txt).
 
-| Folder | What you find | Read it if |
-|---|---|---|
-| [`how-wrong/`](how-wrong/) | *How wrong can a price be?*, <!--n:works-->eight<!--/n--> shorter works, each on a part of the question, and a record of cases and failed ideas | you want our answer |
-| [`monograph/`](monograph/) | the theory with full proofs: nine parts, a core text as the short way through, and newer results | you want the mathematics |
-| [`what-others-have-found/`](what-others-have-found/) | <!--n:reviews-->fifteen<!--/n--> reviews of published work, with a guide from <!--n:guide_questions-->33<!--/n--> questions | you want to know what was known before |
-
-The LaTeX of each text stands beside it. The other folders hold what stands behind the texts: [`lean/`](lean/) and [`verification/`](verification/) (machine-checked proofs, programs and the ledger of checks), [`docs/`](docs/) (the [web site](https://sebthedoc.github.io/the-price-of-being-right/)), [`reviews/`](reviews/) (evaluations of earlier editions by AI) and [`release-notes/`](release-notes/).
-
-### The monograph on arXiv
-
-The first complete version of the theory is a monograph of 769 pages, edition `v40.1`, on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434). It stays there as it was on 24 December 2026. Everything after it, corrections too, is here. The folder [`monograph/`](monograph/) says more and holds the whole theory as one book for those who want a single file.
+Latest edition: <!--n:edition-->v50.0<!--/n-->, <!--n:date-->25 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. It stays there as it was; everything after it, corrections too, is here.
 
 ## What has been checked
 
-Checking never ends here, because the texts keep changing. The [ledger](verification/ledger/) shows what has been checked, when, how and by which AI, and what still waits. Anybody may take an item from it and check it, by hand or with an AI. No human referee has examined the work so far.
+Checking never ends here, because the texts keep changing. The public [ledger](verification/ledger/) shows what has been checked, when and how, by which AI where that was recorded, and what still waits. No human referee has examined the work so far.
 
-To run the checks yourself or to have an AI review the work, start at [`verification/`](verification/) and [`llms.txt`](llms.txt).
+## How to take part
+
+Read a chapter that you know something about, and tell us what is wrong, missing or already known elsewhere, in an [issue](https://github.com/sebthedoc/the-price-of-being-right/issues) or as a change to the text. [How to contribute](CONTRIBUTING.md) says what a contribution needs and what happens to it.
 
 ## How the work is done
 
-AI agents do the research, the proofs, the checking and the writing under the direction of the author, who is responsible for the text. Lead agents divide the work, others look for proofs and counterexamples, run programs, write proofs in Lean and read one another. Much of it ends in failed attempts, which the [record](how-wrong/the-record.pdf) keeps where they teach something.
+AI agents do the research, the proofs, the checking and the writing under the direction of the author, who is responsible for the text. Some look for proofs and others for counterexamples, some run programs or write proofs that a machine can check, and they read one another. Much of it ends in failed attempts, and the [chapter on open questions](monograph/open/) keeps those that teach something.
 
 | | Up to the monograph on arXiv | Since then, up to <!--n:work_until-->25 December 2026<!--/n--> |
 |---|---:|---:|
-| Agent runs | <!--n:runs_before-->15,425<!--/n--> | <!--n:runs_since-->3,675<!--/n--> |
-| Tokens | about <!--n:tokens_before-->15.3 billion<!--/n--> | about <!--n:tokens_since-->6.7 billion<!--/n--> |
+| Agent runs | <!--n:runs_before-->15,425<!--/n--> | <!--n:runs_since-->3,746<!--/n--> |
+| Tokens | about <!--n:tokens_before-->15.3 billion<!--/n--> | about <!--n:tokens_since-->6.8 billion<!--/n--> |
 | Lines of Lean | <!--n:lean_before-->72,953<!--/n--> | <!--n:lean_lines-->75,918<!--/n--> in all |
 
-The first column covers 14 to 24 December 2026. The second is counted by program at each edition, from the logs of one computer, so it is a lower bound. Lines of Lean are those of the <!--n:lean_files-->136<!--/n--> modules in [`lean/`](lean/), with comments and blank lines.
-
-## Take part, cite, licence
-
-- **Take part:** write in the [issues](https://github.com/sebthedoc/the-price-of-being-right/issues).
-- **Cite:** see [`CITATION.cff`](CITATION.cff) (or use GitHub's *Cite this repository* button). The DOI [`10.5281/zenodo.25565264`](https://doi.org/10.5281/zenodo.25565264) always leads to the latest archived edition; the DOI of each edition is in [`release-notes/`](release-notes/README.md).
-- **Licence:** the texts are under [CC BY 4.0](LICENSE-DOCS), free to use and change as long as the author is named. The code and the Lean proofs are under the [Apache License 2.0](LICENSE).
+The first column covers 14 to 24 December 2026. The second is counted by program at each edition, from the logs of one computer, so it is a lower bound. Lines of Lean are those of the <!--n:lean_files-->136<!--/n--> modules in [`lean/`](proofs/lean/), with comments and blank lines.
 
 ## About the author
 
@@ -78,3 +70,8 @@ Contact: `sebastian.sonntag@tuni.fi` · Repository: [sebthedoc/the-price-of-bein
 ## Acknowledgements
 
 The author thanks Juho Kanniainen, Pekka Abrahamsson, Pasi Matilainen, and Heikki Hämäläinen for their support during this work.
+
+## Licence and citation
+
+- **Cite:** see [`CITATION.cff`](CITATION.cff) (or use GitHub's *Cite this repository* button). The DOI [`10.5281/zenodo.25565264`](https://doi.org/10.5281/zenodo.25565264) always leads to the latest archived edition; the DOI of each edition is in [`releases/`](releases/README.md).
+- **Licence:** the texts are under [CC BY 4.0](LICENSE-DOCS), free to use and change as long as the author is named. The code and the Lean proofs are under the [Apache License 2.0](LICENSE).

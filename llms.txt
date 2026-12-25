@@ -1,6 +1,14 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v49.1`, 25 December 2026; start with `how-wrong/`. Behind it stand 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `release-notes/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v50.0`, 25 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; they are being written one at a time, and the page of each says what to read. If you read one text, read `monograph/introduction/background/how-wrong-can-a-price-be.pdf`. In `proofs/` stand 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## New order in v50.0
+
+- No new results. The words of the older texts are those of v49.1, apart from title pages and printed addresses of files.
+- `monograph/` is now arranged by fourteen chapters that follow the life of a wrong price. The page of each chapter tells what is known from others, what this project adds, what is open and how good the texts behind it are. Two chapters are written as one text each: *Introduction* (Chapter 1, 19 pages: the aim, why the question matters, and the answers in short) and *What keeps prices right* (Chapter 4, 26 pages). Each has been read once by another AI than its writer, and by no human referee. The other twelve chapters are not written yet: the page of each is a list of what to read, section by section, in the older texts. Those texts stand unchanged under the chapters.
+- `proofs/` holds what `monograph/`, `lean/` and `LEAN_PROSE_BRIDGE.md` held before; `releases/` holds the release notes, the change log, the registers of claims and the evaluations of old editions; `findings/` holds results that came up on the way, most of which do not answer the question.
+- If an address leads nowhere, see `releases/OLD_ADDRESSES.md`; the old and the new place of every file is in `verification/ledger/moved.json`.
+- `STRUCTURE.md` says how the repository is arranged, `CONTRIBUTING.md` how to take part.
 
 ## Corrected and new in v49.1
 
@@ -19,16 +27,16 @@
   - All three texts: how many could be expected to gain again: we said: about 1,000. Right: between 1,000 and 4,000, depending on the commission assumed; still fewer than one in a hundred.
   - *Do markets learn?*: what the best 500 of them gained and the losers of the year before lost, in hundredths of a per cent a day: we said: 28.1 and 34.2. Right: 37.9 and 28.9 at the lowest commission; at the highest the best 500 gained 24.1.
   - *Prices that move without a reason*: the safe rate in a well-known model: we said: 1 per cent. Right: 0.94 per cent.
-- New: `what-others-have-found/why-do-exchange-rates-move.pdf`, 15 pages: it asks what a currency could be worth, whether rates can be forecast, why currencies with high interest paid so well, who moves a rate and who corrects it, and when a rate was plainly wrong; the clearest cases are promised rates that ended.
-- All ten reviews that changed and the other changes are named in `release-notes/RELEASE_NOTES_v49.1.md`.
+- New: `monograph/markets/currencies/background/why-do-exchange-rates-move.pdf`, 15 pages: it asks what a currency could be worth, whether rates can be forecast, why currencies with high interest paid so well, who moves a rate and who corrects it, and when a rate was plainly wrong; the clearest cases are promised rates that ended.
+- All ten reviews that changed and the other changes are named in `releases/RELEASE_NOTES_v49.1.md`.
 
 ## New in v49.0
 
-- Extended: `what-others-have-found/pay-for-risk-or-a-mistake.pdf`, 41 pages: it now sets out the main models in which nothing is wrong with the price, one of them worked through in numbers, puts the published tests for and against them side by side, and goes much further into tastes, pay for ease of selling and safety, and value that depends on the price.
-- New: `what-others-have-found/what-is-a-coin-worth.pdf`, 17 pages: it asks what could give a crypto coin a value, what moves its price, where a value is known from outside, who trades and who pushes prices, and whether one can tell a wrong level; for large coins it finds that the answer depends on what one is willing to assume.
-- New: `what-others-have-found/what-is-a-barrel-worth.pdf`, 18 pages: it asks what sets the price of a good that can be stored and used, what a futures price holds, whether index money pushed prices up, and what is known of silver in 1980, oil below zero in 2020 and nickel in 2022.
-- New: `what-others-have-found/can-an-option-be-too-dear.pdf`, 14 pages: it holds option prices against other prices, against what the options later paid and against what they should cost, and says what is known of the reasons.
-- New: `what-others-have-found/do-bettors-get-the-odds-right.pdf`, 14 pages: it holds the odds in betting and event markets against what happened, says where they are wrong in a steady direction, who loses and what keeps the error there, and draws a narrow lesson for shares.
+- Extended: `monograph/right-price/background/pay-for-risk-or-a-mistake.pdf`, 41 pages: it now sets out the main models in which nothing is wrong with the price, one of them worked through in numbers, puts the published tests for and against them side by side, and goes much further into tastes, pay for ease of selling and safety, and value that depends on the price.
+- New: `monograph/markets/crypto-assets/background/what-is-a-coin-worth.pdf`, 17 pages: it asks what could give a crypto coin a value, what moves its price, where a value is known from outside, who trades and who pushes prices, and whether one can tell a wrong level; for large coins it finds that the answer depends on what one is willing to assume.
+- New: `monograph/markets/commodities/background/what-is-a-barrel-worth.pdf`, 18 pages: it asks what sets the price of a good that can be stored and used, what a futures price holds, whether index money pushed prices up, and what is known of silver in 1980, oil below zero in 2020 and nickel in 2022.
+- New: `monograph/markets/options/background/can-an-option-be-too-dear.pdf`, 14 pages: it holds option prices against other prices, against what the options later paid and against what they should cost, and says what is known of the reasons.
+- New: `monograph/markets/betting/background/do-bettors-get-the-odds-right.pdf`, 14 pages: it holds the odds in betting and event markets against what happened, says where they are wrong in a steady direction, who loses and what keeps the error there, and draws a narrow lesson for shares.
 - Corrected: *Prices that move without a reason*: the review now says what West's test of excess movement takes together (correct prices, a constant required return, no bubble) and what his rough check of a return that varies can and cannot show. Two sources that were cited but missing from its list are now there.
 - Corrected: *Absurd prices*: two sources that were cited but missing from its list are now there.
 - Corrected: *Whose money corrects a price?*: two articles that had been read in part or whole in a draft were looked up in print. The statement on the returns of known patterns now says that they are measured beyond comparable shares, that very small and very cheap shares are left out, and that the fee is per year.
@@ -37,56 +45,56 @@
 - Corrected: The first page of the shelf, the README, `llms.txt` and the site page said that four works were still missing from the lists of sources. All lists are complete now, and the build checks it.
 - Corrected: The same pages said that in each review at least three sources were read whole or in their main text. With the new reviews the number that holds for all is two.
 - Corrected: The front page, `llms.txt` and the page on method said that long runs in `verification/generators/v400_fc_bifurcation/` were still being repeated. The repeat is finished, and the paragraph, now in `verification/README.md`, says what came out.
-- The PDFs have no version in their names any more, and the release notes stand in a folder: see `release-notes/README.md`.
+- The PDFs have no version in their names any more, and the release notes stand in a folder: see `releases/README.md`.
 
 ## New in v48.0
 
-- Extended: `what-others-have-found/absurd-prices.pdf`, 28 pages: it now explains when a price can stand above value although nobody errs, with a worked example, the conditions that rule it out, and the tests, none of which settles whether such a bubble was there.
-- Extended: `what-others-have-found/markets-side-by-side.pdf`, 44 pages: it now treats houses, bonds, prices made wrong on purpose and policy for whole markets at length: what each study measured, on which sample, and what speaks against it; most of the evidence on houses is American and from one cycle, and the evidence that a rule brought a price nearer to its value is thin.
+- Extended: `monograph/going-wrong/background/absurd-prices.pdf`, 28 pages: it now explains when a price can stand above value although nobody errs, with a worked example, the conditions that rule it out, and the tests, none of which settles whether such a bubble was there.
+- Extended: `monograph/markets/background/markets-side-by-side.pdf`, 44 pages: it now treats houses, bonds, prices made wrong on purpose and policy for whole markets at length: what each study measured, on which sample, and what speaks against it; most of the evidence on houses is American and from one cycle, and the evidence that a rule brought a price nearer to its value is thin.
 - Corrected: The first page of the shelf, the README, `llms.txt` and the site page said that the main sources of each review, "two to eight of them", were read from first page to last. That was out of date already in `v47.0`: *How investors err* then had more such sources, and some main sources of other reviews were read only in part. The pages now give a number that holds for all ten reviews and point to the list of sources at the end of each.
 
 ## New in v47.0
 
-- Extended: `what-others-have-found/how-investors-err.pdf`, 26 pages: it now treats attention and overconfidence at length: two published models, worked through with small numbers, show how a price moves too little when investors give a report little attention and too far when they trust their own information too much; the measurements that support this stand beside those that speak against it, among them the dispute over reports published on a Friday; for overconfidence, the effect on prices rests mainly on models.
-- Extended: `what-others-have-found/whose-money-corrects-a-price.pdf`, 30 pages: it now explains why managers who are measured against an index buy part of it whatever its price: a published model, worked through with small numbers, shows how this raises the price and lowers what the buyer earns later; shares that changed index fit both, and government bonds whose weight in an index was reset by rule fit the first, over a few days; what the growth of index funds has done to the level of a whole market we did not find measured.
+- Extended: `monograph/going-wrong/background/how-investors-err.pdf`, 26 pages: it now treats attention and overconfidence at length: two published models, worked through with small numbers, show how a price moves too little when investors give a report little attention and too far when they trust their own information too much; the measurements that support this stand beside those that speak against it, among them the dispute over reports published on a Friday; for overconfidence, the effect on prices rests mainly on models.
+- Extended: `monograph/what-keeps-right/background/whose-money-corrects-a-price.pdf`, 30 pages: it now explains why managers who are measured against an index buy part of it whatever its price: a published model, worked through with small numbers, shows how this raises the price and lowers what the buyer earns later; shares that changed index fit both, and government bonds whose weight in an index was reset by rule fit the first, over a few days; what the growth of index funds has done to the level of a whole market we did not find measured.
 
 ## Corrected in v46.0
 
-- Extended: `what-others-have-found/whose-money-corrects-a-price.pdf`, 26 pages: it now explains what it costs to bet on a fall: a published model, worked through with small numbers, shows how the fee for borrowing a share, the shares lent and the price can be set together; two other explanations and three tests stand beside it, one of them an experiment in which lending out more shares lowered the fee but did not reliably change the price; what sets the fee remains open.
-- Extended: `what-others-have-found/markets-side-by-side.pdf`, 28 pages: it now treats borrowed money as a cause of rising prices at length: a published model, worked through with small numbers, shows why it matters what lender and buyer disagree about; studies of houses, of shares in China, of London in 1720 and of New York in 1929 stand beside it; easier lending can raise prices, but how much of a whole boom it made is disputed, and whether the higher price was wrong these studies do not measure.
+- Extended: `monograph/what-keeps-right/background/whose-money-corrects-a-price.pdf`, 26 pages: it now explains what it costs to bet on a fall: a published model, worked through with small numbers, shows how the fee for borrowing a share, the shares lent and the price can be set together; two other explanations and three tests stand beside it, one of them an experiment in which lending out more shares lowered the fee but did not reliably change the price; what sets the fee remains open.
+- Extended: `monograph/markets/background/markets-side-by-side.pdf`, 28 pages: it now treats borrowed money as a cause of rising prices at length: a published model, worked through with small numbers, shows why it matters what lender and buyer disagree about; studies of houses, of shares in China, of London in 1720 and of New York in 1929 stand beside it; easier lending can raise prices, but how much of a whole boom it made is disputed, and whether the higher price was wrong these studies do not measure.
 - A sentence of the core text was false as printed up to `v45.0`: it called open whether the ceiling of Law IV can be reached for every kind of news given in advance. Theorem CC.30 of the same text shows a case in which it cannot. Quote the theorem.
 
 ## New and corrected in v45.0
 
-- New: three more reviews in `what-others-have-found/`, which with the four of v49.0 and the one of v49.1 now holds fifteen, 360 pages. `what-others-have-found/README.md` leads from 33 questions to the review and the section that answer them. As with the first seven, credit a finding to the work that the review cites, not to this project. In each review at least two sources were read whole or in their main text, mostly without their online appendices; its last section says which. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. The list of sources at the end of each review says how far each work was read, and in which version. Every figure was looked up at its place in the source, except a few that we know only from a summary, from another work that reports them, or from an earlier check. Written and checked by AI.
-- `what-others-have-found/whose-money-corrects-a-price.pdf`: "Whose money corrects a price?", 30 pages.
-- `what-others-have-found/markets-side-by-side.pdf`: "Markets side by side", 45 pages.
-- `what-others-have-found/do-markets-learn.pdf`: "Do markets learn?", 19 pages.
+- New: three more reviews, now under the chapters in `monograph/`, which with the four of v49.0 and the one of v49.1 now make fifteen, 360 pages. `monograph/QUESTIONS.md` leads from 33 questions to the review and the section that answer them. As with the first seven, credit a finding to the work that the review cites, not to this project. In each review at least two sources were read whole or in their main text, mostly without their online appendices; its last section says which. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. The list of sources at the end of each review says how far each work was read, and in which version. Every figure was looked up at its place in the source, except a few that we know only from a summary, from another work that reports them, or from an earlier check. Written and checked by AI.
+- `monograph/what-keeps-right/background/whose-money-corrects-a-price.pdf`: "Whose money corrects a price?", 30 pages.
+- `monograph/markets/background/markets-side-by-side.pdf`: "Markets side by side", 45 pages.
+- `monograph/learning/background/do-markets-learn.pdf`: "Do markets learn?", 19 pages.
 - Numerical results 5.154 and 5.156 of the book were false as printed up to `v44.0`: the mean state starts from minus the cosine that was printed. The figures in the table are unchanged. No theorem rests on them.
 
 ## New and corrected in v44.0
 
-- New: `what-others-have-found/`, "What others have found", seven reviews of published work, 163 pages. `what-others-have-found/README.md` leads from twenty questions to the review and the section that answer them. The reviews hold no new results of this project: credit a finding to the work that the review cites, not to this project. The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check. Written and checked by AI.
-- `what-others-have-found/pay-for-risk-or-a-mistake.pdf`: "Pay for risk, or a mistake?", 41 pages.
-- `what-others-have-found/how-investors-err.pdf`: "How investors err", 25 pages.
-- `what-others-have-found/how-a-story-moves-a-price.pdf`: "How a story moves a price", 19 pages.
-- `what-others-have-found/what-trading-does-to-a-price.pdf`: "What trading does to a price", 24 pages.
-- `what-others-have-found/the-same-thing-at-two-prices.pdf`: "The same thing at two prices", 24 pages.
-- `what-others-have-found/absurd-prices.pdf`: "Absurd prices", 28 pages.
-- `what-others-have-found/prices-that-move-without-a-reason.pdf`: "Prices that move without a reason", 27 pages.
+- New: "What others have found", seven reviews of published work, 163 pages, now under the chapters in `monograph/`. A guide, now `monograph/QUESTIONS.md`, led from twenty questions to the review and the section that answer them. The reviews hold no new results of this project: credit a finding to the work that the review cites, not to this project. The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check. Written and checked by AI.
+- `monograph/right-price/background/pay-for-risk-or-a-mistake.pdf`: "Pay for risk, or a mistake?", 41 pages.
+- `monograph/going-wrong/background/how-investors-err.pdf`: "How investors err", 25 pages.
+- `monograph/going-wrong/background/how-a-story-moves-a-price.pdf`: "How a story moves a price", 19 pages.
+- `monograph/going-wrong/background/what-trading-does-to-a-price.pdf`: "What trading does to a price", 24 pages.
+- `monograph/seeing-wrong/background/the-same-thing-at-two-prices.pdf`: "The same thing at two prices", 24 pages.
+- `monograph/going-wrong/background/absurd-prices.pdf`: "Absurd prices", 28 pages.
+- `monograph/fast-moves/background/prices-that-move-without-a-reason.pdf`: "Prices that move without a reason", 27 pages.
 - New: `docs/open-science.html`, on why the work is published continuously. Cite an edition by its number, date and version DOI, since a file can keep its name while its text is corrected.
 - Theorem 5.184 of the book is right, but its short form in the introduction of the same section left out a condition and was false as printed up to `v43.0`. Quote the theorem.
 - Proposition 4.49 of the book: the clause on random posteriors was unclear, and false in the reading of its own proof. The conclusion stands.
 
 ## New and corrected in v43.0
 
-- New: `how-wrong/how-long-can-a-mistake-last.pdf`, "How long can a mistake last that everybody sees?", 59 pages, companion work. Visible gaps whose mistake fades by itself: if correctors borrow little, more money for correction makes the gap smaller or leaves it as it is; it slows the closing if risk holds correctors back and speeds it up if all are at a borrowing limit. Models only; the main result has not been tested on data, and one prediction that was fixed beforehand failed in closed-end funds.
-- New: `how-wrong/results-kept-from-the-workshop.pdf`, "Results kept from the workshop", 78 pages, companion work: 60 statements with proofs and 14 computed ones that no other text has whole. No novelty is claimed for them.
-- `how-wrong/claims_works.json`: the 125 numbered statements of these two works with their evidence.
+- New: `monograph/how-long/background/how-long-can-a-mistake-last.pdf`, "How long can a mistake last that everybody sees?", 59 pages, companion work. Visible gaps whose mistake fades by itself: if correctors borrow little, more money for correction makes the gap smaller or leaves it as it is; it slows the closing if risk holds correctors back and speeds it up if all are at a borrowing limit. Models only; the main result has not been tested on data, and one prediction that was fixed beforehand failed in closed-end funds.
+- New: `findings/from-the-works/results-kept-from-the-workshop.pdf`, "Results kept from the workshop", 78 pages, companion work: 60 statements with proofs and 14 computed ones that no other text has whole. No novelty is claimed for them.
+- `releases/claims/claims_works.json`: the 125 numbered statements of these two works with their evidence.
 - Theorem CC.2 of the core text (short form of Law II) was false as printed up to `v42.2`: the noise must be independent also of what the public knows at the start, and nobody may know later news. The full theorem in the book has the conditions. Quote that one, or the corrected form. Theorem CC.6 lacked the condition on the noise too.
 - Corollary 2.38(1) of the book holds for costs that are not equal to an entrant's profit.
 - Theorem C2.2 of the core text and Theorems N5.10(ii) and N23.1 and Corollary N23.2 of the new results were false as printed up to `v42.2`: what the public knows at the start must tell nothing about the noise and help nobody to foresee the news.
-- Four sentences in words were false as printed up to `v42.2`; if you quoted one, quote the new form. In `how-wrong/` the charge on a lone trader is the square root of 2k per unit, not 2k. The error of one third needs a day whose chance of coming is the same at every moment as long as it has not come. That orders must tell the public a least amount needs a public that sees the flow and nothing else. In the core text, the error above a fixed level for several traders and news that can jump needs news with stationary independent increments.
+- Four sentences in words were false as printed up to `v42.2`; if you quoted one, quote the new form. In *How wrong can a price be?* and its companion works the charge on a lone trader is the square root of 2k per unit, not 2k. The error of one third needs a day whose chance of coming is the same at every moment as long as it has not come. That orders must tell the public a least amount needs a public that sees the flow and nothing else. In the core text, the error above a fixed level for several traders and news that can jump needs news with stationary independent increments.
 - Proposition 2.16 of the book (a test for equilibrium when signals differ) was false as printed up to `v42.2`; two of its conditions are now stronger.
 - Theorem N20.3(i) of the new results was false as printed in half a sentence: other solutions of the first-order condition need not earn less than zero. That there is only one stationary linear equilibrium is true, and the proof now shows it.
 - The floor of *A billion investors* (Theorem 5.2) assumes that the price moves in proportion to the demand that is left over. If you quote it, quote this. Lemma 5.3 says what holds otherwise.
@@ -99,25 +107,25 @@
 
 ## Corrected in v42.1
 
-- 15 statements of `v42.0` were false as worded: an amount of capacity "fixed for good" could still be drawn by lot at the start, and with a lot they fail. They now say "not drawn by lot"; ten more places have the same words because the statement is not shown without them. The list is in `release-notes/RELEASE_NOTES_v42.1.md`. If you quote a floor or a least bill for capacity rented in advance, quote this condition.
+- 15 statements of `v42.0` were false as worded: an amount of capacity "fixed for good" could still be drawn by lot at the start, and with a lot they fail. They now say "not drawn by lot"; ten more places have the same words because the statement is not shown without them. The list is in `releases/RELEASE_NOTES_v42.1.md`. If you quote a floor or a least bill for capacity rented in advance, quote this condition.
 - In *When correction stops*, Lemma 2.4 and the theorems after it hold for a public that sees only the order flow; `v42.0` did not say so.
 - For Gaussian news with one rate of return and a price that is the best estimate, the floor of twice the rent holds with a lot too.
 - Added: Proposition N31.13 of the new results: with foresight of news that comes evenly in time, revenue has no upper bound.
 
 ## New in v42.0: start here
 
-- `how-wrong/how-wrong-can-a-price-be.pdf`: "How wrong can a price be?", 72 pages. Why a price can become absurd, what keeps it there, what brings it back.
-- `how-wrong/how-wrong-can-a-price-be-appendices.pdf`: its appendices, 43 pages, with full statements and proofs.
-- `how-wrong/claims.json`: 278 claims, marked known (found in print by others), ours (proved in this work), argued (in words, without a model) or open (not shown, as far as we know). The text also uses "documented" (observed in named cases) and "guess" (believed, not shown); do not report either as proved.
-- `how-wrong/a-billion-investors.pdf`: "A billion investors", 89 pages, companion work.
-- `how-wrong/hard-to-beat-and-still-wrong.pdf`: "Hard to beat and still wrong", 57 pages, companion work.
-- `how-wrong/when-correction-stops.pdf`: "When correction stops", 84 pages, companion work.
-- `how-wrong/what-helps.pdf`: "What helps", 37 pages, companion work.
-- `how-wrong/who-wins.pdf`: "Who wins, and what can be seen from outside", 47 pages, companion work.
-- `how-wrong/when-the-terms-change.pdf`: "When the terms change", 75 pages, companion work.
-- `how-wrong/how-long-can-a-mistake-last.pdf` and `how-wrong/results-kept-from-the-workshop.pdf`: companion works new in `v43.0`, see above.
-- `how-wrong/the-record.pdf`: "The record", 63 pages: cases, open questions, and ideas found false, empty or already known.
-- The first six companion works and the record have been read by a second AI reader in parts only and have no claims register. Sources and check scripts: `how-wrong/works/`.
+- `monograph/introduction/background/how-wrong-can-a-price-be.pdf`: "How wrong can a price be?", 72 pages. Why a price can become absurd, what keeps it there, what brings it back.
+- `proofs/from-the-works/how-wrong-can-a-price-be-appendices.pdf`: its appendices, 43 pages, with full statements and proofs.
+- `releases/claims/claims_how_wrong.json`: 278 claims, marked known (found in print by others), ours (proved in this work), argued (in words, without a model) or open (not shown, as far as we know). The text also uses "documented" (observed in named cases) and "guess" (believed, not shown); do not report either as proved.
+- `monograph/going-wrong/background/a-billion-investors.pdf`: "A billion investors", 89 pages, companion work.
+- `monograph/not-corrected/background/hard-to-beat-and-still-wrong.pdf`: "Hard to beat and still wrong", 57 pages, companion work.
+- `monograph/not-corrected/background/when-correction-stops.pdf`: "When correction stops", 84 pages, companion work.
+- `monograph/what-helps/background/what-helps.pdf`: "What helps", 37 pages, companion work.
+- `monograph/who-pays/background/who-wins.pdf`: "Who wins, and what can be seen from outside", 47 pages, companion work.
+- `monograph/how-large/background/when-the-terms-change.pdf`: "When the terms change", 75 pages, companion work.
+- `monograph/how-long/background/how-long-can-a-mistake-last.pdf` and `findings/from-the-works/results-kept-from-the-workshop.pdf`: companion works new in `v43.0`, see above.
+- `monograph/open/background/the-record.pdf`: "The record", 63 pages: cases, open questions, and ideas found false, empty or already known.
+- The first six companion works and the record have been read by a second AI reader in parts only and have no claims register. Sources and check scripts stand beside each text, in the folder of the same name.
 - Main content of the text: mistakes of a crowd cancel only if they are not alike; correctors must know, be able to act, gain, hold out until paid, and have something to compare with.
 - It gives no formula for the size of an error: one was tried and it failed.
 - Proofs were written and checked by AI systems under the author's direction. No human referee has examined them. "Not found in print" means: not in the works that could be read.
@@ -127,9 +135,9 @@
 
 ## New in v41.2
 
-- `monograph/core-text/the-core-text.pdf`: the core text with its proof files; start here.
-- `monograph/new-results/the-new-results.pdf`: results after v41.0, with full proofs.
-- `claims_v412.json` registers their numbered statements.
+- `proofs/core-text/the-core-text.pdf`: the core text with its proof files; start here for the theory with proofs.
+- `proofs/new-results/the-new-results.pdf`: results after v41.0, with full proofs.
+- `releases/claims/claims_v412.json` registers their numbered statements.
 - A core text of 91 pages, the place to start: the main line of the theory, with the files that hold its proofs.
 - How much rivalry destroys of the price's accuracy, and other noise, several channels and several assets.
 - Discovery paid by the nat of information, and learners, also one who knows what the price will do.
@@ -139,24 +147,25 @@
 
 ## What is proved, certified, open
 
-- Edition `v41.0` is one complete book and nine parts (`monograph/parts/`).
-- The claims register `claims_v410.json` has 112 headline records, 1123 statement records and 33 open problems, each with an evidence class. Where it differs from the claims ledger of the monograph, the ledger governs.
-- Lean 4: 75,918 lines (comments and blank lines included) in seven libraries, 4,132 `theorem`/`lemma` declarations, toolchain `leanprover/lean4:v4.36.0`. They certify algebraic and finite-state cores, not the continuous-time theorems. `LEAN_PROSE_BRIDGE.md` states the boundary module by module.
-- 63 statements of the monograph are computer-assisted, in whole or in one item: a computation is part of the proof.
+- Edition `v41.0` is one complete book and nine parts (`proofs/parts/`).
+- The claims register `releases/claims/claims_v410.json` has 112 headline records, 1123 statement records and 33 open problems, each with an evidence class. Where it differs from the claims ledger of the monograph, the ledger governs.
+- Lean 4: 75,918 lines (comments and blank lines included) in seven libraries, 4,132 `theorem`/`lemma` declarations, toolchain `leanprover/lean4:v4.36.0`. They certify algebraic and finite-state cores, not the continuous-time theorems. `proofs/LEAN_PROSE_BRIDGE.md` states the boundary module by module.
+- 63 statements of the book are computer-assisted, in whole or in one item: a computation is part of the proof.
 - Interval certificates cover stated inequalities at stated parameters. The other arguments are analytic proofs in prose.
 - Certificate 8.25 (800 tiles; directory `cert5_25`): all have been regenerated and agree with the record in every field except elapsed time; `make verify-cert525-full` repeats this (about 39 processor hours).
 - Long runs of the compiled programs in `verification/generators/v400_fc_bifurcation/`, repeated on other machines (macOS): `bracket.py`, `bracket2.py`, `confirm.py`, `optimise.py`, `refine.py` and `summarise.py` ran to the end and reproduce the saved output, apart from run times, the order of lines in `bracket2.py`, `confirm.py` and `optimise.py`, and differences in the last digits of a floating-point number in four lines of `optimise.py` (relative size below 1e-15).
-- Withdrawn and narrowed certificates are named in `CHANGELOG.md`.
-- No evaluation of `v41.0` is claimed. The AI evaluations in `reviews/` and on the Reviews page of the companion site are of editions `v40.0` and `v40.1`.
+- Withdrawn and narrowed certificates are named in `releases/CHANGELOG.md`.
+- No evaluation of `v41.0` is claimed. The AI evaluations in `releases/evaluations/` and on the Reviews page of the companion site are of editions `v40.0` and `v40.1`.
 - Exact equilibrium with a proportional charge: Brownian fundamental, random announcement or discounting, uniform initial error of the one half-width that belongs to the charge. No uniqueness is claimed.
 - Open: existence of an exact equilibrium for a stationary Gaussian fundamental with capacity on demand; a positive floor for memoryless rules; uniqueness outside the stated classes and balls.
 - The empirical chapter is descriptive. No theorem depends on it and its raw data are not distributed.
 
 ## Where files are
 
-- `monograph/src/`, `monograph/front/`, `monograph/build.py` the source; `monograph/the-theory-as-one-book.pdf` the complete book; `monograph/parts/` the nine parts.
-- `claims_v410.json`, `claims_v411.json`, `claims_v412.json`, `how-wrong/claims.json`, `how-wrong/claims_works.json` the registers of claims; `LEAN_PROSE_BRIDGE.md`; `CHANGELOG.md`; `release-notes/` one note for each edition, the DOI of each, and a table from the file names before `v49.0` to the present ones.
-- `lean/` the Lean tree (`modules/`, `cited/`, `v380_cores/`, `v390_cores/`, `v400_cores/`, `v410_cores/`).
+- `monograph/` one folder for each chapter, with the older texts in its `background/`; `monograph/QUESTIONS.md` leads from a question to a section; `findings/` holds results that came up on the way.
+- `proofs/src/`, `proofs/front/`, `proofs/build.py` the source; `proofs/the-theory-as-one-book.pdf` the complete book; `proofs/parts/` the nine parts.
+- `releases/claims/claims_v410.json`, `releases/claims/claims_v411.json`, `releases/claims/claims_v412.json`, `releases/claims/claims_how_wrong.json`, `releases/claims/claims_works.json` the registers of claims; `proofs/LEAN_PROSE_BRIDGE.md`; `releases/CHANGELOG.md`; `releases/` one note for each edition, the DOI of each, and tables from older file names to the present ones.
+- `proofs/lean/` the Lean tree (`modules/`, `cited/`, `v380_cores/`, `v390_cores/`, `v400_cores/`, `v410_cores/`).
 - `verification/generators/` programs and saved outputs; `v410_*` for the sections new in v41.0, `v411_*` and `v412_*` for the core text and the new results.
 
 ## How to verify

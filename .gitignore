@@ -15,11 +15,11 @@ wave*/
 tiimi/
 
 # LaTeX build artifacts in the source bundle
-monograph/src/*.aux
-monograph/src/*.log
-monograph/src/*.out
-monograph/src/*.toc
-monograph/src/*.pdf
-monograph/src/chapters/*.aux
+proofs/src/*.aux
+proofs/src/*.log
+proofs/src/*.out
+proofs/src/*.toc
+proofs/src/*.pdf
+proofs/src/chapters/*.aux
 build/
-monograph/build/
+proofs/build/

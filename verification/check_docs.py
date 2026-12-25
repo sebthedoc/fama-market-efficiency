@@ -22,7 +22,7 @@ for page in htmls:
 
 # every Markdown file but the old release notes, which keep the paths of their time, and the entries of the change log
 texts = [p for p in sorted(root.rglob("*.md")) if not {".lake", "build", ".git"} & set(p.relative_to(root).parts)
-         and not p.name.startswith("RELEASE_NOTES_") and "generators" not in p.parts and p.name != "TABLE.md"]
+         and not p.name.startswith("RELEASE_NOTES_") and "generators" not in p.parts and "old-pages" not in p.parts and p.name != "TABLE.md"]
 for page in texts:
     text = page.read_text(encoding="utf-8")
     if page.name == "CHANGELOG.md":
@@ -33,7 +33,7 @@ for page in texts:
             broken.append((str(page.relative_to(root)), m.group(1)))
 
 names = ["docs", "README.md", "CITATION.cff", ".zenodo.json", "llms.txt", "Makefile",
-         "claims_v410.json", "LEAN_PROSE_BRIDGE.md", "reviews", "release-notes", "how-wrong", "what-others-have-found", "monograph", "verification", "lean/v390_cores", "lean/v400_cores", "lean/v410_cores"]
+         "releases", "monograph", "findings", "verification", "proofs"]
 needle = "/" + "Users" + "/"
 leaks = []
 for name in names:

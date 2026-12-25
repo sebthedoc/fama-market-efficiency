@@ -2,31 +2,31 @@
 
 What stands here, and where to begin:
 
-- [`ledger/`](ledger/): what has been checked, when, how and by which AI, and what still waits. Look there before you check something.
-- The registers of claims, one record for each statement, with the kind of evidence behind it: [`claims_v410.json`](../claims_v410.json) (the book and its parts), [`claims_v411.json`](../claims_v411.json) (the new results as they were in `v41.1`), [`claims_v412.json`](../claims_v412.json) (the core text and the new results), [`how-wrong/claims.json`](../how-wrong/claims.json) (*How wrong can a price be?*) and [`how-wrong/claims_works.json`](../how-wrong/claims_works.json) (two companion works). The other companion works, the record and the reviews have none.
-- [`generators/`](generators/): the programs behind computer-assisted steps and tables, with their saved outputs. The check programs of *How wrong can a price be?* and of the companion works stand beside their sources in [`how-wrong/`](../how-wrong/).
-- [`../lean/`](../lean/): the proofs checked by the proof assistant Lean, and the [bridge](../LEAN_PROSE_BRIDGE.md) that says what stays in prose.
+- [`ledger/`](ledger/): what has been checked, when and how, by which AI where that was recorded, and what still waits. Look there before you check something.
+- The registers of claims, one record for each statement, with the kind of evidence behind it: [`claims_v410.json`](../releases/claims/claims_v410.json) (the book and its parts), [`claims_v411.json`](../releases/claims/claims_v411.json) (the new results as they were in `v41.1`), [`claims_v412.json`](../releases/claims/claims_v412.json) (the core text and the new results), [`releases/claims/claims_how_wrong.json`](../releases/claims/claims_how_wrong.json) (*How wrong can a price be?*) and [`releases/claims/claims_works.json`](../releases/claims/claims_works.json) (two companion works). The other companion works, the record and the reviews have none.
+- [`generators/`](generators/): the programs behind computer-assisted steps and tables, with their saved outputs. The check programs of *How wrong can a price be?* and of the companion works stand beside their sources under the chapters of the [`monograph/`](../monograph/).
+- [`../proofs/lean/`](../proofs/lean/): the proofs checked by the proof assistant Lean, and the [bridge](../proofs/LEAN_PROSE_BRIDGE.md) that says what stays in prose.
 - `readme_figures.py`, `pages.json`, `work.json`: the figures on the front page and on the site, computed by program.
 
 No human referee has examined the work so far.
 
 ## How to Review This Work
 
-> **How to review this monograph properly:** *The Price of Being Right* is 1317 pages long and ships with about 76,000 lines of Lean 4 plus Python interval-arithmetic verification scripts. **Uploading the PDF alone to a plain chat interface typically reads only the introduction and summary tables.** For a real technical review, use an agent harness or a local repository checkout so the reviewer can read full proofs and run the checks directly. Start at:
+> **How to review the book of proofs properly:** *The Price of Being Right* (`proofs/the-theory-as-one-book.pdf`) is 1317 pages long and ships with about 76,000 lines of Lean 4 plus Python interval-arithmetic verification scripts. **Uploading the PDF alone to a plain chat interface typically reads only the introduction and summary tables.** For a real technical review, use an agent harness or a local repository checkout so the reviewer can read full proofs and run the checks directly. Start at:
 >
 > - [`llms.txt`](../llms.txt) for a concise map of what is proved, certified, and open
-> - [`monograph/src/`](../monograph/src/) for the full LaTeX source (chapters, appendices, and bibliography)
-> - [`claims_v410.json`](../claims_v410.json) for structured headline claims, evidence tiers, and source bindings
-> - [`LEAN_PROSE_BRIDGE.md`](../LEAN_PROSE_BRIDGE.md) for the exact boundary between each Lean 4 core and what remains in prose
+> - [`proofs/src/`](../proofs/src/) for the full LaTeX source (chapters, appendices, and bibliography)
+> - [`claims_v410.json`](../releases/claims/claims_v410.json) for structured headline claims, evidence tiers, and source bindings
+> - [`LEAN_PROSE_BRIDGE.md`](../proofs/LEAN_PROSE_BRIDGE.md) for the exact boundary between each Lean 4 core and what remains in prose
 > - [`Makefile`](../Makefile) for one-command local checks (`make verify-fast`, `make verify-docs`, `make verify-lean-scan`, `make verify-lean`, `make verify-certs`)
 
 > **Call for Community Review:** This is an open research project with **no external human referee reports so far** (`[human-ref] = 0`; Lean 4 checks, numerical certificates and AI-assisted audits do not count as such). Mathematicians, financial economists, econometricians and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/the-price-of-being-right/issues) or at `sebastian.sonntag@tuni.fi`.
 
 | **1317 pp.** | **75,918 Lean lines** | **4,132 decls** | **288 refs** |
 | :---: | :---: | :---: | :---: |
-| Monograph, edition `v41.0` | Lean 4 source, comments and blank lines included; no `sorry` | `theorem` and `lemma` source declarations | Bibliography entries |
+| The book of proofs, edition `v41.0` | Lean 4 source, comments and blank lines included; no `sorry` | `theorem` and `lemma` source declarations | Bibliography entries |
 
-No evaluation of `v41.0` is claimed. The AI evaluations in `reviews/` and on the Reviews page of the companion site are of editions `v40.0` and `v40.1`.
+No evaluation of `v41.0` is claimed. The AI evaluations in `releases/evaluations/` and on the Reviews page of the companion site are of editions `v40.0` and `v40.1`.
 
 ## Kinds of evidence
 
@@ -37,9 +37,9 @@ No evaluation of `v41.0` is claimed. The AI evaluations in `reviews/` and on the
 
 ## Lean 4
 
-About 76,000 lines of Lean 4 in seven libraries, with 4,132 theorem and lemma declarations and no `sorry`, `admit`, `native_decide` or declared axiom. Lean certifies algebraic and finite-state cores, not the continuous-time theorems. A Lean check certifies the core it names. The two cores added in `v41.0` cover no profitable round trips for two or more insiders when the value coefficients are bounded, and existence of transition paths; a further module proves a discrete-time information identity. Details in [`lean/README.md`](../lean/README.md).
+About 76,000 lines of Lean 4 in seven libraries, with 4,132 theorem and lemma declarations and no `sorry`, `admit`, `native_decide` or declared axiom. Lean certifies algebraic and finite-state cores, not the continuous-time theorems. A Lean check certifies the core it names. The two cores added in `v41.0` cover no profitable round trips for two or more insiders when the value coefficients are bounded, and existence of transition paths; a further module proves a discrete-time information identity. Details in [`proofs/lean/README.md`](../proofs/lean/README.md).
 
-A second, small Lean project, for Appendices A and D of *How wrong can a price be?*, is in [`how-wrong/lean/`](../how-wrong/lean/) and is not in these counts.
+A second, small Lean project, for Appendices A and D of *How wrong can a price be?*, is in [`proofs/lean-from-the-works/`](../proofs/lean-from-the-works/) and is not in these counts.
 
 ## Reproducibility
 
@@ -48,7 +48,7 @@ A second, small Lean project, for Appendices A and D of *How wrong can a price b
 - Certificate 8.25: all 800 tiles have been regenerated with the distributed generator and agree with the record in every field except elapsed time (`te_comp` 3 and `te_hess` 4 for tiles 0 to 437, `te_comp` 6 and `te_hess` 8 for tiles 438 to 799; the later-batch settings are inferred from the matches). A separate script checks the 800 results (`check_g3_full.py`). The reruns use the same program, so they are not an independent implementation.
 - Certificate 8.92 (two-account bond, lower bound 0.0073977): the generator and its record are included in `verification/generators/` (computed lower endpoint 0.007399624127, about four minutes, needs mpmath 1.4.1).
 - Certificate 2.10 (`hf:cert:poisson`, the hidden-entry constants including `L_inf(1) > 0.611`): program and output in `verification/generators/v370_hidden_poisson/`.
-- Enclosures for entry and hidden entry: programs for the ratio bound, the Poisson pool and DR6 are included. No program is included for the sixteen-interval bisection of $\pi_1/\pi_2$, the six constant orderings of Remark 2.113 or the ball-arithmetic count certificates of Appendix 4E.
+- Enclosures for entry and hidden entry: programs for the ratio bound, the Poisson pool and the disclosure reversal (Theorem DR6 of the book, folder `ch3_dr6/`) are included. No program is included for the sixteen-interval bisection of $\pi_1/\pi_2$, the six constant orderings of Remark 2.113 or the ball-arithmetic count certificates of Appendix 4E.
 - The reproduction programs reuse the numerical routines of the original generators, so they are not independent implementations. They certify numerics. The analytic reductions are proved in the text, and the one for the three-pole lower bound of Certificate 8.22 in "Results kept from the workshop".
 - The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in `verification/generators/v360_*` with their saved outputs; those for later sections are in `verification/generators/v370_*`, `v380_*`, `v390_*` and `v400_*`. Apart from Certificate 2.10 they are numerical checks, not interval certificates. They need `numpy`, `scipy` and `mpmath`; some also need a C compiler, and the programs that load `winfilt.c` (in `v400_fc_bifurcation` and `v410_threshold_sign`) need macOS. The compiled filters are not shipped: run `make filters` once before these programs.
 - Empirical raw data and extraction pipelines are not distributed.
@@ -65,9 +65,9 @@ One-command entry points: `make verify-fast`, `make verify-docs`, `make verify-l
 
 ```sh
 python3 -B verification/generators/ob_bond/cert_ob_0073977.py
-python3 -B lean/check_g3_800_lean.py
+python3 -B proofs/lean/check_g3_800_lean.py
 python3 -B verification/validate_claims_registry.py
 python3 -B verification/validate_claims_v410.py
 python3 -B verification/verify_g5_loc_band_repaired.py --no-write
-cd lean && lake exe cache get && lake build
+cd proofs/lean && lake exe cache get && lake build
 ```

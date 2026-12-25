@@ -1,0 +1,17 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\renewcommand{\thesection}{4.\arabic{section}}
+\renewcommand{\thetable}{4.\arabic{table}}\renewcommand{\thefigure}{4.\arabic{figure}}
+\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.2em}\setlength{\cftsubsecindent}{2.2em}\setlength{\cftsubsecnumwidth}{3.4em}
+\title{What keeps prices right\\[4pt]\large Chapter 4 of \emph{Why do prices stay wrong?}}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v50.0}
+\AtBeginEnvironment{tabular}{\renewcommand{\arraystretch}{1.25}}
+\begin{document}\maketitle
+\setcounter{tocdepth}{2}\tableofcontents
+\input{sections/1-question}
+\input{sections/2-known}
+\input{sections/3-ours}
+\input{sections/4-open}
+\bibliographystyle{plainnat}\bibliography{sources}
+\end{document}

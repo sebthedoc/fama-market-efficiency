@@ -1,0 +1,28 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\renewcommand{\thesection}{1.\arabic{section}}
+\renewcommand{\thetable}{1.\arabic{table}}\renewcommand{\thefigure}{1.\arabic{figure}}
+\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.6em}\setlength{\cftsubsecindent}{2.6em}\setlength{\cftsubsecnumwidth}{3.6em}
+\title{Introduction\\[4pt]\large Chapter 1 of \emph{Why do prices stay wrong?}}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v50.0}
+\AtBeginEnvironment{tabular}{\renewcommand{\arraystretch}{1.25}}
+\begin{document}\maketitle
+\setcounter{tocdepth}{2}\tableofcontents
+% The argument: why the question matters (nothing of ours)
+\input{sections/a_aim}
+\input{sections/b_wrong}
+\input{sections/c_houses}
+\input{sections/d_jobs}
+\input{sections/e_savers}
+\input{sections/d_size}
+\input{sections/g_neither}
+\input{sections/h_against}
+\input{sections/i_weigh}
+% The answers in short, and how to read the chapters
+\input{sections/j_questions}
+\input{sections/k_answers}
+\input{sections/l_reading}
+\input{sections/s10_sources}
+\bibliographystyle{plainnat}\bibliography{sources}
+\end{document}

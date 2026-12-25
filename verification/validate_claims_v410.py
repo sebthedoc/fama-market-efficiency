@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REGISTER = HERE if (HERE / "claims_v410.json").is_file() else HERE.parent
+REGISTER = HERE.parent / "releases" / "claims"
+BRIDGE = HERE.parent / "proofs"
 REPO = HERE.parent
 V380_CORE_FILES = ("GapMonotonicityCore.lean", "ExcessSignCore.lean", "HiddenEntryRelaxationCore.lean")
 V390_CORE_FILES = ("RoundTripCertificateCore.lean", "ReversePinskerBinaryCore.lean", "CubicInsiderCapCore.lean")
@@ -19,7 +20,7 @@ EVIDENCE_MARK = re.compile(r"^% claim (FAMA-H\d+)$", re.M)
 
 
 def default_src():
-    repo = REPO / "monograph" / "src"
+    repo = REPO / "proofs" / "src"
     if repo.is_dir():
         return repo
     found = sorted(HERE.parents[1].glob("*-v400-monograph"))
@@ -27,8 +28,8 @@ def default_src():
 
 
 def default_lean():
-    repo = REPO / "lean"
-    return repo if repo.is_dir() else Path.home() / "Code/fama/main/lean"
+    repo = REPO / "proofs" / "lean"
+    return repo if repo.is_dir() else Path.home() / "Code/fama/main/proofs/lean"
 
 
 CLASSES = ["lean-core", "interval-cert", "analytic-prose", "numeric", "open"]
@@ -150,8 +151,8 @@ def main():
     ap.add_argument("--v390-cores", default=None)
     ap.add_argument("--seeded-external-lean", action="store_true",
                     help="skip file reads outside sandbox for pre-seeded built Lean libraries while checking local cores")
-    ap.add_argument("--evidence", default=str(REPO / "monograph" / "front"), help="directory of pN_evidence.tex")
-    ap.add_argument("--aux", default=str(REPO / "monograph" / "build" / "book" / "main.aux"), help="built complete book")
+    ap.add_argument("--evidence", default=str(REPO / "proofs" / "front"), help="directory of pN_evidence.tex")
+    ap.add_argument("--aux", default=str(REPO / "proofs" / "build" / "book" / "main.aux"), help="built complete book")
     a = ap.parse_args()
     out, lean_root = Path(a.dir).resolve(), Path(a.lean_root)
     src = Path(a.src)
@@ -172,7 +173,7 @@ def main():
     sources, n_decl, n_path = {}, 0, 0
     mentioned = [(r["id"], m["path"], m["declarations"]) for r in records for m in r["lean_modules"]]
     mentioned += [("lean_inventory", m["path"], []) for m in doc["lean_inventory"]]
-    md = (out / "LEAN_PROSE_BRIDGE.md").read_text()
+    md = (BRIDGE / "LEAN_PROSE_BRIDGE.md").read_text()
     mentioned += [("LEAN_PROSE_BRIDGE.md", p, []) for p in re.findall(r"`(lean/[^`]+\.lean)`", md)]
     for owner, path, decls in mentioned:
         if a.seeded_external_lean and not path.startswith(("lean/v380_cores/", "lean/v390_cores/", "lean/v400_cores/")):
@@ -263,7 +264,7 @@ def main():
         ledger = front[front.index("Claims ledger, Laws I--IV"):front.index("Reading the ledger")]
         everything = "".join((src / "chapters" / (n + ".tex")).read_text() for n, _ in layout(src))
         if "\\label{front:tab:ledgerP}" not in everything:  # not yet copied into the record
-            ledger += (REPO / "monograph" / "register" / "ledger_parts.tex").read_text()
+            ledger += (REPO / "proofs" / "register" / "ledger_parts.tex").read_text()
         rows = sum("\\FrontCell" in row for row in ledger.split("\\tabularnewline"))
         # A record with shares_ledger_row stands in the row of another record.
         owned = [h for h in doc["headlines"] if not h.get("shares_ledger_row")]
@@ -285,16 +286,16 @@ def main():
 
     process = ("Wa" + "ve", "UNVER" + "IFIED")
     for name in ("claims_v410.json", "LEAN_PROSE_BRIDGE.md"):
-        text = (out / name).read_text()
+        text = ((BRIDGE if name.endswith(".md") else out) / name).read_text()
         errors += ["%s: process word %s" % (name, w) for w in process if w in text]
         if "A.41" in text:
             errors.append("%s: stale certificate number A.41" % name)
 
     home, dashes = "/" + "Users/", ("\u2014", "-" * 3)
-    public = [out / "claims_v410.json", out / "LEAN_PROSE_BRIDGE.md", Path(__file__).resolve()]
+    public = [out / "claims_v410.json", BRIDGE / "LEAN_PROSE_BRIDGE.md", Path(__file__).resolve()]
     public += [p for p in (HERE / "build_claims_v410.py", HERE / "headlines_v410.py", HERE / "headlines_parts.py", HERE / "parts.py",
                            HERE / "evidence.py") if p.is_file()]
-    public += sorted(Path(a.evidence).glob("p?_evidence.tex")) + [REPO / "monograph" / "register" / "ledger_parts.tex"]
+    public += sorted(Path(a.evidence).glob("p?_evidence.tex")) + [REPO / "proofs" / "register" / "ledger_parts.tex"]
     for file in public:
         name, text = file.name, file.read_text()
         if home in text:

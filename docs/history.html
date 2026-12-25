@@ -32,6 +32,41 @@
 
   <main>
 <h1>Changes</h1>
+<h2>v50.0, 25 December 2026</h2>
+<p>Edition v50.0 puts the repository in a new order. It has no new results, and the words of the older texts are those of v49.1, apart from title pages and from addresses of files that two texts print.</p>
+<h3>The new order, and why</h3>
+<p>Until now the folders showed how the work had grown: a text to start with, eight companion works, a shelf of reviews, a book in nine parts, two more volumes. The same subject stood in several places, and a reader could not tell where to begin. Now the repository is arranged by the question it asks.</p>
+<ul>
+<li><code>monograph/</code> is for readers. Its fourteen chapters follow the life of a wrong price: what a right price would be, what keeps prices right, how they go wrong, why they are not corrected, how large the error gets, how long it lasts, who pays, and what helps. The page of each chapter says what is known from others, what we add, what is open, and how good the texts behind it are today.</li>
+<li><code>proofs/</code> has the full proofs: the book in nine parts, the core text, the new results, the appendices, and the parts checked by Lean.</li>
+<li><code>verification/</code> stays where it was: the record of checks, and the programs behind the computed steps.</li>
+<li><code>findings/</code> has results that came up on the way and do not answer the question.</li>
+<li><code>releases/</code> has a note for each edition, the change log, the registers of claims and the evaluations of old editions.</li>
+</ul>
+<p>Two chapters are written as one text each: <em>Introduction</em> (Chapter 1, 19 pages: the aim, why the question matters, and the answers in short) and <em>What keeps prices right</em> (Chapter 4, 26 pages). Each has been read once by another AI than its writer, and by no human referee. The other twelve chapters are not written yet: the page of each is a list of what to read, section by section, in the older texts. Those texts stand unchanged under the chapters.</p>
+<p>New pages: <code>monograph/README.md</code> (the contents), a page for each chapter and market, <code>monograph/QUESTIONS.md</code> (from 33 questions to a short answer and the place to read), <code>STRUCTURE.md</code> (how the repository is arranged) and <code>CONTRIBUTING.md</code> (how to take part). The front page is shorter; its opening text is the same.</p>
+<h3>What moved</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Until v49.1</th><th>Since v50.0</th></tr></thead>
+<tbody>
+<tr><td><code>how-wrong/</code>: the text to start with and seven of its companion works, the record</td><td>under the chapters of <code>monograph/</code>, each in the folder <code>background/</code> of its chapter</td></tr>
+<tr><td><code>how-wrong/</code>: the appendices; its small Lean project</td><td><code>proofs/from-the-works/</code>; <code>proofs/lean-from-the-works/</code></td></tr>
+<tr><td><code>how-wrong/</code>: <em>Results kept from the workshop</em></td><td><code>findings/from-the-works/</code></td></tr>
+<tr><td><code>what-others-have-found/</code>: fifteen reviews</td><td>under the chapters of <code>monograph/</code>, in <code>background/</code></td></tr>
+<tr><td><code>monograph/</code>: the book, its parts, the core text, the new results</td><td><code>proofs/</code></td></tr>
+<tr><td><code>lean/</code>, <code>LEAN_PROSE_BRIDGE.md</code></td><td><code>proofs/</code></td></tr>
+<tr><td><code>release-notes/</code>, <code>reviews/</code>, <code>CHANGELOG.md</code>, registers of claims</td><td><code>releases/</code></td></tr>
+</tbody>
+</table></div>
+<p>1,020 files have a new place. The names of the PDFs are the same as before. <code>releases/README.md</code> has the old and the new place of every text, and <code>releases/OLD_ADDRESSES.md</code> of every old folder.</p>
+<h3>Which links break</h3>
+<ul>
+<li>A link to a file or folder of the main branch under an old address leads nowhere now. This holds for links to single PDFs in <code>how-wrong/</code>, <code>what-others-have-found/</code> and <code>monograph/</code>, and for links to <code>lean/</code>, <code>reviews/</code>, <code>release-notes/</code>, <code>CHANGELOG.md</code>, <code>LEAN_PROSE_BRIDGE.md</code> and the registers of claims.</li>
+<li>Links to a release, to a DOI and to the pages of the web site still work. The archived editions keep their files under the old addresses.</li>
+<li>On the web site, the address that the book had until v48.0 now shows a page that leads to the present file, and an address that does not exist shows a page that leads on.</li>
+<li>The book prints addresses that begin with <code>lean/</code>. They now begin with <code>proofs/lean/</code>. The same holds for the registers of claims and for <code>proofs/LEAN_PROSE_BRIDGE.md</code>.</li>
+<li>Records of the ledger keep the addresses of their time. A table leads from them to the present files, so no text has to be checked again only because it moved.</li>
+</ul>
 <h2>v49.1, 25 December 2026</h2>
 <p>Edition v49.1 corrects what was wrong in public: figures and two statements in five reviews, and figures in <em>How wrong can a price be?</em> and in the companion work <em>Who wins, and what can be seen from outside</em>. In five more reviews sources were compared with later or printed versions. There is also one new review.</p>
 <h3>What was wrong</h3>
@@ -400,11 +435,11 @@
 <li>A discrete-time information identity checked in Lean (R.13 (<code>lean:sec:identity</code>)). In discrete time, with i.i.d. N(0, v) noise independent of all private information theta, for every strategy that reads theta and earlier noise, is jointly measurable and has square integrable orders: the mutual information between theta and the flow before date N, plus the expected divergences of the public predictive laws of the flow from N(public forecast, v), equals the sum of the mean squared surprises divided by 2v. The public record is the flow alone. It is a discrete form of Duncan's identity. Not claimed: No novelty: it is Duncan's identity in discrete time; No limit to continuous time; No value, news or pricing error: the entropy half of the learning law is not formalised.</li>
 </ul>
 <h2>Earlier editions</h2>
-<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a> has the full history.</p>
+<p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/releases/CHANGELOG.md"><code>CHANGELOG.md</code></a> has the full history.</p>
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v49.1, 25 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v50.0, 25 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

@@ -33,7 +33,7 @@ def strip_comments(src):
     return "".join(out)
 
 
-root = pathlib.Path(__file__).resolve().parent.parent / "lean"
+root = pathlib.Path(__file__).resolve().parent.parent / "proofs" / "lean"
 files = sorted((root / "modules").glob("*.lean")) + sorted((root / "cited" / "standalone").glob("*.lean")) \
     + sorted((root / "cited" / "multifile").rglob("*.lean")) \
     + sorted((root / "v380_cores").glob("*Core.lean")) \

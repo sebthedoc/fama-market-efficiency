@@ -1,0 +1,144 @@
+\section{What is known}\label{k:sec:known}
+
+\subsection{What a crowd removes, and what it leaves}\label{k:sec:crowd}
+
+Suppose that each person is wrong about a share by 50 per cent, typically, and that the mistakes of any two people are a little alike. Let their correlation be 0.01, which nobody would notice between neighbours. The average of a hundred people is then wrong by 7.1 per cent. The average of ten thousand is wrong by 5.02 per cent, and that of a billion by 5.00. A hundred people who made up their minds separately would do as well as the billion. Figure~\ref{k:fig:crowd} shows how the crowd stops getting wiser.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[width=0.82\textwidth,height=6.4cm,xmin=1,xmax=3e9,ymin=2e-5,ymax=1.6,
+xlabel={number of investors},ylabel={typical error of the price},
+axis lines=left,ymajorgrids,grid style={gray!20},samples=80,domain=1:1e9,clip=false,
+every axis plot/.append style={thick}]
+\addplot[black!45,dashed]{sqrt(1/x)};
+\addplot[blue!80!black]{sqrt((1-0.0001)/x+0.0001)} node[right,font=\footnotesize]{$\rho=0.0001$};
+\addplot[blue!80!black]{sqrt((1-0.01)/x+0.01)} node[right,font=\footnotesize]{$\rho=0.01$};
+\addplot[blue!80!black]{sqrt((1-0.1)/x+0.1)} node[right,font=\footnotesize]{$\rho=0.1$};
+\node[font=\footnotesize,black!60,anchor=east] at (axis cs:2e5,6e-4){no likeness};
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{A crowd stops getting wiser. The error of one person is set to 1, and both scales are logarithmic. If mistakes have nothing in common (dashed), the error of the average falls for ever. If they are ever so slightly alike, it stops falling at $\sqrt\rho$, where $\rho$ is the correlation of two mistakes.}\label{k:fig:crowd}
+\end{figure}
+
+The formula behind the figure is short. If each of $N$ people has the same weight, a typical mistake of size $\sigma$, and any two mistakes have the correlation $\rho$, the mean square of the average mistake is
+\[
+ \sigma^2\Bigl[\frac{1-\rho}N+\rho\Bigr].
+\]
+The first term is what cancels. The second does not contain the number of people. However many they are, together they are worth fewer than $1/\rho$ people who judge independently \known{\citealp{clemenwinkler1985}}. With unequal weights the $1/N$ is replaced by the sum of the squared weights, which is large if a few hold most of the money \known{\citealp[eqs.~8 and~9]{greenwoodthesmar2011}, for the variance of demand that comes from flows of money}. The same floor is known for juries \known{\citealp{ladha1992,pivato2017}} and for traders that are language models \known{\citealp[eq.~3]{ross2026}}. We claim no part of it.
+
+It is natural to split each mistake into a part of one's own and a part that all have. For people who are strangers to each other, so that nobody can be told from anybody else, this is the only possible picture. History first draws a law of mistakes for everybody, and then each person draws from that law \known{\citealp{definetti1937}; \citealp{hewittsavage1955}}. The average of a growing crowd then tends to the mean of the law that history drew. That mean is the shared mistake, and it is zero for certain only if the correlation $\rho$ is zero \known{classical; put together with a proof in \WI, Theorem~4.2}. Where there is a shared cause, a larger crowd gives a more certain average, and it is certain of the wrong thing.
+
+Mistakes can also be unlike in direction and alike in size. In calm years all are a little wrong and in wild years very wrong, but not in the same direction. Such mistakes still cancel. So cancelling needs less than independence. It needs that nothing pulls people one way together.
+
+None of this says that crowds are useless. The average of many guesses is always better than the typical guess \known{\citealp{larricksoll2006,hongpage2004,page2007}}. Crowds do well when their members look at different things and do not listen to each other. Forecasts of earnings became better, on average, when the forecasters could no longer see each other's numbers \known{\citealp{dahuang2020}}. These are statements about who is in the crowd and how they came to their views, and none is about how many they are. How alike the mistakes of investors really are has not been measured for any whole market \open. Chapter 5 tells what is known about it.
+
+\subsection{What Fama wrote}\label{k:sec:fama}
+
+The modern form of the two reasons goes back to Eugene Fama, and it is worth reading what he wrote, because the popular version has lost a part of it.
+
+In January 1965 he gave the crowd a mechanism and then questioned it. `There is no strong reason to expect that each individual's estimates of intrinsic values will be independent of the estimates made by others' \citep[p.~37]{fama1965a}. Dependent noise `would tend to produce ``bubbles''', and `if there are enough of these sophisticated traders, they may tend to prevent these ``bubbles'' from ever occurring' (p.~38). He then asked: `How many superior analysts are necessary to insure independence?' A firm answer, he said, is impossible, since their power `probably depends more on the extent of their resources than on their number' (p.~40). So within a few pages number is offered, questioned and replaced by resources.
+
+The short version of the same year kept the number and dropped the question. An efficient market is one `where there are large numbers of rational profit-maximizers actively competing' \citep[pp.~3--4 of the first printing]{fama1965sp,fama1965faj}. Resources come back once, with an if.
+
+The review of 1970 first gives conditions that are enough: no costs of trading, information that is free to all, and agreement on what it means \citep[p.~387]{fama1970}. Then the conditions are relaxed, in Fama's words `somewhat loosely'. The market
+\begin{quote}
+may be efficient if `sufficient numbers' of investors have ready access to available information. And disagreement among investors about the implications of given information does not in itself imply market inefficiency unless there are investors who can consistently make better evaluations of available information than are implicit in market prices. (p.~388)
+\end{quote}
+By the last clause a market is efficient if nobody can do better than its prices. That is not the same as prices being right, and Chapter 3 shows how far the two can lie apart. In the first clause access is kept, and being right is dropped.
+
+Later the weight moved to tests. Efficiency can be tested only together with a model of expected returns, and `precise inferences about the degree of market efficiency are likely to remain impossible' \citep[p.~1576]{fama1991}. In the reply to behavioural finance it is no longer investors that cancel but anomalies: `apparent overreaction to information is about as common as underreaction' \citep[p.~283]{fama1998}.
+
+In 2007 Fama and French stated the missing condition themselves. Following \citet{lintner1969} they note that prices are set as if all agreed on the truth if `the relevant weighted averages of investor assessments are equal to the true expected values'. `The way they must be correct is, however, quite specific, and thus unlikely, except perhaps as an approximation' \citep[Section~1]{famafrench2007}. In their model what limits the damage is the informed investors' `share of invested wealth' (Section~4.1). It has a share of wealth and no number of investors.
+
+So Fama is an ally here and not a target. He named the premise that the popular version leaves out, and judged it unlikely to hold exactly. He also gave a reason to doubt it: `The same biases that plague college students \dots\ also occur among experts' \citep[p.~296]{fama1998}. \citet[p.~23]{shleifersummers1990} drew the same conclusion: `judgment biases afflicting investors in processing information tend to be the same'.
+
+\subsection{Money counts, and not heads}\label{k:sec:money}
+
+Three people value a share, and let 100 be the best estimate that the public could make. One says 80 and has 20 per cent of the money, one says 110 and has 30, one says 120 and has 50. If each trades in proportion to their money and to the distance between their opinion and the price, the price is the average of the opinions, weighted by money: $0.2\cdot80+0.3\cdot110+0.5\cdot120=109$.
+
+That a price depends on such an average, with wealth or the willingness to bear risk as weights, is a standard result \known{\citealp{lintner1969,rubinstein1974,varian1985,jouininapp2007}, among others}. That the average is good when opinions lie on both sides of the truth is called bracketing \known{\citealp{larricksoll2006,soll2009}}. The error of a crowd is the average error of its members less their diversity \known{\citealp{hongpage2004,page2007}}. What follows from this for the argument about many investors we take up in Section~\ref{k:sec:range}.
+
+\subsection{A price gathers what people know}\label{k:sec:hayek}
+
+The strongest case for prices is not about cancelling. \citet{hayek1945} said that a price gathers knowledge that is scattered among many people and that nobody has as a whole. Say, to take an example of our own, that one person knows that a mine has flooded, and another that a factory is changing its machines. The price of the metal can move without anybody asking either of them.
+
+Later work gave this a form in which it can be proved. A price can reveal what traders know \known{\citealp{grossman1976,radner1979}}, and it does so in part if there is noise in the orders \known{\citealp{hellwig1980,diamondverrecchia1981}}. If I know that my own reading of the facts is poor, I should lean towards the price, which averages the readings of others. A price of this kind can lie outside the range of what each person believes alone, and nearer to the truth.
+
+It has a limit of its own. A price can gather only what is there. If all readings contain one error in common, a price that reveals everything reveals only the value plus that error \known{\citealp{grundymcnichols1989}}. We come back to this in Section~\ref{k:sec:learn}. How well a price gathers the pieces when each trader knows only one of them is told in Chapter 6.
+
+\subsection{The error is the wage of its own correction}\label{k:sec:wage}
+
+Now to the second reason. Think of a trader who knows the value of a thing better than the public does. If the price is too low by 5, each unit they buy is worth 5 more than they pay. They earn it, and those who sold to them, for reasons that have nothing to do with the value, lose the same amount. The buying lifts the price. As the price comes right, the trader earns less on each unit, and in the end nothing.
+
+So the error of a price is the wage of the person who corrects it. If finding out the value costs something, a price that was always right would pay nobody to keep it right. This is the paradox of \citet{grossmanstiglitz1980}. \citet{kyle1985} built the market in which it is usually studied: informed traders, other people who trade for their own reasons, and a price that is the best guess of somebody who sees only the total of the orders. That informed traders live on others who trade for reasons of their own is the common ground of this field \known{\citealp{glostenmilgrom1985,kyle1985}}.
+
+It is also known how large the wage must be, in some markets. Grossman and Stiglitz found, in one period, that the uncertainty the price leaves is that left to the informed times a factor fixed by the fear of risk and the cost of information. In a large market with one normally distributed value, the mean square error of the price tends, as the noise in the orders grows without bound, to twice the fear of risk times the marginal cost of precision, if the public alone would be wrong by more than that \known{\citealp[Theorem~10.6]{kyle1989}}. Kyle calls this analogous to a result of Verrecchia, in whose model a trader who buys information is left with a mean square error of their own of twice its marginal cost, whatever was known before and however strong the noise is \known{by the author's own later account, \citealp{verrecchia1982jar}, for a risk tolerance of one; we have not seen the first article}. The factor two will come back in Section~\ref{k:sec:rent}, and it is not ours.
+
+\subsection{Who corrects, and with whose money}\label{k:sec:who}
+
+The correctors of the models are rich and patient. Those of real markets use somebody's money, and it matters whose.
+
+\emph{A fund and its clients.} A share should be worth 1.00. Investors who are too gloomy have pushed its price down. A fund manager sees this and has 0.20 of clients' money to spend on it. The manager, who thinks a further fall unlikely, puts it all in, and the price stands at 0.90. Then the gloom deepens. The fund now shows a loss. Clients judge the manager by that loss and take money out: the 0.20 falls to 0.164, and the price falls to 0.764, although the share is as good as before \known{a worked case in \citealp{shleifervishny1997}}. Had the manager still had the whole 0.20 to spend, the price would have stopped at 0.80 (our sum, from the article's inputs). The money left just when the share was cheapest.
+
+\emph{A fund and its lenders.} A fund has 10 million of its own. To hold a share it must put up one fifth of its price from its own money, and may borrow the rest. It can then carry 50 million of the share. Its reach is its own wealth divided by the fraction asked for, the \emph{margin}, and neither number is the size of the error \known{the borrowing limit in the survey of \citealp{gv2010}}. Both can move against the fund at once. A fall in the price cuts its wealth and forces sales, which lower the price further, and a wilder market raises the margin \known{\citealp{bo2013}}. If the bet is to buy one share and to sell another short, with a fifth on each side, the 10 million carry 25 million of each. (To sell short is to borrow a share, sell it, and buy it back later to return it.)
+
+\emph{A fund that tells others.} A small fund is sure that a company's accounts are false. Its own short sale is too small to move the price, and waiting is costly. So it writes a report, shows the evidence and publishes it. If owners believe it and sell, their money does the correcting, and the fund can be paid within days. Seventeen professional investors who published reports on 113 American companies from 2006 to 2011 earned large returns on their short positions, above all when the report contained hard facts \known{\citealp{lq2016}, working paper of 2014}. In theory, somebody with several ideas does best to publish only one, since attention is scarce, and several who find the same things can settle on small errors while large ones are left standing \known{\citealp{kovbasyuk2014}}. The money that corrects is here the money of all owners whom the report can reach, and it is set by what can be proved and by who will listen. The same channel can be used to mislead.
+
+\emph{An investor who changes the claim.} A closed-end fund holds securities, and its own shares often sell for less than what it holds. Somebody who buys enough of them can try to force the fund to open, so that owners get the full value. In American funds from 1988 to 2002 a larger discount made such a campaign more likely \known{\citealp{bradley2010}, draft}. This corrector does not wait for anybody's opinion to change.
+
+\emph{The firm itself.} A company's shares trade at twice what its managers think they are worth. The company need not borrow anything. It can create new shares and sell them. In June 2021 GameStop, whose price had risen many times over that year, sold 5 million new shares for about 1.126 billion dollars before costs \known{\citealp{gamestop2021}}. On the dear side the firm is a corrector that no lending fee can stop, because it creates what it sells.
+
+There is evidence that firms do this. American firms issued more shares when they were overvalued, by a measure of value taken from analysts' forecasts and so from outside the price; the response was found only among overvalued firms \known{\citealp{dht2012}, 1976 to 2009}. Companies that sold shares in 1970 to 1990 returned on average 5 per cent a year over the next five years after a first sale and 7 per cent after a later one, and an investor had to put 44 per cent more money into them than into firms of the same size that did not sell, to end with the same wealth \known{\citealp{loughran1995}, abstract}. Across shares, the change in the number of shares forecasts returns strongly after 1970 and not before \known{\citealp{pontiffw2008}, abstract}. For the market as a whole, the year after the quarter of years with the largest share of new shares in all new financing had a real return of $-6$ per cent on average, against 14 after the lowest quarter \known{\citealp{bwshare2000}, 1928 to 1997}. When the agreements that kept insiders from selling internet shares ran out, the shares fell by as much as 33 per cent over six months against the index, and the end of the bubble has been linked to the flood of such releases \known{\citealp{ofek2003}}. Since 2008 firms can also sell new shares into the market little by little; by 2016 the money raised so was 26 per cent of that raised by ordinary later sales \known{\citealp{billett2019}, abstract}. And the companies whose shares received large inflows of fund clients' money also issued more, which supplies what the clients wanted \known{\citealp{frazzinilamont2005}}.
+
+How much a firm sells is set by the judgement and the interest of its managers, by law and filing, and by the patience of buyers. No lender can call its position and no client can withdraw the next day. But managers can also wish to keep the price high, and then the firm does not correct \known{\citealp{dht2012}, their reading of where the response is strongest}. Low returns after share sales can also be a lower reward for risk: firms raise money when it is cheap for good reasons. Baker and Wurgler argue against this for the whole market, because their measure sometimes forecasts returns below zero. The dispute belongs to Chapter 2. And a sale changes the firm. The money raised can make it worth more than before, so the error moves while it is being corrected. That sales follow high prices and come before weak returns in American data is firm. How much error they remove is much less so. We did not search the cheap side, where a firm buys its own shares back.
+
+\subsection{How much money stands ready}\label{k:sec:ready}
+
+One would like to know how many dollars stand against one given wrong price before the price has moved. We did not find a study that reports this for any named error \open. Researchers use stand-ins (Table~\ref{k:tab:standins}).
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}L{4.0cm}L{4.5cm}L{4.9cm}@{}}\toprule
+Stand-in & Built from & Measured apart from prices?\\ \midrule
+Capital of the large American dealers \citep{hkm2017} & market value of their shares, over that value plus their book debt & no: the dealers' own share prices enter \\
+Borrowing of broker-dealers \citep{aem2014} & assets and debts in the flow of funds accounts, 1968 to 2009 & largely, though the accounts are marked to market; and it covers all their business \\
+`Noise' in government bond yields \citep{hpw2013} & distance of single yields from a smooth curve & no: it is the errors themselves, read as a sign of missing money \\
+Effective capital of fund managers \citep{bvw2022} & fund holdings, through a model & partly: the step from holdings to capital is the model's \\
+Shares sold short, sorted by a strategy's signals \citep{hs2014} & short sales, share by share & partly: for a whole strategy and not one error \\
+Comovement of momentum shares \citep{loupolk2022} & how far the shares such a strategy trades move together & no: it is computed from returns \\
+Hedge fund positions in one named trade \citep{barthkahn2021} & filings to regulators & yes, for that trade, seen by the authorities and published later \\ \bottomrule
+\end{tabular}
+\caption{Stand-ins for the money that corrects.}\label{k:tab:standins}
+\end{table}
+
+The first two show how hard this is. Each explains differences in average returns, the first across many kinds of assets. But if one takes one class of assets at a time, the reward for this risk is clearly above zero after 1990 in only two of seven. But one implies that dealers borrow more, relative to capital, in bad times, and the other that they borrow more in good times. \citet{hkm2017} themselves call this puzzling, and think that it comes from who is counted: the whole company that owns a dealer, or the dealing firm alone.
+
+The third uses the errors as the gauge. On normal days the typical distance of American government bond yields from a fitted curve was about 3.6 hundredths of a per cent. It passed 13 in the crash of 1987 and stayed above 15 for a long stretch after Lehman Brothers failed in 2008 \known{\citealp{hpw2013}, draft of 2012}. So money and errors move together through crises. How large the money is, this cannot say.
+
+The fourth goes furthest towards a number for one group. In a worked calibration, managers who are held to a benchmark may stray by about 5 per cent from the weight of each industry. Clients would choose such a limit if they believed that between 20 and 40 per cent of managers had no skill \known{\citealp{bvw2022}}. The fifth finds that the capital in two well-known strategies grew strongly from 1992 to 2010, that it follows their past returns and risk, and that the strategies did poorly after more capital had gone in \known{\citealp{hs2014}, draft of 2011}.
+
+A review of the field concludes that the gaps between related prices show well that such intermediaries matter for those gaps, and say little about how much they matter for the level of prices \known{\citealp{haddadmuir2026}}. If all correcting money were one pool, errors in different markets would widen and close together. Mostly they do not: across 32 gaps in shares, bonds and currencies the average correlation is 22 per cent \known{\citealp{siriwardane2025}, abstract}.
+
+In the accounts of limits on borrowing that we read, more correcting money makes an error smaller. (Where many follow one strategy without a measure of value, too much money can push the price past it.) The accounts do not agree on what more money does to the error's life. Where capital is scarce after a loss, errors close as it returns. In a model in which the error ends on a day that nobody knows, more capital makes it smaller and longer lived \known{\citealp{kondor2009}}. Chapter 8 takes this up.
+
+\subsection{Does the money come when it is needed most?}\label{k:sec:shrink}
+
+For each source of correcting money one can ask three things. What sets the amount? Can it be measured apart from the price? And does it shrink as the error grows? The last matters most. If the money grew with the error, large errors would be short. If it shrinks, a large error can grow larger and stay. Table~\ref{k:tab:sources} gives the answers. The rows on clients, managers, dealers, lenders and crowds shorten what Chapter 6 tells in full.
+
+\begin{table}[!ht]\centering\small
+\begin{tabular}{@{}L{3.1cm}L{3.3cm}L{3.2cm}L{3.8cm}@{}}\toprule
+Source & What sets the amount & Measured apart from the price? & Shrinks as the error grows?\\ \midrule
+Funds with borrowed money & own wealth over margin & only roughly & yes, after losses and when margins rise\\
+Their clients & past results & flows are recorded; readiness to stay is not & yes, in theory and in episodes; less where exit is restricted\\
+Managers held to a benchmark & contract, pay and limits & money per share is counted for American funds; its effect is inferred & yes for dear assets in theory: a limit can force buying\\
+Index funds & the index & yes & bring none; they lend shares, and firms meet a part of their buying\\
+Dealers and borrowing funds & capital rules, funding & for single trades, later & yes in 2008 and 2020\\
+Lenders of shares & owners' willingness to lend; how the fee is set is disputed & yes & supply can fall as demand rises (new work)\\
+Crowds in one trade & how many have the idea & only from returns or holdings & can turn into pushing the wrong way\\
+Publishers of evidence & proof and audience & campaigns are counted; the audience is not & not known\\
+Investors who change the claim & reward against cost, voting rules & campaigns are counted & no: grows with the discount\\
+The firm & managers' judgement and interest & share sales are filed & no: grows with the error, among firms that are already dear\\ \bottomrule
+\end{tabular}
+\caption{Ten sources of correcting money. The entries shorten the works cited in the text and in the review \emph{Whose money corrects a price?}, and they are not laws.}\label{k:tab:sources}
+\end{table}
+
+Read down the last column. The money that bets on a price coming back tends to be weakest when the bet is best. That is our reading of the table and not a finding of any one study, and the evidence is from times after losses and from crises. In calm times money does come to an error, and where clients cannot leave quickly it shrinks less. The money that does not have to wait for the price, a firm that creates shares or an investor who forces a fund open, grows with the error. But it can act only where the claim can be made or changed.

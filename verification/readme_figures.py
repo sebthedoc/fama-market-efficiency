@@ -17,9 +17,9 @@ PAGES = ('README.md', 'docs/index.html', 'docs/method.html')
 MARK = re.compile(r'<!--n:([a-z0-9_]+)-->(.*?)<!--/n-->', re.S)
 WORDS = 'no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
 MONTHS = 'January February March April May June July August September October November December'.split()
-START, BOOK, SITE_BOOK = 'how-wrong/how-wrong-can-a-price-be.pdf', 'monograph/the-theory-as-one-book.pdf', 'docs/the-theory-as-one-book.pdf'
-CORE, NEW, PARTS = 'monograph/core-text/the-core-text.pdf', 'monograph/new-results/the-new-results.pdf', 'monograph/parts'
-REVIEWS, GUIDE = 'what-others-have-found/sources', 'what-others-have-found/README.md'
+START, BOOK, SITE_BOOK = 'monograph/introduction/background/how-wrong-can-a-price-be.pdf', 'proofs/the-theory-as-one-book.pdf', 'docs/the-theory-as-one-book.pdf'
+CORE, NEW, PARTS = 'proofs/core-text/the-core-text.pdf', 'proofs/new-results/the-new-results.pdf', 'proofs/parts'
+GUIDE = 'monograph/QUESTIONS.md'
 
 
 def word(n):
@@ -36,8 +36,14 @@ def sha(p):
 
 
 def pdfs():
-    return sorted(str(p.relative_to(ROOT)) for d in ('how-wrong', 'monograph', PARTS, 'monograph/core-text', 'monograph/new-results', 'what-others-have-found', 'docs')
-                  for p in (ROOT / d).glob('*.pdf'))
+    """The PDFs that are published: not figures, not what a build leaves beside its source."""
+    return sorted(str(p.relative_to(ROOT)) for d in ('monograph', 'proofs', 'findings', 'docs') for p in (ROOT / d).rglob('*.pdf')
+                  if p.is_file() and not {'fig', 'build', '.lake'} & set(p.relative_to(ROOT).parts) and not p.with_suffix('.tex').exists())
+
+
+def reviews():
+    """The reviews of published work say so under their title."""
+    return [p for p in (ROOT / 'monograph').rglob('main.tex') if r'\large A review of' in p.read_text(encoding='utf-8')]
 
 
 def count_pages():
@@ -49,9 +55,9 @@ def count_pages():
 
 
 def lean():
-    """Files, lines and declarations of the modules in the seven libraries of lean/: the files that `lake build`
+    """Files, lines and declarations of the modules in the seven libraries of proofs/lean/: the files that `lake build`
     compiles and scan_lean.py reads. Comments and blank lines count; lakefile.lean and the three lists of axioms do not."""
-    files = [p for p in (ROOT / 'lean').rglob('*.lean')
+    files = [p for p in (ROOT / 'proofs/lean').rglob('*.lean')
              if '.lake' not in p.parts and p.name not in ('lakefile.lean', 'AxiomAudit.lean')]
     text = [p.read_bytes() for p in files]
     return len(files), sum(b.count(b'\n') for b in text), \
@@ -75,7 +81,7 @@ def figures():
     spec.loader.exec_module(ledger)
     items = ledger.grouped()
     files, lines, decls = lean()
-    claims = json.loads((ROOT / 'claims_v410.json').read_text(encoding='utf-8'))
+    claims = json.loads((ROOT / 'releases/claims/claims_v410.json').read_text(encoding='utf-8'))
     guide = (ROOT / GUIDE).read_text(encoding='utf-8')
     rows = guide[guide.index('| If you ask |'):].split('\n\n')[0].split('\n')[2:]
     f = {
@@ -84,8 +90,8 @@ def figures():
         'pages_start': n(START),
         'pages_core': n(CORE), 'pages_new': n(NEW), 'pages_book': n(BOOK),
         'book_bytes': format((ROOT / SITE_BOOK).stat().st_size, ','), 'book_sha256': sha(SITE_BOOK),
-        'works': word(len(list((ROOT / 'how-wrong/works').glob('w[1-9]*/main.tex')))),
-        'reviews': word(len(list((ROOT / REVIEWS).glob('*/main.tex')))),
+        'works': word(len(set(re.findall(r'lab@W(\d)@', (ROOT / 'monograph/common/labels.tex').read_text(encoding='utf-8'))))),
+        'reviews': word(len(reviews())),
         'guide_questions': len(rows),
         'claims_headline': len(claims['headlines']), 'claims_statement': len(claims['statements']), 'claims_open': len(claims['open_problems']),
         'lean_files': files, 'lean_lines': format(lines, ','), 'lean_declarations': format(decls, ','),

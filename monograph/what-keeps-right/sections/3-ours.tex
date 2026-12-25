@@ -1,0 +1,225 @@
+\section{What we add}\label{k:sec:ours}
+
+The first four parts below are about the first reason, that mistakes cancel. They speak of visible errors: a mistake is there a departure from what a person could have worked out from what is public. The next six are about the correction of hidden errors, for which most of our proofs are made. The last three ask when a corrector is paid. The first of these holds for both kinds of error, the second is about hidden ones, and the third is about visible ones. The results are proved in models. None of them says that a given real price is wrong, or by how much.
+
+\subsection{The step from many to right}\label{k:sec:step}
+
+Take the argument about many investors in its strongest form. The price is the plain average of their opinions. The opinions are independent of each other, and all are drawn from the same law. The number of investors grows without end. Does the price tend to the best estimate that the public could make?
+
+It does if and only if people are right on average \ours{\WI, Proposition~2.1}. The proof is one line, by the law of large numbers: the average tends to the mean of the law from which the opinions are drawn, and people are right on average exactly when that mean is the best estimate. So many people, competition and even independence are not enough. The premise that is missing, that people are right on average, carries the whole weight.
+
+This may look like a circle, and it is not. The premise is about one person, and the conclusion is about the price of a growing crowd. The law of large numbers is the bridge between them, and it carries only what is put on it. In logic such an argument is called an enthymeme. It is invalid as it stands, and becomes valid once a premise that was not stated is added.
+
+We know of no proof, in Fama's work or elsewhere, that carries the result over from an ideal crowd to a given crowd with common causes of error. This does not make the conclusion false. It leaves it unproved. Fama himself called it an `extreme null hypothesis' that `we do not expect \dots\ to be literally true' \citep[p.~388]{fama1970}.
+
+\subsection{A price stays within the range of opinions}\label{k:sec:range}
+
+Go back to the three people of Section~\ref{k:sec:money}, who value a share at 80, 110 and 120 when the best public estimate is 100. Their price was 109. Now the first person leaves the market. The price becomes 116. With any split of the money between the other two it is at least 110, and so it is with a million people of whom each thinks as one or the other does.
+
+A price that is an average of opinions cannot leave their range. If all opinions lie on one side of the truth, so does the price, and it is at least as far away as the nearest of them, for any number of people and any division of the money \ours{\WI, Theorem~3.3}. This is the limiting form of the known facts on averages, for all numbers and all weights at once, and its use is in what it says about the argument from number.
+
+In a large market somebody is probably right. Then the truth lies inside the range, and the price can be right. But that is little comfort. Suppose that a share is worth 100, that half of the money knows it, and that the other half thinks 120. The price is 110. Let there be a billion people on each side. The price is 110.
+
+How much right money is enough? If demand grows in proportion to the distance between opinion and price, the answer is exact. If a share $\alpha$ of the money is exactly right, the fraction $1-\alpha$ of the mistake of the rest stays in the price \ours{\WI, Proposition~3.4}. To bring a shared mistake of 20 per cent down to 1 per cent in this way, 95 per cent of the money must be exactly right. One dissenter with little money puts the truth into the range of opinions, and does not bring the price to it.
+
+All this holds for people who trade among themselves, who buy below their own opinion and sell above it, and who do not change their opinion when they see the price. It stops being true when people learn from the price, which is the next subject. It also stops when people who cannot sell short buy in order to sell to somebody more hopeful. Then the price can lie above every opinion \known{\citealp{harrisonkreps1978,scheinkmanxiong2003}}; Chapter 5 tells how.
+
+\subsection{Can a crowd learn its mistake away?}\label{k:sec:learn}
+
+People look at the price. If my own reading of the facts is poor, I should lean towards the price, since it averages the readings of others. This removes private mistakes. But the average shows the truth plus the shared mistake, and one number cannot show two unknowns.
+
+Suppose that, before any reading, the best estimate could lie 30 per cent up or down, and that all readings share a mistake of typically 20 per cent. A person who saw every reading of a billion people would still be wrong by typically 16.6 per cent. Without any learning it would be 20.
+
+So if all lean on the mistake alike, and nobody who knows better trades, the error stays, for any number of people and for any price that could be worked out from what they have read. If somebody who knows better does trade, learning helps a great deal: the others then learn from the price what that person knows, and the error goes to zero as the noise in the orders does. It does so only if all the money listens. If some money trades on its own reading and does not learn from the price, an error stays however quiet the market is \ours{\WI, Proposition~8.1, for normally distributed values and prices that are linear in what people know}.
+
+Here is a run of the model on numbers. The mean square of what the public does not know at the start is set to 1. As the noise falls (its variance from 0.1 to 0.001 and to a millionth), the mean square error without informed correctors is 0.51, 0.25 and 0.205, and it never gets below 0.2. With informed correctors it is 0.08, 0.001 and a millionth \numbers.
+
+There is one way in which a crowd can rid itself of a shared mistake without anybody who knows better. Let people lean on the mistake to different degrees, and let each know their own degree. Suppose that the mistake is hope. If my reading says `high', I lean strongly on hope, and the price is not high, then my reading tells me mostly that hope is about, and I trade against it. Then a price can settle at a point where the mistake has dropped out. With a crowd without end the error vanishes as the noise does, if and only if the degrees differ in a way that lets the mistake be told apart from the truth; for one shared mistake this means only that they are not all equal \ours{\WI, Theorem~8.2}. That such a price can shed the error is known in substance: for traders who move the price it follows, by our reading, from a theorem of \citet[Theorem~2]{lambertostrovskypanov2018}. For traders who do not move it we did not find the statement in print, nor the rate at which the error vanishes, in a search that was not exhaustive. \citet[Proposition~6]{lou2019} treat the other case for such traders, in which all readings together cannot reveal the value and the error stays.
+
+The conditions are strong. Each must know how much they themselves lean on the mistake, how these degrees are spread over the money, and how strong the noise is. All must draw the right conclusion from the price. No money may trade without learning. And the market must be very quiet. Suppose that half of the money leans on the mistake half as much as the average and the other half one and a half times as much. Measure everything against the typical size of what the public does not know at the start. If the noise is a hundredth of what the money would trade on an error of that size, the typical error is 0.34 of it. If it is a ten thousandth, the error is 0.08, and at a millionth 0.02. With equal degrees it would stay at 0.58 or more \numbers. If people do not know their own degree and all weigh their readings alike, the error is back.
+
+So it is not true that a crowd can never correct itself. Its number does not do it. Known differences between its members can. Whether real people know how far they share a mistake is a question for measurement \open. A person who knew it exactly would have come a long way towards not making it.
+
+\subsection{Objections to all this, with answers}\label{k:sec:objections}
+
+\emph{`With rational expectations there is no shared mistake.'} True, by assumption. To set the shared part to zero is to assume what was to be shown. Nor does reason alone lead there. Two people who learn by the rules of probability from the same endless record may never come to agree, if they are only slightly unsure how to read it \known{\citealp{acemogluchernozhukovyildiz2016}}.
+
+\emph{`Those who err lose their money.'} Slowly, and where new people keep coming with new money the error settles at a level set by how fast they come. Wealth does flow from the worse to the better informed, and this makes full efficiency likely in neither the short nor the long run \known{\citealp{figlewski1978}}. Chapter 11 is about this.
+
+\emph{`Nobody says that prices are exact. Nearly right is enough.'} Fair. But `nearly' is a claim about size, and an argument from number gives no size. Whether the error is small in a given market has to be measured in that market.
+
+\emph{`Investors learn from the price.'} Then private errors go, and the shared one stays, but for the exception of Section~\ref{k:sec:learn}. People who move only a part of the way from their own view to the price move it less, and that makes the work of correctors easier. Only if all go the whole way does the mistake disappear, and with it all demand that rests on an opinion.
+
+\emph{`Index funds hold a large part of the market.'} Money that follows the price has no opinion, so it drops out of the balance, and what we say about shares of money is about money that acts on an opinion. But such money does not push back when a price moves. The rise of passive investing over 20 years has made the demand for a single American share 11 per cent less responsive to its price, the reaction of other investors included \known{an estimate of \citealp{haddad2025}}.
+
+\emph{`Correctors do not know the best estimate exactly.'} We gave them that knowledge because it is the case most favourable to right prices. If they err at random, whatever the mistake of the crowd is, the expected error is not smaller for it. Their error helps only if it leans against the crowd, and that is luck \ours{\WI, Section~14}.
+
+\emph{`Demand need not be a straight line.'} The result does not rest on that, if all lean on the shared mistake alike. As long as each demand answers the price with a certain least strength for its money, and that of all correctors together with at most a certain strength, a part of the error stays, on average, that does not depend on the number of people \ours{\WI, Proposition~14.1}. If people lean on the mistake to different degrees and demand is bent, the last claim can fail.
+
+\emph{`Money goes to the managers who are good.'} Investors do move money to managers with a good record, until nothing is left to gain \known{\citealp{berkgreen2004}}. That helps the price only if a good record shows who judges values well. In our model of correctors who work against a slow shared error, where each period's claim is settled at its value, it takes about a hundred years, with the numbers of the example in \WI, until their record stands out from chance by two standard errors, and about four times as long after costs \numbers. If the manager has to wait for the error to fade, the record of one error may never show it \ours{\WI, Theorem~10.6}.
+
+\emph{`Dealers set prices, not investors.'} Let dealers compete and set the price to their best estimate given the orders. Then the price is as good as their reading. If they share the crowd's mistake, the price has it. If they do not, and know the crowd's mistake, they are correctors, and what counts is how much risk they will bear.
+
+\emph{`Correctors can borrow.'} They can when the bet is nearly safe, as between two claims on the same payment. A bet against a mistake about a whole market is not safe, and there the loans are called and the clients leave just when the gap widens \known{\citealp{shleifervishny1997,brunnermeierpedersen2009}}. Chapter 6 is about this.
+
+\emph{`Trading for a long time brings all knowledge into the price.'} So it does in a model where everybody starts from one correct view of the world \known{\citealp{ostrovsky2012}}. A shared misreading is a wrong view.
+
+\emph{`Then nobody can know that a price is wrong, and the claim is empty.'} The errors here are visible ones, and the public could do the sum. Where two prices belong to one payment, everybody can see the gap. Where the value is hard to work out, the dispute may not be settled soon, and the returns that follow one error may never settle it. That is a reason for care on both sides. It is not evidence that the price is right.
+
+\subsection{A market in which correction has to pay its bills}\label{k:sec:market}
+
+We turn to the second reason, and to hidden errors. To say how much correction there will be, one has to keep the books of a market in which it is paid for. Ours is the market of \citet{kyle1985} with a bill added.
+
+A thing has a value that moves as news arrives, and that is slowly drawn back to its usual level, as when a firm's good year is competed away. Correctors know the value as it stands, and not the news of tomorrow. The public sees the total of all orders and nothing else. In that total the orders of the correctors are mixed with those of the payers, which come at random and which we call the \emph{noise}. The price is the best forecast that can be made from the total. So the price is wrong only for those who know more.
+
+Trading fast is dear: twice the pace costs four times as much. A corrector rents capacity in advance, one amount for good. A unit of it lets somebody who sees a gap of $e$ trade at the speed $e$. They take in $e$ on each unit bought, which makes $e^2$ in all, and half of it goes to the cost of trading.
+
+Three things are left out on purpose. Correctors do not mind risk here. The payers do not learn from their losses; Chapter 6 shows what changes if they leave. And the price setters make no mistakes of their own. The strength of the noise is a measure of how uneven the orders are over time, and nobody should put the turnover of a share into it.
+
+\subsection{Free entry leaves an error of twice the rent}\label{k:sec:rent}
+
+Let anybody rent capacity, and let each corrector be small. A unit earns half of the squared error, on average, and costs the rent $k$. As long as it earns more than that, others come. They push the price nearer to the value, and the pay falls. They stop when the pay just covers the rent, and then the mean square of the error, $V$, averaged over the life of the market, is
+\[
+ V=2k .
+\]
+What has to be shown is that nothing else enters. It does not matter whether the news comes in jumps, smoothly or as one single fact, how loud the noise is, or what the correctors remember. These things decide how much capacity comes. They do not decide how wrong the price is. If the public alone would be wrong by less than this, nobody comes. And no group of correctors, with any strategies, leaves a smaller error and still covers its bills, as long as each rents one amount for good and leaves nothing about it to chance \ours{\Door, Theorem~B.2}.
+
+An example with numbers. Let the rent be such that a typical error of 9 per cent just pays it. Then free entry leaves the price wrong by typically 9 per cent. It does so if the public alone would be wrong by 30 per cent, and it does so if the public would be wrong by 60. Only more capacity is rented in the second case, if the news is of the same kind and only larger. If the rent becomes four times as high, the typical error doubles to 18 per cent.
+
+So open competition gives the most accurate price that can live from its own errors. The reasoning is that of free entry and is old, and Section~\ref{k:sec:wage} told who had the factor two before. What we add is how far it goes: news of any kind, all strategies, and an equality.
+
+It also holds, nearly, for finitely many correctors. One might fear that a few rivals hold each other back by threats. To punish somebody for trading too much one must notice it, and one small trader is hidden by the noise. If the market has a limited life and the value stays within bounds, the error exceeds twice the rent by at most a share that falls as the number of rivals grows \ours{\Door, Theorem~B.3}. In a market that goes on for very long, a few rivals can keep it larger. We have shown this for three or more, and for a value that is new in each period, where nobody gains more than a little by breaking the understanding \ours{\WIII, Theorem~10.1}.
+
+The number two belongs to one contract, and here is where it stops being true.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item If the cost of trading has another shape, something else stands in its place, and the kind of news matters again \ours{\Door, Proposition~B.5}.
+\item If more capacity can be had only at a higher rent, the error depends on the news and on the noise after all, because they decide how much capacity is wanted (the same proposition).
+\item If the correctors do not know the value themselves, their own error is added to twice the rent (the same proposition). The next section is about this.
+\item If the amount of capacity may change by a timetable that is fixed in advance, the bills can be covered at a smaller error \ours{Book, Theorem~4.29}. If capacity can be hired at the very moment when a gap is seen, the correctors can cover their bills and still make the error as small as they like, and only a cap on capacity protects a floor \ours{Book, Part~4}.
+\end{itemize}
+What each kind of bill does to the error is told in Chapter 7.
+
+\subsection{What free entry does not see}\label{k:sec:lead}
+
+A corrector earns from the distance between the price and what they themselves believe. They do not earn from the distance between the price and the value, unless they know the value. Free entry looks at earnings. So it presses the first distance down to what the rent allows, and it does not even see the second.
+
+Suppose that a firm has ten independent parts of equal size, and that the public alone would be wrong about the whole by typically 30 per cent. One part then has the typical size $30/\sqrt{10}=9.5$ per cent. The first person who comes and knows one part is ahead of the price by 9.5. Let the rent be such that a lead of 10 per cent just pays it. Then this person does not come, and nobody does, and the price stays wrong by 30 per cent. Somebody who knew all ten parts would be ahead by 30, and since pay grows with the square of the lead, would earn nine times the rent. The knowledge is there, and it would pay well if it were in one head.
+
+Now let the rent be lower, so that a lead of 9 per cent pays it. People come until each of them is ahead by exactly 9. What each of them does not know about the other nine parts stays in the price in full. (The numbers are invented.)
+
+In general the mean square error of the price is that of a corrector's own best estimate, made from all that they know, the price included, plus twice the rent. This holds for every kind of corrector who is active \ours{\WII, Proposition~3.1}. We claim no novelty for this; that knowing more must earn its cost is the principle of Grossman and Stiglitz. But it has a consequence for anybody who tests markets. Suppose that somebody follows the best informed traders year after year, and finds that before costs they are ahead of the price by a hair. In this market that is what must be found, whether the price is nearly right or far off. It measures the rent. It does not measure the error. Chapter 6 tells how far the price can be from what all of them know together, and Chapter 3 what a test could show.
+
+\subsection{A ceiling on what correction can earn}\label{k:sec:ceiling}
+
+All that correctors take in, somebody loses. One would think that the payers are best off when the price is right. For their orders it is the other way round. If the price is to stay right, every piece of news must be brought into it as it comes, and each time the price moves against somebody who happened to trade the wrong way just before. If nobody corrects, the price is poor, but nobody is waiting behind it either. An accurate price is dear to trade at. An inaccurate one is cheap to trade at and bad to read.
+
+How dear can it be? Let news move the value of a share by 30 per cent in a typical year, and let half of an old difference fade in about 17 months. If nobody traded on information, the public would be wrong by typically 30 per cent. Let orders be gathered once a day. Table~\ref{k:tab:loss} gives the most that a payer can lose on each share. (The numbers are invented.)
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+Typical error of the price, per cent & 30 & 26 & 18 & 6 & near 0\\ \midrule
+Loss per share traded, per cent of the price & 0 & 1.19 & 1.90 & 2.33 & 2.38\\ \bottomrule
+\end{tabular}
+\caption{The largest loss of the payers at each error, in the example of the text.}\label{k:tab:loss}
+\end{table}
+
+Most of the loss comes early. With the error still at 26 per cent, half of the full loss is already there. Many small correctors do bring these losses about, so the ceiling is reached.
+
+Behind the table stands a bound that holds for all strategies of any number of correctors. Let news add variance to the value at the rate $\Sigma$, let the value return to its usual level at the rate $a$, and let $\sigma_z$ be the strength of the noise. Let that strength be the same at all times. Then at the error $V$ the correctors together take in, on average over a long time, at most
+\[
+ \sigma_z\sqrt{\Sigma-2aV}
+\]
+per unit of time, before their costs \ours{\WIII, Theorem~2.1}. The reason is an account of variance. The price can vary only as much as the news allows, and what the payers lose is a part of how much it varies. That account is known; what we add is to read it as a price per unit of trade, for all strategies and for news that may jump. Cleverness does not lift the ceiling. It is highest when the price is nearly right, and it falls to nothing when the error is as large as it would be with no correction at all.
+
+The payers can leave, and then there is a second ceiling. If they trade less when they lose more, the correctors can never take in more, on average, than the largest value that the loss on each unit times the amount still traded can have, whatever the news, the strategies and the error are \ours{\WIII, Theorem~2.2}. It is like a tax: a higher rate may bring in less, because fewer people trade. If the payers trade to undo a risk they did not choose, and the harm of a risk grows with the square of its size, correctors can take at most a quarter of what undoing all of it, at no loss, would be worth to the payers \ours{\WIII, Proposition~2.3; that hedgers trade less when it costs more is known, \citealp{spiegelsubrahmanyam1992}, by its abstract}. If the costs of correction are above such a ceiling, there is no correction. What happens when correction goes beyond what the payers will bear is a subject of Chapter 6, and who they are is a subject of Chapter 10.
+
+Three limits belong to this. The ceiling assumes that nobody trades on news before it happens. If somebody sees the value even a moment ahead, trading is free, and normally distributed news keeps trickling in, there is no ceiling at all \ours{\WVIII, Proposition~14.1}. It counts each unit at its value, and so it takes for granted that the corrector is paid in the end; Sections~\ref{k:sec:ways} and~\ref{k:sec:none} take that up. And a right price is not always dear. The table is exact for news that keeps trickling in. For news of other kinds the loss at a nearly right price can be small \numbers.
+
+\subsection{Four laws of paid correction, side by side}\label{k:sec:laws}
+
+The results on hidden errors can be put as answers to four questions about the market of Section~\ref{k:sec:market} (Table~\ref{k:tab:laws}).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{2.6cm}L{7.2cm}L{4.3cm}@{}}\toprule
+Question & Answer & Where proved \\ \midrule
+How large must the error be to pay the bills? & Correctors with the capacity $T$ gain at most $TV/2$ after the cost of trading. Bills $F$ can be paid only if $V\ge2F/T$. If the bill is a rent of $k$ for each unit of capacity, one amount for good, this is $V\ge2k$. & Core text, Section C5; for buyers of a forecast, Book Part~1, Theorem~M \\[3pt]
+How much effort does accuracy take? & $V\cdot X\ge\sigma_z^2(\Sigma-2aV)$, where $X$ is the mean square of the orders. Even free knowledge leaves an error if effort is limited. & Core text, Theorem~CC.2; Book Part~1, Theorem~1.145 \\[3pt]
+Who comes to do the work? & Suppose that a trader must pay a fee to enter. There is a range of such fees at which exactly one enters, if entrants are seen, do not decide by lot, and trade by linear rules. For one normally distributed secret that comes out on a random day, with the same chance at every moment until then, a third of the first variance then remains, averaged over the life of the secret, when trading is nearly continuous. & Core text, Theorem~CC.3. The share one third is due to \citet{caldenteystacchetti2010} \\[3pt]
+How much can be earned? & At most $\sigma_z\sqrt{\Sigma-2aV}$. & Core text, Section~C5 \\ \bottomrule
+\end{tabular}
+\caption{Four laws of paid correction. All four are ours, but for what the table and Section~\ref{k:sec:wage} credit to others.}\label{k:tab:laws}
+\end{table}
+
+They need different assumptions. The first says that nobody works at a loss, and nothing more. It holds for any price that is computed from the public record, also if the public is mistaken. The second needs normal news and a public that sees nothing but orders. In the order of what they assume (the first, the fourth, the second, the third) none follows from those before it, for one asset \ours{Core text, Theorem~CC.5}. For a single trader who announces a rule and keeps to it the list is complete: whatever is true of the long-run averages of error, revenue and effort in the basic market follows from the second law, the fourth law, and the fact that the error is no larger than it would be without correction \ours{Core text, Theorem~C6.1}.
+
+What a lone corrector leaves in the price, and why, is told in Chapter 7.
+
+\subsection{How many come}\label{k:sec:come}
+
+The third law answers a question that the first two leave open: how many people will do the work? In plain words it says this. If there are enough people who could come, as many come as can all still cover the fee, and no more. When trading goes on nearly all the time, that number is one, for almost any fee that a single trader could bear.
+
+The reason is what rivals do to each other. Somebody who alone knows a secret can take their time. They buy a little at each auction, hide among the payers, and let the price learn slowly. Two who know the same secret cannot wait for each other. Each hurries to be paid before the other has told the market everything, and so the price learns quickly and little is left for either. When auctions are frequent, a second insider does not halve the pay but destroys most of it. That two who know the same thing race each other in this way is known \known{\citealp{holdensubrahmanyam1992}}.
+
+Here is an example. A firm has a secret that will come out on some day that nobody knows. The payers trade so much that one insider who traded without a pause would earn about 707\,000 euros on it, on average. To learn the secret costs a fee of 100\,000. Everybody sees how many have paid it, and all who pay know the whole secret. Table~\ref{k:tab:come} shows what each would earn before the fee, first if there are 16 auctions in the average life of the secret, and then if there are 256.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{16 auctions} & \multicolumn{2}{c@{}}{256 auctions} \\ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+Insiders & each earns & error left & each earns & error left \\ \midrule
+one & 648\,000 & 63 & 703\,000 & 58 \\
+two & 174\,000 & 34 & 56\,000 & 9 \\
+three & 78\,000 & 29 & 23\,000 & 8 \\ \bottomrule
+\end{tabular}
+\caption{What each insider earns before the fee, and the typical error over the life of the secret (the root of its mean square, averaged over that life) in per cent of the typical error at the start. From the formulas of Part~1 of the book, Sections~1.16 and~1.17, with the unit of money chosen so that one trader without a pause earns 707\,000 euros.}\label{k:tab:come}
+\end{table}
+
+With 16 auctions two come. Each earns 174\,000 and keeps 74\,000. A third would bring the pay of all three down to 78\,000, less than the fee, and stays away. With 256 auctions only one comes, because each of two would earn 56\,000. So in this example the price is \emph{less} right when trading is more frequent: 58 per cent of the first error is left instead of 34. If two had come it would be 9, but nobody pays them to. At a fee of 20\,000, six would come with 16 auctions and three with 256.
+
+The rule behind the table is proved for every number. What each earns falls with every insider who is added, and so does what all earn together. Hence for every fee, unless it is exactly equal to what each of some number would earn, there is one number that comes \ours{Book, Part~1, Sections~1.17 and~1.18}. With more frequent auctions the pay of each of two goes to zero, while the pay of one does not. So every fee below what one could earn without a pause ends up in the range where exactly one comes. The mean square of the error, averaged over the life of the secret, then tends to a third of what it was at the start, whatever the fee is. So the typical error is 58 per cent of the first. The share one third is due to \citet{caldenteystacchetti2010}.
+
+The rule has clear limits. It holds for one normally distributed secret that comes out by surprise, with the same chance at every moment, for people who do not mind risk and decide once, at the start, and for linear rules of trading. Those who might enter must see who has entered, and must not decide by lot. If they decide by lot, two may meet, or nobody may come. If nobody can see who has entered and auctions are frequent, the range of fees with a single insider disappears \ours{Book, Part~1, Sections~1.19 and~1.21; Part~2}. The insiders must also trade each for their own profit. If each gives the profit of the others a weight of at most one half, there is still only one when auctions are frequent enough; if two could act as one, both could cover any fee up to half of what one earns, and the count would no longer hold \ours{Book, Part~1, Section~1.32}. If each has a picture of the whole secret with an independent error of their own, all equally good, there is again one number for almost every fee when trading hardly pauses, but at a small fee more than one person comes \ours{Book, Part~2, Sections~2.12 and~2.16}. How many come when each knows a different part this law does not say \open.
+
+The error here does not follow the bill, as it did under a rent in Section~\ref{k:sec:rent}. There the bill was a rent for each unit of capacity, and everybody could rent as much or as little as they liked. Here it is one fee, to be paid by each person who wants to know the secret, however little they trade. Chapter~7 sets the bills beside each other.
+
+\subsection{Two ways of being paid}\label{k:sec:ways}
+
+So far we counted each unit at its value, as if the corrector were handed the difference on the spot. Somebody who bought for 80 what is worth 100 has gained 20 on paper. When does it reach them?
+
+Write down everything that comes in and goes out. What remains is an identity. The wealth of a trader is the sum of the gaps at which they traded, plus what the units gained or lost in value while they held them \ours{\Door, Proposition~E.1; the identity is bookkeeping}. If holding is a fair game, the second part is zero on average, and the gap is theirs. If the value is expected to fall while they hold, and nothing is paid for the fall, a part of the gap is lost again.
+
+Here is a case. A thing is worth 100, and somebody buys it at 90. Next year it is worth 80 and also sells for 80, and they sell. The gap has closed, and they have lost 10. By the identity the gain is the gap, $+10$, and the change in value, $-20$. If the value was as likely to rise by 20 as to fall by 20, this was bad luck, and on average they earn the 10. But suppose that everybody who knew the value also knew that it falls by 20 a year, and that the thing paid nothing meanwhile. Then it was no luck. They had bought at 90 something from which 80 was all that they could expect.
+
+So a corrector is paid for a gap, on average, in one of two ways.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The value is paid. There is a day on which it is handed out, or a right to demand it, or the holding pays piece by piece what the value is expected to lose.
+\item The price comes round. Others arrive at the same view, or those who pushed the price away leave, and the corrector closes at a price that is right by then, or nearer to right.
+\end{itemize}
+The first way does not depend on what others do, and the second does. This holds for visible and for hidden errors. Publishing the evidence, as the funds of Section~\ref{k:sec:who} do, is a way of hastening the second. A firm that sells its own new shares need not wait for either. It has the money at once, never has to buy the shares back, and gives for them only what they will pay out. So it is paid in the first way, and it is itself the one who pays. The identity leaves out risk, limits on borrowing and the cost of holding, which Chapters 6 to 8 bring in.
+
+A wrong price comes back only if somebody is paid for bringing it back, or if those who pushed it away stop pushing. For errors that everybody can see, the pay is usually what is missing. For hidden errors it can also be too high: then the last part of the work costs more than it is worth to anybody. Seen in this way the remedies of Chapter 12 are sorted unexpectedly. Some that seem weak are strong, such as fixing a day on which the value will be paid. Some that seem obviously good are weaker than they seem, such as telling everybody the value.
+
+\subsection{When nothing is paid out}\label{k:sec:none}
+
+Suppose that no day exists and no payout. What can somebody earn who knows the value of a thing when the public does not? It depends on whether what they know remains true. If the value drifts back to its usual level, their knowledge melts in their hands. They must sell what they bought, and by then it is worth less. If the value lasts, they can wait until the market has learned what they knew, and sell then.
+
+Let knowledge fade so that its life is some number of years, and let a trader earn a steady income as long as each trade is settled at the value of its date. If they must hold instead, and nothing is paid, they keep after one life 63 per cent of what the settlement would have given, and after four lives 24.5. In all they never get more than one life of income, even if they go on for a hundred years \ours{\Door, Proposition~E.3, without interest and for orders that the public cannot foretell; we have not searched for it under other names}. If the value lasts, waiting is in the long run as good as being paid, provided that the public learns from the orders and its error stays bounded (the same proposition; the effect of the closing sale on the price is left out). Where people follow the price itself, and not the orders behind it, that second way of being paid is not there.
+
+The bound is on what a corrector earns. It does not say that a price without a payment never recovers. It says that knowledge which goes stale is worth little to anybody who cannot turn it into a payment in time, and so little of it will be bought. A thing whose value fades needs a payout that follows the value, or trades that are settled soon, if anybody is to be paid for knowing it.
+
+\subsection{The pay for an error that everybody sees}\label{k:sec:visible}
+
+Whoever corrects a hidden error is paid for knowing. If the error is visible, everybody knows, and there is no pay for that. What is left to be paid for is holding: tying up money, bearing risk, and waiting. So the question becomes whether the gap can be expected to shrink fast enough to pay for the time in which one holds against it. We take the bills one after the other.
+
+\emph{The cost of holding, and a value that is paid.} Suppose that holding a position costs 3.4 per cent of its price a year, and nobody minds risk. A thing worth 100 is paid out in three years. Then nobody has a reason to act at any price between 90.3 and 110.7. One year before the day the limits are 96.7 and 103.5, and on the day itself there is only 100. If nobody knows the day, and such things are paid out at the rate of one in four a year, the limits are 88 and 116, for as long as it lasts. If nothing is ever paid and the error is not expected to change, every price can stand \ours{\WIV, Section~3}.
+
+\emph{The cost of holding, and an error that fades.} The wave of mistaken buyers may ebb, and then somebody who sold at the top can buy back lower. Let the value be 100, let the wave have brought the price to 140, and let half of what is left of the wave go every two years. At the same cost of 3.4 per cent, correctors who see all this bring the price to 126 at once. From there it slides by 3.4 per cent a year, just enough to pay them. After 3.8 years 10.9 are left, and the last of them goes home, because from then on the error fades by less than holding costs. If holding costs 10 per cent, nobody begins at all against a push of this size; they would begin only if it had brought the price above 140.6 \ours{\WIV, Section~5}. The correctors take off the top and leave the rest.
+
+\emph{Risk.} Now let correctors fear risk, and let anybody come and go who pays a bill while they are in. Such a person asks for a certain fall of the gap in each year. In an example with the risk of a single share, 25 per cent a year, a bill of one per cent of their wealth and a common degree of caution (relative risk aversion 3), the fall must be 6.1 points a year \ours{\WVII, Sections~3.4 and~5.2}. This one number settles most of the rest. If the mistake behind the gap fades steadily and halves in 8.3 months, nobody comes to a gap below 6.1 points. Now suppose besides that whoever holds against the gap is paid a quarter of it each year. Then people come already to a gap of 4.9 points, and the gap can never be larger than 24.5 points, however large the mistake is \ours{\WVII, Section~5.3}. A payment thus sets a ceiling. Without one, very large mistakes leave larger gaps, though the gap grows much more slowly than the mistake.
+
+\emph{Waiting.} Some correctors must be paid also while there is nothing to do, since their skill takes years to build. What they can earn depends on how fast mistakes fade, and not on how large they typically are: when gaps are twice as large, a careful person holds half as much and runs the same risk for the same gain. If mistakes halve in 3.5 years and the caution is as before, the work is worth at most 3.7 per cent of their wealth a year. That holds for somebody who can stay for ever, borrows freely and meets no news. At a standing bill of 4 per cent nobody is drawn to the work as long as nobody else corrects, whether gaps are typically 5 per cent or 50 \ours{\WVII, Section~4; the rate of growth behind it was known, \citealp{follmerschachermayer2008}}.
+
+\emph{Selling again.} Let the news of a year and the crowd's mistake both be 20 per cent, and let anybody come at a certain bill. If every claim is settled at its value after each year, 4 per cent of error is left. If correctors must sell to the next buyer after a year and decide before they see the error, 8.5 per cent is left when half of an error survives the year. When 77 per cent or more survives, nobody comes, and all 20 are left \ours{\WI, Sections~11.2 and~11.3}. That slow errors are dear to bet against is known \known{\citealp{summers1986,shleifervishny1990}}.
+
+All of these say one thing. The pay for a visible error is the speed at which it goes away, or the day on which the value is paid. Size alone is not enough. A gap that is large enough can draw people who come and go and pay only while they are in. It need not draw those who must also be paid for waiting, or who must sell again soon.
+
+\emph{What is open here.} For hidden errors there is one answer for news of any kind, if correctors know the value and pay a rent: twice that rent. For visible errors we have answers for separate cases, and each has its own conditions. We do not know what is left if a corrector pays once and may then trade for ever \ours{\WI, Section~11.3} \open. We do not know how much stays if correctors commit themselves for longer, before they see the gap, and pay also while they wait; in the limit of very short patience we have shown that the bill and the patience do not settle it \ours{\WVII, Section~12.3} \open. In the examples above money was never short. What happens when it is Chapter~8 tells, and there too some combinations are open. And none of this has passed a test. One prediction that we wrote down beforehand failed: with people who come and go freely, large gaps should shrink by a fixed number of points a year, and in closed-end funds they do not \ours{\WVII, Section~11.1}.

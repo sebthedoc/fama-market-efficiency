@@ -1,4 +1,4 @@
-# Companion site, edition v49.1
+# Companion site, edition v50.0
 
 | Page | Contents |
 |---|---|
@@ -14,4 +14,4 @@
 | [Changes](history.html) | What changed, and corrections to v40.1 |
 | [Reviews](reviews.html) | Evaluations of editions v40.0 and v40.1 |
 
-`the-theory-as-one-book.pdf` is the complete book, a copy of the one in `../monograph/`. The nine parts are in `../monograph/parts/`. The figures on the first page and on "How It Was Built" are written by `../verification/readme_figures.py`.
+`the-theory-as-one-book.pdf` is the complete book, a copy of the one in `../proofs/`. The nine parts are in `../proofs/parts/`. The figures on the first page and on "How It Was Built" are written by `../verification/readme_figures.py`.

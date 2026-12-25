@@ -139,7 +139,7 @@ hits = existence_scan(Nmax=20, ns=160)
 check('E: no symmetric desk equilibrium with N>=2 at Delta=0.1 on the scan', not hits, hits[:3])
 
 # ---------------------------------------------------------------- F. document
-sec_tex = '../../../monograph/src/chapters/sec_joint_mono_comp.tex'
+sec_tex = '../../../proofs/src/chapters/sec_joint_mono_comp.tex'
 source = next((p for p in ('joint_mono_comp.tex', sec_tex) if os.path.exists(p)), None)   # the text is not part of this directory
 tex = (open(source).read() if source else '') + open('tables_generated.tex').read()
 bad_tokens = ('\u2014', '---', '/' + 'Users/', 'Wa' + 've', 'UNVER' + 'IFIED')
