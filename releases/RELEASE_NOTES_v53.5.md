@@ -126,5 +126,5 @@ arXiv ([arXiv:2612.40434](https://arxiv.org/abs/2612.40434)) holds the earlier e
 | `the-theory-part-9-measurement.pdf` | 56 | 733,748 | `10b50f930b1818c2a94790972b73861b3936f6e2dfbe254017f97958d2d14d60` |
 
 Registers: `releases/claims/`.
-The version DOI of v53.4 is `10.5281/zenodo.25641356`; Zenodo assigns that of v53.5 after the release. The concept DOI
+The version DOI of v53.4 is `10.5281/zenodo.25641356`, that of v53.5 is `10.5281/zenodo.25641742`. The concept DOI
 `10.5281/zenodo.25565264` resolves to the latest archived edition.

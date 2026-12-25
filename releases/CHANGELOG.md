@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.5, 25 December 2026
+## v53.5, 25 December 2026, 21:45:06 UTC
 
 Edition v53.5 first tells what speaks against us. Of 29 forecasts of ours on newer ideas that are settled by now, none came out for us. The edition also changes eight verdicts on accounts of others, corrects places that said too much, and adds one section with two theorems of our own. No theorem that was in print is withdrawn, but one gets a condition that was missing in its words.
 
