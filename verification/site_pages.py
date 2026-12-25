@@ -210,7 +210,7 @@ def contents(all_rows, pages, edition):
             out.append('<div class="table-wrap"><table class="stack chapters">\n<thead><tr><th></th><th>Chapter</th><th>What it tells</th><th>How settled the answer is</th><th>Text</th></tr></thead>\n<tbody>%s</tbody>\n</table></div>' % site_rows(all_rows, pages, ''))
         else:
             out.append(show(x, 'monograph'))
-    return page('index.html', 'The monograph', 'Why do prices stay wrong? One text in fourteen chapters that follow the life of a wrong price.', '\n'.join(out), edition)
+    return page('index.html', 'The monograph', 'What drives market prices towards the right value, and why they can still stay wrong for a long time: one text in fourteen chapters.', '\n'.join(out), edition)
 
 
 def site_rows(all_rows, pages, to):

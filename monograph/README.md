@@ -1,6 +1,6 @@
-# Why do prices stay wrong?
+# What drives prices towards the right value, and why they can stay wrong
 
-This is the monograph of the project: one text in fourteen chapters that follow the life of a wrong price. What would a right price be, what keeps prices right, how do they go wrong, why are they not corrected, how large does the error get, how long does it last, and what helps?
+This is the monograph of the project, *The Price of Being Right*: one text in fourteen chapters that follow the life of a wrong price. What would a right price be, what keeps prices right, how do they go wrong, why are they not corrected, how large does the error get, how long does it last, and what helps?
 
 It is never finished. Each chapter has the same four parts: the question, what is known from others, what we add, and what is open. In a written chapter every statement is to say whether it is known, ours or open.
 
