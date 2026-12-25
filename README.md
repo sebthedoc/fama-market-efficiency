@@ -29,13 +29,13 @@ The work is written and checked by AI. No human referee has examined it so far, 
 
 | Folder | What you find |
 |---|---|
-| [`monograph/`](monograph/) | The text for readers: fourteen chapters that follow the life of a wrong price, from what a right price would be to what is still open. Chapters 1 and 4 are written; the pages of the others are lists of what to read, until they are written too. Its [contents page](monograph/README.md) gives one line and an honest state for each chapter. |
+| [`monograph/`](monograph/) | The text for readers: fourteen chapters that follow the life of a wrong price, from what a right price would be to what is still open. Chapter 4 is written and Chapter 1 is being rewritten; the pages of the others are lists of what to read, until they are written too. Its [contents page](monograph/README.md) gives one line and an honest state for each chapter. |
 | [`proofs/`](proofs/) | The full proofs, and the parts checked by machine. |
 | [`verification/`](verification/) | The record of what has been checked, and the programs behind the computed steps. |
 | [`findings/`](findings/) | Results that came up on the way. Most do not answer the question; chapters point to the parts that do. |
 | [`releases/`](releases/) | What changed in each edition. |
 
-If you read one text, read the [*Introduction*](monograph/introduction/introduction.pdf) (19 pages), which gives the answers in short, or [*How wrong can a price be?*](monograph/introduction/background/how-wrong-can-a-price-be.pdf) (<!--n:pages_start-->72<!--/n--> pages), which gives them at length. If you know one market well, start with [its part of Chapter 13](monograph/markets/). An AI that is asked to study the work should start at [`llms.txt`](llms.txt).
+If you read one text, read [*How wrong can a price be?*](monograph/introduction/background/how-wrong-can-a-price-be.pdf) (<!--n:pages_start-->72<!--/n--> pages). If you know one market well, start with [its part of Chapter 13](monograph/markets/). An AI that is asked to study the work should start at [`llms.txt`](llms.txt).
 
 Latest edition: <!--n:edition-->v50.0<!--/n-->, <!--n:date-->25 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. It stays there as it was; everything after it, corrections too, is here.
 

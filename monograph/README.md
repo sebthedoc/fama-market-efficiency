@@ -4,13 +4,13 @@ This is the monograph of the project: one text in fourteen chapters that follow 
 
 It is never finished. Each chapter has the same four parts: the question, what is known from others, what we add, and what is open. In a written chapter every statement is to say whether it is known, ours or open.
 
-The chapters are being put together out of older texts, one at a time. Two are written as one text each: [1, Introduction](introduction/), and [4, What keeps prices right](what-keeps-right/). The pages of the other twelve are lists of what to read, in order, and their state in the table is that of the older texts they will be made from. If you read one text only, read the [*Introduction*](introduction/introduction.pdf) or, at length, [*How wrong can a price be?*](introduction/background/how-wrong-can-a-price-be.pdf). If you come with a question of your own, look in [From a question to a page](QUESTIONS.md): questions with a short answer each and the place to read.
+The chapters are being put together out of older texts, one at a time. Two are written as one text each: [1, Introduction](introduction/), and [4, What keeps prices right](what-keeps-right/). The pages of the other twelve are lists of what to read, in order, and their state in the table is that of the older texts they will be made from. Chapter 1 is being rewritten. If you read one text only, read [*How wrong can a price be?*](introduction/background/how-wrong-can-a-price-be.pdf). If you come with a question of your own, look in [From a question to a page](QUESTIONS.md): questions with a short answer each and the place to read.
 
 ## Contents
 
 | | Chapter | What it tells | State |
 |---|---|---|---|
-| 1 | [Introduction](introduction/) | The aim, why it matters, the questions, and the answers we have, in short, with how firm each is. | Written as one text and read once by another AI than its writer; no human referee has read it. The argument rests on the work of others. The answers in short are those that we have; on the size and the life of an error little is settled. |
+| 1 | [Introduction](introduction/) | The aim, why it matters, the questions, and the answers we have, in short, with how firm each is. | Being rewritten. The first version (v50.0) does not say what a right price is, or how information gets into prices, and an introduction to this subject has to. |
 | 2 | [The right price](right-price/) | What "right" means, and how a fair price can look like a mistake. | Good on what others have found. Little of it is ours, and the central question of size is open. |
 | 3 | [Seeing a wrong price](seeing-wrong/) | Which tests can show an error, which cannot, and nine questions to put to a market. | Good. It holds our clearest negative results beside the cleanest published cases. |
 | 4 | [What keeps prices right](what-keeps-right/) | Why prices can be right: mistakes that cancel, and people who are paid to correct. | Written as one text and read once by another AI than its writer; no human referee has read it. For errors that everybody can see it tells the pay case by case; one rule for all cases is missing. |

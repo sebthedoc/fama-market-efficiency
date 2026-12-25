@@ -2,7 +2,7 @@
 
 Why does it matter that a price is wrong, and what is the answer in short?
 
-State: Written as one text and read once by another AI than its writer; no human referee has read it. The argument rests on the work of others. The answers in short are those that we have; on the size and the life of an error little is settled.
+State: Being rewritten. The first version (v50.0) does not say what a right price is, or how information gets into prices, and an introduction to this subject has to.
 
 ## Its place in the whole
 
@@ -23,7 +23,7 @@ Nothing in the argument why the question matters: it rests on the work of others
 
 ## Read
 
-The chapter: [introduction.pdf](introduction.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
+The first version of the chapter: [introduction.pdf](introduction.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
 
 The answers in short were put together from [*How wrong can a price be?*](background/how-wrong-can-a-price-be.pdf), Sections 1.1, 1.2, 1.6 and 11, with the words of [Chapter 4](../what-keeps-right/).
 
