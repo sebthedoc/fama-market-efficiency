@@ -2,34 +2,19 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5483 items, 8793 records.
+5495 items, 8819 records.
 
 | State | Items |
 |---|---:|
-| verified | 4512 |
+| verified | 4521 |
 | withdrawn | 15 |
 | not found in the published text | 715 |
 | repaired, wording only | 91 |
 | repaired, not read again | 3 |
 | partial | 111 |
-| changed | 9 |
-| repair | 10 |
+| repair | 22 |
 | failed | 3 |
 | open | 14 |
-
-## changed
-
-| Item | What | Kind | Last verified | By | Verdict | Records |
-|---|---|---|---|---|---|---:|
-| `v43.0/editor/pages/README` | Edition v43.0, new words, place pages/README | proof-read | 2026-12-25 16:34 | claude-opus-5-6 | pass | 9 |
-| `v44.0/editor/README` | New words of v44.0: README | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass | 8 |
-| `v45.0/editor/pages` | New words of v45.0: pages and first page of the shelf | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass | 7 |
-| `v46.0/editor/pages` | New words of v46.0: pages and first page of the shelf | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass | 6 |
-| `v47.0/editor/pages` | New words of v47.0: pages and first page of the shelf | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass | 5 |
-| `v48.0/editor/pages` | New words of v48.0: pages and first page of the shelf | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass | 4 |
-| `v49.0/editor/pages` | New words of v49.0: front page, site pages and first page of the shelf | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass | 3 |
-| `v49.1/editor/pages` | New words of v49.1: front page, site pages and first page of the shelf | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass | 2 |
-| `v50.0/editor/general-pages` | New words of v50.0: front page, contents, questions and the first pages of the folders | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass | 1 |
 
 ## failed
 
@@ -899,7 +884,19 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
 | `as:law1-row` | Law I row of the table | proof-read | 2026-12-25 12:25 | claude-sonnet-5-6 | pass-with-changes | 2 |
+| `door/ch09_look/known-day` | The form s T sqrt(g chi/3) for a known day, behind 2.8 in row (h) | own-derivation | 2026-12-25 15:53 | claude-opus-5-6 | pass-with-changes | 1 |
+| `door/ch09_look/table-rows` | The ten rows and the summary lines of the table of the failed formula | numbers | 2026-12-25 15:53 | claude-opus-5-6 | pass-with-changes | 1 |
 | `monograph/chapter-1/questions-answers-reading` | Chapter 1, Introduction, first version: Sections 1.8 to 1.10 | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass-with-changes | 1 |
+| `monograph/chapter-1/why-it-matters/chain/figures` | Chapter 1, first version, Sections 1.1 to 1.7: Why wrong prices matter, new figures of the chain | numbers | 2026-12-25 15:34 | claude-opus-5-6 | pass-with-changes | 1 |
+| `monograph/chapter-1/why-it-matters/chain/source/martineau2022` | Chapter 1, first version, Sections 1.1 to 1.7: Martineau 2022 | source-check | 2026-12-25 15:34 | claude-opus-5-6 | pass-with-changes | 1 |
+| `monograph/chapter-1/why-it-matters/chain/source/miansufitrebbi2015` | Chapter 1, first version, Sections 1.1 to 1.7: Mian, Sufi and Trebbi 2015 | source-check | 2026-12-25 15:34 | claude-opus-5-6 | pass-with-changes | 1 |
+| `monograph/chapter-1/why-it-matters/chain/text` | Chapter 1, first version, Sections 1.1 to 1.7: Why wrong prices matter, the chain | source-check | 2026-12-25 15:34 | claude-opus-5-6 | pass-with-changes | 1 |
+| `monograph/chapter-1/why-it-matters/source/campbell2012` | Chapter 1, first version, Sections 1.1 to 1.7: Campbell 2012 | source-check | 2026-12-25 15:22 | claude-opus-5-6 | pass-with-changes | 1 |
+| `monograph/chapter-1/why-it-matters/source/fagerengetal2025` | Chapter 1, first version, Sections 1.1 to 1.7: Fagereng and others 2025 | source-check | 2026-12-25 15:22 | claude-opus-5-6 | pass-with-changes | 1 |
+| `monograph/chapter-1/why-it-matters/source/haulai2013` | Chapter 1, first version, Sections 1.1 to 1.7: Hau and Lai 2013 | source-check | 2026-12-25 15:22 | claude-opus-5-6 | pass-with-changes | 1 |
+| `monograph/chapter-1/why-it-matters/source/hombertmatray2026` | Chapter 1, first version, Sections 1.1 to 1.7: Hombert and Matray, July 2026 | source-check | 2026-12-25 15:22 | claude-opus-5-6 | pass-with-changes | 1 |
+| `monograph/chapter-1/why-it-matters/source/morcketal1990` | Chapter 1, first version, Sections 1.1 to 1.7: Morck, Shleifer and Vishny 1990 | source-check | 2026-12-25 15:22 | claude-opus-5-6 | pass-with-changes | 1 |
+| `monograph/chapter-1/why-it-matters/source/nandarhodeskropf2013` | Chapter 1, first version, Sections 1.1 to 1.7: Nanda and Rhodes-Kropf 2013 | source-check | 2026-12-25 15:22 | claude-opus-5-6 | pass-with-changes | 1 |
 | `prior-art: at a binding limit more capital closes a gap faster` | prior-art: at a binding limit more capital closes a gap faster | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: without a binding limit more capital slows closing or has no effect` | prior-art: without a binding limit more capital slows closing or has no effect | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `source:Blough-1992` | Blough 1992: power of generic unit root tests | source-check | 2026-12-25 12:50 | claude-opus-5-6 | partial | 2 |
@@ -5161,10 +5158,11 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v43.0/editor/evidence-classes` | Edition v43.0, new words, place evidence-classes | proof-read | 2026-12-25 15:21 | claude-opus-5-6 | pass | 4 |
 | `v43.0/editor/flynn/s11_tests` | Edition v43.0, new words, place flynn/s11_tests | source-check | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
 | `v43.0/editor/flynn/s2_cases` | Edition v43.0, new words, place flynn/s2_cases | source-check | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
+| `v43.0/editor/pages/README` | Edition v43.0, new words, place pages/README | proof-read | 2026-12-25 16:40 | claude-opus-5-6 | pass | 10 |
 | `v43.0/editor/pages/docs-how-wrong` | Edition v43.0, new words, place pages/docs-how-wrong | proof-read | 2026-12-25 15:21 | claude-opus-5-6 | pass | 8 |
-| `v43.0/editor/pages/docs-index` | Edition v43.0, new words, place pages/docs-index | proof-read | 2026-12-25 16:34 | claude-opus-5-6 | pass | 9 |
+| `v43.0/editor/pages/docs-index` | Edition v43.0, new words, place pages/docs-index | proof-read | 2026-12-25 16:40 | claude-opus-5-6 | pass | 10 |
 | `v43.0/editor/pages/docs-open-questions` | Edition v43.0, new words, place pages/docs-open-questions | proof-read | 2026-12-25 15:21 | claude-opus-5-6 | pass | 8 |
-| `v43.0/editor/pages/llms` | Edition v43.0, new words, place pages/llms | proof-read | 2026-12-25 16:34 | claude-opus-5-6 | pass | 9 |
+| `v43.0/editor/pages/llms` | Edition v43.0, new words, place pages/llms | proof-read | 2026-12-25 16:40 | claude-opus-5-6 | pass | 10 |
 | `v43.0/editor/pages/zenodo` | Edition v43.0, new words, place pages/zenodo | proof-read | 2026-12-25 15:21 | claude-opus-5-6 | pass | 8 |
 | `v43.0/editor/release-note` | Edition v43.0, new words, place release-note | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
 | `v43.0/short-form/(N2) in core:lem:linear` | Edition v43.0, conditions of a short form: (N2) in core:lem:linear | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
@@ -5180,14 +5178,15 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v43.0/short-form/sw:thm:stock` | Edition v43.0, conditions of a short form: sw:thm:stock | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
 | `v43.0/short-form/work 2, s8_sum.tex 155` | Edition v43.0, conditions of a short form: work 2, s8_sum.tex 155 | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
 | `v43.0/short-form/work 5, s4_secret.tex 102` | Edition v43.0, conditions of a short form: work 5, s4_secret.tex 102 | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 1 |
+| `v44.0/editor/README` | New words of v44.0: README | source-check | 2026-12-25 16:40 | claude-opus-5-6 | pass | 9 |
 | `v44.0/editor/absurd-s9-table` | New words of v44.0: absurd-s9-table | source-check | 2026-12-25 15:21 | claude-opus-5-6 | pass | 2 |
 | `v44.0/editor/absurd-s9-text` | New words of v44.0: absurd-s9-text | source-check | 2026-12-25 15:21 | claude-opus-5-6 | pass | 2 |
 | `v44.0/editor/ch01-mark-cochrane` | New words of v44.0: ch01-mark-cochrane | source-check | 2026-12-25 13:07 | claude-opus-5-6 | pass | 1 |
 | `v44.0/editor/ch12-shelf` | New words of v44.0: ch12-shelf | source-check | 2026-12-25 13:20 | claude-opus-5-6 | pass | 2 |
 | `v44.0/editor/claims_v410-FAMA-H069` | New words of v44.0: claims_v410-FAMA-H069 | source-check | 2026-12-25 13:21 | claude-opus-5-6 | pass | 2 |
-| `v44.0/editor/docs-index-how-wrong-readme` | New words of v44.0: docs-index-how-wrong-readme | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass | 8 |
+| `v44.0/editor/docs-index-how-wrong-readme` | New words of v44.0: docs-index-how-wrong-readme | source-check | 2026-12-25 16:40 | claude-opus-5-6 | pass | 9 |
 | `v44.0/editor/docs-open-questions` | New words of v44.0: docs-open-questions | source-check | 2026-12-25 15:21 | claude-opus-5-6 | pass | 7 |
-| `v44.0/editor/llms.txt` | New words of v44.0: llms.txt | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass | 8 |
+| `v44.0/editor/llms.txt` | New words of v44.0: llms.txt | source-check | 2026-12-25 16:40 | claude-opus-5-6 | pass | 9 |
 | `v44.0/editor/main-sources-count` | New words of v44.0: main-sources-count | source-check | 2026-12-25 13:07 | claude-opus-5-6 | pass | 1 |
 | `v44.0/editor/open-science` | New page of v44.0: Open science | source-check | 2026-12-25 15:21 | claude-opus-5-6 | pass | 7 |
 | `v44.0/editor/public-places-1` | New words of v44.0: public-places-1 | source-check | 2026-12-25 15:21 | claude-opus-5-6 | pass | 2 |
@@ -5204,15 +5203,22 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v44.0/editor/two-prices-s9` | New words of v44.0: two-prices-s9 | source-check | 2026-12-25 13:07 | claude-opus-5-6 | pass | 1 |
 | `v44.0/editor/zenodo` | New words of v44.0: zenodo | source-check | 2026-12-25 15:21 | claude-opus-5-6 | pass | 7 |
 | `v45.0/editor/ch12-shelf` | New words of v45.0: Chapter 12, the shelf | source-check | 2026-12-25 13:21 | claude-opus-5-6 | pass | 1 |
+| `v45.0/editor/pages` | New words of v45.0: pages and first page of the shelf | source-check | 2026-12-25 16:40 | claude-opus-5-6 | pass | 8 |
 | `v45.0/editor/release-note` | New words of v45.0: release note | source-check | 2026-12-25 13:22 | claude-opus-5-6 | pass | 2 |
+| `v46.0/editor/pages` | New words of v46.0: pages and first page of the shelf | source-check | 2026-12-25 16:40 | claude-opus-5-6 | pass | 7 |
 | `v46.0/editor/release-note` | New words of v46.0: release note | source-check | 2026-12-25 13:40 | claude-opus-5-6 | pass | 1 |
+| `v47.0/editor/pages` | New words of v47.0: pages and first page of the shelf | source-check | 2026-12-25 16:40 | claude-opus-5-6 | pass | 6 |
 | `v47.0/editor/release-note` | New words of v47.0: release note | source-check | 2026-12-25 13:55 | claude-opus-5-6 | pass | 1 |
+| `v48.0/editor/pages` | New words of v48.0: pages and first page of the shelf | source-check | 2026-12-25 16:40 | claude-opus-5-6 | pass | 5 |
 | `v48.0/editor/release-note` | New words of v48.0: release note | source-check | 2026-12-25 14:07 | claude-opus-5-6 | pass | 1 |
 | `v49.0/editor/folder-pages` | New words of v49.0: first pages of the folders | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass | 3 |
+| `v49.0/editor/pages` | New words of v49.0: front page, site pages and first page of the shelf | source-check | 2026-12-25 16:40 | claude-opus-5-6 | pass | 4 |
 | `v49.0/editor/release-note` | New words of v49.0: release note | source-check | 2026-12-25 15:00 | claude-opus-5-6 | pass | 1 |
+| `v49.1/editor/pages` | New words of v49.1: front page, site pages and first page of the shelf | source-check | 2026-12-25 16:40 | claude-opus-5-6 | pass | 3 |
 | `v49.1/editor/release-note` | New words of v49.1: release note | source-check | 2026-12-25 15:21 | claude-opus-5-6 | pass | 1 |
 | `v50.0/editor/chapter-pages` | New words of v50.0: the pages of the fourteen chapters and of the markets | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass | 1 |
-| `v50.0/editor/release-note` | New words of v50.0: release note, title, change log and history page | source-check | 2026-12-25 16:34 | claude-opus-5-6 | pass | 1 |
+| `v50.0/editor/general-pages` | New words of v50.0: front page, contents, questions and the first pages of the folders | source-check | 2026-12-25 16:40 | claude-opus-5-6 | pass | 2 |
+| `v50.0/editor/release-note` | New words of v50.0: release note, title, change log and history page | source-check | 2026-12-25 16:40 | claude-opus-5-6 | pass | 2 |
 | `vc:cor:sharp` | Sharp corollary | own-derivation | 2026-12-24 11:27 | not recorded | pass | 1 |
 | `vc:cor:stat` | Stationary corollary | own-derivation | 2026-12-24 11:27 | not recorded | pass | 1 |
 | `vc:prop:block` | Block proposition | own-derivation | 2026-12-24 11:27 | not recorded | pass | 1 |
