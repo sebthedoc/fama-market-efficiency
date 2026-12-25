@@ -2,15 +2,15 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-2458 items, 3287 records.
+2466 items, 3295 records.
 
 | State | Items |
 |---|---:|
 | verified | 1421 |
-| withdrawn | 130 |
+| withdrawn | 134 |
 | repaired, wording only | 70 |
 | repaired, not read again | 486 |
-| partial | 78 |
+| partial | 82 |
 | changed | 110 |
 | repair | 52 |
 | failed | 45 |
@@ -321,9 +321,13 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `pa:lem:cbf` | Lemma on complete Bernstein functions | proof-read | 2026-12-25 07:00 | claude-opus-5-6 | partial | 1 |
 | `paper:arXiv:2611.10574v1#theorem-G-to-zero` | arXiv 2611.10574: with infinite memory of flow the inferred kernel G falls to 0 as k^-(1-γ)/2, whether or not true impact decays | proof-read | 2026-12-25 09:30 | claude-opus-5-6 | partial | 1 |
 | `prior-art: Sharpe hurdle from a fixed cost` | prior-art: Sharpe hurdle from a fixed cost | source-check | 2026-12-25 09:38 | claude-sonnet-5-6 | partial | 1 |
+| `prior-art: break depth at least 1/theta (S2)` | Search in print for S2: break depth at least 1/theta | source-check | 2026-12-25 10:48 | claude-sonnet-5-6 | partial | 1 |
+| `prior-art: crash climb only with credit (S3)` | Search in print for S3: crash climb only with credit | source-check | 2026-12-25 10:48 | claude-sonnet-5-6 | partial | 1 |
+| `prior-art: holders on credit break threshold (S1)` | Search in print for S1: holders on credit break threshold | source-check | 2026-12-25 10:48 | claude-sonnet-5-6 | partial | 1 |
 | `prior-art: normal-process autocorrelation bound used for prices or arbitrage` | prior-art: normal-process autocorrelation bound used for prices or arbitrage | source-check | 2026-12-25 10:05 | claude-sonnet-5-6 | partial | 1 |
 | `prior-art: regions of the sign of capital on the life of a gap` | prior-art: regions of the sign of capital on the life of a gap | source-check | 2026-12-25 09:43 | claude-sonnet-5-6 | partial | 1 |
 | `prior-art: regression half-life reflects shock persistence, not arbitrage capital` | prior-art: regression half-life reflects shock persistence, not arbitrage capital | source-check | 2026-12-25 10:05 | claude-sonnet-5-6 | partial | 1 |
+| `prior-art: sold-out correctors make demand less elastic (S4)` | Search in print for S4: sold-out correctors make demand less elastic | source-check | 2026-12-25 10:48 | claude-sonnet-5-6 | partial | 1 |
 | `prior-art: two-regime sign of capital on the speed of a gap, at and away from a borrowing limit` | prior-art: two-regime sign of capital on the speed of a gap, at and away from a borrowing limit | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | partial | 1 |
 | `record/capped-orders` | Own result on capped orders in the two-state case | own-derivation | 2026-12-24 22:26 | claude-opus-5-6 | partial | 1 |
 | `record/condition-h-covering` | Own covering computation of (H) for 0.1153 <= k < 1/2 | program-run | 2026-12-24 23:00 | not recorded | partial | 1 |
@@ -2517,4 +2521,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `working:f5-phenomena/theory/CANDIDATE_J2.md#F6` | Directions: larger pushes and cheaper correctors lengthen the life of a visible gap, news risk shortens it | own-derivation | 2026-12-25 09:37 | Claude Opus 5.6 | pass-with-changes | 1 |
 | `working:f5-phenomena/theory/CANDIDATE_J2.md#statement-2-extensions` | Factor three under payment, whole-price response, correlated news, entry cost and one large corrector (the algebra itself not repeated) | own-derivation | 2026-12-25 09:37 | Claude Opus 5.6 | fail | 1 |
 | `working:f5-phenomena/theory/CANDIDATE_JOINT.md` | J: size and life of a gap from free entry of holders beside converters | own-derivation | 2026-12-25 09:21 | Claude Opus (as assigned; exact version not recorded) | pass-with-changes | 1 |
+| `working:f5-phenomena/theory/holders/CANDIDATES.md#M1` | Undone rises | own-derivation | 2026-12-25 10:35 | Claude Opus 5.6 | fail | 1 |
+| `working:f5-phenomena/theory/holders/CANDIDATES.md#M2` | Holders on credit | own-derivation | 2026-12-25 10:35 | Claude Opus 5.6 | fail | 1 |
+| `working:f5-phenomena/theory/holders/CANDIDATES.md#M3` | Correctors sold out | own-derivation | 2026-12-25 10:35 | Claude Opus 5.6 | fail | 1 |
+| `working:f5-phenomena/theory/holders/CANDIDATES.md#first-result` | Shorts at their borrowing limit add to falls, most after small rises | own-derivation | 2026-12-25 10:35 | Claude Opus 5.6 | pass-with-changes | 1 |
 | `working:pushes-law` | Law: error = volatility x sqrt(life of a push) | own-derivation | 2026-12-24 23:36 | claude-opus-5-6 | fail | 1 |
