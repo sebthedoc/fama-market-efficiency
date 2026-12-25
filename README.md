@@ -60,7 +60,7 @@ How settled the answer is says how far research as a whole has come with the que
 
 <!--/n-->
 
-Each chapter says what is known from others, what is ours and what is open.
+Each chapter says what is known from others, what is ours and what is open. [Results](https://sebthedoc.github.io/the-price-of-being-right/our-results.html) brings our own main results together, each with its conditions and its proof.
 
 ## Where things are
 
