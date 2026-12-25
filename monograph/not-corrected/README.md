@@ -270,7 +270,7 @@ The text is [why-correction-fails.pdf](why-correction-fails.pdf). Its source is 
 
 ## What changed last
 
-Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 6.6. The studies speak against two, are mixed on one and cannot tell on three. New too is a model in Section 6.3.5: correctors of a visible error take away the fall of the price that would have taught a mistaken crowd, and with it their own pay. How the crowd learns is assumed.
+Edition v53.1, 25 December 2026. Two sentences were wrong and are corrected. Two errors in one price need not add to its distance from the value, since one can hide a part of the other (Section 6.1). And if the public has to learn how strongly correctors trade, silence can, in our computations, last also where being there costs nothing (Section 6.4). Conditions that were missing were added to other statements in Sections 6.1 and 6.3 to 6.5.
 
 ## Background texts
 

@@ -73,7 +73,7 @@ A test that can fail would fix the rule and its inputs beforehand, measure the i
 - *A formula for the size.* It names the right things, but some of its inputs cannot be measured. On the seven visible cases it was off by a typical factor of 2.9, against 4.3 for the plain rule, and the lead hangs on two inputs that we had to guess.
 - *Show people their bill, and they will stop paying it.* When mark-ups and bond trades were published, costs fell by about 5 to 18 per cent ([Cuny, Even-Tov and Watts, 2021](https://doi.org/10.1111/1475-679X.12340); [Asquith, Covert and Pathak, 2013](https://doi.org/10.3386/w19417), abstract read). We had set a quarter as the least that would support the idea.
 - *Only newcomers keep a mistake alive.* In Taiwan 72 to 74 per cent of the trading within the day came from people who already had a record of losses (Barber and others, *Review of Asset Pricing Studies*, 2020). So newcomers are not needed. Whether they are a main reason why a wrong price lasts, this does not settle.
-- *The better the proof, the faster a known rule fades.* Two studies do not show it (Falck, Rej and Thesmar, a draft of 2021; McLean and Pontiff, *Journal of Finance*, 2016, read in a draft of 2013).
+- *The better the proof, the more a known rule fades.* This is about the share of its gain that a rule loses; in points strong rules do lose more. Two studies do not show it (Falck, Rej and Thesmar, a draft of 2021; McLean and Pontiff, *Journal of Finance*, 2016). In a third strong rules lose a slightly larger share, counted from the end of the old data and not from publication, and chance can explain the difference.
 - *One rule behind all movement.* Our best candidate said that prices should come back, over three to five years, after what they gained by day. In print the return follows the night part (Barardehi and others, *Review of Financial Studies*, 2026). We dropped it.
 
 ### What can be said today
@@ -126,7 +126,7 @@ The text is [open-questions.pdf](open-questions.pdf). Its source is `chapter.tex
 
 ## What changed last
 
-Edition v53.0, 25 December 2026. It now says in a new Section 14.11 what published studies can and cannot say about a chapter that has no result of its own. On two points they showed that the chapter had called too much open. Whether the correction of a visible error can stop by itself is answered in one model of ours, for a crowd that learns from a large fall of the price. What is missing now is named: a measurement of which falls teach a crowd, a model with people who follow the price, and a case.
+Edition v53.1, 25 December 2026. A reading of ours on learning is taken back here as in Chapter 11: that markets learn rules faster than ways of erring. What a known rule loses is now counted from the printed article of McLean and Pontiff and not from its draft: about 55 per cent, where we had about four tenths (Section 14.10).
 
 ## Background texts
 

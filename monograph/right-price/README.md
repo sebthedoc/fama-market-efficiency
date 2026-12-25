@@ -153,7 +153,7 @@ The text is [the-right-price.pdf](the-right-price.pdf). Its source is `chapter.t
 
 ## What changed last
 
-Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 2.7.
+Edition v53.1, 25 December 2026. One sentence was wrong: if the chance of a disaster stays the same, it is the price divided by the payment that does not move, and not the price (Section 2.3).
 
 ## Background texts
 

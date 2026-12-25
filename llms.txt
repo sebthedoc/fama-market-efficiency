@@ -1,6 +1,49 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.0`, 25 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.1`, 25 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v53.1
+
+Edition v53.1 corrects errors of edition v53.0. No theorem changes.
+
+Wrong as printed in v53.0:
+
+- A reading of ours is taken back: that markets learn rules faster than ways of erring. Published studies do not bear it out. It stood in Chapters 11, 12 and 14 and in the background texts *Do markets learn?* and *Absurd prices*.
+- Section 2.3 said that in Barro's model prices do not swing at all if the chance of a disaster stays the same. That is true of the price divided by the payment, and not of the price.
+- Section 6.1 said that the two errors of a price add up. They do so with their directions, so one can hide a part of the other.
+- Section 6.4 said that, if the public has to learn how strongly correctors trade, silence lasts only where being there costs something. In our computations it can last without such a cost too, if the correctors as a group are too wary of risk for any correction.
+- Section 8.4 said that what can be seen of the push that runs dry is held against studies in Chapter 4. No study judged there follows correctors until they leave, so that check was not made, and the push has not been tested.
+- Chapter 11 and *Do markets learn?* (Section 9.4) said 64 years where the sum gives 46. The background text also had 43 where it gives 32.
+- Section 9.4 said that a computer that reads the stories found an event on 17 per cent of the days with the largest moves, against 13 on other days. The 13 is for all days.
+- *How long can a mistake last* (Section 5.7) said that delays of 15 and 12 years are enough. They just fall short: it takes 15.3 and 12.1. Section 11.3 said that the evidence leans against the rule discussed there. The study from Taiwan does not decide about it, and we found no evidence that helps the rule.
+- *When correction stops* (Section 8) said that shares are kept right against each other. They are corrected against each other, and each corrected difference keeps an error.
+- *When correctors end their own pay* said that there are other equilibria if b ≥ k. It should be b > k. No theorem is touched.
+- Chapters 6 and 14 cite *When correctors end their own pay*, but their lists of our works left it out.
+- The page of main results called it an open question whether the correction of a visible error can end itself. In a model it can, and what is open is whether it does so in a real market.
+- Chapters 11 and 14 and *Do markets learn?* credited the rate 0.996 a month to the article of Nakov and Nuño (2015). It is that of their discussion paper of 2012; the article takes about 40 years in the market, not about 20.
+- The figures from Bradley and others on closed-end funds that were attacked were those of an older draft. By the draft of December 2008 the mean discount of those that stayed closed was 14, 13 and 10 per cent one, two and three years later, and not 16 to 19. So Chapter 12 no longer says that the funds that were opened account for most of the fall. Against funds that nobody attacked, those that stayed closed stood 3.4 points lower after one year, and that was gone from the second year on. *What helps*, *How wrong can a price be?*, *The record* and *The same thing at two prices* are corrected too.
+
+Not said in v53.0:
+
+- Section 7.5: that there is an equilibrium when learning costs something is only computed, and not proved.
+- Section 7.3: in the prediction on wider price steps, which failed, we may have named the wrong cost. We saw this only after the outcome.
+
+What changed, chapter by chapter:
+
+- New version: Chapter 4, *What keeps prices right* (39 pages). Conditions of the sources, and the parameters of the examples, are now printed where they were left out, in 28 places. No result and no number changes.
+- New version: Chapter 5, *How prices go wrong* (30 pages). One sentence was made exact: most of the studies in line with us are told in Section 5.10, and not all.
+- New version: Chapter 6, *Why correction fails* (40 pages). Two sentences were wrong and are corrected. Two errors in one price need not add to its distance from the value, since one can hide a part of the other (Section 6.1). And if the public has to learn how strongly correctors trade, silence can, in our computations, last also where being there costs nothing (Section 6.4). Conditions that were missing were added to other statements in Sections 6.1 and 6.3 to 6.5.
+- New version: Chapter 7, *The size of the error* (40 pages). Conditions that were missing were added to several statements. A fourth gap in the proofs is named: that there is an equilibrium when learning costs something we have only computed (Section 7.5). On the wider price steps, where our prediction failed, we now say that we may have named the wrong cost, and that we saw this only after the outcome (Section 7.3). The figure of one study on gaps between shares and their options is now given in per cent of the price (Section 7.4).
+- New version: Chapter 8, *How long errors last* (36 pages). In the table of Section 8.1 two figures on Chinese shares are now said to come from two studies with different firms and dates. The statements that more money makes nobody wait longer for a given size have got their missing condition: the mistake fades at a speed of its own (Section 8.3). Where the end answers to the gap that people see, the proof does not hold. Section 8.4 now says that the push that runs dry has not been tested; it had said that what can be seen of it is held against studies in Chapter 4.
+- New version: Chapter 11, *Learning* (25 pages). The reading that markets learn rules faster than ways of erring is taken back, since published studies do not bear it out (Sections 11.9.4 and 11.10). One number in Section 11.9.2 is corrected, 46 years in place of 64.
+- New version: Chapter 12, *Remedies* (30 pages). A passage that built on a reading of Chapter 11 was replaced, since that reading is taken back: that markets learn rules faster than ways of erring. The figures of one study on closed-end funds that were attacked are now those of its draft of December 2008 and not of an older one (Section 12.4).
+- New version: Chapter 14, *Open questions* (25 pages). A reading of ours on learning is taken back here as in Chapter 11: that markets learn rules faster than ways of erring. What a known rule loses is now counted from the printed article of McLean and Pontiff and not from its draft: about 55 per cent, where we had about four tenths (Section 14.10).
+
+Known and not yet corrected:
+
+- Chapter 12 (Section 12.13) counts a study of public reports against a rule of ours on reports that can do no harm. For so large a share the rule holds with only one possible buyer (Section 12.12), and the study had 16 to 20 traders. So it may not test the rule. We have not settled this.
+- Two pointers in Chapter 13 lead to places that do not have what they promise: that on the 29 small gaps, since Section 4.2.7 tells of 32 from a later version, and that of our own account that people make the same mistakes in all markets, to Section 13.2.
+- In the list of sources of Chapter 10, the note on Berk and van Binsbergen names a draft of 2013. The text cites the version of 2014.
 
 ## Corrected and new in v53.0
 

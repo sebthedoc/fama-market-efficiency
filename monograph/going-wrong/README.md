@@ -203,7 +203,7 @@ The text is [how-prices-go-wrong.pdf](how-prices-go-wrong.pdf). Its source is `c
 
 ## What changed last
 
-Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 5.10. The studies are mixed on four.
+Edition v53.1, 25 December 2026. One sentence was made exact: most of the studies in line with us are told in Section 5.10, and not all.
 
 ## Background texts
 

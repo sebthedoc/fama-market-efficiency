@@ -16,7 +16,7 @@ An error is the distance of a price from its value, where the value is what stat
 
 Learning can mean four things that are measured in markets, and one can happen without the others. The mistaken lose their money (the field calls this *market selection*). People change what they do. Known rules stop paying (the *decay* of an *anomaly*). Prices come to say more about what things will pay (*price informativeness*). Selection works only on conditions, and slowly. People often take luck for skill. Published rules in the United States keep part of their gain. Prices have become quicker at short horizons, and years ahead they seem to say more about large firms, by most but not all measures. The evidence on whether markets learn about bubbles at all is weak or disputed. No study of a real market that we read measures the distance between price and value in a bubble.
 
-What we bring is little. One thing is a way of reading these findings, and no result: learning needs evidence, and evidence comes at very different speeds. The studies lean against it where it can be tested best. Beside it stand two statements about markets with no correctors (people who trade against an error), in which the price is an average of opinions. However money moves between investors, the price stays within the range of what is believed. And in a simple model in which new mistaken money keeps arriving, mistakes are drawn anew in each period and every position is closed at the public value after one period, an error of a settled size stays, up in one period and down in another.
+What we bring is little. One thing is a distinction, and no result: that a rule stops paying does not show that anybody has given up a mistake, since it is enough that some people with money trade on it. Earlier editions said that markets learn rules faster than ways of erring, because evidence on a rule comes faster. The published studies do not bear this out, and we take it back. Beside it stand two statements about markets with no correctors (people who trade against an error), in which the price is an average of opinions. However money moves between investors, the price stays within the range of what is believed. And in a simple model in which new mistaken money keeps arriving, mistakes are drawn anew in each period and every position is closed at the public value after one period, an error of a settled size stays, up in one period and down in another.
 
 ## What research has found
 
@@ -24,7 +24,7 @@ What we bring is little. One thing is a way of reading these findings, and no re
 - *It is slow.* In one calibrated model somebody who believes the reward for risk to be one and a half times what it is needs about 400 years to lose half of their share, and with three times about 25 ([Yan, 2008](https://doi.org/10.1287/mnsc.1080.0911), read as a working paper).
 - *Losers stop more often, and many stay.* In Taiwan about three quarters of the volume of day trading came from people with a history of losses (Barber and others, *Review of Asset Pricing Studies*, 2020; we read a draft and the abstract).
 - *People react to luck.* In India shares in new issues are handed out by lottery. Winners whose shares rose traded their other shares more ([Anagol and others, 2021](https://doi.org/10.1016/j.jfineco.2021.02.003), read as a draft).
-- *Bubbles shrink with experience, and newcomers matter.* In the laboratory they are smaller when the same people play again ([Smith, Suchanek and Williams, 1988](https://doi.org/10.2307/1911361), abstract). Where newcomers kept replacing a third or two thirds of the players, bubbles still became smaller, but more slowly ([Xie and Zhang, 2016](https://doi.org/10.1002/soej.12120), abstract). In another study a single late entry did little harm ([Dufwenberg and others, 2005](https://doi.org/10.1257/000282805775014362), read as a working paper).
+- *Bubbles shrink with experience, and newcomers matter.* In the laboratory they are smaller when the same people play again ([Smith, Suchanek and Williams, 1988](https://doi.org/10.2307/1911361), abstract). Where newcomers kept replacing a third or two thirds of the players, bubbles still became smaller, but more slowly ([Xie and Zhang, 2016](https://doi.org/10.1002/soej.12120), abstract). In another study a single late entry did little harm ([Dufwenberg and others, 2005](https://doi.org/10.1257/000282805775014362), read as a working paper). In markets with no known last day bubbles did not go away, although the same people played the same game three times ([Kopányi-Peuker and Weber, 2021](https://doi.org/10.1093/rfs/hhaa121), read as a working paper).
 - *Known rules fade in the United States, and abroad this is disputed.* In a study of 39 markets only the United States declines reliably ([Jacobs and Müller, 2020](https://doi.org/10.1016/j.jfineco.2019.06.004), read as a draft).
 - *Prices say more about some firms.* For the 500 large firms of an American index prices came to foretell earnings three and five years ahead better between 1960 and 2010. Most of the rise came before 1990, and for other firms the prices appear to say less than before ([Bai, Philippon and Savov, 2016](https://doi.org/10.1016/j.jfineco.2016.08.005)). With net profit in place of operating earnings the rise is smaller and not statistically clear, and a later study does not find the rise at three years clear.
 
@@ -32,11 +32,13 @@ Much speaks against calling the fall of a rule learning. Rules that were mined f
 
 ## What we bring
 
-The first point is a reading. The next two are results in simple models, and no human referee has examined their proofs. The last is computed from published tables. Only the two results in the middle have formulas.
+The first point is a distinction, in place of a reading that we take back. The next two are results in simple models, and no human referee has examined their proofs. The last is computed from published tables. Only the two results in the middle have formulas.
 
-### Evidence and its speed
+### A rule that stops paying, and a mistake that people give up
 
-A rule that can be tried on many shares every month gives evidence much faster than a shared mistake about a whole industry, which is tried once, over a decade. The next time the industry is another and many of the people are new. So markets seem to us to learn rules, and to learn a way of erring more slowly or not at all. Even so, twenty years are slow evidence for a single rule, and a clearer picture comes only from many rules together. Evidence is needed and is not enough: some rules went on earning for decades. The thought is near to what is called Samuelson's dictum, that markets are better at the price of one share against another than at the level of them all. This is a reading of the works in the chapter and no theorem (Section 11.9.4). The studies lean against this where it can be tested best. Among published rules the part of its gain that a rule loses hardly depends on how strong the evidence was. Neither of the two studies that say so is a clean test, since the cost of trading was not held fixed, and luck in the old data can hide such learning. And in laboratory markets with no known last day bubbles did not go away, although the same people played the same game three times. So we offer it as a question and not as the explanation (Section 11.10).
+Earlier editions read the works in this way: markets learn rules faster than they unlearn a way of erring, because evidence on a rule comes faster. The published studies do not bear this out, and we take it back (Section 11.9.4). If it were so, rules with stronger evidence should lose a larger share of their gain once they are published. In two studies the share that a rule loses after publication hardly depends on how strong it was. In one of them the part that came with publication was even smaller for the strong rules. On the straight line that its authors fit through the rules it is 18 per cent of the gain for a rule that first earned 1 per cent a month, against 55 for one that earned 0.3, by our arithmetic. Chance can explain the difference. A third study, of what rules lose after their samples and not after publication, has strong rules losing a slightly larger share, by a margin that chance can explain as well. No study that we found holds the cost of trading fixed, and luck in the old data can hide such learning. So there is no clean test, and the reading is not refuted (Section 11.10). The other half of it, that a way of erring is given up more slowly than a rule, was never measured in a real market, as far as we found.
+
+What we say now is less, and it is near to an old thought of the field, *limits of arbitrage*: what is left of a gain may tell what it costs to trade against a mistake, and not how large the mistake is. A rule can stop paying without anybody seeing a mistake: it is enough that some people with money trade on it. A shared mistake ends only if those who hold it change their minds or leave. Until then others can outweigh it in the price, but only as long as they stay. So the fall of a known rule is by itself no sign that people have learnt, and it does not tell how fast they give up a mistake. Some rules went on earning for decades after they were known. What makes people give up a shared mistake is open.
 
 ### Moving money cannot create an opinion
 
@@ -94,14 +96,14 @@ This is computed and no theorem. We computed from published tables how much of i
 
 ## What the evidence says
 
-The chapter's own reading, that markets learn rules faster because evidence on them comes faster, does badly: the part of its gain that a known rule loses hardly depends on how strong the evidence was. That money can only move prices within the range of opinions is arithmetic, but in several markets people paid more than an asset could ever pay. For the size of the error that newcomers keep up, and for losers who stay away, we found no real test.
+A reading of our own did badly, and we have taken it back: that markets learn rules faster because evidence on them comes faster. The part of its gain that a known rule loses hardly depends on how strong the evidence was. That money can only move prices within the range of opinions is arithmetic, but in several markets people paid more than an asset could ever pay. For the size of the error that newcomers keep up, and for losers who stay away, we found no real test.
 
 | Result | What published studies say |
 |---|---|
 | Moving money cannot create an opinion | *Mixed.* The arithmetic is not touched, but its condition often fails: in a real market and in the laboratory people paid more than an asset could ever pay. Where traders were asked for their opinions, the opinions rose with the price. |
 | New mistaken money sets the size of the error | *Cannot tell.* We found no study that sets a steady inflow of mistaken money against the size of the error. Two studies that touch the idea do not follow it neatly: more newcomers did not always mean more error. |
 | Losers who learn to stay away can make a price worse | *Cannot tell.* We found no study that lets the uninformed leave step by step and measures the error at each step. So the jump is neither seen nor ruled out. The nearest studies disagree. |
-| Rules are learnt faster than ways of erring (a reading, no result) | *Speaks against.* How much of its gain a published rule loses has little to do with how strong the evidence was. In the laboratory practice did not always help, and a changed game brought the bubble back, perhaps because the new conditions make bubbles whoever plays. |
+| Rules are learnt faster than ways of erring (a reading, no result, that we have taken back) | *Speaks against.* We have taken this reading back. How much of its gain a published rule loses has little to do with how strong the evidence was. Practice did not always help. A changed game brought bubbles back, perhaps because it makes them whoever plays. |
 
 Studies so far: speaks against 5, mixed 2, cannot tell 32. A study that bears on two results is counted twice. What we expected was written down before the search, on 25 December 2026, 16:54:13 UTC. All studies and reasons are on the page [Held against published studies](../EVIDENCE.md).
 
@@ -112,6 +114,7 @@ Studies so far: speaks against 5, mixed 2, cannot tell 32. A study that bears on
 - Whether great errors return because people forget, or because the conditions return.
 - Whether the intake of new mistaken money can be measured in one market.
 - Whether correctors would take the newcomers' money, and with it the error.
+- What makes people give up a shared mistake.
 
 ## What is in the chapter
 
@@ -125,15 +128,15 @@ Studies so far: speaks against 5, mixed 2, cannot tell 32. A study that bears on
 | 11.6 Do bubbles go when people have seen one? | Laboratory markets, and whether the same errors come back. |
 | 11.7 Do known rules stop paying? | What published rules keep, five explanations of the fall, and how long some went on earning. |
 | 11.8 Do prices say more? | Seven studies of how much and how quickly prices tell, and why they can differ. |
-| 11.9 What we add | Two statements about markets with no correctors, and our reading. |
-| 11.10 What the evidence says about our results | Published studies held against three results and a reading of ours: they speak against the reading that rules are learnt faster than ways of erring, are mixed on one result and cannot tell on two. |
-| 11.11 How firm, and what is open | Which findings are firm, which are weak or disputed, and four open questions. |
+| 11.9 What we add | Two statements about markets with no correctors, and a reading that we take back. |
+| 11.10 What the evidence says about our results | Published studies held against three results and a reading of ours: they speak against the reading (that rules are learnt faster than ways of erring, now taken back), are mixed on one result and cannot tell on two. |
+| 11.11 How firm, and what is open | Which findings are firm, which are weak or disputed, and five open questions. |
 
 The text is [learning.pdf](learning.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
 
 ## What changed last
 
-Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 11.10. The studies speak against one, are mixed on one and cannot tell on two.
+Edition v53.1, 25 December 2026. The reading that markets learn rules faster than ways of erring is taken back, since published studies do not bear it out (Sections 11.9.4 and 11.10). One number in Section 11.9.2 is corrected, 46 years in place of 64.
 
 ## Background texts
 

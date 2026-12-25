@@ -89,7 +89,7 @@ The text is [fast-moves-without-news.pdf](fast-moves-without-news.pdf). Its sour
 
 ## What changed last
 
-Edition v53.0, 25 December 2026. It now holds the accounts of others that it orders against published studies, for and against, in a new Section 9.4. The studies speak against seven, are mixed on four and cannot tell on two.
+Edition v53.1, 25 December 2026. One word was wrong in the section on the evidence: a computer that reads the stories found an event on 17 per cent of the days with the largest moves, against 13 per cent of all days, and not of the other days (Section 9.4).
 
 ## Background texts
 

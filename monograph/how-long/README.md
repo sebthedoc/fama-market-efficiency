@@ -98,7 +98,7 @@ $$
 
 With $f=0.3$ and $\nu=1$ this is 0.159. As long as correctors are in, the gap loses $q$ a year, so in per cent of itself it closes more slowly than the mistake.
 
-With less money the two signs of the short answer appear. Where caution holds the correctors back, the gap takes longer to halve but reaches no given size later. Where a limit does, the quick start need not last, and the gap can halve later than if nobody had come. In symbols, let the correctors together own $K$, and let the others sell $A$ units more for each unit by which the price is higher. Put
+With less money the two signs of the short answer appear, as long as the mistake fades at a speed of its own, whatever the gap that people see. Where caution holds the correctors back, the gap takes longer to halve but reaches no given size later. Where a limit does, the quick start need not last, and the gap can halve later than if nobody had come. In symbols, let the correctors together own $K$, and let the others sell $A$ units more for each unit by which the price is higher. Put
 
 $$
 a=\frac{\nu K}{\gamma Aw^{2}},\qquad x=\frac{\nu f}{q}
@@ -222,7 +222,7 @@ The text is [how-long-errors-last.pdf](how-long-errors-last.pdf). Its source is 
 
 ## What changed last
 
-Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 8.4. The studies speak against three, are mixed on two and cannot tell on one. Whether correction of a visible error can stop by itself is no longer called open without a condition: a model in Chapter 6 has it.
+Edition v53.1, 25 December 2026. In the table of Section 8.1 two figures on Chinese shares are now said to come from two studies with different firms and dates. The statements that more money makes nobody wait longer for a given size have got their missing condition: the mistake fades at a speed of its own (Section 8.3). Where the end answers to the gap that people see, the proof does not hold. Section 8.4 now says that the push that runs dry has not been tested; it had said that what can be seen of it is held against studies in Chapter 4.
 
 ## Background texts
 

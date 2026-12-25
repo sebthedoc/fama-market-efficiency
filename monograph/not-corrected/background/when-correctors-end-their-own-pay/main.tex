@@ -2,7 +2,7 @@
 \input{common/preamble}
 \title{When correctors end their own pay\\[4pt]\large A visible error that stays because it was corrected}
 \author{Sebastian Sonntag}
-\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v53.0}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v53.1}
 \begin{document}\maketitle
 \begin{abstract}\noindent Can people who correct an error that everybody can see put an end to their own pay, so that the price stays wrong? We give a model in which they do. A crowd holds a lasting mistake and gives it up after a large enough fall of the price. A passing push stands on top of the mistake. Left alone, the push ends, the price falls, the crowd learns, and the price is right. Correctors who look ahead, come and go freely and pay a running bill sell the push down before it ends. The fall never comes, the crowd never learns, the correctors go home, and the price stays wrong. We prove this, also for correctors who fear risk, for a crowd that leaves little by little, for people who differ, and for a crowd that also learns from time and from the level of the price, each under stated conditions. For the last we find the exact border: correctors still end their own pay at once as long as this other learning, together with what a fall of the size of the bill teaches, moves the price by no more than the bill for a date. But if nobody new joins the crowd, the error then fades and does not last for ever, unless time teaches nothing and small errors teach nothing. We also prove that it cannot happen if the mistake does not depend on past prices. That a crowd learns in this way is assumed. The proofs were written by an AI system. Which of them were read a second time is said in Section~\ref{o:sec:checked}.
 \end{abstract}
@@ -51,7 +51,7 @@ Without correctors the price is $b+s$, then $b$, then $0$ for ever. \end{theorem
 
 \begin{theorem}\label{o:thm:large} Let $c<k\le s$, with $b$ as large as one likes. The path of Theorem~\ref{o:thm:main} is the only equilibrium without chance.\end{theorem}
 \begin{proof} Without chance each fall is at most $c<k$ by (\ref{o:eq:free}), so the crowd never gives up. The rest is as before.\end{proof}
-If $b\ge k$ there are other equilibria, with chance. A public coin may tell all correctors to attack together. At date 1 its chance can be at most $(b-k)/(b-c)$, since the first fall must still reach $k$, and at a later date with price $b$ at most $c/(b-c)$.
+If $b>k$ there are other equilibria, with chance. A public coin may tell all correctors to attack together. At date 1 its chance can be at most $(b-k)/(b-c)$, since the first fall must still reach $k$, and at a later date with price $b$ at most $c/(b-c)$.
 
 \emph{A crowd that counts the whole fall.} In A3 only a sharp fall teaches. Let the crowd instead give up when the price is $k$ or more below \emph{its highest level since date 0}, however slowly it got there.
 \begin{theorem}\label{o:thm:total} Let $c<k$ and $b<k\le s$, and let the crowd count the whole fall. Then Theorem~\ref{o:thm:main} holds word for word.\end{theorem}

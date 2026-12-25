@@ -214,7 +214,7 @@ The text is [what-keeps-prices-right.pdf](what-keeps-prices-right.pdf). Its sour
 
 ## What changed last
 
-Edition v53.0, 25 December 2026. Section 4.4 is new: it holds the results of the chapter against published studies, for and against. Something that could be seen follows from five of them. The studies speak against one, the error that free entry leaves, are mixed on two and cannot tell on two. The end of the second paragraph of 4.1.1 names the finding that speaks against us. What is open is now Section 4.5.
+Edition v53.1, 25 December 2026. No result and no number has changed. Conditions that the sources have and the chapter left out are now printed, among them the figures that a reader needs to work out the examples again.
 
 ## Background texts
 

@@ -236,7 +236,7 @@ The text is [remedies.pdf](remedies.pdf). Its source is `chapter.tex` with the p
 
 ## What changed last
 
-Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 12.13. The studies are mixed on two and cannot tell on three.
+Edition v53.1, 25 December 2026. A passage that built on a reading of Chapter 11 was replaced, since that reading is taken back: that markets learn rules faster than ways of erring. The figures of one study on closed-end funds that were attacked are now those of its draft of December 2008 and not of an older one (Section 12.4).
 
 ## Background texts
 

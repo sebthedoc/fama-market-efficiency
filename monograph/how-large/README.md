@@ -180,7 +180,7 @@ Studies so far: speaks against 6, mixed 5, cannot tell 46. A study that bears on
 - What follows when correcting money leaves as the gap widens.
 - How real correctors pay.
 - A theory of a price that has visible and hidden errors at once.
-- Three gaps in the proofs.
+- Some gaps in the proofs.
 - A test. None of our rules for size has passed one.
 
 ## What is in the chapter
@@ -204,7 +204,7 @@ The text is [the-size-of-the-error.pdf](the-size-of-the-error.pdf). Its source i
 
 ## What changed last
 
-Edition v53.0, 25 December 2026. It now holds its results against published studies, for and against, in a new Section 7.4. The studies speak against two, are mixed on three and cannot tell on two.
+Edition v53.1, 25 December 2026. Conditions that were missing were added to several statements. A fourth gap in the proofs is named: that there is an equilibrium when learning costs something we have only computed (Section 7.5). On the wider price steps, where our prediction failed, we now say that we may have named the wrong cost, and that we saw this only after the outcome (Section 7.3). The figure of one study on gaps between shares and their options is now given in per cent of the price (Section 7.4).
 
 ## Background texts
 

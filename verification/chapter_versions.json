@@ -1,55 +1,55 @@
 {
  "fast-moves": {
-  "edition": "v53.0",
-  "sections": "8c14cf0f150c9bc508bcdf3c5a7a3bcc3cc54fb90799be4350e1e49dd7ec9b0f"
+  "edition": "v53.1",
+  "sections": "fbf834235c082a6453f6d4c0af35eafe6ec0dd399e0af1df7098dc87f04297c0"
  },
  "going-wrong": {
-  "edition": "v53.0",
-  "sections": "419041510006d4259f6990d4451fa6da826905ab000ea53dfd9effb3842d1705"
+  "edition": "v53.1",
+  "sections": "2a55d4e9738d090ede9f0a3ff11e0b2bc9520d0449048615f459e00b6389591d"
  },
  "how-large": {
-  "edition": "v53.0",
-  "sections": "2f88a07f2810e5f79a45f71be39b0f911b65a2666f34cda0734487084c99a615"
+  "edition": "v53.1",
+  "sections": "c006a46eba7436e0ede25ccd660e24207887d1bf1c1ae76d79de9cec0a377de9"
  },
  "how-long": {
-  "edition": "v53.0",
-  "sections": "d78ff5ce5e5af674b0e58e797e5f0c834c362418ce25fd056a6ada8650c67f47"
+  "edition": "v53.1",
+  "sections": "8f0957d8abc6e3af0946feb0cf6494ecf81f491ddd1f21cbce34553d57530bc9"
  },
  "introduction": {
   "edition": "v52.0",
   "sections": "f6298e5ba30c611acf9fbc765adbe05b7cdde4b9bf70d4d96cbf2e5ae8a726ba"
  },
  "learning": {
-  "edition": "v53.0",
-  "sections": "25a3870df0adbcbed7b8fadf230d311bac3ebfd108eb4ffc12f533df61bdb4bb"
+  "edition": "v53.1",
+  "sections": "da4688249e0e6192783a533835b5d3f8aeb1c121fd603b184868107c094b1fb3"
  },
  "markets": {
   "edition": "v53.0",
   "sections": "beca8f83b4e4c329cbcb87dfb20defbfb271b3249bcac618fdcc81f2a9e9c795"
  },
  "not-corrected": {
-  "edition": "v53.0",
-  "sections": "76a542fe594fb4e8e84c11c99d8e88ab815f336c9fb35d2d87b065ba37b15e38"
+  "edition": "v53.1",
+  "sections": "356082b7fffa2b409df6bddc0b45a9ae6cef6c65f78d7140e8d46a056a2c832f"
  },
  "open": {
-  "edition": "v53.0",
-  "sections": "6ff05c9b0d4fa95ace03e4233cc110293dfe911ea5520a58b23d5d47f7f1c9ca"
+  "edition": "v53.1",
+  "sections": "4c8c82c51016f23980f211a0861f99020fca6fb523a1ec20073153913b29cc50"
  },
  "right-price": {
-  "edition": "v53.0",
-  "sections": "d205cfe187265c387f5c5c4a4ee0819c137bde77d6acd0329180f1439c01d50f"
+  "edition": "v53.1",
+  "sections": "a9a0a9663678e8b1396537d2a202a7945b39e13c7c1c49c934af53cc8084b4d5"
  },
  "seeing-wrong": {
   "edition": "v53.0",
   "sections": "60b1dc0263fc3a253f30b536a697cfeb4d4250d20242ac6408199861cfd7a9cd"
  },
  "what-helps": {
-  "edition": "v53.0",
-  "sections": "c526127a3c7d1ceebfe09f58de0b82a7bfbb265b63e05bde806a99ed28b835f2"
+  "edition": "v53.1",
+  "sections": "970d1a3f0af23e2da8e7ede06f3a50ca78f7a46a25c11aa2f506dedf261efb69"
  },
  "what-keeps-right": {
-  "edition": "v53.0",
-  "sections": "3ac9f84e9bc9d5da3c105ad054ddae9c1127690b050068332ea42472f482e665"
+  "edition": "v53.1",
+  "sections": "c6148d2ad82625cd84019c310b6ee063012b245c6ea9539db0abd489fb3f54a8"
  },
  "who-pays": {
   "edition": "v53.0",

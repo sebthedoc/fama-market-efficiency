@@ -339,7 +339,7 @@ This is not yet one theory. The results on hidden errors belong together, and so
 ## What is not known
 
 - Whether any of these results holds in a real market. What is missing is above all measurements: what correctors pay and when, how much money stands ready, and how alike the mistakes of investors are, weighted by money.
-- Whether the correction of a visible error can end itself, as that of a hidden one can.
+- Whether the correction of a visible error ends itself in any real market. In a model of ours it can, under stated conditions; above all, a sharp fall of the price must teach the crowd and a small one must not, which is assumed and not measured ([Chapter 6](monograph/not-corrected/README.md)).
 - One theory for both kinds of error.
 - How large a given error will become, how long it will last, and what will end it. Nobody can say this beforehand, as far as we have found.
 - Why people come to share a mistake, and which mistake it will be.

@@ -2,7 +2,7 @@
  "chapter": 11,
  "title": "Do markets learn?",
  "searched_until": "2026-12-25",
- "lead": "The chapter's own reading, that markets learn rules faster because evidence on them comes faster, does badly: the part of its gain that a known rule loses hardly depends on how strong the evidence was. That money can only move prices within the range of opinions is arithmetic, but in several markets people paid more than an asset could ever pay. For the size of the error that newcomers keep up, and for losers who stay away, we found no real test.",
+ "lead": "A reading of our own did badly, and we have taken it back: that markets learn rules faster because evidence on them comes faster. The part of its gain that a known rule loses hardly depends on how strong the evidence was. That money can only move prices within the range of opinions is arithmetic, but in several markets people paid more than an asset could ever pay. For the size of the error that newcomers keep up, and for losers who stay away, we found no real test.",
  "results": [
   {
    "id": "11.A",
@@ -398,7 +398,7 @@
   },
   {
    "id": "11.D",
-   "name": "Rules are learnt faster than ways of erring (a reading, no result)",
+   "name": "Rules are learnt faster than ways of erring (a reading, no result, that we have taken back)",
    "place": "11.9.4",
    "sentence": "A rule that is tried every month on many shares gives evidence fast, and its gain is used up in part. A mistake about a whole industry is tried once in a decade, in another shape and by other people, and comes back.",
    "conditions": "The gain of the rule comes from a mistake and not from pay for risk, and somebody with capital can follow it.",
@@ -427,7 +427,7 @@
     }
    ],
    "verdict": "speaks against",
-   "verdict_text": "The part of the reading that can be tested best does not hold in what we found. In two studies the share of its gain that a published rule loses has little to do with how strong the evidence on it was. They lean against us and are no clean tests, since costs were not held fixed. In one set of laboratory markets practice did not remove bubbles, and private bidders in share auctions did worse with practice. A changed game did bring the bubble back in another laboratory, but perhaps because the new conditions make bubbles whoever plays. A first reading counted more studies against us; a second found that several of them do not meet the conditions that we had written down beforehand, or speak both ways.",
+   "verdict_text": "We have taken this reading back after the comparison. The part of it that can be tested best does not hold in what we found. In two studies the share of its gain that a published rule loses has little to do with how strong the evidence on it was. They lean against us and are no clean tests, since costs were not held fixed. In one set of laboratory markets practice did not remove bubbles, and private bidders in share auctions did worse with practice. A changed game did bring the bubble back in another laboratory, but perhaps because the new conditions make bubbles whoever plays. A first reading counted more studies against us; a second found that several of them do not meet the conditions that we had written down beforehand, or speak both ways.",
    "studies": [
     {
      "key": "falckrejthesmar2022",
@@ -668,7 +668,7 @@
      "in_table": false
     }
    ],
-   "verdict_short": "How much of its gain a published rule loses has little to do with how strong the evidence was. In the laboratory practice did not always help, and a changed game brought the bubble back, perhaps because the new conditions make bubbles whoever plays."
+   "verdict_short": "We have taken this reading back. How much of its gain a published rule loses has little to do with how strong the evidence was. Practice did not always help. A changed game brought bubbles back, perhaps because it makes them whoever plays."
   }
  ]
 }
