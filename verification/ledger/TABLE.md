@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-596 items, 868 records.
+596 items, 887 records.
 
 | State | Items |
 |---|---:|
-| verified | 256 |
+| verified | 271 |
 | withdrawn | 14 |
 | repaired, wording only | 17 |
-| repaired, not read again | 221 |
+| repaired, not read again | 202 |
 | partial | 16 |
 | changed | 11 |
-| repair | 27 |
-| failed | 24 |
+| repair | 28 |
+| failed | 27 |
 | open | 10 |
 
 ## changed
@@ -37,6 +37,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
 | `app:A0` | The price comes from inside: the comment on where the assumption fails | own-derivation | 2026-12-25 10:28 | claude-opus-5-6 | fail | 2 |
+| `as:prop:none` | A bounded wage | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | fail | 2 |
 | `book/principles-lot` | Book: assumption (P4) and the two norms | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 1 |
 | `ch:thm:lease` | Work 6: a lease for the horizon, part (i) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 2 |
 | `cl:prop:bill` | Competition: what is rented, told and paid | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | fail | 3 |
@@ -44,6 +45,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `cl:thm:law` | Competition: the competitive law, part (iii) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 3 |
 | `core/sentences-fixed-capacity` | Core: sentences on fixed capacity | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | fail | 2 |
 | `cr:thm:risk` | The floor with correctors who bear risk | own-derivation | 2026-12-25 10:28 | claude-opus-5-6 | fail | 2 |
+| `ee:prop:tax` | A share of the gains with credit for losses | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | fail | 2 |
 | `en:prop:bill` | What the bill could have bought | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | fail | 1 |
 | `en:prop:planner` | New results: the planner, least bill and least error with rented capacity | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | fail | 2 |
 | `en:thm:given` | Entry with a given capacity, part (iii) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 1 |
@@ -59,6 +61,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `st:lem:loss` | The loss under competition | proof-read | 2026-12-25 10:27 | claude-opus-5-6 | fail | 4 |
 | `st:thm:entry` | 2k or nothing | proof-read | 2026-12-25 10:27 | claude-opus-5-6 | fail | 4 |
 | `tc:prop:exp` | What the growth of the information rate sorts, parts (iii) and (iv) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 1 |
+| `wi:prop:effort` | Accuracy needs orders that surprise | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | fail | 2 |
 | `wi:prop:low` | Work 5: a lower limit from earnings | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 4 |
 
 ## open
@@ -127,6 +130,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w2/s9-stable-range` | Work 2, section 9: the range where divided knowledge lasts | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass-with-changes | 2 |
 | `w3/s7_risk/outcomes-not-linear` | A floor for outcomes that are not linear | proof-read | 2026-12-25 10:27 | claude-opus-5-6 | pass-with-changes | 2 |
 | `w6/terms-of-reference` | Work 6: terms of reference | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | pass-with-changes | 1 |
+| `working:f5-phenomena/bubbles/INPUTS_FOR_THE_LIMIT.md` | Published figures against the limit on new shares | source-check | 2026-12-25 10:32 | claude-opus-5-6 | pass-with-changes | 2 |
 | `working:r206-read-repairs/LOT.md#section-3` | A private draw is never better than the same draw made public, in the long run | proof-read | 2026-12-25 10:20 | claude-opus-5-6 | pass-with-changes | 1 |
 
 ## repaired, not read again
@@ -137,7 +141,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `app:c:rate` | The same lemma in Appendix C | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
 | `app:closed` | A closed population: the text after Proposition A.2 | own-derivation | 2026-12-25 10:28 | claude-opus-5-6 | pass | 4 |
 | `app:groups` | Groups and persons: what Lean has checked | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 3 |
-| `as:prop:none` | Appendix E: a bounded wage | proof-read | 2026-12-25 00:52 | claude-opus-5-6 | pass-with-changes | 1 |
 | `ch:prop:short` | Shorter leases for one fact (Proposition 4.3) | proof-read | 2026-12-25 08:13 | claude-opus-5-6 | pass-with-changes | 1 |
 | `cr:prop:generic` | A larger crowd is not nearer to balance | own-derivation | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
 | `cr:prop:learn` | Learning from others and from the price | own-derivation | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
@@ -173,7 +176,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `door/ch09_look` | Door, chapter 9 | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass-with-changes | 5 |
 | `door/ch11_answers` | Door, answers: forced trades | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass-with-changes | 7 |
 | `door/coldread` | Door, changes since the last reading | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass-with-changes | 5 |
-| `ee:prop:tax` | A share of the gains with credit for losses | proof-read | 2026-12-25 06:43 | claude-opus-5-6 | pass-with-changes | 1 |
 | `ee:thm:plan` | Efficient error theorem, part (v) | proof-read | 2026-12-25 06:43 | claude-opus-5-6 | pass-with-changes | 1 |
 | `monograph/new-results#foresight-one-period-sentence` | 'With news known one period ahead the revenue is at least 1.5 c_0 for a=0' | own-derivation | 2026-12-25 07:00 | not recorded | pass-with-changes | 1 |
 | `monograph/noise-conditions` | Published new results and core text: loosely worded independence conditions | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass-with-changes | 1 |
@@ -290,7 +292,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w3/s9_again` | Section 9: how correction starts again | proof-read | 2026-12-25 07:19 | claude-opus-5-6 | pass-with-changes | 1 |
 | `w3/s9_again/what-one-would-see` | Table 'What one would see' | proof-read | 2026-12-25 07:47 | not recorded | pass-with-changes | 1 |
 | `w4/abstract` | Abstract, introduction and section claims of work 4 | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w4/can-it-be-milked` | 'Can it be milked?' remark on a corrector with price influence | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass-with-changes | 1 |
 | `w4/coldread` | Cold read of 'What helps' (work 4) | proof-read | 2026-12-25 07:19 | claude-opus-5-6 | pass-with-changes | 1 |
 | `w4/places` | Work 4: places for proofs | source-check | 2026-12-25 07:45 | claude-opus-5-6 | pass-with-changes | 1 |
 | `w4/s10_shown/judging-average-error` | Judging the average error from earlier secrets | proof-read | 2026-12-25 07:48 | not recorded | pass-with-changes | 1 |
@@ -314,7 +315,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w5/s12_push/source-facts` | Work 5 section 12: published figures on pushes against their sources | source-check | 2026-12-25 07:36 | not recorded | pass-with-changes | 1 |
 | `w5/s13_look/what-follows` | The page "what follows, for whom" in Section 13, row by row | proof-read | 2026-12-25 07:39 | not recorded | pass-with-changes | 1 |
 | `w5/s13b/count` | The count of what a test of the power would need | numbers | 2026-12-25 07:55 | not recorded | pass-with-changes | 1 |
-| `w5/s3_ceiling/example` | The example at typical errors 5.5, 2.1 and 0.6 dollars | numbers | 2026-12-25 08:17 | not recorded | pass-with-changes | 1 |
 | `w5/s6_hiding/against-new-results` | The passage on hiding in Section 6 against New results N3.5 and N3.6 | proof-read | 2026-12-25 07:39 | not recorded | pass-with-changes | 1 |
 | `w5/s8_evidence/lives` | How long twelve kinds of rules lasted | numbers | 2026-12-25 07:55 | not recorded | pass-with-changes | 1 |
 | `w5/s8_evidence/source-facts` | Work 5 section 8: published figures on winners against their sources | source-check | 2026-12-25 07:36 | not recorded | pass-with-changes | 1 |
@@ -329,21 +329,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w6/s7-s8/numbers` | Recomputed numbers of sections 7 and 8 | numbers | 2026-12-25 08:15 | claude-opus-5-6 | partial | 1 |
 | `w6/s9-s10/sentences` | Sentences of sections 9, 10, the introduction and the table | proof-read | 2026-12-25 08:21 | not recorded | pass-with-changes | 1 |
 | `w6/wording-changes` | Abstract, introduction, Section 12 and other changed wording | proof-read | 2026-12-25 08:44 | claude-opus-5-6 | pass-with-changes | 1 |
-| `wh:lem:toll` | Work 4: the toll is the least cost (Lemma 8.1) | proof-read | 2026-12-25 07:26 | not recorded | pass-with-changes | 2 |
-| `wh:prop:report` | Better report can drive a buyer out (profit, s/3, jump) | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass-with-changes | 1 |
-| `wh:prop:ruin` | Ruin chances | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass-with-changes | 1 |
-| `wh:prop:safe` | Proposition 10.2: a report that leaves less than the average error is safe | proof-read | 2026-12-25 07:34 | not recorded | pass-with-changes | 1 |
-| `wh:thm:band` | The band: limits of price under holding cost and payment | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass-with-changes | 1 |
-| `wh:thm:dry` | Drying up of correction | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass-with-changes | 1 |
-| `wi:prop:effort` | Accuracy needs orders that surprise (Proposition 3.4) | proof-read | 2026-12-25 08:17 | not recorded | pass-with-changes | 1 |
-| `wi:prop:ledger` | The ledger: what a trader can gain from the public record and from private knowledge | proof-read | 2026-12-25 07:08 | claude-opus-5-6 | pass-with-changes | 1 |
-| `wi:prop:root` | The simple rule for pushes | proof-read | 2026-12-25 07:08 | claude-opus-5-6 | pass-with-changes | 1 |
-| `wi:prop:scores` | One inequality, three ceilings (Proposition 3.3) | proof-read | 2026-12-25 08:17 | not recorded | pass-with-changes | 1 |
-| `wi:thm:ceiling` | The ceiling for lasting news, as retold in work 5 | proof-read | 2026-12-25 07:19 | not recorded | pass-with-changes | 1 |
-| `wi:thm:never` | No upper limit to the error | proof-read | 2026-12-25 07:08 | claude-opus-5-6 | pass-with-changes | 1 |
-| `wi:thm:wait` | How long one must wait (section 10) | proof-read | 2026-12-25 07:19 | not recorded | pass-with-changes | 1 |
 | `working:f4-visible/ATTACK.md#holders-who-follow-the-price` | More correctors' money shortens a gap's life if a > phi omega and lengthens it if a < phi omega | own-derivation | 2026-12-25 09:26 | Claude Opus (as assigned; exact version not recorded) | pass-with-changes | 1 |
-| `working:f5-phenomena/bubbles/INPUTS_FOR_THE_LIMIT.md` | Published figures against the limit on new shares | source-check | 2026-12-25 09:27 | not recorded | partial | 1 |
 | `working:f5-phenomena/bubbles/TWO_OUTCOMES.md` | A visible error with two outcomes, sections 2 to 7 | own-derivation | 2026-12-25 09:29 | Claude Opus (as assigned; exact version not recorded) | partial | 1 |
 | `working:f5-phenomena/gaps/CANDLE.md` | Upper limit on how fast a visible gap can close | proof-read | 2026-12-25 09:39 | claude-opus-5-6 | pass-with-changes | 1 |
 | `working:f5-phenomena/theory/FALL_LAW.md` | Consequences of the fall law: exponential push, chance of loss, W1 to W3 | own-derivation | 2026-12-25 09:37 | Claude Opus 5.6 | pass-with-changes | 1 |
@@ -352,7 +338,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `working:s43-one-page/ONE_PAGE.md#section-4-order` | One page draft, section 4: order of the rows | proof-read | 2026-12-24 23:06 | claude-opus-5-6 | pass-with-changes | 1 |
 | `working:s52-one-model#section-3-budget` | The budget of error: squared Sharpe ratios add up to 2 g f | own-derivation | 2026-12-24 23:29 | claude-opus-5-6 | pass-with-changes | 1 |
 | `working:s52-one-model#section-4-shares` | Differences between shares corrected while the whole market is left alone | own-derivation | 2026-12-25 07:06 | claude-opus-5-6 | pass-with-changes | 1 |
-| `working:s52-one-model#section-8` | The quadratic for P(v), P < 2v, P at most 1+sqrt 2 and different payment rates | own-derivation | 2026-12-24 23:29 | claude-opus-5-6 | pass-with-changes | 1 |
 | `working:s74-dynamics#movement-simulations` | Simulations of movement between the states | program-run | 2026-12-25 07:21 | claude-opus-5-6 | pass-with-changes | 1 |
 
 ## repaired, wording only
@@ -596,6 +581,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w3/s7/closed-form-moment-by-moment` | Closed form for risk charged moment by moment | proof-read | 2026-12-25 07:16 | not recorded | pass | 1 |
 | `w3/s7_risk/who-pays` | Who pays the corrector (Sections 7 and 8) | own-derivation | 2026-12-25 08:00 | claude-opus-5-6 | pass | 1 |
 | `w3/s8_border/border-one-eighth` | Border 1/8 for correctors judged at every moment | own-derivation | 2026-12-25 07:47 | not recorded | pass | 1 |
+| `w4/can-it-be-milked` | Can it be milked? | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
 | `w4/examples` | Printed numbers in the examples of work 4 | numbers | 2026-12-25 07:19 | claude-opus-5-6 | pass | 1 |
 | `w4/r131-repairs` | Repairs asked by the earlier reading r131 (F1-F3, P1, P2) | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass | 1 |
 | `w4/s10_shown/example-0.021-0.173` | Example numbers 0.021 to 0.173 | numbers | 2026-12-25 07:34 | not recorded | pass | 1 |
@@ -603,6 +589,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w4/s3_band/fund-payout-remark` | A fund that pays out a share of its assets | own-derivation | 2026-12-25 07:48 | not recorded | pass | 1 |
 | `w4/s8_right/settling-one-trade` | Settling one trade with share of gains | own-derivation | 2026-12-25 07:48 | not recorded | pass | 1 |
 | `w5-base/row641-visible-mistakes` | Ledger row 641: a public signal that everybody ignores adds a visible error that prices and orders cannot show | proof-read | 2026-12-25 07:08 | claude-opus-5-6 | pass | 1 |
+| `w5/s3_ceiling/example` | Worked comparison of the ceilings | numbers | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
 | `w6/coldread` | Cold reading of work 6, "When the terms change" | proof-read | 2026-12-25 08:44 | claude-opus-5-6 | pass | 2 |
 | `w6/numbers-recomputed` | Numbers of work 6 recomputed in the cold reading | numbers | 2026-12-25 08:44 | claude-opus-5-6 | pass | 2 |
 | `w6/s10_existence/meaning-newcomers` | The repaired end of Section 10 | proof-read | 2026-12-25 08:44 | claude-opus-5-6 | pass | 2 |
@@ -611,18 +598,30 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w6/s4-s7-s9-noise` | Work 6, Sections 4, 7, 9: noise conditions | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass | 1 |
 | `w6/s4/numbers` | Numbers of section 4 | numbers | 2026-12-25 08:13 | claude-opus-5-6 | pass | 1 |
 | `w6/s6/held-table` | Table of errors with held positions, end of section 6 of work 6 (corrected version) | numbers | 2026-12-25 08:31 | claude-opus-5-6 | pass | 2 |
+| `wh:lem:toll` | The toll is the least cost | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 3 |
 | `wh:prop:fund` | Example of a fund paying out (band) | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass | 1 |
+| `wh:prop:report` | The exit | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
+| `wh:prop:ruin` | Ruin and time | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
+| `wh:prop:safe` | Safe reports | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
+| `wh:thm:band` | How far a price may stand from a known value | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
+| `wh:thm:dry` | A push that runs dry | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
 | `wh:thm:plan` | Work 4: the best error (Theorem 8.2) | proof-read | 2026-12-25 07:26 | not recorded | pass | 1 |
 | `wi:lem:id` | The lemma on secrets that change in steps (section 4) | proof-read | 2026-12-25 07:19 | not recorded | pass | 1 |
+| `wi:prop:ledger` | The ledger | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
 | `wi:prop:range` | A value in a range (Proposition 11.2) | proof-read | 2026-12-25 07:19 | not recorded | pass | 1 |
 | `wi:prop:rare` | Rare news pays little | proof-read | 2026-12-25 07:19 | not recorded | pass | 1 |
 | `wi:prop:read` | Reading the error from settled prices (Proposition 9.1), parts (i) to (iii) | proof-read | 2026-12-25 07:19 | not recorded | pass | 1 |
+| `wi:prop:root` | The simple rule for pushes | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
+| `wi:prop:scores` | One inequality, three ceilings | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
 | `wi:prop:step` | The bound true pay <= c(V) - r sigma root Sigma after Proposition 10.3 | proof-read | 2026-12-25 07:48 | claude-opus-5-6 | pass | 2 |
+| `wi:thm:ceiling` | The ceiling for lasting news | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
 | `wi:thm:contract` | The ceiling for a contract, parts (i) and (ii), as retold in work 5 | proof-read | 2026-12-25 07:19 | not recorded | pass | 1 |
 | `wi:thm:fact` | One fact (section 7) | proof-read | 2026-12-25 07:19 | not recorded | pass | 1 |
 | `wi:thm:floor` | The floor from remembered pushes | proof-read | 2026-12-25 07:08 | claude-opus-5-6 | pass | 1 |
+| `wi:thm:never` | No upper limit | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
 | `wi:thm:simple` | What a simple rule earns, as retold in work 5 | proof-read | 2026-12-25 07:19 | not recorded | pass | 1 |
 | `wi:thm:steps` | Secrets that change in steps, as retold in work 5 | proof-read | 2026-12-25 07:19 | not recorded | pass | 1 |
+| `wi:thm:wait` | How long one must wait | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
 | `working:f4-visible/PAPER.md` | What a patient corrector is paid against a visible fading gap: changed place 20 | proof-read | 2026-12-25 10:03 | claude-opus-5-6 | pass | 4 |
 | `working:f5-phenomena/gaps/ceiling-read/READING.md#proofs-A-B-C` | Proofs A (power utility, any independent exit), B (surprise exit under CARA), C (news, long patience) | proof-read | 2026-12-25 09:45 | claude-opus-5-6 | pass | 1 |
 | `working:f5-phenomena/gaps/entry-after/ENTRY.md` | Correctors who enter after they see the gap: condition 1 of section 0, repaired | proof-read | 2026-12-25 10:03 | claude-opus-5-6 | pass | 4 |
@@ -636,6 +635,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `working:pushes-floor` | Floor V >= sigma^2 int psi(t)^2 dt for unpredictable pushes unrelated to value | own-derivation | 2026-12-24 23:36 | claude-opus-5-6 | pass | 1 |
 | `working:r206-read-repairs/LOT.md#section-2` | The floor 2k for Gaussian news with one rate of return survives a lot at the start | proof-read | 2026-12-25 10:20 | claude-opus-5-6 | pass | 1 |
 | `working:s44-risk-check#lead-arithmetic` | The arithmetic sqrt(D)/P with the example table | own-derivation | 2026-12-24 23:19 | not recorded | pass | 1 |
+| `working:s52-one-model#section-8` | The quadratic for the pay: P rises with v and is at most 1 + root 2 | own-derivation | 2026-12-25 10:32 | claude-opus-5-6 | pass | 2 |
 | `working:s52-one-model#twins` | Twins: the difference has no budget | own-derivation | 2026-12-24 23:29 | claude-opus-5-6 | pass | 1 |
 
 ## withdrawn
