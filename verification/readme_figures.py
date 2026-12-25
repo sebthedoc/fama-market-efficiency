@@ -24,7 +24,7 @@ import site_pages
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-PAGES = ('README.md', 'docs/index.html', 'docs/method.html', 'docs/background.html', 'docs/checked.html')
+PAGES = ('README.md', 'docs/index.html', 'docs/method.html', 'docs/background.html', 'docs/checked.html', 'docs/open-science.html')
 MARK = re.compile(r'<!--n:([a-z0-9_]+)-->(.*?)<!--/n-->', re.S)
 WORDS = 'no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
 MONTHS = 'January February March April May June July August September October November December'.split()
