@@ -30,14 +30,130 @@ Some work speaks against large errors. For somebody who buys and holds, and in s
 
 ## What we bring
 
-The sizes in the four points that come next are proved in models, and no human referee has examined the proofs. The last point is a comparison with published cases. All numbers in the examples are invented. In the models the value contains no interest and no pay for risk, so none of the sizes is the error of a real market.
+The sizes in the four results that come next are proved in models, and no human referee has examined the proofs. The last point is a comparison with published cases. All numbers in the examples are invented. In the models the value contains no interest and no pay for risk, so none of the sizes is the error of a real market.
 
-- *Money on both sides.* The floor of the short answer needs also that each person's demand grows in proportion to their mistake, with a fixed amount of money behind it. More investors of equal size bring the average gap down towards the floor and never below. The mathematics behind it is Jensen's inequality. If the mistaken demand varies around zero as a normal distribution has it, correctors whose money is twice its typical size leave 2 per cent of the gap, and those with half its size leave 50. This model has no border at which correction breaks down.
-- *When anybody may come and correct a visible error.* Let correctors weigh the mean gain against its variance, know what the public could know, and pay once for one bet, before they know how large the error is. If the mistake is large enough to draw them, the mean square of the error is twice the bill (as a share of their wealth), times their dislike of risk, times the variance of the value. A larger mistake draws more correctors and leaves the same error. This holds if the bet pays out its value, if the mistake has nothing to do with the risk of the thing, and if nobody has to be paid for holding a supply of it. For one common mistake and normally distributed values, the condition that decides who comes was known ([Grossman and Miller, 1988](https://doi.org/10.1111/j.1540-6261.1988.tb04594.x), read in part, as a working paper).
-- *Paid before a hidden error is seen, or after.* Correctors know the value, do not mind risk, and can come unseen, in small amounts and for a finite time, and those already there do not lose together. A bill that is paid beforehand fixes the average error, and a bill that is paid when the error is seen fixes the largest one. Suppose that hiring the means to trade for good leaves a typical error of 3 per cent. If the same means can be hired on demand at the same price, no error is ever above 3. It is typically 1.73 if the value wanders like a random walk. If the value has only two levels, more than 6 per cent apart, next to nothing is left, as a limit that no market reaches.
-- *One who knows alone, and many who each know a part.* Let the public alone be wrong by 30 per cent, and let the means to trade cost what an error of 1 per cent just pays. Very many small rivals who all know the value leave 1 per cent. One person alone leaves about 9.7. If the value has ten independent parts of equal size and each person knows one, about 7.1 is left. All this is for normally distributed news, means to trade that are hired for good, and a cost of trading that grows with the square of the pace. The one alone fixes a rule in advance and hires the amount that pays best. The parts return to their usual level at one speed, and very many small traders, with equal means for each part, trade in proportion to what they know. That a single large corrector leaves an error was known (Basak and Croitoru, *Journal of Financial Economics*, 2006; Oehmke, working paper, 2009, known to us by its summary).
-- *A rule for size that we could not confirm.* For visible errors our rule divides the yearly cost of holding by the share of the gap that goes away each year. If the day of payment is known, it takes the cost times the years that are left. We fixed it and its inputs before we compared it with ten published cases, but most of the outcomes were known to its author. Three of the ten we had wrongly counted as hidden errors, and we set them apart only after we knew the outcome. Of the seven visible cases our rule came within a factor of three in five. The plainer rule, cost divided by the speed of payment, did so in four. That is no success. The lead rests on two cases, which depend on a speed that nobody has measured and that we had set ourselves. Without them the plainer rule does better. For a fund whose price was 100 per cent above the value of what it held, ours gave 20. A second rule of ours, which takes the discount of closed-end funds for fees that are never earned back, did no better: it gave 27.1 per cent where 1.25 was observed among young British funds.
-- *A prediction on the cost of correcting that counted against us.* If correcting becomes twice as dear and the error twice as large, we call the power 1; if the error stays as it was, 0. Before we looked up any figure we wrote down that over all our models the power lies between 0 and 1, that we needed at least four published episodes, and that a power more than two standard errors below 0 would count against us. Three episodes could be read, too few for the laws to pass whatever they show. Only one touches hidden errors. From 2016 the shares of some small American firms had to be quoted in larger steps, and trading them became dearer. Yet their prices moved less when earnings were announced (Lee and Watts, working paper, 2018). If that move stands for our error, as we take it to, the power is -0.23, with a standard error of 0.11, where we had predicted one third. That is only just more than two standard errors below 0, and for the move over the first six days in the same table it is less than two. By our own rule the figure counts against us. It does not refute the laws, since no study gives the whole cost of correcting. We remembered the direction of this finding when we wrote the prediction, and did not bend the prediction to it. The other two episodes are about gaps that everybody can see, and give no clear sign.
+Each result stands first in words and then in symbols. The first two are about visible errors and the next two about hidden ones.
+
+### Money on both sides
+
+Let correctors take a given amount and no more. Then the average gap is at least what the money behind the shared mistake, less the money against it, moves the price after the correctors have done their part. This floor of the short answer needs also that each person's demand grows in proportion to their mistake, with a fixed amount of money behind it. More investors of equal size bring the average gap down towards the floor and never below. The mathematics behind it is Jensen's inequality. That a price depends on the average mistake weighted by money was known (Shefrin and Statman, 1994, as they restate it in 2011), and that independent parts fade with concentration and not with the count was known for the firms of an economy (Gabaix, 2011). Ours is the pair of limits with the correctors' money inside.
+
+In symbols, let $v$ be the value that the public information gives and $p$ the price. Person $i$ is wrong by $\beta_i f+u_i$, where $f$ is the shared mistake, $\beta_i$ says how much this person leans on it (below zero for somebody who bets against it), and $u_i$ is a mistake of their own. The money that they expose to it is $c_i$, so together they demand $D=\sum_i c_i(\beta_i f+u_i)$. Correctors take up to $K$ of this demand, and each unit left over moves the price by $\lambda$. The average gap is
+
+$$
+G=\mathbb{E}\lvert p-v\rvert=\lambda\thinspace\mathbb{E}\max(\lvert D\rvert-K,0)
+$$
+
+The money behind the shared mistake, less the money against it, is $B=\sum_i c_i\beta_i$. The floor is
+
+$$
+G_0=\lambda\thinspace\mathbb{E}\max(\lvert Bf\rvert-K,0)
+$$
+
+Let $A=\sum_i c_i$ be all the money, let $H$ be the sum of the squares of the shares $\frac{c_i}{A}$, and let no private mistake have a mean square above $\sigma^{2}$. Then
+
+$$
+G_0\le G\le G_0+\lambda A\sigma\sqrt{H}
+$$
+
+With equal investors $H$ is one divided by their number. More generally $G$ tends to the floor if the money is spread so widely that even the largest share goes to zero, with $A$ and $B$ fixed. If one investor keeps half of the money, more small ones need not bring it there. An example: of 100 million, 60 lean on a story, 20 bet against it and 20 are indifferent, so $B=40$. The story is wrong by 20 per cent, one way or the other, correctors take $K=3$, and each million left over moves the price by 1 per cent. The floor is $0.01\cdot(0.2\cdot 40-3)=0.05$, a gap of 5 per cent. If private mistakes are typically of 30 per cent, the average gap lies between 5 and 8 per cent with a hundred equal investors, and between 5 and 5.03 with a million.
+
+If the mistaken demand varies around zero as a normal distribution has it, correctors whose money is twice its typical size leave 2 per cent of the gap, and those with half its size leave 50. This model has no border at which correction breaks down. In symbols, let $s$ be the typical size (the standard deviation) of $D$ and put $z=\frac{K}{s}$. Then
+
+$$
+G=2\lambda s\left[\varphi(z)-z(1-\Phi(z))\right]
+$$
+
+where $\varphi$ and $\Phi$ are the density and the distribution function of the standard normal law. Against the gap without correctors, half of it is left at $z=\frac{1}{2}$, 21 per cent at $z=1$ and 2 per cent at $z=2$.
+
+- *Conditions.* There is one thing to trade. Private mistakes are zero on average whatever the shared one is, no two of them are correlated, and their size has a limit. The shared mistake has a finite average size. The amounts $c_i$ and $K$ are given, and every unit left over moves the price equally. The second formula needs also that $D$ is normally distributed with mean zero.
+- *Where it fails.* If later units move the price less than earlier ones, a small crowd can stay below the floor, and only a large one, in which nobody holds much of the money, cannot. And correctors' money need not stay the same when the gap widens.
+- *Where.* Sections 7.3.1 and 7.3.2. The proofs are Theorem 5.2 and Proposition 6.1 in [*A billion investors*](../going-wrong/background/a-billion-investors.pdf).
+
+### When anybody may come and correct a visible error
+
+Let correctors weigh the mean gain against its variance, know what the public could know, and pay once for one bet, before they know how large the error is. If the mistake is large enough to draw them, the mean square of the error is twice the bill (as a share of their wealth), times their dislike of risk, times the variance of the value. A larger mistake draws more correctors and leaves the same error. For one common mistake and normally distributed values, the condition that decides who comes was known ([Grossman and Miller, 1988](https://doi.org/10.1111/j.1540-6261.1988.tb04594.x), read in part, as a working paper).
+
+This is another market than the first: here correctors mind risk and pay a bill, and there they did neither. In symbols, $p$, $v$, $D$ and $A$ are as before, but nobody is held to an amount $K$, and a person's demand is $c_i$ times the distance between their own valuation and the price. The thing pays $v$ and a surprise with the variance $\omega^{2}$. A corrector counts the mean gain less $\frac{g}{2}$ times its variance, so $g$ is the dislike of risk, and the bill is as bad for them as the sure loss $\chi$. Then there is exactly one equilibrium, and in it
+
+$$
+\mathbb{E}(p-v)^{2}=\min\left(\frac{\mathbb{E}D^{2}}{A^{2}},\enspace 2\chi g\omega^{2}\right)
+$$
+
+The first number is the mean square of the error if nobody comes. With a bill of $\chi=0.01$, $g=2$ and $\omega=0.3$ the second is $2\cdot 0.01\cdot 2\cdot 0.3^{2}=0.06^{2}$, a typical error of 6 per cent. With $\omega=0.2$ it is 4.
+
+- *Conditions.* The bet pays out its value, the mistakes have nothing to do with the risk of the thing, and nobody has to be paid for holding a supply of it. Correctors are alike, and their number is treated as continuous. Private mistakes are as in the first result, all mean squares are finite, and $\mathbb{E}D^{2}$ is not zero.
+- *Where it fails.* If correctors are not paid the value but must sell to the next buyer, they can leave far more, or not come at all.
+- *Where.* Section 7.3.3. The proof is Theorem 7.2(d) in [*A billion investors*](../going-wrong/background/a-billion-investors.pdf).
+
+### The market of the hidden errors in symbols
+
+The next two results start from one market, that of Section 4.3.5. They differ in when the means to trade are paid for and in what each person knows, and each result says which it has. The value at the time $t$ is $\mu_t$. The price $p_t$ is the best estimate that the public can make from the total of all orders, with nothing taken off for risk. The orders of people who know nothing special act as noise in that total. The noise has the same strength at all times and tells nothing about the value or about what anybody knows. The error is $e_t=\mu_t-p_t$. Its mean square, on average over time, is $V$, and $V_0$ is what $V$ would be if nobody traded on information. A corrector who has hired the capacity $T$ pays $\frac{x^{2}}{2T}$ per unit of time for trading at the pace $x$. So one unit of capacity can earn at most $\frac{e_t^{2}}{2}$ per unit of time from the error $e_t$. It costs $k$ per unit of time.
+
+### Paid before a hidden error is seen, or after
+
+Correctors know the value, do not mind risk, and can come unseen, in small amounts and for a finite time, and those already there do not lose together. A bill that is paid beforehand fixes the average error, and a bill that is paid when the error is seen fixes the largest one.
+
+In symbols, if capacity is hired for good, from the first date on and before anything is seen, by many small correctors who do not lose together, and $V_0\gt 2k$, people come until a unit earns its bill on average, and
+
+$$
+V=2k
+$$
+
+A factor of two was known from models of a single round of trade (Verrecchia, *Econometrica*, 1982; Kyle, *Review of Economic Studies*, 1989), where it comes from the fear of risk. If the same capacity can be hired at the moment of use, at the same price $k$, nobody leaves an error that would pay for its own correction. If no outsider can gain by coming, then with probability one, at almost every time
+
+$$
+\lvert e_t\rvert\le\sqrt{2k}
+$$
+
+How much is left below that limit depends on the news. If the value wanders like a random walk, there is an equilibrium in which all errors up to the limit are equally likely, and in it
+
+$$
+V=\frac{2k}{3}
+$$
+
+Suppose that hiring the means to trade for good leaves a typical error of 3 per cent, so that $\sqrt{2k}=0.03$. If the same means can be hired on demand at the same price, no error is ever above 3. It is typically $\frac{3}{\sqrt{3}}=1.73$ if the value wanders like a random walk. If the value has only two levels, more than 6 per cent apart, next to nothing is left, as a limit that no market reaches. That errors are spread evenly up to a limit, with a third of its square as their mean square, was known for a price that is quoted by a fixed rule and seen by all (Milionis, Moallemi and Roughgarden, 2023, a working paper). We find it for a price that learns from the orders.
+
+- *Conditions.* Those in the words above. Nobody sees who trades or what is hired, and nobody foresees the news. For both results the news may follow any law with a finite $V_0$. For the equality $V=2k$ the amount is hired once, before anybody knows whether it will be needed. If capacity is leased in advance for a limited time, the mean square averaged over the capacity in use is still $2k$, for any news. The mean square over the life of the market is then $2k$ if the market is steady, and can be another number if it is not. Trading twice as fast costs four times as much; with another cost of trading the average that is fixed is not that of the squared error. In the equilibrium for the random walk correctors push the price only when the error reaches the limit, and just enough to keep it inside. This is meant as a limit, as the times for which one can hire become ever shorter.
+- *Where.* Section 7.3.7. The proofs are Theorem 3.1, Proposition 3.4 and Corollary 3.7 in [*When the terms change*](background/when-the-terms-change.pdf).
+
+### One who knows alone, and many who each know a part
+
+Let the public alone be wrong by 30 per cent, and let the means to trade cost what an error of 1 per cent just pays. Very many small rivals who all know the value leave 1 per cent. One person alone leaves about 9.7. If the value has ten independent parts of equal size and each person knows one, about 7.1 is left. That a single large corrector leaves an error was known (Basak and Croitoru, *Journal of Financial Economics*, 2006; Oehmke, working paper, 2009, known to us by its summary).
+
+In symbols, if $V_0\gt 2k$, the one alone does best with the error
+
+$$
+V=\left(2k\thinspace V_0^{2}\right)^{\frac{1}{3}}
+$$
+
+With $2k=0.01^{2}$ and $V_0=0.3^{2}$ this is 0.0093, and its root is 0.097. Here the size of the news counts, through $V_0$, and among rivals who know the value it does not.
+
+Now let the value have $m$ independent parts of equal size, and let each person know one of them and the past orders. Let $V_1$ be the mean square of the error with which such a person knows the whole value. If $2k\lt\frac{V_0}{m}$, there is exactly one steady equilibrium of the kind described under the conditions, and in it
+
+$$
+V=V_1+2k
+$$
+
+Both the one alone and the many here hire their means for good and beforehand, at the cost $k$. So each of the many is ahead of the price by only $2k$ in mean squares, and the rest is what each of them does not know. The theorem gives $V_1$ for every bill, by way of a helping number. For a small bill it comes to
+
+$$
+V\sim\frac{3}{2^{4/3}}\left((m-1)\thinspace 2k\right)^{\frac{2}{3}}V_0^{\frac{1}{3}}
+$$
+
+where the sign $\sim$ says that the ratio of the two sides tends to one as $\frac{k}{V_0}$ tends to zero. Here $m$ stays fixed. For the example with $m=10$ the exact law gives 7.09 per cent and this formula 7.05. For a dear bill the formula can be far off, and even give more than $V_0$. That the error goes with the power two thirds of such a cost is not ours: it is in print for other settings (Kyle and Obizhaeva, 2019, a draft, read in part). Ours are the exact law and its constant, as far as we know. If $2k\ge\frac{V_0}{m}$, nobody trades.
+
+- *Conditions.* All this is for normally distributed news that keeps trickling in, as a Brownian motion does, means to trade that are hired for good, and a cost of trading that grows with the square of the pace. The value returns to its usual level at one speed, and so do the parts. The public sees the total of the orders and nothing else, and nobody foresees the news. The one alone knows the whole value, fixes a rule in advance and hires the amount that pays best, and the error is an average over a long time. The many are very many small traders, with equal means for each part, who trade in proportion to what they know.
+- *Where it fails.* With a second corrector who also knows the value the first formula no longer holds. If the news is normal and both trade in proportion to the error, much less is left: a typical error below 1.5 per cent in the example, instead of 9.7. For other ways of trading and other kinds of news we have not proved such a limit, and a few rivals may leave much more. That even somebody alone makes the price right, where trading speed costs nothing and news keeps coming, was known (Chau and Vayanos, *Review of Financial Studies*, 2008; Caldentey and Stacchetti, *Econometrica*, 2010).
+- *Where.* Sections 7.3.6 and 7.3.8. The proofs are Theorem C2.2 and Corollary C7.2 in [*The core text*](../../proofs/core-text/the-core-text.pdf) for the one alone, and Theorem 4.1 in [*Hard to beat and still wrong*](../not-corrected/background/hard-to-beat-and-still-wrong.pdf) for the parts.
+
+### A rule for size that we could not confirm
+
+This is no theorem, and it stays in words. For visible errors our rule divides the yearly cost of holding by the share of the gap that goes away each year. If the day of payment is known, it takes the cost times the years that are left. We fixed it and its inputs before we compared it with ten published cases, but most of the outcomes were known to its author. Three of the ten we had wrongly counted as hidden errors, and we set them apart only after we knew the outcome. Of the seven visible cases our rule came within a factor of three in five. The plainer rule, cost divided by the speed of payment, did so in four. That is no success. The lead rests on two cases, which depend on a speed that nobody has measured and that we had set ourselves. Without them the plainer rule does better. For a fund whose price was 100 per cent above the value of what it held, ours gave 20. A second rule of ours, which takes the discount of closed-end funds for fees that are never earned back, did no better: it gave 27.1 per cent where 1.25 was observed among young British funds. This is Section 7.3.12.
+
+### A prediction on the cost of correcting that counted against us
+
+If correcting becomes twice as dear and the error twice as large, we call the power 1; if the error stays as it was, 0. Before we looked up any figure we wrote down that over all our models the power lies between 0 and 1, that we needed at least four published episodes, and that a power more than two standard errors below 0 would count against us. Three episodes could be read, too few for the laws to pass whatever they show. Only one touches hidden errors. From 2016 the shares of some small American firms had to be quoted in larger steps, and trading them became dearer. Yet their prices moved less when earnings were announced (Lee and Watts, working paper, 2018). If that move stands for our error, as we take it to, the power is -0.23, with a standard error of 0.11, where we had predicted one third. That is only just more than two standard errors below 0, and for the move over the first six days in the same table it is less than two. By our own rule the figure counts against us. It does not refute the laws, since no study gives the whole cost of correcting. We remembered the direction of this finding when we wrote the prediction, and did not bend the prediction to it. The other two episodes are about gaps that everybody can see, and give no clear sign.
 
 ## What is open
 

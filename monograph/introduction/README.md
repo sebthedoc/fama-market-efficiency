@@ -31,14 +31,129 @@ Whether wrong prices do harm is disputed. Shares that funds had to sell in 2007 
 
 ## What we bring
 
-Most of our results are theorems in models, and no human referee has examined the proofs. A theorem does not say that a given real price is wrong. The numbers in the examples are invented. The parts of the frame are known, and putting them together is ours. The next three points are about hidden errors, where the price is the best estimate that the public can make from the orders that it sees. The two after them are about visible ones.
+Most of our results are theorems in models, and no human referee has examined the proofs. A theorem does not say that a given real price is wrong. The numbers in the examples are invented. The parts of the frame are known, and putting them together is ours.
 
-- *The error that pays for its own correction.* The equality of the short answer holds on average over the life of the market and for news of any kind, if trading twice as fast costs four times as much. The same number is a lower limit for any number of traders and any strategies by which they cover their bills. For a single round of trade among people who fear risk, a factor of two of this kind was known ([Kyle, 1989](https://doi.org/10.2307/2297551); Verrecchia, *Econometrica*, 1982). With another contract another error is left.
-- *Hard to beat and still wrong.* Let each trader know only one of ten independent parts of a value, all of equal size, while news goes on and the means to trade must be paid for. In an example the price would be wrong by 30 per cent without trade. Each trader is ahead of it by only 1 per cent, and still it is wrong by 7.1 per cent relative to what they know together. This is for many small traders whose orders are in proportion to what they know, and for normally distributed news that fades at one rate. Each guesses that what the others know tends to offset their own part, and holds back. That traders do so for this reason had been computed for a few large ones ([Foster and Viswanathan, 1996](https://doi.org/10.1111/j.1540-6261.1996.tb04075.x); [Bernhardt, Seiler and Taub, 2010](https://doi.org/10.1007/s00199-009-0456-y)).
-- *Correction that ends itself.* Suppose that those who lose to the correctors choose once and for all how much to trade, and give up at a loss below what a perfectly right price would cost them. Better means of correction then help only up to a point. In an example anybody may hire the means to trade, and the losers give up at four fifths of the largest loss. As the means get cheaper the error falls to 18.1 per cent, and then it jumps to 30, as if nobody corrected. This is for normally distributed news that fades at one rate and for many small correctors who do not think of what they do to the losers. For one fact and one informed trader such a breakdown was known (Mendelson and Tunca, *Review of Financial Studies*, 2004; we read a working paper of 2000). We know of no real market that has been shown to stand beyond such a border.
-- *Why visible errors can stay.* Where correctors can take only a given amount, the average gap is at least what is left of the push behind the shared mistake after they have done their part, however many investors there are. This is for demand in proportion to the mistake and a price that gives way evenly. That the share of the mistaken counts, and not their number, is already in the model of De Long and others (1990). And if a corrector has to pay the bills also while there is no gap, and decides before one opens, there is a highest bill that the work can bear. It depends on the speed at which gaps close, and not on their size. Where mistakes halve in about 3.5 years, the work is worth at most 3.7 per cent of one's wealth a year to one small corrector of ordinary caution who borrows freely, if nobody else corrects. How fast the wealth of such a person can grow was known ([Föllmer and Schachermayer, 2008](https://doi.org/10.1007/s11579-008-0009-3); Boguslavskaya and Boguslavsky, a working paper, 2003; both read in part). Whoever can come when a gap has opened, and leave again, is not bound by this.
-- *Why they need not show in returns.* We add to Summers a limit for every test that uses the returns of one thing alone. For a record of any given length and an error of any size there is a speed of fading so slow that, if nobody corrects the error, no such test finds it noticeably more often than it raises a false alarm. This is for normal and independent news and mistakes. The nearest result that we know is about a general family of tests (Blough, 1992, *Journal of Applied Econometrics*, read in abstract).
-- *What failed.* We fixed a rule for the size of an error and held it against ten published cases, most of whose outcomes we knew. The seven of them that bear on visible errors were too few to tell it from a much simpler rule, and none tested it for hidden errors. We also predicted that large gaps shrink by the same number of points a year as small ones, if correctors come and go freely and have money enough. Published figures on closed-end funds refuted this.
+Each result stands first in words and then in symbols. The first three are about hidden errors, where the price is the best estimate that the public can make from the orders that it sees. The next three are about visible ones. The last point tells what failed.
+
+### The market of the hidden errors in symbols
+
+The value at the time $t$ is $\mu_t$, and the price $p_t$ is the value to be expected given the total of all orders so far, with nothing taken off for risk. The orders of people who know nothing special act as noise in that total. The error $V$ is the mean square of $\mu_t-p_t$, averaged over the life of the market, and $V_0$ is what it would be if nobody traded on information. A corrector hires the means to trade, called capacity, once and for good, before knowing whether they will be needed. A unit costs $k$ per unit of time. With $T$ units, trading at the pace $x$ costs $\frac{x^{2}}{2T}$ per unit of time, so twice the pace costs four times as much. Nobody minds risk, and nobody trades on news before it happens. The noise tells nothing about the value or about what anybody knows. The next three results have all this in common. They differ in what each corrector knows and in whether those who lose react.
+
+### The error that pays for its own correction
+
+Let very many small correctors know the value, and let anybody join them. The mean square of the error is then twice the cost of a unit of capacity. This equality of the short answer holds on average over the life of the market and for news of any kind. The same number is a lower limit for any number of traders and any strategies by which they cover their bills. For a single round of trade among people who fear risk, a factor of two of this kind was known ([Kyle, 1989](https://doi.org/10.2307/2297551); Verrecchia, *Econometrica*, 1982).
+
+In symbols, if $V_0\gt 2k$, there is exactly one equilibrium, and in it
+
+$$
+V=2k
+$$
+
+If $V_0\le 2k$, nobody comes and the error is $V_0$. If an error of typically 9 per cent just pays the bill, then $2k=0.09^{2}$, and 9 per cent is what is left.
+
+- *Conditions.* The news may follow any law, and $V_0$ is finite and not zero. The others do not see how much a corrector has hired. For the lower limit, $V\ge 2k$, neither who hires nor how much may be left to chance.
+- *Where it fails.* With another contract, or another cost of trading, another error is left.
+- *Where.* Section 1.8.2. The proof is Theorem B.2 in [*How wrong can a price be?, appendices*](../../proofs/from-the-works/how-wrong-can-a-price-be-appendices.pdf).
+
+### Hard to beat and still wrong
+
+Let each trader know only one of ten independent parts of a value, all of equal size, while news goes on and the means to trade must be paid for. In an example the price would be wrong by 30 per cent without trade. Each trader is ahead of it by only 1 per cent, and still it is wrong by 7.1 per cent relative to what they know together. Each guesses that what the others know tends to offset their own part, and holds back. That traders do so for this reason had been computed for a few large ones ([Foster and Viswanathan, 1996](https://doi.org/10.1111/j.1540-6261.1996.tb04075.x); [Bernhardt, Seiler and Taub, 2010](https://doi.org/10.1007/s00199-009-0456-y)).
+
+In symbols, let there be $m\ge 2$ independent parts of equal size, and let $V_1$ be the mean square of the error with which a trader, who knows one part and the past orders, knows the whole value. If $2k\lt\frac{V_0}{m}$, there is exactly one steady equilibrium of the kind described under the conditions, and in it
+
+$$
+V=V_1+2k
+$$
+
+People come until their lead over the price, $2k$ in mean squares, just pays the bill. What none of them knows alone stays in the error. The theorem gives $V_1$ for every bill, by way of a helping number. For a small bill the error comes to
+
+$$
+V\sim\frac{3}{2^{4/3}}\left((m-1)\thinspace 2k\right)^{\frac{2}{3}}V_0^{\frac{1}{3}}
+$$
+
+where the sign $\sim$ says that the ratio of the two sides tends to one as $\frac{k}{V_0}$ tends to zero. With $m=10$, $2k=0.01^{2}$ and $V_0=0.3^{2}$ the exact law gives the 7.1 per cent, and this formula nearly the same. That the error goes with the power two thirds of such a cost is not ours: it is in print for other settings (Kyle and Obizhaeva, 2019, a draft, read in part).
+
+- *Conditions.* This is for many small traders whose orders are in proportion to what they know, with equal means for each part. The news is normally distributed, keeps trickling in, as a Brownian motion does, and fades at one rate. The public sees the total of the orders and nothing else.
+- *Where it fails.* If $2k\ge\frac{V_0}{m}$, nobody trades. If people who know all the parts may come as freely as the others, the error is $2k$ again.
+- *Where.* Section 1.8.2. The proof is Theorem 4.1 in [*Hard to beat and still wrong*](../not-corrected/background/hard-to-beat-and-still-wrong.pdf).
+
+### Correction that ends itself
+
+Suppose that those who lose to the correctors choose once and for all how much to trade, and give up at a loss below what a perfectly right price would cost them. Better means of correction then help only up to a point. In an example anybody may hire the means to trade, and the losers give up at four fifths of the largest loss. As the means get cheaper the error falls to 18.1 per cent, and then it jumps to 30, as if nobody corrected. For one fact and one informed trader such a breakdown was known (Mendelson and Tunca, *Review of Financial Studies*, 2004; we read a working paper of 2000). We know of no real market that has been shown to stand beyond such a border.
+
+In symbols, the correctors know the whole value again, and the noise is now the trading of the losers, who trade less the more they lose. Let them give up at the share $b$ of the largest loss, counted for each unit that they trade, with $0\lt b\lt 1$. The most accurate price that they can bear has the error
+
+$$
+V_b=(1-b^{2})\thinspace V_0
+$$
+
+If $V_b\lt 2k$, there is exactly one market with trade, and in it $V=2k$. If $V_b\ge 2k$, there is none, and
+
+$$
+V=V_0
+$$
+
+So when $2k$ falls through $V_b$, the error jumps from $V_b$ up to $V_0$. With $b=0.8$ and $V_0=0.3^{2}$ the root of $V_b$ is $0.6\cdot 0.3=0.18$. The 18.1 per cent of the example are the last step above this border.
+
+- *Conditions.* The news is normally distributed, keeps trickling in, as a Brownian motion does, and fades at one rate, and $2k\lt V_0$. The correctors are many and small and do not think of what they do to the losers. Each hires one fixed amount, not by lot. The losers trade less and less as their expected loss grows, without a jump.
+- *Where it fails.* Correctors who see what they do to the losers stop before the border. For news that comes in jumps a market can stay open beyond it. It is not shown that the market must be open above the border. For any given amount of capacity an empty market fits too, and that free entry rules this out we have not shown.
+- *Where.* Section 1.8.2. The proof is Theorem 4.1 in [*When correction stops*](../not-corrected/background/when-correction-stops.pdf).
+
+### Why visible errors can stay: the money behind them
+
+Where correctors can take only a given amount, the average gap is at least what is left of the push behind the shared mistake after they have done their part, however many investors there are. That the share of the mistaken counts, and not their number, is already in the model of De Long and others (1990).
+
+In symbols, let $v$ be the value that the public information gives, and $f$ the shared mistake about it. Person $i$ exposes the money $c_i$ and leans on the mistake to the degree $\beta_i$, which is below zero for somebody who bets against it. The money behind the mistake, less the money against it, is $B=\sum_i c_i\beta_i$. Correctors take up to $K$ of the mistaken demand, and each unit left over moves the price by $\lambda$. Then
+
+$$
+\mathbb{E}\lvert p_t-v\rvert\ge\lambda\thinspace\mathbb{E}\max(\lvert Bf\rvert-K,0)
+$$
+
+The number of investors is not in it. An example: 60 million lean on a story and 20 bet against it, so $B=40$, and the story is wrong by 20 per cent. That pushes with $0.2\cdot 40=8$ million. If correctors take 3, and each million left over moves the price by 1 per cent, the average gap is at least 5 per cent.
+
+- *Conditions.* This is for demand in proportion to the mistake and a price that gives way evenly. The amounts $c_i$ and $K$ are given. People may also have mistakes of their own, which are zero on average whatever the shared one is, are not correlated with each other, and have a limited size.
+- *Where.* Section 1.8.3. The proof is Theorem 5.2 in [*A billion investors*](../going-wrong/background/a-billion-investors.pdf).
+
+### Why visible errors can stay: the bill while one waits
+
+If a corrector has to pay the bills also while there is no gap, and decides before one opens, there is a highest bill that the work can bear. It depends on the speed at which gaps close, and not on their size. Where mistakes halve in about 3.5 years, the work is worth at most 3.7 per cent of one's wealth a year to one small corrector of ordinary caution who borrows freely, if nobody else corrects. How fast the wealth of such a person can grow was known ([Föllmer and Schachermayer, 2008](https://doi.org/10.1007/s11579-008-0009-3); Boguslavskaya and Boguslavsky, a working paper, 2003; both read in part). Ours is to read it as a highest bill.
+
+In symbols, this corrector minds risk, with the relative risk aversion $\gamma\gt 1$, and pays the share $\chi$ of their wealth a year. The gap fades at the rate $\nu$ a year while chance keeps moving it. The work does not pay if
+
+$$
+\chi\ge\frac{\nu}{2(1+\sqrt{\gamma})}
+$$
+
+whatever the typical size of the gap, whatever the news about the value, and however long they can stay. Without news the limit cannot be lowered: every smaller bill is earned if the stay is long enough. With $\nu=0.2$, a half-life of 3.5 years, and $\gamma=3$ the limit is 0.037.
+
+- *Conditions.* The gap has been moving for long and is normally distributed, and its shocks have nothing to do with the news. The bill runs all the time. The corrector decides before seeing the gap, leaves at a date that depends neither on the gap nor on the news, and pays no fees for trading.
+- *Where it fails.* Whoever can come when a gap has opened, and leave again, is not bound by this.
+- *Where.* Section 1.8.3. The proof is Theorem 4.1 in [*How long can a mistake last that everybody sees?*](../how-long/background/how-long-can-a-mistake-last.pdf).
+
+### Why they need not show in returns
+
+That the usual tests on returns have little chance against an error that fades slowly was shown by Lawrence Summers in 1986. We add to him a limit for every test that uses the returns of one thing alone. For a record of any given length and an error of any size there is a speed of fading so slow that, if nobody corrects the error, no such test finds it noticeably more often than it raises a false alarm. The nearest result that we know is about a general family of tests (Blough, 1992, *Journal of Applied Econometrics*, read in abstract).
+
+In symbols, let the value that the public information gives move by independent steps with the variance $\sigma^{2}$. Let the error have the variance $S$, and let the share $\vartheta$ of it be left after each step, with $0\lt\vartheta\lt 1$. The returns then have the variance $R=\sigma^{2}+2(1-\vartheta)S$. Compare them with independent normal returns of the same variance, which show no pattern at all. A measure of how far $n$ returns of the two kinds can be told apart is the relative entropy $D$, and if $2(1-\vartheta)S\le\sigma^{2}$, then
+
+$$
+D\le n\left(\frac{S}{R}\right)^{2}\frac{(1-\vartheta)^{3}}{1+\vartheta}
+$$
+
+A test that raises a false alarm with the chance $\alpha$ finds the error with a chance of at most
+
+$$
+\alpha+\sqrt{\frac{D}{2}}
+$$
+
+As $\vartheta$ comes near to one, $D$ goes to zero for every $n$ and every $S$. An example: news moves the value by 4 per cent a month, and the error is typically 16 per cent and halves in about six years, so $\vartheta=0.99$. After fifty years of monthly returns, $n=600$, $D$ is at most 0.044, and no test with $\alpha=0.05$ finds it with a chance above 0.20. The best test finds it with a chance of 0.065, which is computed and not proved.
+
+- *Conditions.* This is for normal and independent news and mistakes, which come in at the same strength all the time, and one rate of fading. All investors have equal weight, nobody corrects, and each unit of mistaken demand moves the price equally. The test sees the returns of one thing and nothing else, no payments and no accounts.
+- *Where.* Section 1.8.3. The proof is Theorem 11.2 in [*A billion investors*](../going-wrong/background/a-billion-investors.pdf).
+
+### What failed
+
+We fixed a rule for the size of an error and held it against ten published cases, most of whose outcomes we knew. The seven of them that bear on visible errors were too few to tell it from a much simpler rule, and none tested it for hidden errors. We also predicted that large gaps shrink by the same number of points a year as small ones, if correctors come and go freely and have money enough. Published figures on closed-end funds refuted this.
 
 ## What is open
 

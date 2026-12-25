@@ -9,7 +9,7 @@ These are theorems. Each holds in a model, under conditions that stand beside it
 | Claim | Chapter | Status |
 |---|---|---|
 | [1. The error settles at twice the cost of correcting it](#1-if-the-means-to-correct-a-price-are-paid-for-in-advance-the-error-settles-at-twice-their-cost) | [4](monograph/what-keeps-right/README.md) | Proved, for hidden errors and news of any kind |
-| [2. Hard to beat and still wrong](#2-a-price-that-nobody-can-beat-by-much-can-still-be-far-from-right) | [6](monograph/not-corrected/README.md) | Proved, for hidden errors and normal news |
+| [2. Hard to beat and still wrong](#2-a-price-that-nobody-in-the-market-can-beat-by-much-can-still-be-far-from-right) | [6](monograph/not-corrected/README.md) | Proved, for hidden errors and normal news |
 | [3. Better means of correction can end in the worst price](#3-better-means-of-correction-can-end-in-the-worst-price) | [6](monograph/not-corrected/README.md) | Proved, for hidden errors; no real case known |
 | [4. Adding investors does not remove a shared mistake](#4-adding-investors-does-not-remove-a-mistake-that-they-share) | [7](monograph/how-large/README.md) | Proved, for visible errors; also checked in Lean |
 | [5. Returns alone cannot certify a price](#5-no-test-on-the-returns-of-one-thing-can-certify-that-its-price-is-right) | [3](monograph/seeing-wrong/README.md) | Proved, for visible errors; example computed |
@@ -55,7 +55,7 @@ If $2k \ge V_0$, nobody hires capacity. The news may follow any law with $0 \lt 
 
 *What it does not say.* The number two belongs to this contract. With another cost of trading, another kind of bill (result 9), or correctors who do not know the value themselves (result 2), something else is left.
 
-### 2. A price that nobody can beat by much can still be far from right
+### 2. A price that nobody in the market can beat by much can still be far from right
 
 This holds if each of many small traders knows only one part of the value, normally distributed news about every part keeps arriving and fades at one rate, nobody minds risk, and capacity must be hired for good.
 
@@ -111,7 +111,7 @@ $$
 G\ge\lambda\thinspace E\max(|Bf|-K,\thinspace 0)
 $$
 
-$G$ is never below this limit. It tends to it as the money is spread so widely that even the largest investor's share of it goes to zero, with $B$ and the total fixed. If one investor keeps half of the money, more small ones do not bring it there.
+$G$ is never below this limit. It tends to it as the money is spread so widely that even the largest investor's share of it goes to zero, with $B$ and the total fixed. If one investor keeps half of the money, more small ones need not bring it there.
 
 *Known, and ours.* Jack Treynor wrote in 1987 that market efficiency is a premise and not a conclusion, since investors may share their errors. That the share of the mistaken counts, and not their number, is in the model of De Long and others (1990). The mathematics is Jensen's inequality. Ours is the limit with correctors in it, and what follows from it for a crowd of any size.
 
@@ -133,7 +133,7 @@ $$
 \alpha+\sqrt{\frac{D}{2}}
 $$
 
-where $D$ measures how far apart the two laws of the $n$ returns are (the relative entropy of the first to the second), and
+where $D$ measures how far apart the two laws of the $n$ returns are (the relative entropy of the law with the error to that of a right price), and
 
 $$
 D\le n\left(\frac{v}{\sigma_r^2}\right)^{2}\frac{(1-\vartheta)^3}{1+\vartheta}
@@ -165,7 +165,7 @@ Without news no lower limit would do for somebody who can stay long enough. In t
 
 *Known, and ours.* How fast the wealth of such a person can grow was known (Föllmer and Schachermayer, 2008; Boguslavskaya and Boguslavsky, 2003; both read in part). We read it as a highest bill, and did not find that in print.
 
-*Proof.* [Chapter 6](monograph/not-corrected/why-correction-fails.pdf), Section 6.3.2; Theorem 4.1, and Proposition 4.2 for the example with news, of [*How long can a mistake last that everybody sees?*](monograph/how-long/background/how-long-can-a-mistake-last.pdf). Both passed a reading (ledger, record V-03239). It asked for corrections elsewhere in the text, one of them in a remark after Proposition 4.2, and the changed words were compared afterwards (V-07799). The table of examples was run again.
+*Proof.* [Chapter 6](monograph/not-corrected/why-correction-fails.pdf), Section 6.3.2; Theorem 4.1, and Proposition 4.2 for the example with news, of [*How long can a mistake last that everybody sees?*](monograph/how-long/background/how-long-can-a-mistake-last.pdf). Both passed a reading (ledger, record V-03239). It asked for corrections elsewhere in the text, one of them in a remark after Proposition 4.2, and the changed words were compared afterwards (V-07666, linked in V-07799). The table of examples was run again.
 
 *Measurements.* The chapter has none that bears on it. Whether any real market is left alone for this reason is open.
 
@@ -199,7 +199,7 @@ This is proved for a simplified equation, for a mistake that everybody knows and
 
 *In a market.* A crowd has pushed a price from 100 to 130, and half of the mistake fades in 8.3 months. The bet swings by 25 per cent a year, the bill is 1 per cent of wealth a year, and the risk aversion is 3. With ample money against the mistake the gap is 15.9 points at the start and takes 15.5 months to halve. Ten times that money would change neither number.
 
-*Exactly.* The mistake $f$ fades smoothly at the constant speed $\nu$. Correctors are alike and small, with the relative risk aversion $\gamma$. They pay the share $\chi$ of their wealth a year while they are in, and nothing for each unit held, and no limit on what they may hold binds them. The bet swings by $w$ a year. Mistake, gap and $w$ are shares of the value, so 30 points in the example are 0.3. No day or right closes the gap, and no new money comes from outside. Correctors then ask that the gap fall by $h=w\sqrt{2\gamma\chi}$ a year. Write $x=\nu f/h$. Let $K$ be the wealth of all correctors, and let the others sell $A$ when the price rises by one unit. Money is ample if $\nu K/(\gamma Aw^2)$ is at least $x-1-\ln x$. With ample money and $x \gt 1$ the gap is
+*Exactly.* The mistake $f$ fades smoothly at the constant speed $\nu$. Correctors are alike and small, with the relative risk aversion $\gamma$. They pay the share $\chi$ of their wealth a year while they are in, and nothing for each unit held, and no limit on what they may hold binds them. The bet swings by $w$ a year. Mistake, gap and $w$ are shares of the value, so 30 points in the example are 0.3. No day or right closes the gap, and no new money comes from outside. Correctors then ask that the gap fall by $h=w\sqrt{2\gamma\chi}$ a year. Write $x=\nu f/h$. Let $K$ be the wealth of all correctors, and let the others sell shares worth $A$ for a rise of the price by 1, that is by the whole value. Money is ample if $\nu K/(\gamma Aw^2)$ is at least $x-1-\ln x$. With ample money and $x \gt 1$ the gap is
 
 $$
 e=\frac{h}{\nu}\left(1+\ln\frac{\nu f}{h}\right)
@@ -233,7 +233,7 @@ $$
 |\mu_t-p_t|\le\sqrt{2k}
 $$
 
-Both hold for news of any kind with $V_0 \lt \infty$. For a lease in advance that ends, the mean square is $2k$ only in a steady market. For a random walk there is a competitive equilibrium in which the error is spread evenly over that range, so that $V=2k/3$. It is meant as the limit of hire for ever shorter times.
+Both hold for news of any kind with $V_0 \lt \infty$. If capacity is leased in advance for a limited time, the mean square averaged over the capacity in use is still $2k$, for any news. The mean square over the life of the market is then $2k$ if the market is steady, and can be another number if it is not. For a random walk there is a competitive equilibrium in which the error is spread evenly over that range, so that $V=2k/3$. It is meant as the limit of hire for ever shorter times.
 
 *Known, and ours.* The width of the band and the share of a third were known for a price that is quoted by a fixed rule (Milionis, Moallemi and Roughgarden, 2023). We find them for a price that learns from the orders, and set the kinds of bill side by side.
 
@@ -322,7 +322,7 @@ The same force explains why an error can stay. Pay comes from the error, so corr
 - *when* the bill falls due (9);
 - *how many* know the same thing (11, 12).
 
-Three things that are often taken as signs of a right price are none in these models: that there are many investors (4), that nobody can beat the price by much (2), and that returns look fair (5). And more of a good thing does not always help. Cheaper correction, more money and more frequent trading each make the price better in some of these markets, and worse, or slower to halve its error, in others (3, 8, 12).
+Three things that are often taken as signs of a right price are none in these models: that there are many investors (4), that nobody in the market can beat the price by much (2), and that returns look fair (5). And more of a good thing does not always help. Cheaper correction, more money and more frequent trading each make the price better in some of these markets, and worse, or slower to halve its error, in others (3, 8, 12).
 
 This is not yet one theory. The results on hidden errors belong together, and so in part do those on visible ones. We have no proof that joins the two, and we do not use a result on one kind as an argument about the other.
 

@@ -16,7 +16,7 @@ A price is wrong, relative to some information, by its distance from what that i
 
 A corrector must know that a price is wrong, be able to act, gain by acting, hold out until the gain comes, and have something to compare the price with or do without. If one of these is missing, the price can stay where it is. For visible errors the field speaks of *arbitrageurs* and of the *limits of arbitrage*. For hidden errors it speaks of *informed traders*, and of *noise traders*, whose losses pay them. How much the obstacles explain is disputed: by one view only gaps of about their own size, by the other far larger errors.
 
-What we bring is strongest for hidden errors, and it is proved in models where news keeps coming and the means to trade are hired. If each of many small traders knows one part of the value, nobody can beat the price by much, and it can still be far from what all of them know together. And cheaper correction can end in the worst price, if those whose losses pay the correctors give up at a loss below what a right price would cost them, and if many small correctors do not reckon with that. For visible errors we have cases in which nobody comes, each because of a bill, a delay or a rule that was there before. Whether correctors of a visible error can end their own pay, as they can for a hidden one, we do not know.
+What we bring is strongest for hidden errors, and it is proved in models where news keeps coming and the means to trade are hired. If each of many small traders knows one part of the value, none of them can beat the price by much, and it can still be far from what all of them know together. And cheaper correction can end in the worst price, if those whose losses pay the correctors give up at a loss below what a right price would cost them, and if many small correctors do not reckon with that. For visible errors we have cases in which nobody comes, each because of a bill, a delay or a rule that was there before. Whether correctors of a visible error can end their own pay, as they can for a hidden one, we do not know.
 
 ## What research has found
 
@@ -30,14 +30,179 @@ What we bring is strongest for hidden errors, and it is proved in models where n
 
 ## What we bring
 
-These results are proved in models, and no human referee has examined the proofs. The numbers in the examples are invented, and we know of no market that has been shown to stand beyond one of the borders. The first two points are about visible errors, the others about hidden ones, and nothing shown for one kind is used for the other.
+These results are proved in models, and no human referee has examined the proofs. The numbers in the examples are invented, and we know of no market that has been shown to stand beyond one of the borders. The first two results are about visible errors, the others about hidden ones, and nothing shown for one kind is used for the other. Each stands first in words and then in symbols, but for the last, which stays in words.
 
-- *Paid while waiting.* Some correctors must be paid also when there is no gap, and decide before they see one. If mistakes halve in 3.5 years, a yearly bill of 3.7 per cent of their wealth or more keeps them out, whether gaps are typically small or large. This is for one small corrector with nobody else at work, with a relative risk aversion that is constant and above one (3 in the example), who trades without fees, borrows freely and leaves on a day that has nothing to do with the gap. The gap is drawn back at a constant speed. If the bill runs only while a position is held, there is no such highest bill. The growth of wealth behind the result was known (Föllmer and Schachermayer, [2008](https://doi.org/10.1007/s11579-008-0009-3); Boguslavsky and Boguslavskaya, a working paper of 2003; both read in part, the first as a preprint). We did not find it read as a highest bill.
-- *Having to sell again.* Let correctors dislike risk, come freely at a cost for each period, decide before they know the error, and sell after one period. In an example the mistake and the news of a period are both typically 20 per cent, and the cost is such that an error of 4 per cent would remain if correctors were paid the value itself. If half of the mistake is left after a period, the price stays wrong by 8.5 per cent. If 77 per cent or more is left, nobody comes. That slow errors are dear to bet against was known (Shleifer and Vishny, *American Economic Review*, 1990; [Summers, 1986](https://doi.org/10.1111/j.1540-6261.1986.tb04519.x)). Ours are the amount that is left and the border, for one security, normally distributed news and an error that fades by the same share each period.
-- *Knowledge in pieces.* Let the value be the sum of independent parts of equal size, and let each of many small traders know one part and hire the means to trade for good. In an example with two parts each is ahead of the price by 1 per cent, which just pays the cost, and the price is wrong by 3.5 per cent. It would be 30 without trade. Each guesses that what the others know tends to offset their own part, and trades less. This holds for normally distributed news that fades at one rate, in a steady market where orders are in proportion to what traders know, and nobody minds risk. That such traders hold back was known, by computation for a few large ones ([Foster and Viswanathan, 1996](https://doi.org/10.1111/j.1540-6261.1996.tb04075.x), as restated by others; [Bernhardt, Seiler and Taub, 2010](https://doi.org/10.1007/s00199-009-0456-y)).
-- *The payers leave.* Correctors live on what others lose to them. Let those others trade less the more they lose, and give up at a loss below what a perfectly right price would cost them. As the means to trade get cheaper the error falls, in the example to 18.1 per cent, and with one more small step the market is empty and the error is 30, as if nobody had known better. This compares lasting states, for normally distributed news that fades at one rate, for payers who choose once and for all, and for many small correctors who do not reckon with their answer. Correctors who come one after another and do reckon with it stop in time. A single corrector can still be driven out by cheaper means, if they think of the payers when deciding whether to stay and did not when choosing how sharply to correct. That a market can break down in this circle was known (Mendelson and Tunca, *Review of Financial Studies*, 2004; we read a working paper of 2000). So was it that cheap information can drive out people who know less (Fishman and Parker, 2015, read in part; about the trade that is lost, not the error), and that informed traders who foresee the reaction hold back (Kyle, Ouyang and Wei, 2011). Ours are news that keeps arriving, the size of the error, and the jump with its condition.
-- *A value that is never shown.* Then correctors are paid only if the price comes round while they hold. Multiply their risk aversion, their yearly bill as a share of wealth, and the years that a mistaken trade lasts. Above about 0.17 no small corrector stays. Below it a market can be fairly right, or stay without correctors although it could have them. This is for one asset, in a steady market where orders are in proportion to what traders know, trading is free, nothing else about the value leaks out, and the public knows how strongly correctors trade. That short horizons can keep knowledge out of a price was known, and so was it that with noise that lasts a market can then have several equilibria, which differ in how much the price tells (Cespa and Vives, *Journal of Finance*, 2015; we read the authors' version). That a market may stay in the worse of two states was known with another cause (Dow, Han and Sangiorgi, *Review of Financial Studies*, 2021).
-- *Slow on purpose.* If news comes in jumps of which the public is not told, one trader who alone sees them leaves an error in every equilibrium, however cheap trading is. The jumps are independent, the trader does not mind risk, and the value returns to its mean. That an equilibrium exists we know only for a value that switches between two levels at equal rates. A second trader who knows the same can make accurate prices possible again. That one trader may leave a lasting error was known for some smooth news (Sadzik and Woolnough, *Journal of Economic Theory*, 2021).
+The bills differ from result to result: a share of wealth a year that always runs, an amount of money for each period, a rent for the capacity to trade, and an amount for being there at all. A figure from one result does not hold for another.
+
+From the second result on, the error is measured by its mean square $V$. A typical error of 9 per cent is the root of such a mean square.
+
+### Paid while waiting
+
+Some correctors must be paid also when there is no gap, and decide before they see one. If mistakes halve in 3.5 years, a yearly bill of 3.7 per cent of their wealth or more keeps them out, whether gaps are typically small or large. This is for one small corrector with nobody else at work, with a relative risk aversion that is constant and above one (3 in the example), who trades without fees, borrows freely and leaves on a day that has nothing to do with the gap. The gap is drawn back at a constant speed. The growth of wealth behind the result was known (Föllmer and Schachermayer, [2008](https://doi.org/10.1007/s11579-008-0009-3); Boguslavsky and Boguslavskaya, a working paper of 2003; both read in part, the first as a preprint). We did not find it read as a highest bill.
+
+In symbols, let the gap $f$ between price and value be drawn back at the rate $\lambda$ a year and be pushed about by chance, where $B$ is a Brownian motion (small independent pushes, one after the other) and $s$ is its strength:
+
+$$
+df_t=-\lambda f_t\thinspace dt+s\thinspace dB_t
+$$
+
+Let the corrector have the relative risk aversion $\gamma\gt 1$ and pay the share $c$ of their wealth a year. If
+
+$$
+c\ge\frac{\lambda}{2(1+\sqrt{\gamma})}
+$$
+
+the work does not pay, whatever $s$ is, whatever the news about the value, and however long they can stay. With $\lambda=0.2$ and $\gamma=3$ the right side is 0.0366. The right side itself was in print as a rate of growth (Föllmer and Schachermayer), and the case without news and with a known last day was solved (Boguslavsky and Boguslavskaya). Ours is one step from there: that a standing bill of that size keeps the corrector out. Without news the limit cannot be lowered: under every smaller bill the work pays if the stay is long enough, and under a bill below $\frac{\lambda}{4\gamma}$ it pays for every length of stay.
+
+- *Conditions.* The bill runs all the time, gap or no gap. The corrector decides before seeing the gap, and leaves at a date that depends neither on the gap nor on the news. The gap has been moving for long, so that it is normally distributed around zero, and $B$ is independent of the news, which moves the value as a Brownian motion too.
+- *Where it fails.* If the bill runs only while a position is held, there is no such highest bill. For a corrector whose caution does not grow as wealth falls, and without news, there is one for every finite length of stay, and none for a stay without end. With news the highest bill for a known last day tends to a limit as the stay grows, and this limit is higher the larger the gaps typically are. That nobody comes is one outcome; that it is the only one is not shown.
+- *Where.* Section 6.3.2. The proof is that of Theorem 4.1 in [*How long can a mistake last that everybody sees?*](../how-long/background/how-long-can-a-mistake-last.pdf).
+
+### Having to sell again
+
+Let correctors dislike risk, come freely at a cost for each period, decide before they know the error, and sell after one period. In an example the mistake and the news of a period are both typically 20 per cent, and the cost is such that an error of 4 per cent would remain if correctors were paid the value itself. If half of the mistake is left after a period, the price stays wrong by 8.5 per cent. If 77 per cent or more is left, nobody comes. That slow errors are dear to bet against was known (Shleifer and Vishny, *American Economic Review*, 1990; [Summers, 1986](https://doi.org/10.1111/j.1540-6261.1986.tb04519.x)). Ours are the amount that is left and the border, for one security, normally distributed news and an error that fades by the same share each period.
+
+In symbols, let $\varphi$ be the variance of the mistake that the price would show without correctors, $\rho$ the share of it that is left after a period, and $\omega^{2}$ the variance of the news of a period. Let $g$ be the absolute risk aversion of a corrector and $\chi$ the cost of a period in money. Put
+
+$$
+N=(1-\rho)^{2}-2\chi g(1-\rho^{2})
+$$
+
+If $N\gt 0$, the mean square of the error is
+
+$$
+V=\min\left(\varphi,\enspace\frac{2\chi g\omega^{2}}{N}\right)
+$$
+
+If $N\le 0$, nobody comes and $V=\varphi$. In every case $V$ is at least the smaller of $\varphi$ and $2\chi g\omega^{2}$. In the example $\chi g=0.02$ and $\varphi=\omega^{2}=0.04$. With $\rho=0.5$, $N$ is 0.22 and the root of $V$ is 8.5 per cent. With $\rho=0.77$ the fraction is 0.0437, more than $\varphi$, so nobody comes.
+
+- *Conditions.* The best public estimate moves by independent normal steps with $\omega^{2}\gt 0$. The mistake is normally distributed and steady over time, with $0\lt\rho\lt 1$ and $\varphi\gt 0$, and does not depend on the news. The cost is above zero. Correctors decide from the laws of the mistake and the news alone, not from earlier prices, so their number is the same in each period. The mistaken money buys in proportion to the gap between what it believes and the price. The net supply of the security is zero. The outcome is the only one among steady prices whose risk over a period is constant.
+- *Where it fails.* The formula is not for correctors who see the error before they decide. For them an error is left too, but its size is computed and not proved.
+- *Where.* Section 6.3.3. The proof is that of Proposition 11.6 in [*A billion investors*](../going-wrong/background/a-billion-investors.pdf).
+
+### The market of the hidden errors in symbols
+
+The next two results share one market. The value at the time $t$ is $\mu_t$. News adds variance to it at the rate $\Sigma$, and it returns to its usual level at the rate $a$. The correctors together order $X_t$ per unit of time. The orders of the others are $\sigma_z\thinspace dZ_t$, where $Z$ is a Brownian motion that does not depend on the news and $\sigma_z$ is its strength. The public sees only the total flow $Q$, and the price is the value to be expected given the flow so far, with nothing taken off for risk:
+
+$$
+dQ_t=X_t\thinspace dt+\sigma_z\thinspace dZ_t
+$$
+
+$$
+p_t=\mathbb{E}\left[\mu_t\mid Q_s,\enspace s\le t\right]
+$$
+
+A corrector hires capacity to trade for good, at the cost $k$ for each unit and unit of time. With the capacity $T$ an order $x$ costs $\frac{x^{2}}{2T}$. Without correctors the error is
+
+$$
+V_0=\frac{\Sigma}{2a}
+$$
+
+Each unit is counted at its value. So it is taken for granted that a corrector is paid in the end what the unit was worth, and does not mind waiting. If all correctors know the value itself, and the others trade whatever they lose, free entry leaves $V=2k$ if $2k\lt V_0$. If the cost is higher, nobody comes and $V=V_0$. That is told in [Chapter 4](../what-keeps-right/README.md), which also names those who had the factor of two before us.
+
+### Knowledge in pieces
+
+Let the value be the sum of independent parts of equal size, and let each of many small traders know one part and hire the means to trade for good. In an example with two parts each is ahead of the price by 1 per cent, which just pays the cost, and the price is wrong by 3.5 per cent. It would be 30 without trade. Each guesses that what the others know tends to offset their own part, and trades less. This holds for normally distributed news that fades at one rate, in a steady market where orders are in proportion to what traders know, and nobody minds risk. That such traders hold back was known, by computation for a few large ones ([Foster and Viswanathan, 1996](https://doi.org/10.1111/j.1540-6261.1996.tb04075.x), as restated by others; [Bernhardt, Seiler and Taub, 2010](https://doi.org/10.1007/s00199-009-0456-y)).
+
+In symbols, let there be $m\ge 2$ parts, and let $V_i$ be the mean square of the error with which a trader who knows one part, and watches the flow, knows the whole value. Free entry fixes only how far each is ahead:
+
+$$
+V=V_i+2k
+$$
+
+If $0\lt 2k\lt\frac{V_0}{m}$, there is exactly one steady linear equilibrium. If $2k$ is larger or equal, nobody trades. As trading gets cheap against $V_0$, the error follows
+
+$$
+V^{3}\sim\frac{27}{4}(m-1)^{2}k^{2}V_0
+$$
+
+where the sign $\sim$ says that the ratio of the two sides tends to one. That an error follows the power two thirds of such a cost is not ours: it is in print for other markets with a cost and free entry (Kyle and Obizhaeva, 2019, read in part). We did not find the constant, or the law for parts. So the error falls more slowly than the cost: with a cost eight times lower, $V$ is about four times lower. For a cost that is not small the exact law is a curve. Put $\theta=1-\frac{1}{m}$, and let $y$ run over the numbers above one:
+
+$$
+w=\frac{3y+1}{(y+1)^{2}}
+$$
+
+$$
+\zeta=\frac{2\sqrt{\theta}}{m(y+1)\sqrt{y-1}}
+$$
+
+$$
+\frac{V}{V_0}=1-\left(\sqrt{\zeta^{2}+1-\theta w}-\zeta\right)^{2}
+$$
+
+$$
+\frac{2k}{V_0}=\frac{V}{V_0}-\theta w
+$$
+
+Here $w$ is the share of the other parts that a trader still does not know. With $m=2$, a root of $V_0$ of 30 per cent and a root of $2k$ of 1 per cent, the curve gives 3.5 per cent, and the short formula 3.4. With ten parts the curve gives 7.1.
+
+- *Conditions.* The parts are independent, move by normally distributed news that keeps trickling in with the same strength for each, and return at the same rate $a\gt 0$. The traders of every part use the same rule. Each trader is too small to move the price, knows one part and the flow, and does not mind risk. The public sees only the flow.
+- *Where.* Section 6.4.1. The proofs are those of Proposition 3.1 and Theorem 4.1 in [*Hard to beat and still wrong*](background/hard-to-beat-and-still-wrong.pdf).
+
+### The payers leave
+
+Correctors live on what others lose to them. Let those others trade less the more they lose, and give up at a loss below what a perfectly right price would cost them. As the means to trade get cheaper the error falls, in the example to 18.1 per cent, and with one more small step the market is empty and the error is 30, as if nobody had known better. This compares lasting states, for normally distributed news that fades at one rate, for payers who choose once and for all, and for many small correctors who do not reckon with their answer. Correctors who come one after another and do reckon with it stop in time. A single corrector can still be driven out by cheaper means, if they think of the payers when deciding whether to stay and did not when choosing how sharply to correct. That a market can break down in this circle was known (Mendelson and Tunca, *Review of Financial Studies*, 2004; we read a working paper of 2000). So was it that cheap information can drive out people who know less (Fishman and Parker, 2015, read in part; about the trade that is lost, not the error), and that informed traders who foresee the reaction hold back (Kyle, Ouyang and Wei, 2011). Ours are news that keeps arriving, the size of the error, and the jump with its condition.
+
+In symbols, for correctors who all know the value: when the error is $V$, the payers lose on each unit that they trade
+
+$$
+\ell=\sqrt{\Sigma-2aV}
+$$
+
+A perfectly right price costs them $\sqrt{\Sigma}$. Let the volume $\sigma_z$ that they trade be a function $D(\ell)$ that does not rise with the loss and is zero from the loss $L$ on, with $0\lt L\lt\sqrt{\Sigma}$. The most accurate price that they can bear then has the error
+
+$$
+V_L=\frac{\Sigma-L^{2}}{2a}
+$$
+
+Let $0\lt 2k\lt V_0$. If $V_L\lt 2k$, there is exactly one open market, and in it $V=2k$. If $V_L\ge 2k$, there is none, and $V=V_0$. In the example $L$ is $0.8\sqrt{\Sigma}$ and the root of $V_0$ is 30 per cent, so the root of $V_L$ is 18: just above it the market is open, and at 18 it is empty.
+
+If correctors come one after another and reckon with the answer, they leave the larger of $2k$ and a level $V_c$ above $V_L$. If the volume falls in a straight line with the loss,
+
+$$
+V_c=\frac{2\sqrt{V_L V_0}}{1+\sqrt{\frac{V_L}{V_0}}}
+$$
+
+In the example its root is 26 per cent, and a lower cost changes nothing from there on.
+
+- *Conditions.* The news is normally distributed and keeps trickling in, as a Brownian motion does. The orders of the payers tell nothing about the value. $D$ is continuous, and positive below $L$. The payers choose their volume in advance, by the loss that they expect. For the first statement correctors are many and small and take the volume as given. Each hires one fixed amount of capacity, for good and not by lot, and pays for it whether it is used or not. For the second, the volume adjusts to the capacity present, at the largest level at which a market is open, and the capacity that a loss can sustain rises to one point and falls after it, as it does for the straight line.
+- *Where it fails.* If the payers still trade at the loss $\sqrt{\Sigma}$, there is no such border.
+- *What it does not say.* It is not shown that the market must be open above the border. For any given amount of capacity an empty market fits too, and that free entry rules this out we have not shown.
+- *Where.* Section 6.4.2. The proofs are those of Theorems 4.1 and 4.2 in [*When correction stops*](background/when-correction-stops.pdf).
+
+### A value that is never shown
+
+Then correctors are paid only if the price comes round while they hold. Multiply their risk aversion, their yearly bill as a share of wealth, and the years that a mistaken trade lasts. Above about 0.17 no small corrector stays. Below it a market can be fairly right, or stay without correctors although it could have them. This is for one asset, in a steady market where orders are in proportion to what traders know, trading is free, nothing else about the value leaks out, and the public knows how strongly correctors trade. That short horizons can keep knowledge out of a price was known, and so was it that with noise that lasts a market can then have several equilibria, which differ in how much the price tells (Cespa and Vives, *Journal of Finance*, 2015; we read the authors' version). That a market may stay in the worse of two states was known with another cause (Dow, Han and Sangiorgi, *Review of Financial Studies*, 2021).
+
+In symbols, let the value move by news of the rate $\Sigma$ as before, but without a return to a usual level, and let mistaken trades, which come by chance, be undone at the rate $\nu$ a year. Measure the error by $u=\frac{V\nu}{\Sigma}$. A small corrector with the absolute risk aversion $g$ then earns, in money and per unit of time,
+
+$$
+\frac{\nu}{g}\cdot\frac{u}{(1+u)(2+u)}
+$$
+
+This is small when the price is nearly right, and small again when it is very wrong. It is highest at $u=\sqrt{2}$. (This market has no capacity to hire. The bill here is for being there.) So if the bill is $\chi$ per unit of time and
+
+$$
+\frac{g\chi}{\nu}\gt 3-2\sqrt{2}
+$$
+
+which is 0.1716, no steady linear outcome with small correctors exists. That a number can divide markets with and without a lasting price was known, for holders who live a short time and must sell to others who fear risk (Spiegel, *Review of Financial Studies*, 1998, read in part as the working paper of 1996). With the relative risk aversion $\gamma$ and the bill $c$ as a share of wealth, $g\chi$ is $\gamma c$. Below the border there are two such outcomes, at the two roots of
+
+$$
+u^{2}+\left(3-\frac{\nu}{g\chi}\right)u+2=0
+$$
+
+At every bill there is also the state without correctors, in which the public ignores the flow and the error grows without end. With $\gamma=3$, a bill of 1 per cent of wealth a year and mistaken trades that last 4.44 years, the product is 0.133 and the roots are 0.5 and 4. If news moves the value by 20 per cent in a year, these are errors of 30 and 84 per cent. The border is reached when mistaken trades last 5.7 years.
+
+- *Conditions.* There is one asset. News trickles in as a Brownian motion, and so do the new mistaken trades, independently of it. Those who make them do not react to what they lose. The public sees only the sum of all positions, the price is its best estimate, and it knows how strongly correctors trade together. Correctors are small, know the value and look ahead.
+- *Where it fails.* If the public also has a signal from outside, one that alone would hold the error at $\frac{\Sigma}{d}$, the state without correctors lasts only if $g\chi\ge d$. For correctors who are judged at every moment the border is lower, at one eighth.
+- *Where.* Section 6.4.4. The proof is that of Theorem 8.1 in [*When correction stops*](background/when-correction-stops.pdf).
+
+### Slow on purpose
+
+If news comes in jumps of which the public is not told, one trader who alone sees them leaves an error in every equilibrium, however cheap trading is. The jumps are independent, the trader does not mind risk, and the value returns to its mean. That an equilibrium exists we know only for a value that switches between two levels at equal rates. A second trader who knows the same can make accurate prices possible again. That one trader may leave a lasting error was known for some smooth news (Sadzik and Woolnough, *Journal of Economic Theory*, 2021).
+
+- *Where.* Section 6.4.5. The proof is that of Theorem 9.1 in [*When correction stops*](background/when-correction-stops.pdf). It gives no size for the error that is left, so there is no formula here.
 
 ## What is open
 

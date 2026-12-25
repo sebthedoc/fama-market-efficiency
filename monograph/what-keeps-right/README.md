@@ -163,7 +163,7 @@ $$
 \frac{d}{d+h}\thinspace v\le p\le\frac{d}{d-h}\thinspace v
 $$
 
-With $d=0.25$ they are 88 and 116. If $h\ge d$, there is no upper limit, and the lower one stays. That a contract without a fixed end has a finite price only while the cost of holding stays below the rate of payment is known for perpetual futures (Ackerer, Hugonnier and Jermann, 2024, a working paper). If nothing is ever paid and the error is not expected to change, every price can stand.
+With $d=0.25$ they are 88 and 116. If $h\ge d$, there is no upper limit, and the lower one stays. That a contract without a fixed end has a finite price only while the cost of holding stays below the rate of payment is known for perpetual futures (Ackerer, Hugonnier and Jermann, *Mathematical Finance*; we used the working paper of 2024). If nothing is ever paid and the error is not expected to change, every price can stand.
 
 - *Conditions.* Everybody knows the value. Interest is zero, nobody minds risk, and the cost comes on top of any return that people ask for. It falls on what is bought and on what is sold short. If the day is unknown, the price is not expected to grow beyond every limit.
 - *Where.* Section 4.3.13. The proof is Theorem 3.1 in [*What helps*](../what-helps/background/what-helps.pdf).

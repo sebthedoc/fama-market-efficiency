@@ -32,12 +32,65 @@ Much speaks against calling the fall of a rule learning. Rules that were mined f
 
 ## What we bring
 
-The first point is a reading. The next two are sums in simple models, which no human referee has examined, and the last is computed from published tables.
+The first point is a reading. The next two are results in simple models, and no human referee has examined their proofs. The last is computed from published tables. Only the two results in the middle have formulas.
 
-- *Evidence and its speed.* A rule that can be tried on many shares every month gives evidence much faster than a shared mistake about a whole industry, which is tried once, over a decade. The next time the industry is another and many of the people are new. So markets seem to us to learn rules, and to learn a way of erring more slowly or not at all. Even so, twenty years are slow evidence for a single rule, and a clearer picture comes only from many rules together. Evidence is needed and is not enough: some rules went on earning for decades. The thought is near to what is called Samuelson's dictum, that markets are better at the price of one share against another than at the level of them all.
-- *Moving money cannot create an opinion.* Suppose that all investors value a share between 10 and 40 per cent too high. However much money moves from the worst of them to the best, the price ends no closer to the value than 10 per cent above it. This is plain and adds little to the works on selection. It holds only while the price is an average of the opinions held. Where people also learn from prices, a market can know more than its best member ([Dindo and Massari, 2020](https://doi.org/10.3982/TE3924); not read for this chapter).
-- *With new money the error does not go away.* Let new mistaken money arrive each year, let the mistaken lose what their own error costs them, and let each unit of their money that is left over move the price equally. Then their money settles where the losses equal the intake. The error grows with the square root of the intake: to halve it, the intake must fall to a quarter. The number of people does not count, nor how alike they are, as long as no limit on the mistaken money that the crowd can hold binds first. Settling can take decades: in one example, about 21 years to get two thirds of the way. The conditions are those of the short answer, and the sum follows average losses. It covers no lasting mistake in one direction. It does not follow who gains what the mistaken lose, so it cannot say whether correctors would grow and remove the error. It has not been tested.
-- *How long eleven known rules went on earning.* We computed from published tables how much of its first gain each kept in the twenty years after it became known, or as many as have passed, before costs. The shares run from 14 to 218 per cent, with errors so large that only the two ends of the order mean anything, and even they are a hint. We chose the rules, and they are no sample.
+### Evidence and its speed
+
+A rule that can be tried on many shares every month gives evidence much faster than a shared mistake about a whole industry, which is tried once, over a decade. The next time the industry is another and many of the people are new. So markets seem to us to learn rules, and to learn a way of erring more slowly or not at all. Even so, twenty years are slow evidence for a single rule, and a clearer picture comes only from many rules together. Evidence is needed and is not enough: some rules went on earning for decades. The thought is near to what is called Samuelson's dictum, that markets are better at the price of one share against another than at the level of them all. This is a reading of the works in the chapter and no theorem (Section 11.9.4).
+
+### Moving money cannot create an opinion
+
+Suppose that all investors value a share between 10 and 40 per cent too high. However much money moves from the worst of them to the best, the price ends no closer to the value than 10 per cent above it. This is plain and adds little to the works on selection.
+
+In symbols, let $v$ be the value that the public information gives, and let $p_t$ be the price at the time $t$. Let $L$ be the lowest and $U$ the highest of the values that investors hold to be right. If these opinions stay as they are, then at every time
+
+$$
+\lvert p_t-v\rvert\ge\max(L-v,\enspace v-U,\enspace 0)
+$$
+
+in whatever way the money moves among them. In the example $v=100$, $L=110$ and $U=140$, so the price is never less than 10 above the value. If opinions change, the same holds at each time with the lowest and the highest opinion of that time.
+
+- *Conditions.* The price is an average of the opinions held, with weights that are not below zero and add up to one. For several shares at once the range from $L$ to $U$ becomes the set of all averages of the opinions.
+- *Where it fails.* Where people also learn from prices, a market can know more than its best member ([Dindo and Massari, 2020](https://doi.org/10.3982/TE3924); not read for this chapter). And if $v$ lies between $L$ and $U$ the limit is zero and says nothing.
+- *Where.* Section 11.9.1. The proof is Proposition 9.1 in [*A billion investors*](../going-wrong/background/a-billion-investors.pdf).
+
+### With new money the error does not go away
+
+Let new mistaken money arrive each year, let the mistaken lose what their own error costs them, and let each unit of their money that is left over move the price equally. Then their money settles where the losses equal the intake. The error grows with the square root of the intake: to halve it, the intake must fall to a quarter. The number of people does not count, nor how alike they are, as long as no limit on the mistaken money that the crowd can hold binds first.
+
+In symbols, let $A_t$ be the mistaken money in the year $t$, and let $I$ be the new mistaken money that arrives in a year. A person's mistake about the value is typically of the size $\sigma$, any two mistakes have the correlation $\rho$, and $H$ is the sum of the squares of the shares that people have in the money. Each unit of mistaken demand moves the price by $\lambda$. If the loss of each year is put at its mean, then
+
+$$
+A_{t+1}=A_t+I-\lambda\sigma^{2}qA_t^{2}
+$$
+
+$$
+q=(1-\rho)H+\rho
+$$
+
+The last part of the first line is what the mistaken lose. If $I\gt 0$ and $\lambda\sigma^{2}qI\lt 1$, there is a steady amount of mistaken money, to which $A_t$ returns from nearby:
+
+$$
+\bar{A}=\sqrt{\frac{I}{\lambda\sigma^{2}q}}
+$$
+
+At this amount the average gap between price and value is
+
+$$
+\sqrt{\frac{2\lambda I}{\pi}}
+$$
+
+Neither $\sigma$ nor $\rho$ nor $H$ is left in it. The more alike people are, the faster they lose, and the less of their money is there at any time. An example: each million moves the price by 0.1 per cent, so $\lambda=0.001$, and 16 million arrive each year. The average gap is then 10 per cent, and with 4 million a year it is 5. If nothing arrives, the gap falls to zero in time, as long as the mistaken do not lose more than all they have in the first year.
+
+Settling can take decades: in one example, about 21 years to get two thirds of the way. That is for the intake of 16 million, mistakes of typically 30 per cent, all people erring alike, and a start without any mistaken money.
+
+- *Conditions.* There are no correctors. The mistakes are normally distributed with mean zero and drawn anew each year, always with the same $\sigma$, $\rho$ and $H$. Every position is closed at the value $v$ after one year. The money that people expose to their mistake is given, and their demand grows in proportion to the mistake.
+- *Where it fails.* The sum follows average losses. It covers no lasting mistake in one direction. It does not follow who gains what the mistaken lose, so it cannot say whether correctors would grow and remove the error. It has not been tested. In a simulation with chance in the losses the average gap was within half a per cent of the formula, as long as people were not very alike and $\lambda\sigma^{2}qI$ was small. If all share one mistake and that number is 0.04, the gap is about 5 per cent below the formula.
+- *Where.* Section 11.9.2. The proof is Proposition 9.2 in [*A billion investors*](../going-wrong/background/a-billion-investors.pdf).
+
+### How long eleven known rules went on earning
+
+This is computed and no theorem. We computed from published tables how much of its first gain each kept in the twenty years after it became known, or as many as have passed, before costs. The shares run from 14 to 218 per cent, with errors so large that only the two ends of the order mean anything, and even they are a hint. We chose the rules, and they are no sample. This is Section 11.7.4.
 
 ## What is open
 

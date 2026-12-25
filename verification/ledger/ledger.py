@@ -3,7 +3,7 @@
 
 Look before you verify. An item that is verified and has not changed since is not verified again.
 
-  ledger.py check ITEM [ITEM ...]     state of items; exit code 0 if every one is verified and unchanged
+  ledger.py check ITEM [ITEM ...]     state of items; exit code 0 if none of them needs a reading by the rule (see the states below)
   ledger.py todo ITEM [ITEM ...]      only the items that still need a verification, one per line; where only a changed
                                       part needs reading, the place follows the name
   ledger.py list [--state STATE] [--text WORDS]
@@ -13,12 +13,15 @@ Look before you verify. An item that is verified and has not changed since is no
   ledger.py validate                  check the whole ledger
   ledger.py table                     rewrite TABLE.md
 
-States: verified; changed (verified, but the text or program is no longer the same); 'repaired, not read again' (the
+States: verified; 'passed, not tied to the public text' (as verified, but no record that counts
+has the fingerprint of a public text or program, so a later change would not be noticed); changed (verified, but the text
+or program is no longer the same); 'repaired, not read again' (the
 change asked for is in the text, nobody has read it); withdrawn; open (the text is unchanged, or it is not known);
 'not found in the published text' (the published sources were searched and have no
 counterpart of what the finding is about; this does not say that it was once published and removed, which is
 withdrawn); partial (not all was checked); repair and failed (a bad verdict that has not been followed up yet); none.
-'repaired, wording only' and 'not found in the published text' need no reading.
+'repaired, wording only', 'not found in the published text' and 'passed, not tied to the public text' need no reading.
+A record with the public fingerprint, made after a comparison of the texts, moves an item from this last state to verified.
 The outcome 'not found in the published text' needs 'where' to say what was searched. 'not known' is for what was not searched.
 A follow-up is the field 'after' {outcome, where, scope} of a record, or the same in after.json for older records.
 The last record of each kind counts, so that a later check of one kind does not hide a finding of another.
@@ -35,12 +38,13 @@ OUTCOMES = {'changed as asked, not read again': 'repaired, not read again', 'cha
             'removed or withdrawn': 'withdrawn', 'still in the text unchanged': 'open',
             'nothing to change in the text': 'partial', 'not known': 'open',
             'not found in the published text': 'not found in the published text'}
+NOWHERE = 'passed, not tied to the public text'
 SCOPES = {'statement', 'proof', 'number', 'wording'}
-RANK = ['open', 'failed', 'repair', 'changed', 'partial', 'repaired, not read again', 'repaired, wording only', 'not found in the published text', 'withdrawn', 'verified']
+RANK = ['open', 'failed', 'repair', 'changed', 'partial', 'repaired, not read again', 'repaired, wording only', 'not found in the published text', 'withdrawn', NOWHERE, 'verified']
 NEED = ['item', 'title', 'kind', 'when', 'by', 'verdict', 'statements', 'version', 'targets', 'backfilled']
 
 
-DONE = ('verified', 'withdrawn', 'repaired, wording only', 'not found in the published text')
+DONE = ('verified', 'withdrawn', 'repaired, wording only', 'not found in the published text', NOWHERE)
 
 
 def records():
@@ -158,11 +162,19 @@ def latest(rs):
     return list(k.values())
 
 
+def in_public(r):
+    """Whether a record has a fingerprint that fits a text or program published here as it is today."""
+    return any(t.get('sha256') and t.get('repo') != 'working' and t['sha256'] in fingerprints(t['file'], t.get('label')) for t in r['targets'])
+
+
 def state(rs):
-    """State of one item: the worst among the last records of each kind. A record counts for what its own targets were."""
+    """State of one item: the worst among the last records of each kind. A record counts for what its own targets were.
+    An item that would be verified, but has no public fingerprint in any of these records, is told apart."""
     if not rs:
         return 'none'
-    return min((one_state(r) for r in latest(rs)), key=RANK.index)
+    last = latest(rs)
+    s = min(map(one_state, last), key=RANK.index)
+    return NOWHERE if s == 'verified' and not any(map(in_public, last)) else s
 
 
 def grouped():

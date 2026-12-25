@@ -32,14 +32,87 @@ What we bring is a limit to our own theory of wrong prices. For every account of
 
 ## What we bring
 
-These are sums with invented numbers, reasons in words, and choices about what to call an error. There is no new theorem among them, and no human referee has examined the older texts in which they stand.
+These are sums with invented numbers, reasons in words, and choices about what to call an error. There is no new theorem among them, and no human referee has examined the older texts in which they stand. So the formulas here are definitions and school sums, and only the use that we make of them is ours.
 
-- *One share and two stories.* A share pays 5 at the end of the year, the payment grows by 2 per cent a year, and to people who ask for 7 per cent it is worth 100. It costs 120, a year later 118.2, and then 117.1. In the first story the buyers believe in growth of about 2.8 per cent and slowly find out. In the second they know exactly what will be paid, and are content to earn 2.7 per cent in the first year, 3.4 in the second and 4.1 in the third. Every price and every payment is the same. Only what the buyers expected differs, and no price shows it.
-- *The same holds for our own theory.* For every account of ours in which a movement is an error that fades, we found such a second story. That some discount fits any prices that leave no profit without risk, and some set of mistaken beliefs as well, was known ([Cochrane, 2011](https://doi.org/10.1111/j.1540-6261.2011.01671.x)).
-- *Four matters on which we have nothing to add to the dispute.* They are the level of a whole stock market; high returns after low prices; shares that earn more than others and move together; and two claims on the same payments that are held by separate crowds, as with the Chinese shares that people at home and foreigners could each buy only in their own kind. The third point is not ours ([Kozak, Nagel and Santosh, 2018](https://doi.org/10.1111/jofi.12612), read in a draft of 2017).
-- *Where the second story stops.* A ticket that can pay 10 at the most, and brings nothing else, is too dear at 12, however people feel about risk. Two notes with the same payments from the same debtor cannot both be right at 95 and 90, if anybody may buy or sell either of them at no cost and without a limit. Both places are long known. In a third the story is only strained: small bets that have nothing to do with good and bad times.
-- *What we count as error.* If people ask for pay because they dislike the risk of betting against a mistake, we count that pay as part of the error and not of the value. The same holds for what dealers ask because others who may hold the claim have not come. Those who build models of such dealers call the price right. The two uses of words differ, and not the facts.
-- *What our theory has not passed.* To get past the two stories one needs something that is seen apart from the price. A theory can help by saying more than it was built to say, so that it can fail. One prediction of ours, for closed-end funds, was written down before the figures were collected, and it failed. A rule for the size of visible errors (those relative to what is public) was held against seven published cases, which we set apart only afterwards. They are too few to tell it from a simpler rule. None of the cases that we took can test what we say about the size of hidden errors, those between the public's estimate and what better information would show.
+### The value in symbols
+
+Let $D_{t+s}$ be the payment that a claim makes $s$ years after the date $t$, and let $I_t$ be the information relative to which the price is judged. The discount factor $m_{t,t+s}$ says what one unit of money at that later time, in that state of the world, is worth today. The value given $I$ is
+
+$$
+V_t(I)=\mathbb{E}\left[\sum_{s\ge 1}m_{t,t+s}\thinspace D_{t+s}\mid I_t\right]
+$$
+
+The price $P_t$ is right relative to $I$ if $P_t=V_t(I)$, and its error is $P_t-V_t(I)$. The formula is the usual one of the field and not ours.
+
+If the required return is $R$ for ever, and the payment is expected to grow at the rate $g$ for ever, with $g\lt R$, this becomes an old sum (LeRoy, *The New Palgrave Dictionary of Economics*, 2008, read in a draft, has it for payments that are certain)
+
+$$
+V_t=\frac{\mathbb{E}\left[D_{t+1}\mid I_t\right]}{R-g}
+$$
+
+For a payment of 5, growth of 2 per cent and a required return of 7 per cent it gives $\frac{5}{0.07-0.02}=100$.
+
+- *Conditions.* The factor $m$ is the one that people who may hold the claim would use together if none of them were mistaken, forced to trade or merely absent, with the wealth and the feelings about risk that they have today. It is stated apart from the price. Only payments stand in the sum, and no price at which the claim could be sold on.
+- *Where.* Sections 2.1.2, 2.2.1 and 2.2.5 of the chapter.
+
+### One share and two stories
+
+A share pays 5 at the end of the year, the payment grows by 2 per cent a year, and to people who ask for 7 per cent it is worth 100. It costs 120, a year later 118.2, and then 117.1. In the first story the buyers believe in growth of about 2.8 per cent and slowly find out. In the second they know exactly what will be paid, and are content to earn 2.7 per cent in the first year, 3.4 in the second and 4.1 in the third. Every price and every payment is the same. Only what the buyers expected differs, and no price shows it.
+
+In symbols, what the owner earns in the year after $t$ is
+
+$$
+r_{t+1}=\frac{D_{t+1}+P_{t+1}}{P_t}-1
+$$
+
+In both stories this is $\frac{5+118.2}{120}-1$ in the first year, which is 2.7 per cent. The first story keeps $R$ at 7 per cent and lets the buyers believe in a growth $\hat{g}$ that is too high. On the first day
+
+$$
+120=\frac{5}{0.07-\hat{g}}
+$$
+
+so $\hat{g}$ is about 2.8 per cent. The buyers expect 7 per cent and are disappointed. The second story keeps the growth at 2 per cent and lets the required return of each year be just the $r_{t+1}$ that then comes. The buyers expect 2.7 per cent and get it. Prices and payments fix $r_{t+1}$, and say nothing about what was expected.
+
+- *Conditions.* It is a school sum. In the first story half of the excess of the price, counted in per cent of the value, goes every three years. In the second the numbers 2.7, 3.4 and 4.1 are worked out from the price. So they tell a story, and do not show that the price is right: for that one would have to show apart from the price why the buyers were content with so little.
+- *Where.* Section 2.6.1. The sum is also in Section 8.1 of [*Pay for risk, or a mistake?*](background/pay-for-risk-or-a-mistake.pdf). It is arithmetic and no theorem.
+
+### The same holds for our own theory
+
+For every account of ours in which a movement is an error that fades, we found such a second story. That some discount fits any prices that leave no profit without risk, and some set of mistaken beliefs as well, was known ([Cochrane, 2011](https://doi.org/10.1111/j.1540-6261.2011.01671.x)). This is Section 2.6.1. It is argued in words, in Section 8.3 of [*Pay for risk, or a mistake?*](background/pay-for-risk-or-a-mistake.pdf), and not proved.
+
+### Four matters on which we have nothing to add to the dispute
+
+They are the level of a whole stock market; high returns after low prices; shares that earn more than others and move together; and two claims on the same payments that are held by separate crowds, as with the Chinese shares that people at home and foreigners could each buy only in their own kind. The third point is not ours ([Kozak, Nagel and Santosh, 2018](https://doi.org/10.1111/jofi.12612), read in a draft of 2017). This is Section 2.6.2.
+
+### Where the second story stops
+
+A ticket that can pay 10 at the most, and brings nothing else, is too dear at 12, however people feel about risk. Two notes with the same payments from the same debtor cannot both be right at 95 and 90, if anybody may buy or sell either of them at no cost and without a limit. Both places are long known. In a third the story is only strained: small bets that have nothing to do with good and bad times.
+
+Neither formula is ours. In symbols, let a claim make one payment $D$, never more than $D_{\max}$, and let $m$ be the discount factor for that day. In bad times $m$ may well be above one. But if a sure unit of money on that day is worth no more than a unit today, that is, if $\mathbb{E}[m]\le 1$, then every right price obeys
+
+$$
+P=\mathbb{E}[mD]\le D_{\max}\thinspace\mathbb{E}[m]\le D_{\max}
+$$
+
+With $D_{\max}=10$ no such $m$ makes 12 a right price. For two claims with the same payment $D$, held by the same people, the same $m$ stands in both prices $P_1$ and $P_2$:
+
+$$
+P_1-P_2=\mathbb{E}[mD]-\mathbb{E}[mD]=0
+$$
+
+So no pay for risk explains a gap of 5 between them.
+
+- *Conditions.* For the ticket: a sure unit of money later is worth no more than one today, so that interest is not below zero, and holding it brings nothing but the payment. For the two notes: the same payments on the same days whatever happens, and anybody may hold or sell either, at no cost and without a limit.
+- *Where it fails.* If some people may hold only the one note and others only the other, each group can have an $m$ of its own, and both prices may be right for those who pay them.
+- *Where.* Sections 2.1.4 and 2.6.3, in words. The formulas only write them out.
+
+### What we count as error
+
+If people ask for pay because they dislike the risk of betting against a mistake, we count that pay as part of the error and not of the value. The same holds for what dealers ask because others who may hold the claim have not come. Those who build models of such dealers call the price right. The two uses of words differ, and not the facts. These are Sections 2.2.5, 2.3.4 and 2.6.3.
+
+### What our theory has not passed
+
+To get past the two stories one needs something that is seen apart from the price. A theory can help by saying more than it was built to say, so that it can fail. One prediction of ours, for closed-end funds, was written down before the figures were collected, and it failed. A rule for the size of visible errors (those relative to what is public) was held against seven published cases, which we set apart only afterwards. They are too few to tell it from a simpler rule. None of the cases that we took can test what we say about the size of hidden errors, those between the public's estimate and what better information would show. This is Section 2.6.3.
 
 ## What is open
 

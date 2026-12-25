@@ -10,8 +10,8 @@ that nothing is verified twice and everybody can see what is not verified.
 ## The rule
 
 1. Before any verification: `python3 verification/ledger/ledger.py todo ITEM ...`. Only the items that it prints are verified.
-2. An item that is `verified` is not verified again. It returns to the list only when its text or program changes (the
-   ledger notices, by a fingerprint of the statement with its proof, or of the program), when a result on which it rests
+2. An item that is `verified`, or `passed, not tied to the public text`, is not verified again. It returns to the list only when its text or program changes (for a
+   `verified` item the ledger notices, by a fingerprint of the statement with its proof, or of the program; for the other state nobody is told, so compare the texts before you build on such an item), when a result on which it rests
    turns out false, or when an error is found in it.
 3. After the verification the record is added at once, also when the verdict is bad.
 4. A repair is verified for the changed part only.
@@ -23,7 +23,8 @@ that nothing is verified twice and everybody can see what is not verified.
 
 | State | Meaning |
 |---|---|
-| `verified` | the last record of each kind is a pass and the text is unchanged |
+| `verified` | the last record of each kind is a pass, or its finding was corrected and read again, and the public text or program with a fingerprint is unchanged |
+| `passed, not tied to the public text` | the same verdicts, but no record that counts has the fingerprint of a public text or program, so the ledger cannot tell whether the text has changed since; `todo` does not print it. A record with the public fingerprint, made after a comparison of the texts, makes it `verified` |
 | `changed` | passed, but the text or program is no longer the same |
 | `repaired, not read again` | the change asked for is in the text; nobody has read it. `todo` prints it: read the changed part only |
 | `repaired, wording only` | only wording was changed, no statement, proof or number; needs no reading, `todo` does not print it |

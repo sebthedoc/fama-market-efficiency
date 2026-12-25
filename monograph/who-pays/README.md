@@ -36,12 +36,144 @@ Small investors do not always lose. American shares that they buy heavily do bet
 
 The limits are proved in models, and the comparison of two kinds of secret is partly computed. No human referee has examined the proofs, and nothing here has been tested. In these models the price is right relative to public information, so every error is hidden. Nobody asks for pay for risk, and there is no interest. Where the public is mistaken there are gains from visible errors besides, which no limit here counts.
 
-- *A limit for a contract that pays one dollar or nothing.* Say that it starts at 50 cents, and that the part of the others' net purchase that nobody could foresee is typically 1,000 contracts. Just before the outcome is known, the average squared miss has fallen from 0.25 to 0.16. Then all who know have earned at most 300 dollars on average, before fees. With a perfect last price it would be 500 (invented numbers). So cleverness raises the limit only as far as it makes the last price surer. The conditions are those of the short answer. The limit fails for somebody who learns of the orders of others before they arrive, and where the price is not the best public forecast. That such gains can be read from how price and orders move together was known, from Kyle for one trader and as a measure from Kadan and Manela (preprint, 2026). Ours is the limit for all who know together, whatever they know.
-- *A second limit, from the noise alone.* If a largest size of the noise is fixed beforehand, then at a first price of 50 cents all who know gain on average no more than 0.399 times that size. In the example, with a largest size of 1,000 contracts, that is 399 dollars, and then nobody reaches the 500 of the first limit. Without such a cap this is false.
-- *News that keeps arriving.* For the value of a firm there is a limit per unit of time, for noise of the same strength at all times. It fails for somebody who sees the value even a moment ahead, and where the uninformed trade against the news. Chapter 4 has it.
-- *A secret that moves in steps pays less and less.* Let a value switch now and then between two levels. As the price gets nearly right, what the secret can earn falls to nothing. If the value drifts all the time, a price that is nearly right keeps paying. This needs noise that has nothing to do with the path of the value, and that nobody foresees that path. It does not say how large the error in a market will be.
-- *Rare great news brings little.* If a firm's value is out of the ordinary one time in ten, at most 0.69 of the limit that its variance would allow can be taken. At one time in a thousand it is at most 0.12. The reason is that one strong push in the orders says that the event has happened. This is an average over the waiting: on the day of a surprise the gain can be large.
-- *An insider need leave no trace in the total of all orders.* If there is one insider, and the cost of an order grows with its square, then in every equilibrium of the model the insider's orders cannot be foreseen, and the total shows no trend and no rhythm. With costs of another form this can fail.
+Each result stands first in words and then in symbols.
+
+### The market in symbols
+
+The value at the time $t$ is $\mu_t$. All who know together order $X_t$ per unit of time. The orders of the others are the noise $\sigma_z\thinspace dZ_t$, where $Z$ is a Brownian motion (small independent pushes, one after the other) and $\sigma_z$ is its strength. The public sees the total flow of orders $Q$, and may see more:
+
+$$
+dQ_t=X_t\thinspace dt+\sigma_z\thinspace dZ_t
+$$
+
+The price $p_t$ is the best estimate of the value that the public can make from its record. The mean square of the error $\mu_t-p_t$ is $V$, and $V_0$ is what it would be if nobody traded on information. The orders have finite mean squares. The noise is news to everybody, also to somebody who knows the whole path of the value and everything that the traders and the public know.
+
+The results differ in what trading costs. The limits count gains before any fees and costs, so they hold whatever trading costs. Of the last two results, the one on a single fact needs that trading is free, and the one on orders that cannot be foreseen needs a cost that grows with the square of the order.
+
+### A limit for a contract that pays one dollar or nothing
+
+Say that it starts at 50 cents, and that the part of the others' net purchase that nobody could foresee is typically 1,000 contracts. Just before the outcome is known, the average squared miss has fallen from 0.25 to 0.16. Then all who know have earned at most 300 dollars on average, before fees. With a perfect last price it would be 500 (invented numbers). So cleverness raises the limit only as far as it makes the last price surer. The conditions are those of the short answer. The limit fails for somebody who learns of the orders of others before they arrive, and where the price is not the best public forecast. That such gains can be read from how price and orders move together was known, from Kyle for one trader and as a measure from Kadan and Manela (preprint, 2026), who also bound the gain by the product of the movements of prices and of orders. Ours is the limit for all who know together, whatever they know.
+
+In symbols, let the outcome $Y$, one or nothing, be paid at the date $H$. The strength of the noise may now change with time, and its size over the whole life of the contract is $S$, where
+
+$$
+S^{2}=\mathbb{E}\int_{0}^{H}\sigma_z(t)^{2}\thinspace dt
+$$
+
+Let $M_0$ and $M_1$ be the mean of $(Y-p)^{2}$ at the start and just before the payment, and let $G$ be the expected gain of all who know together, before fees. Then
+
+$$
+G\le S\sqrt{M_0-M_1}
+$$
+
+With $S=1000$, $M_0=0.25$ and $M_1=0.16$ this is 300 dollars, and with $M_1=0$ it is 500.
+
+- *Conditions.* The price is the best public forecast. The public sees how strong the noise is, and the noise is new also to those who know the outcome and all private records. Orders are placed at a rate and not in single blocks, and $S$ and the average amount ordered are finite. The noise may react to prices, to news and to past trades.
+- *Where it fails.* If somebody learns of the orders of others before they arrive, or if the price is not the best public forecast.
+- *Where.* Section 10.7. The proof is Theorem 3.2 (i) in [*Who wins, and what can be seen from outside*](background/who-wins.pdf).
+
+### A second limit, from the noise alone
+
+If a largest size of the noise is fixed beforehand, then at a first price of 50 cents all who know gain on average no more than 0.399 times that size. In the example, with a largest size of 1,000 contracts, that is 399 dollars, and then nobody reaches the 500 of the first limit. Without such a cap this is false.
+
+In symbols, let the strength of the noise never exceed a cap $\bar{\sigma}(t)$ that is fixed in advance, and let
+
+$$
+\bar{S}^{2}=\int_{0}^{H}\bar{\sigma}(t)^{2}\thinspace dt
+$$
+
+If the first price is $p_0$, a number between zero and one, then
+
+$$
+G\le\bar{S}\thinspace\varphi\left(\Phi^{-1}(p_0)\right)
+$$
+
+where $\varphi$ is the density of the normal distribution and $\Phi$ its distribution function. The factor behind $\bar{S}$ is 0.399 at $p_0=0.5$ and 0.175 at $p_0=0.1$.
+
+- *Conditions.* Those of the limit before, and the cap.
+- *Where it fails.* If the size of the noise may depend on the price without a cap. When the others stop trading as the price comes near to zero or one, somebody who knows the outcome can take more.
+- *Where.* Section 10.7. The proof is Theorem 3.2 (ii) in [*Who wins, and what can be seen from outside*](background/who-wins.pdf).
+
+### News that keeps arriving
+
+For the value of a firm there is a limit per unit of time, for noise of the same strength at all times. It fails for somebody who sees the value even a moment ahead, and where the uninformed trade against the news. Chapter 4 has it. For one trader who knows one normally distributed value, that the gain is the noise times a measure of what there is to know is in Kyle (1985).
+
+In symbols, let news add variance to the value at the rate $\Sigma$, and let the value return to its usual level at the rate $a$. Let $\Pi$ be what all who know take in together per unit of time, on average over a long time and before their costs. Then
+
+$$
+\Pi\le\sigma_z\sqrt{\Sigma-2aV}
+$$
+
+If the price is nearly right, $V$ is near zero, and the limit is near its highest point, $\sigma_z\sqrt{\Sigma}$.
+
+- *Conditions.* The market is that of the symbols above, with $\sigma_z$ the same at all times. The news may be of any kind, also in jumps. Nobody can tell which way the value will move next, apart from the pull to its level. The error at the start has a finite mean square, and the averages over a long time exist.
+- *Where.* Section 10.7, and Section 4.3.8 in Chapter 4. The proof is Theorem 3.1 in [*Who wins, and what can be seen from outside*](background/who-wins.pdf).
+
+### A secret that moves in steps pays less and less
+
+Let a value switch now and then between two levels. As the price gets nearly right, what the secret can earn falls to nothing. If the value drifts all the time, a price that is nearly right keeps paying. This needs noise that has nothing to do with the path of the value, and that nobody foresees that path. It does not say how large the error in a market will be. That a gain is limited by the root of the error times the information gained is an idea from the study of learning by trial (Russo and Van Roy, *Journal of Machine Learning Research*, 2016; Min and Russo, in a conference volume of 2023, for an unknown that changes). In another model of a market, that of Glosten and Milgrom, bounds of an insider's gain by information were known (Touzo, Marsili and Zagier, *Journal of Statistical Mechanics*, 2021; Carmier, a preprint of 2022, [arXiv 2209.15429](https://arxiv.org/abs/2209.15429)). For a trader in a flow of orders we are not aware of an earlier bound that joins the error of the price with the rate of new secrets.
+
+In symbols, let the value take finitely many levels and change $J$ times per unit of time on average. For all strategies, as the error $V$ goes to zero, $\Pi$ is at most
+
+$$
+\sigma_z\sqrt{2JV\ln\frac{1}{V}}
+$$
+
+times a factor that tends to one. This falls to nothing with $V$. In an example a value of 110 or 90 switches about once a year. When the typical error falls from 5.5 dollars to 2.1 and to 0.6, a simple rule earns 1.23, then 0.69 and then 0.26 a year, in units of the noise times 10 dollars. The most that anybody can earn there may be higher. For a value that drifts, with the same spread and the same pull, the limit of the section before rises towards 2.00: that is the most that anybody can earn, so the two rows of figures are not to be compared with each other. These figures are computed.
+
+- *Conditions.* The value is stationary (its law is the same at all times). The noise after any date is independent of the whole path of the value and of what the traders know at that date. The traders know the future of the value no better than its past tells.
+- *Where it fails.* The formula speaks of small errors only. A value that both drifts and jumps keeps the gain alive.
+- *Where.* Section 10.8. The proof is Theorem 4.1 in [*Who wins, and what can be seen from outside*](background/who-wins.pdf).
+
+### Rare great news brings little
+
+If a firm's value is out of the ordinary one time in ten, at most 0.69 of the limit that its variance would allow can be taken. At one time in a thousand it is at most 0.12. The reason is that one strong push in the orders says that the event has happened. This is an average over the waiting: on the day of a surprise the gain can be large.
+
+In symbols, let the value be drawn afresh at random dates that come at the rate $a$. With the chance $\rho$ it is out of the ordinary, by the same amount up or down with equal chances, and otherwise it is at its usual level. Its variance is $V_0$. For every strategy and at every error
+
+$$
+\Pi\le 2\sigma_z\sqrt{aV_0\thinspace\rho\ln\left(1+\frac{1}{\rho}\right)}
+$$
+
+The variance alone would allow $\sigma_z\sqrt{2aV_0}$. The share of it that is left is
+
+$$
+\sqrt{2\rho\ln\left(1+\frac{1}{\rho}\right)}
+$$
+
+which is 0.69 at $\rho=0.1$ and 0.12 at $\rho=0.001$. It goes to nothing with $\rho$, although the variance stays the same.
+
+- *Conditions.* Those of the market and of the limit for news that keeps arriving, with $a$ above zero. The gain is counted before what trading costs. The value does not change between those dates, and its usual level is its mean. For other laws of the value the theorem has a longer formula.
+- *Where it fails.* If others have promised to trade at old prices, as with an option written long ago, a rare event can pay in full.
+- *Where.* Section 10.8. The proof is Proposition 5.1 in [*Who wins, and what can be seen from outside*](background/who-wins.pdf).
+
+### One fact earns a definite sum
+
+One trader who alone knows one fact, to be announced on a day that nobody can name, earns over the whole wait a sum that grows with the noise, with the size of the fact and with the square root of the mean wait. What pays for years is new knowledge, again and again. The model is that of Kyle. A random day was studied before us by Back and Baruch (*Econometrica*, 2004) for a fact with two outcomes, by Caldentey and Stacchetti (*Econometrica*, 2010) for a normal one, and by Çetin (*Finance and Stochastics*, 2018) for a fact with any law. Ours is that every equilibrium of a wide class gives the same gain.
+
+In symbols, let $V_0$ be the variance of the fact and let the announcement come at the rate $d$, so that the mean wait is $\frac{1}{d}$. In every equilibrium the trader earns, on average,
+
+$$
+G=\sigma_z\sqrt{\frac{V_0}{2d}}
+$$
+
+- *Conditions.* The fact is normally distributed and known from the start to one trader only. The announcement comes with the same chance at every moment, whatever happened before. Trading is free. The public sees the flow of orders and nothing else, and the price follows from the past flow by a rule. Rules are left out under which the price would swing without limit when the flow is nothing but noise.
+- *Where it fails.* With several who know, or with costs of trading, the sum is another.
+- *Where.* Section 10.8. The proof is Theorem 7.1 in [*Who wins, and what can be seen from outside*](background/who-wins.pdf).
+
+### An insider need leave no trace in the total of all orders
+
+If there is one insider, and the cost of an order grows with its square, then in every equilibrium of the model the insider's orders cannot be foreseen, and the total shows no trend and no rhythm. With costs of another form this can fail. For a single round of free trading, that the equilibrium price is the worst rule for the insider was known (Rochet and Vila, *Review of Economic Studies*, 1994), and Monteiro and Tourky (preprint, 2026) have for one normal value that every equilibrium takes the most that can be taken. What is added is trade that goes on, news of any kind, and the cost.
+
+In symbols, at every moment
+
+$$
+\mathbb{E}\left[X_t\mid Q_s,\enspace s\le t\right]=0
+$$
+
+- *Conditions.* There is one insider, the noise is unrelated to the value, and the public sees the flow of orders and nothing else. An order $x$ costs $\frac{x^{2}}{2T}$ with a fixed $T$. The price follows from the past flow by a rule that is the best estimate given what the insider does. The same rules are left out as for one fact. The news may be of any kind.
+- *Where it fails.* If trading is free, a part of the orders that can be foreseen earns nothing, but it is not ruled out. The theorem does not say that an equilibrium exists for each kind of news, and it does not speak of what can be seen in a single account.
+- *Where.* Section 10.8. The proof is Theorem 6.1 in [*Who wins, and what can be seen from outside*](background/who-wins.pdf).
 
 ## What is open
 
