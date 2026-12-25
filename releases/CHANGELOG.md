@@ -20,7 +20,7 @@ Wrong as printed in v53.1:
 - Chapters 7 and 13 spoke of 29 kinds of small gap. They are 29 gaps of seven kinds.
 - Section 3.7: shares for residents of China cost on average 422 per cent more than those for foreigners from April 1993 to December 2001, and not 420 from 1993 to 2000.
 - Chapters 7 and 12 said in places that the error is twice the capacity cost. It is the mean square of the error.
-- Chapters 6 and 11 said of experienced day traders in Taiwan that 95.3 per cent of those who had lost so far, and 96.4 of those who had won, traded again within twelve months. They did not say that this holds for those who had traded in the month before, and that it is counted anew each month. So it does not show that losers stay for years. It shows that they stop hardly more often than winners.
+- Chapter 6 said of experienced day traders in Taiwan that 95.3 per cent of those who had lost so far, and 96.4 of those who had won, traded again within twelve months. It did not say that this holds for those who had traded in the month before. Neither Chapter 6 nor Chapter 10 said that it is counted anew each month. So the figures do not show that losers stay for years. They show that losers stop only somewhat more often than winners.
 
 New:
 
