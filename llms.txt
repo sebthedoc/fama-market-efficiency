@@ -1,7 +1,5 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Aim: we seek one theory that explains both what drives market prices towards the right value and why they can still stay wrong for a long time. The project is never finished and is open to everybody: criticism, research, open data and computing resources are welcome through GitHub Issues.
->
 > Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v42.0`, 25 December 2026; start with `how-wrong/`. This edition has 1317 + 90 + 219 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 90 pages with its proof files, and 219 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the version DOI of `v41.0` is `10.5281/zenodo.25613552`; that of `v41.1` is `10.5281/zenodo.25614131`, that of `v41.2` `10.5281/zenodo.25614494`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
 
 ## New in v42.0: start here
