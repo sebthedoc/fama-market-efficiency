@@ -5,7 +5,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | State | Items |
 |---|---:|
 | failed | 5 |
-| repair | 16 |
+| repair | 17 |
 | verified | 21 |
 
 ## failed
@@ -33,6 +33,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `working:f5-phenomena/bubbles/TWO_OUTCOMES.md` | A visible error with two outcomes, sections 2 to 7 | own-derivation | 2026-12-25 09:29 | Claude Opus (as assigned; exact version not recorded) | partial | 1 |
 | `working:f5-phenomena/bubbles/birth/REPORT.md` | Start of a gap with steady sales, and a pool that grows | own-derivation | 2026-12-25 09:28 | Claude Opus 5.6 | partial | 1 |
 | `working:f5-phenomena/gaps/CANDLE.md` | Upper limit on how fast a visible gap can close | proof-read | 2026-12-25 09:39 | claude-opus-5-6 | pass-with-changes | 1 |
+| `working:f5-phenomena/gaps/scarce/CAP.md` | A cap on borrowing: position at most theta-bar times wealth | own-derivation | 2026-12-25 09:52 | claude-opus-5-6 | pass-with-changes | 1 |
 | `working:f5-phenomena/gaps/scarce/SCARCE.md` | When correctors' total wealth is short | proof-read | 2026-12-25 09:46 | claude-opus-5-6 | pass-with-changes | 1 |
 | `working:f5-phenomena/theory/CANDIDATE_J2.md#F6` | Directions: larger pushes and cheaper correctors lengthen the life of a visible gap, news risk shortens it | own-derivation | 2026-12-25 09:37 | Claude Opus 5.6 | pass-with-changes | 1 |
 | `working:f5-phenomena/theory/CANDIDATE_J2.md#statement-2` | Steady market, entry before seeing: a gap lives at most three times as long as its push | proof-read | 2026-12-25 09:25 | not recorded | partial | 1 |
