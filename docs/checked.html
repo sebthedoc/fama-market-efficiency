@@ -80,7 +80,18 @@
 <h2 id="who-does-what">Who does what</h2>
 <h3 id="the-ai-sessions">The AI sessions</h3>
 <p>The work is done by many sessions of AI models that run side by side. A session is one conversation of a model with a task, with access to files and programs. Some look for proofs, some try to break them, some read, some write the chapters, and some assemble the editions. Others lead: they divide the work, compare the reports and decide what has to be done again. All these roles are AI. <a href="swarm.html">How the swarm works</a> describes the technical side.</p>
-<p>Up to edition <code>v40.1</code> the models included Astra 6.2, Astra 6.3, Carbon and Fable 5.2, with smaller models of the Gemini, Claude and Codex families. That is what <a href="https://sebthedoc.github.io/the-price-of-being-right/method.html">an older page on how the work was built</a> says. Who did what in that time is not recorded there. For the checks in the ledger the picture is this:</p>
+<p>Models of three families have done this work: Gemini, Claude and GPT. Much of the theory comes from the time up to edition <code>v40.1</code>, and in the logs that we have of its last days most sessions ran on Gemini. The logs of one of our computers show these sessions on this project, up to the evening of 25 December 2026:</p>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>Family and model</th><th>21 to 23 December</th><th>24 and 25 December</th></tr></thead>
+<tbody>
+<tr><td>Gemini Helium</td><td><span class="phone-label">21 to 23 December: </span>1,289</td><td><span class="phone-label">24 and 25 December: </span>95</td></tr>
+<tr><td>Gemini Carbon</td><td><span class="phone-label">21 to 23 December: </span>63</td><td><span class="phone-label">24 and 25 December: </span>28</td></tr>
+<tr><td>Claude (Opus, Sonnet, Fable, Haiku)</td><td><span class="phone-label">21 to 23 December: </span>196</td><td><span class="phone-label">24 and 25 December: </span>493</td></tr>
+<tr><td>GPT Astra 6.3 and Terra 6.1</td><td><span class="phone-label">21 to 23 December: </span>41</td><td><span class="phone-label">24 and 25 December: </span>3</td></tr>
+</tbody>
+</table></div>
+<p>A session can be a short check or a day of work, so the table counts sessions and does not measure shares of the work. A Gemini session is put under the day it was last used, the others under the day they began. For Claude it includes the helper sessions that a session starts for itself. The logs of 14 to 20 December, when much of the older theory was written, are not on that computer and are not counted. By their own marks, changes in our working files of those days were made by Claude (Opus 5.5, Sonnet 5.5, Fable 5.2), Gemini and GPT Sol, but most changes carry no mark. An <a href="https://sebthedoc.github.io/the-price-of-being-right/method.html">older page on how the work was built</a> also names Astra 6.2.</p>
+<p>The ledger gives another picture, and it must not be read as a list of who did the work. It was begun on 25 December 2026, when most sessions were Claude, and older checks were entered afterwards from their reports, which often do not name the model:</p>
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>Model named as the reader</th><th>Records</th></tr></thead>
 <tbody>
@@ -90,10 +101,10 @@
 <tr><td>Claude Sonnet 5.5</td><td>170</td></tr>
 <tr><td>Claude, version not clear</td><td>84</td></tr>
 <tr><td>A model outside the Claude family</td><td>26</td></tr>
-<tr><td>Not recorded</td><td>3,894</td></tr>
+<tr><td>Model not named in the record</td><td>3,894</td></tr>
 </tbody>
 </table></div>
-<p>So 39 per cent of the records do not name the model, and where a model is named it is nearly always a Claude model. The records do not name the model that wrote the proof, only the one that read it. About a quarter of the changes to this repository name no model as co-author, and all others name a Claude model. A reader should therefore assume that writer and checker often came from the same family.</p>
+<p>So 39 per cent of the records do not name the model. That share is work of models that we cannot name from the record, and not work of no model. The records do not name the model that wrote the proof either, only the one that read it. This repository was opened on 23 December 2026, so its list of changes does not show who did the work before that. A reader should assume that writer and checker often came from the same family.</p>
 <h3 id="what-independent-means-here">What independent means here</h3>
 <p>When a record calls a reader independent, it means that the check was made in another session, by a session that did not write the text. Often the reader derived the result before looking at the proof. It does not mean another organisation, another person or, as a rule, another kind of model. Two sessions of the same model have been trained on the same material and can make the same mistake for the same reason. A second reading by such a session catches slips and missing conditions, as the figures below show. It is weaker evidence against an error that the model tends to make.</p>
 <h3 id="the-author">The author</h3>

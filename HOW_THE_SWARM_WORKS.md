@@ -172,7 +172,7 @@ Rules for heavy work: one thread for each process when several run side by side,
 
 ## Which models
 
-Up to edition `v40.1` models of several families took part, among them Astra, Gemini (with Carbon) and Claude. Since then the work has been done with Claude models in four sizes. Of the 250 sessions named above, 167 ran mainly on Opus 5.6, 77 on Sonnet 5.6, 4 on Fable 5.2 and 2 on Haiku 5.5.
+Models of three families have done the work: Gemini, Claude and GPT. In the logs of one computer, most sessions of 21 to 23 December 2026, before edition `v41.0`, ran on Gemini Helium ([the counts](HOW_IT_IS_CHECKED.md#the-ai-sessions)). Since then most of the work has been done with Claude models in four sizes, while Gemini models have made evaluations and searched the text for mistakes. Of the 250 sessions named above, 167 ran mainly on Opus 5.6, 77 on Sonnet 5.6, 4 on Fable 5.2 and 2 on Haiku 5.5.
 
 | Size | Used for |
 |---|---|
