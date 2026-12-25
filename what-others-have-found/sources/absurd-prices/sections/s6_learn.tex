@@ -1,0 +1,40 @@
+\section{Do markets learn? Why known patterns fade only in part}\label{sec:learn}
+
+A research paper reports a rule, say buying shares that have risen over the past year and selling those that have fallen, that earned 10 per cent a year in its data. After publication, how much is left? In the US evidence the answer is on average between a third and a little over half of that, not zero. That is the pattern to explain.
+
+\subsection{The measurements}
+
+A \emph{pattern} (often called an anomaly) is a rule for choosing shares that earned more than standard models of risk can account for. \citet{mcleanpontiff2016} re-made 97 such rules and report that returns were 26 per cent lower after the end of the original sample and 58 per cent lower after publication. The first gap limits the part that was luck of the data (at most 26); the difference, 32 points, they attribute to traders who read the research. These are the published abstract's figures. Our own reading is of the 2013 draft, which had 82 rules and reports 10 and 35 per cent; after publication, short sales and volume in the affected shares rose. Table~\ref{tab:decay} sets this against other studies.
+
+\begin{table}[htbp]\centering\small
+\caption{How much of a published return pattern survives}\label{tab:decay}
+\begin{tabular}{@{}L{3.4cm}L{5.0cm}L{4.9cm}@{}}\toprule
+Study & Sample & Finding \\ \midrule
+\citet{mcleanpontiff2016} & 97 US rules & $-26\%$ after sample, $-58\%$ after publication (abstract) \\
+\citet{jacobsmuller2020} & 241 rules, 39 markets (draft: 1980 to 2015) & Only the US declines reliably: $-38\%$ and $-37\%$ after sample, $-62\%$ and $-66\%$ after publication (equal and value weights) \\
+\citet{jkp2023} & Many factors, 93 countries & In the US, average alpha (return beyond market risk) after the original sample 47\% lower ($0.49$ to $0.26$ per cent a month) \\
+\citet{mengchen2026} & 210 US rules to 2024 & Pooled loss 47\%; kept 0.63 for rules published before 2000, 0.33 for 2010 to 2019 (imprecise) \\
+\citet{clz2025} & Published rules against 29{,}000 accounting ratios mined for large t-statistics & Both keep about 50\% after their samples \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why some and not all}
+
+Four explanations, each with a test.
+
+\emph{Informed trading, limited by cost.} Readers buy what the rule says to buy and sell the rest; the price moves until the gain no longer covers the cost of the trade, so costly rules keep more. McLean and Pontiff's published abstract reports that the surviving returns concentrate in shares that are risky on their own and hard to trade. Against it: outside the US there is no reliable decline although investors can trade there too \citep{jacobsmuller2020}; the authors answer that markets are segmented.
+
+\emph{Partly it was never there.} When hundreds of rules are tried, some will look good by chance. \citet{chenzimmermann2023} estimate this bias at only 10 to 15 per cent of the original returns. \citet{jkp2023} argue that most factors can be replicated (82 per cent by their method) and hold up abroad. So chance does not explain the large US decline.
+
+\emph{It was pay for risk.} A rule may earn more because it is riskier. Then publication should not remove it. But \citet{clz2025} find that rules with a risk-based theory keep no more than others. This speaks against the simplest version of the argument, and it cannot settle it, since a risk story can be found after the fact.
+
+\emph{Cheaper trading, not reading.} Returns to many US rules have also trended down as trading became cheaper, so publication is not cleanly separated from cost. The draft of \citet{mcleanpontiff2016} tests for trends and attributes the decline to publication; we did not find an agreed separation.
+
+Where optimists' error lasts for years and shares are hard to short, the pattern cannot simply be traded away, which is what the evidence of \citet{dkr2023} suggests for past winners. One study of 72 published rules finds that the year of publication explains 30 per cent of the differences in how much their Sharpe ratios fell afterwards, and that this rises to about 45 per cent with the number of operations needed to build the signal and its sensitivity to outliers \citep{falckrejthesmar2022} (arXiv version). The relation is fitted after the fact. We know of no study that states, for one pattern at the time it is published, how much of it will survive, with a number.
+
+\subsection{Do markets learn in general?}
+
+The old argument says that money moves from the wrong to the right, so wrong prices cannot last. The literature does not fully support it. \citet{blumeeasley2006} find that in complete markets those with correct beliefs take over, but not in general (working paper read in part). \citet{koganetal2006} show that traders whose views are irrational can lose nearly all their wealth and still move prices: survival and influence are different things (abstract of the working paper). Slow selection is a second problem. In a toy market with three strategies (value, trend and noise), \citet{scholl2021} find that the drift towards efficiency is very slow; they illustrate the difficulty with a general sum: telling apart a strategy with a Sharpe ratio (return per unit of risk) better by 0.1 from a buy-and-hold one of 0.5 would take about 400 years of data. Laboratory subjects do learn: bubbles shrink with repetition \citep{portersmith2003}; but a new shock brings them back \citep{hussametal2008} (abstract). In the warrants no learning was seen \citep{xiongyu2011}. Markets thus learn about \emph{a rule} when it is published and cheap to trade, more slowly or not at all about \emph{a way of erring}. That sentence is our own reading.
+
+\subsection*{How firm}
+Decline in the US after publication: firm in size (between a little under half and two thirds is lost), across three studies with different methods. Abroad: disputed. Why a particular rule keeps what it keeps: a few traits go with it, found after the fact; we know of no forecast. Whether markets learn about bubbles at all: weak evidence either way.

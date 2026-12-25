@@ -1,0 +1,28 @@
+\section{What stays after the order ends?}\label{sec:after}
+\subsection{A sum first}
+The fund of the introduction pushed the price up 0.2 per cent, say from 100.00 to 100.20. Its order is now done. A week later, the price might be 100.20 (all of it stays), 100.13 (two thirds), 100.08 (a part) or 100.00 (none). The difference is the whole question of this review in small: how much error does a trade without news leave behind, and for how long?
+
+\subsection{What is measured}
+\begin{table}[h]\centering\small
+\begin{tabular}{L{4.1cm}L{4.6cm}L{4.9cm}}\toprule
+Study & Result & How it was got\\\midrule
+\citet{bucci2018}, US institutions, 2007 to 2010 & at the end of the day about $2/3$ of the peak; next close about $4/5$ of that & read off prices, later orders in the same direction included\\
+same, second method & about half of the first day's value after some 50 days; a lasting level of 0.42 of the first day's value, about a third of the peak (fit error 0.01 only; 0.35 to 0.61 by size of firm) & a fitted model of how each order's effect fades (below)\\
+\citet{zarinelli2015}, US, 2007 to 2009 & on average falls to about $2/3$ of the peak; the level depends on how fast and how long the order ran & read off prices\\
+\citet{brokmann2015}, one firm's own orders, 2011 to 2013 & fades to zero or a small value over about ten days; the flat level seen in raw data is explained by later orders and by what the orders knew & fitted fading model that assumes impact to be quasi-linear, with the trading signal removed\\
+\citet{gomeswaelbroeck2015}, client orders of one software firm (draft of 2014) & orders that only invest or redeem money lose the whole move in about five days (27.3 bp at the peak, 0.9 bp at day 5; the gap between that return and the cost of execution has a standard error of 3.1); other orders keep about two thirds (48.2 to 32.2 bp) & prices, less a model's estimate of the desk's later orders\\
+\citet{donierbonart2015}, Bitcoin & the part that the authors attribute to orders without information fades almost completely & a split of the flow into informed and uninformed, which the authors call an attempt\\\bottomrule
+\end{tabular}
+\caption{What stays of the price move.}
+\end{table}
+
+The Gomes and Waelbroeck result is the closest to a test with orders that carry no news about the firm: a flow into or out of a fund forces a trade whatever the manager thinks. But it is not a random experiment, since the manager still picks which share to buy. Its figures also lean on the removal of the desk's later orders by a model. Without that removal the cash-flow orders still keep 35 per cent at day 5 and the other orders 95 per cent. With it, the cash-flow orders stand 13.4 bp below the starting price at day 10, which fading alone would not give.
+
+\subsection{Why the second method cannot settle it}
+A common way to find the fading is the \emph{propagator model}: today's price is the sum of the effects of all past orders, each multiplied by a weight that depends on its age, and the weights are solved for from the data. A recent preprint proves that when prices behave like a random walk and the signs of orders stay correlated for long, the solved weights must go to zero, at a speed fixed by the sign correlation alone, even if in truth every move is permanent \citep{fujiwara2026}. The authors show it on an artificial market with permanent impact, and they say the result also covers the square-root versions of the method. We did not check the proofs. A simulation of ours with all impact lasting gave nearly the published curve at the sample size of the ANcerno study, because the measured sign memory is cut off, on a scale of about 26 days, and the solved weights then stop at a plateau and not at zero \ours{simulation}. So the fitted decay of 0.42 does not show that impact fades; it also does not show the opposite.
+
+\subsection{Explanations and predictions}
+\emph{Fair pricing} predicts that about two thirds stays when the exponent is one half: the buyer paid on average two thirds of the final move, so a lasting level of two thirds leaves neither side with a profit (\citealt{farmer2013}; in words in \citealt{brokmann2015}). Measurements near the end of the first day agree with it, later ones fall below \citep{bucci2018}. \emph{Information} theories say the lasting part is what the trader knew: an order without information should leave nothing. The mechanical account of \citet{maitrier2026double} says the price moves whatever the trader knows. In it each order's move fades as one over the square root of time, which the authors say seems at odds with prices looking like a random walk. The linear model of \citet{kyle1985}, which much theory uses, makes the move permanent as far as the public can tell, and proportional to size; the part that came from an order without information is traded away by the informed. The model is the right tool for theorems and is not the measured shape for large orders.
+
+\subsection{How firm}
+That prices fall back soon after a large order ends is seen directly. That all of it goes, or two thirds stays for good, has not been shown. No figure above identifies the permanent part of one isolated order without information. The clean test would be orders placed at random times with random direction; \citet{maitrier2026double} mention an unpublished experiment of this kind from 2010.

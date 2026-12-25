@@ -1,0 +1,34 @@
+\section{Very large moves are common}\label{sec:tails}
+If daily returns followed a bell curve with a standard deviation of 1 per cent, a fall of 5 per cent or more would come about once in 14,000 years of trading days. Real markets have produced many such days. The distribution has fat tails.
+
+\subsection{What is measured}
+The standard description is a power law: the chance of a move larger than $x$ falls as $x^{-\alpha}$ for large $x$, where the exponent $\alpha$ says how fast. With $\alpha=3$, a move twice as large is eight times rarer. \citet{gopikrishnan1999} find $\alpha\approx 3$ for the S\&P 500 from 1 minute to about 4 days (1984 to 1996), with similar values for the Japanese and Hong Kong indices daily, and slow convergence towards the bell curve at longer spans. Because $\alpha$ is above 2, the variance exists. For US shares from October 2018 to March 2019, \citet{ratliff2024} find heavy tails still present after removing volatility clustering, and in all support eight of the eleven ``stylized facts'' listed by \citet{cont2001} (a preprint; we did not open Cont's article).
+
+\subsection{How disputed}
+The exponent is not one number. \citet{watorek2021} find for 2017 to 2020 that the value near 3 is still a good reference up to a few minutes, but that exponents vary across assets and horizons and that stretched exponentials often fit as well; much of their data are broker quotes. \citet{muzhou2010} find exponents for Chinese shares that vary with firm size (abstract only). The usual estimators can also mislead: \citet{weron2001} shows that in samples of 10,000 from a stable law two common estimators give about 2.9 when $\alpha$ is 1.8, and above 4 when it is 1.95.
+
+\subsection{Explanations}
+Table~\ref{tab:tails} lists the accounts.
+
+\emph{Large traders.} \citet{gabaix2003nature} argue: large institutions' orders have sizes with a power-law tail of exponent about $3/2$; the price moves as the square root of the order size; so returns have exponent $(3/2)/(1/2)=3$. This is attractive because both inputs are measured apart from returns. \citet{farmerlillo2004} reply that on the London exchange the price impact of single trades is not a square root and volumes there do not show the required tail. The authors of the theory answer that the objection used incomplete data and that the mechanism concerns whole orders split into many trades \citep{plerou2004}. Tests on single trades therefore do not fully reach it.
+
+\emph{Gaps in the book.} The tail is the tail of the gaps \citep{farmer2004}. It predicts that the exponent differs between shares with liquidity and is not universal. It is shown for 16 London shares of 1999 to 2002, at the scale of single orders and, with the same shape of tail, up to 20 minutes; that it carries over to days is argued rather than proved.
+
+\emph{Changing volatility.} Returns are mild given the current volatility, and volatility itself varies widely; mixing the two gives a fat tail. But volatility is measured from the same series, and dividing by it often leaves tails that are still too heavy, so jumps must be added \citep{blanc2017}.
+
+\emph{Feedback and switching.} If a recent trend raises activity, tails and an asymmetry in time come together \citep{blanc2017}. \citet{luxmarchesi1999} let traders switch between following trends and following value and obtain power tails near an unstable point (abstract-level reading only).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{3.6cm}L{4cm}L{2.5cm}L{3.1cm}@{}}\toprule
+Account & Source of the tail & Inputs apart from returns? & Main weakness\\\midrule
+Large traders \citep{gabaix2003nature} & order sizes times square-root impact & yes & impact and volume tail disputed\\
+Book gaps \citep{farmer2004} & gaps between offers & yes: order book & scale; why gaps arise\\
+Changing volatility & mixing calm and storm & no & tails still too heavy without jumps\\
+Trend feedback \citep{blanc2017} & activity raised by past moves & no & fitted\\
+Switching traders \citep{luxmarchesi1999} & herding near a tipping point & no & tuned to the facts\\\bottomrule
+\end{tabular}
+\caption{Accounts of fat tails.}\label{tab:tails}
+\end{table}
+
+\subsection{Verdict}
+Fat tails are firm. A single universal exponent of 3 is weak: values between roughly 3 and 4 at minutes to a day are partly supported. No account has been shown to predict the exponent of a market from numbers measured apart and then been confirmed elsewhere, as far as we found.

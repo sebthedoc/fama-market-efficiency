@@ -1,0 +1,50 @@
+\section{How long gaps last}\label{sec:time}
+Take the sum of the introduction: a gap of 10 per cent and a cost of 2 per cent a year. Whether it pays depends on the life of the gap, and lives run from seconds to decades. A \emph{half-life} is the time in which half of a gap, or half of its departure from the usual level, disappears; a gap with a half-life of one year is at a quarter after two.
+
+\subsection*{What has been measured}
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{4.6cm}L{3.3cm}L{5.0cm}@{}}\toprule
+Gap & Half-life or life & Toward what; source\\ \midrule
+Exchange-traded funds & 0.37 days (shares), 1.36 (bonds) & zero; \citet{rappoporttuzun2020}\\
+Bitcoin across exchanges and currencies & about 1.1 weeks & a usual discount; \citet{borri2025}\\
+A against H shares, 2005 to 2007 & 40 trading days & an average premium of 77\%; \citet{pengmiaochow2007}\\
+Closed-end funds, single funds & about 8 months (from 0.916 a month, one regression with a common level for all funds) & a discount of about 5\%; \citet{flynn2005}\\
+Three twin pairs, 1980 to 1995 (the third from July 1989) & about half a year, never cannot be rejected & zero; \citet{frootdabora1999}\\
+Six twins at unification & one to two days for most & zero; \citet{dejong2009}\\
+ADR against home share, 72 pairs & median 160 seconds (not a half-life) & zero beyond the spread; \citet{rosch2015}\\
+Twin arbitrage positions & up to almost nine years & zero; \citet{dejong2009}\\
+Crisis of 2008, relative-value trades & several months; convertible bonds well over a year before the return began & the usual level before; \citet{mitchellpulvino2012}\\ \bottomrule
+\end{tabular}
+\caption{Speeds reported for gaps. They are not comparable: some measure the return to zero and some to a usual level.}\label{tab:time}
+\end{table}
+
+The table holds two different things. A half-life towards a usual level says how fast the departures die, not how long the gap lasts; the usual level itself may persist for decades. Froot and Dabora's figure is the clearest warning: a point estimate of half a year in data where the hypothesis of no return at all cannot be rejected. On the other side, a right of exchange closes gaps in days, as traded funds show, and a day announced beforehand ends them, as the unifications of twins show.
+
+\subsection*{What theory says}
+Several printed models contain a formula for the life of a gap. None has been fitted with inputs measured apart from the life and then compared with lives, as far as we found (searched: the four surveys behind this review and topic searches on half-lives against arbitrage capital).
+
+\paragraph{The mistaken side sets the pace.} In models where informed traders cannot be forced to sell, the price error is proportional to what the mistaken traders hold, so it fades at the rate at which they give it up. \citet{campbellkyle1993} derive this for noise traders whose holdings return to normal (working paper of 1988 read). In a related model with traders who extrapolate past price changes \citep{barberis2015}, the error fades at the rate
+\begin{equation}
+\frac{\beta}{1-\beta B},\label{eq:xcapm}
+\end{equation}
+where $\beta$ says how fast extrapolators forget old price changes and $B$ how strongly their view moves the price ($0<\beta B<1$). Since $B$ is smaller when more traders are rational, more rational traders make the error smaller but fade more slowly.
+
+\paragraph{The gap ends when something ends it.} \citet{kondor2009} takes a gap that closes at a random date (rate $\delta$ per year), which nobody knows. Arbitrageurs with limited capital trade against it, and a gap can widen while they wait. The half-life of the expected gap is
+\begin{equation}
+h=\frac1\delta\ln\!\Bigl(\frac{g^*}{g}+1\Bigr),\label{eq:kondor}
+\end{equation}
+where $g$ is the gap now and $g^*$ the level it would reach if it stayed open. A larger present gap has a shorter half-life, and more arbitrage capital makes the gap smaller and longer-lived, with $h$ unbounded as capital nears the level that would close the gap. Without any capital the gap never changes until it closes.
+
+\paragraph{Arbitrage itself can delay.} In \citet{abreubrunnermeier2002} traders learn of a mispricing one after another and each pays a holding cost, so none wants to be early. The mispricing lasts longer the wider the spread of when they learn, the more capital needed to correct it and the higher the holding cost, and shorter the faster news arrives and the larger the mispricing. In \citet{oehmke2009} arbitrageurs who move prices by trading trade gradually, at the rate
+\[
+\kappa=\frac{n-1}{n+1}\cdot\frac{2\gamma}{\lambda_1+\lambda_2},
+\]
+where $n$ is the number of arbitrageurs, $\gamma$ the slope of the long-run demand curve and $\lambda_1,\lambda_2$ the price impact in the two markets, so the gap fades faster with more competition and more slowly with costlier trading (draft of 2009).
+
+\paragraph{Funding constraints.} \citet{grombvayanos2002} study two identical assets in separated markets, traded by arbitrageurs who must post money for each position separately. If their wealth is large enough, the gap is closed at once; if not, the constraint binds in every period and a gap stays until the assets pay. \citet{shleifervishny1997} show how clients who withdraw after losses can make the gap widen.
+
+\subsection*{The sign of more money}
+The models disagree. In Kondor, more total capital at a binding limit slows the closing; in Oehmke, a larger number of rivals whose trades move the price speeds it; in Gromb and Vayanos, a large enough wealth removes the gap. Episodes suggest that gaps open when correctors lose their borrowed money and close as the crisis passes, although the money that returned is not measured: after the failure of large prime brokers in 2008, mispricings stayed for months and even investors without borrowing were slow to step in \citep{mitchellpulvino2012} (draft of 2010). Some of the buying came from outside the usual correctors: within two quarters the companies that had issued convertible bonds bought back nearly 7 per cent of them. After the 2016 money fund reform, the spreads of trades needing unsecured money rose by 17 basis points relative to others, stayed there three months and only partly returned within a year \citep{siriwardane2025} (draft of 2022). In both, the shock opened the gap; neither says whether an existing gap closes faster or slower with less capital. We did not find a study that compares the closing speed of long-lived gaps before and after an outside change in arbitrage capital. That is the missing test.
+
+\subsection*{Where the mistake itself fades}
+Related evidence comes from shares that are costly to sell short. \citet{danielklosrottke2023} find that past winners with expensive borrowing lose 13 per cent against the market in the first year and a further 42 per cent over the next four, and infer that the hopeful stay mistaken for years. The inference is from prices and fees; beliefs are not observed. A study of Taiwan compares the stock index with the index price implied by option prices, minute by minute from 2002 to 2009, across six periods of short-selling rules \citep{chanlinyeh2025}. Corrections upwards are faster than corrections downwards, which need selling short, and in the freest period the downward speed was more than 2.7 times that in the strictest one, the ban of autumn 2008, which followed directly on it. The authors describe this as the effect of lifting restrictions, though nothing was lifted between those two periods: the speed fell when the ban came, in the middle of the crisis. The rules changed with the times, so other changes between the periods may share in the difference.

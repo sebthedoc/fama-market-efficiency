@@ -1,0 +1,56 @@
+\providecommand{\WVII}{\emph{How long can a mistake last that everybody sees?}}
+\section{How this joins our own theory}\label{sec:theory}
+This section is about our own work and not about the literature. It proves nothing new. ``Proved'' means proved in the work named, in a model. ``Derived'' means worked out without a full proof, ``computed'' means found by a program for the cases tried, and ``argued'' means reasons in words. Two of our works bear on this area: \WIV, on what makes a gap close, and \WVII{}, on gaps that nobody has to close. No result of ours has passed a test on market data. One prediction was tested against printed figures and failed; it is reported below.
+
+\subsection{Two sums first}
+\emph{A gap with a day.} Holding both sides costs 2 per cent a year, as in the introduction. If the value will be paid in five years, cost alone lets the dear side stand about 10 per cent too high, one year before the day 2 per cent, and on the day nothing. If nobody knows the day and such things are paid out once in five years on average, cost alone allows about 11 per cent, and that does not shrink with time.
+
+\emph{A gap without a day.} The numbers are invented. Buyers have pushed a price 30 per cent too high and lose interest by themselves, so that without correction half the gap is gone after 8 months. Let some correctors come who are held back by risk. The gap is now 17 per cent and takes 14 months to halve. Let the correctors instead be few and at a limit on borrowing. The gap is 26 per cent and halves in 7 months. So money for correction makes the gap smaller in both cases, but its life longer in one and shorter in the other.
+
+\subsection{Which result needs which assumption?}
+\begin{table}[ht]\centering\small
+\begin{tabular}{L{4.5cm}L{4.7cm}L{4.4cm}}\toprule
+Result & What it needs & Standing, and gaps of this review it may speak about\\\midrule
+How far cost alone lets a price stand from a known value (\WIV, Theorem~\wref{W4}{wh:thm:band}) & everybody knows the value; ample money; no fear of risk; one yearly cost & proved, old in substance. Gaps with a day or a right of exchange. It is the bound \eqref{eq:fee} written with care\\[3pt]
+A fair discount for fees (\WIV, Proposition~\wref{W4}{wh:prop:fund}) & managers add nothing; fixed fee and payout & proved, known for a fund without end: equation~\eqref{eq:fee-discount}. Funds\\[3pt]
+Ruin and time (\WIV, Proposition~\wref{W4}{wh:prop:ruin}) & a position held all the time; a gap that moves without jumps and with constant volatility & proved, the formula is classical. Gaps that may widen before they close\\[3pt]
+The map: what more money does to size and speed (\WVII, Section 3) & the mistake is known to all and fades smoothly by itself; nobody is forced to close; correctors are alike, come and go freely, borrow little & signs proved for an equation of small borrowing; that this equation is the right limit is derived. No case has been placed on it\\[3pt]
+A reported half-life is never longer than that of the mistake behind it (\WVII, Proposition 10.1) & the gap depends on the mistake alone; no errors in the data; a very long sample & proved, for a mistake that moves without jumps and fades at a fixed rate. Errors and short samples typically make the reported figure shorter still, so it is then no measure of the mistake's life. With wealth that moves, open at short lags\\[3pt]
+Pooling can lengthen the reported half-life though no pair changes (\WVII, Proposition 10.3) & pairs that differ only in how fast the mistake fades; equal money behind each; no yearly bill & proved. Studies that pool pairs or funds\\[3pt]
+A large gap falls by a fixed amount a year (\WVII, Section 5) & free entry; ample money; no limit on borrowing & proved in the model, refuted for closed-end funds\\\bottomrule
+\end{tabular}
+\caption{Our results for visible gaps and what each assumes.}\label{tab:needs}
+\end{table}
+
+The fourth row is the one that matters here, and most gaps of this review fall outside it.
+\begin{itemize}[nosep]
+\item \emph{Outside.} Certificates and traded funds have a right of exchange. Inflation-linked and ordinary bonds, and the two routes to a dollar, are paid on a fixed day. Twins whose unification has been announced have a date, and so do parents that have promised to hand over their stake. For all these the right or the day decides, not the map.
+\item \emph{Not known.} Twins without an announced end, A against H shares and closed-end funds are not closed by force. To be inside, the mistake behind them must also fade by itself towards no gap. Nobody observes that mistake. Where a gap returns to a lasting premium of 77 per cent or a lasting discount of 5, the map could at most speak about the departures from that level, and it does not explain the level. Funds can also end at a stroke, when they are opened or wound up; for that the rules are different (Section 8 of the same work).
+\end{itemize}
+So we do not offer the map as the explanation of any case in this review.
+
+\subsection{What the published speeds can bear}
+Table~\ref{tab:time} is easily read as a table of how strong arbitrage is. By our results it cannot carry that. When nothing disturbs, a regression half-life shows how fast the mistake itself fades and hardly notices the correctors (computed, for mistakes whose own shocks are at most twice the news; in one extreme case the rate was 1.66 times that of the mistake). Four things do disturb it. Errors in the measured gap and short samples make it look shorter. In a simulated case with a true half-life of two years, ten years of monthly data gave a median estimate of one \numbers. Pooling makes slow pairs count for more, because their gaps are larger. And when correctors' wealth moves with the gap, the effect at short lags is unknown.
+
+This bears on two rows. The figure for closed-end funds pools 462 funds around one common level, so it need not be the half-life of a typical fund: funds whose own usual levels differ then look slower than they are (argued). The half-year of the three twin pairs comes from 16 years of data for two of the pairs and six and a half for the third, and its authors say themselves that it is imprecise. We have not worked out how large these effects are in either study. What we would ask of a new study is short: give the lag, the length of the sample and the error in the gap, give each pair before pooling, and add the average time that a gap of a stated size takes to halve.
+
+\subsection{Does more money make gaps close faster?}
+Section~\ref{sec:time} finds that the models disagree. Our reading adds one point, which is no theorem: the two papers that state a sign change different things. \citet{kondor2009} raises the total capital of arbitrageurs who take prices as given. \citet{oehmke2009} raises the number of arbitrageurs who compete and whose trades move the price. How much money there is and how many rivals share it are two questions.
+
+Our map does not settle the disagreement. We wrote down a rule for placing printed models by their assumptions alone and then placed four. Three fell outside, both papers above among them. That Kondor's sign agrees with one region of ours is no success, because the mechanism is another one: Kondor's gap widens until it closes on a random day.
+
+\subsection{What failed}
+We predicted, before collecting figures, that the yearly gain on closing gaps would hardly grow with their size. In the closed-end funds of \citet{flynn2005} it grows more than in proportion: 8.6 per cent a year at discounts of 10 to 15 per cent and 41.6 at 30 to 35, before costs \ours{from Table IV there}. The fixed amount is therefore refuted for this kind of gap. The sample holds only funds that were still alive in 2001, and we do not count that as an excuse. A second attempt sorted correctors into those who hold a bet and those who convert one paper into the other. It failed as a rule for real cases, and the evidence on short selling from Taiwan leans against it.
+
+\subsection{What our theory predicts, and what would show it false}
+The first three were fixed before we looked for figures (\WVII, Section 11.4). Each needs a case placed first, from accounts and rules and not from its speed, and then a change in correctors' money that comes from outside the gap.
+\begin{enumerate}[leftmargin=*]
+\item \emph{Money to spare, or nobody in.} More money moves neither the size nor the rate of closing. False if a clean case shows the rate moving by more than two standard errors while the size stays.
+\item \emph{Money short, no borrowing limit binding, little borrowing.} The gap becomes smaller and closes at a lower rate. False if the rate rises by more than a small margin fixed beforehand.
+\item \emph{All at their borrowing limit, before and after.} The gap becomes smaller and closes at a higher rate, nearly in inverse proportion. False if the size falls by more than two standard errors and the rate does not rise.
+\item \emph{A day announced for the first time} moves a gap at once if it stood outside what cost allows until that day, and if correctors have money and shares to borrow, and the position carries no other risk that they mind (proved for cost alone). The unifications of twins fit in part: the gap moved toward zero in all six pairs, but in two of them part of it stayed, and in two others it swung widely again before the shares were merged. Palm fits in part: its negative stub ended on the day its distribution date was announced \citep{lamontthaler2003}, but a tax ruling came with it and most of the gap had gone before. We knew both beforehand, so they test nothing. It would be false if gaps well outside that band did not move on such announcements, where the day was believed and correctors could act in this sense.
+\end{enumerate}
+We know of no published case clean enough for the first three. The 2016 money fund reform took funding away from banks and opened gaps. The studies we read report sizes and not the speed of the same gaps before and after, and most of those gaps have a fixed day and so fall outside.
+
+\subsection{Where our theory says nothing}
+It does not say how large the gap of a given pair will be, nor why anybody buys the dear side: a cost explains why a gap may stay and never why it is there. It takes the rate at which the mistake fades as given, and that is the hardest quantity here to measure. It does not separate an error from a price for default, safety or a bank's balance sheet. Apart from the fair discount for fees, all of it begins after that split has been made. And our theorems on correction that stops concern errors that the public cannot see; they do not explain why a visible gap is left open.

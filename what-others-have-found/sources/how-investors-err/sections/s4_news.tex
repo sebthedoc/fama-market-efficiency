@@ -1,0 +1,38 @@
+\section{News about the business: too much or too little}\label{sec:news}
+
+\subsection{A case with numbers}
+
+A shop's monthly profit has no memory at all: each month is a fresh draw around the same average. Last month was far above it. What should next month's forecast be? The average. What people do: in an experiment where people forecast such series and similar ones with some memory, forecasts behaved as if a part of the last value carried over. With no memory ($\rho=0$) they behaved as if about $0.45$ carried over; with a true carry-over of $0.6$ they behaved as if about $0.85$ did; with a random walk they were close to right \citep{afrouzietal2023}. The direction is up after a high value and down after a low one, and the error is larger the less the series actually lasts.
+
+\subsection{What decides the direction}
+
+Stock returns seem to show both errors. Prices drift for some weeks after earnings news, which is too little, and fall back over years after long runs of good news, which is too much. Four things have been found to decide which.
+
+\begin{longtable}{@{}L{2.9cm}L{6.2cm}L{3.8cm}@{}}\toprule
+What decides & Finding & Source \\ \midrule\endhead
+How lasting the series is & More overreaction the less the series persists and the longer the forecast horizon & experiment: \citet{afrouzietal2023} \\
+How informative the signal is & Too much is made of weak signals, too little of strong ones; seen in abstract experiments, a naturalistic one, sports betting and financial markets & \citet{augenblicklazarusthaler2025} \\
+Whose forecast is measured & Single professional forecasters overreact; their average underreacts, because each misses what the others know & surveys of macro series: \citet{bordaloetal2020}; also \citet{coibiongorodnichenko2015} on the average (abstracts) \\
+What draws attention & The rule of weak and strong signals appears when one thing is varied, and can reverse when several compete & experiment, working paper: \citet{bastianelloimas2025} \\
+\bottomrule
+\end{longtable}
+
+A fifth experiment, with noisy signals, finds overreaction by single people even to a series without memory and underreaction in the average, and prefers a mistaken belief about persistence as the explanation \citep{duffyetal2025}.
+
+\subsection{Explanations and formulas}
+
+The formula of \emph{diagnostic expectations} says that people take what became more likely because of the latest news to be more likely than it is \citep{bordalogennaiolishleifer2022}:
+\[
+ \E^{\theta}_t[x_{t+1}]=\E_t[x_{t+1}]+\theta\,\bigl(\E_t[x_{t+1}]-\E_{t-1}[x_{t+1}]\bigr),
+\]
+where $\E_t$ is the correct forecast with the information of time $t$, the bracket is the news, and $\theta\ge0$ is the strength of the exaggeration; $\theta=0$ is correct forecasting. The \emph{sticky} forecast is the opposite, $F_t=(1-\lambda)\E_t+\lambda F_{t-1}$: a share $\lambda$ of last period's forecast is kept \citep{barberis2018}. A test of which holds: regress the later forecast error on the earlier revision of the forecast. A positive slope means too little reaction, a negative one too much \citep{coibiongorodnichenko2015}. An older model has the investor guess whether earnings are in a trending or a reverting state, so that one good surprise is underweighted and a string of them is overweighted \citep{barberis2018}.
+
+\subsection{In analysts' forecasts and prices}
+
+\citet{bordaloetal2019} sort American shares by analysts' forecast of long-run earnings growth. Over 1981--2015 the tenth with the lowest forecasts returned about 15 per cent in the following year and the tenth with the highest about 3 per cent (draft of 2018). Upward revisions of the long-run forecast were followed by disappointment, which is overreaction; at one and two years the same data show some underreaction. For the whole index, high long-run growth forecasts go with a boom now and disappointing earnings and lower prices one to two years later \citep{bordaloetal2024ltg}. That part is seen in analysts' forecasts and in prices. It rests on the assumption that investors think as analysts do, and little is known about what investors themselves expect firms to earn. Surveys of individuals mostly ask about returns \citep{adamnagel2022}. One randomised survey of about 4{,}000 German households also asks for expected dividend growth; being told that company earnings had fallen by 20 per cent over the past year lowered the return that people expected by about 3 points, and the authors read their results as carrying forward both returns and earnings growth \citep{beutelweber2021} (conference slides; a later working paper not read). We know of no study that ties such answers to prices.
+
+The same point bears on a finding about the whole market: most of the movement of the price-earnings ratio is matched by expected earnings growth and not by expected returns (\citealp{adamnagel2022}, reporting others). For that ratio it is about two thirds, and the same source warns that much of the ratio's movement comes from earnings and not from prices. It is a statement about forecasts that fit the price, not a measurement that the forecasts move the price.
+
+\paragraph{What speaks against.} Analysts are not investors. Underreaction and overreaction can both be fitted after the fact by choosing which news counts. And a forecast error in an experiment with a known series need not carry over to a firm whose series nobody knows.
+
+\paragraph{How firm.} Firm that the direction depends on the kind of news. Not firm how to tell in advance which of the four conditions will rule in a given case, since a real firm's news has a persistence and an informativeness that nobody is told. Seen in people (experiments, forecasters), prices (some) and models.

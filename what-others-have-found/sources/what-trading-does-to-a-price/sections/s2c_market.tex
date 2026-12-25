@@ -1,0 +1,34 @@
+\section{Flows and the whole market}\label{sec:market}
+\subsection{A sum first}
+All US shares together are worth, say, \$100. New buyers spend \$1 buying them, paid for by selling bonds, with no news. In a frictionless market others are glad to sell at almost the same price, so the value stays near \$100. If instead few others may or will sell, the price must rise until someone does. The \emph{price multiplier} $M$ is the percentage change of the price for 1 per cent of the market's value bought: $M=0$ means no move, $M=5$ means the market is worth \$105 afterwards. In words of economics, $1/M$ is the \emph{elasticity of demand}: how many per cent less investors hold when the price is 1 per cent higher.
+
+\begin{equation}
+\frac{\Delta P}{P} \;=\; M\,\frac{\Delta F}{W},
+\end{equation}
+with $\Delta F$ the money flowing in and $W$ the value of the market.
+
+\subsection{What is measured}
+\begin{table}[h]\centering\small
+\begin{tabular}{L{4.7cm}L{2.3cm}L{6.5cm}}\toprule
+Study and setting & $M$ & Notes\\\midrule
+\citet{gabaixkoijen2021}, US quarterly, 1993 to 2018; surprises of large sectors as instrument & 7.1 (s.e.\ 1.9); 5.3 with a second factor & ``about 5''; 3.5 to 8 across their checks, 7.7 on fund-level data; no fading over four quarters, wide bands\\
+\citet{hartzmark2025}, predictable reinvestment of US dividends & 1.5 to 2.3 & draft read; the journal abstract reports about 1.9 (abstract only). No reversal in a month; at one quarter neither reversal nor permanence can be rejected\\
+\citet{dalarrain2018}, Chile, pension savers switching funds after advice & 2.2 & as reported by \citet{gabaixkoijen2021}; the version of 2016 gives a one-day demand elasticity of 0.45, whose inverse is 2.2. In the draft of 2015 the share index moves 2.45\% by day 8 and is back to about 0.35\% by day 15 (our reading of its figure)\\
+\citet{lilin2023}, US weekly signed order flow, 1993 to 2022 & 1.73, 3.12, 6.98 & one share, fine groups, coarse groups, each against other shares and not the whole market; 1.03, 1.72, 2.85 when fund-flow trades are used instead; draft\\
+\citet{vanderbeck2026}, direct estimates for the whole US market, one per paper & 1.5 to 5 & working paper\\
+One share: index changes, fund flows \citep{gabaixkoijen2021} & 0.3 to 2.5 & survey table of other studies\\
+Lasting move after a single trade, read as $M$ \citep{gabaixkoijen2021} & about 15 & one share, not the whole market; the authors suggest that it may be a multiplier of about 1 for a large order that is split into some 15 smaller trades, so that one trade stands for the whole; they warn that trades also answer to prices\\\bottomrule
+\end{tabular}
+\caption{Price multipliers. A multiplier far above zero is found again and again; the number is not.}\label{tab:mult}
+\end{table}
+
+In two open online surveys (May 2020, 294 answers, mostly students and researchers in economics and finance) the middle answer was $M=0$ \citep{gabaixkoijen2021}: the textbook view and the estimates are far apart.
+
+\subsection{Does the move last?}
+This is where the studies disagree. Gabaix and Koijen see no fading over four quarters, and in the simplest version of their model the move is permanent by construction. The draft of the pension study shows a move that is mostly gone within about two weeks. When countries are moved from one MSCI index to another, which forces index funds to buy or sell whole markets, prices overshoot between the announcement and the date of the move and come back within a year (\citealt{burnham2018}, draft). A later paper reports a peak multiplier of about 2.7 for such events, fully reversed within six months (\citealt{hartleygerding2025}; we could not open it, and this figure rests on a search summary alone). The run-up that mutual fund flows give single shares is not reversed in the first year after it is measured and is undone in the second and third \citep{lou2012}. The disagreement is partly about what is counted: an announced, one-off event that others can trade against is not the same as an unexpected quarterly flow. Identification is itself disputed: different ways of estimating demand elasticity give different answers (\citealt{vanderbeck2022demand,fuchs2026trilemma}, summaries only).
+
+\subsection{Explanations}
+\emph{Fixed mandates} \citep{gabaixkoijen2021}: many funds are bound to hold a set share in equities and others simply do not trade, so few can take the other side; $M$ should fall if flexible money grows. The authors name these two reasons among several and leave the cause open. \emph{Alike investors} \citep{vanderbeck2026}: if flows are small while prices jump, either investors shift together or each reacts little to price; they write $M=(\sigma_p/\sigma_q)\sqrt{1/\rho-1}$, with $\sigma_p,\sigma_q$ the volatilities of price and of demand shifts and $\rho$ a measure of how alike investors' demand is. With $M$ between 1.5 and 5 the implied $\rho$ runs from 0.57 down to 0.11. The volatility ratio comes from the same market, so this is a consistency check more than a forecast. \emph{Microstructure} \citep{bouchaud2022}: $M$ is the lasting part of the square-root move of many parent orders; this lasting part is proportional to size. With a month as the time over which liquidity is replaced, $M$ for single shares comes out near 1, but that time is chosen, not measured, and the author conjectures that over more than five years $M$ is much smaller. \emph{Risk} \citep{lilin2023}: demand that cannot be diversified away is costlier to absorb, so $M$ should rise with the level of grouping, as it does in their data. The size does not fit: their calibrated risk model gives a ratio of coarse groups to one share near 19, where they measure about 4.
+
+\subsection{How firm}
+That flows move prices far more than frictionless theory allows is well supported. The size is uncertain by a factor of about twenty-five between 0.3 and 8 (leaving out the row for single trades in Table~\ref{tab:mult}), or about five among direct whole-market estimates. Whether the move lasts is disputed, and we found no study that predicts $M$ before an event from who is free to trade against it. The best offered account is inelastic demand; it names the mechanism and not the number.

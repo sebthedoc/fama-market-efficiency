@@ -1,0 +1,53 @@
+\section{How absurd prices are born}\label{sec:born}
+
+Begin with a sum. Suppose a share is worth 100 and the price is 100. Some good news moves the price up by 10. A group of buyers now adds to any month's rise a part $b$ of it, say $b=0.6$, because they expect rises to go on. Another group sells a part $\kappa=0.2$ of whatever error there is. If $e_t$ is the error (price less value) after $t$ months, then
+\[ e_{t+1}=e_t+b\,(e_t-e_{t-1})-\kappa\,e_t . \]
+The error was 0 and is now 10, so next month it is $10+0.6\times10-0.2\times10=14$, then $14+0.6\times4-2.8=13.6$, and it dies away. With $b=1.2$ it goes $10, 20, 28, 32, \dots$ before the correction bites, and the swings grow. For $0<\kappa<2$ and $b\ge0$ the error dies out if and only if $b<1$ (an elementary property of this recursion) \ours{a school sum}. The sum does not say where $b$ comes from, and that is the subject of this section. It needs a push, followers, and someone who does not push back hard enough.
+
+\subsection{The price teaches}
+
+Do investors expect more after a rise? In surveys, yes. \citet{greenwoodshleifer2014} put together surveys of investors and financial officers, mostly from the 1990s to 2011, one going back to 1963. In a regression of stated optimism on the past twelve months' return and the level of prices relative to dividends together, the return coefficient is clearly non-zero in five of six surveys and the price level in all six. In the main one (Gallup, 135 months) the coefficients are 41.8 (t-statistic 11.7) for the return and 13.0 (3.4) for the level. A t-statistic above about 2 means the figure is unlikely to be chance. We read the working paper of 2013, not the journal text. The surveys record what people say, not what they buy.
+
+Models turn this habit into prices. In \citet{barberisetal2015} some investors form expectations from a weighted average of past price changes, with weights fading at a rate $\beta$; the rest know the true value. In equilibrium the price carries an error $B S_t$, where $S_t$ is the sentiment of the followers and $B$ (between 0 and $1/\beta$) says how much they move the price. The error returns to its mean at the rate $\beta/(1-\beta B)$. Both halves matter. Followers with short memory (large $\beta$) are corrected fast; and more rational money, which lowers $B$, gives a \emph{smaller} error that returns \emph{more slowly}. Their Table~4 gives the autocorrelation of the price gap after one year when $\beta=0.5$: 0.56, 0.50 and 0.37 when three quarters, one half and one quarter of investors are rational. As half-lives these are about 1.2, 1.0 and 0.7 years \ours{converted from the table}. In \citet{barberisetal2018} buyers look both at past price changes and at how overvalued the asset is, and waver between the two; good news then starts a large bubble with heavy trading. Their point is that wavering, small in normal times, matters much during a bubble.
+
+\emph{Against it.} The extrapolation models explain why a push can grow; they are silent on which news becomes a push. High trading volume, which these models need, does not separate run-ups that crash from those that do not in US industries (Section~\ref{sec:cases}).
+
+\subsection{Disagreement, resale and few shares}
+
+Suppose ten people value a share at between 50 and 150, and nobody can sell short. If there is one share, the person who values it at 150 owns it, and the price reflects the most hopeful, not the average. The classical statement of this is \citet{miller1977}, whose article we did not open; the idea is set out in the review by \citet{dkr2024}. It goes further if opinions change. A holder then owns, besides the share, the chance to sell it later to someone still more hopeful. \citet{scheinkmanxiong2003}, building on \citet{harrisonkreps1978} (not opened), give the price as
+\[ \text{price} = \text{value as the current owner sees it} \;+\; \text{value of the right to resell}, \]
+where the second term is positive, rises with disagreement and with how often it changes, and comes with heavy trading. The price can exceed what anyone, including the owner, thinks the share is worth. Their source of disagreement is overconfidence: each group trusts its own signal too much.
+
+The float matters in this account. If optimists must hold more shares, they need to differ more to keep the price up, so a small float makes a larger bubble. \citet{hsx2006} show this in a model and point to the dot-com years, when most shares of many internet firms were locked up after the offering.
+
+The best natural test is the Chinese put warrant. A \emph{put warrant} is the right to sell a share at a fixed price; if the share costs far more than that price as the warrant nears its end, the right is worthless. Between 2005 and 2008 eighteen Chinese firms had such warrants, and a boom left seventeen of them almost certainly worthless for periods of 3 to 165 trading days, 48 on average. During those periods they traded at 0.948 yuan on average, turned over 328 per cent a day, and at times cost more than the strike price, which is more than the warrant could pay even if the share fell to nothing \citep{xiongyu2011}. In a regression on daily data, the price was higher with higher turnover and volatility and lower with a larger float: each extra billion warrants went with a price about 0.30 yuan lower (t-statistic 12.6). This is what the resale account predicts.
+
+\subsection{Crowds drawn in}
+
+A third account asks who buys. \citet{pearsonetal2021} use brokerage records for the same warrants. We read the 2016 draft. A tax change on 30 May 2007 (a higher duty on share trades, from which warrants were exempt) set off the extreme phase; holders who had gained bought more; and measures of social contagion explain the entry of new investors. This is the three-part story of a trigger, feedback and contagion that Shiller has told for decades \citep{shiller1984}. It is measured for one market. In Finland, the number of owners in a town times the number of non-owners predicts which individuals trade next \citep{shive2010} (abstract only); this measures spreading, not a bubble.
+
+There are models with a threshold, a level of imitation above which the crowd can settle in either of two states. \citet{bouchaud2013f} reviews them, and in his section on self-induced bubbles gives a rough rule for trend followers of strength $a$, with price impact $\lambda$ and a market that absorbs orders at rate $\mu$: a bubble can form if $\lambda a>\mu$, and value investors of strength $\phi$ end it after about
+\[ t_c=\frac{a\lambda-\mu}{4\lambda^2\phi}, \]
+so that more value money shortens the bubble, unlike in the previous subsection. It is a stylised model and none of these inputs has been measured. For tokens that people buy in order to use, \citet{sockinxiong2023} show that the market can break down when speculators crowd users out (we read a draft). We know of no model that has together a value anyone can see, buyers drawn in by the level of the price, correctors who choose whether to act, and a threshold computed from inputs measured apart from the price.
+
+\subsection{The laboratory}
+
+In experiments the value is known by design and the error can be measured. In the standard design, shares pay random dividends over 15 periods and are then worth nothing, so their value falls step by step. In \citet{portersmith2003}, the height of the price swing relative to value was 1.21 in sessions with new subjects (19 sessions), 0.75 once the same people had done it before (4), and 0.10 the third time (3). Allowing short selling did not remove it: in their four such sessions with new subjects it was 1.61, not clearly different from 1.21. Margin buying (borrowing to buy) raised it to 3.64. \citet{razen2017} varied two things in 36 markets with constant value (Table~\ref{tab:razen}; we read the 2016 draft).
+
+\begin{table}[htbp]\centering\small
+\caption{Average overpricing in 36 laboratory markets, percentage of value \citep{razen2017}}\label{tab:razen}
+\begin{tabular}{@{}lcc@{}}\toprule
+ & No new cash & New cash flows in \\ \midrule
+Medium horizon (8 periods) & 28 & 18 \\
+Long horizon (14 periods) & 64 & 189 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Both together matter most; the highest overpricing reached in a market in that cell averaged 450 per cent. The 189 is a mean over nine markets: five had a bubble (308 per cent) and four had none (41), under the same rules. Other published levers: clearer instructions reduce mispricing \citep{kirchleretal2012}, and experience does not protect when the setting changes, for example when cash and uncertainty are suddenly raised \citep{hussametal2008} (abstracts only). Laboratory subjects are few and small stakes are not market stakes.
+
+\subsection{A reason that is not an error}
+
+Some rises are called absurd and later justified. A firm with very uncertain growth is worth more than a firm with the same expected growth and no uncertainty, because a small chance of being very large weighs heavily. \citet{pastorveronesi2006f} argue that this could explain Nasdaq prices in the late 1990s, and \citet{pastorveronesi2009} that new technologies give price patterns that look like bubbles after the fact but cannot be predicted before, because the uncertainty about a new technology turns from a risk of single firms into a risk of the whole market (for the first we saw the abstract only; for the second, the working paper of 2005). \citet{garber1990f} argued that the famous early bubbles have market explanations. \citet{hirano2025} show, in a general model, that if the economy grows faster than dividends and interest rates are low, every equilibrium has a bubble; this is a theory of very long periods, not of a run-up of months. None of these arguments touches the cases with a visible bound.
+
+\subsection*{How firm}
+That buyers extrapolate is firm in surveys. That disagreement under limits on short selling can push a price above every holder's own view is well established in theory and fits the warrants well. What starts a particular episode is much less clear. One history of 88 technologies finds that only part of them had bubbles, with uncertainty, firms built on one idea, new investors and a good story going together with them \citep{goldfarbkirsch2019} (seen only in a summary; no conclusion here rests on it).

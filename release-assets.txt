@@ -9,6 +9,13 @@ how-wrong/when-the-terms-change-v42.0.pdf
 how-wrong/how-long-can-a-mistake-last-v43.0.pdf
 how-wrong/results-kept-from-the-workshop-v43.0.pdf
 how-wrong/the-record-v42.0.pdf
+what-others-have-found/pay-for-risk-or-a-mistake-v44.0.pdf
+what-others-have-found/how-investors-err-v44.0.pdf
+what-others-have-found/how-a-story-moves-a-price-v44.0.pdf
+what-others-have-found/what-trading-does-to-a-price-v44.0.pdf
+what-others-have-found/the-same-thing-at-two-prices-v44.0.pdf
+what-others-have-found/absurd-prices-v44.0.pdf
+what-others-have-found/prices-that-move-without-a-reason-v44.0.pdf
 monograph/the-price-of-being-right-v41.0.pdf
 monograph/core-text/the-price-of-being-right-v41.2-core-text.pdf
 monograph/new-results/the-price-of-being-right-v41.2-new-results.pdf

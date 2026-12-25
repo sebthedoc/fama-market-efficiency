@@ -1,0 +1,48 @@
+\section{Following the price}\label{sec:price}
+
+\subsection{What happens}
+
+A share goes from 100 to 110 in a month. What price does a person expect next? One who thinks only of value says whatever the value is. One who follows the last change with strength one half says $115$; with strength $1.3$, says $123$. The strength is the number that matters.
+
+Ask people what a share index will return next year, and their answer rises with what it returned lately. Surveys of individuals and of chief financial officers in the United States show this \citep{greenwoodshleifer2014}. In five of six surveys the answer follows the past year's return, and in all six it is higher when prices are high against dividends (in the working paper of 2013 that we read). With the bare price level in place of the ratio the counts are four of six and five of six. The answers do not come true: a person who expects more should on average get more, and high survey expectations have if anything been followed by low returns \citep{barberis2018}. In the paper with the six surveys the sign is negative in all of them, but over the next twelve months it is clearly different from zero in only two. So the direction is known beforehand. After a rise, followers expect more rise; after a fall, more fall. This is shown in what people say and, for a part of the holdings, in what they do (Section~\ref{sec:chain}).
+
+For single shares, \citet{dahuangjin2021} use a website where users ranked ten shares by expected return over the coming week (February 2016 to December 2017, 293 shares, mostly large). Ranks rose with recent returns, falls weighed more heavily than rises, and a share ranked high then returned less the following week. Professionals in the sample followed less. The paper finds the same pattern in the first purchases of short-term traders at a discount broker in 1991 to 1996. Evidence for professionals in general is mixed: pension funds expect more from assets after good past results, while one survey of institutions shows expected excess returns that do not move with the cycle \citep{adamnagel2022}.
+
+\subsection{Explanations and formulas}
+
+The plainest formula is that the expected price change is a weighted average of past changes, with more weight on recent ones \citep{barberis2018}:
+\[
+ X_t=(1-\theta)\sum_{k\ge 1}\theta^{k-1}(P_{t-k}-P_{t-k-1}),
+\]
+where $P_t$ is the price at time $t$, $X_t$ the change that followers expect next, and $\theta$ between $0$ and $1$ says how fast the past is forgotten. Barberis reports $\theta\approx 0.9$ per quarter from the survey data, so that expectations rest mainly on the last two years, and reports that $\theta$ moves over time and was lower in the late 1990s, after \citet{cassellagulen2018}. In laboratory work the same idea is written with one step, $p^{e}_{t+1}=p_{t-1}+\gamma\,(p_{t-1}-p_{t-2})$: the forecast is the last price seen plus $\gamma$ times the last change seen, where the price forecast lies two periods after that last one \citep{anufrievhommes2012}.
+
+Where does following come from? One account is that people treat a run of good returns as typical of a good asset and neglect how often such runs happen by chance \citep{barberis2018}. A second is learning: a person who does not know the true growth of prices updates a guess from what prices did, which raises prices, which raises the guess \citep{adammarcetnicolini2016,adammarcetbeutel2017}. How much of the swings this explains is open. In the first of the two papers the versions that match the volatility of returns, 11.4 per cent a quarter, are rejected when all facts are tested together. Those that pass, one of them only at the 1 per cent level, leave the return on bonds out of the test and give a volatility of 5.1 to 5.3 per cent. \citet{adamnagel2022} note that models of learning about prices explain the link between past returns and expected returns, which models of learning about dividends find hard. A third is that people read a price rise as news about value and forget that others are doing the same \citep{bastianellofontanier2026}. In that model following is mild in normal times and turns explosive after a large shock that brings something new and raises uncertainty (authors' version of 2025).
+
+\subsection{How strong is it? The published figures}
+
+Table~\ref{tab:strength} collects the estimates of strength that we could open. They cannot be compared with each other: the units differ, and so do the horizons and the people.
+
+\begin{table}[ht]\small
+\caption{Estimates of the strength of following}\label{tab:strength}
+\begin{tabular}{@{}L{3.1cm}L{4.1cm}L{3.5cm}L{2.3cm}@{}}\toprule
+Source and market & Sample & Figure and unit & Seen in \\ \midrule
+Laboratory asset market \citep{anufrievhommes2012} & Forecasters in Amsterdam, six per market, 50 periods; the price is computed from their forecasts, and a computer trades for them & $\gamma$ from $0.4$ to $1.3$: expected further change per unit of last change, per period & people, and the price they make \\
+Survey of U.S. stock expectations, as reported by \citet{barberis2018} & Surveys of \citet{greenwoodshleifer2014}, quarterly & $\theta\approx0.9$: weight kept from one quarter to the next & people \\
+Ranking website, single U.S. shares \citep{dahuangjin2021} & 2016--2017, 293 shares, weekly & $\lambda_2\approx0.55$ per week (weight kept); $\lambda_1\approx34$ (rank points per unit of return) & people; prices reverse next week \\
+Learning model fitted to a survey \citep{adammarcetbeutel2017} & UBS survey of U.S. investors, post-war price data, quarterly & gain $g=0.026$ (s.e.\ $0.002$): part of the latest surprise in price growth taken into the expected growth (discussion paper) & people and prices, through the model \\
+Learning model fitted to prices \citep{adammarcetnicolini2016} & U.S. market, 1927--2012, quarterly & gain of about $0.007$ per quarter, chosen so that the model matches facts about prices; the versions that pass a joint test give less than half of the measured volatility of returns & model and prices \\
+Experience of returns \citep{malmendiernagel2011} & UBS/Gallup, 1998--2003 & $0.5$ to $0.6$ points of expected return next year per point of return lived through, the first estimate almost two standard errors from zero (draft) & people \\
+Equilibrium model \citep{barberisetal2015} & U.S. market; memory estimated from the Gallup survey, the rest calibrated & weight on the past halves about every $1.4$ years ($\beta\approx0.5$ a year); price error closes at rate $\beta/(1-\beta B)$ & people (memory); model (price) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the last row $\beta$ is the rate at which followers forget the past and $B$ is how strongly the price answers to their sentiment; the rate is that of the model, not a measurement. The gain of $0.026$ says that after a quarter in which prices grew one point more than expected, the expected growth is raised by about $0.03$ point. It sounds small. It matters because the price itself answers strongly to expected price growth, so the two feed each other \citep{adamnagel2022}.
+
+The laboratory gives the clearest view. When the price is made from people's own forecasts and a higher forecast raises the price, prices oscillate around the fundamental value for long, because people coordinate on similar trend rules; when a higher forecast lowers the price, as for a crop, prices settle quickly. This was seen with 78 people in 13 markets \citep[working paper of 2004]{heemeijer2009}, and reviews of many such experiments agree \citep[abstract]{hommes2021}. A simple model in which people switch to whichever rule has lately forecast best reproduces both settled and unsettled markets \citep{anufrievhommes2012}. It does so one period ahead; run ahead over a whole session, which was tried for three of them, it gives the right kind of path but not the pace and the size of the swings. The coefficients can be read more simply. If everybody uses the same trend rule, a coefficient of $0.4$ lets the price settle smoothly, one of $0.99$ settles it with swings, and $1.1$ or $1.3$ drives it away from the value in swings that grow.
+
+\subsection{What speaks against, and how firm}
+
+The direction is firm: it appears in several surveys, in an independent data set on single shares and in the laboratory. The size is not. Laboratory subjects are mostly students who know only past prices and dividends. Surveys say what people expect, and only a part of that reaches their holdings. Models that fit a gain to prices use the price to measure the gain, so they cannot be a test beforehand. Accounts with correct expectations explain high prices by low required returns instead, which surveys contradict for individuals but, according to \citet{adamnagel2022}, not clearly for professionals.
+
+\paragraph{Shown in.} People (surveys, laboratory, trades); prices (patterns consistent with it); models. Size in a real market, measured before the price moved: not found.

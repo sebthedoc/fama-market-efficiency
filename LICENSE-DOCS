@@ -2,7 +2,7 @@
 
 Copyright 2026 Sebastian Sonntag
 
-All written materials, compiled PDFs, documentation, and review artifacts in this repository (`monograph/`, `docs/`, `reviews/`, and `README.md`) are licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
+All written materials, compiled PDFs, documentation, and review artifacts in this repository (`monograph/`, `how-wrong/`, `what-others-have-found/`, `docs/`, `reviews/`, and `README.md`) are licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
 
 You are free to:
 - **Share**: copy and redistribute the material in any medium or format for any purpose, even commercially.
@@ -14,4 +14,4 @@ Under the following terms:
 
 Full canonical legal text: https://creativecommons.org/licenses/by/4.0/legalcode
 
-Code and Lean 4 formalizations (`lean/`, `verification/`) are licensed separately under the **Apache License 2.0** (see [`LICENSE`](LICENSE)).
+Code and Lean 4 formalizations (`lean/`, `verification/`, and the scripts (`.py`) in `how-wrong/` and `what-others-have-found/`) are licensed separately under the **Apache License 2.0** (see [`LICENSE`](LICENSE)).

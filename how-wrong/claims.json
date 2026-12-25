@@ -10,7 +10,7 @@
  },
  "counts": {
   "known": 158,
-  "ours": 81,
+  "ours": 82,
   "argued": 2,
   "open": 36
  },
@@ -29,7 +29,7 @@
    "section": "1.2",
    "section_title": "What we mean by value, error and absurd",
    "statement": "How often real prices are within a factor of two of a known value, we have not found measured. Black offered his figure as a guess.",
-   "source": "Black 1986, through Kyle and Obizhaeva 2016"
+   "source": "Black 1986, through Kyle and Obizhaeva 2019"
   },
   {
    "id": "known-003",
@@ -146,8 +146,8 @@
    "mark": "known",
    "section": "1.5",
    "section_title": "Why the record of prices does not settle it",
-   "statement": "Cochrane 2011 writes that by now all of the variation of prices against dividends seems to go with changes in the return.",
-   "source": "Campbell and Shiller 1988; Cochrane 2011 by their abstracts"
+   "statement": "Cochrane 2011 writes that by now all of the variation of the whole United States market's prices against dividends seems to go with changes in the return.",
+   "source": "Campbell and Shiller by their abstract, Cochrane at pp. 1049--1050"
   },
   {
    "id": "known-010",
@@ -567,7 +567,7 @@
    "mark": "open",
    "section": "3.2",
    "section_title": "The price is the teacher",
-   "statement": "Nobody has a value of $b$ that was measured before a price became absurd and then foretold how far it would go."
+   "statement": "We found no value of $b$ that was measured before a price became absurd and then foretold how far it would go."
   },
   {
    "id": "known-037",
@@ -1024,8 +1024,8 @@
    "mark": "known",
    "section": "4.2",
    "section_title": "Nobody can",
-   "statement": "Issuing also costs money, and it tells the market that the insiders are selling.",
-   "source": "Ma 2019, in part"
+   "statement": "Like any sole seller it stops early, before it has spoiled its own price, so in one model it `never issues enough shares to drive the bubble down to its fundamental value'. Issuing also costs money.",
+   "source": "Ma 2019, p. 3053"
   },
   {
    "id": "known-072",
@@ -1033,7 +1033,7 @@
    "section": "4.3",
    "section_title": "Nobody gains",
    "statement": "The closer the day, the smaller the gap. This is arithmetic, and theories built on it are in print.",
-   "source": "Tuckman and Vila 1992, abstract"
+   "source": "Tuckman and Vila 1992, working paper version of 1991, in part"
   },
   {
    "id": "known-073",
@@ -2139,7 +2139,7 @@
    "section": "9.5",
    "section_title": "What can be measured from outside",
    "statement": "A share that swings by 35 per cent a year, and in which such pushes last a year and a half, would typically be about 42 per cent off.",
-   "source": "Kyle and Obizhaeva 2016, Kyle and Obizhaeva 2019, in part; the example is printed in the second"
+   "source": "Kyle and Obizhaeva 2019, in part; the example is printed there"
   },
   {
    "id": "open-034",
@@ -2182,6 +2182,14 @@
   },
   {
    "id": "ours-081",
+   "mark": "ours",
+   "section": "10",
+   "section_title": "What we cannot explain",
+   "statement": "Its life becomes longer, shorter or stays the same, by what holds the correctors back.",
+   "place": "How long can a mistake last that everybody sees?; the result has not been tested"
+  },
+  {
+   "id": "ours-082",
    "mark": "ours",
    "section": "10",
    "section_title": "What we cannot explain",

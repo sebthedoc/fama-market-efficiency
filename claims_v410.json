@@ -4174,10 +4174,10 @@
     "ce:cor:renew",
     "ce:prop:values"
    ],
-   "statement": "On a finite horizon the supremum of the centred surplus over bounded rates, if positive, is not attained by a bounded rate; with a ceiling M it is attained and equals the least payoff to which a real-valued price rule can hold the trader. For a static fundamental whose law satisfies two exact conditions there is an equilibrium in closed form; these are all the centred flow-Markov equilibria with trade, and, in order rates, a Brownian fundamental has none in that class.",
+   "statement": "On a finite horizon the supremum of the centred surplus over bounded rates, if positive, is not attained by a bounded rate; with a ceiling M it is attained and equals the least payoff to which a real-valued price rule can hold the trader. For a static fundamental whose law satisfies three exact conditions there is an equilibrium in closed form; these are all the centred flow-Markov equilibria with trade, and, in order rates, a Brownian fundamental has none in that class.",
    "key_hypotheses": [
     "Finite horizon",
-    "Static fundamental for the explicit equilibria, with mass 1 - 2 kappa/D at the two extreme values and 2 kappa < D <= 4 kappa"
+    "Static fundamental for the explicit equilibria, with mass 1 - 2 kappa/D in all at the two extreme values, 2 kappa < D <= 4 kappa for the distance D between them, and the remaining mass within 2 kappa - D/2 of the midpoint and with its mean there"
    ],
    "evidence_class": "analytic-prose",
    "status": "proved",
@@ -23552,7 +23552,7 @@
    "statement": "Let $\\rho$ be a density with mean zero, finite variance and unbounded support, and let $c>0$. Then \\[ \\inf\\Bigl\\{\\int|\\varphi|\\rho:\\ \\int e\\varphi\\rho=c\\Bigr\\}=0 . \\] Hence, for every function $G$ of the variance alone, the supremum over $\\varphi$ of $r(\\rho,\\varphi)+G'(v)(A(v)-c^2/\\sz^2)$ at a given revenue $c$ equals its value at zero rent, and the certificate method of Theorem 4.27 applied with the state $v$ [truncated]",
    "key_hypotheses": [
     "Let $\\rho$ be a density with mean zero, finite variance and unbounded support, and let $c>0$.",
-    "For a random posterior, where $G(v)$ also has an It\\^o term, the same holds if the support of $\\rho$ is unbounded on both sides."
+    "For a random posterior, let $G$ be of class $C^2$, so that $G(v)$ also has an It\\^o term, and let the support of $\\rho$ be unbounded on both sides."
    ],
    "evidence_class": "analytic-prose",
    "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter RB.",
@@ -35503,12 +35503,12 @@
    "labels": [
     "jo:num:vol"
    ],
-   "statement": "Monte Carlo, floating point, $a=0$. For levels $0.5$ and $1.5$, $\\Delta=0.0833$ and $\\rho_*=12.0$. With $\\rho=1$ the gain divided by $\\tau$ is $0.079$ at $\\tau=0.1$ and $0.069$ at $\\tau=0.4$. For $\\ln\\vartheta$ an Ornstein–Uhlenbeck process the formula of the remark gives $0.062$ and the simulation $0.061$ at $\\tau=0.05$. For a rough $\\ln\\vartheta$ with exponent $0.1$ the gain grows like $\\tau^{0.21}$, against [truncated]",
+   "statement": "Monte Carlo, floating point, $a=0$. For levels $0.5$ and $1.5$, $\\Delta=0.0833$ and $\\rho_*=12.0$. With $\\rho=1$ the gain divided by $\\tau$ is $0.079$ at $\\tau=0.1$ and $0.069$ at $\\tau=0.4$. For $\\ln\\vartheta$ a stationary Ornstein–Uhlenbeck process with mean $0$, reversion $1$ and volatility $0.8$ the formula of the remark gives $0.0626$ and the simulation $0.061$ at $\\tau=0.05$. For a rough volatility, $\\ln\\vartheta=\\frac12B^{0.1}$ with a fractional Brownian motion $B^{0.1}$ of exponent $0.1$ started at $0$, the gain grows like $\\tau^{0.21}$ between $\\tau=10^{-4}$ and $10^{-2}$, against [truncated]",
    "key_hypotheses": [
     "For levels $0.5$ and $1.5$, $\\Delta=0.0833$ and $\\rho_*=12.0$.",
     "With $\\rho=1$ the gain divided by $\\tau$ is $0.079$ at $\\tau=0.1$ and $0.069$ at $\\tau=0.4$.",
-    "For $\\ln\\vartheta$ an Ornstein–Uhlenbeck process the formula of the remark gives $0.062$ and the simulation $0.061$ at $\\tau=0.05$.",
-    "For a rough $\\ln\\vartheta$ with exponent $0.1$ the gain grows like $\\tau^{0.21}$, against $\\tau^{0.2}$ expected."
+    "For $\\ln\\vartheta$ a stationary Ornstein–Uhlenbeck process with mean $0$, reversion $1$ and volatility $0.8$ the formula of the remark gives $0.0626$ and the simulation $0.061$ at $\\tau=0.05$.",
+    "For a rough volatility, $\\ln\\vartheta=\\frac12B^{0.1}$ with a fractional Brownian motion $B^{0.1}$ of exponent $0.1$ started at $0$, the gain grows like $\\tau^{0.21}$ between $\\tau=10^{-4}$ and $10^{-2}$, against $\\tau^{0.2}$ expected."
    ],
    "evidence_class": "numeric",
    "evidence_note": "Stated in the text as a numerical result.",

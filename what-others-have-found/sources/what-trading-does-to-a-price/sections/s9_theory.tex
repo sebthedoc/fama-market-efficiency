@@ -1,0 +1,72 @@
+\section{How this joins our own theory}\label{sec:theory}
+This section is about our own work and not about the literature. It claims nothing new; one short argument on the floor is written out because it is not in the works named. ``Proved'' means proved in the work named or here, in a model. ``Argued'' means reasoning in words or a short sum that nobody has checked as a theorem. No result of ours has yet passed a test on market data, and nothing below is such a test.
+
+\subsection{A sum first}
+A share market is worth \$100. A shared mistake makes people want to buy \$3 more than they should. Those who know better will sell \$2 against them. One dollar of mistaken demand is left over, and it moves the price. By how much? With the multipliers of Table~\ref{tab:mult} for one share up to the whole market, by \$0.3 to \$8. So the subject of this review supplies the step from a mistake in people's heads to an error in the price. Our theory takes that step as a given number.
+
+\subsection{Which of our results need price moves in proportion to size?}
+In our models of informed trading an unexpected order moves the price, at any moment, in proportion to its size, and trading twice as fast costs twice as much per share. Large orders in real markets do not behave so (Section~\ref{sec:root}). Read as a description of one large order, our models are therefore wrong in shape. Table~\ref{tab:linear} says what depends on this.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{L{4.6cm}L{2.2cm}L{6.9cm}}\toprule
+Result & Needs the straight line? & What is left without it\\\midrule
+A price that averages opinions stays inside their range (\WI, Theorem~\wref{W1}{cr:thm:coverage}) & no & all of it; order size does not enter\\[3pt]
+Remembered pushes give a least error (\WV, Theorem~\wref{W5}{wi:thm:floor}) & no & all of it, for pushes unrelated to the value and to each other; it uses only what is left of each push, however it came about\\[3pt]
+Error of twice the rent of trading capacity, $V=2k$ (\WVI, Section~\wref{W6}{tt:sec:contracts}) & yes, for the cost & for a value that wanders at random, a law for every convex cost is proved (Theorem~\wref{W6}{gl:thm:gibbs}). If the cost grows as size to the power $3/2$, the rent fixes the mean cube of the error and not the mean square\\[3pt]
+The shared mistake sets a floor, $\lambda\,\E(|Bf|-K)^+$ (\WI, Theorem~\wref{W1}{cr:thm:comp}) & not quite & exact for every crowd if each further unit moves the price at least as much as the one before. For other continuous responses it holds in the limit of many holders, none of them large; see the text\\[3pt]
+The life of a push gives the error (\WV, Proposition~\wref{W5}{wi:prop:root}) & yes & not known\\[3pt]
+Who enters, and when correctors all leave (\Door, Sections 2 and 5) & yes, in the forms proved & not known\\[3pt]
+Followers feed a rise once $b$ passes 1 (\Door, Section 3) & yes & argued: with a bent response $b$ depends on the size of the rise, and there is no single border\\\bottomrule
+\end{tabular}
+\caption{Our main results and the straight line. In the third row, that a square-root move means a cost of size to the power $3/2$ is argued: the buyer pays on average a fixed part of the final move. The theorem charges for the pace of trading, while the measured move hardly depends on pace, so the two do not match fully.}\label{tab:linear}
+\end{table}
+
+The floor deserves a closer look, because it is the result that reaches errors which everybody can see. $B$ is the money behind the shared mistake $f$, $K$ the money of those who correct, and $\lambda$ the move of the price for each unit left over. Write $\varphi(x)$ for the price move when $x$ is left over, so that the printed floor has $\varphi(x)=\lambda x$ and in general reads $\E\,\varphi\bigl((|Bf|-K)^+\bigr)$.
+
+A square root breaks it when private mistakes do not average out. For example, let there be no correctors, let the shared part be $+1$ or $-1$, and let one investor, or a crowd whose private parts add up to the same, have a private part of the same size and random sign. The mean move falls from 1 to $0.71$ \ours{arithmetic}. With ten equal investors, each with a private part of that size, it is $0.99$.
+
+What survives can be said exactly. The conditions on $f$ and on the private parts are those of the theorem, and $\varphi$ is continuous, does not fall and starts at zero.
+\begin{enumerate}[leftmargin=*,nosep,label=(\alph*)]
+\item If $\varphi$ is convex, that is, if each further unit moves the price at least as much as the one before, the floor holds for every crowd. If it is not convex, some crowd goes below it.
+\item For every such $\varphi$, the expected error is in the limit at least the floor when the sum $H$ of the squared shares of the holders goes to zero, with $B$, $K$, the total money $A$, the bound $\bar\sigma$ on private mistakes and the law of $f$ held fixed.
+\item If $\varphi$ is concave, like the square root, the error differs from the floor by at most $\varphi(A\bar\sigma\sqrt H)$, for every crowd.
+\end{enumerate}
+The proof is short and uses only textbook tools. Let $S$ be the sum of the private parts, with mean zero given $f$ and $\E S^2\le A^2\bar\sigma^2H$. (a) A convex function of $Bf+S$ has at least the mean it has at $Bf$, by Jensen's inequality. If $\varphi$ is not convex, it lies above the mean of its values at two points $d$ to either side of some point; one investor with a private part $\pm d$ is then the example. (b) $S$ goes to zero, and the mean of a limit of positive quantities is at most the limit of their means (Fatou). (c) A concave $\varphi$ with $\varphi(0)=0$ changes by at most $\varphi(|S|)$ when its argument moves by $|S|$; take means.
+
+So the message that number does not remove a shared mistake survives a bent response, in the limit of many holders none of whom is large. The formula is then right only up to a margin. What stays an assumption is that the square root, measured on single large orders, holds for the leftover demand of a whole crowd. For the version in which correctors bear risk, a floor is proved for demand that is not a straight line, if all lean on the mistake alike (\WI, Proposition~\wref{W1}{cr:prop:nonlinear}).
+
+Which shape is right for a lasting error is not settled. The square root is measured while an order runs. For the part that remains, the Citigroup study could not reject a straight line (exponent $0.891\pm0.10$, half an hour after the order; \citealt{almgren2005}), and the theory of thin supply near the price predicts one \citep{donier2015,bouchaud2022}. Fair pricing predicts that a fixed share of the square root stays \citep{farmer2013}, and one day later the measured move still followed the square root \citep{bucci2018}. If the lasting part is straight, our floor may use it as printed. If it is bent, the floor holds in the form just given.
+
+\subsection{Is our $\lambda$ the multiplier $M$?}
+They look like the same kind of number. This is an observation and not a theorem. $M$ has no unit: per cent of price for each per cent of the market's value. Our $\lambda$ is a relative price move for each unit of money. With $W$ the value of the market,
+\begin{equation}
+\lambda \;=\; \frac{M}{W}.
+\end{equation}
+If the market is worth 100 million, a $\lambda$ of 1 per cent for each million is $M=1$. \WI{} already uses the figure 5 of \citet{gabaixkoijen2021} in this way (Section~\wref{W1}{cr:sec:alike}). With 0.3 to 8 in its place, the same leftover demand gives floors that differ by a factor of more than twenty-five. Four differences remain.
+\begin{enumerate}[leftmargin=*,nosep]
+\item \emph{Correction is counted already.} A measured $M$ is the move after others have traded against the flow. Our $\lambda$ applies to what is left when they have finished. Whoever puts a measured $M$ into the floor must set $K=0$, as \WI{} does there, or correction is counted twice.
+\item \emph{A flow is not a mistake.} The floor needs demand that comes from a mistake. Flows also carry news and changed needs.
+\item \emph{The horizon.} $M$ is measured over days or quarters. If the move fades, the $M$ that belongs to an error of years is smaller.
+\item \emph{The shape.} In our formula the move per unit \emph{rises} with size, since small flows are swallowed whole. For single large orders it falls with size. We know of no measurement of this shape for flows into a whole market.
+\end{enumerate}
+
+\subsection{Index funds: what our answer leaves out}
+\WI{} answers the objection that index funds hold much of the market in a few lines: money that follows the price has no opinion, so it drops out, but less money then pushes back when a price moves (Section~\wref{W1}{cr:sec:objections}). In the model that is right. The question here is wider. Of the four things below, the second is named there and the other three are left out.
+\begin{enumerate}[leftmargin=*,nosep]
+\item \emph{Whose money it was.} With correctors who bear risk the error is mistaken demand divided by all the readiness to trade against a move (\WI, Theorem~\wref{W1}{cr:thm:risk}). If mistaken and correcting money turn passive in equal proportion, the error stays as it was. If mostly correctors do, it grows, and if mostly the mistaken do, it shrinks.
+\item \emph{Flows from outside.} In the same formula every push from elsewhere moves the price more when fewer are left to answer. If demand is 11 per cent less elastic (\citealt{haddad2025}, abstract), the same push moves a single share about 12 per cent more, all else equal \ours{$1/0.89$}. This is the change that the elasticity studies look for. \WI{} names it and does not work it out.
+\item \emph{Arrival.} A fund that already holds its shares may sit still. New savings that enter it buy at any price. That is a flow and not an absence of demand.
+\item \emph{Weight and rules.} Such buying need not fall evenly on all shares \citep{jiang2025}, and limits around a benchmark make managers buy what has become dear \citep{buffa2022}. Our model has neither. Nor does it have the loss of information in prices that \citet{sammon2025} reports.
+\end{enumerate}
+
+\subsection{What our theory predicts, and what would show it false}
+\begin{enumerate}[leftmargin=*]
+\item \emph{A push that is known to be empty, repeated and easy to trade against leaves little error; one that ties up much risk leaves more} (argued, from $K$). The S\&P 500 additions fit, and so does the larger move when whole countries change index. Both were known to us first, so they are no test. It would be false if, among announced flows sorted beforehand by how easily they can be traded against, the multiplier did not differ.
+\item \emph{An order without information fades completely} where informed traders with means stay in the market (proved in the simple model of \WV, Proposition~\wref{W5}{wi:prop:root}, with a straight response). Orders of random direction placed at random times would decide it. If a fixed part of each stayed for good, that model would be false. By the floor of remembered pushes, unrelated pushes would then pile up and the error would grow without limit unless something else removed it.
+\item \emph{The number of holders does not reduce the error from a shared flow; the money does} (proved within the assumptions of Theorem~\wref{W1}{cr:thm:comp} of \WI). It would be false in markets where, at equal shared flow, correctors' money and concentration of holdings, more holders went with a smaller lasting move.
+\item \emph{Passive money matters through who turned passive} (argued from the formula above). It would be false if the response to empty flows did not change where correctors, and not others, had moved to index funds.
+\end{enumerate}
+Each needs the money of correctors measured apart from the price. We have not found such figures.
+
+\subsection{Where our theory says nothing}
+It does not say why the square root holds, nor how large $M$ is. It says nothing on the level of turnover: the noise in our models is a strength and not a count of shares traded, and no volume figure can be put in its place. It says nothing on why buys follow buys. Our uninformed orders have no memory at all, and an expected order moves nothing because we assume that the price is a fair forecast; that repeats the third answer of Section~\ref{sec:memory} and does not support it. And our theorems on correction that stops are about errors that the public cannot see. They do not carry over to a price pushed by a flow in full view.

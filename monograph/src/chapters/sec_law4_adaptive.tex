@@ -458,8 +458,10 @@ $\varphi$ of $r(\rho,\varphi)+G'(v)(A(v)-c^2/\sz^2)$ at a given revenue
 $c$ equals its value at zero rent, and the certificate method of
 Theorem~\ref{dy:thm:hjb} applied with the state $v$ returns only the
 bound $\Pi\le c(V)$ of Theorem~\ref{la:thm:univ}. For a random posterior,
-where $G(v)$ also has an It\^o term, the same holds if the support of
-$\rho$ is unbounded on both sides.
+let $G$ be of class $C^2$, so that $G(v)$ also has an It\^o term, and let the
+support of $\rho$ be unbounded on both sides. Then the supremum is at least its
+value at zero rent, with equality if $G''(v)\le0$, and the method again returns
+nothing better than the bound $c(V)$.
 \end{proposition}
 
 \begin{proof}
@@ -486,8 +488,10 @@ $Q_\pm=\int_{\{\pm e>R\}}(e^2-v)\rho>0$, and take
  {E_+Q_-+E_-Q_+}.
 \]
 Then $\int e\varphi_R\rho=c$, $\int(e^2-v)\varphi_R\rho=0$, so $M=0$, and
-$\int|\varphi_R|\rho\le c/R$ because $RP_\pm\le E_\pm$. Hence the It\^o
-term does not help. For $c<0$ replace $\varphi_R$ by its negative.
+$\int|\varphi_R|\rho\le c/R$ because $RP_\pm\le E_\pm$. Hence the
+supremum with the It\^o term is at least its value at zero rent. If $G''(v)\le0$
+the term is not positive, and the two are equal. If $G''(v)>0$ the supremum can
+be infinite: for a Gaussian $\rho$ take $\varphi=ce/v+t(e^2-v)$ and let $t\to\infty$. For $c<0$ replace $\varphi_R$ by its negative.
 \end{proof}
 
 A static account of rent at a given posterior therefore gives nothing:

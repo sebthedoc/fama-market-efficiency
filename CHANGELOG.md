@@ -2,6 +2,43 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims_v411.json); those of v41.2 in [`claims_v412.json`](claims_v412.json).
 
+## v44.0, 25 December 2026
+
+Edition v44.0 adds a shelf of its own, *What others have found*: seven reviews of published work on prices that stay wrong, 163 pages in all, with a first page that leads from twenty questions to the review and the section that answer them.
+The reviews hold no new results of ours. The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check. AI wrote the reviews and other AI readers checked them. No human referee has examined them.
+
+The seven, in the folder `what-others-have-found/`:
+
+- *Pay for risk, or a mistake?* (23 pages): When may a price be called wrong?
+- *How investors err* (23 pages): Which way, and how far, are people wrong?
+- *How a story moves a price* (19 pages): How does a mistake come to be shared?
+- *What trading does to a price* (24 pages): How far does buying move a price, and does it stay?
+- *The same thing at two prices* (24 pages): Where can an error be seen without doubt, and what closes it?
+- *Absurd prices* (24 pages): How do the largest errors begin, stay and end?
+- *Prices that move without a reason* (26 pages): How much movement has no known cause?
+
+Also new: a page on why this work is published continuously, how to cite something that moves, and what this way of publishing does not solve: [Open science](https://sebthedoc.github.io/the-price-of-being-right/open-science.html).
+
+The licence file now names the folders `how-wrong/` and `what-others-have-found/`: their texts are under CC BY 4.0, which requires that the author is named, and their scripts are under Apache 2.0 like the other code.
+
+Corrected:
+
+- *How wrong can a price be?*: ten changes after a comparison with the seven reviews. Five sentences said more than we can carry, and one named too few of our results. The border beyond which correction stops is proved for hidden errors only, and nothing carries it to an absurd price that lives on mistaken followers. For Palm one usual excuse is missing and not every one. And a push below the border stops growing, but fades only if something pulls the price back.
+  Section 10 now names three things that our theory is silent on: why prices move so much, how much of a price is pay for risk, and large orders. It also says which of our results hold for visible errors, and that none of them says how long a given one will last. *A billion investors* has one of these changes too.
+- Book, Part 5, the introduction of the section on waiting and the existence of equilibria, item (e). One sentence in words was false as printed: it gave two of the three conditions of Theorem 5.184. The third is that the mass which is not at the ends lies near enough to the midpoint. The theorem is right.
+- Book, Proposition 4.49, on certificates that use the variance alone. A clause on random posteriors was unclear, and false in the reading of its own proof: with a term for the randomness of the variance the best value can be larger than the value at zero rent, and can even be infinite.
+  The conclusion stands, that this method gives nothing better than the known bound. The statement and the proof now say this.
+- *Results kept from the workshop*, before Theorem 3.18: a remark in brackets was true, but the reason given for it was false. It has a new reason. The theorem and its corollary stand. In another section the sentence that announces a proof now names what the proof uses.
+- Book, the table of Numerical result 2.234: four last digits (0.2131, 0.1457, 0.0994 and 0.0677, printed as 0.2130, 0.1456, 0.0993 and 0.0676).
+- Book, Numerical result 6.22: two examples now name their parameters, and one figure is 0.0626 and not 0.062.
+- Sentences on the work of others, found when we read their sources again. *How wrong can a price be?* and *A billion investors* now say that a result of Cochrane (2011) is about the whole market. *A billion investors* now reports the mixed third measure in the study of surveys by Greenwood and Shleifer (2014).
+  *When correction stops* now gives the conditions under which Kozak, Nagel and Santosh (2018) show that large errors sit along common factors. *Who wins* now says which traders two figures on day traders are about, and names the draft in which we found them (2017; it said 2011).
+  Five sentences now name the 2019 draft of Kyle and Obizhaeva and not their article of 2016, and two sentences no longer lean on Ma (2019) and Yan (2008) for what these do not say.
+  *The record* no longer says that published patterns lose about half of their gain whether the evidence was weak or strong. It now gives what each of three studies shows.
+
+What has been read and when, and, where it was recorded, by which AI, is in the
+[verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
+
 ## v43.0, 25 December 2026
 
 Edition v43.0 is a large edition. It adds two works beside the six that stand with *How wrong can a price be?*, and it corrects nine numbered statements and four sentences in words that were false as printed.

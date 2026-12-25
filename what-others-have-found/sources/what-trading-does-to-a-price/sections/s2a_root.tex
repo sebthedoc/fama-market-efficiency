@@ -1,0 +1,46 @@
+\section{How far does a large order move a price?}\label{sec:root}
+\subsection{A sum first}
+Take $\sigma=2\%$ a day and an order of 1, 4 or 25 per cent of daily volume. The \emph{square-root law} gives moves of $0.2\%$, $0.4\%$ and $1.0\%$. The formula is
+\begin{equation}
+I(Q) \;\approx\; Y\,\sigma\,\sqrt{Q/V},
+\end{equation}
+where $I$ is the average price move from the start of the order to its end, counted in the direction of the order (a fall counts as positive for a sale), $\sigma$ is the daily volatility, $Q$ the order, $V$ the daily volume and $Y$ a number of the order of one. The sum above takes $Y=1$. Two things are unusual. The move is not proportional to the size: the first half of an order moves the price far more than the second half. And to a first approximation it does not depend on how long the order took.
+
+\subsection{What is measured}
+\begin{table}[h]\centering\small
+\begin{tabular}{L{3.9cm}L{2.7cm}L{7.0cm}}\toprule
+Study and data & Orders & Result\\\midrule
+\citet{toth2011}, one firm's futures trades from June 2007, nearly 500\,000 & its own parent orders & $\delta$ about 0.5 for contracts with small price steps, 0.6 for large ones\\
+\citet{satokanazawa2025}, all liquid Tokyo shares and all accounts, eight years & rebuilt as runs of one desk's market orders in one direction within a day, at least a minute long & $\delta=0.489$ (standard error 0.0015); spread across shares 0.071, close to the 0.063 expected from sampling error alone; 1\,293 pairs of an active trading desk and a share also near $1/2$; the mean over shares runs from 0.47 to 0.54 with other fitting, scaling or years\\
+\citet{almgren2005}, Citigroup equity desks, US shares, December 2001 to June 2003, 29\,509 orders left of almost 700\,000 after filtering & client parent orders & part of the cost that fades grows as trading rate to the power $0.600\pm0.038$; square root rejected at the 95\% level. For the lasting part (measured half an hour after the order) the power is $0.891\pm0.10$ and a straight line cannot reliably be rejected\\
+\citet{bucci2019crossover}, ANcerno database of US institutions, 2007 to 2010, about 8 million & true parent orders & proportional to $Q$ for very small orders, square root for larger ones\\
+\citet{zarinelli2015}, US shares, 2007 to 2009 & true parent orders & a logarithm fits over almost five powers of ten of size, the square root over about two\\
+\citet{donierbonart2015}, Bitcoin against the dollar, over one million & rebuilt from account data & square root over four powers of ten, during the whole order and not only at its end\\\bottomrule
+\end{tabular}
+\caption{Measurements of the price move of parent orders.}\label{tab:root}
+\end{table}
+
+The Tokyo study is the strongest single piece of evidence. It covers every account on one exchange, and it rejects two older theories that predict an exponent which differs from share to share. A parent order there is one desk's run of same-direction market orders within a day. We know of no second census of this kind.
+
+\subsection{What disputes it}
+The exponent has been put between 0.4 and 0.7 in older work \citep{toth2011}, and the Citigroup study rejects one half. The logarithm of \citet{zarinelli2015} is a different shape, not only a different number. Both studies use US data from before 2010. A model fitted to the public record of trades, which carries no names, gives nearly straight and hardly reverting price paths, unlike true parent orders (\citealt{naviglio2025}, abstract only). Recent preprints rebuild parent orders from anonymous data; in one such study of 239 Johannesburg shares, settings tuned to the facts about price moves miss the relation between order lengths and sign memory (Section~\ref{sec:memory}), and settings tuned to that relation get it by construction, so the authors call their result consistency and not validation \citep{goliathgebbie2026}. We know of no report that the law has weakened.
+
+\subsection{Explanations}
+\begin{table}[h]\centering\small
+\begin{tabular}{L{3.2cm}L{5.0cm}L{5.4cm}}\toprule
+Idea & What it says & What speaks against it\\\midrule
+Thin supply near the price (\emph{latent order book}: trading wishes not yet shown) \citep{toth2011,donier2015} & Wishes to trade are scarce close to the current price and grow in proportion to distance. Filling $Q$ therefore needs a move of order $\sqrt{Q}$. The authors call this step naive; in their simulation the exponent is near $1/2$ or $2/3$, by how the order is executed & The change from straight to square root comes at a volume much smaller than the model predicts \citep{bucci2019crossover}\\
+Every order moves the price alike \citep{maitrier2026double} & Any market order, informed or not, moves the price, and the move of each child fades; added up over a parent order this gives the square root & Needs parent orders whose directions are related to fit the random-walk look of prices (\citealt{maitrierbouchaud2026}, abstract and part read; preprint)\\
+Sellers infer a buyer \citep{saddiermarsili2024} & Those who quote prices learn that a large order is running and move against it, giving $\sqrt{Q}$ and a slow decay & In the one Tokyo share shown, parent orders made by shuffling the trader codes obey the same law, though they are smaller than real ones (the authors report the like for shares in Paris and London, without figures), so detection of one real buyer is not needed \citep{maitrier2026double}\\
+Fair price on average \citep{farmer2013} & The average price the buyer pays equals the later price; the exponent then follows from how order sizes are spread & In Tokyo the exponent has no relation to the spread of order sizes \citep{satokanazawa2025}\\
+One large holder trades a block \citep{gabaix2006} & A seller of large blocks asks more for taking more risk; very large investors trade blocks whose sizes have a long tail & In Tokyo no relation across shares between the exponent and the volume tail \citep{satokanazawa2025}; it treats one block and not many pieces\\\bottomrule
+\end{tabular}
+\caption{Explanations of the square root.}
+\end{table}
+
+A further line of work ties flow, volume, volatility and price moves to one number that measures how persistent the basic order flow is \citep{muhlekarbe2026}. It is a preprint. By our own check of version 2, one reader after another, two of its exponents do not follow as printed, and corrected, its price move grows with about the power 0.74 and not 0.5 \ours{reading of the printed derivation}. We therefore do not count it as an explanation of the law.
+
+The exponent also matters for the steadiness of the price. Two preprints argue that a square-root move for each parent order keeps prices behaving like a random walk even when buys and sells come in long runs, the second going further and deriving the law from that requirement \citep{sato2026solvable,bonart2026}. A reply holds that this derivation would fail for a single large order standing alone, which in the data known to its authors obeys the law too, and argues for a mechanical cause \citep{bouchaud2026bonart}.
+
+\subsection{How firm}
+The square root while an order runs is one of the firmest numerical facts about markets. It has no agreed cause. The best offered is that supply close to the price is thin, but that account has no agreed form at the level of single traders, and it does not by itself say what happens after the order ends.

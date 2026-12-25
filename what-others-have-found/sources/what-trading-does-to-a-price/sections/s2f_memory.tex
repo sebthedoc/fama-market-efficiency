@@ -1,0 +1,27 @@
+\section{Why do buys follow buys?}\label{sec:memory}
+\subsection{A case first}
+Mark each market order $+1$ if it buys and $-1$ if it sells. After a buy, the next is more likely a buy, and this still holds, faintly, thousands of orders and many days later. The correlation between signs $\tau$ orders apart falls as
+\begin{equation}
+C(\tau) \;\propto\; \tau^{-\gamma},\qquad 0<\gamma<1.
+\end{equation}
+With $\gamma=0.5$, orders a hundred apart are still a tenth as linked as neighbouring ones; with the usual exponential fading they would not be linked at all. For London shares $\gamma$ is about 0.6 \citep{lillofarmer2004}. This is called \emph{long memory}. Price changes, in contrast, are close to unpredictable.
+
+\subsection{What causes it}
+\begin{table}[h]\centering\small
+\begin{tabular}{L{3.9cm}L{9.5cm}}\toprule
+Study & Finding\\\midrule
+\citet{lillomikefarmer2005} & Theory: if parent orders are cut into child orders and their sizes have a long tail with exponent $\alpha$, then $\gamma=\alpha-1$\\
+\citet{toth2015}, London, with codes of member firms & Splitting by the same investor accounts for most of the link, herding for little; about three quarters at the next order and nearly all at long range\\
+\citet{satokanazawa2023prr,satokanazawa2023prl}, Tokyo, 2012 to 2020, accounts & The traders who split orders typically send about 80 per cent of market orders; $\gamma\approx\alpha-1$ holds across shares\\
+\citet{gould2016}, currency market & Long memory also there; a pooling of unlike days does not explain it (abstract)\\\bottomrule
+\end{tabular}
+\caption{The source of long memory.}
+\end{table}
+
+So the main cause is that large orders are cut up, confirmed with account data on one exchange. Why parent orders have such long-tailed sizes is not settled here; a long tail of investor size is one candidate \citep{gabaix2006}.
+
+\subsection{Why prices stay hard to predict}
+If the next order is likely a buy and buys raise prices, the price should be predictable. Three answers are on offer. The effect of each order fades at just the rate that offsets the memory: with $\beta=(1-\gamma)/2$ the fading exponent \citep{bouchaud2004}; but Section~\ref{sec:after} shows that fitted fading is forced by the data and cannot prove this. Or the move of each order is permanent but grows only as a square root, which by itself keeps the price like a random walk in an exactly solvable model \citep{sato2026solvable}; preprint. Or those who quote prices adapt: an expected buy moves the price less than a surprising one \citep{lillofarmer2004}. We know of no study that decides among all of these.
+
+\subsection{How firm}
+The long memory of signs is among the most reliable facts about markets, and order cutting is its best explanation. It does not by itself say why returns are hard to predict.

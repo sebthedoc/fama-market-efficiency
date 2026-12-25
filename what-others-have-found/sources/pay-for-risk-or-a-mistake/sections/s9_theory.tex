@@ -1,0 +1,60 @@
+\providecommand{\WVII}{\emph{How long can a mistake last that everybody sees?}}
+\section{How this joins our own theory}\label{sec:theory}
+This section is about our own work and not about the literature. It proves nothing new. ``Proved'' means proved in the work named, in a model. ``Computed'' means found by a program for the cases tried, and ``argued'' means reasons in words. No result of ours has passed a test on market data.
+
+What do we say to somebody who holds that nothing is wrong and only the pay for risk moves? Four things.
+\begin{enumerate}[leftmargin=*,nosep]
+\item From prices alone we cannot refute this, for a whole market or for any single claim, unless its price is above the most that the claim can ever pay. Our theory starts from a mistake that many share and says what follows. It does not show that there is one.
+\item Where a value is seen from outside, and the same people can hold both sides, the objection loses its force. Our clearest cases are of this kind.
+\item Pay for risk and mistake are not two rival boxes in our models. The mistake makes the gap, and the pay that correctors ask for decides how much of it is left.
+\item Much of our theory grants the objection. It assumes a price that is the best public estimate, with no pay for risk in it, and finds that such a price can still be far from what traders know.
+\end{enumerate}
+
+\subsection{Two sums first}
+\emph{The same prices, told twice.} Take the share of Section~\ref{sec:intro}: it pays 5 at the end of the year, the payment grows by 2 per cent a year, and at a required return of 7 per cent it is worth 100. Its price is 120. In the first story the buyers are mistaken, and half of the excess, in per cent of the value, goes every three years. The price is then 118.2 after one year and 117.1 after two. In the second story nobody is mistaken. Buyers know what the share will pay and are content to earn 2.7 per cent in the first year, 3.4 in the second, 4.1 in the third, and slowly 7 again. Every price and every payment is the same in both. The stories differ in one thing only: what the buyer at 120 expects to earn. In the first it is 7 per cent, and the buyer will be disappointed. In the second it is 2.7.
+
+\emph{One gap that is both.} Correctors know the value, may come freely, have the usual dislike of risk (relative risk aversion 2), and find it worth 1 per cent of their wealth not to be bothered. The thing swings by 20 per cent until its value shows. Then a typical gap of 4 per cent remains, if the mistake alone would make a larger one (\WI, Section 7). At such a gap a corrector puts half of their wealth on it and expects to gain 2 per cent of that wealth. The risk takes off 1 per cent and the bother the other. So the whole gap is pay for risk and trouble to the one who corrects, and it is there only because others are mistaken. In the words of Section~\ref{sec:borders}, the price is wrong in the first sense and right in the second.
+
+\subsection{Which result needs which assumption?}
+\begin{table}[htbp]\centering\small
+\caption{Our results that touch the question, what each assumes about pay for risk, and whether it needs a value from outside}\label{tab:needs}
+\begin{tabular}{@{}L{4.3cm}L{5.0cm}L{4.4cm}@{}}\toprule
+Result & What it assumes & To use it on a real price \\ \midrule
+A shared mistake survives any number of investors; correctors who fear risk dilute it (\WI, Theorems~\wref{W1}{cr:thm:comp} and \wref{W1}{cr:thm:risk}) & a shared mistake, given; opinions that do not learn from the price; more money behind the mistake than correctors take, where they take a fixed amount; one date. In the second, pay for bearing the supply is counted as part of the right price & a value from outside, and pay for the supply known apart \\[3pt]
+With many claims, separate errors go and the common one stays (\WI, Proposition~\wref{W1}{cr:prop:many}) & free entry; claims settled at their value; no supply to be carried & a value from outside \\[3pt]
+Tests on returns can miss a large, slow error (\WI, Theorem~\wref{W1}{cr:thm:tests}) & a constant required return; no correctors; normal news; errors that are normal and fade at a constant rate & none. It says what returns cannot show \\[3pt]
+Exactly fair returns and a last day make the price right (\WI, Proposition~\wref{W1}{cr:prop:terminal}) & no pay for risk at all & no test can establish ``exactly'' \\[3pt]
+How much one error can prove (\WI, Theorem~\wref{W1}{cr:thm:prove}) & the bet would earn nothing if there were no error & size and speed of the error, so a value from outside \\[3pt]
+How far cost lets a price stand from a value (\WIV, Theorem~\wref{W4}{wh:thm:band}) & everybody knows the value; no fear of risk; ample money & a value from outside, and the yearly cost \\[3pt]
+The misses of a bet limit its error (\WV, Proposition~\wref{W5}{wi:prop:read}) & the outcome is seen; nothing about fairness. Pay for risk may be left out if the bet is small in people's lives & the outcome itself, later \\[3pt]
+Hidden errors: when correction stops, and what its payers lose (most of \WII{} and \WIII) & the price is the best public estimate, with no pay for risk in it & that this holds, which no price can show \\[3pt]
+Two lower limits on an error: from pushes that the price still remembers, and from what a corrector earns (\WV, Theorem~\wref{W5}{wi:thm:floor} and Proposition~\wref{W5}{wi:prop:low}) & pushes unrelated to the value and to each other; in the second, a capacity that is fixed and rented for good & no value, but pushes known to be empty, or a corrector's accounts \\[3pt]
+Nothing in the public record limits a hidden error from above (\WV, Theorem~\wref{W5}{wi:thm:never}) & the same; nobody who trades knows the whole value; the unseen part never comes to light; no known range for the value. For a bet that pays 0 or 1 at a fair price there is a limit: the mean of $p(1-p)$, with $p$ the price (Proposition~\wref{W5}{wi:prop:range}) & none. It says what cannot be known \\ \bottomrule
+\end{tabular}
+\end{table}
+
+All results that Table~\ref{tab:needs} names by number are proved in their models, and several are old in substance, as the works say. Read down the last column: nearly every result that puts a size on a real error needs the value, or the outcome, from outside the price. Two results give a lower limit without it, and each needs something else that prices do not show. Pushes that had nothing to do with the value, and that the price still remembers, give one (\WV, Theorem~\wref{W5}{wi:thm:floor}). The earnings of a corrector whose capacity is fixed and rented for good give the other (\WV, Proposition~\wref{W5}{wi:prop:low}). An upper limit always needs the value, the outcome, or a known range for the value.
+
+\subsection{Where we cannot tell the two apart either}
+The first sum above is no accident. For every account in which a movement is an error that fades, we found a second one in which it is pay for risk that moves, with the same prices. \citet{cochrane2011} says it in general: some required return fits any prices that leave no riskless profit. We met this wall ourselves. An attempt to explain why prices move so much ended there, and no result of ours gets past it. It follows that we have nothing to add on these points:
+\begin{itemize}[leftmargin=*,nosep]
+\item \emph{the level of a whole stock market}, where no value from outside is agreed on;
+\item \emph{high returns after low prices}, which a fading error and a falling required return both give;
+\item \emph{shares that earn more than others along a common movement.} Our own result, that large errors sit where many claims move together, gives the same picture as pay for a common risk. This is the point of \citet{kozaknagelsantosh2018}, and not ours;
+\item \emph{two claims on the same payments held by separate crowds,} as with the Chinese shares of Table~\ref{tab:twins}. Each crowd may ask for a return of its own.
+\end{itemize}
+The second story does not always work. It fails where the same people can hold both claims free of cost and limits, since then no pay for risk explains the difference. It fails for a price above the most that a claim can ever pay. And it is strained for small bets with nothing to do with the state of the economy (Section~\ref{sec:outside}).
+
+One attempt to say more has failed. In a model where the mistake fades by itself and correctors come freely, with ample money and no limit on borrowing, a gap large enough to draw them should fall by a fixed amount a year, whatever its size (\WVII, Section 5). In the one set of closed-end funds that we could use, the yearly gain grew at least in proportion to the gap. So at least one of these assumptions fails there, and we cannot say which.
+
+\subsection{What our account forbids}
+Prices alone can never contradict us, just as they cannot contradict the other side. With something seen from outside, three observations would. The first separates the two accounts. The other two would embarrass both.
+\begin{enumerate}[leftmargin=*]
+\item \emph{A lasting gap without a shared push.} Take a claim whose price stands well above a value known from outside. Everybody may sell it short, nobody hopes to resell it to somebody more hopeful, and no single holder is large. Then the buyers, weighted by their money, must expect too much, or share a need that has nothing to do with value, such as a rule that makes them buy. We forbid that they have no such need and expect just the low return that then comes. If that were found, the gap would be a matter of taste or of pay for risk, and not our case. The surveys of Table~\ref{tab:surveys} point our way on beliefs. But they are about whole markets, where the value is not known, and they do not weigh people by the money that sets the price.
+\item \emph{Large average gaps in many small, separate bets that end soon.} With a thousand independent even bets on one dollar, and the correctors of the second sum, the typical separate error that is left is about a third of a cent, plus what trading costs. A clearly larger one that lasts, where anybody may bet any amount, would show the result on many claims to be wrong for real correctors. The bets of \citet{moskowitz2021} fit, since the errors there do not pay for the bookmaker's charge. We knew this beforehand, so it tests nothing.
+\item \emph{A gap wider than cost allows before a sure day of payment.} If holding a position costs 3.4 per cent a year and the value is paid in one year, the price should lie within about 3.5 per cent of it, where correctors have money and shares to borrow, and the position carries no other risk that they mind. False if wider gaps are common there.
+\end{enumerate}
+Each comes with conditions, and conditions can be used as excuses. They have to be measured first, and not after the gap has been seen.
+
+\subsection{Where our theory says nothing}
+It does not say how much of the movement of prices is pay for risk, why that pay should move, or what it is for a whole market at any date. It has no habit, no disaster and no learning about growth in it. It cannot say whether a liking for long shots is a taste or a mistake: to us both are demand that does not answer to value. It takes the value as given, so it is silent where the price changes what the firm will pay. And it does not say which mistakes people will share. That is the first debt in the right-hand column of Table~\ref{tab:sides}, and we have not paid it.

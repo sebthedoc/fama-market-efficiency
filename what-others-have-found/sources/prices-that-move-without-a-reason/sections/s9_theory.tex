@@ -1,0 +1,48 @@
+\providecommand{\WVII}{\emph{How long can a mistake last that everybody sees?}}
+\section{How this joins our own theory}\label{sec:theory}
+This section is about our own work and not about the literature. It proves nothing new. ``Proved'' means proved in the work named, in a model. ``Computed'' means found by a program for the cases tried, and ``argued'' means reasons in words. No result of ours has passed a test on market data.
+
+The honest answer is short: our theory says next to nothing about why prices move so much. It takes the movement as given and asks how wrong a price can be, and stay, when things move that much. We tried to build an account of the movement itself and gave it up; that is reported below.
+
+\subsection{Two sums first}
+\emph{Movement decides how much error is left.} Correctors come freely, each with the usual dislike of risk (relative risk aversion 2), and each finds it worth 1 per cent of their wealth not to be bothered. If the thing swings by 20 per cent until its value shows, a typical error of 4 per cent remains. If it swings by 30 per cent, 6 per cent remains. Both hold if the mistake alone would make a larger one. That is the example of \WI, Section 7. The swing goes in; it does not come out.
+
+\emph{An error can also make a price move less.} Suppose a price is the best estimate that the public can make, and the value itself typically stands 1 krona from its mean. If the price typically misses the value by half a krona, the price typically stands only $\sqrt{1-0.25}=0.87$ kronor from the mean. The more is hidden, the less the price moves. This is the old inequality behind the tests of \citet{shiller1981}, read backwards. So errors that nobody can see from public knowledge, which are the subject of \WIII, cannot be the excess movement of Section~\ref{sec:excess}. Excess movement needs an error of the other kind, a price that departs from the best public estimate, or a required return that moves.
+
+\subsection{Which result needs which assumption?}
+\begin{table}[ht]\centering\small
+\begin{tabular}{L{4.5cm}L{4.6cm}L{4.5cm}}\toprule
+Result & What it needs & Standing, and what it says about movement\\\midrule
+A shared mistake moves the price by what correctors do not absorb (\WI, Theorem~\wref{W1}{cr:thm:comp}) & one date; a fixed amount that correctors take; a fixed price effect per unit left over & proved. Gives the size of a departure from the size of the mistaken demand. Why the demand comes, and when, is put in\\[3pt]
+The error left when correctors bear risk and come freely (\WI, Theorem~\wref{W1}{cr:thm:risk}) & one date; risk that no trade removes, known to all; no limit on borrowing & proved. More movement of the value leaves more error. The movement is put in\\[3pt]
+Ruin and time (\WIV, Proposition~\wref{W4}{wh:prop:ruin}) & a position held all the time; a gap that moves without jumps and with constant volatility & proved, the formula is classical. More movement of the gap ruins a borrower sooner. Both assumptions fail for the prices of Sections~\ref{sec:jumps} to \ref{sec:storms}\\[3pt]
+News that jumps leaves an error (\WIII, Theorem~\wref{W3}{st:thm:jumps}) & one trader alone knows the news; the price is the best public estimate; cheap trading & proved. The jumps are in the news and not in the price. Hidden errors only\\[3pt]
+A foreseeable fall of a visible gap is slow (\WVII, Section 5) & free entry; ample money; no limit on borrowing & proved in the model; its fixed amount a year was refuted for closed-end funds. Would exclude ample correctors as the source of a sudden move\\[3pt]
+A fair price never moves more than the value (\WV, Theorem~\wref{W5}{wi:thm:move}) & the price is the best public estimate; the value returns to its mean at a fixed rate & proved, in substance the old inequality. The one row in which movement comes out: the larger the hidden error, the less the price moves. It cannot give excess movement\\\bottomrule
+\end{tabular}
+\caption{Our results that touch movement, and what each assumes.}\label{tab:needs}
+\end{table}
+
+In no other row of Table~\ref{tab:needs} does the movement come out as a result: it is always among the assumptions. None of the models has fat tails, storms, or a night.
+
+\subsection{Where they touch this review}
+\emph{Movement as a brake on correction.} Section~\ref{sec:together} says that movement without reason keeps correctors away, after \citet{delong1990} and \citet{shleifervishny1997}. The second and third rows of the table are two small forms of that known idea, with numbers in them. They support one direction only: from movement to lasting error. The way back, from thin correction to more movement, is in the first row only as a size: with less absorbed, the same mistaken demand moves the price more. We have no model in which the two feed each other over time.
+
+\emph{Moves without public news.} In the model of the fourth row somebody trades slowly on news that the public has not been told. The price then moves with no public cause, and it does not move back, because the move was right on average (argued; the idea is old and not ours). So a jump without news that does not reverse, as most in Section~\ref{sec:jumps} do not, need not be a mistake. Our theory cannot say how many are of this kind. It also gives no sudden move there: that trader hides by being slow.
+
+\emph{Sudden moves.} If correctors have ample money and may come and go, they do not close a visible gap at a stroke by themselves unless something about its end becomes known. At a bill of 2 per cent a year, a relative risk aversion of 3 and swings of 16 per cent a year, the foreseeable part of the fall is at most about 5.5 per cent a year for a whole market \ours{our arithmetic from the formula there}. On those assumptions a large sudden move without news comes from the demand that pushes the price, or from correctors who are forced out, and not from correction. This removes one explanation and supplies none.
+
+\subsection{What failed}
+We looked for one common rule behind excess movement, jumps, tails, storms and night against day, and found none. The best candidate said that the pay for waiting limits how far a price can be moved. One of its predictions, written down before we looked, was that reversal over three to five years follows the day part of past returns. In print it follows the night part, and with weights by firm size there is no reversal \citep{barardehi2026}. We dropped the candidate. Two others did not get as far as a test. A fourth idea, that less news makes heavier tails, failed on three published comparisons. A fifth, that the memory of volatility makes the tail, gave tails that are too thin and was already in print.
+
+The attempts left one lesson that is stronger than any of them. For every account in which a movement is an error, there is a twin in which it is a moving reward for risk, with the same prices. No amount of price data separates the two. A value or a required return measured outside the price is needed, which is where Section~\ref{sec:risk} also ends.
+
+\subsection{What our theory predicts, and what would show it false}
+Both are old in substance, and neither explains why prices move.
+\begin{enumerate}[leftmargin=*]
+\item \emph{More risk that cannot be traded away, larger errors left.} Compare things whose value is known from outside, with the same cost of correcting and free entry of correctors. Where the risk of holding the correcting position is twice as large for reasons outside the gap, the typical gap should be about twice as large, as long as correctors are there at all. False if, in such a comparison, the gap does not grow with that risk. A plain correlation between volatility and gaps does not test this, since gaps that move also make volatility.
+\item \emph{Less money for correction, a larger effect of the same push.} When correctors lose capacity for a reason outside the market studied, and nobody comes in their place, a demand of the same size that is known to carry no news should move the price more, unless those who are left still absorb all of it. False if it does not. If it does, that also fits accounts in which nobody is mistaken and dealers want pay for their stock.
+\end{enumerate}
+
+\subsection{Where our theory says nothing}
+It does not say why there is so much movement, how it divides between errors and moving rewards for risk, how often a price jumps, why the tail has an exponent near 3 or any other, why calm and storm come in long spells, or why shares earn by night what they do not earn by day. Its models would have to be given fat tails and changing volatility before they could be used at the scale of days, and we have not checked which of their results would survive that.

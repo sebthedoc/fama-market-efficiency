@@ -1,0 +1,62 @@
+\providecommand{\WVII}{\emph{How long can a mistake last that everybody sees?}}
+\section{How this joins our own theory}\label{sec:theory}
+This section is about our own work and not about the literature. It proves nothing new. ``Proved'' means proved in the work named, in a model. ``Derived'' means worked out without a full proof. ``Computed'' means found by a program for the cases tried, and ``argued'' means reasons in words. No result of ours has passed a test on market data. The subject of this review fills Chapters 3 to 6 of \Door{} and Section 10 of \WI.
+
+One division comes first, because it decides which of our results may be used here at all. An error is \emph{hidden} if the price is the best estimate that the public can make and is wrong only against what some traders know. It is \emph{visible} if the price is not the best public estimate. Every absurd price in this review is a visible error. A large part of our theory, and nearly all of its sharpest results, is about hidden ones.
+
+\subsection{Two sums first}
+\emph{Scarce shares.} Opinions about a share are spread around the truth in the usual bell shape, with a spread of 30 per cent, and nobody can sell short. If there are shares for half of the possible buyers, the price is right. If there are shares for one buyer in twenty, the price is 49 per cent too high, although the crowd is right on average.
+
+\emph{A push and its followers.} The numbers are invented. Followers add to each month's rise, the more so the higher the price already stands, and a small share of the error is taken back each month. A push of 8 per cent goes to 21 and is forgotten. A push of 14 goes to 140. Nothing happens in the month of the peak: the followers have reached their greatest number, and the pull, a share of an error that is now large, takes back more than they add (computed; the theorem on pushes in Table~\ref{tab:needs} has no pull and no greatest number).
+
+\subsection{Which result needs which assumption?}
+\begin{table}[htbp]\centering\small
+\caption{Our results that touch absurd prices, and what each assumes}\label{tab:needs}
+\begin{tabular}{@{}L{4.6cm}L{4.7cm}L{4.4cm}@{}}\toprule
+Result & What it needs & Standing \\ \midrule
+\multicolumn{3}{@{}l}{\emph{About visible errors}}\\[2pt]
+A shared mistake survives any number of investors (\WI, Theorem~\wref{W1}{cr:thm:comp}) & one date; mistakes that do not answer to the price; correctors who take a fixed amount & proved. Takes the shared mistake as given \\[3pt]
+Followers: the error dies out if they add less than each rise, however strong the pull (\WI, Theorem~\wref{W1}{cr:thm:follow}) & a fixed strength of following; a pull that answers to the size of the error & proved, a school sum. The one that opens Section~\ref{sec:born} \\[3pt]
+Small pushes are forgotten, large ones run away (\WI, Theorem~\wref{W1}{cr:thm:push}) & a strength of following that grows with the error; no pull; nobody runs out & proved, elementary, the idea is older. We found no measurement of the strength in a real market before a rise \\[3pt]
+The right to resell (\WI, Theorem~\wref{W1}{cr:thm:resale}) & opinions that will differ after news whose odds all agree on; nobody minds risk; no short sales; ample money & proved, the simplest case of a known model. No mistake about today's value is needed \\[3pt]
+The price of the most hopeful (\WI, Theorem~\wref{W1}{cr:thm:few}) & no short sales; one share each; nobody asks why the others offered less & proved, a known idea. No shared mistake is needed \\[3pt]
+How much one error can prove (\WI, Theorem~\wref{W1}{cr:thm:prove}) & an error of known size that closes at a known rate; the record of its own returns only & proved by a standard test. Not for cases with a visible bound, where a sum is proof enough \\[3pt]
+How far cost lets a price stand from a known value (\WIV, Theorem~\wref{W4}{wh:thm:band}) & everybody knows the value; ample money; no fear of risk & proved, old in substance. It allows a gap and does not cause it \\[3pt]
+What more money does to size and speed (\WVII, Section 3) & a mistake that fades smoothly by itself, not fed by the price; correctors who come and go freely, borrow little and are never paid the value & partly proved, partly derived \\ \midrule
+\multicolumn{3}{@{}l}{\emph{About hidden errors only}}\\[2pt]
+Knowledge in parts (\WII, Theorem~\wref{W2}{pa:thm:law}) & each trader knows one part of the value & proved for steady linear trading \\[3pt]
+Correction stops because the payers leave (\WIII, Theorems~\wref{W3}{st:thm:close} and \wref{W3}{st:thm:entry}) or the last corrector goes (Proposition~\wref{W3}{st:prop:last}) & a price that is the best public estimate; payers who give up at a loss smaller than a right price would cost them; for the last corrector, that she does not foresee their reaction & proved \\[3pt]
+Correction can stop because the value is never shown, and must stop if being there costs too much (\WIII, Theorem~\wref{W3}{st:thm:silence}) & the same price; one asset; small correctors who fear risk; no news of the value from outside & proved for steady linear outcomes \\[3pt]
+News that jumps leaves an error (\WIII, Theorem~\wref{W3}{st:thm:jumps}) & the same price; one trader who alone knows & proved \\ \bottomrule
+\end{tabular}
+\end{table}
+
+The lower part of Table~\ref{tab:needs} may not be used to explain Palm, the warrants or the dot-com shares. When correction stops in those models, the price becomes an uninformed guess that no outsider could call absurd. We have no theorem that carries this over to an error that everybody can see and that lives on mistaken buyers. The question is open.
+
+\subsection{Birth, staying and ending}
+\emph{Birth} (Chapter 3 of \Door{} and Section 10 of \WI). We count five causes: mistakes that are alike, a price that teaches, buying to resell, few shares, and a value that nobody can check. A sixth needs no mistake: people who must buy or sell whatever they think. None is our discovery, and Section~\ref{sec:born} finds the first four in the literature under other names. What the small models add is a comparison of what more people do. They cancel private mistakes when the price averages what people think. They make things worse when they bring new opinions about resale, or when the number of shares does not grow with them. This is said of models and has not been tested.
+
+\emph{Why only some rises} (Section~\ref{sec:cases}). The theorem on pushes gives one possible answer: the same market forgets one push and runs away with another that is a little larger. It fits the finding that outcomes spread out after a large rise. It is no more than a fit, since rises in shares that simply swing more would show the same. It cannot say beforehand which push is large enough.
+
+\emph{Staying} (Chapter 4). We sort the obstacles by five words: correctors must know, be able to act, gain by it, hold out, and have something to compare with. For Palm and the warrants the first was there, the last was there or not needed (our reading), and the second was missing or dear. How much of the Palm gap was a mistake is disputed: \citet{cherkes2024} explain the prices by the fee for lending the shares and by doubt about whether they would be handed out. By our sums in Chapter 4 the fee covers at most about 61 per cent of the first day's gap. In either reading the fee is why the gap could stay.
+
+\emph{Acting together} (Chapter 5). If the shares of money that know, can, gain, hold out and can compare are multiplied, one zero is enough. This is bookkeeping and no theorem. It warns that lifting one obstacle and seeing no change does not show that the obstacle was harmless.
+
+\emph{Ending} (Chapter 6). A right to be paid the value has a good record in the cases collected there, chosen with their outcomes known. The warrants show that a day is not enough when nobody can act. Palm teaches the same caution: of about 73 dollars on the first day, some 58 had gone before the date was fixed, and nobody has shown what closed them.
+
+\subsection{Two disagreements of this review}
+\emph{Does more correcting money shorten an error?} In our sum the answer depends on what the money answers to. Money that answers to the \emph{size} of the error does not move the border at which followers take over; it only makes the swings quicker. Money that sells into the \emph{rise} moves the border itself, and if it answers too strongly it makes the price swing (\WI, Theorem~\wref{W1}{cr:thm:follow}). That fits the rule of \citet{bouchaud2013f}, in which value money ends a trend bubble sooner and does not enter the condition for its birth. Where the mistake fades by itself and is not fed by the price, our work on that case has three answers (\WVII, Section 3). Where money is ample, or nobody is in, more of it changes nothing. Where it is short and no borrowing limit binds, more of it makes the error smaller and longer-lived, the same direction as \citet{barberisetal2015}. Where all correctors are at their borrowing limit, more of it makes the error smaller and quicker to go. The models are different, and this sorting is argued and not proved.
+
+\emph{Do markets learn?} Even somebody who knows an error and bets against it may never be able to prove it by results. For an error of 30 per cent that halves in three years, against swings of 20 per cent a year, the best test of the whole record succeeds with a chance of 13 per cent. The 400 years of \citet{scholl2021} in Section~\ref{sec:learn} rest on the same kind of arithmetic. And money that moves from the wrong to the right cannot create an opinion that nobody holds, nor win while new mistaken money keeps arriving (\WI, Propositions~\wref{W1}{cr:prop:select} and~\wref{W1}{cr:prop:intake}). About why published patterns lose about half of their return or more, and not all, we have no result.
+
+\subsection{What our theory predicts, and what would show it false}
+The first two are old ideas that the small models make exact. Known cases fit them, and since we knew those cases beforehand, they test nothing.
+\begin{enumerate}[leftmargin=*]
+\item \emph{More shares, a lower price.} Where nobody can sell short, a supply that grows for reasons unrelated to the price lowers it, and each further share lowers it most where shares were scarcest. Among the warrants, those with a larger float were less overpriced \citep{xiongyu2011}, which fits, though it compares warrants and shows no price falling as its supply grew; the lock-ups of 2000 are disputed (Table~\ref{tab:supply}). False if such supply comes, the buyers stay the same, and the price does not fall.
+\item \emph{No resale, no premium.} If holders know that they will keep the thing until its value is paid, the premium for resale is gone. The laboratory agrees \citep{hirotasunder2005}. False if, with resale ruled out and opinions right on average, prices still stand above what every holder thinks the thing is worth.
+\item \emph{A border in the push.} Measure first how much followers add to a rise, and how this grows with the price. Pushes below the border should fade and pushes above it run away. False if the measured strength stays below one at all sizes of the error and the price still runs away by itself.
+\item \emph{A believed right to be paid the value,} in a market where correctors can act, brings the gap inside what cost allows until that day. False if gaps well outside it remain although correctors have money and shares to borrow, and the position carries no other risk that they mind.
+\end{enumerate}
+
+\subsection{Where our theory says nothing}
+It does not say which event becomes a push, how strong followers are in any real market (the companion review on investors' mistakes works out 0.38 to 1.24 for one laboratory market, and 0.05 to 0.9 from published averages, or above one if every upper figure is taken at once, a rough product and no measurement), how large an absurd price will get, how many newcomers will come, or when it will end. It gives a reason why a day of the fall that all could foresee would be traded on before it came, where holders can sell, but that is an argument and no forecast. It has no model in which the price feeds the mistake \emph{and} correctors choose freely whether to come. That is the case this review is mostly about, and it is the largest hole in our own account of absurd prices.

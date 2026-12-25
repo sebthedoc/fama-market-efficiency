@@ -1,0 +1,54 @@
+\providecommand{\WVII}{\emph{How long can a mistake last that everybody sees?}}
+\section{How this joins our own theory}\label{sec:theory}
+This section is about our own work and not about the literature. It proves nothing new. ``Proved'' means proved in the work named, in a model. ``Computed'' means found by a program for the cases tried, and ``argued'' means reasons in words. No result of ours has passed a test on market data.
+
+Our theory has a number that looks like the reproduction number of Section~\ref{sec:formula}. We call it the strength of following and write it $b$. When a price has risen by 1 per cent for no good reason, followers buy, and their buying adds $b$ per cent in the next round. If $b$ is below one, the rise comes to an end, and the error dies out if something also pulls the price back towards the value. If $b$ is above one, the error feeds itself (\WI, Theorem~\wref{W1}{cr:thm:follow}). We found no measurement of $b$ in a real market before a price became absurd. For one laboratory market it can be worked out and lies between 0.38 and 1.24. Published averages for real markets give 0.05 to 0.9, or above one if every upper figure is taken at once, a rough product and no measurement (both in the companion review on investors' mistakes). This review has found a measured rate of spreading, 0.32 a quarter. Its authors liken it to a reproduction number, and such a number too has its border at one. Is it the same number? No. This section says what lies between the two. It does not build the bridge.
+
+\subsection{Two sums first}
+\emph{When the two would agree.} Suppose that each new holder brings in 0.32 further holders, that every newcomer brings the same money, that the price moves by the same amount for each euro, and that nothing else makes anybody buy. A first group moves the price by 10 per cent. The next round moves it by 3.2, the next by about 1, and the total is $10/(1-0.32)\approx14.7$ per cent. This is the sum of Section~\ref{sec:intro}, and it is also the sum in our theorem, with $b=0.32$ and nothing that pulls the price back \ours{our arithmetic on an invented case}. Without a pull the price then stays there.
+
+\emph{When they would not.} Change one thing. Let every newcomer bring four times the money of the person who told them, as may happen when a story passes from small savers to larger ones. The holders still shrink by the factor 0.32 in each round. The money grows by the factor $4\times0.32=1.28$. So the story is dying out while the price, for as long as this goes on, runs away \ours{the same}. A rate of spreading below one is therefore no promise that the error will fade. Nor is a rate above one a promise that it will grow, if the newcomers bring little or if others sell to them freely.
+
+\subsection{What lies between a rate of spreading and our number}
+The reproduction number counts \emph{people per person}. Our $b$ counts \emph{per cent of price per per cent of price}. To go from one to the other one would need at least the following, each measured for the same people and the same shares.
+\begin{enumerate}[leftmargin=*,nosep]
+\item \emph{What the talk answers to.} In the epidemic formula a holder talks because they hold. In our recursion people follow because the price has \emph{risen}. The two meet only if talk grows with the gain. The studies of Section~\ref{sec:selection} say that it does, and faster than in proportion, but they do not give an amount of talk per per cent of gain.
+\item \emph{Buying, not trading.} The rate of \citet{huanghwanglou2021} counts how much people trade in an industry, in the year after a merger. Neighbours tended to trade in the same direction as the person who started it, and that direction could be a sale. A price needs buyers net of sellers.
+\item \emph{Money per newcomer,} compared with the money of those who told them.
+\item \emph{Price per unit of money,} after those who do not follow have sold what they wish to sell. Section~\ref{sec:rates} names it as the response of the market to flows, and it belongs to the review of trading.
+\item \emph{The length of a round.} The 0.32 belongs to one quarter, and the holder's own trading carries on into the next. Our $b$ belongs to a round whose length we leave open. Two numbers can both be 0.32 and describe a rise that is over in a month or in three years.
+\item \emph{Those who are left.} The number of people not yet reached falls as the story spreads, and with it the number each holder can still win. In our recursion $b$ is fixed, or grows with the error up to a limit that we chose.
+\item \emph{Those who lose interest.} In the epidemic formula they fall silent. In a market they may also sell.
+\item \emph{Followers who were told nothing.} Many people follow the price without talking to anybody. Their part of $b$ is the subject of the review of investors' mistakes, and no rate of spreading contains it.
+\end{enumerate}
+The last point means that even a perfect rate of spreading would give only a part of $b$. We found measurements for some of these items, each from another place and time. We found no study with two of the middle ones for the same people.
+
+\subsection{Which result needs which assumption?}
+\begin{table}[htbp]\centering\small
+\caption{Our results that touch the spreading of a story, what each assumes, and how far it goes}\label{tab:needs}
+\begin{tabular}{@{}L{4.6cm}L{4.9cm}L{4.2cm}@{}}\toprule
+Result & What it assumes & How far it goes \\ \midrule
+An error fed by followers dies out if and only if $b<1$, however strong the pull back to value, if there is one (\WI, Theorem~\wref{W1}{cr:thm:follow}) & a fixed $b$, the same up and down; a pull that answers to the size of the error & proved, a school sum. It does not say where $b$ comes from \\[3pt]
+A small push is forgotten and a large one is not (\WI, Theorem~\wref{W1}{cr:thm:push}) & $b$ grows in step with the error; no pull; nobody runs out & proved, elementary, the idea is older. That talk of gains makes $b$ grow is our reason for the assumption, not a finding \\[3pt]
+The price turns with no news (\WI, Section~\wref{W1}{cr:sec:births}) & a pull and a highest value of $b$, both put in by hand & computed for a few cases \\[3pt]
+Followers make mistakes alike (\WI, Proposition~\wref{W1}{cr:prop:likeness}) & each person follows with some chance, apart from the others, and all followers take over the same mistake & proved. If talk decides who follows, neighbours follow together, and the formula has to be changed \\[3pt]
+A shared mistake moves the price, by the part that correctors do not absorb, however many people there are (\WI, Theorem~\wref{W1}{cr:thm:comp}) & the money behind the shared mistake is given & proved. A story would be one source of it \\[3pt]
+Listening to all others does not remove a mistake that all share (\WI, Proposition~\wref{W1}{cr:prop:learn}) & everybody leans on the mistake alike; normal errors & proved. It is about hearing what others think, not about learning from a price that better informed people also move. Theorem~\wref{W1}{cr:thm:unlearn} of the same work has a case where they do not, and learning helps \\ \bottomrule
+\end{tabular}
+\end{table}
+
+The epidemic formula could add something to the third row of Table~\ref{tab:needs}. We put in by hand that following has a limit. The formula has a reason for one: nobody is left to tell. It also says \emph{when}, if one knows how many there were to begin with. And the model of \citet{kuhle2018} warns that the price can start to fall before the number of holders does.
+
+One sign of spreading is missing from our recursion altogether. In it a fall is followed exactly as a rise is. Of the studies in Section~\ref{sec:selection}, one finds that purchases pass from person to person and sales do not, and another that good results of classmates draw people in while bad ones have no clear effect. If this holds for the assets where prices go wrong, $b$ is larger on the way up than on the way down, at least the part of it that comes from talk. Stated expectations about single shares point the other way: there past losses weigh more than past gains (the companion review on investors' mistakes, on following the price). Either way rises and falls need separate numbers, and we have one. What the two numbers are is open for trades and in the units of our recursion.
+
+\subsection{What our theory predicts, and what would show it false}
+All three need a measurement that does not exist yet.
+\begin{enumerate}[leftmargin=*]
+\item \emph{A border at one.} Let the strength of following be measured in price per price, from contacts, money and the response of the price, before a rise. Where it stays below one at every size of the error, a rise that no news supports should stop, and fade where something pulls the price back. False if such rises keep growing by themselves.
+\item \emph{Size decides.} Where talk grows with the gain, two pushes of the same kind but of different size should differ by more than their sizes do: the smaller stops or fades and the larger may not. False if the later course of the price is in proportion to the first push at all sizes. This is an old idea and we did not invent it.
+\item \emph{A story that spreads without money behind it does little.} Of two stories that reach equally many people, the one whose listeners have more money to put in, against the same supply, should move the price more. False if the count of people says it all. If it did, our insistence on money would be wrong, and the rate of spreading would be enough.
+\end{enumerate}
+A rate read off the price itself would test none of them. Then the border at one would be true by the way it was measured.
+
+\subsection{Where our theory says nothing}
+It does not say which story will spread, who tells whom, or how fast. It has no newspaper and no network in it. It says nothing about the cascades of Section~\ref{sec:follow}, where each person is right to follow: our followers are not reasoning about what others know. It does not say how much of a real rise came from talk and how much from the price as teacher. And our results on errors that nobody can see do not apply to a story that everybody has heard. The gap between a rate of spreading and a price is not closed by this review or by our work. The list above is what is missing.

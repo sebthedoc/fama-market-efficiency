@@ -383,7 +383,7 @@ For a profile let $\hat y_r$ and $N_r$ be the public mean and variance of the re
 \[
  b_r=\bigl|\E[\psi(z_r)\mid\cF_r]\bigr|,\qquad S_H(\beta)=\frac1H\int_0^H\Pp(b_r>\beta)\,dr .
 \]
-So $S_H(\beta)$ is the expected share of time in which the belief, brought to mean $0$ and variance $\frac13$, has a skewness above $\beta$, measured by $\psi$. (Almost surely $N_r>0$ for almost all $r$: where $N_r=0$ one has $\gamma_1=-1$, so the drift $-2aN_r-2\gamma_1-\gamma_1^2$ of $N$ is $1$, while the drift of a semimartingale vanishes almost everywhere on its zero set.)
+So $S_H(\beta)$ is the expected share of time in which the belief, brought to mean $0$ and variance $\frac13$, has a skewness above $\beta$, measured by $\psi$. (For every $r$, $N_r>0$ almost surely. News after a date tells nothing about the noise, so $B$ is a Brownian motion also given the whole path of $\mu$. As $\E\int_0^rx^2dt<\infty$, by Girsanov's theorem the joint law of this path and of the flow up to $r$ has a density with respect to the product of the law of the path and Wiener measure. So the conditional law of $\mu_r$ given the flow has a density, and its variance is positive.)
 
 \begin{theorem}[charges and skewness of the belief]\label{nb:thm:prof}
 Let $C_0>0$. There is $C_1=C_1(C_0)$, and for all $0<\varepsilon\le\frac1{16}$ and $0\le\beta<\beta+\varepsilon\le1$ there are $C_2=C_2(C_0,\varepsilon)$ and $\omega(u)\to0$, such that every profile with $1-\Pi/\cz\le C_0u$ satisfies

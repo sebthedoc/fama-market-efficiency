@@ -23,7 +23,9 @@ Start with the [open questions](https://sebthedoc.github.io/the-price-of-being-r
 
 The work is written and checked by AI. No human referee has examined it so far, so please read it critically.
 
-> Edition `v43.0` (25 December 2026), with two new companion works and corrections to `v42.2` ([note](RELEASE_NOTES_v43.0.md)): a text of 71 pages with 43 pages of appendices, the place to start, with eight companion works and a record. The book of 1317 pages (also in nine parts), the core text of 91 pages and the 222 pages of new results have corrections. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
+> **Why we publish continuously.** Research now moves faster than articles that are written once and then closed. So this work is run like open source: the texts, the proofs, the programs and the record of checks are public, anybody can take part, and the text is corrected and extended all the time. Each numbered [release](https://github.com/sebthedoc/the-price-of-being-right/releases) is frozen, so it can be cited while the work goes on. [Why we think this is a good idea, and what it does not solve](https://sebthedoc.github.io/the-price-of-being-right/open-science.html)
+
+> Edition `v44.0` (25 December 2026), with seven reviews of published work and corrections to `v43.0` ([note](RELEASE_NOTES_v44.0.md)): a text of 72 pages with 43 pages of appendices, the place to start, with eight companion works and a record. The book of 1317 pages (also in nine parts) has corrections; the core text of 91 pages and the 222 pages of new results are as in `v43.0`. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
 
 ## Start here: How wrong can a price be?
 
@@ -38,10 +40,10 @@ whom, what is proved in this work, and what is open. Four cases are told in full
 bonds that were too cheap in 2008, and GameStop in 2021. It also shows, in models and for errors that the public cannot see, that correction can stop
 altogether; whether absurd prices, which the public can see, arise so is open. No formula in it foretells how large an error will be. We tried one, and it failed.
 
-- **The text:** [`how-wrong/how-wrong-can-a-price-be-v42.0.pdf`](how-wrong/how-wrong-can-a-price-be-v42.0.pdf), 71 pages. The question needs no background.
+- **The text:** [`how-wrong/how-wrong-can-a-price-be-v42.0.pdf`](how-wrong/how-wrong-can-a-price-be-v42.0.pdf), 72 pages. The question needs no background.
 - **Its appendices,** with full statements and proofs of results that are in neither the book, the core text nor
   the new results: [`how-wrong/how-wrong-can-a-price-be-v42.0-appendices.pdf`](how-wrong/how-wrong-can-a-price-be-v42.0-appendices.pdf), 43 pages.
-- **Claims:** [`how-wrong/claims.json`](how-wrong/claims.json), 277 entries, each marked known (found in print by
+- **Claims:** [`how-wrong/claims.json`](how-wrong/claims.json), 278 entries, each marked known (found in print by
   others), ours (proved in this work), argued (a reasoning in words, without a model) or open (not shown by anybody,
   as far as we know). In the text, "documented" means observed in the cases named and "guess" means believed and
   not shown.
@@ -64,7 +66,7 @@ Companion works. Seven works go further into one question each, an eighth keeps 
   for their means on other terms than a rent committed in advance.
 - [*How long can a mistake last that everybody sees?*](how-wrong/how-long-can-a-mistake-last-v43.0.pdf), 59 pages, new in `v43.0`:
   gaps that the public can compute, when the mistake behind them fades by itself; more money for correction makes such a gap smaller or leaves it as it is, but it can make it close more slowly.
-- [*Results kept from the workshop*](how-wrong/results-kept-from-the-workshop-v43.0.pdf), 77 pages, new in `v43.0`:
+- [*Results kept from the workshop*](how-wrong/results-kept-from-the-workshop-v43.0.pdf), 78 pages, new in `v43.0`:
   proofs, tables and computed results that found no place in the other works.
 - [*The record*](how-wrong/the-record-v42.0.pdf), 63 pages: cases with numbers and sources, open questions, and
   ideas that were found false, empty or already known.
@@ -74,8 +76,12 @@ reading, and they have no claims register. The 125 numbered statements of the tw
 [`how-wrong/claims_works.json`](how-wrong/claims_works.json). No human referee has examined any of them. Their sources and check scripts are in
 [`how-wrong/works/`](how-wrong/works/).
 
+What others have found. A shelf of its own, [`what-others-have-found/`](what-others-have-found/), new in `v44.0`, holds seven reviews of published work (163 pages). They have no new results of ours.
+Its first page leads from twenty questions, such as "Can the same thing have two prices?", to the review and the section that answer them. AI wrote and checked the reviews.
+The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check.
+
 The proofs were written and checked by AI systems under the direction of the author, who is responsible for
-the text. In the text of 71 pages and its appendices, each was checked by a reader other than its own author except one short proof, which is marked; a few steps also with the proof checker Lean.
+the text. In the text of 72 pages and its appendices, each was checked by a reader other than its own author except one short proof, which is marked; a few steps also with the proof checker Lean.
 No human referee has examined them. Where the text says that something was not found in print, it means: not found
 in the works that we could read.
 
@@ -92,8 +98,8 @@ That residual error persists for structural reasons, not because markets are slo
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Book:** edition `v41.0`, 1317 pp., 24 December 2026.
-- **Download:** [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) (7,891,765 bytes)
-- **SHA-256:** `edc66ba097a4f55ee4df93c1136d7f27f4c981ed534d483f21ee4430807b8e14` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
+- **Download:** [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) (7,892,568 bytes)
+- **SHA-256:** `5bbe3bc0df74d8e01ecf8bd7f7a250b14b657dd73f36214f3af821989a8ce412` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
 
 | Part | Title | Pages | PDF |
 |---:|---|---:|---|
@@ -267,7 +273,8 @@ cd lean && lake exe cache get && lake build
 | [`monograph/`](monograph/) | The `v41.0` PDF and its LaTeX source (`src/`). |
 | [`lean/`](lean/) | The Lean 4 tree, about 76,000 lines. |
 | [`verification/`](verification/) | Certificate generators (`generators/`), records and checkers. |
-| [`docs/`](docs/) | Static, tracker-free companion site for `v43.0`, with a copy of the complete book. |
+| [`what-others-have-found/`](what-others-have-found/) | Seven reviews of published work, with a guide and their LaTeX sources. |
+| [`docs/`](docs/) | Static, tracker-free companion site for `v44.0`, with a copy of the complete book. |
 
 ## How this was done
 
@@ -293,7 +300,7 @@ The author thanks Juho Kanniainen, Pekka Abrahamsson, Pasi Matilainen, and Heikk
 
 ## License & Citation
 
-- **Code and Lean 4 formalizations (`lean/`, `verification/`):** [Apache License 2.0](LICENSE).
+- **Code and Lean 4 formalizations (`lean/`, `verification/`, and the scripts (`.py`) in `how-wrong/` and `what-others-have-found/`):** [Apache License 2.0](LICENSE).
 - **Monograph, docs and reviews:** [CC BY 4.0](LICENSE-DOCS).
 - **Citation:** see [`CITATION.cff`](CITATION.cff) (or use GitHub's *Cite this repository* button).
 
