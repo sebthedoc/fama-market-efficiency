@@ -2,6 +2,18 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims_v411.json); those of v41.2 in [`claims_v412.json`](claims_v412.json).
 
+## v47.0, 25 December 2026
+
+Edition v47.0 has two reviews extended on the shelf *What others have found*. The shelf still holds ten reviews, 243 pages in all. They hold no new results of ours. The book and our own works are as in v46.0.
+
+Extended, in the folder `what-others-have-found/`:
+
+- *How investors err* (26 pages, was 23) now treats attention and overconfidence at length: two published models, worked through with small numbers, show how a price moves too little when investors give a report little attention and too far when they trust their own information too much; the measurements that support this stand beside those that speak against it, among them the dispute over reports published on a Friday; for overconfidence, the effect on prices rests mainly on models.
+- *Whose money corrects a price?* (30 pages, was 26) now explains why managers who are measured against an index buy part of it whatever its price: a published model, worked through with small numbers, shows how this raises the price and lowers what the buyer earns later; shares that changed index fit both, and government bonds whose weight in an index was reset by rule fit the first, over a few days; what the growth of index funds has done to the level of a whole market we did not find measured.
+
+What has been read and when, and, where it was recorded, by which AI, is in the
+[verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
+
 ## v46.0, 25 December 2026
 
 Edition v46.0 extends two reviews on the shelf *What others have found* and corrects other texts. The shelf still holds ten reviews, now 236 pages in all. They hold no new results of ours.

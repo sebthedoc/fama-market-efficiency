@@ -1,6 +1,6 @@
 # What others have found
 
-Ten reviews of published work on prices that stay wrong, 236 pages in all. They stand on a shelf of their own so that nobody takes them for results of ours.
+Ten reviews of published work on prices that stay wrong, 243 pages in all. They stand on a shelf of their own so that nobody takes them for results of ours.
 
 What to know before reading:
 
@@ -15,13 +15,13 @@ If you know a work that is missing, or a sentence that does not say what its sou
 | Review | Pages | Question |
 |---|---:|---|
 | [*Pay for risk, or a mistake?*](pay-for-risk-or-a-mistake-v44.0.pdf) | 23 | When may a price be called wrong? |
-| [*How investors err*](how-investors-err-v44.0.pdf) | 23 | Which way, and how far, are people wrong? |
+| [*How investors err*](how-investors-err-v44.0.pdf) | 26 | Which way, and how far, are people wrong? |
 | [*How a story moves a price*](how-a-story-moves-a-price-v44.0.pdf) | 19 | How does a mistake come to be shared? |
 | [*What trading does to a price*](what-trading-does-to-a-price-v44.0.pdf) | 24 | How far does buying move a price, and does it stay? |
 | [*The same thing at two prices*](the-same-thing-at-two-prices-v44.0.pdf) | 24 | Where can an error be seen without doubt, and what closes it? |
 | [*Absurd prices*](absurd-prices-v44.0.pdf) | 24 | How do the largest errors begin, stay and end? |
 | [*Prices that move without a reason*](prices-that-move-without-a-reason-v44.0.pdf) | 26 | How much movement has no known cause? |
-| [*Whose money corrects a price?*](whose-money-corrects-a-price-v45.0.pdf) | 26 | Who can act on a wrong price, and what stops them? |
+| [*Whose money corrects a price?*](whose-money-corrects-a-price-v45.0.pdf) | 30 | Who can act on a wrong price, and what stops them? |
 | [*Markets side by side*](markets-side-by-side-v45.0.pdf) | 28 | How do ten kinds of markets differ in their errors? |
 | [*Do markets learn?*](do-markets-learn-v45.0.pdf) | 19 | Who leaves, who learns, and do prices get better? |
 
