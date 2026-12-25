@@ -2,6 +2,45 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims_v411.json); those of v41.2 in [`claims_v412.json`](claims_v412.json).
 
+## v42.2, 25 December 2026
+
+Edition v42.2 is a small edition. It corrects a theorem of the core text and a proposition of *What helps* that were false as printed, and a few smaller things.
+
+The theorem. Theorem C9.1 of the core text is about traders who must first learn the value and then trade on it. Both of its parts were
+false as printed, each for a missing condition. The words are the same in v41.2, v42.0 and v42.1.
+
+- Part (ii) speaks of "a steady stream of data of constant precision". It did not say that the precision must not be drawn by lot at the start.
+  An example: the value reverts at the rate 1. With chance 1/2 the traders learn at the rate 1 and their orders tell the public as much; otherwise both
+  rates are 0.001. The share of the variance that reaches the price is 0.125, and the theorem allowed at most 0.111 for these mean rates. For a
+  precision that is one fixed number it holds.
+- Part (i) says that it holds "for any way of learning". Its section did not say that the traders must not learn news before it comes
+  (Section C1 says it for the market in general). If they can, they may send a coded summary ahead. In an example the error is 0.28, and the theorem said that it is at least 0.51.
+
+The full version was right. It stands in New results (Theorem N17.3 and Corollary N17.1), with both conditions and the proofs, and in the
+appendix of the core text (Theorem CC.49 and Corollary CC.50). The short version in Section C9 of the core text had lost them, and so had short repeats in other works (below). No result is withdrawn.
+
+*What helps*, Proposition 7.1, was also false as printed. It needs an income that is not negative, and it did not say that the orders are those of
+the only trader or of all correctors together. Appendix E of *How wrong can a price be?* has the first condition since v42.1.
+
+Also corrected:
+
+- Core text, the list of laws: the sentence on Law III said more than its theorem. That exactly one trader enters needs, besides the conditions that were there, that entry is seen by all and not random.
+- Core text, Theorem C3.1 and the setting of the results on the total cost, with the same setting in New results: the noise must be independent of the value and of what
+  the trader knows, both taken together. The old words could be read as two separate conditions, which are not enough. The same words were made plain in two more settings.
+- Core text, Law III (Theorem CC.3): the proof now names the step that shows that three or more do not enter, and the date is said to be independent of the value.
+- *What helps*, Theorems 9.1 and 9.2: the belief from which the market starts is now named. One number in the example is 0.608 and not 0.609.
+- *Hard to beat and still wrong* (Section 11) and *How wrong can a price be?* (chapter 4) repeat the theorem on learning in short. They now name the conditions that were missing there.
+- The record, the opening of its open questions: where several kinds of people are named who could settle a question, the text before does not always say whether one of them is enough. The old
+  sentence said that it does. A short entry on learning now names the condition on the precision.
+- *How wrong can a price be?*, chapter 4: one large corrector leaves less "than many small ones" if the fear of risk is strong; the comparison was missing. Appendix B: neither the amount
+  of capacity nor who rents it may be drawn by lot; the second was not said.
+- New results, on knowing the value ahead: the text now says that the bounds for news in steps at known dates are not proved there.
+- *A billion investors*, on index funds: the text now says what the answer leaves out. A published estimate finds that passive investing has made the
+  demand for single shares less elastic.
+
+The faults were found by AI readers who had not written the texts, and the words of most corrections are theirs. What has been read, when and by which AI, is in the
+[verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger). No human referee has examined the work.
+
 ## v42.1, 25 December 2026
 
 Edition v42.1 holds corrections to v42.0, one new proposition with its proof, and two short proofs on capacity drawn by lot. No result is withdrawn.

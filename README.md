@@ -23,7 +23,7 @@ Start with the [open questions](https://sebthedoc.github.io/the-price-of-being-r
 
 The work is written and checked by AI. No human referee has examined it so far, so please read it critically.
 
-> Edition `v42.1` (25 December 2026), with [corrections](RELEASE_NOTES_v42.1.md) to `v42.0`: a text of 71 pages with 43 pages of appendices, the place to start, with six companion works and a record. The book of 1317 pages (also in nine parts), the core text of 91 pages and the 222 pages of new results have corrections. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
+> Edition `v42.2` (25 December 2026), with corrections to `v42.1` ([note](RELEASE_NOTES_v42.2.md)) and `v42.0` ([note](RELEASE_NOTES_v42.1.md)): a text of 71 pages with 43 pages of appendices, the place to start, with six companion works and a record. The book of 1317 pages (also in nine parts), the core text of 91 pages and the 222 pages of new results have corrections. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
 
 ## Start here: How wrong can a price be?
 
@@ -262,7 +262,7 @@ cd lean && lake exe cache get && lake build
 | [`monograph/`](monograph/) | The `v41.0` PDF and its LaTeX source (`src/`). |
 | [`lean/`](lean/) | The Lean 4 tree, about 76,000 lines. |
 | [`verification/`](verification/) | Certificate generators (`generators/`), records and checkers. |
-| [`docs/`](docs/) | Static, tracker-free companion site for `v42.1`, with a copy of the complete book. |
+| [`docs/`](docs/) | Static, tracker-free companion site for `v42.2`, with a copy of the complete book. |
 
 ## How this was done
 

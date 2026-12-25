@@ -921,7 +921,7 @@
    "section": "4.1",
    "section_title": "Nobody knows, or each knows a part",
    "statement": "In the same way, if correctors must first learn and then trade, the slower of the two sets a floor to the error, and with many assets whose values drift back to their usual level one can come near to it.",
-   "place": "Core, Theorem CC.49; for a normal value, and if the traders act partly by chance, that chance must have nothing to do with the value or the noise"
+   "place": "Core, Theorem CC.49; for a normal value and traders who do not learn news before it comes and whose learning does not react to the orders, and if the traders act partly by chance, that chance must have nothing to do with the value or the noise"
   },
   {
    "id": "known-062",
@@ -1184,7 +1184,7 @@
    "mark": "ours",
    "section": "4.4",
    "section_title": "Nobody can hold out",
-   "statement": "One corrector who counts her own effect on the price leaves less if the fear of risk is strong and more if it is weak ( $G\\sigma\\sqrt S/d$ below about 0.3 to 0.5); in our computations she too leaves an error that cheaper trading does not remove, except when $G\\sigma\\sqrt S/d$ is about 1.",
+   "statement": "One corrector who counts her own effect on the price leaves less than many small ones if the fear of risk is strong and more if it is weak ( $G\\sigma\\sqrt S/d$ below about 0.3 to 0.5); in our computations she too leaves an error that cheaper trading does not remove, except when $G\\sigma\\sqrt S/d$ is about 1.",
    "place": "computed for linear steady outcomes, not proved"
   },
   {

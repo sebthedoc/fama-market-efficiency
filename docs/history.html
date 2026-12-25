@@ -30,6 +30,28 @@
 
   <main>
 <h1>Changes</h1>
+<h2>v42.2, 25 December 2026</h2>
+<p>Edition v42.2 is a small edition. It corrects a theorem of the core text and a proposition of <em>What helps</em> that were false as printed, and a few smaller things.</p>
+<p>The theorem. Theorem C9.1 of the core text is about traders who must first learn the value and then trade on it. Both of its parts were false as printed, each for a missing condition. The words are the same in v41.2, v42.0 and v42.1.</p>
+<ul>
+<li>Part (ii) speaks of "a steady stream of data of constant precision". It did not say that the precision must not be drawn by lot at the start. An example: the value reverts at the rate 1. With chance 1/2 the traders learn at the rate 1 and their orders tell the public as much; otherwise both rates are 0.001. The share of the variance that reaches the price is 0.125, and the theorem allowed at most 0.111 for these mean rates. For a precision that is one fixed number it holds.</li>
+<li>Part (i) says that it holds "for any way of learning". Its section did not say that the traders must not learn news before it comes (Section C1 says it for the market in general). If they can, they may send a coded summary ahead. In an example the error is 0.28, and the theorem said that it is at least 0.51.</li>
+</ul>
+<p>The full version was right. It stands in New results (Theorem N17.3 and Corollary N17.1), with both conditions and the proofs, and in the appendix of the core text (Theorem CC.49 and Corollary CC.50). The short version in Section C9 of the core text had lost them, and so had short repeats in other works (below). No result is withdrawn.</p>
+<p><em>What helps</em>, Proposition 7.1, was also false as printed. It needs an income that is not negative, and it did not say that the orders are those of the only trader or of all correctors together. Appendix E of <em>How wrong can a price be?</em> has the first condition since v42.1.</p>
+<p>Also corrected:</p>
+<ul>
+<li>Core text, the list of laws: the sentence on Law III said more than its theorem. That exactly one trader enters needs, besides the conditions that were there, that entry is seen by all and not random.</li>
+<li>Core text, Theorem C3.1 and the setting of the results on the total cost, with the same setting in New results: the noise must be independent of the value and of what the trader knows, both taken together. The old words could be read as two separate conditions, which are not enough. The same words were made plain in two more settings.</li>
+<li>Core text, Law III (Theorem CC.3): the proof now names the step that shows that three or more do not enter, and the date is said to be independent of the value.</li>
+<li><em>What helps</em>, Theorems 9.1 and 9.2: the belief from which the market starts is now named. One number in the example is 0.608 and not 0.609.</li>
+<li><em>Hard to beat and still wrong</em> (Section 11) and <em>How wrong can a price be?</em> (chapter 4) repeat the theorem on learning in short. They now name the conditions that were missing there.</li>
+<li>The record, the opening of its open questions: where several kinds of people are named who could settle a question, the text before does not always say whether one of them is enough. The old sentence said that it does. A short entry on learning now names the condition on the precision.</li>
+<li><em>How wrong can a price be?</em>, chapter 4: one large corrector leaves less "than many small ones" if the fear of risk is strong; the comparison was missing. Appendix B: neither the amount of capacity nor who rents it may be drawn by lot; the second was not said.</li>
+<li>New results, on knowing the value ahead: the text now says that the bounds for news in steps at known dates are not proved there.</li>
+<li><em>A billion investors</em>, on index funds: the text now says what the answer leaves out. A published estimate finds that passive investing has made the demand for single shares less elastic.</li>
+</ul>
+<p>The faults were found by AI readers who had not written the texts, and the words of most corrections are theirs. What has been read, when and by which AI, is in the <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger">verification ledger</a>. No human referee has examined the work.</p>
 <h2>v42.1, 25 December 2026</h2>
 <p>Edition v42.1 holds corrections to v42.0, one new proposition with its proof, and two short proofs on capacity drawn by lot. No result is withdrawn.</p>
 <p>What was missing. Many statements speak of an amount of trading capacity that is fixed in advance, for good. They did not say that the amount must not be drawn by lot at the start. A lot is also "fixed for good", and with it these statements fail. An example: news is Gaussian, noise and news have the strength 1, the value reverts at the rate 1/2, and twice the rent is 0.8. The error 0.8 was said to cost at least 0.447. Rent with chance 0.4, then hold the error at 0.5, and otherwise rent nothing: the mean error is again 0.8, and the mean bill is 0.358.</p>
@@ -181,7 +203,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v42.1, 25 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v42.2, 25 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

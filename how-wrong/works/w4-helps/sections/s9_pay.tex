@@ -5,7 +5,7 @@ If the market does not pay enough for being right, somebody else might: an excha
 
 A second contract pays for the \emph{orders} and not for the result. It takes a part of the trading cost off her. Without a reward for accuracy nobody would bear losses on trades, so the odd belief cannot support itself, and only the planned outcome is left.
 \Example
-Let $a=\Sigma=\sz=T=1$, so that the error without correction is $V_0=\frac12$. Left alone she keeps it at $0.86\,V_0$. A sponsor who pays 7 per unit of squared error removed can have $0.488\,V_0$. He can also have $0.609\,V_0$ or $0.957\,V_0$. In the last case he pays a high rate for a price that is hardly better than none. With a rebate of $0.417\,x^2$ on orders at the rate $x$, whose own cost is $0.5\,x^2$, and a fixed fee, the error is $0.488\,V_0$ in every equilibrium, and the sponsor's net bill is the same as in the good outcome of the first contract, $0.545$.
+Let $a=\Sigma=\sz=T=1$, so that the error without correction is $V_0=\frac12$. Left alone she keeps it at $0.86\,V_0$. A sponsor who pays 7 per unit of squared error removed can have $0.488\,V_0$. He can also have $0.608\,V_0$ or $0.957\,V_0$. In the last case he pays a high rate for a price that is hardly better than none. With a rebate of $0.417\,x^2$ on orders at the rate $x$, whose own cost is $0.5\,x^2$, and a fixed fee, the error is $0.488\,V_0$ in every equilibrium, and the sponsor's net bill is the same as in the good outcome of the first contract, $0.545$.
 \Statement
 One trader with the fixed capacity $T$ sees the value of the market of Section~\ref{wh:sec:right}. Write
 \[
@@ -16,15 +16,15 @@ $W_T(V)$ is the most that she can earn at the error $V$. It is strictly concave 
 \begin{enumerate}[label=(\roman*)]
 \item Let $0<V<V_0$, let the public start from a normal belief with the variance $V$, and let $\eta=\eta_T(V)$. Then $x=\frac{c(V)}V(\mu-p)$ with the public's best estimate as the price is an equilibrium with the error $V$, and nobody earns more under this contract. If $\bar v$ leaves her as well off as without the sponsor, he pays $W_T(\hat V)-W_T(V)$.
 \item If $V\ge\hat V$, so that she is taxed for accuracy or left alone, every equilibrium whose price rule is square integrable on Brownian paths has the error $V$ in the long run.
-\item If $\eta$ exceeds both $T/2$ and a certain number $\eta_*>0$, there are exactly three stationary linear equilibria. One has the error $V$. In the two others the price \emph{falls} when she buys, and the errors are larger than $V$.
+\item If $\eta$ exceeds both $T/2$ and a certain number $\eta_*>0$, there are exactly three stationary linear equilibria, each from a normal belief whose variance is its own error. One has the error $V$. In the two others the price \emph{falls} when she buys, and the errors are larger than $V$.
 \end{enumerate}
 \end{theorem}
 \begin{theorem}[a rebate on orders; New results, Theorem N6.5]\label{wh:thm:rebate}
-Let $0<V<V_0$ and let the sponsor see her orders. He pays $r_0x^2$ less a fixed fee per unit of time, with
+Let $0<V<V_0$, let the value be normal at the start, and let the sponsor see her orders. He pays $r_0x^2$ less a fixed fee per unit of time, with
 \[
  r_0=\frac1{2T}-\frac1{2T'},\qquad T'=\frac{V_0\,c(V)}{V^2} .
 \]
-Then every long-run equilibrium whose price rule is square integrable on Brownian paths has the error $V$, and one exists. If the fee leaves her as well off as without him, his net bill is $W_T(\hat V)-W_T(V)$, as before.
+Then every long-run equilibrium whose price rule is square integrable on Brownian paths has the error $V$, and one exists if the public starts from a normal belief with the variance $V$. If the fee leaves her as well off as without him, his net bill is $W_T(\hat V)-W_T(V)$, as before.
 \end{theorem}
 \Proof
 The proofs are public at the places named, and we give their reasons. In Theorem~\ref{wh:thm:pay}(i) one checks that against the linear price rule her payoff is a constant minus a square that vanishes for the stated order. In (iii) the same computation with the opposite sign of the price's reaction gives an equation for the error, $\frac{\sz^2\Sigma}{2TV^2}+\frac{a\sz^2}{c(V)}=\eta$, whose left side is convex with the least value $\eta_*$, so that it has two solutions for larger $\eta$. For Theorem~\ref{wh:thm:rebate} note that her cost net of the rebate is $x^2/(2T')$. So the game is that of a trader with the capacity $T'$ and no sponsor. By (ii) all its equilibria have the error at the peak of $W_{T'}$, that is, the error at which she earns most, and $T'$ is chosen such that this is $V$.

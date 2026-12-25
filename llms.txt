@@ -1,6 +1,11 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v42.1`, 25 December 2026; start with `how-wrong/`. Behind it stand 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the version DOI of `v41.0` is `10.5281/zenodo.25613552`; that of `v41.1` is `10.5281/zenodo.25614131`, that of `v41.2` `10.5281/zenodo.25614494`, that of `v42.0` `10.5281/zenodo.25623323`, that of `v42.1` `10.5281/zenodo.25625418`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v42.2`, 25 December 2026; start with `how-wrong/`. Behind it stand 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the version DOI of `v41.0` is `10.5281/zenodo.25613552`; that of `v41.1` is `10.5281/zenodo.25614131`, that of `v41.2` `10.5281/zenodo.25614494`, that of `v42.0` `10.5281/zenodo.25623323`, that of `v42.1` `10.5281/zenodo.25625418`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected in v42.2
+
+- Theorem C9.1 of the core text (traders who must first learn, then trade) was false as printed in `v41.2` to `v42.1`. Part (ii) needs a precision of the data that is one fixed number, not drawn by lot; part (i) needs traders who do not learn news before it comes. The full version (New results, Theorem N17.3 and Corollary N17.1) was right. Quote that one.
+- *What helps*, Proposition 7.1, needs an income that is not negative, and orders that are those of all correctors together.
 
 ## Corrected in v42.1
 
@@ -59,7 +64,7 @@
 ## Where files are
 
 - `monograph/src/`, `monograph/front/`, `monograph/build.py` the source; `monograph/the-price-of-being-right-v41.0.pdf` the complete book; `monograph/parts/` the nine parts.
-- `claims_v410.json`, `LEAN_PROSE_BRIDGE.md`, `CHANGELOG.md`, `RELEASE_NOTES_v41.0.md`, `claims_v411.json`, `RELEASE_NOTES_v41.1.md`, `claims_v412.json`, `RELEASE_NOTES_v41.2.md`, `RELEASE_NOTES_v42.0.md`, `RELEASE_NOTES_v42.1.md`.
+- `claims_v410.json`, `LEAN_PROSE_BRIDGE.md`, `CHANGELOG.md`, `RELEASE_NOTES_v41.0.md`, `claims_v411.json`, `RELEASE_NOTES_v41.1.md`, `claims_v412.json`, `RELEASE_NOTES_v41.2.md`, `RELEASE_NOTES_v42.0.md`, `RELEASE_NOTES_v42.1.md`, `RELEASE_NOTES_v42.2.md`.
 - `lean/` the Lean tree (`modules/`, `cited/`, `v380_cores/`, `v390_cores/`, `v400_cores/`, `v410_cores/`).
 - `verification/generators/` programs and saved outputs; `v410_*` for the sections new in v41.0, `v411_*` and `v412_*` for the core text and the new results.
 

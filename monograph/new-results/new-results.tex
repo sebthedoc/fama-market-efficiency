@@ -26,7 +26,7 @@
 \input{booklabels.tex}
 \providecommand{\doi}[1]{doi: \url{#1}}\providecommand{\urlprefix}{URL }
 \renewcommand{\thesection}{N\arabic{section}}
-\title{The Price of Being Right: new results after v41.0\\[4pt]\large Edition v41.2, corrected in v42.0 and v42.1}
+\title{The Price of Being Right: new results after v41.0\\[4pt]\large Edition v41.2, corrected in v42.0, v42.1 and v42.2}
 \author{Sebastian Sonntag, Tampere University}
 \date{December 2026}
 \begin{document}
@@ -1204,7 +1204,7 @@ This is the entropy of Kolmogorov and Sinai of the shift on paths of $g$, per un
 Assume the following.
 \begin{enumerate}[label=(C\arabic*)]
 \item \emph{The value} $g$ is a measurable process with $\int_0^\Delta\E g_t^2dt<\infty$ and positive average variance, whose law is unchanged by a shift of time by $\Delta$. It may be stationary, or it may change at known dates.
-\item \emph{The record.} The public sees the flow $dQ=x\,dt+\s\,dB$ and nothing else, and the price is its conditional mean of $g$. The noise is a Brownian motion. At each date its later increments are independent of the value, past and future, and of all that the trader knows by then.
+\item \emph{The record.} The public sees the flow $dQ=x\,dt+\s\,dB$ and nothing else, and the price is its conditional mean of $g$. The noise is a Brownian motion. At each date its later increments are independent of the value, past and future, and all that the trader knows by then, taken together.
 \item \emph{The trader} knows the value at each date, and possibly more. She commits to a rule, which the public knows. The rule may react to the past flow and use private draws. Orders have no upper limit, and $\E\int_0^Hx^2dt<\infty$ for every $H$.
 \item \emph{The bill} for the order $x$ is $x^2/(2T)$ per unit of time. The number $T$ is her trading capacity: a unit bought at the rate $x$ costs $x/(2T)$ on average, so $T$ is the rate of trading at which a unit costs half a unit of money. $T$ is fixed.
 \end{enumerate}
@@ -5832,7 +5832,7 @@ The theorem on many assets needs independent news, a public that sees nothing bu
 
 \subsection{Setting and the question}
 
-The market is that of Section~\ref{oi:sec}: the flow is $dQ=x\,dt+\sigma\,dB$, $B$ is independent of the news and of all that the trader knows, she commits to a rule, the price is $p=\E[\mu\mid\F]$ for the record $\F$ of the flow, and $e=\mu-p$. $V,m,X$ are long-run averages of $\E e^2$, $\E[xe]$, $\E x^2$ along horizons on which they converge. $\psi$ is even and convex, $\psi(0)=0$, and $G$ is the largest convex function with $G(x^2)\le\psi(x)$. $W_\psi(V)$ is the largest limit of $m-\E\psi(x)$ over all rules with error $V$, and $W_T$ is $W_\psi$ for $\psi=x^2/(2T)$. $c(V)=W_0(V)$. The inequality has a coarse and a fine form,
+The market is that of Section~\ref{oi:sec}: the flow is $dQ=x\,dt+\sigma\,dB$, $B$ is independent of the news and all that the trader knows, taken together, she commits to a rule, the price is $p=\E[\mu\mid\F]$ for the record $\F$ of the flow, and $e=\mu-p$. $V,m,X$ are long-run averages of $\E e^2$, $\E[xe]$, $\E x^2$ along horizons on which they converge. $\psi$ is even and convex, $\psi(0)=0$, and $G$ is the largest convex function with $G(x^2)\le\psi(x)$. $W_\psi(V)$ is the largest limit of $m-\E\psi(x)$ over all rules with error $V$, and $W_T$ is $W_\psi$ for $\psi=x^2/(2T)$. $c(V)=W_0(V)$. The inequality has a coarse and a fine form,
 \begin{align}
  W_\psi(V)&\le c(V)-G(2\sigma^2R(V)),\label{ce:eq:coarse}\\
  W_\psi(V)&\le\sup_{X\ge2\sigma^2R(V)}\bigl[\min\{c(V),\sqrt{VX}\}-G(X)\bigr].\label{ce:eq:fine}
@@ -6101,7 +6101,7 @@ that is $\sigma\omega\sqrt{v(1-v)\Sigma}\,(1+o(1))$. The public has learned noth
 
 Inside a block the error is $V+O(\omega)$. All laws stay normal, so the next block can begin. Add, divide by $\omega$ and let $\omega\to0$. For $a=0$ the maximum over $v$ of $\sqrt{v(1-v)}+\sqrt v$ is at $v=\frac34$.
 \end{proof}
-The gain comes from a part of the error that the trader knows will be cancelled by coming news. It can be sold to the public without telling it anything that lasts. So the hypothesis that the news is not foreseen is needed for $c_0$, however short the foresight is, if trading is free. There is no greatest revenue with foresight if the news comes evenly in time: for every $d>0$ and $0<V\le V_0$ it can be made as large as one likes (Proposition~\ref{ce:prop:noceiling}). The effort then grows without limit too, since the revenue is at most $\sqrt{VX}$. Steps at known dates are different. Let $a=0$ and let the news come in independent normal steps of variance $\Sigma\tau$ at dates $\tau$ apart, each known one period ahead. For every $0\le r<1$ orders with bounded effort then earn as nearly as one likes $(1+r)\,c_0$, at an error as close as one likes to $\bigl(\frac{1+r}{1-r}-\frac{(1+r)^2}2\bigr)\Sigma\tau$. This is $1.5\,c_0$ at the error $1.875\,\Sigma\tau$. In the long mean no rule earns more than $2c_0$, and a small error allows less: the revenue is at most $q^{1/4}(2+\sqrt q)\,c_0$ for $q=V/(\Sigma\tau)\le1$. In Theorem~\ref{oi:thm:main} part (i) holds with foresight as it stands. Part (ii) says nothing if $c(V)=\infty$. Part (iii) still holds, with $\sqrt{VX}$ in place of the minimum: for the cost $x^2/(2T)$ the surplus is at most $TV/2$.
+The gain comes from a part of the error that the trader knows will be cancelled by coming news. It can be sold to the public without telling it anything that lasts. So the hypothesis that the news is not foreseen is needed for $c_0$, however short the foresight is, if trading is free. There is no greatest revenue with foresight if the news comes evenly in time: for every $d>0$ and $0<V\le V_0$ it can be made as large as one likes (Proposition~\ref{ce:prop:noceiling}). The effort then grows without limit too, since the revenue is at most $\sqrt{VX}$. Steps at known dates are different; what is said about them next is not proved in this text. Let $a=0$ and let the news come in independent normal steps of variance $\Sigma\tau$ at dates $\tau$ apart, each known one period ahead. For every $0\le r<1$ orders with bounded effort then earn as nearly as one likes $(1+r)\,c_0$, at an error as close as one likes to $\bigl(\frac{1+r}{1-r}-\frac{(1+r)^2}2\bigr)\Sigma\tau$. This is $1.5\,c_0$ at the error $1.875\,\Sigma\tau$. In the long mean no rule earns more than $2c_0$, and a small error allows less: the revenue is at most $q^{1/4}(2+\sqrt q)\,c_0$ for $q=V/(\Sigma\tau)\le1$. In Theorem~\ref{oi:thm:main} part (i) holds with foresight as it stands. Part (ii) says nothing if $c(V)=\infty$. Part (iii) still holds, with $\sqrt{VX}$ in place of the minimum: for the cost $x^2/(2T)$ the surplus is at most $TV/2$.
 
 \begin{proposition}[foresight has no ceiling]\label{ce:prop:noceiling}
 Let $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$, with $\mu_0$ normal or fixed, and independent of $W$, and let the trader see $\mu$ a time $d>0$ ahead. Let $0<V\le V_0$ ($V<\infty$ if $a=0$).
