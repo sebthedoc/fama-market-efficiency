@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-585 items, 777 records.
+594 items, 791 records.
 
 | State | Items |
 |---|---:|
-| verified | 228 |
+| verified | 225 |
 | withdrawn | 14 |
-| repaired, wording only | 18 |
-| repaired, not read again | 278 |
+| repaired, wording only | 17 |
+| repaired, not read again | 277 |
 | partial | 16 |
 | changed | 11 |
-| repair | 6 |
-| failed | 4 |
+| repair | 10 |
+| failed | 14 |
 | open | 10 |
 
 ## changed
@@ -36,10 +36,20 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `book/principles-lot` | Book: assumption (P4) and the two norms | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 1 |
+| `ch:thm:lease` | Work 6: a lease for the horizon, part (i) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 2 |
 | `cl:prop:bill` | Competition: what is rented, told and paid | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | fail | 3 |
+| `cl:prop:costs` | Competition: what replaces 2k, part (i) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 4 |
+| `cl:thm:law` | Competition: the competitive law, part (iii) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 3 |
 | `core/sentences-fixed-capacity` | Core: sentences on fixed capacity | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | fail | 2 |
 | `en:prop:bill` | What the bill could have bought | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | fail | 1 |
 | `en:prop:planner` | New results: the planner, least bill and least error with rented capacity | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | fail | 2 |
+| `en:thm:given` | Entry with a given capacity, part (iii) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 1 |
+| `oi:rem:fit` | What fits: capacity rented in advance | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 1 |
+| `pa:thm:sum` | Work 2: the sum, setting | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 1 |
+| `rg:thm:cost` | Costs, part (ii) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 1 |
+| `tc:prop:exp` | What the growth of the information rate sorts, parts (iii) and (iv) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 1 |
+| `wi:prop:low` | Work 5: a lower limit from earnings | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 4 |
 
 ## open
 
@@ -81,12 +91,16 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `book/opening-lot` | Book and Part 1: the capacity contract in words | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | pass-with-changes | 1 |
 | `ce:prop:noceiling` | Foresight has no ceiling | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass-with-changes | 3 |
 | `door/ch04-no-such-floor` | Chapter 4: the sentence on one corrector and the floor | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass-with-changes | 2 |
+| `gp:thm:committed` | Laws I and IV from one quote, part (iii) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | pass-with-changes | 2 |
 | `new-results/sentences-fixed-capacity` | New results: sentences on fixed capacity | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass-with-changes | 2 |
+| `new-results/sentences-lot` | New results: three sentences on capacity rented in advance | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | pass-with-changes | 1 |
 | `prior-art: at a binding limit more capital closes a gap faster` | prior-art: at a binding limit more capital closes a gap faster | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `prior-art: without a binding limit more capital slows closing or has no effect` | prior-art: without a binding limit more capital slows closing or has no effect | source-check | 2026-12-25 10:08 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `w2/s9-stable-range` | Work 2, section 9: the range where divided knowledge lasts | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass-with-changes | 2 |
+| `w6/terms-of-reference` | Work 6: terms of reference | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | pass-with-changes | 1 |
 
 ## repaired, not read again
 
@@ -156,7 +170,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `gl:prop:noexact` | No exact equilibrium with a trader of positive size (Proposition 3.3) | proof-read | 2026-12-25 08:16 | claude-opus-5-6 | pass-with-changes | 1 |
 | `gl:thm:entry` | Free entry (Theorem 3.1) | proof-read | 2026-12-25 08:16 | claude-opus-5-6 | pass-with-changes | 1 |
 | `gl:thm:mix` | Which contract is used (Theorem 3.8) | proof-read | 2026-12-25 08:16 | claude-opus-5-6 | pass-with-changes | 1 |
-| `gp:thm:committed` | New results: Laws I and IV from one quote, part (iii) | proof-read | 2026-12-25 07:26 | not recorded | pass-with-changes | 1 |
 | `monograph/new-results#foresight-one-period-sentence` | 'With news known one period ahead the revenue is at least 1.5 c_0 for a=0' | own-derivation | 2026-12-25 07:00 | not recorded | pass-with-changes | 1 |
 | `monograph/noise-conditions` | Published new results and core text: loosely worded independence conditions | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass-with-changes | 1 |
 | `numbers:door-5.3-risk-pay` | Section 5.3: the borders 0.14, 0.095, 0.23 and the lone corrector | numbers | 2026-12-25 06:51 | claude-opus-5-6 | pass-with-changes | 1 |
@@ -375,7 +388,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
-| `ch:thm:lease` | A lease for the horizon (Theorem 4.2) | proof-read | 2026-12-25 08:13 | claude-opus-5-6 | pass-with-changes | 1 |
 | `door/appendix_main` | Appendix front matter: list of letter exceptions | proof-read | 2026-12-25 01:33 | claude-opus-5-6 | pass-with-changes | 2 |
 | `numbers:w2-announced-table-r147` | Table of errors under announced rules (all five rows) | numbers | 2026-12-25 07:30 | not recorded | pass-with-changes | 1 |
 | `prior-art: Kondor paragraph of SUDDEN.md against the published article` | prior-art: Kondor paragraph of SUDDEN.md against the published article | source-check | 2026-12-25 10:05 | claude-sonnet-5-6 | pass-with-changes | 1 |
@@ -422,10 +434,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ch:thm:gauss` | Normal news, by the date (Theorem 4.6) | proof-read | 2026-12-25 08:13 | claude-opus-5-6 | pass | 1 |
 | `ch:thm:two` | Two values that switch, by the date (Theorem 4.7) | proof-read | 2026-12-25 08:13 | claude-opus-5-6 | pass | 1 |
 | `cl:lem:mmse` | Door Appendix B: the first lemma | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass | 2 |
-| `cl:prop:costs` | Door Appendix B: what replaces 2k | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass | 3 |
 | `cl:prop:exist` | Competition: such profiles exist | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass | 3 |
 | `cl:thm:finite` | Competition: finitely many rivals | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass | 3 |
-| `cl:thm:law` | Door Appendix B: the competitive law and other costs | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass | 2 |
 | `cp:prop:taker` | Where codes are worth nothing | proof-read | 2026-12-25 08:21 | not recorded | pass | 1 |
 | `cp:thm:many` | Many assets with a cap | proof-read | 2026-12-25 08:21 | not recorded | pass | 1 |
 | `cp:thm:one` | One asset with a cap (Theorem 9.1) | proof-read | 2026-12-25 08:21 | not recorded | pass | 1 |
@@ -603,7 +613,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `wh:prop:fund` | Example of a fund paying out (band) | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass | 1 |
 | `wh:thm:plan` | Work 4: the best error (Theorem 8.2) | proof-read | 2026-12-25 07:26 | not recorded | pass | 1 |
 | `wi:lem:id` | The lemma on secrets that change in steps (section 4) | proof-read | 2026-12-25 07:19 | not recorded | pass | 1 |
-| `wi:prop:low` | W5.4 against Theorem 8.2 of work 2 | proof-read | 2026-12-25 07:55 | not recorded | pass | 3 |
 | `wi:prop:range` | A value in a range (Proposition 11.2) | proof-read | 2026-12-25 07:19 | not recorded | pass | 1 |
 | `wi:prop:rare` | Rare news pays little | proof-read | 2026-12-25 07:19 | not recorded | pass | 1 |
 | `wi:prop:read` | Reading the error from settled prices (Proposition 9.1), parts (i) to (iii) | proof-read | 2026-12-25 07:19 | not recorded | pass | 1 |
