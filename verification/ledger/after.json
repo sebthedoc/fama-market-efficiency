@@ -994,5 +994,87 @@
  "V-05580": {
   "outcome": "nothing to change in the text",
   "where": "the printed proof was read in V-05707; only the bound in the Lean version is weaker than the text"
+ },
+ "V-00081": {
+  "outcome": "not found in the published text",
+  "where": "no threshold R at most 1 is claimed in how-wrong or monograph; searched there, r207-first-readings/q72/REPORT.md"
+ },
+ "V-00975": {
+  "outcome": "not found in the published text",
+  "where": "the note MU-v2 is not published; searched for its phrases and numbers in monograph and how-wrong, r207-first-readings/q72/REPORT.md"
+ },
+ "V-01161": {
+  "outcome": "not found in the published text",
+  "where": "the research notes 14 to 16 are not published; searched for doubly neutral, common scalar, sealing, three-pool, domination premise, r207-first-readings/q72/REPORT.md"
+ },
+ "V-02274": {
+  "outcome": "not found in the published text",
+  "where": "the finding concerns the description 2425_program.md, which is not published, r207-first-readings/q72/REPORT.md"
+ },
+ "V-02273": {
+  "outcome": "not found in the published text",
+  "where": "the finding concerns the description 2425_program.md, which is not published, r207-first-readings/q72/REPORT.md"
+ },
+ "V-02281": {
+  "outcome": "not found in the published text",
+  "where": "op:thm:jump is in no published file; searched for the label and its phrases, r207-first-readings/q72/REPORT.md"
+ },
+ "V-01871": {
+  "outcome": "removed or withdrawn",
+  "where": "replaced by Theorem sr:thm, which has its own reading (V-06684)"
+ },
+ "V-00090": {
+  "outcome": "changed as asked, not read again",
+  "where": "how-wrong/works/w3-stops, sections s8_border.tex and s12_together.tex: said as computed, with the limits the reader named",
+  "scope": "wording"
+ },
+ "V-00579": {
+  "outcome": "changed as asked, not read again",
+  "where": "how-wrong/works/w0-record/main.tex: the marks and the words that explain them, r207-first-readings/q72/REPORT.md",
+  "scope": "wording"
+ },
+ "V-01790": {
+  "outcome": "changed as asked, not read again",
+  "where": "comment in verify_b14_continuum.py: about 2e-10",
+  "scope": "wording"
+ },
+ "V-02161": {
+  "outcome": "changed as asked, not read again",
+  "where": "monograph/front/p6.tex and jump_news.tex, r207-first-readings/q72/REPORT.md",
+  "scope": "wording"
+ },
+ "V-02172": {
+  "outcome": "changed as asked, not read again",
+  "where": "tails_bulk.tex: both sentences as asked",
+  "scope": "wording"
+ },
+ "V-02215": {
+  "outcome": "changed as asked, not read again",
+  "where": "front pages of Parts 1 to 9 and 17_identification_map.tex, E1 to E19 one by one in r207-first-readings/q72/REPORT.md",
+  "scope": "wording"
+ },
+ "V-03116": {
+  "outcome": "changed as asked, not read again",
+  "where": "README.md and core-text-full.tex, S3 to S8 one by one in r207-first-readings/q72/REPORT.md",
+  "scope": "wording"
+ },
+ "V-06142": {
+  "outcome": "changed as asked, not read again",
+  "where": "16_nongaussian_law3.tex: the normalisation is written out",
+  "scope": "wording"
+ },
+ "V-02077": {
+  "outcome": "changed as asked, not read again",
+  "where": "InformationIdentity.lean and the chapter on Lean: the name is gone and the entropy half is not claimed, r207-first-readings/q72/REPORT.md",
+  "scope": "wording"
+ },
+ "V-01013": {
+  "outcome": "changed as asked, not read again",
+  "where": "credits to Duncan, Kadota, Zakai and Ziv and others are printed and no priority is claimed, r207-first-readings/q72/REPORT.md",
+  "scope": "wording"
+ },
+ "V-02089": {
+  "outcome": "not found in the published text",
+  "where": "no label wa:thm:chain and no constant 9/8 or 8/7 in monograph/src/chapters/watched_agent.tex; the theorem printed there is wa:thm:chainsharp, r207-first-readings/q72/REPORT.md"
  }
 }
