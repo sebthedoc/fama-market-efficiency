@@ -2,7 +2,7 @@
 
 What would it mean for a price to be right, and how much of a price is pay for risk?
 
-How settled is the answer? *Disputed.* What a right price means is broadly agreed. How much of the movement of prices is pay for risk, and how much is error, is not, and there is no measurement that both sides accept. Ours: where one price can be read both ways, and where it cannot.
+How settled is the answer? *Disputed.* What a right price means is broadly agreed. How much of the movement of prices is pay for risk, and how much is error, is not, and we know of no measurement that both sides accept. Ours: where one price can be read both ways, and where it cannot.
 
 Text: Written.
 

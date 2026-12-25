@@ -2,7 +2,7 @@
 
 Why do prices move sharply when nothing has happened?
 
-How settled is the answer? *Partly settled.* The facts are clear: very large moves come far more often than a bell curve allows, and stormy days come in runs. The causes are disputed, above all why many sudden moves have no news behind them. Our theory does not explain these moves. The chapter says how they make correction harder.
+How settled is the answer? *Partly settled.* The facts are clear: very large moves come far more often than a bell curve allows, and stormy days come in runs. The causes are disputed, above all of the many sudden moves for which no news is found. Our theory does not explain these moves. The chapter says how they make correction harder.
 
 Text: Written.
 
