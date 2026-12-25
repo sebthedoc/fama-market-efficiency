@@ -1,0 +1,106 @@
+{
+ "V-00009": {
+  "outcome": "changed and read again",
+  "where": "wave213-v42/f4-visible/PAPER.md; wave213-v42/f5-phenomena/gaps/entry-read/PAPER_FOLLOWUP.md, record V-00045; working document, not in the published source"
+ },
+ "V-00010": {
+  "outcome": "changed as asked, not read again",
+  "where": "wave213-v42/f4-visible/ATTACK.md lines 64, 152, 167, commit 9b0d6ba93; working document, not in the published source",
+  "scope": "statement"
+ },
+ "V-00011": {
+  "outcome": "removed or withdrawn",
+  "where": "wave213-v42/f5-phenomena/gaps/CANDIDATE.md, section Closed; working document, not in the published source"
+ },
+ "V-00012": {
+  "outcome": "removed or withdrawn",
+  "where": "wave213-v42/f5-phenomena/theory/CANDIDATE_JOINT.md line 3 (replaced by CANDIDATE_J2.md); working document, not in the published source"
+ },
+ "V-00013": {
+  "outcome": "nothing to change in the text",
+  "where": "wave213-v42/f5-phenomena/theory/CANDIDATE_J2.md, statement 2 (limits of what was checked); working document, not in the published source"
+ },
+ "V-00017": {
+  "outcome": "removed or withdrawn",
+  "where": "wave213-v42/f5-phenomena/moves/CANDIDATE.md line 3; commit 25065755f; working document, not in the published source"
+ },
+ "V-00018": {
+  "outcome": "removed or withdrawn",
+  "where": "wave213-v42/f5-phenomena/moves/CANDIDATE.md line 3 (candidate dead); working document, not in the published source"
+ },
+ "V-00019": {
+  "outcome": "removed or withdrawn",
+  "where": "wave213-v42/f5-phenomena/bubbles/CANDIDATE.md line 3 (dead as written); working document, not in the published source"
+ },
+ "V-00020": {
+  "outcome": "changed as asked, not read again",
+  "where": "wave213-v42/f5-phenomena/bubbles/TWO_OUTCOMES.md lines 88-100; working document, not in the published source",
+  "scope": "statement"
+ },
+ "V-00021": {
+  "outcome": "changed as asked, not read again",
+  "where": "wave213-v42/f5-phenomena/bubbles/INPUTS_FOR_THE_LIMIT.md (rows corrected before the record); working document, not in the published source",
+  "scope": "number"
+ },
+ "V-00022": {
+  "outcome": "nothing to change in the text",
+  "where": "wave213-v42/f5-phenomena/bubbles/birth/REPORT.md (limits of what was checked); working document, not in the published source"
+ },
+ "V-00024": {
+  "outcome": "nothing to change in the text",
+  "where": "wave213-v42/f5-phenomena/trading/attack/REPORT_2.md (limits of what was checked; a paper of others); working document, not in the published source"
+ },
+ "V-00025": {
+  "outcome": "removed or withdrawn",
+  "where": "wave213-v42/f5-phenomena/theory/CANDIDATE_J2.md line 90 (F6 dead as a general statement); working document, not in the published source"
+ },
+ "V-00026": {
+  "outcome": "removed or withdrawn",
+  "where": "wave213-v42/f5-phenomena/theory/CANDIDATE_J2.md, section Closed; commit c1bcd42c8; working document, not in the published source"
+ },
+ "V-00027": {
+  "outcome": "changed as asked, not read again",
+  "where": "wave213-v42/f5-phenomena/theory/FALL_LAW.md lines 63-66; working document, not in the published source",
+  "scope": "statement"
+ },
+ "V-00032": {
+  "outcome": "changed and read again",
+  "where": "wave213-v42/f5-phenomena/gaps/entry-after/ENTRY.md; wave213-v42/f5-phenomena/gaps/entry-read/, record V-00046; working document, not in the published source"
+ },
+ "V-00033": {
+  "outcome": "changed as asked, not read again",
+  "where": "wave213-v42/f5-phenomena/gaps/CANDLE.md lines 6-33; working document, not in the published source",
+  "scope": "statement"
+ },
+ "V-00034": {
+  "outcome": "changed as asked, not read again",
+  "where": "wave213-v42/f5-phenomena/gaps/CANDLE.md line 38; working document, not in the published source",
+  "scope": "wording"
+ },
+ "V-00035": {
+  "outcome": "nothing to change in the text",
+  "where": "wave213-v42/f5-phenomena/gaps/prior-art/PRIOR_ART_2.md (limits of the search); working document, not in the published source"
+ },
+ "V-00037": {
+  "outcome": "changed as asked, not read again",
+  "where": "wave213-v42/f5-phenomena/gaps/scarce/SCARCE.md line 83; working document, not in the published source",
+  "scope": "wording"
+ },
+ "V-00039": {
+  "outcome": "nothing to change in the text",
+  "where": "wave213-v42/f5-phenomena/gaps/prior-art/PRIOR_ART_3.md (limits of the search); working document, not in the published source"
+ },
+ "V-00040": {
+  "outcome": "changed as asked, not read again",
+  "where": "wave213-v42/f5-phenomena/gaps/scarce/SCARCE.md lines 94-96, commit 15fd293a3; working document, not in the published source",
+  "scope": "statement"
+ },
+ "V-00044": {
+  "outcome": "removed or withdrawn",
+  "where": "wave213-v42/f5-phenomena/gaps/CANDLE.md lines 43-50 (not to be put forward as a law); working document, not in the published source"
+ },
+ "V-00047": {
+  "outcome": "changed and read again",
+  "where": "wave213-v42/f5-phenomena/gaps/scarce/CAP.md, record V-00073; working document, not in the published source"
+ }
+}

@@ -4,7 +4,8 @@
 Look before you verify. An item that is verified and has not changed since is not verified again.
 
   ledger.py check ITEM [ITEM ...]     state of items; exit code 0 if every one is verified and unchanged
-  ledger.py todo ITEM [ITEM ...]      only the items that still need a verification, one per line
+  ledger.py todo ITEM [ITEM ...]      only the items that still need a verification, one per line; where only a changed
+                                      part needs reading, the place follows the name
   ledger.py list [--state STATE] [--text WORDS]
   ledger.py show ITEM                 every record of one item, in full
   ledger.py add RECORD.json           add one record or a list of records (- reads standard input)
@@ -12,9 +13,12 @@ Look before you verify. An item that is verified and has not changed since is no
   ledger.py validate                  check the whole ledger
   ledger.py table                     rewrite TABLE.md
 
-States: verified; changed (verified, but the text or program is no longer the same); repair (the verdict asked for
-a change and no later record confirms it); failed; none. The ledger only grows: a record is not edited, a
-later one is added. Only the standard library is used."""
+States: verified; changed (verified, but the text or program is no longer the same); 'repaired, not read again' (the
+change asked for is in the text, nobody has read it); withdrawn; open (the text is unchanged, or it is not known);
+partial (not all was checked); repair and failed (a bad verdict that has not been followed up yet); none.
+'repaired, wording only' needs no reading. A follow-up is the field 'after' {outcome, where, scope} of a record, or the same in after.json for older records.
+The last record of each kind counts, so that a later check of one kind does not hide a finding of another.
+The ledger only grows: a record is not edited, a later one is added. Only the standard library is used."""
 import datetime, functools, hashlib, json, os, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -23,11 +27,25 @@ WORK = os.environ.get('FAMA_WORKING')   # the unpublished working repository, fo
 BOOK = HERE / 'ledger.jsonl'
 KINDS = {'proof-read', 'own-derivation', 'program-run', 'lean', 'source-check', 'numbers', 'build'}
 VERDICTS = {'pass', 'pass-with-changes', 'partial', 'fail'}
+OUTCOMES = {'changed as asked, not read again': 'repaired, not read again', 'changed and read again': 'verified',
+            'removed or withdrawn': 'withdrawn', 'still in the text unchanged': 'open',
+            'nothing to change in the text': 'partial', 'not known': 'open'}
+SCOPES = {'statement', 'proof', 'number', 'wording'}
+RANK = ['open', 'failed', 'repair', 'changed', 'partial', 'repaired, not read again', 'repaired, wording only', 'withdrawn', 'verified']
 NEED = ['item', 'title', 'kind', 'when', 'by', 'verdict', 'statements', 'version', 'targets', 'backfilled']
 
 
+DONE = ('verified', 'withdrawn', 'repaired, wording only')
+
+
 def records():
-    return [json.loads(l) for l in BOOK.read_text(encoding='utf-8').splitlines() if l.strip()] if BOOK.exists() else []
+    rs = [json.loads(l) for l in BOOK.read_text(encoding='utf-8').splitlines() if l.strip()] if BOOK.exists() else []
+    f = HERE / 'after.json'
+    extra = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+    for r in rs:
+        if r['id'] in extra:
+            r.setdefault('after', extra[r['id']])
+    return rs
 
 
 @functools.lru_cache(None)
@@ -57,21 +75,35 @@ def fingerprint(path, label=None, repo=None):
     return None
 
 
-def state(rs):
-    """State of one item from its records, oldest first. A record counts for what its own targets were."""
-    if not rs:
-        return 'none'
-    last = max(rs, key=lambda r: r['when'])
-    if last['verdict'] == 'fail':
-        return 'failed'
-    if last['verdict'] in ('pass-with-changes', 'partial'):
-        return 'repair'
+def one_state(last):
+    if last['verdict'] != 'pass':
+        if last.get('after'):
+            s = OUTCOMES.get(last['after'].get('outcome'), 'open')
+            if s == 'repaired, not read again' and last['after'].get('scope') == 'wording':
+                return 'repaired, wording only'
+            return s
+        return 'failed' if last['verdict'] == 'fail' else 'repair'
     for t in last['targets']:
         if t.get('repo') == 'working' and not WORK:
             continue   # cannot be compared from here
         if t.get('sha256') and fingerprint(t['file'], t.get('label'), t.get('repo')) != t['sha256']:
             return 'changed'
     return 'verified'
+
+
+def latest(rs):
+    """The last record of each kind."""
+    k = {}
+    for r in sorted(rs, key=lambda r: datetime.datetime.fromisoformat(r['when'])):
+        k[r['kind']] = r
+    return list(k.values())
+
+
+def state(rs):
+    """State of one item: the worst among the last records of each kind. A record counts for what its own targets were."""
+    if not rs:
+        return 'none'
+    return min((one_state(r) for r in latest(rs)), key=RANK.index)
 
 
 def grouped():
@@ -93,6 +125,20 @@ def problems(rs):
             out.append('%s: kind %s' % (w, r.get('kind')))
         if r.get('verdict') not in VERDICTS:
             out.append('%s: verdict %s' % (w, r.get('verdict')))
+        if 'after' in r:
+            a = r['after']
+            if not isinstance(a, dict) or a.get('outcome') not in OUTCOMES or not a.get('where'):
+                out.append('%s: after needs a known outcome and where' % w)
+            elif a['outcome'] == 'changed as asked, not read again' and a.get('scope') not in SCOPES:
+                out.append('%s: a change not read again needs a scope' % w)
+            else:
+                if r.get('verdict') == 'pass':
+                    out.append('%s: after on a pass' % w)
+                if a['outcome'] == 'nothing to change in the text' and r.get('verdict') != 'partial':
+                    out.append('%s: only a partial verdict can have nothing to change' % w)
+                if a['outcome'] == 'changed and read again' and not any(
+                        x.get('item') == r.get('item') and x is not r and x.get('when', '') > r.get('when', '') for x in rs):
+                    out.append('%s: read again, but there is no later record of the item' % w)
         if not r.get('statements'):
             out.append('%s: no statement of the verdict' % w)
         if not isinstance(r.get('by'), dict) or not r['by'].get('model'):
@@ -113,7 +159,8 @@ def table():
     for item, rs in g.items():
         rows.setdefault(state(rs), []).append((item, max(rs, key=lambda r: r['when']), len(rs)))
     t = ['# What is verified', '', 'Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.', '',
-         '| State | Items |', '|---|---:|'] + ['| %s | %d |' % (s, len(v)) for s, v in sorted(rows.items())] + ['']
+         '%d items, %d records.' % (len(g), sum(map(len, g.values()))), '',
+         '| State | Items |', '|---|---:|'] + ['| %s | %d |' % (s, len(rows[s])) for s in RANK[::-1] if s in rows] + ['']
     for s, v in sorted(rows.items()):
         t += ['## ' + s, '', '| Item | What | Kind | Last verified | By | Verdict | Records |', '|---|---|---|---|---|---|---:|']
         for item, r, n in sorted(v, key=lambda x: x[0]):
@@ -130,9 +177,11 @@ def main(a):
         g, bad = grouped(), 0
         for i in a:
             s = state(g.get(i, []))
-            bad += s != 'verified'
+            bad += s not in DONE
             if cmd == 'todo':
-                if s != 'verified':
+                if s == 'repaired, not read again':
+                    print('%s  (changed part only: %s)' % (i, '; '.join(r['after']['where'] for r in latest(g[i]) if r.get('after'))))
+                elif s not in DONE:
                     print(i)
             else:
                 r = max(g[i], key=lambda r: r['when']) if i in g else None
