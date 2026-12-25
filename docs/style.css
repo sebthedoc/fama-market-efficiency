@@ -713,3 +713,22 @@ table.adds th:nth-child(4) {
     font-size: 0.94rem;
   }
 }
+
+/* Commands on the pages that are made from a file of their own */
+main > pre {
+  overflow-x: auto;
+  padding: 0.8rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+main > pre code {
+  padding: 0;
+  background: none;
+  white-space: pre;
+}
+
+main > ol {
+  padding-left: 1.4rem;
+}

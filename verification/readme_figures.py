@@ -86,6 +86,37 @@ def start(rows, pages):
     return s
 
 
+def checks(items, ledger, claims):
+    """The figures of HOW_IT_IS_CHECKED.md: what the records of the ledger say, and the kinds of evidence of the register of the book."""
+    rs = [r for v in items.values() for r in v]
+    n = lambda test: format(sum(map(bool, map(test, rs))), ',')
+    role, model = lambda r: r['by'].get('role', ''), lambda r: r['by']['model'].lower().replace(' ', '-').replace('.', '-')
+    claude = lambda r: 'claude' in model(r) or 'opus' in model(r)
+    follow = lambda r: re.search(r'no(?:t a)? new reading|no reading of the mathematics', role(r))
+    saved = lambda r: "the program's own saved run" in role(r) or 'saved Lean build' in role(r)
+    f = {'ck_' + k.replace('-', '_'): n(lambda r: r['verdict'] == k) for k in ('pass', 'pass-with-changes', 'partial', 'fail')}
+    f.update({'ck_' + k.replace('-', '_'): n(lambda r: r['kind'] == k) for k in ('proof-read', 'own-derivation', 'program-run', 'lean', 'source-check', 'numbers', 'build')})
+    for k in ('proof-read', 'own-derivation', 'program-run', 'lean', 'source-check', 'numbers', 'build'):
+        f['ck_bad_' + k.replace('-', '_')] = n(lambda r: r['kind'] == k and r['verdict'] == 'fail')
+    f.update({'ck_' + k: n(lambda r: model(r) == 'claude-' + k.replace('_', '-')) for k in ('opus_5_6', 'opus_5_5', 'sonnet_5_6', 'sonnet_5_5')})
+    known = ('claude-opus-5-6', 'claude-opus-5-5', 'claude-sonnet-5-6', 'claude-sonnet-5-5')
+    f.update(ck_claude_unclear=n(lambda r: claude(r) and model(r) not in known), ck_nomodel=n(lambda r: model(r) == 'not-recorded'),
+             ck_others=n(lambda r: not claude(r) and model(r) != 'not-recorded'), ck_follow=n(follow), ck_saved=n(saved), ck_backfilled=n(lambda r: r['backfilled']),
+             ck_nomodel_share='%.0f per cent' % (100 * sum(model(r) == 'not-recorded' for r in rs) / len(rs)),
+             ck_only_follow=format(sum(ledger.state(v) == 'verified' and all(follow(r) or saved(r) for r in v) for v in items.values()), ','))
+    failed = [v for v in items.values() if any(r['verdict'] == 'fail' for r in v)]
+    f['ck_failed_items'] = format(len(failed), ',')
+    for key, state in (('verified', 'verified'), ('gone', 'not found in the published text'), ('withdrawn', 'withdrawn')):
+        f['ck_failed_' + key] = format(sum(ledger.state(v) == state for v in failed), ',')
+    f['ck_failed_rest'] = format(sum(ledger.state(v) not in ('verified', 'not found in the published text', 'withdrawn') for v in failed), ',')
+    for state in ('changed', 'partial', 'repair', 'failed', 'open', 'withdrawn', 'repaired, not read again', 'repaired, wording only', 'not found in the published text'):
+        f['ck_state_' + re.sub(r'\W+', '_', state)] = format(sum(ledger.state(v) == state for v in items.values()), ',')
+    for key, kind in (('prose', 'analytic-prose'), ('lean', 'lean-core'), ('interval', 'interval-cert'), ('numeric', 'numeric')):
+        f['ck_head_' + key] = str(sum(x['evidence_class'] == kind for x in claims['headlines']))
+        f['ck_stat_' + key] = str(sum(x['evidence_class'] == kind for x in claims['statements']))
+    return f
+
+
 def figures():
     bad = []
     pages = json.loads((HERE / 'pages.json').read_text(encoding='utf-8'))
@@ -136,6 +167,7 @@ def figures():
     rows = site_pages.rows()
     f['chapters'], f['contents'], f['start'] = site_pages.site_rows(rows, pages, 'chapters/'), site_pages.front_table(rows), start(rows, pages)
     f['latest'] = site_pages.latest()
+    f.update(checks(items, ledger, claims))
     for i in range(1, 10):
         f['pages_part%d' % i] = n(str(next((ROOT / PARTS).glob('the-theory-part-%d-*.pdf' % i)).relative_to(ROOT)))
     for k in ('reviews', 'works'):
@@ -147,7 +179,8 @@ def main(a):
     if '--pages' in a:
         count_pages()
     f, out, seen = figures(), [], 0
-    for page in PAGES:
+    own = [x for x in site_pages.OWN if (ROOT / x).exists()]   # they carry the marks, and site_pages.py makes their pages
+    for page in [x for x in PAGES if x[5:] not in [site_pages.OWN[y][0] for y in own]] + own:
         s = (ROOT / page).read_text(encoding='utf-8')
         if s.count('<!--n:') != len(MARK.findall(s)) or s.count('<!--/n-->') != len(MARK.findall(s)):
             sys.exit(page + ': a mark is not closed')
@@ -170,4 +203,6 @@ def main(a):
 
 
 if __name__ == '__main__':
+    if '--write' in sys.argv or '--pages' in sys.argv:   # the ledger may know a file that was just written, so the figures are counted once more
+        main(sys.argv[1:])
     sys.exit(main(sys.argv[1:]))

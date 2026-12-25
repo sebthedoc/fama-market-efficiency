@@ -5,12 +5,13 @@
   docs/chapters/CHAPTER.html    from monograph/CHAPTER/README.md; the page of Chapter 13 also shows the pages of its parts
 
   docs/take-part.html           from CONTRIBUTING.md
+  docs/checked.html             from HOW_IT_IS_CHECKED.md, and docs/evidence.html from monograph/EVIDENCE.md, as soon as these files are there (OWN)
 
 The text has one home, the README. Nobody writes in docs/chapters/ by hand. readme_figures.py calls this program:
 with --write it writes the pages, with --check it fails if one of them is behind.
 
-Of Markdown it knows what these READMEs use: headings, paragraphs, lists with "- ", tables, links, *emphasis*, **strong** and
-`code`. At anything else, formulas too, it stops and names the line, so that nothing comes out wrong unseen.
+Of Markdown it knows what these files use: headings, paragraphs, lists with "- " or with "1. ", tables, links, *emphasis*, **strong**,
+`code`, and commands between two lines of ```. At anything else, formulas too, it stops and names the line, so that nothing comes out wrong unseen.
 The page of a written chapter has nine parts in a fixed order (PARTS; the third is the box, which this program makes: how settled
 the answer is, the PDF and its pages). A README without "## The short answer" is still shown in the older
 form. In the new form the program also checks that the list of parts has the numbers and titles of chapter.tex, that the last change
@@ -33,7 +34,7 @@ REPO = '<a class="repo" href="%s">View on GitHub</a>' % GITHUB.rstrip('/')
 NAV = re.compile(r'(?:<a class="repo"[^>]*>[^<]*</a>\s*)?<nav class="nav" aria-label="Main navigation">.*?</nav>', re.S)
 EDITION = re.compile(r'Edition v\d+\.\d+, \d+ [A-Z][a-z]+ \d{4}\.')
 ROW = re.compile(r'^\| (\d+) \| \[(.+?)\]\((.+?)/\) \| (.+?) \| (.+?) \| (.+?) \| (.+?) \|$', re.M)
-UNKNOWN = re.compile(r'\$|<|\\|!\[|^\s*(?:```|~~~|>|\d+[.)] |[*+] |---+$|===+$)|^\s+\S')
+UNKNOWN = re.compile(r'\$|<|\\|!\[|^\s*(?:~~~|>|\d+\) |[*+] |---+$|===+$)|^\s+\S')
 REPEATED = ('This is a part of Chapter 13,', 'This part is not yet written as one text.', 'To correct or extend this part,')   # said once, by the page of the chapter
 
 
@@ -43,6 +44,9 @@ def read(p):
 
 SCALE = ('Mostly settled', 'Partly settled', 'Disputed', 'Little studied', 'Open')   # the only words for how settled an answer is
 SETTLED = 'How settled is the answer in research?'
+OWN = {'HOW_IT_IS_CHECKED.md': ('checked.html', 'How it is checked', 'How a result goes from a question to an edition, who reads it, what a machine checks, and what is not checked.'),
+       'monograph/EVIDENCE.md': ('evidence.html', 'Held against published studies', 'What others have measured, held against each result: for, against, and what cannot tell.')}
+FENCE = re.compile(r'^```\w*\n(.*?)\n```$', re.M | re.S)
 ADDS = {}   # what we add, by chapter, from the contents page
 
 
@@ -102,12 +106,16 @@ def address(target, base):
     """Where a link of a README in the folder base leads, seen from docs/chapters/."""
     if re.match(r'(https?|mailto):', target):
         return target
+    if target.startswith('#'):
+        return target
     path, _, part = target.partition('#')
     p = os.path.normpath(os.path.join(base, path))
     if p.startswith('..') or not (ROOT / p).exists():
         sys.exit('%s/README.md: the link %s leads nowhere' % (base, target))
     if p == 'CONTRIBUTING.md':
-        return '../take-part.html'
+        return '../take-part.html' + ('#' + part if part else '')
+    if p in OWN:
+        return '../' + OWN[p][0] + ('#' + part if part else '')
     if p in ('monograph', CONTENTS):
         return 'index.html'
     m = re.fullmatch(r'monograph/([\w-]+)(?:/README\.md)?', p)
@@ -152,14 +160,24 @@ def table(lines, base):
 
 
 def blocks(path):
-    text = read(path)
+    """The blocks of a file, parted by empty lines; commands between two lines of ``` are one block."""
+    kept = []
+
+    def put(m):
+        kept.append(m[0])
+        return '\1%d\1' % (len(kept) - 1) + '\n' * m[0].count('\n')
+    text = FENCE.sub(put, re.sub(r'<!--/?n[^>]*-->', '', read(path)))   # without the marks of readme_figures.py; their figures stay
     for n, line in enumerate(text.split('\n'), 1):
-        if UNKNOWN.search(re.sub(r'`[^`]+`', '', line)):   # what stands in `code` is shown as it is
+        if '```' in line or UNKNOWN.search(re.sub(r'`[^`]+`', '', line)):   # what stands in `code` is shown as it is
             sys.exit('%s, line %d: verification/site_pages.py does not know how to show this on the site: %s' % (path, n, line[:80]))
-    return [b for b in re.split(r'\n\s*\n', text.strip())]
+    text = re.sub('(\1\\d+\1)', r'\n\n\1\n\n', text).strip()
+    return [kept[int(b.strip('\1'))] if b.startswith('\1') else b for b in re.split(r'\n\s*\n', text)]
 
 
 def show(block, base, down=0):
+    m = FENCE.fullmatch(block)
+    if m:
+        return '<pre><code>%s</code></pre>' % html.escape(m[1], quote=False)
     lines = block.split('\n')
     m = re.fullmatch(r'(#+) (.+)', lines[0])
     if m and len(lines) == 1:
@@ -168,7 +186,11 @@ def show(block, base, down=0):
         return table(lines, base)
     if all(l.startswith('- ') for l in lines):
         return '<ul>\n%s\n</ul>' % '\n'.join('<li>%s</li>' % inline(l[2:], base) for l in lines)
-    if any(l.startswith(('#', '|', '- ')) for l in lines):
+    if all(re.match(r'\d+\. ', l) for l in lines):
+        if [int(l.split('.')[0]) for l in lines] != list(range(1, len(lines) + 1)):
+            sys.exit('%s/README.md: a numbered list does not go 1, 2, 3: %s' % (base, lines[0][:80]))
+        return '<ol>\n%s\n</ol>' % '\n'.join('<li>%s</li>' % inline(l.split('. ', 1)[1], base) for l in lines)
+    if any(l.startswith(('#', '|', '- ')) or re.match(r'\d+\. ', l) for l in lines):
         sys.exit('%s/README.md: an empty line is missing near: %s' % (base, lines[0][:80]))
     return '<p>%s</p>' % inline(' '.join(lines), base)
 
@@ -202,6 +224,30 @@ def take_part(edition):
     s = page('', 'How to take part', 'Discussions, issues, pull requests, e-mail, ready tasks for your own agents, and computing time.', body, edition)
     s = s.replace('"../', '"').replace('from the README of the same subject under monograph/. Change the README, not this file.', 'from CONTRIBUTING.md. Change that file, not this one.')
     return NAV.sub(lambda m: menu('take-part.html'), s)
+
+
+def own_page(source, edition):
+    """A page of docs/ from a file of its own (OWN). A heading has the address that GitHub gives it, so that [text](#heading) works in both."""
+    name, title, tells = OWN[source]
+    out, seen = [], set()
+    for x in blocks(source):
+        s, h = show(x, os.path.dirname(source) or '.'), re.fullmatch(r'##+ (.+)', x)
+        if h:
+            at = re.sub(r'[^\w\- ]', '', re.sub(r'\]\([^)]*\)', '', h[1]).lower()).replace(' ', '-')
+            if at in seen:
+                sys.exit('%s: two headings have the same address: %s' % (source, h[1]))
+            seen.add(at)
+            s = s.replace('>', ' id="%s">' % at, 1)
+        out.append(s)
+    body = '\n'.join(out)
+    lost = [x for x in re.findall(r'href="#([^"]+)"', body) if x not in seen]
+    if lost:
+        sys.exit('%s: no heading has this address: #%s' % (source, lost[0]))
+    body = re.sub(r'href="(?!https?:|mailto:|#)', 'href="chapters/', body)   # address() speaks from docs/chapters/
+    body = body.replace('href="chapters/../', 'href="')
+    s = page('', title, tells, body, edition).replace('"../', '"')
+    s = s.replace('from the README of the same subject under monograph/. Change the README, not this file.', 'from %s. Change that file, not this one.' % source)
+    return NAV.sub(lambda m: menu(name), s)
 
 
 def page(name, title, tells, body, edition):
@@ -445,13 +491,14 @@ def run(pages, edition, date, write):
     all_rows, line = rows(), 'Edition %s, %s.' % (edition, date)
     want = {'chapters/index.html': contents(all_rows, pages, line)}
     want['take-part.html'] = take_part(line)
+    want.update({OWN[x][0]: own_page(x, line) for x in OWN if (ROOT / x).exists()})
     for i, r in enumerate(all_rows):
         want['chapters/%s.html' % r[2]] = chapter(i, all_rows, pages, line)
     heads = {path: new for path, _, new in release_times.headings()}
     for p in sorted(DOCS.glob('*.html')):
         s = p.read_text(encoding='utf-8')
         s = heads.get('docs/' + p.name, s)
-        if p.name not in ('404.html', 'take-part.html'):
+        if p.name != '404.html' and p.name not in want:
             if len(NAV.findall(s)) != 1:
                 sys.exit('docs/%s: the menu is not there once' % p.name)
             want[p.name] = EDITION.sub(line, NAV.sub(lambda m: menu(p.name), s))
