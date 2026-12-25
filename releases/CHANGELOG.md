@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.7, 26 December 2026
+## v53.7, 25 December 2026, 22:12:22 UTC
 
 Edition v53.7 brings one new background text, *What keeps an error alive when people follow the price* (33 pages, with its programs). It joins results for Chapters 6, 8, 9 and 10. The texts of the chapters do not change.
 
