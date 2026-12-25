@@ -390,5 +390,497 @@
  "V-03100": {
   "outcome": "changed and read again",
   "where": "record V-00868; how-wrong/works/w6-terms/sections/s10_existence.tex:68,169"
+ },
+ "V-00965": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the uniform and selection criteria over finitely many models"
+ },
+ "V-00967": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the third route to the lemma XL"
+ },
+ "V-00970": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the kink at half the tolerance times w"
+ },
+ "V-00971": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the Hasbrouck mapping"
+ },
+ "V-00972": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the flow R-squared bound"
+ },
+ "V-00973": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the fat-tail percentage"
+ },
+ "V-00974": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the tagged predictions P1 to P6"
+ },
+ "V-00977": {
+  "outcome": "not found in the published text",
+  "where": "Searched random production and sunk purchases: the published proposition (monograph/src/chapters/02_law1_cost_of_info.tex line 202) states only the form conditional on a purchase; the random-production form is in no published source."
+ },
+ "V-00990": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for mean floors without return-record learning"
+ },
+ "V-00991": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the uniform and selection criteria over finitely many models"
+ },
+ "V-00993": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the no-go statement of the genie floor"
+ },
+ "V-00994": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the lag-L genie floor"
+ },
+ "V-00998": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the strengthening of Theorem Q and the strategic-occupancy note (burst formula, forced profile)"
+ },
+ "V-01000": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the non-ergodic form of the occupancy bound (the text assumes ergodic input)"
+ },
+ "V-01010": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the limited-capital, noise-trader, leverage and short-sale theorems"
+ },
+ "V-01011": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the limited-capital, noise-trader, leverage and short-sale theorems"
+ },
+ "V-01014": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the limited-capital, noise-trader, leverage and short-sale theorems"
+ },
+ "V-01015": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the limited-capital, noise-trader, leverage and short-sale theorems"
+ },
+ "V-01021": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the matrix form of the CRRA statement"
+ },
+ "V-01027": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the price-impact law under ambiguity"
+ },
+ "V-01028": {
+  "outcome": "not found in the published text",
+  "where": "Searched ambiguity and max-min preferences in monograph, how-wrong and lean: no such floor or theorem."
+ },
+ "V-01037": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the uniform and selection criteria over finitely many models"
+ },
+ "V-01040": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the three-pool wealth-share theorems"
+ },
+ "V-01041": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the three-pool wealth-share theorems"
+ },
+ "V-01042": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the three-pool wealth-share theorems"
+ },
+ "V-01047": {
+  "outcome": "not found in the published text",
+  "where": "Searched transaction-cost band, 2C/T and |delta|-c in monograph, how-wrong and lean: absent (the published cube-root band is a different continuous-time result)."
+ },
+ "V-01074": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the no-stopping-rule proposition and its sketch"
+ },
+ "V-01079": {
+  "outcome": "not found in the published text",
+  "where": "the equality condition as claimed is in no published source (searched monograph and how-wrong for the isotropic condition and the bound it refers to)"
+ },
+ "V-01085": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the nonlinear matrix floor (mean-slope matrix, discontinuous drift)"
+ },
+ "V-01089": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the nonlinear matrix floor (mean-slope matrix, discontinuous drift)"
+ },
+ "V-01090": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01093": {
+  "outcome": "not found in the published text",
+  "where": "the exact iff is in no published source; monograph/src/chapters/10_open_problems_and_refs.tex line 44 states only the upper bound for positive marks"
+ },
+ "V-01124": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the observable relations from price and flow variances"
+ },
+ "V-01125": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the observable relations from price and flow variances"
+ },
+ "V-01126": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the observable relations from price and flow variances"
+ },
+ "V-01127": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the observable relations from price and flow variances"
+ },
+ "V-01135": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the funded block at criticality with many types"
+ },
+ "V-01136": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the funded block at criticality with many types"
+ },
+ "V-01146": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the small-risk closed form of the cross-hedge note"
+ },
+ "V-01154": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01160": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the no-common-scalar claim"
+ },
+ "V-01162": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the band and clock statements"
+ },
+ "V-01164": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the band and clock statements"
+ },
+ "V-01174": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the master characterisation of the efficiency condition"
+ },
+ "V-01193": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01213": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the sharp constant for the window with both decoys (the text says the symmetric case is not proved)"
+ },
+ "V-01221": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the numbered QA properties and the large-s theorem"
+ },
+ "V-01222": {
+  "outcome": "not found in the published text",
+  "where": "Searched QA-numbered properties and finite-time revelation in monograph, how-wrong and lean: absent."
+ },
+ "V-01223": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the strengthening of Theorem Q and the strategic-occupancy note (burst formula, forced profile)"
+ },
+ "V-01226": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the symmetric-class occupation law, the U(p,q) statement and the converse with ties"
+ },
+ "V-01233": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for a two-sided Epstein-Zin entropy bound"
+ },
+ "V-01236": {
+  "outcome": "not found in the published text",
+  "where": "Searched order 1/gamma and sign pattern in monograph, how-wrong and lean: only the CRRA, Renyi and Sibson duality is published, no sign pattern."
+ },
+ "V-01242": {
+  "outcome": "not found in the published text",
+  "where": "sharpness of 2/k for the symmetric class is in no published source; monograph/src/chapters/app_complements_b__06.tex claims it for one-sided windows only (cb:prop:sharp) and says the symmetric bound is not proved"
+ },
+ "V-01244": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the symmetric-class occupation law, the U(p,q) statement and the converse with ties"
+ },
+ "V-01245": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the symmetric-class occupation law, the U(p,q) statement and the converse with ties"
+ },
+ "V-01247": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the numbered QA properties and the large-s theorem"
+ },
+ "V-01248": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the J2 floor lemmas and proposition"
+ },
+ "V-01251": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the statements the report rejects (H5, 4c, the exact potential game)"
+ },
+ "V-01252": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the premise on the lone profit and the floor on the expected number of entrants built on it (the published hidden-entry floor uses other premises)"
+ },
+ "V-01255": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01260": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01264": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the model of n competing CARA insiders"
+ },
+ "V-01271": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the large-information limit and Epstein-Zin with intermediate consumption (the text says intermediate consumption is not treated)"
+ },
+ "V-01272": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the large-information limit and Epstein-Zin with intermediate consumption (the text says intermediate consumption is not treated)"
+ },
+ "V-01274": {
+  "outcome": "not found in the published text",
+  "where": "Searched intermediate consumption in monograph, how-wrong and lean: the published text says this case is not treated (monograph/src/chapters/sec_law1_dynamic.tex line 963); no violation-factor claim."
+ },
+ "V-01275": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for persistent hidden-Markov regimes and the ratio decreasing in the switching rate"
+ },
+ "V-01289": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the imitation-proof floor with random liquidity"
+ },
+ "V-01292": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01296": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the packing floor and its duality"
+ },
+ "V-01297": {
+  "outcome": "not found in the published text",
+  "where": "Searched coherent dictionary and packing floor in monograph, how-wrong and lean: absent."
+ },
+ "V-01302": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the claim with N at least 3"
+ },
+ "V-01303": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the three-pool wealth-share theorems"
+ },
+ "V-01306": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the completeness theorems C.1 and C.6"
+ },
+ "V-01309": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the completeness theorems C.1 and C.6"
+ },
+ "V-01311": {
+  "outcome": "not found in the published text",
+  "where": "Searched this theorem and its metric claim in monograph, how-wrong and lean: absent."
+ },
+ "V-01316": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the completeness theorems C.1 and C.6"
+ },
+ "V-01318": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01319": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01320": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01321": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01344": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the projection price of the Bayesian lot"
+ },
+ "V-01350": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the zero-cost limit theorem and the nonlinear second statement"
+ },
+ "V-01351": {
+  "outcome": "not found in the published text",
+  "where": "Searched yield counting, N_rho and total mispricing in monograph, how-wrong and lean: absent."
+ },
+ "V-01353": {
+  "outcome": "not found in the published text",
+  "where": "the two sub-claims the report calls wrong (the loss below kappa one half, the quadratic order for atoms) were not found in monograph or how-wrong"
+ },
+ "V-01355": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the zero-cost limit theorem and the nonlinear second statement"
+ },
+ "V-01374": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the six repaired statements of the entry-game note"
+ },
+ "V-01375": {
+  "outcome": "not found in the published text",
+  "where": "Searched reachability, entry flow and chunk schedule in monograph, how-wrong and lean: absent (the published existence results are for a different model)."
+ },
+ "V-01377": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the price-inference theorems whose prior art was screened (value of information, the explicit Gaussian model, the replacement law)"
+ },
+ "V-01378": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the price-inference theorems whose prior art was screened (value of information, the explicit Gaussian model, the replacement law)"
+ },
+ "V-01379": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the price-inference theorems whose prior art was screened (value of information, the explicit Gaussian model, the replacement law)"
+ },
+ "V-01387": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the high-opacity clause of the price-inference model"
+ },
+ "V-01404": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the welfare-cost proposition with its open gap"
+ },
+ "V-01406": {
+  "outcome": "not found in the published text",
+  "where": "Searched rent duplication, over-production and the scaling in kappa to the power phi in monograph, how-wrong and lean: absent."
+ },
+ "V-01407": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01411": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01412": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01414": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the horizon theorems (window record, fractions of managers, free exit) and their regularity chain"
+ },
+ "V-01421": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the numbered QA properties and the large-s theorem"
+ },
+ "V-01430": {
+  "outcome": "not found in the published text",
+  "where": "lean/ of the published repository has no CollapseBifurcation module"
+ },
+ "V-01432": {
+  "outcome": "not found in the published text",
+  "where": "lean/ of the published repository has no MultiAssetContagion module"
+ },
+ "V-01529": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources: searched monograph, how-wrong and lean for the website label that the audit flagged"
+ },
+ "V-01715": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources of v42.0 (monograph/src/chapters/14_jump_noise_and_multimark__06.tex)"
+ },
+ "V-01757": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources of v42.0 (monograph/src/chapters/prediction_models.tex)"
+ },
+ "V-01998": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources of v42.0 (monograph/src/chapters/finite_variation_orders.tex)"
+ },
+ "V-02011": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources of v42.0 (monograph/src/chapters/finite_variation_orders.tex)"
+ },
+ "V-02043": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources of v42.0 (monograph/src/chapters/linear_theorem_near_band.tex)"
+ },
+ "V-02050": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources of v42.0 (monograph/src/chapters/gaussian_linear_loss.tex)"
+ },
+ "V-02237": {
+  "outcome": "not found in the published text",
+  "where": "not in the published sources of v42.0 (monograph/src/chapters/app_supplement__02.tex#ha:cert:nonlin)"
+ },
+ "V-02497": {
+  "outcome": "not found in the published text",
+  "where": "not in the published source; fm:thm:main stands in monograph/core-text/core-text-full.tex"
+ },
+ "V-02606": {
+  "outcome": "not found in the published text",
+  "where": "not found in monograph/core-text/core-text-full.tex"
+ },
+ "V-02931": {
+  "outcome": "not found in the published text",
+  "where": "memory proposition and its exponent sentence not in the published text; table of rules at how-wrong/works/w2-parts/sections/s7_floor.tex:129"
+ },
+ "V-03057": {
+  "outcome": "not found in the published text",
+  "where": "not published (learning theorem left out)"
+ },
+ "V-03059": {
+  "outcome": "not found in the published text",
+  "where": "not published (learning definition and table left out)"
+ },
+ "V-03061": {
+  "outcome": "not found in the published text",
+  "where": "not published (window text left out)"
+ },
+ "V-03077": {
+  "outcome": "not found in the published text",
+  "where": "few-learners results not published"
+ },
+ "V-03084": {
+  "outcome": "not found in the published text",
+  "where": "password theorem not published"
+ },
+ "V-03085": {
+  "outcome": "not found in the published text",
+  "where": "password message not published"
+ },
+ "V-03138": {
+  "outcome": "not found in the published text",
+  "where": "sentence with the 0.06 estimate not in the published text"
+ },
+ "V-00213": {
+  "outcome": "not found in the published text",
+  "where": "no published text has a statement under dw:lem:limit; how-wrong/works/w2-parts/sections/s6_norevert.tex#pa:lem:axis stands in its place. Searched: every commit of the public repository for the label or title (verification/ aside), and v42.0."
+ },
+ "V-00269": {
+  "outcome": "not found in the published text",
+  "where": "how-wrong/works/w0-record/sections/dead_false.tex, section \"One score, one list\": the three entries there are the same in both public commits of the file and none is the entry read. Searched: the history of that file."
+ },
+ "V-00280": {
+  "outcome": "not found in the published text",
+  "where": "the sentence is in no published text of v42.0; it stayed a working row (wave213-v42/s72-full/work-rows/rows_public.tsv, row 606). Searched: the published text of v42.0."
+ },
+ "V-00285": {
+  "outcome": "not found in the published text",
+  "where": "the row is in no published text of v42.0; it stayed a working row (wave213-v42/s72-full/work-rows/rows_public.tsv, row 642). Searched: the published text of v42.0."
+ },
+ "V-00320": {
+  "outcome": "not found in the published text",
+  "where": "no published file has a statement under ce:prop:noceiling. Searched: every commit of the public repository for the label or title (verification/ aside), and v42.0."
  }
 }

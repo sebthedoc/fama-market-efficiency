@@ -17,7 +17,8 @@ that nothing is verified twice and everybody can see what is not verified.
 4. A repair is verified for the changed part only.
 5. A record whose verdict is not `pass` gets a field `after`: what became of the finding, with `outcome` and `where`
    (file and label, or commit), and for a change that was not read again `scope`: `statement`, `proof`, `number` or
-   `wording`. It is a comparison of texts, not a new judgement of the mathematics. For records
+   `wording`. The outcome `not found in the published text` is for a search that found no
+   counterpart, with what was searched in `where`; `not known` is for what was not searched. It is a comparison of texts, not a new judgement of the mathematics. For records
    published without it, the same stands in `after.json`, by record id.
 
 | State | Meaning |
@@ -27,6 +28,7 @@ that nothing is verified twice and everybody can see what is not verified.
 | `repaired, not read again` | the change asked for is in the text; nobody has read it. `todo` prints it: read the changed part only |
 | `repaired, wording only` | only wording was changed, no statement, proof or number; needs no reading, `todo` does not print it |
 | `withdrawn` | the statement or sentence was removed |
+| `not found in the published text` | the published sources were searched and have no counterpart; not shown to have been published and removed; needs no reading, `todo` does not print it |
 | `open` | the text is unchanged, or it is not known what became of the finding |
 | `partial` | not all was checked; nothing to change in the text |
 | `repair`, `failed` | a finding that has not been followed up yet; it may already be repaired |

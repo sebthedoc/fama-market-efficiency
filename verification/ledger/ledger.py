@@ -15,8 +15,12 @@ Look before you verify. An item that is verified and has not changed since is no
 
 States: verified; changed (verified, but the text or program is no longer the same); 'repaired, not read again' (the
 change asked for is in the text, nobody has read it); withdrawn; open (the text is unchanged, or it is not known);
-partial (not all was checked); repair and failed (a bad verdict that has not been followed up yet); none.
-'repaired, wording only' needs no reading. A follow-up is the field 'after' {outcome, where, scope} of a record, or the same in after.json for older records.
+'not found in the published text' (the published sources were searched and have no
+counterpart of what the finding is about; this does not say that it was once published and removed, which is
+withdrawn); partial (not all was checked); repair and failed (a bad verdict that has not been followed up yet); none.
+'repaired, wording only' and 'not found in the published text' need no reading.
+The outcome 'not found in the published text' needs 'where' to say what was searched. 'not known' is for what was not searched.
+A follow-up is the field 'after' {outcome, where, scope} of a record, or the same in after.json for older records.
 The last record of each kind counts, so that a later check of one kind does not hide a finding of another.
 The ledger only grows: a record is not edited, a later one is added. Only the standard library is used."""
 import datetime, functools, hashlib, json, os, pathlib, re, sys
@@ -29,13 +33,14 @@ KINDS = {'proof-read', 'own-derivation', 'program-run', 'lean', 'source-check', 
 VERDICTS = {'pass', 'pass-with-changes', 'partial', 'fail'}
 OUTCOMES = {'changed as asked, not read again': 'repaired, not read again', 'changed and read again': 'verified',
             'removed or withdrawn': 'withdrawn', 'still in the text unchanged': 'open',
-            'nothing to change in the text': 'partial', 'not known': 'open'}
+            'nothing to change in the text': 'partial', 'not known': 'open',
+            'not found in the published text': 'not found in the published text'}
 SCOPES = {'statement', 'proof', 'number', 'wording'}
-RANK = ['open', 'failed', 'repair', 'changed', 'partial', 'repaired, not read again', 'repaired, wording only', 'withdrawn', 'verified']
+RANK = ['open', 'failed', 'repair', 'changed', 'partial', 'repaired, not read again', 'repaired, wording only', 'not found in the published text', 'withdrawn', 'verified']
 NEED = ['item', 'title', 'kind', 'when', 'by', 'verdict', 'statements', 'version', 'targets', 'backfilled']
 
 
-DONE = ('verified', 'withdrawn', 'repaired, wording only')
+DONE = ('verified', 'withdrawn', 'repaired, wording only', 'not found in the published text')
 
 
 def records():
